@@ -5,7 +5,8 @@
     probability to [f0] ([converges_in_probability]) when it is close
     to the constant sequence [f0]. If [f n] converges in distribution to
     [f0] and [h n] is close to [f n] in probability, [h n] converges in
-    distribution to [f0] too ([converges_in_distribution_of_close]); so
+    distribution to [f0] too ([converges_in_distribution_of_close], from
+    [weak_conv_of_close], where the limit is any law on the reals); so
     convergence in probability gives convergence in distribution
     ([converges_in_distribution_of_probability]).
 
@@ -116,22 +117,23 @@ Section Close.
   Qed.
 
 
-  Theorem converges_in_distribution_of_close (f h : nat -> X -> R)
+  (** The limit enters only as a law [Q0] on the reals. *)
+  Theorem weak_conv_of_close (f h : nat -> X -> R)
     `{forall n, IsMeasurableMap (f n)} `{forall n, IsMeasurableMap (h n)}
-    (f0 : X -> R) `{!IsMeasurableMap f0}
-    (w : converges_in_distribution P f f0) (c : close_in_probability P f h)
-    : converges_in_distribution P h f0.
+    (Q0 : (R -> HProp) -> R) `{!IsProbabilityMeasure Q0}
+    (w : weak_conv (fun n => law P (f n)) Q0) (c : close_in_probability P f h)
+    : weak_conv (fun n => law P (h n)) Q0.
   Proof.
-    refine (converges_in_distribution_of_cdf P h f0 _). intros t ct eps he.
+    refine (distribution_weak_conv _ Q0 _). intros t ct eps he.
     assert (c' : close_in_probability P h f).
     { refine (close_in_probability_le _ _ f h _ c). intros n x. rewrite Rdist_sym.
       exact (Rle_refl _). }
     assert (pe2 : 0 < eps / 2) by linarith. assert (pe4 : 0 < eps / 2 / 2) by linarith.
     (* Continuity points [u1 < t < u2] where the limit is within [eps / 2]. *)
     refine (Trunc_rec _ (continuity_pt_full _ t ct (eps / 2) pe2)). intros [d [pd hd]].
-    destruct (monotone_continuity_point _ (distribution_mono (law P f0)) (t - d) t
+    destruct (monotone_continuity_point _ (distribution_mono Q0) (t - d) t
                 ltac:(linarith)) as [u1 [[a1 b1] c1]].
-    destruct (monotone_continuity_point _ (distribution_mono (law P f0)) t (t + d)
+    destruct (monotone_continuity_point _ (distribution_mono Q0) t (t + d)
                 ltac:(linarith)) as [u2 [[a2 b2] c2]].
     assert (q1 : Rdist u1 t < d) by (apply Rdist_lt_of_bounds; linarith).
     assert (q2 : Rdist u2 t < d) by (apply Rdist_lt_of_bounds; linarith).
@@ -141,8 +143,8 @@ Section Close.
     pose proof (Rmin_l (t - u1) (u2 - t)). pose proof (Rmin_r (t - u1) (u2 - t)).
     set (eta := Rmin (t - u1) (u2 - t)) in *. clearbody eta.
     (* Convergence at [u1] and [u2]; closeness at [eta]. *)
-    refine (Trunc_rec _ (converges_in_distribution_cdf P f f0 w u1 c1 _ pe4)). intros [M1 k1].
-    refine (Trunc_rec _ (converges_in_distribution_cdf P f f0 w u2 c2 _ pe4)). intros [M2 k2].
+    refine (Trunc_rec _ (weak_conv_distribution _ Q0 w u1 c1 _ pe4)). intros [M1 k1].
+    refine (Trunc_rec _ (weak_conv_distribution _ Q0 w u2 c2 _ pe4)). intros [M2 k2].
     refine (Trunc_rec _ (c eta pn _ pe4)). intros [M3 k3].
     refine (Trunc_rec _ (c' eta pn _ pe4)). intros [M4 k4].
     refine (tr (nat_max (nat_max M1 M2) (nat_max M3 M4); fun m hm => _)).
@@ -156,11 +158,20 @@ Section Close.
       (leq_nat_max_r _ _)) hm))) as [_ e4].
     pose proof (prob_le_shift (h m) (f m) _ _ t u2 eta ltac:(assumption)) as up.
     pose proof (prob_le_shift (f m) (h m) _ _ u1 t eta ltac:(assumption)) as down.
-    change (P (fun x => Build_HProp (f0 x ≤ t))) with (distribution_function (law P f0) t).
-    change (P (fun x => Build_HProp (f0 x ≤ u1))) with (distribution_function (law P f0) u1) in e1.
-    change (P (fun x => Build_HProp (f0 x ≤ u2))) with (distribution_function (law P f0) u2) in e2.
+    change (distribution_function (law P (h m)) t) with (P (fun x => Build_HProp (h m x ≤ t))).
+    change (distribution_function (law P (f m)) u1)
+      with (P (fun x => Build_HProp (f m x ≤ u1))) in e1.
+    change (distribution_function (law P (f m)) u2)
+      with (P (fun x => Build_HProp (f m x ≤ u2))) in e2.
     apply Rdist_lt_of_bounds; linarith.
   Qed.
+
+  Corollary converges_in_distribution_of_close (f h : nat -> X -> R)
+    `{forall n, IsMeasurableMap (f n)} `{forall n, IsMeasurableMap (h n)}
+    (f0 : X -> R) `{!IsMeasurableMap f0}
+    (w : converges_in_distribution P f f0) (c : close_in_probability P f h)
+    : converges_in_distribution P h f0.
+  Proof. exact (weak_conv_of_close f h (law P f0) w c). Qed.
 
   Corollary converges_in_distribution_of_probability (f : nat -> X -> R)
     `{forall n, IsMeasurableMap (f n)} (f0 : X -> R) `{!IsMeasurableMap f0}

@@ -214,6 +214,16 @@ entry when the tool is fixed so that the trap is gone.
 
 ## Universes
 
+- 2026-11-01: `WeakConvergence.continuous_mapping` applied to
+  `w : weak_conv (fun n => law P (f n)) Q0`, with `Q0` an arbitrary law
+  on `R` bound by the theorem, fails with "The term w has type T while
+  it is expected to have type T": the instances of `weak_conv` differ
+  (the predicates of `law P (f n)` sit at `X`'s universe, those of `Q0`
+  at `R`'s). Explicit instances and an eta-expanded `w` do not help.
+  Proving the step inline by `expectation_law` on each side works
+  (`Probability/DeltaMethod.delta_method`). `continuous_mapping_rv`,
+  whose limit is `law P f0`, is not affected.
+
 - 2026-11-01: a lemma `IsCompact (⊤ : box -> HProp)` on a subtype
   `box`, proved by `CompactSubspace.compact_subspace`, did not unify
   with `stone_weierstrass`'s compactness argument (the universes of

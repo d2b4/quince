@@ -4,7 +4,9 @@
     and [f n g n] to [f0 c] ([slutsky_mult]). A sequence converging in
     distribution is tight: for every [eps > 0] there is a bound [M] that
     [|f n|] exceeds with probability below [eps] for all large [n]
-    ([tight_of_converges_in_distribution]).
+    ([tight_of_converges_in_distribution]); only the limit's law enters,
+    so the bound holds whenever the laws of [f n] converge weakly
+    ([tight_of_weak_conv]).
 
     [f n + c] and [f n c] converge in distribution by the continuous
     mapping theorem (WeakConvergence), and each is close in probability
@@ -83,35 +85,45 @@ Section Slutsky.
     - apply tr, inr. intros l'. exact (Rlt_not_le _ _ l l').
   Qed.
 
-  Theorem tight_of_converges_in_distribution (f : nat -> X -> R)
-    `{forall n, IsMeasurableMap (f n)} (f0 : X -> R) `{!IsMeasurableMap f0}
-    (w : converges_in_distribution P f f0) (eps : R) (he : 0 < eps)
+  (** Tightness needs the limit only as a law [Q0] on the reals. *)
+  Theorem tight_of_weak_conv (f : nat -> X -> R) `{forall n, IsMeasurableMap (f n)}
+    (Q0 : (R -> HProp) -> R) `{!IsProbabilityMeasure Q0}
+    (w : weak_conv (fun n => law P (f n)) Q0) (eps : R) (he : 0 < eps)
     : merely {M : R & prod (0 < M)
         {N : nat & forall n, (N <= n)%nat -> P (level_gt (fun x => Rabs (f n x)) M) < eps}}.
   Proof.
     assert (pe4 : 0 < eps / 2 / 2) by linarith.
     (* Continuity points [u1] and [u2] beyond the two tails of the limit. *)
-    refine (Trunc_rec _ (left_tail (law P f0) _ pe4)). intros [lo [hlo0 hlo]].
-    refine (Trunc_rec _ (right_tail (law P f0) _ pe4)). intros [hi [hhi0 hhi]].
-    destruct (monotone_continuity_point _ (distribution_mono (law P f0)) (lo - 1) lo
+    refine (Trunc_rec _ (left_tail Q0 _ pe4)). intros [lo [hlo0 hlo]].
+    refine (Trunc_rec _ (right_tail Q0 _ pe4)). intros [hi [hhi0 hhi]].
+    destruct (monotone_continuity_point _ (distribution_mono Q0) (lo - 1) lo
                 ltac:(linarith)) as [u1 [[a1 b1] c1]].
-    destruct (monotone_continuity_point _ (distribution_mono (law P f0)) hi (hi + 1)
+    destruct (monotone_continuity_point _ (distribution_mono Q0) hi (hi + 1)
                 ltac:(linarith)) as [u2 [[a2 b2] c2]].
-    pose proof (distribution_mono (law P f0) _ _ (Rlt_le_incl _ _ b1)).
-    pose proof (distribution_mono (law P f0) _ _ (Rlt_le_incl _ _ a2)).
-    refine (Trunc_rec _ (converges_in_distribution_cdf P f f0 w u1 c1 _ pe4)). intros [M1 k1].
-    refine (Trunc_rec _ (converges_in_distribution_cdf P f f0 w u2 c2 _ pe4)). intros [M2 k2].
+    pose proof (distribution_mono Q0 _ _ (Rlt_le_incl _ _ b1)).
+    pose proof (distribution_mono Q0 _ _ (Rlt_le_incl _ _ a2)).
+    refine (Trunc_rec _ (weak_conv_distribution _ Q0 w u1 c1 _ pe4)). intros [M1 k1].
+    refine (Trunc_rec _ (weak_conv_distribution _ Q0 w u2 c2 _ pe4)). intros [M2 k2].
     pose proof (Rmax_l (- u1) u2) as m1. pose proof (Rmax_r (- u1) u2) as m2.
     assert (pM : 0 < Rmax (- u1) u2) by linarith.
     refine (tr (Rmax (- u1) u2; (pM, (nat_max M1 M2; fun n hn => _)))).
     destruct (Rdist_lt_bounds _ _ _ (k1 n (leq_trans (leq_nat_max_l M1 M2) hn))) as [_ e1].
     destruct (Rdist_lt_bounds _ _ _ (k2 n (leq_trans (leq_nat_max_r M1 M2) hn))) as [e2 _].
-    change (P (fun x => Build_HProp (f0 x ≤ u1))) with (distribution_function (law P f0) u1) in e1.
-    change (P (fun x => Build_HProp (f0 x ≤ u2))) with (distribution_function (law P f0) u2) in e2.
+    change (distribution_function (law P (f n)) u1)
+      with (P (fun x => Build_HProp (f n x ≤ u1))) in e1.
+    change (distribution_function (law P (f n)) u2)
+      with (P (fun x => Build_HProp (f n x ≤ u2))) in e2.
     assert (q : - Rmax (- u1) u2 ≤ u1) by linarith.
     pose proof (prob_abs_gt_le (f n) _ (Rmax (- u1) u2) u1 u2 q m2).
     linarith.
   Qed.
+
+  Corollary tight_of_converges_in_distribution (f : nat -> X -> R)
+    `{forall n, IsMeasurableMap (f n)} (f0 : X -> R) `{!IsMeasurableMap f0}
+    (w : converges_in_distribution P f f0) (eps : R) (he : 0 < eps)
+    : merely {M : R & prod (0 < M)
+        {N : nat & forall n, (N <= n)%nat -> P (level_gt (fun x => Rabs (f n x)) M) < eps}}.
+  Proof. exact (tight_of_weak_conv f (law P f0) w eps he). Qed.
 
   (** * 2. The sum *)
 

@@ -12,9 +12,10 @@ Three facts about section 6's files shape every hint here:
 - `WeakConvergence.converges_in_distribution P f f0` needs the limit
   `f0` on the same space as the `f n`; the limits in this section are
   laws (`dprob (normal_density 0 σ _)`), so the hints state results with
-  `weak_conv` on laws, and ask for law-level forms of two lemmas that
-  exist today for random variables only (the delta method hint, steps
-  1–2).
+  `weak_conv` on laws. The law-level forms of tightness and closeness,
+  `Slutsky.tight_of_weak_conv` and
+  `ConvergenceInProbability.weak_conv_of_close`, landed with the delta
+  method (b).
 - `CentralLimit.central_limit` and `Lindeberg.lindeberg_clt` give
   `E h (Wₙ) → E h (Z)` only for bounded `h` with a bounded derivative,
   not `weak_conv`. The bridge is the delta method hint's
@@ -474,8 +475,17 @@ cubic `r² (3 - 2r)` of Ramp's ramp `r`, so no glue in `x` is needed;
 at `a` and `b` `derivable_pt_lim_quadratic` gives the derivative) and
 `Probability/CentralLimitWeak` (`smooth_weak`, `weak_conv_of_smooth`,
 `central_limit_weak`, with the statement above). (b) starts at step 1.
+(b) landed 2026-11-01: steps 1–2 as `Slutsky.tight_of_weak_conv` and
+`ConvergenceInProbability.weak_conv_of_close`, with the old theorems
+now their corollaries; steps 3–5 in `Probability/DeltaMethod`, with
+the statements above and `derivative_remainder` (the `o(h)` bound
+`|g(θ + h) - g θ - d h| ≤ c |h|` for small `h`). Step 5 does not call
+`continuous_mapping`: it would not take `w`, whose `Q0` sits at a
+universe of its own, so `delta_method` repeats its two
+`expectation_law` steps.
 
-**Checked against.** Gentle pp. 94–95 (text; p. 94 rendered); van der
+**Checked against.** Gentle pp. 94–95 (text; p. 94 rendered, again
+2026-11-01 for (b)); van der
 Vaart not read; the statements typechecked at `05b6a89`.
 
 ## Sufficiency (a)
