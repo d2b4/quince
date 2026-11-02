@@ -970,6 +970,35 @@ to be compact.
 rendered); van der Vaart not read; the statements typechecked at
 `05b6a89`.
 
+**Landed (a2)** 2026-11-02: `Statistics/WaldSample`
+(`PairwiseIndependentObs`, `EventuallyAS`, `eventually_as_trivial`,
+`eventually_as_list`, `sample_expectation`, `sample_integrable`,
+`sample_average_cv`) and `Statistics/WaldConsistency` (`log_lik`,
+`IsMLE`, `WaldBall`, `wald_trunc`, `wald_cover`, `wald_ball_negative`,
+`wald_separation`, `wald_consistency`); `WaldLocal` gained
+`truncated_sup_bound` and `truncated_sup_integrable`. Departures:
+
+- No closed-subset compactness: for each `ρ` the cover is of all of
+  `Θ`, by `B(θ₀, ρ)` and the balls of `local_sup_negative`; a point at
+  distance `≥ ρ` cannot lie in `B(θ₀, ρ)`, so it lies in a Wald ball.
+  (`Compact.compact_meet_closed` exists if a later batch wants
+  Wellner's `S`.)
+- Independence of `X`-valued observations is a definition here
+  (`PairwiseIndependentObs`, events `Y i ∈ A`, `Y j ∈ B`); the real
+  composites' `IndependentRV` is then definitional. Identical
+  distribution is `pushforward (Y k) P = pushforward (Y O) P` on every
+  subset: Etemadi's `law` equality is on every subset, and `P` is only
+  known non-negative on measurable ones, so `of_real_inj` cannot get it
+  from equal `epushforward`s.
+- `wald_consistency` is `merely`: the finite subcover is merely given,
+  and the null sets over `ρ = 1/(r+1)` are chosen by `HasTrChoice 0
+  nat`; `EventuallyAS` is a set as `Om -> HProp` is (import
+  `Universes.TruncType` for `IsHSet HProp`).
+- `IsCompact` is for `open_metric dTh`, which needs `IsMetric dTh`;
+  `dist_self` replaces (a1)'s `hself`.
+
+The finite subcover is on p. 3 of the handout (text, read 2026-11-02).
+
 ## Maximum likelihood (b)
 
 **Statements.** Balakrishnan, 36-705 Intermediate Statistics, Lecture

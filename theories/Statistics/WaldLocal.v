@@ -15,9 +15,12 @@
     carries the truncated means [∫ max(ln c, ψ n) p θ₀ dμ] to
     [∫ max(ln c, llr θ) p θ₀ dμ], which Statistics/Affinity makes
     negative for a suitable [c] when [θ ≠ θ₀] and the model is
-    identifiable. So some ball around [θ] has a truncated local
-    supremum of negative mean ([local_sup_negative]): Wald's local step,
-    which the compact cover of the next step makes uniform.
+    identifiable. The bound [|max(ln c, ψ n) p θ₀| ≤ |F p θ₀| +
+    |ln c| p θ₀] makes each truncated supremum integrable
+    ([truncated_sup_integrable]). So some ball around [θ] has a
+    truncated local supremum of negative mean ([local_sup_negative]):
+    Wald's local step, which the compact cover of
+    Statistics/WaldConsistency makes uniform.
 
     Original, following Wellner, Statistics 581 handout "Revision of
     Section 4.4: Consistency of Maximum Likelihood Estimates"
@@ -116,6 +119,35 @@ Section WaldLocal.
     apply Rdist_lt_of_bounds; linarith.
   Qed.
 
+  (** [|max(ln c, ψ n) p θ₀| ≤ |F p θ₀| + |ln c| p θ₀], as [ψ n ≤ F]. *)
+  Lemma truncated_sup_bound (c : R) (F : X -> R) (hF : forall x th', llr th' x ≤ F x)
+    : forall n x, Rabs (Rmax (ln c) (psi n x) * p th0 x)
+                  ≤ Rabs (F x * p th0 x) + Rabs (ln c) * p th0 x.
+  Proof.
+    intros n x. pose proof (hpos th0 x) as b.
+    assert (pf : psi n x ≤ F x) by (apply (snd (hsup n)); intros th' _; apply hF).
+    rewrite !Rabs_mult, (Rabs_pos_eq (p th0 x) (Rlt_le_incl _ _ b)).
+    assert (m : Rabs (Rmax (ln c) (psi n x)) ≤ Rabs (F x) + Rabs (ln c)).
+    { pose proof (Rle_abs (F x)). pose proof (Rle_abs (- ln c)) as z.
+      rewrite Rabs_Ropp in z. pose proof (Rmax_l (ln c) (psi n x)).
+      pose proof (Rabs_pos (F x)). pose proof (Rabs_pos (ln c)). pose proof (Rle_abs (ln c)).
+      apply Rabs_le; [linarith | apply Rmax_lub; linarith]. }
+    pose proof (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ b) m) as k.
+    assert (e : (Rabs (F x) + Rabs (ln c)) * p th0 x
+                = Rabs (F x) * p th0 x + Rabs (ln c) * p th0 x) by ring_paths.
+    rewrite e in k. exact k.
+  Qed.
+
+  Lemma truncated_sup_integrable (c : R) (F : X -> R) (hF : forall x th', llr th' x ≤ F x)
+    `{!IsIntegrable mu (fun x => F x * p th0 x)} `{hpsi : forall n, IsMeasurableMap (psi n)}
+    (n : nat) : IsIntegrable mu (fun x => Rmax (ln c) (psi n x) * p th0 x).
+  Proof.
+    pose proof (@integrable_measurable _ _ _ _ mu (p th0) _) as m0.
+    exact (integrable_dominated_seq mu (fun n x => Rmax (ln c) (psi n x) * p th0 x) _
+             (fun x => Rabs (F x * p th0 x) + Rabs (ln c) * p th0 x)
+             (truncated_sup_bound c F hF) n).
+  Qed.
+
   (** * 3. The local step *)
 
   Theorem local_sup_negative
@@ -135,21 +167,7 @@ Section WaldLocal.
       intros eps he. pose proof (local_sup_cv x eps he) as k. strip_truncations.
       destruct k as [N hN]. apply tr. exists N. intros n hn.
       exact (Rle_lt_trans _ _ _ (Rmax_dist _ _ _) (hN n hn)). }
-    (* [|max(ln c, ψ n) p θ₀| ≤ |F p θ₀| + |ln c| p θ₀], as [ψ n ≤ F]. *)
-    assert (dom : forall n x, Rabs (Rmax (ln c) (psi n x) * p th0 x)
-                               ≤ Rabs (F x * p th0 x) + Rabs (ln c) * p th0 x).
-    { intros n x. pose proof (hpos th0 x) as b.
-      assert (pf : psi n x ≤ F x) by (apply (snd (hsup n)); intros th' _; apply hF).
-      rewrite !Rabs_mult, (Rabs_pos_eq (p th0 x) (Rlt_le_incl _ _ b)).
-      assert (m : Rabs (Rmax (ln c) (psi n x)) ≤ Rabs (F x) + Rabs (ln c)).
-      { pose proof (Rle_abs (F x)). pose proof (Rle_abs (- ln c)) as z.
-        rewrite Rabs_Ropp in z. pose proof (Rmax_l (ln c) (psi n x)).
-        pose proof (Rabs_pos (F x)). pose proof (Rabs_pos (ln c)). pose proof (Rle_abs (ln c)).
-        apply Rabs_le; [linarith | apply Rmax_lub; linarith]. }
-      pose proof (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ b) m) as k.
-      assert (e : (Rabs (F x) + Rabs (ln c)) * p th0 x
-                  = Rabs (F x) * p th0 x + Rabs (ln c) * p th0 x) by ring_paths.
-      rewrite e in k. exact k. }
+    pose proof (truncated_sup_bound c F hF) as dom.
     pose proof (dominated_convergence mu (fun n x => Rmax (ln c) (psi n x) * p th0 x) _
                   (fun x => Rmax (ln c) (llr th x) * p th0 x) cv
                   (fun x => Rabs (F x * p th0 x) + Rabs (ln c) * p th0 x) dom) as k.

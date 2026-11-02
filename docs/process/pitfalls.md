@@ -214,6 +214,14 @@ entry when the tool is fixed so that the trap is gone.
 
 ## Universes
 
+- 2026-11-02: in `Statistics/WaldConsistency.wald_separation`,
+  `pose (Q := fun (i : Unit + WaldBall) w n => match i with ... end)`
+  and then `eventually_as_list P Q hQ l`, with `l` the finite subcover
+  that `IsCompact` returned, fails with "l has type list@{u} (Unit +
+  WaldBall@{...}) while it is expected to have type list@{v} (...)": the
+  `pose` fixes `WaldBall`'s instance (some universes to `Set`) apart
+  from `l`'s. Giving the family and its proofs inline in the
+  `eventually_as_list` call works.
 - 2026-11-01: `WeakConvergence.continuous_mapping` applied to
   `w : weak_conv (fun n => law P (f n)) Q0`, with `Q0` an arbitrary law
   on `R` bound by the theorem, fails with "The term w has type T while

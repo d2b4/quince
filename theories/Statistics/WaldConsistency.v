@@ -1,0 +1,239 @@
+(** Wald's consistency of maximum likelihood. A model of positive
+    densities [p θ] over [μ], indexed by a compact metric space [Θ], is
+    observed through a sample [Y k] with law [p θ₀ μ]
+    (Statistics/WaldSample). The log-likelihood of the first [n + 1]
+    observations is [ℓₙ(θ) = Σ_{k ≤ n} ln p(Y k, θ)], and a maximum
+    likelihood estimator [θ̂ₙ] maximises it ([IsMLE]).
+
+    Fix [ρ > 0]. Every [θ] with [d(θ₀, θ) ≥ ρ] is not [θ₀], so
+    Statistics/WaldLocal gives a ball around it and a [c > 0] whose
+    truncated local supremum [max(ln c, ψ)] of the log-likelihood ratio
+    has negative mean. These balls and the ball [B(θ₀, ρ)] cover [Θ];
+    finitely many suffice. The strong law for each of the finitely many
+    truncated suprema, off a finite union of null events, makes their
+    sums over the sample eventually negative, and each bounds
+    [ℓₙ(θ) - ℓₙ(θ₀)] for the [θ] of its ball. So eventually
+    [ℓₙ(θ) < ℓₙ(θ₀)] for every [θ] with [d(θ₀, θ) ≥ ρ]
+    ([wald_separation]), where no maximiser can lie. Countable choice
+    over [ρ = 1/(r+1)] and a countable union of null events give
+    [θ̂ₙ → θ₀] almost surely ([wald_consistency]).
+
+    Covering all of [Θ], with [B(θ₀, ρ)] as one of the sets, avoids
+    the compactness of the closed set [{θ | d(θ₀, θ) ≥ ρ}].
+
+    Original, following Wellner, Statistics 581 handout "Revision of
+    Section 4.4: Consistency of Maximum Likelihood Estimates"
+    (2001-11-30): the proof of Theorem 2 (pp. 2–3), for the finite
+    cover and the strong law on each ball, and Theorem 3 (p. 5), Wald's
+    theorem, whose conditions (a)–(e) are this file's hypotheses with
+    (a) compactness of [Θ] for the open sets of its metric.
+
+    Contents:
+    1. The log-likelihood
+    2. Separation from the true parameter
+    3. Consistency
+    4. Examples
+
+    Layer: Statistics.
+    Dependencies: Statistics WaldSample, WaldLocal; Topology Compact,
+    Metric, Space; Probability NullEvents, ProbabilityMeasure,
+    LebesgueExpectation; Measure WithDensity, ChangeOfVariables,
+    Pushforward, AlmostEverywhere, Integrable, MeasurableReal, Measure,
+    ExtendedReal, Borel, MeasurableMap, SigmaAlgebra; Analysis Ln,
+    Sequences; Reals Axioms, Derived, Ring, Order, Inequalities, Dist,
+    MinMax, Archimedean; Numbers Linarith; Hierarchy Projective, List,
+    RangeSum, Subsets, Operations, Notations; HoTT Basics, Types,
+    Truncations.Core, Universes.TruncType, ExcludedMiddle,
+    Spaces.Nat.Core.
+
+    License: MIT (this repository's LICENSE). Original. *)
+
+From HoTT Require Import Basics Types Truncations.Core Universes.TruncType ExcludedMiddle
+  Spaces.Nat.Core.
+From Quince.Hierarchy Require Import Operations Notations Subsets List RangeSum Projective.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Dist MinMax Archimedean.
+From Quince.Numbers Require Import Linarith.
+From Quince.Analysis Require Import Ln Sequences.
+From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal Measure
+  MeasurableReal Integrable AlmostEverywhere Pushforward ChangeOfVariables WithDensity.
+From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation NullEvents.
+From Quince.Topology Require Import Space Metric Compact.
+From Quince.Statistics Require Import WaldLocal WaldSample.
+
+Local Open Scope hierarchy_scope.
+
+#[local] Existing Instance measurable_R.
+
+Section Consistency.
+
+  Context `{Univalence} `{ExcludedMiddle} {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
+    (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}
+    {Th : Type} (dTh : Th -> Th -> R) `{!IsMetric dTh} (p : Th -> X -> R) (th0 : Th)
+    (hpos : forall th x, 0 < p th x)
+    `{hint : forall th, IsIntegrable mu (p th)}
+    (htot : forall th, integral mu (p th) = 1)
+    (husc : forall th x eps, 0 < eps -> merely {delta : R & prod (0 < delta)
+               (forall th', dTh th th' < delta -> p th' x < p th x + eps)})
+    (psi : Th -> nat -> X -> R)
+    (hsup : forall th n, IsLocalSup dTh p th0 th (/ INR (S n)) (psi th n))
+    `{hpsi : forall th n, IsMeasurableMap (psi th n)}
+    (hid : forall th, ae mu (fun x => p th x = p th0 x) -> th = th0)
+    (F : X -> R) (hF : forall x th, llr p th0 th x ≤ F x)
+    `{!IsIntegrable mu (fun x => F x * p th0 x)}
+    {Om : Type} `{Measurable Om} `{!IsSigmaAlgebra Om}
+    (P : (Om -> HProp) -> R) `{!IsProbabilityMeasure P}
+    (Y : nat -> Om -> X) `{hY : forall k, IsMeasurableMap (Y k)}
+    (hind : PairwiseIndependentObs P Y)
+    (hident : forall k, pushforward (Y k) P = pushforward (Y O) P)
+    (hlaw : epushforward (Y O) (pmeasure P) = with_density mu (p th0)).
+
+  (** * 1. The log-likelihood *)
+
+  (** [ℓₙ(θ) = Σ_{k ≤ n} ln p(Y k, θ)]. *)
+  Definition log_lik (n : nat) (th : Th) (w : Om) : R
+    := sum_range (fun k => ln (p th (Y k w))) (S n).
+
+  (** [θ̂] maximises [ℓₙ] at every outcome. *)
+  Definition IsMLE (n : nat) (that : Om -> Th) : Type
+    := forall w th, log_lik n th w ≤ log_lik n (that w) w.
+
+  Example ismle_at (n : nat) (that : Om -> Th)
+    : IsMLE n that = forall w th, log_lik n th w ≤ log_lik n (that w) w
+    := idpath.
+
+  Lemma log_lik_minus (n : nat) (th : Th) (w : Om)
+    : log_lik n th w - log_lik n th0 w = sum_range (fun k => llr p th0 th (Y k w)) (S n).
+  Proof. unfold log_lik, llr. exact (sum_range_minus _ _ _)^. Qed.
+
+  (** * 2. Separation from the true parameter *)
+
+  (** A ball around [θ] of radius [1/(n+1)] and a [c > 0] whose truncated
+      local supremum has negative mean. *)
+  Definition WaldBall : Type
+    := {th : Th & {n : nat & {c : R & prod (0 < c)
+         (integral mu (fun x => Rmax (ln c) (psi th n x) * p th0 x) < 0)}}}.
+
+  Definition wald_trunc (j : WaldBall) (x : X) : R := Rmax (ln j.2.2.1) (psi j.1 j.2.1 x).
+
+  Example wald_trunc_at (th : Th) (n : nat) (c : R) (cp : 0 < c)
+    (neg : integral mu (fun x => Rmax (ln c) (psi th n x) * p th0 x) < 0) (x : X)
+    : wald_trunc (th; n; c; (cp, neg)) x = Rmax (ln c) (psi th n x)
+    := idpath.
+
+  (** The truncated supremum's sums over the sample are eventually
+      negative. *)
+  Lemma wald_ball_negative (j : WaldBall)
+    : EventuallyAS P (fun w n => sum_range (fun k => wald_trunc j (Y k w)) (S n) < 0).
+  Proof.
+    destruct j as [th [m [c [cp neg]]]]. unfold wald_trunc; cbn.
+    pose proof (@integrable_measurable _ _ _ _ mu (p th0) _) as m0.
+    pose proof (truncated_sup_integrable mu dTh p th0 hpos th (psi th) (hsup th) c F hF m) as gi.
+    destruct (sample_average_cv mu (p th0) (fun x => Rlt_le_incl _ _ (hpos th0 x)) P Y hind
+                hident hlaw (fun x => Rmax (ln c) (psi th m x))) as [N [[mN pN] cv]].
+    exists N. refine ((mN, pN), _). intros w nw.
+    assert (ng : 0 < - integral mu (fun x => Rmax (ln c) (psi th m x) * p th0 x)) by linarith.
+    pose proof (cv w nw _ ng) as k. strip_truncations.
+    destruct k as [M hM]. apply tr. exists M. intros n hn.
+    pose proof (Rdist_lt_bounds _ _ _ (hM n hn)) as [_ u].
+    pose proof (INR_S_pos n) as ip.
+    assert (avg : sum_range (fun k => Rmax (ln c) (psi th m (Y k w))) (S n) * / INR (S n) < 0)
+      by linarith.
+    set (s := sum_range (fun k => Rmax (ln c) (psi th m (Y k w))) (S n)) in avg |- *.
+    destruct (Rle_lt_dec 0 s) as [h0 | h0]; [| exact h0].
+    pose proof (Rmult_le_pos _ _ h0 (Rlt_le_incl _ _ (Rinv_pos _ ip))). linarith.
+  Qed.
+
+  (** The ball [B(θ₀, ρ)] and the Wald balls. *)
+  Definition wald_cover (rho : R) (i : Unit + WaldBall) : Th -> HProp
+    := match i with
+       | inl _ => ball dTh th0 rho
+       | inr j => ball dTh j.1 (/ INR (S j.2.1))
+       end.
+
+  Example wald_cover_center (rho : R) (th : Th)
+    : wald_cover rho (inl tt) th = ball dTh th0 rho th
+    := idpath.
+
+  (** Off a null event, eventually [ℓₙ(θ) < ℓₙ(θ₀)] for every [θ] at
+      distance at least [ρ] from [θ₀]. *)
+  Theorem wald_separation (cTh : @IsCompact Th (open_metric dTh) ⊤) (rho : R) (hr : 0 < rho)
+    : merely (EventuallyAS P (fun w n => forall th, rho ≤ dTh th0 th
+                                           -> log_lik n th w < log_lik n th0 w)).
+  Proof.
+    assert (op : forall i, @is_open Th (open_metric dTh) (wald_cover rho i)).
+    { intros [t | j]; apply open_ball. }
+    assert (cov : covers (wald_cover rho) ⊤).
+    { intros th _. destruct (Rle_lt_dec rho (dTh th0 th)) as [far | near].
+      2: exact (tr (inl tt; near)).
+      assert (ne : th <> th0).
+      { intro e. rewrite e, dist_self in far. linarith. }
+      pose proof (local_sup_negative mu dTh p th0 hpos htot th (dist_self th) (husc th)
+                    (psi th) (hsup th) hid ne F hF) as k.
+      strip_truncations. destruct k as [n [c [cp neg]]].
+      apply tr. exists (inr (th; n; c; (cp, neg))). cbn.
+      rewrite dist_self. exact (Rinv_pos _ (INR_S_pos n)). }
+    pose proof (cTh _ _ op cov) as k. strip_truncations. destruct k as [l hl].
+    apply tr.
+    (* Given inline, not by [pose]: a [pose] fixes the universes of
+       [WaldBall] apart from those of [l]. *)
+    destruct (eventually_as_list P
+                (fun (i : Unit + WaldBall) w n =>
+                   match i with
+                   | inl _ => Unit
+                   | inr j => sum_range (fun k => wald_trunc j (Y k w)) (S n) < 0
+                   end)
+                (fun i => match i with
+                          | inl _ => eventually_as_trivial P _ (fun _ _ => tt)
+                          | inr j => wald_ball_negative j
+                          end) l) as [N [[mN pN] h]].
+    exists N. refine ((mN, pN), _). intros w nw.
+    pose proof (h w nw) as k. strip_truncations. destruct k as [M hM].
+    apply tr. exists M. intros n hn th far.
+    pose proof (hl th tt) as k. strip_truncations. destruct k as [[t | j] [inl' b]].
+    - cbn in b. linarith.
+    - pose proof (hM n hn (inr j) inl' : sum_range (fun k => wald_trunc j (Y k w)) (S n) < 0)
+        as s.
+      assert (le : sum_range (fun k => llr p th0 th (Y k w)) (S n)
+                   ≤ sum_range (fun k => wald_trunc j (Y k w)) (S n)).
+      { apply sum_range_le. intros k _. unfold wald_trunc.
+        exact (Rle_trans _ _ _ (fst (hsup j.1 j.2.1) (Y k w) th b) (Rmax_r _ _)). }
+      pose proof (log_lik_minus n th w). linarith.
+  Qed.
+
+  (** * 3. Consistency *)
+
+  (** Wald's theorem: maximum likelihood estimators converge to [θ₀]
+      almost surely. *)
+  Theorem wald_consistency `{HasTrChoice 0 nat}
+    (cTh : @IsCompact Th (open_metric dTh) ⊤)
+    (that : nat -> Om -> Th) (hmle : forall n, IsMLE n (that n))
+    : merely {N : Om -> HProp & prod (prod (is_measurable N) (P N = 0))
+        (forall w, ~ N w -> forall eps, 0 < eps
+           -> merely {M : nat & forall n, (M <= n)%nat -> dTh th0 (that n w) < eps})}.
+  Proof.
+    pose (B := fun r : nat => EventuallyAS P (fun w n => forall th, / INR (S r) ≤ dTh th0 th
+                                                -> log_lik n th w < log_lik n th0 w)).
+    assert (hB : forall r, IsHSet (B r)) by (intro r; exact _).
+    assert (each : forall r, merely (B r))
+      by (intro r; exact (wald_separation cTh _ (Rinv_pos _ (INR_S_pos r)))).
+    refine (Trunc_rec (fun u : forall r, B r => _) (hasochoice B hB each)).
+    apply tr. exists (sup (fun r => (u r).1)).
+    refine ((measurable_sup _ (fun r => fst (fst (u r).2)),
+             null_sup P _ (fun r => fst (fst (u r).2)) (fun r => snd (fst (u r).2))), _).
+    intros w nw eps he.
+    pose proof (Rinv_INR_lt eps he) as k. strip_truncations. destruct k as [r hr].
+    pose proof (snd (u r).2 w (fun z => nw (tr (r; z)))) as k. strip_truncations.
+    destruct k as [M hM]. apply tr. exists M. intros n hn.
+    destruct (Rle_lt_dec (/ INR (S r)) (dTh th0 (that n w))) as [far | near].
+    - pose proof (hM n hn _ far). pose proof (hmle n w th0). linarith.
+    - exact (Rlt_trans _ _ _ near (hr r (Nat.Core.leq_refl r))).
+  Qed.
+
+End Consistency.
+
+(** * 4. Examples *)
+
+(** The log-likelihood of one observation is its log-density. *)
+Example log_lik_zero {X Om Th : Type} (p : Th -> X -> R) (Y : nat -> Om -> X) (th : Th)
+  (w : Om) : log_lik p Y O th w = 0 + ln (p th (Y O w)).
+Proof. reflexivity. Qed.
