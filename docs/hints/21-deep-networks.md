@@ -278,15 +278,28 @@ per point. In the section with `grad_part_le_large`'s hypotheses and
 an integer `t0` with `exp∘^{Ms+1}(a) ≤ INR t0`: `res_inner_le` gives
 eq. 74 at each `t ≥ t0`; `kappa1_from` and `kappa2_from` bound
 `Σ_{t<T} κ(INR (t0 + S t))`. `kappa1_nonneg` (`0 < τ`) and
-`kappa2_nonneg` (levels `r ≤ Ms` at `τ`) give the signs. For (c3d4):
+`kappa2_nonneg` (levels `r ≤ Ms` at `τ`) give the signs. For (c3d4b):
 `ResidualBound.residual_sq_le_kappa` takes `r' t := stage_res (S t0 +
 t)` (or `t0 + S t`, matching the sums' index; `nat_add_succ_r`), with
-`k1 t := kappa1 (INR (t0 + S t))` and the same for `k2`; it also needs
-`Σ ‖r(t+1) - r(t)‖²` bounded (eq. 73, `κ₀`, from Lemma 10's
-`Σ ‖∇L(w(t))‖² < ∞` and `t^{-ν₁}` tails), which no row yet supplies:
-check the map for it before planning (c3d4). The threshold `t0`
+`k1 t := kappa1 (INR (t0 + S t))` and the same for `k2`; its `κ₀`
+input is (c3d4a)'s `kappa0_from`. The threshold `t0`
 exists only `merely` (`Archimedean.archimedes_inv` is truncated), so
 take it inside a proof of a proposition.
+
+**Landed (c3d4a)** 2026-11-01: `DeepLearning/StageIncrement`,
+`StageKappa0`, eq. 73. `inc_norm_le` splits `r(t+1) - r(t)` by eq. 86
+(`stage_res_step`) into `‖∇L‖/L + wh_norms/t + κ₁(t)`, with `q_lin_le`
+from `iter_ln_prod_ge_x`; `inc_sq_le` squares it by `sq_sum3_le`. In
+`StageKappa0`'s section (an `L`-smooth `f ≥ 0` for `loss_grad X dl`,
+`0 < L`, and an integer `t0` with levels `r ≤ Ms` at `INR t0` at least
+1): `kappa0_from s hs T` bounds `Σ_{t<T} ‖r(S (t0 + S t)) - r(t0 + S
+t)‖²` by `3 (2 f(w0)/L + wh_norms² s + K²)`, `K = kappa1_bound (INR
+t0)`, `s` from `InverseSquares.inverse_squares_summable`. For
+(c3d4b), `residual_sq_le_kappa`'s `hinc` wants `r' (S t) - r' t`: with
+`r' t := r (t0 + S t)`, rewrite `t0 + S (S t)` to `S (t0 + S t)` by
+`nat_add_succ_r`. `levels_from` lifts the levels at `t0` to `t0 + S
+t`; `kappa1_nonneg` takes unused `mup mum` (pass `1 1 Rlt_0_1
+Rlt_0_1`).
 
 **Checked against.** The AFP entry *Sigmoid_Universal_Approximation*,
 p. 25 (rendered); arXiv 2512.03635v1, Lemma 6.1 and Theorem 6.2, p. 7
