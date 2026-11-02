@@ -651,6 +651,18 @@ step 3 on the truncations `trunc (k - c) n` of
 `Measure/IntegrableTruncation` (`trunc_risk_le`) and `Integral`'s
 `lintegral_sup_seq` (`risk_lintegral_le`), so `CondExpL2` is not used.
 (b2) starts at step 4.
+(b2) landed 2026-11-01: `Statistics/DensityVersion` (`cond_exp_of_density`:
+a version under `ν` is one under `g · ν` for `G`-measurable `g ≥ 0`,
+`k g ∈ L¹(ν)` proved by truncating `g` against `sgn k`) and
+`Statistics/DominatedSufficiency` (`IsSufficientSigma`, the easy
+direction `sufficient_of_density` and `sufficient_of_density_factor` with `h`
+integrable, and `density_of_sufficient` for a family dominated by one
+of its members, through `radon_nikodym` on `G` and
+`Measure/MeasureAgree`). (b3) is the general converse: by the
+Halmos–Savage lemma, a family dominated by a σ-finite measure is
+equivalent to `λ = Σ cᵢ P_θᵢ`; a common version is then a version under
+`λ` (sum the defining identities over `i`), and `density_of_sufficient`'s
+proof applies with `λ` in place of `mu θ₀`.
 
 **Checked against.** Gentle pp. 222 and 264 (text); Lehmann and Casella
 not read; Halmos–Savage from memory; the statements typechecked at
