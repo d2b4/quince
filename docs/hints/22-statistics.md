@@ -1258,6 +1258,20 @@ Still open, as row (b): step 4, part (iii); note that it holds only
 off `{p₁ = c p₀}` (on the tie set a most powerful test may randomise
 differently), which Gentle's printed (iii) omits.
 
+**Landed (b)** 2026-11-02: `Statistics/NeymanPearsonUnique`
+(`np_product_split`, `integrable_np_product`, `np_gap_integral`,
+`np_product_integral_zero`, `np_unique`, `np_unique_power`,
+`np_unique_level`), step 4 of the route, and
+`Statistics/NeymanPearsonLaws` (`np_dominating`, `IsLawDensity`,
+`law_density_exists`, `np_densities_exist`, `law_density_expectation`,
+`integrable_law_density`, `neyman_pearson_laws`, `np_unique_laws`), with
+`ae_zero_of_integral` added to `Measure/IntegralAE`. (iii) is stated for
+a test of level at most `δ`'s and power at least `δ`'s, and concludes
+`φ = δ` `μ`-a.e. where `p₁ ≠ c p₀`; for `c > 0` it also has `δ`'s level.
+The densities over `P₀ + P₁` come merely, under `HasTrChoice 0 nat`, as
+`radon_nikodym` gives them. Lehmann and Romano still not read. Gentle
+p. 518 re-read (rendered page) on 2026-11-02.
+
 ## The normal family
 
 **Statements.** Gentle, section 2.9.1 (p. 186): the `d`-variate normal

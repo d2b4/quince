@@ -4,7 +4,9 @@
     null sets, and vanishes almost everywhere. Conversely the real
     integral, integrability, [Lᵖ] membership and the [Lᵖ] integral and
     norm all respect almost-everywhere equality. Together: for [0 < p],
-    [‖f‖ₚ = 0] exactly when [f = 0] almost everywhere.
+    [‖f‖ₚ = 0] exactly when [f = 0] almost everywhere, and a
+    non-negative integrable map of integral [0] vanishes almost
+    everywhere.
 
     Original; Folland, *Real Analysis*, Proposition 2.16 and Theorem
     6.7 (the identification of functions equal almost everywhere), for
@@ -187,5 +189,19 @@ Section IntegralAE.
   Corollary lp_norm_of_ae_zero (p : R) (f : X -> R) (h : ae_eq mu f (fun _ => 0))
     : lp_norm mu p f = 0.
   Proof. rewrite (lp_norm_ae_eq p f _ h). exact (lp_norm_zero mu p). Qed.
+
+  (** A non-negative integrable map of integral [0] vanishes almost
+      everywhere: [p = 1] above. *)
+  Corollary ae_zero_of_integral (f : X -> R) `{!IsIntegrable mu f}
+    (hf : forall x, 0 ≤ f x) (z : integral mu f = 0)
+    : ae_eq mu f (fun _ => 0).
+  Proof.
+    pose proof (islp_one_of_integrable mu f).
+    apply (ae_zero_of_lp_integral 1 Rlt_0_1 f).
+    rewrite lp_integral_one.
+    assert (e : (fun x => Rabs (f x)) = f)
+      by (apply path_forall; intro x; exact (Rabs_pos_eq _ (hf x))).
+    rewrite e. exact z.
+  Qed.
 
 End IntegralAE.

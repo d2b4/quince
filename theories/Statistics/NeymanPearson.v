@@ -19,7 +19,9 @@
     PDF ©2000–2025), Theorem 7.1 (p. 518), part (ii), read for the
     statement, whose proof the PDF leaves blank; the proof is the
     pointwise argument above. Part (iii), that a test as powerful as
-    [δ] agrees with it almost everywhere, is not proved here.
+    [δ] agrees with it almost everywhere off the tie set, is
+    Statistics/NeymanPearsonUnique; densities for two arbitrary laws are
+    Statistics/NeymanPearsonLaws.
 
     Contents:
     1. Tests and the Neyman–Pearson test
