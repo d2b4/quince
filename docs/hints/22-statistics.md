@@ -265,6 +265,18 @@ held, with the plateau built from `Probability/Ramp`'s `ramp` (which has
 indicators, and `LimitOrder.Un_cv_ge_const` passes to the limit along
 `distribution_right_continuous`.
 
+**Landed (c1)** 2026-11-01: `Analysis/DiagonalSubsequence`
+(`diagonal_stage`, `diagonal_stage_factor`, `diagonal`, `diagonal_subsequence`) and
+`Statistics/HellySelection` (`helly_index`, `helly_grid`,
+`helly_limit`, `helly_selection`). Row (c) is split into (c1) Helly,
+(c2) the quantile measure (step 6), (c3) the truncation bound and
+tightness (step 7) and (c4) the continuity theorem (step 8). Step 5
+went as planned with no `merely` and no `HasTrChoice`: the limit is an
+infimum by `Completeness.completeness` and `IntervalCover.lub_approx`,
+as for `Urysohn.dyadic_inf`. The theorem also gives `|G| ≤ M` and
+right-continuity of `G` (ε–δ, under `merely`), which (c2) and (c4)
+need; the `F n` need not be right-continuous.
+
 **Checked against.** AHS arXiv 1405.7012v3, pp. 26–31 (LaTeX source
 and PDF text; p. 30 rendered); Gentle p. 88 (text);
 steps 3, 4 and 6 are this hint's routes, and step 7's bound is from
