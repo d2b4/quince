@@ -1239,6 +1239,14 @@ entry when the tool is fixed so that the trap is gone.
   classes and fails with "Unable to satisfy the following constraints"
   over the unfolded `match` of `≤`. Write `Overture.transitivity a b`
   (2026-10-24, `Measure/SigmaFiniteWeight`).
+- 2026-11-02: `Overture.transitivity` on two `≤` facts in `[0, ∞]`
+  fails with "Could not find an instance for Overture.Transitive le"
+  unless the file imports `Hierarchy/Orders`, which turns
+  `ispartialorder_ennreal` into the instance. In a file that also
+  imports Stdlib's `Setoid` (`Measure/MeasureSum`'s first draft),
+  `apply (antisymmetry (≤))` fails with "Unable to unify Type with
+  Prop": Stdlib's `antisymmetry` shadows HoTT's. Drop the Stdlib
+  import when nothing needs it (`linarith` does not).
 - `exfalso` turns the goal into `Logic.False`, which a term of type
   `Empty` does not prove ("has type Empty while it is expected to have
   type Logic.False"). Use `apply Empty_rec` instead, or end with
