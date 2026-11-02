@@ -110,6 +110,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Analysis/CosZero.v` | original over `Analysis/TrigIdentities`, `MeanValue` and `IntermediateValue`, under `ExcludedMiddle` [51] |
 | `theories/Analysis/Tan.v` | original over `Analysis/CosZero`, `Reciprocal`, `IntegrationRules` and `Pi`, under `ExcludedMiddle` [51]; `cos_pi`, `sin_pi` added 2026-10-21 |
 | `theories/Analysis/Arctan.v` | original over `Analysis/Tan`, under `ExcludedMiddle` [51] |
+| `theories/Analysis/CosPi.v` | original over `Analysis/Tan`, `TrigIdentities` and `IntermediateValue`, under `ExcludedMiddle`; `cos` strictly decreasing on `[0, π]` and taking there every value |
 | `theories/Analysis/GammaNat.v` | original over `Analysis/ImproperExp`, `ExpPolyDecay` and `IntegrationRules`, under `ExcludedMiddle` [52] |
 | `theories/Analysis/ImproperLeft.v` | original over `Analysis/Improper` and `ImproperComparison`, the comparison under `ExcludedMiddle` [53] |
 | `theories/Analysis/ImproperPower.v` | original over `Analysis/ImproperLeft`, `Rpower` and `FTC`, the integrals under `ExcludedMiddle` [53] |

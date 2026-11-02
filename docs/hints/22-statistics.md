@@ -238,6 +238,25 @@ value of `u` on the interval (intermediate value theorem). So
 Check first that `stone_weierstrass`'s universes accept a subtype of
 `R` (ExpSpan's note at `exp_span_dense`).
 
+**Landed (b2)** 2026-11-01: `Analysis/CosPi` (`cos_pi_minus`,
+`cos_decreasing_pi`, `cos_value_pi`), `Statistics/CharFnInterval`
+(`approx_poly_cos`, `ucos_value`) and `Statistics/CharFnCompact`
+(`compact_support_bounded`, `expectation_near_poly`,
+`char_fn_eq_compact`). The plan above held, with `c = π / (2 (M + 1))`
+on `[-(M + 1), M + 1]` and `M = |L| + M₁ + M₂`; `stone_weierstrass`
+took the subtype of `R` with the compactness term inline. Plan for
+(b3): for `x`, `h > 0` and `ε`, take `M` from `tail_small` for `Q₁`
+with `-M < x`, and `g y = max 0 (min 1 (min (y + M + 1) ((x + h - y) / h)))`,
+continuous and zero outside `[-(M + 1), x + h]`. Then
+`F₁(x) - ε ≤ E₁ g` (`g = 1` on `[-M, x]`) and `E₂ g ≤ F₂(x + h)`
+(`g ≤ 1` and zero beyond `x + h`), so `F₁(x) ≤ F₂(x + h) + ε`; let
+`h = 1/(n+1)` with `DistributionFunction.distribution_right_continuous`,
+and swap the laws. Bounding `E g` by `Q` of a set goes through
+`expectation_rind` and a monotonicity of `expectation` (not looked
+for); the continuity of `max` and `min` at a point was not found in
+`Analysis/Continuity`, which has `continuity_pt_minus`, and `max a b =
+(a + b + |a - b|) / 2` may be the way.
+
 **Checked against.** AHS arXiv 1405.7012v3, pp. 26–31 (LaTeX source
 and PDF text; p. 30 rendered); Gentle p. 88 (text);
 steps 3, 4 and 6 are this hint's routes, and step 7's bound is from
