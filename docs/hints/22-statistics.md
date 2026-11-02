@@ -1084,6 +1084,36 @@ batch in `Probability/`; (b2) steps 2–4, one batch.
 (text); Cramér's conditions and van der Vaart's Theorem 5.41 from
 memory; the statements typechecked at `05b6a89`.
 
+**Landed (b1)** 2026-11-02: `Probability/LindebergIid`
+(`integrable_identical`, `scaled_tail`, `lindeberg_iid`),
+`Probability/LindebergLevy` (`lindeberg_clt_weak`,
+`measurable_div_div`, `lindeberg_levy`) and `Statistics/ScoreNormal`
+(`sample_score_expectation`, `sample_score_integrable`, `score_clt`).
+Departures:
+
+- No `law_normal_scale`: `score_clt` and `lindeberg_levy` divide by
+  `σ √(n + 1)` and converge to `N(0, 1)`, so (b2) should state
+  `√(n I) (θ̂ₙ - θ₀) → N(0, 1)`, the standardised form, and needs no
+  equality of measures. `Analysis/ImproperSubstitution` exists if the
+  scaled form is wanted later.
+- Identical distribution is `IdenticalLaws` (measurable sets) and
+  independence `IndependentSeq`, from `Probability/IndependentSample`,
+  not the hint's `law P (g k) = law P (g 0)`.
+- `lindeberg_iid` takes `f k / √(n + 1)`; `lindeberg_levy` applies it to
+  `f k / σ`. `ScoreNormal` assumes `p θ₀` and `score p p' θ₀`
+  measurable, as `IsRegularModel` gives only `p'`.
+- Universes: `lindeberg_clt` (so `lindeberg_clt_weak`) refuses a
+  measurability proof of the array built by `measurable_real_mult` from
+  the ambient σ-algebra; compose with the given `hm k` by
+  `measurable_compose` (`lindeberg_levy`, `score_clt`).
+
+For (b2): `ScoreNormal.score_clt` is step 1. `WaldSample.sample_average_cv`
+gives step 2, but its hypotheses are `PairwiseIndependentObs` and equal
+pushforwards on every subset, while `score_clt` takes `IndependentSeq`
+and `IdenticalLaws` (measurable sets only); assume both forms, or
+bridge them first (not checked whether Quince has the bridge). `Slutsky`
+has `slutsky_plus` and `slutsky_mult` for step 4.
+
 ## The Neyman–Pearson lemma
 
 **Statements.** Gentle, Theorem 7.1 (p. 518; no proof in the draft):

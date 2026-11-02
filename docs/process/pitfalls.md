@@ -214,6 +214,14 @@ entry when the tool is fixed so that the trap is gone.
 
 ## Universes
 
+- 2026-11-02: `Probability/Lindeberg.lindeberg_clt`, and so
+  `LindebergLevy.lindeberg_clt_weak`, refuses a proof of
+  `forall m k, IsMeasurableMap (F m k)` built by `measurable_real_mult`
+  (or `exact _`) from the ambient σ-algebra: "Universe inconsistency",
+  or "Unable to satisfy ?H1 (preimage ...) <= H1 (preimage ...)". The
+  same measurability built by `measurable_compose (f k) g` from the
+  given `hm k` is accepted (`LindebergLevy.lindeberg_levy`,
+  `Statistics/ScoreNormal.score_clt`).
 - 2026-11-02: in `Statistics/WaldConsistency.wald_separation`,
   `pose (Q := fun (i : Unit + WaldBall) w n => match i with ... end)`
   and then `eventually_as_list P Q hQ l`, with `l` the finite subcover
