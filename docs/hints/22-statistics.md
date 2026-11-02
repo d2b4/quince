@@ -206,6 +206,18 @@ with `Q (|x| > M)` small by `left_tail` and `right_tail`, then
 Lipschitz bound from the mean value theorem and `|sin| ≤ 1`
 (`sin_abs_le`).
 
+**Landed (a2)** 2026-11-01: `char_fn_re_continuous` and
+`char_fn_im_continuous`, through `expectation_scale_continuous` (any
+continuous, 1-Lipschitz `g` with `|g| ≤ 1`), `tail_small` (an `M ≥ 0`
+with `Q (|x| > M) < ε`, from `left_tail`, `right_tail` and
+`prob_abs_gt_le` at `M = hi - lo`) and `cos_lipschitz`, `sin_lipschitz`
+(from `lipschitz_of_deriv`: `x ± g x` nondecreasing by
+`MeanValue.increasing_of_deriv`, no mean value theorem needed).
+`LebesgueExpectation.expectation_dist_le` gives
+`|E Y - E Z| ≤ E D` from a pointwise bound, which is the whole
+integral step. With `Analysis/Complex` imported, a bare `2 * 1 = 2`
+elaborates in `C`; write `(2 : R)`.
+
 **Checked against.** AHS arXiv 1405.7012v3, pp. 26–31 (LaTeX source
 and PDF text; p. 30 rendered); Gentle p. 88 (text);
 steps 3, 4 and 6 are this hint's routes, and step 7's bound is from

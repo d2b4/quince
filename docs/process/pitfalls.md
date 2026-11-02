@@ -167,6 +167,10 @@ entry when the tool is fixed so that the trap is gone.
   in `hierarchy_scope`, but a numeral that is a whole side of `=`, or
   cast to a carrier that is a variable, still reads as `idpath`: write
   `x = (1 : R)` or `(x = 1)%hierarchy` there (2026-10-21).
+- With `Analysis/Complex` imported, an equation between numerals
+  alone, such as `assert (z : 2 * 1 = 2) by ring_paths`, can elaborate
+  in `C` and fail to unify with the goal in `R`; cast one numeral,
+  `(2 : R) * 1 = 2` (`Statistics/CharacteristicFunction`, 2026-11-01).
 - `o` is the composition notation, so `fun o => ...` does not parse,
   and a variable cannot be named `o` (2026-10-21).
 - `a - b` is notation for `a + - b`, and `/` for `x * / y`; a rewrite
