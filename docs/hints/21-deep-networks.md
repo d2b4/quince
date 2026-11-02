@@ -320,6 +320,20 @@ vector of `X` (`st_wh_max_margin`, stage 0 has every point).
 so the direction needs a variant for `C₁ ln ln t + C` (the ratio
 `ln ln t / ln t → 0`).
 
+**Landed (c3d4c1)** 2026-11-01: `DeepLearning/StageLogLog`. With
+`S Ms` stages, `rho3_eq` splits off `ŵ₀ ln t` per coordinate by
+`sum_range_shift`; `iter_ln_le_lnln` is `iter_ln_level_le t 2 m`, and
+the hypothesis is stated with `r <= S (S m)`, since `m + 2` does not
+reduce. Levels at any `t > t_thr` come from `levels_thr` and
+`iter_ln_mono`. `theorem3_loglog_stop` takes `Fin (S N)` so that
+`stop_stage` is not `0` (`neq_nat_zero_succ`). For (c3d4c2): from
+`‖w(t) - ŵ ln t‖ ≤ A ln ln t + C` for `t > T`, adapt
+`ImplicitBias.direction_of_bounded_residual`, whose proof uses only
+`unit_sub_le`, `norm_sub_abs_le`, `unit_scalar` and `‖w‖ ≥ ‖ŵ‖ ln t - D`
+with `D` constant. It needs `D(t)/ln t → 0`; `ln y ≤ 2√y` (from
+`ln √y ≤ √y`) or `exp z ≥ z²/2` gives `ln ln t / ln t → 0`.
+`ŵ ≠ 0` for a nonempty dataset, from its margin constraint.
+
 **Checked against.** The AFP entry *Sigmoid_Universal_Approximation*,
 p. 25 (rendered); arXiv 2512.03635v1, Lemma 6.1 and Theorem 6.2, p. 7
 (rendered); Costarelli and Spigler not read (closed); the statements
