@@ -170,7 +170,7 @@ entry when the tool is fixed so that the trap is gone.
 - With `Analysis/Complex` imported, an equation between numerals
   alone, such as `assert (z : 2 * 1 = 2) by ring_paths`, can elaborate
   in `C` and fail to unify with the goal in `R`; cast one numeral,
-  `(2 : R) * 1 = 2` (`Statistics/CharacteristicFunction`, 2026-11-01).
+  `(2 : R) * 1 = 2` (`Statistics/CharFnContinuity`, 2026-11-01).
 - `o` is the composition notation, so `fun o => ...` does not parse,
   and a variable cannot be named `o` (2026-10-21).
 - `a - b` is notation for `a + - b`, and `/` for `x * / y`; a rewrite

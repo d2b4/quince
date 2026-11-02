@@ -206,8 +206,9 @@ with `Q (|x| > M)` small by `left_tail` and `right_tail`, then
 Lipschitz bound from the mean value theorem and `|sin| ≤ 1`
 (`sin_abs_le`).
 
-**Landed (a2)** 2026-11-01: `char_fn_re_continuous` and
-`char_fn_im_continuous`, through `expectation_scale_continuous` (any
+**Landed (a2)** 2026-11-01: `Statistics/CharFnContinuity`
+(`char_fn_re_continuous` and
+`char_fn_im_continuous`), through `expectation_scale_continuous` (any
 continuous, 1-Lipschitz `g` with `|g| ≤ 1`), `tail_small` (an `M ≥ 0`
 with `Q (|x| > M) < ε`, from `left_tail`, `right_tail` and
 `prob_abs_gt_le` at `M = hi - lo`) and `cos_lipschitz`, `sin_lipschitz`
@@ -217,6 +218,25 @@ with `Q (|x| > M) < ε`, from `left_tail`, `right_tail` and
 `|E Y - E Z| ≤ E D` from a pointwise bound, which is the whole
 integral step. With `Analysis/Complex` imported, a bare `2 * 1 = 2`
 elaborates in `C`; write `(2 : R)`.
+
+**Landed (b1)** 2026-11-01: `Statistics/CharFnPolynomial`
+(`cosine_sum`, `cosine_sum_mult`, `polyfun_cosine_sum`, `expectation_cosine_sum`,
+`char_fn_eq_polyfun_cos`). Row (b) is split: (b1) this, (b2) compactly
+supported `g`, (b3) distribution functions. Real frequencies in the
+`(a, k)` lists make products closed without `|k - j|`. Plan for (b2),
+replacing step 4's circle: for `g` continuous, `|g| ≤ B`, `g = 0`
+outside `[-L, L]`, and `ε`, take `M ≥ L` from `tail_small` for both
+laws, `K = M`, `P = 2 M + 1`, `u x = cos (π (x + K) / P)`. On the
+interval `[-K, P - K]` (`CompactInterval.compact_interval`, as a
+subtype by `CompactSubspace.compact_subspace`, as `DeepLearning/ExpSpan`
+does for a box), the algebra `{q ∘ u | IsPolyFun q}` contains the
+constants and separates points (`u` strictly decreasing there), so
+`stone_weierstrass` gives `q` with `|q (u x) - g x| ≤ ε` on the
+interval. Off it `|x| ≥ M` and `|q (u x)| ≤ B + ε`, since `u x` is a
+value of `u` on the interval (intermediate value theorem). So
+`|E₁ g - E₂ g| ≤ 2 ε + 2 (2 B + ε) ε` by `char_fn_eq_polyfun_cos`.
+Check first that `stone_weierstrass`'s universes accept a subtype of
+`R` (ExpSpan's note at `exp_span_dense`).
 
 **Checked against.** AHS arXiv 1405.7012v3, pp. 26–31 (LaTeX source
 and PDF text; p. 30 rendered); Gentle p. 88 (text);
