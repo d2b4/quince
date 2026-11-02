@@ -987,6 +987,13 @@ entry when the tool is fixed so that the trap is gone.
 
 ## Other tactics
 
+- 2026-11-01: `S m + 1` (HoTT's `nat_add`) is not convertible to
+  `S (S m)` for a variable `m`, since `nat_add` recurses on its first
+  argument; and `change (sum_range f (S (S m))) with (...)` on a goal
+  holding `sum_range f (S m + 1)` ran without error and left the goal
+  as it was. Rewrite `nat_add_comm (S m) 1` (`1 + S m` reduces), then
+  unfold the sum with an `assert (sp : ... = ...) by reflexivity` and
+  `rewrite sp` (`DeepLearning/StagePlusSeries`).
 - 2026-11-01: `cbn` on a goal or hypothesis with `n + m` over `nat`
   (HoTT's `nat_add`) unfolds it to `nat_iter n S m`, which
   `nat_add_succ_r` and the `leq` lemmas no longer match ("Found no

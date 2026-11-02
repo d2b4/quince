@@ -248,6 +248,27 @@ the `S_m` terms of `κ₂` summable; (c3d3b2c4b), the `S_m⁺` terms; and
 exp(-ν ln x)`; then `IteratedLogTerm.iter_log_series` with `m₀ = m`,
 `L = 1`, from `a ≥ iter_exp (m + 1)`.
 
+**Landed (c3d3b2c4b)** 2026-11-01: `DeepLearning/StagePlusSeries`.
+`plus_series`: from `a` with its levels `r ≤ Ms + 1` at least `1`,
+`Σ_{t<T} 2e^{-xₙᵀq(a + INR (S t))} ≤ plus_series_bound m i a`.
+`plus_q_levels` is `plus_q_lower` with `Σ_{l<m} ln∘ˡ⁺¹ t` and
+`θₙ ln∘ᵐ⁺¹ t` kept; `plus_exp_le` turns it into `e^{Dₙ}` times
+`iter_log_term (plus_nu m i) (S m + 1)`, where `shift_nu m θ c` is
+`(1, …, 1, θ, -c, -c, …)` by recursion on `m` (no decidable `<`), and
+`iter_log_term_exp` rewrites the product as `exp` of a sum
+(`prod_range_exp`). The sum then uses `IteratedLogTerm.iter_log_term_le`
+and `iter_ln_series_le` directly, not `iter_log_series`, so the bound
+is an explicit term and needs no `iter_exp` threshold. `S m + 1` is not
+convertible to `S (S m)`: rewrite `nat_add_comm (S m) 1` first, and
+unfold `sum_range` by an `assert ... by reflexivity`, since `change`
+silently left the goal alone. For (c3d3b2c4c): `kappa2 (a + INR (S t))`
+splits by `sum_range_swap` and `StageGradSplit.sum_range_fin_swap`
+into the `supp_series` and `plus_series` sums (an `if` per point,
+bounded by its branch); `StageResidual.kappa1_series` sums `κ₁`;
+`grad_part_le_large` holds at integers past `exp∘^{Ms+1}(a)`, so take
+an integer `t₀` above the tower and `a := INR t₀`, with
+`INR (t₀ + S t) = a + INR (S t)`; then `stage_res_inner_le`.
+
 **Checked against.** The AFP entry *Sigmoid_Universal_Approximation*,
 p. 25 (rendered); arXiv 2512.03635v1, Lemma 6.1 and Theorem 6.2, p. 7
 (rendered); Costarelli and Spigler not read (closed); the statements
