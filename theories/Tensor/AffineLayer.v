@@ -1,6 +1,7 @@
 (** The gradient of a loss through an affine layer [x ↦ W x + b], with
-    [W] an [m × n] matrix. Let [ℓ : Rᵐ → R] have gradient [δ] at
-    [W x + b]. Then in the input the gradient is [Wᵀ δ], in the bias it
+    [W] an [m × n] matrix. Two affine maps compose to the affine map
+    with weights [W₂ W₁] and bias [W₂ b₁ + b₂]. Let [ℓ : Rᵐ → R] have
+    gradient [δ] at [W x + b]. Then in the input the gradient is [Wᵀ δ], in the bias it
     is [δ], and in the weights, an array of shape [[m; n]] differentiated
     as in Tensor/ArrayGradient, it is the outer product [δ xᵀ], with
     entry [δᵢ xⱼ] at [(i, j)]. Each is the gradient of [ℓ] composed with
@@ -69,6 +70,18 @@ Example affine_weights_map_at {m n : nat} (x : fvec (R := R) n)
 Section Layer.
 
   Context `{Funext}.
+
+  (** Two affine maps compose to one: [W₂ (W₁ x + b₁) + b₂ = (W₂ W₁) x + (W₂ b₁ + b₂)]. *)
+  Lemma affine_affine {n k m : nat} (W1 : matrix (R := R) k n) (b1 : fvec (R := R) k)
+    (W2 : matrix (R := R) m k) (b2 : fvec (R := R) m) (x : fvec (R := R) n)
+    : affine W2 b2 (affine W1 b1 x) = affine (matrix_mult W2 W1) (matrix_apply W2 b1 + b2) x.
+  Proof.
+    unfold affine. rewrite matrix_apply_plus, matrix_apply_mult.
+    apply path_forall; intro i.
+    change (matrix_apply W2 (matrix_apply W1 x) i + matrix_apply W2 b1 i + b2 i
+            = matrix_apply W2 (matrix_apply W1 x) i + (matrix_apply W2 b1 i + b2 i)).
+    ring_paths.
+  Qed.
 
   (** * 2. The gradients in the input and the bias *)
 

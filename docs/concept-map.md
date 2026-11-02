@@ -1108,18 +1108,5 @@ None open.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-- **S16-9** (seventh review of section 16, 2026-11-02):
-  the composition law of `Tensor/AffineLayer`'s `affine`,
-  `affine W2 b2 (affine W1 b1 x) = affine (W2 W1) (W2 b1 + b2) x`, is
-  proved as `affine_affine` in `DeepLearning/Feedforward`, two layers
-  above the file that defines `affine` and that could state it with its
-  own imports (`MatrixRing.matrix_apply_plus`, `matrix_apply_mult`);
-  the porting workflow puts a helper lemma in the lowest layer that can
-  state it. Fixing it gains the law beside `affine`, where a search of
-  `Tensor/` finds it, and keeps the next user of affine maps outside
-  `DeepLearning/` from proving it again. Only `Feedforward`'s
-  `ffnet_pre_eval` uses it, and `ffnet_comp_eval` through it. Fix (one
-  batch, statement unchanged): move `affine_affine` into section 1 of
-  `AffineLayer` under a `Funext` context, drop it from `Feedforward`,
-  and update both headers.
+None open.
 

@@ -4,8 +4,8 @@
     family indexed by its input and output widths, so that the widths of
     consecutive layers agree by construction. Composing two networks
     merges the last affine map of the first into the first affine map of
-    the second, so the depth of the composite is the sum of the depths
-    less one. A network of one hidden layer with one output is a sum of
+    the second, by the composition law of Tensor/AffineLayer, so the
+    depth of the composite is the sum of the depths less one. A network of one hidden layer with one output is a sum of
     neurons [aⱼ σ(wⱼ · x + bⱼ) + c], and the sum of two such networks is
     one, with the hidden units of both. A bound on the width of every
     hidden layer passes to composites. ReLU is the positive part
@@ -191,17 +191,6 @@ Qed.
 Section Networks.
 
   Context `{Funext}.
-
-  Lemma affine_affine {n k m : nat} (W1 : matrix (R := R) k n) (b1 : fvec (R := R) k)
-    (W2 : matrix (R := R) m k) (b2 : fvec (R := R) m) (x : fvec (R := R) n)
-    : affine W2 b2 (affine W1 b1 x) = affine (matrix_mult W2 W1) (matrix_apply W2 b1 + b2) x.
-  Proof.
-    unfold affine. rewrite matrix_apply_plus, matrix_apply_mult.
-    apply path_forall; intro i.
-    change (matrix_apply W2 (matrix_apply W1 x) i + matrix_apply W2 b1 i + b2 i
-            = matrix_apply W2 (matrix_apply W1 x) i + (matrix_apply W2 b1 i + b2 i)).
-    ring_paths.
-  Qed.
 
   Lemma ffnet_pre_eval (sigma : R -> R) {n k m : nat} (W1 : matrix (R := R) k n)
     (b1 : fvec (R := R) k) (N2 : ffnet k m) (x : fvec (R := R) n)
