@@ -1468,6 +1468,19 @@ and `|det A| = |det Σ|^{1/2}`, and `Π φ(yᵢ) = (2π)^{-d/2} e^{-|y|²/2}`.
 The universe pitfalls of 2026-11-02 under "Universes" in
 docs/process/pitfalls.md apply to every integral over `lebesgue_vec`.
 
+**Landed (d2b1)** 2026-11-02: the row (d2b) was split into (d2b1), the
+density of `μ + A Z`, and (d2b2), its closed form. (d2b1) is
+`Statistics/GaussianVector` (`vec_affine`, `gauss_affine`,
+`std_normal_vec d = vec_density (fun _ => normal 0 1) d`,
+`affine_density B μ x = |det B| φ_d(B (vec_shift μ x))`,
+`gaussian_vector_density`): for `matrix_inverse A B` and measurable
+`E`, `pmeasure P (preimage (gauss_affine A μ Z) E) = with_density
+(lebesgue_vec d) (affine_density B μ) E`. For (d2b2): rewrite
+`affine_density` pointwise; `Π φ(yᵢ) = (2π)^{-d/2} e^{-|y|²/2}` is a
+`prod_fin` identity, `|B v|² = vᵀ Bᵀ B v = vᵀ Σ⁻¹ v` with `Σ = A Aᵀ`,
+and `|det B| = |det Σ|^{-1/2}` from `DetMult.det_mult` and
+`Determinant.det_transpose`; no measure theory is needed.
+
 **Checked against.** Gentle pp. 24, 57, 59, 60, 186, 430–432 and 841 (text; pp. 24, 59, 60, 430
 and 841 rendered); step 4's route is this hint's; Casella and Berger
 not read; the statements typechecked at `05b6a89`.
