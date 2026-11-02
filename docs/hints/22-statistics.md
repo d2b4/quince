@@ -663,6 +663,17 @@ Halmos–Savage lemma, a family dominated by a σ-finite measure is
 equivalent to `λ = Σ cᵢ P_θᵢ`; a common version is then a version under
 `λ` (sum the defining identities over `i`), and `density_of_sufficient`'s
 proof applies with `λ` in place of `mu θ₀`.
+(b3) was split 2026-11-02. (b3a) landed: `Statistics/HalmosSavage`
+(`halmos_savage`: a sequence `θᵢ` whose common null sets are null for
+every member, for a σ-finite dominating `ν`; members finite, `Th` a set
+and inhabited). (b3b) remains: a countable sum of measures
+`λ = Σ 2⁻ⁱ P_θᵢ / (1 + P_θᵢ ⊤)` (a measure, with
+`∫ f dλ = Σ cᵢ ∫ f dP_θᵢ` for `f ≥ 0`, by the approximation pattern of
+`Measure/MeasurePlus`); common versions clamped to `[0, 1]`
+(`IntegrableSets.ae_nonneg_of_sets` gives `0 ≤ k ≤ 1` a.e. under each
+member, `IntegralAE.integral_ae_eq` keeps the set integrals), so that
+they are versions under `λ`; then `density_of_sufficient`'s proof with
+`λ` for `mu θ₀`.
 
 **Checked against.** Gentle pp. 222 and 264 (text); Lehmann and Casella
 not read; Halmos–Savage from memory; the statements typechecked at
