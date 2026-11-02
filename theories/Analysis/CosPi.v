@@ -11,19 +11,19 @@
     2. Examples
 
     Layer: Analysis.
-    Dependencies: Analysis Tan, Pi, CosZero, IntermediateValue,
+    Dependencies: Analysis TrigBounds, Tan, Pi, CosZero, IntermediateValue,
     ExtremeValue, TrigIdentities, TrigDerivative, TrigSeries, Continuity;
-    Numbers Linarith; Reals Axioms, Derived, Ring, Order, Inequalities;
-    Hierarchy Operations, Notations; HoTT Basics, Types, ExcludedMiddle.
+    Numbers Linarith; Reals Axioms, Derived, Ring, Order, Inequalities,
+    AbsTriangle; Hierarchy Operations, Notations; HoTT Basics, Types, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Continuity TrigSeries TrigIdentities TrigDerivative CosZero
-  ExtremeValue IntermediateValue Pi Tan.
+  ExtremeValue IntermediateValue Pi Tan TrigBounds.
 
 Local Open Scope hierarchy_scope.
 
@@ -62,9 +62,8 @@ Section CosPi.
   Lemma cos_value_pi (t : R) : {s : R & ((0 ≤ s) * (s ≤ pi) * (cos s = cos t))%type}.
   Proof.
     pose proof pi_pos.
-    (* [- 1 ≤ cos t], as [- cos t = cos (π - t) ≤ 1]. *)
-    pose proof (cos_le_1 t) as hi. pose proof (cos_le_1 (pi - t)) as lo.
-    rewrite cos_pi_minus in lo.
+    pose proof (cos_le_1 t) as hi.
+    pose proof (Rabs_opp_le (cos t)) as lo. pose proof (cos_abs_le t).
     refine (ivt_value_rev cos 0 pi (cos t) (Rlt_le_incl _ _ pi_pos)
               (fun x _ _ => continuity_pt_cos x) _ _).
     - rewrite cos_0. exact hi.

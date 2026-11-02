@@ -30,7 +30,7 @@
     Dependencies: Statistics CharacteristicFunction; Probability
     LebesgueExpectation, ProbabilityMeasure; Measure Integrable,
     MeasurableReal, Borel, MeasurableMap, SigmaAlgebra; Analysis PolyFun,
-    TrigDerivative, TrigIdentities, TrigSeries, Complex, Continuity; Numbers Linarith;
+    TrigBounds, TrigDerivative, TrigIdentities, TrigSeries, Complex, Continuity; Numbers Linarith;
     Reals Axioms, Derived, Ring, Order, Inequalities; Hierarchy List,
     Operations, Notations; HoTT Basics, Types, Truncations.Core, ExcludedMiddle.
 
@@ -41,7 +41,7 @@ From Quince.Hierarchy Require Import List Operations Notations.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Continuity Complex TrigSeries TrigIdentities TrigDerivative
-  PolyFun.
+  TrigBounds PolyFun.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel MeasurableReal Integrable.
 From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation.
 From Quince.Statistics Require Import CharacteristicFunction.

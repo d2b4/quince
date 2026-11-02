@@ -10,8 +10,8 @@
     [E (u v) = E u E v] for independent bounded [u], [v]
     (Probability/IndependentProduct). Under weak convergence,
     [φₙ(t) → φ(t)] for every [t] ([char_fn_weak]), as [cos (t ·)] and
-    [sin (t ·)] are bounded and continuous. Its continuity is in
-    Statistics/CharFnContinuity.
+    [sin (t ·)] are bounded and continuous (Analysis/TrigBounds). Its
+    continuity is in Statistics/CharFnContinuity.
 
     Original, following Avigad, Hölzl and Serafin, "A formally verified
     proof of the central limit theorem", arXiv 1405.7012v3, section 4.2,
@@ -30,7 +30,7 @@
     Dependencies: Probability WeakConvergence, IndependentProduct,
     IndependentSimple, Independence, LebesgueExpectation, RandomVariable,
     ProbabilityMeasure; Measure Integrable, MeasurableReal, Borel,
-    MeasurableMap, SigmaAlgebra; Analysis TrigDerivative, TrigIdentities,
+    MeasurableMap, SigmaAlgebra; Analysis TrigBounds, TrigDerivative, TrigIdentities,
     TrigSeries, ComplexModulus, Complex, Sqrt, Continuity, Sequences;
     Numbers Linarith; Reals Axioms, Derived, Ring, Order, Inequalities,
     Abs, AbsTriangle; Hierarchy Operations, Notations; HoTT Basics,
@@ -43,7 +43,7 @@ From Quince.Hierarchy Require Import Operations Notations.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences Continuity Sqrt Complex ComplexModulus TrigSeries
-  TrigIdentities TrigDerivative.
+  TrigIdentities TrigDerivative TrigBounds.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel MeasurableReal Integrable.
 From Quince.Probability Require Import ProbabilityMeasure RandomVariable LebesgueExpectation
   Independence IndependentSimple IndependentProduct WeakConvergence.
@@ -58,27 +58,6 @@ Section CharFn.
   Context `{Univalence} `{ExcludedMiddle}.
 
   (** * 1. Bounded trigonometric functions *)
-
-  Lemma cos_abs_le (y : R) : Rabs (cos y) ≤ 1.
-  Proof.
-    rewrite <- sqrt_1. apply abs_le_sqrt.
-    pose proof (sin2_cos2 y). pose proof (Rle_0_sqr (sin y)). linarith.
-  Qed.
-
-  Lemma sin_abs_le (y : R) : Rabs (sin y) ≤ 1.
-  Proof.
-    rewrite <- sqrt_1. apply abs_le_sqrt.
-    pose proof (sin2_cos2 y). pose proof (Rle_0_sqr (cos y)). linarith.
-  Qed.
-
-  (** [x ↦ g (t x)] is continuous where [g] is. *)
-  Lemma continuity_pt_scale (g : R -> R) (cg : forall y, continuity_pt g y) (t x : R)
-    : continuity_pt (fun x => g (t * x)) x.
-  Proof.
-    refine (continuity_pt_comp (fun x => t * x) g x _ (cg _)).
-    exact (continuity_pt_mult (fun _ => t) idmap x (continuity_pt_const t x)
-             (continuity_pt_id x)).
-  Qed.
 
   Lemma measurable_cos_scale (t : R) : IsMeasurableMap (fun x : R => cos (t * x)).
   Proof.

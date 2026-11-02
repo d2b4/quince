@@ -4,8 +4,8 @@
     choose [M] with [Q (|x| > M) < ε/4] from the distribution function's
     tails ([tail_small]); on [|x| ≤ M],
     [|cos (s x) - cos (t x)| ≤ |s - t| M], as [cos] and [sin] are
-    1-Lipschitz ([cos_lipschitz], [sin_lipschitz], from
-    [abs_increment_le]), and beyond [M] the difference is at
+    1-Lipschitz (Analysis/TrigBounds' [cos_lipschitz] and
+    [sin_lipschitz]), and beyond [M] the difference is at
     most [2] ([expectation_scale_continuous]).
 
     Original, following Avigad, Hölzl and Serafin, "A formally verified
@@ -13,17 +13,16 @@
     p. 26: [continuous_char], for the statement.
 
     Contents:
-    1. Lipschitz bounds
-    2. Tails
-    3. Continuity
-    4. Examples
+    1. Tails
+    2. Continuity
+    3. Examples
 
     Layer: Statistics.
     Dependencies: Statistics CharacteristicFunction; Probability Slutsky,
     WeakConverse, DistributionFunction, LebesgueExpectation,
     ProbabilityMeasure; Measure IndicatorReal, Integrable,
     MeasurableReal, Borel, MeasurableMap, SigmaAlgebra; Analysis
-    DerivativeBound, Derivatives, TrigDerivative, TrigSeries, Complex,
+    TrigBounds, Derivatives, TrigDerivative, TrigSeries, Complex,
     Continuity; Numbers
     Linarith; Reals Axioms, Derived, Ring, Order, Inequalities, Abs,
     AbsTriangle, Dist; Hierarchy Operations, Notations; HoTT Basics,
@@ -36,7 +35,7 @@ From Quince.Hierarchy Require Import Operations Notations.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Dist.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Continuity Complex TrigSeries TrigDerivative Derivatives
-  DerivativeBound.
+  TrigBounds.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel MeasurableReal Integrable
   IndicatorReal.
 From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation DistributionFunction
@@ -52,24 +51,7 @@ Section CharFnContinuity.
 
   Context `{Univalence} `{ExcludedMiddle}.
 
-  (** * 1. Lipschitz bounds *)
-
-  (** [cos] and [sin] are 1-Lipschitz, as their derivatives are bounded
-      by [1] ([abs_increment_le]). *)
-  Lemma cos_lipschitz (a b : R) : Rabs (cos a - cos b) ≤ Rabs (a - b).
-  Proof.
-    rewrite <- (Rmult_1_l (Rabs (a - b))).
-    refine (abs_increment_le cos (fun y => - sin y) 1 derivable_pt_lim_cos _ b a).
-    intro x. rewrite Rabs_Ropp. exact (sin_abs_le x).
-  Qed.
-
-  Lemma sin_lipschitz (a b : R) : Rabs (sin a - sin b) ≤ Rabs (a - b).
-  Proof.
-    rewrite <- (Rmult_1_l (Rabs (a - b))).
-    exact (abs_increment_le sin cos 1 derivable_pt_lim_sin cos_abs_le b a).
-  Qed.
-
-  (** * 2. Tails *)
+  (** * 1. Tails *)
 
   (** A probability measure puts less than [ε] beyond some [M]. *)
   Lemma tail_small (Q : (R -> HProp) -> R) `{!IsProbabilityMeasure Q} (eps : R) (he : 0 < eps)
@@ -85,7 +67,7 @@ Section CharFnContinuity.
     cbn in k |- *. linarith.
   Qed.
 
-  (** * 3. Continuity *)
+  (** * 2. Continuity *)
 
   (** [s ↦ E g (s x)] is continuous for a continuous, 1-Lipschitz [g]
       bounded by [1]: on [|x| ≤ M] the integrand moves by at most
@@ -162,7 +144,7 @@ Section CharFnContinuity.
 
 End CharFnContinuity.
 
-(** * 4. Examples *)
+(** * 3. Examples *)
 
 Section Examples.
 

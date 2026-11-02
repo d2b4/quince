@@ -213,7 +213,9 @@ continuous, 1-Lipschitz `g` with `|g| ≤ 1`), `tail_small` (an `M ≥ 0`
 with `Q (|x| > M) < ε`, from `left_tail`, `right_tail` and
 `prob_abs_gt_le` at `M = hi - lo`) and `cos_lipschitz`, `sin_lipschitz`
 (`DerivativeBound.abs_increment_le` at `B = 1`; its order of `x`
-and `y` already matches, so only `Rmult_1_l` is needed).
+and `y` already matches, so only `Rmult_1_l` is needed). Since S22-2
+these two, `cos_abs_le`, `sin_abs_le` and `continuity_pt_scale` are in
+`Analysis/TrigBounds`; import it beside `CharacteristicFunction`.
 `LebesgueExpectation.expectation_dist_le` gives
 `|E Y - E Z| ≤ E D` from a pointwise bound, which is the whole
 integral step. With `Analysis/Complex` imported, a bare `2 * 1 = 2`
