@@ -174,9 +174,10 @@ Theorem levy_continuity (Q : nat -> (R -> HProp) -> R) `{forall n, IsProbability
 - Universes: measurability of `fun x => cos (t * x)` must be built
   where it is used, by `borel_continuous_R` (`pitfalls.md`, Universes).
 - Step 3 needs differentiation under the Lebesgue integral over the
-  whole line: the Fisher information hint's `derivable_integral`;
+  whole line: `Measure/DerivableIntegral.derivable_integral` (landed
+  2026-11-02), which takes `HasTrChoice 0 nat`;
   `Analysis/ParamDerivative` covers Riemann integrals on compact
-  intervals only. Build it once, in `Measure/`.
+  intervals only.
 - Step 7 exchanges a Riemann integral in `t` with an expectation; on
   `[-u, u]` this is Fubini for Lebesgue measure restricted to the
   interval against `Q` (`Measure/Fubini`), or a Riemann-sum argument
@@ -788,6 +789,14 @@ Theorem cramer_rao (T : X -> R) `{!IsMeasurableMap T} (th e : R)
 
 **Split.** (a) step 1, one batch in `Measure/`; (b) steps 2–5, one
 batch.
+
+**Landed (a)** 2026-11-02: `Measure/DerivableIntegral.derivable_integral`
+as stated above, with `hf : forall s, IsIntegrable mu (f s)` and no
+measurability hypothesis on `f'` (dominated convergence gives the
+limit's integrability), under `HasTrChoice 0 nat`: a limit along every
+sequence is a limit only by choosing a bad point for each `n`
+(`limit_pt_of_seq`). The local mean value bound is
+`abs_increment_le_near`. Step 3 onward takes the same choice instance.
 
 **Checked against.** Gentle pp. 43, 168 and 234 (text); Lehmann and
 Casella not read; the statements typechecked at `05b6a89`.

@@ -122,6 +122,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Measure/RadonNikodymUnique.v` | original over `Measure/WithDensity` and `IntegrableSets` [111] |
 | `theories/Measure/ExtendedArith.v` | original over `Measure/ExtendedReal` and `ExtendedSeries` [112] |
 | `theories/Measure/MeasureSum.v` | original over `Measure/Measure`, `MeasurePlus`'s pattern, `IntegralAdditive`, `Integrable` and `SemiringSubadditive` [116] |
+| `theories/Measure/DerivableIntegral.v` | original over `Measure/DominatedConvergence` and `Analysis/MeanValue`; the statement Mathlib's `hasDerivAt_integral_of_dominated_loc_of_deriv_le` (commit 56a0058) [117] |
 
 Notes:
 
@@ -241,3 +242,4 @@ Notes:
 114. (a constant map measurable for any σ-algebra on its source, and a finite sum over `Fin n` of measurable real maps measurable, outside a section so that each has its own universes; moved from `MeasurableReal` on 2026-10-29 by the fix of S13-9, statements unchanged)
 115. (`(B χ_D)ᵖ = Bᵖ χ_D`; a measurable function bounded by a multiple of the indicator of a set of finite Lebesgue measure in `Lᵖ`; `(a + b)ᵖ ≤ 2ᵖ (aᵖ + bᵖ)`; moved from `StepFunction` on 2026-10-29 by the fix of S13-9, statements unchanged)
 116. (the sum `Σᵢ mᵢ` of a sequence of measures a measure; the supremum of series whose terms increase is the series of the suprema; `∫ f d(Σ m) = Σᵢ ∫ f dmᵢ` for measurable `f ≥ 0` by the simple approximants; integrable against the sum gives integrable against each term, and equal integrals against every term give equal integrals against the sum; a set null for the sum null for each term; original, extending `MeasurePlus` from two terms to a sequence; 2026-11-02)
+117. (differentiation under the Lebesgue integral for a real parameter: `f s` integrable for every `s`, derivable in `s` everywhere, the derivative bounded by an integrable `g` within `delta` of `th`; then `f' th` integrable and `∫ f s` derivable at `th` with derivative `∫ f' th`. The difference quotients are bounded by `g` through the mean value theorem on an interval (`abs_increment_le_near`), dominated convergence gives the limit along every sequence, and a limit along every sequence within `delta` is a limit under countable choice, `HasTrChoice 0 nat` (`limit_pt_of_seq`); measurability of `f'` is not assumed, since dominated convergence gives the limit's integrability)

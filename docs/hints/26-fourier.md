@@ -656,8 +656,9 @@ Corollary fourier_injective (f : R -> C) `{!IsCIntegrable lebesgue f}
 - `MeanValue.null_derivative_loc`;
   `IntegrationRules.RiemannInt_by_parts_continuous`.
 - Section 22's hint "Fisher information and the Cramér–Rao bound"
-  proposes `derivable_integral` (differentiation under the Lebesgue
-  integral, in `Measure/`); 11.50 is an instance. Build it once.
+  proposed `derivable_integral` (differentiation under the Lebesgue
+  integral); it landed 2026-11-02 in `Measure/DerivableIntegral`, under
+  `HasTrChoice 0 nat`, and 11.50 is an instance.
 
 **Obstacles.**
 
