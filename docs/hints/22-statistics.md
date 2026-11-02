@@ -1481,6 +1481,14 @@ density of `μ + A Z`, and (d2b2), its closed form. (d2b1) is
 and `|det B| = |det Σ|^{-1/2}` from `DetMult.det_mult` and
 `Determinant.det_transpose`; no measure theory is needed.
 
+**Landed (d2b2)** 2026-11-02: `Statistics/MultivariateNormal`
+(`gauss_cov A = A Aᵀ`, `mvn_density Σ S μ x = / sqrt (pow (2π) d * det Σ)
+* exp (- quad_form S (vec_shift μ x) / 2)`, `std_normal_vec_formula`,
+`quad_form_gram`, `matrix_inverse_unique`, `gauss_cov_inverse`,
+`det_gauss_cov_pos`, `abs_det_inverse`, `affine_density_mvn`,
+`gaussian_vector_mvn`). `S` is any inverse of `Σ`; it equals `Bᵀ B`.
+For (d3): `quad_form` and `matrix_psd` are `LinearAlgebra/Semidefinite`'s.
+
 **Checked against.** Gentle pp. 24, 57, 59, 60, 186, 430–432 and 841 (text; pp. 24, 59, 60, 430
 and 841 rendered); step 4's route is this hint's; Casella and Berger
 not read; the statements typechecked at `05b6a89`.
