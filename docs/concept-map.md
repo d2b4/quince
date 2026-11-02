@@ -1108,16 +1108,5 @@ None open.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-S15-15, found by the review of section 15 (2026-11-01): a real fact
-that `MDP/` restates under its own name, as S15-14 was.
-`MDP/SampleBudgetBound`'s `le_of_sqr_le` (`0 ≤ x`, `0 ≤ y` and
-`x x ≤ y y` give `x ≤ y`) is the case over `R` of
-`Hierarchy/OrderedSquares`' `le_of_square_le`, which holds in any
-ordered field and needs only `0 ≤ y`. Users: `SampleBudgetBound`,
-`SampleBudgetLevel`, `RuleBudgetParams` and `OptimalSampleBudget`.
-Fixing it gives one name for the fact; every later sample-complexity
-file that compares square roots would otherwise pick between the two.
-One batch: delete `le_of_sqr_le`, import `Hierarchy/OrderedSquares` in
-its users and call `le_of_square_le` without the `0 ≤ x` argument;
-statements otherwise unchanged.
+None open.
 

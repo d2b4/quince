@@ -27,13 +27,13 @@
     Analysis Sqrt; Combinatorics FiniteTypes, ClassCount; Numbers
     Linarith; Reals Axioms, Derived, Ring, Order, Inequalities,
     Archimedean, Abs; Hierarchy Operations, Notations, Orders,
-    HPropLattice, Subsets; HoTT Basics, Types, Truncations,
+    OrderedSquares, HPropLattice, Subsets; HoTT Basics, Types, Truncations,
     ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets.
+From Quince.Hierarchy Require Import Operations Notations Orders OrderedSquares HPropLattice Subsets.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Archimedean Abs.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sqrt.
@@ -131,7 +131,7 @@ Section OptimalSampleBudget.
     pose proof (Rinv_pos _ h1γ) as hb. pose proof (INR_S_pos n) as hn.
     assert (hLN : 0 ≤ L / N) by exact (Rmult_le_pos _ _ hL (Rlt_le_incl _ _ (Rinv_pos _ hn))).
     pose proof (sqrt_pos β). pose proof (sqrt_pos (L / N)).
-    apply le_of_sqr_le; [repeat apply Rmult_le_pos; linarith | linarith |].
+    apply le_of_square_le; [linarith |].
     rewrite (ltac:(ring_paths) : 10 * ρ * (β * sqrt β) * sqrt (L / N)
                                  * (10 * ρ * (β * sqrt β) * sqrt (L / N))
                                  = 100 * (ρ * ρ) * (β * β) * (sqrt β * sqrt β)

@@ -19,25 +19,18 @@
     Layer: MDP.
     Dependencies: Analysis Sqrt; Numbers Linarith; Reals Axioms,
     Derived, Ring, Order, Inequalities, Archimedean; Hierarchy
-    Operations, Notations, Orders; HoTT Basics.
+    Operations, Notations, Orders, OrderedSquares; HoTT Basics.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics.
-From Quince.Hierarchy Require Import Operations Notations Orders.
+From Quince.Hierarchy Require Import Operations Notations Orders OrderedSquares.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Archimedean.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sqrt.
 Local Open Scope hierarchy_scope.
 
 (** * 1. The arithmetic of the bound *)
-
-(** A comparison of nonnegative numbers through their squares. *)
-Lemma le_of_sqr_le (x y : R) (hx : 0 ≤ x) (hy : 0 ≤ y) (h : x * x ≤ y * y) : x ≤ y.
-Proof.
-  rewrite <- (sqrt_square x hx), <- (sqrt_square y hy).
-  exact (sqrt_le_mono _ _ (Rle_0_sqr x) h).
-Qed.
 
 Section Arithmetic.
 
@@ -76,14 +69,14 @@ Section Arithmetic.
     assert (es2 : s2 * s2 = 2) by exact (sqrt_sqrt _ (Rlt_le_incl _ _ Rlt_0_2)).
     assert (hs2 : 0 ≤ s2) by exact (sqrt_pos _).
     assert (hs22 : s2 ≤ 2).
-    { apply le_of_sqr_le; [exact hs2 | linarith |]. rewrite es2. linarith. }
+    { apply le_of_square_le; [linarith |]. rewrite es2. linarith. }
     (** [k = β^{3/2} q] is at most [1]. *)
     set (k := β * sb * q).
     assert (hk0 : 0 ≤ k) by (unfold k; repeat apply Rmult_le_pos; linarith).
     assert (ek : k * k = β * β * β * (L / N)).
     { unfold k. rewrite <- eq, <- esb. ring_paths. }
     assert (hk : k ≤ 1).
-    { apply le_of_sqr_le; [exact hk0 | linarith |]. rewrite ek.
+    { apply le_of_square_le; [linarith |]. rewrite ek.
       pose proof (Rmult_le_compat_r (/ N) _ _ (Rlt_le_incl _ _ (Rinv_pos _ hN)) hβ) as h.
       rewrite (ltac:(field_paths; exact (Rlt_Req_neq' _ hN)) : N * / N = 1) in h.
       rewrite (ltac:(ring_paths) : β * β * β * (L / N) = β * β * β * L * / N). linarith. }
@@ -143,7 +136,7 @@ Section Arithmetic.
       rewrite (ltac:(ring_paths) : 2 * B * (B * (s2 * q)) = 2 * B * B * (s2 * q)). linarith. }
     assert (hw : s2 * sqrt (6 * q) * β ≤ 4 * sb).
     { assert (h6 : 0 ≤ sqrt (6 * q)) by exact (sqrt_pos _).
-      apply le_of_sqr_le; [repeat apply Rmult_le_pos; linarith | linarith |].
+      apply le_of_square_le; [linarith |].
       rewrite (ltac:(ring_paths) : s2 * sqrt (6 * q) * β * (s2 * sqrt (6 * q) * β)
                                    = (s2 * s2) * (sqrt (6 * q) * sqrt (6 * q)) * β * β).
       rewrite es2, (sqrt_sqrt (6 * q) ltac:(linarith)).

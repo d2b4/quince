@@ -24,12 +24,12 @@
     SampleComplexity, SampleBudgetBound; Analysis Exp, Ln, Sqrt; Combinatorics FiniteTypes,
     FiniteSum, FiniteSumRing; Numbers Linarith; Reals Axioms, Derived,
     Ring, Order, Inequalities, Archimedean; Hierarchy Operations,
-    Notations, Orders; HoTT Basics.
+    Notations, Orders, OrderedSquares; HoTT Basics.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics.
-From Quince.Hierarchy Require Import Operations Notations Orders.
+From Quince.Hierarchy Require Import Operations Notations Orders OrderedSquares.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Archimedean.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp Ln Sqrt.
@@ -122,7 +122,7 @@ Proof.
   { apply Rmult_le_pos; [linarith | exact (Rlt_le_incl _ _ (Rinv_pos _ hn))]. }
   pose proof (sqrt_pos (2 * L / N)).
   assert (hB : 0 ≤ ρ * β) by exact (Rmult_le_pos _ _ hρ0 (Rlt_le_incl _ _ hb)).
-  apply le_of_sqr_le; [exact (Rmult_le_pos _ _ hB (sqrt_pos _)) | linarith |].
+  apply le_of_square_le; [linarith |].
   rewrite (ltac:(ring_paths) : ρ * β * sqrt (2 * L / N) * (ρ * β * sqrt (2 * L / N))
                                = (ρ * ρ) * (β * β) * (sqrt (2 * L / N) * sqrt (2 * L / N))).
   rewrite (sqrt_sqrt _ hLN).

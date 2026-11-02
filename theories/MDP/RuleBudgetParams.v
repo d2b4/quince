@@ -28,13 +28,13 @@
     SampleBudgetBound, QValues, Mdp;
     Analysis Exp, Ln, Sqrt; Combinatorics FiniteTypes, FiniteClosure,
     FiniteSum, FiniteSumRing; Numbers Linarith; Reals Axioms, Derived, Ring, Order,
-    Inequalities, Archimedean; Hierarchy Operations, Notations; HoTT
-    Basics, Types, Truncations.
+    Inequalities, Archimedean; Hierarchy Operations, Notations,
+    OrderedSquares; HoTT Basics, Types, Truncations.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import Operations Notations.
+From Quince.Hierarchy Require Import Operations Notations OrderedSquares.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Archimedean.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp Ln Sqrt.
@@ -85,7 +85,7 @@ Section Arithmetic.
     set (x := sqrt (2 * L / N) * β).
     assert (hx0 : 0 ≤ x) by exact (Rmult_le_pos _ _ (sqrt_pos _) hβ0).
     assert (hx : x ≤ 2).
-    { apply le_of_sqr_le; [exact hx0 | linarith |].
+    { apply le_of_square_le; [linarith |].
       assert (e : x * x = 2 * (β * β * L * / N)).
       { unfold x.
         rewrite (ltac:(ring_paths) : sqrt (2 * L / N) * β * (sqrt (2 * L / N) * β)
@@ -121,9 +121,7 @@ Section Arithmetic.
     assert (hLN : 0 ≤ 2 * L' / N).
     { apply Rmult_le_pos; [linarith | exact (Rlt_le_incl _ _ (Rinv_pos _ hn))]. }
     assert (h2 : 0 < / 2) by exact (Rinv_pos _ Rlt_0_2).
-    apply le_of_sqr_le;
-      [exact (Rmult_le_pos _ _ (Rmult_le_pos _ _ hγ0 (sqrt_pos _)) hβ0)
-      | linarith |].
+    apply le_of_square_le; [linarith |].
     rewrite (ltac:(ring_paths) : γ * sqrt (2 * L' / N) * β * (γ * sqrt (2 * L' / N) * β)
                                  = sqrt (2 * L' / N) * sqrt (2 * L' / N) * (γ * γ * (β * β))).
     rewrite (sqrt_sqrt _ hLN).
@@ -162,7 +160,7 @@ Section Arithmetic.
     assert (hLN : 0 ≤ L / N) by exact (Rmult_le_pos _ _ hL (Rlt_le_incl _ _ (Rinv_pos _ hn))).
     pose proof (sqrt_pos β). pose proof (sqrt_pos (L / N)).
     assert (h : 10 * ρ * (β * sqrt β) * sqrt (L / N) ≤ ε / 4).
-    { apply le_of_sqr_le; [repeat apply Rmult_le_pos; linarith | linarith |].
+    { apply le_of_square_le; [linarith |].
       rewrite (ltac:(ring_paths) : 10 * ρ * (β * sqrt β) * sqrt (L / N)
                                    * (10 * ρ * (β * sqrt β) * sqrt (L / N))
                                    = 100 * (ρ * ρ) * (β * β) * (sqrt β * sqrt β)
