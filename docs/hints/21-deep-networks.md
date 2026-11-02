@@ -960,6 +960,28 @@ case proof takes about 15 seconds to check. For (b2b): with
 give the factor 2, and positive homogeneity reduces `‖W‖_F ≤ R` to one
 row; `gurad_contract` then removes `σ`.
 
+**Landed (b2b)** 2026-11-01: `DeepLearning/FrobeniusPeel` (`gnorm_set`,
+`IsGNRad`, `gnrad_le_of`, `gnrad_unique`, `gnrad_single`,
+`signed_point_norm_le`, `gnrad_exists`, `frob`, `layer_set`,
+`sigma_zero`, `row_norm_zero`, `row_rescale`, `peel_point`, `abs_le_both`,
+`gnrad_peel`, `layer_set_bounded`). `IsGNRad g V r` is
+`r = E_σ sup_{v ∈ V} g (‖Σ σᵢ vᵢ‖)` for samples `v : Fin n -> fvec d`
+(`RademacherLinear.signed_point`); `layer_set σ B V` is
+`{i ↦ act_vec σ (matrix_apply W (v i)) : v ∈ V, frob W ≤ B}`, with
+`frob W = √(Σ_j ‖W j‖²)` over rows. `gnrad_peel` asks for `g ≥ 0`
+convex nondecreasing, `σ (c y) = c σ y` for `c ≥ 0`, `σ` 1-Lipschitz,
+`0 ≤ B` and `V` bounded by `M` and inhabited, and gives
+`r ≤ 2 r'` with `r'` the complexity of `V` under `t ↦ g (B t)`. The
+row choice (`peel_point`) rescales every row to norm `‖W‖_F` and takes
+the largest by `FiniteArgmax.fin_argmax`; the case `‖W‖_F = 0` is
+separate. For (b3): start from the singleton class of the inputs
+(`gnrad_single`), apply `gnrad_peel` once per layer with
+`g = exp (λ ∏ M_j ·)`, bounding each class by `layer_set_bounded` and
+inhabiting it by `layer_set_zero`; `ffnet_eval` uses
+`affine W b = matrix_apply W x + b`, so zero biases must be rewritten
+away, and its last layer is affine without `σ` (a 1 × h matrix, whose
+Frobenius norm is the row's norm, so Cauchy-Schwarz replaces the peel).
+
 **Checked against.** Bartlett and Mendelson, Theorem 12, p. 469
 (rendered), and Theorem 18, p. 474 (text); Telgarsky's notes,
 Theorem 14.1 and Lemma 14.1, pp. 99–100 (rendered p. 100); Golowich,
