@@ -482,12 +482,12 @@ Long-run. Each node is split into sub-nodes before work starts.
 | Convex sets and convex functions on the reals; Jensen's inequality for finite convex combinations | present | Quince `Analysis/ConvexSet`, `ConvexFunction`, `Optimization/Jensen`; `Algebra/Convex`'s convexity at `R`, combinations over `Reals/Sum`; no `ExcludedMiddle`; original, Boyd and Vandenberghe, *Convex Optimization*, chapters 2 and 3, for the statements |
 | Convexity from derivatives: a non-negative second derivative gives convexity; at a stationary point a convex function has its minimum | present | Quince `Analysis/ConvexTangent` (no `ExcludedMiddle`), `Optimization/SecondDerivative` (the second-order condition under `ExcludedMiddle`, by the mean value theorem); `exp` convex in `Analysis/Young`; original, Boyd and Vandenberghe, *Convex Optimization*, sections 3.1.3, 3.1.4 and 4.2.3, for the statements |
 | Convex functions on `R`ⁿ and their gradients; least squares is convex | present | Quince `Optimization/ConvexVec`, `LeastSquaresConvex`; convexity by restriction to a segment; least squares over `R` without decidable equality; no `ExcludedMiddle`; original, Boyd and Vandenberghe, *Convex Optimization*, sections 3.1.3 and 4.2.3, for the statements |
-| Gradient descent (a): `L`-smooth functions on `R`ⁿ and the descent lemma; gradient descent with step `1/L` decreasing the objective; the `O(1/t)` rate for smooth convex functions | present | Quince `Optimization/Smooth`, `GradientDescent`; smoothness on squared norms, so no square root; under `ExcludedMiddle`; original, following Garrigos and Gower, arXiv 2301.11235, and Nesterov, *Lectures on Convex Optimization* (2018) |
+| Gradient descent (a): `L`-smooth functions on `R`ⁿ and the descent lemma; gradient descent with step `1/L` decreasing the objective; the `O(1/t)` rate for smooth convex functions | present | Quince `Optimization/Smooth`, `GradientDescent` (`gd_grad_sum`, square-summable gradients); smoothness on squared norms, so no square root; under `ExcludedMiddle`; original, following Garrigos and Gower, arXiv 2301.11235, and Nesterov, *Lectures on Convex Optimization* (2018) |
 | Gradient descent (b): linear rates for strongly convex functions and under the Polyak-Łojasiewicz inequality | present | Quince `Optimization/GradientDescentLinear`; strong convexity and PL in gradient form, strong convexity giving PL; the values contract by `1 - μ/L` under PL, and the squared distance to a minimiser for strongly convex functions; under `ExcludedMiddle`; original, following the same and Karimi, Nutini and Schmidt (2016) |
 | Stochastic gradient descent (a1): unbiased stochastic gradients of bounded variance; rates in expectation for smooth convex and strongly convex objectives | present | Quince `Optimization/StochasticStep`, `StochasticGradient`; random iterates on a probability space, unbiasedness as orthogonality in expectation; under `ExcludedMiddle`; original, following Garrigos and Gower |
 | Stochastic gradient descent (a2): (a1)'s unbiasedness from `E (G t \| F t) = g (X t)` for an iterate adapted to a filtration | present | Quince `Measure/CondExpRealFactor`, `Optimization/StochasticUnbiased`; the conditional expectation in integral form over the sets of `F t`, coordinatewise; under `ExcludedMiddle`; original, following the same |
 | Stochastic gradient descent (b): almost-sure convergence of SGD with step sizes `Σ γ² < ∞`, through the Robbins-Siegmund lemma | present | Quince `Analysis/RobbinsSiegmundPath`, `Probability/RobbinsSiegmund`, `Optimization/StochasticSets`, `StochasticAlmostSure`; the lemma from martingale convergence; under `ExcludedMiddle`; original, Garrigos and Gower, arXiv 2301.11235, and Robbins and Siegmund (1971) |
-| Linear inequalities (a): Farkas's lemma over an ordered field, from the Fourier–Motzkin elimination of `Numbers/FourierMotzkin` | present | Quince `Optimization/LinearCone`, `ListBounds`, `FourierMotzkinStep`, `FourierMotzkinExtend`, `Farkas` (`A x ≤ b` solvable or some `y ≥ 0` has `Aᵀ y = 0`, `y · b < 0`, not both; computed from trichotomy); original, `Numbers/FourierMotzkin`'s step over the field; owner decision 2026-10-22 |
+| Linear inequalities (a): Farkas's lemma over an ordered field, from the Fourier–Motzkin elimination of `Numbers/FourierMotzkin` | present | Quince `Optimization/LinearCone`, `ListBounds`, `FourierMotzkinStep`, `FourierMotzkinExtend`, `Farkas` (`A x ≤ b` solvable or some `y ≥ 0` has `Aᵀ y = 0`, `y · b < 0`, not both; computed from trichotomy), `ConeFarkas` (`cone_alternative`, the conic form); original, `Numbers/FourierMotzkin`'s step over the field; owner decision 2026-10-22 |
 | Linear inequalities (b): weak and strong duality of linear programs | present | Quince `LinearAlgebra/BlockVector`, `Optimization/LPStacked` (program and dual as one system in `(x, y)`), `LPDuality` (`max c · x`, `A x ≤ b`, `x ≥ 0` against `min b · y`, `Aᵀ y ≥ c`, `y ≥ 0`: weak duality, equal values optimal, both feasible gives optima of equal value, by `Optimization/Farkas`); original; owner decision 2026-10-22 |
 
 ## 15. Markov decision processes and reinforcement learning (`theories/MDP/`)
@@ -1105,19 +1105,5 @@ None open.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-S14-7, found by the review of section 14 (2026-11-01): two results
-that section 21's implicit-bias rows added to `Optimization/` are not
-indexed in section 14's rows. `Optimization/ConeFarkas`
-(`cone_alternative`, Farkas's lemma in conic form, over
-`Farkas.fm_alternative`) is named only in section 21's row (c3c3b1),
-and `GradientDescent.gd_grad_sum` (the telescoped decreases, so the
-gradients are square-summable for `f` bounded below, with
-`gd_iter_antitone`) only in row (a3). Section 14's rows
-Linear inequalities (a) and Gradient descent (a) do not name them, so a
-search of the section for a conic Farkas lemma or a gradient-sum bound
-finds nothing. Users: `DeepLearning/MaxMarginKKT`, `MaxMarginDual`,
-`LogisticDescent`, `LossDescent`, `ResidualBound`, `StageKappa0`. Fix,
-one batch, no `.v` file: add `ConeFarkas` (`cone_alternative`) to Linear
-inequalities (a) and `gd_grad_sum` to Gradient descent (a), each row
-kept under 500 characters.
+None open.
 
