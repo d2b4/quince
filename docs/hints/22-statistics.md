@@ -644,6 +644,13 @@ step 3), `CondExpL1` (`cond_exp1`, `is_cond_exp1_unique`),
 - Step 4's converse needs section 13's Radon–Nikodym row, absent.
 
 **Split.** (b1) steps 1–3, one batch; (b2) step 4, after Radon–Nikodym.
+(b1) landed 2026-11-01: `Statistics/RaoBlackwell`, over a family of
+finite measures `mu θ` rather than probability measures. `IsCondExpOf`
+asks `k` integrable as well; `k ∈ L²` is then proved, not assumed, by
+step 3 on the truncations `trunc (k - c) n` of
+`Measure/IntegrableTruncation` (`trunc_risk_le`) and `Integral`'s
+`lintegral_sup_seq` (`risk_lintegral_le`), so `CondExpL2` is not used.
+(b2) starts at step 4.
 
 **Checked against.** Gentle pp. 222 and 264 (text); Lehmann and Casella
 not read; Halmos–Savage from memory; the statements typechecked at
