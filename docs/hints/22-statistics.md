@@ -1380,6 +1380,30 @@ batch in `Statistics/` with `LinearAlgebra/`; (c) step 3 after Lévy;
 (d) steps 5–6, the multivariate density, Cochran III, t and F, after
 integration on `R`ⁿ (a), the spectral theorem and Gamma (d).
 
+**Correction** 2026-11-02: step 1's `chi2_density` as a `Density` cannot
+be built for `k = 1`: `Density`'s `dens_total` is `is_improper`, which
+asks for Riemann integrability on every bounded interval, and
+`x^{-1/2} e^{-x/2}` is unbounded at `0`. The map row was split into (a1)
+(the gamma and χ² laws as Lebesgue densities), (a2) (χ²₁ as the law of
+`Z²`), (b), (c) and (d) as above. For (a2), compare distribution
+functions on the Lebesgue side: `P(Z² ≤ t) = 2 ∫_0^{√t} φ`, and the
+substitution `x = z²` there is singular at `0`, so it needs the same
+cut-off as `DensityHalfLine` or a change of variables for Lebesgue
+integrals along `z ↦ z²` on `]0, ∞[`.
+
+**Landed (a1)** 2026-11-02: `Probability/DensityHalfLine`
+(`half_line`, `measurable_half_line`, `lintegral_improper_pos`: a map
+continuous and non-negative on `]0, ∞[` with improper integrals on
+`]0, 1]` and `[1, ∞[`, cut to `]0, ∞[`, is measurable with that Lebesgue
+integral), `Statistics/GammaLaw` (`gamma_dens`, `gamma_dens_formula`,
+`integral_euler`, `integral_gamma_dens`, `gamma_law`, `gamma_law_total`,
+`gamma_dens_shift`, `gamma_dens_mean`) and `Statistics/ChiSquared`
+(`chi2_dens`, `chi2_formula`, `chi2_total`, `chi2_mean`). The density is
+`b / Γ(a)` times Euler's integrand at `b x`, so its mass is
+`integral_dilate` applied to `Γ(a)`; the mean comes from
+`x · dens(a, b) = (a / b) · dens(a + 1, b)`, with no second integral.
+Gentle p. 841 re-read (rendered page).
+
 **Checked against.** Gentle pp. 57, 186, 430–432 and 841 (text; pp. 430
 and 841 rendered); step 4's route is this hint's; Casella and Berger
 not read; the statements typechecked at `05b6a89`.
