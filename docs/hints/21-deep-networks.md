@@ -921,11 +921,31 @@ its outputs lie in the `ℓ¹` hull of radius `B` of the last hidden layer
 (bound `2B` times `urad_layer_class`), given zero biases and the
 row-wise `ℓ¹` bound.
 
+**Landed (b1)** 2026-11-01: `Learning/SignBoundedDiff` (`agree_off`,
+`IsSignBounded`, `avg_last`, `sign_bounded_mgf`, `signed_sum_agree`,
+`signed_point_agree`, `signed_norm_bounded`, `expect_signed_norm`,
+`signed_norm_log_mgf`, `grs_tail`). Row (b) is split into (b1) this,
+(b2) GRS Lemma 1 and (b3) GRS Theorem 1. The paper's sub-Gaussian step
+cites Boucheron, Lugosi and Massart, Theorem 6.2; here it is proved on
+`SignAverage.sign_space` by averaging over the last sign
+(`expect_sign_succ`) and `cosh_le_exp`, so no measure-theoretic
+McDiarmid is needed. `grs_tail` takes eq. (9) as a hypothesis for every
+`λ > 0`, in the form `A ≤ (D ln 2 + ln E e^{λ M ‖Σ εᵢ xᵢ‖}) / λ`, with
+`0 < D`; the points are `RademacherLinear.signed_point`. For (b2): the
+lemma needs a comparison inside a convex increasing `g`, the analogue of
+`RademacherContract.urad_compare` with `E sup g(…)` in place of
+`E sup (…)`; the expectation of a supremum must exist, so a stand-in
+like `IsURad` with `g` applied to each correlation is the likely shape,
+and positive homogeneity (`σ(c y) = c σ(y)` for `c ≥ 0`) reduces a
+Frobenius-bounded `W` to one row of norm `R`. For (b3): peel `D`
+layers with (b2), then Jensen (`exp (λ E sup) ≤ E sup exp`) puts the
+Rademacher complexity under eq. (9), and `grs_tail` ends it.
+
 **Checked against.** Bartlett and Mendelson, Theorem 12, p. 469
 (rendered), and Theorem 18, p. 474 (text); Telgarsky's notes,
 Theorem 14.1 and Lemma 14.1, pp. 99–100 (rendered p. 100); Golowich,
 Rakhlin and Shamir, arXiv 1712.06541v5, Lemma 1 (p. 6, text),
-Theorem 1 (p. 7, rendered), Lemma 2 and Theorem 2 (p. 9, text); Bach,
+Theorem 1 (p. 7, rendered) and its proof, eqs. (9)-(10) (p. 8, rendered), Lemma 2 and Theorem 2 (p. 9, text); Bach,
 Exercise 9.2, p. 256 (rendered), for a comparison bound; the
 statements typechecked at `05b6a89`.
 
