@@ -269,6 +269,25 @@ bounded by its branch); `StageResidual.kappa1_series` sums `κ₁`;
 an integer `t₀` above the tower and `a := INR t₀`, with
 `INR (t₀ + S t) = a + INR (S t)`; then `stage_res_inner_le`.
 
+**Landed (c3d3b2c4c)** 2026-11-01: `DeepLearning/StageResInner`,
+Lemma 14. `kappa2_series` bounds `κ₂`'s partial sums along
+`a + INR (S t)` by `kappa2_series_bound` (levels `r ≤ Ms + 1` at `a`):
+`sum_range_swap` needs its function given explicitly, then
+`sum_range_fin_swap`, `sum_fin_le` and `recall (S_ m i) as b eqn:e`
+per point. In the section with `grad_part_le_large`'s hypotheses and
+an integer `t0` with `exp∘^{Ms+1}(a) ≤ INR t0`: `res_inner_le` gives
+eq. 74 at each `t ≥ t0`; `kappa1_from` and `kappa2_from` bound
+`Σ_{t<T} κ(INR (t0 + S t))`. `kappa1_nonneg` (`0 < τ`) and
+`kappa2_nonneg` (levels `r ≤ Ms` at `τ`) give the signs. For (c3d4):
+`ResidualBound.residual_sq_le_kappa` takes `r' t := stage_res (S t0 +
+t)` (or `t0 + S t`, matching the sums' index; `nat_add_succ_r`), with
+`k1 t := kappa1 (INR (t0 + S t))` and the same for `k2`; it also needs
+`Σ ‖r(t+1) - r(t)‖²` bounded (eq. 73, `κ₀`, from Lemma 10's
+`Σ ‖∇L(w(t))‖² < ∞` and `t^{-ν₁}` tails), which no row yet supplies:
+check the map for it before planning (c3d4). The threshold `t0`
+exists only `merely` (`Archimedean.archimedes_inv` is truncated), so
+take it inside a proof of a proposition.
+
 **Checked against.** The AFP entry *Sigmoid_Universal_Approximation*,
 p. 25 (rendered); arXiv 2512.03635v1, Lemma 6.1 and Theorem 6.2, p. 7
 (rendered); Costarelli and Spigler not read (closed); the statements
