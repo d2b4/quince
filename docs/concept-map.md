@@ -1102,17 +1102,6 @@ None open.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-S22-1, found by the review of section 22 (2026-11-01):
-`Statistics/CharFnContinuity`'s `lipschitz_of_deriv` (a derivative
-bounded by `1` makes a function 1-Lipschitz) is
-`Analysis/DerivativeBound`'s `abs_increment_le` at `B = 1`, proved again
-in 25 lines through `increasing_of_deriv`. Users: `cos_lipschitz` and
-`sin_lipschitz` in the same file, and through them `char_fn_re_continuous`
-and `char_fn_im_continuous`. Fix, one batch: delete
-`lipschitz_of_deriv` and prove `cos_lipschitz` and `sin_lipschitz` from
-`abs_increment_le` (with `Rmult_1_l` and `Rabs_minus_sym`); statements
-unchanged.
-
 S22-2, found by the review of section 22 (2026-11-01): the bounds
 `|cos y| ≤ 1` and `|sin y| ≤ 1` (`cos_abs_le`, `sin_abs_le`) and
 `continuity_pt_scale` (`x ↦ g (t x)` continuous) are proved in
@@ -1123,8 +1112,8 @@ so `Analysis/CosPi`'s `cos_value_pi` derives `- 1 ≤ cos t` by hand
 through `cos_pi_minus`. `CharacteristicFunction` has 264 lines, over the
 250-line guideline, and its section 1 is this subject. Users: every
 `Statistics/CharFn*` file and `LevyUniqueness` through
-`CharacteristicFunction`. Builds on S22-1, which makes the Lipschitz
-proofs one line each. Fix, one batch after S22-1: move the five lemmas
+`CharacteristicFunction`. Since S22-1 the Lipschitz proofs are
+`abs_increment_le` at `B = 1`. Fix, one batch: move the five lemmas
 to a new `Analysis/TrigBounds` (importing `TrigIdentities`,
 `TrigDerivative`, `DerivativeBound`, `Continuity` and the `Reals`
 files they use), import it where

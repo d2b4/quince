@@ -4,8 +4,8 @@
     choose [M] with [Q (|x| > M) < ε/4] from the distribution function's
     tails ([tail_small]); on [|x| ≤ M],
     [|cos (s x) - cos (t x)| ≤ |s - t| M], as [cos] and [sin] are
-    1-Lipschitz ([cos_lipschitz], [sin_lipschitz]: [x ± cos x] and
-    [x ± sin x] are nondecreasing), and beyond [M] the difference is at
+    1-Lipschitz ([cos_lipschitz], [sin_lipschitz], from
+    [abs_increment_le]), and beyond [M] the difference is at
     most [2] ([expectation_scale_continuous]).
 
     Original, following Avigad, Hölzl and Serafin, "A formally verified
@@ -23,7 +23,7 @@
     WeakConverse, DistributionFunction, LebesgueExpectation,
     ProbabilityMeasure; Measure IndicatorReal, Integrable,
     MeasurableReal, Borel, MeasurableMap, SigmaAlgebra; Analysis
-    MeanValue, Derivatives, TrigDerivative, TrigSeries, Complex,
+    DerivativeBound, Derivatives, TrigDerivative, TrigSeries, Complex,
     Continuity; Numbers
     Linarith; Reals Axioms, Derived, Ring, Order, Inequalities, Abs,
     AbsTriangle, Dist; Hierarchy Operations, Notations; HoTT Basics,
@@ -36,7 +36,7 @@ From Quince.Hierarchy Require Import Operations Notations.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Dist.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Continuity Complex TrigSeries TrigDerivative Derivatives
-  MeanValue.
+  DerivativeBound.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel MeasurableReal Integrable
   IndicatorReal.
 From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation DistributionFunction
@@ -54,43 +54,20 @@ Section CharFnContinuity.
 
   (** * 1. Lipschitz bounds *)
 
-  (** A function whose derivative is bounded by [1] is 1-Lipschitz:
-      [x - g x] and [x + g x] are nondecreasing. *)
-  Lemma lipschitz_of_deriv (g d : R -> R) (hd : forall x, derivable_pt_lim g x (d x))
-    (hb : forall x, Rabs (d x) ≤ 1) (a b : R)
-    : Rabs (g a - g b) ≤ Rabs (a - b).
-  Proof.
-    assert (side : forall u v, u ≤ v -> Rabs (g u - g v) ≤ v - u).
-    { intros u v uv.
-      assert (dl : forall x, - 1 ≤ d x)
-        by (intro x; pose proof (Rabs_opp_le (d x)); pose proof (hb x); linarith).
-      assert (du : forall x, d x ≤ 1) by (intro x; exact (Rle_trans _ _ _ (Rle_abs _) (hb x))).
-      pose proof (increasing_of_deriv (fun y => y - g y) (fun y => 1 - d y)
-                    (fun x => derivable_pt_lim_minus idmap g x 1 (d x) (derivable_pt_lim_id x)
-                                (hd x))
-                    u v (fun x _ _ => ltac:(pose proof (du x); cbn beta; linarith)) uv) as k1.
-      pose proof (increasing_of_deriv (fun y => y + g y) (fun y => 1 + d y)
-                    (fun x => derivable_pt_lim_plus idmap g x 1 (d x) (derivable_pt_lim_id x)
-                                (hd x))
-                    u v (fun x _ _ => ltac:(pose proof (dl x); cbn beta; linarith)) uv) as k2.
-      cbn beta in k1, k2. apply Rabs_le; linarith. }
-    destruct (Rle_lt_dec a b) as [l | l].
-    - pose proof (side a b l). assert (e : b - a = Rabs (a - b)).
-      { rewrite <- Rabs_minus_sym. symmetry. apply Rabs_pos_eq. linarith. }
-      rewrite <- e. assumption.
-    - pose proof (side b a ltac:(linarith)). rewrite Rabs_minus_sym.
-      assert (e : a - b = Rabs (a - b)) by (symmetry; apply Rabs_pos_eq; linarith).
-      rewrite <- e. assumption.
-  Qed.
-
+  (** [cos] and [sin] are 1-Lipschitz, as their derivatives are bounded
+      by [1] ([abs_increment_le]). *)
   Lemma cos_lipschitz (a b : R) : Rabs (cos a - cos b) ≤ Rabs (a - b).
   Proof.
-    refine (lipschitz_of_deriv cos (fun y => - sin y) derivable_pt_lim_cos _ a b).
+    rewrite <- (Rmult_1_l (Rabs (a - b))).
+    refine (abs_increment_le cos (fun y => - sin y) 1 derivable_pt_lim_cos _ b a).
     intro x. rewrite Rabs_Ropp. exact (sin_abs_le x).
   Qed.
 
   Lemma sin_lipschitz (a b : R) : Rabs (sin a - sin b) ≤ Rabs (a - b).
-  Proof. exact (lipschitz_of_deriv sin cos derivable_pt_lim_sin cos_abs_le a b). Qed.
+  Proof.
+    rewrite <- (Rmult_1_l (Rabs (a - b))).
+    exact (abs_increment_le sin cos 1 derivable_pt_lim_sin cos_abs_le b a).
+  Qed.
 
   (** * 2. Tails *)
 
