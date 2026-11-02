@@ -354,6 +354,20 @@ and its right-continuity along `t + 1/(n+1)` from Helly's ε–δ form.
 `levy_continuity` needs `HasTrChoice 0 nat`, through `tight_of_char_fn`
 and the quantile law.
 
+**Landed (a3)** 2026-11-02: `Probability/DensityIntegrable`
+(`lintegral_improper`, `integrable_improper`, `integrable_dprob`) and
+`Statistics/CharFnNormal` (`gaussian_ode`, `stein_identity`,
+`stein_sin`, `stein_cos`, `normal_cos_derivative`,
+`normal_sin_derivative`, `char_fn_normal`). Step 3 held, with no
+symmetry argument: the sine part solves the same equation
+`χ' = - t χ` with `χ(0) = 0`. `derivable_integral` runs with
+`mu = pmeasure N` and bound `1 + x²`, integrable from
+`normal_variance` by `integrable_dprob`. Stein's identity is
+`SteinSolution.improper_of_limits` with primitive `u φ` and
+`SteinBounded.bounded_times_normal` for its limits, then
+`expectation_density`. `MeanValue.deriv_zero_const` gives the
+constant. AHS state the formula in section 4.2, p. 28, not 4.3.
+
 **Checked against.** AHS arXiv 1405.7012v3, pp. 26–31 (LaTeX source
 and PDF text; p. 30 rendered); Gentle p. 88 (text);
 steps 3, 4 and 6 are this hint's routes; step 7's bound was checked
