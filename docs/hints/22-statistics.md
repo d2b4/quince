@@ -1545,6 +1545,23 @@ the rank of a real matrix written as a `fun`, and give
 `kronecker (R := R)` when such a `fun` is an argument of a lemma. For
 (d3d), `cochran_basis` gives `Q` and the blocks `b⁻¹(i)`.
 
+**Landed (d3d1)** 2026-11-04: the row (d3d) was split into (d3d1), the
+transfer along equal laws, and (d3d2), the grouping of disjoint
+coordinate blocks. (d3d1) is `Probability/IndependentLaw`
+(`preimage_sel_inter`, `independent_of_law`: for `V`, `V'` into any
+measurable `W` with one law and measurable `gₖ : W -> R`,
+`IndependentRVSeq` passes from `gₖ ∘ V'` to `gₖ ∘ V`) and
+`Statistics/GaussianOrthogonal` (`gauss_cov_orthogonal`,
+`measurable_gauss_affine`, `gauss_affine_orthogonal_law`,
+`independent_gauss_rotate`: from `gₖ(gauss_affine Q μ Z)` to
+`gₖ(gauss_affine I μ Z)`). For (d3d2): `IndependentRVSeq` is over `nat`
+indices; a statement for blocks `b : Fin n -> nat` (labels past `k`
+give constants) with `gᵢ` depending only on the coordinates in
+`b⁻¹(i)` keeps that form. One route: the masked vectors
+`Wᵢ = (j ↦ [b j = i] Z_j)` are an `IndependentSeq` in `Fin n -> R`, by
+π-λ on boxes one index at a time as in `SampleBlock.block_independent`,
+and `independent_seq_map` then gives the `gᵢ(Wᵢ)`.
+
 **Checked against.** Gentle pp. 24, 57, 59, 60, 186, 430–432 and 841 (text; pp. 24, 59, 60, 430, 432
 and 841 rendered); step 4's route is this hint's; Casella and Berger
 not read; the statements typechecked at `05b6a89`.
