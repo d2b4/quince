@@ -1108,5 +1108,29 @@ None open.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-None open.
+S4-20, found by the review of section 4 (2026-11-04):
+`Combinatorics/FinMember`'s `fin_all m : list (Fin m)` (every
+coordinate, the last first) is `Hierarchy/ListPairs`' `fin_list m idmap`
+under a second definition: both lists are `inr tt` followed by the
+earlier coordinates through `inl`, so they agree by induction once
+`fin_list m (fun k => inl (f k)) = list_map inl (fin_list m f)`.
+Fixing it leaves one notion of the list of a finite family, so
+`for_all_fin_list` and `inlist_fin_list` apply to `fin_all`. Built on:
+`fin_memb_all`, used by `Learning/RademacherConvex` and
+`Learning/RademacherContract` (`coord_hybrid F F' (fin_all n)`). Fix,
+one batch: define `fin_all m := fin_list m idmap` in `FinMember` (which
+may import `Hierarchy/ListPairs`), prove the `list_map inl` lemma
+beside `fin_list` in `ListPairs`, reprove `fin_memb_all` through it,
+and keep both `Example`s.
+
+S10-10, found by the review of section 4 (2026-11-04): the map row
+"Primes: Euclid's lemma, infinitely many primes, uniqueness of prime
+factorisation" lists `NumberTheory/PrimeDivides`, `PrimeFactorization`,
+`Combinatorics/InfinitePrimes` and `PermutationCons`, but not
+`Combinatorics/PrimeDividesPrime`, which holds `prime_not_divides_one`
+and `prime_divides_prime` since the fix of S10-9 (788431d4) moved them
+out of `PrimeDivides`. Fixing it makes the row name every file of the
+node. Built on: nothing waits on it; a reader of the row misses the
+file. Fix, one batch: add `Combinatorics/PrimeDividesPrime` to the
+row's Sources cell.
 
