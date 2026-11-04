@@ -219,6 +219,21 @@ entry when the tool is fixed so that the trap is gone.
 
 ## Universes
 
+- 2026-11-04: one hypothesis `IsMeasurableMap fX` on `R` cannot serve
+  both a dilation of Lebesgue measure on `R` (`lintegral_undilate`,
+  through `IntegralDilate`) and Tonelli over `lebesgue × lebesgue` with
+  the integrand `(v, w) ↦ fX (v * w)`: `measurable_compose` with
+  `measurable_real_mult fst snd` puts `fX`'s source σ-algebra a universe
+  above the product's, which Tonelli puts at Lebesgue measure's, so the
+  dilation's use closes a cycle ("Could not find an instance for
+  IsMeasurableMap fX" with it in context, or "Cannot enforce u <= v
+  because v < u"). The same holds for a Borel `B` read as
+  `fun p => B (snd p)` through `measurable_snd`, and for lemmas of one
+  `Section` whose `Context` fixes the universes for all of them. Take
+  `(v, w) ↦ fX (v * w)` measurable as a hypothesis of its own, read `B`
+  through `x ↦ 1 * x` (`measurable_real_mult (fun _ => 1) snd`, then
+  transport), and state the dilation and Tonelli steps as lemmas outside
+  the section (`Probability/QuotientDensity`).
 - 2026-11-02: an induction on `n` whose hypothesis mentions
   `lebesgue_vec n` (`Statistics/ProductDensity.with_density_vec_box`)
   cannot step through `IteratedVec.lintegral_lebesgue_vec_S`, nor

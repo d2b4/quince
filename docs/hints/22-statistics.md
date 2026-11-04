@@ -1311,8 +1311,8 @@ of rank `rᵢ` summing to `I`, the `YᵀAᵢY` are independent noncentral
    (section 13's integration on `R`ⁿ (a), section 11's `Determinant`);
    Cochran's Theorem 5.13 needs orthonormal bases of the ranges, from
    section 11's spectral theorem.
-6. Later: the t and F densities, as quotients, need the Beta function
-   (section 5's Gamma (d), absent).
+6. The t and F densities, as quotients: (d4a)–(d4c), in the "Landed"
+   paragraphs below.
 
 **Lemmas in build order.**
 
@@ -1621,6 +1621,23 @@ mean is stated for random variables on a space carrying `Z`, not as an
 integral against the measure `nc_chi2 r m`, which would need a space
 with an independent normal sequence or a Gaussian integral in `r`
 dimensions. With (d3e1)–(d3e3) Gentle's Theorem 5.13 is complete.
+
+**Landed (d4a)** 2026-11-04: the row (d4) was split into (d4a) the
+density of a quotient, (d4b) the F density and (d4c) the t density.
+(d4a) is `Probability/QuotientDensity`: `quotient_law` gives
+`P(X/Y ∈ B) = ∫ 1_B(w) q(w) dw` with `q(w) = ∫ f_X(wv) f_Y(v) v dv`
+in `[0, ∞]` (`quot_dens_e`), for independent `X`, `Y` (`IndependentRV`)
+with laws `with_density lebesgue f_X`, `f_Y` on Borel sets and
+`f_Y = 0` on `(-∞, 0]`; `quotient_density` turns it into
+`with_density lebesgue q` when `q` is real. Its hypothesis `mXp`,
+`(v, w) ↦ f_X(vw)` measurable on `R × R`, is separate from `f_X`
+measurable (see docs/process/pitfalls.md, Universes). For (d4b), Gentle's
+Example 1.15 (p. 60, rendered) takes `Y₁/Y₂` for independent χ²
+variables: for `w > 0`, `q(w) ∝ w^{ν₁/2-1} ∫ v^{(ν₁+ν₂)/2-1}
+e^{-(w+1)v/2} dv`, a Gamma integral (`GammaLaw.integral_gamma_dens`
+with rate `(w+1)/2`), then `F = (ν₂/ν₁) W` by a dilation
+(`lintegral_undilate`). For (d4c), `Z/√(V/ν)` needs the law of
+`√(V/ν)` first.
 
 **Checked against.** Gentle pp. 24, 57, 59, 60, 186, 430–432 and 841 (text; pp. 24, 59, 60, 430, 432
 and 841 rendered); step 4's route is this hint's; Casella and Berger
