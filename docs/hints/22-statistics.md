@@ -1639,6 +1639,22 @@ with rate `(w+1)/2`), then `F = (ν₂/ν₁) W` by a dilation
 (`lintegral_undilate`). For (d4c), `Z/√(V/ν)` needs the law of
 `√(V/ν)` first.
 
+**Landed (d4b)** 2026-11-04: `Statistics/FDensity`. `gamma_law_div`:
+`Y/c` has law `Γ(a, bc)`. `gamma_ratio_law`: for independent `X` of law
+`Γ(a₁, b₁)` and `Y` of law `Γ(a₂, b₂)`, `X/Y` has density
+`gamma_ratio_dens`, `K(w) = b₁^{a₁} b₂^{a₂} Γ(a₁+a₂)/(Γ(a₁)Γ(a₂)) ·
+w^{a₁-1}/(b₁w+b₂)^{a₁+a₂}` on `w > 0`. `f_law` is the law of
+`(Y₁/m)/(Y₂/n)` for independent `χ²_m`, `χ²_n`, with density `f_dens`;
+`f_dens_formula` is Table A.3's form, with `Γ((m+n)/2)` where the table
+prints `Γ(ν₁+ν₂)`. The proof rescales only the numerator,
+`(Y₁/(m/n))/Y₂`: feeding `gamma_law_div`'s output for `Y₂/n` into the
+`Y` slot of `gamma_ratio_law` is a universe inconsistency even in a
+term with no stated type. For (d4c), take `fY` the density of
+`√(V/ν)` (a new transformation lemma: `x ↦ √(x/ν)` is increasing on
+`x > 0`) and `fX` the standard normal density in `quotient_density`;
+if its law lands in the `Y` slot, check the universes on a one-line
+`exact` before building on it.
+
 **Checked against.** Gentle pp. 24, 57, 59, 60, 186, 430–432 and 841 (text; pp. 24, 59, 60, 430, 432
 and 841 rendered); step 4's route is this hint's; Casella and Berger
 not read; the statements typechecked at `05b6a89`.

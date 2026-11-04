@@ -234,6 +234,15 @@ entry when the tool is fixed so that the trap is gone.
   through `x ↦ 1 * x` (`measurable_real_mult (fun _ => 1) snd`, then
   transport), and state the dilation and Tonelli steps as lemmas outside
   the section (`Probability/QuotientDensity`).
+- 2026-11-04: `QuotientDensity.quotient_density`'s law hypothesis for
+  the denominator `Y` cannot take the law `Statistics/FDensity.gamma_law_div`
+  proves for `Y/c` (it built through `section_quotient`): the instance
+  is rejected ("Unable to unify" on `with_density` and `gamma_dens`
+  instances) in a proof, in a lemma outside any section, and in a
+  `Definition` with no stated type, so the clash is in the two lemmas'
+  constraints, not in the statement. The numerator's slot takes it.
+  Rescale only the numerator: `(Y₁/m)/(Y₂/n) = (Y₁/(m/n))/Y₂` holds
+  everywhere since `/0 = 0` (`FDensity.f_law`).
 - 2026-11-02: an induction on `n` whose hypothesis mentions
   `lebesgue_vec n` (`Statistics/ProductDensity.with_density_vec_box`)
   cannot step through `IteratedVec.lintegral_lebesgue_vec_S`, nor
