@@ -1489,7 +1489,37 @@ and `|det B| = |det Σ|^{-1/2}` from `DetMult.det_mult` and
 `gaussian_vector_mvn`). `S` is any inverse of `Σ`; it equals `Bᵀ B`.
 For (d3): `quad_form` and `matrix_psd` are `LinearAlgebra/Semidefinite`'s.
 
-**Checked against.** Gentle pp. 24, 57, 59, 60, 186, 430–432 and 841 (text; pp. 24, 59, 60, 430
+**Landed (d3a)** 2026-11-02: the row (d3) was split into (d3a) the
+noncentral χ² law, (d3b) Theorem 5.12's partial converse, (d3c) a common
+orthonormal eigenbasis, (d3d) independence of functions of disjoint
+coordinates and (d3e) Theorem 5.13. Gentle states Theorem 5.13 (p. 432,
+rendered) for `Y ~ N_d(μ, I_d)` and symmetric `Aᵢ` of rank `rᵢ` with
+`Σ Aᵢ = I_d`: the `YᵀAᵢY` are independent `χ²_{rᵢ}(μᵀAᵢμ)` iff
+`Σ rᵢ = d`; Table A.3 (p. 841, rendered) gives `χ²_ν(λ)` the mean
+`ν + λ`. (d3a) is `Statistics/NoncentralChiSquared` (`nc_chi2 r m E`,
+`N_r(m, I)` of `{x : |x|² ∈ E}`; `measurable_sq_norm`,
+`orthogonal_inverse`, `abs_det_orthogonal`, `std_normal_vec_orthogonal`,
+`matrix_apply_vec_shift`, `orthogonal_swap`, `nc_chi2_rotate`,
+`nc_chi2_invariant`, `nc_chi2_law`). Route for the rest:
+(d3b) for symmetric `Aᵢ` with `Σ Aᵢ = I` and `Σ rank Aᵢ = d`
+(`RankNullity.matrix_rank`, with `R_decpaths` as a local instance),
+bases of the images concatenate to `d` vectors spanning `Rᵈ`, hence a
+basis; so `x = Σ Aᵢ x` is the unique decomposition, and for `x` in the
+image of `Aⱼ`, `Aⱼ x = x`, `Aᵢ x = 0`: `Aⱼ² = Aⱼ`, `AᵢAⱼ = 0`.
+(d3c) `SpectralSymmetric.spectral_symmetric` on `A = Σ i·Aᵢ` gives an
+orthogonal `Q` and eigenvalues `dⱼ`; `(l - dⱼ) Aₗ qⱼ = 0` puts each
+column `qⱼ` in the image of exactly one `A_{b j}`, so `Aᵢ Q = Q Dᵢ`.
+(d3d) for `Y = μ + Z` (`gauss_affine I μ Z`), `Y` and `μ + Q Z` have one
+law (`gaussian_vector_mvn`, `gauss_cov Q = I`), and an event
+`∩ {gᵢ(Y) ∈ Bᵢ}` is a preimage under `Y`, so independence passes from
+`gᵢ(μ + Q Z)`; there `YᵀAᵢY` is `Σ_{b j = i} (Zⱼ + νⱼ)²`, `ν = Qᵀμ`, a
+function of the coordinates in `b⁻¹(i)` of the independent sequence `Z`;
+grouping them needs π-λ as in `Probability/SampleBlock`. (d3e) the law of
+each `YᵀAᵢY` is `nc_chi2` (`nc_chi2_law` after reindexing the block,
+`nc_chi2_invariant` for `|ν_{b⁻¹(i)}|² = μᵀAᵢμ`); the converse from
+means, `Σ (rᵢ + δᵢ) = E YᵀY = d + |μ|²` and `Σ δᵢ = |μ|²`.
+
+**Checked against.** Gentle pp. 24, 57, 59, 60, 186, 430–432 and 841 (text; pp. 24, 59, 60, 430, 432
 and 841 rendered); step 4's route is this hint's; Casella and Berger
 not read; the statements typechecked at `05b6a89`.
 
