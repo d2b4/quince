@@ -1655,6 +1655,18 @@ term with no stated type. For (d4c), take `fY` the density of
 if its law lands in the `Y` slot, check the universes on a one-line
 `exact` before building on it.
 
+**Landed (d4c)** 2026-11-04: `Probability/QuotientMap` and
+`Statistics/TDensity`. The route above, a density for `√(V/ν)`, was not
+taken: it needs a change of variables through the square root, which
+the library lacks. Instead `quotient_map_law` gives `X/g(Y)` the density
+`w ↦ ∫ f_X(w g(v)) f_Y(v) g(v) dv` for `g > 0` on `(0, ∞)`, by
+`quot_pair_law` at `(g(Y), X)` and `lintegral_pushforward` along `g`. At
+`g(v) = √(v/ν)` the integrand is `t(w)` times the
+`Γ((ν+1)/2, (1 + w²/ν)/2)` density at `v` (`t_integrand`), and `t_law`
+gives `Z/√(V/ν)` the density `t_dens`, Table A.3's
+`Γ((ν+1)/2)/(Γ(ν/2)√(νπ)) (1 + w²/ν)^{-(ν+1)/2}`. No universe clash:
+`t_law` feeds `V`'s χ² law to `quotient_map_density` directly.
+
 **Checked against.** Gentle pp. 24, 57, 59, 60, 186, 430–432 and 841 (text; pp. 24, 59, 60, 430, 432
 and 841 rendered); step 4's route is this hint's; Casella and Berger
 not read; the statements typechecked at `05b6a89`.
