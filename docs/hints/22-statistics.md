@@ -1562,6 +1562,22 @@ give constants) with `gᵢ` depending only on the coordinates in
 π-λ on boxes one index at a time as in `SampleBlock.block_independent`,
 and `independent_seq_map` then gives the `gᵢ(Wᵢ)`.
 
+**Landed (d3d2)** 2026-11-04: `Probability/IndependentGenerated`
+(`MixedFamily`, `mutual_mixed_step`, `mutual_generated`: π-systems
+`C k` of measurable events holding `⊤`, mutually independent when drawn
+one from each, stay so on the generated σ-algebras; Durrett, 5th ed.,
+Theorem 2.1.7, p. 46), `Probability/FibreSelection` (`fibre_sel`,
+`label_sel`, `sel_prod_union`, `sel_prod_fibres`) and
+`Probability/IndependentGroup` (`group_event`, `group_independent`,
+`group_vec Z c n i`, the vector with `Z j` at the `j < n` with
+`c j = i` and `0` elsewhere, `independent_group_vec`, an
+`IndependentSeq` in `Fin n -> R`, and `independent_group_map`, an
+`IndependentRVSeq` of measurable `gᵢ(group_vec … i)`; Durrett,
+Theorems 2.1.9–2.1.10, p. 47). Labels are `c : nat -> nat`; for (d3e)
+take `c = fin_extend 0 n (fun j => fin_to_nat (b j))` with
+`JointDensity.fin_extend_at`, and write `YᵀAᵢY` at `μ + Q Z` as a
+function of `group_vec Z c n i` (`(Qᵀμ)ⱼ` added on the block).
+
 **Checked against.** Gentle pp. 24, 57, 59, 60, 186, 430–432 and 841 (text; pp. 24, 59, 60, 430, 432
 and 841 rendered); step 4's route is this hint's; Casella and Berger
 not read; the statements typechecked at `05b6a89`.
