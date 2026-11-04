@@ -1531,6 +1531,20 @@ only `I - Aⱼ` as the sum with `Aⱼ` replaced by `0`. Rank sums are `nat`
 `Combinatorics/FinSubsets`. For (d3c), `cochran_rank` gives idempotent
 `Aᵢ` with `AᵢAⱼ = 0`.
 
+**Landed (d3c)** 2026-11-04: `LinearAlgebra/RankConj`
+(`conj_diag_of_cols`, `rank_le_span`, `rank_outer_le_one`,
+`rank_conj_indicator`, `sum_fin_fiber_sizes`) and `Statistics/CochranBasis`
+(`cochran_weighted`, `cochran_label`, `cochran_common_basis`,
+`cochran_basis`), by the (d3a) paragraph's route; `Dᵢ` is
+`matrix_diag (fun j => kronecker k (b j) i)` and the size of `b⁻¹(i)` the
+`nat` sum of `kronecker (R := nat) k (b j) i`. The weights are `of_nat`
+of `fin_to_nat i`; `search_fin` finds the label. `Numbers/Nat` is
+closed to these layers, so `nat` sums take local instances; under
+`%nat`, `*` is `nat` multiplication, so write `leq a b` for a bound on
+the rank of a real matrix written as a `fun`, and give
+`kronecker (R := R)` when such a `fun` is an argument of a lemma. For
+(d3d), `cochran_basis` gives `Q` and the blocks `b⁻¹(i)`.
+
 **Checked against.** Gentle pp. 24, 57, 59, 60, 186, 430–432 and 841 (text; pp. 24, 59, 60, 430, 432
 and 841 rendered); step 4's route is this hint's; Casella and Berger
 not read; the statements typechecked at `05b6a89`.

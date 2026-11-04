@@ -124,6 +124,11 @@ entry when the tool is fixed so that the trap is gone.
 
 ## Notations
 
+- 2026-11-04: `(matrix_rank (fun u v => c * (q u * q v)) <= 1)%nat`
+  reads the real product `c * …` as `nat` multiplication ("c has type R
+  while it is expected to have type nat"); write
+  `leq (matrix_rank (fun u v => c * (q u * q v))) 1`
+  (`LinearAlgebra/RankConj`).
 - 2026-11-01: inside `{x : A & P * Q}` over `R`, `*` parses as the
   ring's multiplication unless the statement ends in `%type`. When `P`
   or `Q` itself contains a product of reals, such as `alpha i * a i j`,
@@ -601,6 +606,11 @@ entry when the tool is fixed so that the trap is gone.
 
 ## Instance search
 
+- 2026-11-04: in `refine (rank_sum_le _ (fun j u v => kronecker k (b j) i * …) _)`
+  the `Zero` and `One` instances of `kronecker` stay unsolved evars, so
+  `cring_paths` on the resulting goal fails with an error about
+  unequal lists; `pose` the matrix first, with `kronecker (R := R)`
+  (`LinearAlgebra/RankConj`).
 - 2026-11-02: `IsMeasurableMap (fun x => of_real (g x))` on
   `Fin n -> R` fails with "Could not find an instance", even given
   `IsMeasurableMap g`, when `Measure/MeasurableExtended` (the σ-algebra
