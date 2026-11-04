@@ -1609,6 +1609,19 @@ permutation of `Fin d`. For (d3e3), the converse: the laws give
 `Σ YᵀAᵢY = YᵀY` has mean `d + |μ|²`, so `Σ rᵢ = d` follows from the
 means alone; the mean of `χ²_r(λ)` is `Σ E(Zⱼ + mⱼ)² = r + |m|²`.
 
+**Landed (d3e3)** 2026-11-04: `Statistics/NoncentralMean`
+(`sum_fin_one`, `integrable_normal_id`, `normal_expectation_id`,
+`normal_expectation_sq`, `normal_expectation_shift_sq`,
+`integrable_sum_fin`, `expectation_sum_fin`, `expectation_same_law`,
+`expectation_shift_sq`, `nc_chi2_mean_sum`, `nc_chi2_mean`: every random
+variable on the space of `Z` with the law `χ²_r(|m|²)` is integrable with
+mean `r + |m|²`) and `Statistics/CochranConverse` (`quad_form_sum`,
+`quad_form_identity`, `INR_sum_fin`, `INR_inj`, `cochran_converse`). The
+mean is stated for random variables on a space carrying `Z`, not as an
+integral against the measure `nc_chi2 r m`, which would need a space
+with an independent normal sequence or a Gaussian integral in `r`
+dimensions. With (d3e1)–(d3e3) Gentle's Theorem 5.13 is complete.
+
 **Checked against.** Gentle pp. 24, 57, 59, 60, 186, 430–432 and 841 (text; pp. 24, 59, 60, 430, 432
 and 841 rendered); step 4's route is this hint's; Casella and Berger
 not read; the statements typechecked at `05b6a89`.
