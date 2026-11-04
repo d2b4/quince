@@ -606,6 +606,11 @@ entry when the tool is fixed so that the trap is gone.
 
 ## Instance search
 
+- 2026-11-04: `exact (independent_group_map P Z hm hi c d _ mh)` fails
+  with "Could not find an instance for HasTrChoice 0 nat" although the
+  section's `HasTrChoice0` is in the context; `refine` the lemma with
+  `_` and close that goal with `exact HasTrChoice0`
+  (`Statistics/CochranIndependent`).
 - 2026-11-04: in `refine (rank_sum_le _ (fun j u v => kronecker k (b j) i * …) _)`
   the `Zero` and `One` instances of `kronecker` stay unsolved evars, so
   `cring_paths` on the resulting goal fails with an error about

@@ -1578,6 +1578,22 @@ take `c = fin_extend 0 n (fun j => fin_to_nat (b j))` with
 `JointDensity.fin_extend_at`, and write `YᵀAᵢY` at `μ + Q Z` as a
 function of `group_vec Z c n i` (`(Qᵀμ)ⱼ` added on the block).
 
+**Landed (d3e1)** 2026-11-04: the row (d3e) was split into (d3e1) the
+independence, (d3e2) the laws and (d3e3) the converse with the mean.
+(d3e1) is `Statistics/CochranIndependent` (`fin_extend_ge`,
+`fin_of_lt`, `cochran_forms A l` = `fin_extend` of the `quad_form (A i)`
+with `0` past `k`, `cochran_forms_at`, `measurable_quad_form`,
+`cochran_form_block`: at `Q z + μ` the form of `Q Dᵢ Qᵀ` is
+`Σ_j δ(b j, i) (zⱼ + νⱼ)²`, `ν = Qᵀμ`, by `quad_form_congr` with
+`Q = (Qᵀ)ᵀ` and `quad_form_diag`; `cochran_labels b`, `cochran_block`,
+`cochran_form_group`, and `cochran_independent`). For (d3e2): with
+`cochran_basis`'s `Q`, `b` and `gauss_affine_orthogonal_law`, the law of
+`YᵀAᵢY` is that of `cochran_block b ν (fin_to_nat i)` of the rotated
+`Z`, a function of the `Zⱼ` with `b j = i`, of which there are
+`rank Aᵢ`; reindexing that block to `Fin rᵢ` and `nc_chi2_law` give
+`χ²_{rᵢ}(|ν_{b⁻¹(i)}|²)`; `μᵀAᵢμ = Σ_j δ(b j, i) νⱼ²` by
+`quad_form_congr` and `quad_form_diag`, as in `cochran_form_block`.
+
 **Checked against.** Gentle pp. 24, 57, 59, 60, 186, 430–432 and 841 (text; pp. 24, 59, 60, 430, 432
 and 841 rendered); step 4's route is this hint's; Casella and Berger
 not read; the statements typechecked at `05b6a89`.
