@@ -1594,6 +1594,21 @@ with `0` past `k`, `cochran_forms_at`, `measurable_quad_form`,
 `χ²_{rᵢ}(|ν_{b⁻¹(i)}|²)`; `μᵀAᵢμ = Σ_j δ(b j, i) νⱼ²` by
 `quad_form_congr` and `quad_form_diag`, as in `cochran_form_block`.
 
+**Landed (d3e2)** 2026-11-04: `Probability/IndependentReindex`
+(`reindex_bound`, `independent_seq_reindex`: `k ↦ Z (σ k)` is independent
+when `σ` has a left inverse, by `group_event_independent` with the
+labels `τ`; `independent_seq_inj`, injective `σ` under excluded middle)
+and `Statistics/CochranLaw` (`sum_fin_sub_enum`, `cochran_fibre`,
+`cochran_fibre_count`, `cochran_noncentral_sum`, `cochran_index`, `t ↦ e t`
+below `r` and `d + t` past it, `cochran_fibre_law`, `nc_chi2_transport`,
+`cochran_law`: for `m : Fin (rank Aᵢ) -> R` with `|m|² = μᵀAᵢμ` the form
+has the law `nc_chi2 (rank Aᵢ) m`, and `cochran_noncentrality`: such an
+`m` exists). The fibre is listed by Combinatorics' `sub_enum`, not by a
+permutation of `Fin d`. For (d3e3), the converse: the laws give
+`E YᵀAᵢY = rᵢ + λᵢ` once the mean of `χ²_r(λ)` is known, and
+`Σ YᵀAᵢY = YᵀY` has mean `d + |μ|²`, so `Σ rᵢ = d` follows from the
+means alone; the mean of `χ²_r(λ)` is `Σ E(Zⱼ + mⱼ)² = r + |m|²`.
+
 **Checked against.** Gentle pp. 24, 57, 59, 60, 186, 430–432 and 841 (text; pp. 24, 59, 60, 430, 432
 and 841 rendered); step 4's route is this hint's; Casella and Berger
 not read; the statements typechecked at `05b6a89`.
