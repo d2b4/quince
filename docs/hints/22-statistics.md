@@ -1519,6 +1519,18 @@ each `YᵀAᵢY` is `nc_chi2` (`nc_chi2_law` after reindexing the block,
 `nc_chi2_invariant` for `|ν_{b⁻¹(i)}|² = μᵀAᵢμ`); the converse from
 means, `Σ (rᵢ + δᵢ) = E YᵀY = d + |μ|²` and `Σ δᵢ = |μ|²`.
 
+**Landed (d3b)** 2026-11-04: `LinearAlgebra/RankSum` (`fam_append`,
+`fam_concat`, `rank_sum_le`: `rank (Σ Mᵢ) ≤ Σ rank Mᵢ` for an entrywise
+sum, by the image bases put end to end; `idempotent_of_rank`: `C + A = I`
+and `rank C + rank A ≤ n` give `A A = A`, as `ker A ⊆ Im C` with equal
+dimensions) and `Statistics/CochranRank` (`cochran_rank_idempotent`,
+needing no symmetry, and `cochran_rank`, which adds `cochran_one`). The
+route differs from the (d3a) paragraph's: no concatenated basis of `Rᵈ`,
+only `I - Aⱼ` as the sum with `Aⱼ` replaced by `0`. Rank sums are `nat`
+`sum_fin`s under local `Plus nat`/`Zero nat` instances, as in
+`Combinatorics/FinSubsets`. For (d3c), `cochran_rank` gives idempotent
+`Aᵢ` with `AᵢAⱼ = 0`.
+
 **Checked against.** Gentle pp. 24, 57, 59, 60, 186, 430–432 and 841 (text; pp. 24, 59, 60, 430, 432
 and 841 rendered); step 4's route is this hint's; Casella and Berger
 not read; the statements typechecked at `05b6a89`.
