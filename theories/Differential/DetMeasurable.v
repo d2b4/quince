@@ -1,8 +1,10 @@
 (** The Jacobian determinant of a C¹ diffeomorphism
     ([Differential/C1Diffeo]'s [IsC1DiffeoOn U V g h Dg Dh]) is
     measurable on each open [W ⊆ U]: [x ↦ 1_W(x) |det Dg x|] is a
-    measurable map into [ennreal] ([measurable_det_on]). Its superlevel
-    sets [{x ∈ W | t < |det Dg x|}] are open ([isopenvec_det_gt]), since
+    measurable map into [R] ([measurable_det_real_on]) and into
+    [ennreal] ([measurable_det_on]). Its superlevel sets
+    [{x ∈ W | t < |det Dg x|}] are open ([isopenvec_det_gt]), and so are
+    its sublevel sets [{x ∈ W | |det Dg x| < t}] ([isopenvec_det_lt]), since
     [det ∘ Dg] is continuous at each point of [U]
     (Analysis/ContinuityDet's [continuous_at_vec_det]), and
     Measure/VecGrid makes open sets measurable. Differential/DiffeoLsc
@@ -12,7 +14,7 @@
     Original.
 
     Contents:
-    1. Open superlevel sets
+    1. Open superlevel and sublevel sets
     2. Measurability
     3. Examples
 
@@ -46,7 +48,7 @@ Local Open Scope hierarchy_scope.
 #[local] Existing Instance issigmaalgebra_R.
 #[local] Existing Instance measurable_ennreal.
 
-(** * 1. Open superlevel sets *)
+(** * 1. Open superlevel and sublevel sets *)
 
 Lemma abs_lt_of_sq_lt (a b : R) (pb : 0 ≤ b) (q : a * a < b * b) : Rabs a < b.
 Proof.
@@ -91,16 +93,41 @@ Section DetMeasurable.
       rewrite e, Rabs_minus_sym in tr'. unfold s in a. linarith.
   Qed.
 
+  (** [{x ∈ W | |det Dg x| < t}] is open, by the same continuity. *)
+  Lemma isopenvec_det_lt (W : fvec (R := R) n -> HProp) (oW : IsOpenVec W) (hW : subset W U)
+    (t : R) : IsOpenVec (W ⊓ level_lt (fun x => Rabs (det (Dg x))) t).
+  Proof.
+    intros x [w l]. change (Rabs (det (Dg x)) < t) in l.
+    pose (s := t - Rabs (det (Dg x))).
+    assert (ps : 0 < s) by (unfold s; linarith).
+    pose proof (oW x w) as b.
+    pose proof (continuous_at_vec_det Dg x (diffeo_cont_g x (hW x w)) (s * s)
+                  (Rmult_lt_0_compat _ _ ps ps)) as c.
+    strip_truncations. destruct b as [r [pr hr]], c as [d [pd hd]].
+    apply tr; exists (Rmin r d); split; [exact (Rmin_pos _ _ pr pd) |].
+    intros k hk. split.
+    - exact (hr k (Rlt_le_trans _ _ _ hk (Rmin_l r d))).
+    - pose proof (hd k (Rlt_le_trans _ _ _ hk (Rmin_r r d))) as q.
+      change (dot (fun _ : Fin 1 => det (Dg (x + k)) - det (Dg x))
+                (fun _ => det (Dg (x + k)) - det (Dg x)) < s * s) in q.
+      rewrite dot_fin1 in q.
+      pose proof (abs_lt_of_sq_lt _ _ (Rlt_le_incl _ _ ps) q) as a.
+      change (Rabs (det (Dg (x + k))) < t).
+      pose proof (Rabs_triang (det (Dg (x + k)) - det (Dg x)) (det (Dg x))) as tr'.
+      assert (e : det (Dg (x + k)) - det (Dg x) + det (Dg x) = det (Dg (x + k)))
+        by ring_paths.
+      rewrite e in tr'. unfold s in a. linarith.
+  Qed.
+
   (** * 2. Measurability *)
 
-  Lemma measurable_det_on (W : fvec (R := R) n -> HProp) (oW : IsOpenVec W) (hW : subset W U)
-    : IsMeasurableMap (fun x => indicator W x * of_real (Rabs (det (Dg x)))).
+  (** The real-valued form, the density of Measure/WithDensity's
+      [with_density]. *)
+  Lemma measurable_det_real_on (W : fvec (R := R) n -> HProp) (oW : IsOpenVec W)
+    (hW : subset W U)
+    : IsMeasurableMap (fun x => rind W x * Rabs (det (Dg x))).
   Proof.
-    assert (p : (fun x => indicator W x * of_real (Rabs (det (Dg x))))
-                = (fun x => of_real (rind W x * Rabs (det (Dg x))))).
-    { apply path_forall; intros x. rewrite <- of_real_rind.
-      exact (of_real_mult_nonneg _ _ (rind_nonneg W x)). }
-    rewrite p. apply measurable_of_real. apply measurable_real_of_gt. intros t.
+    apply measurable_real_of_gt. intros t.
     destruct (Rle_lt_dec 0 t) as [l | l].
     - refine (measurable_ext _ _ _ _ (measurable_vec_isopen _ (isopenvec_det_gt W oW hW t))).
       + intros x [w q]. change (t < Rabs (det (Dg x))) in q.
@@ -118,6 +145,16 @@ Section DetMeasurable.
       + intros x _. change (t < rind W x * Rabs (det (Dg x))).
         pose proof (Rmult_le_pos _ _ (rind_nonneg W x) (Rabs_pos (det (Dg x)))). linarith.
       + intros x _. exact tt.
+  Qed.
+
+  Lemma measurable_det_on (W : fvec (R := R) n -> HProp) (oW : IsOpenVec W) (hW : subset W U)
+    : IsMeasurableMap (fun x => indicator W x * of_real (Rabs (det (Dg x)))).
+  Proof.
+    assert (p : (fun x => indicator W x * of_real (Rabs (det (Dg x))))
+                = (fun x => of_real (rind W x * Rabs (det (Dg x))))).
+    { apply path_forall; intros x. rewrite <- of_real_rind.
+      exact (of_real_mult_nonneg _ _ (rind_nonneg W x)). }
+    rewrite p. apply measurable_of_real. exact (measurable_det_real_on W oW hW).
   Qed.
 
 End DetMeasurable.

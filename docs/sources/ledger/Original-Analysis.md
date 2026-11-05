@@ -209,9 +209,10 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Differential/DiffeoGood.v` | original over `Differential/DiffeoGrid` and `Analysis/ContinuityDet`; every point of an open set in a good cell from some level on [118] |
 | `theories/Differential/DiffeoCells.v` | original over `Differential/DiffeoGrid`, `Measure/VecGrid` and `WithDensity`; the good cells of one level, disjoint through their codes, and the bound on the image of their union, under `ExcludedMiddle` [118] |
 | `theories/Differential/DiffeoOpen.v` | original over `Differential/DiffeoCells`, `DiffeoGood` and `Measure/MeasureLimits`; `λ(g(W)) ≤ ∫_W \|det Dg\|` for open `W ⊆ U`, under `ExcludedMiddle` [118] |
-| `theories/Differential/DetMeasurable.v` | original over `Differential/C1Diffeo`, `Analysis/ContinuityDet` and `Measure/VecGrid`; `1_W \|det Dg\|` measurable for open `W ⊆ U`, its superlevel sets being open, under `ExcludedMiddle` |
+| `theories/Differential/DetMeasurable.v` | original over `Differential/C1Diffeo`, `Analysis/ContinuityDet` and `Measure/VecGrid`; `1_W \|det Dg\|` measurable into `R` and into `ennreal` for open `W ⊆ U`, its superlevel and sublevel sets being open, under `ExcludedMiddle` |
 | `theories/Differential/DiffeoLsc.v` | original over `Differential/DiffeoOpen`, `DetMeasurable`, `Measure/DyadicSteps` and `Integral`; `∫ 1_V F∘h ≤ ∫ 1_U F \|det Dg\|` for `F ≥ 0` with open superlevel sets in `U`, by monotone convergence, under `ExcludedMiddle` [116] |
 | `theories/Differential/DiffeoOpenEq.v` | original over `Differential/DiffeoLsc`, `DiffeoOpen` and `C1Diffeo`; the inverse of a C¹ diffeomorphism, and `λ(g(W)) = ∫_W \|det Dg\|` for open `W ⊆ U`, under `ExcludedMiddle` [116] |
+| `theories/Differential/DiffeoMeasurableEq.v` | original over `Differential/DiffeoOpenEq`, `DetMeasurable`, `Measure/VecOpenSigma`, `SigmaFiniteUnique` and `WithDensity`; `λ(g(E)) = ∫_E \|det Dg\|` for measurable `E ⊆ U`, by uniqueness of measures agreeing on open sets over an open exhaustion of finite measure, under `ExcludedMiddle` [116] |
 
 Notes:
 

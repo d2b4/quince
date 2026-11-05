@@ -126,6 +126,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Measure/MeasurableInverse.v` | original over `Measure/MeasurableLimit` and `MeasurableReal`; the reciprocal of a measurable real function [118] |
 | `theories/Measure/HalfOpenBox.v` | original over `Measure/LebesgueVec` and `LebesgueIntervals`; half-open boxes, measurable, with the product of their sides as measure, as `lebesgue_vec_box` for closed boxes |
 | `theories/Measure/DyadicSteps.v` | original over `Topology/Dyadic`, `Analysis/HalfPow` and `Measure/ExtendedScaling`; dyadic step functions by strict superlevels, below `a`, increasing, with supremum `a` |
+| `theories/Measure/VecOpenSigma.v` | original over `Measure/VecBoxUnique` and `Analysis/OpenVec`; open subsets of `R`ⁿ form a π-system generating its measurable sets, through closed boxes whose complements are open |
 
 Notes:
 

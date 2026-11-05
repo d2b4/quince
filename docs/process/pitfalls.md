@@ -219,6 +219,19 @@ entry when the tool is fixed so that the trap is gone.
 
 ## Universes
 
+- 2026-11-05: `SigmaFiniteUnique.restrict_unique` on two measures built
+  from `lebesgue_vec` (`DiffeoMeasurableEq.image_measure V h` and
+  `det_measure U Dg`) fails with "Could not find an instance for
+  IsMeasure" when the equation it proves is stated by a lemma or an
+  `assert`, and when the measures' `IsMeasure` proofs pass sets through
+  `measurable_diffeo_image` or `measurable_det_real_on` unchanged. Pass
+  every such measurability through `VecSigma.measurable_vec_change`,
+  apply `restrict_unique` to the two measures first in the proof, and
+  compose the remaining steps as one path. Its `hgen` must come through
+  closed boxes (`VecOpenSigma.generated_isopenvec`): through Borel
+  cylinders the open sets' σ-algebra must sit above the Borel sets of
+  `R`, which the π-λ step forbids ("Cannot enforce u <= v")
+  (`Differential/DiffeoMeasurableEq.lebesgue_vec_diffeo`).
 - 2026-11-04: `MeasurableSelect.measurable_select` rejects the levels
   `measurable_fin_argmax` proves for the same map ("Unable to unify" on
   two `Build_HProp (... = d)` that print alike): the levels' `HProp`

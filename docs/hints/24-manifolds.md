@@ -589,6 +589,25 @@ density), equal on open subsets of `U`; check what section 13's
 `measure_unique_sf` asks (a π-system, its generated σ-algebra, a
 finite-measure exhaustion) before planning.
 
+**Landed (b3b)** 2026-11-05: `Measure/VecOpenSigma` (`isopenvec_box_compl`,
+`generated_isopenvec_box`, `generated_isopenvec`: every measurable set
+lies in `measurable_generated IsOpenVec`, through closed boxes; the route
+through Borel cylinders hit a universe inconsistency in the π-λ step),
+`DetMeasurable` gained `isopenvec_det_lt` and `measurable_det_real_on`,
+and `Differential/DiffeoMeasurableEq` (`image_measure V h`,
+`det_measure U Dg := with_density λ (1_U |det Dg|)`, their `IsMeasure`
+instances, `image_measure_open`, the exhaustion
+`exhaust U Dg k = U ⊓ {|det Dg| < k} ⊓ ball 0 k` with `exhaust_finite`,
+and `lebesgue_vec_diffeo`: `lebesgue_vec n (V ⊓ preimage h E) =
+lintegral λ (fun x => indicator E x * of_real |det (Dg x)|)` for
+measurable `E ⊆ U`). Step 7's compact-closure exhaustion was replaced
+by the bounded-density one, and `restrict_unique` on each `K_k` with
+continuity from below replaced `measure_unique_sf`, whose cover must
+reach all of `R`ⁿ. For (b3c): state the simple-function step from
+`lebesgue_vec_diffeo`; inside a proof, compare the two measures only as
+`lebesgue_vec_diffeo` does (see docs/process/pitfalls.md, Universes,
+2026-11-05).
+
 ## Differential forms on `R`ⁿ
 
 **Statements.** Sjamaar, revised 2017 edition, chapters 2, 3 and 7,
