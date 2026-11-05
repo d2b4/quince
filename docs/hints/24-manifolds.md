@@ -1542,11 +1542,20 @@ place of Michor's `fₖ(x)/2`, bound `N₀ + k + 1`) and
 `Differential/Partition` (`partition_fun f hlf k = gₖ / lf_sum g`;
 `smooth_partition_of_unity`: `f k` is the bump of `bump_cover` at
 `Some`, `0` at `None`; each `ρₖ` is `0` or `IsBumpIn (W j)`, and
-`IsLocallySumOne ρ`). (c2c3), next: Michor's re-indexing
-`φ_α = Σ_{k : α(k) = α} ρₖ`, which needs the choice of `α(k)` as data
-(the `j` in `bump_cover`'s `Some (j; _)`), equality on `J`, decided by
-`ExcludedMiddle` since `J` is a set, to pick the `k` with `α(k) = α`, and the hint's statement above with
-`InList j l` for the finitely many nonzero `φ_α` near a point. Michor
+`IsLocallySumOne ρ`). (c2c3) landed the same day:
+`Differential/LabelSum` (`sum_list` over Hierarchy/List; `label_mask α j
+k`, `1` when `α k = Some j`, equality on `J` by `LEM`; `label_list α N`,
+the labels below `N` each once, kept by testing `label_count l i = 0`;
+`label_sum`, `Σ_{j ∈ l} Σ_{k < N} [α k = j] c k = Σ_{k < N} c k`, by
+induction on `N`, so no exchange of sums) and
+`Differential/PartitionCover` (`cover_fun`, the `lf_sum` of the masked
+`ρₖ`; `α k` read off `smooth_partition_of_unity`'s sum
+`(forall z, ρₖ z = 0) + {j & IsBumpIn (W j) ρₖ}`, so no variant of it was
+needed; the closed set is the complement of `Topology/Interior.interior`
+of `{φ_j = 0}`, since one built from `neighborhood` lands a universe too
+high; `smooth_partition_of_unity_cover` with `IsLocallySumOneOn`, the
+hint's statement above with `sum_list` for `fold_right`). Next is (d),
+tangent spaces. Michor
 divides by the sum, so no bump equal to `1` near `c` is needed there.
 The hint's `smooth_bump`, equal to `1` near `c`, divides by
 `s(r² - |k|²) + s(|k|² - r²/4)`; `1/x` smooth on `x > 0` is now

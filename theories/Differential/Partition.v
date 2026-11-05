@@ -8,9 +8,9 @@
     a smooth atlas, the bumps of Differential/BumpCover give
     [smooth_partition_of_unity]: a sequence [ρₖ], each a bump in some
     [W j] or [0], locally finite with sum [1]. Michor then sums the
-    [ρₖ] over [{k : α(k) = α}] to index the partition by the cover; here
-    the index stays [nat]. Examples: [1, 0, 0, ...] sums locally to
-    [1], and is its own partition.
+    [ρₖ] over [{k : α(k) = α}] to index the partition by the cover, as
+    Differential/PartitionCover does. Examples: [1, 0, 0, ...] sums
+    locally to [1], and is its own partition.
 
     Original, following Michor, *Topics in Differential Geometry* (AMS
     Graduate Studies in Mathematics 93, 2008), author's PDF, Theorem
