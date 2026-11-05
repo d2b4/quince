@@ -762,7 +762,15 @@ Theorem rademacher_bound (m : nat) (hm : (0 < m)%nat) (t : R) (ht : 0 ≤ t)
   `expectation_sup_block`). Prove `X`-measurability directly, not from
   `G`-measurability, and read events of `G` set by set.
 
-**Split.** (a1) and (a2a) landed. (a2b) is `Learning/Rademacher`.
+**Split.** (a1), (a2a) and (a2b) landed, all on 2026-11-05. (a2b) is
+`Learning/Rademacher`: `seq_rad` and `emp_rad` (`rad_count` of the
+losses), `sign_average_le`, `rademacher_symmetrisation` (Lemma 26.2)
+and `rademacher_bound`,
+`P (ge_event (fun x => rep (fun k => z k x)) (2 * expectation P emp_rad + t)) ≤ exp (- (2 * (INR m * (t * t))))`.
+Not done: Theorem 26.5's two data-dependent forms (`R(ℓ ∘ H ∘ S)` of
+the sample itself in place of its expectation, by McDiarmid on
+`emp_rad`, whose bounded difference is also `1/m`) and the bound for
+`|ℓ| ≤ c`.
 
 **Checked against.** Shalev-Shwartz and Ben-David, authors' online
 copy, pp. 375–379 (text, and the rendered p. 378); Sonoda et al.,

@@ -301,9 +301,10 @@ maintain status columns. Pitfalls met while proving are in
   does once, and drop the hypothesis. `MLENormal` and `ScoreNormal`
   also cite Balakrishnan's 36-705 Lecture 19 through hint 22 without
   re-reading it; read the notes and cite the page.
-- 2026-11-05: `Learning/Representativeness` cites Shalev-Shwartz and
-  Ben-David (2014), section 26.1, p. 376 (the definition of
-  `Rep_D(F, S)`) and p. 378 (the proof of Theorem 26.5), from the
-  section 20 hint's record of an earlier reading; the authors' online
-  copy could not be fetched on 2026-11-05 (the HUJI host returned an
-  error page). Add it to the daily library and check the pages.
+- 2026-11-05: `Learning/Representativeness` and `Learning/Rademacher`
+  cite Shalev-Shwartz and Ben-David (2014), section 26.1, p. 376 (the
+  definition of `Rep_D(F, S)`, (26.4)-(26.5)), pp. 376-377 (Lemma
+  26.2) and p. 378 (Theorem 26.5 and its proof), from the section 20
+  hint's record of an earlier reading; the authors' online copy could
+  not be fetched on 2026-11-05, twice (the HUJI host returned an error
+  page). Add it to the daily library and check the pages.
