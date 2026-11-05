@@ -3,7 +3,8 @@
     directions; [pairs_map f xs ys], all [f x y] for [x] in [xs] and
     [y] in [ys], with [for_all] across it; and [fin_list m f], the
     entries of a family [f : Fin m -> X], last first, with [for_all]
-    and membership read back as statements about [f].
+    and membership read back as statements about [f], and [list_map g]
+    of it the list of [g o f] ([fin_list_map]).
 
     Original. One copy of the list helpers that Numbers/FourierMotzkin,
     Optimization/ListBounds, Optimization/Farkas, Combinatorics/ListConcat
@@ -126,6 +127,13 @@ Section FinList.
     induction m as [| m IH]; [destruct h |].
     destruct h as [e | h]; [exact (inr tt; e) |].
     destruct (IH _ h) as [i e]. exact (inl i; e).
+  Qed.
+
+  Lemma fin_list_map {X Y : Type} (g : X -> Y) (m : nat) (f : Fin m -> X)
+    : fin_list m (fun k => g (f k)) = list_map g (fin_list m f).
+  Proof.
+    induction m as [| m IH]; [reflexivity |].
+    exact (ap (cons _) (IH (fun k => f (inl k)))).
   Qed.
 
 End FinList.

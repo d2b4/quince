@@ -1,7 +1,8 @@
 (** Lists of the coordinates of [Fin m]: [fin_memb i l], whether [i]
     occurs in [l], decided by [dec_paths]; [fin_all m], every
     coordinate, the last first, so [fin_memb i (fin_all m) = true]
-    ([fin_memb_all]). They let an argument replace the coordinates of a
+    ([fin_memb_all]). [fin_all m] is [fin_list m idmap], so the
+    [fin_list] lemmas of Hierarchy/ListPairs apply to it. They let an argument replace the coordinates of a
     vector one at a time, by induction on a list.
 
     Original.
@@ -11,12 +12,12 @@
     2. Examples
 
     Layer: Combinatorics.
-    Dependencies: Hierarchy List, FinSets; HoTT Basics, Types.
+    Dependencies: Hierarchy List, ListPairs, FinSets; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import List FinSets.
+From Quince.Hierarchy Require Import List ListPairs FinSets.
 
 (** * 1. Membership and the list of every coordinate *)
 
@@ -28,11 +29,7 @@ Fixpoint fin_memb {m : nat} (i : Fin m) (l : list (Fin m)) : Bool
      end.
 
 (** Every coordinate of [Fin m], the last first. *)
-Fixpoint fin_all (m : nat) : list (Fin m)
-  := match m with
-     | O => nil
-     | S m => cons (inr tt) (list_map inl (fin_all m))
-     end.
+Definition fin_all (m : nat) : list (Fin m) := fin_list m idmap.
 
 Lemma fin_memb_map_inl {m : nat} (j : Fin m) (l : list (Fin m))
   : fin_memb (inl j : Fin (S m)) (list_map inl l) = fin_memb j l.
@@ -46,7 +43,8 @@ Lemma fin_memb_all {m : nat} (i : Fin m) : fin_memb i (fin_all m) = true.
 Proof.
   induction m as [| m IH]; [destruct i |].
   destruct i as [j | []]; [| reflexivity].
-  exact (fin_memb_map_inl j _ @ IH j).
+  exact (ap (fin_memb (inl j : Fin (S m))) (fin_list_map inl m idmap)
+    @ fin_memb_map_inl j _ @ IH j).
 Qed.
 
 (** * 2. Examples *)
