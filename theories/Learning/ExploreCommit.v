@@ -14,7 +14,7 @@
     [μ̂_i - μ_i - (μ̂_b - μ_b)] is sub-Gaussian with proxy [2 / m]. Not
     the book's statement: the bound is on the pseudo-regret
     [Σ_i Δ_i E T_i(n)], which the book's (6.1) equates with the regret by
-    its Lemma 4.5, not proved here. The rewards are one
+    its Lemma 4.5 ([ETCDecomposition]). The rewards are one
     independent sequence [f t], the reward of round [t] when the arm is
     the schedule's [arm t]; the schedule is any one that plays each arm
     [m] times in the first [m (k + 1)] rounds (the book's is round

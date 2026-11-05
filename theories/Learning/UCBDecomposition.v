@@ -9,8 +9,8 @@
     (Cambridge University Press, 2020), authors' free online edition:
     Lemma 4.5, p. 62, and its proof, p. 63; the reward-stack model,
     section 4.6, p. 65; Theorem 7.1, p. 105. The book conditions on
-    [A_t]; here the sum over rounds is a sum over the stacks
-    ([UCBLocal.ucb_reward_below]), and each term
+    [A_t]; here UCB is a stack run, [StackRegret] turns the sum over
+    rounds into a sum over the stacks, and each term
     [1{s < T_i(n)} X_{s,i}] has expectation [μ_i P (s < T_i(n))] by the
     independence of the event and the entry
     ([UCBEntry.gt_ind_independent]).
@@ -20,7 +20,7 @@
     2. Theorem 7.1 for the regret
 
     Layer: Learning.
-    Dependencies: UCBEntry, UCBLocal, StackRun, UCBRegret, UCBCounts,
+    Dependencies: UCBEntry, UCBLocal, StackRegret, StackRun, UCBRegret, UCBCounts,
     UCB, ExploreCommit; Probability IndependentReindex,
     IndependentProduct, VarianceSum, FiniteLebesgue, SubGaussian,
     Independence, LebesgueExpectation, ProbabilityMeasure; Measure
@@ -41,8 +41,8 @@ From Quince.Combinatorics Require Import FiniteSum FiniteSumRing ListSum.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel MeasurableReal Integrable.
 From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation Independence
   IndependentProduct IndependentReindex VarianceSum FiniteLebesgue SubGaussian.
-From Quince.Learning Require Import ExploreCommit UCB UCBCounts UCBRegret StackRun UCBLocal
-  UCBEntry.
+From Quince.Learning Require Import ExploreCommit UCB UCBCounts UCBRegret StackRun StackRegret
+  UCBLocal UCBEntry.
 
 Local Open Scope hierarchy_scope.
 
@@ -78,50 +78,28 @@ Section Expectation.
     exact (borel_continuous_R (fun y => y) (IsContinuous0 := iscontinuous_of_pt _ continuity_pt_id)).
   Qed.
 
-  (** Lemma 4.5's sum over arms: [E [Σ_{t<n} X_t] = Σ_i μ_i E T_i(n)]. *)
-  Theorem ucb_expected_reward (n : nat)
-    : expectation P (fun x => sum_range (ucb_reward delta (table k (stack_rw k Z enc) x)) n)
-      = sum_fin (S k) (fun i => mu i
-          * expectation P (fun x => INR (ucb_counts delta (table k (stack_rw k Z enc) x) n i))).
+  (** UCB's counts and rewards are those of its [StackRun] run. *)
+  Lemma ucb_gt_ind_run (n : nat) (i : Fin (S k)) (s : nat)
+    : (fun x => ind (s < run_count (fun x _ => ucb_choice delta (table k (stack_rw k Z enc) x))
+                         n i x)%nat)
+      = gt_ind k Z enc delta n i s.
   Proof.
-    set (g := fun i s x => gt_ind k Z enc delta n i s x * Z (enc i s) x).
-    assert (e : (fun x => sum_range (ucb_reward delta (table k (stack_rw k Z enc) x)) n)
-                = fun x => sum_fin (S k) (fun i => sum_range (fun s => g i s x) n)).
-    { apply path_forall; intro x. exact (ucb_reward_below delta _ n). }
-    rewrite e.
-    assert (ig : forall i s, IsIntegrable (pmeasure P) (g i s))
-      by (intros i s; exact (fst (expect_gt_reward n i s))).
-    assert (igs : forall i, IsIntegrable (pmeasure P) (fun x => sum_range (fun s => g i s x) n))
-      by (intro i; exact (integrable_sum_range P (g i) (ig i) n)).
-    refine (integral_sum_fin (pmeasure P) (S k) _ igs @ _).
-    apply sum_fin_ext; intro i.
-    change (expectation P (fun x => sum_range (fun s => g i s x) n)
-            = mu i * expectation P
-                       (fun x => INR (ucb_counts delta (table k (stack_rw k Z enc) x) n i))).
-    rewrite (expectation_sum_range P (g i) (ig i) n).
-    refine (fold_range_ext _ _ _ (fun s => expectation P (gt_ind k Z enc delta n i s) * mu i) n
-              (fun s _ => snd (expect_gt_reward n i s)) @ _).
-    refine ((sum_range_mult_r (mu i) _ n)^ @ _).
-    rewrite <- (expectation_sum_range P _ (integrable_gt_ind P k Z mZ enc delta n i) n).
-    rewrite (path_forall _ _ (fun x => (count_ind_sum _ n (ucb_counts_le delta
-                                         (table k (stack_rw k Z enc) x) n i))^)).
-    exact (Rmult_comm _ _).
+    apply path_forall; intro x. unfold run_count, gt_ind. rewrite <- ucb_counts_play. reflexivity.
   Qed.
 
-  (** [Σ_i E T_i(n) = n]. *)
-  Lemma ucb_expect_counts_sum (n : nat)
-    : sum_fin (S k) (fun i =>
-        expectation P (fun x => INR (ucb_counts delta (table k (stack_rw k Z enc) x) n i)))
-      = INR n.
+  Lemma ucb_run_count (n : nat) (i : Fin (S k))
+    : (fun x => INR (run_count (fun x _ => ucb_choice delta (table k (stack_rw k Z enc) x)) n i x))
+      = fun x => INR (ucb_counts delta (table k (stack_rw k Z enc) x) n i).
   Proof.
-    assert (hi : forall i, IsIntegrable (pmeasure P)
-        (fun x => INR (ucb_counts delta (table k (stack_rw k Z enc) x) n i))).
-    { intro i. pose proof (measurable_count k delta (stack_rw k Z enc) (fun i s => mZ _) n i).
-      refine (integrable_bounded P _ (INR n) _). intro x.
-      rewrite (Rabs_right _ (INR_nonneg _)). exact (INR_le _ _ (ucb_counts_le _ _ _ _)). }
-    refine ((integral_sum_fin (pmeasure P) (S k) _ hi)^ @ _).
-    refine (ap (expectation P) (path_forall _ _ (fun x => ucb_counts_sum _ _ n)) @ _).
-    exact (expectation_const P _).
+    apply path_forall; intro x. unfold run_count. rewrite <- ucb_counts_play. reflexivity.
+  Qed.
+
+  Lemma ucb_run_total (n : nat)
+    : run_total Z enc (fun x _ => ucb_choice delta (table k (stack_rw k Z enc) x)) n
+      = fun x => sum_range (ucb_reward delta (table k (stack_rw k Z enc) x)) n.
+  Proof.
+    apply path_forall; intro x. unfold run_total.
+    apply fold_range_ext; intros t _. symmetry. exact (ucb_reward_stack delta _ t).
   Qed.
 
   (** Lemma 4.5 for UCB: the regret [n μ_* - E [Σ_{t<n} X_t]] is the
@@ -132,9 +110,23 @@ Section Expectation.
       = sum_fin (S k) (fun i => gap mu best i
           * expectation P (fun x => INR (ucb_counts delta (table k (stack_rw k Z enc) x) n i))).
   Proof.
-    rewrite ucb_expected_reward, <- ucb_expect_counts_sum.
-    rewrite (sum_fin_mult_r (mu best)), sum_fin_minus.
-    apply sum_fin_ext; intro i. unfold gap. ring_paths.
+    set (ch := fun x (_ : nat) => ucb_choice delta (table k (stack_rw k Z enc) x)).
+    assert (ig : forall n i s, IsIntegrable (pmeasure P) (fun x => ind (s < run_count ch n i x)%nat)).
+    { intros n' i s. unfold ch. rewrite ucb_gt_ind_run.
+      exact (integrable_gt_ind P k Z mZ enc delta n' i s). }
+    assert (hp : forall n i s,
+        IsIntegrable (pmeasure P) (fun x => ind (s < run_count ch n i x)%nat * Z (enc i s) x)
+        * (expectation P (fun x => ind (s < run_count ch n i x)%nat * Z (enc i s) x)
+           = expectation P (fun x => ind (s < run_count ch n i x)%nat) * mu i)).
+    { intros n' i s. unfold ch.
+      change (fun x => ind (s < run_count (fun x _ => ucb_choice delta (table k (stack_rw k Z enc) x))
+                                 n' i x)%nat * Z (enc i s) x)
+        with (fun x => (fun x => ind (s < run_count (fun x _ => ucb_choice delta
+                                   (table k (stack_rw k Z enc) x)) n' i x)%nat) x * Z (enc i s) x).
+      rewrite ucb_gt_ind_run. exact (expect_gt_reward n' i s). }
+    pose proof (stack_regret_decomposition P k Z enc mu ch ig hp best n) as d.
+    unfold ch in d. rewrite ucb_run_total in d.
+    refine (d @ sum_fin_ext (S k) _ _ _). intro i. rewrite ucb_run_count. reflexivity.
   Qed.
 
 End Expectation.

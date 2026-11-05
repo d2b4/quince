@@ -219,6 +219,11 @@ entry when the tool is fixed so that the trap is gone.
 
 ## Universes
 
+- 2026-11-04: `MeasurableSelect.measurable_select` rejects the levels
+  `measurable_fin_argmax` proves for the same map ("Unable to unify" on
+  two `Build_HProp (... = d)` that print alike): the levels' `HProp`
+  sits at other universes. Pass `measurable_iff _ _ (measurable_fin_argmax
+  ...) (fun x => (idmap, idmap))` (`Learning/ETCEntry.measurable_etc_gt`).
 - 2026-11-04: measurability for a generated σ-algebra
   (`measurable_generated (select_event Z s N)`) proved inside a proof,
   by `assert` or after `set (G := measurable_generated ...)`, fails with

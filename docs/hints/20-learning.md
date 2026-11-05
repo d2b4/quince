@@ -1047,8 +1047,8 @@ independent sequence `Z` with arm `i`'s `s`-th entry `Z (enc i s)`,
 `enc` injective, and has `gt_ind_independent` (`1{s < T_i(n)}` is a
 function of `table_off`, the table with the other entries, so it lies
 in `measurable_generated (select_event Z (all_but (enc i s)) N)`).
-`Learning/UCBDecomposition` has `ucb_expected_reward`,
-`ucb_regret_decomposition` (Lemma 4.5) and `ucb_regret_bound`
+`Learning/UCBDecomposition` has `ucb_regret_decomposition` (Lemma 4.5)
+and `ucb_regret_bound`
 (Theorem 7.1 for the regret, with `independent_seq_inj` giving
 `UCBRegret`'s per-arm independence).
 Universes: build the generated σ-algebra's measurability in lemmas of
@@ -1058,19 +1058,23 @@ with `measurable_top`/`measurable_bot`, not `measurable_real_const`;
 and the identity on the entry's side through `borel_continuous_R`, not
 `measurable_idmap`, when `independent_product` takes the independence.
 
-**Next, (b4b): Lemma 4.5 for ETC.** Run ETC as a `StackRun` run,
-`ch t c := if t < m (k + 1) then arm t else c' y`, with the commit
-`c'` the `fin_argmax` of the stack means at count `m`
-(`UCB.stack_mean y i m`). In the explore phase the counts do not depend
-on the table, so the explore rewards `f t = y (arm t) (T_{arm t}(t))`
-are `Z` along `t ↦ enc (arm t) (T_{arm t}(t))`, injective below
-`m (k + 1)`; `ExploreCommit.etc_regret` then bounds the pseudo-regret,
-with `explore_mean` equal to the stack mean at count `m` once each arm
-has `m` plays (`hcount`). For the decomposition, ETC's choice reads
-arm `j`'s stack only below `m` after the explore phase, where every
-count is `m`; prove the analogue of `ucb_counts_local` for this `ch`, or
-state `StackRun`'s locality for any `ch` whose choice at `(t, c)`
-depends on `y` only below `c` and reuse it for both policies.
+**Landed (b4b), 2026-11-04.** `Learning/StackRegret` has Lemma 4.5
+for any stack run given, for each `(n, i, s)`, the integrability of
+`1{s < T_i(n)}` and `E[1{s < T_i(n)} X_{s,i}] = μ_i E 1{s < T_i(n)}`
+(`stack_expected_reward`, `stack_regret_decomposition`);
+`UCBDecomposition.ucb_regret_decomposition` now goes through it, and
+`ucb_expected_reward` is gone. `Learning/ETCStack` has `sched_choice`,
+`stack_commit`, `etc_choice`, `sched_reward`, `sched_inj`,
+`explore_mean_stack`, `commit_stack` and `etc_count_stack`;
+`Learning/ETCEntry` has `measurable_etc_gt`, `etc_gt_off`,
+`etc_gt_const` and `etc_gt_independent`; `Learning/ETCDecomposition`
+has `etc_regret_decomposition` and `etc_regret_bound` (Theorem 6.1 for
+the regret). ETC's commit reads only the entries below `m`, so for
+`s ≥ m` the event `{s < T_i(n)}` is measurable for the other terms, and
+for `s < m` it does not depend on the outcome. `measurable_select` takes
+the levels of the commit with another `Build_HProp` instance than
+`measurable_fin_argmax` gives: bridge them with `measurable_iff`.
+`INR_inj` is in `Reals/Archimedean` since this batch.
 
 **Statements.** Lattimore and Szepesvári (2020), free online edition:
 

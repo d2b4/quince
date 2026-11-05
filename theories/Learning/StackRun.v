@@ -19,7 +19,8 @@
     1. Sums below a count
     2. The run
     3. Rewards as sums over arms
-    4. Examples
+    4. Counts and plays
+    5. Examples
 
     Layer: Learning.
     Dependencies: UCB, ExploreCommit; Combinatorics FiniteSum, ListSum; Reals
@@ -87,6 +88,11 @@ Section Run.
   Definition stack_reward (y : Fin (S k) -> nat -> R) (t : nat) : R
     := y (play_arm t) (play_counts t (play_arm t)).
 
+  Lemma bump_ge (c : Fin (S k) -> nat) (a i : Fin (S k)) : (c i <= bump c a i)%nat.
+  Proof.
+    unfold bump; destruct (dec (i = a)); [exact (leq_succ_r (leq_refl _)) | exact (leq_refl _)].
+  Qed.
+
   Lemma play_counts_le (t : nat) (i : Fin (S k)) : (play_counts t i <= t)%nat.
   Proof.
     induction t as [|t IH].
@@ -142,9 +148,71 @@ Section Run.
     intro i. exact (sum_range_below (y i) _ n (play_counts_le n i)).
   Qed.
 
+  (** * 4. Counts and plays *)
+
+  (** [T_i(n) = Σ_{t<n} 1{A_t = i}]. *)
+  Lemma play_counts_ind (n : nat) (i : Fin (S k))
+    : INR (play_counts n i) = sum_range (fun t => ind (play_arm t = i)) n.
+  Proof.
+    induction n as [| n IH]; [reflexivity |].
+    change (INR (bump (play_counts n) (play_arm n) i)
+            = sum_range (fun t => ind (play_arm t = i)) n + ind (play_arm n = i)).
+    rewrite <- IH. unfold bump, ind. destruct (dec (i = play_arm n)) as [p | np].
+    - destruct (dec (play_arm n = i)) as [_ | q]; [| elim (q p^)]. exact (Rplus_comm _ _).
+    - destruct (dec (play_arm n = i)) as [q | _]; [elim (np q^) |]. symmetry. exact (Rplus_0_r _).
+  Qed.
+
+  Lemma play_counts_mono (t d : nat) (i : Fin (S k))
+    : (play_counts t i <= play_counts (t + d) i)%nat.
+  Proof.
+    induction d as [| d IH].
+    - rewrite nat_add_zero_r. exact (leq_refl _).
+    - rewrite nat_add_succ_r. cbn [play_counts].
+      exact (leq_trans IH (bump_ge _ _ _)).
+  Qed.
+
+  (** A later round has more plays of the arm played now. *)
+  Lemma play_counts_lt (t t' : nat) (lt : (t < t')%nat)
+    : (play_counts t (play_arm t) < play_counts t' (play_arm t))%nat.
+  Proof.
+    assert (e : t' = (S t + (t' - S t))%nat) by exact (nat_add_sub_r_cancel lt)^.
+    rewrite e. refine (leq_trans _ (play_counts_mono (S t) _ _)).
+    cbn [play_counts]. unfold bump, play_arm.
+    destruct (dec (ch t (play_counts t) = ch t (play_counts t))) as [_ | q];
+      [exact (leq_refl _) | elim (q idpath)].
+  Qed.
+
+  (** Arm [i]'s rewards in the first [n] rounds are its first [T_i(n)] entries. *)
+  Theorem stack_reward_arm (y : Fin (S k) -> nat -> R) (n : nat) (i : Fin (S k))
+    : sum_range (fun t => ind (play_arm t = i) * stack_reward y t) n
+      = sum_range (y i) (play_counts n i).
+  Proof.
+    induction n as [| n IH]; [reflexivity |].
+    change (sum_range (fun t => ind (play_arm t = i) * stack_reward y t) n
+              + ind (play_arm n = i) * stack_reward y n
+            = sum_range (y i) (bump (play_counts n) (play_arm n) i)).
+    rewrite IH. unfold bump, ind, stack_reward. destruct (dec (i = play_arm n)) as [p | np].
+    - rewrite <- p. destruct (dec (i = i)) as [_ | q]; [| elim (q idpath)].
+      rewrite Rmult_1_l. reflexivity.
+    - destruct (dec (play_arm n = i)) as [q | _]; [elim (np q^) |].
+      change (sum_range (y i) (play_counts n i) + 0 * stack_reward y n
+              = sum_range (y i) (play_counts n i)).
+      ring_paths.
+  Qed.
+
 End Run.
 
-(** * 4. Examples *)
+(** Runs whose choices agree in the first [n] rounds agree on the counts. *)
+Lemma play_counts_ext {k : nat} (ch ch' : nat -> (Fin (S k) -> nat) -> Fin (S k)) (n : nat)
+  (h : forall t c, (t < n)%nat -> ch t c = ch' t c)
+  : play_counts ch n = play_counts ch' n.
+Proof.
+  induction n as [| n IH]; [reflexivity |].
+  cbn [play_counts].
+  rewrite (IH (fun t c l => h t c (leq_succ_r l))), (h n _ (leq_refl _)). reflexivity.
+Qed.
+
+(** * 5. Examples *)
 
 (** Alternating two arms: after three rounds the first arm has two plays. *)
 Example play_counts_alternate

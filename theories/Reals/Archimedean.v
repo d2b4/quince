@@ -58,6 +58,12 @@ Proof.
   destruct (leq_dichotomy m n) as [l | l]; [destruct (Rlt_not_le _ _ h (INR_le _ _ l)) | exact l].
 Qed.
 
+Lemma INR_inj (n m : nat) (e : INR n = INR m) : n = m.
+Proof.
+  exact (leq_antisym (INR_le_inv n m (transport (fun t => INR n ≤ t) e (Rle_refl _)))
+           (INR_le_inv m n (transport (fun t => t ≤ INR n) e (Rle_refl _)))).
+Qed.
+
 Lemma INR_mul_nat (n m : nat) : INR (n * m) = INR n * INR m.
 Proof. rewrite !INR_of_nat. exact (of_nat_mul n m). Qed.
 

@@ -1616,7 +1616,7 @@ means alone; the mean of `χ²_r(λ)` is `Σ E(Zⱼ + mⱼ)² = r + |m|²`.
 `expectation_shift_sq`, `nc_chi2_mean_sum`, `nc_chi2_mean`: every random
 variable on the space of `Z` with the law `χ²_r(|m|²)` is integrable with
 mean `r + |m|²`) and `Statistics/CochranConverse` (`quad_form_sum`,
-`quad_form_identity`, `INR_sum_fin`, `INR_inj`, `cochran_converse`). The
+`quad_form_identity`, `INR_sum_fin`, `cochran_converse`; `INR_inj` moved to `Reals/Archimedean` on 2026-11-04). The
 mean is stated for random variables on a space carrying `Z`, not as an
 integral against the measure `nc_chi2 r m`, which would need a space
 with an independent normal sequence or a Gaussian integral in `r`

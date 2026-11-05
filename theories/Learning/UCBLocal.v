@@ -80,11 +80,6 @@ Section Local.
     rewrite e. reflexivity.
   Qed.
 
-  Lemma bump_ge (c : Fin (S k) -> nat) (a i : Fin (S k)) : (c i <= bump c a i)%nat.
-  Proof.
-    unfold bump; destruct (dec (i = a)); [exact (leq_succ_r (leq_refl _)) | exact (leq_refl _)].
-  Qed.
-
   (** While the counts stay below [b], runs on tables agreeing below [b] agree. *)
   Lemma ucb_counts_local (y y' : Fin (S k) -> nat -> R) (b : Fin (S k) -> nat)
     (h : AgreeBelow y y' b) (t : nat) (hb : forall j, (ucb_counts delta y t j <= b j)%nat)

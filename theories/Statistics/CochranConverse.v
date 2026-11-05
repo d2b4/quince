@@ -80,15 +80,6 @@ Proof.
   - cbn [sum_fin]. refine (INR_add _ _ @ _). rewrite IH. reflexivity.
 Qed.
 
-Lemma INR_inj (n m : nat) (e : INR n = INR m) : n = m.
-Proof.
-  destruct (dec (n < m)%nat) as [l | nl].
-  - destruct (Rlt_irrefl _ (transport (fun t => t < INR m) e (INR_lt _ _ l))).
-  - destruct (dec (m < n)%nat) as [l' | nl'].
-    + destruct (Rlt_irrefl _ (transport (fun t => INR m < t) e (INR_lt _ _ l'))).
-    + exact (leq_antisym (fst geq_iff_not_lt nl') (fst geq_iff_not_lt nl)).
-Qed.
-
 Example INR_sum_fin_two : INR (sum_fin 2 (fun _ => 3%nat)) = INR 3 + INR 3.
 Proof. rewrite INR_sum_fin. cbn [sum_fin]. ring_paths. Qed.
 
