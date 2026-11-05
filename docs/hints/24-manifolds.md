@@ -1215,8 +1215,9 @@ text and the rendered p. 131:
 (* proposed: Differential/Poincare, with the forms row's definitions in scope *)
 Definition IsStarShaped {n : nat} (U : fvec (R := R) n -> HProp) (x0 : fvec (R := R) n) : Type
   := prod (U x0) (forall x, U x -> forall t : R, 0 ≤ t -> t ≤ 1 -> U (x0 + scalar t (x - x0))).
-Definition fprepend {V : Type} {k : nat} (x : V) (v : Fin k -> V) : Fin k.+1 -> V
-  := fin_insert k fin_zero x v.
+(* landed in Differential/VecPrepend through VecInsert's fpick; there is no fin_insert *)
+Definition fprepend {V : Type} {k : nat} (a : V) (v : Fin k -> V) : Fin k.+1 -> V
+  := fun i => match fpick k fin_zero i with inl q => v q | inr _ => a end.
 Definition IsHomotopyOp {n k : nat} (U : fvec (R := R) n -> HProp) (x0 : fvec (R := R) n)
   (w : form n k.+1) (Kw : form n k) : Type
   := forall x, U x -> forall v,
@@ -1267,7 +1268,7 @@ Theorem poincare_lemma {n k : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVe
 
 **Obstacles.**
 
-- Blocked by the forms row.
+- The forms row is present (2026-11-05).
 - Smoothness: the statements are at `C¹`, which is what `d(Kw) = w`
   needs. That `K` keeps `w` smooth needs `param_derivative` at every
   order, by induction on the word; it is the de Rham row's concern, not
@@ -1279,7 +1280,26 @@ Theorem poincare_lemma {n k : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVe
 - Prerequisite: section 5's parametric integrals is a real dependency
   (step 2); the map row adds it.
 
-**Split.** One batch: steps 1–4, after the forms row.
+**Split.** Split on 2026-11-05. (a), steps 1–2, landed:
+`Analysis/RadialIntegral` (`IsStarShaped`, `radial_point`,
+`radial_partial`), `Analysis/IntegralRel` (the integral as a relation:
+`is_integral_ext_on`, `is_integral_plus`, `is_integral_scal`,
+`is_integral_sum_fin`, `integral_choice`), `Analysis/JointContinuityVec`
+(`cont2_compose_vec`), `Differential/VecPrepend` (`fprepend_zero`,
+`fprepend_skip`, `multilinear_fprepend`) and `Differential/HomotopyOp`
+(`IsHomotopyOp`,
+`homotopy_op_exists`, `homotopy_op_partials_exist`,
+`homotopy_op_partials`, whose statement takes the partial's value
+through `is_integral` at one `x`, `v`, `j`). `IsStarShaped` uses
+`radial_point x0 x t = x0 + scalar t (x - x0)`. (b), steps 3–4, is
+`homotopy_formula` and `poincare_lemma` as stated above. Its step 3
+needs: `ext_deriv_expand` for `ext_deriv Q` (so `IsFormOn U (Q j)`,
+from `IsFormOn U Kw` by `rpartial` uniqueness, and `Kw` multilinear
+and alternating by the integral's linearity) and for `dw` at
+`fprepend (x - x0) v`, with `fskip` of `fin_zero` and of the other
+places; the derivative of `t ↦ tᵏ⁺¹ w (radial_point x0 x t) v` on
+`[0, 1]` (`OpenSubsets.grad_of_partials_on` with a chain rule along
+the line, or `LineDerivative.line_deriv`); and `FTC.FTC_Riemann`.
 
 **Checked against.** Sjamaar, revised 2017 edition, pp. 128, 129, 131,
 136 (text; p. 131 rendered); the radial form of `K` is the standard
