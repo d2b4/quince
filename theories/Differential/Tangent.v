@@ -28,7 +28,7 @@
 
     Layer: Differential.
     Dependencies: Atlas; Algebra Module, FreeModule; Combinatorics
-    ListSum; Reals Axioms, Ring; Topology Space; Hierarchy FinSets,
+    ListSum, FiniteSum, FiniteSumRing; Reals Axioms, Ring; Topology Space; Hierarchy FinSets,
     Operations, Notations, Monoid; HoTT
     Basics, Types, Truncations, ExcludedMiddle.
 
@@ -37,7 +37,7 @@
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import FinSets Operations Notations Monoid.
 From Quince.Reals Require Import Axioms Ring.
-From Quince.Combinatorics Require Import ListSum.
+From Quince.Combinatorics Require Import ListSum FiniteSum FiniteSumRing.
 From Quince.Algebra Require Import Module FreeModule.
 From Quince.Topology Require Import Space.
 From Quince.Differential Require Import Atlas.
@@ -192,8 +192,28 @@ Section Tangent.
 
   Definition tangent_neg (X : tangent_space p) : tangent_space p := tangent_scale (- 1) X.
 
+  (** The finite combination [Σⱼ vⱼ Dⱼ]. *)
+  Definition tangent_combination (m : nat) (v : Fin m -> R) (D : Fin m -> tangent_space p)
+    : tangent_space p.
+  Proof.
+    exists (fun f => sum_fin m (fun j => v j * (D j).1 f)). split.
+    - intros f g a b hfg.
+      rewrite (sum_fin_ext m _ (fun j => a * (v j * (D j).1 f) + b * (v j * (D j).1 g))).
+      + rewrite sum_fin_plus, <- !sum_fin_mult_l. reflexivity.
+      + intro j. rewrite (fst (D j).2). ring_paths.
+    - intros f g hfg.
+      rewrite (sum_fin_ext m _ (fun j => f.1 p * (v j * (D j).1 g) + g.1 p * (v j * (D j).1 f))).
+      + rewrite sum_fin_plus, <- !sum_fin_mult_l. reflexivity.
+      + intro j. rewrite (snd (D j).2). ring_paths.
+  Defined. (* computes: the Example tangent_combination_at *)
+
   (** The zero map is a derivation at every point. *)
   Example isderivationat_zero : IsDerivationAt p (fun _ => 0) := tangent_zero.2.
+
+  Example tangent_combination_at (m : nat) (v : Fin m -> R) (D : Fin m -> tangent_space p)
+    (f : smooth_function psi Vc)
+    : (tangent_combination m v D).1 f = sum_fin m (fun j => v j * (D j).1 f)
+    := idpath.
 
   Example tangent_zero_at (f : smooth_function psi Vc) : tangent_zero.1 f = 0 := idpath.
 

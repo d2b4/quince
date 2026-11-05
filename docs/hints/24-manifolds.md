@@ -1605,6 +1605,11 @@ i c vp j` avoids them. The radius comes from `open_ball_inside` under
 fails on a goal holding `X.1` terms usually has two names for one
 value (a `set` variable and its body, or two smoothness proofs);
 `change` them to one before `ring_paths`.
+(d3b) landed the same day in `Differential/TangentBasis`, stronger than
+the statement above: `chart_vector`, `v ↦ Σⱼ vⱼ ∂/∂uʲ|ₚ`, is an
+equivalence, untruncated, and `tangent_space_chart` is its inverse, since
+`IsEquiv` is a mere proposition and absorbs `open_ball_inside`'s `merely`.
+Its linear structure is `chart_vector_plus` and `chart_vector_scale`.
 Michor
 divides by the sum, so no bump equal to `1` near `c` is needed there.
 The hint's `smooth_bump`, equal to `1` near `c`, divides by
