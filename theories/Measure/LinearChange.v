@@ -3,8 +3,8 @@
     [Fin n -> R], each coordinate a sum of scaled coordinates;
     the measure of a set in [R]ⁿ⁺¹ is the integral over the last
     coordinate of the measures of its sections (Cavalieri's principle,
-    [lebesgue_vec_sections]); and the integral of a non-negative
-    function on [R] scales by [|c⁻¹|] under [x ↦ c x].
+    [lebesgue_vec_sections]); and a scalar [r ≥ 0] comes out of the
+    integral as [of_real r] ([lintegral_scale_of_real]).
 
     The change of variables itself, [λⁿ(A⁻¹ E) = |det A|⁻¹ λⁿ(E)], is
     Measure/LinearUpper for an upper triangular [A] and Measure/
@@ -17,7 +17,7 @@
     Contents:
     1. Measurability on [Fin n -> R]
     2. Real arithmetic
-    3. Dilations of the integral on [R]
+    3. Scaling the integral
     4. Sections
 
     Layer: Measure.
@@ -130,25 +130,13 @@ Proof.
   field_paths. exact (Logic.conj (neq_not_Req _ _ hb) (neq_not_Req _ _ ha)).
 Qed.
 
-(** * 3. Dilations of the integral on [R] *)
+(** * 3. Scaling the integral *)
 
 Lemma lintegral_scale_of_real `{Univalence} `{ExcludedMiddle} {X : Type} `{Measurable X}
   `{!IsSigmaAlgebra X} (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu} (r : R) (hr : 0 ≤ r)
   (f : X -> ennreal) `{!IsMeasurableMap f}
   : lintegral mu (fun x => of_real r * f x) = of_real r * lintegral mu f.
 Proof. rewrite (of_real_fin r hr). exact (lintegral_scale mu (r; hr) f). Qed.
-
-(** [∫ g(c x) dx = |c⁻¹| ∫ g] for [g ≥ 0] and [c ≠ 0]; Measure/
-    IntegralDilate's [integral_dilate] is the form for integrable [g]. *)
-Lemma lintegral_dilate `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} (c : R)
-  (hc : c <> 0) (g : R -> ennreal) `{!IsMeasurableMap g}
-  : lintegral lebesgue (fun x => g (c * x)) = of_real (Rabs (/ c)) * lintegral lebesgue g.
-Proof.
-  refine ((lintegral_pushforward (fun x => c * x) lebesgue g)^ @ _).
-  rewrite (epushforward_dilate c hc).
-  refine (lintegral_measure_scale lebesgue (Rabs (/ c); Rabs_pos _) g @ _).
-  rewrite (of_real_fin _ (Rabs_pos _)). reflexivity.
-Qed.
 
 (** * 4. Sections *)
 

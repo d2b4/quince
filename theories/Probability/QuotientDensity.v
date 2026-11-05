@@ -8,10 +8,11 @@
 
     Lebesgue measure scales under a dilation, so
     [∫ g = |c| ∫ g(c x) dx] for [[0, ∞]]-valued [g] and [c ≠ 0]
-    ([lintegral_undilate]). The pair [(Y, X)] has the product law, by
-    Freezing's [law_prod] on rectangles, and the product measure of the
-    set [{(v, x) : x/v ∈ B}] integrates over [v] the [X]-measure of its
-    section, [∫ f_X(x) 1_B(x/v) dx = v ∫ f_X(vw) 1_B(w) dw] for [v > 0]
+    (IntegralDilate's [lintegral_undilate]). The pair [(Y, X)] has the
+    product law, by Freezing's [law_prod] on rectangles, and the
+    product measure of the set [{(v, x) : x/v ∈ B}] integrates over [v]
+    the [X]-measure of its section,
+    [∫ f_X(x) 1_B(x/v) dx = v ∫ f_X(vw) 1_B(w) dw] for [v > 0]
     ([section_quotient]). Tonelli then integrates over [v] first
     ([swap_quotient]). Tonelli's integrand needs [(v, w) ↦ f_X(vw)]
     measurable on [R × R] at universes that a single hypothesis
@@ -76,23 +77,6 @@ Local Open Scope hierarchy_scope.
 Section Undilate.
 
   Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat}.
-
-  (** [∫ g = |c| ∫ g(c x) dx]: Lebesgue measure is [|c|] times its
-      image under [x ↦ c⁻¹ x]. *)
-  Theorem lintegral_undilate (c : R) (hc : c <> 0) (g : R -> ennreal) `{!IsMeasurableMap g}
-    : lintegral lebesgue g = fin (Rabs c) (Rabs_pos c) * lintegral lebesgue (fun x => g (c * x)).
-  Proof.
-    pose proof (epushforward_dilate (/ c) (DecField.decfield_inv_nonzero _ hc)) as e.
-    rewrite (DecField.decfield_inv_inv _ hc) in e.
-    assert (mg : IsMeasurableMap (fun x => g (c * x)))
-      by exact (measurable_compose (fun x => c * x) g).
-    rewrite <- (lintegral_measure_scale lebesgue (Rabs c; Rabs_pos c) (fun x => g (c * x))).
-    change (fun A => inl (Rabs c; Rabs_pos c) * lebesgue A)
-      with (fun V => fin (Rabs c) (Rabs_pos c) * lebesgue V).
-    rewrite <- e, (lintegral_pushforward (fun x => / c * x) lebesgue (fun x => g (c * x))).
-    apply ap. apply path_forall. intros x. apply ap.
-    field_paths. exact (neq_not_Req _ _ hc).
-  Qed.
 
   (** Dilating by [v > 0]:
       [c ∫ f_X(x) 1_B(x/v) dx = ∫ f_X(vw) c v 1_B(w) dw]. *)

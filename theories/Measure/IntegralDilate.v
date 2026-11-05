@@ -8,7 +8,8 @@
     [x ↦ c x] is [|c|⁻¹] times Lebesgue measure
     ([epushforward_dilate]). By Measure/ChangeOfVariables and the
     integral against a scaled measure (Measure/Integrable),
-    [∫ g(c x) dx = |c|⁻¹ ∫ g] ([integral_dilate]), and [x ↦ g(c x)] is
+    [∫ g(c x) dx = |c|⁻¹ ∫ g] ([integral_dilate]; for [[0, ∞]]-valued
+    [g], [∫ g = |c| ∫ g(c x) dx], [lintegral_undilate]), and [x ↦ g(c x)] is
     integrable when [g] is ([integrable_dilate]); for [c = -1] the
     integral is invariant under reflection ([integral_reflect]).
 
@@ -25,9 +26,10 @@
 
     Layer: Measure.
     Dependencies: LebesgueTranslate, ExtendedReal, SigmaAlgebra,
-    MeasurableMap, Borel, MeasurableReal, Measure, Integrable,
+    MeasurableMap, Borel, MeasurableReal, MeasurableExtended, Measure,
+    Integral, Integrable, IntegralScaling,
     ChangeOfVariables, LebesgueBorel; Analysis Continuity; Topology
-    CompactInterval; Reals Axioms, Derived, Ring, Abs, AbsTriangle;
+    CompactInterval; Reals Axioms, Derived, Ring, Order, Abs, AbsTriangle;
     Hierarchy Operations, Notations, Subsets, HPropLattice, Projective;
     HoTT Basics, Types, Truncations, ExcludedMiddle.
 
@@ -35,16 +37,18 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Subsets HPropLattice Projective.
-From Quince.Reals Require Import Axioms Derived Ring Abs AbsTriangle.
+From Quince.Reals Require Import Axioms Derived Ring Order Abs AbsTriangle.
 From Quince.Analysis Require Import Continuity.
 From Quince.Topology Require Import CompactInterval.
 From Quince.Measure Require Import ExtendedReal SigmaAlgebra MeasurableMap Borel MeasurableReal
-  Measure Integrable ChangeOfVariables LebesgueBorel LebesgueTranslate.
+  Measure MeasurableExtended Integral Integrable IntegralScaling ChangeOfVariables
+  LebesgueBorel LebesgueTranslate.
 
 Local Open Scope hierarchy_scope.
 
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
+#[local] Existing Instance measurable_ennreal.
 
 (** * 1. Dilates of Borel subsets *)
 
@@ -127,6 +131,23 @@ Section DilateIntegral.
     rewrite (epushforward_dilate c hc).
     refine (integral_measure_scale lebesgue (Rabs (/ c); Rabs_pos _) g @ _).
     exact (ap (fun t => t * _) (Rabs_inv c hc)).
+  Qed.
+
+  (** [∫ g = |c| ∫ g(c x) dx]: Lebesgue measure is [|c|] times its
+      image under [x ↦ c⁻¹ x]. *)
+  Theorem lintegral_undilate (c : R) (hc : c <> 0) (g : R -> ennreal) `{!IsMeasurableMap g}
+    : lintegral lebesgue g = fin (Rabs c) (Rabs_pos c) * lintegral lebesgue (fun x => g (c * x)).
+  Proof.
+    pose proof (epushforward_dilate (/ c) (DecField.decfield_inv_nonzero _ hc)) as e.
+    rewrite (DecField.decfield_inv_inv _ hc) in e.
+    assert (mg : IsMeasurableMap (fun x => g (c * x)))
+      by exact (measurable_compose (fun x => c * x) g).
+    rewrite <- (lintegral_measure_scale lebesgue (Rabs c; Rabs_pos c) (fun x => g (c * x))).
+    change (fun A => inl (Rabs c; Rabs_pos c) * lebesgue A)
+      with (fun V => fin (Rabs c) (Rabs_pos c) * lebesgue V).
+    rewrite <- e, (lintegral_pushforward (fun x => / c * x) lebesgue (fun x => g (c * x))).
+    apply ap. apply path_forall. intros x. apply ap.
+    field_paths. exact (neq_not_Req _ _ hc).
   Qed.
 
   Lemma integrable_dilate (c : R) (hc : c <> 0) (g : R -> R) `{!IsIntegrable lebesgue g}

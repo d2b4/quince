@@ -1109,23 +1109,6 @@ None open.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-S6-27, found by the review of section 6 (2026-11-05): the dilation of
-the `[0, ∞]` Lebesgue integral on `R` is proved twice, from
-`Measure/IntegralDilate`'s `epushforward_dilate` both times.
-`Measure/LinearChange`'s `lintegral_dilate`
-(`∫ g(c x) dx = |c⁻¹| ∫ g`) is used nowhere; `Probability/QuotientDensity`'s
-`lintegral_undilate` (`∫ g = |c| ∫ g(c x) dx`) is the same fact solved
-for `∫ g`, proved again in 15 lines. The real-valued form,
-`integral_dilate`, lives in `IntegralDilate`, so the `[0, ∞]` form
-belongs beside it. Stating it once gains one lemma a later
-change-of-variables file finds by `Search`, and takes `QuotientDensity`
-(299 lines) toward the guideline of 250. Built on: `QuotientDensity`'s
-`section_quotient`, and through it `QuotientMap` and
-`Statistics/FDensity`. Fix, one batch: move `lintegral_dilate` from
-`LinearChange` into `IntegralDilate`, and derive `lintegral_undilate`
-from it (or replace its one use in `section_quotient`); no statement
-changes.
-
 S6-28, found by the review of section 6 (2026-11-05): one argument is
 written out three times. `Probability/DensityHalfLine`
 (`clamp_h` to `integral_piece_pos`, then `lintegral_improper_pos`),

@@ -678,6 +678,16 @@ entry when the tool is fixed so that the trap is gone.
   about expectations on `X`, condition by hand on the sets of the
   generated σ-algebra, by independence
   (`Learning/Symmetrisation.ec_ghost`, `ec_adev`).
+- 2026-11-05: the two forms of a dilation of the `[0, ∞]` Lebesgue
+  integral carry different universe constraints. `∫ g(c x) dx =
+  |c⁻¹| ∫ g`, by `lintegral_pushforward` along `x ↦ c x` applied to `g`,
+  puts the σ-algebra universe of the left integral strictly below the
+  right's; proving `QuotientDensity.section_quotient` with it made
+  `Statistics/FDensity` fail at a use of `gamma_law_div`, with expected
+  and given types printed identically (`Set Printing Universes` shows
+  the levels). `IntegralDilate.lintegral_undilate`, `∫ g = |c| ∫ g(c x) dx`
+  by the pushforward along `x ↦ c⁻¹ x` of `g(c ·)`, is the form the
+  density files accept.
 
 ## Instance search
 
