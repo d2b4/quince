@@ -574,6 +574,21 @@ levels of stage `m + 1` (`nat_double`). For (b3) step 6, no instance
 `IsC1DiffeoOn` before applying `lintegral_lsc_le` to the inverse, and
 show `y ↦ 1_{g(W)} |det Dg (h y)|` has open superlevel sets in `V`.
 
+**Landed (b3a)** 2026-11-05, splitting (b3) into (b3a) step 6, (b3b)
+step 7 and (b3c) step 8: `Differential/DiffeoOpenEq`
+(`isc1diffeoon_inverse U V g h Dg Dh : IsC1DiffeoOn V U h g Dh Dg`, a
+definition, not an instance; `image_density W y := rind (V ⊓ preimage h W) y
+* Rabs (det (Dg (h y)))`, `isopenvec_image_density`, and
+`lebesgue_vec_diffeo_open`: `lebesgue_vec n (V ⊓ preimage h W) =
+lintegral (lebesgue_vec n) (fun x => indicator W x * of_real (Rabs (det (Dg x))))`
+for `IsOpenVec W` and `subset W U`). To apply a lemma to the inverse,
+`pose proof (isc1diffeoon_inverse U V g h Dg Dh)` and pass `V U h g Dh Dg`.
+For (b3b): both sides are measures in `W` on the measurable sets
+(`measurable_diffeo_image`; `measurable_det_on` for `W = U` gives the
+density), equal on open subsets of `U`; check what section 13's
+`measure_unique_sf` asks (a π-system, its generated σ-algebra, a
+finite-measure exhaustion) before planning.
+
 ## Differential forms on `R`ⁿ
 
 **Statements.** Sjamaar, revised 2017 edition, chapters 2, 3 and 7,
