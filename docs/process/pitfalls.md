@@ -160,6 +160,10 @@ entry when the tool is fixed so that the trap is gone.
 
 ## Notations
 
+- 2026-11-05: `oD` is a token, HoTT's `g oD f` for `composeD`, so `as oD` is
+  a syntax error ("[simple_intropattern] expected after 'as'"), though it reads
+  as "open domain". `oR` failed the same way in `Differential/SmoothForm`,
+  and `Locate "oR"` found nothing, so name such a hypothesis `odom`.
 - 2026-11-05: the list notations `[j]` and `[l, j]` are in
   `list_scope`; a file that opens only `hierarchy_scope` fails with
   "Unknown interpretation for notation "[ _ ]"". Add
@@ -2051,6 +2055,11 @@ entry when the tool is fixed so that the trap is gone.
 
 ## New files
 
+- 2026-11-05: `refine (issmoothon_fsum U oU _ _)` leaves two goals, and the
+  next tactic fails with "2 goals are focused", when the file lacks the imports
+  that resolve the `fsum` instances; `rocq_start` with a wider preamble hid
+  this. Add `Hierarchy.Monoid` and `Combinatorics` `FiniteType`, `FiniteTypes`,
+  `FiniteClosure` (`Differential/SmoothForm`).
 - 2026-11-04: a planned file name can already be taken by an unrelated
   batch's file. `Analysis/DiagonalSubsequence.v` (the diagonal of
   Helly's selection theorem) was overwritten by a new file of that name

@@ -1649,7 +1649,8 @@ PDF (text; pp. 8 and 117 rendered):
 
 Sjamaar, revised 2017 edition, 7.16, p. 99 (rendered), gives the
 definition used here and says it agrees with chart-by-chart forms
-through `αⱼ = (ψᵢ⁻¹ ∘ ψⱼ)* αᵢ`.
+through `αⱼ = (ψᵢ⁻¹ ∘ ψⱼ)* αᵢ`. Smoothness there is that of the coefficients
+`f_I` of the local representative (`issmoothform_iff_basis`).
 
 **Route.** A form is intrinsic, a field of alternating maps on tangent
 spaces (`ManifoldForm`), so that the wedge and pullback need no chart.
@@ -1658,13 +1659,10 @@ Everything that needs a chart reads the form there.
 - (a2a), landed: `FormChart.chart_form` reads `w` in a chart, and
   `chart_form_pullback` and `chart_form_transition` relate the readings
   through `Differential/Pullback.pullback` and `ChartJacobian.read_jacobian`.
-- (a2b): a form is smooth when, in each chart, each coefficient
-  `y ↦ chart_form w i y v` is `IsSmoothOn (Vc i)`. Sums and multiples are
-  direct, the wedge a finite sum of products, the differential the
-  partials of `f ∘ ψᵢ`. A pullback is smooth locally, on each `read_dom`
-  (`SmoothLocal.issmoothon_local`), expanding its reading over the
-  coefficients with `Tensor/MultilinearExpand.multilinear_expand`, with
-  the Jacobian's entries smooth.
+- (a2b), landed: `SmoothForm.IsSmoothForm` asks that each coefficient
+  `y ↦ chart_form w i y v` be `IsSmoothOn (Vc i)`. The pullback is smooth
+  locally, on each `read_dom`, by `issmoothon_form_family`, which expands
+  over the basis with `multilinear_expand`.
 - (a3): `d w` at `p`, on `v`, is `ext_deriv` of the reading of `w` in a
   chart at `p`, on the components of `v` (`tangent_space_chart`, as in
   `FormChart.mform_chart_read`); the chart is under a truncation, so
@@ -1679,9 +1677,8 @@ Everything that needs a chart reads the form there.
 
 **Obstacles.**
 
-- The partial of a smooth map being smooth is needed for the coefficients
-  of the Jacobian: `CkOn.partials_isckon` gives it at each `K`, and
-  `SmoothOn.issmoothon_iff_isckon` assembles it.
+- The partial of a smooth map being smooth is `SmoothSum.issmoothon_partial`;
+  `SmoothForm.chart_gradient` and `read_jacobian` are its two uses so far.
 - `chart_vector` asks only for `Univalence`, but `tangent_space_chart`
   also assumes `PropResizing` and a Hausdorff `M`, so what reads tangent
   vectors through it does too.
@@ -1689,10 +1686,12 @@ Everything that needs a chart reads the form there.
 **Split.** (a1), (a2a), (a2b), (a3), (b), (c), as in the map. (c) may need
 splitting again: one chart, then the partition.
 
-**Checked against.** The pages above; no statement after (a2a) is
+**Checked against.** The pages above; no statement after (a2b) is
 typechecked yet, so this hint gives the route in words. (a1) landed
-as `Differential/TangentMap`, `ManifoldForm`, `ManifoldFormPullback`, and
-(a2a) as `ChartJacobian`, `FormChart`.
+as `Differential/TangentMap`, `ManifoldForm`, `ManifoldFormPullback`,
+(a2a) as `ChartJacobian`, `FormChart`, and (a2b) as `SmoothSum`, `SmoothForm`.
+Michor p. 117 was rendered and read on 2026-11-05, after the (a1) and (a2a)
+commits that claimed it; 9.4 and 9.5 are on that page as cited.
 
 ## Stokes's theorem on compact oriented manifolds with boundary
 
