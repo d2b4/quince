@@ -281,6 +281,17 @@ uniqueness, after lowering both families to the smaller order), off
 `U` take `0`. Then smooth maps are closed under sums, products and
 composition from (b1)–(b2) at every `K`.
 
+**Landed (b3)** 2026-11-04: `Differential/SmoothOn`
+(`isiteratedpartialson_le`, `SmoothValue`, `ishprop_smoothvalue`,
+`smooth_value`, and under `ExcludedMiddle` `smooth_family`,
+`smooth_family_agree`, `issmoothon_of_isckon`, `issmoothon_iff_isckon`,
+`issmoothon_const`, `issmoothon_coord`, `issmoothon_plus`,
+`issmoothon_mult`, `issmoothon_compose`, `issmoothmapon_compose`). The
+gluing held as proposed; the values need no continuity, only
+`IsIteratedPartialsOn` at order `length w`, and the glued family's
+partials and their continuity come from a family of order `K` through
+`rpartial_local` and `continuous_at_vec_local` on a ball inside `U`.
+
 ## Integration on `R`ⁿ (b)
 
 **Statements.** Sjamaar, revised 2017 edition, Theorem B.9, p. 151,
