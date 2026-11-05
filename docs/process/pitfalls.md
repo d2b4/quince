@@ -78,6 +78,11 @@ entry when the tool is fixed so that the trap is gone.
 ## ring_paths and field_paths
 
 - 2026-11-05: `ring_paths` fails with "not a valid ring equation" on
+  `y j + t = (y + scalar t (fbasis 1 i)) j`, and `cbn` does not unfold
+  the module operations on `fvec`; `change (y j + t = y j + t * 1)`
+  converts it, after which `ring_paths` closes it
+  (`Differential/SmoothOne`).
+- 2026-11-05: `ring_paths` fails with "not a valid ring equation" on
   an identity that holds when two factors are convertible but not
   syntactically equal, such as `a (fun i => v (s (inr i)))` whose hidden
   `inr` type argument is `Fin (nat_add l k)` on one side and

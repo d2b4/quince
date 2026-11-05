@@ -1491,7 +1491,22 @@ and `Differential/SmoothMap` (`IsSmoothMap`: continuous, and
 `φ'ⱼ ∘ F ∘ ψᵢ` smooth on `Vcᵢ ∩ ψᵢ⁻¹ F⁻¹ Uc'ⱼ`; `issmoothmap_idmap`,
 `issmoothmap_compose`, `issmoothfunction_compose`). Michor 1.3 asks
 instead for a chart at each `x` with `F(U) ⊆ V`; the form here needs no
-shrinking of charts. (b), the smooth bump, is next.
+shrinking of charts. (b) was split the same day, and (b1) landed:
+`Analysis/RealPoly` (coefficient lists, `rpoly_deriv`,
+`rpoly_eval_derivable`, `rpoly_exp_decay`), `Analysis/SmoothStep`
+(`smooth_step`, `step_deriv k`, `step_deriv_derivable`: no
+`ExcludedMiddle`, since `Rle_lt_dec` decides the cases) and
+`Differential/SmoothOne` (`issmoothon_tower`: a tower of derivatives on
+`R` is smooth on `R¹`; `smooth_step_smooth`, over any `U`). (b2), the
+bump on `Rⁿ`, is next. Michor's proof of 1.5 uses `h(ε² - |u(z)|²)`,
+which needs no division: `smooth_step_smooth` composed with
+`ε² - dot k k` (sums and products of coordinates, `SmoothOn`) by
+`issmoothon_compose` gives a smooth `b ≥ 0`, positive exactly on the
+open ball. The hint's `smooth_bump`, equal to `1` near `c`, divides by
+`s(r² - |k|²) + s(|k|² - r²/4)` and needs `1/x` smooth on `x > 0`
+first: its derivatives `(-1)ᵏ k! x^{-(k+1)}` exist only on `x > 0`,
+so `issmoothon_tower`, which asks for derivatives at every `t`, needs a
+version on an open set first.
 
 **Checked against.** Michor, *Topics in Differential Geometry*,
 author's PDF, pp. 1, 3–4, 6, 21–22 (text); the AFP entry's theory
