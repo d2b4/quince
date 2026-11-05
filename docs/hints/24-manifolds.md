@@ -1533,16 +1533,21 @@ same day, and (c2c1) landed: `Differential/LocalSum`
 `IsLocallyFinite f`: each point has an open `O` and an `N` with
 `f m = 0` on `O` for `m ≥ N`; `lf_sum f hf`, the unique `StopValue`
 of the partial sums, no limits needed; `lf_sum_eq` on such an `O`;
-`issmoothfunction_lf_sum`). (c2c2), the partition itself, is next: Michor's `W_n = {f_n > 0, f_i < 1/n for
-i < n}` (p. 5), open by `issmoothfunction_open`; local finiteness
-near `x` through `V = {f_n > f_n(x)/2}` for the least `n` with
-`x ∈ W_n`; `g_n = h(f_n) Π_{i<n} h(1/n - f_i)`, smooth by
-`issmoothfunction_step` and `_mult`; the locally finite sum `g`
-smooth by `issmoothon_local` and positive; `g_n / g` by
-`issmoothfunction_div`. Take `f_k = 0` at the `None` indices of
-`bump_cover`. Choosing the least `n` needs `n` found by search over a
-decidable or LEM-decided predicate on `nat`. Michor divides by that sum, so no bump equal to `1` near
-`c` is needed there.
+`issmoothfunction_lf_sum`). (c2c2) landed the same day:
+`Differential/BumpSum` (`michor_g f k = h(fₖ) Π_{i<k} h(1/(k+1) - fᵢ)`,
+from index `0`, so Michor's `1/n` becomes `1/(k+1)`; `least_pos` by
+induction with `Rle_lt_dec`, so no search; local finiteness on
+`{fₖ > 1/(N₀+1)}` with `1/(N₀+1) < fₖ(x)` by `archimedes_inv`, in
+place of Michor's `fₖ(x)/2`, bound `N₀ + k + 1`) and
+`Differential/Partition` (`partition_fun f hlf k = gₖ / lf_sum g`;
+`smooth_partition_of_unity`: `f k` is the bump of `bump_cover` at
+`Some`, `0` at `None`; each `ρₖ` is `0` or `IsBumpIn (W j)`, and
+`IsLocallySumOne ρ`). (c2c3), next: Michor's re-indexing
+`φ_α = Σ_{k : α(k) = α} ρₖ`, which needs the choice of `α(k)` as data
+(the `j` in `bump_cover`'s `Some (j; _)`), equality on `J`, decided by
+`ExcludedMiddle` since `J` is a set, to pick the `k` with `α(k) = α`, and the hint's statement above with
+`InList j l` for the finitely many nonzero `φ_α` near a point. Michor
+divides by the sum, so no bump equal to `1` near `c` is needed there.
 The hint's `smooth_bump`, equal to `1` near `c`, divides by
 `s(r² - |k|²) + s(|k|² - r²/4)`; `1/x` smooth on `x > 0` is now
 `SmoothInv.rinv_smooth`, so it needs only that composite.

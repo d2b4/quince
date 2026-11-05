@@ -70,15 +70,6 @@ Proof.
     destruct p. destruct (lt_irrefl _ l).
 Qed.
 
-Lemma prod_range_zero (a : nat -> R) (j n : nat) (hj : (j < n)%nat) (h0 : a j = 0)
-  : prod_range a n = 0.
-Proof.
-  induction n as [|m IH]; [destruct (not_lt_zero_r _ hj) |].
-  rewrite prod_range_S. destruct (leq_succ_dichotomy hj) as [e | l].
-  - pose proof (path_nat_succ _ _ e) as e'. destruct e'. rewrite h0. ring_paths.
-  - rewrite (IH l). ring_paths.
-Qed.
-
 Lemma prod_range_off (u v : R) (j n : nat) (hj : (n <= j)%nat)
   : prod_range (fun i => if dec (i = j) then u else v) n = prod_range (fun _ => v) n.
 Proof.

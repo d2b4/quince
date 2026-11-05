@@ -65,6 +65,16 @@ Proof.
   induction n as [| n IH]; [exact (Rlt_le_incl _ _ Rlt_0_1) |]. exact (Rmult_le_pos _ _ IH (h n)).
 Qed.
 
+(** A product with a factor [0] is [0]. *)
+Lemma prod_range_zero (a : nat -> R) (j n : nat) (hj : (j < n)%nat) (h0 : a j = 0)
+  : prod_range a n = 0.
+Proof.
+  induction n as [|m IH]; [destruct (not_lt_zero_r _ hj) |].
+  rewrite prod_range_S. destruct (leq_succ_dichotomy hj) as [e | l].
+  - pose proof (path_nat_succ _ _ e) as e'. destruct e'. rewrite h0. ring_paths.
+  - rewrite (IH l). ring_paths.
+Qed.
+
 Lemma prod_range_le (a b : nat -> R) (h0 : forall k, 0 ≤ a k) (h : forall k, a k ≤ b k) (n : nat)
   : prod_range a n ≤ prod_range b n.
 Proof.
