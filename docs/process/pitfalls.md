@@ -120,6 +120,14 @@ entry when the tool is fixed so that the trap is gone.
   both, since `set` matches up to conversion; in place of `rewrite`,
   chain with `Rle_trans _ _ _ (Rle_of_eq _ _ (lemma …)) _` (2026-10-28,
   `MDP/HardChainBound`, `Probability/PairAverage`).
+- `Tensor/MultilinearExpand.multilinear_expand` over `N := R` states its
+  `fsum` with `iscommutativemonoid_abgroup` of the module, which is not
+  convertible to the `iscommutativemonoid_isabgroup` that the `Hint
+  Extern` of `Differential/ExtDeriv` and its neighbours supplies;
+  `reflexivity` and `fsum_ext` fail with "Unable to unify". The
+  instance is a proposition: match both `@fsum _ _ _ ?i _ _ _` and
+  `destruct (path_ishprop i j)`, as `Differential/PullbackExtDeriv`'s
+  `fsum_instance` does (2026-11-05).
 
 - `field_paths` states its nonzero side goals with `R1` for `1`
   (`Logic.not (Req (R1 + G x0) 0)`), and `solve_nonzero`, so

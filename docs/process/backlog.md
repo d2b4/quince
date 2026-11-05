@@ -308,3 +308,9 @@ maintain status columns. Pitfalls met while proving are in
   hint's record of an earlier reading; the authors' online copy could
   not be fetched on 2026-11-05, twice (the HUJI host returned an error
   page). Add it to the daily library and check the pages.
+- 2026-11-05: section 22's Bayesian inference (c), Doob's theorem, is
+  blocked: it needs an infinite product of probability measures and the
+  Lévy upward theorem (`E(g | F_n) → E(g | F_∞)`), and no map row holds
+  either. `Measure/SequenceSigma` gives only the σ-algebra on sequences,
+  and `MartingaleConvergence` gives a limit without identifying it. Add
+  the two as section 6 or 13 rows before (c) can start; (d) waits on (c).

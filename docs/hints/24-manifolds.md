@@ -924,6 +924,21 @@ continuous partials of `φ` and of the coefficients) and the product
 rule. The terms with second partials of `φ` cancel in `d` by
 `partials_swap_on`, as in `ext_deriv_ext_deriv`.
 
+**Landed (c2)** 2026-11-05: `Differential/PullbackExtDeriv`, over the
+general lemmas of `Differential/FormSums`. The route
+in the note above: `rpartial_pullback` takes any partial of `φ* w` along
+`j` and equates it with `Σₗ ∂ⱼφₗ · φ*(∂ₗ w) + Σₐ w (φ y) (update (J v) a
+(H_j vₐ))`, through `multilinear_expand`, a product rule over `Fin k`
+(`derivable_pt_lim_prod_fin`) and `rpartial_compose_on`. Under `d` the
+first sum is `φ*(dw)` by `wedge_alt_combine`; the second vanishes
+(`ext_deriv_hess`) because, for each place `a`, its alternation is of a
+map fixed by the transposition of the `dx` place with place `a`
+(`partials_swap_on`), and `alt_sum_swap_zero` makes such an alternation
+its own negative. No pairing of `fin_skip` indices was needed. The `fsum`
+over `R` in `MultilinearExpand` carries a different commutative-monoid
+proof from the local hint's; the file's `fsum_instance` tactic equates
+the two by `path_ishprop`.
+
 **Checked against.** Sjamaar, revised 2017 edition, pp. 19, 21, 22,
 40, 41, 97, 99 (text; p. 41 rendered); the coordinate-free formula for
 `d` in step 4 is standard and was not read in a source here; Spivak not
