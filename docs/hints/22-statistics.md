@@ -1762,6 +1762,20 @@ section 14's convexity (`Analysis/ConvexFunction`,
 
 **Split.** (a) steps 1–2, one batch; (b) steps 3–5, one batch.
 
+**Landed (a), 2026-11-04.** The map row is split into (a) and (b).
+`Statistics/CramerUpper` defines `mgf P g lam` and `rate_set P g a` over
+one variable `g` (so `mgf P (f 0%nat) lam`), and states the sum as
+`sum_range (fun k => f k x) n`, without `partial_sum`. It has
+`integrable_of_exp` (`g` integrable from `e^{±g}`), `mgf_ge_exp_mean`
+(Jensen, `e^{λ E g} ≤ M(λ)`, from `exp_tangent`), `mgf_pos`,
+`exp_sum_moment` and `mgf_sum` (`E e^{λ Sₙ} = e^{n ln M(λ)}`, not
+`pow`), `cramer_upper` as above, and `cramer_upper_rate`
+(`P(Sₙ ≥ na) ≤ e^{-n I}` for `is_lub (rate_set P (f 0) a) I` and
+`E f 0 ≤ a`). `IndependentBlock` no longer needs `HasTrChoice 0 nat`,
+so neither does the file. For (b), `chebyshev` under the tilted law
+needs the tilted measure `A ↦ E[e^{λ Sₙ} 1_A] / M(λ)ⁿ` as a probability
+measure, or the window bound written directly as an expectation.
+
 **Checked against.** Poisat's notes pp. 3–4 (text; p. 3 rendered); step
 4's Chebyshev window is this hint's route; Dembo and Zeitouni not read;
 the statements typechecked at `05b6a89`.
