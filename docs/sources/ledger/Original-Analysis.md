@@ -166,7 +166,9 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Complexity/LeightonLemma.v` | original; statement and proof plan after Leighton (1996) [88] |
 | `theories/Complexity/AkraBazzi.v` | original; the bound and the integral of Leighton (1996) [89] (Theorem 1 itself in `AkraBazziTheorem1.v` since 2026-10-31) |
 | `theories/Complexity/AkraBazziTheorem1.v` | original; statement after Leighton (1996) [89]; until 2026-10-31 proved in `AkraBazzi.v` (S18-5) |
-| `theories/Complexity/AkraBazziPerturbed.v` | original; statement and proof plan after Leighton (1996) [90] |
+| `theories/Complexity/LeightonLemma2.v` | original; statement and proof plan after Leighton (1996) [90]; until 2026-11-05 section 1 of `AkraBazziPerturbed.v` (S18-8) |
+| `theories/Complexity/AkraBazziPerturbedSteps.v` | original; proof plan after Leighton (1996) [90]; until 2026-11-05 sections 2 and 3 of `AkraBazziPerturbed.v` (S18-8) |
+| `theories/Complexity/AkraBazziPerturbed.v` | original; statement and proof plan after Leighton (1996) [90]; Lemma 2 and the induction's steps in `LeightonLemma2.v` and `AkraBazziPerturbedSteps.v` since 2026-11-05 (S18-8) |
 | `theories/Complexity/AkraBazziCorrection.v` | original; statement after Leighton (1996) [91] |
 | `theories/Complexity/AkraBazziTheorem2.v` | original; statement after Leighton (1996) [92] |
 | `theories/Complexity/AkraBazziNatSteps.v` | original (`ln L ≤ L / 2` through `√L`, so `x / ln² x ≥ 1` past `1`; a recurrence over the naturals bounded on `[1, N]`, the natural form of `recurrence_bounded`) |

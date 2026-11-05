@@ -800,7 +800,7 @@ Future work. Each node is split into sub-nodes before work starts.
 | Recurrences (c1): the Akra-Bazzi exponent: for `k ≥ 1`, `aᵢ > 0`, `bᵢ ∈ (0, 1)`, `p ↦ Σ aᵢ bᵢ^p` continuous and strictly decreasing, and the `p` with `Σ aᵢ bᵢ^p = 1` exists and is unique (a contractible type) | present | Quince `Complexity/AkraBazziExponent`, with `ln_lt_0` in `Analysis/Ln`; original, following Leighton, "Notes on better master theorems" (1996), Theorem 1, p. 2; needs section 5's intermediate value theorem; split from (c) 2026-10-30; [hint](hints/18-complexity.md) |
 | Recurrences (c2): Leighton's Lemma 1: for `g` of polynomial growth, `x^p ∫_{bᵢx}^x g(u) / u^(p+1) du` between constant multiples of `g x` | present | Quince `Complexity/LeightonLemma`; original, following Leighton (1996), Lemma 1, p. 3; the integral's existence a hypothesis; needs (c1), section 5's integration; split from (c) 2026-10-30; [hint](hints/18-complexity.md) |
 | Recurrences (c3): Akra-Bazzi over the reals, Leighton's Theorem 1: `T(x) = Θ(x^p (1 + ∫₁ˣ g(u) / u^(p+1) du))` | present | Quince `Complexity/AkraBazzi` (`ab_bound`, `G`), `AkraBazziTheorem1`: the bounds for every `x ≥ 1`, and `Θ` along the naturals, as (c4a) with `h = 0`, `φ = 0`; original, following Leighton (1996), Theorem 1, pp. 2-4; needs (c1), (c2), (a1)'s asymptotic notation; split from (c) 2026-10-30; [hint](hints/18-complexity.md) |
-| Recurrences (c4a): Leighton's Lemma 2 and Theorem 2 from conditions on `x₀`: `T x = Σ aᵢ T(bᵢ x + hᵢ(x)) + g x` past `x₀`, arguments in `[β x, β' x]`, a correction `φ ∈ [0, 1/2]` meeting corrected 4(a), 4(b): `T = Θ(x^p (1 + G x))` | present | Quince `Complexity/AkraBazziPerturbed`; original, following Leighton (1996), Lemma 2 and Theorem 2, pp. 5-7; needs (c3); split from (c4) 2026-10-30; [hint](hints/18-complexity.md) |
+| Recurrences (c4a): Leighton's Lemma 2 and Theorem 2 from conditions on `x₀`: `T x = Σ aᵢ T(bᵢ x + hᵢ(x)) + g x` past `x₀`, arguments in `[β x, β' x]`, a correction `φ ∈ [0, 1/2]` meeting corrected 4(a), 4(b): `T = Θ(x^p (1 + G x))` | present | Quince `Complexity/LeightonLemma2`, `AkraBazziPerturbedSteps`, `AkraBazziPerturbed`; original, following Leighton (1996), Lemma 2 and Theorem 2, pp. 5-7; needs (c3); split from (c4) 2026-10-30; [hint](hints/18-complexity.md) |
 | Recurrences (c4b1): Leighton's correction `φ = 1 / ln^(ε/2) x`: for `β < bᵢ < β'` and `\|hᵢ(x)\| ≤ x / ln^(1+ε) x`, past an explicit `X` the arguments lie in `[β x, β' x]`, `0 ≤ φ ≤ 1/2`, and (c4a)'s two conditions hold (the notes' footnote 2) | present | Quince `Complexity/AkraBazziCorrection`; original, following Leighton (1996), conditions 4(a)-(d), p. 5; needs (c4a), section 5's `Rpower`, `ln`; split from (c4b) 2026-10-30; [hint](hints/18-complexity.md) |
 | Recurrences (c4b2): Leighton's Theorem 2 as stated: `T` `Θ(1)` on `[1, x₀]`, the arguments in `[1, x - 1]` past `x₀`, `\|hᵢ(x)\| ≤ x / ln^(1+ε) x` and condition 3 give `T = Θ(x^p (1 + G x))` | present | Quince `Complexity/AkraBazziTheorem2`; original, following Leighton (1996), Theorem 2, pp. 5-6; needs (c4b1); split from (c4b) 2026-10-30; [hint](hints/18-complexity.md) |
 | Recurrences (c4c): floors and ceilings over the naturals, `hᵢ(x) = ⌈bᵢ x⌉ - bᵢ x` (notes, p. 6) or the floor: `T n = Σ aᵢ T(⌈bᵢ n⌉) + g n` is `Θ(n^p (1 + G n))` | present | Quince `Analysis/NatRound`, `Complexity/AkraBazziNatSteps`, `AkraBazziNat` (`akra_bazzi_ceil`, `akra_bazzi_floor`); original, following Leighton (1996), p. 6; split from (c4) 2026-10-30; [hint](hints/18-complexity.md) |
@@ -1109,19 +1109,4 @@ None open.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-S18-8, found by the review of section 18 (2026-11-05):
-`Complexity/AkraBazziPerturbed` has 483 lines against the guideline of
-250 and holds three subjects. Its section 1 is Leighton's Lemma 2
-(`leighton_lemma2`), a statement about `g` alone that needs none of the
-section's recurrence; sections 2 and 3 are the induction's steps
-(`perturbed_range` to `perturbed_upper_all`, about 200 lines); section 4
-is the theorem `akra_bazzi_perturbed_bounds` (about 130 lines).
-`LeightonLemma` (249 lines), which holds Lemma 1, cannot take Lemma 2
-as well. Splitting gains files within the guideline, and Lemma 2 can then
-be imported without the induction. Built on: `AkraBazziTheorem1`, which
-uses `akra_bazzi_perturbed_bounds`, and the section 18 rows that cite
-Theorem 2. Fix, one batch: move section 1 into a new
-`Complexity/LeightonLemma2`, and sections 2 and 3 into a new
-`Complexity/AkraBazziPerturbedSteps`, leaving the theorem in
-`AkraBazziPerturbed`; no statement changes, and the ledger rows follow
-the files.
+None open.

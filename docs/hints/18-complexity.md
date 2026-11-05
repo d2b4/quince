@@ -499,6 +499,15 @@ are `β ≤ b i ≤ β'`); `AkraBazzi` keeps `ab_bound`, `G`,
 `below_some_level` and `ab_sum_scale`. `b i < 1` dropped out as a
 hypothesis. Passing named section lemmas as the side conditions lets
 the theorem and its corollary share them in one `exact` each.
+
+**S18-8 fixed** on 2026-11-05: `AkraBazziPerturbed` (483 lines) split
+into `Complexity/LeightonLemma2` (`leighton_lemma2`),
+`Complexity/AkraBazziPerturbedSteps` (`perturbed_range` to
+`perturbed_upper_all`) and `AkraBazziPerturbed` (the theorem, its `Θ`
+and the example), with no statement changed. The steps file sets
+`Default Proof Using "All"`, so every step takes the section's whole
+`Context`; the theorem's file repeats that `Context` and applies each
+step through a local notation `steps f` that supplies all of it.
 Two flaws in the notes' proof shape the statement. Their 4(a) bounds
 `(bᵢ x + hᵢ x)^p` below by `bᵢ^p x^p (1 - 1/(bᵢ log^(1+ε) x))^p`,
 true for `p ≥ 0` only (for `p < 0` the minimum is at `1 + ...`). And
