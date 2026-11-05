@@ -10,13 +10,14 @@
 
     The proof integrates the cuts of Probability/UnitIntervalCuts,
     [g] on [[1/(n+3), 1 - 1/(n+3))] ([piece_unit]). On that interval [g]
-    agrees with [g ∘ clamp], continuous everywhere, so the cut is
-    measurable and its Lebesgue integral is the Riemann integral
-    ([integral_piece_unit]). That integral splits at [1/2], and the
+    is continuous, so the cut is measurable and its Lebesgue integral is
+    the Riemann integral ([integral_piece_unit], by LebesgueContinuous'
+    [lebesgue_riemann_on]). That integral splits at [1/2], and the
     substitution [t ↦ 1 - t] (Analysis/IntegralReflect) turns the right
     half into the mirror's integral on [[1/(n+3), 1/2]]
     ([riemann_reflect]), so it tends to [l₁ + l₂]. The cuts increase to
-    [unit_cut g], and monotone convergence gives its integral.
+    [unit_cut g], and monotone convergence (IncreasingLimit) gives its
+    integral.
 
     Original; the monotone convergence argument of DensityHalfLine.
 
@@ -25,18 +26,18 @@
     2. The Lebesgue integral on the unit interval
 
     Layer: Probability.
-    Dependencies: Probability UnitIntervalCuts; Measure MeasurableLimit,
-    LebesgueContinuous, LebesgueRiemann, LebesgueIntervals,
-    IndicatorReal, ExtendedIncreasing, IntegralLinear, Integrable,
-    IntegralAdditive, Integral, ExtendedSup, ExtendedSeries,
+    Dependencies: Probability UnitIntervalCuts; Measure IncreasingLimit,
+    MeasurableLimit, LebesgueContinuous, LebesgueRiemann,
+    LebesgueIntervals, IndicatorReal, ExtendedIncreasing, IntegralLinear,
+    Integrable, IntegralAdditive, Integral, ExtendedSup, ExtendedSeries,
     ExtendedReal, LebesgueBorel, MeasurableReal, MeasurableExtended,
     Borel, MeasurableMap, SigmaAlgebra; Analysis IntegralReflect,
     Sequences, LimitAlgebra, Continuity, Integral, IntegralAdditive,
     IntegralContinuous, IntegralLinear, ExtremeValue, ImproperLeft,
-    ImproperShift, Primitive; Numbers Linarith; Reals Axioms, Derived, Ring, Order,
-    Inequalities, MinMax, Archimedean; Hierarchy Operations, Notations,
-    Projective; HoTT Basics, Types, Truncations.Core, ExcludedMiddle,
-    Spaces.Nat.Core.
+    ImproperShift, Primitive; Numbers Linarith; Reals Axioms, Derived,
+    Ring, Order, Inequalities, MinMax, Archimedean; Hierarchy Operations,
+    Notations, Projective; HoTT Basics, Types, Truncations.Core,
+    ExcludedMiddle, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 
@@ -50,7 +51,7 @@ From Quince.Analysis Require Import Sequences LimitAlgebra Continuity Integral I
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal ExtendedSup
   ExtendedSeries LebesgueBorel MeasurableReal MeasurableExtended Integral IntegralAdditive
   Integrable IntegralLinear ExtendedIncreasing IndicatorReal LebesgueIntervals LebesgueRiemann
-  LebesgueContinuous MeasurableLimit.
+  LebesgueContinuous MeasurableLimit IncreasingLimit.
 From Quince.Probability Require Import UnitIntervalCuts.
 
 Local Open Scope hierarchy_scope.
@@ -79,62 +80,22 @@ Section DensityUnitInterval.
              (continuous_on_unit _ _ (uend_pos n) (uend_hi_lt_1 n))).
   Qed.
 
-  (** [g] read through [clamp] to the cut: continuous everywhere. *)
-  Definition clamp_unit (n : nat) (x : R) : R := g (clamp (uend n) (1 - uend n) x).
+  Lemma continuous_on_piece_unit (n : nat) : continuous_on g (uend n) (1 - uend n).
+  Proof. exact (continuous_on_unit _ _ (uend_pos n) (uend_hi_lt_1 n)). Qed.
 
-  Example clamp_unit_at (n : nat) (x : R)
-    : clamp_unit n x = g (clamp (uend n) (1 - uend n) x) := idpath.
-
-  Lemma continuity_clamp_unit (n : nat) (x : R) : continuity_pt (clamp_unit n) x.
-  Proof.
-    unfold clamp_unit.
-    refine (continuity_pt_comp (clamp (uend n) (1 - uend n)) g x (continuity_pt_clamp _ _ x) _).
-    apply hc.
-    - exact (Rlt_le_trans _ _ _ (uend_pos n) (clamp_lo _ _ _)).
-    - exact (Rle_lt_trans _ _ _ (clamp_hi _ _ _ (uend_le_hi n)) (uend_hi_lt_1 n)).
-  Qed.
-
-  Lemma clamp_unit_on (n : nat) (y : R) (p : uend n ≤ y) (q : y ≤ 1 - uend n)
-    : g y = clamp_unit n y.
-  Proof. unfold clamp_unit. rewrite (clamp_id _ _ y p q). reflexivity. Qed.
-
-  Lemma piece_unit_clamp (n : nat)
-    : piece_unit g n = piece (clamp_unit n) (uend n) (1 - uend n).
-  Proof.
-    apply path_forall. intro x. unfold piece_unit, piece.
-    destruct (LEM (ico (uend n) (1 - uend n) x) _) as [[l u] | no].
-    - rewrite (clamp_unit_on n x l (Rlt_le_incl _ _ u)). reflexivity.
-    - rewrite !(rind_out _ x no). ring_paths.
-  Qed.
-
-  #[local] Instance measurable_clamp_unit (n : nat) : IsMeasurableMap (clamp_unit n)
-    := measurable_f _ (continuity_clamp_unit n).
-
-  #[local] Instance measurable_piece_unit (n : nat) : IsMeasurableMap (piece_unit g n).
-  Proof.
-    rewrite piece_unit_clamp. unfold piece.
-    pose proof (measurable_rind (ico (uend n) (1 - uend n)) (measurable_ico _ _)). exact _.
-  Qed.
+  #[local] Instance measurable_piece_unit (n : nat) : IsMeasurableMap (piece_unit g n)
+    := measurable_piece_on g _ _ (uend_le_hi n) (continuous_on_piece_unit n).
 
   (** So [unit_cut g], the limit of its cuts, is measurable. *)
   Theorem measurable_unit_cut : IsMeasurableMap (unit_cut g).
   Proof. exact (measurable_real_lim _ measurable_piece_unit (unit_cut g) (piece_unit_cv g)). Qed.
 
   Lemma integrable_piece_unit (n : nat) : IsIntegrable lebesgue (piece_unit g n).
-  Proof.
-    rewrite piece_unit_clamp. refine (integrable_piece _ (locally_bounded_riemann _ _) _ _).
-    intros a b ab. exact (continuity_implies_RiemannInt _ a b ab
-                            (fun x _ _ => continuity_clamp_unit n x)).
-  Qed.
+  Proof. exact (integrable_piece_on g _ _ (uend_le_hi n) (continuous_on_piece_unit n)). Qed.
 
   Lemma integral_piece_unit (n : nat)
     : integral lebesgue (piece_unit g n) = RiemannInt g _ _ (riemann_unit n).
-  Proof.
-    rewrite piece_unit_clamp,
-      <- (lebesgue_riemann_continuous (clamp_unit n) (continuity_clamp_unit n) _ _
-            (uend_le_hi n)).
-    symmetry. apply RiemannInt_ext_on. exact (clamp_unit_on n).
-  Qed.
+  Proof. exact (lebesgue_riemann_on g _ _ (uend_le_hi n) (continuous_on_piece_unit n) _)^. Qed.
 
   (** The right half of a cut is the mirror's integral on [[uend n, 1/2]]. *)
   Lemma riemann_reflect (n : nat)
@@ -146,10 +107,12 @@ Section DensityUnitInterval.
     assert (half : 1 - / 2 = / 2).
     { pose proof (Rhalf_sum 1) as e. assert (e2 : (1 : R) / 2 = / 2) by ring_paths.
       rewrite e2 in e. linarith. }
-    assert (hcl : forall t, uend n ≤ t -> t ≤ / 2 -> g (1 - t) = clamp_unit n (1 - t)).
-    { intros t l u. apply clamp_unit_on; linarith. }
-    pose proof (continuity_clamp_unit n) as cc. pose proof (cont_integrable _ cc) as ci.
-    rewrite (RiemannInt_ext_on _ (fun t => clamp_unit n (1 - t)) _ _ q
+    pose (k := clamped g (uend n) (1 - uend n)).
+    assert (hcl : forall t, uend n ≤ t -> t ≤ / 2 -> g (1 - t) = k (1 - t)).
+    { intros t l u. apply clamped_on; linarith. }
+    pose proof (continuity_clamped g _ _ (uend_le_hi n) (continuous_on_piece_unit n)) as cc.
+    pose proof (cont_integrable _ cc) as ci.
+    rewrite (RiemannInt_ext_on _ (fun t => k (1 - t)) _ _ q
                (continuity_implies_RiemannInt _ _ _ (Rlt_le_incl _ _ hl)
                   (fun t _ _ => continuity_pt_comp (fun t => 1 - t) _ t
                                   (continuity_pt_minus _ _ t (continuity_pt_const 1 t)
@@ -157,8 +120,8 @@ Section DensityUnitInterval.
     assert (le1 : 1 - / 2 ≤ 1 - uend n) by linarith.
     assert (le2 : / 2 ≤ 1 - uend n) by linarith.
     rewrite (riemann_reflect_continuous _ cc _ _ hl _ (ci _ _ le1)),
-      (RiemannInt_ext_on _ (clamp_unit n) _ _ p (ci _ _ le2)
-         (fun t l u => clamp_unit_on n t ltac:(linarith) u)).
+      (RiemannInt_ext_on _ k _ _ p (ci _ _ le2)
+         (fun t l u => clamped_on g (uend n) (1 - uend n) t ltac:(linarith) u)).
     clear hcl q p. generalize (ci (/ 2) (1 - uend n) le2) (ci (1 - / 2) (1 - uend n) le1).
     clear le1. rewrite half. intros. apply RiemannInt_ext. reflexivity.
   Qed.
@@ -200,22 +163,9 @@ Section DensityUnitInterval.
   Theorem lintegral_unit_cut
     : lintegral lebesgue (fun x => of_real (unit_cut g x)) = of_real (l1 + l2).
   Proof.
-    pose (u := fun n x => of_real (piece_unit g n x)).
-    pose proof integrable_piece_unit.
-    assert (e : forall x, of_real (unit_cut g x) = sup_seq (fun n => u n x)).
-    { intros x. symmetry. apply sup_seq_of_is_sup.
-      exact (is_sup_of_real_cv _ (fun n => piece_unit_nonneg g hn n x)
-               (fun n => piece_unit_inc g hn n x) _ (piece_unit_cv g x)). }
-    rewrite (lintegral_ext lebesgue _ _ e).
-    rewrite (lintegral_sup_seq lebesgue u (fun n => _)
-               (fun n x => of_real_le _ _ (piece_unit_inc g hn n x))).
-    unfold u.
-    rewrite (path_forall _ _ (fun n => lintegral_integral lebesgue _ (piece_unit_nonneg g hn n))).
-    apply sup_seq_of_is_sup.
-    refine (is_sup_of_real_cv _
-              (fun n => integral_nonneg lebesgue _ (piece_unit_nonneg g hn n)) _ (l1 + l2) _).
-    - intros n. exact (integral_mono lebesgue _ _ (piece_unit_inc g hn n)).
-    - exact (Un_cv_ext _ _ _ (fun n => (integral_piece_unit n)^) riemann_unit_cv).
+    exact (lintegral_increasing_cv lebesgue (piece_unit g) _ _ integrable_piece_unit
+             (piece_unit_nonneg g hn) (piece_unit_inc g hn) (piece_unit_cv g)
+             (Un_cv_ext _ _ _ (fun n => (integral_piece_unit n)^) riemann_unit_cv)).
   Qed.
 
 End DensityUnitInterval.

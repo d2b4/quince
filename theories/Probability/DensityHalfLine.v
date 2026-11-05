@@ -9,11 +9,12 @@
     density like [x^{-1/2} e^{-x/2}] is not.
 
     The proof cuts [g] to [[1/(n+1), n+1)] ([piece_pos]). On that
-    interval [g] agrees with [g ∘ clamp], continuous everywhere
-    ([clamp_h]), so the cut is measurable and its Lebesgue integral is
-    the Riemann integral ([integral_piece_pos]), which tends to
+    interval [g] is continuous, so the cut is measurable and its
+    Lebesgue integral is the Riemann integral ([integral_piece_pos], by
+    LebesgueContinuous' [lebesgue_riemann_on]), which tends to
     [l₁ + l₂]. The cuts increase to [half_line g], so it is measurable
-    as their limit, and monotone convergence gives its integral.
+    as their limit, and monotone convergence (IncreasingLimit) gives
+    its integral.
 
     Original; the monotone convergence argument of DensityIntegrable,
     with Folland, *Real Analysis*, Theorem 2.28, for the statement on a
@@ -25,16 +26,17 @@
     3. The Lebesgue integral on the half-line
 
     Layer: Probability.
-    Dependencies: Measure MeasurableLimit, LebesgueContinuous, LebesgueRiemann,
-    LebesgueIntervals, IndicatorReal, ExtendedIncreasing, IntegralLinear,
-    Integrable, IntegralAdditive, Integral, MeasurableExtended, MeasurableReal, ExtendedSup,
+    Dependencies: Measure IncreasingLimit, MeasurableLimit,
+    LebesgueContinuous, LebesgueRiemann, LebesgueIntervals, IndicatorReal,
+    ExtendedIncreasing, IntegralLinear, Integrable, IntegralAdditive,
+    Integral, MeasurableExtended, MeasurableReal, ExtendedSup,
     ExtendedSeries, ExtendedReal, LebesgueBorel, Borel, MeasurableMap,
     SigmaAlgebra; Analysis Sequences, LimitAlgebra, LimitOrder,
     Continuity, Integral, IntegralAdditive, IntegralContinuous,
-    ExtremeValue, Improper, ImproperLeft, ImproperShift; Numbers
-    Linarith; Reals Axioms, Derived, Ring, Order, Inequalities, Abs, Dist,
-    MinMax, Archimedean; Hierarchy Operations, Notations, Projective;
-    HoTT Basics, Types, Truncations.Core, ExcludedMiddle, Spaces.Nat.Core.
+    ExtremeValue, Improper, ImproperLeft, ImproperShift; Numbers Linarith;
+    Reals Axioms, Derived, Ring, Order, Inequalities, Abs, Dist, MinMax,
+    Archimedean; Hierarchy Operations, Notations, Projective; HoTT Basics,
+    Types, Truncations.Core, ExcludedMiddle, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 
@@ -48,7 +50,7 @@ From Quince.Analysis Require Import Sequences LimitAlgebra LimitOrder Continuity
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal ExtendedSup
   ExtendedSeries LebesgueBorel MeasurableReal MeasurableExtended Integral IntegralAdditive
   Integrable IntegralLinear ExtendedIncreasing IndicatorReal LebesgueIntervals LebesgueRiemann
-  LebesgueContinuous MeasurableLimit.
+  LebesgueContinuous MeasurableLimit IncreasingLimit.
 
 Local Open Scope hierarchy_scope.
 
@@ -180,58 +182,19 @@ Section DensityHalfLine.
   Lemma riemann_ends (n : nat) : Riemann_integrable g (lo_end n) (hi_end n).
   Proof. exact (continuity_implies_RiemannInt g _ _ (lo_le_hi_end n) (continuous_on_ends n)). Qed.
 
-  (** [h] read through [clamp] to the cut: continuous everywhere. *)
-  Definition clamp_h (n : nat) (x : R) : R := g (clamp (lo_end n) (hi_end n) x).
-
-  Example clamp_h_at (n : nat) (x : R)
-    : clamp_h n x = g (Rmax (/ INR (S n)) (Rmin (INR (S n)) x)) := idpath.
-
-  Lemma continuity_clamp_h (n : nat) (x : R) : continuity_pt (clamp_h n) x.
-  Proof.
-    unfold clamp_h.
-    refine (continuity_pt_comp (clamp (lo_end n) (hi_end n)) g x (continuity_pt_clamp _ _ x) _).
-    apply hc. exact (Rlt_le_trans _ _ _ (lo_end_pos n) (clamp_lo _ _ _)).
-  Qed.
-
-  Lemma clamp_h_on (n : nat) (y : R) (p : lo_end n ≤ y) (q : y ≤ hi_end n)
-    : g y = clamp_h n y.
-  Proof. unfold clamp_h. rewrite (clamp_id _ _ y p q). reflexivity. Qed.
-
-  Lemma piece_pos_clamp (n : nat) : piece_pos n = piece (clamp_h n) (lo_end n) (hi_end n).
-  Proof.
-    apply path_forall. intro x. unfold piece_pos, piece.
-    destruct (LEM (ico (lo_end n) (hi_end n) x) _) as [[l u] | no].
-    - rewrite (clamp_h_on n x l (Rlt_le_incl _ _ u)). reflexivity.
-    - rewrite !(rind_out _ x no). ring_paths.
-  Qed.
-
-  #[local] Instance measurable_clamp_h (n : nat) : IsMeasurableMap (clamp_h n)
-    := measurable_f _ (continuity_clamp_h n).
-
-  #[local] Instance measurable_piece_pos (n : nat) : IsMeasurableMap (piece_pos n).
-  Proof.
-    rewrite piece_pos_clamp. unfold piece.
-    pose proof (measurable_rind (ico (lo_end n) (hi_end n)) (measurable_ico _ _)). exact _.
-  Qed.
+  #[local] Instance measurable_piece_pos (n : nat) : IsMeasurableMap (piece_pos n)
+    := measurable_piece_on g _ _ (lo_le_hi_end n) (continuous_on_ends n).
 
   (** So [half_line g], the limit of its cuts, is measurable. *)
   Theorem measurable_half_line : IsMeasurableMap (half_line g).
   Proof. exact (measurable_real_lim _ measurable_piece_pos (half_line g) piece_pos_cv). Qed.
 
   Lemma integrable_piece_pos (n : nat) : IsIntegrable lebesgue (piece_pos n).
-  Proof.
-    rewrite piece_pos_clamp. refine (integrable_piece _ (locally_bounded_riemann _ _) _ _).
-    intros a b ab. exact (continuity_implies_RiemannInt _ a b ab
-                            (fun x _ _ => continuity_clamp_h n x)).
-  Qed.
+  Proof. exact (integrable_piece_on g _ _ (lo_le_hi_end n) (continuous_on_ends n)). Qed.
 
   Lemma integral_piece_pos (n : nat)
     : integral lebesgue (piece_pos n) = RiemannInt g _ _ (riemann_ends n).
-  Proof.
-    rewrite piece_pos_clamp,
-      <- (lebesgue_riemann_continuous (clamp_h n) (continuity_clamp_h n) _ _ (lo_le_hi_end n)).
-    symmetry. apply RiemannInt_ext_on. exact (clamp_h_on n).
-  Qed.
+  Proof. exact (lebesgue_riemann_on g _ _ (lo_le_hi_end n) (continuous_on_ends n) _)^. Qed.
 
   (** * 3. The Lebesgue integral on the half-line *)
 
@@ -259,22 +222,9 @@ Section DensityHalfLine.
   Theorem lintegral_improper_pos
     : lintegral lebesgue (fun x => of_real (half_line g x)) = of_real (l1 + l2).
   Proof.
-    pose (u := fun n x => of_real (piece_pos n x)).
-    pose proof integrable_piece_pos.
-    assert (e : forall x, of_real (half_line g x) = sup_seq (fun n => u n x)).
-    { intros x. symmetry. apply sup_seq_of_is_sup.
-      exact (is_sup_of_real_cv _ (fun n => piece_pos_nonneg n x) (fun n => piece_pos_inc n x)
-               _ (piece_pos_cv x)). }
-    rewrite (lintegral_ext lebesgue _ _ e).
-    rewrite (lintegral_sup_seq lebesgue u (fun n => _)
-               (fun n x => of_real_le _ _ (piece_pos_inc n x))).
-    unfold u.
-    rewrite (path_forall _ _ (fun n => lintegral_integral lebesgue _ (piece_pos_nonneg n))).
-    apply sup_seq_of_is_sup.
-    refine (is_sup_of_real_cv _ (fun n => integral_nonneg lebesgue _ (piece_pos_nonneg n)) _
-              (l1 + l2) _).
-    - intros n. exact (integral_mono lebesgue _ _ (piece_pos_inc n)).
-    - exact (Un_cv_ext _ _ _ (fun n => (integral_piece_pos n)^) riemann_ends_cv).
+    exact (lintegral_increasing_cv lebesgue piece_pos _ _ integrable_piece_pos piece_pos_nonneg
+             piece_pos_inc piece_pos_cv
+             (Un_cv_ext _ _ _ (fun n => (integral_piece_pos n)^) riemann_ends_cv)).
   Qed.
 
 End DensityHalfLine.

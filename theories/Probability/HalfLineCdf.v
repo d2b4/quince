@@ -1,35 +1,35 @@
 (** Lebesgue integrals over [(0, t]] from improper integrals singular
     at [0]. Let [g] be non-negative and continuous at every [x > 0],
     with improper Riemann integral [l] on [(0, t]], singular at [0] as
-    in [is_improper_left]. Then [g] cut_le to [x > 0] and to [x ≤ t] has
+    in [is_improper_left]. Then [g] cut to [x > 0] and to [x ≤ t] has
     Lebesgue integral [l] ([lintegral_half_line_le]). With [t] free,
     this is the distribution function of a density on the half-line,
     such as [χ²₁]'s, which is unbounded at [0].
 
     The proof is DensityHalfLine's with a closed upper end: the cuts are
-    [g] on [[min (1/(n+1), t), t]] ([cut_le]), equal there to [g] read
-    through [clamp], continuous everywhere, so their Lebesgue integrals
-    are Riemann integrals ([integral_cut_le], by
-    [lebesgue_riemann_closed]); the cuts increase to the cut_le map, and
-    monotone convergence gives its integral.
+    [g] on [[min (1/(n+1), t), t]] ([cut_le]), where [g] is continuous,
+    so their Lebesgue integrals are Riemann integrals
+    ([integral_cut_le], by LebesgueContinuous'
+    [lebesgue_riemann_closed_on]); the cuts increase to the cut map, and
+    monotone convergence (IncreasingLimit) gives its integral.
 
     Original; the monotone convergence argument of DensityHalfLine.
 
     Contents:
-    1. The cut_le-off intervals
+    1. The cut-off intervals
     2. Cuts as Riemann integrals
     3. The Lebesgue integral on [(0, t]]
 
     Layer: Probability.
-    Dependencies: Probability DensityHalfLine; Measure LebesgueContinuous,
-    LebesgueRiemann, LebesgueIntervals, IndicatorReal, ExtendedIncreasing,
-    IntegralLinear, Integrable, IntegralAdditive, Integral,
-    MeasurableExtended, MeasurableReal, ExtendedSeries, ExtendedSup,
-    ExtendedReal, LebesgueBorel, Borel, MeasurableMap, SigmaAlgebra;
-    Topology CompactInterval; Analysis Sequences, LimitAlgebra,
-    LimitOrder, Continuity, Integral, IntegralContinuous, ImproperLeft,
-    ImproperShift; Numbers Linarith;
-    Reals Axioms, Derived, Ring, Order, Inequalities, Abs, Dist, MinMax,
+    Dependencies: Probability DensityHalfLine; Measure IncreasingLimit,
+    LebesgueContinuous, LebesgueRiemann, LebesgueIntervals, IndicatorReal,
+    ExtendedIncreasing, IntegralLinear, Integrable, IntegralAdditive,
+    Integral, MeasurableExtended, MeasurableReal, ExtendedSeries,
+    ExtendedSup, ExtendedReal, LebesgueBorel, Borel, MeasurableMap,
+    SigmaAlgebra; Topology CompactInterval; Analysis Sequences,
+    LimitAlgebra, LimitOrder, Continuity, Integral, IntegralContinuous,
+    ExtremeValue, ImproperLeft, ImproperShift; Numbers Linarith; Reals
+    Axioms, Derived, Ring, Order, Inequalities, Abs, Dist, MinMax,
     Archimedean; Hierarchy Operations, Notations, Projective; HoTT Basics,
     Types, Truncations.Core, ExcludedMiddle, Spaces.Nat.Core.
 
@@ -42,11 +42,11 @@ From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist
 From Quince.Numbers Require Import Linarith.
 From Quince.Topology Require Import CompactInterval.
 From Quince.Analysis Require Import Sequences LimitAlgebra LimitOrder Continuity Integral
-  IntegralContinuous ImproperLeft ImproperShift.
+  IntegralContinuous ExtremeValue ImproperLeft ImproperShift.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal ExtendedSup
   ExtendedSeries LebesgueBorel MeasurableReal MeasurableExtended Integral IntegralAdditive
   Integrable IntegralLinear ExtendedIncreasing IndicatorReal LebesgueIntervals LebesgueRiemann
-  LebesgueContinuous.
+  LebesgueContinuous IncreasingLimit.
 From Quince.Probability Require Import DensityHalfLine.
 
 Local Open Scope hierarchy_scope.
@@ -58,7 +58,7 @@ Section HalfLineCdf.
 
   Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat}.
 
-  (** * 1. The cut_le-off intervals *)
+  (** * 1. The cut-off intervals *)
 
   Context (t : R) (ht : 0 < t).
 
@@ -113,7 +113,7 @@ Section HalfLineCdf.
       exact (Rle_refl 0).
   Qed.
 
-  (** The cuts tend to [g] cut_le to [(0, t]]. *)
+  (** The cuts tend to [g] cut to [(0, t]]. *)
   Lemma cut_le_cv (x : R)
     : Un_cv (fun n => cut_le n x) (half_line g x * rind (fun y => Build_HProp (y ≤ t)) x).
   Proof.
@@ -145,59 +145,15 @@ Section HalfLineCdf.
     exact (hc x (Rlt_le_trans _ _ _ (cut_lo_pos n) l)).
   Qed.
 
-  (** [g] read through [clamp] to the cut_le: continuous everywhere. *)
-  Definition clamp_g (n : nat) (x : R) : R := g (clamp (cut_lo n) t x).
-
-  Example clamp_g_at (n : nat) (x : R)
-    : clamp_g n x = g (Rmax (Rmin (/ INR (S n)) t) (Rmin t x)) := idpath.
-
-  Lemma continuity_clamp_g (n : nat) (x : R) : continuity_pt (clamp_g n) x.
-  Proof.
-    unfold clamp_g.
-    refine (continuity_pt_comp (clamp (cut_lo n) t) g x (continuity_pt_clamp _ _ x) _).
-    apply hc. exact (Rlt_le_trans _ _ _ (cut_lo_pos n) (clamp_lo _ _ _)).
-  Qed.
-
-  Lemma cut_le_clamp (n : nat)
-    : cut_le n = fun x => rind (closed_interval (cut_lo n) t) x * clamp_g n x.
-  Proof.
-    apply path_forall. intro x. unfold cut_le, clamp_g.
-    destruct (LEM (closed_interval (cut_lo n) t x) _) as [[l u] | no].
-    - rewrite (clamp_id _ _ x l u). reflexivity.
-    - rewrite !(rind_out _ x no). ring_paths.
-  Qed.
-
-  #[local] Instance measurable_clamp_g (n : nat) : IsMeasurableMap (clamp_g n)
-    := measurable_f _ (continuity_clamp_g n).
-
-  #[local] Instance measurable_cut_le (n : nat) : IsMeasurableMap (cut_le n).
-  Proof.
-    rewrite cut_le_clamp.
-    pose proof (measurable_rind (closed_interval (cut_lo n) t) (borel_closed_interval _ _)).
-    exact _.
-  Qed.
+  Lemma continuous_on_cut_le (n : nat) : continuous_on g (cut_lo n) t.
+  Proof. intros x l _. exact (hc x (Rlt_le_trans _ _ _ (cut_lo_pos n) l)). Qed.
 
   Lemma integrable_cut_le (n : nat) : IsIntegrable lebesgue (cut_le n).
-  Proof.
-    rewrite cut_le_clamp.
-    pose proof (locally_bounded_continuous (clamp_g n) (continuity_clamp_g n) _ _ (cut_lo_le n))
-      as b.
-    strip_truncations. destruct b as [B hB].
-    refine (integrable_rind_mult lebesgue _ (borel_closed_interval _ _) _ (clamp_g n) B
-              (fun x r => hB x (fst r) (snd r))).
-    rewrite (lebesgue_closed_interval _ _ (cut_lo_le n)). exact (of_real_ne_infty _).
-  Qed.
+  Proof. exact (integrable_closed_on g _ _ (cut_lo_le n) (continuous_on_cut_le n)). Qed.
 
   Lemma integral_cut_le (n : nat)
     : integral lebesgue (cut_le n) = RiemannInt g _ _ (riemann_cut_le n).
-  Proof.
-    rewrite cut_le_clamp,
-      (lebesgue_riemann_closed (clamp_g n)
-         (locally_bounded_continuous (clamp_g n) (continuity_clamp_g n)) _ _ (cut_lo_le n)),
-      <- (lebesgue_riemann_continuous (clamp_g n) (continuity_clamp_g n) _ _ (cut_lo_le n)).
-    symmetry. apply RiemannInt_ext_on. intros y l u. unfold clamp_g.
-    rewrite (clamp_id _ _ y l u). reflexivity.
-  Qed.
+  Proof. exact (lebesgue_riemann_closed_on g _ _ (cut_lo_le n) (continuous_on_cut_le n) _)^. Qed.
 
   (** * 3. The Lebesgue integral on [(0, t]] *)
 
@@ -218,20 +174,8 @@ Section HalfLineCdf.
         (fun x => of_real (half_line g x * rind (fun y => Build_HProp (y ≤ t)) x))
       = of_real l.
   Proof.
-    pose (u := fun n x => of_real (cut_le n x)).
-    pose proof integrable_cut_le.
-    assert (e : forall x, of_real (half_line g x * rind (fun y => Build_HProp (y ≤ t)) x)
-                          = sup_seq (fun n => u n x)).
-    { intros x. symmetry. apply sup_seq_of_is_sup.
-      exact (is_sup_of_real_cv _ (fun n => cut_le_nonneg n x) (fun n => cut_le_inc n x) _ (cut_le_cv x)). }
-    rewrite (lintegral_ext lebesgue _ _ e).
-    rewrite (lintegral_sup_seq lebesgue u (fun n => _) (fun n x => of_real_le _ _ (cut_le_inc n x))).
-    unfold u.
-    rewrite (path_forall _ _ (fun n => lintegral_integral lebesgue _ (cut_le_nonneg n))).
-    apply sup_seq_of_is_sup.
-    refine (is_sup_of_real_cv _ (fun n => integral_nonneg lebesgue _ (cut_le_nonneg n)) _ l _).
-    - intros n. exact (integral_mono lebesgue _ _ (cut_le_inc n)).
-    - exact (Un_cv_ext _ _ _ (fun n => (integral_cut_le n)^) riemann_cut_le_cv).
+    exact (lintegral_increasing_cv lebesgue cut_le _ _ integrable_cut_le cut_le_nonneg cut_le_inc
+             cut_le_cv (Un_cv_ext _ _ _ (fun n => (integral_cut_le n)^) riemann_cut_le_cv)).
   Qed.
 
 End HalfLineCdf.
