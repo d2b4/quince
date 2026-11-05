@@ -1116,12 +1116,12 @@ Definition IsWeaklyLSC (J : V -> R) : Type
   := forall (u : nat -> V) (x : V), weak_lim u x
      -> forall eps : R, 0 < eps
      -> merely {N : nat & forall n, (N <= n)%nat -> J x - eps ≤ J (u n)}.
-Definition IsCoercive (J : V -> R) : Type
+Definition IsCoerciveFunctional (J : V -> R) : Type
   := forall M : R, merely {r : R & forall x, J x ≤ M -> inner_norm ip x ≤ r}.
 Lemma coercive_bounded_below (e : nat -> V) (he : IsDenseSeq e) (J : V -> R)
-  (hl : IsWeaklyLSC J) (hc : IsCoercive J) : merely {m : R & forall x, m ≤ J x}.
+  (hl : IsWeaklyLSC J) (hc : IsCoerciveFunctional J) : merely {m : R & forall x, m ≤ J x}.
 Theorem direct_method (e : nat -> V) (he : IsDenseSeq e) (J : V -> R)
-  (hl : IsWeaklyLSC J) (hc : IsCoercive J) (x0 : V)
+  (hl : IsWeaklyLSC J) (hc : IsCoerciveFunctional J) (x0 : V)
   : merely {x : V & forall z, J x ≤ J z}.
 Theorem convex_continuous_weakly_lsc (J : V -> R)
   (hconv : forall (t : R) (x y : V), 0 ≤ t -> t ≤ 1
@@ -1176,6 +1176,19 @@ Steps 1–3 held. Step 2 needed no new diagonal: `Analysis/DiagonalSubsequence`
 `weak_compact` returns the subsequence and the limit as data under
 `ExcludedMiddle` and `HasTrChoice 0 nat`; `weak_lim_norm_le` bounds the
 limit's norm, which (e2) needs for minimising sequences.
+
+**Landed (e2)** 2026-11-04: `Differential/DirectMethod` (`IsWeaklyLSC`,
+`IsCoerciveFunctional`, `sublevel_cluster`, `coercive_bounded_below`,
+`direct_method`) and `Differential/ConvexWeakLSC` (`convex_sublevel`,
+`convex_continuous_weakly_lsc`, `convex_direct_method`). Steps 4 and 5
+held. The infimum is `Topology/DistSet.fun_inf`, the argument of
+`dist_set_inf` for any real function bounded below. The lower bound
+takes excluded middle twice (bounded below or not; for each `n`, a
+point below `-n` or a bound) and then countable choice. Step 5 needs no
+contradiction: `⟨x - y, u n⟩ → ⟨x - y, x⟩ > ⟨x - y, y⟩` puts `u n`
+outside the sublevel set from some `N` on. Continuity is taken as
+`continuous_real_at (inner_dist ip) J` at every point, which
+`closed_sublevel` uses through `continuous_real_iff`.
 
 ## Operators
 

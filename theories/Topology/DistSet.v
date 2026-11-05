@@ -8,7 +8,8 @@
     positive off it ([dist_set_pos]). Excluded middle also resizes
     a proposition into the lowest universe ([resize_hprop]), which lets
     the completeness axiom, whose predicates live in one universe, apply
-    to distances indexed by a type in any universe.
+    to distances indexed by a type in any universe; the same argument
+    gives the infimum of any real function bounded below ([fun_inf]).
 
     Original, following Badzioch, MTH 427/527 Introduction to Topology I
     (lecture notes, University at Buffalo, dated 2018-08-07): 9.16
@@ -20,7 +21,7 @@
     the inner-product distance.
 
     Contents:
-    1. Resizing a proposition
+    1. Resizing a proposition; the infimum of a function
     2. The distance to a subset
     3. Lipschitz, so continuous
     4. Zero exactly on a closed subset
@@ -60,6 +61,29 @@ Qed.
 
 Example resize_hprop_unit `{ExcludedMiddle} : resize_hprop (Build_HProp Unit).
 Proof. exact (snd (resize_hprop_iff _) tt). Qed.
+
+(** A real function bounded below on an inhabited type has an infimum,
+    approached from above: the least upper bound of the resized set of
+    the values [- J y], negated. *)
+Lemma fun_inf `{ExcludedMiddle} {Y : Type} (J : Y -> R) (ne : merely Y)
+  (lb : merely {m : R & forall y, m ≤ J y})
+  : {m : R & (forall y, m ≤ J y) * (forall e, 0 < e -> merely {y : Y & J y < m + e})}%type.
+Proof.
+  pose (E := fun r : R => resize_hprop (Build_HProp (merely {y : Y & r = - J y}))).
+  assert (inE : forall y, E (- J y)) by (intro y; exact (snd (resize_hprop_iff _) (tr (y; idpath)))).
+  assert (bE : bound E).
+  { strip_truncations. destruct lb as [m hm]. refine (tr (- m; _)).
+    intros r hr. apply (fst (resize_hprop_iff _)) in hr.
+    strip_truncations. destruct hr as [y e]. rewrite e. pose proof (hm y). linarith. }
+  destruct (completeness E bE (Trunc_functor (-1) (fun y => (- J y; inE y)) ne))
+    as [s [ub least]].
+  refine (- s; (_, _)).
+  - intro y. pose proof (ub _ (inE y)). linarith.
+  - intros e he. pose proof (lub_approx E s e (ub, least) he) as h.
+    strip_truncations. destruct h as [r [er lr]]. apply (fst (resize_hprop_iff _)) in er.
+    strip_truncations. destruct er as [y ey]. refine (tr (y; _)).
+    rewrite ey in lr. linarith.
+Qed.
 
 Section DistSet.
 
