@@ -2,8 +2,8 @@
     with the three laws exp 0 = 1, exp (x + y) = exp x * exp y and
     1 + x ≤ exp x that Analysis/ExpModel proves of it. Positivity,
     monotonicity, injectivity, exp (- x) = / exp x, the tangent line
-    below exp and exp (- / x) ≤ x for x > 0 are derived from the three
-    laws alone.
+    below exp, exp (- / x) ≤ x for x > 0, x e^{-x} ≤ 1, 1 - x ≤ e^{-x}
+    and |t| ≤ e^t + e^{-t} are derived from the three laws alone.
 
     Original. The lemma names follow Rocq Stdlib's Exp_prop.v and
     Rpower.v where one exists, nothing is copied. Until 2026-10-21
@@ -14,14 +14,14 @@
 
     Layer: Analysis.
     Dependencies: ExpModel, ExpSeries, Reals Axioms, Derived, Ring, Order,
-    Inequalities, Archimedean, Hierarchy Operations and Notations,
+    Inequalities, Archimedean, Abs, Hierarchy Operations and Notations,
     HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Archimedean.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Archimedean Abs.
 From Quince.Analysis Require Import ExpSeries ExpModel.
 From Stdlib Require Import Setoid Morphisms Ring Field.
 Local Open Scope hierarchy_scope.
@@ -164,3 +164,30 @@ Proof.
 Qed.
 
 Example exp_lower_1 : exp (- / 1) ≤ 1 := exp_lower 1 Rlt_0_1.
+
+(** * Elementary bounds *)
+
+(** [1 - x ≤ e^{-x}]: the third law at [- x]. *)
+Lemma one_minus_le_exp (x : R) : 1 - x ≤ exp (- x).
+Proof. exact (exp_ineq1_le (- x)). Qed.
+
+(** [x e^{-x} ≤ 1]: [x ≤ e^x], times [e^{-x}]. *)
+Lemma mul_exp_neg_le_one (x : R) : x * exp (- x) ≤ 1.
+Proof.
+  pose proof (exp_upper x) as u. pose proof (exp_pos (- x)) as p.
+  rewrite <- (exp_mult_opp x).
+  apply Rmult_le_compat_r; [exact (Rlt_le_incl _ _ p) | exact u].
+Qed.
+
+(** [|t| ≤ e^t + e^{-t}]: [t ≤ e^t] and [- t ≤ e^{-t}]. *)
+Lemma abs_le_exp_plus_exp_neg (t : R) : Rabs t ≤ exp t + exp (- t).
+Proof.
+  pose proof (Rlt_le_incl _ _ (exp_pos t)) as p. pose proof (Rlt_le_incl _ _ (exp_pos (- t))) as q.
+  apply Rabs_le.
+  - refine (Rle_rewrite_r (Ropp_involutive t) (Ropp_le_contravar _ _ _)).
+    refine (Rle_trans _ _ _ (exp_upper (- t)) _).
+    exact (Rle_rewrite_r (Rplus_comm _ _) (Rle_plus_nonneg _ _ p)).
+  - exact (Rle_trans _ _ _ (exp_upper t) (Rle_plus_nonneg _ _ q)).
+Qed.
+
+Example abs_le_exp_plus_exp_neg_0 : Rabs 0 ≤ exp 0 + exp (- 0) := abs_le_exp_plus_exp_neg 0.

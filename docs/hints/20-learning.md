@@ -128,7 +128,7 @@ Corollary realizable_sample_complexity (n m : nat) (eps delta : R) (he : 0 < eps
 - `Hoeffding.independent_seq_compose` is the real-valued case of
   `independent_seq_compose`; the general one is the same one-line proof.
 - `Analysis/ProductDivergent.prod_one_minus_le_exp` (and
-  `one_minus_le_exp`) is step 3's inequality.
+  `Analysis/Exp.one_minus_le_exp`) is step 3's inequality.
 - `Subsets.union_upto`, `SigmaAlgebra.measurable_union_upto` and
   `UnionBound.prob_union_upto_le` are step 5.
 - `Measure/ChangeOfVariables.integral_pushforward` gives

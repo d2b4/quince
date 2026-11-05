@@ -157,22 +157,16 @@ Proof.
   rewrite q3, q4. exact e2.
 Qed.
 
-(** [h e^{λh} ≥ -1/λ] for [λ > 0]: [s e^{-s} ≤ 1]. *)
+(** [h e^{λh} ≥ -1/λ] for [λ > 0]: [s e^{-s} ≤ 1] at [s = -λh]. *)
 Lemma mul_exp_ge_neg_inv (lam h : R) (hl : 0 < lam) : - / lam ≤ h * exp (lam * h).
 Proof.
-  pose proof (Rinv_pos _ hl) as il. pose proof (exp_pos (lam * h)) as e0.
-  destruct (Rle_lt_dec 0 h) as [p | n].
-  - pose proof (Rmult_le_pos _ _ p (Rlt_le_incl _ _ e0)). linarith.
-  - pose proof (exp_tangent 0 (- (lam * h))) as t. rewrite exp_0 in t.
-    pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ e0) t) as w.
-    assert (e : exp (lam * h) * exp (- (lam * h)) = 1).
-    { rewrite <- exp_plus. assert (z : lam * h + - (lam * h) = 0) by ring_paths. rewrite z. exact exp_0. }
-    rewrite e in w.
-    assert (w2 : - (lam * (h * exp (lam * h))) ≤ 1) by linarith.
-    pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ il) w2) as w3.
-    assert (q : / lam * - (lam * (h * exp (lam * h))) = - (h * exp (lam * h))).
-    { field_paths. exact (Rlt_Req_neq' _ hl). }
-    rewrite q in w3. linarith.
+  pose proof (Rinv_pos _ hl) as il.
+  pose proof (mul_exp_neg_le_one (- (lam * h))) as w. rewrite Ropp_involutive in w.
+  pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ il) w) as w3.
+  assert (q : / lam * (- (lam * h) * exp (lam * h)) = - (h * exp (lam * h))).
+  { field_paths. exact (Rlt_Req_neq' _ hl). }
+  assert (r : / lam * 1 = / lam) by ring_paths.
+  rewrite q, r in w3. linarith.
 Qed.
 
 (** [h e^{λh} ≥ λ d²] for [h ≥ d > 0] and [λ ≥ 0]. *)
@@ -244,10 +238,7 @@ Section Tilted.
       by exact (integrable_plus _ _ _).
     refine (integrable_dominated _ _ (fun x => exp ((lam + 1) * g x) + exp ((lam - 1) * g x)) _).
     intros x. set (y := g x).
-    pose proof (exp_tangent 0 y) as t1. pose proof (exp_tangent 0 (- y)) as t2.
-    rewrite exp_0 in t1, t2.
-    pose proof (exp_pos y). pose proof (exp_pos (- y)). pose proof (exp_pos (lam * y)) as l0.
-    assert (a : Rabs y ≤ exp y + exp (- y)) by (apply Rabs_le; linarith).
+    pose proof (exp_pos (lam * y)) as l0. pose proof (abs_le_exp_plus_exp_neg y) as a.
     pose proof (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ l0) a) as w.
     assert (q : (exp y + exp (- y)) * exp (lam * y) = exp ((lam + 1) * y) + exp ((lam - 1) * y)).
     { assert (r1 : (lam + 1) * y = y + lam * y) by ring_paths.

@@ -4,9 +4,10 @@
 
     - eq. 94's [g · (xₙᵀr) e^{-xₙᵀr} · (e^{-s} - (1 - s))], with [g ≥ 0]
       bounded and [s] the sum [Σ_l xₙᵀw̌_{m,l+1} / ∏_{r=m}^{l} log∘ʳ t];
-      since [x e^{-x} ≤ 1] ([mul_exp_neg_le_one]) and
-      [0 ≤ e^{-s} - (1 - s) ≤ s²] for [s ≥ -1] ([exp_neg_ge_sub],
-      [exp_neg_le_quad]), it is at most [G s²] ([eq94_term_le]);
+      since [x e^{-x} ≤ 1] (Analysis/Exp's [mul_exp_neg_le_one]) and
+      [0 ≤ e^{-s} - (1 - s) ≤ s²] for [s ≥ -1] (Analysis/Exp's
+      [one_minus_le_exp], [exp_neg_le_quad]), it is at most [G s²]
+      ([eq94_term_le]);
     - eq. 95's [Γ_{m,n} = B · (γₙ ψ_m e^{-x} - 1) x], [x = xₙᵀr(t)],
       with [0 ≤ B ≤ K/(t ∏_{r=1}^{m-1} log∘ʳ t)] (eq. 96).
 
@@ -58,19 +59,6 @@ From Quince.Analysis Require Import Exp ExpBernsteinBound IteratedLog IteratedLo
 Local Open Scope hierarchy_scope.
 
 (** * 1. Exponential inequalities *)
-
-(** [x e^{-x} ≤ 1], from [x ≤ e^x]; the step [(2)] of eq. 88 and [(1)]
-    of eq. 94. *)
-Lemma mul_exp_neg_le_one (x : R) : x * exp (- x) ≤ 1.
-Proof.
-  pose proof (exp_upper x) as u. pose proof (exp_pos (- x)) as p.
-  rewrite <- (exp_mult_opp x).
-  apply Rmult_le_compat_r; [exact (Rlt_le_incl _ _ p) | exact u].
-Qed.
-
-(** [e^{-s} ≥ 1 - s]: the bracket of eq. 94 is nonnegative. *)
-Lemma exp_neg_ge_sub (s : R) : 0 ≤ exp (- s) - (1 - s).
-Proof. pose proof (exp_ineq1_le (- s)). linarith. Qed.
 
 (** [e^{-s} ≤ 1 - s + s²] for [s ≥ -1], the step [(2)] of eq. 94: for
     [|s| ≤ 1] from Analysis/ExpBernsteinBound, whose remainder is then
@@ -218,7 +206,7 @@ Qed.
 Theorem eq94_term_le (g G x s : R) (hg0 : 0 ≤ g) (hg : g ≤ G) (hs : - 1 ≤ s)
   : g * (x * exp (- x)) * (exp (- s) - (1 - s)) ≤ G * (s * s).
 Proof.
-  pose proof (exp_neg_ge_sub s) as b0. pose proof (exp_neg_le_quad s hs) as b1.
+  assert (b0 : 0 ≤ exp (- s) - (1 - s)) by (pose proof (one_minus_le_exp s); linarith). pose proof (exp_neg_le_quad s hs) as b1.
   pose proof (mul_exp_neg_le_one x) as y1. pose proof (Rle_0_sqr s) as sq.
   destruct (Rle_lt_dec (x * exp (- x)) 0) as [y0 | y0].
   - assert (m1 : g * (x * exp (- x)) ≤ g * 0) by (apply Rmult_le_compat_l; assumption).

@@ -74,15 +74,6 @@ Proof.
   rewrite e, !exp_plus, (exp_Ropp (ln t)), exp_ln, exp_ln; [ring_paths | exact t0 | exact ha].
 Qed.
 
-(** [z e^(-z) ≤ 1]. *)
-Lemma exp_mul_le_1 (z : R) : exp (- z) * z ≤ 1.
-Proof.
-  pose proof (exp_ineq1_le z) as k.
-  pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ (exp_pos (- z))) k) as m.
-  rewrite <- exp_plus, Rplus_opp_l, exp_0 in m.
-  pose proof (exp_pos (- z)). linarith.
-Qed.
-
 (** A support point with [z ≥ 0], under the upper tail:
     [(g - c a) z ≤ a/τ² + a e^(μ ln a) τ^(-1-μ)]. *)
 Lemma tail_support_pos_le (a t c z u mu G : R) (ha : 0 < a) (ht : 1 ≤ t) (hc : / (t + 1) ≤ c)
@@ -99,7 +90,7 @@ Proof.
     pose proof (Rmult_le_pos _ _ (Rlt_le_incl _ _ hmu) hz).
     assert (e : - (mu * (z + ln t - ln a)) = mu * ln a + - (mu * ln t) - mu * z) by ring_paths.
     rewrite e. linarith. }
-  pose proof (exp_mul_le_1 z) as Ez.
+  pose proof (Rle_rewrite_l (Rmult_comm _ _) (mul_exp_neg_le_one z)) as Ez.
   pose proof (exp_pos (- (mu * u))) as P0. change (0 < P) in P0.
   assert (k2 : P * exp (- u) * z ≤ exp (mu * ln a) * exp (- (mu * ln t)) * (a * / t)).
   { rewrite eu.
@@ -264,7 +255,7 @@ Proof.
       assert (e : - u = ln a + - m * ln t + - z) by (rewrite hu; ring_paths).
       rewrite e, !exp_plus, exp_ln; [reflexivity | exact ha]. }
     pose proof (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ hz) (hG hz)) as m1.
-    pose proof (exp_mul_le_1 z) as Ez.
+    pose proof (Rle_rewrite_l (Rmult_comm _ _) (mul_exp_neg_le_one z)) as Ez.
     pose proof (Rmult_le_compat_l _ _ _ R1 Ez) as m2.
     assert (e : 2 * exp (- u) * z = 2 * a * Rpower t (- m) * (exp (- z) * z))
       by (rewrite eu; ring_paths).

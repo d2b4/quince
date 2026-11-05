@@ -62,9 +62,6 @@ Qed.
 
 (** * 2. Products tending to zero *)
 
-Lemma one_minus_le_exp (x : R) : 1 - x ≤ exp (- x).
-Proof. pose proof (exp_ineq1_le (- x)). linarith. Qed.
-
 Lemma prod_one_minus_le_exp (a : nat -> R) (h1 : forall k, a k ≤ 1) (n : nat)
   : prod_range (fun k => 1 - a k) n ≤ exp (- sum_range a n).
 Proof.

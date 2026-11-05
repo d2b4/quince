@@ -93,15 +93,11 @@ Section Cramer.
     assert (i : IsIntegrable (pmeasure P) (fun x => exp (1 * g x) + exp ((-1) * g x)))
       by exact (integrable_plus _ _ _).
     refine (integrable_dominated _ g (fun x => exp (1 * g x) + exp ((-1) * g x)) _).
-    intros x. pose proof (exp_tangent 0 (1 * g x)) as t1.
-    pose proof (exp_tangent 0 ((-1) * g x)) as t2.
-    pose proof (exp_pos (1 * g x)). pose proof (exp_pos ((-1) * g x)).
-    rewrite exp_0 in t1, t2.
+    intros x. pose proof (exp_pos (1 * g x)). pose proof (exp_pos ((-1) * g x)).
     assert (e : Rabs (exp (1 * g x) + exp ((-1) * g x)) = exp (1 * g x) + exp ((-1) * g x))
       by (apply Rabs_pos_eq; linarith).
-    rewrite e. apply Rabs_le.
-    - assert (q : (-1) * g x = - g x) by ring_paths. rewrite q in t2 |- *. linarith.
-    - assert (q : 1 * g x = g x) by ring_paths. rewrite q in t1 |- *. linarith.
+    assert (q1 : 1 * g x = g x) by ring_paths. assert (q2 : (-1) * g x = - g x) by ring_paths.
+    rewrite e, q1, q2. exact (abs_le_exp_plus_exp_neg (g x)).
   Qed.
 
   Lemma mgf_ge_exp_mean (g : X -> R) `{!IsMeasurableMap g}
