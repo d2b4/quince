@@ -888,6 +888,26 @@ above. `ring_paths` fails on the regroupings because the factors carry
 regrouping once with variables (`mult_regroup_r`) and applies it with
 `exact`.
 
+**Landed (b)** 2026-11-05: `Differential/ExtDeriv`, `FormPartials` and
+`Tensor/WedgeLinear`. Departures from steps 4–6 above:
+
+- `ext_deriv D` is defined as Sjamaar's `Σⱼ dxⱼ ∧ D j` (p. 20), read
+  through `transport Fin (nat_add_comm k 1)`, not by the coordinate-free
+  formula, so `fin_skip`, `fin_insert` and `fin_sign` are not needed.
+  `dw` is a form by `isformon_wedge` and sums (`isformon_ext_deriv`).
+- `ext_deriv_alternating` became `isformon_partials`: the partials of a
+  form on open `U` are multilinear and alternating, by uniqueness of
+  partials of maps equal on `U` (`rpartial_unique_on`).
+- `d ∘ d = 0` needs no pairing of slots: by `wedge_alt_sum_r`,
+  `wedge_alt_transport_r` and `wedge_alt_assoc` the double derivative
+  is `Σ_{l,j} (dx_l ∧ dx_j) ∧ P [l, j]`, and `wedge_alt_comm` with
+  `partials_swap_on` makes the sum its own negative.
+  `ext_deriv_ext_deriv_on` states it for any family of partials of `dw`.
+
+For (c): `pullback` reads the vectors through the Jacobian; step 8 can
+reuse `ext_deriv_at`, `rpartial_ext_deriv` and the sum lemmas of
+`FormPartials`.
+
 **Checked against.** Sjamaar, revised 2017 edition, pp. 19, 21, 22,
 40, 41, 97, 99 (text; p. 41 rendered); the coordinate-free formula for
 `d` in step 4 is standard and was not read in a source here; Spivak not

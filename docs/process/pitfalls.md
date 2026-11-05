@@ -132,6 +132,10 @@ entry when the tool is fixed so that the trap is gone.
 
 ## Notations
 
+- 2026-11-05: the list notations `[j]` and `[l, j]` are in
+  `list_scope`; a file that opens only `hierarchy_scope` fails with
+  "Unknown interpretation for notation "[ _ ]"". Add
+  `Local Open Scope list_scope.` (`Differential/ExtDeriv`).
 - 2026-11-04: `(matrix_rank (fun u v => c * (q u * q v)) <= 1)%nat`
   reads the real product `c * …` as `nat` multiplication ("c has type R
   while it is expected to have type nat"); write
@@ -1191,6 +1195,16 @@ entry when the tool is fixed so that the trap is gone.
 
 ## Other tactics
 
+- 2026-11-05: after `unfold rpartial`, `apply derivable_pt_lim_scal`
+  (or `apply derivable_pt_lim_fsum`) unfolds `derivable_pt_lim` on both
+  sides and fails to unify the two `Trunc (-1)` bodies. State the
+  function: `refine (derivable_pt_lim_scal _ _ 0 _ _)`,
+  `refine (derivable_pt_lim_sum_fin n (fun j t => _) _ 0 _)`
+  (`Differential/ExtDeriv`).
+- 2026-11-05: to pass an instance argument by name, use the binder
+  name Rocq generates for a `!Class` binder, `IsMultilinear0` and
+  `IsMultilinear1` (or `IsAlternating0`), not `H1`; the error lists the
+  possible names (`Tensor/WedgeLinear`).
 - 2026-11-01: `S m + 1` (HoTT's `nat_add`) is not convertible to
   `S (S m)` for a variable `m`, since `nat_add` recurses on its first
   argument; and `change (sum_range f (S (S m))) with (...)` on a goal
