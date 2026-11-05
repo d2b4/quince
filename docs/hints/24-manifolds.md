@@ -506,6 +506,39 @@ products and composition (`rpartial_mult`, `isckon_continuous`,
 implicit) and `isopenvec_cylinder` in `Topology/EuclideanCompact`. Outside
 the section, `measurable_diffeo_image` takes `U V g h Dg Dh` explicitly.
 
+**Landed (b2a)** 2026-11-04, splitting (b2) into (b2a) the grid and the
+bound on one cell, (b2b) open sets, (b2c) lower semicontinuous
+integrands. The route changed: one grid level at a time, no dyadic
+nesting and no Lebesgue number. `Differential/DiffeoGrid`: cells
+`grid_cell m k` (half-open, `Measure/HalfOpenBox`, side
+`grid_mesh m = / INR (S m)`, corner `INR (k i) * grid_mesh m - INR m`,
+`k : Fin n -> nat`), `cell_index m y` (by `floor_nat`),
+`grid_cell_index` (needs every `y i ≥ - INR m`), `grid_cell_unique`,
+`grid_cube` (the closed cube, measure `lebesgue_grid_cell`),
+`jacobian_inverse` (`matrix_inverse (Dg x) (Dh (g x))`),
+`grid_good g Dg Dh W η ε m k` (a Type, a product of three conditions;
+`g Dg Dh` explicit even inside a section over the class),
+`grid_good_det`, `grid_cell_image_le`; `Differential/DiffeoGood`:
+`grid_good_eventually` (for `0 < η`, `0 < ε`), with
+`continuous_at_vec_coord_lt`, `dot_lt_of_coord_le`, `Rabs_sum_fin_le`.
+`Analysis/ContinuityDet.continuous_at_vec_det`.
+
+For (b2b), as planned: index the cells by `j : nat` through
+`VecGrid.vec_index n j`; `vec_index` is onto but not one-to-one when
+`n = 0`, so keep the cell of `j` only when `j` is the code
+`(vec_index_onto n (vec_index n j)).1`, which makes the kept cells
+disjoint. Let `G_m` be the union of the kept good cells. Then
+`λ(g(G_m)) ≤ Σ_j λ(g(P_j))` (`MeasureLimits.emeasure_countable_subadditive`)
+`≤ K Σ_j b_j λ(P_j)` with `K = (1 + η n)ⁿ (1 + ε)`, and each partial sum
+`Σ_{j<N} b_j λ(P_j)` is `∫ Σ_{j<N} b_j 1_{P_j}`
+(`WithDensity.lintegral_sum_range`, `Integral.lintegral_indicator`)
+`≤ ∫ 1_W |det Dg|` by `lintegral_mono`, at most one term being nonzero at
+a point. `lintegral_mono` needs no measurability, so `|det Dg|` need not
+be shown measurable. With `H_m = W ⊓ ⋂_{m' ≥ m} G_{m'}`, increasing to
+`W` by `grid_good_eventually`, continuity from below gives
+`λ(g(W)) ≤ K ∫ 1_W |det Dg|` for all `η, ε > 0`; then let `K → 1`
+(an `ennreal` lemma: `a ≤ of_real t * b` for every `t > 1` gives `a ≤ b`).
+
 ## Differential forms on `R`ⁿ
 
 **Statements.** Sjamaar, revised 2017 edition, chapters 2, 3 and 7,
