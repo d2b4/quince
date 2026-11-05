@@ -11,7 +11,7 @@
     [h_inc(τ) = Σ_m (h_m(τ+1) - h_m(τ))] takes [ḣ_m] to be the increment
     itself, so that eq. 82's error is only that of the [ln∘ᵐ⁺¹] terms:
     [‖q(τ+1) - q(τ) - q̇(τ)‖ ≤ C_q/τ²] ([q_step_err]), by
-    Analysis/IteratedLogStep.
+    Analysis/IteratedLogStep and IteratedLogError.
 
     Eq. 86 is [stage_res_step]. With eq. 87's first term and eq. 82
     bounded by Cauchy-Schwarz,
@@ -41,12 +41,13 @@
     Layer: DeepLearning.
     Dependencies: DeepLearning StageH, StageTildes, StageChecks,
     MaxMarginStages, LossRisk, LogisticSeparable; Optimization
-    GradientDescent; Analysis IteratedLog, IteratedLogStep; Algebra
-    Module, FreeModule; LinearAlgebra DotProduct, InnerProduct,
-    EuclideanNorm; Topology InnerNorm; Numbers Linarith; Reals Axioms,
-    Derived, Ring, Order, Inequalities, Abs, Archimedean; Hierarchy FinSets,
-    Operations, Notations, RangeSum, Projective; HoTT Basics, Types,
-    Spaces.Nat.Core, Truncations.Core, ExcludedMiddle.
+    GradientDescent; Analysis IteratedLog, IteratedLogStep,
+    IteratedLogError; Algebra Module, FreeModule; LinearAlgebra
+    DotProduct, InnerProduct, EuclideanNorm; Topology InnerNorm; Numbers
+    Linarith; Reals Axioms, Derived, Ring, Order, Inequalities, Abs,
+    Archimedean; Hierarchy FinSets, Operations, Notations, RangeSum,
+    Projective; HoTT Basics, Types, Spaces.Nat.Core, Truncations.Core,
+    ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 
@@ -58,7 +59,7 @@ From Quince.Algebra Require Import Module FreeModule.
 From Quince.LinearAlgebra Require Import DotProduct InnerProduct EuclideanNorm.
 From Quince.Topology Require Import InnerNorm.
 From Quince.Optimization Require Import GradientDescent.
-From Quince.Analysis Require Import IteratedLog IteratedLogStep.
+From Quince.Analysis Require Import IteratedLog IteratedLogStep IteratedLogError.
 From Quince.DeepLearning Require Import LogisticSeparable LossRisk MaxMarginStages StageChecks StageH.
 
 Local Open Scope hierarchy_scope.

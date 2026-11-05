@@ -169,10 +169,10 @@ Their history is in `Original.md`; the conventions are in
 | `theories/DeepLearning/StageBlocks.v` | original over `DeepLearning/BlockProjection`, `QuadSystem` and `MaxMarginStages` [121] |
 | `theories/DeepLearning/StageChecks.v` | original over `DeepLearning/StageBlocks` and `StageTildes` [122] |
 | `theories/DeepLearning/StageDecomp.v` | original over `DeepLearning/StageChecks`, `StageTildes` and `Combinatorics/FiniteSum` [123] |
-| `theories/DeepLearning/StageH.v` | original over `DeepLearning/StageChecks`, `StageTildes` and `Analysis/IteratedLogRecip` [124] |
-| `theories/DeepLearning/StageGamma.v` | original over `Analysis/IteratedLogRecip` and `ExpBernsteinBound`; for Lemma 14 of Soudry et al., arXiv 1710.10345v7 [125] |
+| `theories/DeepLearning/StageH.v` | original over `DeepLearning/StageChecks`, `StageTildes`, `Analysis/IteratedLogRecip` and `IteratedLogRecipStep` [124] |
+| `theories/DeepLearning/StageGamma.v` | original over `Analysis/IteratedLogRecipStep` and `ExpBernsteinBound`; for Lemma 14 of Soudry et al., arXiv 1710.10345v7 [125] |
 | `theories/DeepLearning/StagePoint.v` | original over `DeepLearning/StageGamma`; for Lemma 14 of Soudry et al., arXiv 1710.10345v7 [126] |
-| `theories/DeepLearning/StageResidual.v` | original over `DeepLearning/StageH` and `Analysis/IteratedLogStep`; for Lemma 14 of Soudry et al., arXiv 1710.10345v7 [127] |
+| `theories/DeepLearning/StageResidual.v` | original over `DeepLearning/StageH` and `Analysis/IteratedLogError`; for Lemma 14 of Soudry et al., arXiv 1710.10345v7 [127] |
 | `theories/DeepLearning/StageMargins.v` | original over `DeepLearning/StageDecomp`, `StageBlocks` and `MaxMarginStages`; for Lemma 14 of Soudry et al., arXiv 1710.10345v7 [128] |
 | `theories/DeepLearning/StageQPoint.v` | original over `DeepLearning/StageResidual`, `StageMargins` and `StageH`; for Lemma 14 of Soudry et al., arXiv 1710.10345v7 [129] |
 | `theories/DeepLearning/StageGradSplit.v` | original over `DeepLearning/StageQPoint`, `StageDecomp` and `StageMargins`; for Lemma 14 of Soudry et al., arXiv 1710.10345v7 [130] |

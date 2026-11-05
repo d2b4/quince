@@ -28,7 +28,7 @@
     bound on [ψ_m]. Then [Γ_{m,n} ≤ 2Kε²/(t ∏ log∘ʳ t)]
     ([stage_gamma_le]), and with [c] of order [1/log∘ᵐ⁻¹ t] such terms
     are summable ([level_sq_series], from Lemma 16 through
-    Analysis/IteratedLogRecip).
+    Analysis/IteratedLogRecipStep).
 
     Original, following Soudry, Hoffer, Nacson, Gunasekar and Srebro,
     "The implicit bias of gradient descent on separable data", JMLR 19
@@ -44,7 +44,7 @@
 
     Layer: DeepLearning.
     Dependencies: Analysis Exp, ExpBernsteinBound, IteratedLog,
-    IteratedLogRecip; Numbers Linarith; Reals Axioms, Derived, Ring,
+    IteratedLogRecipStep; Numbers Linarith; Reals Axioms, Derived, Ring,
     Order, Inequalities, Abs, Archimedean; Hierarchy Operations,
     Notations, RangeSum; HoTT Basics, Types, Spaces.Nat.Core.
 
@@ -54,7 +54,7 @@ From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations RangeSum.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Archimedean.
 From Quince.Numbers Require Import Linarith.
-From Quince.Analysis Require Import Exp ExpBernsteinBound IteratedLog IteratedLogRecip.
+From Quince.Analysis Require Import Exp ExpBernsteinBound IteratedLog IteratedLogRecipStep.
 
 Local Open Scope hierarchy_scope.
 
@@ -230,7 +230,7 @@ Qed.
     [stage_gamma_le] leaves (the paper's [1/(t ∏_{r=1}^{m-1} log∘ʳ t)]
     with [K = m - 1]) has bounded partial sums along [a + t + 1]: each
     term is at most [C²/(∏_{r≤K} ln∘ʳ · ln∘ᴷ)], which
-    Analysis/IteratedLogRecip's [iter_ln_level_series] sums. *)
+    Analysis/IteratedLogRecipStep's [iter_ln_level_series] sums. *)
 Theorem level_sq_series (K : nat) (a C : R) (ha : forall r, (r <= K)%nat -> 1 ≤ iter_ln r a)
   (T : nat)
   : sum_range (fun t => (C * / iter_ln K (a + INR (S t))) * (C * / iter_ln K (a + INR (S t)))

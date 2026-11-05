@@ -185,7 +185,9 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Analysis/IteratedLogSeries.v` | original over `Analysis/IteratedLog` and `Rpower` [105] |
 | `theories/Analysis/IteratedLogTerm.v` | original over `Analysis/IteratedLogSeries`; Lemma 16 of Soudry et al. [105] |
 | `theories/Analysis/IteratedLogStep.v` | original over `Analysis/IteratedLog`; for Theorem 13 and Lemma 14 of Soudry et al., arXiv 1710.10345v7 [106] |
-| `theories/Analysis/IteratedLogRecip.v` | original over `Analysis/IteratedLogStep` and `IteratedLogSeries`; for Lemma 14 of Soudry et al., arXiv 1710.10345v7 [107] |
+| `theories/Analysis/IteratedLogError.v` | original over `Analysis/IteratedLogStep`; for Theorem 13 of Soudry et al., arXiv 1710.10345v7; section 4 of `IteratedLogStep` until 2026-11-04 [106] |
+| `theories/Analysis/IteratedLogRecip.v` | original over `Analysis/IteratedLogStep`; for Lemma 14 of Soudry et al., arXiv 1710.10345v7 [107] |
+| `theories/Analysis/IteratedLogRecipStep.v` | original over `Analysis/IteratedLogRecip` and `IteratedLogSeries`; for Lemma 14 of Soudry et al., arXiv 1710.10345v7; sections 3-4 of `IteratedLogRecip` until 2026-11-04 [107] |
 | `theories/Analysis/SubsequenceLimit.v` | original over `Analysis/MonotoneSubsequence`, `Sequences` and `Combinatorics/BoundedSearch`, under `ExcludedMiddle`; a real sequence converges to `l` when every subsequence has a further subsequence converging to `l`, used in Avigad, Hölzl and Serafin, arXiv 1405.7012v3, section 4.4, p. 30 |
 | `theories/Analysis/TaylorLocal.v` | original over `Analysis/PartialIncrement` and `ChainRule`; the second-order Taylor bound on an interval [108] |
 

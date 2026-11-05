@@ -1618,7 +1618,8 @@ of pp. 34-38); (c3d4), Theorem 13's assembly (eqs. 62, 68-76) through
 `ResidualBound.residual_bounded_kappa`. The paper states eq. 82, eq. 85
 and the `τ` bound without proof.
 
-**Landed (c3d1)** 2026-11-01: `Analysis/IteratedLogStep`. Every lemma
+**Landed (c3d1)** 2026-11-01: `Analysis/IteratedLogStep`, and
+`IteratedLogError` since 2026-11-04 (S5-23). Every lemma
 takes `hx : forall r, (r <= M)%nat -> 1 ≤ iter_ln r x`, which
 `IteratedLog.iter_ln_threshold` gives from `iter_exp M ≤ x`, and
 `k ≤ M + 1`. `iter_ln_step_abs` is eq. 82's scalar part for
@@ -1632,7 +1633,8 @@ on `h_m(t+1) - h_m(t)`, which `iter_ln_prod_step`'s argument (each
 level grows by at most `1/∏_{r<k} ln∘ʳ x`) adapts to products from
 `r = k ≥ 1`.
 
-**Landed (c3d2a)** 2026-11-01: `Analysis/IteratedLogRecip`. The
+**Landed (c3d2a)** 2026-11-01: `Analysis/IteratedLogRecip`, and
+`IteratedLogRecipStep` since 2026-11-04 (S5-23). The
 product `∏_{r=k}^{m-1} log∘ʳ t` of eq. 81 is `iter_ln_seg k (m - k) t`
 (factors `ln∘ᵏ⁺ʲ`, `j < n`); `iter_ln_prod_seg` joins it to
 `iter_ln_prod k`. `iter_ln_seg_recip_abs` is eq. 85's scalar bound,
@@ -1652,7 +1654,7 @@ it before stating it, and otherwise prove `ψ_m ≤ exp(C/log∘ᵐ⁻¹ t)`.
 the paper's `h_{m+1}`; the bounds are proved for `h_comb` over any
 vectors and specialised. Eq. 85's majorant is
 `C'_h / (iter_ln_prod (S m) t · ln∘ᵐ t)`, summable by
-`IteratedLogRecip.iter_ln_level_series`. `psi_stage Ms m i t` takes the
+`IteratedLogRecipStep.iter_ln_level_series`. `psi_stage Ms m i t` takes the
 number of stages `Ms` as a parameter (the paper's `l ≤ M`); only the
 two-sided `exp(∓C/ln∘ᵐ t)` is proved, not `ψ_m ≤ 1`. For (c3d3): eq. 90
 multiplies by `ψ_m`, which is positive; check, on pp. 34-38, every
@@ -1688,7 +1690,7 @@ For (c3d3b2): sum eq. 41's form of `⟨r(t+1) - r(t), r(t)⟩` over the
 stages. On `S_m`, use eq. 67 (`StageDecomp.w_hat_eq67`) to split
 `ŵ_mᵀr` into the points' `-K(1 - s)z`. Then sum the bounds with
 `StageGamma.level_sq_series` and Lemma 16. Eq. 82's `q` step is
-`IteratedLogStep.iter_ln_step_abs`; eq. 85's is `StageH.h_stage_step`.
+`IteratedLogError.iter_ln_step_abs`; eq. 85's is `StageH.h_stage_step`.
 
 **Landed (c3d3b2a)** 2026-11-01: `DeepLearning/StageResidual`; the map
 splits (c3d3b2) into (c3d3b2a), Lemma 14's frame, (c3d3b2b), the

@@ -11,7 +11,7 @@
     coefficient lies in [(0, 1]], so [‖h_m(t)‖ ≤ ‖w̃_m‖ + Σ_j ‖w̌_{m,j}‖]
     (eq. 84, [h_comb_norm]); each coefficient decreases from [t] to
     [t + 1] by at most [(m - j)/(∏_{r≤m} ln∘ʳ t · ln∘ᵐ t)]
-    (Analysis/IteratedLogRecip), so
+    (Analysis/IteratedLogRecipStep), so
     [‖h_m(t+1) - h_m(t)‖ ≤ C'/(∏_{r≤m} ln∘ʳ t · ln∘ᵐ t)] (eq. 85,
     [h_comb_step]), and these increments have bounded partial sums
     ([h_comb_step_series]).
@@ -41,12 +41,12 @@
     Layer: DeepLearning.
     Dependencies: DeepLearning StageChecks, StageTildes, MaxMargin,
     LogisticSeparable; Analysis Exp, Ln, IteratedLog, IteratedLogRecip,
-    AbsoluteSeries; Algebra Module, FreeModule; LinearAlgebra
-    DotProduct, InnerProduct, EuclideanNorm; Topology InnerNorm; Numbers
-    Linarith; Reals Axioms, Derived, Ring, Order, Inequalities, Abs,
-    AbsTriangle, Archimedean; Hierarchy FinSets, Operations, Notations,
-    DecField, RangeSum, Projective; HoTT Basics, Types, Spaces.Nat.Core,
-    Truncations.Core, ExcludedMiddle.
+    IteratedLogRecipStep, AbsoluteSeries; Algebra Module, FreeModule;
+    LinearAlgebra DotProduct, InnerProduct, EuclideanNorm; Topology
+    InnerNorm; Numbers Linarith; Reals Axioms, Derived, Ring, Order,
+    Inequalities, Abs, AbsTriangle, Archimedean; Hierarchy FinSets,
+    Operations, Notations, DecField, RangeSum, Projective; HoTT Basics,
+    Types, Spaces.Nat.Core, Truncations.Core, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 
@@ -57,7 +57,8 @@ From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import Module FreeModule.
 From Quince.LinearAlgebra Require Import DotProduct InnerProduct EuclideanNorm.
 From Quince.Topology Require Import InnerNorm.
-From Quince.Analysis Require Import Exp Ln IteratedLog IteratedLogRecip AbsoluteSeries.
+From Quince.Analysis Require Import Exp Ln IteratedLog IteratedLogRecip IteratedLogRecipStep
+  AbsoluteSeries.
 From Quince.DeepLearning Require Import LogisticSeparable MaxMargin StageTildes StageChecks.
 
 Local Open Scope hierarchy_scope.
@@ -224,7 +225,7 @@ Section HComb.
   Qed.
 
   (** The increments of [h] along [a + 1, a + 2, …] have partial sums at
-      most [C'/ln∘ᵐ a], by Lemma 16's series (Analysis/IteratedLogRecip). *)
+      most [C'/ln∘ᵐ a], by Lemma 16's series (Analysis/IteratedLogRecipStep). *)
   Theorem h_comb_step_series (m : nat) (w0 : vec) (w : nat -> vec) (a : R)
     (ha : forall r, (r <= m)%nat -> 1 ≤ iter_ln r a) (T : nat)
     : sum_range (fun t => nrm (h_comb m w0 w (a + INR (S t) + 1) - h_comb m w0 w (a + INR (S t))))

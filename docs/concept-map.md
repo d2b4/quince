@@ -1059,8 +1059,8 @@ in Rocq.
 | Implicit bias (c3c3c3a): the blocks `Q_j = P̄_{T_j} - P̄_{T_{j+1}}` of the stages; eq. 114, `v = Σ_{j<m} Q_j v + P̄_{T_m} v`; their orthogonality; Lemma 18 per stage block, with uniqueness (split 2026-11-01) | present | Quince `DeepLearning/StageBlocks` (`stage_block`, `blocks_decomp`, `stage_block_lemma18`, `stage_block_unique`); original, following Soudry et al., JMLR 2018, Appendix C.5, eqs. 112-116 (p. 41); [hint](hints/21-deep-networks.md) |
 | Implicit bias (c3c3c3b): `w̌_{k,m}`, `k < m` (eqs. 65-66), existence and uniqueness by back-substitution over the blocks, since eq. 112 is block-triangular (split 2026-11-01) | present | Quince `DeepLearning/StageChecks` (`check_exists`, `check_unique`, `w_check`, `w_check_eq65`, `w_check_cond`); original, following Soudry et al., JMLR 2018, Appendix C.1, eqs. 65-66 (p. 27), and C.5 (pp. 41-42); [hint](hints/21-deep-networks.md) |
 | Implicit bias (c3c3c3c): the decomposition of eq. 67, from eqs. 63 and 65 with `⟨xₙ, w̃⟩ = Σ_{l ≤ m} ⟨xₙ, w̃_l⟩` on `S_m`; a stage's sum moved to the data (split 2026-11-01) | present | Quince `DeepLearning/StageDecomp` (`w_hat_eq67`, `dot_tilde_total`, `stage_idx_inj`, `sum_hit`); original, following Soudry et al., JMLR 2018, Appendix C.1, eq. 67 (p. 28); [hint](hints/21-deep-networks.md) |
-| Implicit bias (c3d1): `ln∘ᵏ(x+1) - ln∘ᵏ(x)` within `cₖ/x²` of `1/∏_{r<k} ln∘ʳ x` (eq. 82's scalar part) and at most `1/(x ln x)` for `k ≥ 2` (the `τ` bound before eq. 69) (split 2026-11-01) | present | Quince `Analysis/IteratedLogStep` (`iter_ln_step_upper`, `iter_ln_prod_step`, `iter_ln_step_abs`, `iter_ln_step_le_ln`); original, following Soudry et al., JMLR 2018, Appendix C.2 (p. 28) and eqs. 79-83 (p. 31); [hint](hints/21-deep-networks.md) |
-| Implicit bias (c3d2a): the reciprocal products `1/∏_{r=k}^{m-1} log∘ʳ t` of `h_m` (eq. 81): their increments bounded as in eq. 85 and that bound summable by Lemma 16; `1/∏ ≤ 1/log∘ʲ t` for a factor `j` (split 2026-11-01) | present | Quince `Analysis/IteratedLogRecip` (`iter_ln_seg`, `iter_ln_seg_recip_le_factor`, `iter_ln_seg_recip_abs`, `iter_ln_seg_bound_series`); original, following Soudry et al., JMLR 2018, Appendix C.3, eqs. 81 and 84-85 (p. 31); [hint](hints/21-deep-networks.md) |
+| Implicit bias (c3d1): `ln∘ᵏ(x+1) - ln∘ᵏ(x)` within `cₖ/x²` of `1/∏_{r<k} ln∘ʳ x` (eq. 82's scalar part) and at most `1/(x ln x)` for `k ≥ 2` (the `τ` bound before eq. 69) (split 2026-11-01) | present | Quince `Analysis/IteratedLogStep` (`iter_ln_step_upper`, `iter_ln_prod_step`, `iter_ln_step_le_ln`), `IteratedLogError` (`iter_ln_step_abs`); original, following Soudry et al., JMLR 2018, Appendix C.2 (p. 28) and eqs. 79-83 (p. 31); [hint](hints/21-deep-networks.md) |
+| Implicit bias (c3d2a): the reciprocal products `1/∏_{r=k}^{m-1} log∘ʳ t` of `h_m` (eq. 81): their increments bounded as in eq. 85 and that bound summable by Lemma 16; `1/∏ ≤ 1/log∘ʲ t` for factor `j` (split 2026-11-01) | present | Quince `Analysis/IteratedLogRecip` (`iter_ln_seg`, `iter_ln_seg_recip_le_factor`), `IteratedLogRecipStep` (`iter_ln_seg_recip_abs`, `iter_ln_seg_bound_series`); original, after Soudry et al., JMLR 2018, C.3, eqs. 81, 84-85 (p. 31); [hint](hints/21-deep-networks.md) |
 | Implicit bias (c3d2b): `h_m` of eq. 81 from `w̃_m` and `w̌_{k,m}`, `‖h_m‖ ≤ C_h` (eq. 84), `‖h_m(t+1) - h_m(t)‖` bounded as in eq. 85, and `ψ_m` of eqs. 91-92 (split 2026-11-01) | present | Quince `DeepLearning/StageH` (`h_stage`, `h_stage_bounded`, `h_stage_step`, `h_stage_step_series`, `psi_stage_bounds`); original, following Soudry et al., JMLR 2018, Appendix C.3, eqs. 81, 84-85 and 91-92 (pp. 31, 33); [hint](hints/21-deep-networks.md) |
 | Implicit bias (c3d3a): Lemma 14's scalar core: `(a e^{-x} - 1) x ≤ 2ε²` when `\|a - 1\| ≤ ε` near `x = 0`, in place of the cases of eqs. 96-100 and eq. 92's `ψ_m ≤ 1`; eq. 94's bound; the summability of `ε²` terms (split 2026-11-01) | present | Quince `DeepLearning/StageGamma` (`exp_shift_mul_le`, `gamma_psi_eps`, `stage_gamma_le`, `eq94_term_le`, `level_sq_series`); original, following Soudry et al., JMLR 2018, Appendix C.3, eqs. 93-100 (pp. 33-38); [hint](hints/21-deep-networks.md) |
 | Implicit bias (c3d3b1): one point's term in eqs. 87-95: on `S_m`, `g z - K(1 - s) z ≤ K(4s² + 3ε²)` from Assumption 3's tail bounds, and at most `0` below the tail threshold; on `S_m⁺`, eq. 88's `g z ≤ 2e^{-xₙᵀq}` (split 2026-11-01) | present | Quince `DeepLearning/StagePoint` (`stage_point_core`, `stage_point_gamma`, `stage_point_le`, `plus_point_le`); original, following Soudry et al., JMLR 2018, Appendix C.3, eqs. 88-95 (pp. 32-35); [hint](hints/21-deep-networks.md) |
@@ -1109,16 +1109,4 @@ None open.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-S5-23, found by the review of section 5 (2026-11-04): two files are
-over the 250-line guideline and split by subject.
-`Analysis/IteratedLogRecip` (305 lines) has four sections: segment
-products and the logarithm's increment (sections 1-2), then the
-reciprocal's increment and the series of the bound (sections 3-4).
-`Analysis/IteratedLogStep` (262 lines) ends with "The error of the
-first-order increment" (section 4, about 55 lines), which only
-`DeepLearning/` uses. Fixing it brings `scripts/check_standards.py`'s
-warnings for `Analysis/` to none. Built on: eleven `DeepLearning/Stage*`
-files import one or both. Fix, one batch: move sections 3-4 of
-`IteratedLogRecip` into `Analysis/IteratedLogRecipStep` and section 4
-of `IteratedLogStep` into `Analysis/IteratedLogError`, each with its
-header, ledger row and map entry, and update the importers.
+None open.
