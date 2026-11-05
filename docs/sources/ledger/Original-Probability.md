@@ -114,6 +114,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Learning/SignMassart.v` | original over `Learning/SignAverage` and `Analysis/FiniteMax` [73] |
 | `theories/Learning/Symmetrisation.v` | original over `Probability/SampleBlock` and `Learning/FiniteAgnostic` [75] |
 | `theories/Learning/GhostSigns.v` | original over `Learning/Symmetrisation`, `SignAverage` and `Probability/SampleSwap` [76] |
+| `theories/Learning/Representativeness.v` | original over `Learning/FiniteAgnostic`, `Symmetrisation`, `GhostSigns` and `Probability/McDiarmidSharp` [234] |
 | `theories/Learning/GrowthDeviation.v` | original over `Learning/GhostSigns`, `SignMassart`, `SauerPolynomial` and `FiniteAgnostic` [77] |
 | `theories/Learning/RademacherMassart.v` | original over `Learning/SignAverage` and `Analysis/FiniteMax` [78] |
 | `theories/Learning/RademacherLinear.v` | original over `Learning/SignAverage`, `LinearAlgebra/DotProduct` and `Measure/ExtendedSup` [78] |
@@ -519,3 +520,4 @@ Notes:
 231. (restated: Gentle's `gamma(α, β)` has scale `β`, Quince's `gamma_dens a b` rate `b`; his posterior `gamma(α + t, β/(nβ + 1))` is `Γ(a + t, b + n)` with `b = 1/β`. The likelihood of the sample `x 0, …, x (n-1)` is the product of the Poisson masses `e^{-θ} θʲ / j!`, closed form `h e^{-nθ} θᵗ` (`poisson_lik_closed`). Gentle, Table 4.1, Poisson row, p. 338, rendered and read 2026-11-04.)
 232. (Wald's strong-law argument (`Statistics/WaldConsistency`) for one alternative, without compactness: `truncated_gibbs_gap` gives `c > 0` with `∫ max (ln c) (ln (p θ / p θ₀)) p θ₀ = m < 0`; the strong law (`sample_average_cv`) puts the sample sums below `(n + 1) m / 2` eventually. No upstream statement was read.)
 233. (Bayes' formula over a finite `Th`; dividing by the likelihood of `θ₀` leaves `π θ₀ / Σ π θ e^{s θ}`, whose denominator tends to `π θ₀`. The hint's step 2, in place of Miller's proof of Doob's theorem; no upstream statement was read.)
+234. (the representativeness `sup_i (r_i - L_y(h_i))` of a sample, for losses and risks in `[0, 1]`, with the zero hypothesis's term added; bounded differences `1/m`, so McDiarmid over the sample space gives `P (Rep - E Rep ≥ t) ≤ exp (-2 m t²)`; Shalev-Shwartz and Ben-David (2014), section 26.1, p. 376 and the proof of Theorem 26.5, p. 378, as the section 20 hint records them; Rademacher complexity (a1), 2026-11-05)
