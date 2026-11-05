@@ -1087,7 +1087,25 @@ Corollary green_unit_square (f g : fvec (R := R) 2 -> R)
 
 **Split.** (a) steps 1–3, the box case with Green and the divergence
 theorem on boxes; (b) steps 4–6, singular cubes and chains. Two
-batches.
+batches. On 2026-11-05 the map split (a) again: (a1), the formula of
+step 3 for `d w` on the basis, landed first; (a2) is the rest of (a).
+
+**Landed (a1), 2026-11-05.** `Tensor/WedgeOneLast` expands along
+transpositions with the last place; `Tensor/WedgeOne` has `fskip k i :
+Fin k -> Fin k.+1`, the order-preserving map missing `i`, defined by
+recursion on `k` (`fskip_last`; no `fin_to_nat` lemma yet), in place of
+the proposed `fin_skip`/`vec_insert` pair, and `wedge_alt_one`:
+`wedge_alt a b (v ∘ transport Fin (nat_add_comm k 1)) = Σᵢ (-1)^i
+a(vᵢ) b(v ∘ fskip k i)` for `b` multilinear and alternating, `i`
+counted by `fin_to_nat`. `Differential/ExtDerivExpand` has
+`ext_deriv_expand` (any family `v`) and `ext_deriv_basis`:
+`ext_deriv D x (fbasis k.+1) = Σᵢ (-1)^i D i x (fbasis ∘ fskip k i)`
+for `D j` forms on `U` and `x ∈ U`. So step 3's `gᵢ` is
+`t ↦ w t (fbasis ∘ fskip k i)`, and `D i` its partial along `i`.
+(a2) still needs `vec_insert` (insert a coordinate at place `i`, the
+map whose image is the face), with `vec_insert k i e t (fskip k i q) =
+t q` and `vec_insert k i e t i = e`, and the face integrals; the
+`(-1)^i` there is `pow (-1) (fin_to_nat i)`, as in `ext_deriv_basis`.
 
 **Checked against.** Sjamaar, revised 2017 edition, pp. 63, 66–67, 70,
 72 (text; p. 70 rendered); arXiv 2605.01028v1, section 2 (LaTeX
