@@ -1497,12 +1497,15 @@ shrinking of charts. (b) was split the same day, and (b1) landed:
 (`smooth_step`, `step_deriv k`, `step_deriv_derivable`: no
 `ExcludedMiddle`, since `Rle_lt_dec` decides the cases) and
 `Differential/SmoothOne` (`issmoothon_tower`: a tower of derivatives on
-`R` is smooth on `R¹`; `smooth_step_smooth`, over any `U`). (b2), the
-bump on `Rⁿ`, is next. Michor's proof of 1.5 uses `h(ε² - |u(z)|²)`,
-which needs no division: `smooth_step_smooth` composed with
-`ε² - dot k k` (sums and products of coordinates, `SmoothOn`) by
-`issmoothon_compose` gives a smooth `b ≥ 0`, positive exactly on the
-open ball. The hint's `smooth_bump`, equal to `1` near `c`, divides by
+`R` is smooth on `R¹`; `smooth_step_smooth`, over any `U`). (b2)
+landed the same day: `Differential/SmoothBump` (`ball_bump c r x =
+h(r² - |x - c|²)`, Michor's `h(ε² - |u(z)|²)`, which needs no division;
+`ball_bump_smooth` over any `U`, by `issmoothon_compose` and `isckon_sum`;
+`ball_bump_nonneg`, `ball_bump_le_one`, `ball_bump_pos`, `ball_bump_pos_inv`, `ball_bump_zero`;
+the step's values `smooth_step_pos`, `smooth_step_nonpos`). (c),
+partitions of unity, is next; Michor divides these bumps by their
+locally finite sum, so no bump equal to `1` near `c` is needed there.
+The hint's `smooth_bump`, equal to `1` near `c`, divides by
 `s(r² - |k|²) + s(|k|² - r²/4)` and needs `1/x` smooth on `x > 0`
 first: its derivatives `(-1)ᵏ k! x^{-(k+1)}` exist only on `x > 0`,
 so `issmoothon_tower`, which asks for derivatives at every `t`, needs a
