@@ -1999,6 +1999,17 @@ Doob's theorem, after the product measure and the Lévy upward theorem;
 (d) Bernstein–von Mises, the far target, after (c), maximum likelihood
 (b) and the total-variation distance, all of which it needs.
 
+**Landed (b)** 2026-11-04: `Statistics/LikelihoodRatio` and
+`PosteriorFinite`. Step 2 holds without `kl_pos` and without Etemadi:
+identifiability is `~ ae mu (p θ = p θ₀)`, and `Affinity`'s
+`truncated_gibbs_gap` gives a level `c` at which `max (ln c) (llr)` has
+negative mean, so `WaldSample.sample_average_cv` bounds the log
+likelihood ratio sums by `(n + 1) m / 2`. The parameter set needs no
+`DecidablePaths` hypothesis (`FiniteDecidable` gives it from `Finite`);
+the null events of the finitely many alternatives join under `merely`
+(`holds_as_finite`), so `posterior_consistent` concludes
+`merely (HoldsAS P …)`. The likelihood counts `n + 1` observations.
+
 **Checked against.** Gentle p. 337 (text); Miller arXiv 1801.03122v1,
 LaTeX source pp. 3–7 with page numbers from its PDF; step 2's route is
 this hint's; van der Vaart not read; the statements typechecked at

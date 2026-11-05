@@ -937,6 +937,14 @@ entry when the tool is fixed so that the trap is gone.
   as a second goal even with `isinnerproduct_dot` a local instance, and
   the next tactic fails with "2 goals are focused". Name the inner
   product: `rewrite (inner_norm_zero dot)` (`DeepLearning/StageH`).
+- 2026-11-04: with `` `{forall th, IsIntegrable mu (p th)} `` in the
+  section context, `exact _` for `IsMeasurableMap (fun x => Rmax (ln c)
+  (ln (p th x) - ln (p th0 x)))` timed out, then exhausted the 4 GB
+  memory of coq-lsp; a compile with `@measurable_real_max _ _ X _ _ ...`
+  was killed as well. Give every implicit argument by name (the section
+  variables `H H0 X H1 IsSigmaAlgebra0`) to `measurable_real_max`,
+  `_plus`, `_opp` and `_const`, and `change` the result to the goal's
+  form (`Statistics/LikelihoodRatio.lik_ratio_cv`).
 
 ## Wild categories
 
