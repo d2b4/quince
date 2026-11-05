@@ -27,15 +27,17 @@
     3. The tangent space as a module
 
     Layer: Differential.
-    Dependencies: Atlas; Algebra Module, FreeModule; Reals Axioms, Ring;
-    Topology Space; Hierarchy Operations, Notations, Monoid; HoTT
+    Dependencies: Atlas; Algebra Module, FreeModule; Combinatorics
+    ListSum; Reals Axioms, Ring; Topology Space; Hierarchy FinSets,
+    Operations, Notations, Monoid; HoTT
     Basics, Types, Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Monoid.
+From Quince.Hierarchy Require Import FinSets Operations Notations Monoid.
 From Quince.Reals Require Import Axioms Ring.
+From Quince.Combinatorics Require Import ListSum.
 From Quince.Algebra Require Import Module FreeModule.
 From Quince.Topology Require Import Space.
 From Quince.Differential Require Import Atlas.
@@ -117,6 +119,50 @@ Section Tangent.
                = smooth_const c).
     { intro hfg. apply path_smooth_function. intro x. cbn. ring_paths. }
     rewrite q in e. rewrite e. ring_paths.
+  Qed.
+
+  (** [X] sees a smooth function, not how it was proved smooth. *)
+  Lemma derivation_path (p : M) (X : tangent_space p) (F G : M -> R)
+    (hF : IsSmoothFunction psi Vc F) (hG : IsSmoothFunction psi Vc G) (e : forall x, F x = G x)
+    : X.1 (F; hF) = X.1 (G; hG).
+  Proof. exact (ap X.1 (path_smooth_function (F; hF) (G; hG) e)). Qed.
+
+  Lemma derivation_plus (p : M) (X : tangent_space p) (f g : smooth_function psi Vc)
+    (hfg : IsSmoothFunction psi Vc (fun x => f.1 x + g.1 x))
+    : X.1 ((fun x => f.1 x + g.1 x); hfg) = X.1 f + X.1 g.
+  Proof.
+    pose proof (fst X.2 f g 1 1
+                  (issmoothfunction_plus Uc phi psi Vc _ _
+                     (issmoothfunction_mult Uc phi psi Vc _ _ (smooth_const 1).2 f.2)
+                     (issmoothfunction_mult Uc phi psi Vc _ _ (smooth_const 1).2 g.2)))
+      as e.
+    refine (derivation_path p X _ (fun x => 1 * f.1 x + 1 * g.1 x) _ _ _ @ e @ _).
+    - intro x. rewrite !Rmult_1_l. reflexivity.
+    - rewrite !Rmult_1_l. reflexivity.
+  Qed.
+
+  Lemma issmoothfunction_sum_fin (m : nat) (F : Fin m -> M -> R)
+    (hF : forall j, IsSmoothFunction psi Vc (F j))
+    : IsSmoothFunction psi Vc (fun x => sum_fin m (fun j => F j x)).
+  Proof.
+    induction m as [| m IH].
+    - exact (issmoothfunction_const Uc phi psi Vc 0).
+    - exact (issmoothfunction_plus Uc phi psi Vc _ _ (IH (fun j => F (inl j)) (fun j => hF (inl j)))
+               (hF (inr tt))).
+  Qed.
+
+  Lemma derivation_sum (p : M) (X : tangent_space p) (m : nat)
+    (F : Fin m -> smooth_function psi Vc)
+    (h : IsSmoothFunction psi Vc (fun x => sum_fin m (fun j => (F j).1 x)))
+    : X.1 ((fun x => sum_fin m (fun j => (F j).1 x)); h) = sum_fin m (fun j => X.1 (F j)).
+  Proof.
+    induction m as [| m IH].
+    - exact (derivation_path p X _ _ h (smooth_const 0).2 (fun _ => idpath)
+             @ derivation_const p X 0).
+    - pose proof (issmoothfunction_sum_fin m (fun j => (F (inl j)).1) (fun j => (F (inl j)).2))
+        as hS.
+      exact (derivation_plus p X (_; hS) (F (inr tt)) h
+             @ ap (fun v => v + X.1 (F (inr tt))) (IH (fun j => F (inl j)) hS)).
   Qed.
 
   (** * 3. The tangent space as a module *)

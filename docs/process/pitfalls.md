@@ -77,6 +77,14 @@ entry when the tool is fixed so that the trap is gone.
 
 ## ring_paths and field_paths
 
+- 2026-11-05: `ring_paths` failed on `1 * X.1 f + 1 * X.1 g = X.1 f +
+  X.1 g`, where the products came from `fst X.2 f g 1 1` (a derivation's
+  linearity, Differential/Tangent), though it proves `1 * a + 1 * b =
+  a + b` for variables; `rewrite !Rmult_1_l` closed it
+  (`Differential/Tangent.derivation_plus`). A proof term made by
+  `pose proof` is opaque, so a smooth function `(F; h)` built from it is
+  not convertible to the one in the statement; bind such proofs with
+  `set` (`derivation_chart_expand`).
 - 2026-11-05: `ring_paths` fails with "not a valid ring equation" on
   `y j + t = (y + scalar t (fbasis 1 i)) j`, and `cbn` does not unfold
   the module operations on `fvec`; `change (y j + t = y j + t * 1)`

@@ -1581,8 +1581,30 @@ on `U` with `f(x) = f(c) + Σⱼ (xⱼ - cⱼ) gⱼ(x)` and `rpartial f c j
 `IntegralRel.integral_choice` from the family `Q` of `f`, which is
 taken out of `IsSmoothOn`'s truncation since the statement is a mere
 proposition; the decomposition by `grad_of_partials_on`,
-`LineDerivative.line_deriv` and `FTC_Riemann`). For (d3), a ball is
-star-shaped about its centre; no lemma says so yet.
+`LineDerivative.line_deriv` and `FTC_Riemann`). (d3) was split the
+same day into (d3a) the expansion of a derivation in a chart and (d3b)
+`tangent_space_chart`, and (d3a) landed: open balls in
+`Differential/ClosedBall` (`vec_open_ball`, `isopenvec_open_ball`,
+`isstarshaped_open_ball`, `open_ball_inside`),
+`Differential/ChartExtend` (`chart_extend i c r h`, `b(φᵢ z) h(φᵢ z)` on
+`Ucᵢ` and `0` off it, smooth on `M` for `h` smooth on an open `W` with
+`B̄(c, r) ⊆ W ⊆ Vcᵢ`) and `Differential/TangentChart`
+(`derivation_chart_expand`: with `c = φᵢ p`, `B(c, r) ⊆ Vcᵢ`,
+`ρ < r`, `β = chart_bump i c ρ` and `Yⱼ = chart_coord`,
+`β(p) X f = Σⱼ chart_partial f i c vp j · X(Yⱼ)`). No bump equal to `1`
+near `p` was needed: the identity `β² f = β² f(p) + Σⱼ Yⱼ Gⱼ` holds on
+all of `M`, and Leibniz's rule leaves `β(p)² X f = β(p) Σⱼ …`. For
+(d3b): `e X = (X(Yⱼ) / β(p))ⱼ`, inverse `v ↦ Σⱼ vⱼ ∂/∂uʲ|ₚ`
+(`chart_derivation`); `e` is injective by `derivation_chart_expand`,
+and `e (∂/∂uᵏ|ₚ) = δₖ` needs the partials of `Yⱼ ∘ ψᵢ` at `c`, which is
+`β(ψᵢ y)(yⱼ - cⱼ)` near `c`, with `Yⱼ(p) = 0` (`chart_coord_center`).
+Sums of tangent vectors over `Fin n` are not defined yet; a
+`chart_derivation`-style definition with `X f = Σⱼ vⱼ chart_partial f
+i c vp j` avoids them. The radius comes from `open_ball_inside` under
+`merely`, as `tangent_space_chart`'s statement allows. A `ring` that
+fails on a goal holding `X.1` terms usually has two names for one
+value (a `set` variable and its body, or two smoothness proofs);
+`change` them to one before `ring_paths`.
 Michor
 divides by the sum, so no bump equal to `1` near `c` is needed there.
 The hint's `smooth_bump`, equal to `1` near `c`, divides by
