@@ -1109,4 +1109,42 @@ None open.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-None open.
+S23-1, found by the review of section 23 (2026-11-04): the infimum of a
+real function bounded below is proved three times by the same
+completeness argument (resize the set of negated values, take its least
+upper bound, negate). `Topology/DistSet.fun_inf` states it for any
+`J : Y -> R`; `DistSet.dist_set_inf` repeats it for the distances
+`d x a` over `{a & A a}`, and `Topology/Urysohn.dyadic_inf_spec` for the
+dyadics `k / 2^n` over the `(k, n)` with `x` in `V_{k/2^n}`, adding a
+greatest-lower-bound clause that the approximation clause gives. Fixing
+it leaves one proof of the argument, so the next infimum is one
+application. Built on: `dist_set` and its users (`Topology/NearestExists`,
+`MetricUrysohn`), `dyadic_inf` and Urysohn's lemma. Fix, one batch:
+prove `dist_set_inf` and `dyadic_inf_spec` from `fun_inf` (at
+`Y := {a : X & A a}` and `Y := {kn : nat * nat & ...}`; the lower bound
+`0` gives `lb`), keeping both statements.
+
+S23-2, found by the review of section 23 (2026-11-04): convexity of a
+real function is defined twice and once more inline, while convexity of a
+set is defined once (`Algebra/Convex.IsConvex`, since `db0f7edd`).
+`Analysis/ConvexFunction.IsConvexOn` is the case `V := R` (12 files use
+it), `Optimization/ConvexVec.IsConvexOnVec` the case `V := fvec n` (3
+files), and `Differential/ConvexWeakLSC` takes the inequality as its
+hypothesis `hconv` over a module. Fixing it gives one notion over any
+module, which section 27's convex analysis and the next convex
+functional on a Hilbert space use without a fourth copy. Fix, one batch:
+define `IsConvexFun K C f` beside `IsConvex` in `Algebra/Convex`; make
+`IsConvexOn` and `IsConvexOnVec` its instances (an `idpath` Example for
+each, as `Analysis/ConvexSet` does for sets, through `scalar_self`), and
+state `ConvexWeakLSC`'s hypothesis with it.
+
+S23-3, found by the review of section 23 (2026-11-04):
+`Differential/WeakLimit.IsDenseSeq` (a sequence meeting every ball) is
+stated for an inner product, beside `Topology/Baire.IsDense` for a
+metric. Only the metric matters (`inner_norm ip (x - e k)` is
+`inner_dist ip x (e k)`), so the inner-product form keeps separability
+from the normed and metric spaces of section 27. Built on:
+`Differential/WeakCompact`, `DirectMethod`, `ConvexWeakLSC`. Fix, one
+batch: state `IsDenseSeq d e` for a metric `d` in `Topology/Baire`
+beside `IsDense`, with a lemma that the image of a dense sequence is
+`IsDense`, and use it at `inner_dist ip` in the three files.
