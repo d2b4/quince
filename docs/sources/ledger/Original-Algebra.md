@@ -120,7 +120,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Topology/FunctionAlgebra.v` | original over `Analysis/PolyFun` [75] |
 | `theories/Topology/CompactProduct.v` | original over `Topology/Metric`, `Compact` and `MetricCompact` [102] |
 | `theories/Topology/CompactBox.v` | original over `Topology/CompactProduct`, `CompactInterval` and `SupMetric` [103] |
-| `theories/Topology/EuclideanCompact.v` | original over `Topology/CompactBox` and `Hilbert` [103] |
+| `theories/Topology/EuclideanCompact.v` | original over `Topology/CompactBox` and `Hilbert` [103]; `isopenvec_cylinder` moved here from `Differential/DiffeoCube` on 2026-11-04 (defect S24-3) |
 | `theories/Topology/CompactMetric.v` | original over `Topology/Compact` and `MetricCompact` [106] |
 | `theories/Topology/CompactSubspace.v` | original over `Topology/Compact` and `Metric` [137] |
 | `theories/Topology/CompactMin.v` | original over `Topology/RealContinuous`, `EuclideanCompact`'s metric and `Analysis/FrechetDerivative` [138] |

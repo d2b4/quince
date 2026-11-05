@@ -495,6 +495,17 @@ For (b2), (b3) and the manifold rows: a diffeomorphism shown C¹ by
 CkOn's closure lemmas meets the class through
 `isc1diffeoon_of_isckmapon`, and `isc1diffeoon_isckmapon` goes back.
 
+**S24-2 and S24-3 fixed** 2026-11-04, no statement changed: CkOn's
+products and composition (`rpartial_mult`, `isckon_continuous`,
+`isckon_mult`, `isckon_compose`, `isckmapon_compose`) are in
+`Differential/CkOnCompose`. `DiffeoCube` is three files: the class,
+`det_jacobian_inverse` and the identity example in
+`Differential/C1Diffeo`; `diffeo_ext` and `measurable_diffeo_image` in
+`Differential/DiffeoMeasurable`; the cube estimate stays in
+`DiffeoCube`. `measurable_vec_isopen` is in `Measure/VecGrid` (with `n`
+implicit) and `isopenvec_cylinder` in `Topology/EuclideanCompact`. Outside
+the section, `measurable_diffeo_image` takes `U V g h Dg Dh` explicitly.
+
 ## Differential forms on `R`ⁿ
 
 **Statements.** Sjamaar, revised 2017 edition, chapters 2, 3 and 7,

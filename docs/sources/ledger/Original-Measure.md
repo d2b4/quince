@@ -102,7 +102,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Measure/VecSigma.v` | original over `Measure/SequenceSigma`, `ProductSigma` and section 12's `CompactBox` [91] |
 | `theories/Measure/LebesgueVec.v` | original over `Measure/VecSigma`, `ProductSigmaFinite` and `ChangeOfVariables` [92] |
 | `theories/Measure/IteratedVec.v` | original over `Measure/LebesgueVec`, `Tonelli` and `Fubini` [93] |
-| `theories/Measure/VecGrid.v` | original over `Measure/RealGrid` and `VecSigma` [94] |
+| `theories/Measure/VecGrid.v` | original over `Measure/RealGrid` and `VecSigma` [94]; `measurable_vec_isopen` moved here from `Differential/DiffeoCube` on 2026-11-04 (defect S24-3) |
 | `theories/Measure/BoxContinuous.v` | original over `Measure/IteratedVec`, `VecGrid` and `LebesgueContinuous` [95] |
 | `theories/Measure/SigmaFiniteUnique.v` | original over `Measure/MeasureUnique` and `SigmaFinite` [96] |
 | `theories/Measure/VecBoxUnique.v` | original over `Measure/SigmaFiniteUnique`, `LebesgueVec` and `MeasurableReal` [97] |

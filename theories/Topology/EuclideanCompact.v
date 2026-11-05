@@ -9,7 +9,8 @@
     and the two metrics have the same open sets ([open_sup_iff_inner]):
     a ball of either radius [r] holds the ball of the other of radius
     [r / (n + 1)]. They are also Analysis/OpenVec's open sets,
-    given by squared balls [dot k k < r] ([isopenvec_iff_open]). A
+    given by squared balls [dot k k < r] ([isopenvec_iff_open]), and a
+    cylinder over an open subset of [R] is open ([isopenvec_cylinder]). A
     topology with fewer open sets keeps every compact subset compact
     ([compact_of_coarser]), so the two have the same
     compact and closed subsets, and CompactBox's Heine-Borel theorem
@@ -28,11 +29,11 @@
     5. Examples
 
     Layer: Topology.
-    Dependencies: Space, Metric, InnerNorm, Hilbert, SupMetric, Compact,
+    Dependencies: Space, Metric, RealMetric, InnerNorm, Hilbert, SupMetric, Compact,
     MetricCompact, CompactBox; Analysis OpenVec; LinearAlgebra
     DotProduct, EuclideanNorm, InnerProduct; Algebra FreeModule;
     Combinatorics ListSum, FiniteSumRing, FiniteTypes; Reals Axioms,
-    Derived, Ring, Order, Inequalities, MinMax; Numbers Linarith; Hierarchy Operations, Notations,
+    Derived, Ring, Order, Inequalities, MinMax, Dist; Numbers Linarith; Hierarchy Operations, Notations,
     Orders, OrderedRing, OrderedField, DecField, HPropLattice, Subsets,
     FinSets; HoTT Basics, Types, Truncations, ExcludedMiddle.
 
@@ -41,14 +42,14 @@
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import FinSets Operations Notations Orders
   OrderedRing OrderedField DecField HPropLattice Subsets.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities MinMax.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities MinMax Dist.
 From Quince.Numbers Require Import Linarith.
 From Quince.Combinatorics Require Import FiniteTypes ListSum FiniteSumRing.
 From Quince.Algebra Require Import FreeModule.
 From Quince.Analysis Require Import OpenVec.
 From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm InnerProduct.
-From Quince.Topology Require Import Space Metric InnerNorm Hilbert SupMetric Compact
-  MetricCompact CompactBox.
+From Quince.Topology Require Import Space Metric RealMetric InnerNorm Hilbert SupMetric
+  Compact MetricCompact CompactBox.
 
 Local Open Scope hierarchy_scope.
 
@@ -152,6 +153,18 @@ Section Compare.
       unfold inner_dist. rewrite ek, (inner_norm_neg dot k).
       refine (lt_of_mult_self_lt _ _ (inner_norm_nonneg dot k) (Rlt_le_incl _ _ pe) _).
       rewrite (inner_norm_square dot k). exact hk.
+  Qed.
+
+  (** A cylinder [{z | O (z i)}] over an open subset [O] of [R] is
+      open. *)
+  Lemma isopenvec_cylinder (i : Fin n) (O : R -> HProp) (oO : @is_open R open_R O)
+    : IsOpenVec (fun z : fvec (R := R) n => O (z i)).
+  Proof.
+    apply (snd (isopenvec_iff_open _)). apply (fst (open_sup_iff_inner _)).
+    apply (snd (open_metric_iff sup_dist _)). intros y oy.
+    refine (Trunc_functor (-1) _ (fst (open_metric_iff Rdist O) oO (y i) oy)).
+    intros [e [pe se]]. refine (e; (pe, _)). intros z hz. apply se.
+    exact (Rle_lt_trans _ _ _ (coord_le_sup_dist y z i) hz).
   Qed.
 
 End Compare.

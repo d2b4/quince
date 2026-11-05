@@ -6,7 +6,8 @@
     of the grid boxes inside it: a point of [U] has a ball of radius [ε]
     inside [U], each coordinate lies in a grid interval within [ε / 2] of
     it ([grid_near]), and the box of those intervals lies in the ball.
-    So [U] is measurable, and a continuous map into [R] is measurable,
+    So [U] is measurable, and so is an open set of Analysis/OpenVec
+    ([measurable_vec_isopen]); a continuous map into [R] is measurable,
     the preimage of an open subset being open. This is the inclusion of
     the Borel σ-algebra of the sup metric in the cylinder σ-algebra.
 
@@ -25,9 +26,10 @@
     Layer: Measure.
     Dependencies: VecSigma, RealGrid, LebesgueInterval, IntervalLength,
     Borel, MeasurableMap, SigmaGenerated, SigmaAlgebra; Topology Space,
-    Metric, RealMetric, SupMetric; Numbers Linarith; Reals Axioms,
+    Metric, RealMetric, SupMetric, EuclideanCompact; Analysis OpenVec; Numbers Linarith; Reals Axioms,
     Derived, Dist; Hierarchy Fin, Operations, Notations, Orders,
-    HPropLattice, Subsets, DiagonalSum; Combinatorics FiniteTypes; Algebra FinQuotient;
+    HPropLattice, Subsets, DiagonalSum; Combinatorics FiniteTypes; Algebra FinQuotient,
+    FreeModule;
     HoTT Basics, Types,
     Truncations, ExcludedMiddle, Spaces.Nat.
 
@@ -40,7 +42,9 @@ From Quince.Combinatorics Require Import FiniteTypes.
 From Quince.Algebra Require Import FinQuotient.
 From Quince.Reals Require Import Axioms Derived Dist.
 From Quince.Numbers Require Import Linarith.
-From Quince.Topology Require Import Space Metric RealMetric SupMetric.
+From Quince.Algebra Require Import FreeModule.
+From Quince.Analysis Require Import OpenVec.
+From Quince.Topology Require Import Space Metric RealMetric SupMetric EuclideanCompact.
 From Quince.Measure Require Import SigmaAlgebra SigmaGenerated MeasurableMap Borel IntervalLength
   LebesgueInterval RealGrid VecSigma.
 
@@ -135,6 +139,14 @@ Section VecGrid.
   Proof.
     exact (measurable_ext _ _ (subset_sup_vec_grid_piece n U) (open_sup_vec_grid_piece n U oU)
              (measurable_sup _ (measurable_vec_grid_piece n U))).
+  Qed.
+
+  (** The same for Analysis/OpenVec's open sets, through
+      Topology/EuclideanCompact's comparison. *)
+  Lemma measurable_vec_isopen {n : nat} (W : fvec (R := R) n -> HProp) (oW : IsOpenVec W)
+    : is_measurable W.
+  Proof.
+    exact (measurable_vec_open n W (snd (open_sup_iff_inner W) (fst (isopenvec_iff_open W) oW))).
   Qed.
 
   (** * 4. Continuous maps *)

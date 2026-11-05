@@ -1109,32 +1109,4 @@ None open.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-S24-2, found by the review of section 24 (2026-11-04):
-`Differential/CkOn.v` has 389 lines (guideline 250) and splits by
-subject: sections 1-3 define `IsCkOn` and the recursion through first
-partials without extra assumptions, while section 4 (lines 290-389,
-`rpartial_mult`, `isckon_mult`, `isckon_compose`, `isckmapon_compose`,
-`isckon_continuous`) holds the products and composition under
-`ExcludedMiddle`. Fixing it keeps each file one subject and under the
-guideline before the forms and manifold rows import it. Built on:
-`Differential/SmoothOn`. Fix, one batch with S24-3 (the same class):
-move section 4 to a new `Differential/CkOnCompose.v`, with its own
-header and ledger row, and import it in `SmoothOn`; no statement
-changes.
-
-S24-3, found by the review of section 24 (2026-11-04):
-`Differential/DiffeoCube.v` has 317 lines (guideline 250) and splits by
-subject: section 3 is the measurability of images
-(`diffeo_ext`, `measurable_diffeo_ext`, `measurable_diffeo_image`),
-section 4 the cube estimate. Two of section 3's lemmas do not mention a
-diffeomorphism: `measurable_vec_isopen` (an `IsOpenVec` set is
-measurable) belongs with `Measure/VecGrid.measurable_vec_open`, and
-`isopenvec_cylinder` (`{z | O (z i)}` is open) with
-`Topology/EuclideanCompact.isopenvec_iff_open`; inside a section over
-`IsC1DiffeoOn` a later Measure or Topology file cannot reach them.
-Built on: the integration rows (b2), (b3). Fix, one batch with S24-2:
-move those two lemmas to `Measure/VecGrid` (which may import
-`Analysis/OpenVec` and `Topology/EuclideanCompact`) and
-`Topology/EuclideanCompact`, and section 3's diffeomorphism lemmas to a
-new `Differential/DiffeoMeasurable.v` that `DiffeoCube` imports; no
-statement changes.
+None open.

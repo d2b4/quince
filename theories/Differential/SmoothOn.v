@@ -28,7 +28,7 @@
     3. Closure of smooth maps
 
     Layer: Differential.
-    Dependencies: CkOn; Tensor IteratedPartialsOpen; Analysis
+    Dependencies: CkOn, CkOnCompose; Tensor IteratedPartialsOpen; Analysis
     ContinuityVec, OpenSubsets, OpenVec, PartialIncrement,
     FrechetDerivative; LinearAlgebra DotProduct; Algebra Module,
     FreeModule; Reals Axioms; Hierarchy List, FinSets, Operations,
@@ -45,7 +45,7 @@ From Quince.LinearAlgebra Require Import DotProduct.
 From Quince.Analysis Require Import FrechetDerivative OpenVec PartialIncrement ContinuityVec
   OpenSubsets.
 From Quince.Tensor Require Import IteratedPartialsOpen.
-From Quince.Differential Require Import CkOn.
+From Quince.Differential Require Import CkOn CkOnCompose.
 
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.

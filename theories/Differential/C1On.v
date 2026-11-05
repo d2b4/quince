@@ -1,6 +1,6 @@
 (** [C¹] maps on an open set [U] of [Rⁿ], in their two forms. Differential/CkOn's
     [IsCkMapOn U 1 g] asks for continuous first partials of each coordinate,
-    under a truncated existential; Differential/DiffeoCube's [IsC1DiffeoOn]
+    under a truncated existential; Differential/C1Diffeo's [IsC1DiffeoOn]
     asks for a derivative [matrix_apply (Dg x)] at each [x] in [U] whose
     matrix has continuous rows. They agree. A derivative gives the partials
     [∂ⱼ gᵢ = Dg x i j] (Analysis/DirectionalDerivative's [deriv_partial]),
@@ -26,7 +26,7 @@
     3. Examples
 
     Layer: Differential.
-    Dependencies: Differential CkOn, DiffeoCube; Analysis
+    Dependencies: Differential CkOn, C1Diffeo; Analysis
     DirectionalDerivative, FrechetDerivative, OpenSubsets, OpenVec,
     ContinuityVec, PartialIncrement; Algebra FreeModule, Matrix,
     MatrixRing; LinearAlgebra DotProduct; Combinatorics FiniteTypes,
@@ -44,7 +44,7 @@ From Quince.Algebra Require Import FreeModule Matrix MatrixRing.
 From Quince.LinearAlgebra Require Import DotProduct.
 From Quince.Analysis Require Import FrechetDerivative DirectionalDerivative OpenVec
   ContinuityVec PartialIncrement OpenSubsets.
-From Quince.Differential Require Import CkOn DiffeoCube.
+From Quince.Differential Require Import CkOn C1Diffeo.
 
 Local Open Scope hierarchy_scope.
 
