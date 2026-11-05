@@ -1655,17 +1655,20 @@ through `αⱼ = (ψᵢ⁻¹ ∘ ψⱼ)* αᵢ`.
 spaces (`ManifoldForm`), so that the wedge and pullback need no chart.
 Everything that needs a chart reads the form there.
 
-- (a2): `w` in chart `i` at `y ∈ Vcᵢ` is
-  `w (ψᵢ y) (chart_vector i (ψᵢ y) _ ∘ v)`, a `Differential/Forms.form`
-  by `ExcludedMiddle` (`0` off `Vcᵢ`). `T_p F (chart_vector i p u v)` is
-  `chart_vector j (F p) u' (J v)` for `J` the Jacobian of
-  `φⱼ ∘ F ∘ ψᵢ` at `φᵢ p`, by the chain rule (`Analysis/OpenSubsets`).
-  With `F` the identity, the readings in two charts satisfy Sjamaar's law
-  as `Differential/Pullback.pullback`. A form is smooth when each reading
-  along each family is `IsSmoothOn`.
+- (a2a), landed: `FormChart.chart_form` reads `w` in a chart, and
+  `chart_form_pullback` and `chart_form_transition` relate the readings
+  through `Differential/Pullback.pullback` and `ChartJacobian.read_jacobian`.
+- (a2b): a form is smooth when, in each chart, each coefficient
+  `y ↦ chart_form w i y v` is `IsSmoothOn (Vc i)`. Sums and multiples are
+  direct, the wedge a finite sum of products, the differential the
+  partials of `f ∘ ψᵢ`. A pullback is smooth locally, on each `read_dom`
+  (`SmoothLocal.issmoothon_local`), expanding its reading over the
+  coefficients with `Tensor/MultilinearExpand.multilinear_expand`, with
+  the Jacobian's entries smooth.
 - (a3): `d w` at `p`, on `v`, is `ext_deriv` of the reading of `w` in a
-  chart at `p`, on the components of `v` (`tangent_space_chart`); the
-  chart is under a truncation, so independence of it
+  chart at `p`, on the components of `v` (`tangent_space_chart`, as in
+  `FormChart.mform_chart_read`); the chart is under a truncation, so
+  independence of it
   (`Differential/PullbackExtDeriv.pullback_ext_deriv_on`) comes first.
 - (c): for a form supported in a chart, integrate the reading on
   `(e₁, …, eₙ)`; two oriented charts agree by
@@ -1679,15 +1682,17 @@ Everything that needs a chart reads the form there.
 - The partial of a smooth map being smooth is needed for the coefficients
   of the Jacobian: `CkOn.partials_isckon` gives it at each `K`, and
   `SmoothOn.issmoothon_iff_isckon` assembles it.
-- The tangent space's theorems (`TangentBasis`) assume `PropResizing`,
-  `Univalence` and a Hausdorff `M`, so (a2) on does too.
+- `chart_vector` asks only for `Univalence`, but `tangent_space_chart`
+  also assumes `PropResizing` and a Hausdorff `M`, so what reads tangent
+  vectors through it does too.
 
-**Split.** (a1), (a2), (a3), (b), (c), as in the map. (c) may need
+**Split.** (a1), (a2a), (a2b), (a3), (b), (c), as in the map. (c) may need
 splitting again: one chart, then the partition.
 
-**Checked against.** The pages above; no statement below (a1) is
+**Checked against.** The pages above; no statement after (a2a) is
 typechecked yet, so this hint gives the route in words. (a1) landed
-as `Differential/TangentMap`, `ManifoldForm`, `ManifoldFormPullback`.
+as `Differential/TangentMap`, `ManifoldForm`, `ManifoldFormPullback`, and
+(a2a) as `ChartJacobian`, `FormChart`.
 
 ## Stokes's theorem on compact oriented manifolds with boundary
 

@@ -268,6 +268,8 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Differential/TangentMap.v` | original over `Differential/Tangent` and `SmoothMap`; the tangent map on derivations (`tangent_map`), linear and functorial (`tangent_map_compose`); Michor, *Topics in Differential Geometry* (2008), author's PDF, 1.11 (p. 8) (2026-11-05) |
 | `theories/Differential/ManifoldForm.v` | original over `Differential/Tangent`, `Cotangent` and `Tensor/Wedge`; forms as fields of alternating maps on tangent spaces (`manifold_form`, `IsManifoldForm`); sums, multiples, the wedge, graded commutative and associative; functions and the differential as forms; Michor, 9.4 (p. 117), Sjamaar, *Manifolds and Differential Forms*, revised edition (2017), 7.16 (p. 99) (2026-11-05) |
 | `theories/Differential/ManifoldFormPullback.v` | original over `Differential/TangentMap` and `ManifoldForm`; the pullback (`mform_pullback`), multiplicative and functorial; Michor, 9.5 (p. 117) (2026-11-05) |
+| `theories/Differential/ChartJacobian.v` | original over `Differential/TangentMap`, `TangentBasis` and `Analysis/OpenSubsets`; the chain rule at a point for any values of the partials (`rpartial_compose_value`); the Jacobian of a map read in charts (`read_jacobian`), the matrix of the tangent map (`tangent_map_chart_vector`); Michor, 1.11 (p. 8) (2026-11-05) |
+| `theories/Differential/FormChart.v` | original over `Differential/ManifoldFormPullback`, `ChartJacobian` and `Pullback`; a form read in a chart (`chart_form`, `isformon_chart_form`); the pullback and the transformation law in charts (`chart_form_pullback`, `chart_form_transition`); the readings determine the form (`mform_chart_read`, `mform_path_chart`); Sjamaar, 7.16 (p. 99), Michor, 1.11 (p. 8) (2026-11-05) |
 
 Notes:
 

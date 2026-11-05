@@ -153,6 +153,10 @@ entry when the tool is fixed so that the trap is gone.
   `R1` as `1`, so give it the converted goal,
   `exact (ltac:(linarith) : 0 < 1 + G x0)`, and `R1 ≠ 0` is
   `Req_1_neq_0` (2026-10-30).
+- 2026-11-05: `ring_paths` does not see through `scalar r x` at `Scalar R R`,
+  and `cbn` and `unfold scalar` leave it failing with "not a valid ring
+  equation". `change` the goal to `r * x` first, as in
+  `Differential/ManifoldForm`.
 
 ## Notations
 
@@ -1260,6 +1264,11 @@ entry when the tool is fixed so that the trap is gone.
   `DioMeet` and `DioCipher` already take about 2 GB, so a `rocq compile`
   under a 2 GB cap is killed for any of them (2026-10-31,
   `Logic/DioBoundedAll`).
+- 2026-11-05: do not put `timeout` around `scripts/verify.py`, which bounds
+  `make verify` itself. An outer `timeout 280` killed the script and left
+  its `dune build -j8` running, and the next run stopped at "Another Dune
+  instance is currently running". Stop that dune by its PID, then run the
+  script alone with the Bash tool's timeout at 10 minutes.
 
 ## Other tactics
 

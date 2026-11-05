@@ -89,6 +89,15 @@ Arguments update {I _ X} f i a j.
 
 (** For a constant family the update is a choice between [a] and
     [f j]. *)
+(** A map after an updated family updates the family of images. *)
+Lemma update_after `{Funext} {I A B : Type} `{DecidablePaths I} (g : A -> B) (f : I -> A) (i : I)
+  (a : A) : (fun j => g (update f i a j)) = update (fun j => g (f j)) i (g a).
+Proof.
+  apply path_forall. intro j. unfold update. destruct (dec_paths i j) as [q | q].
+  - destruct q. reflexivity.
+  - reflexivity.
+Qed.
+
 Lemma update_const {I A : Type} `{DecidablePaths I} (f : I -> A) (i : I) (a : A) (j : I)
   : update f i a j = match dec_paths i j with inl _ => a | inr _ => f j end.
 Proof.

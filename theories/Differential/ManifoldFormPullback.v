@@ -53,29 +53,17 @@ Section Pullback.
       = w (F p) (fun a => tangent_map Uc phi psi Vc Uc' phi' psi' Vc' F hF p (v a))
     := idpath.
 
-  (** The tangent map after an updated family updates the family. *)
-  Lemma tangent_map_update {k : nat} (p : M) (v : Fin k -> tangent_space psi Vc p) (i : Fin k)
-    (x : tangent_space psi Vc p)
-    : (fun a => tangent_map Uc phi psi Vc Uc' phi' psi' Vc' F hF p (update v i x a))
-      = update (fun a => tangent_map Uc phi psi Vc Uc' phi' psi' Vc' F hF p (v a)) i
-          (tangent_map Uc phi psi Vc Uc' phi' psi' Vc' F hF p x).
-  Proof.
-    apply path_forall. intro a. unfold update. destruct (dec_paths i a) as [q | q].
-    - destruct q. reflexivity.
-    - reflexivity.
-  Qed.
-
   Lemma ismanifoldform_pullback {k : nat} (w : manifold_form psi' Vc' k)
     (hw : IsManifoldForm psi' Vc' w) : IsManifoldForm psi Vc (mform_pullback w).
   Proof.
     intro p. destruct (hw (F p)) as [mw aw]. split.
     - constructor.
       + intros v i x y. unfold mform_pullback.
-        rewrite !tangent_map_update.
+        rewrite !update_after.
         change (x + y) with (tangent_plus psi Vc p x y).
         rewrite tangent_map_plus. exact (multilinear_plus (f := w (F p)) _ i _ _).
       + intros v i r x. unfold mform_pullback.
-        rewrite !tangent_map_update.
+        rewrite !update_after.
         change (scalar r x) with (tangent_scale psi Vc p r x).
         rewrite tangent_map_scale. exact (multilinear_scalar (f := w (F p)) _ i r _).
     - intros v a b q e. unfold mform_pullback.
