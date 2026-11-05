@@ -48,9 +48,10 @@ Example isconvex_vec {n : nat} (C : fvec (R := R) n -> HProp)
     = forall x y t, C x -> C y -> 0 ≤ t -> t ≤ 1 -> C (scalar t x + scalar (1 - t) y)
   := idpath.
 
+(** Convexity of a function on [Rⁿ] is Algebra/Convex's [IsConvexFun]
+    at [K := R]. *)
 Definition IsConvexOnVec {n : nat} (C : fvec (R := R) n -> HProp) (f : fvec n -> R) : Type
-  := forall x y t, C x -> C y -> 0 ≤ t -> t ≤ 1
-     -> f (scalar t x + scalar (1 - t) y) ≤ t * f x + (1 - t) * f y.
+  := IsConvexFun R C f.
 
 Example isconvexonvec_at {n : nat} (C : fvec (R := R) n -> HProp) (f : fvec n -> R)
   : IsConvexOnVec C f

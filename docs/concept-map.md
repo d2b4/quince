@@ -1109,20 +1109,6 @@ None open.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-S23-2, found by the review of section 23 (2026-11-04): convexity of a
-real function is defined twice and once more inline, while convexity of a
-set is defined once (`Algebra/Convex.IsConvex`, since `db0f7edd`).
-`Analysis/ConvexFunction.IsConvexOn` is the case `V := R` (12 files use
-it), `Optimization/ConvexVec.IsConvexOnVec` the case `V := fvec n` (3
-files), and `Differential/ConvexWeakLSC` takes the inequality as its
-hypothesis `hconv` over a module. Fixing it gives one notion over any
-module, which section 27's convex analysis and the next convex
-functional on a Hilbert space use without a fourth copy. Fix, one batch:
-define `IsConvexFun K C f` beside `IsConvex` in `Algebra/Convex`; make
-`IsConvexOn` and `IsConvexOnVec` its instances (an `idpath` Example for
-each, as `Analysis/ConvexSet` does for sets, through `scalar_self`), and
-state `ConvexWeakLSC`'s hypothesis with it.
-
 S23-3, found by the review of section 23 (2026-11-04):
 `Differential/WeakLimit.IsDenseSeq` (a sequence meeting every ball) is
 stated for an inner product, beside `Topology/Baire.IsDense` for a

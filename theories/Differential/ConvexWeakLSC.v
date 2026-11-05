@@ -30,13 +30,13 @@
     NearestPoint, NearestExists; LinearAlgebra InnerProduct; Algebra
     Module, Convex; Analysis Sequences; Numbers Linarith; Reals Axioms,
     Derived, Ring, Order, Inequalities, Abs, Dist; Hierarchy Operations,
-    Notations, OrderedRing, Projective; HoTT Basics, Types,
-    Truncations.Core, Spaces.Nat.Core, ExcludedMiddle.
+    Notations, OrderedRing, Projective, HPropLattice, Subsets; HoTT
+    Basics, Types, Truncations.Core, Spaces.Nat.Core, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations OrderedRing Projective.
+From Quince.Hierarchy Require Import Operations Notations OrderedRing Projective HPropLattice Subsets.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import Module Convex.
@@ -53,8 +53,7 @@ Section ConvexWeakLSC.
   Context `{Funext} `{ExcludedMiddle} `{HasTrChoice 0 nat} {V : Type}
     `{Plus V, Zero V, Neg V, Scalar R V} (ip : V -> V -> R) `{!IsHilbert V ip}
     (J : V -> R)
-    (hconv : forall (t : R) (x y : V), 0 ≤ t -> t ≤ 1
-       -> J (scalar t x + scalar (1 - t) y) ≤ t * J x + (1 - t) * J y)
+    (hconv : IsConvexFun R ⊤ J)
     (hcont : forall x : V, continuous_real_at (inner_dist ip) J x).
 
   (** * 1. Convex sublevel sets *)
@@ -62,7 +61,7 @@ Section ConvexWeakLSC.
   Lemma convex_sublevel (c : R) : IsConvex R (fun x => Build_HProp (J x ≤ c)).
   Proof.
     intros x y t cx cy ht ht1; cbn in *.
-    refine (Rle_trans _ _ _ (hconv t x y ht ht1) _).
+    refine (Rle_trans _ _ _ (hconv x y t tt tt ht ht1) _).
     assert (h1 : 0 ≤ 1 - t) by linarith.
     pose proof (Rmult_le_compat_l _ _ _ ht cx) as hx.
     pose proof (Rmult_le_compat_l _ _ _ h1 cy) as hy.

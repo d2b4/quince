@@ -9,13 +9,21 @@
     real inner product space (Topology/NearestPoint) are this
     definition at [K := R].
 
+    A function [f : V -> K] is convex on [C] ([IsConvexFun K C f]) when
+    [f (t x + (1 - t) y) ≤ t * f x + (1 - t) * f y] for [x] and [y] in
+    [C] and [0 ≤ t ≤ 1]. Convex functions on the reals
+    (Analysis/ConvexFunction), on [Rⁿ] (Optimization/ConvexVec) and on a
+    real Hilbert space (Differential/ConvexWeakLSC) are this definition
+    at [K := R].
+
     Original; Boyd and Vandenberghe, *Convex Optimization*, section 2.1,
     for the definition, with Mathlib's [Convex] read for its shape (the
     scalars explicit, the space implicit).
 
     Contents:
     1. Convex subsets
-    2. Examples
+    2. Convex functions
+    3. Examples
 
     Layer: Algebra.
     Dependencies: Module, Subgroup, Submodule; Hierarchy Operations,
@@ -66,16 +74,35 @@ Section Submodule.
 
 End Submodule.
 
-(** * 2. Examples
+(** * 2. Convex functions *)
 
-    Convexity unfolds to its defining closure property, and in any
-    ring, as a module over itself, the zero submodule [{0}] is
-    convex. *)
+Section ConvexFun.
+
+  Context (K : Type) {V : Type} `{Plus K, Mult K, Zero K, One K, Neg K, Le K} `{Plus V, Scalar K V}.
+
+  Definition IsConvexFun (C : V -> HProp) (f : V -> K) : Type
+    := forall (x y : V) (t : K), C x -> C y -> 0 ≤ t -> t ≤ 1
+       -> f (scalar t x + scalar (1 - t) y) ≤ t * f x + (1 - t) * f y.
+
+End ConvexFun.
+
+(** * 3. Examples
+
+    Convexity of a set and of a function unfold to their defining
+    inequalities, and in any ring, as a module over itself, the zero
+    submodule [{0}] is convex. *)
 
 Example isconvex_at (K : Type) {V : Type} `{Plus K, Zero K, One K, Neg K, Le K} `{Plus V, Scalar K V}
   (C : V -> HProp)
   : IsConvex K C
     = forall (x y : V) (t : K), C x -> C y -> 0 ≤ t -> t ≤ 1 -> C (scalar t x + scalar (1 - t) y)
+  := idpath.
+
+Example isconvexfun_at (K : Type) {V : Type} `{Plus K, Mult K, Zero K, One K, Neg K, Le K}
+  `{Plus V, Scalar K V} (C : V -> HProp) (f : V -> K)
+  : IsConvexFun K C f
+    = forall (x y : V) (t : K), C x -> C y -> 0 ≤ t -> t ≤ 1
+      -> f (scalar t x + scalar (1 - t) y) ≤ t * f x + (1 - t) * f y
   := idpath.
 
 Example convex_zero (K : Type) `{IsRing K, Le K}

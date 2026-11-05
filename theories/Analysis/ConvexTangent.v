@@ -53,7 +53,7 @@ Theorem convex_of_supported (C : R -> HProp) (hC : IsConvex R C) (f g : R -> R)
   (hs : IsSupportedOn C f g)
   : IsConvexOn C f.
 Proof.
-  intros x y t cx cy p q.
+  apply convex_on_intro; intros x y t cx cy p q.
   pose proof (convex_real hC x y t cx cy p q) as cz.
   refine (Rle_rewrite_l _ (Rplus_le_compat _ _ _ _
             (Rmult_le_compat_l _ _ _ p (hs _ x cz cx))
@@ -102,7 +102,7 @@ Proof.
     [ring_paths | ring_paths |].
   intros t pt t1.
   refine (Rmult_le_reg_r _ _ t pt (Rle_rewrite_l _ (Rle_rewrite_r _
-            (Rplus_le_compat_r _ _ (- f x) (hf y x t cy cx (Rlt_le_incl _ _ pt) t1))))).
+            (Rplus_le_compat_r _ _ (- f x) (convex_on_at hf y x t cy cx (Rlt_le_incl _ _ pt) t1))))).
   - assert (e1 : x + (0 + t) * (y - x) = t * y + (1 - t) * x) by ring_paths.
     assert (e0 : x + 0 * (y - x) = x) by ring_paths.
     rewrite e1, e0. field_paths. exact (Rlt_Req_neq' _ pt).
