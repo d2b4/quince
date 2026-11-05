@@ -1046,6 +1046,12 @@ entry when the tool is fixed so that the trap is gone.
   variables `H H0 X H1 IsSigmaAlgebra0`) to `measurable_real_max`,
   `_plus`, `_opp` and `_const`, and `change` the result to the goal's
   form (`Statistics/LikelihoodRatio.lik_ratio_cv`).
+- 2026-11-05: `chart_open_image (IsChart := atlas_chart j) _ cl`, with
+  `cl : closed K`, failed with "Cannot infer the implicit parameter
+  IsSmoothAtlas of atlas_chart": the `_` for the open set is solved
+  only by unfolding `closed`, after instance search has run. Give the
+  set, `(complement K)`, and it resolves
+  (`Differential/ChartBump.chart_bump_smooth`).
 
 ## Wild categories
 

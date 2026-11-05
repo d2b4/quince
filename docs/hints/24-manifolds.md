@@ -1502,9 +1502,20 @@ landed the same day: `Differential/SmoothBump` (`ball_bump c r x =
 h(r² - |x - c|²)`, Michor's `h(ε² - |u(z)|²)`, which needs no division;
 `ball_bump_smooth` over any `U`, by `issmoothon_compose` and `isckon_sum`;
 `ball_bump_nonneg`, `ball_bump_le_one`, `ball_bump_pos`, `ball_bump_pos_inv`, `ball_bump_zero`;
-the step's values `smooth_step_pos`, `smooth_step_nonpos`). (c),
-partitions of unity, is next; Michor divides these bumps by their
-locally finite sum, so no bump equal to `1` near `c` is needed there.
+the step's values `smooth_step_pos`, `smooth_step_nonpos`). (c) was
+split the same day, and (c1) landed: `Differential/ClosedBall`
+(`vec_closed_ball`, compact for `open_fvec` through CompactBox's box
+and the sup metric) and `Differential/ChartBump` (`chart_image_compact`:
+`ψᵢ` of a compact subset of `Vcᵢ` is compact, by pulling a cover back
+with `chart_open_image`; `chart_ball_closed`, by Topology/Hausdorff's
+`compact_closed_hausdorff`, which needs `PropResizing` and
+`Univalence`; Michor's `f_{α,x}` as `chart_bump i c r`,
+`chart_bump_smooth` by `issmoothon_local`, `chart_bump_zero` off
+`chart_ball`, `chart_bump_pos`). (c2), the partition itself, is next:
+Lindelöf from the countable base, these bumps on a countable
+subcover, Michor's `W_n` refinement and the division by the locally
+finite sum. Michor divides by that sum, so no bump equal to `1` near
+`c` is needed there.
 The hint's `smooth_bump`, equal to `1` near `c`, divides by
 `s(r² - |k|²) + s(|k|² - r²/4)` and needs `1/x` smooth on `x > 0`
 first: its derivatives `(-1)ᵏ k! x^{-(k+1)}` exist only on `x > 0`,
