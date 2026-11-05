@@ -9,9 +9,9 @@
     non-negative, and is never smaller.
 
     Changing one point of the sample moves every empirical risk by at
-    most [1/m] ([seq_emp_close]), so the representativeness moves by at
-    most [1/m] ([rep_bounded_difference]); it reads only the first [m]
-    points ([rep_of_agree]). For an independent sample, McDiarmid's
+    most [1/m] (GhostSigns' [seq_risk_close]), so the representativeness
+    moves by at most [1/m] ([rep_bounded_difference]); it reads only the
+    first [m] points ([rep_of_agree]). For an independent sample, McDiarmid's
     inequality over the sample space ([McDiarmidSharp.mcdiarmid]) then
     gives [P (Rep - E Rep ≥ t) ≤ e^{-2 m t²}] ([rep_concentration]).
     The first steps of Lemma 26.2 follow: on each set of the first
@@ -32,12 +32,11 @@
     docs/hints/20-learning.md records them.
 
     Contents:
-    1. Sums that differ at one place
-    2. The representativeness of a sequence
-    3. Bounded differences
-    4. Measurability
-    5. Concentration
-    6. Symmetrisation
+    1. The representativeness of a sequence
+    2. Bounded differences
+    3. Measurability
+    4. Concentration
+    5. Symmetrisation
 
     Layer: Learning.
     Dependencies: FiniteAgnostic, SignAverage, Symmetrisation, GhostSigns;
@@ -73,25 +72,7 @@ Local Open Scope hierarchy_scope.
 #[local] Existing Instance measurable_ennreal.
 #[local] Existing Instance measurable_seq.
 
-(** * 1. Sums that differ at one place *)
-
-(** Sums of [f] and [g], equal off [k] and with [f k ≤ g k + 1]. *)
-Lemma sum_range_one_place (f g : nat -> R) (k : nat) (hfg : forall j, j <> k -> f j = g j)
-  (hk : f k ≤ g k + 1) (n : nat)
-  : (sum_range f n ≤ sum_range g n + 1) * ((n <= k)%nat -> sum_range f n = sum_range g n).
-Proof.
-  induction n as [| n [IH1 IH2]].
-  - split; [change ((0 : R) ≤ 0 + 1); linarith | intros _; reflexivity].
-  - change (sum_range f (S n)) with (sum_range f n + f n).
-    change (sum_range g (S n)) with (sum_range g n + g n).
-    destruct (dec (n = k)) as [e | ne].
-    + destruct e. split; [| intros l; destruct (lt_irrefl n l)].
-      rewrite (IH2 (leq_refl n)). linarith.
-    + rewrite (hfg n ne). split; [linarith |].
-      intros l. rewrite (IH2 (leq_succ_l l)). reflexivity.
-Qed.
-
-(** * 2. The representativeness of a sequence *)
+(** * 1. The representativeness of a sequence *)
 
 Section Sequences.
 
@@ -103,37 +84,22 @@ Section Sequences.
   #[local] Instance issigmaalgebra_seq_rep : @IsSigmaAlgebra (nat -> Z) measurable_seq
     := issigmaalgebra_generated _.
 
-  (** The empirical risk of [h_i] on the places [0, ..., m - 1] of [y]. *)
-  Definition seq_emp (i m : nat) (y : nat -> Z) : R := sum_range (fun k => loss i (y k)) m / INR m.
-
   (** The term of [h_i], [max (0, r_i - L_y(h_i))]. *)
-  Definition rep_term (m : nat) (y : nat -> Z) (i : nat) : R := Rmax 0 (r i - seq_emp i m y).
+  Definition rep_term (m : nat) (y : nat -> Z) (i : nat) : R := Rmax 0 (r i - seq_risk loss i m y).
 
   (** [Rep = sup_i (r_i - L_y(h_i))], with the zero hypothesis's [0]. *)
   Definition rep_of (m : nat) (y : nat -> Z) : R
     := to_real (sup_seq (fun i => of_real (rep_term m y i))).
 
-  Example seq_emp_one (i : nat) (y : nat -> Z) : seq_emp i 1 y = (0 + loss i (y 0%nat)) / INR 1
-    := idpath.
-
   Example rep_term_at (m : nat) (y : nat -> Z) (i : nat)
     : rep_term m y i = Rmax 0 (r i - sum_range (fun k => loss i (y k)) m / INR m)
     := idpath.
-
-  Lemma seq_emp_nonneg (i m : nat) (y : nat -> Z) : 0 ≤ seq_emp i m y.
-  Proof.
-    unfold seq_emp. destruct m as [| m].
-    - change ((0 : R) ≤ 0 / INR 0). assert (e : (0 : R) / INR 0 = 0) by ring_paths.
-      rewrite e. exact (Rle_refl _).
-    - exact (Rmult_le_pos _ _ (sum_range_nonneg _ (S m) (fun k _ => fst (hloss i (y k))))
-               (Rlt_le_incl _ _ (Rinv_pos _ (INR_pos (S m) (leq_succ (leq_zero_l m)))))).
-  Qed.
 
   Lemma rep_term_unit (m : nat) (y : nat -> Z) (i : nat)
     : (0 ≤ rep_term m y i) * (rep_term m y i ≤ 1).
   Proof.
     split; [exact (Rmax_l _ _) |]. unfold rep_term.
-    pose proof (seq_emp_nonneg i m y). destruct (hr i). apply Rmax_lub; linarith.
+    pose proof (seq_risk_nonneg loss hloss i m y). destruct (hr i). apply Rmax_lub; linarith.
   Qed.
 
   Lemma rep_of_unit (m : nat) (y : nat -> Z) : (0 ≤ rep_of m y) * (rep_of m y ≤ 1).
@@ -149,34 +115,19 @@ Section Sequences.
   Lemma rep_of_agree (m : nat) (y y' : nat -> Z) (h : forall j, (j < m)%nat -> y j = y' j)
     : rep_of m y = rep_of m y'.
   Proof.
-    assert (e : forall i, seq_emp i m y = seq_emp i m y').
-    { intros i. unfold seq_emp. apply (ap (fun s => s / INR m)).
+    assert (e : forall i, seq_risk loss i m y = seq_risk loss i m y').
+    { intros i. unfold seq_risk. apply (ap (fun s => s / INR m)).
       exact (sum_range_congr_lt _ _ m (fun j l => ap (loss i) (h j l))). }
     unfold rep_of, rep_term. apply (ap (fun u => to_real (sup_seq u))). apply path_forall. intros i.
     rewrite (e i). reflexivity.
   Qed.
 
-  (** * 3. Bounded differences *)
+  (** * 2. Bounded differences *)
 
   Section Close.
 
     Context (m : nat) (hm : (0 < m)%nat) (y y' : nat -> Z) (k : nat)
       (agree : forall j, j <> k -> y j = y' j).
-
-    (** Changing the [k]-th point moves an empirical risk by at most [1/m]. *)
-    Lemma seq_emp_close (i : nat) : seq_emp i m y' ≤ seq_emp i m y + / INR m.
-    Proof.
-      pose proof (INR_pos m hm) as pm.
-      assert (hk : loss i (y' k) ≤ loss i (y k) + 1).
-      { destruct (hloss i (y' k)), (hloss i (y k)). linarith. }
-      pose proof (fst (sum_range_one_place (fun j => loss i (y' j)) (fun j => loss i (y j)) k
-                         (fun j q => ap (loss i) (agree j q)^) hk m)) as s.
-      unfold seq_emp.
-      assert (e : (sum_range (fun j => loss i (y j)) m + 1) / INR m
-                  = sum_range (fun j => loss i (y j)) m / INR m + / INR m).
-      { field_paths. exact (Rlt_Req_neq' _ pm). }
-      rewrite <- e. exact (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ (Rinv_pos _ pm)) s).
-    Qed.
 
     Lemma rep_of_close : rep_of m y ≤ rep_of m y' + / INR m.
     Proof.
@@ -187,8 +138,8 @@ Section Sequences.
       pose proof (to_real_sup_ub _ 1 (fun i => fst (rep_term_unit m y' i))
                     (fun i => snd (rep_term_unit m y' i)) i) as u.
       change (to_real (sup_seq (fun i => of_real (rep_term m y' i)))) with (rep_of m y') in u.
-      pose proof (seq_emp_close i) as c. unfold rep_term in *.
-      pose proof (Rmax_l 0 (r i - seq_emp i m y')). pose proof (Rmax_r 0 (r i - seq_emp i m y')).
+      pose proof (seq_risk_close loss hloss m hm y y' k agree i) as c. unfold rep_term in *.
+      pose proof (Rmax_l 0 (r i - seq_risk loss i m y')). pose proof (Rmax_r 0 (r i - seq_risk loss i m y')).
       apply Rmax_lub; linarith.
     Qed.
 
@@ -204,7 +155,7 @@ Section Sequences.
     apply Rabs_le; linarith.
   Qed.
 
-  (** * 4. Measurability *)
+  (** * 3. Measurability *)
 
   Lemma measurable_loss_coord (i k : nat) : IsMeasurableMap (fun y : nat -> Z => loss i (y k)).
   Proof.
@@ -214,7 +165,7 @@ Section Sequences.
 
   Global Instance measurable_rep_term (m i : nat) : IsMeasurableMap (fun y => rep_term m y i).
   Proof.
-    unfold rep_term, seq_emp.
+    unfold rep_term, seq_risk.
     pose proof (measurable_sum_range _ (fun k => measurable_loss_coord i k) m). exact _.
   Qed.
 
@@ -226,7 +177,7 @@ Section Sequences.
 
 End Sequences.
 
-(** * 5. Concentration *)
+(** * 4. Concentration *)
 
 Section Concentration.
 
@@ -265,7 +216,7 @@ Section Concentration.
 
 End Concentration.
 
-(** * 6. Symmetrisation *)
+(** * 5. Symmetrisation *)
 
 Section Symmetrise.
 
@@ -348,7 +299,7 @@ Section Symmetrise.
     pose proof (measurable_of_block z mz m _ g1) as m1. pose proof (measurable_of_block z mz m _ g2) as m2.
     apply Rplus_le_compat.
     - assert (e1 : forall x, (C ⊓ preimage h (ray_le 0)) x -> rdev i x = - (1 : R) * (emp i m x - riskl i)).
-      { intros x [_ l]. unfold rep_term, seq_emp.
+      { intros x [_ l]. unfold rep_term, seq_risk.
         change (Rmax 0 (riskl i - emp i m x) = - (1 : R) * (emp i m x - riskl i)).
         unfold h in l. cbn in l. rewrite Rmax_right; [ring_paths | linarith]. }
       rewrite (ec_congr P _ _ _ e1), (ec_emp_ghost P z mz hi hl loss mloss hloss m hm _ g1 i).
@@ -358,7 +309,7 @@ Section Symmetrise.
       refine (ec_le P _ m1 _ _ bd bg _). intros x _.
       pose proof (gap_term_le i x). pose proof (Rmax_r 0 (ghost_risk z loss i m x - emp i m x)). linarith.
     - assert (e2 : forall x, (C ⊓ level_gt h 0) x -> rdev i x = 0).
-      { intros x [_ l]. unfold rep_term, seq_emp.
+      { intros x [_ l]. unfold rep_term, seq_risk.
         change (Rmax 0 (riskl i - emp i m x) = 0).
         unfold level_gt, h in l. cbn in l. apply Rmax_left. linarith. }
       rewrite (ec_congr P _ _ _ e2).

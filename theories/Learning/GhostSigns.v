@@ -13,7 +13,8 @@
 
     The ghost gap is read as a function [seq_gap] of the whole sample
     sequence, measurable for the σ-algebra of sequences, which is what
-    [exchange] takes.
+    [exchange] takes. Its empirical risks [seq_risk] lie in [[0, 1]]
+    and move by at most [1/m] when one point changes ([seq_risk_close]).
 
     Original; Shalev-Shwartz and Ben-David, *Understanding Machine
     Learning* (2014), authors' online copy, proof of Theorem 6.11,
@@ -68,6 +69,22 @@ Proof.
   rewrite (IH (fun k l => h k (leq_succ_r l))), (h n (leq_refl _)). reflexivity.
 Qed.
 
+(** Sums of [f] and [g], equal off [k] and with [f k ≤ g k + 1]. *)
+Lemma sum_range_one_place (f g : nat -> R) (k : nat) (hfg : forall j, j <> k -> f j = g j)
+  (hk : f k ≤ g k + 1) (n : nat)
+  : (sum_range f n ≤ sum_range g n + 1) * ((n <= k)%nat -> sum_range f n = sum_range g n).
+Proof.
+  induction n as [| n [IH1 IH2]].
+  - split; [change ((0 : R) ≤ 0 + 1); linarith | intros _; reflexivity].
+  - change (sum_range f (S n)) with (sum_range f n + f n).
+    change (sum_range g (S n)) with (sum_range g n + g n).
+    destruct (dec (n = k)) as [e | ne].
+    + destruct e. split; [| intros l; destruct (lt_irrefl n l)].
+      rewrite (IH2 (leq_refl n)). linarith.
+    + rewrite (hfg n ne). split; [linarith |].
+      intros l. rewrite (IH2 (leq_succ_l l)). reflexivity.
+Qed.
+
 Section Signs.
 
   Context `{Univalence} `{ExcludedMiddle} {Z : Type} `{IsSigmaAlgebra Z}
@@ -93,6 +110,37 @@ Section Signs.
 
   Example seq_risk_one (i : nat) (y : nat -> Z) : seq_risk i 1 y = (0 + loss i (y 0%nat)) / INR 1
     := idpath.
+
+  Lemma seq_risk_nonneg (i m : nat) (y : nat -> Z) : 0 ≤ seq_risk i m y.
+  Proof.
+    unfold seq_risk. destruct m as [| m].
+    - change ((0 : R) ≤ 0 / INR 0). assert (e : (0 : R) / INR 0 = 0) by ring_paths.
+      rewrite e. exact (Rle_refl _).
+    - exact (Rmult_le_pos _ _ (sum_range_nonneg _ (S m) (fun k _ => fst (hloss i (y k))))
+               (Rlt_le_incl _ _ (Rinv_pos _ (INR_pos (S m) (leq_succ (leq_zero_l m)))))).
+  Qed.
+
+  Section Close.
+
+    Context (m : nat) (hm : (0 < m)%nat) (y y' : nat -> Z) (k : nat)
+      (agree : forall j, j <> k -> y j = y' j).
+
+    (** Changing the [k]-th point moves an empirical risk by at most [1/m]. *)
+    Lemma seq_risk_close (i : nat) : seq_risk i m y' ≤ seq_risk i m y + / INR m.
+    Proof.
+      pose proof (INR_pos m hm) as pm.
+      assert (hk : loss i (y' k) ≤ loss i (y k) + 1).
+      { destruct (hloss i (y' k)), (hloss i (y k)). linarith. }
+      pose proof (fst (sum_range_one_place (fun j => loss i (y' j)) (fun j => loss i (y j)) k
+                         (fun j q => ap (loss i) (agree j q)^) hk m)) as s.
+      unfold seq_risk.
+      assert (e : (sum_range (fun j => loss i (y j)) m + 1) / INR m
+                  = sum_range (fun j => loss i (y j)) m / INR m + / INR m).
+      { field_paths. exact (Rlt_Req_neq' _ pm). }
+      rewrite <- e. exact (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ (Rinv_pos _ pm)) s).
+    Qed.
+
+  End Close.
 
   Lemma measurable_loss_seq (i k : nat) : IsMeasurableMap (fun y : nat -> Z => loss i (y k)).
   Proof. intros U mU. exact (measurable_coord k _ (mloss i U mU)). Qed.

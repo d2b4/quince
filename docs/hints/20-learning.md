@@ -654,7 +654,8 @@ et al. (2021), sections 3 and 8; the statements typechecked at
 
 (a1), the representativeness and its McDiarmid tail, landed on
 2026-11-05 in `Learning/Representativeness`: `rep_of loss r m y`, the
-supremum in `[0, ∞]` of `rep_term m y i = max (0, r i - seq_emp i m y)`,
+supremum in `[0, ∞]` of `rep_term m y i = max (0, r i - seq_risk loss i m y)`
+(GhostSigns' empirical risk on a sequence),
 `rep_bounded_difference` (`1/m`) and `rep_concentration`,
 `P (ge_event (deviation P z (rep m)) t) ≤ exp (- (2 * (INR m * (t * t))))`
 with `rep m := rep_of loss (risk P z loss) m`. Steps 3 and 4 of the
