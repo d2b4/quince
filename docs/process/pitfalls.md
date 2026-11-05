@@ -160,6 +160,8 @@ entry when the tool is fixed so that the trap is gone.
 
 ## Notations
 
+- 2026-11-05: `o` is a token, HoTT's composition, so `fun o => ...` is a syntax error: "[open_binders]
+  expected after 'fun'". Name the variable something else.
 - 2026-11-05: `oD` is a token, HoTT's `g oD f` for `composeD`, so `as oD` is
   a syntax error ("[simple_intropattern] expected after 'as'"), though it reads
   as "open domain". `oR` fails the same way: `HoTT/Basics/Notations.v` reserves
@@ -272,11 +274,6 @@ entry when the tool is fixed so that the trap is gone.
   indexed by open sets of `M` asks for more: "universe inconsistency: Cannot enforce X = R.u0".
   Index the cover by `nat` where a countable family will do
   (`Differential/PartitionExists`, `exists_partition_on`, through `interior`).
-- 2026-11-05: `strip_truncations` strips every truncated hypothesis, not only the one meant,
-  including class instances such as `IsSecondCountable` and a hypothesis used later
-  (`IsCompactlySupported`). The next lemma needing it fails with "depends on the variable ...
-  which is not declared in the context" or a type mismatch. Use
-  `refine (Trunc_rec _ h). intros [...]` there.
 - 2026-11-05: a hypothesis in a section `Context` fixes its universes, so
   `ho : IsOrientedAtlas ...` there gave a `det (jac i j x)` that printed the same
   as `chart_form_top_transition`'s but would not unify ("Unable to unify `det ...`
@@ -763,6 +760,10 @@ entry when the tool is fixed so that the trap is gone.
 
 ## Instance search
 
+- 2026-11-05: `Proof. unfold IsOrientationPreserving. exact _. Qed.` never returned, though the
+  same proof of `ishprop_isorientedatlas` is instant; the difference is the two atlases in
+  `read_jacobian`. The instance was unused and is gone. Do not state an `IsHProp` for
+  `forall i j y, read_dom ... i j y -> 0 < det (read_jacobian ...)` by search.
 - 2026-11-05: when a lemma over the reals is generalised to a type `Z`
   with `` `{IsSigmaAlgebra Z} `` (IndependentSelection's
   `measurable_select_term`), a caller over `R` that registers only
@@ -1299,6 +1300,11 @@ entry when the tool is fixed so that the trap is gone.
 
 ## Other tactics
 
+- 2026-11-05: `strip_truncations` strips every truncated hypothesis, not only the one meant,
+  including class instances such as `IsSecondCountable` and a hypothesis used later
+  (`IsCompactlySupported`). The next lemma needing it fails with "depends on the variable ...
+  which is not declared in the context" or a type mismatch. Use
+  `refine (Trunc_rec _ h). intros [...]` there.
 - 2026-11-05: `cbn` on a `multilinear_plus` instance for a form at
   `update (fprepend a u) (fskip k fin_zero i) x` unfolds the
   `DecidablePaths (Fin k.+1)` instance inside `update` into a `fix`, so
@@ -2082,6 +2088,10 @@ entry when the tool is fixed so that the trap is gone.
 
 ## New files
 
+- 2026-11-05: `timeout 170 ... dune build ... > log 2>&1` prints nothing both on success and when
+  the timeout stops a hang, and a filter on the log shows nothing either. A hang in
+  `Differential/CrossChart` read as two successful builds until `make verify` timed out twice.
+  Print the status with `; echo "exit $?"`.
 - 2026-11-05: `refine (issmoothon_fsum U oU _ _)` leaves two goals, and the
   next tactic fails with "2 goals are focused", when the file lacks the imports
   that resolve the `fsum` instances; `rocq_start` with a wider preamble hid

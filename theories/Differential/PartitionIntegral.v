@@ -95,21 +95,33 @@ Section PartitionIntegral.
 
   (** * 2. One value through two partitions *)
 
-  (** The integral through a chart splits over a second partition. *)
+  (** The integral through a chart splits over any smooth family that acts as [1] on [w]. *)
+  Lemma chart_integral_split_family (w : manifold_form psi Vc n)
+    (hs : IsSmoothForm Uc phi psi Vc w) (hc : IsCompactlySupported w) (f : M -> R) (i : I)
+    (hb : IsBumpIn psi Vc (Uc i) f) {K : Type} (s : K -> M -> R) (l : list K)
+    (hf : forall b, InList b l -> IsSmoothFunction psi Vc (s b))
+    (h1 : forall p v, sum_list (fun b => s b p) l * w p v = w p v)
+    : cint (mult f w) i = sum_list (fun b => cint (mult (s b) (mult f w)) i) l.
+  Proof.
+    assert (e : mult (fun p => sum_list (fun b => s b p) l) (mult f w) = mult f w).
+    { apply path_forall; intro p. apply path_forall; intro v.
+      change (sum_list (fun b => s b p) l * (f p * w p v) = f p * w p v).
+      refine (_ @ ap (fun r => f p * r) (h1 p v)). ring_paths. }
+    refine ((ap (fun u => cint u i) e)^ @ snd (chart_integral_sum Uc phi psi Vc s (mult f w) i l (fun b ib => _))).
+    rewrite (mform_mult_comm psi Vc (s b) f w).
+    refine (integrable_bump f _ i (issmoothform_mult Uc phi psi Vc _ (hf b ib) w hs) hb _).
+    refine (Trunc_functor (-1) (fun c => (c.1; (fst c.2, _))) hc).
+    exact (issupportedin_mult_l psi Vc _ w _ (snd c.2)).
+  Qed.
+
+  (** Over a second partition. *)
   Lemma chart_integral_split (w : manifold_form psi Vc n) (hs : IsSmoothForm Uc phi psi Vc w)
     (hc : IsCompactlySupported w) (f : M -> R) (i : I) (hb : IsBumpIn psi Vc (Uc i) f)
     (t : list (I * (M -> R))) (ht : IsPartitionOf w t)
     : cint (mult f w) i = sum_list (fun e => cint (mult (snd e) (mult f w)) i) t.
   Proof.
-    assert (e : mult (fun p => sum_list (fun e => snd e p) t) (mult f w) = mult f w).
-    { apply path_forall; intro p. apply path_forall; intro v.
-      change (sum_list (fun e => snd e p) t * (f p * w p v) = f p * w p v).
-      refine (_ @ ap (fun r => f p * r) (snd ht p v)). ring_paths. }
-    refine ((ap (fun u => cint u i) e)^ @ snd (chart_integral_sum Uc phi psi Vc snd (mult f w) i t (fun b ib => _))).
-    rewrite mform_mult_comm.
-    refine (integrable_bump f _ i (issmoothform_mult Uc phi psi Vc _ (fst (fst (fst ht b ib))) w hs) hb _).
-    refine (Trunc_functor (-1) (fun c => (c.1; (fst c.2, _))) hc).
-    exact (issupportedin_mult_l psi Vc _ w _ (snd c.2)).
+    exact (chart_integral_split_family w hs hc f i hb snd t
+             (fun b ib => fst (fst (fst ht b ib))) (snd ht)).
   Qed.
 
   (** Over the overlap of two bumps, one value through both charts. *)

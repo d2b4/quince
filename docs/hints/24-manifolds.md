@@ -1698,12 +1698,12 @@ Everything that needs a chart reads the form there.
   instead, and a list may repeat a chart. Integrability is `integrable_rind_compact`: off the
   compact image the integrand is `0`, so it is continuous on `Rⁿ` and
   `BoxContinuous.integrable_box_continuous` applies.
-- (c2b): Michor's lemma of 10.3, p. 125, compares two atlases `(U_α, u_α)` and `(V_β, v_β)`.
-  A form here lives on one atlas's tangent spaces (`manifold_form psi Vc n`), so the second
-  atlas reads the first's form through the pullback along the identity
-  (`Differential/ManifoldFormPullback`, `FormChart.chart_form_pullback`). The change of variables
-  is then the (c1) step across atlases, with the Jacobian `read_jacobian` of the identity read in
-  the two charts positive. Not typechecked.
+- (c2b), landed as `Differential/CrossChart`, `DiffeoManifoldIntegral`. A form lives on one
+  atlas's tangent spaces, so the second atlas reads the first's form through the pullback along
+  the identity. The proof takes any diffeomorphism `F` with inverse `G`, since nothing in it needs
+  `F` to be the identity (`manifold_integral_pullback`; `manifold_integral_atlas` is `F = id`).
+  Partitions are chosen on `K` and on the image `G(K)`, so that `ρ ∘ G` sums to `1` on `w`, which
+  a partition of `F* w` alone would not say without comparing tangent vectors at `G q`.
 
 **Obstacles.**
 
@@ -1721,13 +1721,12 @@ Everything that needs a chart reads the form there.
 **Split.** (a1), (a2a), (a2b), (a3), (b1), (b2), (c1), (c2a), (c2b), as in the map.
 
 **Checked against.** The pages above, and Michor p. 127 and Sjamaar p. 106
-rendered for (b1), and Michor pp. 125 and 128 for (c1) and (c2a); no statement after (c2a)
-is typechecked yet, so this hint gives the route to (c2b) in words. (a1) landed
+rendered for (b1), and Michor pp. 125 and 128 for (c1), (c2a) and (c2b). (a1) landed
 as `Differential/TangentMap`, `ManifoldForm`, `ManifoldFormPullback`,
 (a2a) as `ChartJacobian`, `FormChart`, (a2b) as `SmoothSum`, `SmoothForm`,
 (a3) as `ChartExtDeriv`, `ManifoldExtDeriv`, (b1) as `TransitionJacobian`,
 `Orientation`, (b2) as `ReflectCoord`, `ReflectedChart`, `OrientationAtlas`, (c1)
-as `TransitionDiffeo`, `ChartIntegral`, and (c2a) as above.
+as `TransitionDiffeo`, `ChartIntegral`, and (c2a) and (c2b) as above.
 Michor p. 117 was rendered and read on 2026-11-05, after the (a1) and (a2a)
 commits that claimed it; 9.4 and 9.5 are on that page as cited.
 
