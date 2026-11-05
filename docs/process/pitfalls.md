@@ -1121,6 +1121,11 @@ entry when the tool is fixed so that the trap is gone.
 
 ## rocq-mcp
 
+- 2026-11-05: `rocq_start`'s preamble reports success even when an import line
+  names a module not in that directory, and the imports after it are simply
+  absent. The first sign is a later "reference `fvec` was not found"; `Locate`
+  then answers with a qualified "shorter name". Check the directory of each
+  module named in the preamble.
 - 2026-11-02: `rocq_start` by theorem name fails with "The reference
   th0 was not found" for a lemma in a `Section` whose statement uses
   `Context` variables, and by position it returned no goals there;

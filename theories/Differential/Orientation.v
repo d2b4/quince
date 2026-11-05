@@ -16,7 +16,7 @@
     [Tensor/AlternatingDet]. Michor, *Topics in Differential Geometry* (2008),
     author's PDF, 10.6 and 10.7 (p. 127); Sjamaar, *Manifolds and Differential
     Forms*, revised edition (2017), section 8.2 (pp. 105-106). That an
-    orientation gives an oriented atlas is the next row of the map.
+    orientation gives an oriented atlas is [Differential/OrientationAtlas].
 
     Contents:
     1. Oriented atlases
@@ -111,7 +111,7 @@ Section Orientation.
   Qed.
 
   (** Two signs whose product has the sign of [1] are equal. *)
-  Local Lemma sign_eq (a b : R) (ha : a * a = 1) (hb : b * b = 1) (p : 0 < a * b) : a = b.
+  Lemma sign_eq (a b : R) (ha : a * a = 1) (hb : b * b = 1) (p : 0 < a * b) : a = b.
   Proof.
     (** [(a b - 1) (a b + 1) = 0], and [a b + 1] is positive. *)
     assert (e : (a * b - 1) * (a * b + 1) = 0).

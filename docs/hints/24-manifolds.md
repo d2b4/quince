@@ -1681,11 +1681,11 @@ Everything that needs a chart reads the form there.
   Michor's normed section of `Or(M)` in charts, and `chart_form_top_transition`
   is `FormChart.chart_form_transition` with `Tensor/AlternatingDet.alternating_det`.
   Neither `PropResizing` nor Hausdorff is assumed, since no tangent vector is read.
-- (b2): index charts by `I × Bool`, restrict each to where the sign is `±1` (open,
-  since `s i` is continuous with values `±1`), and compose with the reflection of
-  one coordinate on the negative part, so each transition's determinant becomes
-  positive by `orientation_pos`, `orientation_neg`. `n = 0` has no coordinate to
-  reflect, and there every determinant is already `1`: take the atlas as it is.
+- (b2), landed as `Differential/ReflectCoord`, `ReflectedChart`, `OrientationAtlas`: charts over `I × Bool`, each
+  restricted to `sign_part` and reflected. The determinant needs neither
+  `orientation_pos` nor `orientation_neg`: on the new charts both signs are known,
+  so `det_reflected_jacobian` gives `IsOrientation`'s positive product directly.
+  `n = 0` takes the atlas as it is (`oriented_atlas_of_orientation`).
 - (c): for a form supported in a chart, integrate the reading on
   `(e₁, …, eₙ)`; two oriented charts agree by
   `Differential/DiffeoIntegral.integral_diffeo` and
@@ -1711,12 +1711,12 @@ Everything that needs a chart reads the form there.
 splitting again: one chart, then the partition.
 
 **Checked against.** The pages above, and Michor p. 127 and Sjamaar p. 106
-rendered for (b1); no statement after (b1) is typechecked yet, so this hint
-gives the route in words. (a1) landed
+rendered for (b1); no statement after (b2) is typechecked yet, so this hint
+gives the route to (c) in words. (a1) landed
 as `Differential/TangentMap`, `ManifoldForm`, `ManifoldFormPullback`,
 (a2a) as `ChartJacobian`, `FormChart`, (a2b) as `SmoothSum`, `SmoothForm`,
-(a3) as `ChartExtDeriv`, `ManifoldExtDeriv`, and (b1) as `TransitionJacobian`,
-`Orientation`.
+(a3) as `ChartExtDeriv`, `ManifoldExtDeriv`, (b1) as `TransitionJacobian`,
+`Orientation`, and (b2) as `ReflectCoord`, `ReflectedChart`, `OrientationAtlas`.
 Michor p. 117 was rendered and read on 2026-11-05, after the (a1) and (a2a)
 commits that claimed it; 9.4 and 9.5 are on that page as cited.
 
