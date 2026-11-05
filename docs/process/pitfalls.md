@@ -267,6 +267,14 @@ entry when the tool is fixed so that the trap is gone.
 
 ## Universes
 
+- 2026-11-05: a hypothesis in a section `Context` fixes its universes, so
+  `ho : IsOrientedAtlas ...` there gave a `det (jac i j x)` that printed the same
+  as `chart_form_top_transition`'s but would not unify ("Unable to unify `det ...`
+  with `det ...`"), and `ring_paths` reported "typing error while applying ring".
+  Taking `ho` as an argument of each lemma instead cured it
+  (`Differential/ChartIntegral`). Filter such errors through a regex removing
+  `@{...}` before reading them: they ran to 60,000 characters.
+
 - 2026-11-05: in `Learning/SymmetrisationBlock`'s and
   `SymmetrisationGhost`'s sections over the first
   block's σ-algebra `G = measurable_generated (block_event z m)`, a

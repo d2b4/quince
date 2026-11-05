@@ -1686,13 +1686,16 @@ Everything that needs a chart reads the form there.
   `orientation_pos` nor `orientation_neg`: on the new charts both signs are known,
   so `det_reflected_jacobian` gives `IsOrientation`'s positive product directly.
   `n = 0` takes the atlas as it is (`oriented_atlas_of_orientation`).
-- (c): for a form supported in a chart, integrate the reading on
-  `(e₁, …, eₙ)`; two oriented charts agree by
-  `Differential/DiffeoIntegral.integral_diffeo` and
-  `Orientation.chart_form_top_transition`, where the Jacobian determinant
-  appears, positive over an oriented atlas. The
-  sum over a partition uses `smooth_partition_of_unity_cover`, finite by
-  compactness of the support.
+- (c1), landed as `Differential/TransitionDiffeo`, `ChartIntegral`:
+  `chart_integral_transition` is `DiffeoIntegral.integral_diffeo` over the
+  overlap, with `Orientation.chart_form_top_transition` and the positive
+  determinant turning `|det J|` into `det J`.
+- (c2): a compactly supported form cut by `smooth_partition_of_unity_cover`, finite
+  by compactness of the support; each piece is in one chart, so `chart_integral`
+  applies, and two partitions compare through the products `ρᵢ σⱼ`, each supported
+  in an overlap (Michor's double sum, 10.3, p. 125). Additivity needs
+  `chart_integrable_transition` and integrability of a compactly supported
+  continuous function, which this row must find or prove.
 
 **Obstacles.**
 
@@ -1707,16 +1710,16 @@ Everything that needs a chart reads the form there.
   statements take any such proofs (`mform_d_pullback`, `mform_d_function`).
   Michor's Leibniz rule, 9.9 (1), is not in the row.
 
-**Split.** (a1), (a2a), (a2b), (a3), (b1), (b2), (c), as in the map. (c) may need
-splitting again: one chart, then the partition.
+**Split.** (a1), (a2a), (a2b), (a3), (b1), (b2), (c1), (c2), as in the map.
 
 **Checked against.** The pages above, and Michor p. 127 and Sjamaar p. 106
-rendered for (b1); no statement after (b2) is typechecked yet, so this hint
-gives the route to (c) in words. (a1) landed
+rendered for (b1), and Michor pp. 125 and 128 for (c1); no statement after (c1)
+is typechecked yet, so this hint gives the route to (c2) in words. (a1) landed
 as `Differential/TangentMap`, `ManifoldForm`, `ManifoldFormPullback`,
 (a2a) as `ChartJacobian`, `FormChart`, (a2b) as `SmoothSum`, `SmoothForm`,
 (a3) as `ChartExtDeriv`, `ManifoldExtDeriv`, (b1) as `TransitionJacobian`,
-`Orientation`, and (b2) as `ReflectCoord`, `ReflectedChart`, `OrientationAtlas`.
+`Orientation`, (b2) as `ReflectCoord`, `ReflectedChart`, `OrientationAtlas`, and (c1)
+as `TransitionDiffeo`, `ChartIntegral`.
 Michor p. 117 was rendered and read on 2026-11-05, after the (a1) and (a2a)
 commits that claimed it; 9.4 and 9.5 are on that page as cited.
 
