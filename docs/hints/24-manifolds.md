@@ -556,6 +556,24 @@ indicators, so `WithDensity.lintegral_sum_range` and
 `Integral.lintegral_sup_seq` apply once each term is measurable
 (`VecGrid.measurable_vec_isopen`).
 
+**Landed (b2c)** 2026-11-04: `Measure/DyadicSteps` (`level_step t a`,
+`1` when `t < a`; `dyadic_step m a = Σ_{k<4ᵐ} 2⁻ᵐ level_step ((k+1)2⁻ᵐ) a`,
+with `dyadic_step_le`, `dyadic_step_mono`, `dyadic_step_approx` and
+`le_sup_dyadic_step`: `of_real a ≤ sup_seq (of_real ∘ dyadic_step · a)`);
+`Differential/DetMeasurable` (`isopenvec_det_gt`, `measurable_det_on`:
+`fun x => indicator W x * of_real (Rabs (det (Dg x)))` is measurable for
+open `W ⊆ U`); `Differential/DiffeoLsc` (`step_set F t := U ⊓ level_gt F t`,
+`left_step`, `right_step`, `lsc_step_le`, and `lintegral_lsc_le`:
+`lintegral λ (fun y => indicator V y * of_real (F (h y))) ≤ lintegral λ
+(fun x => indicator U x * of_real (F x * Rabs (det (Dg x))))` for
+`F ≥ 0` with every `step_set F t` open). Outside their sections the
+lemmas take `U V g h Dg Dh` explicitly. The cap `4ᵐ` replaces the
+hint's `m2ᵐ` so that the levels of stage `m` are the odd-numbered
+levels of stage `m + 1` (`nat_double`). For (b3) step 6, no instance
+`IsC1DiffeoOn V U h g Dh Dg` exists yet: build it from the fields of
+`IsC1DiffeoOn` before applying `lintegral_lsc_le` to the inverse, and
+show `y ↦ 1_{g(W)} |det Dg (h y)|` has open superlevel sets in `V`.
+
 ## Differential forms on `R`ⁿ
 
 **Statements.** Sjamaar, revised 2017 edition, chapters 2, 3 and 7,

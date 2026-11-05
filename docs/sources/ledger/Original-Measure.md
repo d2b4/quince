@@ -125,6 +125,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Measure/DerivableIntegral.v` | original over `Measure/DominatedConvergence` and `Analysis/MeanValue`; the statement Mathlib's `hasDerivAt_integral_of_dominated_loc_of_deriv_le` (commit 56a0058) [117] |
 | `theories/Measure/MeasurableInverse.v` | original over `Measure/MeasurableLimit` and `MeasurableReal`; the reciprocal of a measurable real function [118] |
 | `theories/Measure/HalfOpenBox.v` | original over `Measure/LebesgueVec` and `LebesgueIntervals`; half-open boxes, measurable, with the product of their sides as measure, as `lebesgue_vec_box` for closed boxes |
+| `theories/Measure/DyadicSteps.v` | original over `Topology/Dyadic`, `Analysis/HalfPow` and `Measure/ExtendedScaling`; dyadic step functions by strict superlevels, below `a`, increasing, with supremum `a` |
 
 Notes:
 
