@@ -1610,6 +1610,17 @@ the statement above: `chart_vector`, `v ↦ Σⱼ vⱼ ∂/∂uʲ|ₚ`, is an
 equivalence, untruncated, and `tangent_space_chart` is its inverse, since
 `IsEquiv` is a mere proposition and absorbs `open_ball_inside`'s `merely`.
 Its linear structure is `chart_vector_plus` and `chart_vector_scale`.
+(d4) landed the same day: `Differential/Cotangent` (`cotangent_space`,
+the linear maps on `tangent_space p`, a module; `differential`, and
+`cotangent_space_chart`, whose value on `differential f` is the partials
+of `f ∘ ψᵢ`) and `Differential/VectorField` (`IsVectorField`, a derivation
+of the algebra with its equations read pointwise). Michor's 3.3 is
+`equiv_vector_field_section`, with a section smooth when `p ↦ (S p) f` is
+smooth for each smooth `f`: the tangent bundle `TM` is not built, and no
+row asks for it. The coordinate fields `∂/∂uʲ` are local, so they are not
+`vector_field`s; even on `Rⁿ` the field `∂ⱼ` needs a lemma not yet in the
+library, that a partial of a smooth map is smooth. The Lie bracket of
+the vector fields row needs only `X (Y f)`, which is already smooth.
 Michor
 divides by the sum, so no bump equal to `1` near `c` is needed there.
 The hint's `smooth_bump`, equal to `1` near `c`, divides by

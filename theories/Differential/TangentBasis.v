@@ -12,6 +12,8 @@
     right inverse. No choice of a radius survives in the statement, since
     being an equivalence is a mere proposition. Example: [∂/∂uᵏ|ₚ] reads
     as the [k]-th standard basis vector ([tangent_space_chart_derivation]).
+    Reading a tangent vector back gives Michor's [X = Σⱼ X(uʲ) ∂/∂uʲ|ₚ]
+    ([tangent_chart_expand]).
 
     Original, following Michor, *Topics in Differential Geometry*
     (2008), author's PDF, 1.7 (p. 6) and 1.8 (pp. 6–7), which reach this
@@ -204,6 +206,36 @@ Section TangentBasis.
   Proof.
     rewrite <- (chart_vector_fbasis i p u k).
     exact (eissect (chart_vector i p u) (fbasis n k)).
+  Qed.
+
+  (** Michor's [X = Σⱼ X(uʲ) ∂/∂uʲ|ₚ], the coefficients being [X]'s coordinates. *)
+  Lemma tangent_chart_expand (i : I) (p : M) (u : Uc i p) (X : tangent_space psi Vc p)
+    (f : smooth_function psi Vc)
+    : X.1 f = sum_fin n (fun j => tangent_space_chart i p u X j
+                                  * (chart_derivation Uc phi psi Vc i p u j).1 f).
+  Proof. exact (ap (fun Y => Y.1 f) (eisretr (chart_vector i p u) X))^. Qed.
+
+  (** The chart is linear, since its inverse is. *)
+  Lemma tangent_space_chart_plus (i : I) (p : M) (u : Uc i p) (X Y : tangent_space psi Vc p)
+    : tangent_space_chart i p u (tangent_plus psi Vc p X Y)
+      = tangent_space_chart i p u X + tangent_space_chart i p u Y.
+  Proof.
+    apply (equiv_inj (chart_vector i p u)
+             (H := chart_vector_isequiv i p u)).
+    refine (eisretr (chart_vector i p u) _ @ _ @ (chart_vector_plus i p u _ _)^).
+    exact (ap011 (tangent_plus psi Vc p) (eisretr (chart_vector i p u) X)
+             (eisretr (chart_vector i p u) Y))^.
+  Qed.
+
+  Lemma tangent_space_chart_scale (i : I) (p : M) (u : Uc i p) (a : R)
+    (X : tangent_space psi Vc p)
+    : tangent_space_chart i p u (tangent_scale psi Vc p a X)
+      = (fun j => a * tangent_space_chart i p u X j).
+  Proof.
+    apply (equiv_inj (chart_vector i p u)
+             (H := chart_vector_isequiv i p u)).
+    refine (eisretr (chart_vector i p u) _ @ _ @ (chart_vector_scale i p u _ _)^).
+    exact (ap (tangent_scale psi Vc p a) (eisretr (chart_vector i p u) X))^.
   Qed.
 
 End TangentBasis.

@@ -85,6 +85,9 @@ entry when the tool is fixed so that the trap is gone.
   `pose proof` is opaque, so a smooth function `(F; h)` built from it is
   not convertible to the one in the statement; bind such proofs with
   `set` (`derivation_chart_expand`).
+- 2026-11-05: `ring_paths` fails with "not a valid ring equation" on a
+  side that is `sum_fin 0 _`, though it reduces to `0`: `change` that side
+  to `0` first (`Differential/Cotangent.covector_combination`).
 - 2026-11-05: `ring_paths` fails with "not a valid ring equation" on
   `y j + t = (y + scalar t (fbasis 1 i)) j`, and `cbn` does not unfold
   the module operations on `fvec`; `change (y j + t = y j + t * 1)`
