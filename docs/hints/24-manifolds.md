@@ -463,6 +463,30 @@ rendered page); Lebl, *Basic Analysis II*, version 6.3, pp. 134–136
 this hint's route, not taken from a text; the statements typechecked at
 `05b6a89`.
 
+**Landed (b1)** 2026-11-04: `Differential/DiffeoCube` (`IsC1DiffeoOn`,
+`centred_cube`, `det_jacobian_inverse`,
+`measurable_vec_isopen`, `isopenvec_cylinder`,
+`isopenvec_diffeo_preimage`, `diffeo_ext`, `measurable_diffeo_ext`,
+`measurable_diffeo_image`, `rpartial_linear_compose`, `centred_cube_iff`,
+`cube_increment`, `cube_image_le`). Changes from the proposal: the
+class's fields are as proposed; the cube is `centred_cube`, since
+`cube` is `TypeTheory/CartesianCube`'s; `cube_image_le` takes `0 ≤ r` and
+`0 ≤ η` and writes `n` as `of_nat n`. Measurability of
+`V ⊓ preimage h E` goes through `h` extended by `0` off `V`
+(`diffeo_ext`, by `ExcludedMiddle`), measurable coordinate by coordinate
+(`VecSigma.measurable_into_vec`, `measurable_into_generated`), since a
+coordinate's preimage of an open set meets `V` in an open set.
+`VecGrid.measurable_vec_open` already existed, for the sup metric's open
+sets; `measurable_vec_isopen` reads it for `IsOpenVec` through
+`EuclideanCompact`. The partials of `B ∘ g` come from the chain rule and
+`deriv_partial` (`rpartial_linear_compose`); `partial_increment` is
+applied with `identity_matrix n i`, not `fbasis n i`, which is not
+convertible to it. For (b2): `centred_cube` and `cube_image_le` are in the
+section over `IsC1DiffeoOn`, and the bound's right side is
+`of_real (|det Dg c| * pow (1 + η n) n) * lebesgue_vec n (centred_cube c r)`;
+`LinearAlgebra/DetMap.prod_fin_scale` pulls the factor out of the
+product.
+
 ## Differential forms on `R`ⁿ
 
 **Statements.** Sjamaar, revised 2017 edition, chapters 2, 3 and 7,
