@@ -41,12 +41,8 @@ Local Open Scope hierarchy_scope.
 
 (** * 1. Samples *)
 
-(** The points [z k] are mutually independent: for measurable sets
-    [A k], the events [z k ∈ A k] are. *)
-Definition IndependentSeq {X Z : Type} `{Measurable Z} (P : (X -> HProp) -> R)
-  (z : nat -> X -> Z) : Type
-  := forall A : nat -> Z -> HProp, (forall k, is_measurable (A k))
-     -> MutuallyIndependent P (fun k => preimage (z k) (A k)).
+(** The points [z k] are mutually independent: Independence's
+    [IndependentSeq]. *)
 
 (** Every point has the law of the first. *)
 Definition IdenticalLaws {X Z : Type} `{Measurable Z} (P : (X -> HProp) -> R)

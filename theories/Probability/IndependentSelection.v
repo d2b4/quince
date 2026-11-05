@@ -1,10 +1,11 @@
 (** Independence of a selection of terms of an independent sequence
     from a term it leaves out, for the σ-algebra the selection
-    generates. Let [f] be an independent sequence of random variables,
+    generates. Let [f] be an independent sequence of variables in a
+    measurable space [Z] (real random variables are the case [Z := R]),
     [s] a selection of indices and [j] an index that [s] takes below
     [n] (it holds when [s j = false], or [n ≤ j]: [LeavesOut]). The
     intersections of [f k⁻¹(A k)] over [k < n] with [s k = true] and
-    Borel [A k] form a π-system, and on it the finite measures
+    measurable [A k] form a π-system, and on it the finite measures
     [U ↦ P (U ∩ W)] and [U ↦ P W · P U] agree for every
     [W = f j⁻¹(B)], by mutual independence
     ([select_independent]); so they agree on the σ-algebra it generates
@@ -102,21 +103,22 @@ Example sel_with_example : sel_with (fun _ => true) 2 5 3 = false := idpath.
 
 (** * 2. The selected events *)
 
-(** The events [∩ f k⁻¹(A k)] over [k < n] with [s k = true], for Borel [A]. *)
-Definition select_event {X : Type} (f : nat -> X -> R) (s : nat -> Bool) (n : nat)
-  (U : X -> HProp) : Type
-  := {A : nat -> R -> HProp & ((forall k, is_measurable (A k))
+(** The events [∩ f k⁻¹(A k)] over [k < n] with [s k = true], for measurable [A]. *)
+Definition select_event {X Z : Type} `{Measurable Z} (f : nat -> X -> Z) (s : nat -> Bool)
+  (n : nat) (U : X -> HProp) : Type
+  := {A : nat -> Z -> HProp & ((forall k, is_measurable (A k))
         * (U = sel_inter (fun k => preimage (f k) (A k)) s n))%type}.
 
-Example select_event_zero `{Univalence} {X : Type} (f : nat -> X -> R) (s : nat -> Bool)
+Example select_event_zero `{Univalence} {X Z : Type} `{IsSigmaAlgebra Z} (f : nat -> X -> Z)
+  (s : nat -> Bool)
   : select_event f s 0 ⊤
   := ((fun _ => ⊤); ((fun _ => measurable_top), idpath)).
 
 Section Selection.
 
   Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X}
-    (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
-    (f : nat -> X -> R) (hm : forall k, IsMeasurableMap (f k)) (hi : IndependentRVSeq P f)
+    (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P} {Z : Type} `{IsSigmaAlgebra Z}
+    (f : nat -> X -> Z) (hm : forall k, IsMeasurableMap (f k)) (hi : IndependentSeq P f)
     (s : nat -> Bool) (n : nat).
 
   Global Instance ispisystem_select : IsPiSystem (select_event f s n).
@@ -134,7 +136,7 @@ Section Selection.
 
   (** * 3. They are independent of the left-out term *)
 
-  Lemma select_independent (j : nat) (hj : LeavesOut s n j) (B : R -> HProp)
+  Lemma select_independent (j : nat) (hj : LeavesOut s n j) (B : Z -> HProp)
     (mB : is_measurable B) (U : X -> HProp) (b : select_event f s n U)
     : P (U ⊓ preimage (f j) B) = P (preimage (f j) B) * P U.
   Proof.
@@ -161,7 +163,7 @@ Section Selection.
     rewrite M1. apply Rmult_comm.
   Qed.
 
-  Theorem generated_select_independent (j : nat) (hj : LeavesOut s n j) (B : R -> HProp)
+  Theorem generated_select_independent (j : nat) (hj : LeavesOut s n j) (B : Z -> HProp)
     (mB : is_measurable B) (U : X -> HProp) (g : measurable_generated (select_event f s n) U)
     : P (U ⊓ preimage (f j) B) = P U * P (preimage (f j) B).
   Proof.
@@ -182,7 +184,7 @@ Section Selection.
   (** * 4. Measurability for the selection's σ-algebra *)
 
   Lemma measurable_select_term (k : nat) (lk : (k < n)%nat) (sk : s k = true)
-    : @IsMeasurableMap X R (measurable_generated (select_event f s n)) _ (f k).
+    : @IsMeasurableMap X Z (measurable_generated (select_event f s n)) _ (f k).
   Proof.
     intros A mA. apply generated_base.
     set (A' := update (fun _ : nat => ⊤) k A).
@@ -202,8 +204,9 @@ End Selection.
 (** The terms before [n], as a block, against [f n]. *)
 Corollary generated_block_independent `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat}
   {X : Type} `{IsSigmaAlgebra X} (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
-  (f : nat -> X -> R) (hm : forall k, IsMeasurableMap (f k)) (hi : IndependentRVSeq P f)
-  (n : nat) (B : R -> HProp) (mB : is_measurable B)
+  {Z : Type} `{IsSigmaAlgebra Z}
+  (f : nat -> X -> Z) (hm : forall k, IsMeasurableMap (f k)) (hi : IndependentSeq P f)
+  (n : nat) (B : Z -> HProp) (mB : is_measurable B)
   (U : X -> HProp) (g : measurable_generated (select_event f (fun _ => true) n) U)
   : P (U ⊓ preimage (f n) B) = P U * P (preimage (f n) B).
 Proof.

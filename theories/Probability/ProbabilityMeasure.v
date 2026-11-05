@@ -79,6 +79,16 @@ Section Laws.
     : P (U ⊔ V) ≤ P U + P V.
   Proof. exact (measure_join_le P U V mU mV). Qed.
 
+  (** A space carrying a probability measure is merely inhabited. *)
+  Lemma probability_merely : merely X.
+  Proof.
+    destruct (LEM (merely X) _) as [i | ni]; [exact i |].
+    assert (e : (⊤ : X -> HProp) = ⊥).
+    { apply path_subset; intros x a; [destruct (ni (tr x)) | destruct a]. }
+    pose proof (probability_top (P := P)) as t. rewrite e, measure_bot in t.
+    destruct (R1_neq_R0 t^).
+  Qed.
+
 End Laws.
 
 (** * 3. Normalising a finite measure *)

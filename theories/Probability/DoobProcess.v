@@ -1,16 +1,17 @@
 (** The Doob martingale of a function of independent variables and
     its measurability. Let
-    [f] be an independent sequence of random variables and
-    [g : (nat -> R) -> R] a measurable function that reads only the
+    [f] be an independent sequence of variables in a measurable space
+    [Z] (real random variables are the case [Z := R]) and
+    [g : (nat -> Z) -> R] a measurable function that reads only the
     coordinates below [n] and changes by at most [c i] when coordinate
     [i] alone changes. The Doob martingale takes the first [k] variables
     from the sample and integrates out the rest:
-    [Z_k x = E_w g (splice (f · x) (f · w) k)], the sequence [splice y y' k]
+    [D_k x = E_w g (splice (f · x) (f · w) k)], the sequence [splice y y' k]
     agreeing with [y] below [k] and with [y'] from [k] on
     (Analysis/BoundedDifferences, with the bounds on [g]). No conditional
-    expectation is needed: [Z_0] is the constant [E g (f ·)], [Z_n] is
-    [g (f ·)], and [|Z_{k+1} - Z_k| ≤ c k] pointwise, since the two
-    splices differ only at [k]. [Z_k] is a function of the first [k]
+    expectation is needed: [D_0] is the constant [E g (f ·)], [D_n] is
+    [g (f ·)], and [|D_{k+1} - D_k| ≤ c k] pointwise, since the two
+    splices differ only at [k]. [D_k] is a function of the first [k]
     variables ([doob_past]), measurable by Fubini against a point mass
     ([measurable_doob_at]), and the σ-algebras of the first [k]
     variables are a filtration; it is bounded, so integrable
@@ -62,12 +63,9 @@ Local Open Scope hierarchy_scope.
 #[local] Existing Instance issigmaalgebra_prod.
 #[local] Existing Instance measurable_seq.
 
-#[local] Instance issigmaalgebra_seq `{Funext} : @IsSigmaAlgebra (nat -> R) measurable_seq
+#[local] Instance issigmaalgebra_seq `{Funext} {A : Type} `{Measurable A}
+  : @IsSigmaAlgebra (nat -> A) measurable_seq
   := issigmaalgebra_generated _.
-
-Local Instance measurable_const_seq `{Univalence} `{ExcludedMiddle} {Z : Type} `{IsSigmaAlgebra Z}
-  (y : nat -> R) : IsMeasurableMap (fun _ : Z => y)
-  := measurable_into_seq _ (fun k => measurable_real_const (y k)).
 
 (** * 1. The Doob martingale *)
 
@@ -75,18 +73,19 @@ Section Doob.
 
   Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X}
     (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
-    (f : nat -> X -> R) (hm : forall k, IsMeasurableMap (f k)) (hi : IndependentRVSeq P f)
-    (n : nat) (c : nat -> R) (g : (nat -> R) -> R)
+    {Z : Type} `{IsSigmaAlgebra Z}
+    (f : nat -> X -> Z) (hm : forall k, IsMeasurableMap (f k)) (hi : IndependentSeq P f) (z0 : Z)
+    (n : nat) (c : nat -> R) (g : (nat -> Z) -> R)
     (mg : IsMeasurableMap g)
     (gn : forall y y', (forall j, (j < n)%nat -> y j = y' j) -> g y = g y')
     (gc : forall i y y', (forall j, j <> i -> y j = y' j) -> Rabs (g y - g y') ≤ c i).
 
   Local Notation mu := (pmeasure P).
 
-  (** The bound on [g]. *)
-  Local Notation gB := (Rabs (g (fun _ => 0)) + sum_range c n).
+  (** The bound on [g], from its value at the constant sequence [z0]. *)
+  Local Notation gB := (Rabs (g (fun _ => z0)) + sum_range c n).
 
-  Definition sample (x : X) : nat -> R := fun k => f k x.
+  Definition sample (x : X) : nat -> Z := fun k => f k x.
 
   Example sample_at (x : X) (k : nat) : sample x k = f k x := idpath.
 
@@ -97,17 +96,17 @@ Section Doob.
       [measurable_doob_at]: [g] after a map from [X] itself would fix
       the universes of [mg] below those a product needs. *)
   Local Instance measurable_g_splice_prod (k : nat)
-    : IsMeasurableMap (fun p : (nat -> R) * X => g (splice (fst p) (sample (snd p)) k)).
+    : IsMeasurableMap (fun p : (nat -> Z) * X => g (splice (fst p) (sample (snd p)) k)).
   Proof.
-    assert (ms : IsMeasurableMap (fun p : (nat -> R) * X => splice (fst p) (sample (snd p)) k)).
+    assert (ms : IsMeasurableMap (fun p : (nat -> Z) * X => splice (fst p) (sample (snd p)) k)).
     { apply measurable_into_seq. intros j. unfold splice. destruct (dec (j < k)%nat).
-      - exact (measurable_compose fst (fun h : nat -> R => h j)
+      - exact (measurable_compose fst (fun h : nat -> Z => h j)
                  (IsMeasurableMap0 := measurable_fst) (IsMeasurableMap1 := measurable_coord j)).
       - exact (measurable_compose snd (f j) (IsMeasurableMap0 := measurable_snd)). }
-    exact (measurable_compose (fun p : (nat -> R) * X => splice (fst p) (sample (snd p)) k) g).
+    exact (measurable_compose (fun p : (nat -> Z) * X => splice (fst p) (sample (snd p)) k) g).
   Qed.
 
-  Local Instance measurable_g_splice (y : nat -> R) (k : nat)
+  Local Instance measurable_g_splice (y : nat -> Z) (k : nat)
     : IsMeasurableMap (fun w => g (splice y (sample w) k)).
   Proof.
     pose proof (measurable_pair (fun _ : X => y) idmap (IsMeasurableMap0 := measurable_const_map y)
@@ -116,15 +115,15 @@ Section Doob.
              (IsMeasurableMap1 := measurable_g_splice_prod k)).
   Qed.
 
-  Local Instance integrable_g_splice (y : nat -> R) (k : nat)
+  Local Instance integrable_g_splice (y : nat -> Z) (k : nat)
     : IsIntegrable mu (fun w => g (splice y (sample w) k))
-    := integrable_bounded P _ gB (fun w => bounded_abs n c g gn gc _).
+    := integrable_bounded P _ gB (fun w => bounded_abs n c g gn gc z0 _).
 
   (** [y] below [k], the variables integrated out from [k] on. *)
-  Definition doob_at (k : nat) (y : nat -> R) : R
+  Definition doob_at (k : nat) (y : nat -> Z) : R
     := expectation P (fun w => g (splice y (sample w) k)).
 
-  (** [Z_k x = E_w g (splice (f · x) (f · w) k)]. *)
+  (** [D_k x = E_w g (splice (f · x) (f · w) k)]. *)
   Definition doob (k : nat) (x : X) : R := doob_at k (sample x).
 
   Example doob_at_sample (k : nat) (x : X) : doob k x = doob_at k (sample x) := idpath.
@@ -151,17 +150,17 @@ Section Doob.
     - rewrite (expectation_const P). exact (Rle_refl _).
   Qed.
 
-  Lemma doob_at_bounded (k : nat) (y : nat -> R) : Rabs (doob_at k y) ≤ gB.
+  Lemma doob_at_bounded (k : nat) (y : nat -> Z) : Rabs (doob_at k y) ≤ gB.
   Proof.
     unfold doob_at.
     refine (Rle_trans _ _ _ (expectation_abs_le P _) _).
     refine (Rle_trans _ _ _ (expectation_mono P _ (fun _ => gB) _) _).
-    - intros w. exact (bounded_abs n c g gn gc _).
+    - intros w. exact (bounded_abs n c g gn gc z0 _).
     - rewrite (expectation_const P). exact (Rle_refl _).
   Qed.
 
   (** [doob_at k y] reads [y] only below [k]. *)
-  Lemma doob_at_agree (k : nat) (y y' : nat -> R) (h : forall j, (j < k)%nat -> y j = y' j)
+  Lemma doob_at_agree (k : nat) (y y' : nat -> Z) (h : forall j, (j < k)%nat -> y j = y' j)
     : doob_at k y = doob_at k y'.
   Proof.
     unfold doob_at. apply ap. apply path_forall. intros w. apply ap. apply path_forall. intros j.
@@ -177,10 +176,10 @@ Section Doob.
       at the universes [IsMartingale] needs. *)
   Local Instance measurable_doob_at (k : nat) : IsMeasurableMap (doob_at k).
   Proof.
-    exact (measurable_param_integral (pmeasure (dirac (fun _ : nat => 0))) (of_real_ne_infty _)
+    exact (measurable_param_integral (pmeasure (dirac (fun _ : nat => z0))) (of_real_ne_infty _)
              mu (of_real_ne_infty _)
              (fun p => g (splice (fst p) (sample (snd p)) k)) gB
-             (fun p => bounded_abs n c g gn gc _)).
+             (fun p => bounded_abs n c g gn gc z0 _)).
   Qed.
 
   (** The σ-algebra of the first [k] variables. *)
@@ -210,18 +209,18 @@ Section Doob.
       intros M sM hF. exact (u M sM (fun V b => hF V (select_event_succ k V b))).
   Qed.
 
-  (** The first [k] variables, then zeros. *)
-  Definition first_terms (k : nat) (x : X) : nat -> R := splice (sample x) (fun _ => 0) k.
+  (** The first [k] variables, then [z0]. *)
+  Definition first_terms (k : nat) (x : X) : nat -> Z := splice (sample x) (fun _ => z0) k.
 
-  Example past_at (k : nat) (x : X) : first_terms k x 0 = splice (sample x) (fun _ => 0) k 0 := idpath.
+  Example past_at (k : nat) (x : X) : first_terms k x 0 = splice (sample x) (fun _ => z0) k 0 := idpath.
 
-  Lemma measurable_past (k : nat) : @IsMeasurableMap X (nat -> R) (past_sigma k) _ (first_terms k).
+  Lemma measurable_past (k : nat) : @IsMeasurableMap X (nat -> Z) (past_sigma k) _ (first_terms k).
   Proof.
     pose proof (issigmaalgebra_generated (select_event f (fun _ => true) k)) as sG.
-    refine (@measurable_into_seq R _ X (past_sigma k) sG (first_terms k) _). intros j.
+    refine (@measurable_into_seq Z _ X (past_sigma k) sG (first_terms k) _). intros j.
     unfold first_terms, splice. destruct (dec (j < k)%nat) as [l | _].
     - exact (measurable_select_term f (fun _ => true) k j l idpath).
-    - exact (@measurable_const_map _ _ X R (past_sigma k) sG _ 0).
+    - exact (@measurable_const_map _ _ X Z (past_sigma k) sG _ z0).
   Qed.
 
   Lemma doob_past (k : nat) (x : X) : doob k x = doob_at k (first_terms k x).
@@ -233,7 +232,7 @@ Section Doob.
   Proof.
     pose proof (issigmaalgebra_generated (select_event f (fun _ => true) k)) as sG.
     rewrite (path_forall _ _ (doob_past k)).
-    exact (@measurable_compose X (nat -> R) R (past_sigma k) _ _ (first_terms k) (doob_at k)
+    exact (@measurable_compose X (nat -> Z) R (past_sigma k) _ _ (first_terms k) (doob_at k)
              (measurable_past k) _).
   Qed.
 

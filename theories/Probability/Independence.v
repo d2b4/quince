@@ -4,7 +4,9 @@
     Probability/FiniteSelection multiplies, every finite set of indices
     being one. Random variables are independent when the preimages of
     Borel sets are, and functions of independent random variables are
-    independent. Mutual independence gives pairwise independence,
+    independent. A sequence of variables in any measurable space [Z]
+    is independent in the same way ([IndependentSeq]); a real sequence
+    ([IndependentRVSeq]) is its case [Z := R] with the Borel sets. Mutual independence gives pairwise independence,
     and under Univalence and [ExcludedMiddle] the complement of one of
     two independent events is independent of the other.
 
@@ -115,9 +117,21 @@ Definition IndependentRV {X : Type} (P : (X -> HProp) -> R) (f g : X -> R) : Typ
   := forall A B : R -> HProp, is_measurable A -> is_measurable B
      -> IndependentEvents P (preimage f A) (preimage g B).
 
-Definition IndependentRVSeq {X : Type} (P : (X -> HProp) -> R) (f : nat -> X -> R) : Type
-  := forall A : nat -> R -> HProp, (forall k, is_measurable (A k))
+(** A sequence of variables in a measurable space [Z]. *)
+Definition IndependentSeq {X Z : Type} `{Measurable Z} (P : (X -> HProp) -> R)
+  (f : nat -> X -> Z) : Type
+  := forall A : nat -> Z -> HProp, (forall k, is_measurable (A k))
      -> MutuallyIndependent P (fun k => preimage (f k) (A k)).
+
+Example independentseq_at {X Z : Type} `{Measurable Z} (P : (X -> HProp) -> R)
+  (f : nat -> X -> Z)
+  : IndependentSeq P f
+    = forall A, (forall k, is_measurable (A k))
+      -> MutuallyIndependent P (fun k => preimage (f k) (A k))
+  := idpath.
+
+Definition IndependentRVSeq {X : Type} (P : (X -> HProp) -> R) (f : nat -> X -> R) : Type
+  := IndependentSeq P f.
 
 Example independentrv_at {X : Type} (P : (X -> HProp) -> R) (f g : X -> R)
   : IndependentRV P f g

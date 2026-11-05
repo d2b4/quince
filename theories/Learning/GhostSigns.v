@@ -25,7 +25,7 @@
 
     Layer: Learning.
     Dependencies: Symmetrisation, SignAverage, FiniteAgnostic; Probability
-    SampleSwap, IndependentSample, Expectation, FiniteSpace,
+    SampleSwap, Independence, IndependentSample, Expectation, FiniteSpace,
     LebesgueExpectation, ProbabilityMeasure; Measure SequenceSigma,
     MeasurableExtended, IntegrableFinite, ExtendedSup, ExtendedSeries,
     IntegralScaling, IndicatorReal, Integrable, MeasurableReal, Measure,
@@ -49,7 +49,7 @@ From Quince.Measure Require Import SigmaAlgebra SigmaGenerated MeasurableMap Bor
   MeasurableReal Integrable IndicatorReal ExtendedSeries IntegralScaling IntegrableFinite ExtendedSup
   MeasurableExtended SequenceSigma.
 From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation FiniteSpace Expectation
-  IndependentSample SampleSwap.
+  Independence IndependentSample SampleSwap.
 From Quince.Learning Require Import FiniteAgnostic SignAverage Symmetrisation.
 
 Local Open Scope hierarchy_scope.

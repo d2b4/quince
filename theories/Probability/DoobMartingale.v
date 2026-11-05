@@ -1,12 +1,12 @@
 (** The Doob martingale of a function of independent variables is a
     martingale. [Probability/DoobProcess] defines it,
-    [Z_k x = E_w g (splice (f · x) (f · w) k)], and measures it on the
+    [D_k x = E_w g (splice (f · x) (f · w) k)], and measures it on the
     σ-algebra of the first [k] variables. Its one step,
-    [Z_k = E_v Z_{k+1}] with the [k]-th variable integrated out
+    [D_k = E_v D_{k+1}] with the [k]-th variable integrated out
     ([doob_at_step]), is Freezing's [freeze_r] with the terms other
     than the [k]-th frozen ([others]). Over a set [A] of the past,
     Freezing's [freeze] with the past and the indicator of [A] frozen
-    turns [∫_A Z_{k+1}] into [∫_A E_v Z_{k+1}], which is [∫_A Z_k]
+    turns [∫_A D_{k+1}] into [∫_A E_v D_{k+1}], which is [∫_A D_k]
     ([doob_step]); so [Z] is a martingale ([ismartingale_doob]).
 
     Original, following van Handel, Probability in High Dimension (APC
@@ -54,8 +54,9 @@ Section Doob.
 
   Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X}
     (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
-    (f : nat -> X -> R) (hm : forall k, IsMeasurableMap (f k)) (hi : IndependentRVSeq P f)
-    (n : nat) (c : nat -> R) (g : (nat -> R) -> R)
+    {Z : Type} `{IsSigmaAlgebra Z}
+    (f : nat -> X -> Z) (hm : forall k, IsMeasurableMap (f k)) (hi : IndependentSeq P f) (z0 : Z)
+    (n : nat) (c : nat -> R) (g : (nat -> Z) -> R)
     (mg : IsMeasurableMap g)
     (gn : forall y y', (forall j, (j < n)%nat -> y j = y' j) -> g y = g y')
     (gc : forall i y y', (forall j, j <> i -> y j = y' j) -> Rabs (g y - g y') ≤ c i).
@@ -66,10 +67,10 @@ Section Doob.
   Local Notation past_sigma k := (measurable_generated (select_event f (fun _ => true) k)).
 
   Local Instance measurable_doob_at_here (k : nat) : IsMeasurableMap (doob_at P f g k)
-    := measurable_doob_at P f hm n c g mg gn gc k.
+    := measurable_doob_at P f hm z0 n c g mg gn gc k.
 
   Local Instance integrable_doob_here (k : nat) : IsIntegrable mu (doob P f g k)
-    := integrable_doob P f hm n c g mg gn gc k.
+    := integrable_doob P f hm z0 n c g mg gn gc k.
 
   (** * 1. The martingale step *)
 
@@ -78,61 +79,61 @@ Section Doob.
     Context (k : nat).
 
     (** The value at [S k] of the past [y] with [u] as its [k]-th term. *)
-    Definition doob_next (p : (nat -> R) * R) : R := doob_at P f g (S k) (update (fst p) k (snd p)).
+    Definition doob_next (p : (nat -> Z) * Z) : R := doob_at P f g (S k) (update (fst p) k (snd p)).
 
-    Example doob_next_at (y : nat -> R) (u : R)
+    Example doob_next_at (y : nat -> Z) (u : Z)
       : doob_next (y, u) = doob_at P f g (S k) (update y k u) := idpath.
 
     Local Instance measurable_update
-      : IsMeasurableMap (fun p : (nat -> R) * R => update (fst p) k (snd p) : nat -> R).
+      : IsMeasurableMap (fun p : (nat -> Z) * Z => update (fst p) k (snd p) : nat -> Z).
     Proof.
       apply measurable_into_seq. intros j. unfold update. destruct (dec_paths k j) as [e | _]; [destruct e |].
       - exact measurable_snd.
-      - exact (measurable_compose fst (fun h : nat -> R => h j)
+      - exact (measurable_compose fst (fun h : nat -> Z => h j)
                  (IsMeasurableMap0 := measurable_fst) (IsMeasurableMap1 := measurable_coord j)).
     Qed.
 
     Local Instance measurable_doob_next : IsMeasurableMap doob_next
-      := measurable_compose (fun p : (nat -> R) * R => update (fst p) k (snd p) : nat -> R) (doob_at P f g (S k)).
+      := measurable_compose (fun p : (nat -> Z) * Z => update (fst p) k (snd p) : nat -> Z) (doob_at P f g (S k)).
 
-    (** The terms below [n] other than the [k]-th, then zeros. *)
-    Definition others (w : X) : nat -> R
-      := fun j => if dec (j < n)%nat then (if dec (j = k) then 0 else f j w) else 0.
+    (** The terms below [n] other than the [k]-th, and [z0] elsewhere. *)
+    Definition others (w : X) : nat -> Z
+      := fun j => if dec (j < n)%nat then (if dec (j = k) then z0 else f j w) else z0.
 
     Example others_at (w : X) (j : nat)
-      : others w j = if dec (j < n)%nat then (if dec (j = k) then 0 else f j w) else 0 := idpath.
+      : others w j = if dec (j < n)%nat then (if dec (j = k) then z0 else f j w) else z0 := idpath.
 
     Lemma drop_at : sel_drop (fun _ => true) k k = false.
     Proof. unfold sel_drop. destruct (dec (k = k)) as [_ | q]; [reflexivity | destruct (q idpath)]. Qed.
 
     Lemma measurable_others
-      : @IsMeasurableMap X (nat -> R) (measurable_generated (select_event f (sel_drop (fun _ => true) k) n))
+      : @IsMeasurableMap X (nat -> Z) (measurable_generated (select_event f (sel_drop (fun _ => true) k) n))
           _ others.
     Proof.
       pose proof (issigmaalgebra_generated (select_event f (sel_drop (fun _ => true) k) n)) as sG.
-      refine (@measurable_into_seq R _ X _ sG others _). intros j.
+      refine (@measurable_into_seq Z _ X _ sG others _). intros j.
       unfold others. destruct (dec (j < n)%nat) as [l | _]; [destruct (dec (j = k)) as [_ | q] |].
-      - exact (@measurable_const_map _ _ X R _ sG _ 0).
+      - exact (@measurable_const_map _ _ X Z _ sG _ z0).
       - exact (measurable_select_term f _ n j l (sel_drop_ne _ k j q)).
-      - exact (@measurable_const_map _ _ X R _ sG _ 0).
+      - exact (@measurable_const_map _ _ X Z _ sG _ z0).
     Qed.
 
     (** [g] with [y] below [k], [u] at [k] and [z] above. *)
-    Definition frozen (y : nat -> R) (p : (nat -> R) * R) : R
+    Definition frozen (y : nat -> Z) (p : (nat -> Z) * Z) : R
       := g (splice (update y k (snd p)) (fst p) (S k)).
 
-    Example frozen_pair (y z : nat -> R) (u : R)
+    Example frozen_pair (y z : nat -> Z) (u : Z)
       : frozen y (z, u) = g (splice (update y k u) z (S k)) := idpath.
 
-    Local Instance measurable_frozen (y : nat -> R) : IsMeasurableMap (frozen y).
+    Local Instance measurable_frozen (y : nat -> Z) : IsMeasurableMap (frozen y).
     Proof.
       assert (ms : IsMeasurableMap
-                     (fun p : (nat -> R) * R => splice (update y k (snd p)) (fst p) (S k))).
+                     (fun p : (nat -> Z) * Z => splice (update y k (snd p)) (fst p) (S k))).
       { apply measurable_into_seq. intros j. unfold splice, update.
         destruct (dec (j < S k)%nat); [destruct (dec_paths k j) as [e | _]; [destruct e |] |].
         - exact measurable_snd.
         - exact (measurable_const_map (y j)).
-        - exact (measurable_compose fst (fun h : nat -> R => h j)
+        - exact (measurable_compose fst (fun h : nat -> Z => h j)
                    (IsMeasurableMap0 := measurable_fst) (IsMeasurableMap1 := measurable_coord j)). }
       exact (measurable_compose _ g (IsMeasurableMap0 := ms) (IsMeasurableMap1 := mg)).
     Qed.
@@ -143,12 +144,12 @@ Section Doob.
       destruct (dec (j = k)) as [e | _]; [destruct (q e) | reflexivity].
     Qed.
 
-    Lemma frozen_at (y : nat -> R) (w : X) : frozen y (others w, f k w) = g (splice y (sample f w) k).
+    Lemma frozen_at (y : nat -> Z) (w : X) : frozen y (others w, f k w) = g (splice y (sample f w) k).
     Proof.
       apply gn. intros j l. unfold frozen; cbn.
       destruct (nat_trichotomy j k) as [[lt | e] | gt].
       - rewrite (splice_below _ _ k j lt), (splice_below _ _ (S k) j (leq_succ_r lt)).
-        apply (update_other (fun _ => R)). intros e. destruct e. exact (lt_irrefl _ lt).
+        apply (update_other (fun _ => Z)). intros e. destruct e. exact (lt_irrefl _ lt).
       - destruct e^.
         rewrite (splice_below _ _ (S k) k (leq_refl _)), (splice_above _ _ k k (leq_refl _)).
         exact (update_same _ y k _).
@@ -156,7 +157,7 @@ Section Doob.
         apply others_ne; [exact l |]. intros e. destruct e. exact (lt_irrefl _ gt).
     Qed.
 
-    Lemma frozen_next (y : nat -> R) (u : R)
+    Lemma frozen_next (y : nat -> Z) (u : Z)
       : integral mu (fun w => frozen y (others w, u)) = doob_next (y, u).
     Proof.
       unfold doob_next, doob_at, expectation. apply ap. apply path_forall. intros w.
@@ -168,12 +169,12 @@ Section Doob.
         apply others_ne; [exact l |]. intros e. destruct e. exact (lt_irrefl _ l2).
     Qed.
 
-    (** [Z_k] is the average of [Z_{k+1}] over the [k]-th variable. *)
-    Lemma doob_at_step (y : nat -> R)
+    (** [D_k] is the average of [D_{k+1}] over the [k]-th variable. *)
+    Lemma doob_at_step (y : nat -> Z)
       : doob_at P f g k y = integral mu (fun v => doob_next (y, f k v)).
     Proof.
       pose proof (transport (fun h => IsIntegrable mu h) (path_forall _ _ (frozen_at y))^
-                    (integrable_g_splice P f hm n c g mg gn gc y k)) as i.
+                    (integrable_g_splice P f hm z0 n c g mg gn gc y k)) as i.
       unfold doob_at, expectation.
       rewrite <- (path_forall _ _ (frozen_at y)).
       refine (freeze_r P f hm hi (sel_drop (fun _ => true) k) n k
@@ -188,20 +189,20 @@ Section Doob.
     Proof.
       pose proof (issigmaalgebra_generated (select_event f (fun _ => true) k)) as sG.
       pose proof (@measurable_rind _ _ X (past_sigma k) sG A a) as mA.
-      pose proof (@measurable_pair _ _ X R (nat -> R) (past_sigma k) sG _ _ (rind A) (first_terms f k)
-                    mA (measurable_past f k)) as mW.
+      pose proof (@measurable_pair _ _ X R (nat -> Z) (past_sigma k) sG _ _ (rind A) (first_terms f z0 k)
+                    mA (measurable_past f z0 k)) as mW.
       pose proof (generated_least _ (measurable_select_event f hm _ k) A a) as mAX.
-      set (phi := fun q : (R * (nat -> R)) * R => doob_next (snd (fst q), snd q) * fst (fst q)).
-      pose proof (measurable_compose (fun q : (R * (nat -> R)) * R => fst q) snd
+      set (phi := fun q : (R * (nat -> Z)) * Z => doob_next (snd (fst q), snd q) * fst (fst q)).
+      pose proof (measurable_compose (fun q : (R * (nat -> Z)) * Z => fst q) snd
                     (IsMeasurableMap0 := measurable_fst) (IsMeasurableMap1 := measurable_snd)) as m0.
-      pose proof (measurable_pair (fun q : (R * (nat -> R)) * R => snd (fst q)) snd
+      pose proof (measurable_pair (fun q : (R * (nat -> Z)) * Z => snd (fst q)) snd
                     (IsMeasurableMap0 := m0) (IsMeasurableMap1 := measurable_snd)) as mp.
-      pose proof (measurable_compose (fun q : (R * (nat -> R)) * R => (snd (fst q), snd q)) doob_next
+      pose proof (measurable_compose (fun q : (R * (nat -> Z)) * Z => (snd (fst q), snd q)) doob_next
                     (IsMeasurableMap0 := mp) (IsMeasurableMap1 := measurable_doob_next)) as m1.
-      pose proof (measurable_compose (fun q : (R * (nat -> R)) * R => fst q) fst
+      pose proof (measurable_compose (fun q : (R * (nat -> Z)) * Z => fst q) fst
                     (IsMeasurableMap0 := measurable_fst) (IsMeasurableMap1 := measurable_fst)) as m2.
       pose proof (measurable_real_mult _ _ (IsMeasurableMap0 := m1) (IsMeasurableMap1 := m2)) as mphi.
-      assert (e1 : forall x, doob P f g (S k) x * rind A x = phi ((rind A x, first_terms f k x), f k x)).
+      assert (e1 : forall x, doob P f g (S k) x * rind A x = phi ((rind A x, first_terms f z0 k x), f k x)).
       { intros x. unfold phi, doob_next; cbn. apply (ap (fun t => t * rind A x)).
         apply (doob_at_agree P f g). intros j l. unfold sample, update.
         destruct (dec_paths k j) as [e | e]; [destruct e; reflexivity |].
@@ -211,15 +212,15 @@ Section Doob.
                     (integrable_mult_rind mu (doob P f g (S k)) A mAX)) as i.
       unfold sint. rewrite (path_forall _ _ e1).
       refine (freeze P f hm hi (fun _ => true) k k (leaves_out_ge _ k k (leq_refl k))
-                (fun x => (rind A x, first_terms f k x)) mW phi mphi i @ _).
+                (fun x => (rind A x, first_terms f z0 k x)) mW phi mphi i @ _).
       apply ap. apply path_forall. intros x. unfold phi; cbn.
-      rewrite (doob_past P f g k x), (doob_at_step (first_terms f k x)).
-      pose proof (measurable_pair (fun _ : X => first_terms f k x) (f k)
-                    (IsMeasurableMap0 := measurable_const_map (first_terms f k x))
+      rewrite (doob_past P f z0 g k x), (doob_at_step (first_terms f z0 k x)).
+      pose proof (measurable_pair (fun _ : X => first_terms f z0 k x) (f k)
+                    (IsMeasurableMap0 := measurable_const_map (first_terms f z0 k x))
                     (IsMeasurableMap1 := hm k)) as mq.
-      pose proof (measurable_compose (fun v => (first_terms f k x, f k v)) doob_next
+      pose proof (measurable_compose (fun v => (first_terms f z0 k x, f k v)) doob_next
                     (IsMeasurableMap0 := mq) (IsMeasurableMap1 := measurable_doob_next)) as mv.
-      rewrite Rmult_comm, <- (integral_scal mu (rind A x) (fun v => doob_next (first_terms f k x, f k v))).
+      rewrite Rmult_comm, <- (integral_scal mu (rind A x) (fun v => doob_next (first_terms f z0 k x, f k v))).
       apply ap. apply path_forall. intros v. exact (Rmult_comm _ _).
     Qed.
 
@@ -230,7 +231,7 @@ Section Doob.
   Global Instance ismartingale_doob : IsMartingale mu (fun k => past_sigma k) (doob P f g).
   Proof.
     constructor.
-    - constructor; [exact (measurable_doob_sigma P f hm n c g mg gn gc) | exact _].
+    - constructor; [exact (measurable_doob_sigma P f hm z0 n c g mg gn gc) | exact _].
     - exact doob_step.
   Qed.
 

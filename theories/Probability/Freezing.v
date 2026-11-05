@@ -1,9 +1,10 @@
-(** The freezing lemma. Let [f] be an independent sequence of random
-    variables, [s] a selection of its first [n] terms that leaves out
+(** The freezing lemma. Let [f] be an independent sequence of
+    variables in a measurable space [Z] (real random variables are the
+    case [Z := R]), [s] a selection of its first [n] terms that leaves out
     [f j], and [W : X -> Y] a map measurable for the σ-algebra those
     selected terms generate. Then under [HasTrChoice 0 nat] the law of
     the pair [(W, f j)] is the product of the laws of [W] and [f j]
-    ([freeze_law]), and for a measurable [φ] on [Y * R] with
+    ([freeze_law]), and for a measurable [φ] on [Y * Z] with
     [φ (W, f j)] integrable,
     [E φ (W, f j) = E_x E_w φ (W x, f j w)] ([freeze]): the value of
     [W] may be frozen while [f j] is integrated out alone. On rectangles
@@ -126,7 +127,8 @@ Section Freezing.
 
   Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X}
     (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
-    (f : nat -> X -> R) (hm : forall k, IsMeasurableMap (f k)) (hi : IndependentRVSeq P f)
+    {Z : Type} `{IsSigmaAlgebra Z}
+    (f : nat -> X -> Z) (hm : forall k, IsMeasurableMap (f k)) (hi : IndependentSeq P f)
     (s : nat -> Bool) (n j : nat) (hj : LeavesOut s n j)
     {Y : Type} `{IsSigmaAlgebra Y} (W : X -> Y)
     (mW : @IsMeasurableMap X Y (measurable_generated (select_event f s n)) _ W).
@@ -142,15 +144,15 @@ Section Freezing.
 
   Local Instance measurable_freeze_var : IsMeasurableMap (f j) := hm j.
 
-  Definition freeze_pair (x : X) : Y * R := (W x, f j x).
+  Definition freeze_pair (x : X) : Y * Z := (W x, f j x).
 
   Example freeze_pair_snd (x : X) : snd (freeze_pair x) = f j x := idpath.
 
 
-  Lemma law_finite {Z : Type} (g : X -> Z) (V : Z -> HProp) : epushforward g mu V <> infty.
+  Lemma law_finite {T : Type} (g : X -> T) (V : T -> HProp) : epushforward g mu V <> infty.
   Proof. exact (of_real_ne_infty _). Qed.
 
-  Lemma freeze_rect (A : Y -> HProp) (B : R -> HProp) (mA : is_measurable A)
+  Lemma freeze_rect (A : Y -> HProp) (B : Z -> HProp) (mA : is_measurable A)
     (mB : is_measurable B)
     : epushforward freeze_pair mu (rect A B) = epushforward W mu A * epushforward (f j) mu B.
   Proof.
@@ -160,7 +162,7 @@ Section Freezing.
     exact (generated_select_independent P f hm hi s n j hj B mB (preimage W A) (mW A mA)).
   Qed.
 
-  Lemma measurable_freeze_rect (A : Y -> HProp) (B : R -> HProp) (mA : is_measurable A)
+  Lemma measurable_freeze_rect (A : Y -> HProp) (B : Z -> HProp) (mA : is_measurable A)
     (mB : is_measurable B)
     : is_measurable (preimage freeze_pair (rect A B)).
   Proof. exact (measurable_pair W (f j) (rect A B) (measurable_rect A B mA mB)). Qed.
@@ -168,7 +170,7 @@ Section Freezing.
   Local Instance measurable_freeze_pair : IsMeasurableMap freeze_pair
     := measurable_law_map freeze_pair measurable_freeze_rect.
 
-  Theorem freeze_law (E : Y * R -> HProp) (mE : measurable_prod E)
+  Theorem freeze_law (E : Y * Z -> HProp) (mE : measurable_prod E)
     : epushforward freeze_pair mu E
       = prod_measure (epushforward W mu) (epushforward (f j) mu) E.
   Proof.
@@ -178,7 +180,7 @@ Section Freezing.
 
   (** * 3. Freezing *)
 
-  Theorem freeze (phi : Y * R -> R) (mphi : IsMeasurableMap phi)
+  Theorem freeze (phi : Y * Z -> R) (mphi : IsMeasurableMap phi)
     (iphi : IsIntegrable mu (fun x => phi (W x, f j x)))
     : integral mu (fun x => phi (W x, f j x))
       = integral mu (fun x => integral mu (fun w => phi (W x, f j w))).
@@ -198,7 +200,7 @@ Section Freezing.
   Qed.
 
   (** The same in the notation of expectations. *)
-  Corollary freeze_expectation (phi : Y * R -> R) (mphi : IsMeasurableMap phi)
+  Corollary freeze_expectation (phi : Y * Z -> R) (mphi : IsMeasurableMap phi)
     (iphi : IsIntegrable mu (fun x => phi (W x, f j x)))
     : expectation P (fun x => phi (W x, f j x))
       = expectation P (fun x => expectation P (fun w => phi (W x, f j w))).
@@ -209,11 +211,11 @@ Section Freezing.
   (** The pair in the other order, [(f j, W)], has the product law too,
       and Fubini over [f j]'s law first, which needs no choice, then
       integrates the frozen term last. *)
-  Definition freeze_pair_swap (x : X) : R * Y := swap_pair (freeze_pair x).
+  Definition freeze_pair_swap (x : X) : Z * Y := swap_pair (freeze_pair x).
 
   Example freeze_pair_swap_at (x : X) : freeze_pair_swap x = (f j x, W x) := idpath.
 
-  Lemma measurable_freeze_rect_swap (B : R -> HProp) (A : Y -> HProp) (mB : is_measurable B)
+  Lemma measurable_freeze_rect_swap (B : Z -> HProp) (A : Y -> HProp) (mB : is_measurable B)
     (mA : is_measurable A)
     : is_measurable (preimage freeze_pair_swap (rect B A)).
   Proof. exact (measurable_pair (f j) W (rect B A) (measurable_rect B A mB mA)). Qed.
@@ -221,7 +223,7 @@ Section Freezing.
   Local Instance measurable_freeze_pair_swap : IsMeasurableMap freeze_pair_swap
     := measurable_law_map freeze_pair_swap measurable_freeze_rect_swap.
 
-  Lemma freeze_rect_swap (B : R -> HProp) (A : Y -> HProp) (mB : is_measurable B)
+  Lemma freeze_rect_swap (B : Z -> HProp) (A : Y -> HProp) (mB : is_measurable B)
     (mA : is_measurable A)
     : epushforward freeze_pair_swap mu (rect B A)
       = epushforward (f j) mu B * epushforward W mu A.
@@ -231,7 +233,7 @@ Section Freezing.
     rewrite (rect_swap B A), (freeze_rect A B mA mB). exact (ennreal_mult_comm _ _).
   Qed.
 
-  Theorem freeze_law_swap (E : R * Y -> HProp) (mE : measurable_prod E)
+  Theorem freeze_law_swap (E : Z * Y -> HProp) (mE : measurable_prod E)
     : epushforward freeze_pair_swap mu E
       = prod_measure (epushforward (f j) mu) (epushforward W mu) E.
   Proof.
@@ -242,13 +244,13 @@ Section Freezing.
 
   (** [E φ (W, f j) = E_w E_x φ (W x, f j w)]: the frozen term
       integrated over last. *)
-  Theorem freeze_r (phi : Y * R -> R) (mphi : IsMeasurableMap phi)
+  Theorem freeze_r (phi : Y * Z -> R) (mphi : IsMeasurableMap phi)
     (iphi : IsIntegrable mu (fun x => phi (W x, f j x)))
     : integral mu (fun x => phi (W x, f j x))
       = integral mu (fun w => integral mu (fun x => phi (W x, f j w))).
   Proof.
     set (lw := epushforward W mu). set (lv := epushforward (f j) mu).
-    set (psi := fun q : R * Y => phi (swap_pair q)).
+    set (psi := fun q : Z * Y => phi (swap_pair q)).
     assert (mpsi : IsMeasurableMap psi) by exact (measurable_compose swap_pair phi).
     change (integral mu (fun x => psi (freeze_pair_swap x))
             = integral mu (fun w => integral mu (fun x => phi (W x, f j w)))).
@@ -266,7 +268,7 @@ Section Freezing.
   Qed.
 
   (** The two iterated integrals agree. *)
-  Corollary freeze_swap (phi : Y * R -> R) (mphi : IsMeasurableMap phi)
+  Corollary freeze_swap (phi : Y * Z -> R) (mphi : IsMeasurableMap phi)
     (iphi : IsIntegrable mu (fun x => phi (W x, f j x)))
     : integral mu (fun x => integral mu (fun w => phi (W x, f j w)))
       = integral mu (fun w => integral mu (fun x => phi (W x, f j w))).

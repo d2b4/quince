@@ -26,7 +26,7 @@
     Layer: Learning.
     Dependencies: FiniteAgnostic, PACBayesLinear; Probability FiniteKL,
     ProbabilityMeasure, LebesgueExpectation, MarkovIntegral, SubGaussian,
-    IndependentSample, VarianceSum, ExpSquareTail; Measure SigmaAlgebra,
+    Independence, IndependentSample, VarianceSum, ExpSquareTail; Measure SigmaAlgebra,
     MeasurableMap, Borel, MeasurableReal, Integrable, IndicatorReal; Analysis
     Exp, Ln, Sqrt; Reals Axioms, Derived, Ring, Order, Inequalities, Abs, MinMax,
     Archimedean; Numbers Linarith; Hierarchy Operations, Notations, RangeSum,
@@ -42,7 +42,7 @@ From Quince.Analysis Require Import Exp Ln Sqrt.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel MeasurableReal Integrable
   IndicatorReal.
 From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation MarkovIntegral
-  SubGaussian IndependentSample VarianceSum FiniteKL ExpSquareTail.
+  SubGaussian Independence IndependentSample VarianceSum FiniteKL ExpSquareTail.
 From Quince.Learning Require Import FiniteAgnostic PACBayesLinear.
 
 Local Open Scope hierarchy_scope.

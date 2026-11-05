@@ -719,17 +719,16 @@ Theorem rademacher_bound (m : nat) (hm : (0 < m)%nat) (t : R) (ht : 0 ≤ t)
   `symmetrisation_ghost`; PAC learning (a)'s sample.
 - `Measure/ExtendedSup.sup_seq` and its measurability, as in VC
   dimension (b).
-- Section 6's McDiarmid, once (b2) lands: its hint's `mcdiarmid`
-  (sharp, (b2b)) or `mcdiarmid_azuma` ((b2a)).
+- Section 6's McDiarmid: `McDiarmidSharp.mcdiarmid` (sharp) or
+  `McDiarmid.mcdiarmid_azuma`, over any measurable space.
 
 **Obstacles.**
 
-- Section 6's McDiarmid ((b2a1)–(b2b)) states the theorem for
-  `g : (nat -> R) -> R` over real coordinates. This node needs it for
-  coordinates in a measurable space `Z`, as Lemma 26.4 and Vershynin's
-  footnote state it. Section 6's row Concentration (d) (added
-  2026-11-05) restates `splice`, `sample`, the Doob process and the
-  freezing lemma over any measurable space; this node waits on it.
+- Section 6's McDiarmid is stated for coordinates in any measurable
+  space `Z` since 2026-11-05 (Concentration (d)):
+  `McDiarmidSharp.mcdiarmid` takes `f : nat -> X -> Z` with
+  `IndependentSeq P f` and `g : (nat -> Z) -> R`, and needs no point of
+  `Z`. A real loss sample is `IndependentRVSeq`, its case `Z := R`.
 - The supremum in `[0, ∞]` is not UML's `R` for classes not closed
   under negation (step 1); say so in the file header.
 

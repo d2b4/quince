@@ -691,6 +691,12 @@ entry when the tool is fixed so that the trap is gone.
 
 ## Instance search
 
+- 2026-11-05: when a lemma over the reals is generalised to a type `Z`
+  with `` `{IsSigmaAlgebra Z} `` (IndependentSelection's
+  `measurable_select_term`), a caller over `R` that registers only
+  `#[local] Existing Instance measurable_R` fails with "Could not find
+  an instance for IsSigmaAlgebra R". Register `issigmaalgebra_R` beside
+  it (`Learning/UCBEntry`, `ETCEntry`).
 - 2026-11-05: in a file importing `Algebra/Module`, `fsum` over `R`
   finds its `IsCommutativeMonoid` through `R` as a module over itself
   (`lmodule_group`), while `FiniteSumRing.fsum_mult_l` states its sums

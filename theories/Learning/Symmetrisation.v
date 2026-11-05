@@ -40,7 +40,7 @@
 
     Layer: Learning.
     Dependencies: FiniteAgnostic; Probability SampleBlock, VarianceSum,
-    IndependentSample, LebesgueExpectation, ProbabilityMeasure; Measure
+    Independence, IndependentSample, LebesgueExpectation, ProbabilityMeasure; Measure
     Integral, Integrable, IntegrableFinite, IntegralScaling,
     MeasurableExtended, ExtendedSup, ExtendedSeries, ExtendedArith,
     ExtendedReal, IndicatorReal, MeasurableReal, SigmaGenerated,
@@ -60,7 +60,7 @@ From Quince.Analysis Require Import SquareSums.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel Measure FiniteMeasure SigmaGenerated
   MeasurableReal Integral Integrable IndicatorReal ExtendedReal ExtendedArith ExtendedSeries IntegralScaling
   IntegrableFinite ExtendedSup MeasurableExtended.
-From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation IndependentSample
+From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation Independence IndependentSample
   VarianceSum SampleBlock.
 From Quince.Learning Require Import FiniteAgnostic.
 

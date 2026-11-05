@@ -29,7 +29,7 @@
 
     Layer: Learning.
     Dependencies: Probability ProbabilityMeasure, FiniteSelection,
-    UnionBound, IndependentSample; Measure SigmaAlgebra, MeasurableMap,
+    UnionBound, Independence, IndependentSample; Measure SigmaAlgebra, MeasurableMap,
     FiniteMeasure; Analysis Exp, Ln, ProductDivergent, SquareSums; Reals
     Axioms, Derived, Ring, Order, Inequalities; Hierarchy Operations,
     Notations, HPropLattice, Subsets, RangeSum; HoTT Basics, Types,
@@ -43,7 +43,7 @@ From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
 From Quince.Analysis Require Import Exp Ln ProductDivergent SquareSums.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap FiniteMeasure.
 From Quince.Probability Require Import ProbabilityMeasure FiniteSelection UnionBound
-  IndependentSample.
+  Independence IndependentSample.
 
 Local Open Scope hierarchy_scope.
 

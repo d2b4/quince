@@ -1,6 +1,7 @@
 (** McDiarmid's bounded-differences inequality, with Azuma's constant.
-    Let [f] be an independent sequence of random variables and
-    [g : (nat -> R) -> R] a measurable function that reads only the
+    Let [f] be an independent sequence of variables in a measurable
+    space [Z] (real random variables are the case [Z := R]), [z0] a
+    point of [Z], and [g : (nat -> Z) -> R] a measurable function that reads only the
     coordinates below [n] and changes by at most [c i > 0] when
     coordinate [i] alone changes. Then
     [P (g (f ·) - E g (f ·) ≥ t) ≤ e^{-t² / (2 Σ_{i<n} c_i²)}]. The Doob
@@ -49,8 +50,9 @@ Section McDiarmid.
 
   Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X}
     (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
-    (f : nat -> X -> R) (hm : forall k, IsMeasurableMap (f k)) (hi : IndependentRVSeq P f)
-    (n : nat) (c : nat -> R) (g : (nat -> R) -> R)
+    {Z : Type} `{IsSigmaAlgebra Z}
+    (f : nat -> X -> Z) (hm : forall k, IsMeasurableMap (f k)) (hi : IndependentSeq P f) (z0 : Z)
+    (n : nat) (c : nat -> R) (g : (nat -> Z) -> R)
     (mg : IsMeasurableMap g)
     (gn : forall y y', (forall j, (j < n)%nat -> y j = y' j) -> g y = g y')
     (gc : forall i y y', (forall j, j <> i -> y j = y' j) -> Rabs (g y - g y') ≤ c i).
@@ -70,8 +72,8 @@ Section McDiarmid.
   Proof.
     pose proof (azuma P (fun k => measurable_generated (select_event f (fun _ => true) k))
                   (doob P f g) (IsFiltration0 := isfiltration_doob f hm)
-                  (IsMartingale0 := ismartingale_doob P f hm hi n c g mg gn gc)
-                  c hc (doob_increment P f hm n c g mg gn gc) n hw t ht) as q.
+                  (IsMartingale0 := ismartingale_doob P f hm hi z0 n c g mg gn gc)
+                  c hc (doob_increment P f hm z0 n c g mg gn gc) n hw t ht) as q.
     refine (transport (fun h => P (ge_event h t) ≤ _) _ q).
     exact (path_forall _ _ doob_deviation).
   Qed.

@@ -47,6 +47,7 @@ From Quince.Learning Require Import ExploreCommit UCB StackRun UCBEntry ETCStack
 Local Open Scope hierarchy_scope.
 
 #[local] Existing Instance measurable_R.
+#[local] Existing Instance issigmaalgebra_R.
 
 (** * 1. Measurability of ETC's events *)
 

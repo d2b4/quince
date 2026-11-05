@@ -19,7 +19,7 @@
     3. Exchange
 
     Layer: Probability.
-    Dependencies: SampleExchange, IndependentSample, LebesgueExpectation,
+    Dependencies: SampleExchange, Independence, IndependentSample, LebesgueExpectation,
     ProbabilityMeasure; Measure SigmaAlgebra, MeasurableMap, Borel,
     SequenceSigma; Reals Axioms; Hierarchy Operations, Notations,
     Projective; HoTT Basics, Types, ExcludedMiddle, Spaces.Nat.
@@ -30,7 +30,7 @@ From HoTT Require Import Basics Types ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Projective.
 From Quince.Reals Require Import Axioms.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel SequenceSigma.
-From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation IndependentSample
+From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation Independence IndependentSample
   SampleExchange.
 
 Local Open Scope hierarchy_scope.

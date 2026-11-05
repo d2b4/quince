@@ -1,12 +1,13 @@
 (** Splices of sequences and functions of bounded differences. The
     sequence [splice y y' k] agrees with [y] below [k] and with [y'] from
     [k] on, and [splice y y' (S k)] differs from [splice y y' k] only at
-    [k] ([splice_succ_ne]). A real function [g] of sequences that reads
+    [k] ([splice_succ_ne]). A real function [g] of sequences in any type
+    [A] that reads
     only the coordinates below [n] and changes by at most [c i] when
     coordinate [i] alone changes then changes by at most
     [c 0 + ... + c (n - 1)] between any two sequences ([bounded_diff]),
     by telescoping along the splices ([bounded_splice]), and so is
-    bounded ([bounded_abs]). Probability/DoobProcess builds the Doob
+    bounded by its value at a constant sequence ([bounded_abs]). Probability/DoobProcess builds the Doob
     martingale of such a [g] from splices, and Probability/McDiarmid
     and McDiarmidSharp bound its increments.
 
@@ -73,11 +74,11 @@ End Splices.
 
 Section BoundedDifferences.
 
-  Context (n : nat) (c : nat -> R) (g : (nat -> R) -> R)
+  Context {A : Type} (n : nat) (c : nat -> R) (g : (nat -> A) -> R)
     (gn : forall y y', (forall j, (j < n)%nat -> y j = y' j) -> g y = g y')
     (gc : forall i y y', (forall j, j <> i -> y j = y' j) -> Rabs (g y - g y') ≤ c i).
 
-  Lemma bounded_splice `{Funext} (m : nat) (y y' : nat -> R)
+  Lemma bounded_splice `{Funext} (m : nat) (y y' : nat -> A)
     : Rabs (g (splice y y' m) - g y') ≤ sum_range c m.
   Proof.
     induction m as [| m IH].
@@ -91,17 +92,18 @@ Section BoundedDifferences.
       rewrite e in t. change (sum_range c (S m)) with (sum_range c m + c m). linarith.
   Qed.
 
-  Lemma bounded_diff `{Funext} (y y' : nat -> R) : Rabs (g y - g y') ≤ sum_range c n.
+  Lemma bounded_diff `{Funext} (y y' : nat -> A) : Rabs (g y - g y') ≤ sum_range c n.
   Proof.
     rewrite (gn y (splice y y' n) (fun j l => (splice_below y y' n j l)^)).
     exact (bounded_splice n y y').
   Qed.
 
-  Lemma bounded_abs `{Funext} (y : nat -> R) : Rabs (g y) ≤ Rabs (g (fun _ => 0)) + sum_range c n.
+  Lemma bounded_abs `{Funext} (z0 : A) (y : nat -> A)
+    : Rabs (g y) ≤ Rabs (g (fun _ => z0)) + sum_range c n.
   Proof.
-    pose proof (bounded_diff y (fun _ => 0)) as d.
-    pose proof (Rabs_triang (g y - g (fun _ => 0)) (g (fun _ => 0))) as t.
-    assert (e : g y - g (fun _ => 0) + g (fun _ => 0) = g y) by ring_paths.
+    pose proof (bounded_diff y (fun _ => z0)) as d.
+    pose proof (Rabs_triang (g y - g (fun _ => z0)) (g (fun _ => z0))) as t.
+    assert (e : g y - g (fun _ => z0) + g (fun _ => z0) = g y) by ring_paths.
     rewrite e in t. linarith.
   Qed.
 

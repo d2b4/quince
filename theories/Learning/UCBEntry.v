@@ -45,6 +45,7 @@ From Quince.Learning Require Import ExploreCommit UCB UCBCounts UCBLocal.
 Local Open Scope hierarchy_scope.
 
 #[local] Existing Instance measurable_R.
+#[local] Existing Instance issigmaalgebra_R.
 
 (** * 1. Bounds for finitely many indices *)
 

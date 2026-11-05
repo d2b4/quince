@@ -34,7 +34,7 @@
     Layer: Learning.
     Dependencies: GhostSigns, Symmetrisation, SignMassart, SignAverage,
     VcDimension, SauerPolynomial, FiniteAgnostic; Probability
-    MarkovIntegral, FiniteLebesgue, IndependentSample, Expectation,
+    MarkovIntegral, FiniteLebesgue, Independence, IndependentSample, Expectation,
     FiniteSpace, LebesgueExpectation, ProbabilityMeasure; Analysis Exp,
     Ln, Sqrt, FiniteMax; Combinatorics PatternCount, FiniteTypes,
     FiniteClosure, FiniteSum, FiniteSumTypes, FiniteSumRing, ListSum;
@@ -60,7 +60,7 @@ From Quince.Measure Require Import SigmaAlgebra SigmaGenerated MeasurableMap Bor
   MeasurableReal Integrable IndicatorReal ExtendedSeries IntegralScaling IntegrableFinite ExtendedSup
   MeasurableExtended SequenceSigma.
 From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation FiniteSpace Expectation
-  IndependentSample FiniteLebesgue MarkovIntegral.
+  Independence IndependentSample FiniteLebesgue MarkovIntegral.
 From Quince.Analysis Require Import Exp Ln Sqrt FiniteMax.
 From Quince.Learning Require Import FiniteAgnostic SignAverage SignMassart Symmetrisation GhostSigns
   VcDimension SauerPolynomial.

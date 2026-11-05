@@ -20,7 +20,7 @@
 
     Layer: Probability.
     Dependencies: FiniteCylinders, FiniteSelection, ProbabilityMeasure,
-    LebesgueExpectation, IndependentSample; Measure SigmaAlgebra,
+    LebesgueExpectation, Independence, IndependentSample; Measure SigmaAlgebra,
     SigmaGenerated, MeasurableMap, ExtendedSeries, SequenceSigma,
     FiniteMeasure, Pushforward, MeasureUnique, Borel, ChangeOfVariables,
     MeasureAgree; Reals Axioms; Hierarchy Operations, Notations,
@@ -36,7 +36,7 @@ From Quince.Reals Require Import Axioms.
 From Quince.Measure Require Import SigmaAlgebra SigmaGenerated MeasurableMap ExtendedSeries
   SequenceSigma FiniteMeasure Pushforward MeasureUnique Borel ChangeOfVariables MeasureAgree.
 From Quince.Probability Require Import FiniteSelection ProbabilityMeasure LebesgueExpectation
-  IndependentSample FiniteCylinders.
+  Independence IndependentSample FiniteCylinders.
 
 Local Open Scope hierarchy_scope.
 #[local] Existing Instance measurable_R.
