@@ -219,6 +219,17 @@ entry when the tool is fixed so that the trap is gone.
 
 ## Universes
 
+- 2026-11-05: in a chain of paths through `MeasureAgree.lintegral_agree`
+  with `DiffeoMeasurableEq.det_measure`, the step
+  `lintegral_with_density` on `det_measure` fails with a type that
+  prints the same as the goal (universes), and an `IsMeasurableMap f`
+  hypothesis on `fvec n` is rejected for "the same" instance ("Could
+  not find an instance", or "cannot unify is_measurable@{..}"). State
+  the `det_measure` step as a lemma of its own, pass the agreement as
+  `fun E mE => ... (measurable_vec_change n E mE)`, and pass every
+  measurability of a map on `fvec n` as
+  `fun B mB => measurable_vec_change n _ (m B mB)`
+  (`Differential/DiffeoIntegral.lintegral_diffeo_compose`).
 - 2026-11-05: `SigmaFiniteUnique.restrict_unique` on two measures built
   from `lebesgue_vec` (`DiffeoMeasurableEq.image_measure V h` and
   `det_measure U Dg`) fails with "Could not find an instance for

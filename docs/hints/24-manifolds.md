@@ -608,6 +608,27 @@ reach all of `R`ⁿ. For (b3c): state the simple-function step from
 `lebesgue_vec_diffeo` does (see docs/process/pitfalls.md, Universes,
 2026-11-05).
 
+**Landed (b3c)** 2026-11-05: `Differential/DiffeoIntegral`
+(`pushforward_det_measure`: `λ` on `V`, as `with_density λ (rind V)`,
+pushed forward along `diffeo_ext V h` is `det_measure U Dg` on the
+measurable sets; `lintegral_det_measure`; `lintegral_diffeo_compose`:
+`∫ 1_V φ(h y) = ∫ 1_U φ |det Dg|`; `lintegral_diffeo`:
+`∫ 1_V f = ∫ 1_U (f ∘ g) |det Dg|` for measurable `f` into `[0, ∞]`;
+`lintegral_diffeo_real`, `integral_diffeo` with `rind`,
+`measurable_diffeo_integrand`, `lintegral_diffeo_abs`,
+`integrable_diffeo` and `integrable_of_diffeo`). The route replaced
+step 8's simple functions: Measure/ChangeOfVariables'
+`lintegral_pushforward`, MeasureAgree's `lintegral_agree` and
+WithDensity's `lintegral_with_density`, with `φ = f ∘ diffeo_ext U g`
+(the inverse's extension, through `isc1diffeoon_inverse`). Outside the
+section the lemmas take `U V g h Dg Dh` explicitly. Universes: pass
+`pushforward_det_measure` to `lintegral_agree` as
+`fun E mE => pushforward_det_measure E (measurable_vec_change n E mE)`,
+and every `IsMeasurableMap` on `fvec n` the same way; the
+`det_measure` step must be a lemma of its own
+(`lintegral_det_measure`). The manifold rows that need (b3c) use
+`integral_diffeo` for a chart change.
+
 ## Differential forms on `R`ⁿ
 
 **Statements.** Sjamaar, revised 2017 edition, chapters 2, 3 and 7,
