@@ -11,7 +11,7 @@
     [c = 1/2]: [E T_i(n) ≤ u + 1 + 1/n ≤ 16 ln n / Δ_i² + 3]. Not the
     book's statement: the bound is on the pseudo-regret
     [Σ_i Δ_i E T_i(n)], which the book equates with the regret by its
-    Lemma 4.5, not proved here.
+    Lemma 4.5; [UCBDecomposition] proves that lemma for UCB.
 
     Contents:
     5. Theorem 7.1, for the pseudo-regret

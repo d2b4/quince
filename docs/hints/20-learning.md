@@ -1035,6 +1035,43 @@ square root of a quotient. `rewrite sum_fin_plus` without its function
 arguments also splits `gap mu best i`, which unfolds to a sum: give the
 first function explicitly.
 
+**Landed (b4a), 2026-11-04.** The map row (b4) is split into (b4a),
+UCB, and (b4b), ETC. `Learning/StackRun` has a run whose choice
+`ch t c` depends on the round and the counts (`play_counts`,
+`play_arm`, `stack_reward`, `play_counts_sum`) and
+`stack_reward_below`: `Σ_{t<n} X_t = Σ_i Σ_{s<n} 1{s < T_i(n)} y_i s`.
+`Learning/UCBLocal` has `ucb_reward`, `ucb_reward_below`,
+`ucb_counts_local` (runs on tables agreeing below the counts agree) and
+`ucb_count_gt_local`. `Learning/UCBEntry` takes the stacks as one
+independent sequence `Z` with arm `i`'s `s`-th entry `Z (enc i s)`,
+`enc` injective, and has `gt_ind_independent` (`1{s < T_i(n)}` is a
+function of `table_off`, the table with the other entries, so it lies
+in `measurable_generated (select_event Z (all_but (enc i s)) N)`).
+`Learning/UCBDecomposition` has `ucb_expected_reward`,
+`ucb_regret_decomposition` (Lemma 4.5) and `ucb_regret_bound`
+(Theorem 7.1 for the regret, with `independent_seq_inj` giving
+`UCBRegret`'s per-arm independence).
+Universes: build the generated σ-algebra's measurability in lemmas of
+their own (`measurable_table_off`, `measurable_gt_ind_off`), not in an
+`assert` or after `set`; the constant `0` there by `measurable_iff`
+with `measurable_top`/`measurable_bot`, not `measurable_real_const`;
+and the identity on the entry's side through `borel_continuous_R`, not
+`measurable_idmap`, when `independent_product` takes the independence.
+
+**Next, (b4b): Lemma 4.5 for ETC.** Run ETC as a `StackRun` run,
+`ch t c := if t < m (k + 1) then arm t else c' y`, with the commit
+`c'` the `fin_argmax` of the stack means at count `m`
+(`UCB.stack_mean y i m`). In the explore phase the counts do not depend
+on the table, so the explore rewards `f t = y (arm t) (T_{arm t}(t))`
+are `Z` along `t ↦ enc (arm t) (T_{arm t}(t))`, injective below
+`m (k + 1)`; `ExploreCommit.etc_regret` then bounds the pseudo-regret,
+with `explore_mean` equal to the stack mean at count `m` once each arm
+has `m` plays (`hcount`). For the decomposition, ETC's choice reads
+arm `j`'s stack only below `m` after the explore phase, where every
+count is `m`; prove the analogue of `ucb_counts_local` for this `ch`, or
+state `StackRun`'s locality for any `ch` whose choice at `(t, c)`
+depends on `y` only below `c` and reuse it for both policies.
+
 **Statements.** Lattimore and Szepesvári (2020), free online edition:
 
 - Definition 5.2, p. 77: `X` is `σ`-subgaussian when
@@ -1153,9 +1190,9 @@ Theorem ucb_regret (n : nat) (hn : (1 < n)%nat)
   = μ_i P(A_t = i, T_i(t-1) = s)`. The event depends only on entries
   other than `(s, i)` and on none after them in arm `i`'s stack, and
   showing it measurable for the leave-one-out σ-algebra is the work.
-  That needs one independent family over all `(i, s)`, so a reindexing
-  of `IndependentRVSeq` along an injection `nat -> nat`, which Quince
-  lacks.
+  That needs one independent family over all `(i, s)`; the reindexing
+  is `Probability/IndependentReindex` since 2026-11-04, and (b4a) uses
+  the event `{s < T_i(n)}` in place of `{A_t = i, T_i(t-1) = s}`.
 - LeanBandits was not read for this hint.
 
 **Split.** (b1) ETC's pseudo-regret; (b2) UCB's deterministic run and

@@ -15,7 +15,7 @@
     [n Δ + 16 K ln n / Δ + 3 Σ_i Δ_i]. The book's choice
     [Δ = √(16 K ln n / n)] is written [4 √(n K ln n) / n] here. As in
     [UCBRegret], the bound is on the pseudo-regret, which the book
-    equates with the regret by its Lemma 4.5, not proved here.
+    equates with the regret by its Lemma 4.5 ([UCBDecomposition]).
 
     Contents:
     1. The pseudo-regret below and above a threshold

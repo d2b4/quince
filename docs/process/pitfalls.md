@@ -219,6 +219,16 @@ entry when the tool is fixed so that the trap is gone.
 
 ## Universes
 
+- 2026-11-04: measurability for a generated σ-algebra
+  (`measurable_generated (select_event Z s N)`) proved inside a proof,
+  by `assert` or after `set (G := measurable_generated ...)`, fails with
+  "universe inconsistency" at `measurable_real_const`; so does
+  `independent_product` on an independence proved with
+  `measurable_idmap` for the identity on the entry's side. State the
+  generated measurability as lemmas of their own, prove the constant
+  `0` by `measurable_iff` with `measurable_top`/`measurable_bot`, and
+  give the identity's measurability as `borel_continuous_R (fun y => y)`
+  in a `simple refine` hole (`Learning/UCBDecomposition.expect_gt_reward`).
 - 2026-11-04: one hypothesis `IsMeasurableMap fX` on `R` cannot serve
   both a dilation of Lebesgue measure on `R` (`lintegral_undilate`,
   through `IntegralDilate`) and Tonelli over `lebesgue × lebesgue` with
