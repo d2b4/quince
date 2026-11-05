@@ -267,6 +267,16 @@ entry when the tool is fixed so that the trap is gone.
 
 ## Universes
 
+- 2026-11-05: `IsCompact` quantifies over the cover's index type, so one compactness
+  hypothesis has one index universe. `heine_borel_euclid` fixes it at `R`'s, and a cover
+  indexed by open sets of `M` asks for more: "universe inconsistency: Cannot enforce X = R.u0".
+  Index the cover by `nat` where a countable family will do
+  (`Differential/PartitionExists`, `exists_partition_on`, through `interior`).
+- 2026-11-05: `strip_truncations` strips every truncated hypothesis, not only the one meant,
+  including class instances such as `IsSecondCountable` and a hypothesis used later
+  (`IsCompactlySupported`). The next lemma needing it fails with "depends on the variable ...
+  which is not declared in the context" or a type mismatch. Use
+  `refine (Trunc_rec _ h). intros [...]` there.
 - 2026-11-05: a hypothesis in a section `Context` fixes its universes, so
   `ho : IsOrientedAtlas ...` there gave a `det (jac i j x)` that printed the same
   as `chart_form_top_transition`'s but would not unify ("Unable to unify `det ...`

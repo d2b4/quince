@@ -1690,12 +1690,20 @@ Everything that needs a chart reads the form there.
   `chart_integral_transition` is `DiffeoIntegral.integral_diffeo` over the
   overlap, with `Orientation.chart_form_top_transition` and the positive
   determinant turning `|det J|` into `det J`.
-- (c2): a compactly supported form cut by `smooth_partition_of_unity_cover`, finite
-  by compactness of the support; each piece is in one chart, so `chart_integral`
-  applies, and two partitions compare through the products `ρᵢ σⱼ`, each supported
-  in an overlap (Michor's double sum, 10.3, p. 125). Additivity needs
-  `chart_integrable_transition` and integrability of a compactly supported
-  continuous function, which this row must find or prove.
+- (c2a), landed as `Differential/CompactIntegrable`, `ChartSum`, `PartitionIntegral`,
+  `PartitionExists`, `ManifoldIntegral`. It departs from the route first written here:
+  a partition is a list of pairs of a chart and a bump, not `smooth_partition_of_unity_cover`,
+  whose `IsLocallySumOneOn` does not say its list has no repeats, so a longer list's sum could
+  not be compared. `exists_partition_on` starts from the sequence of `smooth_partition_of_unity`
+  instead, and a list may repeat a chart. Integrability is `integrable_rind_compact`: off the
+  compact image the integrand is `0`, so it is continuous on `Rⁿ` and
+  `BoxContinuous.integrable_box_continuous` applies.
+- (c2b): Michor's lemma of 10.3, p. 125, compares two atlases `(U_α, u_α)` and `(V_β, v_β)`.
+  A form here lives on one atlas's tangent spaces (`manifold_form psi Vc n`), so the second
+  atlas reads the first's form through the pullback along the identity
+  (`Differential/ManifoldFormPullback`, `FormChart.chart_form_pullback`). The change of variables
+  is then the (c1) step across atlases, with the Jacobian `read_jacobian` of the identity read in
+  the two charts positive. Not typechecked.
 
 **Obstacles.**
 
@@ -1710,16 +1718,16 @@ Everything that needs a chart reads the form there.
   statements take any such proofs (`mform_d_pullback`, `mform_d_function`).
   Michor's Leibniz rule, 9.9 (1), is not in the row.
 
-**Split.** (a1), (a2a), (a2b), (a3), (b1), (b2), (c1), (c2), as in the map.
+**Split.** (a1), (a2a), (a2b), (a3), (b1), (b2), (c1), (c2a), (c2b), as in the map.
 
 **Checked against.** The pages above, and Michor p. 127 and Sjamaar p. 106
-rendered for (b1), and Michor pp. 125 and 128 for (c1); no statement after (c1)
-is typechecked yet, so this hint gives the route to (c2) in words. (a1) landed
+rendered for (b1), and Michor pp. 125 and 128 for (c1) and (c2a); no statement after (c2a)
+is typechecked yet, so this hint gives the route to (c2b) in words. (a1) landed
 as `Differential/TangentMap`, `ManifoldForm`, `ManifoldFormPullback`,
 (a2a) as `ChartJacobian`, `FormChart`, (a2b) as `SmoothSum`, `SmoothForm`,
 (a3) as `ChartExtDeriv`, `ManifoldExtDeriv`, (b1) as `TransitionJacobian`,
-`Orientation`, (b2) as `ReflectCoord`, `ReflectedChart`, `OrientationAtlas`, and (c1)
-as `TransitionDiffeo`, `ChartIntegral`.
+`Orientation`, (b2) as `ReflectCoord`, `ReflectedChart`, `OrientationAtlas`, (c1)
+as `TransitionDiffeo`, `ChartIntegral`, and (c2a) as above.
 Michor p. 117 was rendered and read on 2026-11-05, after the (a1) and (a2a)
 commits that claimed it; 9.4 and 9.5 are on that page as cited.
 
