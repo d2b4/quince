@@ -8,8 +8,9 @@
     positive off it ([dist_set_pos]). Excluded middle also resizes
     a proposition into the lowest universe ([resize_hprop]), which lets
     the completeness axiom, whose predicates live in one universe, apply
-    to distances indexed by a type in any universe; the same argument
-    gives the infimum of any real function bounded below ([fun_inf]).
+    to the values of a function on a type in any universe: that gives
+    the infimum of any real function bounded below ([fun_inf]), and
+    [dist_set_inf] is its case at the distances [d x a].
 
     Original, following Badzioch, MTH 427/527 Introduction to Topology I
     (lecture notes, University at Buffalo, dated 2018-08-07): 9.16
@@ -46,9 +47,9 @@ Local Open Scope hierarchy_scope.
 (** * 1. Resizing a proposition *)
 
 (** Under excluded middle a proposition is equivalent to [Unit] or [Empty], so it has a
-    copy in the lowest universe; [dist_set_inf] uses it to apply the completeness axiom,
-    whose predicates live in one fixed universe, to sets of distances indexed by a large
-    [X]. *)
+    copy in the lowest universe; [fun_inf] uses it to apply the completeness axiom,
+    whose predicates live in one fixed universe, to the values of a function on a large
+    type. *)
 Definition resize_hprop `{ExcludedMiddle} (P : HProp) : HProp
   := match LEM P _ with inl _ => Build_HProp Unit | inr _ => Build_HProp Empty end.
 
@@ -91,31 +92,21 @@ Section DistSet.
 
   (** * 2. The distance to a subset *)
 
-  (** The distance from [x] to [A] is approached from above. The set of distances is
-      resized by [resize_hprop] before the completeness axiom is applied to it, so that
-      [X] may live in any universe, such as a quotient of function spaces. *)
+  (** The distance from [x] to [A] is approached from above: [fun_inf] at the distances
+      [d x a] over the points of [A], which [0] bounds below. *)
   Lemma dist_set_inf (A : X -> HProp) (ne : merely {a : X & A a}) (x : X)
     : {rho : R & (0 ≤ rho) * (forall a, A a -> rho ≤ d x a)
                  * (forall e, 0 < e -> merely {a : X & A a * (d x a < rho + e)})}%type.
   Proof.
-    pose (E0 := fun r : R => Build_HProp (merely {a : X & prod (A a) (r = - d x a)})).
-    pose (E := fun r : R => resize_hprop (E0 r)).
-    assert (inE : forall a, A a -> E (- d x a)).
-    { intros a ca. exact (snd (resize_hprop_iff _) (tr (a; (ca, idpath)))). }
-    assert (ubE : is_upper_bound E 0).
-    { intros r hr. apply (fst (resize_hprop_iff _)) in hr.
-      strip_truncations. destruct hr as [a [_ e]]. rewrite e.
-      pose proof (dist_nonneg d x a). linarith. }
-    destruct (completeness E (tr (0; ubE))
-                (Trunc_functor (-1) (fun ac => (- d x ac.1; inE ac.1 ac.2)) ne))
-      as [m [ub least]].
-    refine (- m; ((_, _), _)).
-    - pose proof (least 0 ubE). linarith.
-    - intros a ca. pose proof (ub _ (inE a ca)). linarith.
-    - intros e he. pose proof (lub_approx E m e (ub, least) he) as h.
-      strip_truncations. destruct h as [r [er lr]]. apply (fst (resize_hprop_iff _)) in er.
-      strip_truncations. destruct er as [a [ca ea]]. refine (tr (a; (ca, _))).
-      rewrite ea in lr. linarith.
+    destruct (fun_inf (fun a : {a : X & A a} => d x a.1) ne
+                (tr (0; fun a => dist_nonneg d x a.1))) as [m [lbm approx]].
+    refine (m; ((_, fun a ca => lbm (a; ca)), fun e he => _)).
+    - destruct (Rle_lt_dec 0 m) as [hm | hm]; [exact hm |].
+      assert (he : 0 < - m) by linarith.
+      pose proof (approx _ he) as h. strip_truncations. destruct h as [[a ca] ha].
+      pose proof (dist_nonneg d x a). cbn in ha. linarith.
+    - pose proof (approx e he) as h. strip_truncations. destruct h as [[a ca] ha].
+      exact (tr (a; (ca, ha))).
   Qed.
 
   Definition dist_set (A : X -> HProp) (ne : merely {a : X & A a}) (x : X) : R

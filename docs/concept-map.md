@@ -1109,21 +1109,6 @@ None open.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-S23-1, found by the review of section 23 (2026-11-04): the infimum of a
-real function bounded below is proved three times by the same
-completeness argument (resize the set of negated values, take its least
-upper bound, negate). `Topology/DistSet.fun_inf` states it for any
-`J : Y -> R`; `DistSet.dist_set_inf` repeats it for the distances
-`d x a` over `{a & A a}`, and `Topology/Urysohn.dyadic_inf_spec` for the
-dyadics `k / 2^n` over the `(k, n)` with `x` in `V_{k/2^n}`, adding a
-greatest-lower-bound clause that the approximation clause gives. Fixing
-it leaves one proof of the argument, so the next infimum is one
-application. Built on: `dist_set` and its users (`Topology/NearestExists`,
-`MetricUrysohn`), `dyadic_inf` and Urysohn's lemma. Fix, one batch:
-prove `dist_set_inf` and `dyadic_inf_spec` from `fun_inf` (at
-`Y := {a : X & A a}` and `Y := {kn : nat * nat & ...}`; the lower bound
-`0` gives `lb`), keeping both statements.
-
 S23-2, found by the review of section 23 (2026-11-04): convexity of a
 real function is defined twice and once more inline, while convexity of a
 set is defined once (`Algebra/Convex.IsConvex`, since `db0f7edd`).

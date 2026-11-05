@@ -23,7 +23,7 @@
     Layer: Topology.
     Dependencies: Space, Compact, Metric, RealMetric, DistSet, Normal,
     Dyadic, UrysohnStages, RealSpace; Numbers Linarith; Reals Axioms, Derived,
-    Ring, Order, Inequalities, Abs, Dist, Completeness; Analysis
+    Ring, Order, Inequalities, Abs, Dist; Analysis
     IntervalCover, HalfPow; Hierarchy Operations, Notations, HPropLattice,
     Subsets, DependentChoice; HoTT Basics, Types, Truncations,
     ExcludedMiddle, Spaces.Nat.Core.
@@ -33,7 +33,7 @@
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets
   DependentChoice.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist Completeness.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import IntervalCover HalfPow.
 From Quince.Topology Require Import Space Compact Metric RealMetric DistSet Normal Dyadic
@@ -79,35 +79,25 @@ Section DyadicInf.
     apply (dyadic_le_nat _ _ (n + m)%nat). rewrite ea, eb. exact h.
   Qed.
 
-  (** The infimum of the dyadics [k / 2^n] with [x] in [V_{k/2^n}]. *)
+  (** The infimum of the dyadics [k / 2^n] with [x] in [V_{k/2^n}]: [fun_inf] over
+      those [(k, n)], which [0] bounds below and [(2, 0)] inhabits. *)
   Lemma dyadic_inf_spec (x : X)
     : {c : R & (forall k n, fst (u n) k x -> c ≤ dyadic k n)
                * (forall r, (forall k n, fst (u n) k x -> r ≤ dyadic k n) -> r ≤ c)
                * (forall e, 0 < e -> merely {kn : nat * nat & fst (u (snd kn)) (fst kn) x
                                                  * (dyadic (fst kn) (snd kn) < c + e)})}%type.
   Proof.
-    pose (E0 := fun r : R => Build_HProp (merely {kn : nat * nat & (fst (u (snd kn)) (fst kn) x
-                                                 * (r = - dyadic (fst kn) (snd kn)))%type})).
-    pose (E := fun r : R => resize_hprop (E0 r)).
-    assert (inE : forall k n, fst (u n) k x -> E (- dyadic k n)).
-    { intros k n v. exact (snd (resize_hprop_iff _) (tr ((k, n); (v, idpath)))). }
-    assert (ubE : is_upper_bound E 0).
-    { intros r hr. apply (fst (resize_hprop_iff _)) in hr.
-      strip_truncations. destruct hr as [[k n] [_ e]]. rewrite e.
-      pose proof (dyadic_nonneg k n). linarith. }
-    destruct (completeness E (tr (0; ubE)) (tr (- dyadic 2 0; inE 2%nat 0%nat (snd (gu 0%nat) 2%nat x (leq_refl _)))))
-      as [m [ub least]].
-    refine (- m; ((_, _), _)).
-    - intros k n v. pose proof (ub _ (inE k n v)). linarith.
-    - intros r hr. assert (ubr : is_upper_bound E (- r)).
-      { intros t ht. apply (fst (resize_hprop_iff _)) in ht.
-        strip_truncations. destruct ht as [[k n] [v e]]. rewrite e.
-        pose proof (hr k n v). linarith. }
-      pose proof (least _ ubr). linarith.
-    - intros e he. pose proof (lub_approx E m e (ub, least) he) as h.
-      strip_truncations. destruct h as [r [er lr]]. apply (fst (resize_hprop_iff _)) in er.
-      strip_truncations. destruct er as [[k n] [v ea]]. refine (tr ((k, n); (v, _))).
-      rewrite ea in lr. cbn. linarith.
+    destruct (fun_inf (fun kn : {kn : nat * nat & fst (u (snd kn)) (fst kn) x}
+                         => dyadic (fst kn.1) (snd kn.1))
+                (tr ((2%nat, 0%nat); snd (gu 0%nat) 2%nat x (leq_refl _)))
+                (tr (0; fun kn => dyadic_nonneg _ _))) as [m [lbm approx]].
+    refine (m; ((fun k n v => lbm ((k, n); v), _), fun e he => _)).
+    - intros r hr. destruct (Rle_lt_dec r m) as [h | h]; [exact h |].
+      assert (he : 0 < r - m) by linarith.
+      pose proof (approx _ he) as a. strip_truncations. destruct a as [[[k n] v] ha].
+      pose proof (hr k n v). cbn in ha. linarith.
+    - pose proof (approx e he) as a. strip_truncations. destruct a as [[kn v] ha].
+      exact (tr (kn; (v, ha))).
   Qed.
 
   Definition dyadic_inf (x : X) : R := (dyadic_inf_spec x).1.
