@@ -1730,6 +1730,49 @@ as `TransitionDiffeo`, `ChartIntegral`, and (c2a) and (c2b) as above.
 Michor p. 117 was rendered and read on 2026-11-05, after the (a1) and (a2a)
 commits that claimed it; 9.4 and 9.5 are on that page as cited.
 
+## Manifolds with boundary
+
+**Statements.** Michor, *Topics in Differential Geometry* (2008), author's
+PDF, rendered pages (PDF page = printed page + 10): 10.8, p. 128, the
+half-space `x₁ ≤ 0`, chart changes as restrictions of smooth maps on open
+neighbourhoods of their domains, `∂M` as the points some (any) chart sends to
+`x₁ = 0`, itself a manifold of dimension `m - 1`; Lemma 10.10, p. 129, the
+Jacobian at a boundary point with top row `(λ, 0, …, 0)`, `λ > 0`, so
+`det du = λ det(du | 0 × R^{m-1})` and the restricted atlas is oriented.
+
+**Decisions (a).**
+
+- The convention is Michor's: `halfspace n` is `x fin_zero ≤ 0` on
+  `fvec n.+1`, so `(c)` and Stokes carry no sign. The Stokes section below
+  proposes Sjamaar's `t_n ≥ 0`; state it for `x₀ ≤ 0` instead, where the
+  `i = 0` term of `dω` integrates to `+ g₀(0, t)`.
+- `IsChart` asks `IsOpenVec Vc`, so a chart with boundary is its own class,
+  `IsHalfChart`, and every form and integral file still sits on `IsChart`.
+- Smooth means a local extension (`IsSmoothHalf`), weaker than Michor's one
+  extension on a neighbourhood of the domain (`issmoothhalf_restrict`).
+- `HasHalfJacobian` asks only a differentiable map agreeing on `A` near the
+  point, and the agreement is on a ball, so `hashalfjacobian_compose` needs
+  no open preimage.
+
+**Route (b).** Index by `{i : I & {x : {x : M & boundary_point … x} & Uc i x.1}}`,
+since `ψ'` lands in the subtype and needs a default value off its domain. On
+`fvec n`: `V' t := Vc i (fprepend 0 t)`, `φ' x q := φ i x.1 (fskip n fin_zero q)`,
+`ψ' t` by `ExcludedMiddle` on `V' t`, `ψ i (fprepend 0 t)` else the default. The
+topology is `Topology/Subspace.open_sub`. A transition is smooth by
+`issmoothmapon_local`: a local extension `F` at `(0, t)` restricts along
+`fprepend 0`, which is smooth.
+
+**Route (c).** At a boundary point the top row of the Jacobian is
+`(λ, 0, …, 0)`: for `j ≠ 0` the entry is a partial along the boundary of a
+function vanishing there; `λ ≥ 0` by a one-sided quotient, since `τ₀ ≤ 0` and
+`τ₀(y) = 0` going in direction `- e₀`. Then `LinearAlgebra/Adjugate.det_cofactor_row`
+gives `det J = λ det J'`.
+
+**Obstacle (c).** In dimension `1` Michor's statement needs care: `[0, 1]` has
+no atlas of charts into `x₀ ≤ 0` with positive Jacobians, since the two ends
+need opposite signs. For `n.+1 ≥ 2` a chart can be reflected in another
+coordinate. Say which dimensions `(c)` and Stokes cover.
+
 ## Stokes's theorem on compact oriented manifolds with boundary
 
 **Statements.**
