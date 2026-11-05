@@ -8,7 +8,8 @@
     from expanding a form in the standard basis: [θ (f z) (X z)] is a
     finite sum of products of the entries of [X z] with the coefficients
     [θ (f z) (e_g)], so it is continuous at [y] when those are
-    ([continuous_at_form_apply]).
+    ([continuous_at_form_apply]); a coefficient of a form of class [C¹]
+    on [U] is continuous on [U] ([continuous_at_form_coeff_on]).
 
     Original. Sjamaar, *Manifolds and Differential Forms*, revised
     edition (2017), Theorem 5.11, p. 70, assumes the cube and the form
@@ -96,6 +97,22 @@ Section FormApply.
                   (ctheta g))).
   Qed.
 
+  (** A coefficient of a form of class [C¹] on an open [U] is
+      continuous at each point of [U]. *)
+  Lemma continuous_at_form_coeff_on `{ExcludedMiddle} {n k : nat} (U : fvec (R := R) n -> HProp)
+    (oU : IsOpenVec U) (w : form n k) (P : list (Fin n) -> form n k)
+    (hP : IsFormPartialsOn U 1 w P) (u : Fin k -> fvec (R := R) n) (y : fvec (R := R) n)
+    (uy : U y)
+    : continuous_at_vec (fun z (_ : Fin 1) => w z u) y.
+  Proof.
+    refine (continuous_of_partials_on U oU (fun z (_ : Fin 1) => w z u)
+              (fun z _ l => P [l] z u) _ _ y uy).
+    - intros z uz _ l.
+      refine (rpartial_eq_on U oU (fun z => P nil z u) _ z uz l _ (fst (fst (hP u))) _).
+      exact (snd (fst (hP u)) nil _ z uz l).
+    - intros z uz _. exact (snd (hP u) nil _ z uz).
+  Qed.
+
 End FormApply.
 
 (** * 2. The partials of a pullback *)
@@ -134,14 +151,7 @@ Section PullbackPartials.
       [H_j], are continuous where they should be. *)
   Local Lemma continuous_w_coeff (u : Fin k -> fvec (R := R) m) (p : fvec (R := R) m) (vp : V p)
     : continuous_at_vec (fun q (_ : Fin 1) => w q u) p.
-  Proof.
-    refine (continuous_of_partials_on V oV (fun q (_ : Fin 1) => w q u)
-              (fun q _ l => Pw [l] q u) _ _ p vp).
-    - intros q vq _ l.
-      refine (rpartial_eq_on V oV (fun q => Pw nil q u) _ q vq l _ (fst (fst (hPw u))) _).
-      exact (snd (fst (hPw u)) nil _ q vq l).
-    - intros q vq _. exact (snd (hPw u) nil _ q vq).
-  Qed.
+  Proof. exact (continuous_at_form_coeff_on V oV w Pw hPw u p vp). Qed.
 
   Local Lemma continuous_Pw_coeff (l : Fin m) (u : Fin k -> fvec (R := R) m)
     (p : fvec (R := R) m) (vp : V p)

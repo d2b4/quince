@@ -1159,11 +1159,15 @@ compose and `continuous_at_vec_of_coords`, and `ContinuityDet`'s
 longer take `P`. The route through `VecChainRule.deriv_compose` was not
 needed.
 
-**Next, (c2).** Forms on an open `U`: `stokes_unit_cube` asks for
-`IsFormPartialsOn` on all of `R^(k+1)`; a version for a form of class
-`C¹` on an open set containing `[0,1]^(k+1)` comes first, then
-`stokes_cube` for `c` of class `C²` on such a set with `MapsInto` it
-into `U`, through `isformpartialson_pullback` with that set as its `U`.
+**Landed, (c2).** `Differential/StokesBoxOn`: `cube_clamp`, the
+coordinatewise clamp onto `[0,1]ⁿ`, is continuous, lands in the cube
+and is the identity there, so a map continuous at each point of the
+cube agrees there with the everywhere continuous `f ∘ cube_clamp`
+(`iscontinuous_clamp`, `rind_unit_cube_clamp`); with it
+`integral_unit_cube_partial_on` (`FTC_Riemann` needs the derivative
+only on `[0, 1]`) and `stokes_unit_cube_on`. `Differential/StokesCubeOn`:
+`stokes_cube_on` and `stokes_chain_on`, each cube with its own open
+`W` (`IsStokesCubeOn`).
 
 **Checked against.** Sjamaar, revised 2017 edition, pp. 63, 66–67, 70,
 72 (text; p. 70 rendered); arXiv 2605.01028v1, section 2 (LaTeX
