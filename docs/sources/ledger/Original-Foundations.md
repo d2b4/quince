@@ -507,6 +507,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Hierarchy/ClassicalOrderedField.v` | original [162] |
 | `theories/Hierarchy/LatticeHom.v` | original [163] |
 | `theories/Hierarchy/ListPairs.v` | original [164] |
+| `theories/Hierarchy/ListSnoc.v` | original (`last_split`, `nil_or_snoc`, `length_snoc`, and `snoc_family`, a family on words from families on their last letter, for `Differential/CkOn`) |
 | `theories/OrderTheory/PreorderLattice.v` | original; after Forster, Kirst and Wehr, arXiv 2006.04399v2, Definition 66, p. 23 [316] |
 | `theories/OrderTheory/PreorderHeyting.v` | original; after the same [316] |
 

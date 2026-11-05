@@ -238,6 +238,26 @@ and `rpartial_at`; the column of `Df x` is `dot_fbasis_r`. (b) imports
 `Tensor/IteratedPartialsOpen`, so it cannot sit in `Analysis/`; place it
 by the layer table.
 
+**Landed (b1)** 2026-11-04, splitting (b) into (b1), steps 5-7 without
+products, and (b2), products and steps 8: `Differential/CkOn`
+(`IsCkOn`, `IsSmoothOn`, `IsCkMapOn`, `IsSmoothMapOn`, `isckon_zero`,
+`issmoothon_isckon`, `partials_of_isckon`, `partials_isckon`,
+`isckon_of_partials`, `isckon_const`, `rpartial_coord`, `isckon_coord`,
+`isckon_plus`), with `Analysis/ContinuityVec` (`continuous_at_vec_local`,
+`continuous_at_vec_const`, `continuous_at_vec_plus`), where (b2)'s
+products belong. Step 6's family is `Hierarchy/ListSnoc.snoc_family f
+Q`, `f` at the empty word and `Q j v` at `v ++ [j]`, through
+`last_split`; the `Q j` come from `IsCkOn U K (D j)`
+by `FiniteDecidable.finite_choice` over `Fin n`. `partials_of_isckon`
+extracts the first partials `P [j]` with their continuity, which the
+sums' induction on `K` feeds back to `isckon_of_partials`. For (b2):
+Quince has no lemma that a product of real maps continuous at a point
+(`continuous_at_vec` into `R¹`, or a coordinate of a map into `Rᵐ`) is
+continuous there, nor that a map with continuous partials on `U` is
+continuous on `U` (`deriv_continuous` after `deriv_of_partials_on`
+gives the latter). The products' induction needs `isckon_le`
+(`C^{K+1}` gives `Cᴷ`, the same family), not yet written.
+
 ## Integration on `R`ⁿ (b)
 
 **Statements.** Sjamaar, revised 2017 edition, Theorem B.9, p. 151,
