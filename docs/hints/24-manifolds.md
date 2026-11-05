@@ -1675,10 +1675,22 @@ Everything that needs a chart reads the form there.
   gives (`DValue`), so the truncated chart is eliminated into a proposition.
   `d ∘ d = 0`, naturality and the differential on functions compare readings,
   by `chart_form_mform_d` and `FormChart.mform_path_chart`.
+- (b1), landed: `TransitionJacobian` takes the transition's Jacobian from
+  `read_jacobian` at the identity and gives the chain rule on three charts by
+  `ChartJacobian.rpartial_compose_value`. `Orientation.IsOrientation` is
+  Michor's normed section of `Or(M)` in charts, and `chart_form_top_transition`
+  is `FormChart.chart_form_transition` with `Tensor/AlternatingDet.alternating_det`.
+  Neither `PropResizing` nor Hausdorff is assumed, since no tangent vector is read.
+- (b2): index charts by `I × Bool`, restrict each to where the sign is `±1` (open,
+  since `s i` is continuous with values `±1`), and compose with the reflection of
+  one coordinate on the negative part, so each transition's determinant becomes
+  positive by `orientation_pos`, `orientation_neg`. `n = 0` has no coordinate to
+  reflect, and there every determinant is already `1`: take the atlas as it is.
 - (c): for a form supported in a chart, integrate the reading on
   `(e₁, …, eₙ)`; two oriented charts agree by
-  `Differential/DiffeoIntegral.integral_diffeo` and `(a2)`, the Jacobian
-  determinant appearing through `Tensor/Alternating`'s expansion. The
+  `Differential/DiffeoIntegral.integral_diffeo` and
+  `Orientation.chart_form_top_transition`, where the Jacobian determinant
+  appears, positive over an oriented atlas. The
   sum over a partition uses `smooth_partition_of_unity_cover`, finite by
   compactness of the support.
 
@@ -1695,14 +1707,16 @@ Everything that needs a chart reads the form there.
   statements take any such proofs (`mform_d_pullback`, `mform_d_function`).
   Michor's Leibniz rule, 9.9 (1), is not in the row.
 
-**Split.** (a1), (a2a), (a2b), (a3), (b), (c), as in the map. (c) may need
+**Split.** (a1), (a2a), (a2b), (a3), (b1), (b2), (c), as in the map. (c) may need
 splitting again: one chart, then the partition.
 
-**Checked against.** The pages above; no statement after (a3) is
-typechecked yet, so this hint gives the route in words. (a1) landed
+**Checked against.** The pages above, and Michor p. 127 and Sjamaar p. 106
+rendered for (b1); no statement after (b1) is typechecked yet, so this hint
+gives the route in words. (a1) landed
 as `Differential/TangentMap`, `ManifoldForm`, `ManifoldFormPullback`,
-(a2a) as `ChartJacobian`, `FormChart`, (a2b) as `SmoothSum`, `SmoothForm`, and
-(a3) as `ChartExtDeriv`, `ManifoldExtDeriv`.
+(a2a) as `ChartJacobian`, `FormChart`, (a2b) as `SmoothSum`, `SmoothForm`,
+(a3) as `ChartExtDeriv`, `ManifoldExtDeriv`, and (b1) as `TransitionJacobian`,
+`Orientation`.
 Michor p. 117 was rendered and read on 2026-11-05, after the (a1) and (a2a)
 commits that claimed it; 9.4 and 9.5 are on that page as cited.
 
@@ -1769,10 +1783,8 @@ Theorem stokes_compact_support {n : nat} (w : form n.+1 n) (P : list (Fin n.+1) 
   : integral (lebesgue_vec n.+1)
       (fun x => ext_deriv (fun j => P (j :: nil)) x (fun i => fbasis n.+1 i)) = 0.
 
-(* proposed: an oriented atlas, the transition Jacobians passed as data *)
-Class IsOrientedAtlas `{Funext} {n : nat} {I : Type} (Vc : I -> fvec (R := R) n -> HProp)
-  (T : I -> I -> fvec (R := R) n -> matrix (R := R) n n) (dom : I -> I -> fvec (R := R) n -> HProp)
-  := oriented_transition : forall i j y, dom i j y -> 0 < det (T i j y).
+(* an oriented atlas is Differential/Orientation.IsOrientedAtlas, with the
+   Jacobians read from the atlas (landed 2026-11-05) *)
 ```
 
 The manifold statement is not given in Rocq: it needs forms on a
