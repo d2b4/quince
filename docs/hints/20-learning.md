@@ -756,7 +756,8 @@ Theorem rademacher_bound (m : nat) (hm : (0 < m)%nat) (t : R) (ht : 0 ≤ t)
   `Z`. A real loss sample is `IndependentRVSeq`, its case `Z := R`.
 - The supremum in `[0, ∞]` is not UML's `R` for classes not closed
   under negation (step 1); say so in the file header.
-- In `Symmetrisation`'s block sections, a fact proved through a map
+- In the block sections of `SymmetrisationBlock` and
+  `SymmetrisationGhost`, a fact proved through a map
   measurable for the block's σ-algebra `G` lifts the universe of the
   events of `R`, and a later use at `X`'s σ-algebra then fails with a
   universe inconsistency (met 2026-11-05 in `ec_point` and

@@ -17,7 +17,7 @@
     The first steps of Lemma 26.2 follow: on each set of the first
     block's σ-algebra, [max (0, L_D(h_i) - L_S(h_i))] is below the
     one-sided ghost gap [sup_j max (0, L_{S'}(h_j) - L_S(h_j))]
-    ([ec_rdev]), so Symmetrisation's [expectation_sup_block] gives
+    ([ec_rdev]), so SymmetrisationGhost's [expectation_sup_block] gives
     [E Rep ≤ E sup_i max (0, L_{S'}(h_i) - L_S(h_i))]
     ([rep_symmetrisation]), and GhostSigns' sign average turns the right
     side into [E E_σ sup_i max (0, Σ_k σ_k (ℓ_i(z k) - ℓ_i(z (m + k))) / m)]
@@ -39,7 +39,8 @@
     5. Symmetrisation
 
     Layer: Learning.
-    Dependencies: FiniteAgnostic, SignAverage, Symmetrisation, GhostSigns;
+    Dependencies: FiniteAgnostic, SignAverage, Symmetrisation, SymmetrisationBlock,
+    SymmetrisationGhost, GhostSigns;
     Probability Expectation, SampleBlock, McDiarmidSharp, McDiarmid,
     SubGaussian, MarkovIntegral, IndependentSample, Independence,
     LebesgueExpectation, ProbabilityMeasure; Measure IndicatorReal, SequenceSigma,
@@ -63,7 +64,8 @@ From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel SigmaGenerat
   SequenceSigma IndicatorReal.
 From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation Independence
   IndependentSample MarkovIntegral SubGaussian McDiarmid McDiarmidSharp SampleBlock Expectation.
-From Quince.Learning Require Import FiniteAgnostic SignAverage Symmetrisation GhostSigns.
+From Quince.Learning Require Import FiniteAgnostic SignAverage Symmetrisation SymmetrisationBlock
+  SymmetrisationGhost GhostSigns.
 
 Local Open Scope hierarchy_scope.
 

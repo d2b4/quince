@@ -239,7 +239,8 @@ entry when the tool is fixed so that the trap is gone.
 
 ## Universes
 
-- 2026-11-05: in `Learning/Symmetrisation`'s sections over the first
+- 2026-11-05: in `Learning/SymmetrisationBlock`'s and
+  `SymmetrisationGhost`'s sections over the first
   block's σ-algebra `G = measurable_generated (block_event z m)`, a
   fact derived through a map measurable for `G` puts the events of `R`
   above `G`'s universe, and a later use at `X`'s σ-algebra then fails
@@ -702,7 +703,7 @@ entry when the tool is fixed so that the trap is gone.
   where the same term typechecks in a fresh section. For a statement
   about expectations on `X`, condition by hand on the sets of the
   generated σ-algebra, by independence
-  (`Learning/Symmetrisation.ec_ghost`, `ec_adev`).
+  (`Learning/SymmetrisationBlock.ec_ghost`, `SymmetrisationGhost.ec_adev`).
 - 2026-11-05: the two forms of a dilation of the `[0, ∞]` Lebesgue
   integral carry different universe constraints. `∫ g(c x) dx =
   |c⁻¹| ∫ g`, by `lintegral_pushforward` along `x ↦ c x` applied to `g`,

@@ -32,8 +32,9 @@
     4. Finite VC dimension and ERM
 
     Layer: Learning.
-    Dependencies: GhostSigns, Symmetrisation, SignMassart, SignAverage,
-    VcDimension, SauerPolynomial, FiniteAgnostic; Probability
+    Dependencies: GhostSigns, SymmetrisationGhost, SymmetrisationBlock,
+    Symmetrisation, SignMassart, SignAverage, VcDimension, SauerPolynomial,
+    FiniteAgnostic; Probability
     MarkovIntegral, FiniteLebesgue, Independence, IndependentSample, Expectation,
     FiniteSpace, LebesgueExpectation, ProbabilityMeasure; Analysis Exp,
     Ln, Sqrt, FiniteMax; Combinatorics PatternCount, FiniteTypes,
@@ -62,8 +63,8 @@ From Quince.Measure Require Import SigmaAlgebra SigmaGenerated MeasurableMap Bor
 From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation FiniteSpace Expectation
   Independence IndependentSample FiniteLebesgue MarkovIntegral.
 From Quince.Analysis Require Import Exp Ln Sqrt FiniteMax.
-From Quince.Learning Require Import FiniteAgnostic SignAverage SignMassart Symmetrisation GhostSigns
-  VcDimension SauerPolynomial.
+From Quince.Learning Require Import FiniteAgnostic SignAverage SignMassart Symmetrisation SymmetrisationGhost
+  GhostSigns VcDimension SauerPolynomial.
 
 Local Open Scope hierarchy_scope.
 

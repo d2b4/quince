@@ -994,11 +994,11 @@ gate.
 | VC dimension (a2): the restriction of a class to `m` points, the growth function and the VC dimension as bounds; Lemma 6.10 for a class, and its polynomial form `(em/d)^d` | present | Original, following Shalev-Shwartz and Ben-David, Definitions 6.5 and 6.9, Lemma 6.10 and Lemma A.5; `Learning/VcDimension`, `SauerPolynomial`; [hint](hints/20-learning.md) |
 | VC dimension (b1): random signs on `m` coordinates; Massart's maximal inequality for absolute signed sums, `E_σ max_i \|Σ_j σ_j a_ij\| ≤ r √(2 ln(2N))` when `Σ_j a_ij² ≤ r²` (split from (b) 2026-10-31) | present | Original, following Shalev-Shwartz and Ben-David, Lemma 26.8 (p. 380), applied to `A ∪ -A`; `Learning/SignAverage`, `SignMassart`; [hint](hints/20-learning.md) |
 | VC dimension (b2a): exchangeability; the law of an independent sample with one law is unchanged by a permutation of its first `N` points, so `E G(z ∘ flip) = E G(z)` for measurable `G` on sequences (split from (b2) 2026-10-31) | present | Original, following Shalev-Shwartz and Ben-David, proof of Theorem 6.11 (pp. 76-77); `Probability/FiniteCylinders`, `SampleExchange`, `SampleSwap`; under `HasTrChoice 0 nat`; [hint](hints/20-learning.md) |
-| VC dimension (b2b1): the ghost sample and symmetrisation, `E sup_h \|L_S(h) - L_D(h)\| ≤ E sup_h \|L_{S'}(h) - L_S(h)\|` for a countable class and the 0-1 loss (split from (b2b) 2026-10-31) | present | Original, following Shalev-Shwartz and Ben-David, proof of Theorem 6.11 (pp. 76-77); `Probability/SampleBlock`, `Learning/Symmetrisation`; [hint](hints/20-learning.md) |
+| VC dimension (b2b1): the ghost sample and symmetrisation, `E sup_h \|L_S(h) - L_D(h)\| ≤ E sup_h \|L_{S'}(h) - L_S(h)\|` for a countable class and the 0-1 loss (split from (b2b) 2026-10-31) | present | Original, following Shalev-Shwartz and Ben-David, proof of Theorem 6.11 (pp. 76-77); `Probability/SampleBlock`, `Learning/Symmetrisation`, `SymmetrisationBlock`, `SymmetrisationGhost`; [hint](hints/20-learning.md) |
 | VC dimension (b2b2): random signs in the ghost gap, `E sup_h \|L_{S'}(h) - L_S(h)\| = E E_σ sup_h \|signed deviation\|` (split from (b2b) 2026-10-31) | present | Original, following Shalev-Shwartz and Ben-David, proof of Theorem 6.11 (pp. 76-77); `Learning/GhostSigns`; under `HasTrChoice 0 nat`; [hint](hints/20-learning.md) |
 | VC dimension (b3): uniform convergence for a class of finite VC dimension, Theorem 6.11 with Massart's constant, and so agnostic PAC learnability by ERM (split from (b) 2026-10-31) | present | Original, following Shalev-Shwartz and Ben-David, Theorems 6.7 and 6.11 (chapter 28's route needs the Rademacher rows); `Learning/GrowthDeviation`; under `HasTrChoice 0 nat`; [hint](hints/20-learning.md) |
 | Rademacher complexity (a1): the representativeness `sup_h (L_D(h) - L_S(h))` of a countable class with losses in `[0, 1]`, its bounded differences `1/m`, and `P (Rep - E Rep ≥ t) ≤ e^{-2mt²}` by McDiarmid (split from (a) 2026-11-05) | present | Quince `Learning/Representativeness` (`rep_concentration`), over section 6's Concentration (d); original, Shalev-Shwartz and Ben-David, section 26.1 (Theorem 26.5's proof) |
-| Rademacher complexity (a2a): ghost sample and random signs for any loss in `[0, 1]`; one-sided symmetrisation `E Rep ≤ E E_σ sup_h max (0, signed gap)` (split from (a2) 2026-11-05) | present | Quince `Learning/Symmetrisation` (`expectation_sup_block`), `GhostSigns` (`ghost_signed`), `Representativeness` (`rep_signed`); original, following Shalev-Shwartz and Ben-David, proofs of Theorem 6.11 and Lemma 26.2 (pp. 376-377); [hint](hints/20-learning.md) |
+| Rademacher complexity (a2a): ghost sample and random signs for any loss in `[0, 1]`; one-sided symmetrisation `E Rep ≤ E E_σ sup_h max (0, signed gap)` (split from (a2) 2026-11-05) | present | Quince `Learning/SymmetrisationGhost` (`expectation_sup_block`), `GhostSigns` (`ghost_signed`), `Representativeness` (`rep_signed`); original, following Shalev-Shwartz and Ben-David, proofs of Theorem 6.11 and Lemma 26.2 (pp. 376-377); [hint](hints/20-learning.md) |
 | Rademacher complexity (a2b): empirical and expected Rademacher complexity; symmetrisation `E Rep ≤ 2 E R(ℓ ∘ H ∘ S)` (Lemma 26.2); Theorem 26.5 as a tail (split from (a2) 2026-11-05) | present | Quince `Learning/Rademacher` (`emp_rad`, `sign_average_le`, `rademacher_symmetrisation`, `rademacher_bound`); original, following Shalev-Shwartz and Ben-David, Lemma 26.2 and Theorem 26.5 (pp. 376-378); under `HasTrChoice 0 nat`; [hint](hints/20-learning.md) |
 | Rademacher complexity (b): Massart's finite-class lemma; bounded-norm linear predictors | present | Quince `Learning/RademacherMassart` (`rad_fin`, `massart`), `RademacherLinear` (`rad_count`, `sign_orthogonal`, `linear_rademacher`); original, following the same, Lemmas 26.8 (p. 380) and 26.10 (p. 382); Sonoda et al., arXiv 2503.19605, for statement shapes; [hint](hints/20-learning.md) |
 | Online learning and bandits (a): prediction with expert advice; the regret of Hedge | present | Quince `Learning/Hedge` (`hoeffding_weights`, `potential_step`, `hedge_regret`, `hedge_regret_tuned`); original, following Lattimore and Szepesvári, *Bandit Algorithms* (2020), (11.7) and section 11.5, note 3 (pp. 152, 157-158); [hint](hints/20-learning.md) |
@@ -1111,20 +1111,6 @@ None open.
 ## Known defects, in the order the process takes them
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
-
-S20-5, found by the review of section 20 (2026-11-05):
-`Learning/Symmetrisation` has 680 lines, almost three times the
-guideline of 250, in ten subjects: real bounds, the 0-1 loss, the ghost
-risk and the two deviations with their bounds and measurability (lines
-78-264), then the first block of a sample, expectations and the ghost
-risk on a set of the block, one hypothesis, and the supremum step
-`expectation_sup_block` (lines 265-680). Splitting by subject gains
-files a later learning batch can import without the whole ghost-sample
-argument. Built on: `GhostSigns`, `Representativeness`, `Rademacher`,
-`GrowthDeviation`. Fix, one batch: move sections 6-10 into a new
-`Learning/SymmetrisationBlock` (or two files, the block's expectations
-and the one-hypothesis and supremum steps), with the imports of the
-four dependants updated; no statement changes.
 
 S20-6, found by the review of section 20 (2026-11-05): three more
 section 20 files (four since S20-4) are well over the guideline and split by subject:
