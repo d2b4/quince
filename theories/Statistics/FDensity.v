@@ -72,17 +72,6 @@ Section GammaFacts.
 
   Context `{Univalence} `{ExcludedMiddle}.
 
-  Lemma gamma_dens_nonpos (a b : R) (ha : 0 < a) (hb : 0 < b) (x : R) (hx : x ≤ 0)
-    : gamma_dens a b ha x = 0.
-  Proof.
-    unfold gamma_dens, half_line.
-    assert (n : ~ (level_gt (fun y => y) 0 (b * x))).
-    { intros p. cbn in p. pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ hb) hx) as q.
-      assert (e : b * 0 = 0) by ring_paths. rewrite e in q.
-      exact (Rlt_irrefl _ (Rlt_le_trans _ _ _ p q)). }
-    rewrite (rind_out _ _ n). ring_paths.
-  Qed.
-
   (** [c f_{Γ(a,b)}(cx) = f_{Γ(a,bc)}(x)]. *)
   Lemma gamma_dens_dilate (a b c : R) (ha : 0 < a) (x : R)
     : gamma_dens a b ha (c * x) * c = gamma_dens a (b * c) ha x.

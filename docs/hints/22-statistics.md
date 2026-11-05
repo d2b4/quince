@@ -1982,20 +1982,18 @@ is out of `Statistics/`'s reach), `Etemadi.etemadi`, `DensityKL.is_kl`,
 
 **Obstacles.**
 
-- The beta kernel through `exp` and `ln` avoids `Rpower`'s domain
-  issue but makes the identity rest on S5-8's axioms until they are
-  lemmas.
-- `pow (1 - th) (n - k)` uses truncated subtraction on `nat`; state the
-  binomial likelihood with `k ≤ n` as a hypothesis.
 - Step 2 needs the strict KL inequality, the same `kl_pos` as maximum
   likelihood (a); build it once.
 - Step 3 needs three absent pieces: an infinite product of probability
   measures (Kolmogorov's extension; section 13's Carathéodory extension
   row is the route), the Lévy upward theorem, and measurable recovery.
-- Scope: the row's "section 5's Gamma function" is the Beta function,
-  row (d), absent; rows (a)–(c) are present.
 
-**Split.** (a) step 1, conjugate families, one batch; (b) step 2,
+**Split.** (a) step 1, conjugate families, landed 2026-11-04 as
+`Statistics/BetaBinomial` and `GammaPoisson` over `BetaLaw` and
+`Posterior`: the beta kernel is `Analysis/BetaReal.beta_integrand`
+(`Rpower`, not the `exp`/`ln` kernel proposed above), and the
+likelihood is `binp` with `k` successes and `m` failures, so no
+truncated subtraction appears; (b) step 2,
 posterior consistency on a finite parameter set, one batch; (c) step 3,
 Doob's theorem, after the product measure and the Lévy upward theorem;
 (d) Bernstein–von Mises, the far target, after (c), maximum likelihood

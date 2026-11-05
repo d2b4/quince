@@ -111,6 +111,17 @@ Section GammaLaw.
     assert (e : (1 : R) * (b * x) = b * x) by ring_paths. rewrite e. ring_paths.
   Qed.
 
+  (** At [x ≤ 0] the density vanishes. *)
+  Lemma gamma_dens_nonpos (x : R) (hx : x ≤ 0) : gamma_dens a b ha x = 0.
+  Proof.
+    unfold gamma_dens, half_line.
+    assert (n : ~ (level_gt (fun y => y) 0 (b * x))).
+    { intros p. cbn in p. pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ hb) hx) as q.
+      assert (e : b * 0 = 0) by ring_paths. rewrite e in q.
+      exact (Rlt_irrefl _ (Rlt_le_trans _ _ _ p q)). }
+    rewrite (rind_out _ _ n). ring_paths.
+  Qed.
+
   Lemma gamma_dens_nonneg (x : R) : 0 ≤ gamma_dens a b ha x.
   Proof.
     apply Rmult_le_pos; [| exact (euler_pos_nonneg a _)].
