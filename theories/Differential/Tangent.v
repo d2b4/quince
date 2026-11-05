@@ -1,0 +1,183 @@
+(** The tangent space of a manifold at a point, as derivations. With a
+    smooth atlas fixed (Differential/Atlas), a smooth function is a
+    function with a proof, a proposition, so two smooth functions are
+    equal when their values are ([path_smooth_function]). A derivation
+    at [p] is a map [X] from smooth functions to [R], linear and with
+    [X (f g) = f(p) X g + g(p) X f] ([IsDerivationAt]); the tangent
+    space at [p] is the type of them ([tangent_space]), and two tangent
+    vectors are equal when they agree on every smooth function
+    ([path_tangent_space]). A derivation kills the constants, through
+    [X 1 = X (1 · 1) = 2 X 1] ([derivation_const]). Sums and scalar
+    multiples of derivations are derivations, so the tangent space is a
+    left [R]-module ([isleftmodule_tangent_space]). Examples: the zero
+    map is a derivation; the operations on tangent vectors, evaluated.
+
+    Original, following Michor, *Topics in Differential Geometry* (AMS
+    Graduate Studies in Mathematics 93, 2008), author's PDF, 1.7–1.8
+    (p. 6): [TₓM] is the linear maps [C^∞(M) → R] with
+    [Xₓ(f g) = Xₓ(f) g(x) + f(x) Xₓ(g)], and [D(1) = D(1 · 1) = 2 D(1)];
+    with the shape of the AFP entry *Smooth Manifolds* (Immler and Zhan,
+    2018), theory [Tangent_Space] ([is_derivation]). Michor reads [TₓM]
+    on germs and identifies it with derivations of [C^∞(M)] through 1.5;
+    here it is defined on [C^∞(M)] directly.
+
+    Contents:
+    1. Smooth functions as a set
+    2. Derivations at a point
+    3. The tangent space as a module
+
+    Layer: Differential.
+    Dependencies: Atlas; Algebra Module, FreeModule; Reals Axioms, Ring;
+    Topology Space; Hierarchy Operations, Notations, Monoid; HoTT
+    Basics, Types, Truncations, ExcludedMiddle.
+
+    License: MIT (this repository's LICENSE). Original. *)
+
+From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
+From Quince.Hierarchy Require Import Operations Notations Monoid.
+From Quince.Reals Require Import Axioms Ring.
+From Quince.Algebra Require Import Module FreeModule.
+From Quince.Topology Require Import Space.
+From Quince.Differential Require Import Atlas.
+
+Local Open Scope hierarchy_scope.
+
+Section Tangent.
+
+  Context `{ExcludedMiddle} `{Funext} {M : Type} `{Open M} {n : nat} {I : Type}
+    (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
+    (Vc : I -> fvec (R := R) n -> HProp) `{A : !IsSmoothAtlas Uc phi psi Vc}.
+
+  (** * 1. Smooth functions as a set *)
+
+  Global Instance ishprop_issmoothfunction (f : M -> R) : IsHProp (IsSmoothFunction psi Vc f).
+  Proof. unfold IsSmoothFunction. exact _. Qed.
+
+  Lemma path_smooth_function (f g : smooth_function psi Vc) (h : forall x, f.1 x = g.1 x)
+    : f = g.
+  Proof. apply path_sigma_hprop. exact (path_forall _ _ h). Qed.
+
+  (** The constant smooth function. *)
+  Definition smooth_const (c : R) : smooth_function psi Vc
+    := (fun _ => c; issmoothfunction_const Uc phi psi Vc c).
+
+  Example smooth_const_at (c : R) (x : M) : (smooth_const c).1 x = c := idpath.
+
+  (** * 2. Derivations at a point *)
+
+  (** Linear, and Leibniz's rule at [p]. The smoothness proofs of the
+      combinations are arguments, so [X] meets each combination however
+      it was proved smooth. *)
+  Definition IsDerivationAt (p : M) (X : smooth_function psi Vc -> R) : Type
+    := prod (forall (f g : smooth_function psi Vc) (a b : R)
+           (hfg : IsSmoothFunction psi Vc (fun x => a * f.1 x + b * g.1 x)),
+           X ((fun x => a * f.1 x + b * g.1 x); hfg) = a * X f + b * X g)
+        (forall (f g : smooth_function psi Vc)
+             (hfg : IsSmoothFunction psi Vc (fun x => f.1 x * g.1 x)),
+             X ((fun x => f.1 x * g.1 x); hfg) = f.1 p * X g + g.1 p * X f).
+
+  Global Instance ishprop_isderivationat (p : M) (X : smooth_function psi Vc -> R)
+    : IsHProp (IsDerivationAt p X).
+  Proof. unfold IsDerivationAt. exact _. Qed.
+
+  Definition tangent_space (p : M) : Type
+    := {X : smooth_function psi Vc -> R & IsDerivationAt p X}.
+
+  Example tangent_space_at (p : M)
+    : tangent_space p = {X : smooth_function psi Vc -> R & IsDerivationAt p X}
+    := idpath.
+
+  Lemma path_tangent_space (p : M) (X Y : tangent_space p) (h : forall f, X.1 f = Y.1 f)
+    : X = Y.
+  Proof. apply path_sigma_hprop. exact (path_forall _ _ h). Qed.
+
+  Lemma derivation_one (p : M) (X : tangent_space p) : X.1 (smooth_const 1) = 0.
+  Proof.
+    pose proof (snd X.2 (smooth_const 1) (smooth_const 1)
+                  (issmoothfunction_mult Uc phi psi Vc _ _ (smooth_const 1).2 (smooth_const 1).2))
+      as e.
+    assert (q : forall hfg, ((fun x : M => (smooth_const 1).1 x * (smooth_const 1).1 x); hfg)
+                            = smooth_const 1).
+    { intro hfg. apply path_smooth_function. intro x. cbn. ring_paths. }
+    rewrite q in e. cbn in e. set (v := X.1 (smooth_const 1)) in *. clearbody v.
+    transitivity ((1 * v + 1 * v) - v); [ring_paths|]. rewrite <- e. ring_paths.
+  Qed.
+
+  (** A derivation kills the constants (Michor, 1.7). *)
+  Lemma derivation_const (p : M) (X : tangent_space p) (c : R) : X.1 (smooth_const c) = 0.
+  Proof.
+    pose proof (fst X.2 (smooth_const 1) (smooth_const 1) c 0
+                  (issmoothfunction_plus Uc phi psi Vc _ _
+                     (issmoothfunction_mult Uc phi psi Vc _ _ (smooth_const c).2 (smooth_const 1).2)
+                     (issmoothfunction_mult Uc phi psi Vc _ _ (smooth_const 0).2 (smooth_const 1).2)))
+      as e.
+    rewrite derivation_one in e.
+    assert (q : forall hfg,
+               ((fun x : M => c * (smooth_const 1).1 x + 0 * (smooth_const 1).1 x); hfg)
+               = smooth_const c).
+    { intro hfg. apply path_smooth_function. intro x. cbn. ring_paths. }
+    rewrite q in e. rewrite e. ring_paths.
+  Qed.
+
+  (** * 3. The tangent space as a module *)
+
+  Context (p : M).
+
+  Definition tangent_zero : tangent_space p.
+  Proof.
+    exists (fun _ => 0). split.
+    - intros f g a b hfg. ring_paths.
+    - intros f g hfg. ring_paths.
+  Defined. (* computes: the Example tangent_zero_at *)
+
+  Definition tangent_plus (X Y : tangent_space p) : tangent_space p.
+  Proof.
+    exists (fun f => X.1 f + Y.1 f). split.
+    - intros f g a b hfg. rewrite (fst X.2), (fst Y.2). ring_paths.
+    - intros f g hfg. rewrite (snd X.2), (snd Y.2). ring_paths.
+  Defined. (* computes: the Example tangent_plus_at *)
+
+  Definition tangent_scale (c : R) (X : tangent_space p) : tangent_space p.
+  Proof.
+    exists (fun f => c * X.1 f). split.
+    - intros f g a b hfg. rewrite (fst X.2). ring_paths.
+    - intros f g hfg. rewrite (snd X.2). ring_paths.
+  Defined. (* computes: the Example tangent_scale_at *)
+
+  Definition tangent_neg (X : tangent_space p) : tangent_space p := tangent_scale (- 1) X.
+
+  (** The zero map is a derivation at every point. *)
+  Example isderivationat_zero : IsDerivationAt p (fun _ => 0) := tangent_zero.2.
+
+  Example tangent_zero_at (f : smooth_function psi Vc) : tangent_zero.1 f = 0 := idpath.
+
+  Example tangent_plus_at (X Y : tangent_space p) (f : smooth_function psi Vc)
+    : (tangent_plus X Y).1 f = X.1 f + Y.1 f
+    := idpath.
+
+  Example tangent_scale_at (c : R) (X : tangent_space p) (f : smooth_function psi Vc)
+    : (tangent_scale c X).1 f = c * X.1 f
+    := idpath.
+
+  Example tangent_neg_at (X : tangent_space p) (f : smooth_function psi Vc)
+    : (tangent_neg X).1 f = - 1 * X.1 f
+    := idpath.
+
+  Global Instance ishset_tangent_space : IsHSet (tangent_space p).
+  Proof. unfold tangent_space. exact _. Qed.
+
+  #[local] Instance plus_tangent : Plus (tangent_space p) := tangent_plus.
+  #[local] Instance zero_tangent : Zero (tangent_space p) := tangent_zero.
+  #[local] Instance neg_tangent : Neg (tangent_space p) := tangent_neg.
+  #[local] Instance scalar_tangent : Scalar R (tangent_space p) := tangent_scale.
+
+  Global Instance isleftmodule_tangent_space : IsLeftModule R (tangent_space p).
+  Proof.
+    snrefine (Build_IsLeftModule _ _ _ _ _ _ _ _ _
+      (Build_IsAbGroup _ _ _ _ (Build_IsGroup _ _ _ _
+         (Build_IsMonoid _ _ _ (Build_IsSemiGroup _ _ _ _) _ _) _ _) _) _ _ _ _).
+    1: exact _.
+    all: intros; apply path_tangent_space; intro f; cbn; ring_paths.
+  Qed.
+
+End Tangent.

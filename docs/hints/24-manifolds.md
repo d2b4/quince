@@ -1554,8 +1554,21 @@ induction on `N`, so no exchange of sums) and
 needed; the closed set is the complement of `Topology/Interior.interior`
 of `{φ_j = 0}`, since one built from `neighborhood` lands a universe too
 high; `smooth_partition_of_unity_cover` with `IsLocallySumOneOn`, the
-hint's statement above with `sum_list` for `fold_right`). Next is (d),
-tangent spaces. Michor
+hint's statement above with `sum_list` for `fold_right`). (d) was split
+the same day into (d1) derivations and chart derivations, (d2) Hadamard's
+lemma and locality, (d3) `tangent_space_chart`, (d4) cotangent spaces and
+vector fields, and (d1) landed: `Differential/Tangent` (`IsDerivationAt`
+and `tangent_space` as above, over `smooth_function psi Vc` only;
+`path_smooth_function`, `path_tangent_space`; `derivation_const`, by
+Michor's `D(1) = D(1 · 1) = 2 D(1)`; `isleftmodule_tangent_space`) and
+`Differential/ChartDerivation` (`rpartial_value`: a smooth map on an open
+set has its partial at each point, unique by `uniqueness_limite`, so it is
+read out of the truncation; `chart_partial f i y v j`; `chart_derivation i
+p u j`, with no `D` and `hD` arguments, since the partial is computed).
+For (d2), locality: if `f = g` on an open `O ∋ p`, a chart bump `b` with
+`b(p) > 0` and `0` off a closed set inside `O` (`BumpCover.bump_cover` or
+`ChartBump.chart_bump`) gives `b (f - g) = 0`, so `b(p) X(f - g) = 0`.
+Michor
 divides by the sum, so no bump equal to `1` near `c` is needed there.
 The hint's `smooth_bump`, equal to `1` near `c`, divides by
 `s(r² - |k|²) + s(|k|² - r²/4)`; `1/x` smooth on `x > 0` is now
