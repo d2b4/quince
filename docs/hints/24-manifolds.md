@@ -1565,9 +1565,22 @@ Michor's `D(1) = D(1 · 1) = 2 D(1)`; `isleftmodule_tangent_space`) and
 set has its partial at each point, unique by `uniqueness_limite`, so it is
 read out of the truncation; `chart_partial f i y v j`; `chart_derivation i
 p u j`, with no `D` and `hD` arguments, since the partial is computed).
-For (d2), locality: if `f = g` on an open `O ∋ p`, a chart bump `b` with
-`b(p) > 0` and `0` off a closed set inside `O` (`BumpCover.bump_cover` or
-`ChartBump.chart_bump`) gives `b (f - g) = 0`, so `b(p) X(f - g) = 0`.
+(d2) was split the same day into (d2a) locality and (d2b) Hadamard's
+lemma, and (d2a) landed: `Differential/BumpCover.bump_at` (a bump in an
+open `O` positive at a point of `O`, factored out of `bump_cover`) and
+`Differential/TangentLocal` (`derivation_zero_near`, `derivation_local`,
+by `b f = 0` for such a bump `b`). For (d2b): `RadialIntegral.radial_partial`
+differentiates `∫₀¹ tᵐ c(x₀ + t(x - x₀)) dt` under the integral sign for
+`C¹` `c`, so `gⱼ = ∫₀¹ ∂ⱼf(c + t(x - c)) dt` has the family
+`w ↦ ∫₀¹ t^{|w|} ∂_w ∂ⱼ f(…) dt`. What is missing is its continuity in
+`x ∈ Rⁿ`: `ParamContinuity.param_continuity` has a real parameter only.
+On a ball it follows from uniform continuity on a smaller closed ball
+(`ClosedBall.vec_closed_ball` compact; `CompactMetric.heine_cantor`
+asks for a metric space whose whole is compact, so the ball as a
+subtype, not yet tried), since `|radial x t - radial y t| ≤ |x - y|`,
+and `ParamContinuity.RiemannInt_abs_bound`. The decomposition itself
+is the fundamental theorem of calculus along `t ↦ f(c + t(x - c))`;
+the Poincaré lemma's `HomotopyOpForm` may hold a model (not read).
 Michor
 divides by the sum, so no bump equal to `1` near `c` is needed there.
 The hint's `smooth_bump`, equal to `1` near `c`, divides by

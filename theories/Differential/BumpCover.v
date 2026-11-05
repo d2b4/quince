@@ -4,11 +4,12 @@
     ([issmoothfunction_open]), read through each chart as the preimage
     under [f ∘ ψᵢ] on [Vcᵢ]. A bump in an open set [O] ([IsBumpIn O f])
     is a smooth function, [≥ 0], that is [0] off a closed set inside
-    [O]. For an open cover [W] of a Hausdorff [M] with a countable
-    base, there is a sequence of bumps, each in some [W j], whose
-    positive sets cover [M] ([bump_cover]): at each point a chart
-    bump with its closed ball inside [Vcᵢ ∩ ψᵢ⁻¹(Wⱼ)] is positive
-    (Differential/ChartBump), the positive sets are open, and
+    [O]. At each point of an open [O] of a Hausdorff [M], a chart bump
+    with its closed ball inside [Vcᵢ ∩ ψᵢ⁻¹(O)] is a bump in [O]
+    positive there ([bump_at], Differential/ChartBump). For an open
+    cover [W] of [M] with a countable base, there is a sequence of
+    bumps, each in some [W j], whose positive sets cover [M]
+    ([bump_cover]): the positive sets are open, and
     Topology/Lindelof takes a countable subcover. Example: [0] is a
     bump in any open set.
 
@@ -106,6 +107,30 @@ Section BumpCover.
              open_top).
   Qed.
 
+  (** At a point of an open set, a bump in it positive there: a chart
+      bump whose closed ball lies in [Vcᵢ ∩ ψᵢ⁻¹(O)]. *)
+  Lemma bump_at (O : M -> HProp) (oO : is_open O) (x : M) (hx : O x)
+    : merely {f : M -> R & (IsBumpIn O f * (0 < f x))%type}.
+  Proof.
+    pose proof (atlas_cover x) as c. strip_truncations. destruct c as [i u].
+    pose proof (chart_open_image (IsChart := atlas_chart i) O oO (phi i x)
+                  (chart_maps_to (IsChart := atlas_chart i) x u,
+                   transport O (chart_left (IsChart := atlas_chart i) x u)^ hx)) as e.
+    strip_truncations. destruct e as [r0 [pr0 hr0]].
+    destruct (small_radius r0 pr0) as [r [pr rr]].
+    assert (sB : forall y, vec_closed_ball (phi i x) r y -> (Vc i ⊓ preimage (psi i) O) y).
+    { intros y hy. assert (e : phi i x + (y - phi i x) = y).
+      { apply path_forall; intro k. change (phi i x k + (y k + - phi i x k) = y k). ring_paths. }
+      rewrite <- e. apply hr0. exact (Rle_lt_trans _ _ _ hy rr). }
+    refine (tr (chart_bump Uc phi i (phi i x) r; ((_, chart_bump_nonneg Uc phi i _ r, _),
+                                                  chart_bump_pos Uc phi i x u r pr))).
+    - exact (chart_bump_smooth Uc phi psi Vc i _ r (fun y hy => fst (sB y hy))).
+    - refine (tr (chart_ball psi i (phi i x) r; (chart_ball_closed Uc phi psi Vc i _ r
+                   (fun y hy => fst (sB y hy)), _, chart_bump_zero Uc phi psi Vc i _ r))).
+      intros z hz. strip_truncations. destruct hz as [y [k p]]. destruct p.
+      exact (snd (sB y k)).
+  Qed.
+
   (** * 3. The countable cover by bumps *)
 
   Theorem bump_cover `{HasTrChoice 0 nat} `{!IsSecondCountable M} {J : Type} `{IsHSet J}
@@ -118,23 +143,8 @@ Section BumpCover.
     refine (lindelof_seq B hB (fun b z => Build_HProp (0 < b.2.1 z)) _ _).
     - intro b. exact (issmoothfunction_open _ (fst (fst b.2.2)) _ (open_half_line 0)).
     - intro x. pose proof (cW x) as c. strip_truncations. destruct c as [j w].
-      pose proof (atlas_cover x) as c. strip_truncations. destruct c as [i u].
-      pose proof (chart_open_image (IsChart := atlas_chart i) (W j) (oW j) (phi i x)
-                    (chart_maps_to (IsChart := atlas_chart i) x u,
-                     transport (W j) (chart_left (IsChart := atlas_chart i) x u)^ w)) as e.
-      strip_truncations. destruct e as [r0 [pr0 hr0]].
-      destruct (small_radius r0 pr0) as [r [pr rr]].
-      assert (sB : forall y, vec_closed_ball (phi i x) r y -> (Vc i ⊓ preimage (psi i) (W j)) y).
-      { intros y hy. assert (e : phi i x + (y - phi i x) = y).
-        { apply path_forall; intro k. change (phi i x k + (y k + - phi i x k) = y k). ring_paths. }
-        rewrite <- e. apply hr0. exact (Rle_lt_trans _ _ _ hy rr). }
-      refine (tr ((j; (chart_bump Uc phi i (phi i x) r; (_, chart_bump_nonneg Uc phi i _ r, _)));
-                  chart_bump_pos Uc phi i x u r pr)).
-      + exact (chart_bump_smooth Uc phi psi Vc i _ r (fun y hy => fst (sB y hy))).
-      + refine (tr (chart_ball psi i (phi i x) r; (chart_ball_closed Uc phi psi Vc i _ r
-                     (fun y hy => fst (sB y hy)), _, chart_bump_zero Uc phi psi Vc i _ r))).
-        intros z hz. strip_truncations. destruct hz as [y [k p]]. destruct p.
-        exact (snd (sB y k)).
+      pose proof (bump_at (W j) (oW j) x w) as b. strip_truncations. destruct b as [f [bf pf]].
+      exact (tr ((j; (f; bf)); pf)).
   Qed.
 
 End BumpCover.
