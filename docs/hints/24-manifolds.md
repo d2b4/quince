@@ -1569,18 +1569,20 @@ p u j`, with no `D` and `hD` arguments, since the partial is computed).
 lemma, and (d2a) landed: `Differential/BumpCover.bump_at` (a bump in an
 open `O` positive at a point of `O`, factored out of `bump_cover`) and
 `Differential/TangentLocal` (`derivation_zero_near`, `derivation_local`,
-by `b f = 0` for such a bump `b`). For (d2b): `RadialIntegral.radial_partial`
-differentiates `∫₀¹ tᵐ c(x₀ + t(x - x₀)) dt` under the integral sign for
-`C¹` `c`, so `gⱼ = ∫₀¹ ∂ⱼf(c + t(x - c)) dt` has the family
-`w ↦ ∫₀¹ t^{|w|} ∂_w ∂ⱼ f(…) dt`. What is missing is its continuity in
-`x ∈ Rⁿ`: `ParamContinuity.param_continuity` has a real parameter only.
-On a ball it follows from uniform continuity on a smaller closed ball
-(`ClosedBall.vec_closed_ball` compact; `CompactMetric.heine_cantor`
-asks for a metric space whose whole is compact, so the ball as a
-subtype, not yet tried), since `|radial x t - radial y t| ≤ |x - y|`,
-and `ParamContinuity.RiemannInt_abs_bound`. The decomposition itself
-is the fundamental theorem of calculus along `t ↦ f(c + t(x - c))`;
-the Poincaré lemma's `HomotopyOpForm` may hold a model (not read).
+by `b f = 0` for such a bump `b`). (d2b) landed the same day:
+`Analysis/RadialContinuity` (`radial_integral_continuous`: the radial
+integral `∫₀¹ tᵐ c(x₀ + t(x - x₀)) dt` is continuous in `x` on `U`; by
+`ParamCover.tube_cover` over `t ∈ [0, 1]`, with `radial_shift_bound`,
+`|t k + (t - t₁)(x - x₀)|² ≤ 2|k|² + 2|t - t₁| |x - x₀|²`, so no
+compactness of a ball was needed) and `Differential/Hadamard`
+(`hadamard`: on any open `U` star-shaped about `c`, merely `gⱼ` smooth
+on `U` with `f(x) = f(c) + Σⱼ (xⱼ - cⱼ) gⱼ(x)` and `rpartial f c j
+(gⱼ c)`; the family `hadamard_family`, read off
+`IntegralRel.integral_choice` from the family `Q` of `f`, which is
+taken out of `IsSmoothOn`'s truncation since the statement is a mere
+proposition; the decomposition by `grad_of_partials_on`,
+`LineDerivative.line_deriv` and `FTC_Riemann`). For (d3), a ball is
+star-shaped about its centre; no lemma says so yet.
 Michor
 divides by the sum, so no bump equal to `1` near `c` is needed there.
 The hint's `smooth_bump`, equal to `1` near `c`, divides by
