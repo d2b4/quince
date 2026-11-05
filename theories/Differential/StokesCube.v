@@ -6,8 +6,8 @@
     [J] with column [i] removed ([face_jacobian]); on the standard basis
     the pullback along the face is the pullback along [c] on
     [e without i] ([pullback_face]). For [c] of class [C²] and [w] of
-    class [C¹] on all of [R]ⁿ, with the partials of [c* w] given,
-    Differential/PullbackExtDeriv's [pullback_ext_deriv_on] turns
+    class [C¹] on all of [R]ⁿ, the partials of [c* w] come from
+    Differential/PullbackPartials, and Differential/PullbackExtDeriv's [pullback_ext_deriv_on] turns
     [∫_c d w] into the integral of [d (c* w)] over the unit cube, and
     StokesBox's [stokes_unit_cube] gives
     [∫_c d w = Σᵢ (-1)^i (∫_{face c i 1} w - ∫_{face c i 0} w)]
@@ -28,7 +28,8 @@
     4. Examples
 
     Layer: Differential.
-    Dependencies: StokesBox, VecInsert, PullbackExtDeriv, Pullback,
+    Dependencies: StokesBox, VecInsert, PullbackPartials,
+    PullbackExtDeriv, Pullback,
     ExtDeriv, Forms; Tensor KroneckerProduct, IteratedPartialsOpen,
     WedgeOne; Measure BoxContinuous, LebesgueVec, VecSigma, IndicatorReal,
     IntegralLinear, Integrable, Measure; Topology SupContinuous,
@@ -50,8 +51,8 @@ From Quince.Topology Require Import Space MetricLimit RealMetric SupMetric SupCo
 From Quince.Measure Require Import Measure Integrable IntegralLinear IndicatorReal VecSigma LebesgueVec
   BoxContinuous.
 From Quince.Tensor Require Import IteratedPartialsOpen WedgeOne KroneckerProduct.
-From Quince.Differential Require Import Forms ExtDeriv Pullback PullbackExtDeriv VecInsert
-  StokesBox.
+From Quince.Differential Require Import Forms ExtDeriv Pullback PullbackExtDeriv PullbackPartials
+  VecInsert StokesBox.
 
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
@@ -148,7 +149,7 @@ Section Cube.
 
   (** Sjamaar's Theorem 5.11 for one cube [c] of class [C²] on all of
       [R^(k+1)], its Jacobian read from its partials, and a form [w] of
-      class [C¹]; [P] are the partials of [c* w]. *)
+      class [C¹]. *)
   Theorem stokes_cube {n k : nat} (c : fvec (R := R) k.+1 -> fvec (R := R) n)
     (Pc : Fin n -> list (Fin k.+1) -> fvec (R := R) k.+1 -> R)
     (hPc : forall r, prod (IsIteratedPartialsOn (fun _ => Build_HProp Unit) 2 (fun t => c t r) (Pc r))
@@ -156,8 +157,6 @@ Section Cube.
     (w : form n k) (Pw : list (Fin n) -> form n k)
     (hw : IsFormOn (fun _ => Build_HProp Unit) w)
     (hPw : IsFormPartialsOn (fun _ => Build_HProp Unit) 1 w Pw)
-    (P : list (Fin k.+1) -> form k.+1 k)
-    (hP : IsFormPartialsOn (fun _ => Build_HProp Unit) 1 (pullback c (fun t r q => Pc r [q] t) w) P)
     : let J := fun t r q => Pc r [q] t in
       cube_integral c J (ext_deriv (fun l => Pw [l]))
       = sum_fin k.+1 (fun i => pow (- 1) (fin_to_nat i)
@@ -165,6 +164,9 @@ Section Cube.
              - cube_integral (face c i 0) (face_jacobian J i 0) w)).
   Proof.
     intro J. unfold cube_integral.
+    set (P := pullback_partials c Pc w Pw).
+    pose proof (isformpartialson_pullback _ isopenvec_full _ isopenvec_full c (fun _ _ => tt)
+                  Pc hPc w Pw hw hPw) as hP.
     transitivity (integral (lebesgue_vec k.+1)
                     (fun t => rind (unit_cube k.+1) t
                               * ext_deriv (fun j => P [j]) t (fun q => fbasis k.+1 q))).

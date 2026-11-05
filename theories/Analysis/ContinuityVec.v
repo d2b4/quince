@@ -6,7 +6,8 @@
     (Analysis/VectorBounds). A coordinate of a continuous map is
     continuous, as a map into [R¹]; a vector scaled by a real map,
     both continuous at [x], is continuous at [x]; so are finite sums,
-    and [G ∘ F] when [F] is continuous at [x] and [G] at [F x].
+    and [G ∘ F] when [F] is continuous at [x] and [G] at [F x]. A map
+    whose coordinates are continuous at [x] is continuous there.
 
     Original.
 
@@ -193,6 +194,19 @@ Section ContinuityVec.
     assert (r5 : (dV + 1) * (t * t) = t * t * dV + t * t) by ring_paths.
     rewrite r1, r2 in s2. rewrite r3 in s1. rewrite r4 in u2. rewrite r5 in u4.
     linarith.
+  Qed.
+
+  (** A map whose coordinates are continuous at [x], each as a map into
+      [R¹], is continuous at [x]: it is [Σₗ Fₗ eₗ]. *)
+  Lemma continuous_at_vec_of_coords {n m : nat} (F : fvec (R := R) n -> fvec (R := R) m)
+    (x : fvec n) (h : forall i, continuous_at_vec (fun z (_ : Fin 1) => F z i) x)
+    : continuous_at_vec F x.
+  Proof.
+    refine (transport (fun G => continuous_at_vec G x) _
+              (continuous_at_vec_sum (fun l z j => F z l * kronecker m j l) x
+                 (fun l => continuous_at_vec_scale (fun z => F z l) (fun _ j => kronecker m j l)
+                             x (h l) (continuous_at_vec_const _ x)))).
+    apply path_forall; intro z. apply path_forall; intro j. apply sum_kronecker.
   Qed.
 
 End ContinuityVec.

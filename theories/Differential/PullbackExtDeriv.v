@@ -84,14 +84,14 @@ Section PullbackPartials.
   Let hess (j : Fin n) (x u : fvec (R := R) n) : fvec (R := R) m
     := fun i => sum_fin n (fun c => Pphi i [j, c] x * u c).
 
-  (** Any partial of [φ* w] along [j] at [y] is the chain rule's sum
-      plus the sum over the places with [H_j] in place [a]. *)
-  Lemma rpartial_pullback (y : fvec (R := R) n) (uy : U y) (j : Fin n)
-    (v : Fin k -> fvec (R := R) n) (q : R)
-    (hq : rpartial (fun z => pullback phi Jac w z v) y j q)
-    : q = sum_fin m (fun l => Pphi l [j] y * pullback phi Jac (Pw [l]) y v)
-          + sum_fin k (fun a => w (phi y)
-                                  (update (fun b => matrix_apply (Jac y) (v b)) a (hess j y (v a)))).
+  (** The partial of [φ* w] along [j] at [y] exists: it is the chain
+      rule's sum plus the sum over the places with [H_j] in place [a]. *)
+  Lemma rpartial_pullback_at (y : fvec (R := R) n) (uy : U y) (j : Fin n)
+    (v : Fin k -> fvec (R := R) n)
+    : rpartial (fun z => pullback phi Jac w z v) y j
+        (sum_fin m (fun l => Pphi l [j] y * pullback phi Jac (Pw [l]) y v)
+         + sum_fin k (fun a => w (phi y)
+                                 (update (fun b => matrix_apply (Jac y) (v b)) a (hess j y (v a))))).
   Proof.
     pose (eb := fun g : Fin k -> Fin m => fun a : Fin k => fbasis m (g a)).
     pose (E := fun z => fsum (fun g : Fin k -> Fin m =>
@@ -146,7 +146,8 @@ Section PullbackPartials.
                        * sum_fin m (fun l => Pw [l] (phi y) (eb g) * Jac y l j)))).
     { refine (derivable_pt_lim_fsum (fun g t => _) _ 0 _). intro g.
       exact (hmult _ _ _ _ (hprod _ _ (hJ g)) (hc g)). }
-    rewrite (rpartial_unique_on U oU _ _ y uy j q _ hE hq dE).
+    refine (rpartial_eq_on U oU E _ y uy j _ (fun z uz => (hE z uz)^) _).
+    refine (transport (rpartial E y j) _ dE).
     assert (exW : forall a, w (phi y) (update (fun b => matrix_apply (Jac y) (v b)) a (hess j y (v a)))
               = fsum (fun g => prod_fin k (update (X := fun _ => R)
                                  (fun b => matrix_apply (Jac y) (v b) (g b)) a (hess j y (v a) (g a)))
@@ -176,6 +177,18 @@ Section PullbackPartials.
       rewrite fsum_swap. apply fsum_ext. intro g.
       rewrite fsum_fin, sum_fin_mult_l. apply sum_fin_ext. intro l.
       change (Jac y l j) with (Pphi l [j] y). ring_paths.
+  Qed.
+
+  (** So any partial of [φ* w] along [j] at [y] is that sum. *)
+  Lemma rpartial_pullback (y : fvec (R := R) n) (uy : U y) (j : Fin n)
+    (v : Fin k -> fvec (R := R) n) (q : R)
+    (hq : rpartial (fun z => pullback phi Jac w z v) y j q)
+    : q = sum_fin m (fun l => Pphi l [j] y * pullback phi Jac (Pw [l]) y v)
+          + sum_fin k (fun a => w (phi y)
+                                  (update (fun b => matrix_apply (Jac y) (v b)) a (hess j y (v a)))).
+  Proof.
+    exact (rpartial_unique_on U oU _ _ y uy j q _ (fun _ _ => idpath) hq
+             (rpartial_pullback_at y uy j v)).
   Qed.
 
   (** * 2. The second partials cancel *)

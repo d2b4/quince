@@ -1138,8 +1138,8 @@ partials need `c` of class `C²`.
 continuous coefficients, through `Topology/SupContinuous`'s
 `iscontinuous_of_partials`), `integral_face_minus` and `stokes_cube`,
 whose hypotheses are those of `pullback_ext_deriv_on` on the whole
-space: `Pc` with `hPc` of order `2`, `Pw` with `hPw`, and `P` with
-`IsFormPartialsOn _ 1 (pullback c J w) P`. `Differential/StokesChain`
+space: `Pc` with `hPc` of order `2`, and `Pw` with `hPw` (until (c1),
+also `P` with `IsFormPartialsOn _ 1 (pullback c J w) P`). `Differential/StokesChain`
 has `singular_cube` (a map with its Jacobian), `cube_chain` (a list
 of weighted cubes), `chain_integral`, `cube_boundary` (`fin_list` of the faces at
 `1` with sign `(-1)^i`, then those at `0` with `-(-1)^i`),
@@ -1147,15 +1147,23 @@ of weighted cubes), `chain_integral`, `cube_boundary` (`fin_list` of the faces a
 cube, the Jacobian equal to the one read from `Pc`) and `stokes_chain`
 under `for_all IsStokesCube`.
 
-**Next, (c).** Build `P` for `c* w`: by `pullback`'s definition,
-`(c* w)(y)(v) = w (c y) (J y · v)`; for `w` multilinear, expand it over
-`fbasis` as `PullbackExtDeriv.rpartial_pullback`'s proof does (the
-`fsum` over `g : Fin k -> Fin m`), so each term is a product of
-`J`'s entries and `y ↦ w (c y) e_g`, whose partials follow from
-`Analysis/VecChainRule.deriv_compose` and `ContinuousPartials`.
-`rpartial_pullback` already gives the value of the partial; what is
-missing is its existence and continuity. Then the open-`U` case:
-`MapsInto` from a neighbourhood of the unit cube.
+**Landed, (c1).** `Differential/PullbackPartials` builds the partials
+of `φ* w` on open `U`, `V` (`pullback_partials`,
+`isformpartialson_pullback`): existence from
+`PullbackExtDeriv.rpartial_pullback_at` (split out of
+`rpartial_pullback`'s proof, which now follows by uniqueness), and
+continuity from `continuous_at_form_apply` (expand `θ (f z) (X z)` over
+the basis on a ball inside `U`, then `ContinuityVec`'s sum, scale,
+compose and `continuous_at_vec_of_coords`, and `ContinuityDet`'s
+`continuous_at_vec_prod_fin`). `stokes_cube` and `IsStokesCube` no
+longer take `P`. The route through `VecChainRule.deriv_compose` was not
+needed.
+
+**Next, (c2).** Forms on an open `U`: `stokes_unit_cube` asks for
+`IsFormPartialsOn` on all of `R^(k+1)`; a version for a form of class
+`C¹` on an open set containing `[0,1]^(k+1)` comes first, then
+`stokes_cube` for `c` of class `C²` on such a set with `MapsInto` it
+into `U`, through `isformpartialson_pullback` with that set as its `U`.
 
 **Checked against.** Sjamaar, revised 2017 edition, pp. 63, 66–67, 70,
 72 (text; p. 70 rendered); arXiv 2605.01028v1, section 2 (LaTeX

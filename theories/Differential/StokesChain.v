@@ -6,9 +6,8 @@
     [∂c = Σᵢ Σ_ρ (-1)^(i+ρ) c_{i,ρ}] with places counted from [0]. The
     boundary of a chain is the sum of its cubes' boundaries with their
     coefficients ([chain_boundary]). When every cube is of class [C²] on
-    all of [R^(k+1)], its Jacobian read from its partials, and the
-    partials of the pullback of [w] are given ([IsStokesCube]),
-    StokesCube's [stokes_cube] cube by cube gives
+    all of [R^(k+1)] with its Jacobian read from its partials
+    ([IsStokesCube]), StokesCube's [stokes_cube] cube by cube gives
     [∫_s d w = ∫_{∂s} w] ([stokes_chain]).
 
     Original. Sjamaar, *Manifolds and Differential Forms*, revised
@@ -24,7 +23,7 @@
     4. Examples
 
     Layer: Differential.
-    Dependencies: StokesCube, StokesBox, VecInsert, Pullback, ExtDeriv,
+    Dependencies: StokesCube, StokesBox, VecInsert, ExtDeriv,
     Forms; Tensor IteratedPartialsOpen; Algebra FreeModule, Matrix;
     Combinatorics ListSum, FiniteSum; Reals Axioms, Ring, Pow; Hierarchy
     List, ListPairs, FinSets, FinNat, Operations, Notations, Projective;
@@ -38,7 +37,7 @@ From Quince.Reals Require Import Axioms Ring Pow.
 From Quince.Combinatorics Require Import ListSum FiniteSum.
 From Quince.Algebra Require Import FreeModule Matrix.
 From Quince.Tensor Require Import IteratedPartialsOpen.
-From Quince.Differential Require Import Forms ExtDeriv Pullback VecInsert StokesBox StokesCube.
+From Quince.Differential Require Import Forms ExtDeriv VecInsert StokesBox StokesCube.
 
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
@@ -121,15 +120,13 @@ End Boundary.
 (** * 3. Stokes's theorem for chains *)
 
 (** A [(k+1)]-cube of class [C²] on all of [R^(k+1)] whose Jacobian is
-    read from its partials, with partials [P] of the pullback of [w]. *)
-Definition IsStokesCube {n k : nat} (c : singular_cube n k.+1) (w : form n k) : Type
+    read from its partials. *)
+Definition IsStokesCube {n k : nat} (c : singular_cube n k.+1) : Type
   := {Pc : Fin n -> list (Fin k.+1) -> fvec (R := R) k.+1 -> R
-      & prod (prod (forall r, prod (IsIteratedPartialsOn (fun _ => Build_HProp Unit) 2
-                                      (fun t => c.1 t r) (Pc r))
-                                    (PartialsContinuousOn (fun _ => Build_HProp Unit) 2 (Pc r)))
-                   (c.2 = fun t r q => Pc r [q] t))
-             {P : list (Fin k.+1) -> form k.+1 k
-              & IsFormPartialsOn (fun _ => Build_HProp Unit) 1 (pullback c.1 c.2 w) P}}.
+      & prod (forall r, prod (IsIteratedPartialsOn (fun _ => Build_HProp Unit) 2
+                                (fun t => c.1 t r) (Pc r))
+                              (PartialsContinuousOn (fun _ => Build_HProp Unit) 2 (Pc r)))
+             (c.2 = fun t r q => Pc r [q] t)}.
 
 Section Chains.
 
@@ -138,17 +135,17 @@ Section Chains.
   Theorem stokes_chain {n k : nat} (w : form n k) (Pw : list (Fin n) -> form n k)
     (hw : IsFormOn (fun _ => Build_HProp Unit) w)
     (hPw : IsFormPartialsOn (fun _ => Build_HProp Unit) 1 w Pw)
-    (s : cube_chain n k.+1) (hs : for_all (fun a => IsStokesCube (snd a) w) s)
+    (s : cube_chain n k.+1) (hs : for_all (fun a => IsStokesCube (snd a)) s)
     : chain_integral s (ext_deriv (fun l => Pw [l])) = chain_integral (chain_boundary s) w.
   Proof.
     induction s as [| [a [c J]] s IH]; [reflexivity |].
-    destruct hs as [[Pc [[hPc p] [P hP]]] hs]. cbn in p, hP. destruct p^.
+    destruct hs as [[Pc [hPc p]] hs]. cbn in p. destruct p^.
     change (a * cube_integral c (fun t r q => Pc r [q] t) (ext_deriv (fun l => Pw [l]))
             + chain_integral s (ext_deriv (fun l => Pw [l]))
             = chain_integral (chain_scale a (cube_boundary (c; fun t r q => Pc r [q] t))
                               ++ chain_boundary s) w).
     rewrite chain_integral_app, chain_integral_scale, chain_integral_cube_boundary, (IH hs).
-    rewrite (stokes_cube c Pc hPc w Pw hw hPw P hP). reflexivity.
+    rewrite (stokes_cube c Pc hPc w Pw hw hPw). reflexivity.
   Qed.
 
 End Chains.
