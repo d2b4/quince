@@ -1131,6 +1131,32 @@ is `integral_unit_cube_partial`'s left side with the pullback on
 `fbasis`, so step 5 reduces to `stokes_unit_cube` for `c*w`, whose
 partials need `c` of class `C²`.
 
+**Landed (b), 2026-11-05.** `Differential/StokesCube` has `face`,
+`face_jacobian` and `cube_integral` as proposed above (with
+`vec_insert`, `fskip`), `pullback_face`, `continuous_vec_insert`,
+`iscontinuous_form_coeff` (a form with continuous partials has
+continuous coefficients, through `Topology/SupContinuous`'s
+`iscontinuous_of_partials`), `integral_face_minus` and `stokes_cube`,
+whose hypotheses are those of `pullback_ext_deriv_on` on the whole
+space: `Pc` with `hPc` of order `2`, `Pw` with `hPw`, and `P` with
+`IsFormPartialsOn _ 1 (pullback c J w) P`. `Differential/StokesChain`
+has `singular_cube` (a map with its Jacobian), `cube_chain` (a list
+of weighted cubes), `chain_integral`, `cube_boundary` (`fin_list` of the faces at
+`1` with sign `(-1)^i`, then those at `0` with `-(-1)^i`),
+`chain_boundary`, `IsStokesCube` (the data of `stokes_cube` for one
+cube, the Jacobian equal to the one read from `Pc`) and `stokes_chain`
+under `for_all IsStokesCube`.
+
+**Next, (c).** Build `P` for `c* w`: by `pullback`'s definition,
+`(c* w)(y)(v) = w (c y) (J y · v)`; for `w` multilinear, expand it over
+`fbasis` as `PullbackExtDeriv.rpartial_pullback`'s proof does (the
+`fsum` over `g : Fin k -> Fin m`), so each term is a product of
+`J`'s entries and `y ↦ w (c y) e_g`, whose partials follow from
+`Analysis/VecChainRule.deriv_compose` and `ContinuousPartials`.
+`rpartial_pullback` already gives the value of the partial; what is
+missing is its existence and continuity. Then the open-`U` case:
+`MapsInto` from a neighbourhood of the unit cube.
+
 **Checked against.** Sjamaar, revised 2017 edition, pp. 63, 66–67, 70,
 72 (text; p. 70 rendered); arXiv 2605.01028v1, section 2 (LaTeX
 source); Spivak not read; the statements typechecked at `05b6a89`.

@@ -4,7 +4,10 @@
     preimage of an open set is open for Analysis/OpenVec's balls, which
     EuclideanCompact matches with the open sets of the sup metric. A
     permutation of the coordinates is continuous for the sup metric
-    ([continuous_vec_permute]), as it moves no coordinate's distance.
+    ([continuous_vec_permute]), as it moves no coordinate's distance. A
+    map with continuous partials everywhere is continuous
+    ([iscontinuous_of_partials]), through Analysis/ContinuousPartials'
+    derivative.
 
     Original.
 
@@ -13,21 +16,22 @@
 
     Layer: Topology.
     Dependencies: EuclideanCompact, InnerNorm, SupMetric, RealMetric,
-    MetricLimit, Metric, Space; Analysis ContinuityVec,
-    FrechetDerivative, OpenVec; LinearAlgebra DotProduct; Algebra
+    MetricLimit, Metric, Space; Analysis ContinuousPartials,
+    PartialIncrement, ContinuityVec, FrechetDerivative, OpenVec; LinearAlgebra DotProduct; Algebra
     FreeModule; Combinatorics FiniteTypes; Reals Axioms, Derived, Ring,
     Inequalities, Abs, Dist; Hierarchy FinSets, Operations, Notations;
-    HoTT Basics, Types, Truncations.
+    HoTT Basics, Types, Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core.
+From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import FinSets Operations Notations.
 From Quince.Combinatorics Require Import FiniteTypes.
 From Quince.Reals Require Import Axioms Derived Ring Inequalities Abs Dist.
 From Quince.Algebra Require Import FreeModule.
 From Quince.LinearAlgebra Require Import DotProduct.
-From Quince.Analysis Require Import OpenVec FrechetDerivative ContinuityVec.
+From Quince.Analysis Require Import OpenVec FrechetDerivative ContinuityVec PartialIncrement
+  ContinuousPartials.
 From Quince.Topology Require Import Space Metric MetricLimit RealMetric SupMetric InnerNorm
   EuclideanCompact.
 
@@ -69,6 +73,19 @@ Section Continuity.
     intros r pr. refine (tr (r; (pr, fun y hy => _))).
     refine (Rle_lt_trans _ _ _ (sup_dist_le _ _ (sup_dist x y) (sup_dist_nonneg x y) _) hy).
     intro i. exact (coord_le_sup_dist x y (e i)).
+  Qed.
+
+  (** Partials [D y j] along every place at every point, continuous in
+      [y], make [f] continuous. *)
+  Lemma iscontinuous_of_partials `{ExcludedMiddle} {n : nat} (f : (Fin n -> R) -> R)
+    (D : fvec (R := R) n -> fvec (R := R) n) (hD : forall y j, rpartial f y j (D y j))
+    (hc : forall y, continuous_at_vec D y)
+    : IsContinuous f.
+  Proof.
+    apply iscontinuous_of_continuous_at_vec. intro x.
+    exact (deriv_continuous (fun y (_ : Fin 1) => f y) x _
+             (continuous_partials_deriv (fun y (_ : Fin 1) => f y) x (fun y _ j => D y j) 1 Rlt_0_1
+                (fun k _ _ j => hD (x + k) j) (fun _ => hc x))).
   Qed.
 
 End Continuity.
