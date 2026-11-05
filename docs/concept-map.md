@@ -1109,4 +1109,51 @@ None open.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-None open.
+S5-21, found by the review of section 5 (2026-11-04): elementary
+bounds on `exp` that `Analysis/Exp` should hold are proved again where
+they are used. `x e^{-x} ≤ 1` is `DeepLearning/StageGamma`'s
+`mul_exp_neg_le_one` (used by `StagePoint`) and
+`DeepLearning/TailResidual`'s `exp_mul_le_1` (`exp (- z) * z ≤ 1`), and
+`Statistics/TiltedMean.mul_exp_ge_neg_inv` (`-1/λ ≤ h e^{λh}` for
+`λ > 0`) reproves its scaled form inline; `1 - x ≤ e^{-x}` is
+`Analysis/ProductDivergent.one_minus_le_exp` and
+`DeepLearning/StageGamma.exp_neg_ge_sub`, each one line from
+`exp_ineq1_le`; and `|t| ≤ e^t + e^{-t}` is proved inline in
+`Statistics/CramerUpper.integrable_of_exp` and
+`Statistics/TiltedMean.integrable_mul_exp`. Fixing it gives one name
+for each bound beside `exp_ineq1_le` and `exp_upper`, so the next file
+finds it by `Search`. Built on: the four files above and their users
+(`StagePoint`, `CramerLower`, `CramerRate`). Fix, one batch: add
+`mul_exp_neg_le_one`, `one_minus_le_exp` and `abs_le_exp_plus_exp_neg`
+to `Analysis/Exp` (proofs from `exp_ineq1_le`, `exp_upper` and
+`exp_mult_opp`; the last needs `Reals/Abs`, inside the layer table), delete the copies, and prove `mul_exp_ge_neg_inv`,
+`integrable_of_exp` and `integrable_mul_exp` from them. This replaces
+the backlog line of 2026-11-01.
+
+S5-22, found by the review of section 5 (2026-11-04): continuity from a
+Lipschitz bound is proved twice outside `Analysis/Continuity`:
+`DeepLearning/LossRisk.continuity_pt_of_lipschitz` (a global bound
+`|f u - f v| ≤ β|u - v|`) and
+`Statistics/TiltedMean.continuity_pt_of_near_lipschitz` (a bound
+`|F x - F x₀| ≤ K|x - x₀|` for `|x - x₀| ≤ 1`, which gives the global
+form). Fixing it puts one lemma beside `continuity_pt_of_full`, where
+`Analysis/LipschitzIntegrable` and later files would look. Built on:
+`LossRisk`'s Assumption 2 slope bound and `TiltedMean`'s
+`mgf_continuous` and `tilted_mean_continuous`. Fix, one batch: move
+`continuity_pt_of_near_lipschitz` to `Analysis/Continuity` (which
+already imports `Reals/MinMax`), derive the global form there
+as `continuity_pt_of_lipschitz`, and delete `LossRisk`'s copy.
+
+S5-23, found by the review of section 5 (2026-11-04): two files are
+over the 250-line guideline and split by subject.
+`Analysis/IteratedLogRecip` (305 lines) has four sections: segment
+products and the logarithm's increment (sections 1-2), then the
+reciprocal's increment and the series of the bound (sections 3-4).
+`Analysis/IteratedLogStep` (262 lines) ends with "The error of the
+first-order increment" (section 4, about 55 lines), which only
+`DeepLearning/` uses. Fixing it brings `scripts/check_standards.py`'s
+warnings for `Analysis/` to none. Built on: eleven `DeepLearning/Stage*`
+files import one or both. Fix, one batch: move sections 3-4 of
+`IteratedLogRecip` into `Analysis/IteratedLogRecipStep` and section 4
+of `IteratedLogStep` into `Analysis/IteratedLogError`, each with its
+header, ledger row and map entry, and update the importers.

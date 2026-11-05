@@ -298,10 +298,6 @@ maintain status columns. Pitfalls met while proving are in
   rows [106] and [107] of `docs/sources/ledger/Original-Probability.md`
   landed without notes and were given them a batch later. Add the check
   with a test in `scripts/test_check_standards.py`.
-- 2026-11-01: `x e^{-x} ≤ 1` is proved twice: `StageGamma.mul_exp_neg_le_one`
-  (`x * exp (- x) ≤ 1`) and `TailResidual.exp_mul_le_1`
-  (`exp (- z) * z ≤ 1`). Move one to `Analysis/Exp` and have both files
-  use it.
 - 2026-11-02: `Statistics/HalmosSavage` cites Halmos and Savage
   (1949), Lemma 7, through Cassese's quotation (arXiv 1401.7895v1,
   p. 1); the paper itself was not read (Project Euclid refused the
