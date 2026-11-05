@@ -1520,19 +1520,26 @@ preimage of an open set of `R` under a smooth function is open;
 `IsBumpIn O f`, smooth, `≥ 0`, `0` off a closed set inside `O`, a
 proposition; `bump_cover`: for an open cover `W` over a set `J`, a
 sequence `nat -> option {j & {f & IsBumpIn (W j) f}}` of chart bumps
-whose positive sets cover `M`). (c2b), the partition itself, is next:
-Michor's `W_n = {f_n > 0, f_i < 1/n for i < n}` (p. 5), local
-finiteness, `g_n = h(f_n) Π h(1/n - f_i)` smooth through
-`smooth_step_smooth` and `issmoothfunction_compose`-style composition,
-the locally finite sum `g` smooth and positive, and the division
-`g_n / g`, which needs `1/x` smooth on `x > 0` (below). Take `f_k = 0`
-at the `None` indices. Michor divides by that sum, so no bump equal to `1` near
+whose positive sets cover `M`). (c2b) landed the same day:
+`Differential/SmoothOne.issmoothon_tower_on` (a tower of derivatives
+at the points of `U` only) and `Differential/SmoothInv` (`rinv_deriv k
+t = c_k (1/t)^(k+1)`, `rinv_smooth` on `pos_line`, `t > 0` in `R¹`;
+`issmoothfunction_post`: `h` smooth on an open `P ⊆ R` after a smooth
+`f` with values in `P`; `issmoothfunction_inv`, `_div` for a positive
+denominator, `issmoothfunction_step` for `h ∘ f`). (c2c), the
+partition itself, is next: Michor's `W_n = {f_n > 0, f_i < 1/n for
+i < n}` (p. 5), open by `issmoothfunction_open`; local finiteness
+near `x` through `V = {f_n > f_n(x)/2}` for the least `n` with
+`x ∈ W_n`; `g_n = h(f_n) Π_{i<n} h(1/n - f_i)`, smooth by
+`issmoothfunction_step` and `_mult`; the locally finite sum `g`
+smooth by `issmoothon_local` and positive; `g_n / g` by
+`issmoothfunction_div`. Take `f_k = 0` at the `None` indices of
+`bump_cover`. Choosing the least `n` needs `n` found by search over a
+decidable or LEM-decided predicate on `nat`. Michor divides by that sum, so no bump equal to `1` near
 `c` is needed there.
 The hint's `smooth_bump`, equal to `1` near `c`, divides by
-`s(r² - |k|²) + s(|k|² - r²/4)` and needs `1/x` smooth on `x > 0`
-first: its derivatives `(-1)ᵏ k! x^{-(k+1)}` exist only on `x > 0`,
-so `issmoothon_tower`, which asks for derivatives at every `t`, needs a
-version on an open set first.
+`s(r² - |k|²) + s(|k|² - r²/4)`; `1/x` smooth on `x > 0` is now
+`SmoothInv.rinv_smooth`, so it needs only that composite.
 
 **Checked against.** Michor, *Topics in Differential Geometry*,
 author's PDF, pp. 1, 3–4, 6, 21–22 (text); the AFP entry's theory
