@@ -650,7 +650,7 @@ copy, pp. 72–77 and 392–393 (text, and the rendered pp. 75, 77); step
 et al. (2021), sections 3 and 8; the statements typechecked at
 `05b6a89`.
 
-## Rademacher complexity (a2)
+## Rademacher complexity (a2b)
 
 (a1), the representativeness and its McDiarmid tail, landed on
 2026-11-05 in `Learning/Representativeness`: `rep_of loss r m y`, the
@@ -658,7 +658,23 @@ supremum in `[0, ∞]` of `rep_term m y i = max (0, r i - seq_emp i m y)`,
 `rep_bounded_difference` (`1/m`) and `rep_concentration`,
 `P (ge_event (deviation P z (rep m)) t) ≤ exp (- (2 * (INR m * (t * t))))`
 with `rep m := rep_of loss (risk P z loss) m`. Steps 3 and 4 of the
-route below are done; (a2) is steps 1 and 2 and the theorem.
+route below are done.
+
+(a2a) landed the same day: `Symmetrisation` and `GhostSigns` are
+stated over any `loss` in `[0, 1]` (`loss01 err` is the 0-1 instance),
+and `GhostSigns` reads the gap through an outer `phi` (`Rabs` or
+`fun a => Rmax 0 a`). `Representativeness.rep_signed` is
+`E rep_of(sample) ≤ E (expect (sign_space m) (fun t => signed_dev z loss
+(fun a => Rmax 0 a) m t x))`, where `signed_dev` at `t` is
+`sup_i max (0, signed_sum t (fun j => ℓ_i(z j) - ℓ_i(z (m + j))) / m)`.
+(a2b) is the rest of step 2 and the theorem: split the signed sum,
+`max (0, u + v) ≤ max (0, u) + max (0, v)` inside the supremum, so the
+sign average is at most `rad_count` of the first block plus that of the
+ghost block with the signs negated; negation is a bijection of
+`sign_space m`, and the ghost block's term has the first block's
+expectation (`SampleExchange.exchange`, or `IdenticalLaws` of the
+blocks). `RademacherLinear.rad_count` is already the `A ∪ {0}`
+complexity of step 1.
 
 **Statements.** Shalev-Shwartz and Ben-David (2014), authors' online
 copy, section 26.1:
@@ -739,17 +755,14 @@ Theorem rademacher_bound (m : nat) (hm : (0 < m)%nat) (t : R) (ht : 0 ≤ t)
   `Z`. A real loss sample is `IndependentRVSeq`, its case `Z := R`.
 - The supremum in `[0, ∞]` is not UML's `R` for classes not closed
   under negation (step 1); say so in the file header.
-- `Learning/Symmetrisation` (`symmetrisation_ghost`) and `GhostSigns`
-  (`ghost_signed`) are stated for the 0-1 loss `loss01 err i` and the
-  two-sided deviation `|L_S - L_D|`. Lemma 26.2 needs them for a loss in
-  `[0, 1]` and the one-sided `L_D - L_S` of `rep_of`. Restate them in
-  place over `loss`; whether their proofs carry over unchanged is
-  unchecked (found 2026-11-05 from their statements and headers; the
-  proofs were not read).
+- In `Symmetrisation`'s block sections, a fact proved through a map
+  measurable for the block's σ-algebra `G` lifts the universe of the
+  events of `R`, and a later use at `X`'s σ-algebra then fails with a
+  universe inconsistency (met 2026-11-05 in `ec_point` and
+  `expectation_sup_block`). Prove `X`-measurability directly, not from
+  `G`-measurability, and read events of `G` set by set.
 
-**Split.** (a1) landed. (a2) may need two batches: first restate
-`Learning/Symmetrisation` and `GhostSigns` over a loss in `[0, 1]`
-without the absolute value, then `Learning/Rademacher`.
+**Split.** (a1) and (a2a) landed. (a2b) is `Learning/Rademacher`.
 
 **Checked against.** Shalev-Shwartz and Ben-David, authors' online
 copy, pp. 375–379 (text, and the rendered p. 378); Sonoda et al.,

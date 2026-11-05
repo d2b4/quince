@@ -231,6 +231,23 @@ entry when the tool is fixed so that the trap is gone.
 
 ## Universes
 
+- 2026-11-05: in `Learning/Symmetrisation`'s sections over the first
+  block's σ-algebra `G = measurable_generated (block_event z m)`, a
+  fact derived through a map measurable for `G` puts the events of `R`
+  above `G`'s universe, and a later use at `X`'s σ-algebra then fails
+  with "Universe inconsistency": `rind C` made `G`-measurable and fed
+  into an `IndependentRV` that `IndependentProduct.independent_product`
+  rejects, and `IsMeasurableMap (d i)` derived from
+  `@IsMeasurableMap X R G _ (d i)` by `measurable_of_block`. Show that
+  a preimage is in `G` set by set (`ec_point` reads each preimage of
+  `rind C` as `⊤`, `C`, its complement or `⊥`), and take
+  `X`-measurability as its own hypothesis (`expectation_sup_block`'s
+  `md'`). In `Learning/Representativeness`, whose header registers
+  `issigmaalgebra_R`, `exact _` for `IsMeasurableMap (fun x => Rmax 0
+  (r - emp x))` gave an instance at the wrong universe; the explicit
+  `measurable_real_max _ _ (IsMeasurableMap1 := measurable_real_plus _ _)`
+  was accepted.
+
 - 2026-11-05: in a chain of paths through `MeasureAgree.lintegral_agree`
   with `DiffeoMeasurableEq.det_measure`, the step
   `lintegral_with_density` on `det_measure` fails with a type that

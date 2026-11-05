@@ -96,9 +96,9 @@ Section Labellings.
   Definition realised_on (m : nat) (y : nat -> Z) (u : Fin (m + m) -> Bool) : Bool
     := match LEM (realised err_bool (points m y) u) _ with inl _ => true | inr _ => false end.
 
-  (** The vector [ℓ(z (m + k)) - ℓ(z k)], [k < m], of a labelling. *)
+  (** The vector [ℓ(z k) - ℓ(z (m + k))], [k < m], of a labelling. *)
   Definition gap_vec (m : nat) (u : Fin (m + m) -> Bool) (j : Fin m) : R
-    := bval (sign_seq u (m + fin_to_nat j)%nat) - bval (sign_seq u (fin_to_nat j)).
+    := bval (sign_seq u (fin_to_nat j)) - bval (sign_seq u (m + fin_to_nat j)%nat).
 
   (** Every realised set of labellings of [n] points has at most [T]
       members: the growth function bounded by a real number. *)
@@ -142,10 +142,10 @@ Section Labellings.
   (** The gap vector of [h_i]'s labelling is that of its losses. *)
   Lemma gap_vec_labelling (m : nat) (y : nat -> Z) (i : nat) (j : Fin m)
     : gap_vec m (labelling m y i) j
-      = loss01 err i (y (m + fin_to_nat j)%nat) - loss01 err i (y (fin_to_nat j)).
+      = loss01 err i (y (fin_to_nat j)) - loss01 err i (y (m + fin_to_nat j)%nat).
   Proof.
     pose proof (is_bounded_fin_to_nat j) as hj. unfold gap_vec.
-    rewrite (labelling_at m y i (m + fin_to_nat j)%nat), (labelling_at m y i (fin_to_nat j)), !loss01_bval;
+    rewrite (labelling_at m y i (fin_to_nat j)), (labelling_at m y i (m + fin_to_nat j)%nat), !loss01_bval;
       [reflexivity | exact _ | exact _].
   Qed.
 
@@ -156,8 +156,8 @@ Section Labellings.
 
   Lemma gap_vec_unit (m : nat) (u : Fin (m + m) -> Bool) (j : Fin m) : Rabs (gap_vec m u j) ≤ 1.
   Proof.
-    unfold gap_vec. destruct (bval_unit (sign_seq u (m + fin_to_nat j)%nat)) as [a0 a1].
-    destruct (bval_unit (sign_seq u (fin_to_nat j))) as [b0 b1]. apply Rabs_le; linarith.
+    unfold gap_vec. destruct (bval_unit (sign_seq u (fin_to_nat j))) as [a0 a1].
+    destruct (bval_unit (sign_seq u (m + fin_to_nat j)%nat)) as [b0 b1]. apply Rabs_le; linarith.
   Qed.
 
   Lemma labelling_realised (m : nat) (y : nat -> Z) (i : nat) : realised_on m y (labelling m y i) = true.
@@ -201,7 +201,7 @@ Section Sample.
       their maximum. *)
   Theorem signed_growth (m : nat) (hm : (0 < m)%nat) (y : nat -> Z) (T : R)
     (hT : GrowthBound err (m + m) T)
-    : expect (sign_space m) (fun t => seq_signed err m t y) ≤ sqrt (2 * ln (2 * T) / INR m).
+    : expect (sign_space m) (fun t => seq_signed (loss01 err) Rabs m t y) ≤ sqrt (2 * ln (2 * T) / INR m).
   Proof.
     set (A := realised_on err m y).
     set (I := {u : Fin (m + m) -> Bool & A u = true}).
@@ -212,13 +212,13 @@ Section Sample.
     assert (hm' : 0 < INR m) by (destruct m; [elim (not_lt_zero_r _ hm) | exact (INR_S_pos _)]).
     pose proof (Rlt_le_incl _ _ (Rinv_pos _ hm')) as hinv.
     (* The supremum over the class is at most the maximum over the labellings. *)
-    assert (h1 : forall t, seq_signed err m t y ≤ / INR m * M t).
+    assert (h1 : forall t, seq_signed (loss01 err) Rabs m t y ≤ / INR m * M t).
     { intros t. unfold seq_signed. refine (to_real_sup_le _ _ (Rmult_le_pos _ _ hinv (fmax_nonneg _)) _).
       intros i.
-      assert (e : (fun j => loss01 err i (y (m + fin_to_nat j)%nat) - loss01 err i (y (fin_to_nat j)))
+      assert (e : (fun j => loss01 err i (y (fin_to_nat j)) - loss01 err i (y (m + fin_to_nat j)%nat))
                   = a (labelling err m y i; labelling_realised err m y i)).
       { apply path_forall. intros j. exact (gap_vec_labelling err m y i j)^. }
-      rewrite e, (Rmult_comm (/ INR m)).
+      rewrite e, Rabs_mult, (Rabs_pos_eq (/ INR m) hinv), (Rmult_comm (/ INR m)).
       exact (Rmult_le_compat_r _ _ _ hinv (fmax_ge (fun u : I => Rabs (signed_sum t (a u))) _)). }
     refine (Rle_trans _ _ _ (expect_le (sign_space m) _ (fun t => / INR m * M t) h1) _).
     rewrite (expect_scal (sign_space m) (/ INR m) (M : random_variable (sign_space m))).
@@ -269,46 +269,55 @@ Section Deviation.
   Local Notation risk01 := (risk P z (loss01 err)).
   Local Notation emp01 := (emp_risk z (loss01 err)).
 
+  (** The ghost gap of Theorem 6.11 reads the gaps through [|·|]. *)
+  Let mabs : @IsMeasurableMap R R measurable_R measurable_R Rabs
+    := @measurable_real_abs _ _ R measurable_R issigmaalgebra_R idmap _.
+
+  Let abs_unit (a : R) (h : Rabs a ≤ 1) : (0 ≤ Rabs a) * (Rabs a ≤ 1) := (Rabs_pos a, h).
+
   Section Size.
 
     Context (m : nat) (hm : (0 < m)%nat).
 
-    Lemma unif_term_le (i : nat) (x : X) : Rabs (emp01 i m x - risk01 i) ≤ unif_dev P z err m x.
+    Lemma unif_term_le (i : nat) (x : X) : Rabs (emp01 i m x - risk01 i) ≤ unif_dev P z (loss01 err) m x.
     Proof.
       refine (to_real_sup_ub (fun i => Rabs (emp01 i m x - risk01 i)) 1 (fun i => Rabs_pos _) _ i).
-      intros k. destruct (emp01_unit z err m hm k x) as [a0 a1].
-      destruct (risk01_unit P z mz hl err merr k) as [b0 b1]. apply Rabs_le; linarith.
+      intros k. destruct (emp_unit z (loss01 err) (loss01_unit err) m hm k x) as [a0 a1].
+      destruct (risk_unit P z mz (loss01 err) (measurable_loss01 err merr) (loss01_unit err) k) as [b0 b1]. apply Rabs_le; linarith.
     Qed.
 
-    Lemma unif_dev_unit (x : X) : (0 ≤ unif_dev P z err m x) * (unif_dev P z err m x ≤ 1).
+    Lemma unif_dev_unit (x : X) : (0 ≤ unif_dev P z (loss01 err) m x) * (unif_dev P z (loss01 err) m x ≤ 1).
     Proof.
       split; [exact (to_real_nonneg _) |]. refine (to_real_sup_le _ 1 (Rlt_le_incl _ _ Rlt_0_1) _).
-      intros k. destruct (emp01_unit z err m hm k x) as [a0 a1].
-      destruct (risk01_unit P z mz hl err merr k) as [b0 b1]. apply Rabs_le; linarith.
+      intros k. destruct (emp_unit z (loss01 err) (loss01_unit err) m hm k x) as [a0 a1].
+      destruct (risk_unit P z mz (loss01 err) (measurable_loss01 err merr) (loss01_unit err) k) as [b0 b1]. apply Rabs_le; linarith.
     Qed.
 
-    #[local] Instance integrable_unif_dev : IsIntegrable mu (unif_dev P z err m).
+    #[local] Instance integrable_unif_dev : IsIntegrable mu (unif_dev P z (loss01 err) m).
     Proof.
       refine (integrable_bounded P _ 1 _).
       2: { intros x. destruct (unif_dev_unit x) as [a0 a1]. rewrite (Rabs_pos_eq _ a0). exact a1. }
-      exact (measurable_unif_dev P z mz err merr m).
+      exact (measurable_unif_dev P z mz (loss01 err) (measurable_loss01 err merr) m).
     Qed.
 
     (** (6.4) with Massart's constant:
         [E sup_i |L_S(h_i) - L_D(h_i)| ≤ √(2 ln (2T) / m)]. *)
     Theorem expected_dev_growth (T : R) (hT : GrowthBound err (m + m) T)
-      : expectation P (unif_dev P z err m) ≤ sqrt (2 * ln (2 * T) / INR m).
+      : expectation P (unif_dev P z (loss01 err) m) ≤ sqrt (2 * ln (2 * T) / INR m).
     Proof.
-      refine (Rle_trans _ _ _ (symmetrisation_ghost P z mz hi hl err merr m hm) _).
-      rewrite (ghost_signed P z mz hi hl err merr m hm).
-      assert (hf : forall t : Fin m -> Bool, IsIntegrable mu (fun x => signed_dev z err m t x * sign_mass m)).
-      { intros t. pose proof (measurable_signed_dev z mz err merr m hm t).
+      refine (Rle_trans _ _ _ (symmetrisation_ghost P z mz hi hl (loss01 err) (measurable_loss01 err merr)
+                                 (loss01_unit err) m hm) _).
+      change (expectation P (fun x => seq_gap (loss01 err) Rabs m (fun k => z k x)) ≤ sqrt (2 * ln (2 * T) / INR m)).
+      rewrite (ghost_signed P z mz hi hl (loss01 err) (measurable_loss01 err merr) (loss01_unit err) Rabs mabs
+                 abs_unit m hm).
+      assert (hf : forall t : Fin m -> Bool, IsIntegrable mu (fun x => signed_dev z (loss01 err) Rabs m t x * sign_mass m)).
+      { intros t. pose proof (measurable_signed_dev z mz (loss01 err) (measurable_loss01 err merr) Rabs mabs m hm t).
         refine (integrable_bounded P _ (sign_mass m) _). intros x. rewrite Rabs_mult.
-        destruct (signed_dev_unit z err m hm t x) as [a0 a1].
+        destruct (signed_dev_unit z (loss01 err) (loss01_unit err) Rabs abs_unit m hm t x) as [a0 a1].
         rewrite (Rabs_pos_eq _ (sign_mass_nonneg m)), (Rabs_pos_eq _ a0).
         refine (Rle_trans _ (1 * sign_mass m) _ (Rmult_le_compat_r _ _ _ (sign_mass_nonneg m) a1) _).
         rewrite Rmult_1_l. exact (Rle_refl _). }
-      pose proof (integrable_fsum mu (fun t x => signed_dev z err m t x * sign_mass m) hf).
+      pose proof (integrable_fsum mu (fun t x => signed_dev z (loss01 err) Rabs m t x * sign_mass m) hf).
       rewrite <- (expectation_const P (sqrt (2 * ln (2 * T) / INR m))).
       refine (expectation_mono P _ _ _). intros x. exact (signed_growth err m hm (fun k => z k x) T hT).
     Qed.
@@ -316,11 +325,11 @@ Section Deviation.
     (** Theorem 6.11 with Massart's constant, in Markov's form:
         [P(sup_i |L_S(h_i) - L_D(h_i)| ≥ ε) ≤ √(2 ln (2T) / m) / ε]. *)
     Theorem uc_growth (T : R) (hT : GrowthBound err (m + m) T) (eps : R) (he : 0 < eps)
-      : P (ge_event (unif_dev P z err m) eps) ≤ sqrt (2 * ln (2 * T) / INR m) / eps.
+      : P (ge_event (unif_dev P z (loss01 err) m) eps) ≤ sqrt (2 * ln (2 * T) / INR m) / eps.
     Proof.
-      pose proof (measurable_unif_dev P z mz err merr m).
-      pose proof (markov P (unif_dev P z err m) (fun x => fst (unif_dev_unit x)) _
-                    (measurable_ge_event (unif_dev P z err m) eps) eps (fun x h => h)) as hk.
+      pose proof (measurable_unif_dev P z mz (loss01 err) (measurable_loss01 err merr) m).
+      pose proof (markov P (unif_dev P z (loss01 err) m) (fun x => fst (unif_dev_unit x)) _
+                    (measurable_ge_event (unif_dev P z (loss01 err) m) eps) eps (fun x h => h)) as hk.
       pose proof (Rle_trans _ _ _ hk (expected_dev_growth T hT)) as h.
       apply (Rmult_le_reg_l eps); [exact he |].
       refine (Rle_trans _ _ _ h (Rle_rewrite_r _ (Rle_refl _))). field_paths. exact (Rlt_Req_neq' _ he).
@@ -338,12 +347,12 @@ Section Deviation.
              -> forall i, risk01 j ≤ risk01 i + eps))}.
     Proof.
       assert (he2 : 0 < eps / 2) by exact (Rdiv_pos _ _ he Rlt_0_2).
-      pose proof (measurable_unif_dev P z mz err merr m).
-      exists (ge_event (unif_dev P z err m) (eps / 2)).
+      pose proof (measurable_unif_dev P z mz (loss01 err) (measurable_loss01 err merr) m).
+      exists (ge_event (unif_dev P z (loss01 err) m) (eps / 2)).
       refine (measurable_ge_event _ _, (uc_growth T hT _ he2, _)).
       intros x j nb hmin i.
-      assert (hlt : unif_dev P z err m x < eps / 2).
-      { destruct (Rle_lt_dec (eps / 2) (unif_dev P z err m x)) as [l | l]; [elim (nb l) | exact l]. }
+      assert (hlt : unif_dev P z (loss01 err) m x < eps / 2).
+      { destruct (Rle_lt_dec (eps / 2) (unif_dev P z (loss01 err) m x)) as [l | l]; [elim (nb l) | exact l]. }
       refine (erm_of_representative (i + j) (fun k => emp01 k m x) risk01 eps
                 (fun k _ => Rle_lt_trans _ _ _ (unif_term_le k x) hlt) j _ (fun k _ => hmin k) i _);
         exact _.
@@ -355,7 +364,7 @@ Section Deviation.
 
       (** Uniform convergence for a class of VC dimension at most [d]. *)
       Corollary uc_vcdim (eps : R) (he : 0 < eps)
-        : P (ge_event (unif_dev P z err m) eps)
+        : P (ge_event (unif_dev P z (loss01 err) m) eps)
           ≤ sqrt (2 * ln (2 * pow (exp 1 * INR (m + m) / INR d) d) / INR m) / eps.
       Proof. exact (uc_growth _ (growth_bound_of_vcdim err d hv (m + m) hd hdm) eps he). Qed.
 

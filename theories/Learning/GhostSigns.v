@@ -1,11 +1,14 @@
-(** Random signs in the ghost gap, the second step of the proof of
-    Theorem 6.11 of Shalev-Shwartz and Ben-David. Swapping the points
-    [z k] and [z (m + k)] for the [k < m] that a sign vector [t] picks
-    leaves the law of the sample unchanged (SampleSwap), and turns the
-    ghost gap [sup_i |L_{S'}(h_i) - L_S(h_i)|] into its signed form
-    [sup_i |Σ_k σ_k (ℓ_i(z (m + k)) - ℓ_i(z k))| / m] ([swap_gap]). Averaging
-    over the uniform signs gives
-    [E sup_i |L_{S'}(h_i) - L_S(h_i)| = E E_σ sup_i |Σ_k σ_k (...)| / m]
+(** Random signs in the ghost gap, the second step of the proofs of
+    Theorem 6.11 and Lemma 26.2 of Shalev-Shwartz and Ben-David. For
+    losses [loss i] in [[0, 1]] and an outer function [φ] taking
+    [[-1, 1]] into [[0, 1]] ([|·|] for Theorem 6.11, [max (0, ·)] for
+    Lemma 26.2), swapping the points [z k] and [z (m + k)] for the
+    [k < m] that a sign vector [t] picks leaves the law of the sample
+    unchanged (SampleSwap), and turns the ghost gap
+    [sup_i φ(L_{S'}(h_i) - L_S(h_i))] into its signed form
+    [sup_i φ(Σ_k σ_k (ℓ_i(z k) - ℓ_i(z (m + k))) / m)] ([swap_gap]).
+    Averaging over the uniform signs gives
+    [E sup_i φ(L_{S'}(h_i) - L_S(h_i)) = E E_σ sup_i φ(Σ_k σ_k (...) / m)]
     ([ghost_signed]).
 
     The ghost gap is read as a function [seq_gap] of the whole sample
@@ -68,7 +71,10 @@ Qed.
 Section Signs.
 
   Context `{Univalence} `{ExcludedMiddle} {Z : Type} `{IsSigmaAlgebra Z}
-    (err : nat -> Z -> HProp) (merr : forall i, is_measurable (err i)).
+    (loss : nat -> Z -> R) (mloss : forall i, IsMeasurableMap (loss i))
+    (hloss : forall i w, (0 ≤ loss i w) * (loss i w ≤ 1))
+    (phi : R -> R) (mphi : IsMeasurableMap phi)
+    (hphi : forall a, Rabs a ≤ 1 -> (0 ≤ phi a) * (phi a ≤ 1)).
 
   #[local] Existing Instance measurable_seq.
   #[local] Instance issigmaalgebra_seq_z : @IsSigmaAlgebra (nat -> Z) measurable_seq
@@ -77,17 +83,19 @@ Section Signs.
   (** * 1. The ghost gap of a sequence *)
 
   (** The empirical risk of [h_i] on the places [0, ..., m - 1] of [y]. *)
-  Definition seq_risk (i m : nat) (y : nat -> Z) : R := sum_range (fun k => loss01 err i (y k)) m / INR m.
+  Definition seq_risk (i m : nat) (y : nat -> Z) : R := sum_range (fun k => loss i (y k)) m / INR m.
 
-  (** [sup_i |L_{S'}(h_i) - L_S(h_i)|] for the sample [y]. *)
+  (** [sup_i φ(L_{S'}(h_i) - L_S(h_i))] for the sample [y]: with [φ = |·|]
+      the ghost gap of Theorem 6.11, with [φ = max (0, ·)] the one-sided
+      gap of Lemma 26.2. *)
   Definition seq_gap (m : nat) (y : nat -> Z) : R
-    := to_real (sup_seq (fun i => of_real (Rabs (seq_risk i m (fun k => y (m + k)%nat) - seq_risk i m y)))).
+    := to_real (sup_seq (fun i => of_real (phi (seq_risk i m (fun k => y (m + k)%nat) - seq_risk i m y)))).
 
-  Example seq_risk_one (i : nat) (y : nat -> Z) : seq_risk i 1 y = (0 + loss01 err i (y 0%nat)) / INR 1
+  Example seq_risk_one (i : nat) (y : nat -> Z) : seq_risk i 1 y = (0 + loss i (y 0%nat)) / INR 1
     := idpath.
 
-  Lemma measurable_loss_seq (i k : nat) : IsMeasurableMap (fun y : nat -> Z => loss01 err i (y k)).
-  Proof. exact (measurable_rind (preimage (fun y : nat -> Z => y k) (err i)) (measurable_coord k _ (merr i))). Qed.
+  Lemma measurable_loss_seq (i k : nat) : IsMeasurableMap (fun y : nat -> Z => loss i (y k)).
+  Proof. intros U mU. exact (measurable_coord k _ (mloss i U mU)). Qed.
 
   Lemma measurable_seq_risk (i m : nat) (sh : nat -> nat)
     : IsMeasurableMap (fun y : nat -> Z => seq_risk i m (fun k => y (sh k))).
@@ -101,8 +109,12 @@ Section Signs.
     unfold seq_gap.
     pose proof (fun i => measurable_seq_risk i m (fun k => (m + k)%nat)).
     pose proof (fun i => measurable_seq_risk i m idmap).
-    pose proof (measurable_sup_seq (fun i y => of_real (Rabs (seq_risk i m (fun k => y (m + k)%nat)
-                                                            - seq_risk i m y))) (fun i => _)).
+    assert (md : forall i, IsMeasurableMap (fun y : nat -> Z => phi (seq_risk i m (fun k => y (m + k)%nat)
+                                                                - seq_risk i m y))).
+    { intros i. exact (measurable_compose (fun y : nat -> Z => seq_risk i m (fun k => y (m + k)%nat)
+                                                         - seq_risk i m y) phi). }
+    pose proof (measurable_sup_seq (fun i y => of_real (phi (seq_risk i m (fun k => y (m + k)%nat)
+                                                           - seq_risk i m y))) (fun i => _)).
     exact _.
   Qed.
 
@@ -110,10 +122,9 @@ Section Signs.
   Proof.
     split; [exact (to_real_nonneg _) |].
     refine (to_real_sup_le _ 1 (Rlt_le_incl _ _ Rlt_0_1) _). intros i.
-    destruct (average_unit (fun k => loss01 err i (y (m + k)%nat)) (fun k => loss01_unit err i _) m hm)
-      as [a0 a1].
-    destruct (average_unit (fun k => loss01 err i (y k)) (fun k => loss01_unit err i _) m hm) as [b0 b1].
-    unfold seq_risk. apply Rabs_le; linarith.
+    destruct (average_unit (fun k => loss i (y (m + k)%nat)) (fun k => hloss i _) m hm) as [a0 a1].
+    destruct (average_unit (fun k => loss i (y k)) (fun k => hloss i _) m hm) as [b0 b1].
+    apply hphi. unfold seq_risk. apply Rabs_le; linarith.
   Qed.
 
   (** * 2. Signs on the first [m] places *)
@@ -134,14 +145,14 @@ Section Signs.
     - elim (n (is_bounded_fin_to_nat j)).
   Qed.
 
-  (** The ghost gap with random signs, [sup_i |Σ_k σ_k (ℓ_i(y (m + k)) - ℓ_i(y k))| / m]. *)
+  (** The gap with random signs, [sup_i φ(Σ_k σ_k (ℓ_i(y k) - ℓ_i(y (m + k))) / m)]. *)
   Definition seq_signed (m : nat) (t : Fin m -> Bool) (y : nat -> Z) : R
-    := to_real (sup_seq (fun i => of_real (Rabs (signed_sum t
-         (fun j => loss01 err i (y (m + fin_to_nat j)%nat) - loss01 err i (y (fin_to_nat j)))) / INR m))).
+    := to_real (sup_seq (fun i => of_real (phi (signed_sum t
+         (fun j => loss i (y (fin_to_nat j)) - loss i (y (m + fin_to_nat j)%nat)) / INR m)))).
 
   Example seq_signed_at (m : nat) (t : Fin m -> Bool) (y : nat -> Z)
-    : seq_signed m t y = to_real (sup_seq (fun i => of_real (Rabs (signed_sum t
-         (fun j => loss01 err i (y (m + fin_to_nat j)%nat) - loss01 err i (y (fin_to_nat j)))) / INR m)))
+    : seq_signed m t y = to_real (sup_seq (fun i => of_real (phi (signed_sum t
+         (fun j => loss i (y (fin_to_nat j)) - loss i (y (m + fin_to_nat j)%nat)) / INR m))))
     := idpath.
 
   (** * 3. The swapped gap is the signed gap *)
@@ -156,33 +167,21 @@ Section Signs.
   Theorem swap_gap (m : nat) (hm : (0 < m)%nat) (t : Fin m -> Bool) (y : nat -> Z)
     : seq_gap m (fun k => y (swap_halves m (sign_seq t) k)) = seq_signed m t y.
   Proof.
-    unfold seq_gap, seq_signed. apply ap, ap, path_forall. intros i. apply ap.
+    unfold seq_gap, seq_signed. apply ap, ap, path_forall. intros i. apply ap, ap.
     set (s := sign_seq t).
-    set (d := fun k => loss01 err i (y (m + k)%nat) - loss01 err i (y k)).
-    pose proof (INR_pos m hm) as pm.
+    set (d := fun k => loss i (y k) - loss i (y (m + k)%nat)).
     rewrite (signed_sum_range m t d).
-    assert (e : sum_range (fun k => loss01 err i (y (swap_halves m s (m + k)%nat))) m
-                - sum_range (fun k => loss01 err i (y (swap_halves m s k))) m
-                = - sum_range (fun k => rsign (s k) * d k) m).
-    { rewrite <- sum_range_minus.
-      transitivity (sum_range (fun k => - (rsign (s k) * d k)) m).
-      - apply sum_range_congr_lt. intros k lk.
-        rewrite (swap_halves_lo m s k lk).
-        assert (nk : ~ (m + k < m)%nat) by exact (not_lt_add m k).
-        assert (lk' : (m + k < m + m)%nat) by exact (nat_add_l_strictly_monotone m lk).
-        rewrite (swap_halves_hi m s (m + k) nk lk').
-        assert (q : (m + k - m)%nat = k) by exact (nat_add_sub_cancel_l k m).
-        rewrite q. unfold d. destruct (s k); cbn; ring_paths.
-      - transitivity (sum_range (fun k => - (1 : R) * (rsign (s k) * d k)) m).
-        + apply sum_range_congr_lt. intros k _. ring_paths.
-        + rewrite <- sum_range_mult_l. ring_paths. }
-    unfold seq_risk.
-    assert (e2 : sum_range (fun k => loss01 err i (y (swap_halves m s (m + k)%nat))) m / INR m
-                 - sum_range (fun k => loss01 err i (y (swap_halves m s k))) m / INR m
-                 = - sum_range (fun k => rsign (s k) * d k) m * / INR m)
-      by (rewrite <- e; ring_paths).
-    rewrite e2, Rabs_mult, Rabs_Ropp, (Rabs_pos_eq (/ INR m) (Rlt_le_incl _ _ (Rinv_pos _ pm))).
-    reflexivity.
+    assert (e : sum_range (fun k => loss i (y (swap_halves m s (m + k)%nat))) m
+                - sum_range (fun k => loss i (y (swap_halves m s k))) m
+                = sum_range (fun k => rsign (s k) * d k) m).
+    { rewrite <- sum_range_minus. apply sum_range_congr_lt. intros k lk.
+      rewrite (swap_halves_lo m s k lk).
+      assert (nk : ~ (m + k < m)%nat) by exact (not_lt_add m k).
+      assert (lk' : (m + k < m + m)%nat) by exact (nat_add_l_strictly_monotone m lk).
+      rewrite (swap_halves_hi m s (m + k) nk lk').
+      assert (q : (m + k - m)%nat = k) by exact (nat_add_sub_cancel_l k m).
+      rewrite q. unfold d. destruct (s k); cbn; ring_paths. }
+    unfold seq_risk. rewrite <- e. ring_paths.
   Qed.
 
 End Signs.
@@ -193,7 +192,10 @@ Section Average.
     `{IsSigmaAlgebra Z} (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
     (z : nat -> X -> Z) (mz : forall k, IsMeasurableMap (z k))
     (hi : IndependentSeq P z) (hl : IdenticalLaws P z)
-    (err : nat -> Z -> HProp) (merr : forall i, is_measurable (err i)).
+    (loss : nat -> Z -> R) (mloss : forall i, IsMeasurableMap (loss i))
+    (hloss : forall i w, (0 ≤ loss i w) * (loss i w ≤ 1))
+    (phi : R -> R) (mphi : IsMeasurableMap phi)
+    (hphi : forall a, Rabs a ≤ 1 -> (0 ≤ phi a) * (phi a ≤ 1)).
 
   #[local] Existing Instance measurable_seq.
   #[local] Instance issigmaalgebra_seq_x : @IsSigmaAlgebra (nat -> Z) measurable_seq
@@ -202,23 +204,23 @@ Section Average.
   Local Notation mu := (pmeasure P).
   #[local] Instance ismeasure_avg : IsMeasure mu := @ismeasure_pmeasure X _ _ P _.
 
-  (** [ghost_dev] is the ghost gap of the sample. *)
-  Example ghost_dev_seq (m : nat) (x : X) : ghost_dev z err m x = seq_gap err m (fun k => z k x)
+  (** [ghost_dev] is the ghost gap of the sample read through [|·|]. *)
+  Example ghost_dev_seq (m : nat) (x : X) : ghost_dev z loss m x = seq_gap loss Rabs m (fun k => z k x)
     := idpath.
 
-  (** [sup_i |Σ_k σ_k (ℓ_i(z (m + k)) - ℓ_i(z k))| / m] at the signs [t]. *)
-  Definition signed_dev (m : nat) (t : Fin m -> Bool) (x : X) : R := seq_signed err m t (fun k => z k x).
+  (** [sup_i φ(Σ_k σ_k (ℓ_i(z k) - ℓ_i(z (m + k))) / m)] at the signs [t]. *)
+  Definition signed_dev (m : nat) (t : Fin m -> Bool) (x : X) : R := seq_signed loss phi m t (fun k => z k x).
 
   Example signed_dev_seq (m : nat) (t : Fin m -> Bool) (x : X)
-    : signed_dev m t x = seq_signed err m t (fun k => z k x)
+    : signed_dev m t x = seq_signed loss phi m t (fun k => z k x)
     := idpath.
 
   Lemma measurable_swapped_gap (m : nat) (s : nat -> Bool)
-    : IsMeasurableMap (fun x => seq_gap err m (fun k => z (swap_halves m s k) x)).
+    : IsMeasurableMap (fun x => seq_gap loss phi m (fun k => z (swap_halves m s k) x)).
   Proof.
     pose proof (measurable_into_seq (fun x k => z (swap_halves m s k) x) (fun k => mz _)).
-    pose proof (measurable_seq_gap err merr m).
-    exact (measurable_compose (fun x k => z (swap_halves m s k) x) (seq_gap err m)).
+    pose proof (measurable_seq_gap loss mloss phi mphi m).
+    exact (measurable_compose (fun x k => z (swap_halves m s k) x) (seq_gap loss phi m)).
   Qed.
 
   Section Size.
@@ -226,8 +228,8 @@ Section Average.
     Context (m : nat) (hm : (0 < m)%nat).
 
     Lemma signed_dev_swap (t : Fin m -> Bool) (x : X)
-      : signed_dev m t x = seq_gap err m (fun k => z (swap_halves m (sign_seq t) k) x).
-    Proof. exact (swap_gap err m hm t (fun k => z k x))^. Qed.
+      : signed_dev m t x = seq_gap loss phi m (fun k => z (swap_halves m (sign_seq t) k) x).
+    Proof. exact (swap_gap loss phi m hm t (fun k => z k x))^. Qed.
 
     #[local] Instance measurable_signed_dev (t : Fin m -> Bool) : IsMeasurableMap (signed_dev m t).
     Proof.
@@ -236,13 +238,14 @@ Section Average.
     Qed.
 
     Lemma signed_dev_unit (t : Fin m -> Bool) (x : X) : (0 ≤ signed_dev m t x) * (signed_dev m t x ≤ 1).
-    Proof. rewrite signed_dev_swap. exact (seq_gap_unit err m hm _). Qed.
+    Proof. rewrite signed_dev_swap. exact (seq_gap_unit loss hloss phi hphi m hm _). Qed.
 
     (** For each choice of signs, the signed gap has the expectation of the ghost gap. *)
     Lemma expectation_signed (t : Fin m -> Bool)
-      : expectation P (signed_dev m t) = expectation P (ghost_dev z err m).
+      : expectation P (signed_dev m t) = expectation P (fun x => seq_gap loss phi m (fun k => z k x)).
     Proof.
-      refine (_ @ exchange P z mz hi hl m (sign_seq t) (seq_gap err m) (measurable_seq_gap err merr m)).
+      refine (_ @ exchange P z mz hi hl m (sign_seq t) (seq_gap loss phi m)
+                    (measurable_seq_gap loss mloss phi mphi m)).
       apply ap, path_forall. exact (signed_dev_swap t).
     Qed.
 
@@ -273,7 +276,7 @@ Section Average.
   (** The ghost gap and its average over random signs have one
       expectation (the step from (6.5) to the signed sums, p. 77). *)
   Theorem ghost_signed (m : nat) (hm : (0 < m)%nat)
-    : expectation P (ghost_dev z err m)
+    : expectation P (fun x => seq_gap loss phi m (fun k => z k x))
       = expectation P (fun x => expect (sign_space m) (fun t => signed_dev m t x)).
   Proof.
     pose proof (fun t => measurable_signed_dev m hm t) as ms.
@@ -285,7 +288,8 @@ Section Average.
       refine (Rle_trans _ (1 * sign_mass m) _ (Rmult_le_compat_r _ _ _ (sign_mass_nonneg m) a1) _).
       rewrite Rmult_1_l. exact (Rle_refl _). }
     unfold expect. rewrite (expectation_fsum_sign m (fun t x => signed_dev m t x * sign_mass m) hf).
-    transitivity (fsum (fun _ : Fin m -> Bool => expectation P (ghost_dev z err m) * sign_mass m)).
+    transitivity (fsum (fun _ : Fin m -> Bool
+                        => expectation P (fun x => seq_gap loss phi m (fun k => z k x)) * sign_mass m)).
     - rewrite <- fsum_mult_l, sign_mass_sum. ring_paths.
     - apply fsum_ext. intros t. pose proof (ms t).
       rewrite <- (expectation_signed m hm t).
