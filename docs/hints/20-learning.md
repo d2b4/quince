@@ -724,18 +724,16 @@ Theorem rademacher_bound (m : nat) (hm : (0 < m)%nat) (t : R) (ht : 0 ≤ t)
 
 **Obstacles.**
 
-- McDiarmid's hint states the theorem for `g : (nat -> R) -> R` over
-  real coordinates. This node needs it for coordinates in a measurable
-  space `Z`, as Lemma 26.4 and Vershynin's footnote state it. Ask the
-  (b2) batch to state `splice`, `sample` and the Doob martingale over
-  any measurable space `A` with `measurable_seq (A := A)`. It costs
-  nothing there and saves a restatement here.
-- So this node waits on concentration (b2), which waits on the
-  freezing lemma.
+- Section 6's McDiarmid ((b2a1)–(b2b)) states the theorem for
+  `g : (nat -> R) -> R` over real coordinates. This node needs it for
+  coordinates in a measurable space `Z`, as Lemma 26.4 and Vershynin's
+  footnote state it. Section 6's row Concentration (d) (added
+  2026-11-05) restates `splice`, `sample`, the Doob process and the
+  freezing lemma over any measurable space; this node waits on it.
 - The supremum in `[0, ∞]` is not UML's `R` for classes not closed
   under negation (step 1); say so in the file header.
 
-**Split.** One batch after VC dimension (b2) and concentration (b2):
+**Split.** One batch after VC dimension (b2) and concentration (d):
 `Learning/Rademacher`.
 
 **Checked against.** Shalev-Shwartz and Ben-David, authors' online

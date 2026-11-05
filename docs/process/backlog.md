@@ -285,14 +285,6 @@ maintain status columns. Pitfalls met while proving are in
   `Record` over a parameter carrier whose fields mix operations on that
   carrier (`X -> X -> X`, `X`) with laws, which belong in an `IsX`
   class; list the deliberate exceptions as `packed_carriers.txt` does.
-- 2026-10-31: Rademacher complexity (a) is blocked: section 6's
-  McDiarmid (`Probability/McDiarmidSharp`, `DoobProcess`) takes real
-  coordinates, `f : nat -> X -> R` and `g : (nat -> R) -> R`, while
-  Theorem 26.5 applies it to the sample points in a measurable space
-  `Z` (Lemma 26.4). Unblocking it means stating `sample`, `splice`,
-  the Doob process and the freezing lemma (`Probability/Freezing`,
-  `IndependentSelection`, `IndependentLeaveOut`) over any measurable
-  space, about eight files; plan it as its own row in section 6.
 - 2026-11-01: `scripts/check_standards.py` does not check that each
   `[n]` cited in a ledger file's table has a note `n.` under "Notes:";
   rows [106] and [107] of `docs/sources/ledger/Original-Probability.md`
