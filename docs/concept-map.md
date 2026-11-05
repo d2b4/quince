@@ -1112,4 +1112,46 @@ None open.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-None open.
+S20-4, found by the review of section 20 (2026-11-05): the empirical
+risk of a hypothesis on a sequence is defined twice with the same body,
+`sum_range (fun k => loss i (y k)) m / INR m`: `Learning/GhostSigns`'s
+`seq_risk` and `Learning/Representativeness`'s `seq_emp`, although
+`Representativeness` imports `GhostSigns`. `FiniteAgnostic`'s `emp_risk
+z loss i m x` is the same average read at `fun k => z k x`. Stating it
+once gains one name for the lemmas about it (`seq_emp_nonneg`,
+`seq_emp_close` are proved only for `seq_emp`) and keeps a later file
+that reads both from converting between them. Built on:
+`Representativeness` (16 uses) and through it `Learning/Rademacher`.
+Fix, one batch: delete `seq_emp` and state `Representativeness` over
+`GhostSigns.seq_risk`, moving `seq_emp_nonneg` and `seq_emp_close`
+beside `seq_risk` under its name; no other statement changes.
+
+S20-5, found by the review of section 20 (2026-11-05):
+`Learning/Symmetrisation` has 680 lines, almost three times the
+guideline of 250, in ten subjects: real bounds, the 0-1 loss, the ghost
+risk and the two deviations with their bounds and measurability (lines
+78-264), then the first block of a sample, expectations and the ghost
+risk on a set of the block, one hypothesis, and the supremum step
+`expectation_sup_block` (lines 265-680). Splitting by subject gains
+files a later learning batch can import without the whole ghost-sample
+argument. Built on: `GhostSigns`, `Representativeness`, `Rademacher`,
+`GrowthDeviation`. Fix, one batch: move sections 6-10 into a new
+`Learning/SymmetrisationBlock` (or two files, the block's expectations
+and the one-hypothesis and supremum steps), with the imports of the
+four dependants updated; no statement changes.
+
+S20-6, found by the review of section 20 (2026-11-05): three more
+section 20 files are well over the guideline and split by subject:
+`Learning/ExploreCommit` (437 lines: indicators and sums over rounds,
+the policy, the explore means, the commit probabilities, the
+pseudo-regret, committing by `fin_argmax`), `Learning/Representativeness`
+(388: sums that differ at one place, the representativeness, bounded
+differences, measurability, concentration, symmetrisation) and
+`Learning/GrowthDeviation` (384: labellings of the `2m` points, the
+sign average for one sample, the expected deviation, finite VC
+dimension and ERM). Built on: `ExploreCommit` by the eleven bandit
+files (`StackRun` to `UCBGapFree`); `Representativeness` by
+`Rademacher`; `GrowthDeviation` by none. Fix, one batch: split each at
+a section boundary into two files of at most about 250 lines (for
+`Representativeness`, after S20-4), updating imports; no statement
+changes.
