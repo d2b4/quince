@@ -6,7 +6,9 @@
     reading the finite integrals as reals gives [∫ h = ∫ f + ∫ g]. The
     integral is homogeneous, by IntegralScaling for a non-negative
     factor and by exchanging the parts for a negative one; it is
-    monotone, and [|∫ f| ≤ ∫ |f|].
+    monotone, and [|∫ f| ≤ ∫ |f|]. A sum over [Fin n] of integrable
+    functions is integrable with the sum of the integrals, by induction
+    on [n].
 
     Original; Folland, *Real Analysis*, section 2.3 (Propositions 2.21
     and 2.22), for the statements.
@@ -14,22 +16,25 @@
     Contents:
     1. Positive and negative parts of a sum
     2. Linearity and monotonicity
+    3. Finite sums
 
     Layer: Measure.
     Dependencies: ExtendedArith, Integrable, IntegralScaling,
     IntegralAdditive, Integral, SimpleRep, SimpleApproximation,
     SimpleFunction, MeasurableReal, MeasurableExtended, LebesgueHalfLine,
     Borel, Measure, SigmaAlgebra, MeasurableMap, ExtendedReal,
-    ExtendedSeries; Numbers Linarith; Reals Axioms, Derived, Ring, Order,
-    Inequalities, Abs, MinMax, Parts; Hierarchy Operations, Notations,
-    Orders; HoTT Basics, Types, ExcludedMiddle.
+    ExtendedSeries; Numbers Linarith; Combinatorics ListSum; Reals Axioms,
+    Derived, Ring, Order, Inequalities, Abs, MinMax, Parts; Hierarchy
+    FinSets, Operations, Notations, Orders; HoTT Basics, Types,
+    ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Orders.
+From Quince.Hierarchy Require Import FinSets Operations Notations Orders.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs MinMax Parts.
 From Quince.Numbers Require Import Linarith.
+From Quince.Combinatorics Require Import ListSum.
 From Quince.Measure Require Import ExtendedArith SigmaAlgebra MeasurableMap Borel
   ExtendedReal ExtendedSeries Measure LebesgueHalfLine MeasurableReal MeasurableExtended
   SimpleFunction SimpleApproximation SimpleRep Integral IntegralAdditive IntegralScaling
@@ -166,5 +171,29 @@ Section Linear.
     - refine (integral_mono f (fun x => Rabs (f x)) _). intros x. exact (Rle_abs _).
   Qed.
 
+
+  (** * 3. Finite sums *)
+
+  Lemma integrable_sum_fin (n : nat) (h : Fin n -> X -> R)
+    (hi : forall k, IsIntegrable mu (h k))
+    : IsIntegrable mu (fun x => sum_fin n (fun k => h k x)).
+  Proof.
+    induction n as [| n IH].
+    - exact (integrable_zero mu).
+    - pose proof (IH (fun k => h (inl k)) (fun k => hi (inl k))). pose proof (hi (inr tt)).
+      exact (integrable_plus mu _ _).
+  Qed.
+
+  Lemma integral_sum_fin (n : nat) (h : Fin n -> X -> R)
+    (hi : forall k, IsIntegrable mu (h k))
+    : integral mu (fun x => sum_fin n (fun k => h k x)) = sum_fin n (fun k => integral mu (h k)).
+  Proof.
+    induction n as [| n IH].
+    - exact (integral_zero mu).
+    - pose proof (integrable_sum_fin n (fun k => h (inl k)) (fun k => hi (inl k))).
+      pose proof (hi (inr tt)).
+      refine (integral_plus _ _ @ _).
+      exact (ap (fun w => w + _) (IH (fun k => h (inl k)) (fun k => hi (inl k)))).
+  Qed.
 
 End Linear.

@@ -22,7 +22,7 @@
     Layer: Learning.
     Dependencies: StackRun, UCB, ExploreCommit; Probability VarianceSum,
     FiniteLebesgue, LebesgueExpectation, ProbabilityMeasure; Measure
-    Integrable, SigmaAlgebra; Combinatorics FiniteSum, FiniteSumRing,
+    IntegralLinear, Integrable, SigmaAlgebra; Combinatorics FiniteSum, FiniteSumRing,
     ListSum; Reals Axioms, Derived, Ring, Order, Inequalities, Abs;
     Hierarchy FinSets, RangeSum, Operations, Notations; HoTT Basics,
     Types, ExcludedMiddle, Spaces.Nat.
@@ -33,7 +33,7 @@ From HoTT Require Import Basics Types ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets RangeSum Operations Notations.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs.
 From Quince.Combinatorics Require Import FiniteSum FiniteSumRing ListSum.
-From Quince.Measure Require Import SigmaAlgebra Integrable.
+From Quince.Measure Require Import SigmaAlgebra Integrable IntegralLinear.
 From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation VarianceSum
   FiniteLebesgue.
 From Quince.Learning Require Import ExploreCommit UCB StackRun.

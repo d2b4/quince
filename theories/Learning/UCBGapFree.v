@@ -24,8 +24,8 @@
     Layer: Learning.
     Dependencies: UCBRegret, UCBCounts, UCB, ExploreCommit; Probability
     FiniteLebesgue, SubGaussian, Independence, LebesgueExpectation,
-    ProbabilityMeasure; Measure MeasurableMap, Borel, SigmaAlgebra; Analysis
-    Ln, Sqrt; Combinatorics FiniteSum, FiniteSumRing, ListSum; Reals
+    ProbabilityMeasure; Measure IntegralLinear, MeasurableMap, Borel,
+    SigmaAlgebra; Analysis Ln, Sqrt; Combinatorics FiniteSum, FiniteSumRing, ListSum; Reals
     Axioms, Derived, Ring, Order, Inequalities, Archimedean; Numbers
     Linarith; Hierarchy FinSets, Operations, Notations; HoTT Basics,
     Types, ExcludedMiddle, Spaces.Nat.
@@ -38,7 +38,7 @@ From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Arch
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Ln Sqrt.
 From Quince.Combinatorics Require Import FiniteSum FiniteSumRing ListSum.
-From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel Integrable.
+From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel Integrable IntegralLinear.
 From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation Independence
   SubGaussian FiniteLebesgue.
 From Quince.Learning Require Import ExploreCommit UCB UCBCounts UCBRegret.

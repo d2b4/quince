@@ -1107,6 +1107,30 @@ map whose image is the face), with `vec_insert k i e t (fskip k i q) =
 t q` and `vec_insert k i e t i = e`, and the face integrals; the
 `(-1)^i` there is `pow (-1) (fin_to_nat i)`, as in `ext_deriv_basis`.
 
+**Landed (a2), 2026-11-05.** `Differential/VecInsert` has `fpick k i`,
+the permutation of `Fin k.+1` sending `i` last and `fskip k i q` to
+`inl q` (`fpick_equiv`, inverse `funpick`), and `vec_insert k i s t :=
+vec_snoc (t, s) ∘ fpick k i`, with `vec_insert_at`, `vec_insert_skip`,
+`vec_insert_shift` (a step along `eᵢ` moves the inserted coordinate)
+and `fskip_cases` (every place is `i` or `fskip k i q`).
+`Differential/StokesBox` has `unit_cube n` (`vec_box` from `0` to
+`1`), `integral_unit_cube_partial` (`h` continuous for the sup metric
+and `rpartial g y i (h y)` at every `y`), `stokes_unit_cube` (`w` a form
+on all of `R^(k+1)` with `IsFormPartialsOn _ 1 w P`; face terms are one
+integral of the difference, so no integrability of `w` itself is
+needed), `divergence_unit_cube`, `green_unit_square` and
+`derivable_pt_lim_unshift`. `Topology/SupContinuous` has
+`iscontinuous_of_continuous_at_vec`, the bridge from
+`continuous_at_vec` (dot product) to `IsContinuous` for `open_metric
+sup_dist` (Measure/BoxContinuous's `open_vec`). Measure/IntegralLinear
+now holds `integrable_sum_fin` and `integral_sum_fin`, moved down from
+Probability/FiniteLebesgue so that Differential can use them. For (b):
+step 4's `pullback_face` and the `cube_integral` above are still to
+write, with `vec_insert` in place of `fin_insert`; a cube's integral
+is `integral_unit_cube_partial`'s left side with the pullback on
+`fbasis`, so step 5 reduces to `stokes_unit_cube` for `c*w`, whose
+partials need `c` of class `C²`.
+
 **Checked against.** Sjamaar, revised 2017 edition, pp. 63, 66–67, 70,
 72 (text; p. 70 rendered); arXiv 2605.01028v1, section 2 (LaTeX
 source); Spivak not read; the statements typechecked at `05b6a89`.

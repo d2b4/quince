@@ -25,7 +25,7 @@
     Dependencies: Statistics CharFnNormal, NoncentralChiSquared;
     Probability LebesgueExpectation, WeakConvergence, FiniteLebesgue,
     DensityMeasure, Density, NormalDensity, RandomVariable, Independence,
-    ProbabilityMeasure; Measure MeasureAgree, Integrable,
+    ProbabilityMeasure; Measure MeasureAgree, IntegralLinear, Integrable,
     MeasurableConst, MeasurableReal, MeasurableMap, Borel, SigmaAlgebra,
     ExtendedReal, ExtendedSeries; Algebra FreeModule; LinearAlgebra
     DotProduct; Combinatorics ListSum, FiniteSum; Reals Axioms, Derived, Ring, Order, Inequalities, Abs;
@@ -41,7 +41,7 @@ From Quince.Combinatorics Require Import ListSum FiniteSum.
 From Quince.Algebra Require Import FreeModule.
 From Quince.LinearAlgebra Require Import DotProduct.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel MeasurableReal MeasurableConst Integrable
-  MeasureAgree ExtendedReal ExtendedSeries.
+  IntegralLinear MeasureAgree ExtendedReal ExtendedSeries.
 From Quince.Probability Require Import ProbabilityMeasure RandomVariable Independence Density
   NormalDensity DensityMeasure LebesgueExpectation WeakConvergence FiniteLebesgue.
 From Quince.Statistics Require Import CharFnNormal NoncentralChiSquared.

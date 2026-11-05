@@ -1,7 +1,8 @@
 (** A finite probability space as a probability measure, and the
     agreement of the two expectations. Sums over a finite type of finite
-    measures are finite measures, and sums of integrable functions are
-    integrable with the sum of the integrals, by induction along an
+    measures are finite measures, by induction along an enumeration, and
+    sums of integrable functions are integrable with the sum of the
+    integrals, by Measure/IntegralLinear's sums over [Fin n] along an
     enumeration; the statements over a finite type hold at any
     enumeration, and are propositions, so the merely given one serves.
     The mass function of a finite probability space gives the measure
@@ -80,33 +81,11 @@ Section FiniteSums.
 
   Context `{Univalence} `{ExcludedMiddle} (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}.
 
-  Lemma integrable_sum_fin (n : nat) (h : Fin n -> X -> R)
-    (hi : forall k, IsIntegrable mu (h k))
-    : IsIntegrable mu (fun x => sum_fin n (fun k => h k x)).
-  Proof.
-    induction n as [| n IH].
-    - exact (integrable_zero mu).
-    - pose proof (IH (fun k => h (inl k)) (fun k => hi (inl k))). pose proof (hi (inr tt)).
-      exact (integrable_plus mu _ _).
-  Qed.
-
   Lemma integral_zero : integral mu (fun _ : X => 0) = 0.
   Proof.
     assert (z : (0 : R) = 0 * 0) by ring_paths.
     refine (ap (integral mu) (path_forall (fun _ : X => 0) (fun _ : X => 0 * 0) (fun _ => z)) @ _).
     rewrite (integral_scal mu 0 (fun _ => 0)). ring_paths.
-  Qed.
-
-  Lemma integral_sum_fin (n : nat) (h : Fin n -> X -> R)
-    (hi : forall k, IsIntegrable mu (h k))
-    : integral mu (fun x => sum_fin n (fun k => h k x)) = sum_fin n (fun k => integral mu (h k)).
-  Proof.
-    induction n as [| n IH].
-    - exact integral_zero.
-    - pose proof (integrable_sum_fin n (fun k => h (inl k)) (fun k => hi (inl k))).
-      pose proof (hi (inr tt)).
-      refine (integral_plus mu _ _ @ _).
-      exact (ap (fun w => w + _) (IH (fun k => h (inl k)) (fun k => hi (inl k)))).
   Qed.
 
   Lemma integrable_fsum {I : Type} `{Finite I} (h : I -> X -> R)
@@ -117,10 +96,10 @@ Section FiniteSums.
     split.
     - intros V mV. revert e. apply Trunc_rec. intros e.
       rewrite (path_forall _ _ (fun x => fsum_enum _ e (fun i => h i x))).
-      pose proof (integrable_sum_fin _ (fun k => h (e^-1 k)) (fun k => hi _)) as hs.
+      pose proof (integrable_sum_fin mu _ (fun k => h (e^-1 k)) (fun k => hi _)) as hs.
       exact (measurable_preimage (f := fun x => sum_fin _ (fun k => h (e^-1 k) x)) V mV).
     - revert e. apply Trunc_rec. intros e.
-      pose proof (integrable_sum_fin _ (fun k => h (e^-1 k)) (fun k => hi _)) as hs.
+      pose proof (integrable_sum_fin mu _ (fun k => h (e^-1 k)) (fun k => hi _)) as hs.
       rewrite (path_forall (fun x => of_real (Rabs (fsum (fun i => h i x)))) _
                  (fun x => ap (fun t => of_real (Rabs t)) (fsum_enum _ e (fun i => h i x)))).
       unfold sum_along. exact (integrable_finite _).
@@ -133,7 +112,7 @@ Section FiniteSums.
     pose proof (merely_equiv_fin I) as e. strip_truncations.
     rewrite (fsum_enum _ e (fun i => integral mu (h i))).
     refine (ap (integral mu) (path_forall _ _ (fun x => fsum_enum _ e (fun i => h i x))) @ _).
-    exact (integral_sum_fin _ (fun k => h (e^-1 k)) (fun k => hi _)).
+    exact (integral_sum_fin mu _ (fun k => h (e^-1 k)) (fun k => hi _)).
   Qed.
 
 End FiniteSums.
