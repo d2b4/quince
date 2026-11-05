@@ -225,6 +225,19 @@ batch; (b) steps 5–8, `Cᵏ` and composition, one batch, after (a).
 38, 48, 60 (text); Sjamaar, revised 2017 edition, p. 148, Theorem B.2
 (text); the statements typechecked at `05b6a89`.
 
+**Landed (a)** 2026-11-04: `Analysis/OpenSubsets` (`MapsInto`,
+`isopenvec_meet`, `isopenvec_preimage`, `hasderivativeat_local`,
+`deriv_of_partials_on`, `grad_of_partials_on`, `rpartial_compose_on`),
+as stated above. Steps 1–4 held. The derivative is not a
+proposition in Quince (no `IsHProp` instance for `HasDerivativeAt`), so
+`deriv_of_partials_on` proves the module-hom half directly and takes the
+radius from openness inside the remainder's `merely`, one `eps` at a
+time. Step 4 runs `g` through `Gradient.as_vec1` and its gradient
+(`grad_of_partials_on`, new), then `deriv_compose`, `deriv_partial`
+and `rpartial_at`; the column of `Df x` is `dot_fbasis_r`. (b) imports
+`Tensor/IteratedPartialsOpen`, so it cannot sit in `Analysis/`; place it
+by the layer table.
+
 ## Integration on `R`ⁿ (b)
 
 **Statements.** Sjamaar, revised 2017 edition, Theorem B.9, p. 151,
