@@ -1291,15 +1291,18 @@ Theorem poincare_lemma {n k : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVe
 `homotopy_op_exists`, `homotopy_op_partials_exist`,
 `homotopy_op_partials`, whose statement takes the partial's value
 through `is_integral` at one `x`, `v`, `j`). `IsStarShaped` uses
-`radial_point x0 x t = x0 + scalar t (x - x0)`. (b), steps 3–4, is
-`homotopy_formula` and `poincare_lemma` as stated above. Its step 3
-needs: `ext_deriv_expand` for `ext_deriv Q` (so `IsFormOn U (Q j)`,
-from `IsFormOn U Kw` by `rpartial` uniqueness, and `Kw` multilinear
-and alternating by the integral's linearity) and for `dw` at
-`fprepend (x - x0) v`, with `fskip` of `fin_zero` and of the other
-places; the derivative of `t ↦ tᵏ⁺¹ w (radial_point x0 x t) v` on
-`[0, 1]` (`OpenSubsets.grad_of_partials_on` with a chain rule along
-the line, or `LineDerivative.line_deriv`); and `FTC.FTC_Riemann`.
+`radial_point x0 x t = x0 + scalar t (x - x0)`. (b), steps 3–4, landed
+the same day: `Differential/PrependAlternating` (the sign `(-1)^i` of
+moving `vᵢ` first, `alternating_prepend_skip`, from `WedgeOne.tlw_skip`
+applied twice; `sum_fin_first` and `fprepend_skip_skip` for `dw`
+at `fprepend (x - x0) v`), `Differential/HomotopyOpForm` (the partials
+of `K w` are forms, by `integral_isform`, and any `Q` giving them has
+the integrals as values) and `Differential/Poincare`
+(`homotopy_formula` and `poincare_lemma` as stated above, the
+statements with `P [j]` for `P (j :: nil)` and `radial_point`). The
+integrand of `K (dw)` is integrable by `radial_integrable` with
+`ExtDeriv.continuous_at_vec_ext_deriv`; the derivative along the ray
+is `radial_power_deriv`, by `grad_of_partials_on` and `line_deriv`.
 
 **Checked against.** Sjamaar, revised 2017 edition, pp. 128, 129, 131,
 136 (text; p. 131 rendered); the radial form of `K` is the standard
@@ -1864,8 +1867,9 @@ Theorem derham_star_shaped {n k : nat} (U : fvec (R := R) n -> HProp) (oU : IsOp
 
 **Obstacles.**
 
-- Blocked by the Poincaré row (the homotopy operator and its partials)
-  and, through it, the forms row. On manifolds, also by the smooth
+- The Poincaré row is present (2026-11-05): `Differential/Poincare`'s
+  `homotopy_formula` and `poincare_lemma`, at `C¹`. On manifolds, also
+  blocked by the smooth
   manifolds row and the missing forms on manifolds (see the Stokes on
   manifolds hint). The map row adds the manifolds prerequisite.
 - Smoothness of `κw`: the Poincaré row works at `C¹`; here `κ` must

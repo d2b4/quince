@@ -1237,6 +1237,13 @@ entry when the tool is fixed so that the trap is gone.
 
 ## Other tactics
 
+- 2026-11-05: `cbn` on a `multilinear_plus` instance for a form at
+  `update (fprepend a u) (fskip k fin_zero i) x` unfolds the
+  `DecidablePaths (Fin k.+1)` instance inside `update` into a `fix`, so
+  the result no longer rewrites the goal, and `ring_paths` then takes
+  the two copies for different atoms. Apply `multilinear_plus` to the
+  composite map's instance (`multilinear_fprepend_fixed b a`) at `u`,
+  and reduce only with `cbn beta` (`Differential/HomotopyOpForm`).
 - 2026-11-05: after `unfold rpartial`, `apply derivable_pt_lim_scal`
   (or `apply derivable_pt_lim_fsum`) unfolds `derivable_pt_lim` on both
   sides and fails to unify the two `Trunc (-1)` bodies. State the
