@@ -1791,6 +1791,19 @@ is small for `b` near `a`. `integrable_exp_square` and
 `square_le_exp` (`t² ≤ 4(eᵗ + e⁻ᵗ)`) bound the moments that step 3's
 continuity needs.
 
+**Landed (b2), 2026-11-04.** `Statistics/TiltedMean` defines
+`tilted_mean P g lam` and proves its continuity without dominated
+convergence: `mgf_near` and `mul_exp_near` bound the change of `M` and
+of `E[g e^{λg}]` by `8 (M(μ+2) + M(μ-2)) |λ - μ|` for `|λ - μ| ≤ 1`.
+`tilted_mean_above` takes `λ = 1 + 1/((c - b)² P(g ≥ c))` explicitly, so
+the limit argument the (b1) note worried about is one pointwise bound;
+`tilted_mean_ivt` and `tilted_mean_reaches` follow, and
+`tilted_moment_zero` is `cramer_lower_tilted`'s hypothesis.
+`Statistics/CramerRate.cramer_lower_rate` takes `c` explicitly (not
+`merely`) and `E X ≤ a` (not `<`). Together with `cramer_upper_rate`
+this is Theorem 1.1 without logarithms of probabilities; a statement
+with `ln` and limits is not written.
+
 **Checked against.** Poisat's notes pp. 3–4 (text; p. 3 rendered); step
 4's Chebyshev window is this hint's route; Dembo and Zeitouni not read;
 the statements typechecked at `05b6a89`.
