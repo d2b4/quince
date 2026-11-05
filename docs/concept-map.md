@@ -1109,4 +1109,19 @@ None open.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-None open.
+S18-8, found by the review of section 18 (2026-11-05):
+`Complexity/AkraBazziPerturbed` has 483 lines against the guideline of
+250 and holds three subjects. Its section 1 is Leighton's Lemma 2
+(`leighton_lemma2`), a statement about `g` alone that needs none of the
+section's recurrence; sections 2 and 3 are the induction's steps
+(`perturbed_range` to `perturbed_upper_all`, about 200 lines); section 4
+is the theorem `akra_bazzi_perturbed_bounds` (about 130 lines).
+`LeightonLemma` (249 lines), which holds Lemma 1, cannot take Lemma 2
+as well. Splitting gains files within the guideline, and Lemma 2 can then
+be imported without the induction. Built on: `AkraBazziTheorem1`, which
+uses `akra_bazzi_perturbed_bounds`, and the section 18 rows that cite
+Theorem 2. Fix, one batch: move section 1 into a new
+`Complexity/LeightonLemma2`, and sections 2 and 3 into a new
+`Complexity/AkraBazziPerturbedSteps`, leaving the theorem in
+`AkraBazziPerturbed`; no statement changes, and the ledger rows follow
+the files.
