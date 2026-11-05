@@ -258,6 +258,29 @@ continuous on `U` (`deriv_continuous` after `deriv_of_partials_on`
 gives the latter). The products' induction needs `isckon_le`
 (`C^{K+1}` gives `Cᴷ`, the same family), not yet written.
 
+**Landed (b2)** 2026-11-04, splitting the rest into (b2), products and
+`Cᵏ` composition, and (b3), smooth maps: `Differential/CkOn`
+(`isckon_le`, `isckmapon_le`, `isckon_sum`, `rpartial_mult`, and under
+`ExcludedMiddle` `isckon_continuous`, `isckmapon_continuous`,
+`isckon_mult`, `isckon_compose`, `isckmapon_compose`), with
+`Analysis/ContinuityVec` (`dot_fin1`, `continuous_at_vec_coord`,
+`continuous_at_vec_compose`, `continuous_at_vec_sum`,
+`continuous_at_vec_scale`) and `Analysis/OpenSubsets`
+(`continuous_of_partials_on`). Step 8 held as written. A real map's
+continuity is `continuous_at_vec` into `R¹` (`fun z (_ : Fin 1) => f z`,
+convertible to `Gradient.as_vec1 f`). `ExcludedMiddle` enters through
+`deriv_of_partials_on`, used for the continuity of a `C^{K+1}` map and
+by `rpartial_compose_on`. For (b3): `IsSmoothOn` asks for one family
+good for every order, so "`Cᴷ` for every `K`" gives it only by gluing
+the families, which are unique on `U` (`iterated_partials_on_unique`)
+but given under `merely`, one per `K`; countable choice is not
+available. Proposed gluing: under `ExcludedMiddle`, decide `U y`; on
+`U` take the value of any family of order `length w` (the type of such
+values with a family merely behind them is a proposition by
+uniqueness, after lowering both families to the smaller order), off
+`U` take `0`. Then smooth maps are closed under sums, products and
+composition from (b1)–(b2) at every `K`.
+
 ## Integration on `R`ⁿ (b)
 
 **Statements.** Sjamaar, revised 2017 edition, Theorem B.9, p. 151,

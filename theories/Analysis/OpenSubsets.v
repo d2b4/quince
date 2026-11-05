@@ -8,7 +8,7 @@
     whose partials exist and are continuous on [U] has the matrix of
     those partials as its derivative at each point of [U] (Lebl's
     Proposition 8.4.6, the direction from partials; for a map into [R],
-    its gradient), and the partials
+    its gradient), so is continuous there, and the partials
     of [g ∘ f], for [f] mapping [U] into an open [V], are
     [∂ⱼ(g ∘ f) = Σₗ (∂ₗ g ∘ f) ∂ⱼ fₗ] (Lebl's Theorem 8.3.7, read
     through partials). Example: [MapsInto] unfolds to its statement.
@@ -149,6 +149,17 @@ Section PartialsOn.
     destruct hr as [r [pr hr]].
     exact (snd (continuous_partials_deriv f x D r pr
                   (fun k hk => hD (x + k) (hr k hk)) (hc x u)) eps pe).
+  Qed.
+
+  (** So such a map is continuous at each point of [U]. *)
+  Lemma continuous_of_partials_on {n m : nat} (U : fvec (R := R) n -> HProp)
+    (oU : IsOpenVec U) (f : fvec (R := R) n -> fvec (R := R) m)
+    (D : fvec n -> matrix (R := R) m n)
+    (hD : forall y, U y -> forall i j, rpartial (fun z => f z i) y j (D y i j))
+    (hc : forall y, U y -> forall i, continuous_at_vec (fun z => D z i) y)
+    : forall x, U x -> continuous_at_vec f x.
+  Proof.
+    intros x u. exact (deriv_continuous f x _ (deriv_of_partials_on U oU f D hD hc x u)).
   Qed.
 
   (** The same for a map into [R]: its vector of partials is its
