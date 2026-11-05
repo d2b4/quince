@@ -1474,7 +1474,23 @@ Theorem smooth_bump `{ExcludedMiddle} {n : nat} (c : fvec (R := R) n) (r : R) (p
 **Split.** (a) steps 1–3, charts, atlases, smooth functions and maps;
 (b) step 4, the smooth bump, in `Analysis/`; (c) step 5, partitions of
 unity, after (a) and (b); (d) step 6, tangent and cotangent spaces and
-vector fields. Four batches.
+vector fields. Four batches. On 2026-11-05 (a) was split again, and
+(a1) landed: `Differential/Chart` (`IsChart` as above, `open_fvec`,
+`ischart_id`, `chart_transition_open`, `chart_transition_into`,
+`chart_transition_inv`) and `Differential/Atlas` (`IsSmoothAtlas` as
+above, `issmoothon_subset`, `IsSmoothFunction`, `smooth_function`,
+constants, sums and products, `issmoothfunction_transition`,
+`issmoothatlas_id`). `IsSecondCountable` differs from the sketch above:
+it asks that every open set be open in Topology/Base's `open_base B`,
+so `B` is a base of `M`'s topology; `IsBase B` alone does not say that.
+(a2), smooth maps between manifolds (`f` continuous and
+`φ'ⱼ ∘ f ∘ ψᵢ` smooth on `Vcᵢ ∩ ψᵢ⁻¹ f⁻¹ Uc'ⱼ`) and their composition,
+needs smoothness to be local first: `IsSmoothOn U f` when every point
+of `U` has an open neighbourhood in `U` on which `f` is smooth. Build
+the family of partials pointwise from the neighbourhoods' families, as
+`SmoothOn.smooth_family` does from `IsCkOn`, using that iterated
+partials on two open sets agree on their meet (`rpartial_unique_on`)
+and that `rpartial` is local (`PartialIncrement.rpartial_local`).
 
 **Checked against.** Michor, *Topics in Differential Geometry*,
 author's PDF, pp. 1, 3–4, 6, 21–22 (text); the AFP entry's theory
