@@ -1,7 +1,8 @@
 (** The tilted mean of a real variable [g] with every exponential moment
     finite: [m(λ) = E[g e^{λg}] / M(λ)], the mean of [g] under the law
     tilted by [e^{λg}]. It is [E g] at [λ = 0] ([tilted_mean_zero]) and
-    continuous ([tilted_mean_continuous]): near [μ] both [M] and the
+    continuous ([tilted_mean_continuous], by Analysis/Continuity's
+    [continuity_pt_of_near_lipschitz]): near [μ] both [M] and the
     numerator move by at most a constant times [|λ - μ|], the constant
     being [M(μ + 2) + M(μ - 2)] up to a factor [8], from
     [|e^t - 1| ≤ |t| e^{|t|}]. When [P (g ≥ c) > 0] for some [c > b],
@@ -23,9 +24,8 @@
 
     Contents:
     1. Bounds on the exponential
-    2. Continuity from a local Lipschitz bound
-    3. The tilted mean and its continuity
-    4. Reaching a value
+    2. The tilted mean and its continuity
+    3. Reaching a value
 
     Layer: Statistics.
     Dependencies: Probability ProbabilityMeasure, LebesgueExpectation,
@@ -183,28 +183,7 @@ Proof.
   pose proof (Rmult_le_pos _ _ hl (Rle_0_sqr h)). linarith.
 Qed.
 
-(** * 2. Continuity from a local Lipschitz bound *)
-
-Lemma continuity_pt_of_near_lipschitz (F : R -> R) (x0 K : R) (hK : 0 ≤ K)
-  (h : forall x, Rabs (x - x0) ≤ 1 -> Rabs (F x - F x0) ≤ K * Rabs (x - x0))
-  : continuity_pt F x0.
-Proof.
-  apply continuity_pt_of_full. intros eps he.
-  assert (K1 : 0 < K + 1) by linarith.
-  pose proof (Rmult_lt_0_compat _ _ he (Rinv_pos _ K1)) as ep.
-  apply tr. exists (Rmin 1 (eps / (K + 1))). refine (Rmin_pos _ _ Rlt_0_1 ep, _).
-  intros x hx. unfold Rdist in *.
-  pose proof (Rlt_le_trans _ _ _ hx (Rmin_l _ _)) as h1.
-  pose proof (Rlt_le_trans _ _ _ hx (Rmin_r _ _)) as h2.
-  pose proof (h x (Rlt_le_incl _ _ h1)) as b.
-  pose proof (Rabs_pos (x - x0)) as a0.
-  pose proof (Rmult_le_compat_r _ K (K + 1) a0 ltac:(linarith)) as b2.
-  pose proof (Rmult_lt_compat_l _ _ _ K1 h2) as b3.
-  assert (q : (K + 1) * (eps / (K + 1)) = eps) by (field_paths; exact (Rlt_Req_neq' _ K1)).
-  rewrite q in b3. linarith.
-Qed.
-
-(** * 3. The tilted mean and its continuity *)
+(** * 2. The tilted mean and its continuity *)
 
 (** [m(λ) = E[g e^{λg}] / M(λ)]. *)
 Definition tilted_mean `{Univalence} `{ExcludedMiddle} {X : Type} `{Measurable X}
@@ -305,7 +284,7 @@ Section Tilted.
              (continuity_pt_inv _ mu (Rlt_neq _ (mgf_pos P g hexp mu)) (mgf_continuous mu))).
   Qed.
 
-  (** * 4. Reaching a value *)
+  (** * 3. Reaching a value *)
 
   Lemma tilted_moment_eq (lam b : R)
     : expectation P (fun x => exp (lam * g x) * (g x - b))

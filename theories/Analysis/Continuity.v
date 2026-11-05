@@ -3,7 +3,10 @@
     functions is the algebra of limits. Since paths in [R] are
     decidable, the punctured neighbourhood can be filled in at [x0]
     ([continuity_pt_full]); from that form follow composition and
-    sequential continuity. Clamping to an interval is continuous.
+    sequential continuity. Clamping to an interval is continuous. A
+    function within [K |x - x0|] of [F x0] for [|x - x0| ≤ 1] is
+    continuous at [x0] ([continuity_pt_of_near_lipschitz]), and so is a
+    Lipschitz function ([continuity_pt_of_lipschitz]).
 
     Original. The statements follow Rocq Stdlib's Ranalysis1.v and
     Rlimit.v in name ([continuity_pt], [continuity_pt_const],
@@ -16,10 +19,11 @@
     1. [continuity_pt] and its full-neighbourhood form
     2. The algebra of continuous functions
     3. Composition and sequences
+    4. Continuity from a Lipschitz bound
 
     Layer: Analysis.
     Dependencies: Reals Axioms, Derived,
-    Ring, Order, Inequalities, Dist, MinMax;
+    Ring, Order, Inequalities, Abs, Dist, MinMax; Numbers Linarith;
     Analysis Sequences, FunctionLimits; Hierarchy Operations and
     Notations; HoTT Basics, Types, Truncations, Spaces.Nat.
 
@@ -27,7 +31,8 @@
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Dist MinMax.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist MinMax.
+From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences FunctionLimits.
 Local Open Scope hierarchy_scope.
 
@@ -110,4 +115,44 @@ Proof.
   refine (Trunc_rec _ (continuity_pt_full f x0 Hf eps Heps)). intros [d [Hd H]].
   refine (Trunc_rec _ (Hu d Hd)). intros [N HN].
   apply tr. exists N. intros n Hn. exact (H (u n) (HN n Hn)).
+Qed.
+
+(** * 4. Continuity from a Lipschitz bound *)
+
+(** A bound [|F x - F x0| ≤ K |x - x0|] for [|x - x0| ≤ 1] gives
+    continuity at [x0], with [δ = min 1 (ε / (K + 1))]. *)
+Lemma continuity_pt_of_near_lipschitz (F : R -> R) (x0 K : R) (hK : 0 ≤ K)
+  (h : forall x, Rabs (x - x0) ≤ 1 -> Rabs (F x - F x0) ≤ K * Rabs (x - x0))
+  : continuity_pt F x0.
+Proof.
+  apply continuity_pt_of_full. intros eps he.
+  assert (K1 : 0 < K + 1) by linarith.
+  pose proof (Rmult_lt_0_compat _ _ he (Rinv_pos _ K1)) as ep.
+  apply tr. exists (Rmin 1 (eps / (K + 1))). refine (Rmin_pos _ _ Rlt_0_1 ep, _).
+  intros x hx. unfold Rdist in *.
+  pose proof (Rlt_le_trans _ _ _ hx (Rmin_l _ _)) as h1.
+  pose proof (Rlt_le_trans _ _ _ hx (Rmin_r _ _)) as h2.
+  pose proof (h x (Rlt_le_incl _ _ h1)) as b.
+  pose proof (Rabs_pos (x - x0)) as a0.
+  pose proof (Rmult_le_compat_r _ K (K + 1) a0 ltac:(linarith)) as b2.
+  pose proof (Rmult_lt_compat_l _ _ _ K1 h2) as b3.
+  assert (q : (K + 1) * (eps / (K + 1)) = eps) by (field_paths; exact (Rlt_Req_neq' _ K1)).
+  rewrite q in b3. linarith.
+Qed.
+
+(** A Lipschitz function is continuous: the bound holds everywhere with
+    [K = |β|]. *)
+Lemma continuity_pt_of_lipschitz (f : R -> R) (beta : R)
+  (hlip : forall u v, Rabs (f u - f v) ≤ beta * Rabs (u - v)) (x0 : R)
+  : continuity_pt f x0.
+Proof.
+  refine (continuity_pt_of_near_lipschitz f x0 (Rabs beta) (Rabs_pos beta) _).
+  intros x _. refine (Rle_trans _ _ _ (hlip x x0) _).
+  apply Rmult_le_compat_r; [exact (Rabs_pos _) | exact (Rle_abs beta)].
+Qed.
+
+Example continuity_pt_of_lipschitz_id (x0 : R) : continuity_pt (fun x => x) x0.
+Proof.
+  refine (continuity_pt_of_lipschitz (fun x => x) 1 _ x0).
+  intros u v. exact (Rle_rewrite_r (Rmult_1_l _)^ (Rle_refl _)).
 Qed.

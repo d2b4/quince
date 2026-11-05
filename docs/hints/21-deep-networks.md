@@ -1294,8 +1294,8 @@ by `idpath` (`loss_risk_logistic`, `loss_grad_logistic`);
 `lim sup ℓ' < 0` is the hypothesis `hsup : merely {u0 & {d0 &
 ((0 < d0) * (forall u, u ≤ u0 -> d0 ≤ - dl u))%type}}`, and
 `slope_below` extends it to every `(-∞, M]` by
-`ExtremeValue.continuity_ab_min` (`continuity_pt_of_lipschitz` gives
-the continuity). `DeepLearning/LossDescent` proves Lemma 1 with
+`ExtremeValue.continuity_ab_min` (`Analysis/Continuity`'s
+`continuity_pt_of_lipschitz` gives the continuity). `DeepLearning/LossDescent` proves Lemma 1 with
 section hypotheses `hd`, `hpos`, `hneg`, `hlim` (`ℓ → 0` as
 `merely {M & l M < eps}`) and `hlip`, `hsup`; `ℓ` antitone comes from
 `MeanValue.increment_le_of_deriv`. For (c2): `ResidualBound` and

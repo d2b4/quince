@@ -171,27 +171,6 @@ End Risk.
 
 (** * 3. Assumption 2's slope bound *)
 
-(** A Lipschitz function is continuous. *)
-Lemma continuity_pt_of_lipschitz (f : R -> R) (beta : R)
-  (hlip : forall u v, Rabs (f u - f v) ≤ beta * Rabs (u - v)) (x0 : R)
-  : continuity_pt f x0.
-Proof.
-  intros eps he. apply tr.
-  pose proof (Rabs_pos beta) as hb.
-  assert (h1 : 0 < 1 + Rabs beta) by (pose proof Rlt_0_1; linarith).
-  exists (eps / (1 + Rabs beta)). split; [exact (Rdiv_pos _ _ he h1)|].
-  intros x _ hx. unfold Rdist in *.
-  refine (Rle_lt_trans _ _ _ (hlip x x0) _).
-  pose proof (Rabs_pos (x - x0)) as hp.
-  assert (k : beta * Rabs (x - x0) ≤ (1 + Rabs beta) * Rabs (x - x0)).
-  { apply Rmult_le_compat_r; [exact hp|]. pose proof (Rle_abs beta). linarith. }
-  refine (Rle_lt_trans _ _ _ k _).
-  pose proof (Rmult_lt_compat_l _ _ _ h1 hx) as k2.
-  assert (e : (1 + Rabs beta) * (eps / (1 + Rabs beta)) = eps)
-    by (field_paths; exact (Rlt_Req_neq' _ h1)).
-  rewrite e in k2. exact k2.
-Qed.
-
 Section Slope.
 
   Context `{ExcludedMiddle} (dl : R -> R) (beta : R)

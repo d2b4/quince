@@ -1109,20 +1109,6 @@ None open.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-S5-22, found by the review of section 5 (2026-11-04): continuity from a
-Lipschitz bound is proved twice outside `Analysis/Continuity`:
-`DeepLearning/LossRisk.continuity_pt_of_lipschitz` (a global bound
-`|f u - f v| ≤ β|u - v|`) and
-`Statistics/TiltedMean.continuity_pt_of_near_lipschitz` (a bound
-`|F x - F x₀| ≤ K|x - x₀|` for `|x - x₀| ≤ 1`, which gives the global
-form). Fixing it puts one lemma beside `continuity_pt_of_full`, where
-`Analysis/LipschitzIntegrable` and later files would look. Built on:
-`LossRisk`'s Assumption 2 slope bound and `TiltedMean`'s
-`mgf_continuous` and `tilted_mean_continuous`. Fix, one batch: move
-`continuity_pt_of_near_lipschitz` to `Analysis/Continuity` (which
-already imports `Reals/MinMax`), derive the global form there
-as `continuity_pt_of_lipschitz`, and delete `LossRisk`'s copy.
-
 S5-23, found by the review of section 5 (2026-11-04): two files are
 over the 250-line guideline and split by subject.
 `Analysis/IteratedLogRecip` (305 lines) has four sections: segment
