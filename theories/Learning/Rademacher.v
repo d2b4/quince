@@ -8,7 +8,7 @@
     hypothesis added. That is at least the book's, and equal to it for a
     class closed under negation; every bound below is an upper bound.
 
-    Representativeness bounds the representativeness by the signed
+    RepresentativenessGhost bounds the representativeness by the signed
     one-sided gap, [E Rep ≤ E E_σ sup_i max (0, Σ_k σ_k (ℓ_i(z k) -
     ℓ_i(z (m + k)))) / m] ([rep_signed]). Splitting the signed sum
     ([signed_gap_le]) and flipping the signs of the ghost block
@@ -39,20 +39,21 @@
     4. Lemma 26.2 and Theorem 26.5
 
     Layer: Learning.
-    Dependencies: Representativeness, GhostSigns, Symmetrisation,
-    RademacherSet, RademacherSetOps, RademacherLinear, SignAverage,
-    FiniteAgnostic; Probability SampleSwap, McDiarmid, DoobProcess,
-    MarkovIntegral, IndependentSample, Independence, Expectation,
-    FiniteSpace, LebesgueExpectation, ProbabilityMeasure; Measure
-    MeasureMonotone, Measure, MeasurableConst, SequenceSigma, MeasurableExtended, IntegrableFinite,
-    IntegralScaling, Integrable, ExtendedSup, ExtendedSeries,
-    ExtendedReal, MeasurableReal, SigmaGenerated, MeasurableMap, Borel,
-    SigmaAlgebra; Combinatorics ListSum, FiniteTypes, FiniteSum,
-    FiniteSumTypes; Analysis Exp; Reals Axioms, Derived, Ring, Order,
-    Inequalities, Abs, MinMax; Numbers Linarith; Hierarchy Operations,
-    Notations, HPropLattice, Subsets, RangeSum, FinSets, FinNat,
-    Projective; HoTT
-    Basics, Types, Truncations, ExcludedMiddle, Spaces.Nat.Core.
+    Dependencies: RepresentativenessGhost, Representativeness,
+    GhostSignAverage, GhostSigns, Symmetrisation, RademacherSet,
+    RademacherSetOps, RademacherLinear, SignAverage, FiniteAgnostic;
+    Probability SampleSwap, McDiarmid, DoobProcess, MarkovIntegral,
+    IndependentSample, Independence, Expectation, FiniteSpace,
+    LebesgueExpectation, ProbabilityMeasure; Measure MeasureMonotone,
+    Measure, MeasurableConst, SequenceSigma, MeasurableExtended,
+    IntegrableFinite, IntegralScaling, Integrable, ExtendedSup,
+    ExtendedSeries, ExtendedReal, MeasurableReal, SigmaGenerated,
+    MeasurableMap, Borel, SigmaAlgebra; Combinatorics ListSum, FiniteTypes,
+    FiniteSum, FiniteSumTypes; Analysis Exp; Reals Axioms, Derived, Ring,
+    Order, Inequalities, Abs, MinMax; Numbers Linarith; Hierarchy
+    Operations, Notations, HPropLattice, Subsets, RangeSum, FinSets, FinNat,
+    Projective; HoTT Basics, Types, Truncations, ExcludedMiddle,
+    Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 
@@ -69,7 +70,8 @@ From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel SigmaGenerat
 From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation FiniteSpace Expectation
   Independence IndependentSample MarkovIntegral DoobProcess McDiarmid SampleSwap.
 From Quince.Learning Require Import FiniteAgnostic SignAverage RademacherSet RademacherSetOps
-  RademacherLinear Symmetrisation GhostSigns Representativeness.
+  RademacherLinear Symmetrisation GhostSigns GhostSignAverage Representativeness
+  RepresentativenessGhost.
 
 Local Open Scope hierarchy_scope.
 

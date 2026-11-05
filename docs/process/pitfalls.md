@@ -251,7 +251,7 @@ entry when the tool is fixed so that the trap is gone.
   a preimage is in `G` set by set (`ec_point` reads each preimage of
   `rind C` as `⊤`, `C`, its complement or `⊥`), and take
   `X`-measurability as its own hypothesis (`expectation_sup_block`'s
-  `md'`). In `Learning/Representativeness`, whose header registers
+  `md'`). In `Learning/RepresentativenessGhost`, whose header registers
   `issigmaalgebra_R`, `exact _` for `IsMeasurableMap (fun x => Rmax 0
   (r - emp x))` gave an instance at the wrong universe; the explicit
   `measurable_real_max _ _ (IsMeasurableMap1 := measurable_real_plus _ _)`

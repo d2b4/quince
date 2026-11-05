@@ -449,6 +449,8 @@ divided by `m`), `sign_seq t` (signs extended by `false` past `m`),
 `ghost_signed P z mz hi hl err merr m hm : expectation P (ghost_dev z
 err m) = expectation P (fun x => expect (sign_space m) (fun t =>
 signed_dev m t x))`. Under `HasTrChoice 0 nat`, as `exchange` is.
+Since S20-6 (2026-11-05) `signed_dev`, `expectation_fsum_sign` and
+`ghost_signed` are in `Learning/GhostSignAverage`.
 
 For (b3): for fixed `x`, each term of `signed_dev m t x` is
 `|signed_sum t a_i| / m` with `a_i j ∈ [-1, 1]`, and only the patterns
@@ -472,6 +474,8 @@ instances on `{u & A u = true}` (`finite_sigma` and the one in
 and `fcard_equiv' equiv_idmap` bridges them. The book's
 Theorem 6.7 equivalences beyond "finite VC dimension gives uniform
 convergence and ERM" (the no-free-lunch direction) are not built.
+Since S20-6 (2026-11-05) `expected_dev_growth` and everything after it
+are in `Learning/GrowthUniform`.
 
 **Statements.** Shalev-Shwartz and Ben-David (2014), authors' online
 copy:
@@ -664,7 +668,7 @@ route below are done.
 (a2a) landed the same day: `Symmetrisation` and `GhostSigns` are
 stated over any `loss` in `[0, 1]` (`loss01 err` is the 0-1 instance),
 and `GhostSigns` reads the gap through an outer `phi` (`Rabs` or
-`fun a => Rmax 0 a`). `Representativeness.rep_signed` is
+`fun a => Rmax 0 a`). `RepresentativenessGhost.rep_signed` is
 `E rep_of(sample) ≤ E (expect (sign_space m) (fun t => signed_dev z loss
 (fun a => Rmax 0 a) m t x))`, where `signed_dev` at `t` is
 `sup_i max (0, signed_sum t (fun j => ℓ_i(z j) - ℓ_i(z (m + j))) / m)`.
@@ -997,11 +1001,12 @@ constants of step 5 computed here; the statements typechecked at
 **Landed (b1), 2026-11-01.** The map row is split into (b1)-(b4), as
 the Split below asks. `Probability/SubGaussian` has `subgaussian_scal`.
 `Learning/ExploreCommit` has `ind`, `explore_mean`, `commit`,
-`etc_action`, `etc_count`, `gap`, `explore_gap_subgaussian`,
-`prob_commit_le`, `etc_count_split`, `expect_etc_count`, `etc_regret`
-(any measurable argmax `c`), `fin_argmax_succ`, `measurable_fin_argmax`
-and `etc_regret_fin_argmax`; `measurable_iff` and `measurable_fin_meet`
-are `Measure/SigmaAlgebra`'s (since the 2026-11-01 fix of S13-14). The schedule is a parameter `arm` with the
+`etc_action`, `etc_count`, `gap`, `explore_gap_subgaussian`;
+`ExploreCommitRegret` has `prob_commit_le`, `etc_count_split`,
+`expect_etc_count`, `etc_regret` (any measurable argmax `c`) and
+`etc_regret_fin_argmax`; `MeasurableArgmax` has `fin_argmax_succ` and
+`measurable_fin_argmax` (split by S20-6, 2026-11-05); `measurable_iff`
+and `measurable_fin_meet` are `Measure/SigmaAlgebra`'s (since the 2026-11-01 fix of S13-14). The schedule is a parameter `arm` with the
 hypothesis that each arm has `m` plays among the first `m (k + 1)`
 rounds; the round robin `t mod (k + 1)` is not built as an instance
 (`nat_mod_unique` would give its count). `explore_mean` sums
@@ -1026,7 +1031,7 @@ out. For (b3): the counts are
 `ucb_counts (S t) = bump (ucb_counts t) (ucb_arm t)` by `cbn
 [ucb_counts]`; measurability of the count goes through `ucb_choice`,
 which compares the measurable `unplayed` indicator and the indices
-through two `fin_argmax`, so `ExploreCommit.measurable_fin_argmax`
+through two `fin_argmax`, so `MeasurableArgmax.measurable_fin_argmax`
 applies to each. A real `/ 1 = 1`
 and `INR 1 ≠ 0` go through `field_paths` with `Rlt_Req_neq'` and
 `INR_S_pos 0`.

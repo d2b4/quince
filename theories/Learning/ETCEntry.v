@@ -21,14 +21,14 @@
     3. Examples
 
     Layer: Learning.
-    Dependencies: ETCStack, UCBEntry, StackRun, UCB, ExploreCommit;
-    Probability IndependentLeaveOut, IndependentSelection, Independence,
-    ProbabilityMeasure; Measure MeasurableSelect, SigmaGenerated,
-    MeasurableReal, MeasurableMap, Borel, SigmaAlgebra; Analysis
-    FiniteArgmax; Combinatorics FiniteType; Reals Axioms, Derived, Ring,
-    Order; Hierarchy FinSets,
-    RangeSum, Operations, Notations, HPropLattice, Subsets, Projective;
-    HoTT Basics, Types, Truncations, ExcludedMiddle, Spaces.Nat.
+    Dependencies: ETCStack, UCBEntry, StackRun, UCB, MeasurableArgmax,
+    ExploreCommit; Probability IndependentLeaveOut, IndependentSelection,
+    Independence, ProbabilityMeasure; Measure MeasurableSelect,
+    SigmaGenerated, MeasurableReal, MeasurableMap, Borel, SigmaAlgebra;
+    Analysis FiniteArgmax; Combinatorics FiniteType; Reals Axioms, Derived,
+    Ring, Order; Hierarchy FinSets, RangeSum, Operations, Notations,
+    HPropLattice, Subsets, Projective; HoTT Basics, Types, Truncations,
+    ExcludedMiddle, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 
@@ -42,7 +42,7 @@ From Quince.Measure Require Import SigmaAlgebra SigmaGenerated MeasurableMap Bor
   MeasurableReal MeasurableSelect.
 From Quince.Probability Require Import ProbabilityMeasure Independence IndependentSelection
   IndependentLeaveOut.
-From Quince.Learning Require Import ExploreCommit UCB StackRun UCBEntry ETCStack.
+From Quince.Learning Require Import ExploreCommit MeasurableArgmax UCB StackRun UCBEntry ETCStack.
 
 Local Open Scope hierarchy_scope.
 

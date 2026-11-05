@@ -20,13 +20,12 @@
     2. The counts are measurable
 
     Layer: Learning.
-    Dependencies: UCB, ExploreCommit; Measure MeasurableSelect,
-    MeasurableReal, Borel, MeasurableMap, SigmaAlgebra; Analysis
-    FiniteArgmax, Ln, Sqrt; Reals Axioms, Derived, Ring, Order,
-    Inequalities; Numbers Linarith; Combinatorics FiniteTypes;
-    Hierarchy FinSets, FinNat, RangeSum, Operations, Notations,
-    HPropLattice, Subsets; HoTT Basics, Types, Truncations,
-    ExcludedMiddle, Spaces.Nat.
+    Dependencies: UCB, MeasurableArgmax, ExploreCommit; Measure
+    MeasurableSelect, MeasurableReal, Borel, MeasurableMap, SigmaAlgebra;
+    Analysis FiniteArgmax, Ln, Sqrt; Reals Axioms, Derived, Ring, Order,
+    Inequalities; Numbers Linarith; Combinatorics FiniteTypes; Hierarchy
+    FinSets, FinNat, RangeSum, Operations, Notations, HPropLattice, Subsets;
+    HoTT Basics, Types, Truncations, ExcludedMiddle, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 
@@ -39,7 +38,7 @@ From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Ln Sqrt FiniteArgmax.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel MeasurableReal
   MeasurableSelect.
-From Quince.Learning Require Import ExploreCommit UCB.
+From Quince.Learning Require Import ExploreCommit MeasurableArgmax UCB.
 
 Local Open Scope hierarchy_scope.
 

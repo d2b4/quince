@@ -4,7 +4,7 @@
     means [μ_i], the regret [n μ_* - E [Σ_{t<n} X_t]] of ETC equals its
     pseudo-regret [Σ_i Δ_i E T_i(n)] ([etc_regret_decomposition]); with
     [1]-sub-Gaussian rewards and a schedule playing each arm [m] times,
-    [ExploreCommit.etc_regret_fin_argmax] then bounds the regret
+    [ExploreCommitRegret.etc_regret_fin_argmax] then bounds the regret
     ([etc_regret_bound]).
 
     Original, following Lattimore and Szepesvári, Bandit Algorithms
@@ -24,10 +24,10 @@
 
     Layer: Learning.
     Dependencies: ETCEntry, ETCStack, StackRegret, StackRun, UCB,
-    ExploreCommit; Probability IndependentReindex, IndependentProduct,
-    SubGaussian, Independence, LebesgueExpectation, ProbabilityMeasure;
-    Measure MeasurableReal, MeasurableMap, Integrable, Borel,
-    SigmaAlgebra; Analysis Continuity, Exp; Combinatorics ListSum;
+    ExploreCommitRegret, ExploreCommit; Probability IndependentReindex,
+    IndependentProduct, SubGaussian, Independence, LebesgueExpectation,
+    ProbabilityMeasure; Measure MeasurableReal, MeasurableMap, Integrable,
+    Borel, SigmaAlgebra; Analysis Continuity, Exp; Combinatorics ListSum;
     Reals Axioms, Derived, Ring, Order, Inequalities, Abs; Hierarchy
     FinSets, RangeSum, Operations, Notations, Projective; HoTT Basics,
     Types, Truncations, ExcludedMiddle, Spaces.Nat.
@@ -42,7 +42,7 @@ From Quince.Combinatorics Require Import ListSum.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel MeasurableReal Integrable.
 From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation Independence
   IndependentProduct IndependentReindex SubGaussian.
-From Quince.Learning Require Import ExploreCommit UCB StackRun StackRegret ETCStack ETCEntry.
+From Quince.Learning Require Import ExploreCommit ExploreCommitRegret UCB StackRun StackRegret ETCStack ETCEntry.
 
 Local Open Scope hierarchy_scope.
 
