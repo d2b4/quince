@@ -35,7 +35,7 @@ moved here on 2026-10-16 under the `Quince` namespace.
 | `ledger/Mathlib.md` | Mathlib modules adapted (Apache-2.0 files); URL, licence, pinned commit |
 | `ledger/Original.md` | what "original" covers, and the history of the original files; no rows |
 | `ledger/Original-Foundations.md` | original files of `Hierarchy/`, `Numbers/`, `Reals/`, `OrderTheory/`, `Combinatorics/`, `NumberTheory/`, `Categories/`, `TypeTheory/`, `SyntheticHomotopy/`, `Experiments/` and `Smoke.v` |
-| `ledger/Original-Analysis.md` | original files of `Analysis/` and `Complexity/` |
+| `ledger/Original-Analysis.md` | original files of `Analysis/`, `Complexity/` and `Differential/` |
 | `ledger/Original-Measure.md` | original files of `Measure/` |
 | `ledger/Original-Probability.md` | original files of `Probability/`, `Statistics/`, `Learning/` and `DeepLearning/` |
 | `ledger/Original-Algebra.md` | original files of `Algebra/`, `LinearAlgebra/`, `Tensor/` and `Topology/` |

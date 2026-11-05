@@ -1904,3 +1904,13 @@ entry when the tool is fixed so that the trap is gone.
   `make verify`. Before it, grep every new declaration name over
   `theories/` (`grep -rlE "(Lemma|Definition|...) name\b"`) and rename
   clashes at once.
+
+## New files
+
+- 2026-11-04: a planned file name can already be taken by an unrelated
+  batch's file. `Analysis/DiagonalSubsequence.v` (the diagonal of
+  Helly's selection theorem) was overwritten by a new file of that name
+  and restored from git before landing. Before creating a file under
+  `theories/`, run `git ls-files theories | grep <Name>` and, for a
+  lemma the hint does not list, `Search` its statement with the
+  rocq-search skill; reuse what exists.

@@ -1,7 +1,7 @@
-# Original: analysis and complexity
+# Original: analysis, complexity and differential calculus
 
-Rows for the original files (no upstream proof) under `theories/Analysis/`
-and `theories/Complexity/`.
+Rows for the original files (no upstream proof) under `theories/Analysis/`,
+`theories/Complexity/` and `theories/Differential/`.
 Their history is in `Original.md`; the conventions are in
 `docs/sources/ledger.md`.
 
@@ -191,6 +191,8 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Analysis/SubsequenceLimit.v` | original over `Analysis/MonotoneSubsequence`, `Sequences` and `Combinatorics/BoundedSearch`, under `ExcludedMiddle`; a real sequence converges to `l` when every subsequence has a further subsequence converging to `l`, used in Avigad, Hölzl and Serafin, arXiv 1405.7012v3, section 4.4, p. 30 |
 | `theories/Analysis/TaylorLocal.v` | original over `Analysis/PartialIncrement` and `ChainRule`; the second-order Taylor bound on an interval [108] |
 | `theories/Analysis/IntegralReflect.v` | original over `Analysis/IntegrationRules`; the substitution `t ↦ 1 - t` in Riemann integrals of continuous maps |
+| `theories/Differential/WeakLimit.v` | original over `Topology/InnerNorm` and `LinearFunctional`; weak limits in an inner product space, dense sequences [109] |
+| `theories/Differential/WeakCompact.v` | original over `Analysis/DiagonalSubsequence` and `Topology/Riesz`; a bounded sequence in a separable Hilbert space has a weakly convergent subsequence [109] |
 
 Notes:
 
@@ -302,3 +304,4 @@ Notes:
 106. (the increments of the iterated logarithm from above: `ln∘ᵏ(x+1) - ln∘ᵏ(x) ≤ 1/∏_{r<k} ln∘ʳ x`, so within `cₖ/x²` of `1/∏_{r<k} ln∘ʳ x`, `c₀ = 0`, `cₖ₊₁ = 2cₖ + 1`, and at most `1/(x ln x)` for `k ≥ 2`, while the levels `r ≤ M` at `x` are at least `1`; the discrete forms, without derivatives, of the scalar parts of eq. 82 (the terms `ŵ_m log∘ᵐ t` of `q`, with `q̇` of eq. 83) and of the bound `‖τ(t+1) - τ(t)‖ ≤ C_τ/(t log t)` before eq. 69; the paper states both without proof; Soudry, Hoffer, Nacson, Gunasekar and Srebro, JMLR 19 (2018), arXiv 1710.10345v7, Appendix C.2 (p. 28) and C.3, eqs. 79-83 (p. 31), rendered, read 2026-11-01; 2026-11-01)
 107. (the reciprocals of the segment products `∏_{j<n} ln∘ᵏ⁺ʲ x`: in `(0, 1]` and below the reciprocal of each factor, decreasing from `x` to `x + 1` by at most `n/(∏_{r<k+n-1} ln∘ʳ x · (ln∘ᵏ⁺ⁿ⁻¹ x)²)`, from `1 - A/B ≤ ln B - ln A` and the increments of `Analysis/IteratedLogStep`, with that bound's partial sums at most `n/ln∘ᵏ⁺ⁿ⁻¹ a` by `Analysis/IteratedLogSeries` at `ε = 1`; the scalar parts of `h_m` (eq. 81), of eq. 84 and of eq. 85 with `n = m - k`, which the paper states without proof; Soudry, Hoffer, Nacson, Gunasekar and Srebro, JMLR 19 (2018), arXiv 1710.10345v7, Appendix C.3, eqs. 81 and 84-85 (p. 31) and eqs. 91-92 (p. 33), rendered, read 2026-11-01; 2026-11-01)
 108. (`|l t - l a - (t - a) l' a| ≤ M (t - a)²` for `|t - a| < δ` when `l'` and `l''` are the derivatives of `l` and `l'` within `δ` of `a` and `|l''| ≤ M` there; `segment_increment` twice, first for `s ↦ l' (a + s)` with slope `0`, then for `s ↦ l (a + s)` with slope `l' a` and tolerance `M |t - a|`; no factor `½`, unlike `taylor1_bound`, which is global; for hint 22's maximum likelihood (b2b); 2026-11-02)
+109. (T. Schmidt, *Calculus of Variations*, lecture notes, Universität Hamburg, version of 2020-03-09, section 2.3, p. 30, read in the text on 2026-11-04: "Theorem (sequential weak compactness)", stated for a reflexive Banach space without proof.) restated: for a Hilbert space with a dense sequence given as data (`IsDenseSeq`), weak convergence tested against `⟨z, -⟩`; the limit functional is represented by `riesz`, so the theorem takes `ExcludedMiddle` and `HasTrChoice 0 nat`. The route is `docs/hints/23-calculus.md`, "The direct method", steps 1-3.

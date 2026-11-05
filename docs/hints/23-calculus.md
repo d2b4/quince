@@ -1166,6 +1166,17 @@ weakly lower semicontinuous. Two batches.
 steps 2, 3 and 5 are this hint's; the statements typechecked at
 `05b6a89`.
 
+**Landed (e1)** 2026-11-04: `Differential/WeakLimit` (`weak_lim`,
+`weak_lim_const`, `weak_lim_unique`, `weak_lim_subseq`,
+`weak_lim_norm_le`, `IsDenseSeq`) and `Differential/WeakCompact`
+(`weak_cauchy`, `weak_value`, `isbounded_weak_value`, `weak_compact`).
+Steps 1–3 held. Step 2 needed no new diagonal: `Analysis/DiagonalSubsequence`
+(from Helly's selection theorem) takes one bound for all sequences, so
+`WeakCompact` feeds it `⟨e k, u n⟩ / (‖e k‖ + 1)`, bounded by `M`.
+`weak_compact` returns the subsequence and the limit as data under
+`ExcludedMiddle` and `HasTrChoice 0 nat`; `weak_lim_norm_le` bounds the
+limit's norm, which (e2) needs for minimising sequences.
+
 ## Operators
 
 **Statements.** Wang (2012), read in the PDF:
