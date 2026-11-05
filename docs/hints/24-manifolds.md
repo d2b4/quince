@@ -908,6 +908,22 @@ For (c): `pullback` reads the vectors through the Jacobian; step 8 can
 reuse `ext_deriv_at`, `rpartial_ext_deriv` and the sum lemmas of
 `FormPartials`.
 
+**Landed (c1)** 2026-11-05: `Differential/Pullback`. The row (c) is
+split into (c1), step 7 with `φ*(dyᵢ) = dφᵢ` (Sjamaar's definition of
+the pullback, p. 39), and (c2), step 8. `pullback_wedge` holds by
+`reflexivity`; `pullback_compose` is `matrix_apply_mult`;
+`pullback_dx_on` takes any family of partials of the `0`-form `φᵢ` and
+`J`'s rows as `φ`'s partials, through `rpartial_unique_on`.
+
+For (c2): the coefficient `z ↦ w (φ z) (J z · v)` varies in both the
+point and the vectors. One route expands `w (φ z)` by
+`MultilinearExpand.multilinear_expand` into coefficients `w y (e_I)`
+times products of entries of `J z · vₐ`, then takes partials with
+`OpenSubsets.rpartial_compose_on` (under `ExcludedMiddle`, asking
+continuous partials of `φ` and of the coefficients) and the product
+rule. The terms with second partials of `φ` cancel in `d` by
+`partials_swap_on`, as in `ext_deriv_ext_deriv`.
+
 **Checked against.** Sjamaar, revised 2017 edition, pp. 19, 21, 22,
 40, 41, 97, 99 (text; p. 41 rendered); the coordinate-free formula for
 `d` in step 4 is standard and was not read in a source here; Spivak not
