@@ -1892,6 +1892,19 @@ batch adds them.
 **Checked against.** Gentle p. 136 (text and rendered page); van der
 Vaart not read; the statements typechecked at `05b6a89`.
 
+**Landed** 2026-11-04: `Probability/DistributionQuantile`
+(`left_distribution`, `distribution_left_limit`, `quantile_exists`,
+`quantile_total`), `Statistics/EmpiricalCDF` (`ecdf`, `ecdf_left`,
+`sample_freq_cv`, `ecdf_point`, `ecdf_left_point`) and
+`Statistics/GlivenkoCantelli` (`grid_sandwich`, `cv_common_index`,
+`glivenko_cantelli`, with the statement proposed above). `cdf_grid` was
+not needed: the grid is `quantile_total` at the levels `j/(m+1)`,
+`1 ≤ j ≤ m`, so no tail conditions, and `grid_sandwich` takes the two
+directions by inductions over `j`. Compositions with `rind B` keep
+pairwise independence and equal laws directly, as in
+`Statistics/WaldSample`; no pairwise form of `independent_seq_compose`
+was added.
+
 ## Bayesian inference
 
 **Statements.** Gentle, section 4.2 (p. 337): a prior is conjugate when
