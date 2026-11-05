@@ -1483,14 +1483,15 @@ constants, sums and products, `issmoothfunction_transition`,
 `issmoothatlas_id`). `IsSecondCountable` differs from the sketch above:
 it asks that every open set be open in Topology/Base's `open_base B`,
 so `B` is a base of `M`'s topology; `IsBase B` alone does not say that.
-(a2), smooth maps between manifolds (`f` continuous and
-`φ'ⱼ ∘ f ∘ ψᵢ` smooth on `Vcᵢ ∩ ψᵢ⁻¹ f⁻¹ Uc'ⱼ`) and their composition,
-needs smoothness to be local first: `IsSmoothOn U f` when every point
-of `U` has an open neighbourhood in `U` on which `f` is smooth. Build
-the family of partials pointwise from the neighbourhoods' families, as
-`SmoothOn.smooth_family` does from `IsCkOn`, using that iterated
-partials on two open sets agree on their meet (`rpartial_unique_on`)
-and that `rpartial` is local (`PartialIncrement.rpartial_local`).
+(a2) landed the same day: `Differential/SmoothLocal`
+(`issmoothon_local`, `issmoothmapon_local`: smooth near every point of
+`U` inside `U` gives smooth on `U`, by gluing the neighbourhoods'
+families as `SmoothOn.smooth_family` glues orders; `issmoothon_ext`)
+and `Differential/SmoothMap` (`IsSmoothMap`: continuous, and
+`φ'ⱼ ∘ F ∘ ψᵢ` smooth on `Vcᵢ ∩ ψᵢ⁻¹ F⁻¹ Uc'ⱼ`; `issmoothmap_idmap`,
+`issmoothmap_compose`, `issmoothfunction_compose`). Michor 1.3 asks
+instead for a chart at each `x` with `F(U) ⊆ V`; the form here needs no
+shrinking of charts. (b), the smooth bump, is next.
 
 **Checked against.** Michor, *Topics in Differential Geometry*,
 author's PDF, pp. 1, 3–4, 6, 21–22 (text); the AFP entry's theory

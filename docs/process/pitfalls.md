@@ -233,6 +233,10 @@ entry when the tool is fixed so that the trap is gone.
   itself: without it `+` is the sum type even under `%nat`, and the
   error is "has type nat while it is expected to have type Type"
   (2026-10-31, `Logic/FormDec`).
+- 2026-11-05: `oD` is HoTT's dependent composition notation
+  (`g oD f`), so `assert (oD : IsOpenVec D)` is a syntax error,
+  "[term level 200] expected after '('"; name it `oDk`
+  (`Differential/SmoothMap`).
 - `o` is HoTT's composition notation, so a binder named `o`, as in
   `(o : option A)`, is a syntax error, "[name] expected after '('"
   (2026-10-31, `Logic/NdEnum`).
