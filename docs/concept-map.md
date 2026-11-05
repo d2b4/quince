@@ -1109,4 +1109,50 @@ None open.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-None open.
+S24-1, found by the review of section 24 (2026-11-04): a `C¹` map on an
+open set is stated twice with nothing between the two.
+`Differential/CkOn.IsCkMapOn U 1 g` asks for first partials of each
+coordinate, continuous on `U`, under a truncated existential;
+`Differential/DiffeoCube.IsC1DiffeoOn` asks instead for
+`HasDerivativeAt g x (matrix_apply (Dg x))` with continuous rows of `Dg`
+on `U` (fields `diffeo_deriv_g`, `diffeo_cont_g`, and the same for `h`).
+No lemma turns one into the other, so a diffeomorphism shown `C¹` by
+CkOn's closure lemmas (`isckmapon_compose`, `isckon_mult`) cannot meet
+the class, and the change of variables (rows (b2), (b3)) would not apply
+to it. Built on: `DiffeoCube`, and the integration rows (b2), (b3) and
+the manifold rows that will use them. Fix, one batch: in `Differential/`
+prove that a derivative with continuous rows on open `U` gives
+`IsCkMapOn U 1 g` (the partials from `DirectionalDerivative.deriv_partial`,
+the family of order 1 from them), and that `IsCkMapOn U 1 g` merely
+gives such a `Dg` (`OpenSubsets.deriv_of_partials_on`), keeping both
+statements.
+
+S24-2, found by the review of section 24 (2026-11-04):
+`Differential/CkOn.v` has 389 lines (guideline 250) and splits by
+subject: sections 1-3 define `IsCkOn` and the recursion through first
+partials without extra assumptions, while section 4 (lines 290-389,
+`rpartial_mult`, `isckon_mult`, `isckon_compose`, `isckmapon_compose`,
+`isckon_continuous`) holds the products and composition under
+`ExcludedMiddle`. Fixing it keeps each file one subject and under the
+guideline before the forms and manifold rows import it. Built on:
+`Differential/SmoothOn`. Fix, one batch with S24-3 (the same class):
+move section 4 to a new `Differential/CkOnCompose.v`, with its own
+header and ledger row, and import it in `SmoothOn`; no statement
+changes.
+
+S24-3, found by the review of section 24 (2026-11-04):
+`Differential/DiffeoCube.v` has 317 lines (guideline 250) and splits by
+subject: section 3 is the measurability of images
+(`diffeo_ext`, `measurable_diffeo_ext`, `measurable_diffeo_image`),
+section 4 the cube estimate. Two of section 3's lemmas do not mention a
+diffeomorphism: `measurable_vec_isopen` (an `IsOpenVec` set is
+measurable) belongs with `Measure/VecGrid.measurable_vec_open`, and
+`isopenvec_cylinder` (`{z | O (z i)}` is open) with
+`Topology/EuclideanCompact.isopenvec_iff_open`; inside a section over
+`IsC1DiffeoOn` a later Measure or Topology file cannot reach them.
+Built on: the integration rows (b2), (b3). Fix, one batch with S24-2:
+move those two lemmas to `Measure/VecGrid` (which may import
+`Analysis/OpenVec` and `Topology/EuclideanCompact`) and
+`Topology/EuclideanCompact`, and section 3's diffeomorphism lemmas to a
+new `Differential/DiffeoMeasurable.v` that `DiffeoCube` imports; no
+statement changes.
