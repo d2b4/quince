@@ -153,6 +153,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Topology/Stone.v` | original over `Hierarchy/LatticeHom`, `Topology/Base` and `Compact` [131] |
 | `theories/Topology/StoneClopen.v` | original over `Topology/Stone` [132] |
 | `theories/Topology/PrimeUltrafilter.v` | original over `Hierarchy/LatticeHom` and `Topology/Ultrafilter` [133] |
+| `theories/Topology/Lindelof.v` | original over `Topology/Space` and `Base`; for a countable base, an open cover over a set has a countable subcover, a sequence `nat -> option A` (`lindelof_seq`, under `ExcludedMiddle` and `HasTrChoice 0 nat`); Michor, *Topics in Differential Geometry* (2008), proof of 1.5, p. 4 (2026-11-05) |
 | `theories/Algebra/RationalsLocalization.v` | original over `Algebra/LocalizationRec` and `Numbers/OfQ` [76] |
 | `theories/Algebra/RingUnits.v` | original [77] |
 | `theories/Algebra/Convex.v` | original over `Algebra/Submodule` [78] |

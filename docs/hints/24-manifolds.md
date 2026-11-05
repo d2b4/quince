@@ -1511,10 +1511,22 @@ with `chart_open_image`; `chart_ball_closed`, by Topology/Hausdorff's
 `compact_closed_hausdorff`, which needs `PropResizing` and
 `Univalence`; Michor's `f_{α,x}` as `chart_bump i c r`,
 `chart_bump_smooth` by `issmoothon_local`, `chart_bump_zero` off
-`chart_ball`, `chart_bump_pos`). (c2), the partition itself, is next:
-Lindelöf from the countable base, these bumps on a countable
-subcover, Michor's `W_n` refinement and the division by the locally
-finite sum. Michor divides by that sum, so no bump equal to `1` near
+`chart_ball`, `chart_bump_pos`). (c2) was split the same day, and
+(c2a) landed: `Topology/Lindelof` (`lindelof_seq`: for a countable
+base, an open cover over a set has a countable subcover, a sequence
+`nat -> option A`, `None` where no member is picked, since `A` may be
+empty) and `Differential/BumpCover` (`issmoothfunction_open`: the
+preimage of an open set of `R` under a smooth function is open;
+`IsBumpIn O f`, smooth, `≥ 0`, `0` off a closed set inside `O`, a
+proposition; `bump_cover`: for an open cover `W` over a set `J`, a
+sequence `nat -> option {j & {f & IsBumpIn (W j) f}}` of chart bumps
+whose positive sets cover `M`). (c2b), the partition itself, is next:
+Michor's `W_n = {f_n > 0, f_i < 1/n for i < n}` (p. 5), local
+finiteness, `g_n = h(f_n) Π h(1/n - f_i)` smooth through
+`smooth_step_smooth` and `issmoothfunction_compose`-style composition,
+the locally finite sum `g` smooth and positive, and the division
+`g_n / g`, which needs `1/x` smooth on `x > 0` (below). Take `f_k = 0`
+at the `None` indices. Michor divides by that sum, so no bump equal to `1` near
 `c` is needed there.
 The hint's `smooth_bump`, equal to `1` near `c`, divides by
 `s(r² - |k|²) + s(|k|² - r²/4)` and needs `1/x` smooth on `x > 0`
