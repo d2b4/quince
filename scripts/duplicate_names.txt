@@ -43,6 +43,7 @@ fm_neg the Fourier-Motzkin step's rows with negative coefficient: over rational 
 fm_pos the Fourier-Motzkin step's rows with positive coefficient: over rational constraints by Booleans (Numbers/FourierMotzkin, for linarith) and over rows with coefficients in an ordered field (Optimization/FourierMotzkinStep, for Farkas's lemma)
 fm_step one Fourier-Motzkin step: over rational constraints, proved sound only (Numbers/FourierMotzkin, for linarith), and over rows with coefficients in an ordered field, sound and complete (Optimization/FourierMotzkinStep)
 fm_zero the Fourier-Motzkin step's rows with zero coefficient: over rational constraints (Numbers/FourierMotzkin) and over rows in an ordered field (Optimization/FourierMotzkinStep)
+form the formulas of a first-order language (Logic/Syntax) and the k-forms on R^n, fields of alternating maps (Differential/Forms)
 frac a rational from a fraction of integers (Numbers/Rationals) and fractions m / (m + 1) in the extended reals (Measure/ExtendedScaling)
 frac_eq a rational from a fraction of integers (Numbers/Rationals) and fractions m / (m + 1) in the extended reals (Measure/ExtendedScaling)
 frac_mult operations on the fractions of Q (Numbers/Rationals, a layer below Algebra) and of a general localization (Algebra/Localization)

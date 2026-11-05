@@ -855,6 +855,30 @@ Theorem pullback_ext_deriv {n m k : nat} (U : fvec (R := R) n -> HProp) (oU : Is
 `Differential/`; (b) steps 4–6, `d` and `d ∘ d = 0`; (c) steps 7–8,
 pullback. Three batches, (b) and (c) after (a).
 
+**Landed (a1)** 2026-11-05: `Tensor/Wedge`, `BlockSign`, `WedgeComm`
+and `Differential/Forms`.
+The row is split into (a1), (a2) associativity, (b) `d` and (c)
+pullback. Departures from the route above:
+
+- Alternation needs no multilinearity: `wedge_alt_perm` reindexes the
+  sum by `t ↦ s ∘ t` (`equiv_perm_op_l`), so `v ∘ swap x y = v` gives
+  `W = -W`.
+- `wedge_alt_swap` reindexes by conjugation with `fin_add_swap`
+  (`equiv_conj`); `sign_ring_conj` takes a path `m = n` to compare
+  signs on `Fin m` and `Fin n`.
+- The sign `(-1)^{kl}` is counted directly: `fin_add_block k l`, the
+  block exchange read back through `transport Fin (nat_add_comm k l)`,
+  has as inversions exactly the `k l` pairs across the blocks
+  (`block_row_l`, `block_row_r`, by `fin_to_nat` of `equiv_fin_add`).
+- `ismultilinear_wedge_alt` asks only `Plus V` and `Scalar R V`.
+- Sjamaar's Exercise 7.7 (p. 100, rendered), `µ₁ ⋯ µₖ = k! Alt(µ₁ ⊗ ⋯ ⊗ µₖ)`,
+  is the source cited for the normalisation `1 / (k! l!)`.
+
+For (a2): Spivak's argument needs the extension of a permutation of
+`Fin (m + l)` to `Fin (m + l + k)` fixing the low block, with the same
+sign, and the count of permutations, `FiniteClosure.fcard_aut`
+(`fcard (X <~> X) = factorial (fcard X)`), to absorb the inner sum.
+
 **Checked against.** Sjamaar, revised 2017 edition, pp. 19, 21, 22,
 40, 41, 97, 99 (text; p. 41 rendered); the coordinate-free formula for
 `d` in step 4 is standard and was not read in a source here; Spivak not

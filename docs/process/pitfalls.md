@@ -669,6 +669,20 @@ entry when the tool is fixed so that the trap is gone.
 
 ## Instance search
 
+- 2026-11-05: in a file importing `Algebra/Module`, `fsum` over `R`
+  finds its `IsCommutativeMonoid` through `R` as a module over itself
+  (`lmodule_group`), while `FiniteSumRing.fsum_mult_l` states its sums
+  through `ring_plus_group`; `rewrite fsum_mult_l` then finds no
+  subterm, `ring_paths` calls the two sums different atoms, and a
+  `refine` with both fails to unify. A local
+  `#[local] Hint Extern 0 (@IsCommutativeMonoid R _ _) => exact (@iscommutativemonoid_isabgroup R _ _ _ ring_plus_group) : typeclass_instances.`
+  before the definitions makes every sum use the ring's (`Tensor/Wedge`).
+- 2026-11-05: for `a` with `IsMultilinear (M := fun _ => V) a`,
+  `rewrite multilinear_plus` (or `multilinear_scalar`) finds no subterm
+  `a (update _ _ (_ + _))`, because the goal's `+` on `V` is the
+  section's instance and the lemma's is the family's at `i`. State it
+  in full, `pose proof (@multilinear_plus R k (fun _ => V) _ _ R _ _ a _ v i y z)`,
+  and rewrite with that (`Tensor/Wedge`).
 - 2026-11-04: in `Statistics/CramerLower`, after `destruct (dec (i = j))`
   inside a proof of `IsMeasurableMap (fun y : R => y - b)` (or of a
   product of such factors), `exact _` timed out at 30 s. Name the
