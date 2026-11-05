@@ -1109,24 +1109,6 @@ None open.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-S24-1, found by the review of section 24 (2026-11-04): a `C¹` map on an
-open set is stated twice with nothing between the two.
-`Differential/CkOn.IsCkMapOn U 1 g` asks for first partials of each
-coordinate, continuous on `U`, under a truncated existential;
-`Differential/DiffeoCube.IsC1DiffeoOn` asks instead for
-`HasDerivativeAt g x (matrix_apply (Dg x))` with continuous rows of `Dg`
-on `U` (fields `diffeo_deriv_g`, `diffeo_cont_g`, and the same for `h`).
-No lemma turns one into the other, so a diffeomorphism shown `C¹` by
-CkOn's closure lemmas (`isckmapon_compose`, `isckon_mult`) cannot meet
-the class, and the change of variables (rows (b2), (b3)) would not apply
-to it. Built on: `DiffeoCube`, and the integration rows (b2), (b3) and
-the manifold rows that will use them. Fix, one batch: in `Differential/`
-prove that a derivative with continuous rows on open `U` gives
-`IsCkMapOn U 1 g` (the partials from `DirectionalDerivative.deriv_partial`,
-the family of order 1 from them), and that `IsCkMapOn U 1 g` merely
-gives such a `Dg` (`OpenSubsets.deriv_of_partials_on`), keeping both
-statements.
-
 S24-2, found by the review of section 24 (2026-11-04):
 `Differential/CkOn.v` has 389 lines (guideline 250) and splits by
 subject: sections 1-3 define `IsCkOn` and the recursion through first

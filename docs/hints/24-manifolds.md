@@ -487,6 +487,14 @@ section over `IsC1DiffeoOn`, and the bound's right side is
 `LinearAlgebra/DetMap.prod_fin_scale` pulls the factor out of the
 product.
 
+**S24-1 fixed** 2026-11-04: `Differential/C1On` connects the two forms
+of "C¹ on an open set". `isckmapon_of_deriv` turns a derivative with
+continuous rows into `IsCkMapOn U 1 g`; `deriv_of_isckmapon`, under
+`ExcludedMiddle`, gives such a `Dg` merely from `IsCkMapOn U (S K) g`.
+For (b2), (b3) and the manifold rows: a diffeomorphism shown C¹ by
+CkOn's closure lemmas meets the class through
+`isc1diffeoon_of_isckmapon`, and `isc1diffeoon_isckmapon` goes back.
+
 ## Differential forms on `R`ⁿ
 
 **Statements.** Sjamaar, revised 2017 edition, chapters 2, 3 and 7,
