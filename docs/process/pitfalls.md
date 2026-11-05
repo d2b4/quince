@@ -1558,6 +1558,10 @@ entry when the tool is fixed so that the trap is gone.
   quotient (both are truncations); revert them, or the quotient
   induction after it, before stripping a `merely` hypothesis
   (2026-10-20).
+- `strip_truncations` on a goal `IsMultilinear f * IsAlternating f`, at a point
+  of a manifold, fails with "Failed to progress": `IsMultilinear` is a record with
+  no `IsHProp` instance, and `IsAlternating` must be unfolded for instance search.
+  Prove the proposition first, as `ManifoldExtDeriv.ishprop_form_at` does (2026-11-05).
 - `strip_truncations` fails with "Failed to progress" when the goal is
   a dependent product of truncations, such as `little_o f g` (`forall
   eps, 0 < eps -> eventually _`), rather than a truncation itself:

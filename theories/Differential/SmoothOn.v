@@ -140,11 +140,13 @@ Section SmoothOn.
   (** A map that is [Cᴷ] on [U] for every [K] is smooth there: the
       glued family serves for every order, since near each point of
       [U] it agrees with a family of that order. *)
-  Theorem issmoothon_of_isckon {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
-    (f : fvec (R := R) n -> R) (hall : forall K, IsCkOn U K f) : IsSmoothOn U f.
+  Theorem smooth_family_spec {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
+    (f : fvec (R := R) n -> R) (hall : forall K, IsCkOn U K f) (K : nat)
+    : prod (IsIteratedPartialsOn U K f (smooth_family U oU f hall))
+           (PartialsContinuousOn U K (smooth_family U oU f hall)).
   Proof.
     set (G := smooth_family U oU f hall).
-    apply tr. exists G. intro K. split; [split|].
+    split; [split|].
     - intros y u. pose proof (hall 0%nat) as h0. strip_truncations.
       destruct h0 as [P [hP _]].
       exact (smooth_family_agree U oU f hall 0 P hP nil (leq_refl _) y u @ fst hP y u).
@@ -163,6 +165,10 @@ Section SmoothOn.
       intros k hk. apply path_forall; intro i.
       exact (smooth_family_agree U oU f hall K P hP (i :: w) hw (y + k) (hr k hk))^.
   Qed.
+
+  Theorem issmoothon_of_isckon {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
+    (f : fvec (R := R) n -> R) (hall : forall K, IsCkOn U K f) : IsSmoothOn U f.
+  Proof. exact (tr (smooth_family U oU f hall; smooth_family_spec U oU f hall)). Qed.
 
   Theorem issmoothon_iff_isckon {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
     (f : fvec (R := R) n -> R) : IsSmoothOn U f <-> forall K, IsCkOn U K f.

@@ -1636,13 +1636,14 @@ statements typechecked at `05b6a89`.
 ## Forms on manifolds
 
 **Statements.** Michor, *Topics in Differential Geometry* (2008), author's
-PDF (text; pp. 8 and 117 rendered):
+PDF (text; pp. 8, 117, 120 and 121 rendered):
 
 - 1.11, p. 8: `(T_x f X)(h) = X(h ∘ f)`; in charts its matrix is the
   Jacobian of `v ∘ f ∘ u⁻¹`.
 - 9.4–9.5, p. 117: forms, the wedge, the pullback.
-- 9.8, 9.9, pp. 120–121: `d`, in charts `dϕ = (k + 1) Alt Dϕ`, with
-  `d² = 0`, `f* ∘ d = d ∘ f*`.
+- 9.8, pp. 120–121: `dϕ = (k + 1) Alt Dϕ` on an open set of `Rⁿ`, and in a
+  chart `dϕ|U = Σ dϕ_I ∧ du^I`; 9.9 (3), (4), p. 121: `d² = 0`,
+  `f* ∘ d = d ∘ f*`.
 - 10.3, p. 125, 10.7, pp. 127–128: the integral through a partition of
   unity and its independence of the atlas; oriented atlases have
   `det d(u_α ∘ u_β⁻¹) > 0`.
@@ -1650,7 +1651,9 @@ PDF (text; pp. 8 and 117 rendered):
 Sjamaar, revised 2017 edition, 7.16, p. 99 (rendered), gives the
 definition used here and says it agrees with chart-by-chart forms
 through `αⱼ = (ψᵢ⁻¹ ∘ ψⱼ)* αᵢ`. Smoothness there is that of the coefficients
-`f_I` of the local representative (`issmoothform_iff_basis`).
+`f_I` of the local representative (`issmoothform_iff_basis`). Section 7.1,
+p. 92 (rendered), after Definition 7.1: `(dα)ᵢ = dαᵢ`, with the
+transformation law checked through Theorem 3.11.
 
 **Route.** A form is intrinsic, a field of alternating maps on tangent
 spaces (`ManifoldForm`), so that the wedge and pullback need no chart.
@@ -1663,11 +1666,15 @@ Everything that needs a chart reads the form there.
   `y ↦ chart_form w i y v` be `IsSmoothOn (Vc i)`. The pullback is smooth
   locally, on each `read_dom`, by `issmoothon_form_family`, which expands
   over the basis with `multilinear_expand`.
-- (a3): `d w` at `p`, on `v`, is `ext_deriv` of the reading of `w` in a
-  chart at `p`, on the components of `v` (`tangent_space_chart`, as in
-  `FormChart.mform_chart_read`); the chart is under a truncation, so
-  independence of it
-  (`Differential/PullbackExtDeriv.pullback_ext_deriv_on`) comes first.
+- (a3), landed: `ChartExtDeriv.form_family` turns smooth coefficients into
+  one family of partials, from `SmoothOn.smooth_family_spec`, so that
+  `chart_ext_deriv` is `ext_deriv` of the reading. `ext_deriv_of_pullback_on`
+  wraps `PullbackExtDeriv.pullback_ext_deriv`, whose Jacobian must be read from
+  the family, for any Jacobian and any form equal to the pullback on the open
+  set. `ManifoldExtDeriv.mform_d` takes the one value that every chart at `p`
+  gives (`DValue`), so the truncated chart is eliminated into a proposition.
+  `d ∘ d = 0`, naturality and the differential on functions compare readings,
+  by `chart_form_mform_d` and `FormChart.mform_path_chart`.
 - (c): for a form supported in a chart, integrate the reading on
   `(e₁, …, eₙ)`; two oriented charts agree by
   `Differential/DiffeoIntegral.integral_diffeo` and `(a2)`, the Jacobian
@@ -1683,13 +1690,19 @@ Everything that needs a chart reads the form there.
   also assumes `PropResizing` and a Hausdorff `M`, so what reads tangent
   vectors through it does too.
 
+- `mform_d` takes `IsManifoldForm` and `IsSmoothForm` of its argument, since
+  independence of the chart needs the first; both are propositions, so
+  statements take any such proofs (`mform_d_pullback`, `mform_d_function`).
+  Michor's Leibniz rule, 9.9 (1), is not in the row.
+
 **Split.** (a1), (a2a), (a2b), (a3), (b), (c), as in the map. (c) may need
 splitting again: one chart, then the partition.
 
-**Checked against.** The pages above; no statement after (a2b) is
+**Checked against.** The pages above; no statement after (a3) is
 typechecked yet, so this hint gives the route in words. (a1) landed
 as `Differential/TangentMap`, `ManifoldForm`, `ManifoldFormPullback`,
-(a2a) as `ChartJacobian`, `FormChart`, and (a2b) as `SmoothSum`, `SmoothForm`.
+(a2a) as `ChartJacobian`, `FormChart`, (a2b) as `SmoothSum`, `SmoothForm`, and
+(a3) as `ChartExtDeriv`, `ManifoldExtDeriv`.
 Michor p. 117 was rendered and read on 2026-11-05, after the (a1) and (a2a)
 commits that claimed it; 9.4 and 9.5 are on that page as cited.
 
