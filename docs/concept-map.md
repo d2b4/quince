@@ -1109,4 +1109,69 @@ None open.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-None open.
+S6-27, found by the review of section 6 (2026-11-05): the dilation of
+the `[0, ∞]` Lebesgue integral on `R` is proved twice, from
+`Measure/IntegralDilate`'s `epushforward_dilate` both times.
+`Measure/LinearChange`'s `lintegral_dilate`
+(`∫ g(c x) dx = |c⁻¹| ∫ g`) is used nowhere; `Probability/QuotientDensity`'s
+`lintegral_undilate` (`∫ g = |c| ∫ g(c x) dx`) is the same fact solved
+for `∫ g`, proved again in 15 lines. The real-valued form,
+`integral_dilate`, lives in `IntegralDilate`, so the `[0, ∞]` form
+belongs beside it. Stating it once gains one lemma a later
+change-of-variables file finds by `Search`, and takes `QuotientDensity`
+(299 lines) toward the guideline of 250. Built on: `QuotientDensity`'s
+`section_quotient`, and through it `QuotientMap` and
+`Statistics/FDensity`. Fix, one batch: move `lintegral_dilate` from
+`LinearChange` into `IntegralDilate`, and derive `lintegral_undilate`
+from it (or replace its one use in `section_quotient`); no statement
+changes.
+
+S6-28, found by the review of section 6 (2026-11-05): one argument is
+written out three times. `Probability/DensityHalfLine`
+(`clamp_h` to `integral_piece_pos`, then `lintegral_improper_pos`),
+`Probability/HalfLineCdf` (`clamp_g` to `integral_cut_le`, then
+`lintegral_half_line_le`) and `Probability/DensityUnitInterval`
+(`clamp_unit` to `integral_piece_unit`, then `lintegral_unit_cut`) each
+take `g` continuous only on `[a, b]`, read it through
+`clamp a b` to get a function continuous everywhere, prove the cut
+measurable and integrable with Lebesgue integral equal to the Riemann
+integral (`Measure/LebesgueContinuous`' `lebesgue_riemann_continuous`
+asks for continuity everywhere), and then pass to the limit of
+increasing cuts by monotone convergence; about 60 lines in each file.
+`DensityHalfLine` has 280 lines. One lemma in `LebesgueContinuous`,
+the Lebesgue integral of `piece g a b` equal to `RiemannInt g a b` for
+`g` continuous on `[a, b]`, with the cut measurable and integrable,
+gives the three as instances, and the next density with a singular
+end (a fourth copy) would need none of it. Built on:
+`Statistics/GammaLaw`, `ChiSquared`, `ChiSquaredNormal` and `BetaLaw`.
+Fix, one batch: state that lemma (and, if the three limits share it,
+the monotone-convergence step over increasing cuts) in `Measure/`, and
+rewrite the three files over it, dropping `clamp_h`, `clamp_g`,
+`clamp_unit` and their lemmas; the three files' theorems keep their
+statements.
+
+S6-29, found by the review of section 6 (2026-11-05): a rename of
+`cut` to `cut_le` in `Probability/HalfLineCdf` also replaced the word
+"cut" in its prose. The header reads "[g] cut_le to [x > 0] and to
+[x ≤ t]", "the cuts increase to the cut_le map" and "The cut_le-off
+intervals" (also the heading at line 61), and the comments at lines
+116 and 148 read "[g] cut_le to [(0, t]]" and "to the cut_le". The
+header misdescribes the file. Built on: nothing (comments only). Fix,
+part of S6-28's batch or its own: restore "cut" in the prose, keeping
+the identifier `cut_le`.
+
+S6-30, found by the review of section 6 (2026-11-05): section 20's
+row "Rademacher complexity (a)" is absent and names its prerequisite
+as "section 6's McDiarmid for variables in any space", and the backlog
+line of 2026-10-31 says to "plan it as its own row in section 6"; no
+such row exists. A prerequisite with no row can never be selected, so
+Rademacher (a) stays blocked with nothing in the map to unblock it.
+Built on: Rademacher (a), and through it the generalisation bounds of
+section 20 that cite Theorem 26.5. Fix, one batch, map and backlog
+only: add a section 6 row after "Concentration (c)", McDiarmid's
+inequality for independent variables in any measurable space (the
+sample, splice, Doob process and freezing lemma of
+`Probability/McDiarmidSharp`, `DoobProcess`, `Freezing`,
+`IndependentSelection` and `IndependentLeaveOut` over a measurable
+space), state in Rademacher (a)'s Sources that it needs that row, and
+remove the backlog line.
