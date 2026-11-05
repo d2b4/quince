@@ -1776,6 +1776,21 @@ so neither does the file. For (b), `chebyshev` under the tilted law
 needs the tilted measure `A ↦ E[e^{λ Sₙ} 1_A] / M(λ)ⁿ` as a probability
 measure, or the window bound written directly as an expectation.
 
+**Landed (b1), 2026-11-04.** Row (b) is split into (b1) and (b2).
+`Statistics/CramerTilt` and `CramerLower` write the window bound directly as an
+expectation, with no tilted measure: `tilted_spread P g lam b` is
+`E[e^{λg}(g - b)²] / M(λ)`, `exp_sum_square_moment` gives
+`E[e^{λSₙ}(Sₙ - nb)²] = n V e^{n ln M(λ)}` from the hypothesis
+`E[e^{λ f 0}(f 0 - b)] = 0`, and `cramer_lower_tilted` uses the window
+`|Sₙ - nb| < n(b - a)`, symmetric about `nb`, so its rate is
+`λ(2b - a) - ln M(λ) = (λa - ln M(λ)) + 2λ(b - a) ≤ I(a) + 2λ(b - a)`.
+For (b2) this avoids step 5's continuity of `I`: fix `λ₀ ≥ 0` with
+tilted mean above `a`; for `b ∈ (a, m(λ₀)]` the intermediate value
+theorem on `[0, λ₀]` gives `λ_b ≤ λ₀`, so `2λ_b(b - a) ≤ 2λ₀(b - a)`
+is small for `b` near `a`. `integrable_exp_square` and
+`square_le_exp` (`t² ≤ 4(eᵗ + e⁻ᵗ)`) bound the moments that step 3's
+continuity needs.
+
 **Checked against.** Poisat's notes pp. 3–4 (text; p. 3 rendered); step
 4's Chebyshev window is this hint's route; Dembo and Zeitouni not read;
 the statements typechecked at `05b6a89`.

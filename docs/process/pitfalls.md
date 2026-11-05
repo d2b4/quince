@@ -645,6 +645,12 @@ entry when the tool is fixed so that the trap is gone.
 
 ## Instance search
 
+- 2026-11-04: in `Statistics/CramerLower`, after `destruct (dec (i = j))`
+  inside a proof of `IsMeasurableMap (fun y : R => y - b)` (or of a
+  product of such factors), `exact _` timed out at 30 s. Name the
+  pieces instead: `exact (measurable_real_plus (fun y : R => y) (fun _ : R => - b))`,
+  `measurable_real_const 1`, and `measurable_real_mult f g` after
+  `pose proof` of each factor's measurability.
 - 2026-11-04: `exact (independent_group_map P Z hm hi c d _ mh)` fails
   with "Could not find an instance for HasTrChoice 0 nat" although the
   section's `HasTrChoice0` is in the context; `refine` the lemma with
