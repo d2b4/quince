@@ -879,6 +879,15 @@ For (a2): Spivak's argument needs the extension of a permutation of
 sign, and the count of permutations, `FiniteClosure.fcard_aut`
 (`fcard (X <~> X) = factorial (fcard X)`), to absorb the inner sum.
 
+**Landed (a2)** 2026-11-05: `Tensor/PermExtend`, `WedgeAssoc`, and
+`Differential/Forms.wedge_assoc`. Both bracketings are first written as
+`1/(k! l! m!)` times one signed sum over all permutations
+(`assoc_term_r`, `assoc_term_l`); the statement is the one proposed
+above. `ring_paths` fails on the regroupings because the factors carry
+`nat_add l k` and `l + k` in hidden `Fin` indices; the file states each
+regrouping once with variables (`mult_regroup_r`) and applies it with
+`exact`.
+
 **Checked against.** Sjamaar, revised 2017 edition, pp. 19, 21, 22,
 40, 41, 97, 99 (text; p. 41 rendered); the coordinate-free formula for
 `d` in step 4 is standard and was not read in a source here; Spivak not

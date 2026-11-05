@@ -77,6 +77,14 @@ entry when the tool is fixed so that the trap is gone.
 
 ## ring_paths and field_paths
 
+- 2026-11-05: `ring_paths` fails with "not a valid ring equation" on
+  an identity that holds when two factors are convertible but not
+  syntactically equal, such as `a (fun i => v (s (inr i)))` whose hidden
+  `inr` type argument is `Fin (nat_add l k)` on one side and
+  `Fin (l + k)` (the hierarchy's `+`) on the other, or a `set` variable
+  against its body. State the regrouping as a lemma over variables,
+  proved by `ring_paths`, and close the goal with `exact (lemma _ _ _ _ _)`,
+  which unifies up to conversion (`Tensor/WedgeAssoc.mult_regroup_r`).
 - `field_paths` leaves its side conditions in the Stdlib form
   `Logic.not (Req (Rplus R1 R1) 0)`; after `apply Rlt_Req_neq'` the goal
   `0 < Rplus R1 R1` defeated `linarith` with `Rlt_0_1` in context, while

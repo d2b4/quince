@@ -6,11 +6,12 @@
     [P] of iterated partials for all of them at once, continuous up to
     order [K], makes [w] of class [C^K] on [U]. The wedge of a [k]-form
     and an [l]-form is the pointwise wedge of [Tensor/Wedge]; it is again
-    a form on [U], and graded commutativity holds at every point. The
+    a form on [U]; it is associative, and graded commutativity holds at
+    every point. The
     coordinate [1]-forms [dx j] read the [j]-th coordinate of the one
     vector.
 
-    Original, over [Tensor/Wedge], [WedgeComm] and
+    Original, over [Tensor/Wedge], [WedgeComm], [WedgeAssoc] and
     [Tensor/IteratedPartialsOpen].
     Sjamaar, *Manifolds and Differential Forms*, revised edition (2017),
     Definition 7.16 (p. 99): a [k]-form on [M] is a choice, at each point,
@@ -20,14 +21,14 @@
     Contents:
     1. Forms
     2. The coordinate 1-forms
-    3. The wedge of two forms
+    3. The wedge of two forms, graded commutative and associative
     4. Examples
 
     Layer: Differential.
-    Dependencies: Tensor Wedge, WedgeComm, IteratedPartialsOpen, Multilinear,
-    Alternating; Analysis TaylorPoly; Algebra Module, FreeModule;
-    Reals Axioms, Ring, Pow; Hierarchy List, FinSets, Operations, Notations,
-    Update; HoTT Basics, Types, Spaces.Nat.
+    Dependencies: Tensor Wedge, WedgeComm, WedgeAssoc,
+    IteratedPartialsOpen, Multilinear, Alternating; Analysis TaylorPoly;
+    Algebra Module, FreeModule; Reals Axioms, Ring, Pow; Hierarchy List,
+    FinSets, Operations, Notations, Update; HoTT Basics, Types, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 
@@ -37,7 +38,7 @@ From Quince.Reals Require Import Axioms Ring Pow.
 From Quince.Algebra Require Import Module FreeModule.
 From Quince.Analysis Require Import TaylorPoly.
 From Quince.Tensor Require Import Multilinear Alternating IteratedPartialsOpen Wedge
-  WedgeComm.
+  WedgeComm WedgeAssoc.
 
 Local Open Scope hierarchy_scope.
 
@@ -97,6 +98,13 @@ Section Wedge.
     : wedge b a x (fun i => v (transport Fin (nat_add_comm k l) i))
       = pow (- 1) (k * l)%nat * wedge a b x v.
   Proof. exact (wedge_alt_comm (a x) (b x) v). Qed.
+
+  (** The wedge is associative at each point. *)
+  Theorem wedge_assoc {n k l m : nat} (a : form n k) (b : form n l) (c : form n m)
+    (x : fvec (R := R) n) (v : Fin (m + (l + k))%nat -> fvec (R := R) n)
+    : wedge a (wedge b c) x (fun i => v (transport Fin (nat_add_assoc m l k)^ i))
+      = wedge (wedge a b) c x v.
+  Proof. exact (wedge_alt_assoc (a x) (b x) (c x) v). Qed.
 
 End Wedge.
 
