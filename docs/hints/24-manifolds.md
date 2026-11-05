@@ -1633,6 +1633,62 @@ sources `Chart`, `Differentiable_Manifold`, `Tangent_Space`,
 `Partition_Of_Unity` (read on the AFP site); Lee not read; the
 statements typechecked at `05b6a89`.
 
+## Forms on manifolds
+
+**Statements.** Michor, *Topics in Differential Geometry* (2008), author's
+PDF (text; pp. 8 and 117 rendered):
+
+- 1.11, p. 8: `(T_x f X)(h) = X(h ∘ f)`; in charts its matrix is the
+  Jacobian of `v ∘ f ∘ u⁻¹`.
+- 9.4–9.5, p. 117: forms, the wedge, the pullback.
+- 9.8, 9.9, pp. 120–121: `d`, in charts `dϕ = (k + 1) Alt Dϕ`, with
+  `d² = 0`, `f* ∘ d = d ∘ f*`.
+- 10.3, p. 125, 10.7, pp. 127–128: the integral through a partition of
+  unity and its independence of the atlas; oriented atlases have
+  `det d(u_α ∘ u_β⁻¹) > 0`.
+
+Sjamaar, revised 2017 edition, 7.16, p. 99 (rendered), gives the
+definition used here and says it agrees with chart-by-chart forms
+through `αⱼ = (ψᵢ⁻¹ ∘ ψⱼ)* αᵢ`.
+
+**Route.** A form is intrinsic, a field of alternating maps on tangent
+spaces (`ManifoldForm`), so that the wedge and pullback need no chart.
+Everything that needs a chart reads the form there.
+
+- (a2): `w` in chart `i` at `y ∈ Vcᵢ` is
+  `w (ψᵢ y) (chart_vector i (ψᵢ y) _ ∘ v)`, a `Differential/Forms.form`
+  by `ExcludedMiddle` (`0` off `Vcᵢ`). `T_p F (chart_vector i p u v)` is
+  `chart_vector j (F p) u' (J v)` for `J` the Jacobian of
+  `φⱼ ∘ F ∘ ψᵢ` at `φᵢ p`, by the chain rule (`Analysis/OpenSubsets`).
+  With `F` the identity, the readings in two charts satisfy Sjamaar's law
+  as `Differential/Pullback.pullback`. A form is smooth when each reading
+  along each family is `IsSmoothOn`.
+- (a3): `d w` at `p`, on `v`, is `ext_deriv` of the reading of `w` in a
+  chart at `p`, on the components of `v` (`tangent_space_chart`); the
+  chart is under a truncation, so independence of it
+  (`Differential/PullbackExtDeriv.pullback_ext_deriv_on`) comes first.
+- (c): for a form supported in a chart, integrate the reading on
+  `(e₁, …, eₙ)`; two oriented charts agree by
+  `Differential/DiffeoIntegral.integral_diffeo` and `(a2)`, the Jacobian
+  determinant appearing through `Tensor/Alternating`'s expansion. The
+  sum over a partition uses `smooth_partition_of_unity_cover`, finite by
+  compactness of the support.
+
+**Obstacles.**
+
+- The partial of a smooth map being smooth is needed for the coefficients
+  of the Jacobian: `CkOn.partials_isckon` gives it at each `K`, and
+  `SmoothOn.issmoothon_iff_isckon` assembles it.
+- The tangent space's theorems (`TangentBasis`) assume `PropResizing`,
+  `Univalence` and a Hausdorff `M`, so (a2) on does too.
+
+**Split.** (a1), (a2), (a3), (b), (c), as in the map. (c) may need
+splitting again: one chart, then the partition.
+
+**Checked against.** The pages above; no statement below (a1) is
+typechecked yet, so this hint gives the route in words. (a1) landed
+as `Differential/TangentMap`, `ManifoldForm`, `ManifoldFormPullback`.
+
 ## Stokes's theorem on compact oriented manifolds with boundary
 
 **Statements.**
