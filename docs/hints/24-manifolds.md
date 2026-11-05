@@ -1526,8 +1526,14 @@ at the points of `U` only) and `Differential/SmoothInv` (`rinv_deriv k
 t = c_k (1/t)^(k+1)`, `rinv_smooth` on `pos_line`, `t > 0` in `R¹`;
 `issmoothfunction_post`: `h` smooth on an open `P ⊆ R` after a smooth
 `f` with values in `P`; `issmoothfunction_inv`, `_div` for a positive
-denominator, `issmoothfunction_step` for `h ∘ f`). (c2c), the
-partition itself, is next: Michor's `W_n = {f_n > 0, f_i < 1/n for
+denominator, `issmoothfunction_step` for `h ∘ f`). (c2c) was split the
+same day, and (c2c1) landed: `Differential/LocalSum`
+(`issmoothfunction_local`: equal near each point to a smooth function;
+`issmoothfunction_sum_range`, `_prod_range` over Hierarchy/RangeSum;
+`IsLocallyFinite f`: each point has an open `O` and an `N` with
+`f m = 0` on `O` for `m ≥ N`; `lf_sum f hf`, the unique `StopValue`
+of the partial sums, no limits needed; `lf_sum_eq` on such an `O`;
+`issmoothfunction_lf_sum`). (c2c2), the partition itself, is next: Michor's `W_n = {f_n > 0, f_i < 1/n for
 i < n}` (p. 5), open by `issmoothfunction_open`; local finiteness
 near `x` through `V = {f_n > f_n(x)/2}` for the least `n` with
 `x ∈ W_n`; `g_n = h(f_n) Π_{i<n} h(1/n - f_i)`, smooth by
