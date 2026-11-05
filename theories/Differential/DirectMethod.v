@@ -31,8 +31,8 @@
 
     Layer: Differential.
     Dependencies: Differential WeakLimit, WeakCompact; Topology
-    InnerNorm, Hilbert, CompleteMetric, ClosedLimit, DistSet; LinearAlgebra
-    InnerProduct; Algebra Module; Analysis MonotoneSubsequence;
+    InnerNorm, Hilbert, CompleteMetric, ClosedLimit, DistSet, Baire;
+    LinearAlgebra InnerProduct; Algebra Module; Analysis MonotoneSubsequence;
     Numbers Linarith; Reals Axioms, Derived, Ring, Order, Inequalities, Abs,
     Archimedean; Hierarchy Operations, Notations, OrderedRing,
     Projective; HoTT Basics, Types, Truncations.Core, Spaces.Nat.Core,
@@ -47,7 +47,8 @@ From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import Module.
 From Quince.Analysis Require Import MonotoneSubsequence.
 From Quince.LinearAlgebra Require Import InnerProduct.
-From Quince.Topology Require Import InnerNorm Hilbert CompleteMetric ClosedLimit DistSet.
+From Quince.Topology Require Import InnerNorm Hilbert CompleteMetric ClosedLimit DistSet
+  Baire.
 From Quince.Differential Require Import WeakLimit WeakCompact.
 
 Local Open Scope hierarchy_scope.
@@ -88,7 +89,7 @@ Section DirectMethod.
 
   Context `{Funext} `{ExcludedMiddle} `{HasTrChoice 0 nat} {V : Type}
     `{Plus V, Zero V, Neg V, Scalar R V} (ip : V -> V -> R) `{!IsHilbert V ip}
-    (e : nat -> V) (he : IsDenseSeq ip e) (J : V -> R)
+    (e : nat -> V) (he : IsDenseSeq (inner_dist ip) e) (J : V -> R)
     (hl : IsWeaklyLSC ip J) (hc : IsCoerciveFunctional ip J).
 
   (** * 2. Sublevel sequences *)

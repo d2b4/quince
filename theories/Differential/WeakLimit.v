@@ -3,8 +3,9 @@
     vector is fixed by its inner products ([inner_ext]); a subsequence
     has the same weak limit; and a bound on the norms passes to the
     weak limit, by testing against the limit itself:
-    [‖x‖² = lim ⟨x, u n⟩ ≤ ‖x‖ M]. A dense sequence ([IsDenseSeq]) is
-    the separability that weak compactness ([WeakCompact]) asks for.
+    [‖x‖² = lim ⟨x, u n⟩ ≤ ‖x‖ M]. A dense sequence, Topology/Baire's
+    [IsDenseSeq] at the distance [inner_dist ip], is the separability
+    that weak compactness ([WeakCompact]) asks for.
 
     Original, following T. Schmidt, "Calculus of Variations", lecture
     notes, Universität Hamburg, version of 2020-03-09, section 2.3,
@@ -16,10 +17,9 @@
     1. Weak limits
     2. Uniqueness and subsequences
     3. The norm bound
-    4. Dense sequences
 
     Layer: Differential.
-    Dependencies: Topology InnerNorm, LinearFunctional; LinearAlgebra
+    Dependencies: Topology InnerNorm, LinearFunctional, Baire; LinearAlgebra
     InnerProduct, DotProduct, EuclideanNorm; Algebra Module, FreeModule;
     Analysis Sequences, LimitOrder, MonotoneSubsequence; Reals Axioms,
     Derived, Inequalities, Abs; Hierarchy Operations, Notations, Fin;
@@ -35,7 +35,7 @@ From Quince.Algebra Require Import Module FreeModule.
 From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm.
 From Quince.Analysis Require Import Sequences LimitOrder MonotoneSubsequence.
 From Quince.LinearAlgebra Require Import InnerProduct.
-From Quince.Topology Require Import InnerNorm LinearFunctional.
+From Quince.Topology Require Import InnerNorm LinearFunctional Baire.
 
 Local Open Scope hierarchy_scope.
 Local Open Scope type_scope.
@@ -91,12 +91,6 @@ Section WeakLimit.
     exact (Empty_rec (Rlt_not_le _ _ h2 h1)).
   Qed.
 
-  (** * 4. Dense sequences *)
-
-  Definition IsDenseSeq (e : nat -> V) : Type
-    := forall (x : V) (eps : R), 0 < eps
-       -> merely {k : nat & inner_norm ip (x - e k) < eps}.
-
 End WeakLimit.
 
 (** On the line, with the product as inner product. *)
@@ -104,9 +98,10 @@ Example weak_lim_line : weak_lim (V := R) mult (fun _ => 1) 1.
 Proof. exact (weak_lim_const _ _). Qed.
 
 (** In [R]⁰ the zero sequence is dense, since every vector is zero. *)
-Example isdenseseq_fvec0 `{Funext} : IsDenseSeq (V := fvec 0) dot (fun _ => zero).
+Example isdenseseq_fvec0 `{Funext}
+  : IsDenseSeq (inner_dist (V := fvec 0) dot) (fun _ => zero).
 Proof.
-  intros x eps he; apply tr; exists 0%nat.
+  intros x eps he; apply tr; exists 0%nat; unfold inner_dist.
   assert (p : x - zero = zero) by exact (path_forall _ _ (fun i : Fin 0 => match i with end)).
   rewrite p; exact (Rlt_rewrite_l (@inner_norm_zero _ _ _ _ _ dot isinnerproduct_dot)^ he).
 Qed.

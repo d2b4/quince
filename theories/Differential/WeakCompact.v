@@ -25,7 +25,7 @@
 
     Layer: Differential.
     Dependencies: Differential WeakLimit; Topology InnerNorm, Hilbert,
-    LinearFunctional, Riesz; LinearAlgebra InnerProduct; Algebra Module,
+    LinearFunctional, Riesz, Baire; LinearAlgebra InnerProduct; Algebra Module,
     ModuleHom; Analysis Sequences, CauchyComplete, AbsoluteSeries,
     LimitAlgebra, LimitOrder, MonotoneSubsequence, DiagonalSubsequence;
     Reals Axioms, Derived, Ring, Order, Inequalities, Abs, AbsTriangle,
@@ -42,7 +42,7 @@ From Quince.Algebra Require Import Module ModuleHom.
 From Quince.Analysis Require Import Sequences CauchyComplete AbsoluteSeries
   LimitAlgebra LimitOrder MonotoneSubsequence DiagonalSubsequence.
 From Quince.LinearAlgebra Require Import InnerProduct.
-From Quince.Topology Require Import InnerNorm Hilbert LinearFunctional Riesz.
+From Quince.Topology Require Import InnerNorm Hilbert LinearFunctional Riesz Baire.
 From Quince.Differential Require Import WeakLimit.
 
 Local Open Scope hierarchy_scope.
@@ -66,7 +66,7 @@ Section WeakCompact.
 
   Context `{Funext} `{ExcludedMiddle} `{HasTrChoice 0 nat} {V : Type}
     `{Plus V, Zero V, Neg V, Scalar R V} (ip : V -> V -> R) `{!IsHilbert V ip}
-    (e : nat -> V) (he : IsDenseSeq ip e) (u : nat -> V) (M : R)
+    (e : nat -> V) (he : IsDenseSeq (inner_dist ip) e) (u : nat -> V) (M : R)
     (hb : forall n, inner_norm ip (u n) ≤ M).
 
   (** * 1. The diagonal index *)

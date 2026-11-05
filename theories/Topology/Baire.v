@@ -3,7 +3,9 @@
     subsets is dense ([baire]), so nonempty when the space is inhabited
     ([baire_nonempty]); and an inhabited complete metric space is not
     the union of countably many closed subsets with empty interior
-    ([baire_closed]).
+    ([baire_closed]). A sequence is dense ([IsDenseSeq]) when every
+    ball holds one of its terms, and then its terms form a dense subset
+    ([dense_seq_image]).
 
     The proof is Axler's: inside a given ball, a point of the next dense
     open set and a closed ball about it, of radius at most
@@ -25,7 +27,7 @@
     (b) is the case of an inhabited space.
 
     Contents:
-    1. Closed balls, dense subsets and empty interiors
+    1. Closed balls, dense subsets, dense sequences and empty interiors
     2. Shrinking a ball into a dense open subset
     3. Nested closed balls
     4. The Baire category theorem
@@ -59,13 +61,23 @@ Section Baire.
 
   #[local] Instance open_X : Open X := open_metric d.
 
-  (** * 1. Closed balls, dense subsets and empty interiors *)
+  (** * 1. Closed balls, dense subsets, dense sequences and empty
+         interiors *)
 
   Definition closed_ball (x : X) (r : R) : X -> HProp := fun y => Build_HProp (d x y ≤ r).
 
   (** Every open ball meets [G]. *)
   Definition IsDense (G : X -> HProp) : Type
     := forall (x : X) (e : R), 0 < e -> merely {y : X & (ball d x e y * G y)%type}.
+
+  (** Every open ball holds a term of [e]; the space is then separable. *)
+  Definition IsDenseSeq (e : nat -> X) : Type
+    := forall (x : X) (eps : R), 0 < eps -> merely {k : nat & d x (e k) < eps}.
+
+  (** The terms of a dense sequence form a dense subset. *)
+  Definition dense_seq_image (e : nat -> X) (he : IsDenseSeq e)
+    : IsDense (fun y => Build_HProp (merely {k : nat & e k = y}))
+    := fun x eps p => Trunc_functor (-1) (fun kh => (e kh.1; (kh.2, tr (kh.1; idpath)))) (he x eps p).
 
   (** No open ball lies inside [F]. *)
   Definition empty_interior (F : X -> HProp) : Type
@@ -234,6 +246,10 @@ Example closed_ball_at {X : Type} (d : X -> X -> R) (x y : X) (r : R)
 
 Example isdense_at {X : Type} (d : X -> X -> R) (G : X -> HProp)
   : IsDense d G = forall (x : X) (e : R), 0 < e -> merely {y : X & (ball d x e y * G y)%type}
+  := idpath.
+
+Example isdenseseq_at {X : Type} (d : X -> X -> R) (e : nat -> X)
+  : IsDenseSeq d e = forall (x : X) (eps : R), 0 < eps -> merely {k : nat & d x (e k) < eps}
   := idpath.
 
 Example empty_interior_at {X : Type} (d : X -> X -> R) (F : X -> HProp)

@@ -1168,7 +1168,8 @@ steps 2, 3 and 5 are this hint's; the statements typechecked at
 
 **Landed (e1)** 2026-11-04: `Differential/WeakLimit` (`weak_lim`,
 `weak_lim_const`, `weak_lim_unique`, `weak_lim_subseq`,
-`weak_lim_norm_le`, `IsDenseSeq`) and `Differential/WeakCompact`
+`weak_lim_norm_le`, and `IsDenseSeq`, moved to `Topology/Baire` at
+`inner_dist ip` on 2026-11-04) and `Differential/WeakCompact`
 (`weak_cauchy`, `weak_value`, `isbounded_weak_value`, `weak_compact`).
 Steps 1–3 held. Step 2 needed no new diagonal: `Analysis/DiagonalSubsequence`
 (from Helly's selection theorem) takes one bound for all sequences, so

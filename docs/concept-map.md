@@ -1109,13 +1109,4 @@ None open.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-S23-3, found by the review of section 23 (2026-11-04):
-`Differential/WeakLimit.IsDenseSeq` (a sequence meeting every ball) is
-stated for an inner product, beside `Topology/Baire.IsDense` for a
-metric. Only the metric matters (`inner_norm ip (x - e k)` is
-`inner_dist ip x (e k)`), so the inner-product form keeps separability
-from the normed and metric spaces of section 27. Built on:
-`Differential/WeakCompact`, `DirectMethod`, `ConvexWeakLSC`. Fix, one
-batch: state `IsDenseSeq d e` for a metric `d` in `Topology/Baire`
-beside `IsDense`, with a lemma that the image of a dense sequence is
-`IsDense`, and use it at `inner_dist ip` in the three files.
+None open.

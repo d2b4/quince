@@ -27,7 +27,7 @@
     Layer: Differential.
     Dependencies: Differential WeakLimit, DirectMethod; Topology
     Metric, Compact, InnerNorm, Hilbert, RealContinuous, MetricClosed,
-    NearestPoint, NearestExists; LinearAlgebra InnerProduct; Algebra
+    NearestPoint, NearestExists, Baire; LinearAlgebra InnerProduct; Algebra
     Module, Convex; Analysis Sequences; Numbers Linarith; Reals Axioms,
     Derived, Ring, Order, Inequalities, Abs, Dist; Hierarchy Operations,
     Notations, OrderedRing, Projective, HPropLattice, Subsets; HoTT
@@ -43,7 +43,7 @@ From Quince.Algebra Require Import Module Convex.
 From Quince.Analysis Require Import Sequences.
 From Quince.LinearAlgebra Require Import InnerProduct.
 From Quince.Topology Require Import Metric Compact InnerNorm Hilbert RealContinuous
-  MetricClosed NearestPoint NearestExists.
+  MetricClosed NearestPoint NearestExists Baire.
 From Quince.Differential Require Import WeakLimit DirectMethod.
 
 Local Open Scope hierarchy_scope.
@@ -114,7 +114,7 @@ Section ConvexWeakLSC.
 
   (** With [direct_method]: a convex continuous coercive functional on
       a separable Hilbert space has a minimiser. *)
-  Theorem convex_direct_method (e : nat -> V) (he : IsDenseSeq ip e)
+  Theorem convex_direct_method (e : nat -> V) (he : IsDenseSeq (inner_dist ip) e)
     (hc : IsCoerciveFunctional ip J) (x0 : V)
     : merely {x : V & forall z, J x ≤ J z}.
   Proof.
