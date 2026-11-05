@@ -539,6 +539,23 @@ be shown measurable. With `H_m = W ⊓ ⋂_{m' ≥ m} G_{m'}`, increasing to
 `λ(g(W)) ≤ K ∫ 1_W |det Dg|` for all `η, ε > 0`; then let `K → 1`
 (an `ennreal` lemma: `a ≤ of_real t * b` for every `t > 1` gives `a ≤ b`).
 
+**Landed (b2b)** 2026-11-04 as planned above: `Differential/DiffeoCells`
+(`cell_code`, `good_cell g Dg Dh W η ε m j`, `measurable_good_cell`,
+`good_cell_unique`, `cell_weight`, `cell_step`, `good_cell_image_le`,
+`sum_cell_step_le`, `good_union_image_le`) and `Differential/DiffeoOpen`
+(`pow_one_plus_le`, `ennreal_le_of_factor`, `good_from`,
+`open_image_le_factor`, and `lebesgue_vec_open_le`:
+`lebesgue_vec n (V ⊓ preimage h W) ≤ lintegral (lebesgue_vec n)
+(fun y => indicator W y * of_real (Rabs (det (Dg y))))` for `IsOpenVec W`
+and `subset W U`, under `HasTrChoice 0 nat`). Outside their sections
+the lemmas take `U V g h Dg Dh` explicitly, `good_cell` only `g Dg Dh`.
+For (b2c): the integrand is `indicator W y * of_real |det Dg y|`, not a
+product with `indicator U`; step 5's sum
+`Σ_{k=1}^{m2^m} 2⁻ᵐ 1{F > k/2ᵐ}` is a finite sum of such open-set
+indicators, so `WithDensity.lintegral_sum_range` and
+`Integral.lintegral_sup_seq` apply once each term is measurable
+(`VecGrid.measurable_vec_isopen`).
+
 ## Differential forms on `R`ⁿ
 
 **Statements.** Sjamaar, revised 2017 edition, chapters 2, 3 and 7,

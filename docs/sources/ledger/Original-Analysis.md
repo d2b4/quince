@@ -207,6 +207,8 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Differential/C1On.v` | original over `Differential/CkOn`, `DiffeoCube`, `Analysis/DirectionalDerivative` and `OpenSubsets`; a derivative with continuous rows on an open set is `IsCkMapOn U 1`, and conversely under `ExcludedMiddle`; a `C¹` diffeomorphism in both forms [117] |
 | `theories/Differential/DiffeoGrid.v` | original over `Differential/DiffeoCube` and `Measure/HalfOpenBox`; grid cells of mesh `1/(m+1)`, the inverse Jacobian, the bound on a good cell, under `ExcludedMiddle` [118] |
 | `theories/Differential/DiffeoGood.v` | original over `Differential/DiffeoGrid` and `Analysis/ContinuityDet`; every point of an open set in a good cell from some level on [118] |
+| `theories/Differential/DiffeoCells.v` | original over `Differential/DiffeoGrid`, `Measure/VecGrid` and `WithDensity`; the good cells of one level, disjoint through their codes, and the bound on the image of their union, under `ExcludedMiddle` [118] |
+| `theories/Differential/DiffeoOpen.v` | original over `Differential/DiffeoCells`, `DiffeoGood` and `Measure/MeasureLimits`; `λ(g(W)) ≤ ∫_W \|det Dg\|` for open `W ⊆ U`, under `ExcludedMiddle` [118] |
 
 Notes:
 
