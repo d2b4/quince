@@ -162,8 +162,8 @@ entry when the tool is fixed so that the trap is gone.
 
 - 2026-11-05: `oD` is a token, HoTT's `g oD f` for `composeD`, so `as oD` is
   a syntax error ("[simple_intropattern] expected after 'as'"), though it reads
-  as "open domain". `oR` failed the same way in `Differential/SmoothForm`,
-  and `Locate "oR"` found nothing, so name such a hypothesis `odom`.
+  as "open domain". `oR` fails the same way: `HoTT/Basics/Notations.v` reserves
+  it (`Reserved Infix`), so `Locate "oR"` finds nothing. Use a name like `odom`.
 - 2026-11-05: the list notations `[j]` and `[l, j]` are in
   `list_scope`; a file that opens only `hierarchy_scope` fails with
   "Unknown interpretation for notation "[ _ ]"". Add
