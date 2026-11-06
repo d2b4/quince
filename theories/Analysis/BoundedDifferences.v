@@ -21,9 +21,6 @@
     2. Bounded differences
 
     Layer: Analysis.
-    Dependencies: Reals Axioms, Derived, Ring, Order, Abs, AbsTriangle;
-    Numbers Linarith; Hierarchy Operations, Notations, RangeSum; HoTT
-    Basics, Types, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

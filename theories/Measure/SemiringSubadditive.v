@@ -31,13 +31,6 @@
     4. Countable subadditivity, and the extension
 
     Layer: Measure.
-    Dependencies: SemiringExtension, SetSemiring, HahnKolmogorov,
-    SetAlgebra, DisjointDifferences, MeasureLimits, Caratheodory,
-    SigmaGenerated, Measure, FiniteMeasure, ExtendedSeries, ExtendedSup,
-    ExtendedReal, SigmaAlgebra; Hierarchy Operations, Notations, Orders,
-    Monoid, RangeSum, DiagonalSum, Projective, HPropLattice,
-    CompleteLattice, Subsets; HoTT Basics, Types, Truncations,
-    Universes.TruncType, ExcludedMiddle, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

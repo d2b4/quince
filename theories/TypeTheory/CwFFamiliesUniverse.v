@@ -22,10 +22,6 @@
     3. The cumulative hierarchy of the families model
 
     Layer: TypeTheory.
-    Dependencies: CwF, CwFFamilies, CwFUnit, CwFFamiliesUnitId,
-    CwFUniverse, CwFUniverseHierarchy; Categories Category, Terminal;
-    Hierarchy Operations, Notations; HoTT Basics, Types,
-    Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

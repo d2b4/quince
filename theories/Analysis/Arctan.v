@@ -16,12 +16,6 @@
     3. The arctangent as an integral
 
     Layer: Analysis.
-    Dependencies: Reals Axioms, Derived, Ring, Order, Inequalities; Analysis
-    Continuity, Derivatives, MeanValue, Integral, Primitive, Pi,
-    IntermediateValue, TrigSeries, TrigDerivative, TrigIdentities,
-    CosZero, Tan; Numbers
-    Linarith; Hierarchy Operations, Notations; HoTT Basics, Types,
-    ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

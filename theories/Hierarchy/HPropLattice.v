@@ -16,8 +16,6 @@
     3. The bounded lattice [isboundedlattice_hprop]
 
     Layer: Hierarchy.
-    Dependencies: Lattice, LatticeOrder, BoundedLattice, Operations,
-    Notations, HoTT Basics, Types, Truncations, Universes.TruncType.
 
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)

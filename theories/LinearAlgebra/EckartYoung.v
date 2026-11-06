@@ -24,14 +24,6 @@
     3. The lower bound
 
     Layer: LinearAlgebra.
-    Dependencies: SVDNorm, SVD, TraceBounds, Rayleigh, RankNullity,
-    Dimension, KernelNonzero, Invertible, Symmetric, DotProduct, EuclideanNorm,
-    VectorSpace; Reals Axioms, Derived, Order; Algebra PairSums, Module,
-    FreeModule, FreeModuleRec, Matrix, MatrixRing, MatrixTranspose,
-    KernelImage, CRingTactic; Combinatorics ListSum, FiniteSum,
-    FiniteSumRing; Hierarchy FinSets, FinNat, Operations, Notations,
-    Monoid, Ring, Field, OrderedRing, OrderedField, OrderedSquares; HoTT
-    Basics, Types, Truncations, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

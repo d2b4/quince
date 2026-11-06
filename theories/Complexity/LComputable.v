@@ -21,9 +21,6 @@
     3. Two programs
 
     Layer: Complexity.
-    Dependencies: Complexity WeakCbv, WeakCbvMeasures, ScottEncoding;
-    TypeTheory Binding, Substitution; Combinatorics GraphPaths;
-    Hierarchy List; HoTT Basics, Types, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). *)
 

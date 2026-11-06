@@ -17,10 +17,6 @@
     2. The rules of Π
 
     Layer: TypeTheory.
-    Dependencies: CwF, CwFUniverseStr, CwFUnit, CwFIdentity, CwFPi, CwFSigma, CwFWeaken,
-    NaturalModelCwF, CwFCalculus, CwFTelescope, CwFInterp, CwFSound,
-    CwFSoundSub; Categories Category, Functor, Elements; HoTT Basics,
-    Types, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

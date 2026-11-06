@@ -32,14 +32,6 @@
     3. The code on [φ ∨ (r = r')], on [φ] and on [r = r']
 
     Layer: TypeTheory.
-    Dependencies: UnivCompEquiv, UnivCompMap, UnivCompType, UnivPartial,
-    CpshMapJoin, FibCodeSubst, FibCodeDecode, FibCode, FibDecode, FibUniverse,
-    GlueAligned, GlueRestrict, PresheafGlueAction, GlueEquivStr, KanCwF,
-    PresheafPartialMap, LineEnds, KanSubst, KanStructure, KanFamily,
-    PresheafCofType, PresheafPiData, PresheafCwF, PresheafTypes, CwF,
-    CubeCofibration, CubeSieve, CartesianCube; Categories Category,
-    Functor, NaturalTransformation, Presheaf, Elements, Yoneda; HoTT
-    Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

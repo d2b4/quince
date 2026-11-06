@@ -20,15 +20,6 @@
     2. Eventually below the thresholds
 
     Layer: Probability.
-    Dependencies: NullEvents, BorelCantelli, MarkovIntegral,
-    LebesgueExpectation, ProbabilityMeasure; Measure ExtendedArith, L2Inner,
-    LpIntegrable, AlmostEverywhere, SimpleFunction, MeasurableReal, Measure,
-    ExtendedReal, Borel, MeasurableMap, SigmaAlgebra; Analysis
-    SeriesThresholds, AbsoluteSeries, Series, Sequences, InfiniteProduct,
-    Sqrt; Numbers Linarith; Reals Axioms, Derived, Ring, Order,
-    Inequalities, Abs, AbsTriangle; Hierarchy Operations, Notations, Orders,
-    HPropLattice, Subsets, RangeSum, OrderedSquares; HoTT Basics, Types,
-    Truncations, ExcludedMiddle, Spaces.Nat.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)

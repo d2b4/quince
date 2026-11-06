@@ -19,9 +19,6 @@
     2. Hausdorff separation in the completion
 
     Layer: OrderTheory.
-    Dependencies: AbstractBasis, IdealCompletion, Preorders, DCPOs,
-    WayBelow, DCPOBasis, AlgebraicDCPO, CompactBasis,
-    HausdorffSeparated, HoTT Basics, Types, Truncations.
 
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)

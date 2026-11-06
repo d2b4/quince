@@ -17,10 +17,6 @@
     3. Negating the goal; equalities
 
     Layer: Numbers.
-    Dependencies: Rationals, OfQ, LinearForm, LinearTerm,
-    LinearConstraint, FourierMotzkin, Hierarchy Operations, Notations,
-    Orders, Monoid, Ring, Field, OrderedRing, OrderedField,
-    OrderedSquares, HoTT Basics, Types, Hierarchy List.
 
     License: MIT (this repository's LICENSE). Original. *)
 

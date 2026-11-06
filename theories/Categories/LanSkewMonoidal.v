@@ -23,9 +23,6 @@
     4. The skew-monoidal functor precategory
 
     Layer: Categories.
-    Dependencies: Category, Functor, NaturalTransformation,
-    FunctorCategory, SkewMonoidal, PointwiseLan; Hierarchy Operations,
-    Notations; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -10,9 +10,6 @@
     1. A point between two lists of bounds
 
     Layer: Optimization.
-    Dependencies: Numbers Linarith; Hierarchy Operations, Notations,
-    Orders, OrderedRing, OrderedField, List, ListPairs; HoTT Basics,
-    Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

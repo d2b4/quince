@@ -13,10 +13,6 @@
     [CwFSoundSigma] on 2026-10-28 (S17-4).
 
     Layer: TypeTheory.
-    Dependencies: CwF, CwFUniverseStr, CwFUnit, CwFIdentity, CwFPi, CwFSigma, CwFWeaken,
-    NaturalModelCwF, CwFCalculus, CwFTelescope, CwFInterp, CwFSound;
-    Categories Category, Functor, Elements; HoTT Basics, Types,
-    Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

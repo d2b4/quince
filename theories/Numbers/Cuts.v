@@ -26,10 +26,6 @@
     4. Rational cuts
 
     Layer: Numbers.
-    Dependencies: Rationals, RationalsRing,
-    RationalsOrderedField, RationalsTactic, Hierarchy
-    Operations, Notations, Orders, OrderedRing; HoTT Basics, Types,
-    Truncations, Universes.TruncType, Universes.HProp.
 
     License: MIT (this repository's LICENSE). *)
 

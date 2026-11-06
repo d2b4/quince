@@ -24,13 +24,6 @@
     3. The linear PAC-Bayes bound
 
     Layer: Learning.
-    Dependencies: FiniteAgnostic; Probability FiniteKL, ProbabilityMeasure,
-    LebesgueExpectation, Independence, MarkovIntegral, SubGaussian,
-    Hoeffding, IndependentSample, VarianceSum; Measure SigmaAlgebra,
-    MeasurableMap, Borel, Integrable; Analysis Exp, Ln; Reals Axioms,
-    Derived, Ring, Order, Inequalities; Numbers Linarith; Hierarchy
-    Operations, Notations, RangeSum; HoTT Basics, Types, ExcludedMiddle,
-    Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -23,9 +23,6 @@
     4. Maps preserving the sum
 
     Layer: Combinatorics.
-    Dependencies: FinSumPermute, ListSum, FiniteTypes; Hierarchy
-    Operations, Notations, Monoid, Power, RangeSum, FinSets; HoTT
-    Basics, Types, Truncations, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). *)
 

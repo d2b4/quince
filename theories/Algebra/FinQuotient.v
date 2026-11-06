@@ -24,8 +24,6 @@
     4. Finite choice for mere inhabitants
 
     Layer: Algebra.
-    Dependencies: Hierarchy FinSets; HoTT Basics, Types, Truncations,
-    Colimits.Quotient.
 
     License: MIT (this repository's LICENSE). Original. *)
 

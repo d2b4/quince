@@ -26,14 +26,6 @@
     4. The sizes of the labels
 
     Layer: Statistics.
-    Dependencies: Statistics CochranRank; LinearAlgebra RankConj,
-    SpectralSymmetric, RankSum, RankNullity, Eigenvalues, Householder,
-    SymmetricIdempotent, Symmetric, VectorSpace; Analysis Sqrt; Algebra
-    Module, FreeModule, Matrix, MatrixRing, MatrixTranspose, CRingTactic,
-    PairSums; Combinatorics ListSum, FiniteSum, FiniteSumRing, FinSearch;
-    Reals Axioms, Derived, Ring, Order; Hierarchy FinSets, Operations,
-    Notations, Monoid, Group, Ring, Field, DecField, OrderedRing,
-    OrderedField; HoTT Basics, Types, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -19,10 +19,6 @@
     3. Constants and the variable
 
     Layer: Algebra.
-    Dependencies: AbHom, CRingNormal, CRingTactic, RingHom, Module,
-    PolyList, PolyCongruence, Polynomial; Hierarchy Operations,
-    Notations, Monoid, Group, Ring, AlgebraStructures, List; HoTT
-    Basics, Types, Spaces.Nat, Colimits.Quotient.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -13,9 +13,6 @@
     3. Boundedness and products
 
     Layer: Analysis.
-    Dependencies: Sequences, Reals Axioms, Derived, Ring, Order, Inequalities,
-    Abs, AbsTriangle, Dist, MinMax, Hierarchy Operations, Notations and
-    RangeSum, HoTT Basics, Types, Truncations, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). *)
 

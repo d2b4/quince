@@ -21,8 +21,6 @@
     (Appendix A.5, p. 21), whose terms are bounded here point by point.
 
     Layer: DeepLearning.
-    Dependencies: Analysis Exp, Ln, Rpower; Reals Axioms, Derived, Ring,
-    Order, Inequalities; Numbers Linarith; Hierarchy Notations; HoTT Basics.
 
     License: MIT (this repository's LICENSE). Original. *)
 

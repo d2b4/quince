@@ -13,10 +13,6 @@
     2. Partials
 
     Layer: Differential.
-    Dependencies: CkOn, SmoothOn; Analysis OpenVec, PartialIncrement; Linear
-    Algebra PermSum; Combinatorics ListSum, FiniteType, FiniteSum; Algebra
-    FreeModule; Reals Axioms, Ring; Hierarchy FinSets, Operations, Notations, Monoid; HoTT
-    Basics, Types, Truncations, ExcludedMiddle, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

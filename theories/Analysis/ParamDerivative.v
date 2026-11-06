@@ -18,11 +18,6 @@
     3. Leibniz's rule
 
     Layer: Analysis.
-    Dependencies: ParamContinuity, UniformDerivative, Integral,
-    IntegralLinear; Reals Axioms, Derived, Ring, Order, Inequalities, MinMax,
-    Abs, Dist; Analysis Sequences, FunctionLimits, Derivatives, Rolle,
-    IntermediateValue; Hierarchy Operations, Notations; HoTT Basics,
-    Types, Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). *)
 

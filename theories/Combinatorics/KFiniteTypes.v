@@ -21,8 +21,6 @@
     5. Examples
 
     Layer: Combinatorics.
-    Dependencies: FinArith, HoTT Basics, Types, Truncations,
-    Spaces.Nat, Spaces.Finite.
 
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)

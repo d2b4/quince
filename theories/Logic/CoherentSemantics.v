@@ -28,11 +28,6 @@
     3. Examples
 
     Layer: Logic.
-    Dependencies: RegularSemantics, CoherentSyntax, CoherentCategory,
-    HSetCoherent, FinitePowers, RegularCategory, RegularSyntax, Syntax,
-    Subobject, SubobjectPullback, SubobjectExists, SubobjectStable;
-    TypeTheory Binding, Substitution; Categories Category, Terminal;
-    Hierarchy FinSets, Notations, Orders; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

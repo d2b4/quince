@@ -23,15 +23,6 @@
     3. Examples
 
     Layer: Differential.
-    Dependencies: C1Diffeo, DiffeoMeasurable, DiffeoGrid, DiffeoGood,
-    DiffeoCells; Measure SigmaAlgebra, ExtendedReal, ExtendedSeries,
-    ExtendedArith, ExtendedSup, Measure, MeasureLimits, SimpleIntegral,
-    Integral, VecSigma, VecGrid, LebesgueVec; Analysis OpenVec;
-    LinearAlgebra Determinant; Algebra FreeModule, Matrix; Numbers
-    Linarith; Reals Axioms, Derived, Ring, Order, Inequalities, Abs, Pow,
-    MinMax; Hierarchy Fin, Operations, Notations, Orders, OrderedRing,
-    OrderedField, Subsets, HPropLattice, CompleteLattice, Projective; HoTT
-    Basics, Types, Truncations, ExcludedMiddle, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

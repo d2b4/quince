@@ -16,8 +16,6 @@
     2. Automorphism ∞-groups
 
     Layer: Algebra.
-    Dependencies: OoGroup; Hierarchy/BAut; HoTT Basics, Types, Pointed,
-    Truncations.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

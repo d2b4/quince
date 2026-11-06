@@ -19,9 +19,6 @@
     4. Examples
 
     Layer: SyntheticHomotopy.
-    Dependencies: SetCone; HoTT Basics, Types, Universes.TruncType,
-    Modalities.ReflectiveSubuniverse, Colimits.Pushout,
-    Truncations.Core.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

@@ -21,9 +21,6 @@
     3. The inverse
 
     Layer: LinearAlgebra.
-    Dependencies: LinearMap; Algebra FreeModule, Matrix, MatrixRing,
-    CRingTactic; Hierarchy Operations, Notations, Monoid, Ring, Field,
-    DecField, FinNat, FinSets; HoTT Basics, Types, Spaces.Nat.
 
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)

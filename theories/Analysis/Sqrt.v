@@ -13,9 +13,6 @@
     argument, Quince from the exponential and logarithm.
 
     Layer: Analysis.
-    Dependencies: Exp, Ln, Reals Axioms, Derived, Ring, Order, Inequalities,
-    Abs, AbsTriangle; Numbers Linarith; Hierarchy
-    Hierarchy Operations and Notations, HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). *)
 

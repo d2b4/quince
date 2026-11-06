@@ -20,11 +20,6 @@
     2. The tube and the cap
 
     Layer: TypeTheory.
-    Dependencies: KanPathPoint, KanPathProblem, KanPathRead, PresheafPath, KanJoin,
-    KanFill, KanSubst, KanStructure, KanFamily, CubeCofibration,
-    CubeSieve, CartesianCube, PresheafTypes, PresheafTerms; Categories
-    Category, Functor, NaturalTransformation, Presheaf, Elements,
-    RelativeKleisli; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

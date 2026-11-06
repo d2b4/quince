@@ -27,8 +27,6 @@
     3. Double loop spaces carry a unique structure
 
     Layer: SyntheticHomotopy.
-    Dependencies: Algebra/OoGroup; HoTT Basics, Types, Pointed.Core,
-    Pointed.Loops.
 
     License: MIT; adapted from agda-unimath, whose notice is kept
     verbatim in docs/sources/licenses/agda-unimath.md. *)

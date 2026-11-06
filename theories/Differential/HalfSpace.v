@@ -17,11 +17,6 @@
     2. Smooth maps
 
     Layer: Differential.
-    Dependencies: CkOn, SmoothOn, C1On, Atlas; Analysis FrechetDerivative, OpenVec,
-    OpenSubsets, DirectionalDerivative; LinearAlgebra DotProduct, EuclideanNorm;
-    Algebra FreeModule; Reals Axioms, Derived, Ring, Order, Inequalities,
-    Abs, AbsTriangle, Dist, MinMax; Hierarchy FinSets, Operations, Notations,
-    Subsets; HoTT Basics, Types, Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

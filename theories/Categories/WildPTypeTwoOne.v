@@ -20,9 +20,6 @@
     1. The (2,1)-category of pointed types
 
     Layer: Categories.
-    Dependencies: Categories Category, WildCore, WildGroupoid,
-    WildNatTrans, WildTwoOneCat, WildPType; HoTT Basics, Types,
-    Pointed.Core.
 
     License: BSD 2-clause; adapted from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

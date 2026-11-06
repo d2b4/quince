@@ -15,13 +15,6 @@
     2. Log-convexity squared; the two bounds
 
     Layer: Analysis.
-    Dependencies: Reals Axioms, Derived,
-    Ring, Order, Inequalities, Pow; Analysis
-    Rpower, Sqrt, Pi, TaylorPoly, GammaReal, GammaConvex,
-    GammaRecurrence, GammaHalf; Numbers Linarith; Hierarchy Operations,
-    Notations, Orders, Field, OrderedSquares; HoTT Basics, Types,
-    Truncations, ExcludedMiddle, Spaces.Nat.Core; Stdlib Setoid,
-    Morphisms, Ring, Field.
 
     License: MIT (this repository's LICENSE). Original. *)
 

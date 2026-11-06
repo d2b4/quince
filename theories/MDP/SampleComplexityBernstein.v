@@ -30,15 +30,6 @@
     2. The plug-in value off the deviation events
 
     Layer: MDP.
-    Dependencies: PairBernstein, PluginMean, SampleComplexity,
-    TotalVariance, PerformanceDifference,
-    BellmanResidual, Mdp, Pmf, PmfExpectation, PmfVariance; Probability
-    BernsteinInequality, Hoeffding, SubGaussian, Independence,
-    LebesgueExpectation, ProbabilityMeasure; Measure SigmaAlgebra,
-    MeasurableMap, Borel; Analysis Exp, Sqrt; Combinatorics FiniteTypes;
-    Numbers Linarith; Reals Axioms, Derived, Ring, Order, Inequalities,
-    Abs, AbsTriangle; Hierarchy Operations, Notations, Orders,
-    RangeSum; HoTT Basics, Types, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

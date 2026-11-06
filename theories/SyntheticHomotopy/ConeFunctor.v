@@ -15,8 +15,6 @@
     map it is about.
 
     Layer: SyntheticHomotopy.
-    Dependencies: SyntheticHomotopy Diagram, DiagramEquiv, Cone;
-    Combinatorics Graph; HoTT Basics, Types, Diagrams.CommutativeSquares.
 
     License: BSD 2-clause; adapted from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

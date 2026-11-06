@@ -14,11 +14,6 @@
     2. [Θ(n ln n)]
 
     Layer: Complexity.
-    Dependencies: Complexity SortingBound, Asymptotic; Analysis Ln,
-    TaylorPoly; Reals Axioms, Derived, Order, Inequalities, Abs,
-    Archimedean, Pow; Numbers Linarith; Combinatorics Factorial;
-    Hierarchy Operations, Notations; HoTT Basics, Types,
-    Truncations.Core, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). *)
 

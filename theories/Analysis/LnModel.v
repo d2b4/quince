@@ -19,10 +19,6 @@
     4. The model
 
     Layer: Analysis.
-    Dependencies: ExpModel, ExpSeries, PowerSeries, Radius,
-    IntermediateValue, ExtremeValue, Continuity; Reals Axioms, Derived, Ring,
-    Order, Inequalities, Abs, Archimedean; Hierarchy Operations, Notations; HoTT
-    Basics, Types.
 
     License: MIT (this repository's LICENSE). *)
 

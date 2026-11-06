@@ -28,14 +28,6 @@
     3. The factor
 
     Layer: Measure.
-    Dependencies: ExtendedArith, CondExpPos, IteratedIntegral,
-    AlmostEverywhere, IntegralScaling, IntegralAdditive, Integral,
-    SimpleStandard, SimpleRep, SimpleApproximation, SimpleIntegral,
-    SimpleFunction, ExtendedSets, SigmaFinite, ExtendedSup, ExtendedSeries,
-    ExtendedScaling, MeasurableExtended, Measure, Borel, MeasurableMap,
-    SigmaAlgebra, ExtendedReal; Reals Axioms; Hierarchy Operations,
-    Notations, Orders, List; HoTT Basics, Types, Truncations,
-    ExcludedMiddle.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)

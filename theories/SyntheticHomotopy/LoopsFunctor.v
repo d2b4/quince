@@ -23,7 +23,6 @@
     4. Unfolding iterated loops
 
     Layer: SyntheticHomotopy.
-    Dependencies: Algebra OoGroup; HoTT Basics, Types, Pointed.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

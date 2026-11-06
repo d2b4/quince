@@ -20,11 +20,6 @@
     4. The Dirac measure
 
     Layer: Probability.
-    Dependencies: Measure SigmaAlgebra, FiniteMeasure, MeasureMonotone;
-    Analysis Sequences; Reals Axioms, Derived, Ring, Order, Inequalities, Sum;
-    Hierarchy Operations, Notations, HPropLattice, CompleteLattice,
-    Subsets; HoTT Basics, Types, Truncations, Universes.TruncType,
-    ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

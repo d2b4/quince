@@ -29,10 +29,6 @@
     3. Total variance
 
     Layer: MDP.
-    Dependencies: Pmf, PmfFunctor, PmfExpectation, PmfSeries;
-    Combinatorics ListSum, ListSumMap; Analysis Sqrt; Numbers Linarith;
-    Reals Axioms, Derived, Ring, Order, Inequalities, Abs, AbsTriangle;
-    Hierarchy Operations, Notations, Orders, List; HoTT Basics, Types.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)

@@ -16,11 +16,6 @@
     3. The sets where it is locally constant
 
     Layer: Differential.
-    Dependencies: SmoothBump, SmoothInv, SmoothOn, SmoothLocal, SmoothOne, CkOn,
-    CkOnCompose, ClosedBall; Topology EuclideanCompact; Analysis OpenVec, OpenSubsets,
-    FrechetDerivative, SmoothStep; LinearAlgebra DotProduct; Algebra FreeModule;
-    Numbers Linarith; Reals Axioms, Derived, Ring, Inequalities; Hierarchy FinSets, Notations;
-    HoTT Basics, Types, ExcludedMiddle, Truncations.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

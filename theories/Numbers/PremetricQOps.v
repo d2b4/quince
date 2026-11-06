@@ -33,13 +33,6 @@
     4. The inverse on [[e, ∞)]
 
     Layer: Numbers.
-    Dependencies: QPos, QAbs, Premetric, PremetricQ, PremetricMaps,
-    PremetricInterval,
-    Int, Rationals, RationalsRing, RationalsField, RationalsOrder,
-    RationalsOrderedField, RationalsTactic, RationalsMinMax, Linarith;
-    Hierarchy Operations, Notations, Orders, OrderedRing, OrderedField,
-    Subsets; HoTT Basics, Types, Universes.TruncType; Stdlib Setoid,
-    Field.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

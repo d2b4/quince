@@ -20,8 +20,6 @@
     4. Examples: the two-element structures
 
     Layer: Hierarchy.
-    Dependencies: Operations, Notations, Orders, Apartness, Monoid,
-    Ring, Field, OrderedRing, HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

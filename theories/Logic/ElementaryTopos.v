@@ -24,10 +24,6 @@
     3. Examples
 
     Layer: Logic.
-    Dependencies: PowerObject, SubobjectClassifier, HSetClassifier,
-    ExtensionSquare, Subobject, SubobjectPullback; Categories Category,
-    Functor, Terminal, BinProduct, Exponential, CartesianClosed; HoTT Basics,
-    Types, Universes.TruncType, Universes.HProp.
 
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)

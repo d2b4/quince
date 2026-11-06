@@ -26,8 +26,6 @@
     3. Examples
 
     Layer: Hierarchy.
-    Dependencies: HoTT Basics (Overture, Equivalences, Trunc, Tactics,
-    Nat), Types (Unit, Sigma, Universe, Equiv), HFiber.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

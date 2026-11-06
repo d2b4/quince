@@ -18,9 +18,6 @@
     2. The derivative and continuity of [exp]
 
     Layer: Analysis.
-    Dependencies: Reals Axioms, Derived, Ring, Order, Inequalities, Abs,
-    AbsTriangle; Analysis Exp, Continuity, Derivatives, ChainRule;
-    Hierarchy Operations and Notations; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). *)
 

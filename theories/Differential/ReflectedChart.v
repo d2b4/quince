@@ -14,11 +14,6 @@
     2. The reflected atlas
 
     Layer: Differential.
-    Dependencies: CkOn, SmoothOn, Chart, Atlas, TransitionJacobian, Orientation,
-    ReflectCoord; Topology Space; Analysis FrechetDerivative, OpenVec, OpenSubsets;
-    LinearAlgebra DotProduct; Algebra FreeModule; Reals Axioms, Ring, Order, Inequalities,
-    MinMax, Derived; Hierarchy FinSets, Operations, Notations, Subsets; HoTT Basics,
-    Types, Truncations, Universes.TruncType, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

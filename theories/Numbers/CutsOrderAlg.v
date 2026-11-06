@@ -14,11 +14,6 @@
     3. The Archimedean property
 
     Layer: Numbers.
-    Dependencies: Rationals, RationalsOrderedField, RationalsTactic,
-    RationalsMinMax, RationalsArchimedean, Linarith, Cuts, CutsApprox,
-    CutsAdd, CutsBox, CutsMult, CutsSep, CutsOrder, Hierarchy
-    Operations, Notations, OrderedRing; HoTT Basics, Types, Truncations;
-    Stdlib Setoid, Morphisms, Ring.
 
     License: MIT (this repository's LICENSE). *)
 

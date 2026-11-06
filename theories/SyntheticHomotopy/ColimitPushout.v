@@ -12,8 +12,6 @@
     it is re-proved here, over SyntheticHomotopy/DiagramShapes's [span].
 
     Layer: SyntheticHomotopy.
-    Dependencies: SyntheticHomotopy Diagram, Cocone, DiagramShapes,
-    Colimit; Combinatorics Graph; HoTT Basics, Types.
 
     License: BSD 2-clause; adapted from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

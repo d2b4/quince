@@ -18,7 +18,6 @@
     3. Resized into any universe
 
     Layer: SyntheticHomotopy.
-    Dependencies: Hierarchy Smallness; HoTT Basics.
 
     License: BSD 2-clause; adapted from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

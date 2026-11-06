@@ -32,10 +32,6 @@
     4. Examples
 
     Layer: Logic.
-    Dependencies: OmegaConjunction, SingletonMap, SubobjectClassifier,
-    Subobject, ProductInterp; Categories Category, Terminal,
-    BinProduct, Exponential; Hierarchy Notations, Orders; HoTT Basics,
-    Types.
 
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)

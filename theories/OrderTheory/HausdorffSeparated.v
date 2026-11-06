@@ -16,9 +16,6 @@
     4. Characterisation through a basis
 
     Layer: OrderTheory.
-    Dependencies: Preorders, DirectedSets, DCPOs, WayBelow,
-    ScottTopology, ContinuousDCPO, DCPOBasis; Hierarchy Operations,
-    Subsets; HoTT Basics, Types, Truncations.
 
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)

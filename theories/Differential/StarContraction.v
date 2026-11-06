@@ -15,12 +15,6 @@
     3. The contraction
 
     Layer: Differential.
-    Dependencies: SmoothPlateau, CkOn, SmoothOn, FormSums, ClosedForms; Analysis
-    CylinderIntegral, RadialIntegral, Derivatives, OpenVec, OpenSubsets,
-    PartialIncrement; Algebra FreeModule, Matrix, MatrixRing, MatrixTranspose;
-    LinearAlgebra DotProduct; Numbers Linarith; Reals Axioms, Derived, Ring,
-    Inequalities; Hierarchy List, FinSets, Operations, Notations; HoTT Basics, Types,
-    Truncations, ExcludedMiddle, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

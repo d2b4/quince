@@ -15,9 +15,6 @@
     2. The indiscrete functor, right adjoint to the forgetful functor
 
     Layer: Topology.
-    Dependencies: Space, ContinuousMap, CategoryTop; Categories
-    Category, Functor, NaturalTransformation, Adjunction; HoTT Basics,
-    Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

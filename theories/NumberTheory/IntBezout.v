@@ -21,10 +21,6 @@
     3. Gauss's lemma and products of coprime divisors
 
     Layer: NumberTheory.
-    Dependencies: IntDivides, IntGcd; Algebra IdealGenerated,
-    Divisibility, CRingTactic; Numbers Int, IntAbs; Hierarchy Operations,
-    Notations, Monoid, Ring; HoTT Basics, Types, Truncations,
-    Spaces.Nat, Spaces.Int.
 
     License: MIT (this repository's LICENSE). Original. *)
 

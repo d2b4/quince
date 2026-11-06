@@ -21,11 +21,6 @@
     3. Ordered fields
 
     Layer: Algebra.
-    Dependencies: RingHom, IntInitial, LocalizationRec,
-    RationalsLocalization; Numbers Int, IntOrder, OfInt, Rationals,
-    RationalsRing, RationalsField, RationalsOrderedField, OfQ;
-    Hierarchy Operations, Notations, Monoid, Ring, Orders, Field,
-    OrderedRing, OrderedField; HoTT Basics, Types, Spaces.Nat, Spaces.Int.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

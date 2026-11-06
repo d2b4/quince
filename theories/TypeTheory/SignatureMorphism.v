@@ -22,9 +22,6 @@
     4. Signature extension
 
     Layer: TypeTheory.
-    Dependencies: Binding, Substitution, SyntaxMonad; Categories
-    Category, RelativeMonad, RelativeMonadMor; Hierarchy FinSets; HoTT
-    Basics, Types, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -20,8 +20,6 @@
     4. Isomorphisms are homeomorphisms
 
     Layer: Topology.
-    Dependencies: Space, ContinuousMap; Categories Category, Functor,
-    Iso; HoTT Basics, Types.
 
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)

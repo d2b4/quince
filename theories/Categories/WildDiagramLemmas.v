@@ -27,10 +27,6 @@
     3. The diamond lemma
 
     Layer: Categories.
-    Dependencies: Hierarchy Operations, Notations; Categories Category,
-    WildCore, WildGroupoid, WildBifunctor, WildEpiStable,
-    WildAbGroup0Gpd, WildAbEnriched, WildAbEpiStable, WildFourLemma;
-    HoTT Basics.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

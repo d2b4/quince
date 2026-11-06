@@ -21,9 +21,6 @@
     3. Limits under an object
 
     Layer: Categories.
-    Dependencies: Category, Functor, Comma, Diagram, Chain, Continuity,
-    Terminal, Reflection, CatPrecategory; Combinatorics Graph; Hierarchy
-    Operations, Notations; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

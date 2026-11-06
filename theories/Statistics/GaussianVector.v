@@ -22,18 +22,6 @@
     3. Examples
 
     Layer: Statistics.
-    Dependencies: Statistics JointDensity, ProductDensity; Probability
-    NormalDensity, Independence, RandomVariable, ProbabilityMeasure,
-    NormalAffine, Density, DensityMeasure, LebesgueExpectation; Measure
-    LinearIntegral,
-    LinearChange, LebesgueVecInvariant, LebesgueVec, VecSigma,
-    WithDensity, IndicatorReal, IntegralAdditive, Integral,
-    MeasurableConst, MeasurableExtended, MeasurableReal, ExtendedArith,
-    ExtendedSeries, ExtendedReal, Measure, MeasurableMap, Borel,
-    SigmaAlgebra; LinearAlgebra Determinant, LinearMap; Algebra Matrix,
-    MatrixRing; Reals Axioms, Derived, Ring, Inequalities, Abs; Hierarchy
-    Fin, Operations, Notations, Subsets, Projective; HoTT Basics, Types,
-    ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

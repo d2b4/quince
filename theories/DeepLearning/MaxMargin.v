@@ -18,14 +18,6 @@
     Theorem 3, p. 4, which the paper takes as given.
 
     Layer: DeepLearning.
-    Dependencies: DeepLearning LogisticSeparable; Topology Space,
-    Metric, Compact, InnerNorm, Hilbert, NearestPoint, NearestExists,
-    LinearFunctional, MetricClosed; LinearAlgebra DotProduct, EuclideanNorm,
-    InnerProduct; Combinatorics ListSum, FiniteSumRing;
-    Algebra Module, FreeModule, Convex; Reals Axioms, Derived, Ring,
-    Order, Inequalities; Numbers Linarith; Hierarchy
-    FinSets, Operations, Notations, Orders, OrderedSquares,
-    Projective; HoTT Basics, Types, Truncations.Core, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

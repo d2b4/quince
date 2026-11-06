@@ -24,15 +24,6 @@
     5. Inner products as functionals
 
     Layer: Topology.
-    Dependencies: Space, FilterLimit, Metric, MetricLimit, RealMetric,
-    Compact, InnerNorm, Parallelogram, MetricClosed; LinearAlgebra
-    InnerProduct;
-    Algebra Subgroup, KernelImage, Module, ModuleHom, Submodule; Numbers
-    Linarith; Reals Axioms, Derived,
-    Ring, Order, Inequalities, Abs, AbsTriangle,
-    Dist; Hierarchy Operations, Notations, Orders, Monoid, OrderedRing,
-    OrderedSquares, HPropLattice, Subsets; HoTT Basics, Types,
-    Truncations.
 
     License: MIT (this repository's LICENSE). Original. *)
 

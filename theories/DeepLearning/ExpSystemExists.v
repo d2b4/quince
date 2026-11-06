@@ -36,14 +36,6 @@
     3. The minimum and Lemma 17
 
     Layer: DeepLearning.
-    Dependencies: DeepLearning ExpSystem, ExpPotential; Topology Space, Metric,
-    RealMetric, Compact, InnerNorm, Hilbert, EuclideanCompact, CompactMin, MetricClosed; Analysis
-    Exp, Gradient, LineDerivative, Rolle; LinearAlgebra DotProduct, EuclideanNorm,
-    VectorSpace, OrthogonalProjection; Combinatorics ListSum, FiniteSum,
-    FiniteSumRing; Algebra Subgroup, Module, Submodule, FreeModule, FreeModuleRec; Reals Axioms, Derived, Ring, Order, Inequalities, Abs, AbsTriangle,
-    Dist; Numbers Linarith; Hierarchy FinSets, Operations, Notations,
-    Orders, OrderedSquares, Subsets; HoTT Basics, Types, Truncations.Core,
-    ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -15,13 +15,6 @@
     2. The partials of a form are forms
 
     Layer: Differential.
-    Dependencies: Forms; Tensor IteratedPartialsOpen, Multilinear,
-    Alternating; Analysis Derivatives, FrechetDerivative, OpenVec,
-    PartialIncrement, LineDerivative, ContinuityVec; Algebra Module,
-    FreeModule; Combinatorics ListSum, FiniteTypes, FiniteSum; Reals
-    Axioms, Ring; Hierarchy List, FinSets, Operations, Notations,
-    Orders, Monoid, Ring, Update; HoTT Basics, Types, Truncations,
-    Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

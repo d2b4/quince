@@ -19,12 +19,6 @@
     2. Strong duality
 
     Layer: Optimization.
-    Dependencies: Optimization LinearCone, Farkas, LPStacked;
-    LinearAlgebra DotProduct, BlockVector; Numbers Linarith; Algebra
-    Module, FreeModule, Matrix, MatrixRing, MatrixTranspose,
-    CRingTactic; Hierarchy Operations, Notations, Orders, Monoid, Ring,
-    Field, DecField, OrderedRing, OrderedField, FinSets, FinBlocks; HoTT
-    Basics, Types, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

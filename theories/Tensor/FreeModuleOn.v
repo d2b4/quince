@@ -19,9 +19,6 @@
     4. Examples
 
     Layer: Tensor.
-    Dependencies: FormalSum; Algebra Module; Hierarchy Operations,
-    Notations, Monoid, Ring, List; HoTT Basics, Types,
-    Colimits.Quotient.
 
     License: MIT (this repository's LICENSE). Original. *)
 

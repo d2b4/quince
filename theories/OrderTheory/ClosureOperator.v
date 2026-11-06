@@ -18,8 +18,6 @@
     4. The Galois connection of a closure operator; an example
 
     Layer: OrderTheory.
-    Dependencies: GaloisConnection, Hierarchy Operations, Notations,
-    Orders, HoTT Basics, Types, Truncations.
 
     License: MIT (this repository's LICENSE). Original. *)
 

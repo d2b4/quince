@@ -18,11 +18,6 @@
     2. A structure read along a substitution
 
     Layer: TypeTheory.
-    Dependencies: GlueEquivStr, KanSubst, FibDecodeComp, KanPiApp,
-    KanStructure, KanFamily, PresheafPartialMap, PresheafTypes,
-    CubeCofibration, CubeSieve, CartesianCube; Categories Category,
-    Functor, NaturalTransformation, Presheaf, Elements; HoTT Basics,
-    Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

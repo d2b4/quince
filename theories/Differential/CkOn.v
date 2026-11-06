@@ -28,13 +28,6 @@
     3. Constants, coordinates and sums
 
     Layer: Differential.
-    Dependencies: Tensor IteratedPartialsOpen; Analysis ContinuityVec, OpenSubsets,
-    OpenVec, PartialIncrement, Gradient, DirectionalDerivative,
-    FrechetDerivative, Derivatives; LinearAlgebra DotProduct; Algebra
-    Module, FreeModule; Combinatorics ListSum, FiniteTypes, FiniteDecidable; Reals Axioms,
-    Ring; Hierarchy List, ListTheory, ListSnoc, FinSets, Operations, Notations,
-    Orders; HoTT Basics, Types, Truncations, ExcludedMiddle,
-    Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

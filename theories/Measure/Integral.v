@@ -19,13 +19,6 @@
     2. The monotone convergence theorem
 
     Layer: Measure.
-    Dependencies: ExtendedArith, SimpleRep, SimpleIntegral, ExtendedScaling,
-    ExtendedSupSet, MeasurableExtended, MeasureLimits, Measure,
-    SigmaAlgebra, MeasurableMap, ExtendedReal, ExtendedSup, ExtendedSeries;
-    Numbers Linarith; Reals Axioms, Derived, Ring, Order, Inequalities,
-    Archimedean; Hierarchy Operations, Notations, Orders, HPropLattice,
-    CompleteLattice, Subsets, List; HoTT Basics, Types, Truncations,
-    ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

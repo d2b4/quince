@@ -24,10 +24,6 @@
     5. Examples
 
     Layer: Topology.
-    Dependencies: Analysis PolyFun; Numbers Linarith; Reals Axioms,
-    Ring, Order, Inequalities, Abs, AbsTriangle; Hierarchy Operations,
-    Notations, Orders; HoTT Basics,
-    Types, Truncations, Universes.TruncType, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

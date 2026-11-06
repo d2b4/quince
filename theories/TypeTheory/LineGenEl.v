@@ -18,9 +18,6 @@
     2. The line of a generalised element
 
     Layer: TypeTheory.
-    Dependencies: LineEnds, KanPiValue, KanStructure, KanFamily,
-    CubeCofibration, CartesianCube; Hierarchy FinSets; Categories Category, Functor,
-    Presheaf, Elements, RelativeKleisli; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

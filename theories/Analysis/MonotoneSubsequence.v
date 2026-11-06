@@ -19,9 +19,6 @@
     3. Monotone subsequences
 
     Layer: Analysis.
-    Dependencies: Reals Axioms, Derived, Order; Analysis MonotoneConvergence;
-    Combinatorics BoundedSearch, InfinitelyOften; Hierarchy Operations, Notations; HoTT
-    Basics, Types, Truncations.Core, Spaces.Nat.Core, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

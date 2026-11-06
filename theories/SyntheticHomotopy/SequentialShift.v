@@ -13,10 +13,6 @@
     re-proved here.
 
     Layer: SyntheticHomotopy.
-    Dependencies: SyntheticHomotopy Diagram, DiagramEquiv, Cocone,
-    DiagramShapes, Colimit, ColimitFunctor, SequentialColimit;
-    Categories Chain; Combinatorics Graph; HoTT Basics, Types,
-    Spaces.Nat.Core.
 
     License: BSD 2-clause; adapted from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

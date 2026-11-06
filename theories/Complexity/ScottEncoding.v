@@ -20,9 +20,6 @@
     2. Substitution into encodings and closed terms
 
     Layer: Complexity.
-    Dependencies: Complexity WeakCbv, WeakCbvMeasures; TypeTheory
-    Binding, Substitution; Hierarchy FinSets, List; HoTT Basics, Types,
-    Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). *)
 

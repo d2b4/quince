@@ -15,12 +15,6 @@
     2. The two bounds
 
     Layer: Analysis.
-    Dependencies: Reals Axioms, Derived, Ring, Order, Inequalities; Analysis
-    Exp, Ln, Continuity, Derivatives, ChainRule, LnDerivative,
-    Reciprocal, ExtremeValue, MeanValue; Numbers Linarith; Hierarchy
-    Operations, Notations, Orders, Field; HoTT Basics,
-    Types, Truncations, ExcludedMiddle; Stdlib Setoid, Morphisms, Ring,
-    Field.
 
     License: MIT (this repository's LICENSE). Original. *)
 

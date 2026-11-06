@@ -27,14 +27,6 @@
     5. Examples
 
     Layer: Statistics.
-    Dependencies: Probability WeakConvergence, IndependentProduct,
-    IndependentSimple, Independence, LebesgueExpectation, RandomVariable,
-    ProbabilityMeasure; Measure Integrable, MeasurableReal, Borel,
-    MeasurableMap, SigmaAlgebra; Analysis TrigBounds, TrigDerivative, TrigIdentities,
-    TrigSeries, ComplexModulus, Complex, Sqrt, Continuity, Sequences;
-    Numbers Linarith; Reals Axioms, Derived, Ring, Order, Inequalities,
-    Abs, AbsTriangle; Hierarchy Operations, Notations; HoTT Basics,
-    Types, Truncations.Core, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

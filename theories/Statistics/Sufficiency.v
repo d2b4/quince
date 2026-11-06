@@ -33,11 +33,6 @@
     6. Examples
 
     Layer: Statistics.
-    Dependencies: Probability FiniteSpace, Conditional; Analysis Exp;
-    Combinatorics FiniteTypes, FiniteSum, FiniteSumRing,
-    FiniteSumTypes; Reals Axioms, Derived, Ring, Order, Inequalities,
-    MinMax; Hierarchy Operations, Notations; HoTT Basics, Types,
-    Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

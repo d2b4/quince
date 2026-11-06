@@ -24,11 +24,6 @@
     3. Examples
 
     Layer: Measure.
-    Dependencies: ExtendedArith, IntervalLength, OuterMeasure, ExtendedReal,
-    ExtendedSup, ExtendedScaling, LebesgueOuter; Numbers Linarith; Reals
-    Axioms, Derived, Ring, Order, Inequalities, Abs, Sum; Hierarchy
-    Operations, Notations, Orders, HPropLattice, Subsets; HoTT Basics,
-    Types, Truncations, Universes.TruncType, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 
@@ -37,7 +32,7 @@ From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Su
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Sum.
 From Quince.Numbers Require Import Linarith.
 From Quince.Measure Require Import ExtendedArith IntervalLength OuterMeasure ExtendedReal
-  ExtendedSup ExtendedScaling LebesgueOuter.
+  ExtendedSup LebesgueOuter.
 
 Local Open Scope hierarchy_scope.
 

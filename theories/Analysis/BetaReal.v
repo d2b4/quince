@@ -19,11 +19,6 @@
     3. The Beta function
 
     Layer: Analysis.
-    Dependencies: Exp, Ln, Rpower, Continuity, Derivatives, ChainRule,
-    Integral, IntegralContinuous, ImproperLeft, ImproperPower; Numbers
-    Linarith; Reals Axioms, Derived, Ring, Order, Inequalities, Abs,
-    AbsTriangle; Hierarchy Operations, Notations, Orders; HoTT Basics,
-    Types, Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

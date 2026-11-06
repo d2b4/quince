@@ -22,12 +22,6 @@
     2. Its ends
 
     Layer: TypeTheory.
-    Dependencies: IntervalGlue, FibCodeSubst, FibCode, FibUniverse,
-    KanCase, IntervalSides, IntervalCof, KanStructure, KanSubst,
-    PresheafPartialMap, PresheafGlueAction, GlueEquivStr, PresheafPiData,
-    PresheafTypes, PresheafUniverse, PresheafUniverseClassify,
-    CartesianCube; Categories Category, Functor, NaturalTransformation,
-    Presheaf, Elements, Yoneda; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

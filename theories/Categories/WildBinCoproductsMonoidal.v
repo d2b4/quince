@@ -23,14 +23,6 @@
     3. Examples
 
     Layer: Categories.
-    Dependencies: Categories Category, WildCore, WildStrong,
-    WildInitialTerminal, WildOpposite, WildProd, WildEquiv,
-    WildEquivMove, WildEquivInstances, WildBifunctor,
-    WildBifunctorCompose, WildNatTrans, WildNatEquiv, WildMonoidal,
-    WildBraiding, WildSymmetricMonoidal, WildProducts, WildBinProducts,
-    WildBinProductsFunctor, WildBinProductsSym, WildBinCoproducts,
-    WildBinProductsAssoc, WildBinProductsMonoidal, WildMonoidalOp,
-    WildUniverse; HoTT Basics, Types.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

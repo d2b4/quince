@@ -20,18 +20,6 @@
     5. The law
 
     Layer: Probability.
-    Dependencies: EtemadiBounds, Truncation, UnionBound, BorelCantelli,
-    VarianceSum, MarkovIntegral, LebesgueExpectation, Independence,
-    RandomVariable, ProbabilityMeasure; Measure Integrable,
-    MeasurableReal, MeasureMonotone, FiniteMeasure, Measure, ExtendedReal,
-    Borel, MeasurableMap, SigmaAlgebra; Analysis GeometricInterpolation,
-    GeometricIndices, Cesaro, SquareSums, LimitOrder, LimitAlgebra,
-    Sequences; Numbers Linarith; Reals Axioms, Derived,
-    Ring, Order, Inequalities,
-    Abs, AbsTriangle, Archimedean, Dist, Sum; Hierarchy Operations,
-    Notations, Orders, HPropLattice, Subsets,
-    RangeSum; HoTT Basics, Types, Truncations.Core, ExcludedMiddle,
-    Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

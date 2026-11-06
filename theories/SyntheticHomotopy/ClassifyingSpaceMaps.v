@@ -25,11 +25,6 @@
     3. Injective and surjective
 
     Layer: SyntheticHomotopy.
-    Dependencies: SyntheticHomotopy ClassifyingSpace,
-    ClassifyingSpaceLoops, ClassifyingSpaceFunctor, ClassifyingSpaceHom,
-    ClassifyingSpaceRec2; Algebra GroupHom, NormalClosure; Hierarchy
-    Monoid, AlgebraStructures; HoTT Basics, Types, HFiber, Pointed,
-    Truncations, Universes, Colimits.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

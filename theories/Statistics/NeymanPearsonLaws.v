@@ -21,13 +21,6 @@
     3. The Neyman–Pearson lemma for laws
 
     Layer: Statistics.
-    Dependencies: Statistics NeymanPearson, NeymanPearsonUnique;
-    Probability LebesgueExpectation, ProbabilityMeasure; Measure
-    RadonNikodym, MeasurePlus, MeasureAgree, WithDensity, SigmaFinite,
-    AlmostEverywhere, Integrable, MeasurableMap, Measure, ExtendedArith,
-    ExtendedSeries, ExtendedReal, Borel, SigmaAlgebra; Reals Axioms, Derived, Ring;
-    Hierarchy Operations, Notations, HPropLattice, Subsets, Projective; HoTT Basics, Types,
-    Truncations.Core, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -27,8 +27,6 @@
     3. The substitution laws
 
     Layer: Logic.
-    Dependencies: TypeTheory Binding, Substitution; Hierarchy FinSets,
-    List; HoTT Basics, Types, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

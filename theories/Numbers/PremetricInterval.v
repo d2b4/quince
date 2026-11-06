@@ -23,10 +23,6 @@
     2. Closed intervals and the clamp
 
     Layer: Numbers.
-    Dependencies: Premetric, PremetricMaps, QPos, PremetricQ, Int,
-    Rationals and RationalsOrder (for the examples), RationalsMinMax;
-    Hierarchy Operations, Notations, Orders, LatticeOfOrder, Subsets;
-    HoTT Basics, Types, Truncations, Universes.TruncType.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

@@ -29,15 +29,6 @@
     is assumed.
 
     Layer: DeepLearning.
-    Dependencies: DeepLearning LogisticSmooth, LossRisk, MaxMargin,
-    ResidualBound, TailBounds; Optimization GradientDescent; Analysis
-    Derivatives, Sqrt, Exp, Ln, Rpower, Series, AbsoluteSeries,
-    HarmonicSeries, InverseSquares, PSeries; LinearAlgebra DotProduct,
-    EuclideanNorm; Combinatorics ListSum, FiniteSumRing; Algebra Module,
-    FreeModule, FreeModuleRec; Reals Axioms, Derived, Ring, Order,
-    Inequalities, Abs, Archimedean; Numbers Linarith; Hierarchy FinSets,
-    Notations, RangeSum; HoTT Basics, Types, ExcludedMiddle,
-    Truncations.Core, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

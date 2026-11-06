@@ -18,14 +18,6 @@
     4. Sums and support
 
     Layer: Differential.
-    Dependencies: HalfAtlas, HalfBoundary, HalfForm, HalfOrientation, HalfJacobian, BoundaryChart,
-    BoundaryAtlas, BoundaryOrientation, VecPrepend, PrependAlternating, DetFirstRow, Chart, Atlas,
-    ChartJacobian, TransitionJacobian, Tangent, TangentBasis, ManifoldForm, FormChart, SmoothForm,
-    ManifoldExtDeriv, ChartIntegral, PartitionIntegral, HalfInterior, Forms, Pullback, CkOn, SmoothOn, SmoothLocal; Topology Space,
-    Subspace, Compact, CompactSubspace, FilterLimit; Analysis OpenVec, OpenSubsets; Tensor Multilinear,
-    Alternating, WedgeOne; Combinatorics ListSum, FiniteSumRing; Algebra ModuleHom, FreeModule, Matrix, MatrixRing; Reals Axioms, Ring;
-    Hierarchy FinSets, Operations, Notations, Subsets; HoTT Basics, Types, Truncations,
-    ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

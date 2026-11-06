@@ -21,10 +21,6 @@
     3. The ends
 
     Layer: TypeTheory.
-    Dependencies: KanCaseSubst, KanCase, IntervalCof, KanCwF, KanSubst,
-    KanStructure, KanFamily, PresheafCofType, PresheafTypes,
-    CubicalSet, CubeSieve, CartesianCube; Categories Category, Functor, NaturalTransformation,
-    Presheaf, Elements; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

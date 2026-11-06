@@ -13,12 +13,6 @@
     3. The faces of the larger box
 
     Layer: Differential.
-    Dependencies: Forms, FormPartials, ExtDeriv, ExtDerivExpand, VecInsert, VecPrepend;
-    Tensor IteratedPartialsOpen, WedgeOne; Topology CompactBox; Analysis Derivatives,
-    PartialIncrement, Rolle, OpenVec; Algebra FreeModule, Module; Combinatorics ListSum,
-    FiniteSum; Reals Axioms, Derived, Ring, Order, Inequalities, Abs, Dist; Hierarchy
-    List, FinSets, Operations, Notations, Projective; HoTT Basics, Types, Truncations,
-    ExcludedMiddle, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

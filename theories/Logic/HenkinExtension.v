@@ -27,10 +27,6 @@
     2. The properties of the extension
 
     Layer: Logic.
-    Dependencies: Logic Syntax, NaturalDeduction, NdNegation, TarskiSound,
-    NdcTheoryLaws, HenkinSig, HenkinNd, FormEnum, HenkinEnum,
-    HenkinStep; Combinatorics Maybe; Hierarchy FinSets, List; HoTT
-    Basics, Types, Truncations.Core, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

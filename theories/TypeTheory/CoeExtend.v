@@ -21,11 +21,6 @@
     3. The extension
 
     Layer: TypeTheory.
-    Dependencies: CoeSquare, LineGenElEnd, CoePartial, CoeMap, LineGenEl,
-    LineEnds, GlueEquivStr, KanFill, KanSubst, KanCoe, KanPiApp, KanPiValue,
-    KanStructure, KanFamily, CubeCofibration, CubeSieve, CartesianCube,
-    PresheafTypes; Categories Category, Functor, NaturalTransformation,
-    Presheaf, Elements, RelativeKleisli; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

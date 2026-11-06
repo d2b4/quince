@@ -27,11 +27,6 @@
     4. Powers of sums
 
     Layer: Analysis.
-    Dependencies: RealPower, Exp, Ln, Rpower, ConvexSet,
-    ConvexFunction, ConvexTangent; Algebra Module, Convex; Numbers
-    Linarith; Reals Axioms, Derived, Ring, Order, Inequalities; Hierarchy
-    Operations, Notations, Orders, HPropLattice, Subsets;
-    HoTT Basics, Types.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)

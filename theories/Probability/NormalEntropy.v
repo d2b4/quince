@@ -8,10 +8,6 @@
     chapter 8, for the statement only.
 
     Layer: Probability.
-    Dependencies: Density, DiffEntropy, NormalDensity; Analysis Exp,
-    Ln, Sqrt, Pi, GaussianDerivative, GaussianTail, ImproperLine,
-    ImproperAlgebra; Reals Axioms, Ring, Order, Inequalities; Hierarchy
-    Operations, Notations; HoTT Basics, Types, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). *)
 

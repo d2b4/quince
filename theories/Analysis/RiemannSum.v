@@ -17,9 +17,6 @@
     3. Examples
 
     Layer: Analysis.
-    Dependencies: DarbouxSums; Numbers Linarith; Reals Axioms, Derived,
-    Ring, Order, Inequalities; Hierarchy Operations, Notations; HoTT
-    Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -17,8 +17,6 @@
     1. Preserving a universe
 
     Layer: TypeTheory.
-    Dependencies: CwF, CwFUniverse, CwFMorphism; Categories Category,
-    Functor, Elements; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

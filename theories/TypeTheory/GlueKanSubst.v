@@ -20,15 +20,6 @@
     2. The Kan structure along the substitution
 
     Layer: TypeTheory.
-    Dependencies: GlueWeakSubst, GlueValueSubst, KanAdjustSubst, GlueKan, GlueIcom,
-    GlueIcomProblem, GlueWeak, GlueEquivLaws, GlueEquivFam,
-    GlueDataSubst, PresheafGlueSubst, PresheafPartialMapSubst,
-    GlueEquivStr, GlueUnglueNat, PresheafGlueAction, PresheafPartialMap,
-    PresheafCofType, KanCapRead, KanFill, KanJoin, KanCwF, KanPiApp,
-    KanSubst, KanStructure, KanFamily, CubeCofibration, CubeSieve,
-    CartesianCube, PresheafPiData, PresheafCwF, PresheafTypes, CwF;
-    Categories Category, Functor, NaturalTransformation, Presheaf,
-    Elements, Yoneda; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

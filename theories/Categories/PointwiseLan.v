@@ -23,9 +23,6 @@
     3. The action on natural transformations
 
     Layer: Categories.
-    Dependencies: Category, Functor, NaturalTransformation,
-    FunctorCategory, Reflection, KanExtension; Hierarchy Operations,
-    Notations; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

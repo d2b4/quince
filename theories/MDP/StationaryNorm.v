@@ -19,9 +19,6 @@
     3. Examples
 
     Layer: MDP.
-    Dependencies: Pmf, PmfExpectation, PmfVariance; Numbers Linarith;
-    Reals Axioms, Ring, Order, Inequalities; Hierarchy Operations,
-    Notations, Orders; HoTT Basics.
 
     License: MIT (this repository's LICENSE). Original. *)
 

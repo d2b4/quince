@@ -19,8 +19,6 @@
     2. Iterated powers
 
     Layer: OrderTheory.
-    Dependencies: Injection; Hierarchy Smallness; HoTT Basics, Types,
-    Universes.TruncType, Spaces.Nat.Core.
 
     License: BSD 2-clause (Coq-HoTT); the notice is kept verbatim in
     docs/sources/licenses/Coq-HoTT.md. *)

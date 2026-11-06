@@ -23,10 +23,6 @@
     3. Uniqueness, and the equivalence with [nat] as semirings
 
     Layer: Algebra.
-    Dependencies: RingHom; Numbers BinNat, BinNatSemiRing, Nat;
-    Combinatorics NatDouble; Hierarchy Operations,
-    Notations, Monoid, Ring, OrderedRing; HoTT Basics, Types,
-    Spaces.Nat.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

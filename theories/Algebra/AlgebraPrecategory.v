@@ -25,9 +25,6 @@
     2. Abelian groups
 
     Layer: Algebra.
-    Dependencies: GroupHom; Categories Category, Iso, Univalent,
-    Structure; Hierarchy Operations, Notations, Monoid, Group,
-    AlgebraStructures; HoTT Basics, Types, Universes.HSet.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

@@ -21,13 +21,6 @@
     3. Paths in its fibres
 
     Layer: Algebra.
-    Dependencies: GroupHom, AbGroupPath, AbSES, AbSESPath, AbSESWild,
-    AbSESPathData, AbSESPullback, AbSESPullbackFunctor,
-    AbSESPullbackLaws, AbSESPullbackComplex, AbSESPullbackFiber;
-    Categories WildCore, WildStrong, WildGroupoid,
-    WildBasepointFunctor, WildNatTrans, WildNatEquiv; Hierarchy
-    Operations, Notations, Monoid, Group, AlgebraStructures; HoTT
-    Basics, Types, Pointed.Core, Homotopy.ExactSequence.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

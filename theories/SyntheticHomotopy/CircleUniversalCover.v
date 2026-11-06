@@ -25,8 +25,6 @@
     2. Fibres, sections and the loop
 
     Layer: SyntheticHomotopy.
-    Dependencies: SyntheticHomotopy CircleDescent, CircleSections; HoTT
-    Basics, Types, Spaces.Circle, Spaces.Int.
 
     License: MIT; adapted from agda-unimath, whose notice is kept
     verbatim in docs/sources/licenses/agda-unimath.md. *)

@@ -23,14 +23,6 @@
     3. A rational between two located elements
 
     Layer: Numbers.
-    Dependencies: Locator, Int, Rationals, RationalsField, RationalsOrder,
-    RationalsOrderedField, RationalsMinMax, RationalsConstructive,
-    RationalsTactic, RationalsArchimedean, QPos, OfQConstructive,
-    ConstructiveReals, Linarith; Combinatorics BoundedSearch; Hierarchy
-    Operations, Notations, Orders, Apartness, Monoid, Group, Ring,
-    ApartRing, Field, ConstructiveField, PseudoOrder, PseudoOrderedRing,
-    LatticeOfOrder, ConstructiveOrderedField, OrderedRing, OrderedField;
-    HoTT Basics, Types, Truncations, Spaces.Nat.
 
     License: BSD 2-clause (Coq-HoTT); the notice is kept verbatim in
     docs/sources/licenses/Coq-HoTT.md. *)

@@ -19,9 +19,6 @@
     3. Powers in an abelian group; finite sums
 
     Layer: Algebra.
-    Dependencies: GroupHom, AbHom; Numbers Int; Combinatorics ListSum,
-    FiniteSum; Hierarchy Operations, Notations, Monoid, Power, FinSets;
-    HoTT Basics, Types, Spaces.Nat, Spaces.Int.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

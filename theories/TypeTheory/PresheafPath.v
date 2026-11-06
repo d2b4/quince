@@ -29,10 +29,6 @@
     6. The path type over [Γ.A.A]
 
     Layer: TypeTheory.
-    Dependencies: CartesianCube, CubeCofibration, KanStructure,
-    PresheafTypes, PresheafTerms, PresheafCwF; Categories Category, Functor,
-    NaturalTransformation, Presheaf, Elements, RelativeKleisli; HoTT
-    Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

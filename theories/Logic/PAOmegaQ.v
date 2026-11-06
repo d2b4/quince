@@ -27,12 +27,6 @@
     3. Discharging axioms by cuts
 
     Layer: Logic.
-    Dependencies: Syntax, NaturalDeduction, TarskiSound, Robinson,
-    RobinsonLeibniz,
-    CantorNormalForm, CantorArith, ArithNnf, PAOmega,
-    PAOmegaInversion, PAOmegaCutElim, PAOmegaLem, PAOmegaRules,
-    PAOmegaEmbed; TypeTheory Binding, Substitution; Hierarchy Fin,
-    List; HoTT Basics, Types, Truncations.Core, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

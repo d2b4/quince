@@ -23,11 +23,6 @@
     4. Fact 33
 
     Layer: Logic.
-    Dependencies: Logic RobinsonChurch, RobinsonModel, Robinson,
-    TarskiFull, TarskiModel, TarskiSound, KripkeModel, NegativeFragment,
-    NaturalDeduction, Syntax; TypeTheory Binding, Substitution;
-    Hierarchy FinSets, FinSnoc, FinBlocks; HoTT Basics, Types,
-    Truncations.Core, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

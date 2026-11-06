@@ -21,17 +21,6 @@
     3. The Lebesgue integral on [(0, t]]
 
     Layer: Probability.
-    Dependencies: Probability DensityHalfLine; Measure IncreasingLimit,
-    LebesgueContinuous, LebesgueRiemann, LebesgueIntervals, IndicatorReal,
-    ExtendedIncreasing, IntegralLinear, Integrable, IntegralAdditive,
-    Integral, MeasurableExtended, MeasurableReal, ExtendedSeries,
-    ExtendedSup, ExtendedReal, LebesgueBorel, Borel, MeasurableMap,
-    SigmaAlgebra; Topology CompactInterval; Analysis Sequences,
-    LimitAlgebra, LimitOrder, Continuity, Integral, IntegralContinuous,
-    ExtremeValue, ImproperLeft, ImproperShift; Numbers Linarith; Reals
-    Axioms, Derived, Ring, Order, Inequalities, Abs, Dist, MinMax,
-    Archimedean; Hierarchy Operations, Notations, Projective; HoTT Basics,
-    Types, Truncations.Core, ExcludedMiddle, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

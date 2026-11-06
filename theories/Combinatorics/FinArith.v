@@ -17,7 +17,6 @@
     4. Examples
 
     Layer: Combinatorics.
-    Dependencies: ListSum, HoTT Basics, Types, Spaces.Nat, Spaces.Finite.
 
     License: MIT (this repository's LICENSE). Original. *)
 

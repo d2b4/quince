@@ -15,9 +15,6 @@
     3. Measurability
 
     Layer: Measure.
-    Dependencies: SigmaAlgebra, FiniteMeasure; Hierarchy Operations,
-    Notations, HPropLattice, Subsets; HoTT Basics, Types, Truncations,
-    Universes.TruncType, ExcludedMiddle, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

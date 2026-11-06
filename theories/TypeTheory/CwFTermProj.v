@@ -25,10 +25,6 @@
     2. The Σ-structure
 
     Layer: TypeTheory.
-    Dependencies: CwF, CwFWeaken, CwFSigma, CwFCalculus,
-    CwFCalculusBoundary, CwFTermClasses, CwFTermCategory, CwFTermTypes,
-    CwFTermTerms, CwFTermModel, CwFTermPi, CwFTermSigma; Hierarchy UniqueChoice;
-    HoTT Basics, Types, Truncations.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -12,9 +12,6 @@
     - Convenience tactics (lra_ring, solve_nonzero, field_lra)
 
     Layer: Reals.
-    Dependencies: Hierarchy Operations, Notations, OrderedField; Reals
-        Axioms, Derived, Ring; HoTT Basics, Types; Stdlib Setoid, Morphisms,
-        Ring, Field.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -23,14 +23,6 @@
     2. The codes of Π and Σ
 
     Layer: TypeTheory.
-    Dependencies: CwF, CwFUnit, CwFIdentity, CwFPi, CwFSigma,
-    CwFUniverse, CwFUniverseCodes, CwFUniverseSigma, CwFUniverseStr,
-    CwFCalculus, CwFTelescope, CwFInterp, CwFValueUniv, CwFMorphism,
-    CwFMorUniv, CwFMorUnivCodes, CwFTermClasses, CwFTermCategory,
-    CwFTermTypes, CwFTermTerms, CwFTermModel, CwFTermUniv,
-    CwFTermUnivCodes, CwFTermInterp, CwFTermInterpLaws, CwFTermMor,
-    CwFTermMorUniv; Categories Category, Functor, Elements; HoTT Basics,
-    Types, Truncations.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

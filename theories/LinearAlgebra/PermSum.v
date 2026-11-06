@@ -15,10 +15,6 @@
     2. The sign in a ring
 
     Layer: LinearAlgebra.
-    Dependencies: Algebra GroupHom, SymmetricGroup, Sign, FreeModule,
-    Matrix, CRingTactic; Combinatorics ListSum, FinSumPermute,
-    FiniteSumTypes; Hierarchy Operations, Notations, Monoid, Ring,
-    FinSets; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

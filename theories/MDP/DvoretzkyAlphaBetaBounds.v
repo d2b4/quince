@@ -25,18 +25,6 @@
     2. Dvoretzky's theorem with bounded sums of squares
 
     Layer: MDP.
-    Dependencies: DvoretzkyAlphaBeta, DvoretzkyL2; Probability
-    NoiseMoment, NullEvents, Filtration, LebesgueExpectation,
-    ProbabilityMeasure; Measure CondExpPos, CondExpL2, L2Hilbert,
-    LpSpace, LpIntegrable, LpSums, AELimit, ExtendedToReal, IntegralAE,
-    IntegralAdditive, IntegralLinear, IntegralScaling, Integrable,
-    Integral, AlmostEverywhere, MeasurableReal, ExtendedSeries,
-    ExtendedReal, Measure, Borel, MeasurableMap, SigmaAlgebra; Analysis
-    SquareSums, InfiniteProduct, ProductDivergent, Series, Sequences;
-    Numbers Linarith; Reals Axioms, Derived, Ring, Order, Inequalities,
-    Abs, MinMax; Hierarchy Operations, Notations, Orders, HPropLattice,
-    RangeSum, OrderedSquares, Projective; HoTT Basics, Types,
-    Truncations, ExcludedMiddle, Colimits.Quotient, Spaces.Nat.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)

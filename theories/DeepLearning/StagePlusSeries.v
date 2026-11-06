@@ -28,15 +28,6 @@
     5. Examples
 
     Layer: DeepLearning.
-    Dependencies: DeepLearning StageQLarge, StageQPoint, StageMargins,
-    StageH, StageResidual, StageChecks, StageBlocks, StageTildes,
-    MaxMarginStages, LogisticSeparable; Analysis Exp, Ln, Rpower,
-    IteratedLog, IteratedLogSeries, IteratedLogTerm, AbsoluteSeries;
-    Topology InnerNorm; LinearAlgebra DotProduct, InnerProduct,
-    EuclideanNorm; Algebra FreeModule; Numbers Linarith; Reals Axioms,
-    Derived, Ring, Order, Inequalities, Abs, AbsTriangle; Hierarchy
-    FinSets, Operations, Notations, DecField, RangeSum, Projective; HoTT
-    Basics, Types, Spaces.Nat.Core, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

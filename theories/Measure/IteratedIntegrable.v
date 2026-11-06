@@ -19,12 +19,6 @@
     2. The iterated integral
 
     Layer: Measure.
-    Dependencies: SigmaAlgebra, MeasurableMap, Borel, ExtendedReal,
-    ExtendedSeries, Measure, MeasurableReal, MeasurableExtended,
-    Integral, IntegralScaling, Integrable, IntegralLinear,
-    AlmostEverywhere, AELimit, IteratedIntegral, IntegrableFinite;
-    Reals Axioms, Abs; Hierarchy Operations, Notations; HoTT Basics, Types,
-    ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -9,11 +9,6 @@
     Original; the unit-interval companion of DensityHalfLine's cuts.
 
     Layer: Probability.
-    Dependencies: Measure LebesgueRiemann, LebesgueIntervals,
-    IndicatorReal; Analysis Sequences, LimitOrder; Numbers Linarith;
-    Reals Axioms, Derived, Ring, Order, Inequalities, Archimedean;
-    Hierarchy Operations, Notations; HoTT Basics, Types,
-    Truncations.Core, ExcludedMiddle, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

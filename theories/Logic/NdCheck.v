@@ -19,9 +19,6 @@
     3. Soundness
 
     Layer: Logic.
-    Dependencies: Logic Syntax, NaturalDeduction, FormEnum, FormDec;
-    Combinatorics Maybe; Hierarchy FinSets, List, DiagonalSum, Lattice;
-    HoTT Basics, Types, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

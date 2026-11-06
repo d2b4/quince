@@ -16,10 +16,6 @@
     4. Two, its inverse, and density
 
     Layer: Numbers.
-    Dependencies: Rationals, RationalsRing, RationalsField,
-    RationalsOrderedField, Hierarchy Operations,
-    Notations, OrderedRing; HoTT Basics, Types; Stdlib Setoid,
-    Morphisms, Ring_theory, Field_theory, Ring, Field.
 
     License: MIT (this repository's LICENSE). Original. *)
 

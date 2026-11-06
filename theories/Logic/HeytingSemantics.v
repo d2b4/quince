@@ -26,11 +26,6 @@
     4. Soundness of classical deduction for Boolean algebras
 
     Layer: Logic.
-    Dependencies: Logic Syntax, NaturalDeduction; TypeTheory Binding,
-    Substitution; Hierarchy Operations, Notations, FinSets, List,
-    Lattice, LatticeOrder, BoundedLattice, Complement,
-    DistributiveLattice, BooleanAlgebra, Exponential, Heyting; HoTT
-    Basics, Types, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

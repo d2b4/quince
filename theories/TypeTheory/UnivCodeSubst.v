@@ -33,17 +33,6 @@
     3. The composite along the map
 
     Layer: TypeTheory.
-    Dependencies: UnivCompCap, UnivCompGlue, UnivGlueEqvSubst,
-    UnivCompMapSubst, UnivCompTypeSubst, GlueAlignedPath,
-    GlueAlignedSubst, PresheafGlueSubst, GlueDataSubst,
-    PresheafPartialMapSubst, UnivCompEquiv, UnivCompMap, UnivCompType,
-    UnivPartial, FibCodeSubst, FibCode, FibUniverse, KanCwF,
-    GlueAligned, GlueEquivStr, PresheafGlueAction, PresheafPartialMap,
-    KanPiApp, KanSubst, KanStructure, KanFamily, PresheafCofType,
-    PresheafPiData, PresheafCwF, PresheafTypes, CwF, CubeCofibration,
-    CubeSieve, CartesianCube; Categories Category, Functor,
-    NaturalTransformation, Presheaf, Elements, Yoneda; HoTT Basics,
-    Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

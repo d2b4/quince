@@ -28,7 +28,6 @@
     2. Doubling and the order
 
     Layer: Combinatorics.
-    Dependencies: HoTT Basics, Types, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

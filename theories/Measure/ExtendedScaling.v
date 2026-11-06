@@ -14,10 +14,6 @@
     2. Fractions below one
 
     Layer: Measure.
-    Dependencies: ExtendedArith, ExtendedReal, ExtendedSup, RealGrid;
-    Numbers Linarith; Reals Axioms, Derived, Ring, Order, Inequalities,
-    Archimedean; Hierarchy Operations, Notations, Orders; HoTT Basics,
-    Types, Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

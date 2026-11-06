@@ -24,10 +24,6 @@
     4. The DPRM theorem (Theorem 8.3)
 
     Layer: Logic.
-    Dependencies: Hierarchy List, Fin; Combinatorics NatPrime;
-    Logic DioLogic, DioFun, DioPow, Diophantine, DioFinite, Fractran,
-    DioFractran, Minsky, MinskyFractran, MinskyFractranHalt; HoTT Basics,
-    Types, Types.Option, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

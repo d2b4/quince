@@ -25,11 +25,6 @@
     4. Example
 
     Layer: Algebra.
-    Dependencies: Abelianization, Commutator, CommutatorSubgroup,
-    GroupHom, Subgroup, KernelImage, NormalSubgroup, SubgroupGenerated,
-    QuotientGroup;
-    Hierarchy Operations, Notations, Monoid, Group, AlgebraStructures;
-    HoTT Basics, Types, Truncations, Colimits.Quotient.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

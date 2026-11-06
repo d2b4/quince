@@ -22,12 +22,6 @@
     2. Functions of an independent sequence
 
     Layer: Probability.
-    Dependencies: IndependentSeqNonneg, IndependentProduct, Independence,
-    LebesgueExpectation, ProbabilityMeasure; Measure IntegralLinear,
-    Integrable, MeasurableReal, ExtendedReal, Borel, MeasurableMap,
-    SigmaAlgebra; Analysis InfiniteProduct; Reals Axioms, Ring, Order,
-    MinMax, Parts; Hierarchy Operations, Notations, Orders,
-    RangeSum; HoTT Basics, Types, ExcludedMiddle, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

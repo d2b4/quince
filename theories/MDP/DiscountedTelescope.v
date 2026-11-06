@@ -16,10 +16,6 @@
     3. Square roots
 
     Layer: MDP.
-    Dependencies: Mdp, BellmanPolicy, BellmanResidual, Pmf,
-    PmfExpectation; Analysis Sqrt; Reals Axioms, Derived, Ring, Order,
-    Inequalities, Abs; Numbers Linarith; Hierarchy Operations,
-    Notations, Orders; Combinatorics FiniteTypes; HoTT Basics.
 
     License: MIT (this repository's LICENSE). Original. *)
 

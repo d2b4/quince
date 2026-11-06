@@ -16,12 +16,6 @@
     3. The theorem
 
     Layer: Analysis.
-    Dependencies: UniformConvergence; Reals Axioms, Derived, Ring, Order,
-    Inequalities, MinMax, Abs, AbsTriangle, Dist; Analysis Sequences,
-    LimitAlgebra, LimitOrder, FunctionLimits, Continuity, Derivatives,
-    ExtremeValue, Rolle, MeanValue, IntermediateValue; Hierarchy
-    Operations, Notations; Numbers Linarith; HoTT Basics,
-    Types, Truncations, ExcludedMiddle, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). *)
 

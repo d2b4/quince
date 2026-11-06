@@ -13,11 +13,6 @@
     2. The first row
 
     Layer: Differential.
-    Dependencies: VecInsert, VecPrepend, PrependAlternating; Tensor Multilinear,
-    Alternating, AlternatingDet, WedgeOne; LinearAlgebra Determinant; Algebra
-    Module, FreeModule, Matrix, MatrixTranspose; Combinatorics ListSum, FiniteSum; Reals
-    Axioms, Ring;
-    Hierarchy FinSets, Operations, Notations, Update; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

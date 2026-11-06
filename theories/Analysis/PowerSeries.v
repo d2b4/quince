@@ -18,12 +18,6 @@
     3. The derived series and the derivative
 
     Layer: Analysis.
-    Dependencies: PowerSeriesTerms, UniformConvergence,
-    UniformDerivative, Radius, RatioTest, AbsoluteSeries; Reals Axioms, Derived,
-    Ring, Order, Inequalities, Abs, AbsTriangle, Pow, Sum; Analysis
-    Sequences, Series, FunctionLimits, Continuity, Derivatives,
-    CauchyComplete; Hierarchy Operations, Notations; HoTT Basics, Types,
-    Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). *)
 

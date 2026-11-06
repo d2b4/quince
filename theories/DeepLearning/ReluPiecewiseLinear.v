@@ -21,9 +21,6 @@
     2. ReLU after a piecewise-linear function
 
     Layer: DeepLearning.
-    Dependencies: PiecewiseLinear, Feedforward; Reals Axioms, Derived,
-    Ring, Order, Inequalities, Parts; Numbers Linarith; Hierarchy List,
-    ListLength, Operations, Notations, OrderedSquares; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

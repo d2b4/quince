@@ -19,9 +19,6 @@
     2. The digit-wise AND is Diophantine
 
     Layer: Logic.
-    Dependencies: Logic DioLogic, DioFun, DioPell, DioBinomial;
-    Combinatorics BinomialCoefficient, BinomialParity, NatCongruence,
-    BinaryMeet; HoTT Basics, Types, Truncations.Core, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

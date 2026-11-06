@@ -22,15 +22,6 @@
     4. The open ball
 
     Layer: Differential.
-    Dependencies: CkOn, CkOnCompose, SmoothOn, SmoothBump, Chart;
-    Topology Space, Metric, RealMetric, SupMetric, Compact, CompactBox,
-    EuclideanCompact; Analysis Sequences, OpenVec, OpenSubsets,
-    VectorBounds, RadialIntegral; LinearAlgebra DotProduct,
-    EuclideanNorm; Algebra Module, FreeModule; Combinatorics
-    FiniteTypes; Reals Axioms, Derived, Ring, Order, Inequalities, Dist,
-    MinMax; Numbers Linarith; Hierarchy FinSets, Operations, Notations,
-    Orders, Subsets; HoTT Basics, Types,
-    Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

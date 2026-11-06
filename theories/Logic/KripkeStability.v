@@ -28,11 +28,6 @@
     2. Theories
 
     Layer: Logic.
-    Dependencies: Logic Syntax, Fragments, NaturalDeduction, SequentG3,
-    CutAdmissible, G3Properties, KripkeModel, KripkeSound,
-    KripkeComplete, StandardComplete, NegativeFragment; Hierarchy
-    Operations, Orders, FinSets, List, ListLength; HoTT Basics, Types,
-    Truncations.Core, Spaces.Nat.Core, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

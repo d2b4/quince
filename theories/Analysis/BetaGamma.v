@@ -23,12 +23,6 @@
     4. The formula
 
     Layer: Analysis.
-    Dependencies: Exp, Ln, Rpower, Sqrt, ImproperLeft, GammaReal,
-    GammaConvex, GammaHalf, ConvexSet, BohrMollerup, BetaReal,
-    BetaRecurrence, Pi; Numbers Linarith;
-    Reals Axioms, Derived, Ring, Order, Inequalities; Hierarchy
-    Operations, Notations, Orders; HoTT Basics, Types, Truncations,
-    ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

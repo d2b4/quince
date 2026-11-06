@@ -17,10 +17,6 @@
     4. Composition
 
     Layer: Analysis.
-    Dependencies: ParamContinuity, LimitAlgebra, FunctionLimits,
-    Continuity; Reals Axioms, Derived, Ring, Order, Inequalities, MinMax, Abs,
-    AbsTriangle, Dist; Analysis Sequences; Hierarchy Operations,
-    Notations; HoTT Basics, Types, Truncations.
 
     License: MIT (this repository's LICENSE). *)
 

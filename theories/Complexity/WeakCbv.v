@@ -21,8 +21,6 @@
     3. Determinism and the closed normal forms
 
     Layer: Complexity.
-    Dependencies: TypeTheory Binding, Substitution, NormalForm;
-    Hierarchy FinSets; HoTT Basics, Types, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). *)
 

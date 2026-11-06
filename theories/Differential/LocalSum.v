@@ -24,10 +24,6 @@
     4. Locally finite sums
 
     Layer: Differential.
-    Dependencies: Chart, Atlas, CkOn, SmoothOn, SmoothLocal; Topology
-    Space; Analysis OpenVec; Algebra FreeModule; Reals Axioms, Derived;
-    Hierarchy FinSets, Operations, Notations, Subsets, RangeSum; HoTT
-    Basics, Types, Truncations, ExcludedMiddle, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

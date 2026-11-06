@@ -31,8 +31,6 @@
     4. The Hindley-Rosen lemma
 
     Layer: TypeTheory.
-    Dependencies: Rewriting; Combinatorics GraphPaths; HoTT Basics,
-    Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

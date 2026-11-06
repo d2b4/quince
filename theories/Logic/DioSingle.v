@@ -24,9 +24,6 @@
     4. Finitely many parameters (Proposition 4.5)
 
     Layer: Logic.
-    Dependencies: Logic DioConvex, DioLogic; Hierarchy
-    Fin, FinBlocks; HoTT Basics, Types, Truncations.Core,
-    Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

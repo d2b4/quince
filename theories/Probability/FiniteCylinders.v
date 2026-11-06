@@ -15,12 +15,6 @@
     2. Finite cylinders
 
     Layer: Probability.
-    Dependencies: FiniteSelection; Measure SigmaAlgebra, SigmaGenerated,
-    MeasurableMap, PiLambda, SequenceSigma; Combinatorics FiniteTypes,
-    FiniteClosure, FiniteSum, FiniteSumTypes, FiniteProduct; Reals
-    Axioms, Derived, Ring, Order; Hierarchy FinSets, FinNat,
-    Operations, Notations, HPropLattice, Subsets; HoTT Basics, Types,
-    Universes.TruncType, ExcludedMiddle, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

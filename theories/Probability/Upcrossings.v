@@ -22,9 +22,6 @@
     2. The bound
 
     Layer: Probability.
-    Dependencies: Reals Axioms, Derived, Ring, Order, MinMax; Numbers Linarith;
-    Hierarchy Operations, Notations, Orders; HoTT Basics,
-    Types.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)

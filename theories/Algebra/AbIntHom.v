@@ -24,10 +24,6 @@
     4. Multiplication by an integer
 
     Layer: Algebra.
-    Dependencies: GroupHom, AbHom, AbGroupPath, IntPower, Cyclic,
-    AbProjective, AbExt; Numbers Int; Hierarchy Operations, Notations,
-    Monoid, Group, Ring, AlgebraStructures; HoTT Basics, Types,
-    Truncations.Core, Spaces.Int.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

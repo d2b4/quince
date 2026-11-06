@@ -22,12 +22,6 @@
     3. On a manifold
 
     Layer: Differential.
-    Dependencies: CkOn, SmoothOn, SmoothLocal, SmoothOne, Chart, Atlas,
-    ClosedBall;
-    Analysis OpenVec, Derivatives, ChainRule, Reciprocal, SmoothStep;
-    Topology Space, EuclideanCompact; Algebra FreeModule; Reals Axioms,
-    Derived, Ring, Pow, Order; Hierarchy FinSets, Operations, Notations, Field, DecField;
-    HoTT Basics, Types, Truncations, ExcludedMiddle, Universes.TruncType.
 
     License: MIT (this repository's LICENSE). Original. *)
 

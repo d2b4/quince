@@ -25,10 +25,6 @@
     3. Metric spaces are normal
 
     Layer: Topology.
-    Dependencies: Space, Compact, Metric, RealMetric, RealContinuous,
-    MetricUrysohn; Numbers Linarith; Reals Axioms, Derived, Order, Dist;
-    Hierarchy Operations, Notations, Subsets; HoTT Basics, Types,
-    Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

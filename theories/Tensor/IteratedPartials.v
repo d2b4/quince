@@ -22,11 +22,6 @@
     3. The array of partials of order [k]
 
     Layer: Tensor.
-    Dependencies: TensorArray, Shape; Analysis PartialIncrement,
-    FrechetDerivative, Derivatives; LinearAlgebra DotProduct; Algebra
-    Module, FreeModule, Matrix, MatrixTranspose; Reals Axioms, Ring,
-    Inequalities; Hierarchy Operations, Notations, Orders, List,
-    ListTheory, FinSets; HoTT Basics, Types, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

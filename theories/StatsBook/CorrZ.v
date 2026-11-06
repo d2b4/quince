@@ -7,7 +7,6 @@
     Source: StatProofBook P299 (corrsamp-z), "Sample correlation in terms of standard scores", Joram Soch, 2021-12-14,
     https://statproofbook.github.io/P/corrsamp-z.
     Layer: StatsBook.
-    Dependencies: Reals/Axioms, Ring, Order; StatsBook/StatsLibCov.
     License: CC BY-SA 4.0. This file is an adaptation (a formal proof of
     the stated theorem); see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)

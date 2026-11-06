@@ -26,15 +26,6 @@
     4. Theorem 3
 
     Layer: DeepLearning.
-    Dependencies: DeepLearning Sigmoidal, LogisticSeparable,
-    LogisticSmooth, LossRisk, LossDescent, MaxMargin, MaxMarginStages,
-    TailResidual, StageLogLog, StageDirection; Optimization Smooth,
-    GradientDescent; Topology InnerNorm; Analysis Derivatives, Sqrt, Exp,
-    Ln; LinearAlgebra DotProduct, EuclideanNorm, InnerProduct; Algebra
-    Module, FreeModule, FreeModuleRec; Reals Axioms, Derived, Ring,
-    Order, Inequalities, Abs, Archimedean; Numbers Linarith; Hierarchy
-    FinSets, Operations, Notations, Orders, Projective; HoTT Basics,
-    Types, ExcludedMiddle, Truncations.Core, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

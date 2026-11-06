@@ -20,10 +20,6 @@
     3. Examples
 
     Layer: Analysis.
-    Dependencies: Analysis BolzanoWeierstrass, MonotoneSubsequence,
-    Sequences; Reals Axioms, Derived, Order, Abs; Hierarchy Operations,
-    Notations; HoTT Basics, Types, Truncations.Core, Spaces.Nat.Core,
-    ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

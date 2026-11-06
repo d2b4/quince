@@ -15,11 +15,6 @@
     3. Real functions and suprema
 
     Layer: Measure.
-    Dependencies: ExtendedArith, SigmaAlgebra, SigmaGenerated, Borel,
-    MeasurableMap, ExtendedReal, ExtendedSup, ExtendedSeries; Reals Axioms,
-    Derived, Order; Hierarchy Operations, Notations, Orders, HPropLattice,
-    CompleteLattice, Subsets; HoTT Basics, Types, Truncations,
-    ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

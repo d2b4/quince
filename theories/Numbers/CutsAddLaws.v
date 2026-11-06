@@ -16,10 +16,6 @@
     4. Inverses
 
     Layer: Numbers.
-    Dependencies: Rationals, RationalsOrderedField, RationalsMinMax,
-    RationalsTactic, Linarith, Cuts, CutsApprox, CutsAdd, Hierarchy
-    Operations, Notations; HoTT Basics, Types, Truncations; Stdlib
-    Setoid, Morphisms, Ring, Field.
 
     License: MIT (this repository's LICENSE). *)
 

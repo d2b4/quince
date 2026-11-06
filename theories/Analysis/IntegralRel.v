@@ -10,9 +10,6 @@
     Original, over Analysis/Integral and IntegralLinear.
 
     Layer: Analysis.
-    Dependencies: Integral, IntegralLinear, ImproperShift; Combinatorics
-    ListSum; Numbers Linarith; Reals Axioms, Ring; Hierarchy FinSets,
-    Operations, Notations; HoTT Basics, Types, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

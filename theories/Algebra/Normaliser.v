@@ -17,9 +17,6 @@
     3. The finite case
 
     Layer: Algebra.
-    Dependencies: Subgroup, NormalSubgroup, NormalClosure, LeftCoset;
-    Combinatorics ClassCount, FiniteTypes; Hierarchy Operations,
-    Notations, Monoid, AlgebraStructures; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

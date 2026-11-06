@@ -24,12 +24,6 @@
     4. The universe with codes
 
     Layer: TypeTheory.
-    Dependencies: CwF, CwFWeaken, CwFUniverse, CwFUniverseCodes,
-    CwFUniverseSigma, CwFUniverseStr, CwFCalculus, CwFCalculusBoundary,
-    CwFTermClasses, CwFTermCategory, CwFTermTypes, CwFTermTerms,
-    CwFTermModel, CwFTermUnitId, CwFTermPi, CwFTermLam, CwFTermSigma,
-    CwFTermProj, CwFTermUniv;
-    Hierarchy UniqueChoice; HoTT Basics, Types, Truncations.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

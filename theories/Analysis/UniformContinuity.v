@@ -20,10 +20,6 @@
     3. Heine-Cantor
 
     Layer: Analysis.
-    Dependencies: Reals Axioms, Derived, Ring, Order, Inequalities, Abs, MinMax,
-    Dist, Completeness; Analysis Sequences, Continuity, IntervalCover,
-    ExtremeValue; Hierarchy Operations, Notations; HoTT Basics, Types,
-    Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). *)
 

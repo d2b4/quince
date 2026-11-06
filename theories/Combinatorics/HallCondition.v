@@ -21,9 +21,6 @@
     3. Deciding Hall's condition
 
     Layer: Combinatorics.
-    Dependencies: FinSubsets, GraphWalks, GraphDelete, SimpleGraph,
-    ListSum, FiniteSum, Hierarchy Operations, Notations, Monoid;
-    Hierarchy FinSets; HoTT Basics, Types, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

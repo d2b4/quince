@@ -21,14 +21,6 @@
     2. Examples
 
     Layer: Measure.
-    Dependencies: VonNeumannDensity, VonNeumannNull, VonNeumann,
-    MeasurePlus, WithDensity, MeasurableLimit, LpIntegrable, Integrable,
-    Integral, IndicatorReal, MeasurableReal, MeasurableExtended, Measure,
-    MeasurableMap, Borel, ExtendedReal, SigmaAlgebra; Analysis
-    Sequences; Numbers Linarith; Reals Axioms, Derived, Ring, Order,
-    Inequalities; Hierarchy Operations, Notations, Orders, Subsets,
-    Projective; HoTT Basics, Types, Truncations, ExcludedMiddle; Stdlib
-    Ring (for [ring_paths]).
 
     License: MIT (this repository's LICENSE). Original. *)
 

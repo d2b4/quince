@@ -19,11 +19,6 @@
     3. Uniformity and the Kan structure
 
     Layer: TypeTheory.
-    Dependencies: KanPiTerm, KanPiValue, KanPiApp, KanCoe, KanStructure,
-    KanFamily, CubeCofibration, CubeSieve, CartesianCube, PresheafPi,
-    PresheafPiData, PresheafTerms, PresheafCwF, PresheafTypes;
-    Categories Category, Functor, Presheaf, Elements, Yoneda; HoTT
-    Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

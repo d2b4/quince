@@ -15,11 +15,6 @@
     3. The fundamental group and loop space of the torus
 
     Layer: SyntheticHomotopy.
-    Dependencies: TorusCircles, LoopsFunctor, Pi1, PiSpheres; Algebra
-    Biproduct, GroupHom, SubgroupFactor; Hierarchy AlgebraStructures,
-    Monoid; HoTT Basics, Types, Pointed (Core, Loops,
-    pEquiv), Truncations, Spaces.Int,
-    Spaces.Circle, Spaces.Torus.Torus.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

@@ -22,11 +22,6 @@
     4. Columns
 
     Layer: LinearAlgebra.
-    Dependencies: Algebra GroupHom, IntPower, KernelImage, Subgroup,
-    Module, ModuleHom, Submodule, FreeModule, FreeModuleRec, Matrix,
-    MatrixRing, CRingTactic; Combinatorics ListSum; Hierarchy
-    Operations, Notations, Monoid, Ring, Field, DecField, FinSets; HoTT
-    Basics, Types, Truncations.
 
     License: MIT (this repository's LICENSE). Original. *)
 

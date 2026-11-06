@@ -21,15 +21,6 @@
     3. The converse
 
     Layer: Statistics.
-    Dependencies: Statistics NoncentralMean, NoncentralChiSquared,
-    GaussianOrthogonal, GaussianVector, CochranIndependent; Probability
-    LebesgueExpectation, RandomVariable, Independence, NormalDensity,
-    DensityMeasure, ProbabilityMeasure; Measure Integrable, MeasurableMap,
-    SigmaAlgebra, Borel; LinearAlgebra Semidefinite, DotProduct; Algebra
-    FreeModule, Matrix, MatrixRing; Combinatorics ListSum, FiniteSum,
-    FiniteSumRing; Reals Axioms, Derived, Ring, Order, Inequalities,
-    Archimedean; Hierarchy Fin, Operations, Notations, Subsets,
-    Projective; HoTT Basics, Types, ExcludedMiddle, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

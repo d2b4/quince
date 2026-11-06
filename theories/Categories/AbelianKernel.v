@@ -24,9 +24,6 @@
     4. Zero kernels in an abelian precategory
 
     Layer: Categories.
-    Dependencies: Category, Iso, ZeroObject, MonicEpi, Kernel, Cokernel,
-    Preadditive, PreadditiveKernel, Additive, Abelian; Hierarchy
-    Operations, Notations; HoTT Basics, Types.
 
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)

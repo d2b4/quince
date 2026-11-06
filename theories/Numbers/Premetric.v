@@ -32,10 +32,6 @@
     5. Limits are unique, and closeness through limits
 
     Layer: Numbers.
-    Dependencies: QPos, Rationals, RationalsRing, RationalsField,
-    RationalsOrder, RationalsTactic, RationalsMinMax; Hierarchy
-    Operations, Notations, Orders; HoTT Basics, Types, Truncations,
-    Universes.HSet; Stdlib Setoid, Field.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

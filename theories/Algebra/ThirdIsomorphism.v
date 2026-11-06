@@ -20,10 +20,6 @@
     3. The theorem
 
     Layer: Algebra.
-    Dependencies: GroupHom, Subgroup, KernelImage, NormalSubgroup,
-    QuotientGroup; Hierarchy Operations, Notations, Monoid,
-    AlgebraStructures; HoTT Basics, Types, Truncations, Universes,
-    Colimits.Quotient.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

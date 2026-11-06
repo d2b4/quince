@@ -36,13 +36,6 @@
     5. Blocks
 
     Layer: Probability.
-    Dependencies: Independence, FiniteSelection, IndependentComplements,
-    LebesgueExpectation, ProbabilityMeasure; Measure MeasureUnique,
-    SigmaGenerated, PiLambda, FiniteMeasure, Integrable, MeasurableReal,
-    MeasurableMap, Borel, SigmaAlgebra; Reals Axioms, Ring; Hierarchy
-    Operations, Notations, BoundedLattice, HPropLattice, Subsets,
-    RangeSum, Projective; HoTT Basics, Types, Truncations,
-    ExcludedMiddle, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

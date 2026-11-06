@@ -17,12 +17,6 @@
     2. The path of types
 
     Layer: TypeTheory.
-    Dependencies: GlueFamPartial, PresheafGlueAction, PresheafGlueFibre,
-    PresheafPartialMap, PresheafCofType, PresheafUniverse, KanPiApp,
-    PresheafPiData, CubeSieve, CartesianCube, PresheafCwF,
-    PresheafTypes, CwF; Categories Category, Functor,
-    NaturalTransformation, Presheaf, Elements, Yoneda; HoTT Basics,
-    Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

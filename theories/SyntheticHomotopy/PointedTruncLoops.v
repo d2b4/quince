@@ -16,9 +16,6 @@
     2. Examples
 
     Layer: SyntheticHomotopy.
-    Dependencies: Hierarchy PointedTrunc; SyntheticHomotopy
-    LoopsFunctor, PointedFiberLoops; HoTT Basics, Types, Pointed (Core,
-    pEquiv, Loops), Truncations (Core, SeparatedTrunc).
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

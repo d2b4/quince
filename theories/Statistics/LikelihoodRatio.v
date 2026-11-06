@@ -23,16 +23,6 @@
     2. The likelihood ratio
 
     Layer: Statistics.
-    Dependencies: Statistics Affinity, WaldLocal, WaldSample;
-    Probability ProbabilityMeasure, LebesgueExpectation, NullEvents;
-    Combinatorics FiniteType; Measure FiniteMeasure, MeasurableReal,
-    Integrable, AlmostEverywhere, Pushforward, ChangeOfVariables,
-    WithDensity, Measure, ExtendedReal, Borel, MeasurableMap,
-    SigmaAlgebra; Analysis Exp, Ln, Sequences, ProductDivergent;
-    Numbers Linarith; Reals Axioms, Derived, Ring, Order, Inequalities,
-    Abs, Dist, MinMax, Archimedean; Hierarchy Operations, Notations,
-    Subsets, RangeSum, FinSets, Projective; HoTT Basics, Types,
-    Truncations.Core, ExcludedMiddle, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

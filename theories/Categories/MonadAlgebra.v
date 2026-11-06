@@ -23,9 +23,6 @@
     3. Free algebras and the free-forgetful adjunction
 
     Layer: Categories.
-    Dependencies: Category, Functor, NaturalTransformation, Adjunction,
-    Monad, FunctorAlgebra; Hierarchy Operations, Notations; HoTT Basics,
-    Types.
 
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)

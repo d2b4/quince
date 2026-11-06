@@ -7,7 +7,6 @@
     Source: StatProofBook P28 (beta-mome), "Method of moments for beta-distributed data", Joram Soch, 2020-01-22,
     https://statproofbook.github.io/P/beta-mome.
     Layer: StatsBook.
-    Dependencies: Reals/Axioms, Ring, Order, Inequalities.
     License: CC BY-SA 4.0. This file is an adaptation (a formal proof of
     the stated theorem); see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)

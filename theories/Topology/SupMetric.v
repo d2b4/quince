@@ -20,12 +20,6 @@
     4. Examples
 
     Layer: Topology.
-    Dependencies: Space, Filter, FilterConstructions, FilterLimit,
-    Metric, MetricLimit, RealMetric, CompleteMetric; Analysis FiniteMax;
-    Numbers Linarith; Reals Axioms, Derived, Ring, Order, Inequalities,
-    Abs, Dist; Hierarchy Operations, Notations, Subsets, FinSets;
-    Combinatorics FiniteTypes; HoTT Basics, Types, Truncations,
-    Spaces.Nat.
 
     License: MIT (this repository's LICENSE). *)
 

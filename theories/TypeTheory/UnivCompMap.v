@@ -21,12 +21,6 @@
     3. The join
 
     Layer: TypeTheory.
-    Dependencies: CpshMapJoin, UnivCompType, UnivPartial, CoeSameEnds,
-    CoeMap, IdEquivStr, LineEnds, KanPiApp, PresheafPartialMap,
-    KanStructure, KanFamily, FibUniverse, PresheafCofType, PresheafTypes,
-    CubeCofibration, CubeSieve, CartesianCube; Categories Category,
-    Functor, NaturalTransformation, Presheaf, Elements, Yoneda; HoTT
-    Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

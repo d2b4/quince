@@ -17,8 +17,6 @@
     2. Adjunctions to restriction
 
     Layer: SyntheticHomotopy.
-    Dependencies: SyntheticHomotopy TypeFamKanExt; HoTT Basics, Types,
-    HFiber.
 
     License: BSD 2-clause; adapted from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

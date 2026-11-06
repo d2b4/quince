@@ -14,8 +14,7 @@
     4. Filter
     5. Examples
 
-    Layer: Hierarchy. Dependencies: HoTT Basics, Types, Spaces.Nat.Core;
-    Hierarchy List, ListLength, ListReverse, ListNth.
+    Layer: Hierarchy.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
@@ -24,7 +23,7 @@ From HoTT Require Import Basics.Overture Basics.Tactics Basics.PathGroupoids
   Basics.Trunc Basics.Equivalences Basics.Decidable Basics.Iff.
 From HoTT Require Import Types.Paths Types.Unit Types.Prod Types.Sigma Types.Sum
   Types.Empty Types.Option Spaces.Nat.Core.
-From Quince.Hierarchy Require Import List ListLength ListReverse ListNth.
+From Quince.Hierarchy Require Import List ListLength ListReverse.
 
 Local Set Universe Minimization ToSet.
 Local Set Polymorphic Inductive Cumulativity.

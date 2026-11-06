@@ -11,7 +11,6 @@
     3. Decimal numerals
 
     Layer: Numbers.
-    Dependencies: Pos, PosOps; HoTT Basics, Spaces.Nat.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

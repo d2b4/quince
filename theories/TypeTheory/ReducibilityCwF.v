@@ -29,9 +29,6 @@
     3. The reducibility cwf and its projection
 
     Layer: TypeTheory.
-    Dependencies: Reducibility, CwF, CwFMorphism, NaturalModelCwF,
-    CwFWeaken, CwFTransport; Categories Category, Functor, Elements,
-    Comma, Glue; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

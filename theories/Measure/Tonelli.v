@@ -16,11 +16,6 @@
     2. Integrating over [X] first
 
     Layer: Measure.
-    Dependencies: SigmaAlgebra, MeasurableMap, ExtendedReal, Measure,
-    MeasurableExtended, Integral, ProductSigma, ProductMeasure,
-    ProductUnique, SigmaFinite, ProductSigmaFinite, ProductSigmaUnique,
-    IteratedIntegral; Hierarchy Operations, Notations, HPropLattice,
-    Subsets, Projective; HoTT Basics, Types, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

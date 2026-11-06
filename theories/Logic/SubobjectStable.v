@@ -32,9 +32,6 @@
     4. Frobenius
 
     Layer: Logic.
-    Dependencies: Subobject, SubobjectPullback, SubobjectImage,
-    SubobjectExists; Categories Category; Hierarchy Operations,
-    Notations, Orders; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -20,15 +20,6 @@
     3. Exactness
 
     Layer: Algebra.
-    Dependencies: GroupHom, KernelImage, QuotientGroup, Biproduct,
-    GroupPullback, AbGroupPath, AbSES, AbSESPath, AbSESWild, AbSESPathData,
-    AbSESMorphism, AbSESKernel, AbSESPullback, AbSESPullbackFunctor,
-    AbSESPullbackLaws, AbSESPullbackComplex, AbSESPullbackFiber,
-    AbSESPullbackPreimage, AbSESPullbackFiberSeq; Categories WildCore,
-    WildStrong, WildGroupoid; Hierarchy Operations, Notations, Monoid,
-    Group, AlgebraStructures; HoTT Basics, Types, Truncations,
-    Colimits.Quotient, Pointed.Core, Homotopy.ExactSequence,
-    Modalities.Identity.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

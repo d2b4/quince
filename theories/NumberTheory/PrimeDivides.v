@@ -16,10 +16,6 @@
     2. Euclid's lemma and coprimality on the integers
 
     Layer: NumberTheory.
-    Dependencies: IntDivides, IntGcd, IntBezout; Algebra IdealGenerated;
-    Combinatorics ListSum, PrimeDividesPrime; Numbers Nat, Int,
-    IntAbs; Hierarchy Operations, Notations, List; HoTT Basics, Types, Truncations,
-    Spaces.Nat, Spaces.Int.
 
     License: MIT (this repository's LICENSE). Original. *)
 

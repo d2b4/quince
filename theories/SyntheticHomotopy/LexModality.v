@@ -14,9 +14,6 @@
     1. Properties of lex modalities
 
     Layer: SyntheticHomotopy.
-    Dependencies: SeparatedTypes, SeparatedReflection; HoTT Basics,
-    Types, HFiber, Limits.Pullback, Factorization, Truncations.Core,
-    Modalities (Modality, Accessible, Localization, Descent).
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

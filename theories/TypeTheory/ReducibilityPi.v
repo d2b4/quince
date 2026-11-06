@@ -25,9 +25,6 @@
     3. The Π type and its substitution law
 
     Layer: TypeTheory.
-    Dependencies: ReducibilityCwF, Reducibility, CwFPi, CwF,
-    NaturalModelCwF, CwFWeaken, CwFTransport; Categories Category,
-    Functor, Elements, Comma, Glue; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

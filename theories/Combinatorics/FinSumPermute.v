@@ -18,8 +18,6 @@
     3. Every equivalence
 
     Layer: Combinatorics.
-    Dependencies: ListSum (sum_fin); Hierarchy Operations, Notations,
-    Monoid, RangeSum, FinSets; HoTT Basics, Types, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). *)
 

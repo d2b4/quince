@@ -19,11 +19,6 @@
     3. The split sequence
 
     Layer: Algebra.
-    Dependencies: GroupHom, Biproduct, GroupPullback, AbPullback,
-    AbGroupPath, AbSES, AbSESPath, AbSESWild, AbSESPathData,
-    AbSESPullback; Categories WildCore, WildBasepointFunctor; Hierarchy
-    Operations, Notations, Monoid, Group, AlgebraStructures; HoTT
-    Basics, Types, Pointed.Core.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

@@ -15,9 +15,6 @@
     3. Examples
 
     Layer: Algebra.
-    Dependencies: AlgebraOver, QuotientRing, QuotientModule, Ideal,
-    RingHom, ModuleHom, Module; Hierarchy Operations, Notations, Monoid,
-    Ring; HoTT Basics, Types, Colimits.Quotient.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -21,9 +21,6 @@
     3. The substituted Kan structure
 
     Layer: TypeTheory.
-    Dependencies: KanStructure, KanFamily, CubeSieve, CartesianCube,
-    PresheafTypes; Categories Category, Functor, NaturalTransformation,
-    Presheaf, Elements; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -12,12 +12,6 @@
     2. Simple functions as representations
 
     Layer: Measure.
-    Dependencies: ExtendedArith, SimpleRep, SimpleIntegral, SimpleFunction,
-    MeasurableReal, SigmaAlgebra, Borel, MeasurableMap, ExtendedReal,
-    ExtendedSeries; Reals Axioms, Derived, Order, Inequalities, MinMax;
-    Hierarchy Operations, Notations, Orders, HPropLattice, CompleteLattice,
-    Subsets, List; HoTT Basics, Types, Truncations, ExcludedMiddle,
-    Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

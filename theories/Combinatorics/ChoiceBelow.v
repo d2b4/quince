@@ -19,7 +19,6 @@
     2. The largest value below a bound
 
     Layer: Combinatorics.
-    Dependencies: HoTT Basics, Types, Truncations.Core, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

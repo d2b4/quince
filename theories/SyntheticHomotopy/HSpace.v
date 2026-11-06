@@ -28,9 +28,6 @@
     3. Homogeneous types
 
     Layer: SyntheticHomotopy.
-    Dependencies: Quince Hierarchy Operations, Notations; HoTT Basics,
-    Types, Pointed.Core, Pointed.pEquiv, Truncations.Core,
-    Truncations.Connectedness.
 
     License: BSD 2-clause; adapted from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

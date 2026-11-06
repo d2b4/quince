@@ -13,11 +13,6 @@
     1. Translates
 
     Layer: Measure.
-    Dependencies: IntegralTranslate, Minkowski, LpIntegrable, Integrable,
-    LebesgueBorel, MeasurableReal, MeasurableMap, Measure, Borel,
-    SigmaAlgebra, ExtendedReal; Analysis RealPower; Numbers Linarith;
-    Reals Axioms, Derived, Ring, Order, Inequalities, Abs; Hierarchy Operations, Notations,
-    Projective; HoTT Basics, Types, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

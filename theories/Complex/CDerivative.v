@@ -20,9 +20,6 @@
     4. The chain rule
 
     Layer: Complex.
-    Dependencies: Complex CLimit, CLimitAlgebra; Analysis Complex,
-    ComplexModulus; Algebra CRingTactic; Reals Axioms; Hierarchy Notations,
-    Field; HoTT Basics.
 
     License: MIT (this repository's LICENSE). *)
 

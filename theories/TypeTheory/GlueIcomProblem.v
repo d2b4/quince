@@ -19,12 +19,6 @@
     3. Tube and cap at the end
 
     Layer: TypeTheory.
-    Dependencies: KanCapRead, KanCoe, KanJoin, KanStructure, KanFamily,
-    GlueEquivStr, GlueUnglueNat, PresheafGlueAction, PresheafPartialMap,
-    PresheafCofType, CubeCofibration, CubeSieve, CartesianCube,
-    PresheafPiData, PresheafCwF, PresheafTypes, CwF; Categories
-    Category, Functor, NaturalTransformation, Presheaf, Elements, Yoneda;
-    Hierarchy Lattice; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

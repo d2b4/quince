@@ -14,10 +14,6 @@
     2. Lipschitz functions
 
     Layer: Analysis.
-    Dependencies: IntegralContinuous, UniformContinuity, DarbouxSums,
-    Integral; Reals Axioms, Derived, Ring, Order, Inequalities, Abs, Dist;
-    Analysis Sequences; Hierarchy Operations, Notations; HoTT Basics,
-    Types, Truncations.
 
     License: MIT (this repository's LICENSE). *)
 

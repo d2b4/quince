@@ -17,12 +17,6 @@
     1. From the step to the bound
 
     Layer: Probability.
-    Dependencies: SteinSolution, LebesgueExpectation, ProbabilityMeasure,
-    Density, NormalDensity; Measure MeasurableReal, MeasurableMap,
-    Integrable, Borel, SigmaAlgebra; Analysis Continuity, Derivatives;
-    Reals Axioms, Derived,
-    Ring, Order, Inequalities, Abs, AbsTriangle; Hierarchy Operations,
-    Notations, Orders; HoTT Basics, Types, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). *)
 

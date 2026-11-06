@@ -35,11 +35,6 @@
     3. Consistency
 
     Layer: Logic.
-    Dependencies: Syntax, NaturalDeduction, TarskiSound, TarskiOpen,
-    Robinson, RobinsonLeibniz, CantorNormalForm, CantorArith, ArithNnf,
-    PAOmega, PAOmegaLem, PAOmegaRules, PAOmegaQ; TypeTheory Binding,
-    Substitution; Hierarchy Fin, List; HoTT Basics, Types,
-    Truncations.Core, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

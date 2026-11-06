@@ -27,8 +27,6 @@
     4. Coherent formulas as first-order ones
 
     Layer: Logic.
-    Dependencies: Syntax, RegularSyntax, CoherentSyntax; TypeTheory
-    Binding, Substitution; Hierarchy FinSets; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

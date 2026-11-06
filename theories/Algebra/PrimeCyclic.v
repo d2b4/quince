@@ -16,9 +16,6 @@
     2. [p] distinct powers
 
     Layer: Algebra.
-    Dependencies: Subgroup, ElementOrder; Hierarchy Operations, Notations, Monoid,
-    Group, Power, AlgebraStructures, FinNat; Combinatorics FiniteTypes;
-    HoTT Basics, Types, Truncations, Universes.HSet, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

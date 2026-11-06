@@ -21,12 +21,6 @@
     3. The code of a decoding
 
     Layer: TypeTheory.
-    Dependencies: FibCode, FibDecode, FibDecodeComp, FibUniverse,
-    KanPiApp, KanSubst, KanStructure, KanFamily,
-    PresheafUniverseClassify, PresheafUniverse, PresheafTypes,
-    CubeSieve, CartesianCube; Categories Category, Functor,
-    NaturalTransformation, Presheaf, Elements, Yoneda; HoTT Basics,
-    Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

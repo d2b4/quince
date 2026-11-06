@@ -28,11 +28,6 @@
     4. Partial elements
 
     Layer: TypeTheory.
-    Dependencies: CwF, CwFWeaken, PresheafTypes, PresheafTerms,
-    PresheafCwF, PresheafPiData, PresheafPi, PresheafPiSubst,
-    CartesianCube, CubeSieve; Categories Category, Functor,
-    NaturalTransformation, Presheaf, Elements, Yoneda; Hierarchy
-    Operations, Notations; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

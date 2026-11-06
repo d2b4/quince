@@ -22,9 +22,6 @@
     4. Commutative quotients
 
     Layer: Algebra.
-    Dependencies: GroupHom, Subgroup, NormalSubgroup, QuotientGroup,
-    RingHom, Ideal; Hierarchy Operations, Notations, Monoid, Ring,
-    AlgebraStructures; HoTT Basics, Types, Colimits.Quotient.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

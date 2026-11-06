@@ -26,11 +26,6 @@
     2. Uniqueness off the tie set
 
     Layer: Statistics.
-    Dependencies: Statistics NeymanPearson; Measure IntegralAE,
-    AlmostEverywhere, IntegralLinear, Integrable, MeasurableReal,
-    MeasurableMap, Measure, ExtendedReal, Borel, SigmaAlgebra; Numbers
-    Linarith; Reals Axioms, Derived, Ring, Order, Inequalities; Hierarchy
-    Operations, Notations; HoTT Basics, Types, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

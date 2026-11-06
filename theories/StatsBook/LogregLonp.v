@@ -5,8 +5,6 @@
     Source: StatProofBook P72 (logreg-lonp), "Log-odds and probability in logistic regression", Joram Soch, 2020-03-03,
     https://statproofbook.github.io/P/logreg-lonp.
     Layer: StatsBook.
-    Dependencies: Reals/Axioms, Ring, Order, Inequalities;
-    Analysis/Exp, Ln.
     License: CC BY-SA 4.0. This file is an adaptation (a formal proof of
     the stated theorem); see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)

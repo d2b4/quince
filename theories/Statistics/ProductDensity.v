@@ -24,16 +24,6 @@
     3. Examples
 
     Layer: Statistics.
-    Dependencies: Probability Density, DensityMeasure, ProbabilityMeasure,
-    LebesgueExpectation; Measure BoxContinuous, LinearChange, LebesgueVec,
-    VecSigma, Tonelli, ProductMeasure, ProductSigmaFinite, ProductSigma,
-    WithDensity, IndicatorReal, IntegralAdditive, Integral,
-    ChangeOfVariables, LebesgueBorel, MeasurableConst, MeasurableExtended,
-    MeasurableReal, ExtendedArith, ExtendedSeries, ExtendedReal, Measure,
-    MeasurableMap, Borel, SigmaAlgebra; Topology CompactInterval,
-    CompactBox; LinearAlgebra PermSum; Reals Axioms, Derived, Ring,
-    Inequalities; Hierarchy Fin, Operations, Notations, Projective; HoTT
-    Basics, Types, ExcludedMiddle, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -25,9 +25,6 @@
        isomorphisms
 
     Layer: Categories.
-    Dependencies: Category, Functor, Iso, Univalent, FullyFaithful,
-    Equivalence, EquivalenceFromFF; Hierarchy Operations, Notations;
-    HoTT Basics, Types.
 
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)

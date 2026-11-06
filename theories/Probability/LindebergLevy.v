@@ -21,16 +21,6 @@
     1. The central limit theorem in law
 
     Layer: Probability.
-    Dependencies: ProbabilityMeasure, RandomVariable,
-    LebesgueExpectation, WeakConvergence, Independence,
-    IndependentSample, MarkovIntegral, Density, NormalDensity,
-    DensityMeasure, SteinSolution, SteinRow, LindebergBound, Lindeberg,
-    CentralLimitWeak, LindebergIid; Measure SigmaAlgebra,
-    MeasurableMap, Borel, MeasurableReal, Integrable; Analysis
-    Sequences, Continuity, Derivatives, Sqrt; Reals Axioms, Derived,
-    Ring, Order, Inequalities; Hierarchy Operations,
-    Notations, Orders, RangeSum, Projective; HoTT Basics, Types,
-    ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

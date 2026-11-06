@@ -23,10 +23,6 @@
     3. The Kan structure on Σ
 
     Layer: TypeTheory.
-    Dependencies: KanFill, KanSubst, KanStructure, KanFamily,
-    PresheafSigma, PresheafLift, PresheafCwF, PresheafTypes,
-    CubeCofibration, CubeSieve, CartesianCube; Categories Category,
-    Functor, Presheaf, Elements; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

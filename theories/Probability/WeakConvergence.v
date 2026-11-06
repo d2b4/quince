@@ -29,12 +29,6 @@
     4. Examples
 
     Layer: Probability.
-    Dependencies: ProbabilityMeasure, RandomVariable,
-    LebesgueExpectation; Measure SigmaAlgebra, MeasurableMap, Borel,
-    Measure, MeasurableReal, Integral, Integrable, DominatedConvergence;
-    Analysis Sequences, FunctionLimits, Continuity; Reals Axioms, Abs;
-    Hierarchy Operations, Notations, Orders, HPropLattice; HoTT Basics,
-    Types, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

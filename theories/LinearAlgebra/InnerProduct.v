@@ -29,9 +29,6 @@
     4. A field over itself
 
     Layer: LinearAlgebra.
-    Dependencies: Algebra Module, CRingTactic; Hierarchy Operations,
-    Notations, Orders, Monoid, Ring, Field, OrderedRing, OrderedField,
-    OrderedSquares; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

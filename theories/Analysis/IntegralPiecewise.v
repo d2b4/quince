@@ -16,11 +16,6 @@
     2. Agreeing on an open interval
 
     Layer: Analysis.
-    Dependencies: DarbouxSums, DarbouxAlgebra, Integral, IntegralLinear;
-    Reals Axioms, Derived, Ring, Order, Inequalities, MinMax, Abs, AbsTriangle;
-    Analysis Sequences, IntermediateValue; Hierarchy Operations,
-    Notations; HoTT Basics,
-    Types, Truncations.
 
     License: MIT (this repository's LICENSE). *)
 

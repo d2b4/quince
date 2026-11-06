@@ -20,10 +20,6 @@
     3. The Kan structure
 
     Layer: TypeTheory.
-    Dependencies: KanSubst, KanStructure, KanFamily, CubeCofibration,
-    PresheafTypes, CubeSieve, CartesianCube; Categories
-    Category, Functor, NaturalTransformation, Presheaf, Elements; HoTT
-    Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

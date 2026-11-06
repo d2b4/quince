@@ -15,11 +15,6 @@
     2. The growth of a class of finite VC dimension
 
     Layer: Learning.
-    Dependencies: Learning VcDimension; Combinatorics PatternCount,
-    BinomialCoefficient, Binomial; Reals Axioms, Derived, Ring, Order,
-    Inequalities, Sum, Pow; Analysis Exp, ExpPolyDecay, Archimedean;
-    Hierarchy Operations, Notations, Monoid, Ring, RangeSum, Power; HoTT
-    Basics, Types, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

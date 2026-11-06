@@ -20,11 +20,6 @@
     3. Invertible matrices
 
     Layer: LinearAlgebra.
-    Dependencies: LinearMap, Echelon, ClearColumn, RowSwitch,
-    Elimination, BackSubstitution, Invertible; Combinatorics ListSum;
-    Algebra FreeModule, Matrix, MatrixRing, CRingTactic; Hierarchy List, FinSets, FinNat,
-    Operations,
-    Notations, Monoid, Ring, Field; HoTT Basics, Types, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

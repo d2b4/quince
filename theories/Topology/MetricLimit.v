@@ -22,9 +22,6 @@
     3. Continuity from continuity at every point
 
     Layer: Topology.
-    Dependencies: Space, Filter, FilterConstructions, FilterLimit,
-    Metric; Reals Axioms; Hierarchy Operations, Notations, Subsets; HoTT
-    Basics, Types, Truncations, Universes.TruncType, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -22,10 +22,6 @@
     3. Naturality
 
     Layer: TypeTheory.
-    Dependencies: UnivCompType, UnivPartial, KanJoin, KanPiApp,
-    PresheafPartialMap, PresheafCofType, PresheafTypes, CubeSieve,
-    CartesianCube; Categories Category, Functor, NaturalTransformation,
-    Presheaf, Elements, Yoneda; Hierarchy Lattice; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

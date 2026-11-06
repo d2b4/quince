@@ -23,9 +23,6 @@
     3. Representations as isomorphisms and their uniqueness
 
     Layer: Categories.
-    Dependencies: Category, Iso, Functor, NaturalTransformation,
-    FullyFaithful, Terminal, Yoneda, Presheaf, Elements; Hierarchy
-    Operations, Notations; HoTT Basics, Types.
 
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)

@@ -20,8 +20,6 @@
     3. Comprehensions along paths of contexts
 
     Layer: TypeTheory.
-    Dependencies: CwF, CwFMorphism, CwFWeaken, NaturalModelCwF;
-    Categories Category, Functor, Elements; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

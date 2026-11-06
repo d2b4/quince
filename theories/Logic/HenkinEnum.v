@@ -22,9 +22,6 @@
     3. The enumeration with fresh constants
 
     Layer: Logic.
-    Dependencies: Logic Syntax, HenkinSig, FormEnum; TypeTheory
-    Binding; Combinatorics Maybe, NatDouble; Hierarchy FinSets,
-    DiagonalSum; HoTT Basics, Types, Truncations.Core, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

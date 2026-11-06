@@ -17,13 +17,6 @@
     3. The tangent map in chart bases
 
     Layer: Differential.
-    Dependencies: Chart, Atlas, CkOn, FormSums, SmoothMap, Tangent,
-    ChartDerivation, TangentMap, TangentBasis; Analysis Derivatives,
-    PartialIncrement, OpenVec, OpenSubsets; Algebra FreeModule, Matrix,
-    MatrixRing; Combinatorics FiniteSum, FiniteSumRing, FiniteTypes,
-    FiniteDecidable; Topology Space; Reals Axioms, Ring; Hierarchy
-    FinSets, Operations, Notations, Subsets; HoTT Basics, Types, Truncations,
-    ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

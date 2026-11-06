@@ -20,9 +20,6 @@
     2. One of two members can be removed
 
     Layer: Combinatorics.
-    Dependencies: HallCondition, FinSubsets, GraphWalks, GraphDelete,
-    SimpleGraph, ListSum, FiniteSum, Hierarchy Operations, Notations,
-    Monoid; Hierarchy FinSets; HoTT Basics, Types, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

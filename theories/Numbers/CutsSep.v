@@ -16,10 +16,6 @@
     3. Common points
 
     Layer: Numbers.
-    Dependencies: Rationals,
-    RationalsOrder, RationalsOrderedField, RationalsTactic,
-    RationalsMinMax, QIntervals, Cuts, CutsBox, Hierarchy Operations,
-    Notations; HoTT Basics, Types, Truncations.
 
     License: MIT (this repository's LICENSE). *)
 

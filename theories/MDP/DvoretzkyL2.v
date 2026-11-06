@@ -28,15 +28,6 @@
     3. Examples
 
     Layer: MDP.
-    Dependencies: Analysis RecursionBound, InfiniteProduct, Sequences,
-    Series; LinearAlgebra InnerProduct; Measure CondExpL2, L2Sub,
-    L2Hilbert, L2Inner, LpSpace, LpIntegrable, IntegralLinear,
-    Integrable, MeasurableReal, Measure, ExtendedReal, Borel,
-    MeasurableMap, SigmaAlgebra; Topology InnerNorm; Numbers Linarith;
-    Reals Axioms, Derived, Ring, Order, Inequalities, Abs, AbsTriangle; Hierarchy
-    Operations, Notations, Orders, HPropLattice, Subsets, RangeSum,
-    OrderedSquares, Projective; HoTT Basics, Types, Truncations,
-    ExcludedMiddle, Colimits.Quotient.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)

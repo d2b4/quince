@@ -6,8 +6,6 @@
     1. Searching [Fin m]
 
     Layer: Combinatorics.
-    Dependencies: Hierarchy FinNat, FinSets; HoTT Basics, Types,
-    Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

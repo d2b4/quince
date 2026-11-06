@@ -20,9 +20,6 @@
     2. Spheres as joins
 
     Layer: SyntheticHomotopy.
-    Dependencies: Hierarchy Suspension; Quince SyntheticHomotopy
-    SuspensionFunctor, Spheres, JoinCore, JoinFunctor, JoinEmpty, JoinAssoc; HoTT
-    Basics, Types, Pointed.Core, Pointed.pEquiv, Spaces.Nat.Core.
 
     License: BSD 2-clause; adapted from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

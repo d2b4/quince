@@ -13,10 +13,6 @@
     1. Blocks and their algebra
 
     Layer: LinearAlgebra.
-    Dependencies: Symmetric, BackSubstitution, FinSnoc; Algebra
-    FreeModule, Matrix, MatrixTranspose, CRingTactic; Combinatorics
-    ListSum, FiniteSum; Hierarchy FinSets, FinSnoc, Operations, Notations, Monoid,
-    Ring; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

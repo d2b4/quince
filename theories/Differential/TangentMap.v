@@ -13,9 +13,6 @@
     3. Functoriality
 
     Layer: Differential.
-    Dependencies: Atlas, SmoothMap, Tangent; Topology Space; Reals Axioms;
-    Hierarchy FinSets, Operations, Notations; HoTT Basics, Types,
-    Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

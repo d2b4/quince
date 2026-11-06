@@ -19,8 +19,6 @@
     3. Reachability is decidable
 
     Layer: Combinatorics.
-    Dependencies: GraphPaths, SimpleGraph, GraphDelete; Hierarchy
-    FinSets; HoTT Basics, Types, Truncations.Core, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

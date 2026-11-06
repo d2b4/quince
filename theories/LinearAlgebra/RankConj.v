@@ -15,13 +15,6 @@
     2. Conjugates and ranks
 
     Layer: LinearAlgebra.
-    Dependencies: RankSum, RankNullity, PivotedBases, Dimension, Semidefinite,
-    Householder, Invertible, DotProduct, VectorSpace; Algebra Module,
-    Submodule, FreeModule, Matrix, MatrixRing, MatrixTranspose, CRingTactic;
-    Combinatorics ListSum, FiniteSum, FiniteSumRing, FinSubsets, Counting;
-    Reals Axioms, Derived, Ring, Order; Hierarchy FinSets, Operations,
-    Notations, Monoid, Ring, Field, DecField, OrderedRing, OrderedField;
-    HoTT Basics, Types, Truncations, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

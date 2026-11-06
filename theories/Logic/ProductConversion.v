@@ -20,8 +20,6 @@
     3. Stability under substitution
 
     Layer: Logic.
-    Dependencies: ProductLambda, ProductLambdaSubst; TypeTheory FreeSCwF;
-    Hierarchy List; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

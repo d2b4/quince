@@ -36,14 +36,6 @@
     1. The ascent inequality
 
     Layer: MDP.
-    Dependencies: SoftmaxDirection, BanditLipschitz, BanditSoftmax,
-    SoftmaxPolicy, PolicyGradient, PerformanceDifference,
-    BellmanResidual, StochasticPolicy, BellmanOptimal, Mdp, Pmf,
-    PmfExpectation; Analysis Derivatives; Combinatorics ListSum,
-    ListSumMap, FiniteTypes; Reals Axioms, Derived, Ring, Order,
-    Inequalities, Abs, AbsTriangle; Numbers Linarith; Hierarchy
-    Operations, Notations, Orders, List; HoTT Basics, Types,
-    ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

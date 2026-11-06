@@ -29,8 +29,6 @@
     3. Under the hypothesis EPF
 
     Layer: Logic.
-    Dependencies: SyntheticComputability, FormalSystem; HoTT Basics,
-    Types, Truncations, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -24,8 +24,6 @@
     3. Cartesian morphisms over isomorphisms; uniqueness of cartesian lifts
 
     Layer: Categories.
-    Dependencies: Category, Functor, Iso, FullyFaithful; Hierarchy
-    Operations, Notations; HoTT Basics, Types.
 
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)

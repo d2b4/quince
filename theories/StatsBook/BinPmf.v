@@ -7,7 +7,6 @@
     Source: StatProofBook P97 (bin-pmf), "Probability mass function of the binomial distribution", Joram Soch, 2020-05-11,
     https://statproofbook.github.io/P/bin-pmf.
     Layer: StatsBook.
-    Dependencies: Reals/Axioms, Order, Sum; StatsBook/StatsLibBin.
     License: CC BY-SA 4.0. This file is an adaptation (a formal proof of
     the stated theorem); see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)

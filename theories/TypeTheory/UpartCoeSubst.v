@@ -19,13 +19,6 @@
     1. Coercion along the two lines
 
     Layer: TypeTheory.
-    Dependencies: CoeFibPathDecode, CoeExtDecode, CoeFibrePath,
-    CoeExtend, CoeMap, LineEnds, UnivCompType, UnivPartial, FibDecode,
-    FibUniverse, GlueEquivStr, KanSubst, KanPiApp, KanStructure,
-    KanFamily, PresheafCofType, PresheafTypes, CubeCofibration,
-    CubeSieve, CartesianCube; Categories Category, Functor,
-    NaturalTransformation, Presheaf, Elements, Yoneda, RelativeKleisli;
-    HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

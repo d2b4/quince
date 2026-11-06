@@ -21,9 +21,6 @@
     2. Commutators against a normal subgroup
 
     Layer: Algebra.
-    Dependencies: GroupHom, Subgroup, NormalSubgroup, SubgroupGenerated,
-    NormalClosure; Hierarchy Operations, Notations, Monoid, Group,
-    AlgebraStructures; HoTT Basics, Types.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

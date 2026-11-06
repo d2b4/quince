@@ -24,12 +24,6 @@
     4. The metric, and the representatives of equal classes
 
     Layer: Measure.
-    Dependencies: IntegralAE, AlmostEverywhere, Minkowski, LpIntegrable,
-    Integrable, MeasurableReal, Measure, Borel, MeasurableMap,
-    SigmaAlgebra, ExtendedReal; Topology Metric; Analysis RealPower;
-    Numbers Linarith; Reals Axioms, Derived, Ring, Order, Inequalities, Abs;
-    Hierarchy Operations, Notations, Orders; HoTT Basics,
-    Types, Truncations, ExcludedMiddle, Colimits.Quotient.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)

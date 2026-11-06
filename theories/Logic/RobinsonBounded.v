@@ -21,10 +21,6 @@
     4. Bounded existentials [Δ₁]
 
     Layer: Logic.
-    Dependencies: Logic RobinsonLeibniz, RobinsonOpen, RobinsonChurch,
-    Robinson, Syntax, NaturalDeduction, ContextIncl, TarskiSound; TypeTheory
-    Binding, Substitution; Hierarchy FinSets, List, ListLength; HoTT Basics,
-    Types, Truncations.Core, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

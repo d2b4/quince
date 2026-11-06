@@ -18,8 +18,6 @@
     2. Its laws
 
     Layer: Logic.
-    Dependencies: Logic Syntax; Hierarchy List, ListLength; HoTT
-    Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

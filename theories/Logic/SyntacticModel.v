@@ -29,12 +29,6 @@
     4. Explosion, Peirce's law and the theory
 
     Layer: Logic.
-    Dependencies: Logic Syntax, Fragments, NaturalDeduction,
-    KripkeModel, KripkeComplete, TarskiModel, TarskiSound,
-    NdcTheoryLaws, HenkinSig, HenkinNd, FormEnum, HenkinEnum,
-    HenkinStep, HenkinExtension; TypeTheory Binding, Substitution;
-    Combinatorics Maybe; Hierarchy FinSets, List; HoTT Basics, Types,
-    Truncations.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

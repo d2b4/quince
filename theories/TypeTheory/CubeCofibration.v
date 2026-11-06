@@ -20,8 +20,6 @@
     2. Quantification over the last name
 
     Layer: TypeTheory.
-    Dependencies: CubeSieve, CartesianCube; Categories Category,
-    RelativeKleisli; Hierarchy FinSets; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

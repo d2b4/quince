@@ -27,9 +27,6 @@
     5. Quotients of abelian groups
 
     Layer: Algebra.
-    Dependencies: GroupHom, Subgroup, NormalSubgroup; Hierarchy
-    Operations, Notations, Monoid, AlgebraStructures; HoTT Basics,
-    Types, Truncations, Colimits.Quotient.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

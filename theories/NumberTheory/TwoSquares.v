@@ -16,10 +16,6 @@
     3. The theorem
 
     Layer: NumberTheory.
-    Dependencies: Thue, NatSqrt, LegendreEuler, IntDivides, IntMod;
-    Algebra IdealGenerated, Divisibility, CRingTactic; Numbers Nat, Int,
-    IntAbs; Hierarchy Operations, Notations, Ring; HoTT Basics, Types,
-    Truncations, Spaces.Nat, Spaces.Int.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -20,8 +20,6 @@
     3. Funext implies an interval
 
     Layer: SyntheticHomotopy.
-    Dependencies: SyntheticHomotopy FunextVarieties, Interval,
-    ImpredicativeTruncation; HoTT Basics, Truncations.Core, Types.Bool.
 
     License: BSD 2-clause; adapted from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

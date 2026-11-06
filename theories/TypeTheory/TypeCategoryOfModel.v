@@ -22,9 +22,6 @@
     5. The universe model
 
     Layer: TypeTheory.
-    Dependencies: Categories Category, Functor, NaturalTransformation,
-    Equalizer; TypeTheory CwF, NaturalModel, NaturalModelUniverse,
-    TypeCategory; Hierarchy Operations, Notations; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

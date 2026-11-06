@@ -7,10 +7,6 @@
     Original.
 
     Layer: Analysis.
-    Dependencies: Analysis Sequences, LimitAlgebra, LimitOrder, Series,
-    AbsoluteSeries; Numbers Linarith; Reals Axioms, Derived, Ring, Order,
-    Inequalities, Abs, Sum; Hierarchy Operations, Notations, Orders;
-    HoTT Basics, Types, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

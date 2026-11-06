@@ -27,10 +27,6 @@
     3. The tangent space as a module
 
     Layer: Differential.
-    Dependencies: Atlas; Algebra Module, FreeModule; Combinatorics
-    ListSum, FiniteSum, FiniteSumRing; Reals Axioms, Ring; Topology Space; Hierarchy FinSets,
-    Operations, Notations, Monoid; HoTT
-    Basics, Types, Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -16,9 +16,6 @@
     2. Compactness
 
     Layer: Topology.
-    Dependencies: Space, Metric, Compact; Reals Axioms, Derived, Ring,
-    Order; Numbers Linarith; Hierarchy List, Operations, Notations,
-    Subsets; HoTT Basics, Types, Truncations.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

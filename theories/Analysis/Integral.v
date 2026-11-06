@@ -21,9 +21,6 @@
     4. Constants
 
     Layer: Analysis.
-    Dependencies: Reals Axioms, Derived, Ring, Order, Inequalities, Abs, Dist,
-    Completeness; Analysis Sequences, DarbouxSums; Hierarchy Operations
-    and Notations; HoTT Basics, Types, Truncations.
 
     License: MIT (this repository's LICENSE). *)
 

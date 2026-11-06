@@ -22,11 +22,6 @@
     3. The evident symmetry
 
     Layer: SyntheticHomotopy.
-    Dependencies: Quince Categories Category, WildCore, WildStrong,
-    WildUniverse, WildEquiv, WildEquivInstances, WildNatTrans,
-    WildFunctorCat, WildZeroGpd, WildYonedaZeroGpd, WildNatEquiv;
-    SyntheticHomotopy JoinCore, JoinRecData, JoinRecGpd, JoinFunctor;
-    HoTT Basics, Types.
 
     License: BSD 2-clause; adapted from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

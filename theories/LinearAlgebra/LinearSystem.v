@@ -21,11 +21,6 @@
     4. Over the two-element field
 
     Layer: LinearAlgebra.
-    Dependencies: Echelon, Elimination, BackSubstitution, Solutions;
-    Combinatorics FinSearch; Algebra PairSums, FreeModule, Matrix,
-    MatrixRing, CRingTactic; Hierarchy Operations, Notations, Monoid,
-    Ring, Field, DecField, FinNat, FinSets, FinSnoc; HoTT Basics, Types,
-    Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

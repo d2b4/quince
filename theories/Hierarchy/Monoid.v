@@ -23,7 +23,6 @@
     4. Examples on [Bool]: disjunction, conjunction, exclusive or
 
     Layer: Hierarchy.
-    Dependencies: Operations, Notations, HoTT Basics, Types.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

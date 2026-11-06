@@ -21,11 +21,6 @@
     2. The margin of a factor below 1
 
     Layer: Analysis.
-    Dependencies: ProductDivergent, InfiniteProduct, PowLimit,
-    LimitAlgebra, Sequences; Numbers Linarith; Reals Axioms, Ring,
-    Order, Inequalities, Abs, Dist, Pow; Hierarchy Operations,
-    Notations, RangeSum; HoTT Basics, Types, Truncations,
-    Spaces.Nat.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)

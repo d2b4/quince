@@ -19,10 +19,6 @@
     4. Support
 
     Layer: Differential.
-    Dependencies: Forms, CkOn, SmoothOn, Atlas, HalfSpace, HalfJacobian, HalfAtlas, HalfHull; Topology
-    Space, Compact; Tensor Multilinear, Alternating; Analysis OpenVec, OpenSubsets; Algebra
-    Module, FreeModule, Matrix, MatrixRing; Reals Axioms, Ring; Hierarchy FinSets, Operations, Notations, Update,
-    Subsets; HoTT Basics, Types, Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

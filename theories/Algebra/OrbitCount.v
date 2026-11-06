@@ -17,10 +17,6 @@
     3. Counting
 
     Layer: Algebra.
-    Dependencies: Subgroup, GroupAction, OrbitStabiliser; Combinatorics
-    ClassCount, FiniteTypes; Hierarchy Operations, Notations, Monoid,
-    AlgebraStructures; HoTT Basics, Types, Truncations,
-    Colimits.Quotient, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

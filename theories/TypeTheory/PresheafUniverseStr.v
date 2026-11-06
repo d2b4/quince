@@ -27,11 +27,6 @@
     4. The universe structure
 
     Layer: TypeTheory.
-    Dependencies: CwF, CwFUniverse, PresheafTypes, PresheafTerms,
-    PresheafCwF, PresheafUniverse, PresheafUniverseClassify; Categories
-    Category, Functor, NaturalTransformation, FunctorCategory, Presheaf,
-    Elements, Yoneda; Hierarchy Operations, Notations; HoTT Basics,
-    Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

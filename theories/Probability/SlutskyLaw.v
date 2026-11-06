@@ -24,15 +24,6 @@
     3. Examples
 
     Layer: Probability.
-    Dependencies: ProbabilityMeasure, RandomVariable,
-    LebesgueExpectation, WeakConvergence, ConvergenceInProbability,
-    Slutsky; Measure SigmaAlgebra, MeasurableMap, Borel, MeasurableReal,
-    Measure, MeasureMonotone, FiniteMeasure, Integrable, IndicatorReal,
-    DominatedConvergence; Analysis
-    Sequences; Reals Axioms, Derived, Ring, Order, Inequalities, Abs,
-    Dist, MinMax; Numbers Linarith; Hierarchy Operations, Notations,
-    Orders, Subsets; HoTT Basics, Types, Truncations, ExcludedMiddle,
-    Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

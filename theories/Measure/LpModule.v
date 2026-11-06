@@ -15,11 +15,6 @@
     2. The module laws
 
     Layer: Measure.
-    Dependencies: LpSpace, LpIntegrable, AlmostEverywhere, Measure,
-    Borel, MeasurableMap, SigmaAlgebra, ExtendedReal; Algebra Module;
-    Reals Axioms, Ring; Hierarchy Operations, Notations, Monoid,
-    Orders; HoTT Basics, Types, ExcludedMiddle,
-    Colimits.Quotient.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)

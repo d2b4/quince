@@ -22,15 +22,6 @@
     4. Examples
 
     Layer: MDP.
-    Dependencies: Mdp, BellmanOptimal, BellmanPolicy, QValues,
-    PmfSelect, QLearnIterates, QLearnConverge, PmfExpectation, Pmf;
-    Probability Filtration, ProbabilityMeasure, LebesgueExpectation;
-    Measure UniformAE, AlmostEverywhere, SigmaAlgebra; Analysis
-    Sequences, ProductDivergent, FiniteArgmax; Hierarchy Operations,
-    Notations, Orders, HPropLattice, Subsets, RangeSum, Projective,
-    FinInduction, FinNat, FinSeq, FinSets; Reals Axioms, Derived, Ring,
-    Order, Abs; Combinatorics FiniteTypes; HoTT Basics, Types,
-    Truncations, ExcludedMiddle, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

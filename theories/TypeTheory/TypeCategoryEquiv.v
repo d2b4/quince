@@ -22,10 +22,6 @@
     3. Natural models and split type-categories
 
     Layer: TypeTheory.
-    Dependencies: Categories Category, Functor; TypeTheory CwF,
-    NaturalModel, TypeCategory, TypeCategoryOfModel, SectionTerms,
-    ModelOfTypeCategory, TermStructure, TermStructureIso; Hierarchy
-    Operations, Notations; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

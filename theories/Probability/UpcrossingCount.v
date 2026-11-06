@@ -19,10 +19,6 @@
     3. A bounded count
 
     Layer: Probability.
-    Dependencies: Reals Axioms, Derived, Ring, Order, Inequalities; Numbers
-    Linarith; Probability Upcrossings, Oscillation; Hierarchy Operations,
-    Notations, Orders; HoTT Basics, Types, Truncations,
-    ExcludedMiddle, Spaces.Nat.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)

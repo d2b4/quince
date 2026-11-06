@@ -26,12 +26,6 @@
     3. Identity types
 
     Layer: TypeTheory.
-    Dependencies: CwF, CwFUniverseStr, CwFUnit, CwFIdentity, CwFPi,
-    CwFSigma, CwFCalculus, CwFTelescope, CwFInterp, CwFSoundness,
-    CwFMorphism, CwFMorUnitId, CwFTermCategory, CwFTermTypes,
-    CwFTermTerms, CwFTermUnitId, CwFTermModel, CwFTermInterp,
-    CwFTermInterpSub, CwFTermMor; Categories Category, Functor,
-    Elements; HoTT Basics, Types, Truncations.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

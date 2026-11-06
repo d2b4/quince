@@ -14,10 +14,6 @@
     2. [pow_lt_1_zero]
 
     Layer: Analysis.
-    Dependencies: Sequences, LimitAlgebra, LimitOrder, Reals Axioms, Derived,
-    Ring, Order, Inequalities, Abs, Dist, Pow, Archimedean, Hierarchy
-    Operations and Notations, HoTT Basics, Types, Truncations,
-    Spaces.Nat.
 
     License: MIT (this repository's LICENSE). *)
 

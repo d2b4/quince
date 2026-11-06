@@ -13,8 +13,6 @@
     3. An example
 
     Layer: OrderTheory.
-    Dependencies: Hierarchy Operations, Notations, Orders, Lattice,
-    LatticeOrder, CompleteLattice, HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

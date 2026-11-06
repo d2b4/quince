@@ -18,10 +18,6 @@
     2. The Kan structure of the generic family
 
     Layer: TypeTheory.
-    Dependencies: FibDecodeComp, FibUniverse, KanPiApp, KanSubst,
-    KanStructure, KanFamily, PresheafTypes, CubeCofibration, CubeSieve,
-    CartesianCube; Categories Category, Functor, NaturalTransformation,
-    Presheaf, Elements, Yoneda; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

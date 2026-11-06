@@ -28,8 +28,6 @@
     4. The opposite as a functor
 
     Layer: Categories.
-    Dependencies: Category, Functor, NaturalTransformation, FunctorPath, Terminal,
-    StrictCategory, SectionCategory; HoTT Basics, Types.
 
     License: BSD 2-clause (Coq-HoTT); the notice is kept verbatim in
     docs/sources/licenses/Coq-HoTT.md. *)

@@ -18,11 +18,6 @@
     3. Sylow subgroups are conjugate
 
     Layer: Algebra.
-    Dependencies: Subgroup, NormalSubgroup, LeftCoset, GroupAction,
-    OrbitCount, PGroup, SylowExtend, Sylow, ConjugateSubgroup;
-    Combinatorics ClassCount, FiniteTypes; Hierarchy Operations,
-    Notations, Monoid, AlgebraStructures; HoTT Basics, Types,
-    Truncations, Colimits.Quotient, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

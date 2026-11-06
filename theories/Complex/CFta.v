@@ -14,8 +14,6 @@
     2. The theorem
 
     Layer: Complex/ (above Analysis/).
-    Dependencies: Complex/CPolyBound, CDerivativeRational, CWinding,
-    CIntegralFormula, CCoefficient.
 
     License: MIT (this repository's LICENSE). *)
 

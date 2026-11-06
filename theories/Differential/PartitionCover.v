@@ -20,12 +20,6 @@
     2. The partition indexed by the cover
 
     Layer: Differential.
-    Dependencies: Atlas, BumpCover, LocalSum, Partition, LabelSum;
-    Topology Space, FilterLimit, Base, Compact, Interior; Algebra
-    FreeModule; Reals Axioms, Derived, Ring, Order, Inequalities;
-    Hierarchy FinSets, Operations, Notations, Orders, Subsets, RangeSum,
-    Projective, List; HoTT Basics, Types, Truncations, ExcludedMiddle,
-    Universes.TruncType, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

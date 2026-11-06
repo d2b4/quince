@@ -24,14 +24,6 @@
     4. Along a line
 
     Layer: Tensor.
-    Dependencies: HigherDerivative, ArrayForm, IteratedPartials,
-    TensorArray, Shape; Analysis ContinuousPartials, LineDerivative,
-    DirectionalDerivative, Gradient, PartialIncrement,
-    FrechetDerivative, Derivatives; LinearAlgebra DotProduct; Algebra
-    Module, FreeModule; Combinatorics ListSum; Reals Axioms, Ring,
-    Inequalities; Hierarchy Operations, Notations, Orders, List,
-    ListTheory, FinSets; HoTT Basics, Types, ExcludedMiddle,
-    Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

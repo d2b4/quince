@@ -16,8 +16,6 @@
     3. The list of a finite family
 
     Layer: Hierarchy.
-    Dependencies: Hierarchy List, ListTheory, FinSets; HoTT Basics,
-    Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

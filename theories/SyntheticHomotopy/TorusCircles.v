@@ -14,9 +14,6 @@
     3. The equivalence
 
     Layer: SyntheticHomotopy.
-    Dependencies: HoTT Basics, Types, Cubical (DPath, PathSquare,
-    DPathSquare, PathCube, DPathCube), Spaces.Circle,
-    Spaces.Torus.Torus.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

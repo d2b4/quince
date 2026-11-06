@@ -23,9 +23,6 @@
     3. Two such functions agree
 
     Layer: Analysis.
-    Dependencies: Reals Axioms, Derived, Ring, Order, Inequalities, Archimedean;
-    Analysis Exp, Ln, ConvexFunction; Numbers Linarith; Hierarchy
-    Operations, Notations, Orders; HoTT Basics, Types, Truncations.
 
     License: MIT (this repository's LICENSE). Original. *)
 

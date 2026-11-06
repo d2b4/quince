@@ -21,7 +21,6 @@
     4. The sum of graphs
 
     Layer: SyntheticHomotopy.
-    Dependencies: HoTT Basics, Types, Universes.HProp.
 
     License: BSD 2-clause; adapted from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

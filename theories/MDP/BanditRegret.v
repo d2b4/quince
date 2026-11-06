@@ -26,11 +26,6 @@
     3. Examples
 
     Layer: MDP.
-    Dependencies: BanditRanked, BanditAscent, BanditSoftmax; Analysis
-    HarmonicSeries, SquareSums, AbelSummation, Sqrt, Ln; Reals Axioms,
-    Derived, Ring, Order, Inequalities, Abs, MinMax; Numbers Linarith;
-    Hierarchy Operations, Notations, Orders, Monoid, Ring, RangeSum,
-    List; HoTT Basics, Types, Spaces.Nat, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

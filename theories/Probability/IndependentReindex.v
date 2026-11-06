@@ -20,11 +20,6 @@
     2. Reindexing
 
     Layer: Probability.
-    Dependencies: IndependentGroup, FibreSelection, Independence,
-    FiniteSelection; Measure Borel, SigmaAlgebra; Reals Axioms;
-    Hierarchy Operations, Notations, BoundedLattice, HPropLattice,
-    Subsets, Projective; HoTT Basics, Types, Truncations,
-    ExcludedMiddle, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

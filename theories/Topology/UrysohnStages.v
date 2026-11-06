@@ -21,10 +21,6 @@
     2. The sequence of stages
 
     Layer: Topology.
-    Dependencies: Space, Compact, Normal, Dyadic; Combinatorics
-    NatDouble, ChoiceBelow; Hierarchy Operations,
-    Notations, HPropLattice, Subsets, DependentChoice; HoTT Basics,
-    Types, Truncations, ExcludedMiddle, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

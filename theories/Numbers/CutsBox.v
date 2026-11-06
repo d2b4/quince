@@ -18,11 +18,6 @@
     4. Narrow boxes decide
 
     Layer: Numbers.
-    Dependencies: Rationals,
-    RationalsOrderedField, RationalsTactic,
-    RationalsMinMax, Linarith, QIntervals, Cuts, CutsApprox, Hierarchy
-    Operations, Notations; HoTT Basics, Types,
-    Truncations; Stdlib Setoid, Morphisms, Ring, Field.
 
     License: MIT (this repository's LICENSE). *)
 

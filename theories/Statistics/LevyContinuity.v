@@ -35,16 +35,6 @@
     5. Examples
 
     Layer: Statistics.
-    Dependencies: Statistics CharFnTight, QuantileLaw, HellySelection,
-    LevyUniqueness, CharacteristicFunction; Probability Slutsky,
-    WeakConverse, WeakConvergence, DistributionFunction, RandomVariable,
-    UnitUniform, ProbabilityMeasure; Measure MeasureMonotone,
-    MeasurableReal, Borel, MeasurableMap, SigmaAlgebra; Analysis
-    SubsequenceLimit, MonotoneContinuity, MonotoneSubsequence,
-    LimitOrder, Complex, Continuity, Sequences; Numbers Linarith; Reals
-    Axioms, Derived, Order, Inequalities, Archimedean, Abs, AbsTriangle,
-    Dist; Hierarchy Operations, Notations, Projective; HoTT Basics,
-    Types, Truncations.Core, ExcludedMiddle, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -6,7 +6,6 @@
     Source: StatProofBook P117 (kl-nonneg), "Non-negativity of the Kullback-Leibler divergence", Joram Soch, 2020-05-31,
     https://statproofbook.github.io/P/kl-nonneg.
     Layer: StatsBook.
-    Dependencies: Reals/Axioms, Order, Sum; StatsBook/StatsLibEntropy.
     License: CC BY-SA 4.0. This file is an adaptation (a formal proof of
     the stated theorem); see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)

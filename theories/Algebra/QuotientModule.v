@@ -22,10 +22,6 @@
     3. The first isomorphism theorem
 
     Layer: Algebra.
-    Dependencies: GroupHom, Subgroup, KernelImage, NormalSubgroup,
-    QuotientGroup, Module, ModuleHom, Submodule; Hierarchy Operations,
-    Notations, Monoid, Ring; HoTT Basics, Types, Truncations,
-    Universes, Colimits.Quotient.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

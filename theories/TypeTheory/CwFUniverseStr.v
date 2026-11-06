@@ -12,9 +12,6 @@
     1. A universe with codes
 
     Layer: TypeTheory.
-    Dependencies: CwF, CwFUnit, CwFPi, CwFSigma, CwFUniverse,
-    CwFUniverseCodes, CwFUniverseSigma; Categories Category; HoTT
-    Basics.
 
     License: MIT (this repository's LICENSE). Original. *)
 

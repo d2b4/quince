@@ -28,8 +28,6 @@
     4. Growth
 
     Layer: Logic.
-    Dependencies: Combinatorics NatNormalize; HoTT Basics, Types,
-    Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

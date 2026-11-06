@@ -25,10 +25,6 @@
     3. The interpreter indexed by numbers
 
     Layer: Logic.
-    Dependencies: Logic MuRecursiveEval, MuRecursive, FormEnum,
-    Undecidability, SyntheticComputability; Combinatorics Maybe,
-    NatDouble; Hierarchy FinSets, FinSnoc, DiagonalSum; HoTT Basics,
-    Types, Truncations.Core, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

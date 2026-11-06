@@ -21,9 +21,6 @@
     3. The free group on one generator is abelian
 
     Layer: Algebra.
-    Dependencies: GroupHom, FreeGroupWords, FreeGroup, IntPower; Numbers
-    Int; Hierarchy Operations, Notations, Monoid, AlgebraStructures;
-    HoTT Basics, Types, Spaces.Int.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

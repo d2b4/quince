@@ -22,10 +22,6 @@
     2. Extension by one coordinate
 
     Layer: Logic.
-    Dependencies: FinitePowers, Subobject, SubobjectPullback,
-    SubobjectImage, SubobjectExists, SubobjectStable; Categories
-    Category, Terminal, BinProduct; Hierarchy Notations, Orders; HoTT
-    Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

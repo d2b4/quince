@@ -18,8 +18,6 @@
     7. Products distributed over sums
 
     Layer: Numbers.
-    Dependencies: Linarith, Hierarchy Operations, Notations, Orders,
-    OrderedRing, HoTT Basics.
 
     License: MIT (this repository's LICENSE). Original. *)
 

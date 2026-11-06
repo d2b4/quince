@@ -14,9 +14,6 @@
     1. The meet and the plus construction
 
     Layer: SyntheticHomotopy.
-    Dependencies: LexModality, SeparatedTypes; HoTT Basics, Types,
-    Extensions, HFiber, Truncations, Homotopy.NullHomotopy,
-    Limits.Pullback, Modalities.Descent.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

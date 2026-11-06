@@ -21,10 +21,6 @@
     3. Examples: zero, sums, scaling, restriction
 
     Layer: Measure.
-    Dependencies: SigmaAlgebra; Reals Axioms, Derived, Ring, Inequalities, Sum;
-    Analysis Sequences, LimitAlgebra; Hierarchy Operations, Notations,
-    BoundedLattice, HPropLattice, CompleteLattice, Subsets; HoTT Basics, Types,
-    Truncations, Universes.TruncType, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

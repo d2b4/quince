@@ -20,9 +20,6 @@
     3. Compact subsets of a closed subspace
 
     Layer: Topology.
-    Dependencies: Space, Compact, Interior; Hierarchy Operations,
-    Notations, HPropLattice, Subsets, Smallness, List; HoTT Basics, Types, Truncations,
-    ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

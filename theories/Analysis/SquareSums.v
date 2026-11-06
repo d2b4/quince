@@ -9,10 +9,6 @@
     Original.
 
     Layer: Analysis.
-    Dependencies: Numbers Linarith; Reals Axioms, Derived, Ring, Order,
-    Inequalities, Abs, AbsTriangle; Hierarchy Operations, Notations,
-    Orders, OrderedRing, RangeSum; HoTT Basics, Types,
-    Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

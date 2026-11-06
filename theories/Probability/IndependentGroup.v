@@ -30,12 +30,6 @@
     3. The masked vectors
 
     Layer: Probability.
-    Dependencies: FibreSelection, IndependentGenerated, IndependentSample, Independence,
-    FiniteSelection, ProbabilityMeasure; Measure VecSigma, MeasureUnique,
-    SigmaGenerated, PiLambda, MeasurableMap, Borel, SigmaAlgebra; Reals
-    Axioms, Ring; Hierarchy Fin, FinNat, Operations, Notations, Lattice,
-    BoundedLattice, HPropLattice, Subsets, Update, Projective; HoTT
-    Basics, Types, Truncations, ExcludedMiddle, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

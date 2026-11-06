@@ -24,8 +24,6 @@
     4. Morphisms of the cubes with connections as terms
 
     Layer: TypeTheory.
-    Dependencies: MonotoneBool, DedekindCube; Categories Category;
-    OrderTheory PartialOrder; Hierarchy FinSets, FinSnoc; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -21,11 +21,6 @@
     3. Jensen's inequality for exp
 
     Layer: Learning.
-    Dependencies: Probability FiniteSpace, Expectation; Analysis Exp,
-    HoeffdingBound; Combinatorics FiniteTypes, FiniteClosure, FiniteSum,
-    FiniteSumRing, FiniteSumTypes, ListSum; Reals Axioms, Derived, Ring,
-    Order, Inequalities, Pow; Numbers Linarith; Hierarchy FinSets,
-    Operations, Notations; HoTT Basics, Types, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -28,9 +28,6 @@
     3. The prime filter principle
 
     Layer: Hierarchy.
-    Dependencies: Operations, Notations, List, Lattice, BoundedLattice,
-    Complement, DistributiveLattice, BooleanAlgebra; HoTT Basics, Types,
-    Truncations.
 
     License: MIT (this repository's LICENSE). Original. *)
 

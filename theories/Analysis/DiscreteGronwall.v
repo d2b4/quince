@@ -15,9 +15,6 @@
     [φ(0)²] in place of [φ(1)].
 
     Layer: Analysis.
-    Dependencies: Analysis Exp; Numbers Linarith; Reals Axioms, Derived,
-    Ring, Order, Inequalities; Hierarchy Operations, Notations, Orders,
-    RangeSum; HoTT Basics, Types, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

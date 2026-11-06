@@ -27,11 +27,6 @@
     4. Examples
 
     Layer: MDP.
-    Dependencies: StationaryNorm, Pmf, PmfExpectation; Analysis
-    Sequences, LimitAlgebra, LimitOrder, PowLimit; Numbers Linarith;
-    Reals Axioms, Derived, Ring, Order, Inequalities, Abs, Pow; Hierarchy
-    Operations, Notations, Orders; HoTT Basics,
-    Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

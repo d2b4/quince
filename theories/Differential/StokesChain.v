@@ -23,11 +23,6 @@
     4. Examples
 
     Layer: Differential.
-    Dependencies: StokesCube, StokesBox, VecInsert, ExtDeriv,
-    Forms; Tensor IteratedPartialsOpen; Algebra FreeModule, Matrix;
-    Combinatorics ListSum, FiniteSum; Reals Axioms, Ring, Pow; Hierarchy
-    List, ListPairs, FinSets, FinNat, Operations, Notations, Projective;
-    HoTT Basics, Types, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

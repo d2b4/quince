@@ -17,9 +17,6 @@
     4. Order
 
     Layer: Numbers.
-    Dependencies: Int, IntOrder, Hierarchy Operations, Notations,
-    Orders, Monoid, Ring, OrderedRing, OrderedField, HoTT Basics,
-    Types, Spaces.Nat, Spaces.Int.
 
     License: MIT (this repository's LICENSE). Original. *)
 

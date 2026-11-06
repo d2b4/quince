@@ -14,9 +14,6 @@
     3. The identity
 
     Layer: Analysis.
-    Dependencies: ExpSeries, CauchyProduct, TaylorPoly; Reals Axioms, Derived,
-    Ring, Order, Inequalities, Pow, Sum; Hierarchy Operations,
-    Notations; HoTT Basics, Types, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). *)
 

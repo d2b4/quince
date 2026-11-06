@@ -21,13 +21,6 @@
     1. Σ-types and pairing
 
     Layer: TypeTheory.
-    Dependencies: CwF, CwFUniverseStr, CwFWeaken, CwFPi, CwFSigma,
-    CwFUnit, CwFIdentity, CwFCalculus, CwFTelescope, CwFInterp,
-    CwFSoundness, CwFMorphism, CwFMorPi, CwFMorSigma, CwFTermCategory,
-    CwFTermTypes, CwFTermTerms, CwFTermModel, CwFTermSigma, CwFTermProj,
-    CwFTermInterp, CwFTermInterpSub, CwFTermInterpLaws, CwFTermMor;
-    Categories Category, Functor, Elements; HoTT Basics, Types,
-    Truncations.
 
     License: MIT (this repository's LICENSE). Original. *)
 

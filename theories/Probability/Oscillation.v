@@ -24,12 +24,6 @@
     2. The limit
 
     Layer: Probability.
-    Dependencies: Reals Axioms, Derived, Ring, Order, Inequalities, Abs, Dist,
-    Completeness; Analysis Sequences, CauchyComplete, AbsoluteSeries;
-    Measure RealDense; Numbers Linarith; Combinatorics InfinitelyOften;
-    Hierarchy Operations, Notations,
-    Orders; HoTT Basics, Types, Truncations, ExcludedMiddle,
-    Spaces.Nat.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)

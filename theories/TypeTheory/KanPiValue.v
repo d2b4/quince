@@ -29,10 +29,6 @@
     4. At the tube and the cap
 
     Layer: TypeTheory.
-    Dependencies: KanPiApp, KanCoe, KanFill, KanSigma, KanStructure,
-    KanFamily, CubeCofibration, CubeSieve, CartesianCube, PresheafPiData,
-    PresheafCwF, PresheafTypes; Categories Category, Functor, Presheaf,
-    Elements, Yoneda; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

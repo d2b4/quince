@@ -17,12 +17,6 @@
     3. Existence and the chain rule
 
     Layer: Differential.
-    Dependencies: CkOn, C1On, HalfSpace; Analysis Derivatives, FunctionLimits,
-    FrechetDerivative, VecChainRule, PartialIncrement, DirectionalDerivative, OpenVec;
-    LinearAlgebra DotProduct; Algebra Module, FreeModule, Matrix, MatrixRing; Reals
-    Axioms, Derived, Ring, Order, Inequalities, Abs, AbsTriangle, Dist, MinMax;
-    Hierarchy FinSets, Operations, Notations, Subsets; HoTT Basics, Types,
-    Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

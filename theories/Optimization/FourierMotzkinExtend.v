@@ -14,11 +14,6 @@
     2. Solutions of the step extend
 
     Layer: Optimization.
-    Dependencies: Optimization LinearCone, ListBounds,
-    FourierMotzkinStep; Numbers Linarith; LinearAlgebra DotProduct;
-    Algebra Module, FreeModule; Hierarchy ListPairs, Operations,
-    Notations, Orders, Monoid, Ring, Field, DecField, OrderedRing,
-    OrderedField, FinSets, FinSnoc, List; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

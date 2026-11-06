@@ -17,10 +17,6 @@
     2. Preservation is a proposition
 
     Layer: TypeTheory.
-    Dependencies: CwF, NaturalModelCwF, CwFUnit, CwFIdentity, CwFPi,
-    CwFSigma, CwFMorphism, CwFTransport, CwFMorUnitId, CwFMorPi,
-    CwFMorSigma, CwFMorAgree; Categories Category, Functor, Elements,
-    FunctorPath; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

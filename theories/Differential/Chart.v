@@ -19,9 +19,6 @@
     3. Examples
 
     Layer: Differential.
-    Dependencies: Topology Space; Analysis OpenVec, OpenSubsets; Algebra
-    FreeModule; Reals Axioms; Hierarchy Operations, Notations, Subsets;
-    HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

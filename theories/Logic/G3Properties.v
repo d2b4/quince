@@ -28,10 +28,6 @@
     3. The subformula property
 
     Layer: Logic.
-    Dependencies: Logic Syntax, Fragments, NaturalDeduction, SequentG3,
-    CutAdmissible; TypeTheory Binding, Substitution;
-    Hierarchy FinSets, List, ListLength; HoTT Basics, Types,
-    Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

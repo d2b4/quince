@@ -15,12 +15,6 @@
     1. Bounds over an ordered field
 
     Layer: LinearAlgebra.
-    Dependencies: Semidefinite, Symmetric, DotProduct, EuclideanNorm,
-    LinearMap; Algebra Module, ModuleHom, FreeModule, Matrix, MatrixRing,
-    MatrixTranspose, CRingTactic; Combinatorics ListSum, FiniteSum,
-    FiniteSumRing; Hierarchy FinSets, Operations, Notations, Orders,
-    Monoid, Ring, Field, OrderedRing, OrderedField, OrderedSquares; HoTT
-    Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -25,11 +25,6 @@
     5. Averages
 
     Layer: Algebra.
-    Dependencies: RingHom, RationalsLocalization, RationalsToField,
-    RationalsInterface; Combinatorics BoundedSearch; Numbers Rationals,
-    RationalsOrderedField, RationalsArchimedean, OfQ, OfQOrder,
-    Linarith; Hierarchy Operations, Notations, Orders, Ring,
-    OrderedRing, OrderedField; HoTT Basics, Types, Truncations.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

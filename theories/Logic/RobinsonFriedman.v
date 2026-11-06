@@ -22,10 +22,6 @@
     3. Soundness for positive sentences
 
     Layer: Logic.
-    Dependencies: Logic SigmaCompleteness, RobinsonModel, Robinson,
-    NegativeFragment, TarskiFull, TarskiSound, TarskiModel,
-    NaturalDeduction, Syntax; Hierarchy FinSets, List, ListLength; HoTT Basics,
-    Types, Truncations.Core, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

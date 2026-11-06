@@ -24,12 +24,6 @@
     2. Cauchy sequences converge
 
     Layer: Measure.
-    Dependencies: LpTelescope, Minkowski, LpIntegrable, Measure,
-    SigmaAlgebra, ExtendedReal; Analysis RealPower, Sequences, PowLimit;
-    Numbers Linarith; Reals Axioms, Derived, Ring, Order, Inequalities, Abs,
-    Dist, Pow; Hierarchy Operations, Notations, Orders,
-    RangeSum; HoTT Basics, Types, Truncations, ExcludedMiddle,
-    Spaces.Nat; Combinatorics BoundedSearch.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)

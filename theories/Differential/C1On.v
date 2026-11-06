@@ -26,13 +26,6 @@
     3. Examples
 
     Layer: Differential.
-    Dependencies: Differential CkOn, C1Diffeo; Analysis
-    DirectionalDerivative, FrechetDerivative, OpenSubsets, OpenVec,
-    ContinuityVec, PartialIncrement; Algebra FreeModule, Matrix,
-    MatrixRing; LinearAlgebra DotProduct; Combinatorics FiniteTypes,
-    FiniteDecidable;
-    Reals Axioms; Hierarchy FinSets, Operations, Notations; HoTT Basics,
-    Types, Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

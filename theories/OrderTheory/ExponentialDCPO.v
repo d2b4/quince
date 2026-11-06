@@ -17,9 +17,6 @@
     5. Abstraction [lam_scm]
 
     Layer: OrderTheory.
-    Dependencies: DirectedSets, DCPOs, ScottContinuous,
-    ScottContinuousMaps, ProductDCPO, CoordinateContinuity, HoTT
-    Basics, Types, Truncations.
 
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)

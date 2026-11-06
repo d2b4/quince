@@ -27,10 +27,6 @@
     4. The adjunction
 
     Layer: SyntheticHomotopy.
-    Dependencies: SyntheticHomotopy ClassifyingSpace,
-    ClassifyingSpaceLoops, ClassifyingSpaceFunctor, ClassifyingSpaceHom,
-    Pi1, LoopsFunctor, WhiteheadsPrinciple; Algebra GroupHom, OoGroup; Hierarchy
-    PointedTrunc, Monoid, AlgebraStructures; HoTT Basics, Types, Pointed, Truncations.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

@@ -20,10 +20,6 @@
     3. Uniform limits
 
     Layer: Topology.
-    Dependencies: Space, Metric, RealMetric, RealContinuous, DistSet;
-    Numbers Linarith; Reals Axioms, Derived, Order, Abs, Dist; Hierarchy
-    Operations, Notations, HPropLattice, Subsets; HoTT Basics, Types,
-    Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

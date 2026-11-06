@@ -18,9 +18,6 @@
     2. The levels of the codes
 
     Layer: TypeTheory.
-    Dependencies: CwF, CwFFamilies, CwFMorphism, CwFFamiliesUniverse;
-    Categories Category, Functor; Hierarchy Operations, Notations; HoTT
-    Basics, Types, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

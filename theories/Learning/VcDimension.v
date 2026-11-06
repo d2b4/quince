@@ -22,10 +22,6 @@
     3. The Sauer-Shelah lemma for a class
 
     Layer: Learning.
-    Dependencies: Combinatorics PatternCount, Shattering, FinSubsets,
-    FinSubsetsCard, FiniteType, FiniteSubset, BinomialCoefficient;
-    Hierarchy FinSets, Operations, Notations, RangeSum; HoTT Basics,
-    Types, Truncations, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

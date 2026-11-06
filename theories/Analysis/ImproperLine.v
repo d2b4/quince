@@ -15,12 +15,6 @@
     3. From the two half-lines
 
     Layer: Analysis.
-    Dependencies: Reals Axioms, Derived,
-    Ring, Order, Inequalities, Dist, MinMax,
-    Archimedean;
-    Analysis Sequences, UniformContinuity, Integral, IntegralAdditive,
-    Improper; Hierarchy Operations, Notations; Numbers
-    Linarith; HoTT Basics, Types, Truncations.
 
     License: MIT (this repository's LICENSE). *)
 

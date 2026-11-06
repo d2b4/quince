@@ -20,15 +20,6 @@
     3. Examples
 
     Layer: Probability.
-    Dependencies: DensityMeasure, LebesgueExpectation, Density; Measure
-    IncreasingLimit, WithDensity, LebesgueRiemann, LebesgueIntervals,
-    IndicatorReal, ExtendedIncreasing, IntegralLinear, Integrable,
-    Integral, IntegralAdditive, MeasurableExtended, MeasurableReal,
-    ExtendedSup, ExtendedSeries, ExtendedReal, LebesgueBorel, Borel,
-    MeasurableMap, SigmaAlgebra; Analysis Sequences, ImproperLine; Reals
-    Axioms, Derived, Order, Inequalities, Abs; Hierarchy Operations,
-    Notations, Projective; HoTT Basics, Types, Truncations.Core,
-    ExcludedMiddle, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

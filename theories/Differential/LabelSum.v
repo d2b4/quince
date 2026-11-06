@@ -17,10 +17,6 @@
     2. Labels and the list of labels below [N]
 
     Layer: Differential.
-    Dependencies: Reals Axioms, Derived, Ring, Order, Inequalities;
-    Hierarchy Operations,
-    Notations, Orders, RangeSum, List; HoTT Basics, Types,
-    ExcludedMiddle, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

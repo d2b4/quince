@@ -22,11 +22,6 @@
     3. Examples
 
     Layer: MDP.
-    Dependencies: Probability Filtration; Measure IndicatorReal,
-    MeasurableReal, MeasurableMap, Borel, SigmaAlgebra; Numbers
-    Linarith; Reals Axioms, Derived, Ring, Order, Inequalities, MinMax;
-    Hierarchy Operations, Notations, Orders; HoTT Basics,
-    Types, ExcludedMiddle, Spaces.Nat.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)

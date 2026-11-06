@@ -22,8 +22,6 @@
     4. Instantiating the last variable
 
     Layer: TypeTheory.
-    Dependencies: SimpleTypes, SimpleLambda, FreeSCwF; Hierarchy List;
-    HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

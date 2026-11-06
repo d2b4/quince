@@ -34,9 +34,6 @@
     2. The tactic
 
     Layer: Numbers.
-    Dependencies: LinarithAtoms, LinarithSound, LinarithPolyCheck,
-    LinearTerm, Rationals, OfQ, Hierarchy Operations, Notations,
-    Orders, OrderedRing, HoTT Basics, Types, Hierarchy List.
 
     License: MIT (this repository's LICENSE). Original. *)
 

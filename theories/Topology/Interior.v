@@ -24,8 +24,6 @@
     4. Continuity from continuity at every point
 
     Layer: Topology.
-    Dependencies: Space, Filter, FilterLimit; Hierarchy Operations, Notations, HPropLattice, Subsets, Smallness; HoTT
-    Basics, Types, Truncations, Universes.TruncType.
 
     License: MIT (this repository's LICENSE). Original. *)
 

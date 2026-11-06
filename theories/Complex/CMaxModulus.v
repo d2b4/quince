@@ -19,8 +19,6 @@
     4. The maximum modulus principle
 
     Layer: Complex/ (above Analysis/).
-    Dependencies: Analysis/IntegralPositive, Complex/CCircle, CPathIntegral,
-    CIntegralFormula, CIdentityDisc.
 
     License: MIT (this repository's LICENSE). *)
 

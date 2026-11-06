@@ -25,9 +25,6 @@
     3. The intersection is initial
 
     Layer: Categories.
-    Dependencies: Category, Iso, Diagram, Equalizer, MonicEpi, Terminal,
-    Continuity, WeaklyInitial, LimitMonic; Combinatorics Graph; Hierarchy
-    Operations, Notations; HoTT Basics, Types, Truncations.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

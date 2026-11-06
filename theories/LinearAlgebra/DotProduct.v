@@ -21,11 +21,6 @@
     6. Over the two-element field
 
     Layer: LinearAlgebra.
-    Dependencies: Algebra PairSums, Module, FreeModule, FreeModuleRec,
-    Matrix, MatrixRing, MatrixTranspose, CRingTactic; Combinatorics
-    ListSum, FiniteSum, FiniteSumRing; Hierarchy Operations, Notations,
-    Orders, Monoid, Ring, Field, OrderedRing, OrderedSquares, FinSets;
-    HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

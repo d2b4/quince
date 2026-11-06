@@ -18,10 +18,6 @@
     3. Closure properties (Remark 2.16)
 
     Layer: SyntheticHomotopy.
-    Dependencies: HoTT Basics, Types, Cubical.DPath, HFiber, Extensions,
-    Limits.Pullback, Modalities (Modality, Accessible),
-    Truncations.Core; Hierarchy Suspension; SyntheticHomotopy
-    SuspensionFunctor, SuspensionExtendable.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

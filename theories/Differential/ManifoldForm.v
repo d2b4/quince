@@ -21,11 +21,6 @@
     4. Functions and differentials
 
     Layer: Differential.
-    Dependencies: Atlas, Tangent, Cotangent; Tensor
-    Multilinear, Alternating, Wedge, WedgeComm, WedgeAssoc; Algebra Module,
-    FreeModule; Topology Space; Reals Axioms, Ring, Pow; Hierarchy FinSets,
-    Operations, Notations, Update; HoTT Basics, Types, Truncations,
-    ExcludedMiddle, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

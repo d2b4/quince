@@ -24,10 +24,6 @@
     4. The constructive ordered field
 
     Layer: Hierarchy.
-    Dependencies: Operations, Notations, Orders, Apartness, Monoid,
-    Ring, ApartRing, Field, OrderedRing, PseudoOrder, PseudoOrderedRing,
-    LatticeOfOrder, ConstructiveOrderedField, HoTT Basics, Types,
-    Truncations.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

@@ -21,11 +21,6 @@
     4. Examples
 
     Layer: Tensor.
-    Dependencies: TensorArray, Shape, KroneckerProduct, TensorFree,
-    TensorProduct; Algebra MatrixTranspose, MatrixRing, Matrix,
-    PairSums, FreeModule, ModuleHom, Module; Combinatorics FinArith,
-    ListSum, FiniteSum, FiniteSumRing; Hierarchy Operations, Notations,
-    Monoid, Ring, List, FinSets; HoTT Basics, Types, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

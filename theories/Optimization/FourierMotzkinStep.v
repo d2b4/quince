@@ -18,11 +18,6 @@
     3. The rows of the step lie in the cone of the system
 
     Layer: Optimization.
-    Dependencies: Optimization LinearCone, ListBounds; Numbers Linarith;
-    LinearAlgebra DotProduct; Algebra Module, FreeModule, CRingTactic;
-    Hierarchy ListPairs, Operations, Notations, Orders, Monoid, Ring,
-    Field, DecField, OrderedRing, OrderedField, FinSets, FinSnoc, List; HoTT Basics,
-    Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -31,9 +31,6 @@
     4. The terminal object
 
     Layer: TypeTheory.
-    Dependencies: CwFCalculus, CwFCalculusBoundary, CwFTermClasses;
-    Hierarchy UniqueChoice; Categories Category, Terminal; HoTT Basics, Types,
-    Truncations.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -32,9 +32,6 @@
     4. Abelian groups with paths
 
     Layer: Categories.
-    Dependencies: Hierarchy Operations, Notations, Monoid; Categories
-    Category, WildCore, WildPaths, WildEquiv, WildBifunctor, WildFunctorCat,
-    WildZeroGpd; HoTT Basics.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

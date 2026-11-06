@@ -13,10 +13,6 @@
     3. The equivalence [strongly_maximal_prod_iff]
 
     Layer: OrderTheory.
-    Dependencies: DirectedSets, DCPOs, WayBelow, ProductDCPO,
-    ScottTopology, ContinuousDCPO, ContinuousInterpolation,
-    ProductDCPOBasis, ProductScottOpen, HausdorffSeparated,
-    MaximalElements, HoTT Basics, Types, Truncations.
 
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)

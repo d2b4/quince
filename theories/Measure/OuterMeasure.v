@@ -22,10 +22,6 @@
     4. Points
 
     Layer: Measure.
-    Dependencies: IntervalLength; Analysis Sequences; Reals Axioms, Derived,
-    Ring, Inequalities, Sum, Completeness; Hierarchy Operations,
-    Notations, Subsets; HoTT Basics, Types, Truncations,
-    Universes.TruncType, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

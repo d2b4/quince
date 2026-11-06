@@ -23,9 +23,6 @@
     4. Adding a column
 
     Layer: LinearAlgebra.
-    Dependencies: Algebra PairSums, Matrix; Hierarchy Operations,
-    Notations, Monoid, Ring, FinNat, FinSets; HoTT Basics, Types,
-    Spaces.Nat.
 
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)

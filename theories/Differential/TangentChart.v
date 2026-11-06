@@ -28,15 +28,6 @@
     3. The expansion
 
     Layer: Differential.
-    Dependencies: CkOn, Chart, Atlas, SmoothOn, SmoothBump, ClosedBall,
-    ChartBump, ChartExtend, Tangent, ChartDerivation, Hadamard; Analysis
-    OpenVec, RadialIntegral, PartialIncrement; Topology Space,
-    FilterLimit, Compact, Hausdorff; LinearAlgebra DotProduct; Algebra
-    FreeModule; Combinatorics ListSum, FiniteSumRing; Numbers Linarith;
-    Reals Axioms,
-    Derived, Ring, Order, Inequalities; Hierarchy FinSets, Operations,
-    Notations, Orders, Subsets; HoTT Basics, Types, Truncations,
-    ExcludedMiddle, Universes.TruncType.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -20,8 +20,6 @@
     5. The bound
 
     Layer: Complex/ (above Analysis/).
-    Dependencies: Analysis/Integral, IntegralLinear, IntegralAdditive,
-    IntegralPiecewise, IntegralContinuous, ExtremeValue, ComplexModulus.
 
     License: MIT (this repository's LICENSE). *)
 

@@ -21,15 +21,6 @@
     3. Bernstein's inequality
 
     Layer: Probability.
-    Dependencies: IndependentBlock, SubGaussian, MarkovIntegral,
-    Independence, LebesgueExpectation, ProbabilityMeasure; Measure
-    MeasurableReal, MeasureMonotone, Integrable, MeasurableMap, Borel,
-    SigmaAlgebra;
-    Analysis Exp, ExpSeries, ExpModel, ExpBernsteinBound, InfiniteProduct;
-    Numbers Linarith; Reals Axioms, Derived, Ring, Order, Inequalities,
-    Abs, AbsTriangle, Archimedean; Hierarchy Operations, Notations,
-    HPropLattice, Subsets, RangeSum; HoTT Basics, Types, Truncations,
-    ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

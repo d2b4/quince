@@ -20,11 +20,6 @@
     4. The Archimedean ordered field
 
     Layer: Numbers.
-    Dependencies: Cuts, CutsMult, CutsOrder, CutsOrderAlg, CutsInv,
-    CutsRing, CutsApart, CutsMinMax,
-    CutsConstructiveField, Hierarchy Operations, Notations, Field,
-    OrderedRing, ClassicalOrderedField; HoTT Basics, Types,
-    Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). *)
 

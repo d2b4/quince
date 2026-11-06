@@ -18,11 +18,6 @@
     5. Examples
 
     Layer: Tensor.
-    Dependencies: ExteriorAlgebra, AlternatingDet, Alternating,
-    MultilinearExpand, Multilinear; LinearAlgebra PermSum, Determinant;
-    Algebra AlgebraOver, SymmetricGroup, Module, ModuleHom, FreeModule;
-    Hierarchy Operations, Notations, Monoid, Ring, FinSets, FinSnoc; HoTT Basics,
-    Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

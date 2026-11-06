@@ -18,11 +18,6 @@
     2. The identities
 
     Layer: Analysis.
-    Dependencies: Reals Axioms, Derived, Ring, Order, Inequalities; Analysis
-    Derivatives, ChainRule, ExtremeValue, MeanValue, TaylorPoly,
-    TrigSeries, TrigDerivative; Numbers Linarith;
-    Hierarchy Operations, Notations, OrderedSquares; HoTT Basics, Types,
-    ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -19,8 +19,6 @@
     3. Reflections and left adjoints
 
     Layer: Categories.
-    Dependencies: Category, Iso, Functor, NaturalTransformation,
-    Adjunction; Hierarchy Operations, Notations; HoTT Basics, Types.
 
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)

@@ -21,9 +21,6 @@
     3. Sets
 
     Layer: Categories.
-    Dependencies: Category, Terminal, BinProduct, Exponential, SkewMonoidal,
-    Monoidal;
-    Hierarchy Operations, Notations; HoTT Basics, Types.
 
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)

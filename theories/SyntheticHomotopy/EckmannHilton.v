@@ -33,8 +33,6 @@
     3. The Eckmann–Hilton 3-loops
 
     Layer: SyntheticHomotopy.
-    Dependencies: SyntheticHomotopy LoopsFunctor; Algebra OoGroup; HoTT
-    Basics, Types, Pointed.
 
     License: MIT; adapted from agda-unimath, whose notice is kept
     verbatim in docs/sources/licenses/agda-unimath.md. *)

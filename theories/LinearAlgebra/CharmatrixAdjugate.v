@@ -24,12 +24,6 @@
     4. Over the two-element field
 
     Layer: LinearAlgebra.
-    Dependencies: PermSum, Determinant, CharPoly, LinearFactors,
-    Adjugate; Algebra SymmetricGroup, Sign, Module, FreeModule, Matrix,
-    RingHom, Polynomial, PolyRing, PolyDegree, PolyRoots, CRingTactic;
-    Combinatorics ListSum, FiniteSum, FiniteSumRing, SimpleGraph,
-    FinSubsets, FiniteTypes; Hierarchy Operations, Notations, Monoid,
-    Ring, FinSets, Update; HoTT Basics, Types, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

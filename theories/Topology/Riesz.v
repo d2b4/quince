@@ -27,13 +27,6 @@
     4. The norm of the representing vector
 
     Layer: Topology.
-    Dependencies: Metric, Compact, CompleteMetric, InnerNorm, Hilbert,
-    Parallelogram, NearestPoint, NearestExists, OrthoProjection,
-    LinearFunctional; LinearAlgebra InnerProduct; Algebra Module,
-    ModuleHom; Numbers Linarith; Reals Axioms, Derived, Ring, Order,
-    Inequalities, Abs; Hierarchy Operations, Notations, Orders,
-    OrderedRing, OrderedSquares, HPropLattice, Subsets, Projective; HoTT
-    Basics, Types, Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

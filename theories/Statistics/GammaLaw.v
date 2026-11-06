@@ -24,15 +24,6 @@
     3. Total mass and mean
 
     Layer: Statistics.
-    Dependencies: Probability DensityHalfLine; Measure WithDensity,
-    IntegralDilate, IntegralLinear, IntegralScaling, IntegralAdditive,
-    Integrable, Integral, IndicatorReal, ExtendedArith, ExtendedSeries,
-    ExtendedReal, MeasurableReal, LebesgueBorel, Borel, MeasurableMap,
-    SigmaAlgebra; Analysis GammaConvex, GammaRecurrence, GammaReal,
-    ImproperExp, Rpower, Exp; Numbers Linarith; Reals Axioms, Derived,
-    Ring, Order, Inequalities, Abs; Hierarchy Operations,
-    Notations, HPropLattice, Subsets, Projective; HoTT Basics, Types,
-    ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

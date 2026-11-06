@@ -14,13 +14,6 @@
     2. Hölder's inequality for [1] and [∞]
 
     Layer: Measure.
-    Dependencies: EssentialSup, LinfIntegrable, AlmostEverywhere,
-    LpIntegrable, Integrable, IntegralLinear, IntegralScaling, Integral,
-    LebesgueHalfLine, MeasurableReal, Measure, Borel, MeasurableMap,
-    SigmaAlgebra, ExtendedReal, ExtendedSeries; Numbers Linarith; Reals
-    Axioms, Derived, Ring, Order, Inequalities, Abs, AbsTriangle; Hierarchy
-    Operations, Notations, Orders; HoTT Basics, Types,
-    ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

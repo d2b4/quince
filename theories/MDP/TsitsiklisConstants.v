@@ -21,11 +21,6 @@
     2. The bound on the second moment
 
     Layer: MDP.
-    Dependencies: TsitsiklisScale; Analysis InfiniteProduct; Numbers
-    Linarith; Reals Axioms, Derived,
-    Ring, Order, Inequalities, MinMax; Hierarchy
-    Operations, Notations, Orders, OrderedSquares; HoTT
-    Basics, Types.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)

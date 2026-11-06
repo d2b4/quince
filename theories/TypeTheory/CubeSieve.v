@@ -20,8 +20,6 @@
     3. Top, bottom, disjunction and conjunction
 
     Layer: TypeTheory.
-    Dependencies: CartesianCube; Categories Category, Functor; HoTT
-    Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

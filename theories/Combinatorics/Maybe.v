@@ -12,7 +12,6 @@
     4. The eliminator [maybe_ind]
 
     Layer: Combinatorics (self-contained).
-    Dependencies: HoTT Basics, Types.
 
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)

@@ -14,9 +14,6 @@
     1. Outputs at equal and at restricted inputs
 
     Layer: TypeTheory.
-    Dependencies: GlueEquivStr, KanPiApp, KanStructure, KanFamily,
-    CubeCofibration, CubeSieve, CartesianCube, PresheafTypes; Categories
-    Category, Functor, Presheaf, Elements; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

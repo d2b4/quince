@@ -25,13 +25,6 @@
     5. Examples
 
     Layer: Numbers.
-    Dependencies: Int, IntRing, Rationals, RationalsOrderedField, RationalsTactic,
-    Linarith, OfInt, OfQ, OfQConstructive, QPos, Premetric, ConstructiveReals,
-    Cuts, CutsAdd, CutsMult, CutsOrder, CutsApprox, CutsRing,
-    CutsApart, CutsMinMax, CutsApartRing, CutsConstructiveField,
-    CutsRationals, Hierarchy Operations, Notations, Monoid, Ring,
-    ConstructiveField, ConstructiveOrderedField; HoTT Basics, Types,
-    Truncations, Colimits.Quotient, Spaces.Int.
 
     License: MIT (this repository's LICENSE). *)
 

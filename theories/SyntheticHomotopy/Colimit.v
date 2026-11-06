@@ -19,8 +19,6 @@
     kernel's [Coeq].
 
     Layer: SyntheticHomotopy.
-    Dependencies: SyntheticHomotopy Diagram, Cocone; Combinatorics
-    Graph; HoTT Basics, Types, Colimits.Coeq.
 
     License: BSD 2-clause; adapted from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

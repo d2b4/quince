@@ -15,11 +15,6 @@
     2. Continuity from above
 
     Layer: Measure.
-    Dependencies: SigmaAlgebra, FiniteMeasure, MeasureMonotone,
-    ExtendedSeries, ExtendedIncreasing, Measure, MeasureLimits; Reals
-    Axioms, Ring; Analysis Sequences, LimitAlgebra; Hierarchy
-    Operations, Notations, HPropLattice, CompleteLattice, Subsets; HoTT
-    Basics, Types, Truncations, Universes.TruncType, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

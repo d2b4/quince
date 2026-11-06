@@ -25,11 +25,6 @@
     5. Examples
 
     Layer: Complexity.
-    Dependencies: Analysis Continuity, ExtremeValue, IntermediateValue,
-    Exp, ExpDerivative, Ln, Rpower, RealPower; Numbers Linarith; Reals
-    Axioms, Derived, Ring, Order, Inequalities, MinMax, Abs; Hierarchy
-    Operations, Notations, Monoid, Group, Ring, OrderedRing, RangeSum;
-    HoTT Basics, Types, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). *)
 

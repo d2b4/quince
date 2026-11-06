@@ -24,12 +24,6 @@
     2. Case 3
 
     Layer: Complexity.
-    Dependencies: Complexity Asymptotic, DivideConquer; Topology
-    FilterConstructions; Analysis RealPower; Numbers Linarith; Reals
-    Axioms, Derived, Ring, Order, Inequalities, Abs, MinMax,
-    Archimedean; Hierarchy Operations, Notations, RangeSum;
-    Combinatorics NatDivMod, NatDivModLaws; HoTT Basics, Types,
-    Truncations, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). *)
 

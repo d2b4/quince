@@ -24,14 +24,6 @@
     4. Constants and the tower law
 
     Layer: Measure.
-    Dependencies: CondExpL1, CondExpSets, IntegrableSets, LpSpace,
-    LpIntegrable, IndicatorReal, DominatedConvergence, IntegralLinear,
-    IntegralAE, HolderLinf, Integrable, AlmostEverywhere,
-    MeasurableReal, Measure, Borel, MeasurableMap, SigmaAlgebra,
-    ExtendedReal; Numbers Linarith; Reals Axioms, Derived, Ring, Order,
-    Inequalities, Abs; Hierarchy Operations, Notations, Orders,
-    HPropLattice, Subsets, Projective; HoTT Basics, Types, Truncations,
-    ExcludedMiddle, Colimits.Quotient.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)

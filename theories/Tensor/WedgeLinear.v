@@ -18,10 +18,6 @@
     3. Sums and reindexings of multilinear and alternating maps
 
     Layer: Tensor.
-    Dependencies: Wedge, Multilinear, Alternating; Analysis TaylorPoly;
-    Algebra Module; Combinatorics FiniteSum, FiniteSumRing, ListSum;
-    Reals Axioms, Ring; Hierarchy Operations, Notations, Monoid, Ring,
-    FinSets, Update; HoTT Basics, Types, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

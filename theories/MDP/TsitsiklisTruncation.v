@@ -29,18 +29,6 @@
     3. Examples
 
     Layer: MDP.
-    Dependencies: TsitsiklisLemma1, DvoretzkyAS, DvoretzkyL2; Probability
-    BelowLevel, Filtration, LebesgueExpectation, ProbabilityMeasure; Measure
-    ExtendedArith, CondExpPosExists, CondExpPos, CondExpTower, CondExpL2,
-    L2Hilbert, LpSpace, LpSums, LpIntegrable, IntegrableFinite,
-    IntegrableSets, IntegralLinear, IntegralScaling, IndicatorReal,
-    ExtendedSets, AELimit, AlmostEverywhere, SimpleIntegral,
-    MeasurableExtended, MeasurableReal, ExtendedSeries, ExtendedReal,
-    Measure, Borel, MeasurableMap, SigmaAlgebra; Analysis ProductDivergent,
-    Sequences; Numbers Linarith; Reals Axioms, Derived, Ring, Order,
-    Inequalities, Abs, MinMax; Hierarchy Operations, Notations, Orders,
-    HPropLattice, Subsets, RangeSum, Projective; HoTT Basics, Types,
-    Truncations, ExcludedMiddle, Colimits.Quotient, Spaces.Nat.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)

@@ -35,17 +35,6 @@
     2. The converse for a family dominated by a member
 
     Layer: Statistics.
-    Dependencies: Statistics RaoBlackwell, DensityVersion; Measure
-    ExtendedArith, SigmaAlgebra, MeasurableMap, Borel, ExtendedReal,
-    ExtendedSeries, ExtendedSup, Measure, MeasurableReal,
-    MeasurableExtended, Integral, Integrable, IntegralLinear,
-    LpIntegrable, IndicatorReal, IntegrableSets, DominatedConvergence,
-    IntegralScaling, CondExpRealFactor, CondExpL1Exists, SubSigma,
-    SigmaFinite, WithDensity, MeasureAgree, RadonNikodym,
-    RadonNikodymUnique; Numbers Linarith; Reals Axioms, Derived, Ring,
-    Order, Inequalities, Abs, AbsTriangle; Hierarchy Operations,
-    Notations, Orders, HPropLattice, Subsets, Projective; HoTT Basics,
-    Types, Truncations.Core, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

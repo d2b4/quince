@@ -23,15 +23,6 @@
     2. Initiality
 
     Layer: TypeTheory.
-    Dependencies: CwF, NaturalModelCwF, CwFUnit, CwFIdentity, CwFPi,
-    CwFSigma, CwFUniverse, CwFUniverseCodes, CwFUniverseSigma,
-    CwFUniverseStr, CwFTelescope, CwFInterp, CwFMorphism, CwFMorUnitId,
-    CwFMorPi, CwFMorSigma, CwFMorUniv, CwFMorUnivCodes, CwFMorPath,
-    CwFMorAgree, CwFTermCategory, CwFTermTypes, CwFTermTerms,
-    CwFTermModel, CwFTermUnitId, CwFTermLam, CwFTermProj, CwFTermUniv,
-    CwFTermUnivCodes, CwFTermMor, CwFTermMorUnitId, CwFTermMorPi,
-    CwFTermMorSigma, CwFTermMorUniv, CwFTermMorUnivCodes,
-    CwFTermUniqueUniv; Categories Category, Functor; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

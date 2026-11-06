@@ -18,9 +18,6 @@
     3. Sections
 
     Layer: Measure.
-    Dependencies: PiLambda, SigmaGenerated, MeasurableMap, SigmaAlgebra;
-    Hierarchy Operations, Notations, HPropLattice, Subsets; HoTT Basics,
-    Types, Truncations, Universes.TruncType, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -28,10 +28,6 @@
     3. Sets
 
     Layer: Logic.
-    Dependencies: Subobject, SubobjectPullback, SubobjectImage,
-    SubobjectStable, RegularCategory, RegularEpi; Categories Category,
-    MonicEpi, Terminal; Hierarchy Operations, Notations, Orders; HoTT
-    Basics, Types, Truncations.
 
     License: MIT (this repository's LICENSE). Original. *)
 

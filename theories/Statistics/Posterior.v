@@ -24,10 +24,6 @@
     2. Conjugate families
 
     Layer: Statistics.
-    Dependencies: Measure IntegralLinear, LebesgueRiemann, Integrable,
-    Integral, LebesgueBorel, Borel, MeasurableMap, SigmaAlgebra; Reals
-    Axioms, Derived, Ring, Order, Inequalities; Hierarchy Operations, Notations, Projective;
-    HoTT Basics, Types, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

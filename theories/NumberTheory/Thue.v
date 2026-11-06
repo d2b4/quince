@@ -14,10 +14,6 @@
     2. Thue's lemma
 
     Layer: NumberTheory.
-    Dependencies: NatSqrt, IntResidue; Combinatorics FinInjective,
-    FinArith, FiniteTypes; Algebra Divisibility, PairSums, CRingTactic;
-    Numbers Nat, Int, IntAbs; Hierarchy Operations, Notations, Ring,
-    FinNat, FinSets; HoTT Basics, Types, Spaces.Nat, Spaces.Int.
 
     License: MIT (this repository's LICENSE). Original. *)
 

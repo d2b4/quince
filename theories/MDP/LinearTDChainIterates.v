@@ -20,16 +20,6 @@
     4. Examples
 
     Layer: MDP.
-    Dependencies: LinearTDChainBound, LinearTDChainStep,
-    LinearTDPoisson, ChainPoissonFinite, ChainProcess, LinearTDIterates,
-    LinearTDSample, LinearTDMean, StationaryNorm, ChainMixing, Pmf;
-    LinearAlgebra DotProduct; Probability Filtration, FiniteLebesgue,
-    LebesgueExpectation, ProbabilityMeasure; Measure MeasurableSelect,
-    Integrable, MeasurableConst, MeasurableReal, Measure, Borel, MeasurableMap,
-    SigmaAlgebra; Numbers Linarith; Reals Axioms, Derived, Ring, Order,
-    Inequalities; Hierarchy Operations, Notations, Orders, HPropLattice,
-    Subsets, FinInduction, FinNat, FinSeq, FinSets; Combinatorics
-    FiniteTypes; HoTT Basics, Types, ExcludedMiddle, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

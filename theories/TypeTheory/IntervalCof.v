@@ -23,10 +23,6 @@
     3. The ends
 
     Layer: TypeTheory.
-    Dependencies: PresheafCofType, KanFamily, CubicalSet, CubeCofibration,
-    CubeSieve, CartesianCube, PresheafCwF, PresheafTypes; Categories
-    Category, Functor, NaturalTransformation, Presheaf, Elements,
-    Yoneda, RelativeKleisli; Hierarchy FinSets; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

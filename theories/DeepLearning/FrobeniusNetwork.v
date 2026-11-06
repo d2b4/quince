@@ -27,16 +27,6 @@
     4. The theorem
 
     Layer: DeepLearning.
-    Dependencies: DeepLearning FrobeniusLayer, FrobeniusPeel, Feedforward; Learning
-    SignAverage, RademacherSet, RademacherSetOps, RademacherLinear,
-    SignBoundedDiff; Probability FiniteSpace, Expectation; Analysis Exp,
-    Ln, Sqrt, Young, ConvexFunction; Topology InnerNorm; LinearAlgebra
-    DotProduct, EuclideanNorm; Algebra Module, FreeModule;
-    Combinatorics FiniteSum, FiniteSumRing, ListSum; Reals Axioms,
-    Derived, Ring, Order, Inequalities, Abs, Pow, Completeness; Numbers
-    Linarith; Hierarchy FinSets, Operations, Notations, CompleteField,
-    HPropLattice, Subsets; HoTT Basics, Types, Truncations.Core,
-    ExcludedMiddle, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

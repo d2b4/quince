@@ -15,10 +15,6 @@
     2. Rectangles
 
     Layer: Measure.
-    Dependencies: SigmaAlgebra, MeasurableMap, ExtendedReal, ExtendedSup,
-    Measure, MeasurableExtended, Integral, ProductSigma, ProductMeasure,
-    SigmaFinite; Hierarchy Operations, Notations, HPropLattice, Subsets;
-    HoTT Basics, Types, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

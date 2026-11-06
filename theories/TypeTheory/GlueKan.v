@@ -20,13 +20,6 @@
     3. The Kan structure
 
     Layer: TypeTheory.
-    Dependencies: GlueIcom, GlueIcomProblem, GlueWeakAt, GlueEquivStr,
-    GlueUnglueNat, PresheafGlueAction, PresheafPartialMap,
-    PresheafCofType, KanPathRead, KanCapRead, KanPiApp, KanFill,
-    KanStructure, KanFamily, CubeCofibration, CubeSieve, CartesianCube,
-    PresheafPiData, PresheafCwF, PresheafTypes, CwF; Categories
-    Category, Functor, NaturalTransformation, Presheaf, Elements, Yoneda;
-    HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

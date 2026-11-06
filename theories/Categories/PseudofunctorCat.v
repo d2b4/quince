@@ -22,9 +22,6 @@
     3. A functor into [Cat] as a pseudofunctor
 
     Layer: Categories.
-    Dependencies: Category, Functor, NaturalTransformation,
-    FunctorCategory, FunctorPath, Iso, CatPrecategory, FunctorUnitors,
-    Pseudofunctor; HoTT Basics, Types.
 
     License: BSD 2-clause (Coq-HoTT); the notice is kept verbatim in
     docs/sources/licenses/Coq-HoTT.md. *)

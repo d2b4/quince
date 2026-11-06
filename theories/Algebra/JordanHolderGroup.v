@@ -17,10 +17,6 @@
     2. Composition series and the theorem
 
     Layer: Algebra.
-    Dependencies: Subgroup, NormalSubgroup, SylowSet, SubgroupLattice,
-    MaximalNormal, JordanHolderLattice, CompositionSeries, JordanHolder;
-    Hierarchy Operations, Notations, Monoid, AlgebraStructures;
-    Combinatorics FiniteTypes; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

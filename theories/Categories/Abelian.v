@@ -24,9 +24,6 @@
     4. The opposite; the one-object precategory
 
     Layer: Categories.
-    Dependencies: Category, Iso, ZeroObject, MonicEpi, Kernel, Cokernel,
-    Preadditive, DirectSum, Additive; Hierarchy Operations, Notations;
-    HoTT Basics, Types.
 
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)

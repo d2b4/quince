@@ -23,13 +23,6 @@
     4. Uniqueness and the Jacobian
 
     Layer: Analysis.
-    Dependencies: VectorBounds, FrechetDerivative, Sequences,
-    FunctionLimits, Derivatives; Reals Axioms, Derived, Ring, Order,
-    Inequalities, Abs, AbsTriangle, Dist, MinMax; Algebra Module,
-    ModuleHom, FreeModule, Matrix, MatrixRing; LinearAlgebra DotProduct,
-    EuclideanNorm; Hierarchy Operations, Notations, Orders,
-    OrderedSquares, FinSets; Numbers Linarith; HoTT Basics, Types,
-    Truncations.
 
     License: MIT (this repository's LICENSE). Original. *)
 

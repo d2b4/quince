@@ -19,10 +19,6 @@
     3. Urysohn's lemma for metric spaces
 
     Layer: Topology.
-    Dependencies: Space, Compact, Metric, RealMetric, RealContinuous,
-    RealContinuousMult, DistSet; Numbers Linarith; Reals Axioms,
-    Derived, Ring, Order, Inequalities, Dist; Hierarchy Operations, Notations,
-    Subsets; HoTT Basics, Types, Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

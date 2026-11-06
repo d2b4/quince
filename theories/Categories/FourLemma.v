@@ -24,9 +24,6 @@
     2. The epi four lemma
 
     Layer: Categories.
-    Dependencies: Category, MonicEpi, Preadditive, Additive, Abelian,
-    Exact, WildCore, WildPaths, WildPreCategory, WildAbEpiStable,
-    WildFourLemma, AbelianEpiStable; HoTT Basics.
 
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)

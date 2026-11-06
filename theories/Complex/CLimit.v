@@ -21,9 +21,6 @@
     5. Continuity and composition; shifting the point to [0]
 
     Layer: Complex.
-    Dependencies: Analysis Complex, ComplexModulus, Sequences; Reals Axioms,
-    Derived, Ring, Inequalities, Abs, MinMax; Numbers Linarith; Hierarchy
-    Notations; Algebra CRingTactic; HoTT Basics, Truncations.
 
     License: MIT (this repository's LICENSE). *)
 

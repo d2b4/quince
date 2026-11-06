@@ -28,11 +28,6 @@
     5. The reals
 
     Layer: Topology.
-    Dependencies: Metric; LinearAlgebra InnerProduct, InnerProductNorm;
-    Analysis Sqrt; Algebra Module; Combinatorics ListSum; Reals Axioms,
-    Ring, Order, Inequalities, Abs, AbsTriangle, Dist; Hierarchy
-    Operations, Notations, Orders, Monoid, OrderedSquares, FinSets; HoTT
-    Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -22,10 +22,6 @@
     4. Examples
 
     Layer: SyntheticHomotopy.
-    Dependencies: Hierarchy Suspension; SyntheticHomotopy
-    SuspensionFunctor, BlakersMasseyGBM, JoinCore, JoinTrunc; HoTT
-    Basics, Types, HFiber, Colimits (Pushout, SpanPushout),
-    Limits.Pullback, Truncations (Core, Connectedness).
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

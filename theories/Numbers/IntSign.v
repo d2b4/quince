@@ -12,8 +12,6 @@
     4. Cancellation, antisymmetry, strictness
 
     Layer: Numbers.
-    Dependencies: Int, IntOrder, Hierarchy Operations, Notations, HoTT
-    Basics, Types, Spaces.Int.
 
     License: MIT (this repository's LICENSE). Original. *)
 

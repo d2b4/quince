@@ -21,10 +21,6 @@
     5. Examples
 
     Layer: Tensor.
-    Dependencies: Multilinear; LinearAlgebra Determinant, PermSum;
-    Algebra Transpositions, SubgroupGenerated, Subgroup, SymmetricGroup,
-    Sign, Matrix, FreeModule, Module; Hierarchy Operations, Notations,
-    Monoid, Ring, FinSets, Update; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

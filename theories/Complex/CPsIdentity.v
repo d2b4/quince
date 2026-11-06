@@ -18,8 +18,6 @@
     4. Uniqueness of the coefficients
 
     Layer: Complex/ (above Analysis/).
-    Dependencies: Analysis/ComplexPowerSeries, Radius, PowLimit, MinMax;
-    Complex/CSeriesAlgebra, CPowerDerivative, CAnalyticDeriv.
 
     License: MIT (this repository's LICENSE). *)
 

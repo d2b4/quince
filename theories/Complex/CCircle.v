@@ -21,8 +21,6 @@
     5. No primitive
 
     Layer: Complex/ (above Analysis/).
-    Dependencies: Analysis/TrigDerivative, TrigIdentities, Tan, Pi,
-    Complex/CDerivativeRational, CPathPrimitive.
 
     License: MIT (this repository's LICENSE). *)
 

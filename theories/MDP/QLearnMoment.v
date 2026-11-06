@@ -24,18 +24,6 @@
     3. Examples
 
     Layer: MDP.
-    Dependencies: QLearnNoise, QLearnIterates, QValues, PmfSelect,
-    PmfExpectation, Pmf; Probability CondExpIndependent, Filtration,
-    LebesgueExpectation, ProbabilityMeasure; Measure CondExpPosL2,
-    CondExpPos, CondExpPosExists, CondExpL2, L2Sub, LpSpace,
-    LpIntegrable, IndicatorReal, AlmostEverywhere, MeasurableReal,
-    MeasurableSelect, ExtendedSeries, ExtendedReal, Measure, Borel,
-    MeasurableMap, SigmaAlgebra; Combinatorics ListSum, FiniteSum,
-    FiniteTypes; Numbers Linarith; Reals Axioms, Derived, Ring, Order,
-    Inequalities, Abs, AbsTriangle; Hierarchy Operations, Notations,
-    Orders, HPropLattice, Subsets, Projective, FinInduction, FinNat,
-    FinSeq, FinSets; HoTT Basics, Types, Truncations, ExcludedMiddle,
-    Spaces.Nat.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)

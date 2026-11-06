@@ -23,12 +23,6 @@
     3. Examples
 
     Layer: Differential.
-    Dependencies: Analysis FrechetDerivative, DirectionalDerivative,
-    VecChainRule, OpenVec, OpenSubsets, ContinuityVec; LinearAlgebra
-    DotProduct, Determinant, DetInvertible, SymmetricIdempotent; Algebra
-    ModuleHom, FreeModule, Matrix, MatrixRing; Reals Axioms; Hierarchy
-    Operations, Notations; HoTT Basics, Types, Truncations,
-    ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -27,13 +27,6 @@
     4. Examples
 
     Layer: Statistics.
-    Dependencies: Measure IntegralAE, AlmostEverywhere, IntegralLinear,
-    Integrable, Integral, MeasurableReal, MeasurableExtended, Measure, ExtendedReal,
-    ExtendedArith, ExtendedSeries, IntegralScaling, Borel,
-    MeasurableMap, SigmaAlgebra; Analysis Ln, Exp, Sqrt, ExpDerivative;
-    Reals Axioms, Derived, Ring, Order, Inequalities, Abs, MinMax;
-    Numbers Linarith; Hierarchy Operations, Notations, OrderedSquares; HoTT Basics,
-    Types, Truncations.Core, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -19,12 +19,6 @@
     2. Products and composition
 
     Layer: Differential.
-    Dependencies: CkOn; Analysis ContinuityVec, OpenSubsets, OpenVec,
-    PartialIncrement, Gradient, DirectionalDerivative, FrechetDerivative,
-    Derivatives; LinearAlgebra DotProduct; Algebra Module, FreeModule;
-    Combinatorics ListSum, FiniteTypes, FiniteDecidable; Reals Axioms,
-    Ring; Hierarchy FinSets, Operations, Notations; HoTT Basics, Types,
-    Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

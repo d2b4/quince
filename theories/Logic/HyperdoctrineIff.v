@@ -20,9 +20,6 @@
     3. Examples
 
     Layer: Logic.
-    Dependencies: Tripos, HyperdoctrineLaws, Hyperdoctrine,
-    HeytingPreorder; Categories Category, BinProduct; Hierarchy
-    Operations, Notations, Orders, Heyting; HoTT Basics, Types.Bool.
 
     License: MIT (this repository's LICENSE). Original. *)
 

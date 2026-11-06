@@ -16,9 +16,6 @@
     2. The record [cuts_model]
 
     Layer: Numbers.
-    Dependencies: Cuts, CutsRing, CutsField, CutsComplete; Hierarchy
-    Operations, Notations, OrderedRing, CompleteField; HoTT Basics,
-    Types, Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

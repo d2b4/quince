@@ -22,13 +22,6 @@
     2. Theorem 7.2, for the pseudo-regret
 
     Layer: Learning.
-    Dependencies: UCBRegret, UCBCounts, UCB, ExploreCommit; Probability
-    FiniteLebesgue, SubGaussian, Independence, LebesgueExpectation,
-    ProbabilityMeasure; Measure IntegralLinear, MeasurableMap, Borel,
-    SigmaAlgebra; Analysis Ln, Sqrt; Combinatorics FiniteSum, FiniteSumRing, ListSum; Reals
-    Axioms, Derived, Ring, Order, Inequalities, Archimedean; Numbers
-    Linarith; Hierarchy FinSets, Operations, Notations; HoTT Basics,
-    Types, ExcludedMiddle, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -14,10 +14,6 @@
     4. Mirrored forms
 
     Layer: Numbers.
-    Dependencies: Rationals, RationalsRing, RationalsOrder,
-    RationalsOrderedField, RationalsTactic, RationalsMinMax, Linarith,
-    Cuts, CutsAdd, CutsAddLaws, CutsBox, CutsMult, CutsSep, Hierarchy
-    Operations, Notations; HoTT Basics, Types, Truncations.
 
     License: MIT (this repository's LICENSE). *)
 

@@ -21,14 +21,6 @@
     3. The approximate intermediate value theorem
 
     Layer: Numbers.
-    Dependencies: Rationals,
-    RationalsOrder, RationalsOrderedField, RationalsTactic,
-    RationalsArchimedean, RationalsMinMax, RationalsConstructive,
-    OfQConstructive, QPos, ConstructiveReals, ApproxIVTSteps; Hierarchy
-    Operations, Notations, Orders, Apartness, Monoid, Group, Ring, ApartRing,
-    PseudoOrder, PseudoOrderedRing, LatticeOfOrder,
-    ConstructiveOrderedField, OrderedRing, OrderedField; HoTT Basics,
-    Types, Truncations.
 
     License: MIT (this repository's LICENSE). Original. *)
 

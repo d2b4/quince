@@ -17,8 +17,6 @@
     2. Leastness and monotonicity
 
     Layer: Measure.
-    Dependencies: SigmaAlgebra; Hierarchy Operations, Notations,
-    HPropLattice, CompleteLattice, Subsets; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

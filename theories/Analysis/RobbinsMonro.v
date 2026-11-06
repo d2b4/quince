@@ -26,9 +26,6 @@
     3. Examples
 
     Layer: Analysis.
-    Dependencies: Numbers Linarith; Reals Axioms, Derived, Ring, Order,
-    Inequalities, Abs, AbsTriangle, MinMax; Hierarchy Operations,
-    Notations; HoTT Basics.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)

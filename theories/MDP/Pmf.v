@@ -24,9 +24,6 @@
     4. Return, bind and the monad laws
 
     Layer: MDP.
-    Dependencies: Combinatorics ListSum, ListSumMap; Reals
-    Axioms, Derived, Ring, Order, Inequalities; Hierarchy Operations,
-    Notations, Orders, List, ListPairs; HoTT Basics, Types.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)

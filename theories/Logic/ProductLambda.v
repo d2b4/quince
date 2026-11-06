@@ -22,8 +22,6 @@
     5. The functor laws of renaming
 
     Layer: Logic.
-    Dependencies: TypeTheory FreeSCwF; Hierarchy List; HoTT Basics,
-    Types, Universes.HSet.
 
     License: MIT (this repository's LICENSE). Original. *)
 

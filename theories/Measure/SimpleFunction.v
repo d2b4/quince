@@ -18,12 +18,6 @@
     3. Simple functions
 
     Layer: Measure.
-    Dependencies: ExtendedArith, MeasurableExtended, MeasurableReal,
-    RealDense, SigmaAlgebra, Borel, MeasurableMap, ExtendedReal,
-    ExtendedSeries; Numbers Linarith; Reals Axioms, Derived, Order,
-    Inequalities, Archimedean, MinMax; Hierarchy Operations, Notations,
-    Orders, HPropLattice, CompleteLattice, Subsets; HoTT Basics, Types,
-    Truncations, ExcludedMiddle, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -19,9 +19,6 @@
     2. The strict morphism
 
     Layer: TypeTheory.
-    Dependencies: CwF, CwFMorphism, CwFTransport, FreeSCwF, SimpleTypes,
-    SimpleLambda, SimpleLambdaQuot, LambdaCwF; Categories Category,
-    Functor, Elements; Hierarchy List; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

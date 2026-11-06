@@ -20,12 +20,6 @@
     3. Separable data
 
     Layer: DeepLearning.
-    Dependencies: DeepLearning Sigmoidal; Analysis Exp, Ln, Derivatives,
-    ChainRule, ExpDerivative, LnDerivative, Gradient, GradientProduct;
-    LinearAlgebra DotProduct; Combinatorics ListSum, FiniteSumRing;
-    Algebra Module, FreeModule; Reals Axioms, Derived, Ring, Order,
-    Inequalities; Numbers Linarith; Hierarchy FinSets, Operations,
-    Notations; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

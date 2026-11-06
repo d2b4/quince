@@ -1,2 +1,0 @@
-standards: theories/Topology/Space.v header's HoTT dependencies name modules the file does not depend on: Spaces.Finite, Hierarchy List
-exit 1

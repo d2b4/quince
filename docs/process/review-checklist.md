@@ -18,6 +18,8 @@ Before a commit to `main`:
   structure is an `IsX` class over an explicit carrier
   (`docs/standards/hierarchy.md`), and no import names a declaration
   above the kernel line (`docs/standards/kernel.md`).
+- Each new or changed `.v` file imports exactly what it uses
+  (`docs/standards/imports-and-layers.md`).
 - The concept map node the change fills has its state updated.
 - The commit touches the `.v` file, its ledger row, and the concept map
   together.

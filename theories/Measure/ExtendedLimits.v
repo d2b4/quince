@@ -17,12 +17,6 @@
     2. Lower limits of real sequences
 
     Layer: Measure.
-    Dependencies: ExtendedArith, IntegralScaling, LebesgueHalfLine,
-    SimpleRep, SimpleFunction, MeasurableExtended, ExtendedSupSet,
-    ExtendedScaling, ExtendedReal, ExtendedSup, ExtendedSeries; Analysis
-    Sequences, LimitOrder; Numbers Linarith; Reals Axioms, Derived, Ring,
-    Order, Inequalities, Abs, Dist; Hierarchy Operations, Notations, Orders;
-    HoTT Basics, Types, Truncations, ExcludedMiddle, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 
@@ -33,7 +27,7 @@ From Quince.Analysis Require Import Sequences LimitOrder.
 From Quince.Numbers Require Import Linarith.
 From Quince.Measure Require Import ExtendedArith ExtendedReal ExtendedSup ExtendedSeries
   ExtendedSupSet ExtendedScaling MeasurableExtended SimpleFunction SimpleRep
-  LebesgueHalfLine IntegralScaling.
+  IntegralScaling.
 
 Local Open Scope hierarchy_scope.
 

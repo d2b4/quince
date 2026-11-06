@@ -24,14 +24,6 @@
     3. Examples
 
     Layer: Statistics.
-    Dependencies: Statistics LevyUniqueness, CharFnNormal,
-    CharacteristicFunction; Probability NormalAffine, DensityMeasure,
-    NormalDensity, Density, DistributionFunction, Independence,
-    LebesgueExpectation, RandomVariable, ProbabilityMeasure; Measure
-    MeasurableReal, Borel, MeasurableMap, SigmaAlgebra; Analysis
-    TrigIdentities, TrigBounds, TrigSeries, Complex, Exp, Sqrt; Reals
-    Axioms, Derived, Ring, Order, Inequalities; Hierarchy Operations,
-    Notations, Projective; HoTT Basics, Types, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

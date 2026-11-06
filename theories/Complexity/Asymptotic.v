@@ -24,10 +24,6 @@
     5. Composition on the inside
 
     Layer: Complexity.
-    Dependencies: Topology Filter, FilterConstructions; Numbers Linarith; Reals
-    Axioms, Derived, Ring, Order, Inequalities, Abs, AbsTriangle, MinMax, Pow;
-    Hierarchy Operations, Notations; HoTT Basics, Types, Truncations,
-    Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

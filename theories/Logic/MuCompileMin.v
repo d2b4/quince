@@ -23,10 +23,6 @@
     3. Minimisation
 
     Layer: Logic.
-    Dependencies: Hierarchy List, ListLength, Update, FinSets, FinNat,
-    FinSnoc; Combinatorics GraphPaths; Logic Minsky, MinskySubcode,
-    MinskyGadgets, MinskyLoop, MuRecursive, MuCompile, MuCompileComp,
-    MuCompileRec; HoTT Basics, Types, Truncations.Core, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

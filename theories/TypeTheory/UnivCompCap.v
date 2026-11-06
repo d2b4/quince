@@ -24,11 +24,6 @@
     3. Its agreement with the tube and with the cap
 
     Layer: TypeTheory.
-    Dependencies: UnivCompGlue, UnivCompType, UnivPartial, KanCoe,
-    FibUniverse, KanStructure, KanFamily, PresheafPiData,
-    PresheafCofType, PresheafTypes, CubeCofibration, CubeSieve,
-    CartesianCube; Categories Category, Functor, NaturalTransformation,
-    Presheaf, Elements, Yoneda; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

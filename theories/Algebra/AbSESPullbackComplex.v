@@ -18,13 +18,6 @@
     3. Along a complex
 
     Layer: Algebra.
-    Dependencies: GroupHom, Biproduct, GroupPullback, AbPullback,
-    AbGroupPath, AbSES, AbSESPath, AbSESWild, AbSESPathData,
-    AbSESMorphism, AbSESPullback, AbSESPullbackFunctor,
-    AbSESPullbackLaws; Categories WildCore, WildBasepointFunctor,
-    WildNatTrans, WildNatEquiv; Hierarchy Operations, Notations, Monoid,
-    Group, AlgebraStructures; HoTT Basics, Types, Pointed.Core,
-    Homotopy.ExactSequence.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

@@ -17,9 +17,6 @@
     3. Examples
 
     Layer: Tensor.
-    Dependencies: TensorFunctor, TensorRec, TensorProduct; Algebra
-    Bilinear, ModuleHom, Module; Hierarchy Operations, Notations, Monoid,
-    Ring; HoTT Basics, Types.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

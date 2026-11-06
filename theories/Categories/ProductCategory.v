@@ -20,7 +20,6 @@
     3. Projections and families of functors
 
     Layer: Categories.
-    Dependencies: Category, Functor; HoTT Basics, Types.
 
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)

@@ -21,10 +21,6 @@
     3. The exterior derivative
 
     Layer: Differential.
-    Dependencies: HalfSpace, HalfJacobian, Forms, FormSums, ExtDeriv; Analysis OpenVec,
-    PartialIncrement; LinearAlgebra DotProduct; Algebra FreeModule; Numbers Linarith;
-    Reals Axioms, MinMax; Hierarchy List, FinSets, Notations; HoTT Basics,
-    ExcludedMiddle, Truncations.Core, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

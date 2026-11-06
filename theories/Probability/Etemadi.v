@@ -14,14 +14,6 @@
     2. The law
 
     Layer: Probability.
-    Dependencies: EtemadiNonneg, LebesgueExpectation, IndependentSimple,
-    Independence, RandomVariable, ProbabilityMeasure; Measure
-    Integrable, MeasurableReal, Measure, Borel, MeasurableMap,
-    SigmaAlgebra; Analysis LimitAlgebra, Sequences; Numbers Linarith;
-    Reals Axioms, Ring, Order, Inequalities, Abs, MinMax, Parts;
-    Hierarchy Operations, Notations, Orders, HPropLattice, Subsets,
-    RangeSum; HoTT Basics, Types, Truncations.Core, ExcludedMiddle,
-    Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

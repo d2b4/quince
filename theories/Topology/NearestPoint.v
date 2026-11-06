@@ -21,12 +21,6 @@
     2. The angle at a nearest point
 
     Layer: Topology.
-    Dependencies: Metric, InnerNorm, Parallelogram; LinearAlgebra InnerProduct;
-    Analysis Sequences; Algebra Module, Convex; Numbers Linarith;
-    Reals Axioms, Derived,
-    Ring, Order, Inequalities; Hierarchy Operations, Notations, Orders,
-    Monoid, Ring, Field, OrderedRing, OrderedField, OrderedSquares; HoTT
-    Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -15,12 +15,6 @@
     2. The tilted second moment and its integrability
 
     Layer: Statistics.
-    Dependencies: Statistics CramerUpper; Probability ProbabilityMeasure,
-    LebesgueExpectation, MarkovIntegral; Measure SigmaAlgebra,
-    MeasurableMap, Borel, MeasurableReal, Integrable; Analysis Exp,
-    InfiniteProduct, ExpPolyDecay; Numbers Linarith; Reals Axioms, Derived, Ring, Order,
-    Inequalities, Abs, AbsTriangle; Hierarchy Operations, Notations,
-    RangeSum; HoTT Basics, Types, ExcludedMiddle, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

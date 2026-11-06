@@ -14,10 +14,6 @@
     2. Examples
 
     Layer: Measure.
-    Dependencies: MeasurableReal, Borel, MeasurableMap, SigmaAlgebra;
-    Reals Axioms, Derived, Ring; Hierarchy Operations, Notations,
-    Orders, HPropLattice, Subsets, Fin; Combinatorics ListSum; HoTT
-    Basics, Types, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

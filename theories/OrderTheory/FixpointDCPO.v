@@ -9,8 +9,6 @@
     2. The DCPO of fixpoints [fixpoint_dcpo]
 
     Layer: OrderTheory.
-    Dependencies: Preorders, DirectedSets, DCPOs, ScottContinuous,
-    ScottContinuousMaps, SubDCPO, HoTT Basics, Types, Truncations.
 
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)

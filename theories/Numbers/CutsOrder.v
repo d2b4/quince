@@ -15,9 +15,6 @@
     3. Rational cuts
 
     Layer: Numbers.
-    Dependencies: Rationals, RationalsOrderedField,
-    RationalsTactic, RationalsMinMax, Cuts, CutsSep, Hierarchy
-    Operations, Notations; HoTT Basics, Types, Truncations.
 
     License: MIT (this repository's LICENSE). *)
 

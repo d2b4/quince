@@ -18,8 +18,6 @@
     3. The directed set of a summand and its supremum [sum_lub]
 
     Layer: OrderTheory.
-    Dependencies: DirectedSets, DCPOs, SumPreorder, HoTT Basics, Types,
-    Truncations.
 
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)

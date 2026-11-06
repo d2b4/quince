@@ -1,3 +1,3 @@
 (** Wrong license.
-    Layer: Numbers. Dependencies: none.
+    Layer: Numbers.
     License: GPL-3.0 *)

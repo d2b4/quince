@@ -21,9 +21,6 @@
     4. Agreement with the kernel's truncation
 
     Layer: SyntheticHomotopy.
-    Dependencies: SyntheticHomotopy JoinCore, JoinEmpty, Diagram,
-    DiagramShapes, Colimit, SequentialColimit; HoTT Basics, Types,
-    Truncations.Core.
 
     License: BSD 2-clause; adapted from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

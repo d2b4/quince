@@ -14,13 +14,6 @@
     statement, whose proof the PDF leaves blank.
 
     Layer: Statistics.
-    Dependencies: Statistics NeymanPearsonSize, NeymanPearson; Measure
-    IndicatorReal, IntegralLinear, Integrable, Measure, ExtendedReal, Borel,
-    MeasurableMap, SigmaAlgebra; Analysis Sequences, LimitOrder; Numbers
-    Linarith; Reals Axioms, Derived, Ring, Order, Inequalities,
-    Completeness, Archimedean; Hierarchy Operations, Notations,
-    DecField; HoTT Basics, Types, Truncations.Core, ExcludedMiddle,
-    Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

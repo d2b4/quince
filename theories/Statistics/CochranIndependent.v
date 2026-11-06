@@ -25,17 +25,6 @@
     3. Independence
 
     Layer: Statistics.
-    Dependencies: Statistics CochranBasis, GaussianOrthogonal,
-    GaussianVector, JointDensity; Probability IndependentGroup,
-    Independence, ProbabilityMeasure, RandomVariable, NormalDensity,
-    DensityMeasure;
-    Measure MeasurableConst, MeasurableReal, MeasurableMap, Borel,
-    VecSigma, SigmaAlgebra; LinearAlgebra Symmetric, Semidefinite, DotProduct,
-    Householder, RankNullity; Algebra FreeModule, Matrix, MatrixRing,
-    MatrixTranspose, PairSums; Combinatorics ListSum, FiniteSum; Reals
-    Axioms, Derived, Ring, Order, Inequalities; Hierarchy Fin, FinNat, Operations, Notations,
-    Monoid, Ring, Subsets, Projective; HoTT Basics, Types, Truncations,
-    ExcludedMiddle, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

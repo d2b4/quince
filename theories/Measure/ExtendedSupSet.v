@@ -17,9 +17,6 @@
     3. Infima and lower limits of sequences
 
     Layer: Measure.
-    Dependencies: ExtendedReal, ExtendedSup; Reals Axioms, Derived, Order,
-    Completeness; Hierarchy Operations, Notations, Orders; HoTT Basics,
-    Types, Truncations, ExcludedMiddle, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

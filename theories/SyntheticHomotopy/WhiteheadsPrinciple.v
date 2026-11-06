@@ -22,9 +22,6 @@
     3. Truncated Whitehead's principle (8.8.3)
 
     Layer: SyntheticHomotopy.
-    Dependencies: Hierarchy PointedTrunc, PointedMap; SyntheticHomotopy
-    LoopsFunctor, HomotopyGroup; Algebra OoGroup; HoTT Basics, Types,
-    Pointed, HFiber, Truncations.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

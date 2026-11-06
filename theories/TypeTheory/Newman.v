@@ -27,8 +27,6 @@
     5. Subtracting two decides parity
 
     Layer: TypeTheory.
-    Dependencies: Combinatorics GraphPaths; OrderTheory WellFounded;
-    TypeTheory Rewriting, NormalForm; HoTT Basics, Types, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

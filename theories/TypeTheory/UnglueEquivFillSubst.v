@@ -22,16 +22,6 @@
     2. The glued element
 
     Layer: TypeTheory.
-    Dependencies: UnglueEquivFamSubst, UnglueEquivGlue, UnglueEquivFill,
-    UnglueEquivFam, GlueWeakSubst, GlueValueSubst, KanFillSubst, KanFillValue,
-    KanAdjustSubst, KanCapRead, KanFill, GlueInMor, GlueFamPartial,
-    PresheafGlueSubst, PresheafPartialMapSubst, PresheafPartialSubst, GlueDataSubst,
-    GlueEquivSubst, GlueEquivStr, GlueUnglueNat, PresheafGlueAction,
-    PresheafGlueFibre, PresheafPartialMap, PresheafCofType, KanSubst,
-    KanPiApp, KanStructure, KanFamily, CubeCofibration, CubeSieve,
-    CartesianCube, PresheafPiData, PresheafCwF, PresheafTypes, CwF;
-    Categories Category, Functor, NaturalTransformation, Presheaf,
-    Elements, Yoneda; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

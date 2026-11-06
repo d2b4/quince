@@ -39,8 +39,6 @@
     5. Pointed sets
 
     Layer: Categories.
-    Dependencies: Category, Iso, Univalent, SigmaCategory,
-    SigmaUnivalent; HoTT Basics, Types, Universes.HSet.
 
     License: BSD 2-clause (Coq-HoTT); the notice is kept verbatim in
     docs/sources/licenses/Coq-HoTT.md. *)

@@ -16,10 +16,6 @@
     3. The half-space as a manifold with boundary
 
     Layer: Differential.
-    Dependencies: CkOn, SmoothOn, Chart, HalfSpace; Topology Space, Subspace;
-    Analysis OpenVec; LinearAlgebra DotProduct; Algebra FreeModule; Reals Axioms,
-    Derived, Ring, Inequalities; Hierarchy FinSets, Operations, Notations, Subsets; HoTT Basics,
-    Types, Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

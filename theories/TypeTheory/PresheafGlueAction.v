@@ -20,11 +20,6 @@
     2. The action of the Glue fibres
 
     Layer: TypeTheory.
-    Dependencies: CwF, PresheafTypes, PresheafCwF, PresheafPiData,
-    PresheafPi, CartesianCube, CubeSieve, KanPiApp, PresheafCofType,
-    PresheafPartialMap, PresheafPartialMapNat, PresheafGlueFibre;
-    Categories Category, Functor, NaturalTransformation, Presheaf,
-    Elements, Yoneda; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

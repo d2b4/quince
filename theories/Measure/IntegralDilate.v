@@ -25,13 +25,6 @@
     3. Examples
 
     Layer: Measure.
-    Dependencies: LebesgueTranslate, ExtendedReal, SigmaAlgebra,
-    MeasurableMap, Borel, MeasurableReal, MeasurableExtended, Measure,
-    Integral, Integrable, IntegralScaling,
-    ChangeOfVariables, LebesgueBorel; Analysis Continuity; Topology
-    CompactInterval; Reals Axioms, Derived, Ring, Order, Abs, AbsTriangle;
-    Hierarchy Operations, Notations, Subsets, HPropLattice, Projective;
-    HoTT Basics, Types, Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

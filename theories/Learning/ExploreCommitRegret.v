@@ -29,15 +29,6 @@
     3. Committing by [fin_argmax]
 
     Layer: Learning.
-    Dependencies: MeasurableArgmax, ExploreCommit; Probability SubGaussian,
-    Hoeffding, Independence, MarkovIntegral, LebesgueExpectation,
-    ProbabilityMeasure; Measure IndicatorReal, MeasureMonotone,
-    MeasurableReal, Integrable, Borel, MeasurableMap, SigmaAlgebra; Analysis
-    Exp, FiniteArgmax; Combinatorics FiniteSum, FiniteSumRing, ListSum;
-    Reals Axioms, Derived, Ring, Order, Inequalities, Archimedean; Numbers
-    Linarith; Hierarchy FinSets, RangeSum, Operations, Notations,
-    HPropLattice, Subsets; HoTT Basics, Types, Truncations, ExcludedMiddle,
-    Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -29,9 +29,6 @@
     4. Self loops, registers and recognisable relations
 
     Layer: Logic.
-    Dependencies: Hierarchy List, ListLength, Update; Combinatorics
-    GraphPaths; Logic DioLogic; HoTT Basics, Types, Types.Option,
-    Truncations.Core, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

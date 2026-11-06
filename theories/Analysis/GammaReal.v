@@ -21,13 +21,6 @@
     3. The Gamma function
 
     Layer: Analysis.
-    Dependencies: Exp, Ln, Rpower, Continuity, Derivatives, TaylorPoly,
-    Integral,
-    IntegralLinear, IntegralContinuous, Improper, ImproperComparison,
-    ImproperLeft, ImproperShift, ImproperExp, ImproperPower, GammaNat;
-    Numbers Linarith; Reals Axioms, Derived, Ring, Order, Inequalities, Pow;
-    Hierarchy Operations, Notations, Orders; HoTT Basics,
-    Types, Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

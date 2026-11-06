@@ -24,8 +24,6 @@
     6. Examples: [Empty], [Unit], [nat]
 
     Layer: OrderTheory.
-    Dependencies: WellFounded, Hierarchy Operations, Notations, Orders,
-    HoTT Basics, Types, Spaces.Nat.
 
     License: BSD 2-clause, derived from Coq-HoTT; notice in
     docs/sources/licenses/Coq-HoTT.md. *)

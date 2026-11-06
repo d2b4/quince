@@ -19,8 +19,6 @@
     3. Stability under substitution
 
     Layer: TypeTheory.
-    Dependencies: SimpleTypes, SimpleLambda, SimpleLambdaSubst,
-    FreeSCwF; Hierarchy List; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -25,8 +25,6 @@
     4. Hom-types are wild 1-groupoids
 
     Layer: Categories.
-    Dependencies: Categories Category, WildCore, WildInitialTerminal,
-    WildStrong, WildGroupoid; HoTT Basics.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

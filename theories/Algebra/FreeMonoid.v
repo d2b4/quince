@@ -22,8 +22,6 @@
     4. Free monoids on maps
 
     Layer: Algebra.
-    Dependencies: Hierarchy Operations, Notations, Monoid,
-    AlgebraStructures, List; HoTT Basics, Types.
 
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)

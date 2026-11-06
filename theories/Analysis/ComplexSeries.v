@@ -18,11 +18,6 @@
     4. Powers
 
     Layer: Analysis.
-    Dependencies: Complex, ComplexModulus, ComplexCauchy, Sequences,
-    LimitAlgebra, Series, AbsoluteSeries; Reals Axioms, Derived, Ring, Order,
-    Inequalities, Abs, Pow, Sum; Numbers Linarith; Hierarchy
-    Operations, Notations, RangeSum, Power; HoTT Basics,
-    Types, Truncations, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). *)
 

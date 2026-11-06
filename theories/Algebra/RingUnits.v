@@ -13,9 +13,6 @@
     3. Examples
 
     Layer: Algebra.
-    Dependencies: CRingTactic; Numbers Int; Hierarchy Operations,
-    Notations, Monoid, Ring, Power; HoTT Basics, Types, Spaces.Nat,
-    Spaces.Int.
 
     License: MIT (this repository's LICENSE). Original. *)
 

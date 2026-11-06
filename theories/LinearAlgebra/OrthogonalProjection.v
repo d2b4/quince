@@ -29,11 +29,6 @@
     4. Over the two-element field
 
     Layer: LinearAlgebra.
-    Dependencies: VectorSpace, DotProduct, EuclideanNorm, GramSchmidt;
-    Algebra Subgroup, Module, Submodule, FreeModule, FreeModuleRec,
-    CRingTactic; Combinatorics ListSum; Hierarchy Operations, Notations,
-    Monoid, Ring, Field, OrderedRing, FinSets; HoTT Basics, Types,
-    Truncations.
 
     License: MIT (this repository's LICENSE). Original. *)
 

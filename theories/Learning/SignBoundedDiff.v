@@ -26,14 +26,6 @@
     3. The choice of [λ]
 
     Layer: Learning.
-    Dependencies: Learning SignAverage, RademacherContract,
-    RademacherLinear, RademacherMassart; Probability FiniteSpace,
-    Expectation; Topology InnerNorm; LinearAlgebra DotProduct,
-    EuclideanNorm; Algebra Module, FreeModule; Analysis Exp, Ln, Sqrt;
-    Combinatorics FiniteSum, FiniteSumRing, FiniteSumTypes, ListSum;
-    Reals Axioms, Derived, Ring, Order, Inequalities, Abs, AbsTriangle,
-    Archimedean; Numbers Linarith; Hierarchy FinSets, Operations,
-    Notations; HoTT Basics, Types, ExcludedMiddle, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

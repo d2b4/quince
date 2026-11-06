@@ -16,10 +16,6 @@
     2. Networks
 
     Layer: DeepLearning.
-    Dependencies: ReluPiecewiseLinear, PiecewiseLinear, Feedforward;
-    Tensor AffineLayer; Algebra FreeModule, Matrix, MatrixRing;
-    Combinatorics ListSum; Reals Axioms; Hierarchy List, ListLength,
-    FinSets, Operations, Notations; HoTT Basics, Types, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

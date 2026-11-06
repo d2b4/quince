@@ -16,7 +16,6 @@
     2. The Kneser Lemma
 
     Layer: Complex/ (above Analysis/).
-    Dependencies: Complex/KneserMain, KneserTop, CPolySum, CRoot.
 
     License: MIT (this repository's LICENSE). *)
 

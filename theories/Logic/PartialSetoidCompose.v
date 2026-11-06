@@ -29,10 +29,6 @@
     4. Examples
 
     Layer: Logic.
-    Dependencies: PartialSetoidMorphism, PartialSetoid,
-    HyperdoctrineLaws, Hyperdoctrine, HeytingPreorder, ExtensionSquare,
-    FinitePowers, Subobject; Categories Category, Terminal, BinProduct;
-    Hierarchy Operations, Notations, Orders; HoTT Basics, Types.
 
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)

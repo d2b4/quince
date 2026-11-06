@@ -25,13 +25,6 @@
     4. Examples
 
     Layer: Logic.
-    Dependencies: Syntax, RegularSyntax, RegularCalculus,
-    RegularDerived, RegularBlock, RegularFunctional, RegularCompose,
-    RegularLaws, RegularSynCat, RegularTerminal, RegularProduct,
-    RegularPullback, RegularCover, RegularCoverEpi, RegularEpi,
-    Subobject; Categories Category, Equalizer, Coequalizer; TypeTheory
-    Binding, Substitution; Hierarchy FinSets, FinBlocks; HoTT Basics,
-    Types, Truncations.Core, Colimits.Quotient, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

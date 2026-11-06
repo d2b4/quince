@@ -17,8 +17,6 @@
     3. The empty and unit precategories
 
     Layer: Categories.
-    Dependencies: Category, Functor, FunctorPath, ProdCategory, CatPrecategory;
-    HoTT Basics, Types.
 
     License: BSD 2-clause (Coq-HoTT); the notice is kept verbatim in
     docs/sources/licenses/Coq-HoTT.md. *)

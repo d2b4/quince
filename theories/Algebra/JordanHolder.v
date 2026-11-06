@@ -21,9 +21,6 @@
     2. The Jordan–Hölder theorem
 
     Layer: Algebra.
-    Dependencies: JordanHolderLattice, CompositionSeries; Hierarchy
-    Operations, Notations, Lattice, LatticeOrder, List; HoTT Basics,
-    Types, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

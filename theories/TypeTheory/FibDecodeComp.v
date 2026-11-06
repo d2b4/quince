@@ -22,11 +22,6 @@
     3. The composite
 
     Layer: TypeTheory.
-    Dependencies: FibUniverse, KanPiApp, KanCwF, KanSubst, KanStructure,
-    KanFamily, PresheafUniverseClassify, PresheafUniverse, PresheafTypes,
-    CubeCofibration, CubeSieve, CartesianCube; Categories Category,
-    Functor, NaturalTransformation, Presheaf, Elements, Yoneda; HoTT
-    Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

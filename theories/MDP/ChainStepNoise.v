@@ -17,15 +17,6 @@
     3. Examples
 
     Layer: MDP.
-    Dependencies: ChainProcess, FiniteSelect, PmfSelect, StationaryNorm,
-    PmfExpectation, Pmf; Probability Filtration, FiniteLebesgue,
-    LebesgueExpectation, ProbabilityMeasure; Measure CondExpPos,
-    IndicatorReal, Integrable, MeasurableReal, Measure, Borel,
-    MeasurableMap, SigmaAlgebra; Combinatorics FiniteSum, FiniteSumRing,
-    FiniteTypes; Numbers Linarith; Reals Axioms, Derived, Ring, Order,
-    Inequalities, Abs, AbsTriangle; Hierarchy Operations, Notations,
-    Orders, HPropLattice, Subsets, FinInduction, FinNat, FinSeq,
-    FinSets; HoTT Basics, Types, ExcludedMiddle, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

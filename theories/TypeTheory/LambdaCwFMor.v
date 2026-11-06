@@ -25,12 +25,6 @@
     3. Preservation of the interpretation and of ⇒
 
     Layer: TypeTheory.
-    Dependencies: CwF, CwFMorphism, CwFTransport, CwFWeaken,
-    NaturalModelCwF, SimplyTyped, CwFArrow, SimplyTypedTuples, FreeSCwF,
-    SimpleTypes, SimpleLambda, SimpleLambdaSubst, SimpleLambdaQuot,
-    LambdaCwF, LambdaInterp; Categories Category, Functor, Elements;
-    Hierarchy Operations, Notations, List; HoTT Basics, Types,
-    Truncations.Core, Colimits.Quotient.
 
     License: MIT (this repository's LICENSE). Original. *)
 

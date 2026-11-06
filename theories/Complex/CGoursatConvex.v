@@ -12,11 +12,6 @@
     2. The theorem
 
     Layer: Complex.
-    Dependencies: Complex CLimit, CDerivative, CPathIntegral, CSegment,
-    CSegmentSplit, CTriangle, CGoursatNested; Analysis Complex,
-    ComplexModulus, ComplexCauchy; Reals Axioms, Derived, Ring, Order,
-    Inequalities; Numbers Linarith; Algebra CRingTactic; Hierarchy Notations;
-    HoTT Basics, Truncations.Core, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). *)
 

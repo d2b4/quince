@@ -22,12 +22,6 @@
     2. Density
 
     Layer: DeepLearning.
-    Dependencies: ReluRepresent, ReluPiecewiseLinear, PiecewiseLinear,
-    Feedforward; Algebra FreeModule, Matrix; Analysis UniformContinuity,
-    ExtremeValue; Reals Axioms, Derived, Ring, Order, Inequalities,
-    Parts, Abs, Dist, Archimedean; Numbers Linarith; Hierarchy List,
-    Operations, Notations, OrderedSquares; HoTT Basics, Types,
-    Truncations.Core, ExcludedMiddle, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

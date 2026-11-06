@@ -16,12 +16,6 @@
     3. Mean and variance
 
     Layer: Probability.
-    Dependencies: Density; Analysis Exp, ExpPolyDecay, ImproperExp,
-    Continuity, Derivatives, Integral, IntegralLinear,
-    IntegralContinuous, IntegralPiecewise, Improper, ImproperLine,
-    ImproperPiecewise; Reals Axioms, Derived, Ring, Order, Inequalities, Abs,
-    Dist, Pow; Hierarchy Operations, Notations; HoTT Basics, Types,
-    Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). *)
 

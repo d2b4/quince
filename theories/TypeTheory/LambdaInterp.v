@@ -24,11 +24,6 @@
     4. Soundness for βη-conversion
 
     Layer: TypeTheory.
-    Dependencies: CwF, SimplyTyped, NaturalModelCwF, CwFWeaken,
-    CwFTransport, CwFArrow, CwFArrowLaws, SimplyTypedTuples, FreeSCwF,
-    SimpleTypes, SimpleLambda, SimpleLambdaSubst, SimpleConversion;
-    Categories Category, Functor, Elements; Hierarchy Operations,
-    Notations, List; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -16,8 +16,6 @@
     3. Products
 
     Layer: Algebra.
-    Dependencies: PolyList; Hierarchy Operations, Notations, Monoid,
-    Ring, List; HoTT Basics, Types, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

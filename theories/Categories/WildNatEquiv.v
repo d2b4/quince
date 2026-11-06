@@ -29,9 +29,6 @@
     2. Pointed transformations
 
     Layer: Categories.
-    Dependencies: Categories Category, WildCore, WildBasepointFunctor,
-    WildOpposite, WildGroupoid, WildEquiv, WildEquivFunctor,
-    WildEquivInstances, WildSquare, WildNatTrans; HoTT Basics.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

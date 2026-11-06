@@ -19,14 +19,6 @@
     4. Transitions
 
     Layer: Differential.
-    Dependencies: CkOn, CkOnCompose, SmoothOn, SmoothLocal, C1On, C1Diffeo, Chart, Atlas, ClosedBall, DetMeasurable,
-    HalfSpace, HalfJacobian, HalfAtlas, HalfBoundary, HalfHull, SmoothPlateau, CompactIntegrable,
-    ChartIntegral; Measure SigmaAlgebra, MeasurableMap, Borel, MeasurableReal, IndicatorReal, Integrable,
-    BoxContinuous, VecSigma, LebesgueVec; Topology Space, Compact, CompactBox, EuclideanCompact, SupContinuous; Analysis FrechetDerivative,
-    ContinuityVec, OpenVec, OpenSubsets; LinearAlgebra DotProduct; Algebra FreeModule, Matrix,
-    MatrixRing; Reals Axioms, Derived, Ring, Order, Inequalities, Abs, MinMax; Numbers Linarith;
-    Hierarchy FinSets, Operations, Notations, Subsets, Projective, List; HoTT Basics, Types,
-    Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

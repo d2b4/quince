@@ -17,11 +17,6 @@
     2. Glue at 1
 
     Layer: TypeTheory.
-    Dependencies: CwF, PresheafTypes, PresheafCwF, PresheafPiData,
-    CartesianCube, CubeSieve, PresheafCofType, PresheafPartialMap,
-    PresheafGlueFibre, PresheafGlueAction; Categories Category,
-    Functor, NaturalTransformation, Presheaf, Elements, Yoneda; HoTT
-    Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

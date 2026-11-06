@@ -16,14 +16,6 @@
     4. One value through two charts
 
     Layer: Differential.
-    Dependencies: CkOn, CkOnCompose, SmoothOn, Chart, Atlas, SmoothMap, ChartJacobian, ManifoldForm,
-    ManifoldFormPullback, FormChart, Forms, Pullback, SmoothForm, TransitionJacobian, Orientation,
-    C1Diffeo, DiffeoIntegral, ChartIntegral; Measure SigmaAlgebra, MeasurableMap, Borel,
-    MeasurableReal, IndicatorReal, Integrable, VecSigma, LebesgueVec; Analysis FrechetDerivative,
-    ContinuityVec, OpenVec, OpenSubsets; Tensor Multilinear, Alternating, AlternatingDet;
-    LinearAlgebra Determinant, Dual; Topology Space; Algebra Module, FreeModule, Matrix, MatrixRing; Reals Axioms,
-    Derived, Ring, Order, Abs; Hierarchy FinSets, Operations, Notations, Subsets, Projective; HoTT
-    Basics, Types, Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

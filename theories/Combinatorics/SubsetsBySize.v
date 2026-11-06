@@ -10,9 +10,6 @@
     1. Subsets by size
 
     Layer: Combinatorics.
-    Dependencies: PatternCount, FinSubsets, BinomialCoefficient,
-    Hierarchy FinSets, FinSnoc, Operations, Notations, RangeSum; HoTT
-    Basics, Types, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

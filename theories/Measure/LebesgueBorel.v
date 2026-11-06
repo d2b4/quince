@@ -17,15 +17,6 @@
     4. The length of an interval
 
     Layer: Measure.
-    Dependencies: RealGrid, LebesgueHalfLine, LebesgueOuter,
-    LebesgueInterval, CaratheodoryMeasure, Caratheodory, Measure, Borel,
-    SigmaAlgebra, SigmaGenerated, ExtendedSeries, ExtendedSup,
-    ExtendedReal, OuterMeasure, IntervalLength; Topology Space,
-    RealMetric, CompactInterval; Numbers Linarith; Reals Axioms,
-    Derived, Ring, Order, Inequalities, Archimedean; Hierarchy
-    Operations, Notations, Orders, HPropLattice, CompleteLattice,
-    Subsets, Projective; HoTT Basics, Types, Truncations,
-    Universes.TruncType, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -22,8 +22,6 @@
     3. The opposite; the one-object precategory
 
     Layer: Categories.
-    Dependencies: Category; Hierarchy Operations, Notations, Monoid,
-    AlgebraStructures; HoTT Basics, Types.
 
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)

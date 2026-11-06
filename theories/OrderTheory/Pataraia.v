@@ -19,9 +19,6 @@
     5. Pataraia's theorem [is_fixpoint_pataraia_fixpoint]
 
     Layer: OrderTheory.
-    Dependencies: Preorders, DirectedSets, DCPOs, MonotoneMaps,
-    ScottContinuous, SubDCPO, DepProductDCPO; Hierarchy Subsets; HoTT
-    Basics, Types, Truncations.
 
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)

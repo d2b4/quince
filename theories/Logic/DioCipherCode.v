@@ -23,9 +23,6 @@
     2. The tests as Diophantine relations
 
     Layer: Logic.
-    Dependencies: Logic DioLogic, DioFun, DioPell, DioPow, DioMeet;
-    Combinatorics NatPow, SparseCipher, BinaryMeet; HoTT Basics, Types,
-    Truncations.Core, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

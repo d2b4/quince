@@ -27,13 +27,6 @@
     4. Composites
 
     Layer: Algebra.
-    Dependencies: GroupHom, QuotientGroup, Biproduct, AbHom, AbPushout,
-    AbPushoutMaps, AbGroupPath, AbSES, AbSESPath, AbSESMorphism, AbSESWild,
-    AbSESPathData, AbSESPullback, AbSESPushout, AbSESPushoutFunctor;
-    Categories Category, WildCore, WildBasepointFunctor, WildGroupoid,
-    WildNatTrans, WildNatEquiv; Hierarchy Operations, Notations, Monoid,
-    Group, AlgebraStructures; HoTT Basics, Types, Truncations,
-    Colimits.Quotient, Pointed.Core.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

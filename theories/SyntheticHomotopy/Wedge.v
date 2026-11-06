@@ -23,9 +23,6 @@
     4. Projections out of the wedge
 
     Layer: SyntheticHomotopy.
-    Dependencies: Quince Categories Category, WildCore,
-    WildBinCoproducts, WildPType; HoTT Basics, Types, Colimits.Pushout,
-    Pointed.Core.
 
     License: BSD 2-clause; adapted from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

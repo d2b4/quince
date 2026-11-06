@@ -16,9 +16,6 @@
     2. Cauchy's theorem
 
     Layer: Algebra.
-    Dependencies: CauchyTuples, CauchyRotation; Combinatorics
-    ClassCount, FiniteTypes; Hierarchy Operations, Notations, Monoid,
-    Power, FinNat; HoTT Basics, Types, Truncations, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

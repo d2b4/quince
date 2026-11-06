@@ -14,8 +14,6 @@
        [strict_monotone_map_ppo]
 
     Layer: OrderTheory.
-    Dependencies: PartialOrder, MonotoneMaps, PointedPartialOrder, HoTT
-    Basics, Types.
 
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)

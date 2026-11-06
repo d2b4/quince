@@ -15,9 +15,6 @@
     3. Transport along an equivalence of carriers [equiv_dcpo]
 
     Layer: OrderTheory.
-    Dependencies: Preorders, DirectedSets, DCPOs, ScottContinuous,
-    ScottContinuousMaps; Hierarchy Subsets; HoTT Basics, Types,
-    Truncations.
 
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)

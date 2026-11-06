@@ -22,12 +22,6 @@
     4. Examples
 
     Layer: Optimization.
-    Dependencies: ConvexVec, Smooth; Analysis Derivatives,
-    FrechetDerivative, Gradient; LinearAlgebra DotProduct,
-    EuclideanNorm; Algebra Module, FreeModule, Convex; Numbers Linarith;
-    Reals Axioms, Derived, Ring, Order, Inequalities; Hierarchy
-    Operations, Notations, Orders, HPropLattice, Subsets, FinSets,
-    RangeSum; HoTT Basics, Types, ExcludedMiddle, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

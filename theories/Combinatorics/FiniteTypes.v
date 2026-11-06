@@ -12,8 +12,6 @@
     outside the closed core of Coq-HoTT (docs/standards/kernel.md).
 
     Layer: Combinatorics.
-    Dependencies: Combinatorics FiniteType, FiniteDecidable,
-    FiniteClosure, FiniteSigma, FiniteSubset, FiniteInjSurj.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

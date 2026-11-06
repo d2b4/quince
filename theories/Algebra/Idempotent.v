@@ -20,9 +20,6 @@
     3. Examples
 
     Layer: Algebra.
-    Dependencies: RingOpposite, RingHom, ProductRing; Hierarchy
-    Operations, Notations, Monoid, Group, Ring, Power; HoTT Basics,
-    Types.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

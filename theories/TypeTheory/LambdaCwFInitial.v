@@ -29,12 +29,6 @@
     3. Uniqueness
 
     Layer: TypeTheory.
-    Dependencies: CwF, CwFMorphism, CwFTransport, NaturalModelCwF,
-    SimplyTyped, CwFArrow, CwFArrowLaws, FreeSCwF, SimplyTypedTuples,
-    FreeSCwFInitial, SimpleTypes, SimpleLambda, SimpleLambdaQuot,
-    LambdaCwF, LambdaInterp, LambdaCwFMor, FreeLambdaMor; Categories
-    Category, Functor, Elements; Hierarchy Operations, Notations, List;
-    HoTT Basics, Types, Truncations.Core, Colimits.Quotient.
 
     License: MIT (this repository's LICENSE). Original. *)
 

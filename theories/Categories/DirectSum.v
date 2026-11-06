@@ -26,8 +26,6 @@
     4. Injections monic, projections epi
 
     Layer: Categories.
-    Dependencies: Category, BinProduct, MonicEpi, Preadditive; Hierarchy
-    Operations, Notations, Monoid; HoTT Basics, Types.
 
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)

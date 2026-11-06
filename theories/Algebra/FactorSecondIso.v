@@ -24,12 +24,6 @@
     3. The factors of composition series
 
     Layer: Algebra.
-    Dependencies: GroupHom, Subgroup, NormalSubgroup, NormalClosure,
-    QuotientGroup, SylowSet, SubgroupLattice, SubgroupNormalising,
-    MaximalNormal, JordanHolderLattice, CompositionSeries,
-    JordanHolderGroup, SubgroupFactor; Combinatorics FiniteTypes;
-    Hierarchy List, Operations, Notations, Monoid, AlgebraStructures;
-    HoTT Basics, Types, Truncations, Universes, Colimits.Quotient.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -20,9 +20,6 @@
     3. Its universal property
 
     Layer: Algebra.
-    Dependencies: GroupHom, Subgroup, KernelImage, NormalSubgroup,
-    SubgroupGenerated; Hierarchy Operations, Notations, Monoid,
-    AlgebraStructures; HoTT Basics, Types, Truncations.
 
     License: MIT (this repository's LICENSE). Original. *)
 

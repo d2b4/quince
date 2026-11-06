@@ -34,19 +34,6 @@
     1. Asymptotic normality
 
     Layer: Statistics.
-    Dependencies: FisherInformation, WaldSample, ScoreNormal, MLELocal;
-    Probability ProbabilityMeasure, RandomVariable, LebesgueExpectation,
-    WeakConvergence, Independence, IndependentSample, NormalDensity,
-    DensityMeasure, CentralLimitWeak, ConvergenceInProbability,
-    SlutskyLaw, ProbabilityAlgebra; Measure SigmaAlgebra, MeasurableMap,
-    Borel, ExtendedReal, Measure, Integrable, MeasurableReal,
-    MeasurableInverse, FiniteMeasure, MeasureMonotone, Pushforward,
-    ChangeOfVariables, WithDensity; Analysis Sequences, LimitAlgebra,
-    LimitOrder, Derivatives, Sqrt; Reals
-    Axioms, Derived, Ring, Order, Inequalities, Abs, AbsTriangle, Dist,
-    MinMax; Numbers Linarith; Hierarchy Operations, Notations, Subsets,
-    RangeSum, Projective, OrderedSquares; HoTT Basics, Types,
-    Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

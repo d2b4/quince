@@ -20,11 +20,6 @@
     3. Examples
 
     Layer: Probability.
-    Dependencies: Filtration; Measure IndicatorReal, SimpleIntegral,
-    MeasurableReal, ExtendedReal, Borel, MeasurableMap, SigmaAlgebra;
-    Numbers Linarith; Reals Axioms, Ring, Order, Inequalities, Abs;
-    Hierarchy Operations, Notations, Orders, HPropLattice,
-    Subsets; HoTT Basics, Types, Truncations, ExcludedMiddle.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)

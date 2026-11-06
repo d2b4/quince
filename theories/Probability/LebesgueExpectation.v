@@ -19,13 +19,6 @@
     4. The expectation by the law
 
     Layer: Probability.
-    Dependencies: RandomVariable, ProbabilityMeasure; Measure
-    ChangeOfVariables, IndicatorReal, IntegralLinear, Integrable,
-    IntegralScaling, Integral, MeasurableReal, Measure, ExtendedSeries,
-    ExtendedReal, Pushforward, FiniteMeasure, Borel, MeasurableMap,
-    SigmaAlgebra; Reals Axioms, Derived, Ring, Abs; Hierarchy Operations,
-    Notations, Orders, HPropLattice, Subsets; HoTT Basics, Types,
-    ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

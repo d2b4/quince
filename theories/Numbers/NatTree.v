@@ -16,8 +16,6 @@
     3. The metric tree; examples
 
     Layer: Numbers.
-    Dependencies: Nat, Combinatorics MetricTree, HoTT Basics, Types,
-    Spaces.Nat.
 
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)

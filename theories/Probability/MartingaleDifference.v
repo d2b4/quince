@@ -19,14 +19,6 @@
     2. The conditional form of Hoeffding's lemma
 
     Layer: Probability.
-    Dependencies: SubGaussian, MarkovIntegral, LebesgueExpectation,
-    ProbabilityMeasure; Measure CondExpRealFactor, CondExpSets,
-    CondExpPosExists, CondExpPos, LpIntegrable, IndicatorReal,
-    Integrable, IntegralLinear, MeasurableReal, Measure, ExtendedSeries,
-    Borel, MeasurableMap, SigmaAlgebra; Analysis Exp, HoeffdingBound;
-    Numbers Linarith; Reals Axioms, Derived, Ring, Order, Inequalities, Abs,
-    AbsTriangle; Hierarchy Operations, Notations, HPropLattice, Subsets;
-    HoTT Basics, Types, Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

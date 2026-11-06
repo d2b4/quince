@@ -17,9 +17,6 @@
     3. Examples
 
     Layer: Learning.
-    Dependencies: StackRun, UCB, ExploreCommit; Combinatorics ListSum;
-    Reals Axioms, Derived, Ring, Order; Hierarchy FinSets, RangeSum,
-    Operations, Notations; HoTT Basics, Types, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

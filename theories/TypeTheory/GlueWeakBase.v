@@ -26,13 +26,6 @@
     3. Uniformity
 
     Layer: TypeTheory.
-    Dependencies: KanCapRead, GlueEquivStr, GlueUnglueNat,
-    PresheafGlueAction, PresheafPartialMap,
-    PresheafCofType, KanJoin, KanPiApp, KanFill, KanStructure,
-    KanFamily, CubeCofibration, CubeSieve, CartesianCube, PresheafPiData,
-    PresheafCwF, PresheafTypes, CwF; Categories Category, Functor,
-    NaturalTransformation, Presheaf, Elements, Yoneda; HoTT Basics,
-    Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

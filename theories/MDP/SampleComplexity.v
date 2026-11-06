@@ -32,16 +32,6 @@
     5. Examples
 
     Layer: MDP.
-    Dependencies: EmpiricalPmf, PerformanceDifference, BellmanResidual,
-    Mdp, Pmf, PmfExpectation; Probability Hoeffding, FiniteUnion,
-    FiniteSpace, MarkovIntegral, SubGaussian, Independence,
-    LebesgueExpectation, ProbabilityMeasure; Measure SigmaAlgebra,
-    MeasurableMap, Borel, MeasurableReal, Integrable; Analysis Exp;
-    Combinatorics FiniteSum, FiniteSumRing, FiniteTypes; Numbers
-    Linarith; Reals Axioms, Derived, Ring, Order, Inequalities, Abs,
-    AbsTriangle; Hierarchy Operations, Notations, Orders, HPropLattice,
-    Subsets, RangeSum, FinSets; HoTT Basics, Types, Truncations,
-    ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

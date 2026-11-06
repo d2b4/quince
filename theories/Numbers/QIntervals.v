@@ -14,10 +14,6 @@
     3. Differences of products over a box
 
     Layer: Numbers.
-    Dependencies: Rationals, RationalsOrder, RationalsOrderedField,
-    RationalsTactic, RationalsMinMax, Linarith, Hierarchy Operations,
-    Notations, OrderedRing; HoTT Basics, Types; Stdlib Setoid,
-    Morphisms, Ring.
 
     License: MIT (this repository's LICENSE). *)
 

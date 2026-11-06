@@ -34,16 +34,6 @@
     4. Examples
 
     Layer: MDP.
-    Dependencies: RuleSimulation, OptimalSimulation, PluginMean, QValues,
-    SampleComplexity, BellmanOptimal, BellmanResidual, Mdp, Pmf,
-    PmfExpectation; Probability ProbabilityMeasure, Independence,
-    LebesgueExpectation, SubGaussian, FiniteUnion; Measure SigmaAlgebra,
-    MeasurableMap, Borel, MeasurableReal; Topology SupMetric; Analysis Exp, Sqrt;
-    Combinatorics FiniteTypes, FiniteSigma, FiniteClosure, FiniteSum,
-    FiniteSumRing; Numbers Linarith; Reals Axioms, Derived, Ring,
-    Order, Inequalities, Abs, AbsTriangle, Dist; Hierarchy Operations,
-    Notations, Orders, HPropLattice, Subsets; HoTT Basics, Types,
-    Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

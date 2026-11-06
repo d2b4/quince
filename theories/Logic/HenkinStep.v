@@ -20,10 +20,6 @@
     2. The Henkin step
 
     Layer: Logic.
-    Dependencies: Logic Syntax, ContextIncl, NaturalDeduction,
-    TarskiSound, HenkinSig, HenkinNd, HenkinEnum; TypeTheory Binding,
-    Substitution; Combinatorics Maybe; Hierarchy FinSets, List,
-    ListLength; HoTT Basics, Types, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

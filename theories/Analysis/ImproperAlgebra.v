@@ -14,10 +14,6 @@
     3. Order
 
     Layer: Analysis.
-    Dependencies: Sequences, LimitAlgebra, UniformContinuity, Integral,
-    IntegralLinear, Improper, ImproperLine; Reals Axioms, Derived, Ring, Order,
-    Inequalities, Abs, Dist, MinMax; Hierarchy Operations, Notations;
-    HoTT Basics, Types, Truncations.
 
     License: MIT (this repository's LICENSE). *)
 

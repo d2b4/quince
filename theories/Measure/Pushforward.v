@@ -13,9 +13,6 @@
     2. Identities and composites
 
     Layer: Measure.
-    Dependencies: SigmaAlgebra, MeasurableMap, FiniteMeasure; Reals
-    Axioms; Hierarchy Operations, Notations, HPropLattice,
-    CompleteLattice, Subsets; HoTT Basics, Types, Universes.TruncType.
 
     License: MIT (this repository's LICENSE). Original. *)
 

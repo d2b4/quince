@@ -20,10 +20,6 @@
     4. Exponentials
 
     Layer: Logic.
-    Dependencies: ProductLambda, ProductLambdaSubst, ProductConversion,
-    ProductLambdaQuot; Categories Category, BinProduct, Terminal,
-    Exponential, CartesianClosed; TypeTheory FreeSCwF; Hierarchy List;
-    HoTT Basics, Types, Colimits.Quotient.
 
     License: MIT (this repository's LICENSE). Original. *)
 

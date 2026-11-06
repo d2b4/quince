@@ -23,8 +23,6 @@
     4. Induction into families of propositions
 
     Layer: SyntheticHomotopy.
-    Dependencies: ImpredNatGraph, Hierarchy Smallness, HoTT Basics,
-    Types, HProp.
 
     License: BSD 2-clause; adapted from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

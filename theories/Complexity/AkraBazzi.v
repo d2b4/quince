@@ -24,12 +24,6 @@
     3. Levels and sums
 
     Layer: Complexity.
-    Dependencies: Complexity AkraBazziExponent; Analysis Exp, Ln, Rpower, Integral, IntegralLinear,
-    IntegralAdditive; Numbers Linarith; Reals Axioms, Derived, Ring,
-    Order, Inequalities, MinMax, Archimedean, Abs; Hierarchy
-    Operations, Notations, Monoid, Group, Ring, OrderedRing, RangeSum;
-    HoTT Basics, Types, Truncations.Core, Spaces.Nat.Core; Stdlib
-    Setoid, Morphisms, Ring, Field.
 
     License: MIT (this repository's LICENSE). *)
 

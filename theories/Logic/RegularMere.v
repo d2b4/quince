@@ -19,9 +19,6 @@
     3. Examples
 
     Layer: Logic.
-    Dependencies: Subobject, RegularCategory, RegularEpi, RegularImage;
-    Categories Category, Equalizer, MonicEpi, Terminal; HoTT Basics,
-    Types, Truncations.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -26,17 +26,6 @@
     3. Lemma 3
 
     Layer: MDP.
-    Dependencies: MDP JaakkolaTailProb, JaakkolaClip, TsitsiklisNorm;
-    Probability ProbabilityMeasure, LebesgueExpectation; Measure
-    ExtendedArith, AlmostEverywhere, SimpleFunction, MeasureContinuity,
-    MeasureMonotone, FiniteMeasure, MeasurableMap, Borel, ExtendedReal,
-    ExtendedSeries, Measure, SigmaAlgebra; Analysis Sequences, LimitOrder,
-    ProductDivergent, InfiniteProduct, AveragingLimit, PowerProduct; Numbers
-    Linarith; Reals Axioms, Derived, Ring, Order, Inequalities, Archimedean,
-    Abs, Dist, MinMax, Pow; Hierarchy Operations, Notations, Orders,
-    DecField, RangeSum, HPropLattice, Subsets, FinInduction, FinNat, FinSeq,
-    FinSets; Combinatorics FiniteTypes; HoTT Basics, Types, Truncations,
-    ExcludedMiddle, Spaces.Nat.Core.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)

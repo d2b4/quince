@@ -28,14 +28,6 @@
     3. Examples
 
     Layer: Logic.
-    Dependencies: PartialSetoidLamBeta, PartialSetoidExpComm,
-    PartialSetoidLam, PartialSetoidExpEval, PartialSetoidExpPer,
-    PartialSetoidFunRel, PartialSetoidCategory, PartialSetoidProduct,
-    PartialSetoidCompose, PartialSetoidMorphism, PartialSetoid, Tripos,
-    HyperdoctrineLaws, Hyperdoctrine, HeytingPreorder, FinitePowers,
-    ExtensionSquare, Subobject; Categories Category, Terminal,
-    BinProduct; Hierarchy Operations, Notations, Orders; HoTT Basics,
-    Types, Colimits.Quotient.
 
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)

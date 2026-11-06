@@ -17,10 +17,6 @@
     2. Moving values
 
     Layer: TypeTheory.
-    Dependencies: KanPathProblem, KanPathRead, PresheafPath, KanStructure,
-    KanFamily, CubeCofibration, CubeSieve, CartesianCube, PresheafTypes,
-    PresheafTerms; Categories Category, Functor, NaturalTransformation,
-    Presheaf, Elements, RelativeKleisli; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

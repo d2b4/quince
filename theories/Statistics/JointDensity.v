@@ -26,15 +26,6 @@
     4. Examples
 
     Layer: Statistics.
-    Dependencies: Statistics ProductDensity; Probability Independence,
-    FiniteSelection, RandomVariable, ProbabilityMeasure, Density,
-    DensityMeasure, LebesgueExpectation; Measure VecBoxUnique,
-    SigmaFiniteUnique, SigmaFinite, LebesgueVec, VecSigma, WithDensity,
-    ChangeOfVariables, ExtendedSeries, Measure, MeasurableMap, Borel,
-    SigmaAlgebra; Topology CompactInterval, CompactBox; LinearAlgebra
-    PermSum; Numbers Linarith; Reals Axioms, Derived, Inequalities;
-    Hierarchy Fin, FinNat, Operations, Notations, HPropLattice, Subsets,
-    Projective; HoTT Basics, Types, ExcludedMiddle, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

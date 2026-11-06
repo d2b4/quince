@@ -27,13 +27,6 @@
     4. Examples
 
     Layer: MDP.
-    Dependencies: StochasticPolicy, BellmanResidual,
-    PerformanceDifference, BellmanOptimal, BellmanPolicy, Mdp, Pmf,
-    PmfExpectation; Analysis FunctionLimits, Derivatives,
-    LimitFiniteSum; Combinatorics ListSum, ListSumMap, FiniteSum,
-    FiniteSumRing, FiniteTypes; Reals Axioms, Ring, Order, Inequalities,
-    Abs, Dist; Hierarchy Operations, Notations, Orders, List, FinSets;
-    HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

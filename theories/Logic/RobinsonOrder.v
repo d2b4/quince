@@ -18,10 +18,6 @@
     3. A bounded sum as a case distinction
 
     Layer: Logic.
-    Dependencies: Logic Syntax, NaturalDeduction, Robinson, RobinsonOpen,
-    RobinsonLeibniz, RobinsonBounded, RobinsonMerge; TypeTheory Binding,
-    Substitution; Hierarchy FinSets, List; HoTT Basics, Types,
-    Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

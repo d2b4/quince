@@ -40,8 +40,6 @@
     3. The theorem
 
     Layer: Combinatorics.
-    Dependencies: HoTT Basics, Types, Truncations.Core,
-    Universes.HSet, ExcludedMiddle, Spaces.Nat.Core.
 
     License: MIT; adapted from agda-unimath, whose notice is kept
     verbatim in docs/sources/licenses/agda-unimath.md. *)

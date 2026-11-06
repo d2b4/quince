@@ -12,13 +12,6 @@
     2. Points
 
     Layer: Measure.
-    Dependencies: IndicatorReal, LebesgueBorel,
-    LebesgueOuter, Caratheodory, IntervalLength, MeasurableReal, Borel,
-    MeasurableMap, SigmaAlgebra, ExtendedReal, ExtendedSeries; Topology
-    RealMetric, CompactInterval; Reals Axioms, Derived, Ring, Order,
-    Inequalities, MinMax; Hierarchy Operations, Notations, Orders,
-    HPropLattice, Subsets, Projective; HoTT Basics, Types,
-    ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

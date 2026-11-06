@@ -27,9 +27,6 @@
     3. Regular derivations as coherent ones
 
     Layer: Logic.
-    Dependencies: Syntax, RegularSyntax, RegularCalculus,
-    CoherentSyntax; TypeTheory Binding, Substitution; Hierarchy
-    FinSets; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

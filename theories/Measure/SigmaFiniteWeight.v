@@ -22,15 +22,6 @@
     5. Examples
 
     Layer: Measure.
-    Dependencies: ExtendedArith, WithDensity, IntegralAE, IntegralScaling,
-    Integral, IndicatorReal, MeasurableExtended, DisjointDifferences,
-    SigmaFinite, FiniteMeasure, Measure, MeasurableMap, Borel,
-    ExtendedSeries, ExtendedSup, ExtendedToReal, ExtendedReal, SigmaAlgebra;
-    Numbers Linarith; Analysis HalfPow; Reals Axioms, Derived, Ring, Order,
-    Inequalities, Pow; Hierarchy Operations, Notations, Orders,
-    HPropLattice, Subsets, RangeSum; HoTT Basics, Types, Truncations,
-    ExcludedMiddle; Stdlib Setoid, Morphisms, Ring, Field (for [ring_paths]
-    and [field_paths]).
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -19,7 +19,6 @@
     each defined their own copy use one.
 
     Layer: Hierarchy.
-    Dependencies: Hierarchy FinSets; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

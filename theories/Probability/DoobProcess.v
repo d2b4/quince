@@ -30,16 +30,6 @@
     2. Measurability
 
     Layer: Probability.
-    Dependencies: Measure SigmaAlgebra, MeasurableMap, Borel,
-    SigmaGenerated, ExtendedReal, ExtendedSeries, Measure, Integrable, IndicatorReal,
-    SigmaFinite, ProductSigma, ProductMeasure, ProductSigmaFinite,
-    Fubini, SequenceSigma, MeasurableConst, MeasurableReal; Analysis
-    BoundedDifferences; Probability
-    ProbabilityMeasure, LebesgueExpectation, Independence,
-    FiniteSelection, IndependentSelection, Filtration; Numbers Linarith; Reals Axioms,
-    Derived, Ring, Order, Abs, AbsTriangle; Hierarchy Operations,
-    Notations, Orders, HPropLattice, Subsets, RangeSum, Projective; HoTT
-    Basics, Types, Truncations, ExcludedMiddle, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

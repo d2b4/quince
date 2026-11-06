@@ -14,9 +14,6 @@
     1. The law of a random variable
 
     Layer: Probability.
-    Dependencies: ProbabilityMeasure; Measure SigmaAlgebra,
-    MeasurableMap, Borel, FiniteMeasure, Pushforward; Reals Axioms;
-    Hierarchy Operations, Notations; HoTT Basics.
 
     License: MIT (this repository's LICENSE). Original. *)
 

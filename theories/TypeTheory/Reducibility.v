@@ -28,9 +28,6 @@
     3. Terms
 
     Layer: TypeTheory.
-    Dependencies: CwF, NaturalModelCwF, CwFWeaken, CwFTransport;
-    Categories Category,
-    Functor, Elements, Comma, Glue; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

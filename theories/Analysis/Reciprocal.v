@@ -15,10 +15,6 @@
     2. Derivatives of reciprocals and quotients
 
     Layer: Analysis.
-    Dependencies: Reals Axioms, Derived, Ring, Order, Inequalities, Abs,
-    AbsTriangle, Dist, MinMax; Analysis Sequences, FunctionLimits,
-    Continuity, Derivatives; Numbers Linarith; Hierarchy Operations,
-    Notations; HoTT Basics, Types, Truncations.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -21,13 +21,6 @@
     1. The limit
 
     Layer: Probability.
-    Dependencies: SteinRow, LindebergBound, Independence,
-    LebesgueExpectation, ProbabilityMeasure, Density, NormalDensity;
-    Measure MeasurableMap, Borel, Integrable, SigmaAlgebra; Analysis
-    Derivatives, Sequences; Reals Axioms, Derived, Ring, Order,
-    Inequalities, Abs, Dist; Numbers Linarith; Hierarchy Operations,
-    Notations, Orders, RangeSum, Projective; HoTT Basics, Types,
-    Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). *)
 

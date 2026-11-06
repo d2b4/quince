@@ -17,15 +17,6 @@
     3. Examples
 
     Layer: MDP.
-    Dependencies: LinearTDSample, LinearTDMean, FiniteSelect, PmfSelect,
-    PmfExpectation, Pmf; LinearAlgebra DotProduct, EuclideanNorm;
-    Probability Filtration, FiniteLebesgue, FiniteSpace,
-    LebesgueExpectation, ProbabilityMeasure; Measure MeasurableSelect,
-    CondExpPos, IndicatorReal, Integrable, MeasurableConst, MeasurableReal, Measure,
-    Borel, MeasurableMap, SigmaAlgebra; Combinatorics ListSum,
-    FiniteSum, FiniteTypes; Numbers Linarith; Reals Axioms, Derived,
-    Ring, Order, Inequalities, Abs; Hierarchy Operations, Notations,
-    Orders, FinSets; HoTT Basics, Types, ExcludedMiddle, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

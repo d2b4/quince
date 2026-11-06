@@ -19,11 +19,6 @@
     2. Integrals
 
     Layer: Measure.
-    Dependencies: SigmaAlgebra, MeasurableMap, Borel, ExtendedReal,
-    SimpleIntegral, Integral, Integrable, MeasurableReal,
-    MeasurableExtended; Reals Axioms, Abs; Hierarchy Operations,
-    Notations, Orders, HPropLattice, List; HoTT Basics, Types,
-    Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

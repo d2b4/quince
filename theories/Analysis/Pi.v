@@ -18,12 +18,6 @@
     4. Continuity of the integrand
 
     Layer: Analysis.
-    Dependencies: LipschitzIntegrable, Integral, IntegralLinear,
-    FunctionLimits, Continuity; Reals Axioms, Derived,
-    Ring, Order, Inequalities,
-    Archimedean, Abs, AbsTriangle, Dist; Hierarchy Operations,
-    Notations, OrderedSquares; Numbers Linarith; HoTT
-    Basics, Types, Truncations.
 
     License: MIT (this repository's LICENSE). *)
 

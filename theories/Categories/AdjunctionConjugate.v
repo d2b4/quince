@@ -21,8 +21,6 @@
     3. Identity and composition
 
     Layer: Categories.
-    Dependencies: Category, Functor, NaturalTransformation, Adjunction, AdjunctionMate;
-    HoTT Basics, Types.
 
     License: BSD 2-clause (Coq-HoTT); the notice is kept verbatim in
     docs/sources/licenses/Coq-HoTT.md. *)

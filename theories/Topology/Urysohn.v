@@ -21,12 +21,6 @@
     2. Urysohn's lemma
 
     Layer: Topology.
-    Dependencies: Space, Compact, Metric, RealMetric, DistSet, Normal,
-    Dyadic, UrysohnStages, RealSpace; Numbers Linarith; Reals Axioms, Derived,
-    Ring, Order, Inequalities, Abs, Dist; Analysis
-    IntervalCover, HalfPow; Hierarchy Operations, Notations, HPropLattice,
-    Subsets, DependentChoice; HoTT Basics, Types, Truncations,
-    ExcludedMiddle, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -6,7 +6,6 @@
     for the statistics line.
 
     Layer: Combinatorics.
-    Dependencies: Hierarchy List; HoTT Basics, Types, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

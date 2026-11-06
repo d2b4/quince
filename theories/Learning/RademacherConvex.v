@@ -34,13 +34,6 @@
     5. The contraction lemma
 
     Layer: Learning.
-    Dependencies: Learning SignAverage, RademacherSet, RademacherSetOps,
-    RademacherContract; Probability FiniteSpace, Expectation; Analysis
-    ConvexFunction; Combinatorics FinMember, FiniteSum, FiniteSumRing,
-    ListSum; Reals Axioms, Derived, Ring, Order, Inequalities, Abs,
-    AbsTriangle, Completeness; Numbers Linarith; Hierarchy List,
-    FinSets, Operations, Notations, CompleteField, HPropLattice,
-    Subsets; HoTT Basics, Types, Truncations.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

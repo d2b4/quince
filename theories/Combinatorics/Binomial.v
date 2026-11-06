@@ -16,8 +16,6 @@
     4. Examples on the two-element ring
 
     Layer: Combinatorics.
-    Dependencies: BinomialCoefficient; Hierarchy Operations, Notations, Monoid, Ring,
-    OrderedRing, RangeSum, Power, HoTT Basics, Types, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

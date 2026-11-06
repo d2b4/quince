@@ -20,9 +20,6 @@
     3. The product of two continuous DCPOs [prod_continuous_struct]
 
     Layer: OrderTheory.
-    Dependencies: DirectedSets, DCPOs, ScottContinuous,
-    ScottContinuousMaps, WayBelow, ProductDCPO, ContinuousDCPO,
-    DCPOBasis, HoTT Basics, Types, Truncations.
 
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)

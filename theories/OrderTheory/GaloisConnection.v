@@ -18,8 +18,6 @@
     4. The record; an example
 
     Layer: OrderTheory.
-    Dependencies: Hierarchy Operations, Notations, Orders, HoTT Basics,
-    Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

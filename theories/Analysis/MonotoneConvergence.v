@@ -18,9 +18,6 @@
     2. Monotone convergence
 
     Layer: Analysis.
-    Dependencies: Reals Axioms, Derived, Ring, Order, Inequalities, Dist,
-    Completeness; Analysis Sequences; Hierarchy Operations, Notations;
-    HoTT Basics, Types, Truncations, Spaces.Nat, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). *)
 

@@ -17,11 +17,6 @@
     3. Double recursion
 
     Layer: SyntheticHomotopy.
-    Dependencies: Quince Categories Category, WildCore, WildStrong,
-    WildUniverse, WildEquiv, WildEquivInstances, WildNatTrans,
-    WildNatEquiv, WildBifunctor, WildMonoidal; SyntheticHomotopy
-    JoinCore, JoinRecData, JoinFunctor, JoinSym; HoTT Basics, Types,
-    Spaces.Nat.Core.
 
     License: BSD 2-clause; adapted from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

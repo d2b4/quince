@@ -24,12 +24,6 @@
     4. Losses given by expressions, and the descent step
 
     Layer: Tensor.
-    Dependencies: ArrayGradient, VectorJacobian, VectorBackprop,
-    TensorArray, Shape; Analysis GradientProduct, Gradient;
-    LinearAlgebra DotProduct; Algebra Module, ModuleHom, FreeModule,
-    Matrix, MatrixRing, MatrixTranspose; Combinatorics ListSum,
-    FiniteSum, FiniteSumRing; Reals Axioms, Ring; Hierarchy Operations,
-    Notations, List, FinSets; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

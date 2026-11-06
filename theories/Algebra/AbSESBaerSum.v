@@ -29,12 +29,6 @@
     4. Commutativity, units and inverses
 
     Layer: Algebra.
-    Dependencies: GroupHom, Biproduct, BiprodFunctor, AbHom,
-    GroupPullback, AbSES,
-    AbSESPath, AbSESMorphism, AbSESDirectSum, AbSESPullback,
-    AbSESPullbackLaws, AbSESPullbackComplex, AbSESPushout,
-    AbSESPushoutLaws; Hierarchy Operations, Notations, Monoid, Group,
-    AlgebraStructures; HoTT Basics, Types.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

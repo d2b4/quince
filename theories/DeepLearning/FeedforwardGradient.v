@@ -25,12 +25,6 @@
     3. The gradient in the first layer's weights
 
     Layer: DeepLearning.
-    Dependencies: Feedforward; Tensor AffineLayer, VectorJacobian,
-    VectorBackprop, ArrayGradient, TensorArray, Backprop; Analysis
-    Gradient, GradientProduct; LinearAlgebra DotProduct; Algebra
-    Module, FreeModule, Matrix, MatrixRing; Combinatorics ListSum;
-    Reals Axioms, Ring; Hierarchy List, FinSets, Operations,
-    Notations, Monoid; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

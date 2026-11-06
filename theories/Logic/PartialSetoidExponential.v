@@ -27,13 +27,6 @@
     3. Examples
 
     Layer: Logic.
-    Dependencies: PartialSetoidLamEta, PartialSetoidLamBeta,
-    PartialSetoidExpComm, PartialSetoidLam, PartialSetoidExpEval,
-    PartialSetoidExpPer, PartialSetoidTerminal, PartialSetoidCategory,
-    PartialSetoidProduct, PartialSetoidMorphism, PartialSetoid, Tripos,
-    Hyperdoctrine, ExtensionSquare, Subobject; Categories Category,
-    Terminal, BinProduct, Exponential, ExponentialSwap, CartesianClosed;
-    Hierarchy Operations, Notations; HoTT Basics, Types.
 
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)

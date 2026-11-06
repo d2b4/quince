@@ -22,14 +22,6 @@
     3. Azuma's inequality
 
     Layer: Probability.
-    Dependencies: MartingaleDifference, Hoeffding, SubGaussian,
-    Martingale, Filtration, MarkovIntegral, LebesgueExpectation,
-    ProbabilityMeasure; Measure IntegrableSets, IndicatorReal, Integrable,
-    Measure, MeasurableReal, MeasurableMap, Borel, SigmaAlgebra; Analysis
-    Exp, HoeffdingBound; Numbers Linarith; Reals Axioms, Derived, Ring, Order,
-    Inequalities, Abs, AbsTriangle; Hierarchy Operations, Notations,
-    HPropLattice, RangeSum; HoTT Basics, Types,
-    ExcludedMiddle, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

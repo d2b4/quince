@@ -25,11 +25,6 @@
     2. Intervals
     3. Path-connected subsets
     Layer: Topology.
-    Dependencies: Space, Metric, RealMetric, CompactInterval, Connected;
-    Reals Axioms, Derived, Order, Inequalities, MinMax, Dist; Analysis
-    Continuity, ExtremeValue, IntermediateValue; Numbers Linarith;
-    Hierarchy Operations, Notations, HPropLattice, Subsets; HoTT
-    Basics, Types, Truncations.
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core.

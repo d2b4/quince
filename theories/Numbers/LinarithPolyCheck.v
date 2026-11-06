@@ -14,10 +14,6 @@
     3. Examples
 
     Layer: Numbers.
-    Dependencies: Monomial, LinarithPoly, Rationals, RationalsField,
-    LinearForm, LinearTerm, LinarithSound, Hierarchy Operations,
-    Notations, Monoid, Ring, Field, OrderedRing; Hierarchy List; HoTT
-    Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

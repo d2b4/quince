@@ -11,8 +11,6 @@
     2. Their laws
 
     Layer: Reals.
-    Dependencies: MinMax, Abs, Inequalities, Order, Ring, Axioms, Derived;
-    Hierarchy Operations, Notations; HoTT Basics.
 
     License: MIT (this repository's LICENSE). Original. *)
 

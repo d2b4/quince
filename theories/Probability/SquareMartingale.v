@@ -20,15 +20,6 @@
     2. Convergence
 
     Layer: Probability.
-    Dependencies: MartingaleConvergence, Martingale, Filtration,
-    LpRandom, MarkovIntegral, LebesgueExpectation, ProbabilityMeasure;
-    Measure L2Inner, LpIntegrable, AlmostEverywhere, IndicatorReal,
-    IntegralLinear, Integrable, Integral, MeasurableReal, Measure,
-    ExtendedSeries, ExtendedReal, Borel, MeasurableMap, SigmaAlgebra;
-    Analysis Series, Sequences; Numbers Linarith; Reals Axioms, Derived, Ring,
-    Order, Inequalities, Abs; Hierarchy Operations, Notations, Orders,
-    HPropLattice, Subsets, RangeSum; HoTT Basics, Types, Truncations,
-    ExcludedMiddle, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

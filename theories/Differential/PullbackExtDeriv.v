@@ -25,15 +25,6 @@
     3. [d] commutes with the pullback
 
     Layer: Differential.
-    Dependencies: Forms, FormPartials, ExtDeriv, Pullback, FormSums;
-    Tensor Multilinear, MultilinearExpand, IteratedPartialsOpen, Wedge,
-    WedgeLinear; Analysis Derivatives, OpenVec, PartialIncrement,
-    LineDerivative, OpenSubsets, TaylorPoly; LinearAlgebra PermSum;
-    Algebra Module, FreeModule, Matrix, MatrixRing, SymmetricGroup;
-    Combinatorics ListSum, FiniteTypes, FiniteSum, FiniteSumRing,
-    FiniteSumTypes, FinArith; Reals Axioms, Ring; Hierarchy List, FinSets,
-    Operations, Notations, Orders, Monoid, Ring, Update; HoTT Basics,
-    Types, Truncations, ExcludedMiddle, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

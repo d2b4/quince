@@ -17,11 +17,6 @@
     3. Blocks
 
     Layer: Probability.
-    Dependencies: Independence, FiniteSelection, ProbabilityMeasure;
-    Measure SigmaAlgebra, FiniteMeasure, MeasureMonotone; Reals
-    Axioms, Ring; Hierarchy Operations, Notations, BoundedLattice,
-    HPropLattice, Subsets, Update; HoTT Basics, Types, Universes.TruncType,
-    ExcludedMiddle, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

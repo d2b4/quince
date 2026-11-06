@@ -12,12 +12,6 @@
     2. Wilson's theorem as a divisibility
 
     Layer: NumberTheory.
-    Dependencies: IntDivides, IntMod, IntModField, WilsonResidues;
-    Combinatorics ListSum, Factorial; Algebra QuotientGroup,
-    IdealGenerated, QuotientRing, Divisibility, CRingTactic,
-    WilsonField; Numbers Int; Hierarchy Operations, Notations, Monoid,
-    Ring, Field, DecField, List; HoTT Basics, Types, Spaces.Nat,
-    Spaces.Int.
 
     License: MIT (this repository's LICENSE). Original. *)
 

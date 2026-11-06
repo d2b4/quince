@@ -25,9 +25,6 @@
     3. Associativity and commutativity
 
     Layer: SyntheticHomotopy.
-    Dependencies: Quince Hierarchy Suspension, Operations, Notations;
-    SyntheticHomotopy SuspensionFunctor, Spheres, HSpace, HSpaceCoherent;
-    HoTT Basics, Types, Pointed.Core, Cubical.DPath, Cubical.PathSquare.
 
     License: BSD 2-clause; adapted from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

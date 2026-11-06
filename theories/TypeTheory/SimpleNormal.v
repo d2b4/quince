@@ -27,8 +27,6 @@
     4. Decidable paths
 
     Layer: TypeTheory.
-    Dependencies: SimpleTypes, SimpleLambda, FreeSCwF, Binding;
-    Hierarchy List; HoTT Basics, Types, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

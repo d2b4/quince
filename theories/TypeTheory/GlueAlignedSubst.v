@@ -24,14 +24,6 @@
     2. The aligned structure along the substitution
 
     Layer: TypeTheory.
-    Dependencies: GlueKanSubst, GlueAligned, KanAdjustSubst, KanAdjust,
-    GlueRestrict, GlueKan, GlueDataSubst, PresheafGlueSubst,
-    PresheafPartialMapSubst, GlueEquivStr, GlueUnglueNat,
-    PresheafGlueAction, PresheafPartialMap, PresheafCofType, KanSubst,
-    KanStructure, KanFamily, CubeCofibration, CubeSieve, CartesianCube,
-    PresheafPiData, PresheafCwF, PresheafTypes, CwF; Categories
-    Category, Functor, NaturalTransformation, Presheaf, Elements,
-    Yoneda; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -15,10 +15,6 @@
     2. The logistic function
 
     Layer: DeepLearning.
-    Dependencies: Analysis LimitAtInfinity, Exp; Reals Axioms, Derived,
-    Ring, Order, Inequalities, Abs, Dist; Numbers Linarith; Hierarchy
-    Operations, Notations, OrderedSquares; HoTT Basics, Types,
-    Truncations.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

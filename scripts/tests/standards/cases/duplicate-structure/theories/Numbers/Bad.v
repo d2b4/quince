@@ -1,5 +1,5 @@
 (** A fixture file of the standards tests.
-    Layer: Numbers. Dependencies: none.
+    Layer: Numbers.
     License: MIT (this repository's LICENSE). *)
 Record Pair (A : Type) := mkPair { pair_l : A ; pair_r : A }.
 #[global] Class IsTwo (B : Type) := {

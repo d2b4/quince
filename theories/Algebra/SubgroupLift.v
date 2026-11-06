@@ -15,10 +15,6 @@
     2. Preimages in a quotient group, counted
 
     Layer: Algebra.
-    Dependencies: Subgroup, NormalSubgroup, QuotientGroup, LeftCoset,
-    Lagrange; Hierarchy Operations, Notations, Monoid,
-    AlgebraStructures; Combinatorics FiniteTypes; HoTT Basics, Types,
-    Truncations, Colimits.Quotient, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

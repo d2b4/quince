@@ -26,18 +26,6 @@
     2. The Lebesgue integral on the unit interval
 
     Layer: Probability.
-    Dependencies: Probability UnitIntervalCuts; Measure IncreasingLimit,
-    MeasurableLimit, LebesgueContinuous, LebesgueRiemann,
-    LebesgueIntervals, IndicatorReal, ExtendedIncreasing, IntegralLinear,
-    Integrable, IntegralAdditive, Integral, ExtendedSup, ExtendedSeries,
-    ExtendedReal, LebesgueBorel, MeasurableReal, MeasurableExtended,
-    Borel, MeasurableMap, SigmaAlgebra; Analysis IntegralReflect,
-    Sequences, LimitAlgebra, Continuity, Integral, IntegralAdditive,
-    IntegralContinuous, IntegralLinear, ExtremeValue, ImproperLeft,
-    ImproperShift, Primitive; Numbers Linarith; Reals Axioms, Derived,
-    Ring, Order, Inequalities, MinMax, Archimedean; Hierarchy Operations,
-    Notations, Projective; HoTT Basics, Types, Truncations.Core,
-    ExcludedMiddle, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -19,13 +19,6 @@
     2. Its restriction to [Γ, φ]
 
     Layer: TypeTheory.
-    Dependencies: KanAdjust, GlueRestrict, GlueKan, GlueEquivStr,
-    GlueUnglueNat, PresheafGlueAction, PresheafPartialMap,
-    PresheafCofType, KanSubst, KanStructure, KanFamily,
-    CubeCofibration, CubeSieve, CartesianCube, PresheafPiData,
-    PresheafCwF, PresheafTypes, CwF; Categories Category, Functor,
-    NaturalTransformation, Presheaf, Elements, Yoneda; HoTT Basics,
-    Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

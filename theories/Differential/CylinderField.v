@@ -15,11 +15,6 @@
     3. The insertion in charts
 
     Layer: Differential.
-    Dependencies: CylinderAtlas, CylinderOp, TangentBasis, ChartJacobian, TangentMap,
-    ChartDerivation, Tangent, SmoothMap, FormSums, Chart, Atlas; Analysis Derivatives,
-    PartialIncrement, CylinderIntegral, OpenVec; Topology Space, FilterLimit; Algebra Module,
-    FreeModule, MatrixRing; Reals Axioms, Ring; Hierarchy FinSets, Operations, Notations;
-    HoTT Basics, Types, Truncations, ExcludedMiddle, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

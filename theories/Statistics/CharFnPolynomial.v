@@ -22,12 +22,6 @@
     3. Examples
 
     Layer: Statistics.
-    Dependencies: Statistics CharacteristicFunction; Probability
-    LebesgueExpectation, ProbabilityMeasure; Measure Integrable,
-    MeasurableReal, Borel, MeasurableMap, SigmaAlgebra; Analysis CosineSum, PolyFun,
-    TrigBounds, TrigDerivative, TrigIdentities, TrigSeries, Complex, Continuity; Numbers Linarith;
-    Reals Axioms, Derived, Ring, Order, Inequalities; Hierarchy List,
-    Operations, Notations; HoTT Basics, Types, Truncations.Core, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

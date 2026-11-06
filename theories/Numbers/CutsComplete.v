@@ -19,11 +19,6 @@
     3. The least upper bound
 
     Layer: Numbers.
-    Dependencies: Rationals,
-    RationalsOrderedField, RationalsTactic,
-    RationalsMinMax, Linarith, Cuts, CutsOrder, Hierarchy Operations,
-    Notations; HoTT Basics, Types, Truncations,
-    ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). *)
 

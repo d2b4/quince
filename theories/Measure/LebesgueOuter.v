@@ -21,13 +21,6 @@
     3. An outer measure
 
     Layer: Measure.
-    Dependencies: Caratheodory, ExtendedSeries, ExtendedSup,
-    ExtendedReal, OuterMeasure, IntervalLength; Numbers Linarith;
-    Analysis Sequences, HalfPow; Reals Axioms, Derived, Ring, Order,
-    Inequalities, Sum; Hierarchy Operations, Notations, Orders, Ring,
-    Monoid, RangeSum, DiagonalSum, HPropLattice, CompleteLattice,
-    Subsets, Projective; HoTT Basics, Types, Truncations,
-    Universes.TruncType, ExcludedMiddle, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

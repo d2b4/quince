@@ -21,14 +21,6 @@
     6. Naturality
 
     Layer: Differential.
-    Dependencies: SmoothOn, SmoothLocal, Forms, FormPartials, Pullback, ExtDeriv,
-    Chart, Atlas, SmoothMap, Tangent, ChartDerivation, TangentMap, TangentBasis,
-    ChartJacobian, ManifoldForm, ManifoldFormPullback, FormChart, SmoothForm,
-    ChartExtDeriv; Tensor Multilinear, Alternating, IteratedPartialsOpen;
-    Analysis OpenVec, PartialIncrement; Algebra Module, FreeModule, Matrix,
-    MatrixRing; Combinatorics ListSum; Topology Space, FilterLimit, Hausdorff;
-    Reals Axioms, Ring; Hierarchy List, FinSets, Operations, Notations, Update,
-    Subsets; HoTT Basics, Types, Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

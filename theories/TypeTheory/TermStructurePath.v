@@ -20,10 +20,6 @@
     3. Isomorphic term-structures are equal
 
     Layer: TypeTheory.
-    Dependencies: Categories Category, Functor, NaturalTransformation;
-    TypeTheory CwF, NaturalModel, TypeCategory, TermStructure; Hierarchy
-    Operations, Notations; HoTT Basics, Types, Universes.HSet,
-    Universes.TruncType.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -36,9 +36,6 @@
     4. Examples
 
     Layer: Logic.
-    Dependencies: HeytingPreorder; Categories Category, BinProduct,
-    Exponential;
-    Hierarchy Operations, Notations, Orders; HoTT Basics.
 
     License: MIT (this repository's LICENSE). Original. *)
 

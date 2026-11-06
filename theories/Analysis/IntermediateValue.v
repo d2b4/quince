@@ -17,10 +17,6 @@
     4. Examples
 
     Layer: Analysis.
-    Dependencies: Reals Axioms, Derived, Ring, Order, Inequalities, Dist,
-    Completeness; Analysis Sequences, Continuity, ExtremeValue; Hierarchy
-    Operations, Notations, OrderedRing; Numbers Linarith; HoTT Basics,
-    Types, Truncations.
 
     License: MIT (this repository's LICENSE). *)
 

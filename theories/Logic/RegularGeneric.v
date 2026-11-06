@@ -29,11 +29,6 @@
     3. Examples
 
     Layer: Logic.
-    Dependencies: Syntax, RegularSyntax, RegularCalculus, Subobject,
-    RegularCategory, FinitePowers, RegularSemantics, RegularSynCat,
-    RegularMonic, RegularTuples, RegularGenericPower; Categories
-    Category, Iso, MonicEpi; TypeTheory Binding; Hierarchy FinSets;
-    HoTT Basics, Types, Colimits.Quotient.
 
     License: MIT (this repository's LICENSE). Original. *)
 

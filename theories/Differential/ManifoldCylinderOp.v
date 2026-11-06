@@ -17,13 +17,6 @@
     4. Its readings
 
     Layer: Differential.
-    Dependencies: CylinderField, CylinderAtlas, CylinderOp, CylinderSmooth, ClosedForms,
-    ManifoldClosedForms, ManifoldExtDeriv, FormChart, SmoothForm, ManifoldForm, TangentMap,
-    TangentBasis, Tangent, ChartExtDeriv, VecPrepend, ExtDeriv, Forms, SmoothMap, Chart,
-    Atlas, CkOn; Tensor Multilinear, Alternating; Differential VecInsert; Analysis Integral,
-    CylinderIntegral, OpenVec; Topology Space, FilterLimit; Algebra Module, FreeModule;
-    Reals Axioms, Derived, Ring; Hierarchy Update, List, FinSets, Operations, Notations; HoTT
-    Basics, Types, Truncations, ExcludedMiddle, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

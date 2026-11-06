@@ -23,12 +23,6 @@
     3. Exponentials
 
     Layer: Complexity.
-    Dependencies: Complexity Asymptotic, AsymptoticSmall; Topology
-    FilterConstructions; Analysis Exp, Ln, Rpower, RealPower,
-    ExpPolyDecay; Numbers Linarith; Reals Axioms, Derived, Ring, Order,
-    Inequalities, Abs, AbsTriangle, Archimedean, Pow; Hierarchy
-    Operations, Notations; HoTT Basics, Types, Truncations,
-    Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

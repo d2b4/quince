@@ -24,14 +24,6 @@
     2. The structure along the map
 
     Layer: TypeTheory.
-    Dependencies: IdDecodePush, UnivCompStrs, EquivStrTransport,
-    UnivCompMap, CpshMapJoin, UnivCompTypeSubst, UnivCompType,
-    UnivPartial, FibDecode, FibUniverse, IdEquivStr, CoeExtend,
-    GlueEquivStr, CoeMap, LineEnds, PresheafPartialMap, KanPiApp,
-    KanSubst, KanStructure, KanFamily, PresheafCofType,
-    PresheafTypes, CubeCofibration, CubeSieve, CartesianCube; Categories
-    Category, Functor, NaturalTransformation, Presheaf, Elements,
-    Yoneda, RelativeKleisli; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

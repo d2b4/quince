@@ -17,9 +17,6 @@
     2. Pointed maps out of spheres
 
     Layer: SyntheticHomotopy.
-    Dependencies: Hierarchy Suspension; SyntheticHomotopy Spheres,
-    PointedSusp, LoopSuspAdjoint, PointedFiberLoops; HoTT Basics,
-    Types, Pointed.Core, Pointed.Loops, Pointed.pEquiv.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

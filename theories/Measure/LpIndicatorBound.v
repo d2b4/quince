@@ -14,12 +14,6 @@
     2. Examples
 
     Layer: Measure.
-    Dependencies: LpIntegrable, Integrable, IndicatorReal,
-    LebesgueIntervals, LebesgueBorel, Measure, MeasurableMap, Borel,
-    SigmaAlgebra, ExtendedReal; Analysis RealPower; Numbers Linarith;
-    Reals Axioms, Derived, Ring, Order, Inequalities, Abs; Hierarchy
-    Operations, Notations, Orders, Subsets, Projective; HoTT Basics, Types,
-    Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

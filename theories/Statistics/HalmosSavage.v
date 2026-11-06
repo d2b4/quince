@@ -35,15 +35,6 @@
     3. The lemma for a σ-finite dominating measure
 
     Layer: Statistics.
-    Dependencies: Analysis IntervalCover; Measure ExtendedArith,
-    SigmaAlgebra, MeasurableMap, Borel, ExtendedReal, ExtendedSeries,
-    Measure, MeasureLimits, MeasurableReal, MeasurableExtended,
-    Integral, IntegralScaling, IndicatorReal, IntegralAE, SigmaFinite,
-    SigmaFiniteWeight, WithDensity, RadonNikodym; Numbers Linarith;
-    Reals Axioms, Derived, Ring, Order, Inequalities, Completeness,
-    Archimedean; Hierarchy Operations, Notations, Orders, HPropLattice,
-    Subsets, Projective, DiagonalSum; HoTT Basics, Types,
-    Truncations.Core, Universes.TruncType, ExcludedMiddle, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -28,8 +28,6 @@
     3. Dependent conjunction
 
     Layer: TypeTheory.
-    Dependencies: CubeCofibration, CubeSieve, CartesianCube; Categories
-    Category; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

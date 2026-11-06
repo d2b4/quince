@@ -25,13 +25,6 @@
     3. The identity matrix
 
     Layer: LinearAlgebra.
-    Dependencies: TraceBounds, Semidefinite, KernelNonzero, Eigenvalues, Symmetric,
-    DotProduct, EuclideanNorm, LinearMap; Reals Axioms, Derived, Order, Completeness;
-    Algebra Module, ModuleHom, FreeModule, Matrix, MatrixRing,
-    MatrixTranspose, CRingTactic; Combinatorics ListSum, FiniteSum,
-    FiniteSumRing; Hierarchy FinSets, Operations, Notations, Orders,
-    Monoid, Group, Ring, Field, OrderedRing, OrderedField, OrderedSquares,
-    CompleteField; HoTT Basics, Types, Truncations.
 
     License: MIT (this repository's LICENSE). Original. *)
 

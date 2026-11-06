@@ -32,20 +32,6 @@
     3. Real integrands
 
     Layer: Differential.
-    Dependencies: C1Diffeo, DiffeoMeasurable, DetMeasurable,
-    DiffeoOpenEq, DiffeoMeasurableEq; Measure SigmaAlgebra,
-    MeasurableMap, Borel, Measure, MeasureLimits, ExtendedReal,
-    ExtendedSeries, ExtendedArith, ExtendedSup, MeasurableReal,
-    MeasurableExtended, IndicatorReal, SimpleIntegral, Integral,
-    Integrable, IteratedIntegral, WithDensity, ChangeOfVariables,
-    MeasureAgree, VecSigma, VecGrid, LebesgueVec; Topology Metric,
-    SupMetric, CompactBox, EuclideanCompact; Analysis OpenVec,
-    OpenSubsets; LinearAlgebra Determinant; Algebra FreeModule, Matrix;
-    Combinatorics FiniteTypes; Numbers Linarith; Reals Axioms, Derived,
-    Ring, Order, Inequalities, Abs, AbsTriangle, MinMax, Dist,
-    Archimedean; Hierarchy Fin, Operations, Notations, Orders, Subsets,
-    HPropLattice, Projective; HoTT Basics, Types, Truncations,
-    ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

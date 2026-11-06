@@ -28,9 +28,6 @@
     3. Essential incompleteness and undecidability
 
     Layer: Logic.
-    Dependencies: Robinson, Undecidability, FormalSystem,
-    SyntheticComputability, Syntax, NaturalDeduction; TypeTheory
-    Binding, Substitution; HoTT Basics, Types, Truncations, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

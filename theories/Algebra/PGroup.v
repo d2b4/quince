@@ -18,10 +18,6 @@
     3. The centre of a [p]-group
 
     Layer: Algebra.
-    Dependencies: Subgroup, NormalClosure, GroupAction, OrbitStabiliser,
-    OrbitCount, ClassEquation; Combinatorics ClassCount, FiniteTypes;
-    Hierarchy Operations, Notations, Monoid, AlgebraStructures, FinSets;
-    HoTT Basics, Types, Truncations, Colimits.Quotient, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

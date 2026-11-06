@@ -26,12 +26,6 @@
     4. Tietze's theorem, bounded case
 
     Layer: Topology.
-    Dependencies: Space, Compact, ContinuousMap, RealMetric, Normal,
-    UrysohnStages, RealSpace, Subspace, TietzeStep; Numbers Linarith;
-    Reals Axioms, Derived, Ring, Order, Inequalities, Abs, AbsTriangle,
-    Dist, Pow; Analysis Sequences, PowLimit, CauchyComplete; Hierarchy
-    Operations, Notations, DependentChoice, Smallness; HoTT Basics, Types,
-    Truncations, ExcludedMiddle, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

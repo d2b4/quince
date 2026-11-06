@@ -21,9 +21,6 @@
     3. Renaming and the Kleisli category of substitutions
 
     Layer: TypeTheory.
-    Dependencies: Binding, Substitution, TermSet; Categories Category,
-    Functor, RelativeMonad, RelativeKleisli; Hierarchy FinSets; HoTT
-    Basics, Types, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

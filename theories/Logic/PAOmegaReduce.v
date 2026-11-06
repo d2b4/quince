@@ -25,10 +25,6 @@
     2. The reduction lemma
 
     Layer: Logic.
-    Dependencies: ArithNnf, CantorNormalForm, CantorWellFounded,
-    CantorArith, PAOmega, PAOmegaInversion, Syntax, NaturalDeduction,
-    Robinson, RobinsonLeibniz; Hierarchy List; HoTT Basics, Types,
-    Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

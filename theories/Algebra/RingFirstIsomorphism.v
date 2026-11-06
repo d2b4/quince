@@ -18,10 +18,6 @@
     3. The surjective case
 
     Layer: Algebra.
-    Dependencies: RingHom, Ideal, KernelImage, QuotientGroup,
-    QuotientRing; Numbers Int; Hierarchy Operations, Notations, Monoid,
-    Ring; HoTT Basics, Types, Truncations, Universes, Colimits.Quotient,
-    Spaces.Int.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

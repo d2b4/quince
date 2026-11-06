@@ -24,18 +24,6 @@
     2. Convergence
 
     Layer: MDP.
-    Dependencies: LinearTDNoise, LinearTDIterates, LinearTDSample,
-    FiniteSelect, LinearTDMean, StationaryNorm, PmfSelect,
-    PmfExpectation, Pmf; Probability RobbinsSiegmund, Martingale,
-    Filtration, FiniteLebesgue, FiniteSpace, LebesgueExpectation,
-    ProbabilityMeasure; Measure AlmostEverywhere, IntegrableSets,
-    IndicatorReal, IntegralLinear, Integrable, MeasurableReal, Measure,
-    Borel, MeasurableMap, SigmaAlgebra; LinearAlgebra DotProduct,
-    EuclideanNorm; Analysis ProductDivergent, Sequences; Combinatorics
-    ListSum, FiniteSum, FiniteSumRing, FiniteTypes; Numbers Linarith;
-    Reals Axioms, Derived, Ring, Order, Inequalities; Hierarchy
-    Operations, Notations, Orders, HPropLattice, Subsets, RangeSum,
-    FinSets; HoTT Basics, Types, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

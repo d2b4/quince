@@ -31,11 +31,6 @@
     4. Coproducts in Type, and coproducts to products
 
     Layer: Categories.
-    Dependencies: Categories Category, WildCore, WildStrong,
-    WildInitialTerminal, WildOpposite, WildProd, WildPiSigma, WildEquiv,
-    WildEquivInstances, WildNatEquiv, WildUniverse, WildPointed,
-    WildZeroGpd, WildZeroGpdLimits, WildYonedaZeroGpd, WildProducts;
-    HoTT Basics, Types.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

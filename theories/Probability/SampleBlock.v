@@ -23,12 +23,6 @@
     3. Measurability for the block's σ-algebra
 
     Layer: Probability.
-    Dependencies: IndependentSample, IndependentSelection, FiniteSelection,
-    Independence, ProbabilityMeasure; Measure MeasureUnique,
-    SigmaGenerated, PiLambda, FiniteMeasure, MeasurableMap, SigmaAlgebra;
-    Reals Axioms, Ring; Hierarchy Operations, Notations, BoundedLattice,
-    HPropLattice, Subsets, Update, Projective; HoTT Basics, Types, Truncations,
-    ExcludedMiddle, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

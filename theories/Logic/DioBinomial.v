@@ -23,10 +23,6 @@
     4. The digit-wise order is Diophantine
 
     Layer: Logic.
-    Dependencies: Logic DioLogic, DioFun, DioPell, DioPow; Combinatorics
-    NatPow, BinomialCoefficient, BinomialParity, NatDouble, NatNormalize,
-    NatCongruence; HoTT Basics, Types, Truncations.Core,
-    Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -19,12 +19,6 @@
     2. The partial converse
 
     Layer: Statistics.
-    Dependencies: Statistics Cochran; LinearAlgebra RankSum, RankNullity,
-    SymmetricIdempotent, Symmetric; Algebra Matrix, MatrixRing,
-    FreeModule, Module; Combinatorics ListSum, FiniteSum, FiniteSumRing, FinSubsets;
-    Reals Axioms, Derived, Ring, Order; Hierarchy FinSets, Operations,
-    Notations, Monoid, Group, Ring, Field, DecField; HoTT Basics, Types,
-    Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

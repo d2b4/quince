@@ -13,9 +13,6 @@
     definition, so proofs use the law and never unfold it.
 
     Layer: Analysis.
-    Dependencies: Exp, LnModel, ExpSeries, Reals Axioms, Ring, Order,
-    Inequalities, Pow, Hierarchy Operations and Notations, HoTT Basics,
-    Types.
 
     License: MIT (this repository's LICENSE). *)
 

@@ -22,9 +22,6 @@
     3. Pointed types and subuniverses
 
     Layer: SyntheticHomotopy.
-    Dependencies: SyntheticHomotopy InjectiveTypes, AlgebraicFlabby;
-    HoTT Basics, Types, Modalities.ReflectiveSubuniverse,
-    Truncations.Core.
 
     License: BSD 2-clause; adapted from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

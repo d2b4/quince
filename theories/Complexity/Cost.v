@@ -25,10 +25,6 @@
     5. Append
 
     Layer: Complexity.
-    Dependencies: Categories Category, Functor, NaturalTransformation,
-    Monad, RelativeKleisli, Kleisli; Numbers Nat; Hierarchy
-    Operations, Notations, Monoid, List; HoTT Basics, Types,
-    Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). *)
 

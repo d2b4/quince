@@ -21,13 +21,6 @@
     3. The moment bounds
 
     Layer: Probability.
-    Dependencies: ProbabilityMeasure, LebesgueExpectation, MarkovIntegral,
-    SubGaussian, VarianceSum; Measure SigmaAlgebra, MeasurableMap, Borel,
-    MeasurableReal, Integrable, IndicatorReal; Analysis Exp, Sqrt,
-    AbelSummation; Reals Axioms, Derived, Ring, Order, Inequalities, Abs,
-    Archimedean; Numbers Linarith; Hierarchy Operations, Notations,
-    RangeSum, OrderedSquares; HoTT Basics, Types, Truncations.Core, ExcludedMiddle,
-    Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

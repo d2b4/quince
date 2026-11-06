@@ -42,13 +42,6 @@
     3. The theorem
 
     Layer: Complexity.
-    Dependencies: Complexity Asymptotic, AkraBazziExponent,
-    LeightonLemma, AkraBazzi, AkraBazziPerturbed, AkraBazziCorrection;
-    Analysis Ln, Rpower, Integral, DarbouxSums; Numbers Linarith; Reals
-    Axioms, Derived, Ring, Order, Inequalities, MinMax, Abs; Hierarchy
-    Operations, Notations, Ring, OrderedRing, RangeSum; HoTT Basics,
-    Types, Truncations.Core, Spaces.Nat.Core; Stdlib Setoid, Morphisms,
-    Ring, Field.
 
     License: MIT (this repository's LICENSE). *)
 

@@ -17,10 +17,6 @@
     2. The equivalence structure
 
     Layer: TypeTheory.
-    Dependencies: CaseMap, KanCase, GlueEquivStr, PresheafPartialMap,
-    KanPiApp, KanStructure, KanFamily, PresheafTypes, CubeSieve, CubeCofibration,
-    CartesianCube; Categories Category, Functor, Presheaf, Elements;
-    HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

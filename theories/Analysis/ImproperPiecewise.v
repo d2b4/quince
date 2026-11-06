@@ -19,12 +19,6 @@
     4. Functions vanishing outside an interval
 
     Layer: Analysis.
-    Dependencies: Sequences, UniformContinuity, Continuity, Derivatives,
-    Integral, IntegralAdditive, IntegralLinear, IntegralPiecewise,
-    IntegralContinuous, FTC, Improper, ImproperLine; Reals Axioms, Derived,
-    Ring,
-    Order, Inequalities, Dist, MinMax; Hierarchy Operations, Notations;
-    HoTT Basics, Types, Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). *)
 

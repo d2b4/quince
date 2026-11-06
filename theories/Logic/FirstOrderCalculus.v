@@ -29,9 +29,6 @@
     4. Coherent derivations as first-order ones
 
     Layer: Logic.
-    Dependencies: Syntax, RegularSyntax, RegularCalculus,
-    CoherentSyntax, CoherentCalculus, FirstOrderSyntax; TypeTheory
-    Binding, Substitution; Hierarchy FinSets; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

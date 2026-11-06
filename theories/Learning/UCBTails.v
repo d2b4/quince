@@ -24,15 +24,6 @@
     4. The expected count (7.9)
 
     Layer: Learning.
-    Dependencies: UCBCounts, UCB, ExploreCommit; Probability
-    SubGaussian, Hoeffding, Independence, MarkovIntegral,
-    LebesgueExpectation, ProbabilityMeasure, UnionBound; Measure
-    IndicatorReal, MeasureMonotone, MeasurableReal, Integrable, Borel,
-    MeasurableMap, SigmaAlgebra; Analysis Exp, Ln, Sqrt; Reals Axioms,
-    Derived, Ring, Order, Inequalities, Archimedean, Sum, Abs; Numbers
-    Linarith; Hierarchy FinSets, RangeSum, Operations, Notations,
-    HPropLattice, Subsets; HoTT Basics, Types, Truncations,
-    ExcludedMiddle, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

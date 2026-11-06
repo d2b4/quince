@@ -32,10 +32,6 @@
     3. The long exact sequence
 
     Layer: SyntheticHomotopy.
-    Dependencies: Hierarchy PointedTrunc; SyntheticHomotopy
-    LoopsFunctor, HomotopyGroup, SuccessorStructure, IdentityModality,
-    ExactSequence, FiberSequence, ConnectingMap, LongExactSequence; HoTT
-    Basics, Types, Pointed, Truncations.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

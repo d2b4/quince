@@ -20,12 +20,6 @@
     2. The partial filler
 
     Layer: TypeTheory.
-    Dependencies: GlueEquivFam, GlueEquivLift, GlueUnglueNat,
-    PresheafCofType, KanPiApp, KanCoe, KanFill, KanStructure, KanFamily,
-    CubeCofibration, CubeSieve, CartesianCube, PresheafCwF,
-    PresheafTypes, CwF; Categories Category, Functor,
-    NaturalTransformation, Presheaf, Elements, RelativeKleisli; HoTT
-    Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

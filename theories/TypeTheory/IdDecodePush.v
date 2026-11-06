@@ -17,12 +17,6 @@
     1. The identity in two decoded types
 
     Layer: TypeTheory.
-    Dependencies: KanFillSubst, IdEquivStr, FibDecode, FibUniverse,
-    CoeExtend, GlueEquivStr, KanPiApp, KanFillValue, KanFill, KanSubst,
-    KanStructure, KanFamily, PresheafTypes,
-    CubeCofibration, CubeSieve, CartesianCube; Categories Category,
-    Functor, NaturalTransformation, Presheaf, Elements; HoTT Basics,
-    Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

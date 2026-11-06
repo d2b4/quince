@@ -30,9 +30,6 @@
     4. Soundness and decidability
 
     Layer: TypeTheory.
-    Dependencies: SimpleNbE, SimpleNbEModel, SimpleTypes, SimpleLambda,
-    SimpleLambdaSubst, SimpleConversion, SimpleLambdaQuot, SimpleNormal,
-    FreeSCwF; Hierarchy List; HoTT Basics, Types, Colimits.Quotient.
 
     License: MIT (this repository's LICENSE). Original. *)
 

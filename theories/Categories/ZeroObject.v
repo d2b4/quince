@@ -22,8 +22,6 @@
     4. Example: the one-object precategory
 
     Layer: Categories.
-    Dependencies: Category, Iso, Terminal; Hierarchy Operations,
-    Notations; HoTT Basics, Types.
 
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)

@@ -36,12 +36,6 @@
     5. The threshold
 
     Layer: Complexity.
-    Dependencies: Complexity LeightonLemma; Analysis Exp, Ln, Rpower;
-    Numbers Linarith; Reals Axioms, Derived, Ring, Order, Inequalities,
-    MinMax, Archimedean, Abs, AbsTriangle; Hierarchy Operations,
-    Notations; HoTT
-    Basics, Types, Spaces.Nat.Core; Stdlib Setoid, Morphisms, Ring,
-    Field.
 
     License: MIT (this repository's LICENSE). *)
 

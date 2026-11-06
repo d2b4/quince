@@ -19,9 +19,6 @@
     3. Pointwise equivalences are isomorphisms
 
     Layer: Categories.
-    Dependencies: Category, Iso, Functor, NaturalTransformation,
-    FunctorCategory, Terminal, BinProduct; Hierarchy Operations,
-    Notations; HoTT Basics, Types.
 
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)

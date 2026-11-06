@@ -33,8 +33,6 @@
     6. The lattice terms included
 
     Layer: TypeTheory.
-    Dependencies: MonotoneBool; OrderTheory PartialOrder; Hierarchy
-    FinSets; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

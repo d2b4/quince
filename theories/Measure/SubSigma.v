@@ -24,12 +24,6 @@
     3. Integrability and [Lᵖ]
 
     Layer: Measure.
-    Dependencies: LpIntegrable, Integrable, IntegralAdditive, Integral,
-    SimpleStandard, SimpleFunction, SimpleIntegral, MeasurableExtended,
-    MeasurableReal, Measure, Borel, MeasurableMap, SigmaAlgebra,
-    ExtendedReal, ExtendedSup, ExtendedSeries; Analysis RealPower;
-    Reals Axioms, Abs; Hierarchy Operations, Notations, Orders; HoTT
-    Basics, Types, Truncations, ExcludedMiddle.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)

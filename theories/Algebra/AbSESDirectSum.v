@@ -18,10 +18,6 @@
     3. Morphisms of direct sums
 
     Layer: Algebra.
-    Dependencies: GroupHom, KernelImage, GroupExact, Biproduct,
-    BiprodFunctor, AbSES, AbSESMorphism; Hierarchy Operations,
-    Notations, Monoid, Group, AlgebraStructures; HoTT Basics, Types,
-    Truncations.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

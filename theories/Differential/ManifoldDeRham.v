@@ -15,12 +15,6 @@
     3. Degree zero
 
     Layer: Differential.
-    Dependencies: ManifoldClosedForms, ManifoldExtDeriv, ManifoldForm, SmoothForm, FormChart,
-    ChartExtDeriv, ClosedForms, FormSums, Forms, ExtDeriv, SmoothOn, SmoothLocal, Chart, Atlas, Tangent;
-    Analysis Derivatives, OpenVec, PartialIncrement; Topology Space, FilterLimit, Hausdorff;
-    Algebra Module, FreeModule; Reals Axioms, Ring; Hierarchy List, FinSets, Operations,
-    Notations, Subsets; HoTT Basics, Types, Truncations, ExcludedMiddle, Spaces.Nat,
-    Colimits.Quotient.
 
     License: MIT (this repository's LICENSE). Original. *)
 

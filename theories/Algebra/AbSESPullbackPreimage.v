@@ -23,12 +23,6 @@
     3. It pulls back to [F]
 
     Layer: Algebra.
-    Dependencies: GroupHom, KernelImage, NormalSubgroup, QuotientGroup,
-    GroupExact, Biproduct,
-    GroupPullback, AbGroupPath, AbSES, AbSESPath, AbSESWild,
-    AbSESMorphism, AbSESKernel, AbSESPullback; Categories WildCore;
-    Hierarchy Operations, Notations, Monoid, Group, AlgebraStructures;
-    HoTT Basics, Types, Truncations, Colimits.Quotient, Universes.HSet.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

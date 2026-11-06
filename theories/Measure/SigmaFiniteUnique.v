@@ -17,11 +17,6 @@
     1. Uniqueness
 
     Layer: Measure.
-    Dependencies: SigmaAlgebra, SigmaGenerated, PiLambda, FiniteMeasure,
-    ExtendedReal, ExtendedSeries, Measure, IntegralScaling,
-    ExtendedToReal, MeasureUnique, SigmaFinite; Reals Axioms; Hierarchy
-    Operations, Notations, HPropLattice, Subsets, Projective; HoTT
-    Basics, Types, Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

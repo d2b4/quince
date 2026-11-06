@@ -21,9 +21,6 @@
     3. Initiality
 
     Layer: Algebra.
-    Dependencies: RingHom, GroupHom, IntPower; Numbers Int, OfInt;
-    Hierarchy Operations, Notations, Monoid, Group, Ring, OrderedRing; HoTT Basics,
-    Types, Spaces.Int.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

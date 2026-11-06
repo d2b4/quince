@@ -17,12 +17,6 @@
     3. Two charts
 
     Layer: Differential.
-    Dependencies: HalfSpace, HalfJacobian, HalfAtlas, HalfOrientation, HalfHull, HalfForm,
-    HalfInterior, Forms, C1Diffeo, DiffeoIntegral; Measure SigmaAlgebra, MeasurableMap, Borel,
-    IndicatorReal, Integrable, VecSigma, LebesgueVec; Analysis FrechetDerivative; Tensor
-    Multilinear, Alternating, AlternatingDet; LinearAlgebra Determinant, Dual; Algebra Module, FreeModule, Matrix, MatrixRing;
-    Topology Space; Reals Axioms, Derived, Ring, Abs, Inequalities; Hierarchy FinSets, Operations,
-    Notations, Subsets, Projective; HoTT Basics, Types, Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

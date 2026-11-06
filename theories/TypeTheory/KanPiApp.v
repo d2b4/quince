@@ -23,10 +23,6 @@
     3. Families of applications
 
     Layer: TypeTheory.
-    Dependencies: KanStructure, KanFamily, KanSigma, CubeSieve,
-    CartesianCube, PresheafPiData, PresheafPi, PresheafPiLam,
-    PresheafLift, PresheafCwF, PresheafTerms, PresheafTypes; Categories
-    Category, Functor, Presheaf, Elements, Yoneda; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

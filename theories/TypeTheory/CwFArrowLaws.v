@@ -22,9 +22,6 @@
     4. Terms of closed types along paths
 
     Layer: TypeTheory.
-    Dependencies: CwF, SimplyTyped, CwFWeaken, CwFTransport,
-    NaturalModelCwF, CwFArrow; Categories Category, Functor, Elements;
-    Hierarchy Operations, Notations; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

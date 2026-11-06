@@ -33,12 +33,6 @@
     3. Examples
 
     Layer: DeepLearning.
-    Dependencies: Analysis Exp; LinearAlgebra DotProduct,
-    EuclideanNorm, VectorSpace, OrthogonalProjection; Combinatorics
-    ListSum, FiniteSum, FiniteSumRing; Algebra Subgroup, Module, Submodule,
-    FreeModule, FreeModuleRec; Reals Axioms, Derived, Ring, Order,
-    Inequalities; Numbers Linarith; Hierarchy FinSets, Operations,
-    Notations; HoTT Basics, Types, Truncations.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -23,9 +23,6 @@
     3. Application and β
 
     Layer: TypeTheory.
-    Dependencies: CwF, SimplyTyped, CwFWeaken; Categories Category,
-    Functor, Elements; Hierarchy Operations, Notations; HoTT Basics,
-    Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

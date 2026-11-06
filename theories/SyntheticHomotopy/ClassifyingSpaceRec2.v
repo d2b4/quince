@@ -27,10 +27,6 @@
     4. Conjugation
 
     Layer: SyntheticHomotopy.
-    Dependencies: SyntheticHomotopy ClassifyingSpace,
-    ClassifyingSpaceFunctor; Algebra GroupHom, NormalClosure; Hierarchy
-    Monoid, AlgebraStructures; HoTT Basics, Types, Pointed,
-    Truncations.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

@@ -23,13 +23,6 @@
     1. Convergence to the total variance
 
     Layer: MDP.
-    Dependencies: ReturnLaw, TotalVariance, DiscountedTelescope, Mdp,
-    Pmf, PmfExpectation, PmfVariance; Analysis Sequences,
-    LimitAlgebra, Series, GeometricSeries, FiniteMax, PowLimit,
-    RecursionBound; Reals Axioms, Derived, Ring, Order, Inequalities,
-    Abs, AbsTriangle, Dist, Pow; Numbers Linarith; Hierarchy
-    Operations, Notations, Orders, RangeSum; Combinatorics FiniteTypes;
-    HoTT Basics, Truncations.
 
     License: MIT (this repository's LICENSE). Original. *)
 

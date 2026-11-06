@@ -15,7 +15,6 @@
     2. Examples
 
     Layer: Combinatorics.
-    Dependencies: HoTT Basics, Types, Spaces.Nat.Core.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

@@ -19,7 +19,6 @@
     4. The identity theorem
 
     Layer: Complex/ (above Analysis/).
-    Dependencies: Complex/CSegment, CCoefficient, CAnalytic, CPsIdentity.
 
     License: MIT (this repository's LICENSE). *)
 

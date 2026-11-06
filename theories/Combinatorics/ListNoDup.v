@@ -13,8 +13,6 @@
     3. Selection
 
     Layer: Combinatorics.
-    Dependencies: Permutation, PermutationCons; Hierarchy List; HoTT
-    Basics, Types, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

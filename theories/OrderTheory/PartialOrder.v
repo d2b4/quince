@@ -21,8 +21,6 @@
     7. Discrete orders
 
     Layer: OrderTheory.
-    Dependencies: Hierarchy Operations, Orders, HoTT Basics, Types,
-    Universes.HSet.
 
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)

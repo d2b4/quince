@@ -35,20 +35,6 @@
     2. The theorem
 
     Layer: MDP.
-    Dependencies: JaakkolaAbsorb, JaakkolaSplit, JaakkolaLemma3Full,
-    TsitsiklisTheorem3Any, TsitsiklisBeta, TsitsiklisTruncation,
-    TsitsiklisShift, TsitsiklisNorm, DvoretzkyL2; Probability
-    Filtration, LebesgueExpectation, ProbabilityMeasure; Measure
-    CondExpVector, CondExpPos, CondExpL2, L2Hilbert, LpSpace,
-    LpIntegrable, AELimit, AlmostEverywhere, Integrable, MeasurableReal,
-    Measure, ExtendedSeries, ExtendedReal, Borel, MeasurableMap,
-    SigmaAlgebra; Analysis Sequences, LimitAlgebra, InfiniteProduct,
-    ProductDivergent, HarmonicSeries; Numbers Linarith; Reals Axioms, Derived, Ring,
-    Order, Inequalities, Abs, MinMax, Dist; Hierarchy Operations,
-    Notations, Orders, RangeSum, OrderedSquares, Projective,
-    FinInduction, FinNat, FinSeq, FinSets; Combinatorics FiniteTypes;
-    HoTT Basics, Types, Truncations, ExcludedMiddle, Colimits.Quotient,
-    Spaces.Nat.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)

@@ -16,10 +16,6 @@
     2. Local bounds give a global bound
 
     Layer: Analysis.
-    Dependencies: Reals Axioms, Derived,
-    Ring, Order, Inequalities, MinMax, Dist,
-    Completeness; Analysis Sequences; Hierarchy Operations, Notations;
-    HoTT Basics, Types, Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). *)
 

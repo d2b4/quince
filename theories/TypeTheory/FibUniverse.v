@@ -26,10 +26,6 @@
     3. The universe type
 
     Layer: TypeTheory.
-    Dependencies: KanCwF, KanSubst, KanStructure, PresheafUniverse,
-    PresheafTerms, PresheafTypes, CartesianCube; Categories Category,
-    Functor, NaturalTransformation, Presheaf, Elements, Yoneda; HoTT
-    Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

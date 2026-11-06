@@ -27,13 +27,6 @@
     4. Homotopy groups and the H-space structure
 
     Layer: SyntheticHomotopy.
-    Dependencies: SyntheticHomotopy SuspensionFunctor,
-    PointedTruncLoops, ClassifyingSpace, ClassifyingSpaceLoops,
-    ClassifyingSpaceHSpace, PointedSusp, Hopf, HSpace, HSpaceCoherent,
-    LoopsFunctor, Pi1, HomotopyGroup, PiSpheres; Algebra GroupHom,
-    SubgroupFactor; Hierarchy Suspension, PointedTrunc, Operations,
-    Notations, Monoid, AlgebraStructures; HoTT Basics, Types, Pointed
-    (Core, Loops, pEquiv), Truncations (Core, Connectedness).
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

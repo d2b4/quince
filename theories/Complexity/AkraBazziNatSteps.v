@@ -16,11 +16,6 @@
     2. A recurrence over the naturals is bounded on [[1, N]]
 
     Layer: Complexity.
-    Dependencies: Analysis Exp, Ln, Rpower; Numbers Linarith; Reals
-    Axioms, Derived, Ring, Order, Inequalities, MinMax; Hierarchy
-    Operations, Notations, Ring, OrderedRing, RangeSum; HoTT Basics,
-    Types, Truncations.Core, Spaces.Nat.Core; Stdlib Setoid,
-    Morphisms, Ring, Field.
 
     License: MIT (this repository's LICENSE). *)
 

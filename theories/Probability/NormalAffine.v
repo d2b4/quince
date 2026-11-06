@@ -15,12 +15,6 @@
     2. The expectation
 
     Layer: Probability.
-    Dependencies: Probability DensityMeasure, NormalDensity, Density,
-    LebesgueExpectation; Measure IntegralDilate, IntegralTranslate,
-    IntegralLinear, WithDensity, Integrable, LebesgueBorel, MeasurableReal,
-    Borel, MeasurableMap, SigmaAlgebra; Analysis Pi, Sqrt, Continuity; Reals Axioms,
-    Derived, Ring, Order, Inequalities, Abs; Hierarchy Operations,
-    Notations, Projective; HoTT Basics, Types, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -23,8 +23,6 @@
     3. The category with families
 
     Layer: TypeTheory.
-    Dependencies: CwF, SimplyTyped; Categories Category, Functor,
-    Terminal, Elements, Presheaf; Hierarchy List; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

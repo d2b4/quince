@@ -15,11 +15,6 @@
     3. Examples
 
     Layer: Tensor.
-    Dependencies: Wedge, BlockSign; LinearAlgebra PermSum; Analysis
-    TaylorPoly; Algebra SymmetricGroup, Sign; Combinatorics FiniteTypes,
-    FiniteSum, FiniteSumTypes, FinArith; Reals Axioms, Ring, Pow;
-    Hierarchy Operations, Notations, Monoid, Ring, FinSets; HoTT Basics,
-    Types, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

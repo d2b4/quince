@@ -19,10 +19,6 @@
     2. Functoriality of the triple join
 
     Layer: SyntheticHomotopy.
-    Dependencies: Quince Categories Category, WildCore, WildStrong,
-    WildUniverse, WildZeroGpd; SyntheticHomotopy TriJoinInd,
-    TriJoinRec, TriJoinRecPath, TriJoinRecGpd, TriJoinRecNat; HoTT
-    Basics, Types, Tactics.
 
     License: BSD 2-clause; adapted from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

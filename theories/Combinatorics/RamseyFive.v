@@ -15,10 +15,6 @@
     3. The 5-cycle
 
     Layer: Combinatorics.
-    Dependencies: Ramsey, FinSubsets, SimpleGraph, GraphDelete,
-    GraphWalks, EulerParity, ListSum, FiniteSum, FinSearch, Hierarchy
-    Operations, Notations, Monoid; Hierarchy FinSets, FinSnoc; HoTT Basics,
-    Types, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

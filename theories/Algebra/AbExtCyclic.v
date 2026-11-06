@@ -27,11 +27,6 @@
     3. [Ext(Z/n, A) ≅ A/n]
 
     Layer: Algebra.
-    Dependencies: GroupHom, AbHom, KernelImage, GroupExact,
-    IdealGenerated, AbGroupPath, IntPower, Cyclic, AbSES, AbSESKernel,
-    AbSESPushout, AbExt, AbSESSixTerm, AbSESSixTermExt, AbIntHom; Numbers Int;
-    Hierarchy Operations, Notations, Monoid, Group, AlgebraStructures;
-    HoTT Basics, Types, Truncations.Core, Spaces.Int.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

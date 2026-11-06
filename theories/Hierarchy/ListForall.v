@@ -13,9 +13,7 @@
     2. Forall
     3. Examples
 
-    Layer: Hierarchy. Dependencies: HoTT Basics, Types, Spaces.Nat.Core;
-    Hierarchy List, ListLength, ListReverse, ListNth, ListRemove,
-    ListSeq.
+    Layer: Hierarchy.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

@@ -29,10 +29,6 @@
     3. Continuous images and preconnected spaces
     4. Maps to discrete types and the space of components
     Layer: Topology.
-    Dependencies: Space, Compact, Connected, IntervalConnected,
-    QuotientTopology; Reals Axioms; Hierarchy Operations, Notations,
-    HPropLattice, Subsets; HoTT Basics, Types, Truncations,
-    Colimits.Quotient.
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core Colimits.Quotient.

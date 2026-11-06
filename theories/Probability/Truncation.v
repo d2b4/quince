@@ -17,16 +17,6 @@
     2. Truncating a random variable
 
     Layer: Probability.
-    Dependencies: VarianceSum, MarkovIntegral, LebesgueExpectation,
-    Independence, ProbabilityMeasure;
-    Measure DominatedConvergence, IndicatorReal, IntegralLinear,
-    Integrable, MeasurableReal, Measure, ExtendedReal, Borel,
-    MeasurableMap, SigmaAlgebra; Analysis GeometricIndices, SquareSums,
-    Sequences; Numbers Linarith; Reals Axioms, Derived,
-    Ring, Order, Inequalities,
-    Abs, Archimedean, Dist; Hierarchy Operations, Notations, Orders,
-    RangeSum; HoTT Basics, Types,
-    Truncations.Core, ExcludedMiddle, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -19,10 +19,6 @@
     4. Reaching the vertices with a neighbour
 
     Layer: Combinatorics.
-    Dependencies: GraphTrails, GraphWalkSplice, GraphWalks, GraphReach,
-    GraphDelete, SimpleGraph, FinSearch, ListSum, FiniteSum, Hierarchy
-    Operations, Notations, Monoid; Hierarchy FinSets, List; HoTT Basics,
-    Types, Truncations, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -13,11 +13,6 @@
     1. Π-types, λ and λ⁻¹
 
     Layer: TypeTheory.
-    Dependencies: CwF, NaturalModelCwF, CwFMorphism, CwFPi, CwFMorPi,
-    CwFCalculus, CwFCalculusBoundary, CwFTermClasses, CwFTermCategory,
-    CwFTermTypes, CwFTermTerms, CwFTermModel, CwFTermPi, CwFTermLam,
-    CwFMorAgree, CwFMorAgreePi, CwFTermAgree; Categories Category,
-    Functor; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -13,7 +13,6 @@
     2. Proposition 5.3.1
 
     Layer: Complex/ (above Analysis/).
-    Dependencies: Algebra/PolyEval, PolyDegree, Analysis/ComplexSeries.
 
     License: MIT (this repository's LICENSE). *)
 

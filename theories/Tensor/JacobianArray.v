@@ -26,13 +26,6 @@
     4. Gradients and back-propagation
 
     Layer: Tensor.
-    Dependencies: Contraction, TensorArray, Shape; Analysis Gradient,
-    VecChainRule, DirectionalDerivative, FrechetDerivative, Derivatives;
-    LinearAlgebra LinearMap, DotProduct; Algebra CRingTactic,
-    CRingNormal, MatrixTranspose, MatrixRing, Matrix, FreeModule,
-    ModuleHom, Module; Combinatorics ListSum, FiniteSum, FiniteSumRing;
-    Reals Axioms, Ring; Hierarchy Operations, Notations, Ring, List,
-    FinSets; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

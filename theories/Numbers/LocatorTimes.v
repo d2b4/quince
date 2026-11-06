@@ -19,14 +19,6 @@
     3. Examples
 
     Layer: Numbers.
-    Dependencies: Int, Rationals, RationalsField, RationalsOrder,
-    RationalsOrderedField, RationalsMinMax, RationalsConstructive,
-    RationalsTactic, QPos, OfQConstructive, ConstructiveReals, Linarith,
-    Locator, LocatorBounds, LocatorArith, LocatorScale, Hierarchy
-    Operations, Notations, Orders, Apartness, Monoid, Group, Ring,
-    ApartRing, Field, ConstructiveField, PseudoOrder, PseudoOrderedRing,
-    LatticeOfOrder, ConstructiveOrderedField, OrderedRing, OrderedField;
-    HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). *)
 

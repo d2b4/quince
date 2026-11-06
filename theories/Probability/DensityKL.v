@@ -18,10 +18,6 @@
     3. Exponential densities
 
     Layer: Probability.
-    Dependencies: Density, ExponentialDensity; Analysis Exp, Ln,
-    ImproperExp, ImproperLine, ImproperAlgebra; Reals Axioms, Derived, Ring,
-    Order, Inequalities; Hierarchy Operations, Notations; HoTT Basics,
-    Types, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). *)
 

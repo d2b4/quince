@@ -20,11 +20,6 @@
     4. Eisenstein's lemma
 
     Layer: NumberTheory.
-    Dependencies: FloorSum, GaussFold, GaussLemma, Legendre,
-    LegendreEuler, IntResidue, IntMod; Combinatorics Counting, ListSum,
-    FinSumPermute, FiniteSum; Algebra IdealGenerated, CRingTactic;
-    Numbers Nat, Int; Hierarchy Operations, Notations, Monoid, Ring,
-    Power, FinNat, FinSets; HoTT Basics, Types, Spaces.Nat, Spaces.Int.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -19,9 +19,6 @@
     2. Squares of [y]
 
     Layer: Logic.
-    Dependencies: Logic Pell, PellDivides; Combinatorics NatCongruence,
-    NatDivides, NatDivModLaws, NatNormalize; HoTT Basics, Types,
-    Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

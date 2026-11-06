@@ -25,12 +25,6 @@
     3. Truncated types and sections
 
     Layer: SyntheticHomotopy.
-    Dependencies: SyntheticHomotopy LoopsFunctor, Pi1, HomotopyGroup,
-    WhiteheadsPrinciple; Algebra GroupHom, SubgroupFactor; Hierarchy
-    PointedTrunc, Monoid, AlgebraStructures; HoTT Basics, Types, HFiber,
-    Pointed (Core, Loops), Truncations (Core, Connectedness,
-    SeparatedTrunc), Modalities (ReflectiveSubuniverse, Modality),
-    Universes.HSet.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

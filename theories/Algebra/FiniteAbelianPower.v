@@ -14,9 +14,6 @@
     2. The power of the order
 
     Layer: Algebra.
-    Dependencies: Combinatorics ListSum, FiniteSum, FiniteTypes;
-    Hierarchy Operations, Notations, Monoid, Power, FinSets; HoTT
-    Basics, Types, Truncations, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

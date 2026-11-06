@@ -37,9 +37,6 @@
     3. The wild categories of graphs and of wild 1-categories
 
     Layer: Categories.
-    Dependencies: Categories Category, WildCore, WildOpposite,
-    WildEquiv, WildEquivInstances, WildNatTrans, WildNatEquiv; HoTT
-    Basics.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

@@ -30,12 +30,6 @@
     3. Sets
 
     Layer: Logic.
-    Dependencies: CoherentSemantics, CoherentCalculus, CoherentSyntax,
-    CoherentCategory, HSetCoherent, RegularSoundness, RegularSemantics,
-    RegularCalculus, FinitePowers, RegularCategory, RegularSyntax,
-    Syntax, Subobject, SubobjectPullback, SubobjectImage,
-    SubobjectExists, SubobjectStable; TypeTheory Binding; Categories
-    Category; Hierarchy FinSets, Notations, Orders; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

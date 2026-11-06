@@ -5,7 +5,6 @@
     Source: StatProofBook P96 (bern-pmf), "Probability mass function of the Bernoulli distribution", Joram Soch, 2020-05-11,
     https://statproofbook.github.io/P/bern-pmf.
     Layer: StatsBook.
-    Dependencies: Reals/Axioms, Ring, Order; StatsBook/StatsLibBern.
     License: CC BY-SA 4.0. This file is an adaptation (a formal proof of
     the stated theorem); see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)

@@ -18,11 +18,6 @@
     1. [d] on a family of vectors
 
     Layer: Differential.
-    Dependencies: ExtDeriv, Forms; Tensor WedgeOne, Wedge, Alternating,
-    Multilinear; Algebra FreeModule, Module; Combinatorics ListSum,
-    FiniteTypes, FiniteSum, FiniteSumRing; Reals Axioms, Ring, Pow;
-    Hierarchy FinSets, Operations, Notations, Monoid, Ring; HoTT Basics,
-    Types, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

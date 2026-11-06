@@ -26,10 +26,6 @@
     4. Complements, unions and meets
 
     Layer: Measure.
-    Dependencies: SigmaAlgebra, ExtendedReal, ExtendedSup,
-    ExtendedSeries; Hierarchy Operations, Notations, Orders, RangeSum,
-    HPropLattice, CompleteLattice, Subsets; HoTT Basics, Types,
-    Truncations, Universes.TruncType, ExcludedMiddle, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

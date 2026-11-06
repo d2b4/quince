@@ -27,11 +27,6 @@
     3. Examples
 
     Layer: MDP.
-    Dependencies: HardChainPairs, HardChainParams, HardChain; Probability
-    FiniteSpace, PairHistory; Analysis Exp, Ln, ProductBounds;
-    Combinatorics FiniteTypes, FiniteSum, FiniteSumRing; Reals Axioms,
-    Derived, Ring, Order, Inequalities; Numbers Linarith; Hierarchy
-    Operations, Notations; HoTT Basics, Types, Truncations.
 
     License: MIT (this repository's LICENSE). Original. *)
 

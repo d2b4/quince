@@ -30,11 +30,6 @@
     5. Examples
 
     Layer: Measure.
-    Dependencies: SigmaAlgebra, SigmaGenerated, MeasurableMap, Borel,
-    ProductSigma, SequenceSigma; Topology CompactBox, CompactInterval,
-    DistSet;
-    Reals Axioms; Hierarchy Fin, Operations, Notations, HPropLattice,
-    Subsets; HoTT Basics, Types, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -21,12 +21,6 @@
     3. [Q_min] and [Q_max]
 
     Layer: Numbers.
-    Dependencies: Rationals, RationalsRing,
-    RationalsOrderedField, RationalsTactic, Linarith, Hierarchy
-    Operations, Notations, Orders, OrderedRing, OrderedField,
-    OrderedSquares, Lattice, LatticeOfOrder, DecidablePseudoOrder; HoTT
-    Basics, Types;
-    Stdlib Setoid, Morphisms, Ring.
 
     License: MIT (this repository's LICENSE). *)
 

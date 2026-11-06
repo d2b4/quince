@@ -13,10 +13,6 @@
     2. Independence along equal laws
 
     Layer: Probability.
-    Dependencies: Independence, FiniteSelection, ProbabilityMeasure;
-    Measure SigmaAlgebra, MeasurableMap, Borel; Reals Axioms; Hierarchy
-    Operations, Notations, BoundedLattice, HPropLattice, Subsets; HoTT
-    Basics, Types, ExcludedMiddle, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -19,13 +19,6 @@
     2. The inverse of a map at least 1
 
     Layer: MDP.
-    Dependencies: Measure MeasurableReal, Integrable, MeasurableMap,
-    Borel, SigmaAlgebra; Topology Space, RealMetric; Analysis
-    Continuity, Pi, FiniteMax; Numbers Linarith; Reals Axioms, Derived,
-    Ring, Order, Inequalities, Abs, AbsTriangle, Dist, MinMax; Hierarchy
-    Operations, Notations, Orders, FinInduction, FinNat, FinSeq,
-    FinSets; Combinatorics FiniteTypes; HoTT Basics, Types, Truncations,
-    ExcludedMiddle.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)

@@ -26,11 +26,6 @@
     5. The identity through a ReLU layer
 
     Layer: DeepLearning.
-    Dependencies: Tensor AffineLayer; LinearAlgebra BlockVector;
-    Algebra Module, FreeModule, Matrix, MatrixRing; Combinatorics
-    ListSum, FiniteSum, FiniteSumRing; Reals Axioms, Derived, Ring,
-    Order, MinMax, Parts, Dist, Abs; Hierarchy FinSets, FinBlocks,
-    Operations, Notations; HoTT Basics, Types, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

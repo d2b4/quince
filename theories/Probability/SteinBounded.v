@@ -19,11 +19,6 @@
     2. Bounded solutions
 
     Layer: Probability.
-    Dependencies: NormalDensity, NormalTail; Analysis FunctionLimits,
-    Derivatives, ImproperSubstitution, LimitAtInfinity; Reals Axioms, Derived,
-    Ring, Order, Inequalities, Abs, AbsTriangle, Dist, MinMax; Numbers
-    Linarith; Hierarchy Operations, Notations, Orders; HoTT Basics,
-    Types, Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). *)
 

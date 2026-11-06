@@ -24,11 +24,6 @@
     4. Locality and the chart
 
     Layer: Differential.
-    Dependencies: Atlas, Tangent, TangentLocal, ChartDerivation,
-    TangentBasis; Algebra Module, FreeModule; Topology Space, FilterLimit,
-    Hausdorff; Combinatorics ListSum; Reals Axioms, Ring; Hierarchy
-    FinSets, Operations, Notations, Monoid; HoTT Basics, Types,
-    Truncations, ExcludedMiddle, Universes.TruncType.
 
     License: MIT (this repository's LICENSE). Original. *)
 

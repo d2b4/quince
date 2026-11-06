@@ -22,9 +22,6 @@
     3. Σ-types
 
     Layer: TypeTheory.
-    Dependencies: CwF, CwFWeaken, CwFSigma, NaturalModelCwF,
-    CwFMorphism, CwFTransport, CwFMorPi; Categories Category, Functor,
-    Elements; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

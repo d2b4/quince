@@ -19,9 +19,6 @@
     2. The graph as a domain
 
     Layer: Logic.
-    Dependencies: Hierarchy FinSets, FinSnoc; Logic MuRecursive,
-    Diophantine, DioFinite, MuCompiler; HoTT Basics, Types,
-    Truncations.Core, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

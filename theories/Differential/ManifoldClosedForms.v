@@ -17,12 +17,6 @@
     3. Closed and exact forms
 
     Layer: Differential.
-    Dependencies: ManifoldExtDeriv, ManifoldForm, SmoothForm, FormChart, ChartExtDeriv,
-    ClosedForms, FormSums, Forms, ExtDeriv, FormPartials, SmoothOn, SmoothLocal, Chart,
-    Atlas, Tangent; Analysis OpenVec, Derivatives, PartialIncrement; Tensor Multilinear,
-    Alternating, IteratedPartialsOpen; Topology Space, FilterLimit, Hausdorff; Algebra
-    Module, FreeModule; Reals Axioms, Ring; Hierarchy List, FinSets, Operations,
-    Notations, Update, Subsets; HoTT Basics, Types, Truncations, ExcludedMiddle, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

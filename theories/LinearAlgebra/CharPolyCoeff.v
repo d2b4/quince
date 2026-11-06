@@ -23,12 +23,6 @@
     3. The top coefficients
 
     Layer: LinearAlgebra.
-    Dependencies: PermSum, Determinant, CharPoly, LinearFactors; Algebra
-    SymmetricGroup, Sign, Matrix, MatrixTranspose, Polynomial, PolyRing,
-    PolyDegree, PolyRoots, CRingTactic; Combinatorics ListSum,
-    FiniteSum, FinInjective, SimpleGraph, FinSubsets, FiniteTypes;
-    Hierarchy Operations, Notations, Monoid, Ring, FinSets; HoTT Basics,
-    Types, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

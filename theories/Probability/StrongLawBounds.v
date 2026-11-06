@@ -26,13 +26,6 @@
     2. Averages between squares
 
     Layer: Probability.
-    Dependencies: VarianceSum, MarkovIntegral, LebesgueExpectation,
-    Independence, ProbabilityMeasure; Measure IntegralLinear,
-    Integrable, MeasurableReal, Measure, ExtendedReal, Borel,
-    MeasurableMap, SigmaAlgebra; Analysis SquareSums, AbsoluteSeries;
-    Numbers Linarith; Reals Axioms, Derived, Ring, Order, Inequalities, Abs,
-    AbsTriangle, Archimedean; Hierarchy Operations, Notations, Orders,
-    RangeSum; HoTT Basics, Types, ExcludedMiddle, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

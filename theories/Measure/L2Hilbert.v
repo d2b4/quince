@@ -25,13 +25,6 @@
     4. [L²] is a Hilbert space
 
     Layer: Measure.
-    Dependencies: LpSpaceComplete, LpModule, L2Inner, LpSpace,
-    LpIntegrable, AlmostEverywhere, Measure, Borel, MeasurableMap,
-    SigmaAlgebra, ExtendedReal; LinearAlgebra InnerProduct; Topology
-    InnerNorm, Hilbert, CompleteMetric; Algebra Module; Analysis
-    RealPower; Numbers Linarith; Reals Axioms, Derived, Order,
-    Inequalities; Hierarchy Operations, Notations, Orders, Projective;
-    HoTT Basics, Types, ExcludedMiddle, Colimits.Quotient.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)

@@ -15,8 +15,6 @@
     2. Sequences
 
     Layer: Combinatorics.
-    Dependencies: Countable, Cantor; HoTT Basics, Types,
-    Truncations.Core, Spaces.Nat.Core.
 
     License: MIT; adapted from agda-unimath, whose notice is kept
     verbatim in docs/sources/licenses/agda-unimath.md. *)

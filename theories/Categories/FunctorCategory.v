@@ -14,8 +14,6 @@
     2. [IsPreCategory] and [functor_precategory]
 
     Layer: Categories.
-    Dependencies: Category, Functor, NaturalTransformation; Hierarchy
-    Operations, Notations; HoTT Basics, Types.
 
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)

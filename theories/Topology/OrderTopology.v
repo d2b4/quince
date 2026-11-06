@@ -23,9 +23,6 @@
     5. On Bool
 
     Layer: Topology.
-    Dependencies: Space, Base; Hierarchy Operations, Notations,
-    HPropLattice, CompleteLattice, Subsets, List; HoTT Basics, Types,
-    Truncations, Universes.TruncType.
 
     License: MIT (this repository's LICENSE). Original. *)
 

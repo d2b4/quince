@@ -16,13 +16,6 @@
     3. The reading of a top form
 
     Layer: Differential.
-    Dependencies: Chart, Atlas, ManifoldForm, FormChart, SmoothForm, CkOn, CkOnCompose,
-    SmoothOn, ChartIntegral; Measure SigmaAlgebra, Borel, MeasurableReal, IndicatorReal, Integrable, VecSigma,
-    LebesgueVec, BoxContinuous;
-    Topology Space, Metric, InnerNorm, Compact, CompactBox, EuclideanCompact, SupContinuous;
-    Analysis FrechetDerivative, ContinuityVec, OpenVec; LinearAlgebra DotProduct; Algebra
-    FreeModule; Reals Axioms, Derived, Ring, Order, Abs; Numbers Linarith; Hierarchy FinSets,
-    Operations, Notations, Subsets, Projective; HoTT Basics, Types, Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

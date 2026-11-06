@@ -13,9 +13,6 @@
     Combinatorics/Graph's [PreGraph].
 
     Layer: SyntheticHomotopy.
-    Dependencies: SyntheticHomotopy Diagram, DiagramEquiv, Cocone,
-    CoconeFunctor, Colimit, ColimitFunctor; Combinatorics Graph; HoTT
-    Basics, Types.
 
     License: BSD 2-clause; adapted from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

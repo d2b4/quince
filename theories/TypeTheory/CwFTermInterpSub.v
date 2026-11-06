@@ -21,11 +21,6 @@
     2. Terms
 
     Layer: TypeTheory.
-    Dependencies: CwF, CwFUniverseStr, CwFUnit, CwFIdentity, CwFPi, CwFSigma,
-    CwFCalculus, CwFTelescope, CwFInterp, CwFSound, CwFSoundness,
-    CwFTermClasses, CwFTermCategory, CwFTermTypes, CwFTermTerms,
-    CwFTermUnitId, CwFTermInterp; Hierarchy UniqueChoice; Categories
-    Category, Functor; HoTT Basics, Types, Truncations.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

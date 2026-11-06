@@ -24,10 +24,6 @@
     2. The Π-structure
 
     Layer: TypeTheory.
-    Dependencies: CwF, CwFWeaken, CwFPi, CwFCalculus,
-    CwFCalculusBoundary, CwFTermClasses, CwFTermCategory, CwFTermTypes,
-    CwFTermTerms, CwFTermModel, CwFTermPi; Hierarchy UniqueChoice; HoTT
-    Basics, Types, Truncations.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

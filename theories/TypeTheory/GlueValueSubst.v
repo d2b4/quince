@@ -23,14 +23,6 @@
     3. [unglue] of elements with the same value
 
     Layer: TypeTheory.
-    Dependencies: GlueDataSubst, PresheafGlueSubst,
-    PresheafPartialMapSubst, PresheafPartialSubst, GlueEquivSubst,
-    EquivStrTransport, GlueEquivStr, GlueUnglueNat, PresheafGlueAction,
-    PresheafGlueFibre, PresheafPartialMap, PresheafCofType, KanPiApp,
-    KanSubst, KanStructure, KanFamily, CubeCofibration, CubeSieve,
-    CartesianCube, PresheafPiData, PresheafCwF, PresheafTypes, CwF;
-    Categories Category, Functor, NaturalTransformation, Presheaf,
-    Elements, Yoneda; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

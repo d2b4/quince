@@ -18,11 +18,6 @@
     3. Rank–nullity
     4. Over the two-element field
     Layer: LinearAlgebra.
-    Dependencies: VectorSpace, LinearMap, Echelon, Elimination,
-    Dimension, PivotedBases; Algebra KernelImage, Module, ModuleHom,
-    FreeModule, Matrix, MatrixRing; Hierarchy Operations, Notations,
-    Monoid, Group, Ring, Field, DecField, FinSets; HoTT Basics, Types,
-    Truncations, Spaces.Nat.
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.

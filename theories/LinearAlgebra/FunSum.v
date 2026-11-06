@@ -17,10 +17,6 @@
     2. Maps vanishing off the injective ones
 
     Layer: LinearAlgebra.
-    Dependencies: PermSum; Algebra PairSums, Matrix; Combinatorics
-    ListSum, FiniteSum, FiniteSumTypes, FiniteSumRing, FinInjective,
-    FiniteTypes; Hierarchy Operations, Notations, Monoid, Ring, FinSets, FinSnoc;
-    HoTT Basics, Types, Truncations.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -6,8 +6,6 @@
     Source: StatProofBook P12 (bayes-rule), "Bayes' rule", Joram Soch,
     2020-01-06, https://statproofbook.github.io/P/bayes-rule.
     Layer: StatsBook.
-    Dependencies: Hierarchy Operations, Notations; Reals Axioms, Ring,
-        Order; StatsBook StatsLibRatios; HoTT Basics, Types.
     License: CC BY-SA 4.0. This file is an adaptation (a formal proof of
     the stated theorem); see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)

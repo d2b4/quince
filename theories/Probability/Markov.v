@@ -16,9 +16,6 @@
     4. Chebyshev's inequality
 
     Layer: Probability.
-    Dependencies: FiniteSpace, Expectation; Reals Axioms, Derived, Ring, Order,
-    Inequalities, Abs, AbsTriangle; Hierarchy Operations, Notations;
-    HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). *)
 

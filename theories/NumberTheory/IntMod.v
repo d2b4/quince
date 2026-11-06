@@ -20,11 +20,6 @@
     5. The additive group is the cyclic group
 
     Layer: NumberTheory.
-    Dependencies: IntDivides; Algebra GroupHom, Subgroup,
-    NormalSubgroup, QuotientGroup, Ideal, IdealGenerated, QuotientRing,
-    Cyclic, Divisibility, CRingTactic; Numbers Int; Hierarchy
-    Operations, Notations, Monoid, Ring, AlgebraStructures; HoTT Basics,
-    Types, Truncations, Colimits.Quotient, Spaces.Int.
 
     License: MIT (this repository's LICENSE). Original. *)
 

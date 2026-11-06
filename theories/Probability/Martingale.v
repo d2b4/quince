@@ -28,14 +28,6 @@
     3. Agreement with the conditional expectation
 
     Layer: Probability.
-    Dependencies: Filtration; Measure CondExpL1, CondExpL1Laws,
-    IntegrableSets, CondExpSets, DominatedConvergence, LpSpace,
-    LpIntegrable, IndicatorReal, IntegralLinear, IntegralAE, Integrable,
-    AlmostEverywhere, MeasurableReal, Measure, Borel, MeasurableMap,
-    SigmaAlgebra, ExtendedReal; Numbers Linarith; Reals Axioms, Derived,
-    Ring, Order, Inequalities; Hierarchy Operations, Notations, Orders,
-    HPropLattice, Subsets, Projective; HoTT Basics, Types, Truncations,
-    ExcludedMiddle, Spaces.Nat.Core, Colimits.Quotient.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)

@@ -21,10 +21,6 @@
     3. Soundness and consistency
 
     Layer: Logic.
-    Dependencies: Robinson, TarskiModel, TarskiSound, NegativeFragment,
-    NaturalDeduction, Syntax; TypeTheory Binding; Hierarchy FinSets,
-    List, ListLength; HoTT Basics, Types, Truncations.Core,
-    Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

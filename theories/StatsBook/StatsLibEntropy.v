@@ -7,8 +7,6 @@
     Source: StatProofBook, definitions shared by the entropy proofs in
     this directory (P57, P113, P117, P410, P411); no single page.
     Layer: StatsBook.
-    Dependencies: Reals/Axioms, Derived, Ring, Order, Inequalities, Sum;
-    Analysis/Ln.
     License: CC BY-SA 4.0. This file is an adaptation (a formal proof of
     the stated theorem); see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)

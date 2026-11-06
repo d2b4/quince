@@ -25,14 +25,6 @@
     3. Assumption 2's slope bound
 
     Layer: DeepLearning.
-    Dependencies: DeepLearning Sigmoidal, LogisticSeparable,
-    LogisticSmooth; Optimization Smooth; Analysis Derivatives,
-    Continuity, FunctionLimits, ExtremeValue, Gradient, GradientProduct;
-    LinearAlgebra DotProduct, EuclideanNorm; Combinatorics ListSum,
-    FiniteSumRing; Algebra Module, FreeModule; Reals Axioms, Derived,
-    Ring, Order, Inequalities, Abs, AbsTriangle, Dist; Numbers Linarith;
-    Hierarchy FinSets, Operations, Notations, Orders; HoTT Basics, Types,
-    ExcludedMiddle, Truncations.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

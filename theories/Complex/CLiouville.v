@@ -14,7 +14,6 @@
     3. Liouville's theorem
 
     Layer: Complex/ (above Analysis/).
-    Dependencies: Complex/CCoefficient, CAnalytic, CPsIdentity.
 
     License: MIT (this repository's LICENSE). *)
 

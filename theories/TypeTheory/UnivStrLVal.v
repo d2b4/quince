@@ -23,14 +23,6 @@
     2. The structure by values
 
     Layer: TypeTheory.
-    Dependencies: UnivCompStrs, CoeFibPathDecode, CoeExtDecode,
-    CoeEquivStr, EquivStrTransport, UnivCompMap, UnivCompType,
-    UnivPartial, CpshMapJoin, CoeFibrePath, CoeExtend, CoeMap, LineEnds,
-    FibDecode, FibUniverse, GlueEquivStr, KanSubst, KanPiApp,
-    KanStructure, KanFamily, PresheafPartialMap, PresheafCofType,
-    PresheafTypes, CubeCofibration, CubeSieve, CartesianCube; Categories
-    Category, Functor, NaturalTransformation, Presheaf, Elements,
-    Yoneda, RelativeKleisli; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

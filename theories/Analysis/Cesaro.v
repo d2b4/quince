@@ -8,11 +8,6 @@
     Original.
 
     Layer: Analysis.
-    Dependencies: Analysis SquareSums, AbsoluteSeries, Sequences; Numbers Linarith; Reals
-    Axioms, Derived, Ring, Order, Inequalities, Abs, AbsTriangle, Archimedean,
-    Dist; Hierarchy Operations, Notations, Orders,
-    RangeSum; HoTT Basics, Types, Truncations.Core,
-    Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

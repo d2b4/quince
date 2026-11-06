@@ -18,12 +18,6 @@
     4. The first supplementary law
 
     Layer: NumberTheory.
-    Dependencies: Legendre, IntDivides, IntMod, IntModField,
-    IntModFinite, Totient, Euler; Algebra IdealGenerated, RingUnits,
-    EulerCriterion, ElementOrder; Numbers Int, IntAbs; Hierarchy Operations,
-    Notations, Monoid, Ring, Field, DecField, Power; Combinatorics
-    FiniteTypes; HoTT Basics, Types, Truncations, Spaces.Nat,
-    Spaces.Int.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -15,18 +15,6 @@
     2. Products of non-negative random variables
 
     Layer: Probability.
-    Dependencies: IndependentSimple, MarkovIntegral,
-    LebesgueExpectation, Independence, RandomVariable,
-    ProbabilityMeasure; Measure SimpleDense, ExtendedToReal,
-    DominatedConvergence, IndicatorReal, IntegralLinear, Integrable,
-    IntegralScaling, IntegralAdditive, Integral, SimpleStandard,
-    SimpleIntegral, SimpleFunction, SimpleApproximation, MeasurableExtended,
-    MeasurableReal, ExtendedIncreasing, LebesgueHalfLine, Measure,
-    ExtendedSeries, ExtendedSup, ExtendedReal, Borel, MeasurableMap,
-    SigmaAlgebra; Analysis Sequences, LimitAlgebra; Numbers Linarith;
-    Reals Axioms, Derived, Ring, Order, Inequalities, Abs, MinMax;
-    Hierarchy Operations, Notations, Orders, HPropLattice, Subsets,
-    List; HoTT Basics, Types, Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

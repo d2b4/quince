@@ -33,14 +33,6 @@
     1. The truncation bound
 
     Layer: Statistics.
-    Dependencies: Statistics CharFnRiemann, CharFnContinuity,
-    CharacteristicFunction; Probability Slutsky, LebesgueExpectation,
-    ProbabilityMeasure; Measure IndicatorReal, Integrable, MeasurableReal,
-    Borel, MeasurableMap, SigmaAlgebra; Analysis RiemannSum, Integral,
-    DarbouxSums, TrigBounds, TrigSeries, Complex, Continuity; Numbers
-    Linarith; Reals Axioms, Derived, Ring, Order, Inequalities, Abs,
-    AbsTriangle; Hierarchy Operations, Notations; HoTT Basics, Types,
-    Truncations.Core, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

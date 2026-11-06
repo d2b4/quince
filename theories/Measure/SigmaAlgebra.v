@@ -28,9 +28,6 @@
     4. The discrete σ-algebra
 
     Layer: Measure.
-    Dependencies: Hierarchy Fin, Operations, Notations, HPropLattice,
-    CompleteLattice, Subsets; HoTT Basics, Types, Truncations,
-    Universes.TruncType, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -10,7 +10,6 @@
     Original.
 
     Layer: Hierarchy.
-    Dependencies: HoTT Basics, Types, Spaces.Nat.Core; Hierarchy List.
 
     License: MIT (this repository's LICENSE). Original. *)
 

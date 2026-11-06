@@ -20,16 +20,6 @@
     3. The density
 
     Layer: Measure.
-    Dependencies: MeasurePlus, L2Hilbert, L2Inner, LpSpace,
-    LpIntegrable, IntegralLinear, IntegralAE, Integrable,
-    IndicatorReal, AlmostEverywhere, Measure, MeasurableMap, Borel,
-    ExtendedReal, SigmaAlgebra; Topology Riesz, LinearFunctional,
-    InnerNorm, Hilbert; Algebra Module, ModuleHom; Reals Axioms,
-    Derived, Ring, Order, Inequalities, Abs, AbsTriangle; Numbers Linarith; Analysis Sqrt; LinearAlgebra
-    InnerProductNorm; Hierarchy Operations,
-    Notations, Orders, HPropLattice, Subsets, Projective; HoTT Basics,
-    Types, Truncations, ExcludedMiddle, Colimits.Quotient; Stdlib
-    Setoid, Morphisms, Ring (for [ring_paths]).
 
     License: MIT (this repository's LICENSE). Original. *)
 

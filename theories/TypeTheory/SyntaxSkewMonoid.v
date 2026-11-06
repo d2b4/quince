@@ -20,12 +20,6 @@
     2. The syntax skew-monoid
 
     Layer: TypeTheory.
-    Dependencies: Binding, Substitution, SyntaxMonad; Categories
-    Category, Functor, NaturalTransformation, FunctorCategory,
-    RelativeMonad, SkewMonoidal, SkewMonoid, LanSets, PointwiseLan,
-    PointwiseLanSets, LanSkewMonoidal, RelativeSkewMonoid,
-    RelativeSkewRoundTrip; Hierarchy FinSets; HoTT Basics, Types,
-    Colimits.Quotient, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

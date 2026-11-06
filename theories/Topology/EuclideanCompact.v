@@ -29,13 +29,6 @@
     5. Examples
 
     Layer: Topology.
-    Dependencies: Space, Metric, RealMetric, InnerNorm, Hilbert, SupMetric, Compact,
-    MetricCompact, CompactBox; Analysis OpenVec; LinearAlgebra
-    DotProduct, EuclideanNorm, InnerProduct; Algebra FreeModule;
-    Combinatorics ListSum, FiniteSumRing, FiniteTypes; Reals Axioms,
-    Derived, Ring, Order, Inequalities, MinMax, Dist; Numbers Linarith; Hierarchy Operations, Notations,
-    Orders, OrderedRing, OrderedField, DecField, HPropLattice, Subsets,
-    FinSets; HoTT Basics, Types, Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

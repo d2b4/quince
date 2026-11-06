@@ -18,12 +18,6 @@
     2. Bounded and coercive forms; solutions are unique
 
     Layer: Topology.
-    Dependencies: InnerNorm, Parallelogram,
-    LinearFunctional; LinearAlgebra InnerProduct; Algebra Bilinear, Module; Numbers Linarith;
-    Reals Axioms, Derived,
-    Ring, Order, Inequalities, Abs; Hierarchy Operations, Notations,
-    Orders, Monoid, Ring, Field, OrderedRing, OrderedField,
-    OrderedSquares; HoTT Basics, Types, Truncations.
 
     License: MIT (this repository's LICENSE). Original. *)
 

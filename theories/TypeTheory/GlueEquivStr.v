@@ -26,9 +26,6 @@
     3. Equivalence structures
 
     Layer: TypeTheory.
-    Dependencies: PresheafPartialMap, KanStructure, KanFamily,
-    KanPiApp, CubeCofibration, CubeSieve, CartesianCube, PresheafTypes;
-    Categories Category, Functor, Presheaf, Elements; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -19,11 +19,6 @@
     3. Exhaustions and σ-finite measures
 
     Layer: Measure.
-    Dependencies: SigmaAlgebra, FiniteMeasure, DisjointDifferences,
-    ExtendedReal, ExtendedSup, ExtendedScaling, Measure, MeasureLimits;
-    Reals Axioms, Derived, Order; Hierarchy Operations, Notations, Orders,
-    BoundedLattice, HPropLattice, Subsets; HoTT Basics, Types, Truncations,
-    ExcludedMiddle, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

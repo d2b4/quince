@@ -29,10 +29,6 @@
     5. The counit
 
     Layer: SyntheticHomotopy.
-    Dependencies: SyntheticHomotopy SuspensionFunctor; Hierarchy
-    Suspension, PointedTrunc; SyntheticHomotopy LoopsFunctor,
-    BlakersMassey; HoTT Basics, Types, Pointed (Core, Loops, pEquiv),
-    Truncations (Core, Connectedness).
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

@@ -16,11 +16,6 @@
     1. Increasing limits
 
     Layer: Measure.
-    Dependencies: IntegralLinear, Integrable, IntegralAdditive, Integral,
-    ExtendedIncreasing, ExtendedSup, ExtendedSeries, ExtendedReal,
-    MeasurableExtended, MeasurableReal, Measure, MeasurableMap,
-    SigmaAlgebra; Analysis Sequences; Reals Axioms, Order; Hierarchy
-    Operations, Notations, Orders; HoTT Basics, Types, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -16,10 +16,6 @@
     1. Derivations are local
 
     Layer: Differential.
-    Dependencies: Atlas, BumpCover, Tangent; Topology Space,
-    FilterLimit, Compact; Algebra FreeModule; Reals Axioms, Ring,
-    Order; Hierarchy Operations, Notations, Orders, Subsets; HoTT
-    Basics, Types, Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

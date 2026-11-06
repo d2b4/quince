@@ -19,12 +19,6 @@
     2. The squared distance after one step
 
     Layer: Optimization.
-    Dependencies: ConvexVec, Smooth, GradientDescent,
-    GradientDescentLinear; Algebra Module, FreeModule; LinearAlgebra
-    DotProduct, EuclideanNorm; Numbers Linarith; Reals Axioms, Derived, Ring,
-    Order, Inequalities, Pow; Hierarchy Operations, Notations, Orders,
-    OrderedSquares, HPropLattice, Subsets,
-    RangeSum; HoTT Basics, Types, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

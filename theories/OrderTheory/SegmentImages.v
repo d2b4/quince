@@ -22,9 +22,6 @@
     2. The images of the initial segments
 
     Layer: OrderTheory.
-    Dependencies: Ordinal, OrdinalTrichotomy, Hierarchy Operations,
-    Notations, Orders, Subsets; HoTT Basics, Types,
-    Universes.TruncType, Truncations.Core, ExcludedMiddle.
 
     License: BSD 2-clause (Coq-HoTT); the notice is kept verbatim in
     docs/sources/licenses/Coq-HoTT.md. *)

@@ -19,13 +19,6 @@
     1. Permuting the first places of an independent sample
 
     Layer: Probability.
-    Dependencies: FiniteCylinders, FiniteSelection, ProbabilityMeasure,
-    LebesgueExpectation, Independence, IndependentSample; Measure SigmaAlgebra,
-    SigmaGenerated, MeasurableMap, ExtendedSeries, SequenceSigma,
-    FiniteMeasure, Pushforward, MeasureUnique, Borel, ChangeOfVariables,
-    MeasureAgree; Reals Axioms; Hierarchy Operations, Notations,
-    HPropLattice, Subsets, Projective; HoTT Basics, Types, Truncations.Core,
-    Universes.TruncType, ExcludedMiddle, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -18,9 +18,6 @@
     3. Non-divisibility (Proposition 2.6)
 
     Layer: Logic.
-    Dependencies: Logic DioLogic; Combinatorics NatDivides,
-    NatDivMod; HoTT Basics, Types,
-    Truncations.Core, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

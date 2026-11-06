@@ -24,11 +24,6 @@
     4. The regret bound
 
     Layer: Learning.
-    Dependencies: Analysis Exp, Ln, Sqrt, HoeffdingBound; Combinatorics
-    FiniteSum, FiniteSumRing, ListSum; Reals Axioms, Derived, Ring, Order,
-    Inequalities, Archimedean; Numbers Linarith; Hierarchy FinSets,
-    RangeSum, Operations, Notations; HoTT Basics, Types, ExcludedMiddle,
-    Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

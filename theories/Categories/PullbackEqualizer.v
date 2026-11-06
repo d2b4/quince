@@ -19,8 +19,6 @@
     1. The pullback of an equalizer
 
     Layer: Categories.
-    Dependencies: Category, BinProduct, Equalizer; Hierarchy
-    Operations, Notations; HoTT Basics, Types.
 
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)

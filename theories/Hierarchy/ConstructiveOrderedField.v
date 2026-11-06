@@ -31,9 +31,6 @@
     4. Strict inequalities with meet and join
 
     Layer: Hierarchy.
-    Dependencies: Operations, Notations, Orders, Apartness, Monoid,
-    Ring, ApartRing, Field, ConstructiveField, PseudoOrder,
-    PseudoOrderedRing, LatticeOfOrder, HoTT Basics, Types, Truncations.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

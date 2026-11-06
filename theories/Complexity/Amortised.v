@@ -20,8 +20,6 @@
     2. The binary counter
 
     Layer: Complexity.
-    Dependencies: Complexity Cost; Numbers Nat; Hierarchy Operations,
-    Notations, List, RangeSum; HoTT Basics, Types, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). *)
 

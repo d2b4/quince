@@ -12,11 +12,6 @@
     2. The nested triangles
 
     Layer: Complex.
-    Dependencies: Complex CLimit, CSegment, CTriangle; Analysis Sequences,
-    Complex, ComplexModulus, ComplexCauchy; Reals Axioms, Derived, Ring,
-    Order, Inequalities, Archimedean; Numbers Linarith; Algebra CRingTactic;
-    Hierarchy Notations; HoTT Basics, Truncations.Core, ExcludedMiddle,
-    Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). *)
 

@@ -20,13 +20,6 @@
     3. Limits almost everywhere
 
     Layer: Measure.
-    Dependencies: ExtendedArith, AlmostEverywhere, IntegralAE,
-    IndicatorReal, MeasurableReal, MeasurableLimit, MeasurableExtended,
-    MeasureLimits, ExtendedSeries, Integral, Measure, Borel, MeasurableMap,
-    SigmaAlgebra, ExtendedReal; Analysis Sequences, CauchyComplete,
-    LimitAlgebra; Reals Axioms, Derived, Ring, Order, Inequalities;
-    Hierarchy Operations, Notations, Orders, HPropLattice, Subsets; HoTT
-    Basics, Types, Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

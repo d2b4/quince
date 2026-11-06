@@ -33,8 +33,6 @@
     3. Acyclic maps are the dependent epimorphisms
 
     Layer: SyntheticHomotopy.
-    Dependencies: Acyclic, Epimorphism, AcyclicMap; HoTT Basics, Types,
-    HFiber.
 
     License: MIT; adapted from agda-unimath, whose notice is kept
     verbatim in docs/sources/licenses/agda-unimath.md. *)

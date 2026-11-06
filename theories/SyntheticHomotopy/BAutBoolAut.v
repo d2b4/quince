@@ -15,8 +15,6 @@
     2. A nontrivial 2-central element of [BAut (BAut Bool)]
 
     Layer: SyntheticHomotopy.
-    Dependencies: BAutBool, BAutBoolPairing; Hierarchy/BAut,
-    BAutCenter; HoTT Basics, Types, Pointed.Core.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

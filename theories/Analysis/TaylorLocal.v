@@ -17,11 +17,6 @@
     2. Examples
 
     Layer: Analysis.
-    Dependencies: PartialIncrement, ChainRule, Derivatives; Reals
-    Axioms, Derived, Ring, Order, Inequalities, Abs, AbsTriangle; Numbers
-    Linarith;
-    Hierarchy Operations, Notations; HoTT Basics, Types,
-    ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

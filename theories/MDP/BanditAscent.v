@@ -29,11 +29,6 @@
     4. Examples
 
     Layer: MDP.
-    Dependencies: BanditSmooth, BanditSoftmax, StochasticPolicy,
-    SoftmaxPartial; Combinatorics ListSum, ListSumMap; Reals Axioms,
-    Derived, Ring, Order, Inequalities; Numbers Linarith; Hierarchy
-    Operations, Notations, Orders, List; HoTT Basics, Types, Spaces.Nat,
-    ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

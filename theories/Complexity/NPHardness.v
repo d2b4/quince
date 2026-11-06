@@ -16,10 +16,6 @@
     3. NP-hardness
 
     Layer: Complexity.
-    Dependencies: Complexity WeakCbv, WeakCbvMeasures, ScottEncoding,
-    LComputable, PolyBound, ComplexityClasses; TypeTheory Binding,
-    Substitution; Combinatorics GraphPaths; Hierarchy FinSets, List;
-    HoTT Basics, Types, Truncations, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). *)
 

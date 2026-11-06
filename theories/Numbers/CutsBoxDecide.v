@@ -13,11 +13,6 @@
     2. The decision
 
     Layer: Numbers.
-    Dependencies: Rationals, RationalsOrder, RationalsOrderedField,
-    RationalsTactic, RationalsMinMax, Linarith, QIntervals, Cuts,
-    CutsApprox, CutsBox, Hierarchy Operations, Notations, OrderedRing;
-    HoTT Basics, Types, Truncations; Stdlib Setoid, Morphisms, Ring,
-    Field.
 
     License: MIT (this repository's LICENSE). *)
 

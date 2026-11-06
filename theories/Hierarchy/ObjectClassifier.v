@@ -25,9 +25,6 @@
     5. Examples
 
     Layer: Hierarchy.
-    Dependencies: HoTT Basics, Types, HFiber, Limits.Pullback, Pointed
-    (Core, pEquiv), Truncations (Core, Connectedness),
-    Modalities.ReflectiveSubuniverse; Hierarchy PointedFiber.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

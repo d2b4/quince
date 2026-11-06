@@ -27,8 +27,6 @@
     4. The cofiber of an equivalence and of a point
 
     Layer: SyntheticHomotopy.
-    Dependencies: HoTT Basics, Types, Pointed.Core, Colimits.Pushout,
-    Homotopy.NullHomotopy.
 
     License: MIT; adapted from agda-unimath, whose notice is kept
     verbatim in docs/sources/licenses/agda-unimath.md. *)

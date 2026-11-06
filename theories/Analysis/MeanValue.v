@@ -21,11 +21,6 @@
     3. Comparison, strict monotonicity and bounded derivatives
 
     Layer: Analysis.
-    Dependencies: Reals Axioms, Derived, Ring, Order, Inequalities, Abs,
-    AbsTriangle; Analysis FunctionLimits, Continuity, Derivatives,
-    ExtremeValue, Rolle, MonotoneInverse; Numbers Linarith; Hierarchy
-    Operations, Notations; HoTT Basics, Types, Truncations,
-    ExcludedMiddle; Stdlib Setoid, Morphisms, Ring, Field.
 
     License: MIT (this repository's LICENSE). *)
 

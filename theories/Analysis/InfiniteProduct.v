@@ -37,9 +37,6 @@
     5. Examples
 
     Layer: Analysis.
-    Dependencies: Exp, Ln, Sequences, LimitAlgebra; Reals Axioms, Derived, Ring,
-    Order, Inequalities; Hierarchy Operations, Notations, RangeSum,
-    OrderedSquares; HoTT Basics, Types, Spaces.Nat.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)

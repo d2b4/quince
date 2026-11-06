@@ -19,9 +19,6 @@
     5. The reals and [Ci]
 
     Layer: Analysis.
-    Dependencies: Reals Axioms, Ring, Order, Inequalities; Numbers
-    Linarith; Hierarchy Operations, Notations, Ring, Field; HoTT Basics,
-    Types.
 
     License: MIT (this repository's LICENSE). *)
 

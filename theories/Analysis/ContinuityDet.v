@@ -11,11 +11,6 @@
     Original.
 
     Layer: Analysis.
-    Dependencies: ContinuityVec, FrechetDerivative; LinearAlgebra
-    Determinant, PermSum; Algebra FreeModule, Matrix; Combinatorics
-    FiniteType, FiniteTypes, FiniteSum, ListSum; Reals Axioms, Derived;
-    Hierarchy FinSets, Operations, Notations, Orders; HoTT Basics, Types,
-    Truncations.
 
     License: MIT (this repository's LICENSE). Original. *)
 

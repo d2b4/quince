@@ -19,8 +19,6 @@
     3. Bool is a Boolean algebra
 
     Layer: Hierarchy.
-    Dependencies: Lattice, LatticeOrder, BoundedLattice, Complement,
-    DistributiveLattice, Operations, Notations, HoTT Basics, Types.
 
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)

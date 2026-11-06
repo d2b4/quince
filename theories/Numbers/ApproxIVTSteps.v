@@ -21,9 +21,6 @@
     3. Meets under translation
 
     Layer: Numbers.
-    Dependencies: Hierarchy Operations, Notations, Orders, Apartness,
-    Monoid, Group, Ring, ApartRing, PseudoOrder, PseudoOrderedRing,
-    LatticeOfOrder; HoTT Basics, Types, Truncations.
 
     License: MIT (this repository's LICENSE). Original. *)
 

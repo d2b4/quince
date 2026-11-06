@@ -31,13 +31,6 @@
     6. Pythagoras
 
     Layer: Topology.
-    Dependencies: Space, Metric, Compact, CompleteMetric, InnerNorm,
-    Hilbert, Parallelogram, NearestPoint, NearestExists; LinearAlgebra
-    InnerProduct; Algebra Subgroup, Module, Submodule, Convex; Numbers
-    Linarith; Reals Axioms, Derived, Ring, Order, Inequalities;
-    Hierarchy Operations, Notations, Orders, Monoid, OrderedSquares,
-    HPropLattice, Subsets, Projective; HoTT Basics, Types, Truncations,
-    ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

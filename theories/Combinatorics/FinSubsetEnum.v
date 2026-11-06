@@ -20,8 +20,6 @@
     3. Examples
 
     Layer: Combinatorics.
-    Dependencies: FinSubsets, ListSum; Hierarchy FinSets; HoTT Basics,
-    Types, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

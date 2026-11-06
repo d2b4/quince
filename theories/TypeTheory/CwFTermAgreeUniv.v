@@ -24,14 +24,6 @@
     4. The closure at true
 
     Layer: TypeTheory.
-    Dependencies: CwF, NaturalModelCwF, CwFUnit, CwFPi, CwFSigma,
-    CwFUniverse, CwFUniverseCodes, CwFUniverseSigma, CwFMorphism,
-    CwFMorUniv, CwFMorUnivCodes, CwFCalculus, CwFCalculusBoundary,
-    CwFTermClasses, CwFTermCategory, CwFTermTypes, CwFTermTerms,
-    CwFTermModel, CwFTermUnitId, CwFTermLam, CwFTermProj, CwFTermUniv,
-    CwFTermUnivCodes, CwFMorAgree, CwFMorAgreeUniv,
-    CwFMorAgreeUnivCodes, CwFTermAgree;
-    Categories Category, Functor; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -30,9 +30,6 @@
     5. Examples
 
     Layer: SyntheticHomotopy.
-    Dependencies: SyntheticHomotopy JoinCore; HoTT Basics, Types,
-    HFiber, Colimits (Pushout, SpanPushout), Truncations (Core,
-    Connectedness), Modalities.ReflectiveSubuniverse.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

@@ -21,8 +21,6 @@
     4. Maps that move no index down
 
     Layer: Combinatorics.
-    Dependencies: FinSearch; Hierarchy FinNat, FinSets; HoTT Basics,
-    Types, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

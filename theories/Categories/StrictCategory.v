@@ -22,7 +22,6 @@
     3. The indiscrete precategory of a type
 
     Layer: Categories.
-    Dependencies: Category, Iso, Univalent, Functor, GroupoidCategory; HoTT Basics, Types.
 
     License: BSD 2-clause (Coq-HoTT); the notice is kept verbatim in
     docs/sources/licenses/Coq-HoTT.md. *)

@@ -25,8 +25,6 @@
     2. Constructions with algebraically injective types
 
     Layer: SyntheticHomotopy.
-    Dependencies: SyntheticHomotopy TypeFamKanExt; HoTT Basics, Types, HFiber,
-    Truncations.Core, Modalities.Modality.
 
     License: BSD 2-clause; adapted from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

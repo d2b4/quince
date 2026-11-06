@@ -15,8 +15,6 @@
     2. Quantifier-free formulas
 
     Layer: Logic.
-    Dependencies: Logic Syntax; TypeTheory Binding; Hierarchy FinSets;
-    HoTT Basics, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -22,12 +22,6 @@
     4. Examples: zero, finite measures; restriction to a smaller σ-algebra
 
     Layer: Measure.
-    Dependencies: SigmaAlgebra, FiniteMeasure, ExtendedReal,
-    ExtendedSup, ExtendedSeries; Reals Axioms, Derived; Hierarchy Operations,
-    RangeSum,
-    Notations, Orders, HPropLattice, CompleteLattice, Subsets; HoTT
-    Basics, Types, Truncations, Universes.TruncType, ExcludedMiddle,
-    Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

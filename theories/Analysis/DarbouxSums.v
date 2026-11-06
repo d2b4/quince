@@ -17,8 +17,6 @@
     4. Lower sums are below upper sums
 
     Layer: Analysis.
-    Dependencies: Reals Axioms, Derived, Ring, Order, Inequalities; Hierarchy
-    Operations and Notations; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). *)
 

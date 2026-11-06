@@ -24,14 +24,6 @@
     5. Agreement with [of_Q]; the rationals
 
     Layer: Numbers.
-    Dependencies: Int, Rationals, RationalsField,
-    RationalsOrder, RationalsOrderedField, RationalsMinMax,
-    RationalsConstructive, IntSign, OfInt, OfQ, OfQOrder; Hierarchy
-    Operations, Notations, Orders, Apartness, Monoid, Ring, ApartRing,
-    Field, ConstructiveField, PseudoOrder, PseudoOrderedRing,
-    ConstructiveOrderedField, OrderedRing, OrderedField,
-    DecidablePseudoOrder; HoTT Basics, Types, Truncations,
-    Colimits.Quotient, Spaces.Int.
 
     License: MIT (this repository's LICENSE). Original. *)
 

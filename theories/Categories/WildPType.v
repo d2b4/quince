@@ -25,9 +25,6 @@
     3. The zero object and the forgetful functor
 
     Layer: Categories.
-    Dependencies: Categories Category, WildCore, WildStrong, WildGroupoid,
-    WildInitialTerminal, WildPointed, WildUniverse; HoTT Basics, Types,
-    Pointed.Core.
 
     License: BSD 2-clause; adapted from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

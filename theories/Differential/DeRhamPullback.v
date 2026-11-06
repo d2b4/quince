@@ -14,12 +14,6 @@
     2. The map on classes
 
     Layer: Differential.
-    Dependencies: ClosedForms, DeRham, CkOn, SmoothSum, SmoothOn, ChartJacobian,
-    Forms, ExtDeriv, FormPartials, Pullback, ChartExtDeriv, SmoothForm; Analysis
-    Derivatives, OpenVec, OpenSubsets, PartialIncrement; Algebra Module,
-    FreeModule, Matrix, MatrixRing, MatrixTranspose; Reals Axioms, Ring; Hierarchy
-    FinSets, Operations, Notations; HoTT Basics, Types, Truncations,
-    ExcludedMiddle, Spaces.Nat, Colimits.Quotient.
 
     License: MIT (this repository's LICENSE). Original. *)
 

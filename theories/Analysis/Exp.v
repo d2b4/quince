@@ -13,9 +13,6 @@
     use the laws and never unfold the series.
 
     Layer: Analysis.
-    Dependencies: ExpModel, ExpSeries, Reals Axioms, Derived, Ring, Order,
-    Inequalities, Archimedean, Abs, Hierarchy Operations and Notations,
-    HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). *)
 

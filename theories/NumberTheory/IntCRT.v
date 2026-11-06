@@ -16,10 +16,6 @@
     3. Uniqueness modulo the product
 
     Layer: NumberTheory.
-    Dependencies: IntBezout, IntMod; Algebra Ideal, IdealGenerated,
-    ChineseRemainder, Divisibility, CRingTactic; Numbers Int; Hierarchy
-    Operations, Notations, Monoid, Ring; HoTT Basics, Types,
-    Truncations, Spaces.Int.
 
     License: MIT (this repository's LICENSE). Original. *)
 

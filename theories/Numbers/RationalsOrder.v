@@ -19,10 +19,6 @@
     4. The ordered ring
 
     Layer: Numbers.
-    Dependencies: Int, IntOrder, IntRing, IntSign, Rationals,
-    RationalsRing, RationalsField, Hierarchy Operations, Notations,
-    Orders, Monoid, Ring, OrderedRing, HoTT Basics, Types,
-    Truncations, Colimits.Quotient, Spaces.Int.
 
     License: MIT (this repository's LICENSE). Original. *)
 

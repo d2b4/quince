@@ -30,12 +30,6 @@
     4. Examples
 
     Layer: Probability.
-    Dependencies: IndependentSelection, Independence, FiniteSelection,
-    IndependentProduct, LebesgueExpectation, ProbabilityMeasure; Measure
-    Integrable, SigmaGenerated, MeasurableReal, MeasurableMap, Borel,
-    SigmaAlgebra; Analysis Continuity; Reals Axioms, Ring; Hierarchy
-    Operations, Notations, HPropLattice, Subsets, RangeSum, Projective;
-    HoTT Basics, Types, Truncations, ExcludedMiddle, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

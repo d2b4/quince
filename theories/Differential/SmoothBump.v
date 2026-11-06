@@ -19,12 +19,6 @@
     2. The bump
 
     Layer: Differential.
-    Dependencies: CkOn, SmoothOn, SmoothOne, SmoothLocal, Atlas;
-    Analysis SmoothStep, Exp, OpenVec; LinearAlgebra DotProduct; Algebra
-    FreeModule; Reals Axioms, Derived, Ring, Order,
-    Inequalities; Numbers Linarith; Hierarchy FinSets,
-    Operations, Notations, Orders; HoTT Basics, Types, Truncations,
-    ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

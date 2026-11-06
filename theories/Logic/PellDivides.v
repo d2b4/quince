@@ -19,9 +19,6 @@
     3. Congruences modulo [a − 1] and [2]
 
     Layer: Logic.
-    Dependencies: Logic Pell; Combinatorics NatCongruence, NatDivides,
-    NatDivMod, NatGcd, NatNormalize; HoTT Basics, Types,
-    Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

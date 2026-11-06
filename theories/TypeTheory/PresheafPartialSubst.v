@@ -16,12 +16,6 @@
     2. Values along the law
 
     Layer: TypeTheory.
-    Dependencies: CwF, CwFWeaken, ReducibilityPi, PresheafTypes,
-    PresheafTerms, PresheafCwF, PresheafLift, PresheafPiData, PresheafPi,
-    PresheafPiSubst, CartesianCube, CubeSieve, KanPiApp,
-    PresheafCofType, PresheafPartialMap; Categories Category, Functor,
-    NaturalTransformation, Presheaf, Elements, Yoneda; HoTT Basics,
-    Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

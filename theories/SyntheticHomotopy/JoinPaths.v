@@ -17,8 +17,6 @@
     3. Diamonds
 
     Layer: SyntheticHomotopy.
-    Dependencies: Quince SyntheticHomotopy JoinCore; HoTT Basics,
-    Types, Cubical.DPath, Cubical.PathSquare.
 
     License: BSD 2-clause; adapted from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

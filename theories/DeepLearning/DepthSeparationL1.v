@@ -22,12 +22,6 @@
     1. Depth separation in [L¹]
 
     Layer: DeepLearning.
-    Dependencies: DeepLearning CellIntegral, PwlIntegral,
-    DepthSeparation, Triangle, ReluRepresent, NetworkPiecewiseLinear,
-    PiecewiseLinear, Feedforward; Analysis Integral; Reals Axioms,
-    Derived, Ring, Order, Inequalities, Abs, Pow, Archimedean; Numbers
-    Linarith; Hierarchy List, Operations, Notations; HoTT Basics, Types,
-    Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

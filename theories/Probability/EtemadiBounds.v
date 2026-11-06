@@ -19,17 +19,6 @@
     2. The deviations along [index j]
 
     Layer: Probability.
-    Dependencies: StrongLawBounds, Truncation, BorelCantelli, VarianceSum,
-    MarkovIntegral, LebesgueExpectation, IndependentSimple, Independence,
-    RandomVariable, ProbabilityMeasure; Measure IndicatorReal,
-    IntegralLinear, Integrable, MeasurableReal, MeasureMonotone,
-    FiniteMeasure, Measure, ExtendedReal, Borel, MeasurableMap,
-    SigmaAlgebra; Analysis GeometricIndices, SquareSums,
-    MonotoneConvergence, Series, Sequences; Numbers Linarith; Reals
-    Axioms, Derived, Ring, Order, Inequalities, Abs, Archimedean, Sum; Hierarchy
-    Operations, Notations, Orders,
-    HPropLattice, Subsets, RangeSum; HoTT Basics, Types,
-    Truncations.Core, ExcludedMiddle, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

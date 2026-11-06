@@ -20,9 +20,6 @@
     3. The decidable field; a field and an integral domain under Funext
 
     Layer: Numbers.
-    Dependencies: Rationals, RationalsRing, Int, IntRing, Hierarchy
-    Operations, Notations, Orders, Apartness, Ring, Field, HoTT Basics,
-    Types, Truncations, Colimits.Quotient, Spaces.Int.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

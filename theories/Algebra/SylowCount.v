@@ -21,12 +21,6 @@
     4. [nₚ] divides the index
 
     Layer: Algebra.
-    Dependencies: Subgroup, NormalSubgroup, NormalClosure, LeftCoset,
-    Lagrange, GroupAction, OrbitStabiliser, OrbitCount, PGroup, Sylow,
-    SylowExtend, ConjugateSubgroup, Normaliser, SylowConjugate,
-    SylowSet, SylowNormalising; Combinatorics ClassCount, FiniteTypes;
-    Hierarchy Operations, Notations, Monoid, AlgebraStructures; HoTT
-    Basics, Types, Truncations, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

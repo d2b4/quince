@@ -27,15 +27,6 @@
     2. The path
 
     Layer: TypeTheory.
-    Dependencies: UnivEquivStrSubst, GlueDataSubst, GlueEquivSubst,
-    PresheafPartialMapSubst, UnivCompEquiv, UnivCompStrs, EquivStrJoin,
-    EquivStrSides, EquivStrSubst, EquivStrTransport, UnivCompMap,
-    CpshMapJoin, UnivCompType, UnivPartial, FibDecode, FibUniverse,
-    GlueEquivStr, CoeMap, LineEnds, PresheafPartialMap, KanPiApp,
-    KanSubst, KanStructure, KanFamily, PresheafCofType, PresheafTypes,
-    CubeCofibration, CubeSieve, CartesianCube; Categories Category,
-    Functor, NaturalTransformation, Presheaf, Elements, Yoneda,
-    RelativeKleisli; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

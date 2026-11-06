@@ -1,3 +1,3 @@
 (** No license in the header.
-    Layer: Numbers. Dependencies: none. *)
+    Layer: Numbers. *)
 (* License: MIT *)

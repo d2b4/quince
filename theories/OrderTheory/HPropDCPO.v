@@ -17,9 +17,6 @@
     4. The pointed DCPO [hprop_pdcpo]
 
     Layer: OrderTheory.
-    Dependencies: DirectedSets, DCPOs, Hierarchy Operations,
-    CompleteLattice, HoTT Basics, Types,
-    Truncations, Universes.TruncType.
 
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)

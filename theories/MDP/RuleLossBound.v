@@ -38,16 +38,6 @@
     3. Examples
 
     Layer: MDP.
-    Dependencies: RuleDevUnion, RuleSimulation, OptimalSampleComplexity,
-    OptimalTarget, OptimalVarianceBound, OptimalSimulation, GreedyQLoss,
-    SampleBudgetQIterates, SampleComplexityBernsteinUnion,
-    SampleComplexityBernstein, SampleComplexity, BellmanOptimal,
-    BellmanResidual, Mdp, Pmf, PmfExpectation, PmfVariance; Topology
-    SupMetric; Analysis Exp, Sqrt; Combinatorics FiniteTypes,
-    FiniteSigma, FiniteClosure, FiniteSum; Numbers Linarith; Reals
-    Axioms, Derived, Ring, Order, Inequalities, Abs, AbsTriangle, Dist,
-    Pow; Hierarchy Operations, Notations, Orders, HPropLattice, Subsets;
-    HoTT Basics, Types, Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

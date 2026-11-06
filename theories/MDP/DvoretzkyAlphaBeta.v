@@ -27,17 +27,6 @@
     2. Dvoretzky's theorem with step sizes
 
     Layer: MDP.
-    Dependencies: DvoretzkyExtended, DvoretzkyAS, DvoretzkyL2;
-    Probability NoiseMoment, Filtration, LebesgueExpectation,
-    ProbabilityMeasure; Measure CondExpPos, CondExpTower, CondExpL2,
-    L2Hilbert, L2Inner, LpSpace, LpIntegrable, IntegralAE, Integrable,
-    AlmostEverywhere, MeasurableReal, ExtendedSeries, ExtendedReal,
-    Measure, Borel, MeasurableMap, SigmaAlgebra; Analysis
-    AbsoluteSeries, ProductDivergent, Series, Sequences; Numbers
-    Linarith; Reals Axioms, Derived, Ring, Order, Inequalities, Abs,
-    AbsTriangle, MinMax, Sum; Hierarchy Operations, Notations, Orders,
-    HPropLattice, RangeSum, Projective; HoTT Basics, Types, Truncations,
-    ExcludedMiddle, Colimits.Quotient.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)

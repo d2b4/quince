@@ -11,8 +11,6 @@
     [parallel_pair].
 
     Layer: SyntheticHomotopy.
-    Dependencies: SyntheticHomotopy Cocone, DiagramShapes, Colimit,
-    ColimitFunctor; HoTT Basics, Types, Colimits.Coeq.
 
     License: BSD 2-clause; adapted from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

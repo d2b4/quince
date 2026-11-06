@@ -18,10 +18,6 @@
     2. Pajor's claim and the Sauer-Shelah bound
 
     Layer: Combinatorics.
-    Dependencies: PatternCount, SubsetsBySize, FinSubsets,
-    BinomialCoefficient, Hierarchy FinSets, FinSnoc, Operations,
-    Notations, Monoid, RangeSum, Lattice; HoTT Basics, Types, Truncations,
-    Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

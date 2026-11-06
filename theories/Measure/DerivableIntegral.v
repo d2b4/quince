@@ -23,13 +23,6 @@
     3. Differentiation under the integral
 
     Layer: Measure.
-    Dependencies: DominatedConvergence, IntegralLinear, Integrable,
-    Integral, MeasurableReal, Measure, ExtendedReal, Borel,
-    MeasurableMap, SigmaAlgebra; Analysis Sequences, FunctionLimits,
-    Continuity, Derivatives, MeanValue; Numbers Linarith; Reals Axioms,
-    Derived, Ring, Order, Inequalities, Abs, AbsTriangle, Dist, MinMax,
-    Archimedean; Hierarchy Operations, Notations, Orders, Projective;
-    HoTT Basics, Types, Truncations, ExcludedMiddle, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

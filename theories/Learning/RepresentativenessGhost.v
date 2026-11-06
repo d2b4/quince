@@ -17,18 +17,6 @@
     1. Symmetrisation
 
     Layer: Learning.
-    Dependencies: Representativeness, FiniteAgnostic, SignAverage,
-    Symmetrisation, SymmetrisationBlock, SymmetrisationGhost,
-    GhostSignAverage, GhostSigns; Probability Expectation, SampleBlock,
-    McDiarmidSharp, McDiarmid, SubGaussian, MarkovIntegral,
-    IndependentSample, Independence, LebesgueExpectation,
-    ProbabilityMeasure; Measure IndicatorReal, SequenceSigma,
-    MeasurableExtended, IntegrableFinite, IntegralScaling, ExtendedSup,
-    ExtendedSeries, ExtendedReal, MeasurableReal, SigmaGenerated,
-    MeasurableMap, Borel, SigmaAlgebra; Analysis Exp; Reals Axioms, Derived,
-    Ring, Order, Inequalities, Abs, MinMax; Numbers Linarith; Hierarchy
-    Operations, Notations, HPropLattice, Subsets, RangeSum, Projective; HoTT
-    Basics, Types, Truncations, ExcludedMiddle, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

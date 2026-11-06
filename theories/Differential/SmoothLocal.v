@@ -25,11 +25,6 @@
     3. Gluing
 
     Layer: Differential.
-    Dependencies: CkOn, SmoothOn; Tensor IteratedPartialsOpen; Analysis
-    ContinuityVec, OpenSubsets, OpenVec, PartialIncrement; Algebra
-    FreeModule; Reals Axioms; Hierarchy List, FinSets, Operations,
-    Notations, Orders, Subsets; HoTT Basics, Types, Truncations,
-    ExcludedMiddle, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

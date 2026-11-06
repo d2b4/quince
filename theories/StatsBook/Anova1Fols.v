@@ -6,8 +6,6 @@
     Source: StatProofBook P377 (anova1-fols), "F-statistic in terms of ordinary least squares estimates in one-way analysis of variance", Joram Soch, 2022-11-15,
     https://statproofbook.github.io/P/anova1-fols.
     Layer: StatsBook.
-    Dependencies: Combinatorics/ListSum, ListSumMap, ListConcat; Reals/Axioms,
-    Order; StatsBook/StatsLibList, Anova1Ols.
     License: CC BY-SA 4.0. This file is an adaptation (a formal proof of
     the stated theorem); see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)

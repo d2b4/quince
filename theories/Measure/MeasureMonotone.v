@@ -20,11 +20,6 @@
     4. Unions and intersections
 
     Layer: Measure.
-    Dependencies: ExtendedArith, SigmaAlgebra, FiniteMeasure,
-    ExtendedSeries, ExtendedIncreasing, Measure; Reals Axioms, Derived,
-    Ring, Inequalities; Hierarchy Operations, Notations, Lattice,
-    HPropLattice, Subsets; HoTT Basics, Types, Truncations,
-    Universes.TruncType, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 
@@ -32,7 +27,7 @@ From HoTT Require Import Basics Types Truncations.Core Universes.TruncType Exclu
 From Quince.Hierarchy Require Import Operations Notations Lattice HPropLattice Subsets.
 From Quince.Reals Require Import Axioms Derived Ring Inequalities.
 From Quince.Measure Require Import ExtendedArith SigmaAlgebra FiniteMeasure ExtendedSeries
-  ExtendedIncreasing Measure.
+  Measure.
 
 Local Open Scope hierarchy_scope.
 

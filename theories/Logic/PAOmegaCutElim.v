@@ -29,9 +29,6 @@
     3. Consistency
 
     Layer: Logic.
-    Dependencies: ArithNnf, CantorNormalForm, CantorWellFounded,
-    CantorArith, PAOmega, PAOmegaInversion, PAOmegaReduce; Hierarchy
-    List; HoTT Basics, Types, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

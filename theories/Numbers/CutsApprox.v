@@ -15,10 +15,6 @@
     3. Approximation
 
     Layer: Numbers.
-    Dependencies: Rationals, RationalsOrderedField, RationalsTactic,
-    RationalsMinMax, RationalsArchimedean, Linarith, Cuts, Hierarchy
-    Operations, Notations, OrderedRing; HoTT Basics, Types, Truncations;
-    Stdlib Setoid, Morphisms, Ring, Field.
 
     License: MIT (this repository's LICENSE). *)
 

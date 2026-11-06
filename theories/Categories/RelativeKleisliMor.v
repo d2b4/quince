@@ -13,8 +13,6 @@
     1. The Kleisli functor of a morphism
 
     Layer: Categories.
-    Dependencies: Category, Functor, RelativeMonad, RelativeMonadMor,
-    RelativeKleisli; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

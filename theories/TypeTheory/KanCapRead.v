@@ -23,10 +23,6 @@
     3. Joins with the same values
 
     Layer: TypeTheory.
-    Dependencies: KanJoin, KanPathRead, KanPiApp, KanFill, KanCoe,
-    KanStructure, KanFamily, CubeCofibration, CubeSieve, CartesianCube,
-    PresheafTypes; Categories Category, Functor, Presheaf, Elements;
-    Hierarchy Lattice; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

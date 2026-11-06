@@ -18,8 +18,6 @@
     4. Paths in a functor precategory
 
     Layer: Categories.
-    Dependencies: Category, Functor, NaturalTransformation, FunctorCategory; HoTT Basics,
-    Types.
 
     License: BSD 2-clause (Coq-HoTT); the notice is kept verbatim in
     docs/sources/licenses/Coq-HoTT.md. *)

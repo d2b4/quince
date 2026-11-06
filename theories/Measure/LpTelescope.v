@@ -23,16 +23,6 @@
     2. The limit of a telescoping sequence
 
     Layer: Measure.
-    Dependencies: ExtendedArith, LpSums, AELimit, Minkowski, LpIntegrable,
-    IntegralAE, AlmostEverywhere, DominatedConvergence, Integrable,
-    Integral, MeasurableExtended, MeasurableReal, ExtendedSup,
-    ExtendedSeries, Measure, Borel, MeasurableMap, SigmaAlgebra,
-    ExtendedReal; Analysis RealPower, Sequences, CauchyComplete,
-    LimitAlgebra, LimitOrder, AbsoluteSeries, MonotoneConvergence; Numbers
-    Linarith; Reals Axioms, Derived, Ring, Order, Inequalities, Abs,
-    AbsTriangle, Dist, Completeness; Hierarchy Operations, Notations,
-    Orders, RangeSum; HoTT Basics, Types, Truncations, ExcludedMiddle,
-    Spaces.Nat.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)

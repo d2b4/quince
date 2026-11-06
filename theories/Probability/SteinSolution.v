@@ -20,14 +20,6 @@
     3. Examples
 
     Layer: Probability.
-    Dependencies: Density, NormalDensity, NormalTail, SteinBounded;
-    Analysis Sequences, FunctionLimits, Continuity, Derivatives,
-    ChainRule, Reciprocal, MeanValue, Integral, IntegralContinuous, FTC,
-    Primitive, ImproperLine, ImproperAlgebra, LimitAtInfinity; Reals
-    Axioms, Derived, Ring,
-    Order, Inequalities, Abs, AbsTriangle, Dist, MinMax; Numbers
-    Linarith; Hierarchy Operations, Notations, Orders; HoTT Basics,
-    Types, Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). *)
 

@@ -20,11 +20,6 @@
     4. Formal polynomials
 
     Layer: Analysis.
-    Dependencies: Continuity; Reals Axioms, Ring, Pow, Sum; Algebra
-    RingHom, Polynomial, PolyRing, PolyEval; Hierarchy Operations,
-    Notations, Monoid, Ring, Field, OrderedRing, OrderedField (which
-    make [R] a commutative ring to instance search), List; HoTT Basics,
-    Types, Truncations, Colimits.Quotient.
 
     License: MIT (this repository's LICENSE). Original. *)
 

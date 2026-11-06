@@ -36,18 +36,6 @@
     3. The converse
 
     Layer: Statistics.
-    Dependencies: Statistics RaoBlackwell, DensityVersion,
-    DominatedSufficiency, HalmosSavage; Probability NoiseMoment;
-    Measure ExtendedArith, SigmaAlgebra, MeasurableMap, Borel,
-    ExtendedReal, ExtendedSeries, Measure, MeasurableReal,
-    MeasurableExtended, AlmostEverywhere, Integral, Integrable,
-    IntegralLinear, IntegralAE, LpIntegrable, IndicatorReal,
-    IntegrableSets, DominatedConvergence, IntegralScaling, SigmaFinite,
-    SigmaFiniteWeight, WithDensity, MeasureAgree, MeasureSum,
-    RadonNikodym; Numbers Linarith; Reals Axioms, Derived, Ring, Order,
-    Inequalities, Abs, MinMax; Hierarchy Operations, Notations, Orders,
-    HPropLattice, Subsets, RangeSum, Projective; HoTT Basics, Types,
-    Truncations.Core, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -22,12 +22,6 @@
     5. Examples
 
     Layer: Measure.
-    Dependencies: Topology Dyadic; Analysis HalfPow; Combinatorics
-    NatDouble; Measure ExtendedReal, ExtendedSeries, ExtendedArith,
-    ExtendedSup, ExtendedScaling, MeasurableExtended; Numbers Linarith;
-    Reals Axioms, Derived, Ring, Order, Inequalities, Archimedean;
-    Hierarchy Operations, Notations, Orders, OrderedRing, RangeSum; HoTT
-    Basics, Types, Truncations, ExcludedMiddle, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

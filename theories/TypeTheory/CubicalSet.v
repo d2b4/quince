@@ -23,9 +23,6 @@
     3. The interval and its endpoints
 
     Layer: TypeTheory.
-    Dependencies: SyntaxMonad, CartesianCube; Categories Category,
-    Functor, NaturalTransformation, RelativeMonad, RelativeKleisli,
-    Presheaf, Yoneda; Hierarchy FinSets; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

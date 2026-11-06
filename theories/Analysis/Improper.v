@@ -16,17 +16,13 @@
     4. Order
 
     Layer: Analysis.
-    Dependencies: Reals Axioms, Derived, Ring, Order, Inequalities, Abs, Dist,
-    MinMax; Analysis Sequences, LimitAlgebra, UniformContinuity,
-    Integral, IntegralLinear; Hierarchy Operations and Notations; HoTT
-    Basics, Types, Truncations.
 
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import Operations Notations.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist MinMax.
-From Quince.Analysis Require Import Sequences LimitAlgebra UniformContinuity Integral IntegralLinear.
+From Quince.Analysis Require Import Sequences LimitAlgebra Integral IntegralLinear.
 Local Open Scope hierarchy_scope.
 
 (** * 1. The improper integral over [[a, ∞)] *)

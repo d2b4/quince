@@ -18,13 +18,6 @@
     3. Examples
 
     Layer: Probability.
-    Dependencies: Measure IndicatorReal, Borel; Analysis
-    FunctionLimits, Continuity; Reals Axioms, Derived,
-    Ring, Order, Inequalities,
-    MinMax; Numbers Linarith; Hierarchy Operations,
-    Notations, Orders, HPropLattice;
-    HoTT Basics, Types, Truncations, Universes.TruncType,
-    ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

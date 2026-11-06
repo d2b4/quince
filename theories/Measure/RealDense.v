@@ -12,9 +12,6 @@
     2. Density
 
     Layer: Measure.
-    Dependencies: RealGrid; Hierarchy Operations, Notations, Orders,
-    DiagonalSum; Reals Axioms, Derived, Ring, Order, Inequalities,
-    Archimedean; Numbers Linarith; HoTT Basics, Types, Truncations.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -10,8 +10,6 @@
     https://statproofbook.github.io/P/anova2-fme. The data is indexed
     by three natural numbers, the page's y_ijk.
     Layer: StatsBook.
-    Dependencies: Hierarchy/RangeSum; Reals/Axioms, Ring, Order;
-    StatsBook/StatsLibRange, Anova2Means, Anova2Pss.
     License: CC BY-SA 4.0. This file is an adaptation (a formal proof of
     the stated theorem); see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)

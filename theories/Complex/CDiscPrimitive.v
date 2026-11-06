@@ -15,12 +15,6 @@
     2. Cauchy's theorem on a disc
 
     Layer: Complex.
-    Dependencies: Complex CLimit, CDerivative, CPath, CPathIntegral,
-    CPathPrimitive, CSegment, CSegmentSplit, CGoursatVertex, CGoursat;
-    Analysis Sequences, Complex, ComplexModulus; Reals Axioms, Derived, Ring,
-    Order, Inequalities, MinMax; Numbers Linarith; Algebra CRingTactic;
-    Hierarchy List, Notations, Field; HoTT Basics, Truncations.Core,
-    ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). *)
 

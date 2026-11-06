@@ -13,9 +13,6 @@
     1. Sizes as cardinalities
 
     Layer: Combinatorics.
-    Dependencies: Counting, FinSubsets, SimpleGraph, GraphDelete,
-    ListSum, FiniteSum, Hierarchy Operations, Notations, FiniteTypes;
-    Hierarchy FinSets; HoTT Basics, Types, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

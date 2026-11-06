@@ -21,8 +21,6 @@
     4. Finite choice
 
     Layer: Logic.
-    Dependencies: Logic DioLogic, DioFun; Combinatorics ChoiceBelow; Hierarchy
-    List; HoTT Basics, Types, Truncations.Core, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -26,11 +26,6 @@
     3. Contractible groups
 
     Layer: SyntheticHomotopy.
-    Dependencies: SyntheticHomotopy SuspensionFunctor, EMSpace,
-    ClassifyingSpace, ClassifyingSpaceFunctor, ClassifyingSpaceHom,
-    PointedSusp; Algebra GroupHom, SubgroupFactor; Hierarchy Suspension,
-    PointedTrunc, Monoid, AlgebraStructures; HoTT Basics, Types, Pointed
-    (Core, pEquiv), Truncations.Core, Modalities.ReflectiveSubuniverse.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

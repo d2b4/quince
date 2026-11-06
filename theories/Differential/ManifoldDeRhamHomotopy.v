@@ -15,13 +15,6 @@
     4. Examples
 
     Layer: Differential.
-    Dependencies: ManifoldCylinderOp, CylinderField, CylinderAtlas, CylinderExact,
-    CylinderOp, ManifoldDeRhamPullback, ManifoldDeRham, ManifoldClosedForms,
-    ManifoldExtDeriv, ManifoldFormPullback, ManifoldForm, FormChart, ChartJacobian, SmoothMap,
-    Tangent,    ClosedForms, ExtDeriv, Pullback, Forms, Chart, Atlas; Analysis CylinderIntegral, OpenVec;
-    Topology Space, FilterLimit; Algebra FreeModule; Reals Axioms, Ring; Hierarchy FinSets,
-    Operations, Notations; HoTT Basics, Types, Truncations, ExcludedMiddle, Spaces.Nat,
-    Colimits.Quotient.
 
     License: MIT (this repository's LICENSE). Original. *)
 

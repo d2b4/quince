@@ -17,16 +17,6 @@
     2. Examples
 
     Layer: Measure.
-    Dependencies: ExtendedArith, StepFunction, IntervalApprox,
-    ExtendedToReal, SimpleStandard, SimpleIntegral, SimpleFunction,
-    LpIntegrable, Integrable, Integral, IndicatorReal, LebesgueBorel,
-    Measure, MeasurableExtended, MeasurableReal, Borel, SigmaAlgebra,
-    ExtendedIncreasing, ExtendedSeries, ExtendedReal, IntervalLength;
-    Analysis Sequences, RealPower; Topology Space, Metric, RealMetric;
-    Numbers Linarith; Reals Axioms, Derived, Ring, Order, Inequalities, Abs,
-    AbsTriangle, Dist, MinMax; Hierarchy Operations, Notations, Orders,
-    Subsets, Projective, List; HoTT Basics, Types, Truncations,
-    ExcludedMiddle, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

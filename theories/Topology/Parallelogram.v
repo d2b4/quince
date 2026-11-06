@@ -19,11 +19,6 @@
     3. Examples
 
     Layer: Topology.
-    Dependencies: Analysis Sequences; LinearAlgebra InnerProduct; Algebra Module,
-    Convex;
-    Numbers Linarith; Reals Axioms, Derived, Ring, Order, Inequalities;
-    Hierarchy Operations, Notations, Orders,
-    OrderedSquares; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

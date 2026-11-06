@@ -24,8 +24,6 @@
     3. A monad restricted along a functor
 
     Layer: Categories.
-    Dependencies: Category, Functor, NaturalTransformation, Monad;
-    HoTT Basics, Types.
 
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)

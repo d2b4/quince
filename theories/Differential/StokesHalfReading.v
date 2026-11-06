@@ -19,13 +19,6 @@
     6. The theorem
 
     Layer: Differential.
-    Dependencies: HalfSpace, HalfHull, HalfForm, HalfExtDeriv, HalfFormDeriv, HalfInterior, HalfNull,
-    HalfPartition, SmoothPlateau, StokesHalfChart, ChartExtDeriv, BoundaryChart, BoundaryAtlas, VecPrepend, CkOn, SmoothOn,
-    SmoothLocal, CkOnCompose, Chart, Atlas, Forms, CompactIntegrable, LabelSum; Measure SigmaAlgebra, Borel, IndicatorReal, Integrable,
-    IntegralLinear, VecSigma, LebesgueVec; Topology Space, Compact, EuclideanCompact, InnerNorm; Analysis
-    OpenVec, OpenSubsets; LinearAlgebra DotProduct; Tensor WedgeOne; Algebra FreeModule; Numbers Linarith;
-    Reals Axioms, Ring, Derived, Order, Inequalities, MinMax; Hierarchy FinSets, Operations, Notations, Subsets,
-    List, Projective; HoTT Basics, Types, Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -19,8 +19,6 @@
     3. The expansion
 
     Layer: Complex/ (above Analysis/).
-    Dependencies: Analysis/ExtremeValue, PowLimit, Complex/CCoefficient,
-    CIntegralFormula, CSeriesAlgebra.
 
     License: MIT (this repository's LICENSE). *)
 

@@ -18,10 +18,6 @@
     4. Examples
 
     Layer: Analysis.
-    Dependencies: IntermediateValue; Reals Axioms, Derived, Ring, Order,
-    Inequalities, MinMax, Dist; Analysis Sequences, FunctionLimits,
-    Continuity, ExtremeValue; Hierarchy Operations, Notations; Numbers
-    Linarith; HoTT Basics, Types, Truncations.
 
     License: MIT (this repository's LICENSE). *)
 

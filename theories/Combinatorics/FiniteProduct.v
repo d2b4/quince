@@ -17,9 +17,6 @@
     3. Examples
 
     Layer: Combinatorics.
-    Dependencies: FiniteSum, FiniteSumTypes, FiniteSumRing, FiniteTypes,
-    FiniteClosure; Hierarchy Operations, Notations, Monoid, Ring,
-    FinSets; HoTT Basics, Types, Truncations.
 
     License: MIT (this repository's LICENSE). Original. *)
 

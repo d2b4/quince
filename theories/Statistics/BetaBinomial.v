@@ -29,13 +29,6 @@
     4. Conjugacy
 
     Layer: Statistics.
-    Dependencies: Statistics BetaLaw, Posterior; Probability
-    BinomialMoments, UnitIntervalCuts; Combinatorics BinomialCoefficient, Ramsey; Measure
-    IntegralLinear, LebesgueRiemann, Integrable, Integral, IndicatorReal,
-    LebesgueBorel, MeasurableMap, Borel, SigmaAlgebra; Analysis BetaReal,
-    BetaRecurrence, Rpower; Numbers Linarith; Reals Axioms, Derived,
-    Ring, Order, Inequalities, Pow; Hierarchy Operations, Notations,
-    Projective; HoTT Basics, Types, ExcludedMiddle, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

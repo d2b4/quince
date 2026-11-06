@@ -18,9 +18,6 @@
     2. Examples
 
     Layer: Topology.
-    Dependencies: Filter, Ultrafilter; Hierarchy List, Operations,
-    Notations, Lattice, BooleanAlgebra, LatticeHom, HPropLattice,
-    Subsets; HoTT Basics, Types, Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -15,11 +15,6 @@
     3. The sums
 
     Layer: Analysis.
-    Dependencies: Reals Axioms, Derived,
-    Ring, Order, Inequalities, Abs, AbsTriangle, Pow,
-    Sum; Analysis Sequences, Series, Radius, TaylorPoly, ExpSeries;
-    Hierarchy Operations, Notations; HoTT Basics, Types,
-    Truncations.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

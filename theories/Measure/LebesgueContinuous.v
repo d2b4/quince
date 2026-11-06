@@ -20,13 +20,6 @@
     2. Functions continuous on a closed interval
 
     Layer: Measure.
-    Dependencies: LebesgueRiemann, LebesgueIntervals, IndicatorReal,
-    Integrable, LebesgueBorel, MeasurableReal, ExtendedSeries, Borel,
-    SigmaAlgebra, MeasurableMap; Analysis Continuity, ExtremeValue,
-    Integral, IntegralContinuous, ImproperShift; Topology RealMetric,
-    CompactInterval; Numbers Linarith; Reals Axioms, Derived, Ring,
-    Order, Inequalities, Abs, MinMax; Hierarchy Operations, Notations,
-    Orders, Projective; HoTT Basics, Types, Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

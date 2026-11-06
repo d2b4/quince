@@ -24,9 +24,6 @@
     5. Back to the original signature
 
     Layer: Logic.
-    Dependencies: Logic Syntax, NaturalDeduction, NdNegation, HenkinSig;
-    TypeTheory Binding, Substitution; Hierarchy FinSets, List,
-    ListLength; HoTT Basics, Types, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

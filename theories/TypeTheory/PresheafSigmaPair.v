@@ -16,10 +16,6 @@
     4. The Σ-structure
 
     Layer: TypeTheory.
-    Dependencies: CwF, CwFWeaken, CwFSigma, PresheafTypes,
-    PresheafTerms, PresheafCwF, PresheafLift, PresheafSigma;
-    Categories Category, Functor, NaturalTransformation, Presheaf,
-    Elements; Hierarchy Operations, Notations; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

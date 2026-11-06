@@ -19,11 +19,6 @@
     3. The norm bound
 
     Layer: Differential.
-    Dependencies: Topology InnerNorm, LinearFunctional, Baire; LinearAlgebra
-    InnerProduct, DotProduct, EuclideanNorm; Algebra Module, FreeModule;
-    Analysis Sequences, LimitOrder, MonotoneSubsequence; Reals Axioms,
-    Derived, Inequalities, Abs; Hierarchy Operations, Notations, Fin;
-    HoTT Basics, Types, Truncations.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

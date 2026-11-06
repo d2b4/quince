@@ -20,8 +20,6 @@
     5. Examples on the Booleans
 
     Layer: Hierarchy.
-    Dependencies: Operations, Notations, Orders, Monoid, Ring,
-    OrderedRing, RangeSum, HoTT Basics, Types, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

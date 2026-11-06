@@ -28,13 +28,6 @@
     3. Distinct eigenvalues
     4. Over the two-element field
     Layer: LinearAlgebra.
-    Dependencies: VectorSpace, Invertible (an example's matrix),
-    Determinant, CharPoly, KernelNonzero; Combinatorics ListSum,
-    FiniteSum, FiniteSumRing; Algebra IntPower, Module, ModuleHom,
-    Submodule, FreeModule, FreeModuleRec, Matrix, MatrixRing,
-    Polynomial, PolyEval, CRingTactic; Hierarchy Operations, Notations,
-    Monoid, Group, Ring, Field, DecField, FinSets; HoTT Basics, Types,
-    Truncations.
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core.

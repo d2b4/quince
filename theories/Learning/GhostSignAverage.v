@@ -19,18 +19,6 @@
     3. The sign average
 
     Layer: Learning.
-    Dependencies: GhostSigns, Symmetrisation, SignAverage, FiniteAgnostic;
-    Probability SampleSwap, Independence, IndependentSample, Expectation,
-    FiniteSpace, LebesgueExpectation, ProbabilityMeasure; Measure
-    SequenceSigma, MeasurableExtended, IntegrableFinite, ExtendedSup,
-    ExtendedSeries, IntegralScaling, IndicatorReal, Integrable,
-    MeasurableReal, Measure, MeasurableMap, Borel, SigmaGenerated,
-    SigmaAlgebra; Combinatorics ListSum, FiniteTypes, FiniteClosure,
-    FiniteSum, FiniteSumTypes, FiniteSumRing; Reals Axioms, Derived, Ring,
-    Order, Inequalities, Abs, AbsTriangle; Numbers Linarith; Hierarchy
-    Operations, Notations, HPropLattice, Subsets, RangeSum, FinSets, FinNat,
-    Projective; HoTT Basics, Types, Truncations, ExcludedMiddle,
-    Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

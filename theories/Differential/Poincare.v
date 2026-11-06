@@ -37,16 +37,6 @@
     4. The Poincaré lemma
 
     Layer: Differential.
-    Dependencies: Forms, FormPartials, FormSums, ExtDeriv,
-    ExtDerivExpand, VecPrepend, PrependAlternating, HomotopyOp,
-    HomotopyOpForm; Tensor Multilinear, Alternating, WedgeOne; Analysis
-    Derivatives, ChainRule, Integral, IntegralLinear, IntegralRel, FTC,
-    RadialIntegral, OpenVec, OpenSubsets, PartialIncrement,
-    LineDerivative; LinearAlgebra DotProduct; Algebra Module, FreeModule;
-    Numbers Linarith; Combinatorics ListSum, FiniteSum, FiniteSumRing;
-    Reals Axioms, Ring, Pow; Hierarchy List, FinSets, Operations,
-    Notations; HoTT Basics, Types, Truncations, ExcludedMiddle,
-    Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

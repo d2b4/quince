@@ -21,14 +21,6 @@
     3. Examples
 
     Layer: Learning.
-    Dependencies: ETCStack, UCBEntry, StackRun, UCB, MeasurableArgmax,
-    ExploreCommit; Probability IndependentLeaveOut, IndependentSelection,
-    Independence, ProbabilityMeasure; Measure MeasurableSelect,
-    SigmaGenerated, MeasurableReal, MeasurableMap, Borel, SigmaAlgebra;
-    Analysis FiniteArgmax; Combinatorics FiniteType; Reals Axioms, Derived,
-    Ring, Order; Hierarchy FinSets, RangeSum, Operations, Notations,
-    HPropLattice, Subsets, Projective; HoTT Basics, Types, Truncations,
-    ExcludedMiddle, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

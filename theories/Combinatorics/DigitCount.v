@@ -12,8 +12,6 @@
     1. Base-[b] digits
 
     Layer: Combinatorics.
-    Dependencies: Combinatorics NatDivMod, NatDivModLaws; HoTT Basics,
-    Types, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). *)
 

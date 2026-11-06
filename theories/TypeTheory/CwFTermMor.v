@@ -29,11 +29,6 @@
     3. At a universe
 
     Layer: TypeTheory.
-    Dependencies: CwF, CwFUniverseStr, CwFUnit, CwFIdentity, CwFPi, CwFSigma,
-    CwFCalculus, CwFTelescope, CwFInterp, CwFSoundness, CwFMorphism, CwFTermCategory,
-    CwFTermTypes, CwFTermTerms, CwFTermModel, CwFTermInterp,
-    CwFTermInterpSub, CwFTermInterpLaws; Categories Category, Functor,
-    Elements; HoTT Basics, Types, Truncations.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

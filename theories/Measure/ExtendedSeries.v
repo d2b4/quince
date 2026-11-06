@@ -20,11 +20,6 @@
     4. Real series
 
     Layer: Measure.
-    Dependencies: ExtendedReal, ExtendedSup; Numbers Linarith; Analysis
-    Sequences, LimitOrder; Reals Axioms, Derived, Ring, Order, Inequalities,
-    Sum; Hierarchy Operations, Notations, Orders, Monoid,
-    RangeSum;
-    HoTT Basics, Types, Spaces.Nat, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

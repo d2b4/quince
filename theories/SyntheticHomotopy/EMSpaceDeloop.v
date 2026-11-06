@@ -26,14 +26,6 @@
     2. Delooping pointed maps of Eilenberg–Mac Lane spaces
 
     Layer: SyntheticHomotopy.
-    Dependencies: SyntheticHomotopy SuspensionFunctor, EMSpace,
-    EMSpaceFunctor, EMSpaceNatural, HomotopyGroupConnMap, HomotopyGroup,
-    WhiteheadsPrinciple, ClassifyingSpaceAdjoint,
-    ClassifyingSpaceHSpace, PointedSusp, LoopSuspAdjoint, LoopsFunctor;
-    Algebra GroupHom; Hierarchy Suspension, PointedTrunc, Monoid,
-    AlgebraStructures; HoTT Basics, Types, Pointed (Core, Loops,
-    pEquiv), Truncations (Core, Connectedness, SeparatedTrunc),
-    Modalities (ReflectiveSubuniverse, Descent).
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

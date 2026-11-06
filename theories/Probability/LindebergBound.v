@@ -28,14 +28,6 @@
     4. Examples
 
     Layer: Probability.
-    Dependencies: TailSplit, SteinRow, SteinTransfer, SteinSolution,
-    IndependentLeaveOut, Independence, LebesgueExpectation,
-    ProbabilityMeasure, VarianceSum, Density, NormalDensity; Measure
-    MeasurableReal, MeasurableMap, Integrable, IntegrableSets,
-    IndicatorReal, Borel, SigmaAlgebra; Analysis Derivatives; Reals
-    Axioms, Derived, Ring, Order, Inequalities, Abs; Numbers Linarith;
-    Hierarchy Operations, Notations, Orders, RangeSum, Projective; HoTT
-    Basics, Types, Truncations, ExcludedMiddle, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). *)
 

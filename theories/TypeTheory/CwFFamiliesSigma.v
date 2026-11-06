@@ -17,8 +17,6 @@
     2. Computations
 
     Layer: TypeTheory.
-    Dependencies: CwF, CwFFamilies, CwFWeaken, CwFSigma; Hierarchy
-    Operations, Notations; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

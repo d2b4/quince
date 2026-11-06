@@ -18,11 +18,6 @@
     3. Usable formulas
 
     Layer: Logic.
-    Dependencies: Logic Syntax, ContextIncl, NaturalDeduction,
-    SequentG3, G3Structural, KripkeModel, KripkeSound, UniversalModel,
-    KripkeComplete; TypeTheory Binding, Substitution; Hierarchy
-    Operations, Notations, Orders, FinSets, List, ListLength; HoTT
-    Basics, Types, Truncations.Core, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

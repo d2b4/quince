@@ -31,13 +31,6 @@
     3. The Hopf fibration and [π_3 S²]
 
     Layer: SyntheticHomotopy.
-    Dependencies: SyntheticHomotopy SuspensionFunctor, FiberSequence, HSpace, HSpaceS1,
-    PointedSusp, LoopsFunctor, Pi1, HomotopyGroup, HomotopyGroupConnMap,
-    Spheres, PiSpheres, Hopf, JoinCore, JoinSusp, HomotopyLES, HomotopyLESGroups,
-    EMSpace; Algebra GroupHom, SubgroupFactor, KernelImage, GroupExact;
-    Hierarchy Suspension, Monoid, AlgebraStructures; HoTT Basics, Types,
-    HFiber, Pointed (Core, Loops, pEquiv), Truncations (Core,
-    Connectedness), Spaces.Nat.Core, Universes.HSet.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

@@ -25,9 +25,6 @@
     3. Initiality: the fold
 
     Layer: TypeTheory.
-    Dependencies: Binding, TermSet; Categories Category, Iso, Functor,
-    Terminal, FunctorAlgebra, ProductCategory; Hierarchy FinSets; HoTT
-    Basics, Types, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

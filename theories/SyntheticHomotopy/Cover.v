@@ -22,10 +22,6 @@
     3. Components
 
     Layer: SyntheticHomotopy.
-    Dependencies: HoTT Basics, Types, HFiber, Truncations.Core,
-    Truncations.SeparatedTrunc, Pointed.Core, Pointed.pEquiv,
-    Modalities.ReflectiveSubuniverse; Hierarchy PointedFiber,
-    PointedModality.
 
     License: BSD 2-clause; adapted from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

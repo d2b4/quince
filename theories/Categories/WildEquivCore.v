@@ -27,8 +27,6 @@
     3. Bi-invertible morphisms
 
     Layer: Categories.
-    Dependencies: Categories Category, WildCore, WildInitialTerminal,
-    WildStrong, WildGroupoid, WildEquiv, WildEquivMove; HoTT Basics.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

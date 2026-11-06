@@ -13,12 +13,6 @@
     2. Measurability
 
     Layer: Learning.
-    Dependencies: Probability MarkovIntegral, ProbabilityMeasure; Measure
-    IndicatorReal, MeasureMonotone, MeasurableReal, Integrable, Borel,
-    MeasurableMap, SigmaAlgebra; Analysis Exp, FiniteArgmax; Reals Axioms,
-    Derived, Ring, Order, Inequalities, Archimedean; Numbers Linarith;
-    Hierarchy FinSets, RangeSum, Operations, Notations, HPropLattice,
-    Subsets; HoTT Basics, Types, Truncations, ExcludedMiddle, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

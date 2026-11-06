@@ -19,9 +19,6 @@
     3. Examples
 
     Layer: Logic.
-    Dependencies: Syntax, RegularSyntax, RegularCalculus,
-    RegularDerived, RegularBlock; TypeTheory Binding, Substitution;
-    Hierarchy FinSets, FinBlocks; HoTT Basics, Types, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

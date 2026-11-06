@@ -15,8 +15,6 @@
     3. Order
 
     Layer: Reals.
-    Dependencies: Axioms, Hierarchy Operations, Notations, Orders,
-    Monoid, Ring, OrderedRing, RangeSum, HoTT Basics, Types, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

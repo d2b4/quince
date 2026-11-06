@@ -26,8 +26,6 @@
     3. Odd binomial coefficients
 
     Layer: Combinatorics.
-    Dependencies: Combinatorics BinomialCoefficient, NatCongruence,
-    NatDouble, NatNormalize; HoTT Basics, Types, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

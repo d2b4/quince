@@ -18,10 +18,6 @@
     3. The derivative of the primitive
 
     Layer: Analysis.
-    Dependencies: Reals Axioms, Derived, Ring, Order, Inequalities; Analysis
-    Continuity, Derivatives, ExtremeValue, DarbouxSums, Integral,
-    IntegralContinuous, IntegralAdditive, IntegralDerivative; Hierarchy
-    Operations and Notations; HoTT Basics, Types, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). *)
 

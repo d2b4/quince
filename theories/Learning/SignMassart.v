@@ -22,12 +22,6 @@
     2. Massart's inequality
 
     Layer: Learning.
-    Dependencies: Learning SignAverage; Probability FiniteSpace,
-    Expectation; Analysis Exp, Ln, Sqrt, FiniteMax; Combinatorics
-    FiniteTypes, FiniteClosure, FiniteSum, FiniteSumRing, ListSum; Reals
-    Axioms, Derived, Ring, Order, Inequalities, Abs, Archimedean;
-    Numbers Linarith; Hierarchy FinSets, Operations, Notations; HoTT
-    Basics, Types, Truncations.Core, ExcludedMiddle, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

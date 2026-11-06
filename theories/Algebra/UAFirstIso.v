@@ -30,9 +30,6 @@
     3. Surjective and injective homomorphisms
 
     Layer: Algebra.
-    Dependencies: UAlgebra, UAHom, UACongruence, UAQuotient,
-    UASubalgebra; Hierarchy FinSets; HoTT Basics, Types, Truncations,
-    Universes.HSet, Colimits.Quotient.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

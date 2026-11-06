@@ -39,7 +39,10 @@ Start from cheap signals, then read only what they point at:
 - section hypotheses (`ExcludedMiddle`, choice, `Funext`,
   `Univalence`) that a later file might make unnecessary;
 - backlog lines that name the section;
-- a map row over about 500 characters.
+- a map row over about 500 characters;
+- an import of a section's file that the file compiles without: remove it
+  from a scratch copy and compile that against the built tree, starting
+  with the files many others load.
 
 List a module's statements instead of reading it, as for any batch.
 
@@ -56,6 +59,9 @@ List a module's statements instead of reading it, as for any batch.
   in `Analysis/`.
 - Names or a file split that break the standards; a file over the line
   guideline that splits by subject.
+- An import the file does not use
+  ([imports-and-layers.md](../standards/imports-and-layers.md)); the fix
+  also adds the import to any file further up that relied on it.
 - A map row whose state or Sources cell no longer matches its files; a
   backlog line that is stale.
 

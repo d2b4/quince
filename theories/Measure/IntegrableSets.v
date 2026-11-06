@@ -21,13 +21,6 @@
     2. Functions determined by their integrals over the sets of [G]
 
     Layer: Measure.
-    Dependencies: DominatedConvergence, IndicatorReal, IntegralAE,
-    IntegralLinear, LpIntegrable, Integrable, AlmostEverywhere,
-    MeasurableReal, Measure, Borel, MeasurableMap, SigmaAlgebra,
-    ExtendedReal; Analysis Sequences; Numbers Linarith; Reals Axioms, Derived,
-    Ring, Order, Inequalities, Abs, AbsTriangle, Dist; Hierarchy
-    Operations, Notations, Orders; HoTT Basics, Types,
-    Truncations, ExcludedMiddle.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)

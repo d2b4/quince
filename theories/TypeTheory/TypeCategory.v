@@ -23,8 +23,6 @@
     3. q-morphism structures and split type-categories
 
     Layer: TypeTheory.
-    Dependencies: Categories Category, Functor, Equalizer; TypeTheory
-    CwF; Hierarchy Operations, Notations; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

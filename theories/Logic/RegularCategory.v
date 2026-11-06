@@ -21,11 +21,6 @@
     2. Sets
 
     Layer: Logic.
-    Dependencies: Subobject, SubobjectPullback, SubobjectImage,
-    SubobjectExists, SubobjectStable; Categories Category, Equalizer,
-    Terminal;
-    Hierarchy Operations, Notations, Orders; HoTT Basics, Types,
-    Truncations.
 
     License: MIT (this repository's LICENSE). Original. *)
 

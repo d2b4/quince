@@ -23,10 +23,6 @@
     4. The code of the unit type
 
     Layer: TypeTheory.
-    Dependencies: CwF, CwFUnit, CwFUniverse, CwFCalculus,
-    CwFCalculusBoundary, CwFTermClasses, CwFTermCategory, CwFTermTypes,
-    CwFTermTerms, CwFTermModel, CwFTermUnitId; Hierarchy UniqueChoice;
-    HoTT Basics, Types, Truncations.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

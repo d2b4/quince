@@ -18,7 +18,6 @@
     number: [s - 1] there is [plus s (neg one)], not a path.
 
     Layer: Hierarchy.
-    Dependencies: Operations, HoTT Basics, Types.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

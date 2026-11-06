@@ -12,9 +12,6 @@
     1. An interval for a bounded oscillation
 
     Layer: Analysis.
-    Dependencies: Reals Axioms, Derived, Ring, Order, Completeness;
-    Numbers Linarith; Hierarchy Operations, Notations; HoTT Basics,
-    Types, Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

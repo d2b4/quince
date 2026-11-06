@@ -14,10 +14,6 @@
     2. Increments that are integrals
 
     Layer: Analysis.
-    Dependencies: Reals Axioms, Derived, Ring, Order, Inequalities, Abs, MinMax,
-    Dist; Analysis Sequences, FunctionLimits, Continuity, Derivatives,
-    Integral, IntegralLinear, IntegralContinuous; Hierarchy Operations
-    and Notations; HoTT Basics, Types, Truncations.
 
     License: MIT (this repository's LICENSE). *)
 

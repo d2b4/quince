@@ -25,13 +25,6 @@
     5. Agreement with the conditional expectation on [L¹]
 
     Layer: Measure.
-    Dependencies: ExtendedArith, CondExpPosExists, ExtendedSets, CondExpL1,
-    LpSpace, LpIntegrable, IndicatorReal, Integrable, IntegralAdditive,
-    Integral, AlmostEverywhere, SimpleApproximation, SimpleIntegral,
-    SimpleFunction, MeasurableExtended, Measure, ExtendedSeries, Borel,
-    MeasurableMap, SigmaAlgebra, ExtendedReal; Reals Axioms; Hierarchy
-    Operations, Notations, Orders, HPropLattice, Projective; HoTT Basics,
-    Types, Truncations, ExcludedMiddle.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)

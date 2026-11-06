@@ -23,8 +23,6 @@
     2. Inhabited, locally acyclic types
 
     Layer: SyntheticHomotopy.
-    Dependencies: Acyclic, AcyclicMap, AcyclicClosure; HoTT Basics,
-    Types, HFiber, Truncations.Core.
 
     License: MIT; adapted from agda-unimath, whose notice is kept
     verbatim in docs/sources/licenses/agda-unimath.md. *)

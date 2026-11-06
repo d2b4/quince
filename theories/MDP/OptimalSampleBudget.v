@@ -20,15 +20,6 @@
     2. The optimal value off the union
 
     Layer: MDP.
-    Dependencies: SampleBudgetBound, SampleBudgetLevel,
-    OptimalSampleComplexity, SampleComplexity, BellmanOptimal, Pmf,
-    PmfExpectation; Probability ProbabilityMeasure, Independence,
-    LebesgueExpectation; Measure SigmaAlgebra, MeasurableMap, Borel;
-    Analysis Sqrt; Combinatorics FiniteTypes, ClassCount; Numbers
-    Linarith; Reals Axioms, Derived, Ring, Order, Inequalities,
-    Archimedean, Abs; Hierarchy Operations, Notations, Orders,
-    OrderedSquares, HPropLattice, Subsets; HoTT Basics, Types, Truncations,
-    ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

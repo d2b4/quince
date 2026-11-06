@@ -20,9 +20,6 @@
     3. The normaliser
 
     Layer: TypeTheory.
-    Dependencies: SimpleNbEModel, SimpleTypes, SimpleLambda,
-    SimpleLambdaSubst, SimpleConversion, SimpleLambdaQuot, SimpleNormal,
-    FreeSCwF; Hierarchy List; HoTT Basics, Types, Colimits.Quotient.
 
     License: MIT (this repository's LICENSE). Original. *)
 

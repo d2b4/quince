@@ -22,13 +22,6 @@
     2. The upcrossing inequality
 
     Layer: Probability.
-    Dependencies: UpcrossingStates, Upcrossings, StoppedProcess,
-    Martingale, Filtration; Measure IndicatorReal, IntegralLinear,
-    DominatedConvergence, Integrable, MeasurableReal, Measure, Borel,
-    MeasurableMap, SigmaAlgebra, ExtendedReal; Numbers Linarith; Reals
-    Axioms, Derived, Ring, Order; Hierarchy Operations, Notations, Orders,
-    HPropLattice, Subsets; HoTT Basics, Types, Truncations,
-    ExcludedMiddle, Spaces.Nat.Core.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)

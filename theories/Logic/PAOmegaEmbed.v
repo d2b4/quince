@@ -25,12 +25,6 @@
     2. The embedding
 
     Layer: Logic.
-    Dependencies: Syntax, NaturalDeduction, KripkeModel, TarskiModel,
-    Robinson, RobinsonModel, RobinsonLeibniz, CantorNormalForm,
-    CantorWellFounded, CantorArith, ArithNnf, PAOmega,
-    PAOmegaInversion, PAOmegaCutElim, PAOmegaLem, PAOmegaRules;
-    TypeTheory Binding, Substitution; Hierarchy Fin, List, ListLength;
-    HoTT Basics, Types, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

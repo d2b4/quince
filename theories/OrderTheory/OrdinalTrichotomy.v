@@ -16,9 +16,6 @@
     2. Least solutions of a predicate
 
     Layer: OrderTheory.
-    Dependencies: Ordinal, WellFounded, Hierarchy Operations,
-    Notations, Orders; HoTT Basics, Types, Truncations.Core,
-    ExcludedMiddle.
 
     License: BSD 2-clause (Coq-HoTT); the notice is kept verbatim in
     docs/sources/licenses/Coq-HoTT.md. *)

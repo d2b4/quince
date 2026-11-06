@@ -16,9 +16,6 @@
     3. Maps into a generated σ-algebra
 
     Layer: Measure.
-    Dependencies: SigmaAlgebra, SigmaGenerated; Hierarchy Operations,
-    Notations, HPropLattice, CompleteLattice, Subsets; HoTT Basics,
-    Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

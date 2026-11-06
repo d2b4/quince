@@ -21,9 +21,6 @@
     4. The category with families
 
     Layer: TypeTheory.
-    Dependencies: CwF, PresheafTypes, PresheafTerms; Categories
-    Category, Functor, NaturalTransformation, Presheaf, Elements;
-    Hierarchy Operations, Notations; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

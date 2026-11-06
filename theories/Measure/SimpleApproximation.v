@@ -15,11 +15,6 @@
     2. Sums of [[0, ∞]]-valued functions
 
     Layer: Measure.
-    Dependencies: ExtendedArith, SimpleFunction, MeasurableExtended,
-    MeasurableReal, RealDense, SigmaAlgebra, Borel, MeasurableMap,
-    ExtendedReal, ExtendedSup, ExtendedSeries; Reals Axioms, Derived, Order,
-    Inequalities, MinMax; Hierarchy Operations, Notations, Orders; HoTT
-    Basics, Types, Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

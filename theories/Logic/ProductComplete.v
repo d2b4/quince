@@ -23,11 +23,6 @@
     4. Completeness
 
     Layer: Logic.
-    Dependencies: ProductLambda, ProductLambdaSubst, ProductConversion,
-    ProductLambdaQuot, ProductInterp, ProductSound, ProductTermModel;
-    Categories Category, BinProduct, Exponential, CartesianClosed;
-    TypeTheory FreeSCwF; Hierarchy List; HoTT Basics, Types,
-    Colimits.Quotient.
 
     License: MIT (this repository's LICENSE). Original. *)
 

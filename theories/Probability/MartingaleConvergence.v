@@ -28,17 +28,6 @@
     4. Convergence
 
     Layer: Probability.
-    Dependencies: Reals Axioms, Derived, Ring, Order, Inequalities, Abs;
-    Analysis Sequences, CauchyComplete, AbsoluteSeries, LimitAlgebra;
-    Numbers Linarith; Combinatorics InfinitelyOften; Measure ExtendedArith,
-    SigmaAlgebra, MeasurableMap, Borel, ExtendedReal, ExtendedSup,
-    ExtendedSupSet, ExtendedSeries, Measure, MeasurableExtended, Integral,
-    IntegralAdditive, IntegralAE, IntegralScaling, Integrable,
-    IntegralLinear, AlmostEverywhere, AELimit, ExtendedLimits,
-    LebesgueHalfLine, RealDense; Probability Filtration, Martingale,
-    Upcrossings, UpcrossingStates, UpcrossingInequality, Oscillation,
-    UpcrossingCount; Hierarchy Operations, Notations, Orders, HPropLattice,
-    Subsets; HoTT Basics, Types, Truncations, ExcludedMiddle, Spaces.Nat.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)

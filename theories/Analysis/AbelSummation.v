@@ -19,11 +19,6 @@
     4. Examples
 
     Layer: Analysis.
-    Dependencies: ProductBounds, CauchyComplete, Sequences; Numbers
-    Linarith; Reals Axioms, Derived,
-    Ring, Order, Inequalities, Abs, AbsTriangle,
-    Dist; Hierarchy Operations, Notations, RangeSum;
-    HoTT Basics, Types, Truncations, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 
@@ -31,7 +26,7 @@ From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations RangeSum.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Dist.
 From Quince.Numbers Require Import Linarith.
-From Quince.Analysis Require Import Sequences CauchyComplete AbsoluteSeries ProductBounds.
+From Quince.Analysis Require Import Sequences CauchyComplete AbsoluteSeries.
 Local Open Scope hierarchy_scope.
 
 (** * 1. Summation by parts *)

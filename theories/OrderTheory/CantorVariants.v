@@ -25,8 +25,6 @@
     3. The power set of [X] injecting into [X + Y]
 
     Layer: OrderTheory.
-    Dependencies: CardinalEquivalences, Injection; Hierarchy Smallness;
-    HoTT Basics, Types, Universes.TruncType, Truncations.Core.
 
     License: BSD 2-clause (Coq-HoTT); the notice is kept verbatim in
     docs/sources/licenses/Coq-HoTT.md. *)

@@ -35,14 +35,6 @@
     5. Examples
 
     Layer: Topology.
-    Dependencies: Space, Filter, FilterConstructions, FilterLimit, Metric,
-    MetricLimit, Compact, CompleteMetric, ClosedLimit, CompactMetric,
-    SeqCompact;
-    Analysis Sequences, MonotoneSubsequence; Numbers Linarith; Reals
-    Axioms, Derived, Order, Inequalities, Archimedean; Hierarchy List,
-    ListTheory, Operations, Notations, Orders, HPropLattice, Subsets,
-    Projective; HoTT Basics, Types, Truncations, Spaces.Nat.Core,
-    Universes.TruncType, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

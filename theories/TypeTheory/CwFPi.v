@@ -22,9 +22,6 @@
     3. Application stable under substitution
 
     Layer: TypeTheory.
-    Dependencies: CwF, NaturalModelCwF, CwFWeaken; Categories
-    Category, Functor, Elements; Hierarchy Operations, Notations; HoTT
-    Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

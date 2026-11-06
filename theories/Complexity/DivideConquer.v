@@ -24,12 +24,6 @@
     2. The first term
 
     Layer: Complexity.
-    Dependencies: Complexity Asymptotic; Analysis Exp, Ln, Rpower,
-    RealPower, ExpPolyDecay; Numbers Linarith; Reals Axioms,
-    Derived, Ring, Order, Inequalities, Abs, AbsTriangle, Archimedean,
-    Pow; Hierarchy Operations, Notations, RangeSum; Combinatorics
-    NatDivMod, NatDivModLaws, NatDivModCancel, DigitCount; HoTT Basics, Types,
-    Truncations, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

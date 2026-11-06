@@ -20,9 +20,6 @@
     3. Cartesian closed precategories and sets
 
     Layer: Categories.
-    Dependencies: Category, Functor, NaturalTransformation, Adjunction,
-    Terminal, BinProduct, Exponential; Hierarchy Operations, Notations;
-    HoTT Basics, Types.
 
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)

@@ -15,11 +15,6 @@
     1. The tube lemma
 
     Layer: Analysis.
-    Dependencies: IntervalCover; Reals Axioms, Derived,
-    Ring, Order, Inequalities,
-    MinMax, Dist, Completeness; Analysis Sequences; Hierarchy
-    Operations, Notations; HoTT Basics, Types, Truncations,
-    ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). *)
 

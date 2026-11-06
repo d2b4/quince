@@ -6,8 +6,6 @@
     between -1 and +1", Joram Soch, 2021-12-14,
     https://statproofbook.github.io/P/corr-range.
     Layer: StatsBook.
-    Dependencies: Hierarchy Operations, Notations; Reals
-        Axioms, Derived, Ring, Order, Inequalities; HoTT Basics, Types.
     License: CC BY-SA 4.0. This file is an adaptation (a formal proof of
     the stated theorem); see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)

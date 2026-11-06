@@ -18,10 +18,6 @@
     maps, which makes Glue a type, is not yet given.
 
     Layer: TypeTheory.
-    Dependencies: CwF, PresheafTypes, PresheafCwF, PresheafPiData,
-    PresheafPi, KanPiApp, CartesianCube, CubeSieve, PresheafCofType,
-    PresheafPartialMap; Categories Category, Functor,
-    NaturalTransformation, Presheaf, Elements, Yoneda; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

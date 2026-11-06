@@ -27,10 +27,6 @@
     2. Extendability along [functor_susp f]
 
     Layer: SyntheticHomotopy.
-    Dependencies: Hierarchy Suspension; SyntheticHomotopy
-    SuspensionFunctor, SuspensionUnivProp, SuspensionUnivPropNat;
-    Categories Category, WildCore, WildPaths, WildPiSigma, WildEquivGpd;
-    HoTT Basics, Types, Cubical.DPath, Extensions.
 
     License: BSD 2-clause; adapted from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

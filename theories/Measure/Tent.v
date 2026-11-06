@@ -17,12 +17,6 @@
     3. Examples
 
     Layer: Measure.
-    Dependencies: StepFunction, IndicatorReal, LebesgueBorel, Measure,
-    Borel, SigmaAlgebra, ExtendedSeries, ExtendedReal, IntervalLength; Analysis
-    Continuity; Numbers Linarith; Reals Axioms, Derived, Ring, Order,
-    Inequalities, Abs, AbsTriangle, MinMax; Hierarchy Operations,
-    Notations, Orders, Subsets, Projective, List; HoTT Basics, Types, Truncations,
-    ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

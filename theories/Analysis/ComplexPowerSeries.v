@@ -18,10 +18,6 @@
     3. The radius of convergence
 
     Layer: Analysis.
-    Dependencies: Complex, ComplexModulus, ComplexSeries, Series,
-    Radius; Reals Axioms, Derived, Ring, Order, Inequalities, Abs, Pow,
-    Completeness; Numbers Linarith; Hierarchy Operations, Notations,
-    Power; HoTT Basics, Types, Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). *)
 

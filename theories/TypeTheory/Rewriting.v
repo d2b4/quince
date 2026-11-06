@@ -29,7 +29,6 @@
     3. Confluence, semi-confluence and Church-Rosser
 
     Layer: TypeTheory.
-    Dependencies: Combinatorics GraphPaths; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

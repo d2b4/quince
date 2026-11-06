@@ -24,12 +24,6 @@
     3. Examples
 
     Layer: Measure.
-    Dependencies: AELimit, AlmostEverywhere, Measure, ExtendedReal,
-    SigmaAlgebra; Analysis Sequences; Numbers Linarith; Reals Axioms, Derived,
-    Ring, Order, Inequalities, Abs, Dist, Archimedean; Hierarchy
-    Operations, Notations, Orders, HPropLattice, Subsets,
-    RangeSum; HoTT Basics, Types, Truncations, ExcludedMiddle,
-    Spaces.Nat.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)

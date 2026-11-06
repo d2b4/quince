@@ -17,10 +17,6 @@
     3. Finite convex combinations
 
     Layer: Analysis.
-    Dependencies: Algebra Module, Convex; Numbers Linarith; Reals
-    Axioms, Derived, Ring, Order, Inequalities, Sum; Hierarchy Operations,
-    Notations, HPropLattice, Subsets; HoTT Basics, Types,
-    Universes.TruncType, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

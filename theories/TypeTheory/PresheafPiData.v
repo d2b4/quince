@@ -20,10 +20,6 @@
     3. Values along paths
 
     Layer: TypeTheory.
-    Dependencies: CwF, CwFWeaken, ReducibilityPi, PresheafTypes,
-    PresheafTerms, PresheafCwF, PresheafLift; Categories Category,
-    Functor, NaturalTransformation, Presheaf, Elements; Hierarchy
-    Operations, Notations; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

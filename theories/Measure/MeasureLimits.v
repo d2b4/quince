@@ -17,11 +17,6 @@
     3. Countable subadditivity
 
     Layer: Measure.
-    Dependencies: Measure, DisjointDifferences, SigmaAlgebra,
-    FiniteMeasure, ExtendedReal, ExtendedSup, ExtendedSeries; Hierarchy
-    Operations, Notations, Orders, RangeSum, HPropLattice,
-    CompleteLattice, Subsets; HoTT Basics, Types, Truncations,
-    Universes.TruncType, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

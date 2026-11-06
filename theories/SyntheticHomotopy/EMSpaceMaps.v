@@ -26,12 +26,6 @@
     2. Maps determined by homotopy groups
 
     Layer: SyntheticHomotopy.
-    Dependencies: SyntheticHomotopy EMSpace, EMSpaceFunctor,
-    EMSpaceNatural, EMSpaceUnique, ClassifyingSpaceHom,
-    ClassifyingSpaceHSpace, PointedSusp, LoopSuspAdjoint, LoopsFunctor,
-    HomotopyGroup; Algebra GroupHom, SubgroupFactor; Hierarchy
-    PointedTrunc, Monoid, AlgebraStructures; HoTT Basics, Types, Pointed
-    (Core, Loops, pEquiv), Truncations (Core, Connectedness).
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

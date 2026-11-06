@@ -27,9 +27,6 @@
     and has not been checked against the work (backlog 2026-10-23).
 
     Layer: SyntheticHomotopy.
-    Dependencies: SyntheticHomotopy Retract, PreIdempotent,
-    QuasiIdempotent, SplitIdempotent, SplitRetract; HoTT Basics, Types,
-    HFiber.
 
     License: BSD 2-clause; adapted from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

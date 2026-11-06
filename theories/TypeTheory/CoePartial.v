@@ -19,10 +19,6 @@
     2. The coerced family
 
     Layer: TypeTheory.
-    Dependencies: CoeMap, LineGenEl, LineEnds, KanCoe, KanPiApp,
-    KanStructure, KanFamily, CubeCofibration, CubeSieve, CartesianCube,
-    PresheafTypes; Categories Category, Functor, Presheaf, Elements,
-    RelativeKleisli; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

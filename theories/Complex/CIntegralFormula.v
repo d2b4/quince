@@ -18,7 +18,6 @@
     2. The formula
 
     Layer: Complex/ (above Analysis/).
-    Dependencies: Complex/CDiscPrimitive, CGoursatVertex, CWinding.
 
     License: MIT (this repository's LICENSE). *)
 

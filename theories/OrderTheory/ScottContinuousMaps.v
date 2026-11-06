@@ -15,8 +15,6 @@
     5. Identity, composition, and constant maps
 
     Layer: OrderTheory.
-    Dependencies: DirectedSets, DCPOs, ScottContinuous, HoTT Basics,
-    Types, Truncations.
 
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)

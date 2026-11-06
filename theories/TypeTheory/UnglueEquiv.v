@@ -15,13 +15,6 @@
     1. The equivalence structure
 
     Layer: TypeTheory.
-    Dependencies: UnglueEquivUniform, UnglueEquivGlue, UnglueEquivFill,
-    GlueEquivStr, GlueUnglueNat, PresheafGlueAction, PresheafPartialMap,
-    PresheafCofType, KanPiApp, KanStructure, KanFamily,
-    CubeCofibration, CubeSieve, CartesianCube, PresheafPiData,
-    PresheafCwF, PresheafTypes, CwF; Categories Category, Functor,
-    NaturalTransformation, Presheaf, Elements, Yoneda; HoTT Basics,
-    Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

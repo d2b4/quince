@@ -21,9 +21,6 @@
     4. Example
 
     Layer: OrderTheory.
-    Dependencies: WellFounded, Ordinal, Simulation, InitialSegment,
-    OrdinalOfOrdinals, Hierarchy Operations, Notations, Orders, HoTT
-    Basics, Types, Truncations, Colimits.Quotient.
 
     License: BSD 2-clause, derived from Coq-HoTT; notice in
     docs/sources/licenses/Coq-HoTT.md. *)

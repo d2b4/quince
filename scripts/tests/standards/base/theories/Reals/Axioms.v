@@ -1,5 +1,5 @@
 (** A fixture file of the standards tests.
-    Layer: Reals. Dependencies: none.
+    Layer: Reals.
     License: MIT (this repository's LICENSE). *)
 
 Axiom R : Type.

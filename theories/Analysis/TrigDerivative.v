@@ -14,10 +14,6 @@
     3. Derivatives
 
     Layer: Analysis.
-    Dependencies: Reals Axioms, Ring, Order, Inequalities; Analysis
-    Series, Radius, TaylorPoly, ExpSeries, PowerSeriesTerms, PowerSeries,
-    Derivatives, Continuity, TrigSeries; Hierarchy Operations,
-    Notations; HoTT Basics, Types, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

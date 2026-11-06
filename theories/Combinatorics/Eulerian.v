@@ -25,11 +25,6 @@
     3. An example: the bowtie
 
     Layer: Combinatorics.
-    Dependencies: EulerTrail, EulerParity, GraphTrails, GraphWalkSplice,
-    GraphWalks, GraphReach, GraphDelete, GraphPaths, SimpleGraph,
-    FinSearch, ListSum, FiniteSum, Hierarchy Operations, Notations,
-    Monoid; Hierarchy FinSets, List; HoTT Basics, Types, Truncations,
-    Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

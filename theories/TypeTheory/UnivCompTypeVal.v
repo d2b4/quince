@@ -27,11 +27,6 @@
     3. The decoded types by values
 
     Layer: TypeTheory.
-    Dependencies: UnivCompType, UnivPartial, KanJoin, FibCodeSubst,
-    FibUniverse, KanCwF, CwF, KanSubst, KanStructure, KanFamily, PresheafCofType,
-    PresheafTypes, CubeCofibration, CubeSieve, CartesianCube;
-    Categories Category, Functor, NaturalTransformation, Presheaf,
-    Elements, Yoneda; Hierarchy Lattice; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

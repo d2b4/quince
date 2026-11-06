@@ -25,8 +25,6 @@
     5. Archimedean fields [IsArchimedeanField]
 
     Layer: Hierarchy.
-    Dependencies: Operations, Notations, Orders, Monoid, Ring, Field,
-    HoTT Basics, Types, Truncations, Spaces.Nat.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

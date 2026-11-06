@@ -31,13 +31,6 @@
     4. Examples
 
     Layer: MDP.
-    Dependencies: Mdp, BellmanPolicy, Pmf, PmfExpectation; Topology
-    Space, Filter, FilterConstructions, FilterLimit, Metric,
-    MetricLimit, CompleteMetric, Contraction, SupMetric; Analysis
-    FiniteArgmax; Reals Axioms, Derived, Ring, Order, Inequalities, Abs,
-    AbsTriangle, Dist; Hierarchy Operations, Notations, Subsets,
-    FinSets; Combinatorics FiniteTypes; HoTT Basics, Types, Truncations,
-    Spaces.Nat.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)

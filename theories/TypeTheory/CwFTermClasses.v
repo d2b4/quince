@@ -22,7 +22,6 @@
     3. Operations on classes
 
     Layer: TypeTheory.
-    Dependencies: HoTT Basics, Types, Truncations.Core, Colimits.Quotient.
 
     License: MIT (this repository's LICENSE). Original. *)
 

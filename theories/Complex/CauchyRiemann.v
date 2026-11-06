@@ -20,12 +20,6 @@
     4. The converse
 
     Layer: Complex.
-    Dependencies: Complex CLimit, CDerivative, CPath; Analysis Complex,
-    ComplexModulus, Sequences, FunctionLimits, Continuity, Derivatives,
-    ExtremeValue, MeanValue, ParamContinuity; Reals Axioms, Derived, Ring,
-    Order, Inequalities, Abs, AbsTriangle, Dist, MinMax; Numbers Linarith;
-    Algebra CRingTactic; Hierarchy Operations, Notations, Monoid, Ring,
-    Field; HoTT Basics, Types, Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). *)
 

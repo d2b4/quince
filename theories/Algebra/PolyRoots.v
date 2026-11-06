@@ -23,11 +23,6 @@
     3. At most [n] roots
 
     Layer: Algebra.
-    Dependencies: CRingNormal, CRingTactic, RingHom, Module, PolyList,
-    Polynomial, PolyRing, PolyDegree, PolyDivision, PolyEval;
-    Combinatorics ListNoDup; Hierarchy Operations, Notations, Monoid,
-    Group, Ring, Field, List; HoTT Basics, Types, Truncations,
-    Spaces.Nat, Colimits.Quotient.
 
     License: MIT (this repository's LICENSE). Original. *)
 

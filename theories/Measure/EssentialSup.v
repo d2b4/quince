@@ -27,13 +27,6 @@
     4. Almost-everywhere equality
 
     Layer: Measure.
-    Dependencies: AlmostEverywhere, Integrable, MeasurableReal,
-    MeasureLimits, Measure, Borel, MeasurableMap, SigmaAlgebra,
-    ExtendedReal, ExtendedSeries; Numbers Linarith; Reals Axioms, Derived, Ring,
-    Order, Inequalities, Abs, Archimedean, Completeness; Hierarchy
-    Operations, Notations, Orders, HPropLattice,
-    CompleteLattice, Subsets; HoTT Basics, Types, Truncations,
-    ExcludedMiddle.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)

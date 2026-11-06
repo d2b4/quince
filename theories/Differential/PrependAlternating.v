@@ -21,11 +21,6 @@
     4. Examples
 
     Layer: Differential.
-    Dependencies: VecInsert, VecPrepend; Tensor Multilinear,
-    Alternating, WedgeOne, WedgeOneLast; LinearAlgebra PermSum; Algebra
-    SymmetricGroup, Module; Combinatorics ListSum, FiniteSumRing; Reals
-    Axioms, Ring, Pow; Hierarchy FinSets, FinNat, FinTranspose,
-    Operations, Notations, Update; HoTT Basics, Types, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

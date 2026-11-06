@@ -25,10 +25,6 @@
     4. Examples
 
     Layer: Logic.
-    Dependencies: CoherentCategory, RegularCategory, ExtensionSquare,
-    FinitePowers, Subobject, SubobjectPullback, SubobjectImage,
-    SubobjectExists, SubobjectStable; Categories Category, Terminal;
-    Hierarchy Notations, Orders; HoTT Basics.
 
     License: MIT (this repository's LICENSE). Original. *)
 

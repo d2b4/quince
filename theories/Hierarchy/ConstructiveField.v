@@ -28,8 +28,6 @@
     4. Equality of quotients
 
     Layer: Hierarchy.
-    Dependencies: Operations, Notations, Orders, Apartness, Monoid,
-    Ring, ApartRing, Field, HoTT Basics, Types, Truncations.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md, and from UniMath,

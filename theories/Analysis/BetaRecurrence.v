@@ -20,11 +20,6 @@
     3. The functional equation
 
     Layer: Analysis.
-    Dependencies: Rpower, Continuity, Derivatives, Integral,
-    IntegralContinuous, ImproperLeft, ImproperShift, ImproperPower,
-    BetaReal; Numbers Linarith; Reals Axioms, Derived, Ring, Order,
-    Inequalities, Abs, Dist, MinMax; Hierarchy Operations, Notations,
-    Orders; HoTT Basics, Types, Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

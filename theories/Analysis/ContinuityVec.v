@@ -12,12 +12,6 @@
     Original.
 
     Layer: Analysis.
-    Dependencies: FrechetDerivative, VectorBounds; Reals Axioms,
-    Derived, Ring, Order, Inequalities, MinMax; Numbers Linarith;
-    Combinatorics ListSum; Algebra Module, FreeModule; LinearAlgebra
-    DotProduct, EuclideanNorm; Hierarchy
-    Operations, Notations, Orders, FinSets; HoTT Basics, Types,
-    Truncations.
 
     License: MIT (this repository's LICENSE). Original. *)
 

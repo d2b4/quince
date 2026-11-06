@@ -19,9 +19,6 @@
     5. Unique extension of maps from a compact basis
 
     Layer: OrderTheory.
-    Dependencies: DirectedSets, DCPOs, WayBelow, ScottContinuous,
-    ScottContinuousMaps, ContinuousDCPO, AlgebraicDCPO, DCPOBasis,
-    DCPOBasisMaps, HoTT Basics, Types, Truncations.
 
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)

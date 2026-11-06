@@ -13,14 +13,6 @@
     1. Bounded convergence
 
     Layer: Measure.
-    Dependencies: DominatedConvergence, LebesgueContinuous,
-    LebesgueRiemann, LebesgueIntervals, LebesgueBorel, IndicatorReal,
-    Integrable, MeasurableReal, Borel, SigmaAlgebra, MeasurableMap;
-    Analysis LimitAlgebra, Sequences, Continuity, IntegralContinuous,
-    Integral; Numbers Linarith; Reals Axioms, Derived, Ring, Order,
-    Inequalities, Abs, AbsTriangle; Hierarchy Operations, Notations,
-    Projective; HoTT
-    Basics, Types, Truncations.Core, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

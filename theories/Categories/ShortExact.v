@@ -19,9 +19,6 @@
     3. Kernels of epis
 
     Layer: Categories.
-    Dependencies: Category, Iso, ZeroObject, MonicEpi, Kernel, Cokernel,
-    Preadditive, Additive, Abelian, Exact; Hierarchy Operations,
-    Notations; HoTT Basics, Types.
 
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)

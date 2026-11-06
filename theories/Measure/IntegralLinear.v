@@ -19,14 +19,6 @@
     3. Finite sums
 
     Layer: Measure.
-    Dependencies: ExtendedArith, Integrable, IntegralScaling,
-    IntegralAdditive, Integral, SimpleRep, SimpleApproximation,
-    SimpleFunction, MeasurableReal, MeasurableExtended, LebesgueHalfLine,
-    Borel, Measure, SigmaAlgebra, MeasurableMap, ExtendedReal,
-    ExtendedSeries; Numbers Linarith; Combinatorics ListSum; Reals Axioms,
-    Derived, Ring, Order, Inequalities, Abs, MinMax, Parts; Hierarchy
-    FinSets, Operations, Notations, Orders; HoTT Basics, Types,
-    ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 
@@ -36,7 +28,7 @@ From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs MinM
 From Quince.Numbers Require Import Linarith.
 From Quince.Combinatorics Require Import ListSum.
 From Quince.Measure Require Import ExtendedArith SigmaAlgebra MeasurableMap Borel
-  ExtendedReal ExtendedSeries Measure LebesgueHalfLine MeasurableReal MeasurableExtended
+  ExtendedReal ExtendedSeries Measure MeasurableReal MeasurableExtended
   SimpleFunction SimpleApproximation SimpleRep Integral IntegralAdditive IntegralScaling
   Integrable.
 

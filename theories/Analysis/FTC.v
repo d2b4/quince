@@ -18,10 +18,6 @@
     3. The fundamental theorem
 
     Layer: Analysis.
-    Dependencies: Reals Axioms, Derived, Ring, Order, Inequalities; Analysis
-    Exp, ExpDerivative, Continuity, Derivatives, ExtremeValue,
-    MeanValue, DarbouxSums, Integral, IntegralContinuous; Hierarchy
-    Operations and Notations; HoTT Basics, Types, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). *)
 

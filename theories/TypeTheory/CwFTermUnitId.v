@@ -30,10 +30,6 @@
     4. The structures
 
     Layer: TypeTheory.
-    Dependencies: CwF, CwFUnit, CwFIdentity, CwFCalculus,
-    CwFCalculusBoundary, CwFTermClasses, CwFTermCategory, CwFTermTypes,
-    CwFTermTerms, CwFTermModel; Hierarchy UniqueChoice; HoTT Basics,
-    Types, Truncations.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -25,8 +25,6 @@
     3. The diagonal
 
     Layer: Logic.
-    Dependencies: Subobject, SubobjectPullback, SubobjectImage;
-    Categories Category, MonicEpi, Terminal; Hierarchy FinSets, Notations, Orders; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

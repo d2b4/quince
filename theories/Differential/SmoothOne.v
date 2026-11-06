@@ -18,10 +18,6 @@
     2. The smooth step
 
     Layer: Differential.
-    Dependencies: CkOn, SmoothLocal; Analysis SmoothStep, Derivatives,
-    ChainRule, Gradient, FrechetDerivative, PartialIncrement; Algebra
-    FreeModule; Reals Axioms, Ring; Hierarchy List, Fin, FinSets,
-    Operations, Notations; HoTT Basics, Types, Truncations.
 
     License: MIT (this repository's LICENSE). Original. *)
 

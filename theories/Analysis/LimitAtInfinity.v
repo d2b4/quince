@@ -14,12 +14,6 @@
     3. Examples
 
     Layer: Analysis.
-    Dependencies: Sequences, CauchyComplete, ImproperComparison;
-    Reals Axioms, Derived,
-    Ring, Order,
-    Inequalities, Dist, MinMax, Archimedean; Numbers Linarith;
-    Hierarchy Operations, Notations, Orders; HoTT Basics,
-    Types, Truncations, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). *)
 

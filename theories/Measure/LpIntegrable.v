@@ -25,12 +25,6 @@
     4. [L¹]
 
     Layer: Measure.
-    Dependencies: Integrable, IntegralLinear, IntegralScaling,
-    MeasurableReal, Measure, Borel, MeasurableMap, SigmaAlgebra,
-    ExtendedReal; Analysis RealPower, PowerContinuity, Young,
-    Continuity; Numbers Linarith; Reals Axioms, Derived, Ring, Order,
-    Inequalities, Abs, AbsTriangle; Hierarchy Operations, Notations,
-    Orders; HoTT Basics, Types, ExcludedMiddle.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)

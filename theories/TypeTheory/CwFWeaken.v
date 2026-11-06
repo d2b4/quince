@@ -24,9 +24,6 @@
     3. In the families model
 
     Layer: TypeTheory.
-    Dependencies: CwF, CwFFamilies, NaturalModelCwF; Categories
-    Category, Functor, Elements; Hierarchy Operations, Notations; HoTT
-    Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -26,10 +26,6 @@
     3. Representation
 
     Layer: DeepLearning.
-    Dependencies: ReluPiecewiseLinear, NetworkPiecewiseLinear,
-    PiecewiseLinear, Feedforward; Reals Axioms, Derived, Ring, Order,
-    Inequalities, Parts; Numbers Linarith; Algebra FreeModule, Matrix;
-    Hierarchy List, ListLength, FinBlocks, Operations, Notations; HoTT Basics, Types, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

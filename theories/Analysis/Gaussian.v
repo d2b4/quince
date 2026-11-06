@@ -19,12 +19,6 @@
     4. The integral over the half-lines and the line
 
     Layer: Analysis.
-    Dependencies: GaussianDerivative, Pi, Improper, ImproperLine,
-    ImproperExp, Sqrt, Primitive, IntegrationRules, IntegralContinuous,
-    Integral, IntegralLinear, MeanValue, ExtremeValue, Exp, Derivatives,
-    Continuity; Reals Axioms, Derived, Ring, Order, Inequalities, MinMax, Abs,
-    AbsTriangle, Dist; Hierarchy Operations, Notations,
-    OrderedSquares; HoTT Basics, Types, Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). *)
 

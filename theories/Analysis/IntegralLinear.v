@@ -21,10 +21,6 @@
     4. Monotonicity and bounds
 
     Layer: Analysis.
-    Dependencies: Reals Axioms, Derived, Ring, Order, Inequalities; Analysis
-    Sequences, LimitAlgebra, DarbouxSums, DarbouxAlgebra, DarbouxPlus,
-    Integral; Hierarchy Operations and Notations; HoTT Basics, Types,
-    Truncations.
 
     License: MIT (this repository's LICENSE). *)
 

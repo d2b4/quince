@@ -21,20 +21,6 @@
     2. Examples
 
     Layer: Differential.
-    Dependencies: C1Diffeo, DiffeoMeasurable; Measure SigmaAlgebra,
-    MeasurableMap, Borel, ExtendedReal, ExtendedSeries, ExtendedArith,
-    Measure, VecSigma, VecGrid, LebesgueVec, LinearChange,
-    LinearElementary; Topology Space, Metric, RealMetric, SupMetric,
-    CompactBox, EuclideanCompact; Analysis FrechetDerivative,
-    DirectionalDerivative, VecChainRule, OpenVec, PartialIncrement,
-    OpenSubsets, ContinuityVec; LinearAlgebra DotProduct, Determinant,
-    DetMult, DetInvertible, LinearMap, PermSum, DetMap,
-    SymmetricIdempotent; Algebra ModuleHom, FreeModule, Matrix,
-    MatrixRing; Combinatorics ListSum, FiniteSumRing; Numbers Linarith;
-    Reals Axioms, Derived, Ring, Order, Inequalities, Abs, AbsTriangle,
-    Dist, Pow; Hierarchy Fin, Operations, Notations, Orders, OrderedRing,
-    OrderedField, Subsets, HPropLattice, Projective; HoTT Basics, Types,
-    Truncations, ExcludedMiddle, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

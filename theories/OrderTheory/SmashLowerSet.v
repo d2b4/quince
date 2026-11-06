@@ -14,9 +14,6 @@
     2. The smash product [smash_ppo]
 
     Layer: OrderTheory.
-    Dependencies: Preorders, PartialOrder, MonotoneMaps,
-    PointedPartialOrder, QuotientPartialOrder, HoTT Basics, Types,
-    Truncations, Colimits.Quotient.
 
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)

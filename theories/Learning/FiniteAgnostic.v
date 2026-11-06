@@ -24,12 +24,6 @@
     4. Sample complexity
 
     Layer: Learning.
-    Dependencies: Probability ProbabilityMeasure, LebesgueExpectation,
-    Independence, MarkovIntegral, SubGaussian, Hoeffding, IndependentSample;
-    Measure SigmaAlgebra, MeasurableMap, Borel, Integrable; Analysis Exp,
-    Ln; Reals Axioms, Derived, Ring, Order, Inequalities, Abs; Numbers
-    Linarith; Hierarchy Operations, Notations, HPropLattice, Subsets,
-    RangeSum; HoTT Basics, Types, ExcludedMiddle, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

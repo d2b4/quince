@@ -21,9 +21,6 @@
     2. Preserving the codes
 
     Layer: TypeTheory.
-    Dependencies: CwF, CwFUnit, CwFPi, CwFSigma, CwFUniverse, CwFUniverseCodes,
-    CwFUniverseSigma, CwFMorphism, CwFMorUniv; Categories Category,
-    Functor, Elements; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

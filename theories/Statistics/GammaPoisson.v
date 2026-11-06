@@ -28,12 +28,6 @@
     4. Conjugacy
 
     Layer: Statistics.
-    Dependencies: Statistics GammaLaw, Posterior; Measure Integrable,
-    LebesgueBorel, MeasurableMap, Borel, SigmaAlgebra; Analysis GammaReal,
-    GammaRecurrence, GammaConvex, TaylorPoly, Rpower, Exp; Numbers
-    Linarith; Reals Axioms, Derived, Ring, Order, Inequalities, Pow;
-    Hierarchy Operations, Notations, RangeSum, Projective; HoTT Basics,
-    Types, ExcludedMiddle, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

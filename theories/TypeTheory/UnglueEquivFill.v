@@ -23,13 +23,6 @@
     3. The fill's faces
 
     Layer: TypeTheory.
-    Dependencies: UnglueEquivLaws, UnglueEquivFam, GlueWeakBase,
-    KanCapRead, KanCoe, KanFill, KanJoin, GlueEquivStr, GlueUnglueNat,
-    PresheafGlueAction, PresheafPartialMap, PresheafCofType, KanPiApp,
-    KanStructure, KanFamily, CubeCofibration, CubeSieve, CartesianCube,
-    PresheafPiData, PresheafCwF, PresheafTypes, CwF; Categories
-    Category, Functor, NaturalTransformation, Presheaf, Elements, Yoneda;
-    HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

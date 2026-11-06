@@ -19,11 +19,6 @@
     2. The adjusted structure along a substitution
 
     Layer: TypeTheory.
-    Dependencies: KanAdjust, KanAdjustFill, GlueUnglueNat, KanCwF,
-    KanJoin, KanPiApp, PresheafPartialSubst, PresheafCofType, KanSubst, KanStructure,
-    KanFamily, CubeCofibration, CubeSieve, CartesianCube, PresheafCwF,
-    PresheafTypes, CwF; Categories Category, Functor,
-    NaturalTransformation, Presheaf, Elements; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

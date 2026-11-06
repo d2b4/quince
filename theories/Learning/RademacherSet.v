@@ -23,12 +23,6 @@
     4. Examples
 
     Layer: Learning.
-    Dependencies: Learning SignAverage; Probability FiniteSpace,
-    Expectation; Combinatorics FiniteSum, FiniteSumRing,
-    FiniteSumTypes, ListSum; Reals Axioms, Derived, Ring, Order,
-    Inequalities, Abs, AbsTriangle, Completeness; Numbers Linarith;
-    Hierarchy FinSets, Operations, Notations, CompleteField; HoTT
-    Basics, Types, Truncations.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

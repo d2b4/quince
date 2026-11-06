@@ -19,9 +19,6 @@
     4. The canonical quotient [lower_set_quotient_partial_order]
 
     Layer: OrderTheory.
-    Dependencies: Preorders, PartialOrder, MonotoneMaps,
-    PointedPartialOrder, HoTT Basics, Types, Truncations,
-    Colimits.Quotient, Universes.HProp, Universes.TruncType.
 
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)

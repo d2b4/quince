@@ -22,9 +22,6 @@
     3. The sign of a transposition
 
     Layer: Algebra.
-    Dependencies: GroupHom, SymmetricGroup, PairSums; Combinatorics
-    ListSum, FinSumPermute, FiniteSum; Hierarchy Operations, Notations,
-    Monoid, FinSets; HoTT Basics, Types, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

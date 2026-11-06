@@ -15,13 +15,6 @@
     1. The χ² density and its mean
 
     Layer: Statistics.
-    Dependencies: Statistics GammaLaw; Probability DensityHalfLine;
-    Measure Integrable, LebesgueBorel, ExtendedSeries, ExtendedReal, Borel,
-    SigmaAlgebra;
-    Analysis GammaReal, Rpower, Ln, Exp; Reals Axioms, Derived, Ring,
-    Order, Inequalities, Archimedean; Hierarchy Operations, Notations,
-    HPropLattice, Subsets, Projective; HoTT Basics, Types,
-    ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

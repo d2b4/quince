@@ -22,9 +22,6 @@
     2. H-spaces from equivalences and loop spaces
 
     Layer: SyntheticHomotopy.
-    Dependencies: Quince Hierarchy Operations, Notations;
-    SyntheticHomotopy HSpace, LoopsFunctor; HoTT Basics, Types,
-    Pointed.Core, Pointed.Loops, Pointed.pEquiv.
 
     License: BSD 2-clause; adapted from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

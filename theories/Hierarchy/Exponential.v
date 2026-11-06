@@ -13,8 +13,6 @@
     2. Adjunction, evaluation and uniqueness
 
     Layer: Hierarchy.
-    Dependencies: Lattice, LatticeOrder, Operations, Notations, HoTT
-    Basics, Types.
 
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)

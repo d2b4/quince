@@ -21,8 +21,6 @@
     3. Functors
 
     Layer: Categories.
-    Dependencies: Categories Category, Functor, WildCore, WildStrong,
-    WildPaths; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

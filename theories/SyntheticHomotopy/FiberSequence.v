@@ -25,12 +25,6 @@
     3. Loops and truncation
 
     Layer: SyntheticHomotopy.
-    Dependencies: Hierarchy PointedFiber, PointedMap, PointedTrunc;
-    SyntheticHomotopy LoopsFunctor, PointedFiberLoops, ExactComplex,
-    ExactSequence, IdentityModality; HoTT Basics, Types, HFiber,
-    Pointed.Core, Pointed.Loops, Pointed.pEquiv, Modalities.Modality,
-    Modalities.Descent, Truncations.Core,
-    Truncations.Connectedness, Truncations.SeparatedTrunc.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

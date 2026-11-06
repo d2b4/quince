@@ -17,10 +17,6 @@
     2. Exactness as groups
 
     Layer: SyntheticHomotopy.
-    Dependencies: SyntheticHomotopy LoopsFunctor, HomotopyGroup,
-    IdentityModality, ExactSequence, ConnectingMap, HomotopyLES; Algebra
-    GroupHom, OoGroup, GroupExact; Hierarchy AlgebraStructures; HoTT
-    Basics, Types, Pointed, Truncations.
 
     License: MIT (this repository's LICENSE). *)
 

@@ -19,7 +19,6 @@
        and its join [orb] when one side is [orb_case]
 
     Layer: Hierarchy.
-    Dependencies: Operations, Notations, HoTT Basics, Types.
 
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)

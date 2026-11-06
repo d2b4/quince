@@ -24,8 +24,6 @@
     3. The homotopy precategory
 
     Layer: Categories.
-    Dependencies: Category, Functor, Iso, FullyFaithful, CategoryIso, GroupoidCategory;
-    HoTT Basics, Types, Truncations.
 
     License: BSD 2-clause (Coq-HoTT); the notice is kept verbatim in
     docs/sources/licenses/Coq-HoTT.md. *)

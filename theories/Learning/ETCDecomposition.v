@@ -23,14 +23,6 @@
     3. Examples
 
     Layer: Learning.
-    Dependencies: ETCEntry, ETCStack, StackRegret, StackRun, UCB,
-    ExploreCommitRegret, ExploreCommit; Probability IndependentReindex,
-    IndependentProduct, SubGaussian, Independence, LebesgueExpectation,
-    ProbabilityMeasure; Measure MeasurableReal, MeasurableMap, Integrable,
-    Borel, SigmaAlgebra; Analysis Continuity, Exp; Combinatorics ListSum;
-    Reals Axioms, Derived, Ring, Order, Inequalities, Abs; Hierarchy
-    FinSets, RangeSum, Operations, Notations, Projective; HoTT Basics,
-    Types, Truncations, ExcludedMiddle, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

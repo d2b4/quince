@@ -26,8 +26,6 @@
     3. Examples
 
     Layer: Algebra.
-    Dependencies: Module, Subgroup, Submodule; Hierarchy Operations,
-    Notations, Monoid, Ring, HPropLattice, Subsets; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

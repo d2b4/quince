@@ -9,9 +9,6 @@
     Original; moved from Analysis/FrechetDerivative on 2026-10-28.
 
     Layer: Analysis.
-    Dependencies: Reals Axioms, Inequalities; Algebra FreeModule; LinearAlgebra
-    DotProduct; Hierarchy Operations, Notations, Orders, FinSets; HoTT
-    Basics, Types, Truncations.
 
     License: MIT (this repository's LICENSE). Original. *)
 

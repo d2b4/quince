@@ -20,9 +20,6 @@
     2. The category with families
 
     Layer: TypeTheory.
-    Dependencies: CwF; Categories Category, Functor, Terminal,
-    BinProduct, Elements, Presheaf; Hierarchy Operations, Notations;
-    HoTT Basics, Types, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

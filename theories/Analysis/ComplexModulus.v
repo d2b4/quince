@@ -19,9 +19,6 @@
     3. The parts and the triangle inequality
 
     Layer: Analysis.
-    Dependencies: Complex, Sqrt; Reals Axioms, Derived, Ring, Order,
-    Inequalities, Abs, AbsTriangle; Numbers Linarith; Hierarchy
-    Operations, Notations, Field; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). *)
 

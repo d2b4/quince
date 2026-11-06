@@ -22,9 +22,6 @@
     4. Families over a comprehension
 
     Layer: TypeTheory.
-    Dependencies: CwF, NaturalModelCwF, CwFWeaken, CwFMorphism,
-    CwFTransport, CwFMorPi, CwFMorSigma, CwFMorAgree; Categories Category,
-    Functor, Elements; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

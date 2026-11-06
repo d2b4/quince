@@ -13,11 +13,6 @@
     3. The sum
 
     Layer: Analysis.
-    Dependencies: TaylorPoly, Radius, RatioTest, AbsoluteSeries; Reals
-    Axioms, Derived,
-    Ring, Order, Inequalities, Abs, AbsTriangle, Pow, Sum; Analysis
-    Sequences, LimitAlgebra, LimitOrder, Series; Hierarchy Operations,
-    Notations; HoTT Basics, Types, Truncations, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). *)
 

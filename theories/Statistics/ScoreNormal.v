@@ -25,15 +25,6 @@
     2. Examples
 
     Layer: Statistics.
-    Dependencies: FisherInformation; Probability ProbabilityMeasure,
-    RandomVariable, LebesgueExpectation, WeakConvergence, Independence,
-    IndependentSample, Density, NormalDensity, DensityMeasure,
-    LindebergLevy; Measure SigmaAlgebra, MeasurableMap, Borel,
-    ExtendedReal, Measure, Integrable, MeasurableReal, ChangeOfVariables,
-    WithDensity;
-    Analysis Sqrt; Reals Axioms, Derived, Order, Inequalities, Abs; Hierarchy
-    Operations, Notations, Subsets, RangeSum, Projective; HoTT Basics,
-    Types, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

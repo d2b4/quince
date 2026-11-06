@@ -20,11 +20,6 @@
     3. Two morphisms
 
     Layer: TypeTheory.
-    Dependencies: CwF, NaturalModelCwF, CwFWeaken, CwFTransport, CwFUnit,
-    CwFPi, CwFSigma, CwFUniverse, CwFUniverseCodes, CwFUniverseSigma,
-    CwFMorphism, CwFMorSigma, CwFMorAgree, CwFMorUniv, CwFMorAgreeUniv,
-    CwFMorUnivCodes; Categories Category, Functor, Elements; HoTT
-    Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

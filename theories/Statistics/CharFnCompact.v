@@ -23,14 +23,6 @@
     2. Equal expectations
 
     Layer: Statistics.
-    Dependencies: Statistics CharFnInterval, CharFnPolynomial,
-    CharFnContinuity, CharacteristicFunction; Probability Slutsky,
-    LebesgueExpectation, ProbabilityMeasure; Measure IndicatorReal,
-    Integrable, MeasurableReal, Borel, MeasurableMap, SigmaAlgebra;
-    Topology CompactInterval; Analysis PolyFun, Sequences, Continuity;
-    Numbers Linarith; Reals Axioms, Derived, Ring, Order,
-    Inequalities, Abs, AbsTriangle; Hierarchy Operations, Notations;
-    HoTT Basics, Types, Truncations.Core, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

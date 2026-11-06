@@ -25,10 +25,6 @@
     3. P, NP and reductions
 
     Layer: Complexity.
-    Dependencies: Complexity WeakCbv, WeakCbvMeasures, ScottEncoding,
-    LComputable, PolyBound; TypeTheory Binding, Substitution;
-    Combinatorics GraphPaths; Hierarchy List; HoTT Basics, Types,
-    Truncations, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). *)
 

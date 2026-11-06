@@ -16,9 +16,6 @@
     3. Accessibility, topology and lexness
 
     Layer: SyntheticHomotopy.
-    Dependencies: JoinCore, JoinTrunc, Nullification, LexModality,
-    TopologicalModality; HoTT Basics, Types, Extensions,
-    Colimits.Pushout, Modalities (Modality, Accessible).
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

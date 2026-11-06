@@ -20,10 +20,6 @@
     4. Examples
 
     Layer: Tensor.
-    Dependencies: TensorRec, TensorProduct; Algebra CRingTactic,
-    CRingNormal, Bilinear, FreeModuleRec, FreeModule, ModuleHom, Module;
-    Combinatorics FinArith; Hierarchy Operations, Notations, Monoid,
-    Ring, FinSets; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

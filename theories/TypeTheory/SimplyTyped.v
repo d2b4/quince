@@ -20,8 +20,6 @@
     2. Simply typed categories with families
 
     Layer: TypeTheory.
-    Dependencies: CwF, CwFRenaming; Categories Category, Functor,
-    Elements; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

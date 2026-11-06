@@ -20,11 +20,6 @@
     3. The Kan structure
 
     Layer: TypeTheory.
-    Dependencies: KanPathComp, KanPathPoint, KanPathProblem, KanPathRead,
-    PresheafPath, KanJoin, KanFill, KanSubst, KanStructure, KanFamily,
-    CubeCofibration, CubeSieve, CartesianCube, PresheafTypes,
-    PresheafTerms; Categories Category, Functor, NaturalTransformation,
-    Presheaf, Elements, RelativeKleisli; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

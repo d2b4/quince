@@ -16,7 +16,6 @@
     4. Halving the constant, and the winding number
 
     Layer: Complex/ (above Analysis/).
-    Dependencies: Complex/CCircle, CGoursatNested ([halve]), CDerivativeRational.
 
     License: MIT (this repository's LICENSE). *)
 

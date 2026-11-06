@@ -24,8 +24,6 @@
     4. The order of the quotient
 
     Layer: OrderTheory.
-    Dependencies: Hierarchy Operations, Notations, Orders, Lattice,
-    LatticeOrder, BoundedLattice; HoTT Basics, Types, Colimits.Quotient.
 
     License: MIT (this repository's LICENSE). Original. *)
 

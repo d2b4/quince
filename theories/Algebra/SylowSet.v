@@ -21,10 +21,6 @@
     5. The Boolean form of a Sylow subgroup
 
     Layer: Algebra.
-    Dependencies: Subgroup, NormalSubgroup, LeftCoset, Lagrange,
-    GroupAction, Sylow, ConjugateSubgroup; Combinatorics ClassCount,
-    FiniteTypes, FiniteSumTypes; Hierarchy Operations, Notations, Monoid,
-    AlgebraStructures; HoTT Basics, Types, Truncations, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

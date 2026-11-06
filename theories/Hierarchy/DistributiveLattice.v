@@ -13,8 +13,6 @@
     4. Bool is distributive
 
     Layer: Hierarchy.
-    Dependencies: Lattice, LatticeOrder, BoundedLattice, Complement,
-    Operations, Notations, HoTT Basics, Types.
 
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)

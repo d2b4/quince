@@ -26,11 +26,6 @@
     2. The series of the bound
 
     Layer: Analysis.
-    Dependencies: Analysis Ln, Rpower, IteratedLog, IteratedLogSeries,
-    IteratedLogStep, IteratedLogRecip; Numbers Linarith; Reals Axioms,
-    Derived, Ring, Order, Inequalities, Abs, Archimedean; Hierarchy
-    Operations, Notations, Orders, DecField, RangeSum; HoTT Basics,
-    Types, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

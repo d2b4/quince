@@ -21,8 +21,6 @@
     2. Squares and concatenation
 
     Layer: SyntheticHomotopy.
-    Dependencies: SyntheticHomotopy EckmannHiltonSquares; HoTT Basics,
-    Types.
 
     License: BSD 2-clause; adapted from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

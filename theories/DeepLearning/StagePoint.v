@@ -35,9 +35,6 @@
     2. A point of [S_m⁺]
 
     Layer: DeepLearning.
-    Dependencies: DeepLearning StageGamma; Analysis Exp; Numbers
-    Linarith; Reals Axioms, Derived, Ring, Order, Inequalities;
-    Hierarchy Operations, Notations; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

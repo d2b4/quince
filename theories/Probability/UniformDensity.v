@@ -15,11 +15,6 @@
     3. Mean and variance
 
     Layer: Probability.
-    Dependencies: Density; Analysis Continuity, Derivatives, Integral,
-    IntegralAdditive, IntegralPiecewise, ImproperLine,
-    ImproperPiecewise; Reals Axioms, Derived, Ring, Order, Inequalities;
-    Hierarchy Operations, Notations, Ring; HoTT Basics, Types,
-    ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). *)
 

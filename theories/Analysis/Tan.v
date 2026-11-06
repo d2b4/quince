@@ -19,12 +19,6 @@
     3. The zero of [cos] is [π / 2]; [cos π = -1], [sin π = 0]
 
     Layer: Analysis.
-    Dependencies: Reals Axioms, Derived, Ring, Order, Inequalities; Analysis
-    Continuity, Derivatives, Integral, IntegralLinear, Primitive,
-    IntegrationRules, Pi, Reciprocal, TaylorPoly, TrigSeries,
-    TrigDerivative, TrigIdentities, CosZero; Numbers Linarith; Hierarchy
-    Operations, Notations, OrderedSquares; HoTT Basics,
-    Types, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

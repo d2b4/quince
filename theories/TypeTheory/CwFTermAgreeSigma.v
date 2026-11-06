@@ -16,11 +16,6 @@
     2. Projections
 
     Layer: TypeTheory.
-    Dependencies: CwF, NaturalModelCwF, CwFMorphism, CwFWeaken, CwFSigma,
-    CwFMorSigma, CwFCalculus, CwFCalculusBoundary, CwFTermClasses,
-    CwFTermCategory, CwFTermTypes, CwFTermTerms, CwFTermModel,
-    CwFTermSigma, CwFTermProj, CwFMorAgree, CwFMorAgreeSigma,
-    CwFTermAgree; Categories Category, Functor; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -10,10 +10,6 @@
     2. Three points in the plane
 
     Layer: Complex.
-    Dependencies: Complex CSegment; Analysis Sequences, LimitAlgebra,
-    LimitOrder, Complex, ComplexModulus, ComplexCauchy; Reals Axioms, Derived,
-    Ring, Order, Inequalities; Numbers Linarith; Algebra CRingTactic;
-    Hierarchy Notations; HoTT Basics, Truncations.Core, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). *)
 

@@ -35,16 +35,6 @@
     3. Its code in the fibrant universe
 
     Layer: TypeTheory.
-    Dependencies: UnglueEquivSubst, UnglueEquivRestrict, UnglueEquiv,
-    UnglueSubst, UnglueRestrict, GlueAlignedSubst, GlueAligned,
-    GlueRestrict, GlueDataSubst, PresheafGlueSubst, PresheafGlueAction,
-    GlueUnglueNat, PresheafPartialMapSubst, EquivStrTransport,
-    CpshMapJoin, GlueEquivSubst, GlueEquivStr, FibCodeSubst, FibCode,
-    FibUniverse, KanSubst, KanStructure, PresheafCofType,
-    PresheafPartialMap, CubeSieve, CartesianCube, PresheafPiData,
-    PresheafCwF, PresheafTypes, CwF; Categories Category, Functor,
-    NaturalTransformation, Presheaf, Elements, Yoneda; HoTT Basics,
-    Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

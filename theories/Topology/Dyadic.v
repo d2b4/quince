@@ -18,11 +18,6 @@
     2. Interleaving two sequences
 
     Layer: Topology.
-    Dependencies: Analysis HalfPow; Numbers Linarith; Combinatorics
-    NatDouble; Reals Axioms,
-    Derived, Ring, Order, Inequalities, Archimedean; Hierarchy
-    Operations, Notations; HoTT Basics, Types, Truncations,
-    Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -22,9 +22,6 @@
     3. Its naturality
 
     Layer: SyntheticHomotopy.
-    Dependencies: Hierarchy Suspension; SyntheticHomotopy
-    SuspensionFunctor, PointedSusp, LoopsFunctor; HoTT Basics, Types,
-    Pointed (Core, Loops, pEquiv).
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

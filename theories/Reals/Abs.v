@@ -15,8 +15,6 @@
     4. Example
 
     Layer: Reals.
-    Dependencies: Axioms, Derived, Ring, Order, Inequalities, Hierarchy
-    Operations and Notations, HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). *)
 

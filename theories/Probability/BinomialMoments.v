@@ -23,9 +23,6 @@
     4. The binomial space
 
     Layer: Probability.
-    Dependencies: FiniteSpace, Expectation; Reals Axioms, Derived, Ring,
-    Order, Inequalities, Sum; Hierarchy Operations, Notations, FinSets;
-    HoTT Basics, Types, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). *)
 

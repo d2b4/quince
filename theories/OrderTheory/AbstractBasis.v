@@ -19,8 +19,6 @@
     4. Principal ideals [principal_subset]
 
     Layer: OrderTheory.
-    Dependencies: Preorders, Hierarchy Operations, Orders, HoTT Basics,
-    Types, Truncations.
 
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)

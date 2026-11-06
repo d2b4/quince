@@ -27,10 +27,6 @@
     3. The Hartogs number
 
     Layer: OrderTheory.
-    Dependencies: PowerResizing, SegmentImages, Ordinal, Simulation,
-    InitialSegment, OrdinalOfOrdinals, Hierarchy Operations, Notations,
-    Orders, Subsets, Smallness, Injection; HoTT Basics, Types,
-    Universes.TruncType, Truncations.Core, ExcludedMiddle.
 
     License: BSD 2-clause (Coq-HoTT); the notice is kept verbatim in
     docs/sources/licenses/Coq-HoTT.md. *)

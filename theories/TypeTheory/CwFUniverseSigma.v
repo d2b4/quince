@@ -16,9 +16,6 @@
     1. Closure under Σ
 
     Layer: TypeTheory.
-    Dependencies: CwF, CwFWeaken, CwFSigma, CwFUniverse,
-    CwFUniverseCodes; Categories Category, Functor, Elements; Hierarchy
-    Operations, Notations; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

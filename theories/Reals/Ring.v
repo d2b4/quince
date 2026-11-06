@@ -16,9 +16,6 @@
     - For paths goals: use ring_paths/field_paths (apply Req_paths first)
 
     Layer: Reals.
-    Dependencies: Hierarchy Operations, Notations; Reals Axioms, Derived; HoTT
-        Basics, Types; Stdlib Setoid, Morphisms, Ring_theory,
-        Field_theory, Ring, Field, InitialRing.
 
     License: MIT (this repository's LICENSE). Original. *)
 

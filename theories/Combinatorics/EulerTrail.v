@@ -16,9 +16,6 @@
     2. A closed trail at a vertex of an even graph
 
     Layer: Combinatorics.
-    Dependencies: EulerParity, GraphTrails, GraphWalks, GraphDelete,
-    SimpleGraph, ListSum, FiniteSum, Hierarchy Operations, Notations,
-    Monoid; Hierarchy FinSets, List; HoTT Basics, Types, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -18,10 +18,6 @@
     2. The finite probability space of a mass function
 
     Layer: MDP.
-    Dependencies: Pmf, PmfExpectation; Probability FiniteSpace,
-    Expectation; Combinatorics ListSum, FiniteSum, FiniteTypes; Reals
-    Axioms, Ring; Hierarchy Operations, Notations, Orders, List,
-    FinSets; HoTT Basics, Types.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)

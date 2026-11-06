@@ -14,9 +14,6 @@
     2. Examples
 
     Layer: Algebra.
-    Dependencies: Combinatorics ListSum, Permutation, PermutationCons,
-    ListNoDup; Hierarchy Operations, Notations, Monoid, List; HoTT
-    Basics, Types, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

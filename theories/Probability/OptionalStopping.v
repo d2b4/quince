@@ -22,12 +22,6 @@
     2. Optional stopping
 
     Layer: Probability.
-    Dependencies: StoppedProcess, Martingale, Filtration; Measure
-    DominatedConvergence, IndicatorReal, IntegralLinear, Integrable,
-    MeasurableReal, Measure, Borel, MeasurableMap, SigmaAlgebra,
-    ExtendedReal; Numbers Linarith; Reals Axioms, Ring, Order; Hierarchy
-    Operations, Notations, Orders; HoTT Basics, Types,
-    ExcludedMiddle, Spaces.Nat.Core.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)

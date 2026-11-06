@@ -20,10 +20,6 @@
     3. Existence
 
     Layer: Algebra.
-    Dependencies: CRingNormal, CRingTactic, Module, PolyList,
-    Polynomial, PolyRing, PolyDegree; Hierarchy Operations, Notations,
-    Monoid, Ring, Power; HoTT Basics, Types, Truncations, Spaces.Nat,
-    Colimits.Quotient.
 
     License: MIT (this repository's LICENSE). Original. *)
 

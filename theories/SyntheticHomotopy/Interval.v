@@ -18,8 +18,6 @@
     3. Contractibility
 
     Layer: SyntheticHomotopy.
-    Dependencies: Hierarchy Suspension; SyntheticHomotopy
-    SuspensionFunctor; HoTT Basics, Types.
 
     License: BSD 2-clause; adapted from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

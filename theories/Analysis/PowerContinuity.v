@@ -11,11 +11,6 @@
     a point of continuity, which upstream's derivative does not cover.
 
     Layer: Analysis.
-    Dependencies: RealPower, Rpower, Exp, Ln, ExpDerivative,
-    LnDerivative, Continuity, FunctionLimits; Numbers Linarith; Reals
-    Axioms, Derived, Ring, Order, Inequalities, Abs, MinMax, Dist; Hierarchy
-    Operations, Notations, Orders; HoTT Basics, Types,
-    Truncations.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)

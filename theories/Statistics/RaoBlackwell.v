@@ -31,15 +31,6 @@
     3. The Rao–Blackwell theorem
 
     Layer: Statistics.
-    Dependencies: Measure SigmaAlgebra, MeasurableMap, Borel,
-    ExtendedReal, ExtendedSeries, ExtendedSup, Measure, MeasurableReal,
-    MeasurableExtended, Integral, Integrable, IntegralLinear,
-    LpIntegrable, IndicatorReal, IntegrableSets, IntegrableTruncation,
-    DominatedConvergence, IntegralScaling, CondExpRealFactor; Numbers
-    Linarith; Reals Axioms, Derived, Ring, Order, Inequalities, Abs,
-    AbsTriangle, Archimedean; Hierarchy Operations, Notations, Orders,
-    HPropLattice, Subsets; HoTT Basics, Types, Truncations.Core,
-    ExcludedMiddle, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

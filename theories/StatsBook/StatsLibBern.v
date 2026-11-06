@@ -6,7 +6,6 @@
     Source: StatProofBook, definitions shared by the Bernoulli proofs in
     this directory (P96, P22, P301); no single page.
     Layer: StatsBook.
-    Dependencies: Reals/Axioms, Ring, Order, Pow; Analysis/Exp, Ln.
     License: CC BY-SA 4.0. This file is an adaptation (a formal proof of
     the stated theorem); see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)

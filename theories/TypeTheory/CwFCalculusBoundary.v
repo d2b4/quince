@@ -21,7 +21,6 @@
     3. Conversion
 
     Layer: TypeTheory.
-    Dependencies: CwFCalculus; HoTT Basics, Types.Bool.
 
     License: MIT (this repository's LICENSE). Original. *)
 

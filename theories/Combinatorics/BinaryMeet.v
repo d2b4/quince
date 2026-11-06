@@ -25,8 +25,6 @@
     3. Splitting a pair through its AND
 
     Layer: Combinatorics.
-    Dependencies: Combinatorics BinomialParity, NatDouble;
-    HoTT Basics, Types, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

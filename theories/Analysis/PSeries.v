@@ -11,10 +11,6 @@
     Original.
 
     Layer: Analysis.
-    Dependencies: Analysis Exp, Ln, Rpower, HarmonicSeries; Numbers
-    Linarith; Reals Axioms, Derived, Ring, Order, Inequalities;
-    Hierarchy Operations, Notations, Orders, RangeSum; HoTT Basics,
-    Types, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

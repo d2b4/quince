@@ -18,10 +18,6 @@
     3. The terms tend to zero
 
     Layer: Analysis.
-    Dependencies: Sequences, LimitAlgebra, LimitOrder, Reals Axioms,
-    Ring, Order, Inequalities, Dist, Sum, Hierarchy Operations,
-    Notations, Ring and RangeSum, HoTT Basics,
-    Types, Truncations, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). *)
 

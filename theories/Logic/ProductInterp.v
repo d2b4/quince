@@ -28,9 +28,6 @@
     4. The substitution lemma
 
     Layer: Logic.
-    Dependencies: ProductLambda, ProductLambdaSubst; TypeTheory FreeSCwF;
-    Categories Category, Terminal, BinProduct, Exponential,
-    CartesianClosed; Hierarchy List; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -22,8 +22,6 @@
     3. Monotone bar induction implies decidable bar induction
 
     Layer: Topology.
-    Dependencies: Hierarchy List; HoTT Basics, Types, Truncations.Core,
-    Spaces.Nat.Core.
 
     License: BSD 2-clause (Coq-HoTT); the notice is kept verbatim in
     docs/sources/licenses/Coq-HoTT.md. *)

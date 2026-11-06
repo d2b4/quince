@@ -24,13 +24,6 @@
     4. Examples
 
     Layer: Tensor.
-    Dependencies: ExteriorWords, ExteriorWedge, ExteriorAlgebra,
-    TensorAlgebra, FreeAlgebra, FreeModuleOn, FreeModuleOnRec,
-    Alternating, MultilinearExpand, Multilinear; Algebra AlgebraOver,
-    IdealGenerated, SubgroupGenerated, QuotientModule, QuotientRing,
-    KernelImage, Module, ModuleHom, RingHom; Hierarchy Operations,
-    Notations, Monoid, Ring, FinSets, FinSnoc, List, ListPairs; HoTT Basics, Types,
-    Truncations, Colimits.Quotient.
 
     License: MIT (this repository's LICENSE). Original. *)
 

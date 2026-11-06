@@ -15,11 +15,6 @@
     2. The primitive along a line
 
     Layer: Complex.
-    Dependencies: Complex CLimit, CDerivative, CIntegral, CPath,
-    CPathIntegral, CPathPrimitive; Analysis Continuity, Derivatives,
-    ChainRule, Primitive, Complex, ComplexModulus; Reals Axioms, Derived,
-    Ring, Inequalities, Abs, MinMax; Numbers Linarith; Hierarchy Notations;
-    HoTT Basics, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). *)
 

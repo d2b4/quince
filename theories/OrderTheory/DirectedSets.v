@@ -16,7 +16,6 @@
        [prod_directed_set]
 
     Layer: OrderTheory.
-    Dependencies: HoTT Basics, Types, Truncations, Spaces.Nat.
 
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)

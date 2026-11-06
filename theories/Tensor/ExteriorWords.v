@@ -16,9 +16,6 @@
     3. Examples
 
     Layer: Tensor.
-    Dependencies: MultilinearExpand, Alternating, Multilinear; Algebra
-    Module, ModuleHom; Hierarchy Operations, Notations, Monoid, Ring,
-    FinSets, FinSnoc, List, ListPairs; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

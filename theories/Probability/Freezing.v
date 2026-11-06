@@ -33,14 +33,6 @@
     4. Integrating the frozen term first
 
     Layer: Probability.
-    Dependencies: Measure ExtendedArith, SigmaAlgebra, MeasurableMap, Borel,
-    SigmaGenerated, ExtendedReal, ExtendedSeries, ExtendedToReal, Measure,
-    Integrable, SigmaFinite, ProductSigma, ProductMeasure, ProductUnique,
-    Fubini, ChangeOfVariables, MeasureAgree, SequenceSigma; Probability
-    ProbabilityMeasure, LebesgueExpectation, Independence,
-    IndependentSelection; Reals Axioms; Hierarchy Operations, Notations,
-    Orders, HPropLattice, Subsets, Projective; HoTT Basics, Types,
-    Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

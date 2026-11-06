@@ -18,11 +18,6 @@
     2. The path of the Robbins-Siegmund lemma
 
     Layer: Analysis.
-    Dependencies: Sequences, Series, LimitAlgebra, LimitOrder,
-    MonotoneConvergence, ProductDivergent; Reals Axioms, Derived, Ring, Order,
-    Inequalities, Abs, Completeness, Sum; Numbers Linarith; Hierarchy
-    Operations, Notations, Orders, RangeSum; HoTT Basics,
-    Types, Truncations, ExcludedMiddle, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

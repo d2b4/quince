@@ -12,7 +12,6 @@
     2. Examples
 
     Layer: Combinatorics.
-    Dependencies: Hierarchy List, ListPairs, FinSets; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

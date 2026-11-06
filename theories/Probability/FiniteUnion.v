@@ -16,11 +16,6 @@
     3. Examples
 
     Layer: Probability.
-    Dependencies: ProbabilityMeasure, FiniteSpace; Measure SigmaAlgebra,
-    FiniteMeasure, MeasureMonotone; Combinatorics ListSum, FiniteSum,
-    FiniteTypes; Reals Axioms, Derived, Ring, Order, Inequalities;
-    Hierarchy Operations, Notations, HPropLattice, Subsets, FinSets;
-    HoTT Basics, Types, Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -29,9 +29,6 @@
     3. Binary products in Type and in ZeroGpd
 
     Layer: Categories.
-    Dependencies: Categories Category, WildCore, WildStrong, WildProd,
-    WildEquiv, WildFunctorCat, WildUniverse, WildZeroGpd,
-    WildZeroGpdLimits, WildProducts; HoTT Basics, Types.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

@@ -28,9 +28,6 @@
     5. Finiteness
 
     Layer: Measure.
-    Dependencies: Numbers Linarith; Reals Axioms, Derived, Ring, Order,
-    Inequalities; Hierarchy Operations, Notations, Orders; HoTT Basics,
-    Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

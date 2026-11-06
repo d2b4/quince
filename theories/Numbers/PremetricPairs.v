@@ -31,11 +31,6 @@
     4. Maps of pairs, [functor_prod]
 
     Layer: Numbers.
-    Dependencies: QPos, Premetric, PremetricQ, PremetricProd,
-    PremetricMaps, Int, Rationals, RationalsRing, RationalsField,
-    RationalsOrder, RationalsOrderedField, RationalsTactic,
-    RationalsMinMax, Linarith; Hierarchy Operations, Notations, Orders; HoTT
-    Basics, Types, Truncations; Stdlib Setoid, Field.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

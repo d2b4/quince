@@ -25,18 +25,6 @@
     3. Uniformly converging sums of squares
 
     Layer: MDP.
-    Dependencies: JaakkolaUnbounded, TsitsiklisShift, TsitsiklisBeta,
-    TsitsiklisNorm, DvoretzkyL2; Probability Filtration,
-    LebesgueExpectation, ProbabilityMeasure; Measure UniformAE,
-    CondExpVector, CondExpPos, CondExpL2, L2Hilbert, LpSpace,
-    LpIntegrable, AELimit, AlmostEverywhere, MeasurableReal, Measure,
-    ExtendedSeries, ExtendedReal, Borel, MeasurableMap, SigmaAlgebra;
-    Analysis Sequences, AbsoluteSeries, ProductDivergent, HarmonicSeries; Numbers
-    Linarith; Reals Axioms, Ring, Order, Inequalities, Abs, Dist;
-    Hierarchy Operations, Notations, Orders, RangeSum, Projective,
-    FinInduction, FinNat, FinSeq, FinSets; Combinatorics FiniteTypes,
-    Counting; HoTT Basics, Types, Truncations, ExcludedMiddle, Colimits.Quotient,
-    Spaces.Nat.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)

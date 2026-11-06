@@ -30,14 +30,6 @@
     5. The rationals
 
     Layer: Numbers.
-    Dependencies: Int, Rationals, RationalsRing, RationalsField,
-    RationalsOrder, RationalsOrderedField, RationalsTactic,
-    RationalsMinMax, RationalsConstructive, OfQConstructive, QPos,
-    Linarith, Premetric, PremetricQ; Hierarchy
-    Operations, Notations, Orders, Apartness, Monoid, Group, Ring, ApartRing,
-    Field, ConstructiveField, PseudoOrder, PseudoOrderedRing,
-    ConstructiveOrderedField, OrderedRing, OrderedField; HoTT Basics,
-    Types, Truncations.
 
     License: MIT (this repository's LICENSE). Original. *)
 

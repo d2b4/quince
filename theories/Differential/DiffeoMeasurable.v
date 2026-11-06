@@ -17,12 +17,6 @@
     2. Examples
 
     Layer: Differential.
-    Dependencies: C1Diffeo; Measure SigmaAlgebra, MeasurableMap, Borel,
-    VecSigma, VecGrid; Topology Space, RealMetric, EuclideanCompact;
-    Analysis FrechetDerivative, OpenVec, OpenSubsets; Algebra
-    FreeModule, Matrix; Reals Axioms; Hierarchy Operations, Notations,
-    Subsets, HPropLattice; HoTT Basics, Types, Truncations,
-    ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

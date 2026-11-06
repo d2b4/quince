@@ -19,8 +19,6 @@
     2. Descent
 
     Layer: Logic.
-    Dependencies: Logic Pell; Combinatorics NatNormalize; HoTT Basics,
-    Types, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

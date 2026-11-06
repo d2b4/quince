@@ -16,11 +16,6 @@
     3. The gradient along a line
 
     Layer: Analysis.
-    Dependencies: Gradient, DirectionalDerivative, FrechetDerivative,
-    PartialIncrement, Derivatives; Reals Axioms, Ring; Combinatorics
-    ListSum; Algebra Module, FreeModule, Matrix, MatrixRing;
-    LinearAlgebra DotProduct, Semidefinite; Hierarchy Operations,
-    Notations, FinSets; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

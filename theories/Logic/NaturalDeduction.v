@@ -27,9 +27,6 @@
     4. Cut and the classical mode
 
     Layer: Logic.
-    Dependencies: Logic Syntax, ContextIncl; TypeTheory Binding,
-    Substitution; Hierarchy FinSets, List, ListLength; HoTT Basics,
-    Types, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

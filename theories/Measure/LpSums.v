@@ -16,13 +16,6 @@
     1. Sums of absolute values
 
     Layer: Measure.
-    Dependencies: ExtendedArith, Minkowski, LpIntegrable,
-    DominatedConvergence, Integrable, Integral, MeasurableExtended,
-    MeasurableReal, ExtendedSeries, Measure, Borel, MeasurableMap,
-    SigmaAlgebra, ExtendedReal; Analysis RealPower, AbsoluteSeries; Numbers
-    Linarith; Reals Axioms, Derived, Ring, Order, Inequalities, Abs;
-    Hierarchy Operations, Notations, Orders, RangeSum; HoTT Basics, Types,
-    Truncations, ExcludedMiddle.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)

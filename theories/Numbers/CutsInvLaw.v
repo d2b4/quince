@@ -12,11 +12,6 @@
     1. The product with the reciprocal
 
     Layer: Numbers.
-    Dependencies: Rationals, RationalsRing,
-    RationalsOrder, RationalsOrderedField, RationalsTactic,
-    RationalsMinMax, Linarith, Cuts, CutsAdd, CutsBox, CutsMult, CutsSep,
-    CutsOrder, CutsInv, Hierarchy Operations, Notations;
-    HoTT Basics, Types, Truncations.
 
     License: MIT (this repository's LICENSE). *)
 

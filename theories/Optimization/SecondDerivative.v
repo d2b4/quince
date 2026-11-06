@@ -28,13 +28,6 @@
     5. The exponential
 
     Layer: Optimization.
-    Dependencies: Analysis ConvexSet, ConvexFunction, ConvexTangent,
-    FunctionLimits, Continuity, Derivatives, ExtremeValue, MeanValue,
-    Exp, ExpDerivative; Reals Axioms, Derived,
-    Ring, Order, Inequalities; Algebra
-    Module, Convex; Hierarchy Operations, Notations, HPropLattice,
-    Subsets; HoTT Basics, Types, Truncations, Universes.TruncType,
-    ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

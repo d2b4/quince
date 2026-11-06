@@ -15,11 +15,6 @@
     3. The reciprocal cut
 
     Layer: Numbers.
-    Dependencies: Rationals, RationalsRing, RationalsOrder,
-    RationalsOrderedField, RationalsTactic, RationalsMinMax, Linarith,
-    Cuts, CutsAdd, CutsOrder, Hierarchy Operations, Notations,
-    OrderedRing; HoTT Basics, Types, Truncations; Stdlib Setoid,
-    Morphisms, Ring, Field.
 
     License: MIT (this repository's LICENSE). *)
 

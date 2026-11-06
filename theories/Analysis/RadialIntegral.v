@@ -20,15 +20,6 @@
     2. The partials of a radial integral
 
     Layer: Analysis.
-    Dependencies: Integral, IntegralLinear, IntegralRel,
-    IntegralContinuous, ExtremeValue, ParamContinuity, ParamDerivative,
-    JointContinuity, JointContinuityVec, Continuity, Derivatives,
-    ChainRule, FrechetDerivative, ContinuityVec, OpenVec, OpenSubsets,
-    PartialIncrement; LinearAlgebra DotProduct; Combinatorics ListSum;
-    Algebra Module, FreeModule; Numbers Linarith; Reals Axioms, Derived,
-    Ring, Order, Inequalities, Abs, AbsTriangle, Dist, MinMax, Pow;
-    Hierarchy FinSets, Operations, Notations; HoTT Basics, Types,
-    Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

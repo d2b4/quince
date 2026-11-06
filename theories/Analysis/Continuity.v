@@ -22,10 +22,6 @@
     4. Continuity from a Lipschitz bound
 
     Layer: Analysis.
-    Dependencies: Reals Axioms, Derived,
-    Ring, Order, Inequalities, Abs, Dist, MinMax; Numbers Linarith;
-    Analysis Sequences, FunctionLimits; Hierarchy Operations and
-    Notations; HoTT Basics, Types, Truncations, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). *)
 

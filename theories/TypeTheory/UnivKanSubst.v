@@ -28,15 +28,6 @@
     2. The Kan structure along a substitution
 
     Layer: TypeTheory.
-    Dependencies: UnivKan, UnivCodeSubst, UnivCompCap, UnivCompGlue, UnivEquivStrVal,
-    UnivCompMapVal, UnivCompTypeVal, GlueAlignedPath, UnivCompEquiv,
-    UnivCompMap, UnivCompType, UnivPartial, FibCodeSubst, FibCode,
-    FibUniverse, KanCwF, GlueAligned, GlueEquivStr, PresheafGlueAction,
-    PresheafPartialMap, KanPiApp, KanSubst, KanStructure, KanFamily,
-    PresheafCofType, PresheafPiData, PresheafCwF, PresheafTypes, CwF,
-    CubeCofibration, CubeSieve, CartesianCube; Categories Category,
-    Functor, NaturalTransformation, Presheaf, Elements, Yoneda; HoTT
-    Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

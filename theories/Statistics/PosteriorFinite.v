@@ -24,16 +24,6 @@
     3. Consistency
 
     Layer: Statistics.
-    Dependencies: Statistics LikelihoodRatio, WaldLocal, WaldSample;
-    Probability ProbabilityMeasure, LebesgueExpectation; Combinatorics
-    FiniteType, FiniteDecidable, FiniteSum, FiniteSumRing, ListSum;
-    Measure Integrable, AlmostEverywhere, Pushforward, ChangeOfVariables,
-    WithDensity, Measure, ExtendedReal, Borel, MeasurableMap,
-    SigmaAlgebra; Analysis Exp, Ln, Sequences, LimitAlgebra, Continuity,
-    Reciprocal, InfiniteProduct; Numbers Linarith; Reals Axioms, Derived,
-    Ring, Order, Inequalities; Hierarchy Operations, Notations, RangeSum,
-    FinSets, Projective; HoTT Basics, Types, Truncations.Core,
-    ExcludedMiddle, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

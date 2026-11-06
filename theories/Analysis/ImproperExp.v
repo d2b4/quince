@@ -13,11 +13,6 @@
     3. The improper integral
 
     Layer: Analysis.
-    Dependencies: Reals Axioms, Derived, Ring, Order, Inequalities, Abs, Dist,
-    Archimedean; Analysis Exp, ExpDerivative, Continuity, Derivatives,
-    ExtremeValue, Integral, IntegralContinuous, FTC, Improper; Hierarchy
-    Operations and Notations; HoTT Basics, Types, Truncations,
-    ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). *)
 

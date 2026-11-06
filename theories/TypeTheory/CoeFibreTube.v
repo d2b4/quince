@@ -21,11 +21,6 @@
     3. Agreement with the cap
 
     Layer: TypeTheory.
-    Dependencies: CoeExtend, CoeSquare, LineGenElEnd, CoePartial, CoeMap,
-    LineGenEl, LineEnds, GlueEquivStr, KanJoin, KanFill, KanCoe,
-    KanPiApp, KanStructure, KanFamily, CubeCofibration,
-    CubeSieve, CartesianCube, PresheafTypes; Categories Category,
-    Functor, Presheaf, Elements, RelativeKleisli; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

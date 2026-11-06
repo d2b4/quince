@@ -17,11 +17,6 @@
     2. [P] lies in [Q]
 
     Layer: Algebra.
-    Dependencies: Subgroup, NormalSubgroup, NormalClosure, LeftCoset,
-    GroupAction, OrbitCount, PGroup, SylowExtend, Sylow, Normaliser;
-    Combinatorics ClassCount, FiniteTypes; Hierarchy Operations,
-    Notations, Monoid, AlgebraStructures; HoTT Basics, Types,
-    Truncations, Colimits.Quotient, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

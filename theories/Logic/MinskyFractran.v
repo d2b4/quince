@@ -29,10 +29,6 @@
     5. Lemma 6.2
 
     Layer: Logic.
-    Dependencies: Hierarchy List, Update; Combinatorics GraphPaths,
-    NatDivides, NatDivModLaws, NatPrime, PrimeDividesPrime; Logic
-    Minsky, MinskySelfLoop, Fractran; HoTT Basics, Types,
-    Types.Option, Truncations.Core, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

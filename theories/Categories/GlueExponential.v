@@ -22,9 +22,6 @@
     4. Cartesian closure
 
     Layer: Categories.
-    Dependencies: Category, Functor, Comma, Terminal, BinProduct,
-    Exponential, CartesianClosed, Glue, GlueProducts; HoTT Basics,
-    Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -25,12 +25,6 @@
     4. Examples
 
     Layer: Probability.
-    Dependencies: Ramp; Measure IndicatorReal, Borel; Analysis
-    FunctionLimits, Continuity, Derivatives, ChainRule, Rolle; Reals
-    Axioms, Derived, Ring, Order, Inequalities, Abs, AbsTriangle, Dist,
-    MinMax; Numbers Linarith; Hierarchy Operations, Notations, Orders,
-    HPropLattice; HoTT Basics, Types, Truncations, Universes.TruncType,
-    ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

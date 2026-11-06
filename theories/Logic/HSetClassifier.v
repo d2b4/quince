@@ -24,9 +24,6 @@
     4. Examples
 
     Layer: Logic.
-    Dependencies: SubobjectClassifier, Subobject, SubobjectPullback;
-    Categories Category, Terminal, MonicEpi, Equalizer;
-    HoTT Basics, Types, Universes.TruncType, Universes.HProp.
 
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)

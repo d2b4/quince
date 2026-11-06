@@ -21,9 +21,6 @@
     3. Equivariant maps
 
     Layer: Algebra.
-    Dependencies: Subgroup, NormalSubgroup, LeftCoset; Hierarchy
-    Operations, Notations, Monoid, AlgebraStructures; HoTT Basics,
-    Types, Colimits.Quotient.
 
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)

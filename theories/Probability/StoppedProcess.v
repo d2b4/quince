@@ -28,12 +28,6 @@
     2. Stopped processes
 
     Layer: Probability.
-    Dependencies: Martingale, Filtration; Measure IntegrableSets,
-    DominatedConvergence, IndicatorReal, IntegralLinear, Integrable,
-    MeasurableReal, Measure, Borel, MeasurableMap, SigmaAlgebra,
-    ExtendedReal; Numbers Linarith; Reals Axioms, Ring, Order; Hierarchy
-    Operations, Notations, Orders, HPropLattice, Subsets; HoTT Basics,
-    Types, Truncations, ExcludedMiddle, Spaces.Nat.Core.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)

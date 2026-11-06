@@ -14,12 +14,6 @@
     2. The field
 
     Layer: NumberTheory.
-    Dependencies: IntDivides, IntGcd, IntBezout, PrimeDivides, IntMod,
-    IntModUnits; Algebra QuotientGroup, IdealGenerated, QuotientRing,
-    Divisibility, CRingTactic, RingUnits; Combinatorics
-    PrimeDividesPrime; Numbers Int; Hierarchy
-    Operations, Notations, Monoid, Ring, Apartness, Field; HoTT Basics,
-    Types, Truncations, Colimits.Quotient, Spaces.Nat, Spaces.Int.
 
     License: MIT (this repository's LICENSE). Original. *)
 

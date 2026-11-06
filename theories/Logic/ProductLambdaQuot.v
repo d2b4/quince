@@ -19,9 +19,6 @@
     4. β and η
 
     Layer: Logic.
-    Dependencies: ProductLambda, ProductLambdaSubst, ProductConversion;
-    TypeTheory FreeSCwF; Hierarchy List; HoTT Basics, Types,
-    Colimits.Quotient.
 
     License: MIT (this repository's LICENSE). Original. *)
 

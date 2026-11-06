@@ -16,11 +16,6 @@
        of the files below, exported
 
     Layer: Numbers.
-    Dependencies: Int, IntOrder, IntRing, IntSign, Rationals,
-    RationalsRing, RationalsField, RationalsOrder, Hierarchy
-    Operations, Notations, Orders, Apartness, Monoid, Ring, Field,
-    OrderedRing, HoTT Basics, Types, Truncations, Colimits.Quotient,
-    Spaces.Int.
 
     License: MIT (this repository's LICENSE). Original. *)
 

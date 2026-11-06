@@ -19,8 +19,6 @@
     2. The map between kernel pairs
 
     Layer: Logic.
-    Dependencies: Subobject, RegularEpi; Categories Category, MonicEpi,
-    Equalizer; Hierarchy Operations; HoTT Basics, Types.
 
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)

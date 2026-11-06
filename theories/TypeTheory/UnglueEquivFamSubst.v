@@ -17,15 +17,6 @@
     1. The family and the tube along the substitution
 
     Layer: TypeTheory.
-    Dependencies: UnglueEquivFam, UnglueEquivSieve, GlueValueSubst,
-    GlueDataSubst, GlueEquivFam, GlueEquivSieve, GlueEquivLift,
-    PresheafGlueSubst, PresheafPartialMapSubst, PresheafPartialSubst,
-    GlueEquivSubst, GlueEquivStr, GlueUnglueNat, PresheafGlueAction,
-    PresheafGlueFibre, PresheafPartialMap, PresheafCofType, KanSubst,
-    KanPiApp, KanStructure, KanFamily, CubeCofibration, CubeSieve,
-    CartesianCube, PresheafPiData, PresheafCwF, PresheafTypes, CwF;
-    Categories Category, Functor, NaturalTransformation, Presheaf,
-    Elements, RelativeKleisli, Yoneda; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

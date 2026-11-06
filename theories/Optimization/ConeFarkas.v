@@ -20,11 +20,6 @@
     4. Examples
 
     Layer: Optimization.
-    Dependencies: Optimization LinearCone, Farkas; LinearAlgebra
-    DotProduct; Algebra Module, FreeModule, CRingTactic; Numbers
-    Linarith; Hierarchy FinSets, Operations, Notations, Orders, Monoid,
-    Ring, Field, DecField, OrderedRing, OrderedField, OrderedSquares,
-    List, ListLength, ListPairs; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

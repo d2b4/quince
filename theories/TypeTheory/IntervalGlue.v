@@ -16,13 +16,6 @@
     1. The line
     2. Its ends
     Layer: TypeTheory.
-    Dependencies: IntervalSidesMap, IntervalSides, KanCase, IntervalCof,
-    GlueAligned, GlueRestrict, GlueEquivStr, KanCwF, KanSubst,
-    KanStructure, KanFamily, PresheafPartialMap, PresheafCofType,
-    PresheafGlueAction, CubicalSet, CubeCofibration, CubeSieve, CartesianCube,
-    PresheafPiData, PresheafTypes; Categories Category, Functor,
-    NaturalTransformation, Presheaf, Elements, Yoneda; HoTT Basics,
-    Types.
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types.

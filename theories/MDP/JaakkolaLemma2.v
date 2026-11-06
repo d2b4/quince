@@ -23,13 +23,6 @@
     3. Lemma 2, almost everywhere
 
     Layer: MDP.
-    Dependencies: MDP JaakkolaClip, TsitsiklisNorm; Measure
-    AlmostEverywhere, Measure, ExtendedReal, SigmaAlgebra; Analysis
-    Sequences, LimitAlgebra; Numbers Linarith; Reals Axioms, Derived,
-    Ring, Order, Inequalities, Abs, Dist; Hierarchy Operations,
-    Notations, Orders, FinInduction, FinNat, FinSeq, FinSets;
-    Combinatorics FiniteTypes; HoTT Basics, Types, Truncations,
-    ExcludedMiddle, Spaces.Nat.Core.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)

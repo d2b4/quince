@@ -20,7 +20,6 @@
     5. Every order
 
     Layer: Complex/ (above Analysis/).
-    Dependencies: Complex/CPolyBound, CSqrt, COddRoot; Combinatorics/NatDouble.
 
     License: MIT (this repository's LICENSE). *)
 

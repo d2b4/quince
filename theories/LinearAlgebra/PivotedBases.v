@@ -20,12 +20,6 @@
     3. A free last column
     4. The bases
     Layer: LinearAlgebra.
-    Dependencies: VectorSpace, FinSnoc, Echelon, LinearSystem, Dimension;
-    Combinatorics FinSearch; Algebra KernelImage, Module, ModuleHom,
-    FreeModule, FreeModuleRec, Matrix, MatrixRing, CRingTactic;
-    Hierarchy Operations, Notations, Monoid, Group, Ring, Field,
-    DecField, FinNat, FinSets, FinSnoc; HoTT Basics, Types, Truncations,
-    Spaces.Nat.
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.

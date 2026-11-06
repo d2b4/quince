@@ -15,12 +15,6 @@
     2. Closure under [|·|], and [Δᵏ]
 
     Layer: DeepLearning.
-    Dependencies: DeepLearning Triangle, ReluRepresent,
-    ReluPiecewiseLinear, PiecewiseLinear, Feedforward; Analysis
-    LipschitzIntegrable, IntegralAdditive, Integral; Reals Axioms,
-    Derived, Ring, Order, Inequalities, Abs, AbsTriangle, Dist, Parts;
-    Numbers Linarith; Hierarchy List, Operations, Notations; HoTT
-    Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

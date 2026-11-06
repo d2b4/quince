@@ -22,13 +22,6 @@
     3. The risk is smooth
 
     Layer: DeepLearning.
-    Dependencies: DeepLearning Sigmoidal, LogisticSeparable; Optimization
-    Smooth; Analysis Exp, Derivatives, ChainRule, ExpDerivative, Reciprocal,
-    DerivativeBound, Gradient; LinearAlgebra DotProduct, EuclideanNorm;
-    Combinatorics ListSum, FiniteSum, FiniteSumRing; Algebra Module,
-    FreeModule; Reals Axioms, Derived, Ring, Order, Inequalities, Abs,
-    AbsTriangle; Numbers Linarith; Hierarchy FinSets, Operations,
-    Notations, Orders; HoTT Basics, Types, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -27,9 +27,6 @@
     6. Examples
 
     Layer: Topology.
-    Dependencies: Space; Hierarchy Operations, Notations, HPropLattice,
-    Subsets, List; HoTT Basics, Types, Truncations, Universes.TruncType,
-    ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

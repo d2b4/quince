@@ -21,14 +21,6 @@
     3. Many sums: the union bound
 
     Layer: Probability.
-    Dependencies: IndependentBlock, SubGaussian, UnionBound,
-    MarkovIntegral, Independence, LebesgueExpectation,
-    ProbabilityMeasure; Measure MeasurableReal, Integrable,
-    MeasurableMap, Borel, SigmaAlgebra; Analysis Exp, InfiniteProduct;
-    Numbers Linarith; Reals Axioms, Derived,
-    Ring, Order, Inequalities, Abs, Sum;
-    Hierarchy Operations, Notations, HPropLattice, Subsets,
-    RangeSum; HoTT Basics, Types, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

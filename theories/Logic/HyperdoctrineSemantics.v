@@ -39,12 +39,6 @@
     3. Examples
 
     Layer: Logic.
-    Dependencies: Hyperdoctrine, HyperdoctrineLaws, HeytingPreorder,
-    SubobjectHyperdoctrine, HeytingCategory, CoherentCategory,
-    RegularCategory, SubobjectPullback, SubobjectExists, TermInterp, FirstOrderSyntax, ExtensionSquare, FinitePowers,
-    Syntax, Subobject; TypeTheory Binding, Substitution; Categories
-    Category, Terminal, BinProduct; Hierarchy FinSets, Operations,
-    Notations, Orders; HoTT Basics.
 
     License: MIT (this repository's LICENSE). Original. *)
 

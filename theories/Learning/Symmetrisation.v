@@ -28,16 +28,6 @@
     5. Measurability
 
     Layer: Learning.
-    Dependencies: FiniteAgnostic; Probability IndependentProduct, SampleBlock, VarianceSum,
-    Independence, IndependentSample, LebesgueExpectation, ProbabilityMeasure; Measure
-    Integral, Integrable, IntegrableFinite, IntegralScaling,
-    MeasurableExtended, ExtendedSup, ExtendedSeries, ExtendedArith,
-    ExtendedReal, IndicatorReal, MeasurableReal, SigmaGenerated,
-    FiniteMeasure, Measure, MeasurableMap, Borel, SigmaAlgebra; Analysis
-    SquareSums; Reals Axioms, Derived, Ring, Order, Inequalities, Abs,
-    AbsTriangle, MinMax; Numbers Linarith; Hierarchy Operations,
-    Notations, Orders, HPropLattice, Subsets, RangeSum, Projective; HoTT
-    Basics, Types, Truncations, ExcludedMiddle, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

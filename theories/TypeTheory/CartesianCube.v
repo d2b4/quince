@@ -25,9 +25,6 @@
     5. The terminal object and binary products
 
     Layer: TypeTheory.
-    Dependencies: SyntaxMonad; Categories Category, Functor,
-    RelativeMonad, RelativeKleisli, Terminal, BinProduct; Hierarchy
-    FinSets; Combinatorics FinArith; HoTT Basics, Types, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

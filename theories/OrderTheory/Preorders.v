@@ -13,7 +13,6 @@
     5. The downward closure [downward_closure]
 
     Layer: OrderTheory.
-    Dependencies: Hierarchy Subsets; HoTT Basics, Types, Truncations.
 
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)

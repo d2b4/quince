@@ -17,10 +17,6 @@
     2. The derivative and continuity of [ln]
 
     Layer: Analysis.
-    Dependencies: Reals Axioms, Derived, Ring, Order, Inequalities, Abs,
-    AbsTriangle; Analysis Exp, Ln, Continuity, Derivatives, ChainRule,
-    ExpDerivative; Hierarchy Operations and Notations; HoTT Basics,
-    Types.
 
     License: MIT (this repository's LICENSE). *)
 

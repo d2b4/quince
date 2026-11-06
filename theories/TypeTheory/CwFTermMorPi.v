@@ -21,12 +21,6 @@
     2. Π-types and λ
 
     Layer: TypeTheory.
-    Dependencies: CwF, CwFUniverseStr, CwFPi, CwFSigma, CwFUnit,
-    CwFIdentity, CwFCalculus, CwFTelescope, CwFInterp, CwFSoundness,
-    CwFMorphism, CwFMorPi, CwFTermCategory, CwFTermTypes, CwFTermTerms,
-    CwFTermModel, CwFTermPi, CwFTermLam, CwFTermInterp,
-    CwFTermInterpSub, CwFTermInterpLaws, CwFTermMor; Categories
-    Category, Functor, Elements; HoTT Basics, Types, Truncations.
 
     License: MIT (this repository's LICENSE). Original. *)
 

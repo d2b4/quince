@@ -7,13 +7,6 @@
     operator, *Manifolds and Differential Forms*, revised edition (2017), p. 128.
 
     Layer: Analysis.
-    Dependencies: CylinderIntegral, Derivatives, ChainRule, Integral, IntegralRel,
-    IntegralContinuous, ParamContinuity, ParamDerivative, JointContinuity,
-    JointContinuityVec, FrechetDerivative, ContinuityVec, OpenVec, OpenSubsets,
-    PartialIncrement; LinearAlgebra DotProduct; Algebra Module, FreeModule; Numbers
-    Linarith; Reals Axioms, Derived, Ring, Order, Inequalities, Abs, AbsTriangle,
-    Dist, MinMax; Hierarchy FinSets, Operations, Notations; HoTT Basics, Types,
-    Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

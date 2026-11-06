@@ -22,12 +22,6 @@
     3. Carathéodory's theorem
 
     Layer: Measure.
-    Dependencies: Caratheodory, MeasureLimits, Measure,
-    DisjointDifferences, FiniteMeasure, SigmaAlgebra, ExtendedReal,
-    ExtendedSup, ExtendedSeries; Hierarchy Operations, Notations,
-    Orders, RangeSum, HPropLattice, CompleteLattice, Subsets; HoTT
-    Basics, Types, Truncations, Universes.TruncType, ExcludedMiddle,
-    Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

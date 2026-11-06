@@ -37,9 +37,6 @@
     3. The system has only [u] and [u′] as solutions
 
     Layer: Combinatorics.
-    Dependencies: Combinatorics NatPow, BaseSquare, CipherOnes,
-    SparseCipher, DigitShift, CipherMask, BaseDigits, BinaryMeet, NatDouble,
-    NatDivModLaws, NatNormalize; HoTT Basics, Types, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

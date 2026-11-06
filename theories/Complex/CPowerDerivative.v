@@ -22,13 +22,6 @@
     5. The exponential
 
     Layer: Complex.
-    Dependencies: Complex CLimit, CDerivative, CSeriesAlgebra,
-    CPowerRemainder; Analysis Complex, ComplexModulus, ComplexCauchy,
-    ComplexSeries, ComplexPowerSeries, ComplexExp, Radius, Series,
-    AbsoluteSeries, PowerSeriesTerms, ExpSeries, TrigDerivative; Reals Axioms,
-    Derived, Ring, Order, Inequalities, Abs, AbsTriangle, Pow, MinMax; Numbers Linarith;
-    Algebra CRingTactic; Hierarchy Operations, Notations, Monoid, Ring, Field,
-    Power, RangeSum; HoTT Basics, Types, Truncations.
 
     License: MIT (this repository's LICENSE). *)
 

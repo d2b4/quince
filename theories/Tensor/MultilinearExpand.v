@@ -19,11 +19,6 @@
     3. The expansion
 
     Layer: Tensor.
-    Dependencies: Multilinear; LinearAlgebra FunSum, PermSum; Algebra
-    FreeModuleRec, FreeModule, IntPower, GroupHom, Module, ModuleHom;
-    Combinatorics FiniteSumTypes, FiniteSum, ListSum, FiniteTypes;
-    Hierarchy Operations, Notations, Monoid, Ring, FinSets, FinSnoc, Update; HoTT Basics,
-    Types, Truncations.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -22,8 +22,6 @@
     3. Composition
 
     Layer: TypeTheory.
-    Dependencies: CwF; Categories Category, Functor, Elements;
-    Hierarchy Operations, Notations; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

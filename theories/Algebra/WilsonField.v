@@ -17,9 +17,6 @@
     3. Examples
 
     Layer: Algebra.
-    Dependencies: InversePairs, CRingTactic; Combinatorics ListSum,
-    Permutation, PermutationCons, ListNoDup; Hierarchy Operations,
-    Notations, Monoid, Ring, Field, DecField, List; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

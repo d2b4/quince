@@ -42,8 +42,6 @@
     2. Derived rules
 
     Layer: Logic.
-    Dependencies: Syntax, RegularSyntax; TypeTheory Binding,
-    Substitution; Hierarchy FinSets; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

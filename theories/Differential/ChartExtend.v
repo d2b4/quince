@@ -20,12 +20,6 @@
     2. Smoothness
 
     Layer: Differential.
-    Dependencies: CkOn, Chart, Atlas, SmoothOn, SmoothLocal, SmoothBump,
-    ClosedBall, ChartBump; Analysis OpenVec; Topology Space,
-    FilterLimit, Compact, Hausdorff; LinearAlgebra DotProduct; Algebra
-    FreeModule; Numbers Linarith; Reals Axioms, Derived, Ring, Order,
-    Inequalities; Hierarchy Operations, Notations, Orders, Subsets;
-    HoTT Basics, Types, Truncations, ExcludedMiddle, Universes.TruncType.
 
     License: MIT (this repository's LICENSE). Original. *)
 

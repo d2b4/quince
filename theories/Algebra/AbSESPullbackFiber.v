@@ -17,11 +17,6 @@
     2. Paths in the fibres of pulling back
 
     Layer: Algebra.
-    Dependencies: GroupHom, GroupPullback, AbPullback, AbGroupPath,
-    AbSES, AbSESPath, AbSESWild, AbSESPathData, AbSESPullback,
-    AbSESPullbackFunctor; Categories WildCore, WildStrong, WildGroupoid;
-    Hierarchy Operations, Notations, Monoid, Group, AlgebraStructures;
-    HoTT Basics, Types.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

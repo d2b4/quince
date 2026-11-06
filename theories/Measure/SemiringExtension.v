@@ -26,12 +26,6 @@
     3. The extension
 
     Layer: Measure.
-    Dependencies: ExtendedArith, SetSemiring, HahnKolmogorov, SetAlgebra,
-    Caratheodory, CaratheodoryMeasure, SigmaGenerated, Measure,
-    FiniteMeasure, ExtendedSeries, ExtendedSup, ExtendedReal, SigmaAlgebra;
-    Reals Axioms; Hierarchy Operations, Notations, Orders, Projective,
-    HPropLattice, CompleteLattice, Subsets; HoTT Basics, Types, Truncations,
-    Universes.TruncType, ExcludedMiddle, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

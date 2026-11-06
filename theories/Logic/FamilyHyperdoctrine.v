@@ -32,10 +32,6 @@
     4. Examples
 
     Layer: Logic.
-    Dependencies: PowersetHyperdoctrine, Hyperdoctrine,
-    HyperdoctrineLaws, HeytingPreorder; Categories Category, Exponential,
-    BinProduct; Hierarchy Operations, Notations, Orders, LatticeOrder, Heyting,
-    CompleteLattice; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

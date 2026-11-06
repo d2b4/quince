@@ -34,18 +34,6 @@
     3. Dvoretzky's theorem, almost surely
 
     Layer: MDP.
-    Dependencies: DvoretzkyL2; Probability SmallNoise, SquareMartingale,
-    Filtration, LebesgueExpectation, ProbabilityMeasure; Measure
-    CondExpL2, L2Sub, L2Hilbert, L2Inner, LpSpace, LpIntegrable,
-    AlmostEverywhere, IntegralLinear, Integrable, Integral,
-    MeasurableReal, Measure, ExtendedReal, Borel, MeasurableMap,
-    SigmaAlgebra; Topology InnerNorm; Analysis DermanSacks, SignClamp,
-    SeriesThresholds, ProductDivergent, InfiniteProduct, AbsoluteSeries,
-    Series, LimitOrder, LimitAlgebra, Sequences; Numbers Linarith; Reals
-    Axioms, Derived, Ring, Order, Inequalities, Abs, AbsTriangle, Dist,
-    MinMax; Hierarchy Operations, Notations, Orders, HPropLattice,
-    Subsets, RangeSum, OrderedSquares, Projective; HoTT Basics, Types,
-    Truncations, ExcludedMiddle, Colimits.Quotient, Spaces.Nat.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)

@@ -23,10 +23,6 @@
     3. The cwf of fibrant types
 
     Layer: TypeTheory.
-    Dependencies: KanSubst, KanStructure, KanFamily, CwFStructured,
-    PresheafCwF, PresheafPiData, PresheafTypes, CubeCofibration,
-    CubeSieve, CartesianCube, CwFMorphism, CwF; Categories Category, Functor,
-    NaturalTransformation, Presheaf, Elements; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

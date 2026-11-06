@@ -24,14 +24,6 @@
     5. Examples
 
     Layer: Measure.
-    Dependencies: VecSigma, RealGrid, LebesgueInterval, IntervalLength,
-    Borel, MeasurableMap, SigmaGenerated, SigmaAlgebra; Topology Space,
-    Metric, RealMetric, SupMetric, EuclideanCompact; Analysis OpenVec; Numbers Linarith; Reals Axioms,
-    Derived, Dist; Hierarchy Fin, Operations, Notations, Orders,
-    HPropLattice, Subsets, DiagonalSum; Combinatorics FiniteTypes; Algebra FinQuotient,
-    FreeModule;
-    HoTT Basics, Types,
-    Truncations, ExcludedMiddle, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

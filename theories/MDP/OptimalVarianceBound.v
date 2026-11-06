@@ -30,12 +30,6 @@
     2. The optimal values
 
     Layer: MDP.
-    Dependencies: OptimalSimulation, SampleComplexityBernstein,
-    TotalVariance, OptimalPolicy, BellmanOptimal, BellmanResidual, Mdp,
-    Pmf, PmfExpectation, PmfVariance; Analysis Sqrt; Combinatorics
-    FiniteTypes; Numbers Linarith; Reals Axioms, Derived, Ring, Order,
-    Inequalities, Abs, AbsTriangle; Hierarchy Operations, Notations,
-    Orders; HoTT Basics, Types, Truncations.
 
     License: MIT (this repository's LICENSE). Original. *)
 

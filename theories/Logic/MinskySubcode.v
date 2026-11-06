@@ -25,8 +25,6 @@
     3. Runs and halting of the pieces
 
     Layer: Logic.
-    Dependencies: Hierarchy List, ListLength; Combinatorics GraphPaths;
-    Logic Minsky; HoTT Basics, Types, Truncations.Core, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

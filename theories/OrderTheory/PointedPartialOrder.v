@@ -16,8 +16,6 @@
     5. Examples of strict monotone maps
 
     Layer: OrderTheory.
-    Dependencies: PartialOrder, MonotoneMaps, HoTT Basics, Types,
-    Universes.HSet.
 
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)

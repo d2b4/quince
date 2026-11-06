@@ -22,13 +22,6 @@
     3. Rectangles
 
     Layer: Measure.
-    Dependencies: ExtendedArith, SigmaAlgebra, SigmaGenerated,
-    MeasurableMap, Borel, FiniteMeasure, ExtendedReal, ExtendedSup,
-    ExtendedSeries, Measure, MeasurableExtended, SimpleIntegral, Integral,
-    IntegralAdditive, IntegralScaling, ExtendedToReal, WithDensity,
-    ProductSigma, SectionMeasure; Reals Axioms; Hierarchy Operations,
-    Notations, HPropLattice, Subsets, RangeSum; HoTT Basics, Types,
-    Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

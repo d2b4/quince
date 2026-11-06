@@ -35,10 +35,6 @@
     5. Examples
 
     Layer: Logic.
-    Dependencies: SingletonMap, PowerObject, ElementaryTopos,
-    SubobjectClassifier, Subobject; Categories Category, Terminal,
-    MonicEpi, BinProduct, Exponential, CartesianClosed, Monoidal,
-    CartesianMonoidal; HoTT Basics, Types.
 
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)

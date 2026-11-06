@@ -22,14 +22,6 @@
     5. Examples
 
     Layer: Statistics.
-    Dependencies: Probability UnitUniform, DistributionFunction,
-    RandomVariable, ProbabilityMeasure; Measure MeasurableReal,
-    MeasurableMap, IntervalLength, StepFunction, Borel, SigmaAlgebra;
-    Analysis Sequences, LimitOrder, IntervalCover; Numbers Linarith;
-    Reals Axioms, Derived, Ring, Order, Inequalities, Dist,
-    Completeness; Hierarchy Operations, Notations, Subsets, Projective,
-    CompleteField; HoTT Basics, Types, Truncations.Core,
-    ExcludedMiddle, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). *)
 

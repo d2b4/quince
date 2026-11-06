@@ -15,13 +15,6 @@
     3. Examples
 
     Layer: Probability.
-    Dependencies: ProbabilityMeasure; Measure SigmaFinite, LebesgueBorel,
-    ExtendedSup, ExtendedReal, ExtendedSeries, ExtendedToReal,
-    IntegralScaling, IntervalLength, StepFunction, Borel, SigmaAlgebra;
-    Topology CompactInterval; Numbers Linarith; Reals Axioms, Derived,
-    Ring, Order, Inequalities; Hierarchy Operations, Notations, Orders,
-    BoundedLattice, HPropLattice, Subsets, Projective; HoTT Basics, Types,
-    Truncations.Core, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). *)
 

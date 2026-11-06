@@ -18,9 +18,6 @@
     1. The loops of the split sequence
 
     Layer: Algebra.
-    Dependencies: GroupHom, AbSES, AbSESPath, AbSESPathData; Hierarchy
-    Operations, Notations, Monoid, Group, AlgebraStructures; HoTT
-    Basics, Types, Pointed.Core, Pointed.Loops.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

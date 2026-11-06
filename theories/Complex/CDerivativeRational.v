@@ -10,11 +10,6 @@
     2. Powers and polynomials
 
     Layer: Complex.
-    Dependencies: Complex CLimit, CLimitAlgebra, CDerivative; Analysis
-    Complex, ComplexModulus, Sequences; Algebra CRingTactic, Polynomial,
-    PolyEval; Reals Axioms, Ring, Inequalities; Hierarchy List, Notations,
-    Field, DecField, Power; HoTT Basics, Types, Truncations,
-    Colimits.Quotient.
 
     License: MIT (this repository's LICENSE). *)
 

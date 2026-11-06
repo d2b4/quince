@@ -34,9 +34,6 @@
     5. The discrete and indiscrete topologies
 
     Layer: Topology.
-    Dependencies: Hierarchy Operations, Notations, HPropLattice,
-    CompleteLattice, Subsets, FinSets; HoTT Basics, Types, Truncations,
-    Universes.TruncType.
 
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)

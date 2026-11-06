@@ -21,11 +21,6 @@
     3. Its iterates as networks
 
     Layer: DeepLearning.
-    Dependencies: DeepLearning Feedforward, NetworkPiecewiseLinear;
-    Algebra FreeModule, Matrix; Combinatorics ListSum; Reals Axioms,
-    Derived, Ring, Order, Inequalities, Parts, Pow, Archimedean;
-    Numbers Linarith; Hierarchy FinSets, Operations, Notations; HoTT
-    Basics, Types, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

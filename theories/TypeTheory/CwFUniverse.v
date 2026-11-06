@@ -21,9 +21,6 @@
     3. The universe of a closed type and a type over it
 
     Layer: TypeTheory.
-    Dependencies: CwF, CwFUnit, CwFWeaken; Categories Category,
-    Functor, Elements; Hierarchy Operations, Notations; HoTT Basics,
-    Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

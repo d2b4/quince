@@ -14,9 +14,6 @@
     2. The weak law
 
     Layer: Probability.
-    Dependencies: BinomialMoments, Markov, FiniteSpace, Expectation;
-    Reals Axioms, Ring, Order, Inequalities, Abs; Hierarchy Operations,
-    Notations, FinSets; HoTT Basics, Types, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). *)
 

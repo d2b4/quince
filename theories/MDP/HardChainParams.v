@@ -19,9 +19,6 @@
     2. The gap between the two values
     3. Examples
     Layer: MDP.
-    Dependencies: Reals Axioms, Derived, Ring, Order, Inequalities,
-    Archimedean; Numbers Linarith; Hierarchy Operations, Notations; HoTT
-    Basics.
 
     License: MIT (this repository's LICENSE). Original. *)
 

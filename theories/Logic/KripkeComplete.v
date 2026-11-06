@@ -30,11 +30,6 @@
     4. Normalisation and cut
 
     Layer: Logic.
-    Dependencies: Logic Syntax, ContextIncl, Fragments,
-    NaturalDeduction, SequentG3, G3Structural, KripkeModel, KripkeSound,
-    UniversalModel; TypeTheory Binding, Substitution; Hierarchy
-    Operations, Notations, Orders, FinSets, FinSnoc, List, ListLength; HoTT
-    Basics, Types, Truncations.Core, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

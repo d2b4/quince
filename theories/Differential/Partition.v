@@ -22,12 +22,6 @@
     3. The partition of unity subordinate to an open cover
 
     Layer: Differential.
-    Dependencies: Atlas, BumpCover, BumpSum, SmoothInv, LocalSum;
-    Topology Space, FilterLimit, Base; Algebra FreeModule; Reals Axioms,
-    Derived, Ring, Order, Inequalities; Hierarchy FinSets, Operations,
-    Notations, Orders, Subsets, RangeSum, Projective; HoTT Basics,
-    Types, Truncations, ExcludedMiddle, Universes.TruncType,
-    Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

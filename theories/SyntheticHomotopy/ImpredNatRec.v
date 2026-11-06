@@ -23,8 +23,6 @@
     3. The recursive functions form a contractible type
 
     Layer: SyntheticHomotopy.
-    Dependencies: ImpredNatGraph, ImpredNat, ImpredNatOrder, HoTT
-    Basics, Types, HProp.
 
     License: BSD 2-clause; adapted from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

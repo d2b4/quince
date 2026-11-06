@@ -17,10 +17,6 @@
     4. The derivative in the centre
 
     Layer: Analysis.
-    Dependencies: Reals Axioms, Derived, Ring, Order, Inequalities, Pow, Sum;
-    Analysis FunctionLimits, Derivatives, ChainRule; Hierarchy
-    Operations, Notations, Ring, OrderedRing; HoTT Basics, Types,
-    Spaces.Nat; Combinatorics Factorial.
 
     License: MIT (this repository's LICENSE). *)
 

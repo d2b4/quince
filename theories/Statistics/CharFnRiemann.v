@@ -21,14 +21,6 @@
     3. The integral of [1 - cos (t x)]
 
     Layer: Statistics.
-    Dependencies: Statistics CharacteristicFunction; Probability Slutsky,
-    LebesgueExpectation, ProbabilityMeasure; Measure IndicatorReal,
-    Integrable, MeasurableReal, Borel, MeasurableMap, SigmaAlgebra;
-    Analysis RiemannSum, FTC, DarbouxSums, ChainRule, Derivatives,
-    TrigBounds, TrigIdentities, TrigDerivative, TrigSeries, Complex,
-    Continuity; Numbers Linarith; Reals Axioms, Derived, Ring, Order,
-    Inequalities, Abs, AbsTriangle; Hierarchy Operations, Notations; HoTT
-    Basics, Types, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

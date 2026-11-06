@@ -24,10 +24,6 @@
     4. The map from the colimit of sigmas
 
     Layer: SyntheticHomotopy.
-    Dependencies: SyntheticHomotopy Diagram, DiagramEquiv, Cocone,
-    DiagramShapes, Colimit, SequentialColimit, SequentialShift;
-    Categories Chain;
-    Combinatorics Graph; HoTT Basics, Types.
 
     License: BSD 2-clause; adapted from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

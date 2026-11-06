@@ -25,9 +25,6 @@
     2. The identity pseudonatural transformation
 
     Layer: Categories.
-    Dependencies: Category, Functor, NaturalTransformation,
-    FunctorCategory, Iso, FunctorUnitors, Pseudofunctor; HoTT Basics,
-    Types.
 
     License: BSD 2-clause (Coq-HoTT); the notice is kept verbatim in
     docs/sources/licenses/Coq-HoTT.md. *)

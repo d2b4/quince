@@ -23,11 +23,6 @@
     4. Over the two-element field
 
     Layer: LinearAlgebra.
-    Dependencies: LinearMap, Echelon, Invertible, PermSum, Determinant,
-    DetMult; Algebra SymmetricGroup, Sign, Matrix, MatrixRing;
-    Combinatorics FiniteSum, FinInjective, FiniteTypes; Hierarchy
-    Operations, Notations, Monoid, Ring, Field, DecField, FinSets; HoTT
-    Basics, Types, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

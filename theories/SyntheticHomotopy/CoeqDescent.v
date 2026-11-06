@@ -30,8 +30,6 @@
     4. Flattening for a family over a coequalizer
 
     Layer: SyntheticHomotopy.
-    Dependencies: HoTT Basics, Types, Colimits.Coeq;
-    SyntheticHomotopy.PushoutDescent.
 
     License: MIT; adapted from agda-unimath, whose notice is kept
     verbatim in docs/sources/licenses/agda-unimath.md. *)

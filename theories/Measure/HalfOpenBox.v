@@ -15,13 +15,6 @@
     3. Examples
 
     Layer: Measure.
-    Dependencies: LebesgueVec, LebesgueIntervals, VecSigma, ProductMeasure,
-    ProductSigmaFinite, LebesgueBorel, Measure, ExtendedArith,
-    ExtendedSeries, ExtendedReal, ProductSigma, Borel, SigmaAlgebra;
-    Topology CompactBox; LinearAlgebra PermSum; Reals Axioms, Derived,
-    Inequalities; Hierarchy Fin, Operations, Notations, Orders,
-    HPropLattice, Subsets, OrderedSquares, Projective; HoTT Basics, Types,
-    Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

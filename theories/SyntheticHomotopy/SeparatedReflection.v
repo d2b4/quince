@@ -17,9 +17,6 @@
     3. Extension along the unit (Lemma 2.21, Proposition 2.22)
 
     Layer: SyntheticHomotopy.
-    Dependencies: SeparatedTypes; HoTT Basics, Types, HFiber,
-    Extensions, Factorization, Modalities (Modality, Descent),
-    Truncations.Core.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

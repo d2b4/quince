@@ -16,12 +16,6 @@
     3. Countable unions
 
     Layer: Probability.
-    Dependencies: ProbabilityMeasure; Measure SigmaAlgebra,
-    FiniteMeasure, MeasureMonotone, MeasureContinuity; Analysis
-    Sequences, Series, LimitOrder; Reals Axioms, Derived, Ring, Order,
-    Inequalities, Sum; Hierarchy Operations, Notations, HPropLattice,
-    Subsets, RangeSum; HoTT Basics, Types, Truncations,
-    Universes.TruncType, ExcludedMiddle, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

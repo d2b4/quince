@@ -17,13 +17,6 @@
     5. Naturality under the transitions
 
     Layer: Differential.
-    Dependencies: HalfSpace, HalfJacobian, HalfAtlas, HalfExtDeriv, HalfForm, Forms, ExtDeriv,
-    FormSums, Pullback, PullbackExtDeriv, PullbackPartials, ChartExtDeriv, CkOn, C1On, SmoothOn, Atlas,
-    ClosedBall, BumpCover; Topology Space, Compact, FilterLimit, Hausdorff; Analysis OpenVec,
-    OpenSubsets, Derivatives, FunctionLimits, PartialIncrement, FrechetPartials; LinearAlgebra
-    DotProduct; Algebra FreeModule, Matrix, MatrixRing; Numbers Linarith; Reals Axioms, Ring;
-    Hierarchy List, FinSets, Operations, Notations, Subsets; HoTT Basics, Types, Truncations,
-    ExcludedMiddle, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

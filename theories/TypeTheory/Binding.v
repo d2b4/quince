@@ -30,8 +30,6 @@
     trees, follows section 1.
 
     Layer: TypeTheory.
-    Dependencies: Hierarchy FinSets; HoTT Basics, Types,
-    Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

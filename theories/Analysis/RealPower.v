@@ -23,10 +23,6 @@
     3. Monotonicity
 
     Layer: Analysis.
-    Dependencies: Rpower, Exp, Ln; Numbers Linarith; Reals Axioms, Derived,
-    Ring,
-    Order, Inequalities; Hierarchy Operations, Notations, Orders; HoTT
-    Basics, Types.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)

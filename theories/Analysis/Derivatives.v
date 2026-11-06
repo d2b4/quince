@@ -24,10 +24,6 @@
     5. Derivatives from a quadratic error bound
 
     Layer: Analysis.
-    Dependencies: Reals Axioms, Derived, Ring, Order, Inequalities, Abs,
-    AbsTriangle, Dist, MinMax; Analysis LimitAlgebra, FunctionLimits,
-    Continuity; Hierarchy Operations and
-    Notations; HoTT Basics, Types, Truncations.
 
     License: MIT (this repository's LICENSE). *)
 

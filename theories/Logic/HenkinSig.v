@@ -23,8 +23,6 @@
     4. Constants below a bound
 
     Layer: Logic.
-    Dependencies: Logic Syntax; TypeTheory Binding, Substitution;
-    Hierarchy FinSets; HoTT Basics, Types, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -32,9 +32,6 @@
     3. Cayley–Dickson imaginaroids
 
     Layer: SyntheticHomotopy.
-    Dependencies: Hierarchy Suspension; SyntheticHomotopy
-    SuspensionFunctor, SuspensionNeg, HSpace, PointedSusp; Hierarchy
-    Operations, Notations; HoTT Basics, Types, Pointed.Core.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

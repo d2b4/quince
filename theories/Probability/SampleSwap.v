@@ -19,10 +19,6 @@
     3. Exchange
 
     Layer: Probability.
-    Dependencies: SampleExchange, Independence, IndependentSample, LebesgueExpectation,
-    ProbabilityMeasure; Measure SigmaAlgebra, MeasurableMap, Borel,
-    SequenceSigma; Reals Axioms; Hierarchy Operations, Notations,
-    Projective; HoTT Basics, Types, ExcludedMiddle, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

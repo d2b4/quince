@@ -18,10 +18,6 @@
     2. The half-space
 
     Layer: Differential.
-    Dependencies: HalfSpace, HalfJacobian, HalfJacobianTop, HalfAtlas, HalfBoundary,
-    VecInsert; Tensor WedgeOne; Topology Space; LinearAlgebra Determinant; Algebra
-    FreeModule, Matrix; Reals Axioms, Inequalities; Hierarchy FinSets, Operations,
-    Notations, Subsets; HoTT Basics, Types, Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

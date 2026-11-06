@@ -31,10 +31,6 @@
     2. Restriction to the data is an equivalence
 
     Layer: SyntheticHomotopy.
-    Dependencies: Categories Category, WildCore, WildPaths,
-    WildPiSigma, WildDisplayed, WildDisplayedTotal, WildFunctorCat,
-    WildEquiv, WildEquivGpd, WildZeroGpd; HoTT Basics, Types,
-    Colimits.Coeq, Cubical.DPath.
 
     License: BSD 2-clause; adapted from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

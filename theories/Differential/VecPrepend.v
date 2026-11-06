@@ -15,10 +15,6 @@
     3. Examples
 
     Layer: Differential.
-    Dependencies: VecInsert; Tensor Multilinear, WedgeOne; Algebra
-    Module, ModuleHom, FreeModule; Combinatorics ListSum; Reals Axioms,
-    Ring; Hierarchy FinSets, Operations, Notations, Update; HoTT Basics,
-    Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

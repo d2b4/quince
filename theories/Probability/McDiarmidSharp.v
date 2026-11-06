@@ -22,14 +22,6 @@
     1. McDiarmid's inequality
 
     Layer: Probability.
-    Dependencies: McDiarmid, McDiarmidIncrement, DoobProcess,
-    SubGaussian, Independence, MarkovIntegral, LebesgueExpectation,
-    ProbabilityMeasure; Measure MeasurableReal, SequenceSigma,
-    ProductSigma, MeasurableMap, Borel, SigmaAlgebra; Analysis Exp,
-    HoeffdingBound; Numbers Linarith; Reals Axioms, Derived, Ring,
-    Order, Inequalities, Abs; Hierarchy Operations, Notations, RangeSum,
-    Projective; HoTT Basics, Types, Truncations, ExcludedMiddle,
-    Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

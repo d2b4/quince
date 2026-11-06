@@ -24,13 +24,6 @@
     4. Weak compactness
 
     Layer: Differential.
-    Dependencies: Differential WeakLimit; Topology InnerNorm, Hilbert,
-    LinearFunctional, Riesz, Baire; LinearAlgebra InnerProduct; Algebra Module,
-    ModuleHom; Analysis Sequences, CauchyComplete, AbsoluteSeries,
-    LimitAlgebra, LimitOrder, MonotoneSubsequence, DiagonalSubsequence;
-    Reals Axioms, Derived, Ring, Order, Inequalities, Abs, AbsTriangle,
-    Dist; Hierarchy Operations, Notations, Projective; HoTT Basics,
-    Types, Truncations.Core, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

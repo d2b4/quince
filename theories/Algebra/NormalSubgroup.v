@@ -22,8 +22,6 @@
     3. The coset relation
 
     Layer: Algebra.
-    Dependencies: GroupHom, Subgroup, KernelImage; Hierarchy Operations,
-    Notations, Monoid; HoTT Basics, Types.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

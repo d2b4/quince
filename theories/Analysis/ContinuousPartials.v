@@ -22,13 +22,6 @@
     4. Maps into [Rᵐ], coordinate by coordinate
 
     Layer: Analysis.
-    Dependencies: PartialIncrement, Gradient, DirectionalDerivative,
-    VectorBounds, FrechetDerivative, Derivatives; Reals Axioms, Derived,
-    Ring, Order, Inequalities, Abs, AbsTriangle, MinMax; Combinatorics
-    ListSum, FiniteSumRing; Algebra Module, ModuleHom, FreeModule,
-    Matrix, MatrixRing; LinearAlgebra DotProduct, EuclideanNorm;
-    Hierarchy Operations, Notations, Orders, OrderedSquares, FinSets;
-    HoTT Basics, Types, Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

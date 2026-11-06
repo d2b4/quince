@@ -16,10 +16,6 @@
     3. Examples
 
     Layer: Analysis.
-    Dependencies: DerivativeBound, TrigDerivative, TrigIdentities,
-    TrigSeries, Sqrt, Continuity; Reals Axioms, Derived, Ring, Order,
-    Inequalities, Abs; Numbers Linarith; Hierarchy Operations,
-    Notations; HoTT Basics, Types, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). *)
 

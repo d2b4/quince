@@ -16,11 +16,6 @@
     2. Corollaries
 
     Layer: Optimization.
-    Dependencies: Analysis ConvexSet, ConvexFunction; Reals Axioms, Derived,
-    Ring, Order,
-    Inequalities, Abs, Sum; Algebra Module, Convex; Hierarchy Operations, Notations,
-    HPropLattice, Subsets; HoTT Basics, Types, Universes.TruncType,
-    Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

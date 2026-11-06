@@ -23,14 +23,6 @@
     3. Permutations of the coordinates
 
     Layer: Measure.
-    Dependencies: VecBoxUnique, LebesgueVec, VecSigma, MeasureAgree,
-    ChangeOfVariables, MeasurableExtended, Integral, Integrable,
-    LebesgueTranslate,
-    IntegralTranslate, LebesgueBorel, Measure, MeasurableMap, Borel,
-    SigmaAlgebra, ExtendedReal; Topology CompactBox; LinearAlgebra
-    PermSum; Numbers Linarith; Reals Axioms, Derived, Ring; Hierarchy
-    Fin, Operations, Notations, Subsets, Projective; HoTT Basics, Types,
-    Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

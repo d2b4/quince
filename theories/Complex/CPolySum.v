@@ -9,7 +9,6 @@
     2. The triangle inequality on sums
 
     Layer: Complex/ (above Analysis/).
-    Dependencies: Algebra/PolyEval, PolyDegree, Analysis/ComplexModulus.
 
     License: MIT (this repository's LICENSE). *)
 

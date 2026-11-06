@@ -20,11 +20,6 @@
     3. A real outside every sequence
 
     Layer: Analysis.
-    Dependencies: Combinatorics KFiniteTypes, Countable, Uncountable;
-    Reals Axioms, Derived, Ring, Order, Inequalities, Completeness;
-    Analysis MonotoneConvergence; Numbers Linarith; Hierarchy
-    Operations, Notations, Orders; HoTT Basics, Types, Truncations.Core,
-    Truncations.Connectedness, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

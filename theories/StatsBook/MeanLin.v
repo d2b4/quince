@@ -5,8 +5,6 @@
     value", Joram Soch, 2020-02-13,
     https://statproofbook.github.io/P/mean-lin.
     Layer: StatsBook.
-    Dependencies: Hierarchy Operations, Notations; Reals Axioms, Ring;
-        HoTT Basics, Types.
     License: CC BY-SA 4.0. This file is an adaptation (a formal proof of
     the stated theorem); see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)

@@ -17,10 +17,6 @@
     least [1], and [ln] for [log].
 
     Layer: Analysis.
-    Dependencies: Analysis Exp, Ln, Rpower, IteratedLog,
-    IteratedLogSeries; Numbers Linarith; Reals Axioms, Derived, Ring,
-    Order, Inequalities, Abs, AbsTriangle; Hierarchy Operations,
-    Notations, Orders, RangeSum; HoTT Basics, Types, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

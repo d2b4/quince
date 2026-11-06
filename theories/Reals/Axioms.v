@@ -17,9 +17,6 @@
     non-strict order's laws, are Reals/Derived.
 
     Layer: Reals.
-    Dependencies: Hierarchy Operations, Notations, Orders, Monoid,
-    Ring, Field, OrderedRing, OrderedField, HoTT Basics, Types,
-    Truncations, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original: the axiom list
     follows the shape of Rocq Stdlib's Raxioms.v but is written fresh

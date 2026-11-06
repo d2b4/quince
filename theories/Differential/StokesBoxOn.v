@@ -19,19 +19,6 @@
     4. Examples
 
     Layer: Differential.
-    Dependencies: StokesBox, VecInsert, ExtDerivExpand, ExtDeriv,
-    FormPartials, FormSums, PullbackPartials, Forms; Tensor
-    IteratedPartialsOpen, WedgeOne; Measure BoxContinuous, LebesgueVec,
-    LebesgueVecInvariant, VecGrid, VecSigma, IndicatorReal,
-    IntegralLinear, Integrable, Measure, MeasurableReal, MeasurableMap,
-    SigmaAlgebra, Borel; Topology SupContinuous, CompactBox, RealMetric,
-    Space; Analysis FTC, FunctionLimits, Continuity, Derivatives,
-    OpenVec, PartialIncrement, FrechetDerivative, ContinuityVec,
-    ContinuousPartials; Algebra FreeModule; LinearAlgebra DotProduct;
-    Combinatorics ListSum, FiniteSumRing; Reals Axioms, Derived, Ring,
-    Order, Inequalities, Abs, MinMax, Dist, Pow; Hierarchy List,
-    FinSets, FinNat, Operations, Notations, Projective; HoTT Basics,
-    Types, Truncations, ExcludedMiddle, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

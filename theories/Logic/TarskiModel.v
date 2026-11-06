@@ -26,9 +26,6 @@
     3. Satisfaction is forcing
 
     Layer: Logic.
-    Dependencies: Logic Syntax, KripkeModel; TypeTheory Binding;
-    Hierarchy Operations, Orders, FinSets, FinSnoc; HoTT Basics, Types,
-    Truncations.Core, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

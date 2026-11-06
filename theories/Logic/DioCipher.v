@@ -26,10 +26,6 @@
     2. The relation is Diophantine
 
     Layer: Logic.
-    Dependencies: Logic DioLogic, DioFun, DioPell, DioPow, DioMeet;
-    Combinatorics NatPow, CipherOnesUnique, CipherOnes, SparseCipher,
-    CipherMask, BaseDigits, BinaryMeet, NatNormalize; HoTT Basics, Types,
-    Truncations.Core, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

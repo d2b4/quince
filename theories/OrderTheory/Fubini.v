@@ -16,9 +16,6 @@
        [fubini_pair_r]
 
     Layer: OrderTheory.
-    Dependencies: DirectedSets, DCPOs, ScottContinuous,
-    ScottContinuousMaps, ProductDCPO, HoTT Basics, Types,
-    Truncations.
 
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)

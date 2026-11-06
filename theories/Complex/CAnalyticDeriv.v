@@ -16,7 +16,6 @@
     3. The derivative of a holomorphic function
 
     Layer: Complex/ (above Analysis/).
-    Dependencies: Complex/CAnalytic, CCoefficient, CPowerDerivative.
 
     License: MIT (this repository's LICENSE). *)
 

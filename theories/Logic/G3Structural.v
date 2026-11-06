@@ -17,9 +17,6 @@
     2. Substitution
 
     Layer: Logic.
-    Dependencies: Logic Syntax, ContextIncl, NaturalDeduction,
-    SequentG3; TypeTheory Binding, Substitution; Hierarchy FinSets,
-    List, ListLength; HoTT Basics, Types, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

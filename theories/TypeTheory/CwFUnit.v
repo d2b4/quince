@@ -16,8 +16,6 @@
     2. The unique term, stable under substitution
 
     Layer: TypeTheory.
-    Dependencies: CwF; Categories Category, Functor, Elements;
-    Hierarchy Operations, Notations; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

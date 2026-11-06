@@ -24,13 +24,6 @@
     4. The readings determine the form
 
     Layer: Differential.
-    Dependencies: Chart, Atlas, SmoothMap, Tangent, ChartDerivation,
-    TangentMap, TangentBasis, ChartJacobian, ManifoldForm,
-    ManifoldFormPullback, Forms, Pullback; Tensor Multilinear, Alternating;
-    Algebra Module, FreeModule, Matrix, MatrixRing; Combinatorics ListSum;
-    Topology Space, FilterLimit, Hausdorff; Reals Axioms, Ring; Hierarchy FinSets, Operations,
-    Notations, Update, Subsets; HoTT Basics, Types, Truncations,
-    ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

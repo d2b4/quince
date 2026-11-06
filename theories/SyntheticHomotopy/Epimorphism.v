@@ -27,8 +27,6 @@
     4. Composition and cancellation
 
     Layer: SyntheticHomotopy.
-    Dependencies: Codiagonal; HoTT Basics, Types, HFiber,
-    Colimits.Pushout.
 
     License: MIT; adapted from agda-unimath, whose notice is kept
     verbatim in docs/sources/licenses/agda-unimath.md. *)

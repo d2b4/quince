@@ -17,8 +17,6 @@
     3. Binary products
 
     Layer: Categories.
-    Dependencies: Category, Functor, Comma, Terminal, BinProduct,
-    Exponential, CartesianClosed, Glue; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

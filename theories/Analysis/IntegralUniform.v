@@ -7,9 +7,6 @@
     conclusion.
 
     Layer: Analysis.
-    Dependencies: Reals Axioms, Derived, Ring, Order, Inequalities, Abs, Dist;
-    Numbers Linarith; Analysis Sequences, Integral, IntegralLinear,
-    ParamContinuity, UniformConvergence.
 
     License: MIT (this repository's LICENSE). *)
 

@@ -16,9 +16,6 @@
     2. Testing all patterns and some pattern
 
     Layer: Combinatorics.
-    Dependencies: SimpleGraph, FiniteType, FiniteClosure, FiniteSubset,
-    FiniteSumTypes, Hierarchy FinSets, FinSnoc, Operations, Notations,
-    Lattice; HoTT Basics, Types, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -30,12 +30,6 @@
     5. Over the whole space
 
     Layer: Tensor.
-    Dependencies: IteratedPartials, TensorArray, Shape; Analysis
-    SecondPartials, PartialIncrement, FrechetDerivative, OpenVec,
-    Derivatives; LinearAlgebra DotProduct; Algebra Module, FreeModule, Matrix,
-    MatrixTranspose; Reals Axioms, Ring, Inequalities; Hierarchy
-    Operations, Notations, Orders, List, ListTheory, FinSets; HoTT
-    Basics, Types, Truncations, ExcludedMiddle, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

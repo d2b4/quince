@@ -24,11 +24,6 @@
     3. Ring maps out of [Q] are unique
 
     Layer: Algebra.
-    Dependencies: RingHom, IntInitial, Localization, LocalizationRing,
-    LocalizationRec; Numbers Int, IntRing, OfInt, Rationals,
-    RationalsRing, OfQ; Hierarchy Operations, Notations, Monoid, Ring,
-    Field, OrderedRing; HoTT Basics, Types, Truncations,
-    Colimits.Quotient, Spaces.Int.
 
     License: MIT (this repository's LICENSE). Original. *)
 

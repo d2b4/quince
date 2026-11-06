@@ -23,8 +23,6 @@
     3. An example
 
     Layer: Reals.
-    Dependencies: Axioms; Hierarchy Operations, Notations,
-    CompleteField; HoTT Basics, Types, Truncations.
 
     License: MIT (this repository's LICENSE). *)
 

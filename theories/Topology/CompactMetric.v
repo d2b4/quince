@@ -28,11 +28,6 @@
     3. Uniform continuity and the Heine-Cantor theorem
 
     Layer: Topology.
-    Dependencies: Space, Metric, Compact, MetricCompact; Analysis
-    Sequences; Numbers Linarith; Reals Axioms, Derived, Ring, Order, Inequalities;
-    Hierarchy List, ListTheory, Operations, Notations, Orders,
-    HPropLattice, Subsets; HoTT Basics, Types, Truncations,
-    Universes.TruncType.
 
     License: MIT (this repository's LICENSE). Original. *)
 

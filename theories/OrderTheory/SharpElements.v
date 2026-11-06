@@ -13,9 +13,6 @@
     4. Cotransitivity of the apartness on sharp elements
 
     Layer: OrderTheory.
-    Dependencies: DirectedSets, DCPOs, WayBelow, ScottTopology,
-    IntrinsicApartness, ContinuousDCPO, ContinuousInterpolation, HoTT
-    Basics, Types, Truncations.
 
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)

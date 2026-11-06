@@ -21,13 +21,6 @@
     3. The two expectations agree
 
     Layer: Probability.
-    Dependencies: LebesgueExpectation, Expectation, FiniteSpace,
-    ProbabilityMeasure; Measure IndicatorReal, IntegralLinear,
-    Integrable, MeasurableReal, Measure, ExtendedSeries, ExtendedReal,
-    FiniteMeasure, Borel, MeasurableMap, SigmaAlgebra; Combinatorics
-    FiniteSum, ListSum, FiniteTypes; Reals Axioms, Derived, Ring, Abs;
-    Hierarchy Operations, Notations, HPropLattice, FinSets; HoTT Basics,
-    Types, Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

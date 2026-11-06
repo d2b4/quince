@@ -15,9 +15,6 @@
     3. Examples
 
     Layer: MDP.
-    Dependencies: Pmf, PmfExpectation; Combinatorics ListSum; Reals
-    Axioms, Derived, Ring, Order, Inequalities; Hierarchy Operations,
-    Notations, RangeSum, List; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

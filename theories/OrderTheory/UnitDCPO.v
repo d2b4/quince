@@ -13,9 +13,6 @@
     5. A basis and a continuity structure [unit_dcpo_basis]
 
     Layer: OrderTheory.
-    Dependencies: DirectedSets, DCPOs, ScottContinuous,
-    ScottContinuousMaps, WayBelow, ContinuousDCPO, DCPOBasis, HoTT
-    Basics, Types, Truncations.
 
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)

@@ -39,21 +39,6 @@
     4. Lemma 26.2 and Theorem 26.5
 
     Layer: Learning.
-    Dependencies: RepresentativenessGhost, Representativeness,
-    GhostSignAverage, GhostSigns, Symmetrisation, RademacherSet,
-    RademacherSetOps, RademacherLinear, SignAverage, FiniteAgnostic;
-    Probability SampleSwap, McDiarmid, DoobProcess, MarkovIntegral,
-    IndependentSample, Independence, Expectation, FiniteSpace,
-    LebesgueExpectation, ProbabilityMeasure; Measure MeasureMonotone,
-    Measure, MeasurableConst, SequenceSigma, MeasurableExtended,
-    IntegrableFinite, IntegralScaling, Integrable, ExtendedSup,
-    ExtendedSeries, ExtendedReal, MeasurableReal, SigmaGenerated,
-    MeasurableMap, Borel, SigmaAlgebra; Combinatorics ListSum, FiniteTypes,
-    FiniteSum, FiniteSumTypes; Analysis Exp; Reals Axioms, Derived, Ring,
-    Order, Inequalities, Abs, MinMax; Numbers Linarith; Hierarchy
-    Operations, Notations, HPropLattice, Subsets, RangeSum, FinSets, FinNat,
-    Projective; HoTT Basics, Types, Truncations, ExcludedMiddle,
-    Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

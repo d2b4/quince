@@ -24,11 +24,6 @@
     4. Pushouts and pullbacks of a Baer sum
 
     Layer: Algebra.
-    Dependencies: GroupHom, Biproduct, BiprodFunctor, AbSES,
-    AbSESPath, AbSESMorphism, AbSESDirectSum, AbSESPullback,
-    AbSESPullbackLaws, AbSESPullbackComplex, AbSESPushout,
-    AbSESPushoutLaws, AbSESBaerSum; Hierarchy Operations, Notations,
-    Monoid, Group, AlgebraStructures; HoTT Basics, Types.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

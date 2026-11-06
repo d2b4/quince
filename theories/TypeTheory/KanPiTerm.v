@@ -24,11 +24,6 @@
     3. The term at a map in the face
 
     Layer: TypeTheory.
-    Dependencies: KanPiValue, KanPiApp, KanCoe, KanSigma, KanStructure,
-    KanFamily, CubeCofibration, CubeSieve, CartesianCube, PresheafPi,
-    PresheafPiData, PresheafTerms, PresheafCwF, PresheafTypes;
-    Categories Category, Functor, Presheaf, Elements, Yoneda; HoTT
-    Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

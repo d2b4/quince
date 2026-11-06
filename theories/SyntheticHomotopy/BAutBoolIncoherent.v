@@ -16,8 +16,6 @@
     1. The witness and its splittings
 
     Layer: SyntheticHomotopy.
-    Dependencies: Retract, PreIdempotent, QuasiIdempotent,
-    CoherentIdempotent, BAutBool, BAutBoolAut; Hierarchy/BAut; HoTT Basics, Types.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

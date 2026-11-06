@@ -24,9 +24,6 @@
     3. Indexed products
     4. Examples
     Layer: Topology.
-    Dependencies: Space, Connected, ProductTopology, PiTopology;
-    Hierarchy Operations, Notations, HPropLattice, Subsets, Update; HoTT Basics,
-    Types, Truncations.
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core.

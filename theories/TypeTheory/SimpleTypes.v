@@ -19,7 +19,6 @@
     3. The set of simple types
 
     Layer: TypeTheory.
-    Dependencies: HoTT Basics, Types, Universes.HSet.
 
     License: MIT (this repository's LICENSE). Original. *)
 

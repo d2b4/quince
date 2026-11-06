@@ -24,11 +24,6 @@
     3. Subgroups, images, quotients and extensions
 
     Layer: Algebra.
-    Dependencies: Commutator, GroupHom, Subgroup, KernelImage,
-    NormalSubgroup, QuotientGroup, CommutatorSubgroup, DerivedSeries;
-    Hierarchy Operations, Notations, Monoid, AlgebraStructures; HoTT
-    Basics, Types, Truncations, Universes, Colimits.Quotient,
-    Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

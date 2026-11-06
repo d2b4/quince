@@ -21,10 +21,6 @@
     1. The error of the first-order increment
 
     Layer: Analysis.
-    Dependencies: Analysis Ln, IteratedLog, IteratedLogStep; Numbers
-    Linarith; Reals Axioms, Derived, Ring, Order, Inequalities, Abs,
-    Archimedean; Hierarchy Operations, Notations, Orders, DecField; HoTT
-    Basics, Types, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

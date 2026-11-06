@@ -29,13 +29,6 @@
     3. Incompleteness and undecidability under [EPFµ]
 
     Layer: Logic.
-    Dependencies: Logic Syntax, NaturalDeduction, SyntheticComputability,
-    Robinson, RobinsonChurch, RobinsonOpen, RobinsonLeibniz,
-    RobinsonBounded, RobinsonMerge, SigmaPrefix, SigmaCompleteness,
-    Diophantine, MuRecursive, MuRecursiveEval, MuGraph,
-    RobinsonIncompleteness, MuRecursiveEnum, FormalSystem,
-    RobinsonRosser; TypeTheory Binding, Substitution; Hierarchy
-    FinSets; HoTT Basics, Types, Truncations.Core, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

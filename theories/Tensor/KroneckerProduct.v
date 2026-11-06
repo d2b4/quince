@@ -22,10 +22,6 @@
     4. Examples
 
     Layer: Tensor.
-    Dependencies: TensorFree, TensorFunctor, TensorRec, TensorProduct;
-    Algebra MatrixTranspose, MatrixRing, Matrix, FreeModule, ModuleHom,
-    Module; Combinatorics FinArith; Hierarchy Operations, Notations,
-    Monoid, Ring, FinSets; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

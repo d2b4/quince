@@ -15,9 +15,6 @@
     2. The rationals
 
     Layer: Numbers.
-    Dependencies: Int, Rationals; Combinatorics Maybe, Countable; HoTT
-    Basics, Types, Truncations.Core, Truncations.Connectedness,
-    Colimits.Quotient, Spaces.Int.
 
     License: MIT; adapted from agda-unimath, whose notice is kept
     verbatim in docs/sources/licenses/agda-unimath.md. *)

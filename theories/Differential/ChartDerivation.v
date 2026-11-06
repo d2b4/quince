@@ -19,11 +19,6 @@
     3. Examples
 
     Layer: Differential.
-    Dependencies: Tangent, Atlas, Chart, CkOn, CkOnCompose, FormSums;
-    Tensor IteratedPartialsOpen; Analysis Derivatives, PartialIncrement,
-    OpenVec; Algebra FreeModule; Reals Axioms, Ring; Topology Space;
-    Hierarchy List, FinSets, Operations, Notations; HoTT Basics, Types,
-    Truncations, ExcludedMiddle, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

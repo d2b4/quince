@@ -14,11 +14,6 @@
     2. Examples
 
     Layer: Measure.
-    Dependencies: ExtendedArith, Measure, ExtendedScaling, ExtendedSup,
-    ExtendedSeries, ExtendedReal, SigmaAlgebra; Reals Axioms, Derived,
-    Ring, Order, Inequalities; Hierarchy Operations, Notations, Subsets,
-    RangeSum; HoTT Basics, Types, ExcludedMiddle; Stdlib Setoid, Morphisms,
-    Ring.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -25,10 +25,6 @@
     3. Coordinates as scalar expressions
 
     Layer: Tensor.
-    Dependencies: Backprop, JacobianArray, TensorArray, Shape; Analysis
-    Exp; Algebra MatrixRing, Matrix, FreeModule, Module; Combinatorics
-    ListSum; Reals Axioms, Ring; Hierarchy Operations, Notations, List,
-    FinSets; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

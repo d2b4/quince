@@ -18,10 +18,6 @@
     2. A skew-monoid is a relative monad
 
     Layer: Categories.
-    Dependencies: Category, Functor, NaturalTransformation,
-    FunctorCategory, RelativeMonad, SkewMonoidal, SkewMonoid,
-    PointwiseLan, LanSkewMonoidal; Hierarchy Operations, Notations; HoTT
-    Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

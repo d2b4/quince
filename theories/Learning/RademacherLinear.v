@@ -23,13 +23,6 @@
     3. Linear predictors
 
     Layer: Learning.
-    Dependencies: Learning SignAverage; Probability FiniteSpace,
-    Expectation; Measure ExtendedReal, ExtendedSeries, IntegralScaling,
-    ExtendedSup; LinearAlgebra DotProduct; Algebra FreeModule; Analysis
-    Sqrt, VectorBounds; Combinatorics FiniteSum, FiniteSumRing, ListSum;
-    Reals Axioms, Derived, Ring, Order, Inequalities, Abs, Archimedean;
-    Numbers Linarith; Hierarchy FinSets, Operations, Notations; HoTT
-    Basics, Types, ExcludedMiddle, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

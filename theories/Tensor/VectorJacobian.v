@@ -21,12 +21,6 @@
     The sections continue Tensor/VectorBackprop's numbering.
 
     Layer: Tensor.
-    Dependencies: VectorBackprop, Backprop, JacobianArray, TensorArray,
-    Shape; Analysis GradientProduct, Gradient, DirectionalDerivative,
-    FrechetDerivative, Derivatives; LinearAlgebra DotProduct; Algebra
-    MatrixRing, Matrix, FreeModule, Module; Combinatorics ListSum,
-    FiniteSum, FiniteSumRing; Reals Axioms, Ring; Hierarchy Operations,
-    Notations, List, FinSets; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

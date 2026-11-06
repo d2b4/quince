@@ -16,9 +16,6 @@
     1. The join and its agreement
 
     Layer: TypeTheory.
-    Dependencies: KanFamily, CubeSieve, CartesianCube, PresheafTypes;
-    Categories Category, Functor, Presheaf, Elements; Hierarchy Lattice
-    ([orb_case]); HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

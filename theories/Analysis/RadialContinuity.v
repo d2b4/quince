@@ -23,13 +23,6 @@
     3. Continuity of the radial integral
 
     Layer: Analysis.
-    Dependencies: RadialIntegral, ParamCover, ParamContinuity, Integral,
-    IntegralLinear, IntegralRel, ContinuityVec, FrechetDerivative,
-    VectorBounds, ProductDivergent, OpenVec, Sequences; LinearAlgebra
-    DotProduct, EuclideanNorm; Algebra Module, FreeModule; Numbers
-    Linarith; Reals Axioms, Derived, Ring, Order, Inequalities, Abs,
-    AbsTriangle, Dist, MinMax, Pow; Hierarchy FinSets, Operations,
-    Notations; HoTT Basics, Types, Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

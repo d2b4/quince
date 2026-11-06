@@ -27,11 +27,6 @@
     3. The isomorphism
 
     Layer: SyntheticHomotopy.
-    Dependencies: SyntheticHomotopy ClassifyingSpace,
-    ClassifyingSpaceLoops, ClassifyingSpaceFunctor, ClassifyingSpaceHom,
-    ClassifyingSpaceRec2, Pi1; Algebra GroupHom, Subgroup, Centralizer,
-    KernelImage, SubgroupFactor; Hierarchy Monoid, AlgebraStructures;
-    HoTT Basics, Types, Pointed, Truncations.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

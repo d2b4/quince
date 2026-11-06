@@ -22,11 +22,6 @@
     3. Direct sums
 
     Layer: Algebra.
-    Dependencies: GroupHom, KernelImage, GroupExact, Biproduct,
-    BiprodFunctor, GroupPullback, AbPullback, AbSES, AbSESPath,
-    AbSESMorphism, AbSESDirectSum; Hierarchy Operations, Notations,
-    Monoid, Group, AlgebraStructures; HoTT Basics, Types, Truncations,
-    Universes.HSet.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

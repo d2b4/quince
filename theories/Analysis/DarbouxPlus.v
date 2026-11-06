@@ -13,9 +13,6 @@
     2. Sums of lower and of upper sums
 
     Layer: Analysis.
-    Dependencies: Reals Axioms, Derived, Ring, Order, Inequalities; Analysis
-    DarbouxSums, DarbouxAlgebra; Hierarchy Operations and Notations;
-    HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). *)
 

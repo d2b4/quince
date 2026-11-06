@@ -15,8 +15,6 @@
     4. Monic polynomials of odd degree
 
     Layer: Complex/ (above Analysis/).
-    Dependencies: Complex/CPolyBound, Combinatorics/BoundedSearch,
-    Analysis/IntermediateValue, PolyFun, ComplexExp.
 
     License: MIT (this repository's LICENSE). *)
 

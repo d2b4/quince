@@ -20,10 +20,6 @@
     2. The second difference
 
     Layer: Analysis.
-    Dependencies: PartialIncrement, DirectionalDerivative, Derivatives;
-    Reals Axioms, Derived, Ring, Order, Inequalities, Abs; Algebra
-    Module, FreeModule, Matrix; Hierarchy Operations, Notations,
-    FinSets; HoTT Basics, Types, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

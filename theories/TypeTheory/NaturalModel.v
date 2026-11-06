@@ -23,8 +23,6 @@
     3. Natural models
 
     Layer: TypeTheory.
-    Dependencies: Categories Category, Functor, NaturalTransformation;
-    TypeTheory CwF; Hierarchy Operations, Notations; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -26,12 +26,6 @@
     2. Examples
 
     Layer: Logic.
-    Dependencies: PartialSetoidEqualizer, PartialSetoidProduct,
-    PartialSetoidCategory, PartialSetoidCompose, PartialSetoidMorphism,
-    PartialSetoid,
-    Hyperdoctrine, ExtensionSquare, Subobject; Categories Category,
-    Terminal, BinProduct, Equalizer, PullbackEqualizer, Exponential;
-    Hierarchy Operations, Notations; HoTT Basics, Types.
 
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)

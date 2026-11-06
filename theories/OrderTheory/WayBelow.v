@@ -14,8 +14,6 @@
     6. Principal lower sets for the way-below relation
 
     Layer: OrderTheory.
-    Dependencies: DirectedSets, DCPOs, HoTT Basics, Types,
-    Truncations.
 
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)

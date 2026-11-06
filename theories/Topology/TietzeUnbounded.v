@@ -21,11 +21,6 @@
     3. Tietze's theorem, unbounded case
 
     Layer: Topology.
-    Dependencies: Space, Compact, Metric, RealMetric, Normal, UrysohnStages,
-    Urysohn, RealSpace, RealSpaceMult, Subspace, Tietze; Numbers
-    Linarith; Reals Axioms, Derived, Ring, Order, Inequalities, Abs,
-    AbsTriangle, Dist; Hierarchy Operations, Notations, DependentChoice,
-    Smallness; HoTT Basics, Types, Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

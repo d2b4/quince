@@ -23,10 +23,6 @@
     4. Modal maps and the identity modality
 
     Layer: SyntheticHomotopy.
-    Dependencies: Hierarchy PointedFiber, PointedMap; SyntheticHomotopy
-    ExactComplex, IdentityModality; HoTT Basics, Types, HFiber,
-    Pointed.Core, Pointed.pEquiv, Modalities.ReflectiveSubuniverse,
-    Modalities.Modality, Truncations.Core, Truncations.Connectedness.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

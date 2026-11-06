@@ -21,8 +21,6 @@
     3. A formal system of booleans
 
     Layer: Logic.
-    Dependencies: SyntheticComputability; Combinatorics BoundedSearch;
-    HoTT Basics, Types, Truncations, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

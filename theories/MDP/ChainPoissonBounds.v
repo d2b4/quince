@@ -22,12 +22,6 @@
     3. Examples
 
     Layer: MDP.
-    Dependencies: ChainMixing, StationaryNorm, Pmf, PmfExpectation;
-    Analysis Sequences, LimitAlgebra, PowLimit, CauchyComplete,
-    GeometricSeries, AbsoluteSeries; Numbers Linarith; Reals Axioms, Derived,
-    Ring, Order, Inequalities, Abs, Dist, Pow, Sum; Hierarchy Operations,
-    Notations, Orders, OrderedRing, OrderedField, RangeSum; HoTT
-    Basics, Truncations, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -10,14 +10,6 @@
     [closeness_cof] of Numbers/ConstructiveReals.
 
     Layer: Numbers.
-    Dependencies: Locator, LocatorArith, Int, Rationals, RationalsField,
-    RationalsOrder, RationalsOrderedField, RationalsMinMax,
-    RationalsConstructive, RationalsTactic, QPos, OfQConstructive,
-    ConstructiveReals, Linarith; Hierarchy Operations, Notations,
-    Orders, Apartness, Monoid, Group, Ring, ApartRing, Field,
-    ConstructiveField, PseudoOrder, PseudoOrderedRing, LatticeOfOrder,
-    ConstructiveOrderedField, OrderedRing, OrderedField; HoTT Basics,
-    Types.
 
     License: BSD 2-clause (Coq-HoTT); the notice is kept verbatim in
     docs/sources/licenses/Coq-HoTT.md. *)

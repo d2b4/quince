@@ -15,9 +15,6 @@
     3. Copairing [copair_scm]
 
     Layer: OrderTheory.
-    Dependencies: DirectedSets, DCPOs, ScottContinuous,
-    ScottContinuousMaps, SumPreorder, BinarySumDirected, HoTT Basics,
-    Types, Truncations.
 
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)

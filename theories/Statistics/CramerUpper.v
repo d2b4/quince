@@ -23,14 +23,6 @@
     3. The upper bound for one [λ] and at the rate
 
     Layer: Statistics.
-    Dependencies: Probability ProbabilityMeasure, RandomVariable,
-    LebesgueExpectation, Independence, MarkovIntegral, SubGaussian,
-    IndependentBlock; Measure SigmaAlgebra, MeasurableMap, Borel,
-    MeasurableReal, Integrable, FiniteMeasure, MeasureMonotone; Analysis
-    Exp, Ln, InfiniteProduct; Numbers Linarith; Reals Axioms, Derived,
-    Ring, Order, Inequalities, Abs, Completeness; Hierarchy Operations,
-    Notations, RangeSum; HoTT Basics, Types, Truncations.Core,
-    ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

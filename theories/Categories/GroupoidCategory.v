@@ -27,8 +27,6 @@
     3. Self-duality
 
     Layer: Categories.
-    Dependencies: Category, Functor, Iso, Univalent, FullyFaithful, CategoryIso,
-    CategoryEquality; HoTT Basics, Types.
 
     License: BSD 2-clause (Coq-HoTT); the notice is kept verbatim in
     docs/sources/licenses/Coq-HoTT.md. *)

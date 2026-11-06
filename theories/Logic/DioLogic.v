@@ -17,8 +17,6 @@
     3. Diophantine relations (Proposition 2.2)
 
     Layer: Logic.
-    Dependencies: HoTT Basics, Types, Truncations.Core,
-    Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -12,8 +12,6 @@
     2. Co-open subuniverses
 
     Layer: SyntheticHomotopy.
-    Dependencies: OpenModality; HoTT Basics, Types,
-    Modalities.Modality.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

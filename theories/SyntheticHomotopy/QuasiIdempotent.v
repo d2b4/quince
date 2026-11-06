@@ -15,8 +15,6 @@
     work (backlog 2026-10-23).
 
     Layer: SyntheticHomotopy.
-    Dependencies: SyntheticHomotopy Retract, PreIdempotent; HoTT Basics,
-    Types.
 
     License: BSD 2-clause; adapted from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

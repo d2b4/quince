@@ -17,15 +17,6 @@
     1. The form with [α = β]
 
     Layer: MDP.
-    Dependencies: JaakkolaWeighted, TsitsiklisNorm, DvoretzkyL2;
-    Probability Filtration, LebesgueExpectation, ProbabilityMeasure;
-    Measure UniformAE, CondExpPos, CondExpL2, L2Hilbert, LpSpace,
-    LpIntegrable, AlmostEverywhere, MeasurableReal, Measure,
-    ExtendedSeries, ExtendedReal, Borel, MeasurableMap, SigmaAlgebra;
-    Analysis Sequences, ProductDivergent; Reals Axioms, Derived, Order,
-    Abs; Hierarchy Operations, Notations, Orders, RangeSum, Projective,
-    FinInduction, FinNat, FinSeq, FinSets; Combinatorics FiniteTypes;
-    HoTT Basics, Types, Truncations, ExcludedMiddle, Spaces.Nat.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)

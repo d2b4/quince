@@ -17,10 +17,6 @@
     2. From a skew-monoid and back
 
     Layer: Categories.
-    Dependencies: Category, Functor, NaturalTransformation,
-    FunctorCategory, Iso, RelativeMonad, SkewMonoid, PointwiseLan,
-    LanSkewMonoidal, RelativeSkewMonoid; Hierarchy Operations,
-    Notations; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

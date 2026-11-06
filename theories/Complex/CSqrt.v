@@ -10,7 +10,6 @@
     2. The square root
 
     Layer: Complex/ (above Analysis/).
-    Dependencies: Analysis/Sqrt, ComplexModulus.
 
     License: MIT (this repository's LICENSE). *)
 

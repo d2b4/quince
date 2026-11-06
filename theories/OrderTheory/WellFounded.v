@@ -23,8 +23,6 @@
     5. [nat] with [<]
 
     Layer: OrderTheory.
-    Dependencies: Hierarchy Operations, Notations, Orders, HoTT Basics,
-    Types, Spaces.Nat.
 
     License: BSD 2-clause, derived from Coq-HoTT; notice in
     docs/sources/licenses/Coq-HoTT.md. *)

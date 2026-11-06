@@ -26,9 +26,6 @@
     3. Monomorphisms and epimorphisms as exact pairs
 
     Layer: Categories.
-    Dependencies: Hierarchy Operations, Notations; Categories Category,
-    WildCore, WildGroupoid, WildEpiStable, WildAbGroup0Gpd,
-    WildAbEnriched; HoTT Basics.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

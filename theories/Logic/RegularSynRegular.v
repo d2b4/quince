@@ -22,13 +22,6 @@
     3. Examples
 
     Layer: Logic.
-    Dependencies: Syntax, RegularSyntax, RegularCalculus,
-    RegularBlock, RegularFunctional, RegularCompose, RegularLaws, RegularSynCat,
-    RegularTerminal, RegularPullback, RegularMonic, RegularCoverEpi,
-    RegularPbStable, Subobject, RegularCategory, RegularEpi,
-    RegularImage, RegularMere; Categories Category, Equalizer,
-    MonicEpi, Terminal; HoTT Basics, Types, Truncations.Core,
-    Colimits.Quotient.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -19,9 +19,6 @@
     3. Halting (Theorem 7.3)
 
     Layer: Logic.
-    Dependencies: Logic Fractran, DioLogic, DioFun, DioPow, DioIterate;
-    Combinatorics GraphPaths, NatDivides; Hierarchy List; HoTT Basics, Types,
-    Truncations.Core, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

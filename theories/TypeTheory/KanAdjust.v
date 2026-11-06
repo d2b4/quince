@@ -20,12 +20,6 @@
     3. The Kan structure and its restriction to [Γ, φ]
 
     Layer: TypeTheory.
-    Dependencies: KanAdjustFill, GlueEquivFam, GlueEquivLift,
-    GlueUnglueNat, PresheafCofType, KanCapRead, KanJoin, KanPiApp,
-    KanCoe, KanSubst, KanStructure, KanFamily, CubeCofibration,
-    CubeSieve, CartesianCube, PresheafCwF, PresheafTypes, CwF;
-    Categories Category, Functor, NaturalTransformation, Presheaf,
-    Elements, RelativeKleisli; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

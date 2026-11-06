@@ -17,10 +17,6 @@
     3. The chord bound
 
     Layer: Analysis.
-    Dependencies: Reals Axioms, Derived, Ring, Order, Inequalities; Numbers
-    Linarith; Analysis Exp, Ln, Continuity, Derivatives, ExpDerivative,
-    LnDerivative, ExtremeValue, MeanValue; Hierarchy Operations,
-    Notations; HoTT Basics, Types, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). *)
 

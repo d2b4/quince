@@ -22,9 +22,6 @@
     2. [B] on homomorphisms
 
     Layer: SyntheticHomotopy.
-    Dependencies: SyntheticHomotopy ClassifyingSpace; Algebra GroupHom,
-    OoGroup; Hierarchy Monoid, AlgebraStructures; HoTT Basics, Types,
-    Pointed, Truncations.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

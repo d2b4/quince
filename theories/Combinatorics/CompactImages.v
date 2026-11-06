@@ -14,9 +14,6 @@
     2. Set truncation and images
 
     Layer: Combinatorics.
-    Dependencies: Hierarchy Suspension; Combinatorics/CompactTypes,
-    CompactClosure; HoTT Basics, Types, Truncations,
-    Universes.TruncType, Pointed.Core.
 
     License: BSD 2-clause (Coq-HoTT); the notice is kept verbatim in
     docs/sources/licenses/Coq-HoTT.md. *)

@@ -13,11 +13,6 @@
     glued element well defined.
 
     Layer: TypeTheory.
-    Dependencies: CwF, PresheafTypes, PresheafTerms, PresheafCwF,
-    PresheafLift, PresheafPiData, PresheafPi, CartesianCube, CubeSieve,
-    KanPiApp, PresheafCofType, PresheafPartialMap; Categories Category,
-    Functor, NaturalTransformation, Presheaf, Elements, Yoneda; HoTT
-    Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

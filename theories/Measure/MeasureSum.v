@@ -22,14 +22,6 @@
     4. Examples
 
     Layer: Measure.
-    Dependencies: ExtendedArith, MeasurableExtended, Borel, Integrable,
-    IntegralScaling, IntegralAdditive, Integral, SimpleStandard,
-    SimpleIntegral, SimpleFunction, Measure, MeasurableMap,
-    ExtendedScaling, ExtendedSup, ExtendedSeries, ExtendedReal,
-    SigmaAlgebra, SemiringSubadditive, RadonNikodym; Numbers Linarith;
-    Reals Axioms, Derived, Ring, Abs; Hierarchy Operations, Notations, Orders,
-    RangeSum, HPropLattice, Subsets, List; HoTT Basics, Types,
-    Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

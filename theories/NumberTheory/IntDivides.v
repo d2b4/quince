@@ -17,9 +17,6 @@
     3. Antisymmetry, bounds and units
 
     Layer: NumberTheory.
-    Dependencies: Algebra IdealGenerated, Divisibility; Numbers
-    Int, IntAbs; Hierarchy Operations, Notations, Monoid, Ring; HoTT Basics,
-    Types, Truncations, Spaces.Nat, Spaces.Int.
 
     License: MIT (this repository's LICENSE). Original. *)
 

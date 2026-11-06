@@ -23,7 +23,6 @@
     3. The equivalence
 
     Layer: SyntheticHomotopy.
-    Dependencies: HoTT Basics, Types, Colimits.Coeq, Colimits.Pushout.
 
     License: MIT; adapted from agda-unimath, whose notice is kept
     verbatim in docs/sources/licenses/agda-unimath.md. *)

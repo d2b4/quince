@@ -15,11 +15,6 @@
     2. The partition
 
     Layer: Differential.
-    Dependencies: LabelSum, SmoothPlateau, HalfSpace, HalfAtlas, HalfHull, HalfForm, HalfBump, Chart;
-    Topology Space, FilterLimit, Compact; Analysis OpenVec; LinearAlgebra DotProduct; Algebra
-    FreeModule; Reals Axioms, Derived, Ring, Order, Inequalities; Numbers Linarith; Hierarchy
-    FinSets, Operations, Notations, Subsets, List; HoTT Basics, Types, Truncations, ExcludedMiddle,
-    Universes.TruncType.
 
     License: MIT (this repository's LICENSE). Original. *)
 

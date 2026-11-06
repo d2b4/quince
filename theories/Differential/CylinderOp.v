@@ -16,13 +16,6 @@
     2. The operator
 
     Layer: Differential.
-    Dependencies: CylinderSmooth, ClosedForms, Forms, Pullback, ChartExtDeriv,
-    PrependAlternating, HomotopyOpForm, VecPrepend, CkOn, SmoothOn; Analysis
-    CylinderIntegral, CylinderPartial, Derivatives, Integral, IntegralRel, OpenVec,
-    PartialIncrement, ContinuityVec; Combinatorics ListSum, FiniteSum; Algebra
-    Module, FreeModule, Matrix, MatrixRing, MatrixTranspose; Numbers Linarith; Reals
-    Axioms, Ring; Hierarchy List, FinSets, Operations, Notations; HoTT Basics, Types,
-    Truncations, ExcludedMiddle, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

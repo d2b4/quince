@@ -24,14 +24,6 @@
     2. Tsitsiklis's lemma 1 with bounded conditional second moments
 
     Layer: MDP.
-    Dependencies: DvoretzkyAlphaBetaBounds, DvoretzkyL2; Probability
-    Filtration, LebesgueExpectation, ProbabilityMeasure; Measure
-    CondExpPos, CondExpL2, L2Hilbert, LpSpace, LpIntegrable,
-    AlmostEverywhere, MeasurableReal, ExtendedSeries, ExtendedReal,
-    Measure, Borel, MeasurableMap, SigmaAlgebra; Analysis
-    ProductDivergent, Sequences; Reals Axioms; Hierarchy Operations,
-    Notations, Orders, RangeSum, Projective; HoTT Basics, Types,
-    Truncations, ExcludedMiddle, Colimits.Quotient, Spaces.Nat.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)

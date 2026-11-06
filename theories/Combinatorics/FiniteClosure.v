@@ -21,8 +21,6 @@
     5. Examples
 
     Layer: Combinatorics.
-    Dependencies: HoTT Basics, Types, Truncations.Core, Spaces.Nat.Core;
-    Hierarchy Fin, FinEquiv; Combinatorics Factorial, FiniteType.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

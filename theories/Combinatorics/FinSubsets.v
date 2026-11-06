@@ -22,9 +22,6 @@
     3. Searching all subsets
 
     Layer: Combinatorics.
-    Dependencies: ListSum, FiniteSum, FinSearch, SimpleGraph,
-    GraphDelete, GraphWalks, Hierarchy Operations, Notations, Monoid;
-    Hierarchy FinSets, FinSnoc; HoTT Basics, Types, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -28,10 +28,6 @@
     3. The equivalence; the comprehension category of a split type-category
 
     Layer: TypeTheory.
-    Dependencies: Categories Category, Functor, Elements, Equalizer,
-    CartesianMorphism, ElementsFibration; TypeTheory CwF, TypeCategory,
-    TypeCategoryLift, ComprehensionCat; Hierarchy Operations, Notations;
-    HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

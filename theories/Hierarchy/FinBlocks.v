@@ -19,7 +19,6 @@
     use it; [fin_split_ind] added then.
 
     Layer: Hierarchy.
-    Dependencies: Hierarchy FinSets; HoTT Basics, Types, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

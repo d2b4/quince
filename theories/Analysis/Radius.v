@@ -16,11 +16,6 @@
     3. The radius
 
     Layer: Analysis.
-    Dependencies: AbsoluteSeries; Reals Axioms, Derived, Ring, Order,
-    Inequalities, Abs, AbsTriangle, Pow, Sum, Completeness; Analysis
-    Sequences, LimitAlgebra, CauchyComplete, Series, GeometricSeries,
-    IntervalCover; Hierarchy Operations, Notations; HoTT Basics, Types,
-    Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). *)
 

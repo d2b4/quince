@@ -21,11 +21,6 @@
     3. Essential incompleteness under [CTQ] alone
 
     Layer: Logic.
-    Dependencies: Robinson, RobinsonModel, RobinsonEnum,
-    RobinsonIncompleteness, Undecidability, FormalSystem,
-    SyntheticComputability, NdCheck, FormEnum, NaturalDeduction, Syntax;
-    Combinatorics Maybe; Hierarchy FinSets, DiagonalSum; HoTT Basics, Types,
-    Truncations.Core, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

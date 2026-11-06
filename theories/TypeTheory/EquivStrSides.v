@@ -18,11 +18,6 @@
     2. The two structures and their join
 
     Layer: TypeTheory.
-    Dependencies: EquivStrSubst, CpshMapJoin, UnivCompType, UnivPartial,
-    KanJoin, KanSubst, GlueEquivStr, KanFamily, PresheafPartialMap,
-    PresheafCofType, PresheafTypes, CubeCofibration, CubeSieve,
-    CartesianCube; Categories Category, Functor, NaturalTransformation,
-    Presheaf, Elements, Yoneda; Hierarchy Lattice; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

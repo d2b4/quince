@@ -20,13 +20,6 @@
     3. The error of the truncation
 
     Layer: LinearAlgebra.
-    Dependencies: SVD, Rayleigh, Householder, LeastSquares, Semidefinite,
-    Symmetric, DotProduct, EuclideanNorm, VectorSpace; Reals Axioms,
-    Derived, Order; Algebra Module, FreeModule, FreeModuleRec, Matrix,
-    MatrixRing, MatrixTranspose, CRingTactic; Combinatorics ListSum,
-    FiniteSum, FiniteSumRing; Hierarchy FinSets, FinNat, Operations,
-    Notations, Monoid, Ring, Field, OrderedRing, OrderedField,
-    OrderedSquares; HoTT Basics, Types, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

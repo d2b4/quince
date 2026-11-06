@@ -20,10 +20,6 @@
     2. Closure under Σ
 
     Layer: TypeTheory.
-    Dependencies: CwFFamilies, CwFPi, CwFSigma, CwFUniverse,
-    CwFFamiliesPi, CwFFamiliesSigma, CwFFamiliesUniverse,
-    CwFUniverseCodes, CwFUniverseSigma; Hierarchy Operations,
-    Notations; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

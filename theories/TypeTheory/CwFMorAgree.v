@@ -26,9 +26,6 @@
     4. Types and terms
 
     Layer: TypeTheory.
-    Dependencies: CwF, NaturalModelCwF, CwFMorphism, CwFTransport,
-    CwFMorUnitId, CwFMorSigma; Categories Category, Functor, Elements;
-    HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -25,13 +25,6 @@
     4. The chain rule for partials on open sets
 
     Layer: Analysis.
-    Dependencies: OpenVec, FrechetDerivative, VecChainRule,
-    DirectionalDerivative, Gradient, PartialIncrement,
-    ContinuousPartials; Reals Axioms, Derived, Ring, Order,
-    Inequalities, MinMax; Combinatorics ListSum; Algebra Module,
-    ModuleHom, FreeModule, Matrix, MatrixRing; LinearAlgebra
-    DotProduct; Hierarchy Operations, Notations, Orders, FinSets,
-    Subsets; HoTT Basics, Types, Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

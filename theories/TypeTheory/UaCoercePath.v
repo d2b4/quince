@@ -22,14 +22,6 @@
     3. The path from [w] to [coerce]
 
     Layer: TypeTheory.
-    Dependencies: UaCoerce, CoeMap, LineEnds, IntervalGlue,
-    IntervalSidesMap, IntervalSides, KanCase, IntervalCof, CpshMapJoin,
-    GlueEquivStr, GlueUnglueNat, PresheafGlueFibre, PresheafGlueAction,
-    PresheafPartialMap, KanPiApp, KanCoe, KanStructure, KanFamily,
-    CubicalSet, CubeCofibration, CartesianCube, PresheafPiData,
-    PresheafTypes, CwF; Categories Category, Functor,
-    NaturalTransformation, Presheaf, Elements, Yoneda, RelativeKleisli;
-    HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

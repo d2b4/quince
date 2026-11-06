@@ -20,9 +20,6 @@
     2. The terms form a set
 
     Layer: TypeTheory.
-    Dependencies: Binding; Hierarchy FinSets; HoTT Basics, Types,
-    Spaces.Nat.Core, Types.IWType, HFiber, Truncations.Core,
-    Modalities.ReflectiveSubuniverse.
 
     License: MIT (this repository's LICENSE). Original. *)
 

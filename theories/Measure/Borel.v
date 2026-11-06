@@ -15,11 +15,6 @@
     3. Closed intervals and rays of the reals
 
     Layer: Measure.
-    Dependencies: SigmaAlgebra, SigmaGenerated, MeasurableMap; Topology
-    Space, Metric, Compact, RealMetric, CompactInterval, RealContinuous,
-    MetricClosed; Reals Axioms, Derived,
-    Ring, Inequalities, Dist; Hierarchy Operations, Notations, Subsets; HoTT
-    Basics, Types, Truncations, Universes.TruncType, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

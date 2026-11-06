@@ -17,8 +17,6 @@
     2. Bar induction gives Σ-compactness
 
     Layer: Topology.
-    Dependencies: Topology/BarInduction, Combinatorics/CompactTypes;
-    Hierarchy NatSeq, List; HoTT Basics, Types, Spaces.Nat.Core.
 
     License: BSD 2-clause (Coq-HoTT); the notice is kept verbatim in
     docs/sources/licenses/Coq-HoTT.md. *)

@@ -18,9 +18,6 @@
     3. The join as a bifunctor
 
     Layer: SyntheticHomotopy.
-    Dependencies: Quince Categories Category, WildCore, WildStrong,
-    WildUniverse, WildProd, WildBifunctor; SyntheticHomotopy JoinCore,
-    JoinRecData, JoinPaths; HoTT Basics, Types.
 
     License: BSD 2-clause; adapted from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

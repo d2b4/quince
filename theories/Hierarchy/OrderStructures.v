@@ -16,9 +16,6 @@
     3. Examples: the unit orders, the Boolean lattices
 
     Layer: Hierarchy.
-    Dependencies: Operations, Notations, Orders, Apartness, Lattice,
-    BoundedLattice, DistributiveLattice, BooleanAlgebra, Heyting, HoTT
-    Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

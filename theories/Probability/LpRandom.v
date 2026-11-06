@@ -20,12 +20,6 @@
     2. The norms increase with the exponent
 
     Layer: Probability.
-    Dependencies: LebesgueExpectation, ProbabilityMeasure; Measure
-    LpIntegrable, Holder, Integrable, IntegralLinear, MeasurableReal,
-    Measure, Borel, MeasurableMap, SigmaAlgebra, ExtendedReal; Analysis
-    RealPower; Numbers Linarith; Reals Axioms, Derived, Ring, Order,
-    Inequalities, Abs; Hierarchy Operations, Notations, Orders; HoTT
-    Basics, Types, ExcludedMiddle.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)

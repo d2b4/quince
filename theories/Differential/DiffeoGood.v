@@ -19,16 +19,6 @@
     2. Good cells near a point
 
     Layer: Differential.
-    Dependencies: C1Diffeo, DiffeoCube, DiffeoGrid; Measure LebesgueVec,
-    LinearIntegral; Analysis FrechetDerivative, OpenVec, ContinuityVec,
-    ContinuityDet, VectorBounds, ContinuousPartials, ProductDivergent,
-    Sequences, AbsoluteSeries;
-    LinearAlgebra DotProduct, Determinant, LinearMap; Algebra FreeModule,
-    Matrix; Combinatorics ListSum, FiniteSumRing; Numbers Linarith; Reals
-    Axioms, Derived, Ring, Order, Inequalities, Abs, AbsTriangle,
-    Archimedean, MinMax; Hierarchy Fin, Operations, Notations, Orders,
-    OrderedRing, OrderedField, Subsets, HPropLattice; HoTT Basics, Types,
-    Truncations, ExcludedMiddle, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

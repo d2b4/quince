@@ -24,16 +24,6 @@
     4. Invertible matrices
 
     Layer: Measure.
-    Dependencies: ExtendedArith, LinearUpper, LinearChange, MeasureScale,
-    LebesgueVecInvariant, VecBoxUnique, LebesgueVec, VecSigma, Measure,
-    MeasurableMap, ExtendedSeries, ExtendedReal, SigmaAlgebra; Topology
-    CompactBox; LinearAlgebra ElementaryFactor, ElementaryDet, ClearColumn,
-    RowSwitch, DetMult, LinearMap, BackSubstitution, Determinant, PermSum;
-    Algebra SymmetricGroup, FreeModule, Matrix, MatrixRing; Reals Axioms,
-    Derived, Ring, Order, Inequalities, Abs, AbsTriangle; Hierarchy Fin,
-    FinNat, Operations, Notations, Subsets, Projective, List; HoTT Basics,
-    Types, ExcludedMiddle, Spaces.Nat.Core; Stdlib Setoid, Morphisms, Ring,
-    Field (for [field_paths]).
 
     License: MIT (this repository's LICENSE). Original. *)
 

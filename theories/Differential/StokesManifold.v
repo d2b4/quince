@@ -20,14 +20,6 @@
     4. The theorem
 
     Layer: Differential.
-    Dependencies: Atlas, Forms, ManifoldForm, FormChart, SmoothForm, Orientation, ChartIntegral,
-    PartitionIntegral, PartitionExists, ManifoldIntegral, VecPrepend, DetFirstRow, HalfSpace, HalfAtlas, HalfBoundary,
-    HalfOrientation, HalfForm, HalfBump, HalfPartition, HalfInterior, HalfChartIntegral,
-    HalfPartitionIntegral, HalfIntegral, HalfFormDeriv, LabelSum, ChartSum, BoundaryChart, BoundaryAtlas,
-    BoundaryOrientation, BoundaryForm, StokesHalfReading; Measure SigmaAlgebra, Borel, IndicatorReal,
-    Integrable, VecSigma, LebesgueVec; Topology Space, Subspace, FilterLimit, Hausdorff, Compact; Algebra
-    FreeModule; Tensor WedgeOne; Reals Axioms, Ring, Inequalities; Hierarchy FinSets, Operations, Notations, Subsets, Projective, List, RangeSum;
-    HoTT Basics, Types, Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

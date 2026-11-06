@@ -21,11 +21,6 @@
     2. The Jordan–Hölder lattice
 
     Layer: Algebra.
-    Dependencies: Subgroup, NormalSubgroup, NormalClosure, SylowSet,
-    SubgroupLattice, SubgroupNormalising, JordanHolderLattice;
-    Combinatorics FiniteTypes; Hierarchy Operations, Notations, Orders,
-    Lattice, LatticeOrder, Monoid, AlgebraStructures; HoTT Basics, Types,
-    Truncations.
 
     License: MIT (this repository's LICENSE). Original. *)
 

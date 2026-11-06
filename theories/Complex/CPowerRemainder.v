@@ -17,10 +17,6 @@
     3. The bound
 
     Layer: Complex.
-    Dependencies: Complex CDerivative, CDerivativeRational; Analysis Complex,
-    ComplexModulus, ComplexSeries; Reals Axioms, Ring, Order, Inequalities, Abs, Pow; Numbers
-    Linarith; Algebra CRingTactic; Hierarchy Operations, Notations, Monoid,
-    Ring, Power; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). *)
 

@@ -17,10 +17,6 @@
     2. The codes
 
     Layer: TypeTheory.
-    Dependencies: CwF, CwFUniverse, CwFUniverseCodes, CwFUniverseSigma,
-    CwFUniverseStr, CwFUnit, CwFIdentity, CwFPi, CwFSigma, CwFCalculus,
-    CwFTelescope, CwFInterp, CwFSound, CwFSoundUnitId; Categories Category, Functor,
-    Elements; HoTT Basics, Types, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

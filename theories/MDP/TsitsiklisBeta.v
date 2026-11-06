@@ -26,17 +26,6 @@
     3. Theorem 1 with step sizes [α] and [β]
 
     Layer: MDP.
-    Dependencies: TsitsiklisTheorem1, TsitsiklisRuns, TsitsiklisNorm,
-    TsitsiklisLemma3, TsitsiklisConstants, TsitsiklisScale, DvoretzkyL2;
-    Probability Filtration, LebesgueExpectation, ProbabilityMeasure;
-    Measure CondExpPos, CondExpL2, L2Hilbert, LpSpace, LpIntegrable,
-    AlmostEverywhere, MeasurableReal, Measure, ExtendedSeries,
-    ExtendedReal, Borel, MeasurableMap, SigmaAlgebra; Analysis
-    Sequences, ProductDivergent; Numbers Linarith; Reals Axioms,
-    Derived, Ring, Order, Inequalities, Abs, MinMax; Hierarchy
-    Operations, Notations, Orders, RangeSum, Projective, FinInduction,
-    FinNat, FinSeq, FinSets; Combinatorics FiniteTypes; HoTT Basics,
-    Types, Truncations, ExcludedMiddle, Colimits.Quotient, Spaces.Nat.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)

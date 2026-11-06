@@ -24,10 +24,6 @@
     4. The ordered field, and under excluded middle
 
     Layer: Hierarchy.
-    Dependencies: Operations, Notations, Orders, Apartness, Monoid,
-    Ring, Field, OrderedRing, PseudoOrder, PseudoOrderedRing,
-    ConstructiveOrderedField, HoTT Basics, Types, Truncations,
-    ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). *)
 

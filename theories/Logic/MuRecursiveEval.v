@@ -23,9 +23,6 @@
     3. Unary algorithms as partial functions
 
     Layer: Logic.
-    Dependencies: MuRecursiveSteps, MuRecursive, SyntheticComputability;
-    Hierarchy FinSets, FinSnoc; HoTT Basics, Types, Truncations.Core,
-    Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

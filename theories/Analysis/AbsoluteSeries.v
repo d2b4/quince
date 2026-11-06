@@ -18,11 +18,6 @@
     4. Tails of series
 
     Layer: Analysis.
-    Dependencies: Reals Axioms, Derived, Ring, Order, Inequalities, Abs,
-    AbsTriangle, Dist, Pow, Sum; Analysis Sequences, LimitAlgebra,
-    LimitOrder, CauchyComplete, Series, GeometricSeries; Hierarchy
-    FinSets, Operations, Notations, RangeSum; Combinatorics ListSum;
-    HoTT Basics, Types, Truncations, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). *)
 

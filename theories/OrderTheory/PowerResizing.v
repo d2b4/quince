@@ -24,10 +24,6 @@
     2. Resizing the relation of an ordinal
 
     Layer: OrderTheory.
-    Dependencies: Ordinal, Simulation, InitialSegment,
-    OrdinalOfOrdinals, Hierarchy Operations, Notations, Orders,
-    Smallness, Injection; HoTT Basics, Types, Universes.TruncType,
-    Truncations.Core.
 
     License: BSD 2-clause (Coq-HoTT); the notice is kept verbatim in
     docs/sources/licenses/Coq-HoTT.md. *)

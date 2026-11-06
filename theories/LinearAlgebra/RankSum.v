@@ -25,12 +25,6 @@
     3. Idempotent by rank
 
     Layer: LinearAlgebra.
-    Dependencies: VectorSpace, LinearMap, Dimension, PivotedBases,
-    RankNullity, Annihilator, Dual; Algebra KernelImage, Module,
-    ModuleHom, Submodule, FreeModule, FreeModuleRec, Matrix, MatrixRing;
-    Combinatorics ListSum, FiniteSum, FiniteSumRing; Hierarchy FinSets,
-    FinSnoc, Operations, Notations, Monoid, Group, Ring, Field, DecField;
-    HoTT Basics, Types, Truncations, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

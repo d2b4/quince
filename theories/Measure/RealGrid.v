@@ -18,12 +18,6 @@
     4. Open subsets as unions of grid intervals
 
     Layer: Measure.
-    Dependencies: Hierarchy Operations, Notations, Orders, Subsets,
-    DiagonalSum;
-    Reals Axioms, Derived, Ring, Order, Inequalities, Archimedean, Dist;
-    Analysis Sequences, NatRound; Numbers Linarith;
-    Topology Space, Metric, RealMetric; Measure IntervalLength; HoTT Basics,
-    Types, Truncations, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

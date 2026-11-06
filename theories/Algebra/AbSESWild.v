@@ -23,9 +23,6 @@
     2. The wild 1-groupoid
 
     Layer: Algebra.
-    Dependencies: GroupHom, AbGroupPath, AbSES, AbSESPath; Categories
-    Category, WildCore, WildStrong, WildGroupoid; Hierarchy Operations,
-    Notations, Monoid, Group, AlgebraStructures; HoTT Basics, Types.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

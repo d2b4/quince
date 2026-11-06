@@ -14,10 +14,6 @@
     3. The bound on [exp]
 
     Layer: Analysis.
-    Dependencies: Analysis Series, GeometricSeries, AbsoluteSeries,
-    TaylorPoly, ExpSeries, Exp; Reals Axioms, Derived, Ring, Order,
-    Inequalities, Abs, AbsTriangle, Pow, Sum, Archimedean; Numbers
-    Linarith; Hierarchy Operations, Notations; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

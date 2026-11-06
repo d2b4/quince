@@ -27,18 +27,6 @@
     5. Examples
 
     Layer: Statistics.
-    Dependencies: Statistics GaussianVector, ProductDensity,
-    JointDensity; Probability NormalDensity, ProbabilityMeasure,
-    RandomVariable, Independence, Density, DensityMeasure,
-    LebesgueExpectation; Measure LinearIntegral, WithDensity, VecSigma,
-    LebesgueVec, LebesgueVecInvariant, MeasurableMap, Borel,
-    SigmaAlgebra, Measure; LinearAlgebra Determinant, DetMult,
-    LinearMap, PermSum, DotProduct, Semidefinite, SVDNorm; Algebra
-    Matrix, MatrixRing, MatrixTranspose; Combinatorics ListSum;
-    Analysis Sqrt, Exp, Pi; Reals Axioms, Derived, Ring, Inequalities,
-    Abs, AbsTriangle, Pow; Numbers OfQ (by qualified name); Hierarchy
-    Fin, Operations, Notations, Subsets, Projective; HoTT Basics, Types,
-    ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

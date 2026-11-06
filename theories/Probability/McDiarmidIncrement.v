@@ -25,15 +25,6 @@
     2. The moment generating function
 
     Layer: Probability.
-    Dependencies: DoobProcess, DoobMartingale, Freezing, SubGaussian,
-    IndependentComplements, IndependentSelection, Independence,
-    MarkovIntegral, LebesgueExpectation, ProbabilityMeasure; Measure
-    DominatedConvergence, IntegralLinear, Integrable, MeasurableConst, MeasurableReal, ProductSigma,
-    SequenceSigma, SigmaGenerated, MeasurableMap, Borel, SigmaAlgebra;
-    Analysis Exp, HoeffdingBound, BoundedOscillation, BoundedDifferences; Numbers Linarith;
-    Reals Axioms, Derived, Ring, Order, Inequalities, Abs; Hierarchy
-    Operations, Notations, Orders, RangeSum, Projective, Update; HoTT Basics,
-    Types, Truncations, ExcludedMiddle, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -35,8 +35,6 @@
     4. Retracts of arrows
 
     Layer: SyntheticHomotopy.
-    Dependencies: Acyclic, Epimorphism, AcyclicMap; HoTT Basics, Types,
-    HFiber, Colimits.Pushout, Limits.Pullback.
 
     License: MIT; adapted from agda-unimath, whose notice is kept
     verbatim in docs/sources/licenses/agda-unimath.md. *)

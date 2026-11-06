@@ -19,10 +19,6 @@
     3. Isomorphic factors
 
     Layer: Algebra.
-    Dependencies: GroupHom, Subgroup, NormalSubgroup, QuotientGroup,
-    SylowSet, SubgroupLattice, SubgroupNormalising, MaximalNormal;
-    Hierarchy Operations, Notations, Monoid, AlgebraStructures;
-    Combinatorics FiniteTypes; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

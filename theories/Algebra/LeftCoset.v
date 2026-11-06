@@ -18,9 +18,6 @@
     3. Finiteness and the index
 
     Layer: Algebra.
-    Dependencies: Subgroup, NormalSubgroup; Hierarchy Operations,
-    Notations, Monoid, AlgebraStructures; Combinatorics FiniteTypes;
-    HoTT Basics, Types, Truncations, Colimits.Quotient.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

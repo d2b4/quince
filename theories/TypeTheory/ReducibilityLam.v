@@ -21,9 +21,6 @@
     4. The projection preserves it
 
     Layer: TypeTheory.
-    Dependencies: ReducibilityPi, ReducibilityCwF, Reducibility, CwFPi,
-    CwFMorPi, CwF, NaturalModelCwF, CwFWeaken, CwFTransport; Categories
-    Category, Functor, Elements, Comma, Glue; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

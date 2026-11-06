@@ -22,9 +22,6 @@
     3. Discrete precategories on [n] objects
 
     Layer: Categories.
-    Dependencies: Category, Univalent, SigmaCategory, SigmaUnivalent,
-    StrictCategory; Hierarchy Operations, Notations, Orders,
-    OrderStructures, FinSets; HoTT Basics, Types, Spaces.Nat.Core.
 
     License: BSD 2-clause (Coq-HoTT); the notice is kept verbatim in
     docs/sources/licenses/Coq-HoTT.md. *)

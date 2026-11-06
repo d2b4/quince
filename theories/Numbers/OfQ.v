@@ -18,10 +18,6 @@
     4. Agreement with [of_int] and [of_nat]
 
     Layer: Numbers.
-    Dependencies: Int, IntOrder, IntRing, Rationals, RationalsRing,
-    RationalsField, OfInt, Hierarchy Operations, Notations, Orders,
-    Monoid, Ring, Field, DecField, OrderedRing, OrderedField, HoTT
-    Basics, Types, Truncations, Colimits.Quotient, Spaces.Int.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -15,12 +15,6 @@
     2. Finite measures from measures with finite values
 
     Layer: Measure.
-    Dependencies: ExtendedArith, ExtendedIncreasing, IndicatorReal,
-    IntegralScaling, SimpleIntegral, MeasurableReal, Measure, FiniteMeasure,
-    Borel, SigmaAlgebra, MeasurableMap, ExtendedReal, ExtendedSup,
-    ExtendedSeries; Analysis Sequences; Numbers Linarith; Reals Axioms,
-    Derived, Order, Inequalities; Hierarchy Operations, Notations, Orders,
-    RangeSum, Subsets, List; HoTT Basics, Types, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

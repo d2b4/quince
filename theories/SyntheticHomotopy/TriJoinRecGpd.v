@@ -18,9 +18,6 @@
     2. A 1-functor from types to 0-groupoids
 
     Layer: SyntheticHomotopy.
-    Dependencies: Quince Categories Category, WildCore, WildStrong,
-    WildUniverse, WildFunctorCat, WildZeroGpd; SyntheticHomotopy
-    TriJoinRec, TriJoinRecPath, TriJoinPrism; HoTT Basics, Types.
 
     License: BSD 2-clause; adapted from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

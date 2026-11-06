@@ -18,11 +18,6 @@
     2. Homotopy invariance
 
     Layer: Differential.
-    Dependencies: CylinderOp, CylinderExact, DeRhamPullback, DeRham, ClosedForms, CkOn, CkOnCompose,
-    SmoothOn, ChartJacobian, Forms, Pullback; Analysis CylinderIntegral, OpenVec,
-    OpenSubsets, PartialIncrement; Algebra FreeModule, Matrix; Reals Axioms;
-    Hierarchy FinSets, Operations, Notations; HoTT Basics, Types, Truncations,
-    ExcludedMiddle, Spaces.Nat, Colimits.Quotient.
 
     License: MIT (this repository's LICENSE). Original. *)
 

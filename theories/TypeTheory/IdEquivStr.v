@@ -24,10 +24,6 @@
     3. The equivalence structure of the identity
 
     Layer: TypeTheory.
-    Dependencies: CoeExtendUniform, CoeExtend, KanCapRead, KanPiApp,
-    KanFill, GlueEquivStr, PresheafPartialMap, KanStructure, KanFamily,
-    CubeCofibration, CubeSieve, CartesianCube, PresheafTypes; Categories
-    Category, Functor, Presheaf, Elements; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

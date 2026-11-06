@@ -14,9 +14,6 @@
     3. Examples
 
     Layer: Analysis.
-    Dependencies: PolyFun, TrigIdentities, TrigSeries; Reals Axioms,
-    Derived, Ring, Order, Inequalities; Hierarchy List, Operations, Notations; HoTT
-    Basics, Types, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). *)
 

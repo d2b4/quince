@@ -22,14 +22,6 @@
     3. Examples
 
     Layer: Statistics.
-    Dependencies: Statistics CharFnCompact, CharFnContinuity,
-    CharacteristicFunction; Probability Ramp, DistributionFunction, Slutsky,
-    LebesgueExpectation, ProbabilityMeasure; Measure IndicatorReal,
-    Integrable, MeasurableReal, Borel, MeasurableMap, SigmaAlgebra;
-    Analysis LimitOrder, Sequences, Continuity; Numbers
-    Linarith; Reals Axioms, Derived, Ring, Order, Inequalities,
-    Abs, AbsTriangle; Hierarchy Operations, Notations; HoTT Basics, Types,
-    Truncations.Core, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

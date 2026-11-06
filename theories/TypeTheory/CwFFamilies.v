@@ -19,9 +19,6 @@
     3. Computations
 
     Layer: TypeTheory.
-    Dependencies: CwF; Categories Category, Functor, Terminal,
-    Elements; Hierarchy Operations, Notations; HoTT Basics, Types,
-    Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

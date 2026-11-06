@@ -16,8 +16,6 @@
     3. Sums over finite types
 
     Layer: Combinatorics.
-    Dependencies: Hierarchy Operations, Notations, Monoid, RangeSum,
-    HoTT Basics, Types, Spaces.Nat, Hierarchy List, Spaces.Finite.Fin.
 
     License: MIT (this repository's LICENSE). Original. *)
 

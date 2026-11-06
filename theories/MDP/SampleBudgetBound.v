@@ -17,9 +17,6 @@
     1. The arithmetic of the bound
 
     Layer: MDP.
-    Dependencies: Analysis Sqrt; Numbers Linarith; Reals Axioms,
-    Derived, Ring, Order, Inequalities, Archimedean; Hierarchy
-    Operations, Notations, Orders, OrderedSquares; HoTT Basics.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -21,8 +21,6 @@
     3. Examples
 
     Layer: Hierarchy.
-    Dependencies: Operations, Notations, Monoid, Ring, Field; HoTT
-    Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -27,14 +27,6 @@
     2. Uniqueness
 
     Layer: TypeTheory.
-    Dependencies: CwF, NaturalModelCwF, CwFUnit, CwFIdentity, CwFPi,
-    CwFSigma, CwFMorphism, CwFMorUnitId, CwFMorPi, CwFMorSigma,
-    CwFCalculus, CwFCalculusBoundary, CwFTermClasses, CwFTermCategory,
-    CwFTermTypes, CwFTermTerms, CwFTermModel, CwFTermUnitId, CwFTermLam,
-    CwFTermProj, CwFMorAgree, CwFTermAgree, CwFTermAgreeSub,
-    CwFTermAgreeUnitId, CwFTermAgreePi, CwFTermAgreeSigma,
-    CwFTermAgreeCtx, CwFTermAgreeUniv; Categories Category, Functor; HoTT Basics, Types,
-    Truncations.
 
     License: MIT (this repository's LICENSE). Original. *)
 

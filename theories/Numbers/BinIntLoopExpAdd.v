@@ -18,8 +18,6 @@
     2. Powers and univalence
 
     Layer: Numbers.
-    Dependencies: Pos, PosOps, PosNumerals, PosLaws, BinInt, BinIntOps,
-    BinIntPosSub, BinIntIter, BinIntLoopExp; HoTT Basics, Types.Universe.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

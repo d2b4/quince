@@ -35,20 +35,6 @@
     2. Theorem 2
 
     Layer: MDP.
-    Dependencies: RuleBudgetParams, PluginRuleLoss, RuleLossBound,
-    RuleDevUnion,
-    GreedyQLoss,
-    SampleBudgetQIterates, SampleBudgetIterates, OptimalSampleBudget,
-    SampleBudgetLevel, SampleBudgetBound, OptimalSampleComplexity,
-    SampleComplexity, QValues, OptimalPolicy, BellmanOptimal, Mdp, Pmf,
-    PmfExpectation;
-    Probability ProbabilityMeasure, LebesgueExpectation, Independence;
-    Measure SigmaAlgebra, MeasurableMap, Borel; Topology SupMetric;
-    Analysis Exp, Ln, Sqrt; Combinatorics FiniteTypes, FiniteClosure,
-    FiniteSum, FiniteSumRing, ClassCount; Numbers Linarith; Reals Axioms,
-    Derived, Ring, Order, Inequalities, Archimedean, Abs, Dist, Pow; Hierarchy
-    Operations, Notations, Orders, HPropLattice, Subsets; HoTT Basics,
-    Types, Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

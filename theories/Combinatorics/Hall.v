@@ -22,10 +22,6 @@
     2. Hall's theorem
 
     Layer: Combinatorics.
-    Dependencies: HallRemove, HallCondition, FinSubsets, FinSubsetsCard,
-    GraphWalks, GraphDelete, SimpleGraph, FinSearch, ListSum, FiniteSum,
-    Hierarchy Operations, Notations, Monoid, FiniteTypes; Hierarchy
-    FinSets; HoTT Basics, Types, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

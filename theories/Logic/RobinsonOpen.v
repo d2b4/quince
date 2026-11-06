@@ -19,10 +19,6 @@
     3. The axioms as rules
 
     Layer: Logic.
-    Dependencies: Logic Robinson, Syntax, NaturalDeduction,
-    ContextIncl, NdcTheoryLaws, TarskiOpen; TypeTheory Binding,
-    Substitution; Hierarchy FinSets, List, ListLength; HoTT Basics,
-    Types, Truncations.Core, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

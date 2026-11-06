@@ -29,8 +29,6 @@
     3. Replacement (Lemma 4.2 (ii))
 
     Layer: Logic.
-    Dependencies: Syntax, RegularSyntax, RegularCalculus; TypeTheory
-    Binding, Substitution; Hierarchy FinSets; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -19,10 +19,6 @@
     4. Examples
 
     Layer: Tensor.
-    Dependencies: FreeModuleOn, FormalSum; Algebra FreeModuleRec,
-    FreeModule, ModuleHom, Module, GroupHom; Combinatorics ListSum;
-    Hierarchy Operations, Notations, Monoid, Ring, List, FinSets; HoTT
-    Basics, Types, Colimits.Quotient.
 
     License: MIT (this repository's LICENSE). Original. *)
 

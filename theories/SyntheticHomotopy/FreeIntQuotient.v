@@ -16,9 +16,6 @@
     2. Examples
 
     Layer: SyntheticHomotopy.
-    Dependencies: HoTT Basics, Types, Spaces.Int, Spaces.Circle,
-    Colimits.Coeq, HIT.Flattening, Truncations.Core,
-    Truncations.Connectedness.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

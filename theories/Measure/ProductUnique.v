@@ -25,12 +25,6 @@
     3. The swap of the factors
 
     Layer: Measure.
-    Dependencies: SigmaAlgebra, SigmaGenerated, MeasurableMap, Borel,
-    FiniteMeasure, ExtendedReal, ExtendedSeries, Measure,
-    IntegralScaling, ExtendedToReal, MeasureUnique, ProductSigma,
-    ProductMeasure; Reals Axioms; Hierarchy Operations, Notations,
-    HPropLattice, Subsets, Projective; HoTT Basics, Types, Truncations,
-    ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

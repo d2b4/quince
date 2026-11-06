@@ -12,10 +12,6 @@
     1. Units and coprimality
 
     Layer: NumberTheory.
-    Dependencies: IntGcd, IntBezout, IntMod; Algebra IdealGenerated,
-    QuotientRing, Divisibility, CRingTactic, RingUnits; Numbers Int;
-    Hierarchy Operations, Notations, Monoid, Ring; HoTT Basics, Types,
-    Truncations, Spaces.Int.
 
     License: MIT (this repository's LICENSE). Original. *)
 

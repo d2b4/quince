@@ -13,10 +13,6 @@
     3. Rational cuts and the naturals
 
     Layer: Numbers.
-    Dependencies: Rationals, RationalsOrderedField, RationalsMinMax,
-    Linarith, Cuts, CutsAdd, CutsAddLaws, CutsMult, CutsMultLaws,
-    CutsSep, CutsOrder, Hierarchy Operations, Notations, Monoid, Ring,
-    OrderedRing; HoTT Basics, Types, Truncations.
 
     License: MIT (this repository's LICENSE). *)
 

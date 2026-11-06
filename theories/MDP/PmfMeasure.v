@@ -25,13 +25,6 @@
     3. The integral is the expectation
 
     Layer: MDP.
-    Dependencies: Pmf, PmfExpectation, PmfFinite; Probability
-    ProbabilityMeasure, FiniteSpace, Expectation, LebesgueExpectation,
-    FiniteLebesgue; Measure SigmaAlgebra, MeasurableMap, Borel,
-    FiniteMeasure, Pushforward, Measure, Integrable, ChangeOfVariables;
-    Combinatorics FiniteSum; Reals Axioms, Ring; Hierarchy Operations,
-    Notations, HPropLattice, List, FinSets; HoTT Basics, Types,
-    ExcludedMiddle.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)

@@ -7,7 +7,6 @@
     Source: StatProofBook P423 (wald-mome), "Method of moments for Wald-distributed data", Joram Soch, 2023-10-30,
     https://statproofbook.github.io/P/wald-mome.
     Layer: StatsBook.
-    Dependencies: Reals/Axioms, Ring, Order, Inequalities.
     License: CC BY-SA 4.0. This file is an adaptation (a formal proof of
     the stated theorem); see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)

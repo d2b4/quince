@@ -14,11 +14,6 @@
     3. One chart, and sums
 
     Layer: Differential.
-    Dependencies: LabelSum, HalfAtlas, HalfOrientation, HalfForm, HalfBump, HalfPartition,
-    HalfInterior, HalfChartIntegral, HalfPartitionIntegral, ChartSum; Measure SigmaAlgebra, Borel,
-    IndicatorReal, Integrable, IntegralLinear, VecSigma, LebesgueVec; Topology Space, FilterLimit,
-    Compact; Algebra FreeModule; Reals Axioms, Ring; Hierarchy FinSets, Operations, Notations,
-    Subsets, Projective, List; HoTT Basics, Types, Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

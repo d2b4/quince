@@ -20,13 +20,6 @@
     2. Examples
 
     Layer: MDP.
-    Dependencies: PluginMean, SampleComplexity, Pmf, PmfExpectation,
-    PmfVariance; Probability BernsteinInequality, Hoeffding, SubGaussian,
-    Independence, LebesgueExpectation, ProbabilityMeasure; Measure
-    SigmaAlgebra, MeasurableMap, Borel; Analysis Exp, Sqrt; Numbers
-    Linarith; Reals Axioms, Derived, Ring, Order, Inequalities, Abs,
-    AbsTriangle; Hierarchy Operations, Notations, Orders, RangeSum; HoTT
-    Basics, Types, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

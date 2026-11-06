@@ -21,9 +21,6 @@
     3. Factorial bounds
 
     Layer: Complexity.
-    Dependencies: Complexity DecisionTree; Combinatorics FiniteType,
-    FiniteClosure, Factorial, Counting, NatDouble; Hierarchy Fin; HoTT Basics,
-    Types, Truncations.Core, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). *)
 

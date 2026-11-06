@@ -20,11 +20,6 @@
     3. A point mass makes every sequence independent
 
     Layer: Probability.
-    Dependencies: ProbabilityMeasure, LebesgueExpectation, Independence,
-    FiniteSelection; Measure SigmaAlgebra, MeasurableMap, Borel,
-    ExtendedSeries, Integrable, ChangeOfVariables, MeasureAgree; Reals
-    Axioms, Derived, Ring, Order; Hierarchy Operations, Notations, HPropLattice, Subsets,
-    RangeSum; HoTT Basics, Types, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

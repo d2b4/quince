@@ -30,13 +30,6 @@
     4. The minimiser
 
     Layer: Differential.
-    Dependencies: Differential WeakLimit, WeakCompact; Topology
-    InnerNorm, Hilbert, CompleteMetric, ClosedLimit, DistSet, Baire;
-    LinearAlgebra InnerProduct; Algebra Module; Analysis MonotoneSubsequence;
-    Numbers Linarith; Reals Axioms, Derived, Ring, Order, Inequalities, Abs,
-    Archimedean; Hierarchy Operations, Notations, OrderedRing,
-    Projective; HoTT Basics, Types, Truncations.Core, Spaces.Nat.Core,
-    ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

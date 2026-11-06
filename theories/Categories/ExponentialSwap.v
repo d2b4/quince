@@ -15,8 +15,6 @@
     2. Exponentials on the left factor
 
     Layer: Categories.
-    Dependencies: Category, BinProduct, Exponential; Hierarchy
-    Operations, Notations; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

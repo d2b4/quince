@@ -23,12 +23,6 @@
     3. Over the two-element field
 
     Layer: LinearAlgebra.
-    Dependencies: Symmetric, DotProduct, EuclideanNorm, LinearMap;
-    Algebra Module, FreeModule, PairSums, Matrix, MatrixRing,
-    MatrixTranspose, CRingTactic; Combinatorics ListSum, FiniteSum,
-    FiniteSumRing; Hierarchy Operations, Notations, Orders, Monoid,
-    Ring, Field, OrderedRing, OrderedField, OrderedSquares, FinSets;
-    HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -21,10 +21,6 @@
     3. The error bound
 
     Layer: Probability.
-    Dependencies: BinomialMoments; Analysis PolyFun, UniformContinuity;
-    Numbers Linarith; Reals Axioms, Derived, Ring, Order, Inequalities, Abs,
-    AbsTriangle, Dist, Archimedean, Sum; Hierarchy Operations,
-    Notations; HoTT Basics, Types, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

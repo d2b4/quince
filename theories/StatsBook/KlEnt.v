@@ -6,7 +6,6 @@
     Source: StatProofBook P113 (kl-ent), "Relation of discrete Kullback-Leibler divergence to Shannon entropy", Joram Soch, 2020-05-27,
     https://statproofbook.github.io/P/kl-ent.
     Layer: StatsBook.
-    Dependencies: Reals/Axioms, Order; StatsBook/StatsLibEntropy.
     License: CC BY-SA 4.0. This file is an adaptation (a formal proof of
     the stated theorem); see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)

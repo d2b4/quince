@@ -33,9 +33,6 @@
     3. Weakening, height and cut bound
 
     Layer: Logic.
-    Dependencies: ArithNnf, CantorNormalForm, CantorWellFounded,
-    CantorArith, NaturalDeduction, Robinson, RobinsonLeibniz; Hierarchy
-    List; HoTT Basics, Types, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

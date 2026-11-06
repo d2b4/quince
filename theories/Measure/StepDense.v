@@ -20,15 +20,6 @@
     1. Density
 
     Layer: Measure.
-    Dependencies: SimpleStep, StepFunction, LpIndicatorBound, ExtendedToReal, SimpleDense, SimpleFunction,
-    LpIntegrable, IntegralLinear, Integrable, IntegralScaling,
-    IndicatorReal, LebesgueBorel, Measure, MeasurableExtended,
-    MeasurableReal, Borel, SigmaAlgebra, ExtendedSeries, ExtendedReal;
-    Analysis Sequences, RealPower; Topology Space, Metric, RealMetric; Numbers
-    Linarith; Reals Axioms, Derived, Ring, Order, Inequalities, Abs,
-    AbsTriangle, Dist, MinMax; Hierarchy Operations, Notations, Orders,
-    Subsets, Projective, List; HoTT Basics, Types, Truncations,
-    ExcludedMiddle, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

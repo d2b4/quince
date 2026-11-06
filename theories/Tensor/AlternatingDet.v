@@ -18,11 +18,6 @@
     3. Examples
 
     Layer: Tensor.
-    Dependencies: MultilinearExpand, Alternating, Multilinear;
-    LinearAlgebra Determinant, FunSum, PermSum; Algebra FreeModule,
-    Module; Combinatorics FinInjective, FiniteSum, FiniteTypes;
-    Hierarchy Operations, Notations, Monoid, Ring, FinSets; HoTT Basics,
-    Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

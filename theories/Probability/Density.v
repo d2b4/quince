@@ -17,10 +17,6 @@
     3. Expectations, means and variances
 
     Layer: Probability.
-    Dependencies: Analysis DarbouxSums, Integral, ImproperLine,
-    ImproperPiecewise;
-    Reals Axioms, Derived, Ring, Order, Inequalities; Hierarchy Operations,
-    Notations; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). *)
 

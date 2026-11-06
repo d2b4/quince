@@ -21,8 +21,6 @@
     3. Operations of an algebra
 
     Layer: Algebra.
-    Dependencies: UAlgebra; Hierarchy FinSets; HoTT Basics, Types,
-    Spaces.Nat.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

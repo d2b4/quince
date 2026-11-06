@@ -21,11 +21,6 @@
     2. Products
 
     Layer: Algebra.
-    Dependencies: Subgroup, NormalSubgroup, SylowSet, SubgroupLattice,
-    NormalClosure, Normaliser, ConjugateSubgroup; Combinatorics
-    FiniteTypes, FiniteSumTypes; Hierarchy Operations, Notations, Orders, Lattice,
-    LatticeOrder, Monoid, AlgebraStructures; HoTT Basics, Types,
-    Truncations.
 
     License: MIT (this repository's LICENSE). Original. *)
 

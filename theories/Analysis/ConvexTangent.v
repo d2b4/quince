@@ -22,12 +22,6 @@
     4. Stationary points and monotone derivatives
 
     Layer: Analysis.
-    Dependencies: ConvexSet, ConvexFunction; Reals Axioms, Derived, Ring, Order,
-    Inequalities, Abs, Dist, MinMax; Analysis Sequences,
-    FunctionLimits, Derivatives, ChainRule; Algebra Module, Convex;
-    Hierarchy Operations, Notations,
-    HPropLattice, Subsets; HoTT Basics, Types, Truncations,
-    Universes.TruncType.
 
     License: MIT (this repository's LICENSE). Original. *)
 

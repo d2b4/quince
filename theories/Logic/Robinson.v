@@ -27,10 +27,6 @@
     4. Two facts Q proves
 
     Layer: Logic.
-    Dependencies: Syntax, NaturalDeduction, TarskiSound, NdcTheoryLaws,
-    SyntheticComputability, FormalSystem; TypeTheory Binding,
-    Substitution; Hierarchy FinSets, List; HoTT Basics, Types,
-    Truncations, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

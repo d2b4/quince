@@ -31,8 +31,6 @@
     4. Conversion as equality of normal forms
 
     Layer: TypeTheory.
-    Dependencies: Combinatorics GraphPaths; OrderTheory WellFounded;
-    TypeTheory Rewriting; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

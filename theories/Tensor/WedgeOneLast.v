@@ -17,12 +17,6 @@
     2. The expansion along a transposition
 
     Layer: Tensor.
-    Dependencies: Wedge, PermExtend, BlockSign, Alternating, Multilinear;
-    Analysis TaylorPoly; LinearAlgebra PermSum; Algebra Transpositions,
-    SymmetricGroup, Sign, Module; Combinatorics FiniteTypes, ListSum,
-    FiniteSum, FiniteSumTypes, FiniteSumRing, FinArith; Reals Axioms, Ring,
-    Pow; Hierarchy FinSets, FinNat, Operations, Notations, Monoid, Ring,
-    Update, FinTranspose, FinEquiv; HoTT Basics, Types, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

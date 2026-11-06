@@ -18,12 +18,6 @@
     2. Convexity, gradient and minimisers
 
     Layer: Optimization.
-    Dependencies: ConvexVec; Analysis FrechetDerivative, Gradient,
-    VecChainRule; LinearAlgebra DotProduct, EuclideanNorm, LeastSquares;
-    Algebra Module, ModuleHom, FreeModule, Matrix, MatrixRing,
-    MatrixTranspose, Convex; Numbers Linarith; Reals Axioms, Ring,
-    Order, Inequalities; Hierarchy Operations, Notations, Orders,
-    Monoid, HPropLattice, Subsets, FinSets; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

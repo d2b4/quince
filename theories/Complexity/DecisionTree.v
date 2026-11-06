@@ -20,9 +20,6 @@
     4. The worst case
 
     Layer: Complexity.
-    Dependencies: Combinatorics FiniteType, FiniteClosure,
-    FiniteInjSurj, FiniteSumTypes, Counting, FinArgmax; Hierarchy Fin; HoTT Basics,
-    Types, Truncations.Core, Universes.HSet, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). *)
 

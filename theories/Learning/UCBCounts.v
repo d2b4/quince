@@ -20,12 +20,6 @@
     2. The counts are measurable
 
     Layer: Learning.
-    Dependencies: UCB, MeasurableArgmax, ExploreCommit; Measure
-    MeasurableSelect, MeasurableReal, Borel, MeasurableMap, SigmaAlgebra;
-    Analysis FiniteArgmax, Ln, Sqrt; Reals Axioms, Derived, Ring, Order,
-    Inequalities; Numbers Linarith; Combinatorics FiniteTypes; Hierarchy
-    FinSets, FinNat, RangeSum, Operations, Notations, HPropLattice, Subsets;
-    HoTT Basics, Types, Truncations, ExcludedMiddle, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

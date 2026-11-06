@@ -25,8 +25,6 @@
     5. A subset as large as its superset
 
     Layer: Combinatorics.
-    Dependencies: FinArith, FiniteTypes; Hierarchy FinSets; HoTT Basics,
-    Types, Truncations, Universes, Colimits.Quotient, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

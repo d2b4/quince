@@ -21,10 +21,6 @@
     4. Conversion
 
     Layer: Logic.
-    Dependencies: ProductLambda, ProductLambdaSubst, ProductConversion,
-    ProductLambdaQuot; TypeTheory SimpleTypes, FreeSCwF, SimpleLambda,
-    SimpleLambdaSubst, SimpleConversion, SimpleLambdaQuot; Hierarchy
-    List; HoTT Basics, Types, Colimits.Quotient.
 
     License: MIT (this repository's LICENSE). Original. *)
 

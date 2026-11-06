@@ -31,16 +31,6 @@
     6. Examples
 
     Layer: Statistics.
-    Dependencies: Statistics CharacteristicFunction; Probability
-    DensityIntegrable, DensityMeasure, SteinSolution, SteinBounded,
-    NormalDensity, WeakConvergence, LebesgueExpectation,
-    ProbabilityMeasure, Density; Measure DerivableIntegral, Integrable,
-    MeasurableReal, Borel, MeasurableMap, SigmaAlgebra; Analysis Complex,
-    TrigBounds, TrigDerivative, TrigSeries, Exp, ExpDerivative,
-    ChainRule, MeanValue, Derivatives, Continuity, ImproperLine; Numbers
-    Linarith; Reals Axioms, Derived, Ring, Order, Inequalities, Abs,
-    AbsTriangle; Hierarchy Operations, Notations, Projective; HoTT
-    Basics, Types, Truncations.Core, ExcludedMiddle, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -21,11 +21,6 @@
     3. Examples
 
     Layer: Statistics.
-    Dependencies: Analysis DiagonalSubsequence, MonotoneSubsequence,
-    Sequences, Continuity, FunctionLimits, LimitOrder; Measure RealDense;
-    Numbers Linarith; Reals Axioms, Derived, Order, Inequalities, Abs,
-    Completeness, CompleteField; Hierarchy Operations, Notations; HoTT
-    Basics, Types, Truncations.Core, Spaces.Nat.Core, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -17,9 +17,6 @@
     3. The nearest point of a list on one side
 
     Layer: DeepLearning.
-    Dependencies: Combinatorics ListSum; Reals Axioms, Derived, Ring; Hierarchy
-    List, ListLength, FinSets, Operations, Notations; HoTT Basics,
-    Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

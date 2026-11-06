@@ -28,11 +28,6 @@
     3. Missing the triangle's peaks
 
     Layer: DeepLearning.
-    Dependencies: DeepLearning Triangle, NetworkPiecewiseLinear,
-    ReluPiecewiseLinear, PiecewiseLinear, Feedforward; Reals Axioms,
-    Derived, Ring, Order, Inequalities, Abs, Pow, Archimedean; Numbers
-    Linarith; Hierarchy List, ListLength, FinSets, Operations,
-    Notations; HoTT Basics, Types, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

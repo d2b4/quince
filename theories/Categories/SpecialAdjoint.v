@@ -22,10 +22,6 @@
     3. The special adjoint functor theorem
 
     Layer: Categories.
-    Dependencies: Category, Iso, Functor, Comma, Adjunction, Diagram,
-    Chain, Continuity, MonicEpi, Terminal, Reflection, Under,
-    LimitMonic, SpecialInitial; Combinatorics Graph; Hierarchy
-    Operations, Notations; HoTT Basics, Types, Truncations.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

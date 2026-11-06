@@ -13,10 +13,6 @@
     2. The substituted equivalence structure
 
     Layer: TypeTheory.
-    Dependencies: GlueEquivStr, PresheafPartialMap, KanSubst, KanStructure,
-    KanFamily, KanPiApp, CubeCofibration, CubeSieve, CartesianCube,
-    PresheafTypes; Categories Category, Functor, NaturalTransformation,
-    Presheaf, Elements; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

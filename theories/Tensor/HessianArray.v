@@ -22,13 +22,6 @@
     4. Second-order Taylor in array form
 
     Layer: Tensor.
-    Dependencies: JacobianArray, Contraction, TensorArray, Shape;
-    Analysis Taylor2, SecondPartials, PartialIncrement, Gradient,
-    DirectionalDerivative, FrechetDerivative, Derivatives; LinearAlgebra
-    Symmetric, Semidefinite, DotProduct; Algebra MatrixTranspose,
-    MatrixRing, Matrix, FreeModule; Combinatorics ListSum; Reals Axioms,
-    Ring, Abs; Hierarchy Operations, Notations, Orders, List, FinSets;
-    HoTT Basics, Types, Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

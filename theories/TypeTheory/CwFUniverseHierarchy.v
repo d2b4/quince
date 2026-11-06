@@ -19,9 +19,6 @@
     2. Iterated lifts
 
     Layer: TypeTheory.
-    Dependencies: CwF, CwFUniverse; Categories Category, Functor,
-    Elements; Hierarchy Operations, Notations; HoTT Basics, Types,
-    Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -19,13 +19,6 @@
     2. The Frobenius norm and the layer class
 
     Layer: DeepLearning.
-    Dependencies: Learning SignAverage, RademacherSet, RademacherLinear;
-    DeepLearning Feedforward; Probability Expectation; Analysis Sqrt;
-    Topology InnerNorm; LinearAlgebra DotProduct, EuclideanNorm; Algebra
-    FreeModule, Matrix, MatrixRing; Combinatorics FiniteSum, FiniteSumRing,
-    ListSum; Reals Axioms, Derived, Ring, Inequalities, Abs, Completeness;
-    Numbers Linarith; Hierarchy FinSets, Notations; HoTT Basics, Types,
-    Truncations.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

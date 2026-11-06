@@ -20,8 +20,6 @@
     2. Projections
 
     Layer: TypeTheory.
-    Dependencies: CwF, CwFWeaken; Categories Category, Functor,
-    Elements; Hierarchy Operations, Notations; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

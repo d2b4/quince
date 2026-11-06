@@ -15,13 +15,6 @@
     2. Examples
 
     Layer: Statistics.
-    Dependencies: Probability StoneWeierstrass; Topology
-    FunctionAlgebra, CompactSubspace, CompactInterval, RealContinuous,
-    RealMetric, Compact, Metric, Space; Analysis CosPi, Pi, PolyFun,
-    TrigDerivative, TrigSeries, Continuity; Numbers Linarith; Reals
-    Axioms, Derived, Ring, Order, Inequalities, Abs, Dist; Hierarchy
-    Operations, Notations; HoTT Basics, Types, Truncations.Core,
-    ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

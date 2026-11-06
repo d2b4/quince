@@ -17,11 +17,6 @@
     4. Bumps
 
     Layer: Differential.
-    Dependencies: Chart, SmoothPlateau, ClosedBall, HalfSpace, HalfAtlas, HalfHull, HalfForm;
-    Topology Space, FilterLimit, Compact, Hausdorff; Analysis OpenVec, OpenSubsets; LinearAlgebra
-    DotProduct; Algebra FreeModule; Reals Axioms, Derived, Ring, Order, Inequalities; Numbers
-    Linarith; Hierarchy FinSets, Operations, Notations, Subsets; HoTT Basics, Types, Truncations,
-    ExcludedMiddle, Universes.TruncType.
 
     License: MIT (this repository's LICENSE). Original. *)
 

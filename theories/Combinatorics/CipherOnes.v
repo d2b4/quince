@@ -27,9 +27,6 @@
     4. The equations for [u] and [u′]
 
     Layer: Combinatorics.
-    Dependencies: Combinatorics NatPow, SparseCipher, DigitShift,
-    CipherMask, BaseDigits, BinaryMeet, NatDouble, NatNormalize; HoTT
-    Basics, Types, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

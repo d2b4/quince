@@ -13,9 +13,6 @@
     1. The plus construction of lex modalities
 
     Layer: SyntheticHomotopy.
-    Dependencies: ModalityMeet, LexModality, LexReflective,
-    SeparatedTypes; HoTT Basics, Types, Extensions, HFiber, Truncations,
-    Homotopy.NullHomotopy, Limits.Pullback, Modalities.Descent.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

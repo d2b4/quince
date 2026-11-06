@@ -20,15 +20,6 @@
     4. The pullback and the transformation law
 
     Layer: Differential.
-    Dependencies: CkOn, SmoothOn, SmoothLocal, SmoothSum, Forms, FormPartials,
-    FormSums, Pullback, ExtDeriv, PullbackExtDeriv, Chart, Atlas, SmoothMap,
-    ChartJacobian, ManifoldForm, ManifoldFormPullback, FormChart, SmoothForm;
-    Tensor IteratedPartialsOpen, Wedge; Analysis Derivatives, OpenVec,
-    OpenSubsets, PartialIncrement; Algebra Module, FreeModule, Matrix,
-    MatrixRing; Combinatorics ListSum, FiniteTypes, FiniteSum, FiniteClosure;
-    Topology Space; Reals Axioms, Ring; Hierarchy List, FinSets, Operations,
-    Notations, Subsets, Monoid, Ring; HoTT Basics, Types, Truncations, Spaces.Nat.Core,
-    ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

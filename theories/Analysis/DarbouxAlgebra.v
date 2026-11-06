@@ -14,9 +14,6 @@
     3. Concatenation and splitting
 
     Layer: Analysis.
-    Dependencies: Reals Axioms, Derived, Ring, Order, Inequalities; Analysis
-    DarbouxSums; Hierarchy Operations and Notations; HoTT Basics,
-    Types.
 
     License: MIT (this repository's LICENSE). *)
 

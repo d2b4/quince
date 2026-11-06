@@ -21,11 +21,6 @@
     2. The cohomology
 
     Layer: Differential.
-    Dependencies: StarContraction, DeRhamHomotopy, DeRham, ClosedForms, Forms, Pullback;
-    Analysis CylinderIntegral, RadialIntegral, OpenVec, OpenSubsets; Tensor Multilinear;
-    Algebra Module, FreeModule, Matrix, MatrixRing; Reals Axioms, Ring; Hierarchy
-    FinSets, Operations, Notations; HoTT Basics, Types, Truncations, ExcludedMiddle,
-    Spaces.Nat, Colimits.Quotient.
 
     License: MIT (this repository's LICENSE). Original. *)
 

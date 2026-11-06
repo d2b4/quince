@@ -19,9 +19,6 @@
     4. Uniqueness
 
     Layer: NumberTheory.
-    Dependencies: IntDivides; Algebra IdealGenerated,
-    Divisibility; Numbers Int, IntAbs, IntOrder; Hierarchy Operations,
-    Notations; HoTT Basics, Types, Truncations, Spaces.Nat, Spaces.Int.
 
     License: MIT (this repository's LICENSE). Original. *)
 

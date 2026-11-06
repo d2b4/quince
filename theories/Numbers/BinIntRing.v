@@ -11,9 +11,6 @@
     2. The commutative ring
 
     Layer: Numbers.
-    Dependencies: Pos, PosNumerals, BinInt, BinIntOps, BinIntLaws,
-    BinIntAssoc; Hierarchy Operations, Notations, Monoid, Ring; HoTT
-    Basics.
 
     License: MIT (this repository's LICENSE). Original. *)
 

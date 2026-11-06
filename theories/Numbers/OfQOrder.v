@@ -16,11 +16,6 @@
     4. The identity on [Q]; examples
 
     Layer: Numbers.
-    Dependencies: Int, IntRing, IntSign, Rationals,
-    RationalsField, RationalsOrder, RationalsOrderedField, OfInt, OfQ,
-    Hierarchy Operations, Notations, Orders,
-    OrderedRing, OrderedField, HoTT Basics, Types, Truncations,
-    Colimits.Quotient, Spaces.Int.
 
     License: MIT (this repository's LICENSE). Original. *)
 

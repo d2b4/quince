@@ -26,11 +26,6 @@
     3. Examples
 
     Layer: Logic.
-    Dependencies: Tripos, GenericPredicate, FamilyHyperdoctrine,
-    PowersetHyperdoctrine, Hyperdoctrine; Categories Category, Terminal,
-    BinProduct, Exponential; Hierarchy Operations, Notations, Orders,
-    LatticeOrder, Heyting, CompleteLattice, Subsets; HoTT Basics, Types,
-    Universes.TruncType.
 
     License: MIT (this repository's LICENSE). Original. *)
 

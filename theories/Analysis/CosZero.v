@@ -15,11 +15,6 @@
     2. The first zero
 
     Layer: Analysis.
-    Dependencies: Reals Axioms, Derived, Ring, Order, Inequalities; Analysis
-    Continuity, Derivatives, ExtremeValue, MeanValue, TaylorPoly,
-    IntermediateValue, MonotoneInverse, TrigSeries, TrigDerivative,
-    TrigIdentities; Numbers Linarith; Hierarchy Operations, Notations,
-    OrderedSquares; HoTT Basics, Types, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

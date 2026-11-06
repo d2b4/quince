@@ -17,12 +17,6 @@
     3. Mertens' theorem
 
     Layer: Analysis.
-    Dependencies: AbsoluteSeries; Reals Axioms, Derived,
-    Ring, Order, Inequalities,
-    Abs, AbsTriangle, Dist, Sum; Analysis Sequences, LimitAlgebra,
-    CauchyComplete, Series; Hierarchy Operations, Notations,
-    RangeSum; Numbers Linarith; HoTT Basics, Types, Truncations,
-    Spaces.Nat.
 
     License: MIT (this repository's LICENSE). *)
 

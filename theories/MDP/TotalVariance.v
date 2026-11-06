@@ -30,11 +30,6 @@
     3. Examples
 
     Layer: MDP.
-    Dependencies: Mdp, BellmanResidual, DiscountedTelescope, Pmf,
-    PmfExpectation, PmfVariance; Analysis Sqrt; Reals Axioms, Derived,
-    Ring, Order, Inequalities, Abs, AbsTriangle; Numbers Linarith;
-    Hierarchy Operations, Notations, Orders, OrderedSquares;
-    Combinatorics FiniteTypes; HoTT Basics.
 
     License: MIT (this repository's LICENSE). Original. *)
 

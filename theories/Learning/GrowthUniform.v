@@ -23,20 +23,6 @@
     2. Finite VC dimension and ERM
 
     Layer: Learning.
-    Dependencies: GrowthDeviation, GhostSignAverage, GhostSigns,
-    SymmetrisationGhost, SymmetrisationBlock, Symmetrisation, SignMassart,
-    SignAverage, VcDimension, SauerPolynomial, FiniteAgnostic; Probability
-    MarkovIntegral, FiniteLebesgue, Independence, IndependentSample,
-    Expectation, FiniteSpace, LebesgueExpectation, ProbabilityMeasure;
-    Analysis Exp, Ln, Sqrt, FiniteMax; Combinatorics PatternCount,
-    FiniteTypes, FiniteClosure, FiniteSum, FiniteSumTypes, FiniteSumRing,
-    ListSum; Measure SequenceSigma, MeasurableExtended, IntegrableFinite,
-    ExtendedSup, ExtendedSeries, IntegralScaling, IndicatorReal, Integrable,
-    MeasurableReal, Measure, MeasurableMap, Borel, SigmaGenerated,
-    SigmaAlgebra; Reals Axioms, Derived, Ring, Order, Inequalities, Abs,
-    AbsTriangle, Archimedean, Pow; Numbers Linarith; Hierarchy Operations,
-    Notations, HPropLattice, Subsets, RangeSum, FinSets, FinNat, Projective;
-    HoTT Basics, Types, Truncations, ExcludedMiddle, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

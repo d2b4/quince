@@ -25,9 +25,6 @@
     4. Examples
 
     Layer: Topology.
-    Dependencies: Space, Base, Interior, CompactProductTop, Filter, FilterLimit;
-    Hierarchy List, Operations, Notations, HPropLattice, Subsets, LatticeHom; HoTT
-    Basics, Types, Truncations, Universes.TruncType.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -24,9 +24,6 @@
     3. Comparison of fibres and cofibres
 
     Layer: SyntheticHomotopy.
-    Dependencies: SyntheticHomotopy Cofiber, BlakersMassey; HoTT Basics,
-    Types, HFiber, Colimits.Pushout, Limits.Pullback,
-    Truncations.Core, Truncations.Connectedness.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

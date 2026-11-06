@@ -22,10 +22,6 @@
     3. Examples
 
     Layer: Logic.
-    Dependencies: Subobject, SubobjectImage, SubobjectPullback,
-    RegularCategory, CoherentCategory; Categories Category, Iso,
-    MonicEpi, Equalizer, Terminal; Hierarchy Notations, Orders; HoTT Basics,
-    Types, Truncations.
 
     License: MIT (this repository's LICENSE). Original. *)
 

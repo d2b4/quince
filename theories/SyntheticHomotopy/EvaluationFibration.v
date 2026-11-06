@@ -16,8 +16,6 @@
     2. Examples
 
     Layer: SyntheticHomotopy.
-    Dependencies: SyntheticHomotopy Cover; HoTT Basics, Types,
-    Truncations.Core, Pointed.Core.
 
     License: BSD 2-clause; adapted from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

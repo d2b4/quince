@@ -17,10 +17,6 @@
     3. Proper integrals as improper ones
 
     Layer: Analysis.
-    Dependencies: Integral, IntegralLinear, IntegralAdditive, Improper,
-    ImproperLeft; Numbers Linarith; Reals Axioms, Derived, Ring, Order,
-    Inequalities, Dist, MinMax; Hierarchy Operations, Notations,
-    Orders; HoTT Basics, Types, Truncations.
 
     License: MIT (this repository's LICENSE). Original. *)
 

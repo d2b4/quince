@@ -20,10 +20,6 @@
     5. The outer product
 
     Layer: Tensor.
-    Dependencies: Shape; Algebra CRingTactic, CRingNormal, Bilinear,
-    MatrixTranspose, Matrix, FreeModule, ModuleHom, Module; Hierarchy
-    Operations, Notations, Monoid, Ring, List, FinSets; HoTT Basics,
-    Types, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

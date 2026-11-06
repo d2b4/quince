@@ -25,10 +25,6 @@
     4. Excluded middle is not derivable
 
     Layer: Logic.
-    Dependencies: Logic Syntax, NaturalDeduction, KripkeModel;
-    TypeTheory Binding, Substitution; Hierarchy Operations, Notations,
-    Orders, FinSets, FinSnoc, List, ListLength; HoTT Basics, Types,
-    Truncations.Core, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

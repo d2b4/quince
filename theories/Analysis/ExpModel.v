@@ -20,10 +20,6 @@
     4. The model
 
     Layer: Analysis.
-    Dependencies: ExpSeries, ExpBinomial, CauchyProduct, RatioTest,
-    TaylorPoly; Reals Axioms, Derived, Ring, Order, Inequalities, Pow, Sum;
-    Analysis Sequences, LimitOrder, Series; Hierarchy Operations,
-    Notations; HoTT Basics, Types, Truncations, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). *)
 

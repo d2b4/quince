@@ -28,9 +28,6 @@
     3. The functor precategory as a functor
 
     Layer: Categories.
-    Dependencies: Category, Functor, NaturalTransformation, FunctorCategory, Iso,
-    FullyFaithful, ProdCategory, CatPrecategory, FunctorPointwise, ExponentialCurry;
-    HoTT Basics, Types, Truncations.
 
     License: BSD 2-clause (Coq-HoTT); the notice is kept verbatim in
     docs/sources/licenses/Coq-HoTT.md. *)

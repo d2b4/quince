@@ -22,9 +22,6 @@
     3. Theorem 6.3
 
     Layer: Logic.
-    Dependencies: Hierarchy List; Combinatorics NatPrime, NatDouble, InfinitePrimes;
-    Logic DioLogic, Minsky, MinskySelfLoop, Fractran, MinskyFractran;
-    HoTT Basics, Types, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

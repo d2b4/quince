@@ -22,9 +22,6 @@
     3. Acyclic loop spaces
 
     Layer: SyntheticHomotopy.
-    Dependencies: Hierarchy Suspension; SyntheticHomotopy
-    SuspensionFunctor, PointedSusp; HoTT Basics, Types, Pointed.Core,
-    Pointed.Loops.
 
     License: MIT; adapted from agda-unimath, whose notice is kept
     verbatim in docs/sources/licenses/agda-unimath.md. *)

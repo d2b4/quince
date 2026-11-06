@@ -15,11 +15,6 @@
     3. The ring equivalence
 
     Layer: NumberTheory.
-    Dependencies: IntBezout, IntResidue, IntMod, IntModFinite, IntCRT;
-    Algebra QuotientGroup, RingHom, IdealGenerated, QuotientRing,
-    ProductRing, ChineseRemainder, Divisibility, CRingTactic; Numbers
-    Int; Hierarchy Operations, Notations, Monoid, Ring; HoTT Basics,
-    Types, Colimits.Quotient, Spaces.Nat, Spaces.Int.
 
     License: MIT (this repository's LICENSE). Original. *)
 

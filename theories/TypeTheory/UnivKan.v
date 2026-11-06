@@ -24,10 +24,6 @@
     2. The universe as a fibrant type
 
     Layer: TypeTheory.
-    Dependencies: UnivCodeSubst, UnivCompCap, FibUniverse, KanCwF,
-    CwF, KanStructure, KanFamily, PresheafPiData, CubeSieve,
-    CartesianCube; Categories Category, Functor, Presheaf, Yoneda;
-    HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -19,9 +19,6 @@
     2. Naturality in the context
 
     Layer: TypeTheory.
-    Dependencies: PresheafUniverse, PresheafTypes; Categories Category,
-    Functor, NaturalTransformation, FunctorCategory, Presheaf, Elements,
-    Yoneda; Hierarchy Operations, Notations; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

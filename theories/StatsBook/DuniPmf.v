@@ -6,8 +6,6 @@
     Source: StatProofBook P140 (duni-pmf), "Probability mass function of the discrete uniform distribution", Joram Soch, 2020-07-28,
     https://statproofbook.github.io/P/duni-pmf.
     Layer: StatsBook.
-    Dependencies: Hierarchy/RangeSum; Reals/Axioms, Ring, Order,
-    Inequalities, Sum; StatsBook/StatsLibPMF.
     License: CC BY-SA 4.0. This file is an adaptation (a formal proof of
     the stated theorem); see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)

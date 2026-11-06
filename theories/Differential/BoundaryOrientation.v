@@ -20,14 +20,6 @@
     3. The half-space and dimension zero
 
     Layer: Differential.
-    Dependencies: CkOn, C1On, Chart, Atlas, SmoothMap, ChartJacobian, VecInsert, VecPrepend, HalfSpace,
-    HalfJacobian, HalfJacobianTop, HalfAtlas, HalfBoundary, HalfOrientation, BoundaryChart,
-    BoundaryAtlas,
-    DetFirstRow, TransitionJacobian, Orientation; Tensor WedgeOne; Topology Space;
-    Analysis Derivatives, PartialIncrement, FunctionLimits; LinearAlgebra DotProduct,
-    Determinant; Algebra Module, FreeModule, Matrix; Reals Axioms, Derived, Ring, Order,
-    Inequalities, Abs, Dist, MinMax; Hierarchy FinSets, Operations, Notations, Subsets;
-    HoTT Basics, Types, Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

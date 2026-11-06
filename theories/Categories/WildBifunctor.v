@@ -33,9 +33,6 @@
     3. Equivalences and squares
 
     Layer: Categories.
-    Dependencies: Categories Category, WildCore, WildEquiv,
-    WildEquivFunctor, WildEquivInstances, WildProd, WildSquare; HoTT
-    Basics, Types.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

@@ -19,13 +19,6 @@
     2. The real value of a finite element
 
     Layer: Measure.
-    Dependencies: ExtendedArith, IntegralAdditive, Integral, SimpleStandard,
-    SimpleRep, SimpleIntegral, SimpleApproximation, SimpleFunction,
-    MeasurableReal, MeasurableExtended, ExtendedScaling, Measure,
-    SigmaAlgebra, MeasurableMap, ExtendedReal, ExtendedSup, ExtendedSeries;
-    Numbers Linarith; Reals Axioms, Derived, Ring, Order, Inequalities;
-    Hierarchy Operations, Notations, Orders; HoTT Basics, Types,
-    Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -20,8 +20,6 @@
     4. Examples
 
     Layer: Combinatorics.
-    Dependencies: ListSum, Hierarchy Operations, Notations, HoTT Basics,
-    Types, Truncations, Spaces.Nat, Spaces.Finite.
 
     License: MIT (this repository's LICENSE). Original. *)
 

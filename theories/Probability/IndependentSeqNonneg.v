@@ -19,17 +19,6 @@
     3. Products of non-negative variables
 
     Layer: Probability.
-    Dependencies: IndependentSeqSimple, IndependentNonneg,
-    IndependentSimple, Independence, LebesgueExpectation,
-    ProbabilityMeasure; Measure SimpleDense, ExtendedToReal,
-    ExtendedLimits, ExtendedIncreasing, IntegralLinear, Integrable,
-    IntegralScaling, IntegralAdditive, Integral, SimpleApproximation,
-    SimpleFunction, MeasurableExtended, MeasurableReal, Measure, ExtendedSeries,
-    ExtendedSup, ExtendedReal, Borel, MeasurableMap, SigmaAlgebra;
-    Analysis Sequences, LimitAlgebra, InfiniteProduct; Reals Axioms, Derived,
-    Ring, Order, Inequalities, Abs; Hierarchy Operations, Notations,
-    Orders, HPropLattice, Subsets, RangeSum; HoTT Basics,
-    Types, Truncations, ExcludedMiddle, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -17,8 +17,6 @@
     2. Their values
 
     Layer: Combinatorics.
-    Dependencies: Combinatorics BaseDigits, NatNormalize; HoTT Basics,
-    Types, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

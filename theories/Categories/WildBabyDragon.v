@@ -45,10 +45,6 @@
     3. The mono lemma
 
     Layer: Categories.
-    Dependencies: Hierarchy Operations, Notations, FinSets; Categories
-    Category, WildCore, WildGroupoid, WildBifunctor, WildEpiStable,
-    WildAbGroup0Gpd, WildAbEnriched, WildAbEpiStable, WildFourLemma;
-    HoTT Basics, Spaces.Nat.Core.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

@@ -7,10 +7,6 @@
     page's text, has no exceptional point; the fan is written here.
 
     Layer: Complex.
-    Dependencies: Complex CLimit, CDerivative, CSegment, CSegmentSplit,
-    CHalfBall, CGoursatVertex; Analysis Complex, ComplexModulus; Reals Axioms,
-    Derived, Ring, Order, MinMax; Algebra CRingTactic; Hierarchy Notations;
-    HoTT Basics, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). *)
 

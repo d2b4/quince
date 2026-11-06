@@ -20,13 +20,6 @@
     4. Examples
 
     Layer: MDP.
-    Dependencies: FiniteSelect, LinearTDMean, StationaryNorm, PmfSelect,
-    PmfFunctor, PmfExpectation, Pmf; Probability FiniteSpace;
-    LinearAlgebra DotProduct, EuclideanNorm; Analysis VectorBounds;
-    Combinatorics ListSum, FiniteSum, FiniteSumRing, FiniteTypes;
-    Numbers Linarith; Reals Axioms, Ring, Order, Inequalities, Abs;
-    Hierarchy Operations, Notations, Orders, OrderedSquares, FinSets;
-    HoTT Basics, Types, Truncations.
 
     License: MIT (this repository's LICENSE). Original. *)
 

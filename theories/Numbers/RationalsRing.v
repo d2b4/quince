@@ -16,9 +16,6 @@
     3. The instances; examples
 
     Layer: Numbers.
-    Dependencies: Rationals, Int, IntRing, Hierarchy Operations,
-    Notations, Monoid, Ring, HoTT Basics, Types, Truncations,
-    Colimits.Quotient, Spaces.Int.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

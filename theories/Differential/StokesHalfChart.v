@@ -27,13 +27,6 @@
     3. The theorem
 
     Layer: Differential.
-    Dependencies: StokesHalf, FormCutoff, SmoothPlateau, HalfExtDeriv, HalfSpace, Forms,
-    FormPartials, ExtDeriv, ExtDerivExpand, VecPrepend; Tensor IteratedPartialsOpen,
-    WedgeOne; Measure Borel, Integrable, IndicatorReal, VecSigma, LebesgueVec; Topology
-    RealMetric; Analysis Derivatives, OpenVec; LinearAlgebra DotProduct; Algebra
-    FreeModule; Combinatorics ListSum, FiniteSum; Numbers Linarith; Reals Axioms,
-    Derived, Ring; Hierarchy List, FinSets, Notations, Projective; HoTT Basics, Types,
-    Truncations.Core, ExcludedMiddle, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

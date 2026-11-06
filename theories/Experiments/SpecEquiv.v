@@ -15,8 +15,6 @@
     makes the move uniform in the property.
 
     Layer: Experiments.
-    Dependencies: Reals Axioms, Ring; Hierarchy Operations, Notations;
-    HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

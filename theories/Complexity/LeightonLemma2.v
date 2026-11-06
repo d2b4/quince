@@ -15,10 +15,6 @@
     section 1 of [Complexity/AkraBazziPerturbed] (S18-8).
 
     Layer: Complexity.
-    Dependencies: Complexity LeightonLemma; Analysis Rpower, Integral,
-    IntegralLinear; Numbers Linarith; Reals Axioms, Derived, Ring,
-    Order, Inequalities, MinMax; Hierarchy Operations, Notations; HoTT
-    Basics, Types; Stdlib Setoid, Morphisms, Ring, Field.
 
     License: MIT (this repository's LICENSE). *)
 

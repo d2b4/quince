@@ -24,9 +24,6 @@
     3. The initial-object lemma
 
     Layer: Categories.
-    Dependencies: Category, Diagram, Equalizer, Terminal; Combinatorics
-    Graph; Hierarchy Operations, Notations; HoTT Basics, Types,
-    Truncations.
 
     License: MIT (this repository's LICENSE). Original. *)
 

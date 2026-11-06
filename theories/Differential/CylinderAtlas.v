@@ -22,13 +22,6 @@
     6. Examples
 
     Layer: Differential.
-    Dependencies: Atlas, Chart, CkOn, SmoothMap, SmoothOn, ClosedBall; Analysis
-    Sequences, CylinderIntegral, OpenSubsets, OpenVec, ProductDivergent; Topology
-    FilterLimit, Interior, Metric, ProductTopology, RealMetric, Space; LinearAlgebra
-    DotProduct, EuclideanNorm; Algebra FreeModule; Numbers Linarith; Reals Axioms,
-    Derived, Dist, Abs, AbsTriangle, Inequalities, Order, Ring; Hierarchy FinSets,
-    Operations, Notations, Subsets; HoTT Basics, Types, Truncations, ExcludedMiddle,
-    Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

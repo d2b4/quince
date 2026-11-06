@@ -18,14 +18,6 @@
     4. Reciprocals
 
     Layer: Numbers.
-    Dependencies: Locator, LocatorBounds, Int, Rationals, RationalsField,
-    RationalsOrder, RationalsOrderedField, RationalsMinMax,
-    RationalsConstructive, RationalsTactic, QPos, OfQConstructive,
-    ConstructiveReals, Linarith; Hierarchy Operations, Notations,
-    Orders, Apartness, Monoid, Group, Ring, ApartRing, Field,
-    ConstructiveField, PseudoOrder, PseudoOrderedRing, LatticeOfOrder,
-    ConstructiveOrderedField, OrderedRing, OrderedField; HoTT Basics,
-    Types, Truncations.
 
     License: BSD 2-clause (Coq-HoTT); the notice is kept verbatim in
     docs/sources/licenses/Coq-HoTT.md. *)

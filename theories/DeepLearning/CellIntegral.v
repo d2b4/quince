@@ -20,11 +20,6 @@
     2. Counting the cells
 
     Layer: DeepLearning.
-    Dependencies: DeepLearning DepthSeparation, PiecewiseLinear;
-    Analysis IntegralAdditive, Integral, DarbouxSums; Reals Axioms,
-    Derived, Ring, Order, Inequalities, Abs, Pow, Archimedean; Numbers
-    Linarith; Hierarchy List, ListLength, Operations, Notations; HoTT
-    Basics, Types, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

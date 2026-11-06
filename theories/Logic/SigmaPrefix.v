@@ -16,10 +16,6 @@
     2. Lemma 32
 
     Layer: Logic.
-    Dependencies: Logic RobinsonMerge, RobinsonBounded, RobinsonOpen,
-    RobinsonChurch, Robinson, NdNegation, Syntax, NaturalDeduction;
-    TypeTheory Binding, Substitution; Hierarchy FinSets, List; HoTT
-    Basics, Types, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

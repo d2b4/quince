@@ -9,7 +9,6 @@
     constructors [Zneg], [Z0], [Zpos].
 
     Layer: Numbers.
-    Dependencies: Pos, PosOps, PosLaws, BinInt, BinIntOps; HoTT Basics.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

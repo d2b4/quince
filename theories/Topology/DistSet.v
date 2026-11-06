@@ -28,10 +28,6 @@
     4. Zero exactly on a closed subset
 
     Layer: Topology.
-    Dependencies: Space, Compact, Metric, RealMetric, RealContinuous;
-    Analysis IntervalCover; Numbers Linarith; Reals Axioms, Derived, Order, Inequalities, Abs,
-    Dist, Completeness; Hierarchy Operations, Notations, Subsets; HoTT Basics,
-    Types, Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

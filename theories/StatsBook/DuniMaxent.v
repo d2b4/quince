@@ -6,8 +6,6 @@
     Source: StatProofBook P411 (duni-maxent), "Discrete uniform distribution maximizes entropy for finite support", Joram Soch, 2023-08-18,
     https://statproofbook.github.io/P/duni-maxent.
     Layer: StatsBook.
-    Dependencies: Reals/Axioms, Derived, Ring, Order, Inequalities, Sum;
-    Analysis/Ln; StatsBook/StatsLibEntropy, DuniPmf, DuniEnt.
     License: CC BY-SA 4.0. This file is an adaptation (a formal proof of
     the stated theorem); see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)

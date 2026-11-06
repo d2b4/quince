@@ -19,9 +19,6 @@
     2. The short five lemma
 
     Layer: Categories.
-    Dependencies: Category, Iso, ZeroObject, MonicEpi, Preadditive,
-    Additive, Abelian, Exact, ShortExact, FourLemma; Hierarchy
-    Operations, Notations; HoTT Basics, Types.
 
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)

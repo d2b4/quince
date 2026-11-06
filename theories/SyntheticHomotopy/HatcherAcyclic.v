@@ -41,9 +41,6 @@
     3. Hatcher's acyclic type is acyclic
 
     Layer: SyntheticHomotopy.
-    Dependencies: Hierarchy Suspension; SyntheticHomotopy
-    SuspensionFunctor, Acyclic, HatcherStructure, PointedSusp;
-    Algebra/OoGroup; HoTT Basics, Types, Pointed.Core, Pointed.Loops.
 
     License: MIT; adapted from agda-unimath, whose notice is kept
     verbatim in docs/sources/licenses/agda-unimath.md. *)

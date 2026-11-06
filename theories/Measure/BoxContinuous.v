@@ -24,16 +24,6 @@
     4. Examples
 
     Layer: Measure.
-    Dependencies: IteratedVec, LebesgueVec, VecGrid, VecSigma,
-    LebesgueContinuous, LebesgueRiemann, LebesgueBorel, IndicatorReal,
-    IntegralLinear, Integrable, Measure, MeasurableReal, MeasurableMap,
-    Borel, SigmaAlgebra, ExtendedReal, ExtendedSeries; Topology Space, Metric, MetricLimit,
-    RealMetric, SupMetric, Compact, MetricCompact, CompactInterval,
-    CompactBox; Analysis Continuity, Integral, IntegralContinuous;
-    Numbers Linarith; Reals Axioms, Derived, Ring, Order, Inequalities,
-    Abs, Dist; Combinatorics FiniteTypes; Hierarchy Fin, Operations,
-    Notations, Orders, Subsets, Projective; HoTT Basics, Types,
-    Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

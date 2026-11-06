@@ -17,7 +17,6 @@
     3. Choosing the first radius
 
     Layer: Complex/ (above Analysis/).
-    Dependencies: Complex/CRoot.
 
     License: MIT (this repository's LICENSE). *)
 

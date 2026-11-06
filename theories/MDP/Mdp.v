@@ -41,12 +41,6 @@
     4. Examples
 
     Layer: MDP.
-    Dependencies: Pmf, PmfFunctor, PmfExpectation, PmfSeries; Analysis
-    Sequences, LimitAlgebra, Series, AbsoluteSeries, GeometricSeries,
-    FiniteMax; Reals Axioms, Ring, Order, Inequalities, Abs,
-    AbsTriangle, Pow, Sum; Numbers Linarith; Hierarchy Operations,
-    Notations, Orders, FinSets; Combinatorics FiniteTypes; HoTT Basics,
-    Types, Spaces.Nat.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)

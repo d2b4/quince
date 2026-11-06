@@ -24,8 +24,6 @@
     3. The step-indexed evaluator
 
     Layer: Logic.
-    Dependencies: Hierarchy FinSets, FinSnoc; HoTT Basics, Types,
-    Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

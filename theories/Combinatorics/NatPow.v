@@ -18,7 +18,6 @@
     2. Base two
 
     Layer: Combinatorics.
-    Dependencies: HoTT Basics, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

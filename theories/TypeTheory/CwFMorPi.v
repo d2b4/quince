@@ -18,8 +18,6 @@
     2. Π-types
 
     Layer: TypeTheory.
-    Dependencies: CwF, CwFPi, CwFMorphism; Categories Category, Functor,
-    Elements; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

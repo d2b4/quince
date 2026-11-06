@@ -15,12 +15,6 @@
     1. Continuity for the sup metric
 
     Layer: Topology.
-    Dependencies: EuclideanCompact, InnerNorm, SupMetric, RealMetric,
-    MetricLimit, Metric, Space; Analysis ContinuousPartials,
-    PartialIncrement, ContinuityVec, FrechetDerivative, OpenVec; LinearAlgebra DotProduct; Algebra
-    FreeModule; Combinatorics FiniteTypes; Reals Axioms, Derived, Ring,
-    Inequalities, Abs, AbsTriangle, Dist; Hierarchy FinSets, Operations, Notations;
-    HoTT Basics, Types, Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

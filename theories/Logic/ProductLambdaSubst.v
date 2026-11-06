@@ -21,8 +21,6 @@
     4. Instantiating the last variable
 
     Layer: Logic.
-    Dependencies: ProductLambda; TypeTheory FreeSCwF; Hierarchy List;
-    HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

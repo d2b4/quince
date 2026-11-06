@@ -25,13 +25,6 @@
        functionals
 
     Layer: Differential.
-    Dependencies: Differential WeakLimit, DirectMethod; Topology
-    Metric, Compact, InnerNorm, Hilbert, RealContinuous, MetricClosed,
-    NearestPoint, NearestExists, Baire; LinearAlgebra InnerProduct; Algebra
-    Module, Convex; Analysis Sequences; Numbers Linarith; Reals Axioms,
-    Derived, Ring, Order, Inequalities, Abs, Dist; Hierarchy Operations,
-    Notations, OrderedRing, Projective, HPropLattice, Subsets; HoTT
-    Basics, Types, Truncations.Core, Spaces.Nat.Core, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

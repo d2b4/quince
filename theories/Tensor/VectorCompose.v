@@ -18,11 +18,6 @@
     The sections continue Tensor/VectorJacobian's numbering.
 
     Layer: Tensor.
-    Dependencies: VectorJacobian, VectorBackprop, Backprop; Analysis
-    GradientProduct, Gradient; LinearAlgebra DotProduct; Algebra
-    MatrixRing, Matrix, FreeModule, Module; Combinatorics ListSum,
-    FiniteSum; Reals Axioms, Ring; Hierarchy Operations, Notations,
-    FinSets; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

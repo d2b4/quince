@@ -1,4 +1,4 @@
 (** An adapted fixture.
-    Layer: Analysis. Dependencies: none.
+    Layer: Analysis.
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)

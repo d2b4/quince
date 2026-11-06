@@ -16,11 +16,6 @@
     2. Application and restriction along the law
 
     Layer: TypeTheory.
-    Dependencies: CwF, PresheafTypes, PresheafTerms, PresheafCwF,
-    PresheafPiData, PresheafPi, CartesianCube, CubeSieve, KanPiApp,
-    PresheafCofType, PresheafPartialMap, PresheafPartialSubst;
-    Categories Category, Functor, NaturalTransformation, Presheaf,
-    Elements, Yoneda; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

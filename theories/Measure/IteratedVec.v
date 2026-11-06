@@ -19,13 +19,6 @@
     3. Examples
 
     Layer: Measure.
-    Dependencies: LebesgueVec, VecSigma, ChangeOfVariables, Tonelli,
-    Fubini, ProductMeasure, ProductSigmaFinite, LebesgueBorel,
-    Integrable, Integral, Measure, ProductSigma, MeasurableMap, Borel,
-    SigmaAlgebra, ExtendedReal, ExtendedSeries, MeasurableExtended;
-    Topology CompactInterval, CompactBox; LinearAlgebra PermSum; Reals
-    Axioms, Derived, Ring, Inequalities; Hierarchy Fin, Operations, Notations,
-    Projective; HoTT Basics, Types, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

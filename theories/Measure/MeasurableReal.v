@@ -19,13 +19,6 @@
     3. Sums and products
 
     Layer: Measure.
-    Dependencies: SigmaAlgebra, SigmaGenerated, Borel, MeasurableMap,
-    IntervalLength, RealGrid, RealDense; Topology Space, RealMetric;
-    Analysis Sequences, Continuity; Numbers Linarith; Reals Axioms, Derived,
-    Ring, Order, Inequalities, Archimedean, Dist, MinMax; Hierarchy
-    Operations, Notations, Orders, RangeSum, HPropLattice,
-    CompleteLattice, Subsets; HoTT Basics, Types, Truncations,
-    Spaces.Nat.Core, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

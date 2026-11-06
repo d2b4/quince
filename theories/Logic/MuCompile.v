@@ -28,9 +28,6 @@
     3. Constants, zero, successor and projections
 
     Layer: Logic.
-    Dependencies: Hierarchy List, ListLength, Update, FinSets, FinNat;
-    Combinatorics GraphPaths; Logic Minsky, MinskyGadgets, MuRecursive;
-    HoTT Basics, Types, Truncations.Core, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

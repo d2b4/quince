@@ -14,10 +14,6 @@
     types" (1997), Theorem 3.35, as [CwFSound] does.
 
     Layer: TypeTheory.
-    Dependencies: CwF, CwFUniverseStr, CwFUnit, CwFIdentity, CwFPi, CwFSigma, CwFWeaken,
-    NaturalModelCwF, CwFCalculus, CwFTelescope, CwFInterp, CwFSound,
-    CwFSoundSub, CwFSoundPi, CwFValueSigma; Categories Category, Functor, Elements;
-    HoTT Basics, Types, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

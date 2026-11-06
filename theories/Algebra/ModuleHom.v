@@ -16,8 +16,6 @@
     2. Identities, composites and inverses
 
     Layer: Algebra.
-    Dependencies: GroupHom, Module; Hierarchy Operations, Notations,
-    Monoid, Ring; HoTT Basics, Types.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

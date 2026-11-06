@@ -19,12 +19,6 @@
     4. Primitives at the left end
 
     Layer: Analysis.
-    Dependencies: Exp, ExpDerivative, Ln, LnDerivative, Rpower,
-    RealPower, PowerContinuity, Continuity, Derivatives, Integral,
-    IntegralContinuous, ExtremeValue, FTC, ImproperLeft; Numbers
-    Linarith; Reals Axioms, Derived, Ring, Order, Inequalities, Abs, Dist;
-    Hierarchy Operations, Notations, Orders; HoTT Basics, Types,
-    Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -28,13 +28,6 @@
     3. Reaching a value
 
     Layer: Statistics.
-    Dependencies: Probability ProbabilityMeasure, LebesgueExpectation,
-    MarkovIntegral; Measure SigmaAlgebra, MeasurableMap, Borel,
-    MeasurableReal, Integrable, IndicatorReal; Analysis Exp, Continuity,
-    Reciprocal, ExtremeValue, IntermediateValue; Statistics CramerUpper,
-    CramerTilt; Numbers Linarith; Reals Axioms, Derived, Ring, Order,
-    Inequalities, Abs, AbsTriangle, MinMax, Dist; Hierarchy Operations,
-    Notations; HoTT Basics, Types, Truncations.Core, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

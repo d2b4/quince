@@ -32,10 +32,6 @@
     4. The tests are Diophantine
 
     Layer: Logic.
-    Dependencies: Combinatorics NatPow, SparseCipher, CipherMask,
-    CipherCode, CipherNat; Logic DioLogic, DioFun, DioPell, DioPow, DioMeet,
-    DioElem, DioCipher, DioCipherCode; Hierarchy List; HoTT Basics, Types,
-    Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

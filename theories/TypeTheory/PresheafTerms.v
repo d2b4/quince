@@ -17,9 +17,6 @@
     2. The functor of terms
 
     Layer: TypeTheory.
-    Dependencies: PresheafTypes; Categories Category, Functor,
-    NaturalTransformation, Presheaf, Elements; Hierarchy Operations,
-    Notations; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

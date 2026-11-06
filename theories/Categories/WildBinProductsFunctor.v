@@ -19,9 +19,6 @@
     2. Pairing against the bifunctor's actions
 
     Layer: Categories.
-    Dependencies: Categories Category, WildCore, WildProd, WildPiSigma,
-    WildBifunctor, WildBifunctorCompose, WildProducts, WildBinProducts;
-    HoTT Basics, Types.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

@@ -19,10 +19,6 @@
     2. Codes along a substitution
 
     Layer: TypeTheory.
-    Dependencies: FibCodeDecode, FibCode, FibDecode, FibUniverse,
-    KanCwF, KanSubst, KanStructure, PresheafCwF, PresheafTypes, CwF,
-    CartesianCube; Categories Category, Functor, NaturalTransformation,
-    Presheaf, Elements; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

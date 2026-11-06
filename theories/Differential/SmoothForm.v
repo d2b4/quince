@@ -23,15 +23,6 @@
     5. The Jacobian and the pullback
 
     Layer: Differential.
-    Dependencies: CkOn, SmoothOn, SmoothLocal, SmoothSum, Forms, Pullback,
-    Chart, Atlas, SmoothMap, ChartDerivation, ChartJacobian, ManifoldForm,
-    ManifoldFormPullback, FormChart; Tensor Multilinear, Alternating,
-    MultilinearExpand, Wedge; Analysis OpenVec, OpenSubsets, PartialIncrement;
-    Algebra Module, FreeModule, Matrix, MatrixRing; Combinatorics ListSum,
-    FiniteType, FiniteTypes, FiniteClosure,
-    FiniteSum; LinearAlgebra PermSum; Topology Space; Reals Axioms, Ring;
-    Hierarchy FinSets, Operations, Notations, Subsets, Monoid; HoTT Basics, Types,
-    Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

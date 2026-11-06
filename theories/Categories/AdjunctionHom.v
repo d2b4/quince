@@ -22,8 +22,6 @@
     4. The two forms are equivalent
 
     Layer: Categories.
-    Dependencies: Category, Functor, NaturalTransformation, Adjunction, AdjunctionPath;
-    HoTT Basics, Types.
 
     License: BSD 2-clause (Coq-HoTT); the notice is kept verbatim in
     docs/sources/licenses/Coq-HoTT.md. *)

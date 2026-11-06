@@ -19,10 +19,6 @@
     2. Derivability from an enumerable theory
 
     Layer: Logic.
-    Dependencies: Logic Syntax, NaturalDeduction, ContextIncl,
-    TarskiSound, SyntheticComputability, FormEnum, FormDec, NdCheck;
-    Combinatorics Maybe; Hierarchy FinSets, List, DiagonalSum; HoTT
-    Basics, Types, Truncations.Core, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -34,14 +34,6 @@
     4. Examples
 
     Layer: DeepLearning.
-    Dependencies: Analysis Exp; DeepLearning MaxMargin, MaxMarginKKT,
-    MaxMarginDual, MaxMarginStage, MaxMarginStep, BlockProjection,
-    ExpSystem, ExpSystemExists, LogisticSeparable; LinearAlgebra
-    DotProduct, VectorSpace, OrthogonalProjection; Algebra Subgroup,
-    Module, Submodule, FreeModule, FreeModuleRec; Combinatorics ListSum,
-    FinSubsets, FinSubsetEnum; Reals Axioms, Derived, Ring, Order,
-    Inequalities; Numbers Linarith; Hierarchy FinSets, Operations,
-    Notations; HoTT Basics, Types, Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

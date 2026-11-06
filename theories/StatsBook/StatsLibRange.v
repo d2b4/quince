@@ -7,9 +7,6 @@
     Source: StatProofBook, definitions shared by the two-way ANOVA
     proofs in this directory (P372, P379); no single page.
     Layer: StatsBook.
-    Dependencies: Hierarchy/RangeSum; Combinatorics/ListSum;
-    StatsBook/StatsLibList; Reals/Axioms, Ring, Order,
-    Inequalities.
     License: CC BY-SA 4.0. This file is an adaptation (a formal proof of
     the stated theorem); see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)

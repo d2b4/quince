@@ -13,7 +13,6 @@
     3. The root of a prime
 
     Layer: NumberTheory.
-    Dependencies: HoTT Basics, Types, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

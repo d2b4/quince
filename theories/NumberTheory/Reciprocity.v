@@ -18,12 +18,6 @@
     2. The law
 
     Layer: NumberTheory.
-    Dependencies: Eisenstein, FloorSum, GaussFold, Legendre,
-    LegendreEuler, IntDivides, PrimeDivides, IntMod; Algebra
-    IdealGenerated, CRingTactic; Combinatorics PrimeDividesPrime;
-    Numbers Nat, Int, IntAbs; Hierarchy
-    Operations, Notations, Monoid, Ring, Power; HoTT Basics, Types,
-    Spaces.Nat, Spaces.Int.
 
     License: MIT (this repository's LICENSE). Original. *)
 

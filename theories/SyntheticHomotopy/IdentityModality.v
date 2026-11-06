@@ -9,8 +9,6 @@
     outside the closed core of Coq-HoTT (docs/standards/kernel.md).
 
     Layer: SyntheticHomotopy.
-    Dependencies: HoTT Basics, Types, Modalities.Modality,
-    Modalities.Accessible.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

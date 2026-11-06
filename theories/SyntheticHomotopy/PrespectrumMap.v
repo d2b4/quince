@@ -28,9 +28,6 @@
     4. Levelwise equivalences
 
     Layer: SyntheticHomotopy.
-    Dependencies: Hierarchy Suspension; SyntheticHomotopy
-    SuspensionFunctor, Spectrum, LoopsFunctor, PointedSusp,
-    LoopSuspAdjoint; HoTT Basics, Types, Pointed (Core, Loops, pEquiv).
 
     License: MIT; adapted from agda-unimath, whose notice is kept
     verbatim in docs/sources/licenses/agda-unimath.md. *)

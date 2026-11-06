@@ -108,6 +108,9 @@ maintain status columns. Pitfalls met while proving are in
   audit. Stopped by `timeout`, it starts again from its first part, so two
   bounded runs of 570 s and 280 s made no progress on it; `scripts/verify.py`
   then finished in 442 s. Not yet found why the rule runs.
+  `dune build -j3 @@theories/default` builds only the library, skipping the
+  audit: on 2026-11-06 it rebuilt all of `theories/` in five runs of up to
+  590 s under the 6 GB cap, where the plain build and `-j8` were killed.
 - 2026-10-23: `make verify`'s `dune build -j8` was killed (signal KILL)
   under a session memory cap when an import change to
   `Combinatorics/FiniteSum` rebuilt most of the library; `dune build -j3`

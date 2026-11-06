@@ -8,9 +8,6 @@
     name; nothing is copied.
 
     Layer: Analysis.
-    Dependencies: Sequences, LimitAlgebra, Series, PowLimit, Reals
-    Axioms, Ring, Order, Inequalities, Abs, Pow, Sum, Hierarchy
-    Operations and Notations, HoTT Basics, Types, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). *)
 

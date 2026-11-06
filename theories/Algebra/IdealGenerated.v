@@ -20,9 +20,6 @@
     3. Principal ideals
 
     Layer: Algebra.
-    Dependencies: GroupHom, Subgroup, SubgroupGenerated, Ideal;
-    Hierarchy Operations, Notations, Monoid, Ring; HoTT Basics, Types,
-    Truncations.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

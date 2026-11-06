@@ -16,8 +16,6 @@
     3. Examples
 
     Layer: Combinatorics.
-    Dependencies: Combinatorics FiniteType; Hierarchy Fin; HoTT Basics,
-    Types, Truncations.Core, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). *)
 

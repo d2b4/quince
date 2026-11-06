@@ -19,10 +19,6 @@
     2. Terms up to conversion
 
     Layer: Logic.
-    Dependencies: ProductLambda, ProductLambdaSubst, ProductConversion,
-    ProductLambdaQuot, ProductInterp; TypeTheory FreeSCwF; Categories
-    Category, BinProduct, Exponential, CartesianClosed; Hierarchy List;
-    HoTT Basics, Types, Colimits.Quotient.
 
     License: MIT (this repository's LICENSE). Original. *)
 

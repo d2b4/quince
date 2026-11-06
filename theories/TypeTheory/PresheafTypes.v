@@ -24,9 +24,6 @@
     3. The presheaf of types
 
     Layer: TypeTheory.
-    Dependencies: Categories Category, Functor, NaturalTransformation,
-    FunctorCategory, Presheaf, Elements; Hierarchy Operations,
-    Notations; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -21,10 +21,6 @@
     3. The derived series under homomorphisms
 
     Layer: Algebra.
-    Dependencies: Commutator, GroupHom, Subgroup, NormalSubgroup,
-    SubgroupGenerated, CommutatorSubgroup; Hierarchy Operations,
-    Notations, Monoid, AlgebraStructures; HoTT Basics, Types,
-    Truncations.
 
     License: MIT (this repository's LICENSE). Original. *)
 

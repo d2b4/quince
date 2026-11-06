@@ -14,11 +14,6 @@
     2. The Π-structure
 
     Layer: TypeTheory.
-    Dependencies: CwF, CwFWeaken, CwFPi, PresheafTypes, PresheafTerms,
-    PresheafCwF, PresheafLift, PresheafPiData, PresheafPi,
-    PresheafPiSubst, PresheafPiLam; Categories Category, Functor,
-    NaturalTransformation, Presheaf, Elements, Yoneda; Hierarchy
-    Operations, Notations; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

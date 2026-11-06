@@ -22,13 +22,6 @@
     2. Measurability
 
     Layer: MDP.
-    Dependencies: MDP TsitsiklisNorm; Measure MeasurableReal,
-    MeasurableMap, Borel, SigmaAlgebra; Topology Space, RealMetric;
-    Numbers Linarith; Reals Axioms, Derived, Ring, Order, Inequalities,
-    Abs, AbsTriangle, Archimedean, MinMax; Hierarchy Operations,
-    Notations, Orders, DecField, FinInduction, FinNat, FinSeq, FinSets;
-    Combinatorics FiniteTypes; HoTT Basics, Types, Truncations,
-    ExcludedMiddle.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)

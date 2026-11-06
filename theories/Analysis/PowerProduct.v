@@ -26,10 +26,6 @@
     3. Exponential bounds
 
     Layer: Analysis.
-    Dependencies: ProductBounds, ProductDivergent, InfiniteProduct, Exp;
-    Numbers Linarith; Reals Axioms, Derived, Ring, Order, Inequalities, Pow;
-    Hierarchy Operations, Notations, RangeSum; HoTT Basics,
-    Types.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)

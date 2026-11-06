@@ -18,10 +18,6 @@
     2. Pointed maps into a coherent H-space
 
     Layer: SyntheticHomotopy.
-    Dependencies: Quince Hierarchy PointedForallFunctor,
-    Operations, Notations;
-    SyntheticHomotopy HSpace, HSpaceCoherent; HoTT Basics, Types,
-    Pointed.Core.
 
     License: BSD 2-clause; adapted from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

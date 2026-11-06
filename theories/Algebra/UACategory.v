@@ -20,8 +20,6 @@
     3. Univalence
 
     Layer: Algebra.
-    Dependencies: UAlgebra, UAHom, UASubalgebra, UAIsomorphic;
-    Categories Category, Iso, Univalent; HoTT Basics, Types.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

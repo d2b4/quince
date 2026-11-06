@@ -14,9 +14,6 @@
     4. The supremum computes the least fixpoint
 
     Layer: OrderTheory.
-    Dependencies: DirectedSets, DCPOs, ScottContinuous,
-    ScottContinuousMaps, ProductDCPO, ExponentialDCPO, LeastFixpoint,
-    HoTT Basics, Types, Truncations.
 
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)

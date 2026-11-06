@@ -20,12 +20,6 @@
     3. The substitution law
 
     Layer: TypeTheory.
-    Dependencies: CwF, PresheafTypes, PresheafCwF, PresheafPiData,
-    CartesianCube, CubeSieve, KanPiApp, PresheafUniverse,
-    PresheafCofType, PresheafPartialMap, PresheafGlueFibre,
-    PresheafGlueAction, PresheafPartialSubst, PresheafPartialMapSubst;
-    Categories Category, Functor, NaturalTransformation, Presheaf,
-    Elements, Yoneda; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -11,9 +11,6 @@
     1. Sums and dot products over two blocks
 
     Layer: LinearAlgebra.
-    Dependencies: LinearAlgebra DotProduct; Algebra FreeModule,
-    CRingTactic; Combinatorics ListSum; Hierarchy Operations, Notations,
-    Monoid, Ring, FinSets, FinBlocks; HoTT Basics, Types, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

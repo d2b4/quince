@@ -19,10 +19,6 @@
     3. Examples
 
     Layer: Analysis.
-    Dependencies: Reals Axioms, Ring, Order, Inequalities; Analysis
-    Continuity, Derivatives, ChainRule, ExtremeValue, Integral,
-    IntegralContinuous, IntegralLinear, Primitive, FTC; Hierarchy
-    Operations and Notations; HoTT Basics, Types, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). *)
 

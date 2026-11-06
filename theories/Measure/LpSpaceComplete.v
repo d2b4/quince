@@ -22,13 +22,6 @@
     2. [L∞] is complete
 
     Layer: Measure.
-    Dependencies: LpSpace, LpComplete, LinfSpace, LinfComplete,
-    LpIntegrable, LinfIntegrable, EssentialSup, MeasurableReal, Measure,
-    Borel, MeasurableMap, SigmaAlgebra, ExtendedReal; Topology Metric,
-    MetricLimit, CompleteMetric; Analysis Sequences; Numbers Linarith;
-    Reals Axioms, Order, Inequalities; Hierarchy Operations, Notations,
-    Orders, Projective; HoTT Basics, Types, Truncations, ExcludedMiddle,
-    Colimits.Quotient.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)

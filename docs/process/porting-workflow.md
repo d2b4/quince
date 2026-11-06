@@ -11,7 +11,7 @@ For one file from an already-selected source.
 2. **Write the header first.** Create `theories/<Subject>/<Name>.v`
    starting with the docstring described in
    `docs/standards/file-layout.md`: content, source (module, author,
-   identifier), layer, dependencies, and a `License:` line. dune picks
+   identifier), layer, and a `License:` line. dune picks
    the file up; `_CoqProject` lists no files.
 
 3. **Land on the hierarchy.** Before writing a definition, find the

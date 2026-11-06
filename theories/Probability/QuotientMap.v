@@ -28,17 +28,6 @@
     3. Examples
 
     Layer: Probability.
-    Dependencies: Probability QuotientDensity, Independence,
-    LebesgueExpectation, ProbabilityMeasure; Measure Tonelli, LebesgueVec,
-    ProductMeasure, ProductSigma, WithDensity, MeasureAgree,
-    ChangeOfVariables, Integral, IntegralAdditive, IntegralScaling,
-    Integrable, IndicatorReal, SimpleIntegral, ExtendedSets,
-    MeasurableExtended, MeasurableReal, MeasurableConst, MeasurableMap,
-    Measure, LebesgueBorel, ExtendedArith, ExtendedReal, ExtendedSeries,
-    Borel, SigmaAlgebra; Reals Axioms, Derived, Ring, Order,
-    Inequalities; Hierarchy Operations, Notations,
-    HPropLattice, Subsets, Projective; HoTT Basics, Types,
-    ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

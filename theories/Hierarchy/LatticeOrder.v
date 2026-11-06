@@ -15,8 +15,6 @@
     4. Equivalent characterisations of the order
 
     Layer: Hierarchy.
-    Dependencies: Lattice, Orders, Operations, Notations, HoTT Basics,
-    Types.
 
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)

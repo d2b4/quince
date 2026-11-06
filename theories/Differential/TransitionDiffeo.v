@@ -14,10 +14,6 @@
     2. The diffeomorphism
 
     Layer: Differential.
-    Dependencies: CkOn, CkOnCompose, SmoothOn, Chart, Atlas, SmoothMap, ChartJacobian,
-    SmoothForm, TransitionJacobian, C1Diffeo; Analysis ContinuityVec, FrechetDerivative,
-    OpenVec, OpenSubsets; Topology Space; Algebra FreeModule, Matrix, MatrixRing; Reals Axioms; Hierarchy FinSets,
-    Operations, Notations, Subsets; HoTT Basics, Types, Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

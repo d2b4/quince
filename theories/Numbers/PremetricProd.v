@@ -28,11 +28,6 @@
        completeness
 
     Layer: Numbers.
-    Dependencies: QPos, Premetric, PremetricQ and Int (for the
-    examples), Rationals, RationalsRing,
-    RationalsField, RationalsOrder, RationalsTactic, RationalsMinMax;
-    Hierarchy Operations, Notations, Orders; HoTT Basics, Types,
-    Truncations; Stdlib Setoid, Field.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

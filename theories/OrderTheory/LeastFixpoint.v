@@ -14,9 +14,6 @@
     3. The pointed DCPO of fixpoints [fixpoint_pdcpo]
 
     Layer: OrderTheory.
-    Dependencies: DirectedSets, DCPOs, ScottContinuous,
-    ScottContinuousMaps, SubDCPO, FixpointDCPO, HoTT Basics, Types,
-    Truncations.
 
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)

@@ -27,14 +27,6 @@
     3. Examples
 
     Layer: Probability.
-    Dependencies: IndependentLeaveOut, IndependentProduct, Independence,
-    LebesgueExpectation, ProbabilityMeasure, VarianceSum, Measure
-    MeasurableReal, MeasurableMap, Integrable, Borel, SigmaAlgebra;
-    Analysis Continuity, Derivatives, DerivativeBound, AbsoluteSeries;
-    Reals Axioms, Derived, Ring, Order, Inequalities, Abs, AbsTriangle;
-    Numbers Linarith; Hierarchy Operations, Notations, Orders, RangeSum,
-    Projective; HoTT Basics, Types, Truncations, ExcludedMiddle,
-    Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). *)
 

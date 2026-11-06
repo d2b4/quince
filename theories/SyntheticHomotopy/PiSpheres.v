@@ -21,10 +21,6 @@
     4. Vanishing above the truncation level
 
     Layer: SyntheticHomotopy.
-    Dependencies: SyntheticHomotopy Spheres, LoopsFunctor, Pi1, HomotopyGroup;
-    Algebra GroupHom, SubgroupFactor; Numbers Int; Hierarchy
-    PointedTrunc, Operations, Monoid, AlgebraStructures; HoTT Basics,
-    Types, Pointed, Truncations, Spaces.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

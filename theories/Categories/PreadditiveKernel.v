@@ -19,9 +19,6 @@
     4. Factorisations through kernels and cokernels are additive
 
     Layer: Categories.
-    Dependencies: Category, ZeroObject, MonicEpi, Kernel, Cokernel,
-    Preadditive; Hierarchy Operations, Notations, Monoid; HoTT Basics,
-    Types.
 
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)

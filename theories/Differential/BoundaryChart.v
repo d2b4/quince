@@ -14,11 +14,6 @@
     2. The chart
 
     Layer: Differential.
-    Dependencies: CkOn, SmoothOn, Chart, VecInsert, VecPrepend, PrependAlternating,
-    HalfSpace, HalfAtlas, HalfBoundary; Topology Space, Subspace; Tensor WedgeOne; Analysis OpenVec;
-    LinearAlgebra DotProduct, EuclideanNorm; Algebra FreeModule; Combinatorics ListSum;
-    Reals Axioms, Derived, Ring, Inequalities; Hierarchy FinSets, Operations, Notations,
-    Subsets; HoTT Basics, Types, Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

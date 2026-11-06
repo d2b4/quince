@@ -15,13 +15,6 @@
     2. Variance and Chebyshev's inequality
 
     Layer: Probability.
-    Dependencies: LebesgueExpectation, ProbabilityMeasure; Measure
-    IndicatorReal, IntegralLinear, Integrable, MeasurableReal, Measure,
-    ExtendedSeries, ExtendedReal, Borel, MeasurableMap, SigmaAlgebra;
-    Numbers Linarith; Reals Axioms, Derived, Ring, Order, Inequalities, Abs,
-    AbsTriangle; Hierarchy Operations, Notations, Orders,
-    HPropLattice;
-    HoTT Basics, Types, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

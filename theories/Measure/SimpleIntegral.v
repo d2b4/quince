@@ -20,10 +20,6 @@
     4. Monotonicity in the value
 
     Layer: Measure.
-    Dependencies: ExtendedArith, Measure, SigmaAlgebra, ExtendedReal,
-    ExtendedSeries; Reals Axioms, Order; Hierarchy Operations, Notations,
-    Orders, Monoid, Lattice, HPropLattice, CompleteLattice, Subsets, List;
-    HoTT Basics, Types, Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

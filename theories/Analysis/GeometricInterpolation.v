@@ -11,10 +11,6 @@
     (proof of Theorem 2.4.1), for the argument.
 
     Layer: Analysis.
-    Dependencies: Analysis GeometricIndices, SquareSums, Sequences;
-    Numbers Linarith; Reals Axioms, Derived, Ring, Order, Inequalities, Abs,
-    Archimedean, Dist; Hierarchy Operations, Notations, Orders; HoTT
-    Basics, Types, Truncations.Core, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

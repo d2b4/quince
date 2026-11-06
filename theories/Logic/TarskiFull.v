@@ -24,12 +24,6 @@
     3. Completeness for the whole language
 
     Layer: Logic.
-    Dependencies: Logic Syntax, Fragments, NaturalDeduction,
-    KripkeComplete, KripkeStability, NegativeFragment, TarskiModel,
-    TarskiSound, HenkinSig, FormEnum, SyntacticModel, TarskiComplete,
-    TarskiOpen; Combinatorics Maybe; TypeTheory Binding; Hierarchy
-    FinSets, FinSnoc, List, ListLength; HoTT Basics, Types, Truncations.Core,
-    ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

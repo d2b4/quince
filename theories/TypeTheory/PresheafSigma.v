@@ -19,10 +19,6 @@
     3. Stability under substitution
 
     Layer: TypeTheory.
-    Dependencies: CwF, CwFWeaken, PresheafTypes, PresheafTerms,
-    PresheafCwF, PresheafLift; Categories Category, Functor,
-    NaturalTransformation, Presheaf, Elements; Hierarchy Operations,
-    Notations; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

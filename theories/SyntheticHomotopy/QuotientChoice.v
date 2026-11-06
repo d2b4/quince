@@ -17,8 +17,6 @@
     3. Quotient choice and set-level choice
 
     Layer: SyntheticHomotopy.
-    Dependencies: Hierarchy Projective; HoTT Basics, Types,
-    Universes.HSet, Truncations.Core, Colimits.Quotient.
 
     License: BSD 2-clause; adapted from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

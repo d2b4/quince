@@ -19,11 +19,6 @@
     4. Comparison
 
     Layer: Analysis.
-    Dependencies: Sequences, LimitAlgebra, IntervalCover, DarbouxSums,
-    Integral, IntegralLinear, IntegralAdditive, ImproperComparison;
-    Numbers Linarith; Reals Axioms, Derived, Ring, Order, Inequalities, Abs,
-    Dist, MinMax, Completeness; Hierarchy Operations, Notations, Orders;
-    HoTT Basics, Types, Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

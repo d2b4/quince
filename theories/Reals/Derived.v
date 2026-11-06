@@ -13,8 +13,6 @@
     3. Derived order properties
 
     Layer: Reals.
-    Dependencies: Axioms; Hierarchy Operations, Notations, Orders,
-    OrderedRing, OrderedField; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

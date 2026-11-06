@@ -22,8 +22,6 @@
     4. Monotonicity
 
     Layer: Logic.
-    Dependencies: CantorNormalForm, CantorWellFounded; HoTT Basics,
-    Types, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

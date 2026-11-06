@@ -15,10 +15,6 @@
     2. The family at an end
 
     Layer: TypeTheory.
-    Dependencies: LineGenEl, LineEnds, KanFill, KanSubst, KanPiValue,
-    KanStructure, KanFamily, CubeCofibration, CubeSieve, CartesianCube,
-    PresheafTypes; Categories Category, Functor, NaturalTransformation,
-    Presheaf, Elements, RelativeKleisli; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

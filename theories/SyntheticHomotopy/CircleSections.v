@@ -22,8 +22,6 @@
     2. Sections as fixed points
 
     Layer: SyntheticHomotopy.
-    Dependencies: SyntheticHomotopy CircleDescent; HoTT Basics, Types,
-    Spaces.Circle.
 
     License: MIT; adapted from agda-unimath, whose notice is kept
     verbatim in docs/sources/licenses/agda-unimath.md. *)

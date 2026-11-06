@@ -14,11 +14,6 @@
     3. Termwise bounds
 
     Layer: Analysis.
-    Dependencies: RatioTest, AbsoluteSeries; Reals Axioms, Derived, Ring, Order,
-    Inequalities, Abs, AbsTriangle, Dist, Pow, Sum; Analysis Sequences,
-    LimitAlgebra, LimitOrder, Series, FunctionLimits, Derivatives,
-    ChainRule; Hierarchy Operations, Notations; HoTT Basics, Types,
-    Spaces.Nat.
 
     License: MIT (this repository's LICENSE). *)
 

@@ -33,9 +33,6 @@
     4. Sets: pullbacks, subsets and inverse images
 
     Layer: Logic.
-    Dependencies: Subobject; Categories Category, MonicEpi, Equalizer,
-    LimitMonic; Hierarchy Operations, Notations, Orders; HoTT Basics,
-    Types.
 
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)

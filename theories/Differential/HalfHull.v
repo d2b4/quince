@@ -18,10 +18,6 @@
     3. Closed half-balls
 
     Layer: Differential.
-    Dependencies: CkOn, SmoothOn, SmoothPlateau, HalfSpace, ClosedBall, BumpCover; Analysis OpenVec,
-    OpenSubsets; LinearAlgebra DotProduct; Algebra FreeModule; Reals Axioms, Derived, Ring, Order,
-    Inequalities; Hierarchy FinSets, Operations, Notations, Subsets; HoTT Basics, Types,
-    Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

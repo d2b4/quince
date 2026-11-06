@@ -14,11 +14,6 @@
     4. Series with the same terms
 
     Layer: Complex.
-    Dependencies: Analysis Complex, ComplexModulus, ComplexCauchy, ComplexSeries,
-    Sequences, LimitAlgebra;
-    Complex CLimit; Reals Axioms, Derived, Ring, Order, Inequalities; Numbers
-    Linarith; Algebra CRingTactic; Hierarchy Operations, Notations, Monoid,
-    Ring; HoTT Basics, Types, Spaces.Nat, Truncations.
 
     License: MIT (this repository's LICENSE). *)
 

@@ -37,14 +37,6 @@
     4. Examples
 
     Layer: Statistics.
-    Dependencies: Statistics Affinity; Measure DominatedConvergence,
-    AlmostEverywhere, IntegralLinear, Integrable, Integral,
-    MeasurableReal, Measure, ExtendedReal, Borel, MeasurableMap, SigmaAlgebra;
-    Analysis Ln, LnDerivative, Continuity, FunctionLimits, Sequences,
-    LimitAlgebra; Reals Axioms, Derived, Ring, Order, Inequalities, Abs,
-    AbsTriangle, Dist, MinMax, Archimedean; Numbers Linarith; Hierarchy Operations,
-    Notations; HoTT Basics, Types, Truncations.Core, ExcludedMiddle,
-    Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

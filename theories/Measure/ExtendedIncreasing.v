@@ -13,11 +13,6 @@
     1. Increasing real sequences
 
     Layer: Measure.
-    Dependencies: ExtendedReal, ExtendedSup, ExtendedSeries; Analysis
-    Sequences, LimitOrder, MonotoneConvergence; Numbers Linarith; Reals
-    Axioms, Derived, Ring, Order, Inequalities, Abs, Dist; Hierarchy Operations,
-    Notations, Orders; HoTT Basics, Types, Truncations, ExcludedMiddle,
-    Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

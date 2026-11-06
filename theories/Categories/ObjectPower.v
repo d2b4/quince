@@ -16,9 +16,6 @@
     3. Sets
 
     Layer: Categories.
-    Dependencies: Categories Category, Iso, Terminal, BinProduct,
-    Exponential, CartesianMonoidal; Hierarchy FinSets; HoTT Basics,
-    Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

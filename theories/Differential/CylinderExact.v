@@ -15,13 +15,6 @@
     2. The two restrictions differ by an exact form
 
     Layer: Differential.
-    Dependencies: CylinderOp, CylinderSmooth, ClosedForms, Poincare, ExtDerivExpand,
-    Forms, ExtDeriv, FormPartials, Pullback, ChartExtDeriv, VecPrepend; Tensor
-    WedgeOne; Analysis CylinderIntegral, Derivatives, ChainRule, Integral,
-    IntegralLinear, IntegralRel, FTC, OpenVec, ContinuityVec; Combinatorics ListSum;
-    Algebra Module, FreeModule, MatrixRing; Numbers Linarith; Reals Axioms, Ring,
-    Pow; Hierarchy List, FinSets, Operations, Notations; HoTT Basics, Types,
-    Truncations, ExcludedMiddle, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

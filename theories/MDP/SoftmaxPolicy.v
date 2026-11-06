@@ -24,12 +24,6 @@
     4. Examples
 
     Layer: MDP.
-    Dependencies: PolicyGradient, StochasticPolicy, BellmanResidual,
-    BellmanOptimal, Pmf; Analysis Exp, Ln, ExpDerivative, LnDerivative,
-    Derivatives, ChainRule, LimitFiniteSum; Combinatorics ListSum,
-    ListSumMap, FiniteTypes; Reals Axioms, Derived, Ring, Order,
-    Inequalities; Numbers Linarith; Hierarchy Operations, Notations,
-    Orders, List, FinSets; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

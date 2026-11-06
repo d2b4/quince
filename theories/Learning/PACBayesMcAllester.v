@@ -24,13 +24,6 @@
     3. McAllester's bound
 
     Layer: Learning.
-    Dependencies: FiniteAgnostic, PACBayesLinear; Probability FiniteKL,
-    ProbabilityMeasure, LebesgueExpectation, MarkovIntegral, SubGaussian,
-    Independence, IndependentSample, VarianceSum, ExpSquareTail; Measure SigmaAlgebra,
-    MeasurableMap, Borel, MeasurableReal, Integrable, IndicatorReal; Analysis
-    Exp, Ln, Sqrt; Reals Axioms, Derived, Ring, Order, Inequalities, Abs, MinMax,
-    Archimedean; Numbers Linarith; Hierarchy Operations, Notations, RangeSum,
-    OrderedSquares; HoTT Basics, Types, ExcludedMiddle, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

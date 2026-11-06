@@ -22,10 +22,6 @@
     5. Affine substitutions
 
     Layer: Analysis.
-    Dependencies: Reals Axioms, Derived, Ring, Order, Inequalities, Pow;
-    Analysis FunctionLimits, Continuity, Derivatives; Hierarchy
-    Operations and Notations; HoTT Basics, Types, Truncations,
-    Spaces.Nat.
 
     License: MIT (this repository's LICENSE). *)
 

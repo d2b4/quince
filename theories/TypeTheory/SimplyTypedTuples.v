@@ -23,9 +23,6 @@
     3. The projection law and the uniqueness of tuples
 
     Layer: TypeTheory.
-    Dependencies: CwF, CwFTransport, CwFWeaken, NaturalModelCwF,
-    SimplyTyped, FreeSCwF; Categories Category, Functor, Elements;
-    Hierarchy List; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

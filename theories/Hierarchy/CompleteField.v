@@ -25,8 +25,6 @@
     3. The record [RealsModel]
 
     Layer: Hierarchy.
-    Dependencies: Operations, Notations, Orders, Monoid, Ring, Field,
-    OrderedRing, HoTT Basics, Types, Truncations.
 
     License: MIT (this repository's LICENSE). Original. *)
 

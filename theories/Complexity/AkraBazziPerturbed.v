@@ -48,14 +48,6 @@
     steps (S18-8).
 
     Layer: Complexity.
-    Dependencies: Complexity Asymptotic, AkraBazziExponent,
-    LeightonLemma, LeightonLemma2,
-    AkraBazziPerturbedSteps, AkraBazzi; Analysis Exp, Ln, Rpower, Integral,
-    IntegralLinear, IntegralAdditive; Numbers Linarith; Reals Axioms,
-    Derived, Ring, Order, Inequalities, MinMax, Archimedean, Abs;
-    Hierarchy Operations, Notations, Monoid, Group, Ring, OrderedRing,
-    RangeSum; HoTT Basics, Types, Truncations.Core, Spaces.Nat.Core;
-    Stdlib Setoid, Morphisms, Ring, Field.
 
     License: MIT (this repository's LICENSE). *)
 

@@ -32,11 +32,6 @@
     3. Derived rules
 
     Layer: Logic.
-    Dependencies: Syntax, KripkeModel, TarskiModel, Robinson,
-    RobinsonModel, RobinsonLeibniz, CantorNormalForm,
-    CantorWellFounded, CantorArith, ArithNnf, PAOmega,
-    PAOmegaInversion, PAOmegaLem; TypeTheory Binding, Substitution;
-    Hierarchy Fin, List; HoTT Basics, Types, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

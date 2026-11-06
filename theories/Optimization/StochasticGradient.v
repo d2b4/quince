@@ -26,14 +26,6 @@
     4. Examples
 
     Layer: Optimization.
-    Dependencies: StochasticStep, ConvexVec, Smooth,
-    GradientDescentLinear; Probability ProbabilityMeasure,
-    LebesgueExpectation; Measure SigmaAlgebra, MeasurableMap, Measure,
-    Integrable; Algebra Module, FreeModule; LinearAlgebra DotProduct,
-    EuclideanNorm; Numbers Linarith; Reals Axioms, Derived, Ring, Order,
-    Inequalities, Pow; Hierarchy Operations, Notations, Orders,
-    HPropLattice, Subsets, RangeSum; HoTT Basics,
-    Types, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -21,9 +21,6 @@
     3. Infinite sets
 
     Layer: OrderTheory.
-    Dependencies: Injection; Hierarchy UniqueChoice; HoTT Basics, Types,
-    Universes.TruncType, Truncations.Core, ExcludedMiddle,
-    Spaces.Nat.Core.
 
     License: BSD 2-clause (Coq-HoTT); the notice is kept verbatim in
     docs/sources/licenses/Coq-HoTT.md. *)

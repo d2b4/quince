@@ -20,16 +20,6 @@
     1. Almost-sure convergence
 
     Layer: Optimization.
-    Dependencies: StochasticSets, StochasticGradient, StochasticUnbiased,
-    ConvexVec, Smooth, GradientDescentLinear; Probability
-    ProbabilityMeasure, LebesgueExpectation, Filtration, Martingale,
-    RobbinsSiegmund; Measure SigmaAlgebra, MeasurableMap, Borel, Measure,
-    MeasurableReal, Integrable, IndicatorReal, AlmostEverywhere; Analysis
-    Sequences, Series, ProductDivergent; Algebra Module, FreeModule;
-    LinearAlgebra DotProduct, EuclideanNorm; Reals Axioms, Derived, Ring, Order,
-    Inequalities; Numbers Linarith; Hierarchy Operations, Notations,
-    Orders, HPropLattice, Subsets, RangeSum;
-    HoTT Basics, Types, Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

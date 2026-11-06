@@ -18,10 +18,6 @@
     3. Over the two-element field
 
     Layer: LinearAlgebra.
-    Dependencies: PermSum, Determinant, FunSum; Algebra SymmetricGroup,
-    Matrix, CRingTactic; Combinatorics ListSum, FiniteSum,
-    FiniteSumTypes, FiniteSumRing, FinInjective, FiniteTypes; Hierarchy
-    Operations, Notations, Monoid, Ring, FinSets; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

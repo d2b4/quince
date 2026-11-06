@@ -6,8 +6,6 @@
     Source: StatProofBook P4 (bayes-th), "Bayes' theorem", Joram Soch, 2019-09-27,
     https://statproofbook.github.io/P/bayes-th.
     Layer: StatsBook.
-    Dependencies: Combinatorics/ListSum, ListSumMap, ListMap2; Reals/Axioms,
-    Order.
     License: CC BY-SA 4.0. This file is an adaptation (a formal proof of
     the stated theorem); see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)

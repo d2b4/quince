@@ -26,13 +26,6 @@
     3. The singular value decomposition
 
     Layer: LinearAlgebra.
-    Dependencies: SpectralSymmetric, Householder, LeastSquares,
-    Semidefinite, Invertible, Symmetric, DotProduct, EuclideanNorm, VectorSpace, Dual;
-    Reals Axioms, Derived, Order; Algebra Module, FreeModule,
-    FreeModuleRec, Matrix, MatrixRing, MatrixTranspose, CRingTactic;
-    Combinatorics ListSum, FiniteSumRing; Hierarchy FinSets, FinNat,
-    Operations, Notations, Monoid, Ring, Field, OrderedRing,
-    OrderedField; HoTT Basics, Types, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

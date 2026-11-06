@@ -24,10 +24,6 @@
     3. Compatibility
 
     Layer: TypeTheory.
-    Dependencies: Categories Category, Functor, NaturalTransformation,
-    Equalizer; TypeTheory CwF, NaturalModel, TypeCategory,
-    TypeCategoryOfModel, SectionTerms, ModelOfTypeCategory; Hierarchy
-    Operations, Notations; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

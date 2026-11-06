@@ -14,9 +14,6 @@
     2. Uniqueness up to permutation
 
     Layer: NumberTheory.
-    Dependencies: PrimeDivides; Combinatorics ListSum, Permutation,
-    PermutationCons, PrimeDividesPrime; Numbers Nat; Hierarchy Operations, Notations,
-    Monoid, List; HoTT Basics, Types, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

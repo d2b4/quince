@@ -30,8 +30,6 @@
     4. The universe
 
     Layer: Categories.
-    Dependencies: Categories Category, WildCore, WildStrong,
-    WildGroupoid, WildPaths, WildUniverse, WildNatTrans; HoTT Basics.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

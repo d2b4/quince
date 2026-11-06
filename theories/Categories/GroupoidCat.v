@@ -14,8 +14,6 @@
     2. The functor of a map
 
     Layer: Categories.
-    Dependencies: Category, Functor, SectionCategory, StrictCategory, CatPrecategory,
-    GroupoidCategory; HoTT Basics, Types.
 
     License: BSD 2-clause (Coq-HoTT); the notice is kept verbatim in
     docs/sources/licenses/Coq-HoTT.md. *)

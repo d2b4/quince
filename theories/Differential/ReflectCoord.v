@@ -16,11 +16,6 @@
     2. Signs
 
     Layer: Differential.
-    Dependencies: CkOn, SmoothOn, Orientation; Analysis Derivatives,
-    PartialIncrement, OpenVec; LinearAlgebra DotProduct, Determinant; Algebra
-    FreeModule, Matrix; Combinatorics ListSum; Reals Axioms, Ring, Order,
-    Inequalities; Hierarchy FinSets, Operations, Notations, Subsets; HoTT Basics,
-    Types, Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -22,10 +22,6 @@
     3. At zero
 
     Layer: Analysis.
-    Dependencies: RealPoly, Exp, ExpDerivative, Derivatives, ChainRule,
-    Reciprocal, FunctionLimits; Numbers Linarith; Reals Axioms, Derived,
-    Ring, Order, Inequalities, Archimedean, Pow, Abs, Dist; Hierarchy
-    List, Operations, Notations; HoTT Basics, Types, Truncations.
 
     License: MIT (this repository's LICENSE). Original. *)
 

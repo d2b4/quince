@@ -22,8 +22,6 @@
     3. Coreflections and right adjoints
 
     Layer: Categories.
-    Dependencies: Category, Iso, Functor, NaturalTransformation,
-    Adjunction, Reflection; Hierarchy Operations, Notations; HoTT Basics, Types.
 
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)

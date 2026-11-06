@@ -19,12 +19,6 @@
     3. Examples
 
     Layer: Numbers.
-    Dependencies: Rationals, RationalsOrderedField, Linarith, Cuts, CutsAdd,
-    CutsMult, CutsOrder, CutsOrderAlg, CutsInv, CutsInvLaw, CutsRing,
-    CutsApart, CutsMinMax, CutsApartRing, Hierarchy Operations,
-    Notations, Orders, Apartness, Monoid, Ring, Field, ApartRing,
-    PseudoOrder, PseudoOrderedRing, LatticeOfOrder,
-    ConstructiveOrderedField; HoTT Basics, Types, Truncations.
 
     License: MIT (this repository's LICENSE). *)
 

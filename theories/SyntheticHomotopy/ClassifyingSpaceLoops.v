@@ -22,10 +22,6 @@
     4. [B G] as an ∞-group
 
     Layer: SyntheticHomotopy.
-    Dependencies: SyntheticHomotopy ClassifyingSpace, Pi1; Algebra
-    GroupHom, SubgroupFactor, OoGroup; Hierarchy Monoid,
-    AlgebraStructures; HoTT Basics, Types, Pointed, Truncations,
-    Universes.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

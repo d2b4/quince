@@ -10,7 +10,6 @@
     1. Atoms
 
     Layer: Numbers.
-    Dependencies: LinearTerm, HoTT Basics, Types, Hierarchy List.
 
     License: MIT (this repository's LICENSE). Original. *)
 

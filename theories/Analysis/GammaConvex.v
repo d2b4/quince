@@ -25,12 +25,6 @@
     3. [ln Γ] is convex
 
     Layer: Analysis.
-    Dependencies: Exp, Ln, Rpower, Young, Continuity, Integral,
-    IntegralLinear, IntegralContinuous, Primitive, Improper,
-    ImproperLeft, ImproperComparison, ImproperExp, GammaReal; Numbers
-    Linarith; Reals Axioms, Derived, Ring, Order, Inequalities, Abs; Hierarchy
-    Operations, Notations, Orders; HoTT Basics,
-    Types, Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

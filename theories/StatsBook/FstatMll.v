@@ -7,7 +7,6 @@
     Source: StatProofBook P443 (fstat-mll), "Relationship between F-statistic and maximum log-likelihood", Joram Soch, 2024-03-28,
     https://statproofbook.github.io/P/fstat-mll.
     Layer: StatsBook.
-    Dependencies: Reals/Axioms, Ring, Order, Inequalities.
     License: CC BY-SA 4.0. This file is an adaptation (a formal proof of
     the stated theorem); see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)

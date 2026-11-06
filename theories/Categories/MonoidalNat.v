@@ -18,8 +18,6 @@
     2. Identities and composites
 
     Layer: Categories.
-    Dependencies: Category, Functor, NaturalTransformation, Monoidal,
-    MonoidalFunctor; Hierarchy Operations, Notations; HoTT Basics, Types.
 
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)

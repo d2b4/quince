@@ -16,13 +16,6 @@
     2. The factor
 
     Layer: Measure.
-    Dependencies: ExtendedArith, CondExpPosFactor, CondExpPosExists,
-    CondExpPos, IntegrableSets, IndicatorReal, Integrable, IntegralAdditive,
-    Integral, ExtendedToReal, SimpleRep, IntegralScaling, SimpleIntegral,
-    MeasurableExtended, Measure, ExtendedSeries, ExtendedReal,
-    MeasurableReal, Borel, MeasurableMap, SigmaAlgebra; Numbers Linarith;
-    Reals Axioms, Derived, Ring, Order, Inequalities, Abs; Hierarchy
-    Operations, Notations, Orders; HoTT Basics, Types, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

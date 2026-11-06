@@ -22,15 +22,6 @@
     3. The mean
 
     Layer: Statistics.
-    Dependencies: Statistics CharFnNormal, NoncentralChiSquared;
-    Probability LebesgueExpectation, WeakConvergence, FiniteLebesgue,
-    DensityMeasure, Density, NormalDensity, RandomVariable, Independence,
-    ProbabilityMeasure; Measure MeasureAgree, IntegralLinear, Integrable,
-    MeasurableConst, MeasurableReal, MeasurableMap, Borel, SigmaAlgebra,
-    ExtendedReal, ExtendedSeries; Algebra FreeModule; LinearAlgebra
-    DotProduct; Combinatorics ListSum, FiniteSum; Reals Axioms, Derived, Ring, Order, Inequalities, Abs;
-    Hierarchy Fin, Operations, Notations, Monoid, Subsets, Projective;
-    HoTT Basics, Types, ExcludedMiddle, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

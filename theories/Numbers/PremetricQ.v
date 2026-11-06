@@ -20,11 +20,6 @@
     2. [Q] is a premetric space [ispremetric_Q]
 
     Layer: Numbers.
-    Dependencies: QPos, Premetric, Int, Rationals, RationalsRing,
-    RationalsField, RationalsOrder, RationalsOrderedField,
-    RationalsTactic, RationalsMinMax, Linarith; Hierarchy Operations,
-    Notations, Orders, OrderedRing, OrderedField; HoTT Basics, Types,
-    Truncations; Stdlib Setoid, Field.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

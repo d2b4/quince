@@ -10,7 +10,6 @@
     here.
 
     Layer: SyntheticHomotopy.
-    Dependencies: HoTT Basics, Types.Universe.
 
     License: BSD 2-clause; adapted from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

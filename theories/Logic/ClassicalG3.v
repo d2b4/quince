@@ -23,9 +23,6 @@
     3. Identity
 
     Layer: Logic.
-    Dependencies: Logic Syntax, ContextIncl, NaturalDeduction,
-    G3Structural; TypeTheory Binding, Substitution; Hierarchy FinSets,
-    List, ListLength; HoTT Basics, Types, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

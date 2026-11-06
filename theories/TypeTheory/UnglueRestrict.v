@@ -16,12 +16,6 @@
     1. The restricted map
 
     Layer: TypeTheory.
-    Dependencies: GlueRestrict, GlueInMor, GlueUnglueNat, CpshMapJoin,
-    PresheafGlueAction, PresheafGlueFibre, PresheafPartialMap,
-    PresheafCofType, KanPiApp, CubeSieve, CartesianCube, PresheafPiData,
-    PresheafCwF, PresheafTypes, CwF; Categories Category, Functor,
-    NaturalTransformation, Presheaf, Elements, Yoneda; HoTT Basics,
-    Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

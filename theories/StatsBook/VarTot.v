@@ -7,8 +7,6 @@
     Source: StatProofBook P292 (var-tot), "Law of total variance",
     Joram Soch, 2021-11-26, https://statproofbook.github.io/P/var-tot.
     Layer: StatsBook.
-    Dependencies: Hierarchy Operations, Notations; Reals Axioms, Ring,
-        Order; StatsBook StatsLibCov; HoTT Basics, Types.
     License: CC BY-SA 4.0. This file is an adaptation (a formal proof of
     the stated theorem); see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)

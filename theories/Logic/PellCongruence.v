@@ -25,8 +25,6 @@
     4. [x_n] modulo [2ay − y² − 1]
 
     Layer: Logic.
-    Dependencies: Logic Pell; Combinatorics NatCongruence, NatDivides,
-    NatNormalize; HoTT Basics, Types, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

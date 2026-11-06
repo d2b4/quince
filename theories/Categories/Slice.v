@@ -23,8 +23,6 @@
     4. Univalence
 
     Layer: Categories.
-    Dependencies: Category, Functor, Iso, Univalent, CategoryEquality;
-    Hierarchy Operations, Notations; HoTT Basics, Types.
 
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)

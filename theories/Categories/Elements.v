@@ -21,8 +21,6 @@
     3. Functoriality in the functor
 
     Layer: Categories.
-    Dependencies: Category, Iso, Functor, NaturalTransformation;
-    Hierarchy Operations, Notations; HoTT Basics, Types.
 
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)

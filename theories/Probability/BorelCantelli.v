@@ -20,13 +20,6 @@
     4. The second lemma
 
     Layer: Probability.
-    Dependencies: UnionBound, IndependentComplements, Independence,
-    ProbabilityMeasure; Measure SigmaAlgebra, FiniteMeasure,
-    MeasureMonotone, MeasureContinuity; Analysis Sequences, Series,
-    LimitAlgebra, LimitOrder; Reals Axioms, Derived, Ring, Order, Inequalities,
-    Sum; Numbers Linarith; Hierarchy Operations, Notations, Orders,
-    HPropLattice, Subsets, RangeSum; HoTT Basics, Types,
-    Truncations, Universes.TruncType, ExcludedMiddle, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

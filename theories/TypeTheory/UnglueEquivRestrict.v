@@ -19,14 +19,6 @@
     1. The restricted structure
 
     Layer: TypeTheory.
-    Dependencies: UnglueEquivExtends, UnglueRestrict, UnglueEquiv,
-    GlueRestrict, GlueAlignedPath, EquivStrTransport, CpshMapJoin,
-    GlueEquivSubst, GlueEquivStr, GlueUnglueNat, PresheafGlueAction,
-    PresheafPartialMap, PresheafCofType, KanPiApp, KanStructure,
-    KanFamily, CubeSieve, CartesianCube, PresheafPiData, PresheafCwF,
-    PresheafTypes, CwF; Categories Category, Functor,
-    NaturalTransformation, Presheaf, Elements, Yoneda; HoTT Basics,
-    Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

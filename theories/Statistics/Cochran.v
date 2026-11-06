@@ -28,12 +28,6 @@
     4. (a) and (c) give (b)
 
     Layer: Statistics.
-    Dependencies: LinearAlgebra SymmetricIdempotent, EuclideanNorm,
-    DotProduct, Symmetric; Algebra MatrixTranspose, MatrixRing, Matrix,
-    FreeModule, Module; Combinatorics FiniteSumRing, FiniteSum, ListSum;
-    Numbers Linarith; Reals Axioms, Derived, Ring, Order; Hierarchy
-    FinSets, Operations, Notations, Monoid, Group, Ring, OrderedRing;
-    HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

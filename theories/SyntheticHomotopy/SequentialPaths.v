@@ -17,10 +17,6 @@
     2. Truncation
 
     Layer: SyntheticHomotopy.
-    Dependencies: SyntheticHomotopy Diagram, DiagramEquiv, DiagramShapes,
-    Colimit, ColimitFunctor, SequentialColimit, SequentialShift, FibSequence,
-    SequentialSigma; Categories Chain; Combinatorics Graph; HoTT Basics,
-    Types, Homotopy.IdentitySystems.
 
     License: BSD 2-clause; adapted from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

@@ -24,12 +24,6 @@
     3. Epis, monos and exact pairs
 
     Layer: Categories.
-    Dependencies: Categories Category, ZeroObject, MonicEpi, Preadditive,
-    PreadditiveKernel, Additive, Abelian, AbelianPullback, Exact,
-    Equalizer, WildCore, WildGroupoid, WildPaths, WildPreCategory,
-    WildPullbacks, WildEpiStable, WildAbGroup0Gpd, WildAbEnriched,
-    WildAbEpiStable; Hierarchy Operations, Notations; HoTT Basics,
-    Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

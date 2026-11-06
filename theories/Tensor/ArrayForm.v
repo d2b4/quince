@@ -23,10 +23,6 @@
     5. Linearity in the array
 
     Layer: Tensor.
-    Dependencies: MultilinearExpand, Multilinear, TensorArray, Shape;
-    Algebra CRingTactic, CRingNormal, FreeModule, Module; Combinatorics
-    ListSum, FiniteSum, FiniteSumRing; Hierarchy Operations, Notations,
-    Monoid, Ring, List, FinSets, FinSnoc, Update; HoTT Basics, Types, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

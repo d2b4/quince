@@ -24,13 +24,6 @@
     3. The countable cover by bumps
 
     Layer: Differential.
-    Dependencies: Chart, Atlas, CkOn, CkOnCompose, ChartBump,
-    ClosedBall; Topology Space, Base, FilterLimit, Compact, Interior,
-    RealMetric, EuclideanCompact, Lindelof; Analysis OpenVec, OpenSubsets;
-    LinearAlgebra DotProduct; Algebra FreeModule; Reals Axioms,
-    Derived, Ring, Order, Inequalities; Numbers Linarith; Hierarchy
-    FinSets, Operations, Notations, Orders, Subsets, Projective; HoTT
-    Basics, Types, Truncations, ExcludedMiddle, Universes.TruncType.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -19,8 +19,6 @@
     3. The induction principle
 
     Layer: SyntheticHomotopy.
-    Dependencies: Quince SyntheticHomotopy JoinCore, JoinPaths; HoTT
-    Basics, Types.
 
     License: BSD 2-clause; adapted from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

@@ -30,10 +30,6 @@
     2. Uniqueness
 
     Layer: TypeTheory.
-    Dependencies: CwF, CwFMorphism, CwFTransport, CwFWeaken,
-    NaturalModelCwF, SimplyTyped, FreeSCwF, SimplyTypedTuples;
-    Categories Category, Functor, Elements; Hierarchy List; HoTT Basics,
-    Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

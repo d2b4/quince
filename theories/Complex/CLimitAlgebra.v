@@ -12,10 +12,6 @@
     2. Reciprocals
 
     Layer: Complex.
-    Dependencies: Complex CLimit; Analysis Complex, ComplexModulus,
-    Sequences, LimitAlgebra; Reals Axioms, Derived, Ring, Order, Inequalities,
-    Archimedean; Numbers Linarith; Hierarchy Notations, Field; Algebra
-    CRingTactic; HoTT Basics.
 
     License: MIT (this repository's LICENSE). *)
 

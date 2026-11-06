@@ -29,11 +29,6 @@
     5. Examples
 
     Layer: Topology.
-    Dependencies: Space, Base, ProductTopology, Metric, RealMetric,
-    Compact, CompactInterval, CompactBox; Reals Axioms, Dist;
-    Combinatorics ListConcat; Hierarchy List, ListTheory, FinSets, LatticeHom,
-    Operations, Notations, Orders, HPropLattice, Subsets; HoTT Basics,
-    Types, Truncations, Universes.TruncType, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -23,18 +23,6 @@
     2. The form with a fixed point
 
     Layer: MDP.
-    Dependencies: TsitsiklisCombined, TsitsiklisShift, TsitsiklisBeta,
-    TsitsiklisScale, TsitsiklisNorm, DvoretzkyL2; Probability
-    Filtration, LebesgueExpectation, ProbabilityMeasure; Measure LpSums,
-    CondExpPos, CondExpL2, L2Hilbert, LpSpace, LpIntegrable,
-    AlmostEverywhere, MeasurableReal, Measure, ExtendedSeries,
-    ExtendedReal, Borel, MeasurableMap, SigmaAlgebra; Analysis
-    Sequences, ProductDivergent, InfiniteProduct, HarmonicSeries; Numbers Linarith;
-    Reals Axioms, Derived, Ring, Order, Inequalities, Abs; Hierarchy
-    Operations, Notations, Orders, RangeSum, OrderedSquares, Projective,
-    FinInduction, FinNat, FinSeq, FinSets; Combinatorics FiniteTypes;
-    HoTT Basics, Types, Truncations, ExcludedMiddle, Colimits.Quotient,
-    Spaces.Nat.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)

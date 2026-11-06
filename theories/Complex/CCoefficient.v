@@ -16,7 +16,6 @@
     2. Cauchy's estimate
 
     Layer: Complex/ (above Analysis/).
-    Dependencies: Complex/CCircle, CWinding, CDerivativeRational.
 
     License: MIT (this repository's LICENSE). *)
 

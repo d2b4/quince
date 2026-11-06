@@ -24,9 +24,6 @@
     4. Morphisms induced by natural transformations
 
     Layer: Categories.
-    Dependencies: Category, Functor, NaturalTransformation, FunctorPath,
-    ProdCategory, Yoneda; Hierarchy Operations, Notations; HoTT Basics,
-    Types.
 
     License: BSD 2-clause (Coq-HoTT); the notice is kept verbatim in
     docs/sources/licenses/Coq-HoTT.md. *)

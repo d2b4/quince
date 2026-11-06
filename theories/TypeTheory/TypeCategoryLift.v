@@ -17,9 +17,6 @@
     2. Lifts through the q-morphism squares
 
     Layer: TypeTheory.
-    Dependencies: Categories Category, Functor, Equalizer; TypeTheory
-    CwF, TypeCategory; Hierarchy Operations, Notations; HoTT Basics,
-    Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

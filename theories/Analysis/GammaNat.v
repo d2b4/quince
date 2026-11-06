@@ -20,12 +20,6 @@
     3. The integral at the integers
 
     Layer: Analysis.
-    Dependencies: Exp, ExpDerivative, Continuity, Derivatives,
-    ChainRule, Sequences, Integral, IntegralLinear, IntegralContinuous,
-    IntegrationRules, ExtremeValue, Improper, ImproperExp, ExpPolyDecay,
-    TaylorPoly; Numbers Linarith; Reals Axioms, Derived, Ring, Order,
-    Inequalities, Dist, Pow; Hierarchy Operations, Notations, Orders;
-    HoTT Basics, Types, Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

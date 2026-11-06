@@ -14,12 +14,6 @@
     2. Gauss's lemma
 
     Layer: NumberTheory.
-    Dependencies: GaussFold, Legendre, LegendreEuler, IntMod,
-    IntModField, Euler, WilsonResidues; Combinatorics Counting, ListSum,
-    FiniteSum, FinSumPermute; Algebra IdealGenerated, CRingTactic;
-    Numbers Nat, Int; Hierarchy Operations, Notations, Monoid, Ring,
-    Field, Power, FinNat, FinSets; HoTT Basics, Types, Spaces.Nat,
-    Spaces.Int.
 
     License: MIT (this repository's LICENSE). Original. *)
 

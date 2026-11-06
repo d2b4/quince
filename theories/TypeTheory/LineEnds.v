@@ -28,10 +28,6 @@
     3. The type at an end
 
     Layer: TypeTheory.
-    Dependencies: KanSubst, KanStructure, KanFamily, KanPiValue,
-    CubeCofibration, CartesianCube, PresheafTypes; Categories Category,
-    Functor, NaturalTransformation, Presheaf, Elements; HoTT Basics,
-    Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

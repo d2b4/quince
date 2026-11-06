@@ -17,9 +17,6 @@
     4. Signs and products; the integral domain [isintegraldomain_int]
 
     Layer: Numbers.
-    Dependencies: Nat, Hierarchy Operations, Notations, Monoid, Ring,
-    OrderedRing, HoTT Basics, Types, Truncations, Spaces.Nat,
-    Spaces.Int.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

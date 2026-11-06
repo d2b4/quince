@@ -28,10 +28,6 @@
     3. Functoriality
 
     Layer: Algebra.
-    Dependencies: GroupHom, AbHom, Subgroup, NormalSubgroup,
-    QuotientGroup, NormalClosure; Hierarchy Operations, Notations,
-    Monoid, Group, AlgebraStructures; HoTT Basics, Types,
-    Colimits.Quotient.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

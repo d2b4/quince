@@ -18,7 +18,6 @@
     4. The length, and the bound
 
     Layer: Complex/ (above Analysis/).
-    Dependencies: Analysis/FTC, IntegralLinear, Complex/CPath, CPathIntegral.
 
     License: MIT (this repository's LICENSE). *)
 

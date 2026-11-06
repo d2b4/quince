@@ -5,7 +5,6 @@
     Source: StatProofBook P302 (bin-var), "Variance of the binomial distribution", Joram Soch, 2022-01-20,
     https://statproofbook.github.io/P/bin-var.
     Layer: StatsBook.
-    Dependencies: Reals/Axioms; StatsBook/StatsLibPMF, StatsLibBin.
     License: CC BY-SA 4.0. This file is an adaptation (a formal proof of
     the stated theorem); see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)

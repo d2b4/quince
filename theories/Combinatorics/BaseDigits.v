@@ -22,9 +22,6 @@
     3. Reading a number digit by digit
 
     Layer: Combinatorics.
-    Dependencies: Combinatorics BinaryMeet, NatCongruence,
-    NatDivModLaws, NatDouble, NatNormalize; HoTT Basics, Types,
-    Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

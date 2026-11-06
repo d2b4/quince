@@ -21,14 +21,6 @@
     3. Examples
 
     Layer: Learning.
-    Dependencies: UCBLocal, UCBCounts, UCB, ExploreCommit; Probability
-    IndependentLeaveOut, IndependentSelection, Independence,
-    LebesgueExpectation, ProbabilityMeasure; Measure SigmaGenerated,
-    MeasurableReal, MeasurableMap, Integrable, Borel, SigmaAlgebra;
-    Reals Axioms, Derived, Ring, Order, Inequalities, Abs; Hierarchy
-    FinSets, RangeSum, Operations, Notations, HPropLattice, Subsets,
-    Projective; HoTT Basics, Types, Truncations, ExcludedMiddle,
-    Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

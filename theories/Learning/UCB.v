@@ -25,10 +25,6 @@
     4. Examples
 
     Layer: Learning.
-    Dependencies: Analysis FiniteArgmax, Ln, Sqrt; Combinatorics
-    FiniteSum, ListSum; Reals Axioms, Derived, Ring, Order,
-    Inequalities; Hierarchy FinSets, RangeSum, Operations, Notations;
-    HoTT Basics, Types, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

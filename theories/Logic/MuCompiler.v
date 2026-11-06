@@ -23,10 +23,6 @@
     2. Halting as MM-recognisable (Theorem 10.5)
 
     Layer: Logic.
-    Dependencies: Hierarchy List, FinSets, FinNat; Logic Minsky,
-    MinskyGadgets, MuRecursive, MuCompile, MuCompileComp, MuCompileRec,
-    MuCompileMin, Diophantine, DioMinsky; HoTT Basics, Types,
-    Truncations.Core, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

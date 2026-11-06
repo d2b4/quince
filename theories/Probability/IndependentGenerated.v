@@ -23,11 +23,6 @@
     3. The generated σ-algebras
 
     Layer: Probability.
-    Dependencies: Independence, FiniteSelection, ProbabilityMeasure;
-    Measure MeasureUnique, SigmaGenerated, PiLambda, FiniteMeasure,
-    SigmaAlgebra; Reals Axioms, Ring; Hierarchy Operations, Notations,
-    Lattice, BoundedLattice, HPropLattice, Subsets, Update, Projective;
-    HoTT Basics, Types, Truncations, ExcludedMiddle, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

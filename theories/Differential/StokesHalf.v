@@ -14,14 +14,6 @@
     2. The theorems
 
     Layer: Differential.
-    Dependencies: Forms, FormPartials, ExtDeriv, ExtDerivExpand, VecInsert, VecPrepend,
-    PrependAlternating, HalfSpace, StokesBoxGeneral, CompactSupportForm; Tensor WedgeOne;
-    Measure SigmaAlgebra, MeasurableMap, Borel, MeasurableReal, Measure, Integrable, Integral,
-    IndicatorReal, VecSigma, VecGrid, LebesgueVec, BoxContinuous; Topology Space,
-    RealMetric, CompactBox; Algebra FreeModule, Module; Combinatorics ListSum, FiniteSum;
-    Reals Axioms, Derived, Ring, Order, Inequalities, Abs, Pow; Hierarchy List, FinSets,
-    Operations, Notations, Projective; HoTT Basics, Types, Truncations, ExcludedMiddle,
-    Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

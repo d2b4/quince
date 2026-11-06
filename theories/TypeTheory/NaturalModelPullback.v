@@ -19,9 +19,6 @@
     3. Pullbacks are pointwise fibres
 
     Layer: TypeTheory.
-    Dependencies: Categories Category, Functor, NaturalTransformation,
-    FunctorCategory, Equalizer, Presheaf, Yoneda; TypeTheory CwF,
-    NaturalModel; Hierarchy Operations, Notations; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

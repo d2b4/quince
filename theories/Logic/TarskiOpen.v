@@ -23,12 +23,6 @@
     4. Completeness for open formulas
 
     Layer: Logic.
-    Dependencies: Logic Syntax, ContextIncl, Fragments,
-    NaturalDeduction, KripkeModel, KripkeComplete, KripkeStability,
-    TarskiModel, TarskiSound, HenkinSig, FormEnum, SyntacticModel,
-    TarskiComplete; Combinatorics Maybe; TypeTheory Binding,
-    Substitution; Hierarchy FinSets, FinSnoc, List; HoTT Basics, Types,
-    Truncations.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -11,12 +11,6 @@
     2. An integral over a half-open set
 
     Layer: Differential.
-    Dependencies: VecInsert, VecPrepend, HalfSpace, HalfInterior; Measure ExtendedArith, ExtendedReal,
-    SigmaAlgebra, Measure, MeasureLimits, MeasurableMap, Borel, IndicatorReal, Integrable, IntegralAE,
-    AlmostEverywhere, VecSigma, LebesgueVec; Topology CompactInterval, CompactBox; LinearAlgebra
-    PermSum, DotProduct; Tensor WedgeOne; Algebra FreeModule; Numbers Linarith; Reals Axioms, Ring, Order, Derived,
-    Inequalities; Hierarchy FinSets, Operations, Notations, Subsets, Orders, Projective; HoTT Basics,
-    Types, Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

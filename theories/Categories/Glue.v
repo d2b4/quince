@@ -15,8 +15,6 @@
     2. The terminal object
 
     Layer: Categories.
-    Dependencies: Category, Functor, Comma, Terminal; HoTT Basics,
-    Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

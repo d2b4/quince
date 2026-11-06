@@ -32,9 +32,6 @@
     5. Meets
 
     Layer: Logic.
-    Dependencies: Categories Category, Iso, MonicEpi, Equalizer,
-    LimitMonic; Hierarchy Operations, Notations, Orders,
-    OrderStructures; HoTT Basics, Types.
 
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)

@@ -26,15 +26,6 @@
     3. The equivalence
 
     Layer: Differential.
-    Dependencies: Chart, Atlas, ClosedBall, SmoothBump, ChartBump,
-    ChartExtend, Tangent, ChartDerivation, TangentChart, CkOn,
-    CkOnCompose; Analysis Sequences, OpenVec, PartialIncrement,
-    Derivatives;
-    Topology Space, FilterLimit, Compact, Hausdorff; LinearAlgebra DotProduct; Algebra
-    FreeModule; Combinatorics ListSum, FiniteSum, FiniteSumRing; Numbers Linarith; Reals
-    Axioms, Derived, Ring, Order, Inequalities; Hierarchy FinSets,
-    Operations, Notations, Orders, Subsets; HoTT Basics, Types,
-    Truncations, ExcludedMiddle, Universes.TruncType, Equiv.
 
     License: MIT (this repository's LICENSE). Original. *)
 

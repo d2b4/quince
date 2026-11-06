@@ -36,9 +36,6 @@
     5. Examples
 
     Layer: Logic.
-    Dependencies: SubobjectClassifier, Subobject, SubobjectPullback;
-    Categories Category, Functor, Terminal, BinProduct, Exponential,
-    CartesianClosed; Hierarchy Notations, Orders; HoTT Basics, Types.
 
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)

@@ -23,9 +23,6 @@
     2. Flattening
 
     Layer: SyntheticHomotopy.
-    Dependencies: SyntheticHomotopy Diagram, DDiagram, DiagramShapes,
-    Colimit, ColimitFlattening, SequentialColimit, SequentialDescent;
-    Categories Chain; Combinatorics Graph; HoTT Basics, Types.
 
     License: MIT; adapted from agda-unimath, whose notice is kept
     verbatim in docs/sources/licenses/agda-unimath.md. *)

@@ -29,13 +29,6 @@
     1. The lower bound at the rate
 
     Layer: Statistics.
-    Dependencies: Statistics CramerUpper, CramerTilt, CramerLower,
-    TiltedMean; Probability ProbabilityMeasure, RandomVariable,
-    LebesgueExpectation, Independence, MarkovIntegral; Measure
-    SigmaAlgebra, MeasurableMap, Borel, MeasurableReal, Integrable; Analysis Exp, Ln; Numbers
-    Linarith; Reals Axioms, Derived, Ring, Order, Inequalities, Abs,
-    MinMax, Completeness, Archimedean; Hierarchy Operations, Notations, RangeSum; HoTT
-    Basics, Types, Truncations.Core, ExcludedMiddle, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

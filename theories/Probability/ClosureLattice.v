@@ -20,12 +20,6 @@
     3. The closure is a lattice
 
     Layer: Probability.
-    Dependencies: Weierstrass; Topology Space, Metric, RealMetric,
-    Compact, RealContinuous, FunctionAlgebra; Analysis Continuity,
-    PolyFun; Numbers Linarith; Reals Axioms, Derived, Ring, Order, Inequalities,
-    Abs, AbsTriangle, MinMax, Dist; Hierarchy Operations, Notations, Orders,
-    HPropLattice, Subsets; HoTT Basics,
-    Types, Truncations, Universes.TruncType, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

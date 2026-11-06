@@ -24,10 +24,6 @@
     4. Stability and correctness
 
     Layer: Logic.
-    Dependencies: Logic Syntax, Fragments, NaturalDeduction, NdNegation,
-    NegativeTranslation, Glivenko; TypeTheory Binding, Substitution;
-    Hierarchy FinSets, List, ListLength; HoTT Basics, Types,
-    Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

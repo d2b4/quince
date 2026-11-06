@@ -17,11 +17,6 @@
     2. The step
 
     Layer: Topology.
-    Dependencies: Space, Compact, RealMetric, Normal, UrysohnStages,
-    Urysohn, RealSpace, Subspace; Numbers Linarith; Reals Axioms,
-    Derived, Ring, Order, Inequalities, Abs, AbsTriangle; Hierarchy
-    Operations, Notations, Subsets, DependentChoice, Smallness; HoTT Basics, Types,
-    Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

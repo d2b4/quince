@@ -22,9 +22,6 @@
     2. Algebraic flabbiness with resizing axioms
 
     Layer: SyntheticHomotopy.
-    Dependencies: SyntheticHomotopy TypeFamKanExt, InjectiveTypes;
-    Hierarchy Smallness, ConditionallyConstant; HoTT Basics, Types,
-    HFiber, Truncations.Core, Modalities.Modality, Universes.HProp.
 
     License: BSD 2-clause; adapted from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

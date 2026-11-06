@@ -19,13 +19,6 @@
     3. The composite and the fibre path
 
     Layer: TypeTheory.
-    Dependencies: CoeExtendUniform, KanFillValue, CoeFibrePath,
-    CoeFibreTube, CoeExtend, CoeSquare, LineGenElEnd, CoePartial, CoeMap,
-    LineGenEl, LineEnds, GlueEquivStr, KanCapRead, KanJoin, KanFill,
-    KanCoe, KanPiApp, KanStructure, KanFamily, CubeCofibration,
-    CubeSieve, CartesianCube, PresheafTypes; Categories Category,
-    Functor, NaturalTransformation, Presheaf, Elements, RelativeKleisli;
-    HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

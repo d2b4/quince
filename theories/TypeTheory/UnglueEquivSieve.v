@@ -22,14 +22,6 @@
     2. The structure's outputs
 
     Layer: TypeTheory.
-    Dependencies: GlueEquivSieve, GlueEquivLift, GlueEquivCongr,
-    GlueEquivStr, GlueInMor, GlueUnglueNat, GlueFamPartial,
-    PresheafGlueAction, PresheafGlueFibre, PresheafPartialMap,
-    PresheafCofType, KanFill, KanPiApp, KanStructure, KanFamily,
-    CubeCofibration, CubeSieve, CartesianCube, PresheafPiData,
-    PresheafCwF, PresheafTypes, CwF; Categories Category, Functor,
-    NaturalTransformation, Presheaf, Elements, RelativeKleisli, Yoneda;
-    HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

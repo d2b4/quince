@@ -21,10 +21,6 @@
     2. Cut
 
     Layer: Logic.
-    Dependencies: Logic Syntax, ContextIncl, NaturalDeduction,
-    G3Structural, CutAdmissible, ClassicalG3; TypeTheory Binding,
-    Substitution; Hierarchy FinSets, List, ListLength; HoTT Basics,
-    Types, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

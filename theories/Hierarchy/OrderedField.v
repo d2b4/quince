@@ -20,8 +20,6 @@
        a positive element
 
     Layer: Hierarchy.
-    Dependencies: Operations, Notations, Orders, Monoid, Ring, Field,
-    OrderedRing, HoTT Basics, Types, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

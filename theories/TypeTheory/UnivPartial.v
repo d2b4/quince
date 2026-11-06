@@ -21,11 +21,6 @@
     4. The line of a sieve and its ends
 
     Layer: TypeTheory.
-    Dependencies: FibDecode, FibUniverse, LineEnds, KanStructure,
-    KanFamily, PresheafCofType, PresheafCwF, PresheafTypes,
-    CubeCofibration, CubeSieve, CartesianCube; Categories Category,
-    Functor, NaturalTransformation, Presheaf, Elements, Yoneda; HoTT
-    Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -20,9 +20,6 @@
     2. Parallel product
 
     Layer: Combinatorics.
-    Dependencies: Combinatorics SparseCipher, DigitShift, BaseDigits,
-    BinaryMeet, NatPow, NatDouble, NatNormalize; HoTT Basics, Types,
-    Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

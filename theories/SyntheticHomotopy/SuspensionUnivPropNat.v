@@ -36,10 +36,6 @@
     3. Restriction to the data is natural
 
     Layer: SyntheticHomotopy.
-    Dependencies: Hierarchy Suspension; SyntheticHomotopy
-    SuspensionFunctor, SuspensionUnivProp; Categories Category,
-    WildCore, WildPaths, WildPiSigma, WildEquivGpd, WildNatTrans; HoTT
-    Basics, Types, Cubical.DPath.
 
     License: BSD 2-clause; adapted from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

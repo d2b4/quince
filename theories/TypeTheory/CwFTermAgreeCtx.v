@@ -16,8 +16,6 @@
     1. Agreement of every type in a context
 
     Layer: TypeTheory.
-    Dependencies: CwF, CwFMorphism, CwFCalculus, CwFCalculusBoundary,
-    CwFTermModel, CwFTermAgree; Categories Category; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -26,9 +26,6 @@
     5. Theorem 6.1
 
     Layer: Logic.
-    Dependencies: Hierarchy List, ListLength, Update; Combinatorics
-    GraphPaths; Logic DioLogic, Minsky; HoTT Basics, Types,
-    Types.Option, Truncations.Core, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

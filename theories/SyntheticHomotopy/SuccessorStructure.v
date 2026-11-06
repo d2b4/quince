@@ -21,8 +21,6 @@
     3. Families and sections over a successor structure
 
     Layer: SyntheticHomotopy.
-    Dependencies: Hierarchy FinSets; HoTT Basics, Types,
-    Spaces.Nat.Core, Spaces.Int.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

@@ -21,8 +21,6 @@
     3. The ring over itself
 
     Layer: Algebra.
-    Dependencies: Ideal, Submodule, ModuleHom, RingHom, Module; Hierarchy Operations, Notations,
-    Monoid, Ring; HoTT Basics.
 
     License: MIT (this repository's LICENSE). Original. *)
 

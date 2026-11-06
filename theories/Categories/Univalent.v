@@ -20,9 +20,6 @@
     3. Sets
 
     Layer: Categories.
-    Dependencies: Category, Iso; Hierarchy Operations, Notations,
-    Orders, OrderStructures; HoTT Basics, Types, Universes.HSet,
-    Universes.TruncType.
 
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)

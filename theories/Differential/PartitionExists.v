@@ -13,12 +13,6 @@
     2. The bumps below [N]
 
     Layer: Differential.
-    Dependencies: Chart, Atlas, ManifoldForm, SmoothForm, Orientation, BumpCover, Partition,
-    LabelSum, ChartIntegral, CompactIntegrable, FormChart, ChartSum, PartitionIntegral; Measure SigmaAlgebra, Borel,
-    MeasurableReal, IndicatorReal, Integrable, IntegralLinear, VecSigma, LebesgueVec; Topology
-    Space, FilterLimit, Compact, Interior; Algebra FreeModule; Reals Axioms, Derived, Ring, Order;
-    Hierarchy FinSets, Operations, Notations, Subsets, Projective, RangeSum, List; HoTT Basics,
-    Types, Truncations, ExcludedMiddle, Universes.TruncType, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

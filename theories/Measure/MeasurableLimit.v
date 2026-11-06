@@ -8,11 +8,6 @@
     for real-valued functions), for the statement.
 
     Layer: Measure.
-    Dependencies: MeasurableReal, SigmaAlgebra, Borel, MeasurableMap;
-    Analysis Sequences; Numbers Linarith; Reals Axioms, Derived, Ring, Order,
-    Inequalities, Archimedean, Dist; Hierarchy Operations, Notations,
-    Orders, HPropLattice, CompleteLattice, Subsets; HoTT
-    Basics, Types, Truncations, Spaces.Nat.Core, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

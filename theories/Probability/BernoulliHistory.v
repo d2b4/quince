@@ -22,10 +22,6 @@
     4. Examples
 
     Layer: Probability.
-    Dependencies: FiniteSpace; Analysis Sqrt; Combinatorics FiniteTypes,
-    FiniteClosure, FiniteSum, FiniteSumRing, FiniteSumTypes; Reals
-    Axioms, Derived, Ring, Order, Inequalities, Pow; Numbers Linarith;
-    Hierarchy Operations, Notations; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

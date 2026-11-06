@@ -26,13 +26,6 @@
     3. Uniqueness
 
     Layer: Measure.
-    Dependencies: SigmaFiniteUnique, LebesgueVec, VecSigma, SigmaFinite,
-    MeasurableReal, PiLambda, SigmaGenerated, MeasurableMap, Borel,
-    SigmaAlgebra, ExtendedReal, Measure; Topology CompactBox, DistSet;
-    Numbers Linarith; Reals Axioms, Derived, Inequalities, MinMax;
-    Hierarchy Fin, Operations, Notations, Orders, HPropLattice, Subsets,
-    Projective; HoTT Basics, Types, Truncations, ExcludedMiddle,
-    Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

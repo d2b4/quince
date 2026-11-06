@@ -17,11 +17,6 @@
     3. Bounded integrands on finite measures
 
     Layer: Measure.
-    Dependencies: SigmaAlgebra, MeasurableMap, ExtendedReal, Measure,
-    Integrable, AlmostEverywhere, ProductSigma, ProductMeasure,
-    SigmaFinite, ProductSigmaFinite, ProductSigmaUnique, Tonelli,
-    IteratedIntegrable, Borel, IndicatorReal; Reals Axioms, Abs; Hierarchy
-    Operations, Notations, Orders, HPropLattice, Subsets, Projective; HoTT Basics, Types, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

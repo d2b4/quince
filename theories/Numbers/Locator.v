@@ -24,12 +24,6 @@
     3. Locators under excluded middle
 
     Layer: Numbers.
-    Dependencies: Int, Rationals, RationalsOrder, RationalsOrderedField, RationalsMinMax,
-    RationalsConstructive, OfQConstructive; Hierarchy
-    Operations, Notations, Orders, Apartness, Monoid, Group, Ring,
-    ApartRing, Field, ConstructiveField, PseudoOrder,
-    PseudoOrderedRing, LatticeOfOrder, ConstructiveOrderedField; HoTT
-    Basics, Types, Truncations, ExcludedMiddle.
 
     License: BSD 2-clause (Coq-HoTT); the notice is kept verbatim in
     docs/sources/licenses/Coq-HoTT.md. *)

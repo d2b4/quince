@@ -24,10 +24,6 @@
     3. Primitive recursion
 
     Layer: Logic.
-    Dependencies: Hierarchy List, ListLength, Update, FinSets, FinNat,
-    FinSnoc; Combinatorics GraphPaths; Logic Minsky, MinskySubcode,
-    MinskyGadgets, MinskyLoop, MuRecursive, MuCompile, MuCompileComp;
-    HoTT Basics, Types, Truncations.Core, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

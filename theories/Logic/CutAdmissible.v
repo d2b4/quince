@@ -30,9 +30,6 @@
     3. From natural deduction to G3
 
     Layer: Logic.
-    Dependencies: Logic Syntax, ContextIncl, NaturalDeduction,
-    SequentG3, G3Structural; TypeTheory Binding, Substitution; Hierarchy
-    FinSets, List, ListLength; HoTT Basics, Types, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

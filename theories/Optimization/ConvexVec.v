@@ -19,12 +19,6 @@
     4. Stationary points
 
     Layer: Optimization.
-    Dependencies: Analysis ConvexSet, ConvexFunction, ConvexTangent,
-    Derivatives, FrechetDerivative, DirectionalDerivative, Gradient,
-    LineDerivative; LinearAlgebra DotProduct; Algebra Module,
-    FreeModule, Convex; Reals Axioms, Derived, Ring, Order,
-    Inequalities; Hierarchy Operations, Notations, Orders, HPropLattice,
-    Subsets, FinSets; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

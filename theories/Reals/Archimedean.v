@@ -15,10 +15,6 @@
     3. Archimedean bounds
 
     Layer: Reals.
-    Dependencies: Axioms, Derived, Ring, Order, Inequalities, Pow,
-    Hierarchy
-    Operations and Notations, HoTT Basics, Types, Truncations,
-    Spaces.Nat.
 
     License: MIT (this repository's LICENSE). *)
 

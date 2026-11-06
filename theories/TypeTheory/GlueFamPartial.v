@@ -16,11 +16,6 @@
     2. A family as a partial element
 
     Layer: TypeTheory.
-    Dependencies: GlueUnglueNat, PresheafGlueAction, PresheafGlueFibre,
-    PresheafPartialMap, PresheafCofType, KanFamily, KanPiApp, CubeSieve,
-    CartesianCube, PresheafPi, PresheafPiData, PresheafCwF, PresheafTerms, PresheafTypes,
-    CwF; Categories Category, Functor, NaturalTransformation, Presheaf,
-    Elements, Yoneda; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

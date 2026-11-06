@@ -21,8 +21,6 @@
     3. Examples
 
     Layer: Hierarchy.
-    Dependencies: HoTT Basics, Types, Truncations.Core,
-    Universes.TruncType, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

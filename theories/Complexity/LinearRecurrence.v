@@ -27,10 +27,6 @@
     3. Examples over the integers
 
     Layer: Complexity.
-    Dependencies: Algebra CRingTactic, RingHom, Polynomial, PolyRing,
-    PolyEval; Numbers Int; Hierarchy Operations, Notations, Monoid,
-    Group, Ring, RangeSum, Power; HoTT Basics, Types, Spaces.Nat.Core,
-    Spaces.Int.
 
     License: MIT (this repository's LICENSE). *)
 

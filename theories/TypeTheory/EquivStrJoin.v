@@ -21,11 +21,6 @@
     2. The joined structure
 
     Layer: TypeTheory.
-    Dependencies: EquivStrSides, EquivStrSubst, CpshMapJoin, UnivPartial,
-    KanJoin, FibDecodeComp, GlueEquivStr, KanFamily, PresheafPartialMap,
-    PresheafCofType, PresheafTypes, CubeCofibration, CubeSieve,
-    CartesianCube; Categories Category, Functor, NaturalTransformation,
-    Presheaf, Elements, Yoneda; Hierarchy Lattice; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

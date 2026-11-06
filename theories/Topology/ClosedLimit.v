@@ -18,12 +18,6 @@
     3. Limits of points near a distance
 
     Layer: Topology.
-    Dependencies: Space, Filter, FilterConstructions, FilterLimit,
-    Metric, MetricLimit, Compact, CompleteMetric; Analysis Sequences;
-    Numbers Linarith; Reals Axioms, Derived, Ring, Order, Inequalities,
-    Archimedean; Hierarchy Operations, Notations, Orders, HPropLattice,
-    Subsets, Projective; HoTT Basics, Types, Truncations,
-    ExcludedMiddle, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

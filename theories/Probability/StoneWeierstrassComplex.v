@@ -38,12 +38,6 @@
     6. Examples
 
     Layer: Probability.
-    Dependencies: StoneWeierstrass; Topology Space, Metric, RealMetric,
-    Compact, RealContinuous, FunctionAlgebra; Analysis Complex,
-    ComplexModulus; Numbers Linarith; Reals Axioms, Derived, Ring,
-    Order, Inequalities, Abs; Hierarchy Operations, Notations, Orders,
-    HPropLattice, Subsets; HoTT Basics, Types, Truncations,
-    Universes.TruncType, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

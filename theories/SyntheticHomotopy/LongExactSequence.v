@@ -28,10 +28,6 @@
     3. Classifying fibre sequences
 
     Layer: SyntheticHomotopy.
-    Dependencies: Hierarchy PointedMap, PointedTrunc, ObjectClassifier;
-    SyntheticHomotopy LoopsFunctor, SuccessorStructure, ExactSequence,
-    FiberSequence, ConnectingMap, IdentityModality; HoTT Basics, Types,
-    Pointed.Core, Pointed.Loops, Pointed.pEquiv, Truncations.Core.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

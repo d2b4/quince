@@ -25,19 +25,6 @@
     3. Both distribution functions
 
     Layer: Statistics.
-    Dependencies: Statistics ChiSquared, GammaLaw; Probability HalfLineCdf,
-    DensityHalfLine, DensityMeasure, NormalDensity, Density,
-    RandomVariable, DistributionFunction; Measure RadonNikodymUnique,
-    WithDensity, LebesgueContinuous, LebesgueRiemann, LebesgueIntervals,
-    IndicatorReal, IntegralScaling, Integrable, IntegralAdditive, Integral, ExtendedArith,
-    ExtendedSeries, ExtendedReal, MeasurableReal, LebesgueBorel, Borel, MeasurableMap,
-    SigmaAlgebra; Topology CompactInterval; Analysis GammaHalfInt, GammaHalf,
-    GammaReal, ImproperPower, ImproperLeft, FTC, Primitive,
-    IntegralContinuous, Integral, ChainRule, Derivatives, Continuity, Pi,
-    Sqrt, Rpower, Ln, Exp; Numbers Linarith; Reals Axioms, Derived, Ring,
-    Order, Inequalities, Abs, Dist; Hierarchy OrderedSquares, Operations,
-    Notations, Projective; HoTT Basics, Types, Truncations.Core,
-    ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

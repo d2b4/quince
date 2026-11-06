@@ -17,7 +17,6 @@
     4. Monotone inclusions and copairing for the set-indexed sum
 
     Layer: OrderTheory.
-    Dependencies: HoTT Basics, Types.
 
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)

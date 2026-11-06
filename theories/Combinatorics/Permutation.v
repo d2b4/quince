@@ -24,8 +24,6 @@
     5. Examples on [nat]
 
     Layer: Combinatorics.
-    Dependencies: ListSum, Hierarchy Operations, Notations, Monoid,
-    HoTT Basics, Types, Spaces.Nat, Hierarchy List.
 
     License: MIT (this repository's LICENSE). Original. *)
 

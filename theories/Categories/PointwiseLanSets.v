@@ -14,8 +14,6 @@
     1. Set-valued functors
 
     Layer: Categories.
-    Dependencies: Category, Functor, LanSets, PointwiseLan; HoTT
-    Basics, Types, Colimits.Quotient.
 
     License: MIT (this repository's LICENSE). Original. *)
 

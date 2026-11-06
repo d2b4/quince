@@ -17,10 +17,6 @@
     3. Chasles' relation
 
     Layer: Analysis.
-    Dependencies: Reals Axioms, Ring, Order, Inequalities; Analysis
-    Sequences, DarbouxSums, DarbouxAlgebra, Integral, IntegralLinear;
-    Hierarchy Operations, Notations; Numbers Linarith; HoTT
-    Basics, Types, Truncations.
 
     License: MIT (this repository's LICENSE). *)
 

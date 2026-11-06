@@ -22,9 +22,6 @@
     4. An ordinal and its initial segment in [Ordinal]
 
     Layer: OrderTheory.
-    Dependencies: WellFounded, Ordinal, Simulation, InitialSegment,
-    Hierarchy Operations, Notations, Orders, HoTT Basics, Types,
-    Truncations.
 
     License: BSD 2-clause, derived from Coq-HoTT; notice in
     docs/sources/licenses/Coq-HoTT.md. *)

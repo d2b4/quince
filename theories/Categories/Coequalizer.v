@@ -21,8 +21,6 @@
     2. Sets
 
     Layer: Categories.
-    Dependencies: Category, MonicEpi, Equalizer; Hierarchy Operations,
-    Notations, MerelyRecHSet; HoTT Basics, Types, Truncations.
 
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)

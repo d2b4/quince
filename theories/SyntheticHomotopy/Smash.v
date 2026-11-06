@@ -18,8 +18,6 @@
     3. Recursion and its computation rules
 
     Layer: SyntheticHomotopy.
-    Dependencies: HoTT Basics, Types, Colimits.Pushout, Cubical.DPath,
-    Pointed.Core.
 
     License: BSD 2-clause; adapted from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

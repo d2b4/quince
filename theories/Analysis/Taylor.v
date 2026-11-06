@@ -17,10 +17,6 @@
     3. Examples
 
     Layer: Analysis.
-    Dependencies: TaylorPoly; Reals Axioms, Derived, Ring, Order, Inequalities,
-    Pow; Analysis FunctionLimits, Continuity, Derivatives, ExtremeValue,
-    Rolle; Hierarchy Operations, Notations; HoTT Basics, Types,
-    Truncations, ExcludedMiddle, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). *)
 

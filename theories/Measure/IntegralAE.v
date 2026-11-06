@@ -19,14 +19,6 @@
     4. A zero [Lᵖ] norm
 
     Layer: Measure.
-    Dependencies: ExtendedArith, AlmostEverywhere, LpIntegrable, Integrable,
-    IntegralScaling, Integral, SimpleRep, SimpleIntegral, SimpleFunction,
-    MeasurableExtended, MeasurableReal, MeasureLimits, Measure, Borel,
-    MeasurableMap, SigmaAlgebra, ExtendedReal, ExtendedSeries; Analysis
-    RealPower; Numbers Linarith; Reals Axioms, Derived, Ring, Order,
-    Inequalities, Abs, Archimedean; Hierarchy Operations, Notations, Orders,
-    HPropLattice, CompleteLattice, Subsets, List; HoTT Basics, Types,
-    Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

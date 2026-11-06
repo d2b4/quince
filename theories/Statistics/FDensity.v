@@ -33,16 +33,6 @@
     5. Examples
 
     Layer: Statistics.
-    Dependencies: Statistics GammaLaw, ChiSquared; Probability
-    QuotientDensity, DensityHalfLine, Independence, LebesgueExpectation,
-    ProbabilityMeasure; Measure WithDensity, Integral, IntegralAdditive,
-    IntegralScaling, IndicatorReal, MeasurableReal, MeasurableMap,
-    MeasurableConst, ProductSigma, ExtendedArith, ExtendedReal,
-    ExtendedSeries, SigmaAlgebra, Borel, LebesgueBorel; Analysis Exp,
-    Rpower, GammaReal, GammaConvex; Reals Axioms, Derived, Ring, Order,
-    Inequalities; Numbers Linarith; Hierarchy Operations, Notations,
-    HPropLattice, Subsets, Projective; HoTT Basics, Types,
-    ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

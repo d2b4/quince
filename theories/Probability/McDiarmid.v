@@ -20,13 +20,6 @@
     1. McDiarmid's inequality with Azuma's constant
 
     Layer: Probability.
-    Dependencies: DoobProcess, DoobMartingale, Azuma, Martingale, Filtration,
-    IndependentSelection, Independence, MarkovIntegral,
-    LebesgueExpectation, ProbabilityMeasure; Measure SequenceSigma,
-    SigmaGenerated, MeasurableMap, Borel, SigmaAlgebra; Analysis Exp;
-    Reals Axioms, Derived, Abs; Hierarchy Operations, Notations,
-    RangeSum, Projective; HoTT Basics, Types, Truncations,
-    ExcludedMiddle, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

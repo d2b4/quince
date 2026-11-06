@@ -16,9 +16,6 @@
     3. Clearings
 
     Layer: LinearAlgebra.
-    Dependencies: Determinant, Adjugate, RowSwitch, ClearColumn; Algebra
-    SymmetricGroup, FreeModule, Matrix, CRingTactic; Hierarchy FinSets, Update,
-    Operations, Notations, Monoid, Ring; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

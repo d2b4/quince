@@ -16,11 +16,6 @@
     2. The integral
 
     Layer: Differential.
-    Dependencies: Chart, Atlas, SmoothMap, ManifoldForm, ManifoldFormPullback, SmoothForm,
-    Orientation, BumpCover, LabelSum, ChartIntegral, CompactIntegrable, ChartSum, PartitionIntegral,
-    PartitionExists, ManifoldIntegral, CrossChart; Topology Space, FilterLimit, Compact; Algebra
-    FreeModule; Reals Axioms, Derived, Ring, Order; Hierarchy FinSets, Operations, Notations,
-    Subsets, Projective, List; HoTT Basics, Types, Truncations, ExcludedMiddle, Universes.TruncType.
 
     License: MIT (this repository's LICENSE). Original. *)
 

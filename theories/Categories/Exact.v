@@ -24,9 +24,6 @@
     3. The ends of a sequence; kernels
 
     Layer: Categories.
-    Dependencies: Category, ZeroObject, MonicEpi, Kernel, Preadditive,
-    PreadditiveKernel, Additive, Abelian, AbelianPullback; Hierarchy
-    Operations, Notations; HoTT Basics, Types.
 
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)

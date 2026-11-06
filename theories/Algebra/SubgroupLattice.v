@@ -20,10 +20,6 @@
     4. The lattice
 
     Layer: Algebra.
-    Dependencies: Subgroup, SylowSet; Hierarchy Operations, Notations,
-    Orders, Lattice, LatticeOrder, LatticeOfOrder, Monoid,
-    AlgebraStructures; Combinatorics FiniteTypes,
-    FiniteSumTypes; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

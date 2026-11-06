@@ -18,11 +18,6 @@
     4. The standard normal density
 
     Layer: Probability.
-    Dependencies: Density; Analysis Exp, Sqrt, Pi, GaussianDerivative,
-    Gaussian, GaussianTail, Continuity, Derivatives, ExpDerivative,
-    ImproperLine, ImproperAlgebra, ImproperSubstitution; Reals Axioms, Derived,
-    Ring, Order, Inequalities; Hierarchy Operations, Notations; HoTT
-    Basics, Types, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). *)
 

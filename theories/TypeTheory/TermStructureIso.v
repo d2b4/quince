@@ -19,11 +19,6 @@
     3. Uniqueness of compatible term-structures
 
     Layer: TypeTheory.
-    Dependencies: Categories Category, Functor, NaturalTransformation;
-    TypeTheory CwF, NaturalModel, TypeCategory, TypeCategoryLift,
-    TypeCategoryOfModel, SectionTerms, ModelOfTypeCategory,
-    TermStructure, TermStructurePath; Hierarchy Operations, Notations;
-    HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

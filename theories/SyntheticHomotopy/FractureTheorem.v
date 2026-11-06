@@ -18,8 +18,6 @@
     2. The fracture gluing theorem
 
     Layer: SyntheticHomotopy.
-    Dependencies: LexModality; HoTT Basics, Types, Extensions,
-    Limits.Pullback, Modalities (Modality, Accessible).
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

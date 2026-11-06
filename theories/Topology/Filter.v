@@ -35,9 +35,6 @@
     4. Images and limits along filters
 
     Layer: Topology.
-    Dependencies: Space; Hierarchy Operations, Notations, HPropLattice,
-    CompleteLattice, Subsets, FinSets; HoTT Basics, Types, Truncations,
-    Universes.TruncType.
 
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)

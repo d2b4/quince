@@ -26,10 +26,6 @@
     6. Decidable paths
 
     Layer: Algebra.
-    Dependencies: RingHom, RationalsToField; Numbers Int, OfInt,
-    Rationals, RationalsRing, RationalsField, RationalsOrderedField;
-    Hierarchy Operations, Notations, Monoid, Ring, Orders, Field,
-    OrderedRing; HoTT Basics, Types, Spaces.Int.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

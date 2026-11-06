@@ -22,8 +22,6 @@
     5. Examples on the two-element ring
 
     Layer: Hierarchy.
-    Dependencies: Operations, Notations, Orders, Monoid, Ring,
-    OrderedRing, HoTT Basics, Types, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

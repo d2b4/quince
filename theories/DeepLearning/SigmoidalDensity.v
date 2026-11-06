@@ -27,12 +27,6 @@
     2. Density
 
     Layer: DeepLearning.
-    Dependencies: Sigmoidal, ReluDensity, Feedforward; Algebra
-    FreeModule, Matrix; Analysis UniformContinuity, ExtremeValue; Reals
-    Axioms, Derived, Ring, Order, Inequalities, Abs, AbsTriangle, Dist,
-    Archimedean; Numbers Linarith; Hierarchy RangeSum, FinBlocks,
-    Operations, Notations, OrderedSquares; HoTT Basics, Types,
-    Truncations.Core, ExcludedMiddle, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

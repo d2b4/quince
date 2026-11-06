@@ -18,13 +18,6 @@
     2. Convergence in [L¹]
 
     Layer: Measure.
-    Dependencies: CondExpSets, IntegrableSets, DominatedConvergence,
-    IndicatorReal, IntegralLinear, L2Inner, LpIntegrable, Integrable,
-    MeasurableReal, Measure, Borel, MeasurableMap, SigmaAlgebra,
-    ExtendedReal; Analysis Sequences; Numbers Linarith; Reals Axioms, Derived,
-    Ring, Order, Inequalities, Abs, AbsTriangle, Dist, Archimedean;
-    Hierarchy Operations, Notations, Orders, Subsets; HoTT
-    Basics, Types, Truncations, ExcludedMiddle, Spaces.Nat.Core.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)

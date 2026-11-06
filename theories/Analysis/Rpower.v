@@ -6,8 +6,6 @@
     Rpower.v; nothing is copied.
 
     Layer: Analysis.
-    Dependencies: Exp, Ln, Reals Axioms, Ring, Inequalities, Pow,
-    Hierarchy Operations and Notations, HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). *)
 

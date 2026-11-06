@@ -23,13 +23,6 @@
     3. Local finiteness and a positive sum
 
     Layer: Differential.
-    Dependencies: Atlas, BumpCover, ClosedBall, SmoothBump, SmoothInv,
-    LocalSum; Topology Space; Analysis SmoothStep, InfiniteProduct; Algebra FreeModule;
-    Reals Axioms, Derived, Ring, Order, Inequalities, Archimedean;
-    Numbers Linarith;
-    Hierarchy FinSets, Operations, Notations, Orders, Subsets, RangeSum;
-    HoTT Basics, Types, Truncations, ExcludedMiddle,
-    Universes.TruncType, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

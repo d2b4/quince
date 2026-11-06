@@ -18,9 +18,6 @@
     3. Computations
 
     Layer: TypeTheory.
-    Dependencies: Categories Category, Functor, NaturalTransformation,
-    Terminal, Yoneda; TypeTheory CwF, NaturalModel; Hierarchy Operations,
-    Notations; HoTT Basics, Types, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

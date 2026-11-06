@@ -23,8 +23,6 @@
     2. Transformations of families, units and counits
 
     Layer: SyntheticHomotopy.
-    Dependencies: HoTT Basics, Types, HFiber, Truncations.Core,
-    Modalities.ReflectiveSubuniverse, Modalities.Modality.
 
     License: BSD 2-clause; adapted from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

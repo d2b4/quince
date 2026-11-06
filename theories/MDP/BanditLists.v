@@ -20,11 +20,6 @@
     4. Examples
 
     Layer: MDP.
-    Dependencies: BanditSoftmax, SoftmaxGradient, SoftmaxPartial,
-    StochasticPolicy, Pmf; Combinatorics ListSum, ListSumMap; Reals
-    Axioms, Derived, Ring, Order, Inequalities, MinMax; Numbers
-    Linarith; Hierarchy Operations, Notations, Orders, List; HoTT
-    Basics, Types, Truncations, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 
@@ -33,7 +28,7 @@ From Quince.Hierarchy Require Import List Operations Notations Orders.
 From Quince.Combinatorics Require Import ListSum ListSumMap.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities MinMax.
 From Quince.Numbers Require Import Linarith.
-From Quince.MDP Require Import Pmf StochasticPolicy SoftmaxPartial SoftmaxGradient BanditSoftmax.
+From Quince.MDP Require Import Pmf StochasticPolicy.
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 

@@ -11,8 +11,6 @@
     1. The axiomatic reals as a model
 
     Layer: Reals.
-    Dependencies: Axioms, Completeness; Hierarchy Operations,
-    Notations, CompleteField; HoTT Basics.
 
     License: MIT (this repository's LICENSE). Original. *)
 

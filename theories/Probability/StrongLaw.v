@@ -19,16 +19,6 @@
     2. The strong law
 
     Layer: Probability.
-    Dependencies: StrongLawBounds, UnionBound, BorelCantelli,
-    VarianceSum, MarkovIntegral, LebesgueExpectation, Independence,
-    ProbabilityMeasure; Measure IntegralLinear, Integrable,
-    MeasurableReal, MeasureMonotone, FiniteMeasure, Measure,
-    ExtendedReal, Borel, MeasurableMap, SigmaAlgebra; Analysis
-    SquareSums, InverseSquares, AbsoluteSeries, LimitAlgebra, Series,
-    Sequences; Numbers Linarith; Reals Axioms, Derived, Ring, Order,
-    Inequalities, Abs, AbsTriangle, Archimedean, Sum; Hierarchy
-    Operations, Notations, Orders, HPropLattice, Subsets, RangeSum; HoTT
-    Basics, Types, Truncations.Core, ExcludedMiddle, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

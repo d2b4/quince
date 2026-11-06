@@ -21,11 +21,6 @@
     4. [exp (i π) = -1]
 
     Layer: Analysis.
-    Dependencies: Complex, ComplexModulus, ComplexSeries,
-    ComplexPowerSeries, Series, Radius, ExpSeries, TrigSeries, Pi, Tan;
-    Reals Axioms, Ring, Order, Inequalities, Abs, Pow; Numbers Linarith;
-    Hierarchy Operations, Notations, Monoid, Ring, Power;
-    HoTT Basics, Types, Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). *)
 

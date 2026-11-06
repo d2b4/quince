@@ -20,10 +20,6 @@
     3. Decay against the exponential
 
     Layer: Analysis.
-    Dependencies: Exp, ExpPolyDecay, Derivatives, FunctionLimits; Numbers
-    Linarith; Reals Axioms, Derived, Ring, Order, Inequalities, Pow,
-    MinMax, Abs, AbsTriangle; Hierarchy List, Operations, Notations; HoTT
-    Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

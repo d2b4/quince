@@ -1,3 +1,3 @@
 (** A fixture file of the standards tests.
-    Layer: StatsBook. Dependencies: none.
+    Layer: StatsBook.
     License: MIT (this repository's LICENSE). *)

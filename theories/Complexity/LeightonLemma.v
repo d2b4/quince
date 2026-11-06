@@ -29,10 +29,6 @@
     5. Examples
 
     Layer: Complexity.
-    Dependencies: Analysis Exp, Ln, Rpower, Integral, IntegralLinear;
-    Numbers Linarith; Reals Axioms, Derived, Ring, Order, Inequalities,
-    MinMax, Archimedean; Hierarchy Operations, Notations; HoTT Basics,
-    Types, Spaces.Nat.Core; Stdlib Setoid, Morphisms, Ring, Field.
 
     License: MIT (this repository's LICENSE). *)
 

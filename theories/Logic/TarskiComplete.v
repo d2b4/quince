@@ -28,11 +28,6 @@
     3. Completeness
 
     Layer: Logic.
-    Dependencies: Logic Syntax, ContextIncl, Fragments,
-    NaturalDeduction, NdNegation, KripkeComplete, KripkeStability,
-    TarskiModel, TarskiSound, HenkinSig, FormEnum, SyntacticModel;
-    Combinatorics Maybe; Hierarchy FinSets, List; HoTT Basics, Types,
-    Truncations.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

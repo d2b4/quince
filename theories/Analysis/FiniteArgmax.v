@@ -19,10 +19,6 @@
     3. Examples
 
     Layer: Analysis.
-    Dependencies: Numbers Linarith; Reals Axioms, Derived, Ring, Order,
-    Inequalities, Abs, Dist, MinMax; Hierarchy Operations, Notations,
-    Orders, FinSets; Combinatorics FiniteTypes, FinArgmax; HoTT Basics, Types,
-    Truncations, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). *)
 

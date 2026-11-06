@@ -23,15 +23,6 @@
     2. Tsitsiklis's lemma 1 started late
 
     Layer: MDP.
-    Dependencies: TsitsiklisTruncation, TsitsiklisLemma1, DvoretzkyL2;
-    Probability Filtration, LebesgueExpectation, ProbabilityMeasure;
-    Measure UniformAE, CondExpPos, CondExpL2, L2Hilbert, LpSpace,
-    LpIntegrable, AlmostEverywhere, MeasurableReal, ExtendedSeries,
-    ExtendedReal, Measure, Borel, MeasurableMap, SigmaAlgebra; Analysis
-    SquareSums, HarmonicSeries, ProductDivergent, Sequences; Numbers
-    Linarith; Reals Axioms, Derived, Inequalities; Hierarchy Operations,
-    Notations, Orders, RangeSum, Projective; HoTT Basics, Types,
-    Truncations, ExcludedMiddle, Colimits.Quotient, Spaces.Nat.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)

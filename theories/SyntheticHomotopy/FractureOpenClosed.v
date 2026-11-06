@@ -19,9 +19,6 @@
     3. The fracture square of an open and a closed modality
 
     Layer: SyntheticHomotopy.
-    Dependencies: Nullification, LexModality, OpenModality,
-    ClosedModality, FractureTheorem; HoTT Basics, Types, Extensions,
-    Limits.Pullback, Modalities (Modality, Accessible).
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

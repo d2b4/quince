@@ -14,8 +14,6 @@
     2. Products over labels
 
     Layer: Probability.
-    Dependencies: FiniteSelection; Reals Axioms, Derived, Ring;
-    Hierarchy Operations, Notations; HoTT Basics, Types, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

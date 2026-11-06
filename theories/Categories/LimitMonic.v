@@ -12,8 +12,6 @@
     2. Cospans and their limits
 
     Layer: Categories.
-    Dependencies: Category, Diagram, Equalizer, MonicEpi; Combinatorics
-    Graph; Hierarchy Operations, Notations; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

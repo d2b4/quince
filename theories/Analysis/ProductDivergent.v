@@ -27,11 +27,6 @@
     4. Examples
 
     Layer: Analysis.
-    Dependencies: InfiniteProduct, Exp, ExpDerivative, Sequences,
-    Series; Numbers Linarith; Reals Axioms, Derived, Ring, Order, Inequalities,
-    Abs, AbsTriangle, Dist, Archimedean; Hierarchy Operations,
-    Notations, RangeSum, OrderedSquares; HoTT Basics,
-    Types, Truncations, Spaces.Nat.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)

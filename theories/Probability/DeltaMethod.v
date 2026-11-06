@@ -27,14 +27,6 @@
     4. The delta method
 
     Layer: Probability.
-    Dependencies: ProbabilityMeasure, RandomVariable, LebesgueExpectation,
-    WeakConvergence, ConvergenceInProbability, Slutsky; Measure SigmaAlgebra,
-    MeasurableMap, Borel, MeasureMonotone, FiniteMeasure,
-    MeasurableReal; Analysis Sequences, FunctionLimits, Continuity,
-    Derivatives; Reals Axioms, Derived, Ring, Order, Inequalities, Abs,
-    AbsTriangle, MinMax, Dist; Numbers Linarith; Hierarchy Operations,
-    Notations, Orders, HPropLattice; HoTT Basics, Types, Truncations,
-    ExcludedMiddle, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

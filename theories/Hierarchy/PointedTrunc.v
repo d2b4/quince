@@ -28,9 +28,6 @@
     4. Examples
 
     Layer: Hierarchy.
-    Dependencies: Hierarchy PointedModality; HoTT Basics, Types, Pointed
-    (Core, pEquiv), Truncations (Core, Connectedness),
-    Modalities.ReflectiveSubuniverse.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

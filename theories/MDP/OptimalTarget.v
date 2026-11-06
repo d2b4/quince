@@ -17,11 +17,6 @@
     2. Examples
 
     Layer: MDP.
-    Dependencies: OptimalSimulation, OptimalPolicy, BellmanOptimal,
-    PerformanceDifference, Mdp, Pmf, PmfExpectation, PmfVariance; Numbers
-    Linarith; Reals Axioms, Derived, Ring, Order, Inequalities, Abs,
-    AbsTriangle; Combinatorics FiniteTypes; Hierarchy Operations,
-    Notations, Orders; HoTT Basics, Types, Truncations.
 
     License: MIT (this repository's LICENSE). Original. *)
 

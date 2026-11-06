@@ -17,11 +17,6 @@
     2. Along a path of elements
 
     Layer: TypeTheory.
-    Dependencies: IdEquivStr, CoeExtend, KanFillValue, KanFill, KanSubst,
-    KanCapRead, KanPiApp, GlueEquivStr, KanStructure, KanFamily,
-    CubeCofibration, CubeSieve, CartesianCube, PresheafTypes; Categories
-    Category, Functor, NaturalTransformation, Presheaf, Elements; HoTT
-    Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

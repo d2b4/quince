@@ -20,10 +20,6 @@
     3. Sylow subgroups
 
     Layer: Algebra.
-    Dependencies: Subgroup, LeftCoset, Lagrange, SylowExtend;
-    Combinatorics ClassCount, FiniteTypes; Hierarchy Operations,
-    Notations, Monoid, AlgebraStructures; HoTT Basics, Types,
-    Truncations, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

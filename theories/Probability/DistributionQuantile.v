@@ -19,13 +19,6 @@
     4. Examples
 
     Layer: Probability.
-    Dependencies: Probability ProbabilityMeasure, DistributionFunction;
-    Measure SigmaAlgebra, FiniteMeasure, MeasureMonotone,
-    MeasureContinuity, Borel; Topology RealSpace; Analysis Sequences,
-    LimitOrder; Numbers Linarith; Reals Axioms, Derived, Ring,
-    Inequalities, Abs, Dist, Archimedean, Completeness; Hierarchy
-    Operations, Notations; HoTT Basics, Types, Truncations.Core,
-    ExcludedMiddle, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

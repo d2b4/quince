@@ -27,10 +27,6 @@
     4. Examples
 
     Layer: Topology.
-    Dependencies: Space, Compact, Filter, FilterConstructions,
-    FilterLimit, Ultrafilter, UltrafilterCompact, PiTopology; Hierarchy
-    Projective, Operations, Notations, HPropLattice, Subsets; HoTT
-    Basics, Types, Truncations, Universes.TruncType, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

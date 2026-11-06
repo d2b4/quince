@@ -30,8 +30,6 @@
     5. A monoidal structure is skew-monoidal
 
     Layer: Categories.
-    Dependencies: Category, SkewMonoidal, Monoidal, MonoidalFunctor; Hierarchy
-    Operations, Notations; HoTT Basics, Types.
 
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)

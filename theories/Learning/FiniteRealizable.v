@@ -28,12 +28,6 @@
     4. Empirical risk minimisation
 
     Layer: Learning.
-    Dependencies: Probability ProbabilityMeasure, FiniteSelection,
-    UnionBound, Independence, IndependentSample; Measure SigmaAlgebra, MeasurableMap,
-    FiniteMeasure; Analysis Exp, Ln, ProductDivergent, SquareSums; Reals
-    Axioms, Derived, Ring, Order, Inequalities; Hierarchy Operations,
-    Notations, HPropLattice, Subsets, RangeSum; HoTT Basics, Types,
-    Truncations, ExcludedMiddle, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -26,11 +26,6 @@
     3. The ∞-groups of groups
 
     Layer: SyntheticHomotopy.
-    Dependencies: SyntheticHomotopy ClassifyingSpace,
-    ClassifyingSpaceLoops, ClassifyingSpaceFunctor, Pi1,
-    WhiteheadsPrinciple, LoopsFunctor; Algebra GroupHom, OoGroup;
-    Hierarchy Monoid, AlgebraStructures; HoTT Basics, Types, Pointed,
-    Truncations.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

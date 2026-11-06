@@ -24,20 +24,16 @@ stating, in this order:
    An edition or locator not read from the work itself is marked as
    from memory. Existing headers are not swept: a header gets the
    edition when a session next edits its file or a review reaches it.
-3. The layer (the `theories/` subdirectory) and the project files it
-   depends on.
+3. The layer (the `theories/` subdirectory).
 4. A `License:` line naming the file's license and where its notice is
    kept, per [licensing.md](licensing.md).
 
 `scripts/check_standards.py` checks items 3 and 4 (since 2026-10-21
 for item 3): the header has a line `Layer: <Dir>`, naming the file's
-subdirectory of `theories/` (any layer for a file directly under it),
-and a `Dependencies:` line. Since 2026-10-23 it also checks that each
-kernel module the line's `HoTT` clause names is one the file depends on,
-directly or through the Quince files it imports, as dune resolved them;
-Quince modules go in their layer's clause (`Hierarchy List`), never in
-the `HoTT` one. When an import changes, rewrite the line from the
-file's imports rather than from a neighbour's header.
+subdirectory of `theories/` (any layer for a file directly under it).
+Headers carried a `Dependencies:` line until 2026-11-06, when the owner
+dropped it: it repeated the imports directly below it, and had drifted
+from them. The imports are the record of what a file depends on.
 
 Example:
 
@@ -48,7 +44,6 @@ Example:
     (Tom de Jong) into the Coq-HoTT foundation.
 
     Layer: OrderTheory.
-    Dependencies: DirectedSets, HoTT Basics/Types/Truncations.
 
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)

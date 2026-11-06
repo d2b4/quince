@@ -17,13 +17,6 @@
     1. The substituted map
 
     Layer: TypeTheory.
-    Dependencies: GlueValueSubst, KanAdjustSubst, PresheafGlueSubst, GlueUnglueNat,
-    PresheafPartialMapSubst, CpshMapJoin, PresheafGlueAction,
-    PresheafGlueFibre, PresheafPartialMap, PresheafCofType, KanPiApp,
-    CubeSieve, CartesianCube, PresheafPiData, PresheafCwF,
-    PresheafTypes, CwF; Categories Category, Functor,
-    NaturalTransformation, Presheaf, Elements, Yoneda; HoTT Basics,
-    Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

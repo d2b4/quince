@@ -16,9 +16,6 @@
     2. Runs
 
     Layer: Logic.
-    Dependencies: Hierarchy List, ListLength, Update; Combinatorics
-    GraphPaths; Logic Minsky, MinskySubcode, MinskyGadgets; HoTT Basics,
-    Types, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

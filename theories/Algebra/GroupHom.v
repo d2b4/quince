@@ -17,14 +17,12 @@
     3. Examples
 
     Layer: Algebra.
-    Dependencies: Hierarchy Operations, Notations, Monoid,
-    AlgebraStructures; HoTT Basics, Types.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Operations Notations Monoid Group AlgebraStructures.
+From Quince.Hierarchy Require Import Operations Notations Monoid Group.
 
 (** * 1. Homomorphisms *)
 

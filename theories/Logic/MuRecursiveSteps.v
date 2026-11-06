@@ -15,8 +15,6 @@
     3. Bounds on fuel
 
     Layer: Logic.
-    Dependencies: MuRecursive, SyntheticComputability; Hierarchy
-    FinSets, FinSnoc; HoTT Basics, Types, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -19,7 +19,6 @@
     3. An increasing sequence of primes
 
     Layer: Combinatorics.
-    Dependencies: NatDivision, NatDivides, PrimeDividesPrime, Factorial; HoTT Basics, Types, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

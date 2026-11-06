@@ -19,11 +19,6 @@
     3. A unit vector as a column of an orthogonal matrix
 
     Layer: LinearAlgebra.
-    Dependencies: DotProduct, EuclideanNorm, VectorSpace, Dual,
-    Symmetric; Algebra Module, FreeModule, Matrix, MatrixRing,
-    MatrixTranspose, CRingTactic; Combinatorics ListSum, FiniteSum,
-    FiniteSumRing; Hierarchy FinSets, Operations, Notations, Monoid,
-    Group, Ring, Field, OrderedRing, OrderedField; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -16,11 +16,6 @@
     3. The symbol at [2]
 
     Layer: NumberTheory.
-    Dependencies: GaussFold, GaussLemma, Legendre, LegendreEuler,
-    IntResidue, IntMod, Totient; Combinatorics Counting, ListSum;
-    Algebra IdealGenerated, Divisibility; Numbers Nat, Int; Hierarchy
-    Operations, Notations, Monoid, Ring, Power, FinNat, FinSets; HoTT
-    Basics, Types, Truncations, Spaces.Nat, Spaces.Int.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -18,11 +18,6 @@
     2. Sections of product-measurable subsets
 
     Layer: Measure.
-    Dependencies: ProductSigma, Dynkin, PiLambda, MeasurableReal, MeasurableLimit,
-    FiniteMeasure, MeasureMonotone, Borel, MeasurableMap, SigmaAlgebra;
-    Analysis Sequences; Reals Axioms, Ring, Sum; Hierarchy Operations,
-    Notations, HPropLattice, Subsets, RangeSum; HoTT Basics, Types,
-    Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -18,10 +18,6 @@
     2. Weakening and instantiation
 
     Layer: TypeTheory.
-    Dependencies: CwF, CwFWeaken, PresheafTypes, PresheafTerms,
-    PresheafCwF; Categories Category, Functor, NaturalTransformation,
-    Presheaf, Elements; Hierarchy Operations, Notations; HoTT Basics,
-    Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

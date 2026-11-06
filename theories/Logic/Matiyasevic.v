@@ -23,9 +23,6 @@
     3. From the sequences to the system
 
     Layer: Logic.
-    Dependencies: Logic Pell, PellSolutions, PellDivides, PellSquare,
-    PellCongruence, PellResidue; Combinatorics NatCongruence,
-    NatDivides, NatNormalize; HoTT Basics, Types, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

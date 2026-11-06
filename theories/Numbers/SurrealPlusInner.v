@@ -14,7 +14,6 @@
     2. The inner step of addition
 
     Layer: Numbers.
-    Dependencies: HoTT Basics, Types, Spaces.No.Core.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

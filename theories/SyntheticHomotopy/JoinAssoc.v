@@ -22,12 +22,6 @@
     3. The triangle law
 
     Layer: SyntheticHomotopy.
-    Dependencies: Quince Categories Category, WildCore, WildStrong,
-    WildUniverse, WildEquiv, WildEquivInstances, WildNatTrans,
-    WildFunctorCat, WildBifunctor, WildMonoidal; SyntheticHomotopy
-    JoinCore, JoinFunctor, JoinSym, JoinEmpty, TriJoinInd, TriJoinRec,
-    TriJoinRecPath, TriJoinRecNat, TriJoinFunctor, TriJoinFunctorJoin,
-    JoinTwist; HoTT Basics, Types, Spaces.Nat.Core.
 
     License: BSD 2-clause; adapted from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

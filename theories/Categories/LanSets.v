@@ -20,9 +20,6 @@
     3. The universal property
 
     Layer: Categories.
-    Dependencies: Category, Functor, NaturalTransformation,
-    FunctorCategory, Reflection, KanExtension; Hierarchy Operations,
-    Notations; HoTT Basics, Types, Colimits.Quotient.
 
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)

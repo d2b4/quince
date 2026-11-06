@@ -22,10 +22,6 @@
     2. The logarithm's increment
 
     Layer: Analysis.
-    Dependencies: Analysis Ln, IteratedLog, IteratedLogStep; Numbers
-    Linarith; Reals Axioms, Derived, Ring, Order, Inequalities,
-    Archimedean; Hierarchy Operations, Notations, Orders, DecField,
-    RangeSum; HoTT Basics, Types, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

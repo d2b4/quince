@@ -28,13 +28,6 @@
     3. Almost surely
 
     Layer: MDP.
-    Dependencies: TsitsiklisStarts, TsitsiklisLemma2; Measure AELimit,
-    AlmostEverywhere, Measure, ExtendedReal, SigmaAlgebra; Analysis
-    ProductDivergent, Sequences; Numbers Linarith; Reals Axioms,
-    Derived, Ring, Order, Inequalities, Abs, Dist; Hierarchy Operations,
-    Notations, Orders, FinInduction, FinNat, FinSeq, FinSets;
-    Combinatorics FiniteTypes; HoTT Basics, Types, Truncations,
-    ExcludedMiddle, Spaces.Nat.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)

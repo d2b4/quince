@@ -20,14 +20,6 @@
     4. Density
 
     Layer: DeepLearning.
-    Dependencies: Topology CompactSubspace, CompactBox, Compact, SupMetric,
-    Space, Metric, RealMetric, RealContinuous, FunctionAlgebra;
-    Probability StoneWeierstrass; LinearAlgebra DotProduct,
-    EuclideanNorm; Analysis Exp, ExpDerivative; Algebra FreeModule;
-    Combinatorics ListSum, FiniteTypes; Reals Axioms, Derived, Ring,
-    Order, Abs, Dist; Numbers Linarith; Hierarchy List, FinSets,
-    Operations, Notations, Subsets; HoTT Basics, Types,
-    Truncations.Core, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

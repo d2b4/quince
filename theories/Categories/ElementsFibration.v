@@ -17,8 +17,6 @@
     3. The cleaving
 
     Layer: Categories.
-    Dependencies: Category, Functor, Elements, CartesianMorphism,
-    Fibration; Hierarchy Operations, Notations; HoTT Basics, Types.
 
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)

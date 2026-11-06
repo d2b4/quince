@@ -22,8 +22,6 @@
     2. Well-foundedness on normal forms
 
     Layer: Logic.
-    Dependencies: CantorNormalForm; OrderTheory WellFounded; HoTT
-    Basics, Types, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

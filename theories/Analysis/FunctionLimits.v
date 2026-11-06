@@ -20,10 +20,6 @@
     5. Uniqueness of the limit
 
     Layer: Analysis.
-    Dependencies: Reals Axioms, Derived, Ring, Order, Inequalities, Abs,
-    AbsTriangle, Dist, MinMax; Analysis Sequences, LimitAlgebra;
-    Hierarchy Operations and Notations; HoTT Basics, Types,
-    Truncations.
 
     License: MIT (this repository's LICENSE). *)
 

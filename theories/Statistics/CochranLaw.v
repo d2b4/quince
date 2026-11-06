@@ -29,18 +29,6 @@
     3. The laws
 
     Layer: Statistics.
-    Dependencies: Statistics CochranIndependent, CochranBasis,
-    GaussianOrthogonal, NoncentralChiSquared, GaussianVector,
-    JointDensity; Probability IndependentReindex, Independence,
-    ProbabilityMeasure, RandomVariable, NormalDensity, DensityMeasure,
-    LebesgueExpectation; Measure SigmaAlgebra, MeasurableMap, Borel, ExtendedReal;
-    LinearAlgebra Semidefinite, Householder, RankNullity, DotProduct,
-    Symmetric; Algebra FreeModule, Matrix, MatrixRing, MatrixTranspose,
-    PairSums;
-    Combinatorics ListSum, FinSubsets, FinSubsetEnum; Reals Axioms,
-    Derived, Order, Ring, Inequalities; Hierarchy Fin, FinNat, Operations, Notations,
-    Subsets, Projective; HoTT Basics, Types, ExcludedMiddle,
-    Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

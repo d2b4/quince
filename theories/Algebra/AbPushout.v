@@ -23,10 +23,6 @@
     2. The universal property
 
     Layer: Algebra.
-    Dependencies: GroupHom, AbHom, Subgroup, KernelImage,
-    NormalSubgroup, QuotientGroup, Biproduct; Hierarchy Operations,
-    Notations, Monoid, Group, AlgebraStructures; HoTT Basics, Types,
-    Truncations, Colimits.Quotient.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

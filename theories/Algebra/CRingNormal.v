@@ -19,8 +19,6 @@
     2. Sorting and cancelling
 
     Layer: Algebra.
-    Dependencies: Numbers Monomial (the monomials, their order and
-    sorting); Hierarchy List; HoTT Basics, Types, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

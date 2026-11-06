@@ -23,8 +23,6 @@
     3. Uniqueness up to isomorphism
 
     Layer: Categories.
-    Dependencies: Category, Iso, Functor, BinProduct; Hierarchy
-    Operations, Notations; HoTT Basics, Types.
 
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)

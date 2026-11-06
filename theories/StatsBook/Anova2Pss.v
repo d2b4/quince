@@ -11,8 +11,6 @@
     by three natural numbers, the page's y_ijk, in place of the nested
     lists of the Stdlib proof kept outside the repository.
     Layer: StatsBook.
-    Dependencies: Hierarchy/RangeSum; Reals/Axioms, Ring, Order,
-    Inequalities, Archimedean; StatsBook/StatsLibRange, Anova2Means.
     License: CC BY-SA 4.0. This file is an adaptation (a formal proof of
     the stated theorem); see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)

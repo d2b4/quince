@@ -21,9 +21,6 @@
     3. The Kronecker delta and the basis, and on [Fin (n + 1)]
 
     Layer: Algebra.
-    Dependencies: GroupHom, IntPower, PairSums, Module; Combinatorics
-    ListSum, FiniteSum; Hierarchy Operations, Notations, Monoid, Ring,
-    FinSets; HoTT Basics, Types.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

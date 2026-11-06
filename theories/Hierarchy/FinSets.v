@@ -11,7 +11,6 @@
     the closed core of Coq-HoTT (docs/standards/kernel.md).
 
     Layer: Hierarchy.
-    Dependencies: Hierarchy Fin, FinTranspose, FinEquiv, FinSegments.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

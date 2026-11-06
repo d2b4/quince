@@ -23,10 +23,6 @@
     3. Examples
 
     Layer: Topology.
-    Dependencies: Space, Metric, RealMetric, Compact, RealContinuous;
-    Numbers Linarith; Reals Axioms, Derived, Ring, Order, Inequalities,
-    Abs, Dist; Hierarchy Operations, Notations, Orders, Subsets; HoTT
-    Basics, Types, Truncations.Core, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -23,13 +23,6 @@
     3. Examples
 
     Layer: Statistics.
-    Dependencies: FisherInformation, WaldSample; Probability
-    Independence, IndependentSample; Measure SigmaAlgebra,
-    MeasurableMap, Borel, MeasurableReal, MeasurableInverse; Analysis
-    Derivatives, TaylorLocal, AbsoluteSeries; Reals Axioms, Derived,
-    Ring, Order, Inequalities, Abs, AbsTriangle, Dist; Numbers Linarith;
-    Hierarchy Operations, Notations, Subsets, RangeSum, OrderedSquares;
-    HoTT Basics, Types, ExcludedMiddle, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

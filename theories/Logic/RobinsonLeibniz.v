@@ -23,10 +23,6 @@
     5. [Δ₁] formulas closed under the connectives
 
     Layer: Logic.
-    Dependencies: Logic RobinsonOpen, RobinsonChurch, RobinsonModel,
-    Robinson, TarskiModel, Syntax, NaturalDeduction; TypeTheory
-    Binding, Substitution; Hierarchy FinSets, List; HoTT Basics, Types,
-    Truncations.Core, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

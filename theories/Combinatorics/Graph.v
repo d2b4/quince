@@ -23,7 +23,6 @@
     4. Examples
 
     Layer: Combinatorics.
-    Dependencies: HoTT Basics, Types.
 
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)

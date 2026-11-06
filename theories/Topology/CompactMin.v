@@ -26,12 +26,6 @@
     4. Examples
 
     Layer: Topology.
-    Dependencies: Space, Metric, MetricLimit, RealMetric, Compact,
-    RealContinuous, InnerNorm, Hilbert; Analysis FrechetDerivative,
-    Gradient; LinearAlgebra DotProduct; Algebra FreeModule; Numbers
-    Linarith; Reals Axioms, Derived, Ring, Order, Inequalities, Abs, AbsTriangle,
-    MinMax, Sqrt; Hierarchy List, Operations, Notations, Orders,
-    Subsets; HoTT Basics, Types, Truncations.Core, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

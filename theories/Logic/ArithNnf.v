@@ -22,9 +22,6 @@
     3. Truth of closed literals
 
     Layer: Logic.
-    Dependencies: Syntax, Robinson, RobinsonLeibniz; TypeTheory
-    Binding, Substitution; Hierarchy Fin; HoTT Basics, Types,
-    Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

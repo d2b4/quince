@@ -20,8 +20,6 @@
     2. The cwf and its projection
 
     Layer: TypeTheory.
-    Dependencies: CwF, CwFMorphism; Categories Category, Functor,
-    NaturalTransformation, Elements; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

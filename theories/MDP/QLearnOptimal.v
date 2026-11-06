@@ -16,15 +16,6 @@
     2. Examples
 
     Layer: MDP.
-    Dependencies: QLearnConverge, QLearnIterates, QValues, PmfSelect,
-    PmfExpectation, Pmf; Probability Filtration, ProbabilityMeasure,
-    LebesgueExpectation; Measure UniformAE, AlmostEverywhere,
-    MeasurableMap, SigmaAlgebra; Analysis Sequences, ProductDivergent;
-    Hierarchy Operations, Notations, Orders, HPropLattice, Subsets,
-    RangeSum, Projective, FinInduction, FinNat, FinSeq, FinSets; Reals
-    Axioms, Derived, Order, Inequalities, Abs; Combinatorics
-    FiniteTypes; HoTT Basics, Types, Truncations, ExcludedMiddle,
-    Spaces.Nat.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)

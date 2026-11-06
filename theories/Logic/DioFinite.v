@@ -21,10 +21,6 @@
     3. [Drel] gives [IsDiophantine]
 
     Layer: Logic.
-    Dependencies: Logic DioSingle, DioFun, DioLogic, Diophantine;
-    Combinatorics NatDivides; Hierarchy
-    Fin, FinBlocks, FinNat; HoTT Basics, Types, Truncations.Core,
-    Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -24,14 +24,6 @@
     3. The inner product
 
     Layer: Measure.
-    Dependencies: IndicatorReal, IntegralAE, IntegralLinear, Integrable, LpIntegrable,
-    AlmostEverywhere, MeasurableReal, Measure, Borel, MeasurableMap,
-    SigmaAlgebra, ExtendedReal; Topology InnerNorm; Analysis RealPower;
-    Numbers Linarith;
-    Reals Axioms, Derived,
-    Ring, Order, Inequalities, Abs, AbsTriangle; Hierarchy
-    Operations, Notations, Orders; HoTT Basics, Types,
-    ExcludedMiddle.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)

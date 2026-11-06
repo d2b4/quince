@@ -21,17 +21,6 @@
     4. Sections
 
     Layer: Measure.
-    Dependencies: LebesgueVecInvariant, IteratedVec, LebesgueVec,
-    VecSigma, IntegralDilate, Tonelli, ProductSigmaUnique,
-    ProductSigmaFinite, ProductMeasure, ProductSigma, SequenceSigma,
-    SigmaFinite, LebesgueBorel, ChangeOfVariables, IntegralScaling,
-    Integral, MeasurableConst, MeasurableReal, MeasurableExtended, ExtendedSeries, ExtendedReal, Measure,
-    Borel, MeasurableMap, SigmaGenerated, SigmaAlgebra; Topology
-    CompactBox; LinearAlgebra PermSum; Algebra FreeModule, Matrix,
-    MatrixRing; Combinatorics ListSum; Reals Axioms, Derived, Ring,
-    Order, Inequalities, Abs, AbsTriangle; Hierarchy Fin, Field, DecField, Operations,
-    Notations, Subsets, Projective; HoTT Basics, Types, ExcludedMiddle;
-    Stdlib Setoid, Morphisms, Ring, Field (for [field_paths]).
 
     License: MIT (this repository's LICENSE). Original. *)
 

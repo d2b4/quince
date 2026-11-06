@@ -28,8 +28,6 @@
     2. Ordered fields: squares
 
     Layer: Hierarchy.
-    Dependencies: Operations, Notations, Orders, Monoid, Ring, Field,
-    OrderedRing, OrderedField, HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -27,10 +27,6 @@
     4. Compatibility and the round trip
 
     Layer: TypeTheory.
-    Dependencies: Categories Category, Functor, NaturalTransformation,
-    Equalizer; TypeTheory CwF, NaturalModel, TypeCategory,
-    TypeCategoryLift, TypeCategoryOfModel, SectionTerms; Hierarchy
-    Operations, Notations; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

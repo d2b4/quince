@@ -31,9 +31,6 @@
     6. Decidable paths, an integral domain, [of_nat] injective
 
     Layer: Algebra.
-    Dependencies: RingHom, IntInitial; Numbers Int, OfInt, IntOrder, IntAbs;
-    Hierarchy Operations, Notations, Monoid, Ring, Orders, OrderedRing;
-    HoTT Basics, Types, Truncations, Spaces.Int.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

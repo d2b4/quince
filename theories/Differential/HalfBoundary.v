@@ -19,12 +19,6 @@
     3. The half-space
 
     Layer: Differential.
-    Dependencies: C1On, CkOn, HalfSpace, HalfJacobian, HalfAtlas; Topology Space; Analysis Derivatives,
-    FrechetDerivative, PartialIncrement, Rolle, DirectionalDerivative; LinearAlgebra
-    DotProduct; Algebra Module, FreeModule, Matrix, MatrixRing; Combinatorics
-    ListSum, FiniteSum; Reals Axioms, Derived, Ring, Inequalities, Abs, Dist, MinMax;
-    Hierarchy FinSets, Operations, Notations, Subsets; HoTT Basics, Types,
-    Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

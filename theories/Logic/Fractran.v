@@ -20,8 +20,6 @@
     3. Stopping and halting
 
     Layer: Logic.
-    Dependencies: Hierarchy List; Combinatorics GraphPaths, NatDivides,
-    NatDivModLaws; HoTT Basics, Types, Truncations.Core, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

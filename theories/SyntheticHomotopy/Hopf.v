@@ -32,12 +32,6 @@
     4. Freudenthal for H-spaces and Licata–Finster
 
     Layer: SyntheticHomotopy.
-    Dependencies: SyntheticHomotopy SuspensionFunctor, ConnectingMap, HSpace,
-    HSpaceHomotopy, PointedSusp, JoinCore; Hierarchy Suspension,
-    PointedTrunc, Operations, Notations; HoTT Basics, Types, Pointed
-    (Core, Loops, pEquiv), Colimits.Pushout,
-    Truncations (Core, Connectedness, SeparatedTrunc),
-    Modalities.Descent.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

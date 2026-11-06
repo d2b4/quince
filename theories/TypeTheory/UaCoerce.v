@@ -21,12 +21,6 @@
     3. Coercion along [P]
 
     Layer: TypeTheory.
-    Dependencies: CoeMap, LineEnds, IntervalGlue, IntervalSides, KanCase,
-    IntervalCof, CpshMapJoin, GlueEquivStr, PresheafGlueAction,
-    PresheafPartialMap, KanPiApp, KanCoe, KanStructure, KanFamily,
-    CubeCofibration, CartesianCube, PresheafPiData, PresheafTypes;
-    Categories Category, Functor, NaturalTransformation, Presheaf,
-    Elements, Yoneda, RelativeKleisli; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

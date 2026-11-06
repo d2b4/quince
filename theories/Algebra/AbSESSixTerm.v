@@ -28,11 +28,6 @@
     3. Exactness at [Hom(A, G)]
 
     Layer: Algebra.
-    Dependencies: GroupHom, AbHom, KernelImage, GroupExact,
-    QuotientGroup, Biproduct, AbGroupPath, AbSES, AbSESPath, AbSESMorphism,
-    AbSESKernel, AbSESPushout, AbSESPushoutLaws, AbExt; Hierarchy
-    Operations, Notations, Monoid, Group, AlgebraStructures; HoTT
-    Basics, Types, Truncations.Core, Truncations.SeparatedTrunc.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

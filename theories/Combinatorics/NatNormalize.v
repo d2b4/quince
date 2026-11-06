@@ -29,7 +29,6 @@
     4. The tactic [nat_norm]
 
     Layer: Combinatorics.
-    Dependencies: Hierarchy List; HoTT Basics, Types, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

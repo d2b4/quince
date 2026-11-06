@@ -23,18 +23,6 @@
     2. The restarted runs from 0 converge almost surely
 
     Layer: MDP.
-    Dependencies: TsitsiklisLemma1, TsitsiklisNoise, TsitsiklisNorm,
-    DvoretzkyL2; Probability Filtration, LebesgueExpectation,
-    ProbabilityMeasure; Measure CondExpVector, CondExpTower,
-    CondExpPosFactor, CondExpPos, CondExpL2, L2Hilbert, LpSpace,
-    LpIntegrable, MeasurableExtended, AlmostEverywhere, MeasurableReal,
-    Measure, ExtendedSeries, ExtendedReal, Borel, MeasurableMap,
-    SigmaAlgebra; Analysis Sequences, ProductDivergent; Numbers
-    Linarith; Reals Axioms, Derived, Ring, Order, Inequalities,
-    Archimedean, Abs; Hierarchy Operations, Notations, Orders, RangeSum,
-    Projective, FinInduction, FinNat, FinSeq, FinSets; Combinatorics
-    FiniteTypes; HoTT Basics, Types, Truncations, ExcludedMiddle,
-    Colimits.Quotient, Spaces.Nat.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)

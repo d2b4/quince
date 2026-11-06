@@ -27,12 +27,6 @@
     5. Examples
 
     Layer: Topology.
-    Dependencies: Space, Filter, FilterConstructions, FilterLimit,
-    Metric, MetricLimit, RealMetric, CompleteMetric; Reals Axioms, Derived,
-    Ring,
-    Order, Inequalities, Abs, Dist, Pow; Analysis Sequences,
-    LimitAlgebra, PowLimit; Hierarchy Operations, Notations, Subsets;
-    HoTT Basics, Types, Truncations, Universes.TruncType, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

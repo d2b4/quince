@@ -21,9 +21,6 @@
     3. Sequential colimits commute with sigma types
 
     Layer: SyntheticHomotopy.
-    Dependencies: SyntheticHomotopy Diagram, Cocone, DiagramShapes,
-    Colimit, SequentialColimit, SequentialShift, FibSequence; Categories Chain;
-    Combinatorics Graph; HoTT Basics, Types.
 
     License: BSD 2-clause; adapted from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

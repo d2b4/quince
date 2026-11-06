@@ -15,8 +15,6 @@
     2. The infinite pigeonhole
 
     Layer: Combinatorics.
-    Dependencies: Hierarchy List; HoTT Basics, Types, Truncations,
-    Spaces.Nat.Core, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

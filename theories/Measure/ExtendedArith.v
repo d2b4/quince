@@ -21,11 +21,6 @@
     5. Examples
 
     Layer: Measure.
-    Dependencies: ExtendedSeries, ExtendedReal; Numbers Linarith;
-    Analysis Sequences; Reals Axioms, Derived, Ring, Order, Inequalities;
-    Hierarchy Operations, Notations, Orders, RangeSum; HoTT Basics,
-    Types; Stdlib Setoid, Morphisms, Ring, Field (for [ring_paths] and
-    [field_paths]).
 
     License: MIT (this repository's LICENSE). Original. *)
 

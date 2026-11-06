@@ -16,11 +16,6 @@
     3. The determinant
 
     Layer: Differential.
-    Dependencies: CkOn, SmoothOn, Forms, FormPartials, FormSums, Chart, Atlas,
-    SmoothMap, ChartJacobian; Topology Space; Analysis Derivatives, OpenVec, OpenSubsets, PartialIncrement;
-    Algebra FreeModule, Matrix, MatrixTranspose; LinearAlgebra Determinant, DetMult; Reals
-    Axioms, Ring, Inequalities; Hierarchy FinSets, Operations, Notations,
-    Subsets; HoTT Basics, Types, Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

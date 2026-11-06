@@ -19,16 +19,6 @@
     2. Integrals against a measure with a density
 
     Layer: Measure.
-    Dependencies: ExtendedArith, ExtendedToReal, IndicatorReal,
-    LebesgueHalfLine, Integrable, IntegralScaling, IntegralAdditive,
-    Integral, SimpleStandard, SimpleRep, SimpleIntegral, SimpleFunction,
-    SimpleApproximation, MeasurableExtended, MeasurableReal, Measure,
-    FiniteMeasure, Borel, SigmaAlgebra, MeasurableMap, ExtendedScaling,
-    ExtendedReal, ExtendedSup, ExtendedSeries; Analysis Sequences; Numbers
-    Linarith; Reals Axioms, Derived, Ring, Order, Inequalities, Abs,
-    AbsTriangle; Hierarchy Operations, Notations, Orders, RangeSum,
-    HPropLattice, CompleteLattice, Subsets, List; HoTT Basics, Types,
-    Truncations, ExcludedMiddle, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

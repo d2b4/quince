@@ -18,13 +18,6 @@
     3. The variance of a sum
 
     Layer: Probability.
-    Dependencies: IndependentProduct, IndependentSimple, MarkovIntegral,
-    LebesgueExpectation, Independence, ProbabilityMeasure; Measure
-    IntegralLinear, Integrable, MeasurableReal, Measure, ExtendedReal,
-    Borel, MeasurableMap, SigmaAlgebra; Numbers Linarith; Reals Axioms, Derived,
-    Ring, Order, Inequalities, Abs, AbsTriangle; Hierarchy Operations,
-    Notations, Orders, RangeSum; HoTT Basics,
-    Types, ExcludedMiddle, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

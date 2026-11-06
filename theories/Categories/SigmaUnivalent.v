@@ -26,8 +26,6 @@
     3. Σ-precategories
 
     Layer: Categories.
-    Dependencies: Category, Iso, Univalent, Functor, FullyFaithful,
-    CategoryEquality, Slice, SigmaCategory; HoTT Basics, Types, HFiber.
 
     License: BSD 2-clause (Coq-HoTT); the notice is kept verbatim in
     docs/sources/licenses/Coq-HoTT.md. *)

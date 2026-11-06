@@ -19,13 +19,6 @@
     3. Tube and cap
 
     Layer: TypeTheory.
-    Dependencies: GlueIcomProblem, GlueEquivLaws, GlueEquivFam,
-    GlueWeak, GlueEquivStr, GlueUnglueNat, PresheafGlueAction,
-    PresheafPartialMap, PresheafCofType, KanCoe, KanJoin, KanPiApp,
-    KanStructure, KanFamily, CubeCofibration, CubeSieve, CartesianCube,
-    PresheafPiData, PresheafCwF, PresheafTypes, CwF; Categories
-    Category, Functor, NaturalTransformation, Presheaf, Elements, Yoneda;
-    HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

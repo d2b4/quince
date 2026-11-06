@@ -11,8 +11,6 @@
     1. [sup] as a least upper bound; the DCPO
 
     Layer: OrderTheory.
-    Dependencies: DCPOs, DirectedSets, Hierarchy Operations,
-    Lattice, LatticeOrder, CompleteLattice, HoTT Basics.
 
     License: MIT (this repository's LICENSE). Original. *)
 

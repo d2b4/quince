@@ -12,10 +12,6 @@
     3. One step down
 
     Layer: Complex.
-    Dependencies: Complex CLimit, CSegment, CSegmentSplit; Analysis Sequences,
-    Complex, ComplexModulus; Reals Axioms, Derived, Ring, Order, Inequalities,
-    Abs; Numbers Linarith; Algebra CRingTactic; Hierarchy Notations; HoTT
-    Basics, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). *)
 

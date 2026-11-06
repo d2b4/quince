@@ -27,9 +27,6 @@
     3. The presheaf
 
     Layer: TypeTheory.
-    Dependencies: CwFCalculus, CwFCalculusBoundary, CwFTermClasses,
-    CwFTermCategory;
-    Categories Category, Functor; HoTT Basics, Types, Truncations.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

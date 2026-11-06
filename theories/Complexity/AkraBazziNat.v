@@ -30,13 +30,6 @@
     2. Ceilings and floors
 
     Layer: Complexity.
-    Dependencies: Complexity Asymptotic, AkraBazziExponent,
-    LeightonLemma, AkraBazzi, AkraBazziTheorem2, AkraBazziNatSteps;
-    Analysis Ln, Rpower, Integral, NatRound; Numbers Linarith; Reals Axioms,
-    Derived, Ring, Order, Inequalities, MinMax, Abs, Archimedean;
-    Hierarchy Operations, Notations, Ring, OrderedRing, RangeSum; HoTT
-    Basics, Types, Truncations.Core, Spaces.Nat.Core; Stdlib Setoid,
-    Morphisms, Ring, Field.
 
     License: MIT (this repository's LICENSE). *)
 

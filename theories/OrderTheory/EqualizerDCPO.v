@@ -13,8 +13,6 @@
     2. Equalizers of pointed DCPOs [equalizer_pdcpo]
 
     Layer: OrderTheory.
-    Dependencies: Preorders, DirectedSets, DCPOs, ScottContinuous,
-    ScottContinuousMaps, SubDCPO, HoTT Basics, Types, Truncations.
 
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)

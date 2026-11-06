@@ -20,12 +20,6 @@
     3. The limit
 
     Layer: Analysis.
-    Dependencies: Reals Axioms, Derived, Ring, Order, Inequalities, Pow;
-    Analysis Exp, Ln, Sqrt, TaylorPoly, Sequences, LimitOrder,
-    MonotoneConvergence, Continuity, ExpDerivative, LnBounds; Numbers
-    Linarith; Hierarchy Operations, Notations, Orders,
-    Field; HoTT Basics, Types, Truncations, ExcludedMiddle; Stdlib
-    Setoid, Morphisms, Ring, Field.
 
     License: MIT (this repository's LICENSE). Original. *)
 

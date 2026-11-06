@@ -16,13 +16,6 @@
     3. Examples
 
     Layer: Differential.
-    Dependencies: Forms, ExtDeriv; Tensor Multilinear, Wedge, WedgeLinear;
-    Analysis Derivatives, OpenVec, PartialIncrement, TaylorPoly;
-    LinearAlgebra PermSum, Determinant; Algebra Module, FreeModule,
-    SymmetricGroup; Combinatorics ListSum, FiniteTypes, FiniteSum,
-    FiniteSumRing, FiniteSumTypes; Numbers Linarith; Reals Axioms, Ring;
-    Hierarchy FinSets, Operations, Notations, Monoid, Ring, Update; HoTT
-    Basics, Types, Truncations.
 
     License: MIT (this repository's LICENSE). Original. *)
 

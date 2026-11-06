@@ -15,10 +15,6 @@
     3. Within one of the identity
 
     Layer: Analysis.
-    Dependencies: Combinatorics BoundedSearch; Reals Axioms, Derived,
-    Order, Inequalities, Archimedean; Numbers Linarith; Hierarchy
-    Operations, Notations; HoTT Basics, Types, Truncations.Core,
-    Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). *)
 

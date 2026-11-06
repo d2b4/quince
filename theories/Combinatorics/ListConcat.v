@@ -14,8 +14,6 @@
     3. Flat maps
 
     Layer: Combinatorics.
-    Dependencies: Combinatorics ListSum; Hierarchy Operations,
-    Notations, Monoid, List; HoTT Basics, Types, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

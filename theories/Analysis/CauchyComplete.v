@@ -14,9 +14,6 @@
     2. Convergence
 
     Layer: Analysis.
-    Dependencies: Reals Axioms, Derived, Ring, Order, Inequalities, Dist,
-    Completeness; Analysis Sequences; Hierarchy Operations, Notations;
-    HoTT Basics, Types, Truncations, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). *)
 

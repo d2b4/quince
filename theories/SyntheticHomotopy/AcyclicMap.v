@@ -27,9 +27,6 @@
     3. Acyclic types through their maps
 
     Layer: SyntheticHomotopy.
-    Dependencies: Hierarchy Suspension; SyntheticHomotopy
-    SuspensionFunctor, Acyclic, Codiagonal, Epimorphism; HoTT Basics,
-    Types, HFiber.
 
     License: MIT; adapted from agda-unimath, whose notice is kept
     verbatim in docs/sources/licenses/agda-unimath.md. *)

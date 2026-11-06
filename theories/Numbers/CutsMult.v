@@ -15,11 +15,6 @@
     3. Commutativity and one
 
     Layer: Numbers.
-    Dependencies: Rationals, RationalsRing,
-    RationalsOrderedField, RationalsTactic,
-    RationalsMinMax, Cuts, CutsBox, CutsBoxDecide, Hierarchy
-    Operations, Notations; HoTT Basics, Types,
-    Truncations; Stdlib Setoid, Morphisms, Ring.
 
     License: MIT (this repository's LICENSE). *)
 

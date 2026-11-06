@@ -28,8 +28,6 @@
     5. The direct product of groups
 
     Layer: Algebra.
-    Dependencies: GroupHom, AbHom; Hierarchy Operations, Notations,
-    Monoid, Group, AlgebraStructures; HoTT Basics, Types.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

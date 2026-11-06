@@ -30,9 +30,6 @@
     3. Dynkin's theorem
 
     Layer: Measure.
-    Dependencies: PiLambda, SigmaGenerated, SigmaAlgebra; Hierarchy
-    Operations, Notations, HPropLattice, Subsets; HoTT Basics, Types,
-    ExcludedMiddle.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)

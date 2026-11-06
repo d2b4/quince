@@ -20,14 +20,6 @@
     2. The two structures
 
     Layer: TypeTheory.
-    Dependencies: UnivCompMap, EquivStrTransport, CoeEquivStr,
-    IdEquivStr, CpshMapJoin, UnivCompType, UnivPartial, FibDecode,
-    KanSubst, LineEnds, CoeMap, GlueEquivStr, KanPiApp,
-    PresheafPartialMap, KanStructure, KanFamily, FibUniverse,
-    PresheafCofType, PresheafCwF, PresheafTypes, CubeCofibration,
-    CubeSieve, CartesianCube; Categories Category, Functor,
-    NaturalTransformation, Presheaf, Elements, Yoneda; HoTT Basics,
-    Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

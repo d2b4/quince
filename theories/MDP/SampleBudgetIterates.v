@@ -22,16 +22,6 @@
     4. Examples
 
     Layer: MDP.
-    Dependencies: OptimalSampleBudget, SampleBudgetLevel,
-    OptimalPolicy, PerformanceDifference, BellmanOptimal,
-    SampleComplexity, Mdp, Pmf, PmfExpectation; Topology Contraction,
-    SupMetric; Probability ProbabilityMeasure, Independence,
-    LebesgueExpectation; Measure SigmaAlgebra, MeasurableMap, Borel;
-    Analysis Exp, Ln; Combinatorics FiniteTypes; Numbers Linarith;
-    Reals Axioms, Derived, Ring, Order, Inequalities, Abs,
-    AbsTriangle, Dist, Pow; Hierarchy Operations, Notations, Orders,
-    HPropLattice, Subsets; HoTT Basics, Types, Truncations,
-    ExcludedMiddle, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

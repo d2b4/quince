@@ -15,11 +15,6 @@
     2. Identity types
 
     Layer: TypeTheory.
-    Dependencies: CwF, NaturalModelCwF, CwFMorphism, CwFUnit,
-    CwFIdentity, CwFMorUnitId, CwFCalculus, CwFCalculusBoundary,
-    CwFTermClasses, CwFTermCategory, CwFTermTypes, CwFTermTerms,
-    CwFTermModel, CwFTermUnitId, CwFMorAgree, CwFMorAgreeUnitId,
-    CwFTermAgree; Categories Category, Functor; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

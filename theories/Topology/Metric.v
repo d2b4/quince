@@ -24,10 +24,6 @@
     4. Metric spaces are Hausdorff
 
     Layer: Topology.
-    Dependencies: Space, Base, Filter, FilterLimit; Reals Axioms, Derived, Ring,
-    Order, Inequalities, MinMax; Analysis Sequences; Hierarchy
-    Operations, Notations, Subsets; HoTT Basics, Types, Truncations,
-    Universes.TruncType.
 
     License: MIT (this repository's LICENSE). Original. *)
 

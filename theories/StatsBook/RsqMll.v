@@ -6,7 +6,6 @@
     Source: StatProofBook P14 (rsq-mll), "Relationship between R² and maximum log-likelihood", Joram Soch, 2020-01-08,
     https://statproofbook.github.io/P/rsq-mll.
     Layer: StatsBook.
-    Dependencies: Reals/Axioms, Ring, Order.
     License: CC BY-SA 4.0. This file is an adaptation (a formal proof of
     the stated theorem); see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)

@@ -24,10 +24,6 @@
     3. Exponentiation is Diophantine (Theorem 2.7)
 
     Layer: Logic.
-    Dependencies: Logic DioLogic, DioFun, DioPell, Pell, PellSolutions,
-    PellDivides, PellCongruence, Matiyasevic; Combinatorics NatPow, NatDivides,
-    NatNormalize, NatCongruence; HoTT Basics, Types, Truncations.Core,
-    Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -29,11 +29,6 @@
     3. The Neyman–Pearson test is most powerful
 
     Layer: Statistics.
-    Dependencies: Measure IndicatorReal, SimpleStandard, IntegralLinear,
-    Integrable, MeasurableReal, MeasurableMap, Measure, ExtendedReal, Borel,
-    SigmaAlgebra; Numbers Linarith; Reals Axioms, Derived, Ring, Order,
-    Inequalities, Abs, AbsTriangle; Hierarchy Operations, Notations; HoTT Basics,
-    Types, Truncations.Core, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

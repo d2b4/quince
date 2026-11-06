@@ -21,9 +21,6 @@
     4. The presheaf of terms and its typing
 
     Layer: TypeTheory.
-    Dependencies: Categories Category, Functor, NaturalTransformation,
-    Equalizer; TypeTheory CwF, TypeCategory, TypeCategoryLift; Hierarchy
-    Operations, Notations; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

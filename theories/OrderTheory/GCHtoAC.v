@@ -29,10 +29,6 @@
     3. GCH implies the axiom of choice
 
     Layer: OrderTheory.
-    Dependencies: PowerSets, GCH, Choice, Hartogs, CardinalEquivalences,
-    CantorVariants, Ordinal, Injection; HoTT Basics, Types,
-    Universes.TruncType, Truncations.Core, ExcludedMiddle,
-    Spaces.Nat.Core.
 
     License: BSD 2-clause (Coq-HoTT); the notice is kept verbatim in
     docs/sources/licenses/Coq-HoTT.md. *)

@@ -25,11 +25,6 @@
     2. Uniqueness
 
     Layer: SyntheticHomotopy.
-    Dependencies: SyntheticHomotopy SuspensionFunctor, EMSpace,
-    EMSpaceFunctor, ClassifyingSpaceHom, HopfCounit, PointedSusp,
-    JoinSusp, LoopsFunctor, HomotopyGroup, PiSpheres; Hierarchy
-    Suspension, PointedTrunc, AlgebraStructures; HoTT Basics, Types,
-    Pointed (Core, Loops, pEquiv), Truncations (Core, Connectedness).
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

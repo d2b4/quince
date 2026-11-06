@@ -23,10 +23,6 @@
     3. The Lebesgue outer measure as a function
 
     Layer: Measure.
-    Dependencies: OuterMeasure, ExtendedReal; Numbers Linarith; Reals
-    Axioms, Derived, Ring, Order, Inequalities, Completeness; Hierarchy
-    Operations, Notations, Orders, Subsets; HoTT Basics, Types,
-    Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

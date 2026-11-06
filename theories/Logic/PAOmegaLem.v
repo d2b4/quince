@@ -26,11 +26,6 @@
     3. Excluded middle
 
     Layer: Logic.
-    Dependencies: Syntax, KripkeModel, TarskiModel, RobinsonModel,
-    RobinsonLeibniz, ArithNnf, CantorNormalForm, CantorWellFounded,
-    CantorArith, PAOmega, PAOmegaInversion; TypeTheory Binding,
-    Substitution; Hierarchy Fin, List; HoTT Basics, Types,
-    Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

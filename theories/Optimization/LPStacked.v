@@ -17,11 +17,6 @@
     3. Certificates, block by block
 
     Layer: Optimization.
-    Dependencies: Optimization LinearCone; LinearAlgebra DotProduct,
-    BlockVector; Numbers Linarith; Algebra Module, FreeModule, Matrix,
-    MatrixRing, MatrixTranspose, CRingTactic; Hierarchy Operations,
-    Notations, Orders, Monoid, Ring, Field, DecField, OrderedRing,
-    OrderedField, FinSets, FinBlocks; HoTT Basics, Types, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

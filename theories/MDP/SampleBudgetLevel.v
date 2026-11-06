@@ -20,11 +20,6 @@
     3. Examples
 
     Layer: MDP.
-    Dependencies: OptimalSampleComplexity, SampleComplexityBernsteinUnion,
-    SampleComplexity, SampleBudgetBound; Analysis Exp, Ln, Sqrt; Combinatorics FiniteTypes,
-    FiniteSum, FiniteSumRing; Numbers Linarith; Reals Axioms, Derived,
-    Ring, Order, Inequalities, Archimedean; Hierarchy Operations,
-    Notations, Orders, OrderedSquares; HoTT Basics.
 
     License: MIT (this repository's LICENSE). Original. *)
 

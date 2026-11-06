@@ -23,13 +23,6 @@
     1. The spectral theorem
 
     Layer: LinearAlgebra.
-    Dependencies: BlockCorner, Householder, Rayleigh, Eigenvalues, TraceBounds,
-    Invertible, FinSnoc, BackSubstitution, Symmetric, DotProduct,
-    EuclideanNorm, VectorSpace, Dual; Reals Axioms, Derived, Order;
-    Algebra Module, FreeModule, Matrix, MatrixRing, MatrixTranspose,
-    CRingTactic; Combinatorics ListSum, FiniteSumRing; Hierarchy FinSets, FinSnoc,
-    FinNat, Operations, Notations, Monoid, Ring, Field, OrderedRing,
-    OrderedField; HoTT Basics, Types, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

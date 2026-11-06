@@ -14,9 +14,6 @@
     3. Examples
 
     Layer: Analysis.
-    Dependencies: ConvexSet; Algebra Module, Convex; Reals Axioms, Derived, Ring, Inequalities, Abs,
-    AbsTriangle; Hierarchy Operations, Notations, HPropLattice,
-    Subsets; HoTT Basics, Types, Universes.TruncType.
 
     License: MIT (this repository's LICENSE). Original. *)
 
@@ -24,7 +21,6 @@ From HoTT Require Import Basics Types Universes.TruncType.
 From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets OrderedSquares.
 From Quince.Reals Require Import Axioms Derived Ring Inequalities Abs AbsTriangle.
 From Quince.Algebra Require Import Module Convex.
-From Quince.Analysis Require Import ConvexSet.
 
 Local Open Scope hierarchy_scope.
 

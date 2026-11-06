@@ -18,8 +18,6 @@
     3. Sums along the enumeration
 
     Layer: Hierarchy.
-    Dependencies: Operations, Notations, Monoid, RangeSum; HoTT Basics,
-    Types, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

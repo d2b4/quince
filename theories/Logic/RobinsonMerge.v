@@ -16,10 +16,6 @@
     3. Backward: the bounds dropped
 
     Layer: Logic.
-    Dependencies: Logic RobinsonBounded, RobinsonLeibniz, RobinsonOpen,
-    RobinsonChurch, Robinson, Syntax, NaturalDeduction; TypeTheory
-    Binding, Substitution; Hierarchy FinSets, List; HoTT Basics, Types,
-    Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

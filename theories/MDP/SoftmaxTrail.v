@@ -21,15 +21,6 @@
     3. Examples
 
     Layer: MDP.
-    Dependencies: SoftmaxUnbounded, SoftmaxScores, SoftmaxVanish,
-    SoftmaxLimits, SoftmaxImprove, SoftmaxDirection, SoftmaxRate,
-    SoftmaxStep, SoftmaxGradient, SoftmaxPolicy, BanditLists,
-    StochasticPolicy, Mdp, Pmf; Analysis Sequences, MonotoneConvergence,
-    Exp; Combinatorics ListSum, FiniteSum, FiniteSumRing, FiniteTypes;
-    Reals Axioms, Derived, Ring, Order, Inequalities, MinMax; Numbers
-    Linarith; Hierarchy Operations, Notations, Orders, OrderedSquares,
-    List, FinSets; HoTT Basics, Types, Truncations, Spaces.Nat,
-    ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

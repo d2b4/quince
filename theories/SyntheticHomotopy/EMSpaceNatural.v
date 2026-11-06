@@ -23,12 +23,6 @@
     3. Homotopy groups of [K(f, n+1)]
 
     Layer: SyntheticHomotopy.
-    Dependencies: SyntheticHomotopy PointedTruncLoops, EMSpace,
-    EMSpaceFunctor, ClassifyingSpaceFunctor, ClassifyingSpaceHSpace,
-    PointedSusp, LoopsFunctor, Pi1, HomotopyGroup, PiSpheres; Algebra
-    GroupHom, SubgroupFactor; Hierarchy PointedTrunc, Monoid,
-    AlgebraStructures; HoTT Basics, Types, Pointed (Core, Loops,
-    pEquiv), Truncations.Core.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

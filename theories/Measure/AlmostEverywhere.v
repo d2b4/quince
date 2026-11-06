@@ -21,10 +21,6 @@
     3. Integrals of almost everywhere related functions
 
     Layer: Measure.
-    Dependencies: ExtendedArith, Integral, SimpleRep, SimpleIntegral,
-    Measure, SigmaAlgebra, ExtendedReal; Hierarchy Operations, Notations,
-    Orders, HPropLattice, Subsets; HoTT Basics, Types, Truncations,
-    ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -24,8 +24,6 @@
     4. Ordinals by an injective simulation, along an equivalence
 
     Layer: OrderTheory.
-    Dependencies: WellFounded, Ordinal, Hierarchy Operations,
-    Notations, Orders, HoTT Basics, Types, Truncations.
 
     License: BSD 2-clause, derived from Coq-HoTT; notice in
     docs/sources/licenses/Coq-HoTT.md. *)

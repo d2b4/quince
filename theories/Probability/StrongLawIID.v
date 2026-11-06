@@ -13,15 +13,6 @@
     (Theorem 2.3.5), for the statement.
 
     Layer: Probability.
-    Dependencies: StrongLaw, StrongLawBounds, VarianceSum, MarkovIntegral,
-    LebesgueExpectation, Independence, RandomVariable, ProbabilityMeasure;
-    Measure IntegralLinear, Integrable, MeasurableReal, Measure,
-    ExtendedReal, Borel, MeasurableMap, SigmaAlgebra; Analysis
-    LimitAlgebra, Series, Sequences; Numbers Linarith; Reals Axioms, Derived,
-    Ring,
-    Order, Inequalities, Abs; Hierarchy Operations, Notations, Orders,
-    RangeSum; HoTT Basics, Types,
-    ExcludedMiddle, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -19,9 +19,6 @@
     3. Homomorphisms and the zero divisor
 
     Layer: Algebra.
-    Dependencies: Subgroup, Ideal, IdealGenerated, RingHom, CRingTactic;
-    Numbers Int (the examples); Hierarchy Operations, Notations, Monoid,
-    Ring; HoTT Basics, Types, Truncations, Spaces.Int.
 
     License: MIT (this repository's LICENSE). Original. *)
 

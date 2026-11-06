@@ -22,10 +22,6 @@
     4. The lattice-point count
 
     Layer: NumberTheory.
-    Dependencies: Totient; Combinatorics NatDivision, Counting, ListSum,
-    FiniteSum; Numbers Nat, Int, IntAbs; Algebra CRingTactic; Hierarchy
-    Operations, Notations, Monoid, Ring, FinNat, FinSets; HoTT Basics,
-    Types, Spaces.Nat, Spaces.Int.
 
     License: MIT (this repository's LICENSE). Original. *)
 

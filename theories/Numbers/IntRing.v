@@ -14,9 +14,6 @@
     4. Examples
 
     Layer: Numbers.
-    Dependencies: Int, Hierarchy Operations, Notations, HoTT Basics,
-    Types, Spaces.Int; Stdlib Setoid, Morphisms, Ring_theory, Ring,
-    InitialRing.
 
     License: MIT (this repository's LICENSE). Original. *)
 

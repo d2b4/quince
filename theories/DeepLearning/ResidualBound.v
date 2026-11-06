@@ -44,16 +44,6 @@
     3. Eq. 41 point by point
 
     Layer: DeepLearning.
-    Dependencies: DeepLearning LogisticSeparable,
-    LogisticSmooth, LossRisk, MaxMargin, ImplicitBias; Optimization
-    Smooth, GradientDescent; Topology InnerNorm; Analysis Sqrt, Exp, Ln,
-    Series, AbsoluteSeries, HarmonicSeries, InverseSquares,
-    DiscreteGronwall; LinearAlgebra DotProduct, EuclideanNorm,
-    InnerProduct; Combinatorics ListSum, FiniteSum, FiniteSumRing;
-    Algebra Module, FreeModule, FreeModuleRec; Reals Axioms, Derived, Ring, Order,
-    Inequalities, Archimedean; Numbers Linarith; Hierarchy
-    FinSets, Operations, Notations, Orders, OrderedSquares, RangeSum; HoTT
-    Basics, Types, ExcludedMiddle, Truncations.Core, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

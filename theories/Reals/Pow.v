@@ -15,9 +15,6 @@
     that a recursion of its own.
 
     Layer: Reals.
-    Dependencies: Axioms, Derived, Ring, Order, Inequalities, Abs, AbsTriangle,
-    Hierarchy Operations, Notations, Monoid, Ring, Field, OrderedRing, Power,
-    HoTT Basics, Types, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). *)
 

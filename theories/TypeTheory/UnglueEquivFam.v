@@ -19,14 +19,6 @@
     2. The tube
 
     Layer: TypeTheory.
-    Dependencies: UnglueEquivSieve, GlueEquivFam, GlueEquivSieve,
-    GlueEquivLift, GlueEquivStr, GlueFamPartial, GlueUnglueNat,
-    PresheafGlueAction, PresheafGlueFibre, PresheafPartialMap,
-    PresheafCofType, KanPiApp, KanStructure, KanFamily,
-    CubeCofibration, CubeSieve, CartesianCube, PresheafPiData,
-    PresheafCwF, PresheafTypes, CwF; Categories Category, Functor,
-    NaturalTransformation, Presheaf, Elements, RelativeKleisli, Yoneda;
-    HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

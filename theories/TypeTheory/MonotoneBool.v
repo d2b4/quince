@@ -25,8 +25,6 @@
     4. Decidable paths
 
     Layer: TypeTheory.
-    Dependencies: Hierarchy FinSets, FinSnoc; OrderTheory PartialOrder,
-    MonotoneMaps; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

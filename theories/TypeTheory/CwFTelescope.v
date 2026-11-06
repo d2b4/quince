@@ -19,8 +19,6 @@
     2. Telescopes
 
     Layer: TypeTheory.
-    Dependencies: CwF; Categories Category, Functor, Elements; HoTT
-    Basics, Types, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

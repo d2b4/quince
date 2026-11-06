@@ -6,8 +6,6 @@
     Source: StatProofBook P73 (pmp-lbf), "Posterior model probability in terms of log Bayes factor", Joram Soch, 2020-03-03,
     https://statproofbook.github.io/P/pmp-lbf.
     Layer: StatsBook.
-    Dependencies: Reals/Axioms, Ring, Order, Inequalities;
-    Analysis/Exp, Ln.
     License: CC BY-SA 4.0. This file is an adaptation (a formal proof of
     the stated theorem); see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)

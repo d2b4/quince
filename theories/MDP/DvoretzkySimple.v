@@ -38,15 +38,6 @@
     3. Examples
 
     Layer: MDP.
-    Dependencies: DvoretzkyExtended, DvoretzkyL2; Probability
-    Filtration, LebesgueExpectation, ProbabilityMeasure; Measure
-    SequenceSigma, ProductSigma, CondExpL2, L2Sub, L2Hilbert, L2Inner,
-    LpSpace, LpIntegrable, AlmostEverywhere, MeasurableReal, Measure,
-    ExtendedReal, Borel, MeasurableMap, SigmaAlgebra; Analysis
-    ProductDivergent, Series, Sequences; Reals Axioms, Ring, Order, Abs,
-    MinMax; Hierarchy Operations, Notations, Orders, HPropLattice,
-    Subsets, RangeSum, Projective; HoTT Basics, Types, Truncations,
-    ExcludedMiddle, Colimits.Quotient, Spaces.Nat.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)

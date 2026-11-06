@@ -15,12 +15,6 @@
     2. Integrals of the real value
 
     Layer: Measure.
-    Dependencies: SigmaAlgebra, MeasurableMap, Borel, ExtendedReal,
-    ExtendedSeries, Measure, MeasurableReal, MeasurableExtended,
-    SimpleRep, Integral, IntegralAdditive, IntegralScaling, Integrable,
-    AlmostEverywhere, IntegralAE, AELimit; Reals Axioms, Derived, Order,
-    Inequalities, Abs; Hierarchy Operations, Notations, HPropLattice,
-    Subsets; HoTT Basics, Types, Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

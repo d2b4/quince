@@ -15,12 +15,6 @@
     2. The Jacobian at a boundary point
 
     Layer: Differential.
-    Dependencies: C1On, CkOn, HalfSpace, HalfJacobian, VecInsert, DetFirstRow; Tensor
-    WedgeOne; Analysis Sequences, Derivatives, FrechetDerivative, PartialIncrement,
-    Rolle, DirectionalDerivative; LinearAlgebra DotProduct, Determinant; Algebra
-    Module, FreeModule, Matrix, MatrixRing; Reals Axioms, Derived, Ring, Order,
-    Inequalities, Abs, Dist, MinMax; Hierarchy FinSets, Operations, Notations, Subsets;
-    HoTT Basics, Types, Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -19,11 +19,6 @@
     2. The sieve of a cofibration along a generalised element
 
     Layer: TypeTheory.
-    Dependencies: PresheafGlueAction, PresheafGlueFibre,
-    PresheafPartialMapNat, PresheafPartialMap, PresheafCofType, KanFamily,
-    KanPiApp, CubeSieve, CartesianCube, PresheafPiData, PresheafCwF,
-    PresheafTypes, CwF; Categories Category, Functor,
-    NaturalTransformation, Presheaf, Elements, Yoneda; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

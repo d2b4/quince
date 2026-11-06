@@ -27,14 +27,6 @@
     4. Hadamard's lemma
 
     Layer: Differential.
-    Dependencies: CkOn, FormSums; Tensor IteratedPartialsOpen; Analysis
-    RadialIntegral, RadialContinuity, Integral, IntegralLinear,
-    IntegralRel, FTC, Derivatives, OpenSubsets, OpenVec,
-    PartialIncrement, LineDerivative, ContinuityVec, FrechetDerivative;
-    LinearAlgebra DotProduct; Algebra Module, FreeModule; Combinatorics
-    ListSum; Numbers Linarith; Reals Axioms, Ring, Pow; Hierarchy List,
-    FinSets, Operations, Notations; HoTT Basics, Types, Truncations,
-    ExcludedMiddle, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

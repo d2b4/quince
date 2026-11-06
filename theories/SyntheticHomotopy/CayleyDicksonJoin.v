@@ -21,10 +21,6 @@
     3. Its units
 
     Layer: SyntheticHomotopy.
-    Dependencies: SyntheticHomotopy SuspensionFunctor, CayleyDickson,
-    HSpace, PointedSusp, JoinCore, JoinPaths, JoinEmpty; Hierarchy
-    Suspension, Operations, Notations; HoTT Basics, Types, Pointed.Core,
-    Cubical (DPath, PathSquare).
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

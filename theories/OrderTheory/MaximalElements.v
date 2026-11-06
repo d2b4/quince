@@ -20,9 +20,6 @@
     7. Apart strongly maximal elements are separated
 
     Layer: OrderTheory.
-    Dependencies: Preorders, DirectedSets, DCPOs, WayBelow,
-    ScottTopology, IntrinsicApartness, ContinuousDCPO, DCPOBasis,
-    SharpElements, HausdorffSeparated, HoTT Basics, Types, Truncations.
 
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)

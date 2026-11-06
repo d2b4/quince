@@ -20,10 +20,6 @@
     4. Examples
 
     Layer: Tensor.
-    Dependencies: TensorAlgebra, FreeAlgebra, FreeModuleOn; Algebra
-    AlgebraOver, IdealGenerated, Ideal, KernelImage, QuotientAlgebra,
-    QuotientRing, RingHom, ModuleHom, Module; Hierarchy Operations,
-    Notations, Monoid, Ring, List; HoTT Basics, Types, Truncations.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

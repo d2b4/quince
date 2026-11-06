@@ -16,10 +16,6 @@
     2. Continuous functions are integrable
 
     Layer: Analysis.
-    Dependencies: Reals Axioms, Derived, Ring, Order, Inequalities, Abs, Dist;
-    Analysis Sequences, ExtremeValue, UniformContinuity, DarbouxSums,
-    Integral; Hierarchy Operations, Notations; Numbers
-    Linarith; HoTT Basics, Types, Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). *)
 

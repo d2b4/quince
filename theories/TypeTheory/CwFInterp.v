@@ -34,10 +34,6 @@
     4. The universe
 
     Layer: TypeTheory.
-    Dependencies: CwF, CwFWeaken, CwFUnit, CwFIdentity, CwFPi, CwFSigma,
-    CwFUniverse, CwFUniverseCodes, CwFUniverseSigma, CwFUniverseStr,
-    CwFCalculus, CwFTelescope; Categories Category, Functor, Elements;
-    HoTT Basics, Types, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

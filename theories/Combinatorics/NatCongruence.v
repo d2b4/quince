@@ -23,8 +23,6 @@
     4. Below the modulus
 
     Layer: Combinatorics.
-    Dependencies: Combinatorics NatDivides, NatNormalize; HoTT Basics,
-    Types, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

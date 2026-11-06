@@ -24,11 +24,6 @@
     3. The decoded types along the map
 
     Layer: TypeTheory.
-    Dependencies: UnivCompType, UnivPartial, KanJoin, FibCodeSubst,
-    FibDecode, KanCwF, FibUniverse, KanSubst, KanStructure, KanFamily,
-    PresheafCofType, PresheafTypes, CwF, CubeCofibration, CubeSieve,
-    CartesianCube; Categories Category, Functor, NaturalTransformation,
-    Presheaf, Elements, Yoneda; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

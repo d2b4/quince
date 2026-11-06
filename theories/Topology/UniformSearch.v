@@ -18,9 +18,6 @@
     2. The witness on sequences
 
     Layer: Topology.
-    Dependencies: Topology/UStructure, Combinatorics/CompactTypes,
-    CompactClosure; Hierarchy NatSeq; HoTT Basics, Types,
-    Spaces.Nat.Core.
 
     License: BSD 2-clause (Coq-HoTT); the notice is kept verbatim in
     docs/sources/licenses/Coq-HoTT.md. *)

@@ -21,14 +21,6 @@
     3. [unglue] along the substitution
 
     Layer: TypeTheory.
-    Dependencies: PresheafGlueSubst, PresheafPartialMapSubst,
-    PresheafPartialSubst, GlueEquivSubst, EquivStrTransport, CpshMapJoin,
-    GlueEquivStr, PresheafGlueAction, PresheafGlueFibre,
-    PresheafPartialMap, PresheafCofType, KanCwF, KanPiApp, KanSubst,
-    KanStructure, KanFamily, CubeCofibration, CubeSieve, CartesianCube,
-    PresheafPiData, PresheafCwF, PresheafTypes, CwF; Categories
-    Category, Functor, NaturalTransformation, Presheaf, Elements, Yoneda;
-    HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

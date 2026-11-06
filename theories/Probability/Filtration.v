@@ -22,9 +22,6 @@
     2. Stopping times
 
     Layer: Probability.
-    Dependencies: MeasurableMap, SigmaAlgebra, Borel, MeasurableReal;
-    Reals Axioms; Hierarchy Operations, Notations, HPropLattice, Subsets;
-    HoTT Basics, Types, Truncations, ExcludedMiddle, Spaces.Nat.Core.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)

@@ -30,10 +30,6 @@
     5. Inlining a tape into an expression
 
     Layer: Tensor.
-    Dependencies: Backprop, MultilinearExpand; Analysis GradientProduct,
-    Gradient, VecChainRule, FrechetDerivative, Exp; LinearAlgebra
-    DotProduct; Algebra Module, ModuleHom, FreeModule; Reals Axioms,
-    Ring; Hierarchy Operations, Notations, FinSets, FinSnoc; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

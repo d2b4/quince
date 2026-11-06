@@ -23,16 +23,6 @@
     2. The change of variables
 
     Layer: Measure.
-    Dependencies: LinearElementary, LinearChange, MeasureAgree,
-    IntegralScaling, Integral, ChangeOfVariables, LebesgueVec, VecSigma,
-    Measure, MeasurableExtended, ExtendedSeries, ExtendedReal, MeasurableMap,
-    SigmaAlgebra;
-    LinearAlgebra Determinant, DetMult, LinearMap; Algebra Matrix,
-    MatrixRing; Reals Axioms, Derived, Ring, Order, Inequalities, Abs,
-    AbsTriangle;
-    Hierarchy Fin, Operations, Notations, Subsets, Projective; HoTT
-    Basics, Types, ExcludedMiddle; Stdlib Setoid, Morphisms, Ring, Field
-    (for [field_paths]).
 
     License: MIT (this repository's LICENSE). Original. *)
 

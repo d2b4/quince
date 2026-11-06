@@ -18,9 +18,6 @@
     3. The three values
 
     Layer: NumberTheory.
-    Dependencies: IntMod, IntModFinite; Algebra IdealGenerated; Numbers
-    Int; Hierarchy Operations, Notations, Monoid, Ring, Power, List,
-    FinNat; HoTT Basics, Types, Truncations, Spaces.Nat, Spaces.Int.
 
     License: MIT; adapted from agda-unimath, whose notice is kept
     verbatim in docs/sources/licenses/agda-unimath.md. *)

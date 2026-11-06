@@ -6,10 +6,6 @@
     need [a < b]: on a single point every function has integral zero.
 
     Layer: Analysis.
-    Dependencies: Analysis Continuity, ExtremeValue, Integral, IntegralLinear,
-    IntegralAdditive; Reals Axioms, Derived, Ring, Order, Inequalities, Abs, Dist,
-    MinMax; Numbers Linarith; Hierarchy List, Notations, Field; HoTT Basics, Types,
-    Truncations.
 
     License: MIT (this repository's LICENSE). *)
 

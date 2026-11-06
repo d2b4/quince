@@ -26,10 +26,6 @@
     4. Preadditive precategories
 
     Layer: Categories.
-    Dependencies: Hierarchy Operations, Notations; Categories Category,
-    WildCore, WildPaths, WildBifunctor, WildPreCategory, Preadditive,
-    WildAbGroup0Gpd;
-    HoTT Basics.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

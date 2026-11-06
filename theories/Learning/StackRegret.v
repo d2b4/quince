@@ -20,12 +20,6 @@
     3. Examples
 
     Layer: Learning.
-    Dependencies: StackRun, UCB, ExploreCommit; Probability VarianceSum,
-    FiniteLebesgue, LebesgueExpectation, ProbabilityMeasure; Measure
-    IntegralLinear, Integrable, SigmaAlgebra; Combinatorics FiniteSum, FiniteSumRing,
-    ListSum; Reals Axioms, Derived, Ring, Order, Inequalities, Abs;
-    Hierarchy FinSets, RangeSum, Operations, Notations; HoTT Basics,
-    Types, ExcludedMiddle, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

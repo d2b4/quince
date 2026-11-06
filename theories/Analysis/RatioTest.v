@@ -15,12 +15,6 @@
     3. The limit form
 
     Layer: Analysis.
-    Dependencies: AbsoluteSeries; Reals Axioms, Derived,
-    Ring, Order, Inequalities,
-    Abs, AbsTriangle, Dist, Pow, Sum; Analysis Sequences, LimitOrder,
-    CauchyComplete, Series, GeometricSeries; Hierarchy Operations,
-    Notations; Numbers Linarith; HoTT Basics, Types,
-    Truncations, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). *)
 

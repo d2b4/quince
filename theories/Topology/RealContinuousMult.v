@@ -18,10 +18,6 @@
     3. Reciprocals and quotients
 
     Layer: Topology.
-    Dependencies: Space, FilterLimit, Metric, MetricLimit, RealMetric,
-    RealContinuous; Analysis Continuity, Reciprocal; Numbers Linarith; Reals Axioms,
-    Derived, Ring, Order, Inequalities, Dist; Hierarchy Operations, Notations; HoTT Basics,
-    Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

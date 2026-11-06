@@ -21,11 +21,6 @@
     5. [R] is complete
 
     Layer: Topology.
-    Dependencies: Space, Filter, FilterConstructions, FilterLimit,
-    Metric, MetricLimit, RealMetric; Reals Axioms, Derived, Order, Inequalities,
-    Dist; Analysis Sequences, CauchyComplete; Hierarchy Operations,
-    Notations, Subsets; HoTT Basics, Types, Truncations,
-    Universes.TruncType, Universes.HSet, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

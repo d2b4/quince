@@ -25,13 +25,6 @@
     3. Uniqueness
 
     Layer: Measure.
-    Dependencies: ExtendedArith, HahnKolmogorov, SetAlgebra, Caratheodory,
-    CaratheodoryMeasure, SigmaGenerated, DisjointDifferences, MeasureLimits,
-    Measure, FiniteMeasure, ExtendedSeries, ExtendedReal, SigmaAlgebra;
-    Numbers Linarith; Reals Axioms, Derived; Hierarchy Operations,
-    Notations, Orders, RangeSum, HPropLattice, CompleteLattice, Subsets,
-    Projective; HoTT Basics, Types, Truncations, Universes.TruncType,
-    ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

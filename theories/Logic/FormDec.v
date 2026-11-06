@@ -20,8 +20,6 @@
     4. Membership of a list
 
     Layer: Logic.
-    Dependencies: Logic Syntax; TypeTheory Binding; Hierarchy FinSets,
-    List; HoTT Basics, Types, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

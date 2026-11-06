@@ -26,9 +26,6 @@
     3. Examples
 
     Layer: Logic.
-    Dependencies: FinitePowers, ExtensionSquare, Syntax, Subobject;
-    TypeTheory Binding, Substitution; Categories Category, Terminal;
-    Hierarchy FinSets; HoTT Basics.
 
     License: MIT (this repository's LICENSE). Original. *)
 

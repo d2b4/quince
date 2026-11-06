@@ -27,12 +27,6 @@
     5. Reciprocals of successors
 
     Layer: Numbers.
-    Dependencies: Int, Rationals, RationalsRing, RationalsField,
-    RationalsOrder, RationalsOrderedField, RationalsTactic,
-    RationalsMinMax, RationalsArchimedean, Linarith; Hierarchy
-    Operations, Notations, Orders, Monoid, Ring, OrderedRing,
-    OrderedField; HoTT Basics, Types, Truncations;
-    Stdlib Setoid, Field.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

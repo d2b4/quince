@@ -23,8 +23,6 @@
     2. Partial functions
 
     Layer: Logic.
-    Dependencies: Combinatorics BoundedSearch; Hierarchy DiagonalSum;
-    HoTT Basics, Types, Truncations, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

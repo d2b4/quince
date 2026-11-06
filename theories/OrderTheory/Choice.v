@@ -18,9 +18,6 @@
     2. Well-ordering implies choice
 
     Layer: OrderTheory.
-    Dependencies: Ordinal, OrdinalTrichotomy, WellFounded, Hierarchy
-    Operations, Notations, Orders, UniqueChoice, Injection; HoTT Basics,
-    Types, Universes.TruncType, Truncations.Core, ExcludedMiddle.
 
     License: BSD 2-clause (Coq-HoTT); the notice is kept verbatim in
     docs/sources/licenses/Coq-HoTT.md. *)

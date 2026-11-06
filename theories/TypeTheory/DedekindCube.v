@@ -27,10 +27,6 @@
     4. Connections and their face laws
 
     Layer: TypeTheory.
-    Dependencies: SyntaxMonad, CartesianCube, CubicalSet, MonotoneBool;
-    Categories Category, Functor, RelativeMonad, RelativeMonadMor,
-    RelativeKleisli, RelativeKleisliMor; Hierarchy FinSets; HoTT
-    Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

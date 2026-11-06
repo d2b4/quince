@@ -25,10 +25,6 @@
     3. Comprehension
 
     Layer: TypeTheory.
-    Dependencies: CwF, CwFUniverseStr, CwFUnit, CwFIdentity, CwFPi, CwFSigma,
-    CwFCalculus, CwFTelescope, CwFInterp, CwFSoundness, CwFTermCategory, CwFTermTypes,
-    CwFTermTerms, CwFTermModel, CwFTermInterp, CwFTermInterpSub;
-    Categories Category, Functor; HoTT Basics, Types, Truncations.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

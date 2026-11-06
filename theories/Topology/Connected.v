@@ -21,8 +21,6 @@
     3. Continuous images
     4. Maps to the discrete booleans
     Layer: Topology.
-    Dependencies: Space, Compact; Hierarchy Operations, Notations,
-    HPropLattice, Subsets; HoTT Basics, Types, Truncations.
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core.

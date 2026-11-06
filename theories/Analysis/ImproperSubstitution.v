@@ -16,11 +16,6 @@
     3. Derivatives of vanishing functions
 
     Layer: Analysis.
-    Dependencies: Sequences, LimitAlgebra, UniformContinuity,
-    Continuity, Derivatives, Integral, IntegralContinuous, FTC,
-    IntegrationRules, ImproperLine; Reals Axioms, Derived, Ring, Order,
-    Inequalities, Abs, AbsTriangle, Dist, MinMax; Hierarchy Operations,
-    Notations; HoTT Basics, Types, Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). *)
 

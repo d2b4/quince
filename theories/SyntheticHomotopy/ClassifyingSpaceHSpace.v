@@ -19,11 +19,6 @@
     2. The H-space [B A]
 
     Layer: SyntheticHomotopy.
-    Dependencies: SyntheticHomotopy ClassifyingSpace,
-    ClassifyingSpaceFunctor, ClassifyingSpaceRec2, HSpace; Algebra
-    GroupHom; Hierarchy Operations, Notations, Monoid,
-    AlgebraStructures; HoTT Basics, Types, Pointed.Core,
-    Truncations.Core.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

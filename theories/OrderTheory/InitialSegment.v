@@ -23,8 +23,6 @@
     4. Example on [nat]
 
     Layer: OrderTheory.
-    Dependencies: WellFounded, Ordinal, Simulation, Hierarchy
-    Operations, Notations, Orders, HoTT Basics, Types, Truncations.
 
     License: BSD 2-clause, derived from Coq-HoTT; notice in
     docs/sources/licenses/Coq-HoTT.md. *)

@@ -27,15 +27,6 @@
     2. Nearest points exist
 
     Layer: Topology.
-    Dependencies: Space, Filter, FilterConstructions, FilterLimit,
-    Metric, MetricLimit, Compact, CompleteMetric, ClosedLimit,
-    InnerNorm, Hilbert, Parallelogram, NearestPoint, DistSet; LinearAlgebra
-    InnerProduct; Analysis Sequences, IntervalCover; Algebra Module,
-    Convex; Numbers Linarith; Reals Axioms, Derived, Ring, Order,
-    Inequalities, Archimedean, Completeness; Hierarchy Operations,
-    Notations, Orders, OrderedSquares, HPropLattice, Subsets,
-    Projective; HoTT Basics, Types, Truncations, ExcludedMiddle,
-    Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

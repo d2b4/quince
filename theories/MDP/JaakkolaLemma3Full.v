@@ -19,14 +19,6 @@
     2. Lemma 3 without clipping
 
     Layer: MDP.
-    Dependencies: MDP JaakkolaLemma3, JaakkolaLemma2, JaakkolaClip,
-    TsitsiklisNorm; Probability ProbabilityMeasure, LebesgueExpectation;
-    Measure AlmostEverywhere, MeasurableReal, MeasurableMap, Borel,
-    Measure, SigmaAlgebra; Analysis Sequences, ProductDivergent; Reals
-    Axioms, Ring, Order, Inequalities, Abs; Hierarchy Operations,
-    Notations, Orders, RangeSum, FinInduction, FinNat, FinSeq, FinSets;
-    Combinatorics FiniteTypes; HoTT Basics, Types, Truncations,
-    ExcludedMiddle.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)

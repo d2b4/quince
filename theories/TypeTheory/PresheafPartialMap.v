@@ -20,10 +20,6 @@
     2. Partial maps
 
     Layer: TypeTheory.
-    Dependencies: CwF, PresheafTypes, PresheafTerms, PresheafCwF,
-    PresheafLift, PresheafPiData, PresheafPi, PresheafPiLam, KanPiApp,
-    CartesianCube, CubeSieve, PresheafCofType; Categories Category, Functor,
-    NaturalTransformation, Presheaf, Elements, Yoneda; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

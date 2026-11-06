@@ -20,8 +20,6 @@
     2. One term picked out
 
     Layer: Combinatorics.
-    Dependencies: FiniteSum, ListSum, FiniteTypes; Hierarchy Operations,
-    Notations, Monoid, FinSets; HoTT Basics, Types, Truncations.
 
     License: MIT (this repository's LICENSE). *)
 

@@ -21,12 +21,6 @@
     3. The theorem
 
     Layer: Analysis.
-    Dependencies: Reals Axioms, Derived,
-    Ring, Order, Inequalities; Analysis Exp,
-    Ln, Rpower, TaylorPoly, GammaReal, GammaRecurrence, GammaConvex,
-    LogConvexUnique, ConvexSet, ConvexFunction; Numbers Linarith;
-    Hierarchy Operations, Notations, Orders; HoTT Basics, Types,
-    Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

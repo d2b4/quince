@@ -22,11 +22,6 @@
     4. The path
 
     Layer: TypeTheory.
-    Dependencies: IdEquivStr, CoeEquivStr, CoeFibrePath, CoeFibreTube,
-    CoeExtend, CoeSquare, CoePartial, CoeMap, LineGenElEnd, LineEnds,
-    GlueEquivStr, KanCapRead, KanPiApp, KanStructure, KanFamily, CubeCofibration,
-    CubeSieve, CartesianCube, PresheafTypes; Categories Category,
-    Functor, Presheaf, Elements, RelativeKleisli; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -16,13 +16,6 @@
     4. A form on all of Rⁿ
 
     Layer: Differential.
-    Dependencies: SmoothPlateau, FormSums, CkOn, CkOnCompose, HalfSpace, Forms,
-    FormPartials, CompactSupportForm; Tensor Multilinear, Alternating,
-    IteratedPartialsOpen; Analysis Derivatives, PartialIncrement, OpenVec,
-    FrechetDerivative, ContinuityVec; LinearAlgebra DotProduct; Algebra Module, FreeModule; Numbers
-    Linarith; Reals Axioms, Derived, Ring, Inequalities; Hierarchy List, FinSets,
-    Operations, Notations, Update; HoTT Basics, Types, ExcludedMiddle,
-    Truncations.Core, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

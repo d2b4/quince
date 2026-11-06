@@ -22,11 +22,6 @@
     3. Weak representability
 
     Layer: Logic.
-    Dependencies: Logic RobinsonFriedman, SigmaCompleteness,
-    RobinsonBounded, RobinsonLeibniz, RobinsonChurch, RobinsonModel,
-    Robinson, TarskiModel, Syntax; TypeTheory Binding, Substitution;
-    Hierarchy FinSets, FinBlocks; HoTT Basics, Types, Truncations.Core,
-    Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

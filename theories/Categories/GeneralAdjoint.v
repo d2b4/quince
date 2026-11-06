@@ -23,10 +23,6 @@
     3. The converse
 
     Layer: Categories.
-    Dependencies: Category, Functor, Adjunction, Diagram, Chain,
-    Continuity, WeaklyInitial, Terminal, Reflection, Under; Combinatorics
-    Graph; Hierarchy Operations, Notations; HoTT Basics, Types,
-    Truncations.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

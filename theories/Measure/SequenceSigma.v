@@ -18,9 +18,6 @@
     3. Examples
 
     Layer: Measure.
-    Dependencies: ProductSigma, SigmaGenerated, MeasurableMap,
-    SigmaAlgebra; Hierarchy Operations, Notations, HPropLattice,
-    Subsets; HoTT Basics, Types, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

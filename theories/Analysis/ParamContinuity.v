@@ -19,11 +19,6 @@
     4. Continuity under the integral sign
 
     Layer: Analysis.
-    Dependencies: ParamCover, UniformContinuity, IntermediateValue,
-    Integral, IntegralLinear; Reals Axioms, Derived, Ring, Order, Inequalities,
-    Abs, AbsTriangle, Dist; Analysis Sequences, FunctionLimits,
-    Continuity; Hierarchy Operations, Notations; Numbers
-    Linarith; HoTT Basics, Types, Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). *)
 

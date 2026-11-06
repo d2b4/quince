@@ -15,8 +15,6 @@
     5. Examples
 
     Layer: Hierarchy.
-    Dependencies: HoTT Basics.Overture, Basics.Nat (the numerals of
-    the examples).
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

@@ -15,11 +15,6 @@
     3. Cutting off a small triangle
 
     Layer: Complex.
-    Dependencies: Complex CLimit, CDerivative, CSegment, CSegmentSplit,
-    CTriangle, CGoursatConvex, CHalfBall; Analysis Sequences, Complex,
-    ComplexModulus; Reals Axioms, Derived, Ring, Order, Inequalities, Abs,
-    MinMax; Numbers Linarith; Algebra CRingTactic; Hierarchy Notations; HoTT
-    Basics, Truncations.Core, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). *)
 

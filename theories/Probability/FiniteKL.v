@@ -19,9 +19,6 @@
     2. The Donsker-Varadhan change of measure
 
     Layer: Probability.
-    Dependencies: Analysis Exp, Ln; Reals Axioms, Derived, Ring, Order,
-    Inequalities; Numbers Linarith; Hierarchy Operations, Notations,
-    RangeSum; HoTT Basics, Types, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

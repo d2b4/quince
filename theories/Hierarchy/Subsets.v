@@ -29,10 +29,6 @@
     5. Examples
 
     Layer: Hierarchy.
-    Dependencies: Operations, Notations, Lattice, LatticeOrder,
-    BoundedLattice, DistributiveLattice, HPropLattice, CompleteLattice;
-    HoTT Basics, Types, Truncations, Universes.TruncType,
-    Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

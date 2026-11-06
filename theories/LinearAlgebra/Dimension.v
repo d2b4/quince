@@ -22,11 +22,6 @@
     4. Bases and dimension
     5. Over the two-element field
     Layer: LinearAlgebra.
-    Dependencies: VectorSpace, LinearMap, Echelon, Elimination,
-    KernelNonzero; Combinatorics FiniteTypes; Algebra KernelImage, Module, ModuleHom,
-    FreeModule, FreeModuleRec, Matrix, MatrixRing; Hierarchy
-    Operations, Notations, Monoid, Group, Ring, Field, DecField, FinNat,
-    FinSets; HoTT Basics, Types, Truncations, Spaces.Nat.
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.

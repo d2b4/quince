@@ -24,14 +24,6 @@
     3. The square and the extension
 
     Layer: TypeTheory.
-    Dependencies: UnivCompMapSubst, CoeExtend, CoeSquare, CoePartial,
-    CoeMap, LineGenElEnd, LineGenEl, LineEnds, KanFillSubst,
-    KanFillValue, KanCoe, KanFill, KanSubst, KanPiApp, FibDecode,
-    FibUniverse, GlueEquivStr, KanStructure, KanFamily, PresheafTypes,
-    CubeCofibration, CubeSieve, CartesianCube; Categories Category,
-    Functor, NaturalTransformation, Presheaf, Elements, RelativeKleisli;
-    HoTT Basics,
-    Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

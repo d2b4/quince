@@ -16,9 +16,6 @@
     (2018), arXiv 1710.10345v7, Lemma 16 (Appendix C.3, pp. 29-30).
 
     Layer: Analysis.
-    Dependencies: Analysis Exp, Ln; Numbers Linarith; Reals Axioms,
-    Derived, Ring, Order, Inequalities; Hierarchy Operations, Notations,
-    Orders, RangeSum; HoTT Basics, Types, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

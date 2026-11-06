@@ -31,8 +31,6 @@
     4. The natural numbers in sets
 
     Layer: Categories.
-    Dependencies: Category, Iso, Functor, Terminal; Hierarchy
-    Operations, Notations; HoTT Basics, Types, Spaces.Nat.Core.
 
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)

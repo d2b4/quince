@@ -17,7 +17,6 @@
     2. The order and normal forms
 
     Layer: Logic.
-    Dependencies: HoTT Basics, Types, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

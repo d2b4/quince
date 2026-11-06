@@ -18,11 +18,6 @@
     4. One value through two partitions
 
     Layer: Differential.
-    Dependencies: Chart, LabelSum, ChartSum, HalfSpace, HalfAtlas, HalfOrientation, HalfHull, HalfForm,
-    HalfBump, HalfInterior, HalfChartIntegral; Measure SigmaAlgebra, Borel, IndicatorReal, Integrable,
-    IntegralLinear, VecSigma, LebesgueVec; Topology Space, Compact; Algebra FreeModule; Reals Axioms,
-    Ring; Hierarchy FinSets, Operations, Notations, Subsets, Projective, List; HoTT Basics, Types,
-    Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

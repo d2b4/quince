@@ -16,8 +16,6 @@
     2. Associativity
 
     Layer: Categories.
-    Dependencies: Category, Functor, NaturalTransformation, FunctorPath, Adjunction,
-    AdjunctionPath, AdjunctionCompose; HoTT Basics, Types.
 
     License: BSD 2-clause (Coq-HoTT); the notice is kept verbatim in
     docs/sources/licenses/Coq-HoTT.md. *)

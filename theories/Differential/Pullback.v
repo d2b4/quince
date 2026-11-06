@@ -23,12 +23,6 @@
     5. Examples
 
     Layer: Differential.
-    Dependencies: Forms, FormPartials, ExtDeriv; Tensor Multilinear,
-    Alternating, Wedge, IteratedPartialsOpen; Analysis OpenVec,
-    PartialIncrement; Algebra Module, ModuleHom, FreeModule, Matrix,
-    MatrixRing; Combinatorics ListSum; Reals Axioms, Ring; Hierarchy
-    List, FinSets, Operations, Notations, Update; HoTT Basics, Types,
-    Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

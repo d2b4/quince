@@ -18,12 +18,6 @@
     4. Limits at infinity
 
     Layer: Probability.
-    Dependencies: ProbabilityMeasure, RandomVariable; Measure
-    SigmaAlgebra, FiniteMeasure, MeasureMonotone, MeasureContinuity,
-    Borel; Analysis Sequences; Reals Axioms, Derived, Ring, Inequalities,
-    Archimedean; Hierarchy Operations, Notations, HPropLattice,
-    CompleteLattice, Subsets; HoTT Basics, Types, Truncations,
-    Universes.TruncType, ExcludedMiddle, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -19,13 +19,6 @@
     2. The positive part above [a]
 
     Layer: Probability.
-    Dependencies: Upcrossings, Martingale, Filtration; Measure IntegrableSets, CondExpSets,
-    DominatedConvergence, IndicatorReal, IntegralLinear, Integrable,
-    MeasurableReal, Measure, Borel, MeasurableMap, SigmaAlgebra,
-    ExtendedReal; Numbers Linarith; Reals Axioms, Derived, Ring, Order, MinMax,
-    Abs; Hierarchy Operations, Notations, Orders,
-    HPropLattice, Subsets; HoTT Basics, Types, Truncations,
-    ExcludedMiddle, Spaces.Nat.Core.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)

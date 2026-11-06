@@ -5,7 +5,6 @@
     Source: StatProofBook P23 (bin-mean), "Mean of the binomial distribution", Joram Soch, 2020-01-16,
     https://statproofbook.github.io/P/bin-mean.
     Layer: StatsBook.
-    Dependencies: Reals/Axioms; StatsBook/StatsLibPMF, StatsLibBin.
     License: CC BY-SA 4.0. This file is an adaptation (a formal proof of
     the stated theorem); see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)

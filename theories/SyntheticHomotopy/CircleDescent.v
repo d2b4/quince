@@ -28,7 +28,6 @@
     3. Paths of descent data
 
     Layer: SyntheticHomotopy.
-    Dependencies: HoTT Basics, Types, Spaces.Circle.
 
     License: MIT; adapted from agda-unimath, whose notice is kept
     verbatim in docs/sources/licenses/agda-unimath.md. *)

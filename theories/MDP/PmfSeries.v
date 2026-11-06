@@ -22,10 +22,6 @@
     2. Limits and series
 
     Layer: MDP.
-    Dependencies: Pmf, PmfExpectation; Analysis Sequences, LimitAlgebra,
-    Series, AbsoluteSeries; Combinatorics ListSum; Reals Axioms, Ring,
-    Order, Inequalities, Abs, Sum; Hierarchy Operations, Notations,
-    RangeSum, List; HoTT Basics, Types.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)

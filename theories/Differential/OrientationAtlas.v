@@ -22,12 +22,6 @@
     3. In every dimension
 
     Layer: Differential.
-    Dependencies: CkOn, SmoothOn, Chart, Atlas, SmoothMap, ChartJacobian,
-    TransitionJacobian, Orientation, ReflectCoord, ReflectedChart; Topology Space;
-    Analysis PartialIncrement, OpenVec, OpenSubsets; LinearAlgebra Determinant;
-    Algebra FreeModule, Matrix; Combinatorics ListSum; Reals Axioms, Ring, Order,
-    Inequalities; Hierarchy FinSets, Operations, Notations, Subsets; HoTT Basics,
-    Types, Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

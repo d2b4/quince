@@ -14,14 +14,6 @@
     2. Continuity of the integral
 
     Layer: Analysis.
-    Dependencies: RadialContinuity, Sequences, Continuity, Derivatives, ChainRule, Integral,
-    IntegralLinear, IntegralRel, IntegralContinuous, ParamContinuity,
-    ParamDerivative, ParamCover, JointContinuity, JointContinuityVec,
-    FrechetDerivative, ContinuityVec, OpenVec, OpenSubsets, PartialIncrement; LinearAlgebra
-    DotProduct, EuclideanNorm; Algebra Module, FreeModule; Numbers Linarith; Reals
-    Axioms, Derived, Ring, Order, Inequalities, Abs, AbsTriangle, Dist, MinMax;
-    Hierarchy FinSets, FinSnoc, Operations, Notations; HoTT Basics, Types,
-    Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

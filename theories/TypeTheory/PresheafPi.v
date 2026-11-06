@@ -21,10 +21,6 @@
     3. The presheaf of codes
 
     Layer: TypeTheory.
-    Dependencies: CwF, CwFWeaken, PresheafTypes, PresheafTerms,
-    PresheafCwF, PresheafLift, PresheafPiData; Categories Category,
-    Functor, NaturalTransformation, Presheaf, Elements, Yoneda;
-    Hierarchy Operations, Notations; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

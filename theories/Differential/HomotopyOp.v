@@ -30,15 +30,6 @@
     3. Examples
 
     Layer: Differential.
-    Dependencies: Forms, FormPartials, FormSums, VecPrepend,
-    PullbackPartials; Tensor Multilinear, IteratedPartialsOpen;
-    Analysis Integral, IntegralLinear, IntegralRel, RadialIntegral,
-    OpenVec, OpenSubsets, PartialIncrement, FrechetDerivative,
-    ContinuityVec, Derivatives, LineDerivative; Algebra Module,
-    FreeModule; Numbers Linarith; Combinatorics ListSum, FiniteSum,
-    FiniteSumRing; Reals Axioms, Ring, Pow; Hierarchy List, FinSets,
-    Operations, Notations; HoTT Basics, Types, Truncations,
-    ExcludedMiddle, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -23,14 +23,6 @@
     3. Examples
 
     Layer: Measure.
-    Dependencies: ExtendedArith, LebesgueBorel, LebesgueOuter,
-    LebesgueInterval, OuterMeasure, IntervalLength, Measure, Borel,
-    SigmaAlgebra, ExtendedReal, ExtendedSeries, ExtendedSup; Analysis
-    Sequences, AbsoluteSeries, RobbinsSiegmundPath; Topology Space, Metric,
-    RealMetric; Numbers Linarith; Reals Axioms, Derived, Ring, Order,
-    Inequalities, Abs, Dist, Sum; Hierarchy Operations, Notations, Orders,
-    Subsets, Projective; HoTT Basics, Types, Truncations, ExcludedMiddle,
-    Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

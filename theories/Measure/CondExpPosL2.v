@@ -18,12 +18,6 @@
     2. Examples
 
     Layer: Measure.
-    Dependencies: CondExpSets, CondExpPos, CondExpPosExists, CondExpL2,
-    L2Sub, LpSpace, LpIntegrable, IndicatorReal, MeasurableReal,
-    MeasurableExtended, AlmostEverywhere, ExtendedSeries, ExtendedReal,
-    Measure, Borel, MeasurableMap, SigmaAlgebra; Reals Axioms; Hierarchy
-    Operations, Notations, Projective; HoTT Basics, Types, Truncations,
-    ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

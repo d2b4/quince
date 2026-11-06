@@ -16,9 +16,6 @@
     3. Extension of a map on the basis [scm_from_basis]
 
     Layer: OrderTheory.
-    Dependencies: DirectedSets, DCPOs, WayBelow, ScottContinuous,
-    ScottContinuousMaps, ContinuousDCPO, ContinuousInterpolation,
-    DCPOBasis, HoTT Basics, Types, Truncations.
 
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)

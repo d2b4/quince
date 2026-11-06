@@ -17,14 +17,6 @@
     1. The substituted structure
 
     Layer: TypeTheory.
-    Dependencies: UnglueEquivFillSubst, UnglueEquiv, UnglueSubst,
-    GlueAlignedPath, EquivStrTransport, GlueEquivSubst, GlueDataSubst,
-    PresheafGlueSubst, PresheafPartialMapSubst, KanSubst, KanPiApp,
-    GlueEquivStr, PresheafCofType, PresheafPartialMap, KanFamily,
-    KanStructure, CubeSieve, CartesianCube, PresheafPiData, PresheafCwF,
-    PresheafTypes, CwF; Categories Category, Functor,
-    NaturalTransformation, Presheaf, Elements, Yoneda; HoTT Basics,
-    Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -16,11 +16,6 @@
     3. The half-space
 
     Layer: Differential.
-    Dependencies: CkOn, SmoothOn, SmoothLocal, Chart, Atlas, VecInsert, VecPrepend,
-    HalfSpace, HalfAtlas, HalfBoundary, BoundaryChart; Topology Space, Subspace, Base,
-    FilterLimit; Tensor WedgeOne; Analysis OpenVec, OpenSubsets; Algebra FreeModule; Reals
-    Axioms, Derived, Inequalities; Hierarchy FinSets, Operations, Notations, Subsets;
-    HoTT Basics, Types, Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

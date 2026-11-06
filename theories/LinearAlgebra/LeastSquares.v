@@ -26,12 +26,6 @@
     4. A least-squares solution
 
     Layer: LinearAlgebra.
-    Dependencies: VectorSpace, Solutions, LinearSystem, DotProduct,
-    EuclideanNorm, GramSchmidt, OrthogonalProjection; Algebra Subgroup,
-    Module, Submodule, FreeModule, Matrix, MatrixRing, MatrixTranspose,
-    CRingTactic; Hierarchy Operations, Notations, Orders, Monoid, Ring,
-    Field, OrderedRing, OrderedSquares, FinSets; HoTT Basics, Types,
-    Truncations.
 
     License: MIT (this repository's LICENSE). Original. *)
 

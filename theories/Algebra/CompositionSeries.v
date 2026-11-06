@@ -19,8 +19,6 @@
     3. Equivalent series
 
     Layer: Algebra.
-    Dependencies: JordanHolderLattice; Hierarchy Operations, Notations,
-    Lattice, LatticeOrder, List; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -7,8 +7,6 @@
     Source: StatProofBook P316 (aicc-aic), "Corrected Akaike information criterion converges to uncorrected Akaike information criterion when infinite data are available", Joram Soch, 2022-03-18,
     https://statproofbook.github.io/P/aicc-aic.
     Layer: StatsBook.
-    Dependencies: Reals/Axioms, Ring, Order, Inequalities; Analysis/Sequences,
-    LimitAlgebra, LimitOrder; HoTT Spaces/Nat.
     License: CC BY-SA 4.0. This file is an adaptation (a formal proof of
     the stated theorem); see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)

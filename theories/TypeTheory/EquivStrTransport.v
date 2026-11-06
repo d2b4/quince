@@ -16,10 +16,6 @@
     2. Along a path of maps
 
     Layer: TypeTheory.
-    Dependencies: CpshMapJoin, GlueEquivStr, KanPiApp, KanFamily,
-    KanStructure, PresheafPartialMap, CubeCofibration, CubeSieve,
-    CartesianCube, PresheafTypes; Categories Category, Functor, Presheaf,
-    Elements; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

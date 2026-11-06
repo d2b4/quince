@@ -31,10 +31,6 @@
     4. Sets
 
     Layer: Logic.
-    Dependencies: Subobject, SubobjectPullback, RegularCategory,
-    RegularEpi, RegularImage, KernelPair; Categories Category, MonicEpi,
-    Equalizer, Coequalizer, Terminal; Hierarchy Operations; HoTT Basics,
-    Types, Truncations.
 
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)

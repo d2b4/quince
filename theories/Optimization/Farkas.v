@@ -22,12 +22,6 @@
     3. Farkas's lemma for [A x ≤ b]
 
     Layer: Optimization.
-    Dependencies: Optimization LinearCone, FourierMotzkinStep,
-    FourierMotzkinExtend; Numbers Linarith; LinearAlgebra DotProduct;
-    Algebra Module, FreeModule, Matrix, MatrixRing, MatrixTranspose,
-    CRingTactic; Hierarchy ListPairs, Operations, Notations, Orders,
-    Monoid, Ring, Field, DecField, OrderedRing, OrderedField, FinSets, FinSnoc,
-    List; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

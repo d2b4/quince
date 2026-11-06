@@ -11,7 +11,6 @@
     3. Currying [lam_monotone_map]
 
     Layer: OrderTheory.
-    Dependencies: PartialOrder, MonotoneMaps, HoTT Basics, Types.
 
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)

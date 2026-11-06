@@ -14,18 +14,6 @@
     2. Simple functions of independent random variables
 
     Layer: Probability.
-    Dependencies: MarkovIntegral, LebesgueExpectation, Independence,
-    RandomVariable, ProbabilityMeasure; Measure ExtendedToReal,
-    DominatedConvergence, IndicatorReal, IntegralLinear, Integrable,
-    IntegralScaling, IntegralAdditive, Integral, SimpleStandard,
-    SimpleIntegral, SimpleFunction, SimpleApproximation,
-    MeasurableExtended, MeasurableReal, ExtendedLimits,
-    LebesgueHalfLine, Measure, ExtendedSeries, ExtendedSup,
-    ExtendedReal, Borel, MeasurableMap, SigmaAlgebra; Analysis
-    Sequences, LimitAlgebra; Numbers Linarith; Reals Axioms, Derived,
-    Ring, Order, Inequalities, Abs, MinMax; Hierarchy Operations,
-    Notations, Orders, Ring, HPropLattice, Subsets, List; HoTT Basics,
-    Types, Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

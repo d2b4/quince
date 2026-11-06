@@ -6,10 +6,6 @@
     Original.
 
     Layer: Analysis.
-    Dependencies: IntegrationRules, Primitive, IntegralLinear,
-    IntegralContinuous, Integral, Derivatives, Continuity; Numbers
-    Linarith; Reals Axioms, Derived, Ring, Order; Hierarchy Operations,
-    Notations; HoTT Basics, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

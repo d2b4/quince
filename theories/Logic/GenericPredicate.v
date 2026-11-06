@@ -26,9 +26,6 @@
     4. Examples
 
     Layer: Logic.
-    Dependencies: Tripos, Hyperdoctrine, HyperdoctrineLaws,
-    HeytingPreorder; Categories Category, Terminal, BinProduct,
-    Exponential; Hierarchy Operations, Notations, Orders; HoTT Basics.
 
     License: MIT (this repository's LICENSE). Original. *)
 

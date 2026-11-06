@@ -15,10 +15,6 @@
     3. Examples
 
     Layer: Tensor.
-    Dependencies: ExteriorWedge, ExteriorAlgebraRec, ExteriorAlgebra,
-    FreeModuleOn, FreeModuleOnRec; Algebra Submodule, KernelImage,
-    AlgebraOver, RingHom, Module, ModuleHom; Hierarchy Operations,
-    Notations, Monoid, Ring, FinSets; HoTT Basics, Types, Truncations.
 
     License: MIT (this repository's LICENSE). Original. *)
 

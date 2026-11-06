@@ -27,9 +27,6 @@
     3. The third isomorphism theorem
 
     Layer: Algebra.
-    Dependencies: FinQuotient, UAlgebra, UAHom, UACongruence,
-    UAQuotient, UASubalgebra, UAFirstIso; Hierarchy Orders, FinSets;
-    HoTT Basics, Types, Truncations, Colimits.Quotient.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

@@ -18,12 +18,6 @@
     2. Independent random variables
 
     Layer: Probability.
-    Dependencies: FiniteSelection, ProbabilityMeasure, RandomVariable;
-    Measure SigmaAlgebra, MeasurableMap, Borel, FiniteMeasure,
-    MeasureMonotone; Reals Axioms, Derived, Ring; Hierarchy
-    Operations, Notations, Lattice, BoundedLattice, HPropLattice,
-    Subsets; HoTT Basics, Types, Truncations, Universes.TruncType,
-    ExcludedMiddle, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

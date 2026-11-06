@@ -20,13 +20,6 @@
     3. The functional equation
 
     Layer: Analysis.
-    Dependencies: Exp, Rpower, Continuity, Derivatives, Sequences, Integral,
-    IntegralLinear, IntegrationRules, Improper, ImproperLeft,
-    ImproperExp, ImproperPower, ExpPolyDecay, GammaNat, GammaReal;
-    Numbers Linarith; Reals Axioms, Derived,
-    Ring, Order, Inequalities, Dist, MinMax,
-    Pow; Hierarchy Operations, Notations, Orders;
-    HoTT Basics, Types, Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

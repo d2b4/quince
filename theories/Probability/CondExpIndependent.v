@@ -19,16 +19,6 @@
     3. Finite sums
 
     Layer: Probability.
-    Dependencies: Independence, LebesgueExpectation, ProbabilityMeasure;
-    Measure CondExpTower, CondExpSets, CondExpL2, L2Sub, L2Hilbert,
-    L2Inner, LpSpace, LpIntegrable, IntegralLinear, IndicatorReal,
-    Integrable, FiniteMeasure, IntegralScaling, AlmostEverywhere,
-    MeasurableReal, Measure, ExtendedSeries, ExtendedReal, Borel,
-    MeasurableMap, SigmaAlgebra; Combinatorics ListSum, FiniteTypes;
-    Reals Axioms, Ring, Order, Abs; Hierarchy Operations, Notations,
-    Orders, Lattice, HPropLattice, Subsets, Projective, FinInduction,
-    FinNat, FinSeq, FinSets; HoTT Basics, Types, Truncations,
-    ExcludedMiddle, Colimits.Quotient.
 
     License: MIT (this repository's LICENSE). Original. *)
 

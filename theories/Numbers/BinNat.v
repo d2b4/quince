@@ -21,9 +21,6 @@
     4. Decidable paths
 
     Layer: Numbers.
-    Dependencies: Combinatorics NatDouble (for [nat_double]);
-    Hierarchy Operations, Notations; Numbers Nat; HoTT
-    Basics, Types, Spaces.Nat.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

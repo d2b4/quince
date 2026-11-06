@@ -35,9 +35,6 @@
     3. Slices, coslices and arrows
 
     Layer: Categories.
-    Dependencies: Category, Functor, NaturalTransformation,
-    FunctorCategory, Iso, StrictCategory, CatPrecategory, Pseudofunctor,
-    PseudofunctorCat, LaxComma; HoTT Basics, Types.
 
     License: BSD 2-clause (Coq-HoTT); the notice is kept verbatim in
     docs/sources/licenses/Coq-HoTT.md. *)

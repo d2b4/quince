@@ -25,9 +25,6 @@
     3. The Kleisli adjunction and its monad
 
     Layer: Categories.
-    Dependencies: Category, Functor, NaturalTransformation, Adjunction,
-    Monad, RelativeMonad, RelativeKleisli; Hierarchy Operations,
-    Notations; HoTT Basics, Types.
 
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)

@@ -31,8 +31,6 @@
     4. Connectedness and the laws of [bloop]
 
     Layer: SyntheticHomotopy.
-    Dependencies: Hierarchy Monoid, AlgebraStructures; HoTT Basics,
-    Types, Pointed, Truncations, Colimits, Spaces.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

@@ -13,10 +13,6 @@
     numbers", 1981, for the use of geometric indices.
 
     Layer: Analysis.
-    Dependencies: Numbers Linarith; Reals Axioms, Derived,
-    Ring, Order, Inequalities, Abs, Archimedean; Hierarchy Operations,
-    Notations, Orders, RangeSum; HoTT Basics,
-    Types, Spaces.Nat.Core; Combinatorics NatDivision.
 
     License: MIT (this repository's LICENSE). Original. *)
 

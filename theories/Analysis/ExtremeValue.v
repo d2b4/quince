@@ -17,11 +17,6 @@
     3. The maximum and the minimum
 
     Layer: Analysis.
-    Dependencies: Reals Axioms, Derived,
-    Ring, Order, Inequalities, MinMax, Abs, Dist,
-    Completeness; Numbers Linarith; Analysis Sequences, FunctionLimits, Continuity,
-    IntervalCover; Hierarchy Operations, Notations; HoTT Basics, Types,
-    Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). *)
 

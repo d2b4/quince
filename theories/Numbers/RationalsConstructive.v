@@ -16,11 +16,6 @@
     2. Back to an ordered field
 
     Layer: Numbers.
-    Dependencies: Int, Rationals, RationalsField,
-    RationalsOrderedField, RationalsMinMax; Hierarchy
-    Operations, Notations, Orders, Field,
-    ConstructiveOrderedField, DecidablePseudoOrder,
-    ClassicalOrderedField; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

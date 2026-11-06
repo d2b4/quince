@@ -24,9 +24,6 @@
     3. Over the two-element field
 
     Layer: LinearAlgebra.
-    Dependencies: Determinant; Algebra FreeModule, Matrix; Combinatorics
-    ListSum; Hierarchy Operations, Notations, Monoid, Ring, FinSets, Update;
-    HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

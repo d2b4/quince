@@ -26,8 +26,6 @@
     3. Parallel sum
 
     Layer: Combinatorics.
-    Dependencies: Combinatorics NatPow, BaseDigits, DigitShift,
-    NatDouble, NatNormalize; HoTT Basics, Types, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

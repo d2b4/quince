@@ -18,9 +18,6 @@
     3. The deduction theorem
 
     Layer: Logic.
-    Dependencies: Logic Syntax, ContextIncl, NaturalDeduction,
-    NdNegation, TarskiSound; Hierarchy List, ListLength; HoTT Basics,
-    Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

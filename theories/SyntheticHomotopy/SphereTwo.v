@@ -16,8 +16,6 @@
     2. The equivalence
 
     Layer: SyntheticHomotopy.
-    Dependencies: Hierarchy Suspension; SyntheticHomotopy Spheres; HoTT
-    Basics, Types, Spaces.TwoSphere.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

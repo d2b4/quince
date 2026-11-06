@@ -20,9 +20,6 @@
     3. Commutative rings
 
     Layer: Algebra.
-    Dependencies: RingHom, AlgebraPrecategory, RingPrecategory;
-    Categories Iso, Univalent, SigmaUnivalent; Hierarchy Operations,
-    Notations, Monoid, Ring, AlgebraStructures; HoTT Basics, Types.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

@@ -27,9 +27,6 @@
     5. Examples
 
     Layer: OrderTheory.
-    Dependencies: HoTT Basics, Types, Truncations.Core,
-    Universes.TruncType; Hierarchy Operations, Notations, Monoid, Ring,
-    Orders.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

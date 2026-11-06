@@ -19,11 +19,6 @@
     3. Exact forms
 
     Layer: Differential.
-    Dependencies: CkOn, SmoothOn, SmoothLocal, Forms, ExtDeriv, FormSums,
-    FormPartials, ChartExtDeriv; Tensor Multilinear, Alternating; Analysis
-    Derivatives, OpenVec, PartialIncrement; Algebra Module, FreeModule; Reals
-    Axioms, Ring; Hierarchy List, FinSets, Operations, Notations, Update; HoTT
-    Basics, Types, Truncations, ExcludedMiddle, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -24,11 +24,6 @@
     4. Little [o] and big [O] in sequence
 
     Layer: Complexity.
-    Dependencies: Complexity Asymptotic; Topology FilterConstructions;
-    Analysis Sequences; Numbers Linarith; Reals Axioms,
-    Derived, Ring, Order, Inequalities, Abs, AbsTriangle, Dist,
-    Archimedean; Hierarchy Operations, Notations; HoTT Basics, Types,
-    Truncations, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

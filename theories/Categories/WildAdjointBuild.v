@@ -25,10 +25,6 @@
     2. Composites and natural equivalences of adjoints
 
     Layer: Categories.
-    Dependencies: Categories Category, WildCore, WildStrong,
-    WildOpposite, WildProd, WildEquiv, WildEquivInstances, WildUniverse,
-    WildNatTrans, WildNatEquiv, WildFunctorCat, WildYoneda, WildAdjoint;
-    HoTT Basics, Types.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

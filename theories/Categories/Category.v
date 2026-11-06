@@ -29,8 +29,6 @@
     6. Examples: preorders, sets, the unit
 
     Layer: Categories.
-    Dependencies: Hierarchy Operations, Notations, Orders, OrderStructures;
-    HoTT Basics, Types.
 
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)

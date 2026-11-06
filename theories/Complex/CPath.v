@@ -14,7 +14,6 @@
     3. C¹ and piecewise C¹ paths
 
     Layer: Complex/ (above Analysis/).
-    Dependencies: Complex/CLimit, CDerivative, CIntegral (for [C_continuous_on]).
 
     License: MIT (this repository's LICENSE). *)
 

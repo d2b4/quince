@@ -24,17 +24,6 @@
     3. The theorem
 
     Layer: Measure.
-    Dependencies: ExtendedArith, LinearChange, MeasureScale, VecBoxUnique,
-    LebesgueVec, VecSigma, ProductSigma, MeasurableExtended, IntegralDilate,
-    SimpleIntegral, Integral, ChangeOfVariables, LebesgueBorel, Measure,
-    MeasurableMap, Borel, ExtendedToReal, ExtendedSeries, ExtendedReal,
-    SigmaAlgebra; Topology CompactBox, CompactInterval; LinearAlgebra
-    BackSubstitution, DetInvertible, Determinant, PermSum; Algebra
-    FreeModule, Matrix, MatrixRing; Combinatorics ListSum; Numbers Linarith;
-    Reals Axioms, Derived, Ring, Order, Inequalities, Abs, AbsTriangle;
-    Hierarchy Fin, FinSnoc, Operations, Notations, Subsets, Projective, List; HoTT
-    Basics, Types, ExcludedMiddle; Stdlib Setoid, Morphisms, Ring, Field
-    (for [field_paths]).
 
     License: MIT (this repository's LICENSE). Original. *)
 

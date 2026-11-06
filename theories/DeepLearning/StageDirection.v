@@ -24,14 +24,6 @@
     1. Theorem 3's direction
 
     Layer: DeepLearning.
-    Dependencies: DeepLearning StageLogLog, ImplicitBias,
-    MaxMarginStages, MaxMargin, LossRisk, LogisticSeparable;
-    Optimization Smooth, GradientDescent; Analysis Sqrt, Exp;
-    Topology InnerNorm; LinearAlgebra DotProduct, EuclideanNorm,
-    InnerProduct; Algebra Module, FreeModule; Reals Axioms, Derived,
-    Ring, Order; Hierarchy FinSets, Operations, Notations, Orders,
-    Projective; HoTT Basics, Types, Truncations.Core, Spaces.Nat.Core,
-    ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

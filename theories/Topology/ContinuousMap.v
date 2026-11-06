@@ -20,8 +20,6 @@
     3. Homeomorphisms
 
     Layer: Topology.
-    Dependencies: Space; Hierarchy Operations, Subsets; HoTT Basics,
-    Types.
 
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)

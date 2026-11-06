@@ -27,9 +27,6 @@
     4. Univalent categories
 
     Layer: Categories.
-    Dependencies: Category, Functor, Iso, Univalent, FullyFaithful,
-    Equivalence, CategoryIso; Hierarchy Operations, Notations; HoTT
-    Basics, Types, Homotopy.IdentitySystems.
 
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)

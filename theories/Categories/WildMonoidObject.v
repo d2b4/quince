@@ -25,10 +25,6 @@
     3. Examples
 
     Layer: Categories.
-    Dependencies: Categories Category, WildCore, WildOpposite,
-    WildEquiv, WildEquivMove, WildEquivInstances, WildBifunctor,
-    WildBifunctorCompose, WildNatTrans, WildNatEquiv, WildMonoidal; HoTT
-    Basics, Types.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

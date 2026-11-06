@@ -19,15 +19,6 @@
     3. Examples
 
     Layer: Differential.
-    Dependencies: StokesChain, StokesCube, StokesBoxOn, StokesBox,
-    PullbackPartials, PullbackExtDeriv, Pullback, VecInsert, ExtDeriv,
-    Forms; Tensor IteratedPartialsOpen, WedgeOne; Measure Integrable,
-    IndicatorReal, VecSigma, LebesgueVec, BoxContinuous; Topology Space,
-    RealMetric; Analysis OpenVec,
-    OpenSubsets; Algebra FreeModule, Matrix; Combinatorics ListSum;
-    Reals Axioms, Derived, Ring, Order, Inequalities, Pow; Hierarchy List, FinSets,
-    FinNat, Operations, Notations, Projective; HoTT Basics, Types,
-    ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

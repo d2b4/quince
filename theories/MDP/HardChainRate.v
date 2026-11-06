@@ -17,11 +17,6 @@
     1. The rate
     2. Lemma 16 for the class
     Layer: MDP.
-    Dependencies: HardChainParams, HardChain, QValues; Probability
-    FiniteSpace, BernoulliHistory, TwoPointBound; Analysis Exp;
-    Combinatorics FiniteTypes; Reals Axioms, Derived, Ring, Order,
-    Inequalities, Archimedean; Numbers Linarith; Hierarchy Operations,
-    Notations; HoTT Basics, Types, Truncations.
 
     License: MIT (this repository's LICENSE). Original. *)
 

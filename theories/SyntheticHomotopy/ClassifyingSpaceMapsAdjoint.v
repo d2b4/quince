@@ -18,12 +18,6 @@
     2. The fundamental group
 
     Layer: SyntheticHomotopy.
-    Dependencies: SyntheticHomotopy ClassifyingSpace,
-    ClassifyingSpaceFunctor, ClassifyingSpaceMaps,
-    ClassifyingSpaceMapsPi1, ClassifyingSpaceAdjoint, Pi1, PiSpheres;
-    Algebra GroupHom, Subgroup, Centralizer, KernelImage, SubgroupFactor;
-    Hierarchy Monoid, AlgebraStructures; HoTT Basics, Types, Pointed,
-    Truncations, Colimits.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

@@ -25,10 +25,6 @@
     3. Covers
 
     Layer: Categories.
-    Dependencies: Category, ZeroObject, MonicEpi, Kernel, Cokernel,
-    Equalizer, Preadditive, PreadditiveKernel, DirectSum, Additive,
-    Abelian; Hierarchy Operations, Notations, Monoid; HoTT Basics,
-    Types.
 
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)

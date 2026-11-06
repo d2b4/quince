@@ -23,9 +23,6 @@
     3. The functor of an equivalence is essentially surjective
 
     Layer: Categories.
-    Dependencies: Category, Functor, NaturalTransformation, Iso,
-    Adjunction, FullyFaithful; Hierarchy Operations, Notations; HoTT
-    Basics, Types.
 
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)

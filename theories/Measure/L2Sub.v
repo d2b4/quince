@@ -21,15 +21,6 @@
     2. It is closed
 
     Layer: Measure.
-    Dependencies: SubSigma, L2Hilbert, LpSpaceComplete, LpComplete,
-    LpSpace, LpIntegrable, MeasurableReal, Measure, Borel,
-    MeasurableMap, SigmaAlgebra, ExtendedReal; LinearAlgebra
-    InnerProduct; Topology Space, Filter, FilterConstructions,
-    FilterLimit, Compact, Metric, MetricLimit, CompleteMetric,
-    ClosedLimit, InnerNorm, Parallelogram, NearestExists, DistSet; Algebra
-    Submodule; Numbers Linarith; Reals Axioms, Order, Inequalities;
-    Hierarchy Operations, Notations, Orders, Projective; HoTT Basics,
-    Types, Truncations, ExcludedMiddle, Colimits.Quotient.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)

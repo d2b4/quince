@@ -27,11 +27,6 @@
     4. A positive bound
 
     Layer: Numbers.
-    Dependencies: QPos, Int, Rationals, RationalsRing, RationalsField,
-    RationalsOrder, RationalsOrderedField, RationalsTactic,
-    RationalsMinMax, Linarith; Hierarchy Operations, Notations, Orders,
-    OrderedRing, OrderedField; HoTT Basics, Types;
-    Stdlib Setoid, Field.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

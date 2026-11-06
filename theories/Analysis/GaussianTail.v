@@ -10,10 +10,6 @@
     2. Vanishing at infinity
 
     Layer: Analysis.
-    Dependencies: Exp, GaussianDerivative, IntermediateValue,
-    ImproperSubstitution; Reals Axioms, Derived, Ring, Order, Inequalities, Abs,
-    AbsTriangle, MinMax, Archimedean; Hierarchy Operations, Notations;
-    HoTT Basics, Types, Truncations.
 
     License: MIT (this repository's LICENSE). *)
 

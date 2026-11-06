@@ -12,7 +12,6 @@
     1. Primes dividing primes and one
 
     Layer: Combinatorics.
-    Dependencies: NatDivides, NatPrime; HoTT Basics, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

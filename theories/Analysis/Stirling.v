@@ -18,13 +18,6 @@
     3. Stirling's formula
 
     Layer: Analysis.
-    Dependencies: Reals Axioms, Derived,
-    Ring, Order, Inequalities, Pow; Analysis
-    Exp, Sqrt, Pi, TaylorPoly, Sequences, LimitAlgebra, LimitOrder,
-    StirlingSequence, GammaHalfInt; Numbers Linarith; Hierarchy
-    Operations, Notations, Orders, Field; HoTT Basics,
-    Types, Truncations, ExcludedMiddle, Spaces.Nat.Core; Stdlib Setoid,
-    Morphisms, Ring, Field.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -33,16 +33,6 @@
     4. Centred at [θ]
 
     Layer: MDP.
-    Dependencies: DvoretzkyAS, DvoretzkyL2; Probability Filtration,
-    LebesgueExpectation, ProbabilityMeasure; Measure CondExpL2, L2Sub,
-    L2Hilbert, L2Inner, LpSpace, LpIntegrable, AELimit,
-    AlmostEverywhere, MeasurableReal, Measure, ExtendedReal, Borel,
-    MeasurableMap, SigmaAlgebra; Analysis DivergentScale, SignClamp,
-    SeriesThresholds, ProductDivergent, Series, Sequences; Numbers
-    Linarith; Reals Axioms, Derived, Ring, Order, Inequalities, Abs,
-    Dist, MinMax; Hierarchy Operations, Notations, Orders, HPropLattice,
-    Subsets, RangeSum, Projective; HoTT Basics, Types, Truncations,
-    ExcludedMiddle, Colimits.Quotient, Spaces.Nat.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)

@@ -21,12 +21,6 @@
     4. The increment
 
     Layer: Analysis.
-    Dependencies: Gradient, DirectionalDerivative, MeanValue,
-    ExtremeValue, Continuity, FunctionLimits, Derivatives; Reals Axioms,
-    Derived, Ring, Order, Inequalities, Abs, AbsTriangle, Dist, MinMax;
-    Algebra Module, FreeModule; LinearAlgebra DotProduct; Hierarchy
-    Operations, Notations, FinSets, FinSnoc; Numbers Linarith; HoTT Basics, Types,
-    Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

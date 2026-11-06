@@ -24,15 +24,6 @@
     3. Total mass and mean
 
     Layer: Statistics.
-    Dependencies: Probability DensityUnitInterval, UnitIntervalCuts;
-    Measure WithDensity, IntegralScaling, IntegralLinear,
-    IntegralAdditive, Integrable, Integral, IndicatorReal,
-    ExtendedSeries, ExtendedReal, LebesgueBorel, MeasurableReal, Borel,
-    MeasurableMap, SigmaAlgebra; Analysis BetaReal, BetaRecurrence,
-    ImproperLeft, Rpower; Numbers Linarith; Reals Axioms, Derived, Ring,
-    Order, Inequalities, Abs; Hierarchy Operations, Notations,
-    HPropLattice, Subsets, Projective; HoTT Basics, Types,
-    ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

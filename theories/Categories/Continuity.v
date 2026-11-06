@@ -18,9 +18,6 @@
     3. Right adjoints are continuous
 
     Layer: Categories.
-    Dependencies: Category, Functor, NaturalTransformation, Adjunction,
-    AdjunctionMate, Diagram, Chain; Combinatorics Graph; Hierarchy
-    Operations, Notations; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

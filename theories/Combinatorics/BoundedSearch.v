@@ -15,7 +15,6 @@
     3. From mere existence to a witness [minimal_n]
 
     Layer: Combinatorics.
-    Dependencies: HoTT Basics, Types, Truncations, Spaces.Nat.
 
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)

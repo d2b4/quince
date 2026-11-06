@@ -20,9 +20,6 @@
     2. Indices from residues
 
     Layer: Logic.
-    Dependencies: Logic Pell, PellCongruence; Combinatorics
-    NatCongruence, NatDivides, NatDivMod, NatNormalize; HoTT Basics,
-    Types, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -15,8 +15,6 @@
     2. The commutative semiring [issemiring_binnat]
 
     Layer: Numbers.
-    Dependencies: BinNat, Nat; Hierarchy Operations, Notations, Monoid,
-    Ring; HoTT Basics, Types, Spaces.Nat.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

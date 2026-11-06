@@ -28,12 +28,6 @@
     4. Naturality of the twist
 
     Layer: SyntheticHomotopy.
-    Dependencies: Quince Categories Category, WildCore, WildStrong,
-    WildUniverse, WildEquiv, WildEquivInstances, WildNatTrans,
-    WildFunctorCat, WildZeroGpd, WildYonedaZeroGpd, WildNatEquiv;
-    SyntheticHomotopy JoinCore, JoinFunctor, TriJoinInd, TriJoinRec,
-    TriJoinRecPath, TriJoinPrism, TriJoinRecGpd, TriJoinRecNat,
-    TriJoinFunctor, TriJoinFunctorJoin; HoTT Basics, Types.
 
     License: BSD 2-clause; adapted from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

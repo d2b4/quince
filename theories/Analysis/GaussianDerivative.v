@@ -18,11 +18,6 @@
     4. The derivative of [G² + B]
 
     Layer: Analysis.
-    Dependencies: Pi, JointContinuity, ParamContinuity, ParamDerivative,
-    Primitive, IntegrationRules, IntegralContinuous, Integral,
-    IntegralLinear, ExpDerivative, Exp, Derivatives, Continuity; Reals
-    Axioms, Derived, Ring, Order, Inequalities; Hierarchy Operations, Notations;
-    HoTT Basics, Types, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). *)
 

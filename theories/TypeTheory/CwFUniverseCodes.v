@@ -21,9 +21,6 @@
     2. Closure under Π
 
     Layer: TypeTheory.
-    Dependencies: CwF, CwFWeaken, CwFPi, CwFUniverse;
-    Categories Category, Functor, Elements; Hierarchy Operations,
-    Notations; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

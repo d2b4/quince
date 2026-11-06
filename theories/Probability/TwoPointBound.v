@@ -29,11 +29,6 @@
     5. Examples
 
     Layer: Probability.
-    Dependencies: BernoulliHistory, FiniteSpace; Analysis Exp, Ln, Sqrt,
-    ExpPolyDecay, ProductBounds; Combinatorics FiniteTypes, FiniteSum,
-    FiniteSumRing; Reals Axioms, Derived, Ring, Order, Inequalities, Abs,
-    Pow; Numbers Linarith; Hierarchy Operations, Notations; HoTT Basics,
-    Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

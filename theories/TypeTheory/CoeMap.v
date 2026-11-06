@@ -20,10 +20,6 @@
     3. The natural map
 
     Layer: TypeTheory.
-    Dependencies: LineEnds, KanCoe, KanFill, KanPiApp, KanPiValue,
-    KanStructure, KanFamily, PresheafPartialMap, CubeCofibration,
-    CubeSieve, CartesianCube, PresheafTypes; Categories Category,
-    Functor, Presheaf, Elements; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

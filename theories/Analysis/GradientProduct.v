@@ -17,10 +17,6 @@
     3. Finite sums
 
     Layer: Analysis.
-    Dependencies: Gradient, FrechetDerivative, Derivatives; Reals
-    Axioms, Ring, Order, Inequalities; Combinatorics ListSum; Algebra
-    Module, FreeModule; LinearAlgebra DotProduct; Hierarchy Operations,
-    Notations, FinSets; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

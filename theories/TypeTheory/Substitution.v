@@ -28,8 +28,6 @@
     4. Instantiation
 
     Layer: TypeTheory.
-    Dependencies: TypeTheory Binding; Hierarchy FinSets; HoTT Basics,
-    Types, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

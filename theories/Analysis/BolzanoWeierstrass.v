@@ -19,11 +19,6 @@
     3. In [R]ⁿ, coordinatewise
 
     Layer: Analysis.
-    Dependencies: Reals Axioms, Derived, Order, Inequalities, Abs,
-    Completeness; Algebra FreeModule; Analysis Sequences, LimitAlgebra,
-    MonotoneConvergence, MonotoneSubsequence; Hierarchy Operations,
-    Notations, FinSets, FinSnoc; HoTT Basics, Types, Truncations.Core,
-    Spaces.Nat.Core, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

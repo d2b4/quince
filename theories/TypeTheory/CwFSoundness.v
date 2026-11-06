@@ -25,10 +25,6 @@
     2. Soundness, at either flag
 
     Layer: TypeTheory.
-    Dependencies: CwF, CwFUniverseStr, CwFUnit, CwFIdentity, CwFPi, CwFSigma, CwFCalculus,
-    CwFTelescope, CwFInterp, CwFSound, CwFSoundSub, CwFSoundUnitId,
-    CwFSoundPi, CwFSoundSigma, CwFValueUniv, CwFSoundUniv, CwFSoundCodes;
-    Categories Category, Functor; HoTT Basics, Types.Bool.
 
     License: MIT (this repository's LICENSE). Original. *)
 

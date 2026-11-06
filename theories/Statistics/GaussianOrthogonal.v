@@ -18,14 +18,6 @@
     2. The rotated law
 
     Layer: Statistics.
-    Dependencies: Statistics NoncentralChiSquared, MultivariateNormal, GaussianVector,
-    JointDensity; Probability IndependentLaw, Independence,
-    ProbabilityMeasure, RandomVariable, DensityMeasure, NormalDensity,
-    LebesgueExpectation; Measure ExtendedArith, MeasurableMap, Borel,
-    SigmaAlgebra, VecSigma; LinearAlgebra Householder, LinearMap; Algebra
-    Matrix, MatrixTranspose; Reals Axioms, Inequalities; Hierarchy
-    Fin, Operations, Notations, Subsets, Projective; HoTT Basics, Types,
-    ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

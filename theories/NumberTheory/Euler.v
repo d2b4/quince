@@ -16,12 +16,6 @@
     3. Fermat's little theorem
 
     Layer: NumberTheory.
-    Dependencies: IntDivides, IntBezout, PrimeDivides, IntMod,
-    IntModUnits, IntModFinite, Totient; Algebra QuotientGroup,
-    IdealGenerated, QuotientRing, Divisibility, CRingTactic,
-    FiniteAbelianPower, RingUnits, RingHom; Numbers Int; Hierarchy
-    Operations, Notations, Monoid, Ring, Power; Combinatorics
-    FiniteTypes; HoTT Basics, Types, Spaces.Nat, Spaces.Int.
 
     License: MIT (this repository's LICENSE). Original. *)
 

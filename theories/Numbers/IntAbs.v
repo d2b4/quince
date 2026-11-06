@@ -13,8 +13,6 @@
     2. Products
 
     Layer: Numbers.
-    Dependencies: Numbers Int, IntOrder; Hierarchy Operations, Notations; HoTT
-    Basics, Types, Spaces.Nat, Spaces.Int.
 
     License: MIT (this repository's LICENSE). Original. *)
 

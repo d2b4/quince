@@ -6,8 +6,6 @@
     Source: StatProofBook, definitions shared by the list-based proofs
     in this directory (P4, P369, P370, P377, P273); no single page.
     Layer: StatsBook.
-    Dependencies: Combinatorics/ListSum, ListSumMap, ListConcat;
-    Reals/Axioms, Ring, Order, Inequalities, Archimedean.
     License: CC BY-SA 4.0. This file is an adaptation (a formal proof of
     the stated theorem); see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)

@@ -18,13 +18,6 @@
     2. The rate from any start
 
     Layer: MDP.
-    Dependencies: BanditShare, BanditMonotone, BanditLists,
-    BanditAscent, BanditSoftmax, SoftmaxPolicy, SoftmaxPartial,
-    SoftmaxGradient, StochasticPolicy; Analysis Exp; Combinatorics
-    ListSum, ListSumMap; Reals Axioms, Derived, Ring, Order,
-    Inequalities, Abs, AbsTriangle; Numbers Linarith; Hierarchy
-    Operations, Notations, Orders, List; HoTT Basics, Types,
-    Truncations, Spaces.Nat, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

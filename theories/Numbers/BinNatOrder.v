@@ -21,9 +21,6 @@
     3. Cancellation
 
     Layer: Numbers.
-    Dependencies: BinNat, BinNatSemiRing, Nat; Hierarchy Operations, Notations, Orders,
-    Apartness, Monoid, Ring; HoTT Basics, Types, Truncations,
-    Spaces.Nat.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

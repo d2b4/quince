@@ -34,9 +34,6 @@
     5. Examples
 
     Layer: Logic.
-    Dependencies: Subobject, SubobjectPullback; Categories Category,
-    Terminal, MonicEpi, Equalizer; Hierarchy Operations, Notations,
-    Orders; HoTT Basics, Types.
 
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)

@@ -23,11 +23,6 @@
     4. The classifying maps compared
 
     Layer: TypeTheory.
-    Dependencies: UnivPartial, KanJoin, FibDecode, FibUniverse, LineEnds,
-    KanStructure, KanFamily, PresheafCofType, PresheafTypes,
-    CubeCofibration, CubeSieve, CartesianCube; Categories Category,
-    Functor, NaturalTransformation, Presheaf, Elements, Yoneda;
-    Hierarchy Lattice; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

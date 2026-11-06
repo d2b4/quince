@@ -29,15 +29,6 @@
     3. Examples
 
     Layer: Probability.
-    Dependencies: LebesgueExpectation, ProbabilityMeasure; Measure
-    ExtendedArith, CondExpPosFactor, CondExpPos, ExtendedToReal,
-    IntegralAdditive, IntegralScaling, Integrable, Integral,
-    AlmostEverywhere, MeasurableExtended, MeasurableReal, ExtendedSeries,
-    ExtendedReal, Measure, Borel, MeasurableMap, SigmaAlgebra; Analysis
-    InfiniteProduct; Numbers Linarith; Reals Axioms, Derived, Ring, Order,
-    Inequalities, Abs, AbsTriangle, MinMax; Hierarchy Operations, Notations,
-    Orders, HPropLattice, OrderedSquares; HoTT Basics, Types, Truncations,
-    ExcludedMiddle.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)

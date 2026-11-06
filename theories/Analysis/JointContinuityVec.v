@@ -18,12 +18,6 @@
     2. Composition through [R]ⁿ
 
     Layer: Analysis.
-    Dependencies: FrechetDerivative, ContinuityVec, ParamContinuity,
-    JointContinuity, Continuity, ProductDivergent; LinearAlgebra
-    DotProduct; Combinatorics ListSum; Algebra Module, FreeModule;
-    Reals Axioms, Derived, Ring, Order, Inequalities, Abs, Dist;
-    Hierarchy FinSets, Operations, Notations; HoTT Basics, Types,
-    Truncations.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -29,12 +29,6 @@
     4. Completeness
 
     Layer: Logic.
-    Dependencies: Logic Syntax, ContextIncl, Fragments,
-    NaturalDeduction, HeytingSemantics; OrderTheory PreorderLattice,
-    PreorderHeyting; Hierarchy Operations, Notations, Orders, FinSets,
-    List, Lattice, LatticeOrder, BoundedLattice, Complement,
-    DistributiveLattice, BooleanAlgebra, Exponential, Heyting; HoTT
-    Basics, Types, Truncations.Core, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

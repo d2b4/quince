@@ -26,13 +26,6 @@
     2. Its limits from the right and from the left
 
     Layer: Statistics.
-    Dependencies: Statistics NeymanPearson; Measure DominatedConvergence,
-    IndicatorReal, SimpleStandard, IntegralLinear, Integrable,
-    MeasurableReal, MeasurableMap, Measure, ExtendedReal, Borel,
-    SigmaAlgebra; Analysis Sequences, LimitAlgebra, LimitOrder; Numbers
-    Linarith; Reals Axioms, Derived, Ring, Order, Inequalities, Abs,
-    AbsTriangle, Dist; Hierarchy Operations, Notations; HoTT Basics,
-    Types, Truncations.Core, ExcludedMiddle, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

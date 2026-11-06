@@ -19,15 +19,6 @@
     2. The martingale
 
     Layer: Probability.
-    Dependencies: Measure SigmaAlgebra, MeasurableMap, Borel,
-    SigmaGenerated, Integrable, IndicatorReal, ProductSigma,
-    SequenceSigma, MeasurableConst, MeasurableReal, IntegralLinear, IntegrableSets;
-    Probability ProbabilityMeasure, LebesgueExpectation, Independence,
-    FiniteSelection, IndependentSelection, Filtration, Martingale, Freezing,
-    IndependentComplements, DoobProcess; Analysis BoundedDifferences;
-    Reals Axioms, Derived, Ring, Abs; Hierarchy Operations, Notations,
-    Orders, HPropLattice, Subsets, RangeSum, Projective, Update; HoTT Basics,
-    Types, Truncations, ExcludedMiddle, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -27,12 +27,6 @@
     4. Examples
 
     Layer: MDP.
-    Dependencies: LinearTDPoisson, ChainPoissonFinite, LinearTDSample,
-    LinearTDMean, FiniteSelect, ChainMixing, StationaryNorm, Pmf,
-    PmfExpectation; LinearAlgebra DotProduct; Probability FiniteSpace;
-    Combinatorics ListSum, FiniteSum, FiniteSumRing, FiniteTypes; Reals
-    Axioms, Ring, Order; Hierarchy Operations, Notations, Orders,
-    FinInduction, FinNat, FinSeq, FinSets; HoTT Basics, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

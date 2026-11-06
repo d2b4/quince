@@ -24,12 +24,6 @@
     2. Directions of vectors
 
     Layer: DeepLearning.
-    Dependencies: Topology InnerNorm; Analysis Sqrt,
-    Exp, Ln; LinearAlgebra DotProduct, EuclideanNorm, InnerProduct;
-    Algebra Module, FreeModule; Reals Axioms, Derived, Ring, Order,
-    Inequalities, Abs, AbsTriangle, Archimedean; Numbers Linarith;
-    Hierarchy FinSets, Operations, Notations, Orders; HoTT Basics,
-    Types, Truncations.Core, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

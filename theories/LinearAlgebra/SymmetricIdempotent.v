@@ -17,11 +17,6 @@
     3. Idempotence from [P³ = P²]
 
     Layer: LinearAlgebra.
-    Dependencies: LinearAlgebra EuclideanNorm, DotProduct, Symmetric;
-    Algebra MatrixTranspose, MatrixRing, Matrix, FreeModule, Module;
-    Combinatorics ListSum; Reals Axioms, Derived, Ring, Order; Hierarchy
-    OrderedSquares, FinSets, Operations, Notations, Monoid, Group, Ring;
-    HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

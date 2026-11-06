@@ -22,8 +22,6 @@
     4. Theorem 3.1
 
     Layer: Logic.
-    Dependencies: Logic DioElem, DioLogic; Hierarchy List; HoTT Basics,
-    Types, Truncations.Core, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -25,14 +25,6 @@
     2. The lower bound at one tilt
 
     Layer: Statistics.
-    Dependencies: Statistics CramerTilt, CramerUpper; Probability
-    ProbabilityMeasure, RandomVariable, LebesgueExpectation, Independence, MarkovIntegral,
-    SubGaussian, IndependentBlock, VarianceSum; Measure SigmaAlgebra,
-    MeasurableMap, Borel, MeasurableReal, Integrable, IndicatorReal;
-    Analysis Exp, Ln, InfiniteProduct; Numbers Linarith;
-    Reals Axioms, Derived, Ring, Order, Inequalities, Abs, AbsTriangle;
-    Hierarchy Operations, Notations, RangeSum; HoTT Basics, Types,
-    ExcludedMiddle, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

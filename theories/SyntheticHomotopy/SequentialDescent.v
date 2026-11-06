@@ -26,9 +26,6 @@
     4. Families over the colimit are descent data
 
     Layer: SyntheticHomotopy.
-    Dependencies: SyntheticHomotopy Diagram, DDiagram, Cocone,
-    DiagramShapes, Colimit, ColimitFlatteningFamily, SequentialColimit;
-    Categories Chain; Combinatorics Graph; HoTT Basics, Types.
 
     License: MIT; adapted from agda-unimath, whose notice is kept
     verbatim in docs/sources/licenses/agda-unimath.md. *)

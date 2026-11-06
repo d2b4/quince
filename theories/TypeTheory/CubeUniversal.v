@@ -25,11 +25,6 @@
     3. Sets
 
     Layer: TypeTheory.
-    Dependencies: CartesianCube; Categories Category, Functor,
-    NaturalTransformation, Iso, Terminal, BinProduct, Exponential,
-    CartesianMonoidal, ObjectPower, RelativeKleisli; Combinatorics
-    FinArith; Hierarchy FinSets; HoTT
-    Basics, Types, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

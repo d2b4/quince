@@ -19,12 +19,6 @@
     3. The cotangent space in a chart
 
     Layer: Differential.
-    Dependencies: Chart, Atlas, Tangent, ChartDerivation, TangentBasis; Algebra
-    Module, ModuleHom, FreeModule; LinearAlgebra DotProduct; Topology
-    Space, FilterLimit, Hausdorff; Combinatorics ListSum, FiniteSumRing;
-    Reals Axioms, Ring; Hierarchy FinSets, Operations, Notations,
-    Monoid; HoTT Basics, Types, Truncations, ExcludedMiddle,
-    Universes.TruncType.
 
     License: MIT (this repository's LICENSE). Original. *)
 

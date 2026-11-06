@@ -24,13 +24,6 @@
     3. The reading of a top form
 
     Layer: Differential.
-    Dependencies: Forms, Pullback, Chart, Atlas, SmoothMap, ChartJacobian,
-    ManifoldForm, FormChart, TransitionJacobian; Tensor Multilinear,
-    Alternating, AlternatingDet; Analysis FrechetDerivative, ContinuityVec;
-    Algebra Module, FreeModule, Matrix, MatrixRing; LinearAlgebra Determinant,
-    Dual; Topology Space; Reals Axioms, Ring, Order, Inequalities; Hierarchy FinSets,
-    Operations, Notations, Subsets; HoTT Basics, Types, Truncations,
-    ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

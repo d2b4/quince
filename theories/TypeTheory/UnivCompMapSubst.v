@@ -21,13 +21,6 @@
     2. The Glue map along the map
 
     Layer: TypeTheory.
-    Dependencies: UnivCompMap, UnivCompType, UnivPartial, CoeMap,
-    KanCoe, KanFillSubst, KanFillValue, KanFill, KanSubst, KanPiApp,
-    FibDecode, FibUniverse, LineEnds, PresheafPartialMap, KanStructure,
-    KanFamily, PresheafCofType, PresheafTypes, CubeCofibration,
-    CubeSieve, CartesianCube; Categories Category, Functor,
-    NaturalTransformation, Presheaf, Elements, Yoneda; HoTT Basics,
-    Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

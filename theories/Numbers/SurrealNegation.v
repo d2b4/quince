@@ -14,7 +14,6 @@
     2. Negation and its computation on cuts
 
     Layer: Numbers.
-    Dependencies: HoTT Basics, Spaces.No.Core.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

@@ -12,9 +12,6 @@
     1. Extending a family
     2. Extending vectors by zero
     Layer: LinearAlgebra.
-    Dependencies: VectorSpace; Algebra Module, FreeModule,
-    FreeModuleRec; Hierarchy Operations, Notations, Monoid, Group, Ring,
-    Field, DecField, FinSets, FinSnoc; HoTT Basics, Types.
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types.

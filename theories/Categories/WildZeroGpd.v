@@ -32,9 +32,6 @@
     4. Induced 0-groupoids
 
     Layer: Categories.
-    Dependencies: Categories Category, WildCore, WildOpposite,
-    WildEquiv, WildEquivCore, WildNatTrans, WildFunctorCat,
-    WildEquivGpd; HoTT Basics.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

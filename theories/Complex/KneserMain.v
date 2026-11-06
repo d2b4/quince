@@ -13,7 +13,6 @@
     2. The Main Lemma
 
     Layer: Complex/ (above Analysis/).
-    Dependencies: Complex/KneserTop; Combinatorics/NatNormalize.
 
     License: MIT (this repository's LICENSE). *)
 

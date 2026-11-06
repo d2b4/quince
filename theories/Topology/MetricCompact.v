@@ -21,10 +21,6 @@
     3. Compact subsets are closed
 
     Layer: Topology.
-    Dependencies: Space, Base, Metric, Compact; Reals Axioms, Derived,
-    Order, Inequalities, MinMax, Archimedean; Analysis Sequences;
-    Hierarchy Operations, Notations, Subsets, List; HoTT Basics, Types,
-    Truncations, Universes.TruncType, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

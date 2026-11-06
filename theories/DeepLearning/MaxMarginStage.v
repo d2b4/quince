@@ -35,13 +35,6 @@
     4. Examples
 
     Layer: DeepLearning.
-    Dependencies: DeepLearning MaxMargin, MaxMarginDual, ExpSystem,
-    BlockProjection; LinearAlgebra DotProduct; Algebra Module,
-    FreeModule, FreeModuleRec; Combinatorics ListSum, FiniteSum, FiniteSumRing,
-    FinSubsetEnum; Reals
-    Axioms, Derived, Ring, Order, Inequalities; Numbers Linarith;
-    Hierarchy FinSets, Operations, Notations, Orders; HoTT Basics,
-    Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

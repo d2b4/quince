@@ -32,15 +32,6 @@
     6. Examples
 
     Layer: DeepLearning.
-    Dependencies: Learning SignAverage, RademacherSet,
-    RademacherSetOps, RademacherContract, RademacherMassart;
-    Probability FiniteSpace, Expectation; Analysis Ln, Sqrt, FiniteMax,
-    AbsoluteSeries;
-    Combinatorics FiniteTypes, FiniteSum, FiniteSumRing, ListSum; Reals Axioms,
-    Derived, Ring, Order, Inequalities, Abs, AbsTriangle, Pow,
-    Archimedean, Completeness; Numbers Linarith; Hierarchy FinSets,
-    Operations, Notations, CompleteField; HoTT Basics, Types,
-    Truncations.Core, ExcludedMiddle, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

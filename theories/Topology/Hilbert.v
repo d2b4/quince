@@ -27,13 +27,6 @@
     4. [R]ⁿ is complete
 
     Layer: Topology.
-    Dependencies: Space, Filter, FilterConstructions, FilterLimit,
-    Metric, MetricLimit, RealMetric, CompleteMetric, InnerNorm; Analysis
-    Sqrt, VectorBounds; LinearAlgebra DotProduct, EuclideanNorm,
-    InnerProduct; Algebra Module, FreeModule; Combinatorics ListSum,
-    FiniteSumRing; Reals Axioms, Derived, Ring, Order, Inequalities,
-    Abs, Dist; Hierarchy Operations, Notations, Orders, HPropLattice,
-    Subsets, FinSets; HoTT Basics, Types, Truncations.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)

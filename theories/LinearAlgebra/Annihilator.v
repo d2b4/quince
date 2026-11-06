@@ -30,14 +30,6 @@
     5. Over the two-element field
 
     Layer: LinearAlgebra.
-    Dependencies: VectorSpace, LinearMap, Solutions, LinearSystem,
-    DotProduct, Dimension, FinSnoc, PivotedBases, RankNullity, Dual; Algebra
-    KernelImage, Module, ModuleHom, Submodule, FreeModule,
-    FreeModuleRec, Matrix, MatrixRing, MatrixTranspose, CRingTactic;
-    Combinatorics ListSum, FiniteSum, FiniteSumRing, FiniteTypes;
-    Hierarchy Operations, Notations, Monoid, Group, Ring, Field,
-    DecField, FinNat, FinSets, FinSnoc; HoTT Basics, Types, Truncations,
-    Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

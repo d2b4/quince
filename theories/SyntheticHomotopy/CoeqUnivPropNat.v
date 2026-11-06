@@ -31,10 +31,6 @@
     2. Restriction to the data is natural
 
     Layer: SyntheticHomotopy.
-    Dependencies: SyntheticHomotopy CoeqUnivProp; Categories Category,
-    WildCore, WildPaths, WildPiSigma, WildDisplayed, WildDisplayedTotal,
-    WildNatTrans; HoTT Basics, Types, Colimits.Coeq, Cubical.DPath,
-    Cubical.DPathSquare.
 
     License: BSD 2-clause; adapted from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

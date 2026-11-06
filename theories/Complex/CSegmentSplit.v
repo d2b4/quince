@@ -12,11 +12,6 @@
     2. The bound, and a map with a primitive
 
     Layer: Complex.
-    Dependencies: Complex CLimit, CDerivative, CIntegral, CPathIntegral,
-    CPathPrimitive, CSegment; Analysis Integral, Complex, ComplexModulus;
-    Reals Axioms, Derived, Ring, Order, Inequalities, MinMax; Numbers
-    Linarith; Algebra CRingTactic; Hierarchy List, Notations; HoTT Basics,
-    ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). *)
 

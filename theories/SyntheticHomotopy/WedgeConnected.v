@@ -17,10 +17,6 @@
     2. Connectivity
 
     Layer: SyntheticHomotopy.
-    Dependencies: Quince SyntheticHomotopy Wedge; HoTT Basics, Types,
-    Colimits.Pushout, Pointed.Core, Truncations.Core,
-    Truncations.Connectedness, Extensions,
-    Modalities.ReflectiveSubuniverse.
 
     License: BSD 2-clause; adapted from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

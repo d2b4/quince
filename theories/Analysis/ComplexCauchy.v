@@ -17,10 +17,6 @@
     3. Completeness
 
     Layer: Analysis.
-    Dependencies: Complex, ComplexModulus, Sequences, CauchyComplete;
-    Reals Axioms, Derived, Ring, Order, Inequalities, Abs, Dist; Numbers
-    Linarith; Hierarchy Operations, Notations; HoTT
-    Basics, Types, Truncations, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). *)
 

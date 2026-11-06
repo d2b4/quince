@@ -17,11 +17,6 @@
     3. The outer measure of [[a, b]]
 
     Layer: Measure.
-    Dependencies: IntervalLength, OuterMeasure; Topology Space, Metric,
-    RealMetric, Compact, MetricCompact, CompactInterval; Analysis
-    Sequences; Reals Axioms, Derived, Ring, Inequalities, MinMax, Dist,
-    Sum; Hierarchy Operations, Notations, Subsets, List; HoTT Basics,
-    Types, Truncations, Universes.TruncType, ExcludedMiddle, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -35,16 +35,6 @@
     4. Examples
 
     Layer: Statistics.
-    Dependencies: Statistics WaldSample, WaldLocal; Topology Compact,
-    Metric, Space; Probability NullEvents, ProbabilityMeasure,
-    LebesgueExpectation; Measure WithDensity, ChangeOfVariables,
-    Pushforward, AlmostEverywhere, Integrable, MeasurableReal, Measure,
-    ExtendedReal, Borel, MeasurableMap, SigmaAlgebra; Analysis Ln,
-    Sequences; Reals Axioms, Derived, Ring, Order, Inequalities, Dist,
-    MinMax, Archimedean; Numbers Linarith; Hierarchy Projective, List,
-    RangeSum, Subsets, Operations, Notations; HoTT Basics, Types,
-    Truncations.Core, Universes.TruncType, ExcludedMiddle,
-    Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

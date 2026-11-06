@@ -17,10 +17,6 @@
     4. Examples
 
     Layer: Numbers.
-    Dependencies: Int, Rationals, RationalsRing, RationalsField, OfQ,
-    RationalsOrder and RationalsOrderedField (for the examples),
-    Hierarchy Operations, Notations, Orders, Monoid, Group, Ring, Field,
-    OrderedRing, OrderedField, HoTT Basics, Types, Hierarchy List.
 
     License: MIT (this repository's LICENSE). Original. *)
 

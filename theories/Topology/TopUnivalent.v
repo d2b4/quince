@@ -19,8 +19,6 @@
     3. Univalence
 
     Layer: Topology.
-    Dependencies: Space, ContinuousMap, CategoryTop; Categories
-    Category, Iso, Univalent; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

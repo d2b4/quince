@@ -21,10 +21,6 @@
     4. Counting
 
     Layer: Algebra.
-    Dependencies: Subgroup, NormalSubgroup, LeftCoset, Lagrange,
-    GroupAction; Hierarchy Operations, Notations, Monoid,
-    AlgebraStructures; Combinatorics FiniteTypes; HoTT Basics, Types,
-    Truncations, Universes, Colimits.Quotient, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

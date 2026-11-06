@@ -13,9 +13,6 @@
     2. The decay of [x^k exp (- λ x)]
 
     Layer: Analysis.
-    Dependencies: Exp; Reals Axioms, Derived, Ring, Order, Inequalities,
-    Archimedean, Pow, MinMax; Hierarchy Operations, Notations; HoTT Basics,
-    Types.
 
     License: MIT (this repository's LICENSE). *)
 

@@ -28,8 +28,6 @@
     3. Inclusion and restriction
 
     Layer: TypeTheory.
-    Dependencies: CartesianCube, CubeSieve, PresheafTypes; Categories
-    Category, Functor, Presheaf, Elements; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

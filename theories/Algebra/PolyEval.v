@@ -19,10 +19,6 @@
     3. Uniqueness and evaluation at an element
 
     Layer: Algebra.
-    Dependencies: CRingNormal, CRingTactic, RingHom, Module, PolyList,
-    PolyCongruence, Polynomial, PolyRing; Hierarchy Operations,
-    Notations, Monoid, Ring, List; HoTT Basics, Types, Spaces.Nat,
-    Colimits.Quotient.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -27,11 +27,6 @@
     3. Theories
 
     Layer: Logic.
-    Dependencies: Logic Syntax, Fragments, NaturalDeduction, NdNegation,
-    NegativeTranslation, Glivenko, G3Properties, KripkeModel,
-    KripkeSound, KripkeComplete, NegativeFragment, KripkeStability,
-    TarskiModel; Hierarchy FinSets, List, ListLength; HoTT Basics,
-    Types, Truncations.Core, Spaces.Nat.Core, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

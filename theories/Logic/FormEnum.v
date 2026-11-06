@@ -20,9 +20,6 @@
     4. Countable formulas
 
     Layer: Logic.
-    Dependencies: Logic Syntax; TypeTheory Binding; Combinatorics Maybe,
-    NatDouble, Countable; Hierarchy FinSets, FinSnoc, DiagonalSum; HoTT Basics,
-    Types, Truncations.Core, Truncations.Connectedness, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

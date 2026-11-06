@@ -14,7 +14,6 @@
     2. Examples
 
     Layer: Hierarchy.
-    Dependencies: HoTT Basics, Types, Spaces.Nat.Core; Hierarchy Fin.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

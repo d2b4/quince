@@ -21,8 +21,6 @@
        cofinality lemmas [dcpo_lub_eq_cofinal]
 
     Layer: OrderTheory.
-    Dependencies: LeastUpperBounds, DirectedSets, PartialOrder,
-    Hierarchy Operations, Orders, HoTT Basics/Types/Truncations, Universes.HSet.
 
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)

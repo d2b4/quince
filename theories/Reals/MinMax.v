@@ -26,11 +26,6 @@
     8. Examples
 
     Layer: Reals.
-    Dependencies: Axioms, Derived,
-    Ring, Order, Inequalities, Abs, Dist, Hierarchy
-    Operations, Notations, RangeSum, OrderedRing, Lattice,
-    LatticeOfOrder and DecidablePseudoOrder, HoTT Basics, Types,
-    Spaces.Nat.
 
     License: MIT (this repository's LICENSE). *)
 

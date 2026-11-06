@@ -16,10 +16,6 @@
     1. [functor_trijoin] and [functor_join]
 
     Layer: SyntheticHomotopy.
-    Dependencies: Quince Categories WildCore, WildZeroGpd,
-    WildNatEquiv; SyntheticHomotopy JoinCore, JoinRecData, JoinPaths,
-    JoinFunctor, TriJoinInd, TriJoinRec, TriJoinRecPath, TriJoinRecNat,
-    TriJoinFunctor; HoTT Basics, Types.
 
     License: BSD 2-clause; adapted from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

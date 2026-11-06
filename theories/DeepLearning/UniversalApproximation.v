@@ -24,14 +24,6 @@
     3. Density
 
     Layer: DeepLearning.
-    Dependencies: DeepLearning ExpSpan, Feedforward, ReluDensity,
-    Sigmoidal, SigmoidalDensity; Topology Space, RealMetric, CompactBox,
-    FunctionAlgebra; Analysis ExtremeValue, Continuity, Sequences, Exp,
-    ExpDerivative; LinearAlgebra DotProduct; Algebra FreeModule, Matrix;
-    Combinatorics ListSum, FiniteSumRing; Reals Axioms, Derived, Ring, Order,
-    Inequalities, Abs, AbsTriangle; Numbers Linarith; Hierarchy List,
-    FinSets, FinBlocks, Operations, Notations; HoTT Basics, Types,
-    Truncations.Core, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

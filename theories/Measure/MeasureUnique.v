@@ -25,11 +25,6 @@
     2. Uniqueness
 
     Layer: Measure.
-    Dependencies: SigmaTree, Dynkin, PiLambda, SigmaGenerated,
-    FiniteMeasure, MeasureMonotone, SigmaAlgebra; Analysis Sequences;
-    Reals Axioms, Ring; Hierarchy Operations, Notations, HPropLattice,
-    Subsets, Projective; HoTT Basics, Types, Truncations,
-    ExcludedMiddle.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)

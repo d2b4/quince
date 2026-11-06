@@ -28,15 +28,6 @@
     2. The lemma
 
     Layer: DeepLearning.
-    Dependencies: Learning SignAverage, RademacherSet, RademacherSetOps,
-    RademacherLinear, RademacherConvex; DeepLearning Feedforward,
-    FrobeniusLayer; Probability Expectation; Analysis Sqrt, FiniteArgmax,
-    ConvexFunction; Topology InnerNorm; LinearAlgebra DotProduct,
-    EuclideanNorm; Algebra Module, FreeModule, Matrix, MatrixRing;
-    Combinatorics FiniteSum, FiniteSumRing, ListSum; Reals Axioms,
-    Derived, Ring, Order, Inequalities, Abs, AbsTriangle; Numbers
-    Linarith; Hierarchy FinSets, Notations, Subsets; HoTT Basics, Types,
-    Truncations.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

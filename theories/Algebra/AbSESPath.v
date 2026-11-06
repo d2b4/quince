@@ -23,9 +23,6 @@
     2. Paths as path data
 
     Layer: Algebra.
-    Dependencies: GroupHom, AbGroupPath, AbSES; Hierarchy Operations,
-    Notations, Monoid, Group, AlgebraStructures; HoTT Basics, Types,
-    Homotopy.IdentitySystems.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

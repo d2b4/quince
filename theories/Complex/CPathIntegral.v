@@ -16,7 +16,6 @@
     2. Existence
 
     Layer: Complex/ (above Analysis/).
-    Dependencies: Analysis/IntegralAdditive, Complex/CPath.
 
     License: MIT (this repository's LICENSE). *)
 

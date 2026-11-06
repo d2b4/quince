@@ -62,7 +62,6 @@
     2. The judgments
 
     Layer: TypeTheory.
-    Dependencies: HoTT Basics, Types.Bool.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -27,15 +27,6 @@
     4. Examples
 
     Layer: Statistics.
-    Dependencies: Statistics TruncationBound, CharFnContinuity,
-    CharacteristicFunction; Probability Slutsky, LebesgueExpectation,
-    ProbabilityMeasure; Measure RiemannBoundedConvergence,
-    MeasureMonotone, Integrable, MeasurableReal, Borel, MeasurableMap,
-    SigmaAlgebra; Analysis IntegralContinuous, Integral, DarbouxSums,
-    ComplexModulus, Complex, Continuity, LimitAlgebra, Sequences; Numbers Linarith;
-    Reals Axioms, Derived, Ring, Order, Inequalities, Abs, AbsTriangle,
-    MinMax, Dist; Hierarchy Operations, Notations, Projective; HoTT
-    Basics, Types, Truncations.Core, ExcludedMiddle, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

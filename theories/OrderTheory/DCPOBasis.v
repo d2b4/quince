@@ -26,8 +26,6 @@
     5. Interpolation in the basis
 
     Layer: OrderTheory.
-    Dependencies: DirectedSets, DCPOs, WayBelow, ContinuousDCPO,
-    ContinuousInterpolation, HoTT Basics, Types, Truncations.
 
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)

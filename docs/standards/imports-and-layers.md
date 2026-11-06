@@ -16,6 +16,25 @@ bare form resolves against the load path and can silently pick a
 different library. Use `Require Export` only in a file whose purpose is
 to re-export (a facade), and say so in its docstring.
 
+## Import exactly what the file uses
+
+Each import names a module whose declarations, notations, instances or
+tactics the file uses, and nothing else (owner decision, 2026-11-06). An
+import a file does not need adds its whole subtree to every file above
+it, so that a change low in the graph rebuilds files it cannot affect.
+It also hides a real need: a file that relies on a module loaded only
+through another file's unneeded import breaks when that import goes.
+
+- A new file starts from the imports it fails without, not from a
+  neighbour's list.
+- When in doubt, remove the import and compile the file, or a scratch
+  copy of it against the built tree, which takes seconds. A file that
+  still compiles does not need the import.
+- A `Require Export` line in a facade is not judged this way: it serves
+  the files that import the facade, so those decide whether it stays.
+- After removing an import, build the whole library, not only the edited
+  file. Where a file further up breaks, add the import to that file.
+
 ## Stdlib allow-list
 
 The library is compiled with `-noinit`, so Rocq's `Init` prelude is not

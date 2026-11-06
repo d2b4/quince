@@ -19,10 +19,6 @@
     3. Dynkin's theorem at every universe
 
     Layer: Measure.
-    Dependencies: Dynkin, PiLambda, SigmaGenerated, SigmaAlgebra;
-    Hierarchy Operations, Notations, HPropLattice, Subsets, Projective;
-    HoTT Basics, Types, Types.WType, Truncations, Universes.TruncType,
-    ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

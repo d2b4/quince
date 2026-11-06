@@ -19,10 +19,6 @@
     3. Essential incompleteness of enumerable theories
 
     Layer: Logic.
-    Dependencies: Robinson, RobinsonIncompleteness, Undecidability,
-    NdEnum, FormEnum, FormDec, FormalSystem, SyntheticComputability,
-    Syntax, TarskiSound; Combinatorics Maybe; HoTT Basics, Types,
-    Truncations.Core, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -16,11 +16,6 @@
     3. Partial sums below the limit; the M-test
 
     Layer: Analysis.
-    Dependencies: AbsoluteSeries; Reals Axioms, Derived, Ring, Order,
-    Inequalities, MinMax, Abs, Dist, Sum; Analysis Sequences,
-    LimitAlgebra, LimitOrder, Series, FunctionLimits, Continuity, Rolle;
-    Hierarchy Operations, Notations; HoTT Basics, Types, Truncations,
-    Spaces.Nat.
 
     License: MIT (this repository's LICENSE). *)
 

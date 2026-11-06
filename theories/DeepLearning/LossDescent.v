@@ -22,15 +22,6 @@
     1. Lemma 1
 
     Layer: DeepLearning.
-    Dependencies: DeepLearning LossRisk, LogisticSeparable,
-    LogisticSmooth; Optimization Smooth,
-    GradientDescent; Analysis Derivatives, MeanValue; LinearAlgebra
-    DotProduct, EuclideanNorm; Combinatorics ListSum, FiniteSumRing;
-    Algebra Module, FreeModule; Reals Axioms, Derived, Ring, Order,
-    Inequalities, Abs; Numbers Linarith; Hierarchy FinSets, Operations,
-    Notations, Orders, OrderedSquares, RangeSum, OrderedRing,
-    OrderedField; HoTT Basics, Types, ExcludedMiddle, Truncations.Core,
-    Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

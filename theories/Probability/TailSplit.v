@@ -16,10 +16,6 @@
     3. Examples
 
     Layer: Probability.
-    Dependencies: Measure IndicatorReal; Analysis Derivatives,
-    DerivativeBound; Reals Axioms, Derived, Ring, Order, Inequalities,
-    Abs, AbsTriangle; Numbers Linarith; Hierarchy Operations,
-    Notations, Orders; HoTT Basics, Types, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). *)
 

@@ -17,11 +17,6 @@
     3. Maxima over a finite type
 
     Layer: Measure.
-    Dependencies: MeasurableReal, SigmaAlgebra, Borel, MeasurableMap;
-    Analysis FiniteArgmax; Reals Axioms, Derived, Order; Hierarchy
-    Operations, Notations, Orders, HPropLattice, Subsets, FinInduction,
-    FinNat, FinSeq, FinSets; Combinatorics FiniteTypes; HoTT Basics,
-    Types, Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -17,11 +17,6 @@
     2. The Weierstrass approximation theorem
 
     Layer: Probability.
-    Dependencies: Bernstein; Analysis PolyFun, UniformContinuity,
-    ExtremeValue, Continuity; Numbers Linarith; Reals Axioms, Derived, Ring,
-    Order, Inequalities, Abs, Archimedean; Hierarchy Operations,
-    Notations; HoTT Basics, Types, Truncations,
-    ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

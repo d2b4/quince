@@ -18,11 +18,6 @@
     4. Examples
 
     Layer: Topology.
-    Dependencies: Space, ProductTopology, Metric, Compact,
-    CompactProduct, CompactProductTop; Reals Axioms, Order, MinMax;
-    Numbers Linarith; Hierarchy Operations, Notations, Orders,
-    HPropLattice, Subsets; HoTT Basics, Types, Truncations,
-    Universes.TruncType.
 
     License: MIT (this repository's LICENSE). Original. *)
 

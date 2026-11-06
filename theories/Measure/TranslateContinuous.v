@@ -17,14 +17,6 @@
     2. Every [f] in [Lᵖ]
 
     Layer: Measure.
-    Dependencies: ContinuousDense, LpTranslate, IntegralTranslate, StepFunction, LpIndicatorBound, Minkowski,
-    LpIntegrable, IntegralLinear, IntegralScaling, Integrable,
-    IndicatorReal, LebesgueIntervals, LebesgueBorel, MeasurableReal, MeasurableMap,
-    Measure, Borel, SigmaAlgebra, ExtendedReal; Analysis Continuity,
-    UniformContinuity, RealPower; Numbers Linarith; Reals Axioms, Derived,
-    Ring, Order, Inequalities, Abs, Dist, MinMax; Hierarchy Operations,
-    Notations, Projective; HoTT Basics, Types, Truncations,
-    ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

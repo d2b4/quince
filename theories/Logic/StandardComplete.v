@@ -25,12 +25,6 @@
     3. Completeness
 
     Layer: Logic.
-    Dependencies: Logic Syntax, ContextIncl, Fragments,
-    NaturalDeduction, SequentG3, G3Structural, CutAdmissible,
-    KripkeModel, KripkeSound, UniversalModel, KripkeComplete,
-    StandardModel; TypeTheory Binding, Substitution; Hierarchy
-    Operations, Notations, Orders, FinSets, List, ListLength; HoTT
-    Basics, Types, Truncations.Core, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

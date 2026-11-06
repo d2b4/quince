@@ -20,9 +20,6 @@
     3. From a cwf to a natural model
 
     Layer: TypeTheory.
-    Dependencies: Categories Category, Functor, NaturalTransformation,
-    Terminal, Elements; TypeTheory CwF, NaturalModel; Hierarchy
-    Operations, Notations; HoTT Basics, Types, HFiber.
 
     License: MIT (this repository's LICENSE). Original. *)
 

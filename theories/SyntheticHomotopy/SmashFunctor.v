@@ -20,10 +20,6 @@
     3. The smash product as a bifunctor
 
     Layer: SyntheticHomotopy.
-    Dependencies: Quince Categories Category, WildCore, WildProd,
-    WildBifunctor, WildPType;
-    SyntheticHomotopy Smash; HoTT Basics, Types, Colimits.Pushout,
-    Cubical.DPath, Pointed.Core.
 
     License: BSD 2-clause; adapted from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

@@ -26,9 +26,6 @@
     2. Movement and inverses
 
     Layer: Categories.
-    Dependencies: Categories Category, WildCore, WildGroupoid,
-    WildEquiv, WildEquivMove, WildDisplayed, WildDisplayedEquiv,
-    WildDisplayedEquivCompose; HoTT Basics.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

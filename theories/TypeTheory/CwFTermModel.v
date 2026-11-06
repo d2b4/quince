@@ -35,9 +35,6 @@
     4. The category with families
 
     Layer: TypeTheory.
-    Dependencies: CwF, CwFCalculus, CwFCalculusBoundary, CwFTermClasses,
-    CwFTermCategory, CwFTermTypes, CwFTermTerms; Hierarchy UniqueChoice;
-    Categories Category, Functor; HoTT Basics, Types, Truncations.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

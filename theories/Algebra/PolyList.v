@@ -17,8 +17,6 @@
     3. Horner products
 
     Layer: Algebra.
-    Dependencies: Hierarchy Operations, Notations, Monoid, Ring, List;
-    HoTT Basics, Types, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -15,8 +15,6 @@
     2. Univalence implies funext
 
     Layer: SyntheticHomotopy.
-    Dependencies: SyntheticHomotopy FunextVarieties; HoTT Basics,
-    Types.
 
     License: BSD 2-clause; adapted from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

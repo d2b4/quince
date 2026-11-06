@@ -21,9 +21,6 @@
     2. Examples
 
     Layer: MDP.
-    Dependencies: Mdp, Pmf, PmfFunctor, PmfExpectation, PmfSeries,
-    PmfVariance; Reals Axioms, Derived, Ring, Pow; Hierarchy
-    Operations, Notations, RangeSum; HoTT Basics.
 
     License: MIT (this repository's LICENSE). Original. *)
 

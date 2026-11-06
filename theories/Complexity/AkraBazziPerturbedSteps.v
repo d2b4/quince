@@ -24,13 +24,6 @@
     2. The induction
 
     Layer: Complexity.
-    Dependencies: Complexity AkraBazziExponent, LeightonLemma,
-    LeightonLemma2, AkraBazzi; Analysis Rpower, Integral,
-    IntegralLinear, IntegralAdditive; Numbers Linarith; Reals Axioms,
-    Derived, Ring, Order, Inequalities, MinMax, Archimedean; Hierarchy
-    Operations, Notations, Monoid, Group, Ring, OrderedRing, RangeSum;
-    HoTT Basics, Types, Spaces.Nat.Core; Stdlib Setoid, Morphisms,
-    Ring, Field.
 
     License: MIT (this repository's LICENSE). *)
 

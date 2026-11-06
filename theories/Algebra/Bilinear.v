@@ -17,8 +17,6 @@
     3. Examples
 
     Layer: Algebra.
-    Dependencies: ModuleHom, Module; Hierarchy Operations, Notations,
-    Monoid, Ring; HoTT Basics.
 
     License: MIT (this repository's LICENSE). Original. *)
 

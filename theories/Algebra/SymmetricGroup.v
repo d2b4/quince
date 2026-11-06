@@ -18,8 +18,6 @@
     3. Conjugating transpositions
 
     Layer: Algebra.
-    Dependencies: Hierarchy Operations, Notations, Monoid,
-    AlgebraStructures; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

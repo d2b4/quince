@@ -21,8 +21,6 @@
     5. Examples on [Bool]: the Boolean semiring, the two-element ring
 
     Layer: Hierarchy.
-    Dependencies: Operations, Notations, Monoid, HoTT Basics, Types,
-    Truncations.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

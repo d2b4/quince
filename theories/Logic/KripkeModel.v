@@ -34,9 +34,6 @@
     5. Substitution
 
     Layer: Logic.
-    Dependencies: Logic Syntax; TypeTheory Binding, Substitution;
-    Hierarchy Operations, Notations, Orders, FinSets, FinSnoc, List; HoTT Basics,
-    Types, Truncations.Core, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

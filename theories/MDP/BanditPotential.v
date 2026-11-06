@@ -20,13 +20,6 @@
     2. The potential falls after [t₀]
 
     Layer: MDP.
-    Dependencies: BanditMonotone, BanditLists, BanditAscent,
-    BanditSmooth, BanditSoftmax, SoftmaxPolicy, SoftmaxPartial,
-    SoftmaxGradient, StochasticPolicy; Analysis Exp; Combinatorics
-    ListSum, ListSumMap; Reals Axioms, Derived, Ring, Order,
-    Inequalities, Abs, AbsTriangle, MinMax; Numbers Linarith; Hierarchy
-    Operations, Notations, Orders, RangeSum, List; HoTT Basics, Types,
-    Truncations, Spaces.Nat, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

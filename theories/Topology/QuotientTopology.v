@@ -21,9 +21,6 @@
     3. Quotient spaces
     4. Preconnected quotients
     Layer: Topology.
-    Dependencies: Space, Compact, Connected; Hierarchy Operations,
-    Notations, HPropLattice, Subsets; HoTT Basics, Types, Truncations,
-    Colimits.Quotient.
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core Truncations.Connectedness

@@ -18,9 +18,6 @@
     5. Continuous DCPOs
 
     Layer: OrderTheory.
-    Dependencies: Preorders, DirectedSets, DCPOs, ScottContinuous,
-    ScottContinuousMaps, ScottTopology, WayBelow, ContinuousDCPO, HoTT
-    Basics, Types, Truncations.
 
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)

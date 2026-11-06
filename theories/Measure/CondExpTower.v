@@ -20,13 +20,6 @@
     2. Bounded factors
 
     Layer: Measure.
-    Dependencies: CondExpL2, L2Sub, L2Hilbert, L2Inner, LpSpace,
-    LpIntegrable, Integrable, AlmostEverywhere, MeasurableReal, Measure,
-    Borel, MeasurableMap, SigmaAlgebra, ExtendedReal; LinearAlgebra
-    InnerProduct; Numbers Linarith; Reals Axioms, Derived, Ring, Order,
-    Inequalities, Abs, AbsTriangle; Algebra Module; Hierarchy
-    Operations, Notations, Orders, Projective; HoTT Basics, Types,
-    Truncations, ExcludedMiddle, Colimits.Quotient.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)

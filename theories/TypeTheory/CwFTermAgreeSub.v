@@ -18,11 +18,6 @@
     3. Terms
 
     Layer: TypeTheory.
-    Dependencies: CwF, NaturalModelCwF, CwFMorphism, CwFWeaken,
-    CwFMorUnitId, CwFCalculus, CwFCalculusBoundary, CwFTermClasses,
-    CwFTermCategory, CwFTermTypes, CwFTermTerms, CwFTermModel,
-    CwFMorAgree, CwFMorAgreeExt, CwFTermAgree; Categories Category,
-    Functor; HoTT Basics, Types, Truncations.
 
     License: MIT (this repository's LICENSE). Original. *)
 

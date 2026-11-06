@@ -22,12 +22,6 @@
     3. Consequences
 
     Layer: Topology.
-    Dependencies: Space, Base, Metric, MetricLimit, RealMetric, Compact,
-    MetricCompact, RealContinuous; Reals Axioms, Derived, Ring, Order,
-    Inequalities, MinMax, Abs, Dist, Completeness; Analysis Sequences,
-    Continuity, IntervalCover; Numbers Linarith; Hierarchy Operations,
-    Notations, Orders, HPropLattice, Subsets, List; HoTT Basics, Types,
-    Truncations, Universes.TruncType, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

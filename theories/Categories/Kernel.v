@@ -20,8 +20,6 @@
     3. The kernel of the identity
 
     Layer: Categories.
-    Dependencies: Category, Iso, Terminal, ZeroObject, MonicEpi;
-    Hierarchy Operations, Notations; HoTT Basics, Types.
 
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)

@@ -23,9 +23,6 @@
     3. Addition
 
     Layer: Combinatorics.
-    Dependencies: Combinatorics NatPow, SparseCipher, DigitShift,
-    CipherMask, BaseDigits, BaseSquare, BinaryMeet; HoTT Basics, Types,
-    Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -10,8 +10,6 @@
     3. The open modality is accessible
 
     Layer: SyntheticHomotopy.
-    Dependencies: Nullification, LexModality, LexCharacterize; HoTT
-    Basics, Types, Extensions, Modalities (Modality, Accessible).
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

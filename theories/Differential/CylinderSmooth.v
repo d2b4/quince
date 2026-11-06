@@ -13,11 +13,6 @@
     2. The integral is smooth
 
     Layer: Differential.
-    Dependencies: CkOn, SmoothOn, SmoothSum, FormSums; Tensor IteratedPartialsOpen;
-    Analysis CylinderIntegral, CylinderPartial, Integral, IntegralRel, OpenVec, OpenSubsets,
-    ContinuityVec, FrechetDerivative, PartialIncrement; Algebra FreeModule; Reals
-    Axioms; Hierarchy List, FinSets, Operations, Notations; HoTT Basics, Types,
-    Truncations, ExcludedMiddle, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

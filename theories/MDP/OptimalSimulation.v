@@ -28,12 +28,6 @@
     5. Examples
 
     Layer: MDP.
-    Dependencies: QValues, OptimalPolicy, BellmanOptimal,
-    BellmanResidual, BellmanPolicy, Mdp, Pmf, PmfExpectation; Topology
-    SupMetric; Analysis FiniteArgmax;
-    Combinatorics FiniteTypes; Numbers Linarith; Reals Axioms, Derived,
-    Ring, Order, Inequalities, Abs, AbsTriangle, Dist; Hierarchy Operations,
-    Notations, Orders; HoTT Basics, Types, Truncations.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -23,9 +23,6 @@
     3. The Pell relations
 
     Layer: Logic.
-    Dependencies: Logic DioLogic, DioFun, Pell, Matiyasevic;
-    Combinatorics NatDivides, NatNormalize, NatCongruence; HoTT
-    Basics, Types, Truncations.Core, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

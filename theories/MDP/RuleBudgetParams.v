@@ -24,12 +24,6 @@
     3. Examples
 
     Layer: MDP.
-    Dependencies: RuleLossBound, OptimalSampleComplexity,
-    SampleBudgetBound, QValues, Mdp;
-    Analysis Exp, Ln, Sqrt; Combinatorics FiniteTypes, FiniteClosure,
-    FiniteSum, FiniteSumRing; Numbers Linarith; Reals Axioms, Derived, Ring, Order,
-    Inequalities, Archimedean; Hierarchy Operations, Notations,
-    OrderedSquares; HoTT Basics, Types, Truncations.
 
     License: MIT (this repository's LICENSE). Original. *)
 

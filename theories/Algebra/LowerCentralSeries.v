@@ -18,10 +18,6 @@
     2. The lower central series under homomorphisms
 
     Layer: Algebra.
-    Dependencies: Commutator, GroupHom, Subgroup, NormalSubgroup,
-    CommutatorSubgroup, DerivedSeries; Hierarchy Operations,
-    Notations, Monoid, AlgebraStructures; HoTT Basics, Types,
-    Truncations.
 
     License: MIT (this repository's LICENSE). Original. *)
 

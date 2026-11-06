@@ -22,10 +22,6 @@
     4. Truncatedness via spheres
 
     Layer: SyntheticHomotopy.
-    Dependencies: Hierarchy Suspension; SyntheticHomotopy
-    SuspensionFunctor, PointedSusp; HoTT Basics, Types, Pointed.Core,
-    Pointed.pEquiv, Homotopy.NullHomotopy, Truncations.Core,
-    Truncations.Connectedness, Spaces.Circle.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

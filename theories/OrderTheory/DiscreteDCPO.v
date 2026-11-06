@@ -13,9 +13,6 @@
     4. Way-below is equality; a basis and a continuity structure
 
     Layer: OrderTheory.
-    Dependencies: DirectedSets, DCPOs, ScottContinuous,
-    ScottContinuousMaps, WayBelow, ContinuousDCPO, DCPOBasis, HoTT
-    Basics, Types, Truncations.
 
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)

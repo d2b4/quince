@@ -15,12 +15,6 @@
     3. Examples
 
     Layer: Measure.
-    Dependencies: MeasurableLimit, MeasurableReal, Borel, MeasurableMap,
-    SigmaAlgebra; Analysis Sequences, Continuity, LimitAlgebra,
-    LimitOrder, Reciprocal; Reals Axioms, Derived, Ring, Order,
-    Inequalities; Numbers Linarith; Hierarchy Operations, Notations,
-    OrderedSquares; HoTT Basics, Types,
-    ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

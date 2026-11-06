@@ -24,12 +24,6 @@
     4. Examples
 
     Layer: Measure.
-    Dependencies: VecSigma, VecGrid, VecBoxUnique, SigmaAlgebra,
-    SigmaGenerated, PiLambda; Topology CompactBox; Analysis OpenVec,
-    OpenSubsets, VectorBounds; LinearAlgebra DotProduct; Algebra
-    FreeModule; Numbers Linarith; Reals Axioms, Derived, Ring, Order,
-    Inequalities; Hierarchy Fin, Operations, Notations, Orders, Subsets,
-    HPropLattice; HoTT Basics, Types, Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

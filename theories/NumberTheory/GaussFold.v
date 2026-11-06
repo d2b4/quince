@@ -18,12 +18,6 @@
     3. The fold is a permutation
 
     Layer: NumberTheory.
-    Dependencies: LegendreEuler, IntResidue, IntMod, IntModField,
-    PrimeDivides, WilsonResidues; Combinatorics Counting, ListSum,
-    FinInjective; Algebra IdealGenerated, Divisibility, CRingTactic;
-    Numbers Nat, Int; Hierarchy Operations, Notations, Monoid, Ring,
-    Field, DecField, Power, FinNat, FinSets; HoTT Basics, Types,
-    Spaces.Nat, Spaces.Int.
 
     License: MIT (this repository's LICENSE). Original. *)
 

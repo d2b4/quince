@@ -22,10 +22,6 @@
     2. Pointed functors and transformations
 
     Layer: Algebra.
-    Dependencies: AbGroupPath, AbSES, AbSESPath, AbSESWild; Categories
-    Category, WildCore, WildStrong, WildBasepointFunctor, WildGroupoid,
-    WildNatTrans, WildNatEquiv; Hierarchy Operations, Notations, Monoid,
-    Group, AlgebraStructures; HoTT Basics, Types, Pointed.Core.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

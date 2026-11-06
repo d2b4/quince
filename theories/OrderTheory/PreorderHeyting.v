@@ -19,10 +19,6 @@
     3. The Boolean algebra
 
     Layer: OrderTheory.
-    Dependencies: OrderTheory PreorderLattice; Hierarchy Operations,
-    Notations, Lattice, LatticeOrder, BoundedLattice, Complement,
-    DistributiveLattice, BooleanAlgebra, Exponential, Heyting; HoTT
-    Basics, Types, Colimits.Quotient.
 
     License: MIT (this repository's LICENSE). Original. *)
 

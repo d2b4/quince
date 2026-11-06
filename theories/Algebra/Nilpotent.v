@@ -31,11 +31,6 @@
     3. Central kernels and central quotients
 
     Layer: Algebra.
-    Dependencies: Commutator, GroupHom, Subgroup, NormalSubgroup,
-    QuotientGroup, CommutatorSubgroup, DerivedSeries, Solvable,
-    LowerCentralSeries; Hierarchy Operations, Notations, Monoid,
-    AlgebraStructures; HoTT Basics, Types, Truncations, Universes,
-    Colimits.Quotient.
 
     License: MIT (this repository's LICENSE). Original. *)
 

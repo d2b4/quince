@@ -19,7 +19,6 @@
     3. Decidable paths
 
     Layer: Numbers.
-    Dependencies: Pos, PosNumerals; HoTT Basics.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

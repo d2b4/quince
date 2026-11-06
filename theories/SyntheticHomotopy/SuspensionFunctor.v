@@ -21,9 +21,6 @@
     5. Examples
 
     Layer: SyntheticHomotopy.
-    Dependencies: Hierarchy Suspension; HoTT Basics, Types,
-    Colimits.Pushout, Homotopy.NullHomotopy, Truncations.Core,
-    Modalities.ReflectiveSubuniverse.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

@@ -16,14 +16,6 @@
     3. The dominated convergence theorem
 
     Layer: Measure.
-    Dependencies: ExtendedLimits, IntegralLinear, Integrable,
-    IntegralScaling, IntegralAdditive, Integral, LebesgueHalfLine,
-    MeasurableReal, MeasurableLimit, MeasurableExtended, ExtendedSupSet,
-    Borel, Measure, SigmaAlgebra, MeasurableMap, ExtendedReal,
-    ExtendedSeries; Analysis Sequences; Numbers Linarith; Reals Axioms, Derived,
-    Ring, Order, Inequalities, Abs, AbsTriangle, Dist; Hierarchy
-    Operations, Notations, Orders; HoTT Basics, Types, Truncations,
-    ExcludedMiddle, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 
@@ -33,7 +25,7 @@ From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsT
 From Quince.Analysis Require Import Sequences.
 From Quince.Numbers Require Import Linarith.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal ExtendedSeries
-  ExtendedSupSet Measure LebesgueHalfLine MeasurableReal MeasurableLimit MeasurableExtended
+  ExtendedSupSet Measure MeasurableReal MeasurableLimit MeasurableExtended
   Integral IntegralAdditive IntegralScaling Integrable IntegralLinear ExtendedLimits.
 
 Local Open Scope hierarchy_scope.

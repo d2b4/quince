@@ -23,8 +23,6 @@
     4. Essential surjectivity
 
     Layer: Categories.
-    Dependencies: Category, Functor, Iso; Hierarchy Operations,
-    Notations; HoTT Basics, Types, Truncations.
 
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)

@@ -19,9 +19,6 @@
     3. Bounds by a monotone polynomial
 
     Layer: Complexity.
-    Dependencies: Combinatorics ChoiceBelow; Complexity Asymptotic,
-    AsymptoticSmall; Hierarchy Operations, Notations; HoTT Basics,
-    Types, Truncations, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -25,10 +25,6 @@
     4. Examples
 
     Layer: Differential.
-    Dependencies: Tensor Wedge, WedgeComm, WedgeAssoc,
-    IteratedPartialsOpen, Multilinear, Alternating; Analysis TaylorPoly;
-    Algebra Module, FreeModule; Reals Axioms, Ring, Pow; Hierarchy List,
-    FinSets, Operations, Notations, Update; HoTT Basics, Types, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

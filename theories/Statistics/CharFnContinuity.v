@@ -18,15 +18,6 @@
     3. Examples
 
     Layer: Statistics.
-    Dependencies: Statistics CharacteristicFunction; Probability Slutsky,
-    WeakConverse, DistributionFunction, LebesgueExpectation,
-    ProbabilityMeasure; Measure IndicatorReal, Integrable,
-    MeasurableReal, Borel, MeasurableMap, SigmaAlgebra; Analysis
-    TrigBounds, Derivatives, TrigDerivative, TrigSeries, Complex,
-    Continuity; Numbers
-    Linarith; Reals Axioms, Derived, Ring, Order, Inequalities, Abs,
-    AbsTriangle, Dist; Hierarchy Operations, Notations; HoTT Basics,
-    Types, Truncations.Core, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

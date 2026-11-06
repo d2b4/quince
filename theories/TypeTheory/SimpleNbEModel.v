@@ -24,8 +24,6 @@
     2. Reflection and reification
 
     Layer: TypeTheory.
-    Dependencies: SimpleTypes, SimpleLambda, SimpleNormal, FreeSCwF;
-    Hierarchy List; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

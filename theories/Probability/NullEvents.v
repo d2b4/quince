@@ -8,13 +8,6 @@
     Original.
 
     Layer: Probability.
-    Dependencies: UnionBound, BorelCantelli, ProbabilityMeasure; Measure
-    MeasureMonotone, FiniteMeasure, Measure, ExtendedReal, SigmaAlgebra;
-    Analysis MonotoneConvergence, Series, Sequences; Numbers Linarith;
-    Reals Axioms, Derived, Ring, Order, Inequalities, Sum; Hierarchy Operations,
-    Notations, Orders, HPropLattice, Subsets,
-    RangeSum; HoTT Basics, Types, Truncations.Core, ExcludedMiddle,
-    Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

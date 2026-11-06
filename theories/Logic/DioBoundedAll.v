@@ -26,11 +26,6 @@
     5. The system is Diophantine; Theorem 2.8
 
     Layer: Logic.
-    Dependencies: Combinatorics NatPow, SparseCipher, CipherMask,
-    CipherCode, CipherNat, ChoiceBelow; Logic DioLogic, DioFun, DioElem,
-    DioElemNormal, DioCipher, DioCipherCode, DioCipherNat, DioMany,
-    DioCipherElem; Hierarchy List; HoTT Basics, Types, Truncations.Core,
-    Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -26,10 +26,6 @@
     4. Lemma 2.9 and Theorem 2.10
 
     Layer: Logic.
-    Dependencies: Combinatorics GraphPaths, BaseDigits, BaseSquare, ChoiceBelow,
-    NatNormalize;
-    Logic DioLogic, DioFun, DioPow, DioMany, DioBoundedAll; HoTT
-    Basics, Types, Truncations.Core, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

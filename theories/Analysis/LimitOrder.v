@@ -16,9 +16,6 @@
     4. Eventually constant and eventually positive sequences
 
     Layer: Analysis.
-    Dependencies: Sequences, Numbers Linarith, Reals Axioms, Derived, Ring,
-    Order, Inequalities, Abs, AbsTriangle, Dist, Archimedean, Hierarchy
-    Operations and Notations, HoTT Basics, Types, Truncations, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). *)
 

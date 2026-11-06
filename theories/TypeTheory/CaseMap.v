@@ -17,10 +17,6 @@
     2. Fibre paths on one side
 
     Layer: TypeTheory.
-    Dependencies: KanCase, GlueEquivStr, PresheafPartialMap,
-    KanStructure, KanFamily, PresheafTypes, CubeSieve, CubeCofibration,
-    CartesianCube; Categories Category, Functor, Presheaf, Elements;
-    HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

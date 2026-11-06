@@ -23,9 +23,6 @@
     3. The cipher of [[0; 1; …; n − 1]]
 
     Layer: Combinatorics.
-    Dependencies: Combinatorics NatPow, SparseCipher, DigitShift,
-    CipherMask, CipherCode, BaseDigits, BaseSquare, BinaryMeet,
-    NatNormalize; HoTT Basics, Types, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

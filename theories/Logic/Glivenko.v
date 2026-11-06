@@ -23,10 +23,6 @@
     4. Glivenko's theorem
 
     Layer: Logic.
-    Dependencies: Logic Syntax, ContextIncl, NaturalDeduction,
-    NdNegation, NegativeTranslation; TypeTheory Binding, Substitution;
-    Hierarchy FinSets, List, ListLength; HoTT Basics, Types,
-    Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

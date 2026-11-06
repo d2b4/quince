@@ -26,10 +26,6 @@
     3. Bool: a type with no closed term
 
     Layer: Logic.
-    Dependencies: ProductLambda, ProductInterp; Categories Category,
-    Terminal, BinProduct, Exponential, CartesianClosed; Hierarchy
-    Operations, Notations, Orders, OrderStructures, Lattice, LatticeOrder,
-    BoundedLattice, Heyting, List; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

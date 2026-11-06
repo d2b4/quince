@@ -22,13 +22,6 @@
     3. Hoeffding's lemma
 
     Layer: Probability.
-    Dependencies: MarkovIntegral, LebesgueExpectation,
-    ProbabilityMeasure; Measure MeasureMonotone, MeasurableReal,
-    Integrable, Borel, MeasurableMap, SigmaAlgebra; Analysis Exp,
-    ExpDerivative, Derivatives, Continuity, HoeffdingBound; Numbers
-    Linarith; Reals Axioms, Derived, Ring, Order, Inequalities, Abs; Hierarchy
-    Operations, Notations, Orders, HPropLattice, Subsets;
-    HoTT Basics, Types, Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

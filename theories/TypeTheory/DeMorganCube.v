@@ -28,10 +28,6 @@
     4. Reversal
 
     Layer: TypeTheory.
-    Dependencies: SyntaxMonad, CartesianCube, CubicalSet, MonotoneBool,
-    DedekindCube, DeMorganBool; Categories Category, Functor,
-    RelativeMonad, RelativeMonadMor, RelativeKleisli,
-    RelativeKleisliMor; Hierarchy FinSets; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

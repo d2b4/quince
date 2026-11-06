@@ -18,8 +18,6 @@
     4. Continuity structure from the property
 
     Layer: OrderTheory.
-    Dependencies: DirectedSets, DCPOs, WayBelow, HoTT Basics, Types,
-    Truncations.
 
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)

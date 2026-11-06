@@ -21,9 +21,6 @@
     4. Every Boolean algebra is a Heyting algebra, with Peirce's law
 
     Layer: Hierarchy.
-    Dependencies: Lattice, LatticeOrder, BoundedLattice, Complement,
-    DistributiveLattice, BooleanAlgebra, Exponential, Operations,
-    Notations, HoTT Basics, Types.
 
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)

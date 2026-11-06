@@ -31,12 +31,6 @@
     4. Rosser's refinement
 
     Layer: Logic.
-    Dependencies: Logic Syntax, NaturalDeduction, Robinson, RobinsonChurch,
-    RobinsonOpen, RobinsonLeibniz, RobinsonBounded, RobinsonMerge,
-    RobinsonOrder, SigmaCompleteness, RobinsonFriedman, Diophantine,
-    RobinsonModel, RobinsonIncompleteness; TypeTheory Binding,
-    Substitution; Hierarchy FinSets, List; HoTT Basics, Types,
-    Truncations.Core, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

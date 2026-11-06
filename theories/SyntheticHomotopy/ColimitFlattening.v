@@ -11,9 +11,6 @@
     (docs/standards/kernel.md), so it is re-proved here.
 
     Layer: SyntheticHomotopy.
-    Dependencies: SyntheticHomotopy Diagram, DDiagram, Cocone, Colimit,
-    ColimitFunctor, ColimitFlatteningFamily; Combinatorics Graph; HoTT
-    Basics, Types.
 
     License: BSD 2-clause; adapted from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

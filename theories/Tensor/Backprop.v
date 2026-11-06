@@ -34,10 +34,6 @@
     6. Substitution
 
     Layer: Tensor.
-    Dependencies: Analysis GradientProduct, Gradient, FrechetDerivative,
-    Derivatives, Exp, ExpDerivative; LinearAlgebra DotProduct; Algebra
-    Module, FreeModule; Reals Axioms, Ring; Hierarchy Operations,
-    Notations, FinSets; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -24,9 +24,6 @@
     4. Cartesian closure
 
     Layer: Categories.
-    Dependencies: Category, Functor, NaturalTransformation,
-    FunctorCategory, Terminal, BinProduct, Exponential, CartesianClosed,
-    Presheaf; Hierarchy Operations, Notations; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

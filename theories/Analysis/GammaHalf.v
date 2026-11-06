@@ -20,13 +20,6 @@
     3. The two halves and [Γ (1 / 2)]
 
     Layer: Analysis.
-    Dependencies: Exp, Ln, Rpower, Sqrt, Continuity, Derivatives,
-    Integral, IntegralLinear, IntegralContinuous, Primitive,
-    IntegrationRules, Improper, ImproperLeft, ImproperExp,
-    ImproperPower, ImproperShift, Pi, GaussianDerivative, Gaussian,
-    GammaReal; Numbers Linarith; Reals Axioms, Derived, Ring, Order,
-    Inequalities, Dist, MinMax; Hierarchy Operations, Notations, Orders;
-    HoTT Basics, Types, Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

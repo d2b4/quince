@@ -29,9 +29,6 @@
     3. The functor of terms
 
     Layer: TypeTheory.
-    Dependencies: CwFCalculus, CwFCalculusBoundary, CwFTermClasses,
-    CwFTermCategory, CwFTermTypes; Hierarchy UniqueChoice; Categories
-    Category, Functor, Elements; HoTT Basics, Types, Truncations.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -22,21 +22,6 @@
     1. Convergence
 
     Layer: MDP.
-    Dependencies: LinearTDChainShift, LinearTDChainSets,
-    LinearTDChainIterates, LinearTDChainBound, LinearTDChainStep,
-    ChainProcess, LinearTDIterates, LinearTDSample, LinearTDMean,
-    FiniteSelect, StationaryNorm, ChainMixing, Pmf; Probability
-    RobbinsSiegmund, Martingale, Filtration, LebesgueExpectation,
-    ProbabilityMeasure; Measure AlmostEverywhere, IntegrableSets,
-    IntegralLinear, IndicatorReal, Integrable, MeasurableReal, Measure,
-    Borel, MeasurableMap, SigmaAlgebra; LinearAlgebra DotProduct,
-    EuclideanNorm; Analysis RobbinsSiegmundPath, LimitOrder,
-    LimitAlgebra, ProductDivergent, Sequences, Series; Numbers Linarith;
-    Reals Axioms, Derived, Ring, Order, Inequalities, Abs, Sum;
-    Hierarchy Operations, Notations, Orders, HPropLattice, Subsets,
-    RangeSum, FinInduction, FinNat, FinSeq, FinSets; Combinatorics
-    FiniteTypes; HoTT Basics, Types, Truncations, ExcludedMiddle,
-    Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

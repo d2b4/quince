@@ -23,9 +23,6 @@
     4. Contractible sequences
 
     Layer: SyntheticHomotopy.
-    Dependencies: SyntheticHomotopy Diagram, DiagramEquiv, Cocone,
-    DiagramShapes, Colimit, ColimitFunctor; Categories Chain;
-    Combinatorics Graph; HoTT Basics, Types.
 
     License: BSD 2-clause; adapted from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

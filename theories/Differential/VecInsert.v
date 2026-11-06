@@ -19,9 +19,6 @@
     3. Examples
 
     Layer: Differential.
-    Dependencies: Tensor WedgeOne; Topology CompactBox; Algebra
-    FreeModule, Module; Reals Axioms, Ring; Hierarchy FinSets,
-    Operations, Notations; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

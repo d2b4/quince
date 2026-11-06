@@ -28,12 +28,6 @@
     3. Closure of smooth maps
 
     Layer: Differential.
-    Dependencies: CkOn, CkOnCompose; Tensor IteratedPartialsOpen; Analysis
-    ContinuityVec, OpenSubsets, OpenVec, PartialIncrement,
-    FrechetDerivative; LinearAlgebra DotProduct; Algebra Module,
-    FreeModule; Reals Axioms; Hierarchy List, FinSets, Operations,
-    Notations, Orders; HoTT Basics, Types, Truncations, ExcludedMiddle,
-    Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

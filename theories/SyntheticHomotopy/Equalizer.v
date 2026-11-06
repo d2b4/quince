@@ -11,7 +11,6 @@
     re-proved here.
 
     Layer: SyntheticHomotopy.
-    Dependencies: HoTT Basics, Types.Sigma, Types.Paths.
 
     License: BSD 2-clause; adapted from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

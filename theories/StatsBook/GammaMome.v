@@ -7,7 +7,6 @@
     ledger's StatProofBook route (a Rocq Stdlib proof kept outside the
     repository, then the HoTT port).
     Layer: StatsBook.
-    Dependencies: Reals/Axioms, Ring, Order, Inequalities.
     License: CC BY-SA 4.0, the license of this directory; see the
     LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)

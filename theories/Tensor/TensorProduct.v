@@ -25,10 +25,6 @@
     4. Examples
 
     Layer: Tensor.
-    Dependencies: FreeModuleOnRec, FreeModuleOn; Algebra Bilinear,
-    QuotientModule, Submodule, KernelImage, ModuleHom, Module; Hierarchy
-    Operations, Notations, Monoid, Ring; HoTT Basics, Types,
-    Truncations.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

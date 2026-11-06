@@ -19,7 +19,6 @@
     3. Searchable types
 
     Layer: Combinatorics.
-    Dependencies: HoTT Basics, Types, Truncations.Core.
 
     License: BSD 2-clause (Coq-HoTT); the notice is kept verbatim in
     docs/sources/licenses/Coq-HoTT.md. *)

@@ -20,13 +20,6 @@
     2. The limit
 
     Layer: Measure.
-    Dependencies: AELimit, LinfIntegrable, EssentialSup,
-    AlmostEverywhere, MeasurableReal, Measure, Borel, MeasurableMap,
-    SigmaAlgebra, ExtendedReal; Analysis Sequences, CauchyComplete,
-    LimitAlgebra, LimitOrder; Numbers Linarith; Reals Axioms, Derived, Ring,
-    Order, Inequalities, Abs, AbsTriangle, Dist; Hierarchy Operations,
-    Notations, Orders; HoTT Basics, Types, Truncations, ExcludedMiddle,
-    Spaces.Nat.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)

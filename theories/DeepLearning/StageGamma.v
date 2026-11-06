@@ -43,10 +43,6 @@
     4. Summability
 
     Layer: DeepLearning.
-    Dependencies: Analysis Exp, ExpBernsteinBound, IteratedLog,
-    IteratedLogRecipStep; Numbers Linarith; Reals Axioms, Derived, Ring,
-    Order, Inequalities, Abs, Archimedean; Hierarchy Operations,
-    Notations, RangeSum; HoTT Basics, Types, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -27,14 +27,6 @@
     3. The theorem
 
     Layer: Statistics.
-    Dependencies: Statistics EmpiricalCDF; Probability
-    ProbabilityMeasure, RandomVariable, Independence,
-    DistributionFunction, DistributionQuantile, NullEvents; Measure
-    SigmaAlgebra, MeasurableMap, Borel; Analysis Sequences; Numbers
-    Linarith; Reals Axioms, Derived, Ring, Order, Inequalities, Abs,
-    Archimedean; Hierarchy Operations, Notations, HPropLattice, Subsets;
-    HoTT Basics, Types, Truncations.Core, ExcludedMiddle,
-    Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

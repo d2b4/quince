@@ -20,16 +20,6 @@
     2. Theorem 7.1 for the regret
 
     Layer: Learning.
-    Dependencies: UCBEntry, UCBLocal, StackRegret, StackRun, UCBRegret, UCBCounts,
-    UCB, ExploreCommit; Probability IndependentReindex,
-    IndependentProduct, VarianceSum, FiniteLebesgue, SubGaussian,
-    Independence, LebesgueExpectation, ProbabilityMeasure; Measure
-    MeasurableReal, MeasurableMap, Integrable, Borel, SigmaAlgebra;
-    Analysis Continuity, Ln; Combinatorics FiniteSum, FiniteSumRing,
-    ListSum; Reals Axioms, Derived, Ring, Order, Inequalities,
-    Archimedean, Abs; Hierarchy FinSets, RangeSum, Operations,
-    Notations, Projective; HoTT Basics, Types, Truncations,
-    ExcludedMiddle, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

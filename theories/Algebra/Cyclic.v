@@ -18,10 +18,6 @@
     3. Maps out of the cyclic group
 
     Layer: Algebra.
-    Dependencies: GroupHom, Subgroup, NormalSubgroup, QuotientGroup,
-    IntPower, Ideal, IdealGenerated; Numbers Int; Hierarchy Operations,
-    Notations, Monoid, AlgebraStructures; HoTT Basics, Types,
-    Truncations, Spaces.Int.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

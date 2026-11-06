@@ -22,9 +22,6 @@
     3. Comprehension categories; the codomain one, full
 
     Layer: TypeTheory.
-    Dependencies: Categories Category, Functor, Comma, Equalizer,
-    FullyFaithful, CartesianMorphism, Fibration, CodomainFibration;
-    Hierarchy Operations, Notations; HoTT Basics, Types.
 
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)

@@ -16,8 +16,6 @@
     3. Examples of monotone maps
 
     Layer: OrderTheory.
-    Dependencies: PartialOrder, Hierarchy Orders, HoTT Basics, Types,
-    Universes.HSet.
 
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)

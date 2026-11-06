@@ -14,11 +14,6 @@
     3. Functoriality
 
     Layer: Differential.
-    Dependencies: ManifoldDeRham, ManifoldClosedForms, ManifoldExtDeriv, ManifoldForm,
-    ManifoldFormPullback, SmoothForm, SmoothMap, Chart, Atlas, Tangent; Analysis OpenVec;
-    Topology Space, FilterLimit, Hausdorff; Algebra FreeModule; Reals Axioms, Ring;
-    Hierarchy FinSets, Operations, Notations; HoTT Basics, Types, Truncations,
-    ExcludedMiddle, Spaces.Nat, Colimits.Quotient.
 
     License: MIT (this repository's LICENSE). Original. *)
 

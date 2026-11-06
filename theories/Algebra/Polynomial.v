@@ -22,9 +22,6 @@
     4. Constants, the variable and the Horner identity
 
     Layer: Algebra.
-    Dependencies: Module, PolyList, PolyCongruence; Hierarchy
-    Operations, Notations, Monoid, Ring, List; HoTT Basics, Types,
-    Spaces.Nat, Colimits.Quotient.
 
     License: MIT (this repository's LICENSE). Original. *)
 
