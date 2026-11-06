@@ -76,7 +76,7 @@ version 6.3 (15 May 2026). Page numbers are the printed ones.
 **Lemmas in build order.**
 
 ```coq
-(* Topology/Orthonormal, proposed; over a real inner product space *)
+(* LinearAlgebra/Orthonormal, landed; proposed here over a real inner product space *)
 Section Orthonormal.
   Context {V : Type} `{Plus V, Zero V, Neg V, Scalar R V} (ip : V -> V -> R)
     `{!IsInnerProduct V ip}.
@@ -185,9 +185,13 @@ Theorem riemann_lebesgue (f : R -> R) `{!IsIntegrable circle_measure f}
 - Numerals: `2 * pi` parses; a frequency `k + 2` at `nat` does not
   (`pitfalls.md`, Notations), hence `INR (S k)` and `trig_half`.
 
-**Split.** (a1) `Topology/Orthonormal` and `Fourier/TrigIntegrals`,
-steps 1, 2 and 5; (a2) `Fourier/TrigSystem`, steps 3, 4 and 6. Two
-batches.
+**Split.** (a1), steps 1, 2 and 5, landed on 2026-11-06 in
+`LinearAlgebra/Orthonormal` and `Fourier/TrigIntegrals`. The first holds over
+any ordered field, not only `R`, so `orthonormal` takes `ip` explicitly,
+`ortho_partial` is `ortho_combo` at the coefficients, the best approximation
+is `ortho_best_approx_square` and `ortho_best_approx`, the latter at `ip_norm`.
+The integrals of the products (step 2's last sentence) are left to (a2), which
+holds `Fourier/TrigSystem`, steps 3, 4 and 6.
 
 **Checked against.** Axler, pp. 340–344 (text; p. 344 rendered) and
 8.57, p. 241 (text); Lebl, Theorems 11.8.8–11.8.9, pp. 198–199 (text);

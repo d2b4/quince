@@ -232,6 +232,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/LinearAlgebra/SymmetricIdempotent.v` | original over section 11's `Symmetric`, `DotProduct` and `EuclideanNorm`; symmetric idempotent matrices as quadratic forms, without the spectral theorem [140] |
 | `theories/LinearAlgebra/RankSum.v` | original over section 11's `Dimension`, `RankNullity` and `Annihilator`; `rank (Σ Mᵢ) ≤ Σ rank Mᵢ`, and `C + A = I` with `rank C + rank A ≤ n` makes `A` idempotent [141] |
 | `theories/LinearAlgebra/RankConj.v` | original over `RankSum`, `Householder` and `Semidefinite`; `M qⱼ = wⱼ qⱼ` on the columns of an orthogonal `Q` gives `M = Q diag(w) Qᵀ`, and `Q Dᵢ Qᵀ` with `Dᵢ` the indicator of `b⁻¹(i)` has rank at most `\|b⁻¹(i)\|` [142] |
+| `theories/LinearAlgebra/Orthonormal.v` | original over `LinearAlgebra/InnerProduct`, `InnerProductNorm`; Axler (2020) 8.57 for Bessel's inequality, restated: for the partial sums of a sequence, over any ordered field |
 
 Notes:
 

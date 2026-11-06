@@ -380,6 +380,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Complex/CZerosFactor.v` | original over `Complex/CDiscCompact`, `CZeroOrder`, `CRouche`; Beck 9.3.2 and 9.3.3 for a count that exists; Beck's Example 9.3.4 |
 | `theories/Complex/CPrincipalSeries.v` | original over `Complex/CPowerDerivative`, `CPrincipalPart`; Beck 9.2.1 for the coefficient; integrals by a primitive past the first term |
 | `theories/Complex/CIsolatedSplit.v` | original over `Complex/CLaurent`, `CPrincipalSeries`, `CResidue`; Beck 9.2.1 and the proof of 9.2.2; `exp (1 / (z - p))` as the example |
+| `theories/Fourier/TrigIntegrals.v` | original over `Analysis/TrigIdentities`, `Tan`, `FTC`; the computations Axler (2020) leaves after 11.1 |
 | `theories/Complex/CPsIdentity.v` | original over `Complex/CPowerDerivative`, `CAnalyticDeriv`; the coefficient case of Beck 8.2.1's proof, one coefficient at a time, and uniqueness of the coefficients |
 | `theories/Complex/CLiouville.v` | original over `Complex/CCoefficient`, `CAnalytic`, `CPsIdentity`; Beck 5.3.4, through the coefficients instead of `f'` |
 | `theories/Analysis/IntegralPositive.v` | original over `Analysis/IntegralLinear`, `IntegralAdditive`; a continuous nonnegative function with integral zero vanishes |

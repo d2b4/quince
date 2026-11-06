@@ -1,0 +1,134 @@
+(** The trigonometric facts on [R] behind the orthonormality of the
+    trigonometric system: [sin] and [cos] change sign under [x + π] and have
+    period [2π]; [sin (k π) = 0]; the three formulas turning a product into a
+    sum; and for a whole number frequency, [∫_{-π}^{π} cos ((k + 1) x) dx = 0] and
+    [∫_{-π}^{π} sin (k x) dx = 0], by [FTC_Riemann] with their primitives.
+
+    Original over [Analysis/TrigIdentities], [Tan] and [FTC]. S. Axler, Measure,
+    Integration & Real Analysis (GTM 282, 2020), author's PDF dated 12 June 2026,
+    11.1, p. 340, names the system these serve and leaves the computation to the
+    product formulas.
+
+    Contents:
+    1. Period and multiples of pi
+    2. Products as sums
+    3. The integrals over a period
+
+    Layer: Fourier.
+
+    License: MIT (this repository's LICENSE). Original. *)
+
+From HoTT Require Import Basics ExcludedMiddle Spaces.Nat.Core.
+From Quince.Hierarchy Require Import Operations Notations.
+From Quince.Reals Require Import Axioms Ring Order Inequalities
+  Archimedean.
+From Quince.Analysis Require Import Derivatives ChainRule TrigSeries TrigDerivative TrigIdentities
+  Pi Tan Integral FTC.
+
+Local Open Scope hierarchy_scope.
+
+Section TrigIntegrals.
+
+  Context `{ExcludedMiddle}.
+
+  (** * 1. Period and multiples of pi *)
+
+  Lemma sin_cos_add_pi (x : R) : (sin (x + pi) = - sin x) * (cos (x + pi) = - cos x).
+  Proof.
+    pose proof (sin_cos_plus x pi) as [hs hc].
+    rewrite sin_pi, cos_pi in hs, hc.
+    split.
+    - rewrite hs. ring_paths.
+    - rewrite hc. ring_paths.
+  Qed.
+
+  Lemma sin_cos_two_pi (x : R) : (sin (x + 2 * pi) = sin x) * (cos (x + 2 * pi) = cos x).
+  Proof.
+    assert (p : x + 2 * pi = (x + pi) + pi) by ring_paths.
+    rewrite p.
+    split.
+    - rewrite (fst (sin_cos_add_pi _)), (fst (sin_cos_add_pi _)). ring_paths.
+    - rewrite (snd (sin_cos_add_pi _)), (snd (sin_cos_add_pi _)). ring_paths.
+  Qed.
+
+  Lemma sin_INR_pi (k : nat) : sin (INR k * pi) = 0.
+  Proof.
+    induction k as [| k IH].
+    - assert (p : INR 0%nat * pi = 0) by (cbn; ring_paths).
+      rewrite p. exact sin_0.
+    - assert (p : INR k.+1 * pi = INR k * pi + pi) by (cbn; ring_paths).
+      rewrite p, (fst (sin_cos_add_pi _)), IH. ring_paths.
+  Qed.
+
+  (** * 2. Products as sums *)
+
+  Lemma cos_cos_product (a b : R) : cos a * cos b = (cos (a - b) + cos (a + b)) / 2.
+  Proof.
+    rewrite (snd (sin_cos_plus a (- b))), (snd (sin_cos_plus a b)),
+      (fst (sin_cos_neg b)), (snd (sin_cos_neg b)).
+    field_paths. exact (Rlt_Req_neq' _ Rlt_0_2).
+  Qed.
+
+  Lemma sin_sin_product (a b : R) : sin a * sin b = (cos (a - b) - cos (a + b)) / 2.
+  Proof.
+    rewrite (snd (sin_cos_plus a (- b))), (snd (sin_cos_plus a b)),
+      (fst (sin_cos_neg b)), (snd (sin_cos_neg b)).
+    field_paths. exact (Rlt_Req_neq' _ Rlt_0_2).
+  Qed.
+
+  Lemma sin_cos_product (a b : R) : sin a * cos b = (sin (a + b) + sin (a - b)) / 2.
+  Proof.
+    rewrite (fst (sin_cos_plus a b)), (fst (sin_cos_plus a (- b))),
+      (fst (sin_cos_neg b)), (snd (sin_cos_neg b)).
+    field_paths. exact (Rlt_Req_neq' _ Rlt_0_2).
+  Qed.
+
+  (** * 3. The integrals over a period *)
+
+  Local Lemma derivable_scale (K x : R) : derivable_pt_lim (fun y => K * y) x K.
+  Proof.
+    refine (transport (derivable_pt_lim _ x) _ (derivable_pt_lim_scal K idmap x 1 (derivable_pt_lim_id x))).
+    ring_paths.
+  Qed.
+
+  Local Lemma K_pos (k : nat) : 0 < INR k.+1.
+  Proof. exact (INR_lt 0 k.+1 (leq_succ (leq_zero_l k))). Qed.
+
+  Local Lemma K_inv (k : nat) (a : R) : / INR k.+1 * (a * INR k.+1) = a.
+  Proof. field_paths. exact (Rlt_Req_neq' _ (K_pos k)). Qed.
+
+  Lemma RiemannInt_cos_freq (k : nat)
+    (pr : Riemann_integrable (fun x => cos (INR k.+1 * x)) (- pi) pi)
+    : RiemannInt _ (- pi) pi pr = 0.
+  Proof.
+    refine (FTC_Riemann (fun x => / INR k.+1 * sin (INR k.+1 * x)) _ _ _ pr _ @ _).
+    - intros x _ _.
+      refine (transport (derivable_pt_lim _ x) (K_inv k _)
+        (derivable_pt_lim_scal _ _ x _
+           (derivable_pt_lim_comp _ sin x _ _ (derivable_scale _ x) (derivable_pt_lim_sin _)))).
+    - assert (p : INR k.+1 * - pi = - (INR k.+1 * pi)) by ring_paths.
+      rewrite p, (fst (sin_cos_neg _)), sin_INR_pi. ring_paths.
+  Qed.
+
+  Lemma RiemannInt_sin_freq (k : nat)
+    (pr : Riemann_integrable (fun x => sin (INR k * x)) (- pi) pi)
+    : RiemannInt _ (- pi) pi pr = 0.
+  Proof.
+    destruct k as [| k].
+    - refine (FTC_Riemann (fun _ => 0) _ _ _ pr _ @ _).
+      + intros x _ _.
+        assert (p : INR 0%nat * x = 0) by (cbn; ring_paths).
+        rewrite p, sin_0. exact (derivable_pt_lim_const 0 x).
+      + ring_paths.
+    - refine (FTC_Riemann (fun x => - (/ INR k.+1 * cos (INR k.+1 * x))) _ _ _ pr _ @ _).
+      + intros x _ _.
+        refine (transport (derivable_pt_lim _ x) _
+          (derivable_pt_lim_opp _ x _ (derivable_pt_lim_scal _ _ x _
+             (derivable_pt_lim_comp _ cos x _ _ (derivable_scale _ x) (derivable_pt_lim_cos _))))).
+        refine (ap neg (K_inv k _) @ _).
+        ring_paths.
+      + assert (p : INR k.+1 * - pi = - (INR k.+1 * pi)) by ring_paths.
+        rewrite p, (snd (sin_cos_neg _)). ring_paths.
+  Qed.
+
+End TrigIntegrals.

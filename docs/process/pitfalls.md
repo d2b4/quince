@@ -529,6 +529,10 @@ one section by these rules ([reviewing.md](reviewing.md)).
   satisfy constraint" on `subgroup_mul` or `fst (abgroup_op P a a0).1`, or a
   state out of memory: state an instance proved by `constructor; intros x y;
   reflexivity`, or `apply path_sigma_hprop`, and name it (2026-10-22).
+- A `refine` leaving a shelved `IsSemiRing F` goal, or "Expected a single focused goal", with
+  `sum_range_zeros` and the lemmas beside it over `IsOrderedField F`: `issemiring_isring` is a
+  `Definition`, not an instance. Add `#[local] Existing Instance issemiring_isring.` to the
+  file (2026-11-06).
 
 ## Instance search: searches that do not end
 
@@ -910,6 +914,9 @@ one section by these rules ([reviewing.md](reviewing.md)).
   composite took 23 s, while `_` with the value lemmas that fix them took
   0.02 s; keep such an application in one definition and refer to the
   constant (2026-10-29).
+- "Stack overflow" at `refine (transport (fun w => 0 ≤ w) _ (lemma ...))` whose proof term is
+  given inline: `pose proof` the lemma first, `generalize` its large term to a variable, then
+  `refine` and `cring_paths` (2026-11-06).
 - "Stack overflow" in a build at a later step, or running out of memory: a
   `path_contr` with both endpoints as holes in `refine (p @ _ @ q)`,
   `pb_lift_pr1 P _ _ _` with a local lemma, a hole unified against a body
