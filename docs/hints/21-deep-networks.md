@@ -963,7 +963,8 @@ case proof takes about 15 seconds to check. For (b2b): with
 give the factor 2, and positive homogeneity reduces `‖W‖_F ≤ R` to one
 row; `gurad_contract` then removes `σ`.
 
-**Landed (b2b)** 2026-11-01: `DeepLearning/FrobeniusPeel` (`gnorm_set`,
+**Landed (b2b)** 2026-11-01: `DeepLearning/FrobeniusPeel`, since 2026-11-05
+`FrobeniusLayer` for the complexity and the layer class (`gnorm_set`,
 `IsGNRad`, `gnrad_le_of`, `gnrad_unique`, `gnrad_single`,
 `signed_point_norm_le`, `gnrad_exists`, `frob`, `layer_set`,
 `sigma_zero`, `row_norm_zero`, `row_rescale`, `peel_point`, `abs_le_both`,
@@ -991,7 +992,7 @@ Frobenius norm is the row's norm, so Cauchy-Schwarz replaces the peel).
 `sigma_hom_abs_le`, `hidden_peel`, `urad_frob_outputs`). The widths are a
 sequence `wd : nat -> nat`, so the class at layer `k` lives in
 `Fin n -> fvec (wd k)`; layer `0` is the sample and layer `k + 1` is
-`FrobeniusPeel.layer_set` of layer `k`. `frob_outputs k` adds a last
+`FrobeniusLayer.layer_set` of layer `k`. `frob_outputs k` adds a last
 row `w` with `‖w‖ ≤ M_k`; the bound is
 `URad ≤ mprod Mf (k + 1) (√(2 ln 2 (k + 1)) + 1) √(Σ ‖xᵢ‖²)`. The
 peel gives `2^k`, and `grs_tail` is called with `D = k + 1`, so the
@@ -1350,8 +1351,8 @@ the term is at most `y q (p - y/(1+y))`, which is `≤ 0` unless
 term is `≤ 0` for `z ≤ 0` and at most `2 a τ^(-m)` for `z > 0` once
 `τ ≥ a e^(max(u₊,0))`. All are summable by `PSeries.p_series_le`.
 
-**Landed (c2b)** 2026-11-01: `DeepLearning/TailResidual` follows that
-plan. The tails are section hypotheses `htp : forall u, up < u ->
+**Landed (c2b)** 2026-11-01: `DeepLearning/TailResidual`, with its scalar
+bounds in `TailBounds` since 2026-11-05, follows that plan. The tails are section hypotheses `htp : forall u, up < u ->
 - dl u ≤ (1 + exp (- (mup * u))) * exp (- u)` and `htm` likewise, with
 `a = c = 1`; the thresholds are `exp (Rabs up + ln aᵢ) < τ` and
 `aᵢ ≤ δ τ`, with `δ` from `slope_below` at `M = Rabs um + / mum`

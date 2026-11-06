@@ -27,7 +27,7 @@
     4. The theorem
 
     Layer: DeepLearning.
-    Dependencies: DeepLearning FrobeniusPeel, Feedforward; Learning
+    Dependencies: DeepLearning FrobeniusLayer, FrobeniusPeel, Feedforward; Learning
     SignAverage, RademacherSet, RademacherSetOps, RademacherLinear,
     SignBoundedDiff; Probability FiniteSpace, Expectation; Analysis Exp,
     Ln, Sqrt, Young, ConvexFunction; Topology InnerNorm; LinearAlgebra
@@ -53,7 +53,7 @@ From Quince.Combinatorics Require Import FiniteSum FiniteSumRing ListSum.
 From Quince.Probability Require Import FiniteSpace Expectation.
 From Quince.Learning Require Import SignAverage RademacherSet RademacherSetOps RademacherLinear
   SignBoundedDiff.
-From Quince.DeepLearning Require Import Feedforward FrobeniusPeel.
+From Quince.DeepLearning Require Import Feedforward FrobeniusLayer FrobeniusPeel.
 
 Local Open Scope hierarchy_scope.
 

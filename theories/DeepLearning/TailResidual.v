@@ -11,14 +11,10 @@
     [uᵢ = ⟨xᵢ, w(t+1)⟩ = zᵢ + ⟨xᵢ, ŵ⟩ ln τ - ln aᵢ], eq. 41
     (DeepLearning ResidualBound) makes [⟨r(t+1) - r(t), r(t)⟩] a sum of
     [(g(uᵢ) - c aᵢ) zᵢ / L] on the support set and [g(uᵢ) zᵢ / L] off
-    it, with [c = ln (τ+1) - ln τ]. Once [τ] is large, a support point's
-    term is at most [aᵢ/τ² + aᵢ^(1+μ₊) τ^(-1-μ₊)] when [zᵢ ≥ 0]
-    ([tail_support_pos_le]); when [zᵢ < 0] it is at most [0] if [uᵢ] is
-    below a threshold [M], where [g ≥ δ > 0] by Assumption 2
-    ([tail_support_low]), and at most a multiple of [τ^(-1-2μ₋)] above
-    it ([tail_support_neg_le]). Another point's term is at most
-    [2 aᵢ τ^(-⟨xᵢ, ŵ⟩)] ([tail_nonsupport_le]). All are summable
-    (InverseSquares and Analysis PSeries), so the residual is bounded
+    it, with [c = ln (τ+1) - ln τ]. Once [τ] is large, DeepLearning
+    TailBounds bounds each term, with [g ≥ δ > 0] below a threshold [M]
+    by Assumption 2. The bounds are summable (InverseSquares and
+    Analysis PSeries), so the residual is bounded
     ([tail_residual_bounded]) and the direction follows
     ([tail_direction]).
 
@@ -32,276 +28,33 @@
     of A.5; the genericity that Lemma 12 gives for almost every dataset
     is assumed.
 
-    Contents:
-    1. Bounds on one point's term
-    2. Gradient descent
-
     Layer: DeepLearning.
-    Dependencies: DeepLearning LossRisk, MaxMargin, ResidualBound;
-    Optimization GradientDescent; Analysis
+    Dependencies: DeepLearning LogisticSmooth, LossRisk, MaxMargin,
+    ResidualBound, TailBounds; Optimization GradientDescent; Analysis
     Derivatives, Sqrt, Exp, Ln, Rpower, Series, AbsoluteSeries,
     HarmonicSeries, InverseSquares, PSeries; LinearAlgebra DotProduct,
-    EuclideanNorm, InnerProduct; Combinatorics ListSum, FiniteSum,
-    FiniteSumRing; Algebra Module, FreeModule, FreeModuleRec; Reals Axioms, Derived,
-    Ring, Order, Inequalities, Abs, Archimedean; Numbers Linarith;
-    Hierarchy FinSets, Operations, Notations, Orders, RangeSum; HoTT
-    Basics, Types, ExcludedMiddle, Truncations.Core, Spaces.Nat.Core.
+    EuclideanNorm; Combinatorics ListSum, FiniteSumRing; Algebra Module,
+    FreeModule, FreeModuleRec; Reals Axioms, Derived, Ring, Order,
+    Inequalities, Abs, Archimedean; Numbers Linarith; Hierarchy FinSets,
+    Notations, RangeSum; HoTT Basics, Types, ExcludedMiddle,
+    Truncations.Core, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle Truncations.Core Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets Operations Notations Orders RangeSum.
+From Quince.Hierarchy Require Import FinSets Notations RangeSum.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Archimedean.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import Module FreeModule FreeModuleRec.
-From Quince.Combinatorics Require Import ListSum FiniteSum FiniteSumRing.
-From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm InnerProduct.
+From Quince.Combinatorics Require Import ListSum FiniteSumRing.
+From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm.
 From Quince.Analysis Require Import Derivatives Sqrt Exp Ln Rpower Series AbsoluteSeries
   HarmonicSeries InverseSquares PSeries.
 From Quince.Optimization Require Import GradientDescent.
-From Quince.DeepLearning Require Import LogisticSmooth LossRisk MaxMargin ResidualBound.
+From Quince.DeepLearning Require Import LogisticSmooth LossRisk MaxMargin ResidualBound TailBounds.
 
 Local Open Scope hierarchy_scope.
 
-(** * 1. Bounds on one point's term *)
-
-(** A support point with [z ≥ 0]: [(aE/τ - c a) z ≤ a/τ²] for
-    [E = e^(-z)] and [c ≥ 1/(τ + 1)]. *)
-Lemma exp_support_pos_le (a t c z : R) (ha : 0 < a) (ht : 1 ≤ t) (hc : / (t + 1) ≤ c)
-  (hz : 0 ≤ z) (E : R) (hE : E = exp (- z))
-  : (a * E * / t - c * a) * z ≤ a * / (t * t).
-Proof.
-  assert (t0 : 0 < t) by (pose proof Rlt_0_1; linarith).
-  assert (t1 : 0 < t + 1) by (pose proof Rlt_0_1; linarith).
-  assert (z1 : 0 < 1 + z) by (pose proof Rlt_0_1; linarith).
-  assert (E1 : E * (1 + z) ≤ 1).
-  { pose proof (exp_ineq1_le z) as k. rewrite hE.
-    pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ (exp_pos (- z))) k) as m.
-    rewrite <- exp_plus, Rplus_opp_l, exp_0 in m. exact m. }
-  assert (s3 : E ≤ / (1 + z)).
-  { pose proof (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ (Rinv_pos _ z1)) E1) as m.
-    assert (e : E * (1 + z) * / (1 + z) = E) by (field_paths; exact (Rlt_Req_neq' _ z1)).
-    assert (e2 : 1 * / (1 + z) = / (1 + z)) by ring_paths. rewrite e, e2 in m. exact m. }
-  assert (s2 : a * / (t + 1) ≤ c * a)
-    by (rewrite (Rmult_comm c a); exact (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ ha) hc)).
-  pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ ha) s3) as m3.
-  pose proof (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ (Rinv_pos _ t0)) m3) as m4.
-  assert (k : a * E * / t - c * a ≤ a * / (1 + z) * / t - a * / (t + 1)) by linarith.
-  pose proof (Rmult_le_compat_r _ _ _ hz k) as m5.
-  assert (e : / (t * t) - (z * / (t * (1 + z)) - z * / (t + 1))
-              = (t * t * z * z + t + 1 + z) * / (t * t * (1 + z) * (t + 1)))
-    by (field_paths; repeat split; apply Rlt_Req_neq'; assumption).
-  assert (n0 : 0 ≤ (t * t * z * z + t + 1 + z) * / (t * t * (1 + z) * (t + 1))).
-  { apply Rmult_le_pos.
-    - pose proof (Rle_0_sqr (t * z)) as q.
-      assert (e' : t * z * (t * z) = t * t * z * z) by ring_paths.
-      rewrite e' in q. linarith.
-    - apply Rlt_le_incl, Rinv_pos. repeat apply Rmult_lt_0_compat; assumption. }
-  assert (k2 : z * / (t * (1 + z)) - z * / (t + 1) ≤ / (t * t)) by linarith.
-  pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ ha) k2) as m6.
-  assert (e3 : (a * / (1 + z) * / t - a * / (t + 1)) * z
-               = a * (z * / (t * (1 + z)) - z * / (t + 1)))
-    by (field_paths; repeat split; apply Rlt_Req_neq'; assumption).
-  rewrite e3 in m5. linarith.
-Qed.
-
-(** [e^(-u) = (a/τ) e^(-z)] when [u = z + ln τ - ln a]. *)
-Lemma exp_margin (a t z u : R) (ha : 0 < a) (t0 : 0 < t) (hu : u = z + ln t - ln a)
-  : exp (- u) = a * / t * exp (- z).
-Proof.
-  assert (e : - u = ln a + - ln t + - z) by (rewrite hu; ring_paths).
-  rewrite e, !exp_plus, (exp_Ropp (ln t)), exp_ln, exp_ln; [ring_paths | exact t0 | exact ha].
-Qed.
-
-(** A support point with [z ≥ 0], under the upper tail:
-    [(g - c a) z ≤ a/τ² + a e^(μ ln a) τ^(-1-μ)]. *)
-Lemma tail_support_pos_le (a t c z u mu G : R) (ha : 0 < a) (ht : 1 ≤ t) (hc : / (t + 1) ≤ c)
-  (hz : 0 ≤ z) (hu : u = z + ln t - ln a) (hmu : 0 < mu)
-  (hG : G ≤ (1 + exp (- (mu * u))) * exp (- u))
-  : (G - c * a) * z ≤ a * / (t * t) + a * exp (mu * ln a) * Rpower t (- (1 + mu)).
-Proof.
-  assert (t0 : 0 < t) by (pose proof Rlt_0_1; linarith).
-  pose proof (exp_margin a t z u ha t0 hu) as eu.
-  pose proof (exp_support_pos_le a t c z ha ht hc hz _ idpath) as k1.
-  set (P := exp (- (mu * u))) in *.
-  assert (hP : P ≤ exp (mu * ln a) * exp (- (mu * ln t))).
-  { unfold P. rewrite <- exp_plus. apply exp_le. rewrite hu.
-    pose proof (Rmult_le_pos _ _ (Rlt_le_incl _ _ hmu) hz).
-    assert (e : - (mu * (z + ln t - ln a)) = mu * ln a + - (mu * ln t) - mu * z) by ring_paths.
-    rewrite e. linarith. }
-  pose proof (Rle_rewrite_l (Rmult_comm _ _) (mul_exp_neg_le_one z)) as Ez.
-  pose proof (exp_pos (- (mu * u))) as P0. change (0 < P) in P0.
-  assert (k2 : P * exp (- u) * z ≤ exp (mu * ln a) * exp (- (mu * ln t)) * (a * / t)).
-  { rewrite eu.
-    assert (e : P * (a * / t * exp (- z)) * z = P * (a * / t) * (exp (- z) * z)) by ring_paths.
-    rewrite e.
-    assert (at0 : 0 ≤ a * / t)
-      by exact (Rlt_le_incl _ _ (Rmult_lt_0_compat _ _ ha (Rinv_pos _ t0))).
-    pose proof (Rmult_le_compat_l _ _ _ (Rmult_le_pos _ _ (Rlt_le_incl _ _ P0) at0) Ez) as m.
-    pose proof (Rmult_le_compat_r _ _ _ at0 hP) as m2. linarith. }
-  assert (e : a * exp (mu * ln a) * Rpower t (- (1 + mu))
-              = exp (mu * ln a) * exp (- (mu * ln t)) * (a * / t)).
-  { unfold Rpower.
-    assert (e1 : - (1 + mu) * ln t = - (mu * ln t) + - ln t) by ring_paths.
-    rewrite e1, exp_plus, (exp_Ropp (ln t)), exp_ln; [ring_paths | exact t0]. }
-  rewrite e.
-  pose proof (Rmult_le_compat_r _ _ _ hz hG) as m.
-  assert (e2 : (1 + P) * exp (- u) * z = exp (- u) * z + P * exp (- u) * z) by ring_paths.
-  assert (e3 : (exp (- u) - c * a) * z = a * exp (- z) * / t * z - c * a * z)
-    by (rewrite eu; ring_paths).
-  assert (e4 : (a * exp (- z) * / t - c * a) * z = a * exp (- z) * / t * z - c * a * z)
-    by ring_paths.
-  assert (e5 : (G - c * a) * z = G * z - c * a * z) by ring_paths.
-  rewrite e2 in m. rewrite e5. rewrite e4 in k1.
-  assert (e6 : exp (- u) * z = a * exp (- z) * / t * z) by (rewrite eu; ring_paths).
-  linarith.
-Qed.
-
-(** A support point with [z < 0] where [g ≥ δ] and [a ≤ δ τ]: its term
-    is at most [0]. *)
-Lemma tail_support_low (a t c z G delta : R) (ha : 0 < a) (t0 : 0 < t) (hc : c ≤ / t)
-  (hz : z < 0) (hG : delta ≤ G) (hd : a ≤ delta * t)
-  : (G - c * a) * z ≤ 0.
-Proof.
-  assert (k : a * / t ≤ delta).
-  { pose proof (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ (Rinv_pos _ t0)) hd) as m.
-    assert (e : delta * t * / t = delta) by (field_paths; exact (Rlt_Req_neq' _ t0)).
-    rewrite e in m. exact m. }
-  pose proof (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ ha) hc) as m.
-  assert (q : 0 ≤ (G - c * a) * - z)
-    by (apply Rmult_le_pos; [rewrite (Rmult_comm (/ t) a) in m; linarith | linarith]).
-  assert (e : (G - c * a) * - z = - ((G - c * a) * z)) by ring_paths.
-  rewrite e in q. linarith.
-Qed.
-
-(** A support point with [z < 0] under the lower tail, where
-    [e^(-μu) ≤ 1/2]: its term is at most
-    [2 e^((1+2μ)(ln a + 1)) τ^(-1-2μ)]. *)
-Lemma tail_support_neg_le (a t c z u mu G : R) (ha : 0 < a) (ht : 1 ≤ t) (hc : c ≤ / t)
-  (hz : z < 0) (hu : u = z + ln t - ln a) (hmu : 0 < mu) (hP : exp (- (mu * u)) ≤ / 2)
-  (hG : (1 - exp (- (mu * u))) * exp (- u) ≤ G)
-  : (G - c * a) * z
-    ≤ 2 * exp ((1 + 2 * mu) * (ln a + 1)) * Rpower t (- (1 + 2 * mu)).
-Proof.
-  assert (t0 : 0 < t) by (pose proof Rlt_0_1; linarith).
-  set (y := - z). assert (y0 : 0 < y) by (unfold y; linarith).
-  set (P := exp (- (mu * u))) in *. set (Q := exp (- u)) in *.
-  pose proof (exp_pos (- (mu * u))) as P0. change (0 < P) in P0.
-  pose proof (exp_pos (- u)) as Q0. change (0 < Q) in Q0.
-  assert (eQ : a * / t = Q * exp (- y)).
-  { unfold Q. rewrite <- exp_plus.
-    assert (e : - u + - y = ln a + - ln t) by (unfold y; rewrite hu; ring_paths).
-    rewrite e, exp_plus, (exp_Ropp (ln t)), exp_ln, exp_ln; [reflexivity | exact t0 | exact ha]. }
-  assert (Ey : exp (- y) * (1 + y) ≤ 1).
-  { pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ (exp_pos (- y))) (exp_ineq1_le y)) as m.
-    rewrite <- exp_plus, Rplus_opp_l, exp_0 in m. exact m. }
-  pose proof (Rpower_pos t (- (1 + 2 * mu))) as R1.
-  pose proof (exp_pos ((1 + 2 * mu) * (ln a + 1))) as R2.
-  assert (R0 : 0 ≤ 2 * exp ((1 + 2 * mu) * (ln a + 1)) * Rpower t (- (1 + 2 * mu))).
-  { apply Rlt_le_incl. apply Rmult_lt_0_compat; [|exact R1].
-    apply Rmult_lt_0_compat; [exact Rlt_0_2 | exact R2]. }
-  assert (s1 : (G - c * a) * z ≤ Q * y * (exp (- y) - 1 + P)).
-  { pose proof (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ ha) hc) as m.
-    rewrite (Rmult_comm (/ t) a), eQ in m.
-    assert (k : c * a - G ≤ Q * (exp (- y) - 1 + P)).
-    { assert (e : Q * (exp (- y) - 1 + P) = Q * exp (- y) - (1 - P) * Q) by ring_paths.
-      rewrite e. linarith. }
-    pose proof (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ y0) k) as m2.
-    assert (e : (G - c * a) * z = (c * a - G) * y) by (unfold y; ring_paths).
-    assert (e' : Q * (exp (- y) - 1 + P) * y = Q * y * (exp (- y) - 1 + P)) by ring_paths.
-    rewrite e, <- e'. exact m2. }
-  assert (y1 : 0 < 1 + y) by (pose proof Rlt_0_1; linarith).
-  assert (Qy : 0 ≤ Q * y) by exact (Rlt_le_incl _ _ (Rmult_lt_0_compat _ _ Q0 y0)).
-  destruct (Rle_lt_dec P (y * / (1 + y))) as [hy | hy].
-  - assert (k : exp (- y) - 1 + P ≤ 0).
-    { assert (e : exp (- y) - 1 + y * / (1 + y) = (exp (- y) * (1 + y) - 1) * / (1 + y))
-        by (field_paths; exact (Rlt_Req_neq' _ y1)).
-      assert (n : (exp (- y) * (1 + y) - 1) * / (1 + y) ≤ 0).
-      { assert (q : 0 ≤ (1 - exp (- y) * (1 + y)) * / (1 + y))
-          by (apply Rmult_le_pos; [linarith | exact (Rlt_le_incl _ _ (Rinv_pos _ y1))]).
-        assert (e2 : (1 - exp (- y) * (1 + y)) * / (1 + y)
-                     = - ((exp (- y) * (1 + y) - 1) * / (1 + y))) by ring_paths.
-        rewrite e2 in q. linarith. }
-      linarith. }
-    assert (q : 0 ≤ Q * y * - (exp (- y) - 1 + P)) by (apply Rmult_le_pos; [exact Qy | linarith]).
-    assert (e : Q * y * - (exp (- y) - 1 + P) = - (Q * y * (exp (- y) - 1 + P))) by ring_paths.
-    rewrite e in q. linarith.
-  - assert (hy2 : y < P * (1 + y)).
-    { pose proof (Rmult_lt_compat_r _ _ _ y1 hy) as m.
-      assert (e : y * / (1 + y) * (1 + y) = y) by (field_paths; exact (Rlt_Req_neq' _ y1)).
-      rewrite e in m. exact m. }
-    assert (Py : P * y ≤ / 2 * y) by exact (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ y0) hP).
-    assert (h2 : / 2 * 2 = 1) by (field_paths; exact (Rlt_Req_neq' _ Rlt_0_2)).
-    assert (hy3 : y < 2 * P).
-    { assert (e : P * (1 + y) = P + P * y) by ring_paths. rewrite e in hy2.
-      assert (e2 : y = / 2 * y + / 2 * y)
-        by (field_paths; exact (Rlt_Req_neq' _ Rlt_0_2)).
-      linarith. }
-    assert (hy1 : y ≤ 1).
-    { pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ Rlt_0_2) hP) as m.
-      assert (e : 2 * / 2 = 1) by (field_paths; exact (Rlt_Req_neq' _ Rlt_0_2)).
-      rewrite e in m. linarith. }
-    assert (E1 : exp (- y) ≤ 1).
-    { rewrite <- exp_0. apply exp_le. linarith. }
-    assert (k : Q * y * (exp (- y) - 1 + P) ≤ Q * y * P)
-      by (apply Rmult_le_compat_l; [exact Qy | linarith]).
-    assert (k2 : Q * y * P ≤ 2 * (P * P * Q)).
-    { pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ (Rmult_lt_0_compat _ _ Q0 P0))
-                    (Rlt_le_incl _ _ hy3)) as m.
-      assert (e : Q * y * P = Q * P * y) by ring_paths.
-      assert (e2 : Q * P * (2 * P) = 2 * (P * P * Q)) by ring_paths.
-      rewrite e, <- e2. exact m. }
-    assert (eP : P * P * Q = exp ((1 + 2 * mu) * - u))
-      by (unfold P, Q; rewrite <- !exp_plus; apply ap; ring_paths).
-    assert (k3 : exp ((1 + 2 * mu) * - u)
-                 ≤ exp ((1 + 2 * mu) * (ln a + 1)) * Rpower t (- (1 + 2 * mu))).
-    { unfold Rpower. rewrite <- exp_plus. apply exp_le.
-      assert (m0 : 0 ≤ 1 + 2 * mu) by (pose proof Rlt_0_1; linarith).
-      assert (m1 : - u ≤ ln a + 1 + - ln t) by (unfold y in hy1; rewrite hu; linarith).
-      pose proof (Rmult_le_compat_l _ _ _ m0 m1) as m2.
-      assert (e : (1 + 2 * mu) * (ln a + 1 + - ln t)
-                  = (1 + 2 * mu) * (ln a + 1) + - (1 + 2 * mu) * ln t) by ring_paths.
-      rewrite e in m2. exact m2. }
-    rewrite eP in k2. linarith.
-Qed.
-
-(** Under the upper tail with [u ≥ 0], [g ≤ 2 e^(-u)]. *)
-Lemma tail_upper_two (mu u G : R) (hmu : 0 < mu) (hu : 0 ≤ u)
-  (hG : G ≤ (1 + exp (- (mu * u))) * exp (- u))
-  : G ≤ 2 * exp (- u).
-Proof.
-  assert (k : exp (- (mu * u)) ≤ 1).
-  { rewrite <- exp_0. apply exp_le.
-    pose proof (Rmult_le_pos _ _ (Rlt_le_incl _ _ hmu) hu). linarith. }
-  pose proof (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ (exp_pos (- u))) k) as m.
-  linarith.
-Qed.
-
-(** Another point's term: [g z ≤ 2 a τ^(-m)] when
-    [u = z + m ln τ - ln a] and [g ≤ 2 e^(-u)] for [z > 0]. *)
-Lemma tail_nonsupport_le (a t m z u G : R) (ha : 0 < a) (t0 : 0 < t)
-  (hu : u = z + m * ln t - ln a) (G0 : 0 ≤ G) (hG : 0 < z -> G ≤ 2 * exp (- u))
-  : G * z ≤ 2 * a * Rpower t (- m).
-Proof.
-  pose proof (Rpower_pos t (- m)) as R0.
-  assert (R1 : 0 ≤ 2 * a * Rpower t (- m))
-    by (apply Rlt_le_incl; repeat apply Rmult_lt_0_compat; [exact Rlt_0_2 | exact ha | exact R0]).
-  destruct (Rle_lt_dec z 0) as [hz | hz].
-  - assert (q : 0 ≤ G * - z) by (apply Rmult_le_pos; [exact G0 | linarith]).
-    assert (e : G * - z = - (G * z)) by ring_paths. rewrite e in q. linarith.
-  - assert (eu : exp (- u) = a * Rpower t (- m) * exp (- z)).
-    { unfold Rpower.
-      assert (e : - u = ln a + - m * ln t + - z) by (rewrite hu; ring_paths).
-      rewrite e, !exp_plus, exp_ln; [reflexivity | exact ha]. }
-    pose proof (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ hz) (hG hz)) as m1.
-    pose proof (Rle_rewrite_l (Rmult_comm _ _) (mul_exp_neg_le_one z)) as Ez.
-    pose proof (Rmult_le_compat_l _ _ _ R1 Ez) as m2.
-    assert (e : 2 * exp (- u) * z = 2 * a * Rpower t (- m) * (exp (- z) * z))
-      by (rewrite eu; ring_paths).
-    rewrite e in m1. linarith.
-Qed.
-
-(** * 2. Gradient descent *)
 
 (** [aᵢ = exp(-⟨xᵢ, w̃⟩)]. *)
 Definition kkt_weight {d N : nat} (X : Fin N -> fvec (R := R) d) (wt : fvec (R := R) d)

@@ -19,7 +19,7 @@
       ([eq94_term_le], eq. 94) and [3ε²] ([stage_gamma_le], in place of
       eqs. 96-100) ([stage_point_core], [stage_point_gamma]);
     - where [u ≤ M], [z < 0] and [g ≥ δ ≥ K(1 - s)] make the term at
-      most [0], as in DeepLearning/TailResidual's [tail_support_low].
+      most [0], as in DeepLearning/TailBounds's [tail_support_low].
 
     For a point of [S_m⁺] (the second term of eq. 87), eq. 88's steps
     (1)-(2) give [g z ≤ 2 e^{-v}] with [v = u - z = xₙᵀq(t)]
