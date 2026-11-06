@@ -338,7 +338,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Differential/ManifoldDeRhamHomotopy.v` | original over `Differential/ManifoldCylinderOp`, the shape of `Differential/DeRhamHomotopy`; Michor, 11.4 (pp. 132-133) |
 | `theories/Complex/CLimit.v` | original over `Analysis/ComplexModulus`, the shape of `Analysis/FunctionLimits`; Beck 2.1.6, 2.1.11 |
 | `theories/Complex/CDerivative.v` | original over `Complex/CLimit`; Beck 2.2.1, 2.2.5; the chain rule by a continuous slope |
-| `theories/Complex/CauchyRiemann.v` | original over `Complex/CDerivative`, `Analysis/MeanValue`; Beck 2.3.1, under `ExcludedMiddle` for (b) |
+| `theories/Complex/CauchyRiemann.v` | original over `Complex/CDerivative`, `Complex/CPath`, `Analysis/MeanValue`; Beck 2.3.1, under `ExcludedMiddle` for (b) |
 | `theories/Complex/CSeriesAlgebra.v` | original over `Analysis/ComplexCauchy`, `ComplexSeries`; sums, tails, bounds of limits |
 | `theories/Complex/CPowerRemainder.v` | original over `Complex/CDerivative`; the bound for Beck 8.1.2's proof here |
 | `theories/Complex/CPowerDerivative.v` | original over `Complex/CPowerRemainder`, `Analysis/ComplexExp`; Beck 8.1.2 |

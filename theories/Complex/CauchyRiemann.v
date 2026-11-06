@@ -14,14 +14,13 @@
     needs none.
 
     Contents:
-    1. Limits along a line through [z]
-    2. Cauchy–Riemann
-    3. An increment by the mean value theorem
-    4. The first-order expansion of a function of two variables
-    5. The converse
+    1. Cauchy–Riemann
+    2. An increment by the mean value theorem
+    3. The first-order expansion of a function of two variables
+    4. The converse
 
     Layer: Complex.
-    Dependencies: Complex CLimit, CDerivative; Analysis Complex,
+    Dependencies: Complex CLimit, CDerivative, CPath; Analysis Complex,
     ComplexModulus, Sequences, FunctionLimits, Continuity, Derivatives,
     ExtremeValue, MeanValue, ParamContinuity; Reals Axioms, Derived, Ring,
     Order, Inequalities, Abs, AbsTriangle, Dist, MinMax; Numbers Linarith;
@@ -37,84 +36,13 @@ From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import CRingTactic.
 From Quince.Analysis Require Import Sequences FunctionLimits Continuity Derivatives ExtremeValue
   MeanValue ParamContinuity Complex ComplexModulus.
-From Quince.Complex Require Import CLimit CDerivative.
+From Quince.Complex Require Import CLimit CDerivative CPath.
 From Stdlib Require Import Setoid Morphisms Ring Field.
 Local Open Scope hierarchy_scope.
 
-(** * 1. Limits along a line through [z] *)
+(** * 1. Cauchy–Riemann *)
 
-Lemma near_neq (x0 : R) : near x0 (fun x => x <> x0).
-Proof. apply tr. exists 1. exact (Rlt_0_1, fun _ n _ => n). Qed.
-
-Lemma Cinv_C_of_R (h : R) (n : h <> 0) : / C_of_R h = C_of_R (/ h).
-Proof.
-  assert (e : h * h + 0 * 0 = h * h) by ring_paths.
-  apply path_C; cbn; unfold C_norm_sq; cbn; rewrite e; field_paths; exact (neq_not_Req _ _ n).
-Qed.
-
-(** Along the line [z + d h], for real [h], the quotient by [h] tends to [l d]. *)
-Lemma C_line_limit (f : C -> C) (z l d : C) (nd : d <> 0) (hf : C_derivable_pt_lim f z l)
-  (eps : R) (heps : 0 < eps)
-  : near 0 (fun h : R => Cmod ((f (z + d * C_of_R h) - f z) / C_of_R h - l * d) < eps).
-Proof.
-  pose proof (Cmod_pos d nd) as Pd.
-  refine (Trunc_rec _ (hf (eps / Cmod d) (Rdiv_pos _ _ heps Pd))). intros [r [Hr H]].
-  apply tr. exists (r / Cmod d). refine (Rdiv_pos _ _ Hr Pd, fun h n Hh => _).
-  assert (nh : C_of_R h <> 0) by (intro p; exact (n (ap Re p))).
-  assert (nw := C_mult_neq_0 d (C_of_R h) nd nh).
-  assert (mw : Cmod (d * C_of_R h - 0) < r).
-  { assert (e0 : d * C_of_R h - 0 = d * C_of_R h) by cring_paths.
-    assert (e1 : Rabs (h - 0) = Rabs h) by (apply ap; ring_paths).
-    unfold Rdist in Hh. rewrite e1 in Hh.
-    rewrite e0, Cmod_mult, Cmod_C_of_R.
-    assert (e2 : Cmod d * (r / Cmod d) = r) by field_lra.
-    exact (Rlt_rewrite_r e2 (Rmult_lt_compat_l _ _ _ Pd Hh)). }
-  pose proof (H _ nw mw) as Q. cbn beta in Q.
-  assert (e : (f (z + d * C_of_R h) - f z) / C_of_R h - l * d
-              = ((f (z + d * C_of_R h) - f z) / (d * C_of_R h) - l) * d).
-  { rewrite (Cinv_mult _ _ nd nh).
-    transitivity ((f (z + d * C_of_R h) - f z) * / C_of_R h * (d * / d) - l * d).
-    - rewrite (decfield_mult_inv d nd). cring_paths.
-    - cring_paths. }
-  rewrite e, Cmod_mult.
-  assert (e3 : eps / Cmod d * Cmod d = eps) by field_lra.
-  exact (Rlt_rewrite_r e3 (Rmult_lt_compat_r _ _ _ Pd Q)).
-Qed.
-
-Lemma C_line_Re (f : C -> C) (z l d : C) (nd : d <> 0) (hf : C_derivable_pt_lim f z l)
-  : limit_pt (fun h => (Re (f (z + d * C_of_R h)) - Re (f z)) / h) 0 (Re (l * d)).
-Proof.
-  intros eps heps.
-  refine (near_mono _ _ _ (fun h H => _)
-            (near_and _ _ _ (near_neq 0) (C_line_limit f z l d nd hf eps heps))).
-  destruct H as [n H]. cbn beta in H. unfold Rdist.
-  refine (Rle_lt_trans _ _ _ _ H).
-  rewrite (Cinv_C_of_R h n).
-  refine (Rle_rewrite_l (y := Cmod _) (ap Rabs _) (Rabs_Re_le _)).
-  cbn. ring_paths.
-Qed.
-
-Lemma C_line_Im (f : C -> C) (z l d : C) (nd : d <> 0) (hf : C_derivable_pt_lim f z l)
-  : limit_pt (fun h => (Im (f (z + d * C_of_R h)) - Im (f z)) / h) 0 (Im (l * d)).
-Proof.
-  intros eps heps.
-  refine (near_mono _ _ _ (fun h H => _)
-            (near_and _ _ _ (near_neq 0) (C_line_limit f z l d nd hf eps heps))).
-  destruct H as [n H]. cbn beta in H. unfold Rdist.
-  refine (Rle_lt_trans _ _ _ _ H).
-  rewrite (Cinv_C_of_R h n).
-  refine (Rle_rewrite_l (y := Cmod _) (ap Rabs _) (Rabs_Im_le _)).
-  cbn. ring_paths.
-Qed.
-
-(** * 2. Cauchy–Riemann *)
-
-Lemma C_one_neq_0 : (1 : C) <> 0.
-Proof. intro e. exact (R1_neq_R0 (ap Re e)). Qed.
-
-Lemma Ci_neq_0 : Ci <> 0.
-Proof. intro e. exact (R1_neq_R0 (ap Im e)). Qed.
-
+(** The chain rule along the horizontal and the vertical line through [z]. *)
 Theorem cauchy_riemann (f : C -> C) (z l : C) (h : C_derivable_pt_lim f z l)
   : derivable_pt_lim (fun x => Re (f (Build_C x (Im z)))) (Re z) (Re l)
     * derivable_pt_lim (fun x => Im (f (Build_C x (Im z)))) (Re z) (Im l)
@@ -122,30 +50,22 @@ Theorem cauchy_riemann (f : C -> C) (z l : C) (h : C_derivable_pt_lim f z l)
     * derivable_pt_lim (fun y => Im (f (Build_C (Re z) y))) (Im z) (Re l).
 Proof.
   assert (ez : Build_C (Re z) (Im z) = z) by (apply path_C; reflexivity).
-  assert (ex : forall t : R, Build_C (Re z + t) (Im z) = z + 1 * C_of_R t)
-    by (intro t; apply path_C; cbn; ring_paths).
-  assert (ey : forall t : R, Build_C (Re z) (Im z + t) = z + Ci * C_of_R t)
-    by (intro t; apply path_C; cbn; ring_paths).
-  refine (_, _, _, _).
-  - unfold derivable_pt_lim.
-    refine (limit_value _ _ _ _ _ (limit_ext _ _ _ _ (fun t => _) (C_line_Re f z l 1 C_one_neq_0 h))).
-    + cbn. ring_paths.
-    + cbn beta. rewrite ex, ez. reflexivity.
-  - unfold derivable_pt_lim.
-    refine (limit_value _ _ _ _ _ (limit_ext _ _ _ _ (fun t => _) (C_line_Im f z l 1 C_one_neq_0 h))).
-    + cbn. ring_paths.
-    + cbn beta. rewrite ex, ez. reflexivity.
-  - unfold derivable_pt_lim.
-    refine (limit_value _ _ _ _ _ (limit_ext _ _ _ _ (fun t => _) (C_line_Re f z l Ci Ci_neq_0 h))).
-    + cbn. ring_paths.
-    + cbn beta. rewrite ey, ez. reflexivity.
-  - unfold derivable_pt_lim.
-    refine (limit_value _ _ _ _ _ (limit_ext _ _ _ _ (fun t => _) (C_line_Im f z l Ci Ci_neq_0 h))).
-    + cbn. ring_paths.
-    + cbn beta. rewrite ey, ez. reflexivity.
+  assert (hx : path_deriv (fun s => Build_C s (Im z)) (Re z) 1)
+    by exact (derivable_pt_lim_id _, derivable_pt_lim_const _ _).
+  assert (hy : path_deriv (fun s => Build_C (Re z) s) (Im z) Ci)
+    by exact (derivable_pt_lim_const _ _, derivable_pt_lim_id _).
+  rewrite <- ez in h.
+  destruct (path_deriv_comp f l _ _ _ hx h) as [a b].
+  destruct (path_deriv_comp f l _ _ _ hy h) as [c d].
+  assert (e1 : Re (l * 1) = Re l) by (cbn; ring_paths).
+  assert (e2 : Im (l * 1) = Im l) by (cbn; ring_paths).
+  assert (e3 : Re (l * Ci) = - Im l) by (cbn; ring_paths).
+  assert (e4 : Im (l * Ci) = Re l) by (cbn; ring_paths).
+  rewrite e1 in a. rewrite e2 in b. rewrite e3 in c. rewrite e4 in d.
+  exact (a, b, c, d).
 Qed.
 
-(** * 3. An increment by the mean value theorem *)
+(** * 2. An increment by the mean value theorem *)
 
 Lemma Rdist_add_r (x a : R) : Rdist (x + a) x = Rabs a.
 Proof. unfold Rdist. apply ap. ring_paths. Qed.
@@ -195,7 +115,7 @@ Section Converse.
       rewrite ex. field_paths. exact (neq_not_Req _ _ nz).
   Qed.
 
-  (** * 4. The first-order expansion of a function of two variables *)
+  (** * 3. The first-order expansion of a function of two variables *)
 
   Lemma cont2_expansion (u ux uy : R -> R -> R) (x0 y0 r : R) (hr : 0 < r)
     (hux : forall x y, Rdist x x0 < r -> Rdist y y0 < r
@@ -241,7 +161,7 @@ Section Converse.
     rewrite e4. linarith.
   Qed.
 
-  (** * 5. The converse *)
+  (** * 4. The converse *)
 
   Theorem cauchy_riemann_converse (f : C -> C) (z : C) (r : R) (hr : 0 < r)
     (ux uy vx vy : R -> R -> R)

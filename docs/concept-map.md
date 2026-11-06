@@ -1113,19 +1113,6 @@ None open.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-S25-1, found by the review of section 25 (2026-11-06): a special case
-proved beside the general lemma. `Complex/CauchyRiemann`'s section 1,
-`C_line_limit`, `C_line_Re` and `C_line_Im`, with `near_neq`,
-`Cinv_C_of_R`, `C_one_neq_0` and `Ci_neq_0`, is the chain rule along a
-line, which `Complex/CPath.path_deriv_comp` states for every path; nothing
-outside `cauchy_riemann` uses them. A probe proved `cauchy_riemann`'s
-statement unchanged in about 15 lines, from `path_deriv_comp` at
-`s ↦ Build_C s (Im z)` and `s ↦ Build_C (Re z) s`. Fixing it gains one proof
-of the chain rule and brings the file (310 lines) near or under the
-guideline; only the row's own files build on it so far. Fix: import `CPath`
-in `CauchyRiemann`, which `CPath` does not import, and delete those
-declarations.
-
 S25-2, found by the review of section 25 (2026-11-06): general facts stated
 above the layer that can state them. `Cmod_pos` and `Cmod_inv`
 (`Complex/CLimit`) are about `Analysis/ComplexModulus`'s `Cmod`;
