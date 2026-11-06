@@ -82,18 +82,6 @@ Section Surgery.
     ring_paths.
   Qed.
 
-  Lemma fprepend_plus {k : nat} (t u : fvec (R := R) k)
-    : fprepend 0 (t + u) = fprepend 0 t + fprepend 0 u.
-  Proof.
-    apply path_forall. refine (fskip_cases k fin_zero _ _ _).
-    - change (fprepend (0 : R) (t + u) fin_zero = fprepend (0 : R) t fin_zero + fprepend (0 : R) u fin_zero).
-      rewrite !fprepend_zero. ring_paths.
-    - intro q.
-      change (fprepend (0 : R) (t + u) (fskip k fin_zero q)
-              = fprepend (0 : R) t (fskip k fin_zero q) + fprepend (0 : R) u (fskip k fin_zero q)).
-      rewrite !fprepend_skip. reflexivity.
-  Qed.
-
   Lemma isopenvec_fdrop {k : nat} (W : fvec (R := R) k -> HProp) (oW : IsOpenVec W)
     : IsOpenVec (fun x : fvec (R := R) k.+1 => W (fdrop x)).
   Proof.

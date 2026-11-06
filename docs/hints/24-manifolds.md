@@ -1759,20 +1759,17 @@ since `ψ'` lands in the subtype and needs a value off its domain; a chart not
 meeting the boundary is not an index. `fdrop` and `fprepend 0` are the two
 coordinate changes (`BoundaryChart`).
 
-**Route (c).** At a boundary point the top row of the Jacobian is
-`(λ, 0, …, 0)`: for `j ≠ 0` the entry is a partial along the boundary of a
-function vanishing there; `λ ≥ 0` by a one-sided quotient, since `τ₀ ≤ 0` and
-`τ₀(y) = 0` going in direction `- e₀`. Then `LinearAlgebra/Adjugate.det_cofactor_row`
-gives `det J = λ det J'`. State orientation by `HasHalfJacobian`: for every `J` at
-a point of the domain, `0 < det J`; `hashalfjacobian_of_smooth` gives one and
-`hashalfjacobian_unique` makes the choice harmless. `J'` is the boundary atlas's
-`transition_jacobian`, which `hashalfjacobian_unique` does not reach: it is a
-derivative on an open set of `Rⁿ`, so compare through `rpartial_of_deriv`.
-
-**Obstacle (c).** In dimension `1` Michor's statement needs care: `[0, 1]` has
-no atlas of charts into `x₀ ≤ 0` with positive Jacobians, since the two ends
-need opposite signs. For `n.+1 ≥ 2` a chart can be reflected in another
-coordinate. Say which dimensions `(c)` and Stokes cover.
+**Decisions (c).** `IsOrientedHalfAtlas` quantifies over every Jacobian
+(`HasHalfJacobian`), so an instance needs no choice of one. `det_first_row`
+goes through `alternating_det` on the rows after the first, transposed; no
+permutation is split. `boundary_jacobian_rest` compares by `limit_eq_frequent`
+along the slice, as `transition_jacobian` is a derivative on an open set of
+`Rⁿ`. The theorem holds for every `n`, but for `n = 0` it says nothing
+(`isorientedatlas_dim_zero`): `[0, 1]` has no atlas of charts into `x₀ ≤ 0` with
+positive Jacobians, since the two ends need opposite signs, and the boundary
+points of a `1`-manifold carry no recorded sign. For `n.+1 ≥ 2` a chart can be
+reflected in another coordinate. So Stokes in dimension `1` covers only
+manifolds with such an atlas, not `[0, 1]`.
 
 ## Stokes's theorem on compact oriented manifolds with boundary
 

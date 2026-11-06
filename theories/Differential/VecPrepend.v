@@ -3,7 +3,8 @@
     Differential/ExtDeriv's [ext_deriv] fills first; it is built from
     VecInsert's [fpick] ([fprepend_zero], [fprepend_skip]). A
     multilinear map is linear in that slot,
-    [b (a, v) = Σₗ aₗ b (eₗ, v)] ([multilinear_fprepend]).
+    [b (a, v) = Σₗ aₗ b (eₗ, v)] ([multilinear_fprepend]). Prepending [0]
+    is linear ([fprepend_plus], [fprepend_scalar]).
 
     Original; used by the homotopy operator of the Poincaré lemma
     (Differential/HomotopyOp).
@@ -79,6 +80,30 @@ Section Prepend.
     change (IsModuleHom (R := R) f) in hf.
     rewrite (sum_fin_hom f (modulehom_zero (R := R) f) (modulehom_plus f)).
     apply sum_fin_ext; intro l. rewrite e. exact (modulehom_scalar f (a l) (fbasis n l)).
+  Qed.
+
+  Lemma fprepend_plus {k : nat} (t u : fvec (R := R) k)
+    : fprepend 0 (t + u) = fprepend 0 t + fprepend 0 u.
+  Proof.
+    apply path_forall. refine (fskip_cases k fin_zero _ _ _).
+    - change (fprepend (0 : R) (t + u) fin_zero = fprepend (0 : R) t fin_zero + fprepend (0 : R) u fin_zero).
+      rewrite !fprepend_zero. ring_paths.
+    - intro q.
+      change (fprepend (0 : R) (t + u) (fskip k fin_zero q)
+              = fprepend (0 : R) t (fskip k fin_zero q) + fprepend (0 : R) u (fskip k fin_zero q)).
+      rewrite !fprepend_skip. reflexivity.
+  Qed.
+
+  Lemma fprepend_scalar {k : nat} (c : R) (t : fvec (R := R) k)
+    : fprepend 0 (scalar c t) = scalar c (fprepend 0 t).
+  Proof.
+    apply path_forall. refine (fskip_cases k fin_zero _ _ _).
+    - change (fprepend (0 : R) (scalar c t) fin_zero = c * fprepend (0 : R) t fin_zero).
+      rewrite !fprepend_zero. ring_paths.
+    - intro q.
+      change (fprepend (0 : R) (scalar c t) (fskip k fin_zero q)
+              = c * fprepend (0 : R) t (fskip k fin_zero q)).
+      rewrite !fprepend_skip. reflexivity.
   Qed.
 
 End Prepend.

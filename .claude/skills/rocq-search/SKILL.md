@@ -20,7 +20,10 @@ Which query to use:
 
 - `About name`: the exact statement of one declaration, and the
   library and line where it is declared. Use this in place of reading
-  the lemma's lines.
+  the lemma's lines. Modules are required, not imported, so a Quince
+  name needs its full path (`About Quince.Tensor.AlternatingDet.alternating_det`);
+  a pattern such as `Search (IsMultilinear det)` needs full paths too.
+  `Search "part_of_name"` finds a name without its path.
 - `Search _ inside Quince.Dir.File`: every declaration of one module,
   with its type. This is a module's API.
 - `Search (pattern) inside M1 M2`, `Search "part_of_name"`, or
