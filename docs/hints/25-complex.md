@@ -317,8 +317,10 @@ instead of the series of step 4. Laurent series (c2) also landed that day
 (`Complex/CDiscCompact`, `CZeroOrder`, `CZerosFactor`): its `zeros_factor` gives
 `IsZeroCount`, whose `g` has no zero on an open disc past the circle, unlike the
 statement below, and its hypotheses on the circle hold at every point of modulus
-`r`, since no lemma says each such point is `Ccircle c r t`. What remains here is
-row (d), step 1 of the route.
+`r`, since no lemma says each such point is `Ccircle c r t`. Laurent series (d) landed
+the same day (`Complex/CPrincipalSeries`, `CIsolatedSplit`): `principal_series` integrates the
+series in `1 / (z - p)` by a primitive past its first term, not termwise as step 1 says, and
+`residue_theorem_circle` no longer takes a pole hypothesis. All of this section's rows are present.
 
 **Statements.**
 

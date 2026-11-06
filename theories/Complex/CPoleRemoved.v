@@ -1,6 +1,6 @@
 (** A map with its principal part at [p] taken away ([pole_removed]): it has a
-    derivative at [p], its derivatives elsewhere stay, and its residues and poles
-    at other points are unchanged.
+    derivative at [p], its derivatives elsewhere stay, and its residues at other
+    points are unchanged.
 
     Original; no source, as the step of the induction in
     Complex/CResidueTheorem.
@@ -10,14 +10,13 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Notations DecField Power.
+From Quince.Hierarchy Require Import Notations.
 From Quince.Reals Require Import Axioms Derived Inequalities MinMax.
 From Quince.Numbers Require Import Linarith.
-From Quince.Combinatorics Require Import ListNoDup.
 From Quince.Algebra Require Import CRingTactic.
-From Quince.Analysis Require Import Sequences Pi Complex ComplexModulus ComplexSeries.
-From Quince.Complex Require Import CDerivative CIntegral CPathIntegral CCircle CAnalyticDeriv
-  CLaurent CPrincipalPart CResidue.
+From Quince.Analysis Require Import Sequences Pi Complex ComplexModulus.
+From Quince.Complex Require Import CDerivative CIntegral CPathIntegral CCircle
+  CPrincipalPart CResidue.
 Local Open Scope hierarchy_scope.
 
 Section Removed.
@@ -106,31 +105,5 @@ Section Removed.
   Qed.
 
   (** Another pole stays a pole. *)
-  Lemma pole_removed_pole (f P h : C -> C) (p q a : C) (hP : IsPrincipalPart p P a)
-    (n : q <> p) (hpole : IsPole f q)
-    : IsPole (pole_removed f P h p) q.
-  Proof.
-    destruct hpole as [m [g [g' [r0 [[pr0 hg] he]]]]].
-    pose proof (Cdist_pos q p n) as pd.
-    pose proof (Rmin_pos _ _ pr0 pd) as pm.
-    pose proof (Rmin_l r0 (Cmod (q - p))) as m1.
-    pose proof (Rmin_r r0 (Cmod (q - p))) as m2.
-    set (rho := Rmin r0 (Cmod (q - p))) in *.
-    assert (away : forall z, Cdisc q rho z -> z <> p).
-    { intros z dz. unfold Cdisc in dz. exact (Cball_neq q p z (Rlt_le_trans _ _ _ dz m2)). }
-    assert (dG : forall z, Cmod (z - q) < rho
-                 -> {l : C & C_derivable_pt_lim (fun w => g w - P w * npow (w - q) m) z l}).
-    { intros z dz.
-      destruct (fst (fst hP) z (away z dz)) as [l hl].
-      exact (_; C_derivable_pt_lim_minus _ _ z _ _ (hg z (Rlt_le_trans _ _ _ dz m1))
-                  (C_derivable_pt_lim_mult _ _ z _ _ hl (C_derivable_npow_sub q m z))). }
-    destruct (C_disc_values q rho _ dG) as [G' hG'].
-    refine (m; (fun w => g w - P w * npow (w - q) m; (G'; (rho; ((pm, hG'), fun z dz nz => _))))).
-    rewrite (pole_removed_off _ _ _ _ _ (away z dz)),
-      (he z (Rlt_le_trans _ _ _ dz m1) nz).
-    pose proof (decfield_inv_l _ (Cnpow_neq_0 _ (C_sub_neq z q nz) m)) as ei.
-    set (X := npow (z - q) m) in *.
-    transitivity (g z / X - P z * (/ X * X)); [rewrite ei; cring_paths | cring_paths].
-  Qed.
 
 End Removed.

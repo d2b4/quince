@@ -372,12 +372,14 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Complex/CPrincipalPart.v` | original over `Complex/CLaurent`; Beck 9.2.1's coefficient as a principal part's integral, and the split of a pole by induction on its order |
 | `theories/Complex/CResidue.v` | original over `Complex/CPrincipalPart`; residues as integrals around small circles, following Beck 8.3.9 and 9.2.1, and poles |
 | `theories/Complex/CPoleRemoved.v` | original over `Complex/CResidue`; a principal part subtracted; no source |
-| `theories/Complex/CResidueTheorem.v` | original over `Complex/CPoleRemoved`; Beck 9.2.2 on a circle for poles, by induction on the list of poles |
+| `theories/Complex/CResidueTheorem.v` | original over `Complex/CPoleRemoved`, `CIsolatedSplit`; Beck 9.2.2 on a circle, by induction on the list of singularities |
 | `theories/Complex/CArgument.v` | original over `Complex/CResidue`; Beck 9.3.2 on a circle, for a given factorization with zeros listed by repetition |
 | `theories/Complex/CRouche.v` | original over `Complex/CArgument`; Beck 9.3.3 on a circle, a primitive of `1 / w` on the disc about `1` in place of `Log` |
 | `theories/Complex/CDiscCompact.v` | original over `Topology/CompactProduct`, `CompactInterval`; a closed disc in `C` through `R * R`; no source |
 | `theories/Complex/CZeroOrder.v` | original over `Complex/CIdentityDisc`; the factorization in Beck 9.3.2's proof, by slopes, with the coefficients integrals of holomorphic functions |
 | `theories/Complex/CZerosFactor.v` | original over `Complex/CDiscCompact`, `CZeroOrder`, `CRouche`; Beck 9.3.2 and 9.3.3 for a count that exists; Beck's Example 9.3.4 |
+| `theories/Complex/CPrincipalSeries.v` | original over `Complex/CPowerDerivative`, `CPrincipalPart`; Beck 9.2.1 for the coefficient; integrals by a primitive past the first term |
+| `theories/Complex/CIsolatedSplit.v` | original over `Complex/CLaurent`, `CPrincipalSeries`, `CResidue`; Beck 9.2.1 and the proof of 9.2.2; `exp (1 / (z - p))` as the example |
 | `theories/Complex/CPsIdentity.v` | original over `Complex/CPowerDerivative`, `CAnalyticDeriv`; the coefficient case of Beck 8.2.1's proof, one coefficient at a time, and uniqueness of the coefficients |
 | `theories/Complex/CLiouville.v` | original over `Complex/CCoefficient`, `CAnalytic`, `CPsIdentity`; Beck 5.3.4, through the coefficients instead of `f'` |
 | `theories/Analysis/IntegralPositive.v` | original over `Analysis/IntegralLinear`, `IntegralAdditive`; a continuous nonnegative function with integral zero vanishes |
