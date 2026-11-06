@@ -199,6 +199,10 @@ one section by these rules ([reviewing.md](reviewing.md)).
   `integral_plus`: `pose proof` keeps the redex, instance search does not
   see through it, and the `IsIntegrable` arguments stay as goals. `cbn beta
   in ia, ib` (2026-11-05).
+- `Search` and `About` print `HasTrChoice 0 nat` as `Projective.HasOChoice
+  (Core.Tr 0) nat`, so a grep of their output for `HasTrChoice` calls the
+  hypothesis unused: look for `HasOChoice`, and confirm by compiling a scratch
+  copy without it (2026-11-06).
 
 ## Universes: diagnosis and sections
 
@@ -283,10 +287,7 @@ one section by these rules ([reviewing.md](reviewing.md)).
   on `Fin n -> R` that a measure is pushed along goes through
   `measurable_vec_map_change`, or an invariance theorem relates two strictly
   ordered instances (`measurable_into_vec` puts its source above its
-  target). A map measurable through the product σ-algebra on `(Fin n -> R) *
-  R` also fixes the Borel universe of its preimages to `R`'s: sum
-  coordinates over one source instead, `measurable_sum_fin_real`
-  (2026-11-05).
+  target) (2026-11-05).
 - `IsMeasurableMap` on `fvec n` rejected for "the same" instance, "Could not
   find an instance", "cannot unify is_measurable@{..}", `IsMeasure
   (lebesgue_vec n)` not found: pass every measurability of a map on `fvec n`
@@ -319,11 +320,14 @@ one section by these rules ([reviewing.md](reviewing.md)).
   `measurable_snd`, `measurable_compose` and `measurable_real_mult`, not
   through `vec_snoc`. Prove the successor case first (`2:{ … }`): the base
   case's lemmas fix the universes otherwise (2026-11-02).
-- A map `y ↦ Π_{i<n} fᵢ(yᵢ)` on `Fin n -> R` measurable by induction through
-  `vec_init`, or through `measurable_real_plus` on `Fin n -> R`, fixes the
-  vector σ-algebra apart from `lebesgue_vec`'s. Use a product or sum over
-  `Fin n` of maps on `R` composed with `measurable_vec_coord`, as
-  `measurable_prod_fin_real` and `measurable_linear_form` do (2026-11-02).
+- A map `y ↦ Π_{i<n} fᵢ(yᵢ)` or a sum of coordinates on `Fin n -> R`,
+  measurable by induction through `vec_init`, through `measurable_real_plus`
+  on `Fin n -> R`, or through the product σ-algebra on `(Fin n -> R) * R`:
+  each fixes the vector σ-algebra apart from `lebesgue_vec`'s, and the last
+  also fixes the Borel universe of its preimages to `R`'s. Use a product or
+  sum over `Fin n` of maps on `R` composed with `measurable_vec_coord`, all
+  over one source, as `measurable_prod_fin_real`, `measurable_sum_fin_real`
+  and `measurable_linear_form` do (2026-11-05).
 - `lintegral_pushforward` or `lintegral_scale` on the section measures `t ↦
   λⁿ(E_t)`, in a proof also using `lebesgue_vec_sections`: they are
   measurable (`measurable_section_measure_r`) only below the product's
@@ -355,19 +359,18 @@ one section by these rules ([reviewing.md](reviewing.md)).
 - `measurable_select`, "Unable to unify" on two `Build_HProp (... = d)`,
   with levels from `measurable_fin_argmax`: pass `measurable_iff _ _
   (measurable_fin_argmax ...) (fun x => (idmap, idmap))` (2026-11-04).
-- `measurable_real_const` or `independent_product`, "universe
-  inconsistency", on measurability for a generated σ-algebra proved inside a
-  proof, by `assert` or `set (G := measurable_generated ...)`. State it as
-  lemmas of their own, prove the constant by `measurable_iff` with
+- `measurable_real_const` or `independent_product`, "universe inconsistency",
+  on measurability for a generated σ-algebra `G` (`measurable_generated`)
+  proved inside a proof, by `assert` or `set (G := ...)`, or at `X`'s
+  σ-algebra in a section over `G`, where a fact derived through a map
+  measurable for `G` puts the events of `R` above `G`'s universe. State it
+  as lemmas of their own, prove the constant by `measurable_iff` with
   `measurable_top` and `measurable_bot`, and give the identity as
-  `borel_continuous_R (fun y => y)` in a `simple refine` hole (2026-11-04).
-- A section over `G = measurable_generated (block_event z m)`, "Universe
-  inconsistency" at `X`'s σ-algebra: a fact derived through a map measurable
-  for `G` puts the events of `R` above `G`'s universe. Show a preimage is in
-  `G` set by set, and take `X`-measurability as its own hypothesis. `exact
-  _` there can give `IsMeasurableMap (fun x => Rmax 0 (r - emp x))` at the
-  wrong universe; `measurable_real_max _ _ (IsMeasurableMap1 :=
-  measurable_real_plus _ _)` is accepted (2026-11-05).
+  `borel_continuous_R (fun y => y)` in a `simple refine` hole. In the section
+  show a preimage is in `G` set by set, and take `X`-measurability as its own
+  hypothesis; `exact _` there can give `IsMeasurableMap (fun x => Rmax 0 (r -
+  emp x))` at the wrong universe, and `measurable_real_max _ _
+  (IsMeasurableMap1 := measurable_real_plus _ _)` is accepted (2026-11-05).
 - `cond_exp mu G sG sub` with `G` generated and shown inside `X`'s by
   `generated_least`, "Cannot enforce u = v": the `Lp` is at a lifted
   instance and `lp_class` of an `LpFun` on `X` does not typecheck. Abstract
@@ -378,39 +381,37 @@ one section by these rules ([reviewing.md](reviewing.md)).
   proved equal with `measure_unique_pi`, which reads the generated σ-algebra
   a universe up: use `measure_unique_choice` under `HasTrChoice 0 nat`
   (2026-10-31).
-- `freeze`, or a uniqueness through `prod_measure_unique`, on a `Y` reached
-  through a generated σ-algebra (`measurable_into_seq`, `measurable_pair`),
-  which sits one universe above where the induction lands. Run the
+- `freeze`, or a uniqueness through `prod_measure_unique`, "universe
+  inconsistency", on a `Y` reached through a generated σ-algebra
+  (`measurable_into_seq`, `measurable_pair`), which sits one universe above
+  where the induction lands, or on a past `W` measured for a generated
+  σ-algebra while `φ ∘ (W, f j)` is measured for `X`'s own. Run the
   uniqueness on the intersection of the two, `prod_measure_unique_sub` as in
-  `Freezing.law_measurable`, and integrate with `fubini_l` only
-  (2026-10-23).
-- Beside `freeze` on a past `W` measured for a generated σ-algebra,
-  measuring `φ ∘ (W, f j)` for `X`'s own σ-algebra, "universe
-  inconsistency": take integrability from an equal function measured another
-  way, and to compare two integrals freeze their nonnegative difference and
-  use `expectation_nonneg`, which needs no measurability (2026-10-23).
+  `Freezing.law_measurable`, and integrate with `fubini_l` only. Take
+  integrability from an equal function measured another way, and to compare
+  two integrals freeze their nonnegative difference and use
+  `expectation_nonneg`, which needs no measurability (2026-10-23).
 - `measurable_param_integral`, a measure used only to run Fubini, still sets
   universes: the law of a map from `X` as first factor ties that σ-algebra
   to `X`'s. The conclusion does not mention the measure, so pass a point
   mass, `pmeasure (dirac y0)`. Route composites through one shape, as a `g`
   on sequences composed from `X` and from a product set cannot be both
   (2026-10-23).
-- One `IsMeasurableMap fX` on `R` for both a dilation (`lintegral_undilate`)
-  and Tonelli with `(v, w) ↦ fX (v * w)`, "Could not find an instance for
-  IsMeasurableMap fX" or "Cannot enforce u <= v because v < u": the two
-  close a cycle. So does a Borel `B` read through `measurable_snd`. Take the
-  composite measurable as its own hypothesis, read `B` through `x ↦ 1 * x`,
-  and state the two steps as lemmas outside the section (2026-11-04).
+- A dilation of the `[0, ∞]` integral, "Could not find an instance for
+  IsMeasurableMap fX", "Cannot enforce u <= v because v < u", or identical
+  printed types later on: `∫ g(c x) dx = |c⁻¹| ∫ g` puts the left integral's
+  σ-algebra strictly below the right's, and
+  `IntegralDilate.lintegral_undilate`, `∫ g = |c| ∫ g(c x) dx`, is the form
+  the density files accept. One `IsMeasurableMap fX` on `R` for both
+  `lintegral_undilate` and Tonelli with `(v, w) ↦ fX (v * w)` closes a cycle,
+  and so does a Borel `B` read through `measurable_snd`: take the composite
+  measurable as its own hypothesis, read `B` through `x ↦ 1 * x`, and state
+  the two steps as lemmas outside the section (2026-11-05).
 - `quotient_density`'s law for the denominator refusing `gamma_law_div`'s
   law of `Y/c`, "Unable to unify" on `with_density` and `gamma_dens`, in
   every context tried: the clash is in the two lemmas' constraints. Rescale
   only the numerator, `(Y₁/m)/(Y₂/n) = (Y₁/(m/n))/Y₂`, which holds
   everywhere since `/0 = 0` (2026-11-04).
-- A dilation of the `[0, ∞]` integral at the wrong side: `∫ g(c x) dx =
-  |c⁻¹| ∫ g` puts the left integral's σ-algebra strictly below the right's,
-  and the failure appears later with identical printed types.
-  `IntegralDilate.lintegral_undilate`, `∫ g = |c| ∫ g(c x) dx`, is the form
-  the density files accept (2026-11-05).
 - `matrix_apply A x` has type `fvec n`, and a σ-algebra on `Fin n -> R` is
   not found for it: annotate `(fun x : Fin n -> R => (matrix_apply A x : Fin
   n -> R))` (2026-10-24).

@@ -1107,7 +1107,66 @@ are under [literature/](literature/README.md).
 
 ## Open foundation gaps, taken after defects and before new nodes
 
-None open.
+**S26-1.** General lemmas sit in `Fourier/` files, and two files load measure theory for
+them. Scratch copies of `Periodic` and `FejerKernel` without `CircleMeasure` compile with
+`two_pi_pos`, and for `FejerKernel` also `continuity_pt_cos_freq`, given as stubs, so 89 and
+80 of the modules they load, those files' closures being 218, serve one or two lemmas.
+`PeriodicExtend` uses `CircleMeasure` only for `two_pi_pos` too. The others stranded:
+`continuity_pt_sin_freq` (`CircleMeasure`), `continuity_pt_sum_range` (`FejerKernel`),
+`inv_sqrt_pos` (`TrigSystem`), `inv_sqrt_mul` (`PartialSums`), `lp_norm_square` and
+`ae_ne_point` (`CircleDense`), `measurable_of_continuity_pt` (`CircleMeasure`), whose body
+`Measure/LebesgueContinuous`, `IntegralDilate`, `BoxContinuous` and
+`Learning/ETCDecomposition`, `UCBDecomposition` each write out. What it costs: a change in
+`Measure/` rebuilds the kernels and the Riemann integrals over a period, which cannot be
+affected; a later file needing one of these must import a Fourier file or prove it again;
+Fourier series (c) builds on these files. Fix, in one batch: move each to `Analysis/Pi`,
+`TrigBounds`, `Continuity` or `Sqrt`, or `Measure/MeasurableReal`, `L2Inner` or a file holding
+`lebesgue`, all inside the layer table; drop `CircleMeasure` from `Periodic`, `PeriodicExtend`
+and `FejerKernel`; use `measurable_of_continuity_pt` at those five sites where the universes
+allow (`borel_continuous_R`'s entries in [pitfalls.md](process/pitfalls.md)). A low file
+changes, so run `dune build -j3` first under a memory cap.
+
+**S26-2.** `FejerKernel` proves `sum_range` lemmas that `Hierarchy/RangeSum` has or nearly
+has. `sum_range_congr_R` is `fold_range_ext`, with the hypothesis on every `k`, and so is
+`Learning/GhostSigns.sum_range_congr_lt`, for `R` only. `sum_range_of_zero` is `sum_range_zeros`,
+and `Analysis/DiscreteGronwall` (line 124) and `DeepLearning/StageResidual` (line 101) prove it
+again inside proofs. `sum_range_one` is `sum_range_const` with `INR_of_nat`.
+`sum_range_succ_r`, which is `reflexivity`, is also `LinearAlgebra/Orthonormal`'s local
+`sum_succ`, and `Complex/CPolySum` and `CPowerDerivative` assert it inside proofs. What fixing
+it gains: one name each; `FejerIntegral`, `PartialSums` and `Parseval` use these, and (c) would
+too. Fix, in one batch: add
+`sum_range_succ` and `sum_range_ext` to `RangeSum` for any `A`, replace every copy above, delete
+them. `RangeSum` is low, so run `dune build -j3` first under a memory cap; or, if `rewrite` accepts
+them, use `fold_range_succ` and `fold_range_ext` and leave `RangeSum` alone.
+
+**S26-3.** Four files over the line guideline split by subject, each along its own section
+headings. `PartialSums` (328 lines): the product sum `trig_kernel_sum`, the convolutions, and the
+mean as a polynomial with `pad_coef`, which `Parseval`'s `pad_coef_sum_ge` belongs beside.
+`FejerKernel` (322): closed forms; then non-negative, even, periodic, continuous. `TrigSystem`
+(280): the codes and functions; then orthonormality and the classes. `CircleMeasure` (258): the
+measure; then the integrals of `cos` and `sin`, 134 lines. What it costs: a later file loads
+all of one to use a part of it. Fix, in one batch, after S26-1, which moves some of their lemmas: split the four, statements unchanged, and
+import the parts each file uses.
+
+**S26-4.** The trigonometric polynomial has a name, `trig_sum` (`Parseval`), that comes after
+the files that need it. `fourier_partial`'s body, `fejer_mean_trig`, `trig_poly_dense` and
+`continuity_pt_trig_sum` spell out `sum_range (fun n => a n * trig n x) M`, and
+`fourier_partial_l2` holds only because the two unfold to one term. What fixing it gains: one form for the next nodes,
+`(c)`'s partial sums among them. Fix, in one batch: move `trig_sum`, with `islp_trig_sum` and
+`continuity_pt_trig_sum` restated on it, to `TrigSystem`, or its part after S26-3; define
+`fourier_partial` by it; restate `fejer_mean_trig` and `trig_poly_dense`, which unfold to the same
+terms.
+
+**S26-5.** Section hypotheses in `Fourier/PartialSums` no declaration uses: `Univalence` and
+`HasTrChoice 0 nat` in section `Kernel`, `HasTrChoice 0 nat` in `Polynomial` and `Examples`. A scratch
+copy without them compiles. A reader takes those lemmas to need a choice principle they do not. Fix,
+in one batch: delete them, and any left in the same way by S26-3's split.
+
+**S26-6.** The preamble of [hints/26-fourier.md](hints/26-fourier.md) says "Quince has no density of
+continuous functions in `Lᵖ`" and that several nodes wait on it. `Measure/ContinuousDense` holds
+it (`continuous_dense_lp`, `continuous_dense_lp_interval`), and `Fourier/CircleDense` uses it, as the
+same preamble says further down. What it costs: a session planning Fourier transform (a) takes it as
+blocked. Fix, in one batch: rewrite those sentences to say what landed.
 
 ## Known defects, in the order the process takes them
 
