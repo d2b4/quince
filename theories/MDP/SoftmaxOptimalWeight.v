@@ -54,8 +54,6 @@ From Quince.MDP Require Import Pmf Mdp BellmanOptimal StochasticPolicy SoftmaxPo
   SoftmaxRuleWeight SoftmaxOptimalSet BanditLists.
 Local Open Scope hierarchy_scope.
 
-#[local] Existing Instance Monoid.iscommutativemonoid_isabgroup | 0.
-
 Section OptimalWeight.
 
   Context `{Funext} `{ExcludedMiddle} {X : Type} `{Finite X} {A : X -> Type}

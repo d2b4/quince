@@ -40,9 +40,6 @@ From Quince.Differential Require Import Forms ExtDeriv.
 
 Local Open Scope hierarchy_scope.
 
-#[local] Hint Extern 0 (@IsCommutativeMonoid R _ _) =>
-  exact (@iscommutativemonoid_isabgroup R _ _ _ ring_plus_group) : typeclass_instances.
-
 (** * 1. Products, sums and partials *)
 
 Section Sums.

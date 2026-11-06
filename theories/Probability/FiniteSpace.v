@@ -36,8 +36,10 @@ Local Open Scope hierarchy_scope.
 
 (** * 1. Sums of reals over a finite type *)
 
+(** The monoid [Reals/Axioms]' hint gives, as an instance, for a term whose
+    operations are not yet known, as in [rewrite <- fsum_zero]. *)
 #[export] Instance R_plus_commonoid : IsCommutativeMonoid (A := R) plus zero
-  := semiring_plus_monoid (IsSemiRing := issemiring_isring (A := R)).
+  := @iscommutativemonoid_isabgroup R _ _ _ ring_plus_group.
 
 (** The ring laws of these sums, such as a constant factor coming out,
     are Combinatorics/FiniteSumRing's at [R]. *)

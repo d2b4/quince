@@ -47,9 +47,6 @@ From Quince.Differential Require Import CkOn SmoothOn SmoothLocal SmoothSum Form
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
-#[local] Hint Extern 0 (@IsCommutativeMonoid R _ _) =>
-  exact (@iscommutativemonoid_isabgroup R _ _ _ ring_plus_group) : typeclass_instances.
-
 (** * 1. The family of partials of a smooth form *)
 
 Section FormFamily.

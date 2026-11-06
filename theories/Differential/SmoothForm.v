@@ -64,7 +64,10 @@ Proof.
   refine (issmoothon_ext U (fun y => fsum (fun g : Fin k -> Fin m =>
             (prod_fin k (fun a => c y a (g a))) * w (tau y) (fun a => fbasis m (g a)))) _ _ _).
   - intros y hy.
-    exact (multilinear_expand (IsMultilinear0 := fst (hw _ (htau y hy))) (w (tau y)) (c y))^.
+    refine (_ @ (multilinear_expand (IsMultilinear0 := fst (hw _ (htau y hy))) (w (tau y)) (c y))^).
+    match goal with |- @fsum _ _ _ ?i _ _ _ = @fsum _ _ _ ?j _ _ _ =>
+      assert (pij : i = j) by apply path_ishprop; destruct pij end.
+    reflexivity.
   - refine (issmoothon_fsum U oU _ _). intro g.
     refine (issmoothon_mult U oU _ _ (issmoothon_prod_fin U oU _ (fun a => hc a (g a))) _).
     exact (issmoothon_compose U oU V oV tau _ htau stau (hs g)).

@@ -77,17 +77,20 @@ one section by these rules ([reviewing.md](reviewing.md)).
   e / 2 = e / 2 + e`: `field_paths` (2026-10-24).
 - `ring_paths`, `field_paths`, `rewrite` ("Found no subterm"), `refine`,
   `reflexivity`, `fsum_ext` ("Unable to unify"), on sums that print alike:
-  `fsum` carries different `IsCommutativeMonoid` instance terms, as through
-  `iscommutativemonoid_isabgroup`, `R_plus_commonoid`, `lmodule_group` (`R`
-  a module over itself, with `Algebra/Module` imported) or
-  `iscommutativemonoid_abgroup`. `rewrite fsum_mult_l` is the usual case. If
-  convertible, `set (s := fsum x)` folds both, since `set` matches up to
-  conversion, and `Rle_trans _ _ _ (Rle_of_eq _ _ (lemma …)) _` replaces
-  `rewrite`. If not, the instance is a proposition: match both `@fsum _ _ _
-  ?i _ _ _` and `destruct (path_ishprop i j)`. To prevent it, before the
-  definitions: `#[local] Hint Extern 0 (@IsCommutativeMonoid R _ _) => exact
-  (@iscommutativemonoid_isabgroup R _ _ _ ring_plus_group) :
-  typeclass_instances.` (2026-11-05).
+  `fsum` carries different `IsCommutativeMonoid` instance terms. Search over
+  `R` gives `iscommutativemonoid_isabgroup` (`Reals/Axioms`' hint at priority
+  0), so a sum written over `R` meets `fsum_mult_l` and the other ring lemmas
+  of `Combinatorics/FiniteSumRing` as one atom. A lemma over a module, such as
+  `multilinear_expand` at `N := R`, carries `iscommutativemonoid_abgroup`. The
+  instance is a proposition: match both `@fsum _ _ _ ?i _ _ _` and `destruct
+  (path_ishprop i j)`. If convertible, `set (s := fsum x)` also folds both,
+  since `set` matches up to conversion, and `Rle_trans _ _ _ (Rle_of_eq _ _
+  (lemma …)) _` replaces `rewrite` (2026-11-06).
+- `rewrite <- (fsum_zero (X := X))`, "Could not find an instance", `?H : Plus
+  R`: the operations are unknown when search runs, so `Reals/Axioms`' hint does
+  not match, even with `(A := R)`. Import `Probability/FiniteSpace`, whose
+  `R_plus_commonoid` unifies with them, or `refine (transport (fun z => z ≤ _)
+  (fsum_zero (A := R) (X := X)) _)` (2026-11-06).
 - `field_lra` by `assert ... by field_lra`, "Proof is not complete", on
   `eps / 2 * m * / m = eps / 2` with `0 < m` in context: state the identity
   over variables, `forall k m : R, 0 < m -> k * m * / m = k`, and apply it

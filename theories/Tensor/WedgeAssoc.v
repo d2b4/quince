@@ -44,10 +44,6 @@ From Stdlib Require Import Setoid Morphisms Ring Field.
 
 Local Open Scope hierarchy_scope.
 
-(** Sums of reals use the ring's commutative monoid, as in [Wedge]. *)
-#[local] Hint Extern 0 (@IsCommutativeMonoid R _ _) =>
-  exact (@iscommutativemonoid_isabgroup R _ _ _ ring_plus_group) : typeclass_instances.
-
 (** [ring_paths] compares its atoms syntactically, and the factors here
     differ in hidden [Fin] indices ([nat_add l k] against [l + k]); the
     regroupings are stated once and applied up to conversion. *)

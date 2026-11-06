@@ -41,8 +41,6 @@ From Quince.MDP Require Import Pmf Mdp BellmanResidual StochasticPolicy SoftmaxP
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
-#[local] Existing Instance Monoid.iscommutativemonoid_isabgroup | 0.
-
 (** * 1. One step of policy gradient *)
 
 Section Step.

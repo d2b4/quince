@@ -47,8 +47,6 @@ From Quince.MDP Require Import Pmf PmfExpectation Mdp BellmanPolicy BellmanOptim
   BellmanResidual PerformanceDifference StochasticPolicy.
 Local Open Scope hierarchy_scope.
 
-#[local] Existing Instance Monoid.iscommutativemonoid_isabgroup | 0.
-
 Section PolicyGradient.
 
   Context `{Funext} {X : Type} `{Finite X} {A : X -> Type} (t : forall s, A s -> Pmf X)

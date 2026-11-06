@@ -55,8 +55,6 @@ From Quince.MDP Require Import Pmf PmfExpectation Mdp BellmanPolicy BellmanOptim
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
-#[local] Existing Instance Monoid.iscommutativemonoid_isabgroup | 0.
-
 (** * 1. The gap to a deterministic policy *)
 
 Section Domination.

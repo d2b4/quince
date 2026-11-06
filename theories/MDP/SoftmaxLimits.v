@@ -47,8 +47,6 @@ From Quince.MDP Require Import Pmf Mdp StochasticPolicy SoftmaxPolicy SoftmaxDir
   SoftmaxStep SoftmaxRate SoftmaxImprove.
 Local Open Scope hierarchy_scope.
 
-#[local] Existing Instance Monoid.iscommutativemonoid_isabgroup | 0.
-
 Section Limits.
 
   Context `{Funext} `{ExcludedMiddle} {X : Type} `{Finite X} {A : X -> Type}

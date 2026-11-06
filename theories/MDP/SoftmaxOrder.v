@@ -47,8 +47,6 @@ From Quince.MDP Require Import Pmf Mdp StochasticPolicy SoftmaxPolicy SoftmaxGra
   SoftmaxStep SoftmaxRate SoftmaxImprove SoftmaxLimits SoftmaxScores SoftmaxTrail.
 Local Open Scope hierarchy_scope.
 
-#[local] Existing Instance Monoid.iscommutativemonoid_isabgroup | 0.
-
 (** A sign fact of products, which [linarith] does not prove. *)
 Lemma mult_nonneg_nonpos (u v : R) (hu : 0 ≤ u) (hv : v ≤ 0) : u * v ≤ 0.
 Proof.

@@ -56,7 +56,10 @@ maintain status columns. Pitfalls met while proving are in
   modulo `11` by `idpath` and takes over 3 GB to check, the rest of the
   file under 200 MB; a `make verify` at `-j8` beside other builds was
   killed (signal KILL) while compiling it, and passed when rerun.
-  Compute it with `vm_compute` or a smaller prime.
+  Compute it with `vm_compute` or a smaller prime. On 2026-11-06 three large
+  rebuilds, one at `-j8` and two at `-j4`, were again killed (signal KILL; dune
+  did not name the compile, so Wilson is not confirmed as the cause) and
+  those at `-j2` and `-j3` passed.
 - 2026-10-21: measure and probability universes, two traps still
   worked around (known defect S6-16, fixed 2026-10-21, left them). The
   product σ-algebra's `swap_pair` puts the source's σ-algebra a
@@ -140,15 +143,6 @@ maintain status columns. Pitfalls met while proving are in
   Categories' `Wild*` files, whose classes (`Hom`, `CatId`,
   `CatComp`) differ from upstream's `IsGraph` and `Is01Cat`, and is
   better its own row, as Colimits of diagrams (d) is.
-- 2026-10-23: `ring_paths` compares atoms syntactically, so two sums
-  of reals whose monoid instances differ (the abelian group's,
-  `Monoid.iscommutativemonoid_isabgroup`, which Combinatorics/
-  FiniteSumRing's lemmas carry, and the semiring's, which
-  `Reals/Axioms`' `Hint Extern 100` supplies) are two atoms although
-  convertible: "not a valid ring equation". `set` on the sum merges
-  them; the MDP/ policy-gradient files instead declare the group's
-  instance locally at priority 0 (fix of S16-6). Reading atoms up to
-  instance conversion in `Algebra/CRingTactic` would remove both.
 - 2026-10-23: a port that splits an upstream section over several files
   turns the section's `Context` classes (`Univalence`, `PropResizing`)
   into implicit arguments of the earlier files' definitions, and

@@ -49,8 +49,6 @@ From Quince.MDP Require Import Pmf Mdp BellmanPolicy BellmanOptimal StochasticPo
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
-#[local] Existing Instance Monoid.iscommutativemonoid_isabgroup | 0.
-
 (** * 1. The pseudo-rate *)
 
 Section PseudoRate.

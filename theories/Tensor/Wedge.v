@@ -45,13 +45,6 @@ From Stdlib Require Import Setoid Morphisms Ring Field.
 
 Local Open Scope hierarchy_scope.
 
-(** Sums of reals here use the commutative monoid of the ring [R], the
-    instance [fsum_mult_l] states its sums with; without this hint the
-    search finds the one through [R] as a module over itself, and the
-    two do not unify. *)
-#[local] Hint Extern 0 (@IsCommutativeMonoid R _ _) =>
-  exact (@iscommutativemonoid_isabgroup R _ _ _ ring_plus_group) : typeclass_instances.
-
 (** * 1. The wedge of two maps on families *)
 
 Section WedgeAlt.

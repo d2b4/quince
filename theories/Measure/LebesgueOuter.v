@@ -43,9 +43,6 @@ From Quince.Measure Require Import IntervalLength OuterMeasure ExtendedReal Exte
 
 Local Open Scope hierarchy_scope.
 
-#[local] Instance iscommutativemonoid_plus_lebesgue : IsCommutativeMonoid (A := R) plus zero
-  := semiring_plus_monoid (IsSemiRing := issemiring_isring (A := R)).
-
 (** * 1. Finite values and outer bounds *)
 
 Definition ennreal_finite (a : ennreal) (y : R) (hy : 0 ≤ y) (p : a ≤ fin y hy)

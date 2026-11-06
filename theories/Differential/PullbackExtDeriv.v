@@ -60,9 +60,6 @@ Local Ltac fsum_instance :=
   match goal with |- @fsum _ _ _ ?i _ _ _ = @fsum _ _ _ ?j _ _ _ =>
     assert (pij : i = j) by apply path_ishprop; destruct pij end.
 
-#[local] Hint Extern 0 (@IsCommutativeMonoid R _ _) =>
-  exact (@iscommutativemonoid_isabgroup R _ _ _ ring_plus_group) : typeclass_instances.
-
 (** * 1. The partials of a pullback *)
 
 Section PullbackPartials.

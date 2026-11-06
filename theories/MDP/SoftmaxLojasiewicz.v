@@ -45,8 +45,6 @@ From Quince.MDP Require Import Pmf PmfExpectation Mdp BellmanPolicy BellmanOptim
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
-#[local] Existing Instance Monoid.iscommutativemonoid_isabgroup | 0.
-
 (** * 1. A sum of absolute values squared *)
 
 (** [(Σ_x |a_x|)² ≤ n Σ_x a_x²] over [n] states. *)

@@ -38,10 +38,6 @@ From Quince.Differential Require Import Forms.
 
 Local Open Scope hierarchy_scope.
 
-(** Sums of reals use the ring's commutative monoid, as in [Tensor/Wedge]. *)
-#[local] Hint Extern 0 (@IsCommutativeMonoid R _ _) =>
-  exact (@iscommutativemonoid_isabgroup R _ _ _ ring_plus_group) : typeclass_instances.
-
 (** * 1. Finite sums of derivatives and of continuous maps *)
 
 Section FiniteSums.

@@ -43,8 +43,6 @@ From Quince.MDP Require Import Pmf PmfSeries Mdp BellmanPolicy BellmanOptimal Be
   StochasticPolicy SoftmaxPolicy SoftmaxRate SoftmaxLimits SoftmaxGap SoftmaxNoGain.
 Local Open Scope hierarchy_scope.
 
-#[local] Existing Instance Monoid.iscommutativemonoid_isabgroup | 0.
-
 (** * 1. Rules below a function no listed action improves on *)
 
 Section Rules.

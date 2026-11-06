@@ -104,18 +104,16 @@ Definition R_plus_monoid : IsMonoid (A := R) plus zero
 Definition R_mult_monoid : IsMonoid (A := R) mult one := ring_mult_monoid.
 
 (** The reals as a semiring, so the sums over a semiring of Combinatorics
-    apply to them. Search does not reach the monoids of [R] through it;
-    the additive one is reached through it only as a last resort, so a
-    sum of reals keeps whichever monoid instance a file declares. A
-    file whose sums of reals meet the ring lemmas of
-    Combinatorics/FiniteSumRing, stated through the abelian group's
-    monoid, declares [Monoid.iscommutativemonoid_isabgroup] locally at
-    priority 0, as the policy-gradient files of MDP/ do. *)
+    apply to them. Search does not reach the monoids of [R] through it.
+    The additive monoid is the abelian group's, the form the ring lemmas
+    of Combinatorics/FiniteSumRing are stated through, and ahead of the
+    search through [R] as a module over itself, so that a sum of reals
+    is one atom to [ring_paths]. *)
 #[export] Instance issemiring_R : IsSemiRing R := issemiring_isring.
 #[export] Hint Cut [ _* semiring_plus_monoid issemiring_R ] : typeclass_instances.
 #[export] Hint Cut [ _* semiring_mult_monoid issemiring_R ] : typeclass_instances.
-#[export] Hint Extern 100 (IsCommutativeMonoid (A := R) plus zero) =>
-  exact (semiring_plus_monoid (IsSemiRing := issemiring_isring (A := R))) : typeclass_instances.
+#[export] Hint Extern 0 (IsCommutativeMonoid (A := R) plus zero) =>
+  exact (@iscommutativemonoid_isabgroup R _ _ _ ring_plus_group) : typeclass_instances.
 
 (** * 3. The laws of Raxioms.v *)
 
