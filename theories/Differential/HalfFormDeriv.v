@@ -171,17 +171,7 @@ Section Reading.
       { refine (ext_deriv_at _ _ y _). intro j. apply path_forall; intro u.
         exact (halfextension_partial_eq A oA a y ay W F _ hE j u (fun _ => 0) 0 r pr
                  (fun k hk ak => (hz k u hk ak)^) (derivable_pt_lim_const 0 0)). }
-      rewrite e.
-      assert (e0 : ext_deriv (n := n.+1) (k := k) (fun _ _ _ => 0) y v
-                   = ext_deriv (fun _ _ _ => 0) y v + ext_deriv (fun _ _ _ => 0) y v).
-      { refine (_ @ ext_deriv_plus (fun _ _ _ => 0) (fun _ _ _ => 0) y v).
-        refine (ap (fun D => ext_deriv D y v) _).
-        apply path_forall; intro j. apply path_forall; intro z. apply path_forall; intro u.
-        change (0 = 0 + 0 :> R). ring_paths. }
-      set (x := ext_deriv (n := n.+1) (k := k) (fun _ _ _ => 0) y v) in *.
-      refine (_ @ ap (fun t => t - x) e0^ @ _).
-      - change (x = (x + x) - x). ring_paths.
-      - change (x - x = 0). ring_paths.
+      exact (ap10 e v @ ext_deriv_const_zero y v).
     Qed.
 
   End Derivative.

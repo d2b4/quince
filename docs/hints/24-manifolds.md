@@ -2105,6 +2105,16 @@ Bott and Tu was not read (closed). The de Rham theorem, de Rham
 cohomology isomorphic to singular cohomology with real coefficients, is
 stated here from memory; no open text read for this hint proves it.
 
+**Landed (a), 2026-11-05.** `Differential/ClosedForms`, `DeRham` and
+`DeRhamPullback`. They depart from the
+sketch below in two ways. `IsSmoothFormOn` is `IsFormOn` with smooth
+coefficients for each `v`, the shape of `IsHalfSmoothAt` and `IsSmoothForm`
+(`ChartExtDeriv.form_family` turns it into one family), not a truncated family
+at every order. `IsClosedOn` and `IsExactOn` quantify over every family `D` of
+first partials (`IsFormDerivOn`), which is what `ext_deriv_of_pullback_on`
+consumes; and `derham_pullback` takes a smooth `phi` with any Jacobian `J`, not
+a family `Pphi`. Read those files, not the proposed statements, for (b) and (c).
+
 **Route.** On open subsets of `Rⁿ` first, with the forms row's
 representation; on manifolds once the missing manifold infrastructure
 exists.

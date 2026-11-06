@@ -318,6 +318,9 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Differential/HalfNull.v` | original; `hyperplane`, `hyperplane_null`, `integral_half_interior`; Michor, 10.11, takes this as read (2026-11-05) |
 | `theories/Differential/StokesHalfReading.v` | original, the second split of the theorem in one chart; `StokesReading`, `stokes_reading_plus`, `stokes_reading_ball`, `stokes_half_reading`; Sjamaar, 9.9, step 2 (p. 120), and Michor, 10.11 (2026-11-05) |
 | `theories/Differential/StokesManifold.v` | original; `StokesFor`, `stokes_one_chart`, `partial_sum`, `stokes_partial_sum`, `stokes_manifold`; Michor, 10.11 (p. 129), and Sjamaar, 9.9, step 2 (pp. 119-120) (2026-11-05) |
+| `theories/Differential/ClosedForms.v` | original over `Differential/ChartExtDeriv`, `SmoothForm` and `FormSums`; Michor, 11.1 (p. 131), and Sjamaar, section 10.3 (p. 135), read in the authors' PDFs (2026-11-05); smoothness as form plus smooth coefficients, as `HalfForm` has it, and `d` through every family of first partials (restated: the hint's single family at every order dropped) |
+| `theories/Differential/DeRham.v` | original over `Differential/ClosedForms`; Michor, 11.1-11.2 (p. 131), and Sjamaar, section 10.3 (p. 135), read in the authors' PDFs (2026-11-05) |
+| `theories/Differential/DeRhamPullback.v` | original over `Differential/DeRham` and `ChartExtDeriv`; Michor, 11.1 (p. 131); a smooth map with any Jacobian, not the hint's family of partials |
 
 Notes:
 

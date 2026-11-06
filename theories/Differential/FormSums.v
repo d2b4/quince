@@ -166,6 +166,38 @@ Section Sums.
     exact (wedge_alt_plus_r _ _ _ _).
   Qed.
 
+  (** [d] of the zero family is zero. *)
+  Lemma ext_deriv_const_zero {n k : nat} (x : fvec (R := R) n) (v : Fin k.+1 -> fvec (R := R) n)
+    : ext_deriv (n := n) (k := k) (fun _ _ _ => 0) x v = 0.
+  Proof.
+    assert (e : ext_deriv (n := n) (k := k) (fun _ _ _ => 0) x v
+                = ext_deriv (fun _ _ _ => 0) x v + ext_deriv (fun _ _ _ => 0) x v).
+    { refine (_ @ ext_deriv_plus (fun _ _ _ => 0) (fun _ _ _ => 0) x v).
+      refine (ap (fun D => ext_deriv D x v) _).
+      apply path_forall; intro j. apply path_forall; intro z. apply path_forall; intro u.
+      change (0 = 0 + 0 :> R). ring_paths. }
+    set (d := ext_deriv (n := n) (k := k) (fun _ _ _ => 0) x v) in *.
+    refine (_ @ ap (fun t => t - d) e^ @ _).
+    - change (d = (d + d) - d). ring_paths.
+    - change (d - d = 0). ring_paths.
+  Qed.
+
+  (** [d] of a difference. *)
+  Lemma ext_deriv_sub {n k : nat} (D D' : Fin n -> form n k) (x : fvec (R := R) n)
+    (v : Fin k.+1 -> fvec (R := R) n)
+    : ext_deriv (fun j y u => D j y u - D' j y u) x v = ext_deriv D x v - ext_deriv D' x v.
+  Proof.
+    assert (e : ext_deriv D x v
+                = ext_deriv (fun j y u => D j y u - D' j y u) x v + ext_deriv D' x v).
+    { refine (_ @ ext_deriv_plus (fun j y u => D j y u - D' j y u) D' x v).
+      refine (ap (fun E => ext_deriv E x v) _).
+      apply path_forall; intro j. apply path_forall; intro z. apply path_forall; intro u.
+      change (D j z u = (D j z u - D' j z u) + D' j z u). ring_paths. }
+    rewrite e.
+    set (d := ext_deriv (fun j y u => D j y u - D' j y u) x v).
+    change (d = (d + ext_deriv D' x v) - ext_deriv D' x v). ring_paths.
+  Qed.
+
 End Sums.
 
 (** * 3. Examples *)
