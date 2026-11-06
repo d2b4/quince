@@ -321,6 +321,12 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Differential/ClosedForms.v` | original over `Differential/ChartExtDeriv`, `SmoothForm` and `FormSums`; Michor, 11.1 (p. 131), and Sjamaar, section 10.3 (p. 135), read in the authors' PDFs (2026-11-05); smoothness as form plus smooth coefficients, as `HalfForm` has it, and `d` through every family of first partials (restated: the hint's single family at every order dropped) |
 | `theories/Differential/DeRham.v` | original over `Differential/ClosedForms`; Michor, 11.1-11.2 (p. 131), and Sjamaar, section 10.3 (p. 135), read in the authors' PDFs (2026-11-05) |
 | `theories/Differential/DeRhamPullback.v` | original over `Differential/DeRham` and `ChartExtDeriv`; Michor, 11.1 (p. 131); a smooth map with any Jacobian, not the hint's family of partials |
+| `theories/Analysis/CylinderIntegral.v` | original, as `Analysis/RadialIntegral` and `RadialContinuity` with the parameter on a cylinder; Sjamaar, p. 128 (read 2026-11-05) |
+| `theories/Analysis/CylinderPartial.v` | original, as `Analysis/RadialIntegral`'s `radial_partial` on a cylinder; Sjamaar, p. 128 (read 2026-11-05) |
+| `theories/Differential/CylinderSmooth.v` | original over `Analysis/CylinderIntegral` and `Differential/CkOn`; integrating over the segments of a cylinder keeps smoothness |
+| `theories/Differential/CylinderOp.v` | original over `Differential/CylinderSmooth` and `ClosedForms`; Sjamaar, p. 128, the operator `κ` |
+| `theories/Differential/CylinderExact.v` | original over `Differential/CylinderOp` and `Poincare`; Sjamaar, Lemma 10.7 (p. 128) (restated: for closed forms only, `i₁* - i₀* = d κ`, and the proof in coordinates is worked out here) |
+| `theories/Differential/DeRhamHomotopy.v` | original over `Differential/CylinderOp` and `DeRhamPullback`; Michor, 11.4 (p. 132), with the homotopy smooth on all of `U × R`, and Sjamaar, 10.8-10.9 (p. 129) |
 
 Notes:
 

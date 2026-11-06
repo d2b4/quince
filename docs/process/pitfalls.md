@@ -133,6 +133,7 @@ one section by these rules ([reviewing.md](reviewing.md)).
   `Types`, `+` is the sum type even under `%nat`, as in `Tm Sg (sig_bind c i
   + n)`: import `Spaces.Nat.Core`. (`Fin (k + m)` parses all the same,
   through `Fin`'s argument scope.) (2026-10-31).
+- "Cannot infer the implicit parameter One of one whose type is `One nat`", as `ext_deriv_partials U 1 eta P h`: that lemma's order argument carries no `nat_scope`, so `1` under `hierarchy_scope` is the operation. Write `1%nat` (2026-11-05).
 - `(matrix_rank (fun u v => c * (q u * q v)) <= 1)%nat`, "c has type R while
   it is expected to have type nat": `%nat` reaches the real product. Write
   `leq (matrix_rank ...) 1` (2026-11-04).

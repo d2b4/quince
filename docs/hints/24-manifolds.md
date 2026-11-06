@@ -2115,6 +2115,15 @@ first partials (`IsFormDerivOn`), which is what `ext_deriv_of_pullback_on`
 consumes; and `derham_pullback` takes a smooth `phi` with any Jacobian `J`, not
 a family `Pphi`. Read those files, not the proposed statements, for (b) and (c).
 
+**Landed (b), 2026-11-05.** `Differential/DeRhamHomotopy`, over `CylinderExact`,
+`CylinderOp`, `CylinderSmooth` and `Analysis/CylinderPartial`, `CylinderIntegral`. For closed forms the proof
+needs only `d κ η = i₁* η - i₀* η`, not the whole of Lemma 10.7, so no `κ (d η)`
+term appears. The homotopy is on all of `U × R`, with `cyl_point x t` for `(x, t)`.
+Step 6 can use it instead of smoothing `K`: for star-shaped `U`, take
+`h (x, t) = x₀ + λ t (x - x₀)` for a smooth `λ` with values in `[0, 1]`, `λ 0 = 0`
+and `λ 1 = 1` (the plain ray leaves `U` for `t` outside `[0, 1]`). Then `φ₁` is the
+identity, `φ₀` is constant, and `φ₀* w` vanishes in degree at least 1.
+
 **Route.** On open subsets of `Rⁿ` first, with the forms row's
 representation; on manifolds once the missing manifold infrastructure
 exists.
