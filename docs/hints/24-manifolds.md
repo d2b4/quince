@@ -1864,6 +1864,19 @@ needs `x₀ = 0` null for `lebesgue_vec`, by `lebesgue_vec_box` and a countable 
 boxes, then `IntegralAE.integral_ae_eq`; no such lemma exists yet. `half_integral` needs
 no countable base, as `half_partition_exists` does not.
 
+**Decisions (c3), landed 2026-11-05.** `half_ext_deriv` sits on a reading, not an atlas
+(`IsSmoothHalfReading`), because (c4) needs it for cut-offs of one chart's reading too. Its value
+is the one every extension gives, so the extension is under a truncation and nothing is chosen.
+`half_d_transition` has the extension `G` of the transition and takes `G*` of an extension of the
+reading in `j` as an extension of the reading in `i`, on a ball small enough that `Vc i` is the
+overlap there; `pullback_ext_deriv_on` does the rest. `boundary_form` is a `manifold_form`, built as
+`mform_d` is: the value is the one every boundary chart gives, on `tangent_space_chart`'s components.
+So the boundary integral is `manifold_integral`, which needs `IsSecondCountable M` and an `IsHSet`
+index (so `IsHSet M`, `IsHSet I`). **For (c4):** a bump of `half_partition_on` is a product of plateaus
+from other charts, so read in one chart it is only locally a restriction: `Sel` cannot give one
+extension of `ρ w` on a half-ball, and `stokes_half_chart` needs one. Split `ρ w` once more in its own
+chart by plateaus on `R`ⁿ⁺¹, which are smooth everywhere, so each piece has the one extension.
+
 **Lemmas in build order.** The manifold statement is not given in Rocq. A shape
 that fits the rows above: a form on `M` as a family `w : I -> form n k` of chart
 representatives with `w i = pullback (φⱼ ∘ ψᵢ) (Tᵢⱼ) (w j)` on overlaps, as
@@ -1895,7 +1908,7 @@ partition of unity `ρ`, as `Differential/ManifoldIntegral` has it.
 third equality, one chart (landed 2026-11-05); the rest of step 2, split 2026-11-05 as
 no form or integral sat on `IsHalfChart`: (c1) forms and partitions on an atlas with
 boundary (landed 2026-11-05), (c2) the integral (landed 2026-11-05), (c3) `d` and the
-restriction to the boundary, (c4) the theorem; the divergence theorem its own row, needing the Hodge star
+restriction to the boundary (landed 2026-11-05), (c4) the theorem; the divergence theorem its own row, needing the Hodge star
 or a unit normal.
 
 **Checked against.** Sjamaar, revised 2017 edition, pp. 113, 119, 120–121

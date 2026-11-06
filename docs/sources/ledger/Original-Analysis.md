@@ -313,6 +313,8 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Differential/HalfChartIntegral.v` | original, the half-space case of `ChartIntegral`; `half_top`, `half_chart_integral`, `half_top_transition`, `half_chart_integral_transition`; Michor, 10.3 and 10.7-10.8 (2026-11-05) |
 | `theories/Differential/HalfPartitionIntegral.v` | original, the half-space case of `PartitionIntegral` and `ChartSum`; `IsHalfPartitionOf`, `half_partition_integral`, `half_partition_integral_unique`, `half_partition_integral_chart`; Michor, 10.3 and 10.7-10.8 (2026-11-05) |
 | `theories/Differential/HalfIntegral.v` | original, the half-space case of `ManifoldIntegral`; `half_integral`, `half_integral_chart`, `half_integral_plus`; Michor, 10.3 and 10.7-10.8 (2026-11-05) |
+| `theories/Differential/HalfFormDeriv.v` | original, the case with boundary of `ManifoldExtDeriv`; `IsSmoothHalfReading`, `half_ext_deriv`, `half_d`, `half_d_transition`, `ishalfform_half_d`, `issmoothhalfform_half_d`, `half_d_plus`, `ishalfsupportedin_half_d`, `iscompactlysupported_half_d`; Michor, 10.11 (2026-11-05) |
+| `theories/Differential/BoundaryForm.v` | original, the descent of `ManifoldExtDeriv` on the boundary atlas; `boundary_reading`, `boundary_reading_transition`, `boundary_form`, `chart_form_boundary_form`, `ismanifoldform_boundary_form`, `issmoothform_boundary_form`, `boundary_form_plus`, `closed_boundary_point`, `iscompactlysupported_boundary_form`; Michor, Lemma 10.10 and 10.11 (2026-11-05) |
 
 Notes:
 
