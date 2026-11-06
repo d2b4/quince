@@ -23,6 +23,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Algebra/PolyDegree.v` | original [13] |
 | `theories/Algebra/PolyDivision.v` | original [14] |
 | `theories/Algebra/PolyRoots.v` | original (the linear factor `x - a`, monic of degree 1; the remainder by it the constant `F(a)`; the factor theorem; the quotient's degree; a list without repetition of roots of a non-zero polynomial of degree below `n + 1` has length at most `n`, over an integral domain and over a field with decidable paths; statements from Mathlib `Polynomial.modByMonic_X_sub_C_eq_C_eval` and `mul_divByMonic_eq_iff_isRoot` in `Algebra.Polynomial.Div` and `card_le_degree_of_subset_roots` in `Algebra.Polynomial.Roots`, read at `56a00585`) |
+| `theories/Algebra/PolyTranslate.v` | original over `PolyRing`, `PolyDegree`, `PolyEval`, `PolyRoots` (the translate `f (z + w)`, its value, monic of the same degree) |
 | `theories/Algebra/FinQuotient.v` | original [15] |
 | `theories/Algebra/Divisibility.v` | original [16] |
 | `theories/Algebra/FiniteAbelianPower.v` | original [17] |

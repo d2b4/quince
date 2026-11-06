@@ -378,6 +378,8 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Complex/KneserMain.v` | original over `Complex/KneserTop`; Geuvers, Wiedijk and Zwanenburg (preprint) Lemma 3, the instance at `a O - eps` of a form with no `eps` |
 | `theories/Complex/CPolySum.v` | original over `Algebra/PolyEval`, `PolyDegree`, `Analysis/ComplexModulus`; a polynomial as a sum of terms, the triangle inequality on it |
 | `theories/Complex/Kneser.v` | original over `Complex/KneserMain`, `CPolySum`, `CRoot`; Geuvers, Wiedijk and Zwanenburg (preprint) Lemma 4, with their `q` |
+| `theories/Complex/KneserSeq.v` | original over `Algebra/PolyTranslate`, `Complex/CLimit`, `KneserTop`; Geuvers, Wiedijk and Zwanenburg (preprint) Lemma 5, the sequence of translates and the root at its limit |
+| `theories/Complex/KneserFta.v` | original over `Complex/KneserSeq`, `Kneser`, `CDerivativeRational`, `Analysis/ComplexSeries`; Geuvers, Wiedijk and Zwanenburg (preprint) Lemma 5 and Theorem 1, a comparison with a geometric series for the limit, the top nonzero coefficient divided out in place of their Lemma 6, reversal and induction on length |
 
 Notes:
 

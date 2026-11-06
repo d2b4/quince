@@ -431,6 +431,10 @@ one section by these rules ([reviewing.md](reviewing.md)).
 
 ## Instance search: missing or wrong instances
 
+- `srapply Quotient_ind_hprop` on a polynomial leaving a second goal, `forall x,
+  IsHProp (...)` (2026-11-06): instance search needs `IsHSet R` for a ring `R`, which
+  comes through `Hierarchy/Monoid`. Import it; for `IsMonicDeg`, `unfold` it first and
+  import `Types`, since search does not see through it to the product.
 - `npow_mult_distrib` at `C` failing with "Could not find an instance for
   `IsCommutativeMonoid mult 1`": the instance is local to `CRoot` and to
   `ComplexExp`. Add `#[local] Existing Instance CRoot.C_mult_commonoid.`
