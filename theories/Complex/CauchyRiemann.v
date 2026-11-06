@@ -67,9 +67,6 @@ Qed.
 
 (** * 2. An increment by the mean value theorem *)
 
-Lemma Rdist_add_r (x a : R) : Rdist (x + a) x = Rabs a.
-Proof. unfold Rdist. apply ap. ring_paths. Qed.
-
 Section Converse.
   Context `{ExcludedMiddle}.
 

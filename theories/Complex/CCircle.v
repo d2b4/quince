@@ -27,7 +27,7 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types ExcludedMiddle.
-From Quince.Hierarchy Require Import List Operations Notations Monoid Ring Field.
+From Quince.Hierarchy Require Import List Operations Notations Monoid Ring Field DecField.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import CRingTactic.
@@ -110,13 +110,6 @@ Section Circle.
 
   (** * 3. Its length, and the bound *)
 
-  Lemma Cmod_unit (x y : R) (e : x * x + y * y = 1) : Cmod (Build_C x y) = 1.
-  Proof.
-    assert (n : C_norm_sq (Build_C x y) = C_norm_sq (C_of_R 1)).
-    { unfold C_norm_sq. cbn. refine (e @ _). ring_paths. }
-    refine (ap sqrt n @ Cmod_C_of_R 1 @ Rabs_right _ _). apply Rlt_le_incl, Rlt_0_1.
-  Qed.
-
   Lemma Ccircle'_Cmod (r t : R) (hr : 0 ≤ r) : Cmod (Ccircle' r t) = r.
   Proof.
     unfold Ccircle'. rewrite Cmod_mult, Cmod_C_of_R, (Rabs_right r hr).
@@ -160,7 +153,7 @@ Section Circle.
 
   Lemma Ccircle_scale_neq_0 (r t : R) (hr : 0 < r) : C_of_R r * Build_C (cos t) (sin t) <> 0.
   Proof.
-    refine (C_mult_neq_0 _ _ _ (Cunit_neq_0 t)).
+    refine (decfield_mult_nonzero _ _ _ (Cunit_neq_0 t)).
     intro e. pose proof (ap Re e) as e'. cbn in e'. rewrite e' in hr. exact (Rlt_irrefl _ hr).
   Qed.
 

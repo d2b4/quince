@@ -46,9 +46,6 @@ Lemma RiemannInt_zero_open (f : R -> R) (u v : R) (uv : u ≤ v)
   : RiemannInt f u v pr = 0.
 Proof. exact (RiemannInt_squeeze f u v 0 pr (squeezed_zero_open_le f u v uv h)). Qed.
 
-Lemma Rdist_plus_same (x y z : R) : Rdist (x + z) (y + z) = Rdist x y.
-Proof. unfold Rdist. apply ap. ring_paths. Qed.
-
 (** * 2. The left half-line *)
 
 Lemma improper_to_unique (f : R -> R) (b l m : R)

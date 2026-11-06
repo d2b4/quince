@@ -15,13 +15,12 @@
 
     Contents:
     1. Punctured neighbourhoods
-    2. The modulus of a reciprocal
-    3. [C_limit]; constants and the identity
-    4. Sums and opposites
-    5. Local bounds and products
-    6. Reciprocals
-    7. Uniqueness
-    8. Continuity and composition; shifting the point to [0]
+    2. [C_limit]; constants and the identity
+    3. Sums and opposites
+    4. Local bounds and products
+    5. Reciprocals
+    6. Uniqueness
+    7. Continuity and composition; shifting the point to [0]
 
     Layer: Complex.
     Dependencies: Analysis Complex, ComplexModulus, ComplexSeries,
@@ -92,34 +91,10 @@ Proof.
     pose proof (Rhalf_sum d). linarith.
 Qed.
 
-(** * 2. The modulus of a reciprocal *)
-
-Lemma Cmod_pos (z : C) (ne : z <> 0) : 0 < Cmod z.
-Proof.
-  destruct (Cmod_nonneg z) as [l | e]; [exact l |].
-  destruct (ne (Cmod_zero_eq z e^)).
-Qed.
-
-Lemma Cmod_inv (z : C) (ne : z <> 0) : Cmod (/ z) = / Cmod z.
-Proof.
-  pose proof (Cmod_pos z ne) as p.
-  assert (e : Cmod z * Cmod (/ z) = 1).
-  { rewrite <- Cmod_mult, (decfield_mult_inv z ne). exact Cmod_1. }
-  transitivity (/ Cmod z * (Cmod z * Cmod (/ z))).
-  - field_lra.
-  - rewrite e. ring_paths.
-Qed.
-
-(** * 3. [C_limit]; constants and the identity *)
+(** * 2. [C_limit]; constants and the identity *)
 
 Definition C_limit (f : C -> C) (z0 l : C) : Type
   := forall eps : R, 0 < eps -> Cnear z0 (fun z => Cmod (f z - l) < eps).
-
-Lemma Cmod_sub_self (z : C) : Cmod (z - z) = 0.
-Proof.
-  assert (e : z - z = 0) by cring_paths.
-  rewrite e. exact Cmod_0.
-Qed.
 
 Lemma C_limit_const (c z0 : C) : C_limit (fun _ => c) z0 c.
 Proof.
@@ -153,7 +128,7 @@ Proof. apply C_limit_ext_off. exact (fun z _ => h z). Qed.
 Lemma C_limit_value (f : C -> C) (z0 l m : C) : l = m -> C_limit f z0 l -> C_limit f z0 m.
 Proof. intro p. destruct p. exact idmap. Qed.
 
-(** * 4. Sums and opposites *)
+(** * 3. Sums and opposites *)
 
 Lemma C_limit_plus (f g : C -> C) (z0 l m : C)
   : C_limit f z0 l -> C_limit g z0 m -> C_limit (fun z => f z + g z) z0 (l + m).
@@ -173,13 +148,7 @@ Proof.
   rewrite e, Cmod_neg. exact H.
 Qed.
 
-(** * 5. Local bounds and products *)
-
-Lemma Cmod_triang_inv (z l : C) : Cmod z ≤ Cmod (z - l) + Cmod l.
-Proof.
-  assert (e : z = (z - l) + l) by cring_paths.
-  refine (Rle_rewrite_l (ap Cmod e^) (Cmod_triangle (z - l) l)).
-Qed.
+(** * 4. Local bounds and products *)
 
 Lemma C_limit_bounded (f : C -> C) (z0 l : C)
   : C_limit f z0 l -> Cnear z0 (fun z => Cmod (f z) ≤ Cmod l + 1).
@@ -187,9 +156,6 @@ Proof.
   intro Hf. refine (Cnear_mono _ _ _ (fun z H => _) (Hf 1 Rlt_0_1)).
   cbn beta in H. pose proof (Cmod_triang_inv (f z) l). linarith.
 Qed.
-
-Lemma Cmod_plus_1_pos (l : C) : 0 < Cmod l + 1.
-Proof. pose proof (Cmod_nonneg l). pose proof Rlt_0_1. linarith. Qed.
 
 Lemma C_limit_mult (f g : C -> C) (z0 l m : C)
   : C_limit f z0 l -> C_limit g z0 m -> C_limit (fun z => f z * g z) z0 (l * m).
@@ -216,7 +182,7 @@ Qed.
 Example C_limit_Ci (z0 : C) : C_limit (fun z => Ci * z) z0 (Ci * z0).
 Proof. exact (C_limit_mult _ _ _ _ _ (C_limit_const Ci z0) (C_limit_id z0)). Qed.
 
-(** * 6. Reciprocals *)
+(** * 5. Reciprocals *)
 
 (** Near a non-zero limit a map stays above half its modulus. *)
 Lemma C_limit_away (g : C -> C) (z0 m : C) (ne : m <> 0)
@@ -264,7 +230,7 @@ Proof.
     exact (Rlt_rewrite_r (e2 _ Pk) (Rmult_lt_compat_r _ _ _ (Rinv_pos _ Pk) Hb)).
 Qed.
 
-(** * 7. Uniqueness *)
+(** * 6. Uniqueness *)
 
 Lemma C_limit_unique (f : C -> C) (z0 l m : C)
   : C_limit f z0 l -> C_limit f z0 m -> l = m.
@@ -283,7 +249,7 @@ Proof.
   destruct (Rlt_irrefl _ k).
 Qed.
 
-(** * 8. Continuity and composition; shifting the point to [0] *)
+(** * 7. Continuity and composition; shifting the point to [0] *)
 
 Definition C_continuous_at (f : C -> C) (z0 : C) : Type := C_limit f z0 (f z0).
 

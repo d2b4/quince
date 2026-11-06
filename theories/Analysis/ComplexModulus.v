@@ -21,12 +21,12 @@
     Layer: Analysis.
     Dependencies: Complex, Sqrt; Reals Axioms, Derived, Ring, Order,
     Inequalities, Abs, AbsTriangle; Numbers Linarith; Hierarchy
-    Operations, Notations; HoTT Basics, Types.
+    Operations, Notations, Field; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Operations Notations.
+From Quince.Hierarchy Require Import Operations Notations Field.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sqrt Complex.
@@ -93,6 +93,28 @@ Qed.
 Example Cmod_0 : Cmod 0 = 0.
 Proof. refine (Cmod_C_of_R 0 @ _). exact (Rabs_pos_eq _ (Rle_refl 0)). Qed.
 
+Lemma Cmod_1 : Cmod 1 = 1.
+Proof. refine (Cmod_C_of_R R1 @ _). exact (Rabs_pos_eq (1 : R) (Rlt_le_incl _ _ Rlt_0_1)). Qed.
+
+Lemma Cmod_pos (z : C) (ne : z <> 0) : 0 < Cmod z.
+Proof.
+  destruct (Cmod_nonneg z) as [l | e]; [exact l |].
+  destruct (ne (Cmod_zero_eq z e^)).
+Qed.
+
+Lemma Cmod_plus_1_pos (l : C) : 0 < Cmod l + 1.
+Proof. pose proof (Cmod_nonneg l). pose proof Rlt_0_1. linarith. Qed.
+
+Lemma Cmod_unit (x y : R) (e : x * x + y * y = 1) : Cmod (Build_C x y) = 1.
+Proof.
+  assert (n : C_norm_sq (Build_C x y) = C_norm_sq (C_of_R 1)).
+  { unfold C_norm_sq. cbn. refine (e @ _). ring_paths. }
+  refine (ap sqrt n @ Cmod_C_of_R 1 @ Rabs_right _ _). apply Rlt_le_incl, Rlt_0_1.
+Qed.
+
+Lemma Cmod_sub_self (z : C) : Cmod (z - z) = 0.
+Proof. refine (ap Cmod (path_C _ 0 _ _) @ Cmod_0); cbn; ring_paths. Qed.
+
 Example Cmod_Ci : Cmod Ci = 1.
 Proof. apply sqrt_unique; [exact (Rlt_le_incl _ _ Rlt_0_1) |]. unfold C_norm_sq; cbn; ring_paths. Qed.
 
@@ -109,6 +131,16 @@ Theorem Cmod_mult (z w : C) : Cmod (z * w) = Cmod z * Cmod w.
 Proof.
   unfold Cmod. rewrite C_norm_sq_mult.
   exact (sqrt_mult_nonneg _ _ (C_norm_sq_nonneg z) (C_norm_sq_nonneg w)).
+Qed.
+
+Lemma Cmod_inv (z : C) (ne : z <> 0) : Cmod (/ z) = / Cmod z.
+Proof.
+  pose proof (Cmod_pos z ne) as p.
+  assert (e : Cmod z * Cmod (/ z) = 1).
+  { rewrite <- Cmod_mult, (decfield_mult_inv z ne). exact Cmod_1. }
+  transitivity (/ Cmod z * (Cmod z * Cmod (/ z))).
+  - field_lra.
+  - rewrite e. ring_paths.
 Qed.
 
 (** * 3. The parts and the triangle inequality *)
@@ -152,4 +184,10 @@ Proof.
                = C_norm_sq z + C_norm_sq w + 2 * (Cmod z * Cmod w)).
   { rewrite <- (Cmod_sq z), <- (Cmod_sq w). ring_paths. }
   rewrite e1, e2. linarith.
+Qed.
+
+Lemma Cmod_triang_inv (z l : C) : Cmod z ≤ Cmod (z - l) + Cmod l.
+Proof.
+  assert (e : z = (z - l) + l) by (apply path_C; cbn; ring_paths).
+  refine (Rle_rewrite_l (ap Cmod e^) (Cmod_triangle (z - l) l)).
 Qed.

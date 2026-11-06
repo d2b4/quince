@@ -102,8 +102,5 @@ Qed.
 
 (** * 4. Powers *)
 
-Lemma Cmod_1 : Cmod 1 = 1.
-Proof. refine (Cmod_C_of_R R1 @ _). exact (Rabs_pos_eq (1 : R) (Rlt_le_incl _ _ Rlt_0_1)). Qed.
-
 Lemma Cmod_npow (z : C) (n : nat) : Cmod (npow z n) = pow (Cmod z) n.
 Proof. exact (npow_map Cmod Cmod_mult Cmod_1 z n). Qed.

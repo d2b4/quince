@@ -65,6 +65,15 @@ Proof. unfold Rdist. refine (ap Rabs _ @ Rabs_Ropp (x - y)). ring_paths. Qed.
 Lemma Rdist_0_r (x : R) : Rdist x 0 = Rabs x.
 Proof. unfold Rdist. apply ap. ring_paths. Qed.
 
+Lemma Rdist_shift (c h : R) : Rdist (c + h) c = Rdist h 0.
+Proof. unfold Rdist. apply ap. ring_paths. Qed.
+
+Lemma Rdist_add_r (x a : R) : Rdist (x + a) x = Rabs a.
+Proof. exact (Rdist_shift x a @ Rdist_0_r a). Qed.
+
+Lemma Rdist_plus_same (x y z : R) : Rdist (x + z) (y + z) = Rdist x y.
+Proof. unfold Rdist. apply ap. ring_paths. Qed.
+
 (** Two steps each shorter than [e / 2] make one shorter than [e]. *)
 Lemma Rdist_halves (x y z e : R) : Rdist x y < e / 2 -> Rdist y z < e / 2 -> Rdist x z < e.
 Proof.

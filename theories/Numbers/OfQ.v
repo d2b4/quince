@@ -49,13 +49,6 @@ Section FractionIdentities.
            @ monoid_unit_r (op := mult) _).
   Qed.
 
-  Lemma frac_inv_mult (b d : F) (hb : b <> 0) (hd : d <> 0) : / (b * d) = / b * / d.
-  Proof.
-    refine (decfield_inv_unique _ _ _).
-    exact (cring_mult_interchange _ _ _ _ @ ap011 mult (decfield_inv_l b hb) (decfield_inv_l d hd)
-           @ monoid_unit_r (op := mult) _).
-  Qed.
-
   Lemma div_cross (a b c d : F) (hb : b <> 0) (hd : d <> 0) (e : a * d = c * b)
     : a / b = c / d.
   Proof.
@@ -74,14 +67,14 @@ Section FractionIdentities.
   Lemma div_plus_div (a b c d : F) (hb : b <> 0) (hd : d <> 0)
     : (a * d + c * b) / (b * d) = a / b + c / d.
   Proof.
-    refine (ap (mult _) (frac_inv_mult b d hb hd) @ ring_distr_r _ _ _ @ _).
+    refine (ap (mult _) (decfield_inv_mult b d hb hd) @ ring_distr_r _ _ _ @ _).
     refine (ap011 plus (frac_cancel a b d hd) _).
     exact (ap (mult (c * b)) (cring_mult_comm _ _) @ frac_cancel c d b hb).
   Qed.
 
   Lemma div_mult_div (a b c d : F) (hb : b <> 0) (hd : d <> 0)
     : (a * c) / (b * d) = (a / b) * (c / d).
-  Proof. exact (ap (mult (a * c)) (frac_inv_mult b d hb hd) @ cring_mult_interchange _ _ _ _). Qed.
+  Proof. exact (ap (mult (a * c)) (decfield_inv_mult b d hb hd) @ cring_mult_interchange _ _ _ _). Qed.
 
   Lemma neg_div (a b : F) : (- a) / b = - (a / b).
   Proof. exact (ring_neg_mult_l _ _). Qed.

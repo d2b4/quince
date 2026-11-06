@@ -1,8 +1,9 @@
 (** Inverses in a decidable field. The inverse of a nonzero [y] is a
     two-sided inverse, the only one: any [z] with [z y = 1] is [/ y].
     So the inverse of a nonzero element is nonzero and inverting twice
-    gives it back, and [u (b / u) = b] with [b / u] the only solution
-    of [u x = b]. With decidable paths, the elements equal to their own
+    gives it back, a product of nonzero elements is nonzero with the
+    product of their inverses as its inverse, and [u (b / u) = b] with
+    [b / u] the only solution of [u x = b]. With decidable paths, the elements equal to their own
     inverse, those with [y y = 1], are [1] and [-1], since
     [(y + 1)(y - 1) = 0] and a product is zero only if a factor is
     (Field.v's [decfield_zero_product_dec]). None of
@@ -70,6 +71,19 @@ Section DecFieldInverse.
 
   Lemma decfield_inv_inv (y : A) (ny : y <> 0) : / / y = y.
   Proof. exact (decfield_inv_unique (/ y) y (decfield_mult_inv y ny)). Qed.
+
+  Lemma decfield_inv_mult_cancel (x y : A) (nx : x <> 0) (ny : y <> 0)
+    : (/ x * / y) * (x * y) = 1.
+  Proof.
+    exact (cring_mult_interchange _ _ _ _ @ ap011 mult (decfield_inv_l x nx) (decfield_inv_l y ny)
+           @ monoid_unit_r (op := mult) _).
+  Qed.
+
+  Lemma decfield_mult_nonzero (x y : A) (nx : x <> 0) (ny : y <> 0) : x * y <> 0.
+  Proof. exact (decfield_mult_one_nonzero (x * y) _ (decfield_inv_mult_cancel x y nx ny)). Qed.
+
+  Lemma decfield_inv_mult (x y : A) (nx : x <> 0) (ny : y <> 0) : / (x * y) = / x * / y.
+  Proof. exact (decfield_inv_unique (x * y) _ (decfield_inv_mult_cancel x y nx ny)). Qed.
 
   Lemma decfield_inv_one : / (1 : A) = 1.
   Proof. exact (decfield_inv_unique one one (monoid_unit_l (op := mult) one)). Qed.

@@ -25,13 +25,13 @@
     Dependencies: Complex CLimit; Analysis Complex, ComplexModulus,
     Sequences; Algebra CRingTactic, RingHom, Polynomial, PolyEval; Reals
     Axioms, Derived, Ring, Order, Inequalities; Hierarchy List, Operations,
-    Notations, Monoid, Ring, Field, Power; HoTT Basics, Types, Truncations,
+    Notations, Monoid, Ring, Field, DecField, Power; HoTT Basics, Types, Truncations,
     Colimits.Quotient.
 
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core Colimits.Quotient.
-From Quince.Hierarchy Require Import List Operations Notations Monoid Ring Field Power.
+From Quince.Hierarchy Require Import List Operations Notations Monoid Ring Field DecField Power.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
 From Quince.Algebra Require Import CRingTactic RingHom Polynomial PolyEval.
 From Quince.Analysis Require Import Sequences Complex ComplexModulus.
@@ -197,21 +197,6 @@ Qed.
 
 (** * 5. Reciprocals and quotients *)
 
-Lemma C_mult_neq_0 (a b : C) (na : a <> 0) (nb : b <> 0) : a * b <> 0.
-Proof.
-  intro e. pose proof (Rmult_lt_0_compat _ _ (Cmod_pos a na) (Cmod_pos b nb)) as P.
-  rewrite <- Cmod_mult, e, Cmod_0 in P. exact (Rlt_irrefl _ P).
-Qed.
-
-Lemma Cinv_mult (a b : C) (na : a <> 0) (nb : b <> 0) : / (a * b) = / a * / b.
-Proof.
-  pose proof (decfield_mult_inv (a * b) (C_mult_neq_0 a b na nb)) as e.
-  pose proof (decfield_mult_inv a na) as ea. pose proof (decfield_mult_inv b nb) as eb.
-  transitivity ((a * / a) * (b * / b) * / (a * b)).
-  - rewrite ea, eb. cring_paths.
-  - transitivity ((a * b * / (a * b)) * (/ a * / b)); [cring_paths | rewrite e; cring_paths].
-Qed.
-
 Lemma C_derivable_pt_lim_inv_id (w0 : C) (ne : w0 <> 0)
   : C_derivable_pt_lim (fun w => / w) w0 (- (/ w0 * / w0)).
 Proof.
@@ -241,7 +226,7 @@ Proof.
   refine (C_limit_value _ _ _ _ _
             (C_derivable_pt_lim_comp f (fun w => / w) z l _ hf
                (C_derivable_pt_lim_inv_id (f z) hz))).
-  rewrite (Cinv_mult _ _ hz hz). cring_paths.
+  rewrite (decfield_inv_mult _ _ hz hz). cring_paths.
 Qed.
 
 Lemma C_derivable_pt_lim_div (f g : C -> C) (z l m : C) (hz : g z <> 0)
@@ -251,7 +236,7 @@ Proof.
   intros hf hg.
   refine (C_limit_value _ _ _ _ _
             (C_derivable_pt_lim_mult _ _ _ _ _ hf (C_derivable_pt_lim_inv g z m hz hg))).
-  rewrite (Cinv_mult _ _ hz hz).
+  rewrite (decfield_inv_mult _ _ hz hz).
   pose proof (decfield_mult_inv (g z) hz) as e.
   transitivity (l * (g z * / g z) * / g z - f z * m * (/ g z * / g z)).
   - rewrite e. cring_paths.

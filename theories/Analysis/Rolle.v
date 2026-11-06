@@ -45,9 +45,6 @@ Proof.
     refine (Rle_rewrite_r _ (Rplus_le_compat_l x _ _ (Rmin_r _ _))). ring_paths.
 Qed.
 
-Lemma Rdist_shift (c h : R) : Rdist (c + h) c = Rdist h 0.
-Proof. unfold Rdist. apply ap. ring_paths. Qed.
-
 (** * 2. Local extrema *)
 
 Lemma deriv_local_max (f : R -> R) (c l d : R) (Hd : derivable_pt_lim f c l) (pd : 0 < d)

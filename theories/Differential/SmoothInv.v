@@ -26,13 +26,13 @@
     ClosedBall;
     Analysis OpenVec, Derivatives, ChainRule, Reciprocal, SmoothStep;
     Topology Space, EuclideanCompact; Algebra FreeModule; Reals Axioms,
-    Derived, Ring, Pow, Order; Hierarchy FinSets, Operations, Notations;
+    Derived, Ring, Pow, Order; Hierarchy FinSets, Operations, Notations, Field, DecField;
     HoTT Basics, Types, Truncations, ExcludedMiddle, Universes.TruncType.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Universes.TruncType.
-From Quince.Hierarchy Require Import FinSets Operations Notations.
+From Quince.Hierarchy Require Import FinSets Operations Notations Field DecField.
 From Quince.Reals Require Import Axioms Derived Ring Pow Order.
 From Quince.Algebra Require Import FreeModule.
 From Quince.Analysis Require Import OpenVec Derivatives ChainRule Reciprocal SmoothStep.
@@ -57,16 +57,6 @@ Example rinv_deriv_zero (t : R) : rinv_deriv 0 t = 1 * (/ t * 1) := idpath.
 
 Example rinv_deriv_one (t : R) : rinv_deriv 1 t = - INR 1 * 1 * (/ t * (/ t * 1)) := idpath.
 
-Lemma Rinv_sq (t : R) (ht : t <> 0) : / (t * t) = / t * / t.
-Proof.
-  assert (e2 : (t * t) * (/ t * / t) = 1).
-  { refine (_ @ ap (fun s => s * s) (Rinv_l t ht) @ _); ring_paths. }
-  assert (n2 : t * t <> 0).
-  { intro z. rewrite z in e2. apply R1_neq_R0. refine (e2^ @ _). ring_paths. }
-  refine ((Rmult_1_r _)^ @ ap (fun s => / (t * t) * s) e2^ @ _).
-  refine (_ @ ap (fun s => s * (/ t * / t)) (Rinv_l (t * t) n2) @ _); ring_paths.
-Qed.
-
 Lemma rinv_deriv_derivable (k : nat) (t : R) (ht : t <> 0)
   : derivable_pt_lim (rinv_deriv k) t (rinv_deriv (S k) t).
 Proof.
@@ -76,7 +66,7 @@ Proof.
   refine (transport (derivable_pt_lim (rinv_deriv k) t) _ h).
   change (rinv_coef k * (INR k.+1 * pow (/ t) k * (-1 * / (t * t)))
           = (- INR k.+1 * rinv_coef k) * (/ t * (/ t * pow (/ t) k))).
-  rewrite (Rinv_sq t ht). ring_paths.
+  rewrite (decfield_inv_mult t t ht ht). ring_paths.
 Qed.
 
 (** * 2. The reciprocal is smooth on the positive half line *)

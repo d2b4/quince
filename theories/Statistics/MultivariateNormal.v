@@ -101,7 +101,7 @@ Section MultivariateNormal.
       rewrite IH, normal_std_formula, pow_S.
       assert (hc : 0 < 2 * pi) by (apply Rmult_lt_0_compat; [exact Rlt_0_2 | exact pi_pos]).
       rewrite (sqrt_mult _ _ hc (pow_lt _ d hc)).
-      rewrite (Quince.Numbers.OfQ.frac_inv_mult _ _ (Order.Rlt_neq _ (sqrt_lt_pos _ hc))
+      rewrite (Quince.Hierarchy.DecField.decfield_inv_mult _ _ (Order.Rlt_neq _ (sqrt_lt_pos _ hc))
                  (Order.Rlt_neq _ (sqrt_lt_pos _ (pow_lt _ d hc)))).
       assert (e : forall a b : R, - (a + b) / 2 = - a / 2 + - b / 2) by (intros; ring_paths).
       rewrite e, exp_plus. ring_paths.
@@ -170,7 +170,7 @@ Section MultivariateNormal.
     assert (hc : 0 < 2 * pi) by (apply Rmult_lt_0_compat; [exact Rlt_0_2 | exact pi_pos]).
     pose proof (det_gauss_cov_pos A B inv) as hD.
     rewrite (sqrt_mult _ _ (pow_lt _ d hc) hD).
-    rewrite (Quince.Numbers.OfQ.frac_inv_mult _ _ (Order.Rlt_neq _ (sqrt_lt_pos _ (pow_lt _ d hc)))
+    rewrite (Quince.Hierarchy.DecField.decfield_inv_mult _ _ (Order.Rlt_neq _ (sqrt_lt_pos _ (pow_lt _ d hc)))
                (Order.Rlt_neq _ (sqrt_lt_pos _ hD))).
     ring_paths.
   Qed.

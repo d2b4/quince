@@ -29,14 +29,14 @@
     Borel, MeasurableMap, SigmaGenerated, SigmaAlgebra; Topology
     CompactBox; LinearAlgebra PermSum; Algebra FreeModule, Matrix,
     MatrixRing; Combinatorics ListSum; Reals Axioms, Derived, Ring,
-    Order, Inequalities, Abs, AbsTriangle; Hierarchy Fin, Operations,
+    Order, Inequalities, Abs, AbsTriangle; Hierarchy Fin, Field, DecField, Operations,
     Notations, Subsets, Projective; HoTT Basics, Types, ExcludedMiddle;
     Stdlib Setoid, Morphisms, Ring, Field (for [field_paths]).
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle.
-From Quince.Hierarchy Require Import Fin Operations Notations Subsets Projective.
+From Quince.Hierarchy Require Import Fin Operations Notations Subsets Projective Field DecField.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
 From Quince.Combinatorics Require Import ListSum.
 From Quince.Algebra Require Import FreeModule Matrix MatrixRing.
@@ -110,17 +110,11 @@ Qed.
 
 (** * 2. Real arithmetic *)
 
-Lemma Rmult_neq_0 (a b : R) (ha : a <> 0) (hb : b <> 0) : a * b <> 0.
-Proof.
-  intro e. apply ha. refine (_ @ ap (fun t => t * / b) e @ _); field_paths;
-    exact (neq_not_Req _ _ hb).
-Qed.
-
 Lemma prod_fin_neq_0 (n : nat) (f : Fin n -> R) (h : forall i, f i <> 0) : prod_fin n f <> 0.
 Proof.
   induction n as [|n IH].
   - exact R1_neq_R0.
-  - exact (Rmult_neq_0 _ _ (IH (fun i => f (inl i)) (fun i => h (inl i))) (h (inr tt))).
+  - exact (decfield_mult_nonzero _ _ (IH (fun i => f (inl i)) (fun i => h (inl i))) (h (inr tt))).
 Qed.
 
 Lemma Rabs_inv_mult (a b : R) (ha : a <> 0) (hb : b <> 0)

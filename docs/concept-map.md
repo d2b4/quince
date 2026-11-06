@@ -1113,22 +1113,11 @@ None open.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-S25-2, found by the review of section 25 (2026-11-06): general facts stated
-above the layer that can state them. `Cmod_pos` and `Cmod_inv`
-(`Complex/CLimit`) are about `Analysis/ComplexModulus`'s `Cmod`;
-`Rdist_add_r` (`Complex/CauchyRiemann`) is about `Reals/Dist`'s `Rdist`.
-`C_mult_neq_0` and `Cinv_mult` (`Complex/CDerivative`) hold in any
-`IsDecField`, and `Measure/LinearChange.Rmult_neq_0` is the same statement at
-`R`, which has `R_decfield`; `Hierarchy/Field` states neither. Fixing it gains
-one statement of each, findable where a later file looks; the Cauchy row's
-files will reach for them next. Fix: move the first three, and state the
-last two in `Hierarchy/Field` as generic lemmas, replacing all three copies.
-
 S25-3, found by the review of section 25 (2026-11-06): `Complex/CLimit` (324
 lines) and `Complex/CDerivative` (319) are over the guideline and split by
 subject. Fixing it gains shorter files before the Cauchy row imports them;
 every file of `Complex/` builds on them, so the cost grows with each row. Fix:
-move `CLimit`'s sections 5 and 6, products and reciprocals, to a new
+move `CLimit`'s sections 4 and 5, products and reciprocals, to a new
 `Complex/CLimitAlgebra`, and `CDerivative`'s sections 5 and 6, reciprocals,
 powers and polynomials, to a new file that imports `CLimitAlgebra`, with
 ledger rows; the build says which imports each user then needs.
