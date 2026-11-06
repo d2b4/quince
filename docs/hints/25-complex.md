@@ -170,7 +170,16 @@ Theorem cauchy_estimate (f : C -> C) (c : C) (r M : R) (hr : 0 < r) (k : nat) (a
 **Split.** (2a) segments, Goursat with an exceptional point, the
 primitive and Cauchy's theorem on a disc; (2b) the winding number of a
 circle and the integral formula; (2c) the integral of a uniform limit,
-power series expansion, `f'` holomorphic, the estimate. Three batches.
+power series expansion, `f'` holomorphic, the estimate. Three batches;
+"row 2" names the three together.
+
+(2a) landed on 2026-11-06. Route steps 1-3 are done, with `goursat`,
+`disc_primitive` and `cauchy_disc` as stated below, and `has_segment_integral f
+z w I` for the path integral along `Csegment z w`. Step 2 needed two things it
+does not name: a point inside the triangle is first made a vertex by a fan, and
+three collinear points need their own case (`vertex_collinear`), since the
+triangle cut from them may contain `p`. `disc_integral` is the primitive as a
+function, and `disc_integral_derivable` its derivative, for step 5 and later.
 
 **Checked against.** Tao, Notes 3 (2016-10-02): Theorem 8, Exercise 10,
 Corollaries 11, 13, 20, 29, Theorem 17 with its proof, and Exercise 47

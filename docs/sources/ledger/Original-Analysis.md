@@ -349,6 +349,15 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Complex/CPathIntegral.v` | original over `Complex/CPath`; Beck 4.1.1, 4.1.8 (a) and (c) |
 | `theories/Complex/CPathPrimitive.v` | original over `Complex/CPathIntegral`, `Analysis/FTC`; Beck 4.1.8 (d), 4.2.5, 4.2.7 |
 | `theories/Complex/CCircle.v` | original over `Complex/CPathPrimitive`, `Analysis/TrigDerivative`, `TrigIdentities`, `Tan`; Beck 4.1.7, 4.2.8 |
+| `theories/Complex/CSegment.v` | original over `Complex/CPathPrimitive`, `Analysis/Primitive`; Tao, Notes 3 (2016-10-02), the segments of a triangle; the primitive along a line by clamping |
+| `theories/Complex/CSegmentSplit.v` | original over `Complex/CSegment`; reversing and splitting a segment, collinear points, the bound |
+| `theories/Complex/CTriangle.v` | original over `Complex/CSegmentSplit`; Tao, Notes 3, Theorem 8, the split at the midpoints and the chosen part |
+| `theories/Complex/CGoursatNested.v` | original over `Complex/CTriangle`, `Analysis/ComplexCauchy`; Tao, Notes 3, Theorem 8, the nested triangles |
+| `theories/Complex/CGoursatConvex.v` | original over `Complex/CGoursatNested`; Tao, Notes 3, Theorem 8, on a closed convex set, without a contradiction |
+| `theories/Complex/CHalfBall.v` | original over `Complex/CSegment`; the closed convex set that misses the exceptional point |
+| `theories/Complex/CGoursatVertex.v` | original over `Complex/CGoursatConvex`, `CHalfBall`; the exceptional point as a vertex, cut off, and the collinear case |
+| `theories/Complex/CGoursat.v` | original over `Complex/CGoursatVertex`; Tao, Notes 3, Theorem 8, with an exceptional point, by a fan |
+| `theories/Complex/CDiscPrimitive.v` | original over `Complex/CGoursat`, `CPathPrimitive`; Tao, Notes 3, Corollary 13; Beck 4.3.4 on a disc |
 
 Notes:
 

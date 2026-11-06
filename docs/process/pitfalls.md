@@ -846,6 +846,9 @@ one section by these rules ([reviewing.md](reviewing.md)).
 
 ## Other tactics: arguments, names and unification
 
+- `Section Theorem.`, "Syntax error: [identref] expected after 'Section'": the
+  name is a keyword, as `Lemma` is. Name it `Main`. (2026-11-06)
+
 - A positional `@`-application off by one, or a type mismatch at the next
   argument: a section variable or generalized instance binder is an argument
   only if the statement or proof uses it, so `@hinterp` takes no `Le`. Read
