@@ -773,7 +773,7 @@ one section by these rules ([reviewing.md](reviewing.md)).
 
 ## Other tactics: cbn, rewrite, change and apply
 
-- `ring_paths`, "not a valid ring equation", after `cbn` on `C_norm_sq (Build_C x y) = ...`: `cbn` alone leaves the goal in a form the tactic rejects. `unfold C_norm_sq. cbn.` gives `x * x + y * y = ...` (2026-11-05).
+- `rewrite`, "Found no subterm matching", after `cbn` on `C_norm_sq (Build_C x y)`: `cbn` leaves `C_norm_sq` folded. `unfold C_norm_sq. cbn.` gives `x * x + y * y` (2026-11-05).
 - `rewrite !Cmod_mult` running one step too far on `Cmod (npow w (S n))`, since `npow w (S n)` reduces to a product: count the rewrites, `rewrite Cmod_mult, Cmod_mult` (2026-11-05).
 - `cbn` unfolding more than the goal needs; then `rewrite`, "Found no
   subterm matching", `ring_paths`, or a lemma fails on what it left. Cases:
