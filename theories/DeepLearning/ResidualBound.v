@@ -26,7 +26,7 @@
     product is a sum over the points ([loss_inner_sum], eq. 41), with
     [⟨xᵢ, w(t+1)⟩] split as [⟨xᵢ, r(t)⟩ + ⟨xᵢ, ŵ⟩ ln (t+1) + ⟨xᵢ, w̃⟩]
     ([loss_margin_split]). The logistic loss is the case
-    [ℓ'(u) = -σ(-u)] ([gd_residual] and the lemmas of section 4).
+    [ℓ'(u) = -σ(-u)] (DeepLearning LogisticTail).
 
     Original, following Soudry, Hoffer, Nacson, Gunasekar and Srebro,
     "The implicit bias of gradient descent on separable data", JMLR 19
@@ -42,17 +42,16 @@
     1. A residual with summable increments
     2. Gradient descent on any loss
     3. Eq. 41 point by point
-    4. The logistic loss
 
     Layer: DeepLearning.
-    Dependencies: DeepLearning Sigmoidal, LogisticSeparable,
+    Dependencies: DeepLearning LogisticSeparable,
     LogisticSmooth, LossRisk, MaxMargin, ImplicitBias; Optimization
     Smooth, GradientDescent; Topology InnerNorm; Analysis Sqrt, Exp, Ln,
     Series, AbsoluteSeries, HarmonicSeries, InverseSquares,
     DiscreteGronwall; LinearAlgebra DotProduct, EuclideanNorm,
     InnerProduct; Combinatorics ListSum, FiniteSum, FiniteSumRing;
     Algebra Module, FreeModule, FreeModuleRec; Reals Axioms, Derived, Ring, Order,
-    Inequalities; Numbers Linarith; Hierarchy
+    Inequalities, Archimedean; Numbers Linarith; Hierarchy
     FinSets, Operations, Notations, Orders, OrderedSquares, RangeSum; HoTT
     Basics, Types, ExcludedMiddle, Truncations.Core, Spaces.Nat.Core.
 
@@ -60,7 +59,7 @@
 
 From HoTT Require Import Basics Types ExcludedMiddle Truncations.Core Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets Operations Notations Orders OrderedSquares RangeSum.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Archimedean.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import Module FreeModule FreeModuleRec.
 From Quince.Combinatorics Require Import ListSum FiniteSum FiniteSumRing.
@@ -69,7 +68,7 @@ From Quince.Analysis Require Import Sqrt Exp Ln Series AbsoluteSeries HarmonicSe
   DiscreteGronwall.
 From Quince.Topology Require Import InnerNorm.
 From Quince.Optimization Require Import Smooth GradientDescent.
-From Quince.DeepLearning Require Import Sigmoidal LogisticSeparable LogisticSmooth LossRisk
+From Quince.DeepLearning Require Import LogisticSeparable LogisticSmooth LossRisk
   MaxMargin ImplicitBias.
 
 Local Open Scope hierarchy_scope.
@@ -188,6 +187,60 @@ Section Residual.
     exists (1 + exp (2 * C1) * (dot (r 0%nat) (r 0%nat) + 2 * C1 + (C0 + 2 * C2))).
     intro T. apply norm_le_of_sq_le.
     exact (residual_sq_le_kappa r k1 k2 C0 C1 C2 hk1 hk2 hinc hs1 hs2 hin T).
+  Qed.
+
+  (** [residual_sq_le] with the inner-product bound from [t₁] on and
+      [f ≥ 0]: then [‖r(T)‖²] is at most the squares up to [t₁] plus
+      the bound from [t₁]. *)
+  Lemma residual_sq_le_from (r : nat -> fvec (R := R) d) (t1 : nat) (C0 F : R)
+    (f : nat -> R) (f0 : forall t, 0 ≤ f t)
+    (hinc : forall T, sum_range (fun t => dot (r (S t) - r t) (r (S t) - r t)) T ≤ C0)
+    (hin : forall t, (t1 <= t)%nat -> dot (r (S t) - r t) (r t) ≤ f t)
+    (hf : forall T, sum_range f T ≤ F) (T : nat)
+    : dot (r T) (r T)
+      ≤ sum_range (fun k => dot (r k) (r k)) t1 + (dot (r t1) (r t1) + C0 + 2 * F).
+  Proof.
+    pose proof (sum_range_nonneg (fun k => dot (r k) (r k)) t1 (fun k _ => dot_self_nonneg (r k)))
+      as s0.
+    set (r' := fun k => r (k + t1)%nat).
+    assert (hinc' : forall T, sum_range (fun t => dot (r' (S t) - r' t) (r' (S t) - r' t)) T
+                              ≤ C0).
+    { intro T'. refine (Rle_trans _ _ _ _ (hinc (t1 + T')%nat)).
+      rewrite sum_range_add.
+      pose proof (sum_range_nonneg (fun t => dot (r (S t) - r t) (r (S t) - r t)) t1
+                    (fun t _ => dot_self_nonneg (r (S t) - r t))).
+      assert (e : sum_range (fun t => dot (r' (S t) - r' t) (r' (S t) - r' t)) T'
+                  = sum_range (fun i => dot (r (S (t1 + i)) - r (t1 + i)%nat)
+                                          (r (S (t1 + i)) - r (t1 + i)%nat)) T').
+      { apply ap10. apply ap. apply path_forall; intro i.
+        change (dot (r (S (i + t1)) - r (i + t1)%nat) (r (S (i + t1)) - r (i + t1)%nat)
+                = dot (r (S (t1 + i)) - r (t1 + i)%nat) (r (S (t1 + i)) - r (t1 + i)%nat)).
+        rewrite (nat_add_comm i t1). reflexivity. }
+      rewrite e. linarith. }
+    assert (hf' : forall T, sum_range (fun k => f (k + t1)%nat) T ≤ F).
+    { intro T'. refine (Rle_trans _ _ _ _ (hf (t1 + T')%nat)).
+      rewrite sum_range_add. pose proof (sum_range_nonneg f t1 (fun k _ => f0 k)).
+      assert (e : sum_range (fun k => f (k + t1)%nat) T' = sum_range (fun i => f (t1 + i)%nat) T').
+      { apply ap10. apply ap. apply path_forall; intro i. rewrite (nat_add_comm i t1).
+        reflexivity. }
+      rewrite e. linarith. }
+    assert (hin' : forall t, dot (r' (S t) - r' t) (r' t) ≤ f (t + t1)%nat)
+      by (intro t; exact (hin (t + t1)%nat (leq_add_l t1 t))).
+    destruct (Rle_lt_dec (INR t1) (INR T)) as [h | h].
+    - pose proof (residual_sq_le r' C0 F _ hinc' hin' hf' (T - t1)%nat) as k.
+      unfold r' in k. rewrite (nat_add_sub_l_cancel (INR_le_inv _ _ h)) in k.
+      change (dot (r t1) (r t1)) with (dot (r (0 + t1)%nat) (r (0 + t1)%nat)). linarith.
+    - pose proof (INR_lt_inv _ _ h) as hT.
+      pose proof (sum_range_le_length (fun k => dot (r k) (r k)) (fun k => dot_self_nonneg (r k))
+                    (S T) t1 hT) as k.
+      unfold sum_range in k. rewrite fold_range_succ in k.
+      change (sum_range (fun k => dot (r k) (r k)) T + dot (r T) (r T)
+              ≤ sum_range (fun k => dot (r k) (r k)) t1) in k.
+      pose proof (sum_range_nonneg (fun k => dot (r k) (r k)) T (fun k _ => dot_self_nonneg (r k))).
+      pose proof (residual_sq_le r' C0 F _ hinc' hin' hf' 0%nat) as k0.
+      pose proof (dot_self_nonneg (r t1)).
+      unfold r' in k0. change (dot (r t1) (r t1) ≤ dot (r t1) (r t1) + C0 + 2 * F) in k0.
+      linarith.
   Qed.
 
 End Residual.
@@ -411,105 +464,3 @@ Section Points.
   Qed.
 
 End Points.
-
-(** * 4. The logistic loss *)
-
-(** The residual of eq. 21 for the logistic risk. *)
-Definition gd_residual {d N : nat} (X : Fin N -> fvec (R := R) d) (L : R)
-  (w0 wh wt : fvec (R := R) d) (t : nat) : fvec (R := R) d
-  := loss_residual X (fun u => - logistic (- u)) L w0 wh wt t.
-
-Section Descent.
-
-  Context `{Funext} {d N : nat} (X : Fin N -> fvec (R := R) d) (L : R)
-    (w0 wh wt : fvec (R := R) d).
-
-  Local Notation w := (gd_iter L (emp_grad X) w0).
-  Local Notation r := (gd_residual X L w0 wh wt).
-  Local Notation dlog := (fun u => - logistic (- u)).
-
-  Example gd_residual_at (t : nat)
-    : r t = gd_iter L (emp_grad X) w0 (S t) - (scalar (ln (INR (S t))) wh + wt)
-    := idpath.
-
-  Lemma logistic_dl_nonpos (u : R) : - logistic (- u) ≤ 0.
-  Proof. pose proof (logistic_pos (- u)). linarith. Qed.
-
-  (** [r(t+1) - r(t) = -∇L(w(t+1))/L - ŵ (ln (t+2) - ln (t+1))]. *)
-  Lemma gd_residual_step (t : nat)
-    : r (S t) - r t
-      = scalar (- / L) (emp_grad X (w (S t)))
-        + scalar (- (ln (INR (S (S t))) - ln (INR (S t)))) wh.
-  Proof.
-    exact (loss_residual_step X dlog L w0 wh wt t).
-  Qed.
-
-  (** [⟨ŵ, ∇L(v)⟩ ≤ 0] when every margin of [ŵ] is nonnegative: eq. 32. *)
-  Lemma dot_wh_grad_nonpos (hwh : forall i, 0 ≤ dot (X i) wh) (v : fvec (R := R) d)
-    : dot wh (emp_grad X v) ≤ 0.
-  Proof.
-    exact (dot_wh_loss_grad_nonpos X dlog wh logistic_dl_nonpos hwh v).
-  Qed.
-
-  (** [‖r(t+1) - r(t)‖² ≤ ‖∇L(w(t+1))‖²/L² + ‖ŵ‖²/(t+1)²]: eq. 31. *)
-  Lemma gd_residual_inc_le (h0 : 0 < L) (hwh : forall i, 0 ≤ dot (X i) wh) (t : nat)
-    : dot (r (S t) - r t) (r (S t) - r t)
-      ≤ / L * / L * dot (emp_grad X (w (S t))) (emp_grad X (w (S t)))
-        + dot wh wh * / (INR (S t) * INR (S t)).
-  Proof.
-    exact (loss_residual_inc_le X dlog L w0 wh wt h0 logistic_dl_nonpos hwh t).
-  Qed.
-
-  (** The squared increments sum to at most [2 L(w(0))/L + ‖ŵ‖² s],
-      with [s = Σ 1/k²]: eq. 34. *)
-  Lemma gd_residual_inc_sum `{ExcludedMiddle} (hL : data_sq X / 4 ≤ L) (h0 : 0 < L)
-    (hwh : forall i, 0 ≤ dot (X i) wh) (s : R)
-    (hs : infinite_sum (fun k => / (INR (S k) * INR (S k))) s) (T : nat)
-    : sum_range (fun t => dot (r (S t) - r t) (r (S t) - r t)) T
-      ≤ 2 * / L * emp_loss X w0 + dot wh wh * s.
-  Proof.
-    exact (loss_residual_inc_sum X dlog L w0 wh wt
-      (emp_loss X) (emp_loss_smooth_le X L hL) (emp_loss_nonneg X)
-      h0 logistic_dl_nonpos hwh s hs T).
-  Qed.
-
-  (** Theorem 9's bounded residual from eq. 27 in summable form: if
-      [⟨r(t+1) - r(t), r(t)⟩ ≤ f(t)] and the partial sums of [f] are
-      bounded, then so is [‖r(t)‖²] (eqs. 34-36). *)
-  Theorem gd_residual_sq_bounded `{ExcludedMiddle} (hL : data_sq X / 4 ≤ L) (h0 : 0 < L)
-    (hwh : IsMaxMargin X wh) (f : nat -> R) (F : R) (hf : forall T, sum_range f T ≤ F)
-    (hin : forall t, dot (r (S t) - r t) (r t) ≤ f t)
-    : {C : R & forall t, dot (r t) (r t) ≤ C}.
-  Proof.
-    exact (loss_residual_sq_bounded X dlog L w0 wh wt
-      (emp_loss X) (emp_loss_smooth_le X L hL) (emp_loss_nonneg X)
-      h0 logistic_dl_nonpos hwh f F hf hin).
-  Qed.
-
-  (** The same, as [‖w(t) - ŵ ln t - w̃‖ ≤ C] for [t ≥ 1]. *)
-  Theorem gd_residual_bounded `{ExcludedMiddle} (hL : data_sq X / 4 ≤ L) (h0 : 0 < L)
-    (hwh : IsMaxMargin X wh) (f : nat -> R) (F : R) (hf : forall T, sum_range f T ≤ F)
-    (hin : forall t, dot (r (S t) - r t) (r t) ≤ f t)
-    : {C : R & forall t : nat, (1 <= t)%nat ->
-        norm sqrt (w t - (scalar (ln (INR t)) wh + wt)) ≤ C}.
-  Proof.
-    exact (loss_residual_bounded X dlog L w0 wh wt
-      (emp_loss X) (emp_loss_smooth_le X L hL) (emp_loss_nonneg X)
-      h0 logistic_dl_nonpos hwh f F hf hin).
-  Qed.
-
-  (** With one point, the bounded residual gives the direction
-      [w(t)/‖w(t)‖ → ŵ/‖ŵ‖]. *)
-  Theorem gd_direction_of_inner `{ExcludedMiddle} (i0 : Fin N) (hL : data_sq X / 4 ≤ L)
-    (h0 : 0 < L) (hwh : IsMaxMargin X wh) (f : nat -> R) (F : R)
-    (hf : forall T, sum_range f T ≤ F) (hin : forall t, dot (r (S t) - r t) (r t) ≤ f t)
-    (eps : R) (he : 0 < eps)
-    : merely {T : nat & forall t, (T <= t)%nat ->
-        norm sqrt (scalar (/ norm sqrt (w t)) (w t) - scalar (/ norm sqrt wh) wh) < eps}.
-  Proof.
-    exact (loss_direction_of_inner X dlog L w0 wh wt
-      (emp_loss X) (emp_loss_smooth_le X L hL) (emp_loss_nonneg X)
-      h0 logistic_dl_nonpos hwh i0 f F hf hin eps he).
-  Qed.
-
-End Descent.

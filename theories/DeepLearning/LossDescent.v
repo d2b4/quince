@@ -7,7 +7,7 @@
 
     The paper's proof says the margins diverge because [ℓ'(m) → 0] only
     as [m → ∞]; here that is [LossRisk.slope_below], which is where the
-    [lim sup] is used. As for the logistic loss ([LogisticDescent]), the
+    [lim sup] is used. The
     proof bounds the risk at one iterate with a small gradient: each
     point's slope is at most a constant times [‖∇L‖] ([slope_sq_le]), so
     every margin is past [M] with [N ℓ(M) < ε]; descent keeps the risk
@@ -23,7 +23,7 @@
 
     Layer: DeepLearning.
     Dependencies: DeepLearning LossRisk, LogisticSeparable,
-    LogisticSmooth, LogisticDescent; Optimization Smooth,
+    LogisticSmooth; Optimization Smooth,
     GradientDescent; Analysis Derivatives, MeanValue; LinearAlgebra
     DotProduct, EuclideanNorm; Combinatorics ListSum, FiniteSumRing;
     Algebra Module, FreeModule; Reals Axioms, Derived, Ring, Order,
@@ -44,11 +44,21 @@ From Quince.Combinatorics Require Import ListSum FiniteSumRing.
 From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm.
 From Quince.Analysis Require Import Derivatives MeanValue.
 From Quince.Optimization Require Import Smooth GradientDescent.
-From Quince.DeepLearning Require Import LogisticSeparable LogisticSmooth LogisticDescent LossRisk.
+From Quince.DeepLearning Require Import LogisticSeparable LogisticSmooth LossRisk.
 
 Local Open Scope hierarchy_scope.
 
 (** * 1. Lemma 1 *)
+
+(** [C = Σᵢ 1/⟨xᵢ, w*⟩] for a separator [w*]. *)
+Definition sep_const `{Funext} {d N : nat} (X : Fin N -> fvec (R := R) d)
+  (sep : IsSeparable X) : R
+  := sum_fin N (fun i => / dot (X i) sep.1).
+
+Example sep_const_at `{Funext} {d N : nat} (X : Fin N -> fvec (R := R) d)
+  (ws : fvec (R := R) d) (hws : forall i, 0 < dot (X i) ws)
+  : sep_const X (ws; hws) = sum_fin N (fun i => / dot (X i) ws)
+  := idpath.
 
 Section Lemma1.
 

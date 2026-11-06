@@ -1006,6 +1006,11 @@ statements typechecked at `05b6a89`.
 
 ## Implicit bias
 
+**2026-11-05 (S21-4):** `DeepLearning/LogisticDescent`, `LogisticResidual`,
+`ResidualBound`'s section 4 and `ImplicitBias.gd_direction` no longer exist:
+the logistic results are instances in `DeepLearning/LogisticTail`. The
+"Landed" notes below keep the names those files had.
+
 **Statements.** Soudry, Hoffer, Nacson, Gunasekar and Srebro, "The
 implicit bias of gradient descent on separable data", *JMLR* 19 (2018)
 (arXiv 1710.10345v7):

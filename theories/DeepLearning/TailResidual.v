@@ -37,8 +37,8 @@
     2. Gradient descent
 
     Layer: DeepLearning.
-    Dependencies: DeepLearning LossRisk, MaxMargin, ResidualBound,
-    LogisticResidual; Optimization GradientDescent; Analysis
+    Dependencies: DeepLearning LossRisk, MaxMargin, ResidualBound;
+    Optimization GradientDescent; Analysis
     Derivatives, Sqrt, Exp, Ln, Rpower, Series, AbsoluteSeries,
     HarmonicSeries, InverseSquares, PSeries; LinearAlgebra DotProduct,
     EuclideanNorm, InnerProduct; Combinatorics ListSum, FiniteSum,
@@ -59,12 +59,51 @@ From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm InnerProduct.
 From Quince.Analysis Require Import Derivatives Sqrt Exp Ln Rpower Series AbsoluteSeries
   HarmonicSeries InverseSquares PSeries.
 From Quince.Optimization Require Import GradientDescent.
-From Quince.DeepLearning Require Import LogisticSmooth LossRisk MaxMargin ResidualBound
-  LogisticResidual.
+From Quince.DeepLearning Require Import LogisticSmooth LossRisk MaxMargin ResidualBound.
 
 Local Open Scope hierarchy_scope.
 
 (** * 1. Bounds on one point's term *)
+
+(** A support point with [z ≥ 0]: [(aE/τ - c a) z ≤ a/τ²] for
+    [E = e^(-z)] and [c ≥ 1/(τ + 1)]. *)
+Lemma exp_support_pos_le (a t c z : R) (ha : 0 < a) (ht : 1 ≤ t) (hc : / (t + 1) ≤ c)
+  (hz : 0 ≤ z) (E : R) (hE : E = exp (- z))
+  : (a * E * / t - c * a) * z ≤ a * / (t * t).
+Proof.
+  assert (t0 : 0 < t) by (pose proof Rlt_0_1; linarith).
+  assert (t1 : 0 < t + 1) by (pose proof Rlt_0_1; linarith).
+  assert (z1 : 0 < 1 + z) by (pose proof Rlt_0_1; linarith).
+  assert (E1 : E * (1 + z) ≤ 1).
+  { pose proof (exp_ineq1_le z) as k. rewrite hE.
+    pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ (exp_pos (- z))) k) as m.
+    rewrite <- exp_plus, Rplus_opp_l, exp_0 in m. exact m. }
+  assert (s3 : E ≤ / (1 + z)).
+  { pose proof (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ (Rinv_pos _ z1)) E1) as m.
+    assert (e : E * (1 + z) * / (1 + z) = E) by (field_paths; exact (Rlt_Req_neq' _ z1)).
+    assert (e2 : 1 * / (1 + z) = / (1 + z)) by ring_paths. rewrite e, e2 in m. exact m. }
+  assert (s2 : a * / (t + 1) ≤ c * a)
+    by (rewrite (Rmult_comm c a); exact (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ ha) hc)).
+  pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ ha) s3) as m3.
+  pose proof (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ (Rinv_pos _ t0)) m3) as m4.
+  assert (k : a * E * / t - c * a ≤ a * / (1 + z) * / t - a * / (t + 1)) by linarith.
+  pose proof (Rmult_le_compat_r _ _ _ hz k) as m5.
+  assert (e : / (t * t) - (z * / (t * (1 + z)) - z * / (t + 1))
+              = (t * t * z * z + t + 1 + z) * / (t * t * (1 + z) * (t + 1)))
+    by (field_paths; repeat split; apply Rlt_Req_neq'; assumption).
+  assert (n0 : 0 ≤ (t * t * z * z + t + 1 + z) * / (t * t * (1 + z) * (t + 1))).
+  { apply Rmult_le_pos.
+    - pose proof (Rle_0_sqr (t * z)) as q.
+      assert (e' : t * z * (t * z) = t * t * z * z) by ring_paths.
+      rewrite e' in q. linarith.
+    - apply Rlt_le_incl, Rinv_pos. repeat apply Rmult_lt_0_compat; assumption. }
+  assert (k2 : z * / (t * (1 + z)) - z * / (t + 1) ≤ / (t * t)) by linarith.
+  pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ ha) k2) as m6.
+  assert (e3 : (a * / (1 + z) * / t - a * / (t + 1)) * z
+               = a * (z * / (t * (1 + z)) - z * / (t + 1)))
+    by (field_paths; repeat split; apply Rlt_Req_neq'; assumption).
+  rewrite e3 in m5. linarith.
+Qed.
 
 (** [e^(-u) = (a/τ) e^(-z)] when [u = z + ln τ - ln a]. *)
 Lemma exp_margin (a t z u : R) (ha : 0 < a) (t0 : 0 < t) (hu : u = z + ln t - ln a)
@@ -263,6 +302,24 @@ Proof.
 Qed.
 
 (** * 2. Gradient descent *)
+
+(** [aᵢ = exp(-⟨xᵢ, w̃⟩)]. *)
+Definition kkt_weight {d N : nat} (X : Fin N -> fvec (R := R) d) (wt : fvec (R := R) d)
+  (i : Fin N) : R
+  := exp (- dot (X i) wt).
+
+Example kkt_weight_at {d N : nat} (X : Fin N -> fvec (R := R) d) (wt : fvec (R := R) d)
+  (i : Fin N)
+  : kkt_weight X wt i = exp (- dot (X i) wt)
+  := idpath.
+
+(** The multiplier of point [i], [αᵢ] on [S] and [0] off it. *)
+Definition kkt_mult {N : nat} (supp : Fin N -> Bool) (alpha : Fin N -> R) (i : Fin N) : R
+  := if supp i then alpha i else 0.
+
+Example kkt_mult_at {N : nat} (supp : Fin N -> Bool) (alpha : Fin N -> R) (i : Fin N)
+  : kkt_mult supp alpha i = (if supp i then alpha i else 0)
+  := idpath.
 
 Section Descent.
 

@@ -4,11 +4,9 @@
     [‖w(t)‖ ≥ ‖ŵ‖ ln t - C] by the reverse triangle inequality
     ([norm_sub_abs_le]), [ŵ ln t] has the direction of [ŵ]
     ([unit_scalar]), and two vectors' directions differ by at most
-    [2 ‖x - y‖ / ‖x‖] ([unit_sub_le]), here [2C / ‖w(t)‖]. For the
-    logistic risk's gradient-descent iterates and the maximum-margin
-    separator [ŵ] (DeepLearning MaxMargin), nonzero once there is a
-    point, this is [gd_direction]. Theorem 9 (map row (b3)) is the
-    proof of the bounded residual for almost every dataset.
+    [2 ‖x - y‖ / ‖x‖] ([unit_sub_le]), here [2C / ‖w(t)‖]. Theorem 9
+    (map row (b3)) is the proof of the bounded residual for almost
+    every dataset.
 
     Original, following Soudry, Hoffer, Nacson, Gunasekar and Srebro,
     "The implicit bias of gradient descent on separable data", JMLR 19
@@ -19,11 +17,9 @@
 
     Contents:
     1. Directions of vectors
-    2. Gradient descent
 
     Layer: DeepLearning.
-    Dependencies: DeepLearning LogisticSeparable, MaxMargin;
-    Optimization GradientDescent; Topology InnerNorm; Analysis Sqrt,
+    Dependencies: Topology InnerNorm; Analysis Sqrt,
     Exp, Ln; LinearAlgebra DotProduct, EuclideanNorm, InnerProduct;
     Algebra Module, FreeModule; Reals Axioms, Derived, Ring, Order,
     Inequalities, Abs, AbsTriangle, Archimedean; Numbers Linarith;
@@ -41,8 +37,6 @@ From Quince.Algebra Require Import Module FreeModule.
 From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm InnerProduct.
 From Quince.Analysis Require Import Sqrt Exp Ln.
 From Quince.Topology Require Import InnerNorm.
-From Quince.Optimization Require Import GradientDescent.
-From Quince.DeepLearning Require Import LogisticSeparable MaxMargin.
 
 Local Open Scope hierarchy_scope.
 
@@ -157,27 +151,3 @@ Section Unit.
   Qed.
 
 End Unit.
-
-(** * 2. Gradient descent *)
-
-Section Descent.
-
-  Context `{Funext} {d N : nat} (X : Fin N -> fvec (R := R) d).
-
-  (** Gradient descent on the logistic risk: a bounded residual
-      [w(t) - ŵ ln t], with [ŵ] the maximum-margin separator and one
-      point, gives the direction [w(t)/‖w(t)‖ → ŵ/‖ŵ‖]. *)
-  Theorem gd_direction (i0 : Fin N) (L : R) (w0 wh : fvec (R := R) d)
-    (hwh : IsMaxMargin X wh) (C : R)
-    (hC : forall t : nat, (1 <= t)%nat ->
-       norm sqrt (gd_iter L (emp_grad X) w0 t - scalar (ln (INR t)) wh) ≤ C)
-    (eps : R) (he : 0 < eps)
-    : merely {T : nat & forall t, (T <= t)%nat ->
-        norm sqrt (scalar (/ norm sqrt (gd_iter L (emp_grad X) w0 t)) (gd_iter L (emp_grad X) w0 t)
-                   - scalar (/ norm sqrt wh) wh) < eps}.
-  Proof.
-    refine (direction_of_bounded_residual (gd_iter L (emp_grad X) w0) wh _ C hC eps he).
-    rewrite inner_norm_at. exact (sqrt_lt_pos _ (max_margin_pos X i0 wh hwh)).
-  Qed.
-
-End Descent.
