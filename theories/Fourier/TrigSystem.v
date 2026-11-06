@@ -107,9 +107,6 @@ Section TrigSystem.
   Lemma inv_sqrt_pos (y : R) (hy : 0 < y) : 0 < / sqrt y.
   Proof. exact (Rinv_pos _ (sqrt_lt_pos y hy)). Qed.
 
-  Lemma two_pi_pos : 0 < 2 * pi.
-  Proof. pose proof pi_pos. linarith. Qed.
-
   Lemma trig_norm_bound (k : nat) : trig_norm k ≤ / sqrt pi.
   Proof.
     destruct k as [| k]; cbn; [| exact (Rle_refl _)].

@@ -110,23 +110,8 @@ Theorem continuous_dense_lp_ico (a b p : R) (hab : a < b) (hp : 1 ≤ p) (f : R 
 Definition periodic (f : R -> R) : Type := forall x, f (x + 2 * pi) = f x.
 Definition fourier_partial (f : R -> R) (N : nat) (x : R) : R
   := sum_range (fun n => fourier_coef f n * trig n x) (S (N + N))%nat.
-Definition dirichlet (N : nat) (x : R) : R
-  := / (2 * pi) * (1 + 2 * sum_range (fun k => cos (INR (S k) * x)) N).
-Definition fejer_kernel (N : nat) (x : R) : R
-  := / INR (S N) * sum_range (fun k => dirichlet k x) (S N).
 Definition fejer_mean (f : R -> R) (N : nat) (x : R) : R
   := / INR (S N) * sum_range (fun k => fourier_partial f k x) (S N).
-Lemma dirichlet_closed (N : nat) (x : R) (hx : sin (x / 2) <> 0)
-  : dirichlet N x = sin ((INR N + / 2) * x) / (2 * pi * sin (x / 2)).
-Lemma fejer_closed (N : nat) (x : R) (hx : sin (x / 2) <> 0)
-  : fejer_kernel N x
-    = sin (INR (S N) * x / 2) * sin (INR (S N) * x / 2)
-      / (2 * pi * INR (S N) * (sin (x / 2) * sin (x / 2))).
-Lemma fejer_nonneg (N : nat) (x : R) : 0 ≤ fejer_kernel N x.
-Lemma fejer_integral (N : nat) (pr : Riemann_integrable (fejer_kernel N) (- pi) pi)
-  : RiemannInt (fejer_kernel N) (- pi) pi pr = 1.
-Lemma fejer_tail (N : nat) (d x : R) (hd : 0 < d) (h1 : d ≤ Rabs x) (h2 : Rabs x ≤ pi)
-  : fejer_kernel N x ≤ / (2 * pi * INR (S N) * (sin (d / 2) * sin (d / 2))).
 Lemma periodic_RiemannInt_shift (g : R -> R) (hg : forall x, continuity_pt g x)
   (hp : periodic g) (c : R) (pr1 : Riemann_integrable g (- pi) pi)
   (pr2 : Riemann_integrable g (c - pi) (c + pi))
@@ -197,9 +182,14 @@ Corollary trig_complete (f : R -> R) `{!IsLp circle_measure 2 f}
 - `(S (N + N))%nat` is written outside `hierarchy_scope`, which has no
   `Plus nat` (`pitfalls.md`, Notations).
 
-**Split.** (b1) `Measure/ContinuousDense`, step 4; (b2) `Fourier/Fejer`,
-steps 1–3; (b3) `Fourier/Parseval`, step 5. Three batches; (b1) and
-(b2) are independent.
+**Split.** (b1), step 1, landed on 2026-11-06 in `Fourier/FejerKernel` and
+`FejerIntegral`: `dirichlet`, `fejer_kernel`, `dirichlet_closed`, `fejer_closed`
+(its numerator is `sin (INR (S N) * (x / 2))` squared), `fejer_of_zero`,
+`fejer_nonneg`, `fejer_even`, `fejer_periodic`, `fejer_integral`,
+`fejer_integral_riemann`, `fejer_tail`. The closed forms come from identities with
+no side condition, `dirichlet_mul_sin` and `sum_dirichlet_sin`, which step 2 can
+use directly. (b2) `Fourier/Fejer`, steps 2 and 3; (b3) `Fourier/Parseval`, step 5,
+with step 4 taken from section 13's row Density in `Lᵖ` (c) if its statement fits.
 
 **Checked against.** MIT OCW 18.102 (2021), lecture 16 notes,
 pp. 83–88 (text; pp. 83 and 85 rendered); Axler, 11.27 and 11.30,

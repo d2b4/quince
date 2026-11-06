@@ -51,6 +51,9 @@ Proof.
     + refine (inr (d; _)). refine (_ @ e). cbn. ring_paths.
 Qed.
 
+Lemma two_pi_pos : 0 < 2 * pi.
+Proof. pose proof pi_pos. linarith. Qed.
+
 Section CircleMeasure.
 
   Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat}.
