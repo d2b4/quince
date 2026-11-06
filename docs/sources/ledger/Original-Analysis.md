@@ -1,7 +1,7 @@
 # Original: analysis, complexity and differential calculus
 
 Rows for the original files (no upstream proof) under `theories/Analysis/`,
-`theories/Complexity/` and `theories/Differential/`.
+`theories/Complex/`, `theories/Complexity/` and `theories/Differential/`.
 Their history is in `Original.md`; the conventions are in
 `docs/sources/ledger.md`.
 
@@ -336,6 +336,9 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Differential/CylinderField.v` | original over `Differential/CylinderAtlas` and `TangentBasis`; Michor's `T` in the proof of 11.4 (p. 133) |
 | `theories/Differential/ManifoldCylinderOp.v` | original over `Differential/CylinderField` and `CylinderOp`; Michor's `I₀¹ ∘ i_T`, proof of 11.4 (p. 133) |
 | `theories/Differential/ManifoldDeRhamHomotopy.v` | original over `Differential/ManifoldCylinderOp`, the shape of `Differential/DeRhamHomotopy`; Michor, 11.4 (pp. 132-133) |
+| `theories/Complex/CLimit.v` | original over `Analysis/ComplexModulus`, the shape of `Analysis/FunctionLimits`; Beck 2.1.6, 2.1.11 |
+| `theories/Complex/CDerivative.v` | original over `Complex/CLimit`; Beck 2.2.1, 2.2.5; the chain rule by a continuous slope |
+| `theories/Complex/CauchyRiemann.v` | original over `Complex/CDerivative`, `Analysis/MeanValue`; Beck 2.3.1, under `ExcludedMiddle` for (b) |
 
 Notes:
 

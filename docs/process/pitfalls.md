@@ -15,6 +15,9 @@ one section by these rules ([reviewing.md](reviewing.md)).
 
 ## linarith
 
+- `linarith`, "no certificate", with the fact in context as `na : Rlt a 0`: a
+  branch of `destruct` on `a ≤ 0` has that type, which `linarith` does not read
+  as `a < 0`. `change (a < 0) in na` first (2026-11-05).
 - `linarith`, "no certificate", with one term spelled two ways. Atoms are
   compared up to beta and conversion only when their heads are the same, so
   these are two atoms each: a `set` variable and the term it names (a
@@ -57,6 +60,10 @@ one section by these rules ([reviewing.md](reviewing.md)).
 
 ## ring_paths and field_paths
 
+- `field_lra` by `assert ... by field_lra`, "Proof is not complete", on
+  `eps / 2 * m * / m = eps / 2` with `0 < m` in context: state the identity
+  over variables, `forall k m : R, 0 < m -> k * m * / m = k`, and apply it. A
+  hypothesis `h <> 0` is `neq_not_Req _ _ h` for `field_paths` (2026-11-05).
 - `ring_paths`, "not a valid ring equation", on a side that only reduces to
   a ring term: `sum_fin 0 _`, `scalar r x` at `Scalar R R`, a module
   operation on `fvec` as in `(y + scalar t (fbasis 1 i)) j`, the vector sums
