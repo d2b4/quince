@@ -59,7 +59,7 @@ Qed.
 
 Section Polynomial.
 
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat}.
+  Context `{Univalence} `{ExcludedMiddle}.
 
   Lemma sum_partial_trig (f : R -> R) (N : nat)
     : {a : nat -> R & forall x, sum_range (fun k => fourier_partial f k x) (S N)

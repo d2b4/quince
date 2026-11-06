@@ -1107,12 +1107,6 @@ are under [literature/](literature/README.md).
 
 ## Open foundation gaps, taken after defects and before new nodes
 
-**S26-5.** Section hypotheses no declaration uses: `Univalence` and `HasTrChoice 0 nat` in section
-`Kernel` of `Fourier/KernelProduct`, `HasTrChoice 0 nat` in `Polynomial` of `MeanPolynomial` and
-`Examples` of `PartialSums`. A scratch copy without them compiled before those files were split from
-`PartialSums`. A reader takes those lemmas to need a choice principle they do not. Fix, in one batch:
-delete them, and any left in the same way in `TrigFunctions`, `TrigSystem` or `KernelProperties`.
-
 **S26-6.** The preamble of [hints/26-fourier.md](hints/26-fourier.md) says "Quince has no density of
 continuous functions in `Lᵖ`" and that several nodes wait on it. `Measure/ContinuousDense` holds
 it (`continuous_dense_lp`, `continuous_dense_lp_interval`), and `Fourier/CircleDense` uses it, as the

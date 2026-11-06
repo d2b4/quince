@@ -177,7 +177,7 @@ End Convolution.
 
 Section Examples.
 
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} (f : R -> R) (x : R).
+  Context `{Univalence} `{ExcludedMiddle} (f : R -> R) (x : R).
 
   Example fourier_partial_zero_at
     : fourier_partial f 0%nat x = 0 + fourier_coef f 0%nat * trig 0%nat x := idpath.

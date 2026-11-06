@@ -68,7 +68,7 @@ Qed.
 
 Section TrigFunctions.
 
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat}.
+  Context `{Univalence} `{ExcludedMiddle}.
 
   (** * 2. The functions *)
 

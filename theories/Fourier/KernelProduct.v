@@ -32,7 +32,7 @@ Qed.
 
 Section Kernel.
 
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat}.
+  Context `{ExcludedMiddle}.
 
   Lemma trig_even (N : nat) (x : R)
     : trig (N + N)%nat x = trig_norm N * cos (INR N * x).
