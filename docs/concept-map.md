@@ -1113,4 +1113,35 @@ None open.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-None open.
+S10-11, found by the review of section 10 (2026-11-06): an Example that takes about
+19 times the memory of the rest of its file. `NumberTheory/Wilson`'s `wilson_mod_11`
+computes `10!` modulo `11` by `idpath`. A scratch compile of the file takes 3.44 GB
+and 33 s with it; stated at `7` and `6!` the same file takes 183 MB and 0.19 s, and
+it still computes. Large rebuilds have been killed by the kernel beside other builds
+(backlog, 2026-10-22), though Wilson is not confirmed as their cause. Every other
+file of the section compiled under a 2 GB cap. Nothing imports `Wilson`, so waiting
+costs no rework. Fix: restate the Example at `7`, delete the backlog line.
+
+S10-12, found by the review of section 10 (2026-11-06): section hypotheses no
+declaration uses. Twenty-two `Context` hypotheses, in 18 files (two of each in
+`MDP/SoftmaxGap`), can be deleted with the
+file still compiling, so a reader takes each file to need an axiom or a class that it
+does not. `ExcludedMiddle`: `Differential/C1Diffeo`, `DiffeoGood`, `HalfExtDeriv`,
+`HalfJacobianTop`, `ManifoldForm`; `MDP/JaakkolaLemma2`, `SoftmaxGap`,
+`SoftmaxLojasiewicz`, `SoftmaxOptimalSet`, `SoftmaxTrail`, `TsitsiklisLemma3`.
+`Funext`: `Differential/CylinderAtlas`, `Logic/NdcTheoryLaws`, `MDP/SoftmaxGap`,
+`Measure/ExtendedIncreasing`, `NumberTheory/GaussFold`, `Legendre`. `Univalence`:
+`MDP/TsitsiklisLemma3`, `Probability/Ramp`, `SmoothRamp`. No statement changes,
+since a section variable nothing uses is not generalised. A later file copying one
+of these headers copies the hypothesis too. Fix: delete the hypotheses, then
+build the library. The list comes from a scan of the 1,585 files with such a
+`Context`, for files where `Print Module` shows no use, and each was then compiled
+without the hypothesis. A hypothesis dead in one section of a file that uses it in
+another is not on it, and neither are the 9 candidates that failed that compile.
+
+S10-13, found by the review of section 10 (2026-11-06): an import that adds modules
+to a file's closure. `NumberTheory/WilsonResidues` imports `PrimeDivides` and
+compiles without it, and that import alone brings `PrimeDivides` and
+`Combinatorics/PrimeDividesPrime` into its closure, so changing either rebuilds it.
+The files above it reach both by other imports, so only this file gains. Fix: remove
+the import, then build the library; add it to any file above that relied on it.

@@ -4,6 +4,14 @@ Open work, dated when added. Remove a line when it lands; do not
 maintain status columns. Pitfalls met while proving are in
 [pitfalls.md](pitfalls.md), not here.
 
+- 2026-11-06: decision for the owner on the import rule. `imports-and-layers.md`
+  says each import names a module the file uses, and also that a file that still
+  compiles without an import does not need it; these disagree for a module a file
+  uses but also loads through another import. In section 10, 87 of 459 Quince
+  imports can be removed by the second test, all 87 together in each file, and only
+  one of them (S10-13) changes any file's closure, so the other 86 save no rebuild
+  and leave those files relying on other files' imports. The section 10 review did
+  not record them as defects. Decide which test holds.
 - 2026-10-22: the rocq MCP server's `rocq_start` by theorem fails for a
   theorem inside a `Section` whose `Context` it uses ("The reference X
   was not found"), and by position returned no goals in

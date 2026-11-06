@@ -110,28 +110,15 @@ one section by these rules ([reviewing.md](reviewing.md)).
 
 ## Notations
 
-- `(... = npow (1 + Ci * z) n ...)%type` failing with "`Ci` has type `C` while it
-  is expected to have type `Type`": `%type` reaches into `=` and into `npow`'s
-  argument, which has no scope of its own, so `*` reads as a product. Mark the
-  term, `(1 + Ci * z)%hierarchy` (2026-11-06).
-- A variable named `o`, `oD` or `oR`, syntax errors "[open_binders] expected
-  after 'fun'", "[simple_intropattern] expected after 'as'", "[name]
-  expected after '('", "[term level 200] expected after '('": these are
-  tokens of HoTT's composition notations. `oR` and others come from
-  `Reserved Infix` in `HoTT/Basics/Notations.v`, so `Locate "oR"` finds
-  nothing. An unexplained syntax error at a short name is this: rename it,
-  as `odom`, `oDk` (2026-11-05).
-- A section variable or binder named `S`, "Illegal application", "The term t
-  has type nat while it is expected to have type Fin N", or a type error
-  about the family: it hides the constructor `S` of `nat`, in `ap S e`, `tr
-  (S n; u)` and `cube (S n)`. Name it otherwise, or write `n.+1`
-  (2026-11-01).
-- `*` or `+` between types parsing as the operations, "has type Type while
-  it is expected to have type nat", "Could not find an instance ... `Mult
-  Type`". Under `hierarchy_scope` or `nat_scope`, `*` in `{x : A & P * Q}`
-  is multiplication and `+` in `(n = a) + (n = b)` is addition: write `prod`
-  and `sum`, or `(A * B)%type`. If `P` holds a product of reals, `%type`
-  breaks that instead, so write `prod P Q` (2026-11-01).
+- `(... = npow (1 + Ci * z) n ...)%type` or `(A * C_cv (fun n => c + d n) c)%type`,
+  "`c` has type `C` while it is expected to have type `Type`"; or the reverse,
+  `*` or `+` between types read as the operations, "has type Type while it is
+  expected to have type nat", "Could not find an instance ... `Mult Type`".
+  Under `hierarchy_scope` or `nat_scope`, `*` in `{x : A & P * Q}` is
+  multiplication and `+` in `(n = a) + (n = b)` is addition; `%type` turns
+  them into types, but it reaches into `=` and into any argument with no scope
+  of its own. Write `prod` and `sum`, which need no scope, when a factor's term
+  contains `+` or `*`; or mark the term, `(1 + Ci * z)%hierarchy` (2026-11-06).
 - `+` on `nat` reading as the sum of types, "has type nat while it is
   expected to have type Type", under `%type` or with no scope, as `{N' : nat
   & ((N' + n = N) * T)%type}` or `(b.1 + a.1)`: write `(N' + n)%nat`, or
@@ -139,21 +126,18 @@ one section by these rules ([reviewing.md](reviewing.md)).
   `Types`, `+` is the sum type even under `%nat`, as in `Tm Sg (sig_bind c i
   + n)`: import `Spaces.Nat.Core`. (`Fin (k + m)` parses all the same,
   through `Fin`'s argument scope.) (2026-10-31).
-- "Cannot infer the implicit parameter One of one whose type is `One nat`", as `ext_deriv_partials U 1 eta P h`: that lemma's order argument carries no `nat_scope`, so `1` under `hierarchy_scope` is the operation. Write `1%nat` (2026-11-05).
 - `(matrix_rank (fun u v => c * (q u * q v)) <= 1)%nat`, "c has type R while
   it is expected to have type nat": `%nat` reaches the real product. Write
   `leq (matrix_rank ...) 1` (2026-11-04).
-- A bare `0` in a pair over `nat` with `Truncations.Core` imported, "cannot
-  unify trunc_index and nat", as `exact (0; (nil; ...))`: write `0%nat`
-  (2026-10-30).
-- `n / b` or `n.+1` under `hierarchy_scope`, "Could not find an instance ...
-  Inv nat", "has type trunc_index": they read as the field's division and
-  `trunc_index`'s successor. Write `(n.+1 / b)%nat` in `set` and `assert`,
-  and `S n` in a hypothesis (2026-10-30).
-- A numeral in a `nat` or `Int` position under `hierarchy_scope`, asking for
-  `Plus nat` or `One nat`, or a numeral argument that does not reduce a
-  `match` on `nat`: write `(7%nat; isprime_7) : Prime`, `p <> 2%nat`,
-  `legendre p 2%int` (2026-10-30).
+- A numeral or operator at type `nat` or `Int` under `hierarchy_scope`:
+  "Cannot infer the implicit parameter One of one whose type is `One nat`",
+  "Could not find an instance ... `Plus nat`" or "`Inv nat`", "cannot unify
+  trunc_index and nat", "has type trunc_index", or a numeral argument that does
+  not reduce a `match` on `nat`. A numeral is the operation unless the argument
+  carries `nat_scope`, `n / b` is the field's division, and with
+  `Truncations.Core` imported a bare `0` or `n.+1` can read as a `trunc_index`.
+  Write `1%nat`, `0%nat` or `O`, `(7%nat; isprime_7) : Prime`, `p <> 2%nat`,
+  `legendre p 2%int`, `(n.+1 / b)%nat`, and `S n` in a hypothesis (2026-11-06).
 - A numeral reading as `idpath`, or "a term of type `?a = ?a`" expected to
   be `R`. Numerals read in `hierarchy_scope`: `n` is the term `1 + (1 + ...
   1)` and `- n` is `neg n`, so `6` is not `2 * 3` up to syntax; relate them
@@ -167,11 +151,23 @@ one section by these rules ([reviewing.md](reviewing.md)).
 - An equation between numerals alone, with `Analysis/Complex` imported, as
   `assert (z : 2 * 1 = 2) by ring_paths`, can elaborate in `C` and fail to
   unify with the goal in `R`: cast one, `(2 : R) * 1 = 2` (2026-11-01).
+- A variable named `o`, `oD` or `oR`, syntax errors "[open_binders] expected
+  after 'fun'", "[simple_intropattern] expected after 'as'", "[name]
+  expected after '('", "[term level 200] expected after '('": these are
+  tokens of HoTT's composition notations. `oR` and others come from
+  `Reserved Infix` in `HoTT/Basics/Notations.v`, so `Locate "oR"` finds
+  nothing. An unexplained syntax error at a short name is this: rename it,
+  as `odom`, `oDk` (2026-11-05).
+- A section variable or binder named `S`, "Illegal application", "The term t
+  has type nat while it is expected to have type Fin N", or a type error
+  about the family: it hides the constructor `S` of `nat`, in `ap S e`, `tr
+  (S n; u)` and `cube (S n)`. Name it otherwise, or write `n.+1`
+  (2026-11-01).
 - `[j]` or `[l, j]`, "Unknown interpretation for notation "[ _ ]"": the list
   notations are in `list_scope`. Add `Local Open Scope list_scope.`
   (2026-11-05).
-- `a - b` is notation for `a + - b`, and `x / y` for `x * / y`; a rewrite of
-  one into the other changes nothing (2026-10-21).
+- `rewrite` turning `a - b` into `a + - b`, or `x / y` into `x * / y`, changes
+  nothing: each is notation for the other (2026-10-21).
 - `@f n` with `Local Notation f := (M.f U0 El0)` reads `n` as the next
   explicit argument, though `f x xn ...` works applied. Write `@M.f _ U0 El0
   n` there (2026-10-29).
@@ -179,8 +175,8 @@ one section by these rules ([reviewing.md](reviewing.md)).
   application": a notation must stand for one term, not the arguments of
   several lemmas, so this parses as `M` applied to the rest. Write them out
   (2026-10-28).
-- A local notation may not share the name of a constant the same file
-  declares (2026-10-29).
+- `Local Notation` with the name of a constant the same file declares: this is
+  not allowed; rename one (2026-10-29).
 - `*)` in a header, as `[(ρ, *)]`, "Syntax error: illegal begin of vernac"
   at that line: it ends the comment wherever it appears. Write the point
   some other way (2026-10-29).
@@ -197,7 +193,6 @@ one section by these rules ([reviewing.md](reviewing.md)).
   `integral_plus`: `pose proof` keeps the redex, instance search does not
   see through it, and the `IsIntegrable` arguments stay as goals. `cbn beta
   in ia, ib` (2026-11-05).
-- 2026-11-06: `(A * C_cv (fun n => c + d n) c)%type` failing with "`c` has type `C` while it is expected to have type `Type`": `%type` reaches into the argument, so `+` there is the sum of types. Write `prod A (C_cv ...)` when a factor's term contains `+` or `*`.
 
 ## Universes: diagnosis and sections
 
