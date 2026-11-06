@@ -271,6 +271,10 @@ FTC along a path, the bound, the circle. Three batches.
 (1a) landed on 2026-11-05 in `Complex/CLimit`, `CDerivative` and
 `CauchyRiemann`, as the statements above, except that
 `C_derivable_eval` is under `Funext`, for the descent along `pclass`.
+(1b) landed on 2026-11-05 in `Complex/CSeriesAlgebra`, `CPowerRemainder`
+and `CPowerDerivative`, as the statements above; the bound in step 4 is
+`C_pow_rem_bound`, and it sums against the twice-derived series, which
+`C_ps_deriv_bounded` bounds at a smaller radius.
 
 **Checked against.** Beck et al., edition 1.6: pp. 13–14, 26, 29–30,
 60, 63, 65 (text), p. 29 and p. 71 (rendered); Li and Paulson, ITP 2016,

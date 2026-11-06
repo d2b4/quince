@@ -60,6 +60,7 @@ one section by these rules ([reviewing.md](reviewing.md)).
 
 ## ring_paths and field_paths
 
+- `cring_paths` failing at `vm_compute` with two different atom lists after `rewrite Csum_S` or `Csum_0`: the summand is left as a beta-redex, `(fun n => ...) N`, which reifies as one atom. `cbn beta` first (2026-11-05).
 - `field_lra` by `assert ... by field_lra`, "Proof is not complete", on
   `eps / 2 * m * / m = eps / 2` with `0 < m` in context: state the identity
   over variables, `forall k m : R, 0 < m -> k * m * / m = k`, and apply it. A
@@ -772,6 +773,7 @@ one section by these rules ([reviewing.md](reviewing.md)).
 
 ## Other tactics: cbn, rewrite, change and apply
 
+- `rewrite !Cmod_mult` running one step too far on `Cmod (npow w (S n))`, since `npow w (S n)` reduces to a product: count the rewrites, `rewrite Cmod_mult, Cmod_mult` (2026-11-05).
 - `cbn` unfolding more than the goal needs; then `rewrite`, "Found no
   subterm matching", `ring_paths`, or a lemma fails on what it left. Cases:
   `n + m` to `nat_iter n S m`; `cat_comp` to `catcomp_hset ...` on

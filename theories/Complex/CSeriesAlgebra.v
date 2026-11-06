@@ -1,0 +1,111 @@
+(** Limits of complex sequences: [C_cv] respects sums, opposites and a
+    constant factor, a tail has the same limit, and a bound on the modulus
+    of every term bounds the limit's; series with the same terms have the
+    same sum. The power series derivative of
+    CPowerDerivative takes the limit of its partial sums through these.
+
+    Original, against Analysis/ComplexCauchy; the coordinates are not used,
+    since the modulus gives each statement directly.
+
+    Contents:
+    1. Sums, opposites, constant factors
+    2. Tails
+    3. Bounds
+    4. Series with the same terms
+
+    Layer: Complex.
+    Dependencies: Analysis Complex, ComplexModulus, ComplexCauchy, ComplexSeries,
+    Sequences, LimitAlgebra;
+    Complex CLimit; Reals Axioms, Derived, Ring, Order, Inequalities; Numbers
+    Linarith; Algebra CRingTactic; Hierarchy Operations, Notations, Monoid,
+    Ring; HoTT Basics, Types, Spaces.Nat, Truncations.
+
+    License: MIT (this repository's LICENSE). *)
+
+From HoTT Require Import Basics Types Spaces.Nat.Core Truncations.Core.
+From Quince.Hierarchy Require Import Operations Notations Monoid Ring.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
+From Quince.Numbers Require Import Linarith.
+From Quince.Algebra Require Import CRingTactic.
+From Quince.Analysis Require Import Sequences LimitAlgebra Complex ComplexModulus ComplexCauchy
+  ComplexSeries.
+From Quince.Complex Require Import CLimit.
+From Stdlib Require Import Setoid Morphisms Ring Field.
+Local Open Scope hierarchy_scope.
+
+(** * 1. Sums, opposites, constant factors *)
+
+Lemma C_cv_plus (u v : nat -> C) (l m : C)
+  : C_cv u l -> C_cv v m -> C_cv (fun n => u n + v n) (l + m).
+Proof.
+  intros hu hv eps heps. pose proof (Rhalf_pos eps heps) as H2. pose proof (Rhalf_sum eps) as S.
+  refine (Trunc_rec _ (hu _ H2)). intros [N1 H1].
+  refine (Trunc_rec _ (hv _ H2)). intros [N2 H3].
+  apply tr. exists (N1 + N2)%nat. intros n hn.
+  pose proof (H1 n (leq_trans (leq_add_r N1 N2) hn)) as A.
+  pose proof (H3 n (leq_trans (leq_add_l N2 N1) hn)) as B.
+  assert (e : u n + v n - (l + m) = (u n - l) + (v n - m)) by cring_paths.
+  rewrite e. pose proof (Cmod_triangle (u n - l) (v n - m)). linarith.
+Qed.
+
+Lemma C_cv_neg (u : nat -> C) (l : C) : C_cv u l -> C_cv (fun n => - u n) (- l).
+Proof.
+  intros hu eps heps. refine (Trunc_functor (-1) _ (hu eps heps)). intros [N H]. exists N.
+  intros n hn. assert (e : - u n - - l = - (u n - l)) by cring_paths.
+  rewrite e, Cmod_neg. exact (H n hn).
+Qed.
+
+Lemma C_cv_scal (c : C) (u : nat -> C) (l : C) : C_cv u l -> C_cv (fun n => c * u n) (c * l).
+Proof.
+  intros hu eps heps.
+  pose proof (Cmod_plus_1_pos c) as P.
+  refine (Trunc_functor (-1) _ (hu (eps / (Cmod c + 1)) (Rdiv_pos _ _ heps P))). intros [N H].
+  exists N. intros n hn.
+  assert (e : c * u n - c * l = c * (u n - l)) by cring_paths.
+  rewrite e, Cmod_mult.
+  assert (hc : Cmod c ≤ Cmod c + 1) by (pose proof Rlt_0_1; linarith).
+  exact (Rmult_bound_lt _ _ _ _ P hc (Cmod_nonneg _) (H n hn)).
+Qed.
+
+(** * 2. Tails *)
+
+Lemma C_cv_S (u : nat -> C) (l : C) : C_cv u l -> C_cv (fun n => u (S n)) l.
+Proof.
+  intros hu eps heps. refine (Trunc_functor (-1) _ (hu eps heps)). intros [N H]. exists N.
+  intros n hn. exact (H (S n) (leq_succ_r hn)).
+Qed.
+
+(** * 3. Bounds *)
+
+Lemma C_cv_Cmod_le (u : nat -> C) (l : C) (B : R) (hu : C_cv u l) (hB : forall n, Cmod (u n) ≤ B)
+  : Cmod l ≤ B.
+Proof.
+  destruct (Rle_lt_dec (Cmod l) B) as [p | q]; [exact p | apply Empty_rec].
+  assert (P : 0 < Cmod l - B) by linarith.
+  refine (Trunc_rec _ (hu _ P)). intros [N H].
+  pose proof (H N (leq_refl N)) as A. pose proof (hB N) as C0.
+  assert (e : l = - (u N - l) + u N) by cring_paths.
+  pose proof (Rle_rewrite_l (ap Cmod e^) (Cmod_triangle (- (u N - l)) (u N))) as T.
+  rewrite Cmod_neg in T.
+  assert (k : Cmod l < Cmod l) by linarith.
+  exact (Rlt_irrefl _ k).
+Qed.
+
+(** * 4. Series with the same terms *)
+
+Lemma Csum_S (f : nat -> C) (N : nat) : Csum f (S N) = Csum f N + f (S N).
+Proof. reflexivity. Qed.
+
+Lemma Csum_ext (f g : nat -> C) (e : forall k, f k = g k) (N : nat) : Csum f N = Csum g N.
+Proof.
+  induction N as [| N IH].
+  - rewrite !Csum_0, e. reflexivity.
+  - rewrite !Csum_S, IH, e. reflexivity.
+Qed.
+
+Lemma C_infinite_sum_ext (f g : nat -> C) (l : C) (e : forall k, f k = g k)
+  : C_infinite_sum f l -> C_infinite_sum g l.
+Proof.
+  intros hf eps heps. refine (Trunc_functor (-1) _ (hf eps heps)). intros [N H]. exists N.
+  intros n hn. rewrite <- (Csum_ext f g e n). exact (H n hn).
+Qed.
