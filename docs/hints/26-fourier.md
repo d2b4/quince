@@ -36,61 +36,6 @@ the constant `trig 0` is `/ sqrt (2 * pi) * cos (INR 0 * x)`. Where a hint below
 "(b)'s", it means `Fourier/KernelProduct`, `PartialSums`, `MeanPolynomial`, `Periodic` and `Fejer`, with density from
 section 13's `Measure/ContinuousDense` (`continuous_dense_lp`, `continuous_dense_lp_interval`).
 
-## Fourier series (c2)
-
-Fourier series (c1) landed on 2026-11-06, in `Fourier/DirichletQuotient` and `Pointwise`, for a continuous `f`. This
-row asks less of `f` away from `x`, as Lebl's statements do, and adds the limit at a jump.
-
-**Statements.** Lebl, section 11.8.5 (p. 202): Theorem 11.8.10, for `2π`-periodic `f` Riemann
-integrable on `[−π, π]` with `|f(x + t) − f(x)| ≤ M |t|` for `|t| < δ`, `s_N(f; x) → f(x)`;
-Corollary 11.8.11, the same when `f` is continuous piecewise smooth on `[x − δ, x + δ]`. Here
-`f` is integrable on the circle, which covers Lebl's hypothesis only where a Riemann integrable
-function is shown integrable for `circle_measure`. The limit at a jump is stated in no text read
-here; Stein and Shakarchi, *Fourier Analysis*, chapter 2, which the row cites, is closed and was
-not read.
-
-**Route.**
-
-1. `circle_reflect_integrable`: for a periodic integrable `g`, the substitution `t ↦ x − t` on
-   the circle, from `integral_reflect`, `integral_translate` and a split of the interval at a
-   period. `PartialSums.circle_reflect` has it only for continuous `g`, through Riemann integrals.
-2. `fourier_partial_circle_integrable`: `PartialSums.circle_partial`, `circle_kernel` and
-   `fourier_partial_circle` again, over step 1.
-3. `dirichlet_tail` needs `g` and `dirichlet_quotient g` integrable, and `g` zero where
-   `sin (t / 2)` is. `Pointwise.gap_of_sin_half_zero` gives the zeros. The quotient is now bounded
-   only on the circle: `dirichlet_quotient_le` gives `6 |M|` for `|t| < d` and at most
-   `(6 / d) |g t|` elsewhere on `[−π, π]`, so it is dominated by an integrable function there. Move
-   from `integrable_dominated` on all of `R` to the circle with `integrable_with_density`.
-4. The jump: `D_N` is even, so `s_N(f; x) − (a + b) / 2 = ∫ D_N(t) g(t) dt` with
-   `g(t) = (f(x − t) + f(x + t) − a − b) / 2`. This `g` need not vanish at the multiples of `2π`,
-   so change it there, on a null set, before `dirichlet_tail` applies.
-
-**Lemmas in build order.**
-
-```coq
-(* over `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} *)
-Lemma circle_reflect_integrable (g : R -> R) `{!IsIntegrable circle_measure g} (hp : periodic g) (x : R)
-  : prod (IsIntegrable circle_measure (fun t => g (x - t)))
-      (integral circle_measure (fun t => g (x - t)) = integral circle_measure g).
-Lemma fourier_partial_circle_integrable (f : R -> R) `{!IsIntegrable circle_measure f}
-  (hp : periodic f) (N : nat) (x : R)
-  : fourier_partial f N x = integral circle_measure (fun t => dirichlet N t * f (x - t)).
-Theorem fourier_pointwise_integrable (f : R -> R) `{!IsIntegrable circle_measure f}
-  (hp : periodic f) (x d M : R) (hd : 0 < d)
-  (hL : forall t, Rabs t < d -> Rabs (f (x + t) - f x) ≤ M * Rabs t)
-  : Un_cv (fun N => fourier_partial f N x) (f x).
-Theorem fourier_pointwise_jump (f : R -> R) `{!IsIntegrable circle_measure f}
-  (hp : periodic f) (x a b d M : R) (hd : 0 < d)
-  (hr : forall t, 0 < t -> t < d -> Rabs (f (x + t) - a) ≤ M * t)
-  (hl : forall t, 0 < t -> t < d -> Rabs (f (x - t) - b) ≤ M * t)
-  : Un_cv (fun N => fourier_partial f N x) ((a + b) / 2).
-```
-
-**Split.** One batch; the jump can follow as its own if step 1 takes the room.
-
-**Checked against.** Lebl, section 11.8.5, p. 202 (rendered), and p. 203 (text); the statements
-typechecked at `e2bb79af`. The jump's route is suggested here, not taken from a text.
-
 ## Fourier transform (a)
 
 **Statements.** Axler, section 11C:

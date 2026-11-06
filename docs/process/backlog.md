@@ -323,3 +323,11 @@ maintain status columns. Pitfalls met while proving are in
   either. `Measure/SequenceSigma` gives only the σ-algebra on sequences,
   and `MartingaleConvergence` gives a limit without identifying it. Add
   the two as section 6 or 13 rows before (c) can start; (d) waits on (c).
+- 2026-11-06: `integral_reflect` keeps its two sides at strictly ordered
+  universe levels, so an odd function's integral over Lebesgue measure
+  cannot be shown `0` by reflection (`v = - v` will not typecheck at one
+  level), and a direct shift lemma through `integrable_translate` hit an
+  inconsistency in the `IsMeasurableMap (fun t => g (y + t))` instance.
+  `Fourier/SquareWave` went round it through Riemann integrals on the two
+  halves, which needs continuity. Find where the strict constraint enters
+  (`integral_dilate`, `epushforward_dilate`), and remove it if it can go.

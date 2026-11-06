@@ -1,17 +1,15 @@
 (** Functions of period [2π] on [R]. Every point is moved into [[-π, π]] by a multiple
     of the period, so a continuous periodic function is bounded and uniformly continuous
-    on [R], and its integral over any interval of length [2π], reflected or not, is its
-    integral over [[-π, π]].
+    on [R].
 
-    Original over [Analysis/IntegrationRules] and [Analysis/UniformContinuity]. These
+    Original over [Analysis/UniformContinuity]. These
     are the first steps of the proof of Theorem 174 in C. Rodriguez's MIT 18.102 lecture
     notes by A. Lin (Spring 2021), p. 85, read on the rendered page.
 
     Contents:
     1. Periodic functions
-    2. The shift and reflection of a period
-    3. Bounded and uniformly continuous
-    4. Examples
+    2. Bounded and uniformly continuous
+    3. Examples
 
     Layer: Fourier.
 
@@ -21,8 +19,7 @@ From HoTT Require Import Basics Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Notations.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist.
 From Quince.Numbers Require Import Linarith.
-From Quince.Analysis Require Import NatRound Continuity Derivatives Pi Integral IntegralLinear
-  IntegralContinuous Primitive IntegrationRules ExtremeValue UniformContinuity.
+From Quince.Analysis Require Import NatRound Continuity Pi ExtremeValue UniformContinuity.
 
 Local Open Scope hierarchy_scope.
 
@@ -99,96 +96,7 @@ Proof.
     rewrite e, (periodic_neg_INR g hp n), (periodic_INR g hp m). reflexivity.
 Qed.
 
-(** * 2. The shift and reflection of a period *)
-
-Section Shift.
-
-  Context `{ExcludedMiddle} (g : R -> R) (hg : forall x, continuity_pt g x) (hp : periodic g).
-
-  Local Notation P := (primitive g hg 0).
-
-  Lemma primitive_period_step (a b : R) (ab : a ≤ b)
-    : P (b + 2 * pi) - P (a + 2 * pi) = P b - P a.
-  Proof.
-    assert (l : a + 2 * pi ≤ b + 2 * pi) by linarith.
-    refine (primitive_increment g hg 0 _ _ l (cont_integrable g hg _ _ l) @ _).
-    refine (_ @ (primitive_increment g hg 0 _ _ ab (cont_integrable g hg _ _ ab))^).
-    assert (cm : continuous_on (fun t => g (t + 2 * pi) * 1) a b).
-    { intros t _ _. apply continuity_pt_mult; [| apply continuity_pt_const].
-      apply (continuity_pt_comp (fun y => y + 2 * pi) g t); [| exact (hg _)].
-      exact (continuity_pt_plus _ _ t (continuity_pt_id t) (continuity_pt_const _ t)). }
-    pose (pm := continuity_implies_RiemannInt _ a b ab cm).
-    assert (dphi : forall t, a ≤ t -> t ≤ b -> derivable_pt_lim (fun y => y + 2 * pi) t 1).
-    { intros t _ _.
-      refine (transport (derivable_pt_lim _ t) _
-                (derivable_pt_lim_plus _ _ t _ _ (derivable_pt_lim_id t)
-                   (derivable_pt_lim_const (2 * pi) t))).
-      ring_paths. }
-    refine ((RiemannInt_substitution_le g hg _ _ a b dphi pm l _)^ @ _).
-    apply RiemannInt_ext. intros y. rewrite (hp y). ring_paths.
-  Qed.
-
-  Lemma primitive_period_const (a b : R)
-    : P (a + 2 * pi) - P a = P (b + 2 * pi) - P b.
-  Proof.
-    destruct (Rle_lt_dec a b) as [l | l].
-    - pose proof (primitive_period_step a b l). linarith.
-    - pose proof (primitive_period_step b a (Rlt_le_incl _ _ l)). linarith.
-  Qed.
-
-  Lemma periodic_RiemannInt_shift (c : R) (pr1 : Riemann_integrable g (- pi) pi)
-    (pr2 : Riemann_integrable g (c - pi) (c + pi))
-    : RiemannInt g (c - pi) (c + pi) pr2 = RiemannInt g (- pi) pi pr1.
-  Proof.
-    pose proof pi_pos as hpi.
-    assert (l1 : c - pi ≤ c + pi) by linarith.
-    assert (l2 : - pi ≤ pi) by linarith.
-    refine ((primitive_increment g hg 0 _ _ l1 pr2)^ @ _ @ primitive_increment g hg 0 _ _ l2 pr1).
-    pose proof (primitive_period_const (c - pi) (- pi)) as e.
-    assert (e1 : c - pi + 2 * pi = c + pi) by ring_paths.
-    assert (e2 : - pi + 2 * pi = pi) by ring_paths.
-    rewrite e1, e2 in e. exact e.
-  Qed.
-
-  Lemma periodic_RiemannInt_reflect (x : R) (pr1 : Riemann_integrable g (- pi) pi)
-    (pr2 : Riemann_integrable (fun t => g (x - t)) (- pi) pi)
-    : RiemannInt (fun t => g (x - t)) (- pi) pi pr2 = RiemannInt g (- pi) pi pr1.
-  Proof.
-    pose proof pi_pos as hpi.
-    assert (l1 : x - pi ≤ x + pi) by linarith.
-    assert (lt : x - pi < x + pi) by linarith.
-    assert (l2 : - pi ≤ pi) by linarith.
-    assert (cn : continuous_on (fun t => g (x - t) * - (1)) (- pi) pi).
-    { intros t _ _. apply continuity_pt_mult; [| apply continuity_pt_const].
-      apply (continuity_pt_comp (fun y => x - y) g t); [| exact (hg _)].
-      exact (continuity_pt_minus _ _ t (continuity_pt_const _ t) (continuity_pt_id t)). }
-    pose (pn := continuity_implies_RiemannInt _ _ _ l2 cn).
-    assert (dphi : forall t, - pi ≤ t -> t ≤ pi -> derivable_pt_lim (fun y => x - y) t (- (1))).
-    { intros t _ _.
-      refine (transport (derivable_pt_lim _ t) _
-                (derivable_pt_lim_minus _ _ t _ _ (derivable_pt_lim_const x t)
-                   (derivable_pt_lim_id t))).
-      ring_paths. }
-    pose proof (RiemannInt_substitution g hg _ _ _ _ dphi pn) as s.
-    cbn beta in s.
-    assert (e1 : x - - pi = x + pi) by ring_paths.
-    rewrite e1 in s.
-    pose (q := cont_integrable g hg (x - pi) (x + pi) l1).
-    rewrite (primitive_lt g hg _ _ lt q), (periodic_RiemannInt_shift x pr1 q) in s.
-    assert (op : RiemannInt (fun t => g (x - t) * - (1)) (- pi) pi pn
-                = - RiemannInt (fun t => g (x - t)) (- pi) pi pr2).
-    { assert (cm : continuous_on (fun t => - g (x - t)) (- pi) pi).
-      { intros t _ _. apply continuity_pt_opp.
-        apply (continuity_pt_comp (fun y => x - y) g t); [| exact (hg _)].
-        exact (continuity_pt_minus _ _ t (continuity_pt_const _ t) (continuity_pt_id t)). }
-      refine (_ @ RiemannInt_opp _ _ _ pr2 (continuity_implies_RiemannInt _ _ _ l2 cm)).
-      apply RiemannInt_ext. intros y. ring_paths. }
-    rewrite op in s. linarith.
-  Qed.
-
-End Shift.
-
-(** * 3. Bounded and uniformly continuous *)
+(** * 2. Bounded and uniformly continuous *)
 
 Section Bounded.
 
@@ -234,6 +142,6 @@ Section Bounded.
 
 End Bounded.
 
-(** * 4. Examples *)
+(** * 3. Examples *)
 
 Example periodic_const (c : R) : periodic (fun _ => c) := fun _ => idpath.

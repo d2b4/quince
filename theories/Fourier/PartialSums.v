@@ -1,6 +1,6 @@
-(** Partial sums of the Fourier series and their means. For a continuous function [f]
-    of period [2π], the partial sum is the convolution of [f] with the Dirichlet kernel
-    and the mean of the partial sums the convolution with the Fejér kernel.
+(** Partial sums of the Fourier series and their means. For an integrable function [f]
+    of period [2π], the partial sum is the convolution of [f] with the Dirichlet kernel;
+    for a continuous one, the mean of the partial sums is the convolution with the Fejér kernel.
     [Fourier/MeanPolynomial] holds the mean as a trigonometric polynomial.
 
     Original over [Fourier/KernelProduct], [Fourier/FejerKernel], [Fourier/FejerIntegral]
@@ -23,7 +23,7 @@ From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Continuity Pi Integral IntegralLinear IntegralContinuous.
 From Quince.Measure Require Import MeasurableMap Borel Integrable IntegralLinear L2Inner
   MeasurableReal.
-From Quince.Fourier Require Import CircleMeasure RiemannLebesgue FejerKernel FejerIntegral Periodic
+From Quince.Fourier Require Import CircleMeasure CircleReflect RiemannLebesgue FejerKernel FejerIntegral Periodic
   KernelProperties KernelProduct TrigFunctions.
 
 Local Open Scope hierarchy_scope.
@@ -63,86 +63,81 @@ Section Convolution.
     exact (RiemannInt_le u v _ _ pu pv h).
   Qed.
 
-  Lemma circle_reflect (g : R -> R) (hg : forall t, continuity_pt g t) (hp : periodic g) (x : R)
-    : integral circle_measure (fun t => g (x - t)) = integral circle_measure g.
+  Global Instance integrable_mult_sum_trig (f : R -> R) `{!IsIntegrable circle_measure f}
+    (M : nat) (x : R)
+    : IsIntegrable circle_measure (fun t => f t * sum_range (fun n => trig n t * trig n x) M).
   Proof.
-    pose proof pi_pos.
-    assert (l : - pi ≤ pi) by linarith.
-    pose (pg := continuity_implies_RiemannInt g _ _ l (fun t _ _ => hg t)).
-    pose (pr := continuity_implies_RiemannInt _ _ _ l
-                  (fun t _ _ => continuity_pt_reflect g hg x t)).
-    rewrite (integral_circle_continuous _ (continuity_pt_reflect g hg x) pr),
-      (integral_circle_continuous g hg pg).
-    exact (periodic_RiemannInt_reflect g hg hp x pg pr).
+    induction M as [| M IH].
+    - assert (e : (fun t => f t * sum_range (fun n => trig n t * trig n x) 0%nat) = (fun _ => 0)).
+      { apply path_forall. intros t. cbn. ring_paths. }
+      rewrite e. exact (integrable_zero circle_measure).
+    - assert (e : (fun t => f t * sum_range (fun n => trig n t * trig n x) (S M))
+                  = (fun t => f t * sum_range (fun n => trig n t * trig n x) M
+                              + trig M x * (f t * trig M t))).
+      { apply path_forall. intros t. rewrite sum_range_succ. ring_paths. }
+      pose proof (integrable_mult_trig f M) as im.
+      pose proof (integrable_scal circle_measure (trig M x) (fun t => f t * trig M t)) as is.
+      rewrite e. exact (integrable_plus circle_measure _ _).
   Qed.
 
-  Context (f : R -> R) (hf : forall x, continuity_pt f x) (hp : periodic f).
-
-  Lemma circle_partial (M : nat) (x : R)
+  Lemma circle_partial (f : R -> R) `{!IsIntegrable circle_measure f} (M : nat) (x : R)
     : trig_sum (fourier_coef f) M x
       = integral circle_measure
           (fun t => f t * sum_range (fun n => trig n t * trig n x) M).
   Proof.
     unfold trig_sum.
-    assert (c : forall n t, continuity_pt (fun y => trig n y * trig n x) t).
-    { intros n t. apply continuity_pt_mult; [exact (continuity_pt_trig n t) |].
-      apply continuity_pt_const. }
     induction M as [| M IH].
     - assert (e : (fun t => f t * sum_range (fun n => trig n t * trig n x) 0%nat) = (fun _ => 0)).
       { apply path_forall. intros t. cbn. ring_paths. }
       rewrite e, (circle_const 0). cbn. ring_paths.
-    - rewrite sum_range_succ, IH.
-      assert (cs : forall t, continuity_pt (fun y => f y * sum_range (fun n => trig n y * trig n x) M) t).
-      { intros t. apply continuity_pt_mult; [exact (hf t) |].
-        apply (continuity_pt_sum_range (fun n y => trig n y * trig n x)). intros k. exact (c k t). }
-      assert (cl : forall t, continuity_pt (fun y => f y * (trig M y * trig M x)) t).
-      { intros t. exact (continuity_pt_mult _ _ t (hf t) (c M t)). }
-      pose proof (integrable_circle_continuous _ cs).
-      pose proof (integrable_circle_continuous _ cl).
-      assert (e : (fun t => f t * sum_range (fun n => trig n t * trig n x) (S M))
+    - assert (e : (fun t => f t * sum_range (fun n => trig n t * trig n x) (S M))
                   = (fun t => f t * sum_range (fun n => trig n t * trig n x) M
-                              + f t * (trig M t * trig M x))).
+                              + trig M x * (f t * trig M t))).
       { apply path_forall. intros t. rewrite sum_range_succ. ring_paths. }
-      rewrite e, (integral_plus circle_measure _ _).
-      apply ap.
-      assert (cm : forall t, continuity_pt (fun y => f y * trig M y) t).
-      { intros t. exact (continuity_pt_mult _ _ t (hf t) (continuity_pt_trig M t)). }
-      pose proof (measurable_of_continuity_pt _ cm).
-      unfold fourier_coef. rewrite l2_inner_at.
-      refine (_ @ (integral_scal circle_measure (trig M x) (fun y => f y * trig M y))^ @ _).
-      + ring_paths.
-      + apply ap, path_forall. intros t. ring_paths.
+      pose proof (integrable_mult_trig f M) as im.
+      pose proof (integrable_mult_sum_trig f M x) as ism.
+      pose proof (integrable_scal circle_measure (trig M x) (fun t => f t * trig M t)) as is.
+      rewrite sum_range_succ, IH, e, (integral_plus circle_measure _ _).
+      apply ap. rewrite (integral_scal circle_measure (trig M x) (fun t => f t * trig M t)).
+      unfold fourier_coef. rewrite l2_inner_at. ring_paths.
   Qed.
 
   (** [u] is any continuous kernel of period [2π]. *)
-  Lemma circle_kernel (u : R -> R) (hu : forall t, continuity_pt u t) (hup : periodic u) (x : R)
+  Lemma circle_kernel (f : R -> R) `{!IsIntegrable circle_measure f} (hp : periodic f)
+    (u : R -> R) (hu : forall t, continuity_pt u t) (hup : periodic u) (x : R)
     : integral circle_measure (fun t => f t * u (x - t))
       = integral circle_measure (fun t => u t * f (x - t)).
   Proof.
-    refine (_ @ circle_reflect (fun t => u t * f (x - t))
-                  (fun t => continuity_pt_mult _ _ t (hu t) (continuity_pt_reflect f hf x t))
+    pose proof (integrable_circle_reflect f hp x) as i.
+    pose proof (integrable_circle_kernel u hu hup _ (IsIntegrable0 := i)) as j.
+    refine (_ @ integral_circle_reflect (fun t => u t * f (x - t))
                   (periodic_mult _ _ hup (periodic_reflect f hp x)) x).
     apply ap, path_forall. intros t. cbn beta.
     assert (e : x - (x - t) = t) by ring_paths.
     rewrite e. exact (Rmult_comm _ _).
   Qed.
 
-  Lemma fourier_partial_circle (N : nat) (x : R)
+  Lemma fourier_partial_circle (f : R -> R) `{!IsIntegrable circle_measure f} (hp : periodic f)
+    (N : nat) (x : R)
     : fourier_partial f N x = integral circle_measure (fun t => dirichlet N t * f (x - t)).
   Proof.
-    unfold fourier_partial. rewrite circle_partial.
-    refine (_ @ circle_kernel (dirichlet N) (continuity_pt_dirichlet N) (dirichlet_periodic N) x).
+    unfold fourier_partial. rewrite (circle_partial f (IsIntegrable0 := integrable_circle_lift f hp)).
+    refine (_ @ circle_kernel f hp (dirichlet N) (continuity_pt_dirichlet N)
+                  (dirichlet_periodic N) x).
     apply ap, path_forall. intros t. rewrite trig_kernel_sum. reflexivity.
   Qed.
+
+  Context (f : R -> R) (hf : forall x, continuity_pt f x) (hp : periodic f).
 
   Lemma fejer_mean_circle (N : nat) (x : R)
     : fejer_mean f N x = integral circle_measure (fun t => fejer_kernel N t * f (x - t)).
   Proof.
+    pose proof (integrable_circle_continuous f hf).
     assert (c : forall k t, continuity_pt (fun y => dirichlet k y * f (x - y)) t).
     { intros k t. exact (continuity_pt_mult _ _ t (continuity_pt_dirichlet k t)
                            (continuity_pt_reflect f hf x t)). }
     unfold fejer_mean.
-    rewrite (sum_range_ext _ _ _ (fun k _ => fourier_partial_circle k x)).
+    rewrite (sum_range_ext _ _ _ (fun k _ => fourier_partial_circle f hp k x)).
     rewrite <- (circle_sum_range (fun k y => dirichlet k y * f (x - y)) c).
     assert (m : IsMeasurableMap (fun t => sum_range (fun k => dirichlet k t * f (x - t)) (S N))).
     { exact (measurable_of_continuity_pt _
@@ -157,7 +152,8 @@ Section Convolution.
     (pr : Riemann_integrable (fun t => dirichlet N t * f (x - t)) (- pi) pi)
     : fourier_partial f N x = RiemannInt _ (- pi) pi pr.
   Proof.
-    refine (fourier_partial_circle N x @ integral_circle_continuous _ _ pr).
+    pose proof (integrable_circle_continuous f hf).
+    refine (fourier_partial_circle f hp N x @ integral_circle_continuous _ _ pr).
     intros t. exact (continuity_pt_mult _ _ t (continuity_pt_dirichlet N t)
                        (continuity_pt_reflect f hf x t)).
   Qed.

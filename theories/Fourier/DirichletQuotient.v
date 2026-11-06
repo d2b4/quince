@@ -1,4 +1,4 @@
-(** The Dirichlet kernel against a function vanishing at the kernel's peaks. Dividing by
+(** The Dirichlet kernel against an integrable function. Dividing by
     [sin (t / 2)] splits the kernel, so that the integral of [D_N g] over the circle is a
     combination of two Fourier coefficients and tends to [0] ([dirichlet_tail]); the quotient
     is bounded by [|g t| * (6 / |t|)] on [[-π, π]] ([dirichlet_quotient_le]).
@@ -27,7 +27,7 @@ From Quince.Analysis Require Import Sequences LimitAlgebra TrigSeries TrigIdenti
 From Quince.Measure Require Import MeasurableMap Borel Integrable IntegralLinear L2Inner
   MeasurableReal.
 From Quince.Fourier Require Import TrigIntegrals TrigFunctions KernelProduct FejerKernel
-  FejerIntegral Periodic CircleMeasure RiemannLebesgue.
+  FejerIntegral KernelProperties Periodic CircleMeasure CircleWindow RiemannLebesgue.
 
 Local Open Scope hierarchy_scope.
 
@@ -39,101 +39,6 @@ Section DirichletQuotient.
   Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat}.
 
   (** * 1. The splitting of the kernel *)
-
-  Lemma periodic_of_sin_half_zero (g : R -> R) (hp : periodic g) (t : R) (hz : sin (t / 2) = 0)
-    : g t = g 0.
-  Proof.
-    destruct (period_reduce t) as [s [[l u] r]].
-    pose proof (one_minus_cos t) as et.
-    rewrite hz in et.
-    assert (ct : cos t = 1).
-    { assert (e : 2 * (0 * 0) = (0 : R)) by ring_paths.
-      assert (e2 : 1 - cos t = 0) by exact (et @ e). linarith. }
-    pose proof (r cos (fun y => snd (sin_cos_two_pi y)) t) as cs.
-    rewrite ct in cs.
-    pose proof (one_minus_cos (t + s)) as es.
-    rewrite cs in es.
-    assert (sq : sin ((t + s) / 2) * sin ((t + s) / 2) = 0) by linarith.
-    assert (z : t + s = 0).
-    { destruct (dec (t + s = 0)) as [z | nz]; [exact z |].
-      assert (pa : 0 < Rabs (t + s)) by exact (Rabs_pos_lt _ nz).
-      assert (ub : Rabs (t + s) ≤ pi) by (apply Rabs_le; linarith).
-      destruct (sin_half_square_bound (Rabs (t + s)) (t + s) pa (Rle_refl _) ub) as [a b].
-      rewrite sq in b.
-      destruct (Rlt_irrefl 0 (Rlt_le_trans _ _ _ a b)). }
-    rewrite <- (r g hp t), z. reflexivity.
-  Qed.
-
-  Definition dirichlet_quotient (g : R -> R) (t : R) : R := g t * cos (t / 2) / sin (t / 2).
-
-  Lemma dirichlet_split (g : R -> R) (hz : forall t, sin (t / 2) = 0 -> g t = 0) (N : nat) (t : R)
-    : 2 * pi * (dirichlet N t * g t)
-      = dirichlet_quotient g t * sin (INR (S N) * t) - g t * cos (INR (S N) * t).
-  Proof.
-    pose proof Rlt_0_2.
-    unfold dirichlet_quotient.
-    destruct (dec (sin (t / 2) = 0)) as [z | nz].
-    - rewrite (hz t z). ring_paths.
-    - pose proof (dirichlet_mul_sin N t) as m.
-      assert (e : (INR N + / 2) * t = INR (S N) * t + - (t / 2)) by (cbn; field_lra).
-      rewrite e, (fst (sin_cos_plus _ _)), (fst (sin_cos_neg _)), (snd (sin_cos_neg _)) in m.
-      assert (i : / sin (t / 2) * sin (t / 2) = 1) by exact (Rinv_l_left _ nz).
-      assert (l : (2 * pi * sin (t / 2) * dirichlet N t) * (/ sin (t / 2) * g t)
-                  = (/ sin (t / 2) * sin (t / 2)) * (2 * pi * (dirichlet N t * g t)))
-        by ring_paths.
-      rewrite m, i in l.
-      refine (_ @ l^ @ _); [ring_paths |].
-      assert (k : forall a b c d s : R,
-                (a * c + d * - s) * (/ s * b) = b * c / s * a - (/ s * s) * (b * d))
-        by (intros; ring_paths).
-      rewrite k, i. ring_paths.
-  Qed.
-
-  (** Lebl's proof of 11.8.10, for any [g] that vanishes where [sin (t / 2)] does: the two
-      integrals are multiples of Fourier coefficients, which tend to [0]. *)
-  Theorem dirichlet_tail (g : R -> R) `{!IsIntegrable circle_measure g}
-    `{!IsIntegrable circle_measure (dirichlet_quotient g)}
-    (hz : forall t, sin (t / 2) = 0 -> g t = 0)
-    : Un_cv (fun N => integral circle_measure (fun t => dirichlet N t * g t)) 0.
-  Proof.
-    pose proof two_pi_pos as tp.
-    pose (a := / sqrt pi).
-    assert (ai : / a * a = 1) by exact (Rinv_l_left _ (Rlt_neq _ (inv_sqrt_pos _ pi_pos))).
-    assert (ti : / (2 * pi) * (2 * pi) = 1) by exact (Rinv_l_left _ (Rlt_neq _ tp)).
-    pose (c := / (2 * pi) * / a).
-    assert (key : forall N, c * fourier_coef (dirichlet_quotient g) (S (N + N))%nat
-                            + - c * fourier_coef g (S (S (N + N)))%nat
-                            = integral circle_measure (fun t => dirichlet N t * g t)).
-    { intros N. unfold fourier_coef, l2_inner.
-      pose proof (integrable_mult_trig (dirichlet_quotient g) (S (N + N))) as i1.
-      pose proof (integrable_mult_trig g (S (S (N + N)))) as i2.
-      pose proof i1 as j1. destruct j1 as [m1 _]. pose proof i2 as j2. destruct j2 as [m2 _].
-      rewrite <- (integral_scal circle_measure c), <- (integral_scal circle_measure (- c)),
-        <- (integral_plus circle_measure).
-      2,3: exact (integrable_scal circle_measure _ _).
-      2: exact m2.
-      2: exact m1.
-      apply ap, path_forall. intros t.
-      rewrite trig_odd, trig_even_succ.
-      pose proof (dirichlet_split g hz N t) as s.
-      assert (d : dirichlet N t * g t = / (2 * pi) * (2 * pi * (dirichlet N t * g t))).
-      { assert (e : forall X : R, / (2 * pi) * (2 * pi * X) = (/ (2 * pi) * (2 * pi)) * X)
-          by (intros; ring_paths).
-        rewrite e, ti. ring_paths. }
-      rewrite d, s.
-      assert (r : forall q S G C : R,
-        c * (q * (a * S)) + - c * (G * (a * C)) = (/ a * a) * (/ (2 * pi) * (q * S - G * C)))
-        by (intros; unfold c; ring_paths).
-      refine (r _ _ _ _ @ _). rewrite ai. ring_paths. }
-    refine (Un_cv_ext _ _ _ key _).
-    assert (z : c * 0 + - c * 0 = 0) by ring_paths.
-    rewrite <- z.
-    refine (CV_plus _ _ _ _ (CV_scal c _ 0 _) (CV_scal (- c) _ 0 _)).
-    - refine (Un_cv_subseq _ _ (fun N => S (N + N))%nat _ (riemann_lebesgue _)).
-    - refine (Un_cv_subseq _ _ (fun N => S (S (N + N)))%nat _ (riemann_lebesgue _)).
-  Qed.
-
-  (** * 2. The quotient bounded *)
 
   Lemma sin_half_lower_nonneg (t : R) (h0 : 0 ≤ t) (h1 : t ≤ pi) : t ≤ 6 * sin (t / 2).
   Proof.
@@ -160,6 +65,86 @@ Section DirichletQuotient.
       rewrite e, (fst (sin_cos_neg _)) in s.
       pose proof (Rabs_opp_le (sin (t / 2))). linarith.
   Qed.
+
+  Lemma sin_half_ne_zero (t : R) (hl : - pi ≤ t) (hu : t ≤ pi) (ht : t <> 0) : sin (t / 2) <> 0.
+  Proof.
+    intros z. pose proof (sin_half_lower t hl hu) as s.
+    pose proof (Rabs_pos_lt _ ht) as pt.
+    rewrite z, Rabs_R0 in s.
+    assert (e : (6 : R) * 0 = 0) by ring_paths.
+    rewrite e in s. exact (Rlt_not_le _ _ pt s).
+  Qed.
+
+  Definition dirichlet_quotient (g : R -> R) (t : R) : R := g t * cos (t / 2) / sin (t / 2).
+
+  Lemma dirichlet_split (g : R -> R) (N : nat) (t : R) (nz : sin (t / 2) <> 0)
+    : 2 * pi * (dirichlet N t * g t)
+      = dirichlet_quotient g t * sin (INR (S N) * t) - g t * cos (INR (S N) * t).
+  Proof.
+    pose proof Rlt_0_2.
+    unfold dirichlet_quotient.
+    pose proof (dirichlet_mul_sin N t) as m.
+    assert (e : (INR N + / 2) * t = INR (S N) * t + - (t / 2)) by (cbn; field_lra).
+    rewrite e, (fst (sin_cos_plus _ _)), (fst (sin_cos_neg _)), (snd (sin_cos_neg _)) in m.
+    assert (i : / sin (t / 2) * sin (t / 2) = 1) by exact (Rinv_l_left _ nz).
+    assert (l : (2 * pi * sin (t / 2) * dirichlet N t) * (/ sin (t / 2) * g t)
+                = (/ sin (t / 2) * sin (t / 2)) * (2 * pi * (dirichlet N t * g t)))
+      by ring_paths.
+    rewrite m, i in l.
+    refine (_ @ l^ @ _); [ring_paths |].
+    assert (k : forall a b c d s : R,
+              (a * c + d * - s) * (/ s * b) = b * c / s * a - (/ s * s) * (b * d))
+      by (intros; ring_paths).
+    rewrite k, i. ring_paths.
+  Qed.
+
+  (** Lebl's proof of 11.8.10: the two integrals are multiples of Fourier coefficients, which
+      tend to [0]. The splitting fails only at [t = 0] on the circle, which is null. *)
+  Theorem dirichlet_tail (g : R -> R) `{!IsIntegrable circle_measure g}
+    `{!IsIntegrable circle_measure (dirichlet_quotient g)}
+    : Un_cv (fun N => integral circle_measure (fun t => dirichlet N t * g t)) 0.
+  Proof.
+    pose proof two_pi_pos as tp.
+    pose (a := / sqrt pi).
+    assert (ai : / a * a = 1) by exact (Rinv_l_left _ (Rlt_neq _ (inv_sqrt_pos _ pi_pos))).
+    assert (ti : / (2 * pi) * (2 * pi) = 1) by exact (Rinv_l_left _ (Rlt_neq _ tp)).
+    pose (c := / (2 * pi) * / a).
+    assert (key : forall N, c * fourier_coef (dirichlet_quotient g) (S (N + N))%nat
+                            + - c * fourier_coef g (S (S (N + N)))%nat
+                            = integral circle_measure (fun t => dirichlet N t * g t)).
+    { intros N. unfold fourier_coef, l2_inner.
+      pose proof (integrable_mult_trig (dirichlet_quotient g) (S (N + N))) as i1.
+      pose proof (integrable_mult_trig g (S (S (N + N)))) as i2.
+      pose proof i1 as j1. destruct j1 as [m1 _]. pose proof i2 as j2. destruct j2 as [m2 _].
+      rewrite <- (integral_scal circle_measure c), <- (integral_scal circle_measure (- c)),
+        <- (integral_plus circle_measure).
+      2,3: exact (integrable_scal circle_measure _ _).
+      2: exact m2.
+      2: exact m1.
+      pose proof (measurable_of_continuity_pt _ (continuity_pt_dirichlet N)) as mD.
+      destruct IsIntegrable0 as [mg fg].
+      refine (circle_integral_away _ _ (fun t n l u => _)).
+      rewrite trig_odd, trig_even_succ.
+      pose proof (dirichlet_split g N t
+                    (sin_half_ne_zero t l (Rlt_le_incl _ _ u) n)) as s.
+      assert (d : dirichlet N t * g t = / (2 * pi) * (2 * pi * (dirichlet N t * g t))).
+      { assert (e : forall X : R, / (2 * pi) * (2 * pi * X) = (/ (2 * pi) * (2 * pi)) * X)
+          by (intros; ring_paths).
+        rewrite e, ti. ring_paths. }
+      rewrite d, s.
+      assert (r : forall q S G C : R,
+        c * (q * (a * S)) + - c * (G * (a * C)) = (/ a * a) * (/ (2 * pi) * (q * S - G * C)))
+        by (intros; unfold c; ring_paths).
+      refine (r _ _ _ _ @ _). rewrite ai. ring_paths. }
+    refine (Un_cv_ext _ _ _ key _).
+    assert (z : c * 0 + - c * 0 = 0) by ring_paths.
+    rewrite <- z.
+    refine (CV_plus _ _ _ _ (CV_scal c _ 0 _) (CV_scal (- c) _ 0 _)).
+    - refine (Un_cv_subseq _ _ (fun N => S (N + N))%nat _ (riemann_lebesgue _)).
+    - refine (Un_cv_subseq _ _ (fun N => S (S (N + N)))%nat _ (riemann_lebesgue _)).
+  Qed.
+
+  (** * 2. The quotient bounded *)
 
   Lemma dirichlet_quotient_periodic (g : R -> R) (hp : periodic g)
     : periodic (dirichlet_quotient g).

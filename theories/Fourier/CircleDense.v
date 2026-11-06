@@ -28,7 +28,7 @@ From Quince.Analysis Require Import Continuity RealPower Pi Sqrt.
 From Quince.Measure Require Import MeasurableMap MeasurableReal Borel IntegralAE AlmostEverywhere
   IndicatorReal IntervalLength LebesgueIntervals LebesgueBorel WithDensity LpIntegrable L2Inner
   L2Hilbert Minkowski StepFunction ContinuousDense.
-From Quince.Fourier Require Import CircleMeasure TrigFunctions TrigSystem Periodic PeriodicExtend
+From Quince.Fourier Require Import CircleMeasure CircleWindow TrigFunctions TrigSystem Periodic PeriodicExtend
   PartialSums MeanPolynomial Fejer.
 
 Local Open Scope hierarchy_scope.
@@ -69,13 +69,6 @@ Section CircleDense.
     pose proof (integrable_of_with_density lebesgue (rind circle_set) (rind_nonneg circle_set)
                   (fun x => f x * f x)) as i.
     exact (integrable_ext lebesgue _ _ (fun x => (square_cut circle_set f x)^)).
-  Qed.
-
-  Lemma ae_ne_point (a : R) : ae lebesgue (fun x => x <> a).
-  Proof.
-    refine (Build_ae lebesgue (fun y => Build_HProp (y = a))
-              (measurable_point a) (lebesgue_point a) _).
-    intros x n e. exact (n e).
   Qed.
 
   (** * 2. Continuous periodic functions are dense *)

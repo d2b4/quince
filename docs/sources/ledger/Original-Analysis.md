@@ -388,16 +388,21 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Fourier/FejerKernel.v` | original over `Fourier/TrigIntegrals`; the kernels of Proposition 173 in the MIT 18.102 notes (2021), p. 83, with a different proof |
 | `theories/Fourier/KernelProperties.v` | original over `Fourier/FejerKernel`; properties of the same proposition, with a different proof |
 | `theories/Fourier/FejerIntegral.v` | original over `Fourier/FejerKernel`, `CircleMeasure`; properties (3) and (4) of the same proposition |
-| `theories/Fourier/Periodic.v` | original over `Analysis/IntegrationRules`, `UniformContinuity`; the first steps of Theorem 174's proof in the MIT 18.102 notes (2021), p. 85 |
+| `theories/Fourier/Periodic.v` | original over `Analysis/NatRound`, `UniformContinuity`; the first steps of Theorem 174's proof in the MIT 18.102 notes (2021), p. 85 |
 | `theories/Fourier/KernelProduct.v` | original over `Fourier/TrigFunctions`, `FejerKernel`; toward the means of Proposition 173 in the same notes, p. 83 |
-| `theories/Fourier/PartialSums.v` | original over `Fourier/KernelProduct`, `FejerKernel`, `FejerIntegral`, `RiemannLebesgue`; the means of Proposition 173 in the same notes, p. 83, as convolutions |
+| `theories/Fourier/PartialSums.v` | original over `Fourier/KernelProduct`, `FejerKernel`, `FejerIntegral`, `RiemannLebesgue`, `CircleReflect`; the means of Proposition 173 in the same notes, p. 83, as convolutions |
 | `theories/Fourier/MeanPolynomial.v` | original over `Fourier/PartialSums` |
 | `theories/Fourier/Fejer.v` | original over `Fourier/PartialSums`, `Periodic`; Theorem 174 of the same notes, p. 85, on any interval |
 | `theories/Fourier/PeriodicExtend.v` | original over `Fourier/Periodic`; the extension of a function with zero ends that the MIT 18.102 notes (2021), p. 85, assert |
 | `theories/Fourier/CircleDense.v` | original over `Measure/ContinuousDense`, `Fourier/PeriodicExtend`, `Fejer`; continuous periodic functions and trigonometric polynomials dense in `L²` of the circle, as used in the same notes, p. 85 and Theorem 177, p. 87 |
 | `theories/Fourier/Parseval.v` | original over `Fourier/CircleDense`, `LinearAlgebra/Orthonormal`; Lebl, *Basic Analysis II*, v6.3, 11.8.13, for real `L²` functions; Axler (2020), 11.30; the route of the same notes' Theorem 177, with best approximation in place of their Proposition 176 |
-| `theories/Fourier/DirichletQuotient.v` | original over `Fourier/RiemannLebesgue`, `FejerKernel`, `FejerIntegral`, `Periodic`; the proof of Lebl, *Basic Analysis II*, v6.3, 11.8.10, pp. 202-203 |
-| `theories/Fourier/Pointwise.v` | original over `Fourier/DirichletQuotient`, `PartialSums`; Lebl, v6.3, 11.8.10 and 11.8.11, p. 202, for a continuous `f` |
+| `theories/Measure/RealSign.v` | original over `Measure/IndicatorReal`, `MeasurableReal` |
+| `theories/Fourier/CircleWindow.v` | original over `Fourier/CircleMeasure`, `Periodic`, for an integrable `f` |
+| `theories/Fourier/CircleReflect.v` | original over `Fourier/CircleWindow`; the substitution in the proof of Lebl, v6.3, 11.8.10, pp. 202-203, done there for Riemann integrals |
+| `theories/Fourier/DirichletQuotient.v` | original over `Fourier/RiemannLebesgue`, `FejerKernel`, `FejerIntegral`, `Periodic`, `CircleWindow`; the proof of Lebl, *Basic Analysis II*, v6.3, 11.8.10, pp. 202-203 |
+| `theories/Fourier/QuotientBound.v` | original over `Fourier/DirichletQuotient` |
+| `theories/Fourier/SquareWave.v` | original over `Measure/RealSign`, `LebesgueRiemann`, `Fourier/CircleWindow`, `CircleReflect`, `KernelProperties` |
+| `theories/Fourier/Pointwise.v` | original over `Fourier/QuotientBound`, `SquareWave`, `PartialSums`; Lebl, v6.3, 11.8.10 and 11.8.11, p. 202, for `f` integrable on the circle; the jump is stated in no text read |
 | `theories/Complex/CPsIdentity.v` | original over `Complex/CPowerDerivative`, `CAnalyticDeriv`; the coefficient case of Beck 8.2.1's proof, one coefficient at a time, and uniqueness of the coefficients |
 | `theories/Complex/CLiouville.v` | original over `Complex/CCoefficient`, `CAnalytic`, `CPsIdentity`; Beck 5.3.4, through the coefficients instead of `f'` |
 | `theories/Analysis/IntegralPositive.v` | original over `Analysis/IntegralLinear`, `IntegralAdditive`; a continuous nonnegative function with integral zero vanishes |

@@ -206,6 +206,18 @@ one section by these rules ([reviewing.md](reviewing.md)).
 
 ## Universes: diagnosis and sections
 
+- `integral_reflect`, and so `integral_circle_reflect`, cannot have its two
+  sides at one level: its printed constraints order position 4 of the two
+  `integral@{...}` instances strictly (checked by a cycle search over `Print`
+  output). So `v = - v` from a reflection fails with "has type T while expected
+  T" when `v` is one integral, however the lemma is arranged, and
+  `integrable_circle_reflect`'s binder and output differ likewise. Compute on the
+  two halves instead, as `even_square_integral` does through `lebesgue_riemann`;
+  to raise an `IsIntegrable` a level, reflect twice (`integrable_circle_lift`)
+  (2026-11-06).
+- A lemma with a `prod` of an integrable and an integral statement ties their
+  levels together and clashes where either alone is fine: state two lemmas. Forcing
+  one instance with `(mu := circle_measure)` hung the build at 300 s (2026-11-06).
 - "Unable to unify" or "The term X has type T while it is expected to have
   type T", on two terms that print alike, with no "Universe inconsistency";
   "Could not find an instance" with the instance in context; "typing error
