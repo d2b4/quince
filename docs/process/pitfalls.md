@@ -427,6 +427,10 @@ one section by these rules ([reviewing.md](reviewing.md)).
 
 ## Instance search: missing or wrong instances
 
+- `pcoeff P n` at `P : poly (R := C)` failing with "Cannot infer the implicit
+  parameter H1 of pcoeff" (`Zero C`) while `eval P z` elaborates: `pcoeff` wants
+  `IsRing C`, which needs `Hierarchy.Ring` imported, not only `Field`; the
+  message names the first stuck argument, not the class that failed (2026-11-06).
 - "Could not find an instance", when the instance's file is not imported.
   Coq-HoTT sets `Loose Hint Behavior "Strict"`: an instance or `::` field is
   used only in a file that imports, not merely requires, its file. The

@@ -301,16 +301,10 @@ Theorem max_modulus_disc (f f' : C -> C) (c : C) (R0 : R) (hf : holomorphic_on (
 125, 126 (rendered), 127; Tao, Notes 3, Theorem 30, Corollaries 25, 26
 (page text); the statements typechecked at `05b6a89`.
 
-## The fundamental theorem of algebra: by Liouville; and constructively, by Kneser's proof
+## The fundamental theorem of algebra (b1), (b2), (b3): constructively, by Kneser's proof
 
 **Statements.**
 
-- Beck et al., edition 1.6: Proposition 5.3.1 (p. 85): for `p` of degree
-  `d` with leading coefficient `a_d`,
-  `½ |a_d| |z|ᵈ ≤ |p(z)| ≤ 2 |a_d| |z|ᵈ` for `|z|` large; Theorem 5.3.2
-  (p. 85): every nonconstant polynomial has a root. Beck's proof uses
-  only the integral formula at the centre (Theorem 4.4.1) on large
-  circles; p. 86 announces a second proof by Liouville.
 - Geuvers, Wiedijk and Zwanenburg, "A Constructive Proof of the
   Fundamental Theorem of Algebra without Using the Rationals", TYPES 2000
   proceedings, read in the authors' preprint (16 pp.; page numbers below
@@ -329,24 +323,15 @@ Theorem max_modulus_disc (f f' : C -> C) (c : C) (R0 : R) (hf : holomorphic_on (
 
 **Route.**
 
-(a) By Liouville, or Beck's direct form. A monic `P` of degree `d + 1`
-with no root makes `1/P` entire (row 1's reciprocal rule and
-`C_derivable_eval`). `cauchy_estimate` at `k = 0` on the circle of
-radius `r`, with `|1/P| ≤ 2 / r^{d+1}` there (Proposition 5.3.1), gives
-`|1/P(0)| ≤ 2 / r^{d+1}` for every large `r`, so `1/P(0) = 0`, which is
-false. This is Beck's proof of 5.3.2; it needs no bound on the inner
-disc, so no compactness. Liouville itself would need `1/P` bounded on a
-closed disc, which needs the extreme value theorem in `C`. The
-conclusion `~ (forall z, eval P z <> 0)` becomes `merely {z & …}` by
-`ExcludedMiddle`.
-
-(b) Kneser.
+Kneser.
 
 1. Square roots in `C`: the explicit formula with `sqrt` of
    `(|w| ± Re w)/2` and the sign of `Im w`, which is decidable.
 2. Odd-degree real polynomials have a root: `ivt_zero` on `[-M, M]`,
-   with `M` from a bound like Proposition 5.3.1, and
-   `PolyFun.polyfun_eval` for continuity.
+   with `M` from a real form of `CPolyBound.leval_dominant`, and
+   `PolyFun.polyfun_eval` for continuity. The bound is merely known, since
+   `P` is a quotient; the sign test at `±M` is decidable, so a search over
+   `nat` gives `M` as a value.
 3. `k`-th roots, a way suggested here and not taken from the unread
    sources: write `k = 2ᵐ j` with `j` odd; take square roots `m` times;
    for odd `j` and `|u| = 1`, the real polynomial
@@ -370,12 +355,6 @@ conclusion `~ (forall z, eval P z <> 0)` becomes `merely {z & …}` by
 **Lemmas in build order.**
 
 ```coq
-Lemma poly_lower_bound `{Funext} (P : poly (R := C)) (d : nat) (hP : IsMonicDeg P (S d))
-  : merely {R0 : R & ((0 < R0)
-      * (forall z, R0 ≤ Cmod z -> pow (Cmod z) (S d) / 2 ≤ Cmod (eval P z)))%type}.
-Theorem fta_liouville `{ExcludedMiddle} `{Funext} (P : poly (R := C)) (d : nat)
-  (hP : IsMonicDeg P (S d)) : merely {z : C & eval P z = 0}.
-
 Lemma C_sqrt_exists (w : C) : {z : C & z * z = w}.
 Lemma odd_degree_root `{Funext} (P : poly (R := R)) (d : nat) (hP : IsMonicDeg P (S (d + d)))
   : {x : R & eval P x = 0}.
@@ -428,14 +407,12 @@ Theorem fta `{Funext} (P : poly (R := C)) (n : nat) (hd : deg_lt P (S (S n)))
 - Scope: complex `k`-th roots and odd-degree real roots are in no row
   and are not section 9's polynomials; they are (4b1) here.
 
-**Split.** (4a) the lower bound and the proof through the estimate,
-after row 2 (Beck's proof needs row 2, not row 3; Liouville's form needs
-row 3). (4b1) square roots, odd-degree real roots, `k`-th roots; (4b2)
-the Main and Kneser Lemmas; (4b3) Lemma 5 and the general case. Four
-batches; (4b) needs only section 5 and section 9, not rows 1–3.
+**Split.** (b1) square roots, odd-degree real roots, `k`-th roots; (b2)
+the Main and Kneser Lemmas; (b3) Lemma 5 and the general case. (a), the
+proof by Cauchy's estimate, landed as `Complex/CPolyBound` and `CFta`.
+These need only section 5 and section 9.
 
-**Checked against.** Beck et al., edition 1.6, pp. 85–86 (rendered);
-Geuvers, Wiedijk and Zwanenburg, preprint pp. 6–13 (text), pp. 8–10
+**Checked against.** Geuvers, Wiedijk and Zwanenburg, preprint pp. 6–13 (text), pp. 8–10
 (rendered: the text extraction drops the exponents `2n²`, which the
 rendered page shows); Ebbinghaus et al. and Littlewood not read; the
 statements typechecked at `05b6a89`.

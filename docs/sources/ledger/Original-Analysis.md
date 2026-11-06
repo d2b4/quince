@@ -369,6 +369,8 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Analysis/IntegralPositive.v` | original over `Analysis/IntegralLinear`, `IntegralAdditive`; a continuous nonnegative function with integral zero vanishes |
 | `theories/Complex/CIdentityDisc.v` | original over `Complex/CAnalytic`, `CPsIdentity`, `CSegment`; Beck 8.2.2 on a disc, by a finite chain of balls along a segment |
 | `theories/Complex/CMaxModulus.v` | original over `Analysis/IntegralPositive`, `Complex/CIntegralFormula`, `CIdentityDisc`; Beck 4.4.2 and 8.2.4 on a disc, without the logarithm |
+| `theories/Complex/CPolyBound.v` | original over `Algebra/PolyEval`, `PolyDegree`, `Analysis/ComplexSeries`; Beck 5.3.1, down the list of coefficients instead of by a limit |
+| `theories/Complex/CFta.v` | original over `Complex/CPolyBound`, `CDerivativeRational`, `CIntegralFormula`, `CCoefficient`; Beck 5.3.2, through `cauchy_estimate` at `k = 0` |
 
 Notes:
 
