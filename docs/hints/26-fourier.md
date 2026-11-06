@@ -11,16 +11,16 @@ and a complex-valued function is a pair of real parts, packed in
 `Analysis/Complex`'s `C` as section 22's characteristic functions are
 (its hint, "Characteristic functions and Lévy's continuity theorem",
 defines `char_fn` from the expectations of `cos (t x)` and `sin (t x)`).
-Quince has no density of continuous functions in `Lᵖ`. Since 2026-10-22
-it and translation invariance are rows of section 13, "Lebesgue measure
-on `R` (c)" and "Density in `Lᵖ`"; (c) was split on 2026-10-24, and its
-(c1), translation invariance and `∫ f(x − t) dx = ∫ f`, landed in
-`Measure/LebesgueTranslate` and `IntegralTranslate`; (c2), dilations of
-integrals and the reflection, landed in `Measure/IntegralDilate`
-(`integral_dilate`, `integrable_dilate`, `integral_reflect`, for any
-`c ≠ 0`, with `/ Rabs c`). The
-lemmas proposed for them below are a start on those rows, and several
-nodes here wait on them.
+The measure foundations these nodes use are present, as rows of section
+13. "Lebesgue measure on `R` (c1)" is `Measure/LebesgueTranslate` and
+`IntegralTranslate` (`lebesgue_translate`, `lebesgue_dilate`,
+`integral_translate`, `integrable_translate`); (c2) is
+`Measure/IntegralDilate` (`integral_dilate`, `integrable_dilate`,
+`integral_reflect`, for any `c ≠ 0`, with `/ Rabs c`). "Density in `Lᵖ`
+(c)" is `Measure/ContinuousDense` (`continuous_dense_lp`,
+`continuous_dense_lp_interval`), and (d) is `Measure/LpTranslate` and
+`TranslateContinuous` (`lp_translate_small`, `lp_translate_uniform`). No
+node here waits on them.
 
 Axler, *Measure, Integration & Real Analysis* (GTM 282, 2020), is read
 in the author's PDF dated 12 June 2026; Lebl, *Basic Analysis II*, in
@@ -156,13 +156,12 @@ point `v` where `f` is continuous.
 
 **Route.**
 
-1. Measure foundations: translation, reflection and dilation
-   invariance of `lebesgue` and of its integrals are present (section
-   13's (c1) and (c2), in `Measure/IntegralTranslate` and
-   `IntegralDilate`; the lemmas below are stated there in their own
-   form); still absent are an `Exhaustion lebesgue`
-   by `[−n, n)` for `Fubini`; section 13's `continuous_dense_lp`; and
-   continuity of translation in `Lᵖ` from it.
+1. Measure foundations are present: translation, reflection and dilation
+   invariance of `lebesgue` and of its integrals (`Measure/IntegralTranslate`,
+   `LebesgueVecInvariant`, `IntegralDilate`); `exhaustion_lebesgue`, by
+   `[−(k+1), k+1]`, for `Fubini` (`Measure/LebesgueVec`);
+   `continuous_dense_lp`; and continuity of translation in `Lᵖ`,
+   `lp_translate_small`, which bounds `‖f − f(· − h)‖ₚ` for small `h`.
 2. Complex integrals as pairs: `IsCIntegrable` and `Cintegral`, with
    `|∫ g| ≤ ∫ |g|` (rotate `∫ g` to the real axis, or bound the parts
    and use `Cmod_le_parts` with a factor `2` where that suffices).
@@ -210,33 +209,6 @@ Lemma Cintegral_plus (g h : X -> C) `{!IsCIntegrable g} `{!IsCIntegrable h}
   : Cintegral (fun x => g x + h x) = Cintegral g + Cintegral h.
 Lemma Cintegral_scal (c : C) (g : X -> C) `{!IsCIntegrable g}
   : Cintegral (fun x => c * g x) = c * Cintegral g.
-
-(* Measure/ContinuousDense (line form) and Measure/LebesgueInvariance, proposed;
-   over `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} *)
-Theorem continuous_dense_lp (p : R) (hp : 1 ≤ p) (f : R -> R) `{!IsLp lebesgue p f}
-  (eps : R) (he : 0 < eps)
-  : merely {g : R -> R & prod (forall x, continuity_pt g x)
-      (prod (merely {M : R & forall x, M ≤ Rabs x -> g x = 0})
-            (lp_norm lebesgue p (fun x => f x - g x) < eps))}.
-Theorem lebesgue_translate (b : R) (U : R -> HProp)
-  : lebesgue (fun x => U (x + b)) = lebesgue U.
-Theorem lebesgue_reflect (U : R -> HProp) : lebesgue (fun x => U (- x)) = lebesgue U.
-Theorem lebesgue_dilate (b : R) (hb : 0 < b) (U : R -> HProp)
-  : lebesgue (fun x => U (b * x)) = of_real (/ b) * lebesgue U.
-Corollary integral_translate (f : R -> R) `{!IsIntegrable lebesgue f} (b : R)
-  : prod (IsIntegrable lebesgue (fun x => f (x + b)))
-         (integral lebesgue (fun x => f (x + b)) = integral lebesgue f).
-Corollary integral_reflect (f : R -> R) `{!IsIntegrable lebesgue f}
-  : prod (IsIntegrable lebesgue (fun x => f (- x)))
-         (integral lebesgue (fun x => f (- x)) = integral lebesgue f).
-Corollary integral_dilate (f : R -> R) `{!IsIntegrable lebesgue f} (b : R) (hb : 0 < b)
-  : prod (IsIntegrable lebesgue (fun x => f (b * x)))
-         (integral lebesgue (fun x => f (b * x)) = / b * integral lebesgue f).
-Definition exhaustion_lebesgue : Exhaustion lebesgue.
-Theorem translate_continuous_lp (p : R) (hp : 1 ≤ p) (f : R -> R) `{!IsLp lebesgue p f}
-  (eps : R) (he : 0 < eps)
-  : merely {d : R & prod (0 < d) (forall s, Rabs s < d
-      -> lp_norm lebesgue p (fun x => f (x + s) - f x) < eps)}.
 
 (* Measure, exposing LpTelescope's subsequence; proposed *)
 Theorem ae_subseq_of_l1_cv `{Univalence} `{ExcludedMiddle} {X : Type} `{Measurable X}
@@ -358,12 +330,10 @@ Corollary fourier_injective (f : R -> C) `{!IsCIntegrable lebesgue f}
   almost-everywhere form; both are stated. Plancherel needs only the
   pointwise form, since `f ∗ φ_e` is continuous.
 
-**Split.** (a1) `Measure/ComplexIntegral`, `Measure/LebesgueInvariance`,
-the exhaustion and `ae_subseq_of_l1_cv`; (a2) the line form of
-`ContinuousDense` and `translate_continuous_lp`, after section 26 (b1);
-(a3) `Fourier/Transform`: definition, bound, continuity, decay,
-translation and dilation, multiplication formula; (a4) the Gaussian,
-after `derivable_integral`; (a5) inversion, both forms. Five batches.
+**Split.** (a1) `Measure/ComplexIntegral` and `ae_subseq_of_l1_cv`;
+(a2) `Fourier/Transform`: definition, bound, continuity, decay,
+translation and dilation, multiplication formula; (a3) the Gaussian,
+after `derivable_integral`; (a4) inversion, both forms. Four batches.
 
 **Checked against.** Axler, pp. 363–375 (text; pp. 365, 374 and 375
 rendered); Mathlib's `Analysis/Fourier/Inversion.lean`, module docstring
@@ -391,7 +361,7 @@ operator on `L²(R)` (Axler's Exercise 14 in section 6C), an isometry.
    `fourier_multiplication` at a translate of `φ_e`), which is in `L¹`
    because `f̂` is bounded. `f ∗ φ_e → f` in `L²` as 11.74 at `p = 2`:
    Cauchy–Schwarz against the probability `φ_e(t) dt`, then
-   `translate_continuous_lp`. The right side increases to `‖f̂‖²` by
+   `lp_translate_small`. The right side increases to `‖f̂‖²` by
    monotone convergence, since `e^{−πe²t²}` increases as `e` falls.
 3. Complex `L²` as pairs of real classes: `L2C` with
    `l2c_inner u v = ⟨Re u, Re v⟩ + ⟨Im u, Im v⟩`, the real part of the
@@ -451,7 +421,7 @@ Theorem fourier_l2
 - `Holder.holder`, `L2Inner.islp_rind` for step 4;
   `Measure/Integral`'s monotone convergence for step 2.
 - (a)'s `fourier_inversion_at`, `fourier_multiplication`,
-  `integral_reflect`, `gauss_smooth`, `translate_continuous_lp`.
+  `integral_reflect`, `gauss_smooth`, `lp_translate_small`.
 
 **Obstacles.**
 
@@ -469,7 +439,7 @@ Theorem fourier_l2
 - Axler's 11.87 (unitarity, `F⁴ = I`) is outside the row.
 
 **Split.** (b1) Plancherel on `L¹ ∩ L²`, steps 1–2; (b2) the extension,
-steps 3–5, with the Topology lemma. Two batches, after (a5).
+steps 3–5, with the Topology lemma. Two batches, after (a4).
 
 **Checked against.** Axler, 11.82–11.87, pp. 375–377 (text; p. 375
 rendered); the statements typechecked at `05b6a89`.

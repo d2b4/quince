@@ -1107,12 +1107,6 @@ are under [literature/](literature/README.md).
 
 ## Open foundation gaps, taken after defects and before new nodes
 
-**S26-6.** The preamble of [hints/26-fourier.md](hints/26-fourier.md) says "Quince has no density of
-continuous functions in `Lᵖ`" and that several nodes wait on it. `Measure/ContinuousDense` holds
-it (`continuous_dense_lp`, `continuous_dense_lp_interval`), and `Fourier/CircleDense` uses it, as the
-same preamble says further down. What it costs: a session planning Fourier transform (a) takes it as
-blocked. Fix, in one batch: rewrite those sentences to say what landed.
-
 ## Known defects, in the order the process takes them
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
