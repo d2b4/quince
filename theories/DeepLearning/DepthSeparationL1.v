@@ -63,7 +63,7 @@ Proof.
   pose proof (pow_lt 2 k ltac:(linarith)) as hp. fold P in hp.
   assert (hn : 2 * INR (length l) + 4 ≤ P).
   { pose proof (INR_le _ _ hlen) as h1. pose proof (INR_le _ _ hk) as h2.
-    rewrite INR_add, INR_mul_nat in h1. rewrite INR_mul_nat, INR_pow_two in h2.
+    rewrite INR_add, INR_mul_nat in h1. rewrite INR_mul_nat, (INR_nat_pow 2), INR_2 in h2.
     cbn [INR] in h1, h2. fold P in h2. linarith. }
   set (u := / (2 * 2)).
   assert (h4 : 0 < 2 * 2) by linarith.

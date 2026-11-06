@@ -21,13 +21,14 @@
     Dependencies: Reals Axioms, Derived, Ring, Order, Inequalities, Abs,
     AbsTriangle, Dist, Pow, Sum; Analysis Sequences, LimitAlgebra,
     LimitOrder, CauchyComplete, Series, GeometricSeries; Hierarchy
-    Operations, Notations, RangeSum;
+    FinSets, Operations, Notations, RangeSum; Combinatorics ListSum;
     HoTT Basics, Types, Truncations, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations RangeSum.
+From Quince.Hierarchy Require Import FinSets Operations Notations RangeSum.
+From Quince.Combinatorics Require Import ListSum.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Dist Pow
   Sum.
 From Quince.Analysis Require Import Sequences LimitAlgebra LimitOrder CauchyComplete Series
@@ -69,6 +70,15 @@ Proof.
   induction k as [| k IH].
   - right. exact Rabs_R0.
   - exact (Rle_trans _ _ _ (Rabs_triang _ _) (Rplus_le_compat_r _ _ _ IH)).
+Qed.
+
+(** The same over [Fin m]. *)
+Lemma Rabs_sum_fin_le (m : nat) (f : Fin m -> R)
+  : Rabs (sum_fin m f) ≤ sum_fin m (fun j => Rabs (f j)).
+Proof.
+  induction m as [| m IH]; cbn.
+  - right. exact Rabs_R0.
+  - exact (Rle_trans _ _ _ (Rabs_triang _ _) (Rplus_le_compat_r _ _ _ (IH _))).
 Qed.
 
 (** Partial sums of [f] are no further apart than those of [g] when

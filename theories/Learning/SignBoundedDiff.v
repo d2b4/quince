@@ -101,15 +101,6 @@ Proof.
   apply Rabs_le; linarith.
 Qed.
 
-(** [x² ≤ c²] from [|x| ≤ c]. *)
-Lemma sqr_le_of_abs_le (x c : R) (h : Rabs x ≤ c) : x * x ≤ c * c.
-Proof.
-  rewrite <- (Rabs_square x).
-  pose proof (Rabs_pos x) as h0.
-  refine (Rle_trans _ (Rabs x * c) _ (Rmult_le_compat_l _ _ _ h0 h) _).
-  exact (Rmult_le_compat_r _ _ _ (Rle_trans _ _ _ h0 h) h).
-Qed.
-
 Section Mgf.
 
   Context `{Funext} `{ExcludedMiddle}.
@@ -153,7 +144,7 @@ Section Mgf.
           field_paths. exact (Rlt_Req_neq' _ Rlt_0_2). }
         rewrite ea, eb.
         assert (hab : (a - b) * (a - b) ≤ cl * cl)
-          by exact (sqr_le_of_abs_le _ _ (hZ (inr tt) _ _ (agree_off_last t))).
+          by exact (sq_le_of_abs_le _ _ (hZ (inr tt) _ _ (agree_off_last t))).
         assert (hd : d * d / 2 ≤ lam * lam * (cl * cl) / 8).
         { assert (e : d * d / 2 = lam * lam * ((a - b) * (a - b)) / 8).
           { unfold d. field_paths.

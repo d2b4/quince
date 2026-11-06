@@ -208,8 +208,8 @@ Proof.
     { refine (IH m lR _ y ltac:(rewrite ey, hS; unfold m; ring_paths) pr2).
       intros j x y' ex ey' hj kf pr'.
       refine (hcell (nat_add (nat_pow 2 k) j) x y' _ ey' _ _ pr').
-      - rewrite ex, INR_add, INR_pow_two. unfold m. fold P. ring_paths.
-      - rewrite INR_add, INR_pow_two, hS. fold P. linarith.
+      - rewrite ex, INR_add, (INR_nat_pow 2), INR_2. unfold m. fold P. ring_paths.
+      - rewrite INR_add, (INR_nat_pow 2), INR_2, hS. fold P. linarith.
       - intros t ht h1 h2. destruct (hin t ht) as [tL | tR]; [| exact (kf t tR h1 h2)].
         pose proof (hL t tL). pose proof (Rmult_le_pos _ _ (INR_nonneg j) (Rlt_le_incl _ _ hd)).
         rewrite ex in h1. linarith. }

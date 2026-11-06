@@ -520,7 +520,8 @@ nesting and no Lebesgue number. `Differential/DiffeoGrid`: cells
 `g Dg Dh` explicit even inside a section over the class),
 `grid_good_det`, `grid_cell_image_le`; `Differential/DiffeoGood`:
 `grid_good_eventually` (for `0 < η`, `0 < ε`), with
-`continuous_at_vec_coord_lt`, `dot_lt_of_coord_le`, `Rabs_sum_fin_le`.
+`continuous_at_vec_coord_lt`, `dot_lt_of_coord_le`; `Rabs_sum_fin_le`
+is in `Analysis/AbsoluteSeries` since 2026-11-05.
 `Analysis/ContinuityDet.continuous_at_vec_det`.
 
 For (b2b), as planned: index the cells by `j : nat` through

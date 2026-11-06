@@ -1,8 +1,8 @@
 (** The absolute value of a product is the product of the absolute
     values, and of an inverse the inverse; bounds on the factors bound
     the product; the triangle inequality and
-    its two inverse forms; a square bounded below through the absolute
-    value, and [|a b| ≤ a² + b²].
+    its two inverse forms; a square as the square of its absolute value,
+    bounded above and below through it, and [|a b| ≤ a² + b²].
 
     Original. The statements follow Rocq Stdlib's Rbasic_fun.v in name;
     nothing is copied, the proofs are written against Axioms.v and
@@ -99,6 +99,18 @@ Proof.
 Qed.
 
 (** * 3. Squares *)
+
+Lemma Rabs_square (x : R) : Rabs x * Rabs x = x * x.
+Proof. exact ((Rabs_mult x x)^ @ Rabs_pos_eq _ (Rle_0_sqr x)). Qed.
+
+(** [a² ≤ b²] from [|a| ≤ b]. *)
+Lemma sq_le_of_abs_le (a b : R) (h : Rabs a ≤ b) : a * a ≤ b * b.
+Proof.
+  rewrite <- Rabs_square.
+  pose proof (Rabs_pos a) as p.
+  exact (Rle_trans _ _ _ (Rmult_le_compat_l _ _ _ p h)
+           (Rmult_le_compat_r _ _ _ (Rle_trans _ _ _ p h) h)).
+Qed.
 
 Lemma sqr_le_of_abs (a d : R) (ha : 0 ≤ a) (h : a ≤ Rabs d) : a * a ≤ d * d.
 Proof.

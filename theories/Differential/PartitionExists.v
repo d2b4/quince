@@ -9,7 +9,7 @@
     Differential Geometry* (2008), author's PDF, Theorem 1.5 (p. 5), and 10.3 (p. 125).
 
     Contents:
-    1. Sums that stop
+    1. The largest of a list
     2. The bumps below [N]
 
     Layer: Differential.
@@ -37,15 +37,7 @@ Local Open Scope hierarchy_scope.
 
 #[local] Existing Instance measurable_R.
 
-(** * 1. Sums that stop *)
-
-Lemma sum_range_tail_zero (f : nat -> R) (N0 N : nat) (hN : (N0 <= N)%nat)
-  (h : forall m, (N0 <= m)%nat -> f m = 0) : sum_range f N = sum_range f N0.
-Proof.
-  induction hN as [| N hN IH].
-  - reflexivity.
-  - change (sum_range f N + f N = sum_range f N0). rewrite (h N hN), IH. ring_paths.
-Qed.
+(** * 1. The largest of a list *)
 
 Fixpoint nat_list_max {J : Type} (g : J -> nat) (l : list J) : nat
   := match l with
@@ -153,7 +145,7 @@ Section Exists.
     rewrite bump_list_sum.
     pose proof (hl p kp) as q. strip_truncations. destruct q as [N [iN op]].
     destruct (interior_subset (Z N) p op) as [hz h1].
-    exact (sum_range_tail_zero _ N _ (leq_nat_list_max idmap l N iN) hz @ h1).
+    exact (sum_range_stop _ N _ (leq_nat_list_max idmap l N iN) (fun m hm _ => hz m hm) @ h1).
   Qed.
 
   Lemma ispartitionof_on (K : M -> HProp) (t : list (I * (M -> R)))

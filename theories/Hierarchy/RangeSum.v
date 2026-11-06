@@ -5,9 +5,9 @@
     [Finset.sum_range_*]: extension, maps preserving the operation,
     the unit, shifting the index,
     pointwise operations under a commutative monoid; distributivity,
-    splitting after the first terms, the constant sum and negation under
-    the semiring and ring classes, and subtracting a constant from each
-    term; non-negativity, monotonicity and
+    splitting after the first terms, sums that stop at a vanishing tail,
+    the constant sum and negation under the semiring and ring classes,
+    and subtracting a constant from each term; non-negativity, monotonicity and
     growth with the length under an ordered ring. Sums over
     lists and finite types are Combinatorics/ListSum.v.
 
@@ -166,6 +166,25 @@ Section SumSemiRing.
   Lemma sum_range_add (f : nat -> A) (n d : nat)
     : sum_range f (n + d)%nat = sum_range f n + sum_range (fun i => f (n + i)%nat) d.
   Proof. exact (fold_range_add f n d). Qed.
+
+  Lemma sum_range_plus (f g : nat -> A) (n : nat)
+    : sum_range (fun i => f i + g i) n = sum_range f n + sum_range g n.
+  Proof. exact (fold_range_op f g n). Qed.
+
+  (** A sum whose terms vanish from [k] on stops at [k]. *)
+  Lemma sum_range_stop (f : nat -> A) (k n : nat) (hk : (k <= n)%nat)
+    (h : forall j, (k <= j)%nat -> (j < n)%nat -> f j = 0)
+    : sum_range f n = sum_range f k.
+  Proof.
+    induction hk as [| n hk IH].
+    - reflexivity.
+    - exact (ap011 plus (IH (fun j h1 h2 => h j h1 (leq_succ_r h2))) (h n hk (leq_refl _))
+               @ monoid_unit_r _).
+  Qed.
+
+  Lemma sum_range_zeros (f : nat -> A) (n : nat) (h : forall j, (j < n)%nat -> f j = 0)
+    : sum_range f n = 0.
+  Proof. exact (sum_range_stop f 0 n (leq_zero_l n) (fun j _ hj => h j hj)). Qed.
 
   (** Peeling the first term. *)
   Lemma sum_range_shift (f : nat -> A) (n : nat)

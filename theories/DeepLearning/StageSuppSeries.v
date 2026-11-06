@@ -33,7 +33,7 @@
     StageTildes, MaxMarginStages, LogisticSeparable; Analysis Exp, Ln,
     Rpower, IteratedLog, IteratedLogStep, IteratedLogSeries; Topology
     InnerNorm; LinearAlgebra DotProduct; Algebra FreeModule; Numbers
-    Linarith; Reals Axioms, Derived, Ring, Order, Inequalities, Abs,
+    Linarith; Reals Axioms, Derived, Ring, Order, Inequalities, Abs, AbsTriangle,
     Archimedean; Hierarchy FinSets, Operations, Notations, DecField,
     RangeSum, Projective; HoTT Basics, Types, Spaces.Nat.Core,
     ExcludedMiddle.
@@ -42,7 +42,8 @@
 
 From HoTT Require Import Basics Types Spaces.Nat.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import FinSets Operations Notations DecField RangeSum Projective.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Archimedean.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle
+  Archimedean.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import FreeModule.
 From Quince.LinearAlgebra Require Import DotProduct.
@@ -62,14 +63,6 @@ Proof.
   pose proof (Rle_0_sqr (x - y)) as k.
   assert (r : (x - y) * (x - y) = 2 * (x * x) + 2 * (y * y) - (x + y) * (x + y)) by ring_paths.
   rewrite r in k. linarith.
-Qed.
-
-(** [|s| ≤ b] gives [s² ≤ b²]. *)
-Lemma sq_le_of_abs (s b : R) (h : Rabs s ≤ b) : s * s ≤ b * b.
-Proof.
-  rewrite <- Rabs_square. pose proof (Rabs_pos s) as p.
-  refine (Rle_trans _ _ _ (Rmult_le_compat_l _ _ _ p h) _).
-  exact (Rmult_le_compat_r _ _ _ (Rle_trans _ _ _ p h) h).
 Qed.
 
 (** A nonnegative multiple of partial sums bounded by [B]. *)
@@ -176,7 +169,7 @@ Section Series.
     rewrite e.
     pose proof (snd (k_point_nonneg m i t (fun r hr => hx r (leq_trans hr (leq_succ_l hm)))))
       as K0.
-    pose proof (Rmult_le_compat_l _ _ _ K0 (sq_le_of_abs _ _ hs)) as k.
+    pose proof (Rmult_le_compat_l _ _ _ K0 (sq_le_of_abs_le _ _ hs)) as k.
     refine (Rle_trans _ _ _ k (Rle_of_eq _ _ _)).
     unfold k_point, s_num. ring_paths.
   Qed.

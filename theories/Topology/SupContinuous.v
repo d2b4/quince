@@ -19,7 +19,7 @@
     MetricLimit, Metric, Space; Analysis ContinuousPartials,
     PartialIncrement, ContinuityVec, FrechetDerivative, OpenVec; LinearAlgebra DotProduct; Algebra
     FreeModule; Combinatorics FiniteTypes; Reals Axioms, Derived, Ring,
-    Inequalities, Abs, Dist; Hierarchy FinSets, Operations, Notations;
+    Inequalities, Abs, AbsTriangle, Dist; Hierarchy FinSets, Operations, Notations;
     HoTT Basics, Types, Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
@@ -27,7 +27,7 @@
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import FinSets Operations Notations.
 From Quince.Combinatorics Require Import FiniteTypes.
-From Quince.Reals Require Import Axioms Derived Ring Inequalities Abs Dist.
+From Quince.Reals Require Import Axioms Derived Ring Inequalities Abs AbsTriangle Dist.
 From Quince.Algebra Require Import FreeModule.
 From Quince.LinearAlgebra Require Import DotProduct.
 From Quince.Analysis Require Import OpenVec FrechetDerivative ContinuityVec PartialIncrement

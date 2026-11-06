@@ -48,9 +48,6 @@ From Quince.Topology Require Import Metric.
 
 Local Open Scope hierarchy_scope.
 
-Lemma Rabs_square (x : R) : Rabs x * Rabs x = x * x.
-Proof. exact ((Rabs_mult x x)^ @ Rabs_pos_eq _ (square_nonneg x)). Qed.
-
 Section Norm.
 
   Context {V : Type} `{Plus V, Zero V, Neg V, Scalar R V} (ip : V -> V -> R)

@@ -29,7 +29,7 @@
     Dependencies: Space, Metric, MetricLimit, RealMetric, Compact,
     RealContinuous, InnerNorm, Hilbert; Analysis FrechetDerivative,
     Gradient; LinearAlgebra DotProduct; Algebra FreeModule; Numbers
-    Linarith; Reals Axioms, Derived, Ring, Order, Inequalities, Abs,
+    Linarith; Reals Axioms, Derived, Ring, Order, Inequalities, Abs, AbsTriangle,
     MinMax, Sqrt; Hierarchy List, Operations, Notations, Orders,
     Subsets; HoTT Basics, Types, Truncations.Core, ExcludedMiddle.
 
@@ -37,7 +37,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import List Operations Notations Orders Subsets.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs MinMax.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import FreeModule.
 From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm InnerProduct.

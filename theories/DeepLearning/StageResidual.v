@@ -111,7 +111,7 @@ Section VecSum.
       change (sum_range (fun _ => 0) T + 0 = 0). rewrite IHT. ring_paths.
     - change (sum_range (fun t => sum_range (fun m => f m t) M + f M t) T
               = sum_range (fun m => sum_range (fun t => f m t) T) M + sum_range (fun t => f M t) T).
-      rewrite <- IH. unfold sum_range. apply fold_range_op.
+      rewrite <- IH. apply sum_range_plus.
   Qed.
 
 End VecSum.
@@ -276,10 +276,7 @@ Section Frame.
         + sum_range (fun m => sum_range (fun j => INR (m - j) * nrm (w_check X sep eta heta m j)) m
                               * / iter_ln m a) Ms.
   Proof.
-    assert (sp : forall f g : nat -> R, forall n,
-               sum_range (fun t => f t + g t) n = sum_range f n + sum_range g n)
-      by (intros f g n; unfold sum_range; apply fold_range_op).
-    unfold kappa1. rewrite sp, sum_range_swap.
+    unfold kappa1. rewrite sum_range_plus, sum_range_swap.
     assert (q0 : 0 ≤ q_const).
     { apply sum_range_nonneg. intros m _.
       exact (Rmult_le_pos _ _ (step_const_nonneg _) (inner_norm_nonneg dot _)). }

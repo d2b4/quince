@@ -34,7 +34,8 @@
     Layer: DeepLearning.
     Dependencies: Learning SignAverage, RademacherSet,
     RademacherSetOps, RademacherContract, RademacherMassart;
-    Probability FiniteSpace, Expectation; Analysis Ln, Sqrt, FiniteMax;
+    Probability FiniteSpace, Expectation; Analysis Ln, Sqrt, FiniteMax,
+    AbsoluteSeries;
     Combinatorics FiniteTypes, FiniteSum, FiniteSumRing, ListSum; Reals Axioms,
     Derived, Ring, Order, Inequalities, Abs, AbsTriangle, Pow,
     Archimedean, Completeness; Numbers Linarith; Hierarchy FinSets,
@@ -48,7 +49,7 @@ From Quince.Hierarchy Require Import FinSets Operations Notations CompleteField.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Pow
   Archimedean Completeness.
 From Quince.Numbers Require Import Linarith.
-From Quince.Analysis Require Import Ln Sqrt FiniteMax.
+From Quince.Analysis Require Import Ln Sqrt FiniteMax AbsoluteSeries.
 From Quince.Combinatorics Require Import FiniteTypes FiniteSum FiniteSumRing ListSum.
 From Quince.Probability Require Import FiniteSpace Expectation.
 From Quince.Learning Require Import SignAverage RademacherSet RademacherSetOps
@@ -70,16 +71,6 @@ Fixpoint layer_class {d : nat} (sigma : R -> R) (B : R) (k : nat)
              (g = fun x => sigma (sum_fin m (fun j => w j * gs j x)))}}}
      end.
 
-(** The triangle inequality for a finite sum. *)
-Lemma abs_sum_fin_le (m : nat) (f : Fin m -> R)
-  : Rabs (sum_fin m f) ≤ sum_fin m (fun j => Rabs (f j)).
-Proof.
-  induction m as [| m IH]; cbn.
-  - rewrite Rabs_R0. exact (Rle_refl _).
-  - refine (Rle_trans _ _ _ (Rabs_triang _ _) _).
-    pose proof (IH (fun k => f (inl k))). linarith.
-Qed.
-
 Section NetworkRademacher.
 
   Context `{Funext} {d n : nat} (X : Fin n -> Fin d -> R).
@@ -99,7 +90,7 @@ Section NetworkRademacher.
     : forall v, l1_hull B V v -> forall i, Rabs (v i) ≤ B * M.
   Proof.
     intros v hv i. strip_truncations. destruct hv as [m [w [us [[hw hus] p]]]]. rewrite p.
-    refine (Rle_trans _ _ _ (abs_sum_fin_le _ _) _).
+    refine (Rle_trans _ _ _ (Rabs_sum_fin_le _ _) _).
     refine (Rle_trans _ (sum_fin m (fun j => M * Rabs (w j))) _ (sum_fin_le _ _ _ _) _).
     - intro j. rewrite Rabs_mult.
       assert (e : M * Rabs (w j) = Rabs (w j) * M) by ring_paths. rewrite e.

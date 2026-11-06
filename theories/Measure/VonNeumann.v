@@ -25,7 +25,7 @@
     IndicatorReal, AlmostEverywhere, Measure, MeasurableMap, Borel,
     ExtendedReal, SigmaAlgebra; Topology Riesz, LinearFunctional,
     InnerNorm, Hilbert; Algebra Module, ModuleHom; Reals Axioms,
-    Derived, Ring, Order, Inequalities, Abs; Numbers Linarith; Analysis Sqrt; LinearAlgebra
+    Derived, Ring, Order, Inequalities, Abs, AbsTriangle; Numbers Linarith; Analysis Sqrt; LinearAlgebra
     InnerProductNorm; Hierarchy Operations,
     Notations, Orders, HPropLattice, Subsets, Projective; HoTT Basics,
     Types, Truncations, ExcludedMiddle, Colimits.Quotient; Stdlib
@@ -36,7 +36,7 @@
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Colimits.Quotient.
 From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets
   Projective.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sqrt.
 From Quince.LinearAlgebra Require Import InnerProductNorm.

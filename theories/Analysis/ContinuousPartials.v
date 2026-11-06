@@ -46,19 +46,8 @@ Local Open Scope hierarchy_scope.
 
 (** * 1. Squares and boxes *)
 
-Lemma sq_abs (a : R) : a * a = Rabs a * Rabs a.
-Proof. exact ((Rabs_pos_eq _ (Rle_0_sqr a))^ @ Rabs_mult a a). Qed.
-
-Lemma sq_le_of_abs_le (a b : R) (h : Rabs a ≤ b) : a * a ≤ b * b.
-Proof.
-  rewrite sq_abs.
-  pose proof (Rabs_pos a) as p.
-  exact (Rle_trans _ _ _ (Rmult_le_compat_l _ _ _ p h)
-           (Rmult_le_compat_r _ _ _ (Rle_trans _ _ _ p h) h)).
-Qed.
-
 Lemma sq_le_of_abs_le_abs (a b : R) (h : Rabs a ≤ Rabs b) : a * a ≤ b * b.
-Proof. rewrite (sq_abs b). exact (sq_le_of_abs_le a _ h). Qed.
+Proof. rewrite <- (Rabs_square b). exact (sq_le_of_abs_le a _ h). Qed.
 
 Lemma box_dot_le {n : nat} (x h y : fvec (R := R) n) (hy : in_box x h y)
   : dot (y - x) (y - x) ≤ dot h h.
@@ -78,7 +67,7 @@ Proof.
   assert (e1 : dot (fun j => Rabs (h j)) (ones n) = sum_fin n (fun j => Rabs (h j))).
   { exact (sum_fin_ext n _ _ (fun j => Rmult_1_r _)). }
   assert (e2 : dot (fun j => Rabs (h j)) (fun j => Rabs (h j)) = dot h h).
-  { exact (sum_fin_ext n _ _ (fun j => (sq_abs (h j))^)). }
+  { exact (sum_fin_ext n _ _ (fun j => Rabs_square (h j))). }
   rewrite e1, e2 in cs. exact (Rle_rewrite_r (Rmult_comm _ _) cs).
 Qed.
 

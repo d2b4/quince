@@ -1113,25 +1113,6 @@ None open.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-S21-6, found by the review of section 21 (2026-11-05): generic facts
-about reals and range sums restated in the files that first needed them.
-`sq_le_of_abs` (`StageSuppSeries`), `sq_le_of_abs_le`
-(`Analysis/ContinuousPartials`) and `sqr_le_of_abs_le`
-(`Learning/SignBoundedDiff`) have one statement; so do `abs_sum_fin_le`
-(`NetworkRademacher`) and `Rabs_sum_fin_le` (`Differential/DiffeoGood`).
-`StageQPoint.sum_range_plus` is `fold_range_op` at `plus`;
-`sum_range_zeros` is `sum_range_stop` at `k = 0`;
-`Differential/PartitionExists.sum_range_tail_zero` is `sum_range_stop`
-with a stronger hypothesis; `DepthSeparation.INR_pow_two` is
-`Archimedean.INR_nat_pow` at 2. Stating each once gains a name a later
-file finds by searching, and the copies stop growing: `StageQPoint` is
-imported by later stage files for its sums. Built on: 11 uses of the
-squares lemma across the three names, `sum_range_plus` in 5 files,
-`sum_range_zeros` in 4. Fix: the squares lemma in `Reals/`,
-`Rabs_sum_fin_le` beside `Rabs_sum_range_le` in `Analysis/AbsoluteSeries`,
-`sum_range_stop` in `Hierarchy/RangeSum` (each inside the layer table),
-the copies deleted and their uses renamed.
-
 S21-7, found by the review of section 21 (2026-11-05): two files well
 over the line guideline split at a section boundary.
 `DeepLearning/TailResidual` (559 lines) holds the scalar bounds of its

@@ -33,7 +33,7 @@
     L2Hilbert, L2Inner, LpSpace, LpIntegrable, IntegralLinear,
     Integrable, MeasurableReal, Measure, ExtendedReal, Borel,
     MeasurableMap, SigmaAlgebra; Topology InnerNorm; Numbers Linarith;
-    Reals Axioms, Derived, Ring, Order, Inequalities, Abs; Hierarchy
+    Reals Axioms, Derived, Ring, Order, Inequalities, Abs, AbsTriangle; Hierarchy
     Operations, Notations, Orders, HPropLattice, Subsets, RangeSum,
     OrderedSquares, Projective; HoTT Basics, Types, Truncations,
     ExcludedMiddle, Colimits.Quotient.
@@ -45,7 +45,7 @@ From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle
   Colimits.Quotient.
 From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets
  RangeSum OrderedSquares Projective.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 From Quince.LinearAlgebra Require Import InnerProduct.
 From Quince.Topology Require Import InnerNorm.

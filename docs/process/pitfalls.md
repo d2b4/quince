@@ -2072,6 +2072,15 @@ entry when the tool is fixed so that the trap is gone.
   `rewrite (sum_fin_plus _ (fun i => D * E i))` (`Learning/UCBGapFree`,
   2026-11-01).
 
+- 2026-11-05: `rewrite INR_nat_pow` with no arguments takes the first power
+  it meets, which may not be the one meant: in
+  `INR (nat_mul (nat_pow (S w) L) 4) ≤ INR (nat_pow 2 k)` it took `S w`, and
+  the following `INR_2` then found nothing. Give the base,
+  `(INR_nat_pow 2)`. Editing `Hierarchy/RangeSum` or `Reals/AbsTriangle`
+  rebuilds nearly the whole library, over 25 minutes here, so a single
+  `timeout 590 dune build` ends in "Command got signal KILL" with no error
+  of its own: rerun it, as dune keeps what it built, until it prints nothing.
+
 ## check_standards
 
 - An `Optimization` file may not import `Combinatorics`, so

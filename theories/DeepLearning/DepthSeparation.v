@@ -106,9 +106,6 @@ Qed.
 
 (** * 2. A cell free of knots *)
 
-Lemma INR_pow_two (k : nat) : INR (nat_pow 2 k) = pow 2 k.
-Proof. rewrite INR_nat_pow. apply (ap (fun t => pow t k)). cbn. ring_paths. Qed.
-
 (** The points of [l] below [m] and those at or above it. *)
 Lemma list_split_at (m : R) (l : list R)
   : {lL : list R & {lR : list R & ((nat_add (length lL) (length lR) = length l)
@@ -150,16 +147,16 @@ Proof.
     pose proof (pow_lt 2 k ltac:(linarith)) as hp.
     pose proof (INR_le _ _ hl) as hl'.
     change (nat_pow 2 (S k)) with (nat_mul 2 (nat_pow 2 k)) in hl'.
-    rewrite INR_mul_nat, INR_pow_two in hl'. cbn [INR] in hl'. rewrite <- e, INR_add in hl'.
+    rewrite INR_mul_nat, (INR_nat_pow 2), INR_2 in hl'. cbn [INR] in hl'. rewrite <- e, INR_add in hl'.
     destruct (leq_dichotomy (nat_pow 2 k) (length lL)) as [hge | hlt].
     + (* the right half has fewer than [2ᵏ] *)
       assert (hlR : (length lR < nat_pow 2 k)%nat).
-      { apply INR_le_inv. pose proof (INR_le _ _ hge) as hge'. rewrite INR_pow_two in hge' |- *.
+      { apply INR_le_inv. pose proof (INR_le _ _ hge) as hge'. rewrite (INR_nat_pow 2), INR_2 in hge' |- *.
         cbn [INR]. linarith. }
       destruct (IH m d hd lR hlR) as [j [hj hkf]].
       refine (nat_add (nat_pow 2 k) j; (_, _)).
-      * rewrite INR_add, INR_pow_two, pow_S. linarith.
-      * rewrite INR_add, INR_pow_two.
+      * rewrite INR_add, (INR_nat_pow 2), INR_2, pow_S. linarith.
+      * rewrite INR_add, (INR_nat_pow 2), INR_2.
         assert (e1 : c + (pow 2 k + INR j) * d = m + INR j * d) by (unfold m; ring_paths).
         assert (e2 : c + (pow 2 k + INR j + 1) * d = m + (INR j + 1) * d)
           by (unfold m; ring_paths).

@@ -40,7 +40,7 @@
     RealMetric, Compact, InnerNorm, Hilbert, EuclideanCompact, CompactMin, MetricClosed; Analysis
     Exp, Gradient, LineDerivative, Rolle; LinearAlgebra DotProduct, EuclideanNorm,
     VectorSpace, OrthogonalProjection; Combinatorics ListSum, FiniteSum,
-    FiniteSumRing; Algebra Subgroup, Module, Submodule, FreeModule, FreeModuleRec; Reals Axioms, Derived, Ring, Order, Inequalities, Abs,
+    FiniteSumRing; Algebra Subgroup, Module, Submodule, FreeModule, FreeModuleRec; Reals Axioms, Derived, Ring, Order, Inequalities, Abs, AbsTriangle,
     Dist; Numbers Linarith; Hierarchy FinSets, Operations, Notations,
     Orders, OrderedSquares, Subsets; HoTT Basics, Types, Truncations.Core,
     ExcludedMiddle.
@@ -49,7 +49,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import FinSets Operations Notations Orders OrderedSquares Subsets.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Dist.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import Subgroup Module Submodule FreeModule FreeModuleRec.
 From Quince.Combinatorics Require Import ListSum FiniteSum FiniteSumRing.

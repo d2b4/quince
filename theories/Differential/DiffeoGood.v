@@ -22,7 +22,7 @@
     Dependencies: C1Diffeo, DiffeoCube, DiffeoGrid; Measure LebesgueVec,
     LinearIntegral; Analysis FrechetDerivative, OpenVec, ContinuityVec,
     ContinuityDet, VectorBounds, ContinuousPartials, ProductDivergent,
-    Sequences;
+    Sequences, AbsoluteSeries;
     LinearAlgebra DotProduct, Determinant, LinearMap; Algebra FreeModule,
     Matrix; Combinatorics ListSum, FiniteSumRing; Numbers Linarith; Reals
     Axioms, Derived, Ring, Order, Inequalities, Abs, AbsTriangle,
@@ -42,7 +42,7 @@ From Quince.Combinatorics Require Import ListSum FiniteSumRing.
 From Quince.Algebra Require Import FreeModule Matrix.
 From Quince.LinearAlgebra Require Import DotProduct Determinant LinearMap.
 From Quince.Analysis Require Import FrechetDerivative OpenVec ContinuityVec ContinuityDet
-  VectorBounds ContinuousPartials ProductDivergent Sequences.
+  VectorBounds ContinuousPartials ProductDivergent Sequences AbsoluteSeries.
 From Quince.Measure Require Import LebesgueVec LinearIntegral.
 From Quince.Differential Require Import C1Diffeo DiffeoCube DiffeoGrid.
 
@@ -53,15 +53,6 @@ Local Open Scope hierarchy_scope.
 Section Near.
 
   Context `{Funext}.
-
-  Lemma Rabs_sum_fin_le (m : nat) (f : Fin m -> R)
-    : Rabs (sum_fin m f) ≤ sum_fin m (fun j => Rabs (f j)).
-  Proof.
-    induction m as [| m IH]; cbn.
-    - rewrite Rabs_R0. exact (Rle_refl _).
-    - refine (Rle_trans _ _ _ (Rabs_triang _ _) _).
-      pose proof (IH (fun k => f (inl k))). linarith.
-  Qed.
 
   (** A vector whose coordinates are small is short. *)
   Lemma dot_lt_of_coord_le {n : nat} (eps : R) (pe : 0 < eps)

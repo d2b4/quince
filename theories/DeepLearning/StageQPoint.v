@@ -66,38 +66,6 @@ Local Open Scope hierarchy_scope.
 
 (** * 1. Sums *)
 
-Lemma sum_range_plus (f g : nat -> R) (n : nat)
-  : sum_range (fun l => f l + g l) n = sum_range f n + sum_range g n.
-Proof.
-  induction n as [|n IH].
-  - change (0 = (0 : R) + 0). ring_paths.
-  - change (sum_range (fun l => f l + g l) n + (f n + g n)
-            = sum_range f n + f n + (sum_range g n + g n)).
-    rewrite IH. ring_paths.
-Qed.
-
-Lemma sum_range_zeros (g : nat -> R) (n : nat) (hg : forall j, (j < n)%nat -> g j = 0)
-  : sum_range g n = 0.
-Proof.
-  induction n as [|n IH].
-  - reflexivity.
-  - change (sum_range g n + g n = 0).
-    rewrite (IH (fun j hj => hg j (leq_succ_r hj))), (hg n (leq_refl _)). ring_paths.
-Qed.
-
-(** A sum whose terms vanish from [k] on stops at [k]. *)
-Lemma sum_range_stop (g : nat -> R) (k n : nat) (hk : (k <= n)%nat)
-  (hg : forall j, (k <= j)%nat -> (j < n)%nat -> g j = 0)
-  : sum_range g n = sum_range g k.
-Proof.
-  rewrite <- (nat_add_sub_r_cancel hk), sum_range_add.
-  rewrite (sum_range_zeros (fun i => g (k + i)%nat) (n - k)).
-  - ring_paths.
-  - intros i hi. apply hg.
-    + exact (leq_add_r k i).
-    + rewrite <- (nat_add_sub_r_cancel hk). exact (nat_add_l_strictly_monotone k hi).
-Qed.
-
 (** [Σ_{l<n} Σ_{j<l} f(l, j) = Σ_{j<n} Σ_{q<n-j-1} f(j+1+q, j)]. *)
 Lemma sum_range_tri (f : nat -> nat -> R) (n : nat)
   : sum_range (fun l => sum_range (fun j => f l j) l) n

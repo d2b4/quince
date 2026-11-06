@@ -67,6 +67,9 @@ Qed.
 Lemma INR_mul_nat (n m : nat) : INR (n * m) = INR n * INR m.
 Proof. rewrite !INR_of_nat. exact (of_nat_mul n m). Qed.
 
+Lemma INR_2 : INR 2 = 2.
+Proof. cbn. ring_paths. Qed.
+
 (** [INR] turns powers in [nat] into powers in [R]. *)
 Lemma INR_nat_pow (b k : nat) : INR (nat_pow b k) = pow (INR b) k.
 Proof.
