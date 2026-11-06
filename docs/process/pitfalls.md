@@ -555,6 +555,10 @@ one section by these rules ([reviewing.md](reviewing.md)).
   path_prod' ... |}`, killed at 120 s: `constructor; apply path_prod; cbn`,
   then one `exact` per component. When a compile hangs, try this before
   suspecting looping instances (2026-10-22).
+- A build killed with `Command got signal KILL`, after adding `#[local] Existing Instance` of a
+  definition `Open (M * R)` that takes `Open M`: a goal `Open ?X` unifies `?X` with `?M * R` and
+  asks `Open ?M` without end. Fix: keep it a definition, and in a section with `M` fixed add
+  `#[local] Hint Extern 0 (Open (M * R)) => exact open_mcyl : typeclass_instances.` (2026-11-05).
 
 ## Wild categories
 

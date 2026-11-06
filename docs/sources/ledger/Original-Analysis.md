@@ -332,6 +332,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Differential/ManifoldClosedForms.v` | original over `Differential/ManifoldExtDeriv` and `ClosedForms`; Michor, 11.1 (p. 131), and Sjamaar, section 10.3 (p. 135) |
 | `theories/Differential/ManifoldDeRham.v` | original over `Differential/ManifoldClosedForms`, the shape of `Differential/DeRham`; Michor, 11.1 (p. 131), and Sjamaar, section 10.3 (p. 135) |
 | `theories/Differential/ManifoldDeRhamPullback.v` | original over `Differential/ManifoldDeRham`, the shape of `Differential/DeRhamPullback`; Michor, 11.1 (p. 131) |
+| `theories/Differential/CylinderAtlas.v` | original over `Differential/Atlas` and `Analysis/CylinderIntegral`; Michor, 1.14 (p. 11), for the factor `R`, and his `ins_t`, 11.4 (p. 133) |
 
 Notes:
 

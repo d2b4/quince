@@ -2139,6 +2139,15 @@ about `d` goes to a chart through `mform_path_chart` and `chart_form_mform_d`. M
 (p. 131) read on a rendered page. Row (b) needs homotopies on a manifold: Michor 11.4 takes
 `h` on `R × M`, and no row gives `M × R` an atlas.
 
+**Landed, the cylinder, 2026-11-05.** `Differential/CylinderAtlas`: `M × R`, the second factor
+`R` so that `cyl_point` and `cyl_over` read a chart. Michor 1.14 (p. 11) read on a rendered page.
+`open_mcyl` is not an instance: `Open (?M * R)` from `Open ?M` loops on an unresolved type until
+memory runs out. A section with `M` fixed adds
+`#[local] Hint Extern 0 (Open (M * R)) => exact open_mcyl : typeclass_instances`, and passes
+`issmoothatlas_mcyl` as a local instance. Row (b) needs Michor's `I₀¹ ∘ i_T` (11.4, p. 133): the
+vector `∂ₜ` is chart-free, and `∫₀¹` of `θ(∂ₜ, T insₜ X)` is one number by uniqueness of the
+integral, so no transition computation is needed.
+
 **Route.** On open subsets of `Rⁿ` first, with the forms row's
 representation; on manifolds once the missing manifold infrastructure
 exists.
