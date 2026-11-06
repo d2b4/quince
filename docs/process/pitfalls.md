@@ -273,6 +273,12 @@ entry when the tool is fixed so that the trap is gone.
 
 ## Universes
 
+- 2026-11-05: a section `Context` holding `hDa : IsHalfExtDeriv Vc a Da`
+  made `refine (ext_deriv_basis_zero ...)` fail with two `ext_deriv` terms
+  that print alike and differ in universe instance, one with a section
+  level such as `StokesHalfChart.236`, the other with `Set`s. Taking `hDa`
+  out of the `Context` and giving it to each lemma as an argument fixed it
+  (`Differential/StokesHalfChart`).
 - 2026-11-05: `IsCompact` quantifies over the cover's index type, so one compactness
   hypothesis has one index universe. `heine_borel_euclid` fixes it at `R`'s, and a cover
   indexed by open sets of `M` asks for more: "universe inconsistency: Cannot enforce X = R.u0".
@@ -2105,6 +2111,9 @@ entry when the tool is fixed so that the trap is gone.
 
 ## New files
 
+- 2026-11-05: `Section Theorem.` is a syntax error, "[identref] expected
+  after 'Section'", since `Theorem` is a keyword. Name the section
+  otherwise.
 - 2026-11-05: `timeout 170 ... dune build ... > log 2>&1` prints nothing both on success and when
   the timeout stops a hang, and a filter on the log shows nothing either. A hang in
   `Differential/CrossChart` read as two successful builds until `make verify` timed out twice.

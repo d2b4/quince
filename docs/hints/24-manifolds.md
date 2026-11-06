@@ -1796,7 +1796,9 @@ manifolds with such an atlas, not `[0, 1]`.
 
 Lee, chapter 16, was not read (closed).
 
-**Route.** Sjamaar's three steps.
+**Route.** Sjamaar's proof has two steps, step 1 on p. 119 and step 2 on p. 120
+(rendered). The list below takes step 2's display apart: item 2 is its third
+equality, item 3 the rest.
 
 1. The half-space: for a compactly supported `C¹` `n`-form on
    `R^{n+1}`, integrate each term `(-1)ⁱ ∂ᵢgᵢ` in its own coordinate
@@ -1822,14 +1824,19 @@ larger box of side `|r| + 1`, since `w` vanishes on a neighbourhood of a point
 off it, and so do the partials (`partial_vanishes`). Measurability of the
 half-space is not needed: under the indicators the integrand equals a box's.
 
-**Route (b).** `stokes_halfspace` asks `w` on all of `R`ⁿ⁺¹, while a form read in a
-chart with boundary lives on `Vc`, open in the half-space, and is `C¹` only as a
-local restriction (`IsSmoothHalf`). Read the top form `d w` and the boundary
-form in the chart; no form or integral file sits on `IsHalfChart` yet, so state
-what `manifold_form psi Vc` needs of `Vc` before reusing it. Extending the
-reading from `Vc` to `R`ⁿ⁺¹ needs a partition of unity on the local extensions,
-or state a local form of `stokes_halfspace` directly by cutting `w` off with a
-bump function inside the local extension.
+**Decisions (b), landed 2026-11-05.** `stokes_half_chart` holds for `Vc` with
+`IsOpenHalf`, a reading `a : form n.+1 n` and `IsHalfExtDeriv Vc a Da`, when `a`
+vanishes on `Vc` off `|x - c|² ≤ s`, and on `|x - c|² < r` one form `F` on an open
+`W` extends `a` and the half-space part of that ball lies in `Vc`. Its radii are
+squared, as `IsOpenHalf`'s are. The hint's other route, gluing local extensions
+over a compact support by a partition of unity on `R`ⁿ⁺¹, was not taken: (c)'s
+partition can be made fine enough that each piece lies in one such ball, so one
+cut-off (`FormCutoff.cut_form`) does it. `Da` is a hypothesis fixed on `Vc` by
+`ishalfextderiv_unique`; at a boundary point the partial along `e₀` is one-sided
+(`HalfJacobian.rpartial_half_unique`, which `hashalfjacobian_unique` now follows
+from). Orientation plays no part in one chart. Still open for (c): no form or
+integral file sits on `IsHalfChart`, `manifold_form psi Vc` and the partition of
+unity are on `IsSmoothAtlas`, and `chart_bump` asks a closed ball inside `Vc`.
 
 **Lemmas in build order.** The manifold statement is not given in Rocq. A shape
 that fits the rows above: a form on `M` as a family `w : I -> form n k` of chart
@@ -1858,12 +1865,13 @@ partition of unity `ρ`, as `Differential/ManifoldIntegral` has it.
   forms"), also in no row; on a box it is the chains row's corollary.
 - Choice and `ExcludedMiddle` as in the partitions of unity.
 
-**Split.** (a) step 1, half-space and interior (landed 2026-11-05); (b) step 2, one
-chart; (c) step 3, the partition of unity; the divergence theorem its own row,
+**Split.** (a) step 1, half-space and interior (landed 2026-11-05); (b) step 2's
+third equality, one chart (landed 2026-11-05); (c) the rest of step 2, the partition
+of unity; the divergence theorem its own row,
 needing the Hodge star or a unit normal.
 
 **Checked against.** Sjamaar, revised 2017 edition, pp. 113, 119, 120–121
-(text; p. 119 rendered); Michor, author's PDF, p. 129 (text and rendered
+(text; pp. 119 and 120 rendered); Michor, author's PDF, p. 129 (text and rendered
 page); Lee not read; the statements typechecked at `05b6a89`.
 
 ## The Frobenius theorem

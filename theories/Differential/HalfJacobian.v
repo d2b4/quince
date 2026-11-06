@@ -2,7 +2,8 @@
     derivative of any differentiable map agreeing with the given map on [A] near
     that point, boundary points included ([HasHalfJacobian]). It is unique
     ([hashalfjacobian_unique]), since [A] contains a one-sided segment in each
-    direction [e_j] for [j ≠ 0], and in [- e₀]; it exists for a smooth map
+    direction [e_j] for [j ≠ 0], and in [- e₀], so two functions agreeing on [A]
+    have one partial there ([rpartial_half_unique]); it exists for a smooth map
     ([hashalfjacobian_of_smooth]) and obeys the chain rule
     ([hashalfjacobian_compose]).
 
@@ -88,48 +89,44 @@ Section HalfJacobian.
       destruct h as [t [nt [dt et]]]. exact (tr (t; (nt, (dt, et^)))).
   Qed.
 
-  Theorem hashalfjacobian_unique {n m : nat} (A : fvec (R := R) n.+1 -> HProp)
-    (oA : IsOpenHalf A) (f : fvec (R := R) n.+1 -> fvec (R := R) m) (y : fvec (R := R) n.+1)
-    (ay : A y) (J J' : matrix (R := R) m n.+1)
-    (hJ : HasHalfJacobian A f y J) (hJ' : HasHalfJacobian A f y J')
-    : J = J'.
+  (** Two functions agreeing on [A] near [y] have one partial there: a line
+      through [y] stays in the half-space on one side of [0]. *)
+  Theorem rpartial_half_unique {n : nat} (A : fvec (R := R) n.+1 -> HProp)
+    (oA : IsOpenHalf A) (f g : fvec (R := R) n.+1 -> R) (y : fvec (R := R) n.+1)
+    (ay : A y) (j : Fin n.+1) (l l' : R) (r : R) (pr : 0 < r)
+    (e : forall k, dot k k < r -> A (y + k) -> f (y + k) = g (y + k))
+    (hf : rpartial f y j l) (hg : rpartial g y j l')
+    : l = l'.
   Proof.
-    pose proof (snd oA y ay) as hs. strip_truncations.
-    destruct hJ as [F [r [pr [eF dF]]]], hJ' as [F' [r' [pr' [eF' dF']]]], hs as [s [ps hs]].
-    apply path_forall; intro i; apply path_forall; intro j.
-    refine (limit_eq_frequent _ _ _ _ (rpartial_of_deriv F J y dF i j)
-              (rpartial_of_deriv F' J' y dF' i j) _).
+    pose proof (snd oA y ay) as hs. strip_truncations. destruct hs as [s [ps hs]].
+    refine (limit_eq_frequent _ _ _ _ hf hg _).
     intros d pd.
-    set (a := Rmin (Rmin r r') s).
-    assert (pa : 0 < a) by exact (Rmin_pos _ _ (Rmin_pos _ _ pr pr') ps).
+    set (a := Rmin r s).
+    assert (pa : 0 < a) by exact (Rmin_pos _ _ pr ps).
     set (b := Rmin d (Rmin 1 a)).
     assert (pb : 0 < b) by exact (Rmin_pos _ _ pd (Rmin_pos _ _ Rlt_0_1 pa)).
     (* a point [t] of the small ball, on the side of [0] that stays in the half-space *)
     assert (key : forall t : R, t <> 0 -> Rabs t < b
               -> y fin_zero + t * fbasis n.+1 j fin_zero ≤ 0
               -> merely {t : R & prod (t <> 0) (prod (Rdist t 0 < d)
-                   (((fun z => F z i) (y + scalar (0 + t) (fbasis n.+1 j))
-                     - (fun z => F z i) (y + scalar 0 (fbasis n.+1 j))) / t
-                    = ((fun z => F' z i) (y + scalar (0 + t) (fbasis n.+1 j))
-                       - (fun z => F' z i) (y + scalar 0 (fbasis n.+1 j))) / t))}).
+                   ((f (y + scalar (0 + t) (fbasis n.+1 j))
+                     - f (y + scalar 0 (fbasis n.+1 j))) / t
+                    = (g (y + scalar (0 + t) (fbasis n.+1 j))
+                       - g (y + scalar 0 (fbasis n.+1 j))) / t))}).
     { intros t nt ht hh. apply tr. exists t. refine (nt, (_, _)).
       - unfold Rdist. assert (e0 : t - 0 = t) by ring_paths. rewrite e0.
         exact (Rlt_le_trans _ _ _ ht (Rmin_l _ _)).
       - assert (h0 : forall u : R, u * u < a -> y fin_zero + u * fbasis n.+1 j fin_zero ≤ 0
-                  -> F (y + scalar u (fbasis n.+1 j)) = F' (y + scalar u (fbasis n.+1 j))).
+                  -> f (y + scalar u (fbasis n.+1 j)) = g (y + scalar u (fbasis n.+1 j))).
         { intros u hu hu'.
           assert (hd : dot (scalar u (fbasis n.+1 j)) (scalar u (fbasis n.+1 j)) = u * u)
             by exact (dot_scalar_basis u j).
-          pose proof (Rmin_l (Rmin r r') s) as a1. pose proof (Rmin_r (Rmin r r') s) as a2.
-          pose proof (Rmin_l r r') as a3. pose proof (Rmin_r r r') as a4.
+          pose proof (Rmin_l r s) as a1. pose proof (Rmin_r r s) as a2.
           assert (u1 : dot (scalar u (fbasis n.+1 j)) (scalar u (fbasis n.+1 j)) < s)
             by (rewrite hd; unfold a in hu; linarith).
           assert (u2 : dot (scalar u (fbasis n.+1 j)) (scalar u (fbasis n.+1 j)) < r)
             by (rewrite hd; unfold a in hu; linarith).
-          assert (u3 : dot (scalar u (fbasis n.+1 j)) (scalar u (fbasis n.+1 j)) < r')
-            by (rewrite hd; unfold a in hu; linarith).
-          pose proof (hs _ u1 hu') as az.
-          exact (eF _ u2 az @ (eF' _ u3 az)^). }
+          exact (e _ u2 (hs _ u1 hu')). }
         assert (ht' : t * t < a).
         { refine (sq_lt_of_abs_lt t a pa (Rlt_le_trans _ _ _ ht (Rmin_r _ _))). }
         assert (z0 : (0 + t) = t :> R) by ring_paths.
@@ -141,15 +138,15 @@ Section HalfJacobian.
         { pose proof (fst oA y ay) as hy. change (y fin_zero ≤ 0) in hy.
           assert (e0 : y fin_zero + 0 * fbasis n.+1 j fin_zero = y fin_zero) by ring_paths.
           rewrite e0. exact hy. }
-        cbn beta. rewrite (h0 0 m0 hy0). reflexivity. }
+        rewrite (h0 0 m0 hy0). reflexivity. }
     pose proof (fst oA y ay) as hy. change (y fin_zero ≤ 0) in hy.
     assert (p2 : 0 < b / 2) by linarith.
     assert (l2 : b / 2 < b) by linarith.
-    destruct (dec_paths j fin_zero) as [e | ne].
+    destruct (dec_paths j fin_zero) as [e' | ne].
     - refine (key (- (b / 2)) _ _ _).
       + intro z. linarith.
       + rewrite (Rabs_Ropp (b / 2)), (Rabs_pos_eq (b / 2) ltac:(linarith)). exact l2.
-      + rewrite e. assert (e1 : fbasis n.+1 fin_zero fin_zero = 1 :> R)
+      + rewrite e'. assert (e1 : fbasis n.+1 fin_zero fin_zero = 1 :> R)
           by exact (kronecker_refl n.+1 fin_zero).
         rewrite e1. linarith.
     - refine (key (b / 2) _ _ _).
@@ -159,6 +156,21 @@ Section HalfJacobian.
           by exact (kronecker_neq n.+1 fin_zero j (fun p => ne p^)).
         rewrite e1. assert (e0 : y fin_zero + b / 2 * 0 = y fin_zero) by ring_paths.
         rewrite e0. exact hy.
+  Qed.
+
+  Theorem hashalfjacobian_unique {n m : nat} (A : fvec (R := R) n.+1 -> HProp)
+    (oA : IsOpenHalf A) (f : fvec (R := R) n.+1 -> fvec (R := R) m) (y : fvec (R := R) n.+1)
+    (ay : A y) (J J' : matrix (R := R) m n.+1)
+    (hJ : HasHalfJacobian A f y J) (hJ' : HasHalfJacobian A f y J')
+    : J = J'.
+  Proof.
+    strip_truncations. destruct hJ as [F [r [pr [eF dF]]]], hJ' as [F' [r' [pr' [eF' dF']]]].
+    apply path_forall; intro i; apply path_forall; intro j.
+    refine (rpartial_half_unique A oA (fun z => F z i) (fun z => F' z i) y ay j _ _ (Rmin r r')
+              (Rmin_pos _ _ pr pr') (fun k hk az => _)
+              (rpartial_of_deriv F J y dF i j) (rpartial_of_deriv F' J' y dF' i j)).
+    pose proof (Rmin_l r r') as a1. pose proof (Rmin_r r r') as a2.
+    exact (ap (fun v => v i) (eF k ltac:(linarith) az @ (eF' k ltac:(linarith) az)^)).
   Qed.
 
   (** * 3. Existence and the chain rule *)
