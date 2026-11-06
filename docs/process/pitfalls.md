@@ -110,6 +110,10 @@ one section by these rules ([reviewing.md](reviewing.md)).
 
 ## Notations
 
+- `(... = npow (1 + Ci * z) n ...)%type` failing with "`Ci` has type `C` while it
+  is expected to have type `Type`": `%type` reaches into `=` and into `npow`'s
+  argument, which has no scope of its own, so `*` reads as a product. Mark the
+  term, `(1 + Ci * z)%hierarchy` (2026-11-06).
 - A variable named `o`, `oD` or `oR`, syntax errors "[open_binders] expected
   after 'fun'", "[simple_intropattern] expected after 'as'", "[name]
   expected after '('", "[term level 200] expected after '('": these are

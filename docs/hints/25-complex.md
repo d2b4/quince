@@ -301,7 +301,7 @@ Theorem max_modulus_disc (f f' : C -> C) (c : C) (R0 : R) (hf : holomorphic_on (
 125, 126 (rendered), 127; Tao, Notes 3, Theorem 30, Corollaries 25, 26
 (page text); the statements typechecked at `05b6a89`.
 
-## The fundamental theorem of algebra (b1), (b2), (b3): constructively, by Kneser's proof
+## The fundamental theorem of algebra (b2), (b3): constructively, by Kneser's proof
 
 **Statements.**
 
@@ -325,28 +325,17 @@ Theorem max_modulus_disc (f f' : C -> C) (c : C) (R0 : R) (hf : holomorphic_on (
 
 Kneser.
 
-1. Square roots in `C`: the explicit formula with `sqrt` of
-   `(|w| ± Re w)/2` and the sign of `Im w`, which is decidable.
-2. Odd-degree real polynomials have a root: `ivt_zero` on `[-M, M]`,
-   with `M` from a real form of `CPolyBound.leval_dominant`, and
-   `PolyFun.polyfun_eval` for continuity. The bound is merely known, since
-   `P` is a quotient; the sign test at `±M` is decidable, so a search over
-   `nat` gives `M` as a value.
-3. `k`-th roots, a way suggested here and not taken from the unread
-   sources: write `k = 2ᵐ j` with `j` odd; take square roots `m` times;
-   for odd `j` and `|u| = 1`, the real polynomial
-   `t ↦ Im ((1 + i t)ʲ · conj u)` has odd degree when `Re u ≠ 0`, so
-   step 2 gives `t` with `(1 + i t)ʲ = s u`, `s` real and nonzero; for
-   odd `j`, `±(1 + i t) / |s|^{1/j}` is a root (`RealPower.power` gives
-   `|s|^{1/j}`); `u = ±i` is direct. Decide `Re u = 0` by `R_decpaths`.
-4. The Main Lemma is real arithmetic: GWZ build it from their Key
+(b1) landed: `CSqrt.C_sqrt_exists`, `COddRoot.R_odd_root` and `odd_degree_root`,
+`CRoot.C_odd_root` and `C_root_exists`, each a value with no `ExcludedMiddle`.
+
+1. The Main Lemma is real arithmetic: GWZ build it from their Key
    Lemma (p. 7), the radii `r_j = 3⁻ʲ r₀`; their Lemma 1, the maximum
    "up to ε", is an exact maximum in Quince, where `<` is decidable.
-5. Kneser Lemma: if `|f(0)| < q c` take `z = 0`; otherwise apply the
+2. Kneser Lemma: if `|f(0)| < q c` take `z = 0`; otherwise apply the
    Main Lemma to `a_i = |b_i|` and take
    `z = r · (k-th root of -(b₀/a₀)/(b_k/a_k))`, so that
    `|b₀ + b_k zᵏ| = a₀ - a_k rᵏ`, and the triangle inequality finishes.
-6. Lemma 5: iterate on `f(z + zᵢ)`; `|z_{i+1} - zᵢ| < (qⁱ c)^{1/n}`
+3. Lemma 5: iterate on `f(z + zᵢ)`; `|z_{i+1} - zᵢ| < (qⁱ c)^{1/n}`
    makes `zᵢ` Cauchy, `C_complete` gives the limit, and continuity of
    `eval` gives a root. GWZ's Lemma 6 and Theorem 1 reduce the general
    case to the monic one without decidable equality; in Quince
@@ -355,10 +344,6 @@ Kneser.
 **Lemmas in build order.**
 
 ```coq
-Lemma C_sqrt_exists (w : C) : {z : C & z * z = w}.
-Lemma odd_degree_root `{Funext} (P : poly (R := R)) (d : nat) (hP : IsMonicDeg P (S (d + d)))
-  : {x : R & eval P x = 0}.
-Theorem C_root_exists (k : nat) (w : C) : {z : C & npow z (S k) = w}.
 Lemma kneser_main (n : nat) (eps : R) (a : nat -> R) (he : 0 < eps) (h0 : eps < a O)
   (hpos : forall i, 0 ≤ a i) (hn : a (S n) = 1)
   : {r : R & {k : nat & ((0 < r) * (1 <= k)%nat * (k <= S n)%nat * (pow r (S n) < a O)
@@ -381,36 +366,27 @@ Theorem fta `{Funext} (P : poly (R := C)) (n : nat) (hd : deg_lt P (S (S n)))
 - `Algebra/Polynomial` (`poly`, `pcoeff`, `pclass`), `PolyEval.eval`,
   `PolyDegree` (`deg_lt`, `IsMonicDeg`, `pcoeff_mult_monic`),
   `PolyDivision`, `PolyRing`.
-- `Analysis/Sqrt` (`sqrt_sqrt`, `sqrt_pos`), `RealPower.power` and
-  `power_cancel_inv` for real roots, `IntermediateValue.ivt_zero` (a
-  sigma type, no `ExcludedMiddle`), `PolyFun.polyfun_eval`.
+- `CPolyBound.leval_dominant` and `poly_dominant`; `CRoot.C_root_exists`.
+- `COddRoot.sign_change_root`; `minimal_n` with `<` decidable for a value
+  from a merely known bound, as in `COddRoot.odd_degree_root`.
 - `ComplexCauchy.C_complete`, `ComplexModulus.Cmod_triangle`,
   `ComplexSeries.Cmod_npow`.
 
 **Obstacles.**
 
 - The point of (b) in Quince is a root as a sigma type with no
-  `ExcludedMiddle`: `ivt_zero`, `sqrt`, `power` and `C_complete` take
-  none, and `<` and paths in `R` and `C` are decidable. This is inferred
-  from the files' hypotheses, not checked by an assumption audit. It
-  still rests on the `exp` and `ln` axioms through `sqrt` and `power`
-  until known defect S5-8 is fixed.
-- The polar route to `k`-th roots would bring `ExcludedMiddle` back:
-  `cos_pi` and the derivatives of `sin` and `cos` are under it. Hence
-  step 3.
+  `ExcludedMiddle`: `ivt_zero`, `sqrt` and `C_complete` take none, and
+  `<` and paths in `R` and `C` are decidable.
 - Numerals: write `a O`, not `a 0`, for a real sequence at index zero
   (`0` reads in `hierarchy_scope`); `≤` on `nat` inside a statement
   needs `(… <= …)%nat` in ASCII; `3` and `2` are available, `n²` is
   `S n * S n` at `nat`.
 - `IsCommutativeRing R` at `R` needs the `Field`, `OrderedRing` and
   `OrderedField` imports (`pitfalls.md`, Instance search).
-- Scope: complex `k`-th roots and odd-degree real roots are in no row
-  and are not section 9's polynomials; they are (4b1) here.
 
-**Split.** (b1) square roots, odd-degree real roots, `k`-th roots; (b2)
-the Main and Kneser Lemmas; (b3) Lemma 5 and the general case. (a), the
-proof by Cauchy's estimate, landed as `Complex/CPolyBound` and `CFta`.
-These need only section 5 and section 9.
+**Split.** (b2) the Main and Kneser Lemmas; (b3) Lemma 5 and the general
+case. (a) landed as `Complex/CPolyBound` and `CFta`, (b1) as `Complex/CSqrt`,
+`COddRoot` and `CRoot`. These need only section 5 and section 9.
 
 **Checked against.** Geuvers, Wiedijk and Zwanenburg, preprint pp. 6–13 (text), pp. 8–10
 (rendered: the text extraction drops the exponents `2n²`, which the

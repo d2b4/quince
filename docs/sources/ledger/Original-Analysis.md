@@ -371,6 +371,9 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Complex/CMaxModulus.v` | original over `Analysis/IntegralPositive`, `Complex/CIntegralFormula`, `CIdentityDisc`; Beck 4.4.2 and 8.2.4 on a disc, without the logarithm |
 | `theories/Complex/CPolyBound.v` | original over `Algebra/PolyEval`, `PolyDegree`, `Analysis/ComplexSeries`; Beck 5.3.1, down the list of coefficients instead of by a limit |
 | `theories/Complex/CFta.v` | original over `Complex/CPolyBound`, `CDerivativeRational`, `CIntegralFormula`, `CCoefficient`; Beck 5.3.2, through `cauchy_estimate` at `k = 0` |
+| `theories/Complex/CSqrt.v` | original over `Analysis/Sqrt`, `ComplexModulus`; the explicit formula |
+| `theories/Complex/COddRoot.v` | original over `Complex/CPolyBound`, `Analysis/IntermediateValue`, `PolyFun`; a sign change, the point found by a search over `nat` |
+| `theories/Complex/CRoot.v` | original over `Complex/CPolyBound`, `CSqrt`, `COddRoot`; the route written here, not from GWZ's sources, which were not read |
 
 Notes:
 
