@@ -342,6 +342,11 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Complex/CSeriesAlgebra.v` | original over `Analysis/ComplexCauchy`, `ComplexSeries`; sums, tails, bounds of limits |
 | `theories/Complex/CPowerRemainder.v` | original over `Complex/CDerivative`; the bound for Beck 8.1.2's proof here |
 | `theories/Complex/CPowerDerivative.v` | original over `Complex/CPowerRemainder`, `Analysis/ComplexExp`; Beck 8.1.2 |
+| `theories/Complex/CIntegral.v` | original over `Analysis/IntegralLinear`, `IntegralAdditive`, `IntegralPiecewise`, `IntegralContinuous`; Beck (4.1), 4.1.8 (a) and (d) |
+| `theories/Complex/CPath.v` | original over `Complex/CDerivative`, `CIntegral`; Beck, section 4.1; the chain rule along a path by the continuous slope |
+| `theories/Complex/CPathIntegral.v` | original over `Complex/CPath`; Beck 4.1.1, 4.1.8 (a) and (c) |
+| `theories/Complex/CPathPrimitive.v` | original over `Complex/CPathIntegral`, `Analysis/FTC`; Beck 4.1.8 (d), 4.2.5, 4.2.7 |
+| `theories/Complex/CCircle.v` | original over `Complex/CPathPrimitive`, `Analysis/TrigDerivative`, `TrigIdentities`, `Tan`; Beck 4.1.7, 4.2.8 |
 
 Notes:
 

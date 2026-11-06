@@ -275,9 +275,18 @@ FTC along a path, the bound, the circle. Three batches.
 and `CPowerDerivative`, as the statements above; the bound in step 4 is
 `C_pow_rem_bound`, and it sums against the twice-derived series, which
 `C_ps_deriv_bounded` bounds at a smaller radius.
+(1c) landed on 2026-11-05 in `Complex/CIntegral`, `CPath`, `CPathIntegral`,
+`CPathPrimitive` and `CCircle`, as the statements above, except that
+`C_has_integral_bound` needs no `ExcludedMiddle`. It follows from
+`C_has_integral_mod_le`, `|I| ≤ ∫ w` for `|g| ≤ w`, with `u = |I| / I` in
+place of step 6's `conj I / |I|`. Beyond the statements above:
+`path_integral_linear`, `path_integral_concat`, `C_has_integral_FTC`,
+`path_length`, `path_integral_bound` (Beck 4.1.8(d) with the length),
+`Ccircle_length`, `Ccircle_integral_bound`, `Ccircle_inv_no_primitive`.
+Reversal (Beck 4.1.8(b)) is not stated.
 
 **Checked against.** Beck et al., edition 1.6: pp. 13–14, 26, 29–30,
-60, 63, 65 (text), p. 29 and p. 71 (rendered); Li and Paulson, ITP 2016,
+60, 63, 65 (text), p. 29, pp. 60, 63, 65 and p. 71 (rendered); Li and Paulson, ITP 2016,
 author's accepted version, p. 2 (text); the statements typechecked at
 `05b6a89`.
 
