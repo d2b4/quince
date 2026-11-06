@@ -374,6 +374,10 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Complex/CSqrt.v` | original over `Analysis/Sqrt`, `ComplexModulus`; the explicit formula |
 | `theories/Complex/COddRoot.v` | original over `Complex/CPolyBound`, `Analysis/IntermediateValue`, `PolyFun`; a sign change, the point found by a search over `nat` |
 | `theories/Complex/CRoot.v` | original over `Complex/CPolyBound`, `CSqrt`, `COddRoot`; the route written here, not from GWZ's sources, which were not read |
+| `theories/Complex/KneserTop.v` | original over `Complex/CRoot`; Geuvers, Wiedijk and Zwanenburg (preprint) Lemma 2, an exact maximum and an induction on the index's bound in place of their sequences |
+| `theories/Complex/KneserMain.v` | original over `Complex/KneserTop`; Geuvers, Wiedijk and Zwanenburg (preprint) Lemma 3, the instance at `a O - eps` of a form with no `eps` |
+| `theories/Complex/CPolySum.v` | original over `Algebra/PolyEval`, `PolyDegree`, `Analysis/ComplexModulus`; a polynomial as a sum of terms, the triangle inequality on it |
+| `theories/Complex/Kneser.v` | original over `Complex/KneserMain`, `CPolySum`, `CRoot`; Geuvers, Wiedijk and Zwanenburg (preprint) Lemma 4, with their `q` |
 
 Notes:
 

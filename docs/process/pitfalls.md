@@ -431,6 +431,11 @@ one section by these rules ([reviewing.md](reviewing.md)).
 
 ## Instance search: missing or wrong instances
 
+- `npow_mult_distrib` at `C` failing with "Could not find an instance for
+  `IsCommutativeMonoid mult 1`": the instance is local to `CRoot` and to
+  `ComplexExp`. Add `#[local] Existing Instance CRoot.C_mult_commonoid.`
+  `sum_range_add` at `C` likewise finds no `IsSemiRing C`; `CPolySum.C_sum_shift`
+  takes off the first term without it (2026-11-06).
 - `pcoeff P n` at `P : poly (R := C)` failing with "Cannot infer the implicit
   parameter H1 of pcoeff" (`Zero C`) while `eval P z` elaborates: `pcoeff` wants
   `IsRing C`, which needs `Hierarchy.Ring` imported, not only `Field`; the

@@ -327,15 +327,12 @@ Kneser.
 
 (b1) landed: `CSqrt.C_sqrt_exists`, `COddRoot.R_odd_root` and `odd_degree_root`,
 `CRoot.C_odd_root` and `C_root_exists`, each a value with no `ExcludedMiddle`.
+(b2) landed: `KneserMain.kneser_main_exact` and `kneser_main`, `Kneser.kneser_lemma`.
+The Main Lemma has no `eps` in Quince, where `<` is decidable and a maximum is
+exact; GWZ's Lemma 3 is the instance at `a O - eps`. In place of their sequences
+`k_j`, `r_j`, `KneserTop.top_stable` inducts on the bound for the index.
 
-1. The Main Lemma is real arithmetic: GWZ build it from their Key
-   Lemma (p. 7), the radii `r_j = 3⁻ʲ r₀`; their Lemma 1, the maximum
-   "up to ε", is an exact maximum in Quince, where `<` is decidable.
-2. Kneser Lemma: if `|f(0)| < q c` take `z = 0`; otherwise apply the
-   Main Lemma to `a_i = |b_i|` and take
-   `z = r · (k-th root of -(b₀/a₀)/(b_k/a_k))`, so that
-   `|b₀ + b_k zᵏ| = a₀ - a_k rᵏ`, and the triangle inequality finishes.
-3. Lemma 5: iterate on `f(z + zᵢ)`; `|z_{i+1} - zᵢ| < (qⁱ c)^{1/n}`
+1. (b3) Lemma 5: iterate on `f(z + zᵢ)`; `|z_{i+1} - zᵢ| < (qⁱ c)^{1/n}`
    makes `zᵢ` Cauchy, `C_complete` gives the limit, and continuity of
    `eval` gives a root. GWZ's Lemma 6 and Theorem 1 reduce the general
    case to the monic one without decidable equality; in Quince
@@ -344,17 +341,6 @@ Kneser.
 **Lemmas in build order.**
 
 ```coq
-Lemma kneser_main (n : nat) (eps : R) (a : nat -> R) (he : 0 < eps) (h0 : eps < a O)
-  (hpos : forall i, 0 ≤ a i) (hn : a (S n) = 1)
-  : {r : R & {k : nat & ((0 < r) * (1 <= k)%nat * (k <= S n)%nat * (pow r (S n) < a O)
-      * (a O / pow 3 (2 * (S n * S n))%nat - 2 * eps < a k * pow r k)%hierarchy
-      * (a k * pow r k < a O)%hierarchy
-      * (sum_range (fun i => a (S i) * pow r (S i)) (S n) - a k * pow r k
-         < (1 - / pow 3 (S n)) * (a k * pow r k) + pow 3 (S n) * eps)%hierarchy)%type}}.
-Theorem kneser_lemma `{Funext} (n : nat)
-  : {q : R & ((0 < q) * (q < 1) * (forall (P : poly (R := C)), IsMonicDeg P (S n)
-      -> forall c : R, Cmod (eval P 0) < c
-      -> {z : C & ((pow (Cmod z) (S n) < c) * (Cmod (eval P z) < q * c)%hierarchy)%type}))%type}.
 Theorem fta_monic `{Funext} (P : poly (R := C)) (n : nat) (hP : IsMonicDeg P (S n))
   : {z : C & eval P z = 0}.
 Theorem fta `{Funext} (P : poly (R := C)) (n : nat) (hd : deg_lt P (S (S n)))
@@ -367,6 +353,8 @@ Theorem fta `{Funext} (P : poly (R := C)) (n : nat) (hd : deg_lt P (S (S n)))
   `PolyDegree` (`deg_lt`, `IsMonicDeg`, `pcoeff_mult_monic`),
   `PolyDivision`, `PolyRing`.
 - `CPolyBound.leval_dominant` and `poly_dominant`; `CRoot.C_root_exists`.
+- `Kneser.kneser_lemma`; `CPolySum.eval_sum` (a polynomial as a `sum_range` of
+  terms), `eval_at_zero`, `Cmod_sum_range`; `KneserTop.R_pos_root`.
 - `COddRoot.sign_change_root`; `minimal_n` with `<` decidable for a value
   from a merely known bound, as in `COddRoot.odd_degree_root`.
 - `ComplexCauchy.C_complete`, `ComplexModulus.Cmod_triangle`,
@@ -384,12 +372,13 @@ Theorem fta `{Funext} (P : poly (R := C)) (n : nat) (hd : deg_lt P (S (S n)))
 - `IsCommutativeRing R` at `R` needs the `Field`, `OrderedRing` and
   `OrderedField` imports (`pitfalls.md`, Instance search).
 
-**Split.** (b2) the Main and Kneser Lemmas; (b3) Lemma 5 and the general
-case. (a) landed as `Complex/CPolyBound` and `CFta`, (b1) as `Complex/CSqrt`,
-`COddRoot` and `CRoot`. These need only section 5 and section 9.
+**Split.** (b3) Lemma 5 and the general case. (a) landed as
+`Complex/CPolyBound` and `CFta`, (b1) as `Complex/CSqrt`, `COddRoot` and `CRoot`,
+(b2) as `Complex/KneserTop`, `KneserMain`, `CPolySum` and `Kneser`. These need only section 5 and section 9.
 
-**Checked against.** Geuvers, Wiedijk and Zwanenburg, preprint pp. 6–13 (text), pp. 8–10
-(rendered: the text extraction drops the exponents `2n²`, which the
+**Checked against.** Geuvers, Wiedijk and Zwanenburg, preprint
+(https://www.cs.ru.nl/~freek/pubs/kneser.pdf) pp. 6–13 (text), pp. 7–10
+(rendered, 2026-11-06: the text extraction drops the exponents `2n²`, which the
 rendered page shows); Ebbinghaus et al. and Littlewood not read; the
 statements typechecked at `05b6a89`.
 
