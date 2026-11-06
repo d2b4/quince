@@ -270,6 +270,8 @@ entry when the tool is fixed so that the trap is gone.
 - `o` is HoTT's composition notation, so a binder named `o`, as in
   `(o : option A)`, is a syntax error, "[name] expected after '('"
   (2026-10-31, `Logic/NdEnum`).
+- 2026-11-05: `o` is a notation, so `pose proof ... as o` is a syntax error,
+  "[simple_intropattern] expected after 'as'". Use another name.
 
 ## Universes
 
@@ -767,6 +769,11 @@ entry when the tool is fixed so that the trap is gone.
   the levels). `IntegralDilate.lintegral_undilate`, `∫ g = |c| ∫ g(c x) dx`
   by the pushforward along `x ↦ c⁻¹ x` of `g(c ·)`, is the form the
   density files accept.
+- 2026-11-05: a hypothesis `cK : IsCompact K` has one universe instance, so using
+  it both for a lemma such as `compact_in_box` and at a cover indexed by a type that
+  quantifies over `vec -> HProp` fails with a universe inconsistency. Index the cover
+  by a small type instead: `compact_bound_local` covers by `R`, its open sets naming
+  a centre and a radius rather than an open set (`Differential/HalfInterior`).
 
 ## Instance search
 
@@ -1100,6 +1107,11 @@ entry when the tool is fixed so that the trap is gone.
   only by unfolding `closed`, after instance search has run. Give the
   set, `(complement K)`, and it resolves
   (`Differential/ChartBump.chart_bump_smooth`).
+- 2026-11-05: a `Local Notation` that is a `fun`, as `Int` in
+  `Differential/HalfPartitionIntegral`, gives lemmas whose result is a beta-redex;
+  `pose proof` keeps it, instance search does not see through it, and
+  `integral_plus` then leaves its `IsIntegrable` arguments as goals, reported only as
+  "Expected a single focused goal". `cbn beta in ia, ib` fixes it.
 
 ## Wild categories
 

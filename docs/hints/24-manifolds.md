@@ -1852,6 +1852,18 @@ caller's condition on a half-ball, which is how (c4) makes each piece lie where 
 extension serves. A half-open set is a hull cut by the half-space
 (`half_hull`, `half_hull_half`), which compactness and measurability both ask.
 
+**Decisions (c2), landed 2026-11-05.** `half_chart_integral` integrates over
+`half_interior (Vc i)`, the part with `x₀ < 0`, not over `Vc i`: the reading is continuous
+on that open set, so measurable (`measurable_half_top`), and `integral_diffeo` applies to
+the transition between interiors (`half_transition_diffeo`) with no null set in sight. Its
+Jacobians exist merely, and the goal is a path in `R`, so they are not chosen as a function.
+Integrability is by a bound on a compact set (`compact_bound_local`), since
+`integrable_rind_compact` asks a compact set inside an open one, which a support touching
+the boundary is not. (c4) must pay for this once: `stokes_half_chart` has `rind Vc`, so it
+needs `x₀ = 0` null for `lebesgue_vec`, by `lebesgue_vec_box` and a countable union of
+boxes, then `IntegralAE.integral_ae_eq`; no such lemma exists yet. `half_integral` needs
+no countable base, as `half_partition_exists` does not.
+
 **Lemmas in build order.** The manifold statement is not given in Rocq. A shape
 that fits the rows above: a form on `M` as a family `w : I -> form n k` of chart
 representatives with `w i = pullback (φⱼ ∘ ψᵢ) (Tᵢⱼ) (w j)` on overlaps, as
@@ -1882,8 +1894,8 @@ partition of unity `ρ`, as `Differential/ManifoldIntegral` has it.
 **Split.** (a) step 1, half-space and interior (landed 2026-11-05); (b) step 2's
 third equality, one chart (landed 2026-11-05); the rest of step 2, split 2026-11-05 as
 no form or integral sat on `IsHalfChart`: (c1) forms and partitions on an atlas with
-boundary (landed 2026-11-05), (c2) the integral, (c3) `d` and the restriction to the
-boundary, (c4) the theorem; the divergence theorem its own row, needing the Hodge star
+boundary (landed 2026-11-05), (c2) the integral (landed 2026-11-05), (c3) `d` and the
+restriction to the boundary, (c4) the theorem; the divergence theorem its own row, needing the Hodge star
 or a unit normal.
 
 **Checked against.** Sjamaar, revised 2017 edition, pp. 113, 119, 120–121

@@ -309,6 +309,10 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Differential/HalfForm.v` | original over `Forms` and `HalfAtlas`; `half_form`, `IsHalfForm`, `IsHalfSmoothFunction`, `IsSmoothHalfForm`, `hform_plus`, `hform_mult`, `IsHalfSupportedIn`; Michor, 10.8, and Sjamaar, Theorem 9.9 (2026-11-05) |
 | `theories/Differential/HalfBump.v` | original over `HalfAtlas`, `HalfForm` and `SmoothPlateau`, the half-space case of `ChartBump`; `half_image_compact`, `half_plateau`, `half_plateau_smooth`, `IsHalfBumpIn`; Michor, proof of 1.5 and 10.8 (2026-11-05) |
 | `theories/Differential/HalfPartition.v` | original over `HalfBump`; `half_sweep`, `half_partition_on`, `half_partition_exists`; Michor, proof of 1.5, and Sjamaar, Theorem 9.9, step 2 (p. 120) (2026-11-05) |
+| `theories/Differential/HalfInterior.v` | original over `HalfSpace`, `HalfHull` and `HalfBoundary`; `half_interior`, `compact_bound_local`, `integrable_half_compact`, `half_transition_diffeo`; Michor, 10.8 (2026-11-05) |
+| `theories/Differential/HalfChartIntegral.v` | original, the half-space case of `ChartIntegral`; `half_top`, `half_chart_integral`, `half_top_transition`, `half_chart_integral_transition`; Michor, 10.3 and 10.7-10.8 (2026-11-05) |
+| `theories/Differential/HalfPartitionIntegral.v` | original, the half-space case of `PartitionIntegral` and `ChartSum`; `IsHalfPartitionOf`, `half_partition_integral`, `half_partition_integral_unique`, `half_partition_integral_chart`; Michor, 10.3 and 10.7-10.8 (2026-11-05) |
+| `theories/Differential/HalfIntegral.v` | original, the half-space case of `ManifoldIntegral`; `half_integral`, `half_integral_chart`, `half_integral_plus`; Michor, 10.3 and 10.7-10.8 (2026-11-05) |
 
 Notes:
 
