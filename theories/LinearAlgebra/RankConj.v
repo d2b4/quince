@@ -19,9 +19,9 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets Operations Notations Monoid Ring Field DecField
-  OrderedRing OrderedField.
-From Quince.Reals Require Import Axioms Derived Ring Order.
+From Quince.Hierarchy Require Import FinSets Operations Notations Monoid
+  Ring.
+From Quince.Reals Require Import Axioms Order.
 From Quince.Combinatorics Require Import ListSum FiniteSum FiniteSumRing FinSubsets Counting.
 From Quince.Algebra Require Import Module Submodule FreeModule Matrix MatrixRing MatrixTranspose
   CRingTactic.

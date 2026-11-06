@@ -35,8 +35,7 @@
 From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import FinSets Operations Notations Monoid Ring
   Field OrderedRing.
-From Quince.Combinatorics Require Import ListSum.
-From Quince.Algebra Require Import Subgroup Module Submodule FreeModule FreeModuleRec
+From Quince.Algebra Require Import Subgroup Submodule FreeModule
   CRingTactic.
 From Quince.LinearAlgebra Require Import VectorSpace DotProduct EuclideanNorm GramSchmidt.
 

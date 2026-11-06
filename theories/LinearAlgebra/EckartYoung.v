@@ -31,11 +31,12 @@ From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets FinNat Operations Notations
   Monoid Ring Field OrderedRing OrderedField OrderedSquares.
 From Quince.Combinatorics Require Import ListSum FiniteSum FiniteSumRing.
-From Quince.Algebra Require Import PairSums Module FreeModule FreeModuleRec Matrix MatrixRing
-  MatrixTranspose KernelImage CRingTactic.
+From Quince.Algebra Require Import PairSums FreeModule FreeModuleRec
+  Matrix MatrixRing MatrixTranspose CRingTactic.
 From Quince.Reals Require Import Axioms Derived Order.
-From Quince.LinearAlgebra Require Import VectorSpace DotProduct EuclideanNorm Invertible
-  KernelNonzero Dimension RankNullity Symmetric TraceBounds Rayleigh SVD SVDNorm.
+From Quince.LinearAlgebra Require Import VectorSpace DotProduct
+  EuclideanNorm Invertible Dimension RankNullity Symmetric TraceBounds
+  Rayleigh SVD SVDNorm.
 
 Local Open Scope hierarchy_scope.
 

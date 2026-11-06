@@ -29,10 +29,10 @@
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets Operations Notations Monoid Ring Update.
-From Quince.Combinatorics Require Import FiniteTypes ListSum FiniteSum
-  FiniteSumRing SimpleGraph FinSubsets.
-From Quince.Algebra Require Import SymmetricGroup Sign Module FreeModule Matrix RingHom Polynomial
-  PolyRing PolyDegree PolyRoots CRingTactic.
+From Quince.Combinatorics Require Import ListSum FiniteSum FiniteSumRing
+  FinSubsets.
+From Quince.Algebra Require Import Sign Module FreeModule Matrix RingHom
+  Polynomial PolyRing PolyDegree PolyRoots CRingTactic.
 From Quince.LinearAlgebra Require Import PermSum Determinant CharPoly LinearFactors Adjugate.
 
 Local Open Scope hierarchy_scope.

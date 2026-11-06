@@ -28,7 +28,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import FinSets Operations Notations Monoid Ring Update.
+From Quince.Hierarchy Require Import FinSets Notations Monoid Ring
+  Update.
 From Quince.Combinatorics Require Import ListSum.
 From Quince.Algebra Require Import FreeModule Matrix.
 From Quince.LinearAlgebra Require Import Determinant.

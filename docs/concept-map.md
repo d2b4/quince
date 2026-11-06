@@ -1113,17 +1113,4 @@ None open.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-**S11-18.** Section 11 still has imports its files compile without, against
-[imports-and-layers.md](standards/imports-and-layers.md). Dropping them together
-compiles each of these files: `VectorSpace` (`GroupHom`, `IntPower`, `ModuleHom`,
-`CRingTactic`), `LinearMap` (`GroupHom`), `Symmetric` (`Monoid`, `Field`, `MatrixRing`),
-`Semidefinite` (`Orders`, `Module`, `PairSums`, `LinearMap`), `OrthogonalProjection`
-(`ListSum`, `Module`, `FreeModuleRec`), `Dual` (`Monoid`, `FiniteSum`, `FiniteSumRing`),
-`Echelon` (`Types`, `Operations`, `Monoid`), `Householder` (`Types`), `Invertible`
-(`Operations`, `Monoid`), `RankNullity` (`Operations`, `Monoid`, `Group`, `DecField`,
-`Module`). What it costs: a change to a dropped module can rebuild files that do not use
-it. `VectorSpace` and `LinearMap` are the section's most loaded files, so files further
-up may rely on these imports. Fix, in one batch: remove these 29, add an import to any
-file further up that then needs it, and test the rest of the section's files in the same
-way. The test went from the most loaded file down and hit its time limit before
-`BackSubstitution`, so that file and those loaded less than it are untested.
+None open.

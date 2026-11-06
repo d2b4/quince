@@ -23,10 +23,10 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Spaces.Nat.Core.
-From Quince.Hierarchy Require Import List FinSets FinNat Operations Notations Monoid Ring Field.
+From HoTT Require Import Basics Spaces.Nat.Core.
+From Quince.Hierarchy Require Import List FinSets Notations Ring Field.
 From Quince.Combinatorics Require Import ListSum.
-From Quince.Algebra Require Import FreeModule Matrix MatrixRing CRingTactic.
+From Quince.Algebra Require Import Matrix MatrixRing CRingTactic.
 From Quince.LinearAlgebra Require Import LinearMap Echelon ClearColumn RowSwitch Elimination
   BackSubstitution Invertible.
 

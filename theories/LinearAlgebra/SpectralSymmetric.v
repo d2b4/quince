@@ -33,9 +33,9 @@ From Quince.Combinatorics Require Import ListSum FiniteSumRing.
 From Quince.Algebra Require Import Module FreeModule Matrix MatrixRing MatrixTranspose
   CRingTactic.
 From Quince.Reals Require Import Axioms Derived Order.
-From Quince.LinearAlgebra Require Import VectorSpace Dual Symmetric DotProduct
-  EuclideanNorm BackSubstitution Invertible FinSnoc TraceBounds Rayleigh
-  Householder BlockCorner Eigenvalues.
+From Quince.LinearAlgebra Require Import VectorSpace Dual Symmetric
+  DotProduct EuclideanNorm BackSubstitution Invertible TraceBounds
+  Rayleigh Householder BlockCorner Eigenvalues.
 
 Local Open Scope hierarchy_scope.
 

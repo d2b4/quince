@@ -32,10 +32,10 @@
 
 From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import FinSets Operations Notations Monoid
-  Group Ring Field DecField.
+  Group Ring Field.
 From Quince.Combinatorics Require Import ListSum FiniteSum FiniteSumRing.
-From Quince.Algebra Require Import IntPower Module ModuleHom Submodule FreeModule FreeModuleRec
-  Matrix MatrixRing Polynomial PolyEval CRingTactic.
+From Quince.Algebra Require Import IntPower Module ModuleHom Submodule
+  FreeModule FreeModuleRec Matrix MatrixRing PolyEval CRingTactic.
 From Quince.LinearAlgebra Require Import VectorSpace Invertible Determinant CharPoly KernelNonzero.
 
 Local Open Scope hierarchy_scope.

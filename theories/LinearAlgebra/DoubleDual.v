@@ -22,8 +22,8 @@
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import FinSets Operations Notations Monoid Ring.
 From Quince.Combinatorics Require Import ListSum FiniteSum FiniteSumRing.
-From Quince.Algebra Require Import Module ModuleHom FreeModule FreeModuleRec.
-From Quince.LinearAlgebra Require Import VectorSpace DotProduct Dual.
+From Quince.Algebra Require Import Module ModuleHom FreeModule.
+From Quince.LinearAlgebra Require Import DotProduct Dual.
 
 Local Open Scope hierarchy_scope.
 

@@ -19,10 +19,10 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import FinSets Operations Notations Monoid Ring
-  Field.
+From Quince.Hierarchy Require Import FinSets Operations Notations Ring.
 From Quince.Combinatorics Require Import ListSum.
-From Quince.Algebra Require Import Module FreeModule Matrix MatrixRing MatrixTranspose.
+From Quince.Algebra Require Import Module FreeModule Matrix
+  MatrixTranspose.
 From Quince.LinearAlgebra Require Import LinearMap.
 
 Local Open Scope hierarchy_scope.

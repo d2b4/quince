@@ -28,15 +28,14 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import FinSets Operations Notations Orders
-  Monoid Group Ring Field OrderedRing OrderedField OrderedSquares CompleteField.
-From Quince.Combinatorics Require Import ListSum FiniteSum FiniteSumRing.
-From Quince.Algebra Require Import Module ModuleHom FreeModule Matrix MatrixRing MatrixTranspose
-  CRingTactic.
-From Quince.Reals Require Import Axioms Derived Order Completeness.
-From Quince.LinearAlgebra Require Import LinearMap Symmetric DotProduct EuclideanNorm
-  Semidefinite TraceBounds KernelNonzero Eigenvalues.
+From HoTT Require Import Basics Truncations.Core.
+From Quince.Hierarchy Require Import Operations Notations Orders Monoid
+  Ring Field OrderedRing OrderedField OrderedSquares.
+From Quince.Algebra Require Import Module FreeModule Matrix MatrixRing
+  MatrixTranspose CRingTactic.
+From Quince.Reals Require Import Axioms Order Completeness.
+From Quince.LinearAlgebra Require Import Symmetric DotProduct
+  EuclideanNorm Semidefinite TraceBounds KernelNonzero Eigenvalues.
 
 Local Open Scope hierarchy_scope.
 

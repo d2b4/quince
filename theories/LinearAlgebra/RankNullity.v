@@ -21,10 +21,10 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets Operations Notations
-  Monoid Group Ring Field DecField.
-From Quince.Algebra Require Import KernelImage Module ModuleHom FreeModule Matrix MatrixRing.
-From Quince.LinearAlgebra Require Import VectorSpace LinearMap Echelon Elimination Dimension
+From Quince.Hierarchy Require Import FinSets Notations Ring Field.
+From Quince.Algebra Require Import KernelImage ModuleHom FreeModule
+  Matrix MatrixRing.
+From Quince.LinearAlgebra Require Import LinearMap Elimination Dimension
   PivotedBases.
 
 Local Open Scope hierarchy_scope.

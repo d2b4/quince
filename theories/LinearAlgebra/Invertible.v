@@ -32,8 +32,7 @@
     docs/sources/licenses/UniMath.md. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets FinNat Operations Notations
-  Monoid Ring Field.
+From Quince.Hierarchy Require Import FinSets FinNat Notations Ring Field.
 From Quince.Algebra Require Import PairSums FreeModule Matrix MatrixRing.
 From Quince.LinearAlgebra Require Import LinearMap Echelon ClearColumn Elimination
   BackSubstitution.

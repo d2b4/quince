@@ -29,7 +29,7 @@ From Quince.Hierarchy Require Import FinSets FinSnoc FinNat Operations Notations
   Monoid Ring Field DecField.
 From Quince.Combinatorics Require Import FinSearch.
 From Quince.Algebra Require Import PairSums FreeModule Matrix MatrixRing CRingTactic.
-From Quince.LinearAlgebra Require Import Echelon Elimination BackSubstitution Solutions.
+From Quince.LinearAlgebra Require Import Echelon Elimination Solutions.
 
 Local Open Scope hierarchy_scope.
 

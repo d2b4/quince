@@ -27,9 +27,8 @@
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)
 
-From HoTT Require Import Basics Types Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets FinNat Operations Notations
-  Monoid Ring.
+From HoTT Require Import Basics Spaces.Nat.Core.
+From Quince.Hierarchy Require Import FinSets FinNat Notations Ring.
 From Quince.Algebra Require Import PairSums Matrix.
 
 Local Open Scope hierarchy_scope.

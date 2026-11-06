@@ -14,9 +14,9 @@
     Layer: LinearAlgebra.
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import FinSets FinSnoc Operations Notations Monoid Group Ring Field
-  DecField.
+From HoTT Require Import Basics.
+From Quince.Hierarchy Require Import FinSets FinSnoc Notations Ring
+  Field.
 From Quince.Algebra Require Import Module FreeModule FreeModuleRec.
 From Quince.LinearAlgebra Require Import VectorSpace.
 

@@ -20,12 +20,10 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import FinSets Operations Notations Monoid Group Ring
-  OrderedSquares.
-From Quince.Reals Require Import Axioms Derived Ring Order.
-From Quince.Combinatorics Require Import ListSum.
-From Quince.Algebra Require Import Module FreeModule Matrix MatrixRing MatrixTranspose.
+From HoTT Require Import Basics.
+From Quince.Hierarchy Require Import FinSets Notations OrderedSquares.
+From Quince.Reals Require Import Axioms Ring.
+From Quince.Algebra Require Import FreeModule Matrix MatrixRing.
 From Quince.LinearAlgebra Require Import Symmetric DotProduct EuclideanNorm.
 
 Local Open Scope hierarchy_scope.

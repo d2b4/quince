@@ -25,7 +25,7 @@
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)
 
-From HoTT Require Import Basics Types Spaces.Nat.Core.
+From HoTT Require Import Basics Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets FinNat Operations Notations
   Monoid Ring Field DecField.
 From Quince.Algebra Require Import FreeModule Matrix MatrixRing CRingTactic.

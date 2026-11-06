@@ -20,11 +20,10 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core.
+From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import FinSets FinSnoc Operations Notations Monoid Ring.
-From Quince.Combinatorics Require Import FiniteTypes ListSum FiniteSum
+From Quince.Combinatorics Require Import FiniteTypes FiniteSum
   FiniteSumTypes FiniteSumRing FinInjective.
-From Quince.Algebra Require Import PairSums Matrix.
 From Quince.LinearAlgebra Require Import PermSum.
 
 Local Open Scope hierarchy_scope.

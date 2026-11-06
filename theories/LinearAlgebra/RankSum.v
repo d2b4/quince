@@ -29,13 +29,13 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets FinSnoc Operations Notations Monoid Group Ring Field
-  DecField.
+From Quince.Hierarchy Require Import FinSets FinSnoc Operations
+  Notations Monoid Ring Field.
 From Quince.Combinatorics Require Import ListSum FiniteSum FiniteSumRing.
-From Quince.Algebra Require Import KernelImage Module ModuleHom Submodule FreeModule FreeModuleRec
-  Matrix MatrixRing.
-From Quince.LinearAlgebra Require Import VectorSpace LinearMap Dimension PivotedBases RankNullity
-  Annihilator Dual.
+From Quince.Algebra Require Import KernelImage Module FreeModule Matrix
+  MatrixRing.
+From Quince.LinearAlgebra Require Import VectorSpace Dimension
+  PivotedBases RankNullity Annihilator Dual.
 
 Local Open Scope hierarchy_scope.
 

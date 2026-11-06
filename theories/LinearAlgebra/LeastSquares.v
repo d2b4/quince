@@ -31,11 +31,11 @@
 
 From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import FinSets Operations Notations Orders
-  Monoid Ring Field OrderedRing OrderedSquares.
-From Quince.Algebra Require Import Subgroup Module Submodule FreeModule Matrix MatrixRing
-  MatrixTranspose CRingTactic.
-From Quince.LinearAlgebra Require Import VectorSpace Solutions LinearSystem DotProduct
-  EuclideanNorm GramSchmidt OrthogonalProjection.
+  Monoid Ring Field OrderedRing.
+From Quince.Algebra Require Import Subgroup Submodule FreeModule Matrix
+  MatrixRing MatrixTranspose CRingTactic.
+From Quince.LinearAlgebra Require Import VectorSpace LinearSystem
+  DotProduct EuclideanNorm OrthogonalProjection.
 
 Local Open Scope hierarchy_scope.
 

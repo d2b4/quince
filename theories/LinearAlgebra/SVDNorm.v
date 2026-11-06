@@ -23,15 +23,15 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets FinNat Operations Notations
-  Monoid Ring Field OrderedRing OrderedField OrderedSquares.
+From HoTT Require Import Basics Spaces.Nat.Core.
+From Quince.Hierarchy Require Import FinSets Operations Notations Monoid
+  Ring OrderedRing OrderedField OrderedSquares.
 From Quince.Combinatorics Require Import ListSum FiniteSum FiniteSumRing.
 From Quince.Algebra Require Import Module FreeModule FreeModuleRec Matrix MatrixRing
   MatrixTranspose CRingTactic.
 From Quince.Reals Require Import Axioms Derived Order.
-From Quince.LinearAlgebra Require Import VectorSpace Symmetric Semidefinite DotProduct
-  EuclideanNorm LeastSquares Householder Rayleigh SVD.
+From Quince.LinearAlgebra Require Import VectorSpace Symmetric
+  Semidefinite DotProduct LeastSquares Householder Rayleigh SVD.
 
 Local Open Scope hierarchy_scope.
 

@@ -16,11 +16,11 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types.
+From HoTT Require Import Basics.
 From Quince.Hierarchy Require Import FinSets FinSnoc Operations Notations Monoid Ring.
 From Quince.Combinatorics Require Import ListSum FiniteSum.
 From Quince.Algebra Require Import FreeModule Matrix MatrixTranspose CRingTactic.
-From Quince.LinearAlgebra Require Import Symmetric BackSubstitution FinSnoc.
+From Quince.LinearAlgebra Require Import Symmetric BackSubstitution.
 
 Local Open Scope hierarchy_scope.
 

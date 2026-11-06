@@ -32,9 +32,9 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Operations Notations Orders Monoid Ring Field OrderedRing
-  OrderedField OrderedSquares.
+From HoTT Require Import Basics.
+From Quince.Hierarchy Require Import Operations Notations Orders Monoid
+  Ring Field OrderedRing OrderedSquares.
 From Quince.Algebra Require Import Module CRingTactic.
 
 Local Open Scope hierarchy_scope.

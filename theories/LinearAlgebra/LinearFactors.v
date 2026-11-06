@@ -21,7 +21,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Spaces.Nat.Core.
+From HoTT Require Import Basics Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets Operations Notations Monoid Ring.
 From Quince.Combinatorics Require Import ListSum.
 From Quince.Algebra Require Import CRingTactic Module Polynomial PolyRing PolyDegree PolyRoots.

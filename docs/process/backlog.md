@@ -11,7 +11,11 @@ maintain status columns. Pitfalls met while proving are in
   imports can be removed by the second test, all 87 together in each file, and only
   one of them (S10-13, since fixed) changed any file's closure, so the other 86 save
   no rebuild and leave those files relying on other files' imports. The section 10
-  review did not record them as defects. Decide which test holds.
+  review did not record them as defects. Decide which test holds. S11-18 took the
+  second test for section 11, as its entry and `reviewing.md` say: 180 imports dropped
+  from 53 of its 55 files (155 of them Quince's). No file further up needed an added
+  import, but only 55 of the library's 2846 files load fewer modules, the sum of all
+  files' closures going from 280226 to 280119. Other sections wait on this decision.
 - 2026-10-22: the rocq MCP server's `rocq_start` by theorem fails for a
   theorem inside a `Section` whose `Context` it uses ("The reference X
   was not found"), and by position returned no goals in

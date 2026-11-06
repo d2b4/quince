@@ -29,8 +29,8 @@ From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import FinSets Operations Notations Monoid
   Group Ring Field DecField.
 From Quince.Combinatorics Require Import ListSum.
-From Quince.Algebra Require Import GroupHom IntPower KernelImage Subgroup Module ModuleHom
-  Submodule FreeModule FreeModuleRec Matrix MatrixRing CRingTactic.
+From Quince.Algebra Require Import KernelImage Subgroup Module Submodule
+  FreeModule FreeModuleRec Matrix MatrixRing.
 
 Local Open Scope hierarchy_scope.
 

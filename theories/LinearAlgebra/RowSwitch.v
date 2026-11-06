@@ -18,10 +18,10 @@
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)
 
-From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import FinSets Operations Notations Monoid Ring.
-From Quince.Algebra Require Import Module FreeModule Matrix MatrixRing.
-From Quince.LinearAlgebra Require Import VectorSpace LinearMap RowOps.
+From HoTT Require Import Basics.
+From Quince.Hierarchy Require Import FinSets Ring.
+From Quince.Algebra Require Import FreeModule Matrix MatrixRing.
+From Quince.LinearAlgebra Require Import LinearMap RowOps.
 
 Local Open Scope hierarchy_scope.
 

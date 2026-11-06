@@ -29,8 +29,8 @@
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import FinSets Operations Notations Monoid
   Group Ring.
-From Quince.Algebra Require Import GroupHom Module ModuleHom FreeModule FreeModuleRec Matrix
-  MatrixRing.
+From Quince.Algebra Require Import Module ModuleHom FreeModule
+  FreeModuleRec Matrix MatrixRing.
 From Quince.LinearAlgebra Require Import VectorSpace.
 
 Local Open Scope hierarchy_scope.
