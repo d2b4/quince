@@ -2148,6 +2148,13 @@ memory runs out. A section with `M` fixed adds
 vector `∂ₜ` is chart-free, and `∫₀¹` of `θ(∂ₜ, T insₜ X)` is one number by uniqueness of the
 integral, so no transition computation is needed.
 
+**Landed, on manifolds (b), 2026-11-05.** `Differential/CylinderField`, `ManifoldCylinderOp` and
+`ManifoldDeRhamHomotopy`, by that route. `cylinder_exact`'s identity is now `cylinder_op_deriv`,
+for any `κ` that is a cylinder operator, since the manifold's `κ` is not the one `cyl_op_exists`
+picks. The homotopy variable is `Hm`, as `H` is the name Rocq gives `ExcludedMiddle` in these
+contexts. Row (c) waits on singular cohomology. Not done: `M × R` has `H(M)` by `fst*` and `ins₀*`,
+which needs the homotopy `((p, t), s) ↦ (p, s t)` on the double cylinder; Mayer-Vietoris is in no row.
+
 **Route.** On open subsets of `Rⁿ` first, with the forms row's
 representation; on manifolds once the missing manifold infrastructure
 exists.

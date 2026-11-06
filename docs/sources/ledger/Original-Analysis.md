@@ -333,6 +333,9 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Differential/ManifoldDeRham.v` | original over `Differential/ManifoldClosedForms`, the shape of `Differential/DeRham`; Michor, 11.1 (p. 131), and Sjamaar, section 10.3 (p. 135) |
 | `theories/Differential/ManifoldDeRhamPullback.v` | original over `Differential/ManifoldDeRham`, the shape of `Differential/DeRhamPullback`; Michor, 11.1 (p. 131) |
 | `theories/Differential/CylinderAtlas.v` | original over `Differential/Atlas` and `Analysis/CylinderIntegral`; Michor, 1.14 (p. 11), for the factor `R`, and his `ins_t`, 11.4 (p. 133) |
+| `theories/Differential/CylinderField.v` | original over `Differential/CylinderAtlas` and `TangentBasis`; Michor's `T` in the proof of 11.4 (p. 133) |
+| `theories/Differential/ManifoldCylinderOp.v` | original over `Differential/CylinderField` and `CylinderOp`; Michor's `I₀¹ ∘ i_T`, proof of 11.4 (p. 133) |
+| `theories/Differential/ManifoldDeRhamHomotopy.v` | original over `Differential/ManifoldCylinderOp`, the shape of `Differential/DeRhamHomotopy`; Michor, 11.4 (pp. 132-133) |
 
 Notes:
 

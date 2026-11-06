@@ -137,6 +137,50 @@ Section Exact.
     - change (0 + T = T). ring_paths.
   Qed.
 
+  (** [d (κ η) = ins₁* η - ins₀* η] for a closed [η], whichever [κ η] and whichever
+      first partials of it are given. *)
+  Theorem cylinder_op_deriv {k : nat} (eta : form n.+1 k.+1) (he : IsSmoothFormOn (cyl_over U) eta)
+    (ce : IsClosedOn (cyl_over U) eta) (kap : form n k) (hk : IsCylinderOp U eta kap)
+    (Dk : Fin n -> form n k) (hD : IsFormDerivOn U kap Dk) (x : fvec (R := R) n) (ux : U x)
+    : ext_deriv Dk x
+      = form_sub (pullback (fun x => cyl_point x 1) (fun _ => cyl_jacobian) eta)
+          (pullback (fun x => cyl_point x 0) (fun _ => cyl_jacobian) eta) x.
+  Proof.
+    assert (h01 : (0 : R) ≤ 1) by linarith.
+    pose proof (issmoothformon_cyl_op U oU eta he kap hk) as sk.
+    set (Q := form_family U oU kap (snd sk)).
+    assert (hQ : IsFormDerivOn U kap (fun j => Q [j])) by exact (isformderivon_form_family U oU kap sk).
+    rewrite (ext_deriv_unique U oU kap kap (fun _ _ _ => idpath) Dk _ hD hQ x ux).
+    apply path_forall; intro v.
+    rewrite (ext_deriv_expand U (fun j => Q [j])
+               (fun j => isformon_partials U oU 1%nat kap Q (fst sk)
+                           (isformpartialson_form_family U oU kap (snd sk) 1%nat) [j] _) x ux v).
+    set (P := form_family (cyl_over U) oC eta (snd he)).
+    (** [d (κ η) x v] is the integral of a sum over the partials along [Rⁿ]. *)
+    pose proof (fun i j => cyl_integrable U (fun z => P [inl j] z (cyl_slot (fun r => v (fskip k i r))))
+                  (fun z uz => continuous_at_vec_coord
+                     (cyl_gradient U oU (fun y => eta y (cyl_slot (fun r => v (fskip k i r)))) (snd he _))
+                     z (inl j) (cyl_gradient_continuous U oU _ (snd he _) z uz)) x ux) as pI.
+    pose proof (fun i => is_integral_sum_fin n
+       (fun j t => v i j * P [inl j] (cyl_point x t) (cyl_slot (fun r => v (fskip k i r)))) 0 1
+       (fun j => v i j * Q [j] x (fun r => v (fskip k i r))) h01
+       (fun j => Riemann_integrable_scal _ _ 0 1 (pI i j))
+       (fun j => is_integral_scal _ _ 0 1 _ (pI i j)
+                   (cyl_op_partial_value U oU eta he kap hk _ hQ x ux _ j))) as inner.
+    destruct (is_integral_sum_fin k.+1
+       (fun i t => pow (-1) (fin_to_nat i) * sum_fin n (fun j => v i j
+          * P [inl j] (cyl_point x t) (cyl_slot (fun r => v (fskip k i r))))) 0 1
+       (fun i => pow (-1) (fin_to_nat i) * sum_fin n (fun j => v i j * Q [j] x (fun r => v (fskip k i r))))
+       h01 (fun i => Riemann_integrable_scal _ _ 0 1 (fst (inner i)))
+       (fun i => is_integral_scal _ _ 0 1 _ (fst (inner i)) (snd (inner i)))) as [pA hA].
+    (** By closedness that integrand is [∂ₜ η], whose integral is the difference. *)
+    set (u := fun i => matrix_apply cyl_jacobian (v i)).
+    pose proof (cyl_last_integrable U oU eta he x ux u) as pl.
+    refine (is_integral_unique _ 0 1 _ _ pl (is_integral_ext_on _ _ 0 1 _ pA pl _ hA)
+              (cyl_ftc U oU eta he x ux u)).
+    intros t _ _. exact (cyl_closed_identity eta he ce (cyl_point x t) ux v)^.
+  Qed.
+
   Theorem cylinder_exact {k : nat} (eta : form n.+1 k) (he : IsSmoothFormOn (cyl_over U) eta)
     (ce : IsClosedOn (cyl_over U) eta)
     : IsExactOn U (form_sub (pullback (fun x => cyl_point x 1) (fun _ => cyl_jacobian) eta)
@@ -158,39 +202,8 @@ Section Exact.
                                            (fun i => Empty_rec i))) in e0.
       refine (e0^ @ _). apply ap. apply path_forall; intros [].
     - destruct (cyl_op_exists U oU eta he) as [kap hk].
-      pose proof (issmoothformon_cyl_op U oU eta he kap hk) as sk.
-      refine (tr (kap; (sk, fun Dk hD x ux => _))).
-      set (Q := form_family U oU kap (snd sk)).
-      assert (hQ : IsFormDerivOn U kap (fun j => Q [j])) by exact (isformderivon_form_family U oU kap sk).
-      rewrite (ext_deriv_unique U oU kap kap (fun _ _ _ => idpath) Dk _ hD hQ x ux).
-      apply path_forall; intro v.
-      rewrite (ext_deriv_expand U (fun j => Q [j])
-                 (fun j => isformon_partials U oU 1%nat kap Q (fst sk)
-                             (isformpartialson_form_family U oU kap (snd sk) 1%nat) [j] _) x ux v).
-      set (P := form_family (cyl_over U) oC eta (snd he)).
-      (** [d (κ η) x v] is the integral of a sum over the partials along [Rⁿ]. *)
-      pose proof (fun i j => cyl_integrable U (fun z => P [inl j] z (cyl_slot (fun r => v (fskip k i r))))
-                    (fun z uz => continuous_at_vec_coord
-                       (cyl_gradient U oU (fun y => eta y (cyl_slot (fun r => v (fskip k i r)))) (snd he _))
-                       z (inl j) (cyl_gradient_continuous U oU _ (snd he _) z uz)) x ux) as pI.
-      pose proof (fun i => is_integral_sum_fin n
-         (fun j t => v i j * P [inl j] (cyl_point x t) (cyl_slot (fun r => v (fskip k i r)))) 0 1
-         (fun j => v i j * Q [j] x (fun r => v (fskip k i r))) h01
-         (fun j => Riemann_integrable_scal _ _ 0 1 (pI i j))
-         (fun j => is_integral_scal _ _ 0 1 _ (pI i j)
-                     (cyl_op_partial_value U oU eta he kap hk _ hQ x ux _ j))) as inner.
-      destruct (is_integral_sum_fin k.+1
-         (fun i t => pow (-1) (fin_to_nat i) * sum_fin n (fun j => v i j
-            * P [inl j] (cyl_point x t) (cyl_slot (fun r => v (fskip k i r))))) 0 1
-         (fun i => pow (-1) (fin_to_nat i) * sum_fin n (fun j => v i j * Q [j] x (fun r => v (fskip k i r))))
-         h01 (fun i => Riemann_integrable_scal _ _ 0 1 (fst (inner i)))
-         (fun i => is_integral_scal _ _ 0 1 _ (fst (inner i)) (snd (inner i)))) as [pA hA].
-      (** By closedness that integrand is [∂ₜ η], whose integral is the difference. *)
-      set (u := fun i => matrix_apply cyl_jacobian (v i)).
-      pose proof (cyl_last_integrable U oU eta he x ux u) as pl.
-      refine (is_integral_unique _ 0 1 _ _ pl (is_integral_ext_on _ _ 0 1 _ pA pl _ hA)
-                (cyl_ftc U oU eta he x ux u)).
-      intros t _ _. exact (cyl_closed_identity eta he ce (cyl_point x t) ux v)^.
+      exact (tr (kap; (issmoothformon_cyl_op U oU eta he kap hk,
+                       fun Dk hD x ux => cylinder_op_deriv eta he ce kap hk Dk hD x ux))).
   Qed.
 
 End Exact.

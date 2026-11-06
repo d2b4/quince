@@ -164,7 +164,7 @@ Section ManifoldExtDeriv.
   (** * 3. A smooth form *)
 
   (** Being a form at a point is a proposition, so a chart may be chosen. *)
-  Local Lemma ishprop_form_at {k : nat} (p : M) (f : (Fin k -> tangent_space psi Vc p) -> R)
+  Lemma ishprop_form_at {k : nat} (p : M) (f : (Fin k -> tangent_space psi Vc p) -> R)
     : IsHProp (prod (IsMultilinear (R := R) (M := fun _ => tangent_space psi Vc p) f)
                     (IsAlternating f)).
   Proof.

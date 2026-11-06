@@ -926,6 +926,10 @@ one section by these rules ([reviewing.md](reviewing.md)).
   has type `(?a = ?a) + ?B`": `InList` does not unfold at an unknown list.
   Use `inlist_here _ _`, `inlist_there b h`, and in natural deduction
   `nd_h1` to `nd_h3` and `nd_hyp` from `Logic/NdNegation` (2026-10-30).
+- `Error: H already exists` at a `Context (H : ...)` after `` `{ExcludedMiddle} ``: Rocq names that
+  unnamed binder `H`. Fix: name the variable otherwise (2026-11-05).
+- `Syntax error: illegal begin of vernac` in the line after a comment holding `ins₀*)`: the `*)`
+  closes the comment. Fix: write no `*` directly before `)` in a comment (2026-11-05).
 
 ## Other tactics: partial setoids and hyperdoctrines
 
