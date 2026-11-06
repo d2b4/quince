@@ -327,6 +327,8 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Differential/CylinderOp.v` | original over `Differential/CylinderSmooth` and `ClosedForms`; Sjamaar, p. 128, the operator `κ` |
 | `theories/Differential/CylinderExact.v` | original over `Differential/CylinderOp` and `Poincare`; Sjamaar, Lemma 10.7 (p. 128) (restated: for closed forms only, `i₁* - i₀* = d κ`, and the proof in coordinates is worked out here) |
 | `theories/Differential/DeRhamHomotopy.v` | original over `Differential/CylinderOp` and `DeRhamPullback`; Michor, 11.4 (p. 132), with the homotopy smooth on all of `U × R`, and Sjamaar, 10.8-10.9 (p. 129) |
+| `theories/Differential/StarContraction.v` | original over `Differential/SmoothPlateau`; the contraction Sjamaar's proof of 10.17 (p. 131) assumes, for a star-shaped open set of `Rⁿ` |
+| `theories/Differential/DeRhamStar.v` | original over `Differential/DeRhamHomotopy`; Sjamaar, 10.17 (p. 131) and 10.25 (p. 135), and Michor, 11.12 (p. 138), restated for a star-shaped open set of `Rⁿ` with a smooth reparametrisation of the ray |
 
 Notes:
 

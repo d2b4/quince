@@ -1067,3 +1067,4 @@ one section by these rules ([reviewing.md](reviewing.md)).
   overwritten and restored from git: before creating a file, run `git
   ls-files theories | grep <Name>`, and for a lemma the hint does not list,
   `Search` its statement with the rocq-search skill (2026-11-04).
+- "Lexer: Unterminated comment" at the end of a new file: a title in italics right after a parenthesis, `(*Manifolds and Differential Forms*`, opens a nested comment in the header. Put the title outside parentheses (2026-11-05).

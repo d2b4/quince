@@ -2124,6 +2124,14 @@ Step 6 can use it instead of smoothing `K`: for star-shaped `U`, take
 and `λ 1 = 1` (the plain ray leaves `U` for `t` outside `[0, 1]`). Then `φ₁` is the
 identity, `φ₀` is constant, and `φ₀* w` vanishes in degree at least 1.
 
+**Landed (c), 2026-11-05.** `Differential/DeRhamStar`, over `StarContraction`, by the route above, with
+`λ` the plateau on the line about `1` (`unit_ramp`). `Differential/Poincare`'s primitive
+has no smoothness, so `poincare_lemma` does not give `IsExactOn`, and step 6 below
+does not use it. `smooth_jacobian` gives a Jacobian of any smooth map with no choice.
+Read on rendered pages of the authors' PDFs: Sjamaar 10.17 (p. 131) and 10.25
+(p. 135), Michor 11.12 (p. 138). Degree `0` is `derham_star_degree_zero`, proved
+by evaluating at `x₀`.
+
 **Route.** On open subsets of `Rⁿ` first, with the forms row's
 representation; on manifolds once the missing manifold infrastructure
 exists.
