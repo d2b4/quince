@@ -305,6 +305,10 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Differential/HalfExtDeriv.v` | original over `HalfJacobian` and `ExtDeriv`; `IsHalfExtension`, `IsHalfExtDeriv`, `halfextension_partial_eq`, `ishalfextderiv_value`, `ishalfextderiv_unique`, what Sjamaar's smooth form on the half-space means on an open subset of it, Theorem 9.9, step 1 (p. 119) (2026-11-05) |
 | `theories/Differential/FormCutoff.v` | original over `SmoothPlateau` and `CompactSupportForm`; `cut_form`, `cut_partials`, `cut_isformon`, `cut_ispartials`, `cut_compact` (2026-11-05) |
 | `theories/Differential/StokesHalfChart.v` | original over `StokesHalf`, `FormCutoff` and `HalfExtDeriv`; `stokes_half_chart`; Sjamaar, Theorem 9.9, step 2 (p. 120), its third equality, for a form supported where one extension serves (2026-11-05) |
+| `theories/Differential/HalfHull.v` | original over `HalfSpace` and `SmoothPlateau`; `half_hull`, `IsSmoothHalfFun`, `issmoothhalffun_local`, `half_ball`, `half_ball_inside`; Michor, 10.8 (2026-11-05) |
+| `theories/Differential/HalfForm.v` | original over `Forms` and `HalfAtlas`; `half_form`, `IsHalfForm`, `IsHalfSmoothFunction`, `IsSmoothHalfForm`, `hform_plus`, `hform_mult`, `IsHalfSupportedIn`; Michor, 10.8, and Sjamaar, Theorem 9.9 (2026-11-05) |
+| `theories/Differential/HalfBump.v` | original over `HalfAtlas`, `HalfForm` and `SmoothPlateau`, the half-space case of `ChartBump`; `half_image_compact`, `half_plateau`, `half_plateau_smooth`, `IsHalfBumpIn`; Michor, proof of 1.5 and 10.8 (2026-11-05) |
+| `theories/Differential/HalfPartition.v` | original over `HalfBump`; `half_sweep`, `half_partition_on`, `half_partition_exists`; Michor, proof of 1.5, and Sjamaar, Theorem 9.9, step 2 (p. 120) (2026-11-05) |
 
 Notes:
 

@@ -1838,6 +1838,20 @@ from). Orientation plays no part in one chart. Still open for (c): no form or
 integral file sits on `IsHalfChart`, `manifold_form psi Vc` and the partition of
 unity are on `IsSmoothAtlas`, and `chart_bump` asks a closed ball inside `Vc`.
 
+**Decisions (c1), landed 2026-11-05.** A form on an atlas with boundary is a family
+of readings (`HalfForm.half_form`), not a field on a tangent space: `manifold_form`
+needs `tangent_space`, whose smooth functions are `IsSmoothOn (Vc i)` on open `Vc i`,
+and the integral and Stokes's theorem read only charts. `IsHalfForm` relates two
+readings through every `HasHalfJacobian` of the transition, so no Jacobian function is
+chosen. Smooth means coefficient-smooth on an open neighbourhood
+(`IsSmoothHalfForm`, `IsHalfSmoothAt`), so multiples are closed and
+`ChartExtDeriv.form_family` gives the `P` that `IsHalfExtension` asks. The
+partition (`half_partition_on`) is finite on a compact set, from plateaus and
+`half_sweep`, so it needs neither a countable base nor `HasTrChoice`; `Sel` is the
+caller's condition on a half-ball, which is how (c4) makes each piece lie where one
+extension serves. A half-open set is a hull cut by the half-space
+(`half_hull`, `half_hull_half`), which compactness and measurability both ask.
+
 **Lemmas in build order.** The manifold statement is not given in Rocq. A shape
 that fits the rows above: a form on `M` as a family `w : I -> form n k` of chart
 representatives with `w i = pullback (φⱼ ∘ ψᵢ) (Tᵢⱼ) (w j)` on overlaps, as
@@ -1866,9 +1880,11 @@ partition of unity `ρ`, as `Differential/ManifoldIntegral` has it.
 - Choice and `ExcludedMiddle` as in the partitions of unity.
 
 **Split.** (a) step 1, half-space and interior (landed 2026-11-05); (b) step 2's
-third equality, one chart (landed 2026-11-05); (c) the rest of step 2, the partition
-of unity; the divergence theorem its own row,
-needing the Hodge star or a unit normal.
+third equality, one chart (landed 2026-11-05); the rest of step 2, split 2026-11-05 as
+no form or integral sat on `IsHalfChart`: (c1) forms and partitions on an atlas with
+boundary (landed 2026-11-05), (c2) the integral, (c3) `d` and the restriction to the
+boundary, (c4) the theorem; the divergence theorem its own row, needing the Hodge star
+or a unit normal.
 
 **Checked against.** Sjamaar, revised 2017 edition, pp. 113, 119, 120–121
 (text; pp. 119 and 120 rendered); Michor, author's PDF, p. 129 (text and rendered

@@ -3,7 +3,8 @@
     [ball_plateau c a b x = h(b - u) / (h(b - u) + h(u - a))] is smooth
     ([ball_plateau_smooth]), since the denominator is positive
     ([plateau_den_pos]); it is [1] where [u ≤ a] ([ball_plateau_one]) and [0]
-    where [b ≤ u] ([ball_plateau_zero]), and it is locally constant on the open
+    where [b ≤ u] ([ball_plateau_zero]), between them in value ([ball_plateau_nonneg],
+    [ball_plateau_le_one]), and it is locally constant on the open
     sets [u < a] ([near_open]) and [b < u] ([far_open]).
 
     Original. Differential/SmoothBump's bump is positive on a ball; this one is
@@ -18,14 +19,14 @@
     Dependencies: SmoothBump, SmoothInv, SmoothOn, SmoothLocal, SmoothOne, CkOn,
     CkOnCompose, ClosedBall; Topology EuclideanCompact; Analysis OpenVec, OpenSubsets,
     FrechetDerivative, SmoothStep; LinearAlgebra DotProduct; Algebra FreeModule;
-    Numbers Linarith; Reals Axioms, Derived, Ring; Hierarchy FinSets, Notations;
+    Numbers Linarith; Reals Axioms, Derived, Ring, Inequalities; Hierarchy FinSets, Notations;
     HoTT Basics, Types, ExcludedMiddle, Truncations.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle Truncations.Core.
 From Quince.Hierarchy Require Import FinSets Notations.
-From Quince.Reals Require Import Axioms Derived Ring.
+From Quince.Reals Require Import Axioms Derived Ring Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import FreeModule.
 From Quince.LinearAlgebra Require Import DotProduct.
@@ -75,6 +76,28 @@ Lemma ball_plateau_zero {n : nat} (c : fvec (R := R) n) (a b : R)
 Proof.
   assert (e : b - dot (x - c) (x - c) ≤ 0) by linarith.
   unfold ball_plateau. rewrite (smooth_step_nonpos _ e). ring_paths.
+Qed.
+
+Lemma ball_plateau_nonneg {n : nat} (c : fvec (R := R) n) (a b : R) (hab : a < b)
+  (x : fvec (R := R) n) : 0 ≤ ball_plateau c a b x.
+Proof.
+  pose proof (plateau_den_pos c a b hab x) as d.
+  exact (Rmult_le_pos _ _ (smooth_step_nonneg _) (Rlt_le_incl _ _ (Rinv_pos _ d))).
+Qed.
+
+Lemma ball_plateau_le_one {n : nat} (c : fvec (R := R) n) (a b : R) (hab : a < b)
+  (x : fvec (R := R) n) : ball_plateau c a b x ≤ 1.
+Proof.
+  pose proof (plateau_den_pos c a b hab x) as d.
+  pose proof (smooth_step_nonneg (dot (x - c) (x - c) - a)) as h2.
+  unfold ball_plateau.
+  set (h := smooth_step (b - dot (x - c) (x - c))) in *.
+  set (g := smooth_step (dot (x - c) (x - c) - a)) in *.
+  assert (l : h ≤ h + g) by linarith.
+  pose proof (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ (Rinv_pos _ d)) l) as q.
+  assert (e : (h + g) * / (h + g) = 1).
+  { apply Rinv_l. intro z. rewrite z in d. destruct (Rlt_irrefl _ d). }
+  rewrite e in q. exact q.
 Qed.
 
 (** * 2. Smoothness *)
