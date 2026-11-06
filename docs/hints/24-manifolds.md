@@ -2132,6 +2132,13 @@ Read on rendered pages of the authors' PDFs: Sjamaar 10.17 (p. 131) and 10.25
 (p. 135), Michor 11.12 (p. 138). Degree `0` is `derham_star_degree_zero`, proved
 by evaluating at `x₀`.
 
+**Landed, on manifolds (a), 2026-11-05.** `Differential/ManifoldClosedForms`, `ManifoldDeRham`
+and `ManifoldDeRhamPullback`, in the shape of the open-set files. `mform_d` takes proofs,
+so `IsMClosed` quantifies over them and `mform_d_ext` says `d` ignores them. Every fact
+about `d` goes to a chart through `mform_path_chart` and `chart_form_mform_d`. Michor 11.1
+(p. 131) read on a rendered page. Row (b) needs homotopies on a manifold: Michor 11.4 takes
+`h` on `R × M`, and no row gives `M × R` an atlas.
+
 **Route.** On open subsets of `Rⁿ` first, with the forms row's
 representation; on manifolds once the missing manifold infrastructure
 exists.

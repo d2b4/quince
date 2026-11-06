@@ -329,6 +329,9 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Differential/DeRhamHomotopy.v` | original over `Differential/CylinderOp` and `DeRhamPullback`; Michor, 11.4 (p. 132), with the homotopy smooth on all of `U × R`, and Sjamaar, 10.8-10.9 (p. 129) |
 | `theories/Differential/StarContraction.v` | original over `Differential/SmoothPlateau`; the contraction Sjamaar's proof of 10.17 (p. 131) assumes, for a star-shaped open set of `Rⁿ` |
 | `theories/Differential/DeRhamStar.v` | original over `Differential/DeRhamHomotopy`; Sjamaar, 10.17 (p. 131) and 10.25 (p. 135), and Michor, 11.12 (p. 138), restated for a star-shaped open set of `Rⁿ` with a smooth reparametrisation of the ray |
+| `theories/Differential/ManifoldClosedForms.v` | original over `Differential/ManifoldExtDeriv` and `ClosedForms`; Michor, 11.1 (p. 131), and Sjamaar, section 10.3 (p. 135) |
+| `theories/Differential/ManifoldDeRham.v` | original over `Differential/ManifoldClosedForms`, the shape of `Differential/DeRham`; Michor, 11.1 (p. 131), and Sjamaar, section 10.3 (p. 135) |
+| `theories/Differential/ManifoldDeRhamPullback.v` | original over `Differential/ManifoldDeRham`, the shape of `Differential/DeRhamPullback`; Michor, 11.1 (p. 131) |
 
 Notes:
 
