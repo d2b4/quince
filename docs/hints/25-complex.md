@@ -313,10 +313,12 @@ made false, and it takes a pole's split from `pole_split` by induction on the
 order, with no list of coefficients. Laurent series (c1) landed the same day
 (`Complex/CArgument`, `CRouche`): `argument_principle_circle` takes `hf` on the disc
 only, and `rouche_integral` uses a primitive of `1 / w` from `disc_primitive`
-instead of the series of step 4. The `zeros_factor` below is too weak for it: its
-`g` has no zero only on the closed disc of radius `r`, while
-`argument_principle_circle` wants none on an open disc, so (c2) should give `g`
-nonzero on all of `Cdisc c r'`.
+instead of the series of step 4. Laurent series (c2) also landed that day
+(`Complex/CDiscCompact`, `CZeroOrder`, `CZerosFactor`): its `zeros_factor` gives
+`IsZeroCount`, whose `g` has no zero on an open disc past the circle, unlike the
+statement below, and its hypotheses on the circle hold at every point of modulus
+`r`, since no lemma says each such point is `Ccircle c r t`. What remains here is
+row (d), step 1 of the route.
 
 **Statements.**
 
