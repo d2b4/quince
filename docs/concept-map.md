@@ -1113,4 +1113,35 @@ None open.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-None open.
+S25-1, found by the review of section 25 (2026-11-06): a special case
+proved beside the general lemma. `Complex/CauchyRiemann`'s section 1,
+`C_line_limit`, `C_line_Re` and `C_line_Im`, with `near_neq`,
+`Cinv_C_of_R`, `C_one_neq_0` and `Ci_neq_0`, is the chain rule along a
+line, which `Complex/CPath.path_deriv_comp` states for every path; nothing
+outside `cauchy_riemann` uses them. A probe proved `cauchy_riemann`'s
+statement unchanged in about 15 lines, from `path_deriv_comp` at
+`s ↦ Build_C s (Im z)` and `s ↦ Build_C (Re z) s`. Fixing it gains one proof
+of the chain rule and brings the file (310 lines) near or under the
+guideline; only the row's own files build on it so far. Fix: import `CPath`
+in `CauchyRiemann`, which `CPath` does not import, and delete those
+declarations.
+
+S25-2, found by the review of section 25 (2026-11-06): general facts stated
+above the layer that can state them. `Cmod_pos` and `Cmod_inv`
+(`Complex/CLimit`) are about `Analysis/ComplexModulus`'s `Cmod`;
+`Rdist_add_r` (`Complex/CauchyRiemann`) is about `Reals/Dist`'s `Rdist`.
+`C_mult_neq_0` and `Cinv_mult` (`Complex/CDerivative`) hold in any
+`IsDecField`, and `Measure/LinearChange.Rmult_neq_0` is the same statement at
+`R`, which has `R_decfield`; `Hierarchy/Field` states neither. Fixing it gains
+one statement of each, findable where a later file looks; the Cauchy row's
+files will reach for them next. Fix: move the first three, and state the
+last two in `Hierarchy/Field` as generic lemmas, replacing all three copies.
+
+S25-3, found by the review of section 25 (2026-11-06): `Complex/CLimit` (324
+lines) and `Complex/CDerivative` (319) are over the guideline and split by
+subject. Fixing it gains shorter files before the Cauchy row imports them;
+every file of `Complex/` builds on them, so the cost grows with each row. Fix:
+move `CLimit`'s sections 5 and 6, products and reciprocals, to a new
+`Complex/CLimitAlgebra`, and `CDerivative`'s sections 5 and 6, reciprocals,
+powers and polynomials, to a new file that imports `CLimitAlgebra`, with
+ledger rows; the build says which imports each user then needs.

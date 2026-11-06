@@ -15,9 +15,12 @@ one section by these rules ([reviewing.md](reviewing.md)).
 
 ## linarith
 
-- `linarith`, "no certificate", with the fact in context as `na : Rlt a 0`: a
-  branch of `destruct` on `a ≤ 0` has that type, which `linarith` does not read
-  as `a < 0`. `change (a < 0) in na` first (2026-11-05).
+- `linarith`, "no certificate", on a fact or goal that is an order fact only
+  up to conversion. It does not read these as `<` or `≤`: `na : Rlt a 0` from a
+  `destruct` on `a ≤ 0`, and a goal such as `lower cut_zero q`, take `change (a
+  < 0) in na` or `change (q < 0)`; the beta-redex `pose proof t.2` gives for `t
+  : Qpos` takes a cast, `pose proof (t.2 : 0 < t.1)`; `c.2 : 0 ≤ c.1` for `c :
+  nonneg_real` goes in a term, `Rplus_le_0_compat _ _ c.2 IH` (2026-11-05).
 - `linarith`, "no certificate", with one term spelled two ways. Atoms are
   compared up to beta and conversion only when their heads are the same, so
   these are two atoms each: a `set` variable and the term it names (a
@@ -31,15 +34,6 @@ one section by these rules ([reviewing.md](reviewing.md)).
   y`, and `x * / x` is not `1`, since an inverse of a term with atoms is one
   atom. Products are distributed over sums. Give such facts as hypotheses,
   `field_paths` equations proved first (2026-10-22).
-- `linarith`, "no certificate from the order hypotheses", after `pose proof
-  t.2` for `t : Qpos`: the type is the beta-redex `(fun e => 0 < e) t.1`.
-  Cast it, `pose proof (t.2 : 0 < t.1)` (2026-10-23).
-- `linarith`, "no certificate", from `c.2 : 0 ≤ c.1` for `c : nonneg_real`:
-  use it in a term, `Rplus_le_0_compat _ _ c.2 IH` or `Rmult_le_pos _ _ c.2
-  _` (2026-10-24).
-- `linarith`, "no certificate", on a goal that is an order fact only up to
-  unfolding, such as `lower cut_zero q`: `change (q < 0)` first
-  (2026-10-20).
 - `linarith`, "no certificate", on a function written inside `refine (tr
   (fun x => ...; ...))`: its `Plus`, `Mult` and `One` are shelved evars that
   print as the usual operations. `pose (h := (fun x => ...) : X -> R)`
