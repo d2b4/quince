@@ -146,9 +146,8 @@ Theorem cauchy_estimate (f : C -> C) (c : C) (r M : R) (hr : 0 < r) (k : nat) (a
 - `ComplexCauchy.C_complete` for the nested triangles' limit point.
 - `GeometricSeries.GP_infinite` is real; the complex geometric sum of
   step 6 is short from `Cmod_npow` and `C_sum_cv_abs`.
-- `UniformConvergence.cvu` and `weierstrass_m` for step 6; there is no
-  integral of a uniform limit in section 5 (searched for `cvu` and for
-  `RiemannInt` lemmas in `Analysis/`).
+- `UniformConvergence.cvu` and `weierstrass_m`; the integral of a uniform limit
+  is `IntegralUniform.RiemannInt_cvu`.
 - Everything of (1c).
 
 **Obstacles.**
@@ -185,6 +184,14 @@ circle, the integrals at `w₁` and `w₂` differ by at most `K |w₁ - w₂|²`
 (`winding_quadratic`), and the midpoint halves `K` (`winding_halve`), so no
 integral depending on a parameter is differentiated. Step 5 is as written, with
 `C_slope` as `g`. `cauchy_integral_formula` has no `hr`, which `hw` implies.
+
+(2c) landed on 2026-11-06, in `Analysis/IntegralUniform`, `Complex/CCoefficient`,
+`CAnalytic` and `CAnalyticDeriv`, with the statements below. Step 6 needed no
+limit under an integral: the geometric sum stops at `n`, its remainder is
+written out (`analytic_remainder`), and `Ccircle_integral_bound` bounds it, so
+`RiemannInt_cvu` is proved only because the row names it and row 5's route uses
+it. `Ccircle_coef` gives the coefficients that `holomorphic_analytic` takes as a
+hypothesis, and `analytic_coef_bounded` bounds them at the radius.
 
 **Checked against.** Tao, Notes 3 (2016-10-02): Theorem 8, Exercise 10,
 Corollaries 11, 13, 20, 29, Theorem 17 with its proof, and Exercise 47

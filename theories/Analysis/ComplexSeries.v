@@ -104,3 +104,9 @@ Qed.
 
 Lemma Cmod_npow (z : C) (n : nat) : Cmod (npow z n) = pow (Cmod z) n.
 Proof. exact (npow_map Cmod Cmod_mult Cmod_1 z n). Qed.
+
+Lemma Cnpow_neq_0 (z : C) (n : z <> 0) (k : nat) : npow z k <> 0.
+Proof.
+  intro e. pose proof (Cmod_npow z k) as M. rewrite e, Cmod_0 in M.
+  pose proof (pow_lt _ k (Cmod_pos z n)) as P. rewrite <- M in P. exact (Rlt_irrefl _ P).
+Qed.

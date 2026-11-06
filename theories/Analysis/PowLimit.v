@@ -50,6 +50,15 @@ Qed.
 
 (** * 2. [pow_lt_1_zero] *)
 
+Lemma pow_mult_inv (x r : R) (hr : 0 < r) (n : nat)
+  : pow x n * / pow r n = pow (x / r) n.
+Proof.
+  induction n as [| n IH].
+  - change (1 * / 1 = (1 : R)). pose proof Rlt_0_1. field_lra.
+  - change (x * pow x n * / (r * pow r n) = x / r * pow (x / r) n). rewrite <- IH.
+    pose proof (pow_lt _ n hr). field_lra.
+Qed.
+
 Lemma pow_lt_1_zero_pos (a : R) (Ha : 0 < a) (Ha1 : a < 1) : Un_cv (fun n => pow a n) 0.
 Proof.
   pose proof Rlt_0_1 as H01.

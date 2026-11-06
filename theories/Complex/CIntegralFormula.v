@@ -57,18 +57,14 @@ Proof.
                 (C_derivable_pt_lim_minus _ _ _ _ _ hf (C_derivable_pt_lim_const (f w) z))
                 (C_derivable_pt_lim_minus _ _ _ _ _ (C_derivable_pt_lim_id z)
                    (C_derivable_pt_lim_const w z))) as Q.
-  assert (pd : 0 < Cmod (z - w)) by exact (Cmod_pos _ nw).
-  assert (N : Cnear 0 (fun h => ((f (z + h) - f w) * / (z + h - w)
-                                 - (f z - f w) * / (z - w)) / h
-                                = (C_slope f w m (z + h) - C_slope f w m z) / h)).
-  { refine (Cnear_mono _ _ _ (fun h Hh => _) (Cnear_ball 0 _ pd)).
-    assert (nh : z + h <> w).
-    { intro p. assert (e : h - 0 = - (z - w)) by (rewrite <- p; cring_paths).
-      change (Cmod (h - 0) < Cmod (z - w)) in Hh.
-      rewrite e, Cmod_neg in Hh. exact (Rlt_irrefl _ Hh). }
-    rewrite (C_slope_off _ _ _ _ nh), (C_slope_off _ _ _ _ n). reflexivity. }
-  refine (C_limit_near_ext _ _ 0 _ N _).
-  refine (C_limit_value _ _ _ _ _ Q). cring_paths.
+  refine (C_derivable_pt_lim_ball _ _ z _ _ (Cmod_pos _ nw) (fun u Hu => _)
+            (C_limit_value _ _ _ _ _ Q)).
+  - assert (nu : u <> w).
+    { intro p. rewrite p in Hu.
+      assert (e : w - z = - (z - w)) by cring_paths.
+      rewrite e, Cmod_neg in Hu. exact (Rlt_irrefl _ Hu). }
+    rewrite (C_slope_off _ _ _ _ nu). reflexivity.
+  - cring_paths.
 Qed.
 
 (** * 2. The formula *)

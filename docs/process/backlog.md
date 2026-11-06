@@ -96,7 +96,15 @@ maintain status columns. Pitfalls met while proving are in
   and after `Algebra/AbHom` gained two homomorphism lemmas, and after
   `Numbers/Int`'s group instance gained a universe, with the same
   remedy; again on 2026-11-02 after `Analysis/LimitOrder` gained two
-  lemmas (a `-j3` build, then `make verify`, passed).
+  lemmas (a `-j3` build, then `make verify`, passed). On 2026-11-06, after
+  `Analysis/ExtremeValue` gained a lemma, `-j3` was killed too, beside another
+  repository's `-j8` build, since the limit is on the user's whole cgroup
+  (`dmesg` names it); `-j2` on the unbuilt modules, then `make verify`, passed.
+- 2026-11-06: a plain `dune build -j3 --display short` ran `rocq
+  audit/Assumptions.out`, though `audit/dune` says a plain build skips the
+  audit. Stopped by `timeout`, it starts again from its first part, so two
+  bounded runs of 570 s and 280 s made no progress on it; `scripts/verify.py`
+  then finished in 442 s. Not yet found why the rule runs.
 - 2026-10-23: `make verify`'s `dune build -j8` was killed (signal KILL)
   under a session memory cap when an import change to
   `Combinatorics/FiniteSum` rebuilt most of the library; `dune build -j3`

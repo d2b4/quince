@@ -55,6 +55,20 @@ Qed.
 
 (** * 2. Uniqueness and continuity *)
 
+(** A derivative at [z] depends only on the map near [z]. *)
+Lemma C_derivable_pt_lim_ball (f g : C -> C) (z l : C) (d : R) (pd : 0 < d)
+  (h : forall u, Cmod (u - z) < d -> f u = g u)
+  : C_derivable_pt_lim f z l -> C_derivable_pt_lim g z l.
+Proof.
+  assert (ez : f z = g z) by (refine (h z _); rewrite Cmod_sub_self; exact pd).
+  refine (C_limit_near_ext _ _ 0 _ _).
+  refine (Cnear_mono _ _ _ (fun k Hk => _) (Cnear_ball 0 d pd)).
+  change (Cmod (k - 0) < d) in Hk.
+  assert (e : z + k - z = k - 0) by cring_paths.
+  rewrite <- e in Hk.
+  rewrite (h _ Hk), ez. reflexivity.
+Qed.
+
 Lemma C_derivable_pt_lim_unique (f : C -> C) (z l m : C)
   : C_derivable_pt_lim f z l -> C_derivable_pt_lim f z m -> l = m.
 Proof. apply C_limit_unique. Qed.

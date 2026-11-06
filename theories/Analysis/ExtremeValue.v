@@ -18,8 +18,8 @@
 
     Layer: Analysis.
     Dependencies: Reals Axioms, Derived,
-    Ring, Order, Inequalities, MinMax, Dist,
-    Completeness; Analysis Sequences, FunctionLimits, Continuity,
+    Ring, Order, Inequalities, MinMax, Abs, Dist,
+    Completeness; Numbers Linarith; Analysis Sequences, FunctionLimits, Continuity,
     IntervalCover; Hierarchy Operations, Notations; HoTT Basics, Types,
     Truncations, ExcludedMiddle.
 
@@ -27,7 +27,8 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities MinMax Dist Completeness.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities MinMax Abs Dist Completeness.
+From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences FunctionLimits Continuity IntervalCover.
 Local Open Scope hierarchy_scope.
 
@@ -96,6 +97,19 @@ Section Extreme.
     intros [x [hx h]]. exists x. refine (hx, fun y h1 h2 => _).
     exact (Rle_rewrite_l (Ropp_involutive _) (Rle_rewrite_r (Ropp_involutive _)
              (Ropp_le_contravar _ _ (h y h1 h2)))).
+  Qed.
+
+  Lemma continuous_on_Rabs_bound (g : R -> R) (a b : R) (hab : a ≤ b) (hc : continuous_on g a b)
+    : merely {B : R & forall y, a ≤ y -> y ≤ b -> Rabs (g y) ≤ B}.
+  Proof.
+    refine (Trunc_rec _ (continuity_ab_bound g a b hab hc)). intros [B HB].
+    refine (Trunc_rec _ (continuity_ab_min g a b hab hc)). intros [x [_ Hx]].
+    apply tr. exists (Rabs B + Rabs (g x)). intros y y1 y2.
+    pose proof (HB y y1 y2) as U. pose proof (Hx y y1 y2) as L.
+    pose proof (Rle_abs B) as A1. pose proof (Rabs_pos B) as A2.
+    pose proof (Rabs_pos (g x)) as A3.
+    pose proof (Rle_abs (- g x)) as A4. rewrite Rabs_Ropp in A4.
+    apply Rabs_le; linarith.
   Qed.
 
 End Extreme.

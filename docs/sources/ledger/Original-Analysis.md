@@ -360,6 +360,10 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Complex/CDiscPrimitive.v` | original over `Complex/CGoursat`, `CPathPrimitive`; Tao, Notes 3, Corollary 13; Beck 4.3.4 on a disc |
 | `theories/Complex/CWinding.v` | original over `Complex/CCircle`, `CGoursatNested`; the integral of `1 / (z - w)` round a circle, by a quadratic bound and midpoints, not from a source |
 | `theories/Complex/CIntegralFormula.v` | original over `Complex/CDiscPrimitive`, `CWinding`; Beck 4.4.1 (the centre) and Tao, Notes 3, Theorem 17 |
+| `theories/Analysis/IntegralUniform.v` | original over `Analysis/IntegralLinear`, `UniformConvergence`; the integral of a uniform limit |
+| `theories/Complex/CCoefficient.v` | original over `Complex/CCircle`; Beck 8.1.13 and Tao, Notes 3, Corollary 29, stated for the coefficient |
+| `theories/Complex/CAnalytic.v` | original over `Complex/CCoefficient`, `CIntegralFormula`; Beck 8.1.8 and Tao, Notes 3, Corollary 20, by a finite sum and its remainder |
+| `theories/Complex/CAnalyticDeriv.v` | original over `Complex/CAnalytic`, `CPowerDerivative`; the derivative of a holomorphic function is holomorphic |
 
 Notes:
 
