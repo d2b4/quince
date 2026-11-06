@@ -342,7 +342,10 @@ square root is needed. `direction_of_loglog_residual` runs the proof of
 `m + S T` (`leq_add_r`, `leq_add_l`). `wh0_pos` is `max_margin_pos`
 at stage 0, whose points are `stage_pts X idmap _` by definition
 (`N := S N` must be given). Theorem 3 is now proved whole for every
-nonempty separable dataset.
+nonempty separable dataset. `ln_le_lin` and
+`direction_of_loglog_residual` moved to `DeepLearning/ImplicitBias` on
+2026-11-05 (S21-5), where `direction_of_bounded_residual` is their case
+`A = 0`, `T = 0`.
 
 **Checked against.** The AFP entry *Sigmoid_Universal_Approximation*,
 p. 25 (rendered); arXiv 2512.03635v1, Lemma 6.1 and Theorem 6.2, p. 7

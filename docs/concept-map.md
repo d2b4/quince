@@ -1043,7 +1043,7 @@ in Rocq.
 | Implicit bias (a2): the risk is smooth, its gradient `Σ ‖xᵢ‖² / 4`-Lipschitz (`IsSmoothVec`), from `σ` being `1/4`-Lipschitz (split 2026-11-01) | present | Quince `DeepLearning/LogisticSmooth` (`logistic_deriv`, `logistic_lipschitz`, `sum_scalar_sq_le`, `data_sq`, `emp_grad_lipschitz`, `emp_loss_smooth`, `emp_loss_smooth_le`); original, following Soudry et al., JMLR 2018, Assumption 2; [hint](hints/21-deep-networks.md) |
 | Implicit bias (a3): Lemma 1, gradient descent on separable data drives the risk to `0` and every margin to `∞`, with square-summable gradients (split 2026-11-01) | present | Quince `DeepLearning/LogisticTail` (`gd_grad_small`, `gd_loss_to_zero`, `gd_margins_diverge`, `gd_norm_diverges`), instances of (c1), with `Optimization/GradientDescent.gd_grad_sum`; original, following Soudry et al., JMLR 2018, Lemma 1; [hint](hints/21-deep-networks.md) |
 | Implicit bias (b1): the maximum-margin separator `ŵ`, the minimum-norm point of `{w : ⟨xᵢ, w⟩ ≥ 1 ∀ i}`, exists for separable data and is unique; no direction has a larger margin (split 2026-11-01) | present | Quince `DeepLearning/MaxMargin` (`margin_set`, `closed_margin_set`, `IsMaxMargin`, `max_margin_exists`, `max_margin_unique`, `max_margin_optimal`, `max_margin_pos`); original, following Soudry et al., JMLR 2018, eq. 4; [hint](hints/21-deep-networks.md) |
-| Implicit bias (b2): the direction from a bounded residual: if `‖w(t) - ŵ ln t‖ ≤ C` then `w(t)/‖w(t)‖ → ŵ/‖ŵ‖` (split 2026-11-01) | present | Quince `DeepLearning/ImplicitBias` (`norm_sub_abs_le`, `unit_sub_le`, `unit_scalar`, `direction_of_bounded_residual`); original, following Soudry et al., JMLR 2018, Theorem 3's limit; [hint](hints/21-deep-networks.md) |
+| Implicit bias (b2): the direction from a bounded residual: if `‖w(t) - ŵ ln t‖ ≤ C` then `w(t)/‖w(t)‖ → ŵ/‖ŵ‖` (split 2026-11-01) | present | Quince `DeepLearning/ImplicitBias` (`norm_sub_abs_le`, `unit_sub_le`, `unit_scalar`, `direction_of_loglog_residual`, `direction_of_bounded_residual` its case `A = 0`, `T = 0`); original, following Soudry et al., JMLR 2018, Theorem 3's limit; [hint](hints/21-deep-networks.md) |
 | Implicit bias (b3a): Theorem 9's assembly: Lemma 11's bound on `⟨r(t+1) - r(t), r(t)⟩`, summable, bounds the residual `r(t) = w(t) - ŵ ln t - w̃` and gives the direction (split 2026-11-01) | present | Quince `DeepLearning/ResidualBound` (`residual_sq_le`, `residual_sq_le_from`), stated over any loss in (c2a); original, following Soudry et al., JMLR 2018, Theorem 9, eqs. 30-36; [hint](hints/21-deep-networks.md) |
 | Implicit bias (b3b): Theorem 9 for the logistic loss with its genericity as hypotheses: Lemma 11's eq. 27 point by point, so the residual is bounded and `w(t)/‖w(t)‖ → ŵ/‖ŵ‖` (split 2026-11-01) | present | Quince `DeepLearning/LogisticTail` (`dlog_upper`, `dlog_lower`, `logistic_residual_bounded`, `logistic_direction`), instances of (c2b); original, following Soudry et al., JMLR 2018, Theorem 9 and Lemma 11; [hint](hints/21-deep-networks.md) |
 | Implicit bias (c1): Lemma 1 for any loss under Assumption 2: the risk of a loss `ℓ` with `β`-Lipschitz derivative, its smoothness, and the risk to `0` with the margins to `∞` (split 2026-11-01) | present | Quince `DeepLearning/LossRisk` (`loss_risk`, `loss_risk_smooth`, `slope_below`), `DeepLearning/LossDescent` (`loss_gd_risk_to_zero`, `loss_gd_margins_diverge`); original, following Soudry et al., JMLR 2018, Assumption 2 and Lemma 1; [hint](hints/21-deep-networks.md) |
@@ -1080,7 +1080,7 @@ in Rocq.
 | Implicit bias (c3d4a): eq. 73, `κ₀(t) = ‖r(t+1) - r(t)‖²` summable past a threshold, from Lemma 10's `Σ ‖∇L(w(t))‖² < ∞` (eq. 72) and eq. 86 (split from (c3d4) 2026-11-01) | present | Quince `DeepLearning/StageIncrement`, `StageKappa0`; original, following Soudry et al., JMLR 2018, eqs. 70-73 (pp. 28-29); needs (c3d3b2c4c) |
 | Implicit bias (c3d4b): Theorem 13, `w(t) = Σ_m ŵ_m log∘ᵐ t + ρ(t)` with `ρ` bounded (eq. 62), at the least stopping stage, from Appendix C.2 and eq. 84 (split 2026-11-01) | present | Quince `DeepLearning/StageDecomposition`; original, following Soudry et al., JMLR 2018, Theorem 13 and Appendix C.2 (pp. 27-29); needs (c3d4a), (c3d3b2c4c) and (c3a) |
 | Implicit bias (c3d4c1): Theorem 3's residual for every separable dataset, `w(t) = ŵ log t + ρ(t)` with `‖ρ(t)‖ ≤ A log log t + C`, from Theorem 13 (split from (c3d4c) 2026-11-01) | present | Quince `DeepLearning/StageLogLog`; original, following Soudry et al., JMLR 2018, Theorem 3 (eq. 3, p. 4) and Appendix C (pp. 26-27); needs (c3d4b) |
-| Implicit bias (c3d4c2): Theorem 3's direction for every separable dataset, `w(t)/‖w(t)‖ → ŵ/‖ŵ‖`, from (c3d4c1) and `log log t / log t → 0` (split from (c3d4c) 2026-11-01) | present | Quince `DeepLearning/StageDirection`; original, following Soudry et al., JMLR 2018, Theorem 3 (p. 4); needs (c3d4c1) and `ImplicitBias.unit_sub_le`; [hint](hints/21-deep-networks.md) |
+| Implicit bias (c3d4c2): Theorem 3's direction for every separable dataset, `w(t)/‖w(t)‖ → ŵ/‖ŵ‖`, from (c3d4c1) and `log log t / log t → 0` (split from (c3d4c) 2026-11-01) | present | Quince `DeepLearning/StageDirection`; original, following Soudry et al., JMLR 2018, Theorem 3 (p. 4); needs (c3d4c1) and `ImplicitBias.direction_of_loglog_residual`; [hint](hints/21-deep-networks.md) |
 | Implicit bias (c3d4c3): Theorem 3 at the logistic loss, residual and direction, for every separable dataset: the hypotheses of (c3d4c1) and (c3d4c2) met (added 2026-11-05, S21-4) | present | Quince `DeepLearning/LogisticTail` (`logistic_theorem3_residual`, `logistic_theorem3_direction`); original, following Soudry et al., JMLR 2018, Theorem 3 (p. 4); needs (c3d4c2) |
 | Far targets: convergence of gradient descent for over-parametrised networks; the neural tangent kernel | absent | Original, following Du et al., ICLR 2019, Theorem 4.1, and Jacot, Gabriel and Hongler (2018), Theorems 1 and 2; needs the feedforward row, section 14's gradient descent (b), section 22's normal family for Gaussian vectors, and matrix concentration, which no row holds; [hint](hints/21-deep-networks.md) |
 
@@ -1112,16 +1112,6 @@ None open.
 ## Known defects, in the order the process takes them
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
-
-S21-5, found by the review of section 21 (2026-11-05):
-`ImplicitBias.direction_of_bounded_residual` is
-`StageDirection.direction_of_loglog_residual` at `A = 0`, `T = 0`, and
-the second's header says its proof is the first's with `c ln t` in place
-of a constant. Stating it once gains one 50-line proof to maintain.
-Built on: `ResidualBound.loss_direction_of_bounded` uses the first,
-`theorem3_direction` the second. Fix: move
-`direction_of_loglog_residual` and `ln_le_lin` to `ImplicitBias`, derive
-`direction_of_bounded_residual` from it; its statement stays.
 
 S21-6, found by the review of section 21 (2026-11-05): generic facts
 about reals and range sums restated in the files that first needed them.
