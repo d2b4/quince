@@ -33,7 +33,7 @@ statement proposed below over `restrict` reaches it through `integral_with_densi
 `integrable_with_density`, for measurable functions. `trig n` is `trig_code (trig_half
 n)`, a product `/ sqrt pi * sin (INR (S k) * x)` or `trig_norm k * cos (INR k * x)`, so
 the constant `trig 0` is `/ sqrt (2 * pi) * cos (INR 0 * x)`. Where a hint below says
-"(b)'s", it means `Fourier/PartialSums`, `Periodic` and `Fejer`, with density from
+"(b)'s", it means `Fourier/KernelProduct`, `PartialSums`, `MeanPolynomial`, `Periodic` and `Fejer`, with density from
 section 13's `Measure/ContinuousDense` (`continuous_dense_lp`, `continuous_dense_lp_interval`).
 
 ## Fourier series (c)

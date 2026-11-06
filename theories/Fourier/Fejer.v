@@ -18,12 +18,13 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Notations Projective.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle
-  Archimedean Dist.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Archimedean
+  Dist.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Continuity TrigSeries Pi UniformConvergence.
 From Quince.Measure Require Import Borel Integrable IntegralLinear MeasurableReal.
-From Quince.Fourier Require Import CircleMeasure FejerKernel FejerIntegral Periodic PartialSums.
+From Quince.Fourier Require Import CircleMeasure FejerKernel KernelProperties FejerIntegral Periodic
+  PartialSums.
 
 Local Open Scope hierarchy_scope.
 

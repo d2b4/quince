@@ -35,7 +35,7 @@ From Quince.Analysis Require Import Sequences LimitOrder MonotoneConvergence Ser
 From Quince.LinearAlgebra Require Import Orthonormal.
 From Quince.Measure Require Import MeasurableReal Borel Integrable IntegralLinear LpIntegrable
   LpSpace L2Inner L2Hilbert IntegrableTruncation.
-From Quince.Fourier Require Import CircleMeasure TrigSystem.
+From Quince.Fourier Require Import CircleMeasure TrigFunctions TrigSystem.
 
 Local Open Scope hierarchy_scope.
 

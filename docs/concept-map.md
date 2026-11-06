@@ -1107,27 +1107,20 @@ are under [literature/](literature/README.md).
 
 ## Open foundation gaps, taken after defects and before new nodes
 
-**S26-3.** Three files over the line guideline split by subject, each along its own section
-headings. `PartialSums` (323 lines): the product sum `trig_kernel_sum`, the convolutions, and the
-mean as a polynomial with `pad_coef`, which `Parseval`'s `pad_coef_sum_ge` belongs beside.
-`FejerKernel` (290): closed forms; then non-negative, even, periodic, continuous. `TrigSystem`
-(277): the codes and functions; then orthonormality and the classes. What it costs: a later file
-loads all of one to use a part of it. Fix, in one batch: split the three, statements unchanged, and
-import the parts each file uses.
-
 **S26-4.** The trigonometric polynomial has a name, `trig_sum` (`Parseval`), that comes after
 the files that need it. `fourier_partial`'s body, `fejer_mean_trig`, `trig_poly_dense` and
 `continuity_pt_trig_sum` spell out `sum_range (fun n => a n * trig n x) M`, and
 `fourier_partial_l2` holds only because the two unfold to one term. What fixing it gains: one form for the next nodes,
 `(c)`'s partial sums among them. Fix, in one batch: move `trig_sum`, with `islp_trig_sum` and
-`continuity_pt_trig_sum` restated on it, to `TrigSystem`, or its part after S26-3; define
+`continuity_pt_trig_sum` restated on it, to `TrigSystem`, or `TrigFunctions` where `islp_trig` is not needed; define
 `fourier_partial` by it; restate `fejer_mean_trig` and `trig_poly_dense`, which unfold to the same
 terms.
 
-**S26-5.** Section hypotheses in `Fourier/PartialSums` no declaration uses: `Univalence` and
-`HasTrChoice 0 nat` in section `Kernel`, `HasTrChoice 0 nat` in `Polynomial` and `Examples`. A scratch
-copy without them compiles. A reader takes those lemmas to need a choice principle they do not. Fix,
-in one batch: delete them, and any left in the same way by S26-3's split.
+**S26-5.** Section hypotheses no declaration uses: `Univalence` and `HasTrChoice 0 nat` in section
+`Kernel` of `Fourier/KernelProduct`, `HasTrChoice 0 nat` in `Polynomial` of `MeanPolynomial` and
+`Examples` of `PartialSums`. A scratch copy without them compiled before those files were split from
+`PartialSums`. A reader takes those lemmas to need a choice principle they do not. Fix, in one batch:
+delete them, and any left in the same way in `TrigFunctions`, `TrigSystem` or `KernelProperties`.
 
 **S26-6.** The preamble of [hints/26-fourier.md](hints/26-fourier.md) says "Quince has no density of
 continuous functions in `Lᵖ`" and that several nodes wait on it. `Measure/ContinuousDense` holds

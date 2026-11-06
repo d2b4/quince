@@ -25,11 +25,11 @@ From Quince.Hierarchy Require Import Notations OrderedSquares RangeSum Projectiv
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Dist.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Continuity RealPower Pi Sqrt.
-From Quince.Measure Require Import ExtendedReal Measure MeasurableMap MeasurableReal Borel
-  IntegralAE AlmostEverywhere IndicatorReal IntervalLength LebesgueIntervals LebesgueBorel
-  WithDensity LpIntegrable L2Inner L2Hilbert Minkowski StepFunction ContinuousDense.
-From Quince.Fourier Require Import CircleMeasure TrigSystem FejerKernel Periodic PeriodicExtend
-  PartialSums Fejer.
+From Quince.Measure Require Import MeasurableMap MeasurableReal Borel IntegralAE AlmostEverywhere
+  IndicatorReal IntervalLength LebesgueIntervals LebesgueBorel WithDensity LpIntegrable L2Inner
+  L2Hilbert Minkowski StepFunction ContinuousDense.
+From Quince.Fourier Require Import CircleMeasure TrigFunctions Periodic PeriodicExtend PartialSums
+  MeanPolynomial Fejer.
 
 Local Open Scope hierarchy_scope.
 

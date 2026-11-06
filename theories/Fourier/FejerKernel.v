@@ -2,8 +2,8 @@
     [(1 + 2 Σ_{k<N} cos ((k + 1) x))/(2π)] and [fejer_kernel N x] is the mean of
     [dirichlet 0, …, dirichlet N]. Multiplying by [sin (x/2)] telescopes both,
     which gives their closed forms where [sin (x/2) ≠ 0], and [(N + 1)/(2π)] for
-    the Fejér kernel where [sin (x/2) = 0]. Hence the Fejér kernel is non-negative,
-    even and of period [2π]. [Fourier/FejerIntegral] holds its integral and tail.
+    the Fejér kernel where [sin (x/2) = 0]. [Fourier/KernelProperties] holds what
+    follows of its shape, [Fourier/FejerIntegral] its integral and tail.
 
     Original over [Fourier/TrigIntegrals]. The properties are those of
     Proposition 173 in C. Rodriguez's MIT 18.102 lecture notes by A. Lin (Spring
@@ -14,19 +14,16 @@
     1. The kernels
     2. Multiplying by [sin (x/2)]
     3. Closed forms and values
-    4. Non-negative, even, periodic, continuous
-    5. Examples
+    4. Examples
 
     Layer: Fourier.
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
+From HoTT Require Import Basics ExcludedMiddle.
 From Quince.Hierarchy Require Import Notations OrderedSquares RangeSum.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
-
-From Quince.Analysis Require Import Continuity TrigSeries TrigIdentities TrigBounds Pi.
-
+From Quince.Analysis Require Import TrigSeries TrigIdentities Pi.
 From Quince.Fourier Require Import TrigIntegrals.
 
 Local Open Scope hierarchy_scope.
@@ -199,82 +196,9 @@ Section Kernels.
     rewrite e. exact sin_0.
   Qed.
 
-  (** * 4. Non-negative, even, periodic, continuous *)
-
-  Lemma sin_half_square_pos (x : R) (hx : sin (x / 2) <> 0)
-    : 0 < sin (x / 2) * sin (x / 2).
-  Proof.
-    destruct (Rle_lt_dec (sin (x / 2) * sin (x / 2)) 0) as [l | l]; [| exact l].
-    elim (hx (square_zero _ (Rle_antisym _ _ l (square_nonneg _)))).
-  Qed.
-
-  Lemma sum_dirichlet_nonneg (N : nat) (x : R)
-    : 0 ≤ sum_range (fun k => dirichlet k x) (S N).
-  Proof.
-    pose proof two_pi_pos as hp.
-    destruct (LEM (sin (x / 2) = 0) _) as [z | nz].
-    - rewrite (sum_dirichlet_of_zero x z).
-      exact (Rmult_le_pos _ _ (Rlt_le_incl _ _ (Rinv_pos _ hp)) (square_nonneg _)).
-    - refine (nonneg_of_mult_pos_l (2 * pi * (sin (x / 2) * sin (x / 2))) _ _ _).
-      + exact (Rmult_lt_0_compat _ _ hp (sin_half_square_pos x nz)).
-      + rewrite sum_dirichlet_sin. exact (square_nonneg _).
-  Qed.
-
-  Theorem fejer_nonneg (N : nat) (x : R) : 0 ≤ fejer_kernel N x.
-  Proof.
-    exact (Rmult_le_pos _ _ (Rlt_le_incl _ _ (Rinv_pos _ (INR_S_pos N)))
-             (sum_dirichlet_nonneg N x)).
-  Qed.
-
-  Lemma dirichlet_even (N : nat) (x : R) : dirichlet N (- x) = dirichlet N x.
-  Proof.
-    unfold dirichlet. do 3 apply ap. apply sum_range_ext. intros k _.
-    assert (e : INR (S k) * - x = - (INR (S k) * x)) by ring_paths.
-    rewrite e. exact (snd (sin_cos_neg _)).
-  Qed.
-
-  Theorem fejer_even (N : nat) (x : R) : fejer_kernel N (- x) = fejer_kernel N x.
-  Proof.
-    unfold fejer_kernel. apply ap. apply sum_range_ext. intros k _. exact (dirichlet_even k x).
-  Qed.
-
-  Lemma cos_add_INR_two_pi (k : nat) (y : R) : cos (y + INR k * (2 * pi)) = cos y.
-  Proof.
-    induction k as [| k IH].
-    - apply ap. cbn. ring_paths.
-    - assert (e : y + INR (S k) * (2 * pi) = y + INR k * (2 * pi) + 2 * pi) by (cbn; ring_paths).
-      rewrite e, (snd (sin_cos_two_pi _)). exact IH.
-  Qed.
-
-  Lemma dirichlet_periodic (N : nat) (x : R) : dirichlet N (x + 2 * pi) = dirichlet N x.
-  Proof.
-    unfold dirichlet. do 3 apply ap. apply sum_range_ext. intros k _.
-    assert (e : INR (S k) * (x + 2 * pi) = INR (S k) * x + INR (S k) * (2 * pi)) by ring_paths.
-    rewrite e. exact (cos_add_INR_two_pi _ _).
-  Qed.
-
-  Theorem fejer_periodic (N : nat) (x : R) : fejer_kernel N (x + 2 * pi) = fejer_kernel N x.
-  Proof.
-    unfold fejer_kernel. apply ap. apply sum_range_ext. intros k _. exact (dirichlet_periodic k x).
-  Qed.
-
 End Kernels.
 
-Lemma continuity_pt_dirichlet (N : nat) (x : R) : continuity_pt (dirichlet N) x.
-Proof.
-  apply continuity_pt_scal, continuity_pt_plus; [apply continuity_pt_const |].
-  apply continuity_pt_scal, continuity_pt_sum_range. intros k.
-  exact (continuity_pt_cos_freq _ x).
-Qed.
-
-Lemma continuity_pt_fejer (N : nat) (x : R) : continuity_pt (fejer_kernel N) x.
-Proof.
-  apply continuity_pt_scal.
-  apply (continuity_pt_sum_range (fun k => dirichlet k)). intros k.
-  exact (continuity_pt_dirichlet k x).
-Qed.
-
-(** * 5. Examples *)
+(** * 4. Examples *)
 
 Example dirichlet_zero_at (x : R) : dirichlet 0%nat x = / (2 * pi) * (1 + 2 * 0) := idpath.
 

@@ -382,12 +382,16 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Complex/CIsolatedSplit.v` | original over `Complex/CLaurent`, `CPrincipalSeries`, `CResidue`; Beck 9.2.1 and the proof of 9.2.2; `exp (1 / (z - p))` as the example |
 | `theories/Fourier/TrigIntegrals.v` | original over `Analysis/TrigIdentities`, `Tan`, `FTC`; the computations Axler (2020) leaves after 11.1 |
 | `theories/Fourier/CircleMeasure.v` | original over `Measure/WithDensity`, `LebesgueRiemann`, `Fourier/TrigIntegrals`; the measure of Axler (2020) 11.1, on `[−π, π)` |
-| `theories/Fourier/TrigSystem.v` | original over `Fourier/CircleMeasure`, `LinearAlgebra/Orthonormal`; Axler (2020) 11.1, its enumeration after the `trigonometric_set` of Paulson's Isabelle AFP entry `Fourier`, for the shape |
+| `theories/Fourier/TrigFunctions.v` | original over `Analysis/TrigBounds`, `Measure/Borel`; Axler (2020) 11.1, its enumeration after the `trigonometric_set` of Paulson's Isabelle AFP entry `Fourier`, for the shape |
+| `theories/Fourier/TrigSystem.v` | original over `Fourier/TrigFunctions`, `CircleMeasure`, `LinearAlgebra/Orthonormal`; Axler (2020) 11.1 |
 | `theories/Fourier/RiemannLebesgue.v` | original over `Fourier/TrigSystem`, `Measure/IntegrableTruncation`; Axler (2020) 8.57 and 11.10, truncations in place of his 3.44; Lebl, v6.3, 11.8.9 |
 | `theories/Fourier/FejerKernel.v` | original over `Fourier/TrigIntegrals`; the kernels of Proposition 173 in the MIT 18.102 notes (2021), p. 83, with a different proof |
+| `theories/Fourier/KernelProperties.v` | original over `Fourier/FejerKernel`; properties of the same proposition, with a different proof |
 | `theories/Fourier/FejerIntegral.v` | original over `Fourier/FejerKernel`, `CircleMeasure`; properties (3) and (4) of the same proposition |
 | `theories/Fourier/Periodic.v` | original over `Analysis/IntegrationRules`, `UniformContinuity`; the first steps of Theorem 174's proof in the MIT 18.102 notes (2021), p. 85 |
-| `theories/Fourier/PartialSums.v` | original over `Fourier/FejerKernel`, `FejerIntegral`, `RiemannLebesgue`; the means of Proposition 173 in the same notes, p. 83, as convolutions |
+| `theories/Fourier/KernelProduct.v` | original over `Fourier/TrigFunctions`, `FejerKernel`; toward the means of Proposition 173 in the same notes, p. 83 |
+| `theories/Fourier/PartialSums.v` | original over `Fourier/KernelProduct`, `FejerKernel`, `FejerIntegral`, `RiemannLebesgue`; the means of Proposition 173 in the same notes, p. 83, as convolutions |
+| `theories/Fourier/MeanPolynomial.v` | original over `Fourier/PartialSums` |
 | `theories/Fourier/Fejer.v` | original over `Fourier/PartialSums`, `Periodic`; Theorem 174 of the same notes, p. 85, on any interval |
 | `theories/Fourier/PeriodicExtend.v` | original over `Fourier/Periodic`; the extension of a function with zero ends that the MIT 18.102 notes (2021), p. 85, assert |
 | `theories/Fourier/CircleDense.v` | original over `Measure/ContinuousDense`, `Fourier/PeriodicExtend`, `Fejer`; continuous periodic functions and trigonometric polynomials dense in `L²` of the circle, as used in the same notes, p. 85 and Theorem 177, p. 87 |

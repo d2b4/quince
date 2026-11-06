@@ -33,21 +33,13 @@ From Quince.Analysis Require Import Sequences Series Sqrt.
 From Quince.Algebra Require Import Module.
 From Quince.LinearAlgebra Require Import InnerProductNorm Orthonormal.
 From Quince.Measure Require Import Borel AlmostEverywhere LpIntegrable LpSpace L2Inner L2Hilbert.
-From Quince.Fourier Require Import CircleMeasure TrigSystem RiemannLebesgue FejerKernel
-  PartialSums CircleDense.
+From Quince.Fourier Require Import CircleMeasure TrigFunctions TrigSystem RiemannLebesgue
+  PartialSums MeanPolynomial CircleDense.
 
 Local Open Scope hierarchy_scope.
 
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
-
-Lemma pad_coef_sum_ge (a t : nat -> R) (N M : nat) (h : (N <= M)%nat)
-  : sum_range (fun n => pad_coef a N n * t n) M = sum_range (fun n => a n * t n) N.
-Proof.
-  induction h as [| M h IH].
-  - exact (pad_coef_sum a t N N (leq_refl N)).
-  - rewrite sum_range_succ, IH, (pad_coef_ge a N M h). ring_paths.
-Qed.
 
 Section Parseval.
 

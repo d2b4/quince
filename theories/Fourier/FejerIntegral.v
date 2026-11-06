@@ -17,14 +17,14 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
+From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import Notations OrderedSquares RangeSum Projective.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Continuity TrigSeries TrigIdentities TrigBounds CosPi Pi
   Integral.
 From Quince.Measure Require Import Borel Integrable IntegralLinear MeasurableReal.
-From Quince.Fourier Require Import CircleMeasure FejerKernel.
+From Quince.Fourier Require Import CircleMeasure FejerKernel KernelProperties.
 
 Local Open Scope hierarchy_scope.
 
