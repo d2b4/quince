@@ -18,10 +18,9 @@
     This is (d4c) in the route of docs/hints/22-statistics.md.
 
     Contents:
-    1. The square root, measurable
-    2. The t density
-    3. The t law
-    4. Examples
+    1. The t density
+    2. The t law
+    3. Examples
 
     Layer: Statistics.
 
@@ -35,7 +34,7 @@ From Quince.Analysis Require Import Exp Ln Sqrt Rpower Pi GammaReal GammaConvex 
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal ExtendedSeries
   ExtendedArith LebesgueBorel MeasurableReal MeasurableExtended Integral IntegralAdditive IntegralScaling
   IndicatorReal WithDensity
-  ProductSigma LebesgueContinuous.
+  ProductSigma LebesgueContinuous MeasurableSqrt.
 From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation Independence
   DensityHalfLine NormalDensity QuotientMap.
 From Quince.Statistics Require Import GammaLaw ChiSquared FDensity.
@@ -48,37 +47,7 @@ Local Open Scope hierarchy_scope.
 #[local] Existing Instance measurable_prod.
 #[local] Existing Instance issigmaalgebra_prod.
 
-(** * 1. The square root, measurable *)
-
-Section SqrtMeasurable.
-
-  Context `{Univalence} `{ExcludedMiddle} {X : Type} `{IsSigmaAlgebra X}.
-
-  (** [√x ≤ t] is [x ≤ t²] for [t ≥ 0] and never holds for [t < 0]. *)
-  Lemma measurable_sqrt (f : X -> R) `{!IsMeasurableMap f}
-    : IsMeasurableMap (fun x => sqrt (f x)).
-  Proof.
-    apply measurable_real_of_le. intros t.
-    destruct (Rle_lt_dec 0 t) as [ht | ht].
-    - refine (measurable_ext (preimage f (ray_le (t * t))) _ _ _ (IsMeasurableMap0 _ (borel_ray_le _))).
-      + intros x q; cbn in *. destruct (Rle_lt_dec (f x) 0) as [l | l].
-        * assert (s : sqrt (f x) = 0).
-          { unfold sqrt. destruct (Rlt_trichotomy 0 (f x)) as [[a | a] | a];
-              [destruct (Rlt_not_le _ _ a l) | reflexivity | reflexivity]. }
-          rewrite s. exact ht.
-        * rewrite <- (sqrt_square t ht). exact (sqrt_le_mono _ _ (Rlt_le_incl _ _ l) q).
-      + intros x q; cbn in *. destruct (Rle_lt_dec (f x) 0) as [l | l].
-        * pose proof (Rmult_le_pos _ _ ht ht). linarith.
-        * rewrite <- (sqrt_sqrt (f x) (Rlt_le_incl _ _ l)).
-          pose proof (Rmult_le_compat_l _ _ _ (sqrt_pos (f x)) q).
-          pose proof (Rmult_le_compat_r _ _ _ ht q). linarith.
-    - refine (measurable_ext ⊥ _ (fun _ e => Empty_rec e) _ measurable_bot).
-      intros x q; cbn in q. pose proof (sqrt_pos (f x)). linarith.
-  Qed.
-
-End SqrtMeasurable.
-
-(** * 2. The t density *)
+(** * 1. The t density *)
 
 Section TDensity.
 
@@ -195,7 +164,7 @@ Section TDensity.
 
 End TDensity.
 
-(** * 3. The t law *)
+(** * 2. The t law *)
 
 #[local] Instance measurable_std_normal_t `{Univalence} `{ExcludedMiddle}
   : IsMeasurableMap std_normal := measurable_f _ continuity_std_normal.
@@ -230,7 +199,7 @@ Proof.
            (gamma_dens_nonpos _ _ hnu inv_two_pos) lZ lV _ (t_quot nu hnu) B mB).
 Qed.
 
-(** * 4. Examples *)
+(** * 3. Examples *)
 
 Example t_dens_at `{Univalence} `{ExcludedMiddle} (nu : nat) (hnu : 0 < INR nu / 2) (w : R)
   : t_dens nu hnu w

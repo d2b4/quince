@@ -878,6 +878,11 @@ one section by these rules ([reviewing.md](reviewing.md)).
 
 ## Other tactics: arguments, names and unification
 
+- `pose proof (...) as o.` is "Syntax error: [simple_intropattern] expected":
+  `o` is the composition notation, and is not a name (2026-11-06).
+- `rewrite <- e` with `e : ... = 0` rewrites every `0` in the goal, the point
+  `x := 0` of an `Un_cv (fun N => f N 0) 0` included, and the later steps fail with
+  "Found no subterm matching": use `transport (Un_cv _) e` (2026-11-06).
 - `Empty_rec (n e)` in a term such as `(0; fun n => Empty_rec (n e))`, "The term
   ... `n : z = p -> Type`": the first argument was taken as the result type, so
   `n e` is asked to be a type. Use tactics: `exists 0. intro n. destruct (n e).`

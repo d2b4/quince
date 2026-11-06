@@ -69,9 +69,9 @@ point `v` where `f` is continuous.
    `[−(k+1), k+1]`, for `Fubini` (`Measure/LebesgueVec`);
    `continuous_dense_lp`; and continuity of translation in `Lᵖ`,
    `lp_translate_small`, which bounds `‖f − f(· − h)‖ₚ` for small `h`.
-2. Complex integrals as pairs: `IsCIntegrable` and `Cintegral`, with
-   `|∫ g| ≤ ∫ |g|` (rotate `∫ g` to the real axis, or bound the parts
-   and use `Cmod_le_parts` with a factor `2` where that suffices).
+2. Complex integrals as pairs: landed as (a1) on 2026-11-06, `Measure/ComplexIntegral`
+   (`IsCIntegrable mu g`, `Cintegral mu g`, `Cmod_Cintegral_le`, `Cintegral_plus`,
+   `Cintegral_scal`, `Cintegral_of_R`) and `Measure/L1Subsequence` (`ae_subseq_of_l1_cv`).
 3. The transform. `fourier_char t x` is `Cexp (i · (−2πtx))`, which is
    `cos − i sin` by `ComplexExp.Cexp_Ci`. The bound is step 2. Uniform
    continuity follows by dominated convergence in `t`. The decay is
@@ -103,28 +103,6 @@ point `v` where `f` is continuous.
 **Lemmas in build order.**
 
 ```coq
-(* Measure/ComplexIntegral, proposed; over a measure mu on X *)
-Class IsCIntegrable (g : X -> C) := {
-  cintegrable_re :: IsIntegrable mu (fun x => Re (g x)) ;
-  cintegrable_im :: IsIntegrable mu (fun x => Im (g x)) }.
-Definition Cintegral (g : X -> C) : C
-  := Build_C (integral mu (fun x => Re (g x))) (integral mu (fun x => Im (g x))).
-Lemma integrable_Cmod (g : X -> C) `{!IsCIntegrable g} : IsIntegrable mu (fun x => Cmod (g x)).
-Theorem Cmod_Cintegral_le (g : X -> C) `{!IsCIntegrable g}
-  : Cmod (Cintegral g) ≤ integral mu (fun x => Cmod (g x)).
-Lemma Cintegral_plus (g h : X -> C) `{!IsCIntegrable g} `{!IsCIntegrable h}
-  : Cintegral (fun x => g x + h x) = Cintegral g + Cintegral h.
-Lemma Cintegral_scal (c : C) (g : X -> C) `{!IsCIntegrable g}
-  : Cintegral (fun x => c * g x) = c * Cintegral g.
-
-(* Measure, exposing LpTelescope's subsequence; proposed *)
-Theorem ae_subseq_of_l1_cv `{Univalence} `{ExcludedMiddle} {X : Type} `{Measurable X}
-  `{!IsSigmaAlgebra X} (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}
-  (F : nat -> X -> R) `{forall n, IsIntegrable mu (F n)} (G : X -> R) `{!IsIntegrable mu G}
-  (hc : Un_cv (fun n => integral mu (fun x => Rabs (F n x - G x))) 0)
-  : {phi : nat -> nat & prod (forall k, (phi k < phi (S k))%nat)
-      (ae mu (fun x => Un_cv (fun k => F (phi k) x) (G x)))}.
-
 (* Fourier/Transform *)
 Definition fourier_char (t x : R) : C := Cexp (Ci * C_of_R (- (2 * pi * (t * x)))).
 Definition gaussian (x : R) : R := exp (- (pi * (x * x))).
@@ -196,8 +174,6 @@ Corollary fourier_injective (f : R -> C) `{!IsCIntegrable lebesgue f}
   `DominatedConvergence.dominated_convergence`;
   `ChangeOfVariables.epushforward`, `integral_pushforward`;
   `SigmaFinite.Exhaustion`.
-- `LpTelescope.lp_telescope_limit` and `LpComplete.lp_cauchy_limit`
-  build the fast subsequence that `ae_subseq_of_l1_cv` exposes.
 - `NormalDensity.normal_formula`, `normal_total`;
   `DensityMeasure.integral_piece_cv`, `dmeasure_top`;
   `Analysis/Gaussian.gaussian_integral`.
@@ -237,10 +213,9 @@ Corollary fourier_injective (f : R -> C) `{!IsCIntegrable lebesgue f}
   almost-everywhere form; both are stated. Plancherel needs only the
   pointwise form, since `f ∗ φ_e` is continuous.
 
-**Split.** (a1) `Measure/ComplexIntegral` and `ae_subseq_of_l1_cv`;
-(a2) `Fourier/Transform`: definition, bound, continuity, decay,
+**Split.** (a1), landed; (a2) `Fourier/Transform`: definition, bound, continuity, decay,
 translation and dilation, multiplication formula; (a3) the Gaussian,
-after `derivable_integral`; (a4) inversion, both forms. Four batches.
+after `derivable_integral`; (a4) inversion, both forms. Three batches left.
 
 **Checked against.** Axler, pp. 363–375 (text; pp. 365, 374 and 375
 rendered); Mathlib's `Analysis/Fourier/Inversion.lean`, module docstring

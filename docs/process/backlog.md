@@ -331,3 +331,8 @@ maintain status columns. Pitfalls met while proving are in
   `Fourier/SquareWave` went round it through Riemann integrals on the two
   halves, which needs continuity. Find where the strict constraint enters
   (`integral_dilate`, `epushforward_dilate`), and remove it if it can go.
+- 2026-11-06: `pdftoppm` is not installed here, so the Read tool cannot
+  render a PDF page, and `pdftotext` and `pdfinfo` are absent too. A page
+  renders with `uv run --no-project --with pymupdf python`, from a
+  directory outside the repository, saving a PNG through
+  `pymupdf.open(path)[n - 1].get_pixmap(dpi=90).save(...)`.
