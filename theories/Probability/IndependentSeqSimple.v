@@ -30,7 +30,7 @@ From Quince.Analysis Require Import InfiniteProduct.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal MeasurableReal
   IndicatorReal SimpleIntegral SimpleStandard ExtendedToReal Integrable IntegralLinear.
 From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation FiniteSelection
-  Independence IndependentComplements IndependentSimple.
+  Independence IndependentSimple.
 
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.

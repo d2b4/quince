@@ -30,7 +30,7 @@ From Quince.Analysis Require Import BoundedDifferences.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel SigmaGenerated Integrable
   IndicatorReal ProductSigma SequenceSigma MeasurableReal MeasurableConst IntegralLinear IntegrableSets.
 From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation Independence
-  FiniteSelection IndependentSelection Filtration Martingale Freezing IndependentComplements DoobProcess.
+  FiniteSelection IndependentSelection Filtration Martingale Freezing DoobProcess.
 
 Local Open Scope hierarchy_scope.
 

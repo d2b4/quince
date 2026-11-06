@@ -50,8 +50,7 @@ From Quince.Combinatorics Require Import FiniteTypes FiniteSigma FiniteClosure F
 From Quince.Topology Require Import SupMetric.
 From Quince.MDP Require Import Pmf PmfExpectation PmfVariance Mdp BellmanResidual BellmanOptimal
   SampleComplexity SampleComplexityBernstein SampleComplexityBernsteinUnion OptimalSimulation OptimalVarianceBound
-  OptimalTarget OptimalSampleComplexity RuleSimulation RuleDevUnion SampleBudgetQIterates
-  GreedyQLoss.
+  OptimalTarget OptimalSampleComplexity RuleSimulation RuleDevUnion SampleBudgetQIterates.
 Local Open Scope hierarchy_scope.
 
 Section RuleLoss.

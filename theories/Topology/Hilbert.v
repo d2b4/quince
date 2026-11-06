@@ -38,7 +38,7 @@ From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist
 From Quince.Combinatorics Require Import ListSum FiniteSumRing.
 From Quince.Algebra Require Import Module FreeModule.
 From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm InnerProduct.
-From Quince.Analysis Require Import Sqrt VectorBounds.
+From Quince.Analysis Require Import Sqrt.
 From Quince.Topology Require Import Space Filter FilterConstructions FilterLimit Metric
   MetricLimit RealMetric CompleteMetric InnerNorm.
 

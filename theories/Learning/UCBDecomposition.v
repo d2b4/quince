@@ -31,7 +31,7 @@ From Quince.Combinatorics Require Import FiniteSum FiniteSumRing ListSum.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel MeasurableReal Integrable.
 From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation Independence
   IndependentProduct IndependentReindex VarianceSum FiniteLebesgue SubGaussian.
-From Quince.Learning Require Import ExploreCommit UCB UCBCounts UCBRegret StackRun StackRegret
+From Quince.Learning Require Import ExploreCommit UCB UCBCounts UCBRegret StackRegret
   UCBLocal UCBEntry.
 
 Local Open Scope hierarchy_scope.

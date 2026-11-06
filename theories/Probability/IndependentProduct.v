@@ -23,7 +23,7 @@ From Quince.Reals Require Import Axioms Ring Order Inequalities Abs MinMax Parts
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences LimitAlgebra.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal ExtendedSup
-  ExtendedSeries Measure LebesgueHalfLine MeasurableReal MeasurableExtended SimpleFunction
+  ExtendedSeries Measure MeasurableReal MeasurableExtended SimpleFunction
   SimpleApproximation
   SimpleIntegral SimpleStandard Integral IntegralAdditive IntegralScaling Integrable
   IntegralLinear IndicatorReal DominatedConvergence ExtendedLimits ExtendedToReal.

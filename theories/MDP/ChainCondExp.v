@@ -32,7 +32,7 @@ From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal
   IndicatorReal MeasurableSelect LpIntegrable LpSpace L2Hilbert L2Sub CondExpL2 CondExpPos CondExpPosExists
   CondExpSets.
 From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation Filtration FiniteSpace.
-From Quince.MDP Require Import Pmf PmfSelect FiniteSelect StationaryNorm ChainMixing ChainProcess
+From Quince.MDP Require Import Pmf PmfSelect StationaryNorm ChainMixing ChainProcess
   DvoretzkyL2.
 
 Local Open Scope hierarchy_scope.

@@ -46,7 +46,7 @@ From Quince.Reals Require Import Axioms Ring.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel MeasurableReal Integrable
   FiniteMeasure PiLambda SigmaGenerated MeasureUnique.
 From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation FiniteSelection
-  Independence IndependentComplements.
+  Independence.
 
 Local Open Scope hierarchy_scope.
 

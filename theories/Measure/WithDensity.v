@@ -33,7 +33,7 @@ From Quince.Measure Require Import ExtendedArith SigmaAlgebra MeasurableMap Bore
   FiniteMeasure ExtendedReal ExtendedSup ExtendedSeries ExtendedScaling Measure
   MeasurableReal MeasurableExtended SimpleFunction SimpleApproximation SimpleIntegral
   SimpleRep SimpleStandard Integral IntegralAdditive IntegralScaling Integrable
-  IndicatorReal LebesgueHalfLine ExtendedToReal.
+  IndicatorReal ExtendedToReal.
 
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.

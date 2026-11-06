@@ -25,9 +25,8 @@ From Quince.Combinatorics Require Import FiniteTypes ListSum FiniteSum
   FiniteSumRing.
 From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm.
 From Quince.Numbers Require Import Linarith.
-From Quince.Analysis Require Import VectorBounds.
 From Quince.Probability Require Import FiniteSpace.
-From Quince.MDP Require Import Pmf PmfExpectation PmfSelect LinearTDMean.
+From Quince.MDP Require Import Pmf PmfExpectation PmfSelect.
 
 Local Open Scope hierarchy_scope.
 

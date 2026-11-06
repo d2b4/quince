@@ -36,7 +36,7 @@ From Quince.Analysis Require Import Exp HoeffdingBound BoundedOscillation Bounde
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel SigmaGenerated SequenceSigma
   ProductSigma MeasurableReal MeasurableConst Integrable IntegralLinear DominatedConvergence.
 From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation MarkovIntegral
-  Independence IndependentSelection IndependentComplements Freezing SubGaussian DoobProcess
+  Independence IndependentSelection Freezing SubGaussian DoobProcess
   DoobMartingale.
 
 Local Open Scope hierarchy_scope.

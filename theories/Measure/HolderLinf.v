@@ -21,8 +21,7 @@ From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
 From Quince.Numbers Require Import Linarith.
-From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal ExtendedSeries Measure
-  LebesgueHalfLine MeasurableReal Integral IntegralScaling Integrable IntegralLinear LpIntegrable
+From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal ExtendedSeries Measure MeasurableReal Integral IntegralScaling Integrable IntegralLinear LpIntegrable
   AlmostEverywhere EssentialSup LinfIntegrable.
 From Stdlib Require Import Setoid Morphisms Ring Field.
 

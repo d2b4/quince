@@ -33,7 +33,7 @@ From Quince.Topology Require Import SupMetric.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel MeasurableReal.
 From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation Independence.
 From Quince.MDP Require Import Pmf PmfExpectation PmfVariance Mdp BellmanResidual BellmanOptimal
-  SampleComplexity SampleComplexityBernstein SampleComplexityBernsteinUnion OptimalSimulation OptimalVarianceBound
+  SampleComplexity SampleComplexityBernstein SampleComplexityBernsteinUnion OptimalSimulation
   OptimalTarget OptimalSampleComplexity RuleSimulation RuleDevUnion SampleBudgetQIterates
   GreedyQLoss RuleLossBound.
 Local Open Scope hierarchy_scope.

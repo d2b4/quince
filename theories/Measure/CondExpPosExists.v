@@ -38,7 +38,7 @@ From Quince.Measure Require Import ExtendedArith SigmaAlgebra MeasurableMap Bore
   SimpleFunction SimpleIntegral SimpleRep ExtendedScaling ExtendedToReal Integral
   IntegralAdditive IntegralScaling LpSums L2Inner Integrable IntegralLinear LpIntegrable
   IndicatorReal AlmostEverywhere IntegralAE CondExpSets IntegrableSets
-  DominatedConvergence LebesgueHalfLine SimpleApproximation CondExpL1Exists ExtendedSets.
+  DominatedConvergence SimpleApproximation CondExpL1Exists ExtendedSets.
 
 Local Open Scope hierarchy_scope.
 

@@ -41,7 +41,7 @@ From Quince.Combinatorics Require Import InfinitelyOften.
 From Quince.Measure Require Import ExtendedArith SigmaAlgebra MeasurableMap Borel
   ExtendedReal ExtendedSup ExtendedSupSet ExtendedSeries Measure MeasurableExtended
   Integral IntegralAdditive IntegralAE IntegralScaling Integrable IntegralLinear
-  AlmostEverywhere AELimit ExtendedLimits LebesgueHalfLine RealDense.
+  AlmostEverywhere AELimit ExtendedLimits RealDense.
 From Quince.Probability Require Import Filtration Martingale Upcrossings UpcrossingStates
   UpcrossingInequality Oscillation UpcrossingCount.
 
