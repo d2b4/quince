@@ -160,6 +160,10 @@ entry when the tool is fixed so that the trap is gone.
 
 ## Notations
 
+- 2026-11-05: `assert (oD : ...)` was a syntax error at `oD` in
+  `Differential/BoundaryAtlas` (`[term level 200] expected`), so some imported
+  notation makes it a token; the source of the token was not looked for. Renaming
+  the hypothesis (`oDm`) cleared it.
 - 2026-11-05: `o` is a token, HoTT's composition, so `fun o => ...` is a syntax error: "[open_binders]
   expected after 'fun'". Name the variable something else.
 - 2026-11-05: `oD` is a token, HoTT's `g oD f` for `composeD`, so `as oD` is
@@ -1300,6 +1304,10 @@ entry when the tool is fixed so that the trap is gone.
 
 ## Other tactics
 
+- 2026-11-05: `change (U x) in h` with `U : X -> HProp` fails with `Not a type`
+  (the conversion target is a coerced `HProp`), while `change (U x)` on the goal
+  works. Use `transport (fun u => U u) e h` or `Trunc_rec`, as
+  `Differential/BoundaryAtlas` does.
 - 2026-11-05: `strip_truncations` strips every truncated hypothesis, not only the one meant,
   including class instances such as `IsSecondCountable` and a hypothesis used later
   (`IsCompactlySupported`). The next lemma needing it fails with "depends on the variable ...

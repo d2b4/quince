@@ -292,6 +292,8 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Differential/HalfJacobian.v` | original over `HalfSpace`, `C1On` and `Analysis/VecChainRule`; `HasHalfJacobian`, `hashalfjacobian_unique`, `hashalfjacobian_of_smooth`, `hashalfjacobian_compose`; for Michor, 10.10 (p. 129), the Jacobian at a boundary point (2026-11-05) |
 | `theories/Differential/HalfAtlas.v` | original, the shape of `Differential/Chart` and `Atlas` over `HalfSpace`; `IsHalfChart`, `IsHalfAtlas`, the transitions, the half-space as a manifold with boundary (`ishalfatlas_model`); Michor, 10.8 (p. 128) (2026-11-05) |
 | `theories/Differential/HalfBoundary.v` | original over `HalfSpace`, `HalfAtlas` and `Analysis/Rolle`; `half_inverse_boundary`, `half_transition_boundary_iff`, `boundary_point`, `boundary_point_chart`; Michor, 10.8 (p. 128), by a local maximum and the chain rule where Michor cites the inverse function theorem (2026-11-05) |
+| `theories/Differential/BoundaryChart.v` | original over `HalfBoundary`, `Differential/VecPrepend` and `Topology/Subspace`; `fdrop`, `boundary_space`, `boundary_index`, `boundary_phi`, `boundary_psi`, `boundary_cod`, `ischart_boundary`; Michor, 10.8 (p. 128) (2026-11-05) |
+| `theories/Differential/BoundaryAtlas.v` | original over `BoundaryChart` and `Differential/SmoothLocal`; `issmoothatlas_boundary`, `ishausdorff_sub`, `issecondcountable_sub`, `ishausdorff_boundary`, `issecondcountable_boundary`; Michor, 10.8 (p. 128), which states it without proof (2026-11-05) |
 
 Notes:
 

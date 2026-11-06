@@ -1754,19 +1754,20 @@ Jacobian at a boundary point with top row `(λ, 0, …, 0)`, `λ > 0`, so
   point, and the agreement is on a ball, so `hashalfjacobian_compose` needs
   no open preimage.
 
-**Route (b).** Index by `{i : I & {x : {x : M & boundary_point … x} & Uc i x.1}}`,
-since `ψ'` lands in the subtype and needs a default value off its domain. On
-`fvec n`: `V' t := Vc i (fprepend 0 t)`, `φ' x q := φ i x.1 (fskip n fin_zero q)`,
-`ψ' t` by `ExcludedMiddle` on `V' t`, `ψ i (fprepend 0 t)` else the default. The
-topology is `Topology/Subspace.open_sub`. A transition is smooth by
-`issmoothmapon_local`: a local extension `F` at `(0, t)` restricts along
-`fprepend 0`, which is smooth.
+**Decisions (b).** `boundary_index` is `{i : I & {p : boundary_space & Uc i p.1}}`,
+since `ψ'` lands in the subtype and needs a value off its domain; a chart not
+meeting the boundary is not an index. `fdrop` and `fprepend 0` are the two
+coordinate changes (`BoundaryChart`).
 
 **Route (c).** At a boundary point the top row of the Jacobian is
 `(λ, 0, …, 0)`: for `j ≠ 0` the entry is a partial along the boundary of a
 function vanishing there; `λ ≥ 0` by a one-sided quotient, since `τ₀ ≤ 0` and
 `τ₀(y) = 0` going in direction `- e₀`. Then `LinearAlgebra/Adjugate.det_cofactor_row`
-gives `det J = λ det J'`.
+gives `det J = λ det J'`. State orientation by `HasHalfJacobian`: for every `J` at
+a point of the domain, `0 < det J`; `hashalfjacobian_of_smooth` gives one and
+`hashalfjacobian_unique` makes the choice harmless. `J'` is the boundary atlas's
+`transition_jacobian`, which `hashalfjacobian_unique` does not reach: it is a
+derivative on an open set of `Rⁿ`, so compare through `rpartial_of_deriv`.
 
 **Obstacle (c).** In dimension `1` Michor's statement needs care: `[0, 1]` has
 no atlas of charts into `x₀ ≤ 0` with positive Jacobians, since the two ends
