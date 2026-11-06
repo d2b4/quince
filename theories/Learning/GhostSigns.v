@@ -46,14 +46,6 @@ Local Open Scope hierarchy_scope.
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance measurable_ennreal.
 
-(** Sums that agree below [n]. *)
-Lemma sum_range_congr_lt (f g : nat -> R) (n : nat) (h : forall k, (k < n)%nat -> f k = g k)
-  : sum_range f n = sum_range g n.
-Proof.
-  induction n as [| n IH]; [reflexivity |]. cbn.
-  rewrite (IH (fun k l => h k (leq_succ_r l))), (h n (leq_refl _)). reflexivity.
-Qed.
-
 (** Sums of [f] and [g], equal off [k] and with [f k ≤ g k + 1]. *)
 Lemma sum_range_one_place (f g : nat -> R) (k : nat) (hfg : forall j, j <> k -> f j = g j)
   (hk : f k ≤ g k + 1) (n : nat)
@@ -207,7 +199,7 @@ Section Signs.
     assert (e : sum_range (fun k => loss i (y (swap_halves m s (m + k)%nat))) m
                 - sum_range (fun k => loss i (y (swap_halves m s k))) m
                 = sum_range (fun k => rsign (s k) * d k) m).
-    { rewrite <- sum_range_minus. apply sum_range_congr_lt. intros k lk.
+    { rewrite <- sum_range_minus. apply sum_range_ext. intros k lk.
       rewrite (swap_halves_lo m s k lk).
       assert (nk : ~ (m + k < m)%nat) by exact (not_lt_add m k).
       assert (lk' : (m + k < m + m)%nat) by exact (nat_add_l_strictly_monotone m lk).

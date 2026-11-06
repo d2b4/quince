@@ -63,7 +63,7 @@ Proof.
     assert (i1 : INR 1 = 1) by (change (1 + 0 = (1 : R)); ring_paths).
     rewrite i1, !Rpower_base_1. assert (e : 1 - 1 = (0 : R)) by ring_paths. rewrite e.
     assert (e' : 0 + 1 = 1 + / (s - 1) * 0) by ring_paths. rewrite e'. exact (Rle_refl _).
-  - unfold sum_range in *. rewrite fold_range_succ.
+  - rewrite sum_range_succ.
     pose proof (rpower_step_le s hs n). linarith.
 Qed.
 

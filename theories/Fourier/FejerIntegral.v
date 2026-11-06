@@ -43,7 +43,7 @@ Section Integrals.
   Proof.
     induction n as [| n IH].
     - refine (circle_const 0 @ _). cbn. ring_paths.
-    - rewrite sum_range_succ_r, <- IH.
+    - rewrite sum_range_succ, <- IH.
       pose proof (integrable_circle_continuous (fun x => sum_range (fun k => f k x) n)
                     (fun x => continuity_pt_sum_range f n x (fun k => h k x))).
       pose proof (integrable_circle_continuous (f n) (h n)).
@@ -67,8 +67,7 @@ Section Integrals.
     unfold u.
     rewrite (circle_sum_range (fun k y => cos (INR (S k) * y))
                (fun k x => continuity_pt_cos_freq _ x)).
-    rewrite (sum_range_congr_R _ (fun _ => 0) circle_cos_S).
-    rewrite sum_range_of_zero. field_lra.
+    rewrite (sum_range_zeros _ _ (fun k _ => circle_cos_S k)). field_lra.
   Qed.
 
   Theorem fejer_integral (N : nat) : integral circle_measure (fejer_kernel N) = 1.
@@ -82,7 +81,8 @@ Section Integrals.
               (fun x => / INR (S N) * sum_range (fun k => dirichlet k x) (S N)) = 1).
     rewrite (integral_scal circle_measure _ (fun x => sum_range (fun k => dirichlet k x) (S N))).
     rewrite (circle_sum_range dirichlet continuity_pt_dirichlet).
-    rewrite (sum_range_congr_R _ (fun _ => 1) dirichlet_integral), sum_range_one.
+    rewrite (sum_range_ext _ (fun _ => 1) _ (fun k _ => dirichlet_integral k)), sum_range_const,
+      <- INR_of_nat, Rmult_1_r.
     field_lra.
   Qed.
 

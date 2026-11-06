@@ -98,8 +98,7 @@ Section VecSum.
       = sum_range (fun m => sum_range (fun t => f m t) T) M.
   Proof.
     induction M as [|M IH].
-    - change (sum_range (fun _ => 0) T = 0). induction T as [|T IHT]; [reflexivity|].
-      change (sum_range (fun _ => 0) T + 0 = 0). rewrite IHT. ring_paths.
+    - exact (sum_range_zeros _ T (fun _ _ => idpath)).
     - change (sum_range (fun t => sum_range (fun m => f m t) M + f M t) T
               = sum_range (fun m => sum_range (fun t => f m t) T) M + sum_range (fun t => f M t) T).
       rewrite <- IH. apply sum_range_plus.

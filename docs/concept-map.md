@@ -1107,24 +1107,10 @@ are under [literature/](literature/README.md).
 
 ## Open foundation gaps, taken after defects and before new nodes
 
-**S26-2.** `FejerKernel` proves `sum_range` lemmas that `Hierarchy/RangeSum` has or nearly
-has. `sum_range_congr_R` is `fold_range_ext`, with the hypothesis on every `k`, and so is
-`Learning/GhostSigns.sum_range_congr_lt`, for `R` only. `sum_range_of_zero` is `sum_range_zeros`,
-and `Analysis/DiscreteGronwall` (line 124) and `DeepLearning/StageResidual` (line 101) prove it
-again inside proofs. `sum_range_one` is `sum_range_const` with `INR_of_nat`.
-`sum_range_succ_r`, which is `reflexivity`, is also `LinearAlgebra/Orthonormal`'s local
-`sum_succ`, and `Complex/CPolySum` and `CPowerDerivative` assert it inside proofs. What fixing
-it gains: one name each; `FejerIntegral`, `PartialSums` and `Parseval` use these, and (c) would
-too. Fix, in one batch: add
-`sum_range_succ` and `sum_range_ext` to `RangeSum` for any `A`, replace every copy above, delete
-them. `RangeSum` is low (S26-1's change to `Analysis/Continuity`, loaded by 998 files, took about 24
-minutes at `dune build -j3`, over three runs of the Bash limit), so build that way first; or, if
-`rewrite` accepts them, use `fold_range_succ` and `fold_range_ext` and leave `RangeSum` alone.
-
 **S26-3.** Three files over the line guideline split by subject, each along its own section
 headings. `PartialSums` (323 lines): the product sum `trig_kernel_sum`, the convolutions, and the
 mean as a polynomial with `pad_coef`, which `Parseval`'s `pad_coef_sum_ge` belongs beside.
-`FejerKernel` (313): closed forms; then non-negative, even, periodic, continuous. `TrigSystem`
+`FejerKernel` (290): closed forms; then non-negative, even, periodic, continuous. `TrigSystem`
 (277): the codes and functions; then orthonormality and the classes. What it costs: a later file
 loads all of one to use a part of it. Fix, in one batch: split the three, statements unchanged, and
 import the parts each file uses.

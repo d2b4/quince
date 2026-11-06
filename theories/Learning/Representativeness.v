@@ -98,7 +98,7 @@ Section Sequences.
   Proof.
     assert (e : forall i, seq_risk loss i m y = seq_risk loss i m y').
     { intros i. unfold seq_risk. apply (ap (fun s => s / INR m)).
-      exact (sum_range_congr_lt _ _ m (fun j l => ap (loss i) (h j l))). }
+      exact (sum_range_ext _ _ m (fun j l => ap (loss i) (h j l))). }
     unfold rep_of, rep_term. apply (ap (fun u => to_real (sup_seq u))). apply path_forall. intros i.
     rewrite (e i). reflexivity.
   Qed.

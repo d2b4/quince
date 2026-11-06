@@ -102,10 +102,7 @@ Lemma Cmod_sum_skip (g : nat -> C) (k n : nat) (l : (k < n)%nat)
 Proof.
   induction n as [| n IH].
   - destruct (not_lt_zero_r _ l).
-  - assert (E : sum_range g (S n) = sum_range g n + g n) by reflexivity.
-    assert (E' : sum_range (fun i => Cmod (g i)) (S n)
-                 = sum_range (fun i => Cmod (g i)) n + Cmod (g n)) by reflexivity.
-    rewrite E, E'.
+  - rewrite !sum_range_succ.
     destruct (leq_succ_dichotomy l) as [e | l'].
     + pose proof (Cmod_sum_range g n) as K.
       assert (kn : k = n) by exact (ap Nat.Core.nat_pred e).

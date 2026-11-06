@@ -56,7 +56,7 @@ Lemma cs_net_S (sigma f : R -> R) (a h : R) (n : nat) (w x : R)
   : cs_net sigma f a h (S n) w x
     = cs_net sigma f a h n w x
       + (f (unif_grid a h (S n)) - f (unif_grid a h n)) * sigma (w * (x - unif_grid a h (S n))).
-Proof. unfold cs_net, sum_range. rewrite fold_range_succ. ring_paths. Qed.
+Proof. unfold cs_net. rewrite sum_range_succ. ring_paths. Qed.
 
 Section Error.
 

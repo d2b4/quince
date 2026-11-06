@@ -103,7 +103,7 @@ Proof.
     - change (0 ≤ / eps * (Rpower (iter_ln k a) (- eps) - Rpower (iter_ln k (a + 0)) (- eps))).
       assert (e : a + 0 = a) by ring_paths. rewrite e.
       apply Rle_of_eq. ring_paths.
-    - unfold sum_range in *. rewrite fold_range_succ.
+    - rewrite sum_range_succ.
       assert (e : a + INR (S n) = (a + INR n) + 1)
         by (change (a + (1 + INR n) = a + INR n + 1); ring_paths).
       rewrite e.

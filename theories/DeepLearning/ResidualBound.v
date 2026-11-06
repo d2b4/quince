@@ -90,7 +90,7 @@ Section Residual.
   Proof.
     induction T as [|T IH].
     - change (dot (r 0%nat) (r 0%nat) = dot (r 0%nat) (r 0%nat) + 0 + 2 * 0). ring_paths.
-    - unfold sum_range in *. rewrite !fold_range_succ, (dot_sq_step (r T) (r (S T))), IH.
+    - rewrite !sum_range_succ, (dot_sq_step (r T) (r (S T))), IH.
       ring_paths.
   Qed.
 
@@ -223,9 +223,7 @@ Section Residual.
     - pose proof (INR_lt_inv _ _ h) as hT.
       pose proof (sum_range_le_length (fun k => dot (r k) (r k)) (fun k => dot_self_nonneg (r k))
                     (S T) t1 hT) as k.
-      unfold sum_range in k. rewrite fold_range_succ in k.
-      change (sum_range (fun k => dot (r k) (r k)) T + dot (r T) (r T)
-              ≤ sum_range (fun k => dot (r k) (r k)) t1) in k.
+      rewrite sum_range_succ in k.
       pose proof (sum_range_nonneg (fun k => dot (r k) (r k)) T (fun k _ => dot_self_nonneg (r k))).
       pose proof (residual_sq_le r' C0 F _ hinc' hin' hf' 0%nat) as k0.
       pose proof (dot_self_nonneg (r t1)).

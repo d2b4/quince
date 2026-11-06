@@ -39,23 +39,6 @@ Definition dirichlet (N : nat) (x : R) : R
 Definition fejer_kernel (N : nat) (x : R) : R
   := / INR (S N) * sum_range (fun k => dirichlet k x) (S N).
 
-Lemma sum_range_succ_r (f : nat -> R) (n : nat)
-  : sum_range f (S n) = sum_range f n + f n.
-Proof. reflexivity. Qed.
-
-Lemma sum_range_congr_R (f g : nat -> R) (e : forall k, f k = g k) (n : nat)
-  : sum_range f n = sum_range g n.
-Proof.
-  induction n as [| n IH]; [reflexivity |].
-  rewrite !sum_range_succ_r, IH, e. reflexivity.
-Qed.
-
-Lemma sum_range_of_zero (n : nat) : sum_range (fun _ : nat => 0 : R) n = 0.
-Proof.
-  induction n as [| n IH]; [reflexivity |].
-  rewrite sum_range_succ_r, IH. ring_paths.
-Qed.
-
 Section Kernels.
 
   Context `{ExcludedMiddle}.
@@ -80,7 +63,7 @@ Section Kernels.
     induction N as [| N IH].
     - assert (e : (INR 0%nat + / 2) * x = x / 2) by (cbn; ring_paths).
       rewrite e. cbn. ring_paths.
-    - rewrite sum_range_succ_r.
+    - rewrite sum_range_succ.
       pose proof (sin_cos_product (x / 2) (INR (S N) * x)) as p.
       assert (e1 : x / 2 + INR (S N) * x = (INR (S N) + / 2) * x) by ring_paths.
       assert (e2 : x / 2 - INR (S N) * x = - ((INR N + / 2) * x)) by (cbn; field_lra).
@@ -99,7 +82,7 @@ Section Kernels.
     induction n as [| n IH].
     - assert (e : INR 0%nat * x = 0) by (cbn; ring_paths).
       rewrite e, cos_0. cbn. ring_paths.
-    - rewrite sum_range_succ_r.
+    - rewrite sum_range_succ.
       pose proof (sin_sin_product (x / 2) ((INR n + / 2) * x)) as p.
       assert (e1 : x / 2 - (INR n + / 2) * x = - (INR n * x)) by ring_paths.
       assert (e2 : x / 2 + (INR n + / 2) * x = INR (S n) * x) by (cbn; field_lra).
@@ -128,7 +111,7 @@ Section Kernels.
     rewrite <- sin_half_sum.
     induction n as [| n IH].
     - cbn. ring_paths.
-    - rewrite !sum_range_succ_r, <- dirichlet_mul_sin.
+    - rewrite !sum_range_succ, <- dirichlet_mul_sin.
       assert (r : forall a b s : R,
                  2 * pi * (s * s) * (a + b) = 2 * pi * (s * s) * a + s * (2 * pi * s * b))
         by (intros; ring_paths).
@@ -167,12 +150,6 @@ Section Kernels.
                               | intros r; elim (hx (Req_paths _ _ r)) ].
   Qed.
 
-  Lemma sum_range_one (n : nat) : sum_range (fun _ => 1) n = INR n.
-  Proof.
-    induction n as [| n IH]; [reflexivity |].
-    rewrite sum_range_succ_r, IH. cbn. ring_paths.
-  Qed.
-
   Lemma sin_cos_INR_of_zero (x : R) (hx : sin (x / 2) = 0) (k : nat)
     : (sin (INR k * x) = 0) * (cos (INR k * x) = 1).
   Proof.
@@ -196,8 +173,8 @@ Section Kernels.
     : dirichlet N x = / (2 * pi) * (1 + 2 * INR N).
   Proof.
     unfold dirichlet.
-    rewrite (sum_range_congr_R _ (fun _ => 1) (fun k => snd (sin_cos_INR_of_zero x hx (S k)))).
-    rewrite sum_range_one. reflexivity.
+    rewrite (sum_range_ext _ (fun _ => 1) _ (fun k _ => snd (sin_cos_INR_of_zero x hx (S k)))).
+    rewrite sum_range_const, <- INR_of_nat, Rmult_1_r. reflexivity.
   Qed.
 
   Lemma sum_dirichlet_of_zero (x : R) (hx : sin (x / 2) = 0) (n : nat)
@@ -205,7 +182,7 @@ Section Kernels.
   Proof.
     induction n as [| n IH].
     - cbn. ring_paths.
-    - rewrite sum_range_succ_r, IH, (dirichlet_of_zero x hx). cbn. ring_paths.
+    - rewrite sum_range_succ, IH, (dirichlet_of_zero x hx). cbn. ring_paths.
   Qed.
 
   Theorem fejer_of_zero (N : nat) (x : R) (hx : sin (x / 2) = 0)
@@ -251,14 +228,14 @@ Section Kernels.
 
   Lemma dirichlet_even (N : nat) (x : R) : dirichlet N (- x) = dirichlet N x.
   Proof.
-    unfold dirichlet. do 3 apply ap. apply sum_range_congr_R. intros k.
+    unfold dirichlet. do 3 apply ap. apply sum_range_ext. intros k _.
     assert (e : INR (S k) * - x = - (INR (S k) * x)) by ring_paths.
     rewrite e. exact (snd (sin_cos_neg _)).
   Qed.
 
   Theorem fejer_even (N : nat) (x : R) : fejer_kernel N (- x) = fejer_kernel N x.
   Proof.
-    unfold fejer_kernel. apply ap. apply sum_range_congr_R. intros k. exact (dirichlet_even k x).
+    unfold fejer_kernel. apply ap. apply sum_range_ext. intros k _. exact (dirichlet_even k x).
   Qed.
 
   Lemma cos_add_INR_two_pi (k : nat) (y : R) : cos (y + INR k * (2 * pi)) = cos y.
@@ -271,14 +248,14 @@ Section Kernels.
 
   Lemma dirichlet_periodic (N : nat) (x : R) : dirichlet N (x + 2 * pi) = dirichlet N x.
   Proof.
-    unfold dirichlet. do 3 apply ap. apply sum_range_congr_R. intros k.
+    unfold dirichlet. do 3 apply ap. apply sum_range_ext. intros k _.
     assert (e : INR (S k) * (x + 2 * pi) = INR (S k) * x + INR (S k) * (2 * pi)) by ring_paths.
     rewrite e. exact (cos_add_INR_two_pi _ _).
   Qed.
 
   Theorem fejer_periodic (N : nat) (x : R) : fejer_kernel N (x + 2 * pi) = fejer_kernel N x.
   Proof.
-    unfold fejer_kernel. apply ap. apply sum_range_congr_R. intros k. exact (dirichlet_periodic k x).
+    unfold fejer_kernel. apply ap. apply sum_range_ext. intros k _. exact (dirichlet_periodic k x).
   Qed.
 
 End Kernels.

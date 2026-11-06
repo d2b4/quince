@@ -82,8 +82,8 @@ Section Kernel.
       pose proof (inv_sqrt_mul (2 * pi) two_pi_pos) as q.
       refine (_ @ ap (fun u => u * 1) q @ _); ring_paths.
     - change (S N + S N)%nat with (S (N + S N))%nat. rewrite nat_add_succ_r.
-      rewrite sum_range_succ_r, sum_range_succ_r, IH, trig_odd, trig_odd, trig_even_succ, trig_even_succ.
-      unfold dirichlet at 1 2. rewrite sum_range_succ_r, cos_freq_difference.
+      rewrite sum_range_succ, sum_range_succ, IH, trig_odd, trig_odd, trig_even_succ, trig_even_succ.
+      unfold dirichlet at 1 2. rewrite sum_range_succ, cos_freq_difference.
       pose proof (inv_sqrt_mul pi hpi) as q.
       generalize (sum_range (fun k => cos (INR (S k) * (x - t))) N),
         (sin (INR (S N) * t)), (sin (INR (S N) * x)),
@@ -154,7 +154,7 @@ Section Convolution.
     - assert (e : (fun t => f t * sum_range (fun n => trig n t * trig n x) 0%nat) = (fun _ => 0)).
       { apply path_forall. intros t. cbn. ring_paths. }
       rewrite e, (circle_const 0). cbn. ring_paths.
-    - rewrite sum_range_succ_r, IH.
+    - rewrite sum_range_succ, IH.
       assert (cs : forall t, continuity_pt (fun y => f y * sum_range (fun n => trig n y * trig n x) M) t).
       { intros t. apply continuity_pt_mult; [exact (hf t) |].
         apply (continuity_pt_sum_range (fun n y => trig n y * trig n x)). intros k. exact (c k t). }
@@ -165,7 +165,7 @@ Section Convolution.
       assert (e : (fun t => f t * sum_range (fun n => trig n t * trig n x) (S M))
                   = (fun t => f t * sum_range (fun n => trig n t * trig n x) M
                               + f t * (trig M t * trig M x))).
-      { apply path_forall. intros t. rewrite sum_range_succ_r. ring_paths. }
+      { apply path_forall. intros t. rewrite sum_range_succ. ring_paths. }
       rewrite e, (integral_plus circle_measure _ _).
       apply ap.
       assert (cm : forall t, continuity_pt (fun y => f y * trig M y) t).
@@ -205,7 +205,7 @@ Section Convolution.
     { intros k t. exact (continuity_pt_mult _ _ t (continuity_pt_dirichlet k t)
                            (continuity_pt_reflect f hf x t)). }
     unfold fejer_mean.
-    rewrite (sum_range_congr_R _ _ (fun k => fourier_partial_circle k x)).
+    rewrite (sum_range_ext _ _ _ (fun k _ => fourier_partial_circle k x)).
     rewrite <- (circle_sum_range (fun k y => dirichlet k y * f (x - y)) c).
     assert (m : IsMeasurableMap (fun t => sum_range (fun k => dirichlet k t * f (x - t)) (S N))).
     { exact (measurable_of_continuity_pt _
@@ -259,7 +259,7 @@ Lemma pad_coef_sum (a t : nat -> R) (M K : nat) (hK : (K <= M)%nat)
   : sum_range (fun n => pad_coef a M n * t n) K = sum_range (fun n => a n * t n) K.
 Proof.
   induction K as [| K IH]; [reflexivity |].
-  rewrite !sum_range_succ_r, (IH (leq_trans (leq_succ_r (leq_refl K)) hK)), (pad_coef_lt a M K hK).
+  rewrite !sum_range_succ, (IH (leq_trans (leq_succ_r (leq_refl K)) hK)), (pad_coef_lt a M K hK).
   reflexivity.
 Qed.
 
@@ -276,7 +276,7 @@ Section Polynomial.
       change (0 + (0 + fourier_coef f 0 * trig 0 x) = 0 + fourier_coef f 0 * trig 0 x).
       ring_paths.
     - exists (fun n => pad_coef a (S (N + N))%nat n + fourier_coef f n). intros x.
-      rewrite sum_range_succ_r, IH.
+      rewrite sum_range_succ, IH.
       unfold fourier_partial at 1.
       change (S (S N + S N))%nat with (S (S (N + S N)))%nat. rewrite nat_add_succ_r.
       assert (e : (fun n => (pad_coef a (S (N + N))%nat n + fourier_coef f n) * trig n x)
@@ -284,8 +284,8 @@ Section Polynomial.
                               + fourier_coef f n * trig n x)).
       { apply path_forall. intros n. ring_paths. }
       rewrite e, sum_range_plus. apply (ap (fun u => u + _)).
-      rewrite (sum_range_succ_r (fun n => pad_coef a (S (N + N))%nat n * trig n x) (S (S (N + N)))),
-        (sum_range_succ_r (fun n => pad_coef a (S (N + N))%nat n * trig n x) (S (N + N))),
+      rewrite (sum_range_succ (fun n => pad_coef a (S (N + N))%nat n * trig n x) (S (S (N + N)))),
+        (sum_range_succ (fun n => pad_coef a (S (N + N))%nat n * trig n x) (S (N + N))),
         (pad_coef_sum a (fun n => trig n x) _ _ (leq_refl _)),
         (pad_coef_ge a _ (S (N + N))%nat (leq_refl _)),
         (pad_coef_ge a _ (S (S (N + N)))%nat (leq_succ_r (leq_refl _))).
@@ -299,7 +299,7 @@ Section Polynomial.
     destruct (sum_partial_trig f N) as [a e].
     exists (fun n => / INR (S N) * a n). intros x.
     unfold fejer_mean. rewrite (e x), sum_range_mult_l.
-    apply sum_range_congr_R. intros n. ring_paths.
+    apply sum_range_ext. intros n _. ring_paths.
   Qed.
 
 End Polynomial.

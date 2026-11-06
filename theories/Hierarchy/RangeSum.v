@@ -58,6 +58,17 @@ Proof.
   - exact (ap011 op (IH (fun i p => h i (leq_succ_r p))) (h n (leq_refl _))).
 Qed.
 
+(** The last two laws named for [sum_range]: [rewrite] does not see
+    through [sum_range] to [fold_range]. *)
+Definition sum_range_succ {A : Type} `{Plus A, Zero A} (f : nat -> A) (n : nat)
+  : sum_range f (S n) = sum_range f n + f n
+  := idpath.
+
+Definition sum_range_ext {A : Type} `{Plus A, Zero A} (f g : nat -> A) (n : nat)
+  (h : forall i, (i < n)%nat -> f i = g i)
+  : sum_range f n = sum_range g n
+  := fold_range_ext plus zero f g n h.
+
 (** A map carrying [unit] to [unit'] and [op] to [op'] carries a fold
     to the fold of its images, as Mathlib's [map_sum] and [map_prod]. *)
 Lemma fold_range_hom {A B : Type} (op : A -> A -> A) (unit : A) (op' : B -> B -> B) (unit' : B)

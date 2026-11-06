@@ -231,7 +231,7 @@ Section Descent.
         apply Rmult_le_compat_l; [exact (Rlt_le_incl _ _ (Rmult_lt_0_compat _ _ Rlt_0_2 a0))|].
         exact (p_series_le _ (hS0 si) T).
     - induction T as [|T IH]; [reflexivity|].
-      unfold sum_range in *. rewrite fold_range_succ, IH. ring_paths.
+      rewrite !sum_range_succ, IH. ring_paths.
     - intros f g. unfold sum_range. apply fold_range_op.
   Qed.
 

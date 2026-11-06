@@ -70,9 +70,6 @@ Section Orthonormal.
     - exact (inner_plus_r ip _ _ _ @ ap011 plus IH (inner_scalar_r ip _ _ _)).
   Qed.
 
-  Local Lemma sum_succ (f : nat -> F) (n : nat) : sum_range f (S n) = sum_range f n + f n.
-  Proof. reflexivity. Qed.
-
   Lemma sum_square_sub (c a : nat -> F) (n : nat)
     : sum_range (fun k => (c k - a k) * (c k - a k)) n
       = sum_range (fun k => c k * c k) n
@@ -81,7 +78,7 @@ Section Orthonormal.
   Proof.
     induction n as [| n IH].
     - cbn. cring_paths.
-    - rewrite !sum_succ, IH. cring_paths.
+    - rewrite !sum_range_succ, IH. cring_paths.
   Qed.
 
   Context (e : nat -> V) (he : orthonormal e).
@@ -102,7 +99,7 @@ Section Orthonormal.
     induction n as [| n IH].
     - exact (inner_zero_r ip 0).
     - change (ortho_combo e a (S n)) with (plus (ortho_combo e a n) (scalar (a n) (e n))).
-      rewrite sum_succ, <- IH.
+      rewrite sum_range_succ, <- IH.
       rewrite (inner_plus_l ip), !(inner_plus_r ip), !(inner_scalar_l ip), !(inner_scalar_r ip).
       rewrite (inner_sym ip (ortho_combo e a n) (e n)), inner_basis_combo, (he n n).
       destruct (dec (n = n)) as [_ | ne].

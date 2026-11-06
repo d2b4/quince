@@ -59,8 +59,7 @@ Section Gronwall.
       rewrite exp_0.
       assert (e : 1 * (phi 0%nat * phi 0%nat + 0) = phi 0%nat * phi 0%nat) by ring_paths.
       rewrite e. apply Rle_refl.
-    - unfold sum_range in *. rewrite !fold_range_succ.
-      fold (sum_range h T) (sum_range (fun t => z t + h t) T) in *.
+    - rewrite !sum_range_succ.
       rewrite exp_plus.
       set (E := exp (sum_range h T)) in *.
       set (B := phi 0%nat * phi 0%nat + sum_range (fun t => z t + h t) T) in *.
@@ -121,11 +120,8 @@ End Gronwall.
 Example discrete_gronwall_const (T : nat)
   : (1 : R) * 1 ≤ exp 0 * (1 * 1 + 0 + sum_range (fun _ : nat => (0 : R)) T).
 Proof.
-  assert (s0 : forall n, sum_range (fun _ : nat => (0 : R)) n = 0).
-  { intro n. induction n as [|n IH]; [reflexivity|].
-    unfold sum_range in *. rewrite fold_range_succ, IH. ring_paths. }
   refine (discrete_gronwall (fun _ => 1) (fun _ => 0) (fun _ => 0)
             (fun _ => Rle_refl _) (fun _ => Rle_refl _) _ 0 _ T).
   - intro t. apply Rle_of_eq. ring_paths.
-  - intro n. rewrite s0. apply Rle_refl.
+  - intro n. rewrite (sum_range_zeros _ n (fun _ _ => idpath)). apply Rle_refl.
 Qed.

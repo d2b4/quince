@@ -138,13 +138,12 @@ Proof.
     refine (Rle_trans _ _ _ (Cmod_triangle _ _) _).
     rewrite Cmod_mult.
     set (G := fun n => Cmod (C_ps_term (C_ps_deriv_coef (C_ps_deriv_coef a)) (C_of_R rho) n)) in *.
-    assert (es : sum_range G (S N) = sum_range G N + G N) by reflexivity.
     assert (eG : G N = INR (S N) * ((1 + INR (S N)) * Cmod (a (S (S N)))) * pow rho N).
     { unfold G, C_ps_term.
       rewrite Cmod_mult, Cmod_npow, Cmod_C_of_R, (Rabs_pos_eq _ rho0), Cmod_ps_deriv_coef,
         Cmod_ps_deriv_coef.
       reflexivity. }
-    rewrite es, eG.
+    rewrite sum_range_succ, eG.
     pose proof (Rmult_le_compat_l _ _ _ (Cmod_nonneg (a (S (S N))))
                   (C_pow_rem_bound w h rho hw hwh N)) as A.
     pose proof (Rlt_le_incl _ _ (INR_S_pos N)) as m0.

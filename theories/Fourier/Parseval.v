@@ -46,7 +46,7 @@ Lemma pad_coef_sum_ge (a t : nat -> R) (N M : nat) (h : (N <= M)%nat)
 Proof.
   induction h as [| M h IH].
   - exact (pad_coef_sum a t N N (leq_refl N)).
-  - rewrite sum_range_succ_r, IH, (pad_coef_ge a N M h). ring_paths.
+  - rewrite sum_range_succ, IH, (pad_coef_ge a N M h). ring_paths.
 Qed.
 
 Section Parseval.
