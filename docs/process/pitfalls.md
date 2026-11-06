@@ -859,6 +859,10 @@ one section by these rules ([reviewing.md](reviewing.md)).
 - `nat_cring` proves an identity of naturals from `+`, `*`, `S` and
   numerals; the summands must be `nat_add`, `nat_mul` (`%nat`), not
   hierarchy `+` on `nat` (2026-10-22).
+- `rewrite (integral_scal mu c)` or `rewrite (integral_plus mu)` leaves the
+  `IsMeasurableMap` and `IsIntegrable` arguments as goals after the main one, though the
+  hypotheses are in context: close them by number, `2: exact m.`, before the next tactic
+  (2026-11-06).
 
 ## Other tactics: arguments, names and unification
 

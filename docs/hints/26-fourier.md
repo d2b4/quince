@@ -36,98 +36,60 @@ the constant `trig 0` is `/ sqrt (2 * pi) * cos (INR 0 * x)`. Where a hint below
 "(b)'s", it means `Fourier/KernelProduct`, `PartialSums`, `MeanPolynomial`, `Periodic` and `Fejer`, with density from
 section 13's `Measure/ContinuousDense` (`continuous_dense_lp`, `continuous_dense_lp_interval`).
 
-## Fourier series (c)
+## Fourier series (c2)
 
-**Statements.** Lebl, section 11.8.5 (p. 202): Theorem 11.8.10, for
-`2π`-periodic `f` Riemann integrable on `[−π, π]` with
-`|f(x + t) − f(x)| ≤ M |t|` for `|t| < δ`, `s_N(f; x) → f(x)`;
-Corollary 11.8.11, the same when `f` is continuous and piecewise
-continuously differentiable on `[x − δ, x + δ]`. The proof (pp. 202–203)
-writes `s_N(f; x) − f(x)` against the Dirichlet kernel, splits
-`sin ((N + 1/2) t)`, and applies Bessel to two bounded functions.
-Stein and Shakarchi, *Fourier Analysis*, chapter 2, which the row
-cites, is closed and was not read.
+Fourier series (c1) landed on 2026-11-06, in `Fourier/DirichletQuotient` and `Pointwise`, for a continuous `f`. This
+row asks less of `f` away from `x`, as Lebl's statements do, and adds the limit at a jump.
+
+**Statements.** Lebl, section 11.8.5 (p. 202): Theorem 11.8.10, for `2π`-periodic `f` Riemann
+integrable on `[−π, π]` with `|f(x + t) − f(x)| ≤ M |t|` for `|t| < δ`, `s_N(f; x) → f(x)`;
+Corollary 11.8.11, the same when `f` is continuous piecewise smooth on `[x − δ, x + δ]`. Here
+`f` is integrable on the circle, which covers Lebl's hypothesis only where a Riemann integrable
+function is shown integrable for `circle_measure`. The limit at a jump is stated in no text read
+here; Stein and Shakarchi, *Fourier Analysis*, chapter 2, which the row cites, is closed and was
+not read.
 
 **Route.**
 
-1. `∫_{-π}^{π} D_N = 1`, from (a)'s integrals.
-2. `S_N f(x) − f(x) = ∫ D_N(t) (f(x − t) − f(x)) dt`, by (b)'s
-   `fourier_partial_dirichlet` and step 1.
-3. Split: where `sin (t/2) ≠ 0`,
-   `2π D_N(t) (f(x−t) − f(x)) = q(t) sin (N t) + (f(x−t) − f(x)) cos (N t)`
-   with `q(t) = (f(x−t) − f(x)) cos (t/2) / sin (t/2)`; the point `t = 0`
-   is null.
-4. `q` is bounded on `[−π, π]`: near `0` by the Lipschitz bound and
-   `sin u ≥ u − u³/6 ≥ u/2` for small `u ≥ 0` (`sin_ge_cubic`), elsewhere
-   by continuity, since `sin (t/2)` vanishes on `[−π, π]` only at `0`.
-5. Both integrals are multiples of Fourier coefficients of bounded
-   measurable functions, which tend to `0` by (a)'s
-   `riemann_lebesgue_l2`.
-6. The corollary: a derivative bounded by `B` on each side of `x`, with
-   continuity at `x`, gives the Lipschitz bound by the mean value
-   theorem on each side.
+1. `circle_reflect_integrable`: for a periodic integrable `g`, the substitution `t ↦ x − t` on
+   the circle, from `integral_reflect`, `integral_translate` and a split of the interval at a
+   period. `PartialSums.circle_reflect` has it only for continuous `g`, through Riemann integrals.
+2. `fourier_partial_circle_integrable`: `PartialSums.circle_partial`, `circle_kernel` and
+   `fourier_partial_circle` again, over step 1.
+3. `dirichlet_tail` needs `g` and `dirichlet_quotient g` integrable, and `g` zero where
+   `sin (t / 2)` is. `Pointwise.gap_of_sin_half_zero` gives the zeros. The quotient is now bounded
+   only on the circle: `dirichlet_quotient_le` gives `6 |M|` for `|t| < d` and at most
+   `(6 / d) |g t|` elsewhere on `[−π, π]`, so it is dominated by an integrable function there. Move
+   from `integrable_dominated` on all of `R` to the circle with `integrable_with_density`.
+4. The jump: `D_N` is even, so `s_N(f; x) − (a + b) / 2 = ∫ D_N(t) g(t) dt` with
+   `g(t) = (f(x − t) + f(x + t) − a − b) / 2`. This `g` need not vanish at the multiples of `2π`,
+   so change it there, on a null set, before `dirichlet_tail` applies.
 
 **Lemmas in build order.**
 
 ```coq
-(* Fourier/Dirichlet; over `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} *)
-Lemma dirichlet_integral (N : nat) (pr : Riemann_integrable (dirichlet N) (- pi) pi)
-  : RiemannInt (dirichlet N) (- pi) pi pr = 1.
-
-(* with (f : R -> R) (hf : forall x, continuity_pt f x) (hp : periodic f) (x : R) *)
-Definition dirichlet_quotient (t : R) : R := (f (x - t) - f x) * cos (t / 2) / sin (t / 2).
-Lemma dirichlet_split (N : nat) (t : R) (ht : sin (t / 2) <> 0)
-  : 2 * pi * (dirichlet N t * (f (x - t) - f x))
-    = dirichlet_quotient t * sin (INR N * t) + (f (x - t) - f x) * cos (INR N * t).
-Lemma dirichlet_quotient_bounded (d M : R) (hd : 0 < d)
-  (hL : forall t, Rabs t < d -> Rabs (f (x + t) - f x) ≤ M * Rabs t)
-  : merely {B : R & forall t, - pi ≤ t -> t ≤ pi -> Rabs (dirichlet_quotient t) ≤ B}.
-Theorem fourier_pointwise_lipschitz (d M : R) (hd : 0 < d)
+(* over `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} *)
+Lemma circle_reflect_integrable (g : R -> R) `{!IsIntegrable circle_measure g} (hp : periodic g) (x : R)
+  : prod (IsIntegrable circle_measure (fun t => g (x - t)))
+      (integral circle_measure (fun t => g (x - t)) = integral circle_measure g).
+Lemma fourier_partial_circle_integrable (f : R -> R) `{!IsIntegrable circle_measure f}
+  (hp : periodic f) (N : nat) (x : R)
+  : fourier_partial f N x = integral circle_measure (fun t => dirichlet N t * f (x - t)).
+Theorem fourier_pointwise_integrable (f : R -> R) `{!IsIntegrable circle_measure f}
+  (hp : periodic f) (x d M : R) (hd : 0 < d)
   (hL : forall t, Rabs t < d -> Rabs (f (x + t) - f x) ≤ M * Rabs t)
   : Un_cv (fun N => fourier_partial f N x) (f x).
-Corollary fourier_pointwise_piecewise_C1 (d B : R) (hd : 0 < d)
-  (hl : forall t, x - d < t -> t < x -> {l : R & prod (derivable_pt_lim f t l) (Rabs l ≤ B)})
-  (hr : forall t, x < t -> t < x + d -> {l : R & prod (derivable_pt_lim f t l) (Rabs l ≤ B)})
-  : Un_cv (fun N => fourier_partial f N x) (f x).
+Theorem fourier_pointwise_jump (f : R -> R) `{!IsIntegrable circle_measure f}
+  (hp : periodic f) (x a b d M : R) (hd : 0 < d)
+  (hr : forall t, 0 < t -> t < d -> Rabs (f (x + t) - a) ≤ M * t)
+  (hl : forall t, 0 < t -> t < d -> Rabs (f (x - t) - b) ≤ M * t)
+  : Un_cv (fun N => fourier_partial f N x) ((a + b) / 2).
 ```
 
-**Already in Quince.**
+**Split.** One batch; the jump can follow as its own if step 1 takes the room.
 
-- (b)'s `dirichlet`, `fourier_partial_dirichlet`; (a)'s
-  `riemann_lebesgue_l2`, `trig`, `integral_circle_continuous`.
-- `MeanValue.MVT` for step 6; `CosZero.sin_ge_cubic` for the lower
-  bound on `sin (t/2)`.
-- `LebesgueBorel.lebesgue_point` for the null point;
-  `MeasurableLimit` for `q`'s measurability (below).
-
-**Obstacles.**
-
-- Hypothesis strength: the statements take `f` continuous everywhere,
-  stronger than Lebl's Riemann integrability, so that step 2 can use the
-  Riemann substitution. For `f ∈ L¹` the substitution `t ↦ x − t` on the
-  circle needs the translation invariance proposed in the transform's
-  hint; that generalisation can follow it.
-- Scope: Lebl's corollary is for continuous piecewise `C¹` functions.
-  If the row means piecewise `C¹` with jumps, the limit is the mean of
-  the one-sided limits, a further lemma that no text read here states
-  for the partial sums; Stein and Shakarchi was not read. The Isabelle
-  entry has the one-sided-derivative form at a point of continuity
-  (`bi_differentiable_Fourier_convergence_periodic`) and, for Fejér
-  means only, the mean of the one-sided limits at a jump
-  (`Fourier_Fejer_Cesaro_summable`).
-- `q` divides by `sin (t/2)`, and Quince has no Borel measurability of
-  `/` (searched `Measure/MeasurableReal`). Suggested here: `q` is the
-  pointwise limit of the continuous
-  `(f(x−t) − f(x)) cos (t/2) sin (t/2) / (sin² (t/2) + 1/(n+1))`, so
-  `MeasurableLimit` gives it; at `t = 0` both sides are `0` since
-  `/ 0 = 0`.
-
-**Split.** One batch, after (b2).
-
-**Checked against.** Lebl, section 11.8.5, pp. 202–203 (text; p. 202
-rendered); the Isabelle entry's `Lipschitz_Fourier_convergence_periodic`
-(source); Stein and Shakarchi not read; the statements typechecked at
-`05b6a89`.
+**Checked against.** Lebl, section 11.8.5, p. 202 (rendered), and p. 203 (text); the statements
+typechecked at `e2bb79af`. The jump's route is suggested here, not taken from a text.
 
 ## Fourier transform (a)
 
