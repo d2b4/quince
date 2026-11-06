@@ -54,31 +54,27 @@ one section by these rules ([reviewing.md](reviewing.md)).
 
 ## ring_paths and field_paths
 
-- 2026-11-06: `cring_paths` failing with two different atom lists when a term is a `pose`d local: the name is one atom and its body others, so `unfold` the name first (`CWinding.winding_halve`).
-- `cring_paths` failing at `vm_compute` with two different atom lists after `rewrite Csum_S` or `Csum_0`: the summand is left as a beta-redex, `(fun n => ...) N`, which reifies as one atom. `cbn beta` first (2026-11-05).
-- `field_lra` by `assert ... by field_lra`, "Proof is not complete", on
-  `eps / 2 * m * / m = eps / 2` with `0 < m` in context: state the identity
-  over variables, `forall k m : R, 0 < m -> k * m * / m = k`, and apply it. A
-  hypothesis `h <> 0` is `neq_not_Req _ _ h` for `field_paths` (2026-11-05).
+- `cring_paths` failing at `vm_compute` with two different atom lists: a
+  term that one side hides as one atom. After `rewrite Csum_S` or `Csum_0`
+  the summand is a beta-redex, `(fun n => ...) N`: `cbn beta` first. A
+  `pose`d local is one atom and its body others: `unfold` the name first
+  (2026-11-06).
 - `ring_paths`, "not a valid ring equation", on a side that only reduces to
   a ring term: `sum_fin 0 _`, `scalar r x` at `Scalar R R`, a module
   operation on `fvec` as in `(y + scalar t (fbasis 1 i)) j`, the vector sums
   `cbn` leaves in `ffnet_eval`. `cbn` and `unfold scalar` do not help.
-  `change` the goal to the written form (`0`, `r * x`, `y j + t * 1`)
-  (2026-11-05).
+  `change` the goal to the written form (`0`, `r * x`, `y j + t * 1`). A
+  `1 * X.1 f` from a projection such as `fst X.2 f g 1 1` wants `rewrite
+  !Rmult_1_l`; `U i k` for `U` a `matrix (R := R)`, `linarith` (2026-11-05).
 - `ring_paths`, "not a valid ring equation", when two factors are
   convertible but not syntactically equal: a hidden `inr` type argument `Fin
   (nat_add l k)` against `Fin (l + k)`, or a `set` variable against its
   body. State the regrouping as a lemma over variables, proved by
   `ring_paths`, and close with `exact (lemma _ _ _ _ _)`, which unifies up
   to conversion (2026-11-05).
-- `ring_paths`, "not a valid ring equation", on `1 * X.1 f + 1 * X.1 g = X.1
-  f + X.1 g` with the products from a projection such as `fst X.2 f g 1 1`:
-  `rewrite !Rmult_1_l` (2026-11-05).
 - `ring_paths`, "not a valid ring equation", on `pow x (S n)` for a variable
   `n`: `rewrite pow_S` first. On an equation needing `2 * / 2 = 1`, as `3 *
-  e / 2 = e / 2 + e`: `field_paths`. On terms with `U i k` for `U` a `matrix
-  (R := R)`: `linarith` proved the equation (2026-10-24).
+  e / 2 = e / 2 + e`: `field_paths` (2026-10-24).
 - `ring_paths`, `field_paths`, `rewrite` ("Found no subterm"), `refine`,
   `reflexivity`, `fsum_ext` ("Unable to unify"), on sums that print alike:
   `fsum` carries different `IsCommutativeMonoid` instance terms, as through
@@ -92,6 +88,10 @@ one section by these rules ([reviewing.md](reviewing.md)).
   definitions: `#[local] Hint Extern 0 (@IsCommutativeMonoid R _ _) => exact
   (@iscommutativemonoid_isabgroup R _ _ _ ring_plus_group) :
   typeclass_instances.` (2026-11-05).
+- `field_lra` by `assert ... by field_lra`, "Proof is not complete", on
+  `eps / 2 * m * / m = eps / 2` with `0 < m` in context: state the identity
+  over variables, `forall k m : R, 0 < m -> k * m * / m = k`, and apply it
+  (2026-11-05).
 - `field_paths` side goals `Logic.not (Req x 0)` come in its own normal
   form, in any order inside nested `Logic.and`s: `R1` for `1`, `2` as `Rplus
   R1 R1`, `3` as `Rplus R1 (Rplus R1 R1)`, `2 * 3 * 4` as `2 * (2 * (2 *
@@ -100,14 +100,10 @@ one section by these rules ([reviewing.md](reviewing.md)).
   as `1`. Close with `apply Rlt_Req_neq'` and a positivity fact in that
   shape: `exact (ltac:(linarith) : 0 < 1 + G x0)`, `change (0 < (3 : R));
   linarith`, `exact (Rlt_Req_neq' _ Rlt_0_2)`; `R1 ≠ 0` is `Req_1_neq_0`,
-  and a path `x <> 0` converts by `Reciprocal.neq_not_Req` (2026-10-31).
+  and a path `h : x <> 0` converts by `Reciprocal.neq_not_Req` (2026-11-05).
 - `ring_paths` or `field_paths` not finishing within 60 s at numerals such
   as `1600` and `40`, in a proof that took under a second at `100` and `10`:
   keep numerals small and scale afterwards (2026-10-24).
-- `pose proof` then "Unable to unify" against a smooth function `(F; h)`: a
-  proof made by `pose proof` is opaque, so the pair built from it is not
-  convertible to the one in the statement. Bind such proofs with `set`
-  (2026-11-05).
 
 ## Notations
 
@@ -848,6 +844,10 @@ one section by these rules ([reviewing.md](reviewing.md)).
 
 ## Other tactics: arguments, names and unification
 
+- `pose proof` then "Unable to unify" against a smooth function `(F; h)`: a
+  proof made by `pose proof` is opaque, so the pair built from it is not
+  convertible to the one in the statement. Bind such proofs with `set`
+  (2026-11-05).
 - `Section Theorem.`, "Syntax error: [identref] expected after 'Section'": the
   name is a keyword, as `Lemma` is. Name it `Main`. (2026-11-06)
 

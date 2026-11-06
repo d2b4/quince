@@ -1113,4 +1113,27 @@ None open.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-None open.
+S2-15, found by the review of section 9 (2026-11-06): a default instance that
+disagrees with the lemmas it meets. Over `R`, `Reals/Axioms`' last-resort `Hint
+Extern 100` for `IsCommutativeMonoid (A := R) plus zero` gives
+`semiring_plus_monoid (IsSemiRing := issemiring_isring)`, while
+`Combinatorics/FiniteSumRing`'s ring lemmas carry
+`iscommutativemonoid_isabgroup`. The two are convertible, but `ring` and `rewrite`
+compare syntactically, so 34 files override the default: 22 under `MDP/` with `#[local]
+Existing Instance Monoid.iscommutativemonoid_isabgroup | 0`, and 6 under `Tensor/`
+and 6 under `Differential/` with a two-line `#[local] Hint Extern 0`.
+`Probability/FiniteSpace`'s exported `R_plus_commonoid` and
+`Measure/LebesgueOuter`'s local `iscommutativemonoid_plus_lebesgue` name the
+semiring's form again. `docs/process/pitfalls.md` still records the trap at
+2026-11-05, and each new file whose sums of reals meet those lemmas repeats the
+override or fails. Fixing it gains one instance term for sums of reals and removes
+the overrides; the 85 files that name `fsum` build on it. Fix: make the hint give
+`@iscommutativemonoid_isabgroup R _ _ _ ring_plus_group`, or delete it if
+`Hierarchy/Monoid`'s global instance of priority 100 then reaches the same term;
+define `R_plus_commonoid` and `iscommutativemonoid_plus_lebesgue` the same way, or
+remove them; delete the 34 overrides; correct `Reals/Axioms`' comment; and drop the
+last sentence of the backlog line of 2026-10-23 on `ring_paths`, which names
+`Algebra/CRingTactic`, though `ring_paths` is `Reals/Ring`'s `apply Req_paths; ring`
+and does not use it. Not probed: a generic lemma over `IsSemiRing` applied at `R`
+still carries the semiring's form, and such sites need `set` or a restatement; if
+they are many, keep the default and put the override in one exported module instead.
