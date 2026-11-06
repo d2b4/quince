@@ -54,6 +54,7 @@ one section by these rules ([reviewing.md](reviewing.md)).
 
 ## ring_paths and field_paths
 
+- 2026-11-06: `cring_paths` failing with two different atom lists when a term is a `pose`d local: the name is one atom and its body others, so `unfold` the name first (`CWinding.winding_halve`).
 - `cring_paths` failing at `vm_compute` with two different atom lists after `rewrite Csum_S` or `Csum_0`: the summand is left as a beta-redex, `(fun n => ...) N`, which reifies as one atom. `cbn beta` first (2026-11-05).
 - `field_lra` by `assert ... by field_lra`, "Proof is not complete", on
   `eps / 2 * m * / m = eps / 2` with `0 < m` in context: state the identity

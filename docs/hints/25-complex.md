@@ -117,7 +117,7 @@ Theorem cauchy_disc (f f' : C -> C) (c p : C) (r : R)
 Theorem winding_circle (c w : C) (r : R) (hw : Cmod (w - c) < r)
   : has_path_integral (fun z => / (z - w)) (Ccircle c r) (Ccircle' r) 0 (2 * pi)
       (C_of_R (2 * pi) * Ci).
-Theorem cauchy_integral_formula (f f' : C -> C) (c : C) (R0 r : R) (hr : 0 < r) (hrR : r < R0)
+Theorem cauchy_integral_formula (f f' : C -> C) (c : C) (R0 r : R) (hrR : r < R0)
   (hf : holomorphic_on (Cdisc c R0) f f') (w : C) (hw : Cmod (w - c) < r)
   : has_path_integral (fun z => f z / (z - w)) (Ccircle c r) (Ccircle' r) 0 (2 * pi)
       (C_of_R (2 * pi) * Ci * f w).
@@ -144,8 +144,6 @@ Theorem cauchy_estimate (f : C -> C) (c : C) (r M : R) (hr : 0 < r) (k : nat) (a
 **Already in Quince.**
 
 - `ComplexCauchy.C_complete` for the nested triangles' limit point.
-- `ParamDerivative.param_derivative` (under `ExcludedMiddle`) for
-  step 4, applied to real and imaginary parts.
 - `GeometricSeries.GP_infinite` is real; the complex geometric sum of
   step 6 is short from `Cmod_npow` and `C_sum_cv_abs`.
 - `UniformConvergence.cvu` and `weierstrass_m` for step 6; there is no
@@ -180,6 +178,13 @@ does not name: a point inside the triangle is first made a vertex by a fan, and
 three collinear points need their own case (`vertex_collinear`), since the
 triangle cut from them may contain `p`. `disc_integral` is the primitive as a
 function, and `disc_integral_derivable` its derivative, for step 5 and later.
+
+(2b) landed on 2026-11-06, in `Complex/CWinding` and `CIntegralFormula`. Step 4
+was not done by `param_derivative`: since `1/(z - w)²` has a primitive along the
+circle, the integrals at `w₁` and `w₂` differ by at most `K |w₁ - w₂|²`
+(`winding_quadratic`), and the midpoint halves `K` (`winding_halve`), so no
+integral depending on a parameter is differentiated. Step 5 is as written, with
+`C_slope` as `g`. `cauchy_integral_formula` has no `hr`, which `hw` implies.
 
 **Checked against.** Tao, Notes 3 (2016-10-02): Theorem 8, Exercise 10,
 Corollaries 11, 13, 20, 29, Theorem 17 with its proof, and Exercise 47

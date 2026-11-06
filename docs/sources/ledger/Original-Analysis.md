@@ -358,6 +358,8 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Complex/CGoursatVertex.v` | original over `Complex/CGoursatConvex`, `CHalfBall`; the exceptional point as a vertex, cut off, and the collinear case |
 | `theories/Complex/CGoursat.v` | original over `Complex/CGoursatVertex`; Tao, Notes 3, Theorem 8, with an exceptional point, by a fan |
 | `theories/Complex/CDiscPrimitive.v` | original over `Complex/CGoursat`, `CPathPrimitive`; Tao, Notes 3, Corollary 13; Beck 4.3.4 on a disc |
+| `theories/Complex/CWinding.v` | original over `Complex/CCircle`, `CGoursatNested`; the integral of `1 / (z - w)` round a circle, by a quadratic bound and midpoints, not from a source |
+| `theories/Complex/CIntegralFormula.v` | original over `Complex/CDiscPrimitive`, `CWinding`; Beck 4.4.1 (the centre) and Tao, Notes 3, Theorem 17 |
 
 Notes:
 
