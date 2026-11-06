@@ -62,7 +62,7 @@ Example gauss_fold_3_mod_7
 (** * 2. Residues and their folds *)
 
 Section Fold.
-  Context `{Funext} (p : Prime) (hp : nat_of_prime p <> 2%nat) (a : Int)
+  Context (p : Prime) (hp : nat_of_prime p <> 2%nat) (a : Int)
     (na : ~ multiples_of (int_of_nat (nat_of_prime p)) a).
 
   Local Notation P := (int_of_nat (nat_of_prime p)).

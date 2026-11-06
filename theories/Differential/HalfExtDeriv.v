@@ -24,7 +24,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics ExcludedMiddle Truncations.Core Spaces.Nat.Core.
+From HoTT Require Import Basics Truncations.Core Spaces.Nat.Core.
 From Quince.Hierarchy Require Import List FinSets Notations.
 From Quince.Reals Require Import Axioms MinMax.
 From Quince.Numbers Require Import Linarith.
@@ -72,7 +72,7 @@ Example ishalfextderiv_at `{Funext} {n k : nat} (A : fvec (R := R) n.+1 -> HProp
 
 Section Unique.
 
-  Context `{ExcludedMiddle} `{Funext} {n k : nat} (A : fvec (R := R) n.+1 -> HProp)
+  Context `{Funext} {n k : nat} (A : fvec (R := R) n.+1 -> HProp)
     (oA : IsOpenHalf A) (a : form n.+1 k).
 
   (** * 2. The partials do not depend on the extension *)

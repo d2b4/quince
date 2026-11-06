@@ -32,7 +32,7 @@
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 
-From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle
+From HoTT Require Import Basics Types Truncations.Core
   Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets FinNat FinInduction FinSeq
   Operations Notations Orders.
@@ -165,7 +165,7 @@ End Diverge.
 (** * 3. Almost surely *)
 
 Section AlmostSurely.
-  Context `{Univalence} `{ExcludedMiddle} {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
+  Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
     (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}
     {I : Type} `{Finite I} (x : nat -> I -> X -> R) (alpha beta ww F : nat -> I -> X -> R)
     (M G : nat -> X -> R) (W : I -> nat -> nat -> X -> R) (eps : R) (he : 0 < eps)

@@ -254,7 +254,7 @@ Proof. rewrite (Rabs_right _ (smooth_ramp_nonneg a b x)). exact (smooth_ramp_le_
 
 Section Indicators.
 
-  Context `{Univalence} `{ExcludedMiddle} (a b : R) (hab : a < b).
+  Context `{ExcludedMiddle} (a b : R) (hab : a < b).
 
   Lemma rind_le_smooth_ramp (x : R) : rind (ray_le a) x ≤ smooth_ramp a b x.
   Proof.

@@ -64,7 +64,7 @@ Definition mcyl_ins {M : Type} (e : R) : M -> M * R := fun p => (p, e).
 
 Section Open.
 
-  Context `{ExcludedMiddle} `{Funext} {n : nat}.
+  Context `{ExcludedMiddle} {n : nat}.
 
   Lemma sqr_lt_of_abs_lt (x e : R) (h : Rabs x < e) : x * x < e * e.
   Proof.

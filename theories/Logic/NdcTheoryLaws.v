@@ -38,7 +38,7 @@ Defined. (* data: a derivation *)
 
 Section NdcTheoryLaws.
 
-  Context `{Funext} {Sg : FolSig}.
+  Context {Sg : FolSig}.
 
   (** * 1. A theory with one formula added *)
 

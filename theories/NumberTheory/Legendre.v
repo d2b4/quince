@@ -83,7 +83,7 @@ Qed.
 (** * 3. The three values *)
 
 Section Values.
-  Context `{Funext} (p : Prime).
+  Context (p : Prime).
 
   Local Notation P := (int_of_nat (nat_of_prime p)).
 

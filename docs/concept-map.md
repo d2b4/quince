@@ -1113,23 +1113,6 @@ None open.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-S10-12, found by the review of section 10 (2026-11-06): section hypotheses no
-declaration uses. Twenty-two `Context` hypotheses, in 18 files (two of each in
-`MDP/SoftmaxGap`), can be deleted with the
-file still compiling, so a reader takes each file to need an axiom or a class that it
-does not. `ExcludedMiddle`: `Differential/C1Diffeo`, `DiffeoGood`, `HalfExtDeriv`,
-`HalfJacobianTop`, `ManifoldForm`; `MDP/JaakkolaLemma2`, `SoftmaxGap`,
-`SoftmaxLojasiewicz`, `SoftmaxOptimalSet`, `SoftmaxTrail`, `TsitsiklisLemma3`.
-`Funext`: `Differential/CylinderAtlas`, `Logic/NdcTheoryLaws`, `MDP/SoftmaxGap`,
-`Measure/ExtendedIncreasing`, `NumberTheory/GaussFold`, `Legendre`. `Univalence`:
-`MDP/TsitsiklisLemma3`, `Probability/Ramp`, `SmoothRamp`. No statement changes,
-since a section variable nothing uses is not generalised. A later file copying one
-of these headers copies the hypothesis too. Fix: delete the hypotheses, then
-build the library. The list comes from a scan of the 1,585 files with such a
-`Context`, for files where `Print Module` shows no use, and each was then compiled
-without the hypothesis. A hypothesis dead in one section of a file that uses it in
-another is not on it, and neither are the 9 candidates that failed that compile.
-
 S10-13, found by the review of section 10 (2026-11-06): an import that adds modules
 to a file's closure. `NumberTheory/WilsonResidues` imports `PrimeDivides` and
 compiles without it, and that import alone brings `PrimeDivides` and

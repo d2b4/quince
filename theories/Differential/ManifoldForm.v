@@ -24,7 +24,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
+From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets Operations Notations Update.
 From Quince.Reals Require Import Axioms Ring Pow.
 From Quince.Algebra Require Import Module FreeModule.
@@ -36,7 +36,7 @@ Local Open Scope hierarchy_scope.
 
 Section ManifoldForm.
 
-  Context `{ExcludedMiddle} `{Funext} {M : Type} `{Open M} {n : nat} {I : Type}
+  Context `{Funext} {M : Type} `{Open M} {n : nat} {I : Type}
     (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
     (Vc : I -> fvec (R := R) n -> HProp) `{A : !IsSmoothAtlas Uc phi psi Vc}.
 

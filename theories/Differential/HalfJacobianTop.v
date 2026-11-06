@@ -18,7 +18,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
+From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import FinSets Operations Notations Subsets.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist MinMax.
 From Quince.Numbers Require Import Linarith.
@@ -33,7 +33,7 @@ Local Open Scope hierarchy_scope.
 
 Section TopRow.
 
-  Context `{ExcludedMiddle} `{Funext}.
+  Context `{Funext}.
 
   (** * 1. A derivative with a maximum from the left *)
 

@@ -77,7 +77,7 @@ End Ramp.
 
 Section Indicators.
 
-  Context `{Univalence} `{ExcludedMiddle} (a b : R) (hab : a < b).
+  Context `{ExcludedMiddle} (a b : R) (hab : a < b).
 
   Lemma rind_le_ramp (x : R) : rind (ray_le a) x ≤ ramp a b x.
   Proof.

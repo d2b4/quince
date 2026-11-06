@@ -29,7 +29,7 @@ Local Open Scope hierarchy_scope.
 
 Section Increasing.
 
-  Context `{Funext} `{ExcludedMiddle}.
+  Context `{ExcludedMiddle}.
 
   Lemma increasing_le_add (a : nat -> R) (inc : forall n, a n ≤ a (S n)) (N k : nat)
     : a N ≤ a (k + N)%nat.

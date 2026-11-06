@@ -26,7 +26,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
+From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import Operations Notations.
 From Quince.Reals Require Import Axioms.
 From Quince.Algebra Require Import ModuleHom FreeModule Matrix MatrixRing.
@@ -54,7 +54,7 @@ Class IsC1DiffeoOn `{Funext} {n : nat} (U V : fvec (R := R) n -> HProp)
 
 Section Diffeo.
 
-  Context `{Univalence} `{ExcludedMiddle} {n : nat} (U V : fvec (R := R) n -> HProp)
+  Context `{Univalence} {n : nat} (U V : fvec (R := R) n -> HProp)
     (g h : fvec (R := R) n -> fvec n) (Dg Dh : fvec (R := R) n -> matrix (R := R) n n)
     `{!IsC1DiffeoOn U V g h Dg Dh}.
 

@@ -29,7 +29,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types ExcludedMiddle.
+From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import List FinSets Operations Notations Orders
   Monoid Ring OrderedRing OrderedField.
 From Quince.Combinatorics Require Import FiniteTypes ListSum ListSumMap
@@ -42,7 +42,7 @@ Local Open Scope hierarchy_scope.
 
 Section OptimalSet.
 
-  Context `{Funext} `{ExcludedMiddle} {X : Type} `{Finite X} {A : X -> Type}
+  Context `{Funext} {X : Type} `{Finite X} {A : X -> Type}
     (t : forall s, A s -> Pmf X) (reward : forall s, A s -> X -> R)
     (hr0 : forall s a y, 0 ≤ reward s a y) (hr1 : forall s a y, reward s a y ≤ 1)
     (acts : forall s, list (A s)) (ne : forall s, acts s <> nil)

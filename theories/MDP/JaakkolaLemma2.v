@@ -27,7 +27,7 @@
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 
-From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle
+From HoTT Require Import Basics Types Truncations.Core
   Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets FinNat FinInduction FinSeq
   Operations Notations Orders.
@@ -117,7 +117,7 @@ Qed.
 (** * 3. Lemma 2, almost everywhere *)
 
 Section AlmostEverywhere.
-  Context `{Univalence} `{ExcludedMiddle} {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
+  Context `{Univalence} {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
     (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}
     (n : nat) (C : R) (hC : 0 < C) (G : nat -> X -> (Fin n -> R) -> Fin n -> R)
     (hG : forall t z (b : R) (v : Fin n -> R), 0 ≤ b -> forall i, G t z (fun j => b * v j) i = b * G t z v i)
