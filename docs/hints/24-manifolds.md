@@ -1813,38 +1813,28 @@ Lee, chapter 16, was not read (closed).
    choices by the change of variables row with positive Jacobian
    determinants.
 
-**Lemmas in build order.**
+**Decisions (a).** The half-space is Michor's `x₀ ≤ 0`, as in the manifolds with
+boundary rows, so `stokes_halfspace` carries no sign: its right side is
+`∫ w(0, t)` on `e₁, …, eₙ`, the term `i = 0` of `stokes_box`, as `(-1)⁰ = 1`.
+`HasCompactSupport` is vanishing off a box `[-r, r]`ⁿ⁺¹; the proof takes the
+larger box of side `|r| + 1`, since `w` vanishes on a neighbourhood of a point
+off it, and so do the partials (`partial_vanishes`). Measurability of the
+half-space is not needed: under the indicators the integrand equals a box's.
 
-```coq
-(* in a section over `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat},
-   with the chains row's fin_skip, vec_insert, fin_sign in scope; proposed *)
-Definition halfspace (n : nat) : fvec (R := R) n.+1 -> HProp
-  := fun x => Build_HProp (0 ≤ x fin_last).
-Definition HasCompactSupport {n k : nat} (w : form n k) : Type
-  := merely {a : fvec (R := R) n & {b : fvec (R := R) n
-       & forall x, (vec_box a b x -> Empty) -> w x = fun _ => 0}}.
-Theorem stokes_halfspace {n : nat} (w : form n.+1 n) (P : list (Fin n.+1) -> form n.+1 n)
-  (hP : IsFormPartialsOn (fun _ => Build_HProp Unit) 1 w P) (hs : HasCompactSupport w)
-  : integral (lebesgue_vec n.+1)
-      (fun x => rind (halfspace n) x * ext_deriv (fun j => P (j :: nil)) x (fun i => fbasis n.+1 i))
-    = - (fin_sign (fin_last (n := n)) * integral (lebesgue_vec n)
-            (fun t => w (vec_insert n fin_last 0 t) (fun q => fbasis n.+1 (fin_skip n fin_last q)))).
-Theorem stokes_compact_support {n : nat} (w : form n.+1 n) (P : list (Fin n.+1) -> form n.+1 n)
-  (hP : IsFormPartialsOn (fun _ => Build_HProp Unit) 1 w P) (hs : HasCompactSupport w)
-  : integral (lebesgue_vec n.+1)
-      (fun x => ext_deriv (fun j => P (j :: nil)) x (fun i => fbasis n.+1 i)) = 0.
+**Route (b).** `stokes_halfspace` asks `w` on all of `R`ⁿ⁺¹, while a form read in a
+chart with boundary lives on `Vc`, open in the half-space, and is `C¹` only as a
+local restriction (`IsSmoothHalf`). Read the top form `d w` and the boundary
+form in the chart; no form or integral file sits on `IsHalfChart` yet, so state
+what `manifold_form psi Vc` needs of `Vc` before reusing it. Extending the
+reading from `Vc` to `R`ⁿ⁺¹ needs a partition of unity on the local extensions,
+or state a local form of `stokes_halfspace` directly by cutting `w` off with a
+bump function inside the local extension.
 
-(* an oriented atlas is Differential/Orientation.IsOrientedAtlas, with the
-   Jacobians read from the atlas (landed 2026-11-05) *)
-```
-
-The manifold statement is not given in Rocq: it needs forms on a
-manifold, manifolds with boundary and the integral over them, which no
-row defines (see Obstacles). A shape that fits the rows above: a form on
-`M` as a family `w : I -> form n k` of chart representatives with
-`w i = pullback (φⱼ ∘ ψᵢ) (Tᵢⱼ) (w j)` on overlaps; a boundary chart as
-an `IsChart` whose `Vc` is open in `halfspace`; and
-`∫_M w := Σᵢ ∫_{Vcᵢ} ψᵢ*(ρᵢ w)` for a partition of unity `ρ`.
+**Lemmas in build order.** The manifold statement is not given in Rocq. A shape
+that fits the rows above: a form on `M` as a family `w : I -> form n k` of chart
+representatives with `w i = pullback (φⱼ ∘ ψᵢ) (Tᵢⱼ) (w j)` on overlaps, as
+`Differential/ManifoldForm` has it, and `∫_M w := Σᵢ ∫_{Vcᵢ} ψᵢ*(ρᵢ w)` for a
+partition of unity `ρ`, as `Differential/ManifoldIntegral` has it.
 
 **Already in Quince.**
 
@@ -1857,11 +1847,8 @@ an `IsChart` whose `Vc` is open in `halfspace`; and
 
 **Obstacles.**
 
-- Scope, the main obstacle: forms on manifolds, orientations, manifolds
-  with boundary and the integral of a top form over a manifold are the
-  forms on manifolds and manifolds with boundary rows (added on
-  2026-10-22), which this row now needs. Until they land, split (a),
-  the half-space case, is the part a batch can build.
+- Scope: forms on manifolds, orientations and manifolds with boundary have
+  landed; the integral of a top form sits on `IsChart`, not `IsHalfChart`.
 - Sjamaar's theorem is for compactly supported forms on any oriented
   manifold with boundary; the row's "compact" manifolds are the case
   where every form has compact support.
@@ -1870,9 +1857,9 @@ an `IsChart` whose `Vc` is open in `halfspace`; and
   forms"), also in no row; on a box it is the chains row's corollary.
 - Choice and `ExcludedMiddle` as in the partitions of unity.
 
-**Split.** (a) step 1, half-space and interior, one batch, after the
-chains row; (b) the missing manifold infrastructure, as scoped by the
-lead; (c) steps 2–3, after (b) and the change of variables row.
+**Split.** (a) step 1, half-space and interior (landed 2026-11-05); (b) step 2, one
+chart; (c) step 3, the partition of unity; the divergence theorem its own row,
+needing the Hodge star or a unit normal.
 
 **Checked against.** Sjamaar, revised 2017 edition, pp. 113, 119, 120–121
 (text; p. 119 rendered); Michor, author's PDF, p. 129 (text and rendered

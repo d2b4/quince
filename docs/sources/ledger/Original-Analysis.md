@@ -298,6 +298,9 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Differential/HalfJacobianTop.v` | original over `HalfJacobian` and `DetFirstRow`; `deriv_nonneg_left_max`, `halfjacobian_line`, `halfjacobian_top_zero`, `halfjacobian_top_nonneg`, `det_halfjacobian`, `halfjacobian_factors_pos`; Michor, Lemma 10.10 (p. 129) (2026-11-05) |
 | `theories/Differential/HalfOrientation.v` | original over `HalfJacobianTop` and `HalfBoundary`; `IsOrientedHalfAtlas`, `half_transition_factors_pos`, `isorientedhalfatlas_model`; Michor, Lemma 10.10 (p. 129) (2026-11-05) |
 | `theories/Differential/BoundaryOrientation.v` | original over `HalfOrientation`, `BoundaryAtlas` and `Differential/TransitionJacobian`; `boundary_jacobian_rest`, `isorientedatlas_boundary`, `isorientedatlas_dim_zero`; Michor, Lemma 10.10 (p. 129) (2026-11-05) |
+| `theories/Differential/StokesBoxGeneral.v` | original over `StokesBox`; `integral_box_partial`, `stokes_box`; Sjamaar, Theorem 5.11 (p. 70), on any box (2026-11-05) |
+| `theories/Differential/CompactSupportForm.v` | original over `ExtDerivExpand`; `HasCompactSupport`, `partial_vanishes`, `ext_deriv_vanishes`, `face_hi`, `face_lo`, `slice_vanishes`; Sjamaar, Theorem 9.9, step 1 (p. 119) (2026-11-05) |
+| `theories/Differential/StokesHalf.v` | original over `StokesBoxGeneral`, `CompactSupportForm` and `HalfSpace`; `stokes_halfspace`, `stokes_compact_support`; Sjamaar, Theorem 9.9, step 1 (p. 119), Michor, 10.11 (p. 129) (2026-11-05) |
 
 Notes:
 
