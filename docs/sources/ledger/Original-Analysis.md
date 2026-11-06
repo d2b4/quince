@@ -381,6 +381,9 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Complex/CPrincipalSeries.v` | original over `Complex/CPowerDerivative`, `CPrincipalPart`; Beck 9.2.1 for the coefficient; integrals by a primitive past the first term |
 | `theories/Complex/CIsolatedSplit.v` | original over `Complex/CLaurent`, `CPrincipalSeries`, `CResidue`; Beck 9.2.1 and the proof of 9.2.2; `exp (1 / (z - p))` as the example |
 | `theories/Fourier/TrigIntegrals.v` | original over `Analysis/TrigIdentities`, `Tan`, `FTC`; the computations Axler (2020) leaves after 11.1 |
+| `theories/Fourier/CircleMeasure.v` | original over `Measure/WithDensity`, `LebesgueRiemann`, `Fourier/TrigIntegrals`; the measure of Axler (2020) 11.1, on `[−π, π)` |
+| `theories/Fourier/TrigSystem.v` | original over `Fourier/CircleMeasure`, `LinearAlgebra/Orthonormal`; Axler (2020) 11.1, its enumeration after the `trigonometric_set` of Paulson's Isabelle AFP entry `Fourier`, for the shape |
+| `theories/Fourier/RiemannLebesgue.v` | original over `Fourier/TrigSystem`, `Measure/IntegrableTruncation`; Axler (2020) 8.57 and 11.10, truncations in place of his 3.44; Lebl, v6.3, 11.8.9 |
 | `theories/Complex/CPsIdentity.v` | original over `Complex/CPowerDerivative`, `CAnalyticDeriv`; the coefficient case of Beck 8.2.1's proof, one coefficient at a time, and uniqueness of the coefficients |
 | `theories/Complex/CLiouville.v` | original over `Complex/CCoefficient`, `CAnalytic`, `CPsIdentity`; Beck 5.3.4, through the coefficients instead of `f'` |
 | `theories/Analysis/IntegralPositive.v` | original over `Analysis/IntegralLinear`, `IntegralAdditive`; a continuous nonnegative function with integral zero vanishes |
