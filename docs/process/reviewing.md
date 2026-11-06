@@ -73,8 +73,37 @@ fix, importing `Combinatorics/Cantor` into `OrderTheory/`, could not be
 taken as written (2026-10-23). The commit's subject is
 `Review: section N (<title>)`, and its body lists the findings, or says
 nothing was found. A review that finds nothing still counts as the
-section's review; it edits no file, the map included, and commits with
-`git commit --allow-empty`, so that `git log` alone records it.
+section's review; it edits no file but the pitfalls section it
+consolidates, leaves the map alone, and still commits, so that `git log`
+alone records it.
+
+## Consolidating pitfalls
+
+Each review also consolidates one section of
+[pitfalls.md](pitfalls.md), a `##` heading: the one consolidated longest
+ago. Its commit message records it on a line of its own, `Pitfalls
+consolidated: <heading>`, so `git log --format=%B | grep '^Pitfalls
+consolidated:'` answers which is next. The commit that first consolidated
+the file says `all sections`; ties go in file order, and a heading split
+off later counts from its parent's date.
+
+- Merge entries that describe the same trap into one entry per trap.
+- Start each entry with what a session would search for: the tactic or
+  command, and the exact error text. Then the fix, and one date, the last
+  time the trap was met.
+- Drop tails that name the file where a trap was first met, unless the
+  fix depends on that file.
+- Remove entries for tool problems that no longer occur.
+- Split a section over about 300 lines by subject, keeping its name as
+  the prefix of the new headings, since hints cite sections by name. When
+  a hint cites an entry by date or section, keep the citation true.
+
+Whether two entries describe the same trap takes judgment, so no script
+checks it. The file reached 2,162 lines and 331 entries by 2026-11-05,
+with seven bullets on `strip_truncations`, because nothing removed
+entries; consolidating it once and then at each review was the owner's
+request of that day. Between reviews, the file's header asks a session
+to search before adding.
 
 ## Defect IDs
 

@@ -493,8 +493,8 @@ subspace of `vec_box lo hi` (steps 1-4 as proposed, with
 by `e^{(x - y) · z}` through `EuclideanNorm.dot_self_zero` in place of a
 coordinate). `continuous_dot` there is step 5's continuity of `a · x`;
 `dot_box_bound`, `shallow_ridge` and the theorem are row (b2). Give
-`stone_weierstrass` the compactness term inline (see the universes
-pitfall of 2026-11-01).
+`stone_weierstrass` the compactness term inline (`pitfalls.md`,
+Universes: diagnosis and sections).
 
 **Landed (b2)** 2026-11-01, as the map's row (b2):
 `DeepLearning/UniversalApproximation` has `IsUniversal1` as proposed,
