@@ -26,161 +26,15 @@ Axler, *Measure, Integration & Real Analysis* (GTM 282, 2020), is read
 in the author's PDF dated 12 June 2026; Lebl, *Basic Analysis II*, in
 version 6.3 (15 May 2026). Page numbers are the printed ones.
 
-## Fourier series (b)
-
-Fourier series (a) landed on 2026-11-06 in `LinearAlgebra/Orthonormal` and
-`Fourier/TrigIntegrals`, `CircleMeasure`, `TrigSystem`, `RiemannLebesgue`. Two
-departures matter below. `circle_measure` is `with_density lebesgue (rind
-circle_set)`, not `restrict lebesgue (ico (- pi) pi)`, because the integral
-lemmas of `Measure/WithDensity` apply to it and every set, measurable or not,
-has finite measure; a statement proposed below over `restrict` reaches it
-through `integral_with_density` and `integrable_with_density`, for measurable
-functions. `trig n` is `trig_code (trig_half n)`, a product `/ sqrt pi * sin
-(INR (S k) * x)` or `trig_norm k * cos (INR k * x)`, so the constant `trig 0`
-is `/ sqrt (2 * pi) * cos (INR 0 * x)`.
-
-**Statements.**
-
-- Fejér: MIT OCW 18.102, *Introduction to Functional Analysis* (Spring
-  2021), lecture 16 notes (dated 2021-04-15). Proposition 173 (p. 83):
-  the Cesàro mean `σ_N f = (S_0 f + … + S_N f)/(N + 1)` is the
-  convolution with the Fejér kernel
-  `K_N(x) = sin²((N+1)x/2) / (2π (N+1) sin²(x/2))`, which is
-  non-negative, even, `2π`-periodic, integrates to `1` over a period,
-  and is at most `1/(2π (N+1) sin²(δ/2))` for `δ ≤ |x| ≤ π`.
-  Theorem 174 (p. 85): for continuous `2π`-periodic `f`, `σ_N f → f`
-  uniformly. Theorem 177 (p. 87): `σ_N f → f` in `L²`, so a function
-  whose coefficients all vanish is zero.
-- Completeness in Axler: 11.30 (p. 355), `{zⁿ}` is an orthonormal basis
-  of `L²(∂D)`, proved by approximating in `L²` by twice continuously
-  differentiable functions, whose Fourier series converge (11.27);
-  Axler does not prove Fejér's theorem.
-- Parseval: Lebl, Theorem 11.8.13 (p. 204): `‖f − s_N f‖₂ → 0`,
-  `⟨f, g⟩ = Σ c_n d̄_n` and `‖f‖₂² = Σ |c_n|²`, proved through a
-  continuous periodic approximant and Stone–Weierstrass (his Exercise
-  11.7.8). Axler's 8.63 (p. 244) is Parseval in any Hilbert space with
-  an orthonormal basis.
-
-**Route.** The Fejér route, the one the row and the reading list's
-proof idea name; it needs no compact circle.
-
-1. Kernels: the real Dirichlet kernel
-   `D_N(x) = (1 + 2 Σ_{k=1}^{N} cos (k x)) / (2π)` and its closed form
-   `sin ((N + 1/2) x) / (2π sin (x/2))`, by multiplying by
-   `2 sin (x/2)` and telescoping with `sin_cos_product`; the Fejér
-   kernel as the mean of `D_0, …, D_N`, its closed form by the same
-   telescoping with `sin_sin_product`, then the four properties.
-2. Convolution: for continuous periodic `f`, the coefficients are
-   Riemann integrals (`integral_circle_continuous`), the sum of
-   `cos (k t) cos (k x) + sin (k t) sin (k x)` is `cos (k (x − t))`, so
-   `S_N f (x) = ∫_{-π}^{π} D_N(t) f(x − t) dt` after the substitution
-   `t ↦ x − t` and a shift of the period (`periodic_RiemannInt_shift`,
-   from `RiemannInt_substitution` and additivity). Averaging gives the
-   Fejér form.
-3. Fejér: a continuous periodic `f` is bounded and uniformly continuous
-   on `R` (Heine–Cantor on `[−2π, 2π]`, then periodicity). Split
-   `∫ K_N(t) |f(x − t) − f(x)|` at `|t| = δ`; the inner part is small by
-   uniform continuity and step 1's integral, the outer by the tail
-   bound.
-4. Density, a new measure lemma: continuous functions vanishing outside
-   `(a, b)` are dense in `Lᵖ` of Lebesgue measure on `[a, b)`. Suggested
-   route, not from the texts read: simple functions by
-   `SimpleApproximation` and dominated convergence; a Borel set of
-   finite measure by a finite union of intervals, from the cover
-   definition of `lebesgue_outer`; an interval by a ramp. Such a `g`
-   extends periodically and stays continuous.
-5. Parseval without the circle: `σ_N g` is a combination of
-   `trig 0, …, trig 2N` (`fejer_mean_trig`), so by `ortho_best_approx`
-   `‖f − S_M f‖₂ ≤ ‖f − g‖₂ + √(2π) sup |g − σ_N g|` for every
-   `M ≥ N`. Hence `S_M f → f` in `L²`, and `ortho_partial_residual`
-   turns this into `Σ c_n² = ‖f‖²`. Polarisation gives the inner-product
-   form, and completeness is the case of zero coefficients.
-
-**Lemmas in build order.**
-
-```coq
-(* Measure/ContinuousDense, proposed; over `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} *)
-Theorem continuous_dense_lp_ico (a b p : R) (hab : a < b) (hp : 1 ≤ p) (f : R -> R)
-  `{!IsLp (restrict lebesgue (ico a b)) p f} (eps : R) (he : 0 < eps)
-  : merely {g : R -> R & prod (forall x, continuity_pt g x)
-      (prod (forall x, sum (x ≤ a) (b ≤ x) -> g x = 0)
-            (lp_norm (restrict lebesgue (ico a b)) p (fun x => f x - g x) < eps))}.
-
-(* Fourier/Parseval *)
-Lemma lp_norm_circle_sup (h : R -> R) `{!IsMeasurableMap h} (M : R)
-  (hM : forall x, - pi ≤ x -> x ≤ pi -> Rabs (h x) ≤ M)
-  : lp_norm circle_measure 2 h ≤ sqrt (2 * pi) * M.
-Theorem trig_poly_dense (f : R -> R) `{!IsLp circle_measure 2 f} (eps : R) (he : 0 < eps)
-  : merely {N : nat & {a : nat -> R &
-      lp_norm circle_measure 2 (fun x => f x - sum_range (fun n => a n * trig n x) N) < eps}}.
-Theorem fourier_partial_l2 (f : R -> R) `{!IsLp circle_measure 2 f}
-  : Un_cv (fun N => lp_norm circle_measure 2 (fun x => f x - fourier_partial f N x)) 0.
-Theorem parseval (f : R -> R) `{!IsLp circle_measure 2 f}
-  : infinite_sum (fun n => fourier_coef f n * fourier_coef f n) (l2_inner circle_measure f f).
-Theorem parseval_inner (f g : R -> R) `{!IsLp circle_measure 2 f} `{!IsLp circle_measure 2 g}
-  : infinite_sum (fun n => fourier_coef f n * fourier_coef g n) (l2_inner circle_measure f g).
-Corollary trig_complete (f : R -> R) `{!IsLp circle_measure 2 f}
-  (h0 : forall n, fourier_coef f n = 0)
-  : ae_eq circle_measure f (fun _ => 0).
-```
-
-**Already in Quince.**
-
-- `UniformContinuity.Heine_cor2` (Heine–Cantor on `[a, b]`),
-  `ExtremeValue.continuity_ab_bound`, `UniformConvergence.cvu`.
-- `IntegrationRules.RiemannInt_substitution`,
-  `IntegralAdditive`, `IntegralLinear.RiemannInt_le`,
-  `RiemannInt_bounds`, and (a)'s `integral_circle_continuous`.
-- `Measure/SimpleApproximation`, `DominatedConvergence.dominated_convergence`,
-  `LebesgueOuter` (the interval covers), `LebesgueIntervals.lebesgue_ico`
-  for step 4.
-- `L2Hilbert.l2_inner_dist` (the inner-product distance is `lp_dist`),
-  `LpSpace.lp_qnorm_plus` (Minkowski on classes).
-- Stone–Weierstrass (`Probability/StoneWeierstrass.stone_weierstrass`)
-  is not used on this route; see Obstacles.
-
-**Obstacles.**
-
-- Lebl's and the Isabelle entry's route (`Weierstrass_trig_polynomial`,
-  through `Stone_Weierstrass_basic` on the complex circle) needs the
-  circle as a compact metric space. `stone_weierstrass` takes
-  `IsCompact ⊤` on a whole type, Quince has no compactness of a subspace
-  type, and a periodic `f` becomes a function on the circle only
-  through a continuous angle. The Fejér route avoids all three, so the
-  row's Stone–Weierstrass prerequisite is needed only on that route.
-- Step 4 is a measure-theory lemma with no node. It is also what the
-  Fourier transform needs (its line form is in that hint), so build it
-  once in `Measure/`.
-- `fourier_partial f N` is a function, `ortho_partial` a class: their
-  agreement is the quotient operations computing on representatives;
-  state it once (`lp_class` of a `sum_range` is the `sum_range` of the
-  classes).
-- The OCW notes' Proposition 176 (`‖σ_N f‖₂ ≤ ‖f‖₂`) is not needed:
-  step 5 uses best approximation instead.
-- `(S (N + N))%nat` is written outside `hierarchy_scope`, which has no
-  `Plus nat` (`pitfalls.md`, Notations).
-
-**Split.** (b1), step 1, landed on 2026-11-06 in `Fourier/FejerKernel` and
-`FejerIntegral`: `dirichlet`, `fejer_kernel`, `dirichlet_closed`, `fejer_closed`
-(its numerator is `sin (INR (S N) * (x / 2))` squared), `fejer_of_zero`,
-`fejer_nonneg`, `fejer_even`, `fejer_periodic`, `fejer_integral`,
-`fejer_integral_riemann`, `fejer_tail`. (b2), steps 2 and 3, landed on 2026-11-06 in
-`Fourier/Periodic` (`periodic`, `period_reduce`, `periodic_RiemannInt_shift`,
-`periodic_RiemannInt_reflect`, `periodic_bounded`, `periodic_uniform`),
-`Fourier/PartialSums` (`fourier_partial`, `fejer_mean`, `trig_kernel_sum`,
-`circle_le`, `circle_reflect`, `fourier_partial_circle`, `fejer_mean_circle`,
-`fourier_partial_dirichlet`, `fejer_mean_kernel`, `fejer_mean_trig`) and
-`Fourier/Fejer` (`fejer`). Its `fejer f hf hp lo hi` holds on any interval, and
-`fejer_mean_trig f N` needs no hypothesis on `f`. (b3) `Fourier/Parseval`, step 5,
-with step 4 taken from section 13's row Density in `Lᵖ` (c) if its statement fits.
-
-**Checked against.** MIT OCW 18.102 (2021), lecture 16 notes,
-pp. 83–88 (text; pp. 83 and 85 rendered; the complete notes' PDF has the same page
-numbers); Axler, 11.27 and 11.30,
-pp. 351, 355 (text), 8.63, p. 244 (text); Lebl, Theorem 11.8.13,
-pp. 203–205 (text); the Isabelle entry's `Weierstrass_l2_trigonometric_set`
-and `Fourier_Fejer_Cesaro_summable` (source); the statements typechecked
-at `05b6a89`.
+Fourier series (a) and (b) landed on 2026-11-06. Two choices there matter below.
+`circle_measure` is `with_density lebesgue (rind circle_set)`, not `restrict lebesgue
+(ico (- pi) pi)`, because the integral lemmas of `Measure/WithDensity` apply to it; a
+statement proposed below over `restrict` reaches it through `integral_with_density` and
+`integrable_with_density`, for measurable functions. `trig n` is `trig_code (trig_half
+n)`, a product `/ sqrt pi * sin (INR (S k) * x)` or `trig_norm k * cos (INR k * x)`, so
+the constant `trig 0` is `/ sqrt (2 * pi) * cos (INR 0 * x)`. Where a hint below says
+"(b)'s", it means `Fourier/PartialSums`, `Periodic` and `Fejer`, with density from
+section 13's `Measure/ContinuousDense` (`continuous_dense_lp`, `continuous_dense_lp_interval`).
 
 ## Fourier series (c)
 
@@ -307,7 +161,7 @@ point `v` where `f` is continuous.
    13's (c1) and (c2), in `Measure/IntegralTranslate` and
    `IntegralDilate`; the lemmas below are stated there in their own
    form); still absent are an `Exhaustion lebesgue`
-   by `[−n, n)` for `Fubini`; the line form of (b)'s density lemma; and
+   by `[−n, n)` for `Fubini`; section 13's `continuous_dense_lp`; and
    continuity of translation in `Lᵖ` from it.
 2. Complex integrals as pairs: `IsCIntegrable` and `Cintegral`, with
    `|∫ g| ≤ ∫ |g|` (rotate `∫ g` to the real axis, or bound the parts

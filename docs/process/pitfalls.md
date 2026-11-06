@@ -51,6 +51,9 @@ one section by these rules ([reviewing.md](reviewing.md)).
 - `linarith` builds a term that `Qed` rejects, "Illegal application", after
   `generalize t h`: `h` stays in the context with `t` in its type. `revert
   h. generalize t.` instead (2026-10-22).
+- 2026-11-06: `linarith` fails as `ltac:(linarith)` in an argument, as in `hz a (inl
+  ltac:(linarith))`, where `assert (l : a ≤ - pi) by linarith` then `hz a (inl l)` succeeds
+  in the same context (`Fourier/PeriodicExtend`). Assert the bound first.
 
 ## ring_paths and field_paths
 

@@ -58,25 +58,23 @@ Proof.
 Qed.
 
 (** Every point is moved into [[-π, π]] by a multiple of the period. *)
-Lemma period_reduce (x : R)
-  : {s : R & prod (prod (- pi ≤ x + s) (x + s ≤ pi))
-       (forall g : R -> R, periodic g -> forall w, g (w + s) = g w)}.
+Lemma period_reduce_nat (x : R)
+  : {m : nat & {n : nat & prod (- pi ≤ x + INR m * (2 * pi) - INR n * (2 * pi))
+       (x + INR m * (2 * pi) - INR n * (2 * pi) ≤ pi)}}.
 Proof.
   pose proof two_pi_pos as h2.
   pose proof pi_pos as hpi.
   pose (y := (x + pi) / (2 * pi)).
   assert (ey : y * (2 * pi) = x + pi).
   { unfold y. pose proof Rlt_0_2. field_lra. }
+  assert (e0 : INR 0 * (2 * pi) = 0) by (cbn; ring_paths).
   destruct (Rle_lt_dec 0 y) as [l | l].
-  - pose (k := floor_nat y).
-    pose proof (floor_nat_le y l) as a.
+  - pose proof (floor_nat_le y l) as a.
     pose proof (floor_nat_lt y) as b.
     pose proof (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ h2) a) as a'.
     pose proof (Rmult_lt_compat_r _ _ _ h2 b) as b'.
     rewrite ey in a', b'.
-    refine (- (INR (floor_nat y) * (2 * pi)); ((_, _), fun g hp w => periodic_neg_INR g hp _ w)).
-    + linarith.
-    + linarith.
+    refine (0%nat; (floor_nat y; (_, _))); rewrite e0; linarith.
   - pose (z := - y).
     assert (lz : 0 ≤ z) by (unfold z; linarith).
     pose proof (floor_nat_le z lz) as a.
@@ -86,9 +84,20 @@ Proof.
     assert (ez : z * (2 * pi) = - (x + pi)) by (unfold z; rewrite <- ey; ring_paths).
     rewrite ez in a', b'.
     assert (eS : INR (S (floor_nat z)) = INR (floor_nat z) + 1) by (cbn; ring_paths).
-    refine (INR (S (floor_nat z)) * (2 * pi); ((_, _), fun g hp w => periodic_INR g hp _ w)).
-    + rewrite eS. linarith.
-    + rewrite eS. linarith.
+    refine (S (floor_nat z); (0%nat; (_, _))); rewrite e0, eS; linarith.
+Qed.
+
+Lemma period_reduce (x : R)
+  : {s : R & prod (prod (- pi ≤ x + s) (x + s ≤ pi))
+       (forall g : R -> R, periodic g -> forall w, g (w + s) = g w)}.
+Proof.
+  destruct (period_reduce_nat x) as [m [n [l1 l2]]].
+  refine (INR m * (2 * pi) - INR n * (2 * pi); ((_, _), fun g hp w => _)).
+  - linarith.
+  - linarith.
+  - assert (e : w + (INR m * (2 * pi) - INR n * (2 * pi))
+                = w + INR m * (2 * pi) + - (INR n * (2 * pi))) by ring_paths.
+    rewrite e, (periodic_neg_INR g hp n), (periodic_INR g hp m). reflexivity.
 Qed.
 
 (** * 2. The shift and reflection of a period *)
