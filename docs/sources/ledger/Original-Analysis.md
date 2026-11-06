@@ -373,6 +373,8 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Complex/CResidue.v` | original over `Complex/CPrincipalPart`; residues as integrals around small circles, following Beck 8.3.9 and 9.2.1, and poles |
 | `theories/Complex/CPoleRemoved.v` | original over `Complex/CResidue`; a principal part subtracted; no source |
 | `theories/Complex/CResidueTheorem.v` | original over `Complex/CPoleRemoved`; Beck 9.2.2 on a circle for poles, by induction on the list of poles |
+| `theories/Complex/CArgument.v` | original over `Complex/CResidue`; Beck 9.3.2 on a circle, for a given factorization with zeros listed by repetition |
+| `theories/Complex/CRouche.v` | original over `Complex/CArgument`; Beck 9.3.3 on a circle, a primitive of `1 / w` on the disc about `1` in place of `Log` |
 | `theories/Complex/CPsIdentity.v` | original over `Complex/CPowerDerivative`, `CAnalyticDeriv`; the coefficient case of Beck 8.2.1's proof, one coefficient at a time, and uniqueness of the coefficients |
 | `theories/Complex/CLiouville.v` | original over `Complex/CCoefficient`, `CAnalytic`, `CPsIdentity`; Beck 5.3.4, through the coefficients instead of `f'` |
 | `theories/Analysis/IntegralPositive.v` | original over `Analysis/IntegralLinear`, `IntegralAdditive`; a continuous nonnegative function with integral zero vanishes |

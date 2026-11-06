@@ -310,7 +310,13 @@ annulus. Laurent series (b) landed the same day (`Complex/CPrincipalPart`,
 `CResidue`, `CPoleRemoved`, `CResidueTheorem`). Its `residue_theorem_circle`
 adds `list_nodup ps` to the statement this hint proposed, which a repeated pole
 made false, and it takes a pole's split from `pole_split` by induction on the
-order, with no list of coefficients.
+order, with no list of coefficients. Laurent series (c1) landed the same day
+(`Complex/CArgument`, `CRouche`): `argument_principle_circle` takes `hf` on the disc
+only, and `rouche_integral` uses a primitive of `1 / w` from `disc_primitive`
+instead of the series of step 4. The `zeros_factor` below is too weak for it: its
+`g` has no zero only on the closed disc of radius `r`, while
+`argument_principle_circle` wants none on an open disc, so (c2) should give `g`
+nonzero on all of `Cdisc c r'`.
 
 **Statements.**
 
@@ -395,8 +401,8 @@ Theorem rouche_integral (f f' g g' : C -> C) (c : C) (R0 r : R) (hr : 0 < r) (hr
   poles on a disc, which (b) gives; the general region form is not in
   any row.
 
-**Split.** (c) the argument principle, the factorization, Rouché; (d)
-essential singularities. Two batches.
+**Split.** (c1) the argument principle and Rouché for given factorizations;
+(c2) the factorization; (d) essential singularities.
 
 **Checked against.** Beck et al., edition 1.6, p. 144 (rendered on 2026-11-06), pp. 148–149
 (rendered); Li and Paulson, ITP 2016, pp. 2–5, 9–10, 14 (text); the
