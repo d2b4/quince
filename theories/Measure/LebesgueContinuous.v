@@ -47,7 +47,7 @@ Section Continuous.
     (f : R -> R) (hf : forall x, continuity_pt f x).
 
   #[local] Instance measurable_f : IsMeasurableMap f
-    := @borel_continuous_R _ f (iscontinuous_of_pt f hf).
+    := measurable_of_continuity_pt f hf.
 
   Lemma locally_bounded_continuous : locally_bounded f.
   Proof.

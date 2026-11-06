@@ -122,6 +122,9 @@ Qed.
 Corollary pi_pos : 0 < pi.
 Proof. exact (Rlt_le_trans _ _ _ Rlt_0_2 (fst pi_bounds)). Qed.
 
+Lemma two_pi_pos : 0 < 2 * pi.
+Proof. pose proof pi_pos. linarith. Qed.
+
 (** * 4. Continuity of the integrand *)
 
 Lemma inv_dist_le (u v : R) (hu : 1 ≤ u) (hv : 1 ≤ v) : Rdist (/ u) (/ v) ≤ Rdist u v.

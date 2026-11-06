@@ -51,9 +51,6 @@ Proof.
     + refine (inr (d; _)). refine (_ @ e). cbn. ring_paths.
 Qed.
 
-Lemma two_pi_pos : 0 < 2 * pi.
-Proof. pose proof pi_pos. linarith. Qed.
-
 Section CircleMeasure.
 
   Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat}.
@@ -89,10 +86,6 @@ Section CircleMeasure.
 
   (** * 2. Continuous functions *)
 
-  Lemma measurable_of_continuity_pt (f : R -> R) (hf : forall x, continuity_pt f x)
-    : IsMeasurableMap f.
-  Proof. pose proof (iscontinuous_of_pt f hf). exact (borel_continuous_R f). Qed.
-
   Lemma integrable_circle_continuous (f : R -> R) (hf : forall x, continuity_pt f x)
     : IsIntegrable circle_measure f.
   Proof.
@@ -114,12 +107,6 @@ Section CircleMeasure.
   Qed.
 
   (** * 3. The integrals of [cos] and [sin] *)
-
-  Lemma continuity_pt_cos_freq (t x : R) : continuity_pt (fun y => cos (t * y)) x.
-  Proof. exact (continuity_pt_scale cos continuity_pt_cos t x). Qed.
-
-  Lemma continuity_pt_sin_freq (t x : R) : continuity_pt (fun y => sin (t * y)) x.
-  Proof. exact (continuity_pt_scale sin continuity_pt_sin t x). Qed.
 
   Local Lemma minus_pi_le_pi : - pi ≤ pi.
   Proof.

@@ -55,6 +55,12 @@ Section TrigBounds.
              (continuity_pt_id x)).
   Qed.
 
+  Lemma continuity_pt_cos_freq (t x : R) : continuity_pt (fun y => cos (t * y)) x.
+  Proof. exact (continuity_pt_scale cos continuity_pt_cos t x). Qed.
+
+  Lemma continuity_pt_sin_freq (t x : R) : continuity_pt (fun y => sin (t * y)) x.
+  Proof. exact (continuity_pt_scale sin continuity_pt_sin t x). Qed.
+
   (** * 2. Lipschitz bounds *)
 
   (** [cos] and [sin] are 1-Lipschitz, as their derivatives are bounded

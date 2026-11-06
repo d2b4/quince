@@ -1107,25 +1107,6 @@ are under [literature/](literature/README.md).
 
 ## Open foundation gaps, taken after defects and before new nodes
 
-**S26-1.** General lemmas sit in `Fourier/` files, and two files load measure theory for
-them. Scratch copies of `Periodic` and `FejerKernel` without `CircleMeasure` compile with
-`two_pi_pos`, and for `FejerKernel` also `continuity_pt_cos_freq`, given as stubs, so 89 and
-80 of the modules they load, those files' closures being 218, serve one or two lemmas.
-`PeriodicExtend` uses `CircleMeasure` only for `two_pi_pos` too. The others stranded:
-`continuity_pt_sin_freq` (`CircleMeasure`), `continuity_pt_sum_range` (`FejerKernel`),
-`inv_sqrt_pos` (`TrigSystem`), `inv_sqrt_mul` (`PartialSums`), `lp_norm_square` and
-`ae_ne_point` (`CircleDense`), `measurable_of_continuity_pt` (`CircleMeasure`), whose body
-`Measure/LebesgueContinuous`, `IntegralDilate`, `BoxContinuous` and
-`Learning/ETCDecomposition`, `UCBDecomposition` each write out. What it costs: a change in
-`Measure/` rebuilds the kernels and the Riemann integrals over a period, which cannot be
-affected; a later file needing one of these must import a Fourier file or prove it again;
-Fourier series (c) builds on these files. Fix, in one batch: move each to `Analysis/Pi`,
-`TrigBounds`, `Continuity` or `Sqrt`, or `Measure/MeasurableReal`, `L2Inner` or a file holding
-`lebesgue`, all inside the layer table; drop `CircleMeasure` from `Periodic`, `PeriodicExtend`
-and `FejerKernel`; use `measurable_of_continuity_pt` at those five sites where the universes
-allow (`borel_continuous_R`'s entries in [pitfalls.md](process/pitfalls.md)). A low file
-changes, so run `dune build -j3` first under a memory cap.
-
 **S26-2.** `FejerKernel` proves `sum_range` lemmas that `Hierarchy/RangeSum` has or nearly
 has. `sum_range_congr_R` is `fold_range_ext`, with the hypothesis on every `k`, and so is
 `Learning/GhostSigns.sum_range_congr_lt`, for `R` only. `sum_range_of_zero` is `sum_range_zeros`,
@@ -1136,16 +1117,16 @@ again inside proofs. `sum_range_one` is `sum_range_const` with `INR_of_nat`.
 it gains: one name each; `FejerIntegral`, `PartialSums` and `Parseval` use these, and (c) would
 too. Fix, in one batch: add
 `sum_range_succ` and `sum_range_ext` to `RangeSum` for any `A`, replace every copy above, delete
-them. `RangeSum` is low, so run `dune build -j3` first under a memory cap; or, if `rewrite` accepts
-them, use `fold_range_succ` and `fold_range_ext` and leave `RangeSum` alone.
+them. `RangeSum` is low (S26-1's change to `Analysis/Continuity`, loaded by 998 files, took about 24
+minutes at `dune build -j3`, over three runs of the Bash limit), so build that way first; or, if
+`rewrite` accepts them, use `fold_range_succ` and `fold_range_ext` and leave `RangeSum` alone.
 
-**S26-3.** Four files over the line guideline split by subject, each along its own section
-headings. `PartialSums` (328 lines): the product sum `trig_kernel_sum`, the convolutions, and the
+**S26-3.** Three files over the line guideline split by subject, each along its own section
+headings. `PartialSums` (323 lines): the product sum `trig_kernel_sum`, the convolutions, and the
 mean as a polynomial with `pad_coef`, which `Parseval`'s `pad_coef_sum_ge` belongs beside.
-`FejerKernel` (322): closed forms; then non-negative, even, periodic, continuous. `TrigSystem`
-(280): the codes and functions; then orthonormality and the classes. `CircleMeasure` (258): the
-measure; then the integrals of `cos` and `sin`, 134 lines. What it costs: a later file loads
-all of one to use a part of it. Fix, in one batch, after S26-1, which moves some of their lemmas: split the four, statements unchanged, and
+`FejerKernel` (313): closed forms; then non-negative, even, periodic, continuous. `TrigSystem`
+(277): the codes and functions; then orthonormality and the classes. What it costs: a later file
+loads all of one to use a part of it. Fix, in one batch: split the three, statements unchanged, and
 import the parts each file uses.
 
 **S26-4.** The trigonometric polynomial has a name, `trig_sum` (`Parseval`), that comes after

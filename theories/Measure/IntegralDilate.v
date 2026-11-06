@@ -50,8 +50,8 @@ Section Dilate.
   Context `{Univalence} `{ExcludedMiddle}.
 
   Global Instance measurable_scale (c : R) : IsMeasurableMap (fun x : R => c * x)
-    := borel_continuous_R _ (IsContinuous0 := iscontinuous_of_pt _
-         (fun x => continuity_pt_scal c _ x (continuity_pt_id x))).
+    := measurable_of_continuity_pt _
+         (fun x => continuity_pt_scal c _ x (continuity_pt_id x)).
 
   Lemma preimage_scale (c : R) (hc : c <> 0) (V : R -> HProp)
     : preimage (fun x => c * x) V = dilate (/ c) V.

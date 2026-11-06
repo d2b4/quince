@@ -26,7 +26,7 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations.
+From Quince.Hierarchy Require Import Operations Notations RangeSum.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences FunctionLimits.
@@ -92,6 +92,15 @@ Lemma continuity_pt_clamp (lo hi x0 : R) : continuity_pt (clamp lo hi) x0.
 Proof.
   apply continuity_pt_of_full. intros eps peps.
   exact (tr (eps; (peps, fun x hx => Rle_lt_trans _ _ _ (clamp_dist lo hi x x0) hx))).
+Qed.
+
+Lemma continuity_pt_sum_range (f : nat -> R -> R) (n : nat) (x : R)
+  (h : forall k, continuity_pt (f k) x)
+  : continuity_pt (fun y => sum_range (fun k => f k y) n) x.
+Proof.
+  induction n as [| n IH].
+  - exact (continuity_pt_const 0 x).
+  - exact (continuity_pt_plus _ _ x IH (h n)).
 Qed.
 
 (** * 3. Composition and sequences *)

@@ -29,8 +29,8 @@ From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsT
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Continuity TrigSeries TrigBounds Pi Sqrt.
 From Quince.LinearAlgebra Require Import Orthonormal.
-From Quince.Measure Require Import MeasurableMap Borel Integrable IntegralLinear LpIntegrable
-  LpSpace L2Inner L2Hilbert.
+From Quince.Measure Require Import MeasurableMap MeasurableReal Borel Integrable IntegralLinear
+  LpIntegrable LpSpace L2Inner L2Hilbert.
 From Quince.Fourier Require Import CircleMeasure.
 
 Local Open Scope hierarchy_scope.
@@ -103,9 +103,6 @@ Section TrigSystem.
 
   Global Instance measurable_trig (n : nat) : IsMeasurableMap (trig n)
     := measurable_of_continuity_pt _ (continuity_pt_trig n).
-
-  Lemma inv_sqrt_pos (y : R) (hy : 0 < y) : 0 < / sqrt y.
-  Proof. exact (Rinv_pos _ (sqrt_lt_pos y hy)). Qed.
 
   Lemma trig_norm_bound (k : nat) : trig_norm k ≤ / sqrt pi.
   Proof.

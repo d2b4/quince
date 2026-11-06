@@ -23,7 +23,6 @@ From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import NatRound Continuity Derivatives Pi Integral IntegralLinear
   IntegralContinuous Primitive IntegrationRules ExtremeValue UniformContinuity.
-From Quince.Fourier Require Import CircleMeasure.
 
 Local Open Scope hierarchy_scope.
 

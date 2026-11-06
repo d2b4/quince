@@ -89,6 +89,15 @@ Proof.
   apply ap. pose proof Rlt_0_2. field_lra.
 Qed.
 
+Lemma inv_sqrt_pos (y : R) (hy : 0 < y) : 0 < / sqrt y.
+Proof. exact (Rinv_pos _ (sqrt_lt_pos y hy)). Qed.
+
+Lemma inv_sqrt_mul (y : R) (hy : 0 < y) : / sqrt y * / sqrt y = / y.
+Proof.
+  pose proof (sqrt_lt_pos y hy) as s.
+  refine (_ @ ap (fun u => / u) (sqrt_sqrt y (Rlt_le_incl _ _ hy))). field_lra.
+Qed.
+
 (** * The order: monotone, the only non-negative root *)
 
 Lemma sqrt_le_mono (x y : R) (hx : 0 ≤ x) (hxy : x ≤ y) : sqrt x ≤ sqrt y.

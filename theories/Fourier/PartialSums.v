@@ -25,7 +25,8 @@ From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Continuity TrigSeries TrigIdentities Pi Sqrt Integral
   IntegralLinear IntegralContinuous.
-From Quince.Measure Require Import MeasurableMap Borel Integrable IntegralLinear L2Inner.
+From Quince.Measure Require Import MeasurableMap Borel Integrable IntegralLinear L2Inner
+  MeasurableReal.
 From Quince.Fourier Require Import CircleMeasure TrigSystem RiemannLebesgue FejerKernel
   FejerIntegral Periodic.
 
@@ -54,12 +55,6 @@ Section Kernel.
   Lemma trig_odd (N : nat) (x : R)
     : trig (S (N + N))%nat x = / sqrt pi * sin (INR (S N) * x).
   Proof. unfold trig. cbn [trig_half]. rewrite trig_half_double. reflexivity. Qed.
-
-  Lemma inv_sqrt_mul (y : R) (hy : 0 < y) : / sqrt y * / sqrt y = / y.
-  Proof.
-    pose proof (sqrt_lt_pos y hy) as s.
-    refine (_ @ ap (fun u => / u) (sqrt_sqrt y (Rlt_le_incl _ _ hy))). field_lra.
-  Qed.
 
   Lemma cos_freq_difference (a x t : R)
     : cos (a * (x - t)) = cos (a * t) * cos (a * x) + sin (a * t) * sin (a * x).

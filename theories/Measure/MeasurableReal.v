@@ -145,6 +145,10 @@ Section Real.
   Lemma iscontinuous_of_pt (g : R -> R) (h : forall x, continuity_pt g x) : IsContinuous g.
   Proof. exact (fst (continuity_iff g) h). Qed.
 
+  Lemma measurable_of_continuity_pt (f : R -> R) (hf : forall x, continuity_pt f x)
+    : IsMeasurableMap f.
+  Proof. pose proof (iscontinuous_of_pt f hf). exact (borel_continuous_R f). Qed.
+
   Global Instance measurable_real_scal (c : R) (f : X -> R) `{!IsMeasurableMap f}
     : IsMeasurableMap (fun x => c * f x) | 2.
   Proof.

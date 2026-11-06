@@ -142,15 +142,6 @@ Section CircleDense.
              (fun x => continuity_pt_mult _ _ x (hc x) (hc x))).
   Qed.
 
-  Lemma lp_norm_square (mu : (R -> HProp) -> ennreal) `{!IsMeasure mu} (h : R -> R)
-    : lp_norm mu 2 h * lp_norm mu 2 h = l2_inner mu h h.
-  Proof.
-    pose proof Rlt_0_2. pose proof Rlt_0_1.
-    assert (hp : 0 < 2) by linarith.
-    rewrite l2_inner_self, <- (lp_norm_power mu 2 hp h).
-    exact (power_two _ (lp_norm_nonneg mu 2 h))^.
-  Qed.
-
   Lemma lp_norm_circle_sup (h : R -> R) (hc : forall x, continuity_pt h x) (M : R) (hM0 : 0 ≤ M)
     (hM : forall x, - pi ≤ x -> x ≤ pi -> Rabs (h x) ≤ M)
     : lp_norm circle_measure 2 h ≤ sqrt (2 * pi) * M.

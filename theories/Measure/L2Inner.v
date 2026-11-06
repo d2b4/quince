@@ -124,6 +124,15 @@ Section L2.
     unfold l2_inner, lp_integral. apply ap, path_forall. intros x. exact (power_abs_two (f x))^.
   Qed.
 
+  Lemma lp_norm_square (h : X -> R)
+    : lp_norm mu 2 h * lp_norm mu 2 h = l2_inner h h.
+  Proof.
+    pose proof Rlt_0_2. pose proof Rlt_0_1.
+    assert (hp : 0 < 2) by linarith.
+    rewrite l2_inner_self, <- (lp_norm_power mu 2 hp h).
+    exact (power_two _ (lp_norm_nonneg mu 2 h))^.
+  Qed.
+
   Lemma l2_inner_self_nonneg (f : X -> R) : 0 ≤ l2_inner f f.
   Proof. rewrite l2_inner_self. exact (lp_integral_nonneg mu 2 f). Qed.
 

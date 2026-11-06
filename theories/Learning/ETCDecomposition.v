@@ -77,7 +77,7 @@ Section Decomposition.
                      (etc_gt_independent P k Z mZ hZ enc henc arm m hcount n i s
                         (fun y => y) (fun y => y) _ _) in _).
     2: exact (fst q, snd q @ ap _ (hmu i s)).
-    exact (borel_continuous_R (fun y => y) (IsContinuous0 := iscontinuous_of_pt _ continuity_pt_id)).
+    exact (measurable_of_continuity_pt (fun y => y) continuity_pt_id).
   Qed.
 
   (** Lemma 4.5 for ETC: the regret [n μ_* - E [Σ_{t<n} X_t]] is the

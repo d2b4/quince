@@ -135,7 +135,7 @@ Section BoxContinuous.
     refine (integral_lebesgue_vec_S n _ @ _).
     apply (ap (integral (lebesgue_vec n))). apply path_forall. intros y.
     rewrite (lebesgue_riemann_continuous _ (continuous_last n f y) _ _ (hab (inr tt))).
-    pose proof (@borel_continuous_R _ _ (iscontinuous_of_pt _ (continuous_last n f y))).
+    pose proof (measurable_of_continuity_pt _ (continuous_last n f y)).
     rewrite <- (lebesgue_riemann_closed _ (locally_bounded_continuous _ (continuous_last n f y))
                   _ _ (hab (inr tt))).
     pose proof (measurable_rind (closed_interval (a (inr tt)) (b (inr tt)))

@@ -25,9 +25,9 @@ From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat
 From Quince.Hierarchy Require Import Notations OrderedSquares RangeSum.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
 
-From Quince.Analysis Require Import Continuity TrigSeries TrigIdentities Pi.
+From Quince.Analysis Require Import Continuity TrigSeries TrigIdentities TrigBounds Pi.
 
-From Quince.Fourier Require Import TrigIntegrals CircleMeasure.
+From Quince.Fourier Require Import TrigIntegrals.
 
 Local Open Scope hierarchy_scope.
 
@@ -282,15 +282,6 @@ Section Kernels.
   Qed.
 
 End Kernels.
-
-Lemma continuity_pt_sum_range (f : nat -> R -> R) (n : nat) (x : R)
-  (h : forall k, continuity_pt (f k) x)
-  : continuity_pt (fun y => sum_range (fun k => f k y) n) x.
-Proof.
-  induction n as [| n IH].
-  - exact (continuity_pt_const 0 x).
-  - exact (continuity_pt_plus _ _ x IH (h n)).
-Qed.
 
 Lemma continuity_pt_dirichlet (N : nat) (x : R) : continuity_pt (dirichlet N) x.
 Proof.

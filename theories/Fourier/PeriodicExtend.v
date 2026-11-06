@@ -24,7 +24,7 @@ From Quince.Hierarchy Require Import Notations.
 From Quince.Reals Require Import Axioms Derived Ring Inequalities Dist.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Continuity Pi.
-From Quince.Fourier Require Import CircleMeasure Periodic.
+From Quince.Fourier Require Import Periodic.
 
 Local Open Scope hierarchy_scope.
 
