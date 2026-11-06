@@ -1113,9 +1113,4 @@ None open.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-S10-13, found by the review of section 10 (2026-11-06): an import that adds modules
-to a file's closure. `NumberTheory/WilsonResidues` imports `PrimeDivides` and
-compiles without it, and that import alone brings `PrimeDivides` and
-`Combinatorics/PrimeDividesPrime` into its closure, so changing either rebuilds it.
-The files above it reach both by other imports, so only this file gains. Fix: remove
-the import, then build the library; add it to any file above that relied on it.
+None open.

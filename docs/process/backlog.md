@@ -9,9 +9,9 @@ maintain status columns. Pitfalls met while proving are in
   compiles without an import does not need it; these disagree for a module a file
   uses but also loads through another import. In section 10, 87 of 459 Quince
   imports can be removed by the second test, all 87 together in each file, and only
-  one of them (S10-13) changes any file's closure, so the other 86 save no rebuild
-  and leave those files relying on other files' imports. The section 10 review did
-  not record them as defects. Decide which test holds.
+  one of them (S10-13, since fixed) changed any file's closure, so the other 86 save
+  no rebuild and leave those files relying on other files' imports. The section 10
+  review did not record them as defects. Decide which test holds.
 - 2026-10-22: the rocq MCP server's `rocq_start` by theorem fails for a
   theorem inside a `Section` whose `Context` it uses ("The reference X
   was not found"), and by position returned no goals in

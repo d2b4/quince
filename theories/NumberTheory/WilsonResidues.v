@@ -23,8 +23,7 @@ From Quince.Combinatorics Require Import ListSum ListNoDup Factorial.
 From Quince.Numbers Require Import Int.
 From Quince.Algebra Require Import QuotientGroup IdealGenerated QuotientRing Divisibility.
 From Quince.Numbers Require Import IntAbs.
-From Quince.NumberTheory Require Import IntDivides IntResidue PrimeDivides IntMod
-  IntModFinite.
+From Quince.NumberTheory Require Import IntDivides IntResidue IntMod IntModFinite.
 
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
