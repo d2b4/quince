@@ -118,7 +118,9 @@ Section TranslateIntegral.
     : lintegral (lebesgue_vec n) (fun x => f (vec_shift v x)) = lintegral (lebesgue_vec n) f.
   Proof.
     pose proof (ismeasure_lebesgue_vec n).
-    refine ((lintegral_pushforward (vec_shift v) (lebesgue_vec n) f)^ @ _).
+    refine ((lintegral_pushforward (vec_shift v) (lebesgue_vec n) f
+               (IsMeasurableMap0 := measurable_vec_map_change _ _ _ (measurable_vec_shift n v)))^
+            @ _).
     exact (lintegral_agree _ _ (lebesgue_vec_translate n v) f).
   Qed.
 
@@ -127,7 +129,9 @@ Section TranslateIntegral.
     : integral (lebesgue_vec n) (fun x => f (vec_shift v x)) = integral (lebesgue_vec n) f.
   Proof.
     pose proof (ismeasure_lebesgue_vec n).
-    refine ((integral_pushforward (vec_shift v) (lebesgue_vec n) f)^ @ _).
+    refine ((integral_pushforward (vec_shift v) (lebesgue_vec n) f
+               (IsMeasurableMap0 := measurable_vec_map_change _ _ _ (measurable_vec_shift n v)))^
+            @ _).
     exact (integral_agree _ _ (lebesgue_vec_translate n v) f).
   Qed.
 
@@ -178,7 +182,8 @@ Section PermuteIntegral.
     : lintegral (lebesgue_vec n) (fun x => f (fun i => x (e i))) = lintegral (lebesgue_vec n) f.
   Proof.
     pose proof (ismeasure_lebesgue_vec n).
-    refine ((lintegral_pushforward (fun x : Fin n -> R => fun i => x (e i)) (lebesgue_vec n) f)^
+    refine ((lintegral_pushforward (fun x : Fin n -> R => fun i => x (e i)) (lebesgue_vec n) f
+               (IsMeasurableMap0 := measurable_vec_map_change _ _ _ (measurable_vec_permute n e)))^
             @ _).
     exact (lintegral_agree _ _ (lebesgue_vec_permute n e) f).
   Qed.
@@ -188,7 +193,8 @@ Section PermuteIntegral.
     : integral (lebesgue_vec n) (fun x => f (fun i => x (e i))) = integral (lebesgue_vec n) f.
   Proof.
     pose proof (ismeasure_lebesgue_vec n).
-    refine ((integral_pushforward (fun x : Fin n -> R => fun i => x (e i)) (lebesgue_vec n) f)^
+    refine ((integral_pushforward (fun x : Fin n -> R => fun i => x (e i)) (lebesgue_vec n) f
+               (IsMeasurableMap0 := measurable_vec_map_change _ _ _ (measurable_vec_permute n e)))^
             @ _).
     exact (integral_agree _ _ (lebesgue_vec_permute n e) f).
   Qed.

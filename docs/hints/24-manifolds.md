@@ -1877,6 +1877,20 @@ from other charts, so read in one chart it is only locally a restriction: `Sel` 
 extension of `ρ w` on a half-ball, and `stokes_half_chart` needs one. Split `ρ w` once more in its own
 chart by plateaus on `R`ⁿ⁺¹, which are smooth everywhere, so each piece has the one extension.
 
+**Decisions (c4), landed 2026-11-05.** The sum is taken twice. `stokes_half_reading` splits a
+reading in one chart by plateaus (`stokes_reading_ball`), and `stokes_manifold` splits `w` over a
+finite partition (`stokes_partial_sum`), so each piece of the second is a case of the first
+(`stokes_one_chart`). A chart with no boundary point is the same theorem with both sides `0`: the
+slice `{t | Vc i (0, t)}` is empty there. `half_chart_integral` is over `half_interior`, and
+`stokes_half_chart` over `Vc`; `HalfNull` joins them, as `x₀ = 0` is null. The compactness of
+`K ∩ ∂M` for the boundary's support is `Topology/Subspace.compact_sub_closed`, which now resizes
+(`PropResizing`), since the cover's index holds predicates on the subspace.
+`StokesFor w` holds the statement for every proof about `w`, so that induction on the list need not
+carry the proofs. The two sides meet at one instance of `integral` only since
+`integral_lebesgue_vec_translate` and `_permute` read their map through
+`measurable_vec_map_change`: before that, Stokes on a box put the `n`-dimensional integral's
+σ-algebra above `lebesgue_vec`'s, and the change of variables under `manifold_integral` put it below.
+
 **Lemmas in build order.** The manifold statement is not given in Rocq. A shape
 that fits the rows above: a form on `M` as a family `w : I -> form n k` of chart
 representatives with `w i = pullback (φⱼ ∘ ψᵢ) (Tᵢⱼ) (w j)` on overlaps, as
@@ -1908,7 +1922,7 @@ partition of unity `ρ`, as `Differential/ManifoldIntegral` has it.
 third equality, one chart (landed 2026-11-05); the rest of step 2, split 2026-11-05 as
 no form or integral sat on `IsHalfChart`: (c1) forms and partitions on an atlas with
 boundary (landed 2026-11-05), (c2) the integral (landed 2026-11-05), (c3) `d` and the
-restriction to the boundary (landed 2026-11-05), (c4) the theorem; the divergence theorem its own row, needing the Hodge star
+restriction to the boundary (landed 2026-11-05), (c4) the theorem (landed 2026-11-05); the divergence theorem its own row, needing the Hodge star
 or a unit normal.
 
 **Checked against.** Sjamaar, revised 2017 edition, pp. 113, 119, 120–121

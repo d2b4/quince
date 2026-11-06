@@ -275,6 +275,20 @@ entry when the tool is fixed so that the trap is gone.
 
 ## Universes
 
+- 2026-11-05: `refine (stokes_half_reading ...)` and `exact (chart_integral_boundary ...)^`
+  failed with two `integral (lebesgue_vec n)` that print alike ("Unable to unify"), with no
+  "Universe inconsistency". The instances were incompatible: `integral_diffeo` has `integral`'s level below a level of
+  `lebesgue_vec`, and `integral_lebesgue_vec_permute`, through `measurable_into_vec`, had it
+  above. To find such a thing: put the attempt in a scratch file with
+  `Set Printing Universes`, `Print` the two lemmas, match the printed instance's positions and search
+  the constraints after `|=` for a cycle. A map on `Fin n -> R` that a measure is pushed along
+  goes through `measurable_vec_map_change` (`Measure/LebesgueVecInvariant`). Keeping the
+  universes flexible with `Definition ... := ltac:(...)` did not help.
+- 2026-11-05: `IsCompact` cannot take a cover whose index holds `vec -> HProp` when the compactness
+  hypothesis sits at a lower universe, so a cover indexed by the sets themselves is refused. Index by
+  data (`vec * R`) and put `LEM (merely (BallData a d))` in the set
+  (`Differential/StokesHalfReading`, `ball_set`), or resize the sets with `lower_subset`
+  (`Topology/Subspace.compact_sub_closed`).
 - 2026-11-05: a section `Context` holding `hDa : IsHalfExtDeriv Vc a Da`
   made `refine (ext_deriv_basis_zero ...)` fail with two `ext_deriv` terms
   that print alike and differ in universe instance, one with a section
@@ -777,6 +791,10 @@ entry when the tool is fixed so that the trap is gone.
 
 ## Instance search
 
+- 2026-11-05: a `#[local] Instance : IsTopology space := istopology_sub A` has `open_sub A` as its
+  `Open`, not the global `open_boundary_space`, which is that by definition. Terms then mix the two
+  and print alike. State the instance as `@IsTopology space (open_boundary_space Uc phi)`
+  (`Differential/StokesManifold`).
 - 2026-11-05: `Proof. unfold IsOrientationPreserving. exact _. Qed.` never returned, though the
   same proof of `ishprop_isorientedatlas` is instant; the difference is the two atlases in
   `read_jacobian`. The instance was unused and is gone. Do not state an `IsHProp` for

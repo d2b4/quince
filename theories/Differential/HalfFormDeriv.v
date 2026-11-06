@@ -217,6 +217,20 @@ Section Reading.
                  (snd (fst (Pb u)) nil (leq_refl 1) y wb j)).
   Qed.
 
+  (** Readings that agree on [A] have the one derivative there. *)
+  Theorem half_ext_deriv_ext (A : vec -> HProp) (oA : IsOpenHalf A) (a b : form n.+1 k)
+    (ha : IsSmoothHalfReading A a) (hb : IsSmoothHalfReading A b)
+    (e : forall y v, A y -> a y v = b y v) (y : vec) (ay : A y) (v : Fin k.+1 -> vec)
+    : half_ext_deriv A oA a ha y v = half_ext_deriv A oA b hb y v.
+  Proof.
+    pose proof (ha y ay) as c. strip_truncations. destruct c as [W [F h]].
+    pose proof (ishalfextension_smooth_at h) as hE.
+    rewrite (half_ext_deriv_value A oA a ha y ay W F _ hE).
+    rewrite (half_ext_deriv_value A oA b hb y ay W F (smooth_at_partials h)
+               (fst hE, (fst (snd hE), fun z u wz az => snd (snd hE) z u wz az @ e z u az))).
+    reflexivity.
+  Qed.
+
 End Reading.
 
 Section ReadingSmooth.

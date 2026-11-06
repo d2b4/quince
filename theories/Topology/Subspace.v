@@ -91,44 +91,66 @@ Example open_sub_top `{Funext} {X : Type} `{IsTopology X}
 
 (** * 3. Compact subsets of a closed subspace *)
 
-Fixpoint inl_firsts {J : Type} {S : J -> Type} (l : list ({j : J & S j} + Unit)) : list J
+Fixpoint inl_firsts {J : Type} (l : list (J + Unit)) : list J
   := match l with
      | nil => nil
-     | inl s :: m => s.1 :: inl_firsts m
+     | inl j :: m => j :: inl_firsts m
      | inr _ :: m => inl_firsts m
      end.
 
-Lemma inlist_inl_firsts {J : Type} {S : J -> Type} (s : {j : J & S j})
-  (l : list ({j : J & S j} + Unit)) (h : InList (inl s) l) : InList s.1 (inl_firsts l).
+Lemma inlist_inl_firsts {J : Type} (j : J) (l : list (J + Unit)) (h : InList (inl j) l)
+  : InList j (inl_firsts l).
 Proof.
-  induction l as [| [s' | u] m IH]; [exact h | |].
+  induction l as [| [j' | u] m IH]; [exact h | |].
   - destruct h as [e | h].
-    + exact (inl (ap pr1 (path_sum_inl _ e))).
+    + exact (inl (path_sum_inl _ e)).
     + exact (inr (IH h)).
   - destruct h as [e | h].
     + exact (Empty_rec (inr_ne_inl _ _ e)).
     + exact (IH h).
 Qed.
 
-(** The part of a compact set in a closed subspace is compact there: an open cover of it, with the
-    complement of [A], covers [K]. *)
-Theorem compact_sub_closed `{ExcludedMiddle} `{Funext} {X : Type} `{Open X} (A K : X -> HProp)
-  (cK : IsCompact K) (oA : closed A)
-  : @IsCompact {x : X & A x} (open_sub A) (fun p => K p.1).
-Proof.
-  intros J U hU hcov.
-  set (S := fun j => {W : X -> HProp & prod (is_open W) (forall q : {x : X & A x}, W q.1 -> U j q)}).
-  set (V := fun i : {j : J & S j} + Unit =>
-              match i with inl s => s.2.1 | inr _ => complement A end).
-  refine (Trunc_functor (-1) _ (cK _ V _ _)).
-  - intros [l hl]. exists (inl_firsts l). intros p kp.
-    refine (Trunc_functor (-1) _ (hl p.1 kp)). intros [[s | u] [il vi]].
-    + exact (s.1; (inlist_inl_firsts s l il, snd s.2.2 p vi)).
-    + exact (Empty_rec (vi p.2)).
-  - intros [s | u]; [exact (fst s.2.2) | exact oA].
-  - intros x kx. destruct (LEM (A x) _) as [ax | nx].
-    + refine (Trunc_rec _ (hcov (x; ax) kx)). intros [j uj].
-      refine (Trunc_functor (-1) _ (hU j (x; ax) uj)). intros [W [[oW w] sW]].
-      exact (inl (j; (W; (oW, sW))); w).
-    + exact (tr (inr tt; nx)).
-Qed.
+Section CompactSub.
+
+  Context `{ExcludedMiddle} `{PropResizing} `{Univalence} {X : Type} `{IsTopology X}
+    (A K : X -> HProp).
+
+  (** The union of the open sets of [X] whose trace on [A] lies in [V], resized. *)
+  Local Definition trace_sets (V : {x : X & A x} -> HProp) (x : X) : HProp
+    := Build_HProp (merely {W : X -> HProp
+         & prod (prod (is_open W) (W x)) (forall q : {x : X & A x}, W q.1 -> V q)}).
+
+  Local Definition trace_open (V : {x : X & A x} -> HProp) : X -> HProp
+    := lower_subset (trace_sets V).
+
+  Local Lemma open_trace_open (V : {x : X & A x} -> HProp) : is_open (trace_open V).
+  Proof.
+    apply open_of_neighborhood. intros x hx.
+    pose proof (lower_subset_out (trace_sets V) x hx) as h. strip_truncations.
+    destruct h as [W [[oW wx] sW]].
+    refine (tr (W; (oW, wx, fun y wy => lower_subset_in (trace_sets V) y (tr (W; ((oW, wy), sW)))))).
+  Qed.
+
+  (** The part of a compact set in a closed subspace is compact there: an open cover of it, with the
+      complement of [A], covers [K]. *)
+  Theorem compact_sub_closed (cK : IsCompact K) (oA : closed A)
+    : @IsCompact {x : X & A x} (open_sub A) (fun p => K p.1).
+  Proof.
+    intros J U hU hcov.
+    set (V := fun i : J + Unit => match i with inl j => trace_open (U j) | inr _ => complement A end).
+    refine (Trunc_functor (-1) _ (cK _ V _ _)).
+    - intros [l hl]. exists (inl_firsts l). intros p kp.
+      refine (Trunc_rec _ (hl p.1 kp)). intros [[j | u] [il vi]].
+      + pose proof (lower_subset_out (trace_sets (U j)) _ vi) as h. strip_truncations.
+        destruct h as [W [[_ w] sW]].
+        exact (tr (j; (inlist_inl_firsts j l il, sW p w))).
+      + exact (Empty_rec (vi p.2)).
+    - intros [j | u]; [exact (open_trace_open (U j)) | exact oA].
+    - intros x kx. destruct (LEM (A x) _) as [ax | nx].
+      + refine (Trunc_rec _ (hcov (x; ax) kx)). intros [j uj].
+        refine (Trunc_functor (-1) _ (hU j (x; ax) uj)). intros [W [[oW w] sW]].
+        exact (inl j; lower_subset_in (trace_sets (U j)) x (tr (W; ((oW, w), sW)))).
+      + exact (tr (inr tt; nx)).
+  Qed.
+
+End CompactSub.

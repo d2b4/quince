@@ -315,6 +315,9 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Differential/HalfIntegral.v` | original, the half-space case of `ManifoldIntegral`; `half_integral`, `half_integral_chart`, `half_integral_plus`; Michor, 10.3 and 10.7-10.8 (2026-11-05) |
 | `theories/Differential/HalfFormDeriv.v` | original, the case with boundary of `ManifoldExtDeriv`; `IsSmoothHalfReading`, `half_ext_deriv`, `half_d`, `half_d_transition`, `ishalfform_half_d`, `issmoothhalfform_half_d`, `half_d_plus`, `ishalfsupportedin_half_d`, `iscompactlysupported_half_d`; Michor, 10.11 (2026-11-05) |
 | `theories/Differential/BoundaryForm.v` | original, the descent of `ManifoldExtDeriv` on the boundary atlas; `boundary_reading`, `boundary_reading_transition`, `boundary_form`, `chart_form_boundary_form`, `ismanifoldform_boundary_form`, `issmoothform_boundary_form`, `boundary_form_plus`, `closed_boundary_point`, `iscompactlysupported_boundary_form`; Michor, Lemma 10.10 and 10.11 (2026-11-05) |
+| `theories/Differential/HalfNull.v` | original; `hyperplane`, `hyperplane_null`, `integral_half_interior`; Michor, 10.11, takes this as read (2026-11-05) |
+| `theories/Differential/StokesHalfReading.v` | original, the second split of the theorem in one chart; `StokesReading`, `stokes_reading_plus`, `stokes_reading_ball`, `stokes_half_reading`; Sjamaar, 9.9, step 2 (p. 120), and Michor, 10.11 (2026-11-05) |
+| `theories/Differential/StokesManifold.v` | original; `StokesFor`, `stokes_one_chart`, `partial_sum`, `stokes_partial_sum`, `stokes_manifold`; Michor, 10.11 (p. 129), and Sjamaar, 9.9, step 2 (pp. 119-120) (2026-11-05) |
 
 Notes:
 
