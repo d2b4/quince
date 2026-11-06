@@ -60,14 +60,6 @@ maintain status columns. Pitfalls met while proving are in
   `Algebra/AbSESBaerSum` and `AbSESBaerAssoc`) and `AbSES.Ext`'s
   (`is0bifunctor_ext` to `is1bifunctor_abext`; `Algebra/AbExt` has
   their laws as `ab_ext_pushout_id` to `ab_ext_pushout_pullback`).
-- 2026-10-22: `NumberTheory/Wilson`'s `wilson_mod_11` computes `10!`
-  modulo `11` by `idpath` and takes over 3 GB to check, the rest of the
-  file under 200 MB; a `make verify` at `-j8` beside other builds was
-  killed (signal KILL) while compiling it, and passed when rerun.
-  Compute it with `vm_compute` or a smaller prime. On 2026-11-06 three large
-  rebuilds, one at `-j8` and two at `-j4`, were again killed (signal KILL; dune
-  did not name the compile, so Wilson is not confirmed as the cause) and
-  those at `-j2` and `-j3` passed.
 - 2026-10-21: measure and probability universes, two traps still
   worked around (known defect S6-16, fixed 2026-10-21, left them). The
   product σ-algebra's `swap_pair` puts the source's σ-algebra a

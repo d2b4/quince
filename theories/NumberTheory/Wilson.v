@@ -55,5 +55,5 @@ Section Wilson.
 
 End Wilson.
 
-Example wilson_mod_11
-  : zmod_eqb 11%int (zmod_class 11%int (int_of_nat (factorial 10))) (- one) = true := idpath.
+Example wilson_mod_7
+  : zmod_eqb 7%int (zmod_class 7%int (int_of_nat (factorial 6))) (- one) = true := idpath.

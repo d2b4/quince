@@ -1113,15 +1113,6 @@ None open.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-S10-11, found by the review of section 10 (2026-11-06): an Example that takes about
-19 times the memory of the rest of its file. `NumberTheory/Wilson`'s `wilson_mod_11`
-computes `10!` modulo `11` by `idpath`. A scratch compile of the file takes 3.44 GB
-and 33 s with it; stated at `7` and `6!` the same file takes 183 MB and 0.19 s, and
-it still computes. Large rebuilds have been killed by the kernel beside other builds
-(backlog, 2026-10-22), though Wilson is not confirmed as their cause. Every other
-file of the section compiled under a 2 GB cap. Nothing imports `Wilson`, so waiting
-costs no rework. Fix: restate the Example at `7`, delete the backlog line.
-
 S10-12, found by the review of section 10 (2026-11-06): section hypotheses no
 declaration uses. Twenty-two `Context` hypotheses, in 18 files (two of each in
 `MDP/SoftmaxGap`), can be deleted with the
