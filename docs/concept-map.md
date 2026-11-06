@@ -1112,4 +1112,75 @@ None open.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-None open.
+S21-4, found by the review of section 21 (2026-11-05): the logistic
+loss's results are proved by hand beside the general theorems they are
+instances of. `DeepLearning/LogisticDescent` (273 lines: `gd_grad_small`,
+`gd_loss_to_zero`, `gd_margins_diverge`, `gd_norm_diverges`) repeats
+`LossDescent` (`loss_gd_grad_small` to `loss_gd_norm_diverges`), and
+`gd_grad_small`'s search is `loss_gd_grad_small`'s; `LogisticResidual` (521 lines:
+`logistic_residual_bounded`, `logistic_direction`) repeats `TailResidual`;
+section 4 of `ResidualBound` (`gd_residual` to `gd_direction_of_inner`)
+restates section 2's `loss_residual` lemmas and is used only by
+`LogisticResidual`; `ImplicitBias.gd_direction` is the same again.
+`emp_loss` and `emp_grad` are `loss_risk logistic_loss` and
+`loss_grad (fun u => - logistic (- u))` by `idpath` (`LossRisk`'s own
+Examples). The logistic loss meets every hypothesis, with `β = 1/4` and
+`μ₊ = μ₋ = 1`, `u₊ = u₋ = 0`: `σ(-u) = e^{-u}/(1 + e^{-u})` is at most
+`e^{-u}` and at least `(1 - e^{-u}) e^{-u}`, and `σ(-u) ≥ 1/2` for `u ≤ 0`.
+The review compiled the assembly against the present statements of
+`tail_residual_bounded`, `loss_gd_risk_to_zero` and `theorem3_direction`,
+with those facts as hypotheses; they are not yet proved in Rocq. Fixing
+it removes roughly 700 lines and states what the section lacks: no
+theorem concludes Theorem 3 of Soudry et al. at the logistic loss, so
+nothing in the library shows the hypotheses of `theorem3_direction` can
+be met. Built on: nothing outside
+the two logistic files uses their theorems; `LossDescent` imports
+`sep_const`, and `TailResidual` imports `kkt_weight`, `kkt_mult` and
+`residual_sq_le_from`, from them, general facts in files that name one
+loss. Fix: a file `DeepLearning/LogisticTail` with the five facts, the
+named logistic theorems restated there as instances (keeping their
+statements), Theorem 3's residual and direction at the logistic loss
+added, the three helpers moved beside their users, `LogisticDescent`,
+`LogisticResidual` and `ResidualBound`'s section 4 deleted, and rows
+(a3), (b3a), (b3b) and (c2a) updated.
+
+S21-5, found by the review of section 21 (2026-11-05):
+`ImplicitBias.direction_of_bounded_residual` is
+`StageDirection.direction_of_loglog_residual` at `A = 0`, `T = 0`, and
+the second's header says its proof is the first's with `c ln t` in place
+of a constant. Stating it once gains one 50-line proof to maintain.
+Built on: `ImplicitBias.gd_direction` and
+`ResidualBound.loss_direction_of_bounded` use the first,
+`theorem3_direction` the second. Fix: move
+`direction_of_loglog_residual` and `ln_le_lin` to `ImplicitBias`, derive
+`direction_of_bounded_residual` from it; its statement stays.
+
+S21-6, found by the review of section 21 (2026-11-05): generic facts
+about reals and range sums restated in the files that first needed them.
+`sq_le_of_abs` (`StageSuppSeries`), `sq_le_of_abs_le`
+(`Analysis/ContinuousPartials`) and `sqr_le_of_abs_le`
+(`Learning/SignBoundedDiff`) have one statement; so do `abs_sum_fin_le`
+(`NetworkRademacher`) and `Rabs_sum_fin_le` (`Differential/DiffeoGood`).
+`StageQPoint.sum_range_plus` is `fold_range_op` at `plus`;
+`sum_range_zeros` is `sum_range_stop` at `k = 0`;
+`Differential/PartitionExists.sum_range_tail_zero` is `sum_range_stop`
+with a stronger hypothesis; `DepthSeparation.INR_pow_two` is
+`Archimedean.INR_nat_pow` at 2. Stating each once gains a name a later
+file finds by searching, and the copies stop growing: `StageQPoint` is
+imported by later stage files for its sums. Built on: 11 uses of the
+squares lemma across the three names, `sum_range_plus` in 5 files,
+`sum_range_zeros` in 4. Fix: the squares lemma in `Reals/`,
+`Rabs_sum_fin_le` beside `Rabs_sum_range_le` in `Analysis/AbsoluteSeries`,
+`sum_range_stop` in `Hierarchy/RangeSum` (each inside the layer table),
+the copies deleted and their uses renamed.
+
+S21-7, found by the review of section 21 (2026-11-05): two files well
+over the line guideline split at a section boundary.
+`DeepLearning/TailResidual` (502 lines) holds the scalar bounds of its
+section 1 and the gradient-descent section 2; `FrobeniusPeel` (450) holds
+the vector-sample complexity and the Frobenius layer class (sections 1
+and 2) before the sign-vector pick and the lemma (sections 3 and 4).
+Splitting gains files that read by subject, and each is below the
+guideline for later edits. Built on: `TailResidual` by nothing outside
+its row; `FrobeniusPeel` by `FrobeniusNetwork`. Fix: move the first
+sections of each to their own file, statements unchanged.
