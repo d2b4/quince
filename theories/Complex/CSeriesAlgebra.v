@@ -69,6 +69,12 @@ Qed.
 
 (** * 2. Tails *)
 
+Lemma C_cv_tail (u : nat -> C) (l : C) (N : nat) (h : C_cv u l) : C_cv (fun n => u (n + N)%nat) l.
+Proof.
+  intros eps he. refine (Trunc_functor (-1) _ (h eps he)). intros [M HM]. exists M.
+  intros n Hn. exact (HM _ (leq_trans Hn (leq_add_r n N))).
+Qed.
+
 Lemma C_cv_S (u : nat -> C) (l : C) : C_cv u l -> C_cv (fun n => u (S n)) l.
 Proof.
   intros hu eps heps. refine (Trunc_functor (-1) _ (hu eps heps)). intros [N H]. exists N.

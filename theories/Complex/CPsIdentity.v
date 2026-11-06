@@ -148,9 +148,11 @@ Qed.
 
 (** * 4. Uniqueness of the coefficients *)
 
-(** Points of a disc, off its centre, converging to the centre. *)
-Lemma C_disc_seq (c : C) (r : R) (hr : 0 < r)
-  : {u : nat -> C & ((C_cv u c) * ((forall n, u n <> c) * (forall n, Cmod (u n - c) < r)))%type}.
+(** Positive radii converging to [0]: the points [c + s n] of a disc, off its
+    centre, converge to the centre. *)
+Lemma C_radial_seq (c : C) (r : R) (hr : 0 < r)
+  : {s : nat -> R & prod (forall n, 0 < s n)
+      (prod (forall n, s n < r) (C_cv (fun n => c + C_of_R (s n)) c))}.
 Proof.
   pose proof Rlt_0_2 as P2. pose proof Rlt_0_1 as P1.
   assert (x0 : 0 < (1 / 2 : R)) by exact (Rdiv_pos _ _ P1 P2).
@@ -162,28 +164,35 @@ Proof.
     - change (pow (1 / 2) (S (S n))) with ((1 / 2 : R) * pow (1 / 2) (S n)).
       pose proof (Rmult_lt_compat_l _ _ _ x0 IH) as K. refine (Rlt_trans _ _ _ K _).
       pose proof (Rhalf_sum 1); linarith. }
-  assert (A : forall n, Cmod (c + C_of_R (r * pow (1 / 2) (S n)) - c) = r * pow (1 / 2) (S n)).
-  { intro n. pose proof (Rmult_lt_0_compat _ _ hr (P (S n))) as Q.
-    assert (e1 : c + C_of_R (r * pow (1 / 2) (S n)) - c = C_of_R (r * pow (1 / 2) (S n)))
-      by cring_paths.
-    rewrite e1, Cmod_C_of_R. exact (Rabs_right _ (Rlt_le_incl _ _ Q)). }
-  exists (fun n => c + C_of_R (r * pow (1 / 2) (S n))). refine (_, (_, _)).
+  exists (fun n => r * pow (1 / 2) (S n)). refine (_, (_, _)).
+  - intro n. exact (Rmult_lt_0_compat _ _ hr (P (S n))).
+  - intro n.
+    pose proof (Rmult_lt_compat_l _ _ _ hr (L n)) as K.
+    refine (Rlt_rewrite_r _ K). ring_paths.
   - intros eps he.
     refine (Trunc_functor (-1) _ (pow_lt_1_zero_pos _ x0 x1 (eps / r) (Rdiv_pos _ _ he hr))).
     intros [N HN]. exists N. intros n Hn.
     pose proof (HN (S n) (leq_succ_r Hn)) as K. unfold Rdist in K.
     pose proof (Rle_abs (pow (1 / 2) (S n) - 0)) as Q.
-    rewrite A.
+    pose proof (Rmult_lt_0_compat _ _ hr (P (S n))) as Q0.
+    assert (e1 : c + C_of_R (r * pow (1 / 2) (S n)) - c = C_of_R (r * pow (1 / 2) (S n)))
+      by cring_paths.
+    rewrite e1, Cmod_C_of_R, (Rabs_right _ (Rlt_le_incl _ _ Q0)).
     assert (K' : pow (1 / 2) (S n) < eps / r) by linarith.
     pose proof (Rmult_lt_compat_l _ _ _ hr K') as K2.
     refine (Rlt_rewrite_r _ K2). field_lra.
-  - intros n p.
-    pose proof (A n) as Q. cbn beta in p. rewrite p, Cmod_sub_self in Q.
-    pose proof (Rmult_lt_0_compat _ _ hr (P (S n))) as Q'. rewrite <- Q in Q'.
-    exact (Rlt_irrefl _ Q').
-  - intro n. cbn beta. rewrite A.
-    pose proof (Rmult_lt_compat_l _ _ _ hr (L n)) as K.
-    refine (Rlt_rewrite_r _ K). ring_paths.
+Qed.
+
+Lemma Cmod_radial (c : C) (s : R) (hs : 0 < s) : Cmod (c + C_of_R s - c) = s.
+Proof.
+  assert (e : c + C_of_R s - c = C_of_R s) by cring_paths.
+  rewrite e, Cmod_C_of_R. exact (Rabs_right _ (Rlt_le_incl _ _ hs)).
+Qed.
+
+Lemma C_radial_neq (c : C) (s : R) (hs : 0 < s) : c + C_of_R s <> c.
+Proof.
+  intro p. pose proof (Cmod_radial c s hs) as Q.
+  rewrite p, Cmod_sub_self in Q. rewrite <- Q in hs. exact (Rlt_irrefl _ hs).
 Qed.
 
 Lemma C_ps_term_sub (a b : nat -> C) (z l m : C)
@@ -204,14 +213,16 @@ Theorem C_ps_unique (a b : nat -> C) (r : R) (hr : 0 < r) (c : C) (f : C -> C)
   (k : nat)
   : a k = b k.
 Proof.
-  destruct (C_disc_seq c r hr) as [u [hu [hne hin]]].
+  destruct (C_radial_seq c r hr) as [s [s0 [s1 hu]]].
   assert (H : forall z, Cmod (z - c) < r
               -> C_infinite_sum (C_ps_term (fun j => a j - b j) (z - c)) ((fun _ => 0) z)).
   { intros z hz.
     assert (e : (0 : C) = f z - f z) by cring_paths.
     cbn beta. rewrite e. exact (C_ps_term_sub a b _ _ _ (ha z hz) (hb z hz)). }
-  pose proof (C_ps_identity (fun j => a j - b j) r c (fun _ => 0) H u hu hne hin
-                (fun _ => idpath) k) as Z.
+  assert (hin : forall n, Cmod (c + C_of_R (s n) - c) < r).
+  { intro n. rewrite (Cmod_radial c _ (s0 n)). exact (s1 n). }
+  pose proof (C_ps_identity (fun j => a j - b j) r c (fun _ => 0) H _ hu
+                (fun n => C_radial_neq c _ (s0 n)) hin (fun _ => idpath) k) as Z.
   transitivity (a k - b k + b k); [cring_paths |].
   cbn beta in Z. rewrite Z. cring_paths.
 Qed.

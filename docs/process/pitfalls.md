@@ -194,6 +194,7 @@ one section by these rules ([reviewing.md](reviewing.md)).
   `integral_plus`: `pose proof` keeps the redex, instance search does not
   see through it, and the `IsIntegrable` arguments stay as goals. `cbn beta
   in ia, ib` (2026-11-05).
+- 2026-11-06: `(A * C_cv (fun n => c + d n) c)%type` failing with "`c` has type `C` while it is expected to have type `Type`": `%type` reaches into the argument, so `+` there is the sum of types. Write `prod A (C_cv ...)` when a factor's term contains `+` or `*`.
 
 ## Universes: diagnosis and sections
 

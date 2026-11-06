@@ -366,6 +366,9 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Complex/CAnalyticDeriv.v` | original over `Complex/CAnalytic`, `CPowerDerivative`; the derivative of a holomorphic function is holomorphic |
 | `theories/Complex/CPsIdentity.v` | original over `Complex/CPowerDerivative`, `CAnalyticDeriv`; the coefficient case of Beck 8.2.1's proof, one coefficient at a time, and uniqueness of the coefficients |
 | `theories/Complex/CLiouville.v` | original over `Complex/CCoefficient`, `CAnalytic`, `CPsIdentity`; Beck 5.3.4, through the coefficients instead of `f'` |
+| `theories/Analysis/IntegralPositive.v` | original over `Analysis/IntegralLinear`, `IntegralAdditive`; a continuous nonnegative function with integral zero vanishes |
+| `theories/Complex/CIdentityDisc.v` | original over `Complex/CAnalytic`, `CPsIdentity`, `CSegment`; Beck 8.2.2 on a disc, by a finite chain of balls along a segment |
+| `theories/Complex/CMaxModulus.v` | original over `Analysis/IntegralPositive`, `Complex/CIntegralFormula`, `CIdentityDisc`; Beck 4.4.2 and 8.2.4 on a disc, without the logarithm |
 
 Notes:
 

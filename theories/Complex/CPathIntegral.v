@@ -79,6 +79,17 @@ Section Exists.
                (continuity_pt_mult _ _ t fi (cr t t1 t2))).
   Qed.
 
+  Lemma path_comp_continuous (f : C -> C) (g g' : R -> C) (a b : R) (hg : IsC1On g g' a b)
+    (hf : forall t, a ≤ t -> t ≤ b -> C_continuous_at f (g t))
+    : C_continuous_on (fun t => f (g t)) a b.
+  Proof.
+    destruct hg as [d _].
+    split; intros t t1 t2;
+      pose proof (near_comp f g t (g t) (hf t t1 t2) (path_continuous_near g t _ (d t t1 t2))) as N.
+    - exact (limit_Re _ t _ N).
+    - exact (limit_Im _ t _ N).
+  Qed.
+
   (** A piece's integrand is its C¹ extension's off the ends. Integrability
       is a [forall] of truncations, so it leaves the truncated extension. *)
   Lemma piece_integrable (f : C -> C) (g g' : R -> C) (a b : R) (hg : IsC1Piece g g' a b)

@@ -202,10 +202,17 @@ statements typechecked at `05b6a89`.
 ## Liouville (b): the identity theorem and the maximum modulus principle on a disc; the mean value (split 2026-11-06)
 
 Liouville (a) landed as `Complex/CPsIdentity` and `CLiouville`: `C_ps_identity`,
-`C_ps_unique`, `C_disc_seq`, `liouville`. It departs from this hint's step 2: no
+`C_ps_unique`, `C_radial_seq`, `liouville`. It departs from this hint's step 2: no
 case split and no `g_k`. The first coefficient is zero by continuity of the sum at the
 centre, and the series is then divided by `z - c` once (`C_ps_shift_sum`), so
 `C_ps_identity` takes no `ExcludedMiddle` and decides nothing.
+
+Liouville (b) landed as `Analysis/IntegralPositive`, `Complex/CIdentityDisc` and
+`CMaxModulus`. It departs from the route below in three places. Step 3 uses a finite
+chain of balls of one radius along the segment, with `archimedes`, not a least upper
+bound. `RiemannInt_nonneg_zero` needs `a < b`: the form below is false at `a = b`.
+`identity_disc` needs no `hin`, and step 5 needs no case `a = 0`; `max_modulus_disc`
+reaches every point through `identity_disc` from points of one radius, so no polar form.
 
 **Statements.** Beck et al., edition 1.6: Corollary 5.3.4 (Liouville,
 p. 86): a bounded entire function is constant. Theorem 8.2.1
