@@ -2,7 +2,9 @@
     centre [c] and radius greater than [r], and [2πi a k] is the integral of
     [f z / (z - c)ᵏ⁺¹] around the circle of radius [r], then the power series
     with coefficients [a] sums to [f z] at every [z] with [|z - c| < r]
-    ([holomorphic_analytic]).
+    ([holomorphic_analytic]). For [f] continuous on the circle alone, the same
+    series sums to the integral of [f w / (w - z)] over [2πi]
+    ([Ccircle_series_inside]).
 
     Original. M. Beck, G. Marchesi, D. Pixton and L. Sabalka, A First Course in
     Complex Analysis, edition 1.6 (August 2025), Theorem 8.1.8 (p. 123), read in
@@ -112,29 +114,30 @@ Section Analytic.
     (a : nat -> C)
     (ha : forall k, has_path_integral (fun w => f w / npow (w - c) (S k)) (Ccircle c r)
             (Ccircle' r) 0 (2 * pi) (C_of_R (2 * pi) * Ci * a k))
+    (X : C)
     (hI : has_path_integral (fun w => f w / (w - z)) (Ccircle c r) (Ccircle' r) 0 (2 * pi)
-            (C_of_R (2 * pi) * Ci * f z))
+            (C_of_R (2 * pi) * Ci * X))
     (n : nat)
     : has_path_integral (fun w => f w * (npow (z - c) (S n) * / npow (w - c) (S n) * / (w - z)))
         (Ccircle c r) (Ccircle' r) 0 (2 * pi)
-        (C_of_R (2 * pi) * Ci * (f z - Csum (C_ps_term a (z - c)) n)).
+        (C_of_R (2 * pi) * Ci * (X - Csum (C_ps_term a (z - c)) n)).
   Proof.
     induction n as [| n IH].
     - assert (B : has_path_integral
                     (fun w => f w * (npow (z - c) 0 * / npow (w - c) 0 * / (w - z)))
-                    (Ccircle c r) (Ccircle' r) 0 (2 * pi) (C_of_R (2 * pi) * Ci * f z)).
+                    (Ccircle c r) (Ccircle' r) 0 (2 * pi) (C_of_R (2 * pi) * Ci * X)).
       { refine (C_has_integral_ext _ _ 0 (2 * pi) _ (fun t => _) hI).
         change (npow (z - c) 0) with (1 : C). change (npow (Ccircle c r t - c) 0) with (1 : C).
         rewrite decfield_inv_one. cring_paths. }
       pose proof (remainder_step f c z r hr hz 0 _ _ (ha 0%nat) B) as K.
-      assert (e : C_of_R (2 * pi) * Ci * f z + - npow (z - c) 0 * (C_of_R (2 * pi) * Ci * a 0%nat)
-                  = C_of_R (2 * pi) * Ci * (f z - Csum (C_ps_term a (z - c)) 0)).
+      assert (e : C_of_R (2 * pi) * Ci * X + - npow (z - c) 0 * (C_of_R (2 * pi) * Ci * a 0%nat)
+                  = C_of_R (2 * pi) * Ci * (X - Csum (C_ps_term a (z - c)) 0)).
       { rewrite Csum_0, C_ps_term_0. cbn [npow]. cring_paths. }
       rewrite e in K. exact K.
     - pose proof (remainder_step f c z r hr hz (S n) _ _ (ha (S n)) IH) as K.
-      assert (e : C_of_R (2 * pi) * Ci * (f z - Csum (C_ps_term a (z - c)) n)
+      assert (e : C_of_R (2 * pi) * Ci * (X - Csum (C_ps_term a (z - c)) n)
                   + - npow (z - c) (S n) * (C_of_R (2 * pi) * Ci * a (S n))
-                  = C_of_R (2 * pi) * Ci * (f z - Csum (C_ps_term a (z - c)) (S n))).
+                  = C_of_R (2 * pi) * Ci * (X - Csum (C_ps_term a (z - c)) (S n))).
       { rewrite Csum_S.
         change (C_ps_term a (z - c) (S n)) with (a (S n) * npow (z - c) (S n)). cring_paths. }
       rewrite e in K. exact K.
@@ -165,6 +168,68 @@ Section Analytic.
 
   (** * 3. The expansion *)
 
+  (** A series whose partial sums approach [S] geometrically sums to [S]. *)
+  Lemma C_infinite_sum_of_bound (b : nat -> C) (X : C) (K q : R) (K0 : 0 ≤ K) (q0 : 0 ≤ q)
+    (q1 : q < 1) (hb : forall n, Cmod (X - Csum b n) ≤ K * pow q (S n))
+    : C_infinite_sum b X.
+  Proof.
+    intros eps he.
+    assert (PA : 0 < K + 1) by (pose proof Rlt_0_1; linarith).
+    assert (Lrho : Rabs q < 1) by (rewrite (Rabs_right _ q0); exact q1).
+    refine (Trunc_rec _ (pow_lt_1_zero _ Lrho _ (Rdiv_pos _ _ he PA))). intros [N HN].
+    apply tr. exists N. intros n Hn.
+    pose proof (HN (S n) (leq_succ_r Hn)) as Hq.
+    unfold Rdist in Hq.
+    pose proof (Rle_abs (pow q (S n) - 0)) as Aq.
+    assert (Hq' : pow q (S n) < eps / (K + 1)) by linarith.
+    pose proof (pow_le _ (S n) q0) as Pq.
+    assert (e : Csum b n - X = - (X - Csum b n)) by cring_paths.
+    rewrite e, Cmod_neg.
+    refine (Rle_lt_trans _ _ _ (hb n) _).
+    pose proof (Rmult_lt_compat_l _ _ _ PA Hq') as L.
+    assert (ee : forall k : R, 0 < k -> k * (eps / k) = eps) by (intros k pk; field_lra).
+    rewrite (ee _ PA) in L.
+    assert (W : K ≤ K + 1) by (pose proof Rlt_0_1; linarith).
+    exact (Rle_lt_trans _ _ _ (Rmult_le_compat_r _ _ _ Pq W) L).
+  Qed.
+
+  (** The integral of [f w / (w - z)] around a circle with [z] inside it, for
+      [f] continuous on the circle alone, is the power series of the
+      coefficients times [2πi]. *)
+  Theorem Ccircle_series_inside (f : C -> C) (c : C) (r : R) (hr : 0 < r)
+    (hf : forall t, 0 ≤ t -> t ≤ 2 * pi -> C_continuous_at f (Ccircle c r t)) (a : nat -> C)
+    (ha : forall k, has_path_integral (fun z => f z / npow (z - c) (S k)) (Ccircle c r)
+            (Ccircle' r) 0 (2 * pi) (C_of_R (2 * pi) * Ci * a k))
+    (z : C) (hz : Cmod (z - c) < r) (X : C)
+    (hI : has_path_integral (fun w => f w / (w - z)) (Ccircle c r) (Ccircle' r) 0 (2 * pi)
+            (C_of_R (2 * pi) * Ci * X))
+    : C_infinite_sum (C_ps_term a (z - c)) X.
+  Proof.
+    pose proof (Rlt_le_incl _ _ hr) as hr0.
+    pose proof (Cmod_nonneg (z - c)) as Nu.
+    assert (pd : 0 < r - Cmod (z - c)) by linarith.
+    intros eps he.
+    refine (Trunc_rec _ (Ccircle_bounded f c r hr hf)).
+    intros [M [M0 HM]].
+    assert (Pinv : 0 < / (r - Cmod (z - c))) by exact (Rinv_pos _ pd).
+    assert (Ka : 0 ≤ M * (r * / (r - Cmod (z - c))))
+      by exact (Rmult_le_pos _ _ M0 (Rmult_le_pos _ _ hr0 (Rlt_le_incl _ _ Pinv))).
+    assert (Prho : 0 ≤ Cmod (z - c) / r)
+      by exact (Rmult_le_pos _ _ Nu (Rlt_le_incl _ _ (Rinv_pos _ hr))).
+    assert (Lrho : Cmod (z - c) / r < 1).
+    { pose proof (Rmult_lt_compat_r _ _ _ (Rinv_pos _ hr) hz) as Q.
+      refine (Rlt_rewrite_r _ Q). field_lra. }
+    refine (C_infinite_sum_of_bound _ X _ _ Ka Prho Lrho (fun n => _) eps he).
+    pose proof (analytic_remainder f c z r hr hz a ha X hI n) as Rm.
+    pose proof (Ccircle_integral_bound _ c r _ hr0 _ Rm
+                  (remainder_bound f c z r M hr hz M0 HM (S n))) as Bd.
+    pose proof pi_pos as Pp. pose proof Rlt_0_2 as P2.
+    pose proof (Rmult_lt_0_compat _ _ P2 Pp) as Q.
+    rewrite !Cmod_mult, Cmod_C_of_R, (Rabs_right _ (Rlt_le_incl _ _ Q)), Cmod_Ci in Bd.
+    refine (Rmult_le_reg_l _ _ _ Q _).
+    refine (Rle_rewrite_l _ (Rle_rewrite_r _ Bd)); ring_paths.
+  Qed.
+
   Theorem holomorphic_analytic (f f' : C -> C) (c : C) (R0 r : R) (hr : 0 < r) (hrR : r < R0)
     (hf : holomorphic_on (Cdisc c R0) f f') (a : nat -> C)
     (ha : forall k, has_path_integral (fun z => f z / npow (z - c) (S k)) (Ccircle c r)
@@ -173,52 +238,10 @@ Section Analytic.
     : C_infinite_sum (C_ps_term a (z - c)) (f z).
   Proof.
     pose proof (Rlt_le_incl _ _ hr) as hr0.
-    pose proof (Cmod_nonneg (z - c)) as Nu.
-    assert (pd : 0 < r - Cmod (z - c)) by linarith.
-    assert (din : forall t, 0 ≤ t -> t ≤ 2 * pi -> Cdisc c R0 (Ccircle c r t)).
-    { intros t _ _. unfold Cdisc. rewrite (Ccircle_dist c r t hr0). exact hrR. }
-    pose proof (cauchy_integral_formula f f' c R0 r hrR hf z hz) as hI.
-    intros eps he.
-    refine (Trunc_rec _ (Ccircle_bounded f c r hr
-              (fun t t1 t2 => C_derivable_continuous _ _ _ (hf _ (din t t1 t2))))).
-    intros [M [M0 HM]].
-    assert (Pinv : 0 < / (r - Cmod (z - c))) by exact (Rinv_pos _ pd).
-    assert (Ka : 0 ≤ M * (r * / (r - Cmod (z - c))))
-      by exact (Rmult_le_pos _ _ M0 (Rmult_le_pos _ _ hr0 (Rlt_le_incl _ _ Pinv))).
-    assert (PA : 0 < M * (r * / (r - Cmod (z - c))) + 1) by (pose proof Rlt_0_1; linarith).
-    assert (Prho : 0 ≤ Cmod (z - c) / r)
-      by exact (Rmult_le_pos _ _ Nu (Rlt_le_incl _ _ (Rinv_pos _ hr))).
-    assert (Lrho : Rabs (Cmod (z - c) / r) < 1).
-    { rewrite (Rabs_right _ Prho).
-      pose proof (Rmult_lt_compat_r _ _ _ (Rinv_pos _ hr) hz) as Q.
-      refine (Rlt_rewrite_r _ Q). field_lra. }
-    refine (Trunc_rec _ (pow_lt_1_zero _ Lrho _ (Rdiv_pos _ _ he PA))). intros [N HN].
-    apply tr. exists N. intros n Hn.
-    pose proof (analytic_remainder f c z r hr hz a ha hI n) as Rm.
-    pose proof (Ccircle_integral_bound _ c r _ hr0 _ Rm
-                  (remainder_bound f c z r M hr hz M0 HM (S n))) as Bd.
-    pose proof pi_pos as Pp. pose proof Rlt_0_2 as P2.
-    pose proof (Rmult_lt_0_compat _ _ P2 Pp) as Q.
-    rewrite !Cmod_mult, Cmod_C_of_R, (Rabs_right _ (Rlt_le_incl _ _ Q)), Cmod_Ci in Bd.
-    pose proof (HN (S n) (leq_succ_r Hn)) as Hq.
-    unfold Rdist in Hq.
-    pose proof (Rle_abs (pow (Cmod (z - c) / r) (S n) - 0)) as Aq.
-    assert (Hq' : pow (Cmod (z - c) / r) (S n)
-                  < eps / (M * (r * / (r - Cmod (z - c))) + 1)) by linarith.
-    pose proof (pow_le _ (S n) Prho) as Pq.
-    assert (Bd' : Cmod (f z - Csum (C_ps_term a (z - c)) n)
-                  ≤ M * (r * / (r - Cmod (z - c))) * pow (Cmod (z - c) / r) (S n)).
-    { refine (Rmult_le_reg_l _ _ _ Q _).
-      refine (Rle_rewrite_l _ (Rle_rewrite_r _ Bd)); ring_paths. }
-    assert (e : Csum (C_ps_term a (z - c)) n - f z = - (f z - Csum (C_ps_term a (z - c)) n))
-      by cring_paths.
-    rewrite e, Cmod_neg.
-    refine (Rle_lt_trans _ _ _ Bd' _).
-    pose proof (Rmult_lt_compat_l _ _ _ PA Hq') as L.
-    assert (ee : forall k : R, 0 < k -> k * (eps / k) = eps) by (intros k pk; field_lra).
-    rewrite (ee _ PA) in L.
-    assert (W : M * (r * / (r - Cmod (z - c)))
-                ≤ M * (r * / (r - Cmod (z - c))) + 1) by (pose proof Rlt_0_1; linarith).
-    exact (Rle_lt_trans _ _ _ (Rmult_le_compat_r _ _ _ Pq W) L).
+    assert (din : forall t, Cdisc c R0 (Ccircle c r t)).
+    { intro t. unfold Cdisc. rewrite (Ccircle_dist c r t hr0). exact hrR. }
+    exact (Ccircle_series_inside f c r hr
+             (fun t _ _ => C_derivable_continuous _ _ _ (hf _ (din t))) a ha z hz _
+             (cauchy_integral_formula f f' c R0 r hrR hf z hz)).
   Qed.
 End Analytic.

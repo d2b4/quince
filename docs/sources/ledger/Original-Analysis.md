@@ -364,6 +364,11 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Complex/CCoefficient.v` | original over `Complex/CCircle`; Beck 8.1.13 and Tao, Notes 3, Corollary 29, stated for the coefficient |
 | `theories/Complex/CAnalytic.v` | original over `Complex/CCoefficient`, `CIntegralFormula`; Beck 8.1.8 and Tao, Notes 3, Corollary 20, by a finite sum and its remainder |
 | `theories/Complex/CAnalyticDeriv.v` | original over `Complex/CAnalytic`, `CPowerDerivative`; the derivative of a holomorphic function is holomorphic |
+| `theories/Complex/CAnnulus.v` | original over `Complex/CCircle`, `CAnalyticDeriv`; the annulus of Beck 8.3.5; a derivative on it continuous |
+| `theories/Complex/CCircleJoint.v` | original over `Complex/CCircle`, `Analysis/JointContinuity`; the circle jointly in radius and parameter; no source |
+| `theories/Complex/CCircleRadius.v` | original over `Complex/CAnnulus`, `CCircleJoint`, `Analysis/ParamDerivative`; radius independence in place of Beck's homotopy Theorem 4.3.4, by differentiating under the integral |
+| `theories/Complex/CSeriesOutside.v` | original over `Complex/CAnalytic`; the inner half of Beck 8.3.5, by a finite sum and its remainder |
+| `theories/Complex/CLaurent.v` | original over `Complex/CCircleRadius`, `CSeriesOutside`, `CDiscPrimitive`; Beck 8.3.5, through the slope, with no path around the annulus |
 | `theories/Complex/CPsIdentity.v` | original over `Complex/CPowerDerivative`, `CAnalyticDeriv`; the coefficient case of Beck 8.2.1's proof, one coefficient at a time, and uniqueness of the coefficients |
 | `theories/Complex/CLiouville.v` | original over `Complex/CCoefficient`, `CAnalytic`, `CPsIdentity`; Beck 5.3.4, through the coefficients instead of `f'` |
 | `theories/Analysis/IntegralPositive.v` | original over `Analysis/IntegralLinear`, `IntegralAdditive`; a continuous nonnegative function with integral zero vanishes |

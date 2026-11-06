@@ -301,14 +301,16 @@ Theorem max_modulus_disc (f f' : C -> C) (c : C) (R0 : R) (hf : holomorphic_on (
 125, 126 (rendered), 127; Tao, Notes 3, Theorem 30, Corollaries 25, 26
 (page text); the statements typechecked at `05b6a89`.
 
-## Laurent series; the residue theorem on a circle; the argument principle and Rouché's theorem
+## Laurent series (b) and (c): the residue theorem on a circle; the argument principle and Rouché's theorem
+
+Laurent series (a) landed on 2026-11-06 (`Complex/CCircleRadius`,
+`CLaurent`). `Ccircle_integral_radius` takes its two radii in either order,
+and `C_slope_annulus` makes the slope `C_slope f z (f' z)` holomorphic on the
+annulus.
 
 **Statements.**
 
-- Beck et al., edition 1.6: Definition 8.3.1 and Theorem 8.3.5
-  (pp. 128–129): `f` holomorphic on `R₁ < |z - z₀| < R₂` is a Laurent
-  series there, with `c_k = (1/2πi) ∮ f(w)/(w - z₀)ᵏ⁺¹ dw`. Definition
-  9.2.1 (p. 144): the residue is `c₋₁`. Theorem 9.2.2 (Residue Theorem,
+- Beck et al., edition 1.6: Definition 9.2.1 (p. 144): the residue is `c₋₁`. Theorem 9.2.2 (Residue Theorem,
   p. 144): `∫_γ f = 2πi Σ Res`, over the singularities inside `γ`.
   Theorem 9.3.2 (Argument Principle, p. 148):
   `(1/2πi) ∫_γ f'/f = Z(f, γ) - P(f, γ)`, proved by writing
@@ -324,66 +326,37 @@ Theorem max_modulus_disc (f f' : C -> C) (c : C) (R0 : R) (hf : holomorphic_on (
 
 **Route.**
 
-1. Radius independence: for `f` holomorphic on an annulus,
-   `I(r) = ∫₀^{2π} f(c + r e^{it}) i r e^{it} dt` has
-   `I'(r) = ∫₀^{2π} ∂_t [f(c + r e^{it}) e^{it}] dt = 0` by
-   `param_derivative` and the periodicity of the circle. This needs `f'`
-   continuous, which row 2's `holomorphic_deriv_holomorphic` gives
-   locally. Suggested here, instead of Li and Paulson's keyhole path
-   (p. 5), which needs the homologous Cauchy theorem.
-2. Laurent: for `z` in the annulus and `r₁ < |z - c| < r₂`, apply step 1
-   to `(f(w) - f(z))/(w - z)` (holomorphic at `w = z` by row 2's
-   expansion at `z` and (1b)); `winding_circle` gives `2πi` on the outer
-   circle, and `cauchy_disc` on the disc `|w - c| < |z - c|` gives `0` on
-   the inner one. Expand both geometric series and integrate termwise
-   (`RiemannInt_cvu`); step 1 again moves both coefficient integrals to
-   one radius `r`.
-3. Residue theorem on a circle, poles first: near each `p`,
+1. Residue theorem on a circle, poles first: near each `p`,
    `f = g/(z - p)ᵐ` with `g` holomorphic; subtract the principal parts
    (finite sums of `(z - p)^(-j)`), whose circle integrals are
    `2πi · res` (`winding_circle`) and `0` for `j ≥ 2` (primitive
    `-(z-p)^(1-j)/(j-1)`, FTC along a path); the rest has removable
    singularities, so `cauchy_disc` gives `0` (with one exceptional point
    at a time, or by removing all of them first). Essential
-   singularities need infinite principal parts from step 2; that is a
-   second batch.
-4. Argument principle on a circle, as Beck's proof: for
+   singularities need infinite principal parts from (a)'s `laurent`; that
+   is a second batch.
+2. Argument principle on a circle, as Beck's proof: for
    `f = (Π (z - aⱼ)) g` with `g` holomorphic and nonzero on the disc,
    `f'/f = Σ 1/(z - aⱼ) + g'/g`; `winding_circle` gives `2πi` each, and
    `g'/g` is holomorphic, so `cauchy_disc` gives `0`. Zeros are counted
    by repetition in the list.
-5. The factorization exists when `f` has no zero on the circle: row 3's
+3. The factorization exists when `f` has no zero on the circle: row 3's
    isolated zeros (Beck 8.2.1) and compactness of the closed disc give
    finitely many zeros. This is the classical step, under
    `ExcludedMiddle`, and stated as `merely`.
-6. Rouché: on the circle, `(f + g)'/(f + g) = f'/f + h'/h` with
+4. Rouché: on the circle, `(f + g)'/(f + g) = f'/f + h'/h` with
    `h = 1 + g/f`, and `|h - 1| < 1` there. A primitive of `h'/h` along
    the circle is `L(h(z))` with `L(1 + u) = Σ (-1)ᵏ⁺¹ uᵏ / k` for
    `|u| < 1` (suggested here instead of a branch of `Log`: (1b) gives
    `L'(1 + u) = 1/(1 + u)` with no argument function). FTC along a path
    needs `L ∘ h` differentiable only at the circle's points (row 1, step
    8), so `|g| < |f|` on the circle alone suffices, with no annulus and
-   no compactness. Counts then follow by steps 4 and 5.
+   no compactness. Counts then follow by steps 2 and 3.
 
 **Lemmas in build order.**
 
 ```coq
-Definition Cannulus (c : C) (r1 r2 : R) (z : C) : Type := (r1 < Cmod (z - c)) * (Cmod (z - c) < r2).
 (* in a section with `{ExcludedMiddle} *)
-Theorem Ccircle_integral_radius (f f' : C -> C) (c : C) (R1 R2 r1 r2 : R)
-  (h1 : R1 < r1) (h12 : r1 ≤ r2) (h2 : r2 < R2) (hR1 : 0 ≤ R1)
-  (hf : holomorphic_on (Cannulus c R1 R2) f f') (I : C)
-  (hI : has_path_integral f (Ccircle c r1) (Ccircle' r1) 0 (2 * pi) I)
-  : has_path_integral f (Ccircle c r2) (Ccircle' r2) 0 (2 * pi) I.
-Theorem laurent (f f' : C -> C) (c : C) (R1 R2 r : R) (hR1 : 0 ≤ R1) (h1 : R1 < r) (h2 : r < R2)
-  (hf : holomorphic_on (Cannulus c R1 R2) f f') (a b : nat -> C)
-  (ha : forall k, has_path_integral (fun w => f w / npow (w - c) (S k)) (Ccircle c r) (Ccircle' r)
-                    0 (2 * pi) (C_of_R (2 * pi) * Ci * a k))
-  (hb : forall k, has_path_integral (fun w => f w * npow (w - c) k) (Ccircle c r) (Ccircle' r)
-                    0 (2 * pi) (C_of_R (2 * pi) * Ci * b k))
-  (z : C) (hz : Cannulus c R1 R2 z)
-  : {s1 : C & {s2 : C & (C_infinite_sum (C_ps_term a (z - c)) s1
-      * C_infinite_sum (C_ps_term b (/ (z - c))) s2 * (/ (z - c) * s2 + s1 = f z)%hierarchy)%type}}.
 (* proposed shape *)
 Definition IsResidue (f : C -> C) (p : C) (res : C) : Type
   := merely {rho : R & ((0 < rho) * (forall s, 0 < s -> s ≤ rho
@@ -424,27 +397,27 @@ Theorem rouche_integral (f f' g g' : C -> C) (c : C) (R0 r : R) (hr : 0 < r) (hr
 
 - Rows 1–3 as proposed above; `ParamDerivative.param_derivative` for
   step 1; `HoTT`'s `InList`, `fold_right` and `length` on lists.
-- `ComplexPowerSeries.C_abel` for both halves of the Laurent series.
+- `Complex/CLaurent.laurent` and `CCircleRadius.Ccircle_integral_radius`,
+  so a residue's integral does not depend on the small radius.
 
 **Obstacles.**
 
-- `ExcludedMiddle` throughout; step 5 also uses compactness of the
+- `ExcludedMiddle` throughout; step 3 also uses compactness of the
   closed disc, which Quince has for boxes in `Rⁿ`
   (`Topology/CompactBox`, `EuclideanCompact`) but not for `C`.
-- The node's prerequisites: step 5 needs row 3's isolated zeros, not
+- The node's prerequisites: step 3 needs row 3's isolated zeros, not
   only the Cauchy row; the row's Sources now says so.
 - `zeros_factor` gives the zero count only up to the factorization;
   showing the count is independent of the factorization (Li and
-  Paulson prove the order unique, p. 10) is part of (5c).
+  Paulson prove the order unique, p. 10) is part of (c).
 - Section 30's meromorphic asymptotics need the residue theorem with
-  poles on a disc, which (5b) gives; the general region form is not in
+  poles on a disc, which (b) gives; the general region form is not in
   any row.
 
-**Split.** (5a) radius independence and Laurent series; (5b) residues
-and the residue theorem on a circle for poles (essential singularities
-after); (5c) the argument principle, the factorization, Rouché. Three
-batches.
+**Split.** (b) residues and the residue theorem on a circle for poles
+(essential singularities after); (c) the argument principle, the
+factorization, Rouché. Two batches.
 
-**Checked against.** Beck et al., edition 1.6, pp. 128–129, 144, 148–149
+**Checked against.** Beck et al., edition 1.6, pp. 144, 148–149
 (rendered); Li and Paulson, ITP 2016, pp. 2–5, 9–10, 14 (text); the
 statements typechecked at `05b6a89`.
