@@ -19,7 +19,6 @@
     2. Best approximation and the residual
     3. The partial sums converge in [L²]
     4. Parseval's identity and completeness
-    5. Examples
 
     Layer: Fourier.
 
@@ -46,12 +45,6 @@ Section Parseval.
   Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat}.
 
   (** * 1. Combinations as classes *)
-
-  Definition trig_sum (a : nat -> R) (M : nat) (x : R) : R
-    := sum_range (fun n => a n * trig n x) M.
-
-  Global Instance islp_trig_sum (a : nat -> R) (M : nat) : IsLp circle_measure 2 (trig_sum a M)
-    := islp_circle_continuous _ (continuity_pt_trig_sum a M).
 
   Lemma ortho_combo_class (a : nat -> R) (M : nat)
     : ortho_combo trig_class a M
@@ -115,7 +108,7 @@ Section Parseval.
     refine (tr (N; fun M hM => _)).
     refine (Rle_lt_trans _ _ _ (fourier_best (pad_coef a N) M) _).
     assert (e : (fun x => f x - trig_sum (pad_coef a N) M x)
-                = (fun x => f x - sum_range (fun n => a n * trig n x) N)).
+                = (fun x => f x - trig_sum a N x)).
     { apply path_forall. intros x. apply (ap (fun u => f x - u)).
       exact (pad_coef_sum_ge a (fun n => trig n x) N M hM). }
     rewrite e. exact h.
@@ -212,8 +205,3 @@ Section Consequences.
   Qed.
 
 End Consequences.
-
-(** * 5. Examples *)
-
-Example trig_sum_one_at `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} (a : nat -> R) (x : R)
-  : trig_sum a 1%nat x = 0 + a 0%nat * trig 0%nat x := idpath.

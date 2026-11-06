@@ -63,7 +63,7 @@ Section Polynomial.
 
   Lemma sum_partial_trig (f : R -> R) (N : nat)
     : {a : nat -> R & forall x, sum_range (fun k => fourier_partial f k x) (S N)
-         = sum_range (fun n => a n * trig n x) (S (N + N))%nat}.
+         = trig_sum a (S (N + N))%nat x}.
   Proof.
     induction N as [| N [a IH]].
     - exists (fourier_coef f). intros x.
@@ -71,7 +71,7 @@ Section Polynomial.
       ring_paths.
     - exists (fun n => pad_coef a (S (N + N))%nat n + fourier_coef f n). intros x.
       rewrite sum_range_succ, IH.
-      unfold fourier_partial at 1.
+      unfold fourier_partial at 1. unfold trig_sum.
       change (S (S N + S N))%nat with (S (S (N + S N)))%nat. rewrite nat_add_succ_r.
       assert (e : (fun n => (pad_coef a (S (N + N))%nat n + fourier_coef f n) * trig n x)
                   = (fun n => pad_coef a (S (N + N))%nat n * trig n x
@@ -87,12 +87,11 @@ Section Polynomial.
   Qed.
 
   Theorem fejer_mean_trig (f : R -> R) (N : nat)
-    : {a : nat -> R & forall x, fejer_mean f N x
-         = sum_range (fun n => a n * trig n x) (S (N + N))%nat}.
+    : {a : nat -> R & forall x, fejer_mean f N x = trig_sum a (S (N + N))%nat x}.
   Proof.
     destruct (sum_partial_trig f N) as [a e].
     exists (fun n => / INR (S N) * a n). intros x.
-    unfold fejer_mean. rewrite (e x), sum_range_mult_l.
+    unfold fejer_mean. rewrite (e x). unfold trig_sum. rewrite sum_range_mult_l.
     apply sum_range_ext. intros n _. ring_paths.
   Qed.
 

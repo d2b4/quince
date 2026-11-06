@@ -21,15 +21,15 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Notations OrderedSquares RangeSum Projective.
+From Quince.Hierarchy Require Import Notations OrderedSquares Projective.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Dist.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Continuity RealPower Pi Sqrt.
 From Quince.Measure Require Import MeasurableMap MeasurableReal Borel IntegralAE AlmostEverywhere
   IndicatorReal IntervalLength LebesgueIntervals LebesgueBorel WithDensity LpIntegrable L2Inner
   L2Hilbert Minkowski StepFunction ContinuousDense.
-From Quince.Fourier Require Import CircleMeasure TrigFunctions Periodic PeriodicExtend PartialSums
-  MeanPolynomial Fejer.
+From Quince.Fourier Require Import CircleMeasure TrigFunctions TrigSystem Periodic PeriodicExtend
+  PartialSums MeanPolynomial Fejer.
 
 Local Open Scope hierarchy_scope.
 
@@ -133,15 +133,6 @@ Section CircleDense.
 
   (** * 3. A sup bound on the norm *)
 
-  Lemma islp_circle_continuous (h : R -> R) (hc : forall x, continuity_pt h x)
-    : IsLp circle_measure 2 h.
-  Proof.
-    pose proof (measurable_of_continuity_pt h hc) as mh.
-    apply (islp_two_of_square circle_measure); [exact mh |].
-    exact (integrable_circle_continuous (fun x => h x * h x)
-             (fun x => continuity_pt_mult _ _ x (hc x) (hc x))).
-  Qed.
-
   Lemma lp_norm_circle_sup (h : R -> R) (hc : forall x, continuity_pt h x) (M : R) (hM0 : 0 ≤ M)
     (hM : forall x, - pi ≤ x -> x ≤ pi -> Rabs (h x) ≤ M)
     : lp_norm circle_measure 2 h ≤ sqrt (2 * pi) * M.
@@ -161,16 +152,9 @@ Section CircleDense.
 
   (** * 4. Trigonometric polynomials are dense *)
 
-  Lemma continuity_pt_trig_sum (a : nat -> R) (M : nat) (x : R)
-    : continuity_pt (fun y => sum_range (fun n => a n * trig n y) M) x.
-  Proof.
-    apply (continuity_pt_sum_range (fun n y => a n * trig n y)). intros k.
-    exact (continuity_pt_scal _ _ x (continuity_pt_trig k x)).
-  Qed.
-
   Theorem trig_poly_dense (f : R -> R) `{!IsLp circle_measure 2 f} (eps : R) (he : 0 < eps)
     : merely {N : nat & {a : nat -> R &
-        lp_norm circle_measure 2 (fun x => f x - sum_range (fun n => a n * trig n x) N) < eps}}.
+        lp_norm circle_measure 2 (fun x => f x - trig_sum a N x) < eps}}.
   Proof.
     pose proof Rlt_0_2 as h2. pose proof two_pi_pos as hT.
     pose proof (sqrt_lt_pos _ hT) as hr.
@@ -185,7 +169,7 @@ Section CircleDense.
     strip_truncations. destruct tN as [N hN].
     destruct (fejer_mean_trig G N) as [a ea].
     refine (tr ((S (N + N))%nat; (a; _))).
-    pose (P := fun x => sum_range (fun n => a n * trig n x) (S (N + N))%nat).
+    pose (P := trig_sum a (S (N + N))%nat).
     pose proof (continuity_pt_trig_sum a (S (N + N))%nat) as cP.
     assert (cD : forall x, continuity_pt (fun y => G y - P y) x).
     { intros x. exact (continuity_pt_minus _ _ x (cG x) (cP x)). }

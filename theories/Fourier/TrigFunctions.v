@@ -2,7 +2,8 @@
     Boolean: [(k, true)] is [sin ((k + 1) x)/√π], [(k, false)] is [cos (k x)/√π], and
     [(0, false)] is the constant [1/√(2π)], whose normalising factor is the one that
     differs. [trig_half] enumerates the codes without repetition, so [trig] is one
-    sequence of functions. [Fourier/TrigSystem] holds their orthonormality.
+    sequence of functions, and [trig_sum] its combinations. [Fourier/TrigSystem] holds
+    their orthonormality.
 
     Original over [Fourier/CircleMeasure]. S. Axler, Measure, Integration & Real
     Analysis (GTM 282, 2020), author's PDF dated 12 June 2026, 11.1 and the paragraph
@@ -19,7 +20,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Notations Projective.
+From Quince.Hierarchy Require Import Notations RangeSum Projective.
 From Quince.Reals Require Import Axioms Derived Inequalities Abs AbsTriangle Archimedean.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Continuity TrigSeries TrigBounds Pi Sqrt.
@@ -95,6 +96,17 @@ Section TrigFunctions.
   Global Instance measurable_trig (n : nat) : IsMeasurableMap (trig n)
     := measurable_of_continuity_pt _ (continuity_pt_trig n).
 
+  (** The trigonometric polynomial with coefficients [a], of the first [M] functions. *)
+  Definition trig_sum (a : nat -> R) (M : nat) (x : R) : R
+    := sum_range (fun n => a n * trig n x) M.
+
+  Lemma continuity_pt_trig_sum (a : nat -> R) (M : nat) (x : R)
+    : continuity_pt (trig_sum a M) x.
+  Proof.
+    apply (continuity_pt_sum_range (fun n y => a n * trig n y)). intros k.
+    exact (continuity_pt_scal _ _ x (continuity_pt_trig k x)).
+  Qed.
+
   Lemma trig_norm_bound (k : nat) : trig_norm k ≤ / sqrt pi.
   Proof.
     destruct k as [| k]; cbn; [| exact (Rle_refl _)].
@@ -146,3 +158,6 @@ Example trig_two_at `{ExcludedMiddle} (x : R) : trig 2%nat x = / sqrt pi * cos (
 Example trig_code_at `{ExcludedMiddle} (k : nat) (x : R)
   : trig_code (k, true) x = / sqrt pi * sin (INR (S k) * x)
   := idpath.
+
+Example trig_sum_one_at `{ExcludedMiddle} (a : nat -> R) (x : R)
+  : trig_sum a 1%nat x = 0 + a 0%nat * trig 0%nat x := idpath.

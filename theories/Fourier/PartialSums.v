@@ -38,7 +38,7 @@ Section Convolution.
   Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat}.
 
   Definition fourier_partial (f : R -> R) (N : nat) (x : R) : R
-    := sum_range (fun n => fourier_coef f n * trig n x) (S (N + N))%nat.
+    := trig_sum (fourier_coef f) (S (N + N))%nat x.
 
   Definition fejer_mean (f : R -> R) (N : nat) (x : R) : R
     := / INR (S N) * sum_range (fun k => fourier_partial f k x) (S N).
@@ -79,10 +79,11 @@ Section Convolution.
   Context (f : R -> R) (hf : forall x, continuity_pt f x) (hp : periodic f).
 
   Lemma circle_partial (M : nat) (x : R)
-    : sum_range (fun n => fourier_coef f n * trig n x) M
+    : trig_sum (fourier_coef f) M x
       = integral circle_measure
           (fun t => f t * sum_range (fun n => trig n t * trig n x) M).
   Proof.
+    unfold trig_sum.
     assert (c : forall n t, continuity_pt (fun y => trig n y * trig n x) t).
     { intros n t. apply continuity_pt_mult; [exact (continuity_pt_trig n t) |].
       apply continuity_pt_const. }

@@ -135,12 +135,20 @@ Section TrigSystem.
     - exact (trig_code_inner_ne _ _ (fun e => ne (trig_half_injective _ _ e))).
   Qed.
 
-  Global Instance islp_trig (n : nat) : IsLp circle_measure 2 (trig n).
+  Lemma islp_circle_continuous (h : R -> R) (hc : forall x, continuity_pt h x)
+    : IsLp circle_measure 2 h.
   Proof.
-    apply islp_two_of_square; [exact _ |].
-    exact (integrable_circle_continuous (fun x => trig n x * trig n x)
-             (fun x => continuity_pt_mult _ _ x (continuity_pt_trig n x) (continuity_pt_trig n x))).
+    pose proof (measurable_of_continuity_pt h hc) as mh.
+    apply (islp_two_of_square circle_measure); [exact mh |].
+    exact (integrable_circle_continuous (fun x => h x * h x)
+             (fun x => continuity_pt_mult _ _ x (hc x) (hc x))).
   Qed.
+
+  Global Instance islp_trig (n : nat) : IsLp circle_measure 2 (trig n)
+    := islp_circle_continuous _ (continuity_pt_trig n).
+
+  Global Instance islp_trig_sum (a : nat -> R) (M : nat) : IsLp circle_measure 2 (trig_sum a M)
+    := islp_circle_continuous _ (continuity_pt_trig_sum a M).
 
   Definition trig_class (n : nat) : Lp circle_measure 2
     := lp_class circle_measure 2 (Build_LpFun circle_measure 2 (trig n) _).
