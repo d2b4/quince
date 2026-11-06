@@ -2,9 +2,9 @@
     some positive [d] makes [P] true at every point other than [z0]
     within modulus [d] of it; [C_limit f z0 l] holds when every positive
     [eps] has [f] within [eps] of [l] near [z0]. Constants and the
-    identity have limits, limits respect sums, opposites, products and
-    reciprocals of a non-zero limit, a limit is unique, and a limit
-    composes with a map continuous at it.
+    identity have limits, limits respect sums and opposites, a limit is
+    unique, and a limit composes with a map continuous at it. Products and
+    reciprocals are in Complex/CLimitAlgebra.
 
     Original, following Analysis/FunctionLimits. M. Beck, G. Marchesi,
     D. Pixton and L. Sabalka, A First Course in Complex Analysis, edition
@@ -17,27 +17,22 @@
     1. Punctured neighbourhoods
     2. [C_limit]; constants and the identity
     3. Sums and opposites
-    4. Local bounds and products
-    5. Reciprocals
-    6. Uniqueness
-    7. Continuity and composition; shifting the point to [0]
+    4. Uniqueness
+    5. Continuity and composition; shifting the point to [0]
 
     Layer: Complex.
-    Dependencies: Analysis Complex, ComplexModulus, ComplexSeries,
-    Sequences, LimitAlgebra; Reals Axioms, Derived, Ring, Order, Inequalities, Abs,
-    MinMax, Archimedean; Numbers
-    Linarith; Hierarchy Operations, Notations, Ring, Field; Algebra
-    CRingTactic; HoTT Basics, Types, Truncations.
+    Dependencies: Analysis Complex, ComplexModulus, Sequences; Reals Axioms,
+    Derived, Ring, Inequalities, Abs, MinMax; Numbers Linarith; Hierarchy
+    Notations; Algebra CRingTactic; HoTT Basics, Truncations.
 
     License: MIT (this repository's LICENSE). *)
 
-From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import Operations Notations Monoid Ring Field.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs MinMax Archimedean.
+From HoTT Require Import Basics Truncations.Core.
+From Quince.Hierarchy Require Import Notations.
+From Quince.Reals Require Import Axioms Derived Ring Inequalities Abs MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import CRingTactic.
-From Quince.Analysis Require Import Sequences LimitAlgebra Complex ComplexModulus ComplexSeries.
-From Stdlib Require Import Setoid Morphisms Ring Field.
+From Quince.Analysis Require Import Sequences Complex ComplexModulus.
 Local Open Scope hierarchy_scope.
 
 (** * 1. Punctured neighbourhoods *)
@@ -148,89 +143,7 @@ Proof.
   rewrite e, Cmod_neg. exact H.
 Qed.
 
-(** * 4. Local bounds and products *)
-
-Lemma C_limit_bounded (f : C -> C) (z0 l : C)
-  : C_limit f z0 l -> Cnear z0 (fun z => Cmod (f z) ≤ Cmod l + 1).
-Proof.
-  intro Hf. refine (Cnear_mono _ _ _ (fun z H => _) (Hf 1 Rlt_0_1)).
-  cbn beta in H. pose proof (Cmod_triang_inv (f z) l). linarith.
-Qed.
-
-Lemma C_limit_mult (f g : C -> C) (z0 l m : C)
-  : C_limit f z0 l -> C_limit g z0 m -> C_limit (fun z => f z * g z) z0 (l * m).
-Proof.
-  intros Hf Hg eps Heps.
-  pose proof (Cmod_plus_1_pos l) as HM.
-  pose proof (Cmod_plus_1_pos m) as HN.
-  pose proof (Rhalf_pos eps Heps) as H2. pose proof (Rhalf_sum eps) as S.
-  refine (Cnear_mono _ _ _ (fun z H => _)
-            (Cnear_and _ _ _ (C_limit_bounded g z0 m Hg)
-               (Cnear_and _ _ _ (Hf (eps / 2 / (Cmod m + 1)) (Rdiv_pos _ _ H2 HN))
-                  (Hg (eps / 2 / (Cmod l + 1)) (Rdiv_pos _ _ H2 HM))))).
-  destruct H as [Hb [H1 H3]].
-  assert (e : f z * g z - l * m = g z * (f z - l) + l * (g z - m)) by cring_paths.
-  rewrite e.
-  pose proof (Cmod_triangle (g z * (f z - l)) (l * (g z - m))).
-  rewrite !Cmod_mult in *.
-  pose proof (Rmult_bound_lt _ _ _ _ HN Hb (Cmod_nonneg _) H1) as A.
-  assert (Hl : Cmod l ≤ Cmod l + 1) by (pose proof Rlt_0_1; linarith).
-  pose proof (Rmult_bound_lt _ _ _ _ HM Hl (Cmod_nonneg _) H3) as B.
-  linarith.
-Qed.
-
-Example C_limit_Ci (z0 : C) : C_limit (fun z => Ci * z) z0 (Ci * z0).
-Proof. exact (C_limit_mult _ _ _ _ _ (C_limit_const Ci z0) (C_limit_id z0)). Qed.
-
-(** * 5. Reciprocals *)
-
-(** Near a non-zero limit a map stays above half its modulus. *)
-Lemma C_limit_away (g : C -> C) (z0 m : C) (ne : m <> 0)
-  : C_limit g z0 m -> Cnear z0 (fun z => Cmod m / 2 < Cmod (g z)).
-Proof.
-  intro Hg. pose proof (Rhalf_pos _ (Cmod_pos m ne)) as H2.
-  refine (Cnear_mono _ _ _ (fun z H => _) (Hg _ H2)).
-  pose proof (Rhalf_sum (Cmod m)) as S.
-  assert (e : m = - (g z - m) + g z) by cring_paths.
-  pose proof (Rle_rewrite_l (ap Cmod e^) (Cmod_triangle (- (g z - m)) (g z))) as T.
-  cbn beta in H. rewrite Cmod_neg in T. linarith.
-Qed.
-
-Lemma Cinv_diff (a b : C) (na : a <> 0) (nb : b <> 0) : / a - / b = - (a - b) * (/ a * / b).
-Proof.
-  pose proof (decfield_mult_inv a na) as ea. pose proof (decfield_mult_inv b nb) as eb.
-  transitivity (/ a * (b * / b) - / b * (a * / a)).
-  - rewrite ea, eb. cring_paths.
-  - cring_paths.
-Qed.
-
-Lemma C_limit_inv (g : C -> C) (z0 m : C) (ne : m <> 0)
-  : C_limit g z0 m -> C_limit (fun z => / g z) z0 (/ m).
-Proof.
-  intros Hg eps Heps.
-  pose proof (Cmod_pos m ne) as Pm.
-  pose proof (Rhalf_pos _ Pm) as P2.
-  pose proof (Rmult_lt_0_compat _ _ (Rmult_lt_0_compat _ _ P2 Pm) Heps) as Pd.
-  refine (Cnear_mono _ _ _ (fun z H => _) (Cnear_and _ _ _ (C_limit_away g z0 m ne Hg) (Hg _ Pd))).
-  destruct H as [Ha Hb].
-  assert (ng : g z <> 0).
-  { intro p. rewrite p, Cmod_0 in Ha. exact (Rlt_asym _ _ P2 Ha). }
-  rewrite (Cinv_diff _ _ ng ne), !Cmod_mult, Cmod_neg, (Cmod_inv _ ng), (Cmod_inv _ ne).
-  pose proof (Cmod_pos _ ng) as Pg.
-  assert (Pk : 0 < Cmod m / 2 * Cmod m) by exact (Rmult_lt_0_compat _ _ P2 Pm).
-  assert (Pgm : 0 < Cmod (g z) * Cmod m) by exact (Rmult_lt_0_compat _ _ Pg Pm).
-  assert (Hk : Cmod m / 2 * Cmod m < Cmod (g z) * Cmod m) by exact (Rmult_lt_compat_r _ _ _ Pm Ha).
-  assert (e1 : Cmod (g z - m) * (/ Cmod (g z) * / Cmod m) = Cmod (g z - m) / (Cmod (g z) * Cmod m)).
-  { field_lra. }
-  rewrite e1.
-  refine (Rle_lt_trans _ (Cmod (g z - m) / (Cmod m / 2 * Cmod m)) _ _ _).
-  - apply Rmult_le_compat_l; [exact (Cmod_nonneg _) |].
-    apply Rlt_le_incl. apply Rinv_lt_contravar; [exact Pk | exact Hk].
-  - assert (e2 : forall k : R, 0 < k -> k * eps / k = eps) by (intros k pk; field_lra).
-    exact (Rlt_rewrite_r (e2 _ Pk) (Rmult_lt_compat_r _ _ _ (Rinv_pos _ Pk) Hb)).
-Qed.
-
-(** * 6. Uniqueness *)
+(** * 4. Uniqueness *)
 
 Lemma C_limit_unique (f : C -> C) (z0 l m : C)
   : C_limit f z0 l -> C_limit f z0 m -> l = m.
@@ -249,7 +162,7 @@ Proof.
   destruct (Rlt_irrefl _ k).
 Qed.
 
-(** * 7. Continuity and composition; shifting the point to [0] *)
+(** * 5. Continuity and composition; shifting the point to [0] *)
 
 Definition C_continuous_at (f : C -> C) (z0 : C) : Type := C_limit f z0 (f z0).
 

@@ -1113,11 +1113,4 @@ None open.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-S25-3, found by the review of section 25 (2026-11-06): `Complex/CLimit` (324
-lines) and `Complex/CDerivative` (319) are over the guideline and split by
-subject. Fixing it gains shorter files before the Cauchy row imports them;
-every file of `Complex/` builds on them, so the cost grows with each row. Fix:
-move `CLimit`'s sections 4 and 5, products and reciprocals, to a new
-`Complex/CLimitAlgebra`, and `CDerivative`'s sections 5 and 6, reciprocals,
-powers and polynomials, to a new file that imports `CLimitAlgebra`, with
-ledger rows; the build says which imports each user then needs.
+None open.

@@ -22,7 +22,7 @@
 
     Layer: Complex/ (above Analysis/).
     Dependencies: Analysis/TrigDerivative, TrigIdentities, Tan, Pi,
-    Complex/CPathPrimitive.
+    Complex/CDerivativeRational, CPathPrimitive.
 
     License: MIT (this repository's LICENSE). *)
 
@@ -33,7 +33,7 @@ From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import CRingTactic.
 From Quince.Analysis Require Import Sequences Continuity Derivatives Integral IntegralLinear Sqrt
   TrigSeries TrigDerivative TrigIdentities Pi Tan Complex ComplexModulus.
-From Quince.Complex Require Import CLimit CDerivative CIntegral CPath CPathIntegral CPathPrimitive.
+From Quince.Complex Require Import CLimit CDerivative CDerivativeRational CIntegral CPath CPathIntegral CPathPrimitive.
 From Stdlib Require Import Setoid Morphisms Ring Field.
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.

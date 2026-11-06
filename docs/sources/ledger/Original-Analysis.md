@@ -337,10 +337,12 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Differential/ManifoldCylinderOp.v` | original over `Differential/CylinderField` and `CylinderOp`; Michor's `I₀¹ ∘ i_T`, proof of 11.4 (p. 133) |
 | `theories/Differential/ManifoldDeRhamHomotopy.v` | original over `Differential/ManifoldCylinderOp`, the shape of `Differential/DeRhamHomotopy`; Michor, 11.4 (pp. 132-133) |
 | `theories/Complex/CLimit.v` | original over `Analysis/ComplexModulus`, the shape of `Analysis/FunctionLimits`; Beck 2.1.6, 2.1.11 |
-| `theories/Complex/CDerivative.v` | original over `Complex/CLimit`; Beck 2.2.1, 2.2.5; the chain rule by a continuous slope |
+| `theories/Complex/CLimitAlgebra.v` | original over `Complex/CLimit`, the shape of `Analysis/FunctionLimits`; Beck 2.1.6; products and reciprocals, split from `Complex/CLimit` (S25-3) |
+| `theories/Complex/CDerivative.v` | original over `Complex/CLimit`, `CLimitAlgebra`; Beck 2.2.1, 2.2.5; the chain rule by a continuous slope |
+| `theories/Complex/CDerivativeRational.v` | original over `Complex/CDerivative`; Beck 2.2.5; reciprocals, quotients, powers, polynomials, split from `Complex/CDerivative` (S25-3) |
 | `theories/Complex/CauchyRiemann.v` | original over `Complex/CDerivative`, `Complex/CPath`, `Analysis/MeanValue`; Beck 2.3.1, under `ExcludedMiddle` for (b) |
 | `theories/Complex/CSeriesAlgebra.v` | original over `Analysis/ComplexCauchy`, `ComplexSeries`; sums, tails, bounds of limits |
-| `theories/Complex/CPowerRemainder.v` | original over `Complex/CDerivative`; the bound for Beck 8.1.2's proof here |
+| `theories/Complex/CPowerRemainder.v` | original over `Complex/CDerivative`, `CDerivativeRational`; the bound for Beck 8.1.2's proof here |
 | `theories/Complex/CPowerDerivative.v` | original over `Complex/CPowerRemainder`, `Analysis/ComplexExp`; Beck 8.1.2 |
 | `theories/Complex/CIntegral.v` | original over `Analysis/IntegralLinear`, `IntegralAdditive`, `IntegralPiecewise`, `IntegralContinuous`; Beck (4.1), 4.1.8 (a) and (d) |
 | `theories/Complex/CPath.v` | original over `Complex/CDerivative`, `CIntegral`; Beck, section 4.1; the chain rule along a path by the continuous slope |

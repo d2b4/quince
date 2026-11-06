@@ -17,8 +17,8 @@
     3. The bound
 
     Layer: Complex.
-    Dependencies: Complex CDerivative; Analysis Complex, ComplexModulus,
-    ComplexSeries; Reals Axioms, Ring, Order, Inequalities, Abs, Pow; Numbers
+    Dependencies: Complex CDerivative, CDerivativeRational; Analysis Complex,
+    ComplexModulus, ComplexSeries; Reals Axioms, Ring, Order, Inequalities, Abs, Pow; Numbers
     Linarith; Algebra CRingTactic; Hierarchy Operations, Notations, Monoid,
     Ring, Power; HoTT Basics, Types.
 
@@ -30,7 +30,7 @@ From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Pow.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import CRingTactic.
 From Quince.Analysis Require Import Complex ComplexModulus ComplexSeries.
-From Quince.Complex Require Import CDerivative.
+From Quince.Complex Require Import CDerivative CDerivativeRational.
 From Stdlib Require Import Setoid Morphisms Ring Field.
 Local Open Scope hierarchy_scope.
 
