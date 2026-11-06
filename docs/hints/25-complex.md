@@ -199,7 +199,13 @@ Corollaries 11, 13, 20, 29, Theorem 17 with its proof, and Exercise 47
 124 (rendered); Li and Paulson, p. 3 (text); Ahlfors not read; the
 statements typechecked at `05b6a89`.
 
-## Liouville's theorem; the identity theorem; the maximum modulus principle
+## Liouville (b): the identity theorem and the maximum modulus principle on a disc; the mean value (split 2026-11-06)
+
+Liouville (a) landed as `Complex/CPsIdentity` and `CLiouville`: `C_ps_identity`,
+`C_ps_unique`, `C_disc_seq`, `liouville`. It departs from this hint's step 2: no
+case split and no `g_k`. The first coefficient is zero by continuity of the sum at the
+centre, and the series is then divided by `z - c` once (`C_ps_shift_sum`), so
+`C_ps_identity` takes no `ExcludedMiddle` and decides nothing.
 
 **Statements.** Beck et al., edition 1.6: Corollary 5.3.4 (Liouville,
 p. 86): a bounded entire function is constant. Theorem 8.2.1
@@ -283,11 +289,6 @@ Theorem max_modulus_disc (f f' : C -> C) (c : C) (R0 : R) (hf : holomorphic_on (
   lemma, or for section 12's connectedness, and are not in the row.
 - Section 27's Gelfand row needs Liouville for maps into a Banach
   space; the scalar form here suffices there with Hahn–Banach.
-- `C_ps_identity` is meant to take no `ExcludedMiddle`; whether the
-  continuity of the quotient series at `c` needs it is not checked.
-
-**Split.** (3a) power series identity, Liouville; (3b) the identity
-theorem on a disc, the mean value, the maximum modulus. Two batches.
 
 **Checked against.** Beck et al., edition 1.6, pp. 71–72, 86 (rendered),
 125, 126 (rendered), 127; Tao, Notes 3, Theorem 30, Corollaries 25, 26

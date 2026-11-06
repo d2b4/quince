@@ -1,7 +1,7 @@
 (** Limits of complex sequences: [C_cv] respects sums, opposites and a
     constant factor, a tail has the same limit, and a bound on the modulus
     of every term bounds the limit's; series with the same terms have the
-    same sum. The power series derivative of
+    same sum, and a series with zero terms after the first sums to that term. The power series derivative of
     CPowerDerivative takes the limit of its partial sums through these.
 
     Original, against Analysis/ComplexCauchy; the coordinates are not used,
@@ -108,4 +108,28 @@ Lemma C_infinite_sum_ext (f g : nat -> C) (l : C) (e : forall k, f k = g k)
 Proof.
   intros hf eps heps. refine (Trunc_functor (-1) _ (hf eps heps)). intros [N H]. exists N.
   intros n hn. rewrite <- (Csum_ext f g e n). exact (H n hn).
+Qed.
+
+Lemma C_cv_ext (u v : nat -> C) (l : C) (e : forall n, u n = v n) : C_cv u l -> C_cv v l.
+Proof.
+  intros h eps heps. refine (Trunc_functor (-1) _ (h eps heps)). intros [N H]. exists N.
+  intros n hn. rewrite <- (e n). exact (H n hn).
+Qed.
+
+(** A series with zero terms after the first sums to its first term. *)
+Lemma C_infinite_sum_tail_zero (g : nat -> C) (l : C) (h : forall k, g (S k) = 0)
+  (hl : C_infinite_sum g l) : l = g 0%nat.
+Proof.
+  assert (E : forall n, Csum g n = g 0%nat).
+  { induction n as [| n IH].
+    - rewrite Csum_0. cring_paths.
+    - rewrite Csum_S, IH, h. cring_paths. }
+  exact (C_cv_unique (Csum g) l _ hl
+           (C_cv_ext (fun _ => g 0%nat) _ _ (fun n => (E n)^) (C_cv_const _))).
+Qed.
+
+Lemma Cmod_lt_all_zero (z : C) (h : forall eps : R, 0 < eps -> Cmod z < eps) : z = 0.
+Proof.
+  apply Cmod_zero_eq.
+  exact (Rle_antisym _ _ (Rle_0_epsilon _ h) (Cmod_nonneg z)).
 Qed.

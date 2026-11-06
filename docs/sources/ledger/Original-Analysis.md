@@ -364,6 +364,8 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Complex/CCoefficient.v` | original over `Complex/CCircle`; Beck 8.1.13 and Tao, Notes 3, Corollary 29, stated for the coefficient |
 | `theories/Complex/CAnalytic.v` | original over `Complex/CCoefficient`, `CIntegralFormula`; Beck 8.1.8 and Tao, Notes 3, Corollary 20, by a finite sum and its remainder |
 | `theories/Complex/CAnalyticDeriv.v` | original over `Complex/CAnalytic`, `CPowerDerivative`; the derivative of a holomorphic function is holomorphic |
+| `theories/Complex/CPsIdentity.v` | original over `Complex/CPowerDerivative`, `CAnalyticDeriv`; the coefficient case of Beck 8.2.1's proof, one coefficient at a time, and uniqueness of the coefficients |
+| `theories/Complex/CLiouville.v` | original over `Complex/CCoefficient`, `CAnalytic`, `CPsIdentity`; Beck 5.3.4, through the coefficients instead of `f'` |
 
 Notes:
 
