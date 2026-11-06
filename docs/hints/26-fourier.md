@@ -106,28 +106,6 @@ Theorem continuous_dense_lp_ico (a b p : R) (hab : a < b) (hp : 1 ≤ p) (f : R 
       (prod (forall x, sum (x ≤ a) (b ≤ x) -> g x = 0)
             (lp_norm (restrict lebesgue (ico a b)) p (fun x => f x - g x) < eps))}.
 
-(* Fourier/Fejer *)
-Definition periodic (f : R -> R) : Type := forall x, f (x + 2 * pi) = f x.
-Definition fourier_partial (f : R -> R) (N : nat) (x : R) : R
-  := sum_range (fun n => fourier_coef f n * trig n x) (S (N + N))%nat.
-Definition fejer_mean (f : R -> R) (N : nat) (x : R) : R
-  := / INR (S N) * sum_range (fun k => fourier_partial f k x) (S N).
-Lemma periodic_RiemannInt_shift (g : R -> R) (hg : forall x, continuity_pt g x)
-  (hp : periodic g) (c : R) (pr1 : Riemann_integrable g (- pi) pi)
-  (pr2 : Riemann_integrable g (c - pi) (c + pi))
-  : RiemannInt g (c - pi) (c + pi) pr2 = RiemannInt g (- pi) pi pr1.
-
-(* with (f : R -> R) (hf : forall x, continuity_pt f x) (hp : periodic f) *)
-Lemma fourier_partial_dirichlet (N : nat) (x : R)
-  (pr : Riemann_integrable (fun t => dirichlet N t * f (x - t)) (- pi) pi)
-  : fourier_partial f N x = RiemannInt _ (- pi) pi pr.
-Lemma fejer_mean_kernel (N : nat) (x : R)
-  (pr : Riemann_integrable (fun t => fejer_kernel N t * f (x - t)) (- pi) pi)
-  : fejer_mean f N x = RiemannInt _ (- pi) pi pr.
-Theorem fejer : cvu (fejer_mean f) f (- pi) pi.
-Lemma fejer_mean_trig (N : nat)
-  : {a : nat -> R & forall x, fejer_mean f N x = sum_range (fun n => a n * trig n x) (S (N + N))%nat}.
-
 (* Fourier/Parseval *)
 Lemma lp_norm_circle_sup (h : R -> R) `{!IsMeasurableMap h} (M : R)
   (hM : forall x, - pi ≤ x -> x ≤ pi -> Rabs (h x) ≤ M)
@@ -186,13 +164,19 @@ Corollary trig_complete (f : R -> R) `{!IsLp circle_measure 2 f}
 `FejerIntegral`: `dirichlet`, `fejer_kernel`, `dirichlet_closed`, `fejer_closed`
 (its numerator is `sin (INR (S N) * (x / 2))` squared), `fejer_of_zero`,
 `fejer_nonneg`, `fejer_even`, `fejer_periodic`, `fejer_integral`,
-`fejer_integral_riemann`, `fejer_tail`. The closed forms come from identities with
-no side condition, `dirichlet_mul_sin` and `sum_dirichlet_sin`, which step 2 can
-use directly. (b2) `Fourier/Fejer`, steps 2 and 3; (b3) `Fourier/Parseval`, step 5,
+`fejer_integral_riemann`, `fejer_tail`. (b2), steps 2 and 3, landed on 2026-11-06 in
+`Fourier/Periodic` (`periodic`, `period_reduce`, `periodic_RiemannInt_shift`,
+`periodic_RiemannInt_reflect`, `periodic_bounded`, `periodic_uniform`),
+`Fourier/PartialSums` (`fourier_partial`, `fejer_mean`, `trig_kernel_sum`,
+`circle_le`, `circle_reflect`, `fourier_partial_circle`, `fejer_mean_circle`,
+`fourier_partial_dirichlet`, `fejer_mean_kernel`, `fejer_mean_trig`) and
+`Fourier/Fejer` (`fejer`). Its `fejer f hf hp lo hi` holds on any interval, and
+`fejer_mean_trig f N` needs no hypothesis on `f`. (b3) `Fourier/Parseval`, step 5,
 with step 4 taken from section 13's row Density in `Lᵖ` (c) if its statement fits.
 
 **Checked against.** MIT OCW 18.102 (2021), lecture 16 notes,
-pp. 83–88 (text; pp. 83 and 85 rendered); Axler, 11.27 and 11.30,
+pp. 83–88 (text; pp. 83 and 85 rendered; the complete notes' PDF has the same page
+numbers); Axler, 11.27 and 11.30,
 pp. 351, 355 (text), 8.63, p. 244 (text); Lebl, Theorem 11.8.13,
 pp. 203–205 (text); the Isabelle entry's `Weierstrass_l2_trigonometric_set`
 and `Fourier_Fejer_Cesaro_summable` (source); the statements typechecked

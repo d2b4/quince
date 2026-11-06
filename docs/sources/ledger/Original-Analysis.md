@@ -386,6 +386,9 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Fourier/RiemannLebesgue.v` | original over `Fourier/TrigSystem`, `Measure/IntegrableTruncation`; Axler (2020) 8.57 and 11.10, truncations in place of his 3.44; Lebl, v6.3, 11.8.9 |
 | `theories/Fourier/FejerKernel.v` | original over `Fourier/TrigIntegrals`; the kernels of Proposition 173 in the MIT 18.102 notes (2021), p. 83, with a different proof |
 | `theories/Fourier/FejerIntegral.v` | original over `Fourier/FejerKernel`, `CircleMeasure`; properties (3) and (4) of the same proposition |
+| `theories/Fourier/Periodic.v` | original over `Analysis/IntegrationRules`, `UniformContinuity`; the first steps of Theorem 174's proof in the MIT 18.102 notes (2021), p. 85 |
+| `theories/Fourier/PartialSums.v` | original over `Fourier/FejerKernel`, `FejerIntegral`, `RiemannLebesgue`; the means of Proposition 173 in the same notes, p. 83, as convolutions |
+| `theories/Fourier/Fejer.v` | original over `Fourier/PartialSums`, `Periodic`; Theorem 174 of the same notes, p. 85, on any interval |
 | `theories/Complex/CPsIdentity.v` | original over `Complex/CPowerDerivative`, `CAnalyticDeriv`; the coefficient case of Beck 8.2.1's proof, one coefficient at a time, and uniqueness of the coefficients |
 | `theories/Complex/CLiouville.v` | original over `Complex/CCoefficient`, `CAnalytic`, `CPsIdentity`; Beck 5.3.4, through the coefficients instead of `f'` |
 | `theories/Analysis/IntegralPositive.v` | original over `Analysis/IntegralLinear`, `IntegralAdditive`; a continuous nonnegative function with integral zero vanishes |

@@ -107,6 +107,9 @@ one section by these rules ([reviewing.md](reviewing.md)).
 - `ring_paths` or `field_paths` not finishing within 60 s at numerals such
   as `1600` and `40`, in a proof that took under a second at `100` and `10`:
   keep numerals small and scale afterwards (2026-10-24).
+- 2026-11-06: `field_lra` with a denominator `sin y * sin y` and only `0 < sin y * sin y` in
+  context leaves a goal: it wants each factor apart from zero. Name the product with `pose (c
+  := ...)`, restate the goal over `c`, and `clearbody c` first (`Fourier/Fejer`, `fejer`).
 
 ## Notations
 
