@@ -301,40 +301,36 @@ Theorem max_modulus_disc (f f' : C -> C) (c : C) (R0 : R) (hf : holomorphic_on (
 125, 126 (rendered), 127; Tao, Notes 3, Theorem 30, Corollaries 25, 26
 (page text); the statements typechecked at `05b6a89`.
 
-## Laurent series (b) and (c): the residue theorem on a circle; the argument principle and Rouché's theorem
+## Laurent series (c) and (d): the argument principle and Rouché's theorem; essential singularities
 
 Laurent series (a) landed on 2026-11-06 (`Complex/CCircleRadius`,
 `CLaurent`). `Ccircle_integral_radius` takes its two radii in either order,
 and `C_slope_annulus` makes the slope `C_slope f z (f' z)` holomorphic on the
-annulus.
+annulus. Laurent series (b) landed the same day (`Complex/CPrincipalPart`,
+`CResidue`, `CPoleRemoved`, `CResidueTheorem`). Its `residue_theorem_circle`
+adds `list_nodup ps` to the statement this hint proposed, which a repeated pole
+made false, and it takes a pole's split from `pole_split` by induction on the
+order, with no list of coefficients.
 
 **Statements.**
 
-- Beck et al., edition 1.6: Definition 9.2.1 (p. 144): the residue is `c₋₁`. Theorem 9.2.2 (Residue Theorem,
-  p. 144): `∫_γ f = 2πi Σ Res`, over the singularities inside `γ`.
+- Beck et al., edition 1.6:
   Theorem 9.3.2 (Argument Principle, p. 148):
   `(1/2πi) ∫_γ f'/f = Z(f, γ) - P(f, γ)`, proved by writing
   `f'/f = Σ nⱼ/(z - zⱼ) - Σ mⱼ/(z - pⱼ) + g'/g`. Theorem 9.3.3
   (Rouché, p. 149): `|f| > |g|` on `γ` gives `Z(f + g, γ) = Z(f, γ)`,
   proved by a branch of `Log (1 + g/f)` along `γ`.
-- Li and Paulson, ITP 2016, author's accepted version: the residue as
-  the integral over small circles and `base_residue`, its independence
-  of the radius (p. 4); `Residue_theorem` (p. 4); `argument_principle`
+- Li and Paulson, ITP 2016, author's accepted version: `argument_principle`
   (pp. 9–10) and the local factorization `f = (w - z)ⁿ g` (p. 10);
   `Rouche_theorem` (p. 14), whose proof sends `1 + g/f` into the disc of
   radius 1 about 1.
 
 **Route.**
 
-1. Residue theorem on a circle, poles first: near each `p`,
-   `f = g/(z - p)ᵐ` with `g` holomorphic; subtract the principal parts
-   (finite sums of `(z - p)^(-j)`), whose circle integrals are
-   `2πi · res` (`winding_circle`) and `0` for `j ≥ 2` (primitive
-   `-(z-p)^(1-j)/(j-1)`, FTC along a path); the rest has removable
-   singularities, so `cauchy_disc` gives `0` (with one exceptional point
-   at a time, or by removing all of them first). Essential
-   singularities need infinite principal parts from (a)'s `laurent`; that
-   is a second batch.
+1. Essential singularities, row (d): near `p`, `laurent` gives an infinite
+   principal part, the series in `1 / (z - p)`. It has no `pole_split`, since no
+   finite number of slopes removes it; subtracting it needs the sum of the series
+   holomorphic off `p`, with its integrals around circles termwise.
 2. Argument principle on a circle, as Beck's proof: for
    `f = (Π (z - aⱼ)) g` with `g` holomorphic and nonzero on the disc,
    `f'/f = Σ 1/(z - aⱼ) + g'/g`; `winding_circle` gives `2πi` each, and
@@ -357,21 +353,6 @@ annulus.
 
 ```coq
 (* in a section with `{ExcludedMiddle} *)
-(* proposed shape *)
-Definition IsResidue (f : C -> C) (p : C) (res : C) : Type
-  := merely {rho : R & ((0 < rho) * (forall s, 0 < s -> s ≤ rho
-       -> has_path_integral f (Ccircle p s) (Ccircle' s) 0 (2 * pi)%hierarchy
-            (C_of_R (2 * pi) * Ci * res)%hierarchy))%type}.
-Theorem residue_theorem_circle (f f' : C -> C) (c : C) (R0 r : R) (hr : 0 < r) (hrR : r < R0)
-  (ps : list C) (res : C -> C)
-  (hin : forall p, InList p ps -> Cmod (p - c) < r)
-  (hf : forall z, Cdisc c R0 z -> (forall p, InList p ps -> z <> p) -> C_derivable_pt_lim f z (f' z))
-  (hres : forall p, InList p ps -> IsResidue f p (res p))
-  (hpole : forall p, InList p ps -> {m : nat & {g : C -> C & {g' : C -> C & {rho : R & ((0 < rho)
-     * holomorphic_on (Cdisc p rho) g g'
-     * (forall z, Cdisc p rho z -> z <> p -> f z = g z / npow (z - p) m))%type}}}})
-  : has_path_integral f (Ccircle c r) (Ccircle' r) 0 (2 * pi)
-      (C_of_R (2 * pi) * Ci * fold_right (fun p s => res p + s) 0 ps).
 Definition zero_poly_fun (zs : list C) (z : C) : C := fold_right (fun a s => (z - a) * s) 1 zs.
 Theorem argument_principle_circle (g g' : C -> C) (c : C) (R0 r : R) (hr : 0 < r) (hrR : r < R0)
   (hg : holomorphic_on (Cdisc c R0) g g') (hg0 : forall z, Cdisc c R0 z -> g z <> 0)
@@ -414,10 +395,9 @@ Theorem rouche_integral (f f' g g' : C -> C) (c : C) (R0 r : R) (hr : 0 < r) (hr
   poles on a disc, which (b) gives; the general region form is not in
   any row.
 
-**Split.** (b) residues and the residue theorem on a circle for poles
-(essential singularities after); (c) the argument principle, the
-factorization, Rouché. Two batches.
+**Split.** (c) the argument principle, the factorization, Rouché; (d)
+essential singularities. Two batches.
 
-**Checked against.** Beck et al., edition 1.6, pp. 144, 148–149
+**Checked against.** Beck et al., edition 1.6, p. 144 (rendered on 2026-11-06), pp. 148–149
 (rendered); Li and Paulson, ITP 2016, pp. 2–5, 9–10, 14 (text); the
 statements typechecked at `05b6a89`.
