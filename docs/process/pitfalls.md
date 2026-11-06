@@ -206,22 +206,17 @@ one section by these rules ([reviewing.md](reviewing.md)).
   binder in a `pose proof`. Filter errors through a regex removing `@{...}`:
   they run to 60,000 characters. Keeping universes flexible with `Definition
   ... := ltac:(...)` did not help (2026-11-05).
-- A hypothesis in a section `Context`, the same symptoms, or "Cannot enforce
-  Set = …": a `Context` fixes its universes rigidly for the whole section,
-  as `hDa : IsHalfExtDeriv Vc a Da` or `ho : IsOrientedAtlas ...` (two `det`
-  or `ext_deriv` that print alike), or `IsCofArchimedean F` (every lemma of
-  `Q`'s order, `Q_trichotomy`, `Q_ltb_iff`, then fails). Each lemma's
-  constraints stay with it, so two lemmas can check and a third using both
-  fail with an inconsistency or a hang in instance search, and one `Qed` can
-  break a later lemma of the section where the same term typechecks in a
-  fresh section. Take the hypothesis as an argument of each lemma, and state
-  theorems after `End`. Give instances by name to see an inconsistency in
-  place of a timeout (2026-11-05).
-- A theorem in a `Section` whose statement drops a section variable, as `{k
-  & fcard S = 1 + k * p}` drops `P`, "cannot unify" between two instances of
-  `fixed@{…} pact sb`: its universes are minimised, some to `Set`, against
-  the section's rigid ones, and an instance declared in the section is not
-  found. State it after `End`, taking `P` as an argument (2026-10-22).
+- A hypothesis in a section `Context`, "Unable to unify" between terms that
+  print alike, or "Cannot enforce Set = …": a `Context` fixes its universes
+  rigidly for the whole section, as `hDa : IsHalfExtDeriv Vc a Da`, `ho :
+  IsOrientedAtlas ...` or `IsCofArchimedean F` (every lemma of `Q`'s order then
+  fails). Each lemma's constraints stay with it, so two lemmas can check and a
+  third using both fail, with an inconsistency or a hang in instance search, and
+  one `Qed` can break a later lemma. A statement that drops a section variable,
+  as `{k & fcard S = 1 + k * p}` drops `P`, has its universes minimised against
+  the rigid ones, so an instance declared in the section is not found. Take the
+  hypothesis as an argument of each lemma, and state theorems after `End`. Give
+  instances by name to see an inconsistency in place of a timeout (2026-11-05).
 - A build that hangs on a `Definition` line, or `Check` taking 50 to 120 s
   or more, in a section over presheaves, sieves, `glue_ty w`,
   `psh_partial_ty`, `line_ty` or `ungl w`: their section `Context` variables
@@ -231,20 +226,16 @@ one section by these rules ([reviewing.md](reviewing.md)).
   mentions `glue_ty w` in one `Context` command. A statement naming a
   problem and its restriction can also fail with an inconsistency there
   (2026-10-30).
-- `pose`, `assert` or a separately stated lemma, then "Unable to unify", "l
-  has type list@{u} ... expected list@{v}", "universe inconsistency", where
-  the same term given inline works: each fixes its levels where it is
-  written. So `pose (Q := fun i w n => ...)` beside a subcover from
-  `IsCompact`, and a lemma `IsCompact (⊤ : box -> HProp)` beside
-  `stone_weierstrass`, fail. Conversely a transport lemma or generated
-  measurability stated by a local `assert` fails where a top-level lemma
-  works. Try the other side of this before anything else (2026-11-04).
-- A polymorphic lemma's statement fixes its universes: the proof can order
-  them but not make one equal to another, or to a global one such as `R`'s.
-  Symptoms are "Unable to unify" or a mismatch between terms that print
-  alike. State constants generally (`c : ennreal`, not `inl c`) and give
-  each instance as a term at its use, not by `pose proof` before it
-  (2026-10-24).
+- `pose`, `assert`, or a lemma stated separately, then "Unable to unify", "l
+  has type list@{u} ... expected list@{v}", or "universe inconsistency", where
+  the same term given inline works: each fixes its levels where it is written,
+  and a polymorphic statement's proof can order its universes but not equate
+  them with each other or with `R`'s. So `pose (Q := fun i w n => ...)` beside a
+  subcover from `IsCompact`, and a lemma `IsCompact (⊤ : box -> HProp)` beside
+  `stone_weierstrass`, fail. Conversely a transport lemma stated by a local
+  `assert` fails where a top-level lemma works. Try the other side of this before
+  anything else. State constants generally (`c : ennreal`, not `inl c`) and give
+  each instance as a term at its use (2026-11-04).
 - `IsCompact`, "universe inconsistency: Cannot enforce X = R.u0", or "cannot
   ensure that Type@{..} is a subtype of Type@{..}": `IsCompact` quantifies
   over the cover's index type, so one hypothesis has one index universe, and
@@ -859,6 +850,10 @@ one section by these rules ([reviewing.md](reviewing.md)).
 
 ## Other tactics: arguments, names and unification
 
+- `Empty_rec (n e)` in a term such as `(0; fun n => Empty_rec (n e))`, "The term
+  ... `n : z = p -> Type`": the first argument was taken as the result type, so
+  `n e` is asked to be a type. Use tactics: `exists 0. intro n. destruct (n e).`
+  (2026-11-06).
 - `pose proof` then "Unable to unify" against a smooth function `(F; h)`: a
   proof made by `pose proof` is opaque, so the pair built from it is not
   convertible to the one in the statement. Bind such proofs with `set`
