@@ -37,8 +37,8 @@ none overstated, but three cited the wrong page or result.
 
 | Verdict | Files |
 | --- | --- |
-| matches | 75 |
-| differs, says so | 41 |
+| matches | 78 |
+| differs, says so | 44 |
 | overstated, reworded | 24 |
 | wrong result or page | 11 |
 | source unread | 1 |
@@ -207,3 +207,9 @@ time to get and read it.
 | `theories/Differential/HalfJacobian.v` | matches | the same, 10.10, p. 129, rendered 2026-11-07 | makes Michor's `du_αβ(x)` at a boundary point precise; claims no result |
 | `theories/Differential/HalfAtlas.v` | differs, says so | the same, 10.8, p. 128 | one atlas, for Michor's equivalence class, on any `M`, for his second countable metrizable one; the header and ledger row now name both, as `Atlas` does |
 | `theories/Differential/HalfBoundary.v` | matches | the same | Michor's `u_αβ` preserving the boundary, and the boundary through one, equivalently any, chart; the proof by a local maximum where he cites the inverse function theorem, named |
+| `theories/Differential/BoundaryChart.v` | matches | Michor, *Topics in Differential Geometry* (2008), author's PDF (preface April 2008), 10.8, p. 128, rendered 2026-11-07 | the chart of the boundary behind Michor's "obviously `∂M` is itself a smooth manifold of dimension `m − 1`"; the construction is the file's, as the header says |
+| `theories/Differential/BoundaryAtlas.v` | differs, says so | the same | Michor's "obviously" sentence, for one atlas, Hausdorff with a countable base, for his equivalence class on a second countable metrizable space; the header and ledger row now name it, as `HalfAtlas` does |
+| `theories/Differential/DetFirstRow.v` | matches | the same, Lemma 10.10, p. 129, rendered 2026-11-07 | the header cites no work; `det_first_row`'s quoted `det du = λ det(du \| 0 × R^{m-1})` is Michor's |
+| `theories/Differential/HalfJacobianTop.v` | differs, says so | the same | the top row `(λ, 0, …, 0)` of the proof of Lemma 10.10; `λ ≥ 0` off `- e₀` and `λ > 0` from `det J > 0`, where Michor reads `λ > 0` off `- e₁`; the header and ledger row now say so |
+| `theories/Differential/HalfOrientation.v` | matches | the same, and 10.7, p. 127 | `IsOrientedHalfAtlas` is the oriented atlas the proof of Lemma 10.10 starts from, 10.7's condition at boundary points too; `half_transition_factors_pos` is the proof's `λ > 0` and `det(du \| 0 × R^{m-1}) > 0`; the empty dimension `1` case is named |
+| `theories/Differential/BoundaryOrientation.v` | differs, says so | the same, Lemma 10.10, p. 129 | `isorientedatlas_boundary` is the proof's conclusion, that the restricted atlas is oriented; the lemma's "canonical", independence of the oriented atlas, is not proved, now named in the docstring, header and ledger row |

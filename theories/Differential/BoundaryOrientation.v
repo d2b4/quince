@@ -8,8 +8,10 @@
     ([isorientedatlas_boundary]), by the same charts with [x₀] dropped and no sign.
 
     Original, following Michor, *Topics in Differential Geometry* (2008),
-    author's PDF, Lemma 10.10 (p. 129). With Michor's half-space [x₀ ≤ 0] the
-    restricted charts carry no sign. The theorem holds for all [n], but in
+    author's PDF, Lemma 10.10 (p. 129), the conclusion of its proof; the lemma's
+    "canonical", independence of the oriented atlas, is not proved. With
+    Michor's half-space [x₀ ≤ 0] the restricted charts carry no sign. The
+    theorem holds for all [n], but in
     dimension [1] it says nothing: a [0 × 0] determinant is [1], so every
     atlas of a [0]-manifold is oriented ([isorientedatlas_dim_zero]), and the sign
     a boundary point of a [1]-manifold would carry is not recorded.
@@ -111,7 +113,9 @@ Section BoundaryOrientation.
 
   (** * 2. The boundary atlas is oriented *)
 
-  (** Michor's Lemma 10.10. *)
+  (** The conclusion of the proof of Michor's Lemma 10.10: the restricted atlas
+      is oriented. That the induced orientation is canonical, the same for
+      every oriented atlas of [M]'s orientation, is not proved here. *)
   Theorem isorientedatlas_boundary (ho : IsOrientedHalfAtlas Uc phi psi Vc)
     : IsOrientedAtlas bdom chi theta cod.
   Proof.

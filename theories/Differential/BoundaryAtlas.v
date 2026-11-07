@@ -8,7 +8,10 @@
     a chart of the boundary is defined on all of [Rⁿ] ([boundary_cod_model]).
 
     Original, following Michor, *Topics in Differential Geometry* (2008),
-    author's PDF, 10.8 (p. 128), who calls this obvious.
+    author's PDF, 10.8 (p. 128), who calls this obvious. As in
+    [Differential/HalfAtlas], a manifold here has one atlas and is Hausdorff with
+    a countable base, where Michor's is second countable and metrizable with an
+    equivalence class of atlases; that the boundary is metrizable is not proved.
 
     Contents:
     1. The smooth atlas

@@ -8,7 +8,8 @@
     ([halfjacobian_factors_pos]).
 
     Original, following Michor, *Topics in Differential Geometry* (2008),
-    author's PDF, Lemma 10.10 (p. 129), which reads [λ > 0] off [- e₁].
+    author's PDF, Lemma 10.10 (p. 129), its proof. Michor reads [λ > 0] off
+    [- e₁]; here [- e₀] gives only [λ ≥ 0], and [λ > 0] comes from [det J > 0].
 
     Contents:
     1. A derivative with a maximum from the left
