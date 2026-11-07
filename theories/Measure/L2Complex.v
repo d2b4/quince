@@ -23,7 +23,7 @@ From Quince.Hierarchy Require Import Operations Notations Monoid Projective Orde
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences Sqrt Complex.
-From Quince.Algebra Require Import Module Biproduct.
+From Quince.Algebra Require Import Module ProductRing ProductModule.
 From Quince.LinearAlgebra Require Import InnerProduct.
 From Quince.Topology Require Import Space Filter FilterConstructions FilterLimit Metric MetricLimit
   CompleteMetric InnerNorm Hilbert.
@@ -47,21 +47,17 @@ Section L2Complex.
     (i : IsLp mu 2 (fun x => Im (g x))) : L2C
     := (lp_class mu 2 (Build_LpFun mu 2 _ r), lp_class mu 2 (Build_LpFun mu 2 _ i)).
 
-  Global Instance plus_l2c : Plus L2C := fun u v => (fst u + fst v, snd u + snd v).
-  Global Instance zero_l2c : Zero L2C := (0, 0).
-  Global Instance neg_l2c : Neg L2C := fun u => (- fst u, - snd u).
-  Global Instance scalar_l2c : Scalar R L2C := fun c u => (scalar c (fst u), scalar c (snd u)).
+  (** [L2C] is a [Definition], which instance search does not unfold, so the general instances of
+      [Algebra/ProductRing] and [Algebra/ProductModule] are named again at it. *)
+
+  Global Instance plus_l2c : Plus L2C := plus_prod.
+  Global Instance zero_l2c : Zero L2C := zero_prod.
+  Global Instance neg_l2c : Neg L2C := neg_prod.
+  Global Instance scalar_l2c : Scalar R L2C := scalar_prod.
 
   Global Instance isleftmodule_l2c : IsLeftModule R L2C.
   Proof.
-    pose proof (isleftmodule_l2 mu) as m.
-    split.
-    - exact (isabgroup_biprod (opA := plus) (eA := zero) (invA := neg) (opB := plus) (eB := zero)
-               (invB := neg)).
-    - intros r s u. exact (path_prod' (scalar_plus_l r s _) (scalar_plus_l r s _)).
-    - intros r u v. exact (path_prod' (scalar_plus_r r _ _) (scalar_plus_r r _ _)).
-    - intros r s u. exact (path_prod' (scalar_mult r s _) (scalar_mult r s _)).
-    - intros u. exact (path_prod' (scalar_one _) (scalar_one _) @ eta_prod u).
+    pose proof (isleftmodule_l2 mu). exact isleftmodule_prod.
   Qed.
 
   (** * 2. The inner product *)

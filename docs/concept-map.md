@@ -1111,12 +1111,4 @@ are under [literature/](literature/README.md).
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-**S27-4.** `Measure/L2Complex` builds the product module by hand, beside `Algebra/ProductRing` and
-`ProductModule`, which landed after it. `L2C` is `prod (Lp mu 2) (Lp mu 2)`, and `plus_l2c`,
-`zero_l2c`, `neg_l2c`, `scalar_l2c` and `isleftmodule_l2c` repeat `plus_prod`, `zero_prod`,
-`neg_prod`, `scalar_prod` and `isleftmodule_prod` line for line. Fixing it leaves one product of
-modules, so what later files prove of products reaches `L2C`. Built on it: `Fourier/PlancherelL2`,
-which names only `isleftmodule_l2c`. The fix keeps the five names, since `L2C` is a `Definition`
-that instance search does not unfold, and defines them by the general instances, in two lines of
-proof for `isleftmodule_l2c`; a scratch copy of `L2Complex` compiled so (`PlancherelL2` not rebuilt
-against it).
+(none)
