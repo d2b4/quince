@@ -1192,6 +1192,20 @@ the plan above: on `fvec n` the representative is
 `Funext`, and it equals the Riesz one by uniqueness. The `L²` case passes
 `ishilbert_l2 mu` explicitly to `gradient_riesz`.
 
+**Landed (b2)** 2026-11-07, in `Differential/SecondVariation`
+(`second_var_integrand`, `first_variation_at`, `first_variation_deriv`,
+`second_deriv_min`, `second_variation_nonneg`), `Differential/Plateau`
+(`rise`, `var_plateau`, `isvariation_plateau`, `plateau_deriv_sq`) and
+`Differential/Legendre` (`cross_term_bound`, `legendre_condition`). Changes to the plan above: the minimality hypothesis is
+`euler_lagrange`'s, quantified over the integrability proofs; `L_y` has
+the partials `(L_yy, L_yz)` and `L_z` has `(L_yz, L_zz)`, the mixed
+partial given once. Step 1 needs no Taylor: the second-derivative test
+is `MeanValue.MVT` applied once. Step 2's test function is
+`η x = P x · P (c + d - x)`, with `P` the primitive of `Measure/Tent.tent`
+on `[c, c + ε]`, so it is `C¹` with no corner argument; the cross term
+`2 L_yz η η'` is bounded by `(2 B² / δ) η² + (δ / 2) η'²`, which avoids
+Liberzon's integration by parts and so needs `y` only `C¹`.
+
 **Checked against.** Liberzon, preliminary copy, pp. 42–50 (text);
 Gelfand and Fomin's chapter titles through a web summary; the
 statements typechecked at `05b6a89`.
