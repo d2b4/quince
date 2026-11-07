@@ -6,7 +6,9 @@
 
     Original, following Michor, *Topics in Differential Geometry* (AMS Graduate
     Studies in Mathematics 93, 2008), author's PDF, 11.4 (pp. 132-133), there with
-    [h] on [R × M]; the shape of [Differential/DeRhamHomotopy].
+    [h] on [R × M]; the shape of [Differential/DeRhamHomotopy]. Michor's manifolds are
+    second countable and metrizable; here [M] and [N] are Hausdorff, each with one
+    smooth atlas, without boundary.
 
     Contents:
     1. The insertions in a chart

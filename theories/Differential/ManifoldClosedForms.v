@@ -9,7 +9,10 @@
 
     Original, over [Differential/ManifoldExtDeriv] and [ClosedForms]. Michor, *Topics
     in Differential Geometry* (2008), author's PDF, 11.1 (p. 131); Sjamaar, *Manifolds
-    and Differential Forms*, revised edition (2017), section 10.3 (p. 135).
+    and Differential Forms*, revised edition (2017), section 10.3 (p. 135). Michor's
+    [Z(M)] and [B(M)] in one degree, without his algebra and ideal structure.
+    Michor's [M] is second countable and metrizable and may have boundary; here [M]
+    is Hausdorff with one smooth atlas, without boundary.
 
     Contents:
     1. Differences of forms

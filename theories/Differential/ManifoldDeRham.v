@@ -2,12 +2,13 @@
     smooth [k]-forms by "the difference is exact", with two forms in one class exactly
     when they are cohomologous ([path_mderham]). In degree [0], distinct constants
     have distinct classes on a nonempty manifold ([mderham_const_inj]). The vector
-    space structure is not built here.
+    space structure, and Michor's algebra, are not built here.
 
     Original, over [Differential/ManifoldClosedForms]; the shape of [Differential/DeRham].
     Michor, *Topics in Differential Geometry* (2008), author's PDF, 11.1 (p. 131);
     Sjamaar, *Manifolds and Differential Forms*, revised edition (2017), section 10.3
-    (p. 135).
+    (p. 135). Michor's [M] is second countable and metrizable and may have boundary;
+    here [M] is Hausdorff with one smooth atlas, without boundary.
 
     Contents:
     1. The quotient

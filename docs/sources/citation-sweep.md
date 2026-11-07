@@ -38,7 +38,7 @@ none overstated, but three cited the wrong page or result.
 | Verdict | Files |
 | --- | --- |
 | matches | 89 |
-| differs, says so | 59 |
+| differs, says so | 66 |
 | overstated, reworded | 25 |
 | wrong result or page | 15 |
 | source unread | 1 |
@@ -244,3 +244,10 @@ time to get and read it.
 | `theories/Analysis/CylinderIntegral.v` | matches | the same | claims no result of Sjamaar's; his `∫₀¹ g_J(x, t) dt` exists and is continuous |
 | `theories/Differential/StarContraction.v` | matches | the same, Theorem 10.17 and its proof, p. 131, rendered 2026-11-07 | the proof's contraction `φ` with `φ(x, 0) = x₀` and `φ(x, 1) = x`, for a star-shaped open set, here on `U × R`, as the header's first line says |
 | `theories/Differential/DeRhamStar.v` | differs, says so | the same, Theorems 10.17, p. 131, and 10.25, p. 135; Michor, *Topics in Differential Geometry* (2008), author's PDF (preface April 2008), 11.12, p. 138, rendered 2026-11-07 | Sjamaar's theorems and Michor's example, for a contractible manifold, here for a star-shaped open set of `Rⁿ`, named |
+| `theories/Differential/ManifoldClosedForms.v` | differs, says so | Michor, *Topics in Differential Geometry* (2008), author's PDF (preface April 2008), 11.1, p. 131, rendered 2026-11-07 (batch 21); Sjamaar, *Manifolds and Differential Forms*, revised edition (2017), author's PDF, section 10.3, p. 135, rendered 2026-11-07 | Michor's `Z(M)` and `B(M)` in one degree, without his subalgebra and ideal; his `M` second countable and metrizable, possibly with boundary, here Hausdorff with one smooth atlas, without boundary; both now named in the header and ledger row |
+| `theories/Differential/ManifoldDeRham.v` | differs, says so | the same | Michor's `Hᵏ(M) = Z/B` and Sjamaar's `E/F` as a set quotient; the header named the missing vector space and now also Michor's algebra and the manifold, as `ManifoldClosedForms` does; it cites no 11.2 |
+| `theories/Differential/ManifoldDeRhamPullback.v` | differs, says so | the same, 11.1, p. 131 | Michor's `f* : H*(N) → H*(M)`, an algebra homomorphism, here a map of sets in each degree, and the manifolds as in `ManifoldClosedForms`; now named in the header and ledger row, as in `DeRhamPullback` |
+| `theories/Differential/CylinderAtlas.v` | differs, says so | Michor, *Topics in Differential Geometry* (2008), author's PDF (preface April 2008), 1.14, p. 11, and proof of 11.4, p. 133, rendered 2026-11-07 | 1.14's product atlas `(U_α × V_β, u_α × v_β)` and smooth projections, with the factor `R` and its one chart; Hausdorff, but not second countable, where Michor's product is again a manifold; the map row named that, and now the header and ledger row do; the swapped `ins_t` was named |
+| `theories/Differential/CylinderField.v` | differs, says so | the same, proof of 11.4, p. 133 | Michor's unit vector field `T = ∂/∂t` on `R × M`, here a tangent vector at each point of `M × R`, not shown to form a smooth vector field; now named in the header and ledger row |
+| `theories/Differential/ManifoldCylinderOp.v` | differs, says so | the same | `κ θ = ∫₀¹ θ(∂ₜ, T insₜ X₁, …)` is Michor's `I₀¹(i_T θ) = ∫₀¹ insₜ* i_T θ dt`, and "looking at this locally on `M`" is the file's chart reading; on `M × R` for his `R × M`, now named |
+| `theories/Differential/ManifoldDeRhamHomotopy.v` | differs, says so | the same, Lemma 11.4, p. 132, and its proof, p. 133 | Michor's `f* = g*` with `H` on `M × R` for his `h` on `R × M`, named; `mcylinder_exact` is his `(ins₁* − ins₀*)φ = d I₀¹ i_T φ` for closed `φ`; the manifolds, Hausdorff with one smooth atlas each and without boundary, now named in the header and ledger row |

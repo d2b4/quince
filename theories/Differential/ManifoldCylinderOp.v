@@ -8,7 +8,9 @@
     form reads as a closed form ([isclosedon_chart_form]).
 
     Original, following Michor, *Topics in Differential Geometry* (AMS Graduate
-    Studies in Mathematics 93, 2008), author's PDF, proof of 11.4 (p. 133).
+    Studies in Mathematics 93, 2008), author's PDF, proof of 11.4 (p. 133), there on
+    [R × M], here on [M × R] with the factors swapped, for [M] Hausdorff with one smooth
+    atlas.
 
     Contents:
     1. Forms through their readings

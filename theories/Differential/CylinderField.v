@@ -7,7 +7,9 @@
     reading of the insertion is [y ↦ (y, e)] ([mcyl_read_map], [mcyl_read_jacobian]).
 
     Original, following Michor, *Topics in Differential Geometry* (AMS Graduate
-    Studies in Mathematics 93, 2008), author's PDF, proof of 11.4 (p. 133).
+    Studies in Mathematics 93, 2008), author's PDF, proof of 11.4 (p. 133). Michor's
+    [T] is a vector field on [R × M]; here [∂ₜ] is a tangent vector at each point of
+    [M × R], and that these form a smooth vector field is not shown.
 
     Contents:
     1. Along the line

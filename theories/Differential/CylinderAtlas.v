@@ -11,7 +11,9 @@
     factor [R]; Michor's insertion, in the proof of 11.4 (p. 133), is the one
     here with the factors swapped. Over [Analysis/CylinderIntegral]'s [cyl_point]
     and [cyl_over], so that the cylinder operator of [Differential/CylinderOp]
-    reads a chart of it directly.
+    reads a chart of it directly. Michor's product is again a manifold, second
+    countable and metrizable; here [M × R] is shown Hausdorff with a smooth atlas, and
+    second countability is not shown.
 
     Contents:
     1. The charts

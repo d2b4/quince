@@ -6,7 +6,10 @@
 
     Original, over [Differential/ManifoldDeRham]; the shape of
     [Differential/DeRhamPullback]. Michor, *Topics in Differential Geometry* (2008),
-    author's PDF, 11.1 (p. 131).
+    author's PDF, 11.1 (p. 131), the map [f*], here a map of sets in each degree, where
+    Michor's is a homomorphism of algebras. Michor's manifolds are second countable and
+    metrizable and may have boundary; here [M] and [N] are Hausdorff, each with one
+    smooth atlas, without boundary.
 
     Contents:
     1. Pullback of closed and exact forms
