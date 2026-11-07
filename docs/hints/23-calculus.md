@@ -1178,10 +1178,19 @@ Theorem gradient_riesz (J : V -> R) (y : V) (L : V -> R)
   formula, and points to Gelfand and Fomin for one. The batch must
   write a `C¹` formula and its derivative.
 
-**Split.** (b1) the second variation and Legendre's condition; (b2) the
-Lagrange multiplier for an integral constraint; (b3) the gradient as a
-Riesz representative, with `L² (μ)` as the example. Three batches;
-(b3) can come first, as it needs only the Fréchet row.
+**Split.** (b1) the gradient as a Riesz representative, with `L² (μ)` as
+the example, first, as it needs only the Fréchet row; (b2) the second
+variation and Legendre's condition; (b3) the Lagrange multiplier for an
+integral constraint. Three batches. (Until 2026-11-07 this paragraph
+numbered the gradient (b3) and the second variation (b1).)
+
+**Landed (b1)** 2026-11-07, in `Differential/Gradient` (`gradient_riesz`,
+`gradient`, `gradient_spec`, `gradient_unique`, `gradient_rn`,
+`gradient_rn_spec`, `gradient_rn_agrees`, `gradient_l2`). One addition to
+the plan above: on `fvec n` the representative is
+`j ↦ L (fbasis n j)`, by `LinearAlgebra/Dual.dual_hom_dot`, with only
+`Funext`, and it equals the Riesz one by uniqueness. The `L²` case passes
+`ishilbert_l2 mu` explicitly to `gradient_riesz`.
 
 **Checked against.** Liberzon, preliminary copy, pp. 42–50 (text);
 Gelfand and Fomin's chapter titles through a web summary; the

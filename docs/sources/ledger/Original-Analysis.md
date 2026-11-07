@@ -362,6 +362,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Differential/ImplicitFunction.v` | original over `Differential/ImplicitLift`, `InverseFunctionDeriv`, `Functional/ProductBanach`; Wang (2012), 3.3, p. 11, read through `docs/hints/23-calculus.md`, and Lebl, *Basic Analysis II*, version 6.3, Theorem 8.5.6, p. 55, read in the text on 2026-11-07 |
 | `theories/Differential/InverseFunctionRn.v` | original over `Differential/InverseFunctionDeriv`, `FDerivEuclid`, `Topology/Hilbert`; Lebl, *Basic Analysis II*, version 6.3, Theorem 8.5.1, p. 51, read in the text on 2026-11-07, for the statement |
 | `theories/Differential/ImplicitFunctionRn.v` | original over `Differential/ImplicitFunction`, `InverseFunctionRn`; Lebl, *Basic Analysis II*, version 6.3, Theorem 8.5.6, p. 55, read in the text on 2026-11-07, for the statement |
+| `theories/Differential/Gradient.v` | original over `Topology/Riesz`, `Measure/L2Hilbert`, `LinearAlgebra/Dual`, `Differential/FDeriv`; the statement is step 4 of the calculus of variations (b) route in `docs/hints/23-calculus.md` |
 | `theories/Complex/CLimit.v` | original over `Analysis/ComplexModulus`, the shape of `Analysis/FunctionLimits`; Beck 2.1.6, 2.1.11 |
 | `theories/Complex/CLimitAlgebra.v` | original over `Complex/CLimit`, the shape of `Analysis/FunctionLimits`; Beck 2.1.6; products and reciprocals, split from `Complex/CLimit` (S25-3) |
 | `theories/Complex/CDerivative.v` | original over `Complex/CLimit`, `CLimitAlgebra`; Beck 2.2.1, 2.2.5; the chain rule by a continuous slope |
