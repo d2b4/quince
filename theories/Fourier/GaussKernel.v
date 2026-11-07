@@ -155,6 +155,26 @@ Section GaussKernel.
   Definition gauss_smooth (f : R -> C) (e x : R) : C
     := Cintegral lebesgue (fun s => f s * C_of_R (gauss_kernel e (x - s))).
 
+  Lemma Re_mult_real_r (z : C) (a : R) : Re (z * C_of_R a) = Re z * a.
+  Proof. cbn. ring_paths. Qed.
+
+  Lemma Im_mult_real_r (z : C) (a : R) : Im (z * C_of_R a) = Im z * a.
+  Proof. cbn. ring_paths. Qed.
+
+  Lemma gauss_smooth_re (f : R -> C) (e x : R)
+    : Re (gauss_smooth f e x) = integral lebesgue (fun s => Re (f s) * gauss_kernel e (x - s)).
+  Proof.
+    unfold gauss_smooth, Cintegral. cbn [Re].
+    apply ap, path_forall. intros s. exact (Re_mult_real_r _ _).
+  Qed.
+
+  Lemma gauss_smooth_im (f : R -> C) (e x : R)
+    : Im (gauss_smooth f e x) = integral lebesgue (fun s => Im (f s) * gauss_kernel e (x - s)).
+  Proof.
+    unfold gauss_smooth, Cintegral. cbn [Im].
+    apply ap, path_forall. intros s. exact (Im_mult_real_r _ _).
+  Qed.
+
   (** [∫ w(s) K_e(x − s) ds = ∫ w(x − e u) G(u) du]. *)
   Theorem integral_kernel_shift (w : R -> R) `{!IsMeasurableMap w} (e x : R) (he : 0 < e)
     : integral lebesgue (fun s => w s * gauss_kernel e (x - s))

@@ -410,7 +410,9 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Fourier/Gaussian.v` | original over `Fourier/Transform`, `Measure/IntegralDilate`, `Probability/NormalTrig`; Axler (2020), 11.51, for the statement; the proof is not his |
 | `theories/Fourier/GaussKernel.v` | original over `Fourier/Gaussian`, `Fourier/Multiplication`; Mathlib's `Analysis.Fourier.Inversion` for the shape |
 | `theories/Fourier/GaussApprox.v` | original over `Fourier/GaussKernel`, `Measure/DominatedConvergence`; Mathlib's `Analysis.Fourier.Inversion` for the shape |
-| `theories/Fourier/Inversion.v` | original over `Fourier/GaussApprox`; Mathlib's `Analysis.Fourier.Inversion` for the statement at a continuity point; Axler (2020), 11.76, states the almost-everywhere form, not here |
+| `theories/Fourier/Inversion.v` | original over `Fourier/GaussApprox`; Mathlib's `Analysis.Fourier.Inversion` for the statement at a continuity point; Axler (2020), 11.76, states the almost-everywhere form, in `Fourier/InversionAE` |
+| `theories/Fourier/GaussL1.v` | original over `Fourier/GaussApprox`, `Measure/Fubini` and `Measure/TranslateContinuous`, following Axler (2020), 11.74, with the Gaussian in place of the Poisson kernel |
+| `theories/Fourier/InversionAE.v` | original over `Fourier/GaussL1`, `Fourier/Inversion` and `Measure/L1Subsequence`, following Axler (2020), 11.76 and 11.80, with the Gaussian in place of the Poisson kernel |
 | `theories/Complex/CPsIdentity.v` | original over `Complex/CPowerDerivative`, `CAnalyticDeriv`; the coefficient case of Beck 8.2.1's proof, one coefficient at a time, and uniqueness of the coefficients |
 | `theories/Complex/CLiouville.v` | original over `Complex/CCoefficient`, `CAnalytic`, `CPsIdentity`; Beck 5.3.4, through the coefficients instead of `f'` |
 | `theories/Analysis/IntegralPositive.v` | original over `Analysis/IntegralLinear`, `IntegralAdditive`; a continuous nonnegative function with integral zero vanishes |

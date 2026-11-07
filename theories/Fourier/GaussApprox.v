@@ -76,14 +76,14 @@ Section GaussApprox.
 
   (** * 2. The limit at a continuity point *)
 
-  Local Lemma en_mult_cv (c : R) : Un_cv (fun n => en n * c) 0.
+  Lemma en_mult_cv (c : R) : Un_cv (fun n => en n * c) 0.
   Proof.
     pose proof (CV_mult _ _ _ _ Un_cv_inv_INR (Un_cv_const c)) as t.
     assert (q : 0 * c = 0) by ring_paths.
     rewrite q in t. exact t.
   Qed.
 
-  Local Lemma cv_abs_le (u v : nat -> R) (hb : forall n, Rabs (u n) ≤ v n) (hv : Un_cv v 0)
+  Lemma cv_abs_le (u v : nat -> R) (hb : forall n, Rabs (u n) ≤ v n) (hv : Un_cv v 0)
     : Un_cv u 0.
   Proof.
     intros eps pe. pose proof (hv eps pe) as t. strip_truncations. destruct t as [N t].

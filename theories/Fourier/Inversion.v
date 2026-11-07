@@ -81,12 +81,6 @@ Section Inversion.
     rewrite q in l. exact l.
   Qed.
 
-  Local Lemma Re_mult_real_r (z : C) (a : R) : Re (z * C_of_R a) = Re z * a.
-  Proof. cbn. ring_paths. Qed.
-
-  Local Lemma Im_mult_real_r (z : C) (a : R) : Im (z * C_of_R a) = Im z * a.
-  Proof. cbn. ring_paths. Qed.
-
   (** The inverse transform's integrand is integrable. *)
   Global Instance cintegrable_inverse_integrand (g : R -> C) `{!IsCIntegrable lebesgue g} (x : R)
     : IsCIntegrable lebesgue (fun t => g t * Cconj (fourier_char t x)).
@@ -101,41 +95,54 @@ Section Inversion.
 
   (** * 3. Inversion *)
 
+  (** The smoothing of each part of [f] tends to that part of the inverse transform, at every
+      [x]. *)
+  Lemma smooth_cv_inverse_re (f : R -> C) `{!IsCIntegrable lebesgue f}
+    `{!IsCIntegrable lebesgue (fourier_transform f)} (x : R)
+    : Un_cv (fun n => integral lebesgue (fun s => Re (f s) * gauss_kernel (en n) (x - s)))
+        (Re (Cintegral lebesgue (fun t => fourier_transform f t * Cconj (fourier_char t x)))).
+  Proof.
+    pose (k := fun t => fourier_transform f t * Cconj (fourier_char t x)).
+    assert (ik : IsCIntegrable lebesgue k) by exact (cintegrable_inverse_integrand _ x).
+    refine (transport (fun u => Un_cv u _) (path_forall _ _ (fun n => _))
+              (damped_cv (fun t => Re (k t)))).
+    refine (_ @ ap Re (fourier_gauss_damped f (en n) x (Rinv_pos _ (INR_S_pos n)))
+            @ gauss_smooth_re f (en n) x).
+    unfold Cintegral. cbn [Re]. apply ap, path_forall. intros t. unfold k.
+    assert (e : fourier_transform f t * C_of_R (gaussian (en n * t)) * Cconj (fourier_char t x)
+                = fourier_transform f t * Cconj (fourier_char t x)
+                  * C_of_R (gaussian (en n * t))) by cring_paths.
+    rewrite e. exact (Re_mult_real_r _ _)^.
+  Qed.
+
+  Lemma smooth_cv_inverse_im (f : R -> C) `{!IsCIntegrable lebesgue f}
+    `{!IsCIntegrable lebesgue (fourier_transform f)} (x : R)
+    : Un_cv (fun n => integral lebesgue (fun s => Im (f s) * gauss_kernel (en n) (x - s)))
+        (Im (Cintegral lebesgue (fun t => fourier_transform f t * Cconj (fourier_char t x)))).
+  Proof.
+    pose (k := fun t => fourier_transform f t * Cconj (fourier_char t x)).
+    assert (ik : IsCIntegrable lebesgue k) by exact (cintegrable_inverse_integrand _ x).
+    refine (transport (fun u => Un_cv u _) (path_forall _ _ (fun n => _))
+              (damped_cv (fun t => Im (k t)))).
+    refine (_ @ ap Im (fourier_gauss_damped f (en n) x (Rinv_pos _ (INR_S_pos n)))
+            @ gauss_smooth_im f (en n) x).
+    unfold Cintegral. cbn [Im]. apply ap, path_forall. intros t. unfold k.
+    assert (e : fourier_transform f t * C_of_R (gaussian (en n * t)) * Cconj (fourier_char t x)
+                = fourier_transform f t * Cconj (fourier_char t x)
+                  * C_of_R (gaussian (en n * t))) by cring_paths.
+    rewrite e. exact (Im_mult_real_r _ _)^.
+  Qed.
+
   Theorem fourier_inversion_at (f : R -> C) `{!IsCIntegrable lebesgue f}
     `{!IsCIntegrable lebesgue (fourier_transform f)} (x : R)
     (hc : prod (continuity_pt (fun y => Re (f y)) x) (continuity_pt (fun y => Im (f y)) x))
     : f x = Cintegral lebesgue (fun t => fourier_transform f t * Cconj (fourier_char t x)).
   Proof.
-    pose (k := fun t => fourier_transform f t * Cconj (fourier_char t x)).
-    assert (ik : IsCIntegrable lebesgue k) by exact (cintegrable_inverse_integrand _ x).
-    assert (J : forall n, Cintegral lebesgue
-                  (fun t => fourier_transform f t * C_of_R (gaussian (en n * t))
-                            * Cconj (fourier_char t x))
-                = gauss_smooth f (en n) x)
-      by exact (fun n => fourier_gauss_damped f (en n) x (Rinv_pos _ (INR_S_pos n))).
     apply path_C.
-    - refine (UL_sequence _ _ _ (gauss_smooth_cv_real (fun y => Re (f y)) x (fst hc)) _).
-      refine (transport (fun u => Un_cv u _) (path_forall _ _ (fun n => _))
-                (damped_cv (fun t => Re (k t)))).
-      refine (_ @ ap Re (J n) @ _).
-      + unfold Cintegral. cbn [Re]. apply ap, path_forall. intros t. unfold k.
-        assert (e : fourier_transform f t * C_of_R (gaussian (en n * t)) * Cconj (fourier_char t x)
-                    = fourier_transform f t * Cconj (fourier_char t x)
-                      * C_of_R (gaussian (en n * t))) by cring_paths.
-        rewrite e. exact (Re_mult_real_r _ _)^.
-      + unfold gauss_smooth, Cintegral. cbn [Re].
-        apply ap, path_forall. intros s. exact (Re_mult_real_r _ _).
-    - refine (UL_sequence _ _ _ (gauss_smooth_cv_real (fun y => Im (f y)) x (snd hc)) _).
-      refine (transport (fun u => Un_cv u _) (path_forall _ _ (fun n => _))
-                (damped_cv (fun t => Im (k t)))).
-      refine (_ @ ap Im (J n) @ _).
-      + unfold Cintegral. cbn [Im]. apply ap, path_forall. intros t. unfold k.
-        assert (e : fourier_transform f t * C_of_R (gaussian (en n * t)) * Cconj (fourier_char t x)
-                    = fourier_transform f t * Cconj (fourier_char t x)
-                      * C_of_R (gaussian (en n * t))) by cring_paths.
-        rewrite e. exact (Im_mult_real_r _ _)^.
-      + unfold gauss_smooth, Cintegral. cbn [Im].
-        apply ap, path_forall. intros s. exact (Im_mult_real_r _ _).
+    - exact (UL_sequence _ _ _ (gauss_smooth_cv_real (fun y => Re (f y)) x (fst hc))
+               (smooth_cv_inverse_re f x)).
+    - exact (UL_sequence _ _ _ (gauss_smooth_cv_real (fun y => Im (f y)) x (snd hc))
+               (smooth_cv_inverse_im f x)).
   Qed.
 
 End Inversion.

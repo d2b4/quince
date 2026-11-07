@@ -91,24 +91,11 @@ point `v` where `f` is continuous.
    (`damped_cv`, `fourier_inversion_at`). `gauss_smooth_cv_real` does not split at `|s| = δ`
    with a tail of `φ_e`: the part of `h` near `x` is bounded, so dominated convergence takes it
    (`bounded_near_cv`), and the kernel is at most `e / (π d²)` on the rest (`vanishing_near_cv`).
-7. For Axler's almost-everywhere form, (a4b): `f ∗ K_e → f` in `L¹` (as 11.74, by step 1's
-   continuity of translation), and a subsequence converges almost everywhere.
-
-**Lemmas in build order.**
-
-```coq
-(* the remaining lemmas are (a4b)'s, over Fourier/GaussKernel and Fourier/GaussApprox *)
-Theorem gauss_approx_l1 (f : R -> C) `{!IsCIntegrable lebesgue f}
-  : Un_cv (fun n => integral lebesgue
-             (fun x => Cmod (gauss_smooth f (/ INR (S n)) x - f x))) 0.
-Theorem fourier_inversion (f : R -> C) `{!IsCIntegrable lebesgue f}
-  `{!IsCIntegrable lebesgue (fourier_transform f)}
-  : ae_eq lebesgue f
-      (fun x => Cintegral lebesgue (fun t => fourier_transform f t * Cconj (fourier_char t x))).
-Corollary fourier_injective (f : R -> C) `{!IsCIntegrable lebesgue f}
-  (h0 : forall t, fourier_transform f t = 0)
-  : ae_eq lebesgue f (fun _ => 0).
-```
+7. Axler's almost-everywhere form landed as (a4b) on 2026-11-06, `Fourier/GaussL1`
+   (`gauss_approx_l1_real`, `gauss_approx_l1`) and `Fourier/InversionAE` (`fourier_inversion`,
+   `fourier_injective`). `gauss_approx_l1_real` is Tonelli on the sheared integrand, then step 1's
+   continuity of translation and dominated convergence (`plane_iterated_cv`); a subsequence
+   converges almost everywhere (`ae_subseq_of_l1_cv`).
 
 The route for `gauss_approx_l1`, one real part at a time, for fixed `e` with
 `F(x, u) = h(x − e u) G(u)`: `F` is integrable on the plane, by Tonelli integrating `x` first;
@@ -160,28 +147,22 @@ swap the order; `∫ |D(x, u)| dx = G(u) ω(e u)`, with `ω(v) = ‖h(· − v) 
   almost-everywhere form; both are stated. Plancherel needs only the
   pointwise form, since `f ∗ φ_e` is continuous.
 
-- **`F` integrable on the plane, the open step of (a4b).** Tried on 2026-11-06, with the Gaussian
-  replaced by any non-negative integrable `g`. These checked, each with its own
-  `` `{HasTrChoice 0 nat} `` binder: `lintegral_translate`, through `lintegral_pushforward` and
-  `epushforward_translate`; the section integral
-  `∫ of_real (A (x − e u) * g u) dx = of_real r * of_real (g u)` from
-  `∫ of_real A = of_real r`; and `plane_finite`, finiteness on the plane from that section integral
-  by `tonelli_r`, with `F` a binder. Applying `plane_finite` to the section integral of `|h|`, for
-  one `h` with `IsIntegrable lebesgue h`, did not end in 90 s, with `F` a `Definition` over the
-  Gaussian or a `fun` over `g`; under `with_strategy opaque [lintegral]` it did not end in 60 s.
-  The cause is not established; a universe clash is the guess, since earlier forms of the same
-  step failed with one. Untried: a translation lemma on `lintegral` that does not go through
-  `epushforward`, and a shear of `prod_measure`.
+- **`F` integrable on the plane, the hard step of (a4b).** Applying `plane_finite` to the section
+  integral of `|h|`, for one `h` with `IsIntegrable lebesgue h`, did not end in 90 s, and one binder
+  could not give `h`, choice and the inner integral the levels Fubini and translation want. What
+  ended it: separate-hypothesis lemmas (`sheared_plane`, `integrable_sheared_aux`), `integrable_lift`
+  at each use of `h`, and `choice_relevel`, `integral_relevel` and `Un_cv_relevel`. Pitfalls.md,
+  Universes, has the forms.
 
 **Split.** (a1), landed; (a2) `Fourier/Transform`: definition, bound, continuity, decay,
 translation and dilation, multiplication formula; (a3) the Gaussian, landed; (a4a) inversion at a
-continuity point, landed; (a4b) the `L¹` limit and inversion almost everywhere. One batch left.
+continuity point, landed; (a4b) the `L¹` limit and inversion almost everywhere, landed.
 
 **Checked against.** Axler, pp. 363–375 (text; pp. 365, 374 and 375
 rendered); Mathlib's `Analysis/Fourier/Inversion.lean`, module docstring
 and statement names (source, master branch, fetched 2026-10-21; docstring reread 2026-11-06 at the
-pinned checkout); (a4b)'s statements typechecked at `05b6a89` and not since. Axler's 11.74 and 11.76
-reread in the extracted text, pp. 388 and 389 of the PDF, 2026-11-06.
+pinned checkout). Axler's 11.74, 11.76 and 11.80 reread in the extracted text, pp. 388 to 390 of
+the PDF, 2026-11-06.
 
 ## Fourier transform (b)
 

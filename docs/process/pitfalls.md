@@ -304,13 +304,19 @@ one section by these rules ([reviewing.md](reviewing.md)).
   as `bounded_near_cv` and `integrable_shift` do (2026-11-06).
 - A lemma with `` `{HasTrChoice 0 nat} `` in the section `Context`, and a level such as
   `File.118` in a chain "Cannot enforce u = v because v < File.118 < u": the binder is rigid for the
-  section. Giving each lemma its own binder removes that level from the chain, though not, in
-  `Fourier/`'s plane integrals of (a4b), the clash (2026-11-06).
+  section. Give each lemma its own binder (2026-11-06).
+- "Cannot infer the implicit parameter HasTrChoice0", with the one binder in the environment: pass
+  `(HasTrChoice0 := choice_relevel (ch := HasTrChoice0))`. Where two uses still clash on one
+  `integral`, prove a `Local` lemma with two binders and instantiate both with `choice_relevel`, as
+  `Fourier/InversionAE`'s `fourier_inversion_aux`. `pose proof` shows the instance a `refine` hides
+  (2026-11-06).
 - A measurable-map fact on `R * R` built from `h` and a section integral of `h` through
   `lintegral_pushforward`, together in one proof, "Found no subterm matching lintegral" at
-  `rewrite (lintegral_ext ...)`, or an `exact` that does not end: probably their levels of `h`
-  differ, though the `exact` gave no message to confirm it. Hint section "Fourier transform (a)",
-  Obstacles, has what was tried (2026-11-06).
+  `rewrite (lintegral_ext ...)`, or an `exact` that does not end: their levels of `h` differ. Take
+  each fact as a hypothesis of a small lemma and pass `integrable_lift h IsIntegrable0` at each
+  use, as `Fourier/GaussL1`'s `integrable_sheared_gen` does. `integrable_lift` dilates by `-1`
+  twice; relevelling through `integrable_translate 0` did not help. The same file has
+  `integral_relevel`, used with `^`, and `Un_cv_relevel` (2026-11-06).
 
 - Two `integral (lebesgue_vec n)` that print alike, "Unable to unify", from
   `integral_diffeo` and `integral_lebesgue_vec_permute`: one has
