@@ -80,13 +80,6 @@ Proof.
     pose proof (h n). linarith.
 Qed.
 
-(** [a p ≤ b] with [a > 0] bounds [p] by [b / a]. *)
-Lemma le_mul_inv (a p b : R) (pa : 0 < a) (h : a * p ≤ b) : p ≤ b * / a.
-Proof.
-  assert (e : p = a * p * / a) by (field_paths; exact (Rlt_Req_neq' _ pa)).
-  rewrite e. exact (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ (Rinv_pos _ pa)) h).
-Qed.
-
 (** A sum over [m < a] is the sum over [m < M] of the terms with [m < a]. *)
 Lemma sum_range_indicator (g : nat -> R) (a M : nat) (h : (a <= M)%nat)
   : sum_range g a

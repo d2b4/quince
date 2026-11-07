@@ -51,24 +51,6 @@ Section Bounds.
     - elim (strict_ordered_ring_lt_not_le _ _ l (dot_self_nonneg v)).
   Qed.
 
-  Lemma div_le_of_le_mult (q c s : F) (hs : 0 < s) (h : q ≤ c * s) : q / s ≤ c.
-  Proof.
-    pose proof (mult_le_r (/ s) _ _ (strict_ordered_ring_lt_le _ _ (inv_pos s hs)) h) as h1.
-    assert (e : c * s * / s = c * (s / s)) by cring_paths.
-    rewrite e, (decfield_mult_inv s (fun z => ne_of_lt _ _ hs z^)),
-      (monoid_unit_r (op := mult) c) in h1.
-    exact h1.
-  Qed.
-
-  Lemma le_mult_of_div_le (q c s : F) (hs : 0 < s) (h : q / s ≤ c) : q ≤ c * s.
-  Proof.
-    pose proof (mult_le_r s _ _ (strict_ordered_ring_lt_le _ _ hs) h) as h1.
-    assert (e : q / s * s = q * (s / s)) by cring_paths.
-    rewrite e, (decfield_mult_inv s (fun z => ne_of_lt _ _ hs z^)),
-      (monoid_unit_r (op := mult) q) in h1.
-    exact h1.
-  Qed.
-
   Lemma trace_gram_nonneg {m n : nat} (C : matrix (R := F) m n) : 0 ≤ matrix_trace (gram C).
   Proof.
     unfold matrix_trace, gram, matrix_mult, matrix_transpose.

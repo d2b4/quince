@@ -579,7 +579,8 @@ batch.
 
 **Landed (a), 2026-10-23.** Steps 1–2 went into a file of their own,
 `LinearAlgebra/TraceBounds` (with `trace_gram_nonneg`, `dot_self_pos`,
-`div_le_of_le_mult` and `le_mult_of_div_le`), not into `Semidefinite`,
+`div_le_of_le_mult` and `le_mult_of_div_le`, now in
+`Hierarchy/OrderedSquares`), not into `Semidefinite`,
 and steps 3–5 into `LinearAlgebra/Rayleigh` (with `matrix_apply_shift`
 and `quad_form_shift`), each under 250 lines. Since S11-11's fix
 (2026-10-29), `B` is `Eigenvalues`' `eigen_matrix A λ`, read by

@@ -42,7 +42,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets.
+From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets OrderedSquares.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Dist Pow.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp Sqrt.
@@ -113,10 +113,7 @@ Section RuleLoss.
     assert (q : 0 < 1 - κ) by linarith.
     assert (h1 : (1 - κ) * d ≤ a).
     { rewrite (ltac:(ring_paths) : (1 - κ) * d = d - κ * d). linarith. }
-    pose proof (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ (Rinv_pos _ q)) h1) as h2.
-    assert (e : (1 - κ) * d * / (1 - κ) = d).
-    { field_paths. apply Rlt_Req_neq'. exact q. }
-    rewrite e in h2. exact h2.
+    exact (le_div_of_mult d a (1 - κ) q h1).
   Qed.
 
   Lemma var_dev_bound_nonneg (L e1 e2 : R) (hL : 0 ≤ L) (he2 : 0 ≤ e2)

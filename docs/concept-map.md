@@ -1111,21 +1111,6 @@ are under [literature/](literature/README.md).
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-**S27-3.** Multiplying through by a positive scalar, proved in files about other subjects and
-twice over `R`. `LinearAlgebra/TraceBounds` has `div_le_of_le_mult` and `le_mult_of_div_le`, over
-any ordered field, so `Functional/OperatorNorm` imports a file about matrix traces only for them.
-`Analysis/SquareSums`' `le_mul_inv` and `Probability/Markov`'s `le_div_of_mult` are one statement
-(`a * x ≤ y` gives `x ≤ y / a`, and `y / a` is `y * / a` by `idpath`), with the arguments in
-another order; `Analysis/PowLimit`'s `Rle_inv_of_mult_le` is its case `y = 1`, with a hypothesis
-`0 ≤ P` that the general lemma does not need (this last case not tried). Fixing it
-takes that import out of `OperatorNorm` and gives one lemma for each direction. Built on it:
-`LinearAlgebra/Rayleigh` and `EckartYoung`, `Functional/OperatorNorm`, `Probability/StrongLawBounds`,
-`EtemadiBounds` and `Markov`, and `Analysis/PowLimit`. The fix moves the two lemmas to
-`Hierarchy/OrderedSquares`, beside `mult_le_r`, with `le_div_of_mult` over any ordered field, and
-deletes the copies; a scratch file with `OrderedSquares`' imports proved all three and `le_mul_inv`
-by `le_div_of_mult`.
-`docs/hints/11-linear-algebra.md` names the two lemmas' home and needs its line changed.
-
 **S27-4.** `Measure/L2Complex` builds the product module by hand, beside `Algebra/ProductRing` and
 `ProductModule`, which landed after it. `L2C` is `prod (Lp mu 2) (Lp mu 2)`, and `plus_l2c`,
 `zero_l2c`, `neg_l2c`, `scalar_l2c` and `isleftmodule_l2c` repeat `plus_prod`, `zero_prod`,

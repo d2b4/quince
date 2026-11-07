@@ -30,7 +30,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders RangeSum.
+From Quince.Hierarchy Require Import Operations Notations Orders RangeSum OrderedSquares.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Archimedean.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import SquareSums AbsoluteSeries.
@@ -101,7 +101,7 @@ Section Bounds.
       intros x e. exact (sqr_le_of_abs _ _ (Rlt_le_incl _ _ pt) e). }
     assert (e : c * c * B * / (t * t) = B / (eps * eps) * / (c * c)).
     { unfold t. field_paths. split; refine (Rlt_Req_neq' _ _); assumption. }
-    rewrite <- e. exact (le_mul_inv _ _ _ (Rmult_lt_0_compat _ _ pt pt) (Rle_trans _ _ _ m ev)).
+    rewrite <- e. exact (le_div_of_mult _ _ _ (Rmult_lt_0_compat _ _ pt pt) (Rle_trans _ _ _ m ev)).
   Qed.
 
   Theorem gap_tail_bound (B : R) (hB : forall k, variance P (f k) ≤ B) (k : nat) (eps : R) (pe : 0 < eps)
@@ -153,7 +153,7 @@ Section Bounds.
     assert (e : 3 * c * (3 * c * B) * / (t * t) = 3 * 3 * B / (eps * eps) * / (c * c)).
     { unfold t. field_paths. split; refine (Rlt_Req_neq' _ _); assumption. }
     rewrite <- e.
-    exact (le_mul_inv _ _ _ (Rmult_lt_0_compat _ _ pt pt)
+    exact (le_div_of_mult _ _ _ (Rmult_lt_0_compat _ _ pt pt)
              (Rle_trans _ _ _ m (Rle_trans _ _ _ ev MM))).
   Qed.
 

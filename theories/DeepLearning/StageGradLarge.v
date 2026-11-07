@@ -34,7 +34,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import FinSets Operations Notations RangeSum Projective.
+From Quince.Hierarchy Require Import FinSets Operations Notations RangeSum Projective OrderedSquares.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle
   Archimedean.
 From Quince.Numbers Require Import Linarith.
@@ -60,15 +60,6 @@ Proof.
   - change (g k ≤ sum_range g k + g k).
     pose proof (sum_range_nonneg g k (fun j _ => hg j)). linarith.
   - change (g k ≤ sum_range g n + g n). pose proof (hg n). linarith.
-Qed.
-
-(** [y / l ≤ b] from [y ≤ b l], for [l > 0]. *)
-Lemma mult_inv_le (y b l : R) (hl : 0 < l) (h : y ≤ b * l) : y * / l ≤ b.
-Proof.
-  pose proof (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ (Rinv_pos _ hl)) h) as k.
-  assert (r : b * l * / l = b * (l * / l)) by ring_paths.
-  rewrite r, (Rinv_l l (Rlt_neq l hl)) in k.
-  assert (r' : b * 1 = b) by ring_paths. rewrite r' in k. exact k.
 Qed.
 
 (** [24 e^{-y} ≤ 1] for [y ≥ 24], since [e^y ≥ 1 + y]. *)
@@ -278,7 +269,7 @@ Section Large.
     pose proof (point_le_level m hm i) as c2. pose proof (beta_part_nonneg i).
     unfold point_level in c2.
     assert (k : Ss * / ell ≤ / 2).
-    { apply mult_inv_le; [exact l0 |]. pose proof (q_level_ge_1 m i). linarith. }
+    { apply div_le_of_le_mult; [exact l0 |]. pose proof (q_level_ge_1 m i). linarith. }
     linarith.
   Qed.
 
@@ -294,7 +285,7 @@ Section Large.
       pose proof (q_level_ge_1 m i).
       unfold point_level in c2.
       assert (k : c_point X sep eta heta Ms m i t ≤ / 12).
-      { unfold c_point. apply mult_inv_le; [linarith |]. linarith. }
+      { unfold c_point. apply div_le_of_le_mult; [linarith |]. linarith. }
       linarith. }
     assert (hd : forall mu, (mu = mup) + (mu = mum) ->
                  exp (- (mu * (dot (X i) (q t) - 3))) * 24 ≤ 1).
@@ -330,7 +321,7 @@ Section Large.
       rewrite r, (Rinv_l delta (Rlt_neq _ hdelta0)). ring_paths. }
     assert (r : K m i t * (3 / 2) = y * delta * / P).
     { rewrite ey. unfold k_point, P. ring_paths. }
-    rewrite r. apply mult_inv_le; [exact P0 |].
+    rewrite r. apply div_le_of_le_mult; [exact P0 |].
     pose proof (Rmult_le_compat_l delta y P (Rlt_le_incl _ _ hdelta0) yP) as k.
     assert (r' : delta * y = y * delta) by ring_paths. rewrite r' in k. exact k.
   Qed.

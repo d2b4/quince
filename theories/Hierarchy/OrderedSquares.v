@@ -7,7 +7,9 @@
     square bounds, so non-negative square roots are unique;
     multiplication by a positive element reflects non-negativity and
     positivity, and a negative product with a negative factor has a
-    positive other factor. The
+    positive other factor; an inequality may be multiplied through by a
+    positive element ([div_le_of_le_mult], [le_mult_of_div_le],
+    [le_div_of_mult], gathered here on 2026-11-07, known defect S27-3). The
     inner products of section 11 use these for Cauchy-Schwarz and the
     Euclidean norm.
 
@@ -25,7 +27,7 @@
 
     Contents:
     1. Ordered rings: differences, monotone multiplication, vanishing sums
-    2. Ordered fields: squares
+    2. Ordered fields: squares, multiplying through by a positive element
 
     Layer: Hierarchy.
 
@@ -172,6 +174,33 @@ Section OrderedFieldSquares.
     apply (antisymmetry le).
     - exact (le_of_square_le x y hy (transport (fun w => _ ≤ w) e (reflexivity _))).
     - exact (le_of_square_le y x hx (transport (fun w => _ ≤ w) e^ (reflexivity _))).
+  Qed.
+
+  Lemma div_le_of_le_mult (q c s : A) (hs : 0 < s) (h : q ≤ c * s) : q / s ≤ c.
+  Proof.
+    pose proof (mult_le_r (/ s) _ _ (strict_ordered_ring_lt_le _ _ (inv_pos s hs)) h) as h1.
+    refine (transport (fun w => _ ≤ w) _ h1).
+    refine ((sg_assoc (op := mult) c s (/ s))^ @ _).
+    exact (ap (mult c) (decfield_mult_inv s (fun z => ne_of_lt _ _ hs z^))
+           @ monoid_unit_r (op := mult) c).
+  Qed.
+
+  Lemma le_mult_of_div_le (q c s : A) (hs : 0 < s) (h : q / s ≤ c) : q ≤ c * s.
+  Proof.
+    pose proof (mult_le_r s _ _ (strict_ordered_ring_lt_le _ _ hs) h) as h1.
+    refine (transport (fun w => w ≤ _) _ h1).
+    refine ((sg_assoc (op := mult) q (/ s) s)^ @ _).
+    exact (ap (mult q) (cring_mult_comm (/ s) s @ decfield_mult_inv s (fun z => ne_of_lt _ _ hs z^))
+           @ monoid_unit_r (op := mult) q).
+  Qed.
+
+  Lemma le_div_of_mult (x y a : A) (ha : 0 < a) (h : a * x ≤ y) : x ≤ y / a.
+  Proof.
+    pose proof (mult_le_r (/ a) _ _ (strict_ordered_ring_lt_le _ _ (inv_pos a ha)) h) as h1.
+    refine (transport (fun w => w ≤ _) _ h1).
+    refine (ap (fun w => w * / a) (cring_mult_comm a x) @ (sg_assoc (op := mult) x a (/ a))^ @ _).
+    exact (ap (mult x) (decfield_mult_inv a (fun z => ne_of_lt _ _ ha z^))
+           @ monoid_unit_r (op := mult) x).
   Qed.
 
 End OrderedFieldSquares.

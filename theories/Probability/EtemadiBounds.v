@@ -24,7 +24,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders
- HPropLattice Subsets RangeSum.
+ HPropLattice Subsets RangeSum OrderedSquares.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Archimedean Sum.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences Series MonotoneConvergence SquareSums
@@ -151,7 +151,7 @@ Section EtemadiBounds.
     change (variance P (total K) = sum_range (fun k => variance P (cut k)) K) in vs.
     rewrite vs in c.
     pose proof (sum_range_le _ _ K (fun m _ => variance_le_square (cut m))) as v.
-    pose proof (le_mul_inv _ _ _ (Rmult_lt_0_compat _ _ pt pt) (Rle_trans _ _ _ c v)) as w.
+    pose proof (le_div_of_mult _ _ _ (Rmult_lt_0_compat _ _ pt pt) (Rle_trans _ _ _ c v)) as w.
     change (P (deviation j e n)
             ≤ sum_range (fun m => expectation P (fun x => cut m x * cut m x)) K
               * / (e * INR K * (e * INR K))) in w.

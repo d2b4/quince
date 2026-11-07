@@ -20,7 +20,7 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Operations Notations.
+From Quince.Hierarchy Require Import Operations Notations OrderedSquares.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
 From Quince.Probability Require Import FiniteSpace Expectation.
 Local Open Scope hierarchy_scope.
@@ -52,12 +52,6 @@ Section Markov.
     : ev_ge X a w = if Rle_lt_dec a (X w) then true else false := idpath.
 
   (** * 3. Markov's inequality *)
-
-  Lemma le_div_of_mult (x y a : R) (ha : 0 < a) (h : a * x ≤ y) : x ≤ y / a.
-  Proof.
-    refine (Rle_rewrite_l _ (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ (Rinv_pos _ ha)) h)).
-    field_paths. exact (Rlt_Req_neq' _ ha).
-  Qed.
 
   Theorem markov (X : random_variable P) (hX : forall w, 0 ≤ X w) (a : R) (ha : 0 < a)
     : prob P (ev_ge X a) ≤ expect P X / a.

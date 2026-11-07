@@ -18,20 +18,13 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations.
+From Quince.Hierarchy Require Import Operations Notations OrderedSquares.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist Pow Archimedean.
 From Quince.Analysis Require Import Sequences LimitAlgebra LimitOrder.
 From Stdlib Require Import Setoid Morphisms Ring Field.
 Local Open Scope hierarchy_scope.
 
 (** * 1. Bounds from Bernoulli's inequality *)
-
-Lemma Rle_inv_of_mult_le (P Q : R) : 0 ≤ P -> 0 < Q -> P * Q ≤ 1 -> P ≤ / Q.
-Proof.
-  intros HP HQ H.
-  refine (Rle_rewrite_l _ (Rle_rewrite_r _
-            (Rmult_le_compat_r (/ Q) _ _ (Rlt_le_incl _ _ (Rinv_pos Q HQ)) H))); field_lra.
-Qed.
 
 (** With [a * (1 + h) = 1]: [a^m (m h) ≤ a^m (1 + m h) ≤ a^m (1 + h)^m = 1]. *)
 Lemma pow_mult_bound (a h : R) (m : nat) (Ha : 0 ≤ a) (Hh : 0 ≤ h) (E : a * (1 + h) = 1)
@@ -68,9 +61,10 @@ Proof.
   - refine (transport (fun w => Un_cv _ w) _ (CV_scal (/ h) _ 0 Un_cv_inv_INR)). ring_paths.
   - intro n. exact (pow_le a (S n) (Rlt_le_incl _ _ Ha)).
   - intro n. pose proof (INR_S_pos n) as Hn.
-    refine (Rle_rewrite_r _ (Rle_inv_of_mult_le (pow a (S n)) (INR (S n) * h)
-              (pow_le _ _ (Rlt_le_incl _ _ Ha)) (Rmult_lt_0_compat _ _ Hn Hh)
-              (pow_mult_bound a h (S n) (Rlt_le_incl _ _ Ha) (Rlt_le_incl _ _ Hh) E))).
+    refine (Rle_rewrite_r _ (le_div_of_mult (pow a (S n)) 1 (INR (S n) * h)
+              (Rmult_lt_0_compat _ _ Hn Hh)
+              (Rle_rewrite_l (Rmult_comm _ _)
+                 (pow_mult_bound a h (S n) (Rlt_le_incl _ _ Ha) (Rlt_le_incl _ _ Hh) E)))).
     field_lra.
 Qed.
 
