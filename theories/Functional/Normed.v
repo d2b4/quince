@@ -16,6 +16,10 @@
     ring: [abs (- 1) * n = n] whenever [abs 1 * n = n]
     ([absval_neg_one_scale]).
 
+    An absolute value takes every positive value on [R] and [C], but not
+    on every ring, and rescaling a vector to a given norm needs it
+    ([IsAbsSurjective]).
+
     Original; Axler, *Measure, Integration & Real Analysis*, Springer
     GTM 282 (2020), author's PDF dated 12 June 2026, 6.33, 6.36 and 6.37
     (over [R] or [C]), for the statements.
@@ -31,7 +35,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics.
+From HoTT Require Import Basics Truncations.Core.
 From Quince.Hierarchy Require Import Operations Notations Monoid Group Ring.
 From Quince.Reals Require Import Axioms Derived Ring Inequalities Abs Dist.
 From Quince.Numbers Require Import Linarith.
@@ -48,6 +52,9 @@ Class IsAbsValue {K : Type} `{Plus K, Mult K, Zero K} (abs : K -> R) := {
   absval_eq_zero : forall x : K, abs x = 0 -> x = 0 ;
   absval_mult : forall x y : K, abs (x * y) = abs x * abs y ;
   absval_triangle : forall x y : K, abs (x + y) ≤ abs x + abs y }.
+
+Class IsAbsSurjective {K : Type} (abs : K -> R)
+  := absval_surjective : forall t : R, 0 < t -> merely {c : K & abs c = t}.
 
 (** * 2. Normed modules *)
 

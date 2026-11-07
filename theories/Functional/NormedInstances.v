@@ -23,7 +23,7 @@
 
 From HoTT Require Import Basics Truncations.Core.
 From Quince.Hierarchy Require Import Operations Notations Monoid Ring.
-From Quince.Reals Require Import Axioms Ring Inequalities Abs AbsTriangle.
+From Quince.Reals Require Import Axioms Derived Ring Inequalities Abs AbsTriangle.
 From Quince.Algebra Require Import Module.
 From Quince.LinearAlgebra Require Import InnerProduct.
 From Quince.Analysis Require Import Complex ComplexModulus ComplexCauchy.
@@ -53,6 +53,12 @@ Proof.
   - exact Cmod_mult.
   - exact Cmod_triangle.
 Qed.
+
+Global Instance isabssurjective_Rabs : IsAbsSurjective Rabs
+  := fun t ht => tr (t; Rabs_pos_eq t (Rlt_le_incl _ _ ht)).
+
+Global Instance isabssurjective_Cmod : IsAbsSurjective Cmod
+  := fun t ht => tr (C_of_R t; Cmod_C_of_R t @ Rabs_pos_eq t (Rlt_le_incl _ _ ht)).
 
 (** * 2. The reals *)
 
@@ -156,3 +162,6 @@ Proof.
   - cbn. ring_paths.
   - exact Cmod_Ci.
 Qed.
+
+(** [Rabs] takes the value [2]. *)
+Example absval_surjective_two : merely {c : R & Rabs c = 2} := absval_surjective 2 Rlt_0_2.

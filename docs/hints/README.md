@@ -25,6 +25,9 @@ decide which node comes next.
   repository with its proof `Admitted`. A statement that no longer
   typechecks shows that the hierarchy has moved, not that the route is
   wrong; fix the statement first.
+  Typechecking does not make a statement true: an over-general one can be
+  false, as two of section 27's were over arbitrary scalars. Test a general
+  statement against a small case before proving it.
 - **Already in Quince**: declarations to use instead of proving copies,
   found by `grep` and `Search`.
 - **Obstacles**: classical steps and where `ExcludedMiddle` enters,

@@ -439,6 +439,8 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Complex/KneserFta.v` | original over `Complex/KneserSeq`, `Kneser`, `CDerivativeRational`, `Analysis/ComplexSeries`; Geuvers, Wiedijk and Zwanenburg (preprint) Lemma 5 and Theorem 1, a comparison with a geometric series for the limit, the top nonzero coefficient divided out in place of their Lemma 6, reversal and induction on length |
 | `theories/Functional/Normed.v` | original over `Algebra/Module`, `Topology/CompleteMetric`; Axler (2020), 6.33 (p. 163), 6.36 (p. 164), 6.37 (p. 165), for the statements |
 | `theories/Functional/NormedInstances.v` | original over `Functional/Normed`, `Topology/InnerNorm`, `Hilbert`, `Analysis/ComplexCauchy` |
+| `theories/Functional/BoundedLinear.v` | original over `Functional/NormedInstances`, `Algebra/ModuleHom`, `Topology/MetricLimit`, `LinearFunctional`; Axler (2020), 6.42 (p. 167), 6.48 (p. 169), for the statements |
+| `theories/Functional/OperatorNorm.v` | original over `Functional/BoundedLinear`, `Reals/Completeness`, `LinearAlgebra/TraceBounds`; Axler (2020), 6.43 (p. 167), for the statement; Mathlib's `opNorm` for the shape (no text adapted) |
 
 Notes:
 

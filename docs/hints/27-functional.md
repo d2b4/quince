@@ -33,8 +33,30 @@ notes; the author's page now serves the 2025 notes, which were read.
 where `abs 1 = 0`, so the file has `absval_neg_one_scale`
 (`abs (- 1) * n = n` when `abs 1 * n = n`) and `absval_neg`. `isbanach_C`
 needs no `Funext`. Added: `normed_minus_split`, `isbanach_Rabs`,
-`isleftmodule_R_C`, `iscomplete_Cmod`, `isbanachmodule_C_self`. (a2) starts
-at step 4.
+`isleftmodule_R_C`, `iscomplete_Cmod`, `isbanachmodule_C_self`.
+
+(a2), steps 4–6, landed 2026-11-06 in `Functional/BoundedLinear` and
+`OperatorNorm`, with these departures from the block below, which every
+later hint here should read through; (a3) starts at step 7.
+
+- The block's `op_norm_le` and `bounded_linear_of_continuous` are false over
+  a general `K`, and so is step 5's norm as a norm. The two files' headers
+  have counterexamples over the field with two elements. So `op_norm` is the
+  supremum of `0` and the ratios `nF (A v) / nE v` at `nE v > 0`, which is
+  the least bound over any scalars. The block's unit-ball set is now
+  `op_unit_set`, and `op_norm_lub` proves Axler's 6.43 under a new class,
+  `IsAbsSurjective abs` (`Functional/Normed`; `R` and `C` are instances).
+  `bounded_linear_of_continuous` takes the same class.
+- `op_norm` takes no `abs`: write `op_norm nE nF A`, where a later hint has
+  `op_norm abs nE nF A`.
+- `op_norm_least` also takes `0 ≤ c`, since it is false for `c < 0` when `E`
+  is trivial.
+- `isboundedlinear_neg` is an instance. Added: `isboundedlinear_idmap`,
+  `op_norm_is_lub`, `op_norm_unit`, `bound_of_scaled`.
+- For (a3), `op_norm_le` and `op_norm_least` need no `IsAbsSurjective`, so
+  `L(E, F)` should be normed over every commutative ring with an absolute
+  value. `normed_scalar` at `k` follows from `op_norm_least` both ways,
+  dividing by `abs k` when it is positive. That is a plan, not yet proved.
 
 **Statements.** Axler, chapter 6:
 
@@ -214,8 +236,8 @@ Lemma op_norm_compose {K : Type} `{IsCommutativeRing K} (abs : K -> R) `{!IsAbsV
   `Rabs_pos`, `Rabs_R0`, `Rabs_eq_0`, `Rabs_mult`, `Rabs_triang`. These
   are the two `IsAbsValue` instances.
 - `Reals/Completeness.completeness`, `is_lub`, `bound`.
-- `Functional/Normed` and `NormedInstances` hold everything of (a1). No
-  operator norm exists yet.
+- `Functional/Normed` and `NormedInstances` hold everything of (a1), and
+  `Functional/BoundedLinear` and `OperatorNorm` everything of (a2).
 
 **Obstacles.**
 
