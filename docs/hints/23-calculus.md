@@ -496,6 +496,25 @@ the supremum `c` gives both the inequality at `c` and its extension past
 `merely (...)`, which is a proposition without `Funext`. Neither file uses
 `ExcludedMiddle`, `Funext` or choice.
 
+**Landed (b2)** 2026-11-07, in `Functional/NormBall` (`cball`,
+`iscomplete_cball`), `Differential/StrictDeriv` (`IsStrictAt`,
+`strict_of_deriv`), `Differential/InverseFunction` (`ift_step`,
+`ift_step_half`, `ift_step_maps`, `ift_inverse`, `ift_inverse_spec`,
+`inverse_function`) and `Differential/InverseFunctionDeriv`
+(`inverse_function_lipschitz`, `inverse_function_deriv`,
+`inverse_function_fderiv`). Three changes from the plan above. The
+hypothesis is strict differentiability at `x₀` (`f - A` is `ε`-Lipschitz
+near `x₀` for every `ε`), which `strict_of_deriv` derives from the plan's
+`hd` and `hc`; (b3) should feed it the same way. The step is
+`x ↦ B (y - (f x - A x))`, equal to `x + B (y - f x)` but with the
+difference of two steps a single `B (…)`. The inverse is a total map,
+`x₀` where `‖y - f x₀‖ ≤ s` fails, decided by `Rle_lt_dec`. Only the
+derivative at `f x₀` is proved; the derivative at every `y` near `f x₀`
+(through `invertible_open`) is not, and (b3) does not need it.
+`InverseFunction`'s lemmas take their section variables in an order that
+depends on which they use (`ift_step_of_fixed` takes `nF` but not `nE`);
+check with `About` before applying them.
+
 **Checked against.** Wang, pp. 7 and 10–11 (text, and p. 10 rendered);
 Lebl, version 6.3, pp. 46, 51 and 55 (text, and p. 51 rendered); step 1
 is from memory; Dieudonné's chapter titles (VIII "Differential
