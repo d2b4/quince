@@ -986,6 +986,16 @@ for every `x`. The values converge pointwise everywhere, by the bound
 `|y(x)| ≤ ‖y‖ (1 + |x - a|)` (`c1_fun_le`), and the limits come from
 `Analysis/CauchyComplete.R_complete`, untruncated.
 
+(a3c), 2026-11-07, in `Differential/ActionDerivative` (`action_fderiv`), over
+`Differential/LagrangianUniform`. The hypotheses are `EulerLagrange`'s:
+`HasDeriv2` and `cont3_at` everywhere. The uniform remainder came from
+uniform continuity of `L_y` and `L_z` along the graph, not from a uniform
+`HasDeriv2`: `uniform_along` gets one radius for all `x` of `[a, b]` from a
+finite subcover (`interval_uniform`), and `increment_line` bounds the
+error on the segment by the variation of the partials, through
+`increasing_of_deriv_on` on `[0, 1]`. The error integrand is at most
+`ε (|η| + |η'|) ≤ ε ‖η‖`, so `ε` is divided by `b - a + 1`.
+
 **Checked against.** Liberzon, preliminary copy, pp. 14–16 and 28–33
 (text, and p. 30 rendered); Gelfand and Fomin's chapter titles through a
 web summary of a contents list, sections from memory; the `C1ab`
