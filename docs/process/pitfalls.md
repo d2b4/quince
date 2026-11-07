@@ -810,19 +810,13 @@ one section by these rules ([reviewing.md](reviewing.md)).
   definition (use `pose proof ... as b`, or `clearbody b`), or another
   hypothesis's type mentions it (`change` that type to drop the dependency)
   (2026-11-05).
-- `Trunc_rec` into an inclusion read off an equation of partial setoid
-  morphisms: the fibres' `≤` of `Logic/Hyperdoctrine` is not assumed
-  propositional, so it comes `merely`. Assume `forall c (x y : P c), IsHProp
-  (x ≤ y)` and eliminate with `Trunc_rec (IsTrunc0 := hle _ _ _) idmap`
-  (2026-10-31).
-- `destruct p` for `p : k = 0`, a path from a variable to a closed term, as
-  from `path_zero_leq_zero_r`: it generalizes the right end, so every `0` in
-  the goal becomes `k`. Destruct `p^`, or `n` itself and refute with
-  `not_lt_zero_r`, or `rewrite`. State hypotheses of a lemma as `t = x`,
-  with the variable on the right, and pass `p^`. When one direction leaves
-  `x` behind, try the other (2026-10-31).
-- `destruct (path_ishprop p idpath)` generalizes every `idpath` of that
-  type: write `destruct (path_ishprop idpath p)` (2026-10-29).
+- `destruct p` for a path whose right end is a closed term, as `p : k = 0`
+  from `path_zero_leq_zero_r` or `path_ishprop p idpath`: it generalizes
+  that end, so every `0` (every `idpath` of the type) in the goal becomes
+  the variable. Destruct `p^` (`path_ishprop idpath p`), or `k` itself and
+  refute with `not_lt_zero_r`, or `rewrite`. State a lemma's hypotheses as
+  `t = x`, with the variable on the right, and pass `p^`. When one
+  direction leaves `x` behind, try the other (2026-10-31).
 - `destruct` of a path whose end is a projection, `(Za; x).1`: it
   substitutes nothing useful, or "Abstracting over the terms … leads to a
   term … which is ill-typed". `simpl in pT` first, or give the ends, `pose
@@ -845,21 +839,19 @@ one section by these rules ([reviewing.md](reviewing.md)).
   arguments that `generalize` misses. State each transport lemma over a
   generic `e : X = A`, prove by `destruct e`, apply at the recursive path,
   with `cbn [f]` (2026-10-30).
-- `exfalso`, "has type Empty while it is expected to have type Logic.False":
-  `apply Empty_rec`, or end with `elim (... : Empty)` (2026-10-23).
-- `fun _ i => i` not giving `forall x, InList x nil -> Q x`, and `fun _ i =>
-  match i with end`, "matching with no clauses on a term unknown to have an
-  empty inductive type": write `fun ψ (i : InList ψ nil) => Empty_rec i`
-  (2026-10-30).
+- Eliminating `Empty`. `exfalso`, "has type Empty while it is expected to
+  have type Logic.False": `apply Empty_rec`, or end with `elim (... :
+  Empty)`. `fun _ i => match i with end` for `forall x, InList x nil -> Q
+  x`, "matching with no clauses on a term unknown to have an empty
+  inductive type": annotate the argument, `fun ψ (i : InList ψ nil) =>
+  Empty_rec i` (2026-10-30).
 - `related_quotient_paths`: `Colimits.Quotient` is not effective for free,
   giving `R a b` from `class_of R a = class_of R b` only under `Univalence`,
   for a mere, symmetric, transitive, reflexive `R`. For a relation that is
   not mere, get `merely` it by recursion into `HProp` (`isset_HProp`), as
-  `ps_class_path_le` does. Where it is `Type`-valued, as `rfun_equiv` in
-  R(T), prove a uniqueness through an η-equation on classes (`rt_pair_eta`)
-  and an equation from one derivation with `rt_eq_of_deriv`;
-  `rt_class_path_deriv` gives the derivation merely under Univalence
-  (2026-10-31).
+  `ps_class_path_le` does. Where it is `Type`-valued, prove uniqueness
+  through an η-equation on classes and an equation from one derivation, as
+  `rt_pair_eta` and `rt_eq_of_deriv` do (2026-10-31).
 
 ## Other tactics: cbn, rewrite, change and apply
 
@@ -1063,6 +1055,11 @@ one section by these rules ([reviewing.md](reviewing.md)).
 
 ## Other tactics: partial setoids and hyperdoctrines
 
+- `Trunc_rec` into an inclusion read off an equation of partial setoid
+  morphisms: the fibres' `≤` of `Logic/Hyperdoctrine` is not assumed
+  propositional, so it comes `merely`. Assume `forall c (x y : P c), IsHProp
+  (x ≤ y)` and eliminate with `Trunc_rec (IsTrunc0 := hle _ _ _) idmap`
+  (2026-10-31).
 - `{z0 : C}` for the terminal object: the partial-setoid files name it `z`,
   so a term argument `z` fails with "z is already used" (2026-10-31).
 - `Build_PsMorphism tz PB _ _ ρ h`, the law `h` failing: partial setoids on

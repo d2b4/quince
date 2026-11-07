@@ -1111,4 +1111,50 @@ are under [literature/](literature/README.md).
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-(none)
+S22-4, found by the review of section 22 (2026-11-07): "almost surely"
+under a real-valued probability `P` is written out as the Σ-type
+`{N & (is_measurable N * (P N = 0)) * (forall w, ~ N w -> Q w)}` in
+eleven statements (`Probability/Etemadi` twice, `EtemadiNonneg`,
+`StrongLaw`, `StrongLawIID`, `Statistics/EmpiricalCDF` three times,
+`GlivenkoCantelli`, `WaldConsistency`, `WaldSample`), and named twice
+more, as `LikelihoodRatio.HoldsAS` and `WaldSample.EventuallyAS`,
+beside `Measure/AlmostEverywhere`'s record `ae`, which `SmallNoise`,
+`SquareMartingale` and `NoiseMoment` already use as `ae (pmeasure P)`.
+`LikelihoodRatio.holds_as_fin` re-proves
+`Measure/CondExpVector.ae_forall_fin` for `HoldsAS`. So no lemma about
+`ae` (`ae_mono`, `ae_and`, `AELimit.ae_countable`) applies to the strong
+laws or to Glivenko–Cantelli without unpacking. Users: `PosteriorFinite`
+(through `HoldsAS`), `WaldConsistency` (through `EventuallyAS`), and
+whatever cites the strong laws. Fix, two batches: (a) move
+`ae_forall_fin` to `Measure/AlmostEverywhere` with a `Finite` index
+version, add `ae_pmeasure_intro` (from `P N = 0`) and its converse
+beside `pmeasure` in `Probability/LebesgueExpectation`, and replace
+`HoldsAS`, `holds_as_fin`, `holds_as_finite` and `EventuallyAS` by
+`ae (pmeasure P)`; (b) restate the eleven Σ-type statements as `ae
+(pmeasure P)`. The statements change type, not content.
+
+S22-5, found by the review of section 22 (2026-11-07): seven
+inequalities of the real exponential with no measure in them
+(`exp_minus_one_bound`, `exp_two_abs_le`, `exp_scaled_minus_one`,
+`exp_shift_bound`, `mul_exp_shift_bound`, `mul_exp_ge_neg_inv`,
+`mul_exp_ge_tail`) are section 1 of `Statistics/TiltedMean`, which has
+391 lines against the 250-line guideline, and `square_le_exp` (`t² ≤
+4 (e^t + e^{-t})`) is in `Statistics/CramerTilt`, beside
+`Analysis/Exp`'s `abs_le_exp_plus_exp_neg`. Users: `TiltedMean` alone,
+and `TiltedMean` and `CramerTilt` for `square_le_exp`. A later file
+needing an increment bound on `exp` would have to load Cramér's theorem.
+Fix, one batch: move the eight lemmas to a new `Analysis/ExpBounds`
+(importing `Exp` and the `Reals` files they use) and import it in
+`TiltedMean` and `CramerTilt`; statements unchanged.
+
+S22-6, found by the review of section 22 (2026-11-07): the algebra of
+finite products `prod_range_mult`, `prod_range_all_one`,
+`prod_range_pick`, `prod_range_off`, `prod_range_swap` and
+`sum_range_pick` is section 1 of `Statistics/CramerTilt`, though none is
+about probability, and `Analysis/InfiniteProduct`'s `prod_range_sqr` is
+`prod_range_mult` at `c = a`, proved again. Users: `CramerTilt` and
+`CramerLower`; `prod_range_sqr` in `InfiniteProduct` alone. Fix, one
+batch: move the five product lemmas to `Analysis/InfiniteProduct`
+(211 lines) or a new `Analysis/ProductRange`, `sum_range_pick` beside
+them, derive `prod_range_sqr` from `prod_range_mult`, and import the
+file where they are used; statements unchanged.
