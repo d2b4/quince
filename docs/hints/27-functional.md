@@ -53,10 +53,14 @@ later hint here should read through; (a3) starts at step 7.
   is trivial.
 - `isboundedlinear_neg` is an instance. Added: `isboundedlinear_idmap`,
   `op_norm_is_lub`, `op_norm_unit`, `bound_of_scaled`.
-- For (a3), `op_norm_le` and `op_norm_least` need no `IsAbsSurjective`, so
-  `L(E, F)` should be normed over every commutative ring with an absolute
-  value. `normed_scalar` at `k` follows from `op_norm_least` both ways,
-  dividing by `abs k` when it is positive. That is a plan, not yet proved.
+
+(a3), step 7, landed 2026-11-06 in `Functional/BoundedLinearSpace` and
+`BoundedLinearComplete`, with these departures. `L(E, F)` is normed and complete over every commutative ring with
+an absolute value, and `IsAbsSurjective` is not needed. `BoundedLinear` takes
+its scalars explicitly: `BoundedLinear K nE nF`, normed by `bl_norm nE nF`.
+Added: `isbanachmodule_bl`, `bl_limit`, `dist_le_of_lim`. Section 23's hints
+still state their shape against their own proposed block; read
+`Functional/Normed`, `BoundedLinear`, `OperatorNorm` and this note first.
 
 **Statements.** Axler, chapter 6:
 
@@ -237,7 +241,9 @@ Lemma op_norm_compose {K : Type} `{IsCommutativeRing K} (abs : K -> R) `{!IsAbsV
   are the two `IsAbsValue` instances.
 - `Reals/Completeness.completeness`, `is_lub`, `bound`.
 - `Functional/Normed` and `NormedInstances` hold everything of (a1), and
-  `Functional/BoundedLinear` and `OperatorNorm` everything of (a2).
+  `Functional/BoundedLinear` and `OperatorNorm` everything of (a2), and
+  `Functional/BoundedLinearSpace` and `BoundedLinearComplete` everything of
+  (a3).
 
 **Obstacles.**
 

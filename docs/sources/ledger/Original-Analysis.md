@@ -441,6 +441,8 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Functional/NormedInstances.v` | original over `Functional/Normed`, `Topology/InnerNorm`, `Hilbert`, `Analysis/ComplexCauchy` |
 | `theories/Functional/BoundedLinear.v` | original over `Functional/NormedInstances`, `Algebra/ModuleHom`, `Topology/MetricLimit`, `LinearFunctional`; Axler (2020), 6.42 (p. 167), 6.48 (p. 169), for the statements |
 | `theories/Functional/OperatorNorm.v` | original over `Functional/BoundedLinear`, `Reals/Completeness`, `LinearAlgebra/TraceBounds`; Axler (2020), 6.43 (p. 167), for the statement; Mathlib's `opNorm` for the shape (no text adapted) |
+| `theories/Functional/BoundedLinearSpace.v` | original over `Functional/OperatorNorm`, `LinearAlgebra/LinearMap`; Axler (2020), 6.46 (p. 168), for the statement |
+| `theories/Functional/BoundedLinearComplete.v` | original over `Functional/BoundedLinearSpace`, `Topology/CompleteMetric`; Axler (2020), 6.47 (pp. 168-169), for the statement and the route |
 
 Notes:
 
