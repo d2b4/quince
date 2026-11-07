@@ -964,6 +964,20 @@ its instance; rewrite with a named path `y + 0 = y` instead.
   its conclusion instead of taking `pr` and `pLy`, whose types were too
   strong (every `u`, `du`) to be satisfiable.
 
+(a3) was split on 2026-11-07 into (a3a) the normed space, (a3b)
+completeness and (a3c) the action Fréchet differentiable. (a3a),
+2026-11-07, in `Differential/C1Interval`: the carrier `C1ab` as proposed
+above, as a sigma type over the pair `(y, y')` with the four proofs, so
+that `path_c1ab` needs only pointwise equality of map and derivative; the
+norm adds `Topology/IntervalSup.sup_abs` of `y` and `y'`. For (a3b), a
+`C¹`-Cauchy sequence converges uniformly with its derivatives on
+`[a, b]`; `Analysis/UniformDerivative.derivable_pt_lim_cvu` gives the
+derivative of the limit only on the open interval, so the endpoints and
+the affine extension outside need their own argument. For (a3c), the
+pointwise `HasDeriv2` of `Differential/Lagrangian` is not enough: the
+remainder must be small uniformly on a compact neighbourhood of the
+curve's graph.
+
 **Checked against.** Liberzon, preliminary copy, pp. 14–16 and 28–33
 (text, and p. 30 rendered); Gelfand and Fomin's chapter titles through a
 web summary of a contents list, sections from memory; the `C1ab`
