@@ -849,6 +849,8 @@ one section by these rules ([reviewing.md](reviewing.md)).
 
 ## Other tactics: cbn, rewrite, change and apply
 
+- `apply path_cmap` on `CMap (sub_dist Rdist (closed_interval a b)) nV`, then "2 goals are focused": `apply` leaves the instance `IsMetric dI` as a goal. Write `apply path_cmap; [exact _ | ]` (2026-11-07).
+- `exact (path_sigma_hprop _ _ h)` for `F p = p` on a ball `cball nC c r`, "`h` has type `K x = x` while it is expected to have type `?u.1 = ?v.1`": the unifier does not reduce `(F p).1`. `apply path_sigma_hprop. exact h.` works (2026-11-07).
 - `rewrite !Rabs_mult` on a product with `gauss_kernel e x`, then "Found no subterm matching
   Rabs (gauss_kernel e ?x)": the repeat matched `gauss_kernel`, a product by its definition, and
   unfolded it. Rewrite with `(Rabs_mult (w s))`, naming the left factor (2026-11-06).

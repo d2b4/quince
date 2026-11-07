@@ -1652,6 +1652,20 @@ solution. Uniqueness needs the converse of `picard_fixed_solves`: a
 solution staying in the ball is a fixed point, by `Analysis/FTC` on each
 coordinate.
 
+**Landed (g2), 2026-11-07.** `Differential/PicardLindelof`: `picard_center`
+(the constant map), `inball_cball` (`InBall` is `cball` around it),
+`picard_ball`, `picard_fixed_point`, `picard_lindelof_ball`, and Teschl's
+form `picard_lindelof` on `[t₀, t₀ + picard_time]`, with
+`picard_time = min {T, δ / (n M + 1), 1 / (n L + 1)}`.
+`Differential/PicardUnique`: `coords_continuous` (coordinatewise
+continuity gives norm continuity, by `finite_choice` and
+`fin_common_radius`), `sol_cmap`, `sol_fixed` (a solution is a fixed
+point, by `FTC_Riemann`), `picard_unique`, `ivp_unique`,
+`picard_lindelof_unique`. For (g3): `sol_cmap` and `sol_fixed` move a
+solution into `C([a, b], R`ⁿ`)`, so Lipschitz dependence can compare two
+fixed points with the contraction's a priori bound (Wang's route) before
+any Gronwall lemma.
+
 **Checked against.** Teschl, author's version, pp. 35, 38, 44, 46 and
 188–189 (text, and p. 38 rendered); Wang, pp. 12–16 (text); Dieudonné's
 chapter title from Wikipedia's contents list; the statements typechecked
