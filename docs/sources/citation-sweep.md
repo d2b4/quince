@@ -37,9 +37,9 @@ none overstated, but three cited the wrong page or result.
 
 | Verdict | Files |
 | --- | --- |
-| matches | 34 |
+| matches | 41 |
 | differs, says so | 23 |
-| overstated, reworded | 23 |
+| overstated, reworded | 24 |
 | wrong result or page | 8 |
 | source unread | 1 |
 
@@ -144,3 +144,11 @@ time to get and read it.
 | `theories/Differential/PullbackPartials.v` | matches | the same, Theorem 5.11, p. 70 | cites 5.11 for the use, names that Sjamaar assumes the cube and form smooth; claims no result of his |
 | `theories/Differential/StokesBoxOn.v` | differs, says so | the same | 5.11 for the identity cube and `w` of class `C¹` on an open set containing it, named |
 | `theories/Differential/StokesCubeOn.v` | differs, says so | the same | `C²` cubes on an open `W` containing `[0,1]^(k+1)` and mapping it into `U`, `w` of class `C¹` on `U`, named |
+| `theories/Analysis/IntegralRel.v` | matches | none | cites no work |
+| `theories/Analysis/JointContinuityVec.v` | matches | none | cites no work |
+| `theories/Analysis/RadialIntegral.v` | matches | Sjamaar, *Manifolds and Differential Forms*, revised edition (2017), the cylinder operator `κ` and Lemma 10.7, p. 128, rendered 2026-11-07 | cites `κ` for the use; claims no result of Sjamaar's |
+| `theories/Differential/VecPrepend.v` | matches | none | cites no work |
+| `theories/Differential/HomotopyOp.v` | matches | the same, p. 128, Theorem 10.17, p. 131, and Exercise 10.3, p. 136, rendered 2026-11-07 | `K` is `κ φ*` for the contraction `φ (x, t) = x₀ + t (x - x₀)`, with Sjamaar's `dt` in front: `(φ* w)(∂ₜ, v) = tᵏ w (φ (x, t)) (x - x₀, v)`; the radial form is said to be worked out here |
+| `theories/Differential/PrependAlternating.v` | matches | none | cites no work |
+| `theories/Differential/HomotopyOpForm.v` | matches | none | cites no work |
+| `theories/Differential/Poincare.v` | overstated, reworded | the same, Lemma 10.7, p. 128, and its proof, p. 129, Theorem 10.8, p. 129, Theorem 10.17, p. 131, and its proof, pp. 131–132, and Exercise 10.3, p. 136, rendered 2026-11-07 | called `poincare_lemma` "a closed form is exact", but its `η = K w` is stated only to have partials, not to be a form or of class `C¹`, so it is not `IsExactOn` (`DeRhamStar`'s `star_exact` is); Sjamaar's primitive is a smooth form. Header, docstring, ledger row and map row (b) now say so, and name `C¹` for Sjamaar's smooth `w` |

@@ -5,8 +5,13 @@
 
       [d (K w) + K (d w) = w]  on [U]
 
-    ([homotopy_formula]). So a closed form of degree [k + 1] on [U] is
-    exact: [w = d (K w)] ([poincare_lemma]).
+    ([homotopy_formula]). So for a closed form [w] of degree [k + 1] on
+    [U], [w = d η] with [η = K w] ([poincare_lemma]): [η] has partials
+    at each point of [U], from which [d η] is computed, but the lemma
+    does not state that [η] is a form or of class [C¹], so it does not
+    give Differential/ClosedForms' [IsExactOn]. Sjamaar's exactness asks
+    a smooth primitive; Differential/DeRhamStar gives it for smooth
+    [w].
 
     The proof: at [x] and [v], with [γ t = x₀ + t (x - x₀)] and
     [h = x - x₀], both sides are integrals over [[0, 1]]. The partials
@@ -27,8 +32,9 @@
     revised edition (2017): Lemma 10.7 (p. 128) and Theorem 10.8
     (p. 129), the homotopy formula, and Theorem 10.17 (p. 131), the
     Poincaré lemma, specialised to the radial contraction of a
-    star-shaped set (Exercise 10.3, p. 136); the computation in
-    coordinates is worked out here.
+    star-shaped set (Exercise 10.3, p. 136), for [w] of class [C¹]
+    where Sjamaar's forms are smooth, and with the weaker conclusion
+    above; the computation in coordinates is worked out here.
 
     Contents:
     1. [d] at a prepended vector
@@ -201,7 +207,9 @@ Section Homotopy.
 
   (** * 4. The Poincaré lemma *)
 
-  (** A closed [(k+1)]-form on [U] is exact: [w = d η] with [η = K w]. *)
+  (** For a closed [(k+1)]-form on [U], [w = d η] with [η = K w], [d η]
+      computed from [η]'s partials [Q]; [η] is not stated to be a form
+      or of class [C¹]. *)
   Theorem poincare_lemma
     (closed : forall x, U x -> ext_deriv (fun j => P [j]) x = fun _ => 0)
     : {eta : form n k & {Q : Fin n -> form n k
