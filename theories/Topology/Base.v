@@ -128,7 +128,7 @@ End Generated.
 
 Section Singletons.
 
-  Context `{Funext} {X : Type} `{DecidablePaths X}.
+  Context {X : Type} `{DecidablePaths X}.
 
   (** The singletons are Hierarchy/Subsets' [singleton]. *)
   Example singleton_at (a x : X) : singleton a x = Build_HProp (a = x) := idpath.

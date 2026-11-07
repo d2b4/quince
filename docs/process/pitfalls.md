@@ -692,7 +692,7 @@ one section by these rules ([reviewing.md](reviewing.md)).
   tool's timeout at 10 minutes (2026-11-05).
 - `scripts/verify.py` exit 124 twice with no compile error, or "Command got
   signal KILL" on `theories/dune`, after a change to a low file (`Reals/`,
-  `Hierarchy/`, `Categories/BinProduct`), which rebuilds most of the
+  `Hierarchy/`, `Categories/BinProduct`, `Topology/Base`), which rebuilds most of the
   library; over 25 minutes in the worst case. The rebuild is only slow, and
   dune keeps what it built. Before calling a second timeout a hang, run
   `timeout 540 opam exec --switch=. -- dune build -j8` until it prints

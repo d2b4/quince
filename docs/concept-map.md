@@ -1110,8 +1110,3 @@ are under [literature/](literature/README.md).
 ## Known defects, in the order the process takes them
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
-
-**S12-20.** The section `Singletons` of `Topology/Base` takes `` `{Funext} `` (line 131),
-and a scratch copy without it compiles, so no declaration there uses it. Nothing builds on
-the hypothesis, but it misstates what the section needs, as those of S26-5 did. The fix
-deletes it.
