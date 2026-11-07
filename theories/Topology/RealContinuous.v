@@ -6,7 +6,8 @@
     ([continuous_real_iff]). Constants are continuous, and so are sums,
     negations, differences, constant multiples, absolute values, maxima
     and minima of continuous functions. The set where one continuous
-    function lies strictly below another is open ([open_lt]), and a
+    function lies strictly below another is open ([open_lt]), so the
+    rays of [R] are open ([open_R_gt], [open_R_lt]), and a
     continuous function is bounded on each compact subset
     ([continuous_bounded_on]), so on a compact space
     ([continuous_bounded]).
@@ -23,6 +24,7 @@
     4. Strict-inequality sets
     5. Boundedness on a compact space
     6. Examples
+    7. The open rays of [R]
 
     Layer: Topology.
 
@@ -217,3 +219,17 @@ Section RealContinuous.
     := idpath.
 
 End RealContinuous.
+
+(** * 7. The open rays of [R] *)
+
+#[local] Existing Instance open_R.
+
+Lemma open_R_gt `{Funext} (r : R) : is_open (fun y : R => Build_HProp (r < y)).
+Proof.
+  exact (open_lt Rdist (fun _ => r) idmap (continuous_real_const Rdist r) continuous_idmap).
+Qed.
+
+Lemma open_R_lt `{Funext} (r : R) : is_open (fun y : R => Build_HProp (y < r)).
+Proof.
+  exact (open_lt Rdist idmap (fun _ => r) continuous_idmap (continuous_real_const Rdist r)).
+Qed.

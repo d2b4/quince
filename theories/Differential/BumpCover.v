@@ -34,8 +34,8 @@ From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import FreeModule.
 From Quince.LinearAlgebra Require Import DotProduct.
 From Quince.Analysis Require Import OpenVec OpenSubsets.
-From Quince.Topology Require Import Space Base FilterLimit Compact Interior RealMetric EuclideanCompact
-  Lindelof.
+From Quince.Topology Require Import Space Base FilterLimit Compact Interior RealMetric
+  RealContinuous EuclideanCompact Lindelof.
 From Quince.Differential Require Import CkOn CkOnCompose Chart Atlas ChartBump ClosedBall.
 
 Local Open Scope hierarchy_scope.
@@ -134,7 +134,7 @@ Section BumpCover.
   Proof.
     pose proof (second_countable (M := M)) as sc. strip_truncations. destruct sc as [B [oB hB]].
     refine (lindelof_seq B hB (fun b z => Build_HProp (0 < b.2.1 z)) _ _).
-    - intro b. exact (issmoothfunction_open _ (fst (fst b.2.2)) _ (open_half_line 0)).
+    - intro b. exact (issmoothfunction_open _ (fst (fst b.2.2)) _ (open_R_gt 0)).
     - intro x. pose proof (cW x) as c. strip_truncations. destruct c as [j w].
       pose proof (bump_at (W j) (oW j) x w) as b. strip_truncations. destruct b as [f [bf pf]].
       exact (tr ((j; (f; bf)); pf)).

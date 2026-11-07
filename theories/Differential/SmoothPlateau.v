@@ -26,7 +26,7 @@ From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import FreeModule.
 From Quince.LinearAlgebra Require Import DotProduct.
 From Quince.Analysis Require Import OpenVec OpenSubsets FrechetDerivative SmoothStep.
-From Quince.Topology Require Import EuclideanCompact.
+From Quince.Topology Require Import RealContinuous EuclideanCompact.
 From Quince.Differential Require Import ClosedBall CkOn CkOnCompose SmoothOn SmoothOne SmoothLocal
   SmoothBump SmoothInv.
 
@@ -155,7 +155,7 @@ Section Smooth.
     intros y hy.
     pose proof (isopenvec_preimage full (fun t : fvec (R := R) 1 => Build_HProp (b < t fin_last))
                   (fun z _ => dot (z - c) (z - c)) isopenvec_full
-                  (isopenvec_cylinder fin_last _ (open_half_line b))
+                  (isopenvec_cylinder fin_last _ (open_R_gt b))
                   (fun x _ => dot_sub_continuous c x) y (tt, hy)) as h.
     strip_truncations. destruct h as [s [ps hs]].
     exact (tr (s; (ps, fun k' hk' => snd (hs k' hk')))).
@@ -174,7 +174,7 @@ Section Smooth.
     intros y hy.
     pose proof (isopenvec_preimage full (fun t : fvec (R := R) 1 => Build_HProp (t fin_last < a))
                   (fun z _ => dot (z - c) (z - c)) isopenvec_full
-                  (isopenvec_cylinder fin_last _ (open_half_line_lt a))
+                  (isopenvec_cylinder fin_last _ (open_R_lt a))
                   (fun x _ => dot_sub_continuous c x) y (tt, hy)) as h.
     strip_truncations. destruct h as [s [ps hs]].
     exact (tr (s; (ps, fun k' hk' => snd (hs k' hk')))).

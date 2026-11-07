@@ -1111,18 +1111,6 @@ are under [literature/](literature/README.md).
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-**S12-18.** The open rays of `R` are proved twice, and an open interval by hand beside
-them. `Differential/ClosedBall`'s `open_half_line` and `open_half_line_lt` state what
-`Topology/RealSpace`'s `open_R_gt` and `open_R_lt` state, each by five lines from
-`open_metric_iff` where the originals are one line from `open_lt`. `Measure/LebesgueInterval`'s
-`open_open_interval` takes 12 lines; in a scratch file `exact (open_meet _ _ (open_R_gt c)
-(open_R_lt d))`, with `istopology_metric Rdist` in context, proved it. The users are
-`Differential/ClosedBall`, `SmoothInv`, `SmoothPlateau`, `BumpSum`, `BumpCover` and
-`HalfInterior`, and `Measure/VecGrid`, `IntervalApprox` and `StepFunction`. Fixing it
-leaves one statement for a ray, on which later Differential and Measure files build. The
-fix moves the rays beside `open_lt` in `Topology/RealContinuous`, so that these files do
-not load `DistSet` through `RealSpace`, deletes the copies, and derives `open_open_interval`.
-
 **S12-19.** `Topology/Baire` (255 lines) and `Topology/BarInduction` (258) are over the
 line guideline and split by subject. `Differential/WeakLimit` and `WeakCompact` import
 `Baire` for the definition `IsDenseSeq` alone, so a separable Hilbert space loads the

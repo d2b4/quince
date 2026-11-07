@@ -33,17 +33,6 @@ Local Open Scope hierarchy_scope.
 
 #[local] Existing Instance open_R.
 
-(** The open rays of [R]. *)
-Lemma open_R_gt `{Funext} (r : R) : is_open (fun y : R => Build_HProp (r < y)).
-Proof.
-  exact (open_lt Rdist (fun _ => r) idmap (continuous_real_const Rdist r) continuous_idmap).
-Qed.
-
-Lemma open_R_lt `{Funext} (r : R) : is_open (fun y : R => Build_HProp (y < r)).
-Proof.
-  exact (open_lt Rdist idmap (fun _ => r) continuous_idmap (continuous_real_const Rdist r)).
-Qed.
-
 Section RealSpace.
 
   Context `{Univalence} {X : Type} `{IsTopology X}.

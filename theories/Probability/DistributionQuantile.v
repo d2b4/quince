@@ -28,7 +28,7 @@ From Quince.Reals Require Import Axioms Derived Ring Inequalities Abs Dist Archi
   Completeness.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences LimitOrder.
-From Quince.Topology Require Import RealSpace.
+From Quince.Topology Require Import RealContinuous.
 From Quince.Measure Require Import SigmaAlgebra FiniteMeasure MeasureMonotone MeasureContinuity
   Borel.
 From Quince.Probability Require Import ProbabilityMeasure DistributionFunction.

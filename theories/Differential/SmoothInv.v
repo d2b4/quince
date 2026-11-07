@@ -30,7 +30,7 @@ From Quince.Hierarchy Require Import FinSets Operations Notations Field DecField
 From Quince.Reals Require Import Axioms Derived Ring Pow Order.
 From Quince.Algebra Require Import FreeModule.
 From Quince.Analysis Require Import OpenVec Derivatives ChainRule Reciprocal SmoothStep.
-From Quince.Topology Require Import Space EuclideanCompact.
+From Quince.Topology Require Import Space RealContinuous EuclideanCompact.
 From Quince.Differential Require Import CkOn SmoothOn SmoothLocal SmoothOne Chart Atlas
   ClosedBall.
 
@@ -75,7 +75,7 @@ Section Smooth.
   Context `{ExcludedMiddle} `{Funext}.
 
   Lemma isopenvec_pos_line : IsOpenVec pos_line.
-  Proof. exact (isopenvec_cylinder fin_last _ (open_half_line 0)). Qed.
+  Proof. exact (isopenvec_cylinder fin_last _ (open_R_gt 0)). Qed.
 
   Theorem rinv_smooth : IsSmoothOn pos_line (fun y => / y fin_last).
   Proof.

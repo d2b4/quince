@@ -24,9 +24,10 @@ From HoTT Require Import Basics Types Truncations.Core Universes.TruncType
   ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import List ListTheory Operations Notations
   Subsets.
-From Quince.Reals Require Import Axioms Derived Ring Inequalities MinMax Dist Sum.
+From Quince.Reals Require Import Axioms Derived Ring Inequalities Dist Sum.
 From Quince.Analysis Require Import Sequences.
-From Quince.Topology Require Import Space Metric RealMetric Compact MetricCompact CompactInterval.
+From Quince.Topology Require Import Space Metric RealMetric RealContinuous Compact MetricCompact
+  CompactInterval.
 From Quince.Measure Require Import IntervalLength OuterMeasure.
 
 Local Open Scope hierarchy_scope.
@@ -36,18 +37,9 @@ Local Open Scope list_scope.
 
 (** * 1. Open intervals are open *)
 
-Lemma open_open_interval (c d : R) : is_open (open_interval c d).
+Lemma open_open_interval `{Funext} (c d : R) : is_open (open_interval c d).
 Proof.
-  apply (snd (open_metric_iff Rdist _)). intros x [cx xd].
-  pose (e := Rmin (x - c) (d - x)).
-  refine (tr (e; (Rmin_pos _ _ (Rlt_minus_pos _ _ cx) (Rlt_minus_pos _ _ xd), _))).
-  intros y b. destruct (Rdist_lt_bounds y x e (Rlt_rewrite_l (Rdist_sym x y) b)) as [l u].
-  split.
-  - refine (Rle_lt_trans _ _ _ _ l).
-    refine (Rle_rewrite_l _ (Rplus_le_compat_l x _ _ (Ropp_le_contravar _ _ (Rmin_l _ _)))).
-    ring_paths.
-  - refine (Rlt_le_trans _ _ _ u _).
-    refine (Rle_rewrite_r _ (Rplus_le_compat_l x _ _ (Rmin_r _ _))). ring_paths.
+  pose proof (istopology_metric Rdist). exact (open_meet _ _ (open_R_gt c) (open_R_lt d)).
 Qed.
 
 (** * 2. Initial segments of a cover *)
@@ -110,7 +102,7 @@ Proof.
     change ((b - a) + (e + e) + (a - a) = (b - a) + (e + e)). ring_paths.
 Qed.
 
-Theorem outer_measure_interval `{ExcludedMiddle} (a b : R) (p : a ≤ b)
+Theorem outer_measure_interval `{ExcludedMiddle} `{Funext} (a b : R) (p : a ≤ b)
   : is_outer_measure (closed_interval a b) (b - a).
 Proof.
   split.

@@ -29,7 +29,8 @@ From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import FreeModule Matrix MatrixRing.
 From Quince.LinearAlgebra Require Import DotProduct.
 From Quince.Analysis Require Import FrechetDerivative ContinuityVec OpenVec OpenSubsets.
-From Quince.Topology Require Import Space Compact CompactBox EuclideanCompact SupContinuous.
+From Quince.Topology Require Import Space RealContinuous Compact CompactBox EuclideanCompact
+  SupContinuous.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel MeasurableReal IndicatorReal Integrable
   BoxContinuous VecSigma LebesgueVec.
 From Quince.Differential Require Import CkOn CkOnCompose SmoothOn SmoothLocal C1On C1Diffeo Chart
@@ -60,7 +61,7 @@ Section HalfInterior.
   Proof.
     intros y [ay hy].
     pose proof (isopenhalf_interior A oA y ay hy) as h1.
-    pose proof (isopenvec_cylinder fin_zero _ (open_half_line_lt 0) y hy) as h2.
+    pose proof (isopenvec_cylinder fin_zero _ (open_R_lt 0) y hy) as h2.
     strip_truncations. destruct h1 as [r [pr hr]], h2 as [s [ps hs]].
     refine (tr (Rmin r s; (Rmin_pos _ _ pr ps, fun k hk => _))).
     exact (hr k (Rlt_le_trans _ _ _ hk (Rmin_l r s)), hs k (Rlt_le_trans _ _ _ hk (Rmin_r r s))).

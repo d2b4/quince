@@ -696,7 +696,7 @@ one section by these rules ([reviewing.md](reviewing.md)).
   library; over 25 minutes in the worst case. The rebuild is only slow, and
   dune keeps what it built. Before calling a second timeout a hang, run
   `timeout 540 opam exec --switch=. -- dune build -j8` until it prints
-  nothing, then `verify.py` (2026-11-05).
+  nothing, then `verify.py` (2026-11-06).
 - "Command got signal KILL" on `audit/dune` or the build, in a capped
   session: the server's `pet` counts against the cap (2 GB after a few
   `rocq_start`s on `MDP` files). Stop this session's `pet` by its PID before

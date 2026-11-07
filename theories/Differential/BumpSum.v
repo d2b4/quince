@@ -32,7 +32,7 @@ From Quince.Hierarchy Require Import FinSets Operations Notations Orders Subsets
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Archimedean.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import FreeModule.
-From Quince.Topology Require Import Space.
+From Quince.Topology Require Import Space RealContinuous.
 From Quince.Analysis Require Import SmoothStep InfiniteProduct.
 From Quince.Differential Require Import Atlas ClosedBall SmoothBump BumpCover SmoothInv LocalSum.
 
@@ -134,7 +134,7 @@ Section BumpSum.
     intro x. pose proof (cov x) as c. strip_truncations. destruct c as [k hk].
     pose proof (archimedes_inv _ hk) as a. strip_truncations. destruct a as [N0 hN0].
     refine (tr (preimage (f k) (fun s => Build_HProp (/ INR (S N0) < s)); ((N0 + S k)%nat;
-                (issmoothfunction_open Uc phi psi Vc (f k) (hf k) _ (open_half_line _), hN0, _)))).
+                (issmoothfunction_open Uc phi psi Vc (f k) (hf k) _ (open_R_gt _), hN0, _)))).
     intros m y hy hm.
     refine (michor_g_late f m y k (leq_trans (leq_add_l (S k) N0) hm) _).
     refine (Rlt_le_incl _ _ (Rle_lt_trans _ _ _ (Rinv_le_contravar _ _ (INR_S_pos N0)

@@ -33,8 +33,8 @@ From Quince.Combinatorics Require Import FiniteTypes.
 From Quince.Algebra Require Import Module FreeModule.
 From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm.
 From Quince.Analysis Require Import Sequences OpenVec OpenSubsets VectorBounds RadialIntegral.
-From Quince.Topology Require Import Space Metric RealMetric SupMetric Compact CompactBox
-  EuclideanCompact.
+From Quince.Topology Require Import Space Metric RealMetric RealContinuous SupMetric Compact
+  CompactBox EuclideanCompact.
 From Quince.Differential Require Import CkOn CkOnCompose SmoothOn SmoothBump Chart.
 
 Local Open Scope hierarchy_scope.
@@ -54,13 +54,6 @@ Section ClosedBall.
 
   (** * 2. Its complement is open *)
 
-  Lemma open_half_line (a : R) : @is_open R open_R (fun s => Build_HProp (a < s)).
-  Proof.
-    apply (snd (open_metric_iff Rdist _)). intros s hs.
-    refine (tr (s - a; (_, _))); [change (a < s) in hs; linarith|].
-    intros t ht. destruct (Rdist_lt_bounds _ _ _ ht) as [h1 h2]. change (a < t). linarith.
-  Qed.
-
   Theorem isopenvec_closed_ball_compl {n : nat} (c : fvec (R := R) n) (r : R)
     : IsOpenVec (fun y => Build_HProp (~ vec_closed_ball c r y)).
   Proof.
@@ -71,7 +64,7 @@ Section ClosedBall.
     pose proof (isopenvec_preimage (fun _ => Build_HProp Unit)
                   (fun t : fvec (R := R) 1 => Build_HProp (r * r < t fin_last))
                   (fun z (_ : Fin 1) => dot (z - c) (z - c)) isopenvec_full
-                  (isopenvec_cylinder fin_last _ (open_half_line (r * r)))
+                  (isopenvec_cylinder fin_last _ (open_R_gt (r * r)))
                   (fun x _ => isckon_continuous _ isopenvec_full 0 _
                                 (issmoothon_isckon _ _ (issmoothon_dot_sub c) 1) x tt)
                   y (tt, lt)) as h.
@@ -125,13 +118,6 @@ Section OpenBall.
 
   Context `{ExcludedMiddle} `{Funext}.
 
-  Lemma open_half_line_lt (a : R) : @is_open R open_R (fun s => Build_HProp (s < a)).
-  Proof.
-    apply (snd (open_metric_iff Rdist _)). intros s hs.
-    refine (tr (a - s; (_, _))); [change (s < a) in hs; linarith|].
-    intros t ht. destruct (Rdist_lt_bounds _ _ _ ht) as [h1 h2]. change (t < a). linarith.
-  Qed.
-
   (** The preimage of the half-line [s < r²] under [y ↦ |y - c|²]. *)
   Theorem isopenvec_open_ball {n : nat} (c : fvec (R := R) n) (r : R)
     : IsOpenVec (vec_open_ball c r).
@@ -140,7 +126,7 @@ Section OpenBall.
     pose proof (isopenvec_preimage (fun _ => Build_HProp Unit)
                   (fun t : fvec (R := R) 1 => Build_HProp (t fin_last < r * r))
                   (fun z (_ : Fin 1) => dot (z - c) (z - c)) isopenvec_full
-                  (isopenvec_cylinder fin_last _ (open_half_line_lt (r * r)))
+                  (isopenvec_cylinder fin_last _ (open_R_lt (r * r)))
                   (fun x _ => isckon_continuous _ isopenvec_full 0 _
                                 (issmoothon_isckon _ _ (issmoothon_dot_sub c) 1) x tt)
                   y (tt, hy)) as h.
