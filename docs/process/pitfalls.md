@@ -295,6 +295,23 @@ one section by these rules ([reviewing.md](reviewing.md)).
 
 ## Universes: measures and σ-algebras
 
+- A change of variables over a binder `w` (`integral_translate`, `integral_dilate`, and so
+  `integral_kernel_shift`) and dominated convergence on its other side, "The term X has type T
+  while it is expected to have type T", at `IsMeasurableMap w`: the two want `w` measurable at
+  levels that one `IsIntegrable lebesgue w` cannot give, however it is relevelled through
+  `integrable_translate 0`. Take the integrand's measurability as a hypothesis of the
+  dominated-convergence lemma and supply it from an integrability lemma for the changed integrand,
+  as `bounded_near_cv` and `integrable_shift` do (2026-11-06).
+- A lemma with `` `{HasTrChoice 0 nat} `` in the section `Context`, and a level such as
+  `File.118` in a chain "Cannot enforce u = v because v < File.118 < u": the binder is rigid for the
+  section. Giving each lemma its own binder removes that level from the chain, though not, in
+  `Fourier/`'s plane integrals of (a4b), the clash (2026-11-06).
+- A measurable-map fact on `R * R` built from `h` and a section integral of `h` through
+  `lintegral_pushforward`, together in one proof, "Found no subterm matching lintegral" at
+  `rewrite (lintegral_ext ...)`, or an `exact` that does not end: probably their levels of `h`
+  differ, though the `exact` gave no message to confirm it. Hint section "Fourier transform (a)",
+  Obstacles, has what was tried (2026-11-06).
+
 - Two `integral (lebesgue_vec n)` that print alike, "Unable to unify", from
   `integral_diffeo` and `integral_lebesgue_vec_permute`: one has
   `integral`'s level below a level of `lebesgue_vec`, the other above. A map
@@ -779,6 +796,9 @@ one section by these rules ([reviewing.md](reviewing.md)).
 
 ## Other tactics: cbn, rewrite, change and apply
 
+- `rewrite !Rabs_mult` on a product with `gauss_kernel e x`, then "Found no subterm matching
+  Rabs (gauss_kernel e ?x)": the repeat matched `gauss_kernel`, a product by its definition, and
+  unfolded it. Rewrite with `(Rabs_mult (w s))`, naming the left factor (2026-11-06).
 - `ring_paths`, "not a valid ring equation", after `cbn` on a goal with `INR (S k)` on one side only: `cbn` turns it to `1 + INR k` wherever it can, and `sum_range f (S n)` stays folded under `cbn [sum_range]`. Use `cbn [fst snd]` to reduce a code, and `unfold sum_range. cbn.` to expand the sum (2026-11-06).
 - `rewrite`, "Found no subterm matching", after `cbn` on `C_norm_sq (Build_C x y)`: `cbn` leaves `C_norm_sq` folded. `unfold C_norm_sq. cbn.` gives `x * x + y * y` (2026-11-05).
 - `rewrite !Cmod_mult` running one step too far on `Cmod (npow w (S n))`, since `npow w (S n)` reduces to a product: count the rewrites, `rewrite Cmod_mult, Cmod_mult` (2026-11-05).

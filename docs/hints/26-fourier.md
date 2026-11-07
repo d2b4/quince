@@ -85,35 +85,22 @@ point `v` where `f` is continuous.
    by a dilation of `Probability/NormalTrig`'s `normal_expect_cos` and `normal_expect_sin`,
    not a second differential equation. 11.50 landed with it, `Fourier/TransformDerivative`
    (`fourier_deriv`).
-6. Inversion through the Gaussian. With `φ_e(x) = e⁻¹ e^{−πx²/e²}`,
-   steps 4 and 5 give
-   `∫ f̂(t) e^{−πe²t²} e^{2πixt} dt = (f ∗ φ_e)(x)`. As `e → 0` the
-   left side tends to the inverse transform by dominated convergence.
-   At a continuity point of `f` the right side tends to `f(x)` (split at
-   `|s| = δ`; the tail of `φ_e` goes to `0` uniformly). That is
-   Mathlib's pointwise form. For Axler's almost-everywhere form,
-   `f ∗ φ_e → f` in `L¹` (as 11.74, by step 1's continuity of
-   translation), and a subsequence converges almost everywhere.
+6. Inversion at a continuity point landed as (a4a) on 2026-11-06, `Fourier/GaussKernel`
+   (`gauss_kernel`, `gauss_smooth`, `integral_kernel_shift`, `fourier_gauss_damped`),
+   `Fourier/GaussApprox` (`integrable_shift`, `gauss_smooth_cv_real`) and `Fourier/Inversion`
+   (`damped_cv`, `fourier_inversion_at`). `gauss_smooth_cv_real` does not split at `|s| = δ`
+   with a tail of `φ_e`: the part of `h` near `x` is bounded, so dominated convergence takes it
+   (`bounded_near_cv`), and the kernel is at most `e / (π d²)` on the rest (`vanishing_near_cv`).
+7. For Axler's almost-everywhere form, (a4b): `f ∗ K_e → f` in `L¹` (as 11.74, by step 1's
+   continuity of translation), and a subsequence converges almost everywhere.
 
 **Lemmas in build order.**
 
 ```coq
-(* the remaining lemmas are (a4)'s, over Fourier/Gaussian's [gaussian] *)
-Definition gauss_kernel (e x : R) : R := / e * gaussian (x / e).
-(* over `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} *)
-Definition gauss_smooth (f : R -> C) (e x : R) : C
-  := Cintegral lebesgue (fun s => f s * C_of_R (gauss_kernel e (x - s))).
-Lemma fourier_gauss_damped (f : R -> C) `{!IsCIntegrable lebesgue f} (e x : R) (he : 0 < e)
-  : Cintegral lebesgue
-      (fun t => fourier_transform f t * C_of_R (gaussian (e * t)) * Cconj (fourier_char t x))
-    = gauss_smooth f e x.
+(* the remaining lemmas are (a4b)'s, over Fourier/GaussKernel and Fourier/GaussApprox *)
 Theorem gauss_approx_l1 (f : R -> C) `{!IsCIntegrable lebesgue f}
   : Un_cv (fun n => integral lebesgue
              (fun x => Cmod (gauss_smooth f (/ INR (S n)) x - f x))) 0.
-Theorem fourier_inversion_at (f : R -> C) `{!IsCIntegrable lebesgue f}
-  `{!IsCIntegrable lebesgue (fourier_transform f)} (x : R)
-  (hc : prod (continuity_pt (fun y => Re (f y)) x) (continuity_pt (fun y => Im (f y)) x))
-  : f x = Cintegral lebesgue (fun t => fourier_transform f t * Cconj (fourier_char t x)).
 Theorem fourier_inversion (f : R -> C) `{!IsCIntegrable lebesgue f}
   `{!IsCIntegrable lebesgue (fourier_transform f)}
   : ae_eq lebesgue f
@@ -122,6 +109,14 @@ Corollary fourier_injective (f : R -> C) `{!IsCIntegrable lebesgue f}
   (h0 : forall t, fourier_transform f t = 0)
   : ae_eq lebesgue f (fun _ => 0).
 ```
+
+The route for `gauss_approx_l1`, one real part at a time, for fixed `e` with
+`F(x, u) = h(x − e u) G(u)`: `F` is integrable on the plane, by Tonelli integrating `x` first;
+so is `D = F − h(x) G(u)`, by `integrable_prod_mult`; `|(h ∗ K_e)(x) − h x| ≤ ∫ |D(x, u)| du`, by
+`integral_kernel_shift`, `integrable_shift` and `integral_gaussian`; `fubini_l` and `fubini_r`
+swap the order; `∫ |D(x, u)| dx = G(u) ω(e u)`, with `ω(v) = ‖h(· − v) − h‖₁` (`lp_norm_one`); and
+`∫ G(u) ω(e_n u) du → 0` by dominated convergence, with `lp_translate_small` and the bound
+`ω ≤ 2 ‖h‖₁`. `fubini_integrable_l` gives `h ∗ K_e` integrable, which `ae_subseq_of_l1_cv` needs.
 
 **Already in Quince.**
 
@@ -165,14 +160,28 @@ Corollary fourier_injective (f : R -> C) `{!IsCIntegrable lebesgue f}
   almost-everywhere form; both are stated. Plancherel needs only the
   pointwise form, since `f ∗ φ_e` is continuous.
 
+- **`F` integrable on the plane, the open step of (a4b).** Tried on 2026-11-06, with the Gaussian
+  replaced by any non-negative integrable `g`. These checked, each with its own
+  `` `{HasTrChoice 0 nat} `` binder: `lintegral_translate`, through `lintegral_pushforward` and
+  `epushforward_translate`; the section integral
+  `∫ of_real (A (x − e u) * g u) dx = of_real r * of_real (g u)` from
+  `∫ of_real A = of_real r`; and `plane_finite`, finiteness on the plane from that section integral
+  by `tonelli_r`, with `F` a binder. Applying `plane_finite` to the section integral of `|h|`, for
+  one `h` with `IsIntegrable lebesgue h`, did not end in 90 s, with `F` a `Definition` over the
+  Gaussian or a `fun` over `g`; under `with_strategy opaque [lintegral]` it did not end in 60 s.
+  The cause is not established; a universe clash is the guess, since earlier forms of the same
+  step failed with one. Untried: a translation lemma on `lintegral` that does not go through
+  `epushforward`, and a shear of `prod_measure`.
+
 **Split.** (a1), landed; (a2) `Fourier/Transform`: definition, bound, continuity, decay,
-translation and dilation, multiplication formula; (a3) the Gaussian, landed; (a4) inversion,
-both forms. One batch left.
+translation and dilation, multiplication formula; (a3) the Gaussian, landed; (a4a) inversion at a
+continuity point, landed; (a4b) the `L¹` limit and inversion almost everywhere. One batch left.
 
 **Checked against.** Axler, pp. 363–375 (text; pp. 365, 374 and 375
 rendered); Mathlib's `Analysis/Fourier/Inversion.lean`, module docstring
-and statement names (source, master branch, fetched 2026-10-21); the
-statements typechecked at `05b6a89`.
+and statement names (source, master branch, fetched 2026-10-21; docstring reread 2026-11-06 at the
+pinned checkout); (a4b)'s statements typechecked at `05b6a89` and not since. Axler's 11.74 and 11.76
+reread in the extracted text, pp. 388 and 389 of the PDF, 2026-11-06.
 
 ## Fourier transform (b)
 
@@ -273,7 +282,7 @@ Theorem fourier_l2
 - Axler's 11.87 (unitarity, `F⁴ = I`) is outside the row.
 
 **Split.** (b1) Plancherel on `L¹ ∩ L²`, steps 1–2; (b2) the extension,
-steps 3–5, with the Topology lemma. Two batches, after (a4).
+steps 3–5, with the Topology lemma. Two batches, after (a4a).
 
 **Checked against.** Axler, 11.82–11.87, pp. 375–377 (text; p. 375
 rendered); the statements typechecked at `05b6a89`.
