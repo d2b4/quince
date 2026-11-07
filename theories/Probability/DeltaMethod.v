@@ -16,9 +16,10 @@
 
     Original, following Gentle, Theory of Statistics (the author's PDF,
     © 2000–2025), Theorem 1.46 (printed p. 94), there for k-vectors with
-    [aₙ (Xₙ - bₙ)], [bₙ → b] and [g] continuously differentiable at each
-    [bₙ]; here in one dimension with [bₙ = θ] constant and [g]
-    differentiable at [θ] only.
+    [aₙ (Xₙ - bₙ)], [bₙ → b], [aₙ → ∞] or [aₙ → a > 0], and [g]
+    continuously differentiable at each [bₙ]; here in one dimension,
+    with [r n → ∞] only, [bₙ = θ] constant and [g] differentiable at
+    [θ] only.
 
     Contents:
     1. The first-order remainder

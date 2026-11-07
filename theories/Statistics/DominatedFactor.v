@@ -26,7 +26,10 @@
     © 2000–2025, read 2026-11-01), Theorem 3.1 (p. 222), the
     factorisation theorem for a family dominated by a σ-finite measure,
     whose proof Gentle leaves blank; here [G] is any sub-σ-algebra in
-    place of [σ(T)]. The route through [λ] is the usual one; its
+    place of [σ(T)], [f_θ] is [G]-measurable where Gentle's density is
+    [g_P(T(x))] for a Borel [g_P] (the two agree for [G = σ(T)] only
+    through the Doob–Dynkin lemma, which Quince does not have), and the
+    family is assumed nonempty. The route through [λ] is the usual one; its
     attribution to Halmos and Savage (1949) is from memory. The route is
     docs/hints/22-statistics.md, "Sufficiency (b)".
 

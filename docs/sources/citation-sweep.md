@@ -37,9 +37,9 @@ none overstated, but three cited the wrong page or result.
 
 | Verdict | Files |
 | --- | --- |
-| matches | 104 |
-| differs, says so | 69 |
-| overstated, reworded | 26 |
+| matches | 109 |
+| differs, says so | 73 |
+| overstated, reworded | 27 |
 | wrong result or page | 15 |
 | source unread | 2 |
 
@@ -96,6 +96,21 @@ Mathlib, commit 56a00585 (batch 22):
   pointwise convergence of characteristic functions, in a finite
   dimensional inner product space; section 22, Characteristic functions
   (c4).
+
+Batch 23:
+
+- Avigad, Hölzl and Serafin, arXiv 1405.7012v3, section 4.1, p. 25, the
+  Portmanteau theorem's items 2 and 4: `∫ f dμₙ → ∫ f dμ` for bounded `f`
+  continuous almost everywhere, and `μₙ(A) → μ(A)` for Borel `A` with
+  `μ(∂A) = 0`; section 6, Convergence in distribution (b).
+- the same, p. 25, Skorokhod's theorem, as Gentle's Theorem 1.36 above;
+  section 22, Characteristic functions (c2).
+- Gentle, *Theory of Statistics* (author's PDF, © 2000–2025), p. 222,
+  Corollary 3.1.1: the order statistics of a sample from a distribution
+  dominated by a σ-finite measure are sufficient (and, he remarks, without
+  the domination); section 22, Sufficiency (b4).
+- the same, p. 264, Definitions 3.12 and 3.13: a rule dominating another,
+  and admissible rules; section 22, Sufficiency (b1).
 
 ## Files
 
@@ -317,3 +332,13 @@ Mathlib, commit 56a00585 (batch 22):
 | `theories/Measure/RiemannBoundedConvergence.v` | source unread | none | cites Folland, *Real Analysis*, Theorems 2.24 and 2.28 a, with no edition or page; closed and not in the library; a backlog line of 2026-11-07 asks for it |
 | `theories/Statistics/LevyContinuity.v` | matches | Avigad, Hölzl and Serafin, "A formally verified proof of the central limit theorem", arXiv 1405.7012v3, section 4.4, pp. 30–31; Gentle, *Theory of Statistics* (author's PDF, © 2000–2025), Theorem 1.37, printed p. 88, rendered 2026-11-07 | `levy_continuity` is their `levy_continuity` and Gentle's `⇐`, now with its page in map row (c4); `tight_subseq` their `tight_imp_convergent_subsubsequence` for the whole sequence, named in note 147; the row's Billingsley citation is from memory, and a backlog line asks for it |
 | `theories/Analysis/SubsequenceLimit.v` | matches | Avigad, Hölzl and Serafin, "A formally verified proof of the central limit theorem", arXiv 1405.7012v3, section 4.4, p. 30 | the principle of steps 2 and 6 of their outline, in words there |
+| `theories/Probability/SmoothRamp.v` | matches | none | cites no numbered result; "the textbook C¹ interpolant" (batch 23) |
+| `theories/Probability/CentralLimitWeak.v` | matches | Avigad, Hölzl and Serafin, "A formally verified proof of the central limit theorem", arXiv 1405.7012v3, section 4.1, pp. 24–25, rendered 2026-11-07 | the Portmanteau theorem's items 1 and 3, cited for that statement only; smooth tests sufficing is the library's, as the header says |
+| `theories/Probability/DeltaMethod.v` | differs, says so | Gentle, *Theory of Statistics* (author's PDF, © 2000–2025), Theorem 1.46, printed p. 94, rendered 2026-11-07 | the header named the k-vectors, `bₙ → b` and `g` continuously differentiable at each `bₙ`; Gentle's alternative `aₙ → a > 0` is now named too, in the header, note 156 and map row (b); the remainder is map row (c) |
+| `theories/Statistics/RaoBlackwell.v` | differs, says so | the same, Theorem 3.8, printed p. 264, rendered 2026-11-07 | squared-error loss for Gentle's convex loss, named; `G` any sub-σ-algebra sufficient for `T₀` alone, a weaker hypothesis, now said; the remainder is map row (b1b) |
+| `theories/Statistics/DensityVersion.v` | matches | none | cites no work |
+| `theories/Statistics/DominatedSufficiency.v` | differs, says so | the same, Theorem 3.1, printed p. 222, rendered 2026-11-07 | `G` for `σ(T)` and `h` integrable, named; Gentle's densities `g_P(T(x)) h(x)` with `g_P` Borel and any `h ≥ 0`, reached for `G = σ(T)` only through the Doob–Dynkin lemma, now named in the header and note 160, whose "the general converse … not done" now points to `DominatedFactor`; the remainder is map row (b4) |
+| `theories/Statistics/HalmosSavage.v` | matches | Cassese, "The theorem of Halmos and Savage under finite additivity", arXiv 1401.7895v1, p. 1, rendered 2026-11-07 | the quoted Lemma 7, a dominated set of probability measures has an equivalent countable subset, here for finite measures; the 1949 paper unread, as the header says (Project Euclid refused the download) |
+| `theories/Measure/MeasureSum.v` | matches | none | cites no work |
+| `theories/Statistics/DominatedFactor.v` | differs, says so | Gentle, *Theory of Statistics* (author's PDF, © 2000–2025), Theorem 3.1, printed p. 222, rendered 2026-11-07 | the converse with `G` for `σ(T)`, named; `f_θ` `G`-measurable for Gentle's `g_P ∘ T` and the nonempty family now named in the header and note 162; the remainder is map row (b4) |
+| `theories/Measure/DerivableIntegral.v` | overstated, reworded | Mathlib, commit 56a00585, `Mathlib/Analysis/Calculus/ParametricIntegral.lean`, `hasDerivAt_integral_of_dominated_loc_of_deriv_le`, read 2026-11-07 | the header, ledger row and map row said the statement is Mathlib's; here real values, every `f s` integrable, and the bound and derivability at every point, where Mathlib's are almost everywhere near `x₀` with measurability near it; now a special case, each difference named; the remainder is map row Fisher information (a2) |

@@ -10,12 +10,16 @@
     limit along every such sequence is a limit ([limit_pt_of_seq]),
     with the sequence chosen by countable choice ([HasTrChoice 0 nat]).
 
-    Original. The statement is that of Mathlib's
+    Original. The statement is a special case of Mathlib's
     [hasDerivAt_integral_of_dominated_loc_of_deriv_le]
     (Mathlib/Analysis/Calculus/ParametricIntegral.lean, commit
-    56a0058), for real parameters, a bound on a ball and derivability
-    everywhere; Mathlib proves it through Lipschitz bounds and the
-    Fréchet form, here through sequences.
+    56a0058): real parameters and real values, where Mathlib's values
+    lie in a Banach space; [f s] integrable for every [s], where Mathlib
+    asks [F x] measurable near [x₀] and integrable at [x₀] only; and
+    the bound on a ball and derivability at every [s], both at every
+    point of [X], where Mathlib asks them on a neighbourhood of [x₀]
+    and almost everywhere. Mathlib proves it through Lipschitz bounds
+    and the Fréchet form, here through sequences.
 
     Contents:
     1. A derivative bounded near a point

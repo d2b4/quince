@@ -21,7 +21,9 @@
     Original, following Gentle, Theory of Statistics (the author's PDF,
     © 2000–2025, read 2026-11-01), Theorem 3.8 (p. 264), which takes any
     convex loss; convex loss needs a conditional Jensen inequality,
-    which Quince does not have. The route is the hint's,
+    which Quince does not have. Gentle's [T] is a sufficient statistic;
+    here [G] is any sub-σ-algebra and is assumed sufficient for [T₀]
+    alone, a weaker hypothesis. The route is the hint's,
     docs/hints/22-statistics.md, "Sufficiency (b)", steps 1–3, with
     truncations in place of its [L²] classes.
 
