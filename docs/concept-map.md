@@ -1110,3 +1110,46 @@ are under [literature/](literature/README.md).
 ## Known defects, in the order the process takes them
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
+
+**S13-16.** Two special cases of general lemmas of `Measure/`, proved again from their
+special hypothesis. `Statistics/Affinity`'s `measurable_sqrt_pos` (for `0 < f`, through
+`exp` and `ln`) is `MeasurableSqrt`'s `measurable_sqrt`, which needs no hypothesis on `f`,
+and `MDP/TsitsiklisNorm`'s `measurable_inv_ge_one` (for `1 ≤ g`, through `/ Rmax y 1`) is
+`MeasurableInverse`'s `measurable_real_inv`, which needs none on `g`. A scratch file proved
+both statements by `exact` of the general lemma. Fixing it removes the stronger hypotheses
+that callers must otherwise discharge. Built on it: one use in `Affinity` and one in
+`MDP/TsitsiklisRuns`. The fix deletes both and calls the general lemmas, adding the imports;
+`continuous_inv_max_one` stays, since `MDP/JaakkolaClip` uses it.
+
+**S13-17.** Two pairs that `scripts/duplicate_names.txt` lists as distinct but that state one
+thing. `integral_zero` is `Measure/Integrable`'s (an `Example`) and
+`Probability/FiniteLebesgue`'s, both for any measure `mu`; the list's "for a finite space" is
+false of the second, which is in that file's generic section. `ismeasure_sub` is
+`Measure/Measure`'s definition and `Measure/SubSigma`'s instance, with the same statement and
+a second proof: a scratch file gave the instance's statement from the definition. Fixing it
+gives each statement one proof and one name, and makes the list's entries true. Built on
+it: 22 files name `integral_zero`, and `CondExpL1Exists`, `L2Sub`, `HahnKolmogorov`,
+`LebesgueBorel`, `SemiringExtension` and `Statistics/DominatedSufficiency`, among others,
+name `ismeasure_sub`. The fix makes `Integrable`'s a `Lemma`, since other files use it, and
+deletes `FiniteLebesgue`'s, adding `Integrable` to any file that relied on it; renames
+the `SubSigma` instance `ismeasure_of_sub_sigma`, defined by `Measure`'s `ismeasure_sub`, and
+updates its uses; and removes both lines from the list.
+
+**S13-18.** `Measure/VecOpenSigma`'s `coord_bound_of_sq_lt` (`k² < d²` and `0 < d` give
+`-d < k < d`, by hand over twelve lines) is `Analysis/ProductDivergent`'s `abs_lt_of_sqr_lt`
+followed by `Reals/Abs`'s `Rabs_def2`; a scratch file proved it so. The general lemma sits in a file
+on infinite products, whose imports `Exp`, `Series` and `InfiniteProduct` a user must load
+for a fact about squares. Fixing it removes the copy and lets `VecOpenSigma` use the lemma
+without those imports. Built on it: `abs_lt_of_sqr_lt` has uses in `JointContinuityVec`,
+`RadialContinuity`, `RecursionBound`, `CylinderAtlas`, `DiffeoGood` and `RiemannLebesgue`. The
+fix moves `abs_lt_of_sqr_lt` to `Analysis/Sqrt`, beside `abs_le_sqrt` (that file already loads
+`Numbers/Linarith`), adds imports where needed, and deletes the copy.
+
+**S13-19.** Three files of `theories/Measure/` are on no row of the map, so those rows'
+Sources cells no longer match their files: `IncreasingLimit` (`lintegral_increasing_cv`,
+landed in `6037deaf`, the fix of S6-28, used by `Fourier/Plancherel` and `Probability/DensityHalfLine`, among
+others), `MeasurableTrig` (`c44469da`, Fourier transform (a3), used by `Fourier/Gaussian` and
+`Probability/NormalTrig`, among others) and `RealSign` (`4ef5664e`, Fourier series (c2), used
+by `Fourier/SquareWave`). Fixing it makes the map answer where these files belong. Nothing
+builds on it. The fix names `IncreasingLimit` on the Lebesgue integral (e3) row, with
+`LebesgueContinuous`, and each of the others on the row just given.
