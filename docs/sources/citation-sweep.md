@@ -37,9 +37,9 @@ none overstated, but three cited the wrong page or result.
 
 | Verdict | Files |
 | --- | --- |
-| matches | 29 |
-| differs, says so | 16 |
-| overstated, reworded | 22 |
+| matches | 31 |
+| differs, says so | 19 |
+| overstated, reworded | 23 |
 | wrong result or page | 7 |
 | source unread | 1 |
 
@@ -130,3 +130,9 @@ time to get and read it.
 | `theories/Differential/ExtDeriv.v` | overstated, reworded | the same, section 2.2, p. 20, Propositions 2.5 and 2.6, pp. 21–22, rendered 2026-11-07 | cited 2.5(i), linearity, which the file does not prove (`rpartial_ext_deriv` carries partials to partials; additivity is `FormSums`' `ext_deriv_plus`). Header, ledger row and map row (b) now cite only 2.6, which Sjamaar proves for `C²`, as `ext_deriv_ext_deriv` asks |
 | `theories/Differential/FormPartials.v` | matches | none | cites no work |
 | `theories/Tensor/WedgeLinear.v` | matches | none | cites no work |
+| `theories/Differential/Pullback.v` | differs, says so | Sjamaar, *Manifolds and Differential Forms*, revised edition (2017), section 3.2, p. 39, and Proposition 3.10, p. 40, rendered 2026-11-07 | the pullback along any matrix field `J`, Sjamaar's along a smooth `φ` by substitution; named, with naturality for the product of the matrices, "as the chain rule gives for Jacobians", and `φ*(dyᵢ) = dφᵢ` when `J`'s rows are `φ`'s partials |
+| `theories/Differential/PullbackExtDeriv.v` | differs, says so | the same, Theorem 3.11, p. 41, rendered 2026-11-07 | Sjamaar's `φ` smooth; here `φ` of class `C²` and `w` of class `C¹`, named, and that the proof is not Sjamaar's |
+| `theories/Differential/FormSums.v` | matches | none | cites no work |
+| `theories/Tensor/WedgeOneLast.v` | matches | none | cites no work |
+| `theories/Tensor/WedgeOne.v` | overstated, reworded | the same, proof of Theorem 5.11, p. 70, rendered 2026-11-07 | the ledger row cited the proof "for the statement", the wedge expansion `(a ∧ b)(v) = Σᵢ (-1)ⁱ a(vᵢ) b(v without i)`, which Sjamaar does not state; his step `d (gᵢ dt₁ ⋯ d̂tᵢ ⋯ dt_k) = (-1)^(i+1) ∂gᵢ/∂tᵢ dt₁ ⋯ dt_k` follows from it on the standard basis. Header and ledger row now say so |
+| `theories/Differential/ExtDerivExpand.v` | differs, says so | the same | `ext_deriv_basis` gives Sjamaar's step for every `w`, places counted from `0`, named |

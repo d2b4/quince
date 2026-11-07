@@ -16,7 +16,9 @@
     Original. Sjamaar, *Manifolds and Differential Forms*, revised
     edition (2017), proof of Theorem 5.11, p. 70 (read on the rendered
     page): [d (gᵢ dt₁ ⋯ d̂tᵢ ⋯ dt_k) = (-1)^(i+1) ∂gᵢ/∂tᵢ dt₁ ⋯ dt_k],
-    the case of this expansion that Stokes's theorem uses.
+    the step of Stokes's theorem this expansion gives on the standard
+    basis ([Differential/ExtDerivExpand]). Sjamaar states no expansion
+    of the wedge.
 
     Contents:
     1. Skipping a place
