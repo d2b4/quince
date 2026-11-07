@@ -1111,4 +1111,48 @@ are under [literature/](literature/README.md).
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-None open.
+**S27-1.** The interchange law in an abelian group, proved three times beside
+`Hierarchy/Group`'s. `Functional/BoundedLinear`'s `plus_interchange` is `abgroup_interchange`
+at `plus`, and `Differential/FDeriv`'s `minus_interchange` and
+`Functional/BoundedLinearComplete`'s `plus_minus_interchange` state one thing,
+`(a + b) - (c + d) = (a - c) + (b - d)`, under two names. Fixing it leaves one name for each
+law and takes `BoundedLinear` (254 lines) back under the line guideline. Built on it: three
+uses of `plus_interchange`, two of `minus_interchange` and one of `plus_minus_interchange`. The fix deletes the three, adds `abgroup_minus_interchange` to
+`Hierarchy/Group` beside `abgroup_interchange`, and calls those; a scratch file proved both
+statements from `abgroup_inv_op` and `abgroup_interchange`.
+
+**S27-2.** A limit stays in a closed ball, proved twice. `Topology/ClosedLimit`'s `lim_dist_le`
+(`d x (u n) < rho + / INR (S n)` for all `n`, so `d x y ≤ rho`) and
+`Functional/BoundedLinearComplete`'s `dist_le_of_lim` (`d a (u n) ≤ b` from some `N` on, so
+`d a x ≤ b`) run the same argument, and the second, a statement about any metric, sits in a file
+about bounded linear maps. Fixing it gives the `C(K, F)` row's uniform limits one lemma to call.
+Built on it: `Topology/NearestExists` calls the first and `iscomplete_bl`'s section the second.
+The fix adds to `ClosedLimit` the common statement, `d a (u n) < b + e` eventually for each
+`0 < e` gives `d a x ≤ b`, and derives both from it, moving `dist_le_of_lim` there; a scratch file
+proved all three under `Funext` alone (`lim_dist_le`'s section also assumes `ExcludedMiddle`,
+which its statement does not need).
+
+**S27-3.** Multiplying through by a positive scalar, proved in files about other subjects and
+twice over `R`. `LinearAlgebra/TraceBounds` has `div_le_of_le_mult` and `le_mult_of_div_le`, over
+any ordered field, so `Functional/OperatorNorm` imports a file about matrix traces only for them.
+`Analysis/SquareSums`' `le_mul_inv` and `Probability/Markov`'s `le_div_of_mult` are one statement
+(`a * x ≤ y` gives `x ≤ y / a`, and `y / a` is `y * / a` by `idpath`), with the arguments in
+another order; `Analysis/PowLimit`'s `Rle_inv_of_mult_le` is its case `y = 1`, with a hypothesis
+`0 ≤ P` that the general lemma does not need (this last case not tried). Fixing it
+takes that import out of `OperatorNorm` and gives one lemma for each direction. Built on it:
+`LinearAlgebra/Rayleigh` and `EckartYoung`, `Functional/OperatorNorm`, `Probability/StrongLawBounds`,
+`EtemadiBounds` and `Markov`, and `Analysis/PowLimit`. The fix moves the two lemmas to
+`Hierarchy/OrderedSquares`, beside `mult_le_r`, with `le_div_of_mult` over any ordered field, and
+deletes the copies; a scratch file with `OrderedSquares`' imports proved all three and `le_mul_inv`
+by `le_div_of_mult`.
+`docs/hints/11-linear-algebra.md` names the two lemmas' home and needs its line changed.
+
+**S27-4.** `Measure/L2Complex` builds the product module by hand, beside `Algebra/ProductRing` and
+`ProductModule`, which landed after it. `L2C` is `prod (Lp mu 2) (Lp mu 2)`, and `plus_l2c`,
+`zero_l2c`, `neg_l2c`, `scalar_l2c` and `isleftmodule_l2c` repeat `plus_prod`, `zero_prod`,
+`neg_prod`, `scalar_prod` and `isleftmodule_prod` line for line. Fixing it leaves one product of
+modules, so what later files prove of products reaches `L2C`. Built on it: `Fourier/PlancherelL2`,
+which names only `isleftmodule_l2c`. The fix keeps the five names, since `L2C` is a `Definition`
+that instance search does not unfold, and defines them by the general instances, in two lines of
+proof for `isleftmodule_l2c`; a scratch copy of `L2Complex` compiled so (`PlancherelL2` not rebuilt
+against it).
