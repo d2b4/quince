@@ -14,8 +14,9 @@
     unfolded.
 
     Original, following Lebl, *Basic Analysis II*, version 6.3, section
-    10.7, the proof of Theorem 10.7.2 (pp. 135–136), there for the
-    Riemann integral over a compact set.
+    10.7, the proof of Theorem 10.7.2 (pp. 135–137), whose inequality
+    on p. 137 is for the Riemann integral over a compact rectangle; here
+    for Lebesgue measure and open [W].
 
     Contents:
     1. The factor tends to one
@@ -121,7 +122,7 @@ Section Open.
     - intros y [w hy]. exact (w, hy).
   Qed.
 
-  (** Lebl's bound on an open set, with the factor [(1 + η n)ⁿ (1 + ε)]. *)
+  (** The bound on an open set, with the factor [(1 + η n)ⁿ (1 + ε)]. *)
   Theorem open_image_le_factor (W : fvec (R := R) n -> HProp) (oW : IsOpenVec W)
     (hW : subset W U) (eta eps : R) (he : 0 < eta) (pe : 0 < eps)
     : lebesgue_vec n (V ⊓ preimage h W)
@@ -158,7 +159,7 @@ Section Open.
     intros y [v [_ hy]]. exact (v, hy m (leq_refl m)).
   Qed.
 
-  (** Lebl's bound on an open set: [λ(g(W)) ≤ ∫_W |det Dg|]. *)
+  (** The bound on an open set: [λ(g(W)) ≤ ∫_W |det Dg|]. *)
   Theorem lebesgue_vec_open_le (W : fvec (R := R) n -> HProp) (oW : IsOpenVec W)
     (hW : subset W U)
     : lebesgue_vec n (V ⊓ preimage h W)

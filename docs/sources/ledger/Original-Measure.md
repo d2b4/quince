@@ -126,7 +126,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Measure/MeasurableInverse.v` | original over `Measure/MeasurableLimit` and `MeasurableReal`; the reciprocal of a measurable real function [118] |
 | `theories/Measure/HalfOpenBox.v` | original over `Measure/LebesgueVec` and `LebesgueIntervals`; half-open boxes, measurable, with the product of their sides as measure, as `lebesgue_vec_box` for closed boxes |
 | `theories/Measure/DyadicSteps.v` | original over `Topology/Dyadic`, `Analysis/HalfPow` and `Measure/ExtendedScaling`; dyadic step functions by strict superlevels, below `a`, increasing, with supremum `a` |
-| `theories/Measure/VecOpenSigma.v` | original over `Measure/VecBoxUnique` and `Analysis/OpenVec`; open subsets of `R`ⁿ form a π-system generating its measurable sets, through closed boxes whose complements are open |
+| `theories/Measure/VecOpenSigma.v` | original over `Measure/VecBoxUnique` and `Analysis/OpenVec`; open subsets of `R`ⁿ form a π-system generating its measurable sets, through closed boxes whose complements are open; the statement Tao, *An Introduction to Measure Theory* (2011), Exercise 1.7.19 (iv), p. 195 of the author's preliminary version, read on the rendered page on 2026-11-07, there for two Borel factors `Rᵈ`, `Rᵈ'`, here for `n` factors `R` through cylinders |
 | `theories/Measure/IncreasingLimit.v` | original over `Measure/Integral`, `IntegralLinear` and `ExtendedIncreasing`; the integral of an increasing limit of non-negative integrable functions whose integrals converge [119] |
 
 Notes:

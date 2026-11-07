@@ -14,8 +14,8 @@
     step unfolded.
 
     Original, following Lebl, *Basic Analysis II*, version 6.3, section
-    10.7, the proof of Theorem 10.7.2 (pp. 135–136), which sums the
-    bounds on small rectangles.
+    10.7, the proof of Theorem 10.7.2 (pp. 135–137), which sums the
+    bounds on finitely many small rectangles on p. 137.
 
     Contents:
     1. Sums with one nonzero term

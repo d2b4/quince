@@ -11,8 +11,9 @@
     [step_set] and [step_weight] unfolded.
 
     Original, following Lebl, *Basic Analysis II*, version 6.3, section
-    10.7, the proof of Theorem 10.7.2 (pp. 135–136), there for the
-    Riemann integral of a continuous function over a compact set.
+    10.7, the proof of Theorem 10.7.2 (pp. 135–137), there for a
+    Riemann integrable [f ≥ 0] over a compact rectangle, by an upper
+    sum (p. 137).
 
     Contents:
     1. Indicators of superlevel sets

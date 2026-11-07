@@ -311,10 +311,12 @@ the text and the rendered page: Proposition 10.7.1, `V(A(R)) = |det A|
 V(R)` for a rectangle `R` and linear `A`; Theorem 10.7.2, for `U` open,
 `S ⊂ U` compact and Jordan measurable, `g : U → Rⁿ` one-to-one and `C¹`
 with `J_g` nowhere zero on `S`, and `f` Riemann integrable on `g(S)`:
-`∫_S f(g(x)) |J_g(x)| dx = ∫_{g(S)} f(u) du`. Lebl's proof (pp. 135–136)
+`∫_S f(g(x)) |J_g(x)| dx = ∫_{g(S)} f(u) du`. Lebl's proof (pp. 135–137)
 covers `S` by small rectangles, takes a Lebesgue number, and shows that
 `g` maps each small rectangle `R_j` into a rectangle of volume at most
-`|J_g(x_j)| V(R_j) (1 + 4√n ε)ⁿ`. Lebl's integral is the Riemann
+`|J_g(x_j)| V(R_j) (1 + 4√n ε)ⁿ`; on p. 137 it sums these bounds
+against an upper sum for `f ≥ 0`, lets `ε` go to `0`, and gets `≥` by
+the same bound for `g⁻¹`. Lebl's integral is the Riemann
 integral; Quince's is section 13's `λⁿ`.
 
 **Route.** Lebl's estimate, then measure theory in place of Riemann
@@ -463,8 +465,8 @@ semicontinuous integrands; (b3) steps 6–8, equality, measurable sets
 and functions. Each one batch, in that order.
 
 **Checked against.** Sjamaar, revised 2017 edition, p. 151 (text and
-rendered page); Lebl, *Basic Analysis II*, version 6.3, pp. 134–136
-(text, and the rendered p. 134); the measure-theoretic steps 5–7 are
+rendered page); Lebl, *Basic Analysis II*, version 6.3, pp. 134–137
+(text, and the rendered pp. 134–137, the last three on 2026-11-07); the measure-theoretic steps 5–7 are
 this hint's route, not taken from a text; the statements typechecked at
 `05b6a89`.
 

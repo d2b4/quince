@@ -37,10 +37,10 @@ none overstated, but three cited the wrong page or result.
 
 | Verdict | Files |
 | --- | --- |
-| matches | 21 |
-| differs, says so | 15 |
-| overstated, reworded | 19 |
-| wrong result or page | 4 |
+| matches | 23 |
+| differs, says so | 16 |
+| overstated, reworded | 20 |
+| wrong result or page | 7 |
 | source unread | 0 |
 
 ## Timing
@@ -110,7 +110,14 @@ time to get and read it.
 | `theories/Differential/DiffeoCube.v` | overstated, reworded | Lebl, the same, proof of 10.7.2, pp. 135–136, rendered 2026-11-07 | called its bound Lebl's cube estimate; Lebl bounds `‖g'(x)⁻¹ g'(y) - I‖ < ε` and gets `(1 + 4√n ε)ⁿ` on a rectangle, `cube_image_le` bounds the entries of `B · Dg y - I` by `η` and gets `(1 + η n)ⁿ` on a cube about the point. Header, docstring, ledger notes 116 and 118 and map row (b1) now say so |
 | `theories/Differential/DiffeoGrid.v` | differs, says so | the same | follows the proof, and names the grid levels for Lebl's cover and Lebesgue measure for the Riemann integral |
 | `theories/Differential/DiffeoGood.v` | differs, says so | the same | names continuity at each point for Lebl's uniform continuity on a compact set |
-| `theories/Differential/DiffeoCells.v` | matches | the same | cites the proof's summing of the bounds on small rectangles, which it does, by countable subadditivity |
-| `theories/Differential/DiffeoOpen.v` | differs, says so | the same | an inequality for open `W ⊆ U` and Lebesgue measure, naming Lebl's Riemann integral over a compact set |
+| `theories/Differential/DiffeoCells.v` | wrong result or page | the same, and p. 137, rendered 2026-11-07 | cited pp. 135–136 for the proof's summing of the bounds on small rectangles, which is on p. 137; batch 7 marked it matches before p. 137 was read. Header, map row (b2b) and hint now cite pp. 135–137 |
+| `theories/Differential/DiffeoOpen.v` | wrong result or page | the same, and p. 137, rendered 2026-11-07 | an inequality for open `W ⊆ U` and Lebesgue measure; Lebl's inequality, for a compact rectangle, is on p. 137, outside the cited pp. 135–136, and two docstrings called the bound Lebl's. Header, docstrings and map row (b2b) corrected; batch 7 had marked it differs, says so |
 | `theories/Measure/HalfOpenBox.v` | matches | none | cites no work |
 | `theories/Analysis/ContinuityDet.v` | matches | none | cites no work |
+| `theories/Differential/DiffeoLsc.v` | wrong result or page | Lebl, the same, proof of 10.7.2, pp. 135–137, rendered 2026-11-07 | said Lebl's proof is for a continuous function; Lebl's `f` is Riemann integrable, reduced to `f ≥ 0` on pp. 136–137 and bounded by an upper sum on p. 137, outside the cited pp. 135–136. Header and map row (b2c) corrected |
+| `theories/Differential/DetMeasurable.v` | matches | none | cites no work |
+| `theories/Measure/DyadicSteps.v` | matches | none | cites no work |
+| `theories/Differential/DiffeoOpenEq.v` | matches | Sjamaar, the same, B.9, p. 151; Lebl, the same, 10.7.2, p. 134, and its last step, p. 137 | cites both as the theorem it follows, states its own case, open `W`, and names that the inverse is Sjamaar's hypothesis and Lebl's conclusion |
+| `theories/Differential/DiffeoMeasurableEq.v` | differs, says so | Sjamaar, the same, B.9, p. 151 | measurable `E ⊆ U` for B.9's integrable functions, named |
+| `theories/Differential/DiffeoIntegral.v` | differs, says so | the same | quotes B.9 and names `f` read on `V` through `1_V` and the integrability shown equivalent; `integral_diffeo` asks no integrability, by the library's `integral` |
+| `theories/Measure/VecOpenSigma.v` | overstated, reworded | Tao, *An Introduction to Measure Theory* (2011), Exercise 1.7.19 (iv), p. 195 of the author's preliminary version (<https://terrytao.files.wordpress.com/2012/12/gsm-126-tao5-measure-book.pdf>, PDF page = printed page + 16), rendered 2026-11-07 | cited the exercise for the statement, unnamed that Tao's is two Borel factors `Rᵈ`, `Rᵈ'` and this `n` factors `R` through cylinders, with no page. Header and ledger row now say so. `VecGrid` and `VecBoxUnique` cite the same exercise and are unswept |
