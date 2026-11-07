@@ -175,18 +175,12 @@ converge by 11.74 and the right by monotone convergence. 11.86
 (p. 376) extends `f ↦ f̂` from the dense `L¹ ∩ L²` to a bounded
 operator on `L²(R)` (Axler's Exercise 14 in section 6C), an isometry.
 
-**Route.**
+**Route.** (b1) is present (`Fourier/Plancherel`, 2026-11-06), by a route that needs neither the
+case `f̂ ∈ L¹` nor `f ∗ φ_e → f` in `L²`: `∫ |f̂|² G(e t) dt = ∫ f conj (f ∗ K_e)` by
+`fourier_multiplication` and `fourier_gauss_damped` (`plancherel_damped`), the right side tends to
+`∫ |f|²` by Fubini and `L²` continuity of translation (`pairing_cv`), and the left increases to
+`∫ |f̂|²` by monotone convergence (`damped_increasing_limit`). What is left is (b2):
 
-1. The case `f̂ ∈ L¹`: Axler's computation, with (a)'s
-   `fourier_inversion_at`, `fourier_multiplication`, reflection and
-   conjugation; in parts, `C_norm_sq`.
-2. Smoothing by the Gaussian in place of `P_y`:
-   `(f ∗ φ_e)^ = f̂ · e^{−πe²t²}` (`fourier_gauss_smooth`, from
-   `fourier_multiplication` at a translate of `φ_e`), which is in `L¹`
-   because `f̂` is bounded. `f ∗ φ_e → f` in `L²` as 11.74 at `p = 2`:
-   Cauchy–Schwarz against the probability `φ_e(t) dt`, then
-   `lp_translate_small`. The right side increases to `‖f̂‖²` by
-   monotone convergence, since `e^{−πe²t²}` increases as `e` falls.
 3. Complex `L²` as pairs of real classes: `L2C` with
    `l2c_inner u v = ⟨Re u, Re v⟩ + ⟨Im u, Im v⟩`, the real part of the
    complex inner product.
@@ -208,22 +202,6 @@ Definition l2c_of (g : R -> C) (r : IsLp lebesgue 2 (fun x => Re (g x)))
 Definition l2c_inner (u v : L2C) : R
   := l2_qinner lebesgue (fst u) (fst v) + l2_qinner lebesgue (snd u) (snd v).
 
-(* with (f : R -> C) `{!IsCIntegrable lebesgue f}
-   (r : IsLp lebesgue 2 (fun x => Re (f x))) (i : IsLp lebesgue 2 (fun x => Im (f x))) *)
-Lemma fourier_gauss_smooth (e t : R) (he : 0 < e)
-  : fourier_transform (gauss_smooth f e) t = fourier_transform f t * C_of_R (gaussian (e * t)).
-Lemma gauss_approx_l2
-  : Un_cv (fun n => integral lebesgue
-             (fun x => C_norm_sq (gauss_smooth f (/ INR (S n)) x - f x))) 0.
-Lemma plancherel_inverse_case `{!IsCIntegrable lebesgue (fourier_transform f)}
-  : integral lebesgue (fun t => C_norm_sq (fourier_transform f t))
-    = integral lebesgue (fun x => C_norm_sq (f x)).
-Theorem plancherel_re : IsLp lebesgue 2 (fun t => Re (fourier_transform f t)).
-Theorem plancherel_im : IsLp lebesgue 2 (fun t => Im (fourier_transform f t)).
-Theorem plancherel
-  : integral lebesgue (fun t => C_norm_sq (fourier_transform f t))
-    = integral lebesgue (fun x => C_norm_sq (f x)).
-
 Theorem l1_l2_dense (u : L2C) (eps : R) (he : 0 < eps)
   : merely {g : R -> C & {_ : IsCIntegrable lebesgue g &
       {r : IsLp lebesgue 2 (fun x => Re (g x)) & {i : IsLp lebesgue 2 (fun x => Im (g x)) &
@@ -234,7 +212,8 @@ Theorem fourier_l2
       (forall (g : R -> C) (c : IsCIntegrable lebesgue g)
               (r : IsLp lebesgue 2 (fun x => Re (g x))) (i : IsLp lebesgue 2 (fun x => Im (g x))),
          F2 (l2c_of g r i)
-         = l2c_of (fourier_transform g) (plancherel_re g r i) (plancherel_im g r i))}.
+         = l2c_of (fourier_transform g) (plancherel_re g (I := c) (r := r) (i := i))
+             (plancherel_im g (I := c) (r := r) (i := i)))}.
 ```
 
 **Already in Quince.**
@@ -242,10 +221,8 @@ Theorem fourier_l2
 - `L2Hilbert.l2_qinner`, `isinnerproduct_l2`, `ishilbert_l2`,
   `l2_inner_dist`, and its `plus_l2` and `neg_l2` instances;
   `LpSpace.lp_class`, `Build_LpFun`.
-- `Holder.holder`, `L2Inner.islp_rind` for step 4;
-  `Measure/Integral`'s monotone convergence for step 2.
-- (a)'s `fourier_inversion_at`, `fourier_multiplication`,
-  `integral_reflect`, `gauss_smooth`, `lp_translate_small`.
+- `Holder.holder`, `L2Inner.islp_rind` for step 4.
+- (b1)'s `plancherel_re`, `plancherel_im`, `plancherel` (each with the implicit `I`, `r`, `i`).
 
 **Obstacles.**
 
@@ -262,8 +239,6 @@ Theorem fourier_l2
   `ae_eq`.
 - Axler's 11.87 (unitarity, `F⁴ = I`) is outside the row.
 
-**Split.** (b1) Plancherel on `L¹ ∩ L²`, steps 1–2; (b2) the extension,
-steps 3–5, with the Topology lemma. Two batches, after (a4a).
-
-**Checked against.** Axler, 11.82–11.87, pp. 375–377 (text; p. 375
-rendered); the statements typechecked at `05b6a89`.
+**Checked against.** Axler, 11.82–11.87, pp. 375–377 (rendered, 2026-11-06); (b2)'s statements
+typechecked at `05b6a89`, and `fourier_l2`'s reference to `plancherel_re` restated by hand after
+(b1), not yet retypechecked.

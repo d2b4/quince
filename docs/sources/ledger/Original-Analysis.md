@@ -413,6 +413,12 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Fourier/Inversion.v` | original over `Fourier/GaussApprox`; Mathlib's `Analysis.Fourier.Inversion` for the statement at a continuity point; Axler (2020), 11.76, states the almost-everywhere form, in `Fourier/InversionAE` |
 | `theories/Fourier/GaussL1.v` | original over `Fourier/GaussApprox`, `Measure/Fubini` and `Measure/TranslateContinuous`, following Axler (2020), 11.74, with the Gaussian in place of the Poisson kernel |
 | `theories/Fourier/InversionAE.v` | original over `Fourier/GaussL1`, `Fourier/Inversion` and `Measure/L1Subsequence`, following Axler (2020), 11.76 and 11.80, with the Gaussian in place of the Poisson kernel |
+| `theories/Fourier/TranslatePairing.v` | original over `Measure/LpTranslate`, `Measure/TranslateContinuous`, `Measure/L2Inner`, following the role of Axler (2020), 11.74 at `p = 2` in 11.82 |
+| `theories/Fourier/GaussPlane.v` | original over `Fourier/TranslatePairing`, `Measure/Fubini`, `Fourier/GaussL1`; the Fubini step of `Fourier/GaussL2` |
+| `theories/Fourier/GaussL2.v` | original over `Fourier/GaussPlane`, `Fourier/GaussL1`, `Measure/DominatedConvergence`, following the role of Axler (2020), 11.74 at `p = 2` in 11.82, with the Gaussian in place of the Poisson kernel and the pairing in place of the norm of the smoothing |
+| `theories/Fourier/PlancherelDamped.v` | original over `Fourier/GaussKernel`, `Fourier/Multiplication`; the first step of `Fourier/Plancherel` |
+| `theories/Fourier/PlancherelLimit.v` | original over `Fourier/PlancherelDamped`, `Fourier/GaussL2`, `Fourier/Inversion`; the second step of `Fourier/Plancherel` |
+| `theories/Fourier/Plancherel.v` | original over `Fourier/PlancherelLimit`, `Measure/IncreasingLimit`; Axler (2020), 11.82 (p. 375), for the statement; his proof takes the case `f̂ ∈ L¹` by inversion first, and this one needs no case |
 | `theories/Complex/CPsIdentity.v` | original over `Complex/CPowerDerivative`, `CAnalyticDeriv`; the coefficient case of Beck 8.2.1's proof, one coefficient at a time, and uniqueness of the coefficients |
 | `theories/Complex/CLiouville.v` | original over `Complex/CCoefficient`, `CAnalytic`, `CPsIdentity`; Beck 5.3.4, through the coefficients instead of `f'` |
 | `theories/Analysis/IntegralPositive.v` | original over `Analysis/IntegralLinear`, `IntegralAdditive`; a continuous nonnegative function with integral zero vanishes |

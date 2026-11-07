@@ -317,6 +317,18 @@ one section by these rules ([reviewing.md](reviewing.md)).
   use, as `Fourier/GaussL1`'s `integrable_sheared_gen` does. `integrable_lift` dilates by `-1`
   twice; relevelling through `integrable_translate 0` did not help. The same file has
   `integral_relevel`, used with `^`, and `Un_cv_relevel` (2026-11-06).
+- `integral_relevel` wants measurability strictly above both of its integrals, and `integrable_lift`
+  only lowers, so relevelling an integral needs a hypothesis from higher up than the integrals
+  around it. If two facts disagree only inside an integrand, do not relevel: leave the inner term
+  abstract in the lemma (`S` in `Fourier/GaussL2`'s `pairing_cv`, `SR`, `SI` in
+  `Fourier/PlancherelLimit`'s `plancherel_damped_abs`), so that the outer integral's levels do not
+  meet the inner term's, and join two inner instances through a common form (two uses of
+  `smooth_re_average`, one with `^`). `Fourier/GaussL2`'s `choice_lift` frees a `HasTrChoice` from
+  the binder's level when `choice_relevel` is too tight (2026-11-06).
+- To find the clash in "has type T while expected T": compile a truncated copy to a `pose proof` of
+  the term, with `Set Printing Universes`, `Show` and `Show Universes`; merge the two statements'
+  levels position by position, one pair at a time, over the printed constraints, until a strict
+  cycle appears. The pair that closes it names the instance to leave abstract (2026-11-06).
 
 - Two `integral (lebesgue_vec n)` that print alike, "Unable to unify", from
   `integral_diffeo` and `integral_lebesgue_vec_permute`: one has
