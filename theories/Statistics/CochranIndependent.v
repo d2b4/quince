@@ -15,7 +15,8 @@
     This is the step (d3e1) of the route of docs/hints/22-statistics.md
     to Gentle, *Theory of Statistics* (the author's PDF ©2000–2025),
     Theorem 5.13, p. 432; the laws [χ²_{rᵢ}(μᵀAᵢμ)] and the converse
-    are later rows.
+    are later rows. Gentle's [Y] is any vector with the law [N_d(μ, I_d)];
+    here it is [μ + Z], and the general [Y] is map row (d3e4).
 
     Original.
 

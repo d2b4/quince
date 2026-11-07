@@ -37,9 +37,9 @@ none overstated, but three cited the wrong page or result.
 
 | Verdict | Files |
 | --- | --- |
-| matches | 118 |
-| differs, says so | 74 |
-| overstated, reworded | 28 |
+| matches | 128 |
+| differs, says so | 84 |
+| overstated, reworded | 29 |
 | wrong result or page | 15 |
 | source unread | 3 |
 
@@ -133,6 +133,26 @@ Batch 24:
   `ν/(ν - 2)`, the F law's mean and variance, the noncentral χ² variance
   `2(ν + 2λ)`, the Wishart, noncentral t and noncentral F densities;
   section 22, The normal family (d3a), (d4b) and (d4c).
+
+Gentle, *Theory of Statistics* (author's PDF, © 2000–2025), and Durrett,
+*Probability: Theory and Examples*, 5th edition (version of January 11,
+2019) (batch 25):
+
+- Gentle, p. 24, Theorem 1.11: `X₁, …, X_k` are independent iff
+  `σ(X₁), …, σ(X_k)` are; section 22, The normal family (d3d2).
+- the same, p. 24, Definition 1.19: exchangeable random variables, whose
+  joint law is unchanged by permuting them; section 22, The normal family
+  (d2a).
+- the same, p. 60, (1.132): the characteristic function of a sum of `n`
+  independent copies of `X` is `φ_X(t)ⁿ`; section 22, The normal family
+  (d1).
+- the same, p. 186: the matrix normal `MN_{n×m}(M, Ψ, Σ)`, its density,
+  and `V(vec X) = Ψ ⊗ Σ`; section 22, The normal family (d2b2).
+- Durrett, p. 46, Theorem 2.1.6: Dynkin's π–λ theorem; section 22, The
+  normal family (d3d2).
+- the same, p. 47, Theorem 2.1.8: `X₁, …, X_n` are independent when
+  `P(X₁ ≤ x₁, …, X_n ≤ x_n) = Π P(Xᵢ ≤ xᵢ)` for all `xᵢ ∈ (-∞, ∞]`;
+  section 22, The normal family (d3d2).
 
 ## Files
 
@@ -376,3 +396,24 @@ Batch 24:
 | `theories/Statistics/Cochran.v` | matches | Gentle, *Theory of Statistics* (author's PDF, © 2000–2025), Theorems 5.10 and 5.11, printed pp. 430–432, rendered 2026-11-07 | all three directions of 5.11 for symmetric `Aᵢ`, and 5.10 as its case `M = I`; the proof without diagonalising named |
 | `theories/Probability/NormalAffine.v` | matches | none | cites no work; "the textbook fact" |
 | `theories/Statistics/NormalSum.v` | overstated, reworded | Gentle, *Theory of Statistics* (author's PDF, © 2000–2025), Table 1.1, printed p. 59, rendered 2026-11-07 | cited the table "for the statement", "there by characteristic functions or convolution"; the table lists `k` independent normals with a normal sum, without proof, and the file proves two summands with equal distribution functions; header, ledger row and note 189, and map row (c) reworded; the remainder is map row (c2) |
+| `theories/Statistics/CharFnAffine.v` | differs, says so | Gentle, *Theory of Statistics* (author's PDF, © 2000–2025), (1.132)–(1.133), printed p. 60, rendered 2026-11-07 (batch 25) | (1.133) in one dimension, named in the header; the ledger row said "Gentle's (1.133)" and now says the one-dimensional case; the case of `R^d` is map row (d1b) |
+| `theories/Statistics/GaussianLinear.v` | overstated, reworded | the same, and Table 1.1, p. 59 | map row (d1) and the ledger row said the forms "are" `N(m, Σ aₖ²)`; `linear_form_normal` gives the distribution function, for `s > 0`; header, ledger row, note 191 and map row reworded; the law and `s = 0` are map row (d1b) |
+| `theories/Statistics/ProductDensity.v` | matches | the same, Theorem 1.12, (1.31), printed p. 24, rendered | product densities and their box integrals, a step towards (1.31), cited as such |
+| `theories/Statistics/JointDensity.v` | differs, says so | the same | the direction from independence, for `n` variables where Gentle has two, named; the ledger row now says so; the converse is map row (d2a2) |
+| `theories/Statistics/GaussianVector.v` | matches | the same, section 2.9.1, printed p. 186, rendered | the density of `A Z + μ`, which MultivariateNormal puts in Gentle's form, as the header says |
+| `theories/Statistics/MultivariateNormal.v` | differs, says so | the same | Gentle's density for `Σ = A Aᵀ`, named; that every `Σ ≻ 0` has that form, now pointed to in the header and note 195, is map row (d2b3) |
+| `theories/Statistics/NoncentralChiSquared.v` | differs, says so | the same, Table A.3, printed p. 841, and Theorem 5.13, p. 432, rendered | the table gives `χ²_ν(λ)` by its density; the file defines it as the law of `\|Y\|²` for natural `r`; that, and the density and variance not proved, now named in the header, ledger row and note 196; the remainder is map row (d3a2) |
+| `theories/LinearAlgebra/RankSum.v` | matches | the same, the remark after Theorem 5.12, printed p. 432, rendered | a step of the partial converse, its proof the file's own, as the header says |
+| `theories/Statistics/CochranRank.v` | differs, says so | the same | the partial converse with `A = I`, named; the ledger row now says so; an idempotent `A` is map row (d3b2) |
+| `theories/LinearAlgebra/RankConj.v` | matches | none | cites no work |
+| `theories/Statistics/CochranBasis.v` | matches | the same, Theorem 5.13, printed p. 432 | a common eigenbasis for the hint's route, cited as such |
+| `theories/Probability/IndependentLaw.v` | matches | none | cites no work |
+| `theories/Statistics/GaussianOrthogonal.v` | matches | the same | a step of the hint's route to Theorem 5.13, cited as such |
+| `theories/Probability/IndependentGenerated.v` | differs, says so | Durrett, *Probability: Theory and Examples*, 5th edition (version of January 11, 2019), Lemma 2.1.5 and Theorem 2.1.7, printed pp. 45–46, rendered 2026-11-07 | Theorem 2.1.7 for a sequence of π-systems; each holding `⊤` is assumed where Durrett's proof adds it by Lemma 2.1.5, which the header called "added as there"; now named in the header and note 201; map row (d3d2b) |
+| `theories/Probability/FibreSelection.v` | matches | none | cites no work |
+| `theories/Probability/IndependentGroup.v` | differs, says so | the same, Theorems 2.1.9 and 2.1.10, printed p. 47, rendered | 2.1.9 only for blocks of one independent sequence of real variables, and 2.1.10's `fᵢ` as functions of masked vectors in `R^n`; now named in the header, the ledger row and note 203; any independent σ-algebras is map row (d3d2b) |
+| `theories/Statistics/CochranIndependent.v` | differs, says so | Gentle, *Theory of Statistics* (author's PDF, © 2000–2025), Theorem 5.13, printed p. 432, rendered 2026-11-07 | the independence half of the forward direction, cited as a step, for `Y = μ + Z` where Gentle's `Y` is any `N_d(μ, I_d)` vector; that now named in the header, ledger row and note 204; map row (d3e4) |
+| `theories/Probability/IndependentReindex.v` | matches | none | cites no work |
+| `theories/Statistics/CochranLaw.v` | differs, says so | the same | the laws, cited as a step, for `Y = μ + Z`; now named in the header, ledger row and note 206; map row (d3e4) |
+| `theories/Statistics/NoncentralMean.v` | matches | the same, Table A.3, printed p. 841 | the mean `r + λ` for the file's `χ²_r(λ)`, natural `r`, the difference recorded on NoncentralChiSquared |
+| `theories/Statistics/CochranConverse.v` | differs, says so | the same, Theorem 5.13 | the converse without independence or symmetry, for `Y = μ + Z`; that now named in the header, ledger row and note 208; map row (d3e4) |

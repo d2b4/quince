@@ -20,7 +20,11 @@
     Original, following Durrett, *Probability: Theory and Examples*,
     5th edition (version of January 11, 2019), Theorems 2.1.9 and 2.1.10
     and their proofs (p. 47): the π-system of intersections over a
-    block, then measurable functions of the blocks. This is the grouping
+    block, then measurable functions of the blocks. Theorem 2.1.9 is
+    proved here only for the σ-algebras of blocks of one independent
+    sequence of real variables, not for any independent σ-algebras
+    [F_{i,j}] (map row (d3d2b)), and 2.1.10's [fᵢ] on [R^{m(i)}] are
+    measurable functions of masked vectors in [R^n]. This is the grouping
     step of the route of docs/hints/22-statistics.md to Cochran's
     theorem.
 

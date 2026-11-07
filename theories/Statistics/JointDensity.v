@@ -17,7 +17,7 @@
     ©2000–2025), Theorem 1.12, (1.31), p. 24, which states for two
     variables that independence is equivalent to the joint density
     factoring; this file proves the direction from independence, for
-    [n] variables.
+    [n] variables. The converse is map row (d2a2).
 
     Contents:
     1. Random vectors

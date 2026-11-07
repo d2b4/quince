@@ -17,7 +17,8 @@
 
     Original; following Gentle, *Theory of Statistics* (the author's PDF
     ©2000–2025), section 2.9.1, p. 186, where [N_d(μ, Σ)] is given by
-    this density for [Σ ≻ 0].
+    this density for [Σ ≻ 0]. Here [Σ] is [A Aᵀ] for an invertible [A];
+    that every [Σ ≻ 0] has that form is map row (d2b3).
 
     Contents:
     1. The covariance [A Aᵀ] and the density of [N_d(μ, Σ)]

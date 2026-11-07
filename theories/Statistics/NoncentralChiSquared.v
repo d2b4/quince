@@ -15,7 +15,10 @@
     Original; following Gentle, *Theory of Statistics* (the author's PDF
     ©2000–2025), Table A.3, p. 841, which gives [χ²_ν(λ)] by its density,
     with mean [ν + λ], so that [λ] is the sum of the squared means; and
-    Theorem 5.13, p. 432, whose quadratic forms have these laws.
+    Theorem 5.13, p. 432, whose quadratic forms have these laws. The law
+    is defined here, for natural [r], as that of [|Y|²]; the table's
+    density, its real [ν] and its variance [2(ν + 2λ)] are not proved,
+    and are map row (d3a2).
 
     Contents:
     1. The law [χ²_r(λ)]

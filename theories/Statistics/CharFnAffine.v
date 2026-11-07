@@ -8,7 +8,8 @@
 
     Original; following Gentle, *Theory of Statistics* (the author's PDF
     ©2000–2025), (1.133), p. 60, [φ_Y(t) = e^{i bᵀ t} φ_X(A t)] for
-    [Y = Aᵀ X + b], here in one dimension.
+    [Y = Aᵀ X + b], here in one dimension; the case of [R^d] is map
+    row (d1b).
 
     Contents:
     1. Scaling

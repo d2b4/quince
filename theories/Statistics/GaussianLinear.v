@@ -1,7 +1,7 @@
 (** Linear forms of independent standard normals are normal
     ([linear_form_normal]): if [Z₀, Z₁, …] are independent with law
     [N(0, 1)], then [m + Σ_{k<n} aₖ Zₖ] has the distribution function of
-    [N(m, s²)] for [s² = Σ_{k<n} aₖ²]. This is the one-dimensional face
+    [N(m, s²)] for [s² = Σ_{k<n} aₖ²] with [s > 0]. This is the one-dimensional face
     of the multivariate normal [μ + A Z]: each coordinate, and each
     linear combination of coordinates, is such a form.
 
@@ -16,7 +16,9 @@
     Lévy's uniqueness theorem gives the distribution functions.
 
     Original; following Gentle, *Theory of Statistics* (the author's PDF
-    ©2000–2025), (1.132)–(1.133), p. 60, and Table 1.1, p. 59.
+    ©2000–2025), (1.132)–(1.133), p. 60, and Table 1.1, p. 59. The
+    conclusion is the distribution function, for [s > 0]; the law itself
+    and the point mass at [m] when [s = 0] are map row (d1b).
 
     Contents:
     1. Linear forms

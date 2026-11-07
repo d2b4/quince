@@ -15,7 +15,10 @@
     Original, following Durrett, *Probability: Theory and Examples*,
     5th edition (version of January 11, 2019), Theorem 2.1.7 and its
     proof (p. 46): independent π-systems generate independent
-    σ-algebras, one index at a time, with [⊤] added as there.
+    σ-algebras, one index at a time. Here the π-systems form a sequence,
+    where Durrett has [n] of them, and each is assumed to hold [⊤],
+    which Durrett's proof adds by his Lemma 2.1.5; dropping that
+    hypothesis is map row (d3d2b).
 
     Contents:
     1. Mixed families

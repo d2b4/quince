@@ -12,8 +12,10 @@
     gives Gentle's "if and only if".
 
     Original, following Gentle, *Theory of Statistics* (the author's PDF
-    ©2000–2025), Theorem 5.13, p. 432, for the statement. This is the
-    step (d3e3) of the route of docs/hints/22-statistics.md.
+    ©2000–2025), Theorem 5.13, p. 432, for the statement, with [Y = μ + Z]
+    where Gentle's [Y] is any vector with the law [N_d(μ, I_d)] (map row
+    (d3e4)). This is the step (d3e3) of the route of
+    docs/hints/22-statistics.md.
 
     Contents:
     1. Sums of quadratic forms

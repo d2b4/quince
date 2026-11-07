@@ -11,7 +11,8 @@
 
     Original; following Gentle, *Theory of Statistics* (the author's PDF
     ©2000–2025), the remark after Theorem 5.12, p. 432: "properties (a)
-    and (d) imply the other properties", here with [A = I]. Gentle gives
+    and (d) imply the other properties", here with [A = I] (an
+    idempotent [A] is map row (d3b2)). Gentle gives
     no proof; the route is this file's and RankSum's.
 
     Contents:
