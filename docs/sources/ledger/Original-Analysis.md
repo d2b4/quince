@@ -340,6 +340,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Differential/FDeriv.v` | original over `Functional/BoundedLinear`, `NormedInstances`, `Analysis/Sequences`; Wang, *Banach Calculus* (dated 2012-04-26), section 2.1, p. 4, and 2.1.1, p. 4, for the statements; Mathlib's `HasFDerivAt` and Coquelicot's `filterdiff` for the shape (no text adapted) |
 | `theories/Differential/FDerivChain.v` | original over `Differential/FDeriv`, following `Analysis/VecChainRule`; Wang (2012), section 2.1, p. 4, and 2.1.4, p. 5, for the statements |
 | `theories/Differential/FDerivEuclid.v` | original over `Differential/FDerivChain`, `Analysis/FrechetDerivative`, `VectorBounds`, `Sqrt`, `Topology/InnerNorm` |
+| `theories/Differential/FDerivBilinear.v` | original over `Differential/FDerivChain`, `Functional/ProductNorm`, `Algebra/Bilinear`; Wang (2012), 2.1.2, p. 5, for the statement |
 | `theories/Complex/CLimit.v` | original over `Analysis/ComplexModulus`, the shape of `Analysis/FunctionLimits`; Beck 2.1.6, 2.1.11 |
 | `theories/Complex/CLimitAlgebra.v` | original over `Complex/CLimit`, the shape of `Analysis/FunctionLimits`; Beck 2.1.6; products and reciprocals, split from `Complex/CLimit` (S25-3) |
 | `theories/Complex/CDerivative.v` | original over `Complex/CLimit`, `CLimitAlgebra`; Beck 2.2.1, 2.2.5; the chain rule by a continuous slope |
@@ -446,6 +447,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Functional/OperatorNorm.v` | original over `Functional/BoundedLinear`, `Reals/Completeness`, `LinearAlgebra/TraceBounds`; Axler (2020), 6.43 (p. 167), for the statement; Mathlib's `opNorm` for the shape (no text adapted) |
 | `theories/Functional/BoundedLinearSpace.v` | original over `Functional/OperatorNorm`, `LinearAlgebra/LinearMap`; Axler (2020), 6.46 (p. 168), for the statement |
 | `theories/Functional/BoundedLinearComplete.v` | original over `Functional/BoundedLinearSpace`, `Topology/CompleteMetric`; Axler (2020), 6.47 (pp. 168-169), for the statement and the route |
+| `theories/Functional/ProductNorm.v` | original over `Functional/BoundedLinear`, `Algebra/ProductModule`; Mathlib's product norm for the choice of the max norm (no text adapted) |
 
 Notes:
 

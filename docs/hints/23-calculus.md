@@ -88,6 +88,18 @@ it `#[local] Existing Instance`. Wang's definition is on an open `U`, and these
 maps are total; `fderiv_local` is the bridge. Wang's section 2 assumes Banach
 spaces, and nothing here needs completeness.
 
+(a2) landed 2026-11-06 in `Algebra/ProductModule`, `Functional/ProductNorm` and
+`Differential/FDerivBilinear`, with these departures. `Algebra/ProductRing`'s
+`plus_prod`, `zero_prod` and `neg_prod` ask only for the operations, so no
+`plus_biprod` was added and the obstacle below about two instances does not
+arise: the new instances are `scalar_prod`, `isleftmodule_prod` and
+`isnormedmodule_prod`, the last over any absolute value. `fderiv_mult_bilinear`
+takes a separate domain `D` and any `B : E -> F -> G`, and its proof is the chain
+rule on `fderiv_pair` and `fderiv_bilinear`. `Algebra/Bilinear`'s
+`isbilinear_mult` and `ismodulehom_bilinear_r`, `_l` already existed. Added:
+`isboundedlinear_fst`, `_snd`, `_pair`, `isboundedlinear_bilinear_r`, `_l`,
+`fderiv_square`.
+
 **Statements.** C.-L. Wang, *Banach Calculus*, lecture notes, National
 Taiwan University (dated 2012-04-26), section 2.1, pp. 4–5, read in the
 author's PDF:
