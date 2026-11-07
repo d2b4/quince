@@ -2,7 +2,8 @@
     expression ([nexpr]) is built from variables, constants, [+] and
     [×]; its polynomial ([nx_poly]) is a list of monomials, each a
     list of variables, a constant [k] being [k] empty monomials. Sorting
-    each monomial and then the list ([nx_norm]) keeps the value
+    each monomial by [csort_nat] and then the list by [mono_leb], both
+    from Combinatorics/MonomialSort.v, ([nx_norm]) keeps the value
     ([nx_norm_den]), so expressions with equal normal forms are equal
     ([nx_norm_sound]). The tactic [nat_norm] proves a goal [a = b] in
     [nat] this way: it collects the atoms of [a] and [b] (the subterms
@@ -20,7 +21,8 @@
     neither Stdlib's [ring] nor Coq-HoTT's [Classes] tactics, and
     [Algebra/CRingNormal]'s [cring_paths], built the same way on
     [Numbers/Monomial], needs negatives and sits in layers that
-    [Combinatorics/] and [Logic/] cannot import.
+    [Combinatorics/] and [Logic/] cannot import. Both sort monomials
+    by Combinatorics/MonomialSort.v.
 
     Contents:
     1. Expressions
@@ -34,6 +36,7 @@
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Hierarchy Require Import List.
+From Quince.Combinatorics Require Import MonomialSort.
 
 Local Open Scope nat_scope.
 Local Open Scope list_scope.
@@ -136,42 +139,19 @@ Qed.
 
 (** * 3. Sorting *)
 
-Fixpoint nx_leb (a b : nat) : Bool
-  := match a, b with
-     | 0, _ => true
-     | S _, 0 => false
-     | S a, S b => nx_leb a b
-     end.
-
-(** Lexicographic order on sorted monomials. *)
-Fixpoint nxm_leb (m m' : list nat) : Bool
-  := match m, m' with
-     | nil, _ => true
-     | _ :: _, nil => false
-     | i :: m, j :: m' =>
-         if nx_leb i j then (if nx_leb j i then nxm_leb m m' else true) else false
-     end.
-
-Fixpoint nxm_ins (i : nat) (m : list nat) : list nat
-  := match m with
-     | nil => [i]
-     | j :: m' => if nx_leb i j then i :: m else j :: nxm_ins i m'
-     end.
-
-Fixpoint nxm_sort (m : list nat) : list nat
-  := match m with nil => nil | i :: m => nxm_ins i (nxm_sort m) end.
-
+(** A monomial is sorted by [csort_nat]; the list of monomials by
+    insertion, ordered by [mono_leb]. *)
 Fixpoint nxp_ins (m : list nat) (p : list (list nat)) : list (list nat)
   := match p with
      | nil => [m]
-     | m' :: p' => if nxm_leb m m' then m :: p else m' :: nxp_ins m p'
+     | m' :: p' => if mono_leb m m' then m :: p else m' :: nxp_ins m p'
      end.
 
 Fixpoint nxp_sort (p : list (list nat)) : list (list nat)
   := match p with nil => nil | m :: p => nxp_ins m (nxp_sort p) end.
 
 Definition nx_norm (e : nexpr) : list (list nat)
-  := nxp_sort (list_map nxm_sort (nx_poly e)).
+  := nxp_sort (list_map csort_nat (nx_poly e)).
 
 (** [y·x + x·x + 1] and [1 + x·x + x·y] have one normal form. *)
 Example nx_norm_commute
@@ -186,14 +166,14 @@ Example nx_norm_value
   := idpath.
 
 Lemma nxm_den_ins (ρ : nat -> nat) (i : nat) (m : list nat)
-  : nxm_den ρ (nxm_ins i m) = ρ i * nxm_den ρ m.
+  : nxm_den ρ (cinsert_nat i m) = ρ i * nxm_den ρ m.
 Proof.
   induction m as [|j m IH]; cbn; [reflexivity |].
-  destruct (nx_leb i j); cbn; [reflexivity |].
+  destruct (cnat_leb i j); cbn; [reflexivity |].
   rewrite IH, !nat_mul_assoc, (nat_mul_comm (ρ j)). reflexivity.
 Qed.
 
-Lemma nxm_den_sort (ρ : nat -> nat) (m : list nat) : nxm_den ρ (nxm_sort m) = nxm_den ρ m.
+Lemma nxm_den_sort (ρ : nat -> nat) (m : list nat) : nxm_den ρ (csort_nat m) = nxm_den ρ m.
 Proof.
   induction m as [|i m IH]; cbn; [reflexivity |].
   rewrite nxm_den_ins, IH. reflexivity.
@@ -203,7 +183,7 @@ Lemma nxp_den_ins (ρ : nat -> nat) (m : list nat) (p : list (list nat))
   : nxp_den ρ (nxp_ins m p) = nxm_den ρ m + nxp_den ρ p.
 Proof.
   induction p as [|m' p IH]; cbn; [reflexivity |].
-  destruct (nxm_leb m m'); cbn; [reflexivity |].
+  destruct (mono_leb m m'); cbn; [reflexivity |].
   rewrite IH, !nat_add_assoc, (nat_add_comm (nxm_den ρ m')). reflexivity.
 Qed.
 
@@ -215,7 +195,7 @@ Proof.
 Qed.
 
 Lemma nxp_den_map_sort (ρ : nat -> nat) (p : list (list nat))
-  : nxp_den ρ (list_map nxm_sort p) = nxp_den ρ p.
+  : nxp_den ρ (list_map csort_nat p) = nxp_den ρ p.
 Proof.
   induction p as [|m p IH]; cbn; [reflexivity |].
   rewrite nxm_den_sort, IH. reflexivity.

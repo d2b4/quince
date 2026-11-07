@@ -122,7 +122,7 @@ Coq-HoTT `Basics`, `Types`, `Truncations`, `HIT`, `Colimits`,
 | Lists: induction, maps, folds, membership, permutations | present | Quince `Hierarchy/List`, `ListTheory` (section 32), `Combinatorics/Permutation`, `PermutationCons`, `ListNoDup`, `ListConcat`, `ListMap2`; original, statement list of Rocq Stdlib `Lists.Permutation`; UniMath `Combinatorics.Lists` is vector-encoded and has no permutations, not followed |
 | Finite sums and products over lists and finite types | present | Quince `Hierarchy/RangeSum`, `Combinatorics/ListSum`, `ListSumMap`, `FiniteSum`, `FinSumPermute`, `FiniteSumTypes`, `FiniteSumRing`, `Reals/Sum` (Stdlib `PartSum` names for the StatProofBook route); shapes from Mathlib `Algebra.BigOperators`; UniMath `Combinatorics.FiniteSequences` builds on `stn` and was not followed |
 | Finite types, cardinality, counting | present | Quince `Hierarchy/FinSets`, `Combinatorics/FiniteTypes`, `Factorial`, `BinomialCoefficient` (section 32's re-proofs of the kernel's `Spaces.Finite` and `Spaces.Nat`), `Hierarchy/Power` (`Reals/Pow` its facade at `R`), `Combinatorics/Binomial`, `Counting`, `NatDouble`, `NatPow`, `InfinitelyOften`, `FinArgmax`; original, shapes from Mathlib; UniMath `Combinatorics.StandardFiniteSets` is covered by `Hierarchy/Fin` and not followed |
-| Semiring normalisation over `nat`: an expression's sorted list of monomials keeps its value, so the tactic `nat_norm` proves every commutative-semiring identity in `nat` by computation | present | Quince `Combinatorics/NatNormalize` (original; the shape of `Algebra/CRingNormal` without negatives, for the layers that cannot import it or use `ring`) |
+| Semiring normalisation over `nat`: an expression's sorted list of monomials keeps its value, so the tactic `nat_norm` proves every commutative-semiring identity in `nat` by computation | present | Quince `Combinatorics/NatNormalize` (original; the shape of `Algebra/CRingNormal` without negatives, for the layers that cannot import it or use `ring`; monomials sorted by `Combinatorics/MonomialSort`, which `cring_paths` and `linarith` share) |
 | Graphs: graphs as types of vertices and edges, morphisms of graphs, metric trees | present | Quince `Combinatorics/Graph`, `MetricTree`, `Numbers/NatTree`; UniMath `Combinatorics.Graph`, `MetricTree` (the latter over `Numbers/Nat`'s distance) |
 | Kuratowski-finite types and subtypes, and their closure properties | present | Quince `Combinatorics/FinArith`, `KFiniteTypes`, `KFiniteDecidable`, `KFiniteSubtypes`; UniMath `Combinatorics.KFiniteTypes`, `KFiniteSubtypes`; finite choice is the kernel's `Spaces.Finite` `finite_choice` |
 | Compact and searchable types: a type compact when every decidable family over it has a decidable Σ-type; closure under finite products and sums; the finite types compact | present | Coq-HoTT `Misc.CompactTypes` without `Uniform_Search` (inventory node 30); Quince `Combinatorics/CompactTypes`, `CompactClosure`, `CompactImages`; `Fin n` through `FinSearch`; a `Finite` type, unenumerated, decides only quantifiers over propositions |
@@ -1111,17 +1111,4 @@ are under [literature/](literature/README.md).
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-**S2-17.** The sorting of monomials defined twice. `Numbers/Monomial`'s `cnat_leb`,
-`cinsert_nat`, `csort_nat` and `mono_leb` (used by `cring_paths` through
-`Algebra/CRingNormal` and `CRingTactic`, and by `linarith` through `Numbers/LinarithPoly`) and
-`Combinatorics/NatNormalize`'s `nx_leb`, `nxm_ins`, `nxm_sort` and `nxm_leb` (its normaliser for
-`nat` polynomials, which the `Logic/Dio*` and `Pell*` files use) compute the same functions:
-a scratch file proved `cnat_leb i j = nx_leb i j`, `mono_leb m m' = nxm_leb m m'`,
-`cinsert_nat i m = nxm_ins i m` and `csort_nat m = nxm_sort m`, each by one induction. The
-backlog line of 2026-10-31 noted it. Fixing it leaves one sort, and takes `NatNormalize`
-(284 lines) toward the line guideline. Built on it: three files use `csort_nat`; 15 lines of
-`NatNormalize` use its own copies. The fix moves `Monomial`'s ring-free part (the `Bool`
-comparisons, `cinsert_nat`, `csort_nat`, `mono_eqb` and their two `_eq` lemmas) to a new
-`Combinatorics/` file, which `Numbers/` may import, and has `NatNormalize` use it in place of
-its four copies; `nxm_den_ins` and `nxm_den_sort` keep their proofs, over the moved names.
-It removes the backlog line.
+(none)

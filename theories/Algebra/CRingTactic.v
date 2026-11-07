@@ -25,6 +25,7 @@
 From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Hierarchy Require Import List Operations Notations Monoid Group
   Ring.
+From Quince.Combinatorics Require Import MonomialSort.
 From Quince.Numbers Require Import Monomial.
 From Quince.Algebra Require Import AbHom CRingNormal.
 

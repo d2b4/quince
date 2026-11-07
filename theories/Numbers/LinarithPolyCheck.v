@@ -20,6 +20,7 @@
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import List Operations Notations Lattice Monoid Ring
   Field OrderedRing.
+From Quince.Combinatorics Require Import MonomialSort.
 From Quince.Numbers Require Import Monomial Rationals RationalsField LinearForm LinearTerm.
 From Quince.Numbers Require Import LinarithSound LinarithPoly.
 Local Open Scope hierarchy_scope.

@@ -283,12 +283,6 @@ maintain status columns. Pitfalls met while proving are in
   "Realizability: an introduction to its categorical side", section
   2.2, both from UniMath's `PERMorphisms.v` header and unread; check
   them and fix its header and ledger note 84.
-- 2026-10-31: `Combinatorics/NatNormalize` sorts monomials (lists of
-  variable numbers) with its own `nxm_ins` and `nxm_sort`, as
-  `Numbers/Monomial` does for `cring_paths` and `linarith`. The sorting
-  is syntax only; moving `Numbers/Monomial`'s ring-free part down to
-  `Combinatorics/` would let both share it (check whether
-  `Numbers/Monomial`'s order and NatNormalize's agree first).
 - 2026-10-31: `scripts/check_standards.py` let the bundled
   `Record LatticePreorder X` (S3-11, fixed in fb9baf2) through: its
   carrier was a parameter, so the packed-carrier check saw no type

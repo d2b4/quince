@@ -24,7 +24,7 @@
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Hierarchy Require Import List.
-From Quince.Numbers Require Import Monomial.
+From Quince.Combinatorics Require Import MonomialSort.
 
 Local Open Scope list_scope.
 
