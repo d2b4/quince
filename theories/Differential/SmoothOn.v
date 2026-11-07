@@ -20,7 +20,9 @@
 
     Original, following Sjamaar, *Manifolds and Differential Forms*,
     revised edition (2017), Theorem B.2 (p. 148), whose "smooth" is
-    [C^∞].
+    [C^∞], [Cʳ] for every [r ≥ 1] (p. 147); as in
+    Differential/CkOnCompose, the maps are total on [Rⁿ], where
+    Sjamaar's are defined on [U] only.
 
     Contents:
     1. Lowering the order of a family

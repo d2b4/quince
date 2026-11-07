@@ -37,9 +37,9 @@ none overstated, but three cited the wrong page or result.
 
 | Verdict | Files |
 | --- | --- |
-| matches | 14 |
-| differs, says so | 9 |
-| overstated, reworded | 17 |
+| matches | 16 |
+| differs, says so | 12 |
+| overstated, reworded | 18 |
 | wrong result or page | 4 |
 | source unread | 0 |
 
@@ -99,3 +99,9 @@ time to get and read it.
 | `theories/Differential/WeakCompact.v` | differs, says so | the same, "sequential weak compactness", p. 30, rendered | the header named the Hilbert space and the dense sequence; it now adds that the dense sequence is a hypothesis Schmidt's weak version lacks, as his footnote 11 says. The ledger note now does too |
 | `theories/Differential/DirectMethod.v` | overstated, reworded | the same, 2.1, (II), pp. 15–16, p. 15 rendered, the coercivity remark, p. 29; Garguichevich, Gariboldi, Marangunic and Pallara, MAT Serie A 13 (2006), section 1, Definitions 1.3, 1.5 and Theorem 1.6, p. 6, text, 2026-11-07 | Schmidt's `F` takes values in the extended reals, Garguichevich's in `]-∞, +∞]`; `J` here is real-valued, unnamed. Header, ledger and map row (e2) now say so, and name Schmidt's p. 29 remark for bounded sublevel sets |
 | `theories/Differential/ConvexWeakLSC.v` | overstated, reworded | Garguichevich et al. (2006), Theorem 1.7 (i), p. 7, rendered 2026-11-07 | one direction, in a Hilbert space, with continuity for lower semicontinuity, all named; `F : X → ]-∞, +∞]` there, `J` real-valued here, unnamed. Header, ledger and map row (e2) now say so |
+| `theories/Analysis/OpenSubsets.v` | overstated, reworded | Lebl, *Basic Analysis II*, version 6.3, Theorem 8.3.7, p. 38, rendered, and Proposition 8.4.6, p. 48, text, 2026-11-07 | `rpartial_compose_on` cited 8.3.7 "read through partials": Lebl asks only that `f` and `g` be differentiable at `p` and `f(p)` and concludes `g ∘ f` differentiable; here both have continuous partials on open sets and the conclusion is the partials. Header, ledger note 112 and map row (a) now say so. 8.4.6's one direction was named |
+| `theories/Differential/CkOn.v` | differs, says so | the same, Definition 8.6.1, p. 60, text | names maps total on `Rⁿ`, the truncated existential and the empty predicate at `K = 0` |
+| `theories/Analysis/ContinuityVec.v` | matches | none | cites no work |
+| `theories/Hierarchy/ListSnoc.v` | matches | none | cites no work |
+| `theories/Differential/CkOnCompose.v` | differs, says so | Sjamaar, *Manifolds and Differential Forms*, revised edition (2017), Theorem B.2, p. 148, and `Cʳ` on p. 147, author's PDF, rendered 2026-11-07 | B.2's `Cʳ` part, `r ≥ 1`; ledger note 114 named the total maps and `MapsInto`, and the header now does too, with B.2's formula used in partials form |
+| `theories/Differential/SmoothOn.v` | differs, says so | the same | Sjamaar's smooth is `Cʳ` for every `r ≥ 1` (p. 147), as `issmoothon_iff_isckon` has it; B.2 at `r = ∞`. The header now also names the total maps, as note 114 did |

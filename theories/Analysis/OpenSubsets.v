@@ -9,9 +9,13 @@
     those partials as its derivative at each point of [U] (Lebl's
     Proposition 8.4.6, the direction from partials; for a map into [R],
     its gradient), so is continuous there, and the partials
-    of [g ∘ f], for [f] mapping [U] into an open [V], are
-    [∂ⱼ(g ∘ f) = Σₗ (∂ₗ g ∘ f) ∂ⱼ fₗ] (Lebl's Theorem 8.3.7, read
-    through partials). Example: [MapsInto] unfolds to its statement.
+    of [g ∘ f], for [f] mapping [U] into an open [V], [f] and [g] with
+    continuous partials on [U] and [V], are
+    [∂ⱼ(g ∘ f) = Σₗ (∂ₗ g ∘ f) ∂ⱼ fₗ]: Lebl's Theorem 8.3.7 asks only
+    that [f] be differentiable at [p] and [g] at [f p], and concludes
+    that [g ∘ f] is differentiable at [p] with [(g ∘ f)' (p) =
+    g' (f p) f' (p)]; here the hypotheses are [C¹] on open sets and the
+    conclusion is the partials only. Example: [MapsInto] unfolds to its statement.
 
     Original, following Lebl, *Basic Analysis II*, version 6.3,
     Theorem 8.3.7 (p. 38) and Proposition 8.4.6 (p. 48), for the

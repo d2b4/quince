@@ -223,7 +223,12 @@ batch; (b) steps 5–8, `Cᵏ` and composition, one batch, after (a).
 
 **Checked against.** Lebl, *Basic Analysis II*, version 6.3, pp. 35,
 38, 48, 60 (text); Sjamaar, revised 2017 edition, p. 148, Theorem B.2
-(text); the statements typechecked at `05b6a89`.
+(text); the statements typechecked at `05b6a89`. On 2026-11-07, Lebl
+p. 38 and Sjamaar pp. 147–148 rendered: Lebl's 8.3.7 asks only for
+differentiability at `p` and `f(p)`, and Sjamaar's `Cʳ` is for
+`r ≥ 1`, smooth `Cʳ` for every `r ≥ 1` (p. 147). Sjamaar's PDF is
+<https://pi.math.cornell.edu/~sjamaar/manifolds/manifold.pdf>
+(PDF page = printed page + 6); Lebl's PDF page is its printed page.
 
 **Landed (a)** 2026-11-04: `Analysis/OpenSubsets` (`MapsInto`,
 `isopenvec_meet`, `isopenvec_preimage`, `hasderivativeat_local`,

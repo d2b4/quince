@@ -12,7 +12,11 @@
     nothing, so it has no examples.
 
     Original, following Sjamaar, *Manifolds and Differential Forms*,
-    revised edition (2017), Theorem B.2 (p. 148), for composition.
+    revised edition (2017), Theorem B.2 (p. 148), for composition: the
+    maps are total on [Rⁿ] and [Rᵐ] with [MapsInto U V f], where
+    Sjamaar's [φ : U → V] and [ψ] are defined on [U] and [V] only, and
+    his formula [D(ψ ∘ φ)(x) = Dψ(φ(x)) Dφ(x)] is used in the partials
+    form of Analysis/OpenSubsets' [rpartial_compose_on].
 
     Contents:
     1. The Leibniz rule
