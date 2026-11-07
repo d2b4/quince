@@ -136,7 +136,8 @@ Section PicardDependence.
 
   (** * 3. Lipschitz dependence *)
 
-  (** Teschl's (2.43), with [n L]. *)
+  (** Teschl's (2.43), with [n L], for [f] [L]-Lipschitz on all of [[a, b] × Rⁿ]: his set [V]
+      containing the graphs is [[a, b] × Rⁿ]. *)
   Theorem lipschitz_dependence (t : R) (t1 : a ≤ t) (t2 : t ≤ b)
     : nV (X t - Y t) ≤ nV (x0 - y0) * exp (of_nat n * L * (t - a)).
   Proof.

@@ -94,7 +94,7 @@ Section PicardBounds.
 
   Definition InBall (x : C) : Type := forall t : I, nV (x t - x0) ≤ delta.
 
-  (** Teschl's (2.15). *)
+  (** Teschl's (2.15), with the factor [n]. *)
   Theorem picard_bound (x : C) (hx : InBall x) (t : I)
     : nV (K x t - x0) ≤ of_nat n * (M * (t.1 - a)).
   Proof.

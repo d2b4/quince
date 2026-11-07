@@ -14,7 +14,9 @@
     [T₀ = min {T, δ / (n M + 1), 1 / (n L + 1)}] ([picard_time]) is positive and meets both
     conditions, so a solution exists on [[t₀, t₀ + T₀]] ([picard_lindelof]). Teschl's
     [T₀ = min {T, δ / M}] needs no factor [n] and drops the condition [L T₀ < 1] by a
-    weighted norm (his section 2.3); this file keeps his first proof.
+    weighted norm (his section 2.3); this file keeps his first proof. The field is continuous
+    on all of [R × Rⁿ], where Teschl's is continuous on an open [U ⊆ Rⁿ⁺¹], and only times
+    after [t₀] are treated.
 
     Original; G. Teschl, *Ordinary Differential Equations and Dynamical Systems*, the author's
     preliminary version of the AMS book (preface dated April 2012), section 2.2, Theorem 2.2
@@ -179,8 +181,11 @@ Section PicardTime.
 
 End PicardTime.
 
-(** Teschl's Theorem 2.2, existence: for [f] bounded by [M] and [L]-Lipschitz on
-    [[t₀, t₀ + T] × B̄_δ (x₀)], a solution on [[t₀, t₀ + T₀]] that stays in [B̄_δ (x₀)]. *)
+(** The existence part of Teschl's Theorem 2.2, as his section 2.2 proves it: for [f] bounded by
+    [M] and [L]-Lipschitz on [[t₀, t₀ + T] × B̄_δ (x₀)], a solution on [[t₀, t₀ + T₀]] that stays
+    in [B̄_δ (x₀)]. It differs from the theorem in three ways: [T₀] is [picard_time], smaller
+    than his [min {T, δ / M}], so that [n L T₀ < 1]; [f] is continuous on all of [R × Rⁿ], his
+    case [U = Rⁿ⁺¹]; and only the interval forward of [t₀] is treated. *)
 Theorem picard_lindelof `{Funext} `{ExcludedMiddle} {n : nat}
   (f : R -> fvec (R := R) n -> fvec (R := R) n) (cf : IsContinuousField f) (t0 : R)
   (x0 : fvec (R := R) n) (T delta M L : R) (T0 : 0 < T) (delta0 : 0 < delta) (M0 : 0 ≤ M)

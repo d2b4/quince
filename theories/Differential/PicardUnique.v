@@ -10,7 +10,9 @@
     one coordinate at a time, the Picard map fixes it ([sol_fixed]). When the Picard map is a
     contraction of the ball, its fixed point there is unique, so the solution is the one built
     from the fixed point ([picard_unique]), and two solutions in the ball agree on [[a, b]]
-    ([ivp_unique], [picard_lindelof_unique] with Teschl's time [T₀]).
+    ([ivp_unique], [picard_lindelof_unique] with the time [T₀] of Differential/PicardLindelof).
+    Teschl's uniqueness has no ball: this file proves uniqueness only among solutions that stay
+    in it, for [f] continuous on all of [R × Rⁿ].
 
     Original; G. Teschl, *Ordinary Differential Equations and Dynamical Systems*, the author's
     preliminary version of the AMS book (preface dated April 2012), section 2.2, Theorem 2.2
@@ -197,8 +199,12 @@ Section PicardUnique.
 
 End PicardUnique.
 
-(** Teschl's Theorem 2.2, uniqueness: under the hypotheses of [picard_lindelof], two solutions
-    on [[t₀, t₀ + T₀]] that stay in [B̄_δ (x₀)] agree there. *)
+(** The uniqueness part of Teschl's Theorem 2.2, as the contraction gives it: under the
+    hypotheses of [picard_lindelof], two solutions on [[t₀, t₀ + T₀]] that stay in [B̄_δ (x₀)]
+    agree there. The theorem's unique local solution needs no ball; here both solutions are
+    assumed to stay in it, [T₀] is [picard_time], and [f] is continuous on all of [R × Rⁿ].
+    Differential/PicardDependence's [ivp_unique_lipschitz] drops the ball for a field
+    Lipschitz on all of [[a, b] × Rⁿ]. *)
 Theorem picard_lindelof_unique `{Funext} `{ExcludedMiddle} {n : nat}
   (f : R -> fvec (R := R) n -> fvec (R := R) n) (cf : IsContinuousField f) (t0 : R)
   (x0 : fvec (R := R) n) (T delta M L : R) (T0 : 0 < T) (delta0 : 0 < delta) (M0 : 0 ≤ M)

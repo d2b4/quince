@@ -3,7 +3,10 @@
     ([linfield_lipschitz]), so its solutions are unique (Differential/PicardDependence).
     A sum and a multiple of solutions solve it from the sum and the multiple of their initial
     values, so the solution [Ψ v] from [v] is linear in [v] at each time ([variational_hom]),
-    and [‖Ψ v t‖ ≤ ‖v‖ e^{n K (t - a)}] ([variational_bound]).
+    and [‖Ψ v t‖ ≤ ‖v‖ e^{n K (t - a)}] ([variational_bound]). The solutions [Ψ v] are
+    assumed, one for each [v], not constructed here, and they are vectors, where Teschl's
+    (2.50) solves for the matrix [∂φ/∂x] from [I]. [A] is any such linear field, of which his
+    [A (t) = ∂f/∂x (t, φ (t))] is one.
 
     Original; G. Teschl, *Ordinary Differential Equations and Dynamical Systems*, the author's
     preliminary version of the AMS book (preface dated April 2012), section 2.4, the first
