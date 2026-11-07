@@ -337,6 +337,9 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Differential/CylinderField.v` | original over `Differential/CylinderAtlas` and `TangentBasis`; Michor's `T` in the proof of 11.4 (p. 133) |
 | `theories/Differential/ManifoldCylinderOp.v` | original over `Differential/CylinderField` and `CylinderOp`; Michor's `I₀¹ ∘ i_T`, proof of 11.4 (p. 133) |
 | `theories/Differential/ManifoldDeRhamHomotopy.v` | original over `Differential/ManifoldCylinderOp`, the shape of `Differential/DeRhamHomotopy`; Michor, 11.4 (pp. 132-133) |
+| `theories/Differential/FDeriv.v` | original over `Functional/BoundedLinear`, `NormedInstances`, `Analysis/Sequences`; Wang, *Banach Calculus* (dated 2012-04-26), section 2.1, p. 4, and 2.1.1, p. 4, for the statements; Mathlib's `HasFDerivAt` and Coquelicot's `filterdiff` for the shape (no text adapted) |
+| `theories/Differential/FDerivChain.v` | original over `Differential/FDeriv`, following `Analysis/VecChainRule`; Wang (2012), section 2.1, p. 4, and 2.1.4, p. 5, for the statements |
+| `theories/Differential/FDerivEuclid.v` | original over `Differential/FDerivChain`, `Analysis/FrechetDerivative`, `VectorBounds`, `Sqrt`, `Topology/InnerNorm` |
 | `theories/Complex/CLimit.v` | original over `Analysis/ComplexModulus`, the shape of `Analysis/FunctionLimits`; Beck 2.1.6, 2.1.11 |
 | `theories/Complex/CLimitAlgebra.v` | original over `Complex/CLimit`, the shape of `Analysis/FunctionLimits`; Beck 2.1.6; products and reciprocals, split from `Complex/CLimit` (S25-3) |
 | `theories/Complex/CDerivative.v` | original over `Complex/CLimit`, `CLimitAlgebra`; Beck 2.2.1, 2.2.5; the chain rule by a continuous slope |

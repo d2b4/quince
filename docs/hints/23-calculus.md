@@ -76,6 +76,18 @@ Notes on the shape:
 
 ## The Fréchet derivative between normed spaces
 
+(a1) and (a3) landed 2026-11-06 in `Differential/FDeriv`, `FDerivChain` and
+`FDerivEuclid`, with these departures from the block below; (a2) starts at
+step 6. `IsBoundedLinear` takes its scalars implicitly, so `HasFDerivAt` says
+`IsBoundedLinear (K := R) nE nF L`. Added: `fsmall_diff_bound`, `fsmall_unique`
+(pointwise, no `Funext`), `fsmall_of_vanishing`, `fremainder_split`,
+`fremainder_compose`, `dot_norm_square`, `le_of_sqr_le`, `sqr_le_compat`,
+`sqr_lt_compat`. The local-agreement lemma is `fderiv_local`.
+`isinnerproduct_dot` is not a global instance, so a file that needs it declares
+it `#[local] Existing Instance`. Wang's definition is on an open `U`, and these
+maps are total; `fderiv_local` is the bridge. Wang's section 2 assumes Banach
+spaces, and nothing here needs completeness.
+
 **Statements.** C.-L. Wang, *Banach Calculus*, lecture notes, National
 Taiwan University (dated 2012-04-26), section 2.1, pp. 4–5, read in the
 author's PDF:
