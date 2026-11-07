@@ -1111,4 +1111,24 @@ are under [literature/](literature/README.md).
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-(none)
+**S2-16.** `xⁿ ≤ 1` on `[0, 1]` proved a fourth time. S2-14's fix added
+`Reals/Pow.pow_le_one` and replaced three copies, but `MDP/ReturnVariance`'s
+`pow_disc_le_1` (`pow γ n ≤ 1` from `0 ≤ γ` and `γ < 1`, by induction) predates it and was
+missed. Fixing it leaves one proof of the fact. Built on it: one use, in `ReturnVariance`'s
+`return_var_err_succ`. The fix deletes `pow_disc_le_1` and calls
+`pow_le_one γ n hγ0 (Rlt_le_incl _ _ hγ1)`, which a scratch file checked.
+
+**S2-17.** The sorting of monomials defined twice. `Numbers/Monomial`'s `cnat_leb`,
+`cinsert_nat`, `csort_nat` and `mono_leb` (used by `cring_paths` through
+`Algebra/CRingNormal` and `CRingTactic`, and by `linarith` through `Numbers/LinarithPoly`) and
+`Combinatorics/NatNormalize`'s `nx_leb`, `nxm_ins`, `nxm_sort` and `nxm_leb` (its normaliser for
+`nat` polynomials, which the `Logic/Dio*` and `Pell*` files use) compute the same functions:
+a scratch file proved `cnat_leb i j = nx_leb i j`, `mono_leb m m' = nxm_leb m m'`,
+`cinsert_nat i m = nxm_ins i m` and `csort_nat m = nxm_sort m`, each by one induction. The
+backlog line of 2026-10-31 noted it. Fixing it leaves one sort, and takes `NatNormalize`
+(284 lines) toward the line guideline. Built on it: three files use `csort_nat`; 15 lines of
+`NatNormalize` use its own copies. The fix moves `Monomial`'s ring-free part (the `Bool`
+comparisons, `cinsert_nat`, `csort_nat`, `mono_eqb` and their two `_eq` lemmas) to a new
+`Combinatorics/` file, which `Numbers/` may import, and has `NatNormalize` use it in place of
+its four copies; `nxm_den_ins` and `nxm_den_sort` keep their proofs, over the moved names.
+It removes the backlog line.
