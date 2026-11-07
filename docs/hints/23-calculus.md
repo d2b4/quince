@@ -482,6 +482,20 @@ local inverse, its Lipschitz bound and derivative), after the operators
 row; (b3) the implicit function theorem; (b4) the `R`ⁿ case of both.
 Four batches.
 
+**Landed (b1)** 2026-11-07, in `Differential/MeanValueCurve`
+(`curve_increment`, `below_lub`, `mvi_curve_eps`, `mvi_curve`) and
+`Differential/MeanValueIneq` (`isboundedlinear_line`, `fderiv_line`,
+`fderiv_segment`, `segment_ball`, `mean_value_ineq`, `lipschitz_near`).
+Two changes from the statements above. `mvi_curve` takes the derivative as
+a map `D t : R -> F` with `‖D t 1‖ ≤ M`, so the chain rule's
+`fun s => L (scalar s (y - x))` needs no conversion, and it concludes
+`‖g t - g 0‖ ≤ M t` at every `t ∈ [0, 1]`. The step's inequality is
+`‖g s - g 0‖ ≤ (M + ε) s`, without the `+ ε`: the two-sided derivative at
+the supremum `c` gives both the inequality at `c` and its extension past
+`c`, so continuity at `c` is not used. The set whose supremum is taken is
+`merely (...)`, which is a proposition without `Funext`. Neither file uses
+`ExcludedMiddle`, `Funext` or choice.
+
 **Checked against.** Wang, pp. 7 and 10–11 (text, and p. 10 rendered);
 Lebl, version 6.3, pp. 46, 51 and 55 (text, and p. 51 rendered); step 1
 is from memory; Dieudonné's chapter titles (VIII "Differential
