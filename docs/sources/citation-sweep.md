@@ -37,9 +37,9 @@ none overstated, but three cited the wrong page or result.
 
 | Verdict | Files |
 | --- | --- |
-| matches | 16 |
-| differs, says so | 12 |
-| overstated, reworded | 18 |
+| matches | 21 |
+| differs, says so | 15 |
+| overstated, reworded | 19 |
 | wrong result or page | 4 |
 | source unread | 0 |
 
@@ -105,3 +105,12 @@ time to get and read it.
 | `theories/Hierarchy/ListSnoc.v` | matches | none | cites no work |
 | `theories/Differential/CkOnCompose.v` | differs, says so | Sjamaar, *Manifolds and Differential Forms*, revised edition (2017), Theorem B.2, p. 148, and `Cʳ` on p. 147, author's PDF, rendered 2026-11-07 | B.2's `Cʳ` part, `r ≥ 1`; ledger note 114 named the total maps and `MapsInto`, and the header now does too, with B.2's formula used in partials form |
 | `theories/Differential/SmoothOn.v` | differs, says so | the same | Sjamaar's smooth is `Cʳ` for every `r ≥ 1` (p. 147), as `issmoothon_iff_isckon` has it; B.2 at `r = ∞`. The header now also names the total maps, as note 114 did |
+| `theories/Differential/C1Diffeo.v` | matches | Sjamaar, *Manifolds and Differential Forms*, revised edition (2017), Theorem B.9, p. 151, author's PDF, rendered 2026-11-07; Lebl, *Basic Analysis II*, version 6.3, Theorem 10.7.2, p. 134, text | `IsC1DiffeoOn` is B.9's hypothesis, with `g`, `h` total and read on `U`, `V`, as the header says; Lebl's is named as for the Riemann integral. Note 116 read B.9 only through the hint until now and now quotes it |
+| `theories/Differential/DiffeoMeasurable.v` | matches | Lebl, the same, p. 134 | cites 10.7.2 only as the theorem the file serves |
+| `theories/Differential/DiffeoCube.v` | overstated, reworded | Lebl, the same, proof of 10.7.2, pp. 135–136, rendered 2026-11-07 | called its bound Lebl's cube estimate; Lebl bounds `‖g'(x)⁻¹ g'(y) - I‖ < ε` and gets `(1 + 4√n ε)ⁿ` on a rectangle, `cube_image_le` bounds the entries of `B · Dg y - I` by `η` and gets `(1 + η n)ⁿ` on a cube about the point. Header, docstring, ledger notes 116 and 118 and map row (b1) now say so |
+| `theories/Differential/DiffeoGrid.v` | differs, says so | the same | follows the proof, and names the grid levels for Lebl's cover and Lebesgue measure for the Riemann integral |
+| `theories/Differential/DiffeoGood.v` | differs, says so | the same | names continuity at each point for Lebl's uniform continuity on a compact set |
+| `theories/Differential/DiffeoCells.v` | matches | the same | cites the proof's summing of the bounds on small rectangles, which it does, by countable subadditivity |
+| `theories/Differential/DiffeoOpen.v` | differs, says so | the same | an inequality for open `W ⊆ U` and Lebesgue measure, naming Lebl's Riemann integral over a compact set |
+| `theories/Measure/HalfOpenBox.v` | matches | none | cites no work |
+| `theories/Analysis/ContinuityDet.v` | matches | none | cites no work |

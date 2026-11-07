@@ -1193,6 +1193,11 @@ one section by these rules ([reviewing.md](reviewing.md)).
   `ListSum.sum_fin` is out of reach: write a sum over `Fin K` as `dot`,
   which is `sum_fin K (fun i => u i * v i)` by definition, usable by
   conversion in a higher layer (2026-11-01).
+- A concept-map row is limited to 500 characters (`MAX_MAP_ROW`), and
+  the limit fails only at the end of `make verify`, after the build: a
+  sweep note added to a row should be a few words, the detail going to
+  the ledger note; run `python3 scripts/check_standards.py` before
+  `make verify` (2026-11-07).
 
 ## New files
 

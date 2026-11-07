@@ -1,4 +1,4 @@
-(** Lebl's cube estimate for a C¹ diffeomorphism
+(** A form of Lebl's cube estimate for a C¹ diffeomorphism
     ([Differential/C1Diffeo]'s [IsC1DiffeoOn U V g h Dg Dh]), the first
     step of the change of variables for Lebesgue measure. On a cube [Q]
     of half-side [r] about [c] inside [U] ([centred_cube]), with [B] the
@@ -14,7 +14,11 @@
 
     Original, following Lebl, *Basic Analysis II*, version 6.3, section
     10.7: the cube estimate in the proof of Theorem 10.7.2 (pp. 135–136),
-    there for the Riemann integral.
+    there for the Riemann integral. Lebl bounds the operator norm,
+    [‖g'(x)⁻¹ g'(y) - I‖ < ε], and gets the factor [(1 + 4√n ε)ⁿ] for a
+    rectangle and any point [x] of it; here the bound is on the entries
+    of [B · Dg y - I], the factor [(1 + η n)ⁿ], the set a cube and the
+    point its centre.
 
     Contents:
     1. The cube estimate
@@ -111,11 +115,11 @@ Section Diffeo.
     rewrite q in t. linarith.
   Qed.
 
-  (** Lebl's estimate: if [B] inverts [Dg c] and every entry of
-      [B · Dg y - I] is at most [η] on the cube, then [B ∘ g] maps the
-      cube of half-side [r] into the cube about [B (g c)] of half-side
-      [r (1 + η n)], so its image under [g] has measure at most
-      [|det Dg c| (1 + η n)ⁿ] times the cube's. *)
+  (** Lebl's estimate, with entries for his operator norm: if [B]
+      inverts [Dg c] and every entry of [B · Dg y - I] is at most [η] on
+      the cube, then [B ∘ g] maps the cube of half-side [r] into the
+      cube about [B (g c)] of half-side [r (1 + η n)], so its image under
+      [g] has measure at most [|det Dg c| (1 + η n)ⁿ] times the cube's. *)
   Theorem cube_image_le `{HasTrChoice 0 nat} (c : fvec (R := R) n) (r : R) (pr : 0 ≤ r)
     (hQ : subset (centred_cube c r) U) (B : matrix (R := R) n n)
     (inv : matrix_inverse (Dg c) B)
