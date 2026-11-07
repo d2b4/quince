@@ -530,6 +530,21 @@ The neighbourhood is `‖x - a‖ < min s r`, so that `(x, y)` with
 `‖y - b‖ ≤ r` lies in the inverse's ball. The inverse of the lift's
 derivative is `(u, z) ↦ (u, C (z - D (u, 0)))`.
 
+**Landed (b4)** 2026-11-07, in `Differential/InverseFunctionRn`
+(`dot_lt_of_norm_lt`, `norm_lt_of_dot_lt`, `dot_le_of_norm_le`,
+`norm_le_of_dot_le`, `deriv_near_norm`, `inverse_function_rn`) and
+`Differential/ImplicitFunctionRn` (`implicit_function_rn`). Two changes
+from the plan above. `inverse_function_rn` also concludes
+`HasDerivativeAt g (f x₀) B`, and `B` need only be a module map, since
+`isboundedlinear_hom` bounds it. `implicit_function_rn` keeps the product
+`fvec n * fvec m` under `prod_norm` of the Euclidean norms for its
+hypotheses, because no concatenation `fvec n * fvec m ≃ fvec (n + m)`
+exists to state them through section 5's derivative; its conclusion is
+in squared dot products, with `HasDerivativeAt g a`. Neither invertibility
+is stated by a determinant: over `R` the library has no inverse from
+`det A` apart from `0` (`LinearAlgebra/DetInvertible` decides it over a
+field with decidable paths, which `R` is not).
+
 **Checked against.** Wang, pp. 7 and 10–11 (text, and p. 10 rendered);
 Lebl, version 6.3, pp. 46, 51 and 55 (text, and p. 51 rendered); step 1
 is from memory; Dieudonné's chapter titles (VIII "Differential
