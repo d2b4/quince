@@ -57,6 +57,10 @@ one section by these rules ([reviewing.md](reviewing.md)).
 
 ## ring_paths and field_paths
 
+- 2026-11-07: `ring_paths`, "not a valid ring equation", on a regrouping of `of_nat n`,
+  `L`, `b - a` and a `sup_norm … (x - y)` term, also after `generalize`: `assert (q :
+  forall N S : R, N * (L * S * (b - a)) = N * (L * (b - a)) * S) by (intros; ring_paths)`
+  and `rewrite <- q` (`Differential/PicardBounds`).
 - `cring_paths` failing at `vm_compute` with two different atom lists: a
   term that one side hides as one atom. After `rewrite Csum_S` or `Csum_0`
   the summand is a beta-redex, `(fun n => ...) N`: `cbn beta` first. A
@@ -485,6 +489,11 @@ one section by these rules ([reviewing.md](reviewing.md)).
 
 ## Instance search: missing or wrong instances
 
+- 2026-11-07: `IsNormed (fvec n) (inner_norm dot)` not found, reported as missing
+  `Plus R`, `IsRing R`, `IsAbsValue Rabs` and the rest, even with `Topology/Hilbert` and
+  `LinearAlgebra/EuclideanNorm` imported, while `isnormed_inner dot` typechecks. Declare
+  `#[local] Instance isnormed_V : IsNormed V nV := isnormed_inner dot.` in the section
+  (`Differential/PicardMap`).
 - "Could not find an instance", "Cannot infer the implicit parameter", a leftover
   `IsHProp` goal or "2 goals are focused", when the instance's file is not imported.
   Coq-HoTT sets `Loose Hint Behavior "Strict"`: an instance or `::` field is used only

@@ -1628,6 +1628,30 @@ integral equation, Picard–Lindelöf and uniqueness; (g3) Lipschitz and
 differentiable dependence (with a Gronwall lemma); (g4) flows of
 autonomous fields and their group law. Four batches.
 
+**Re-split 2026-11-07.** Section 27's `C(K, F)` row landed first
+(`Functional/ContinuousMaps`, `ContinuousMapsComplete`), so the space is
+`CMap (sub_dist Rdist (closed_interval a b)) (inner_norm dot)`, Banach by
+`isbanachmodule_cmap` with `compact_c_interval`, and the proposed `Cab`
+is not built. The map's rows are now (g1) the Picard map and its
+estimates, (g2) existence and uniqueness, (g3) dependence, (g4) flows.
+
+**Landed (g1), 2026-11-07.** `Differential/PicardMap`: `IsContinuousField`
+(joint continuity in epsilon-delta form), `clamp_pt` and `ext` (a point
+extended to `R` by `MinMax.clamp`), `integrand`, `picard_int` (coordinatewise
+`Primitive.primitive` from `a`), `picard`. `Differential/PicardBounds`:
+`InBall`, `picard_bound`, `picard_lipschitz`, `picard_maps_ball`
+(`n M (b - a) ≤ δ`), `picard_sup_lipschitz` (constant `n L (b - a)`),
+`solves_ivp`, `picard_sol`, `picard_fixed_solves`. The estimates carry a
+factor `n`, from `Hilbert.norm_le_sum_coord`; Teschl's have none.
+For (g2): take `b = t₀ + T₀` with `n M T₀ ≤ δ` and `n L T₀ < 1`; the ball
+`InBall` is a closed subset of the Banach space, complete as a metric
+subspace (compare `Functional/NormBall.cball` and
+`Topology/CompactSubspace.sub_dist`); `Topology/Contraction`'s
+`banach_fixed_point` gives the fixed point and `picard_fixed_solves` the
+solution. Uniqueness needs the converse of `picard_fixed_solves`: a
+solution staying in the ball is a fixed point, by `Analysis/FTC` on each
+coordinate.
+
 **Checked against.** Teschl, author's version, pp. 35, 38, 44, 46 and
 188–189 (text, and p. 38 rendered); Wang, pp. 12–16 (text); Dieudonné's
 chapter title from Wikipedia's contents list; the statements typechecked
