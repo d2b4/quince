@@ -476,6 +476,9 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Functional/BoundedLinearComplete.v` | original over `Functional/BoundedLinearSpace`, `Topology/CompleteMetric`; Axler (2020), 6.47 (pp. 168-169), for the statement and the route |
 | `theories/Functional/Neumann.v` | original over `Topology/Contraction`, `Functional/BoundedLinear`; Wang, *Banach Calculus* (dated 2012-04-26), Exercise 3, p. 2, for the statement, read through `docs/hints/23-calculus.md`; the fixed-point route is the hint's |
 | `theories/Functional/ProductNorm.v` | original over `Functional/BoundedLinear`, `Algebra/ProductModule`; Mathlib's `Prod.norm_def` at commit `56a0058` for the choice of the max norm (no text adapted) |
+| `theories/Functional/ContinuousNormed.v` | original over `Functional/Normed`, `Topology/MetricLimit`, `RealContinuous`; Lebl, *Basic Analysis II*, version 6.3, Exercise 11.2.3, p. 148, read in the text on 2026-11-07, for the statement |
+| `theories/Functional/ContinuousMaps.v` | original over `Functional/ContinuousNormed`, `Topology/ContinuousMap`, `RealContinuous`, `Reals/Completeness`; Axler (2020), 6.38 (p. 165), and Lebl, *Basic Analysis II*, version 6.3, Exercise 11.2.3 and Corollary 11.2.9, p. 148, read in the text on 2026-11-07, for the statements |
+| `theories/Functional/ContinuousMapsComplete.v` | original over `Functional/ContinuousMaps`, `Topology/CompleteMetric`, `ClosedLimit`, `CompactSubspace`, `CompactInterval`; Lebl, *Basic Analysis II*, version 6.3, Corollaries 11.2.8 and 11.2.9, p. 148, for the statements and the route, and Axler (2020), 6.38 (p. 165), for `C([a, b])`, both read in the text on 2026-11-07 |
 
 Notes:
 
