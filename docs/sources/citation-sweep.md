@@ -37,10 +37,10 @@ none overstated, but three cited the wrong page or result.
 
 | Verdict | Files |
 | --- | --- |
-| matches | 56 |
-| differs, says so | 35 |
+| matches | 68 |
+| differs, says so | 36 |
 | overstated, reworded | 24 |
-| wrong result or page | 9 |
+| wrong result or page | 10 |
 | source unread | 1 |
 
 ## Timing
@@ -180,3 +180,17 @@ time to get and read it.
 | `theories/Differential/TangentBasis.v` | differs, says so | the same, 1.7, p. 6, and 1.8, pp. 6–7, rendered 2026-11-07 | `TₓM ≃ Rⁿ` with the chart derivations primitive where Michor goes through `Tₓu`, named; `X = Σⱼ X(uʲ) ∂/∂uʲ\|ₚ` with `X`'s coordinates as coefficients, named |
 | `theories/Differential/Cotangent.v` | wrong result or page | the same, 3.3, p. 22, and 9.1, p. 115, rendered 2026-11-07 | cited only 3.3, for the differential, and called `df = Σⱼ ∂ⱼf duʲ` Michor's; his cotangent bundle, the dual, and its frame `(duʲ)` are in 9.1, p. 115, and he does not write the expansion. Header, docstring, ledger row and map row (d4) now cite 9.1 and say so |
 | `theories/Differential/VectorField.v` | differs, says so | the same, 3.1, p. 21, and 3.3, p. 22, rendered 2026-11-07 | 3.3 with a section's smoothness taken as smoothness on every function, named; `vector_field_chart`, the lemma of 3.1, has `X(x)`'s chart coordinates for Michor's `X(x)(uʲ)`, now named |
+| `theories/Differential/TangentMap.v` | matches | Michor, *Topics in Differential Geometry* (2008), author's PDF (preface April 2008), 1.11, p. 8, rendered 2026-11-07 | `tangent_map` is Michor's `(T_x f X)(h) = X(h ∘ f)`; linearity is his, functoriality claims no source |
+| `theories/Differential/ManifoldForm.v` | differs, says so | the same, 9.4, p. 117, rendered 2026-11-07; Sjamaar, *Manifolds and Differential Forms*, revised edition (2017), author's PDF, Definition 7.16, p. 99, rendered 2026-11-07 | fields of alternating multilinear maps without the smooth dependence on the point both authors ask, which the header defers to a later file; the ledger row now names `SmoothForm`'s `IsSmoothForm`. The wedge's `1 / (k! l!)` is Michor's |
+| `theories/Differential/ManifoldFormPullback.v` | matches | Michor, *Topics in Differential Geometry* (2008), author's PDF (preface April 2008), 9.5, p. 117 | Michor's 9.5 (1), with `f*(φ ∧ ψ) = f*φ ∧ f*ψ`, `(g ∘ f)* = f* ∘ g*` and `Id* = Id`; that `f*φ` is smooth is `SmoothForm`'s |
+| `theories/Differential/ChartJacobian.v` | matches | the same, 1.11, p. 8 | the quoted "the matrix of `T_x f` ... is just the Jacobi matrix" is Michor's |
+| `theories/Differential/FormChart.v` | wrong result or page | Sjamaar, *Manifolds and Differential Forms*, revised edition (2017), author's PDF, p. 99 and Definition 7.1, p. 92, rendered 2026-11-07; Michor, *Topics in Differential Geometry* (2008), author's PDF (preface April 2008), 1.11, p. 8, and 9.1, p. 115 | `chart_form_differential`'s docstring called `df = Σⱼ ∂ⱼf duʲ` Michor's, which he does not write (as `Cotangent` found); docstring and ledger row now say so. The transformation law is Sjamaar's (7.1) with `i` and `j` swapped, for charts of an abstract atlas where his manifolds lie in `Rᴺ` |
+| `theories/Differential/SmoothSum.v` | matches | none | cites no work |
+| `theories/Differential/SmoothForm.v` | matches | Sjamaar, *Manifolds and Differential Forms*, revised edition (2017), author's PDF, p. 99; Michor, *Topics in Differential Geometry* (2008), author's PDF (preface April 2008), 9.4–9.5, p. 117 | `IsSmoothForm` is Sjamaar's requirement that the `f_I` be smooth, read through charts (`issmoothform_iff_basis`); `issmoothform_pullback` is Michor's `f*φ ∈ Ωᵏ(N)` |
+| `theories/Differential/ChartExtDeriv.v` | matches | Sjamaar, *Manifolds and Differential Forms*, revised edition (2017), author's PDF, section 7.1, p. 92; Michor, *Topics in Differential Geometry* (2008), author's PDF (preface April 2008), 9.8, pp. 120–121, rendered 2026-11-07 | Sjamaar's `(dα)ᵢ = dαᵢ` and his check of (7.1) for `dα`, by Theorem 3.11 as he does; Michor's 9.8 (3) in a chart |
+| `theories/Differential/ManifoldExtDeriv.v` | matches | the same, and Michor, *Topics in Differential Geometry* (2008), author's PDF (preface April 2008), 9.9 (3), (4), p. 121, rendered 2026-11-07 | `d` defined through charts, Sjamaar's way, which Michor's 9.8 (3) shows agrees with his (2); `d ∘ d = 0` and `f* ∘ d = d ∘ f*` as 9.9 (3), (4) |
+| `theories/Differential/TransitionJacobian.v` | matches | Michor, *Topics in Differential Geometry* (2008), author's PDF (preface April 2008), 10.6, p. 127, rendered 2026-11-07 | `transition_jacobian i j` is Michor's `d(u_β ∘ u_α⁻¹)` for `α = i`, `β = j`; the cocycle laws claim no source |
+| `theories/Differential/Orientation.v` | matches | the same, 10.6–10.7, p. 127; Sjamaar, *Manifolds and Differential Forms*, revised edition (2017), author's PDF, section 8.2, pp. 105–106, rendered 2026-11-07 | `IsOrientedAtlas` is Michor's condition; `IsOrientation`, a sign on each chart changing by the sign of the determinant, is his normed section of `Or(M)`, as the header says; Sjamaar's continuous orientation of the tangent spaces is not the definition used |
+| `theories/Differential/ReflectCoord.v` | matches | none | cites 10.7 only through `OrientationAtlas`; claims no result |
+| `theories/Differential/ReflectedChart.v` | matches | Michor, *Topics in Differential Geometry* (2008), author's PDF (preface April 2008), 10.7, p. 127 | Michor calls the equivalence "obvious", as the header says; the construction is the file's |
+| `theories/Differential/OrientationAtlas.v` | matches | the same | the quoted condition `det d(u_α ∘ u_β⁻¹)(u_β(x)) > 0` and "for the smooth structure of `M`" are Michor's; the converse direction is `Orientation`'s `isorientation_one_iff` |

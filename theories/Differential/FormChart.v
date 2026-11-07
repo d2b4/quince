@@ -85,7 +85,8 @@ Section FormChart.
     rewrite (path_ishprop u' u). reflexivity.
   Qed.
 
-  (** Michor's [df = Σⱼ ∂ⱼf duʲ]: the components of [df] are the partials. *)
+  (** [df = Σⱼ ∂ⱼf duʲ]: the components of [df] are the partials. Michor does
+      not write this expansion (see [Differential/Cotangent]). *)
   Theorem chart_form_differential (f : smooth_function psi Vc) (i : I) (p : M) (u : Uc i p)
     (v : Fin 1 -> fvec (R := R) n)
     : chart_form (mform_differential psi Vc f) i (phi i p) v
