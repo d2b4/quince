@@ -10,8 +10,7 @@
 
     Original; Mathlib's [HasStrictFDerivAt] for the notion, and C.-L. Wang,
     *Banach Calculus*, lecture notes, National Taiwan University (dated
-    2012-04-26), 3.2, p. 10, for the estimate it stands for; read through
-    docs/hints/23-calculus.md.
+    2012-04-26), 3.2, p. 10, for the estimate it stands for, read in the author's PDF on 2026-11-07.
 
     Contents:
     1. Strict differentiability

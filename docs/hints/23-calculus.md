@@ -102,7 +102,8 @@ rule on `fderiv_pair` and `fderiv_bilinear`. `Algebra/Bilinear`'s
 
 **Statements.** C.-L. Wang, *Banach Calculus*, lecture notes, National
 Taiwan University (dated 2012-04-26), section 2.1, pp. 4–5, read in the
-author's PDF:
+author's PDF (`https://www.math.ntu.edu.tw/~dragon/Lecture%20Notes/Banach%20Calculus%202012.pdf`,
+16 pages; its page numbers are the PDF's):
 
 - Definition (p. 4): `f` is differentiable at `x` when there is a bounded
   linear `T` with `f (x + h) - f x = T h + o(h)`; Exercise 6: `T` is

@@ -11,10 +11,10 @@
     No excluded middle and no choice are used.
 
     Original; C.-L. Wang, *Banach Calculus*, lecture notes, National Taiwan
-    University (dated 2012-04-26), 3.3, p. 11, read through
-    docs/hints/23-calculus.md, and J. Lebl, *Basic Analysis II*, version 6.3
-    (2026-05-15), Proposition 8.5.5 and Theorem 8.5.6, p. 55, read in the
-    text.
+    University (dated 2012-04-26), 3.3, p. 11, the lift of its proof, read
+    in the author's PDF on 2026-11-07, and J. Lebl, *Basic Analysis II*,
+    version 6.3 (2026-05-15), the "complete the basis" remark after
+    Proposition 8.5.5, p. 55, read in the text.
 
     Contents:
     1. The lift and its derivative

@@ -336,7 +336,8 @@ maintain status columns. Pitfalls met while proving are in
   sweep, now item 0 of `docs/process/selecting-sources.md`, with its
   record in `docs/sources/citation-sweep.md`. Steps (1) and (2) landed on
   2026-11-07, with (1)'s nonlinear example `Differential/DependenceSine`.
-  Step (3)'s first batch, section 23's Teschl files, landed on
-  2026-11-07 and was timed. Still to do: the rest of step (3), the
+  Step (3)'s first two batches, section 23's Teschl files and its
+  mean value, inverse and implicit function files, landed on
+  2026-11-07; the first was timed. Still to do: the rest of step (3), the
   high-risk files first, and step (4), reporting the counts per verdict
   to the owner.

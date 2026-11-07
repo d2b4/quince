@@ -26,13 +26,18 @@ A row names the source's version and the locator read, and the date.
 2. The files whose ledger row mentions a hypothesis.
 3. The rest, by map section.
 
+A ledger row or header that says a work was "read through" a hint means
+the work itself was not read: the second sweep batch found seven such rows
+in section 23, and five of them cited statements stronger than the files'.
+Treat them as high-risk.
+
 ## Counts
 
 | Verdict | Files |
 | --- | --- |
-| matches | 1 |
+| matches | 5 |
 | differs, says so | 4 |
-| overstated, reworded | 5 |
+| overstated, reworded | 12 |
 | wrong result or page | 0 |
 | source unread | 0 |
 
@@ -58,3 +63,14 @@ time to get and read it.
 | `theories/Differential/PicardDependence.v` | differs, says so | the same, Theorem 2.8 and (2.43), pp. 43–44, rendered 2026-11-07 | the header names `n L` and `f` Lipschitz on all of `[a, b] × Rⁿ`, Teschl's set `V` taken as `[a, b] × Rⁿ`; the docstring and ledger row now name `V` too |
 | `theories/Differential/VariationalEquation.v` | overstated, reworded | the same, (2.49)–(2.50), p. 46, rendered 2026-11-07 | the solutions `Ψ v` are hypotheses, not constructed, and they are vectors where (2.50) solves for the matrix from `I`; nothing said so. Header, ledger and map row now do |
 | `theories/Analysis/Gronwall.v` | differs, says so | the same, Lemma 2.7, p. 42, and (2.37)–(2.38) with `γ = 0`, p. 43, rendered 2026-11-07 | the header names the constant case and a continuous `φ`; the ledger row now names `φ` continuous on `R` too |
+| `theories/Differential/MeanValueCurve.v` | overstated, reworded | Wang, *Banach Calculus* (2012-04-26), 2.2.3, p. 7, author's PDF, 2026-11-07 | said "the statement is Wang's"; Wang bounds the increment by `‖f' (c)‖ ‖x - y‖` at some `c`, `mvi_curve` by a bound `M` on every derivative. Header and ledger now say so |
+| `theories/Differential/MeanValueIneq.v` | overstated, reworded | the same, and Lebl, *Basic Analysis II*, version 6.3, Proposition 8.4.2, p. 46, text, 2026-11-07 | the same weaker form, for `f` on all of `E`; Lebl's Proposition 8.4.2 is that form, matched one segment at a time. Header and ledger now say so |
+| `theories/Differential/StrictDeriv.v` | matches | Wang, *Banach Calculus* (2012-04-26), 3.2, p. 10, author's PDF, 2026-11-07 | cites the contraction estimate of Wang's proof as such; the notion is Mathlib's. Until now read only through the hint |
+| `theories/Differential/InverseFunction.v` | overstated, reworded | Wang, *Banach Calculus* (2012-04-26), 3.2, pp. 10–11, and Lebl, *Basic Analysis II*, version 6.3, Theorem 8.5.1, p. 51, both rendered 2026-11-07 | cited both "for the statement". The inverse here is unique in a closed ball, with no open `V`, `W` and no continuity or differentiability, where theirs is `Cᵖ` and `C¹`. The hypothesis, strict differentiability at `x₀`, is weaker. Header and ledger now say so |
+| `theories/Differential/InverseFunctionDeriv.v` | overstated, reworded | Wang, *Banach Calculus* (2012-04-26), 3.2, p. 11, rendered 2026-11-07 | `(f⁻¹)' (b) = f' (f⁻¹ (b))⁻¹` at every `b`, with `f⁻¹` of class `Cᵖ`, in Wang; here at `b = f x₀` only. Header and ledger now say so; map row (b2) says "at the centre" |
+| `theories/Differential/ImplicitLift.v` | matches | Wang, *Banach Calculus* (2012-04-26), 3.3, p. 11, rendered, and Lebl, *Basic Analysis II*, version 6.3, p. 55, text, 2026-11-07 | the lift of Wang's proof and Lebl's "complete the basis" remark after Proposition 8.5.5, cited as such; the ledger's locator now names the remark |
+| `theories/Differential/ImplicitFunction.v` | overstated, reworded | Wang, *Banach Calculus* (2012-04-26), 3.3, p. 11, rendered, and Lebl, *Basic Analysis II*, version 6.3, Theorem 8.5.6, p. 55, text, 2026-11-07 | Wang's `g` is the unique continuous one and `Cᵖ`, Lebl's `C¹` on an open `W`; here `g` is unique pointwise in a closed ball and differentiable at `a` only, with no continuity. Header, ledger and map row (b3) now say so |
+| `theories/Differential/InverseFunctionRn.v` | overstated, reworded | Lebl, *Basic Analysis II*, version 6.3, Theorem 8.5.1, p. 51, rendered 2026-11-07 | the header named Lebl's stronger hypothesis but not his stronger conclusion, open `V`, `W` and `g` `C¹` on `W`; here `g` has a derivative at `f x₀` only. Now named |
+| `theories/Differential/ImplicitFunctionRn.v` | overstated, reworded | Lebl, *Basic Analysis II*, version 6.3, Theorem 8.5.6, p. 55, text, 2026-11-07 | Lebl's `g` is `C¹` on an open `W`; here it has a derivative at `a` only, the value his formula gives. Now named |
+| `theories/Functional/NormBall.v` | matches | none | cites no numbered result, only a step of `docs/hints/23-calculus.md` |
+| `theories/Functional/ProductBanach.v` | matches | none | the same |

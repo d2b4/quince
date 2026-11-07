@@ -15,8 +15,11 @@
     No excluded middle and no choice are used.
 
     Original; C.-L. Wang, *Banach Calculus*, lecture notes, National Taiwan
-    University (dated 2012-04-26), 3.2, p. 11, for the statement
-    [(f⁻¹)' (f x₀) = f' (x₀)⁻¹], read through docs/hints/23-calculus.md.
+    University (dated 2012-04-26), 3.2, p. 11, read in the author's PDF on 2026-11-07, the case
+    [b = f x₀] of his [(f⁻¹)' (b) = f' (f⁻¹ (b))⁻¹]: he proves it at every
+    [b] of the ball, with [f⁻¹] of class [Cᵖ], and this file at [f x₀]
+    only. The Lipschitz bound is his [|x₁ - x₂| < 2 |y₁ - y₂|], with [K]
+    for the norm of [f' (x₀)⁻¹].
 
     Contents:
     1. The centre and the fixed points

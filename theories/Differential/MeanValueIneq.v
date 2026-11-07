@@ -13,7 +13,13 @@
     Original; the statements are C.-L. Wang's, *Banach Calculus*, lecture
     notes, National Taiwan University (dated 2012-04-26), 2.2.3, p. 7, and
     J. Lebl's, *Basic Analysis II*, version 6.3, Proposition 8.4.2, p. 46
-    (the [Rⁿ] case, on a convex open set).
+    (the [Rⁿ] case, on a convex open set), both read in the author's PDF on 2026-11-07 and in the
+    text. Wang's 2.2.3 finds a point [c] of the segment with
+    [‖f x - f y‖ ≤ ‖f' (c)‖ ‖x - y‖], for [f] on an open [U];
+    [mean_value_ineq] is the weaker form with a bound [M] on every
+    derivative along the segment, for [f] on all of [E]. Lebl's
+    Proposition 8.4.2 is that form on a convex open set of [Rⁿ], which
+    follows one segment at a time.
 
     Contents:
     1. Lines and segments

@@ -13,10 +13,12 @@
     ([Rle_lt_dec]), so no excluded middle is used, and no choice: the least
     upper bound is data ([Reals/Completeness.completeness]).
 
-    Original; the statement is C.-L. Wang's, *Banach Calculus*, lecture
-    notes, National Taiwan University (dated 2012-04-26), 2.2.3, p. 7, for
-    a curve; the continuous induction is the route of
-    docs/hints/23-calculus.md.
+    Original; a weaker form of C.-L. Wang's mean value theorem, *Banach
+    Calculus*, lecture notes, National Taiwan University (dated 2012-04-26),
+    2.2.3, p. 7, for a curve, read in the author's PDF on 2026-11-07: Wang bounds the
+    increment by [‖f' (c)‖ ‖x - y‖] for some [c] on the segment, this file by
+    a bound [M] on every derivative along it. The continuous induction is
+    the route of docs/hints/23-calculus.md.
 
     Contents:
     1. The increment near a point

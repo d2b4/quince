@@ -20,8 +20,13 @@
     Original; C.-L. Wang, *Banach Calculus*, lecture notes, National Taiwan
     University (dated 2012-04-26), 3.2, pp. 10–11, and J. Lebl, *Basic
     Analysis II*, version 6.3, Theorem 8.5.1, p. 51 (the [Rⁿ] case), for
-    the statement and the contraction; read through
-    docs/hints/23-calculus.md.
+    the contraction, read in the author's PDF on 2026-11-07 and in the text. The
+    statement is weaker than theirs in its conclusion: a local inverse for
+    [y] near [f x₀], unique in a closed ball about [x₀], with no open sets
+    [V], [W] such that [f (V) = W] and no continuity or differentiability
+    of the inverse, which InverseFunctionDeriv adds at [f x₀] only. Their
+    inverses are [Cᵖ] and [C¹]. Its hypothesis is weaker too: [f] strictly
+    differentiable at [x₀], not [C¹] near it.
 
     Contents:
     1. The step

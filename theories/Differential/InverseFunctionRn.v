@@ -18,7 +18,10 @@
 
     Original; J. Lebl, *Basic Analysis II*, version 6.3 (2026-05-15),
     Theorem 8.5.1, p. 51, for the statement, there with [f] continuously
-    differentiable on an open set and [f' (p)] invertible.
+    differentiable on an open set and [f' (p)] invertible. Lebl's
+    conclusion is stronger: open [V], [W] with [f (V) = W], and [g]
+    continuously differentiable on [W] with [g' (y) = f' (g y)⁻¹]; here [g]
+    has a derivative at [f x₀] only.
 
     Contents:
     1. Squared distances and distances

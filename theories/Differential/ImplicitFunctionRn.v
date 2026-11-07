@@ -26,7 +26,9 @@
     Original; J. Lebl, *Basic Analysis II*, version 6.3 (2026-05-15),
     Theorem 8.5.6, p. 55, for the statement, there with [f] continuously
     differentiable on an open subset of [Rⁿ⁺ᵐ] and the Jacobian
-    [∂ (f₁, …, fₘ) / ∂ (y₁, …, yₘ)] non-zero at [(p, q)].
+    [∂ (f₁, …, fₘ) / ∂ (y₁, …, yₘ)] non-zero at [(p, q)]. Lebl's [g] is
+    [C¹] on an open [W]; here [g] has a derivative at [a] only, the one his
+    formula for [g' (p)] gives.
 
     Contents:
     1. The implicit function theorem on Rⁿ × Rᵐ

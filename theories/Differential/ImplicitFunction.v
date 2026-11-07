@@ -17,10 +17,14 @@
     No excluded middle and no choice are used.
 
     Original; C.-L. Wang, *Banach Calculus*, lecture notes, National Taiwan
-    University (dated 2012-04-26), 3.3, p. 11, read through
-    docs/hints/23-calculus.md, and J. Lebl, *Basic Analysis II*, version 6.3
-    (2026-05-15), Theorem 8.5.6, p. 55, read in the text, for the [R]ⁿ
-    case and the derivative [g' (p) = - (A_y)⁻¹ A_x].
+    University (dated 2012-04-26), 3.3, p. 11, read in the author's PDF on 2026-11-07, and
+    J. Lebl, *Basic Analysis II*, version 6.3 (2026-05-15), Theorem 8.5.6,
+    p. 55, read in the text, for the [R]ⁿ case and the derivative
+    [g' (p) = - (A_y)⁻¹ A_x]. The conclusion is weaker than theirs: Wang's
+    [g] is the unique continuous one and is [Cᵖ], Lebl's is [C¹] on an open
+    [W]; here [g x] is unique in a closed ball for each [x], [g] has a
+    derivative at [a] only, and no continuity of [g] is proved. The
+    hypothesis is weaker too: [f] strictly differentiable at [(a, b)].
 
     Contents:
     1. The implicit function theorem
