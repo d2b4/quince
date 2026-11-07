@@ -1111,4 +1111,44 @@ are under [literature/](literature/README.md).
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-None open.
+**S12-17.** Eighteen imports of `Topology/` files that the importing file compiles
+without, none of them using a name the module declares; each was removed alone from a
+scratch copy, which compiled against the built tree. `InnerNorm` in `DeepLearning/StageSuppSeries`,
+`Differential/StokesHalfReading`, `MDP/DvoretzkyAS`, `DvoretzkyL2`, `Measure/CondExpSets`
+and `L2Inner`; `FilterLimit` in `Differential/ChartSum` and `PartitionIntegral`; `Interior`
+in `Differential/ChartSum`, `ManifoldIntegral` and `PartitionIntegral`; `SupMetric` in
+`Differential/DiffeoCube` and `DiffeoIntegral`; `Parallelogram` in `Measure/CondExpL2`,
+`CondExpSets` and `L2Sub`; `CompactInterval` in `Measure/IteratedVec` and
+`Probability/UnitUniform`. Fixing it shortens rebuilds of these files, and everything above them
+inherits the cost until it is fixed. The fix removes
+all eighteen together, and adds an import to any file further up that relied on one. The
+check looked only at imports with no declared name used, so the fix batch need not take
+this list as complete.
+
+**S12-18.** The open rays of `R` are proved twice, and an open interval by hand beside
+them. `Differential/ClosedBall`'s `open_half_line` and `open_half_line_lt` state what
+`Topology/RealSpace`'s `open_R_gt` and `open_R_lt` state, each by five lines from
+`open_metric_iff` where the originals are one line from `open_lt`. `Measure/LebesgueInterval`'s
+`open_open_interval` takes 12 lines; in a scratch file `exact (open_meet _ _ (open_R_gt c)
+(open_R_lt d))`, with `istopology_metric Rdist` in context, proved it. The users are
+`Differential/ClosedBall`, `SmoothInv`, `SmoothPlateau`, `BumpSum`, `BumpCover` and
+`HalfInterior`, and `Measure/VecGrid`, `IntervalApprox` and `StepFunction`. Fixing it
+leaves one statement for a ray, on which later Differential and Measure files build. The
+fix moves the rays beside `open_lt` in `Topology/RealContinuous`, so that these files do
+not load `DistSet` through `RealSpace`, deletes the copies, and derives `open_open_interval`.
+
+**S12-19.** `Topology/Baire` (255 lines) and `Topology/BarInduction` (258) are over the
+line guideline and split by subject. `Differential/WeakLimit` and `WeakCompact` import
+`Baire` for the definition `IsDenseSeq` alone, so a separable Hilbert space loads the
+Baire category theorem and its nested balls. The last 98 lines of `BarInduction` are one
+subject, its section 3, monotone bar induction implying decidable. Fixing it brings both
+files under the guideline, and the Differential files stop rebuilding when the Baire proof
+changes. `BarInductionTypes` and `FanTheorem` build on `BarInduction`. The fix moves
+`IsDense`, `IsDenseSeq`, `dense_seq_image` and `empty_interior` to a new `Topology/Dense`,
+and section 3 to a new `Topology/BarInductionPrefix`, with their ledger rows and map cells;
+the declarations keep their statements.
+
+**S12-20.** The section `Singletons` of `Topology/Base` takes `` `{Funext} `` (line 131),
+and a scratch copy without it compiles, so no declaration there uses it. Nothing builds on
+the hypothesis, but it misstates what the section needs, as those of S26-5 did. The fix
+deletes it.
