@@ -70,13 +70,9 @@ Section ComplexIntegral.
   Global Instance cintegrable_neg (g : X -> C) `{!IsCIntegrable g}
     : IsCIntegrable (fun x => - g x).
   Proof.
-    pose proof (integrable_scal mu (- 1) (fun x => Re (g x))) as a.
-    pose proof (integrable_scal mu (- 1) (fun x => Im (g x))) as b.
     split.
-    - refine (transport (IsIntegrable mu) (path_forall _ _ _) a).
-      intros x. cbn. ring_paths.
-    - refine (transport (IsIntegrable mu) (path_forall _ _ _) b).
-      intros x. cbn. ring_paths.
+    - exact (integrable_opp mu (fun x => Re (g x))).
+    - exact (integrable_opp mu (fun x => Im (g x))).
   Qed.
 
   (** * 2. The integral *)

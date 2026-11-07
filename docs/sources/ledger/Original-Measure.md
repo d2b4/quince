@@ -252,4 +252,5 @@ Notes:
 119. (increasing integrable `u n ≥ 0` tending to `F` pointwise, with `∫ u n` tending to `l`, give `∫ F = l` in `[0, ∞]`: the `u n` read in `[0, ∞]` have `F` as supremum and their integrals `l` (`is_sup_of_real_cv`), and monotone convergence (`lintegral_sup_seq`) joins the two; the step shared by `Probability/DensityIntegrable`, `DensityHalfLine`, `HalfLineCdf` and `DensityUnitInterval`, written out in each until 2026-11-05 (S6-28); Folland, section 2.2)
 | `theories/Measure/MeasurableSqrt.v` | original over `Analysis/Sqrt`, `Measure/MeasurableReal`; moved from `Statistics/TDensity` |
 | `theories/Measure/ComplexIntegral.v` | original over `Measure/IntegralLinear`, `Analysis/ComplexModulus` |
+| `theories/Measure/ComplexFubini.v` | original over `Measure/Tonelli`, `Fubini`, `ComplexIntegral` |
 | `theories/Measure/L1Subsequence.v` | original over `Measure/LpTelescope`, `LpComplete`; Axler, *Measure, Integration & Real Analysis* (GTM 282, 2020), 7.23, p. 205, at `p = 1` |

@@ -77,9 +77,9 @@ point `v` where `f` is continuous.
    `Cintegral_translate`, `Cintegral_dilate`) and `Fourier/TransformDecay`
    (`fourier_transform_uniform`, `riemann_lebesgue_line`, `integral_window_cv`).
 4. Translation, modulation and dilation landed with step 3, `fourier_dilate` for any `b <> 0`
-   with `/ Rabs b`, as Axler's 11.55(c). What remains is the multiplication formula, (a2b), by
-   `Fubini` on `lebesgue × lebesgue`, the integrand `f(x) g(t) e^{−2πitx}` measurable through
-   `measurable_fst`, `measurable_snd` and `measurable_real_mult`.
+   with `/ Rabs b`, as Axler's 11.55(c). The multiplication formula landed as (a2b) on 2026-11-06,
+   `Fourier/Multiplication` (`fourier_multiplication`), over `Measure/ComplexFubini`
+   (`integrable_prod_mult`, `cintegrable_prod_mult`, `Cintegral_fubini`).
 5. The Gaussian. `∫ e^{−πx²} = 1` is `NormalDensity.normal_formula` at
    `μ = 0`, `σ = 1/√(2π)` with `DensityMeasure`'s monotone limit
    (`dmeasure_top`). The imaginary part of its transform is `0` by
@@ -104,10 +104,6 @@ point `v` where `f` is continuous.
 Definition gaussian (x : R) : R := exp (- (pi * (x * x))).
 Definition gauss_kernel (e x : R) : R := / e * gaussian (x / e).
 (* over `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} *)
-Theorem fourier_multiplication (f g : R -> C) `{!IsCIntegrable lebesgue f}
-  `{!IsCIntegrable lebesgue g}
-  : Cintegral lebesgue (fun t => fourier_transform f t * g t)
-    = Cintegral lebesgue (fun t => f t * fourier_transform g t).
 Theorem fourier_deriv (f : R -> C) `{!IsCIntegrable lebesgue f}
   `{!IsCIntegrable lebesgue (fun x => C_of_R x * f x)} (t : R)
   : prod (derivable_pt_lim (fun s => Re (fourier_transform f s)) t
