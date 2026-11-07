@@ -29,11 +29,11 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Fin Operations Notations Orders Subsets HPropLattice.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import FreeModule.
 From Quince.LinearAlgebra Require Import DotProduct.
-From Quince.Analysis Require Import OpenVec OpenSubsets VectorBounds.
+From Quince.Analysis Require Import OpenVec OpenSubsets VectorBounds Sqrt.
 From Quince.Topology Require Import CompactBox.
 From Quince.Measure Require Import SigmaAlgebra SigmaGenerated PiLambda VecSigma VecGrid
   VecBoxUnique.
@@ -46,21 +46,6 @@ Global Instance ispisystem_isopenvec {n : nat} : IsPiSystem (IsOpenVec (n := n))
 Proof. intros U V oU oV. exact (isopenvec_meet U V oU oV). Qed.
 
 (** * 2. Boxes *)
-
-(** [k² < d²] with [0 < d] puts [k] above [-d] and below [d]. *)
-Lemma coord_bound_of_sq_lt (k d : R) (pd : 0 < d) (q : k * k < d * d) : (- d < k) * (k < d).
-Proof.
-  split.
-  - destruct (Rle_lt_dec k (- d)) as [l | l]; [| exact l]. apply Empty_rec.
-    assert (l' : d ≤ - k) by linarith.
-    pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ pd) l') as k1.
-    pose proof (Rmult_le_compat_r _ _ _ (Rle_trans _ _ _ (Rlt_le_incl _ _ pd) l') l') as k2.
-    assert (e : - k * - k = k * k) by ring_paths. rewrite e in k2. linarith.
-  - destruct (Rle_lt_dec d k) as [l | l]; [| exact l]. apply Empty_rec.
-    pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ pd) l) as k1.
-    pose proof (Rmult_le_compat_r _ _ _ (Rle_trans _ _ _ (Rlt_le_incl _ _ pd) l) l) as k2.
-    linarith.
-Qed.
 
 Section Boxes.
 
@@ -84,13 +69,13 @@ Section Boxes.
       apply tr. exists ((a i - y i) * (a i - y i)).
       split; [exact (Rmult_lt_0_compat _ _ pd pd) |].
       intros k hk w. pose proof (Rle_lt_trans _ _ _ (coord_sq_le k i) hk) as q.
-      pose proof (snd (coord_bound_of_sq_lt _ _ pd q)) as c.
+      pose proof (fst (Rabs_def2 _ _ (abs_lt_of_sqr_lt _ _ pd q))) as c.
       pose proof (fst (w i)) as w'. change (a i ≤ y i + k i) in w'. linarith.
     - assert (pd : 0 < y i - b i) by linarith.
       apply tr. exists ((y i - b i) * (y i - b i)).
       split; [exact (Rmult_lt_0_compat _ _ pd pd) |].
       intros k hk w. pose proof (Rle_lt_trans _ _ _ (coord_sq_le k i) hk) as q.
-      pose proof (fst (coord_bound_of_sq_lt _ _ pd q)) as c.
+      pose proof (snd (Rabs_def2 _ _ (abs_lt_of_sqr_lt _ _ pd q))) as c.
       pose proof (snd (w i)) as w'. change (y i + k i ≤ b i) in w'. linarith.
   Qed.
 

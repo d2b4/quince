@@ -18,7 +18,7 @@
     rather than through their logarithms; one statement for
     [0 ≤ aₙ ≤ 1], upstream's case [aₙ < 1] being an instance; a term
     smaller than [ε] from its square smaller than [ε²] by factoring,
-    with no square root.
+    with no square root ([abs_lt_of_sqr_lt], now in Analysis/Sqrt).
 
     Contents:
     1. Divergence to infinity
@@ -36,7 +36,7 @@ From Quince.Hierarchy Require Import Operations Notations RangeSum OrderedSquare
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Dist
   Archimedean.
 From Quince.Numbers Require Import Linarith.
-From Quince.Analysis Require Import Exp Sequences Series InfiniteProduct.
+From Quince.Analysis Require Import Exp Sequences Series InfiniteProduct Sqrt.
 Local Open Scope hierarchy_scope.
 
 (** * 1. Divergence to infinity *)
@@ -91,20 +91,6 @@ Proof.
 Qed.
 
 (** * 3. Series of squares *)
-
-Lemma abs_lt_of_sqr_lt (x e : R) (he : 0 < e) (h : x * x < e * e) : Rabs x < e.
-Proof.
-  pose proof (Rabs_pos x) as p. assert (q : 0 < Rabs x + e) by linarith.
-  assert (s : Rabs x * Rabs x = x * x)
-    by (rewrite <- Rabs_mult; exact (Rabs_pos_eq _ (Rle_0_sqr x))).
-  assert (n : (Rabs x - e) * (Rabs x + e) < 0).
-  { assert (r : (Rabs x - e) * (Rabs x + e) = x * x - e * e) by (rewrite <- s; ring_paths).
-    rewrite r. linarith. }
-  pose proof (Rmult_lt_compat_r _ _ _ (Rinv_pos _ q) n) as m.
-  assert (r : (Rabs x - e) * (Rabs x + e) * / (Rabs x + e) = Rabs x - e).
-  { rewrite <- Rmult_assoc, (Rinv_l _ (Rlt_neq _ q)). ring_paths. }
-  rewrite r in m. assert (z : 0 * / (Rabs x + e) = 0) by ring_paths. rewrite z in m. linarith.
-Qed.
 
 Theorem series_sqr_lim_0 (a : nat -> R) (l : R) (s : infinite_sum (fun k => a k * a k) l)
   : Un_cv a 0.

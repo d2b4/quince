@@ -28,7 +28,7 @@ From Quince.Combinatorics Require Import ListSum.
 From Quince.Algebra Require Import Module FreeModule.
 From Quince.LinearAlgebra Require Import DotProduct.
 From Quince.Analysis Require Import Continuity FrechetDerivative ContinuityVec ParamContinuity
-  JointContinuity ProductDivergent.
+  JointContinuity Sqrt.
 
 Local Open Scope hierarchy_scope.
 

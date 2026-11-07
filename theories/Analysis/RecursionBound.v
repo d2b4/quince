@@ -44,7 +44,7 @@ From Quince.Hierarchy Require Import Operations Notations RangeSum OrderedSquare
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences LimitAlgebra Series AbsoluteSeries
-  InfiniteProduct ProductDivergent.
+  InfiniteProduct Sqrt.
 Local Open Scope hierarchy_scope.
 
 (** * 1. Products over a segment *)

@@ -30,7 +30,7 @@ From Quince.Hierarchy Require Import Notations OrderedSquares RangeSum Projectiv
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Dist Sum
   Completeness.
 From Quince.Numbers Require Import Linarith.
-From Quince.Analysis Require Import Sequences LimitOrder MonotoneConvergence Series ProductDivergent
+From Quince.Analysis Require Import Sequences LimitOrder MonotoneConvergence Series
   Pi Sqrt.
 From Quince.LinearAlgebra Require Import Orthonormal.
 From Quince.Measure Require Import MeasurableReal Borel Integrable IntegralLinear LpIntegrable

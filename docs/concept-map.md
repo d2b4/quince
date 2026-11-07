@@ -1111,16 +1111,6 @@ are under [literature/](literature/README.md).
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-**S13-18.** `Measure/VecOpenSigma`'s `coord_bound_of_sq_lt` (`k² < d²` and `0 < d` give
-`-d < k < d`, by hand over twelve lines) is `Analysis/ProductDivergent`'s `abs_lt_of_sqr_lt`
-followed by `Reals/Abs`'s `Rabs_def2`; a scratch file proved it so. The general lemma sits in a file
-on infinite products, whose imports `Exp`, `Series` and `InfiniteProduct` a user must load
-for a fact about squares. Fixing it removes the copy and lets `VecOpenSigma` use the lemma
-without those imports. Built on it: `abs_lt_of_sqr_lt` has uses in `JointContinuityVec`,
-`RadialContinuity`, `RecursionBound`, `CylinderAtlas`, `DiffeoGood` and `RiemannLebesgue`. The
-fix moves `abs_lt_of_sqr_lt` to `Analysis/Sqrt`, beside `abs_le_sqrt` (that file already loads
-`Numbers/Linarith`), adds imports where needed, and deletes the copy.
-
 **S13-19.** Three files of `theories/Measure/` are on no row of the map, so those rows'
 Sources cells no longer match their files: `IncreasingLimit` (`lintegral_increasing_cv`,
 landed in `6037deaf`, the fix of S6-28, used by `Fourier/Plancherel` and `Probability/DensityHalfLine`, among

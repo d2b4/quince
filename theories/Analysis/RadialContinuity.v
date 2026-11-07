@@ -34,7 +34,7 @@ From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import Module FreeModule.
 From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm.
 From Quince.Analysis Require Import Sequences Integral IntegralLinear IntegralRel ParamCover
-  ParamContinuity FrechetDerivative ContinuityVec VectorBounds ProductDivergent OpenVec
+  ParamContinuity FrechetDerivative ContinuityVec VectorBounds Sqrt OpenVec
   RadialIntegral.
 
 Local Open Scope hierarchy_scope.

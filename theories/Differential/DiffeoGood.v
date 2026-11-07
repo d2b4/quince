@@ -32,7 +32,7 @@ From Quince.Combinatorics Require Import ListSum FiniteSumRing.
 From Quince.Algebra Require Import FreeModule Matrix.
 From Quince.LinearAlgebra Require Import DotProduct Determinant LinearMap.
 From Quince.Analysis Require Import FrechetDerivative OpenVec ContinuityVec ContinuityDet
-  VectorBounds ContinuousPartials ProductDivergent Sequences AbsoluteSeries.
+  VectorBounds ContinuousPartials Sqrt Sequences AbsoluteSeries.
 From Quince.Measure Require Import LebesgueVec LinearIntegral.
 From Quince.Differential Require Import C1Diffeo DiffeoCube DiffeoGrid.
 

@@ -32,7 +32,7 @@ From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import FreeModule.
 From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm.
 From Quince.Topology Require Import Space Interior FilterLimit Metric RealMetric ProductTopology.
-From Quince.Analysis Require Import Sequences OpenVec OpenSubsets CylinderIntegral ProductDivergent.
+From Quince.Analysis Require Import Sequences OpenVec OpenSubsets CylinderIntegral Sqrt.
 From Quince.Differential Require Import CkOn SmoothOn Chart Atlas SmoothMap ClosedBall.
 
 Local Open Scope hierarchy_scope.
