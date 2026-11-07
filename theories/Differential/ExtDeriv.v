@@ -18,8 +18,11 @@
     Sjamaar, *Manifolds and Differential Forms*, revised edition (2017),
     section 2.2, p. 20: [d α = Σ_I d f_I dx_I] with
     [d f = Σᵢ (∂f/∂xᵢ) dxᵢ], which is [Σᵢ dxᵢ ∧ ∂α/∂xᵢ];
-    Proposition 2.5(i), p. 21, linearity; Proposition 2.6, p. 22,
-    [d (d α) = 0], read in the rendered pages.
+    Proposition 2.6, p. 22, [d (d α) = 0], for which Sjamaar's proof
+    needs [C²], read in the rendered pages. The linearity of
+    Proposition 2.5(i), p. 21, is not proved here: [rpartial_ext_deriv]
+    only carries partials of [D] to partials of [d], and additivity is
+    [FormSums]' [ext_deriv_plus].
 
     Contents:
     1. The exterior derivative

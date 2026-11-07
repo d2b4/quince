@@ -667,8 +667,9 @@ was not read (closed).
    of the coefficient map `y ↦ w y v` with family `P · · v`, for every
    `v`. One family serves all `v`, so `P u y` is again a map on
    `Fin k -> fvec n`.
-2. The wedge, by the alternation over all of `S_{k+l}` with Spivak's
-   normalisation `1 / (k! l!)`: `fsum` over `Fin (l + k) <~> Fin (l + k)`
+2. The wedge, by the alternation over all of `S_{k+l}` with the
+   normalisation `1 / (k! l!)`, which agrees with Sjamaar's Exercise
+   7.7 (iv), p. 100 (Spivak not read): `fsum` over `Fin (l + k) <~> Fin (l + k)`
    of `sign_ring s` times the two factors read through `equiv_fin_add`.
    Multilinearity in each slot comes from the factors'. The value is
    antisymmetric for any factors (reindex the sum by `s ∘ swap a b`,

@@ -15,8 +15,11 @@
     [Tensor/IteratedPartialsOpen].
     Sjamaar, *Manifolds and Differential Forms*, revised edition (2017),
     Definition 7.16 (p. 99): a [k]-form on [M] is a choice, at each point,
-    of an alternating [k]-multilinear map on the tangent space, here on
-    [R]ⁿ itself; Proposition 2.1 (p. 19) for graded commutativity.
+    of an alternating [k]-multilinear map on the tangent space, which
+    depends smoothly on the point; here on [R]ⁿ itself, and [IsFormOn]
+    asks no regularity, which [IsFormPartialsOn] adds to order [K].
+    Proposition 2.1 (p. 19) for graded commutativity, there for chapter
+    2's product of forms [Σ f_I dx_I], here for the pointwise wedge.
 
     Contents:
     1. Forms

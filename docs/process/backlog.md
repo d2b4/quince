@@ -341,3 +341,11 @@ maintain status columns. Pitfalls met while proving are in
   2026-11-07; the first was timed. Still to do: the rest of step (3), the
   high-risk files first, and step (4), reporting the counts per verdict
   to the owner.
+- 2026-11-07: `Tensor/WedgeAssoc`'s header, ledger note 144, map row
+  (a2) of section 24 and the hint attribute the absorption argument for
+  associativity to Spivak, *Calculus on Manifolds*, chapter 4, which no
+  session has read (the book is closed and not in the library). The
+  citation sweep marked it source unread on 2026-11-07. Read chapter 4's
+  associativity (with its edition and page) and record the verdict in
+  `docs/sources/citation-sweep.md`, or replace the attribution with a
+  source that can be read.

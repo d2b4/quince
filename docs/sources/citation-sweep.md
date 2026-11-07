@@ -37,11 +37,11 @@ none overstated, but three cited the wrong page or result.
 
 | Verdict | Files |
 | --- | --- |
-| matches | 23 |
+| matches | 29 |
 | differs, says so | 16 |
-| overstated, reworded | 20 |
+| overstated, reworded | 22 |
 | wrong result or page | 7 |
-| source unread | 0 |
+| source unread | 1 |
 
 ## Timing
 
@@ -121,3 +121,12 @@ time to get and read it.
 | `theories/Differential/DiffeoMeasurableEq.v` | differs, says so | Sjamaar, the same, B.9, p. 151 | measurable `E ⊆ U` for B.9's integrable functions, named |
 | `theories/Differential/DiffeoIntegral.v` | differs, says so | the same | quotes B.9 and names `f` read on `V` through `1_V` and the integrability shown equivalent; `integral_diffeo` asks no integrability, by the library's `integral` |
 | `theories/Measure/VecOpenSigma.v` | overstated, reworded | Tao, *An Introduction to Measure Theory* (2011), Exercise 1.7.19 (iv), p. 195 of the author's preliminary version (<https://terrytao.files.wordpress.com/2012/12/gsm-126-tao5-measure-book.pdf>, PDF page = printed page + 16), rendered 2026-11-07 | cited the exercise for the statement, unnamed that Tao's is two Borel factors `Rᵈ`, `Rᵈ'` and this `n` factors `R` through cylinders, with no page. Header and ledger row now say so. `VecGrid` and `VecBoxUnique` cite the same exercise and are unswept |
+| `theories/Differential/Forms.v` | overstated, reworded | Sjamaar, *Manifolds and Differential Forms*, revised edition (2017), Definition 7.16, p. 99, and Proposition 2.1, p. 19, rendered 2026-11-07 (<https://pi.math.cornell.edu/~sjamaar/manifolds/manifold.pdf>, PDF page = printed page + 6) | quoted 7.16 without its "depends smoothly on `x`", which `IsFormOn` does not ask; header and ledger row now name it, and that 2.1 is for chapter 2's product `Σ f_I dx_I`, here the pointwise wedge |
+| `theories/Tensor/Wedge.v` | matches | the same, Exercise 7.7, p. 100, and the product of covectors as a determinant, p. 96, rendered 2026-11-07 | cites 7.7 for `Alt` and (iv), with which the normalisation `1 / (k! l!)` agrees; claims no result of Sjamaar's. The hint had called the normalisation Spivak's, unread; it now cites 7.7 (iv) |
+| `theories/Tensor/BlockSign.v` | matches | none | cites no work |
+| `theories/Tensor/WedgeComm.v` | matches | the same, Proposition 2.1, p. 19 | `b ∧ a = (-1)^(k l) a ∧ b`, for any `a`, `b`, with `v` read through `transport Fin (nat_add_comm k l)` |
+| `theories/Tensor/PermExtend.v` | matches | none | cites no work |
+| `theories/Tensor/WedgeAssoc.v` | source unread | none | attributes the absorption argument to Spivak, *Calculus on Manifolds*, chapter 4, not read and says so; a backlog line of 2026-11-07 asks for it |
+| `theories/Differential/ExtDeriv.v` | overstated, reworded | the same, section 2.2, p. 20, Propositions 2.5 and 2.6, pp. 21–22, rendered 2026-11-07 | cited 2.5(i), linearity, which the file does not prove (`rpartial_ext_deriv` carries partials to partials; additivity is `FormSums`' `ext_deriv_plus`). Header, ledger row and map row (b) now cite only 2.6, which Sjamaar proves for `C²`, as `ext_deriv_ext_deriv` asks |
+| `theories/Differential/FormPartials.v` | matches | none | cites no work |
+| `theories/Tensor/WedgeLinear.v` | matches | none | cites no work |
