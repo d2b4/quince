@@ -335,8 +335,6 @@ maintain status columns. Pitfalls met while proving are in
 - 2026-11-07: owner request, relayed by another session: the citation
   sweep, now item 0 of `docs/process/selecting-sources.md`, with its
   record in `docs/sources/citation-sweep.md`. Steps (1) and (2) landed on
-  2026-11-07 except (1)'s nonlinear example for
-  `Differential/DifferentiableDependence` (`f = sin` in one dimension,
-  through `LinearizeAlong.differentiable_dependence_deriv`, the solutions
-  from `PicardLindelof.picard_lindelof`). Still to do: that example, step
-  (3), and step (4), reporting the counts per verdict to the owner.
+  2026-11-07, with (1)'s nonlinear example `Differential/DependenceSine`.
+  Still to do: step (3), the high-risk files first, and step (4),
+  reporting the counts per verdict to the owner.
