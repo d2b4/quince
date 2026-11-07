@@ -19,7 +19,7 @@ From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Universes.
 From Quince.Hierarchy Require Import FinSets Operations Notations Subsets Projective RangeSum List.
 From Quince.Reals Require Import Axioms Derived Ring Order.
 From Quince.Algebra Require Import FreeModule.
-From Quince.Topology Require Import Space FilterLimit Compact Interior.
+From Quince.Topology Require Import Space FilterLimit Compact.
 From Quince.Measure Require Import SigmaAlgebra Borel MeasurableReal IndicatorReal Integrable
   IntegralLinear VecSigma LebesgueVec.
 From Quince.Differential Require Import Chart Atlas ManifoldForm FormChart SmoothForm Orientation

@@ -26,7 +26,7 @@ From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import Fin Operations Notations Projective.
 From Quince.Reals Require Import Axioms Derived Ring Inequalities.
 From Quince.LinearAlgebra Require Import PermSum.
-From Quince.Topology Require Import CompactInterval CompactBox.
+From Quince.Topology Require Import CompactBox.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ProductSigma ExtendedReal
   ExtendedSeries MeasurableExtended Measure Integral Integrable ProductMeasure
   ProductSigmaFinite Tonelli Fubini ChangeOfVariables LebesgueBorel VecSigma LebesgueVec.

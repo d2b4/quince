@@ -45,7 +45,7 @@ From Quince.Combinatorics Require Import FiniteTypes.
 From Quince.Algebra Require Import FreeModule Matrix.
 From Quince.LinearAlgebra Require Import Determinant.
 From Quince.Analysis Require Import OpenVec OpenSubsets.
-From Quince.Topology Require Import Metric SupMetric CompactBox EuclideanCompact.
+From Quince.Topology Require Import Metric CompactBox EuclideanCompact.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel Measure MeasureLimits
   ExtendedReal ExtendedSeries ExtendedArith ExtendedSup MeasurableReal MeasurableExtended
   IndicatorReal SimpleIntegral Integral Integrable IteratedIntegral WithDensity ChangeOfVariables

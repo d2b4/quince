@@ -32,7 +32,7 @@ From Quince.Reals Require Import Axioms Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.LinearAlgebra Require Import InnerProduct.
 From Quince.Topology Require Import Space Filter FilterConstructions FilterLimit Compact Metric
-  MetricLimit CompleteMetric ClosedLimit InnerNorm Parallelogram NearestExists DistSet.
+  MetricLimit CompleteMetric ClosedLimit InnerNorm NearestExists DistSet.
 From Quince.Algebra Require Import Submodule.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal Measure
   MeasurableReal LpIntegrable LpSpace LpComplete LpSpaceComplete L2Hilbert SubSigma.

@@ -1111,20 +1111,6 @@ are under [literature/](literature/README.md).
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-**S12-17.** Eighteen imports of `Topology/` files that the importing file compiles
-without, none of them using a name the module declares; each was removed alone from a
-scratch copy, which compiled against the built tree. `InnerNorm` in `DeepLearning/StageSuppSeries`,
-`Differential/StokesHalfReading`, `MDP/DvoretzkyAS`, `DvoretzkyL2`, `Measure/CondExpSets`
-and `L2Inner`; `FilterLimit` in `Differential/ChartSum` and `PartitionIntegral`; `Interior`
-in `Differential/ChartSum`, `ManifoldIntegral` and `PartitionIntegral`; `SupMetric` in
-`Differential/DiffeoCube` and `DiffeoIntegral`; `Parallelogram` in `Measure/CondExpL2`,
-`CondExpSets` and `L2Sub`; `CompactInterval` in `Measure/IteratedVec` and
-`Probability/UnitUniform`. Fixing it shortens rebuilds of these files, and everything above them
-inherits the cost until it is fixed. The fix removes
-all eighteen together, and adds an import to any file further up that relied on one. The
-check looked only at imports with no declared name used, so the fix batch need not take
-this list as complete.
-
 **S12-18.** The open rays of `R` are proved twice, and an open interval by hand beside
 them. `Differential/ClosedBall`'s `open_half_line` and `open_half_line_lt` state what
 `Topology/RealSpace`'s `open_R_gt` and `open_R_lt` state, each by five lines from

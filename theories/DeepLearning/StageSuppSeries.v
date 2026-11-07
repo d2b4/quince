@@ -38,7 +38,6 @@ From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsT
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import FreeModule.
 From Quince.LinearAlgebra Require Import DotProduct.
-From Quince.Topology Require Import InnerNorm.
 From Quince.Analysis Require Import Exp Ln Rpower IteratedLog IteratedLogStep IteratedLogSeries.
 From Quince.DeepLearning Require Import LogisticSeparable MaxMarginStages StageTildes
   StageBlocks StageChecks StageResidual StageQPoint StageGamma StageGradBound StageQLarge

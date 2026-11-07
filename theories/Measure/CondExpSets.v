@@ -35,7 +35,6 @@ From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import Subgroup Module Submodule.
 From Quince.LinearAlgebra Require Import InnerProduct.
-From Quince.Topology Require Import InnerNorm Parallelogram.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal Measure
   MeasurableReal AlmostEverywhere Integrable IntegralLinear IntegralAE HolderLinf IndicatorReal
   LpIntegrable LpSpace L2Inner L2Hilbert L2Sub CondExpL2 CondExpOrder.

@@ -33,7 +33,6 @@ From Quince.Hierarchy Require Import Operations Notations Orders.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import RealPower.
-From Quince.Topology Require Import InnerNorm.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal Measure MeasurableReal
   AlmostEverywhere Integrable IntegralLinear IntegralAE LpIntegrable IndicatorReal.
 From Stdlib Require Import Setoid Morphisms Ring Field.

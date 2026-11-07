@@ -23,7 +23,6 @@ From Quince.Hierarchy Require Import Operations Notations Orders BoundedLattice 
   Projective.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
 From Quince.Numbers Require Import Linarith.
-From Quince.Topology Require Import CompactInterval.
 From Quince.Measure Require Import SigmaAlgebra Borel ExtendedReal ExtendedSeries ExtendedSup
   ExtendedToReal IntegralScaling IntervalLength StepFunction LebesgueBorel SigmaFinite.
 From Quince.Probability Require Import ProbabilityMeasure.

@@ -32,7 +32,7 @@ From Quince.Reals Require Import Axioms Derived Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import Module.
 From Quince.LinearAlgebra Require Import InnerProduct.
-From Quince.Topology Require Import InnerNorm Hilbert Parallelogram OrthoProjection.
+From Quince.Topology Require Import InnerNorm Hilbert OrthoProjection.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal Measure LpSpace
   L2Hilbert L2Sub.
 

@@ -44,7 +44,6 @@ From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Su
  RangeSum OrderedSquares Projective.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Dist MinMax.
 From Quince.Numbers Require Import Linarith.
-From Quince.Topology Require Import InnerNorm.
 From Quince.Analysis Require Import Sequences LimitAlgebra LimitOrder Series AbsoluteSeries
   InfiniteProduct ProductDivergent SeriesThresholds SignClamp DermanSacks.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal Measure MeasurableReal

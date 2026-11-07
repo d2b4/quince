@@ -35,7 +35,7 @@ From Quince.LinearAlgebra Require Import DotProduct Determinant DetMult DetInver
   PermSum DetMap SymmetricIdempotent.
 From Quince.Analysis Require Import FrechetDerivative DirectionalDerivative VecChainRule OpenVec
   PartialIncrement OpenSubsets ContinuityVec.
-From Quince.Topology Require Import Space Metric RealMetric SupMetric CompactBox EuclideanCompact.
+From Quince.Topology Require Import Space Metric RealMetric CompactBox EuclideanCompact.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal ExtendedSeries
   ExtendedArith Measure VecSigma VecGrid LebesgueVec LinearChange LinearElementary.
 From Quince.Differential Require Import C1Diffeo DiffeoMeasurable.

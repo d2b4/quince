@@ -30,7 +30,7 @@ From Quince.Algebra Require Import FreeModule.
 From Quince.LinearAlgebra Require Import DotProduct.
 From Quince.Tensor Require Import WedgeOne.
 From Quince.Analysis Require Import OpenVec OpenSubsets.
-From Quince.Topology Require Import Space Compact CompactBox EuclideanCompact InnerNorm.
+From Quince.Topology Require Import Space Compact CompactBox EuclideanCompact.
 From Quince.Measure Require Import SigmaAlgebra Borel IndicatorReal Integrable IntegralLinear VecSigma LebesgueVec.
 From Quince.Differential Require Import CkOn CkOnCompose SmoothOn SmoothLocal Chart Atlas Forms ChartExtDeriv VecPrepend
   CompactIntegrable SmoothPlateau HalfSpace HalfHull HalfExtDeriv HalfForm HalfFormDeriv HalfInterior
