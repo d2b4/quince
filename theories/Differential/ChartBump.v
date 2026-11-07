@@ -113,7 +113,8 @@ Section ChartBump.
       [exact (ball_bump_nonneg _ _ _) | exact (Rle_refl 0)].
   Qed.
 
-  (** Michor's [supp f_{α,x} ⊆ U_α]: the bump is [0] off [ψᵢ(B̄)]. *)
+  (** Michor's [supp f_{α,x} ⊆ U_α], with [Ucᵢ] for [U ∩ U_α]: the bump
+      is [0] off [ψᵢ(B̄)], a closed set inside [Ucᵢ]. *)
   Lemma chart_bump_zero (i : I) (c : fvec (R := R) n) (r : R) (z : M)
     (hz : ~ chart_ball i c r z)
     : chart_bump i c r z = 0.

@@ -14,9 +14,11 @@
     bump in any open set.
 
     Original, following Michor, *Topics in Differential Geometry* (AMS
-    Graduate Studies in Mathematics 93, 2008), proof of 1.5 (p. 4):
+    Graduate Studies in Mathematics 93, 2008), proof of 1.5 (pp. 4–5):
     the functions [f_{α,x}] for [x ∈ U_α], and the countable subcover
-    of the interiors of their supports.
+    of the interiors of their supports. Here the positive sets, open
+    and inside those interiors, are covered instead; Michor's
+    [f_{α,x}] is positive at [x], so they cover [M] too.
 
     Contents:
     1. Smooth functions are continuous

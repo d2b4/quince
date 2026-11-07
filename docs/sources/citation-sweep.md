@@ -37,8 +37,8 @@ none overstated, but three cited the wrong page or result.
 
 | Verdict | Files |
 | --- | --- |
-| matches | 41 |
-| differs, says so | 23 |
+| matches | 50 |
+| differs, says so | 28 |
 | overstated, reworded | 24 |
 | wrong result or page | 8 |
 | source unread | 1 |
@@ -152,3 +152,17 @@ time to get and read it.
 | `theories/Differential/PrependAlternating.v` | matches | none | cites no work |
 | `theories/Differential/HomotopyOpForm.v` | matches | none | cites no work |
 | `theories/Differential/Poincare.v` | overstated, reworded | the same, Lemma 10.7, p. 128, and its proof, p. 129, Theorem 10.8, p. 129, Theorem 10.17, p. 131, and its proof, pp. 131–132, and Exercise 10.3, p. 136, rendered 2026-11-07 | called `poincare_lemma` "a closed form is exact", but its `η = K w` is stated only to have partials, not to be a form or of class `C¹`, so it is not `IsExactOn` (`DeRhamStar`'s `star_exact` is); Sjamaar's primitive is a smooth form. Header, docstring, ledger row and map row (b) now say so, and name `C¹` for Sjamaar's smooth `w` |
+| `theories/Differential/Chart.v` | matches | Michor, *Topics in Differential Geometry* (2008), author's PDF (preface April 2008), 1.1, p. 1, rendered 2026-11-07 | charts as Michor's homeomorphisms onto open sets of `Rⁿ`, as unbundled data; claims no result |
+| `theories/Differential/Atlas.v` | differs, says so | the same, 1.1–1.4, pp. 1–4, pp. 1, 3 and 4 rendered 2026-11-07 | Michor's manifolds separable and metrizable; here Hausdorff with a countable base, named, with the metrization step |
+| `theories/Differential/SmoothLocal.v` | matches | the same, 1.3, p. 3 | cites 1.3 for the use; claims no result of Michor's |
+| `theories/Differential/SmoothMap.v` | differs, says so | the same, 1.3, p. 3, rendered 2026-11-07 | continuity and every pair of charts read on its open domain, for Michor's chart at each `x` with `f(U) ⊆ V`, named as the equivalent form |
+| `theories/Analysis/RealPoly.v` | matches | none | cites no work |
+| `theories/Analysis/SmoothStep.v` | matches | the same, proof of 1.5, p. 4, rendered 2026-11-07 | Michor's `h`, smooth on `R` |
+| `theories/Differential/SmoothOne.v` | matches | the same | `h` smooth as a map on `R¹` |
+| `theories/Differential/SmoothBump.v` | matches | the same | `h(r² - \|x - c\|²)` on `Rⁿ`, Michor's `f_{α,x}` before the chart |
+| `theories/Differential/ClosedBall.v` | matches | the same | claims no result; the header had called Michor's `εDⁿ` "this ball read through a chart", where it is this ball in `Rⁿ` with `c = 0` and `r = ε`, now said |
+| `theories/Differential/ChartBump.v` | differs, says so | the same | any closed ball inside the chart's `Vcᵢ`, for Michor's `εDⁿ` about the chart's centre inside `u(U ∩ U_α)`; `chart_bump_zero`'s docstring now says `Ucᵢ` stands for `U ∩ U_α` |
+| `theories/Topology/Lindelof.v` | differs, says so | the same | any space with a countable base, where Michor's base is the metric balls about a countable dense set, named |
+| `theories/Differential/BumpCover.v` | differs, says so | the same, proof of 1.5, pp. 4–5, rendered 2026-11-07 | covers by the bumps' positive sets, where Michor covers by the interiors of their supports; header and ledger row now name it, and give pp. 4–5 for p. 4 |
+| `theories/Differential/SmoothInv.v` | matches | the same, proof of 1.5, p. 5 | the ingredients of Michor's `gₙ` and `gₙ / g`; claims no result |
+| `theories/Differential/LocalSum.v` | matches | the same | Michor's "locally only a finite sum"; `IsLocallyFinite`, terms `0` on a neighbourhood past a bound, is his locally finite supports for a sequence |

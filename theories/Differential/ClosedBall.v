@@ -13,7 +13,8 @@
 
     Original, for Michor, *Topics in Differential Geometry* (AMS
     Graduate Studies in Mathematics 93, 2008), proof of 1.5 (p. 4),
-    whose [εDⁿ] is this ball read through a chart.
+    whose [εDⁿ ⊂ u(U ∩ U_α)], for a chart [u] centred at [x], is this
+    ball with [c = 0] and [r = ε].
 
     Contents:
     1. The ball
