@@ -14,8 +14,9 @@
     and then [y] is constant, zero at [a].
 
     Original; D. Liberzon, *Calculus of Variations and Optimal Control Theory*, the author's
-    preliminary copy of the Princeton book, 1.3.1, p. 14 (the [1]-norm of [C¹ ([a, b], Rⁿ)]),
-    read through hint 23's record of it. The carrier is the hint's suggestion.
+    preliminary copy of the Princeton book, 1.3.1, pp. 14–15 (the [1]-norm (1.31) of [C¹ ([a,
+    b], Rⁿ)], p. 15), read in the author's PDF (dated August 9, 2011) on 2026-11-07, here for [n
+    = 1]. The carrier is the hint's suggestion.
 
     Contents:
     1. The carrier

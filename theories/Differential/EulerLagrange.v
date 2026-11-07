@@ -22,8 +22,9 @@
     section hypothesis.
 
     Original; D. Liberzon, *Calculus of Variations and Optimal Control Theory*, the author's
-    preliminary copy of the Princeton book, 2.3.1, pp. 28–30, and 2.3.3, p. 33, read through
-    hint 23's record of them.
+    preliminary copy of the Princeton book, 2.3.1, pp. 28–30, and 2.3.3, p. 33, read in the
+    author's PDF (dated August 9, 2011) on 2026-11-07. Liberzon assumes [L ∈ C¹] and [y] in [C¹]
+    on [[a, b]].
 
     The Lagrangian's calculus along curves is in Differential/Lagrangian.
 

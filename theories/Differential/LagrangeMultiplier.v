@@ -15,12 +15,16 @@
       norm of [C¹ [a, b]] among the curves with [y]'s endpoints and the same constraint value
       [C (u) = ∫ₐᵇ M (x, u, u')] (Liberzon's weak minimum). If some [η₀] vanishing at [a] and
       [b] has [δC (η₀) ≠ 0], that is if [y] is not an extremal of [C], one [λ] serves every
-      [η] vanishing at [a] and [b]: [δJ (η) + λ δC (η) = 0]. So [y] is an extremal of
-      [J + λ C] (Liberzon (2.50)).
+      [η] vanishing at [a] and [b]: [δJ (η) + λ δC (η) = 0], the first variation of
+      [J + λ C] vanishes. Liberzon's conclusion, p. 43, is that [y] is an extremal of
+      [J + λ C] (2.50), the Euler–Lagrange equation for [L + λ M]; Differential/EulerLagrange's
+      route would give it from this, and is not run here. His hypothesis is that [y] is not an
+      extremal of [C]; here it is an [η₀] with [δC (η₀) ≠ 0]. Only a minimum is treated.
 
     Original; D. Liberzon, *Calculus of Variations and Optimal Control Theory*, the author's
-    preliminary copy of the Princeton book, 2.5.1, pp. 42–44, for the statement, and its
-    discussion of why [y] must not be an extremal of [C], p. 43.
+    preliminary copy of the Princeton book, 2.5.1, pp. 42–44, the necessary condition stated on
+    p. 43 and left as Exercise 2.9, p. 44, and its discussion of why [y] must not be an extremal
+    of [C], p. 43, read in the author's PDF (dated August 9, 2011) on 2026-11-07.
 
     Contents:
     1. Functionals on planes

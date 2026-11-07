@@ -13,8 +13,9 @@
     [[a, b]] make it the limit in norm ([c1_lim_is_lim]).
 
     Original; D. Liberzon, *Calculus of Variations and Optimal Control Theory*, the author's
-    preliminary copy of the Princeton book, 1.3.1, p. 14, for the space, read through
-    hint 23's record of it.
+    preliminary copy of the Princeton book, 1.3.1, pp. 14–15, for the space, there [C¹ ([a, b],
+    Rⁿ)], here for [n = 1], read in the author's PDF (dated August 9, 2011) on 2026-11-07.
+    Liberzon does not state that it is complete.
 
     Contents:
     1. Pointwise bounds by the norm

@@ -857,8 +857,10 @@ inductive encoding are this hint's; the statements typechecked at
 ## Calculus of variations (a)
 
 **Statements.** D. Liberzon, *Calculus of Variations and Optimal
-Control Theory*, the author's preliminary copy of the Princeton book
-(page numbers differ from the book):
+Control Theory*, the author's preliminary copy of the Princeton book,
+dated August 9, 2011 (`http://liberzon.csl.illinois.edu/teaching/cvoc.pdf`;
+page numbers differ from the book, and printed page `p` is PDF page
+`p + 10`):
 
 - 1.3.2, p. 16: the first variation `δJ|_y` is the linear functional
   with `J (y + αη) = J y + δJ|_y (η) α + o(α)`; it is the Gâteaux
@@ -873,7 +875,8 @@ Control Theory*, the author's preliminary copy of the Princeton book
   makes `ξ` constant) gives the integral form
   `L_z (x, y, y') = ∫ₐˣ L_y + C` (2.23). This form needs no second
   derivative of `y`.
-- 1.3.1, p. 14: `C¹ ([a, b], Rⁿ)` with the 1-norm `max |y| + max |y'|`.
+- 1.3.1, pp. 14–15: `C¹ ([a, b], Rⁿ)` with the 1-norm `max |y| + max |y'|`,
+  (1.31), p. 15.
 
 Gelfand and Fomin is closed. Its chapter titles (1 "Elements of the
 Theory", 2 "Further Generalizations") were checked through a web page's

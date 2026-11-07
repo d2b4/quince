@@ -17,9 +17,11 @@
     hypothesis.
 
     Original; the space, the first variation and its formula as in D. Liberzon, *Calculus of
-    Variations and Optimal Control Theory*, the author's preliminary copy of the Princeton
-    book, 1.3.1, p. 14, 1.3.2, p. 16, and 2.3.1, (2.14), read through hint 23's record of
-    them.
+    Variations and Optimal Control Theory*, the author's preliminary copy of the Princeton book,
+    1.3.1, pp. 14–15, 1.3.2, pp. 16–17, and 2.3.1, (2.14), p. 29, read in the author's PDF
+    (dated August 9, 2011) on 2026-11-07. [action_fderiv] is the first part of Exercise 2.3, p.
+    29: (2.14) is the first variation in the sense of (1.38), p. 17, for the [1]-norm, here for
+    [n = 1].
 
     Contents:
     1. The action and the first variation on [C¹ [a, b]]

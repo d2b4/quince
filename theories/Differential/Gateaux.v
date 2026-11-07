@@ -14,7 +14,8 @@
 
     Original; D. Liberzon, *Calculus of Variations and Optimal Control Theory*, the author's
     preliminary copy of the Princeton book, 1.3.2, p. 16 (the first variation as the derivative
-    along [y + α η], vanishing at a minimum), read through hint 23's record of it.
+    along [y + α η], (1.33)–(1.36), vanishing at a minimum, (1.37)), read in the author's PDF
+    (dated August 9, 2011) on 2026-11-07.
 
     Contents:
     1. The Gâteaux derivative

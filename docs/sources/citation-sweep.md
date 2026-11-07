@@ -30,15 +30,17 @@ A ledger row or header that says a work was "read through" a hint means
 the work itself was not read: the second sweep batch found seven such rows
 in section 23, and five of them cited statements stronger than the files'.
 Treat them as high-risk.
+The fourth batch found six more, in section 23's calculus of variations:
+none overstated, but three cited the wrong page or result.
 
 ## Counts
 
 | Verdict | Files |
 | --- | --- |
-| matches | 8 |
-| differs, says so | 5 |
-| overstated, reworded | 14 |
-| wrong result or page | 0 |
+| matches | 13 |
+| differs, says so | 8 |
+| overstated, reworded | 15 |
+| wrong result or page | 4 |
 | source unread | 0 |
 
 ## Timing
@@ -80,3 +82,16 @@ time to get and read it.
 | `theories/Differential/FDerivEuclid.v` | matches | the same, section 2.1, p. 4 | cites only the definition `fderiv_iff_deriv` agrees with; the theorem is original |
 | `theories/Algebra/ProductModule.v` | matches | none | cites no work |
 | `theories/Functional/ProductNorm.v` | matches | none | cites Mathlib's `Prod.norm_def` for the choice of the max norm, no numbered result |
+| `theories/Differential/Gateaux.v` | matches | Liberzon, *Calculus of Variations and Optimal Control Theory*, author's preliminary copy (dated August 9, 2011), 1.3.2, (1.33)–(1.37), pp. 16–17, 2026-11-07 | the first variation (1.34) as a derivative along lines, zero at a minimum along a line (1.37); fixed `A = V` in `fderiv_local_min`. Until now read only through the hint |
+| `theories/Differential/FundamentalLemma.v` | matches | the same, Lemma 2.1, p. 30, Lemma 2.2, p. 33 | both lemmas, over variations differentiable on `R`, fewer than Liberzon's, so a weaker hypothesis; the header now says so. Until now read only through the hint |
+| `theories/Differential/Lagrangian.v` | matches | none | cites no work |
+| `theories/Differential/EulerLagrange.v` | differs, says so | the same, 2.3.1, (2.14), p. 29, and 2.3.3, (2.23), p. 33 | the header named `y` `C¹` on `R` and `L` differentiable in its last two slots; it now names Liberzon's `L ∈ C¹`. Until now read only through the hint |
+| `theories/Differential/C1Interval.v` | wrong result or page | the same, 1.3.1, (1.31), p. 15 | cited p. 14 for the 1-norm, which is (1.31) on p. 15; the space is `C¹ ([a, b], Rⁿ)` and the file takes `n = 1`, unnamed. Header, ledger and hint corrected |
+| `theories/Differential/C1Complete.v` | wrong result or page | the same, 1.3.1, pp. 14–15 | the same page; Liberzon does not state completeness, which the header now says |
+| `theories/Differential/ActionDerivative.v` | wrong result or page | the same, (1.38), p. 17, and Exercise 2.3, p. 29 | `action_fderiv` is the first part of Exercise 2.3, (2.14) in the sense of (1.38) for the 1-norm, which nothing named; p. 14 was p. 15. Header, ledger and map row (a3c) now name the exercise |
+| `theories/Differential/Gradient.v` | matches | none | cites only a step of `docs/hints/23-calculus.md` |
+| `theories/Differential/SecondVariation.v` | wrong result or page | the same, 2.6, pp. 46–48, (2.57)–(2.61), pp. 47–48 rendered | `second_variation_nonneg` cited (2.61), the `P`, `Q` form after integrating by parts; it proves `δ²J ≥ 0` of p. 47 in (2.57)'s form, twice Liberzon's `δ²J`. Header, ledger and map row (b2) now say so |
+| `theories/Differential/Plateau.v` | matches | the same, Figure 2.12, p. 49 | cites a figure, and says the formula is its own |
+| `theories/Differential/Legendre.v` | differs, says so | the same, 2.6.1, (2.62), p. 49 | (2.62) with `y` only `C¹` and the cross term bounded directly, both named; Liberzon assumes `L ∈ C³` |
+| `theories/Differential/MultiplierPlane.v` | differs, says so | the same, 1.2.2, (1.25), pp. 9–11 | the rule in two variables with one constraint, under weaker hypotheses, named |
+| `theories/Differential/LagrangeMultiplier.v` | overstated, reworded | the same, 2.5.1, (2.50), pp. 42–44 | said `y` is an extremal of `J + λ C` (2.50), Liberzon's Euler–Lagrange equation for `L + λ M`; it proves the first variation of `J + λ C` zero, assuming some `η₀` with `δC (η₀) ≠ 0` for his `y` not an extremal of `C`, for a minimum. Header, ledger and map row (b3) now say so |

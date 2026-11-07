@@ -16,14 +16,17 @@
       [f] is least at [0] near [0], then [q ≥ 0]. Otherwise [df 0 = 0] and [df < 0] just right
       of [0], and the mean value theorem makes [f s < f 0].
     - [second_variation_nonneg]: if [y] minimises the action locally along every variation,
-      the second variation is nonnegative along every variation (Liberzon (2.61)).
+      the second variation is nonnegative along every variation: Liberzon's [δ²J ≥ 0] from
+      (1.40), p. 47, in (2.57)'s form. His (2.61) is the same after the mixed term is
+      integrated by parts, which needs [d/dx L_yz], so it is not stated here.
 
     The curve [y] is differentiable on all of [R] with [y'] continuous on [[a, b]], as in
     Differential/EulerLagrange. Excluded middle enters through section 5's integral and the
     mean value theorem, as a section hypothesis.
 
     Original; D. Liberzon, *Calculus of Variations and Optimal Control Theory*, the author's
-    preliminary copy of the Princeton book, 2.6, pp. 46–48, (2.57) and (2.61).
+    preliminary copy of the Princeton book, 2.6, pp. 46–48, (2.57) and (2.61), read in the
+    author's PDF (dated August 9, 2011) on 2026-11-07, p. 47 and p. 48 rendered.
 
     Legendre's condition, which follows, is in Differential/Legendre.
 

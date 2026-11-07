@@ -18,8 +18,9 @@
     through section 5's integral, as a section hypothesis.
 
     Original; D. Liberzon, *Calculus of Variations and Optimal Control Theory*, the author's
-    preliminary copy of the Princeton book, Lemma 2.1, p. 30, and Lemma 2.2, p. 33, read through
-    hint 23's record of them.
+    preliminary copy of the Princeton book, Lemma 2.1, p. 30, and Lemma 2.2, p. 33, read in the
+    author's PDF (dated August 9, 2011) on 2026-11-07; his [η] is [C¹] on [[a, b]], and the
+    variations here, differentiable on [R], are fewer, so the hypothesis is weaker.
 
     Contents:
     1. Variations
