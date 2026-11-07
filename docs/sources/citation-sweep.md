@@ -37,11 +37,11 @@ none overstated, but three cited the wrong page or result.
 
 | Verdict | Files |
 | --- | --- |
-| matches | 89 |
-| differs, says so | 66 |
-| overstated, reworded | 25 |
+| matches | 104 |
+| differs, says so | 69 |
+| overstated, reworded | 26 |
 | wrong result or page | 15 |
-| source unread | 1 |
+| source unread | 2 |
 
 ## Timing
 
@@ -50,6 +50,52 @@ rows, took from 09:24 to 09:30 by the session's clock, reading pp. 36–38 and 4
 rendering four of them, then rewording five files, five ledger rows and two map rows. `make verify` then took seven minutes more. Files
 citing one source the session already holds go at about one a minute; a new source adds the
 time to get and read it.
+
+## Candidates
+
+Results near a cited one, in a section a sweep batch read, that the batch
+did not check against the library (`docs/process/selecting-sources.md`,
+item 0, part (ii)). One line each: locator, statement, the map node it
+would extend. Unsorted; a later batch searches the library for each and
+proposes map rows.
+
+Avigad, Hölzl and Serafin, arXiv 1405.7012v3 (batch 22):
+
+- section 4.2, p. 28, `char_distr_setsum`: the characteristic function of
+  a finite sum of mutually independent variables is the product; section
+  22, Characteristic functions (a1).
+- section 4.2, p. 28, `char_approx3'`: for `E X = 0` and `Var X = σ²`,
+  `|φ(t) - (1 - t²σ²/2)| ≤ (t²/6) E min(6X², |t| |X|³)`; section 22,
+  Characteristic functions (a1).
+- section 4.2, pp. 28–29, `std_normal_moment_even` and `_odd`: the
+  standard normal's moments `E Z^{2k} = (2k)!/(2^k k!)` and
+  `E Z^{2k+1} = 0`; section 22, Characteristic functions (a3).
+- section 4.3, p. 29, Lévy's inversion theorem: for continuity points
+  `a < b`, `μ(a, b] = lim_{T→∞} (1/2π) ∫_{-T}^{T} (e^{-ita} - e^{-itb})/(it) φ(t) dt`;
+  section 22, Characteristic functions (b3).
+
+Gentle, *Theory of Statistics* (author's PDF, © 2000–2025), p. 88 (batch 22):
+
+- Theorem 1.36, Skorokhod's representation: `Xₙ → X` in distribution
+  gives `Yₙ =ᵈ Xₙ`, `Y =ᵈ X` with `Yₙ → Y` almost surely; section 22,
+  Characteristic functions (c2).
+- Theorem 1.38, the central limit theorem for iid variables with
+  `0 < σ² < ∞`, by characteristic functions; section 22, The delta
+  method (a).
+
+Mathlib, commit 56a00585 (batch 22):
+
+- `MeasureTheory/Measure/IntegralCharFun.lean`, `integral_charFun_Icc`:
+  `∫_{-r}^{r} φ = 2r ∫ sinc(r x) dμ`; section 22, Characteristic functions
+  (c3a).
+- the same file, `measureReal_abs_dual_gt_le_integral_charFunDual`: the
+  truncation bound in a normed space, through a dual vector; section 22,
+  Characteristic functions (c3a).
+- `MeasureTheory/Measure/LevyConvergence.lean`,
+  `ProbabilityMeasure.tendsto_iff_tendsto_charFun`: weak convergence iff
+  pointwise convergence of characteristic functions, in a finite
+  dimensional inner product space; section 22, Characteristic functions
+  (c4).
 
 ## Files
 
@@ -251,3 +297,23 @@ time to get and read it.
 | `theories/Differential/CylinderField.v` | differs, says so | the same, proof of 11.4, p. 133 | Michor's unit vector field `T = ∂/∂t` on `R × M`, here a tangent vector at each point of `M × R`, not shown to form a smooth vector field; now named in the header and ledger row |
 | `theories/Differential/ManifoldCylinderOp.v` | differs, says so | the same | `κ θ = ∫₀¹ θ(∂ₜ, T insₜ X₁, …)` is Michor's `I₀¹(i_T θ) = ∫₀¹ insₜ* i_T θ dt`, and "looking at this locally on `M`" is the file's chart reading; on `M × R` for his `R × M`, now named |
 | `theories/Differential/ManifoldDeRhamHomotopy.v` | differs, says so | the same, Lemma 11.4, p. 132, and its proof, p. 133 | Michor's `f* = g*` with `H` on `M × R` for his `h` on `R × M`, named; `mcylinder_exact` is his `(ins₁* − ins₀*)φ = d I₀¹ i_T φ` for closed `φ`; the manifolds, Hausdorff with one smooth atlas each and without boundary, now named in the header and ledger row |
+| `theories/Statistics/CharacteristicFunction.v` | matches | Avigad, Hölzl and Serafin, "A formally verified proof of the central limit theorem", arXiv 1405.7012v3, section 4.2, pp. 26–27, and section 4.4, p. 30, rendered 2026-11-07 (batch 22) | `char_fn_0`, `char_fn_bound` and `char_fn_add` are their `char_zero`, `cmod_char_le_1` and `char_distr_sum`, with the complex integral as two real ones, as ledger note 142 says; `char_fn_weak`, uncited, is their `levy_continuity1` (p. 30), now cited |
+| `theories/Statistics/CharFnContinuity.v` | matches | the same, p. 26 | `continuous_char`, through the real and imaginary parts, as note 142 says |
+| `theories/Statistics/CharFnNormal.v` | matches | the same, p. 28 | `φ(t) = e^{-t²/2}` for the standard normal |
+| `theories/Probability/NormalTrig.v` | matches | the same | the statement of p. 28; their route through the moments and this one through Stein's identity both named |
+| `theories/Statistics/CharFnPolynomial.v` | matches | the same, section 4.3, pp. 29–30 | a first step of a route to `Levy_uniqueness` that is the library's, as the header says |
+| `theories/Statistics/CharFnCompact.v` | matches | the same | the second step of that route, named as the library's |
+| `theories/Statistics/CharFnInterval.v` | matches | none | cites no work |
+| `theories/Analysis/CosPi.v` | matches | none | cites no work |
+| `theories/Statistics/LevyUniqueness.v` | differs, says so | the same, p. 30 | their `Levy_uniqueness` concludes `M1 = M2`; here the distribution functions agree; note 145 named it, and the header, which said "for the statement", now does; the remainder is map row (b4) |
+| `theories/Statistics/HellySelection.v` | differs, says so | the same, section 4.4, p. 31 | `Helly_selection` without the right-continuity of each `f n`, named in the header and note 146; `G` bounded by `M`, as theirs; no remainder |
+| `theories/Analysis/DiagonalSubsequence.v` | matches | the same | the diagonal argument p. 31 describes in words |
+| `theories/Statistics/QuantileLaw.v` | matches | none | cites no work; "textbook statements" |
+| `theories/Probability/UnitUniform.v` | matches | none | cites no work |
+| `theories/Statistics/TruncationBound.v` | differs, says so | Mathlib, commit 56a00585, `Mathlib/MeasureTheory/Measure/IntegralCharFun.lean`, `measureReal_abs_gt_le_integral_charFun`, read 2026-11-07 | Mathlib's bound at `r = 2/u` is `(1/u) ‖∫_{-u}^{u} (1 - φ)‖`; here the Riemann integral of `1 - Re φ`, equal since `Im φ` is odd; now named in the header and ledger row; no remainder |
+| `theories/Statistics/CharFnRiemann.v` | matches | the same, `integral_charFun_Icc` | the computation behind it, for the statement only, as the header says |
+| `theories/Analysis/RiemannSum.v` | matches | none | cites no work |
+| `theories/Statistics/CharFnTight.v` | overstated, reworded | Avigad, Hölzl and Serafin, "A formally verified proof of the central limit theorem", arXiv 1405.7012v3, section 4.4, pp. 30–31; Mathlib, commit 56a00585, `LevyConvergence.lean`, `isTightMeasureSet_of_tendsto_charFun` | said AHS "use this step"; pp. 30–31 define tightness and use it through Helly's theorem, and never state that convergent characteristic functions give tightness; the header, ledger row and map row (c3b) now say so, and name Mathlib's setting, whose remainder is map row (c3c) |
+| `theories/Measure/RiemannBoundedConvergence.v` | source unread | none | cites Folland, *Real Analysis*, Theorems 2.24 and 2.28 a, with no edition or page; closed and not in the library; a backlog line of 2026-11-07 asks for it |
+| `theories/Statistics/LevyContinuity.v` | matches | Avigad, Hölzl and Serafin, "A formally verified proof of the central limit theorem", arXiv 1405.7012v3, section 4.4, pp. 30–31; Gentle, *Theory of Statistics* (author's PDF, © 2000–2025), Theorem 1.37, printed p. 88, rendered 2026-11-07 | `levy_continuity` is their `levy_continuity` and Gentle's `⇐`, now with its page in map row (c4); `tight_subseq` their `tight_imp_convergent_subsubsequence` for the whole sequence, named in note 147; the row's Billingsley citation is from memory, and a backlog line asks for it |
+| `theories/Analysis/SubsequenceLimit.v` | matches | Avigad, Hölzl and Serafin, "A formally verified proof of the central limit theorem", arXiv 1405.7012v3, section 4.4, p. 30 | the principle of steps 2 and 6 of their outline, in words there |

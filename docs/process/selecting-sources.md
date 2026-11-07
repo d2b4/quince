@@ -31,8 +31,25 @@ Take the highest item in this order that is not blocked:
    is one map section's high-risk files, or as many as one session lands.
    Reviews and known defects wait until the high-risk files are swept;
    after that the rest of the sweep goes by section, one sweep batch
-   between every two other batches. Remove this item when the sweep is
-   done.
+   between every two other batches. By the owner's decision of
+   2026-11-07, relayed by another session, each sweep batch also records
+   what the literature it reads holds that the library lacks: (i) where a
+   verdict is "differs, says so" or "overstated, reworded", the parts of
+   the cited result the file does not prove become an absent map row next
+   to the row they belong to, or a split of it (for Teschl's Theorem 2.10:
+   continuity of the derivative, dependence on the initial time, joint
+   `Cᵏ`, and `k > 1`); (ii) results near a cited one, in the section
+   already read for the citation and nowhere else, go one line each
+   (locator, one-line statement, the map node it would extend) into the
+   candidates list of [citation-sweep.md](../sources/citation-sweep.md),
+   unranked and without a library search. Candidates are not map rows.
+   After the high-risk files are swept, one batch sorts them: it searches
+   the library for each, drops what is out of scope, and proposes map
+   rows; the owner approves rows that open new topics, and extensions of
+   existing rows follow the map's usual rules. The verdicts recorded
+   before batch 22 get their remainders under (i) in one back-fill batch,
+   before step (4)'s report; their sections are not reread for (ii).
+   Remove this item when the sweep is done.
 1. **A review, when one is due** ([reviewing.md](reviewing.md)). It
    reads one landed section of the map and records its findings as
    known defects; it edits no `.v` file.

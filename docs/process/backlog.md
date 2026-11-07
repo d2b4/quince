@@ -349,3 +349,13 @@ maintain status columns. Pitfalls met while proving are in
   associativity (with its edition and page) and record the verdict in
   `docs/sources/citation-sweep.md`, or replace the attribution with a
   source that can be read.
+- 2026-11-07: `Measure/RiemannBoundedConvergence`'s header and ledger row
+  cite Folland, *Real Analysis*, Theorems 2.24 and 2.28 a, with no edition
+  or page; the book is closed and not in the library, and the citation
+  sweep marked the file source unread on 2026-11-07. Read the two theorems
+  (with the edition and pages) and record the verdict in
+  `docs/sources/citation-sweep.md`, or cite a work that can be read.
+- 2026-11-07: map row Characteristic functions (c4) of section 22 cites
+  Billingsley, *Probability and Measure*, section 26, from memory. Read
+  it (with the edition and the theorem's number and page), or drop it:
+  AHS pp. 30–31 and Gentle's Theorem 1.37 (p. 88) already cover the row.

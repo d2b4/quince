@@ -12,8 +12,9 @@
 
     Original, following Avigad, Hölzl and Serafin, "A formally verified
     proof of the central limit theorem", arXiv 1405.7012v3, section 4.3,
-    p. 30 ([Levy_uniqueness]), for the statement; their proof goes
-    through the inversion theorem, this one through
+    p. 30 ([Levy_uniqueness]); they conclude that the two measures are
+    equal, and here only their distribution functions are. Their proof
+    goes through the inversion theorem, this one through
     [Statistics/CharFnCompact].
 
     Contents:

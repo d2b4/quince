@@ -25,7 +25,9 @@
     [measureReal_abs_gt_le_integral_charFun] (Mathlib commit 56a00585,
     [Mathlib/MeasureTheory/Measure/IntegralCharFun.lean]) at [r = 2/u],
     which is proved there by Fubini and [sinc]; the Riemann-sum proof is
-    this library's. Avigad, Hölzl and Serafin, "A formally verified
+    this library's. Mathlib bounds by the norm of [∫ (1 - φ)], a Lebesgue
+    interval integral; here the bound is the Riemann integral of
+    [1 - Re φ], equal to it since [Im φ] is odd. Avigad, Hölzl and Serafin, "A formally verified
     proof of the central limit theorem", arXiv 1405.7012v3, section 4.4,
     use the bound for tightness in Lévy's continuity theorem.
 

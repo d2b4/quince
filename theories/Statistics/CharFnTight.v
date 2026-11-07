@@ -15,10 +15,13 @@
 
     Original. Avigad, Hölzl and Serafin, "A formally verified proof of
     the central limit theorem", arXiv 1405.7012v3, section 4.4, p. 31,
-    use this step in Lévy's continuity theorem; Mathlib's
+    define tightness and use it, through Helly's theorem, for step 1 of
+    their outline of Lévy's continuity theorem (p. 30); they do not
+    state this step. Mathlib's
     [isTightMeasureSet_of_tendsto_charFun] (Mathlib commit 56a00585,
     [Mathlib/MeasureTheory/Measure/LevyConvergence.lean]) states it for
-    a limit continuous at [0], for the statement only.
+    a limit continuous at [0], on any finite-dimensional inner product
+    space, for the statement only.
 
     Contents:
     1. Tightness

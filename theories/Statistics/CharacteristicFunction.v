@@ -16,8 +16,8 @@
     Original, following Avigad, Hölzl and Serafin, "A formally verified
     proof of the central limit theorem", arXiv 1405.7012v3, section 4.2,
     pp. 26–27: [char_zero], [cmod_char_le_1] and [char_distr_sum], for
-    the statements; the normal's characteristic function is a separate
-    map row.
+    the statements; [char_fn_weak] is their [levy_continuity1] (p. 30);
+    the normal's characteristic function is a separate map row.
 
     Contents:
     1. Bounded trigonometric functions
