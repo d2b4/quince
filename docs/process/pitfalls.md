@@ -938,6 +938,7 @@ one section by these rules ([reviewing.md](reviewing.md)).
 
 ## Other tactics: arguments, names and unification
 
+- `inner_norm_triangle _ _` or `rewrite inner_norm_zero`, "has type forall v : ?V" or "2 goals are focused": the lemmas of `Topology/InnerNorm` take the inner product first. Write `inner_norm_triangle dot _ _`, `inner_norm_zero dot`, `inner_norm_zero_eq dot _ h`, `inner_norm_nonneg dot v` (2026-11-07).
 - `pose proof (...) as o.` is "Syntax error: [simple_intropattern] expected":
   `o` is the composition notation, and is not a name (2026-11-06).
 - `rewrite <- e` with `e : ... = 0` rewrites every `0` in the goal, the point

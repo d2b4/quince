@@ -1666,6 +1666,19 @@ solution into `C([a, b], R`ⁿ`)`, so Lipschitz dependence can compare two
 fixed points with the contraction's a priori bound (Wang's route) before
 any Gronwall lemma.
 
+**Landed (g3a), 2026-11-07.** `Analysis/Gronwall.gronwall`: `φ t ≤ α + β
+∫ₐᵗ φ` (section 5's `primitive`, `φ` continuous on `R`, `β ≥ 0`) gives
+`φ t ≤ α e^{β (t - a)}` on `[a, b]`, through the weight `exp_decay β t`.
+`Differential/PicardDependence`: `ext_dist` (the distance of two points of
+`C` through `ext`), `picard_int_diff_le`, `sol_dist_le`,
+`lipschitz_dependence` (`‖X t - Y t‖ ≤ ‖x₀ - y₀‖ e^{n L (t - a)}`, for `f`
+Lipschitz on `[a, b] × R`ⁿ) and `ivp_unique_lipschitz`. Not done: the
+local form of Teschl's Theorem 2.9 (joint continuity in `(t, t₀, x₀)`) and
+Theorem 2.8's perturbation term `M / L (e^{L t} - 1)`. For (g3b), the
+variational equation `Y' = D_x f (t, φ) Y` is linear, so (g2) or
+`lipschitz_dependence` gives its solution; the remainder estimate is a
+second use of `gronwall` with `α` small.
+
 **Checked against.** Teschl, author's version, pp. 35, 38, 44, 46 and
 188–189 (text, and p. 38 rendered); Wang, pp. 12–16 (text); Dieudonné's
 chapter title from Wikipedia's contents list; the statements typechecked
