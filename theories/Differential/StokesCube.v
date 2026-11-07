@@ -5,8 +5,10 @@
     Its face [face c i ρ] is [c ∘ vec_insert k i ρ], whose Jacobian is
     [J] with column [i] removed ([face_jacobian]); on the standard basis
     the pullback along the face is the pullback along [c] on
-    [e without i] ([pullback_face]). For [c] of class [C²] and [w] of
-    class [C¹] on all of [R]ⁿ, the partials of [c* w] come from
+    [e without i] ([pullback_face]). For [c] of class [C²] on all of
+    [R^(k+1)] and [w] of class [C¹] on all of [R]ⁿ (Sjamaar's cube is
+    smooth on [[0,1]^(k+1)] and his form smooth on an open [U];
+    StokesCubeOn takes [w] on [U]), the partials of [c* w] come from
     Differential/PullbackPartials, and Differential/PullbackExtDeriv's [pullback_ext_deriv_on] turns
     [∫_c d w] into the integral of [d (c* w)] over the unit cube, and
     StokesBox's [stokes_unit_cube] gives

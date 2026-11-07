@@ -961,9 +961,12 @@ text and the rendered p. 70:
 - Section 5.1, p. 63: the integral of a `k`-form `α` over a `k`-cube
   `c` (a smooth map on a block) is the iterated integral of `h`, where
   `c*(α) = h dt₁ ⋯ dt_k`.
+- Section 5.1, p. 65: a `k`-cube is a smooth map on `[0,1]ᵏ`; a
+  `k`-chain is a formal linear combination of `k`-cubes, and integrates
+  linearly.
 - Section 5.2, pp. 66–67: the faces `c_{i,ρ}` insert `ρ ∈ {0, 1}` in the
-  `i`-th slot; `∂c = Σᵢ Σ_ρ (-1)^{i+ρ} c_{i,ρ}`, extended linearly to
-  chains with real coefficients. Proposition 5.4, p. 67: `∂∂c = 0`.
+  `i`-th slot; `∂c = Σᵢ Σ_ρ (-1)^{i+ρ} c_{i,ρ}`, places counted from
+  `1`, extended linearly to chains with real coefficients. Proposition 5.4, p. 67: `∂∂c = 0`.
 - Theorem 5.11, p. 70: for a `(k-1)`-form `α` on open `U ⊆ Rⁿ` and a
   `k`-chain `c` in `U`, `∫_c dα = ∫_{∂c} α`. The proof pulls back to
   `[0,1]ᵏ` (Theorem 3.11), writes `c*(α) = Σᵢ gᵢ dt₁ ⋯ d̂tᵢ ⋯ dt_k`,
@@ -1179,7 +1182,8 @@ only on `[0, 1]`) and `stokes_unit_cube_on`. `Differential/StokesCubeOn`:
 `W` (`IsStokesCubeOn`).
 
 **Checked against.** Sjamaar, revised 2017 edition, pp. 63, 66–67, 70,
-72 (text; p. 70 rendered); arXiv 2605.01028v1, section 2 (LaTeX
+72 (text; p. 70 rendered; pp. 63, 65–67 and 70–72 rendered in the
+citation sweep, 2026-11-07); arXiv 2605.01028v1, section 2 (LaTeX
 source); Spivak not read; the statements typechecked at `05b6a89`.
 
 ## The Poincaré lemma on star-shaped open sets

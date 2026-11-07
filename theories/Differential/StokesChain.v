@@ -1,18 +1,27 @@
 (** Stokes's theorem for chains. A [k]-chain in [R]ⁿ is a list of cubes
     ([singular_cube]) with real coefficients ([cube_chain]); a form
-    integrates over it linearly ([chain_integral]). The boundary of a [(k+1)]-cube is the
+    integrates over it linearly ([chain_integral]). Sjamaar's chains are
+    formal linear combinations, in which [c + c] is [2 c]; as lists they
+    are two chains, with the same integrals. The boundary of a [(k+1)]-cube is the
     chain of its [2(k+1)] faces, [face c i 1] with sign [(-1)^i] and
     [face c i 0] with sign [-(-1)^i] ([cube_boundary]): Sjamaar's
-    [∂c = Σᵢ Σ_ρ (-1)^(i+ρ) c_{i,ρ}] with places counted from [0]. The
+    [∂c = Σᵢ Σ_ρ (-1)^(i+ρ) c_{i,ρ}], his places counted from [1], so
+    that with places counted from [0] the sign of [c_{i,ρ}] is
+    [(-1)^(i+1+ρ)]. The
     boundary of a chain is the sum of its cubes' boundaries with their
     coefficients ([chain_boundary]). When every cube is of class [C²] on
     all of [R^(k+1)] with its Jacobian read from its partials
-    ([IsStokesCube]), StokesCube's [stokes_cube] cube by cube gives
-    [∫_s d w = ∫_{∂s} w] ([stokes_chain]).
+    ([IsStokesCube]), and [w] of class [C¹] on all of [R]ⁿ, StokesCube's
+    [stokes_cube] cube by cube gives [∫_s d w = ∫_{∂s} w]
+    ([stokes_chain]); Sjamaar's cubes are smooth on [[0,1]^(k+1)] and his
+    form smooth on an open [U] containing their images; StokesCubeOn's
+    [stokes_chain_on] takes [w] on an open [U], and cubes of class [C²]
+    on an open set containing [[0,1]^(k+1)].
 
     Original. Sjamaar, *Manifolds and Differential Forms*, revised
-    edition (2017), section 5.2, pp. 66–67 (chains and their
-    boundaries), and Theorem 5.11, p. 70; Hulak, Ramos and de Queiroz,
+    edition (2017), section 5.1, p. 65 (cubes, chains and their
+    integrals), section 5.2, pp. 66–67 (boundaries), and Theorem 5.11,
+    pp. 70–71; Hulak, Ramos and de Queiroz,
     "Stokes' Theorem for Smooth Singular Cubes in Lean 4", arXiv
     2605.01028v1, section 2, for the shape.
 

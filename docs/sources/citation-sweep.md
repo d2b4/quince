@@ -37,10 +37,10 @@ none overstated, but three cited the wrong page or result.
 
 | Verdict | Files |
 | --- | --- |
-| matches | 31 |
-| differs, says so | 19 |
+| matches | 34 |
+| differs, says so | 23 |
 | overstated, reworded | 23 |
-| wrong result or page | 7 |
+| wrong result or page | 8 |
 | source unread | 1 |
 
 ## Timing
@@ -136,3 +136,11 @@ time to get and read it.
 | `theories/Tensor/WedgeOneLast.v` | matches | none | cites no work |
 | `theories/Tensor/WedgeOne.v` | overstated, reworded | the same, proof of Theorem 5.11, p. 70, rendered 2026-11-07 | the ledger row cited the proof "for the statement", the wedge expansion `(a ∧ b)(v) = Σᵢ (-1)ⁱ a(vᵢ) b(v without i)`, which Sjamaar does not state; his step `d (gᵢ dt₁ ⋯ d̂tᵢ ⋯ dt_k) = (-1)^(i+1) ∂gᵢ/∂tᵢ dt₁ ⋯ dt_k` follows from it on the standard basis. Header and ledger row now say so |
 | `theories/Differential/ExtDerivExpand.v` | differs, says so | the same | `ext_deriv_basis` gives Sjamaar's step for every `w`, places counted from `0`, named |
+| `theories/Differential/VecInsert.v` | matches | Sjamaar, *Manifolds and Differential Forms*, revised edition (2017), section 5.2, p. 66, rendered 2026-11-07 | cites the faces `c_{i,ρ}`, "insert `ρ` in the `i`-th slot", for the shape; claims no result |
+| `theories/Differential/StokesBox.v` | differs, says so | the same, Theorem 5.11 and its proof, pp. 70–71, and Exercise 5.6 (ii) and (iii), p. 72, rendered 2026-11-07 | 5.11 for the identity cube and `w` with continuous partials on all of `R^(k+1)`, places from `0`, named; Green's and Gauss's formulas on the unit square and cube, for any 2-chain and `n`-chain in Sjamaar, named |
+| `theories/Topology/SupContinuous.v` | matches | none | cites no work |
+| `theories/Differential/StokesCube.v` | differs, says so | the same, section 5.1, pp. 63 and 65, section 5.2, p. 66, Theorem 5.11, pp. 70–71 | `C²` cube on all of `R^(k+1)` and `C¹` form on all of `Rⁿ`, named; the header now also names Sjamaar's smooth cube on `[0,1]^(k+1)` and form on an open `U` |
+| `theories/Differential/StokesChain.v` | wrong result or page | the same, pp. 65–67 and 70–71 | cited section 5.2, pp. 66–67, for chains, which Sjamaar defines in section 5.1, p. 65; and glossed his `∂c = Σᵢ Σ_ρ (-1)^(i+ρ) c_{i,ρ}` "with places counted from 0", which read so gives the opposite sign; his places count from `1`. Header, ledger row and hint corrected, and the header names chains as lists, not formal combinations |
+| `theories/Differential/PullbackPartials.v` | matches | the same, Theorem 5.11, p. 70 | cites 5.11 for the use, names that Sjamaar assumes the cube and form smooth; claims no result of his |
+| `theories/Differential/StokesBoxOn.v` | differs, says so | the same | 5.11 for the identity cube and `w` of class `C¹` on an open set containing it, named |
+| `theories/Differential/StokesCubeOn.v` | differs, says so | the same | `C²` cubes on an open `W` containing `[0,1]^(k+1)` and mapping it into `U`, `w` of class `C¹` on `U`, named |
