@@ -629,6 +629,12 @@ one section by these rules ([reviewing.md](reviewing.md)).
   to the pointwise difference in reasonable time. Put the instance in context first, `pose
   proof (fst (fst hC)) as iC`, and use `BoundedLinearComplete.bl_diff_le`, stated
   pointwise (2026-11-07).
+- `IsComplete (norm_dist (prod_norm nE nF))`, or `is_lim_sequence_metric_iff (norm_dist nE)`,
+  killed at the memory cap with `IsBanach E nE` and `IsBanach F nF` in context: the search
+  for `IsMetric (norm_dist _)` leaves `ismetric_norm_dist`'s scalar ring open and does not
+  end. Give the absolute value, `#[local] Instance : IsMetric (norm_dist (prod_norm nE nF))
+  := ismetric_norm_dist Rabs (prod_norm nE nF)`, or pass `(ismetric_norm_dist Rabs nE)`
+  with `@` (`Functional/ProductBanach`, 2026-11-07).
 - `rewrite !(abgroup_minus_interchange ...)` runs without end: each rewrite makes a new
   `(a + b) - (c + d)`. Give the four arguments and rewrite once (2026-11-07).
 

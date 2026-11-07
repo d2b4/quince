@@ -515,6 +515,21 @@ derivative at `f x₀` is proved; the derivative at every `y` near `f x₀`
 depends on which they use (`ift_step_of_fixed` takes `nF` but not `nE`);
 check with `About` before applying them.
 
+**Landed (b3)** 2026-11-07, in `Functional/ProductBanach` (`iscomplete_prod`,
+`isbanach_prod`), `Differential/ImplicitLift` (`implicit_lift`,
+`fderiv_implicit_lift`, `strict_implicit_lift`, `fderiv_pair_const`,
+`lift_inverse`, `lift_inverse_left`, `lift_inverse_right`) and
+`Differential/ImplicitFunction` (`implicit_function`,
+`implicit_function_of_deriv`). Two changes from the plan above. The main
+hypothesis is strict differentiability of `f` at `(a, b)` with derivative
+`D`, and `C` inverts `w ↦ D (0, w)`; `implicit_function_of_deriv` takes the
+plan's `L` and `hc` through `strict_of_deriv`. The conclusion adds the
+derivative of `g` at `a`, `u ↦ - C (D (u, 0))` (Lebl's
+`g' (p) = - (A_y)⁻¹ A_x`), by the chain rule through `x ↦ (x, f (a, b))`.
+The neighbourhood is `‖x - a‖ < min s r`, so that `(x, y)` with
+`‖y - b‖ ≤ r` lies in the inverse's ball. The inverse of the lift's
+derivative is `(u, z) ↦ (u, C (z - D (u, 0)))`.
+
 **Checked against.** Wang, pp. 7 and 10–11 (text, and p. 10 rendered);
 Lebl, version 6.3, pp. 46, 51 and 55 (text, and p. 51 rendered); step 1
 is from memory; Dieudonné's chapter titles (VIII "Differential

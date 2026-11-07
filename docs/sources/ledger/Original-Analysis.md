@@ -357,6 +357,9 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Differential/StrictDeriv.v` | original over `Differential/MeanValueIneq`; Mathlib's `HasStrictFDerivAt` for the notion only, no proof read; Wang (2012), 3.2, p. 10, read through `docs/hints/23-calculus.md` |
 | `theories/Differential/InverseFunction.v` | original over `Differential/StrictDeriv`, `Functional/NormBall`, `Topology/Contraction`; Wang (2012), 3.2, pp. 10–11, and Lebl, *Basic Analysis II*, version 6.3, Theorem 8.5.1, p. 51, read through `docs/hints/23-calculus.md` |
 | `theories/Differential/InverseFunctionDeriv.v` | original over `Differential/InverseFunction`; Wang (2012), 3.2, p. 11, read through `docs/hints/23-calculus.md` |
+| `theories/Functional/ProductBanach.v` | original over `Functional/ProductNorm`, `Topology/CompleteMetric`; the statement is step 7 of the mean value hint in `docs/hints/23-calculus.md` |
+| `theories/Differential/ImplicitLift.v` | original over `Differential/StrictDeriv`, `Functional/ProductNorm`; Wang (2012), 3.3, p. 11, read through `docs/hints/23-calculus.md`, and Lebl, *Basic Analysis II*, version 6.3, Proposition 8.5.5, p. 55, read in the text on 2026-11-07 |
+| `theories/Differential/ImplicitFunction.v` | original over `Differential/ImplicitLift`, `InverseFunctionDeriv`, `Functional/ProductBanach`; Wang (2012), 3.3, p. 11, read through `docs/hints/23-calculus.md`, and Lebl, *Basic Analysis II*, version 6.3, Theorem 8.5.6, p. 55, read in the text on 2026-11-07 |
 | `theories/Complex/CLimit.v` | original over `Analysis/ComplexModulus`, the shape of `Analysis/FunctionLimits`; Beck 2.1.6, 2.1.11 |
 | `theories/Complex/CLimitAlgebra.v` | original over `Complex/CLimit`, the shape of `Analysis/FunctionLimits`; Beck 2.1.6; products and reciprocals, split from `Complex/CLimit` (S25-3) |
 | `theories/Complex/CDerivative.v` | original over `Complex/CLimit`, `CLimitAlgebra`; Beck 2.2.1, 2.2.5; the chain rule by a continuous slope |
