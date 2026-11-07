@@ -37,11 +37,11 @@ none overstated, but three cited the wrong page or result.
 
 | Verdict | Files |
 | --- | --- |
-| matches | 109 |
-| differs, says so | 73 |
-| overstated, reworded | 27 |
+| matches | 118 |
+| differs, says so | 74 |
+| overstated, reworded | 28 |
 | wrong result or page | 15 |
-| source unread | 2 |
+| source unread | 3 |
 
 ## Timing
 
@@ -111,6 +111,28 @@ Batch 23:
   the domination); section 22, Sufficiency (b4).
 - the same, p. 264, Definitions 3.12 and 3.13: a rule dominating another,
   and admissible rules; section 22, Sufficiency (b1).
+
+Batch 24:
+
+- Gentle, *Theory of Statistics* (author's PDF, © 2000–2025), p. 518,
+  Example 7.4: the binomial test of `π = 1/4` against `π = 3/4` with
+  `n = 30` at `α = 0.05` has `c = 3⁻⁴` and `γ = (α - α₋)/(α₊ - α₋)`;
+  section 22, The Neyman–Pearson lemma (a).
+- the same, p. 57, (1.125): the density of `h(X)` is
+  `p_X(h⁻¹(y)) |J_{h⁻¹}(y)|`, and of `AX` is `f_X |det A⁻¹|`; section 22,
+  The normal family (d2b1).
+- the same, p. 59, Table 1.1's other rows: sums of independent Poisson,
+  Bernoulli, binomial, geometric, negative binomial, exponential and gamma
+  variables, and of `χ²_{νᵢ}`; and the inverse Gaussian sum below it;
+  section 22, The normal family (c).
+- the same, p. 59, (1.129): the density of a product,
+  `f_U(u) = ∫ f_X(u/v) f_Y(v) v⁻¹ dv`; section 22, The normal family (d4a).
+- the same, p. 432, Theorem 5.12: any two of Theorem 5.11's (a)–(c) give
+  `rank A = Σ rank Aᵢ`; section 22, The normal family (d3b).
+- the same, p. 841, Table A.3: the t law's mean `0` and variance
+  `ν/(ν - 2)`, the F law's mean and variance, the noncentral χ² variance
+  `2(ν + 2λ)`, the Wishart, noncentral t and noncentral F densities;
+  section 22, The normal family (d3a), (d4b) and (d4c).
 
 ## Files
 
@@ -342,3 +364,15 @@ Batch 23:
 | `theories/Measure/MeasureSum.v` | matches | none | cites no work |
 | `theories/Statistics/DominatedFactor.v` | differs, says so | Gentle, *Theory of Statistics* (author's PDF, © 2000–2025), Theorem 3.1, printed p. 222, rendered 2026-11-07 | the converse with `G` for `σ(T)`, named; `f_θ` `G`-measurable for Gentle's `g_P ∘ T` and the nonempty family now named in the header and note 162; the remainder is map row (b4) |
 | `theories/Measure/DerivableIntegral.v` | overstated, reworded | Mathlib, commit 56a00585, `Mathlib/Analysis/Calculus/ParametricIntegral.lean`, `hasDerivAt_integral_of_dominated_loc_of_deriv_le`, read 2026-11-07 | the header, ledger row and map row said the statement is Mathlib's; here real values, every `f s` integrable, and the bound and derivability at every point, where Mathlib's are almost everywhere near `x₀` with measurability near it; now a special case, each difference named; the remainder is map row Fisher information (a2) |
+| `theories/Statistics/NeymanPearson.v` | matches | Gentle, *Theory of Statistics* (author's PDF, © 2000–2025), Theorem 7.1, printed p. 518, rendered 2026-11-07 (batch 24) | part (ii), for any measure `μ` where Gentle's is σ-finite, and for any `c ≥ 0` and `γ`; the proof, blank in the PDF, the file's own, as the header says |
+| `theories/Statistics/NeymanPearsonSize.v` | matches | the same | a step towards part (i), cited as such |
+| `theories/Statistics/NeymanPearsonLevel.v` | matches | the same | part (i): `c ≥ 0`, `γ ∈ [0, 1]` and level exactly `α ∈ ]0, 1[` |
+| `theories/Probability/DensityHalfLine.v` | source unread | none | cites Folland, *Real Analysis*, Theorem 2.28, with no edition or page, for the statement on a bounded interval; closed; added to the backlog line of 2026-11-07 that asks for Folland |
+| `theories/Statistics/GammaLaw.v` | matches | Gentle, *Theory of Statistics* (author's PDF, © 2000–2025), Table A.3, printed p. 841, rendered 2026-11-07 | the shape–rate gamma density, "as in" the table's χ² case; claims nothing more |
+| `theories/Statistics/ChiSquared.v` | differs, says so | the same | the table's density and mean, for natural `k` where its `ν` is any positive real; that, and the variance `2ν` not proved, now named in the header, ledger row and note 184 and map row (a1); the remainder is map row (a1b) |
+| `theories/Probability/HalfLineCdf.v` | matches | none | cites no work |
+| `theories/Statistics/ChiSquaredNormal.v` | matches | Gentle, *Theory of Statistics* (author's PDF, © 2000–2025), Example 1.13, (1.126), printed p. 57, rendered 2026-11-07 | the density `y^{-1/2} e^{-y/2} / √(2π)` of `X²`, by differentiating the distribution function in place of Gentle's change of variables, as the header says |
+| `theories/LinearAlgebra/SymmetricIdempotent.v` | matches | none | cites no work |
+| `theories/Statistics/Cochran.v` | matches | Gentle, *Theory of Statistics* (author's PDF, © 2000–2025), Theorems 5.10 and 5.11, printed pp. 430–432, rendered 2026-11-07 | all three directions of 5.11 for symmetric `Aᵢ`, and 5.10 as its case `M = I`; the proof without diagonalising named |
+| `theories/Probability/NormalAffine.v` | matches | none | cites no work; "the textbook fact" |
+| `theories/Statistics/NormalSum.v` | overstated, reworded | Gentle, *Theory of Statistics* (author's PDF, © 2000–2025), Table 1.1, printed p. 59, rendered 2026-11-07 | cited the table "for the statement", "there by characteristic functions or convolution"; the table lists `k` independent normals with a normal sum, without proof, and the file proves two summands with equal distribution functions; header, ledger row and note 189, and map row (c) reworded; the remainder is map row (c2) |

@@ -10,6 +10,9 @@
 
     Original, following Gentle, *Theory of Statistics* (the author's
     PDF ©2000–2025), Table A.3 (p. 841), for the density and the mean.
+    There [ν] is any positive real; here [k] is a natural number (the
+    real case is Statistics/GammaLaw's [Γ(ν/2, 1/2)]), and the table's
+    variance [2ν] is not proved.
 
     Contents:
     1. The χ² density and its mean

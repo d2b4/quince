@@ -14,9 +14,11 @@
     theorem ([levy_uniqueness]) turns equal characteristic functions
     into equal distribution functions.
 
-    Original; following Gentle, *Theory of Statistics* (the author's PDF
-    ©2000–2025), Table 1.1, p. 59, for the statement, there by
-    characteristic functions or convolution.
+    Original. Gentle, *Theory of Statistics* (the author's PDF
+    ©2000–2025), Table 1.1, p. 59, lists the sum of [k] independent
+    normals as normal, without proof; here there are two summands, and
+    the conclusion is equal distribution functions, not equal laws,
+    since Lévy's uniqueness theorem gives no more here.
 
     Contents:
     1. The characteristic function of [N(m, s²)]
