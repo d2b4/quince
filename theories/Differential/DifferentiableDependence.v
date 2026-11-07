@@ -1,9 +1,10 @@
-(** Differentiable dependence on the initial value. Let [f] be [L]-Lipschitz in its second
-    argument on [[a, b] × Rⁿ], with solutions [φ y] of [x' = f (t, x)] from every [y], and let
-    [A (t)] be linear maps bounded by [K] that approximate [f t] to first order along [φ x₀],
-    uniformly in [t] (Differential/DependenceRemainder's [uniformly_linearized]). If [Ψ v]
-    solves the variational equation [Ψ' = A (t) Ψ] from [v], then [y ↦ φ y t] has the
-    derivative [v ↦ Ψ v t] at [x₀] for every [t] in [[a, b]] ([differentiable_dependence]).
+(** Differentiable dependence on the initial value, assuming a uniform linearization. Let [f]
+    be [L]-Lipschitz in its second argument on [[a, b] × Rⁿ], with solutions [φ y] of
+    [x' = f (t, x)] from every [y], and let [A (t)] be continuous linear maps bounded by [K]
+    that approximate [f t] to first order along [φ x₀], uniformly in [t]
+    (Differential/DependenceRemainder's [uniformly_linearized]). If [Ψ v] solves the
+    variational equation [Ψ' = A (t) Ψ] from [v], then [y ↦ φ y t] has the derivative
+    [v ↦ Ψ v t] at [x₀] for every [t] in [[a, b]] ([differentiable_dependence]).
 
     Given [ε], take [e = ε / (Q + 1)] with [Q = n (b - a) e^{n L (b - a)} e^{n K (b - a)}] and
     the radius [r] the linearization gives for [e]; for [‖h‖ < r e^{-n L (b - a)}]
@@ -13,8 +14,16 @@
     [HasDerivativeAt].
 
     Original; G. Teschl, *Ordinary Differential Equations and Dynamical Systems*, the author's
-    preliminary version of the AMS book (preface dated April 2012), section 2.4, Theorem 2.10
-    for [k = 1], in the initial value, pp. 46–47.
+    preliminary version of the AMS book (preface dated April 2012), section 2.4, pp. 46–47:
+    one step of the proof of Theorem 2.10 for [k = 1], the limit [θ (t, x) → 0] that makes
+    [φ] differentiable in [x] at one point, here with the initial time [a] fixed. Theorem 2.10
+    itself is not proved here. Its hypothesis is [f ∈ C¹]; here the solutions [φ y] and
+    [Ψ v] on all of [[a, b]], the global Lipschitz bound [L], the bound [K] and continuity of
+    [A], and [uniformly_linearized] (which Teschl derives from [f ∈ C¹] as (2.52) and the
+    estimate after it, p. 47) are hypotheses. Its conclusion, that [φ (t, s, x)] is [C¹]
+    jointly in [(t, s, x)] near [(t₀, x₀)] with [∂φ/∂x] solving the variational equation, and
+    the case [k > 1], are not reached: here [y ↦ φ y t] is differentiable at [x₀] alone, and
+    neither the continuity of the derivative nor the dependence on [t] and [s] is shown.
 
     Contents:
     1. The remainder is small
@@ -116,7 +125,9 @@ Section DifferentiableDependence.
 
   (** * 2. Differentiable dependence *)
 
-  (** Teschl's Theorem 2.10 for [k = 1], in the initial value. *)
+  (** The differentiability step of the proof of Teschl's Theorem 2.10 for [k = 1]: [y ↦ φ y t]
+      differentiable at [x₀], assuming [uniformly_linearized] and the solutions [φ y], [Ψ v]
+      (see the header for what the theorem has that this lacks). *)
   Theorem differentiable_dependence (t : R) (t1 : a ≤ t) (t2 : t ≤ b)
     : HasDerivativeAt (fun y => phi y t) x0 (fun h => Psi h t).
   Proof.

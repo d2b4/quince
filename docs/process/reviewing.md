@@ -38,6 +38,10 @@ Start from cheap signals, then read only what they point at:
 - proofs much longer than their neighbours;
 - section hypotheses (`ExcludedMiddle`, choice, `Funext`,
   `Univalence`) that a later file might make unnecessary;
+- a docstring or ledger row that cites a numbered result while the
+  statement carries hypotheses the result does not have (a `Context` of
+  assumed solutions, bounds or approximations is the usual sign): read
+  the result in the source and compare;
 - backlog lines that name the section;
 - a map row over about 500 characters;
 - an import of a section's file that the file compiles without: remove it
@@ -62,6 +66,10 @@ List a module's statements instead of reading it, as for any batch.
 - An import the file does not use
   ([imports-and-layers.md](../standards/imports-and-layers.md)); the fix
   also adds the import to any file further up that relied on it.
+- A citation that overstates: a statement that proves part, a special
+  case or one step of the numbered result its docstring, header or ledger
+  row cites, without saying which
+  ([review-checklist.md](review-checklist.md)).
 - A map row whose state or Sources cell no longer matches its files; a
   backlog line that is stale.
 

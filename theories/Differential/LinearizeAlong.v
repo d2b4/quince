@@ -8,8 +8,11 @@
 
     With Differential/DifferentiableDependence, the solutions [φ y] of [x' = f (t, x)] are then
     differentiable in the initial value at [x₀], with derivative the solution of the
-    variational equation [Ψ' = D t (φ x₀ t) Ψ] ([differentiable_dependence_deriv]). The bound
-    [K] on [D t (φ x₀ t)] and the continuity of [t ↦ D t (φ x₀ t)] remain hypotheses here.
+    variational equation [Ψ' = D t (φ x₀ t) Ψ] ([differentiable_dependence_deriv]). The
+    solutions [φ y] and [Ψ v], the bound [K] on [D t (φ x₀ t)] and the continuity of
+    [t ↦ D t (φ x₀ t)] remain hypotheses here, so this is still the differentiability step of
+    the proof of Teschl's Theorem 2.10 for [k = 1], p. 46, not the theorem
+    (Differential/DifferentiableDependence's header says what the theorem has besides).
 
     Original; G. Teschl, *Ordinary Differential Equations and Dynamical Systems*, the author's
     preliminary version of the AMS book (preface dated April 2012), section 2.4, (2.52) and the
@@ -102,7 +105,9 @@ Section LinearizeAlong.
     (hK : forall t v, a ≤ t -> t ≤ b -> nV (A t v) ≤ K * nV v)
     (Psi : V -> R -> V) (hPsi : forall v, solves_ivp A a b v (Psi v)).
 
-  (** Teschl's Theorem 2.10 for [k = 1], with [A (t) = ∂f/∂x (t, φ x₀ t)]. *)
+  (** The differentiability step of the proof of Teschl's Theorem 2.10 for [k = 1], with
+      [A (t) = ∂f/∂x (t, φ x₀ t)]: [y ↦ φ y t] differentiable at [x₀], assuming the solutions
+      [φ y], [Ψ v], the bound [K] and continuity of [A], and [uniform_deriv_along]. *)
   Theorem differentiable_dependence_deriv (t : R) (t1 : a ≤ t) (t2 : t ≤ b)
     : HasDerivativeAt (fun y => phi y t) x0 (fun h => Psi h t).
   Proof.

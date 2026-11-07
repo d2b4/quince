@@ -10,6 +10,29 @@ it does not decide which gap comes next.
 
 Take the highest item in this order that is not blocked:
 
+0. **The citation sweep, until its high-risk files are swept.** By the
+   owner's decision of 2026-11-07, no new porting starts until the
+   library's formal statements have been checked against the numbered
+   results they cite. The check is the one in
+   [review-checklist.md](review-checklist.md): a cited theorem, lemma,
+   proposition or equation is stated as cited, or the docstring, header
+   and ledger row name each difference (a hypothesis added or a proof
+   step assumed, a weaker conclusion, a special case, one step of a
+   proof), read in the source, not recalled. The sweep's steps:
+   (1) fix the case that prompted it, `Differential/DifferentiableDependence`,
+   and give it a nonlinear example; (2) write the check into the review
+   checklist and [reviewing.md](reviewing.md); (3) sweep the high-risk
+   files, first those behind present map rows that were split, then those
+   whose ledger row mentions a hypothesis, recording one verdict per file
+   (matches; differs and says so; overstated, fixed by rewording; wrong
+   result or page; source unread) in
+   [citation-sweep.md](../sources/citation-sweep.md), and timing the first
+   batch; (4) report the counts per verdict to the owner. A sweep batch
+   is one map section's high-risk files, or as many as one session lands.
+   Reviews and known defects wait until the high-risk files are swept;
+   after that the rest of the sweep goes by section, one sweep batch
+   between every two other batches. Remove this item when the sweep is
+   done.
 1. **A review, when one is due** ([reviewing.md](reviewing.md)). It
    reads one landed section of the map and records its findings as
    known defects; it edits no `.v` file.

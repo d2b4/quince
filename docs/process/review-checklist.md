@@ -6,6 +6,13 @@ Before a commit to `main`:
   run through `python3 scripts/verify.py`.
 - Each new or changed `.v` file's header names its source and layer, and
   matches its ledger row.
+- Every numbered result a header, docstring or ledger row cites (a
+  theorem, lemma, proposition, equation or page) is stated as the source
+  states it, or the citation names each difference: a hypothesis added or
+  a proof step assumed, a weaker conclusion, a special case, or one step
+  of the cited proof. Check it in the source, read for this commit, not
+  recalled; "following Theorem X" for a file that proves part of Theorem
+  X is an overstatement.
 - No `Admitted` without the `TODO: stuck` marker, and every marked stub
   has a backlog entry.
 - No new `Axiom` outside the allow-list; if the allow-list changed, the
