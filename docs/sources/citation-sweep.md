@@ -37,10 +37,10 @@ none overstated, but three cited the wrong page or result.
 
 | Verdict | Files |
 | --- | --- |
-| matches | 50 |
-| differs, says so | 28 |
+| matches | 56 |
+| differs, says so | 35 |
 | overstated, reworded | 24 |
-| wrong result or page | 8 |
+| wrong result or page | 9 |
 | source unread | 1 |
 
 ## Timing
@@ -166,3 +166,17 @@ time to get and read it.
 | `theories/Differential/BumpCover.v` | differs, says so | the same, proof of 1.5, pp. 4–5, rendered 2026-11-07 | covers by the bumps' positive sets, where Michor covers by the interiors of their supports; header and ledger row now name it, and give pp. 4–5 for p. 4 |
 | `theories/Differential/SmoothInv.v` | matches | the same, proof of 1.5, p. 5 | the ingredients of Michor's `gₙ` and `gₙ / g`; claims no result |
 | `theories/Differential/LocalSum.v` | matches | the same | Michor's "locally only a finite sum"; `IsLocallyFinite`, terms `0` on a neighbourhood past a bound, is his locally finite supports for a sequence |
+| `theories/Differential/BumpSum.v` | differs, says so | Michor, *Topics in Differential Geometry* (2008), author's PDF (preface April 2008), proof of 1.5, p. 5, rendered 2026-11-07 | Michor's `gₙ` counted from `0`, with `1/(k+1)` for his `1/n`, named; local finiteness on `{fₖ > 1/(N+1)}` where Michor uses `V = {fₙ > fₙ(x)/2}`, now named |
+| `theories/Differential/Partition.v` | differs, says so | the same, Theorem 1.5 and its proof, pp. 4–5 | indexed by `nat`, for a Hausdorff `M` with a countable base, named |
+| `theories/Differential/LabelSum.v` | matches | the same, p. 5 | cites the re-indexing for the use; claims no result |
+| `theories/Differential/PartitionCover.v` | differs, says so | the same | Theorem 1.5 indexed by the cover, for a Hausdorff `M` with a countable base where Michor's is separable and metrizable; named in the docstring, and now in the ledger row |
+| `theories/Differential/Tangent.v` | matches | the same, 1.7–1.8, p. 6, rendered 2026-11-07 | Michor's own "so `TₓM` consists of all linear mappings `Xₓ : C^∞(M) → R`" with Leibniz's rule at `x` |
+| `theories/Differential/ChartDerivation.v` | matches | the same, 1.8, p. 7, rendered 2026-11-07 | `∂/∂uⁱ\|ₓ(f) = ∂(f ∘ u⁻¹)/∂xⁱ (u(x))` |
+| `theories/Differential/TangentLocal.v` | matches | the same, 1.8, p. 6 | Michor's factoring through germs, by one chart bump where he cites 1.5, named |
+| `theories/Analysis/RadialContinuity.v` | matches | the same, 1.7, p. 6 | cites Michor's `hᵢ` for the use; claims no result |
+| `theories/Differential/Hadamard.v` | differs, says so | the same | Michor's `f(x) = f(a) + Σ hᵢ(x)(xⁱ - aⁱ)` on `Rⁿ`, here on an open set star-shaped about `c`, named |
+| `theories/Differential/ChartExtend.v` | matches | the same, 1.7–1.8, p. 6 | claims no result |
+| `theories/Differential/TangentChart.v` | differs, says so | the same | Michor's expansion of 1.7 read in a chart, as `β(p) X f = Σⱼ ∂ⱼ(f ∘ ψᵢ)(c) X(Yⱼ)` with cut-off coordinates, the bump `β²` named as taking the place of one equal to `1` near `p` |
+| `theories/Differential/TangentBasis.v` | differs, says so | the same, 1.7, p. 6, and 1.8, pp. 6–7, rendered 2026-11-07 | `TₓM ≃ Rⁿ` with the chart derivations primitive where Michor goes through `Tₓu`, named; `X = Σⱼ X(uʲ) ∂/∂uʲ\|ₚ` with `X`'s coordinates as coefficients, named |
+| `theories/Differential/Cotangent.v` | wrong result or page | the same, 3.3, p. 22, and 9.1, p. 115, rendered 2026-11-07 | cited only 3.3, for the differential, and called `df = Σⱼ ∂ⱼf duʲ` Michor's; his cotangent bundle, the dual, and its frame `(duʲ)` are in 9.1, p. 115, and he does not write the expansion. Header, docstring, ledger row and map row (d4) now cite 9.1 and say so |
+| `theories/Differential/VectorField.v` | differs, says so | the same, 3.1, p. 21, and 3.3, p. 22, rendered 2026-11-07 | 3.3 with a section's smoothness taken as smoothness on every function, named; `vector_field_chart`, the lemma of 3.1, has `X(x)`'s chart coordinates for Michor's `X(x)(uʲ)`, now named |

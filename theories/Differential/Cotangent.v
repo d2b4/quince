@@ -5,13 +5,15 @@
     and [d(fg)_p = f(p) dg_p + g(p) df_p] ([differential_mult]). A chart at
     [p] makes it [Rⁿ]: [w ↦ (w(∂/∂uʲ|ₚ))ⱼ] is an equivalence
     ([cotangent_space_chart]), sending [df_p] to the partials of
-    [f ∘ ψᵢ] ([cotangent_space_chart_differential]), Michor's
-    [df = Σⱼ ∂ⱼf duʲ].
+    [f ∘ ψᵢ] ([cotangent_space_chart_differential]), so
+    [df = Σⱼ ∂ⱼf duʲ] in the dual frame [(duʲ)].
 
     Original; the dual as in LinearAlgebra/Dual, over the tangent space
     instead of [Rⁿ], and the differential as in Michor, *Topics in
     Differential Geometry* (2008), author's PDF, 3.3 (p. 22), where
-    [X(x)(f) = df(X(x))].
+    [X(x)(f) = df(X(x))]. Michor's cotangent bundle is the dual of the
+    tangent bundle, with [(du¹, …, duᵐ)] the frame dual to the
+    [∂/∂uⁱ], in 9.1 (p. 115); he does not write the expansion of [df].
 
     Contents:
     1. The dual of the tangent space
@@ -209,7 +211,7 @@ Section CotangentChart.
     : cotangent_space_chart i p u w j = w.1 (chart_derivation Uc phi psi Vc i p u j)
     := idpath.
 
-  (** Michor's [df = Σⱼ ∂ⱼf duʲ]: the components of [df_p] are the partials
+  (** [df = Σⱼ ∂ⱼf duʲ] in Michor's dual frame (9.1): the components of [df_p] are the partials
       of [f ∘ ψᵢ]. *)
   Example cotangent_space_chart_differential (i : I) (p : M) (u : Uc i p)
     (f : smooth_function psi Vc) (j : Fin n)

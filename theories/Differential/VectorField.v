@@ -9,7 +9,8 @@
     Vector fields are a module ([isleftmodule_vector_field]), and a smooth
     function multiplies them ([vector_field_mult]). In a chart
     [X(x) = Σⱼ X(x)(uʲ) ∂/∂uʲ|ₓ] ([vector_field_chart]), Michor's lemma in
-    3.1. A field is local: [X f] at [p] depends on [f] only near [p]
+    3.1, with [X(x)]'s chart coordinates (Differential/TangentBasis) for
+    the coefficients [X(x)(uʲ)], since [uʲ] is not a function on [M]. A field is local: [X f] at [p] depends on [f] only near [p]
     ([vector_field_local]), and it kills constants ([vector_field_const]).
     Examples: the zero field; a chart's coordinate fields are local and
     wait for the smoothness of partials, in the vector fields row.
@@ -200,7 +201,8 @@ Section VectorFieldChart.
     : (X.1 f).1 p = (X.1 g).1 p.
   Proof. exact (derivation_local Uc phi psi Vc p (vector_field_at psi Vc X p) f g O oO op h). Qed.
 
-  (** Michor's lemma in 3.1: [X(x) = Σⱼ X(x)(uʲ) ∂/∂uʲ|ₓ]. *)
+  (** Michor's lemma in 3.1, [X(x) = Σⱼ X(x)(uʲ) ∂/∂uʲ|ₓ], with [X(x)]'s
+      chart coordinates for the coefficients [X(x)(uʲ)]. *)
   Theorem vector_field_chart (X : vector_field psi Vc) (i : I) (p : M) (u : Uc i p)
     (f : smooth_function psi Vc)
     : (X.1 f).1 p

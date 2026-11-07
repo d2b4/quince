@@ -15,7 +15,8 @@
     Original, following Michor, *Topics in Differential Geometry* (AMS
     Graduate Studies in Mathematics 93, 2008), author's PDF, proof of
     1.5 (p. 5): the sets [Wₙ], their local finiteness through
-    [V = {fₙ > fₙ(x)/2}], and [gₙ].
+    [V = {fₙ > fₙ(x)/2}], here through [{fₖ > 1/(N+1)}] instead, and
+    [gₙ].
 
     Contents:
     1. Least positive terms and positive products
