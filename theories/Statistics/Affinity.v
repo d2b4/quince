@@ -21,7 +21,7 @@
     (Hellinger) route is this file's own.
 
     Contents:
-    1. Measurability of [ln] and [√] on positive functions
+    1. Measurability of [ln] on positive functions
     2. The affinity
     3. The truncated Gibbs inequality
     4. Examples
@@ -37,13 +37,13 @@ From Quince.Analysis Require Import Exp Ln Sqrt ExpDerivative.
 From Quince.Numbers Require Import Linarith.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal ExtendedSeries
   ExtendedArith Measure MeasurableReal Integral IntegralScaling Integrable IntegralLinear
-  AlmostEverywhere IntegralAE MeasurableExtended.
+  AlmostEverywhere IntegralAE MeasurableExtended MeasurableSqrt.
 
 Local Open Scope hierarchy_scope.
 
 #[local] Existing Instance measurable_R.
 
-(** * 1. Measurability of [ln] and [√] on positive functions *)
+(** * 1. Measurability of [ln] on positive functions *)
 
 Section Measurability.
 
@@ -56,16 +56,6 @@ Section Measurability.
     refine (measurable_ext (level_gt f (exp t)) _ _ _ (measurable_real_gt f (exp t))).
     - intros x h; cbn in *. rewrite <- (ln_exp t). exact (ln_increasing _ _ (exp_pos t) h).
     - intros x h; cbn in *. rewrite <- (exp_ln (f x) (hf x)). exact (exp_increasing _ _ h).
-  Qed.
-
-  Lemma measurable_sqrt_pos (f : X -> R) `{!IsMeasurableMap f} (hf : forall x, 0 < f x)
-    : IsMeasurableMap (fun x => sqrt (f x)).
-  Proof.
-    assert (e : (fun x => sqrt (f x)) = (fun x => exp (/ 2 * ln (f x)))).
-    { apply path_forall; intro x. rewrite (sqrt_exp_ln _ (hf x)). apply ap. ring_paths. }
-    rewrite e. pose proof (measurable_ln_pos f hf).
-    pose proof (iscontinuous_of_pt _ continuity_exp).
-    exact (measurable_real_continuous (fun x => / 2 * ln (f x)) exp).
   Qed.
 
 End Measurability.
@@ -125,8 +115,7 @@ Section Affinity.
   Lemma integrable_affinity : IsIntegrable mu (fun x => sqrt (q x * q0 x)).
   Proof.
     assert (hm : IsMeasurableMap (fun x => sqrt (q x * q0 x))).
-    { apply (measurable_sqrt_pos (fun x => q x * q0 x)).
-      intro x. exact (Rmult_lt_0_compat _ _ (hq x) (hq0 x)). }
+    { exact (measurable_sqrt (fun x => q x * q0 x)). }
     refine (integrable_dominated mu _ (fun x => q x + q0 x) _).
     intro x. pose proof (sqrt_le_mean _ _ (Rlt_le_incl _ _ (hq x)) (Rlt_le_incl _ _ (hq0 x))).
     pose proof (sqrt_pos (q x * q0 x)). pose proof (hq x). pose proof (hq0 x).

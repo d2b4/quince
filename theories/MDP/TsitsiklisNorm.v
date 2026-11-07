@@ -2,21 +2,18 @@
     Tsitsiklis's theorem 1. [vmax_abs n v] is the largest [|vᵢ|], or 0
     when [n = 0], by recursion on [n]: [Analysis/FiniteMax]'s [fmax] of
     the [|vᵢ|], monotone, homogeneous ([|a|] times the norm of [v] for
-    [a v]) and with the triangle inequalities for a sum and a difference; it is measurable when its entries are. The inverse of a measurable map at least 1 is
-    measurable, since it agrees there with [y ↦ 1/max(y, 1)], which is
+    [a v]) and with the triangle inequalities for a sum and a difference; it is measurable when its entries are. The map [y ↦ 1/max(y, 1)] is
     continuous ([Analysis/Pi]'s [inv_dist_le]).
 
     Re-proved from FormalML ([Rvector_max_abs] of utils/RealVectorHilbert
-    as used by QLearn/Tsitsiklis, and the measurability of [rvinv (G t)]
-    inside [Tsitsiklis1], lines 3560-3575 read; the module names no
-    author; IBM's FormalML project).
+    as used by QLearn/Tsitsiklis; the module names no author; IBM's
+    FormalML project).
     Changes: coordinates [Fin n] in place of vectors of length [n + 1],
-    the maximum by recursion on [n]; the inverse measurable through
-    continuity rather than through [rvpower].
+    the maximum by recursion on [n].
 
     Contents:
     1. The maximum norm over [Fin n]
-    2. The inverse of a map at least 1
+    2. The inverse of the maximum with 1
 
     Layer: MDP.
 
@@ -131,7 +128,7 @@ Section Measurable.
     exact (measurable_real_max _ _ (IsMeasurableMap1 := measurable_real_abs _)).
   Qed.
 
-  (** * 2. The inverse of a map at least 1 *)
+  (** * 2. The inverse of the maximum with 1 *)
 
   Lemma continuous_inv_max_one : IsContinuous (fun y => / Rmax y 1).
   Proof.
@@ -139,13 +136,6 @@ Section Measurable.
     refine (tr (eps; (heps, fun x hx => _))).
     refine (Rle_lt_trans _ _ _ (inv_dist_le _ _ (Rmax_r _ _) (Rmax_r _ _)) _).
     rewrite (Rmax_comm x 1), (Rmax_comm x0 1). exact (Rle_lt_trans _ _ _ (Rmax_dist 1 x x0) hx).
-  Qed.
-
-  Lemma measurable_inv_ge_one (g : X -> R) `{!IsMeasurableMap g} (h : forall z, 1 ≤ g z)
-    : IsMeasurableMap (fun z => / g z).
-  Proof.
-    refine (transport IsMeasurableMap (path_forall _ _ (fun z => ap (fun t => / t) (Rmax_left _ _ (h z)))) _).
-    exact (measurable_real_continuous g _ (IsContinuous0 := continuous_inv_max_one)).
   Qed.
 End Measurable.
 

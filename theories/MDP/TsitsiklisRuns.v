@@ -37,7 +37,7 @@ From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences ProductDivergent.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal ExtendedSeries Measure
   MeasurableReal AlmostEverywhere LpIntegrable LpSpace L2Hilbert CondExpL2 CondExpPos CondExpPosFactor
-  CondExpTower CondExpVector MeasurableExtended.
+  CondExpTower CondExpVector MeasurableExtended MeasurableInverse.
 From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation Filtration.
 From Quince.MDP Require Import DvoretzkyL2 TsitsiklisNoise TsitsiklisLemma1 TsitsiklisNorm.
 
@@ -94,7 +94,7 @@ Section Converge.
     (ha : forall i, ae (pmeasure P) (fun z => cv_infty (sum_range (fun t => alpha t i z)))).
 
   Local Lemma inv_G_measurable (t : nat) : @IsMeasurableMap X R (F t) _ (fun z => / G t z).
-  Proof. exact (measurable_inv_ge_one (H1 := F t) (G t) (IsMeasurableMap0 := mG t) (hG1 t)). Qed.
+  Proof. exact (measurable_real_inv (H1 := F t) (G t) (IsMeasurableMap0 := mG t)). Qed.
 
   Local Lemma inv_G_bound (t : nat) (z : X) : Rabs (/ G t z) ≤ 1.
   Proof.

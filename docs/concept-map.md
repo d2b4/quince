@@ -1111,16 +1111,6 @@ are under [literature/](literature/README.md).
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-**S13-16.** Two special cases of general lemmas of `Measure/`, proved again from their
-special hypothesis. `Statistics/Affinity`'s `measurable_sqrt_pos` (for `0 < f`, through
-`exp` and `ln`) is `MeasurableSqrt`'s `measurable_sqrt`, which needs no hypothesis on `f`,
-and `MDP/TsitsiklisNorm`'s `measurable_inv_ge_one` (for `1 ≤ g`, through `/ Rmax y 1`) is
-`MeasurableInverse`'s `measurable_real_inv`, which needs none on `g`. A scratch file proved
-both statements by `exact` of the general lemma. Fixing it removes the stronger hypotheses
-that callers must otherwise discharge. Built on it: one use in `Affinity` and one in
-`MDP/TsitsiklisRuns`. The fix deletes both and calls the general lemmas, adding the imports;
-`continuous_inv_max_one` stays, since `MDP/JaakkolaClip` uses it.
-
 **S13-17.** Two pairs that `scripts/duplicate_names.txt` lists as distinct but that state one
 thing. `integral_zero` is `Measure/Integrable`'s (an `Example`) and
 `Probability/FiniteLebesgue`'s, both for any measure `mu`; the list's "for a finite space" is
