@@ -1370,6 +1370,17 @@ continuity and the derivative of inversion. If section 27 (a) has landed
 with an operator norm, add the `HasFDerivAt` restatement in the same
 batch.
 
+**Landed** 2026-11-07, as the hint's route, in `Functional/Neumann`,
+`Differential/OperatorInverse` (`inverse_bound`, `invertible_open`, with
+the inverse `perturb_inv`) and `Differential/InverseDeriv`
+(`inverse_continuous`, `inverse_deriv`, `inverse_deriv_norm`).
+`inverse_bound` needs no completeness and serves every inverse of `C`,
+not only the Neumann one. The operator-norm form takes `c = ‖C - A‖` in
+`L(E, F)` through `BoundedLinearComplete.bl_diff_le`; it is not a
+`HasFDerivAt`, since inversion is defined only on the invertibles. A
+`HasFDerivAt` statement needs inversion as a map on an open subset, which
+`Differential/FDeriv` does not have.
+
 **Checked against.** Wang, pp. 2 and 5 (text, and p. 5 rendered); Lebl,
 version 6.3, pp. 23–24 (text); Lang from memory, not read; step 1 is
 this hint's; the statements typechecked at `05b6a89`.

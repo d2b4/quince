@@ -622,6 +622,15 @@ one section by these rules ([reviewing.md](reviewing.md)).
   (M * R)` that takes `Open M`: a goal `Open ?X` unifies `?X` with `?M * R` and asks `Open ?M`
   without end. Keep it a definition, and in a section with `M` fixed add `#[local] Hint Extern
   0 (Open (M * R)) => exact open_mcyl : typeclass_instances.` (2026-11-05).
+- `rewrite (modulehom_minus C x y)`, or `bl_le nE nF (C - D) v` checked against
+  `nF (C v - D v) ≤ ...`, killed at the 2 G cap: `C` a bound variable whose
+  `IsBoundedLinear` sits inside a hypothesis (`hC : IsInverseOp nE nF C B'`), so the search
+  for `IsModuleHom C` does not end; and the operator `C - D` of `L(E, F)` does not convert
+  to the pointwise difference in reasonable time. Put the instance in context first, `pose
+  proof (fst (fst hC)) as iC`, and use `BoundedLinearComplete.bl_diff_le`, stated
+  pointwise (2026-11-07).
+- `rewrite !(abgroup_minus_interchange ...)` runs without end: each rewrite makes a new
+  `(a + b) - (c + d)`. Give the four arguments and rewrite once (2026-11-07).
 
 ## Wild categories
 
