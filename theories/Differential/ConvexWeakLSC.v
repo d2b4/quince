@@ -36,7 +36,7 @@ From Quince.Algebra Require Import Module Convex.
 From Quince.Analysis Require Import Sequences.
 From Quince.LinearAlgebra Require Import InnerProduct.
 From Quince.Topology Require Import Metric Compact InnerNorm Hilbert RealContinuous
-  MetricClosed NearestPoint NearestExists Baire.
+  MetricClosed NearestPoint NearestExists Dense.
 From Quince.Differential Require Import WeakLimit DirectMethod.
 
 Local Open Scope hierarchy_scope.

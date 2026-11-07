@@ -3,9 +3,8 @@
     subsets is dense ([baire]), so nonempty when the space is inhabited
     ([baire_nonempty]); and an inhabited complete metric space is not
     the union of countably many closed subsets with empty interior
-    ([baire_closed]). A sequence is dense ([IsDenseSeq]) when every
-    ball holds one of its terms, and then its terms form a dense subset
-    ([dense_seq_image]).
+    ([baire_closed]). Dense subsets and empty interiors are
+    [Topology/Dense]'s.
 
     The proof is Axler's: inside a given ball, a point of the next dense
     open set and a closed ball about it, of radius at most
@@ -27,7 +26,7 @@
     (b) is the case of an inhabited space.
 
     Contents:
-    1. Closed balls, dense subsets, dense sequences and empty interiors
+    1. Closed balls
     2. Shrinking a ball into a dense open subset
     3. Nested closed balls
     4. The Baire category theorem
@@ -37,15 +36,13 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core Universes.TruncType
-  ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets
-  DependentChoice.
-From Quince.Reals Require Import Axioms Derived Order Inequalities Archimedean MinMax.
+From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core ExcludedMiddle.
+From Quince.Hierarchy Require Import Notations Subsets DependentChoice.
+From Quince.Reals Require Import Axioms Derived Inequalities Archimedean MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences.
-From Quince.Topology Require Import Space Filter FilterConstructions FilterLimit Metric MetricLimit
-  Compact CompleteMetric ClosedLimit.
+From Quince.Topology Require Import Space FilterConstructions FilterLimit Metric MetricLimit
+  Compact CompleteMetric ClosedLimit Dense.
 
 Local Open Scope hierarchy_scope.
 
@@ -55,27 +52,9 @@ Section Baire.
 
   #[local] Instance open_X : Open X := open_metric d.
 
-  (** * 1. Closed balls, dense subsets, dense sequences and empty
-         interiors *)
+  (** * 1. Closed balls *)
 
   Definition closed_ball (x : X) (r : R) : X -> HProp := fun y => Build_HProp (d x y ≤ r).
-
-  (** Every open ball meets [G]. *)
-  Definition IsDense (G : X -> HProp) : Type
-    := forall (x : X) (e : R), 0 < e -> merely {y : X & (ball d x e y * G y)%type}.
-
-  (** Every open ball holds a term of [e]; the space is then separable. *)
-  Definition IsDenseSeq (e : nat -> X) : Type
-    := forall (x : X) (eps : R), 0 < eps -> merely {k : nat & d x (e k) < eps}.
-
-  (** The terms of a dense sequence form a dense subset. *)
-  Definition dense_seq_image (e : nat -> X) (he : IsDenseSeq e)
-    : IsDense (fun y => Build_HProp (merely {k : nat & e k = y}))
-    := fun x eps p => Trunc_functor (-1) (fun kh => (e kh.1; (kh.2, tr (kh.1; idpath)))) (he x eps p).
-
-  (** No open ball lies inside [F]. *)
-  Definition empty_interior (F : X -> HProp) : Type
-    := forall (x : X) (e : R), 0 < e -> ~ subset (ball d x e) F.
 
   Lemma closed_ball_ball (x : X) (r s : R) (h : r < s) : subset (closed_ball x r) (ball d x s).
   Proof. intros y b. cbn in *. linarith. Qed.
@@ -88,7 +67,7 @@ Section Baire.
   (** A point [y] of [G] in the ball; a radius below the distance to
       the ball's edge, below a ball about [y] inside [G], and below
       [1 / (n + 1)], halved so that the closed ball fits. *)
-  Lemma shrink_ball (G : X -> HProp) (oG : is_open G) (dG : IsDense G)
+  Lemma shrink_ball (G : X -> HProp) (oG : is_open G) (dG : IsDense d G)
     (x : X) (r : R) (hr : 0 < r) (n : nat)
     : merely {y : X & {s : R & ((0 < s) * (s ≤ / INR (S n))
                                 * subset (closed_ball y s) (ball d x r ⊓ G))%type}}.
@@ -162,8 +141,8 @@ Section Baire.
       radius that is not positive is related to anything, so that the
       relation is entire, and the radii stay positive from [e] on. *)
   Theorem baire `{Funext} `{!IsComplete d} `{HasDependentChoice (nat * (X * R))}
-    (G : nat -> X -> HProp) (oG : forall n, is_open (G n)) (dG : forall n, IsDense (G n))
-    : IsDense (fun y => Build_HProp (forall n, G n y)).
+    (G : nat -> X -> HProp) (oG : forall n, is_open (G n)) (dG : forall n, IsDense d (G n))
+    : IsDense d (fun y => Build_HProp (forall n, G n y)).
   Proof.
     intros x e he.
     pose (Rel := fun (n : nat) (p q : X * R)
@@ -197,7 +176,7 @@ Section Baire.
 
   Corollary baire_nonempty `{Funext} `{!IsComplete d} `{HasDependentChoice (nat * (X * R))}
     (h : merely X)
-    (G : nat -> X -> HProp) (oG : forall n, is_open (G n)) (dG : forall n, IsDense (G n))
+    (G : nat -> X -> HProp) (oG : forall n, is_open (G n)) (dG : forall n, IsDense d (G n))
     : merely {y : X & forall n, G n y}.
   Proof.
     strip_truncations.
@@ -205,8 +184,8 @@ Section Baire.
   Qed.
 
   (** A closed set with empty interior has a dense complement. *)
-  Lemma dense_complement `{Funext} `{ExcludedMiddle} (F : X -> HProp) (iF : empty_interior F)
-    : IsDense (complement F).
+  Lemma dense_complement `{Funext} `{ExcludedMiddle} (F : X -> HProp) (iF : empty_interior d F)
+    : IsDense d (complement F).
   Proof.
     intros x e he.
     destruct (LEM (merely {y : X & (ball d x e y * complement F y)%type}) _) as [a | na];
@@ -220,7 +199,7 @@ Section Baire.
       countably many closed sets with empty interior. *)
   Theorem baire_closed `{Funext} `{ExcludedMiddle} `{!IsComplete d}
     `{HasDependentChoice (nat * (X * R))} (h : merely X)
-    (F : nat -> X -> HProp) (cF : forall n, closed (F n)) (iF : forall n, empty_interior (F n))
+    (F : nat -> X -> HProp) (cF : forall n, closed (F n)) (iF : forall n, empty_interior d (F n))
     : ~ (forall x, merely {n : nat & F n x}).
   Proof.
     intros cov.
@@ -237,19 +216,3 @@ End Baire.
 
 Example closed_ball_at {X : Type} (d : X -> X -> R) (x y : X) (r : R)
   : closed_ball d x r y = Build_HProp (d x y ≤ r) := idpath.
-
-Example isdense_at {X : Type} (d : X -> X -> R) (G : X -> HProp)
-  : IsDense d G = forall (x : X) (e : R), 0 < e -> merely {y : X & (ball d x e y * G y)%type}
-  := idpath.
-
-Example isdenseseq_at {X : Type} (d : X -> X -> R) (e : nat -> X)
-  : IsDenseSeq d e = forall (x : X) (eps : R), 0 < eps -> merely {k : nat & d x (e k) < eps}
-  := idpath.
-
-Example empty_interior_at {X : Type} (d : X -> X -> R) (F : X -> HProp)
-  : empty_interior d F = forall (x : X) (e : R), 0 < e -> ~ subset (ball d x e) F
-  := idpath.
-
-(** The whole space is dense: each ball holds its center. *)
-Example isdense_top {X : Type} (d : X -> X -> R) `{!IsMetric d} : IsDense d (⊤ : X -> HProp).
-Proof. intros x e he. exact (tr (x; (ball_center d x e he, tt))). Qed.

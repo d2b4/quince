@@ -41,7 +41,7 @@ From Quince.Algebra Require Import Module.
 From Quince.Analysis Require Import MonotoneSubsequence.
 From Quince.LinearAlgebra Require Import InnerProduct.
 From Quince.Topology Require Import InnerNorm Hilbert CompleteMetric ClosedLimit DistSet
-  Baire.
+  Dense.
 From Quince.Differential Require Import WeakLimit WeakCompact.
 
 Local Open Scope hierarchy_scope.

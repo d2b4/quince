@@ -3,7 +3,7 @@
     vector is fixed by its inner products ([inner_ext]); a subsequence
     has the same weak limit; and a bound on the norms passes to the
     weak limit, by testing against the limit itself:
-    [‖x‖² = lim ⟨x, u n⟩ ≤ ‖x‖ M]. A dense sequence, Topology/Baire's
+    [‖x‖² = lim ⟨x, u n⟩ ≤ ‖x‖ M]. A dense sequence, Topology/Dense's
     [IsDenseSeq] at the distance [inner_dist ip], is the separability
     that weak compactness ([WeakCompact]) asks for.
 
@@ -30,7 +30,7 @@ From Quince.Algebra Require Import Module FreeModule.
 From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm.
 From Quince.Analysis Require Import Sequences LimitOrder MonotoneSubsequence.
 From Quince.LinearAlgebra Require Import InnerProduct.
-From Quince.Topology Require Import InnerNorm LinearFunctional Baire.
+From Quince.Topology Require Import InnerNorm LinearFunctional Dense.
 
 Local Open Scope hierarchy_scope.
 Local Open Scope type_scope.

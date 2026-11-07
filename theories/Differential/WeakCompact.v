@@ -35,7 +35,7 @@ From Quince.Algebra Require Import Module ModuleHom.
 From Quince.Analysis Require Import Sequences CauchyComplete AbsoluteSeries
   LimitAlgebra LimitOrder MonotoneSubsequence DiagonalSubsequence.
 From Quince.LinearAlgebra Require Import InnerProduct.
-From Quince.Topology Require Import InnerNorm Hilbert LinearFunctional Riesz Baire.
+From Quince.Topology Require Import InnerNorm Hilbert LinearFunctional Riesz Dense.
 From Quince.Differential Require Import WeakLimit.
 
 Local Open Scope hierarchy_scope.
