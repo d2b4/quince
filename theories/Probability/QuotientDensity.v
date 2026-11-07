@@ -24,7 +24,9 @@
     PDF ©2000–2025), (1.130), p. 60, read and rendered, which writes
     [v] for [|v|]; Gentle derives it from the joint density of
     [(X/Y, Y)], here Tonelli and a dilation replace that change of
-    variables. This is (d4a) in the route of
+    variables. Gentle's [Y] may take either sign; here [f_Y] vanishes on
+    [(-∞, 0]], and the general case, with [|v|], is map row (d4a2).
+    This is (d4a) in the route of
     docs/hints/22-statistics.md.
 
     Contents:

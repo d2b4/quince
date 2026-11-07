@@ -22,7 +22,9 @@
     of [Y₁/Y₂] by the change of variables [z = (w+1)v], and Table A.3,
     p. 841, for the F density, all read and rendered. Table A.3 prints
     [Γ(ν₁ + ν₂)] in the numerator; the derivation gives
-    [Γ((ν₁ + ν₂)/2)]. This is (d4b) in the route of
+    [Γ((ν₁ + ν₂)/2)]. The degrees of freedom here are natural numbers,
+    where the table's are positive reals, and the table's mean and
+    variance are not proved (map row (d4d)). This is (d4b) in the route of
     docs/hints/22-statistics.md.
 
     Contents:

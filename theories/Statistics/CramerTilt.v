@@ -7,8 +7,9 @@
     [E[e^{λSₙ}(Sₙ - nb)²]].
 
     Original, following Poisat, *Introduction to Large Deviations*
-    (lecture notes, Université Paris-Dauphine PSL, 2025), Theorem 1.1,
-    as `docs/hints/22-statistics.md` records it.
+    (lecture notes, Université Paris-Dauphine PSL, dated December 19,
+    2025), Theorem 1.1 and its proof
+    (pp. 3-4), read and rendered.
 
     Contents:
     1. Products and sums over [i < n] with one marked index

@@ -5,8 +5,8 @@
     [e^{-n (I(a) + ε)} ≤ P (Sₙ ≥ n a)] for all large [n]
     ([cramer_lower_rate]), where [I(a)] is the least upper bound of the
     rate set [{a λ - ln M(λ)}]. With [CramerUpper.cramer_upper_rate] this
-    is Cramér's theorem, [(1/n) ln P (Sₙ ≥ n a) → -I(a)], stated without
-    the logarithm of a probability.
+    is Cramér's theorem for such [a], [(1/n) ln P (Sₙ ≥ n a) → -I(a)],
+    stated without the logarithm of a probability.
 
     The proof takes [λ₀] with tilted mean above [a]
     ([TiltedMean.tilted_mean_above]), a [b] in [(a, m(λ₀)]] with
@@ -19,11 +19,14 @@
     [1 - V/(n (b - a)²)] is at least [1/2], and [e^{-n ε/2} ≤ 1/2].
 
     Original, following Poisat, *Introduction to Large Deviations*
-    (lecture notes, Université Paris-Dauphine PSL, 2025), Theorem 1.1
-    and the lower bound of its proof (pp. 3-4), as
-    `docs/hints/22-statistics.md` records them; the notes use the
-    central limit theorem under the tilted law, and Chebyshev on a
-    window is the hint's route.
+    (lecture notes, Université Paris-Dauphine PSL, dated December 19,
+    2025), Theorem 1.1 and the lower bound of
+    its proof (pp. 3-4), read and rendered; the notes use the central
+    limit theorem under the tilted law, and Chebyshev on a window is the
+    hint's route. Poisat's theorem assumes only [a > E X] and lets [I(a)]
+    be infinite; here [a] lies strictly below the top of the support, as
+    the notes' hint for the lower bound warns may be needed, and [I(a)]
+    is real. The rest is map row Large deviations (b3).
 
     Contents:
     1. The lower bound at the rate

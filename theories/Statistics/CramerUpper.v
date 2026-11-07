@@ -13,9 +13,11 @@
     tilted law, is the map row's second part.
 
     Original, following Poisat, *Introduction to Large Deviations*
-    (lecture notes, Université Paris-Dauphine PSL, 2025), Theorem 1.1
-    and the upper bound of its proof (pp. 3-4), as
-    `docs/hints/22-statistics.md` records them.
+    (lecture notes, Université Paris-Dauphine PSL, dated December 19,
+    2025), Theorem 1.1 and the upper bound of
+    its proof (pp. 3-4), read and rendered. Poisat's [I(a)] lies in
+    [[0, ∞]]; here it is a real least upper bound, so an unbounded rate
+    set is left out (map row Large deviations (b3)).
 
     Contents:
     1. The moment generating function and the rate set

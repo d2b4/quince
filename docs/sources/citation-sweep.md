@@ -37,9 +37,9 @@ none overstated, but three cited the wrong page or result.
 
 | Verdict | Files |
 | --- | --- |
-| matches | 128 |
-| differs, says so | 84 |
-| overstated, reworded | 29 |
+| matches | 139 |
+| differs, says so | 90 |
+| overstated, reworded | 30 |
 | wrong result or page | 15 |
 | source unread | 3 |
 
@@ -153,6 +153,27 @@ Gentle, *Theory of Statistics* (author's PDF, © 2000–2025), and Durrett,
 - the same, p. 47, Theorem 2.1.8: `X₁, …, X_n` are independent when
   `P(X₁ ≤ x₁, …, X_n ≤ x_n) = Π P(Xᵢ ≤ xᵢ)` for all `xᵢ ∈ (-∞, ∞]`;
   section 22, The normal family (d3d2).
+
+Poisat, *Introduction to Large Deviations* (lecture notes, Paris-Dauphine,
+dated December 19, 2025), and Gentle, pp. 337–338 (batch 26):
+
+- Poisat, p. 3, Exercise 2: (1.3) gives `E|X₁|ᵏ < ∞` for every `k`;
+  section 22, Large deviations (a).
+- the same, p. 3, step (1) of the lower bound: `M` and `log M` twice
+  differentiable, `E_λ X₁ = (log M)'(λ)`, `V_λ(X₁) = (log M)''(λ)`;
+  section 22, Large deviations (b2).
+- the same, p. 4, Exercise 4: Theorem 1.1 for lower deviations,
+  `P(Sₙ ≤ an)` with `a < E X₁`; section 22, Large deviations (b3).
+- the same, p. 4, Exercise 6: `M` and `log M` smooth, `log M` convex,
+  `I` convex where finite; section 22, Large deviations (a).
+- the same, p. 4, Exercise 7: `E f(Z) g(Z) ≥ E f(Z) E g(Z)` for
+  non-increasing `f`, `g` (1.8), and `P_λ(X₁ ≤ x) ≤ P(X₁ ≤ x)` for
+  `λ > 0`; section 22, Large deviations (b2).
+- Gentle, p. 337, (4.22)–(4.23): the general conjugate prior for a
+  density in the exponential class; section 22, Bayesian inference (a).
+- the same, p. 338, Table 4.1's other rows: geometric–beta,
+  normal–normal, normal–inverted gamma, uniform–Pareto and
+  exponential–inverted gamma; section 22, Bayesian inference (a).
 
 ## Files
 
@@ -417,3 +438,21 @@ Gentle, *Theory of Statistics* (author's PDF, © 2000–2025), and Durrett,
 | `theories/Statistics/CochranLaw.v` | differs, says so | the same | the laws, cited as a step, for `Y = μ + Z`; now named in the header, ledger row and note 206; map row (d3e4) |
 | `theories/Statistics/NoncentralMean.v` | matches | the same, Table A.3, printed p. 841 | the mean `r + λ` for the file's `χ²_r(λ)`, natural `r`, the difference recorded on NoncentralChiSquared |
 | `theories/Statistics/CochranConverse.v` | differs, says so | the same, Theorem 5.13 | the converse without independence or symmetry, for `Y = μ + Z`; that now named in the header, ledger row and note 208; map row (d3e4) |
+| `theories/Measure/IntegralDilate.v` | differs, says so | Axler, *Measure, Integration & Real Analysis* (GTM 282, 2020; author's PDF dated 12 June 2026), Exercise 3A.15, printed p. 86, rendered 2026-11-07 (batch 26) | 3A.15(b) for real measurable `g` and for `[0, ∞]`-valued `g`, where Axler's `f` is `[-∞, ∞]`-valued with an integral, named; no row, as the library has no integral of `[-∞, ∞]`-valued functions |
+| `theories/Probability/QuotientDensity.v` | differs, says so | Gentle, *Theory of Statistics* (author's PDF, © 2000–2025), (1.130), printed p. 60, rendered 2026-11-07 | (1.130) for `f_Y` vanishing on `(-∞, 0]`, stated; that Gentle's `Y` may take either sign now named in the header; map row (d4a2) |
+| `theories/Statistics/FDensity.v` | differs, says so | the same, Example 1.15 and (1.131), p. 60, and Table A.3, p. 841, rendered | the F density for natural degrees of freedom where the table's are positive reals, and the mean and variance unproved; now named in the header and ledger row; map row (d4d). The table's `Γ(ν₁ + ν₂)` misprint was already named |
+| `theories/Probability/QuotientMap.v` | matches | the same, (1.130) | (1.130) through a map `g`, following QuotientDensity, cited as such |
+| `theories/Statistics/TDensity.v` | differs, says so | the same, Table A.3, p. 841 | the t density for natural `ν` where the table's is a positive real, and the mean and variance unproved; now named in the header and ledger row; map row (d4d) |
+| `theories/Statistics/CramerUpper.v` | differs, says so | Poisat, *Introduction to Large Deviations* (lecture notes, Paris-Dauphine, dated December 19, 2025), Theorem 1.1 and its proof, pp. 3–4, rendered 2026-11-07 | the upper bound, for `E X ≤ a`, with `I(a)` a real least upper bound where Poisat's lies in `[0, ∞]`; now named in the header, ledger row and note 221; the header had cited the notes "as the hint records them"; map row Large deviations (b3) |
+| `theories/Statistics/CramerTilt.v` | matches | the same | a step of the lower bound, cited as such; the hint-only citation now says the notes were read |
+| `theories/Statistics/CramerLower.v` | matches | the same | the lower bound at one tilt, with Chebyshev on a window for the notes' central limit theorem, as the header says |
+| `theories/Statistics/TiltedMean.v` | matches | the same, (1.6) | the tilted law's mean, cited as a step |
+| `theories/Statistics/CramerRate.v` | differs, says so | the same | the lower bound at the rate for `a` strictly below the top of the support and `I(a)` real, where Poisat assumes only `a > E X`; the header's "this is Cramér's theorem" now says "for such `a`", and the difference is named in the header, ledger row and note 223; map row Large deviations (b3) |
+| `theories/Probability/UnitIntervalCuts.v` | matches | none | cites no work |
+| `theories/Probability/DensityUnitInterval.v` | matches | none | cites no work |
+| `theories/Statistics/BetaLaw.v` | matches | Gentle, *Theory of Statistics* (author's PDF, © 2000–2025), (4.25), printed p. 338, rendered 2026-11-07 | the beta density, with `1/B(a, b)` for Gentle's Gamma quotient, as the header says |
+| `theories/Statistics/Posterior.v` | matches | the same, section 4.2, p. 337, rendered | the definitions, with densities against a measure where Gentle has conditional densities, as the header says |
+| `theories/Statistics/BetaBinomial.v` | matches | the same, Example 4.2, (4.24)–(4.28), and Table 4.1, pp. 337–338 | (4.26)–(4.28) with the observation as the pair `(x, n - x)`, as the header says |
+| `theories/Statistics/GammaPoisson.v` | matches | the same, Table 4.1, p. 338 | the Poisson row, in rate where Gentle's `gamma(α, β)` has scale `β`: `β/(nβ + 1)` is `1/(b + n)` |
+| `theories/Statistics/LikelihoodRatio.v` | matches | none | cites no work |
+| `theories/Statistics/PosteriorFinite.v` | overstated, reworded | none | cites Doob's consistency, unnumbered; map row Bayesian inference (b) left out the identifiability hypothesis of `posterior_consistent`, now added; the header now says positive densities are more than Doob's theorem needs (map row (c)) |

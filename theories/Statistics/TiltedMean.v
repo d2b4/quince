@@ -17,10 +17,10 @@
     [CramerLower.cramer_lower_tilted].
 
     Original, following Poisat, *Introduction to Large Deviations*
-    (lecture notes, Université Paris-Dauphine PSL, 2025), the tilted law
-    (1.6) in the proof of Theorem 1.1 (pp. 3-4), as
-    `docs/hints/22-statistics.md` records it; the bounds replacing
-    dominated convergence are this file's.
+    (lecture notes, Université Paris-Dauphine PSL, dated December 19,
+    2025), the tilted law (1.6) in the proof of Theorem 1.1 (pp. 3-4),
+    read and rendered; the bounds replacing dominated convergence are
+    this file's.
 
     Contents:
     1. Bounds on the exponential

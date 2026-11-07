@@ -49,6 +49,9 @@ Take the highest item in this order that is not blocked:
    existing rows follow the map's usual rules. The verdicts recorded
    before batch 22 get their remainders under (i) in one back-fill batch,
    before step (4)'s report; their sections are not reread for (ii).
+   The audit of [reviewing.md](reviewing.md) is not held back with the
+   reviews: from `4c197fbb` on, one file is audited per five qualifying
+   commits, sweep batches included, in whichever batch comes next.
    After the back-fill batch and step (4)'s report, the restructuring
    the owner approved on 2026-11-07 ([restructuring.md](restructuring.md))
    comes before every other item, sweep batches included; remove this

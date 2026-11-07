@@ -14,7 +14,9 @@
     change of variables through it is needed.
 
     Original, following Gentle, *Theory of Statistics* (the author's PDF
-    ©2000–2025), Table A.3, p. 841, read and rendered, for the density.
+    ©2000–2025), Table A.3, p. 841, read and rendered, for the density,
+    here for natural [ν] where the table's is a positive real; the
+    table's mean and variance are not proved (map row (d4d)).
     This is (d4c) in the route of docs/hints/22-statistics.md.
 
     Contents:

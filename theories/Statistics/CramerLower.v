@@ -16,9 +16,9 @@
     map row's next part.
 
     Original, following Poisat, *Introduction to Large Deviations*
-    (lecture notes, Université Paris-Dauphine PSL, 2025), Theorem 1.1
-    and the lower bound of its proof (pp. 3-4), as
-    `docs/hints/22-statistics.md` records them.
+    (lecture notes, Université Paris-Dauphine PSL, dated December 19,
+    2025), Theorem 1.1 and the lower bound of
+    its proof (pp. 3-4), read and rendered.
 
     Contents:
     1. The second moment of the sum under the tilt

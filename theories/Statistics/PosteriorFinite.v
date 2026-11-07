@@ -16,7 +16,9 @@
     events join into one, and the denominator tends to [π θ₀].
 
     Original; Doob's consistency of the posterior, in the case of a
-    finite parameter set, by the strong-law argument of Wald.
+    finite parameter set, by the strong-law argument of Wald, with
+    positive densities, which Doob's theorem does not need (map row
+    Bayesian inference (c)).
 
     Contents:
     1. Limits of finite sums
