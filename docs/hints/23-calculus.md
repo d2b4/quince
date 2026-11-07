@@ -1697,7 +1697,19 @@ applied to `f t - D_x f (t, X t)` on a ball, with a radius uniform in `t` from
 compactness of `[a, b]` (Teschl's "uniform continuity of the partial
 derivatives", p. 47).
 
-**Checked against.** Teschl, author's version, pp. 35, 38, 44, 46–47 (p. 46 rendered) and
+**Landed (g3b2a), 2026-11-07.** (g3b2) split into (g3b2a) and (g3b2b).
+`Differential/LinearizeAlong`: `uniform_deriv_along D X a b` (for every `k > 0`
+a `ρ > 0` with `‖D t z v - D t (X t) v‖ ≤ k ‖v‖` when `‖z - X t‖ < ρ`),
+`linearized_of_deriv` (by `lipschitz_near` on the ball of radius `ρ`, with
+`r = ρ / 2`), and `differentiable_dependence_deriv`, which still takes `cA`
+(`IsContinuousField (fun t => D t (φ x₀ t))`) and the bound `K` as hypotheses.
+For (g3b2b): from `D` jointly continuous in operator norm (the epsilon-delta form
+of `IsContinuousField`, with `‖D s w v - D t z v‖ ≤ ε ‖v‖`) and `X` continuous,
+cover `[a, b]` by the intervals where both stay close, take a finite subcover
+from `compact_c_interval`, and the least radius by `PicardUnique.fin_common_radius`
+(or `CompactMetric.lebesgue_number`); the same cover gives `K` and `cA`.
+
+**Checked against.** Teschl, author's version, pp. 35, 38, 44, 46–47 (pp. 46 and 47 rendered) and
 188–189 (text, and p. 38 rendered); Wang, pp. 12–16 (text); Dieudonné's
 chapter title from Wikipedia's contents list; the statements typechecked
 at `05b6a89`.
