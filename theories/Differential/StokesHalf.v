@@ -6,8 +6,11 @@
 
     Original, following Sjamaar, *Manifolds and Differential Forms*, revised edition
     (2017), Theorem 9.9, step 1 (p. 119), and Michor, *Topics in Differential Geometry*
-    (2008), author's PDF, 10.11 (p. 129). Sjamaar's half-space is [t_n ≥ 0], and has
-    the sign [(-1)ⁿ]; Michor's [x₀ ≤ 0], kept here, has none.
+    (2008), author's PDF, 10.11 (p. 129), the computation in one chart of its proof
+    (p. 130). Sjamaar's half-space is [t_n ≥ 0], and has the sign [(-1)ⁿ]; Michor's
+    [x₀ ≤ 0], kept here, has none. Sjamaar's form is smooth on the half-space and
+    Michor's has compact support in a chart; here [w] is [C¹] on all of [R^(n+1)],
+    and Differential/StokesHalfChart passes from a form read on the half-space.
 
     Contents:
     1. The two boxes

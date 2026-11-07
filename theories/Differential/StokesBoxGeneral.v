@@ -8,8 +8,9 @@
     with the same proof.
 
     Original. Sjamaar, *Manifolds and Differential Forms*, revised edition (2017),
-    Theorem 5.11, p. 70, for the unit cube, whose proof integrates [∂gᵢ/∂tᵢ] in
-    [tᵢ] first.
+    Theorem 5.11, p. 70, the step of its proof for one cube [[0, 1]ᵏ], which
+    integrates [∂gᵢ/∂tᵢ] in [tᵢ] first; here for the identity on any box, with
+    continuous partials for smoothness, and with no chains.
 
     Contents:
     1. The partial along one place

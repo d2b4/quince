@@ -81,7 +81,8 @@ Section HalfForm.
 
   Definition half_form (k : nat) : Type := I -> form n.+1 k.
 
-  (** Michor's [ω_α = (u_β ∘ u_α⁻¹)^* ω_β], at boundary points through the half Jacobian. *)
+  (** The readings agree through the transitions, [ω_α = (u_β ∘ u_α⁻¹)^* ω_β], at boundary points
+      through the half Jacobian. *)
   Definition IsHalfForm {k : nat} (w : half_form k) : Type
     := prod (forall i, IsFormOn (Vc i) (w i))
          (forall i j y, dom i j y -> forall J, HasHalfJacobian (dom i j) (tau i j) y J

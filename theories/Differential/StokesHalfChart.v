@@ -15,7 +15,7 @@
 
     Original, following Sjamaar, *Manifolds and Differential Forms*, revised edition
     (2017), proof of Theorem 9.9, step 2, p. 120, the third equality
-    [∫_{Uᵢ ∩ Hⁿ} d ψᵢ*(α) = ∫_{Uᵢ ∩ ∂Hⁿ} ψᵢ*(α)], "which uses step 1". Read on the
+    [∫_{Uᵢ ∩ Hⁿ} d ψᵢ*(α) = ∫_{Uᵢ ∩ ∂Hⁿ} ψᵢ*(α)]: "the third equality uses step 1". Read on the
     rendered page. The half-space is Michor's, so no sign appears. Here the form is
     supported where one extension serves, which a partition of unity fine enough can
     arrange; Sjamaar's [αᵢ = λᵢ α] is supported in a chart, and its smoothness on

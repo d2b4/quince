@@ -37,10 +37,10 @@ none overstated, but three cited the wrong page or result.
 
 | Verdict | Files |
 | --- | --- |
-| matches | 78 |
-| differs, says so | 44 |
+| matches | 82 |
+| differs, says so | 48 |
 | overstated, reworded | 24 |
-| wrong result or page | 11 |
+| wrong result or page | 14 |
 | source unread | 1 |
 
 ## Timing
@@ -213,3 +213,14 @@ time to get and read it.
 | `theories/Differential/HalfJacobianTop.v` | differs, says so | the same | the top row `(λ, 0, …, 0)` of the proof of Lemma 10.10; `λ ≥ 0` off `- e₀` and `λ > 0` from `det J > 0`, where Michor reads `λ > 0` off `- e₁`; the header and ledger row now say so |
 | `theories/Differential/HalfOrientation.v` | matches | the same, and 10.7, p. 127 | `IsOrientedHalfAtlas` is the oriented atlas the proof of Lemma 10.10 starts from, 10.7's condition at boundary points too; `half_transition_factors_pos` is the proof's `λ > 0` and `det(du \| 0 × R^{m-1}) > 0`; the empty dimension `1` case is named |
 | `theories/Differential/BoundaryOrientation.v` | differs, says so | the same, Lemma 10.10, p. 129 | `isorientedatlas_boundary` is the proof's conclusion, that the restricted atlas is oriented; the lemma's "canonical", independence of the oriented atlas, is not proved, now named in the docstring, header and ledger row |
+| `theories/Differential/StokesBoxGeneral.v` | differs, says so | Sjamaar, *Manifolds and Differential Forms*, revised edition (2017), author's PDF, Theorem 5.11, p. 70, rendered 2026-11-07 | the step of 5.11's proof for one cube, here the identity on any box with continuous partials and no chains; the header said "for the unit cube" and now names each difference, as does the ledger row |
+| `theories/Differential/CompactSupportForm.v` | matches | the same, Theorem 9.9, step 1, p. 119, rendered 2026-11-07 | the quoted box "(9.2)" and the coefficients and partials vanishing along its walls are Sjamaar's |
+| `theories/Differential/StokesHalf.v` | wrong result or page | the same, and Michor, *Topics in Differential Geometry* (2008), author's PDF (preface April 2008), 10.11, pp. 129–130, rendered 2026-11-07 | cited Michor 10.11 "(p. 129)"; the computation in one chart that the file follows, `∫_U d(fω) = ∫ ω₁(0, x², …, xᵐ)`, is on p. 130. The header and ledger row now say so, and name the `C¹` form on all of `R^(n+1)` for Sjamaar's smooth form on the half-space |
+| `theories/Differential/SmoothPlateau.v` | matches | none | cites no work |
+| `theories/Differential/HalfExtDeriv.v` | matches | Sjamaar, *Manifolds and Differential Forms*, revised edition (2017), author's PDF, Theorem 9.9, step 1, p. 119 | Sjamaar's "smooth functions `gᵢ` defined on `Hⁿ`"; the file says what that means on an open subset, `C¹`, as the header says |
+| `theories/Differential/FormCutoff.v` | matches | none | cites no work |
+| `theories/Differential/StokesHalfChart.v` | differs, says so | the same, step 2, p. 120, rendered 2026-11-07 | the third equality, for a form supported where one extension serves, named; the quotation "which uses step 1" was not Sjamaar's words, now "the third equality uses step 1" |
+| `theories/Differential/HalfHull.v` | differs, says so | Michor, *Topics in Differential Geometry* (2008), author's PDF (preface April 2008), 10.8, p. 128 | smoothness by an extension near each point, for Michor's one extension on a neighbourhood of the domain; the header said "as in Michor" and now names it, as does the ledger row |
+| `theories/Differential/HalfForm.v` | wrong result or page | the same; Sjamaar, *Manifolds and Differential Forms*, revised edition (2017), author's PDF, Theorem 9.9, p. 119 | the header's citations match; the docstring called `ω_α = (u_β ∘ u_α⁻¹)^* ω_β` Michor's, which is not in 10.3–10.8 (pp. 125–128), and a search of the text of pp. 110–128 did not find it; the attribution is dropped |
+| `theories/Differential/HalfBump.v` | differs, says so | the same, proof of 1.5, p. 4, rendered 2026-11-07, and 10.8, p. 128 | Michor's bump `f_{α,x}` of p. 4, here a plateau, as the header says, in a chart with boundary |
+| `theories/Differential/HalfPartition.v` | wrong result or page | the same, proof of 1.5, p. 5, rendered 2026-11-07; Sjamaar, *Manifolds and Differential Forms*, revised edition (2017), author's PDF, pp. 118 and 120, rendered 2026-11-07 | cited "proof of 1.5 (p. 4)" for "the same sum": Michor's `gₙ = h(fₙ) h(1/n - f₁) ⋯` are on p. 5 and are divided by their sum, unlike the sweep; and said a finite family on a compact set is "what Sjamaar uses", where his partition is locally finite and subordinate to the atlas (p. 118). Header and ledger row now say so |

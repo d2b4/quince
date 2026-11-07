@@ -6,9 +6,13 @@
     its half-ball ([half_partition_on]). No countable base and no choice are used: only the compact
     set is covered.
 
-    Original. Michor, *Topics in Differential Geometry* (2008), author's PDF, proof of 1.5 (p. 4), has
-    the same sum on a locally finite family; here a finite family on a compact set is what Sjamaar,
-    *Manifolds and Differential Forms*, revised edition (2017), Theorem 9.9, step 2 (p. 120), uses.
+    Original. Michor, *Topics in Differential Geometry* (2008), author's PDF, proof of 1.5 (p. 5),
+    builds a sum of the same shape, [gₙ = h(fₙ) h(1/n - f₁) ⋯ h(1/n - fₙ₋₁)] on a locally finite
+    family, and divides by [Σ gₙ]; the sweep needs no division, since its plateaus are [1] on sets
+    covering [K]. Sjamaar, *Manifolds and Differential Forms*, revised edition (2017), Theorem 9.9,
+    step 2 (p. 120), takes a locally finite partition of unity subordinate to the atlas (p. 118), of
+    which finitely many members meet the compact support of [α]; here a finite family on a compact
+    set is built directly.
 
     Contents:
     1. The sweep of a list

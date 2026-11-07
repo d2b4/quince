@@ -9,8 +9,9 @@
     ([issmoothhalffun_local]). A half-open set holds a closed half-ball around each point
     ([half_ball_inside]).
 
-    Original, the scalar case of [Differential/HalfSpace]'s [IsSmoothHalf], as in Michor, *Topics in
-    Differential Geometry* (2008), author's PDF, 10.8 (p. 128).
+    Original, the scalar case of [Differential/HalfSpace]'s [IsSmoothHalf], following Michor,
+    *Topics in Differential Geometry* (2008), author's PDF, 10.8 (p. 128): an extension near each
+    point, for his one extension on a neighbourhood of the domain, as [Differential/HalfSpace] says.
 
     Contents:
     1. The open set around a half-open set
