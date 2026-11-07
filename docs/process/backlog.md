@@ -107,6 +107,8 @@ maintain status columns. Pitfalls met while proving are in
   `Analysis/ExtremeValue` gained a lemma, `-j3` was killed too, beside another
   repository's `-j8` build, since the limit is on the user's whole cgroup
   (`dmesg` names it); `-j2` on the unbuilt modules, then `make verify`, passed.
+  Again on 2026-11-07 after `Hierarchy/Group` gained a lemma: `verify.py` timed
+  out, then was killed; `dune build -j3 @@theories/default`, then `verify.py`, passed.
 - 2026-11-06: a plain `dune build -j3 --display short` ran `rocq
   audit/Assumptions.out`, though `audit/dune` says a plain build skips the
   audit. Stopped by `timeout`, it starts again from its first part, so two

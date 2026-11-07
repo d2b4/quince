@@ -54,14 +54,6 @@ Arguments bounded_const {K E F _ _ _ _} nE nF A {_}.
 
 (** * 2. Operations *)
 
-Lemma plus_interchange {F : Type} `{Plus F, Zero F, Neg F} `{!IsAbGroup (A := F) plus 0 neg}
-  (a b c d : F) : (a + b) + (c + d) = (a + c) + (b + d).
-Proof.
-  refine ((sg_assoc (op := plus) _ _ _)^ @ ap (plus a) _ @ sg_assoc (op := plus) _ _ _).
-  refine (sg_assoc (op := plus) _ _ _ @ ap (fun x => x + d) (abgroup_comm (op := plus) b c) @ _).
-  exact (sg_assoc (op := plus) _ _ _)^.
-Qed.
-
 Section Operations.
 
   Context {K : Type} `{IsRing K} (abs : K -> R) `{!IsAbsValue abs}.
@@ -93,7 +85,7 @@ Section Operations.
   Proof.
     refine (Build_IsBoundedLinear _ _ _ _ _ _ _ _ _ _ _ _).
     - constructor.
-      + intros m m'. rewrite (modulehom_plus A), (modulehom_plus B). exact (plus_interchange _ _ _ _).
+      + intros m m'. rewrite (modulehom_plus A), (modulehom_plus B). exact (abgroup_interchange (op := plus) _ _ _ _).
       + intros r m. rewrite (modulehom_scalar A), (modulehom_scalar B). exact (scalar_plus_r _ _ _)^.
     - pose proof (bounded_const nE nF A) as a. pose proof (bounded_const nE nF B) as b.
       strip_truncations. destruct a as [c [hc ha]], b as [d [hd hb]].

@@ -15,7 +15,8 @@
        product; [group_eq_of_op_inv]; an element and its inverse
        cancelling beside a third; in an abelian group,
        [abgroup_op_inv_cancel], the inverse of a product
-       [abgroup_inv_op] and the interchange law [abgroup_interchange]
+       [abgroup_inv_op] and the interchange laws [abgroup_interchange]
+       and [abgroup_minus_interchange]
     2. Examples on [Bool] under exclusive or
     3. The trivial group on [Unit], [isabgroup_unit], and its group
        instance [isgroup_unit]
@@ -125,6 +126,10 @@ Section AbGroupLemmas.
   Proof.
     exact (commonoid_interchange (IsCommutativeMonoid0 := iscommutativemonoid_isabgroup) a b c d).
   Qed.
+
+  Lemma abgroup_minus_interchange (a b c d : A)
+    : op (op a b) (inv (op c d)) = op (op a (inv c)) (op b (inv d)).
+  Proof. exact (ap (op (op a b)) (abgroup_inv_op c d) @ abgroup_interchange a b (inv c) (inv d)). Qed.
 
 End AbGroupLemmas.
 

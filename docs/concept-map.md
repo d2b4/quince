@@ -1111,16 +1111,6 @@ are under [literature/](literature/README.md).
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-**S27-1.** The interchange law in an abelian group, proved three times beside
-`Hierarchy/Group`'s. `Functional/BoundedLinear`'s `plus_interchange` is `abgroup_interchange`
-at `plus`, and `Differential/FDeriv`'s `minus_interchange` and
-`Functional/BoundedLinearComplete`'s `plus_minus_interchange` state one thing,
-`(a + b) - (c + d) = (a - c) + (b - d)`, under two names. Fixing it leaves one name for each
-law and takes `BoundedLinear` (254 lines) back under the line guideline. Built on it: three
-uses of `plus_interchange`, two of `minus_interchange` and one of `plus_minus_interchange`. The fix deletes the three, adds `abgroup_minus_interchange` to
-`Hierarchy/Group` beside `abgroup_interchange`, and calls those; a scratch file proved both
-statements from `abgroup_inv_op` and `abgroup_interchange`.
-
 **S27-2.** A limit stays in a closed ball, proved twice. `Topology/ClosedLimit`'s `lim_dist_le`
 (`d x (u n) < rho + / INR (S n)` for all `n`, so `d x y ≤ rho`) and
 `Functional/BoundedLinearComplete`'s `dist_le_of_lim` (`d a (u n) ≤ b` from some `N` on, so

@@ -86,12 +86,6 @@ Section Limit.
     refine (Rlt_rewrite_l _ (mult_lt_of_lt_div (nE v) e _ hv he (h m n hm hn))). unfold norm_dist. ring_paths.
   Qed.
 
-  Lemma plus_minus_interchange (a b x y : F) : (a + b) - (x + y) = (a - x) + (b - y).
-  Proof.
-    refine (ap (plus (a + b)) (group_inv_op (op := plus) x y @ abgroup_comm (op := plus) _ _) @ _).
-    exact (plus_interchange _ _ _ _).
-  Qed.
-
   Context `{!IsComplete (norm_dist nF)} (u : nat -> L)
     (c : IsCauchy (norm_dist nL) u).
 
@@ -114,7 +108,7 @@ Section Limit.
     pose proof (bl_lim_eps w _ (Rhalf_pos e he)) as b.
     strip_truncations. destruct a as [N a], b as [M b].
     refine (tr (nat_max N M; fun n hn => _)).
-    unfold norm_dist. rewrite (modulehom_plus (R := K) (u n)), plus_minus_interchange.
+    unfold norm_dist. rewrite (modulehom_plus (R := K) (u n)), (abgroup_minus_interchange (op := plus)).
     refine (Rle_lt_trans _ _ _ (normed_triangle (abs := abs) _ _)
               (Rlt_rewrite_r (Rhalf_sum e) (Rplus_lt_compat _ _ _ _ (a n _) (b n _)))).
     - exact (leq_trans (leq_nat_max_l N M) hn).

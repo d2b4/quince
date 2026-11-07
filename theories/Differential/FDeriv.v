@@ -54,19 +54,6 @@ Definition HasFDerivAt {E F : Type} `{Plus E, Scalar R E} `{Plus F, Neg F, Scala
   (nE : E -> R) (nF : F -> R) (f : E -> F) (x : E) (L : E -> F) : Type
   := prod (IsBoundedLinear (K := R) nE nF L) (fsmall nE nF f x L).
 
-Section GroupSteps.
-
-  Context {F : Type} `{Plus F, Zero F, Neg F} `{!IsAbGroup (A := F) plus 0 neg}.
-
-  Lemma minus_interchange (a b c d : F) : (a + b) - (c + d) = (a - c) + (b - d).
-  Proof.
-    refine (ap (plus (a + b)) (group_inv_op (op := plus) c d) @ _).
-    refine (ap (fun w => (a + b) + w) (abgroup_comm (op := plus) (- d) (- c)) @ _).
-    exact (plus_interchange a b (- c) (- d)).
-  Qed.
-
-End GroupSteps.
-
 Section FDeriv.
 
   Context {E F G : Type} `{Plus E, Zero E, Neg E, Scalar R E} `{Plus F, Zero F, Neg F, Scalar R F}
@@ -186,8 +173,9 @@ Section FDeriv.
     refine (tr (Rmin d1 d2; (Rmin_pos _ _ pd1 pd2, fun h hh => _))).
     assert (e : fremainder (fun y => f y + g y) x (fun v => L v + L' v) h
                 = fremainder f x L h + fremainder g x L' h).
-    { unfold fremainder. rewrite (minus_interchange (f (x + h)) (g (x + h)) (f x) (g x)).
-      exact (minus_interchange _ _ _ _). }
+    { unfold fremainder.
+      rewrite (abgroup_minus_interchange (op := plus) (f (x + h)) (g (x + h)) (f x) (g x)).
+      exact (abgroup_minus_interchange (op := plus) _ _ _ _). }
     rewrite e.
     pose proof (h1 h (Rlt_le_trans _ _ _ hh (Rmin_l _ _))) as b1.
     pose proof (h2 h (Rlt_le_trans _ _ _ hh (Rmin_r _ _))) as b2.
