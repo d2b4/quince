@@ -585,6 +585,12 @@ one section by these rules ([reviewing.md](reviewing.md)).
   state out of memory: state an instance proved by `constructor; intros x y;
   reflexivity`, or `apply path_sigma_hprop`, and name it (2026-10-22).
 
+- "Could not find an instance for `IsMonoid plus (scalar t h)`" (or `(- (L h * t))`) from
+  `rewrite monoid_unit_r` or `rewrite (monoid_unit_r y)` in a normed space `E`: the pattern
+  `_ + ?unit` unifies with the first sum it meets, in `R` or in `E`, fixing the unit to that
+  sum's right side before search runs. Rewrite with a named path instead, `assert (y0 : y + 0 =
+  y) by exact (monoid_unit_r y)`, as `Differential/Gateaux` does (2026-11-07).
+
 ## Instance search: searches that do not end
 
 - `exact _` for `IsMeasurableMap` past every timeout or out of memory: the search does not
