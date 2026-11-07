@@ -176,7 +176,7 @@ Section Integrable.
     - intros x. apply of_real_nonpos. pose proof (h x). linarith.
   Qed.
 
-  Example integral_zero : integral (fun _ => 0) = 0.
+  Lemma integral_zero : integral (fun _ => 0) = 0.
   Proof.
     rewrite (integral_nonneg_eq _ (fun _ => Rle_refl 0)).
     rewrite (lintegral_ext mu _ (fun _ => 0) (fun _ => of_real_zero)), (lintegral_zero mu).

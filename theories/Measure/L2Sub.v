@@ -110,7 +110,7 @@ Section L2Sub.
     { intros e he. pose proof (cauchy_of_lim (inner_dist (l2_qinner mu)) u y ly e he) as c.
       strip_truncations. destruct c as [N hN]. refine (tr (N; fun m n hm hn => _)).
       rewrite <- eD. exact (hN m n hm hn). }
-    pose proof (ismeasure_sub (H1 := G) _ sub mu _) as muG.
+    pose proof (ismeasure_of_sub_sigma (H1 := G) _ sub mu _) as muG.
     destruct (lp_cauchy_limit (H1 := G) (IsMeasure0 := muG) mu 2 one_le_two F cF (hF := iF))
       as [g [ig lg]].
     assert (mg : @IsMeasurableMap X R G _ g) by (destruct ig as [a b]; exact a).

@@ -1111,20 +1111,6 @@ are under [literature/](literature/README.md).
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-**S13-17.** Two pairs that `scripts/duplicate_names.txt` lists as distinct but that state one
-thing. `integral_zero` is `Measure/Integrable`'s (an `Example`) and
-`Probability/FiniteLebesgue`'s, both for any measure `mu`; the list's "for a finite space" is
-false of the second, which is in that file's generic section. `ismeasure_sub` is
-`Measure/Measure`'s definition and `Measure/SubSigma`'s instance, with the same statement and
-a second proof: a scratch file gave the instance's statement from the definition. Fixing it
-gives each statement one proof and one name, and makes the list's entries true. Built on
-it: 22 files name `integral_zero`, and `CondExpL1Exists`, `L2Sub`, `HahnKolmogorov`,
-`LebesgueBorel`, `SemiringExtension` and `Statistics/DominatedSufficiency`, among others,
-name `ismeasure_sub`. The fix makes `Integrable`'s a `Lemma`, since other files use it, and
-deletes `FiniteLebesgue`'s, adding `Integrable` to any file that relied on it; renames
-the `SubSigma` instance `ismeasure_of_sub_sigma`, defined by `Measure`'s `ismeasure_sub`, and
-updates its uses; and removes both lines from the list.
-
 **S13-18.** `Measure/VecOpenSigma`'s `coord_bound_of_sq_lt` (`k² < d²` and `0 < d` give
 `-d < k < d`, by hand over twelve lines) is `Analysis/ProductDivergent`'s `abs_lt_of_sqr_lt`
 followed by `Reals/Abs`'s `Rabs_def2`; a scratch file proved it so. The general lemma sits in a file

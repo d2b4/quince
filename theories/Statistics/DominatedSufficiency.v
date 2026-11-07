@@ -153,8 +153,8 @@ Section Converse.
     : merely {f : X -> R & (@IsMeasurableMap X R G _ f * (forall x, 0 ≤ f x)
         * (forall B, is_measurable B -> mu th B = with_density (mu th0) f B))%type}.
   Proof.
-    pose proof (ismeasure_sub (H1 := G) _ sub (mu th) _) as mG.
-    pose proof (ismeasure_sub (H1 := G) _ sub (mu th0) _) as m0G.
+    pose proof (ismeasure_of_sub_sigma (H1 := G) _ sub (mu th) _) as mG.
+    pose proof (ismeasure_of_sub_sigma (H1 := G) _ sub (mu th0) _) as m0G.
     assert (acG : @abs_cont X G (mu th) (mu th0)) by exact (fun U hU z => dom th U (sub U hU) z).
     pose proof (@radon_nikodym _ _ X G sG (mu th0) (mu th) m0G mG
                   (@exhaustion_finite _ X G sG (mu th0) (hfin th0 ⊤)) (hfin th ⊤) _ acG) as r.

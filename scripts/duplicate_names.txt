@@ -62,12 +62,10 @@ independent_sym symmetry of independence of events on a finite probability space
 index the index of a subgroup (Algebra/LeftCoset) and an index sequence (Analysis/GeometricIndices)
 indicator a nat-valued count (Combinatorics), an ennreal-valued simple function (Measure) and a random variable on a finite space (Probability/Expectation)
 integral the Lebesgue integral (Measure/Integrable) and the graph of the points of a diagram of types, Coq-HoTT's (SyntheticHomotopy/DDiagram)
-integral_zero the integral of zero for the Lebesgue integral (Measure/Integrable) and for a finite space (Probability/FiniteLebesgue)
 interval the homotopical interval, the suspension of the unit type (SyntheticHomotopy/Interval), and the open interval between two points of an ordered set as a predicate (Topology/OrderTopology)
 interval_ind the interval's eliminator (SyntheticHomotopy/Interval) and Coq-HoTT Join/Core's Ltac tactic of path induction on recursion data (SyntheticHomotopy/JoinRecData); a term and a tactic, in different namespaces
 IsCoequalizer a coequalizer of a parallel pair in a precategory (Categories/Coequalizer) and the universal property of a coequalizer of functions between types (SyntheticHomotopy/ColimitCoequalizer)
 IsIdempotent an idempotent element of a ring, e * e = e (Algebra/Idempotent) and a fully coherent idempotent map of a type, a point of the sequential limit splitting the retract of a map's quasi-idempotent structures, Coq-HoTT's (SyntheticHomotopy/CoherentIdempotent)
-ismeasure_sub a measure restricted to a sub-σ-algebra, as a definition (Measure/Measure) and as an instance (Measure/SubSigma)
 iter_succ the update rules of two different iterations (MDP/BanditMonotone, SoftmaxScores)
 kl_nonneg the StatsBook track, stated over its own primitives as StatProofBook states them, beside the measure-theoretic statements of Probability/, MDP/ and LinearAlgebra/
 lim_unique uniqueness of a categorical limit (Categories) and of a metric limit (Topology)

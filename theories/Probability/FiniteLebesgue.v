@@ -74,13 +74,6 @@ Section FiniteSums.
 
   Context `{Univalence} `{ExcludedMiddle} (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}.
 
-  Lemma integral_zero : integral mu (fun _ : X => 0) = 0.
-  Proof.
-    assert (z : (0 : R) = 0 * 0) by ring_paths.
-    refine (ap (integral mu) (path_forall (fun _ : X => 0) (fun _ : X => 0 * 0) (fun _ => z)) @ _).
-    rewrite (integral_scal mu 0 (fun _ => 0)). ring_paths.
-  Qed.
-
   Lemma integrable_fsum {I : Type} `{Finite I} (h : I -> X -> R)
     (hi : forall i, IsIntegrable mu (h i))
     : IsIntegrable mu (fun x => fsum (fun i => h i x)).

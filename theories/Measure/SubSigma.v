@@ -51,12 +51,7 @@ Section SubSigma.
 
   (** * 1. Measures and measurable maps *)
 
-  Global Instance ismeasure_sub : IsMeasure mu.
-  Proof.
-    split.
-    - exact (@emeasure_bot X F mu mF).
-    - intros U hU dU. exact (@emeasure_sigma_additive X F mu mF U (fun n => sub _ (hU n)) dU).
-  Qed.
+  Global Instance ismeasure_of_sub_sigma : IsMeasure mu := ismeasure_sub F _ mu sub mF.
 
   Definition measurable_sub {Y : Type} `{Measurable Y} (f : X -> Y) `{!IsMeasurableMap f}
     : @IsMeasurableMap X Y F _ f

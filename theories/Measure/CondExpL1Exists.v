@@ -114,7 +114,7 @@ Section CondExpL1Exists.
       refine (tr (N; fun m n hm hn => _)). rewrite (nD _ _ (mF m) (mF n)).
       exact (Rle_lt_trans _ _ _ (cond_exp_l1_dist (lpf_trunc f m) (lpf_trunc f n) (r m).1 (r n).1
                                    (eF m) (eF n)) (hN m n hm hn)). }
-    pose proof (ismeasure_sub (H1 := G) _ sub mu _) as muG.
+    pose proof (ismeasure_of_sub_sigma (H1 := G) _ sub mu _) as muG.
     destruct (lp_cauchy_limit (H1 := G) (IsMeasure0 := muG) mu 1 (Rle_refl 1) F cF (hF := iF))
       as [g [ig lg]].
     assert (mg : @IsMeasurableMap X R G _ g) by (destruct ig as [a b]; exact a).
