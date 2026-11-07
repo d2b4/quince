@@ -447,7 +447,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Functional/OperatorNorm.v` | original over `Functional/BoundedLinear`, `Reals/Completeness`, `LinearAlgebra/TraceBounds`; Axler (2020), 6.43 (p. 167), for the statement; Mathlib's `opNorm` for the shape (no text adapted) |
 | `theories/Functional/BoundedLinearSpace.v` | original over `Functional/OperatorNorm`, `LinearAlgebra/LinearMap`; Axler (2020), 6.46 (p. 168), for the statement |
 | `theories/Functional/BoundedLinearComplete.v` | original over `Functional/BoundedLinearSpace`, `Topology/CompleteMetric`; Axler (2020), 6.47 (pp. 168-169), for the statement and the route |
-| `theories/Functional/ProductNorm.v` | original over `Functional/BoundedLinear`, `Algebra/ProductModule`; Mathlib's product norm for the choice of the max norm (no text adapted) |
+| `theories/Functional/ProductNorm.v` | original over `Functional/BoundedLinear`, `Algebra/ProductModule`; Mathlib's `Prod.norm_def` at commit `56a0058` for the choice of the max norm (no text adapted) |
 
 Notes:
 

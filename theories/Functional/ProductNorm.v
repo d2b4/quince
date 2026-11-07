@@ -4,8 +4,9 @@
     are bounded, with constant [1], and a pair of bounded linear maps is
     bounded.
 
-    Original; Mathlib's [Prod.normedAddCommGroup] for the choice of the max
-    norm (no text adapted).
+    Original; Mathlib's [Prod.norm_def], in
+    Mathlib/Analysis/Normed/Group/Constructions.lean at commit 56a0058, for
+    the choice of the max norm (no text adapted).
 
     Contents:
     1. The max norm
