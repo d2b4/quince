@@ -1206,6 +1206,19 @@ on `[c, c + ε]`, so it is `C¹` with no corner argument; the cross term
 `2 L_yz η η'` is bounded by `(2 B² / δ) η² + (δ / 2) η'²`, which avoids
 Liberzon's integration by parts and so needs `y` only `C¹`.
 
+**Landed (b3)** 2026-11-07, in `Differential/MultiplierPlane`
+(`hasderiv2_origin`, `hasderiv2_opp`, `level_slope`, `level_point`,
+`multiplier_plane`) and `Differential/LagrangeMultiplier` (`plane`,
+`fderiv_plane`, `fderiv_plane_cont`, `fderiv_multiplier`,
+`lagrange_multiplier`). Changes to step 3: no implicit function theorem.
+In the plane `(α, β) ↦ y + α η + β η₀`, `Ψ = J` and `G = C` are
+differentiable at `(0, 0)` only (`HasDeriv2`, from `action_fderiv`), and
+`G` is continuous in `β`; the intermediate value theorem finds a point of
+`G = G (0, 0)` with `|β| ≤ K |α|` over each small `α`, which is all the
+argument needs. The statement is on Differential/C1Interval's
+`C¹ [a, b]` with Liberzon's weak minimum (the `C¹` norm), rather than the
+plan's global minimum over curves on `R`.
+
 **Checked against.** Liberzon, preliminary copy, pp. 42–50 (text);
 Gelfand and Fomin's chapter titles through a web summary; the
 statements typechecked at `05b6a89`.

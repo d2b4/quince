@@ -366,6 +366,8 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Differential/SecondVariation.v` | original over `Differential/Lagrangian`, `FundamentalLemma`, `Analysis/ParamDerivative`, `MeanValue`, `Rolle`; Liberzon, *Calculus of Variations and Optimal Control Theory*, preliminary copy, 2.6, pp. 46–48, (2.57) and (2.61), for the statement |
 | `theories/Differential/Plateau.v` | original over `Measure/Tent`, `Analysis/Primitive`, `FTC`, `IntegralAdditive`; Liberzon, preliminary copy, 2.6.1, Figure 2.12, p. 49, draws the test function; the formula is this file's |
 | `theories/Differential/Legendre.v` | original over `Differential/SecondVariation`, `Plateau`, `Analysis/ExtremeValue`; Liberzon, preliminary copy, 2.6.1, pp. 47–49, (2.58)–(2.62), for the statement; the bound on the cross term is this file's |
+| `theories/Differential/MultiplierPlane.v` | original over `Differential/Lagrangian`, `Analysis/IntermediateValue`; the rule is Liberzon, preliminary copy, 1.2.2, pp. 9–11, in two variables; the proof through the intermediate value theorem is this file's |
+| `theories/Differential/LagrangeMultiplier.v` | original over `Differential/MultiplierPlane`, `Gateaux`, `ActionDerivative`, `C1Interval`; Liberzon, preliminary copy, 2.5.1, pp. 42–44, (2.50), for the statement |
 | `theories/Complex/CLimit.v` | original over `Analysis/ComplexModulus`, the shape of `Analysis/FunctionLimits`; Beck 2.1.6, 2.1.11 |
 | `theories/Complex/CLimitAlgebra.v` | original over `Complex/CLimit`, the shape of `Analysis/FunctionLimits`; Beck 2.1.6; products and reciprocals, split from `Complex/CLimit` (S25-3) |
 | `theories/Complex/CDerivative.v` | original over `Complex/CLimit`, `CLimitAlgebra`; Beck 2.2.1, 2.2.5; the chain rule by a continuous slope |
