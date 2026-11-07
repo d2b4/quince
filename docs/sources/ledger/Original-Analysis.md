@@ -1,7 +1,8 @@
 # Original: analysis, complexity and differential calculus
 
 Rows for the original files (no upstream proof) under `theories/Analysis/`,
-`theories/Complex/`, `theories/Complexity/` and `theories/Differential/`.
+`theories/Complex/`, `theories/Complexity/`, `theories/Differential/` and
+`theories/Functional/`.
 Their history is in `Original.md`; the conventions are in
 `docs/sources/ledger.md`.
 
@@ -436,6 +437,8 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Complex/Kneser.v` | original over `Complex/KneserMain`, `CPolySum`, `CRoot`; Geuvers, Wiedijk and Zwanenburg (preprint) Lemma 4, with their `q` |
 | `theories/Complex/KneserSeq.v` | original over `Algebra/PolyTranslate`, `Complex/CLimit`, `KneserTop`; Geuvers, Wiedijk and Zwanenburg (preprint) Lemma 5, the sequence of translates and the root at its limit |
 | `theories/Complex/KneserFta.v` | original over `Complex/KneserSeq`, `Kneser`, `CDerivativeRational`, `Analysis/ComplexSeries`; Geuvers, Wiedijk and Zwanenburg (preprint) Lemma 5 and Theorem 1, a comparison with a geometric series for the limit, the top nonzero coefficient divided out in place of their Lemma 6, reversal and induction on length |
+| `theories/Functional/Normed.v` | original over `Algebra/Module`, `Topology/CompleteMetric`; Axler (2020), 6.33 (p. 163), 6.36 (p. 164), 6.37 (p. 165), for the statements |
+| `theories/Functional/NormedInstances.v` | original over `Functional/Normed`, `Topology/InnerNorm`, `Hilbert`, `Analysis/ComplexCauchy` |
 
 Notes:
 

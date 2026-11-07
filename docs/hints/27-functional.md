@@ -27,12 +27,21 @@ notes; the author's page now serves the 2025 notes, which were read.
 
 ## Normed spaces (a)
 
+(a1), steps 1–3, landed 2026-11-06 in `Functional/Normed` and
+`NormedInstances`, with these departures from the block below.
+`absval_neg_one` is false over the trivial ring, which `IsRing` allows and
+where `abs 1 = 0`, so the file has `absval_neg_one_scale`
+(`abs (- 1) * n = n` when `abs 1 * n = n`) and `absval_neg`. `isbanach_C`
+needs no `Funext`. Added: `normed_minus_split`, `isbanach_Rabs`,
+`isleftmodule_R_C`, `iscomplete_Cmod`, `isbanachmodule_C_self`. (a2) starts
+at step 4.
+
 **Statements.** Axler, chapter 6:
 
 - 6.33, p. 163: a norm on a vector space over `F` (`R` or `C`) is a map
   `‖·‖ : V → [0, ∞)` that is positive definite, homogeneous
-  (`‖αf‖ = |α| ‖f‖`) and satisfies the triangle inequality; 6.36 (its
-  page not checked): `d(f, g) = ‖f − g‖` is a metric.
+  (`‖αf‖ = |α| ‖f‖`) and satisfies the triangle inequality; 6.36, p. 164:
+  `d(f, g) = ‖f − g‖` is a metric.
 - 6.37, p. 165: a Banach space is a complete normed space.
 - 6.43, p. 167: the norm of a linear map is `sup {‖Tf‖ : ‖f‖ ≤ 1}`; the
   map is bounded when that is finite; `B(V, W)` is the set of bounded
@@ -205,9 +214,8 @@ Lemma op_norm_compose {K : Type} `{IsCommutativeRing K} (abs : K -> R) `{!IsAbsV
   `Rabs_pos`, `Rabs_R0`, `Rabs_eq_0`, `Rabs_mult`, `Rabs_triang`. These
   are the two `IsAbsValue` instances.
 - `Reals/Completeness.completeness`, `is_lub`, `bound`.
-- No normed-space, operator-norm or absolute-value class exists
-  (`grep` for `IsNormed`, `IsBanach`, `op_norm`, `IsAbsValue`); no
-  `Scalar R C` instance exists.
+- `Functional/Normed` and `NormedInstances` hold everything of (a1). No
+  operator norm exists yet.
 
 **Obstacles.**
 
