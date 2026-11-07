@@ -18,10 +18,13 @@
     section 1, p. 6: Definition 1.3 (sequential lower semicontinuity),
     Definition 1.5 (coercive) and Theorem 1.6 (Weierstrass–Fréchet),
     whose proof remarks that the infimum is then finite. Here the
-    topology is the weak one, and coercive means bounded sublevel sets,
-    which weak compactness makes relatively weakly sequentially compact
-    (Schmidt, section 2.3, p. 30). Under [ExcludedMiddle] and
-    [HasTrChoice 0 nat], so the minimiser is [merely] given.
+    topology is the weak one, [J] is real-valued where Schmidt's [F] takes
+    values in the extended reals and Garguichevich's in [(-∞, +∞]], and
+    coercive means bounded sublevel sets, Schmidt's coercivity by his
+    remark on p. 29, which weak compactness makes relatively weakly
+    sequentially compact (Schmidt, section 2.3, p. 30). Under
+    [ExcludedMiddle] and [HasTrChoice 0 nat], so the minimiser is
+    [merely] given.
 
     Contents:
     1. Weak lower semicontinuity and coercivity

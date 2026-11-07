@@ -1345,6 +1345,14 @@ weakly lower semicontinuous. Two batches.
 
 **Checked against.** Schmidt, version of 2020-03-09, pp. 15–16 and 30
 (text); Garguichevich et al. (2006), pp. 6–7 (text, and p. 6 rendered);
+on 2026-11-07, Schmidt pp. 15 and 30 and Garguichevich p. 7 rendered:
+both take functionals into the extended reals, and Schmidt's footnote
+11 says sequential weak compactness needs no separability. Schmidt's
+notes are at
+<https://www.math.uni-hamburg.de/home/schmidt/lectures/CalcVar.pdf>
+(printed page + 2 = PDF page); Garguichevich et al. at
+<https://www.austral.edu.ar/wp-content/uploads/2023/06/Garguichevich-Gariboldi-Marangunic-Pallara-MAT-SerieA-132006.pdf>
+(printed page + 2 = PDF page);
 steps 2, 3 and 5 are this hint's; the statements typechecked at
 `05b6a89`.
 

@@ -16,6 +16,7 @@
     semicontinuous, proved there by Hahn–Banach (a closed convex set is
     weakly closed). In a Hilbert space the separating functional is
     [⟨x - y, -⟩] for the nearest point [y], so no Hahn–Banach is used;
+    [J] is real-valued where theirs takes values in [(-∞, +∞]], and
     continuity stands in for lower semicontinuity. Under
     [ExcludedMiddle] and [HasTrChoice 0 nat], through [nearest_point].
 

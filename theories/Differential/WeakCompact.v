@@ -14,7 +14,9 @@
     a reflexive Banach space without proof, with the remark that the
     proof takes a countable dense subset and a diagonal sequence. Here
     the space is a Hilbert space with a dense sequence given as data
-    ([IsDenseSeq]). Under [ExcludedMiddle] (for Bolzano–Weierstrass and
+    ([IsDenseSeq]), a hypothesis Schmidt's weak version does not have:
+    his footnote 11 says sequential weak compactness needs no
+    separability. Under [ExcludedMiddle] (for Bolzano–Weierstrass and
     Riesz) and [HasTrChoice 0 nat] (for Riesz).
 
     Contents:

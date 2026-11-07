@@ -37,9 +37,9 @@ none overstated, but three cited the wrong page or result.
 
 | Verdict | Files |
 | --- | --- |
-| matches | 13 |
-| differs, says so | 8 |
-| overstated, reworded | 15 |
+| matches | 14 |
+| differs, says so | 9 |
+| overstated, reworded | 17 |
 | wrong result or page | 4 |
 | source unread | 0 |
 
@@ -95,3 +95,7 @@ time to get and read it.
 | `theories/Differential/Legendre.v` | differs, says so | the same, 2.6.1, (2.62), p. 49 | (2.62) with `y` only `C¹` and the cross term bounded directly, both named; Liberzon assumes `L ∈ C³` |
 | `theories/Differential/MultiplierPlane.v` | differs, says so | the same, 1.2.2, (1.25), pp. 9–11 | the rule in two variables with one constraint, under weaker hypotheses, named |
 | `theories/Differential/LagrangeMultiplier.v` | overstated, reworded | the same, 2.5.1, (2.50), pp. 42–44 | said `y` is an extremal of `J + λ C` (2.50), Liberzon's Euler–Lagrange equation for `L + λ M`; it proves the first variation of `J + λ C` zero, assuming some `η₀` with `δC (η₀) ≠ 0` for his `y` not an extremal of `C`, for a minimum. Header, ledger and map row (b3) now say so |
+| `theories/Differential/WeakLimit.v` | matches | T. Schmidt, *Calculus of Variations*, lecture notes, Hamburg, version of 2020-03-09, section 2.3, p. 30, author's PDF, rendered 2026-11-07 | cites the page for weak convergence in a reflexive space, and names its own inner product space and functionals `⟨z, -⟩`; no numbered result |
+| `theories/Differential/WeakCompact.v` | differs, says so | the same, "sequential weak compactness", p. 30, rendered | the header named the Hilbert space and the dense sequence; it now adds that the dense sequence is a hypothesis Schmidt's weak version lacks, as his footnote 11 says. The ledger note now does too |
+| `theories/Differential/DirectMethod.v` | overstated, reworded | the same, 2.1, (II), pp. 15–16, p. 15 rendered, the coercivity remark, p. 29; Garguichevich, Gariboldi, Marangunic and Pallara, MAT Serie A 13 (2006), section 1, Definitions 1.3, 1.5 and Theorem 1.6, p. 6, text, 2026-11-07 | Schmidt's `F` takes values in the extended reals, Garguichevich's in `]-∞, +∞]`; `J` here is real-valued, unnamed. Header, ledger and map row (e2) now say so, and name Schmidt's p. 29 remark for bounded sublevel sets |
+| `theories/Differential/ConvexWeakLSC.v` | overstated, reworded | Garguichevich et al. (2006), Theorem 1.7 (i), p. 7, rendered 2026-11-07 | one direction, in a Hilbert space, with continuity for lower semicontinuity, all named; `F : X → ]-∞, +∞]` there, `J` real-valued here, unnamed. Header, ledger and map row (e2) now say so |
