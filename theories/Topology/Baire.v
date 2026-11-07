@@ -122,15 +122,7 @@ Section Baire.
     Lemma nested_lim_in (y : X) (l : is_lim u eventually y) (n : nat)
       : closed_ball (u n) (r n) y.
     Proof.
-      cbn. destruct (Rle_lt_dec (d (u n) y) (r n)) as [le | lt]; [exact le |].
-      apply Empty_rec.
-      pose proof (fst (is_lim_sequence_metric_iff d u y) l (d (u n) y - r n) (Rlt_minus_pos _ _ lt))
-        as a.
-      strip_truncations. destruct a as [N a].
-      pose proof (a (nat_max N n) (leq_nat_max_l _ _)).
-      pose proof (nested_in (nat_max N n) n (leq_nat_max_r _ _)).
-      pose proof (dist_tri (u n) (u (nat_max N n)) y). pose proof (dist_sym y (u (nat_max N n))).
-      cbn in *. linarith.
+      exact (dist_le_of_lim d u y (u n) l n (r n) (fun m hm => nested_in m n hm)).
     Qed.
 
   End Nested.

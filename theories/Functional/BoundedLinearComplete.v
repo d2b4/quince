@@ -5,7 +5,7 @@
     A Cauchy sequence [u] of maps is Cauchy at each [v], since
     [nF (A v) ≤ ‖A‖ * nE v]. Its pointwise limit is linear, because limits
     are unique, and it is data, for the same reason, so no choice enters.
-    A bound passes to a limit ([dist_le_of_lim]), which gives both the
+    A bound passes to a limit ([ClosedLimit.dist_le_of_lim]), which gives both the
     boundedness of the limit and the convergence in norm.
 
     Original; Axler, *Measure, Integration & Real Analysis*, Springer
@@ -15,10 +15,9 @@
     suffices.
 
     Contents:
-    1. Bounds pass to limits
-    2. The pointwise limit
-    3. Completeness
-    4. Examples
+    1. The pointwise limit
+    2. Completeness
+    3. Examples
 
     Layer: Functional.
 
@@ -31,35 +30,12 @@ From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences.
 From Quince.Algebra Require Import Module ModuleHom.
 From Quince.Topology Require Import Space FilterConstructions FilterLimit Metric MetricLimit CompleteMetric
-  LinearFunctional.
+  ClosedLimit LinearFunctional.
 From Quince.Functional Require Import Normed NormedInstances BoundedLinear OperatorNorm BoundedLinearSpace.
 
 Local Open Scope hierarchy_scope.
 
-(** * 1. Bounds pass to limits *)
-
-(** A bound on the distances to a sequence passes to its limit. *)
-Lemma dist_le_of_lim `{Funext} {X : Type} (d : X -> X -> R) `{!IsMetric d} (u : nat -> X) (x a : X)
-  (l : @is_lim _ _ (open_metric d) u eventually x) (N : nat) (b : R)
-  (h : forall n, (N <= n)%nat -> d a (u n) ≤ b)
-  : d a x ≤ b.
-Proof.
-  destruct (ordered_field_trichotomy b (d a x)) as [[g | e] | g].
-  - assert (p : 0 < d a x - b) by linarith.
-    pose proof (fst (is_lim_sequence_metric_iff d u x) l _ p) as m.
-    strip_truncations. destruct m as [M m].
-    pose (n := nat_max N M).
-    pose proof (h n (leq_nat_max_l N M)) as h1.
-    pose proof (m n (leq_nat_max_r N M)) as h2.
-    pose proof (dist_tri (d := d) a (u n) x) as t.
-    pose proof (dist_sym (d := d) x (u n)) as s.
-    rewrite s in h2.
-    elim (Rlt_irrefl (d a x)). linarith.
-  - exact (Rle_rewrite_l e (Rle_refl b)).
-  - exact (Rlt_le_incl _ _ g).
-Qed.
-
-(** * 2. The pointwise limit *)
+(** * 1. The pointwise limit *)
 
 Section Limit.
 
@@ -176,7 +152,7 @@ Section Limit.
 
 End Limit.
 
-(** * 3. Completeness *)
+(** * 2. Completeness *)
 
 Global Instance iscomplete_bl `{Funext} {K : Type} `{IsCommutativeRing K} (abs : K -> R)
   `{!IsAbsValue abs} {E F : Type} `{Plus E, Zero E, Neg E, Scalar K E}
@@ -197,7 +173,7 @@ Proof.
   - exact (iscomplete_bl abs nE nF).
 Qed.
 
-(** * 4. Examples *)
+(** * 3. Examples *)
 
 (** [L(R, R)] is a real Banach space. *)
 Example isbanach_bl_R `{Funext} : IsBanach (BoundedLinear R Rabs Rabs) (bl_norm Rabs Rabs) := _.

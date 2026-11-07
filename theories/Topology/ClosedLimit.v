@@ -3,11 +3,14 @@
     of its points ([closed_lim]), and, under countable choice as well, a
     subset containing those limits is closed ([closed_of_lim]); a limit
     [y] of points within [ρ + 1 / (n + 1)] of [x] is within [ρ] of it
-    ([lim_dist_le]). The reciprocals [1 / (n + 1)] of the successors,
+    ([lim_dist_le]), and a bound on the distances to a sequence passes to
+    its limit ([dist_le_of_lim]), both by [dist_le_of_lim_lt]. The reciprocals [1 / (n + 1)] of the successors,
     which these sequences approach, are bounded here once.
 
     Moved from NearestExists on 2026-10-21 (known defect S12-6), so
-    that the nearest-point file keeps to one subject.
+    that the nearest-point file keeps to one subject. [dist_le_of_lim]
+    moved from Functional/BoundedLinearComplete on 2026-11-07 (known
+    defect S27-2).
 
     Original: the sequential characterisation of the closed subsets of
     a metric space, proved over Quince's filters and metrics.
@@ -94,21 +97,41 @@ Section Closed.
 
   (** * 3. Limits of points near a distance *)
 
-  (** Were [y] farther than [ρ] from [x], a point [u n] within half the excess of [y],
-      and with [1 / (n + 1)] below that half, would be farther than [ρ + 1 / (n + 1)]. *)
+  (** Were [x] farther than [b] from [a], a point [u n] within half the excess of [x],
+      and within [b] and that half of [a], would be nearer to [x] than the triangle
+      inequality allows. *)
+  Lemma dist_le_of_lim_lt (u : nat -> X) (x a : X) (l : is_lim u eventually x) (b : R)
+    (h : forall e, 0 < e -> merely {N : nat & forall n, (N <= n)%nat -> d a (u n) < b + e})
+    : d a x ≤ b.
+  Proof.
+    destruct (Rle_lt_dec (d a x) b) as [le | lt]; [exact le |].
+    assert (he : 0 < d a x - b) by linarith.
+    pose proof (fst (is_lim_sequence_metric_iff d u x) l _ (Rhalf_pos _ he)) as h1.
+    pose proof (h _ (Rhalf_pos _ he)) as h2.
+    strip_truncations. destruct h1 as [N1 h1], h2 as [N2 h2].
+    pose (n := nat_max N1 N2).
+    pose proof (h1 n (leq_nat_max_l N1 N2)). pose proof (h2 n (leq_nat_max_r N1 N2)).
+    pose proof (dist_tri a (u n) x) as t. rewrite (dist_sym (u n) x) in t.
+    apply Empty_rec. refine (Rlt_irrefl (d a x) _). linarith.
+  Qed.
+
   Lemma lim_dist_le (x : X) (rho : R) (u : nat -> X)
     (du : forall n, d x (u n) < rho + / INR (S n)) (y : X) (l : is_lim u eventually y)
     : d x y ≤ rho.
   Proof.
-    destruct (Rle_lt_dec (d x y) rho) as [le | lt]; [exact le |].
-    assert (he : 0 < d x y - rho) by linarith.
-    pose proof (fst (is_lim_sequence_metric_iff d u y) l _ (Rhalf_pos _ he)) as h1.
-    pose proof (Rinv_INR_lt _ (Rhalf_pos _ he)) as h2.
-    strip_truncations. destruct h1 as [N1 h1], h2 as [N2 h2].
-    pose (n := nat_max N1 N2).
-    pose proof (h1 n (leq_nat_max_l N1 N2)). pose proof (h2 n (leq_nat_max_r N1 N2)).
-    pose proof (du n). pose proof (dist_tri x (u n) y) as t. rewrite (dist_sym (u n) y) in t.
-    apply Empty_rec. refine (Rlt_irrefl (d x y) _). linarith.
+    refine (dist_le_of_lim_lt u y x l rho (fun e he => _)).
+    pose proof (Rinv_INR_lt e he) as r. strip_truncations. destruct r as [N r].
+    refine (tr (N; fun n hn => _)).
+    pose proof (du n). pose proof (r n hn). linarith.
+  Qed.
+
+  (** A bound on the distances to a sequence passes to its limit. *)
+  Lemma dist_le_of_lim (u : nat -> X) (x a : X) (l : is_lim u eventually x) (N : nat) (b : R)
+    (h : forall n, (N <= n)%nat -> d a (u n) ≤ b)
+    : d a x ≤ b.
+  Proof.
+    refine (dist_le_of_lim_lt u x a l b (fun e he => tr (N; fun n hn => _))).
+    pose proof (h n hn). linarith.
   Qed.
 
 End Closed.

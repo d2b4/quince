@@ -1111,17 +1111,6 @@ are under [literature/](literature/README.md).
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-**S27-2.** A limit stays in a closed ball, proved twice. `Topology/ClosedLimit`'s `lim_dist_le`
-(`d x (u n) < rho + / INR (S n)` for all `n`, so `d x y ≤ rho`) and
-`Functional/BoundedLinearComplete`'s `dist_le_of_lim` (`d a (u n) ≤ b` from some `N` on, so
-`d a x ≤ b`) run the same argument, and the second, a statement about any metric, sits in a file
-about bounded linear maps. Fixing it gives the `C(K, F)` row's uniform limits one lemma to call.
-Built on it: `Topology/NearestExists` calls the first and `iscomplete_bl`'s section the second.
-The fix adds to `ClosedLimit` the common statement, `d a (u n) < b + e` eventually for each
-`0 < e` gives `d a x ≤ b`, and derives both from it, moving `dist_le_of_lim` there; a scratch file
-proved all three under `Funext` alone (`lim_dist_le`'s section also assumes `ExcludedMiddle`,
-which its statement does not need).
-
 **S27-3.** Multiplying through by a positive scalar, proved in files about other subjects and
 twice over `R`. `LinearAlgebra/TraceBounds` has `div_le_of_le_mult` and `le_mult_of_div_le`, over
 any ordered field, so `Functional/OperatorNorm` imports a file about matrix traces only for them.

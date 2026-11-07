@@ -58,7 +58,8 @@ later hint here should read through; (a3) starts at step 7.
 `BoundedLinearComplete`, with these departures. `L(E, F)` is normed and complete over every commutative ring with
 an absolute value, and `IsAbsSurjective` is not needed. `BoundedLinear` takes
 its scalars explicitly: `BoundedLinear K nE nF`, normed by `bl_norm nE nF`.
-Added: `isbanachmodule_bl`, `bl_limit`, `dist_le_of_lim`. Section 23's hints
+Added: `isbanachmodule_bl`, `bl_limit`, and `dist_le_of_lim`, now in
+`Topology/ClosedLimit`. Section 23's hints
 still state their shape against their own proposed block; read
 `Functional/Normed`, `BoundedLinear`, `OperatorNorm` and this note first.
 
