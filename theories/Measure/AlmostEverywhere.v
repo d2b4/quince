@@ -1,7 +1,8 @@
 (** Almost everywhere. A property [P] of the points of a measure space
     holds almost everywhere, [ae mu P], when it holds off a measurable
     set of measure zero; the record carries the null set. Such
-    properties are closed under consequence and under pairs, so
+    properties are closed under consequence, under pairs and under
+    finite conjunctions ([ae_forall_fin], [ae_forall_finite]), so
     almost-everywhere equality is an equivalence relation. A simple
     function's integral over a null set is zero; restricting a simple
     function below [f] to the complement of the null set therefore keeps
@@ -24,8 +25,9 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets.
+From HoTT Require Import Basics Types Truncations.Core Universes.TruncType ExcludedMiddle.
+From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets Fin.
+From Quince.Combinatorics Require Import FiniteType.
 From Quince.Measure Require Import ExtendedArith SigmaAlgebra ExtendedReal Measure
   SimpleIntegral SimpleRep Integral.
 
@@ -73,6 +75,33 @@ Section AlmostEverywhere.
          (null_join _ _ (ae_measurable a) (ae_measurable b) (ae_zero a) (ae_zero b))
          (fun x n => (ae_holds a x (fun u => n (tr (inl u))),
                       ae_holds b x (fun v => n (tr (inr v))))).
+
+  (** Finitely many properties that each hold almost everywhere hold
+      together almost everywhere; over a finite type, merely, since the
+      enumeration is. *)
+  Lemma ae_forall_fin (m : nat) (P : Fin m -> X -> Type) (h : forall i, ae (P i))
+    : ae (fun x => forall i, P i x).
+  Proof.
+    induction m as [| m IH].
+    - exact (ae_of_all _ (fun x i => Empty_rec i)).
+    - refine (ae_mono _ _ _ (ae_and _ _ (IH (fun i => P (inl i)) (fun i => h (inl i))) (h (inr tt)))).
+      intros x [a b] [i | []]; [exact (a i) | exact b].
+  Qed.
+
+  Lemma ae_forall_finite {I : Type} `{Finite I} (P : I -> X -> Type) (h : forall i, ae (P i))
+    : merely (ae (fun x => forall i, P i x)).
+  Proof.
+    pose proof (merely_equiv_fin I) as e. strip_truncations. apply tr.
+    refine (ae_mono _ _ _ (ae_forall_fin _ (fun k => P (e^-1 k)) (fun k => h _))).
+    intros x a i. exact (transport (fun j => P j x) (eissect e i) (a (e i))).
+  Qed.
+
+  (** A property with values in sets holds almost everywhere in a set of
+      ways, so choice applies to families of such statements. *)
+  Local Definition issig_ae (P : X -> Type) : _ <~> ae P := ltac:(issig).
+
+  Global Instance ishset_ae (P : X -> Type) `{forall x, IsHSet (P x)} : IsHSet (ae P)
+    := istrunc_equiv_istrunc _ (issig_ae P).
 
   Definition ae_eq {Y : Type} (f g : X -> Y) : Type := ae (fun x => f x = g x).
 

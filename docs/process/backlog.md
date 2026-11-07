@@ -332,3 +332,29 @@ maintain status columns. Pitfalls met while proving are in
   renders with `uv run --no-project --with pymupdf python`, from a
   directory outside the repository, saving a PNG through
   `pymupdf.open(path)[n - 1].get_pixmap(dpi=90).save(...)`.
+- 2026-11-07: owner request, relayed to the daily session by another
+  session: a library-wide sweep of whether formal statements match the
+  numbered results they cite, "Sweep first", that is no new porting until
+  the high-risk files are swept, the rest interleaved with new work after.
+  The case that prompted it: `Differential/DifferentiableDependence`'s
+  header, `differentiable_dependence`'s docstring and its ledger row cite
+  Teschl's Theorem 2.10 for k = 1, but the file proves only the
+  differentiability step of its proof, at one point `x₀` with the initial
+  time fixed, assuming `uniformly_linearized` (for (2.52) and uniform
+  continuity) and the existence of the solutions `φ y`, `Ψ v`; its one
+  example is the zero field. Suggested steps, from the relaying session:
+  (1) reword that header, docstring and ledger row, annotate or split the
+  section 23 row so "present" covers only what is proved, and add a
+  nonlinear example (`f = sin` in one dimension); (2) add to
+  `docs/process/review-checklist.md` and `reviewing.md` the check that a
+  cited numbered result is stated as cited or each difference is named
+  (added hypothesis or proof step assumed, weaker conclusion, special
+  case, one step of a proof), read in the source, not recalled; (3) sweep
+  first the files behind present rows that were split, then those whose
+  ledger row mentions a hypothesis, then the rest by section, recording
+  one verdict per file (matches; differs and says so; overstated, fixed by
+  rewording; wrong result or page; source unread) in a record beside the
+  ledger, timing the first batch; (4) report the counts per verdict to
+  the relaying session. Not yet in `selecting-sources.md`: the first step
+  of the next session is to write it there as the owner's decision of
+  2026-11-07 and take (1).

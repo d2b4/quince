@@ -113,14 +113,15 @@ Section Consistency.
   (** The truncated supremum's sums over the sample are eventually
       negative. *)
   Lemma wald_ball_negative (j : WaldBall)
-    : EventuallyAS P (fun w n => sum_range (fun k => wald_trunc j (Y k w)) (S n) < 0).
+    : ae (pmeasure P) (fun w => merely {M : nat & forall n, (M <= n)%nat
+                          -> sum_range (fun k => wald_trunc j (Y k w)) (S n) < 0}).
   Proof.
     destruct j as [th [m [c [cp neg]]]]. unfold wald_trunc; cbn.
     pose proof (@integrable_measurable _ _ _ _ mu (p th0) _) as m0.
     pose proof (truncated_sup_integrable mu dTh p th0 hpos th (psi th) (hsup th) c F hF m) as gi.
     destruct (sample_average_cv mu (p th0) (fun x => Rlt_le_incl _ _ (hpos th0 x)) P Y hind
                 hident hlaw (fun x => Rmax (ln c) (psi th m x))) as [N [[mN pN] cv]].
-    exists N. refine ((mN, pN), _). intros w nw.
+    refine (ae_pmeasure_intro P _ N mN pN _). intros w nw.
     assert (ng : 0 < - integral mu (fun x => Rmax (ln c) (psi th m x) * p th0 x)) by linarith.
     pose proof (cv w nw _ ng) as k. strip_truncations.
     destruct k as [M hM]. apply tr. exists M. intros n hn.
@@ -147,8 +148,8 @@ Section Consistency.
   (** Off a null event, eventually [ℓₙ(θ) < ℓₙ(θ₀)] for every [θ] at
       distance at least [ρ] from [θ₀]. *)
   Theorem wald_separation (cTh : @IsCompact Th (open_metric dTh) ⊤) (rho : R) (hr : 0 < rho)
-    : merely (EventuallyAS P (fun w n => forall th, rho ≤ dTh th0 th
-                                           -> log_lik n th w < log_lik n th0 w)).
+    : merely (ae (pmeasure P) (fun w => merely {M : nat & forall n, (M <= n)%nat
+                 -> forall th, rho ≤ dTh th0 th -> log_lik n th w < log_lik n th0 w})).
   Proof.
     assert (op : forall i, @is_open Th (open_metric dTh) (wald_cover rho i)).
     { intros [t | j]; apply open_ball. }
@@ -166,18 +167,17 @@ Section Consistency.
     apply tr.
     (* Given inline, not by [pose]: a [pose] fixes the universes of
        [WaldBall] apart from those of [l]. *)
-    destruct (eventually_as_list P
+    refine (ae_mono (pmeasure P) _ _ _ (ae_eventually_list P
                 (fun (i : Unit + WaldBall) w n =>
                    match i with
                    | inl _ => Unit
                    | inr j => sum_range (fun k => wald_trunc j (Y k w)) (S n) < 0
                    end)
                 (fun i => match i with
-                          | inl _ => eventually_as_trivial P _ (fun _ _ => tt)
+                          | inl _ => ae_of_all (pmeasure P) _ (fun _ => tr (O; fun _ _ => tt))
                           | inr j => wald_ball_negative j
-                          end) l) as [N [[mN pN] h]].
-    exists N. refine ((mN, pN), _). intros w nw.
-    pose proof (h w nw) as k. strip_truncations. destruct k as [M hM].
+                          end) l)).
+    intros w k. strip_truncations. destruct k as [M hM].
     apply tr. exists M. intros n hn th far.
     pose proof (hl th tt) as k. strip_truncations. destruct k as [[t | j] [inl' b]].
     - cbn in b. linarith.
@@ -201,18 +201,18 @@ Section Consistency.
         (forall w, ~ N w -> forall eps, 0 < eps
            -> merely {M : nat & forall n, (M <= n)%nat -> dTh th0 (that n w) < eps})}.
   Proof.
-    pose (B := fun r : nat => EventuallyAS P (fun w n => forall th, / INR (S r) ≤ dTh th0 th
-                                                -> log_lik n th w < log_lik n th0 w)).
+    pose (B := fun r : nat => ae (pmeasure P) (fun w => merely {M : nat & forall n, (M <= n)%nat
+                 -> forall th, / INR (S r) ≤ dTh th0 th -> log_lik n th w < log_lik n th0 w})).
     assert (hB : forall r, IsHSet (B r)) by (intro r; exact _).
     assert (each : forall r, merely (B r))
       by (intro r; exact (wald_separation cTh _ (Rinv_pos _ (INR_S_pos r)))).
     refine (Trunc_rec (fun u : forall r, B r => _) (hasochoice B hB each)).
-    apply tr. exists (sup (fun r => (u r).1)).
-    refine ((measurable_sup _ (fun r => fst (fst (u r).2)),
-             null_sup P _ (fun r => fst (fst (u r).2)) (fun r => snd (fst (u r).2))), _).
+    apply tr. exists (sup (fun r => ae_null (u r))).
+    refine ((measurable_sup _ (fun r => ae_measurable (u r)),
+             null_sup P _ (fun r => ae_measurable (u r)) (fun r => ae_pmeasure_null P _ (u r))), _).
     intros w nw eps he.
     pose proof (Rinv_INR_lt eps he) as k. strip_truncations. destruct k as [r hr].
-    pose proof (snd (u r).2 w (fun z => nw (tr (r; z)))) as k. strip_truncations.
+    pose proof (ae_holds (u r) w (fun z => nw (tr (r; z)))) as k. strip_truncations.
     destruct k as [M hM]. apply tr. exists M. intros n hn.
     destruct (Rle_lt_dec (/ INR (S r)) (dTh th0 (that n w))) as [far | near].
     - pose proof (hM n hn _ far). pose proof (hmle n w th0). linarith.

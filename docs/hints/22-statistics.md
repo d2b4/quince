@@ -973,7 +973,8 @@ rendered); van der Vaart not read; the statements typechecked at
 
 **Landed (a2)** 2026-11-02: `Statistics/WaldSample`
 (`PairwiseIndependentObs`, `EventuallyAS`, `eventually_as_trivial`,
-`eventually_as_list`, `sample_expectation`, `sample_integrable`,
+`eventually_as_list`, since S22-4 (a) `ae (pmeasure P)` of an eventual
+property and `ae_eventually_list`, `sample_expectation`, `sample_integrable`,
 `sample_average_cv`) and `Statistics/WaldConsistency` (`log_lik`,
 `IsMLE`, `WaldBall`, `wald_trunc`, `wald_cover`, `wald_ball_negative`,
 `wald_separation`, `wald_consistency`); `WaldLocal` gained
@@ -993,8 +994,9 @@ rendered); van der Vaart not read; the statements typechecked at
   from equal `epushforward`s.
 - `wald_consistency` is `merely`: the finite subcover is merely given,
   and the null sets over `ρ = 1/(r+1)` are chosen by `HasTrChoice 0
-  nat`; `EventuallyAS` is a set as `Om -> HProp` is (import
-  `Universes.TruncType` for `IsHSet HProp`).
+  nat`; `ae (pmeasure P)` of a proposition is a set
+  (`AlmostEverywhere.ishset_ae`, which needs `Universes.TruncType` for
+  `IsHSet HProp`).
 - `IsCompact` is for `open_metric dTh`, which needs `IsMetric dTh`;
   `dist_self` replaces (a1)'s `hself`.
 
@@ -2008,8 +2010,9 @@ negative mean, so `WaldSample.sample_average_cv` bounds the log
 likelihood ratio sums by `(n + 1) m / 2`. The parameter set needs no
 `DecidablePaths` hypothesis (`FiniteDecidable` gives it from `Finite`);
 the null events of the finitely many alternatives join under `merely`
-(`holds_as_finite`), so `posterior_consistent` concludes
-`merely (HoldsAS P …)`. The likelihood counts `n + 1` observations.
+(`AlmostEverywhere.ae_forall_finite`, before S22-4 (a)
+`holds_as_finite`), so `posterior_consistent` concludes
+`merely (ae (pmeasure P) …)`. The likelihood counts `n + 1` observations.
 
 **Checked against.** Gentle p. 337 (text); Miller arXiv 1801.03122v1,
 LaTeX source pp. 3–7 with page numbers from its PDF; step 2's route is

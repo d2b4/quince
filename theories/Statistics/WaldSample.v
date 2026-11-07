@@ -10,10 +10,10 @@
     density. So [(1/(n+1)) Σ_{k ≤ n} g(Y k)] converges to
     [∫ g p θ₀ dμ] off a null event ([sample_average_cv]).
 
-    [EventuallyAS Q] says that off a null event the property [Q w n]
-    holds for all large [n]. Finitely many such properties hold
-    together, off the union of their null events and from the sum of
-    their thresholds on ([eventually_as_list]).
+    Finitely many properties that each hold for all large [n] almost
+    surely, as [ae (pmeasure P)] of Measure/AlmostEverywhere, hold
+    together from the sum of their thresholds on, almost surely
+    ([ae_eventually_list]).
 
     "Identically distributed" is the equality of the image measures
     [P ∘ (Y k)⁻¹] on every subset of [X], the form Etemadi's strong law
@@ -26,7 +26,7 @@
 
     Contents:
     1. Samples
-    2. Finitely many null events
+    2. Finitely many eventual properties
     3. The strong law for a sample
     4. Examples
 
@@ -39,7 +39,8 @@ From Quince.Hierarchy Require Import Operations Notations Subsets List RangeSum.
 From Quince.Reals Require Import Axioms.
 From Quince.Analysis Require Import Sequences.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal Measure
-  FiniteMeasure MeasurableReal ExtendedSeries Integrable Pushforward ChangeOfVariables WithDensity.
+  FiniteMeasure MeasurableReal ExtendedSeries Integrable Pushforward ChangeOfVariables WithDensity
+  AlmostEverywhere.
 From Quince.Probability Require Import ProbabilityMeasure RandomVariable Independence
   LebesgueExpectation NullEvents Etemadi.
 
@@ -56,44 +57,26 @@ Definition PairwiseIndependentObs {Om X : Type} `{Measurable X} (P : (Om -> HPro
   := forall i j, i <> j -> forall A B : X -> HProp, is_measurable A -> is_measurable B
        -> IndependentEvents P (preimage (Y i) A) (preimage (Y j) B).
 
-(** * 2. Finitely many null events *)
+(** * 2. Finitely many eventual properties *)
 
 Section Eventually.
 
   Context `{Univalence} `{ExcludedMiddle} {Om : Type} `{Measurable Om} `{!IsSigmaAlgebra Om}
     (P : (Om -> HProp) -> R) `{!IsProbabilityMeasure P}.
 
-  (** Off a null event, a property eventually holds. *)
-  Definition EventuallyAS (Q : Om -> nat -> Type) : Type
-    := {N : Om -> HProp & prod (prod (is_measurable N) (P N = 0))
-          (forall w, ~ N w -> merely {M : nat & forall n, (M <= n)%nat -> Q w n})}.
-
-  Example eventually_as_at (Q : Om -> nat -> Type) (N : Om -> HProp) (mN : is_measurable N)
-    (pN : P N = 0) (h : forall w, ~ N w -> merely {M : nat & forall n, (M <= n)%nat -> Q w n})
-    : EventuallyAS Q
-    := (N; ((mN, pN), h)).
-
-  Lemma eventually_as_trivial (Q : Om -> nat -> Type) (hQ : forall w n, Q w n)
-    : EventuallyAS Q.
-  Proof.
-    exists ⊥. refine ((measurable_bot, measure_bot), _).
-    intros w _. exact (tr (O; fun n _ => hQ w n)).
-  Qed.
-
-  (** Finitely many properties that each hold eventually, off a null
-      event, hold together eventually, off the union of the events. *)
-  Lemma eventually_as_list {I : Type} (Q : I -> Om -> nat -> Type)
-    (hQ : forall i, EventuallyAS (Q i)) (l : list I)
-    : EventuallyAS (fun w n => forall i, InList i l -> Q i w n).
+  (** Finitely many properties that each hold eventually, almost surely,
+      hold together eventually, almost surely. *)
+  Lemma ae_eventually_list {I : Type} (Q : I -> Om -> nat -> Type)
+    (hQ : forall i, ae (pmeasure P)
+                       (fun w => merely {M : nat & forall n, (M <= n)%nat -> Q i w n}))
+    (l : list I)
+    : ae (pmeasure P) (fun w => merely {M : nat & forall n, (M <= n)%nat
+                                          -> forall i, InList i l -> Q i w n}).
   Proof.
     induction l as [| i l IH].
-    - exact (eventually_as_trivial _ (fun w n i e => Empty_rec e)).
-    - destruct (hQ i) as [N1 [[m1 p1] h1]]. destruct IH as [N2 [[m2 p2] h2]].
-      exists (join N1 N2). refine ((measurable_join N1 N2 m1 m2, null_join P N1 N2 m1 m2 p1 p2), _).
-      intros w nw.
-      pose proof (h1 w (fun u => nw (tr (inl u)))) as a1.
-      pose proof (h2 w (fun u => nw (tr (inr u)))) as a2.
-      strip_truncations. destruct a1 as [M1 k1]. destruct a2 as [M2 k2].
+    - exact (ae_of_all (pmeasure P) _ (fun w => tr (O; fun n _ j e => Empty_rec e))).
+    - refine (ae_mono (pmeasure P) _ _ _ (ae_and (pmeasure P) _ _ (hQ i) IH)).
+      intros w [a1 a2]. strip_truncations. destruct a1 as [M1 k1]. destruct a2 as [M2 k2].
       apply tr. exists (M1 + M2)%nat. intros n hn j [e | t].
       + destruct e. apply k1. exact (leq_trans (leq_add_r M1 M2) hn).
       + apply k2; [| exact t]. exact (leq_trans (leq_add_l M2 M1) hn).

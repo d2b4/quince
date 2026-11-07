@@ -155,18 +155,16 @@ Section PosteriorFinite.
 
   (** Off a null event, the posterior weight of the true parameter tends to [1]. *)
   Theorem posterior_consistent (hid : forall th, th <> th0 -> ~ ae mu (fun x => p th x = p th0 x))
-    : merely (HoldsAS P (fun w => Un_cv (fun n => posterior_fin th0 n w) 1)).
+    : merely (ae (pmeasure P) (fun w => Un_cv (fun n => posterior_fin th0 n w) 1)).
   Proof.
     pose (Q := fun th w => th <> th0 -> Un_cv (fun n => exp (s th n w)) 0).
-    assert (hQ : forall th, HoldsAS P (Q th)).
+    assert (hQ : forall th, ae (pmeasure P) (Q th)).
     { intro th. destruct (dec_paths th th0) as [e | ne].
-      - exists ⊥. refine ((measurable_bot, measure_bot), _).
-        intros w _ ne. exact (Empty_rec (ne e)).
-      - destruct (lik_ratio_cv mu p th0 hpos htot P Y hind hident hlaw th (hid th ne))
-          as [N [mp h]].
-        exists N. refine (mp, _). intros w nw _. exact (h w nw). }
-    pose proof (holds_as_finite P Q hQ) as a. strip_truncations. apply tr.
-    destruct a as [N [mp h]]. exists N. refine (mp, _). intros w nw.
+      - exact (ae_of_all (pmeasure P) _ (fun w ne => Empty_rec (ne e))).
+      - exact (ae_mono (pmeasure P) _ _ (fun w h _ => h)
+                 (lik_ratio_cv mu p th0 hpos htot P Y hind hident hlaw th (hid th ne))). }
+    pose proof (ae_forall_finite (pmeasure P) Q hQ) as a. strip_truncations. apply tr.
+    refine (ae_mono (pmeasure P) _ _ _ a). intros w h.
     (* The limit of each term: [π θ₀] at [θ₀], and [0] elsewhere. *)
     pose (l := fun th => match dec_paths th th0 with inl _ => prior th | inr _ => 0 end).
     assert (cv : forall th, Un_cv (fun n => prior th * exp (s th n w)) (l th)).
@@ -174,7 +172,7 @@ Section PosteriorFinite.
       - rewrite e. assert (c : (fun n => prior th0 * exp (s th0 n w)) = (fun _ => prior th0)).
         { apply path_forall. intro n. rewrite llr_sum_self, exp_0. ring_paths. }
         rewrite c. exact (Un_cv_const _).
-      - pose proof (CV_scal (prior th) _ _ (h w nw th ne)) as c.
+      - pose proof (CV_scal (prior th) _ _ (h th ne)) as c.
         assert (z : prior th * 0 = 0) by ring_paths. rewrite z in c. exact c. }
     pose proof (fsum_cv _ l cv) as cF.
     assert (lF : fsum l = prior th0).

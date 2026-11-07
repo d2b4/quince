@@ -136,15 +136,6 @@ Section CondExpVector.
     := vec_integrable g * (forall i, @IsMeasurableMap X R G _ (fun x => g x i))
        * forall A, G A -> vset_integral A g = vset_integral A f.
 
-  Lemma ae_forall_fin (m : nat) (P : Fin m -> X -> Type) (h : forall i, ae mu (P i))
-    : ae mu (fun x => forall i, P i x).
-  Proof.
-    induction m as [| m IH].
-    - exact (ae_of_all mu _ (fun x i => Empty_rec i)).
-    - refine (ae_mono mu _ _ _ (ae_and mu _ _ (IH (fun i => P (inl i)) (fun i => h (inl i))) (h (inr tt)))).
-      intros x [a b] [i | []]; [exact (a i) | exact b].
-  Qed.
-
   Theorem is_vcond_exp_exists (f : X -> fvec (R := R) n) (hf : vec_integrable f)
     : merely {g : X -> fvec (R := R) n & is_vcond_exp f g}.
   Proof.
@@ -159,7 +150,7 @@ Section CondExpVector.
     (hh : is_vcond_exp f h) : ae_eq mu g h.
   Proof.
     destruct hg as [[ig mg] pg], hh as [[ih mh] ph].
-    refine (ae_mono mu _ _ (fun x q => path_forall _ _ q) (ae_forall_fin n _ _)). intros i.
+    refine (ae_mono mu _ _ (fun x q => path_forall _ _ q) (ae_forall_fin mu n _ _)). intros i.
     pose proof (ig i). pose proof (ih i).
     exact (ae_eq_of_sets mu G sG sub (fun x => g x i) (fun x => h x i) (mg i) (mh i)
              (fun A gA => apD10 (pg A gA) i @ (apD10 (ph A gA) i)^)).

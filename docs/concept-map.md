@@ -1116,22 +1116,22 @@ under a real-valued probability `P` is written out as the Σ-type
 `{N & (is_measurable N * (P N = 0)) * (forall w, ~ N w -> Q w)}` in
 eleven statements (`Probability/Etemadi` twice, `EtemadiNonneg`,
 `StrongLaw`, `StrongLawIID`, `Statistics/EmpiricalCDF` three times,
-`GlivenkoCantelli`, `WaldConsistency`, `WaldSample`), and named twice
-more, as `LikelihoodRatio.HoldsAS` and `WaldSample.EventuallyAS`,
-beside `Measure/AlmostEverywhere`'s record `ae`, which `SmallNoise`,
-`SquareMartingale` and `NoiseMoment` already use as `ae (pmeasure P)`.
-`LikelihoodRatio.holds_as_fin` re-proves
-`Measure/CondExpVector.ae_forall_fin` for `HoldsAS`. So no lemma about
-`ae` (`ae_mono`, `ae_and`, `AELimit.ae_countable`) applies to the strong
-laws or to Glivenko–Cantelli without unpacking. Users: `PosteriorFinite`
-(through `HoldsAS`), `WaldConsistency` (through `EventuallyAS`), and
-whatever cites the strong laws. Fix, two batches: (a) move
-`ae_forall_fin` to `Measure/AlmostEverywhere` with a `Finite` index
-version, add `ae_pmeasure_intro` (from `P N = 0`) and its converse
-beside `pmeasure` in `Probability/LebesgueExpectation`, and replace
-`HoldsAS`, `holds_as_fin`, `holds_as_finite` and `EventuallyAS` by
-`ae (pmeasure P)`; (b) restate the eleven Σ-type statements as `ae
-(pmeasure P)`. The statements change type, not content.
+`GlivenkoCantelli`, `WaldConsistency.wald_consistency`, `WaldSample`'s
+`sample_average_cv`) beside `Measure/AlmostEverywhere`'s record `ae`,
+which `SmallNoise`, `SquareMartingale`, `NoiseMoment` and, since part
+(a), `LikelihoodRatio`, `PosteriorFinite` and `WaldConsistency`'s
+separation lemmas use as `ae (pmeasure P)`. So no lemma about `ae`
+(`ae_mono`, `ae_and`, `AELimit.ae_countable`) applies to the strong laws
+or to Glivenko–Cantelli without unpacking. Part (a) landed 2026-11-07:
+`HoldsAS`, `holds_as_fin`, `holds_as_finite` and `EventuallyAS` are
+gone, `ae_forall_fin` moved to `AlmostEverywhere` beside
+`ae_forall_finite` and `ishset_ae`, and `Probability/NullEvents` has
+`ae_pmeasure_intro` and `ae_pmeasure_null`. Fix, one batch, part (b):
+restate the eleven Σ-type statements as `ae (pmeasure P)`, building
+each with `ae_pmeasure_intro` and reading it with `ae_null`,
+`ae_measurable`, `ae_pmeasure_null` and `ae_holds`, as
+`wald_consistency` reads its family. The statements change type, not
+content.
 
 S22-5, found by the review of section 22 (2026-11-07): seven
 inequalities of the real exponential with no measure in them

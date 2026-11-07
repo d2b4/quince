@@ -12,23 +12,21 @@
     ratios, so the ratio is eventually below [e^{(n+1) m / 2}], which
     is below any [ε > 0] once [-(n + 1) m / 2 > 1 / ε].
 
-    The null events of finitely many such statements, indexed by a
-    finite type, merely join into one ([holds_as_finite]).
+    The statement is [ae (pmeasure P)] of Measure/AlmostEverywhere, so
+    finitely many of them join by [ae_forall_finite].
 
     Original; the strong-law argument of Wald's consistency proof
     (Statistics/WaldConsistency), without the compactness.
 
     Contents:
-    1. Null events over a finite index
-    2. The likelihood ratio
+    1. The likelihood ratio
 
     Layer: Statistics.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Subsets RangeSum FinSets Projective.
-From Quince.Combinatorics Require Import FiniteType.
+From Quince.Hierarchy Require Import Operations Notations Subsets RangeSum.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist MinMax
   Archimedean.
 From Quince.Numbers Require Import Linarith.
@@ -44,49 +42,7 @@ Local Open Scope hierarchy_scope.
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 
-(** * 1. Null events over a finite index *)
-
-Section HoldsAS.
-
-  Context `{Univalence} `{ExcludedMiddle} {Om : Type} `{Measurable Om} `{!IsSigmaAlgebra Om}
-    (P : (Om -> HProp) -> R) `{!IsProbabilityMeasure P}.
-
-  (** Off a null event, [Q] holds. *)
-  Definition HoldsAS (Q : Om -> Type) : Type
-    := {N : Om -> HProp & prod (prod (is_measurable N) (P N = 0)) (forall w, ~ N w -> Q w)}.
-
-  Example holds_as_at (Q : Om -> Type) (N : Om -> HProp) (mN : is_measurable N) (pN : P N = 0)
-    (h : forall w, ~ N w -> Q w)
-    : HoldsAS Q
-    := (N; ((mN, pN), h)).
-
-  Lemma holds_as_fin (m : nat) (Q : Fin m -> Om -> Type) (hQ : forall i, HoldsAS (Q i))
-    : HoldsAS (fun w => forall i, Q i w).
-  Proof.
-    induction m as [| m IH].
-    - exists ⊥. refine ((measurable_bot, measure_bot), _). intros w _ i. destruct i.
-    - destruct (IH (fun i => Q (inl i)) (fun i => hQ (inl i))) as [N1 [[m1 p1] h1]].
-      destruct (hQ (inr tt)) as [N2 [[m2 p2] h2]].
-      exists (join N1 N2).
-      refine ((measurable_join N1 N2 m1 m2, null_join P N1 N2 m1 m2 p1 p2), _).
-      intros w nw [i | []].
-      + exact (h1 w (fun u => nw (tr (inl u))) i).
-      + exact (h2 w (fun u => nw (tr (inr u)))).
-  Qed.
-
-  Lemma holds_as_finite {I : Type} `{Finite I} (Q : I -> Om -> Type)
-    (hQ : forall i, HoldsAS (Q i))
-    : merely (HoldsAS (fun w => forall i, Q i w)).
-  Proof.
-    pose proof (merely_equiv_fin I) as e. strip_truncations. apply tr.
-    destruct (holds_as_fin _ (fun k => Q (e^-1 k)) (fun k => hQ _)) as [N [mp h]].
-    exists N. refine (mp, _). intros w nw i.
-    exact (transport (fun j => Q j w) (eissect e i) (h w nw (e i))).
-  Qed.
-
-End HoldsAS.
-
-(** * 2. The likelihood ratio *)
+(** * 1. The likelihood ratio *)
 
 Section LikelihoodRatio.
 
@@ -109,7 +65,7 @@ Section LikelihoodRatio.
     : llr_sum th 0 w = 0 + llr p th0 th (Y O w) := idpath.
 
   Theorem lik_ratio_cv (th : Th) (hne : ~ ae mu (fun x => p th x = p th0 x))
-    : HoldsAS P (fun w => Un_cv (fun n => exp (llr_sum th n w)) 0).
+    : ae (pmeasure P) (fun w => Un_cv (fun n => exp (llr_sum th n w)) 0).
   Proof.
     destruct (truncated_gibbs_gap mu (p th) (p th0) (hpos th) (hpos th0) (htot th) (htot th0) hne)
       as [c [hc neg]].
@@ -129,7 +85,7 @@ Section LikelihoodRatio.
     change (IsIntegrable mu (fun x => g x * p th0 x)) in ig.
     destruct (sample_average_cv mu (p th0) (fun x => Rlt_le_incl _ _ (hpos th0 x)) P Y hind
                 hident hlaw g) as [N [[mN pN] cv]].
-    exists N. refine ((mN, pN), _). intros w nw eps pe.
+    refine (ae_pmeasure_intro P _ N mN pN _). intros w nw eps pe.
     set (m := integral mu (fun x => g x * p th0 x)) in *.
     assert (hm : m < 0) by exact neg.
     set (h := - m / 2). assert (hh : 0 < h) by (apply Rhalf_pos; linarith).

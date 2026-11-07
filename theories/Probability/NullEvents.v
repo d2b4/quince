@@ -3,7 +3,10 @@
     have bounded partial sums happens infinitely often only on a null
     set (the first Borel-Cantelli lemma, through monotone convergence of
     the partial sums), and off [limsup Uₖ] the events [Uₖ] stop
-    happening. Used by Etemadi's strong law of large numbers.
+    happening. Used by Etemadi's strong law of large numbers. A property
+    holding off an event of probability zero holds almost everywhere for
+    [pmeasure P] ([ae_pmeasure_intro]), the form in which Statistics
+    states its almost sure limits.
 
     Original.
 
@@ -17,8 +20,10 @@ From Quince.Hierarchy Require Import Operations Notations Orders
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Sum.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences Series MonotoneConvergence.
-From Quince.Measure Require Import SigmaAlgebra ExtendedReal Measure FiniteMeasure MeasureMonotone.
-From Quince.Probability Require Import ProbabilityMeasure BorelCantelli UnionBound.
+From Quince.Measure Require Import SigmaAlgebra ExtendedReal ExtendedSeries ExtendedArith Measure
+  FiniteMeasure MeasureMonotone AlmostEverywhere.
+From Quince.Probability Require Import ProbabilityMeasure BorelCantelli UnionBound
+  LebesgueExpectation.
 
 Local Open Scope hierarchy_scope.
 
@@ -83,6 +88,25 @@ Section NullEvents.
         - destruct (nw (tr (m; ns))). }
     strip_truncations. destruct w as [m hm']. apply tr. exists m. intros k hk u.
     apply hm'. rewrite <- (nat_add_sub_r_cancel hk) in u. exact (tr (k - m; u)).
+  Qed.
+
+  (** * Almost surely *)
+
+  (** A property holding off an event of probability zero holds almost
+      everywhere for [pmeasure P]; the null event of such a statement
+      has probability zero. *)
+  Definition ae_pmeasure_intro (Q : X -> Type) (N : X -> HProp) (mN : is_measurable N)
+    (pN : P N = 0) (h : forall x, ~ N x -> Q x)
+    : ae (pmeasure P) Q
+    := Build_ae (pmeasure P) N mN (ap of_real pN @ of_real_zero) h.
+
+  Example ae_pmeasure_intro_null (Q : X -> Type) (N : X -> HProp) (mN : is_measurable N)
+    (pN : P N = 0) (h : forall x, ~ N x -> Q x)
+    : ae_null (ae_pmeasure_intro Q N mN pN h) = N := idpath.
+
+  Lemma ae_pmeasure_null (Q : X -> Type) (a : ae (pmeasure P) Q) : P (ae_null a) = 0.
+  Proof.
+    exact (of_real_eq_zero _ (probability_nonneg P _ (ae_measurable a)) (ae_zero a)).
   Qed.
 
 End NullEvents.
