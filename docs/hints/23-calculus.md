@@ -941,6 +941,14 @@ Bois-Reymond, the first variation and Euler–Lagrange, over section 5
 only; (a3) `C¹ [a, b]` as a Banach space and the action Fréchet
 differentiable with the first variation as derivative. Three batches.
 
+**Landed.** (a1), 2026-11-07, in `Differential/Gateaux`: `HasGateauxAt`
+as stated above, `gateaux_unique` (under `Funext`), `fderiv_gateaux`,
+`gateaux_local_min` and `gateaux_local_max`, and their Fréchet forms
+`fderiv_local_min` and `fderiv_local_max` over a ball `nE (z - y) < d`.
+In `E`, `rewrite monoid_unit_r` can match an `R`-sum first and fail on
+its instance; rewrite with a named path `y + 0 = y` instead. (a2) starts
+from the statements above, over section 5 only.
+
 **Checked against.** Liberzon, preliminary copy, pp. 14–16 and 28–33
 (text, and p. 30 rendered); Gelfand and Fomin's chapter titles through a
 web summary of a contents list, sections from memory; the `C1ab`

@@ -341,6 +341,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Differential/FDerivChain.v` | original over `Differential/FDeriv`, following `Analysis/VecChainRule`; Wang (2012), section 2.1, p. 4, and 2.1.4, p. 5, for the statements |
 | `theories/Differential/FDerivEuclid.v` | original over `Differential/FDerivChain`, `Analysis/FrechetDerivative`, `VectorBounds`, `Sqrt`, `Topology/InnerNorm` |
 | `theories/Differential/FDerivBilinear.v` | original over `Differential/FDerivChain`, `Functional/ProductNorm`, `Algebra/Bilinear`; Wang (2012), 2.1.2, p. 5, for the statement |
+| `theories/Differential/Gateaux.v` | original over `Differential/FDeriv`, `Analysis/Rolle`; Liberzon, *Calculus of Variations and Optimal Control Theory*, preliminary copy, 1.3.2, p. 16, for the statements, read through `docs/hints/23-calculus.md` |
 | `theories/Complex/CLimit.v` | original over `Analysis/ComplexModulus`, the shape of `Analysis/FunctionLimits`; Beck 2.1.6, 2.1.11 |
 | `theories/Complex/CLimitAlgebra.v` | original over `Complex/CLimit`, the shape of `Analysis/FunctionLimits`; Beck 2.1.6; products and reciprocals, split from `Complex/CLimit` (S25-3) |
 | `theories/Complex/CDerivative.v` | original over `Complex/CLimit`, `CLimitAlgebra`; Beck 2.2.1, 2.2.5; the chain rule by a continuous slope |
