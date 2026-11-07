@@ -37,8 +37,8 @@ none overstated, but three cited the wrong page or result.
 
 | Verdict | Files |
 | --- | --- |
-| matches | 84 |
-| differs, says so | 53 |
+| matches | 89 |
+| differs, says so | 59 |
 | overstated, reworded | 25 |
 | wrong result or page | 15 |
 | source unread | 1 |
@@ -233,3 +233,14 @@ time to get and read it.
 | `theories/Differential/StokesManifold.v` | differs, says so | the same, 10.11, pp. 129–130; Sjamaar, *Manifolds and Differential Forms*, revised edition (2017), author's PDF, Theorem 9.9, pp. 119–120, rendered 2026-11-07 | 10.11 on one oriented atlas with boundary on a Hausdorff space, for Michor's class of atlases on a second countable metrizable space, with the restricted atlas's boundary orientation; the header named the dimension-`1` restriction and now names these, as does the ledger row; cited p. 129 for a proof that runs to p. 130 |
 | `theories/Differential/StokesHalfReading.v` | differs, says so | the same | the one-chart step of both proofs, for a reading with extensions only near each point, named; Michor's "it suffices to show that for each α" is on p. 130, and the citation now says pp. 129–130 |
 | `theories/Differential/HalfNull.v` | overstated, reworded | Michor, *Topics in Differential Geometry* (2008), author's PDF (preface April 2008), 10.7, p. 128, and 10.11, p. 130 | said Michor "takes this as read"; he integrates over the half-open `u(U)` where 10.7 speaks of an open subset, and says nothing of the two agreeing; the header and ledger row now say that |
+| `theories/Differential/ClosedForms.v` | matches | Michor, *Topics in Differential Geometry* (2008), author's PDF (preface April 2008), 11.1, p. 131, rendered 2026-11-07 (batch 20); Sjamaar, *Manifolds and Differential Forms*, revised edition (2017), author's PDF, section 10.3, pp. 131 and 135, rendered 2026-11-07 | Michor's `Z` and `B` in one degree on an open set of `Rⁿ`, as the header says; "forms of degree `-1` are by definition `0`" is Sjamaar's, p. 131 |
+| `theories/Differential/DeRham.v` | differs, says so | the same, 11.1–11.2, p. 131, and p. 135 | `Hᵏ` as Michor's `Z/B` and Sjamaar's `E/F`; the header cited 11.2 for `H⁰`, Michor's locally constant functions, of which the file proves only that different constants differ (`derham_const_inj`), now named in the header and ledger row |
+| `theories/Differential/DeRhamPullback.v` | differs, says so | the same, 11.1, p. 131 | Michor's `f* : H*(N) → H*(M)`, an algebra homomorphism, here a map of sets in each degree; now named in the header and ledger row |
+| `theories/Differential/DeRhamHomotopy.v` | differs, says so | the same, 11.4, p. 132; Sjamaar, *Manifolds and Differential Forms*, revised edition (2017), author's PDF, Theorem 10.8 and Corollary 10.9, p. 129, rendered 2026-11-07 | Michor's lemma, with his `h ∈ C^∞(R × M, N)`, and Sjamaar's 10.9, for open sets of `Rⁿ`, named in the header's first line and now in the ledger row |
+| `theories/Differential/CylinderExact.v` | differs, says so | Sjamaar, *Manifolds and Differential Forms*, revised edition (2017), author's PDF, Lemma 10.7, p. 128, and its proof, p. 129 | for closed forms only, named; on `U × R` for Sjamaar's `M × [0, 1]`, now named in the header and ledger row |
+| `theories/Differential/CylinderOp.v` | differs, says so | the same, p. 128 | Sjamaar's `κ`, with `dt` in the first slot as his `g_J(x, t) dt dx_J`; on `U × R` for his `M × [0, 1]`, now named |
+| `theories/Differential/CylinderSmooth.v` | matches | the same | claims no result of Sjamaar's; makes his `κ` a map between smooth forms, as the header says |
+| `theories/Analysis/CylinderPartial.v` | matches | the same | claims no result of Sjamaar's; differentiation under his integral `∫₀¹ g_J(x, t) dt` |
+| `theories/Analysis/CylinderIntegral.v` | matches | the same | claims no result of Sjamaar's; his `∫₀¹ g_J(x, t) dt` exists and is continuous |
+| `theories/Differential/StarContraction.v` | matches | the same, Theorem 10.17 and its proof, p. 131, rendered 2026-11-07 | the proof's contraction `φ` with `φ(x, 0) = x₀` and `φ(x, 1) = x`, for a star-shaped open set, here on `U × R`, as the header's first line says |
+| `theories/Differential/DeRhamStar.v` | differs, says so | the same, Theorems 10.17, p. 131, and 10.25, p. 135; Michor, *Topics in Differential Geometry* (2008), author's PDF (preface April 2008), 11.12, p. 138, rendered 2026-11-07 | Sjamaar's theorems and Michor's example, for a contractible manifold, here for a star-shaped open set of `Rⁿ`, named |

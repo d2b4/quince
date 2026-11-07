@@ -9,7 +9,7 @@
     Original, over [Differential/CylinderSmooth] and [ClosedForms]. Sjamaar,
     *Manifolds and Differential Forms*, revised edition (2017), p. 128: the
     operator [κ] takes the part of a form on the cylinder that involves [dt] and
-    integrates it over the unit interval.
+    integrates it over the unit interval, there on [M × [0, 1]], here on [U × R].
 
     Contents:
     1. The inclusion at height [e]

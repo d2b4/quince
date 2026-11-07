@@ -7,7 +7,8 @@
 
     Original, over [Differential/DeRham], [ChartExtDeriv] and [SmoothForm].
     Michor, *Topics in Differential Geometry* (2008), author's PDF, 11.1
-    (p. 131), the map [f*].
+    (p. 131), the map [f*], here a map of sets in each degree, where Michor's is a
+    homomorphism of algebras.
 
     Contents:
     1. The induced map

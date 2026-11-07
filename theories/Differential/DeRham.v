@@ -7,7 +7,8 @@
 
     Original, over [Differential/ClosedForms]. Michor, *Topics in Differential
     Geometry* (2008), author's PDF, 11.1 (p. 131), the definition of [Hᵏ], and
-    11.2 (p. 131), [H⁰]; Sjamaar, *Manifolds and Differential Forms*, revised
+    11.2 (p. 131), [H⁰], the locally constant functions, of which this file proves only
+    [derham_const_inj]; Sjamaar, *Manifolds and Differential Forms*, revised
     edition (2017), section 10.3, before Theorem 10.25 (p. 135): [α ∼ β] when
     [α - β] is exact.
 

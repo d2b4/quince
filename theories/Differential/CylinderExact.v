@@ -7,8 +7,8 @@
 
     Original, over [Differential/CylinderOp] and [Poincare]. Sjamaar, *Manifolds
     and Differential Forms*, revised edition (2017), Lemma 10.7 (p. 128),
-    [i₁* - i₀* = κ d + d κ], taken here for closed forms only, with the computation
-    in coordinates worked out here.
+    [i₁* - i₀* = κ d + d κ], taken here for closed forms only, on [U × R] for
+    Sjamaar's [M × [0, 1]], with the computation in coordinates worked out here.
 
     Contents:
     1. Along the segment
