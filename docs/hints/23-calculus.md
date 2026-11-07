@@ -978,6 +978,14 @@ pointwise `HasDeriv2` of `Differential/Lagrangian` is not enough: the
 remainder must be small uniformly on a compact neighbourhood of the
 curve's graph.
 
+(a3b), 2026-11-07, in `Differential/C1Complete`: `isbanach_c1ab`. The
+endpoints needed no argument of their own: the derivatives converge
+uniformly on all of `R`, since they are constant outside `[a, b]`, so
+`derivable_pt_lim_cvu` and `cvu_continuity` apply on `[x - 1, x + 1]`
+for every `x`. The values converge pointwise everywhere, by the bound
+`|y(x)| ≤ ‖y‖ (1 + |x - a|)` (`c1_fun_le`), and the limits come from
+`Analysis/CauchyComplete.R_complete`, untruncated.
+
 **Checked against.** Liberzon, preliminary copy, pp. 14–16 and 28–33
 (text, and p. 30 rendered); Gelfand and Fomin's chapter titles through a
 web summary of a contents list, sections from memory; the `C1ab`

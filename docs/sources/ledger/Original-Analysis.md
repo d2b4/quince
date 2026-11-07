@@ -346,6 +346,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Differential/Lagrangian.v` | original over `Analysis/JointContinuity`, `Derivatives`; the shape of `JointContinuity` and of `derivable_pt_lim_quadratic`; split from `Differential/EulerLagrange` by subject |
 | `theories/Differential/EulerLagrange.v` | original over `Differential/FundamentalLemma`, `Lagrangian`, `Analysis/ParamDerivative`, `Rolle`; Liberzon, preliminary copy, 2.3.1, pp. 28–30, (2.14), and 2.3.3, p. 33, (2.23), for the statements, read through `docs/hints/23-calculus.md` |
 | `theories/Differential/C1Interval.v` | original over `Topology/IntervalSup`, `Functional/Normed`, `Analysis/MeanValue`; Liberzon, preliminary copy, 1.3.1, p. 14, for the norm, read through `docs/hints/23-calculus.md`; the carrier is the hint's `C1ab` |
+| `theories/Differential/C1Complete.v` | original over `Differential/C1Interval`, `Analysis/CauchyComplete`, `UniformDerivative`, `UniformConvergence`; Liberzon, preliminary copy, 1.3.1, p. 14, for the space, read through `docs/hints/23-calculus.md` |
 | `theories/Complex/CLimit.v` | original over `Analysis/ComplexModulus`, the shape of `Analysis/FunctionLimits`; Beck 2.1.6, 2.1.11 |
 | `theories/Complex/CLimitAlgebra.v` | original over `Complex/CLimit`, the shape of `Analysis/FunctionLimits`; Beck 2.1.6; products and reciprocals, split from `Complex/CLimit` (S25-3) |
 | `theories/Complex/CDerivative.v` | original over `Complex/CLimit`, `CLimitAlgebra`; Beck 2.2.1, 2.2.5; the chain rule by a continuous slope |
