@@ -207,13 +207,14 @@ Theorem l1_l2_dense (u : L2C) (eps : R) (he : 0 < eps)
       {r : IsLp lebesgue 2 (fun x => Re (g x)) & {i : IsLp lebesgue 2 (fun x => Im (g x)) &
         l2c_inner (fst u - fst (l2c_of g r i), snd u - snd (l2c_of g r i))
                   (fst u - fst (l2c_of g r i), snd u - snd (l2c_of g r i)) < eps * eps}}}}.
-Theorem fourier_l2
-  : {F2 : L2C -> L2C & prod (forall u, l2c_inner (F2 u) (F2 u) = l2c_inner u u)
-      (forall (g : R -> C) (c : IsCIntegrable lebesgue g)
-              (r : IsLp lebesgue 2 (fun x => Re (g x))) (i : IsLp lebesgue 2 (fun x => Im (g x))),
-         F2 (l2c_of g r i)
-         = l2c_of (fourier_transform g) (plancherel_re g (I := c) (r := r) (i := i))
-             (plancherel_im g (I := c) (r := r) (i := i)))}.
+(* as landed: the part is L1L2, and fourier_l2_map extends l1l2_fourier *)
+Theorem fourier_l2_norm `{ch : HasTrChoice 0 nat} (u : L2C)
+  : let _ : HasTrChoice 0 nat := choice_lift (ch := ch) in
+    l2c_inner (fourier_l2_map u) (fourier_l2_map u) = l2c_inner u u.
+Theorem fourier_l2 `{ch : HasTrChoice 0 nat} (g : R -> C) (c : IsCIntegrable lebesgue g)
+  (r : IsLp lebesgue 2 (fun x => Re (g x))) (i : IsLp lebesgue 2 (fun x => Im (g x)))
+  : fourier_l2_map (l2c_of g r i)
+    = l2c_of (fourier_transform g) (fourier_part_re g c r i) (fourier_part_im g c r i).
 ```
 
 **Already in Quince.**
@@ -233,12 +234,10 @@ Theorem fourier_l2
 - The isometric extension (step 5) needs a general Topology lemma that
   does not exist; it serves section 27 too. Completeness takes
   `HasTrChoice 0 nat` (`ishilbert_l2`).
-- `fourier_l2` names the parts' `L²` proofs `plancherel_re` and
-  `plancherel_im` inside its statement, so those two must be
-  transparent enough to state, or the agreement is stated up to
-  `ae_eq`.
+- `fourier_part_re` and `fourier_part_im` are `plancherel_re` and `plancherel_im` at lowered
+  levels: `L1L2` has `r` and `c` in an order `plancherel_re` itself does not allow. A single
+  statement with the map under a `{F2 & ...}` clashes; the norm and the agreement are two theorems.
 - Axler's 11.87 (unitarity, `F⁴ = I`) is outside the row.
 
 **Checked against.** Axler, 11.82–11.87, pp. 375–377 (rendered, 2026-11-06); (b2)'s statements
-typechecked at `05b6a89`, and `fourier_l2`'s reference to `plancherel_re` restated by hand after
-(b1), not yet retypechecked.
+as landed in `Fourier/PlancherelL2`, 2026-11-06.

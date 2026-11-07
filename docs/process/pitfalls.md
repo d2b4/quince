@@ -329,6 +329,18 @@ one section by these rules ([reviewing.md](reviewing.md)).
   the term, with `Set Printing Universes`, `Show` and `Show Universes`; merge the two statements'
   levels position by position, one pair at a time, over the printed constraints, until a strict
   cycle appears. The pair that closes it names the instance to leave abstract (2026-11-06).
+- `integral`, `IsLp`, `IsMeasurableMap` have the level of sets at position 4. `integral_relevel`
+  keeps it; `integral_dilate` raises it, so `integral_lower` (dilate at 1) hops it, twice when the
+  order needs it. `integrable_lift` and `islp_cutoff` only lower it, and go below the `k` of
+  `measurable_R` (its position 4) (2026-11-06).
+- A closed `Local Lemma` that lowers an `IsLp` merged the levels of its two hypotheses, and the
+  lowering could not then be used on a record's fields. The same term as a `Local Notation` kept
+  them apart (`islp_lower` in `Fourier/PlancherelL2`). A level with only lower bounds is fixed at
+  them when a definition closes, so a `ch : HasTrChoice 0 nat` passed on directly can be too low
+  later: pass `choice_lift (ch := ch)`. In a statement, `let _ : HasTrChoice 0 nat := choice_lift
+  (ch := ch) in` makes instance search take the lifted one (2026-11-06).
+- Terms under `a.1` for `a` in a `Σ` type carry the levels of that type: destruct `a` first when a
+  lemma's level clashes (2026-11-06).
 
 - Two `integral (lebesgue_vec n)` that print alike, "Unable to unify", from
   `integral_diffeo` and `integral_lebesgue_vec_permute`: one has

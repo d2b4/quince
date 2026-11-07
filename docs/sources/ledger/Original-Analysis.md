@@ -419,6 +419,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Fourier/PlancherelDamped.v` | original over `Fourier/GaussKernel`, `Fourier/Multiplication`; the first step of `Fourier/Plancherel` |
 | `theories/Fourier/PlancherelLimit.v` | original over `Fourier/PlancherelDamped`, `Fourier/GaussL2`, `Fourier/Inversion`; the second step of `Fourier/Plancherel` |
 | `theories/Fourier/Plancherel.v` | original over `Fourier/PlancherelLimit`, `Measure/IncreasingLimit`; Axler (2020), 11.82 (p. 375), for the statement; his proof takes the case `f̂ ∈ L¹` by inversion first, and this one needs no case |
+| `theories/Fourier/PlancherelL2.v` | original over `Fourier/Plancherel`, `Measure/L2Complex`, `Measure/L2Truncate`, `Topology/IsometricExtension`; Axler (2020), 11.86 (p. 376), for the isometry and the agreement with `f̂`; his linearity is not stated |
 | `theories/Complex/CPsIdentity.v` | original over `Complex/CPowerDerivative`, `CAnalyticDeriv`; the coefficient case of Beck 8.2.1's proof, one coefficient at a time, and uniqueness of the coefficients |
 | `theories/Complex/CLiouville.v` | original over `Complex/CCoefficient`, `CAnalytic`, `CPsIdentity`; Beck 5.3.4, through the coefficients instead of `f'` |
 | `theories/Analysis/IntegralPositive.v` | original over `Analysis/IntegralLinear`, `IntegralAdditive`; a continuous nonnegative function with integral zero vanishes |
