@@ -8,7 +8,10 @@
 
     Original, following Michor, *Topics in Differential Geometry* (2008),
     author's PDF, 10.8 (p. 128). As in [Differential/Chart], [ψ] is a total map
-    whose values off [Vc] say nothing.
+    whose values off [Vc] say nothing. Michor's [M] is second countable and
+    metrizable, with an equivalence class of atlases; here [M] has one atlas, and
+    Hausdorff with a countable base is asked where it is used, as in
+    [Differential/Atlas] ([Differential/BoundaryAtlas]).
 
     Contents:
     1. Charts and atlases with boundary

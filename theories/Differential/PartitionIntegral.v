@@ -6,7 +6,9 @@
 
     Original, over [Differential/ChartSum], [CompactIntegrable] and [Orientation]. Michor,
     *Topics in Differential Geometry* (2008), author's PDF, 10.3 (p. 125), the double sum in the
-    lemma there, for one atlas, and 10.7 (p. 128), the oriented integral.
+    lemma there, for one atlas, and 10.7 (p. 128), the oriented integral. Michor's [f_α] are a
+    partition of unity indexed by the atlas with [supp(f_α) ⊂ U_α]; a partition here is a finite
+    list of bumps, a chart may repeat, and the sum is [1] only where [w] is not [0].
 
     Contents:
     1. Partitions and their integrals

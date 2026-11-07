@@ -37,10 +37,10 @@ none overstated, but three cited the wrong page or result.
 
 | Verdict | Files |
 | --- | --- |
-| matches | 68 |
-| differs, says so | 36 |
+| matches | 75 |
+| differs, says so | 41 |
 | overstated, reworded | 24 |
-| wrong result or page | 10 |
+| wrong result or page | 11 |
 | source unread | 1 |
 
 ## Timing
@@ -194,3 +194,16 @@ time to get and read it.
 | `theories/Differential/ReflectCoord.v` | matches | none | cites 10.7 only through `OrientationAtlas`; claims no result |
 | `theories/Differential/ReflectedChart.v` | matches | Michor, *Topics in Differential Geometry* (2008), author's PDF (preface April 2008), 10.7, p. 127 | Michor calls the equivalence "obvious", as the header says; the construction is the file's |
 | `theories/Differential/OrientationAtlas.v` | matches | the same | the quoted condition `det d(u_α ∘ u_β⁻¹)(u_β(x)) > 0` and "for the smooth structure of `M`" are Michor's; the converse direction is `Orientation`'s `isorientation_one_iff` |
+| `theories/Differential/TransitionDiffeo.v` | matches | Michor, *Topics in Differential Geometry* (2008), author's PDF (preface April 2008), 10.3, p. 125, rendered 2026-11-07 | the quoted "the diffeomorphisms `u_α ∘ v_β⁻¹ : v_β(U_α ∩ V_β) → u_α(U_α ∩ V_β)`" is Michor's; the file proves them C¹ diffeomorphisms, the hypothesis of the change of variables |
+| `theories/Differential/ChartIntegral.v` | matches | the same, and 10.7, p. 128, rendered 2026-11-07 | the integral through one chart is Michor's oriented `∫ ω^α dy¹ ∧ … ∧ dyᵐ`; `chart_integral_transition` is his step through `\|det d(u_α ∘ v_β⁻¹)\|` for a top form on an oriented atlas, as the header says |
+| `theories/Differential/CompactIntegrable.v` | matches | the same, 10.3, p. 125 | the integrability Michor uses without comment, as the header says |
+| `theories/Differential/ChartSum.v` | matches | the same | Michor's exchange of `∫` and `Σ_β` |
+| `theories/Differential/PartitionIntegral.v` | differs, says so | the same, and 10.7, p. 128 | the lemma's double sum for one atlas, named; finite lists of bumps summing to `1` where `w` is not `0`, for Michor's partition of unity `f_α` indexed by the atlas, now named in the header and ledger row |
+| `theories/Differential/PartitionExists.v` | wrong result or page | the same, Theorem 1.5, p. 4, and its proof, p. 5, rendered 2026-11-07 (batch 13) | cited "Theorem 1.5 (p. 5)"; the theorem is on p. 4, and the file uses the sequence `gₙ` of its proof, on p. 5. Header and ledger row now say so |
+| `theories/Differential/ManifoldIntegral.v` | differs, says so | the same, 10.3, p. 125, and 10.7, p. 128 | Michor's `∫_M ω` on an oriented atlas, for a compactly supported smooth top form, through every finite partition of `PartitionIntegral`, named |
+| `theories/Differential/CrossChart.v` | matches | the same, 10.3, p. 125 | one step of the lemma's proof, for a diffeomorphism, which for the identity is Michor's step between two atlases, as the header says |
+| `theories/Differential/DiffeoManifoldIntegral.v` | differs, says so | the same | the lemma of 10.3, for a density and two atlases, here for top forms on oriented atlases and an orientation-preserving diffeomorphism, the generalisation named |
+| `theories/Differential/HalfSpace.v` | differs, says so | the same, 10.8, p. 128, rendered 2026-11-07 | Michor's half-space `x₁ ≤ 0`, indexed from `0`; smoothness by an extension near each point, for his one extension on a neighbourhood of the domain, named |
+| `theories/Differential/HalfJacobian.v` | matches | the same, 10.10, p. 129, rendered 2026-11-07 | makes Michor's `du_αβ(x)` at a boundary point precise; claims no result |
+| `theories/Differential/HalfAtlas.v` | differs, says so | the same, 10.8, p. 128 | one atlas, for Michor's equivalence class, on any `M`, for his second countable metrizable one; the header and ledger row now name both, as `Atlas` does |
+| `theories/Differential/HalfBoundary.v` | matches | the same | Michor's `u_αβ` preserving the boundary, and the boundary through one, equivalently any, chart; the proof by a local maximum where he cites the inverse function theorem, named |

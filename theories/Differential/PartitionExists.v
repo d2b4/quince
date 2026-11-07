@@ -6,7 +6,8 @@
     by [nat], which keeps [IsCompact] at the universe Heine-Borel uses.
 
     Original, over [Differential/Partition] and [PartitionIntegral]. Michor, *Topics in
-    Differential Geometry* (2008), author's PDF, Theorem 1.5 (p. 5), and 10.3 (p. 125).
+    Differential Geometry* (2008), author's PDF, Theorem 1.5 (p. 4) and the sequence [gₙ] of
+    its proof (p. 5), and 10.3 (p. 125).
 
     Contents:
     1. The largest of a list
