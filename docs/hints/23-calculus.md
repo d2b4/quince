@@ -946,8 +946,23 @@ as stated above, `gateaux_unique` (under `Funext`), `fderiv_gateaux`,
 `gateaux_local_min` and `gateaux_local_max`, and their Fréchet forms
 `fderiv_local_min` and `fderiv_local_max` over a ball `nE (z - y) < d`.
 In `E`, `rewrite monoid_unit_r` can match an `R`-sum first and fail on
-its instance; rewrite with a named path `y + 0 = y` instead. (a2) starts
-from the statements above, over section 5 only.
+its instance; rewrite with a named path `y + 0 = y` instead.
+
+(a2), 2026-11-07, in `Differential/FundamentalLemma`,
+`Differential/Lagrangian` and `Differential/EulerLagrange`. Departures from the statements above:
+
+- The fundamental lemma goes through du Bois-Reymond, not the bump of
+  step 3: with `F` the primitive of `ξ`, `∫ ξ η = - ∫ F η'`, so `F` is
+  constant and `ξ = F'` vanishes (`deriv_flat`, endpoints included).
+  `ξ` continuous only on `[a, b]` is first read through
+  `Reals/MinMax.clamp a b`, which makes it continuous on `R`, so that
+  section 5's `primitive` applies.
+- The Lagrangian's hypotheses are `HasDeriv2` (differentiable in the two
+  last slots, error against `|h| + |k|`) and `cont3_at` (joint
+  continuity) for `L`, `L_y` and `L_z`; `y` is `C¹` on all of `R`.
+- `euler_lagrange` quantifies the integrability proofs in `hmin` and in
+  its conclusion instead of taking `pr` and `pLy`, whose types were too
+  strong (every `u`, `du`) to be satisfiable.
 
 **Checked against.** Liberzon, preliminary copy, pp. 14–16 and 28–33
 (text, and p. 30 rendered); Gelfand and Fomin's chapter titles through a
