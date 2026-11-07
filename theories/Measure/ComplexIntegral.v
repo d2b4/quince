@@ -21,7 +21,7 @@ From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsT
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sqrt Complex ComplexModulus.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal Measure
-  MeasurableReal MeasurableSqrt Integrable IntegralLinear.
+  MeasurableReal MeasurableSqrt Integrable IntegralLinear DominatedConvergence.
 
 Local Open Scope hierarchy_scope.
 
@@ -67,6 +67,18 @@ Section ComplexIntegral.
     split; [exact _ | exact (integrable_zero mu)].
   Qed.
 
+  Global Instance cintegrable_neg (g : X -> C) `{!IsCIntegrable g}
+    : IsCIntegrable (fun x => - g x).
+  Proof.
+    pose proof (integrable_scal mu (- 1) (fun x => Re (g x))) as a.
+    pose proof (integrable_scal mu (- 1) (fun x => Im (g x))) as b.
+    split.
+    - refine (transport (IsIntegrable mu) (path_forall _ _ _) a).
+      intros x. cbn. ring_paths.
+    - refine (transport (IsIntegrable mu) (path_forall _ _ _) b).
+      intros x. cbn. ring_paths.
+  Qed.
+
   (** * 2. The integral *)
 
   Definition Cintegral (g : X -> C) : C
@@ -101,6 +113,14 @@ Section ComplexIntegral.
       reflexivity.
   Qed.
 
+  Lemma Cintegral_minus (g h : X -> C) `{!IsCIntegrable g} `{!IsCIntegrable h}
+    : Cintegral (fun x => g x - h x) = Cintegral g - Cintegral h.
+  Proof.
+    apply path_C.
+    - exact (integral_minus mu (fun x => Re (g x)) (fun x => Re (h x))).
+    - exact (integral_minus mu (fun x => Im (g x)) (fun x => Im (h x))).
+  Qed.
+
   Lemma Cintegral_of_R (f : X -> R) : Cintegral (fun x => C_of_R (f x)) = C_of_R (integral mu f).
   Proof.
     apply path_C; [reflexivity |].
@@ -129,6 +149,35 @@ Section ComplexIntegral.
     intros x.
     rewrite (Rabs_pos_eq _ (Cmod_nonneg _)).
     exact (Rle_trans _ _ _ (Cmod_le_parts _) (Rle_abs _)).
+  Qed.
+
+  (** An integrable function times a measurable bounded one. *)
+  Lemma cintegrable_mult_bounded (g k : X -> C) `{!IsCIntegrable g}
+    `{!IsMeasurableMap (fun x => Re (k x))} `{!IsMeasurableMap (fun x => Im (k x))}
+    (B : R) (hB : forall x, Cmod (k x) ≤ B)
+    : IsCIntegrable (fun x => g x * k x).
+  Proof.
+    pose proof (integrable_scal mu B (fun x => Cmod (g x))) as ib.
+    assert (key : forall x, Cmod (g x * k x) ≤ Rabs (B * Cmod (g x))).
+    { intros x.
+      rewrite Cmod_mult, (Rmult_comm (Cmod (g x))).
+      exact (Rle_trans _ _ _ (Rmult_le_compat_r _ _ _ (Cmod_nonneg _) (hB x)) (Rle_abs _)). }
+    pose proof (integrable_measurable mu (f := fun x => Re (g x))) as mr.
+    pose proof (integrable_measurable mu (f := fun x => Im (g x))) as mi.
+    pose proof (measurable_real_mult (fun x => Re (g x)) (fun x => Re (k x))) as a1.
+    pose proof (measurable_real_mult (fun x => Im (g x)) (fun x => Im (k x))) as a2.
+    pose proof (measurable_real_mult (fun x => Re (g x)) (fun x => Im (k x))) as a3.
+    pose proof (measurable_real_mult (fun x => Im (g x)) (fun x => Re (k x))) as a4.
+    pose proof (measurable_real_opp _ (IsMeasurableMap0 := a2)) as a5.
+    split.
+    - refine (integrable_dominated mu _ (fun x => B * Cmod (g x)) _
+                (IsMeasurableMap0 := measurable_real_plus _ _
+                   (IsMeasurableMap0 := a1) (IsMeasurableMap1 := a5))).
+      intros x. exact (Rle_trans _ _ _ (Rabs_Re_le (g x * k x)) (key x)).
+    - refine (integrable_dominated mu _ (fun x => B * Cmod (g x)) _
+                (IsMeasurableMap0 := measurable_real_plus _ _
+                   (IsMeasurableMap0 := a3) (IsMeasurableMap1 := a4))).
+      intros x. exact (Rle_trans _ _ _ (Rabs_Im_le (g x * k x)) (key x)).
   Qed.
 
   (** Pair with the conjugate of the integral: its real part integrates to [|∫ g|²]. *)

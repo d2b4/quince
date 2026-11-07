@@ -98,6 +98,8 @@ one section by these rules ([reviewing.md](reviewing.md)).
   `eps / 2 * m * / m = eps / 2` with `0 < m` in context: state the identity
   over variables, `forall k m : R, 0 < m -> k * m * / m = k`, and apply it
   (2026-11-05).
+- `field_paths` with two denominators leaves one goal `Logic.and (Logic.not (Req a 0)) (Logic.not (Req b 0))`, in an order of its own, and writes `4` as `Rmult (Rplus R1 R1) (Rplus R1 R1)`. Close it with `split; first [exact (Rlt_Req_neq' _ Rlt_0_2) | ...]`, and `4` with `Rmult_lt_0_compat _ _ Rlt_0_2 Rlt_0_2` (2026-11-06).
+- `rewrite <- (lemma : ... = 1)`, or `<- (Rabs_pos_eq 2 _)`, also rewrites inside other numerals and denominators, and `ring_paths` then fails with "not a valid ring equation": use `refine (_ @ lemma)`, or assert the one equation you want (2026-11-06).
 - `field_paths` side goals `Logic.not (Req x 0)` come in its own normal
   form, in any order inside nested `Logic.and`s: `R1` for `1`, `2` as `Rplus
   R1 R1`, `3` as `Rplus R1 (Rplus R1 R1)`, `2 * 3 * 4` as `2 * (2 * (2 *

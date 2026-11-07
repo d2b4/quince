@@ -72,17 +72,14 @@ point `v` where `f` is continuous.
 2. Complex integrals as pairs: landed as (a1) on 2026-11-06, `Measure/ComplexIntegral`
    (`IsCIntegrable mu g`, `Cintegral mu g`, `Cmod_Cintegral_le`, `Cintegral_plus`,
    `Cintegral_scal`, `Cintegral_of_R`) and `Measure/L1Subsequence` (`ae_subseq_of_l1_cv`).
-3. The transform. `fourier_char t x` is `Cexp (i · (−2πtx))`, which is
-   `cos − i sin` by `ComplexExp.Cexp_Ci`. The bound is step 2. Uniform
-   continuity follows by dominated convergence in `t`. The decay is
-   suggested here, not taken from Axler (who uses step functions):
-   shifting by `1/(2t)` flips the sign of the character, so
-   `2 f̂(t) = ∫ (f(x) − f(x + 1/(2t))) e^{−2πitx} dx`, and step 1's
-   continuity of translation in `L¹` makes this small.
-4. Translation, modulation, dilation from step 1; the multiplication
-   formula by `Fubini` on `lebesgue × lebesgue`, the integrand
-   `f(x) g(t) e^{−2πitx}` measurable through `measurable_fst`,
-   `measurable_snd` and `measurable_real_mult`.
+3. The transform: landed as (a2) on 2026-11-06, `Fourier/Transform` (`fourier_char`,
+   `fourier_transform`, `fourier_transform_bound`, `fourier_transform_minus`,
+   `Cintegral_translate`, `Cintegral_dilate`) and `Fourier/TransformDecay`
+   (`fourier_transform_uniform`, `riemann_lebesgue_line`, `integral_window_cv`).
+4. Translation, modulation and dilation landed with step 3, `fourier_dilate` for any `b <> 0`
+   with `/ Rabs b`, as Axler's 11.55(c). What remains is the multiplication formula, (a2b), by
+   `Fubini` on `lebesgue × lebesgue`, the integrand `f(x) g(t) e^{−2πitx}` measurable through
+   `measurable_fst`, `measurable_snd` and `measurable_real_mult`.
 5. The Gaussian. `∫ e^{−πx²} = 1` is `NormalDensity.normal_formula` at
    `μ = 0`, `σ = 1/√(2π)` with `DensityMeasure`'s monotone limit
    (`dmeasure_top`). The imaginary part of its transform is `0` by
@@ -104,29 +101,9 @@ point `v` where `f` is continuous.
 
 ```coq
 (* Fourier/Transform *)
-Definition fourier_char (t x : R) : C := Cexp (Ci * C_of_R (- (2 * pi * (t * x)))).
 Definition gaussian (x : R) : R := exp (- (pi * (x * x))).
 Definition gauss_kernel (e x : R) : R := / e * gaussian (x / e).
 (* over `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} *)
-Definition fourier_transform (f : R -> C) (t : R) : C
-  := Cintegral lebesgue (fun x => f x * fourier_char t x).
-Lemma fourier_char_parts (t x : R)
-  : fourier_char t x = Build_C (cos (2 * pi * (t * x))) (- sin (2 * pi * (t * x))).
-Global Instance cintegrable_fourier (f : R -> C) `{!IsCIntegrable lebesgue f} (t : R)
-  : IsCIntegrable lebesgue (fun x => f x * fourier_char t x).
-Theorem fourier_transform_bound (f : R -> C) `{!IsCIntegrable lebesgue f} (t : R)
-  : Cmod (fourier_transform f t) ≤ integral lebesgue (fun x => Cmod (f x)).
-Theorem fourier_transform_uniform (f : R -> C) `{!IsCIntegrable lebesgue f} (eps : R) (he : 0 < eps)
-  : merely {d : R & prod (0 < d) (forall s t, Rabs (s - t) < d
-      -> Cmod (fourier_transform f s - fourier_transform f t) < eps)}.
-Theorem riemann_lebesgue_line (f : R -> C) `{!IsCIntegrable lebesgue f} (eps : R) (he : 0 < eps)
-  : merely {M : R & forall t, M ≤ Rabs t -> Cmod (fourier_transform f t) < eps}.
-Lemma fourier_translate (f : R -> C) `{!IsCIntegrable lebesgue f} (b t : R)
-  : fourier_transform (fun x => f (x - b)) t = fourier_char t b * fourier_transform f t.
-Lemma fourier_modulate (f : R -> C) `{!IsCIntegrable lebesgue f} (b t : R)
-  : fourier_transform (fun x => Cconj (fourier_char b x) * f x) t = fourier_transform f (t - b).
-Lemma fourier_dilate (f : R -> C) `{!IsCIntegrable lebesgue f} (b t : R) (hb : 0 < b)
-  : fourier_transform (fun x => f (b * x)) t = C_of_R (/ b) * fourier_transform f (t / b).
 Theorem fourier_multiplication (f g : R -> C) `{!IsCIntegrable lebesgue f}
   `{!IsCIntegrable lebesgue g}
   : Cintegral lebesgue (fun t => fourier_transform f t * g t)
