@@ -75,15 +75,6 @@ Section Limit.
   Local Notation K0 := (fmax (fun s => Rabs (V s))).
   Local Notation K1 := (fmax (fun s => fmax (fun y => Rabs (reward s (σ s) y + γ * V y)))).
 
-  Lemma pow_disc_le_1 (n : nat) : pow γ n ≤ 1.
-  Proof.
-    induction n as [| n IH]; [rewrite pow_0; exact (Rle_refl _) |].
-    rewrite pow_S. pose proof (pow_le γ n hγ0).
-    assert (h : γ * pow γ n ≤ 1 * pow γ n)
-      by (apply Rmult_le_compat_r; [assumption | linarith]).
-    linarith.
-  Qed.
-
   Lemma return_mean_close (n : nat) (s : X) : Rabs (m n s - V s) ≤ pow γ n * K0.
   Proof.
     revert s; induction n as [| n IH]; intro s.
@@ -167,7 +158,8 @@ Section Limit.
     pose proof (fmax_nonneg (fun s => Rabs (return_var t reward γ σ n s - Σ s))) as he.
     change (fmax (fun s => Rabs (return_var t reward γ σ n s - Σ s))) with (return_var_err n)
       in he.
-    pose proof (pow_le γ n hγ0) as hp. pose proof (pow_disc_le_1 n) as hp1.
+    pose proof (pow_le γ n hγ0) as hp.
+    pose proof (pow_le_one γ n hγ0 (Rlt_le_incl _ _ hγ1)) as hp1.
     set (δ := pow γ n * K0).
     assert (hδ0 : 0 ≤ δ).
     { unfold δ. assert (h : 0 * K0 ≤ pow γ n * K0) by (apply Rmult_le_compat_r; assumption).

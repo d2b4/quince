@@ -1111,13 +1111,6 @@ are under [literature/](literature/README.md).
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-**S2-16.** `xⁿ ≤ 1` on `[0, 1]` proved a fourth time. S2-14's fix added
-`Reals/Pow.pow_le_one` and replaced three copies, but `MDP/ReturnVariance`'s
-`pow_disc_le_1` (`pow γ n ≤ 1` from `0 ≤ γ` and `γ < 1`, by induction) predates it and was
-missed. Fixing it leaves one proof of the fact. Built on it: one use, in `ReturnVariance`'s
-`return_var_err_succ`. The fix deletes `pow_disc_le_1` and calls
-`pow_le_one γ n hγ0 (Rlt_le_incl _ _ hγ1)`, which a scratch file checked.
-
 **S2-17.** The sorting of monomials defined twice. `Numbers/Monomial`'s `cnat_leb`,
 `cinsert_nat`, `csort_nat` and `mono_leb` (used by `cring_paths` through
 `Algebra/CRingNormal` and `CRingTactic`, and by `linarith` through `Numbers/LinarithPoly`) and
