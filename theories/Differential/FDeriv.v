@@ -15,8 +15,13 @@
     [fderiv_unique], whose conclusion is an equality of functions.
 
     Original; C.-L. Wang, *Banach Calculus*, lecture notes, National Taiwan
-    University (dated 2012-04-26), section 2.1, p. 4, and 2.1.1, for the statements;
-    Mathlib's [HasFDerivAt] and Coquelicot's [filterdiff] for the shape.
+    University (dated 2012-04-26), section 2.1, p. 4, its definition,
+    Exercise 6 and the example of a linear map, and 2.1.1, p. 4, for the
+    statements. Wang's [f] is a map on an open [U ⊂ E] between Banach
+    spaces; here [f] is total on [E] and the spaces are normed, and
+    FDerivChain's [fderiv_local] passes a derivative between maps that
+    agree near the point. Mathlib's [HasFDerivAt] and Coquelicot's
+    [filterdiff] for the shape.
 
     Contents:
     1. The remainder and the derivative

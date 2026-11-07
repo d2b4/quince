@@ -13,7 +13,9 @@
 
     Original; C.-L. Wang, *Banach Calculus*, lecture notes, National Taiwan
     University (dated 2012-04-26), section 2.1, p. 4, and 2.1.4, p. 5, for
-    the statements; Analysis/VecChainRule is the proof on [Rⁿ] it follows.
+    the statements, there for [f : U → V] and [g : V → G] on open sets of
+    Banach spaces, here for total maps between normed spaces;
+    Analysis/VecChainRule is the proof on [Rⁿ] it follows.
 
     Contents:
     1. The increment and continuity

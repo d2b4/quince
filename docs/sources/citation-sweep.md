@@ -35,9 +35,9 @@ Treat them as high-risk.
 
 | Verdict | Files |
 | --- | --- |
-| matches | 5 |
-| differs, says so | 4 |
-| overstated, reworded | 12 |
+| matches | 8 |
+| differs, says so | 5 |
+| overstated, reworded | 14 |
 | wrong result or page | 0 |
 | source unread | 0 |
 
@@ -74,3 +74,9 @@ time to get and read it.
 | `theories/Differential/ImplicitFunctionRn.v` | overstated, reworded | Lebl, *Basic Analysis II*, version 6.3, Theorem 8.5.6, p. 55, text, 2026-11-07 | Lebl's `g` is `C¹` on an open `W`; here it has a derivative at `a` only, the value his formula gives. Now named |
 | `theories/Functional/NormBall.v` | matches | none | cites no numbered result, only a step of `docs/hints/23-calculus.md` |
 | `theories/Functional/ProductBanach.v` | matches | none | the same |
+| `theories/Differential/FDeriv.v` | overstated, reworded | Wang, *Banach Calculus* (2012-04-26), section 2.1, the definition, Exercise 6 and 2.1.1, p. 4, rendered 2026-11-07 | the statements as Wang's, but for total maps on normed spaces where Wang's `f` is on an open `U` of a Banach space; nothing said so. Header, ledger and map row (a1) now do |
+| `theories/Differential/FDerivChain.v` | overstated, reworded | Wang, *Banach Calculus* (2012-04-26), section 2.1, p. 4, and 2.1.4, p. 5, rendered 2026-11-07 | continuity and the chain rule as Wang's, for total maps where his `f : U → V`, `g : V → G` are on open sets; header and ledger now say so. `fderiv_local` cites nothing |
+| `theories/Differential/FDerivBilinear.v` | differs, says so | Wang, *Banach Calculus* (2012-04-26), 2.1.2, p. 5, rendered 2026-11-07 | the header named Wang's Banach spaces and open set; the ledger row now does too. `fderiv_bilinear` is Exercise 7's case `k = 2`, uncited |
+| `theories/Differential/FDerivEuclid.v` | matches | the same, section 2.1, p. 4 | cites only the definition `fderiv_iff_deriv` agrees with; the theorem is original |
+| `theories/Algebra/ProductModule.v` | matches | none | cites no work |
+| `theories/Functional/ProductNorm.v` | matches | none | cites Mathlib's `Prod.norm_def` for the choice of the max norm, no numbered result |
