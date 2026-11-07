@@ -743,30 +743,31 @@ one section by these rules ([reviewing.md](reviewing.md)).
 - `Error: Unknown option -arg` from `rocq compile` on a scratch file: `_CoqProject`'s `-arg`
   lines are not `rocq compile` options. Pass `-R <repository>/_build/default/theories Quince
   -noinit -indices-matter`, without `-arg` (2026-11-06).
-- A build that prints nothing: `timeout 170 ... dune build ... > log 2>&1`
-  is silent on success and on a hang. Print the status with `; echo "exit
-  $?"` (2026-11-05).
-- "Another Dune instance is currently running", after `timeout` around
-  `scripts/verify.py`, which killed the script and left its dune running. It
-  bounds itself: stop that dune by its PID, then run it alone with the Bash
-  tool's timeout at 10 minutes (2026-11-05).
-- `scripts/verify.py` exit 124 twice with no compile error, or "Command got
-  signal KILL" on `theories/dune`, after a change to a low file (`Reals/`,
-  `Hierarchy/`, `Categories/BinProduct`, `Topology/Base`), which rebuilds most of the
-  library; over 25 minutes in the worst case. The rebuild is only slow, and
-  dune keeps what it built. Before calling a second timeout a hang, run
-  `timeout 540 opam exec --switch=. -- dune build -j8` until it prints
-  nothing, then `verify.py` (2026-11-06).
-- "Command got signal KILL" on `audit/dune` or the build, in a capped
-  session: the server's `pet` counts against the cap (2 GB after a few
-  `rocq_start`s on `MDP` files). Stop this session's `pet` by its PID before
-  `make verify`; the server starts a new one. If an audit part grows past
-  the cap, raise `SHARDS` in `scripts/check_assumptions.py` and name the new
-  files in `audit/dune` (2026-10-30).
-- `_build/default/audit/Assumptions.out` with an old mtime after a change:
-  dune's shared cache hard-links an identical output. Ask `dune build -j1
-  audit/Assumptions.out`, not the mtime; a `make verify` of about 10 s after
-  a full build has run the audit (2026-10-30).
+- A build that prints nothing: `timeout 170 ... dune build ... > log 2>&1` is silent on
+  success and on a hang. Print the status with `; echo "exit $?"` (2026-11-05).
+- "Command got signal KILL" on `theories/dune` (or `audit/dune`) has three causes.
+  - From `dune build theories/<Dir>/<File>.vo` on a new file whose dependencies are built:
+    a hang in that file, stopped by the memory cap. Do not rerun it; compile truncated
+    copies under `systemd-run ... MemoryMax=2G` to find the sentence, or step to it with
+    `rocq_start` from a preamble. The cause is usually a search that does not end (see
+    "Instance search: searches that do not end") (2026-11-07).
+  - From `scripts/verify.py`, with exit 124 twice and no compile error, after a change to
+    a low file (`Reals/`, `Hierarchy/`, `Categories/BinProduct`, `Topology/Base`): the
+    rebuild of most of the library is only slow, over 25 minutes in the worst case, and dune
+    keeps what it built. Before calling a second timeout a hang, run `timeout 540 opam exec
+    --switch=. -- dune build -j8` until it prints nothing, then `verify.py` (2026-11-06).
+  - In a capped session, with the rocq server's `pet` grown (2 GB after a few `rocq_start`s
+    on `MDP` files): it counts against the cap. Stop this session's `pet` by its PID before
+    `make verify`; the server starts a new one. If an audit part grows past the cap, raise
+    `SHARDS` in `scripts/check_assumptions.py` and name the new files in `audit/dune`
+    (2026-10-30).
+- "Another Dune instance is currently running", after `timeout` around `scripts/verify.py`,
+  which killed the script and left its dune running. The script bounds itself: stop that
+  dune by its PID, then run it alone with the Bash tool's timeout at 10 minutes
+  (2026-11-05).
+- `_build/default/audit/Assumptions.out` with an old mtime after a change: dune's shared
+  cache hard-links an identical output. Ask `dune build -j1 audit/Assumptions.out`, not the
+  mtime; a `make verify` of about 10 s after a full build has run the audit (2026-10-30).
 
 ## Other tactics: truncations, destruct and induction
 
