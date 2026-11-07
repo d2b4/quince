@@ -227,7 +227,8 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Probability/DensityHalfLine.v` | original over `Measure/LebesgueContinuous`, `MeasurableLimit` and `Analysis/ImproperLeft`; Lebesgue integrals of maps cut to `]0, ∞[` from improper integrals singular at `0` [182] |
 | `theories/Probability/HalfLineCdf.v` | original over `Probability/DensityHalfLine` and `Measure/LebesgueRiemann`; Lebesgue integrals of maps cut to `]0, t]` from improper integrals singular at `0` [185] |
 | `theories/Probability/NormalAffine.v` | original over `Probability/NormalDensity`, `DensityMeasure` and `Measure/IntegralTranslate`, `IntegralDilate`; `E_{N(m, s²)} g = E_{N(0, 1)} g(m + s ·)` [188] |
-| `theories/Statistics/CharFnNormal.v` | original over `Statistics/CharacteristicFunction` and `Measure/DerivableIntegral`; the standard normal's `φ(t) = e^{-t²/2}` [164] |
+| `theories/Statistics/CharFnNormal.v` | original over `Statistics/CharacteristicFunction` and `Probability/NormalTrig`; the standard normal's `φ(t) = e^{-t²/2}` [164] |
+| `theories/Probability/NormalTrig.v` | original over `Probability/DensityIntegrable` and `Measure/DerivableIntegral`; moved from `Statistics/CharFnNormal` so that `Fourier/` can import it; the standard normal's `E cos (t Z)` and `E sin (t Z)` [164] |
 | `theories/Statistics/FisherInformation.v` | original over `Measure/DerivableIntegral` and `IntegralLinear`; the score, Fisher information and the Cramér–Rao bound [165] |
 | `theories/Statistics/Affinity.v` | original over `Measure/IntegralAE` and `IntegralLinear`; the affinity `∫ √(q q₀)` and the truncated Gibbs inequality [166] |
 | `theories/Statistics/WaldLocal.v` | original over `Statistics/Affinity` and `Measure/DominatedConvergence`; Wald's local step for maximum likelihood [167] |

@@ -33,8 +33,8 @@ From Quince.Algebra Require Import FreeModule.
 From Quince.LinearAlgebra Require Import DotProduct.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel MeasurableReal MeasurableConst Integrable
   IntegralLinear MeasureAgree ExtendedReal ExtendedSeries.
-From Quince.Probability Require Import ProbabilityMeasure RandomVariable Independence Density
-  NormalDensity DensityMeasure LebesgueExpectation WeakConvergence FiniteLebesgue.
+From Quince.Probability Require Import NormalTrig ProbabilityMeasure RandomVariable Independence
+  Density NormalDensity DensityMeasure LebesgueExpectation WeakConvergence FiniteLebesgue.
 From Quince.Statistics Require Import CharFnNormal NoncentralChiSquared.
 
 Local Open Scope hierarchy_scope.

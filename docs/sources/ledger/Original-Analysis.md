@@ -406,6 +406,8 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Fourier/Transform.v` | original over `Measure/ComplexIntegral`, `IntegralTranslate`, `IntegralDilate`; Axler, *Measure, Integration & Real Analysis* (GTM 282, 2020), 11.47, 11.49, 11.55, for the statements |
 | `theories/Fourier/TransformDecay.v` | original over `Fourier/Transform`, `Measure/TranslateContinuous`, `DominatedConvergence`; Axler (2020), 11.49, for the statement; the decay proof is not his |
 | `theories/Fourier/Multiplication.v` | original over `Measure/ComplexFubini`, `Fourier/Transform`; Axler (2020), 11.59, for the statement |
+| `theories/Fourier/TransformDerivative.v` | original over `Fourier/Transform`, `Measure/DerivableIntegral`; Axler (2020), 11.50, for the statement |
+| `theories/Fourier/Gaussian.v` | original over `Fourier/Transform`, `Measure/IntegralDilate`, `Probability/NormalTrig`; Axler (2020), 11.51, for the statement; the proof is not his |
 | `theories/Complex/CPsIdentity.v` | original over `Complex/CPowerDerivative`, `CAnalyticDeriv`; the coefficient case of Beck 8.2.1's proof, one coefficient at a time, and uniqueness of the coefficients |
 | `theories/Complex/CLiouville.v` | original over `Complex/CCoefficient`, `CAnalytic`, `CPsIdentity`; Beck 5.3.4, through the coefficients instead of `f'` |
 | `theories/Analysis/IntegralPositive.v` | original over `Analysis/IntegralLinear`, `IntegralAdditive`; a continuous nonnegative function with integral zero vanishes |

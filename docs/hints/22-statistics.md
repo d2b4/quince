@@ -356,9 +356,10 @@ and the quantile law.
 
 **Landed (a3)** 2026-11-02: `Probability/DensityIntegrable`
 (`lintegral_improper`, `integrable_improper`, `integrable_dprob`) and
-`Statistics/CharFnNormal` (`gaussian_ode`, `stein_identity`,
+`Probability/NormalTrig` (`gaussian_ode`, `stein_identity`,
 `stein_sin`, `stein_cos`, `normal_cos_derivative`,
-`normal_sin_derivative`, `char_fn_normal`). Step 3 held, with no
+`normal_sin_derivative`, moved there 2026-11-06) and
+`Statistics/CharFnNormal` (`char_fn_normal`). Step 3 held, with no
 symmetry argument: the sine part solves the same equation
 `χ' = - t χ` with `χ(0) = 0`. `derivable_integral` runs with
 `mu = pmeasure N` and bound `1 + x²`, integrable from

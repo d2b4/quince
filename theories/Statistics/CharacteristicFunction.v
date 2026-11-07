@@ -36,7 +36,8 @@ From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsT
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences Continuity Sqrt Complex ComplexModulus TrigSeries
   TrigIdentities TrigDerivative TrigBounds.
-From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel MeasurableReal Integrable.
+From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel MeasurableReal MeasurableTrig
+  Integrable.
 From Quince.Probability Require Import ProbabilityMeasure RandomVariable LebesgueExpectation
   Independence IndependentSimple IndependentProduct WeakConvergence.
 
@@ -50,18 +51,6 @@ Section CharFn.
   Context `{Univalence} `{ExcludedMiddle}.
 
   (** * 1. Bounded trigonometric functions *)
-
-  Lemma measurable_cos_scale (t : R) : IsMeasurableMap (fun x : R => cos (t * x)).
-  Proof.
-    exact (borel_continuous_R _
-             (IsContinuous0 := iscontinuous_of_pt _ (continuity_pt_scale cos continuity_pt_cos t))).
-  Qed.
-
-  Lemma measurable_sin_scale (t : R) : IsMeasurableMap (fun x : R => sin (t * x)).
-  Proof.
-    exact (borel_continuous_R _
-             (IsContinuous0 := iscontinuous_of_pt _ (continuity_pt_scale sin continuity_pt_sin t))).
-  Qed.
 
   (** [c g] is integrable for a measurable [g] bounded by [1]. *)
   Lemma integrable_scal_bounded {X : Type} `{IsSigmaAlgebra X} (P : (X -> HProp) -> R)

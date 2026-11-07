@@ -30,7 +30,8 @@ From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsT
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Continuity Complex TrigSeries TrigDerivative TrigIdentities
   TrigBounds Derivatives ChainRule DarbouxSums FTC RiemannSum.
-From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel MeasurableReal Integrable
+From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel MeasurableReal MeasurableTrig
+  Integrable
   IndicatorReal.
 From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation Slutsky.
 From Quince.Statistics Require Import CharacteristicFunction.

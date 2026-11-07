@@ -254,3 +254,4 @@ Notes:
 | `theories/Measure/ComplexIntegral.v` | original over `Measure/IntegralLinear`, `Analysis/ComplexModulus` |
 | `theories/Measure/ComplexFubini.v` | original over `Measure/Tonelli`, `Fubini`, `ComplexIntegral` |
 | `theories/Measure/L1Subsequence.v` | original over `Measure/LpTelescope`, `LpComplete`; Axler, *Measure, Integration & Real Analysis* (GTM 282, 2020), 7.23, p. 205, at `p = 1` |
+| `theories/Measure/MeasurableTrig.v` | original over `Measure/MeasurableReal`, `Analysis/TrigBounds`; moved from `Statistics/CharacteristicFunction` |

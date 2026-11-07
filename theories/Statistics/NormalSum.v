@@ -31,7 +31,7 @@ From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Projective.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
 From Quince.Analysis Require Import Exp Sqrt Complex TrigSeries TrigIdentities TrigBounds.
-From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel MeasurableReal.
+From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel MeasurableReal MeasurableTrig.
 From Quince.Probability Require Import ProbabilityMeasure RandomVariable LebesgueExpectation
   Independence DistributionFunction Density NormalDensity DensityMeasure NormalAffine.
 From Quince.Statistics Require Import CharacteristicFunction CharFnNormal LevyUniqueness.

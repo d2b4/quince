@@ -182,7 +182,7 @@ that `C` is a normed field. `Functional/` imports `Probability/` for
 the Weierstrass approximation theorem, which its continuous functional
 calculus uses, and `Tensor/` for multilinear maps. `Fourier/` imports
 `Probability/` for the Weierstrass and Stone-Weierstrass rows, which
-live there; so characteristic functions are section 22's row, in
+live there, and the standard normal's expectations (`Probability/NormalTrig`); so characteristic functions are section 22's row, in
 `Statistics/`, not `Probability/`. `Statistics/` gains `Topology/` and
 `Measure/` (compactness, Radon-Nikodym), `Optimization/` (convex
 functions, for large deviations), and `Complex/` and `Fourier/`

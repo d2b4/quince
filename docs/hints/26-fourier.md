@@ -80,13 +80,11 @@ point `v` where `f` is continuous.
    with `/ Rabs b`, as Axler's 11.55(c). The multiplication formula landed as (a2b) on 2026-11-06,
    `Fourier/Multiplication` (`fourier_multiplication`), over `Measure/ComplexFubini`
    (`integrable_prod_mult`, `cintegrable_prod_mult`, `Cintegral_fubini`).
-5. The Gaussian. `∫ e^{−πx²} = 1` is `NormalDensity.normal_formula` at
-   `μ = 0`, `σ = 1/√(2π)` with `DensityMeasure`'s monotone limit
-   (`dmeasure_top`). The imaginary part of its transform is `0` by
-   reflection. The real part satisfies `ψ′ = −2πt ψ` by 11.50, which
-   needs differentiation under the Lebesgue integral, and an integration
-   by parts on `[−M, M]` with `M → ∞`. Then `ψ e^{πt²}` has derivative
-   `0`, so it is constant, and its value at `0` is `1`.
+5. The Gaussian landed as (a3) on 2026-11-06, `Fourier/Gaussian` (`gaussian`,
+   `integrable_gaussian`, `integral_gaussian`, `fourier_gaussian`, `integral_gaussian_mult`),
+   by a dilation of `Probability/NormalTrig`'s `normal_expect_cos` and `normal_expect_sin`,
+   not a second differential equation. 11.50 landed with it, `Fourier/TransformDerivative`
+   (`fourier_deriv`).
 6. Inversion through the Gaussian. With `φ_e(x) = e⁻¹ e^{−πx²/e²}`,
    steps 4 and 5 give
    `∫ f̂(t) e^{−πe²t²} e^{2πixt} dt = (f ∗ φ_e)(x)`. As `e → 0` the
@@ -100,20 +98,9 @@ point `v` where `f` is continuous.
 **Lemmas in build order.**
 
 ```coq
-(* Fourier/Transform *)
-Definition gaussian (x : R) : R := exp (- (pi * (x * x))).
+(* the remaining lemmas are (a4)'s, over Fourier/Gaussian's [gaussian] *)
 Definition gauss_kernel (e x : R) : R := / e * gaussian (x / e).
 (* over `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} *)
-Theorem fourier_deriv (f : R -> C) `{!IsCIntegrable lebesgue f}
-  `{!IsCIntegrable lebesgue (fun x => C_of_R x * f x)} (t : R)
-  : prod (derivable_pt_lim (fun s => Re (fourier_transform f s)) t
-            (Re (- (C_of_R (2 * pi) * Ci) * fourier_transform (fun x => C_of_R x * f x) t)))
-         (derivable_pt_lim (fun s => Im (fourier_transform f s)) t
-            (Im (- (C_of_R (2 * pi) * Ci) * fourier_transform (fun x => C_of_R x * f x) t))).
-Lemma integrable_gaussian : IsIntegrable lebesgue gaussian.
-Theorem integral_gaussian : integral lebesgue gaussian = 1.
-Theorem fourier_gaussian (t : R)
-  : fourier_transform (fun x => C_of_R (gaussian x)) t = C_of_R (gaussian t).
 Definition gauss_smooth (f : R -> C) (e x : R) : C
   := Cintegral lebesgue (fun s => f s * C_of_R (gauss_kernel e (x - s))).
 Lemma fourier_gauss_damped (f : R -> C) `{!IsCIntegrable lebesgue f} (e x : R) (he : 0 < e)
@@ -161,14 +148,6 @@ Corollary fourier_injective (f : R -> C) `{!IsCIntegrable lebesgue f}
 
 - Step 1 is the bulk: none of its lemmas exists. The translation
   lemmas are where `HasTrChoice 0 nat` enters, through `lebesgue`.
-- Section 22's "Characteristic functions and Lévy's continuity
-  theorem" defines `char_fn Q t` with `E cos (t x)` and `E sin (t x)`;
-  for a law with density `p`, it is `fourier_transform p (- t / (2 * pi))`
-  read through `C_of_R`. Its `char_fn_normal` and `fourier_gaussian`
-  are one computation up to a dilation: whichever lands first, derive
-  the other by `fourier_dilate`, not by a second ODE argument. That
-  hint's uniqueness step avoids this node, so neither waits on the
-  other.
 - `exp` in `gaussian` is the `Analysis/Exp` stub until known defect
   S5-8 lands; `Cexp` is the series. Nothing here mixes them, since the
   character is `cos` and `sin` by `Cexp_Ci`.
@@ -187,8 +166,8 @@ Corollary fourier_injective (f : R -> C) `{!IsCIntegrable lebesgue f}
   pointwise form, since `f ∗ φ_e` is continuous.
 
 **Split.** (a1), landed; (a2) `Fourier/Transform`: definition, bound, continuity, decay,
-translation and dilation, multiplication formula; (a3) the Gaussian,
-after `derivable_integral`; (a4) inversion, both forms. Three batches left.
+translation and dilation, multiplication formula; (a3) the Gaussian, landed; (a4) inversion,
+both forms. One batch left.
 
 **Checked against.** Axler, pp. 363–375 (text; pp. 365, 374 and 375
 rendered); Mathlib's `Analysis/Fourier/Inversion.lean`, module docstring

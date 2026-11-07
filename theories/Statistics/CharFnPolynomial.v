@@ -31,7 +31,8 @@ From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Continuity Complex TrigSeries TrigIdentities TrigDerivative
   TrigBounds PolyFun CosineSum.
-From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel MeasurableReal Integrable.
+From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel MeasurableReal MeasurableTrig
+  Integrable.
 From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation.
 From Quince.Statistics Require Import CharacteristicFunction.
 
