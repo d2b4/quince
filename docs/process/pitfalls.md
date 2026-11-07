@@ -15,6 +15,11 @@ one section by these rules ([reviewing.md](reviewing.md)).
 
 ## linarith
 
+- 2026-11-07: `linarith`, "no certificate", inside a `ltac:(...)` argument of
+  `RiemannInt_le` whose function comes from `Riemann_integrable_minus`: the goal holds
+  beta-redexes `(fun s => …) y`, and a `set` name (`G := integrand …`) in a hypothesis is
+  another atom than its body in the goal. `cbn beta; unfold G in hb` first
+  (`Differential/DependenceRemainder`).
 - `linarith`, "no certificate", on a fact or goal that is an order fact only
   up to conversion. It does not read these as `<` or `≤`: `na : Rlt a 0` from a
   `destruct` on `a ≤ 0`, and a goal such as `lower cut_zero q`, take `change (a
@@ -57,6 +62,9 @@ one section by these rules ([reviewing.md](reviewing.md)).
 
 ## ring_paths and field_paths
 
+- 2026-11-07: `ring_paths`, "not a valid ring equation", when one side holds a `set`
+  name (`B := eps / (Q + 1) * nV h`): ring takes it as an atom. `by (unfold B;
+  ring_paths)` (`Differential/DifferentiableDependence`).
 - 2026-11-07: `ring_paths`, "not a valid ring equation", on a regrouping of `of_nat n`,
   `L`, `b - a` and a `sup_norm … (x - y)` term, also after `generalize`: `assert (q :
   forall N S : R, N * (L * S * (b - a)) = N * (L * (b - a)) * S) by (intros; ring_paths)`
@@ -489,6 +497,12 @@ one section by these rules ([reviewing.md](reviewing.md)).
 
 ## Instance search: missing or wrong instances
 
+- 2026-11-07: `modulehom_plus (A t) (hA t)` fails, "has type IsModuleHom (A t) while it
+  is expected to have type V": the `IsModuleHom` argument of `modulehom_plus`,
+  `modulehom_scalar`, `isgrouphom_modulehom` and `grouphom_inv` is implicit. For a
+  section hypothesis `hA : forall t, IsModuleHom (A t)`, `pose proof (hA t)` first, then
+  `rewrite (modulehom_plus (A t))` and `grouphom_inv (A t) z`
+  (`Differential/VariationalEquation`).
 - 2026-11-07: `IsNormed (fvec n) (inner_norm dot)` not found, reported as missing
   `Plus R`, `IsRing R`, `IsAbsValue Rabs` and the rest, even with `Topology/Hilbert` and
   `LinearAlgebra/EuclideanNorm` imported, while `isnormed_inner dot` typechecks. Declare

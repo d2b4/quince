@@ -1679,7 +1679,25 @@ variational equation `Y' = D_x f (t, φ) Y` is linear, so (g2) or
 `lipschitz_dependence` gives its solution; the remainder estimate is a
 second use of `gronwall` with `α` small.
 
-**Checked against.** Teschl, author's version, pp. 35, 38, 44, 46 and
+**Landed (g3b1), 2026-11-07.** (g3b) split into (g3b1) and (g3b2).
+`Differential/VariationalEquation`: for linear `A t` bounded by `K` with
+`IsContinuousField A`, `linfield_lipschitz`, `variational_hom` (by
+`ivp_unique_lipschitz`, so `v ↦ Ψ v t` is a module map) and
+`variational_bound`. `Differential/DependenceRemainder`: `linearizes_along f A X
+a b e r` (within `r` of `X t`, `‖f t u - f t (X t) - A t (u - X t)‖ ≤ e ‖u - X t‖`),
+`uniformly_linearized`, and `dep_remainder_le`, Teschl's Gronwall step with
+`θ = φ (x₀ + h) - φ x₀ - Ψ h` as `ext_dist (xY - xX) xP`.
+`Differential/DifferentiableDependence`: `dependence_remainder` and
+`differentiable_dependence`, through `FDerivEuclid.fderiv_iff_deriv`.
+Existence of `Ψ` is a hypothesis: global existence for linear equations is not
+in the library (Picard–Lindelöf here is local). For (g3b2): prove
+`uniformly_linearized f (fun t => D_x f (t, X t)) X a b` from `D_x f` jointly
+continuous on `[a, b] × Rⁿ`, by `Differential/MeanValueIneq.lipschitz_near`
+applied to `f t - D_x f (t, X t)` on a ball, with a radius uniform in `t` from
+compactness of `[a, b]` (Teschl's "uniform continuity of the partial
+derivatives", p. 47).
+
+**Checked against.** Teschl, author's version, pp. 35, 38, 44, 46–47 (p. 46 rendered) and
 188–189 (text, and p. 38 rendered); Wang, pp. 12–16 (text); Dieudonné's
 chapter title from Wikipedia's contents list; the statements typechecked
 at `05b6a89`.

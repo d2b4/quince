@@ -1,0 +1,117 @@
+(** The variational equation [Y' = A (t) Y] of a solution: a linear field, with [A (t)] a
+    linear map of [Rⁿ] bounded by [K] on [[a, b]]. Such a field is [K]-Lipschitz
+    ([linfield_lipschitz]), so its solutions are unique (Differential/PicardDependence).
+    A sum and a multiple of solutions solve it from the sum and the multiple of their initial
+    values, so the solution [Ψ v] from [v] is linear in [v] at each time ([variational_hom]),
+    and [‖Ψ v t‖ ≤ ‖v‖ e^{n K (t - a)}] ([variational_bound]).
+
+    Original; G. Teschl, *Ordinary Differential Equations and Dynamical Systems*, the author's
+    preliminary version of the AMS book (preface dated April 2012), section 2.4, the first
+    variational equation (2.49) and its integral form (2.50), p. 46, which Teschl calls linear
+    without proof.
+
+    Contents:
+    1. Linear fields
+    2. Solutions linear in the initial value
+    3. Examples
+
+    Layer: Differential.
+
+    License: MIT (this repository's LICENSE). Original. *)
+
+From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
+From Quince.Hierarchy Require Import FinSets Operations Notations Orders Subsets Monoid Group Ring
+  OrderedRing OrderedField.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist.
+From Quince.Numbers Require Import Linarith.
+From Quince.Combinatorics Require Import ListSum FiniteSumRing.
+From Quince.Algebra Require Import Module FreeModule ModuleHom GroupHom.
+From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm InnerProduct.
+From Quince.Analysis Require Import Exp Continuity Derivatives.
+From Quince.Topology Require Import Metric InnerNorm Hilbert.
+From Quince.Differential Require Import PicardMap PicardBounds PicardDependence.
+
+Local Open Scope hierarchy_scope.
+
+Section VariationalEquation.
+
+  Context `{Funext} `{ExcludedMiddle} {n : nat} (a b : R) (hab : a ≤ b).
+
+  Local Notation V := (fvec (R := R) n).
+  Local Notation nV := (inner_norm (dot (n := n))).
+
+  (** * 1. Linear fields *)
+
+  Context (A : R -> V -> V) (hA : forall t, IsModuleHom (A t)) (cA : IsContinuousField A)
+    (K : R) (K0 : 0 ≤ K) (hK : forall t v, a ≤ t -> t ≤ b -> nV (A t v) ≤ K * nV v).
+
+  Lemma linfield_minus (t : R) (y z : V) : A t (y - z) = A t y - A t z.
+  Proof.
+    pose proof (hA t). rewrite (modulehom_plus (A t)). apply ap. exact (grouphom_inv (A t) z).
+  Qed.
+
+  Lemma linfield_lipschitz (t : R) (y z : V) (t1 : a ≤ t) (t2 : t ≤ b)
+    : nV (A t y - A t z) ≤ K * nV (y - z).
+  Proof. rewrite <- linfield_minus. exact (hK t _ t1 t2). Qed.
+
+  (** * 2. Solutions linear in the initial value *)
+
+  Context (Psi : V -> R -> V) (hPsi : forall v, solves_ivp A a b v (Psi v)).
+
+  Lemma variational_plus_solves (v w : V)
+    : solves_ivp A a b (v + w) (fun t => Psi v t + Psi w t).
+  Proof.
+    split.
+    - rewrite (fst (hPsi v)), (fst (hPsi w)). reflexivity.
+    - intros t i t1 t2. pose proof (hA t). rewrite (modulehom_plus (A t)).
+      exact (derivable_pt_lim_plus _ _ t _ _ (snd (hPsi v) t i t1 t2) (snd (hPsi w) t i t1 t2)).
+  Qed.
+
+  Lemma variational_scalar_solves (r : R) (v : V)
+    : solves_ivp A a b (scalar r v) (fun t => scalar r (Psi v t)).
+  Proof.
+    split.
+    - rewrite (fst (hPsi v)). reflexivity.
+    - intros t i t1 t2. pose proof (hA t). rewrite (modulehom_scalar (A t)).
+      exact (derivable_pt_lim_scal r _ t _ (snd (hPsi v) t i t1 t2)).
+  Qed.
+
+  Theorem variational_hom (t : R) (t1 : a ≤ t) (t2 : t ≤ b) : IsModuleHom (fun v => Psi v t).
+  Proof.
+    split.
+    - intros v w.
+      exact (ivp_unique_lipschitz a b hab A cA K K0 linfield_lipschitz (v + w) _ _
+               (hPsi (v + w)) (variational_plus_solves v w) t t1 t2).
+    - intros r v.
+      exact (ivp_unique_lipschitz a b hab A cA K K0 linfield_lipschitz (scalar r v) _ _
+               (hPsi (scalar r v)) (variational_scalar_solves r v) t t1 t2).
+  Qed.
+
+  Theorem variational_bound (v : V) (t : R) (t1 : a ≤ t) (t2 : t ≤ b)
+    : nV (Psi v t) ≤ nV v * exp (of_nat n * K * (t - a)).
+  Proof.
+    pose proof (lipschitz_dependence a b hab A cA K K0 linfield_lipschitz v 0 (Psi v) (Psi 0)
+                  (hPsi v) (hPsi 0) t t1 t2) as k.
+    assert (z : Psi 0 t = 0).
+    { pose proof (@modulehom_scalar _ _ _ _ _ _ _ _ (variational_hom t t1 t2) 0 0) as e. cbn beta in e.
+      assert (s0 : forall u : V, scalar (R := R) 0 u = 0).
+      { intro u. apply path_forall. intro i. change (0 * u i = 0). ring_paths. }
+      rewrite !s0 in e. exact e. }
+    rewrite z in k.
+    assert (e0 : forall u : V, u - 0 = u).
+    { intro u. apply path_forall. intro i. change (u i + - 0 = u i). ring_paths. }
+    rewrite !e0 in k. exact k.
+  Qed.
+
+End VariationalEquation.
+
+(** * 3. Examples *)
+
+(** The zero field: its solutions are the constants, and [Ψ v t = v]. *)
+Example variational_zero_const `{Funext} {n : nat} (a b : R) (v : fvec (R := R) n)
+  : solves_ivp (fun _ (y : fvec (R := R) n) => 0) a b v (fun _ => v).
+Proof.
+  split.
+  - reflexivity.
+  - intros t i _ _. exact (derivable_pt_lim_const (v i) t).
+Qed.

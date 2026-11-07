@@ -1,0 +1,153 @@
+(** Differentiable dependence on the initial value. Let [f] be [L]-Lipschitz in its second
+    argument on [[a, b] × Rⁿ], with solutions [φ y] of [x' = f (t, x)] from every [y], and let
+    [A (t)] be linear maps bounded by [K] that approximate [f t] to first order along [φ x₀],
+    uniformly in [t] (Differential/DependenceRemainder's [uniformly_linearized]). If [Ψ v]
+    solves the variational equation [Ψ' = A (t) Ψ] from [v], then [y ↦ φ y t] has the
+    derivative [v ↦ Ψ v t] at [x₀] for every [t] in [[a, b]] ([differentiable_dependence]).
+
+    Given [ε], take [e = ε / (Q + 1)] with [Q = n (b - a) e^{n L (b - a)} e^{n K (b - a)}] and
+    the radius [r] the linearization gives for [e]; for [‖h‖ < r e^{-n L (b - a)}]
+    Differential/DependenceRemainder bounds the remainder by [e Q ‖h‖ ≤ ε ‖h‖]
+    ([dependence_remainder]). Linearity of [v ↦ Ψ v t] is Differential/VariationalEquation's,
+    and Differential/FDerivEuclid turns the norm form of the derivative into
+    [HasDerivativeAt].
+
+    Original; G. Teschl, *Ordinary Differential Equations and Dynamical Systems*, the author's
+    preliminary version of the AMS book (preface dated April 2012), section 2.4, Theorem 2.10
+    for [k = 1], in the initial value, pp. 46–47.
+
+    Contents:
+    1. The remainder is small
+    2. Differentiable dependence
+    3. Examples
+
+    Layer: Differential.
+
+    License: MIT (this repository's LICENSE). Original. *)
+
+From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
+From Quince.Hierarchy Require Import FinSets Operations Notations Orders Subsets Monoid Group Ring
+  OrderedRing OrderedField.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Dist.
+From Quince.Numbers Require Import Linarith.
+From Quince.Combinatorics Require Import ListSum FiniteSumRing.
+From Quince.Algebra Require Import Module FreeModule ModuleHom.
+From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm InnerProduct.
+From Quince.Analysis Require Import Exp Continuity Integral IntegralLinear ParamContinuity Primitive
+  Gronwall FrechetDerivative.
+From Quince.Topology Require Import Metric RealMetric CompactInterval CompactSubspace ContinuousMap
+  InnerNorm Hilbert.
+From Quince.Functional Require Import Normed NormedInstances ContinuousMaps.
+From Quince.Differential Require Import PicardMap PicardBounds PicardUnique PicardDependence
+  VariationalEquation DependenceRemainder FDeriv FDerivEuclid.
+
+Local Open Scope hierarchy_scope.
+
+Section DifferentiableDependence.
+
+  Context `{Funext} `{ExcludedMiddle} {n : nat} (a b : R) (hab : a ≤ b).
+
+  Local Notation V := (fvec (R := R) n).
+  Local Notation nV := (inner_norm (dot (n := n))).
+
+  Context (f : R -> V -> V) (cf : IsContinuousField f) (L : R) (L0 : 0 ≤ L)
+    (hL : forall t y z, a ≤ t -> t ≤ b -> nV (f t y - f t z) ≤ L * nV (y - z))
+    (A : R -> V -> V) (hA : forall t, IsModuleHom (A t)) (cA : IsContinuousField A)
+    (K : R) (K0 : 0 ≤ K) (hK : forall t v, a ≤ t -> t ≤ b -> nV (A t v) ≤ K * nV v)
+    (phi : V -> R -> V) (hphi : forall y, solves_ivp f a b y (phi y)) (x0 : V)
+    (Psi : V -> R -> V) (hPsi : forall v, solves_ivp A a b v (Psi v)).
+
+  Local Notation E := (exp (of_nat n * L * (b - a))).
+
+  (** * 1. The remainder is small *)
+
+  Context (hR : uniformly_linearized f A (phi x0) a b).
+
+  Local Notation E2 := (exp (of_nat n * K * (b - a))).
+
+  Theorem dependence_remainder (eps : R) (pe : 0 < eps)
+    : merely {d : R & prod (0 < d)
+        (forall h t, nV h < d -> a ≤ t -> t ≤ b
+         -> nV (phi (x0 + h) t - phi x0 t - Psi h t) ≤ eps * nV h)}.
+  Proof.
+    set (Q := of_nat n * (b - a) * E * E2).
+    assert (Q0 : 0 ≤ Q).
+    { refine (Rmult_le_pos _ _ (Rmult_le_pos _ _ (Rmult_le_pos _ _ (of_nat_nonneg n) _)
+                                  (Rlt_le_incl _ _ (exp_pos _))) (Rlt_le_incl _ _ (exp_pos _))).
+      linarith. }
+    pose proof (Rdiv_pos _ _ pe (ltac:(linarith) : 0 < Q + 1)) as pe'.
+    pose proof (hR (eps / (Q + 1)) pe') as hr. strip_truncations. destruct hr as [r [r0 hr]].
+    pose proof (exp_pos (- (of_nat n * L * (b - a)))) as pE.
+    refine (tr (r * exp (- (of_nat n * L * (b - a))); (Rmult_lt_0_compat _ _ r0 pE,
+                                                       fun h t hh t1 t2 => _))).
+    pose proof (exp_mult_opp (of_nat n * L * (b - a))) as eo.
+    assert (hh' : nV h * E ≤ r).
+    { pose proof (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ (exp_pos (of_nat n * L * (b - a))))
+                    (Rlt_le_incl _ _ hh)) as k.
+      assert (z : r * exp (- (of_nat n * L * (b - a))) * E = r * (E * exp (- (of_nat n * L * (b - a)))))
+        by ring_paths.
+      rewrite z, eo in k. linarith. }
+    pose proof (dep_remainder_le a b hab f cf L L0 hL A hA cA K K0 hK phi hphi x0 Psi hPsi
+                  _ r (Rlt_le_incl _ _ pe') hr h hh' t t1 t2) as k.
+    assert (q : of_nat n * K * (t - a) ≤ of_nat n * K * (b - a)).
+    { refine (Rmult_le_compat_l _ _ _ (Rmult_le_pos _ _ (of_nat_nonneg n) K0) _). linarith. }
+    set (B := eps / (Q + 1) * nV h).
+    assert (B0 : 0 ≤ B).
+    { exact (Rmult_le_pos _ _ (Rlt_le_incl _ _ pe') (inner_norm_nonneg dot h)). }
+    pose proof (Rmult_le_compat_l _ _ _
+                  (Rmult_le_pos _ _ B0
+                     (Rmult_le_pos _ _ (Rmult_le_pos _ _ (of_nat_nonneg n)
+                                          (ltac:(linarith) : 0 ≤ b - a))
+                        (Rlt_le_incl _ _ (exp_pos (of_nat n * L * (b - a))))))
+                  (exp_le _ _ q)) as k'.
+    assert (z1 : of_nat n * (eps / (Q + 1) * (nV h * E)) * (b - a)
+                   * exp (of_nat n * K * (t - a))
+                 = B * (of_nat n * (b - a) * E) * exp (of_nat n * K * (t - a)))
+      by (unfold B; ring_paths).
+    assert (z2 : B * (of_nat n * (b - a) * E) * E2 = eps / (Q + 1) * Q * nV h)
+      by (unfold B, Q; ring_paths).
+    assert (z3 : eps / (Q + 1) * Q = eps - eps / (Q + 1)).
+    { field_paths. exact (Rlt_Req_neq' _ (ltac:(linarith) : 0 < Q + 1)). }
+    rewrite z1 in k. rewrite z2, z3 in k'.
+    pose proof (Rmult_le_compat_r _ _ _ (inner_norm_nonneg dot h)
+                  (ltac:(linarith) : eps - eps / (Q + 1) ≤ eps)) as k''.
+    linarith.
+  Qed.
+
+  (** * 2. Differentiable dependence *)
+
+  (** Teschl's Theorem 2.10 for [k = 1], in the initial value. *)
+  Theorem differentiable_dependence (t : R) (t1 : a ≤ t) (t2 : t ≤ b)
+    : HasDerivativeAt (fun y => phi y t) x0 (fun h => Psi h t).
+  Proof.
+    pose proof (variational_hom a b hab A hA cA K K0 hK Psi hPsi t t1 t2) as hom.
+    apply fderiv_iff_deriv. refine (isboundedlinear_hom _, fun eps pe => _).
+    refine (Trunc_functor (-1) _ (dependence_remainder eps pe)). intros [d [d0 hd]].
+    exact (d; (d0, fun h hh => hd h t hh t1 t2)).
+  Qed.
+
+End DifferentiableDependence.
+
+(** * 3. Examples *)
+
+(** The zero field: [φ y t = y] and [Ψ v t = v], so [y ↦ φ y t] has the identity as its
+    derivative. *)
+Example differentiable_dependence_zero `{Funext} `{ExcludedMiddle} {n : nat} (t : R)
+  (t1 : 0 ≤ t) (t2 : t ≤ 1)
+  : HasDerivativeAt (fun y : fvec (R := R) n => y) 0 (fun h => h).
+Proof.
+  assert (m0 : (0 : fvec (R := R) n) - 0 = 0).
+  { apply path_forall. intro i. change (0 + - 0 = 0 :> R). ring_paths. }
+  pose proof (inner_norm_zero (V := fvec (R := R) n) dot) as n0.
+  refine (differentiable_dependence 0 1 (Rlt_le_incl _ _ Rlt_0_1) (fun _ _ => 0)
+            iscontinuousfield_zero 0 (Rle_refl 0) _ (fun _ _ => 0) (fun _ => ismodulehom_zero_map)
+            iscontinuousfield_zero 0 (Rle_refl 0) _ (fun y _ => y)
+            (fun y => variational_zero_const 0 1 y) 0 (fun v _ => v)
+            (fun v => variational_zero_const 0 1 v) _ t t1 t2).
+  - intros s y w _ _. rewrite m0, n0.
+    assert (q : 0 * inner_norm dot (y - w) = 0) by ring_paths. rewrite q. exact (Rle_refl 0).
+  - intros s v _ _. rewrite n0.
+    assert (q : 0 * inner_norm dot v = 0) by ring_paths. rewrite q. exact (Rle_refl 0).
+  - intros e pe. refine (tr (1; (Rlt_0_1, fun s u _ _ _ => _))). rewrite !m0, n0.
+    exact (Rmult_le_pos _ _ (Rlt_le_incl _ _ pe) (inner_norm_nonneg dot _)).
+Qed.
