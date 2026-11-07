@@ -3,8 +3,9 @@
     [A] is the integral over its part with [x₀ < 0] ([integral_half_interior]), which links
     [Differential/HalfChartIntegral], over that part, to [Differential/StokesHalfChart], over [A].
 
-    Original. Michor, *Topics in Differential Geometry* (2008), author's PDF, 10.11 (p. 129), takes
-    this as read.
+    Original. Michor, *Topics in Differential Geometry* (2008), author's PDF, 10.11 (p. 130),
+    integrates over [u(U)], a half-open set, where 10.7 (p. 128) speaks of an oriented integral on
+    an open subset of [Rᵐ]; that the two agree is not said there.
 
     Contents:
     1. The hyperplane is null

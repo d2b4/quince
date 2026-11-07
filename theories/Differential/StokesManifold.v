@@ -9,9 +9,12 @@
     formula carries no sign. For [n = 0] an atlas with positive Jacobians is the restriction noted
     in [BoundaryOrientation]: [[0, 1]] has none.
 
-    Original. Michor, *Topics in Differential Geometry* (2008), author's PDF, 10.11 (p. 129); Sjamaar,
-    *Manifolds and Differential Forms*, revised edition (2017), Theorem 9.9 and step 2 of its proof
-    (pp. 119-120).
+    Original. Michor, *Topics in Differential Geometry* (2008), author's PDF, 10.11 (pp. 129-130);
+    Sjamaar, *Manifolds and Differential Forms*, revised edition (2017), Theorem 9.9 and step 2 of
+    its proof (pp. 119-120). Michor's [M] is second countable and metrizable, with a class of
+    atlases; here [M] is Hausdorff with one oriented atlas with boundary ([HalfAtlas]), and the
+    boundary's orientation is the restricted atlas's, not shown independent of the atlas, as
+    [BoundaryOrientation] says.
 
     Contents:
     1. Integrals of forms that agree
@@ -358,7 +361,7 @@ Section StokesManifold.
 
   (** * 4. The theorem *)
 
-  (** Stokes's theorem, Michor's 10.11. *)
+  (** Stokes's theorem, Michor's 10.11, on one oriented atlas with boundary. *)
   Theorem stokes_manifold (w : hform) : StokesFor w.
   Proof.
     intros hw hs hc ho.

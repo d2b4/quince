@@ -37,10 +37,10 @@ none overstated, but three cited the wrong page or result.
 
 | Verdict | Files |
 | --- | --- |
-| matches | 82 |
-| differs, says so | 48 |
-| overstated, reworded | 24 |
-| wrong result or page | 14 |
+| matches | 84 |
+| differs, says so | 53 |
+| overstated, reworded | 25 |
+| wrong result or page | 15 |
 | source unread | 1 |
 
 ## Timing
@@ -224,3 +224,12 @@ time to get and read it.
 | `theories/Differential/HalfForm.v` | wrong result or page | the same; Sjamaar, *Manifolds and Differential Forms*, revised edition (2017), author's PDF, Theorem 9.9, p. 119 | the header's citations match; the docstring called `ω_α = (u_β ∘ u_α⁻¹)^* ω_β` Michor's, which is not in 10.3–10.8 (pp. 125–128), and a search of the text of pp. 110–128 did not find it; the attribution is dropped |
 | `theories/Differential/HalfBump.v` | differs, says so | the same, proof of 1.5, p. 4, rendered 2026-11-07, and 10.8, p. 128 | Michor's bump `f_{α,x}` of p. 4, here a plateau, as the header says, in a chart with boundary |
 | `theories/Differential/HalfPartition.v` | wrong result or page | the same, proof of 1.5, p. 5, rendered 2026-11-07; Sjamaar, *Manifolds and Differential Forms*, revised edition (2017), author's PDF, pp. 118 and 120, rendered 2026-11-07 | cited "proof of 1.5 (p. 4)" for "the same sum": Michor's `gₙ = h(fₙ) h(1/n - f₁) ⋯` are on p. 5 and are divided by their sum, unlike the sweep; and said a finite family on a compact set is "what Sjamaar uses", where his partition is locally finite and subordinate to the atlas (p. 118). Header and ledger row now say so |
+| `theories/Differential/HalfInterior.v` | matches | Michor, *Topics in Differential Geometry* (2008), author's PDF (preface April 2008), 10.8, p. 128, rendered 2026-11-07 (batch 19) | follows 10.8's interior points mapped to interior points; the bounds and integrability are the file's own, as the header says |
+| `theories/Differential/HalfChartIntegral.v` | differs, says so | the same, 10.3, p. 125, 10.7, pp. 127–128, and 10.11, pp. 129–130, rendered 2026-11-07 | `half_top` is Michor's `ω^α`, indexed from `0`; 10.3 and 10.7 are stated without boundary and 10.11 uses them through charts with boundary, which the header now names, with the integral taken over the interior |
+| `theories/Differential/HalfPartitionIntegral.v` | differs, says so | the same | the lemma's double sum for one atlas, through finite lists of bumps for Michor's partition of unity indexed by the atlas, now named in the header and ledger row, as in `PartitionIntegral` |
+| `theories/Differential/HalfIntegral.v` | differs, says so | the same | Michor's `∫_M ω` through every finite partition, on a manifold with boundary, where 10.3 and 10.7 are stated without one; now named in the header and ledger row |
+| `theories/Differential/HalfFormDeriv.v` | wrong result or page | the same, 10.11, pp. 129–130 | the header's citations match ("Clearly `dω` again has compact support", p. 129); the docstring of `half_d_transition` called `ω_α = u_αβ^* ω_β` Michor's, the claim dropped from `HalfForm` in batch 18; attribution dropped |
+| `theories/Differential/BoundaryForm.v` | matches | the same, Lemma 10.10 and 10.11, pp. 129–130 | `boundary_form` is Michor's `i^*ω`; the reading at `(0, t)` on `(0, v)` is his `fω\|∂U = i^*(fω) = ω₁ du² ∧ … ∧ duᵐ` of p. 130 |
+| `theories/Differential/StokesManifold.v` | differs, says so | the same, 10.11, pp. 129–130; Sjamaar, *Manifolds and Differential Forms*, revised edition (2017), author's PDF, Theorem 9.9, pp. 119–120, rendered 2026-11-07 | 10.11 on one oriented atlas with boundary on a Hausdorff space, for Michor's class of atlases on a second countable metrizable space, with the restricted atlas's boundary orientation; the header named the dimension-`1` restriction and now names these, as does the ledger row; cited p. 129 for a proof that runs to p. 130 |
+| `theories/Differential/StokesHalfReading.v` | differs, says so | the same | the one-chart step of both proofs, for a reading with extensions only near each point, named; Michor's "it suffices to show that for each α" is on p. 130, and the citation now says pp. 129–130 |
+| `theories/Differential/HalfNull.v` | overstated, reworded | Michor, *Topics in Differential Geometry* (2008), author's PDF (preface April 2008), 10.7, p. 128, and 10.11, p. 130 | said Michor "takes this as read"; he integrates over the half-open `u(U)` where 10.7 speaks of an open subset, and says nothing of the two agreeing; the header and ledger row now say that |

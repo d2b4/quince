@@ -9,7 +9,10 @@
 
     Original, the half-space case of [Differential/ChartIntegral], over [HalfInterior], [HalfForm]
     and [DiffeoIntegral]. Michor, *Topics in Differential Geometry* (2008), author's PDF, 10.3
-    (p. 125), the step through [|det d(u_α ∘ v_β⁻¹)|], and 10.7-10.8 (p. 128).
+    (p. 125), the step through [|det d(u_α ∘ v_β⁻¹)|], and 10.7-10.8 (p. 128). Michor states 10.3
+    and 10.7 for charts without boundary, and 10.11 (pp. 129-130) integrates through charts with
+    boundary without restating them; the integral here, over the chart's interior, is this
+    file's reading of that use.
 
     Contents:
     1. The integral through a chart

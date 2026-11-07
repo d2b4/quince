@@ -9,7 +9,11 @@
 
     Original, the half-space case of [Differential/PartitionIntegral] and [ChartSum], over
     [HalfChartIntegral] and [HalfBump]. Michor, *Topics in Differential Geometry* (2008), author's
-    PDF, 10.3 (p. 125), the double sum in the lemma there, and 10.7-10.8 (p. 128).
+    PDF, 10.3 (p. 125), the double sum in the lemma there, for one atlas, and 10.7-10.8 (p. 128).
+    Michor's [f_α] are a partition of unity indexed by the atlas with [supp(f_α) ⊂ U_α]; a
+    partition here is a finite list of bumps, a chart may repeat, and the sum is [1] only where
+    [w] is not [0]. Michor states 10.3 and 10.7 for charts without boundary; 10.11
+    (pp. 129-130) uses them through charts with boundary.
 
     Contents:
     1. Integrability

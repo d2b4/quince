@@ -6,7 +6,10 @@
     ([half_integral_plus]).
 
     Original, the half-space case of [Differential/ManifoldIntegral]. Michor, *Topics in
-    Differential Geometry* (2008), author's PDF, 10.3 (p. 125) and 10.7-10.8 (p. 128).
+    Differential Geometry* (2008), author's PDF, 10.3 (p. 125) and 10.7-10.8 (p. 128), through
+    every finite partition of [HalfPartitionIntegral] where Michor takes a partition of unity
+    indexed by the atlas. Michor states 10.3 and 10.7 for manifolds without boundary; 10.11
+    (pp. 129-130) uses [∫_M] on a manifold with boundary without restating it.
 
     Contents:
     1. A partition exists

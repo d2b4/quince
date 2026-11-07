@@ -317,7 +317,7 @@ Section HalfD.
       rewrite e. exact (hD z uz).
     Qed.
 
-    (** Michor's [ω_α = u_αβ^* ω_β] gives [d ω_α = u_αβ^* d ω_β]: near [y], the reading in [i] is the
+    (** [ω_α = u_αβ^* ω_β] gives [d ω_α = u_αβ^* d ω_β]: near [y], the reading in [i] is the
         pullback along an extension [G] of the transition of an extension of the reading in [j]. *)
     Theorem half_d_transition (y : vec) (hy : dom i j y) (J : matrix (R := R) n.+1 n.+1)
       (hJ : HasHalfJacobian (dom i j) (tau i j) y J) (v : Fin k.+1 -> vec)

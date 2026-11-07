@@ -7,7 +7,7 @@
 
     Original. Sjamaar, *Manifolds and Differential Forms*, revised edition (2017), Theorem 9.9, step
     2 (p. 120), third equality, and Michor, *Topics in Differential Geometry* (2008), author's PDF,
-    10.11 (p. 129), reduce to one chart; the second split here is what "smooth on a half-open set"
+    10.11 (pp. 129-130), reduce to one chart; the second split here is what "smooth on a half-open set"
     costs when it means a local restriction.
 
     Contents:
