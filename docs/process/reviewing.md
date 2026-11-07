@@ -19,6 +19,39 @@ fixed first.
 
 At most one batch in six is a review.
 
+## The audit
+
+By the owner's decision of 2026-11-07, relayed by another session, every
+review batch also audits one file against its source, to estimate the
+rate of errors the regular process leaves undetected. When reviews are
+held back (three or more open defects, or ten commits after an empty
+review), one file is still audited per five qualifying commits, in
+whichever batch comes next.
+
+- **Which file.** The candidates are the files under `theories/` that
+  cite a source and whose map section has had at least one `Review:`
+  commit. Sort their paths, read the batch's parent commit hash as a
+  hexadecimal number, and take the file at that number modulo the
+  count. Record the hash and the count.
+- **What is checked.** The file's main statements against the cited
+  source, read in the source, not recalled. An error is: a statement that
+  differs from its citation without naming the difference (the citation
+  check of [review-checklist.md](review-checklist.md)); a definition that
+  does not define what its name and docstring claim; a hypothesis that
+  cannot be satisfied; or a map row claiming more than the file proves.
+  Style and organisation are not errors here; the review covers them.
+- **What happens.** A small error is fixed in the batch; a larger one is
+  recorded as a known defect with its ID. Either way it is logged.
+- **The record.** One line per audit in
+  [audit-log.md](../sources/audit-log.md): date, hash and count, file,
+  source and locator read, verdict (no error, or the error's kind), and
+  whether the file had been through the citation sweep.
+- **The estimate.** The review's commit message gives the running
+  totals: audits `n`, errors `k`, the rate `k/n` with a 95% Wilson
+  interval, and the same for swept and unswept files apart. The auditor
+  is the same kind of session as the author, so the rate is a lower
+  bound.
+
 ## What one review covers
 
 One section of the [concept map](../concept-map.md): the one whose last
