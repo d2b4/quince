@@ -467,7 +467,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Analysis/IntegralPositive.v` | original over `Analysis/IntegralLinear`, `IntegralAdditive`; a continuous nonnegative function with integral zero vanishes |
 | `theories/Analysis/Gronwall.v` | original over `Analysis/Primitive`, `MeanValue`, `ImproperExp`; Teschl, *Ordinary Differential Equations and Dynamical Systems*, author's preliminary version, section 2.4, (2.37)–(2.38) with `γ = 0`, p. 43, the constant case of Lemma 2.7, p. 42 (rendered 2026-11-07), for `φ` continuous on `R` |
 | `theories/Complex/CIdentityDisc.v` | original over `Complex/CAnalytic`, `CPsIdentity`, `CSegment`; Beck 8.2.2 on a disc, by a finite chain of balls along a segment |
-| `theories/Complex/CMaxModulus.v` | original over `Analysis/IntegralPositive`, `Complex/CIntegralFormula`, `CIdentityDisc`; Beck 4.4.2 and 8.2.4 on a disc, without the logarithm |
+| `theories/Complex/CMaxModulus.v` | original over `Analysis/IntegralPositive`, `Complex/CIntegralFormula`, `CIdentityDisc`; Beck 4.4.2's first equation, for `f` and not its real and imaginary parts, and 8.2.4 on a disc with the maximum at the centre, without the logarithm |
 | `theories/Complex/CPolyBound.v` | original over `Algebra/PolyEval`, `PolyDegree`, `Analysis/ComplexSeries`; Beck 5.3.1, down the list of coefficients instead of by a limit |
 | `theories/Complex/CFta.v` | original over `Complex/CPolyBound`, `CDerivativeRational`, `CIntegralFormula`, `CCoefficient`; Beck 5.3.2, through `cauchy_estimate` at `k = 0` |
 | `theories/Complex/CSqrt.v` | original over `Analysis/Sqrt`, `ComplexModulus`; the explicit formula |

@@ -27,7 +27,7 @@
 | ProbTheory/RandomVariableLpR [5] | `theories/Measure/LpSpace.v` | 4680 | reproved [6] |
 | ProbTheory/RandomVariableLinf [7] | `theories/Measure/EssentialSup.v` | 2634 | reproved [8] |
 | ProbTheory/RandomVariableLinf [9] | `theories/Measure/LinfIntegrable.v` | 2634 | reproved (bounds carried by `ae`; the scaling law by dividing by `Rabs c`) |
-| ProbTheory/RandomVariableLinf (`LiRRV`, `LiRRV_eq`, `LiRRVq` and its operations and norm laws, lines 1000-1400 read) | `theories/Measure/LinfSpace.v` | 2634 | reproved (the kernel's `Colimits.Quotient`; the metric an `IsMetric` of section 12) |
+| ProbTheory/RandomVariableLinf (`LiRRV`, `LiRRV_eq`, `LiRRVq` and its operations and norm laws, lines 1000-1400 read; `LiRRVq` at lines 1424-1650 read in the audit of 2026-11-07) | `theories/Measure/LinfSpace.v` | 2634 | reproved (the kernel's `Colimits.Quotient`; the metric an `IsMetric` of section 12) |
 | ProbTheory/RandomVariableLpR (the finite sums inside `islp_Rbar_lim_telescope_abs`, lines 1860-1930 read) | `theories/Measure/LpSums.v` | 4680 | reproved [10] |
 | ProbTheory/RandomVariableLpR [11] | `theories/Measure/LpTelescope.v` | 4680 | reproved [12] |
 | ProbTheory/RandomVariableLpR [13] | `theories/Measure/LpComplete.v` | 4680 | reproved [14] |

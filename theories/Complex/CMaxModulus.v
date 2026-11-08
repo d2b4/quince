@@ -4,7 +4,11 @@
 
     Original. M. Beck, G. Marchesi, D. Pixton and L. Sabalka, A First Course in
     Complex Analysis, edition 1.6 (August 2025), Corollary 4.4.2 (pp. 71-72) and
-    Theorem 8.2.4 (p. 127), read in the authors' PDF on the rendered pages. Beck
+    Theorem 8.2.4 (p. 127), read in the authors' PDF on the rendered pages.
+    [mean_value_circle] is the first of Corollary 4.4.2's three equations, for
+    [f]; the two for its real and imaginary parts are not stated. Beck's 8.2.4 is
+    on a region and at any weak relative maximum; here the region is a disc and
+    the maximum is at its centre, the case Beck's proof reduces to. Beck
     treats [f a = 0] apart, then divides by [f a], takes a logarithm and cites Exercise
     8.4.35. Here, with [a = f c], the continuous function [|a|² - Re (conj a · f)] is
     nonnegative on each circle and has integral zero by the mean value, so it
@@ -78,7 +82,8 @@ Proof. unfold Ccircle, Ccircle'. apply path_C; cbn; ring_paths. Qed.
 Section MaxModulus.
   Context `{ExcludedMiddle}.
 
-  (** Beck, Corollary 4.4.2, with the factor [2π] on the right. *)
+  (** Beck, Corollary 4.4.2's equation for [f], with the factor [2π] on the right;
+      those for [Re f] and [Im f] are not stated. *)
   Theorem mean_value_circle (f f' : C -> C) (c : C) (R0 r : R) (hr : 0 < r) (hrR : r < R0)
     (hf : holomorphic_on (Cdisc c R0) f f')
     : C_has_integral (fun t => f (Ccircle c r t)) 0 (2 * pi) (C_of_R (2 * pi) * f c).

@@ -37,9 +37,9 @@ none overstated, but three cited the wrong page or result.
 
 | Verdict | Files |
 | --- | --- |
-| matches | 161 |
-| differs, says so | 108 |
-| overstated, reworded | 38 |
+| matches | 174 |
+| differs, says so | 111 |
+| overstated, reworded | 39 |
 | wrong result or page | 15 |
 | source unread | 4 |
 
@@ -250,6 +250,27 @@ edition 1.6, pp. 68, 71 and 123–124 (batch 30):
 - the same, p. 124, Example 8.1.11: the series of `1 / (z² + 1)` about
   `0` is `Σ (-1)ᵏ z²ᵏ`, with radius `1`; section 25, Cauchy's theorem for a
   disc (c).
+
+Beck, Marchesi, Pixton and Sabalka, *A First Course in Complex Analysis*, edition 1.6 (August 2025), authors' PDF, pp. 71–72, 85–86 and 126–127, and Geuvers, Wiedijk and Zwanenburg, "A Constructive Proof of the Fundamental Theorem of Algebra without using the Rationals", authors' preprint of the TYPES 2000 paper (16 pp.), pp. 7–13 (batch 31):
+
+- Beck, p. 126, Corollary 8.2.3: maps holomorphic on a region that agree
+  at `aₖ → w ∈ G`, `aₖ ≠ w`, are equal on `G`; section 25, Liouville (b).
+- the same, p. 127, Corollary 8.2.5: for `f` holomorphic on a bounded
+  region and continuous on its closure, `sup_G |f| = max_∂G |f|`;
+  section 25, Liouville (b).
+- the same, p. 127, Corollary 8.2.6: the minimum modulus theorem, `|f|`
+  has no weak relative minimum at `a` unless `f (a) = 0`; section 25,
+  Liouville (b).
+- the same, p. 127, Corollary 8.2.7: a nonconstant harmonic map on a
+  region has no weak relative maximum or minimum; section 25, Liouville (b).
+- the same, p. 86: every polynomial factors into linear terms `z - a`;
+  section 25, The fundamental theorem of algebra (a).
+- the same, p. 86, Example 5.3.3: `2x⁴ + 5x² + 3 = (x + i)(x - i)(√2 x +
+  √3 i)(√2 x - √3 i)`; section 25, The fundamental theorem of algebra (a).
+- GWZ, p. 12, Lemma 6 and Corollary 1: a polynomial of degree at most `n`
+  is apart from zero at one of any `n + 1` distinct points, so a
+  nonconstant one is apart from zero somewhere; section 25, The
+  fundamental theorem of algebra (b3).
 
 ## Files
 
@@ -581,3 +602,20 @@ edition 1.6, pp. 68, 71 and 123–124 (batch 30):
 | `theories/Complex/CCoefficient.v` | differs, says so | Beck, Marchesi, Pixton and Sabalka, edition 1.6, authors' PDF, Corollary 8.1.13, p. 124, rendered, and Tao, Math 246A Notes 3 (2016-10-02), the page's HTML, Corollary 29 | the header names the coefficient for the derivative and the bound on the circle; the derivative form is now row (c2) |
 | `theories/Complex/CAnalytic.v` | overstated, reworded | Beck, Marchesi, Pixton and Sabalka, edition 1.6, authors' PDF, Theorem 8.1.8, p. 123, rendered, and Tao, Math 246A Notes 3 (2016-10-02), the page's HTML, Corollary 20 | cited both; the statement is Tao's on a disc, where Beck's takes any simple closed path and gives one series on the whole disc. Header, ledger and map row (c) now say so; the rest is row (c2) |
 | `theories/Complex/CAnalyticDeriv.v` | matches | Beck, Marchesi, Pixton and Sabalka, edition 1.6, authors' PDF, Theorems 8.1.2 and 8.1.8, pp. 121 and 123, rendered | cites the two theorems as the steps of its proof, as the header says |
+| `theories/Complex/CPsIdentity.v` | matches | Beck, Marchesi, Pixton and Sabalka, *A First Course in Complex Analysis*, edition 1.6 (August 2025), authors' PDF, the proof of Theorem 8.2.1, p. 126, rendered, 2026-11-07 | cites the proof whose argument the file redoes one coefficient at a time, as the header says |
+| `theories/Complex/CLiouville.v` | matches | the same, Corollary 5.3.4, p. 86, rendered | the statement is Beck's; the proof through the coefficients, as the header says |
+| `theories/Analysis/IntegralPositive.v` | matches | none | cites no work |
+| `theories/Complex/CIdentityDisc.v` | differs, says so | the same, Theorem 8.2.2 and Corollary 8.2.3, pp. 126–127, rendered | the header names the disc for Beck's region; the points avoid the limit, as in Corollary 8.2.3, where 8.2.2 has distinct points; the region form is now row (b2) |
+| `theories/Complex/CMaxModulus.v` | overstated, reworded | the same, Corollary 4.4.2, pp. 71–72, and Theorem 8.2.4 and its proof, p. 127, rendered | cited Corollary 4.4.2 for the mean value, which the file has for `f` only, not for `Re f` and `Im f`, and named only "on a disc" for 8.2.4, whose maximum may be anywhere in a region. Header, docstring, ledger and map row (b) now say so; the rest is row (b2) |
+| `theories/Complex/CPolyBound.v` | matches | the same, Proposition 5.3.1, p. 85, rendered | both bounds for `\|z\| ≥ R`, with a positive `R` |
+| `theories/Complex/CFta.v` | matches | the same, Theorem 5.3.2, p. 85, rendered | a merely existing root of a polynomial with a nonzero coefficient past the constant at its degree |
+| `theories/Complex/CSqrt.v` | matches | none | cites no work |
+| `theories/Complex/COddRoot.v` | matches | none | cites no work |
+| `theories/Complex/CRoot.v` | matches | none | cites no work, and says GWZ's sources were not read |
+| `theories/Complex/KneserTop.v` | differs, says so | Geuvers, Wiedijk and Zwanenburg, "A Constructive Proof of the Fundamental Theorem of Algebra without using the Rationals", authors' preprint of the TYPES 2000 paper (16 pp.), Lemma 2 and its proof, p. 7, rendered, 2026-11-07 | the header names the exact maximum for theirs up to `ε` and an induction in place of the sequences `kⱼ`, `rⱼ`; `top_step` iterated gives their sequence, so no row is added |
+| `theories/Complex/KneserMain.v` | matches | the same, Lemma 3, p. 8, rendered | `kneser_main` is Lemma 3 at degree `n + 1` |
+| `theories/Complex/CPolySum.v` | matches | none | cites no work |
+| `theories/Complex/Kneser.v` | matches | the same, Lemma 4 and its proof, pp. 9–11, rendered | Lemma 4 with their `q = 1 - 3^(-2n²-n)` in the proof |
+| `theories/Algebra/PolyTranslate.v` | matches | none | cites no numbered result |
+| `theories/Complex/KneserSeq.v` | differs, says so | the same, the proof of Lemma 5, (3) and (4), p. 11, rendered | one step of the proof, the sequence and its limit, as the header says; Lemma 5 itself is `KneserFta`'s |
+| `theories/Complex/KneserFta.v` | matches | the same, Lemma 5, pp. 11–12, and Theorem 1 and its proof, pp. 12–13, rendered | `fta_monic` is Lemma 5 and `fta_nonconstant` Theorem 1, with `≠` for their apartness; the proof's differences are in the header |
