@@ -37,8 +37,8 @@ none overstated, but three cited the wrong page or result.
 
 | Verdict | Files |
 | --- | --- |
-| matches | 191 |
-| differs, says so | 131 |
+| matches | 208 |
+| differs, says so | 139 |
 | overstated, reworded | 42 |
 | wrong result or page | 15 |
 | source unread | 4 |
@@ -304,6 +304,25 @@ Axler, *Measure, Integration & Real Analysis*, GTM 282 (2020), author's PDF date
   (c1).
 - the notes, p. 87, the proof of Theorem 177 through Proposition 176:
   `‖σ_N f‖₂ ≤ ‖f‖₂`; section 26, Fourier series (b2).
+
+Axler, *Measure, Integration & Real Analysis*, GTM 282 (2020), author's PDF dated 12 June 2026, pp. 171, 205 and 363–376 (batch 34):
+
+- Axler, pp. 363–364, Example 11.48: the transforms of `χ_[b, c]` and of
+  `e^{−2π|x|}`, the latter `1 / (π (t² + 1))`; section 26, Fourier
+  transform (a2).
+- the same, p. 364, after 11.49, Exercise 8: a formula for the `n`th
+  derivative of `f̂`; section 26, Fourier transform (a3).
+- the same, p. 367, 11.56–11.58: the transform of `e^{−2πy|t|} e^{2πixt}`
+  is `y / (π ((t − x)² + y²))`; section 26, Fourier transform (a3).
+- the same, p. 374, after 11.76: if `f` and `f̂` are in `L¹ (R)`, `f`
+  agrees almost everywhere with a uniformly continuous function; and
+  Example 11.78, the transform of `P_y` is `e^{−2πy|x|}`; section 26,
+  Fourier transform (a4b).
+- the same, p. 375, 11.81: convolution on `L¹ (R)` is associative, by
+  injectivity of the transform; section 26, Fourier transform (a4b).
+- the same, p. 171, Exercise 14 (c): the extension can fail when the
+  target is only a normed space; and Exercise 13, the completion of a
+  normed space is a Banach space; section 26, Fourier transform (b2).
 
 ## Files
 
@@ -692,3 +711,28 @@ Axler, *Measure, Integration & Real Analysis*, GTM 282 (2020), author's PDF date
 | `theories/Fourier/CircleReflect.v` | differs, says so | Lebl, *Basic Analysis II*, version 6.3, the proof of Theorem 11.8.10, p. 202, rendered | the substitution of the proof, done there for Riemann integrals, as the header says |
 | `theories/Fourier/SquareWave.v` | matches | none | cites no work |
 | `theories/Fourier/QuotientBound.v` | matches | none | cites no work |
+| `theories/Measure/ComplexIntegral.v` | matches | none | cites no work |
+| `theories/Measure/MeasurableSqrt.v` | matches | none | cites no work |
+| `theories/Measure/L1Subsequence.v` | differs, says so | Axler, *Measure, Integration & Real Analysis*, GTM 282 (2020), author's PDF dated 12 June 2026, 7.23 and its proof, p. 205, rendered, 2026-11-07 | 7.23 at `p = 1`, as the header says; the rest is row (a1b) |
+| `theories/Fourier/Transform.v` | matches | the same, 11.47, 11.49 and 11.55, pp. 363–364 and 367, rendered | the definition, the bound and the three formulas as Axler's |
+| `theories/Fourier/TransformDecay.v` | matches | the same, 11.49 and its proof, p. 364, rendered | uniform continuity and the limit `0` as Axler's; the proof is not his, as the header says |
+| `theories/Measure/ComplexFubini.v` | matches | none | cites no work |
+| `theories/Fourier/Multiplication.v` | matches | Axler, 11.59, p. 367, rendered | Axler's statement |
+| `theories/Fourier/TransformDerivative.v` | differs, says so | the same, 11.50, p. 365, rendered | the derivative by real and imaginary parts, and its continuity in `Fourier/TransformDecay`, as the header says; the ledger row now says so too |
+| `theories/Fourier/Gaussian.v` | matches | the same, 11.51, p. 365, rendered | `e^{−πx²}` its own transform; the proof is not his, as the header says |
+| `theories/Measure/MeasurableTrig.v` | matches | none | cites no work |
+| `theories/Fourier/GaussKernel.v` | differs, says so | Axler, 11.76 and its proof, p. 374, rendered; Mathlib's `Analysis.Fourier.Inversion` | the identity in place of Axler's 11.77, with the Gaussian for his Poisson kernel, as the header says |
+| `theories/Fourier/GaussApprox.v` | matches | the same, 11.74, p. 373, rendered; Mathlib's `Analysis.Fourier.Inversion`, `tendsto_integral_gaussian_smul'` | the shape of Mathlib's, at a continuity point; 11.74 is named as another form |
+| `theories/Fourier/Inversion.v` | matches | the same, 11.76, p. 374, rendered; Mathlib's `Analysis.Fourier.Inversion`, `Integrable.fourierInv_fourier_eq` | Mathlib's statement at a continuity point; Axler's almost-everywhere form is named as `Fourier/InversionAE`'s |
+| `theories/Fourier/GaussL1.v` | differs, says so | Axler, *Measure, Integration & Real Analysis*, GTM 282 (2020), author's PDF dated 12 June 2026, 11.74 and its proof, p. 373, rendered | the argument of 11.74 at `p = 1`, the Gaussian for the Poisson kernel, as the header says; the rest is row (a4c) |
+| `theories/Fourier/InversionAE.v` | matches | the same, 11.76 and 11.80, pp. 374–375, rendered | both statements as Axler's; the Gaussian in his proof's place, as the header says |
+| `theories/Fourier/TranslatePairing.v` | differs, says so | the same, 11.74, p. 373, and the proof of 11.82, pp. 375–376, rendered | a step, the role of 11.74 at `p = 2`, as the header says |
+| `theories/Fourier/GaussPlane.v` | matches | none | cites no work |
+| `theories/Fourier/GaussL2.v` | differs, says so | Axler, 11.74, p. 373, and the proof of 11.82, pp. 375–376, rendered | a step, with the Gaussian and the pairing in place of the norm of the smoothing, as the header says |
+| `theories/Fourier/PlancherelDamped.v` | matches | none | cites no work |
+| `theories/Fourier/PlancherelLimit.v` | matches | none | cites no work |
+| `theories/Fourier/Plancherel.v` | matches | Axler, *Measure, Integration & Real Analysis*, GTM 282 (2020), author's PDF dated 12 June 2026, 11.82 and its proof, pp. 375–376, rendered | Axler's statement, with `f ∈ L²` as its two real parts; the proof is not his, as the header says |
+| `theories/Topology/IsometricExtension.v` | differs, says so | the same, Exercise 14 of section 6C, p. 171, text, and p. 376, rendered | an isometry of metric spaces where Axler's exercise extends a bounded linear map, as the header says; the rest is row (b3) |
+| `theories/Measure/L2Complex.v` | matches | none | cites no numbered result |
+| `theories/Measure/L2Truncate.v` | matches | Axler, after 11.86, p. 376, rendered | the truncations and the density Axler states there |
+| `theories/Fourier/PlancherelL2.v` | differs, says so | the same, 11.86, p. 376, rendered | the isometry and the agreement with `f̂`, not linearity, as the header says; the rest is row (b3) |
