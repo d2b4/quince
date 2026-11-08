@@ -13,8 +13,11 @@
 
     Original over RealGrid, as RealGrid's [open_sup_grid_piece] is in
     one dimension; Tao, *An Introduction to Measure Theory* (2011),
-    Exercise 1.7.19 (iv), for the statement, for the product of Borel
-    σ-algebras.
+    Exercise 1.7.19 (iv), p. 195 of the preliminary version, for one
+    inclusion: there the product of the Borel σ-algebras of [R^d] and
+    [R^d'] is the Borel σ-algebra; here every open set of [n] factors
+    [R] lies in the cylinder σ-algebra (the converse is
+    Measure/VecOpenSigma).
 
     Contents:
     1. Listing index vectors

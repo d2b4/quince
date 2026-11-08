@@ -16,7 +16,9 @@
 
     Original, following Tao, *An Introduction to Measure Theory* (AMS
     Graduate Studies in Mathematics 126, 2011; preliminary version),
-    Exercise 1.3.16, p. 66, for both forms of the statement.
+    Exercise 1.3.16, p. 66, for both forms of the statement, with [f]
+    Borel measurable where Tao's is Lebesgue measurable. Under
+    [Univalence], [ExcludedMiddle] and [HasTrChoice 0 nat].
 
     Contents:
     1. The determinant of an invertible matrix

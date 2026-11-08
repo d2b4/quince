@@ -18,8 +18,11 @@
     members ([semiring_cover_le]).
 
     Original, following Durrett, *Probability: Theory and Examples*
-    (5th edition, version of 11 January 2019), section 1.1, p. 3 (the
-    semialgebra) and Theorem 1.1.9, p. 5, read on the rendered page,
+    (5th edition, version of 11 January 2019), section 1.1, p. 3, whose
+    semialgebra asks that complements, not differences, be finite
+    disjoint unions of members (that a semialgebra holding [⊥] is a
+    semiring is not shown here), and Theorem 1.1.9, p. 5, for the
+    setting, read on the rendered page,
     and Mathlib's [MeasureTheory.IsSetSemiring] and
     [AddContent.IsSigmaSubadditive] (Apache-2.0, commit [56a00585]) for
     the statements; the proofs are written here.

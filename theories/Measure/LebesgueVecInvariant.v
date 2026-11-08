@@ -14,8 +14,11 @@
     by Measure/ChangeOfVariables and Measure/MeasureAgree.
 
     Original; Tao, *An Introduction to Measure Theory* (2011),
-    Exercise 1.2.21 (the case of a translation or a permutation matrix,
-    `|det T| = 1`) and Exercise 1.3.16, for the statements.
+    Exercises 1.2.20, p. 41, and 1.3.15, p. 66, of the preliminary
+    version, for translations, and Exercises 1.2.21, p. 41, and 1.3.16,
+    p. 66, at a permutation matrix or [x ↦ -x] ([|det T| = 1]), for the
+    statements; here on Borel sets, by preimages, and for real as well
+    as unsigned integrals.
 
     Contents:
     1. Reflection on [R]

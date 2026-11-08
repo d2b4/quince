@@ -16,9 +16,12 @@
     quantifies over and those the Borel sets quantify over have their
     values in different universes.
 
-    Original; Tao, *An Introduction to Measure Theory* (2011),
-    Example 1.7.13 (a product measure determined by boxes) and
-    Exercise 1.2.22, for the statement.
+    Original; Durrett, *Probability: Theory and Examples*, 5th edition
+    (version of 11 January 2019), the paragraph after Theorem 1.7.1,
+    p. 38, for the statement, there from the values on products of
+    Borel sets, here on closed boxes, by Theorem A.1.5, p. 457; Tao,
+    *An Introduction to Measure Theory* (2011, preliminary version),
+    Proposition 1.7.11, p. 197, the uniqueness for two factors.
 
     Contents:
     1. Boxes, a π-system

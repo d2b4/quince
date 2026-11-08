@@ -12,7 +12,9 @@
 
     Original; Axler, *Measure, Integration & Real Analysis* (GTM 282,
     2020, author's PDF dated 2026-06-12), the proof of 9.36,
-    pp. 272–273, for the two null sets.
+    pp. 272–273, for the two null sets; the second here is [nu]-null,
+    [nu{g < 0} = 0], read from the left side of 9.39, where Axler's is
+    [mu]-null. Under [Univalence] and [ExcludedMiddle].
 
     Contents:
     1. Powers and partial sums

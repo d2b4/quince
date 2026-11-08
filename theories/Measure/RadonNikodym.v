@@ -5,6 +5,7 @@
     and [h] with [(w mu)(B) = 0] and [nu(U) = ∫_U h d(w mu) + nu(U ∩ B)].
     Then [mu(B) = 0], since [w > 0], and [∫_U h d(w mu) = ∫_U w h dmu].
     So [nu = (w h) mu + nu(· ∩ B)], the first part absolutely continuous
+    (Measure/RadonNikodymUnique's [with_density_null])
     and the second singular with respect to [mu]. When [nu ≪ mu],
     [nu(U ∩ B) = 0], which is the Radon–Nikodym theorem: [nu] has a
     density against [mu]. Axler proves the σ-finite case by gluing the
@@ -15,7 +16,10 @@
     Original; Axler, *Measure, Integration & Real Analysis* (GTM 282,
     2020, author's PDF dated 2026-06-12), 9.28 and 9.32, pp. 268 and
     270, for the definitions, and 9.35–9.36, pp. 271–273, for the
-    statements, here for finite positive [nu].
+    statements, here for finite positive [nu]; of 9.35 the existence
+    only, and for σ-finite [mu], where Axler's [mu] is any measure
+    (uniqueness in Measure/RadonNikodymUnique). Under [Univalence] and
+    [ExcludedMiddle].
 
     Contents:
     1. Absolute continuity and singularity

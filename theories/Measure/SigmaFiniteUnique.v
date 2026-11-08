@@ -9,9 +9,9 @@
     restrictions ([emeasure_sup_restrict]). This is the argument of
     [ProductSigmaUnique.prod_measure_unique_sf] for any π-system.
 
-    Original; Tao, *An Introduction to Measure Theory* (2011),
-    Example 1.7.13, for the use: a measure on [R]ⁿ fixed by its values
-    on boxes.
+    Original; Durrett, *Probability: Theory and Examples*, 5th edition
+    (version of 11 January 2019), Theorem A.1.5, p. 457, for the
+    statement, with [C] generating the σ-algebra.
 
     Contents:
     1. Uniqueness

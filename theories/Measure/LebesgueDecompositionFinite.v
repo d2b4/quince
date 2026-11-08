@@ -12,7 +12,8 @@
 
     Original; Axler, *Measure, Integration & Real Analysis* (GTM 282,
     2020, author's PDF dated 2026-06-12), the proof of 9.36,
-    pp. 272–273, and 9.35 (the Lebesgue decomposition), p. 271, for the
+    pp. 272–273, and 9.35 (the Lebesgue decomposition), p. 271,
+    existence only (uniqueness in Measure/RadonNikodymUnique), for the
     statements; Rudin, *Real and Complex Analysis*, Theorem 6.10, from
     memory and not read, for keeping [{g ≥ 1}].
 

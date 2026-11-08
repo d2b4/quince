@@ -12,10 +12,13 @@
     over [R]ⁿ of the Riemann integral along the last side. Example: the
     indicator of a box in [R]¹ along [vec_snoc].
 
-    Original; Lebl, *Basic Analysis II*, version 6.3, Theorem 10.2.3
-    (Fubini version B) and the corollary after it, p. 106, for the
-    statement, which Lebl gives for the Riemann integral on rectangles;
-    here the integral over the box is the Lebesgue integral.
+    Original; Lebl, *Basic Analysis II*, version 6.3, Theorem 10.2.2
+    (Fubini version A), p. 104, at [m = 1], and one step of the
+    corollary after Theorem 10.2.3, p. 106, for the statement, which
+    Lebl gives for the Riemann integral on rectangles; here the
+    integrals over the box and over [R]ⁿ are Lebesgue integrals, only
+    the last side's is Riemann's, and [f] is continuous on all of
+    [R]ⁿ⁺¹ where Lebl's is integrable on the rectangle.
 
     Contents:
     1. Sections along the last coordinate
@@ -119,7 +122,7 @@ Section BoxContinuous.
       intro h. exact (p (fun i => h (inl i))).
   Qed.
 
-  (** Lebl's Theorem 10.2.3, one coordinate at a time: the integral over
+  (** Lebl's Theorem 10.2.2 at [m = 1]: the integral over
       a box in [R]ⁿ⁺¹ is the integral over [R]ⁿ of the Riemann integral
       along the last side. *)
   Theorem integral_box_continuous_S (n : nat) (f : (Fin n.+1 -> R) -> R) `{!IsContinuous f}

@@ -12,9 +12,12 @@
     measure without a separate proof.
 
     Original; Tao, *An Introduction to Measure Theory* (2011),
-    Exercise 1.2.22 (ii) and Example 1.7.13, for the statements:
-    Lebesgue measure on [R^(d+d')] is the product of those on [R^d] and
-    [R^d'], read here at [d' = 1] and on Borel sets.
+    Exercise 1.2.22 (ii), p. 41, and Example 1.7.13, p. 199, of the
+    preliminary version, for the construction: there Lebesgue measure
+    on [R^(d+d')] agrees with the product of those on [R^d] and [R^d']
+    on products of Lebesgue sets; here that product, at [d' = 1] on
+    Borel sets, defines [lebesgue_vec (S n)], and what is proved is
+    that it is a measure and gives a box the product of its sides.
 
     Contents:
     1. The unit mass on [Fin 0 -> R]

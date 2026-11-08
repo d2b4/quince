@@ -1,6 +1,8 @@
 (** Uniqueness of the Hahn–Kolmogorov extension. Let [μ₀] be a
-    pre-measure on an algebra of sets [A] that is σ-finite: an
-    increasing sequence [Xₖ] of members of finite [μ₀] covers [X]. Then
+    pre-measure on an algebra of sets [A] exhausted by an increasing
+    sequence [Xₖ] of members of finite [μ₀]. Tao's σ-finiteness asks
+    only a cover by such members, whose finite unions give an
+    increasing one; that step is not proved here. Then
     every measure [μ] on a σ-algebra holding [A] and agreeing with [μ₀]
     on [A] agrees with [hk_outer] on the σ-algebra [A] generates
     ([hk_unique_generated]).

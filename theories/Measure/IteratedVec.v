@@ -9,9 +9,11 @@
     integral of a constant over [R]¹.
 
     Original; Tao, *An Introduction to Measure Theory* (2011),
-    Example 1.7.13, for the statement: Lebesgue measure on [R^(d+d')]
-    is the product of those on [R^d] and [R^d'], so Tonelli's and
-    Fubini's theorems apply to it.
+    Theorem 1.7.15 (ii), p. 200, and Theorem 1.7.21, p. 204, of the
+    preliminary version, for the statements, at [X = R]ⁿ and [Y = R]
+    with their Borel σ-algebras, for real functions and one order, the
+    last coordinate inside; Tao's Fubini is for complete factors and
+    complex functions. Example 1.7.13, p. 199, for [λⁿ⁺¹] the product.
 
     Contents:
     1. Non-negative maps

@@ -14,8 +14,12 @@
     Example: a switch of a coordinate with itself is the identity.
 
     Original; Tao, *An Introduction to Measure Theory* (2011, preliminary
-    version), Exercise 1.2.21, p. 41, for the statement, and Exercise
-    1.1.11, for the route through elementary matrices.
+    version), Exercise 1.2.21, p. 41, for an invertible [A] and a Borel
+    [E] only: Tao's [T] is any linear map, possibly singular, his [E]
+    Lebesgue measurable, and he shows [T(E)] measurable, which no
+    theorem here states. Exercise 1.1.11 (3), p. 12, for the route
+    through elementary matrices. Under [Univalence], [ExcludedMiddle] and
+    [HasTrChoice 0 nat].
 
     Contents:
     1. Permutations and switches

@@ -364,6 +364,9 @@ maintain status columns. Pitfalls met while proving are in
   `Probability/DensityIntegrable` (batch 28, 2026-11-07). `Measure/LpComplete`
   cites its Theorem 6.6 the same way (audit of 2026-11-07); its statement is
   checked against Axler 7.20 instead, so there Folland may simply be dropped.
+  `Measure/IndicatorReal` cites its sections 2.1 and 2.2 for elementary
+  facts about indicators, also marked source unread (batch 43 of the sweep,
+  2026-11-07); Axler (2020), section 3A, may replace it.
 - 2026-11-07: map row Characteristic functions (c4) of section 22 cites
   Billingsley, *Probability and Measure*, section 26, from memory. Read
   it (with the edition and the theorem's number and page), or drop it:
@@ -374,3 +377,8 @@ maintain status columns. Pitfalls met while proving are in
   laws, relayed from a Coq-HoTT comment; UniMath does not name him. Read Kelly, "On MacLane's conditions
   for coherence of natural associativities, commutativities, etc." (J.
   Algebra 1, 1964) and cite its result and page, or drop the credit.
+- 2026-11-07: `Measure/LebesgueDecompositionFinite`'s header cites Rudin,
+  *Real and Complex Analysis*, Theorem 6.10, "from memory and not read",
+  for keeping `{g ≥ 1}` in the decomposition; the citation sweep (batch 43)
+  could not read it. Read the theorem, with edition and page, and fix the
+  header, or drop the citation: Axler's proof of 9.36 already covers it.

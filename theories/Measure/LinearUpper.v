@@ -15,8 +15,12 @@
     Universes). Example: the last row of [U] applied to [(y, t)].
 
     Original; Tao, *An Introduction to Measure Theory* (2011, preliminary
-    version), Exercise 1.2.21, p. 41, for the statement, and Exercise
-    1.1.11, for the route through elementary matrices.
+    version), Exercise 1.2.21, p. 41, for an upper triangular [U] with a
+    nonzero diagonal and a Borel [E] only, in preimage form: Tao's [T] is
+    any linear map and his [E] Lebesgue measurable. Exercise 1.1.11 (3),
+    p. 12, suggests the route through elementary matrices that
+    Measure/LinearElementary takes; the induction on boxes here is not
+    Tao's. Under [Univalence], [ExcludedMiddle] and [HasTrChoice 0 nat].
 
     Contents:
     1. Upper triangular matrices on [(y, t)]

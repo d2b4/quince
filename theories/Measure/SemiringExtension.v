@@ -12,11 +12,19 @@
 
     Original, following Durrett, *Probability: Theory and Examples*
     (5th edition, version of 11 January 2019), Theorem 1.1.9, p. 5,
-    read on the rendered page, and Mathlib's
+    read on the rendered page. Durrett's is for a semialgebra and asks
+    of [μ] only finite additivity and subadditivity over countable
+    disjoint unions, from which appendix A.1, p. 456, proves countable
+    additivity; here [μ₀] is a pre-measure, countably additive, and only
+    the extension to the generated σ-algebra is proved, not its
+    uniqueness on the algebra of finite disjoint unions or, for a
+    σ-finite [μ₀], on the σ-algebra. Mathlib's
     [AddContent.isCaratheodory_inducedOuterMeasure_of_mem],
     [AddContent.inducedOuterMeasure_eq] and
     [AddContent.measureCaratheodory] (Apache-2.0, commit [56a00585])
-    for the statements; the proofs are written here, through
+    for the statements, which take a finitely additive content where
+    [μ₀] here is countably additive, since the pieces of a difference
+    form a sequence; the proofs are written here, through
     [HahnKolmogorov]'s covers. Countable choice ([HasTrChoice 0 nat])
     enters through [hk_outer]'s countable subadditivity.
 

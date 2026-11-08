@@ -18,10 +18,13 @@
       at most [μ₀ Fₙ] ([premeasure_sigma_subadditive]).
 
     Original, following Durrett, *Probability: Theory and Examples*
-    (5th edition, version of 11 January 2019), Lemma 1.1.10, p. 5, read
-    on the rendered page, and appendix A.1, pp. 455–456, which go
-    through the algebra of finite disjoint unions of members; here the
-    pieces stay sequences of members. Countable choice
+    (5th edition, version of 11 January 2019), Lemma 1.1.10 (b), p. 5,
+    read on the rendered page, which bounds a set of the algebra of
+    finite disjoint unions by finitely many covering sets, assuming only
+    finite additivity; here countably many members, assuming countable
+    additivity. [premeasure_disjoint_esum_le] is the inequality of
+    appendix A.1, p. 456, proved there on that algebra; here the pieces
+    stay sequences of members. Countable choice
     ([HasTrChoice 0 nat]) picks the splits.
 
     Contents:

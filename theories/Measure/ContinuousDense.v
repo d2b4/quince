@@ -11,8 +11,9 @@
     Original, following Axler, *Measure, Integration & Real Analysis*
     (Springer GTM 282, 2020; author's PDF dated 12 June 2026), 3.48
     (p. 98), for [p = 1], and Exercise 7A.19 (p. 201), for [0 < p < ∞],
-    read on the rendered pages; [Lᵖ] of an interval as the [f] in
-    [Lᵖ (R)] zero off it.
+    read on the rendered pages, here for real [f] and [g] where Axler's
+    [g] may be complex. The interval form is not Axler's: [Lᵖ] of an
+    interval is read as the [f] in [Lᵖ (R)] zero off it.
 
     Contents:
     1. Clipping and reach
@@ -155,8 +156,9 @@ Section Dense.
     exact (w; ((pw, iv), nv)).
   Qed.
 
-  (** Axler's 3.48 and Exercise 7A.19: for [0 < p < ∞], a continuous
-      function zero off a bounded set lies within [ε] of [f] in [Lᵖ]. *)
+  (** Axler's 3.48 and Exercise 7A.19, for real functions: for
+      [0 < p < ∞], a continuous function zero off a bounded set lies
+      within [ε] of [f] in [Lᵖ]. *)
   Theorem continuous_dense_lp (p : R) (hp : 0 < p) (f : R -> R) `{!IsLp lebesgue p f}
     (eps : R) (he : 0 < eps)
     : merely {g : R -> R & ((forall x, continuity_pt g x)

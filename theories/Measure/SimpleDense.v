@@ -12,8 +12,9 @@
 
     Original, following Axler, *Measure, Integration & Real Analysis*
     (Springer GTM 282, 2020; author's PDF dated 12 June 2026), 3.44
-    (p. 96) and Exercise 7A.17 (p. 200), which allows [p = ∞] as well,
-    read on the rendered pages.
+    (p. 96) and Exercise 7A.17 (p. 200), which allows [p = ∞] and
+    complex-valued [f] as well, read on the rendered pages; here [f] is
+    real.
 
     Contents:
     1. Real approximants
@@ -177,7 +178,7 @@ Section Dense.
     cbv beta in e. rewrite (power_nonpos_base 0 (/ p) (Rle_refl 0)) in e. exact e.
   Qed.
 
-  (** Axler's Exercise 7A.17, for [0 < p < ∞]: a difference of two
+  (** Axler's Exercise 7A.17, for real [f] and [0 < p < ∞]: a difference of two
       simple functions in [Lᵖ] lies within [ε] of [f]. *)
   Corollary simple_dense_lp (p : R) (hp : 0 < p) (f : X -> R) `{!IsLp mu p f} (eps : R)
     (he : 0 < eps)

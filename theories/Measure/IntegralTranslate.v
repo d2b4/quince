@@ -14,8 +14,10 @@
 
     Original, following Axler, *Measure, Integration & Real Analysis*
     (Springer GTM 282, 2020; author's PDF dated 12 June 2026), 2.7
-    (p. 16), Exercise 2A.2 (p. 23), and Exercises 2B.7 (p. 38) and
-    3A.15(a) (p. 86), these two read in the extracted text.
+    (p. 16), Exercise 2A.2 (p. 23), and Exercise 2B.7 (p. 38), read in
+    the extracted text, and Exercise 3A.15(a) (p. 86), read on the
+    rendered page, whose [f] takes values in [[-∞, ∞]] and has an
+    integral, possibly infinite; here [g] is real and measurable.
 
     Contents:
     1. Lebesgue measure and the integral

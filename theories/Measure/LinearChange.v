@@ -11,8 +11,8 @@
     LinearElementary for an invertible one.
 
     Original; Tao, *An Introduction to Measure Theory* (2011),
-    Exercises 1.2.21 and 1.3.16, for the statements toward which these
-    lemmas build.
+    Exercises 1.2.21, p. 41, and 1.3.16, p. 66, for the statements toward
+    which these lemmas build. The last two take [HasTrChoice 0 nat] too.
 
     Contents:
     1. Measurability on [Fin n -> R]

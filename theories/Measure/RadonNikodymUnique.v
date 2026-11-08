@@ -17,9 +17,13 @@
     everywhere.
 
     Original; Axler, *Measure, Integration & Real Analysis* (GTM 282,
-    2020, author's PDF dated 2026-06-12), 9.34 and the uniqueness in
-    9.35, pp. 270–271, here for finite positive [nu]. The uniqueness of
-    the density is not stated in Axler's 9.36.
+    2020, author's PDF dated 2026-06-12), the uniqueness in 9.35, p. 271,
+    here for finite positive [nu] and only among decompositions whose
+    absolutely continuous part has a density; and the uniqueness of the
+    density that Axler states without proof after 9.36, p. 274, here
+    for non-negative densities and without σ-finiteness. Axler's 9.34,
+    p. 270, is replaced, not proved. Under [Univalence] and
+    [ExcludedMiddle].
 
     Contents:
     1. Densities on null sets and integrability
