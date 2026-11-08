@@ -8,7 +8,11 @@
     u₁], [u₂ = u₀ + s], [u₂ = u₁ + t] with reference [u₃] ([drep_eq]).
     The reference of [A ∧ B] is the sum of those of [A] and [B], that of
     [A ∨ B] their product, and under [∃] the parameter [x₀] becomes a
-    variable (Lemma 3.3). The bound [n ≤ 8|A|] of Lemma 3.3 is not kept.
+    variable (Lemma 3.3). The bound [n ≤ 8|A|] of Lemma 3.3 is not
+    kept, nor are the interval of Definition 3.2's item (2) and the
+    parameter [a] of Lemma 3.3: the odd and even variables of
+    [DioElem] need no interval. Satisfiability is the truncated
+    [hexists] in [drep], [df_elem] and [drel_elem].
 
     Original, following Larchey-Wendling and Forster, "Hilbert's tenth
     problem in Coq (extended version)", LMCS 18:1 (2022), arXiv

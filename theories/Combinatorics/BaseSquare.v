@@ -5,8 +5,9 @@
       ([base_val_split]);
     - [digit_trunc N d] keeps the first [N] digits of [d] and clears the
       rest ([base_val_trunc]);
-    - if [d] has digits [0] or [1] and [x = base_val r d N], then [x² =
-      Σ_p (Dₚ + 2Eₚ) rᵖ] with [D = digit_diag N d], which holds [dᵢ] at
+    - if [d] has digits [0] or [1], is [0] from [N] on, and [x =
+      base_val r d N], then [x² = Σ_p (Dₚ + 2Eₚ) rᵖ] with
+      [D = digit_diag N d], which holds [dᵢ] at
       the place [2i] and [0] at the odd places, and every [Eₚ ≤ N]
       ([base_val_sq]). With [2N + 1 < r] these are the base-[r] digits
       of [x²], and in base [2ᵏ] masking by [1 + r + ⋯] keeps [D]

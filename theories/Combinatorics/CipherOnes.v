@@ -3,17 +3,20 @@
     them through [u²]: with [w] the number whose [2ⁿ⁺¹ + 1] digits are
     all [1],
     - [1 + (r − 1)w = r^(2ⁿ⁺¹ + 1)] ([all_ones_eq]);
-    - [u² & w = u′] and [u² = u′ + (u² & 2w)] ([cipher_one_sq_meet]);
+    - [u² & w = u′] and [u² = u′ + (u² & 2w)], for [r = 2ᵏ] with
+      [k ≥ 2] ([cipher_one_sq_meet]);
     - [r² + u′ = u + r^(2ⁿ⁺¹)] ([cipher_one_shift]);
     - [r⁴] divides [u′] ([cipher_one'_div]).
-    The digits of [u²] are [1] at the places [2ⁱ⁺¹] (the diagonal
-    terms) and [2] or [0] elsewhere (the cross terms [2r^(2ⁱ+2ʲ)]), so
-    [& w] keeps the first and [& 2w] the second ([cipher_one_sq]).
+    The digits of [u²] are [εₚ + 2Eₚ], with [εₚ] the digit of [u′] (the
+    diagonal terms, at the places [2ⁱ⁺¹]) and [Eₚ < 2] (the cross terms
+    [2r^(2ⁱ+2ʲ)], which [cipher_one_sq] does not name), so [& w] keeps
+    the first and [& 2w] the second.
 
     Original, following Larchey-Wendling and Forster, "Hilbert's tenth
     problem in Coq (extended version)", LMCS 18:1 (2022), arXiv
     2003.04604v5, section 5.2, p. 35:16: [u] and [u′] are "obtained by
-    masking [u²] with [w] and [2w]". The system of equations is the one
+    masking [u²] with [w = Σ_{i=0}^{2ⁿ⁺¹} rⁱ] and [2w]". The system of
+    equations is the one
     in the authors' Coq library of undecidability (MPL-2.0, commit
     11c41e06, [theories/H10/Matija/cipher.v], [seqs_of_ones_dio]), read
     for its statement only; the proofs here are written fresh, with the

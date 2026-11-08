@@ -43,9 +43,9 @@ none overstated, but one cited the wrong page and one the wrong section.
 
 | Verdict | Files |
 | --- | --- |
-| matches | 607 |
-| differs, says so | 391 |
-| overstated, reworded | 138 |
+| matches | 609 |
+| differs, says so | 396 |
+| overstated, reworded | 139 |
 | wrong result or page | 96 |
 | source unread | 6 |
 
@@ -799,6 +799,8 @@ recurrences", MIT, 1996-10-09 (batch 54):
 - The same, Appendix C, p. 35:38: any power of 2 greater than `2^(2q+1)` serves as the base; section 19, Incompleteness and ordinal analysis (e4d3c).
 - The same, Appendix C, p. 35:39: `&` commutes with the digit by digit OR, and OR is `+` when the binary digits do not overlap; section 19, Incompleteness and ordinal analysis (e4d3a).
 - The same, Appendix C, p. 35:40: with Matiyasevich's `r = 2^(2q)` the digit `bᵢcⱼ + bⱼcᵢ = 2^(2q+1) − 2^(q+2) + 2` overflows for `q > 1` when all four are `2^q − 1`; section 19, Incompleteness and ordinal analysis (e4d3c).
+- Larchey-Wendling and Forster, arXiv 2003.04604v5, note 10, p. 35:11: the constraint `u = v` is redundant, replaced by `z = 0` and `u = z + v` for a fresh `z`; section 19, Incompleteness and ordinal analysis (e4d4a).
+- The same, note 11, p. 35:11: proving Theorem 3.1 directly renames existential variables and can blow up the number of constraints exponentially; section 19, Incompleteness and ordinal analysis (e4d4a).
 
 ## Files
 
@@ -2042,3 +2044,11 @@ recurrences", MIT, 1996-10-09 (batch 54):
 | `theories/Combinatorics/SparseCipher.v` | overstated, reworded | the same, Appendix C, (C.1)-(C.3), pp. 35:38-35:40, text | header said `cipher_mul_digits` gives the cross terms at `2ⁱ + 2ʲ`, which it does not state; "shows" now "states"; only (C.3) reformulates Matiyasevich's (40); remainder row (e4d3c1) |
 | `theories/Combinatorics/CipherMask.v` | differs, says so | the same, (C.3), p. 35:39, text; `q ≥ 1`, p. 35:38, rendered | `cipher_mask_iff`'s bounds `aᵢ + aⱼ < r`, `bᵢcⱼ + bⱼcᵢ < r` now named in the header and note 323 |
 | `theories/Combinatorics/DigitShift.v` | matches | none | cites no numbered result |
+| `theories/Combinatorics/CipherOnes.v` | overstated, reworded | Larchey-Wendling and Forster, arXiv 2003.04604v5, section 5.2, p. 35:16, rendered; their Coq library, `theories/H10/Matija/cipher.v` at `11c41e06`, `seqs_of_ones_dio`, statement, 2026-11-08 | the header gave `u²`'s digits as `1` at `2ⁱ⁺¹`, where `cipher_one_sq` states only `εₚ + 2Eₚ` with `Eₚ < 2`; `k ≥ 2` named; the quotation's `w` restored |
+| `theories/Combinatorics/BaseSquare.v` | matches | the same library, `const_1_cs`, statement | cites no numbered result; the hypothesis `hz` of `base_val_sq` now named |
+| `theories/Combinatorics/CipherOnesUnique.v` | differs, says so | the same library, `seqs_of_ones_dio`, `const_1_cs`, statements; p. 35:16, rendered | the equation for `u₂` not needed, and fresh proof over digit families, named |
+| `theories/Logic/DioCipher.v` | differs, says so | the same; p. 35:16, rendered | the library's `u²` equation and `0 < n` not needed, `r − 1` avoided, named; the quotation's `w` restored |
+| `theories/Logic/DioElem.v` | differs, says so | Larchey-Wendling and Forster, arXiv 2003.04604v5, section 3, p. 35:11, text | odd and even variables for the source's intervals, named |
+| `theories/Logic/DioElemNormal.v` | differs, says so | the same, Theorem 3.1, Definition 3.2, Lemma 3.3, pp. 35:11-35:12, text | the bound `n ≤ 8\|A\|` named already; Definition 3.2's item (2), Lemma 3.3's `a` and the truncated `∃` now named in the header and note 82; remainder row (e4d4a1) |
+| `theories/Combinatorics/CipherCode.v` | differs, says so | the library's `Code_dio`, `Const_dio`, `is_cipher_of`, statements; p. 35:16, text | `a ≲ (2^q − 1)u` as `a = a & (2^q − 1)u`, named; no `l = 0` split |
+| `theories/Logic/DioCipherCode.v` | matches | the library's `Code_dio`, `Code_mult`, statements; p. 35:16, text | statements only |

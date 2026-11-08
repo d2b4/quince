@@ -14,7 +14,8 @@
     Original, following Larchey-Wendling and Forster, "Hilbert's tenth
     problem in Coq (extended version)", LMCS 18:1 (2022), arXiv
     2003.04604v5, section 5.2, p. 35:16, where [u] and [u′] are
-    "obtained by masking [u²] with [w] and [2w]", and the statement of
+    "obtained by masking [u²] with [w = Σ_{i=0}^{2ⁿ⁺¹} rⁱ] and [2w]",
+    and the statement of
     [seqs_of_ones_dio] in the authors' Coq library of undecidability
     (MPL-2.0, commit 11c41e06, [theories/H10/Matija/cipher.v]), read
     for its statement only. The library's system also has [u² = u′ +
