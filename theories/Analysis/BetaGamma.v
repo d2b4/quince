@@ -14,7 +14,8 @@
     M. Butler, Holt, Rinehart and Winston, 1964), eq. (2.13), p. 19,
     proved there the same way, with the log-convexity from Theorem 1.9,
     p. 10; P. Flajolet and R. Sedgewick, Analytic Combinatorics (2009),
-    Note B.10, p. 747, state it without proof.
+    Note B.10, p. 747, state it for complex [p, q] with positive real
+    parts, without proof; here [x] and [y] are real.
 
     Contents:
     1. The integrand as one exponential

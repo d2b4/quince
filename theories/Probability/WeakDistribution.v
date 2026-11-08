@@ -15,7 +15,9 @@
     Hölzl and Serafin, A formally verified proof of the central limit
     theorem, arXiv 1405.7012v3, section 4.1 (pages 24 and 25), the
     Portmanteau theorem's condition 3 giving condition 1, for the
-    statement.
+    statement: one direction of the theorem's equivalence. Their proof
+    of this direction, approximating the indicator by continuous
+    functions, is sketched on page 26.
 
     Contents:
     1. Ramps against the distribution function

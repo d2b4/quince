@@ -12,7 +12,8 @@
     Original; the statement is Flajolet and Sedgewick, Analytic
     Combinatorics (Cambridge, 2009; the book site's PDF dated
     2008/10/3), appendix B.3, p. 744, equation (11), proved there
-    "through integration by parts".
+    "through integration by parts". They take complex [s]; here [s]
+    is real and positive.
 
     Contents:
     1. One step by parts

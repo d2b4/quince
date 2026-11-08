@@ -9,11 +9,13 @@
     a function to which the uniqueness applies.
 
     Original. The statement is E. Artin, The Gamma Function (transl.
-    M. Butler, 1964), Theorem 2.1, p. 14, whose preface (p. vi) credits
+    M. Butler, 1964), Theorem 2.1, p. 14, with the conclusion on
+    [(0, ∞)] only: Artin's [f] equals [Γ] wherever [f] is defined,
+    negative non-integers included. His preface (p. vi) credits
     the method to H. Bohr and J. Mollerup, Laerebog i matematisk
     Analyse III (Copenhagen, 1922), pp. 149–164; J. A. Gubner, "The
     Gamma Function and Stirling's Formula" (notes, 2021), section 2,
-    proves it the same way.
+    states it on [(0, ∞)], as here, and proves it the same way.
 
     Contents:
     1. The logarithm of a log-convex function

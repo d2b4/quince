@@ -11,7 +11,9 @@
     Original, following Ross, Fundamentals of Stein's method,
     Probability Surveys 8 (2011), arXiv 1109.1880v1, Theorem 3.1
     (page 10), which states the reduction for the Wasserstein distance;
-    here it is for one test function [h].
+    here it is for one test function [h], bounded as well as with a
+    bounded derivative, and the bounds on [g] are SteinSolution's, not
+    Ross's class [‖f‖, ‖f''‖ ≤ 2], [‖f'‖ ≤ √(2/π)].
 
     Contents:
     1. From the step to the bound

@@ -13,6 +13,7 @@
     (transl. M. Butler, Holt, Rinehart and Winston, 1964), p. 18, who
     integrates [(1 - t)^(x+y-1) (t / (1 - t))ˣ] by parts once; the two
     identities here are this file's own arrangement of that step.
+    [B (1, y) = 1 / y] is Artin's, p. 19.
 
     Contents:
     1. The primitive by parts

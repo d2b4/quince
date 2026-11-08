@@ -1,10 +1,11 @@
 (** Ramps between rays. For [a < b], [ramp a b] is the continuous
     function that is [1] up to [a], [0] from [b] on, and linear between:
     [ramp a b x = clamp 0 1 ((b - x) / (b - a))]. It lies between the
-    indicators of the rays [(-∞, a]] and [(-∞, b]], so its expectation
-    under a probability measure on the Borel reals lies between the
-    distribution function at [a] and at [b]. WeakDistribution uses
-    ramps as continuous test functions in place of the indicators.
+    indicators of the rays [(-∞, a]] and [(-∞, b]]. WeakDistribution
+    proves from this that its expectation under a probability measure
+    on the Borel reals lies between the distribution function at [a]
+    and at [b], and uses ramps as continuous test functions in place of
+    the indicators.
 
     A ramp is continuous because [clamp] is ([continuity_pt_clamp]).
 

@@ -15,7 +15,10 @@
     (preface, p. vi) to Bohr and Mollerup (1922); J. A. Gubner, "The
     Gamma Function and Stirling's Formula" (notes, 2021), section 2,
     is a second source. Here in logarithms, with the squeeze an
-    interval of width [1 / N] instead of a limit.
+    interval of width [1 / N] instead of a limit. The upper bound is
+    Artin's; his lower bound uses the chord at [n - 1], and the one
+    here the chord on [[N + x, N + x + 1]]. Artin's limit, Gauss's
+    formula (2.7), p. 15, is not proved here.
 
     Contents:
     1. The two bounds at [N + x]

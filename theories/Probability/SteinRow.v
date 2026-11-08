@@ -7,8 +7,10 @@
     [E [Xᵢ (g (Wᵢ + Xᵢ) - g (Wᵢ) - g' (Wᵢ) Xᵢ)]] plus
     [E Xᵢ² (E g' (Wᵢ) - E g' (W))], since [E [Xᵢ g (Wᵢ)] = 0] and
     [E [Xᵢ² g' (Wᵢ)] = E Xᵢ² E g' (Wᵢ)]; so it is at most [E D + E Xᵢ² B₂ E |Xᵢ|]
-    for any integrable [D] dominating the remainder at every [Wᵢ]
-    ([stein_row_term]). Summing over [i],
+    for any integrable [D] that dominates the remainder with any real
+    [w] in place of [Wᵢ] ([stein_row_term]). The row is given as a whole
+    sequence [X], independent with means [0], of which the first [n]
+    terms are summed. Summing over [i],
     [|Σ E Xᵢ² E g' (W) - E [W g (W)]|] is at most the sum of the terms'
     bounds ([stein_row_sum]); SteinTransfer turns that into a bound on
     [|E h (W) - c|].
@@ -16,10 +18,15 @@
     CentralLimit (the third-moment bound) and LindebergBound (the
     Lindeberg condition) are instances, differing in [D].
 
-    Original, following Ross, Fundamentals of Stein's method,
-    Probability Surveys 8 (2011), arXiv 1109.1880v1, Lemma 3.3 and the
-    proof of Lemma 3.4 (pages 10 and 11), for the leave-one-out
-    decomposition, there for the normalised sum.
+    Original. The sums [Wᵢ] and [E [Xᵢ g (Wᵢ)] = 0] are those of Ross,
+    Fundamentals of Stein's method, Probability Surveys 8 (2011), arXiv
+    1109.1880v1, Lemma 3.3 and its proof (pages 10 and 11), there for
+    the sum divided by [√n] with [E Xᵢ² = 1]. The split differs from
+    his. Ross expands at [W], as [g (W) - g (Wᵢ) - (W - Wᵢ) g' (W)], and
+    bounds the other term by fourth moments (the proof of Lemma 3.4,
+    page 11). Here the expansion is at [Wᵢ], and [E [Xᵢ² g' (Wᵢ)]]
+    factors by independence: the variant with third moments only that
+    his remark after Theorem 3.2 (page 10) mentions without proof.
 
     Contents:
     1. One term

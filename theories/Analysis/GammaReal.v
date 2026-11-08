@@ -14,6 +14,7 @@
     Flajolet and Sedgewick, Analytic Combinatorics (Cambridge, 2009;
     the book site's PDF dated 2008/10/3), appendix B.3, p. 744,
     equation (10), with the remark after (11) that [Γ (n + 1) = n!].
+    They take complex [s] with positive real part; here [s] is real.
 
     Contents:
     1. The integrand

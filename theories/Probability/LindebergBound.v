@@ -14,11 +14,14 @@
     [E |Xᵢ| ≤ ε + E [Xᵢ² 1[|Xᵢ| > ε]] / ε] (from TailSplit's
     [abs_le_tail]) replaces the third moment.
 
-    Original. The condition is (3.34) of Ross, Fundamentals of Stein's
-    method, Probability Surveys 8 (2011), arXiv 1109.1880v1, section
-    3.5.2 (page 30), stated there for triangular arrays with
-    [Var Wₙ = 1]; Ross proves the theorem by zero-biasing, which is not
-    followed here. The two pointwise bounds are in TailSplit since
+    The row is given as a whole sequence [X], independent with means
+    [0], of which the first [n] terms are summed.
+
+    Original. [L (ε)] is the sum in Lindeberg's condition, (3.34) of
+    Ross, Fundamentals of Stein's method, Probability Surveys 8 (2011),
+    arXiv 1109.1880v1, section 3.5.2 (page 30), stated there for
+    triangular arrays with [Var Wₙ = 1]. The bound itself is not in
+    Ross, who proves the theorem by zero-biasing, not followed here. The two pointwise bounds are in TailSplit since
     fix S6-21 (2026-10-23).
 
     Contents:

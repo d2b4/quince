@@ -5,7 +5,9 @@
     [Σₖ E [(F m k)² 1[|F m k| > ε]] → 0] for every [ε > 0]. Then
     [E h (Wₘ) → c] for every bounded [h] with a bounded derivative, [c]
     its expectation under the standard normal density
-    ([lindeberg_clt]). Only second moments are assumed.
+    ([lindeberg_clt]). Only second moments are assumed. Each row is
+    given as a whole sequence [F m], independent with means [0], of
+    which the first [len m] terms are summed.
 
     Given [δ > 0], take [ε] with [B₂ 3 ε / 2 < δ / 2], then [m] large
     enough that [L (ε) (B₂ / ε + 2 B₁) < δ / 2] in LindebergBound's
@@ -14,8 +16,12 @@
     Original. The condition is (3.34) of Ross, Fundamentals of Stein's
     method, Probability Surveys 8 (2011), arXiv 1109.1880v1, section
     3.5.2 (page 30), stated there for triangular arrays with
-    [Var Wₙ = 1]; Ross proves the theorem by zero-biasing, which is not
-    followed here.
+    [Var Wₙ = 1] and [n] terms in row [n]; the means [0] are implicit
+    there, in the zero-bias distributions of his Theorem 3.22. Ross
+    concludes convergence in law and proves it by zero-biasing
+    (Theorems 3.22 and 3.23, page 31), which is not followed here. The
+    conclusion here is weaker, for bounded [h] with a bounded derivative
+    only; LindebergLevy reads it in law.
 
     Contents:
     1. The limit

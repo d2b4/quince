@@ -22,9 +22,11 @@
     the other order would take choice and put [Y] below [X] again.
 
     Original; van Handel, Probability in High Dimension (APC 550 notes,
-    Princeton, version of 2016-12-21), section 3.2, uses this step, the
-    Doob martingale of a function of independent variables, for
-    McDiarmid's inequality (Theorem 3.11, p. 52).
+    Princeton, version of 2016-12-21), section 3.2, uses this step
+    without stating it, in the proof of McDiarmid's inequality
+    (Theorem 3.11, p. 52): his bounds on the increments of the Doob
+    martingale of [f (X₁, ..., Xₙ)] use that [Xₖ] is independent of the
+    other variables.
 
     Contents:
     1. The law of a pair

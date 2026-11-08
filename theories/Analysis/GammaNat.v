@@ -9,10 +9,12 @@
     ([improper_gamma_S]), and [Γ 1 = 1] is ImproperExp's integral of
     [e⁻ᵗ].
 
-    Original; the statements are those of Flajolet and Sedgewick,
+    Original; the statement is the remark of Flajolet and Sedgewick,
     Analytic Combinatorics (Cambridge, 2009; the book site's PDF dated
-    2008/10/3), appendix B.3, p. 744, equations (10) and (11) and the
-    remark after them that [Γ (n + 1) = n!].
+    2008/10/3), appendix B.3, p. 744, after equations (10) and (11),
+    that [Γ (n + 1) = n!]. Of (10) only the integrals at the integers
+    are here, and of (11) only the case [s = n + 1] for natural [n];
+    GammaReal and GammaRecurrence have the real cases.
 
     Contents:
     1. The integrand
