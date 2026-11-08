@@ -10,7 +10,9 @@
     Original. The count is the exponent of Mathlib's [ZMod.gauss_lemma]
     (NumberTheory.LegendreSymbol.GaussEisensteinLemmas, read at
     [56a00585]), and the permutation its
-    [Ico_map_valMinAbs_natAbs_eq_Ico_map_id]; nothing is copied.
+    [Ico_map_valMinAbs_natAbs_eq_Ico_map_id] (a multiset identity for
+    any prime), here an equivalence of [Fin h] for odd [p]; nothing is
+    copied.
 
     Contents:
     1. The count

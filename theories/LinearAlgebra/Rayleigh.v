@@ -12,10 +12,11 @@
     compactness, choice or excluded middle is used: leastness of [λ]
     replaces a maximising sequence.
 
-    Original. The shape follows Axler, *Measure, Integration & Real
-    Analysis* (GTM 282, 2020), 10.96 and 10.99, p. 326 ([‖T‖²] in the
-    spectrum of [T*T] by an almost-kernel), and the statement is the
-    case [k = 1] of Treil, *Linear Algebra Done Wrong*, chapter 7,
+    Original. The almost-kernel argument is that of the proof of Axler,
+    *Measure, Integration & Real Analysis* (GTM 282, 2020), 10.96,
+    p. 326; neither 10.96 ([‖T‖²] in the spectrum of [T*T]) nor 10.99
+    ([±‖T‖] an eigenvalue) is proved here. The statement is the case
+    [k = 1], for real symmetric rather than Hermitian matrices, of Treil, *Linear Algebra Done Wrong*, chapter 7,
     Theorem 4.3, p. 211; the elimination argument is
     docs/hints/11-linear-algebra.md's, not from a text.
 

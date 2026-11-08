@@ -9,7 +9,9 @@
     images in the integers.
 
     Original. The statement is Mathlib's
-    [ZMod.sum_mul_div_add_sum_mul_div_eq_mul], and the count of a floor
+    [ZMod.sum_mul_div_add_sum_mul_div_eq_mul] under other hypotheses
+    (Mathlib: [p] prime, [p ∤ q], [q] of any parity; here [p] and [q]
+    odd, no point on the diagonal), and the count of a floor
     its [ZMod.div_eq_filter_card]
     (NumberTheory.LegendreSymbol.GaussEisensteinLemmas, read at
     [56a00585]); the proof by double counting is the classical one;

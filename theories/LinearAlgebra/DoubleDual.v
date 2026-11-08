@@ -8,7 +8,9 @@
     Original over section 11's Dual and DotProduct, by the route of
     docs/hints/11-linear-algebra.md (dual spaces, step 4); the
     statement is Axler, Linear Algebra Done Right, 4th ed. (2024),
-    Exercise 3F.32 (p. 118), whose proof is not followed.
+    Exercise 3F.32(c) (p. 118), for [V = Rⁿ] and as a bijection; parts
+    (a) and (b), the linearity of [Λ] and [T″ ∘ Λ = Λ ∘ T], are not
+    proved. The proof is not followed.
 
     Contents:
     1. Sums of linear functionals
@@ -74,7 +76,8 @@ Section DoubleDual.
       apply sum_fin_ext; intro j. exact (hscal _ _ _).
   Qed.
 
-  (** Axler, Exercise 3F.32: [Λ : V → V″] is an isomorphism. *)
+  (** Axler, Exercise 3F.32(c), for [V = Rⁿ]: every [Ψ] is [Λ v] for
+      exactly one [v]. *)
   Theorem double_dual
     : Contr {v : fvec n & forall phi, IsModuleHom (R := R) phi -> Psi phi = phi v}.
   Proof.

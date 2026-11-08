@@ -17,8 +17,8 @@
     p. 277), with the zero singular values kept and the order ascending
     rather than decreasing; the proof of 7.70 is Axler's. The matrix form
     is the full one, [A = G diag(s) Eᵀ] with [E] square and orthogonal
-    and the columns of [G] the [fₖ], not 7.80's thin [B D C*], which
-    would need the rank as a size.
+    and the columns of [G], the [fₖ], orthonormal where [s] is positive,
+    not 7.80's thin [B D C*], which would need the rank as a size.
 
     Contents:
     1. Orthonormal expansions
@@ -181,15 +181,18 @@ Section SVD.
       rewrite hf, <- scalar_mult. apply (ap (fun r => scalar r (f k))). exact (cring_mult_comm _ _).
   Qed.
 
-  (** The matrix form, Axler 7.80 with [E] square and orthogonal. *)
+  (** The matrix form, Axler 7.80 with [E] square and orthogonal and
+      the columns of [G] orthonormal where [s] is positive. *)
   Corollary svd_matrix {m n : nat} (A : matrix (R := R) m n)
     : {E : matrix n n & {G : matrix m n & {s : fvec n &
         ((matrix_orthogonal E) * (forall k, 0 ≤ s k)
+         * (forall i j, 0 < s i -> 0 < s j
+              -> dot (fun a => G a i) (fun a => G a j) = kronecker n i j)
          * (A = matrix_mult G (matrix_mult (matrix_diag s) (matrix_transpose E))))%type}}}.
   Proof.
-    destruct (svd_sum A) as [e [f [s [[[he hs] _] hA]]]].
+    destruct (svd_sum A) as [e [f [s [[[he hs] hf] hA]]]].
     exists (fun a k => e k a), (fun a k => f k a), s.
-    refine ((orthogonal_of_col_dot _ he, hs), _).
+    refine (((orthogonal_of_col_dot _ he, hs), hf), _).
     apply matrix_eq_of_apply; intro v.
     rewrite hA, !matrix_apply_mult, matrix_apply_columns, fvec_rec_at, matrix_apply_diag.
     unfold svd_apply. apply sum_fin_ext; intro k.

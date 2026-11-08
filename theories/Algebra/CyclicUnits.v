@@ -7,8 +7,9 @@
     power of [c], and [m] is the number of units.
 
     Original. The statements are Mathlib's instance [IsCyclic Rˣ] for a
-    finite group of units of a domain (RingTheory.IntegralDomain) and
-    [IsCyclic.exists_generator] (GroupTheory.SpecificGroups.Cyclic);
+    finite group of units of a domain (RingTheory.IntegralDomain), here
+    only for a finite field with decidable paths, and
+    [IsCyclic.exists_generator] (GroupTheory.SpecificGroups.Cyclic.Subgroup);
     the proof through an element of maximal order is the classical one;
     nothing is copied.
 

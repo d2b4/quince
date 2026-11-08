@@ -6,7 +6,8 @@
     divide [q] or [k].
 
     Original. The statement is Mathlib's
-    [legendreSym.quadratic_reciprocity] and [quadratic_reciprocity']
+    [legendreSym.quadratic_reciprocity] and [quadratic_reciprocity'],
+    the latter here only for [p ≠ q] (Mathlib's holds at [p = q] too)
     (NumberTheory.LegendreSymbol.QuadraticReciprocity, read at
     [56a00585]); Mathlib proves it through Gauss sums, and this proof is
     Eisenstein's, through its [ZMod.eisenstein_lemma] and

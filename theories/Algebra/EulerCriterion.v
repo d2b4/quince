@@ -9,8 +9,10 @@
 
     Original. The statements are Mathlib's [ZMod.euler_criterion_units],
     [ZMod.euler_criterion] and [ZMod.pow_div_two_eq_neg_one_or_one]
-    (NumberTheory.LegendreSymbol.Basic), over any finite field rather
-    than [ZMod p]; nothing is copied.
+    (NumberTheory.LegendreSymbol.Basic), with [m] for [p/2], over any
+    finite field whose units number [2m] (so of odd characteristic,
+    where Mathlib's [ZMod p] includes [p = 2]) rather than [ZMod p];
+    nothing is copied.
 
     Contents:
     1. Squares among the units

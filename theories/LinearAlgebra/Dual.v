@@ -14,7 +14,10 @@
     docs/hints/11-linear-algebra.md (dual spaces, steps 1-3); the
     statements are Axler, Linear Algebra Done Right, 4th ed. (2024),
     3.110 (p. 105), 3.112, 3.114 and 3.116 (pp. 106-107), 3.118
-    (p. 107) and 3.132 (p. 113), whose proofs are not followed.
+    (p. 107) and 3.132 (p. 113, for the standard basis only), whose
+    proofs are not followed; 3.111, [dim V′ = dim V], and the linearity
+    of the dual map in 3.118 are not stated, the dual space being a
+    carrier only.
 
     Contents:
     1. Functionals as dot products
@@ -143,7 +146,7 @@ Section Dual.
 
   (** * 3. The dual map *)
 
-  (** Axler 3.118: [A′ φ = φ ∘ A]. *)
+  (** Axler 3.118's [A′ φ = φ ∘ A]; the linearity of [A′] is not stated. *)
   Definition dual_map {m n : nat} (A : matrix (R := R) m n) (phi : fvec (R := R) m -> R)
     : fvec (R := R) n -> R
     := fun v => phi (matrix_apply A v).
@@ -156,7 +159,8 @@ Section Dual.
     : IsModuleHom (R := R) (dual_map A phi).
   Proof. exact (ismodulehom_compose (matrix_apply A) phi). Qed.
 
-  (** Axler 3.132: through [equiv_dual], the dual map is the transpose. *)
+  (** Axler 3.132 for the standard basis and its dual basis: through
+      [equiv_dual], the dual map is the transpose. *)
   Theorem dual_map_transpose {m n : nat} (A : matrix (R := R) m n) (w : fvec m)
     : dual_map A (dot w) = dot (matrix_apply (matrix_transpose A) w).
   Proof. apply path_forall; intro v. exact (dot_transpose_apply A w v)^. Qed.

@@ -2,7 +2,8 @@
     [a = 2], the residues of [2k] for [k = 1, …, h] are [2k] itself, and
     [2k > h] exactly when [k − 1 ≥ h/2]; so Gauss's count is
     [h − h/2], and [(2/p) = (−1)^(h − h/2)]. Thus [2] is a square modulo
-    [p] exactly when [h − h/2] is even, that is, when [p ≡ ±1 (mod 8)].
+    [p] exactly when [h − h/2] is even (equivalently [p ≡ ±1 (mod 8)],
+    Mathlib's form; that equivalence is not proved here).
 
     Original. The statement is Mathlib's [legendreSym.at_two]
     (NumberTheory.LegendreSymbol.QuadraticReciprocity, read at

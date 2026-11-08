@@ -8,8 +8,9 @@
     Original. The statements are Mathlib's [legendreSym.eq_pow],
     [legendreSym.mul], [legendreSym.at_neg_one] and
     [ZMod.exists_sq_eq_neg_one_iff] (NumberTheory.LegendreSymbol.Basic,
-    read at [56a00585]), with [p/2] even for [p % 4 ≠ 3]; nothing is
-    copied.
+    read at [56a00585]), for odd [p] only (Mathlib's [eq_pow], [mul] and
+    [exists_sq_eq_neg_one_iff] hold at [p = 2] too), with [(−1)^(p/2)]
+    for [χ₄ p] and [p/2] even for [p % 4 ≠ 3]; nothing is copied.
 
     Contents:
     1. Odd primes

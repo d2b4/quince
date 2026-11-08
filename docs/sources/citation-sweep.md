@@ -37,10 +37,10 @@ none overstated, but three cited the wrong page or result.
 
 | Verdict | Files |
 | --- | --- |
-| matches | 354 |
-| differs, says so | 188 |
-| overstated, reworded | 82 |
-| wrong result or page | 57 |
+| matches | 360 |
+| differs, says so | 196 |
+| overstated, reworded | 87 |
+| wrong result or page | 58 |
 | source unread | 5 |
 
 ## Timing
@@ -494,6 +494,23 @@ UniMath at `5ed6c6b7` and Coq-HoTT at `fd312335`, section 7's modules (batch 40)
 - Mathlib `GroupTheory.QuotientGroup.Basic`, line 29, `comapMk'OrderIso`:
   the correspondence theorem; section 9, normal subgroups and the
   isomorphism theorems.
+- Mathlib `RingTheory.ZMod.UnitsCyclic`, line 326, `ZMod.isCyclic_units_iff`:
+  `(ZMod n)ˣ` cyclic exactly for `n` in 0, 1, 2, 4, `pᵐ`, `2pᵐ`; section 10,
+  Elementary number theory II (a2).
+- Mathlib `GroupTheory.Exponent`, line 529, `Group.exponent_dvd_card`;
+  section 10, Elementary number theory II (a2).
+- Mathlib `NumberTheory.LegendreSymbol.Basic`, lines 166–170, 250, 279:
+  `(a/p)² = 1`, `prime_dvd_of_eq_neg_one`, `at_neg`; section 10,
+  Elementary number theory II (b).
+- Mathlib `LegendreSymbol.QuadraticReciprocity`, lines 65–80, `at_neg_two`
+  and `exists_sq_eq_neg_two_iff`; lines 133–164, reciprocity by residues
+  mod 4 and the square criteria; section 10, (b2) and (b3).
+- Axler, 4th ed., 3.28, p. 65: more equations than variables, some
+  constant terms unsolvable; section 11, Gaussian elimination.
+- Axler, 4th ed., exercises 3F.31 and 3F.33, pp. 117–118: `null i′ = U⁰`,
+  `range i′ = U′`, and `(V/U)′ ≅ U⁰`; section 11, Dual spaces (b).
+- Treil (2017-09-04), ch. 2, Prop. 3.2, p. 48: an independent system in
+  `Fⁿ` has at most `n` vectors; section 11, Dimension and rank–nullity (a).
 
 ## Files
 
@@ -1185,3 +1202,23 @@ UniMath at `5ed6c6b7` and Coq-HoTT at `fd312335`, section 7's modules (batch 40)
 | `theories/Algebra/SubgroupFactor.v` | wrong result or page | Mathlib at `56a00585`, `Order.JordanHolder` lines 53–56; `QuotientGroup.Basic` 277–283, 2026-11-07 | cited the factor of Mathlib's Jordan–Hölder theorem for groups, which does not exist (a TODO); the factor is that of `quotientInfEquivProdNormalizerQuotient` |
 | `theories/Algebra/FactorSecondIso.v` | wrong result or page | Mathlib at `56a00585`, `QuotientGroup.Basic` lines 270–308, 2026-11-07 | cited `quotientInfEquivProdNormalQuotient`, the normal case, for the normaliser form `quotientInfEquivProdNormalizerQuotient` it proves; Univalence added to a docstring and map row (c3) |
 | `theories/Algebra/CompositionExists.v` | differs, says so | Mathlib at `56a00585`, `RingTheory.FiniteLength` lines 49–52, 82–83, 2026-11-07 | finite groups for modules and mere existence, named; new absent row (c5) |
+| `theories/Algebra/PolyRoots.v` | matches | Mathlib at `56a00585`, `Algebra.Polynomial.Div` lines 596–640, `Roots` 50, 134–136, 2026-11-07 | the remainder by `x − a`, the factor theorem (Mathlib's iff in two lemmas) and the root bound, roots a list without repetition, as the header says |
+| `theories/Algebra/ElementOrder.v` | differs, says so | Mathlib at `56a00585`, `GroupTheory.OrderOfElement` lines 52, 175–201, 276, 416–422, 975–1006, 2026-11-07 | Mathlib's lemmas hold in any monoid; here in a finite group, which the header's first sentence said and the citation now says |
+| `theories/Algebra/OrderProduct.v` | differs, says so | Mathlib at `56a00585`, `OrderOfElement` 484–487, `GroupTheory.Exponent` 52–73, 436–447, 2026-11-07 | the coprime product for orders `v` and `pᵏ` in a finite abelian group, and the exponent as an order every order divides, both named |
+| `theories/Algebra/CyclicUnits.v` | wrong result or page | Mathlib at `56a00585`, `RingTheory.IntegralDomain` 119–150, `SpecificGroups.Cyclic.Subgroup` 37, 134, 2026-11-07 | `IsCyclic.exists_generator` is in `GroupTheory.SpecificGroups.Cyclic.Subgroup`, not `Cyclic`; the finite-field case of the domain instance now named; new absent row Elementary number theory II (a4) |
+| `theories/NumberTheory/PrimitiveRoot.v` | matches | Mathlib at `56a00585`, `RingTheory.ZMod.UnitsCyclic` lines 14–80, 2026-11-07 | `ZMod.isCyclic_units_prime` with the generator's order added, as the header says |
+| `theories/Algebra/EulerCriterion.v` | differs, says so | Mathlib at `56a00585`, `NumberTheory.LegendreSymbol.Basic` lines 44–78, 2026-11-07 | for a finite field whose units number `2m`, as the header's first sentence says, so not `ZMod 2`; the citation now says so |
+| `theories/NumberTheory/Legendre.v` | matches | agda-unimath at `75518656`, `elementary-number-theory.legendre-symbol` (64 lines); Mathlib at `56a00585`, `LegendreSymbol.Basic` 109–190, 2026-11-07 | the definition and periodicity agda-unimath's, the three values Mathlib's, rephrased by divisibility |
+| `theories/NumberTheory/LegendreEuler.v` | differs, says so | Mathlib at `56a00585`, `LegendreSymbol.Basic` lines 116, 154, 274–286, 2026-11-07 | for odd `p`, as header and ledger say, where `eq_pow`, `mul` and `exists_sq_eq_neg_one_iff` hold at `p = 2`; `(−1)^(p/2)` for `χ₄ p` now named; map row (b) now says odd `p`; new absent row (b4) |
+| `theories/NumberTheory/GaussFold.v` | differs, says so | Mathlib at `56a00585`, `GaussEisensteinLemmas` lines 30–35, 94–97, 2026-11-07 | the count is `gauss_lemma`'s exponent; the permutation, a multiset identity upstream, is an equivalence of `Fin h` for odd `p`, now named |
+| `theories/NumberTheory/GaussLemma.v` | matches | Mathlib at `56a00585`, `GaussEisensteinLemmas` lines 94–97, 2026-11-07 | `gauss_lemma`'s hypotheses and count |
+| `theories/NumberTheory/LegendreTwo.v` | overstated, reworded | Mathlib at `56a00585`, `LegendreSymbol.QuadraticReciprocity` lines 57–75, 2026-11-07 | `χ₈ p` as `(−1)^(h − h/2)`, named; the header said "that is, when `p ≡ ±1 (mod 8)`", which is not proved; reworded; new absent row (b4) |
+| `theories/NumberTheory/FloorSum.v` | differs, says so | Mathlib at `56a00585`, `GaussEisensteinLemmas` lines 144–145, 169–174, 2026-11-07 | for odd `p` and `q` with no point on the diagonal, as the header's first sentence says, where Mathlib takes prime `p ∤ q` and any `q`; the citation now says so; new absent row (b4) |
+| `theories/NumberTheory/Eisenstein.v` | matches | Mathlib at `56a00585`, `GaussEisensteinLemmas` lines 106–142, 205–207, 2026-11-07 | `eisenstein_lemma`'s hypotheses and sum |
+| `theories/NumberTheory/Reciprocity.v` | differs, says so | Mathlib at `56a00585`, `QuadraticReciprocity` lines 103–126, 2026-11-07 | for distinct odd primes, as the header's first sentence says; `quadratic_reciprocity'` upstream also covers `p = q`, now named; new absent row (b4) |
+| `theories/LinearAlgebra/Dimension.v` | differs, says so | Axler, *Linear Algebra Done Right*, 4th ed. (2024), author's PDF dated 16 August 2026, 2.22 p. 35, 2.34–2.35 p. 44, 3.26 p. 65; Treil, *Linear Algebra Done Wrong* (2017-09-04), ch. 2, Props. 3.1–3.4, pp. 48–49, 2026-11-07 | 2.22 and 2.34 for subspaces of `Fⁿ`, which the header's first sentence said; the citation, ledger and map row now say so; new absent row Dimension and rank–nullity (c) |
+| `theories/LinearAlgebra/Dual.v` | overstated, reworded | Axler, *Linear Algebra Done Right*, 4th ed. (2024), author's PDF dated 16 August 2026, 3.108–3.118 pp. 105–107 (p. 105 rendered), 3.132 p. 113, 2026-11-07 | the range 3.110–3.118 took in 3.111, not proved, and the dual map's linearity; 3.132 for the standard basis only; header, docstrings, ledger and map row reworded; new absent row Dual spaces (c) |
+| `theories/LinearAlgebra/DoubleDual.v` | overstated, reworded | Axler, *Linear Algebra Done Right*, 4th ed. (2024), author's PDF dated 16 August 2026, exercise 3F.32, p. 118, rendered, 2026-11-07 | proves part (c) only, for `V = Rⁿ`, as a bijection; (a) and (b) not proved; reworded; new absent row Dual spaces (c) |
+| `theories/LinearAlgebra/TraceBounds.v` | matches | no text cited, 2026-11-07 | the header, ledger and map row say no text |
+| `theories/LinearAlgebra/Rayleigh.v` | overstated, reworded | Axler, *Measure, Integration & Real Analysis* (2020), author's PDF dated 12 June 2026, 10.96–10.99, p. 326; Treil (2017-09-04), ch. 7, Thm. 4.3, p. 211, rendered, 2026-11-07 | "the shape follows 10.96 and 10.99": neither is proved, only 10.96's almost-kernel argument is used; the case `k = 1` of Treil 4.3, real symmetric for Hermitian; reworded; new absent row the spectral theorem (c) |
+| `theories/LinearAlgebra/SVD.v` | overstated, reworded | Axler, *Linear Algebra Done Right*, 4th ed. (2024), author's PDF dated 16 August 2026, 7.65 p. 271, 7.70 p. 273, 7.80 p. 277, rendered, 2026-11-07 | `svd_matrix`, cited as 7.80, held for every matrix (`G = A`, `s = 1`, `E = I`): it did not state `G`'s columns orthonormal; the statement now has them orthonormal where `s` is positive, from `is_svd`; 7.70 matches with the differences named; new absent row the singular value decomposition (c) |

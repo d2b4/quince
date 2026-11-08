@@ -11,7 +11,8 @@
     is a property of one, not computed from it.
     Original over section 11's Elimination and KernelNonzero; the
     statements are Axler, Linear Algebra Done Right, 4th ed. (2024),
-    2.22 (p. 35), 2.34 and 2.35 (p. 44) and 3.26 (p. 65), and the
+    2.22 (p. 35), 2.34 and 2.35 (p. 44), for subspaces of [Fⁿ], the
+    dimension a property rather than a number, and 3.26 (p. 65), and the
     elimination route is that of Treil, Linear Algebra Done Wrong
     (version of 2017-09-04), chapter 2, Propositions 3.1 and 3.3
     (pp. 48-49), whose proofs are not followed line by line.

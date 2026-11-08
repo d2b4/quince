@@ -12,8 +12,9 @@
 
     Original. The statements are Mathlib's [orderOf],
     [pow_orderOf_eq_one], [orderOf_pos], [orderOf_dvd_iff_pow_eq_one]
-    and [orderOf_pow_of_dvd] (GroupTheory.OrderOfElement); nothing is
-    copied.
+    and [orderOf_pow_of_dvd] (GroupTheory.OrderOfElement), there in any
+    monoid ([orderOf_pos] in a finite left-cancellative one), here in a
+    finite group only; nothing is copied.
 
     Contents:
     1. Powers modulo a period
