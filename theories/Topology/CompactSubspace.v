@@ -7,9 +7,12 @@
     on [K] lies in [U i]. These are open in [X] and cover [K], a finite
     subcover of [K] gives finitely many [U i] covering the subtype.
 
-    Original. The subspace topology of a metric space is its metric's
-    restriction, as in Lebl, *Basic Analysis I*, version 6.3, section
-    7.2; nothing is copied.
+    Original. The subspace metric is the restriction of the metric, as
+    in Lebl, *Basic Analysis I*, version 6.3, Proposition 7.1.10 and
+    Definition 7.1.11, p. 261; the subspace topology is Proposition
+    7.2.11, p. 267, and that a compact set is compact in its own subspace
+    metric is said in the text of section 7.4, p. 282. Nothing is
+    copied.
 
     Contents:
     1. The subspace metric

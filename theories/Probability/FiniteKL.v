@@ -8,10 +8,11 @@
     [p - q ≤ p ln (p / q)], which is [ln x ≤ x - 1] at [x = q / p]
     ([Ln.ln_le_sub1]) when [p > 0] and holds outright when [p = 0].
     The change of measure is Gibbs' inequality for [p] against the
-    tilted mass function [q_i e^{g_i} / Z], [Z = Σ_i q_i e^{g_i}], as in
+    tilted mass function [q_i e^{g_i} / Z], [Z = Σ_i q_i e^{g_i}]. The
+    statement is the step (31.2) of the proof of Theorem 31.1, p. 416, of
     Shalev-Shwartz and Ben-David, *Understanding Machine Learning*
-    (2014), authors' online copy, the proof of Theorem 31.1, p. 416, for
-    the statement. Zeros are allowed in [p], where [0 ln (0 / q)] is [0]
+    (2014), authors' online copy, with any [g] for [2 (m - 1) Δ²]; the
+    book gets it by Jensen's inequality. Zeros are allowed in [p], where [0 ln (0 / q)] is [0]
     because it is a product with [0], whatever [ln 0] is.
 
     Contents:

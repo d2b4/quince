@@ -11,11 +11,12 @@
     ([FiniteKL.donsker_varadhan]) bounds every posterior's expression at
     once by [ln W], [W = Σ_i q_i e^{λ m (L_D(h_i) - L_S(h_i))}], and
     Markov's inequality bounds [W]. In place of the book's
-    [2 (m - 1) Δ²] the exponent is linear in [Δ], as in McAllester,
-    "A PAC-Bayesian tutorial with a dropout bound", arXiv 1307.2118v1,
-    section 3, so that Hoeffding's lemma
-    ([Hoeffding.subgaussian_centred_sum]) gives
-    [E e^{λ m Δ_i} ≤ e^{λ² m / 8}]. The sample is that of
+    [2 (m - 1) Δ²] the exponent is linear in [Δ], so that Hoeffding's
+    lemma ([Hoeffding.subgaussian_centred_sum]) gives
+    [E e^{λ m Δ_i} ≤ e^{λ² m / 8}]; the bound and that exponent are this
+    file's. McAllester, "A PAC-Bayesian tutorial with a dropout bound",
+    arXiv 1307.2118v1, Theorem 2, p. 5, proved in appendix A, is another
+    bound, through Bernoulli divergences in place of Hoeffding's lemma. The sample is that of
     [FiniteAgnostic]; the exceptional set is given explicitly.
 
     Contents:

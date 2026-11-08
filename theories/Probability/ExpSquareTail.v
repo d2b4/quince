@@ -5,9 +5,11 @@
 
     Original. The statement is Shalev-Shwartz and Ben-David,
     *Understanding Machine Learning* (2014), authors' online copy,
-    Exercise 31.1, p. 417, with [Y ≥ 0] and [Y ≤ 1] added (the
-    exercise as stated fails for variables with large negative values;
-    see the PAC-Bayes hint). The exercise's route is the layer-cake
+    Exercise 31.1 (section 31.3, Exercise 1), p. 417, with [Y ≥ 0] and
+    [Y ≤ 1] added: the exercise as stated fails for variables with large
+    negative values (see the PAC-Bayes hint), and for [Y ≥ 0] the bound
+    holds without [Y ≤ 1], the map's row (b2). The exercise gives no
+    route; the usual one is the layer-cake
     formula [E φ(Y) = φ(0) + ∫₀¹ φ'(t) P(Y > t) dt]. This file uses a
     discrete layer cake instead, which needs no product measure: on the
     grid [u_k = k / K], [e^{a Z} ≤ 1 + Σ_{k<K} (e^{a u_{k+1}} - e^{a u_k}) 1{Z ≥ u_k}]

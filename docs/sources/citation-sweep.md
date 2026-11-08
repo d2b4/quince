@@ -44,9 +44,9 @@ none overstated, but one cited the wrong page and one the wrong section.
 | Verdict | Files |
 | --- | --- |
 | matches | 631 |
-| differs, says so | 438 |
-| overstated, reworded | 140 |
-| wrong result or page | 100 |
+| differs, says so | 446 |
+| overstated, reworded | 141 |
+| wrong result or page | 103 |
 | source unread | 7 |
 
 ## Timing
@@ -825,6 +825,10 @@ recurrences", MIT, 1996-10-09 (batch 54):
 - The same, Proposition 4.8, p. 64: two measures on an outcome space satisfying the conditions (a), (b) of the interaction protocol give the outcome the same law; section 20, Online learning and bandits (b4c).
 - The same, (4.7), p. 65: the density of the canonical bandit model's law with respect to the product of counting and a dominating measure; section 20, Online learning and bandits (b4c).
 - The same, section 4.6, p. 65: the random table and reward-stack models give the outcome the same law (Exercise 4.4); section 20, Online learning and bandits (b4a), (b4b).
+- Shalev-Shwartz and Ben-David, *Understanding Machine Learning* (2014), authors' online copy (archived snapshot of 2015-09-21), Remark 31.1, p. 417: the learning rule returning a posterior minimising `L_S(Q) + √((D(Q‖P) + ln m/δ)/(2(m-1)))`; section 20, PAC-Bayes bounds (c).
+- McAllester, arXiv 1307.2118v1, Theorem 2, (2), p. 5: `L(Q) ≤ (1/(1 - 1/(2λ))) (L̂(Q) + (λ L_max/N)(D(Q, P) + ln 1/δ))` for fixed `λ > 1/2`, and (3), a union over `k` values of `λ`; section 20, PAC-Bayes bounds (a).
+- Bach, *Learning Theory from First Principles*, PDF of May 26, 2025, section 9.3.1, p. 257: piecewise affine functions approximate any function in `L₂` of the interval; the extension to dimension `d` through the Fourier transform and one-dimensional sine and cosine; section 21, ReLU networks in one dimension (b2), Universal approximation (b2).
+- Telgarsky, *Deep learning theory lecture notes*, version 2021-10-27 v0.0-e7150f2d, Lemma 2.2, p. 13: `F_cos,d` universal, the separating function `cos((z - x')ᵀ(x - x')/‖x - x'‖²)`; section 21, Universal approximation (b1).
 
 ## Files
 
@@ -2146,3 +2150,15 @@ recurrences", MIT, 1996-10-09 (batch 54):
 | `theories/Learning/ETCStack.v` | differs, says so | the same, Algorithm 1, p. 92, section 4.6, p. 65, rendered | `Fin (S k)` arms, any schedule, `fin_argmax` for ties, now named; no remainder |
 | `theories/Learning/ETCEntry.v` | differs, says so | the same, Algorithm 1, p. 92, section 4.6, p. 65, proof of Lemma 4.5, p. 63, rendered | independence of the event and the entry in place of the book's conditioning, now named; no remainder |
 | `theories/Learning/ETCDecomposition.v` | differs, says so | the same, (4.1), p. 60, Lemma 4.5, p. 62, proof, p. 63, section 4.6, p. 65, Algorithm 1, Theorem 6.1, p. 92, rendered | any schedule with `m` plays, `fin_argmax`, entries sharing mean and sub-Gaussian bound rather than `P_i`, `best` any arm in the decomposition, now named; remainder (b4c) added |
+| `theories/Probability/FiniteKL.v` | differs, says so | Shalev-Shwartz and Ben-David, *Understanding Machine Learning* (2014), authors' online copy (archived snapshot of 2015-09-21), proof of Theorem 31.1, (31.2), p. 416, rendered, 2026-11-08 | the change of measure now cited as step (31.2), with any `g` and by Gibbs where the book uses Jensen, named; no remainder |
+| `theories/Learning/PACBayesLinear.v` | wrong result or page | the same, proof of Theorem 31.1, pp. 416-417, rendered; McAllester, arXiv 1307.2118v1, section 3, Theorem 2, pp. 4-5, rendered, appendix A, text | cited McAllester's section 3 for the linear exponent: his Theorem 2 is another bound, through Bernoulli divergences; corrected in the header, ledger and map rows; the map's locator narrowed to pp. 416-417; no remainder |
+| `theories/Probability/ExpSquareTail.v` | differs, says so | Shalev-Shwartz and Ben-David, *Understanding Machine Learning* (2014), authors' online copy (archived snapshot of 2015-09-21), section 31.3, Exercise 1, p. 417, rendered | `Y ≥ 0`, `Y ≤ 1` added, named; the exercise gives no route, corrected; numbering named; remainder (b2) added |
+| `theories/Learning/PACBayesMcAllester.v` | overstated, reworded | the same, Theorem 31.1 and proof, pp. 416-417, remarks, p. 417, rendered | "the statement is the book's" held only for a finite class and `q > 0`, reworded in the header, ledger and map rows; McAllester (1999), not read, removed as a source; remainder (c2) added |
+| `theories/DeepLearning/PiecewiseLinear.v` | differs, says so | Bach, *Learning Theory from First Principles*, PDF of May 26, 2025, section 9.3.1, p. 256, rendered | the knot-list form, named; no remainder |
+| `theories/DeepLearning/ReluPiecewiseLinear.v` | differs, says so | the same, p. 256, rendered | ReLU after any piecewise-linear function where Bach has a neuron, named; no remainder |
+| `theories/DeepLearning/NetworkPiecewiseLinear.v` | differs, says so | the same, p. 256, rendered | any depth where Bach has one hidden layer, named; no remainder |
+| `theories/DeepLearning/ReluRepresent.v` | differs, says so | the same, pp. 256-257, rendered | locator extended to p. 257, from the hint's record to the reading; the separate constant and interval `[a, b]` now named; no remainder |
+| `theories/DeepLearning/ReluDensity.v` | differs, says so | the same, p. 257, rendered | interval `[a, b]` against `[-R, R]` now named; the hint's record is replaced by the reading; no remainder |
+| `theories/Topology/CompactSubspace.v` | wrong result or page | Lebl, *Basic Analysis I*, version 6.3 (library's PDF of May 15, 2026), Proposition 7.1.10, Definition 7.1.11, p. 261, Proposition 7.2.11, p. 267, section 7.4, p. 282, text | cited section 7.2 for the subspace metric, which is section 7.1, Definition 7.1.11; corrected in the header and ledger; no remainder |
+| `theories/DeepLearning/ExpSpan.v` | wrong result or page | Telgarsky, *Deep learning theory lecture notes*, version 2021-10-27 v0.0-e7150f2d, Lemma 2.3 and proof, pp. 13-14, rendered | the notes were said to separate points by a coordinate, from the hint's record: they separate by the same vector `x - x'`, normalised, as this file does without normalising; corrected in the header and ledger; version added; `[0, 1]`ᵈ against any box named; no remainder |
+| `theories/DeepLearning/UniversalApproximation.v` | differs, says so | Telgarsky, *Deep learning theory lecture notes*, version 2021-10-27 v0.0-e7150f2d, Theorem 2.3, proof sketch, Remark 2.6, p. 14, rendered | any `IsUniversal1` activation and any box, named; bounded sigmoidal for continuous, named; Remark 2.6's route for ReLU against `ReluDensity`, now named; no remainder |

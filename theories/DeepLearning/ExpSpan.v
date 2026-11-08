@@ -10,8 +10,10 @@
     Stone-Weierstrass theorem gives the density ([exp_span_dense]).
 
     Original, following Telgarsky, *Deep learning theory lecture
-    notes*, section 2.2, Lemma 2.3, pp. 13-14, as the hint records,
-    which separates points by a coordinate in place of [x - y].
+    notes*, version 2021-10-27 v0.0-e7150f2d, section 2.2, Lemma 2.3,
+    pp. 13-14, stated on [[0, 1]]ᵈ, which separates points by
+    [exp ((z - x')ᵀ (x - x') / ‖x - x'‖²)]; here the exponent is
+    [(x - y) · z], not normalised, and the box is any [vec_box lo hi].
 
     Contents:
     1. Finite sums of continuous functions

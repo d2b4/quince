@@ -16,7 +16,9 @@
     on [[0, 1]]ᵈ for a continuous sigmoidal [σ] and replaces each
     exponential by a network of one variable. Here the box is any
     [vec_box lo hi], and [σ] need only be sigmoidal and bounded, as in
-    [SigmoidalDensity].
+    [SigmoidalDensity]. The notes' Remark 2.6, p. 14, reduces ReLU to the
+    sigmoid [σ(z) - σ(z - 1)]; here ReLU's one-variable density is
+    [ReluDensity]'s.
 
     Contents:
     1. One-variable density and ridge networks

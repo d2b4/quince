@@ -7,7 +7,8 @@
 
     Original, following Shalev-Shwartz and Ben-David, *Understanding
     Machine Learning* (2014), authors' online copy, Theorem 31.1 and its
-    proof, pp. 416-417, for McAllester's theorem (COLT 1999). The book
+    proof, pp. 416-417; the book's remarks, p. 417, credit McAllester
+    (1998) and cite his later papers, which are not read here. The book
     applies Exercise 31.1 to the two-sided gap [Δ = L_D - L_S], whose
     Hoeffding tail is one-sided; this file runs the proof with
     [Δ₊ = max(0, Δ)] instead, which has the one-sided tail
@@ -16,7 +17,9 @@
     [ExpSquareTail.exp_square_tail] gives [E e^{2 (m - 1) Δ₊²} ≤ m]. Markov
     on [W = Σ_i q_i e^{2 (m - 1) Δ₊(i)²}] and the change of measure
     ([FiniteKL.donsker_varadhan]) bound [Σ_i p_i Δ₊(i)²]; Jensen
-    ([jensen_pmf]) and [Δ ≤ Δ₊] finish. The statement is the book's.
+    ([jensen_pmf]) and [Δ ≤ Δ₊] finish. The statement is the book's for
+    a finite class and a prior [q > 0], where the book has any class and
+    prior; the rest is the map's row (c2).
 
     Contents:
     1. Jensen's inequality for a square

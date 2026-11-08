@@ -15,7 +15,8 @@
 
     Original; Bach, *Learning Theory from First Principles* (author's
     PDF of May 26, 2025), section 9.3.1, p. 257, for the approximation
-    of a continuous function by its piecewise-affine interpolant.
+    of a continuous function by its piecewise-affine interpolant, on
+    [[-R, R]] there and on any [[a, b]] here.
 
     Contents:
     1. The interpolant on a grid

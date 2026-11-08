@@ -16,9 +16,11 @@
     the feedforward row's networks.
 
     Original; Bach, *Learning Theory from First Principles* (author's
-    PDF of May 26, 2025), section 9.3.1, p. 256, for the statement that
-    a continuous piecewise-affine function with [m - 2] kinks is [m]
-    neurons, built there left to right.
+    PDF of May 26, 2025), section 9.3.1, pp. 256-257, for the statement
+    that a continuous piecewise-affine function with [m - 2] kinks is [m]
+    neurons, built there left to right on [[-R, R]], the [m]-th neuron
+    supplying the constant; here the constant is separate and the
+    interval is any [[a, b]].
 
     Contents:
     1. Sums of neurons
