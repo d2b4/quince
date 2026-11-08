@@ -37,9 +37,9 @@ none overstated, but three cited the wrong page or result.
 
 | Verdict | Files |
 | --- | --- |
-| matches | 390 |
-| differs, says so | 229 |
-| overstated, reworded | 104 |
+| matches | 416 |
+| differs, says so | 233 |
+| overstated, reworded | 109 |
 | wrong result or page | 68 |
 | source unread | 9 |
 
@@ -555,6 +555,23 @@ UniMath at `5ed6c6b7` and Coq-HoTT at `fd312335`, section 7's modules (batch 40)
 - Jacobs (1999), p. 614, examples (ii), (iii): the simple comprehension
   category of a category with products, and the subobject one; section
   17, Models of dependent type theory (c3).
+- Castellan, Clairambault and Dybjer, arXiv 1904.00827v2, Theorem 7,
+  p. 34: the free cwf `T` on one base type bi-initial among cwfs with a
+  base type under pseudo cwf-morphisms; section 17, Models of dependent
+  type theory (e3c1b2).
+- The same, p. 35, after Definition 24: with extensional identity types,
+  `r_{A,a}[γ] = r_{A[γ],a[γ]}`, forced by reflection; section 17, Models
+  of dependent type theory (d1).
+- The same, p. 36, after Definition 26: a contextual cwf with `N₁`- and
+  Σ-structures is democratic, and `Γ · A · B ≅ Γ · Σ(A, B)` in any cwf
+  with a Σ-structure; section 17, Models of dependent type theory (d1).
+- The same, p. 40, after Definition 29: a pseudo cwf-morphism preserving
+  application preserves abstraction; section 17, Models of dependent type
+  theory (e3c3c5).
+- The same, Theorem 11, p. 43: the base category of
+  `T^{Iext,N₁,Σ,Π,o}` the bifree locally cartesian closed category on one
+  object; Theorem 12, p. 44: its equality undecidable; section 17, Models
+  of dependent type theory (e3c3c5).
 
 ## Files
 
@@ -1360,3 +1377,38 @@ UniMath at `5ed6c6b7` and Coq-HoTT at `fd312335`, section 7's modules (batch 40)
 | `theories/TypeTheory/ComprehensionCat.v` | differs, says so | Jacobs, *Categorical Logic and Type Theory* (1999), Definition 10.4.2, p. 613, examples p. 614, rendered; UniMath at `5ed6c6b7`, `ComprehensionC.v` | over a functor, cloven, pullbacks for cartesian squares, named; the codomain example is p. 614, example (i), now in UniMath ledger note 73; (c4) |
 | `theories/TypeTheory/ComprehensionTypeCat.v` | differs, says so | Ahrens and Lumsdaine, *Displayed Categories*, arXiv 1705.04296v4, Problem 6.3 and Construction 6.4, pp. 20:13–14, text; Jacobs, Exercise 10.4.6, p. 622, text | the map row cited only Jacobs's section 10.4; it now cites Problem 6.3 too; the file proves an equivalence where Definition 6.2 omits the split laws |
 | `theories/Categories/ElementsFibration.v` | overstated, reworded | UniMath at `5ed6c6b7`, `DisplayedCats/Fibrations.v`, `is_discrete_fibration`, lines 495–503 | said discrete fibration; only every morphism cartesian and a cleaving are proved, no unique lifts; header and ledger row reworded; (c4) |
+| `theories/TypeTheory/CwFCalculus.v` | differs, says so | Castellan, Clairambault and Dybjer, arXiv 1904.00827v2, section 5.1.2, pp. 31–34, text, and section 5.3.3, p. 43, text, 2026-11-07 | the raw syntax, per, preservation, congruence and conversion rules and the base type rule as pp. 32–34; the added rules and annotations named as this file's. Said Theorem 10 adds the unit and identity rules; section 5.3.3 adds the identity, unit, Σ and Π rules, now said. Hofmann's section 2.1.6, for the universe rules, unread (backlog) |
+| `theories/TypeTheory/CwFCalculusBoundary.v` | matches | the same, pp. 32–34, text | the paper states no boundary lemma, as the header says |
+| `theories/TypeTheory/CwFTermClasses.v` | matches | the same, Theorem 6, p. 34, text | no numbered result; serves Theorem 6, as cited |
+| `theories/TypeTheory/CwFTermCategory.v` | overstated, reworded | the same, Theorem 6, p. 34, and section 5.3.3, p. 43, text | cited Theorem 6's `T`; the calculus has the identity, unit, Σ and Π rules p. 43 adds, so the classes are Theorem 10's `T^{Iext,N₁,Σ,Π,o}`, unnamed. Header, ledger note 172 and map row (e3c1b1) now say so |
+| `theories/TypeTheory/CwFTermTypes.v` | overstated, reworded | the same | the same; note 173 |
+| `theories/TypeTheory/CwFTermTerms.v` | overstated, reworded | the same | the same; note 174, map row (e3c1b2) |
+| `theories/TypeTheory/CwFTermModel.v` | overstated, reworded | the same | the same, note 175; Theorem 6's freeness already named as not proved |
+| `theories/TypeTheory/CwFTermLam.v` | matches | the same, Definition 28, p. 40, rendered as text, and p. 43 | `λ` a bijection with inverse `λ⁻¹` for Definition 28's `λ` and `ap`, named in note 178; the rules named as `CwFCalculus`'s |
+| `theories/TypeTheory/CwFTermSigma.v` | matches | the same, Definition 26, p. 36, and p. 43, text | as `CwFTermLam`, for Σ |
+| `theories/TypeTheory/CwFTermProj.v` | matches | the same | the projections and the Σ-structure, as cited |
+| `theories/TypeTheory/CwFTermInterp.v` | matches | the same, Theorem 10, p. 43, text | the paper gives no proof (it refers to [10]); the file is a step of the repository's, cited as such. Hofmann's Theorem 3.35, for the route, unread (backlog) |
+| `theories/TypeTheory/CwFTermInterpSub.v` | matches | the same | as `CwFTermInterp` |
+| `theories/TypeTheory/CwFTermInterpLaws.v` | matches | the same, and Definition 4, pp. 9–10, text | the equations of a strict morphism, as cited |
+| `theories/TypeTheory/CwFTermMor.v` | matches | the same | the strict morphism of Definition 4, preserving `1` and comprehension along paths |
+| `theories/TypeTheory/CwFMorUnitId.v` | matches | the same, section 5.2.1, p. 35, and p. 43 after Theorem 10, text | strict preservation on the nose, as there |
+| `theories/TypeTheory/CwFTermMorUnitId.v` | matches | the same, Theorem 10, p. 43 | as cited |
+| `theories/TypeTheory/CwFMorPi.v` | matches | the same, section 5.3.1, p. 40, text | `Π` and `λ` preserved, `λ⁻¹` derived, named |
+| `theories/TypeTheory/CwFTermMorPi.v` | matches | the same, and Theorem 10, p. 43 | as cited |
+| `theories/TypeTheory/CwFMorSigma.v` | matches | the same, p. 36 after Definition 26, text | `Σ` and pairing preserved, `fst` derived, named |
+| `theories/TypeTheory/CwFTermMorSigma.v` | matches | the same, and Theorem 10, p. 43 | as cited |
+| `theories/TypeTheory/CwFMorAgree.v` | differs, says so | the same, p. 10 and Theorem 10, p. 43, text | "small" read as the target's objects a set, named; a step toward uniqueness, cited as such |
+| `theories/TypeTheory/CwFMorAgreeExt.v` | matches | the same, Theorem 10, p. 43 | a proof step, cited as such |
+| `theories/TypeTheory/CwFMorAgreeUnitId.v` | matches | the same | the same |
+| `theories/TypeTheory/CwFMorAgreePi.v` | matches | the same | the same |
+| `theories/TypeTheory/CwFMorAgreeSigma.v` | matches | the same | the same |
+| `theories/TypeTheory/CwFTermAgree.v` | matches | the same | the same |
+| `theories/TypeTheory/CwFTermAgreeSub.v` | matches | the same | the same |
+| `theories/TypeTheory/CwFTermAgreeUnitId.v` | matches | the same | the same |
+| `theories/TypeTheory/CwFTermAgreePi.v` | matches | the same | the same |
+| `theories/TypeTheory/CwFTermAgreeSigma.v` | matches | the same | the same |
+| `theories/TypeTheory/CwFTermAgreeCtx.v` | matches | the same | the same |
+| `theories/TypeTheory/CwFTermUnique.v` | differs, says so | the same | uniqueness as agreement on every class, not yet a path, named |
+| `theories/TypeTheory/CwFTermInitial.v` | differs, says so | the same | unique up to agreement, named; `CwFTermContr` gives the path |
+| `theories/TypeTheory/CwFMorPath.v` | matches | the same | agreement to equality of strict morphisms, a step, as cited |
+| `theories/TypeTheory/CwFTermContr.v` | overstated, reworded | the same, Theorem 10, p. 43, Definition 23, p. 34, Definition 3, p. 9, text | initiality under strict morphisms, the first of Theorem 10's three statements; bi-initiality under pseudo morphisms and democracy unnamed. Header, note 199 and map row (e3c3c4) now say so; (e3c3c5) |

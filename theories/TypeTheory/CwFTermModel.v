@@ -27,6 +27,10 @@
     cwfs with a chosen type in the terminal context under strict
     morphisms preserving it, and refers to the authors' earlier papers
     for the proof; that is not proved here.
+    The calculus here is [CwFCalculus], whose rules for the identity,
+    unit, Σ and Π types section 5.3.3 (page 43) adds to Theorem 6's,
+    so its classes are those of the paper's [T^{Iext,N₁,Σ,Π,o}]
+    (Theorem 10), with more contexts, types and terms than [T].
 
     Contents:
     1. Context comprehension

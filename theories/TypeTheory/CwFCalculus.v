@@ -46,9 +46,9 @@
     1904.00827v2, section 5.1.2 (pages 31-34): the raw syntax (page 32),
     the per rules (page 32), the preservation, congruence and conversion
     rules (page 33), and the base type rule (page 34), each rule a
-    constructor here. The paper's Theorem 10 (page 43) adds rules for
-    the unit and identity types without displaying them, referring to
-    the authors' earlier paper; the rules here are written to give the
+    constructor here. Section 5.3.3 (page 43), before the paper's
+    Theorem 10, adds rules for the identity, unit, Σ and Π types
+    without displaying them, referring to the authors' earlier paper; the rules here are written to give the
     structures of its Definitions 24, 25, 26 and 28 (pages 35-40) on the term
     model, with premises enough to derive each judgment's presuppositions.
     The universe rules follow Hofmann, "Syntax and semantics of

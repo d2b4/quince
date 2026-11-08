@@ -20,6 +20,10 @@
     with families: unityped, simply typed, dependently typed", arXiv
     1904.00827v2, Theorem 6 (page 34): the types [Ty^T([Γ])] of the term
     model [T].
+    The calculus here is [CwFCalculus], whose rules for the identity,
+    unit, Σ and Π types section 5.3.3 (page 43) adds to Theorem 6's,
+    so its classes are those of the paper's [T^{Iext,N₁,Σ,Π,o}]
+    (Theorem 10), with more contexts, types and terms than [T].
 
     Contents:
     1. Classes of types

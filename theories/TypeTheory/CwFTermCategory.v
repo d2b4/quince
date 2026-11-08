@@ -23,6 +23,10 @@
     1904.00827v2, Theorem 6 (page 34): the objects [T_0], the hom-sets
     [T([Γ], [Δ])], which the paper notes depend only on the classes, of
     the term model [T]. Its types are [CwFTermTypes].
+    The calculus here is [CwFCalculus], whose rules for the identity,
+    unit, Σ and Π types section 5.3.3 (page 43) adds to Theorem 6's,
+    so its classes are those of the paper's [T^{Iext,N₁,Σ,Π,o}]
+    (Theorem 10), with more contexts, types and terms than [T].
 
     Contents:
     1. Classes of contexts

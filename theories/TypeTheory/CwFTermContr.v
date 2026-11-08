@@ -11,7 +11,11 @@
     with families: unityped, simply typed, dependently typed", arXiv
     1904.00827v2, Theorem 10 (page 43): the term model is initial among
     small cwfs with the structures and strict cwf-morphisms preserving
-    them.
+    them, the first of the theorem's three statements. The other two,
+    that it is bi-initial in the 2-category of such cwfs with pseudo
+    cwf-morphisms (Definition 23, page 34) and that it is democratic
+    (Definition 3, page 9) and bi-initial among democratic ones, are not
+    proved here.
 
     Contents:
     1. The structures preserved
