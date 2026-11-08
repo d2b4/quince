@@ -71,9 +71,10 @@ Definition mu_machine {k : nat} (f : mualg k) : list mm_instr := mu_code f 1 0 k
 
 Example mu_machine_zero : mu_machine mu_zero = mm_dec 1 3 :: mm_dec 2 1 :: nil := idpath.
 
-(** Theorem 10.5: the machine of [f] halts from [(1, ν)], [ν] zero
-    from [k] on, exactly when [f] returns a value on the first [k]
-    values of [ν]. *)
+(** Theorem 10.5, with register indices unbounded (the paper's [P]
+    has its registers in [Fin (k + 1 + n)]): the machine of [f] halts
+    from [(1, ν)], [ν] zero from [k] on, exactly when [f] returns a
+    value on the first [k] values of [ν]. *)
 Theorem mu_recognisable `{Funext} {k : nat} (f : mualg k)
   : mm_recognisable k (fun ν => hexists (fun x => mu_rel f (fun q => ν (fin_to_nat q)) x)).
 Proof.

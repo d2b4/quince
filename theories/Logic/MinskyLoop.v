@@ -8,8 +8,9 @@
     Original. Written for the compiler of primitive recursion
     ([Logic/MuCompileRec]), after Larchey-Wendling and Forster,
     "Hilbert's tenth problem in Coq (extended version)", LMCS 18:1
-    (2022), arXiv 2003.04604v5, section 10.2, p. 35:26, which defers
-    the compiler to an unread paper; the loop is written here.
+    (2022), arXiv 2003.04604v5, section 10.2, p. 35:26, which leaves
+    out the compiler's details, saying only that its pieces use the
+    techniques of an unread paper; the loop is written here.
 
     Contents:
     1. The loop and its pieces

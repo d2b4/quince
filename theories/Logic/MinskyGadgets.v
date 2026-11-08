@@ -18,9 +18,10 @@
     "Hilbert's tenth problem in Coq (extended version)", LMCS 18:1
     (2022), arXiv 2003.04604v5, section 10.2, Definition 10.3, p.
     35:26, whose runs end in [ρ{o ← x}] with every other register
-    returned; the paper defers the gadgets to Forster and
-    Larchey-Wendling, CPP 2019, as it cites them, which was not read,
-    so the gadgets and their proofs are written here.
+    returned; the paper leaves out the gadgets, saying only that they
+    are built with the compositional techniques of Forster and
+    Larchey-Wendling, CPP 2019, which was not read, so the gadgets
+    and their proofs are written here.
 
     Contents:
     1. Steps, labels and runs

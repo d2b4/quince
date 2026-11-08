@@ -43,8 +43,8 @@ none overstated, but one cited the wrong page and one the wrong section.
 
 | Verdict | Files |
 | --- | --- |
-| matches | 621 |
-| differs, says so | 401 |
+| matches | 627 |
+| differs, says so | 402 |
 | overstated, reworded | 139 |
 | wrong result or page | 96 |
 | source unread | 6 |
@@ -806,6 +806,7 @@ recurrences", MIT, 1996-10-09 (batch 54):
 - The same, section 6.1, p. 35:17: the more specific halting problem `MM0`, a run from `(1, v)` ending at `(0, 0)`, also undecidable; section 19, Incompleteness and ordinal analysis (e4e3).
 - The same, p. 35:18 and note 17: without spare registers the empty predicate is not MM-recognisable, since a machine on large register values runs off its last instruction; section 19, Incompleteness and ordinal analysis (e4e3).
 - The same, Corollary 6.4, p. 35:19: Halt reduces to FRACTRAN; section 19, Incompleteness and ordinal analysis (e4e4b).
+- The same, Corollary 10.6, p. 35:26: µ-rec reduces to MM, the halting problem of µ-recursive algorithms to that of Minsky machines; section 19, Incompleteness and ordinal analysis (e4f7).
 
 ## Files
 
@@ -2074,3 +2075,10 @@ recurrences", MIT, 1996-10-09 (batch 54):
 | `theories/Logic/DioMinsky.v` | matches | the same paper, Proposition 8.1, Lemma 8.2, Theorem 8.3, pp. 35:20-35:21, text | `dprm` is one equation in `m + n` variables as stated; the projection to `n` parameters named |
 | `theories/Logic/MinskySubcode.v` | matches | the same, section 10.2, Definition 10.3, p. 35:26, text | no numbered result stated; Forster and Larchey-Wendling, CPP 2019, named as not read |
 | `theories/Logic/MinskyGadgets.v` | matches | the same, Definition 10.3, p. 35:26, text | no numbered result stated; the run shape `ρ{o ← x}` as Definition 10.3's |
+| `theories/Logic/MuCompile.v` | matches | Larchey-Wendling and Forster, arXiv 2003.04604v5, section 10.2, Definition 10.3, p. 35:26, rendered 2026-11-08 | as stated, completeness with `hexists`; the header's "constraints on `i`" removed, Theorem 10.4 has none, and "defers the compiler" reworded: the paper leaves out the details and credits [FL19] only for techniques |
+| `theories/Logic/MuCompileComp.v` | matches | the same, Definition 10.3 and Theorem 10.4, p. 35:26, rendered | `mu_compiles` is Theorem 10.4's hypotheses over a code family, so the code does not depend on the hypotheses; "defers the compiler" reworded |
+| `theories/Logic/MinskyLoop.v` | matches | the same, p. 35:26, rendered | cites no numbered result; "defers the compiler" reworded |
+| `theories/Logic/MuCompileRec.v` | matches | the same, Definition 10.3 and Theorem 10.4, p. 35:26, rendered | "defers the compiler" reworded |
+| `theories/Logic/MuCompileMin.v` | matches | the same, Definition 10.3 and Theorem 10.4, p. 35:26, rendered | "defers the compiler" reworded |
+| `theories/Logic/MuCompiler.v` | differs, says so | the same, Theorems 10.4 and 10.5, p. 35:26, rendered | Theorem 10.5's `P` has registers in `F_(k+1+n)`, here register indices are unbounded; docstring and ledger now say so as the header did. No remainder row: `mm_regs_bound` gives the bound for any machine |
+| `theories/Logic/MuGraph.v` | matches | the same, Theorem 10.5, p. 35:26, rendered | cites Theorem 10.5 for halting only and marks the graph as written here |

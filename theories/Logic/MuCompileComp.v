@@ -15,9 +15,11 @@
     Original, following Larchey-Wendling and Forster, "Hilbert's tenth
     problem in Coq (extended version)", LMCS 18:1 (2022), arXiv
     2003.04604v5, section 10.2, Definition 10.3, p. 35:26, with the
-    constraints of Theorem 10.4 there; the paper defers the compiler
-    to Forster and Larchey-Wendling, CPP 2019, which was not read, so
-    the code and its proofs are written here.
+    constraints of Theorem 10.4 there; the paper leaves out the
+    compiler's details, saying only that its pieces are built with
+    the compositional techniques of Forster and Larchey-Wendling, CPP
+    2019, which was not read, so the code and its proofs are written
+    here.
 
     Contents:
     1. Compiling under the constraints of Theorem 10.4

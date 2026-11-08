@@ -17,10 +17,11 @@
     Original, following Larchey-Wendling and Forster, "Hilbert's tenth
     problem in Coq (extended version)", LMCS 18:1 (2022), arXiv
     2003.04604v5, section 10.2, Definition 10.3, p. 35:26, with the
-    constraints on [i], [p], [o] and [m] of Theorem 10.4 there; the
-    paper defers the compiler to Forster and Larchey-Wendling, CPP
-    2019, as it cites them, which was not read, so the base programs
-    and their proofs are written here.
+    constraints on [p], [o] and [m] of Theorem 10.4 there; the paper
+    leaves out the compiler's details, saying only that its pieces
+    are built with the compositional techniques of Forster and
+    Larchey-Wendling, CPP 2019, which was not read, so the base
+    programs and their proofs are written here.
 
     Contents:
     1. Properly compiling an algorithm (Definition 10.3)
