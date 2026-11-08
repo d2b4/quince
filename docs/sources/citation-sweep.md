@@ -37,9 +37,9 @@ none overstated, but three cited the wrong page or result.
 
 | Verdict | Files |
 | --- | --- |
-| matches | 155 |
-| differs, says so | 101 |
-| overstated, reworded | 36 |
+| matches | 161 |
+| differs, says so | 108 |
+| overstated, reworded | 38 |
 | wrong result or page | 15 |
 | source unread | 4 |
 
@@ -231,6 +231,25 @@ Beck, Marchesi, Pixton and Sabalka, *A First Course in Complex Analysis*, editio
 - the same, p. 121, Example 8.1.3: the series `Σ zᵏ / k!` equals `exp z`,
   by Theorem 8.1.2 and a vanishing derivative; section 25, Holomorphic
   functions (b).
+
+Tao, Math 246A Notes 3 (2016-10-02), Theorem 8 to Corollary 29, and Beck,
+edition 1.6, pp. 68, 71 and 123–124 (batch 30):
+
+- Tao, Corollary 11: on a convex open set, the integral of a holomorphic
+  map round every closed polygonal path is zero; section 25, Cauchy's
+  theorem for a disc (a).
+- Beck, p. 71, Corollary 4.3.10: an entire map's integral round every
+  piecewise smooth closed path is zero; section 25, Cauchy's theorem for a
+  disc (a).
+- Beck, p. 124, Corollary 8.1.10: the power series of a map holomorphic
+  on `G` about `z₀` has radius at least the distance from `z₀` to `∂G`;
+  section 25, Cauchy's theorem for a disc (c).
+- the same, p. 124, Corollary 8.1.12: `f⁽ᵏ⁾ (w) = k! / (2πi) ∫ f (z) /
+  (z - w)ᵏ⁺¹ dz` round a positively oriented simple closed path about `w`
+  homotopic to `0`; section 25, Cauchy's theorem for a disc (c).
+- the same, p. 124, Example 8.1.11: the series of `1 / (z² + 1)` about
+  `0` is `Σ (-1)ᵏ z²ᵏ`, with radius `1`; section 25, Cauchy's theorem for a
+  disc (c).
 
 ## Files
 
@@ -547,3 +566,18 @@ Beck, Marchesi, Pixton and Sabalka, *A First Course in Complex Analysis*, editio
 | `theories/Complex/CPathIntegral.v` | differs, says so | the same, Definition 4.1.1, p. 60, Proposition 4.1.8 (a)–(c), p. 63, rendered | the header names the one integral over the pieces and (b) missing; (b) is now row (c2) |
 | `theories/Complex/CPathPrimitive.v` | differs, says so | the same, Proposition 4.1.8 (d), p. 63, Theorem 4.2.5 and Corollary 4.2.7, p. 65, rendered | the header names `F` differentiable only on the path and the bound `M` for the maximum |
 | `theories/Complex/CCircle.v` | differs, says so | the same, Examples 4.1.7, p. 63, and 4.2.8, p. 65, rendered | the header names `cos` and `sin` for the exponential, and any `c` and `r` for the unit circle |
+| `theories/Complex/CSegment.v` | matches | none | cites Tao for the segments of a triangle, no numbered result |
+| `theories/Complex/CSegmentSplit.v` | matches | none | the same |
+| `theories/Complex/CTriangle.v` | differs, says so | Tao, Math 246A Notes 3 (2016-10-02), the page's HTML, Theorem 8, 2026-11-07 | one step of the descent in Theorem 8's proof, as the header says |
+| `theories/Complex/CGoursatNested.v` | differs, says so | the same | the nested triangles of the proof, on any closed convex set, as the header says |
+| `theories/Complex/CGoursatConvex.v` | differs, says so | the same | Theorem 8 on a closed convex set where `f` has a derivative at every point, in place of an open `U`, as the header says |
+| `theories/Complex/CHalfBall.v` | matches | none | cites no work |
+| `theories/Complex/CGoursatVertex.v` | differs, says so | the same | the header says Theorem 8 has no exceptional point and the vertex case is written here |
+| `theories/Complex/CGoursat.v` | differs, says so | the same | Theorem 8 on a disc with an exceptional point, as the header says |
+| `theories/Complex/CDiscPrimitive.v` | overstated, reworded | the same, Corollary 13, and Beck, Marchesi, Pixton and Sabalka, edition 1.6, authors' PDF, Theorem 4.3.4, p. 68, rendered | said "Corollary 13 ... here the disc"; nothing named piecewise C¹ paths for rectifiable curves, or the missing equal integrals along paths with the same ends. Header, ledger and map row (a) now do; the rest is row (a2) |
+| `theories/Complex/CWinding.v` | matches | none | cites no numbered result |
+| `theories/Complex/CIntegralFormula.v` | differs, says so | Beck, Marchesi, Pixton and Sabalka, edition 1.6, authors' PDF, Theorem 4.4.1, p. 71, rendered, and Tao, Math 246A Notes 3 (2016-10-02), the page's HTML, Theorem 17 | the header names Beck's centre case and Tao's curve homotopic to a circle |
+| `theories/Analysis/IntegralUniform.v` | matches | none | cites no work; the limit's integrability is a named hypothesis |
+| `theories/Complex/CCoefficient.v` | differs, says so | Beck, Marchesi, Pixton and Sabalka, edition 1.6, authors' PDF, Corollary 8.1.13, p. 124, rendered, and Tao, Math 246A Notes 3 (2016-10-02), the page's HTML, Corollary 29 | the header names the coefficient for the derivative and the bound on the circle; the derivative form is now row (c2) |
+| `theories/Complex/CAnalytic.v` | overstated, reworded | Beck, Marchesi, Pixton and Sabalka, edition 1.6, authors' PDF, Theorem 8.1.8, p. 123, rendered, and Tao, Math 246A Notes 3 (2016-10-02), the page's HTML, Corollary 20 | cited both; the statement is Tao's on a disc, where Beck's takes any simple closed path and gives one series on the whole disc. Header, ledger and map row (c) now say so; the rest is row (c2) |
+| `theories/Complex/CAnalyticDeriv.v` | matches | Beck, Marchesi, Pixton and Sabalka, edition 1.6, authors' PDF, Theorems 8.1.2 and 8.1.8, pp. 121 and 123, rendered | cites the two theorems as the steps of its proof, as the header says |

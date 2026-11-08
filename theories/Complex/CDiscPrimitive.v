@@ -4,7 +4,10 @@
     path in the disc is zero ([cauchy_disc]).
 
     Original. T. Tao, Math 246A, Notes 3 (2016-10-02), Corollary 13, read in the
-    page's text, for the argument on a convex set, here the disc. M. Beck,
+    page's text, for the argument on a convex set, here the disc. Of its
+    statement, here are the primitive and the zero integral round a closed
+    path, for piecewise C¹ paths where Tao has rectifiable curves; equal
+    integrals along two paths with the same ends are not stated. M. Beck,
     G. Marchesi, D. Pixton and L. Sabalka, A First Course in Complex Analysis,
     edition 1.6 (August 2025), Theorem 4.3.4 (p. 68), read in the authors' PDF,
     states Cauchy's theorem for homotopic paths; the disc case is what follows

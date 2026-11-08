@@ -11,6 +11,10 @@
     the authors' PDF on the rendered page; T. Tao, Math 246A, Notes 3
     (2016-10-02), Corollary 20, read in the page's text. Both expand [1 / (ζ - z)]
     as a geometric series; Beck then integrates termwise by uniform convergence.
+    The statement is Tao's, with [U] a disc. Beck's takes the coefficients
+    along any positively oriented simple closed path about [z0] and gives one
+    series on the whole disc; here they are taken on one circle of radius
+    [r < R0], and the series is shown to sum to [f] inside that circle only.
     Here the geometric sum is finite with its remainder written out, and the
     bound of an integral along the circle does the rest, so no limit passes under
     an integral.

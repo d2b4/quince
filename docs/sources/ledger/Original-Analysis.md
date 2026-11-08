@@ -399,12 +399,12 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Complex/CHalfBall.v` | original over `Complex/CSegment`; the closed convex set that misses the exceptional point |
 | `theories/Complex/CGoursatVertex.v` | original over `Complex/CGoursatConvex`, `CHalfBall`; the exceptional point as a vertex, cut off, and the collinear case |
 | `theories/Complex/CGoursat.v` | original over `Complex/CGoursatVertex`; Tao, Notes 3, Theorem 8, with an exceptional point, by a fan |
-| `theories/Complex/CDiscPrimitive.v` | original over `Complex/CGoursat`, `CPathPrimitive`; Tao, Notes 3, Corollary 13; Beck 4.3.4 on a disc |
+| `theories/Complex/CDiscPrimitive.v` | original over `Complex/CGoursat`, `CPathPrimitive`; Tao, Notes 3, Corollary 13 on a disc, for piecewise C¹ closed paths, without path independence; Beck 4.3.4 on a disc |
 | `theories/Complex/CWinding.v` | original over `Complex/CCircle`, `CGoursatNested`; the integral of `1 / (z - w)` round a circle, by a quadratic bound and midpoints, not from a source |
 | `theories/Complex/CIntegralFormula.v` | original over `Complex/CDiscPrimitive`, `CWinding`; Beck 4.4.1 (the centre) and Tao, Notes 3, Theorem 17 |
 | `theories/Analysis/IntegralUniform.v` | original over `Analysis/IntegralLinear`, `UniformConvergence`; the integral of a uniform limit |
 | `theories/Complex/CCoefficient.v` | original over `Complex/CCircle`; Beck 8.1.13 and Tao, Notes 3, Corollary 29, stated for the coefficient |
-| `theories/Complex/CAnalytic.v` | original over `Complex/CCoefficient`, `CIntegralFormula`; Beck 8.1.8 and Tao, Notes 3, Corollary 20, by a finite sum and its remainder |
+| `theories/Complex/CAnalytic.v` | original over `Complex/CCoefficient`, `CIntegralFormula`; Tao, Notes 3, Corollary 20 on a disc, by a finite sum and its remainder; Beck 8.1.8 with the coefficients on one circle of radius `r`, the sum inside it only |
 | `theories/Complex/CAnalyticDeriv.v` | original over `Complex/CAnalytic`, `CPowerDerivative`; the derivative of a holomorphic function is holomorphic |
 | `theories/Complex/CAnnulus.v` | original over `Complex/CCircle`, `CAnalyticDeriv`; the annulus of Beck 8.3.5; a derivative on it continuous |
 | `theories/Complex/CCircleJoint.v` | original over `Complex/CCircle`, `Analysis/JointContinuity`; the circle jointly in radius and parameter; no source |
