@@ -3,9 +3,10 @@
 
     Original, following Analysis/FunctionLimits. M. Beck, G. Marchesi,
     D. Pixton and L. Sabalka, A First Course in Complex Analysis, edition
-    1.6 (August 2025), Proposition 2.1.6 (p. 24), read in the authors' PDF;
-    the statements are theirs, with the domain every point other than
-    [z0], and the proofs are written against Reals/.
+    1.6 (August 2025), Proposition 2.1.6 (p. 24), read on the rendered
+    page, with the domain every point other than [z0]: (b) as the book
+    states it, and (c) only for [f = 1], the reciprocal; quotients are not
+    stated. The proofs are written against Reals/.
 
     Contents:
     1. Local bounds and products

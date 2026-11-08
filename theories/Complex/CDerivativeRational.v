@@ -3,7 +3,9 @@
 
     Original. M. Beck, G. Marchesi, D. Pixton and L. Sabalka, A First
     Course in Complex Analysis, edition 1.6 (August 2025), Proposition
-    2.2.5 (p. 27), read in the authors' PDF.
+    2.2.5 (p. 27), read on the rendered page: (c), and (d) only for
+    positive [n], as [(wⁿ⁺¹)' = (n + 1) wⁿ]; (d) for negative [n] is not
+    stated.
 
     Contents:
     1. Reciprocals and quotients

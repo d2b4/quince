@@ -9,9 +9,12 @@
     Original, following Analysis/FunctionLimits. M. Beck, G. Marchesi,
     D. Pixton and L. Sabalka, A First Course in Complex Analysis, edition
     1.6 (August 2025), Proposition 2.1.6 (p. 24) and Proposition 2.1.11
-    (p. 25), read in the authors' PDF; the statements are theirs, with the
-    domain every point other than [z0], and the proofs are written against
-    Reals/.
+    (p. 25), read on the rendered pages, with the domain every point other
+    than [z0]. Proposition 2.1.11 is as the book states it; of Proposition
+    2.1.6, here are (a) for [c = 1] and the opposite [- f], its case
+    [f = 0], [c = -1]; (b) and the reciprocal case of (c) are in
+    Complex/CLimitAlgebra, and (a) for other [c] and (c) for quotients are
+    not stated. The proofs are written against Reals/.
 
     Contents:
     1. Punctured neighbourhoods

@@ -37,9 +37,9 @@ none overstated, but three cited the wrong page or result.
 
 | Verdict | Files |
 | --- | --- |
-| matches | 152 |
-| differs, says so | 95 |
-| overstated, reworded | 32 |
+| matches | 155 |
+| differs, says so | 101 |
+| overstated, reworded | 36 |
 | wrong result or page | 15 |
 | source unread | 4 |
 
@@ -213,6 +213,24 @@ Gentle, pp. 43, 170, 222, 234 and 518 (batch 28):
 - the same, p. 518, Example 7.4: the most powerful Bernoulli test of
   `π = 1/4` against `3/4` with `n = 30`, `c = 3⁻⁴` and `γ` from
   (7.16)–(7.18); section 22, The Neyman–Pearson lemma (a).
+
+Beck, Marchesi, Pixton and Sabalka, *A First Course in Complex Analysis*, edition 1.6 (August 2025), authors' PDF, pp. 24–29, 60–65 and 121 (batch 29):
+
+- Beck, p. 28, Proposition 2.2.8: for open `G`, `H` and a bijection
+  `f : G → H` with inverse `g` continuous at `w₀`, `f` differentiable at
+  `g (w₀)` with `f' (g (w₀)) ≠ 0` gives `g' (w₀) = 1 / f' (g (w₀))`;
+  section 25, Holomorphic functions (a).
+- the same, p. 28, Proposition 2.2.6: a map holomorphic at `a` with
+  `f' (a) ≠ 0` preserves the angle between smooth paths through `a`;
+  section 25, Holomorphic functions (a).
+- the same, p. 27, Example 2.2.4: `z ↦ z̄` is nowhere differentiable;
+  section 25, Holomorphic functions (a).
+- the same, p. 65, Example 4.2.3: `sin` is an antiderivative of `cos` on
+  `C`; and Example 4.2.4: `Log` is one of `1 / z` on `C ∖ R≤0`; section 25,
+  Holomorphic functions (c).
+- the same, p. 121, Example 8.1.3: the series `Σ zᵏ / k!` equals `exp z`,
+  by Theorem 8.1.2 and a vanishing derivative; section 25, Holomorphic
+  functions (b).
 
 ## Files
 
@@ -516,3 +534,16 @@ Gentle, pp. 43, 170, 222, 234 and 518 (batch 28):
 | `theories/Statistics/Sufficiency.v` | overstated, reworded | Gentle, *Theory of Statistics* (author's PDF, © 2000–2025), Definition 3.3 and Theorem 3.1, printed p. 222, and Definition 2.2, (2.7), p. 170, rendered 2026-11-07 | Theorem 3.1 on a finite outcome type, as the header says; map row (a) said "finite and discrete models", now "finite models", countable ones being (b4)'s |
 | `theories/Statistics/FisherInformation.v` | differs, says so | the same, (1.83), p. 43, and Theorem 3.7, (3.39), p. 234, rendered | (3.39) for one parameter, with positive densities and dominating bounds for the regularity conditions and differentiation under the integral, and as a product so `I(θ) = 0` is allowed, as the header says; map row (b2) |
 | `theories/Statistics/NeymanPearsonUnique.v` | differs, says so | the same, Theorem 7.1 (iii), p. 518, rendered | (iii) off the tie set `{p₁ = c p₀}`, where the printed (iii) claims `δ̃ = δ` a.e. everywhere, which fails on the tie set; the header says so |
+| `theories/Complex/CLimit.v` | overstated, reworded | Beck, Marchesi, Pixton and Sabalka, *A First Course in Complex Analysis*, edition 1.6 (August 2025), authors' PDF, Propositions 2.1.6 and 2.1.11, pp. 24–25, rendered, 2026-11-07 | said "the statements are theirs"; 2.1.11 is, but of 2.1.6 the file has (a) for `c = 1` and opposites. Header, ledger and map row (a) now say so; the rest is row (a2) |
+| `theories/Complex/CLimitAlgebra.v` | overstated, reworded | the same, Proposition 2.1.6, p. 24, rendered | said "the statements are theirs"; (b) is, (c) only for reciprocals. Header and ledger now say so |
+| `theories/Complex/CDerivative.v` | matches | the same, Definition 2.2.1 and Proposition 2.2.5 (a), (b), (e), (f), pp. 26–27, rendered | on maps defined on all of `C`; the derivative at a point depends only on a ball, `C_derivable_pt_lim_ball` |
+| `theories/Complex/CDerivativeRational.v` | overstated, reworded | the same, Proposition 2.2.5 (c), (d), p. 27, rendered | (d) holds for every nonzero integer `n`; the file has positive `n`. Header and ledger now say so; the rest is row (a2) |
+| `theories/Complex/CauchyRiemann.v` | differs, says so | the same, Theorem 2.3.1, p. 29, rendered | the header names the square for the disc and `ExcludedMiddle` for (b) |
+| `theories/Complex/CSeriesAlgebra.v` | matches | none | cites no work |
+| `theories/Complex/CPowerRemainder.v` | matches | the same, Theorem 8.1.2, p. 121, rendered | cites the theorem whose proof the bound serves; the bound is the file's own |
+| `theories/Complex/CPowerDerivative.v` | overstated, reworded | the same, Theorem 8.1.2, p. 121, rendered | named the radius difference but not that the derived series' sum is a hypothesis, nor that its radius is only bounded below. Header, ledger and map row (b) now do; the rest is row (b2) |
+| `theories/Complex/CIntegral.v` | differs, says so | the same, (4.1), p. 60, and Proposition 4.1.8 (a), (d), p. 63, rendered | the header names (d) on an interval, along a path in `CPathPrimitive` |
+| `theories/Complex/CPath.v` | differs, says so | the same, section 4.1, p. 60, rendered | the header names C¹ without a nonzero derivative |
+| `theories/Complex/CPathIntegral.v` | differs, says so | the same, Definition 4.1.1, p. 60, Proposition 4.1.8 (a)–(c), p. 63, rendered | the header names the one integral over the pieces and (b) missing; (b) is now row (c2) |
+| `theories/Complex/CPathPrimitive.v` | differs, says so | the same, Proposition 4.1.8 (d), p. 63, Theorem 4.2.5 and Corollary 4.2.7, p. 65, rendered | the header names `F` differentiable only on the path and the bound `M` for the maximum |
+| `theories/Complex/CCircle.v` | differs, says so | the same, Examples 4.1.7, p. 63, and 4.2.8, p. 65, rendered | the header names `cos` and `sin` for the exponential, and any `c` and `r` for the unit circle |

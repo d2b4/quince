@@ -12,7 +12,10 @@
     CPowerRemainder, bounded by [|h|²] times the twice-derived series at a
     smaller radius, which converges by Abel's lemma. The book's radius is
     the least upper bound; here [r] is any radius at which the coefficients
-    are bounded, so no excluded middle enters.
+    are bounded, so no excluded middle enters. The sum [f'] of the derived
+    series is a hypothesis, not constructed, and of the theorem's last
+    claim, that the derived series has the same radius, only the bound at
+    every smaller radius is here.
 
     Contents:
     1. The derived coefficients; bounded at a smaller radius
