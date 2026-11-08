@@ -17,6 +17,9 @@
     [MDP/TsitsiklisTruncation], with [sup Bₙ] finite almost surely
     rather than below [|b|]; the unused hypothesis [Σ βₙ = ∞] dropped;
     [N] the sum rather than the maximum of the two indices.
+    Lemma 1 of the paper (Tsitsiklis, Machine Learning 16, 1994, p. 190)
+    assumes [α(t) ∈ [0, 1]] and starts at time 0; this form is
+    upstream's.
 
     Contents:
     1. Shifted filtrations and sums

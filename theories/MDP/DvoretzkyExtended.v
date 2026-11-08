@@ -25,6 +25,13 @@
     directly, its factor explicit along each path in place of a choice
     over the sample space; the θ-centred forms for [Xₙ - θ] through the
     extended form; the everywhere forms as corollaries.
+    Against the sources: Theorem 5 of Vajjha, Trager, Shinnar and
+    Pestun, arXiv:2202.05959v2, states the extended form with nonnegative
+    bounds everywhere, weakened here to almost everywhere; Dvoretzky's
+    Extension (1956, pp. 40-41) instead has bounds measurable in the
+    history, some uniformly so. The scaled form's bound is his (5.1)
+    (p. 46). The paper of Derman and Sacks (1959), whose proof upstream
+    follows, was not read for this citation.
 
     Contents:
     1. Limits shifted by a constant

@@ -1,4 +1,9 @@
-(** Tsitsiklis's lemma 1, with bounded conditional second moments. The
+(** The case of Tsitsiklis's lemma 1 (J. N. Tsitsiklis, "Asynchronous
+    stochastic approximation and Q-learning", Machine Learning 16, 1994,
+    p. 190) with the conditional second moments below one deterministic
+    constant [c], the case its proof takes as well known; the lemma's
+    adapted bound [B(t)], bounded almost surely, is
+    [MDP/TsitsiklisTruncation]. The
     process [Wₙ₊₁ = (1 - αₙ) Wₙ + wₙ βₙ] is built from [W₀] measurable
     over [F₀], with [αₙ], [βₙ] adapted and [wₙ] measurable over [Fₙ₊₁];
     its adaptedness follows by induction, and Dvoretzky's theorem with
@@ -18,6 +23,9 @@
     dropped; the bounds on [Σ βₙ²] on its partial sums; the averaging
     form [βₙ = αₙ] added here for the bounded case, upstream only for
     random bounds ([lemma1_alpha_alpha]).
+    Against the lemma, which has one step size [α(t)] and [Σ α(t)² ≤ C]:
+    a separate step [βₙ] on the noise, [βₙ = αₙ] being its recursion,
+    with [Σ βₙ²] bounded almost surely.
 
     Contents:
     1. Adaptedness of the recursion

@@ -19,6 +19,12 @@
     of [Σ βₜ²] bounded from one [N] on rather than eventually below a
     level; the bound merely existing at each point rather than a random
     variable chosen over the sample space.
+    Against Theorem 1 of the paper (Tsitsiklis, Machine Learning 16,
+    1994, p. 189; Assumptions 1, 2, 3 and 6, pp. 188-189): no outdated
+    components, [τʲᵢ(t) = t], so Assumption 1 is not used; the unit
+    weights, the maximum norm, for the vector [v] of Assumption 6; a
+    step [βₜ(i)] on drift and noise, [βₜ = αₜ] being its recursion;
+    [Σ βₜ²] bounded in place of Assumption 3(b)'s [Σ αₜ²].
 
     Contents:
     1. The iterates adapted

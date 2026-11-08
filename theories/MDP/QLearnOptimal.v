@@ -10,6 +10,11 @@
     Changes: the limit the optimal Q-function of [MDP/QValues], a fixed
     point given there, in place of a fixed point taken as a hypothesis;
     the equivalence with [Fin n] merely, so the conclusion merely.
+    Against Theorem 2 of Jaakkola, Jordan and Singh (Neural Computation
+    6(6), 1994, p. 1190): the reward a bounded function of state, action
+    and next state, where the theorem allows random costs of finite
+    variance (its condition 3); [γ < 1], where its condition 4 allows
+    [γ = 1] when all policies reach a cost-free terminal state.
 
     Contents:
     1. Convergence to the optimal Q-function

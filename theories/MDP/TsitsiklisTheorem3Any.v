@@ -14,6 +14,11 @@
     Changes: [ρ = 0] by enlarging the factor, not by lemma 1 applied to
     the iterates; coordinates [Fin n]; the hypotheses those of
     [MDP/TsitsiklisTheorem3].
+    Against Theorem 3 of the paper (Tsitsiklis, Machine Learning 16,
+    1994, p. 189; Assumption 5): no outdated components, [τʲᵢ(t) = t]; the
+    unit weights, the maximum norm, for the vector [v]; and the iterates
+    bounded as a hypothesis, which the paper derives from its Theorem 1
+    (p. 195).
 
     Contents:
     1. Coordinates and the maximum norm

@@ -1,4 +1,7 @@
-(** Dvoretzky's theorem, the first form: mean-square convergence. Let
+(** The special case of Dvoretzky's theorem in his section 8 (A.
+    Dvoretzky, "On stochastic approximation", Third Berkeley Symposium,
+    1956, p. 52, (8.1)-(8.3)), for the mean-square conclusion (2.8)
+    only. Let
     [Xₙ₊₁ = Tₙ (Xₙ) + Yₙ] with [|Tₙ r - θ| ≤ Fₙ |r - θ|], where [Tₙ (Xₙ)]
     is measurable over a sub-σ-algebra [Gₙ] and the [L²] conditional
     expectation of the noise [Yₙ] given [Gₙ] is zero. Then the noise is
@@ -21,6 +24,11 @@
     hypotheses on [Xₙ - θ], [Tₙ (Xₙ) - θ] and [Yₙ] are square
     integrability, the products' integrability following; the expected
     squares are [l2_inner].
+    Against section 8: [Fₙ ≤ 1] is assumed, which he notes only
+    shortens (8.5) (p. 53); [Tₙ] is a map of [Xₙ] alone, where (8.1)
+    bounds a map of the whole history; the conclusion is (2.8) and not
+    the almost-sure (2.9). Dvoretzky's theorem itself, under the bound
+    (2.4) with a maximum (p. 40), is not this statement.
 
     Contents:
     1. One step

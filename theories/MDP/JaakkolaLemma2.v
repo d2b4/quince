@@ -16,6 +16,10 @@
     hypothesis that no iterate is 0, so the case on whether some
     iterate is 0, which needed classical logic, is gone; homogeneity is
     assumed of [G] at every vector rather than along the two runs.
+    Lemma 2 of Jaakkola, Jordan and Singh, "On the convergence of
+    stochastic iterative dynamic programming algorithms", Neural
+    Computation 6(6), 1994, p. 1198, states this in words; its
+    "kept bounded by scaling" is [clip] to radius [C] here.
 
     Contents:
     1. The clipped run as a multiple of the run

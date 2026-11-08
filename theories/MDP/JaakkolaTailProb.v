@@ -28,6 +28,10 @@
     sure event; the bound [C (1 + ε₁)⁻ᵏ] written with [pow]; only the
     start bounded by [C] as a hypothesis, the later iterates being
     clipped to it.
+    The steps are of the proof of Lemma 3 of Jaakkola, Jordan and
+    Singh (Neural Computation 6(6), 1994, p. 1199), which repeats the
+    bound for [C_k = C_{k-1}/(1 + ε)]; this file is those steps, not the
+    lemma.
 
     Contents:
     1. Tail events
