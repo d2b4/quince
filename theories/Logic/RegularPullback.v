@@ -12,8 +12,12 @@
 
     Original, following Butz, "Regular categories and regular logic"
     (BRICS Lecture Series LS-98-2, October 1998), Lemma 6.1 (iv)
-    (p. 27): the object and its canonical projections are his; he
-    leaves the proof to the reader. The use of Univalence, to get a
+    (p. 27): the object and its canonical projections are his. He
+    gives no proof of this case: on p. 28 he notes that it follows from
+    constructing pullbacks by products and equalisers (his Exercise
+    E.2, p. 33). Here the proof is direct, and the equaliser of
+    Logic/RegularEqualizer.v is built from this pullback's
+    derivations. The use of Univalence, to get a
     derivation back from an equation of classes, is this port's: the
     morphisms of R(T) are a quotient by a [Type]-valued relation.
 

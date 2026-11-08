@@ -10,10 +10,13 @@
 
     Original, following Butz, "Regular categories and regular logic"
     (BRICS Lecture Series LS-98-2, October 1998), Lemma 6.2 (i) and
-    (iii) (p. 28), whose proof he leaves as an exercise. Under
-    Univalence, as in Logic/RegularPullback.v, an equation of classes
-    gives its derivation only merely, so (i) reads: monic iff, merely,
-    the derivation exists.
+    (iii) (p. 28), whose proof he leaves as Exercise E.11 (p. 33). His
+    (iii) says that the map [{p(x̄) ∧ x̄ = x̄'}] is a monomorphism iff
+    [p ⇒ q]; since that formula is a map only when [p ⊢ q], it is read
+    here as: the formula is an arrow iff [p ⊢ q], and is then monic.
+    Under Univalence, as in Logic/RegularPullback.v, an equation of
+    classes gives its derivation only merely, so (i) reads: monic iff,
+    merely, the derivation exists.
 
     Contents:
     1. Monics through kernel pairs

@@ -11,8 +11,9 @@
     Original, following Butz, "Regular categories and regular logic"
     (BRICS Lecture Series LS-98-2, October 1998), Lemma 6.1 (iii)
     (p. 27): the object [E = {x̄ | ε(x̄)}] and the inclusion
-    [{(x̄, x̄') | ε(x̄) ∧ x̄ = x̄'}] are his; he leaves the proof as
-    Exercise E.10.
+    [{(x̄, x̄') | ε(x̄) ∧ x̄ = x̄'}] are his, except that he prints
+    [ε(x̄)] with [γ] twice, [∃ȳ (γ(x̄, ȳ) ∧ γ(x̄, ȳ))]; it is read here
+    with [γ'] second. He leaves the proof as Exercise E.10 (pp. 28, 33).
 
     Contents:
     1. The equaliser formula

@@ -9,10 +9,10 @@
 
     Original, following Butz, "Regular categories and regular logic"
     (BRICS Lecture Series LS-98-2, October 1998), Lemma 6.2 (ii)
-    (p. 28), whose proof he leaves as an exercise. Under Univalence,
-    as in Logic/RegularPullback.v, an equation of classes gives its
-    derivation only merely, so the criterion reads: regular epi iff,
-    merely, the derivation exists.
+    (p. 28), whose proof he leaves as Exercise E.11 (p. 33). Under
+    Univalence, as in Logic/RegularPullback.v, an equation of classes
+    gives its derivation only merely, so the criterion reads: regular
+    epi iff, merely, the derivation exists.
 
     Contents:
     1. The image of a functional formula

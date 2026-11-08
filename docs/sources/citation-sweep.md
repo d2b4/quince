@@ -43,8 +43,8 @@ none overstated, but one cited the wrong page and one the wrong section.
 
 | Verdict | Files |
 | --- | --- |
-| matches | 592 |
-| differs, says so | 298 |
+| matches | 593 |
+| differs, says so | 302 |
 | overstated, reworded | 130 |
 | wrong result or page | 93 |
 | source unread | 6 |
@@ -739,6 +739,10 @@ recurrences", MIT, 1996-10-09 (batch 54):
 - Butz, BRICS LS-98-2 (1998), p. 16: models of a theory in a regular category form a category `Mod(T, C)`, a morphism being a family `h_X : X^(M) → X^(N)` commuting with the basic operations; section 19, Subobjects and regular logic (c3).
 - Butz, BRICS LS-98-2 (1998), p. 22: classical first-order logic is conservative over regular logic, provided empty domains are allowed; stated without proof; section 19, Subobjects and regular logic (d1).
 - Butz, BRICS LS-98-2 (1998), p. 27: with objects up to provable equivalence the terminal object and products of R(T) are unique, not only up to isomorphism, and the quotient is not necessary (Exercise E.13); section 19, Subobjects and regular logic (d2c).
+- The same, Exercise E.2, p. 33: the pullback `X ×_Z Y` is the pullback of `f × g` along the diagonal `Δ_Z`; section 19, Subobjects and regular logic (d3c).
+- The same, Exercise E.4, p. 33: the graph of `f : X → Y` is the equaliser of `fπ₁, π₂ : X × Y ⇉ Y`; section 19, Subobjects and regular logic (b2).
+- The same, Exercises E.8 and E.9, p. 33: functor categories `[D, C]` and slices `C/C` of a regular category are regular; section 19, Subobjects and regular logic (b2).
+- The same, Exercise E.13, p. 34: the category `R'(T)` with formulae-in-contexts as objects is equivalent to `R(T)`; can formulae-in-contexts also serve as arrows; section 19, Subobjects and regular logic (d2c2).
 
 ## Files
 
@@ -1863,3 +1867,8 @@ recurrences", MIT, 1996-10-09 (batch 54):
 | `theories/Logic/RegularSynCat.v` | differs, says so | the same, pp. 26-27, rendered | objects kept as formulas named already; the remark on p. 27 and the context a length added; the quotient of objects is the new absent row (d2c2) |
 | `theories/Logic/RegularTerminal.v` | matches | the same, Lemma 6.1 (i) and proof, pp. 26-27, rendered | both quotations exact |
 | `theories/Logic/RegularProduct.v` | differs, says so | the same, Lemma 6.1 (ii) and proof, pp. 27-28, rendered | `π₁` and `μ` exact; uniqueness by another route, named already |
+| `theories/Logic/RegularPullback.v` | differs, says so | Butz, BRICS LS-98-2 (1998), Lemma 6.1 (iv), p. 27, the remark closing its proof, p. 28, and Exercise E.2, p. 33, rendered, 2026-11-08 | mere derivations named already; "leaves the proof to the reader" replaced: he says it follows from products and equalisers, and this proof is direct |
+| `theories/Logic/RegularEqualizer.v` | differs, says so | the same, Lemma 6.1 (iii), p. 27, and Exercise E.10, pp. 28, 33, rendered | he prints `ε` with `γ` twice; read with `γ'` second, now named in the header, ledger row and note 36 |
+| `theories/Logic/RegularMonic.v` | differs, says so | the same, Lemma 6.2 (i), (iii), p. 28, and Exercise E.11, p. 33, rendered | mere derivation named already; his (iii) printed as "monomorphism iff" now named as read: an arrow iff `p ⊢ q`, then monic |
+| `theories/Logic/RegularCover.v` | matches | the same, Lemma 6.2 (ii), p. 28, and Exercise E.11, p. 33, rendered | derivations for the exercise; Exercise E.11 now named |
+| `theories/Logic/RegularCoverEpi.v` | differs, says so | the same | mere derivation named already; Exercise E.11 now named |
