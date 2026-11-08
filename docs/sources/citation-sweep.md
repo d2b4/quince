@@ -44,8 +44,8 @@ none overstated, but one cited the wrong page and one the wrong section.
 | Verdict | Files |
 | --- | --- |
 | matches | 598 |
-| differs, says so | 355 |
-| overstated, reworded | 134 |
+| differs, says so | 360 |
+| overstated, reworded | 135 |
 | wrong result or page | 94 |
 | source unread | 6 |
 
@@ -775,6 +775,9 @@ recurrences", MIT, 1996-10-09 (batch 54):
 - UniMath at `5ed6c6b7`, `CategoryTheory/Hyperdoctrines/PartialEqRels/ExponentialPER.v`, lines 27-31: power objects of partial setoids constructed directly, as in Pitts (2002), not read, a route to the topos of a tripos other than exponentials; section 19, Hyperdoctrines (g2h2).
 - UniMath at `5ed6c6b7`, `CategoryTheory/Hyperdoctrines/TriposToTopos.v`, lines 43-45: the tripos-to-topos construction is left biadjoint to the subobject hyperdoctrine of a topos, by Theorem 3.6 of Pitts, "Tripos Theory in Retrospect", not read; section 19, Hyperdoctrines (g2h2).
 - The same, lines 47-52: `H`-valued sets for a Heyting algebra `H`, and realizability toposes, as instances of the construction; section 19, Hyperdoctrines (g2h2).
+- UniMath at `5ed6c6b7`, `CategoryTheory/SubobjectClassifier/Operations.v`, lines 12-15: every topos has a strict initial object, since toposes have finite colimits and initial objects in a cartesian closed category are strict; section 19, Elementary toposes (c2).
+- The same, lines 21-25: every topos is regular, so the map `Ω + Ω -> Ω × Ω` has an epi-mono factorisation, which gives disjunction; section 19, Elementary toposes (c2).
+- Kirst and Peters, CSL 2023, LIPIcs 252, Fact 6, p. 30:5: reductions `H10 ⪯ Q⊢` and `H10 ⪯ PA⊢`; section 19, Incompleteness and ordinal analysis (e4a).
 
 ## Files
 
@@ -1967,3 +1970,9 @@ recurrences", MIT, 1996-10-09 (batch 54):
 | `theories/Logic/PowerObject.v` | overstated, reworded | UniMath at `5ed6c6b7`, `CategoryTheory/PowerObject.v`, lines 1-13, 46-57, 129-141 | transposes and universal property as upstream's with the factors swapped, named already; the header attributed the relational form to Mac Lane and Moerdijk through UniMath's header, which says only that the file follows chapter IV.1, the book not in the library; reworded, the relational form original |
 | `theories/Logic/ElementaryTopos.v` | differs, says so | the same, `ElementaryTopos.v`, lines 40-83 | record as upstream's with products named, named already; "upstream builds no instance" in the header and note 80 was false (`tripos_to_topos`, `psh_topos`), corrected, the topos of sets still original |
 | `theories/Logic/SingletonMap.v` | differs, says so | the same, lines 102-125, 189-250 | `KroneckerDelta`, `SingletonArrow`, `SingletonPred` as upstream's; monicity proved directly and only products, classifier and powers assumed, named already |
+| `theories/Logic/ToposExponential.v` | differs, says so | UniMath at `5ed6c6b7`, `CategoryTheory/ElementaryTopos.v`, lines 254-557, 2026-11-08 | `v`, `u`, `name_true`, `G0`, `ev`, `h`, `g`, `universality`, `Exponentials_from_Topos` as upstream's with the factors swapped; contractible lift for the coreflection, assumed limits for a topos, `rel_slice_inj` for the transposing uniqueness proof, `sc_char_factor` for `PullbackArrow`, named already |
+| `theories/Logic/OmegaConjunction.v` | overstated, reworded | the same, `SubobjectClassifier/Operations.v`, lines 91-121 | monic out of `1` for upstream's `T × T`, named already; laws original, upstream proves none; the header said all the semilattice laws hold as maps `Ω × Ω -> Ω`, but `omega_conj_comm` is commutativity alone, reworded; `sc_holds_ext` takes pullbacks, as the header says |
+| `theories/Logic/OmegaImplication.v` | differs, says so | the same, lines 149-165 | `⟨∧, π₁⟩ · δ_Ω` for upstream's characteristic map of the equalizer of `∧` and `π₁`, without its `Equalizers`, named already, `sc_holds_imp_eq` giving the agreement; laws original, upstream proves none |
+| `theories/Logic/SyntheticComputability.v` | differs, says so | Kirst and Peters, CSL 2023, LIPIcs 252, Definitions 1, 3, 4, Facts 2, 5, pp. 30:4-30:5, LIPIcs PDF, text, 2026-11-08 | each as the paper's, for `Type`-valued predicates and `hexists`, named in ledger note 60 |
+| `theories/Logic/FormalSystem.v` | differs, says so | the same, Definitions 7, 8, 11, Lemma 9, Fact 10, Theorem 12, pp. 30:6-30:7, text | each as the paper's, with a sum for completeness and the decider returned, named in note 60; Theorem 12's contrapositive, "therefore `S′` is incomplete", is not stated separately |
+| `theories/Logic/Undecidability.v` | differs, says so | the same, Axiom 13, Definitions 14, 17, 18, Facts 15, 19, Theorems 16, 20, 21, pp. 30:7-30:9, p. 30:8 rendered | each as the paper's; `EPF` a class, points that merely exist for the paper's constructed ones, the separating system not required to be formal, named in note 61 |

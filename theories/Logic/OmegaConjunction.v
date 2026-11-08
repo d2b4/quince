@@ -14,8 +14,8 @@
     subobjects, [χ(S ∧ T) = χ(S) ∧ χ(T)] ([sc_char_meet]), and is an
     internal semilattice with unit [true]: commutative, associative,
     idempotent, at every [c] ([sc_and_comm], [sc_and_assoc],
-    [sc_and_idem], [sc_and_true_l]), and so as maps
-    [Ω × Ω -> Ω] ([omega_conj_comm]).
+    [sc_and_idem], [sc_and_true_l]); commutativity is also stated as
+    an equation of maps [Ω × Ω -> Ω] ([omega_conj_comm]).
 
     The conjunction is adapted from UniMath
     CategoryTheory.SubobjectClassifier.Operations, section 2
