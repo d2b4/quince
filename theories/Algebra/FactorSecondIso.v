@@ -12,8 +12,9 @@
     steps being a group.
 
     Original. The isomorphism is Mathlib's
-    [QuotientGroup.quotientInfEquivProdNormalQuotient]
-    (GroupTheory.QuotientGroup.Basic), and the theorem is
+    [QuotientGroup.quotientInfEquivProdNormalizerQuotient]
+    (GroupTheory.QuotientGroup.Basic; its case [x] normal in the group
+    is [quotientInfEquivProdNormalQuotient]), and the theorem is
     [CompositionSeries.jordan_holder] (Order.JordanHolder) read through
     the isomorphism of factors; nothing is copied. The surjectivity and
     injectivity arguments follow [SecondIsomorphism].
@@ -189,7 +190,8 @@ Section FactorSecondIso.
   Defined. (* data: the permutation and the isomorphisms of factors *)
 
   (** The Jordan–Hölder theorem for finite groups: two composition series
-      have the same factors up to order and isomorphism. *)
+      have the same factors up to order and isomorphism, under
+      Univalence. *)
   Theorem jordan_holder_factors (s1 s2 : CompositionSeries) : PermFactor (factors s1) (factors s2).
   Proof. exact (permfactor_of_permiso _ _ (jordan_holder_group s1 s2)). Defined. (* data: the permutation and the isomorphisms *)
 

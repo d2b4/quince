@@ -14,8 +14,9 @@
     kernel line ([AbExt] has the group structure on classes instead),
     and without the bifunctor instances on [AbGroup^op]
     ([is0bifunctor_abses], [is1bifunctor_abses]), as in
-    [AbSESBaerSum]. [ab_triagonal] and [ab_cotriagonal] are composites
-    of [Biproduct]'s diagonal and codiagonal.
+    [AbSESBaerSum]. [ab_triagonal] and [ab_cotriagonal], from Coq-HoTT
+    Algebra.AbGroups.Biproduct, are composites of [Biproduct]'s
+    diagonal and codiagonal.
 
     Contents:
     1. The triagonal and the cotriagonal

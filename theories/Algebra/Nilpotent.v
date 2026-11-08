@@ -10,16 +10,18 @@
     kernel is central is nilpotent: if [G''] is trivial at [n], [γₙ]
     lies in the kernel, so in the centre, and [γₙ₊₁ = [γₙ, G]] is
     trivial. So, under Univalence, a group with a central normal
-    subgroup [N] and nilpotent quotient by [N], such as the quotient by
-    the centre, is nilpotent.
+    subgroup [N] and nilpotent quotient by [N] is nilpotent; the
+    centre's normality, and so the quotient by the centre, is not
+    proved here.
 
     Original. The definition and the closure properties are Mathlib's
     [Group.IsNilpotent] (by [nilpotent_iff_lowerCentralSeries]),
-    [CommGroup.isNilpotent], [Subgroup.lowerCentralSeries_one_eq_bot_iff],
-    [IsNilpotent.to_isSolvable], [Subgroup.isNilpotent],
-    [nilpotent_of_surjective], [nilpotent_quotient_of_nilpotent],
-    [isNilpotent_of_ker_le_center] and [of_quotient_center_nilpotent]
-    (GroupTheory.Nilpotent), with the proof plan of
+    [CommGroup.isNilpotent], [Subgroup.lowerCentralSeries_one_eq_bot_iff]
+    (its direction from trivial to abelian), [IsNilpotent.to_isSolvable],
+    [Subgroup.isNilpotent], [nilpotent_of_surjective],
+    [nilpotent_quotient_of_nilpotent], [isNilpotent_of_ker_le_center]
+    and [of_quotient_center_nilpotent] (generalised, its centre case not
+    instantiated) (GroupTheory.Nilpotent), with the proof plan of
     [isNilpotent_of_ker_le_center]; nothing is copied. Mathlib defines
     nilpotence by the upper central series and proves it equivalent;
     here the lower central series is the definition, and the central

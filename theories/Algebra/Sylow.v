@@ -1,4 +1,4 @@
-(** Sylow's first theorem. For a prime [p] and a finite group [G], every
+(** Sylow's first theorem, under Univalence. For a prime [p] and a finite group [G], every
     power [pⁿ] dividing [|G|] is the order of a subgroup; more, a
     subgroup of order [pⁿ] lies in one of order [pⁿ⁺ᵏ] whenever [pⁿ⁺ᵏ]
     divides [|G|], by the step of [SylowExtend] taken [k] times from it.
@@ -9,10 +9,11 @@
 
     Original. The statements are Mathlib's
     [Sylow.exists_subgroup_card_pow_prime_le],
-    [Sylow.exists_subgroup_card_pow_prime] and the existence of a
-    [Sylow p G] (GroupTheory.Sylow), with a Sylow subgroup by its order
-    in place of a maximal [p]-subgroup, as for a finite group the two
-    agree; nothing is copied.
+    [Sylow.exists_subgroup_card_pow_prime], the existence of a
+    [Sylow p G] ([Sylow.nonempty]) and [Sylow.not_dvd_index]
+    (GroupTheory.Sylow), with a Sylow subgroup by its order in place of
+    a maximal [p]-subgroup (for a finite group the two agree; this file
+    does not prove it); nothing is copied.
 
     Contents:
     1. The largest power of [p] dividing a number

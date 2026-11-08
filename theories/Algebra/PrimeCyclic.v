@@ -6,10 +6,12 @@
     [a d = 1 + b p] then gives [c = e]. So the subgroup has exactly [p]
     elements.
 
-    Original. The statement shapes are Mathlib's [Subgroup.zpowers],
-    [orderOf_eq_prime] and [Nat.card_zpowers] (GroupTheory.OrderOfElement),
-    with [cᵖ = e] and [c ≠ e] in place of [orderOf c = p]; nothing is
-    copied.
+    Original. The statement shapes are Mathlib's [Subgroup.zpowers]
+    (Algebra.Group.Subgroup.ZPowers.Basic), [orderOf_eq_prime]
+    (GroupTheory.OrderOfElement) and [Nat.card_zpowers]
+    (Data.ZMod.QuotientGroup), with natural powers in place of integer
+    ones and [cᵖ = e] and [c ≠ e] in place of [orderOf c = p]; nothing
+    is copied.
 
     Contents:
     1. The powers of an element

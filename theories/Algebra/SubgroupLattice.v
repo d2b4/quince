@@ -8,10 +8,12 @@
     With these, inclusion is a lattice order, and the subgroups a
     lattice whose order [s ⊓ t = s] is inclusion.
 
-    Original; the lattice is Mathlib's [CompleteLattice (Subgroup G)]
-    (Algebra.Group.Subgroup.Lattice), whose join is the closure of the
-    union, here the meet of the subgroups above both, over a finite
-    group; nothing is copied.
+    Original; the lattice is the binary part of Mathlib's
+    [CompleteLattice (Subgroup G)] (Algebra.Group.Subgroup.Lattice),
+    over a finite group, without infinite meets and joins; the join is,
+    as in Mathlib, the meet of the subgroups above both, which Mathlib
+    proves is the closure of the union ([Subgroup.sup_eq_closure]), not
+    proved here; nothing is copied.
 
     Contents:
     1. Subgroups as maps to [Bool]

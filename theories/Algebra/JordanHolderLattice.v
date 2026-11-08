@@ -3,8 +3,8 @@
     two distinct elements maximal in [z] join to [z]; and if [x] and [y]
     are both maximal in [x ⊔ y], then [x ⊓ y] is maximal in [x]. The
     intervals [(x, x ⊔ y)] and [(x ⊓ y, y)] for [x] maximal in [x ⊔ y]
-    generate an equivalence relation [JHIso], the strongest for which
-    the Jordan–Hölder theorem holds; any equivalence relation containing
+    generate an equivalence relation [JHIso] (Mathlib's docstring
+    calls it the strongest for which the theorem can be proved); any equivalence relation containing
     those pairs, such as the isomorphism of quotient groups, contains
     it. Bool, with [false] maximal in [true], is an instance.
 

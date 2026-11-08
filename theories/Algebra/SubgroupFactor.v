@@ -9,9 +9,10 @@
     are isomorphic; normality in a subgroup being a proposition, this
     is an equivalence relation.
 
-    Original. The factor is Mathlib's [t ⧸ s.subgroupOf t] as it
-    appears in the Jordan–Hölder theorem for groups (Order.JordanHolder,
-    GroupTheory.QuotientGroup.Basic); nothing is copied.
+    Original. The factor is Mathlib's [t ⧸ s.subgroupOf t], the
+    quotients of [QuotientGroup.quotientInfEquivProdNormalizerQuotient]
+    (GroupTheory.QuotientGroup.Basic); Mathlib's Order.JordanHolder has
+    no instance for subgroups (a TODO there); nothing is copied.
 
     Contents:
     1. Isomorphisms of groups

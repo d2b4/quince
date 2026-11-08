@@ -7,6 +7,10 @@
     projection ([abses_kernel_iso]), and [B] the cokernel of the
     inclusion ([abses_cokernel_iso]); each needs only the exactness at
     [E] and the injectivity, or the surjectivity, at its own end.
+    [abses_cokernel_iso] and [abses_cokernel_iso_inv_beta] assume
+    [Univalence], where Coq-HoTT assumes [Funext], since the quotient
+    here is effective under [Univalence]; and [ab_cokernel] takes an
+    abelian domain, where Coq-HoTT's takes any group.
 
     Re-proved from Coq-HoTT Algebra.AbSES.Core ([abses_from_inclusion],
     [abses_kernel_iso], [abses_kernel_iso_inv_beta],

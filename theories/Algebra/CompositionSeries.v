@@ -2,7 +2,7 @@
     [t] is built from [b] by steps [x ↦ y] with [x] maximal in [y], so a
     series ends where its type says; its factors are the intervals
     [(x, y)] of its steps, last first, and its length is their number.
-    Every element of a series from [b] lies above [b]. Two series are
+    A series from [b] to [t] has [b ≤ t]. Two series are
     equivalent when their factors agree up to order and [JHIso], a
     permutation of factors in which each is replaced by an equivalent
     interval; equivalent series have one length.

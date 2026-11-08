@@ -9,8 +9,10 @@
 
     Re-proved from Coq-HoTT Algebra.AbSES.PullbackFiberSequence
     ([abses_pullback_inclusion_transpose_map] to
-    [abses_pullback_inclusion0_map']). Differences: the map [B -> F] is
-    an embedding because its projection to [E] is [E]'s inclusion, an
+    [abses_pullback_inclusion0_map']). Differences: the map [B -> F],
+    its cokernel and [abses_pullback_inclusion_transpose_beta] are
+    stated for [E]'s inclusion, where Coq-HoTT states them for any
+    embedding [i : B -> E]; the map [B -> F] is an embedding because its projection to [E] is [E]'s inclusion, an
     embedding, where Coq-HoTT composes embeddings through the pullback;
     the new inclusion [A -> F / B] is an embedding by the same
     projection, where Coq-HoTT lifts the coset relation to [A × B];

@@ -1,4 +1,4 @@
-(** The step of Sylow's first theorem. Let [H] be a subgroup of a finite
+(** The step of Sylow's first theorem, under Univalence. Let [H] be a subgroup of a finite
     group [G] with [pⁿ] elements, [p] prime, and let [pⁿ⁺¹] divide
     [|G|]. Acting on the cosets [G/H] by left multiplication, [H] fixes
     the coset [gH] exactly when [g] normalises [H], so the fixed cosets

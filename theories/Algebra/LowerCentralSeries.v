@@ -1,16 +1,19 @@
 (** The lower central series. The [n]-th term [γₙ] of a group is the
     whole group at [0] and the commutator subgroup [[γₙ, G]] at
     [n + 1]. Each is a normal subgroup, a proposition at each element,
-    and the series decreases. It lies above the derived series, term
+    and each term lies in the one before. It lies above the derived series, term
     by term. A homomorphism maps the lower central series into the
     lower central series, onto it when surjective.
 
     Original. The series and its properties are Mathlib's
     [lowerCentralSeries], [lowerCentralSeries_normal],
-    [lowerCentralSeries_antitone], [Subgroup.derived_le_lower_central],
-    [lowerCentralSeries.map] and [map_lowerCentralSeries]
-    (GroupTheory.Nilpotent), the last two for a surjection; nothing is
-    copied. Mathlib defines the series below a subgroup [S]; here it is
+    the successor step of [lowerCentralSeries_antitone],
+    [Subgroup.derived_le_lower_central], [lowerCentralSeries.map]
+    (deprecated at this commit for [map_lowerCentralSeries] with
+    [lowerCentralSeries_mono]) and [map_lowerCentralSeries]
+    (GroupTheory.Nilpotent), the last, an equality for any
+    homomorphism, here only its reverse inclusion for a surjection;
+    nothing is copied. Mathlib defines the series below a subgroup [S]; here it is
     the series of the whole group, Mathlib's [lowerCentralSeries ⊤].
 
     Contents:

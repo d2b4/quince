@@ -3,18 +3,19 @@
     [g] normalises [s] when [g s g⁻¹] lies in [s]. An element
     normalising two subgroups normalises their join, since the
     conjugate of the join contains both; the [g] with [g] and [g⁻¹]
-    normalising [w] form a subgroup, its normaliser; and the join of [w]
-    with a subgroup [y] that every element of [w] normalises is the set
-    of products [k h], [k] in [w] and [h] in [y], which is a subgroup
-    above both. The normaliser and the conjugate are those of
+    normalising [w] form a subgroup, its normaliser; and when every
+    element of [w] normalises a subgroup [y], the products [k h], [k] in
+    [w] and [h] in [y], form a subgroup containing the join [w ⊔ y]
+    (one inclusion of Mathlib's equality). The normaliser and the conjugate are those of
     [Normaliser] and [ConjugateSubgroup], read through [bool_pred]
     ([normaliser_pred_iff], [sb_conj_iff]).
 
     Original; the statements are Mathlib's [Subgroup.normalizer]
-    (Algebra.Group.Subgroup.Defs) and [Subgroup.mul_normal]
-    (Algebra.Group.Subgroup.Pointwise), here over the subgroups of a
-    finite group and with [y] normalised only by [w]; nothing is
-    copied.
+    (Algebra.Group.Subgroup.Defs) and
+    [Subgroup.coe_mul_of_left_le_normalizer_right]
+    (Algebra.Group.Subgroup.Pointwise; [Subgroup.mul_normal] is its
+    case [y] normal), here over the subgroups of a finite group, the
+    join only shown to lie in the products; nothing is copied.
 
     Contents:
     1. Normalising elements
@@ -170,7 +171,7 @@ Section Normalising.
   Example sb_product_at (w y : SB) (n : forall k, bool_pred w.1 k -> Normalises k y)
     : (sb_product w y n).1 = bool_of (in_product w y) := idpath.
 
-  (** The join of [w] and a subgroup [y] it normalises is their product. *)
+  (** The join of [w] and a subgroup [y] it normalises lies in their product. *)
   Lemma join_in_product (w y : SB) (n : forall k, bool_pred w.1 k -> Normalises k y) (a : A)
     (ha : bool_pred (w ⊔ y).1 a)
     : in_product w y a.

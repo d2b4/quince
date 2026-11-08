@@ -1,7 +1,7 @@
 (** Subgroups of subgroups, and preimages in a quotient group. A
     subgroup [Q] of the group of a subgroup [P] of [G] is a subgroup of
     [G], holding at [x] when [x] is in [P] and the pair is in [Q]; its
-    elements are those of [Q]. For a normal subgroup [N] of a finite
+    elements are those of [Q]. Under Univalence, for a normal subgroup [N] of a finite
     group, the elements of [G] whose class lies in a decidable subset
     [S] of [G/N] number [|S| · |N|], each class having [|N|] elements.
 

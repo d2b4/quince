@@ -12,7 +12,11 @@
     checked at [p⁻¹ y] for [y] in the split sequence, which moves
     every inverse onto a point, where Coq-HoTT moves them with
     [gpd_moveR_Vh] and [gpd_moveL_hM] and splits [A × B] by
-    [equiv_ab_biprod_ind_homotopy].
+    [equiv_ab_biprod_ind_homotopy]; [hfiber_cxfib'_pr1] replaces
+    [fmap_hfiber_abses_lemma] and [induced_map_eq], which are not
+    ported, nor is [abses_pullback_splits_induced_map'];
+    [hfiber_cxfib'_induced_map] is the map out of [F / B], where
+    Coq-HoTT's local map of that name goes out of [A × B].
 
     Contents:
     1. The centre of the fibre

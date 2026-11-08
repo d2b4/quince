@@ -6,10 +6,13 @@
     by [g] sends [H] onto a subset of [H] with as many elements, so onto
     [H]; and membership in the normaliser is decidable.
 
-    Original. The statement shapes are Mathlib's [Subgroup.normalizer],
-    [Subgroup.le_normalizer] and [Subgroup.normal_in_normalizer]
-    (Algebra.Group.Subgroup.Basic) and the finite case of
-    [mem_normalizer_fintype]; nothing is copied.
+    Original, under Univalence. The statement shapes are Mathlib's
+    [Subgroup.normalizer] and [Subgroup.le_normalizer]
+    (Algebra.Group.Subgroup.Defs), [Subgroup.normal_in_normalizer]
+    (Algebra.Group.Subgroup.Basic) and [Subgroup.mem_normalizer_fintype]
+    (Algebra.Group.Subgroup.Finite), the last for a finite group where
+    Mathlib needs only [H] finite, and with [g⁻¹Hg ⊆ H] in place of
+    [gHg⁻¹ ⊆ H]; nothing is copied.
 
     Contents:
     1. The normaliser

@@ -1,14 +1,14 @@
 (** The derived series. The [n]-th derived subgroup [G⁽ⁿ⁾] of a group
     is the whole group at [0] and the commutator subgroup
     [[G⁽ⁿ⁾, G⁽ⁿ⁾]] at [n + 1]. Each is a normal subgroup, a proposition
-    at each element, and the series decreases. The image of a subgroup
+    at each element, and each term lies in the one before. The image of a subgroup
     under a homomorphism is a subgroup; the commutator subgroup of two
     subgroups inside images lies in the image of the commutator
     subgroup, so a homomorphism maps the derived series into the
     derived series, onto it when surjective.
 
     Original. The series and its images are Mathlib's [derivedSeries],
-    [derivedSeries_normal], [derivedSeries_antitone],
+    [derivedSeries_normal], the successor step of [derivedSeries_antitone],
     [map_derivedSeries_le_derivedSeries] and
     [derivedSeries_le_map_derivedSeries] (GroupTheory.Solvable), and
     [Subgroup.commutator_le_map_commutator]

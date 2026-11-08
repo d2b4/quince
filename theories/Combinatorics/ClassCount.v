@@ -13,9 +13,9 @@
     a decidable superset is all of it.
 
     Original. The statement shapes are Mathlib's [Finset.sum_filter_add_sum_filter_not],
-    [Finset.card_eq_sum_ones] and the counting step of
-    [MulAction.card_modEq_card_fixedPoints] (GroupTheory.PGroup);
-    nothing is copied. FiniteTypes' [fcard_quotient] sums the classes.
+    [Fintype.card_eq_sum_ones] and the counting step of
+    [IsPGroup.card_modEq_card_fixedPoints] (GroupTheory.PGroup), the
+    counting under Univalence; nothing is copied. FiniteTypes' [fcard_quotient] sums the classes.
 
     Contents:
     1. Laws of [finadd]
