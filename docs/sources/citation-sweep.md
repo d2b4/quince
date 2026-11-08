@@ -43,9 +43,9 @@ none overstated, but one cited the wrong page and one the wrong section.
 
 | Verdict | Files |
 | --- | --- |
-| matches | 601 |
-| differs, says so | 375 |
-| overstated, reworded | 136 |
+| matches | 602 |
+| differs, says so | 380 |
+| overstated, reworded | 137 |
 | wrong result or page | 95 |
 | source unread | 6 |
 
@@ -787,6 +787,11 @@ recurrences", MIT, 1996-10-09 (batch 54):
 - The same, section 4.2.1.2, p. 88: `Acc_strong_stronger`, a normal term strongly accessible is accessible, through `α < ω^α`; section 19, Incompleteness and ordinal analysis (d).
 - Larchey-Wendling and Forster, arXiv 2003.04604v5, Lemma 10.1, p. 35:24: the relational semantics agrees with the cost-aware big-step semantics of Figure 3; section 19, Incompleteness and ordinal analysis (e1).
 - Kirst and Peters, CSL 2023, LIPIcs 252, remark after Lemma 32, p. 30:12: Q does not recognise addition as commutative, so both bounded forms are needed; section 19, Incompleteness and ordinal analysis (e3b2a).
+- Kirst and Hermes, J. Autom. Reason. 67:13 (2023), Theorem 26, p. 11: `H10` reduces to `Q′`, `Q` and `PA`; section 19, Incompleteness and ordinal analysis (e4a).
+- The same, Theorem 27, p. 11: assuming `LEM`, completeness of any extension of `Q′` satisfied by ℕ decides the halting problem; section 19, Incompleteness and ordinal analysis (e4a).
+- The same, Fact 28, p. 11: `H10` reduces to any axiomatisation satisfied by ℕ; section 19, Incompleteness and ordinal analysis (e4a).
+- The same, remarks, p. 12: `Q′` is incomplete under `LEM` by ℕ and the trivial model, and `∀x. Sx ≠ x` is independent in `Q`, violated by ℕ with a maximal number added; section 19, Incompleteness and ordinal analysis (e4a).
+- Larchey-Wendling and Forster, arXiv 2003.04604v5, proof of Theorem 4.3, p. 35:13: the equation's size is linear in the length of the list, and its degree is less than 4; section 19, Incompleteness and ordinal analysis (e4b2).
 
 ## Files
 
@@ -2005,3 +2010,10 @@ recurrences", MIT, 1996-10-09 (batch 54):
 | `theories/Logic/RobinsonBounded.v` | differs, says so | the same | the paper decides bounded quantifiers through iterated disjunctions in Q; here case splits and a finite search, no disjunction built, named in note 71 |
 | `theories/Logic/RobinsonMerge.v` | matches | the same | `fmerge` is the paper's `ψ(z)`, by `fbex_l` and `fbex_r`, and `z := x + y` its instantiation |
 | `theories/Logic/SigmaPrefix.v` | differs, says so | the same, Lemma 32 and proof, p. 30:12, rendered | Lemma 32 with `Q ⊢ φ ↔ ∃ψ` as `qequiv`, both implications at the formula's scope, and a vacuous quantifier for an empty prefix, named in note 73 |
+| `theories/Logic/RobinsonFriedman.v` | differs, says so | Kirst and Hermes, J. Autom. Reason. 67:13 (2023), the Springer PDF, Definition 29 to Lemma 33, p. 12, text; Theorem 34, p. 13, rendered, 2026-11-08 | the translation into ℕ by reading `⊥` as `A`, Lemma 33 for every positive sentence and Theorem 34's last step, named in the header and note 74; Q alone, added to both; remainder row (e4a2) |
+| `theories/Logic/Diophantine.v` | overstated, reworded | the same, Facts 20, 22, 25, p. 11, rendered, and section 4, pp. 9-10, text; Kirst and Peters, CSL 2023, LIPIcs 252, Definition 27, p. 30:11, and proof of Fact 34, p. 30:12, text | the header and note 75 cited Facts 20 to 25, but Fact 20, `φ_{p,q}` in every model of `Q′`, is not stated and Fact 25 is from Q, not `Q′`; header, ledger and note 75 reworded, Definition 27's page added; remainder row (e4a2) |
+| `theories/Logic/DioLogic.v` | differs, says so | Larchey-Wendling and Forster, arXiv 2003.04604v5, section 2.2, Definition 2.1 and Proposition 2.2, pp. 35:6-35:7, text | `dform`, `df_sem` and maps 1-5 as stated; relations `Type`-valued and `∨`, `∃` truncated, named in the header and note 76 |
+| `theories/Logic/DioFun.v` | matches | the same, Definition 2.3, Propositions 2.4 to 2.6, pp. 35:7-35:9, text | the maps and the division equivalence as stated; routes for `+`, `×`, `<`, `≠` named in note 76 |
+| `theories/Logic/DioConvex.v` | differs, says so | the same, Proposition 4.1, p. 35:12, text | Proposition 4.1 for two pairs, named in the header and note 77; remainder row (e4b3) |
+| `theories/Logic/DioSingle.v` | differs, says so | the same, Theorem 4.3 and Corollary 4.4, p. 35:13, rendered; section 3, pp. 35:11-35:12, text | a formula to one equation directly, unknowns `Fin m`, not through section 3's constraint lists, named in the header and note 77; a stale Contents line naming Proposition 4.5 removed; remainder row (e4b3) |
+| `theories/Logic/DioFinite.v` | differs, says so | the same, Proposition 4.5 and the paragraph after it, p. 35:13, rendered | the parameters cut down to `Fin n`, the unknowns finite from the start, named in the header and note 77; remainder row (e4b3) |

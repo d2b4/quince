@@ -21,7 +21,6 @@
     1. Polynomials with unknowns and parameters
     2. Single equations and the connectives
     3. Formulas to one equation (Theorem 4.3, Corollary 4.4)
-    4. Finitely many parameters (Proposition 4.5)
 
     Layer: Logic.
 

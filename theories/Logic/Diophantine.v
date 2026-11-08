@@ -12,9 +12,12 @@
     Original, following Kirst and Hermes, "Synthetic undecidability
     and incompleteness of first-order axiom systems in Coq", J. Autom.
     Reason. 67:13 (2023), section 4, pp. 9-11 (polynomials, [p*],
-    [φ_{p,q}], Facts 20 to 25), and Kirst and Peters, "Gödel's theorem
-    without tears", CSL 2023, LIPIcs 252, p. 30:12 (weak
-    Σ₁-representability, used in the proof of Fact 34).
+    [φ_{p,q}], Facts 22 and 25), and Kirst and Peters, "Gödel's theorem
+    without tears", CSL 2023, LIPIcs 252, Definition 27, p. 30:11
+    (weak Σ₁-representability), used in the proof of Fact 34, p. 30:12.
+    Fact 25 is derived here from Q, not from the four axioms of [Q'],
+    by Σ₁-completeness in place of Lemmas 23 and 24; Fact 20, [φ_{p,q}]
+    in every model of [Q'], is not stated.
 
     Contents:
     1. Polynomials

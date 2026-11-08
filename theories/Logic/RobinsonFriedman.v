@@ -15,6 +15,10 @@
     Reason. 67:13 (2023), section 5, Definition 29 to Theorem 34,
     pp. 12-13, where the translation adds a predicate [F] for [⊥];
     here [⊥] is read as [A] in the model ([tsat]'s second argument).
+    Theorem 34 takes any axiomatisation extending [Q'] whose
+    translation holds in ℕ; here Q alone, and only the step from a
+    classical derivation to truth in ℕ, not the reduction from [H10]
+    or the consequence for completeness.
 
     Contents:
     1. ℕ with equations up to [A]
