@@ -10,7 +10,7 @@
     data and their paths to the trivial case by path induction.
 
     Adapted from Coq-HoTT (commit fd312335), module
-    Homotopy.Join.Core (lines 173-296); the Coq-HoTT contributors. The
+    Homotopy.Join.Core (lines 175-294); the Coq-HoTT contributors. The
     module is outside the closed core of Coq-HoTT
     (docs/standards/kernel.md), so it is re-proved here, with
     upstream's definitions and proofs. Upstream types [join_rec] with

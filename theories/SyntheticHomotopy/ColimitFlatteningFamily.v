@@ -9,7 +9,7 @@
     proves it universal, the flattening lemma.
 
     Adapted from Coq-HoTT (commit fd312335), module
-    Colimits.Colimit_Flattening (lines 1–83); the Coq-HoTT contributors.
+    Colimits.Colimit_Flattening (lines 1–79); the Coq-HoTT contributors.
     The module is outside the closed core of Coq-HoTT
     (docs/standards/kernel.md), so it is re-proved here, over
     SyntheticHomotopy/DDiagram's dependent diagrams.

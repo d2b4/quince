@@ -1,4 +1,4 @@
-(** Functoriality and symmetry of the smash product. Two maps out of
+(** Functoriality of the smash product (its symmetry is [SmashSym]). Two maps out of
     [Smash A B] are homotopic when they agree on the points and on the
     glue paths ([Smash_ind_FlFr]). Pointed maps [f], [g] give
     [functor_smash f g : Smash A B ->* Smash X Y], which respects
@@ -6,7 +6,7 @@
     1-bifunctor on pointed types ([is1bifunctor_smash]).
 
     Adapted from Coq-HoTT (commit fd312335), module Homotopy.Smash
-    (lines 222-372); the Coq-HoTT contributors. The module is outside
+    (lines 220-372); the Coq-HoTT contributors. The module is outside
     the closed core of Coq-HoTT (docs/standards/kernel.md), so it is
     re-proved here, with upstream's proofs, onto Categories' wild
     categories and [WildPType]'s instances for pointed types.

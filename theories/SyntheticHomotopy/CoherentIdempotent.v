@@ -4,8 +4,9 @@
     ([retract_retractof_qidem]); likewise the splittings of a fixed map
     [f] are a retract of its quasi-idempotent structures, and the
     splittings inducing a given pre-idempotence witness a retract of
-    the quasi-idempotence witnesses extending it. Splitting the first of
-    these idempotents in turn defines [IsIdempotent f], the fully
+    the quasi-idempotence witnesses extending it. Splitting the
+    idempotent of [splitting_retractof_isqidem f] defines
+    [IsIdempotent f], the fully
     coherent idempotent structures on [f], of the size of [X], and
     [Idempotent X] is equivalent to [RetractOf X]
     ([equiv_idempotent_retractof]). For the identity, the splittings
@@ -22,9 +23,12 @@
     [retract_retractof_qidem], "Fully coherent idempotents" and
     "Quasi-idempotents need not be fully coherent"); the Coq-HoTT
     contributors. The module is outside the closed core of Coq-HoTT
-    (docs/standards/kernel.md), so it is re-proved here. Lurie's Higher
-    Topos Theory, Corollary 4.4.5.14, is cited from upstream's comment
-    and has not been checked against the work (backlog 2026-10-23).
+    (docs/standards/kernel.md), so it is re-proved here. Upstream's
+    comment cites Lurie's Higher Topos Theory, Corollary 4.4.5.14: in
+    the author's version of April 9, 2017 (the 2009 edition), p. 307,
+    an idempotent extends to [Idem+] exactly when it has a colimit,
+    and by Corollary 4.4.5.7 (p. 305) the functors on [Idem+] are,
+    up to a trivial fibration, the retraction diagrams.
 
     Layer: SyntheticHomotopy.
 

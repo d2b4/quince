@@ -6,7 +6,7 @@
     types is the total space ([flattening_lemma]).
 
     Adapted from Coq-HoTT (commit fd312335), module
-    Colimits.Colimit_Flattening (lines 84–233); the Coq-HoTT
+    Colimits.Colimit_Flattening (lines 81–233); the Coq-HoTT
     contributors. The module is outside the closed core of Coq-HoTT
     (docs/standards/kernel.md), so it is re-proved here.
 

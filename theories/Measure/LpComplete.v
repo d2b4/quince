@@ -15,9 +15,12 @@
     Re-proved from FormalML ProbTheory/RandomVariableLpR (the
     completeness of [LpRRVq_UniformSpace], through [cauchy_filter_sum];
     the module names no author; IBM's FormalML project); Folland, *Real
-    Analysis*, Theorem 6.6, for the statement.
-    Changes: sequences in place of Cauchy filters; the indices by
-    bounded search, so no choice.
+    Analysis*, Theorem 6.6, for the statement. The statement is Axler,
+    *Measure, Integration & Real Analysis* (GTM 282, 2020), 7.20, p. 204,
+    for real-valued functions and [p < ∞] ([p = ∞] is [LinfComplete]).
+    Changes: sequences in place of Cauchy filters; any measure, where
+    FormalML's is a probability space; the indices by bounded search, so
+    no choice.
 
     Contents:
     1. Geometric gaps
@@ -101,7 +104,8 @@ Section Cauchy.
                              -> lp_norm mu p (fun x => F m x - F n x) < pow (1 / 2) k}
     := minimal_n _ (fun N => LEM _ _) (c _ (pow_lt _ k (Rhalf_pos 1 Rlt_0_1))).
 
-  (** The Riesz-Fischer theorem: [Lᵖ] is complete. *)
+  (** The Riesz-Fischer theorem for functions, Axler 7.20: a Cauchy
+      sequence in [ℒᵖ] has a limit in [ℒᵖ]. *)
   Theorem lp_cauchy_limit (c : IsLpCauchy)
     : {G : X -> R & {_ : IsLp mu p G & forall eps, 0 < eps
         -> merely {N : nat & forall n, (N <= n)%nat -> lp_norm mu p (fun x => G x - F n x) < eps}}}.

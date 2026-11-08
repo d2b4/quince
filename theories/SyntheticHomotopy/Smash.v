@@ -7,7 +7,7 @@
     [Smash_rec], and their computation rules on the glue paths.
 
     Adapted from Coq-HoTT (commit fd312335), module Homotopy.Smash
-    (lines 1-221); the Coq-HoTT contributors. The module is outside
+    (lines 1-218); the Coq-HoTT contributors. The module is outside
     the closed core of Coq-HoTT (docs/standards/kernel.md), so it is
     re-proved here, with upstream's definitions and proofs, over the
     kernel's pushouts and dependent paths.

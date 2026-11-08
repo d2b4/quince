@@ -8,7 +8,7 @@
     ([Join_rec_nat]), all without function extensionality.
 
     Adapted from Coq-HoTT (commit fd312335), module
-    Homotopy.Join.Core (lines 297-450); the Coq-HoTT contributors. The
+    Homotopy.Join.Core (lines 296-448); the Coq-HoTT contributors. The
     module is outside the closed core of Coq-HoTT
     (docs/standards/kernel.md) and imports Coq-HoTT's WildCat, above
     the kernel line, so it is re-proved here onto Quince's wild

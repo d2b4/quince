@@ -11,8 +11,9 @@
     quasi-idempotent"); the Coq-HoTT contributors. The module is outside
     the closed core of Coq-HoTT (docs/standards/kernel.md), so it is
     re-proved here. The Higher Algebra lemma is cited from upstream's
-    comment, without its edition, and has not been checked against the
-    work (backlog 2026-10-23).
+    comment, without its edition; the author's version of September 18,
+    2017 has no Lemma 7.3.5.14, and the lemma meant was not found there
+    (backlog 2026-10-23).
 
     Layer: SyntheticHomotopy.
 

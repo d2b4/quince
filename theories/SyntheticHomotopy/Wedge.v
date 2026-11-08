@@ -9,7 +9,7 @@
     binary coproduct of pointed types ([hasbinarycoproducts_ptype]).
 
     Adapted from Coq-HoTT (commit fd312335), module Homotopy.Wedge
-    (lines 1-204); the Coq-HoTT contributors. The module is outside the
+    (lines 1-201); the Coq-HoTT contributors. The module is outside the
     closed core of Coq-HoTT (docs/standards/kernel.md), so it is
     re-proved here, with upstream's definitions and proofs, onto
     Categories' wild categories and [WildPType]'s instances for pointed

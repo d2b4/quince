@@ -1,13 +1,13 @@
-(** Connectivity of wedges. A section of a family over [X * Y] along
-    the inclusion [wedge_incl X Y] of the wedge extends to the product
-    when it is given on each axis, compatibly at the base point
-    ([extension_wedge_incl]). So, for an [m+1]-connected [X] and an
+(** Connectivity of wedges. A section [d] over the wedge of a family
+    [P] over [X * Y] extends along [wedge_incl X Y] to any section [f]
+    of [P] over the product that agrees with [d] on each axis,
+    compatibly at the base point ([extension_wedge_incl]). So, for an [m+1]-connected [X] and an
     [n+1]-connected [Y], the inclusion of [X \/ Y] into [X * Y] is
     [m +2+ n]-connected ([conn_map_wedge_incl]), and a wedge of
     [n]-connected types is [n]-connected ([isconnected_wedge]).
 
     Adapted from Coq-HoTT (commit fd312335), module Homotopy.Wedge
-    (lines 390-454); the Coq-HoTT contributors. The module is outside
+    (lines 389-454); the Coq-HoTT contributors. The module is outside
     the closed core of Coq-HoTT (docs/standards/kernel.md), so it is
     re-proved here, with upstream's proofs, over the kernel's wedge
     connectivity lemma [wedge_incl_elim] (Truncations.Connectedness).

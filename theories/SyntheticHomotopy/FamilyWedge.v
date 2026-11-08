@@ -9,7 +9,7 @@
     product of the family ([fwedge_incl]).
 
     Adapted from Coq-HoTT (commit fd312335), module Homotopy.Wedge
-    (lines 205-274); the Coq-HoTT contributors. The module is outside
+    (lines 203-275); the Coq-HoTT contributors. The module is outside
     the closed core of Coq-HoTT (docs/standards/kernel.md), so it is
     re-proved here, with upstream's definitions and proofs, onto
     Categories' wild categories and [WildPType]'s instances for pointed

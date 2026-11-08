@@ -6,9 +6,9 @@
     point outside the image the left one is empty and the right one
     contractible. Reading a family as a functor on the paths of [X],
     with [MapFam] its transformations, the two are the left and right
-    Kan extensions: their units and counits, their universal
-    properties, contractible with funext, and their adjunctions to
-    restriction along [j], are in [TypeFamKanExtUniv]; that the
+    Kan extensions: their units and counits are in section 2 below;
+    their universal properties, contractible with funext, and their
+    adjunctions to restriction along [j] are in [TypeFamKanExtUniv]; that the
     extensions along an embedding are embeddings of type families is in
     [TypeFamKanExtEmbed].
 

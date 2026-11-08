@@ -15,7 +15,7 @@
     (docs/standards/kernel.md), so it is re-proved here. The graph is
     Combinatorics/Graph's [PreGraph] in place of Coq-HoTT's
     [Diagrams.Graph], whose record it is; an edge type is [edge G i j]
-    where upstream writes [edge G i j].
+    where upstream writes [G i j].
 
     Contents:
     1. Diagrams

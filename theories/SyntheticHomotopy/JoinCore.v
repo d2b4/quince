@@ -6,7 +6,7 @@
     [joinl a = joinl a'] through a point of [B].
 
     Adapted from Coq-HoTT (commit fd312335), module
-    Homotopy.Join.Core (lines 1-172); the Coq-HoTT contributors. The
+    Homotopy.Join.Core (lines 1-173); the Coq-HoTT contributors. The
     module is outside the closed core of Coq-HoTT
     (docs/standards/kernel.md), so it is re-proved here, with
     upstream's definitions and proofs. Upstream's [Join] is [JoinT],

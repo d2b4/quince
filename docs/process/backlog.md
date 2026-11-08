@@ -137,12 +137,16 @@ maintain status columns. Pitfalls met while proving are in
   `Idempotents`; the work was not in the library, so neither the
   lemma's number nor its edition was checked. Read it in a dated
   version of Higher Algebra and give the edition, or correct the number.
-- 2026-10-23: `SyntheticHomotopy/CoherentIdempotent`'s header and
-  upstream comment cite Lurie's Higher Topos Theory, Corollary
-  4.4.5.14 (and section 4.4.5), from Coq-HoTT's comment in
-  `Idempotents`; the work was not in the library, so neither the
-  number nor the edition was checked. Read it in a dated version of
-  Higher Topos Theory and give the edition, or correct the number.
+  The citation sweep (2026-11-07) read the author's version of
+  September 18, 2017: its section 7.3.5 ends at Lemma 7.3.5.13, and no
+  lemma there on idempotents with one extra datum was found; the number
+  is likely from an earlier version.
+- 2026-11-07: the third column of `docs/sources/ledger/Coq-HoTT.md`
+  mixes conventions: rows for whole modules of section 32's first rows
+  (`Diagrams/*`, `EquivGroupoids`, `Equiv/Relational`, `Functorish`,
+  `Idempotents`) give total lines, where section 32's map counts
+  non-blank lines and most later rows count the range's non-blank lines.
+  Fix one convention in `docs/sources/ledger.md` and recount.
 - 2026-10-23: a module of a kernel directory outside the closed core
   may itself import `WildCat` or `Categories`, above the kernel line
   (`Colimits/CoeqUnivProp` imports nine `WildCat` modules), and
@@ -357,7 +361,9 @@ maintain status columns. Pitfalls met while proving are in
   `docs/sources/citation-sweep.md`, or cite a work that can be read.
   `Probability/DensityHalfLine` cites the same book's Theorem 2.28 the same
   way, also marked source unread (batch 24 of the sweep, 2026-11-07); so does
-  `Probability/DensityIntegrable` (batch 28, 2026-11-07).
+  `Probability/DensityIntegrable` (batch 28, 2026-11-07). `Measure/LpComplete`
+  cites its Theorem 6.6 the same way (audit of 2026-11-07); its statement is
+  checked against Axler 7.20 instead, so there Folland may simply be dropped.
 - 2026-11-07: map row Characteristic functions (c4) of section 22 cites
   Billingsley, *Probability and Measure*, section 26, from memory. Read
   it (with the edition and the theorem's number and page), or drop it:

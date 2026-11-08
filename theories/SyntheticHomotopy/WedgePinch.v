@@ -6,7 +6,7 @@
     [wedge_pr2_psusp_pinch]).
 
     Adapted from Coq-HoTT (commit fd312335), module Homotopy.Wedge
-    (lines 275-389); the Coq-HoTT contributors. The module is outside
+    (lines 277-387); the Coq-HoTT contributors. The module is outside
     the closed core of Coq-HoTT (docs/standards/kernel.md), so it is
     re-proved here, with upstream's proofs. Upstream's [psusp X] and
     [loop_susp_unit X x] (from [Pointed/pSusp], outside the core and

@@ -99,7 +99,7 @@ Notes:
 10. (Minkowski's inequality for `Σ_{j < K} |dⱼ|` as a bound on `∫ |Σ dⱼ|ᵖ` in `[0, ∞]`, carried through the recursion in place of `IsLp`, whose closure lemmas raise its universe)
 11. (`islp_Rbar_lim_telescope_abs`, `cauchy_filter_sum_abs`, `cauchy_filter_Rbar_rvlim1`, lines 1540-1930 and 2470-3100 read)
 12. (sequences in place of Cauchy filters; the telescoping bound by monotone convergence, not Fatou's lemma; the limit by `Measure/AELimit`)
-13. (the completeness of `LpRRVq_UniformSpace` through `cauchy_filter_sum`, lines 2290-2470 and 3330-3500 read)
+13. (the completeness of `LpRRVq_UniformSpace` through `cauchy_filter_sum`, lines 2290-2470 and 3330-3500 read; at `8ee433dc` the limit is `LpRRV_lim` (line 3469), its convergence `L2RRV_lim_complete` (line 4343, for every `p` despite its name) and the quotient's `LpRRVq_lim_complete` (line 4470), over a probability space; the statement is Axler, *Measure, Integration & Real Analysis* (2020), 7.20, p. 204)
 14. (a Cauchy sequence of functions; indices by bounded search under `ExcludedMiddle`, so no choice; the quotient's completeness blocked, see the backlog)
 15. (the pairwise bounds joined by a countable conjunction of almost-everywhere statements; the limit by `Measure/AELimit`; stated for sequences of functions)
 16. (`LpRRVq_lim_complete`, lines 4470-4505 read) and ProbTheory/RandomVariableLinf (`LiRRVq_Linf_sequential_complete`, lines 2107-2140 read)

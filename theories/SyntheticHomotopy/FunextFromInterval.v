@@ -2,7 +2,7 @@
     recursion computes judgmentally on the end points gives naive
     funext, so funext: a homotopy [p] is a map from the interval to the
     function type, and [ap] of it on the segment is a path of
-    functions. The interval may be the suspension of the unit type,
+    functions. The interval may be the suspension of the unit type, or
     [Trunc (-1) Bool], whose recursion into a proposition computes
     judgmentally, or, given funext, the impredicative [Trm Bool]; so
     funext holds exactly when such an interval exists.

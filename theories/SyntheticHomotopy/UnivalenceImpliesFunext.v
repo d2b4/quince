@@ -8,7 +8,9 @@
     Adapted from Coq-HoTT (commit fd312335), module
     Metatheory.UnivalenceImpliesFunext; the Coq-HoTT contributors. The
     module is outside the closed core of Coq-HoTT
-    (docs/standards/kernel.md), so it is re-proved here.
+    (docs/standards/kernel.md), so it is re-proved here. Univalence is
+    an explicit argument where upstream's is an instance, and
+    [univalence_isequiv_postcompose] takes the map explicitly.
 
     Contents:
     1. Postcomposition with an equivalence
