@@ -39,9 +39,9 @@ none overstated, but one cited the wrong page and one the wrong section.
 
 | Verdict | Files |
 | --- | --- |
-| matches | 456 |
-| differs, says so | 236 |
-| overstated, reworded | 112 |
+| matches | 481 |
+| differs, says so | 240 |
+| overstated, reworded | 113 |
 | wrong result or page | 79 |
 | source unread | 6 |
 
@@ -617,6 +617,28 @@ UniMath at `5ed6c6b7` and Coq-HoTT at `fd312335`, section 7's modules (batch 40)
   p. 8: the splittings of a relative monad form a category, the Kleisli
   splitting initial and the Eilenberg–Moore one terminal; section 17,
   Syntax with binding (c1).
+- Orton and Pitts, arXiv 1712.04864v4, Theorem 5.13, p. 13: an object
+  `N` with decidable equality is fibrant; Theorem 5.14, p. 14: fibrant
+  coproducts; section 17, Kan fibrations of cubical sets (d1).
+- The same, Remark 5.16, p. 15: function extensionality for the path
+  types of (5.27); section 17, Kan fibrations of cubical sets (e2b).
+- The same, Corollary 8.5, p. 28: presheaves on a small category with
+  finite products and a non-trivial connection algebra `i`, with
+  decidable `C(c, i)`, satisfy every axiom of Figure 1 with `I = yi` and
+  `Cof = Ω_dec`; section 17, Kan fibrations of cubical sets (f2).
+- Hofmann, "Syntax and semantics of dependent types" (1997), preprint,
+  section 4.2, p. 46: the presheaf model supports natural numbers and
+  other inductive types, and universes when the ambient set theory does,
+  remarked without proof; section 17, Kan fibrations of cubical sets
+  (b1).
+- Bezem, Coquand and Huber, TYPES 2013, LIPIcs 26 (2014), Theorem 7,
+  p. 120: Kan structures on identity types; section 17, Kan fibrations of
+  cubical sets (e2b).
+- Angiuli et al., MSCS 31(4) (2021), Theorem 2, p. 461 (stated on
+  p. 434): for `Cof ⊆ Ω_dec` closed under `=_I`, `∨` and `∀`, a universe
+  `Uᵢ` of families with diagonal Kan composition, closed under Π, Σ,
+  path and glue types and itself Kan; section 17, Glue types and a
+  univalent universe.
 
 ## Files
 
@@ -1511,3 +1533,33 @@ UniMath at `5ed6c6b7` and Coq-HoTT at `fd312335`, section 7's modules (batch 40)
 | `theories/TypeTheory/LatticeTerm.v` | matches | Buchholtz and Morehouse, Definition 2 and Proposition 2, p. 6 | the normal form by Shannon's expansion is the file's, as note 228 says |
 | `theories/Categories/ObjectPower.v` | matches | none | cites no work |
 | `theories/TypeTheory/CubeUniversal.v` | matches | Angiuli et al., MSCS 31(4) (2021), section 1.2, p. 427, and p. 462, text, 2026-11-07 | stated there without proof, as the header says |
+| `theories/TypeTheory/CubeSieve.v` | matches | Orton and Pitts, LMCS 14(4:23) (2018), arXiv 1712.04864v4, Definition 8.3, p. 28, text; Angiuli et al., MSCS 31(4) (2021), p. 462, text, 2026-11-07 | `Ω_dec`, the decidable sieves |
+| `theories/TypeTheory/CubeCofibration.v` | differs, says so | Angiuli et al., MSCS 31(4) (2021), Proposition 2, p. 462, text, 2026-11-07 | the Cartesian cubes' case of a proposition about any finite product category with decidable homs into `I`, as the header's description says; the general case is a new absent row, Kan fibrations of cubical sets (a2) |
+| `theories/TypeTheory/PresheafLift.v` | matches | Hofmann, "Syntax and semantics of dependent types" (1997), preprint of 54 pages (archived copy of the author's LMU page), section 4.1, p. 45, text, 2026-11-07 | `Γ.σ`, `p` and `v` |
+| `theories/TypeTheory/PresheafSigma.v` | differs, says so | the same, section 4.2, p. 46 | Σ stage-wise; the universe's codes as hypotheses, named, as for `PresheafTypes` in batch 46. No absent row: the codes are a device for sizes, not a part of the result |
+| `theories/TypeTheory/PresheafSigmaPair.v` | matches | the same | the term formers Hofmann omits |
+| `theories/TypeTheory/PresheafPiData.v` | matches | the same | the fibre of `Π(σ, τ)` at `γ` as natural families over `w : J → I` |
+| `theories/TypeTheory/PresheafPi.v` | differs, says so | the same | as `PresheafSigma`, for Π |
+| `theories/TypeTheory/PresheafPiSubst.v` | matches | the same | the substitution law Hofmann calls routine |
+| `theories/TypeTheory/PresheafPiLam.v` | matches | the same | `λ(M)` and application `f(id, x)` as there |
+| `theories/TypeTheory/PresheafPiStr.v` | matches | the same | "dependent function spaces in the strict sense" |
+| `theories/TypeTheory/KanFamily.v` | matches | Angiuli et al., MSCS 31(4) (2021), Definition 1, p. 431, rendered; Orton and Pitts, LMCS 14(4:23) (2018), arXiv 1712.04864v4, Definition 5.7, p. 10, text, 2026-11-07 | tube, cap and composite as in Definition 1 |
+| `theories/TypeTheory/KanStructure.v` | matches | the same; Cohen, Coquand, Huber and Mörtberg, arXiv 1611.02108v1, Definition 13, p. 19, text | uniformity as in Definition 13 |
+| `theories/TypeTheory/KanSubst.v` | matches | Bezem, Coquand and Huber, TYPES 2013, Theorem 4, p. 118, text; Orton and Pitts, LMCS 14(4:23) (2018), arXiv 1712.04864v4, Definition 5.8, pp. 10–11 | `α[γ] e p = α e (γ ∘ p)` is on p. 11, inside Definition 5.8 |
+| `theories/TypeTheory/CwFStructured.v` | matches | Orton and Pitts, LMCS 14(4:23) (2018), arXiv 1712.04864v4, Definition 5.8 and (5.11)–(5.12), pp. 10–11, text | the same |
+| `theories/TypeTheory/KanCwF.v` | matches | the same; Bezem, Coquand and Huber, Theorem 4, p. 118 | `A1 = A` and `(Aσ)τ = A(στ)` with Kan structures |
+| `theories/TypeTheory/KanFill.v` | matches | Orton and Pitts, LMCS 14(4:23) (2018), arXiv 1712.04864v4, Lemma 5.10, (5.14)–(5.16), p. 11, text | the connections of their filler, and the diagonal composite used instead, named |
+| `theories/TypeTheory/KanSigma.v` | matches | the same, Theorem 5.11, (5.19), p. 12; Bezem, Coquand and Huber, Theorem 6, p. 120, text | fill in `A`, compose in `B` over the filler |
+| `theories/TypeTheory/KanCoe.v` | matches | the same, Theorem 5.12, (5.21), p. 13 | `f1 := fill e α1 p ⊥ elim∅ a1` |
+| `theories/TypeTheory/KanPiApp.v` | matches | the same; Hofmann, "Syntax and semantics of dependent types" (1997), preprint of 54 pages (archived copy of the author's LMU page), section 4.2, p. 46 | `f2 u i := f u i (f1 i)` |
+| `theories/TypeTheory/KanPiValue.v` | matches | the same, (5.21)–(5.23), p. 13; Bezem, Coquand and Huber, Theorem 5 and its proof, pp. 118–119, text | the family over `f : I − x → K` with its naturality (1) |
+| `theories/TypeTheory/KanPiTerm.v` | matches | the same | the same |
+| `theories/TypeTheory/KanPi.v` | matches | the same | Theorem 5.12 over the Cartesian cubes, uniformity proved, as the map row says |
+| `theories/TypeTheory/PresheafPath.v` | differs, says so | Orton and Pitts, LMCS 14(4:23) (2018), arXiv 1712.04864v4, Theorem 5.15, (5.26)–(5.27), p. 14, and (4.1), p. 6, text | the codes as hypotheses, named, as `PresheafSigma` |
+| `theories/TypeTheory/KanJoin.v` | matches | the same, Definition 5.3, (5.4), p. 7, and (5.29), p. 15 | the join of compatible partial elements |
+| `theories/TypeTheory/KanPathRead.v` | matches | the same, (4.1), p. 6, and (5.27), p. 14 | |
+| `theories/TypeTheory/KanPathProblem.v` | matches | the same, (5.26), p. 14, and (5.29), p. 15 | |
+| `theories/TypeTheory/KanPathPoint.v` | matches | the same, (5.29), p. 15 | |
+| `theories/TypeTheory/KanPathComp.v` | matches | the same | `α e p' (φ ∨ i = 0 ∨ i = 1) (f' ∪ f0 ∪ f1) (q i)` as there |
+| `theories/TypeTheory/KanPath.v` | matches | the same, Theorem 5.15, p. 14, and Definition 5.7, p. 10 | over the cubes, uniformity proved, as the header says |
+| `theories/TypeTheory/CubeAxioms.v` | overstated, reworded | Orton and Pitts, LMCS 14(4:23) (2018), arXiv 1712.04864v4, Figure 1, p. 4, Theorems 8.2 and 8.4, pp. 27–28, text; Angiuli et al., MSCS 31(4) (2021), pp. 433–434, text, 2026-11-07 | the header and map row (f) cited ax1 to ax9; ax9, strictness, is not proved, as note 242 said. Both now say so, and ax9 with Theorem 8.2's general case is a new absent row, (f2) |

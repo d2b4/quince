@@ -15,7 +15,9 @@
 
     Original, following Orton and Pitts, "Axioms for modelling cubical
     type theory in a topos", LMCS 14(4:23) (2018), arXiv 1712.04864v4,
-    Figure 1, page 4 (ax1 to ax9), and Theorem 8.2, page 27 (a
+    Figure 1, page 4 (ax1 to ax8; ax9, strictness, which Theorem 8.4,
+    page 28, gives for [Cof] within [Ω_dec], is not proved here), and
+    Theorem 8.2, page 27 (a
     representable interval satisfies ax1 over a cosifted category, as one
     with finite products is); Angiuli, Brunerie, Coquand, Harper, Hou and
     Licata, "Syntax and models of Cartesian cubical type theory", MSCS
