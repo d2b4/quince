@@ -17,7 +17,8 @@
     and 15, pp. 34-35, the arithmetic axioms with their quantifiers
     lifted to the meta level, each derived by cases on whether an
     equation holds, and Theorem 17, p. 38, consistency through the
-    closure of every theorem. Their axioms are those of a Hilbert
+    closure of every theorem, stated as no [A] with [¬A]; here as no
+    derivation of [⊥]. Their axioms are those of a Hilbert
     calculus for PA; here they are Quince's [q_axiom], with equality's
     own axioms among them, and the induction schema is left to (f6b).
 

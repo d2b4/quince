@@ -19,7 +19,9 @@
     21, the induction schema, p. 36; Definition 22, the inductive
     iterate, Definition 23, its use for the ω-rule, and Definition 24,
     the inductive chain, pp. 36-37; Examples 16-18, pp. 37-38, and the
-    height bound [α + 4m + 1] and Theorem 17 ([PA_Consistent]), p. 38.
+    height bound [α + 4m + 1] and Theorem 17 ([PA_Consistent]), p. 38,
+    stated as no [A] with [¬A]; here as no derivation of [⊥]
+    ([peano_consistent_pw]).
     Their ω-rule ranges over closed terms, so an iterate at the
     numeral [m] is moved to a term of value [m] by a cut with
     [LEM_term]; here the ω-rule ranges over numerals and no cut is

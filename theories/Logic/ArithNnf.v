@@ -5,7 +5,8 @@
     number of free variables as [Logic/Syntax]'s [form]. Negation
     [nneg] is a function, pushed to the literals, and an involution
     ([nneg_nneg]); it keeps the rank ([nrank_nneg]), the number of
-    connectives above the literals, and commutes with substitution
+    connectives above the literals along the longest branch, and
+    commutes with substitution
     ([nsubst_nneg]). A quantifier is instantiated by a numeral
     ([ninst]). A closed literal is true when the values of its sides
     in ℕ are equal, or unequal ([nlit_true]), which is decidable.

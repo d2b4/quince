@@ -16,7 +16,9 @@
     Theorem 11, the embedding with the height and degree computed
     from the derivation, and Definition 19, generalisation over every
     closed instance, which here is the quantification over [σ] in the
-    induction hypothesis. Their source calculus is a Hilbert calculus
+    induction hypothesis. Their Theorem 16, p. 32, the closure of a
+    theorem by any closed term, is the counterpart of [pw_embed] under
+    a closing substitution. Their source calculus is a Hilbert calculus
     for PA with its axioms; here it is [nd] without axioms, which (f6)
     adds.
 

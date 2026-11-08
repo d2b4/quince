@@ -17,8 +17,9 @@
     the construction of [¬A ∨ A] by induction on the connectives of
     [A] at height [2n + 1], and Theorem 9, [LEM_term], p. 20, for two
     formulas equal up to closed terms of equal value. Here a height
-    bounds the premises' heights, so the bound is [2n], and the two
-    forms are one lemma over substitutions.
+    bounds the premises' heights, so the bound is [2n], with [n] the
+    rank rather than their number of connectives, and the two forms
+    are one lemma over substitutions.
 
     Contents:
     1. Substitution of formulas

@@ -44,7 +44,7 @@ none overstated, but one cited the wrong page and one the wrong section.
 | Verdict | Files |
 | --- | --- |
 | matches | 629 |
-| differs, says so | 407 |
+| differs, says so | 412 |
 | overstated, reworded | 139 |
 | wrong result or page | 98 |
 | source unread | 6 |
@@ -812,6 +812,8 @@ recurrences", MIT, 1996-10-09 (batch 54):
 - The same, p. 10: predecessor and multiplication on notations, closed under normal forms; section 19, Incompleteness and ordinal analysis (f1).
 - The same, Lemma 5, p. 14: a formula `((C ∨ A) ∨ B)` is a theorem of `PA_ω` iff `(C ∨ (A ∨ B))` is; section 19, Incompleteness and ordinal analysis (f2).
 - The same, Lemma 6, p. 14: the height of a derivation in `PA_ω` is in normal form; section 19, Incompleteness and ordinal analysis (f2).
+- Bryce and Goré, arXiv 2603.00487v1, Theorem 10, p. 20: a closed theorem of PA derivable in `PA_ω` at some height and degree; section 19, Incompleteness and ordinal analysis (f5b2).
+- The same, Example 13, p. 33: the Hilbert axiom `A → (B → A)` derived in `PA_ω` from excluded middle by weakening and exchange; section 19, Incompleteness and ordinal analysis (f5b1).
 
 ## Files
 
@@ -2091,8 +2093,13 @@ recurrences", MIT, 1996-10-09 (batch 54):
 | `theories/Logic/RobinsonRosser.v` | differs, says so | the same, Fact 34 and proof, pp. 30:12-30:13, rendered | `φ'` and `φ` as the paper's; `ψ` positive added, not in the paper, now named in the header and note 104; the tail derived from `Δ₁` decisions, named already |
 | `theories/Logic/RobinsonFact34.v` | differs, says so | the same, Fact 34 and proof, pp. 30:12-30:13, rendered; Theorems 29, 30, p. 30:11, text | `CTQ` has no `Σ₁` condition, named in the header and now in the docstring and ledger row; remainder (e5d) added |
 | `theories/Logic/CantorArith.v` | matches | Bryce and Goré, arXiv 2603.00487v1, section 2.2, p. 10, text, 2026-11-08 | the paper names the operations and omits them; the header says so, and claims no numbered result |
-| `theories/Logic/ArithNnf.v` | differs, says so | the same, Definition 11, p. 10, text | their `¬`, `∨`, `∀` over atoms against negation normal form with `∧`, `∃`, scoped; named in the header and note 107; no remainder, a restatement |
-| `theories/Logic/PAOmega.v` | differs, says so | the same, Definitions 12-14, pp. 11-13, p. 12 rendered | lists for sequents, height and cut bounds, ω-rule over numerals named; their weakening, a height-raising rule, now also named in the header |
+| `theories/Logic/ArithNnf.v` | differs, says so | the same, Definition 11, p. 10, text | their `¬`, `∨`, `∀` over atoms against negation normal form with `∧`, `∃`, scoped; named in the header and note 107; `nrank` as the longest branch, against their count of all connectives, named in batch 88; no remainder, a restatement |
+| `theories/Logic/PAOmega.v` | differs, says so | the same, Definitions 12-14, pp. 11-13, p. 12 rendered | lists for sequents, height and cut bounds, ω-rule over numerals named; their weakening, a height-raising rule, now also named in the header, and in batch 88 rank against their count of all connectives |
 | `theories/Logic/PAOmegaInversion.v` | wrong result or page | the same, Theorem 12, p. 24, text; proof of Theorem 14, p. 30, text | Theorem 12 as restated; the false-atom step cited to the proof of Theorem 13 is in Theorem 14's, corrected in the header and note 109 |
 | `theories/Logic/PAOmegaReduce.v` | wrong result or page | the same, proof of Theorem 14, pp. 29-31, text; Theorem 14, p. 28, rendered | the cut cases are in the proof of Theorem 14, pp. 29-31, not of Theorem 13, pp. 28-31; corrected in the header, ledger row, note 110 and map row (f3), which also now gives the height bound in full |
 | `theories/Logic/PAOmegaCutElim.v` | differs, says so | the same, Theorems 13, 14, p. 28, rendered; proof of Theorem 14, pp. 29-31, Lemma 15, `inconsistent_danger`, pp. 31-32, text | one step to `ω^α` against their `2^α`, named in the header and note 111; remainder (f4b) added; Theorem 13's unknown height is named here |
+| `theories/Logic/PAOmegaLem.v` | differs, says so | Bryce and Goré, arXiv 2603.00487v1, section 2.5, pp. 18-19, Theorem 9, p. 20, text, 2026-11-08 | bound `2n` against their `2n + 1`, and over substitutions, named; `n` the rank, now named in the header; no remainder, the bound is stronger |
+| `theories/Logic/PAOmegaRules.v` | differs, says so | the same, section 2.6, pp. 20-21, Theorems 10, 11, Definition 19, text | rules of `nd` in place of their Hilbert calculus, named; no remainder, a restatement |
+| `theories/Logic/PAOmegaEmbed.v` | differs, says so | the same, section 2.6, Theorems 10, 11, pp. 20-21, Definition 19, p. 21, Theorem 16, p. 32, text | `nd` without axioms, heights computed, named; Theorem 16, the closure of a theorem by any closed term, added to the header, ledger row, note 114 and map row; no remainder |
+| `theories/Logic/PAOmegaQ.v` | differs, says so | the same, section 3.5, Examples 14, 15, pp. 34-35, Theorem 17, p. 38, text | `q_axiom` in place of their axioms, named; no derivation of `⊥` against Theorem 17's no `A` with `¬A`, now named; no remainder, one modus ponens away |
+| `theories/Logic/PAOmegaPA.v` | differs, says so | the same, section 3.5, Definitions 21-24, pp. 36-37, Examples 16-18, pp. 37-38, height bound and Theorem 17, p. 38, text | numerals in the ω-rule, no chain `C(m)`, named; no derivation of `⊥` against Theorem 17's no `A` with `¬A`, now named; no remainder, one modus ponens away |
