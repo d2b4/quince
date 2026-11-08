@@ -7,10 +7,12 @@
     1-functors between wild 1-categories form [Fun11 A B], with the
     structure induced from [Fun01]. Identity and composite functors,
     and postcomposition with a 1-functor, a 1-functor of functor
-    categories. Graphs, with 0-functors as morphisms and
-    transformations as 2-cells, form a wild category; so do wild
-    1-categories, with 1-functors, natural transformations and their
-    pointwise 2-cells.
+    categories. Graphs carry 0-functors as morphisms and
+    transformations as 2-cells, with identities and composition and
+    no laws proved. Wild 1-categories carry 1-functors as morphisms,
+    natural transformations as 2-cells and their pointwise 2-cells as
+    3-cells: the cells only, with neither identities nor composition,
+    as upstream, whose [Category] leaves a bicategory as a TODO.
 
     Composition is diagrammatic: [fun01_compose F G] and
     [fun11_compose F G] are [F] then [G], the map [G o F], where
@@ -34,7 +36,7 @@
     Contents:
     1. 0-functors and their functor category
     2. 1-functors, identities and composites
-    3. The wild categories of graphs and of wild 1-categories
+    3. The cells of graphs and of wild 1-categories
 
     Layer: Categories.
 
@@ -212,7 +214,7 @@ Example fun11_compose_apply {A B C : Type} `{Is1Cat A} `{Is1Cat B} `{Is1Cat C}
   : fun11_compose F G a = G (F a)
   := idpath.
 
-(** * 3. The wild categories of graphs and of wild 1-categories *)
+(** * 3. The cells of graphs and of wild 1-categories *)
 
 Record WildGraph := {
   graph_carrier :> Type ;

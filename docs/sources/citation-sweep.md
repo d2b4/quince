@@ -43,8 +43,8 @@ none overstated, but one cited the wrong page and one the wrong section.
 
 | Verdict | Files |
 | --- | --- |
-| matches | 600 |
-| differs, says so | 370 |
+| matches | 601 |
+| differs, says so | 375 |
 | overstated, reworded | 136 |
 | wrong result or page | 95 |
 | source unread | 6 |
@@ -786,6 +786,7 @@ recurrences", MIT, 1996-10-09 (batch 54):
 - The same, section 4.1.7, p. 81: `LE`, the non-strict order restricted to normal forms, and `plus_is_zero` for terms in normal form; section 19, Incompleteness and ordinal analysis (d), (f1).
 - The same, section 4.2.1.2, p. 88: `Acc_strong_stronger`, a normal term strongly accessible is accessible, through `α < ω^α`; section 19, Incompleteness and ordinal analysis (d).
 - Larchey-Wendling and Forster, arXiv 2003.04604v5, Lemma 10.1, p. 35:24: the relational semantics agrees with the cost-aware big-step semantics of Figure 3; section 19, Incompleteness and ordinal analysis (e1).
+- Kirst and Peters, CSL 2023, LIPIcs 252, remark after Lemma 32, p. 30:12: Q does not recognise addition as commutative, so both bounded forms are needed; section 19, Incompleteness and ordinal analysis (e3b2a).
 
 ## Files
 
@@ -1998,3 +1999,9 @@ recurrences", MIT, 1996-10-09 (batch 54):
 | `theories/Logic/MuRecursiveSteps.v` | matches | the same, Figure 2, p. 35:24, rendered | cited only for what each part computes; `mu_rec_eval_sound` and `mu_search_sound` target the clauses as `MuRecursive` states them |
 | `theories/Logic/MuRecursiveEval.v` | differs, says so | the same; Kirst and Peters, CSL 2023, LIPIcs 252, Definition 31, p. 30:12, text | `EPF_mu` indexes the interpreter by algorithms, not numbers, named in the header and note 66; the enumeration is `MuRecursiveEnum` |
 | `theories/Logic/MuRecursiveEnum.v` | matches | Kirst and Peters, Definition 3, p. 30:4, Definition 31, p. 30:12, text | `EPF_mu_nat` is Definition 31, `pf_deterministic` for the paper's `ℕ ⇀ ℕ` and `hexists` for its `∃`; the paper leaves the encoding of algorithms to its reference [32], the decoder here is fresh, named in the header and note 67 |
+| `theories/Logic/SigmaCompleteness.v` | differs, says so | Kirst and Peters, CSL 2023, LIPIcs 252, Fact 33 and proof, p. 30:12, rendered; `⊢` for both flavours, p. 30:5, text, 2026-11-08 | Fact 33 for a `Δ₁` matrix with a stability hypothesis, classical derivations reaching ℕ through `ggn`, and witnesses one quantifier at a time, named in the header and note 68; remainder row (e3a2), Fact 33 with no hypothesis |
+| `theories/Logic/RobinsonOpen.v` | differs, says so | the same, proof of Lemma 32, p. 30:12, rendered | the paper fixes no treatment of open formulas; Q's axioms at every scope and as rules, named in the header and note 69 |
+| `theories/Logic/RobinsonLeibniz.v` | differs, says so | the same | the steps the paper calls tedious written out; `Δ₁` closed under the connectives, which the paper does not state, named in note 70 |
+| `theories/Logic/RobinsonBounded.v` | differs, says so | the same | the paper decides bounded quantifiers through iterated disjunctions in Q; here case splits and a finite search, no disjunction built, named in note 71 |
+| `theories/Logic/RobinsonMerge.v` | matches | the same | `fmerge` is the paper's `ψ(z)`, by `fbex_l` and `fbex_r`, and `z := x + y` its instantiation |
+| `theories/Logic/SigmaPrefix.v` | differs, says so | the same, Lemma 32 and proof, p. 30:12, rendered | Lemma 32 with `Q ⊢ φ ↔ ∃ψ` as `qequiv`, both implications at the formula's scope, and a vacuous quantifier for an empty prefix, named in note 73 |
