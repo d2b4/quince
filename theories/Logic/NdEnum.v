@@ -1,4 +1,4 @@
-(** Natural-deduction derivations are enumerable. The checker [chk]
+(** Derivability in natural deduction is semi-decidable. The checker [chk]
     of [NdCheck] accepts every derivable sequent with some code from
     some fuel on ([chk_complete]), so a sequent is derivable exactly
     when some code checks with some fuel. Consequently derivability
@@ -12,7 +12,10 @@
     (derivability is enumerable), and Kirst and Peters, "Gödel's
     theorem without tears: essential incompleteness in synthetic
     computability", CSL 2023, LIPIcs 252, p. 30:5 (the deductive
-    closure of an enumerable axiomatisation is enumerable).
+    closure of an enumerable axiomatisation is enumerable). Those
+    results state enumerability; here it is semi-decidability, and no
+    enumerator of sequents is built, Fact 2 of Kirst and Peters being
+    proved only on [nat] ([Logic/SyntheticComputability]).
 
     Contents:
     1. Completeness

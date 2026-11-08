@@ -44,8 +44,8 @@ none overstated, but one cited the wrong page and one the wrong section.
 | Verdict | Files |
 | --- | --- |
 | matches | 598 |
-| differs, says so | 360 |
-| overstated, reworded | 135 |
+| differs, says so | 367 |
+| overstated, reworded | 136 |
 | wrong result or page | 94 |
 | source unread | 6 |
 
@@ -778,6 +778,10 @@ recurrences", MIT, 1996-10-09 (batch 54):
 - UniMath at `5ed6c6b7`, `CategoryTheory/SubobjectClassifier/Operations.v`, lines 12-15: every topos has a strict initial object, since toposes have finite colimits and initial objects in a cartesian closed category are strict; section 19, Elementary toposes (c2).
 - The same, lines 21-25: every topos is regular, so the map `Ω + Ω -> Ω × Ω` has an epi-mono factorisation, which gives disjunction; section 19, Elementary toposes (c2).
 - Kirst and Peters, CSL 2023, LIPIcs 252, Fact 6, p. 30:5: reductions `H10 ⪯ Q⊢` and `H10 ⪯ PA⊢`; section 19, Incompleteness and ordinal analysis (e4a).
+- Kirst and Peters, CSL 2023, LIPIcs 252, Theorem 22, p. 30:9: if PA is complete, then `H10` is decidable; section 19, Incompleteness and ordinal analysis (e4a).
+- The same, Fact 26, p. 30:10: `CTQ` for total functions, with the simpler capture `Q ⊢ ∀y′. φ(x, y′) ↔ y′ ≡ f x`; section 19, Incompleteness and ordinal analysis (c3).
+- The same, Theorem 28 (1), p. 30:11: every enumerable predicate over `ℕ` is weakly `Σ₁`-representable in Q; section 19, Incompleteness and ordinal analysis (c1).
+- Forster, Kirst and Wehr, arXiv 2006.04399v2, Fact 7, p. 6: Markov's principle holds exactly when all enumerable predicates on discrete types are stable; section 19, Incompleteness and ordinal analysis (a).
 
 ## Files
 
@@ -1976,3 +1980,11 @@ recurrences", MIT, 1996-10-09 (batch 54):
 | `theories/Logic/SyntheticComputability.v` | differs, says so | Kirst and Peters, CSL 2023, LIPIcs 252, Definitions 1, 3, 4, Facts 2, 5, pp. 30:4-30:5, LIPIcs PDF, text, 2026-11-08 | each as the paper's, for `Type`-valued predicates and `hexists`, named in ledger note 60 |
 | `theories/Logic/FormalSystem.v` | differs, says so | the same, Definitions 7, 8, 11, Lemma 9, Fact 10, Theorem 12, pp. 30:6-30:7, text | each as the paper's, with a sum for completeness and the decider returned, named in note 60; Theorem 12's contrapositive, "therefore `S′` is incomplete", is not stated separately |
 | `theories/Logic/Undecidability.v` | differs, says so | the same, Axiom 13, Definitions 14, 17, 18, Facts 15, 19, Theorems 16, 20, 21, pp. 30:7-30:9, p. 30:8 rendered | each as the paper's; `EPF` a class, points that merely exist for the paper's constructed ones, the separating system not required to be formal, named in note 61 |
+| `theories/Logic/Robinson.v` | differs, says so | Kirst and Peters, CSL 2023, LIPIcs 252, section 2.3, p. 30:5, section 5, p. 30:9, LIPIcs PDF, text, 2026-11-08 | Q as the paper's prose, equality axioms and first-argument recursion named already, classical derivability one of the paper's two flavours |
+| `theories/Logic/RobinsonIncompleteness.v` | differs, says so | the same, Axiom 24, Definition 27, Theorems 28 (2), 29, 30, pp. 30:10-30:11, text | capture formula as the paper's; no `Σ₁` condition, `EPF` beside `CTQ`, semi-decidable derivability for enumerable axiomatisations, Definition 17 for Definition 27, named already; `Funext` a section hypothesis, the library's convention |
+| `theories/Logic/FormDec.v` | differs, says so | Forster, Kirst and Wehr, arXiv 2006.04399v2, Definition 5, Fact 6, p. 6, text, 2026-11-08 | discreteness half of Fact 6, for decidable symbols alone where the paper has data types; `FormEnum` has enumerability |
+| `theories/Logic/NdCheck.v` | differs, says so | the same, Fact 6, p. 6 | the paper refers Fact 6 to earlier techniques; the checker the repository's own, as the header says |
+| `theories/Logic/NdEnum.v` | overstated, reworded | the same, Fact 6, p. 6; Kirst and Peters, p. 30:5 | both state enumerability, the header claimed it; the file proves semi-decidability (`chk_complete`, `semi_decider_ndctheory`), no enumerator of sequents; header, note 63 and map row (c2) reworded; remainder row (c2b), the enumerator |
+| `theories/Logic/RobinsonEnum.v` | differs, says so | Kirst and Peters, p. 30:5, Theorem 29, p. 30:11, text | Theorem 29 for an enumerable theory under `EPF` and `CTQ`, as the paper's axiomatisations are; Q's consistency a hypothesis of `robinson_incomplete`, named already |
+| `theories/Logic/RobinsonModel.v` | differs, says so | the same, p. 30:5, text | standard model as the paper's; soundness through the Gödel–Gentzen translation, classical derivations, named already in the header and note 64 |
+| `theories/Logic/RobinsonChurch.v` | differs, says so | the same, Definition 23, Axiom 24, Fact 25, p. 30:10, Theorems 29, 30, p. 30:11, text | Definition 23 and `CTQ_sigma1` as the paper's, `hor` for its disjunction, data for the prefix; determinism through consistency, not in the paper, named in note 64; `epf_of_ctq` from the weaker `CTQ` |
