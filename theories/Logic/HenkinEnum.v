@@ -13,8 +13,9 @@
     for first-order logic analysed in constructive type theory
     (extended version)", arXiv 2006.04399v2, the proof of Lemma 11 (p.
     8): "an enumeration [φₙ] of [F*] such that [x] is fresh for [φₙ] if
-    [x ≥ n]". There the fresh objects are variables; here they are the
-    constants of [Logic/HenkinSig].
+    [x ≥ n]". There the fresh objects are variables and [F*] is the
+    [→, ∀, ⊥] fragment; here they are the constants of [Logic/HenkinSig]
+    and the formulas are all those in scope 1.
 
     Contents:
     1. The largest constant

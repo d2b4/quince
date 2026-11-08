@@ -19,9 +19,9 @@
 
     Original, following Forster, Kirst and Wehr, "Completeness theorems
     for first-order logic analysed in constructive type theory (extended
-    version)", arXiv 2006.04399v2, Definition 43 (p. 17), there with
-    one domain for all worlds and the universal quantifier at the same
-    world. Here domains expand along the order, so that the universal
+    version)", arXiv 2006.04399v2, Definition 43 (p. 17), there for the
+    [→, ∀, ⊥] fragment, with one domain for all worlds and the universal
+    quantifier at the same world. Here domains expand along the order, so that the universal
     quantifier ranges over the elements of later worlds; scoped syntax
     asks for this in the universal model, whose domain at a context in
     scope [n] is the terms in scope [n].

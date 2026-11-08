@@ -15,8 +15,9 @@
     for first-order logic analysed in constructive type theory (extended
     version)", arXiv 2006.04399v2, Definition 43 and Fact 44 (p. 17),
     there for the [→, ∀, ⊥] fragment with one domain; here for the whole
-    language, over [Logic/KripkeModel]'s expanding domains. The
-    countermodel is the usual one, not the paper's.
+    language, over [Logic/KripkeModel]'s expanding domains. The paper's
+    exploding is [K ⊩ ⊥ → φ], here unfolded to forcing [φ] wherever [⊥]
+    is. The paper gives no countermodel; this one is the usual one.
 
     Contents:
     1. Exploding and standard models

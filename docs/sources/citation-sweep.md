@@ -44,8 +44,8 @@ none overstated, but one cited the wrong page and one the wrong section.
 | Verdict | Files |
 | --- | --- |
 | matches | 590 |
-| differs, says so | 269 |
-| overstated, reworded | 125 |
+| differs, says so | 274 |
+| overstated, reworded | 128 |
 | wrong result or page | 87 |
 | source unread | 6 |
 
@@ -726,6 +726,8 @@ recurrences", MIT, 1996-10-09 (batch 54):
 - Pfenning, 15-317 Lecture 9 (2017), Theorem 6, p. L9.7: `⇒ ¬¬A ⊃ A` has no derivation for arbitrary `A`; section 19, Cut elimination (b).
 - Pfenning, 15-317 Lecture 10 (2017), Theorem 3, p. L10.8: a deduction using cut has a cut-free one; section 19, Cut elimination (a).
 - Forster, Kirst and Wehr, arXiv 2006.04399v2, Lemma 4, p. 5: given `Γ`, `φ` and `ψ` one can compute a fresh variable `x`, with `↑Γ ⊢ φ` iff `Γ ⊢ φ[x]`; section 19, Propositional and first-order logic (a).
+- Forster, Kirst and Wehr, arXiv 2006.04399v2, Fact 45, p. 18: every LJT sequent `Γ ⇒ φ` translates into a normal derivation `Γ ⊢ φ`; section 19, Kripke semantics (b).
+- The same, Fact 7, p. 6: `MP` holds iff all enumerable predicates on discrete types are stable; section 19, Kripke semantics (e).
 
 ## Files
 
@@ -1808,3 +1810,11 @@ recurrences", MIT, 1996-10-09 (batch 54):
 | `theories/Logic/ClassicalG3.v` | differs, says so | the same, section 5, p. L9.10, text | the notes' one paragraph written out, identity at atoms, named |
 | `theories/Logic/ClassicalCut.v` | matches | the same, section 5, p. L9.10, and Lecture 10, Theorem 1, p. L10.2, text | the notes state no classical cut; the statement and proof are original, as the header says |
 | `theories/Logic/ClassicalNd.v` | matches | the same, section 5, p. L9.10, text, and Lecture 10, Theorem 2, p. L10.6, text | the notes state no translation; both are original, as the header says |
+| `theories/Logic/KripkeModel.v` | differs, says so | Forster, Kirst and Wehr, arXiv 2006.04399v2, Definition 43, p. 17, text, 2026-11-07 | one domain and `∀` at the same world, named; the fragment added to the header |
+| `theories/Logic/KripkeSound.v` | differs, says so | the same, Definition 43, Fact 44, p. 17, text | the whole language over expanding domains, named; the header now says the paper's exploding is `K ⊩ ⊥ → φ` and that it gives no countermodel |
+| `theories/Logic/UniversalModel.v` | overstated, reworded | the same, Definition 46, p. 18, text, Corollary 48, p. 19, rendered | proves only that the model is exploding; the equivalence is the new absent row Kripke semantics (b2) |
+| `theories/Logic/KripkeComplete.v` | overstated, reworded | the same, Lemma 47, p. 18, text, Fact 49, Lemma 50, p. 19, rendered | cited Fact 49 whole; proves (1) only, the header now says so; (2) is in Kripke semantics (b2); Lemma 50's form named |
+| `theories/Logic/HenkinSig.v` | differs, says so | the same, proof of Lemma 11, p. 8, rendered, p. 9, text | constants for the paper's fresh variables, named; the proof's pages corrected to 8-9 |
+| `theories/Logic/HenkinNd.v` | differs, says so | the same, Lemma 11, step b, p. 8, rendered | constants and `ϕ⊥ := ⊥`, named |
+| `theories/Logic/FormEnum.v` | overstated, reworded | the same, Fact 6, p. 6, and proof of Lemma 11, p. 8, rendered | p. 6 has no statement for an enumerable signature; the file proves part of Fact 6, now named, over merely countable symbols; the rest is in `FormDec` and `NdEnum` |
+| `theories/Logic/HenkinEnum.v` | differs, says so | the same, proof of Lemma 11, p. 8, rendered | quoted exactly; constants, named, and the whole language in scope 1 for `F*`, added to the header |

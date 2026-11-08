@@ -13,7 +13,7 @@
     Original, following Forster, Kirst and Wehr, "Completeness theorems
     for first-order logic analysed in constructive type theory
     (extended version)", arXiv 2006.04399v2, the proof of Lemma 11
-    (pp. 7-9), where the Henkin witnesses are the free variables [n]
+    (pp. 8-9), where the Henkin witnesses are the free variables [n]
     fresh for the [n]-th formula.
 
     Contents:

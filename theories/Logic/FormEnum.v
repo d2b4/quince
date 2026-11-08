@@ -9,9 +9,13 @@
 
     Original, following Forster, Kirst and Wehr, "Completeness theorems
     for first-order logic analysed in constructive type theory
-    (extended version)", arXiv 2006.04399v2, p. 6, where formulas over
-    an enumerable signature are enumerable and the proof of Lemma 11
-    (p. 8) fixes an enumeration of them.
+    (extended version)", arXiv 2006.04399v2, part of Fact 6 (p. 6), which
+    over symbols that are data types has terms and formulas data types
+    and both deduction systems enumerable, and the proof of Lemma 11
+    (p. 8), which fixes an enumeration of the formulas. Here only the
+    enumeration of terms and formulas, over merely countable symbols;
+    [Logic/FormDec] has their discreteness and [Logic/NdEnum] the
+    deduction systems.
 
     Contents:
     1. Codes for finite indices and vectors

@@ -12,10 +12,14 @@
 
     Original, following Forster, Kirst and Wehr, "Completeness theorems
     for first-order logic analysed in constructive type theory (extended
-    version)", arXiv 2006.04399v2, Definition 46 and Corollary 48 (pp.
-    18-19), there with unscoped contexts and LJT derivations; here the
-    worlds carry their scope, which the universal quantifier extends,
-    and derivations are in [Logic/SequentG3]'s G3.
+    version)", arXiv 2006.04399v2, Definition 46 (p. 18) and the first
+    half of Corollary 48 (p. 19), that the model is exploding, there
+    with unscoped contexts and LJT derivations; here the worlds carry
+    their scope, which the universal quantifier extends, and derivations
+    are in [Logic/SequentG3]'s G3. Explosion is by induction on the
+    formula, over the whole language, where the paper uses its Lemma 47
+    (2). Corollary 48's equivalence of forcing and derivability is not
+    proved.
 
     Contents:
     1. Lifting along a larger scope

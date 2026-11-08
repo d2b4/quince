@@ -7,7 +7,7 @@
     to the context of a later world derives nothing new (reflect). The
     two go by one induction on [φ]; neither uses cut.
 
-    A sequent valid in every exploding model is then derivable: each
+    A sequent valid in every exploding model is then merely derivable: each
     hypothesis is usable, so the identity substitution forces the
     context at [(n; Γ)], hence the conclusion, which reify turns into a
     derivation. With soundness this normalises natural deductions into
@@ -17,11 +17,13 @@
 
     Original, following Forster, Kirst and Wehr, "Completeness theorems
     for first-order logic analysed in constructive type theory (extended
-    version)", arXiv 2006.04399v2, Lemma 47, Fact 49 and Lemma 50 (pp.
+    version)", arXiv 2006.04399v2, Lemma 47, Fact 49 (1) and Lemma 50 (pp.
     18-19), there for the [→, ∀, ⊥] fragment with LJT's focused sequents
     [Γ; φ ⇒ ψ]. Here part 2 of Lemma 47 reads "[Γ'; φ[σ] ⇒ ψ] implies
     [Γ' ⇒ ψ]" as "[φ[σ] :: Γ' ⇒ ψ] merely implies [Γ' ⇒ ψ]" in G3, whose
-    left rules keep their principal formula.
+    left rules keep their principal formula, and Lemma 50's [Γ; φ ⇒ ψ]
+    is [φ :: Γ ⇒ ψ]. Fact 49 (2), the [→, ∀] fragment over all models,
+    is not proved.
 
     Contents:
     1. Usable formulas
