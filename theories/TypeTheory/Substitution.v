@@ -19,7 +19,8 @@
 
     Original, following Altenkirch, Chapman and Uustalu, "Monads need
     not be endofunctors", LMCS 11 (2015), arXiv 1412.7148v2, Definition
-    2.1 (page 4) and Example 2.4 (page 5).
+    2.1 (page 4) and Example 2.4 (page 5), without its quotients by β-
+    and βη-equality.
 
     Contents:
     1. Substitution under binders

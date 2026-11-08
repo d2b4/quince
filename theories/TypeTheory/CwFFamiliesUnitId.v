@@ -7,8 +7,9 @@
 
     Original, following Castellan, Clairambault and Dybjer, "Categories
     with families: unityped, simply typed, dependently typed", arXiv
-    1904.00827v2, Definitions 24 and 25 (pages 35-36), for the
-    families model of section 2.2 (pages 6-7) over a universe.
+    1904.00827v2, Definitions 24 and 25 (pages 35-36), instantiated in
+    the families model of [CwFFamilies] over a universe, a model the
+    paper does not give.
 
     Contents:
     1. The unit type

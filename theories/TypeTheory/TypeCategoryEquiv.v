@@ -11,10 +11,13 @@
     Original, following Ahrens, Lumsdaine and Voevodsky, "Categorical
     structures for type theory in univalent foundations", arXiv
     1705.04310v2, Problems 3.16 and 3.18 with Constructions 3.17 and
-    3.19 (page 9). The paper ends at categories with families, through
-    its Constructions 3.7 and 3.10; here the chain ends at natural
-    models, which [NaturalModelRoundTrip] relates to categories with
-    families up to isomorphism.
+    3.19 (page 9). The paper's categories with families are Fiore's
+    functional ones (Definition 3.1), which it identifies (page 3) with
+    natural models, so this is Problem 3.18 itself: Construction 3.7 is
+    [equiv_nm_objext_ts], and Construction 3.10 holds by the definition
+    of [SplitTypeCat]. Dybjer's categories with families ([CwF]) are
+    related to natural models up to isomorphism in
+    [NaturalModelRoundTrip].
 
     Contents:
     1. A relation with unique partners is an equivalence

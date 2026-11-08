@@ -12,8 +12,9 @@
     Original, following Altenkirch, Chapman and Uustalu, "Monads need
     not be endofunctors", LMCS 11 (2015), arXiv 1412.7148v2, Example
     2.4 (page 5): the well-scoped λ-terms a relative monad on [Fin] in
-    sets, here for any signature; the Kleisli category of section 2.3
-    (page 8).
+    sets, here for any signature and without the example's quotients
+    by β- and βη-equality; the Kleisli category of section 2.3 (page 8)
+    and Example 2.14 (page 9).
 
     Contents:
     1. Scopes and their inclusion into sets

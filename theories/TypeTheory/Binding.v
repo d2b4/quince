@@ -19,7 +19,8 @@
     not be endofunctors", LMCS 11 (2015), arXiv 1412.7148v2, Example 2.4
     (page 5): the untyped λ-terms over contexts in [Fin], here for any
     signature; renaming is the functor on [Fin] the paper derives from
-    the relative monad laws (page 4), proved directly.
+    the relative monad laws (page 4), proved directly. The example's
+    quotients by β- and βη-equality are not taken.
 
     Contents:
     1. Binding signatures and terms

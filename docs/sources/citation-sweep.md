@@ -37,11 +37,11 @@ none overstated, but three cited the wrong page or result.
 
 | Verdict | Files |
 | --- | --- |
-| matches | 371 |
-| differs, says so | 204 |
-| overstated, reworded | 103 |
-| wrong result or page | 64 |
-| source unread | 6 |
+| matches | 390 |
+| differs, says so | 229 |
+| overstated, reworded | 104 |
+| wrong result or page | 68 |
+| source unread | 9 |
 
 ## Timing
 
@@ -537,6 +537,24 @@ UniMath at `5ed6c6b7` and Coq-HoTT at `fd312335`, section 7's modules (batch 40)
   `‖f‖ₚ → ‖f‖∞` as `p → ∞`; section 13, `Lᵖ` spaces.
 - Axler (2020), the remark after 3.46, p. 97: `‖g‖₁ = Σ |aₖ| |Iₖ|` for a
   step function on disjoint intervals; section 13, Density in `Lᵖ` (b2).
+- Castellan, Clairambault and Dybjer, arXiv 1904.00827v2, Theorem 5,
+  p. 27: cartesian closed categories equivalent to small contextual scwfs
+  with `N₁`-, `×`- and `⇒`-structures; section 17, Models of dependent
+  type theory (e3b2).
+- Altenkirch, Chapman and Uustalu, arXiv 1412.7148v2, Proposition 2.3
+  (2), (3), p. 5: a monad morphism restricts to a relative monad morphism,
+  and restriction a functor `Mon(C) → RMon(J)`; section 17, Syntax with
+  binding (d).
+- The same, Theorem 3.5, p. 17: `RMon(J) ≅ SkewMon` as categories;
+  section 17, Syntax with binding (c2).
+- Castellan, Clairambault and Dybjer, arXiv 1904.00827v2, p. 12: the
+  initial ucwf is contextual; p. 18: so is the free scwf over a set;
+  section 17, Models of dependent type theory (e3a), (e3b1).
+- The same, p. 36: a democratic cwf has an `N₁`-structure; section 17,
+  Models of dependent type theory (d1).
+- Jacobs (1999), p. 614, examples (ii), (iii): the simple comprehension
+  category of a category with products, and the subobject one; section
+  17, Models of dependent type theory (c3).
 
 ## Files
 
@@ -1290,3 +1308,55 @@ UniMath at `5ed6c6b7` and Coq-HoTT at `fd312335`, section 7's modules (batch 40)
 | `theories/Measure/LinearUpper.v` | overstated, reworded | the same, Exercise 1.2.21 p. 41 and Exercise 1.1.11 p. 12, rendered | cited 1.2.21 for the statement: proves upper triangular `U`, Borel `E`, preimage form; its route is not 1.1.11's; header, ledger note 101 and map row reworded; new absent row Integration on `R`ⁿ (a4d) |
 | `theories/Measure/LinearElementary.v` | overstated, reworded | the same, Exercise 1.2.21, p. 41, rendered | invertible `A` and Borel `E` only, where Tao's `T` is any linear map and `E` Lebesgue measurable; header, ledger note 102 and map row reworded; new absent row (a4d) |
 | `theories/Measure/LinearIntegral.v` | overstated, reworded | the same, Exercise 1.3.16, p. 66, rendered | `f` Borel where Tao's is Lebesgue measurable, unnamed; header, ledger note 104 and map row reworded; new absent row (a4d) |
+| `theories/TypeTheory/SimpleTypes.v` | matches | Castellan, Clairambault and Dybjer, arXiv 1904.00827v2, Proposition 7, p. 27, text, 2026-11-07 | the simple types over `B` as a set, by Hedberg |
+| `theories/TypeTheory/SimpleLambda.v` | matches | the same, Construction 2, p. 28, text | var, λ and ap, as there |
+| `theories/TypeTheory/SimpleLambdaSubst.v` | matches | the same, Construction 2, p. 28, text | substitution extended to λ and ap |
+| `theories/TypeTheory/CwFArrow.v` | differs, says so | the same, Definition 22 and Remark 8, pp. 26–27, rendered | closed types in any cwf, in Remark 8's form, named; Remark 8's converse not proved, new absent row (e3b2b3) |
+| `theories/TypeTheory/SimpleConversion.v` | differs, says so | the same, Construction 2, p. 28, text | βη closed under the term formers, named |
+| `theories/TypeTheory/SimpleLambdaQuot.v` | matches | the same, Construction 2, p. 28, text | HoTT's set quotient, no choice |
+| `theories/TypeTheory/LambdaCwF.v` | differs, says so | the same, Proposition 7 and Construction 2, pp. 27–28, and Proposition 4, p. 18, text | substitutions as functions on variables, named |
+| `theories/TypeTheory/CwFArrowLaws.v` | matches | the same, Definition 22, pp. 26–27, rendered | the second and fourth equations, from Remark 8's form, as the header says |
+| `theories/TypeTheory/LambdaInterp.v` | matches | the same, Proposition 7, pp. 27–28, text | proof steps of the initiality, as cited |
+| `theories/TypeTheory/LambdaCwFMor.v` | differs, says so | the same, Definition 22's preservation clause and Proposition 7, p. 27, rendered | any cwf with a ⇒-structure on closed types as target, named; uniqueness in `LambdaCwFInitial` |
+| `theories/TypeTheory/PresheafTypes.v` | source unread | Hofmann, "Syntax and semantics of dependent types" (1997), section 4.1, not obtainable, 2026-11-07 | the backlog line on Hofmann's preprint now names it |
+| `theories/TypeTheory/PresheafTerms.v` | source unread | the same | the same |
+| `theories/TypeTheory/PresheafCwF.v` | source unread | the same | the same |
+| `theories/TypeTheory/Binding.v` | differs, says so | Altenkirch, Chapman and Uustalu, arXiv 1412.7148v2 (LMCS 11, 2015), Example 2.4, p. 5, rendered, and p. 4, 2026-11-07 | any signature and renaming proved directly, named; the example's quotients by β- and βη-equality, unnamed, now named in the header; new absent row Syntax with binding (c3) |
+| `theories/TypeTheory/Substitution.v` | differs, says so | the same, Definition 2.1, p. 4, and Example 2.4, p. 5, rendered | the three laws as Definition 2.1; the β and βη quotients now named as not taken; (c3) |
+| `theories/TypeTheory/SyntaxMonad.v` | differs, says so | the same, Example 2.4, p. 5, rendered, section 2.3, p. 8, Example 2.14, p. 9 | the Kleisli category as section 2.3; the quotients now named, Example 2.14 added as locator; (c3) |
+| `theories/TypeTheory/SyntaxSkewMonoid.v` | matches | the same, Theorem 3.4, p. 16, rendered | Theorem 3.4 (1) at `J_f` and one direction of (3), as cited |
+| `theories/Categories/RelativeMonad.v` | matches | the same, Definition 2.1, p. 4, Proposition 2.3 (1), p. 5, rendered; UniMath at `5ed6c6b7`, `Monads/RelativeMonads.v` | the laws are Definition 2.1's and UniMath's `RelMonad_axioms` |
+| `theories/Categories/RelativeKleisli.v` | differs, says so | the same, section 2.3, p. 8; UniMath at `5ed6c6b7`, `Kleisli_precat` | the relative adjunction not ported, named; (c3) |
+| `theories/Categories/SkewMonoidal.v` | matches | the same, Theorem 3.1 (a)–(e), p. 13, rendered; UniMath at `5ed6c6b7`, `SkewMonoidal/SkewMonoidalCategories.v` | the five laws, as UniMath's |
+| `theories/Categories/SkewMonoid.v` | matches | UniMath at `5ed6c6b7`, `SkewMonoidal/CategoriesOfMonoids.v`; Altenkirch, Chapman and Uustalu, arXiv 1412.7148v2 (LMCS 11, 2015), Theorem 3.4 (1), p. 16, rendered | the laws and morphism laws are UniMath's |
+| `theories/Categories/PointwiseLan.v` | differs, says so | Altenkirch, Chapman and Uustalu, arXiv 1412.7148v2 (LMCS 11, 2015), section 3.1, p. 12, rendered | the uniqueness of `[θ]` for the laws `[ι] = 1` and `f ∘ [θ] = [f ∘ θ]`, equivalent, named in ledger note 81 and now in the header |
+| `theories/Categories/PointwiseLanSets.v` | differs, says so | the same, section 3.1, p. 12, rendered | the instance for sets over a quotient, named; small `J` and cocomplete `D` not proved, (c3) |
+| `theories/Categories/LanSkewMonoidal.v` | differs, says so | the same, section 3.2 and Theorem 3.1, pp. 12–13, rendered | each functor's pointwise extension for `Lan_J` as a functor, named |
+| `theories/Categories/RelativeSkewMonoid.v` | matches | the same, Theorem 3.4 (1), (2), p. 16, rendered | `μ` by `ι k · μ = k*`, the paper's; Theorem 3.5 not ported, named |
+| `theories/Categories/RelativeSkewRoundTrip.v` | differs, says so | the same, Theorem 3.4 (3), p. 16, rendered | a path one way and an isomorphism of skew-monoids the other, for the paper's bijection, named; (c3) |
+| `theories/TypeTheory/CwF.v` | differs, says so | Castellan, Clairambault and Dybjer, arXiv 1904.00827v2, Definition 1, pp. 6–7, rendered p. 6 | the Fam-valued presheaf as types and terms on elements, comprehension as an equivalence, named |
+| `theories/TypeTheory/CwFFamilies.v` | wrong result or page | the same, section 2.2, pp. 6–7, rendered p. 6, and the text throughout | cited section 2.2 for the families model, which the paper does not give; now an instance of Definition 1; header, ledger note 89 and map row (a) corrected; the other families files go to the backlog |
+| `theories/TypeTheory/CwFSimple.v` | wrong result or page | the same, Definition 9, p. 17, Definition 15 and the paragraph before it, p. 22, rendered | cited Definition 15, whose `L(C)` has contexts lists; the file builds the other option on p. 22, contexts `C`, with types a set `S`; header, ledger note 90 and map row corrected; new absent row Models (a2) |
+| `theories/TypeTheory/CwFUnit.v` | differs, says so | the same, Definition 25, p. 36, and Definition 11, p. 20, text | the isomorphism with the terminal presheaf as contractibility, named |
+| `theories/TypeTheory/CwFIdentity.v` | differs, says so | the same, Definition 24, p. 35, text | `a = a′` and `c = r` as contractibility of pairs, named |
+| `theories/TypeTheory/CwFFamiliesUnitId.v` | wrong result or page | the same, Definitions 24–25, pp. 35–36, and section 2.2, text | the definitions right; "the families model of section 2.2" is not in the paper; header and ledger note 107 corrected |
+| `theories/TypeTheory/CwFRenaming.v` | differs, says so | the same, Definition 5, pp. 10–11, Proposition 1 and Construction 2, p. 12, rendered | a ucwf as a cwf with contractible types, named; new absent row Models (e3a2) |
+| `theories/TypeTheory/UnitypedTuples.v` | matches | the same, section 3.1, pp. 11–12, text | no numbered result cited; the tuples and projections as there |
+| `theories/TypeTheory/CwFRenamingInitial.v` | differs, says so | the same, Proposition 1, p. 12, rendered | uniqueness along paths of contexts, not as equality of morphisms, named; (e3a2) |
+| `theories/TypeTheory/SimplyTyped.v` | differs, says so | the same, section 4.1 and Definition 9, p. 17, text | constant types as an equivalence, named |
+| `theories/TypeTheory/FreeSCwF.v` | differs, says so | the same, Proposition 4's second construction, p. 18, rendered | lists growing at the head, named |
+| `theories/TypeTheory/SimplyTypedTuples.v` | matches | the same, sections 3.1 and 4.1, pp. 11–12, 17–18, text | no numbered result cited; the typed form, as the header says |
+| `theories/TypeTheory/FreeSCwFInitial.v` | differs, says so | the same, Proposition 4, p. 18, rendered | uniqueness along context paths, any cwf with `I : B -> Ty(1)` as target, named; (e3a2) |
+| `theories/TypeTheory/CwFTransport.v` | matches | no text cited, 2026-11-07 | says original, no statement from a source |
+| `theories/TypeTheory/TypeCategory.v` | differs, says so | Ahrens, Lumsdaine and Voevodsky, arXiv 1705.04310v2, Definitions 3.2–3.4, 3.8, Construction 3.10, pp. 6–8, rendered p. 8, 2026-11-07 | the regrouped form only, Construction 3.10 not proved, named; new absent row Models (c4) |
+| `theories/TypeTheory/TypeCategoryOfModel.v` | matches | the same, Definition 3.11, Construction 3.13, pp. 8–9 | `nm_qq` is Construction 3.13's map |
+| `theories/TypeTheory/TypeCategoryLift.v` | matches | the same, Definitions 3.2, 3.8, pp. 6–8 | supporting lemmas, no numbered result |
+| `theories/TypeTheory/SectionTerms.v` | matches | the same, Construction 3.15, p. 9 | terms as sections, as there |
+| `theories/TypeTheory/ModelOfTypeCategory.v` | matches | the same, Construction 3.15 and the remark after it, pp. 9–10 | Hofmann's observation, as cited |
+| `theories/TypeTheory/TermStructure.v` | wrong result or page | the same, Problems 3.6, 3.16, Construction 3.7, pp. 8–9, rendered p. 8, and p. 3 | `equiv_nm_objext_ts` is Problem 3.6 and Construction 3.7, cited as Problem 3.16; header, ledger note 100 and map row (c2b) corrected |
+| `theories/TypeTheory/TermStructurePath.v` | differs, says so | the same, Construction 3.17, p. 9, and p. 10, rendered | the univalence step, as cited; that the paper's proof avoids this direct identity (p. 10) is now named |
+| `theories/TypeTheory/TermStructureIso.v` | matches | the same, Construction 3.17, p. 9 | the converse half, Univalence named |
+| `theories/TypeTheory/TypeCategoryEquiv.v` | differs, says so | the same, Problems 3.16, 3.18, Constructions 3.17, 3.19, p. 9, and p. 3, rendered | Problem 3.18 itself; the header named a difference that is not one, natural models being the paper's CwF structures; header, ledger note 103 and map row reworded |
+| `theories/TypeTheory/ComprehensionCat.v` | differs, says so | Jacobs, *Categorical Logic and Type Theory* (1999), Definition 10.4.2, p. 613, examples p. 614, rendered; UniMath at `5ed6c6b7`, `ComprehensionC.v` | over a functor, cloven, pullbacks for cartesian squares, named; the codomain example is p. 614, example (i), now in UniMath ledger note 73; (c4) |
+| `theories/TypeTheory/ComprehensionTypeCat.v` | differs, says so | Ahrens and Lumsdaine, *Displayed Categories*, arXiv 1705.04296v4, Problem 6.3 and Construction 6.4, pp. 20:13–14, text; Jacobs, Exercise 10.4.6, p. 622, text | the map row cited only Jacobs's section 10.4; it now cites Problem 6.3 too; the file proves an equivalence where Definition 6.2 omits the split laws |
+| `theories/Categories/ElementsFibration.v` | overstated, reworded | UniMath at `5ed6c6b7`, `DisplayedCats/Fibrations.v`, `is_discrete_fibration`, lines 495–503 | said discrete fibration; only every morphism cartesian and a cleaving are proved, no unique lifts; header and ledger row reworded; (c4) |

@@ -2,12 +2,15 @@
     the opposite of the category of elements of [X] has the pairs
     [(Γ, A)] with [A : X Γ] as objects and as morphisms
     [(Δ, B) -> (Γ, A)] the [s : Δ -> Γ] with [X s A = B]; its projection
-    to [C] is a discrete fibration: every morphism is cartesian, and
-    [s : Δ -> Γ] lifts at [(Γ, A)] to [s] itself out of [(Δ, X s A)].
+    to [C] is a fibration: every morphism is cartesian, and the cleaving
+    lifts [s : Δ -> Γ] at [(Γ, A)] to [s] itself out of [(Δ, X s A)].
+    The uniqueness of lifts that makes it discrete, UniMath's
+    [is_discrete_fibration], is not stated.
 
     Translated from UniMath CategoryTheory.DisplayedCats.Fibrations
     ([is_discrete_fibration], [fibration_from_discrete_fibration],
-    [disc_fib_from_preshv]) into the Coq-HoTT foundation, for the
+    [disc_fib_from_preshv], cited for the construction only) into the
+    Coq-HoTT foundation, for the
     projection out of the opposite of [Categories/Elements] rather than
     a displayed category; reproved.
 

@@ -10,10 +10,12 @@
 
     Original, following Ahrens, Lumsdaine and Voevodsky, "Categorical
     structures for type theory in univalent foundations", arXiv
-    1705.04310v2, Definitions 3.5 and 3.11 (pages 7-8) and Problem 3.16
-    (page 9), the pair types of its second paragraph. A term-structure
-    keeps the representability of [NaturalModel] with its object part
-    fixed, so a natural model is a pair by reshuffling; over an object
+    1705.04310v2, Definitions 3.5 and 3.11 (pages 7-8), and Problem 3.6
+    with Construction 3.7 (page 8): a natural model is the paper's CwF
+    structure (Definition 3.1; page 3 identifies the two), and
+    [equiv_nm_objext_ts] is Construction 3.7's reshuffling. A
+    term-structure keeps the representability of [NaturalModel] with
+    its object part fixed; over an object
     extension written as [Build_ObjExt Ty ext p], the extension of the
     natural model of a term-structure is that one by computation, as
     c1's statements need.

@@ -251,7 +251,10 @@ maintain status columns. Pitfalls met while proving are in
   `TypeTheory/CwFTelescope`, `CwFInterp`, the five `CwFSound` files,
   `CwFValueSigma`, `CwFValueUniv`, `CwFSoundUniv`, `CwFSoundCodes`, `CwFSoundness` and `CwFTermInterp` cite its Theorem 3.35 for the partial interpretation and its
   soundness, from the map row, unread: check that number too (the hint
-  gives page 41).
+  gives page 41). `TypeTheory/PresheafTypes`, `PresheafTerms` and
+  `PresheafCwF` cite its section 4.1, page 45, for the presheaf model;
+  the citation sweep (batch 44, 2026-11-07) could not fetch it either and
+  marked the three source unread.
 - 2026-10-29: gluing (e), dependent canonicity (section 17), is
   blocked: Coquand's Thm. 4.1 (arXiv 1810.09367v1) is stated for a
   syntax with booleans, and no map row defines a term model with a
@@ -382,3 +385,11 @@ maintain status columns. Pitfalls met while proving are in
   for keeping `{g ≥ 1}` in the decomposition; the citation sweep (batch 43)
   could not read it. Read the theorem, with edition and page, and fix the
   header, or drop the citation: Axler's proof of 9.36 already covers it.
+- 2026-11-07: Castellan, Clairambault and Dybjer (arXiv 1904.00827v2)
+  give no families model: section 2.2 has only Definition 1. The citation
+  sweep (batch 44) fixed `TypeTheory/CwFFamilies`, `CwFFamiliesUnitId` and
+  ledger notes 89 and 107; `CwFFamiliesSigma`, `CwFFamiliesPi`,
+  `CwFFamiliesUniverse`, `CwFFamiliesUniverseCodes`, `CwFFamiliesMorphism`
+  and notes 110, 112 and 120 still cite "the families model of section
+  2.2". Reword them as instances of Definition 1, as `CwFFamilies` now
+  says, when the sweep reaches their rows.

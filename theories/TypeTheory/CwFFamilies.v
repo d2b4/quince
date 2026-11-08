@@ -10,8 +10,9 @@
 
     Original, following Castellan, Clairambault and Dybjer,
     "Categories with families: unityped, simply typed, dependently
-    typed", arXiv 1904.00827v2, section 2.2 (pages 6-7), the standard
-    model in sets, here relative to a universe [(U, El)] in sets.
+    typed", arXiv 1904.00827v2, Definition 1 (pages 6-7), of which this
+    is an instance; the paper does not give the families model. Here
+    relative to a universe [(U, El)] in sets.
 
     Contents:
     1. Types and terms

@@ -11,8 +11,10 @@
     Original, following Ahrens, Lumsdaine and Voevodsky, "Categorical
     structures for type theory in univalent foundations", arXiv
     1705.04310v2, Construction 3.17 (page 9), "for this result ... we
-    rely essentially on the univalence axiom": this is the step that
-    uses it. Univalence enters only through [equiv_path_trunctype].
+    rely essentially on the univalence axiom", and the paragraph after
+    it (page 10): from the isomorphism of term-structures, univalence
+    gives their equality. The paper's formalization avoids this direct
+    identity; it is constructed here. Univalence enters only through [equiv_path_trunctype].
 
     Contents:
     1. Isomorphisms of term-structures

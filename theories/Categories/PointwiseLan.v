@@ -14,7 +14,8 @@
     Original, following Altenkirch, Chapman and Uustalu, "Monads need
     not be endofunctors", LMCS 11 (2015), arXiv 1412.7148v2, section 3.1
     (page 12): the coend form of the left Kan extension, with [ι] and
-    [[θ]] and their laws, and the functorial actions of [Lan_J] in both
+    [[θ]], the uniqueness of [[θ]] in place of the laws [[ι] = 1] and
+    [f ∘ [θ] = [f ∘ θ]], and the functorial actions of [Lan_J] in both
     arguments. That this gives a left Kan extension is added.
 
     Contents:
