@@ -13,7 +13,7 @@
     ([classify_fiberseq]).
 
     Re-proved from Coq-HoTT (commit fd312335), module
-    Homotopy.ExactSequence, lines 615–689; the Coq-HoTT contributors.
+    Homotopy.ExactSequence, lines 619–689; the Coq-HoTT contributors.
     The module is outside the closed core of Coq-HoTT
     (docs/standards/kernel.md). Upstream's [fmap (pTr k)] and
     [fmap (iterated_loops n)] of Coq-HoTT's WildCat (above the kernel

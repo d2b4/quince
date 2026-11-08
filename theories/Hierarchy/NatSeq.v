@@ -1,6 +1,6 @@
 (** Sequences [nat -> X]: tail and cons, and agreement of two
     sequences below [n], by a bound ([seq_agree_lt]) and inductively
-    ([seq_agree_inductive]), the two forms equivalent.
+    ([seq_agree_inductive]), the two forms logically equivalent.
 
     Re-proved from Coq-HoTT (commit fd312335), module
     Spaces.NatSeq.Core; the Coq-HoTT contributors. The module is outside

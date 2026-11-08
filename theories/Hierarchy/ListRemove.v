@@ -1,6 +1,6 @@
 (** Removing elements of a list: [drop], [take], [remove] and
-    [filter], their lengths and their interaction with [nth] and
-    membership.
+    [filter], their lengths and membership, iterated and commuting
+    [take], and [take] and [filter] on a concatenation.
 
     Re-proved from Coq-HoTT (commit fd312335), module
     Spaces.List.Theory, lines 558–826; the Coq-HoTT contributors. The

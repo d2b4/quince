@@ -13,15 +13,15 @@
     the map ([connecting_map_pfib2], [pfiber2_loops_pfib2]).
 
     Re-proved from Coq-HoTT (commit fd312335), module
-    Homotopy.ExactSequence, lines 444–613; the Coq-HoTT contributors.
+    Homotopy.ExactSequence, lines 444–617; the Coq-HoTT contributors.
     The module is outside the closed core of Coq-HoTT
     (docs/standards/kernel.md). Upstream's [fmap loops] of Coq-HoTT's
     WildCat (above the kernel line) is [ploops_fun], and its identity
     law [fmap_id loops] is SyntheticHomotopy/LoopsFunctor's
     [ploops_fun_idmap_htpy]; upstream inverts the square of
     [isexact_connect_R] with WildCat's [vinverse], here
-    [square_pequiv_inverse] over the kernel's [moveL_pequiv_Vf] and
-    [moveR_pequiv_fV].
+    [square_pequiv_inverse] over the kernel's [moveR_pequiv_Vf] and
+    [moveL_pequiv_fV].
 
     Contents:
     1. Connecting maps

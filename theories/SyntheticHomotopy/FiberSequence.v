@@ -16,7 +16,7 @@
     [fmap (iterated_loops n)], [fmap (pTr n)] and [emap loops], of
     Coq-HoTT's WildCat (above the kernel line), are [ploops_fun],
     [iloops_fun n], [ptr_fmap n] and [pequiv_ploops_fun], their action on
-    homotopies and composites SyntheticHomotopy/ExactComplex's
+    homotopies and composites SyntheticHomotopy/LoopsFunctor's
     [ploops_fun_htpy] and [ploops_fun_compose_htpy].
 
     Contents:

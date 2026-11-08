@@ -1,4 +1,4 @@
-(** Getting elements of a list: [head], [tail], [last] and [nth], with
+(** Getting elements of a list: [last], [nth] and [index_of], with
     the bounds that make them defined ([nth'] on a proof of [n < length
     l]), their behaviour on maps and concatenations, and lists equal
     when their entries are.

@@ -73,14 +73,14 @@ Proof.
   - exact fin_zero.
 Defined. (* data: the successor map, which fin_nat iterates *)
 
-(** [fsucc] allows us to convert a natural number into an element of a finite set. This can be thought of as the modulo map. *)
+(** [fin_nat] allows us to convert a natural number into an element of a finite set. This can be thought of as the modulo map. *)
 Fixpoint fin_nat {n : nat} (m : nat) : Fin n.+1
   := match m with
       | 0 => fin_zero
       | S m => fsucc_mod (fin_nat m)
      end.
 
-(** The 1-dimensional version of Sperner's lemma says that given any finite sequence of decidable hProps, where the sequence starts with true and ends with false, we can find a point in the sequence where the sequence changes from true to false. This is like a discrete intermediate value theorem. *)
+(** The 1-dimensional version of Sperner's lemma says that given any finite sequence of decidable types, where the sequence starts with true and ends with false, we can find a point in the sequence where the sequence changes from true to false. This is like a discrete intermediate value theorem. *)
 Fixpoint sperners_lemma_1d {n} :
   forall (f : Fin (n.+2) -> Type)
          {dprop : forall i, Decidable (f i)}

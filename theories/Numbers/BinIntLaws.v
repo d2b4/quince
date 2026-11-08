@@ -1,6 +1,7 @@
 (** The first laws of the binary integers: addition commutative with
     unit [0], multiplication with zero [0] and unit [1], [-n] inverse to
-    [n]; negation an injective involution distributing over addition and
+    [n]; negation injective (its involutivity is BinIntOps'
+    [binint_negation_negation]), distributing over addition and
     commuting with the doublings and with the difference of positive
     numbers; the successor an equivalence with inverse the predecessor.
 

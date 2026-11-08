@@ -42,7 +42,7 @@ Proof.
   apply path_contr.
 Qed.
 
-(** Add an element in the end of a finite sequence, [fscons'] and [fscons]. *)
+(** Add an element at the front of a finite sequence, [fscons'] and [fscons]. *)
 
 Definition fscons' {A : Type} (n : nat) (a : A) (v : FinSeq (nat_pred n) A)
   : FinSeq n A

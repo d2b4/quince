@@ -3,7 +3,7 @@
     with their computation rules; the constructors injective and
     disjoint; and decidable paths, so that [Pos] is a set.
 
-    Re-proved from Coq-HoTT Spaces.Pos.Core (lines 1–120; upstream
+    Re-proved from Coq-HoTT Spaces.Pos.Core (lines 1–125; upstream
     adapts the Coq standard library's positive binary numbers, and its
     Peano induction is due to Daniel Schepler) onto the Quince tower,
     with upstream's names and proofs. The operations on [Pos] are

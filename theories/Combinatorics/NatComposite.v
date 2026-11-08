@@ -1,7 +1,7 @@
 (** Composite natural numbers ([IsComposite], decidable, the complement
     of the primes above [1]) and the fundamental theorem of arithmetic:
-    every number above [1] has a prime divisor and is a product of
-    primes.
+    every number above [1] has a prime divisor, and every positive
+    number is a product of primes (existence only).
 
     Re-proved from Coq-HoTT (commit fd312335), module
     Spaces.Nat.Division, lines 1206–1341; the Coq-HoTT contributors. The

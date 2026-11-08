@@ -3,11 +3,11 @@
     connectedness of suspensions.
 
     Re-proved from Coq-HoTT (commit fd312335), module
-    Homotopy.Suspension, lines 192–271 and 540–588; the Coq-HoTT
+    Homotopy.Suspension, lines 192–270 and 540–588; the Coq-HoTT
     contributors. The module is outside the closed core of Coq-HoTT
     (docs/standards/kernel.md); its lines 1–191 are
     Hierarchy/Suspension, lines 589–end SyntheticHomotopy/SuspensionNeg,
-    and lines 272–539 (the universal property without funext, over wild
+    and lines 271–539 (the universal property without funext, over wild
     0-groupoids) are section 32's row Suspensions (b2). Upstream's
     WildCat instances [is0functor_susp] and [is1functor_susp] are not
     ported: their fields are [functor_susp], [functor2_susp],

@@ -7,7 +7,7 @@
     propositional resizing). [X] is [0]-locally small when small, and
     [(n+1)]-locally small when its identity types are [n]-locally small;
     under propositional resizing every [(n+1)]-truncated type is
-    [n]-locally small. J. D. Christensen, "Non-accessible
+    [(n+2)]-locally small (the index [trunc_index_to_nat n] is [n+2]). J. D. Christensen, "Non-accessible
     localizations", arXiv:2109.06670v3, Section 2: Lemma 2.3 (p. 4) is
     [islocallysmall_trunc], Remark 2.9 (p. 5) is
     [issmall_inhabited_issmall].

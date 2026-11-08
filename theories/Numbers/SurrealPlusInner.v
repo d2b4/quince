@@ -6,8 +6,8 @@
 
     Re-proved from Coq-HoTT Spaces.No.Addition (lines 1-152) onto the
     Quince tower, with upstream's definitions and proofs, over the
-    kernel's seed Spaces.No.Core (upstream follows section 11.6 of the
-    HoTT book). SurrealAddition builds addition from it.
+    kernel's seed Spaces.No.Core (which upstream bases on section 11.6
+    of the HoTT book). SurrealAddition builds addition from it.
 
     Contents:
     1. Option sorts closed under finite sums

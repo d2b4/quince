@@ -1,7 +1,7 @@
 (** Repeated elements and the predicates [for_all] and [list_exists]
     on lists: [repeat]'s length and entries; [for_all] as a statement on
-    every member, its truncation level, maps, concatenations and
-    decidability.
+    every member, its truncation level, maps, the left fold,
+    [list_sigma] and decidability.
 
     Re-proved from Coq-HoTT (commit fd312335), module
     Spaces.List.Theory, lines 1023–end; the Coq-HoTT contributors. The

@@ -1,6 +1,6 @@
 (** The canonical finite sets: [Fin n], defined by recursion as [Empty]
-    with [n] copies of [Unit] added, the map [fin_to_nat] onto the
-    numbers below [n], decidable paths, the first and last elements,
+    with [n] copies of [Unit] added, the map [fin_to_nat] into
+    [nat] (its bound is FinNat's), decidable paths, the first and last elements,
     the inclusion [fin_incl] and the successor [fsucc], an embedding;
     the tactics [FinIndOn] and [FinInd], which split a goal over the
     elements of [Fin n].

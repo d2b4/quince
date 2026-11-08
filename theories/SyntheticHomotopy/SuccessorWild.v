@@ -10,8 +10,11 @@
     contributors. The module is outside the closed core of Coq-HoTT
     (docs/standards/kernel.md). Upstream's instances of Coq-HoTT's
     WildCat (above the kernel line) are instances of Quince's
-    Categories/WildCore, whose composition is diagrammatic, so every
-    composite is written in the other order. Upstream's Ltac [sselim],
+    Categories/WildCore ([isgraph_ss], [isgraph_ssforall] are [hom_ss],
+    [hom_ssforall]; [is01cat_ss], [is01cat_ssforall] are [catid_ss] with
+    [catcomp_ss], [catid_ssforall] with [catcomp_ssforall]), whose
+    composition is diagrammatic, so every composite is written in the
+    other order. Upstream's Ltac [sselim],
     which generalizes a successor path to eliminate it, is replaced by
     path algebra on the successor paths.
 
