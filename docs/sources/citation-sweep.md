@@ -43,10 +43,10 @@ none overstated, but one cited the wrong page and one the wrong section.
 
 | Verdict | Files |
 | --- | --- |
-| matches | 598 |
-| differs, says so | 367 |
+| matches | 600 |
+| differs, says so | 370 |
 | overstated, reworded | 136 |
-| wrong result or page | 94 |
+| wrong result or page | 95 |
 | source unread | 6 |
 
 ## Timing
@@ -782,6 +782,10 @@ recurrences", MIT, 1996-10-09 (batch 54):
 - The same, Fact 26, p. 30:10: `CTQ` for total functions, with the simpler capture `Q ⊢ ∀y′. φ(x, y′) ↔ y′ ≡ f x`; section 19, Incompleteness and ordinal analysis (c3).
 - The same, Theorem 28 (1), p. 30:11: every enumerable predicate over `ℕ` is weakly `Σ₁`-representable in Q; section 19, Incompleteness and ordinal analysis (c1).
 - Forster, Kirst and Wehr, arXiv 2006.04399v2, Fact 7, p. 6: Markov's principle holds exactly when all enumerable predicates on discrete types are stable; section 19, Incompleteness and ordinal analysis (a).
+- Castéran et al., *Hydras & Co.*, 19 February 2024, section 4.1.6, p. 79: `compare` as a three-valued comparison reflecting `lt` (`Comparable lt compare`), and `lt` a strict total order; section 19, Incompleteness and ordinal analysis (d).
+- The same, section 4.1.7, p. 81: `LE`, the non-strict order restricted to normal forms, and `plus_is_zero` for terms in normal form; section 19, Incompleteness and ordinal analysis (d), (f1).
+- The same, section 4.2.1.2, p. 88: `Acc_strong_stronger`, a normal term strongly accessible is accessible, through `α < ω^α`; section 19, Incompleteness and ordinal analysis (d).
+- Larchey-Wendling and Forster, arXiv 2003.04604v5, Lemma 10.1, p. 35:24: the relational semantics agrees with the cost-aware big-step semantics of Figure 3; section 19, Incompleteness and ordinal analysis (e1).
 
 ## Files
 
@@ -1988,3 +1992,9 @@ recurrences", MIT, 1996-10-09 (batch 54):
 | `theories/Logic/RobinsonEnum.v` | differs, says so | Kirst and Peters, p. 30:5, Theorem 29, p. 30:11, text | Theorem 29 for an enumerable theory under `EPF` and `CTQ`, as the paper's axiomatisations are; Q's consistency a hypothesis of `robinson_incomplete`, named already |
 | `theories/Logic/RobinsonModel.v` | differs, says so | the same, p. 30:5, text | standard model as the paper's; soundness through the Gödel–Gentzen translation, classical derivations, named already in the header and note 64 |
 | `theories/Logic/RobinsonChurch.v` | differs, says so | the same, Definition 23, Axiom 24, Fact 25, p. 30:10, Theorems 29, 30, p. 30:11, text | Definition 23 and `CTQ_sigma1` as the paper's, `hor` for its disjunction, data for the prefix; determinism through consistency, not in the paper, named in note 64; `epf_of_ctq` from the weaker `CTQ` |
+| `theories/Logic/CantorNormalForm.v` | wrong result or page | Castéran et al., *Hydras & Co.*, 19 February 2024, chapter 4, `T1`, p. 74, rendered; `compare` and `lt`, pp. 78–79; `nf_b`, `restrict` and `LT`, pp. 80–81, text, 2026-11-08 | cited p. 75 for `T1`, which is on p. 74; p. 75 shows Gaia's version; header, ledger row and map row (d) corrected; the rest as the book's, `cnf_ltb` for `compare`, `cnf_below` for the case on the tail, named in note 65 |
+| `theories/Logic/CantorWellFounded.v` | differs, says so | the same, Exercise 4.4, p. 87; `Acc_strong`, `Acc_implies_Acc_strong`, p. 88; `nf_Acc`, `T1_wf`, p. 89, text | `T1_wf` as the book's; `cnf_LT_accessible` drops `nf_Acc`'s hypothesis, since a term out of normal form has nothing below it, named in its docstring and note 65 |
+| `theories/Logic/MuRecursive.v` | differs, says so | Larchey-Wendling and Forster, arXiv 2003.04604v5, type of algorithms and Figure 2, p. 35:24, rendered, 2026-11-08 | the seven constructors and clauses as the paper's; new arguments last, each `y < x` with its own value, `mu_rel` as data, named in the header and note 66 |
+| `theories/Logic/MuRecursiveSteps.v` | matches | the same, Figure 2, p. 35:24, rendered | cited only for what each part computes; `mu_rec_eval_sound` and `mu_search_sound` target the clauses as `MuRecursive` states them |
+| `theories/Logic/MuRecursiveEval.v` | differs, says so | the same; Kirst and Peters, CSL 2023, LIPIcs 252, Definition 31, p. 30:12, text | `EPF_mu` indexes the interpreter by algorithms, not numbers, named in the header and note 66; the enumeration is `MuRecursiveEnum` |
+| `theories/Logic/MuRecursiveEnum.v` | matches | Kirst and Peters, Definition 3, p. 30:4, Definition 31, p. 30:12, text | `EPF_mu_nat` is Definition 31, `pf_deterministic` for the paper's `ℕ ⇀ ℕ` and `hexists` for its `∃`; the paper leaves the encoding of algorithms to its reference [32], the decoder here is fresh, named in the header and note 67 |

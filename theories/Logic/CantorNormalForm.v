@@ -8,7 +8,7 @@
     laws and its well-foundedness are in [CantorWellFounded].
 
     Original, following Castéran et al., *Hydras & Co.*, version of 19
-    February 2024, chapter 4: the type [T1], p. 75; the comparison and
+    February 2024, chapter 4: the type [T1], p. 74; the comparison and
     [lt], pp. 78-79; [nf_b] and the restriction [LT], pp. 80-81. The
     definitions here are written fresh.
 

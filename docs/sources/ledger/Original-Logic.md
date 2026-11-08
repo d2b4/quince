@@ -125,7 +125,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Logic/RobinsonEnum.v` | original over `Logic/NdEnum` and `Logic/RobinsonIncompleteness`; after Kirst and Peters, CSL 2023, p. 30:5 and Theorem 29, p. 30:11 [63] |
 | `theories/Logic/RobinsonModel.v` | original over `Logic/Robinson`, `TarskiSound` and `NegativeFragment`; after Kirst and Peters, CSL 2023, p. 30:5 [64] |
 | `theories/Logic/RobinsonChurch.v` | original over `Logic/RobinsonModel`, `RobinsonEnum` and `RobinsonIncompleteness`; after the same, Definition 23, Axiom 24 and Fact 25, p. 30:10, and Theorems 29 and 30, p. 30:11 [64] |
-| `theories/Logic/CantorNormalForm.v` | original; after Castéran et al., *Hydras & Co.*, version of 19 February 2024, chapter 4, pp. 75, 78-81 [65] |
+| `theories/Logic/CantorNormalForm.v` | original; after Castéran et al., *Hydras & Co.*, version of 19 February 2024, chapter 4, pp. 74, 78-81 [65] |
 | `theories/Logic/CantorWellFounded.v` | original over `Logic/CantorNormalForm` and `OrderTheory/WellFounded`; after the same, Exercise 4.4, p. 87, `Acc_strong`, p. 88, Theorem `nf_Acc` and Corollary `T1_wf`, p. 89 [65] |
 | `theories/Logic/MuRecursive.v` | original; after Larchey-Wendling and Forster, "Hilbert's Tenth Problem in Coq (Extended Version)", arXiv 2003.04604v5, the type of µ-recursive algorithms and Figure 2, p. 35:24 [66] |
 | `theories/Logic/MuRecursiveSteps.v` | original over `Logic/MuRecursive`; after the same, Figure 2, p. 35:24 [66] |
