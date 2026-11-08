@@ -10,7 +10,7 @@
     [X].
 
     Re-proved from Coq-HoTT (commit fd312335), module Homotopy.EMSpace,
-    lines 324–350 ([pequiv_em_connected_truncated]); the Coq-HoTT
+    lines 329–353 ([pequiv_em_connected_truncated]); the Coq-HoTT
     contributors. Upstream's [emap (pTr n.+2 o psusp)] is
     [pequiv_ptr_psusp_fun] here, and [emap (K' n.+1)] of
     [groupiso_pi_loops] is SyntheticHomotopy/EMSpaceFunctor's

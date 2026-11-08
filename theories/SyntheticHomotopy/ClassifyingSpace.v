@@ -2,7 +2,7 @@
     1-type whose loops are the elements of [G]. Coq-HoTT declares it as
     a higher inductive type, with a base point [bbase], a loop
     [bloop g] for each element and a 2-cell
-    [bloop g @ bloop h = bloop (g h)] for each pair, through a private
+    [bloop (g h) = bloop g @ bloop h] for each pair, through a private
     inductive and axioms, which a library above the kernel line cannot
     declare. Here it is built from the kernel's higher inductive types:
     the graph quotient of the unit type by [G] is a wedge of circles,
@@ -22,7 +22,9 @@
     [isconnected_classifyingspace], [pClassifyingSpace], [bloop_id],
     [bloop_inv]) onto Quince's [Group]; the construction from the
     kernel's graph quotients, pushouts, circle and truncations is
-    original, where upstream declares the higher inductive type.
+    original, where upstream declares the higher inductive type. Here
+    [bloop_pp] and the eliminators' 2-cells run the other way,
+    [bloop g @ bloop h = bloop (g h)].
 
     Contents:
     1. The construction

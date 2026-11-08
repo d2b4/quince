@@ -9,7 +9,9 @@
 
     Re-proved from Coq-HoTT Homotopy.ClassifyingSpace.Maps
     ([groupreps], [groupreps_to_pi0_map_bg],
-    [isemb_groupreps_to_pi0_map_bg], [issurj_pointed_fun_conn],
+    [isemb_groupreps_to_pi0_map_bg], as the injectivity
+    [isinj_groupreps_to_pi0_map_bg], [issurj_pointed_fun_conn], inlined
+    in the proof of surjectivity and not stated,
     [issurj_groupreps_to_pi0_map_bg],
     [isequiv_groupreps_to_pi0_map_bg],
     [equiv_groupreps_to_pi0_map_bg]) onto Quince's [Group],

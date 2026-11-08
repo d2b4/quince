@@ -4,9 +4,11 @@
     2-loop [s], the kernel's [eckmann_hilton s s : s @ s = s @ s] is a
     loop at [s @ s] in the 2-loops of [A], and so a 3-loop of [A]:
     [eh_3loop s]. The kernel's argument exchanges [whiskerR p 1] past
-    [whiskerL 1 q]; exchanging [whiskerL 1 p] past [whiskerR q 1]
-    instead gives a second path [eckmann_hilton' p q], "braiding [p]
-    under [q]", and [eckmann_hilton' q p] is the inverse of
+    [whiskerL 1 q], the shape of upstream's [inv-eckmann-hilton-Ω²],
+    which braids [p] under [q]; exchanging [whiskerL 1 p] past
+    [whiskerR q 1] instead gives a second path [eckmann_hilton' p q],
+    the shape of upstream's [eckmann-hilton-Ω²], braiding [p] over [q];
+    and [eckmann_hilton' q p] is the inverse of
     [eckmann_hilton p q], so the two 3-loops are inverse. This is not
     the syllepsis, which relates [eckmann_hilton p q] to
     [eckmann_hilton q p] for 3-loops (SyntheticHomotopy/Syllepsis's [eh_V]).
@@ -21,9 +23,11 @@
     [3-loop-eckmann-hilton-Ω²], [inv-3-loop-eckmann-hilton-Ω²],
     [compute-inv-inv-3-loop-eckmann-hilton-Ω²]); Egbert Rijke, Fredrik
     Bakke, Raymond Baker and the agda-unimath contributors. Upstream's
-    own Eckmann–Hilton path is replaced by the kernel's
-    [eckmann_hilton] (Basics/PathGroupoids), whose shape it shares, and
-    its whiskering unit laws by the kernel's [whiskerR_p1],
+    [inv-eckmann-hilton-Ω²] is the kernel's [eckmann_hilton]
+    (Basics/PathGroupoids) and its [eckmann-hilton-Ω²] is
+    [eckmann_hilton'], so [eh_3loop] is upstream's
+    [inv-3-loop-eckmann-hilton-Ω²] and [eh_3loop'] its
+    [3-loop-eckmann-hilton-Ω²]; upstream's whiskering unit laws are by the kernel's [whiskerR_p1],
     [whiskerL_1p] and [concat_whisker]; upstream's [map-Ω] is
     SyntheticHomotopy/LoopsFunctor's [ploops_fun].
 
@@ -86,7 +90,7 @@ Section Other.
 
   Example eckmann_hilton'_1 : eckmann_hilton' (idpath (idpath a)) 1 = 1 := idpath.
 
-  (** Braiding [p] over [q] and then [q] under [p] is trivial. *)
+  (** Braiding [p] under [q] and then [q] over [p] is trivial. *)
   Lemma inv_eckmann_hilton' (p q : idpath a = idpath a)
     : (eckmann_hilton' q p)^ = eckmann_hilton p q.
   Proof.

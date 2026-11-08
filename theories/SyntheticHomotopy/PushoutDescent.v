@@ -14,7 +14,10 @@
     gluing equivalences ([equiv_path_podescent]). Flattening, stated
     for a family [P] over the pushout, says the total space of [P] is
     the pushout of the total spaces of [P] over [B] and [C]
-    ([equiv_pushout_flatten]).
+    ([equiv_pushout_flatten]): an equivalence of types, where upstream's
+    [flattening-lemma-pushout] says that the cocone of the maps of total
+    spaces has the universal property of the pushout; that the
+    equivalence is that cocone's gap map is not stated here.
 
     Adapted from agda-unimath (commit 75518656), modules
     synthetic-homotopy-theory.descent-pushouts

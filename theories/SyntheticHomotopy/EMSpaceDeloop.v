@@ -11,7 +11,7 @@
     the stabilization theorem of Buchholtz, van Doorn and Rijke.
 
     Re-proved from Coq-HoTT (commit fd312335), module Homotopy.EMSpace,
-    lines 246–269 and 384–468; the Coq-HoTT contributors. Upstream's
+    lines 248–271 and 384–468; the Coq-HoTT contributors. Upstream's
     [fmap (K' n.+1)] is SyntheticHomotopy/EMSpaceFunctor's [em_fmap],
     [isconnmap_fmap_pclassifyingspace] is
     SyntheticHomotopy/ClassifyingSpaceAdjoint's [isconnmap_bg_fmap_surj],

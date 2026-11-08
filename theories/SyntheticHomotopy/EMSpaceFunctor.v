@@ -10,7 +10,7 @@
     contractible ([contr_em_contr]).
 
     Re-proved from Coq-HoTT (commit fd312335), module Homotopy.EMSpace,
-    lines 111–155 and 224–233 ([K'], [is0functor_em], [is1functor_em],
+    lines 115–157 and 227–235 ([K'], [is0functor_em], [is1functor_em],
     [contr_em_contr]); the Coq-HoTT contributors. Upstream's WildCat
     functor structure of [K(-, n)], [psusp] and [pTr] is written out:
     [fmap (pTr k)] is Hierarchy/PointedTrunc's [ptr_fmap] (here

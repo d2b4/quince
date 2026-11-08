@@ -11,8 +11,9 @@
     without [bg_mul_symm], which no Quince file uses); the Coq-HoTT
     contributors. Upstream's [fmap11_B grp_homo_id
     grp_homo_id commutativity] is [bg_fmap11 idmap idmap abgroup_comm],
-    and its right unit law, definitional upstream, is here
-    [bg_fmap11_bbase'] followed by [bg_fmap_idmap].
+    and upstream's definitional [bg_mul b bbase ≡ fmap B grp_homo_id]
+    is here the propositional [bg_fmap11_bbase'], so the right unit law
+    is [bg_fmap11_bbase'] followed by [bg_fmap_idmap].
 
     Contents:
     1. Abelian groups as groups

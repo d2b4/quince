@@ -1208,3 +1208,4 @@ one section by these rules ([reviewing.md](reviewing.md)).
   ls-files theories | grep <Name>`, and for a lemma the hint does not list,
   `Search` its statement with the rocq-search skill (2026-11-04).
 - "Lexer: Unterminated comment" at the end of a new file: a title in italics right after a parenthesis, `(*Manifolds and Differential Forms*`, opens a nested comment in the header. Put the title outside parentheses (2026-11-05).
+- A header citing an upstream line range or declaration copied from memory or from upstream's own comment: section 31's EMSpace ranges were off by two to five lines at the pinned commit, and Coq-HoTT's `Homotopy/Hopf` cites arXiv 2301.02636v1's Proposition 2.19, which is 2.15 there, with the authors misnamed. Print the range's first and last lines from the pinned checkout (`awk 'NR==a||NR==b'`), and read a paper upstream cites before repeating the citation (2026-11-07).

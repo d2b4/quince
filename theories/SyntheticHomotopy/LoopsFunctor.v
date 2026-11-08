@@ -8,7 +8,9 @@
 
     Re-proved from Coq-HoTT Pointed.Loops ([is0functor_loops],
     [is1functor_loops], [is0functor_iterated_loops],
-    [is1functor_iterated_loops], [unfold_iterated_loops'],
+    [is1functor_iterated_loops], its identity and composition laws but
+    not its action on homotopies, which is here for one level only
+    ([ploops_fun_htpy]), [unfold_iterated_loops'],
     [unfold_iterated_fmap_loops]), whose functor laws are wild-category
     instances above the kernel line; here they are paths of pointed
     maps under [Funext], proved by reducing the pointing paths to

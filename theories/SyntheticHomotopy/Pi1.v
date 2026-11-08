@@ -8,7 +8,9 @@
 
     Re-proved from Coq-HoTT Homotopy.HomotopyGroup ([Pi1],
     [is0functor_pi1], [is1functor_pi1]) onto Quince's [Group] and
-    [IsGroupHom], without the wild-category instances; the operations
+    [IsGroupHom], without the wild-category instances: of
+    [is1functor_pi1], the identity and composition laws, pointwise, and
+    not the action of pointed homotopies; the operations
     are defined by recursion on the truncation, so they compute on
     [tr], where upstream builds them with [strip_truncations].
 

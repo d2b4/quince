@@ -12,7 +12,7 @@
     by SyntheticHomotopy/EMSpaceUnique.
 
     Re-proved from Coq-HoTT (commit fd312335), module Homotopy.EMSpace,
-    lines 270–323 and 351–380; the Coq-HoTT contributors. A homomorphism
+    lines 273–327 and 355–380; the Coq-HoTT contributors. A homomorphism
     is a pair [(f; hf)], as in SyntheticHomotopy/ClassifyingSpaceHom;
     [fmap (K' n.+1)] on such pairs is [em_fmap_hom]. Upstream's
     [loop_susp_adjoint] is SyntheticHomotopy/LoopSuspAdjoint's;

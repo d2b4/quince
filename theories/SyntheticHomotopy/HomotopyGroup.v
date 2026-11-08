@@ -10,7 +10,9 @@
 
     Re-proved from Coq-HoTT Homotopy.HomotopyGroup ([Pi], [pi_succ],
     [ishset_pi], [commutative_pi], [is0functor_pi], [fmap_pi_succ],
-    [is1functor_pi], [pPi]) onto Quince's [Group] and [AbGroup]:
+    [is1functor_pi], its identity and composition laws, pointwise, but
+    not the action of pointed homotopies, [pPi]) onto Quince's [Group]
+    and [AbGroup]:
     upstream's [Pi n] has a type that depends on [n]
     ([HomotopyGroup_type]); here the pointed sets and the groups are
     separate families, indexed so that each computes, and the abelian

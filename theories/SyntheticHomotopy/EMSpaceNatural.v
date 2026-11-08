@@ -7,7 +7,7 @@
     acts on [π_(n+1)] as [f] under [grp_iso_g_pi_em] ([pi_em_fmap]).
 
     Re-proved from Coq-HoTT (commit fd312335), module Homotopy.EMSpace,
-    lines 156–222; the Coq-HoTT contributors. Upstream's
+    lines 159–225; the Coq-HoTT contributors. Upstream's
     [ptr_loops_commutes] and [ptr_natural] are SyntheticHomotopy/
     PointedTruncLoops' and Hierarchy/PointedTrunc's, stated for
     LoopsFunctor's [ploops_fun] and PointedTrunc's [ptr_fmap];

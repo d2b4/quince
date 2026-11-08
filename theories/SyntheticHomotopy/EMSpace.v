@@ -11,7 +11,7 @@
     coherent H-space ([iscohhspace_em]).
 
     Re-proved from Coq-HoTT (commit fd312335), module Homotopy.EMSpace,
-    lines 1–110; the Coq-HoTT contributors. Upstream's [fmap (pTr _)] is
+    lines 1–113; the Coq-HoTT contributors. Upstream's [fmap (pTr _)] is
     Hierarchy/PointedTrunc's [ptr_fmap], as in
     SyntheticHomotopy/PointedSusp; [Pi n.+1 X] is
     SyntheticHomotopy/HomotopyGroup's [pi_group n X]; the abelian group

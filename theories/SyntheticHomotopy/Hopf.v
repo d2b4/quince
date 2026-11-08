@@ -2,16 +2,21 @@
     structure whose left multiplications [x * -] are equivalences, the
     family over [psusp X] that is [X] at both poles and glues along
     [merid x] by [x * -] ([hopf_construction], the HoTT Book's
-    Definition 8.5.6). When the right multiplications are equivalences
-    too, its total space is the join [X * X] ([pequiv_hopf_total_join],
-    the Book's Lemma 8.5.7). Its connecting map
+    Definition 8.5.6, first edition, p. 282). When the right
+    multiplications are equivalences too, its total space is the join
+    [X * X] ([pequiv_hopf_total_join], the Book's Lemma 8.5.7, p. 283).
+    The Book takes [X] connected, which makes both multiplications
+    equivalences (its Lemma 8.5.5). Its connecting map
     [loops (psusp X) ->* X] is a retraction of the loop–suspension unit
     ([hopf_retraction]), so for an [m+1]-connected H-space the unit
     inverts [(m +2+ m)+1]-truncation ([freudenthal_hspace'],
     [freudenthal_hspace]), one degree more than Freudenthal's theorem
     gives, and an [(m+1 +2+ m+1)+1]-truncated, [m+2]-connected H-space
     is the truncation of the loops of its suspension ([licata_finster],
-    generalising Licata and Finster's [K(G, n) ≃ ‖Ω K(G, n+1)‖]).
+    generalising the main lemma of the proof of Licata and Finster's
+    Theorem 4.3, [‖Ω (Σ A)‖₁ ≃ A] for a 0-connected 1-type [A] with an
+    h-structure: "Eilenberg-MacLane Spaces in Homotopy Type Theory",
+    LICS 2014, authors' PDF, p. 6).
 
     Re-proved from Coq-HoTT (commit fd312335), module Homotopy.Hopf,
     lines 1–137 without [isequiv_Pi_connected_hspace] and
@@ -114,8 +119,9 @@ Example pequiv_hopf_total_join_pt `{Univalence} (X : pType)
 (** * 3. The retraction of the unit *)
 
 (** The connecting map of the Hopf construction is a retraction of
-    [loop_susp_unit X] (Buchholtz, Christensen, Rijke and Scoccola,
-    arXiv 2301.02636v1, Proposition 2.19, as upstream cites). *)
+    [loop_susp_unit X] (Buchholtz, Christensen, Taxerås Flaten and
+    Rijke, "Central H-spaces and banded types", arXiv 2301.02636v1,
+    Proposition 2.15, p. 7; upstream cites it as Proposition 2.19). *)
 Proposition hopf_retraction `{Univalence} (X : pType)
   `{IsHSpace X} `{forall a : X, IsEquiv (mult a)}
   : connecting_map_family (hopf_construction X) o* loop_susp_unit X

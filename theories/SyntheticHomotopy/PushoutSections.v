@@ -19,7 +19,12 @@
     contributors. Upstream states these for any cocone with the
     universal property of the pushout; here they are stated for the
     kernel's [Pushout], whose induction principle gives them, and the
-    descent sections are the kernel's [poDescentSection].
+    descent sections are the kernel's [poDescentSection]. Upstream's
+    [is-equiv-section-descent-data-section-family-cocone-span-diagram]
+    is for any family with descent data and an equivalence to them;
+    here it is for the family [fam_podescent Pe] of the descent data,
+    and the equivalence runs from descent sections to sections, the
+    inverse of upstream's map.
 
     Contents:
     1. The dependent universal property of the pushout

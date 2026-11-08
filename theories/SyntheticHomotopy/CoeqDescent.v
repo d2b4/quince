@@ -11,7 +11,10 @@
     equivalence from descent sections to sections
     ([equiv_cdescent_ind]); and the total space of a family over the
     coequalizer is the coequalizer of its total space over [A]
-    ([equiv_coeq_flatten]).
+    ([equiv_coeq_flatten]): an equivalence of types, where upstream's
+    [flattening-lemma-coequalizer] says that the cofork of the maps of
+    total spaces is a coequalizer; that the equivalence is that
+    cofork's gap map is not stated here.
 
     Adapted from agda-unimath (commit 75518656), module
     synthetic-homotopy-theory.flattening-lemma-coequalizers
