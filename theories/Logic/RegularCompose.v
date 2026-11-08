@@ -15,7 +15,8 @@
     (BRICS Lecture Series LS-98-2, October 1998), section 6, p. 26,
     which defines the composite and leaves "as an exercise to show
     that this is indeed well-defined": that exercise is this file and
-    Logic/RegularLaws.v. Scope [k + (l + m)] holds [ȳ], [z̄], [x̄] as
+    Logic/RegularLaws.v. Butz prints the composite as
+    [∃x̄(γ(ȳ, x̄) ∧ χ(x̄, z̄))], with the names [x̄] and [ȳ] exchanged. Scope [k + (l + m)] holds [ȳ], [z̄], [x̄] as
     the blocks [blk1], [blk2], [blk3] of Logic/RegularFunctional.v.
 
     Contents:

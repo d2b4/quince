@@ -43,10 +43,10 @@ none overstated, but one cited the wrong page and one the wrong section.
 
 | Verdict | Files |
 | --- | --- |
-| matches | 590 |
-| differs, says so | 293 |
+| matches | 592 |
+| differs, says so | 298 |
 | overstated, reworded | 130 |
-| wrong result or page | 92 |
+| wrong result or page | 93 |
 | source unread | 6 |
 
 ## Timing
@@ -738,6 +738,7 @@ recurrences", MIT, 1996-10-09 (batch 54):
 - Butz, BRICS LS-98-2 (1998), Example 3.2, p. 14: an interpretation is a model of `h(x) = g(f(x))` iff `h^(M) = g^(M) ∘ f^(M)`; section 19, Subobjects and regular logic (c3).
 - Butz, BRICS LS-98-2 (1998), p. 16: models of a theory in a regular category form a category `Mod(T, C)`, a morphism being a family `h_X : X^(M) → X^(N)` commuting with the basic operations; section 19, Subobjects and regular logic (c3).
 - Butz, BRICS LS-98-2 (1998), p. 22: classical first-order logic is conservative over regular logic, provided empty domains are allowed; stated without proof; section 19, Subobjects and regular logic (d1).
+- Butz, BRICS LS-98-2 (1998), p. 27: with objects up to provable equivalence the terminal object and products of R(T) are unique, not only up to isomorphism, and the quotient is not necessary (Exercise E.13); section 19, Subobjects and regular logic (d2c).
 
 ## Files
 
@@ -1854,3 +1855,11 @@ recurrences", MIT, 1996-10-09 (batch 54):
 | `theories/Logic/RegularSemantics.v` | wrong result or page | the same, (T1)-(F4), p. 13, Lemmas 3.3-3.4 and proofs, pp. 14-16, rendered | Lemma 3.4's proof ends on p. 16, corrected from pp. 14-15; one sort, constants and the substitutability condition named; the many-sorted interpretation is the new absent row (c3b) |
 | `theories/Logic/RegularSoundness.v` | differs, says so | the same, Lemma 4.1 and proof, pp. 20-21, rendered | misprint and equaliser named already; one sort, axioms with a scope and the extra rule `rd_frob` added |
 | `theories/Logic/RegularDerived.v` | differs, says so | the same, Lemma 4.2, p. 22, rendered; Jacobs (1999), Fig. 4.1, p. 225, rendered | clause (i) for a block in Butz, one variable here, and `rd_frob` from Jacobs's side context `Ξ`, added |
+| `theories/Hierarchy/FinBlocks.v` | matches | none | cites no work |
+| `theories/Logic/RegularBlock.v` | differs, says so | Butz, BRICS LS-98-2 (1998), section 6, pp. 26-27, rendered, 2026-11-08 | one variable at a time, named already |
+| `theories/Logic/RegularFunctional.v` | differs, says so | the same, p. 26, rendered | quoted exactly; data in a record and `ȳ₂` innermost, named already |
+| `theories/Logic/RegularCompose.v` | differs, says so | the same, p. 26, rendered | the printed composite has `x̄` and `ȳ` exchanged, in the ledger's note and now in the header |
+| `theories/Logic/RegularLaws.v` | wrong result or page | the same, p. 26, rendered | the sentence quoted is on p. 26; `pp. 26-27` corrected |
+| `theories/Logic/RegularSynCat.v` | differs, says so | the same, pp. 26-27, rendered | objects kept as formulas named already; the remark on p. 27 and the context a length added; the quotient of objects is the new absent row (d2c2) |
+| `theories/Logic/RegularTerminal.v` | matches | the same, Lemma 6.1 (i) and proof, pp. 26-27, rendered | both quotations exact |
+| `theories/Logic/RegularProduct.v` | differs, says so | the same, Lemma 6.1 (ii) and proof, pp. 27-28, rendered | `π₁` and `μ` exact; uniqueness by another route, named already |

@@ -8,9 +8,12 @@
 
     Original, following Butz, "Regular categories and regular logic"
     (BRICS Lecture Series LS-98-2, October 1998), section 6, pp. 26-27.
-    Butz also quotients the objects by provable equivalence; here they
+    Butz also quotients the objects by provable equivalence, adding on
+    p. 27 that this "was not necessary (see Exercise E.13)"; here they
     are kept as formulas, so that R(T) is a precategory whose
-    provably equivalent objects are isomorphic rather than equal.
+    provably equivalent objects are isomorphic rather than equal. A
+    context is a length [n], the language having one sort, where
+    Butz's is a list of sorts.
 
     Contents:
     1. Morphisms: functional formulas up to provable equivalence

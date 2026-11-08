@@ -7,7 +7,7 @@
     uses Frobenius and introduction at two blocks at once.
 
     Original, following Butz, "Regular categories and regular logic"
-    (BRICS Lecture Series LS-98-2, October 1998), section 6, pp. 26-27,
+    (BRICS Lecture Series LS-98-2, October 1998), section 6, p. 26,
     which concludes "summing up this construction we get a small
     category R(T)" without proving the laws. Only the unit laws use
     functionality, and only the domain condition: [γ ⊢ p(x̄)] on the
