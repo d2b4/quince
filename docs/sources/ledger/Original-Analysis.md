@@ -437,14 +437,14 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Fourier/Fejer.v` | original over `Fourier/PartialSums`, `Periodic`; Theorem 174 of the same notes, p. 85, on any interval |
 | `theories/Fourier/PeriodicExtend.v` | original over `Fourier/Periodic`; the extension of a function with zero ends that the MIT 18.102 notes (2021), p. 85, assert |
 | `theories/Fourier/CircleDense.v` | original over `Measure/ContinuousDense`, `Fourier/PeriodicExtend`, `Fejer`; continuous periodic functions and trigonometric polynomials dense in `L²` of the circle, as used in the same notes, p. 85 and Theorem 177, p. 87 |
-| `theories/Fourier/Parseval.v` | original over `Fourier/CircleDense`, `LinearAlgebra/Orthonormal`; Lebl, *Basic Analysis II*, v6.3, 11.8.13, for real `L²` functions; Axler (2020), 11.30; the route of the same notes' Theorem 177, with best approximation in place of their Proposition 176 |
+| `theories/Fourier/Parseval.v` | original over `Fourier/CircleDense`, `LinearAlgebra/Orthonormal`; Lebl, *Basic Analysis II*, v6.3, 11.8.13, for real `L²` functions; Axler (2020), 11.30, his for the complex system `zⁿ` on the unit circle; the route of the same notes' Theorem 177, with best approximation in place of their Proposition 176 |
 | `theories/Measure/RealSign.v` | original over `Measure/IndicatorReal`, `MeasurableReal` |
 | `theories/Fourier/CircleWindow.v` | original over `Fourier/CircleMeasure`, `Periodic`, for an integrable `f` |
 | `theories/Fourier/CircleReflect.v` | original over `Fourier/CircleWindow`; the substitution in the proof of Lebl, v6.3, 11.8.10, pp. 202-203, done there for Riemann integrals |
 | `theories/Fourier/DirichletQuotient.v` | original over `Fourier/RiemannLebesgue`, `FejerKernel`, `FejerIntegral`, `Periodic`, `CircleWindow`; the proof of Lebl, *Basic Analysis II*, v6.3, 11.8.10, pp. 202-203 |
 | `theories/Fourier/QuotientBound.v` | original over `Fourier/DirichletQuotient` |
 | `theories/Fourier/SquareWave.v` | original over `Measure/RealSign`, `LebesgueRiemann`, `Fourier/CircleWindow`, `CircleReflect`, `KernelProperties` |
-| `theories/Fourier/Pointwise.v` | original over `Fourier/QuotientBound`, `SquareWave`, `PartialSums`; Lebl, v6.3, 11.8.10 and 11.8.11, p. 202, for `f` integrable on the circle; the jump is stated in no text read |
+| `theories/Fourier/Pointwise.v` | original over `Fourier/QuotientBound`, `SquareWave`, `PartialSums`; Lebl, v6.3, 11.8.10 and 11.8.11, p. 202, for a real `f` integrable on the circle, where Lebl's is complex and Riemann integrable; the jump is stated in no text read |
 | `theories/Fourier/Transform.v` | original over `Measure/ComplexIntegral`, `IntegralTranslate`, `IntegralDilate`; Axler, *Measure, Integration & Real Analysis* (GTM 282, 2020), 11.47, 11.49, 11.55, for the statements |
 | `theories/Fourier/TransformDecay.v` | original over `Fourier/Transform`, `Measure/TranslateContinuous`, `DominatedConvergence`; Axler (2020), 11.49, for the statement; the decay proof is not his |
 | `theories/Fourier/Multiplication.v` | original over `Measure/ComplexFubini`, `Fourier/Transform`; Axler (2020), 11.59, for the statement |

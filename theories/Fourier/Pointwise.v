@@ -6,7 +6,8 @@
 
     Original over [Fourier/QuotientBound], [Fourier/SquareWave] and [Fourier/PartialSums].
     Follows J. Lebl, Basic Analysis II, version 6.3, Theorem 11.8.10 and Corollary 11.8.11, p. 202,
-    read on the rendered page, for [f] integrable on the circle where Lebl's is Riemann integrable.
+    read on the rendered page, for a real [f] integrable on the circle where Lebl's is complex and
+    Riemann integrable.
     The limit at a jump is stated in no text read here; its proof is Lebl's, with a step of
     [Fourier/SquareWave] subtracted to close the gap.
 
@@ -151,7 +152,8 @@ Section Pointwise.
   Qed.
 
   (** Lebl's Corollary 11.8.11: [f] continuous near [x] with a bounded derivative on each side
-      of [x], and no differentiability asked at [x] itself. *)
+      of [x], and no differentiability asked at [x] itself, where Lebl asks [f] continuous
+      piecewise smooth on [[x - δ, x + δ]]. *)
   Corollary fourier_pointwise_one_sided (f : R -> R) `{!IsIntegrable circle_measure f}
     (hp : periodic f) (x d B : R) (hd : 0 < d)
     (hc : forall t, x - d < t -> t < x + d -> continuity_pt f t)

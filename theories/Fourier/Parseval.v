@@ -8,8 +8,9 @@
     Original over [Fourier/CircleDense] and [LinearAlgebra/Orthonormal]. The statements
     are J. Lebl, Basic Analysis II, version 6.3, Theorem 11.8.13, p. 204, for real [L²]
     functions in place of Riemann integrable ones, and S. Axler, Measure, Integration &
-    Real Analysis (GTM 282, 2020), author's PDF dated 12 June 2026, 11.30, p. 355, both
-    read on the rendered page. The route through Fejér's theorem is Theorem 177 of
+    Real Analysis (GTM 282, 2020), author's PDF dated 12 June 2026, 11.30, p. 355, for the
+    complex system [zⁿ] in [L²] of the unit circle where this file has the real system of
+    his 11.1, both read on the rendered page. The route through Fejér's theorem is Theorem 177 of
     C. Rodriguez's MIT 18.102 lecture notes by A. Lin (Spring 2021), p. 87, read on the
     rendered page; where the notes bound [σ_N] by their Proposition 176, this file uses
     best approximation.

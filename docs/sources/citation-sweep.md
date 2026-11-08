@@ -37,9 +37,9 @@ none overstated, but three cited the wrong page or result.
 
 | Verdict | Files |
 | --- | --- |
-| matches | 178 |
-| differs, says so | 122 |
-| overstated, reworded | 40 |
+| matches | 191 |
+| differs, says so | 131 |
+| overstated, reworded | 42 |
 | wrong result or page | 15 |
 | source unread | 4 |
 
@@ -284,6 +284,26 @@ Beck, Marchesi, Pixton and Sabalka, *A First Course in Complex Analysis*, editio
   least the distance from `z₀` to `∂G`; section 25, Laurent series (a).
 - the same, p. 148, Definition 9.3.1: `f` is meromorphic on a region if it
   is holomorphic there except for poles; section 25, Laurent series (c1).
+
+Axler, *Measure, Integration & Real Analysis*, GTM 282 (2020), author's PDF dated 12 June 2026, pp. 241, 340, 344 and 355; Lebl, *Basic Analysis II*, version 6.3, pp. 199, 202 and 204; and C. Rodriguez's MIT 18.102 lecture notes by A. Lin (Spring 2021), complete notes from OCW, pp. 83, 85 and 87 (batch 33):
+
+- Axler, p. 355, before 11.30: the Fourier series of a function in
+  `L² (∂D)` converges to it almost everywhere (Carleson), named and not
+  proved there; section 26, Fourier series (c2).
+- the same, p. 355, the proof of 11.30: twice continuously differentiable
+  functions are dense in `L² (∂D)`; section 26, Fourier series (b3).
+- Lebl, p. 202, after Theorem 11.8.10: `f` continuously differentiable at
+  `x` gives convergence at `x` (an exercise); section 26, Fourier series
+  (c1).
+- the same, p. 204, the proof of Theorem 11.8.13 through Exercise 11.7.8:
+  trigonometric polynomials approximate a continuous `2π`-periodic
+  function uniformly, by Stone–Weierstrass; section 26, Fourier series
+  (b2).
+- the notes, p. 85, after Theorem 174: a continuous periodic function
+  whose Fourier series diverges at a point; section 26, Fourier series
+  (c1).
+- the notes, p. 87, the proof of Theorem 177 through Proposition 176:
+  `‖σ_N f‖₂ ≤ ‖f‖₂`; section 26, Fourier series (b2).
 
 ## Files
 
@@ -648,3 +668,27 @@ Beck, Marchesi, Pixton and Sabalka, *A First Course in Complex Analysis*, editio
 | `theories/Complex/CZerosFactor.v` | differs, says so | the same, the proof of Theorem 9.3.2, Theorem 9.3.3 and Example 9.3.4, pp. 148–149, rendered | Theorem 9.3.3 on a circle with counts that exist, the circle's hypotheses at every point of modulus `r`, as the header says; `zero_count_beck` is Example 9.3.4 |
 | `theories/Complex/CPrincipalSeries.v` | differs, says so | the same, Definition 9.2.1, p. 144, rendered | cites the definition for `c₋₁` only, as the header says |
 | `theories/Complex/CIsolatedSplit.v` | differs, says so | the same, Definition 9.2.1 and the proof of Theorem 9.2.2, p. 144, rendered | a step of the proof, the singularity split off by the Laurent series in place of moving the path, as the header says |
+| `theories/LinearAlgebra/Orthonormal.v` | differs, says so | Axler, *Measure, Integration & Real Analysis*, GTM 282 (2020), author's PDF dated 12 June 2026, 8.57, p. 241, rendered, 2026-11-07 | Bessel's inequality for the partial sums of a sequence, over an ordered field, where Axler sums over any orthonormal family, as the header says; the rest is row (a1b) |
+| `theories/Fourier/TrigIntegrals.v` | matches | the same, 11.1 and the paragraph after it, p. 340, rendered | the computations Axler leaves to the product formulas, cited as such |
+| `theories/Fourier/CircleMeasure.v` | differs, says so | the same, 11.1, p. 340, rendered | the header names `[-π, π)` for Axler's `(-π, π]` |
+| `theories/Fourier/TrigFunctions.v` | matches | the same, 11.1, p. 340, rendered | Axler's family `e_k`, enumerated |
+| `theories/Fourier/TrigSystem.v` | matches | the same, 11.1 and the paragraph after it, p. 340, rendered | the family orthonormal, which Axler leaves to the product formulas |
+| `theories/Fourier/RiemannLebesgue.v` | differs, says so | the same, 8.57, p. 241, and 11.10 and its proof, p. 344, rendered; Lebl, *Basic Analysis II*, version 6.3, Theorem 11.8.9, p. 199, rendered | the real system's coefficients where Axler's 11.10 is on the unit circle, as the header says, and truncations for his 3.44; Lebl's 11.8.9 is for Riemann integrable functions, as it says; the complex form is row (b4) |
+| `theories/Fourier/FejerKernel.v` | matches | C. Rodriguez's MIT 18.102 lecture notes by A. Lin (Spring 2021), complete notes from OCW, Proposition 173, p. 83, rendered | the kernels and their closed forms, with a different proof, as the header says |
+| `theories/Fourier/KernelProperties.v` | matches | the same, Proposition 173, (1) and (2), p. 83, rendered | non-negative, even and of period `2π`, and continuous |
+| `theories/Fourier/FejerIntegral.v` | differs, says so | the same, Proposition 173, (3) and (4), p. 83, and its proof, p. 85, rendered | the header names the integral over a period where the notes write it over `R`; the tail bound matches |
+| `theories/Fourier/Periodic.v` | differs, says so | the same, the proof of Theorem 174, p. 85, rendered | the first steps of the proof, cited as such |
+| `theories/Fourier/KernelProduct.v` | differs, says so | the same, Proposition 173, p. 83, rendered | a step toward the means, cited as such |
+| `theories/Fourier/PartialSums.v` | differs, says so | the same, Proposition 173, p. 83, rendered | the header names the Fejér mean as a convolution for a continuous `f`, where the notes take any `f` in `L²`; the rest is row (b4) |
+| `theories/Fourier/MeanPolynomial.v` | matches | none | cites no work |
+| `theories/Fourier/Fejer.v` | matches | the notes, Theorem 174 and its proof, p. 85, rendered | the theorem for a continuous `f` of period `2π`, uniformly on any interval, as the header says |
+| `theories/Fourier/PeriodicExtend.v` | matches | the notes, p. 85, rendered | the extension the notes assert, for a `g` with zero ends; no numbered result |
+| `theories/Fourier/CircleDense.v` | matches | the notes, p. 85, rendered | the density the notes use; no numbered result |
+| `theories/Fourier/Parseval.v` | overstated, reworded | Lebl, *Basic Analysis II*, version 6.3, Theorem 11.8.13, p. 204; Axler, *Measure, Integration & Real Analysis*, GTM 282 (2020), author's PDF dated 12 June 2026, 11.30, p. 355; the notes, Theorem 177 and its proof, p. 87; all rendered | named Lebl's complex Riemann integrable functions but not that Axler's 11.30 is for the complex system `zⁿ` in `L² (∂D)`; header and ledger now say so; the rest is row (b4) |
+| `theories/Fourier/DirichletQuotient.v` | differs, says so | Lebl, *Basic Analysis II*, version 6.3, the proof of Theorem 11.8.10, p. 202, rendered | the argument of the proof, with its two changes, as the header says |
+| `theories/Fourier/Pointwise.v` | overstated, reworded | the same, Theorem 11.8.10 and Corollary 11.8.11, p. 202, rendered | named Lebl's Riemann integrable `f` but not that it is complex; Corollary 11.8.11's piecewise smooth `f` was unnamed. Header, docstring and ledger now say so; the complex case is row (c3) |
+| `theories/Measure/RealSign.v` | matches | none | cites no work |
+| `theories/Fourier/CircleWindow.v` | matches | none | cites no work |
+| `theories/Fourier/CircleReflect.v` | differs, says so | Lebl, *Basic Analysis II*, version 6.3, the proof of Theorem 11.8.10, p. 202, rendered | the substitution of the proof, done there for Riemann integrals, as the header says |
+| `theories/Fourier/SquareWave.v` | matches | none | cites no work |
+| `theories/Fourier/QuotientBound.v` | matches | none | cites no work |
