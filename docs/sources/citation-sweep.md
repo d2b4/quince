@@ -44,9 +44,9 @@ none overstated, but one cited the wrong page and one the wrong section.
 | Verdict | Files |
 | --- | --- |
 | matches | 590 |
-| differs, says so | 284 |
+| differs, says so | 289 |
 | overstated, reworded | 130 |
-| wrong result or page | 88 |
+| wrong result or page | 90 |
 | source unread | 6 |
 
 ## Timing
@@ -733,6 +733,8 @@ recurrences", MIT, 1996-10-09 (batch 54):
 - The same, p. 69: `t[t₁/x₁, ..., tₖ/xₖ] = t[t₁/x₁] ... [tₖ/xₖ]`; section 19, Proofs as morphisms (a).
 - Jacobs, *Categorical Logic and Type Theory* (1999), Examples 1.8.3 (iii), p. 81: a finite-limit-preserving functor induces morphisms of codomain and subobject fibrations preserving fibred finite limits; section 19, Subobjects and regular logic (a).
 - The same, p. 184: for conditional equations in a model `⋀ Eq(M_i, M'_i)` is isomorphic to the single equaliser of the two tupled context morphisms; section 19, Subobjects and regular logic (a).
+- Butz, BRICS LS-98-2 (1998), p. 19: the interpretation `{· | p}^(M) ↣ 1` is `∃_{!} {x̄ | p}^(M)` when `X^(M)` has global support, which holds iff `M ⊨ ∃x. x = x`; section 19, Subobjects and regular logic (c2).
+- The same, Lemma 4.2 (ii), p. 22: `p(x̄) ∧ x̄ = x̄′ ⊢ p(x̄′)`; section 19, Subobjects and regular logic (c1).
 
 ## Files
 
@@ -1836,3 +1838,10 @@ recurrences", MIT, 1996-10-09 (batch 54):
 | `theories/Logic/SubobjectExists.v` | differs, says so | the same, Observation 4.4.1, p. 256, Theorem 4.4.4, proof of (i) ⇒ (iii), pp. 258-259, rendered | quoted exactly; the monic case needs images here; Observation 4.4.1 without images is the new absent row (b1b) |
 | `theories/Logic/SubobjectStable.v` | differs, says so | the same, Definition 4.4.2 (ii), p. 257, Theorem 4.4.4's proof, pp. 258-259, rendered | quoted exactly; chosen pullbacks and the direct Frobenius, named |
 | `theories/Logic/RegularCategory.v` | overstated, reworded | the same, Definition 4.4.2 (iii), p. 257, Theorem 4.4.4 and proof, pp. 258-259, rendered | header cited (i) ⇔ (iii); the file has (i) ⇒ (iii) and the stability step of (iii) ⇒ (i), with images a hypothesis, and the book builds them from the adjoints; the rest is the new absent row (b2a2) |
+| `theories/Categories/Coequalizer.v` | differs, says so | UniMath at `5ed6c6b7`, `CategoryTheory/Limits/Coequalizers.v`, lines 25-37, 116-141, 2026-11-08 | the equation as part of `IsCoequalizer` rather than a parameter, added to the header; `IsCoequalizer` is otherwise upstream's |
+| `theories/Logic/RegularEpi.v` | differs, says so | UniMath as above, `RegularAndExact/RegularEpi.v`, lines 34-40, 120, 193-200, `RegularEpiFacts.v`, line 219 | the regular epi on the other side of the chosen pullback, added; the rest named already |
+| `theories/Logic/RegularImage.v` | wrong result or page | UniMath as above, `RegularCategory.v`, lines 347-371, 467-493; Jacobs, Definition 4.4.2, p. 257, rendered | header named `regular_epi_mono_factorization`, which upstream does not declare; corrected to `regular_category_epi_mono_factorization`; page `pp. 257` corrected to `p. 257` |
+| `theories/Logic/KernelPair.v` | differs, says so | UniMath as above, `RegularCategory.v`, lines 109-135, 307-330 | the stability hypothesis on chosen pullbacks only, named |
+| `theories/Logic/KernelPairImage.v` | wrong result or page | the same, lines 43-49, 61-72, 345-371, 439 | header named `regular_epi_mono_factorization`, which upstream does not declare; corrected to `regular_epi_mono_factorization_image` |
+| `theories/Logic/RegularSyntax.v` | differs, says so | Butz, BRICS LS-98-2 (1998), section 3, (T1)-(F4), p. 12, rendered, 2026-11-08 | single-sorted, no constants, no names for variables, named; the many-sorted language is the new absent row (c1b) |
+| `theories/Logic/RegularCalculus.v` | differs, says so | the same, section 4, rules 1.1-3.5, pp. 19-20, rendered; Lemma 4.2, p. 22, text | contexts as scopes and `rd_frob` named; ledger note 32 said Frobenius was not among the rules, stale since `rd_frob` was added; corrected |

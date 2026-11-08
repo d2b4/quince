@@ -16,11 +16,11 @@
     the subset of points merely hit ([hset_factorisations]).
 
     Original, following Jacobs, *Categorical Logic and Type Theory*
-    (Elsevier, 1999), Definition 4.4.2 (pp. 257), for images and their
+    (Elsevier, 1999), Definition 4.4.2 (p. 257), for images and their
     stability, with the factorisation of UniMath
     CategoryTheory.RegularAndExact.RegularCategory
-    ([regular_epi_mono_factorization], [regular_category_im]) as the
-    input; the lifting argument is written fresh.
+    ([regular_category_epi_mono_factorization], [regular_category_im])
+    as the input; the lifting argument is written fresh.
 
     Contents:
     1. Factorisations and images

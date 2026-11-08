@@ -15,7 +15,8 @@
     ([hset_kernel_pair_coequalizers]).
 
     Translated from UniMath CategoryTheory.RegularAndExact.RegularCategory,
-    sections 1 and 4 ([coeqs_of_kernel_pair], [regular_epi_mono_factorization],
+    sections 1 and 4 ([coeqs_of_kernel_pair],
+    [regular_epi_mono_factorization_image],
     [regular_epi_mono_factorization_is_regular_is_monic]), by Niels van der
     Weide, into the Coq-HoTT foundation. Coequalizers are chosen for the
     chosen kernel pairs only, as the record [CoequalizerOf]; upstream's

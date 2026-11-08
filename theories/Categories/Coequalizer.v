@@ -14,7 +14,9 @@
     ([isCoequalizer], [CoequalizerOut], [CoequalizerCommutes],
     [CoequalizerOutsEq]; Tomi Pannila) into the Coq-HoTT foundation; the
     universal property is the kernel's [Contr], dual to
-    [Categories/Equalizer]. The sets section is original.
+    [Categories/Equalizer], and the equation [f q = g q] is part of
+    [IsCoequalizer] where upstream takes it as a parameter. The sets
+    section is original.
 
     Contents:
     1. Coequalizers

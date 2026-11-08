@@ -14,7 +14,9 @@
     [regular_epi_chosen_pb_stable]) and RegularEpiFacts, section 3
     ([is_strong_epi_regular_epi]), by Niels van der Weide, into the
     Coq-HoTT foundation; the coequalizing pair is merely given, as
-    there, and the equation is part of [IsCoequalizer]. The lift is
+    there, and the equation is part of [IsCoequalizer]. Stability takes
+    the regular epi as the second map of the chosen pullback, where
+    upstream's takes it as the first. The lift is
     given as the centre of a proposition, not through [is_strong_epi].
     The sets section is original.
 
