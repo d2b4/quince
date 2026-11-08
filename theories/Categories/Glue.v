@@ -6,9 +6,11 @@
     gives the terminal object [(F t, t, id)] ([isterminal_glue]).
 
     Original, after Fiore, "Semantic analysis of normalisation by
-    evaluation for typed lambda calculus", PPDP 2002, pages 9-10, which
-    glues along a functor into presheaves; the glued category as a
-    comma category is the textbook definition.
+    evaluation for typed lambda calculus", PPDP 2002, author's copy,
+    section II.2, page 7: the glueing of presheaves [Set^{C^op}] along
+    a functor [S -> Set^{C^op}] is the comma category, with terminal
+    object [(1, t, 1)] for a functor preserving limits. Here [M] and
+    [F] are any, and [(F t, t, id)] is terminal without preservation.
 
     Contents:
     1. The glued category

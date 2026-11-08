@@ -8,8 +8,11 @@
     computed pointwise.
 
     Original, after Fiore, "Semantic analysis of normalisation by
-    evaluation for typed lambda calculus", PPDP 2002, pages 9-10; the
-    products of a glued category are the textbook construction.
+    evaluation for typed lambda calculus", PPDP 2002, author's copy,
+    section II.2, page 7: the product [(P × Q, r, A × B)], [r] through
+    [⟨ς⟩(A) × ⟨ς⟩(B) ≅ ⟨ς⟩(A × B)], for presheaves and a functor
+    preserving limits; here sets, the presheaves on one object, and a
+    functor preserving binary products.
 
     Contents:
     1. Preserved products

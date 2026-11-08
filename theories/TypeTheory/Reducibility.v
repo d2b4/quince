@@ -17,10 +17,11 @@
     types are pairs [A, A'] with [A'ρρ' : |Aρ| -> U_n], and whose
     elements are pairs [a, a'] with [a'ρρ' ∈ A'ρρ'(aρ)]; here a family
     over [|Γ|] is given by its total set [X] and the map [ξ] to [|Γ|],
-    the comma form of the section 17 hint, after Kaposi, Huber and
-    Sattler, "Gluing for type theory", FSCD 2019, section 4, as that hint
-    records it; and the predicates take codes in [U], so that types form
-    a set.
+    which Coquand, page 5, remarks is essentially the same, as in
+    glueing (Kaposi, Huber and Sattler, "Gluing for type theory", FSCD
+    2019, section 5, page 25:11, glue in the family form instead, a
+    context over [Γ] a type over [F Γ]); and the predicates take codes
+    in [U], so that types form a set.
 
     Contents:
     1. Global sections and contexts

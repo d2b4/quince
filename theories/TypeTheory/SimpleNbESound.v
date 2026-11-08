@@ -20,8 +20,9 @@
     directly, its closure under renaming being proved, and the arrow
     case quantifies over renamings rather than context extensions; and
     Fiore, "Semantic analysis of normalisation by evaluation for typed
-    lambda calculus", PPDP 2002, as the section 17 hint records its
-    reading: property (2), [nf(t) =βη t].
+    lambda calculus", PPDP 2002, author's copy, page 1: property (2),
+    [nf(t) =βη t], which Fiore derives on page 10 from Corollary 11 by
+    glueing, not by a logical relation.
 
     Contents:
     1. The logical relation

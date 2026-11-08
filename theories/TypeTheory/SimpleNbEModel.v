@@ -14,9 +14,9 @@
     section 2.3, printed p. 11: [⟦N⟧ = Nf], reflection [↑] and
     reification [↓], here without the natural numbers; and Fiore,
     "Semantic analysis of normalisation by evaluation for typed lambda
-    calculus", PPDP 2002, pp. 9-10, as the section 17 hint records its
-    reading: types interpreted in presheaves on contexts and renamings,
-    so that the arrow is the presheaf exponential of
+    calculus", PPDP 2002, author's copy, page 10, "Normalisation
+    algorithm": for the trivial interpretation the glueing category is
+    the presheaf category on contexts and renamings [F↓T̃], so that the arrow is the presheaf exponential of
     [Categories/PresheafExponential], natural families over renamings.
 
     Contents:

@@ -10,10 +10,12 @@
     ([glue_cartesian_closed]).
 
     Original, after Fiore, "Semantic analysis of normalisation by
-    evaluation for typed lambda calculus", PPDP 2002, pages 9-10, which
-    glues into presheaves; the exponential of a glued category is the
-    textbook construction, written here from memory (see the section 17
-    hint).
+    evaluation for typed lambda calculus", PPDP 2002, author's copy,
+    section II.2, page 7: the exponential [(R, r, A ⇒ B)], [R] the
+    pullback of [Q^P] and [⟨ς⟩(A ⇒ B)] over [⟨ς⟩(B)^P]; and
+    Proposition 6, page 8: for [C] small and [S] cartesian closed, the
+    glueing category is cartesian closed. Here [C] has one object, so
+    presheaves are sets, and [F] need only preserve binary products.
 
     Contents:
     1. The exponential object

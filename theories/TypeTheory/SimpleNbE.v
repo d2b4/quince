@@ -10,9 +10,9 @@
     Types and Impredicativity*, Habilitationsschrift, LMU München,
     section 2.3, printed p. 11: [nf(t) = ↓(⟦t⟧(↑Γ))]; and Fiore,
     "Semantic analysis of normalisation by evaluation for typed lambda
-    calculus", PPDP 2002, pp. 9-10, as the section 17 hint records its
-    reading: properties (1), [nf(N) = N], and (3), [t =βη t'] implies
-    [nf(t) = nf(t')].
+    calculus", PPDP 2002, author's copy, page 1: properties (1),
+    [nf(N) = N], and (3), [t =βη t'] implies [nf(t) = nf(t')], proved
+    as (7), page 10, and Corollary 10, page 9.
 
     Contents:
     1. Evaluation

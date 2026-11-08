@@ -15,7 +15,9 @@
     cube category is the syntactic category of a theory, and cubical
     sets are presheaves on it; Bezem, Coquand and Huber, "A model of
     type theory in cubical sets", TYPES 2013, LIPIcs 26 (2014), page
-    109: the interval the representable presheaf on one name.
+    109: the representable [y I] a formal [[0, 1]^I], and section 6.1,
+    page 114: the interval, [I(J) = J ∪ {0, 1}], is [y{x}] for a name
+    [x], over their cube category, which has no diagonals.
 
     Contents:
     1. Cube categories of theories
