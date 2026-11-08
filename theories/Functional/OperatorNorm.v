@@ -140,7 +140,8 @@ Section UnitBall.
   Definition op_unit_set (A : E -> F) : R -> HProp
     := fun r => Build_HProp (merely {v : E & prod (nE v ≤ 1) (r = nF (A v))}).
 
-  (** Axler's 6.43: the operator norm is the supremum over the unit ball. *)
+  (** Axler's 6.43: the operator norm is the supremum over the unit ball,
+      under [IsAbsSurjective], which [R] and [C] satisfy. *)
   Theorem op_norm_lub (A : E -> F) `{!IsBoundedLinear (K := K) nE nF A}
     : is_lub (op_unit_set A) (op_norm nE nF A).
   Proof.

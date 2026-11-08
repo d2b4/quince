@@ -18,7 +18,10 @@
 
     Original; Axler, *Measure, Integration & Real Analysis*, Springer
     GTM 282 (2020), author's PDF dated 12 June 2026, 6.42 (p. 167) and
-    6.48 (p. 169), for the statements.
+    6.48 (p. 169), for the statements, which are over [R] and [C]. His
+    6.43 calls a linear map bounded when the supremum of [nF (A v)] over
+    [nE v ≤ 1] is finite; that is [IsBoundedLinear] when the absolute
+    value takes every positive value ([bound_of_scaled]).
 
     Contents:
     1. Bounded linear maps
@@ -203,8 +206,9 @@ Section Rescaling.
     exact (Rle_lt_trans _ _ _ d (mult_lt_of_lt_div c e _ hc he hy)).
   Qed.
 
-  (** Axler's 6.48, the other: continuity at [0] bounds the vectors of
-      norm [r / 2], and [bound_of_scaled] does the rest. *)
+  (** Axler's 6.48, the other, under [IsAbsSurjective], which [R] and
+      [C] satisfy: continuity at [0] bounds the vectors of norm [r / 2],
+      and [bound_of_scaled] does the rest. *)
   Theorem bounded_linear_of_continuous `{!IsAbsSurjective abs} (A : E -> F) `{!IsModuleHom (R := K) A}
     (cA : @IsContinuous E F (open_metric (norm_dist nE)) (open_metric (norm_dist nF)) A)
     : IsBoundedLinear (K := K) nE nF A.

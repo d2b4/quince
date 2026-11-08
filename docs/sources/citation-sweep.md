@@ -37,8 +37,8 @@ none overstated, but three cited the wrong page or result.
 
 | Verdict | Files |
 | --- | --- |
-| matches | 208 |
-| differs, says so | 139 |
+| matches | 212 |
+| differs, says so | 141 |
 | overstated, reworded | 42 |
 | wrong result or page | 15 |
 | source unread | 4 |
@@ -323,6 +323,23 @@ Axler, *Measure, Integration & Real Analysis*, GTM 282 (2020), author's PDF date
 - the same, p. 171, Exercise 14 (c): the extension can fail when the
   target is only a normed space; and Exercise 13, the completion of a
   normed space is a Banach space; section 26, Fourier transform (b2).
+
+Axler, *Measure, Integration & Real Analysis*, GTM 282 (2020), author's PDF dated 12 June 2026, pp. 163–169 (batch 35):
+
+- Axler, p. 163, Example 6.34: `‖·‖₁` and `‖·‖∞` on `Fⁿ`, `‖·‖₁` on
+  `ℓ¹`, the sup norm on the bounded functions `b(X)` and `∫|f|` on
+  `C([0, 1])` are norms; section 27, normed spaces (a1).
+- the same, p. 165, Examples 6.38–6.39: `ℓ¹` with `‖·‖₁` is a Banach
+  space; `C([0, 1])` with `∫|f|`, and `ℓ¹` with the sup norm, are not;
+  section 27, normed spaces (a1).
+- the same, p. 166, 6.40–6.41: a normed space is a Banach space exactly
+  when every series with `Σ ‖gₖ‖ < ∞` converges; section 27, normed
+  spaces (a1).
+- the same, p. 167, Example 6.44: `(T f) (x) = x² f (x)` on `C([0, 3])`
+  is bounded with `‖T‖ = 9`; section 27, normed spaces (a2).
+- the same, p. 168, Example 6.45: `(a₁, 2a₂, 3a₃, …)` on the finitely
+  supported sequences with the sup norm is linear and not bounded;
+  section 27, normed spaces (a2).
 
 ## Files
 
@@ -736,3 +753,9 @@ Axler, *Measure, Integration & Real Analysis*, GTM 282 (2020), author's PDF date
 | `theories/Measure/L2Complex.v` | matches | none | cites no numbered result |
 | `theories/Measure/L2Truncate.v` | matches | Axler, after 11.86, p. 376, rendered | the truncations and the density Axler states there |
 | `theories/Fourier/PlancherelL2.v` | differs, says so | the same, 11.86, p. 376, rendered | the isometry and the agreement with `f̂`, not linearity, as the header says; the rest is row (b3) |
+| `theories/Functional/Normed.v` | matches | Axler, *Measure, Integration & Real Analysis*, GTM 282 (2020), author's PDF dated 12 June 2026, 6.33, 6.36 and 6.37, pp. 163–165, rendered, 2026-11-07 | the definitions and the metric as Axler's, over any ring with an absolute value where his are over `R` or `C`, as the header says |
+| `theories/Functional/NormedInstances.v` | matches | the same, 6.33 and 6.37, pp. 163 and 165, rendered | instances of the definitions: `R`, the real inner product spaces and `C` |
+| `theories/Functional/BoundedLinear.v` | differs, says so | the same, 6.42, 6.43 and 6.48, pp. 167 and 169, rendered | 6.48 over `R` and `C`, the converse under `IsAbsSurjective`, as the header said; boundedness is a bound `c`, where 6.43 asks a finite unit-ball supremum. The header, a docstring, the ledger and map row (a2) now name both |
+| `theories/Functional/OperatorNorm.v` | differs, says so | the same, 6.43, p. 167, rendered; Mathlib's `opNorm` at `56a0058` | the supremum of ratios, Axler's unit-ball supremum under `IsAbsSurjective`, as the header says; `op_norm_lub`'s docstring and the ledger row now name the hypothesis |
+| `theories/Functional/BoundedLinearSpace.v` | matches | the same, 6.46, p. 168, rendered | Axler's statement, over a commutative ring with an absolute value |
+| `theories/Functional/BoundedLinearComplete.v` | matches | the same, 6.47 and its proof, pp. 168–169, rendered | Axler's statement and route; the bound on the limit differs, as the header says |
