@@ -26,7 +26,14 @@
     (2001-11-30): the proof of Theorem 2 (pp. 2–3), for the finite
     cover and the strong law on each ball, and Theorem 3 (p. 5), Wald's
     theorem, whose conditions (a)–(e) are this file's hypotheses with
-    (a) compactness of [Θ] for the open sets of its metric.
+    (a) compactness of [Θ] for the open sets of its metric, and with
+    three differences: the densities are positive, where Wellner's may
+    vanish; (d) is Statistics/WaldLocal's, measurable suprema of the
+    log-likelihood ratio given at every radius [1/(n+1)]; and the laws
+    of the observations agree on every subset of [X]
+    (Statistics/WaldSample), not only on measurable ones. Wellner's
+    i.i.d. observations are here only pairwise independent, which is
+    more general.
 
     Contents:
     1. The log-likelihood

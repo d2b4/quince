@@ -37,9 +37,9 @@ none overstated, but three cited the wrong page or result.
 
 | Verdict | Files |
 | --- | --- |
-| matches | 139 |
-| differs, says so | 90 |
-| overstated, reworded | 30 |
+| matches | 151 |
+| differs, says so | 93 |
+| overstated, reworded | 31 |
 | wrong result or page | 15 |
 | source unread | 3 |
 
@@ -174,6 +174,29 @@ dated December 19, 2025), and Gentle, pp. 337–338 (batch 26):
 - the same, p. 338, Table 4.1's other rows: geometric–beta,
   normal–normal, normal–inverted gamma, uniform–Pareto and
   exponential–inverted gamma; section 22, Bayesian inference (a).
+
+Wellner, Statistics 581 handout "Revision of Section 4.4: Consistency of
+Maximum Likelihood Estimates" (2001-11-30); Balakrishnan, CMU 36-705
+Lecture 19 (Fall 2019); Gentle, pp. 136–138 (batch 27):
+
+- Wellner, p. 2, Theorem 1 (Le Cam): for compact `Θ`, `f(x, ·)`
+  continuous and `|f| ≤ F` with `E F < ∞`,
+  `sup_θ |ℙₙ f(·, θ) - P f(·, θ)| → 0` almost surely; section 22,
+  Maximum likelihood (a2).
+- the same, p. 2, Theorem 2: under (a)–(d),
+  `limsup sup_θ ℙₙ f(·, θ) ≤ sup_θ P f(·, θ)` almost surely; section 22,
+  Maximum likelihood (a2).
+- the same, p. 4, Lemma 1: under Theorem 2's conditions
+  `g(θ) = P f(·, θ)` is upper semicontinuous; section 22, Maximum
+  likelihood (a1).
+- Balakrishnan, p. 19-4, Example: for `Exp(θ)` the estimator `1/X̄`
+  with `θ̂ - θ → N(0, θ²/n)`; section 22, Maximum likelihood (b2b2).
+- Gentle, p. 136, (1.290): the Dvoretzky–Kiefer–Wolfowitz–Massart
+  inequality `Pr(sup_x √n |Fₙ(x) - F(x)| > z) ≤ 2e^{-2z²}`; section 22,
+  The Glivenko–Cantelli theorem.
+- the same, p. 138, Theorem 1.72: `F ∈ L¹` gives
+  `‖Fₙ - F‖_p → 0` with probability one (its proof is a placeholder in
+  this PDF); section 22, The Glivenko–Cantelli theorem.
 
 ## Files
 
@@ -456,3 +479,19 @@ dated December 19, 2025), and Gentle, pp. 337–338 (batch 26):
 | `theories/Statistics/GammaPoisson.v` | matches | the same, Table 4.1, p. 338 | the Poisson row, in rate where Gentle's `gamma(α, β)` has scale `β`: `β/(nβ + 1)` is `1/(b + n)` |
 | `theories/Statistics/LikelihoodRatio.v` | matches | none | cites no work |
 | `theories/Statistics/PosteriorFinite.v` | overstated, reworded | none | cites Doob's consistency, unnumbered; map row Bayesian inference (b) left out the identifiability hypothesis of `posterior_consistent`, now added; the header now says positive densities are more than Doob's theorem needs (map row (c)) |
+| `theories/Statistics/Affinity.v` | matches | Wellner, Statistics 581 handout "Revision of Section 4.4: Consistency of Maximum Likelihood Estimates" (2001-11-30), Theorem 3, p. 5, rendered 2026-11-07 (batch 27) | the strict Gibbs inequality that Theorem 3's proof cites without proof, by the file's own affinity route, as the header says |
+| `theories/Statistics/WaldLocal.v` | differs, says so | the same, proof of Theorem 2 and Lemma 1, pp. 2–4, and Theorem 3, p. 5, rendered | the local step for positive densities, where Wellner's may vanish, and (d) as measurable suprema of `llr` at every radius `1/(n+1)`; the second was named, the first now is, in the header and note 167; map row (a3) |
+| `theories/Statistics/WaldSample.v` | differs, says so | the same, Theorem 3, p. 5 | pairwise independent observations, more general than i.i.d., with laws equal on every subset, more than identical laws; the header now says the second is more than Wellner's |
+| `theories/Statistics/WaldConsistency.v` | overstated, reworded | the same, Theorems 2–3, pp. 2–5, rendered | the header said Theorem 3's (a)–(e) are the hypotheses and map row (a2) said "under Wald's conditions"; the file adds positive densities, WaldLocal's (d) and WaldSample's laws, now named in the header, note 169 and row (a2); map row (a3) |
+| `theories/Probability/LindebergIid.v` | matches | Ross, *Fundamentals of Stein's method*, arXiv 1109.1880v1, (3.34), p. 30, rendered | Lindeberg's condition (3.34) for `Xᵢ,ₙ = f i / √n`, with the i.i.d. argument the header says is unsourced |
+| `theories/Probability/LindebergLevy.v` | matches | none | cites no work |
+| `theories/Statistics/ScoreNormal.v` | matches | Balakrishnan, CMU 36-705 Lecture 19 (Fall 2019), proof of Theorem 19.1, pp. 19-3–19-4, rendered | the numerator's central limit theorem in the proof, in standardised form; the header and note 172 had said the notes were not re-read, and now cite the pages |
+| `theories/Probability/SlutskyLaw.v` | matches | none | cites no work |
+| `theories/Analysis/TaylorLocal.v` | matches | none | cites no work |
+| `theories/Measure/MeasurableInverse.v` | matches | none | cites no work |
+| `theories/Probability/ProbabilityAlgebra.v` | matches | none | cites no work |
+| `theories/Statistics/MLELocal.v` | matches | none | cites no work |
+| `theories/Statistics/MLENormal.v` | differs, says so | Balakrishnan, CMU 36-705 Lecture 19 (Fall 2019), Theorem 19.1 and its proof, pp. 19-3–19-4, rendered | Theorem 19.1 with the estimator's consistency, its root property, `E ℓ'' = - I` and the bound on `ℓ'''` as hypotheses, in standardised form; the header and note 176 named only `E ℓ'' = - I` and measurability, and now name the rest; map row (b2b3) |
+| `theories/Probability/DistributionQuantile.v` | matches | Gentle, *Theory of Statistics* (author's PDF, © 2000–2025), proof of Theorem 1.71, printed pp. 136–137, rendered 2026-11-07 | `φ(u)` and `F(φ(u)-) ≤ u ≤ F(φ(u))` for `0 < u < 1`, where Gentle's `u` reaches `1`, as GlivenkoCantelli says |
+| `theories/Statistics/EmpiricalCDF.v` | matches | the same, p. 136 | the strong law at each `x` for `Fₙ(x)` and `Fₙ(x-)`, the proof's first step |
+| `theories/Statistics/GlivenkoCantelli.v` | matches | the same, Theorem 1.71 and its proof, pp. 136–138 | the theorem for pairwise independent identically distributed variables, more general than iid, with levels stopping below `1` where `φ(1)` may be undefined, as the header says |

@@ -17,8 +17,8 @@
     Original. Step 1 of the route in the repository's hints for section
     22, "Maximum likelihood (b)", which follows the heuristic proof of
     Balakrishnan, 36-705 Intermediate Statistics, Lecture 19 (CMU, Fall
-    2019), Theorem 19.1, as the hint records it; the notes were not
-    re-read for this file.
+    2019), Theorem 19.1 and its proof (pp. 19-3 and 19-4), whose
+    central limit theorem for the score this is.
 
     Contents:
     1. The score of a sample

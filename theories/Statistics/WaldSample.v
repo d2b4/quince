@@ -17,7 +17,8 @@
 
     "Identically distributed" is the equality of the image measures
     [P ∘ (Y k)⁻¹] on every subset of [X], the form Etemadi's strong law
-    takes for real variables.
+    takes for real variables: more than Wellner's identical laws, which
+    agree on measurable sets.
 
     Original, the setting of Wellner, Statistics 581 handout "Revision
     of Section 4.4: Consistency of Maximum Likelihood Estimates"

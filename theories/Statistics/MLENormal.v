@@ -25,10 +25,15 @@
     Original. Steps 2 to 4 of the route in the repository's hints for
     section 22, "Maximum likelihood (b)", which follows the heuristic
     proof of Balakrishnan, 36-705 Intermediate Statistics, Lecture 19
-    (CMU, Fall 2019), Theorem 19.1, as the hint records it; the notes
-    were not re-read for this file. The identity [E_θ₀ ℓ'' = - I] is a
-    hypothesis here, as are the measurability of [θ̂ₙ] and the events
-    [Eₙ].
+    (CMU, Fall 2019), Theorem 19.1 (p. 19-3). Theorem 19.1 is for the
+    maximum likelihood estimator under the notes' conditions 1–5, three
+    derivatives of [p(x; θ)], differentiation under the integral,
+    identifiability and [θ] interior, from which the notes say its
+    consistency follows. Here consistency in probability and the root
+    property on [Eₙ] are hypotheses, as are the identity
+    [E_θ₀ ℓ'' = - I], the bound [|ℓ'''| ≤ M] and the measurability of
+    [θ̂ₙ] and the events [Eₙ]; the limit is the standardised
+    [N(0, 1)] where the notes have [√n (θ̂ - θ) → N(0, 1/I(θ))].
 
     Contents:
     1. Asymptotic normality

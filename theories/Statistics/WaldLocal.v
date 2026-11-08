@@ -28,7 +28,11 @@
     [∫ ψ(x, θ, ρ) dP ↓ g(θ)] as [ρ ↓ 0], and Theorem 3 (p. 5), whose
     conditions (b)–(e) are this file's hypotheses. Wellner's [g(θ)] may
     be [-∞]; the truncation at [ln c] keeps every mean finite, and
-    dominated convergence replaces his monotone convergence.
+    dominated convergence replaces his monotone convergence. Wellner's
+    densities may vanish, where [log p] is [-∞]; here they are
+    positive, so every log-likelihood ratio is real. His (d) is for
+    sufficiently small [ρ] and for [sup p(x, θ')]; here it is for every
+    radius [1/(n+1)] and for the supremum of [llr].
 
     Contents:
     1. Upper semicontinuity through [ln]
