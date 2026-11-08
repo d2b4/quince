@@ -11,9 +11,9 @@
     Original over GlueDataSubst and EquivStrTransport, following
     Cohen, Coquand, Huber and Mörtberg, "Cubical type theory: a
     constructive interpretation of the univalence axiom", TYPES 2015,
-    arXiv 1611.02108v1, section 8.2, equations (3), p. 20, which ask
-    Glue's composition structure to be stable under substitution; these
-    are the values that weak glueing ([GlueWeakSubst]) and [unglue]'s
+    arXiv 1611.02108v1, section 8.2, Theorem 17, p. 21, which asks
+    Glue's composition structure to satisfy equations (3), p. 20, among
+    them stability under substitution; these are the values that weak glueing ([GlueWeakSubst]) and [unglue]'s
     equivalence ([UnglueSubst], [UnglueEquivFamSubst]) compare along
     [σ]. Split from GlueWeakSubst (S17-8).
 

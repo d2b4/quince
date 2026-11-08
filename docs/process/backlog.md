@@ -120,7 +120,8 @@ maintain status columns. Pitfalls met while proving are in
   Again 2026-11-07, after header edits in eight files: `verify.py` timed out
   twice in the audit; `dune build -j8 audit/Assumptions.out` alone took
   7 min 27 s, then `verify.py` passed in 12 s; after a header edit in one
-  file, 8 min 24 s. A comment edit reruns the whole audit.
+  file, 8 min 24 s; after header edits in four, 9 min 48 s, within 12 s of
+  a 590 s bound. A comment edit reruns the whole audit.
 - 2026-10-23: `make verify`'s `dune build -j8` was killed (signal KILL)
   under a session memory cap when an import change to
   `Combinatorics/FiniteSum` rebuilt most of the library; `dune build -j3`

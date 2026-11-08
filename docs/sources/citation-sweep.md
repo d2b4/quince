@@ -39,10 +39,10 @@ none overstated, but one cited the wrong page and one the wrong section.
 
 | Verdict | Files |
 | --- | --- |
-| matches | 508 |
-| differs, says so | 245 |
+| matches | 538 |
+| differs, says so | 248 |
 | overstated, reworded | 113 |
-| wrong result or page | 80 |
+| wrong result or page | 84 |
 | source unread | 6 |
 
 ## Timing
@@ -659,6 +659,16 @@ UniMath at `5ed6c6b7` and Coq-HoTT at `fd312335`, section 7's modules (batch 40)
   `(A, α) = (G, γ)[ι]`, by strict glueing (Theorem 6.12, p. 21, which
   asks `f` to be an equivalence) and ax9; section 17, Glue types and a
   univalent universe (c4b).
+- Cohen, Coquand, Huber and Mörtberg, arXiv 1611.02108v1, section 7.1,
+  p. 16, Remark: the equivalence of a line `E` also as
+  `transpⁱ (Equiv A E) id_A`; section 17, Glue types and a univalent
+  universe (d4d2).
+- The same, section 8.3, p. 21: with tiny and small sets, `U₀ ⊆ U₁`
+  and the code of `U₀` a term of `U₁`; section 17, Glue types and a
+  univalent universe (d1).
+- Angiuli et al., MSCS 31(4) (2021), section 2.12, p. 450: the full
+  univalence axiom from `ua(f)` and `uaβ(f)`, by Licata's internal
+  argument; section 17, Glue types and a univalent universe (f1).
 
 ## Files
 
@@ -1616,3 +1626,40 @@ UniMath at `5ed6c6b7` and Coq-HoTT at `fd312335`, section 7's modules (batch 40)
 | `theories/TypeTheory/KanAdjust.v` | matches | the same | `adjust_com` and its agreement with `pcom` on `β` |
 | `theories/TypeTheory/GlueRestrict.v` | matches | Cohen, Coquand, Huber and Mörtberg, arXiv 1611.02108v1, section 6.1, Figure 4, p. 13, text | `Glue [1_F ↦ (T, f)] A = T` read under `φ`, as the header says |
 | `theories/TypeTheory/GlueAligned.v` | wrong result or page | Angiuli et al., MSCS 31(4) (2021), section 2.11, p. 449, text; Orton and Pitts, LMCS 14(4:23) (2018), arXiv 1712.04864v4, Theorems 6.8, p. 19, and 6.13, p. 22, rendered, 2026-11-07 | the header is right; map row (c4b) cited Orton and Pitts's Theorem 6.8, the unaligned Glue structure, for the aligning step, which is their Theorem 6.13 (adapting composition structures along `∀(i : I). Φ`). The row now cites 6.13, and the section 17 hint lists it |
+| `theories/TypeTheory/FibUniverse.v` | differs, says so | Cohen, Coquand, Huber and Mörtberg, arXiv 1611.02108v1, section 8.2, Definition 18, p. 21, text, 2026-11-07 | small types as codes, with codes `uf` in `U` as hypotheses, named (note 260); no absent row, as `PresheafUniverse` |
+| `theories/TypeTheory/FibDecodeComp.v` | matches | the same, p. 21 | "likewise for the composition structure", which the source does not construct |
+| `theories/TypeTheory/FibDecode.v` | matches | the same | `(El T)ρ = (Tρ) id_I` with its composition structure |
+| `theories/TypeTheory/FibCode.v` | matches | the same | `⌜A⌝` and `El⌜A⌝ = A`, as a path |
+| `theories/TypeTheory/FibCodeDecode.v` | matches | the same | `⌜El T⌝ = T`, as a path |
+| `theories/TypeTheory/LineEnds.v` | matches | Cohen, Coquand, Huber and Mörtberg, arXiv 1611.02108v1, section 7.1, p. 15, text; Angiuli et al., MSCS 31(4) (2021), Definition 1, p. 431 | the product line `Γ, i : I ⊢ E` a special case of the lines here, as the header says |
+| `theories/TypeTheory/CoeMap.v` | matches | the same | `f = λx : A. transpⁱ E x`, from any end to any end |
+| `theories/TypeTheory/LineGenEl.v` | matches | Cohen, Coquand, Huber and Mörtberg, arXiv 1611.02108v1, section 7.1, p. 15, text |  |
+| `theories/TypeTheory/CoePartial.v` | matches | the same | `u = λx : A. fillⁱ E [] x` for a partial `x`, as the header says |
+| `theories/TypeTheory/KanFillValue.v` | matches | Orton and Pitts, LMCS 14(4:23) (2018), arXiv 1712.04864v4, Lemma 5.10, (5.15), p. 11, text, 2026-11-07 | filling stable under re-indexing, compared by values |
+| `theories/TypeTheory/CoeExtendUniform.v` | matches | Cohen, Coquand, Huber and Mörtberg, arXiv 1611.02108v1, section 7.1, pp. 15–16, and Definition 16, p. 21, text | the uniformity of Definition 16 |
+| `theories/TypeTheory/CoeFibreUniform.v` | matches | the same |  |
+| `theories/TypeTheory/CoeEquivStr.v` | differs, says so | the same; section 5.3, Lemma 7, p. 13, text | coercion given an equivalence structure in the sense of Definition 16, as the header says, where section 7.1 proves `f` an equivalence with contractible fibres; the two are Lemma 7's two directions, now absent row (c1b) |
+| `theories/TypeTheory/IdEquivStr.v` | differs, says so | Angiuli et al., MSCS 31(4) (2021), section 2.12, p. 450, text; Cohen, Coquand, Huber and Mörtberg, arXiv 1611.02108v1, Definition 16, p. 21 | `e'` an equivalence structure, not a proof that `λx.x` is an equivalence from contractible singletons, as the header says; the rest is row (c1b) |
+| `theories/TypeTheory/CoeSameEnds.v` | matches | Angiuli et al., MSCS 31(4) (2021), section 2.12, p. 450, text | `e` agrees with `e'` under `r = r'`, by values rather than by transport, as the header says |
+| `theories/TypeTheory/UnivPartial.v` | matches | Cohen, Coquand, Huber and Mörtberg, arXiv 1611.02108v1, section 8.2, p. 21, text | decoding over `y c, S` |
+| `theories/TypeTheory/UnivCompType.v` | matches | Angiuli et al., MSCS 31(4) (2021), section 2.12, p. 450, text | the types and base of the composite's Glue |
+| `theories/TypeTheory/CpshMapJoin.v` | matches | the same | used there without being stated |
+| `theories/TypeTheory/UnivCompMap.v` | matches | the same | `λx.coe^{z:r'→r} T(x)` on `α` and `λx.x` on `r = r'` as one map |
+| `theories/TypeTheory/EquivStrSubst.v` | matches | the same | used there without being stated |
+| `theories/TypeTheory/EquivStrSides.v` | matches | the same |  |
+| `theories/TypeTheory/EquivStrJoin.v` | matches | the same | used there without being stated |
+| `theories/TypeTheory/KanFillSubst.v` | matches | Orton and Pitts, LMCS 14(4:23) (2018), arXiv 1712.04864v4, Lemma 5.10, (5.15), p. 11, text |  |
+| `theories/TypeTheory/EquivStrTransport.v` | matches | Angiuli et al., MSCS 31(4) (2021), section 2.12, p. 450, text |  |
+| `theories/TypeTheory/UnivCompStrs.v` | matches | the same | `(λx.coe, e)` and `(λx.x, e')` |
+| `theories/TypeTheory/UnivCompEquiv.v` | matches | the same | "agrees with `e'` under `r = r'`" |
+| `theories/TypeTheory/FibCodeSubst.v` | matches | Cohen, Coquand, Huber and Mörtberg, arXiv 1611.02108v1, section 8.2, p. 21, text | "likewise for restrictions" |
+| `theories/TypeTheory/UnivCompGlue.v` | matches | Angiuli et al., MSCS 31(4) (2021), section 2.12, p. 450, text | the composite as Glue, its boundary equations as paths of codes, as the header says |
+| `theories/TypeTheory/UnivCompCap.v` | matches | the same | the two boundary equations of a composition structure on `U` |
+| `theories/TypeTheory/KanAdjustSubst.v` | matches | Angiuli et al., MSCS 31(4) (2021), section 2.7, p. 443, text | commutation with substitution, implicit there, proved |
+| `theories/TypeTheory/GlueDataSubst.v` | wrong result or page | Cohen, Coquand, Huber and Mörtberg, arXiv 1611.02108v1, section 8.2, equations (3), p. 20, and Theorem 17, p. 21, text | the composition structure's stability under substitution is Theorem 17, p. 21, which asks equations (3), p. 20, of it; the header cited (3) alone. Header, ledger note and map row now cite Theorem 17 |
+| `theories/TypeTheory/GlueWeakSubst.v` | wrong result or page | the same | the same |
+| `theories/TypeTheory/GlueValueSubst.v` | wrong result or page | the same | the same |
+| `theories/TypeTheory/GlueKanSubst.v` | wrong result or page | the same | the same; map rows (d5f2b1)–(d5f2b2b) also now cite Theorem 17 |
+| `theories/TypeTheory/GlueAlignedSubst.v` | matches | the same | equations (3) and Theorem 17 both cited |
+| `theories/TypeTheory/UnivCompTypeSubst.v` | matches | Angiuli et al., MSCS 31(4) (2021), p. 428 and section 2.12, p. 450, text | "implicitly closed under substitution for the 'shape' context", on p. 428 |
+| `theories/TypeTheory/UnivCompMapSubst.v` | matches | the same |  |

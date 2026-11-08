@@ -11,8 +11,9 @@
     Original over GlueKan, GlueIcom and GlueWeakSubst, following Cohen,
     Coquand, Huber and Mörtberg, "Cubical type theory: a constructive
     interpretation of the univalence axiom", TYPES 2015, arXiv
-    1611.02108v1, section 8.2, equations (3), p. 20: Glue's composition
-    structure is stable under substitution. This is that statement for
+    1611.02108v1, section 8.2, Theorem 17, p. 21: Glue's composition
+    structure satisfies equations (3), p. 20, so is stable under
+    substitution. This is that statement for
     the composite before the aligning step of Angiuli et al.
 
     Contents:

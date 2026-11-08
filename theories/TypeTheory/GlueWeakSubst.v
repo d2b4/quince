@@ -14,9 +14,10 @@
     Original over GlueDataSubst, GlueEquivFam and GlueWeak, following
     Cohen, Coquand, Huber and Mörtberg, "Cubical type theory: a
     constructive interpretation of the univalence axiom", TYPES 2015,
-    arXiv 1611.02108v1, section 8.2, equations (3), p. 20, which ask
-    Glue's composition structure to be stable under substitution; weak
-    glueing is the step of that structure this file carries along [σ].
+    arXiv 1611.02108v1, section 8.2, Theorem 17, p. 21, which asks
+    Glue's composition structure to satisfy equations (3), p. 20, among
+    them stability under substitution; weak glueing is the step of that
+    structure this file carries along [σ].
 
     The values along [σ] of equivalence structures and of [unglue]
     that these proofs read are in GlueValueSubst (split off by S17-8).
