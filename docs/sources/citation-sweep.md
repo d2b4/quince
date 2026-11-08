@@ -44,7 +44,7 @@ none overstated, but one cited the wrong page and one the wrong section.
 | Verdict | Files |
 | --- | --- |
 | matches | 596 |
-| differs, says so | 338 |
+| differs, says so | 343 |
 | overstated, reworded | 130 |
 | wrong result or page | 93 |
 | source unread | 6 |
@@ -768,6 +768,9 @@ recurrences", MIT, 1996-10-09 (batch 54):
 
 - UniMath at `5ed6c6b7`, `CategoryTheory/Hyperdoctrines/PartialEqRels/PERCategory.v`, lines 19-25: the category of partial setoids of the trivial hyperdoctrine on sets is not univalent; section 19, Hyperdoctrines (g2b2).
 - The same, lines 25-29: the tripos-to-univalent-topos construction by the Rezk completion of the category of partial setoids, by the universal property of the tripos-to-topos construction, Theorem 3.6 of Pitts (2002), not read; section 19, Hyperdoctrines (g2h2).
+
+- UniMath at `5ed6c6b7`, `CategoryTheory/Hyperdoctrines/PartialEqRels/PERMonomorphisms.v`, lines 19-23: subobjects of any partial setoid, with the requirements of Formulas (7) and (8) of Pitts (2002), Lemma 3.3, not read, vacuous for constant objects; section 19, Hyperdoctrines (g2e3b).
+- The same, lines 25-29: formulas and monomorphisms into a constant object form equivalent fibres, so the functor is a morphism of first-order hyperdoctrines; section 19, Hyperdoctrines (g2e3b).
 
 ## Files
 
@@ -1936,3 +1939,8 @@ recurrences", MIT, 1996-10-09 (batch 54):
 | `theories/Logic/PartialSetoidCategory.v` | differs, says so | the same, `PERCategory.v`, lines 1-32, 399-419 | hom-sets as a quotient of morphisms, with preorder fibres for posets, and one inclusion per law, named already |
 | `theories/Logic/PartialSetoidTerminal.v` | differs, says so | the same, `PERTerminal.v`, lines 32-37, 136-140, 168-173 | the formula as upstream's; uniqueness as one inclusion named already; ledger note 87's "not ported" for section 4 stale, corrected to row (g2e1) |
 | `theories/Logic/PartialSetoidProduct.v` | differs, says so | the same, `PERBinProducts.v`, lines 1-30, 71-76, 223-228, 383-388, 539-544, 676-677 | formulas as upstream's; equations as one inclusion and eta for uniqueness named already; header and ledger note 88's "not ported" for section 6 stale, corrected to `Logic/PartialSetoidConstant` |
+| `theories/Logic/PartialSetoidEqualizer.v` | differs, says so | UniMath at `5ed6c6b7`, `CategoryTheory/Hyperdoctrines/PartialEqRels/PEREqualizers.v`, lines 1-20, 46-53, 278-282, 534-538, 2026-11-08 | the narrowed relation reindexed from a predicate on `X`, one inclusion per equation and `Univalence` for the universal property, named already |
+| `theories/Logic/PartialSetoidConstant.v` | differs, says so | the same, `PERConstantObjects.v`, lines 1-20, 31-36 | the graph `t(x) = y` as upstream's; functor laws as one inclusion, and the comparison as `ps_iso_of_le` for upstream's explicit inverse, named already |
+| `theories/Logic/PartialSetoidFormula.v` | differs, says so | the same, `PERMonomorphisms.v`, lines 74-80, 222-228, 423-432 | restriction of `eq_partial_setoid A` for upstream's direct formula and the morphism from an entailment without `φ(y)`, named already, quotation of the form exact; ledger note 91's "left to" stale, corrected |
+| `theories/Logic/PartialSetoidPoint.v` | differs, says so | the same, lines 767-768, 1345-1362, 1420-1431 | point relation as upstream's `ζ`; no displayed functors, `ps_formula_ff` on hom-sets, truncation of `ps_mono_eq` for upstream's untruncated conclusion and `Univalence`, named already; ledger note 92's "left to" stale, corrected |
+| `theories/Logic/PartialSetoidMonoFormula.v` | differs, says so | the same, lines 1-48, 740-752, 1178-1182, 1325-1341 | image, map and converse formulas as upstream's; displayed isomorphism as an `Iso` with its triangle, inverse laws proved for upstream's local propositionality, propositional order assumed as in UniMath, named already |
