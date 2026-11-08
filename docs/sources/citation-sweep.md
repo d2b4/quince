@@ -43,10 +43,10 @@ none overstated, but one cited the wrong page and one the wrong section.
 
 | Verdict | Files |
 | --- | --- |
-| matches | 573 |
-| differs, says so | 249 |
-| overstated, reworded | 119 |
-| wrong result or page | 85 |
+| matches | 577 |
+| differs, says so | 253 |
+| overstated, reworded | 120 |
+| wrong result or page | 86 |
 | source unread | 6 |
 
 ## Timing
@@ -694,6 +694,20 @@ UniMath at `5ed6c6b7` and Coq-HoTT at `fd312335`, section 7's modules (batch 40)
   univalent foundations once (a) it has Π and inductive types, (b) the
   universe of Theorem 5.2 is fibrant and (c) its classifying fibration
   is univalent; section 17, Glue types and a univalent universe (d5f3e).
+
+Lehman, Leighton and Meyer, *Mathematics for Computer Science*, revised
+2018-06-06 (batch 53):
+
+- section 14.7.2, Definition 14.7.5 and Lemma 14.7.6, p. 631: `f = O(g)`
+  iff `limsup |f|/g < ∞`, and a limit, finite or infinite, equals the
+  limsup; section 18, Asymptotic notation (a).
+- section 14.7.2, Proposition 14.7.12, p. 633: `a_k x^k + ... + a_0 =
+  O(x^k)`; section 18, Asymptotic notation (b).
+- section 14.7.5, Definition 14.7.16, p. 636: little omega, `f = ω(g)`
+  iff `g = o(f)`; section 18, Asymptotic notation (a).
+- section 22.3.2, p. 1006: for a root `r` of the characteristic equation
+  of multiplicity `k`, `rⁿ, n rⁿ, ..., n^(k-1) rⁿ` are solutions;
+  section 18, Recurrences (b).
 
 ## Files
 
@@ -1731,3 +1745,13 @@ UniMath at `5ed6c6b7` and Coq-HoTT at `fd312335`, section 7's modules (batch 40)
 | `theories/TypeTheory/UnivEquivStrVal.v` | matches | the same; Cohen, Coquand, Huber and Mörtberg, arXiv 1611.02108v1, p. 21 | the joined structure by values |
 | `theories/TypeTheory/UnivKanSubst.v` | matches | Cohen, Coquand, Huber and Mörtberg, arXiv 1611.02108v1, p. 21, after Definition 18, text | "so that U ∈ FTy(Γ)"; its stability under substitution, implicit there, proved, as the header says |
 | `theories/TypeTheory/IntervalCof.v` | matches | Orton and Pitts, LMCS 14(4:23) (2018), arXiv 1712.04864v4, proof of Theorem 7.3 and (7.3), p. 24, text | `Φ` and the side of a line, without ax1 and ax2, as the header says |
+| `theories/Complexity/Asymptotic.v` | wrong result or page | Lehman, Leighton and Meyer, *Mathematics for Computer Science*, revised 2018-06-06, Definitions 14.7.9, p. 632, 14.7.13, p. 633, and 14.7.15, p. 636, rendered 2026-11-07 | the header and ledger note 78 put all three definitions on p. 632; 14.7.13 is on p. 633 and 14.7.15 on p. 636. The statements match, over `nat` with `\|g\|` for the book's nonnegative `g`, as the header says |
+| `theories/Complexity/AsymptoticSmall.v` | differs, says so | the same, Definition 14.7.1 and Lemma 14.7.2, p. 630, Lemmas 14.7.7, p. 631, and 14.7.8, p. 632, text; Balbach, *The Cook-Levin theorem*, AFP generated document, section 2.1.4, `big-oh`, text, 2026-11-07 | Lemma 14.7.8 for `g` eventually nonzero and `o` as a limit for `g` never zero, both named; the `nat` form is Balbach's `big-oh` |
+| `theories/Complexity/GrowthScale.v` | matches | Lehman, Leighton and Meyer, *Mathematics for Computer Science*, revised 2018-06-06, Lemmas 14.7.2 and 14.7.3, p. 630, and Corollary 14.7.4, p. 631, text, 2026-11-07 | along `n`, with the hypotheses `0 ≤ a` and `a > 1` dropped, as the header says |
+| `theories/Complexity/PolyBound.v` | overstated, reworded | Balbach, *The Cook-Levin theorem*, AFP generated document, section 2.1.4, `big-oh-poly`, `big-oh-poly-offset`, `big-oh-poly-composition`, text; Gäher and Kunze, ITP 2021, Definition 1, p. 20:5, text, 2026-11-07 | `big-oh-poly-offset` also gives `d > 0`, which `poly_bounded_offset` left out unsaid; the header now says so, and `poly_bounded_offset_pos` proves Balbach's form |
+| `theories/Combinatorics/DigitCount.v` | matches | none | cites no work |
+| `theories/Complexity/DivideConquer.v` | matches | Lehman, Leighton and Meyer, *Mathematics for Computer Science*, revised 2018-06-06, Theorem 22.4.2, p. 1015, rendered 2026-11-07, and p. 1013, text | the unfolding and the size of its first term, on which the theorem's cases rest, as the header says; the first paragraph of p. 1015 and p. 1013 say floors do not change the solution |
+| `theories/Complexity/MasterTheorem.v` | differs, says so | the same, Theorem 22.4.2, case 3, p. 1015, rendered 2026-11-07 | `g ≥ 0`, `T 0 ≥ 0` and the floor named; `a g(n/b) ≤ c g(n)` is weaker than the book's `<` |
+| `theories/Complexity/MasterCase1.v` | differs, says so | the same, case 1, p. 1015, rendered, and p. 1013, text, 2026-11-07 | `g ≥ 0`, `T 0 > 0` and the floor named; p. 1013 sets the zero boundary case aside, as the header says |
+| `theories/Complexity/MasterCase2.v` | differs, says so | the same, case 2, p. 1015, rendered 2026-11-07 | for a natural `k` where the book's `k ≥ 0` is real, with `g ≥ 0`, `T 0 ≥ 0` and the floor named; the real case is absent row (a3c) |
+| `theories/Complexity/LinearRecurrence.v` | matches | Lehman, Leighton and Meyer, *Mathematics for Computer Science*, revised 2018-06-06, Theorem 22.3.1, p. 1004, and section 22.3.2, p. 1006, text, 2026-11-07 | over any commutative ring, with the indices named; `rⁿ` a solution for any root, where the book asks a nonrepeated one. Repeated roots are a candidate |

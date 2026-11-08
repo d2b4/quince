@@ -11,9 +11,10 @@
 
     Original, following Lehman, Leighton and Meyer, "Mathematics for
     Computer Science" (revised 2018-06-06), section 14.7, read in the
-    rendered page 632: Definition 14.7.9 ([f = O(g)] iff there are [c ≥
+    rendered pages: Definition 14.7.9 ([f = O(g)] iff there are [c ≥
     0] and [x₀] with [|f(x)| ≤ c g(x)] for all [x ≥ x₀], for [g]
-    nonnegative), Definition 14.7.13 ([Θ]) and Definition 14.7.15 ([Ω]).
+    nonnegative, page 632), Definition 14.7.13 ([Θ], page 633) and
+    Definition 14.7.15 ([Ω], page 636).
     Statements only; the proofs are written here.
 
     Contents:

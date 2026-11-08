@@ -8,8 +8,9 @@
 
     Original, following Balbach, "The Cook-Levin theorem" (Archive of
     Formal Proofs, release 2026-02-06), section 2.1.4, [big-oh-poly],
-    [big-oh-poly-offset] and [big-oh-poly-composition]. Statements
-    only; the proofs are written here. The monotone bound of section 3
+    [big-oh-poly-offset] and [big-oh-poly-composition]. Balbach's
+    [big-oh-poly-offset] also gives [d > 0]: [poly_bounded_offset]
+    leaves it out, and [poly_bounded_offset_pos] adds it. Statements only; the proofs are written here. The monotone bound of section 3
     is the form of Gäher and Kunze, "Mechanising complexity theory: the
     Cook-Levin theorem in Coq", ITP 2021, Definition 1 (p. 5).
 
@@ -47,7 +48,8 @@ Proof.
   cbn. rewrite nat_mul_one_r. exact (leq_refl c).
 Qed.
 
-(** A polynomial bound holds everywhere, up to an added constant. *)
+(** A polynomial bound holds everywhere, up to an added constant
+    (Balbach's [big-oh-poly-offset], without its [d > 0]). *)
 Lemma poly_bounded_offset (f : nat -> nat)
   : poly_bounded f
     -> merely {b : nat & {c : nat & {d : nat & forall n, (f n <= b + c * nat_pow n d)%nat}}}.
@@ -59,6 +61,24 @@ Proof.
   destruct (leq_dichotomy N n) as [l | l].
   - exact (leq_trans (q n l) (leq_add_l _ _)).
   - exact (leq_trans (le_max_below f N n l) (leq_add_r _ _)).
+Qed.
+
+(** The same with a positive exponent, as Balbach's [big-oh-poly-offset]
+    states it: [n^d ≤ 1 + n^(d+1)]. *)
+Lemma poly_bounded_offset_pos (f : nat -> nat)
+  : poly_bounded f
+    -> merely {b : nat & {c : nat & {d : nat
+         & ((0 < d)%nat * forall n, (f n <= b + c * nat_pow n d)%nat)%type}}}.
+Proof.
+  intro p. pose proof (poly_bounded_offset f p) as q. clear p. strip_truncations.
+  destruct q as [b [c [d q]]].
+  refine (tr (b + c; c; S d; (_, fun n => leq_trans (q n) _)))%nat.
+  rewrite <- nat_add_assoc. apply nat_add_l_monotone.
+  destruct n as [|m].
+  - refine (leq_trans (nat_mul_l_monotone c (_ : (nat_pow 0 d <= 1)%nat)) _).
+    rewrite nat_pow_zero_l. destruct (dec (d = 0%nat)); [exact (leq_refl _) | exact (leq_zero_l _)].
+  - exact (leq_trans (nat_mul_l_monotone c (nat_pow_l_monotone m (leq_succ_r (leq_refl d))))
+             (leq_add_l _ _)).
 Qed.
 
 (** Polynomial bounds compose (Balbach's [big-oh-poly-composition]). *)
