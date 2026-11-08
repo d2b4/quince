@@ -24,7 +24,10 @@
     (Elsevier, 1999), Lemma 4.3.3 (Soundness), p. 249, for first-order
     logic in a first-order fibration, and Theorem 4.5.5 and its proof,
     pp. 267-268, that the subobject fibration of a Heyting category
-    (Jacobs's logos) is one; and [Logic/CoherentSoundness] for the
+    (Jacobs's logos) is one. Lemma 4.3.3 is for a model that is a
+    morphism of first-order fibrations and has no proof in the book;
+    here a model is a structure in a Heyting category, and soundness is
+    an induction on derivations. And [Logic/CoherentSoundness] for the
     shape of the proof.
 
     Contents:

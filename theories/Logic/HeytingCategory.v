@@ -12,8 +12,10 @@
     ([sub_pull_imp], [sub_imp_pull]).
 
     Original, following Jacobs, *Categorical Logic and Type Theory*
-    (Elsevier, 1999), Definition 4.5.4 and the proof of Theorem 4.5.5,
-    pp. 267-268. Jacobs's [Π_u] is a right adjoint between the posets
+    (Elsevier, 1999), Definition 4.5.4 and the first half of the proof
+    of Theorem 4.5.5, pp. 267-268; the theorem's converse, from a first
+    order subobject fibration to a logos, is not proved here. Jacobs's
+    [Π_u] is a right adjoint between the posets
     [Sub(J)] and [Sub(I)]; here it is chosen with the structure, as the
     joins of [IsCoherentCategory] are, and is a right adjoint between
     preorders.

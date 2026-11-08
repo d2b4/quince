@@ -21,9 +21,11 @@
     (Elsevier, 1999), Theorem 4.5.5 and its proof, pp. 267-268: the
     subobject fibration of a Heyting category has fibred implication
     [m ⊃ n = Π_m m^*(n)] and products [Π_u] along every map, satisfying
-    Beck-Chevalley, which interpret [⊃] and [∀]; and
-    [Logic/CoherentSemantics] for the other connectives and the shape
-    of the substitution lemma.
+    Beck-Chevalley. The theorem does not mention formulas: Jacobs's
+    interpretation is the functorial one of section 4.3, and
+    interpreting [⊃] and [∀] directly by that structure is this file's.
+    And [Logic/CoherentSemantics] for the other connectives and the
+    shape of the substitution lemma.
 
     Contents:
     1. Formulas

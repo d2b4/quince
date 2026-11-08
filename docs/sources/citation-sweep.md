@@ -44,7 +44,7 @@ none overstated, but one cited the wrong page and one the wrong section.
 | Verdict | Files |
 | --- | --- |
 | matches | 595 |
-| differs, says so | 316 |
+| differs, says so | 322 |
 | overstated, reworded | 130 |
 | wrong result or page | 93 |
 | source unread | 6 |
@@ -748,6 +748,11 @@ recurrences", MIT, 1996-10-09 (batch 54):
 - Jacobs, *Categorical Logic and Type Theory* (1999), p. 227: classical coherent logic is the same as classical first-order logic, since `⊃` and `∀` are definable there; section 19, Subobjects and regular logic (e2a).
 - The same, Definitions 4.1.3 and 4.1.4, p. 227: first-order, regular and coherent specifications and theories, the closure `Th(Σ, Π, A)` under derivability, and the category `FoSpec` of specifications; section 19, Subobjects and regular logic (e2a).
 - The same, Example 4.5.6 (ii) and (iii), pp. 268-269: the category `PER` of partial equivalence relations is a logos, with images and coproducts given; `Fam(A)` for a frame `A` is a logos; section 19, Subobjects and regular logic (e3a).
+- Jacobs, *Categorical Logic and Type Theory* (1999), Lemma 4.1.8, p. 230: the rules for `∃` and `∀` of Fig. 4.1 are equivalent to two double rules, the mates, `∃` left and `∀` right adjoint to weakening; section 19, Subobjects and regular logic (e3c).
+- The same, pp. 230-231 (p. 231 in the text only): the strengthening rule, dropping a variable not free in the sequent, is not assumed since it may fail where a type is empty; harmless in single-typed logic with a non-empty type; section 19, Subobjects and regular logic (e3c).
+- The same, Definition 4.3.2 and Remark, p. 249: a model of a specification extended with external equations is a morphism over a quotient base category; Hyperdoctrines (d2).
+- The same, Lemma 4.3.4 (Completeness), p. 249: a sequent is derivable from `A` iff it holds in the generic model, the fibration `L(Σ, Π, A)` over `Cl(Σ)`; Hyperdoctrines (d2).
+- The same, Example 4.5.6 (i), p. 268: every topos is a logos, proved in chapter 5; section 19, Subobjects and regular logic (e3a).
 
 ## Files
 
@@ -1893,3 +1898,9 @@ recurrences", MIT, 1996-10-09 (batch 54):
 | `theories/Logic/CoherentCalculus.v` | differs, says so | the same, Fig. 4.1, p. 225, rendered | one formula each side and `cd_distr` for Fig. 4.1's context `Θ` named already |
 | `theories/Logic/CoherentSemantics.v` | differs, says so | the same, Theorem 4.5.3 and proof, pp. 266-267, rendered; section 4.3's heading, p. 246, text; Butz as for `Logic/RegularSemantics` | the theorem states only the fibred structure; that it does not mention formulas, and section 4.3's functorial interpretation, now named |
 | `theories/Logic/CoherentSoundness.v` | differs, says so | the same, Theorem 4.5.3 and proof; Butz as for `Logic/RegularSoundness` | the sources prove ingredients only, Butz's soundness regular and Jacobs's theorem the structure, named already |
+| `theories/Logic/HeytingCategory.v` | differs, says so | Jacobs, *Categorical Logic and Type Theory* (Elsevier, 1999), Definition 4.5.4, Theorem 4.5.5 and proof, pp. 267-268, rendered, 2026-11-08 | chosen `Π_u` in a preorder and Beck-Chevalley by the transposed square named already; the unproved converse now named and the new absent row (e3f) |
+| `theories/Logic/HSetHeyting.v` | differs, says so | the same, Example 4.5.6 (i), p. 268, rendered | quotation of `Π` exact; `∀_u` along any function named already |
+| `theories/Logic/FirstOrderSyntax.v` | differs, says so | the same, pp. 223 and 225, rendered; p. 224, text | one sort and scopes named already; Jacobs's `¬φ` is defined as `φ ⊃ ⊥` (p. 224), so no connective is lost; the many-typed language is the new absent row (e3g) |
+| `theories/Logic/FirstOrderCalculus.v` | differs, says so | the same, Fig. 4.1, p. 225, and Lemma 4.1.8, p. 230, rendered | `[∀]`-mate quotation exact; one formula each side named already |
+| `theories/Logic/FirstOrderSemantics.v` | differs, says so | the same, Theorem 4.5.5 and proof, pp. 267-268, rendered; section 4.3's heading, p. 246, text | the theorem states only the fibred structure; that it does not mention formulas, and section 4.3's functorial interpretation, now named |
+| `theories/Logic/FirstOrderSoundness.v` | differs, says so | the same, Lemma 4.3.3, p. 249, Definition 4.3.2, p. 249, rendered | Lemma 4.3.3 is for a model that is a morphism of fibrations and has no proof, now named; the structure model and the induction named |
