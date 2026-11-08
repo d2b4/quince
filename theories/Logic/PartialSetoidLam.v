@@ -15,11 +15,12 @@
     [lam_partial_setoid_eq], [lam_partial_setoid_form], the accessors
     [lam_partial_setoid_form_def_dom] to
     [lam_partial_setoid_eq_right], [to_lam_partial_setoid_eq],
-    [lam_partial_setoid_eq_arg], [lam_partial_setoid_eq_image_form],
-    [lam_partial_setoid_laws], [lam_partial_setoid]; the file names no
-    author), into the Coq-HoTT foundation, over the first-order
-    hyperdoctrines of [Logic/Hyperdoctrine] with the power objects of
-    [Logic/Tripos], as [Logic/PartialSetoidExpPer] is. UniMath's
+    [lam_partial_setoid_eq_arg], [lam_partial_setoid_laws],
+    [lam_partial_setoid]; and [lam_partial_setoid_eq_image_form] of
+    section 3; the file names no author), into the Coq-HoTT foundation,
+    over the first-order hyperdoctrines of [Logic/Hyperdoctrine] with
+    the power objects of [Logic/Tripos], as [Logic/PartialSetoidExpPer]
+    is. UniMath's
     agreement with [φ] quantifies over [x] and [y] in turn; here once
     over [X × Y]. Its accessors are the two halves of [ps_lam_at] and
     [ps_lam_eq_elim_l] and [_r]; [lam_partial_setoid_eq_arg], moving

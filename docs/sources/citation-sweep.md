@@ -44,9 +44,9 @@ none overstated, but one cited the wrong page and one the wrong section.
 | Verdict | Files |
 | --- | --- |
 | matches | 597 |
-| differs, says so | 347 |
+| differs, says so | 351 |
 | overstated, reworded | 130 |
-| wrong result or page | 93 |
+| wrong result or page | 94 |
 | source unread | 6 |
 
 ## Timing
@@ -772,6 +772,7 @@ recurrences", MIT, 1996-10-09 (batch 54):
 - UniMath at `5ed6c6b7`, `CategoryTheory/Hyperdoctrines/PartialEqRels/PERMonomorphisms.v`, lines 19-23: subobjects of any partial setoid, with the requirements of Formulas (7) and (8) of Pitts (2002), Lemma 3.3, not read, vacuous for constant objects; section 19, Hyperdoctrines (g2e3b).
 - The same, lines 25-29: formulas and monomorphisms into a constant object form equivalent fibres, so the functor is a morphism of first-order hyperdoctrines; section 19, Hyperdoctrines (g2e3b).
 - UniMath at `5ed6c6b7`, `CategoryTheory/Hyperdoctrines/PartialEqRels/PERSubobjectClassifier.v`, lines 5-9: in a tripos the power object of the terminal object is a generic object `Ω`, whose terms represent propositions; section 19, Hyperdoctrines (g2f1).
+- UniMath at `5ed6c6b7`, `CategoryTheory/Hyperdoctrines/PartialEqRels/ExponentialPER.v`, lines 27-31: power objects of partial setoids constructed directly, as in Pitts (2002), not read, a route to the topos of a tripos other than exponentials; section 19, Hyperdoctrines (g2h2).
 
 ## Files
 
@@ -1950,3 +1951,8 @@ recurrences", MIT, 1996-10-09 (batch 54):
 | `theories/Logic/PartialSetoidCharacteristic.v` | differs, says so | the same, `PERSubobjectClassifier.v`, lines 272-290, 450-478 | formula as upstream's; any morphism for upstream's monic, checked (`Hφ` first used at line 696), and the square by one inclusion, named already; ledger note 95's "left to" stale, corrected |
 | `theories/Logic/PartialSetoidCharPullback.v` | differs, says so | the same, lines 540-561, 696-734, 778-792, 893-925, 983, 995-1013 | gap relation as upstream's up to the order of the meet, read as a composite; one inclusion per equation and `Univalence` with propositional entailment, named already |
 | `theories/Logic/PartialSetoidClassifier.v` | differs, says so | the same, lines 1016-1045, 1228-1245, 1391-1415 | test object and point as upstream's, at every context; one inclusion for upstream's two, `Univalence` and propositional entailment, named already |
+| `theories/Logic/PartialSetoidFunRel.v` | differs, says so | UniMath at `5ed6c6b7`, `CategoryTheory/Hyperdoctrines/PartialEqRels/ExponentialPER.v`, lines 1-46, 62-112, 2026-11-08 | five laws as upstream's, each quantified once over a product with one meet of hypotheses, named already; van Oosten's Theorem 2.2.1 through UniMath's citation, as the header says, the book unread |
+| `theories/Logic/PartialSetoidExpPer.v` | differs, says so | the same, lines 373-380, 482-492, 662-669, 722, 731, 788 | pointwise equality and relation as upstream's, one quantifier over `X × Y`, named already |
+| `theories/Logic/PartialSetoidExpEval.v` | differs, says so | the same, `ExponentialEval.v`, lines 37-49, 212 | formula as upstream's; laws at every context for the internal language, named already |
+| `theories/Logic/PartialSetoidLamImage.v` | differs, says so | the same, `ExponentialLam.v`, lines 302-352 | image formula over `Z × (X × Y)` for `(X × Y) × (1 × Z)`, two inclusions for the equation of formulas, every term for the variable, named already |
+| `theories/Logic/PartialSetoidLam.v` | wrong result or page | the same, lines 51-80, 185, 511-534, 720 | formula as upstream's; header, ledger row and note 100 put section 3's `lam_partial_setoid_eq_image_form` under sections 1, 2 and 4, corrected; other differences named already |
