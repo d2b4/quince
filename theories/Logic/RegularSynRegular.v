@@ -13,8 +13,12 @@
     Original, following Butz, "Regular categories and regular logic"
     (BRICS Lecture Series LS-98-2, October 1998), Proposition 6.3
     (p. 29), whose proof cites Lemma 6.1 for finite limits and shows
-    the stability of regular epis. Stating regularity as a property, a
-    choice being a hypothesis, is this port's.
+    the stability of regular epis. His Definition 2.2 (p. 3) asks for
+    coequalisers of kernel pairs, which that proof does not mention;
+    here regularity asks for regular epi-mono factorisations, as his
+    Prologue does (p. 1), and they are built from his Lemma 6.2.
+    Stating regularity as a property, a choice being a hypothesis, is
+    this port's.
 
     Contents:
     1. Factorisations

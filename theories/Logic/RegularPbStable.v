@@ -15,8 +15,10 @@
     Original, following Butz, "Regular categories and regular logic"
     (BRICS Lecture Series LS-98-2, October 1998), Proposition 6.3 and
     its proof (p. 29), which interchanges [∃x̄] and [∃z̄] by Lemma 4.2;
-    here [∃z̄] and then [∃ȳ] are eliminated in turn instead. The
-    comparison of two pullbacks is this port's.
+    here [∃z̄] and then [∃ȳ] are eliminated in turn instead. His
+    regular epi is [{φ}], pulled back along [{γ}]; here the names are
+    exchanged, the regular epi being [{γ}]. The comparison of two
+    pullbacks is this port's.
 
     Contents:
     1. Regular epis along two pullbacks of one cospan
@@ -106,7 +108,7 @@ Section Cover.
   Context {m k n : nat} {p : rform Sg m} {q : rform Sg k} {r : rform Sg n}
     {φ : rform Sg (n + m)%nat} {γ : rform Sg (n + k)%nat}.
 
-  (** Butz's derivation: [p ⊢ ∃z̄ φ], then [φ ⊢ φ ∧ ∃ȳ γ ⊢ ∃ȳ (γ ∧ φ)],
+  (** Butz's derivation, with [φ] and [γ] exchanged: [p ⊢ ∃z̄ φ], then [φ ⊢ φ ∧ ∃ȳ γ ⊢ ∃ȳ (γ ∧ φ)],
       and [φ(x̄, z̄) ∧ γ(ȳ, z̄)] is the pullback at [(ȳ, x̄)]. *)
   Definition rd_pb_cover (fφ : RFunctional T p r φ) (cov : rderiv T r (rexs k (rconv γ)))
     : rderiv T p (rexs (k + m) (rconv (rgraph (rpb_form φ γ) (ovar k m)))).

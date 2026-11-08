@@ -18,6 +18,9 @@
     (BRICS Lecture Series LS-98-2, October 1998), section 6, p. 29:
     [f^(U) = {(x̄, y) | f(x̄) = y}], [R^(U) = {x̄ | R(x̄)}], and
     "[t(z̄)^(U) = {(z̄, y) | t(z̄) = y}], an arrow [Z̄^(U) -> Y^(U)]".
+    That [f^(U)] is an arrow is his Exercise E.12 (p. 34). He gives
+    constants their own clause, [c^(U) = {x | x = c}]; here a constant
+    is a function symbol of arity 0.
     Butz's [U] lives in R(T) with its products chosen as formulas;
     here it lives over any regular structure on R(T), through the
     comparison iso, since R(T) has its pullbacks and factorisations

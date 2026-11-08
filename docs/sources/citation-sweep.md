@@ -43,8 +43,8 @@ none overstated, but one cited the wrong page and one the wrong section.
 
 | Verdict | Files |
 | --- | --- |
-| matches | 593 |
-| differs, says so | 302 |
+| matches | 595 |
+| differs, says so | 310 |
 | overstated, reworded | 130 |
 | wrong result or page | 93 |
 | source unread | 6 |
@@ -742,6 +742,8 @@ recurrences", MIT, 1996-10-09 (batch 54):
 - The same, Exercise E.2, p. 33: the pullback `X ×_Z Y` is the pullback of `f × g` along the diagonal `Δ_Z`; section 19, Subobjects and regular logic (d3c).
 - The same, Exercise E.4, p. 33: the graph of `f : X → Y` is the equaliser of `fπ₁, π₂ : X × Y ⇉ Y`; section 19, Subobjects and regular logic (b2).
 - The same, Exercises E.8 and E.9, p. 33: functor categories `[D, C]` and slices `C/C` of a regular category are regular; section 19, Subobjects and regular logic (b2).
+- The same, Lemma 2.3, p. 3: in a regular category a regular epi is the coequaliser of its kernel pair, a monic regular epi is an isomorphism, regular epis compose, and `g` is one when `g ∘ f` and `f` are; section 19, Subobjects and regular logic (b2).
+- The same, p. 30: the functors `RegCat(R(T), C) → Mod(T, C)` and back, an equivalence natural in `C`; section 19, Subobjects and regular logic (d5d).
 - The same, Exercise E.13, p. 34: the category `R'(T)` with formulae-in-contexts as objects is equivalent to `R(T)`; can formulae-in-contexts also serve as arrows; section 19, Subobjects and regular logic (d2c2).
 
 ## Files
@@ -1872,3 +1874,13 @@ recurrences", MIT, 1996-10-09 (batch 54):
 | `theories/Logic/RegularMonic.v` | differs, says so | the same, Lemma 6.2 (i), (iii), p. 28, and Exercise E.11, p. 33, rendered | mere derivation named already; his (iii) printed as "monomorphism iff" now named as read: an arrow iff `p ⊢ q`, then monic |
 | `theories/Logic/RegularCover.v` | matches | the same, Lemma 6.2 (ii), p. 28, and Exercise E.11, p. 33, rendered | derivations for the exercise; Exercise E.11 now named |
 | `theories/Logic/RegularCoverEpi.v` | differs, says so | the same | mere derivation named already; Exercise E.11 now named |
+| `theories/Logic/RegularPbStable.v` | differs, says so | Butz, BRICS LS-98-2 (1998), Proposition 6.3 and proof, p. 29, rendered, 2026-11-08 | every pullback square and the elimination order named already; `φ` and `γ` exchanged from his, now named |
+| `theories/Logic/RegularMere.v` | matches | none | cites no work |
+| `theories/Logic/RegularSynRegular.v` | differs, says so | the same, Proposition 6.3, p. 29, Definition 2.2, p. 3, and the Prologue, p. 1, rendered | a property with a choice as hypothesis named already; factorisations in place of Definition 2.2's coequalisers of kernel pairs now named; the coequalisers are the new absent row (d4c) |
+| `theories/Logic/RegularTuples.v` | differs, says so | the same, section 6, p. 29, rendered | `{x \| ⊤}` for `{x \| x = x}` named already |
+| `theories/Logic/RegularGenericPower.v` | differs, says so | the same | chosen products replaced by a comparison, named already |
+| `theories/Logic/RegularGeneric.v` | differs, says so | the same, and Exercise E.12, p. 34, rendered | structure over any regular structure named already; constants as arity 0 and Exercise E.12 now named |
+| `theories/Logic/RegularInclFactor.v` | matches | the same | quotation exact; "an easy induction" exact |
+| `theories/Logic/RegularGenericForm.v` | differs, says so | the same | equality as factoring the same arrows named already |
+| `theories/Logic/RegularGenericExists.v` | differs, says so | the same | equality in the preorder of subobjects named already |
+| `theories/Logic/RegularCompleteness.v` | differs, says so | the same, Proposition 6.4 and the paragraph before it, p. 30, rendered | the regular structure on R(T) a hypothesis and the derivation merely, named already; the unconditional form is the new absent row (d5e) |
