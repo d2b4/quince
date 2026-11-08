@@ -39,9 +39,9 @@ none overstated, but one cited the wrong page and one the wrong section.
 
 | Verdict | Files |
 | --- | --- |
-| matches | 538 |
-| differs, says so | 248 |
-| overstated, reworded | 113 |
+| matches | 556 |
+| differs, says so | 249 |
+| overstated, reworded | 119 |
 | wrong result or page | 84 |
 | source unread | 6 |
 
@@ -669,6 +669,21 @@ UniMath at `5ed6c6b7` and Coq-HoTT at `fd312335`, section 7's modules (batch 40)
 - Angiuli et al., MSCS 31(4) (2021), section 2.12, p. 450: the full
   univalence axiom from `ua(f)` and `uaβ(f)`, by Licata's internal
   argument; section 17, Glue types and a univalent universe (f1).
+
+- Orton and Pitts, LMCS 14(4:23) (2018), arXiv 1712.04864v4, Remark 7.5,
+  p. 25: a Tarski-style universe of CCHM fibrations is univalent by
+  Theorem 7.4 once path equalities between decoded fibrations give paths
+  between their codes, which the genericity of Cohen et al.'s universe
+  supplies; section 17, Glue types and a univalent universe (f1).
+- Cohen, Coquand, Huber and Mörtberg, arXiv 1611.02108v1, section 7.2,
+  p. 16, Corollary 11: for any `t : (A B : U) → Path U A B → Equiv A B`,
+  each `t A B` is an equivalence, from Corollary 10 and the contractible
+  `(X : U) × Path U A X`; section 17, Glue types and a univalent
+  universe (f3e).
+- The same, Appendix B, p. 32: two further proofs of the univalence
+  axiom for `Path` from glueing alone, one direct and one through
+  Corollary 10's formulation; section 17, Glue types and a univalent
+  universe (f3e).
 
 ## Files
 
@@ -1663,3 +1678,28 @@ UniMath at `5ed6c6b7` and Coq-HoTT at `fd312335`, section 7's modules (batch 40)
 | `theories/TypeTheory/GlueAlignedSubst.v` | matches | the same | equations (3) and Theorem 17 both cited |
 | `theories/TypeTheory/UnivCompTypeSubst.v` | matches | Angiuli et al., MSCS 31(4) (2021), p. 428 and section 2.12, p. 450, text | "implicitly closed under substitution for the 'shape' context", on p. 428 |
 | `theories/TypeTheory/UnivCompMapSubst.v` | matches | the same |  |
+| `theories/TypeTheory/KanCase.v` | matches | Orton and Pitts, LMCS 14(4:23) (2018), arXiv 1712.04864v4, proof of Theorem 7.3, p. 24, text, 2026-11-07 | `C` by cases on the side of a line, for any side, as the header says; a natural line lies on one side without ax1 |
+| `theories/TypeTheory/KanCaseSubst.v` | matches | the same | `(C, γ)[⟨id, 0, ∗⟩] = (A, α)` for any map onto one side |
+| `theories/TypeTheory/IntervalSides.v` | matches | the same | `C` and `γ` and their ends |
+| `theories/TypeTheory/CaseMap.v` | matches | the same | `f'` by cases |
+| `theories/TypeTheory/CaseEquivStr.v` | overstated, reworded | the same; Definition 6.7, p. 19, rendered; Cohen, Coquand, Huber and Mörtberg, arXiv 1611.02108v1, Definition 16, pp. 20–21 | Orton and Pitts's `eq` and `idEq` prove `Equiv`, contractible fibres; the file combines equivalence structures, which the header did not say. Header and ledger note 298 now name it; the bridge is absent row (c1b) |
+| `theories/TypeTheory/IntervalSidesMap.v` | overstated, reworded | the same | the same, for `eq'` |
+| `theories/TypeTheory/IntervalGlue.v` | overstated, reworded | Orton and Pitts, LMCS 14(4:23) (2018), arXiv 1712.04864v4, Theorem 7.3, pp. 23–24, and Definition 6.7, p. 19, text | Theorem 7.3 takes `e : Equiv f`; `line_ty` takes an equivalence structure `E`, unnamed. Header, ledger note 299 and map row (e4) now name it; the theorem as stated is absent row (f1b) |
+| `theories/TypeTheory/UaLine.v` | overstated, reworded | the same; Cohen, Coquand, Huber and Mörtberg, arXiv 1611.02108v1, section 8.2, p. 21 | the same, for `equivToPath` as a code; ledger note 300 |
+| `theories/TypeTheory/UaCoerce.v` | matches | Orton and Pitts, LMCS 14(4:23) (2018), arXiv 1712.04864v4, Theorem 7.4, p. 25, text | `coerce (P, ρ) x a = ρ 0 ⟨x, id⟩ ⊥ elim∅ a`, for the line of IntervalGlue |
+| `theories/TypeTheory/UaCoercePath.v` | overstated, reworded | the same; Definition 6.7, p. 19 | the path `f ∼ coerce` as a map over `Γ × I`, by another proof, as the header says; but for an equivalence structure `E` where Theorem 7.4 takes `eq : Equiv f`, unnamed. Header, ledger note 302 and map row (e6b) now name it |
+| `theories/TypeTheory/UaPath.v` | overstated, reworded | the same | pointwise, in the path type over `Γ.A`, as the header says; `E` a structure, unnamed, now named in the header, ledger note 303 and map row (f1). Both remainders are absent row (f1b) |
+| `theories/TypeTheory/UnglueEquivSieve.v` | matches | Cohen, Coquand, Huber and Mörtberg, arXiv 1611.02108v1, section 7.2, proof of Theorem 9, p. 16, rendered, 2026-11-07 | `t` and `β` from Lemma 7 on `φ`, for a path `ω` that need not be constant |
+| `theories/TypeTheory/UnglueEquivFam.v` | matches | the same | `t` and `β` as families over `x` |
+| `theories/TypeTheory/UnglueEquivLaws.v` | matches | the same | `t : T [ψ ↦ b]` and `β : Path A u (f t) [ψ ↦ α]`, paths reversed, as the header says |
+| `theories/TypeTheory/UnglueEquivFill.v` | matches | the same | the header quoted `α̃ = Comp^i A …`, the LaTeX macro's name; the page prints `fill^i`, now quoted, as in ledger note 306 |
+| `theories/TypeTheory/UnglueEquivGlue.v` | matches | the same | `b̃ = glue [φ ↦ t] ã`; the quotation of `α̃` fixed as in `UnglueEquivFill` |
+| `theories/TypeTheory/UnglueEquivUniform.v` | matches | the same | stability of judgements in `Γ` as uniformity |
+| `theories/TypeTheory/UnglueEquiv.v` | differs, says so | the same; section 5.3, Lemma 7, p. 13 | `unglue` given an equivalence structure, "in the form of their Lemma 7", as the header says, where Theorem 9 states an equivalence; the rest is absent row (c1b) |
+| `theories/TypeTheory/UnglueRestrict.v` | matches | Cohen, Coquand, Huber and Mörtberg, arXiv 1611.02108v1, section 7.2, p. 16, rendered | "unglue extends f", as a path of maps over a path of types, as the header says |
+| `theories/TypeTheory/UnglueEquivExtends.v` | matches | Cohen, Coquand, Huber and Mörtberg, arXiv 1611.02108v1, Appendix B, p. 32, footnote 11, text | the proof of Theorem 9 extends `f.2`, pointwise |
+| `theories/TypeTheory/UnglueEquivRestrict.v` | matches | the same | the same, as one path of structures |
+| `theories/TypeTheory/UnglueSubst.v` | matches | Cohen, Coquand, Huber and Mörtberg, arXiv 1611.02108v1, section 8.2, equation (3) and the definition of `unglue(φ, w)`, p. 20, text | `unglue` along `σ`; (3) is cited for the types, not a composition structure |
+| `theories/TypeTheory/UnglueEquivFamSubst.v` | matches | Cohen, Coquand, Huber and Mörtberg, arXiv 1611.02108v1, section 7.2, proof of Theorem 9, p. 16, rendered | `t` and `β` stable under substitution, by values |
+| `theories/TypeTheory/UnglueEquivFillSubst.v` | matches | the same | `ã`, `b̃` and `α̃` stable under substitution, by values |
+| `theories/TypeTheory/UnglueEquivSubst.v` | matches | the same | Theorem 9's structure stable under substitution |

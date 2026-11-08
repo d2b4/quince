@@ -12,7 +12,12 @@
     type theory in a topos", LMCS 14(4:23) (2018), arXiv 1712.04864v4,
     proof of Theorem 7.3, page 24: [f' (x, i) ≜ (λ_ : [i = 0] → f x) ∪
     (λ_ : [i = 1] → id)] and [eq' x i ≜ (λu : [i = 0] → eq) ∪ (λu : [i
-    = 1] → idEq)].
+    = 1] → idEq)]. Their [eq] and [idEq] prove [Equiv], contractible
+    fibres (Definition 6.7, page 19); here [E] and [id_equivstr] are
+    equivalence structures (Cohen, Coquand, Huber and Mörtberg, arXiv
+    1611.02108v1, Definition 16, pages 20–21), which Quince does not yet
+    relate to [Equiv] (concept map, section 17, Glue types and a
+    univalent universe (c1b)).
 
     Contents:
     1. The map

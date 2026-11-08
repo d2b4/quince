@@ -11,7 +11,12 @@
     proof of Theorem 7.3, page 24: [P ≜ SGlue Φ C (λ(x, _) → B x) f'],
     its fibration structure [ρ] with [(P, ρ)[ι] = (C, γ)], "and hence
     [(P, ρ)[⟨id, 0⟩] = (P, ρ)[ι ∘ ⟨id, 0, ∗⟩] = (C, γ)[⟨id, 0, ∗⟩] = (A,
-    α)] and similarly [(P, ρ)[⟨id, 1⟩] = (B, β)]".
+    α)] and similarly [(P, ρ)[⟨id, 1⟩] = (B, β)]". Their theorem takes
+    [e : Equiv f], contractible fibres (Definition 6.7, page 19); here
+    [E] is an equivalence structure (Cohen, Coquand, Huber and Mörtberg,
+    arXiv 1611.02108v1, Definition 16, pages 20–21), which Quince does
+    not yet obtain from [Equiv] (concept map, section 17, Glue types and
+    a univalent universe (c1b)).
     Contents:
     1. The line
     2. Its ends

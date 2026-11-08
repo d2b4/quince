@@ -11,7 +11,7 @@
     Original, following Cohen, Coquand, Huber and Mörtberg, "Cubical
     type theory", TYPES 2015 (LIPIcs 69, 2018), arXiv 1611.02108v1,
     section 7.2, proof of Theorem 9, page 16 ("we conclude by letting
-    b̃ = glue [φ ↦ t] ã and α̃ = Comp^i A [φ ↦ β i, ψ ↦ α i] u"):
+    b̃ = glue [φ ↦ t] ã and α̃ = fill^i A [φ ↦ β i, ψ ↦ α i] u"):
     [ug_glue] is [b̃]; the fibre path [ug_fibre_path] runs from
     [unglue b̃] at [z = 0] to [b] at [z = 1].
 

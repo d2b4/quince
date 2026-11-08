@@ -15,7 +15,11 @@
     β)]. Therefore we define [equivToPath f e ≜ (P, ρ)]", here as a
     code, as in Cohen, Coquand, Huber and Mörtberg, "Cubical type
     theory", TYPES 2015 (LIPIcs 69, 2018), arXiv 1611.02108v1, section
-    8.2, page 21.
+    8.2, page 21. Their [e] proves [Equiv f], contractible fibres
+    (Definition 6.7, page 19); here [E] is an equivalence structure
+    (Cohen et al., Definition 16, pages 20–21), which Quince does not
+    yet obtain from [Equiv] (concept map, section 17, Glue types and a
+    univalent universe (c1b)).
 
     Contents:
     1. The line

@@ -12,7 +12,11 @@
     from a path [f x a ∼ coerce (P, ρ) x a] at each point by function
     extensionality; here the path type over [Γ.A] is that pointwise
     path, and the line is [unglue] after coercion from [0] to [i], not
-    their two trivial compositions ([UaCoercePath]).
+    their two trivial compositions ([UaCoercePath]). Their [eq] proves
+    [Equiv f], contractible fibres (Definition 6.7, page 19); here [E]
+    is an equivalence structure, as in [UaCoercePath]. The path in the
+    function type and the hypothesis [Equiv f] are concept map, section
+    17, Glue types and a univalent universe (f1b).
 
     Contents:
     1. A natural map over [Γ × I] as a path

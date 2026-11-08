@@ -15,6 +15,11 @@
     e)]". Their proof computes [coerce] through the composite in Glue
     and fills the two compositions it finds; here the path is [unglue]
     of the coercion's filler, and the Glue composite is not unfolded.
+    Their [eq] proves [Equiv f], contractible fibres (Definition 6.7,
+    page 19); here [E] is an equivalence structure (Cohen, Coquand,
+    Huber and Mörtberg, arXiv 1611.02108v1, Definition 16, pages
+    20–21), which Quince does not yet obtain from [Equiv] (concept map,
+    section 17, Glue types and a univalent universe (c1b)).
 
     Contents:
     1. The line [(γ, i) ↦ (γ, z)] and the end [i]

@@ -13,7 +13,7 @@
     Original, following Cohen, Coquand, Huber and Mörtberg, "Cubical
     type theory", TYPES 2015 (LIPIcs 69, 2018), arXiv 1611.02108v1,
     section 7.2, proof of Theorem 9, page 16 ("We then define
-    ã = comp^i A [φ ↦ β i, ψ ↦ α i] u ... and α̃ = Comp^i A
+    ã = comp^i A [φ ↦ β i, ψ ↦ α i] u ... and α̃ = fill^i A
     [φ ↦ β i, ψ ↦ α i] u"): [uf_base] is [ã] and [uf_path] is [α̃],
     with the line running from [b] at [z = 1] to [ã] at [z = 0].
 

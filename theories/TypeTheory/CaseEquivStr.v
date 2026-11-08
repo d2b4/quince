@@ -10,7 +10,11 @@
     type theory in a topos", LMCS 14(4:23) (2018), arXiv 1712.04864v4,
     proof of Theorem 7.3, page 24, where [eq' x i ≜ (λu : [i = 0] →
     eq) ∪ (λu : [i = 1] → idEq)]; [TypeTheory/IntervalSidesMap] is that
-    instance.
+    instance. Their [eq] and [idEq] prove [Equiv], contractible fibres
+    (Definition 6.7, page 19); here [E b] are equivalence structures
+    (Cohen, Coquand, Huber and Mörtberg, arXiv 1611.02108v1, Definition
+    16, pages 20–21), and Quince does not yet relate the two (concept
+    map, section 17, Glue types and a univalent universe (c1b)).
 
     Contents:
     1. The extension and the path
