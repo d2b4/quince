@@ -18,10 +18,13 @@
     variables [x̄, x̄'] of one context; here it is stated for any two
     substitutions, which [rd_subst] makes equivalent. Clause (i) does not
     follow from Butz's rules 1.1 to 3.5 ([Logic/RegularCalculus] gives a
-    model where it fails), so the calculus has the rule [rd_frob], after
-    Jacobs, *Categorical Logic and Type Theory* (Elsevier, 1999),
-    Fig. 4.1 (p. 225); (ii) is Jacobs's replacement rule there, stated
-    for every formula.
+    model where it fails), so the calculus has the rule [rd_frob], from
+    the side context of the [∃]-elimination rule in Jacobs,
+    *Categorical Logic and Type Theory* (Elsevier, 1999), Fig. 4.1
+    (p. 225); (ii) is Jacobs's replacement rule there, for a tuple of
+    terms rather than one, stated for every formula. Butz states (i)
+    for a block [x̄] of variables; here it is for one, and the block is
+    [rd_exs_frob] of [Logic/RegularBlock].
 
     Contents:
     1. Finite conjunctions and equations

@@ -12,8 +12,12 @@
     proves it preserves 0, 1, + and *, as uniqueness among such maps,
     rather than through upstream's NaturalsToSemiRing class; the
     distance is the sum of the two truncated differences, with the
-    specification upstream's NatDistance gives as its type. Bounded
-    search is Combinatorics/BoundedSearch.
+    specification upstream's NatDistance gives as its type; the
+    apartness is the decidable [x <> y] of Hierarchy/Apartness, where
+    upstream's [nat_apart] is [n < m] or [m < n]; and upstream's
+    [nat_full'], the order's compatibility with [+] and [*] as a
+    FullPseudoSemiRingOrder, is not stated here. Bounded search is
+    Combinatorics/BoundedSearch.
 
     Contents:
     1. Instances of the operation classes

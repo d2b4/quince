@@ -15,7 +15,8 @@
     Original, following Butz, "Regular categories and regular logic"
     (BRICS Lecture Series LS-98-2, October 1998), Lemma 2.9 (p. 10),
     Beck-Chevalley for a pullback square, as the proof of Lemma 3.3
-    (pp. 14-15) uses it for the square of [h × 1].
+    (pp. 14-15) uses it for the square of [h × 1] with [h] a projection;
+    here [h] is any morphism.
 
     Contents:
     1. Beck-Chevalley along a square the chosen pullback maps into

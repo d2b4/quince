@@ -20,13 +20,16 @@
     Original, following Butz, "Regular categories and regular logic"
     (BRICS Lecture Series LS-98-2, October 1998), section 3: the
     interpretation (T1)-(T3) and (F1)-(F4) (p. 13), and Lemmas 3.3 and
-    3.4 (pp. 14-15) with their proofs. Butz interprets [s = t] as the
-    equaliser of [s] and [t]; here it is the pullback of the diagonal,
-    which is that equaliser. His Lemma 3.3 adds a dummy variable and his
-    Lemma 3.4 substitutes one term for one variable; here both are
-    instances of one lemma for a substitution of terms for all the
-    variables at once, and the new variable is the last coordinate,
-    not the first.
+    3.4 (pp. 14-16) with their proofs. Butz's interpretation is
+    many-sorted, with constants (T2); here there is one sort, and a
+    constant is a function symbol of arity 0. Butz interprets [s = t]
+    as the equaliser of [s] and [t]; here it is the pullback of the
+    diagonal, which is that equaliser. His Lemma 3.3 adds a dummy
+    variable and his Lemma 3.4 substitutes one term for one variable,
+    on condition that it is substitutable; here both are instances of
+    one lemma for a substitution of terms for all the variables at
+    once, the condition is empty since variables are positions, and
+    the new variable is the last coordinate, not the first.
 
     Contents:
     1. Structures

@@ -23,6 +23,10 @@
     [{x | φ} ≤ {x | φ}], a misprint for [ψ]; his proof uses the
     equaliser of the pair of projections for rules 3.2 and 3.3, which
     here are the factorisations through the pullback of the diagonal.
+    Differences: the language has one sort ([Logic/RegularSyntax]); an
+    axiom carries its scope [n], where Butz takes the free variables of
+    the sequent; and the calculus has the rule [rd_frob] besides Butz's
+    rules 1.1-3.5, also shown sound here.
 
     Contents:
     1. Factorisations through interpretations

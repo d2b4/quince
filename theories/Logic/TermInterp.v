@@ -17,8 +17,10 @@
 
     Original, following Butz, "Regular categories and regular logic"
     (BRICS Lecture Series LS-98-2, October 1998), section 3: the
-    interpretation (T1)-(T3) of terms (p. 13), and the term case of
-    Lemma 3.4 (pp. 14-15).
+    interpretation (T1)-(T3) of terms (p. 13), and the term cases of
+    Lemmas 3.3 (p. 14) and 3.4 (p. 15). Butz's terms are many-sorted,
+    with constants (T2); here there is one sort, and a constant is a
+    function symbol of arity 0.
 
     Contents:
     1. Terms

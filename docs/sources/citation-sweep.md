@@ -44,9 +44,9 @@ none overstated, but one cited the wrong page and one the wrong section.
 | Verdict | Files |
 | --- | --- |
 | matches | 590 |
-| differs, says so | 289 |
+| differs, says so | 293 |
 | overstated, reworded | 130 |
-| wrong result or page | 90 |
+| wrong result or page | 92 |
 | source unread | 6 |
 
 ## Timing
@@ -735,6 +735,9 @@ recurrences", MIT, 1996-10-09 (batch 54):
 - The same, p. 184: for conditional equations in a model `⋀ Eq(M_i, M'_i)` is isomorphic to the single equaliser of the two tupled context morphisms; section 19, Subobjects and regular logic (a).
 - Butz, BRICS LS-98-2 (1998), p. 19: the interpretation `{· | p}^(M) ↣ 1` is `∃_{!} {x̄ | p}^(M)` when `X^(M)` has global support, which holds iff `M ⊨ ∃x. x = x`; section 19, Subobjects and regular logic (c2).
 - The same, Lemma 4.2 (ii), p. 22: `p(x̄) ∧ x̄ = x̄′ ⊢ p(x̄′)`; section 19, Subobjects and regular logic (c1).
+- Butz, BRICS LS-98-2 (1998), Example 3.2, p. 14: an interpretation is a model of `h(x) = g(f(x))` iff `h^(M) = g^(M) ∘ f^(M)`; section 19, Subobjects and regular logic (c3).
+- Butz, BRICS LS-98-2 (1998), p. 16: models of a theory in a regular category form a category `Mod(T, C)`, a morphism being a family `h_X : X^(M) → X^(N)` commuting with the basic operations; section 19, Subobjects and regular logic (c3).
+- Butz, BRICS LS-98-2 (1998), p. 22: classical first-order logic is conservative over regular logic, provided empty domains are allowed; stated without proof; section 19, Subobjects and regular logic (d1).
 
 ## Files
 
@@ -1845,3 +1848,9 @@ recurrences", MIT, 1996-10-09 (batch 54):
 | `theories/Logic/KernelPairImage.v` | wrong result or page | the same, lines 43-49, 61-72, 345-371, 439 | header named `regular_epi_mono_factorization`, which upstream does not declare; corrected to `regular_epi_mono_factorization_image` |
 | `theories/Logic/RegularSyntax.v` | differs, says so | Butz, BRICS LS-98-2 (1998), section 3, (T1)-(F4), p. 12, rendered, 2026-11-08 | single-sorted, no constants, no names for variables, named; the many-sorted language is the new absent row (c1b) |
 | `theories/Logic/RegularCalculus.v` | differs, says so | the same, section 4, rules 1.1-3.5, pp. 19-20, rendered; Lemma 4.2, p. 22, text | contexts as scopes and `rd_frob` named; ledger note 32 said Frobenius was not among the rules, stale since `rd_frob` was added; corrected |
+| `theories/Logic/FinitePowers.v` | differs, says so | Butz, BRICS LS-98-2 (1998), Remark 3.1, p. 12, rendered, 2026-11-08 | products bracketed from the left as he has them; chosen pullbacks for chosen products, named already |
+| `theories/Logic/ExtensionSquare.v` | differs, says so | the same, Lemma 2.9, p. 10, proof of Lemma 3.3, pp. 14-15, rendered | Butz's square has `h` a projection, added; the map from the chosen pullback, named already |
+| `theories/Logic/TermInterp.v` | wrong result or page | the same, (T1)-(T3), p. 13, Lemmas 3.3, p. 14, and 3.4, p. 15, rendered | "the term case of Lemma 3.4 (pp. 14-15)" corrected to the term cases of Lemmas 3.3 (p. 14) and 3.4 (p. 15); one sort and constants named |
+| `theories/Logic/RegularSemantics.v` | wrong result or page | the same, (T1)-(F4), p. 13, Lemmas 3.3-3.4 and proofs, pp. 14-16, rendered | Lemma 3.4's proof ends on p. 16, corrected from pp. 14-15; one sort, constants and the substitutability condition named; the many-sorted interpretation is the new absent row (c3b) |
+| `theories/Logic/RegularSoundness.v` | differs, says so | the same, Lemma 4.1 and proof, pp. 20-21, rendered | misprint and equaliser named already; one sort, axioms with a scope and the extra rule `rd_frob` added |
+| `theories/Logic/RegularDerived.v` | differs, says so | the same, Lemma 4.2, p. 22, rendered; Jacobs (1999), Fig. 4.1, p. 225, rendered | clause (i) for a block in Butz, one variable here, and `rd_frob` from Jacobs's side context `Ξ`, added |
