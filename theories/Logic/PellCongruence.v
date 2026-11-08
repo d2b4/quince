@@ -16,7 +16,9 @@
     56a005855ea1). Mathlib subtracts indices and values in ℤ; here
     each subtraction is moved to the other side ([i + j = 2n] for
     [x_{2n−j}]), and the reflection rests on the identity
-    [pell_x_add_sub], which Mathlib does not state.
+    [pell_x_add_sub], which Mathlib does not state. So
+    [pell_x_sub_y_cong] needs [y ≤ a] and [y² + 1 ≤ 2ay], which
+    Mathlib's statement over ℤ does not.
 
     Contents:
     1. Sums of [x] at reflected indices

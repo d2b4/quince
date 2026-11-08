@@ -43,8 +43,8 @@ none overstated, but one cited the wrong page and one the wrong section.
 
 | Verdict | Files |
 | --- | --- |
-| matches | 602 |
-| differs, says so | 380 |
+| matches | 604 |
+| differs, says so | 388 |
 | overstated, reworded | 137 |
 | wrong result or page | 95 |
 | source unread | 6 |
@@ -792,6 +792,9 @@ recurrences", MIT, 1996-10-09 (batch 54):
 - The same, Fact 28, p. 11: `H10` reduces to any axiomatisation satisfied by ℕ; section 19, Incompleteness and ordinal analysis (e4a).
 - The same, remarks, p. 12: `Q′` is incomplete under `LEM` by ℕ and the trivial model, and `∀x. Sx ≠ x` is independent in `Q`, violated by ℕ with a maximal number added; section 19, Incompleteness and ordinal analysis (e4a).
 - Larchey-Wendling and Forster, arXiv 2003.04604v5, proof of Theorem 4.3, p. 35:13: the equation's size is linear in the length of the list, and its degree is less than 4; section 19, Incompleteness and ordinal analysis (e4b2).
+- Mathlib `NumberTheory/PellMatiyasevic` at `56a005855ea1`, `eq_of_xn_modEq`, line 699: for `i, j ≤ 2n`, with an exceptional case at `a = 2`, `n = 1`, `x_i ≡ x_j` modulo `x_n` gives `i = j`; section 19, Incompleteness and ordinal analysis (e4c3).
+- The same, `eq_pellZd`, line 312: every Pell element of `ℤ√d` that is at least `1` is a power of `a + √d`; section 19, Incompleteness and ordinal analysis (e4c1).
+- Larchey-Wendling and Forster, arXiv 2003.04604v5, section 5.1, p. 35:15: for the sequence `α_b`, `n = α₂(n) ≡ α_b(n)` modulo `b − 2`, `α_b(k) ∣ α_b(m) ↔ k ∣ m` and `α_b(k)² ∣ α_b(m) ↔ kα_b(k) ∣ m`; section 19, Incompleteness and ordinal analysis (e4c2).
 
 ## Files
 
@@ -2017,3 +2020,13 @@ recurrences", MIT, 1996-10-09 (batch 54):
 | `theories/Logic/DioConvex.v` | differs, says so | the same, Proposition 4.1, p. 35:12, text | Proposition 4.1 for two pairs, named in the header and note 77; remainder row (e4b3) |
 | `theories/Logic/DioSingle.v` | differs, says so | the same, Theorem 4.3 and Corollary 4.4, p. 35:13, rendered; section 3, pp. 35:11-35:12, text | a formula to one equation directly, unknowns `Fin m`, not through section 3's constraint lists, named in the header and note 77; a stale Contents line naming Proposition 4.5 removed; remainder row (e4b3) |
 | `theories/Logic/DioFinite.v` | differs, says so | the same, Proposition 4.5 and the paragraph after it, p. 35:13, rendered | the parameters cut down to `Fin n`, the unknowns finite from the start, named in the header and note 77; remainder row (e4b3) |
+| `theories/Logic/Pell.v` | differs, says so | Mathlib `NumberTheory/PellMatiyasevic` at `56a005855ea1`, statements `pell_eq`, `xn_add`, `yn_add`, `xn_succ_succ`, `yn_succ_succ`, `xn_ge_a_pow`, `strictMono_x`, `strictMono_y`, `yn_ge_n`, `n_lt_xn`; Larchey-Wendling and Forster, arXiv 2003.04604v5, section 5.1, p. 35:15, text, 2026-11-08 | Mathlib's `1 < a` as `a ≥ 1`, the equation as `x² = dy² + 1`, named in the header and note 78; "the equivalent equation" reworded, the paper's form being this one only for `b = 2a` |
+| `theories/Logic/PellSolutions.v` | differs, says so | the same, `eq_pell`, read | `a ≥ 1` and the converse added, named in the header |
+| `theories/Combinatorics/NatCongruence.v` | matches | none | cites no numbered result, only `Nat.ModEq`'s laws, stated additively as the header says |
+| `theories/Logic/PellDivides.v` | differs, says so | Mathlib `NumberTheory/PellMatiyasevic` at `56a005855ea1`, `xy_coprime`, `y_mul_dvd`, `y_dvd_iff`, `yn_modEq_a_sub_one`, `yn_modEq_two`, read | `a ≥ 1` and additive congruences, named in the header |
+| `theories/Logic/PellSquare.v` | differs, says so | the same, `xy_modEq_yn`, `ysq_dvd_yy`, `dvd_of_ysq_dvd`, read | the congruences at `k + 1` with `Xᵏ`, named in the header and ledger |
+| `theories/Logic/PellCongruence.v` | differs, says so | the same, `xn_modEq_x2n_add`, `xn_modEq_x2n_sub`, `xn_modEq_x4n_add`, `xn_modEq_x4n_sub`, `xy_modEq_of_modEq`, `x_sub_y_dvd_pow`, read | each subtraction moved across, named; `pell_x_sub_y_cong` assumes `y ≤ a` and `y² + 1 ≤ 2ay` where `x_sub_y_dvd_pow` holds for every `y` over ℤ, added to the header and ledger; remainder row (e4c3a) |
+| `theories/Logic/PellResidue.v` | matches | the same, `eq_of_xn_modEq'`, `modEq_of_xn_modEq`, read | stated as Mathlib's, with additive congruences |
+| `theories/Logic/Matiyasevic.v` | differs, says so | the same, `matiyasevic`, read; `chineseRemainder` in its proof | Mathlib's ten conditions, the equation and congruences rewritten, `b` explicit, named in the header |
+| `theories/Logic/DioPell.v` | differs, says so | the same; Larchey-Wendling and Forster, arXiv 2003.04604v5, Definition 2.1, p. 35:6, text | the system with `∨` and `∃` truncated and `d` eliminated, named in the header |
+| `theories/Logic/DioPow.v` | differs, says so | the same, `eq_pow_of_pell`, read; the same paper, Theorem 2.7, p. 35:10, text | `w = n + k`, `a − n` named, the Pell equation rewritten, named in the header; `∨`, `∃` truncated, added to the header and ledger |

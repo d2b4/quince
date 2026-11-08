@@ -13,8 +13,9 @@
     [Mathlib/NumberTheory/PellMatiyasevic.lean] (Apache-2.0, at commit
     56a005855ea1), with [a − n] named by [n + c = a], the Pell equation
     in [w + 1] written as in [pell_eq_poly], [w = n + k] in place of
-    [max n k], and the bound [nᵏ < 2an − n² − 1] reached through [a ≤
-    t] ([pow_gap]); and Larchey-Wendling and Forster, "Hilbert's tenth
+    [max n k], each [∨] and [∃] truncated as [Drel]'s are, and the
+    bound [nᵏ < 2an − n² − 1] reached through [a ≤ t] ([pow_gap]);
+    and Larchey-Wendling and Forster, "Hilbert's tenth
     problem in Coq (extended version)", LMCS 18:1 (2022), arXiv
     2003.04604v5, Theorem 2.7, p. 35:10, for [dfun_pow].
 

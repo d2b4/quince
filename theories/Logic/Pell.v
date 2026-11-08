@@ -19,7 +19,8 @@
     [d = b + b(b + 1)] is a polynomial, and expand with [nat_norm].
     Larchey-Wendling and Forster, "Hilbert's tenth problem in Coq
     (extended version)", LMCS 18:1 (2022), section 5.1, p. 35:15, use
-    the equivalent equation [x² − bxy + y² = 1] instead.
+    the equation [x² − bxy + y² = 1] instead, which is this one for
+    [b = 2a] through [x ↦ x − a·y].
 
     Contents:
     1. The sequences
