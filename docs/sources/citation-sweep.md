@@ -37,11 +37,11 @@ none overstated, but three cited the wrong page or result.
 
 | Verdict | Files |
 | --- | --- |
-| matches | 416 |
-| differs, says so | 233 |
-| overstated, reworded | 109 |
-| wrong result or page | 68 |
-| source unread | 9 |
+| matches | 440 |
+| differs, says so | 235 |
+| overstated, reworded | 112 |
+| wrong result or page | 74 |
+| source unread | 6 |
 
 ## Timing
 
@@ -572,6 +572,20 @@ UniMath at `5ed6c6b7` and Coq-HoTT at `fd312335`, section 7's modules (batch 40)
   `T^{Iext,N₁,Σ,Π,o}` the bifree locally cartesian closed category on one
   object; Theorem 12, p. 44: its equality undecidable; section 17, Models
   of dependent type theory (e3c3c5).
+- Hofmann, "Syntax and semantics of dependent types" (1997), preprint,
+  section 2.1.6, p. 13: rule U-N, a code of the natural numbers in the
+  universe, with `El (N̂) = N` as the economic form; section 17, Models of
+  dependent type theory (d5).
+- The same, pp. 13-14: rules U-∀, U-∀-I, U-∀-E, U-∀-C, impredicative
+  quantification in the universe; section 17, Models of dependent type
+  theory (d6).
+- The same, section 3.5, p. 41: the soundness clauses for context and
+  type equality, `[[Γ]] = [[Δ]]` and `[[Γ; σ]] = [[Γ; τ]]`, and the
+  substitution lemma on p. 42 relating syntactic and semantic
+  substitution; section 17, Models of dependent type theory (e3c2c).
+- The same, section 4.2, p. 46: Π-types in the presheaf model, an element
+  of `Π(σ, τ)` at `(I, γ)` a natural family over later stages
+  `w : J → I`; section 17, Models of dependent type theory (e1).
 
 ## Files
 
@@ -1335,9 +1349,9 @@ UniMath at `5ed6c6b7` and Coq-HoTT at `fd312335`, section 7's modules (batch 40)
 | `theories/TypeTheory/CwFArrowLaws.v` | matches | the same, Definition 22, pp. 26–27, rendered | the second and fourth equations, from Remark 8's form, as the header says |
 | `theories/TypeTheory/LambdaInterp.v` | matches | the same, Proposition 7, pp. 27–28, text | proof steps of the initiality, as cited |
 | `theories/TypeTheory/LambdaCwFMor.v` | differs, says so | the same, Definition 22's preservation clause and Proposition 7, p. 27, rendered | any cwf with a ⇒-structure on closed types as target, named; uniqueness in `LambdaCwFInitial` |
-| `theories/TypeTheory/PresheafTypes.v` | source unread | Hofmann, "Syntax and semantics of dependent types" (1997), section 4.1, not obtainable, 2026-11-07 | the backlog line on Hofmann's preprint now names it |
-| `theories/TypeTheory/PresheafTerms.v` | source unread | the same | the same |
-| `theories/TypeTheory/PresheafCwF.v` | source unread | the same | the same |
+| `theories/TypeTheory/PresheafTypes.v` | differs, says so | Hofmann, "Syntax and semantics of dependent types" (1997), preprint of 54 pages (archived copy of the author's LMU page), section 4.1, p. 45, text, 2026-11-07 | `Ty(Γ)` the presheaves over the elements of `Γ` and substitution by composition, as there; valued in a universe of codes, named; source unread in batch 44 |
+| `theories/TypeTheory/PresheafTerms.v` | matches | Hofmann, "Syntax and semantics of dependent types" (1997), preprint of 54 pages (archived copy of the author's LMU page), section 4.1, p. 45, text, 2026-11-07 | terms as compatible families, substituted by composition; source unread in batch 44 |
+| `theories/TypeTheory/PresheafCwF.v` | matches | Hofmann, "Syntax and semantics of dependent types" (1997), preprint of 54 pages (archived copy of the author's LMU page), section 4.1, p. 45, text, 2026-11-07 | `Γ.σ`, `p`, `v` and `⟨f, M⟩`; the verifications Hofmann leaves, carried out, as the header says; source unread in batch 44 |
 | `theories/TypeTheory/Binding.v` | differs, says so | Altenkirch, Chapman and Uustalu, arXiv 1412.7148v2 (LMCS 11, 2015), Example 2.4, p. 5, rendered, and p. 4, 2026-11-07 | any signature and renaming proved directly, named; the example's quotients by β- and βη-equality, unnamed, now named in the header; new absent row Syntax with binding (c3) |
 | `theories/TypeTheory/Substitution.v` | differs, says so | the same, Definition 2.1, p. 4, and Example 2.4, p. 5, rendered | the three laws as Definition 2.1; the β and βη quotients now named as not taken; (c3) |
 | `theories/TypeTheory/SyntaxMonad.v` | differs, says so | the same, Example 2.4, p. 5, rendered, section 2.3, p. 8, Example 2.14, p. 9 | the Kleisli category as section 2.3; the quotients now named, Example 2.14 added as locator; (c3) |
@@ -1377,7 +1391,7 @@ UniMath at `5ed6c6b7` and Coq-HoTT at `fd312335`, section 7's modules (batch 40)
 | `theories/TypeTheory/ComprehensionCat.v` | differs, says so | Jacobs, *Categorical Logic and Type Theory* (1999), Definition 10.4.2, p. 613, examples p. 614, rendered; UniMath at `5ed6c6b7`, `ComprehensionC.v` | over a functor, cloven, pullbacks for cartesian squares, named; the codomain example is p. 614, example (i), now in UniMath ledger note 73; (c4) |
 | `theories/TypeTheory/ComprehensionTypeCat.v` | differs, says so | Ahrens and Lumsdaine, *Displayed Categories*, arXiv 1705.04296v4, Problem 6.3 and Construction 6.4, pp. 20:13–14, text; Jacobs, Exercise 10.4.6, p. 622, text | the map row cited only Jacobs's section 10.4; it now cites Problem 6.3 too; the file proves an equivalence where Definition 6.2 omits the split laws |
 | `theories/Categories/ElementsFibration.v` | overstated, reworded | UniMath at `5ed6c6b7`, `DisplayedCats/Fibrations.v`, `is_discrete_fibration`, lines 495–503 | said discrete fibration; only every morphism cartesian and a cleaving are proved, no unique lifts; header and ledger row reworded; (c4) |
-| `theories/TypeTheory/CwFCalculus.v` | differs, says so | Castellan, Clairambault and Dybjer, arXiv 1904.00827v2, section 5.1.2, pp. 31–34, text, and section 5.3.3, p. 43, text, 2026-11-07 | the raw syntax, per, preservation, congruence and conversion rules and the base type rule as pp. 32–34; the added rules and annotations named as this file's. Said Theorem 10 adds the unit and identity rules; section 5.3.3 adds the identity, unit, Σ and Π rules, now said. Hofmann's section 2.1.6, for the universe rules, unread (backlog) |
+| `theories/TypeTheory/CwFCalculus.v` | differs, says so | Castellan, Clairambault and Dybjer, arXiv 1904.00827v2, section 5.1.2, pp. 31–34, text, and section 5.3.3, p. 43, text, 2026-11-07 | the raw syntax, per, preservation, congruence and conversion rules and the base type rule as pp. 32–34; the added rules and annotations named as this file's. Said Theorem 10 adds the unit and identity rules; section 5.3.3 adds the identity, unit, Σ and Π rules, now said. Hofmann's section 2.1.6, pp. 12–13, read in batch 46: U-Π-Ty now named beside U-Π, and the unit and Σ codes as analogues p. 13 leaves to the reader |
 | `theories/TypeTheory/CwFCalculusBoundary.v` | matches | the same, pp. 32–34, text | the paper states no boundary lemma, as the header says |
 | `theories/TypeTheory/CwFTermClasses.v` | matches | the same, Theorem 6, p. 34, text | no numbered result; serves Theorem 6, as cited |
 | `theories/TypeTheory/CwFTermCategory.v` | overstated, reworded | the same, Theorem 6, p. 34, and section 5.3.3, p. 43, text | cited Theorem 6's `T`; the calculus has the identity, unit, Σ and Π rules p. 43 adds, so the classes are Theorem 10's `T^{Iext,N₁,Σ,Π,o}`, unnamed. Header, ledger note 172 and map row (e3c1b1) now say so |
@@ -1387,7 +1401,7 @@ UniMath at `5ed6c6b7` and Coq-HoTT at `fd312335`, section 7's modules (batch 40)
 | `theories/TypeTheory/CwFTermLam.v` | matches | the same, Definition 28, p. 40, rendered as text, and p. 43 | `λ` a bijection with inverse `λ⁻¹` for Definition 28's `λ` and `ap`, named in note 178; the rules named as `CwFCalculus`'s |
 | `theories/TypeTheory/CwFTermSigma.v` | matches | the same, Definition 26, p. 36, and p. 43, text | as `CwFTermLam`, for Σ |
 | `theories/TypeTheory/CwFTermProj.v` | matches | the same | the projections and the Σ-structure, as cited |
-| `theories/TypeTheory/CwFTermInterp.v` | matches | the same, Theorem 10, p. 43, text | the paper gives no proof (it refers to [10]); the file is a step of the repository's, cited as such. Hofmann's Theorem 3.35, for the route, unread (backlog) |
+| `theories/TypeTheory/CwFTermInterp.v` | matches | the same, Theorem 10, p. 43, text | the paper gives no proof (it refers to [10]); the file is a step of the repository's, cited as such. Hofmann's section 3.5 and Theorem 3.35, pp. 40–41, for the route, read in batch 46 |
 | `theories/TypeTheory/CwFTermInterpSub.v` | matches | the same | as `CwFTermInterp` |
 | `theories/TypeTheory/CwFTermInterpLaws.v` | matches | the same, and Definition 4, pp. 9–10, text | the equations of a strict morphism, as cited |
 | `theories/TypeTheory/CwFTermMor.v` | matches | the same | the strict morphism of Definition 4, preserving `1` and comprehension along paths |
@@ -1412,3 +1426,35 @@ UniMath at `5ed6c6b7` and Coq-HoTT at `fd312335`, section 7's modules (batch 40)
 | `theories/TypeTheory/CwFTermInitial.v` | differs, says so | the same | unique up to agreement, named; `CwFTermContr` gives the path |
 | `theories/TypeTheory/CwFMorPath.v` | matches | the same | agreement to equality of strict morphisms, a step, as cited |
 | `theories/TypeTheory/CwFTermContr.v` | overstated, reworded | the same, Theorem 10, p. 43, Definition 23, p. 34, Definition 3, p. 9, text | initiality under strict morphisms, the first of Theorem 10's three statements; bi-initiality under pseudo morphisms and democracy unnamed. Header, note 199 and map row (e3c3c4) now say so; (e3c3c5) |
+| `theories/TypeTheory/CwFUniverse.v` | matches | Hofmann, "Syntax and semantics of dependent types" (1997), preprint of 54 pages (archived copy of the author's LMU page), section 2.1.6, p. 12, and Definition 3.20, p. 36, text, 2026-11-07 | U-F and El-F; Prop with Prf over it as Definition 3.20 gives them |
+| `theories/TypeTheory/CwFUniverseCodes.v` | matches | the same, section 2.1.6, p. 13, text | U-Π and U-Π-Ty, the term formers derived as p. 13 says U-Π-Ty replaces them |
+| `theories/TypeTheory/CwFUniverseSigma.v` | matches | the same, p. 13 | the Σ analogue, named as this file's |
+| `theories/TypeTheory/CwFUniverseStr.v` | matches | the same, pp. 12–13 | the rules together; U-Π-Ty, which the codes satisfy, now named beside U-Π |
+| `theories/TypeTheory/CwFFamiliesUniverse.v` | overstated, reworded | the same, section 2.1.6, pp. 12–13, Definition 3.20 and the set-theoretic model, p. 36, text; Castellan, Clairambault and Dybjer, arXiv 1904.00827v2, section 2.2, pp. 6–7 | cited Definition 3.20 "for the set-theoretic model there", whose universe is the impredicative `Prop = {ff, tt}`; the codes with levels and the hierarchy are the file's, and the families model is not CCD's. Header and note 115 now say so |
+| `theories/TypeTheory/CwFFamiliesUniverseCodes.v` | wrong result or page | the same, p. 13; Castellan, Clairambault and Dybjer, arXiv 1904.00827v2, section 2.2, pp. 6–7 | the Hofmann rules right; "the families model of section 2.2" is not in the paper, now an instance of Definition 1; note 167 |
+| `theories/TypeTheory/CwFFamiliesSigma.v` | wrong result or page | Castellan, Clairambault and Dybjer, arXiv 1904.00827v2, Definition 26, p. 36, and section 2.2, pp. 6–7, text, 2026-11-07 | the same phrase; Definition 26 right; note 110 |
+| `theories/TypeTheory/CwFFamiliesPi.v` | wrong result or page | the same, Definition 28, p. 40 | the same phrase; note 112 |
+| `theories/TypeTheory/CwFFamiliesMorphism.v` | wrong result or page | the same, Definition 4, pp. 9–10 | the same phrase; note 120 |
+| `theories/TypeTheory/CwFTelescope.v` | wrong result or page | Hofmann, "Syntax and semantics of dependent types" (1997), preprint of 54 pages (archived copy of the author's LMU page), section 3.5 and Theorem 3.35, pp. 40–41, text, 2026-11-07 | cited Theorem 3.35 for the partial interpretation, which section 3.5 defines before it; the theorem is its soundness. Header, note 185 and map row (e3c2b) corrected |
+| `theories/TypeTheory/CwFInterp.v` | wrong result or page | the same | the same; Hofmann's for Π-types only, now named |
+| `theories/TypeTheory/CwFSound.v` | differs, says so | the same, Theorem 3.35, p. 41 | soundness by induction on derivations, as there; explicit substitution with no substitution lemma named; the theorem's Π-only scope now named. Notes 186–188 and map rows (e3c2c)–(e3c2d2) now read |
+| `theories/TypeTheory/CwFSoundSub.v` | matches | the same | as `CwFSound` |
+| `theories/TypeTheory/CwFSoundUnitId.v` | matches | the same | the same |
+| `theories/TypeTheory/CwFSoundPi.v` | matches | the same | the same |
+| `theories/TypeTheory/CwFSoundSigma.v` | matches | the same | the same |
+| `theories/TypeTheory/CwFValueSigma.v` | matches | the same | the same |
+| `theories/TypeTheory/CwFValueUniv.v` | matches | the same, with section 2.1.6, pp. 12–13 | the same, with the universe |
+| `theories/TypeTheory/CwFSoundUniv.v` | matches | the same | the same, rules U-F and El-F |
+| `theories/TypeTheory/CwFSoundCodes.v` | matches | the same, p. 13 | the same, U-Π and its Σ analogue |
+| `theories/TypeTheory/CwFSoundness.v` | matches | the same | the same; notes 205–207, map rows (e3c4d1)–(e3c4d3) now read |
+| `theories/TypeTheory/CwFMorUniv.v` | matches | the same, pp. 12–13; Castellan, Clairambault and Dybjer, arXiv 1904.00827v2, pp. 35–36, text | preservation on the nose, which neither source states for universes, as the header says |
+| `theories/TypeTheory/CwFMorAgreeUniv.v` | matches | the same; Castellan, Clairambault and Dybjer, arXiv 1904.00827v2, Theorem 10, p. 43 | a step toward uniqueness beyond Theorem 10, named |
+| `theories/TypeTheory/CwFMorUnivCodes.v` | matches | the same, p. 13 | as `CwFMorUniv`, for the codes |
+| `theories/TypeTheory/CwFMorAgreeUnivCodes.v` | matches | the same | as `CwFMorAgreeUniv` |
+| `theories/TypeTheory/CwFTermUniv.v` | overstated, reworded | Hofmann, "Syntax and semantics of dependent types" (1997), preprint of 54 pages (archived copy of the author's LMU page), section 2.1.6, pp. 12–13; Castellan, Clairambault and Dybjer, arXiv 1904.00827v2, Theorem 6, p. 34, and section 5.3.3, p. 43, text, 2026-11-07 | attributed the unit code to section 2.1.6, which has only U-N; and cited Theorem 6's `T` for the term model at `true`, whose calculus has the rules of p. 43 and of the universe. Header now says both |
+| `theories/TypeTheory/CwFTermUnivCodes.v` | overstated, reworded | the same, p. 13 | the same `T`; U-Π-Ty now named |
+| `theories/TypeTheory/CwFTermMorUniv.v` | matches | the same; Castellan, Clairambault and Dybjer, arXiv 1904.00827v2, Theorem 10, p. 43 | as `CwFTermMorUnitId`, beyond Theorem 10, named |
+| `theories/TypeTheory/CwFTermMorUnivCodes.v` | matches | the same | the same |
+| `theories/TypeTheory/CwFTermAgreeUniv.v` | matches | the same | the same |
+| `theories/TypeTheory/CwFTermUniqueUniv.v` | matches | the same | neither source states initiality with a universe, as the header says |
+| `theories/TypeTheory/CwFTermInitialUniv.v` | matches | the same | the same |

@@ -19,8 +19,8 @@
     1904.00827v2, Theorem 10 (page 43), the initiality of the term
     model with these type formers; this is the first step of its proof.
     The route through the partial interpretation and its soundness is
-    Hofmann, "Syntax and semantics of dependent types" (1997), Theorem
-    3.35, as the concept map cites it, not read (backlog 2026-10-28).
+    Hofmann, "Syntax and semantics of dependent types" (1997), section
+    3.5 and Theorem 3.35 (pages 40-41).
 
     Contents:
     1. Values in a set

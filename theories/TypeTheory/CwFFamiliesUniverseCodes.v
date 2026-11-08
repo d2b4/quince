@@ -11,9 +11,10 @@
 
     Original, following Hofmann, "Syntax and semantics of dependent
     types" (1997), preprint of 54 pages, section 2.1.6, page 13 (rules
-    U-Π and U-Π-Ty; Σ by analogy), for the families model of Castellan,
-    Clairambault and Dybjer, arXiv 1904.00827v2, section 2.2
-    (pages 6-7), over a universe.
+    U-Π and U-Π-Ty; Σ by analogy), for the families cwf of [CwFFamilies],
+    an instance of Castellan, Clairambault and Dybjer, arXiv
+    1904.00827v2, Definition 1 (pages 6-7), over a universe; the paper
+    does not give the families model.
 
     Contents:
     1. Closure under Π

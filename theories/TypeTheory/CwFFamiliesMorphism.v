@@ -10,8 +10,9 @@
 
     Original, following Castellan, Clairambault and Dybjer, "Categories
     with families: unityped, simply typed, dependently typed", arXiv
-    1904.00827v2, Definition 4 (pages 9-10), for the families model of
-    section 2.2 over a universe of sets.
+    1904.00827v2, Definition 4 (pages 9-10), for the families cwf of
+    [CwFFamilies], an instance of Definition 1 (pages 6-7) over a
+    universe of sets; the paper does not give the families model.
 
     Contents:
     1. Maps of universes

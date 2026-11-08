@@ -22,7 +22,8 @@
     one.
 
     Original, following Hofmann, "Syntax and semantics of dependent
-    types" (1997), Theorem 3.35, as the section 17 map row cites it:
+    types" (1997), Theorem 3.35 (page 41), stated there for
+    Π-types only:
     soundness of the partial interpretation, by induction on
     derivations, every derivable judgment being defined. With explicit
     substitution, each conversion rule is one equation of the category

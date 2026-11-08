@@ -53,7 +53,8 @@
     model, with premises enough to derive each judgment's presuppositions.
     The universe rules follow Hofmann, "Syntax and semantics of
     dependent types" (1997), section 2.1.6, pages 12-13 (rules U-F,
-    El-F and U-Π, and their analogues for the unit type and Σ), as
+    El-F, U-Π and U-Π-Ty, and their analogues for the unit type and Σ,
+    which page 13 leaves to the reader), as
     [CwFUniverse], [CwFUniverseCodes] and [CwFUniverseSigma] give them
     semantically.
 

@@ -10,9 +10,9 @@
     even where the objects of the category are not.
 
     Original, following Hofmann, "Syntax and semantics of dependent
-    types" (1997), Theorem 3.35, as the section 17 map row cites it: the
+    types" (1997), section 3.5 (pages 40-41), before Theorem 3.35: the
     interpretation of raw syntax there is a partial function, defined by
-    recursion on raw syntax. The telescopes are this repository's.
+    induction on the lengths of raw expressions. The telescopes are this repository's.
 
     Contents:
     1. Partial values

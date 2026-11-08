@@ -9,10 +9,13 @@
 
     Original, following Hofmann, "Syntax and semantics of dependent
     types" (1997), section 2.1.6, pages 12-13, for the rules U-F and
-    El-F and the code of the unit type, as [CwFUniverse] gives them
-    semantically, on the cwf [T] of Castellan, Clairambault and Dybjer,
-    "Categories with families: unityped, simply typed, dependently
-    typed", arXiv 1904.00827v2, Theorem 6 (page 34); their Theorem 10
+    El-F, with a code of the unit type by analogy with his code of the
+    natural numbers (rule U-N, page 13), as [CwFUniverse] gives them
+    semantically, on the term model of [CwFTermModel] at [true]: the
+    cwf [T] of Castellan, Clairambault and Dybjer, "Categories with
+    families: unityped, simply typed, dependently typed", arXiv
+    1904.00827v2, Theorem 6 (page 34), for the calculus with the rules
+    of section 5.3.3 (page 43) and the universe rules; their Theorem 10
     (page 43) states initiality without a universe, and neither source
     builds the universe on [T].
 

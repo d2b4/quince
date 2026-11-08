@@ -5,8 +5,9 @@
     [CwFInterp] reads for the universe rules of [CwFCalculus].
 
     Original, following Hofmann, "Syntax and semantics of dependent
-    types" (1997), section 2.1.6, pages 12-13: the rules U-F, El-F and
-    U-Π, and their analogues for the unit type and Σ, together.
+    types" (1997), section 2.1.6, pages 12-13: the rules U-F, El-F,
+    U-Π and U-Π-Ty, and their analogues for the unit type and Σ,
+    together.
 
     Contents:
     1. A universe with codes

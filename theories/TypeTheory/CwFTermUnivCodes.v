@@ -10,11 +10,14 @@
     universe with codes of [CwFUniverseStr].
 
     Original, following Hofmann, "Syntax and semantics of dependent
-    types" (1997), section 2.1.6, page 13, the rule U-Π and its
-    analogue for Σ, as [CwFUniverseCodes] and [CwFUniverseSigma] give
-    them semantically, on the cwf [T] of Castellan, Clairambault and
+    types" (1997), section 2.1.6, page 13, the rules U-Π and U-Π-Ty
+    and their analogue for Σ, as [CwFUniverseCodes] and
+    [CwFUniverseSigma] give them semantically, on the term model of
+    [CwFTermModel] at [true]: the cwf [T] of Castellan, Clairambault and
     Dybjer, "Categories with families: unityped, simply typed,
-    dependently typed", arXiv 1904.00827v2, Theorem 6 (page 34); neither
+    dependently typed", arXiv 1904.00827v2, Theorem 6 (page 34), for the
+    calculus with the rules of section 5.3.3 (page 43) and the universe
+    rules; neither
     source builds the codes on [T].
 
     Contents:

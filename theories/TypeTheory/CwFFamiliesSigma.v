@@ -9,8 +9,9 @@
 
     Original, following Castellan, Clairambault and Dybjer, "Categories
     with families: unityped, simply typed, dependently typed", arXiv
-    1904.00827v2, Definition 26 (page 36), for the families model of
-    section 2.2 (pages 6-7) over a universe.
+    1904.00827v2, Definition 26 (page 36), for the families cwf of
+    [CwFFamilies], an instance of Definition 1 (pages 6-7) over a
+    universe; the paper does not give the families model.
 
     Contents:
     1. The Σ-structure

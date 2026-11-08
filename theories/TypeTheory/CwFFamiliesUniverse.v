@@ -11,10 +11,16 @@
     inclusions, and the unit type in each universe.
 
     Original, following Hofmann, "Syntax and semantics of dependent
-    types" (1997), preprint of 54 pages: section 2.1.6 (pages 12-13)
-    and Definition 3.20 (page 36), for the set-theoretic model there,
-    here the families model of Castellan, Clairambault and Dybjer,
-    arXiv 1904.00827v2, section 2.2, over a universe of sets.
+    types" (1997), preprint of 54 pages: section 2.1.6 (pages 12-13),
+    rules U-F and El-F, and Definition 3.20 (page 36) for the form of a
+    universe, a closed type with a type over it. Hofmann's universe in
+    the set-theoretic model (page 36) is the impredicative [Prop] of the
+    Calculus of Constructions, with [Prop] the two truth values; the
+    universes of codes and their cumulative hierarchy here are this
+    file's. The families cwf is that of [CwFFamilies], an instance of
+    Castellan, Clairambault and Dybjer, arXiv 1904.00827v2,
+    Definition 1 (pages 6-7), which the paper does not give as a
+    model.
 
     Contents:
     1. Universes in the families model

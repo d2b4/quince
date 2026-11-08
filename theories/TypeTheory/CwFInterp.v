@@ -21,11 +21,13 @@
     interpreted after, as telescopes, by recursion on [RCtx].
 
     Original, following Hofmann, "Syntax and semantics of dependent
-    types" (1997), Theorem 3.35, as the section 17 map row cites it: a
-    partial interpretation by recursion on raw syntax, defined where
-    the types of the parts match. Its interpretation is of raw
-    contexts in a category; this one is at telescopes, and infers the
-    types of terms, which [CwFCalculus]'s annotations allow.
+    types" (1997), section 3.5 (pages 40-41), the partial interpretation
+    that his Theorem 3.35 (page 41) proves sound: by induction on raw
+    syntax, undefined where an expression does not typecheck, for
+    Π-types only. His interpretation sends raw contexts to objects;
+    this one is at telescopes, and covers the type formers of
+    [CwFCalculus]. Both infer the types of terms, which
+    [CwFCalculus]'s annotations allow here.
 
     Contents:
     1. Checking a term's type
