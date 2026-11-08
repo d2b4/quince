@@ -43,8 +43,8 @@ none overstated, but one cited the wrong page and one the wrong section.
 
 | Verdict | Files |
 | --- | --- |
-| matches | 615 |
-| differs, says so | 399 |
+| matches | 621 |
+| differs, says so | 401 |
 | overstated, reworded | 139 |
 | wrong result or page | 96 |
 | source unread | 6 |
@@ -803,6 +803,9 @@ recurrences", MIT, 1996-10-09 (batch 54):
 - The same, note 11, p. 35:11: proving Theorem 3.1 directly renames existential variables and can blow up the number of constraints exponentially; section 19, Incompleteness and ordinal analysis (e4d4a).
 - The same, note 18, p. 35:18: no FRACTRAN program can stop when it contains a fraction with an integer value such as `2/1`; section 19, Incompleteness and ordinal analysis (e4e2).
 - The same, Theorem 7.4, p. 35:20: the reduction chain Halt to PCP to MM to FRACTRAN to DIO FORM to DIO ELEM to DIO SINGLE to H10, so H10 is undecidable; section 19, Incompleteness and ordinal analysis (e4e2).
+- The same, section 6.1, p. 35:17: the more specific halting problem `MM0`, a run from `(1, v)` ending at `(0, 0)`, also undecidable; section 19, Incompleteness and ordinal analysis (e4e3).
+- The same, p. 35:18 and note 17: without spare registers the empty predicate is not MM-recognisable, since a machine on large register values runs off its last instruction; section 19, Incompleteness and ordinal analysis (e4e3).
+- The same, Corollary 6.4, p. 35:19: Halt reduces to FRACTRAN; section 19, Incompleteness and ordinal analysis (e4e4b).
 
 ## Files
 
@@ -2063,3 +2066,11 @@ recurrences", MIT, 1996-10-09 (batch 54):
 | `theories/Logic/DioIterate.v` | matches | the same, Lemma 2.9, Theorem 2.10, p. 35:10, text | `is_digit` reordered, `Rⁱ` and `R*` truncated, named |
 | `theories/Logic/Fractran.v` | matches | the same, section 6.2, p. 35:18, text | the two rules, regularity and halting as the paper's |
 | `theories/Logic/DioFractran.v` | matches | the same, Lemmas 7.1, 7.2, Theorem 7.3, pp. 35:19-35:20, text | as stated; the header's "one step of the reflexive-transitive closure" corrected to the closure of one step |
+| `theories/Logic/Minsky.v` | differs, says so | Larchey-Wendling and Forster, arXiv 2003.04604v5, section 6.1, pp. 35:17-35:18, text, 2026-11-08 | registers a valuation, the spare registers all those from `n` on, named; `mm_out` is the paper's by `mm_out_iff` |
+| `theories/Logic/MinskySelfLoop.v` | matches | the same, Theorem 6.1 and its proof, pp. 35:17-35:18, text | the four replacements and the three-instruction tail as the paper's; "runs from register 0" corrected |
+| `theories/Logic/MinskyFractran.v` | matches | the same, Lemma 6.2 and its proof, pp. 35:18-35:19, text | for any start label and state, and any two injective disjoint prime sequences; the remark on `p_j / p_i` reworded to say which states it excludes |
+| `theories/Logic/MinskyFractranHalt.v` | matches | the same, Theorem 6.3, p. 35:19, text | as stated; the two sequences of primes named |
+| `theories/Combinatorics/InfinitePrimes.v` | differs, says so | Euclid, *Elements*, IX.20, Heath's translation in Joyce's online edition, read 2026-11-08 | a prime above every natural from `n! + 1`, where Euclid takes the least number measured by the given primes; "in the factorial form" named |
+| `theories/Logic/DioMinsky.v` | matches | the same paper, Proposition 8.1, Lemma 8.2, Theorem 8.3, pp. 35:20-35:21, text | `dprm` is one equation in `m + n` variables as stated; the projection to `n` parameters named |
+| `theories/Logic/MinskySubcode.v` | matches | the same, section 10.2, Definition 10.3, p. 35:26, text | no numbered result stated; Forster and Larchey-Wendling, CPP 2019, named as not read |
+| `theories/Logic/MinskyGadgets.v` | matches | the same, Definition 10.3, p. 35:26, text | no numbered result stated; the run shape `ρ{o ← x}` as Definition 10.3's |

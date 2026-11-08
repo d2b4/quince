@@ -17,9 +17,9 @@
     2003.04604v5, section 6.2, Lemma 6.2 and its proof, pp.
     35:18-35:19, after Conway, "FRACTRAN: a simple universal
     programming language for arithmetic" (1987), as the paper cites
-    it. A fraction [p_j / p_i] whose label is not [i] never applies
-    to the code of a state at [i], because [j ≠ i]: this is where a
-    self loop would break the simulation.
+    it. A fraction [p_j / p_i] never applies to the code of a state
+    at a label other than [i], because [j ≠ i]: this is where a self
+    loop would break the simulation.
 
     Contents:
     1. Prime factors

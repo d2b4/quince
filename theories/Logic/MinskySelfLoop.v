@@ -7,8 +7,8 @@
     ([nsl_tail]). It has no self loops ([nsl_no_self_loops]), uses one
     register more ([nsl_regs]), and halts from [(1, 0 · v)] exactly when
     [(1, P)] halts from [(1, v)] ([nsl_halts_iff]). Forwards, each step
-    of [P] is one step of [nsl P], or none for a self loop that runs
-    from register [0]; backwards, each step of [nsl P] inside [P]'s
+    of [P] is one step of [nsl P], or none for a self loop whose
+    register holds [0], which leaves the state unchanged; backwards, each step of [nsl P] inside [P]'s
     code is one step of [P], and from the cycle [nsl P] never halts.
 
     Original, following Larchey-Wendling and Forster, "Hilbert's tenth
