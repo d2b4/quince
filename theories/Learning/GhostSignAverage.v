@@ -11,7 +11,7 @@
 
     Original; Shalev-Shwartz and Ben-David, *Understanding Machine
     Learning* (2014), authors' online copy, proof of Theorem 6.11,
-    pp. 76-77, for the statement.
+    p. 77, for the statement.
 
     Contents:
     1. The signed deviation of the sample

@@ -13,9 +13,10 @@
     σ-algebra goes through [measure_unique_choice], so this file takes
     [HasTrChoice 0 nat] as a section hypothesis.
 
-    Original; Durrett, *Probability: Theory and Examples*, Theorems
-    2.1.7 and 2.1.12 (the π-λ route to grouping independent variables),
-    for the statements.
+    Original; Durrett, *Probability: Theory and Examples*, 5th edition
+    (version of January 11, 2019), Theorems 2.1.7 and 2.1.9, pp. 46-47
+    (the π-λ route to grouping independent σ-fields), for the route;
+    here one block against one later point.
 
     Contents:
     1. The block events

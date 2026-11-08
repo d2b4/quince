@@ -10,7 +10,7 @@
 
     Original, following Shalev-Shwartz and Ben-David, Understanding
     Machine Learning (2014), authors' online copy: the proof of Theorem
-    6.11, pp. 76-77, where swapping [z_i] with [z'_i] leaves the law of
+    6.11, p. 77, where swapping [z_i] with [z'_i] leaves the law of
     the two samples unchanged.
 
     Contents:

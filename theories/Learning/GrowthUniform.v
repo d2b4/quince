@@ -10,9 +10,12 @@
     ([uc_growth]). Lemma 6.10 turns VC dimension [d] into
     [T = (2em/d)^d] ([uc_vcdim]). Outside the event
     [sup_i |L_S(h_i) - L_D(h_i)| ≥ ε/2], every empirical risk minimiser
-    has risk within [ε] of every hypothesis ([erm_vcdim]): agnostic PAC
-    learnability by ERM (Theorem 6.7, uniform convergence to 2). The
-    constant is Massart's, not the book's (GrowthDeviation).
+    has risk within [ε] of every hypothesis ([erm_vcdim]), with the
+    event bounded at each [m]. This is the part 6 ⇒ 1 ⇒ 2 of Theorem
+    6.7 (1 ⇒ 2 by Lemma 4.2), and no sample complexity [m_H(ε, δ)] is
+    derived from the bound. The class is indexed by [nat], as in
+    Symmetrisation. The constant is Massart's, not the book's
+    (GrowthDeviation).
 
     Original; Shalev-Shwartz and Ben-David, *Understanding Machine
     Learning* (2014), authors' online copy, Theorem 6.11 (p. 75) and its
@@ -159,8 +162,8 @@ Section Deviation.
           ≤ sqrt (2 * ln (2 * pow (exp 1 * INR (m + m) / INR d) d) / INR m) / eps.
       Proof. exact (uc_growth _ (growth_bound_of_vcdim err d hv (m + m) hd hdm) eps he). Qed.
 
-      (** Agnostic PAC learnability by ERM for a class of VC dimension at
-          most [d] (Theorem 6.7, 3 ⇒ 2). *)
+      (** ERM for a class of VC dimension at most [d], the failure
+          probability bounded at each [m] (Theorem 6.7, 6 ⇒ 2). *)
       Corollary erm_vcdim (eps : R) (he : 0 < eps)
         : {B : X -> HProp & prod (is_measurable B)
             (prod (P B ≤ sqrt (2 * ln (2 * pow (exp 1 * INR (m + m) / INR d) d) / INR m) / (eps / 2))

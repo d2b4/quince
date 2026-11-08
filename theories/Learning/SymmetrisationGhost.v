@@ -17,7 +17,7 @@
 
     Original; Shalev-Shwartz and Ben-David, *Understanding Machine
     Learning* (2014), authors' online copy, proof of Theorem 6.11,
-    pp. 76-77 (equations (6.4) and (6.5)), for the statement.
+    p. 76 (the first inequality of (6.5)), for the statement.
 
     Contents:
     1. One hypothesis

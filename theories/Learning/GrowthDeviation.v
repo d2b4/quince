@@ -1,6 +1,6 @@
 (** The sign average through the growth function, a step of the
     proof of Theorem 6.11 of Shalev-Shwartz and Ben-David. For a fixed
-    sample, the signed gap [sup_i |Σ_k σ_k (ℓ_i(z (m + k)) - ℓ_i(z k))| / m]
+    sample, the signed gap [sup_i |Σ_k σ_k (ℓ_i(z k) - ℓ_i(z (m + k)))| / m]
     depends on [h_i] only through its labelling of the [2m] points, so
     the supremum over the countable class is a maximum over the realised
     labellings. When these number at most [T], Massart's inequality

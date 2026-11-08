@@ -13,10 +13,13 @@
     sequence, measurable for the σ-algebra of sequences, which is what
     [exchange] takes. Its empirical risks [seq_risk] lie in [[0, 1]]
     and move by at most [1/m] when one point changes ([seq_risk_close]).
+    The book's term is [σ_i (ℓ(h, z'_i) - ℓ(h, z_i))]; here the
+    difference is written the other way round, which the average over
+    the signs does not see.
 
     Original; Shalev-Shwartz and Ben-David, *Understanding Machine
     Learning* (2014), authors' online copy, proof of Theorem 6.11,
-    pp. 76-77, for the statement.
+    p. 77, for the statement.
 
     Contents:
     1. The ghost gap of a sequence

@@ -7,14 +7,14 @@
 
     Original, following Shalev-Shwartz and Ben-David, Understanding
     Machine Learning (2014), authors' online copy: the proof of Lemma
-    26.8 (Massart), p. 380, read on the rendered page, applied to the
+    26.8 (Massart), pp. 380-381, read on the rendered pages, applied to the
     [2N] vectors [± a_i], whose largest signed sum is the largest
     absolute one. As in the book, [e^{λ max}] is below the sum of the
     [e^{λ ⟨σ, ± a_i⟩}], Jensen's inequality moves the average inside the
     logarithm, each exponential moment is at most [e^{λ² r² / 2}], and
     [λ = √(2 ln (2N)) / r]. Not the book's statement: it centres the
     vectors and bounds the maximum of [⟨σ, a⟩], not of its absolute
-    value; [max] here is [FiniteMax.fmax], a maximum with [0], which is
+    value, and divides by [m]; [max] here is [FiniteMax.fmax], a maximum with [0], which is
     harmless for absolute values.
 
     Contents:

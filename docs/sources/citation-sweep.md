@@ -43,10 +43,10 @@ none overstated, but one cited the wrong page and one the wrong section.
 
 | Verdict | Files |
 | --- | --- |
-| matches | 629 |
-| differs, says so | 412 |
-| overstated, reworded | 139 |
-| wrong result or page | 98 |
+| matches | 630 |
+| differs, says so | 422 |
+| overstated, reworded | 140 |
+| wrong result or page | 99 |
 | source unread | 6 |
 
 ## Timing
@@ -814,6 +814,10 @@ recurrences", MIT, 1996-10-09 (batch 54):
 - The same, Lemma 6, p. 14: the height of a derivation in `PA_ω` is in normal form; section 19, Incompleteness and ordinal analysis (f2).
 - Bryce and Goré, arXiv 2603.00487v1, Theorem 10, p. 20: a closed theorem of PA derivable in `PA_ω` at some height and degree; section 19, Incompleteness and ordinal analysis (f5b2).
 - The same, Example 13, p. 33: the Hilbert axiom `A → (B → A)` derived in `PA_ω` from excluded middle by weakening and exchange; section 19, Incompleteness and ordinal analysis (f5b1).
+- Shalev-Shwartz and Ben-David, *Understanding Machine Learning* (2014), authors' online copy (archived snapshot of 2015-09-21; the authors' host returns an error page), Theorem 6.8, pp. 72-73: the quantitative fundamental theorem, two-sided sample complexities of uniform convergence, agnostic and PAC learning in `d`, `ε`, `δ`; section 20, VC dimension (b3).
+- The same, Remark 6.3, p. 73: for other learning tasks, learnability without uniform convergence, and learners other than ERM; section 20, VC dimension (b3).
+- The same, Lemma 26.7, p. 380: the convex hull of a set of vectors has its Rademacher complexity; section 20, Rademacher complexity (b).
+- The same, Lemma 26.9, p. 381: contraction, `R(φ ∘ A) ≤ ρ R(A)` for `ρ`-Lipschitz coordinates; section 20, Rademacher complexity (b).
 
 ## Files
 
@@ -2103,3 +2107,16 @@ recurrences", MIT, 1996-10-09 (batch 54):
 | `theories/Logic/PAOmegaEmbed.v` | differs, says so | the same, section 2.6, Theorems 10, 11, pp. 20-21, Definition 19, p. 21, Theorem 16, p. 32, text | `nd` without axioms, heights computed, named; Theorem 16, the closure of a theorem by any closed term, added to the header, ledger row, note 114 and map row; no remainder |
 | `theories/Logic/PAOmegaQ.v` | differs, says so | the same, section 3.5, Examples 14, 15, pp. 34-35, Theorem 17, p. 38, text | `q_axiom` in place of their axioms, named; no derivation of `⊥` against Theorem 17's no `A` with `¬A`, now named; no remainder, one modus ponens away |
 | `theories/Logic/PAOmegaPA.v` | differs, says so | the same, section 3.5, Definitions 21-24, pp. 36-37, Examples 16-18, pp. 37-38, height bound and Theorem 17, p. 38, text | numerals in the ω-rule, no chain `C(m)`, named; no derivation of `⊥` against Theorem 17's no `A` with `¬A`, now named; no remainder, one modus ponens away |
+| `theories/Learning/SignAverage.v` | differs, says so | Shalev-Shwartz and Ben-David, *Understanding Machine Learning* (2014), authors' online copy (archived snapshot of 2015-09-21; the authors' host returns an error page), proof of Lemma 26.8, p. 380, Lemma A.6, p. 421, rendered, 2026-11-08 | steps of the proof, named as steps; Jensen's inequality for `exp` where the book takes it for `log`, one inequality; no remainder |
+| `theories/Learning/SignMassart.v` | differs, says so | the same, Lemma 26.8 and its proof, pp. 380-381, rendered | no centring and absolute values, named; the factor `1/m` now named; locator extended to p. 381, where `λ` is chosen; remainder (b1b) added |
+| `theories/Probability/FiniteCylinders.v` | matches | none | cites no work |
+| `theories/Probability/SampleExchange.v` | differs, says so | the same, proof of Theorem 6.11, p. 77, rendered | any involution of the first places where the book swaps two names, on sequences, under countable choice, named; locator narrowed to p. 77; no remainder |
+| `theories/Probability/SampleSwap.v` | differs, says so | the same, p. 77, rendered | the exchange step only, named; locator narrowed; no remainder |
+| `theories/Probability/SampleBlock.v` | wrong result or page | Durrett, *Probability: Theory and Examples*, 5th edition (version of January 11, 2019), Theorems 2.1.7, 2.1.9, 2.1.12, pp. 46-48, Theorem 2.1.9 rendered, the others text, 2026-11-08 | cited Theorem 2.1.12, the formula for `E h(X, Y)`, where the grouping of independent σ-fields is Theorem 2.1.9; edition added; one block against one later point now named; no remainder |
+| `theories/Learning/Symmetrisation.v` | differs, says so | Shalev-Shwartz and Ben-David, *Understanding Machine Learning* (2014), authors' online copy (archived snapshot of 2015-09-21; the authors' host returns an error page), proof of Theorem 6.11, p. 76, rendered | the sides of (6.5)'s first inequality, over a class indexed by `nat`, named; locator narrowed; no remainder |
+| `theories/Learning/SymmetrisationBlock.v` | differs, says so | the same, p. 76, rendered | conditioning done on the sets of the block's σ-algebra, named; locator narrowed; no remainder |
+| `theories/Learning/SymmetrisationGhost.v` | differs, says so | the same, p. 76, rendered | the first inequality of (6.5) only, named as the first step; locator narrowed; no remainder |
+| `theories/Learning/GhostSigns.v` | differs, says so | the same, p. 77, rendered | `φ` in place of `\|·\|`, named; the term's two losses in the other order, now named; locator narrowed; no remainder |
+| `theories/Learning/GhostSignAverage.v` | differs, says so | the same, p. 77, rendered | the sign average of the proof, with `φ`, named; locator narrowed; no remainder |
+| `theories/Learning/GrowthDeviation.v` | differs, says so | the same, Theorem 6.11, p. 75, proof, pp. 76-77, rendered | Massart's constant against the book's, named; header's signed term reordered to the statement's; remainder in (b4) |
+| `theories/Learning/GrowthUniform.v` | overstated, reworded | the same, Theorem 6.7, p. 72, rendered, section 6.5, p. 73, text, Theorem 6.11, p. 75, and its proof, rendered, Lemma 4.2, p. 54, text | claimed agnostic PAC learnability by ERM: the failure probability is bounded at each `m`, no `m_H(ε, δ)`, reworded in the header and map row (b3); docstring's `3 ⇒ 2` corrected to `6 ⇒ 2`; class indexed by `nat` now named; remainder (b4) added |
