@@ -12,8 +12,10 @@
     Original, following Jacobs, *Categorical Logic and Type Theory*
     (Elsevier, 1999), Definition 4.4.2 (iii) (p. 257): "A regular
     category is a category which has finite limits and stable images";
-    Theorem 4.4.4 (p. 258), (i) ⇔ (iii), for Beck-Chevalley and
-    Frobenius; and Example 4.4.3 (p. 258), images in sets. Finite
+    Theorem 4.4.4 (p. 258), (i) ⇒ (iii) for Beck-Chevalley and
+    Frobenius, and the stability step of (iii) ⇒ (i) (p. 259), whose
+    images the book builds from the left adjoints where here they are
+    a hypothesis; and Example 4.4.3 (p. 258), images in sets. Finite
     limits are taken as a terminal object and pullbacks.
 
     Contents:

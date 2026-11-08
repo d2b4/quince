@@ -15,7 +15,10 @@
     mono (as in Observation 4.4.1)", and the bijective correspondence
     [∐_u(m) ≤ n] over [m ≤ u^*(n)]: "if m ≤ u^*(n), then u ∘ m factors
     through n and thus ∐_u(m), being the least mono for which this
-    holds, satisfies ∐_u(m) ≤ n".
+    holds, satisfies ∐_u(m) ≤ n". Composition with a monic is shown to
+    be [∃] only given chosen images ([sub_exists_monic]): Observation
+    4.4.1 (pp. 256-257), the adjunction along monics without images
+    and its Beck-Chevalley and Frobenius, is not proved here.
 
     Contents:
     1. Quantification along a morphism

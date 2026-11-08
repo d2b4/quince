@@ -12,11 +12,14 @@
 
     Translated from UniMath CategoryTheory.Subobjects
     ([Subobjectscategory_ob], [monorel], [isrefl_monorel],
-    [istrans_monorel], [make_z_iso_in_Subobjectscategory]), by Tomi
-    Pannila and Anders Mörtberg, into the Coq-HoTT foundation; the
-    relation is the factorisation itself rather than its truncation,
-    and the subobjects are kept as a preorder of monics rather than
-    quotiented to a set. The pullback interface and the meets are
+    [istrans_monorel]), by Tomi Pannila and Anders Mörtberg, into the
+    Coq-HoTT foundation; the relation is the factorisation itself
+    rather than its truncation, and the subobjects are kept as a
+    preorder of monics rather than quotiented to a set. [sub_equiv_iso]
+    runs opposite to [make_z_iso_in_Subobjectscategory], which makes
+    an isomorphism of subobjects from an isomorphism of domains
+    commuting with the monics; here two morphisms of the preorder give
+    that isomorphism of domains. The pullback interface and the meets are
     original, following Jacobs, *Categorical Logic and Type Theory*
     (Elsevier, 1999), section 1.3, "Monos and subobjects" (p. 43): the
     preorder [⊑] of monos over [I], [m ⊑ n] when [n ∘ f = m] for a

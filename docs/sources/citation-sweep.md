@@ -44,8 +44,8 @@ none overstated, but one cited the wrong page and one the wrong section.
 | Verdict | Files |
 | --- | --- |
 | matches | 590 |
-| differs, says so | 280 |
-| overstated, reworded | 128 |
+| differs, says so | 284 |
+| overstated, reworded | 130 |
 | wrong result or page | 88 |
 | source unread | 6 |
 
@@ -731,6 +731,8 @@ recurrences", MIT, 1996-10-09 (batch 54):
 - Abramsky and Tzevelekos, arXiv 1102.1313v1, Exercise 76, p. 55: `C` has exponentials iff there is a bijection `C(C × A, B) ≅ C(C, B^A)` natural in `C`; section 7, the cartesian closed row.
 - The same, Exercise 90, p. 63: `λx. xx` and `λf.(λx. f(xx))(λx. f(xx))` cannot be typed; section 19, Proofs as morphisms (a).
 - The same, p. 69: `t[t₁/x₁, ..., tₖ/xₖ] = t[t₁/x₁] ... [tₖ/xₖ]`; section 19, Proofs as morphisms (a).
+- Jacobs, *Categorical Logic and Type Theory* (1999), Examples 1.8.3 (iii), p. 81: a finite-limit-preserving functor induces morphisms of codomain and subobject fibrations preserving fibred finite limits; section 19, Subobjects and regular logic (a).
+- The same, p. 184: for conditional equations in a model `⋀ Eq(M_i, M'_i)` is isomorphic to the single equaliser of the two tupled context morphisms; section 19, Subobjects and regular logic (a).
 
 ## Files
 
@@ -1828,3 +1830,9 @@ recurrences", MIT, 1996-10-09 (batch 54):
 | `theories/Logic/ProductTermModel.v` | differs, says so | the same, Definition 102, Propositions 103-105, pp. 71-72, text | `⊤` as the terminal object for the paper's extra `1`, named |
 | `theories/Logic/ProductComplete.v` | differs, says so | the same, p. 72, text | the header now says the paper's equivalence is read in the term model and the theorems quantify over every category; the term-model statement is the new absent row Proofs as morphisms (d2b) |
 | `theories/Logic/ProductHeyting.v` | differs, says so | the same, the example after Definition 78, p. 55, text | Heyting algebras for the paper's Boolean algebras, named |
+| `theories/Logic/Subobject.v` | overstated, reworded | UniMath at `5ed6c6b7`, `CategoryTheory/Subobjects.v`, lines 57-106, 179-200; Jacobs, *Categorical Logic and Type Theory* (1999), pp. 43, 184, rendered, 2026-11-08 | header credited `make_z_iso_in_Subobjectscategory`, which goes from an isomorphism of domains to one of subobjects; `sub_equiv_iso` goes the other way, now said; new absent row Subobjects and regular logic (a2) |
+| `theories/Logic/SubobjectPullback.v` | differs, says so | UniMath as above, lines 86, 300-314; Jacobs pp. 43, 81, rendered | quoted exactly; preorder for the quotient, named |
+| `theories/Logic/SubobjectImage.v` | differs, says so | Jacobs, Definition 4.4.2 (i), p. 257, Example 4.4.3, p. 258, rendered | quoted exactly; images chosen, added to the header |
+| `theories/Logic/SubobjectExists.v` | differs, says so | the same, Observation 4.4.1, p. 256, Theorem 4.4.4, proof of (i) ⇒ (iii), pp. 258-259, rendered | quoted exactly; the monic case needs images here; Observation 4.4.1 without images is the new absent row (b1b) |
+| `theories/Logic/SubobjectStable.v` | differs, says so | the same, Definition 4.4.2 (ii), p. 257, Theorem 4.4.4's proof, pp. 258-259, rendered | quoted exactly; chosen pullbacks and the direct Frobenius, named |
+| `theories/Logic/RegularCategory.v` | overstated, reworded | the same, Definition 4.4.2 (iii), p. 257, Theorem 4.4.4 and proof, pp. 258-259, rendered | header cited (i) ⇔ (iii); the file has (i) ⇒ (iii) and the stability step of (iii) ⇒ (i), with images a hypothesis, and the book builds them from the adjoints; the rest is the new absent row (b2a2) |

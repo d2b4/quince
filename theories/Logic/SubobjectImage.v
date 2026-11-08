@@ -14,7 +14,8 @@
     (Elsevier, 1999), Definition 4.4.2 (i) (p. 257): "every morphism
     u: I → J factors as ... where m(u) is the least mono through which
     u factors"; and Example 4.4.3 (p. 258): in sets the image is
-    [{j ∈ J | ∃i ∈ I. u(i) = j}].
+    [{j ∈ J | ∃i ∈ I. u(i) = j}]. Images are chosen: [Images] gives
+    one for every morphism, where the book asks that each has one.
 
     Contents:
     1. Factoring through a subobject

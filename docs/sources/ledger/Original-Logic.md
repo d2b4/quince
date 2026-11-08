@@ -56,9 +56,9 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Logic/ProductComplete.v` | original; after the same, p. 72 [27] |
 | `theories/Logic/ProductHeyting.v` | original; after the same, the example after Definition 78, p. 55 [28] |
 | `theories/Logic/SubobjectImage.v` | original over `Logic/Subobject`; after Jacobs, *Categorical Logic and Type Theory* (Elsevier, 1999), Definition 4.4.2 (i) and Example 4.4.3, pp. 257-258 [29] |
-| `theories/Logic/SubobjectExists.v` | original over `Logic/SubobjectImage` and `SubobjectPullback`; after the same, Theorem 4.4.4, proof of (i) ⇒ (iii), and Observation 4.4.1, pp. 256-259 [29] |
-| `theories/Logic/SubobjectStable.v` | original over `Logic/SubobjectExists`; after Jacobs, *Categorical Logic and Type Theory* (Elsevier, 1999), Definition 4.4.2 (ii) and Theorem 4.4.4, proofs of (i) ⇒ (iii) and (iii) ⇒ (i), pp. 257-259 [30] |
-| `theories/Logic/RegularCategory.v` | original over `Logic/SubobjectStable`; after the same, Definition 4.4.2 (iii), Example 4.4.3 and Theorem 4.4.4, pp. 257-258 [30] |
+| `theories/Logic/SubobjectExists.v` | original over `Logic/SubobjectImage` and `SubobjectPullback`; after the same, Theorem 4.4.4, proof of (i) ⇒ (iii), and Observation 4.4.1 for the monic case given images, pp. 256-259 [29] |
+| `theories/Logic/SubobjectStable.v` | original over `Logic/SubobjectExists`; after Jacobs, *Categorical Logic and Type Theory* (Elsevier, 1999), Definition 4.4.2 (ii) and Theorem 4.4.4, the proof of (i) ⇒ (iii) and the stability step of (iii) ⇒ (i), pp. 257-259 [30] |
+| `theories/Logic/RegularCategory.v` | original over `Logic/SubobjectStable`; after the same, Definition 4.4.2 (iii), Example 4.4.3 and Theorem 4.4.4, (i) ⇒ (iii) and the stability step of (iii) ⇒ (i), pp. 257-259 [30] |
 | `theories/Logic/RegularImage.v` | original over `Logic/RegularEpi` and `RegularCategory`; after Jacobs, *Categorical Logic and Type Theory* (Elsevier, 1999), Definition 4.4.2, p. 257, with the factorisation of UniMath `RegularAndExact.RegularCategory` at `5ed6c6b` as input [31] |
 | `theories/Logic/RegularSyntax.v` | original over `Logic/Syntax`; after Butz, "Regular categories and regular logic" (BRICS LS-98-2, October 1998), section 3, (T1)-(F4), p. 12 [32] |
 | `theories/Logic/RegularCalculus.v` | original over `Logic/RegularSyntax`; after the same, section 4, rules 1.1-3.5, pp. 19-20 [32]; the rule `rd_frob` after Jacobs, *Categorical Logic and Type Theory* (Elsevier, 1999), Fig. 4.1, p. 225, and p. 195 [35] |
