@@ -43,9 +43,9 @@ none overstated, but one cited the wrong page and one the wrong section.
 
 | Verdict | Files |
 | --- | --- |
-| matches | 577 |
-| differs, says so | 253 |
-| overstated, reworded | 120 |
+| matches | 582 |
+| differs, says so | 259 |
+| overstated, reworded | 121 |
 | wrong result or page | 86 |
 | source unread | 6 |
 
@@ -708,6 +708,16 @@ Lehman, Leighton and Meyer, *Mathematics for Computer Science*, revised
 - section 22.3.2, p. 1006: for a root `r` of the characteristic equation
   of multiplicity `k`, `rⁿ, n rⁿ, ..., n^(k-1) rⁿ` are solutions;
   section 18, Recurrences (b).
+
+Leighton, "Notes on better master theorems for divide-and-conquer
+recurrences", MIT, 1996-10-09 (batch 54):
+
+- p. 2, Remark: if `\|g'(x)\|` is bounded by a polynomial in `x`, `g`
+  meets the polynomial-growth condition, so `x^α log^β x` does for any
+  real `α`, `β`; section 18, Recurrences (c2).
+- p. 2, Examples: five recurrences with their `p` and solutions, among
+  them `T(x) = T(x/2) + Θ(log x)` with `p = 0` and `T = Θ(log² x)`;
+  section 18, Recurrences (c3).
 
 ## Files
 
@@ -1755,3 +1765,15 @@ Lehman, Leighton and Meyer, *Mathematics for Computer Science*, revised
 | `theories/Complexity/MasterCase1.v` | differs, says so | the same, case 1, p. 1015, rendered, and p. 1013, text, 2026-11-07 | `g ≥ 0`, `T 0 > 0` and the floor named; p. 1013 sets the zero boundary case aside, as the header says |
 | `theories/Complexity/MasterCase2.v` | differs, says so | the same, case 2, p. 1015, rendered 2026-11-07 | for a natural `k` where the book's `k ≥ 0` is real, with `g ≥ 0`, `T 0 ≥ 0` and the floor named; the real case is absent row (a3c) |
 | `theories/Complexity/LinearRecurrence.v` | matches | Lehman, Leighton and Meyer, *Mathematics for Computer Science*, revised 2018-06-06, Theorem 22.3.1, p. 1004, and section 22.3.2, p. 1006, text, 2026-11-07 | over any commutative ring, with the indices named; `rⁿ` a solution for any root, where the book asks a nonrepeated one. Repeated roots are a candidate |
+| `theories/Complexity/AkraBazziExponent.v` | matches | Leighton, "Notes on better master theorems for divide-and-conquer recurrences", MIT, 1996-10-09, Theorem 1, p. 2, text, 2026-11-07 | the notes take "the unique real number `p`" without proof; the file proves it exists and is unique, under conditions 3-5, as the header says |
+| `theories/Complexity/LeightonLemma.v` | differs, says so | the same, Lemma 1 and its proof, p. 3, and the polynomial-growth condition, p. 2, text | integrability a hypothesis, named; the notes' bound for `c₃` has `c₂` where `c₁` is meant, as the header says |
+| `theories/Complexity/AkraBazzi.v` | differs, says so | the same, Theorem 1, p. 2, and its proof, pp. 3-4, text | the bound, the integral and the induction's levels, with integrability a hypothesis, named; Theorem 1 itself is `AkraBazziTheorem1` |
+| `theories/Complexity/AkraBazziTheorem1.v` | differs, says so | the same, Equation 1 and Theorem 1, p. 2, text | the bounds for every real `x ≥ 1`, with integrability a hypothesis and `Θ(1)` as two constants, named |
+| `theories/Complexity/LeightonLemma2.v` | differs, says so | the same, Lemma 2, p. 6, rendered 2026-11-07 | on any window `[y, x]` inside `[β x, β' x]` where the notes take `y = bᵢ x + hᵢ(x)`, with integrability a hypothesis, named |
+| `theories/Complexity/AkraBazziPerturbedSteps.v` | matches | the same, proof of Theorem 2, pp. 6-7, rendered p. 6, text p. 7 | the induction's steps, cited as such; the departures are `AkraBazziPerturbed`'s |
+| `theories/Complexity/AkraBazziPerturbed.v` | differs, says so | the same, Equation 2 and conditions 1-4, p. 5, text, Lemma 2 and Theorem 2, p. 6, rendered, and the proof, p. 7, text | `φ` any function meeting corrected 4(a) and 4(b), the start `x₁`, the window for the bound on `hᵢ`, all named; the bounds for every real `x ≥ x₁` |
+| `theories/Complexity/AkraBazziCorrection.v` | differs, says so | the same, conditions 2 and 4(a)-(d) and footnote 2, p. 5, text | `log` as `ln` and the corrected 4(a), 4(b), named; footnote 2 is quoted as printed |
+| `theories/Complexity/AkraBazziTheorem2.v` | overstated, reworded | the same, Equation 2 and conditions 1-3, p. 5, text, and Theorem 2, p. 6, rendered 2026-11-07 | the notes' `T(x) = Θ(...)` is over real `x`; `leighton_theorem2` gives it along the naturals. Ledger note 92 said so, but map row (c4b2) called it "Theorem 2 as stated" and the header's citation did not name it. Both now do; the real form is absent row (c4b3) |
+| `theories/Complexity/AkraBazziNatSteps.v` | matches | none | cites no work |
+| `theories/Complexity/AkraBazziNat.v` | matches | the same, p. 6, rendered 2026-11-07 | `hᵢ(x) = ⌈bᵢ x⌉ - bᵢ x` with `\|hᵢ(x)\| < 1`, as quoted; the theorem over the naturals and the floor are original, as the header says |
+| `theories/Analysis/NatRound.v` | matches | none | cites no work |

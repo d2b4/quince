@@ -34,7 +34,8 @@
     only; the integrability of [g(u) / u^(p+1)] on each [[1, x]] is a
     hypothesis, as in [Complexity/AkraBazzi]; and "[Θ(1)] on [[1, x₀]]"
     is the pair of constants [0 < m₀ ≤ T x ≤ M₀]. Indices run over
-    [0, ..., k-1].
+    [0, ..., k-1]. The notes' conclusion is [Θ] over every real
+    [x ≥ 1]; [leighton_theorem2] gives it along the naturals only.
 
     Contents:
     1. [T] bounded on a compact
