@@ -19,9 +19,10 @@
 
     Original; Shalev-Shwartz and Ben-David, *Understanding Machine
     Learning* (2014), authors' online copy, section 26.1: the definition
-    of [Rep_D(F, S)] (p. 376) and the proof of Theorem 26.5 (p. 378),
-    which applies Lemma 26.4 (McDiarmid) with constant [2c/m] to the
-    representativeness, as docs/hints/20-learning.md records it.
+    (26.1) of [Rep_D(F, S)] (p. 375) and the proof of Theorem 26.5
+    (p. 379), which applies Lemma 26.4 (McDiarmid, p. 378) with constant
+    [2c/m] to the representativeness; for losses in [[0, 1]] the
+    constant here is [1/m].
 
     Contents:
     1. The representativeness of a sequence

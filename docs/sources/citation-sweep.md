@@ -43,11 +43,11 @@ none overstated, but one cited the wrong page and one the wrong section.
 
 | Verdict | Files |
 | --- | --- |
-| matches | 630 |
-| differs, says so | 422 |
+| matches | 631 |
+| differs, says so | 430 |
 | overstated, reworded | 140 |
-| wrong result or page | 99 |
-| source unread | 6 |
+| wrong result or page | 100 |
+| source unread | 7 |
 
 ## Timing
 
@@ -818,6 +818,9 @@ recurrences", MIT, 1996-10-09 (batch 54):
 - The same, Remark 6.3, p. 73: for other learning tasks, learnability without uniform convergence, and learners other than ERM; section 20, VC dimension (b3).
 - The same, Lemma 26.7, p. 380: the convex hull of a set of vectors has its Rademacher complexity; section 20, Rademacher complexity (b).
 - The same, Lemma 26.9, p. 381: contraction, `R(φ ∘ A) ≤ ρ R(A)` for `ρ`-Lipschitz coordinates; section 20, Rademacher complexity (b).
+- Shalev-Shwartz and Ben-David, *Understanding Machine Learning* (2014), authors' online copy (archived snapshot of 2015-09-21), Theorem 26.3, pp. 377-378: ERM in expectation, `E [L_D(ERM(S)) - L_S(ERM(S))] ≤ 2 E R(ℓ ∘ H ∘ S)`, and against `h*`; section 20, Rademacher complexity (a2b).
+- The same, Lemma 26.6, p. 379: `R({c a + a₀}) ≤ \|c\| R(A)`; section 20, Rademacher complexity (b).
+- Lattimore and Szepesvári, *Bandit Algorithms* (2020), authors' free online edition, Lemma 5.4 (a), (c), p. 78: a `σ`-subgaussian variable has mean zero and variance at most `σ²`; sums of independent ones; section 20, Online learning and bandits (b1).
 
 ## Files
 
@@ -2120,3 +2123,14 @@ recurrences", MIT, 1996-10-09 (batch 54):
 | `theories/Learning/GhostSignAverage.v` | differs, says so | the same, p. 77, rendered | the sign average of the proof, with `φ`, named; locator narrowed; no remainder |
 | `theories/Learning/GrowthDeviation.v` | differs, says so | the same, Theorem 6.11, p. 75, proof, pp. 76-77, rendered | Massart's constant against the book's, named; header's signed term reordered to the statement's; remainder in (b4) |
 | `theories/Learning/GrowthUniform.v` | overstated, reworded | the same, Theorem 6.7, p. 72, rendered, section 6.5, p. 73, text, Theorem 6.11, p. 75, and its proof, rendered, Lemma 4.2, p. 54, text | claimed agnostic PAC learnability by ERM: the failure probability is bounded at each `m`, no `m_H(ε, δ)`, reworded in the header and map row (b3); docstring's `3 ⇒ 2` corrected to `6 ⇒ 2`; class indexed by `nat` now named; remainder (b4) added |
+| `theories/Learning/Representativeness.v` | wrong result or page | Shalev-Shwartz and Ben-David, *Understanding Machine Learning* (2014), authors' online copy (archived snapshot of 2015-09-21), section 26.1, (26.1), p. 375, Theorem 26.5, Lemma 26.4, p. 378, proof, p. 379, rendered, 2026-11-08 | the definition was cited to p. 376 and the proof of Theorem 26.5 to p. 378, from the hint's record: corrected to p. 375 and p. 379, read here; the zero term and `1/m` for losses in `[0, 1]`, named; no remainder |
+| `theories/Learning/RepresentativenessGhost.v` | differs, says so | the same, Lemma 26.2 and its proof, pp. 376-377, (26.6), (26.9), rendered | the first steps, with `max (0, ·)`, named; the term's order now named; no remainder; the hint's record is replaced by the reading |
+| `theories/Learning/Rademacher.v` | differs, says so | the same, (26.4)-(26.5), Lemma 26.2, Theorem 26.5, p. 378, its proof, p. 379, rendered | the class with a zero hypothesis, losses in `[0, 1]`, the first bound of Theorem 26.5 at `c = 1` with McDiarmid's constant `1/m`, named; remainder (a2c) added |
+| `theories/Probability/SubGaussian.v` | source unread | Lattimore and Szepesvári, Lemma 5.4 (b), p. 78, rendered; Vershynin, *High-Dimensional Probability*, first edition (2018), section 2.5, Proposition 2.5.2, p. 24, text; Boucheron, Lugosi and Massart, section 2.3, Lemma 2.2, closed | `subgaussian_scal` matches Lemma 5.4 (b); the tails and Hoeffding's lemma are cited to the closed book, joining the backlog line of 2026-11-08 that asks for it; section 2.5 has the equivalences with unnamed constants, not the variance proxy |
+| `theories/Learning/ExploreCommit.v` | differs, says so | Lattimore and Szepesvári, *Bandit Algorithms* (2020), authors' free online edition, Algorithm 1, proof of Theorem 6.1, p. 92, Lemma 5.4, Corollary 5.5, p. 78, rendered, 2026-11-08 | one independent reward sequence read by the schedule, any schedule of the first `m (k + 1)` rounds, named; no remainder |
+| `theories/Learning/ExploreCommitRegret.v` | differs, says so | the same, Algorithm 1, Theorem 6.1, (6.1), (6.2), p. 92, rendered | pseudo-regret, with Lemma 4.5 in `ETCDecomposition`, the schedule and any measurable argmax, named; no remainder |
+| `theories/Learning/MeasurableArgmax.v` | matches | none | cites no work |
+| `theories/Learning/UCB.v` | differs, says so | the same, Algorithm 3 and (7.2), p. 103, rendered; proof of Theorem 7.1, pp. 105-106, p. 105 rendered, p. 106 text | an unplayed arm first where the book has index `∞`, ties by `fin_argmax`, named; no remainder |
+| `theories/Learning/UCBCounts.v` | differs, says so | the same, Algorithm 3, p. 103, p. 105, rendered | measurability of the counts, which the book assumes, named; no remainder |
+| `theories/Learning/UCBTails.v` | differs, says so | the same, Theorem 7.1 and its proof, (7.5)-(7.9), pp. 105-107, p. 107 rendered, Corollary 5.5, p. 78, rendered | `ε` for `c Δ_i`, the arms not assumed independent of each other, named; no remainder |
+| `theories/Learning/UCBRegret.v` | differs, says so | the same, Theorem 7.1, p. 105, end of its proof, pp. 107-108, rendered | pseudo-regret, with Lemma 4.5 in `UCBDecomposition`, named; `n ≥ 2` against the book's any horizon, now named; no remainder |

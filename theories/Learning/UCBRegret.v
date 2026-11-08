@@ -1,6 +1,7 @@
 (** The pseudo-regret of UCB on a stochastic bandit with [k + 1]
     arms, each arm's rewards independent and [1]-sub-Gaussian about its
-    mean [μ_i], and [Δ_i = μ_* - μ_i]: with [δ = 1/n²] and [n ≥ 2],
+    mean [μ_i], and [Δ_i = μ_* - μ_i]: with [δ = 1/n²] and [n ≥ 2] (the
+    book takes any horizon),
     [Σ_i Δ_i E T_i(n) ≤ 3 Σ_i Δ_i + Σ_{i : Δ_i > 0} 16 ln n / Δ_i].
 
     Original, following Lattimore and Szepesvári, Bandit Algorithms

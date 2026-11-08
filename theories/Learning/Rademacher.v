@@ -26,8 +26,8 @@
 
     Original; Shalev-Shwartz and Ben-David, *Understanding Machine
     Learning* (2014), authors' online copy, section 26.1: (26.4)-(26.5)
-    (p. 376), Lemma 26.2 (pp. 376-377) and Theorem 26.5 (p. 378), as
-    docs/hints/20-learning.md records them. The book states Theorem 26.5
+    (p. 376), Lemma 26.2 (pp. 376-377) and Theorem 26.5 (p. 378) and its
+    proof (p. 379). The book states Theorem 26.5
     with the term [c √(2 ln (2/δ) / m)], from McDiarmid with constant
     [2c/m]; for losses in [[0, 1]] the constant [1/m] of
     [rep_bounded_difference] gives a smaller term here.

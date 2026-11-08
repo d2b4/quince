@@ -11,7 +11,8 @@
 
     Original; Shalev-Shwartz and Ben-David, *Understanding Machine
     Learning* (2014), authors' online copy, section 26.1: the proof of
-    Lemma 26.2 (pp. 376-377), as docs/hints/20-learning.md records it.
+    Lemma 26.2 (pp. 376-377), (26.6) and (26.9); the difference is
+    written the other way round from the book's, as in GhostSigns.
 
     Contents:
     1. Symmetrisation
