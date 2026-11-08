@@ -16,7 +16,8 @@
     and so [i = y]. The source verifies [φ'(x̄, ȳ, k̄)] in ℕ and derives
     it by Σ₁-completeness instead; constructively Q reaches ℕ only
     through the Gödel–Gentzen translation, so the tail, which is not
-    positive, is derived from the [Δ₁] decisions here. Two witnesses
+    positive, is derived from the [Δ₁] decisions here. The source's
+    [ψ] is only [Δ₁]; positivity is added for that soundness. Two witnesses
     [φ'(x̄, ȳ, k̄)] and [φ'(x̄, y', k')] are compared by the totality of
     [≤] against the numeral [y + k] ([qd_rosser_capture]).
 

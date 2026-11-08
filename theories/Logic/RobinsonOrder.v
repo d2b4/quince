@@ -9,8 +9,8 @@
     Original, following Kirst and Peters, "Gödel's theorem without
     tears: essential incompleteness in synthetic computability", CSL
     2023, LIPIcs 252, proof of Fact 34, pp. 30:12-30:13, which uses
-    that Q derives [y ⊕ k ≤ y' ⊕ k'] or [y' ⊕ k' ≤ y ⊕ k] and leaves
-    the derivation to the reader.
+    that Q derives [ȳ ⊕ k̄ ≤ y' ⊕ k'] or [y' ⊕ k' ≤ ȳ ⊕ k̄], against
+    numerals [ȳ] and [k̄], and gives no derivation.
 
     Contents:
     1. The order formula

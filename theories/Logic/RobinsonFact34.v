@@ -114,7 +114,8 @@ Section Fact34.
 
   (** * 2. Fact 34 *)
 
-  (** Fact 34: [EPFµ] implies [CTQ]. *)
+  (** Fact 34, with [CTQ] lacking the paper's [Σ₁] condition: [EPFµ]
+      implies [CTQ]. *)
   Theorem ctq_of_epf_mu (e : EPF_mu) : CTQ.
   Proof.
     intros f hf. pose proof (e f hf) as hg. strip_truncations. destruct hg as [g hg].

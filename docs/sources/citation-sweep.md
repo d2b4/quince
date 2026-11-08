@@ -43,8 +43,8 @@ none overstated, but one cited the wrong page and one the wrong section.
 
 | Verdict | Files |
 | --- | --- |
-| matches | 627 |
-| differs, says so | 402 |
+| matches | 628 |
+| differs, says so | 404 |
 | overstated, reworded | 139 |
 | wrong result or page | 96 |
 | source unread | 6 |
@@ -807,6 +807,7 @@ recurrences", MIT, 1996-10-09 (batch 54):
 - The same, p. 35:18 and note 17: without spare registers the empty predicate is not MM-recognisable, since a machine on large register values runs off its last instruction; section 19, Incompleteness and ordinal analysis (e4e3).
 - The same, Corollary 6.4, p. 35:19: Halt reduces to FRACTRAN; section 19, Incompleteness and ordinal analysis (e4e4b).
 - The same, Corollary 10.6, p. 35:26: µ-rec reduces to MM, the halting problem of µ-recursive algorithms to that of Minsky machines; section 19, Incompleteness and ordinal analysis (e4f7).
+- Kirst and Peters, CSL 2023, LIPIcs 252, p. 30:13, after Fact 34: the authors expect that `CTQ` implies `EPFµ`, by the proof of Fact 25 done for µ-recursive functions, stated as an expectation and not proved; section 19, Incompleteness and ordinal analysis (e5c).
 
 ## Files
 
@@ -2082,3 +2083,6 @@ recurrences", MIT, 1996-10-09 (batch 54):
 | `theories/Logic/MuCompileMin.v` | matches | the same, Definition 10.3 and Theorem 10.4, p. 35:26, rendered | "defers the compiler" reworded |
 | `theories/Logic/MuCompiler.v` | differs, says so | the same, Theorems 10.4 and 10.5, p. 35:26, rendered | Theorem 10.5's `P` has registers in `F_(k+1+n)`, here register indices are unbounded; docstring and ledger now say so as the header did. No remainder row: `mm_regs_bound` gives the bound for any machine |
 | `theories/Logic/MuGraph.v` | matches | the same, Theorem 10.5, p. 35:26, rendered | cites Theorem 10.5 for halting only and marks the graph as written here |
+| `theories/Logic/RobinsonOrder.v` | matches | Kirst and Peters, CSL 2023, LIPIcs 252, proof of Fact 34, p. 30:13, rendered 2026-11-08 | the paper's `ȳ ⊕ k̄` is against numerals, as `qd_fle_total` is; the header had dropped the overbars, restored |
+| `theories/Logic/RobinsonRosser.v` | differs, says so | the same, Fact 34 and proof, pp. 30:12-30:13, rendered | `φ'` and `φ` as the paper's; `ψ` positive added, not in the paper, now named in the header and note 104; the tail derived from `Δ₁` decisions, named already |
+| `theories/Logic/RobinsonFact34.v` | differs, says so | the same, Fact 34 and proof, pp. 30:12-30:13, rendered; Theorems 29, 30, p. 30:11, text | `CTQ` has no `Σ₁` condition, named in the header and now in the docstring and ledger row; remainder (e5d) added |
