@@ -16,8 +16,11 @@
 
     Original, following Soudry, Hoffer, Nacson, Gunasekar and Srebro,
     "The implicit bias of gradient descent on separable data", JMLR 19
-    (2018), arXiv 1710.10345v7: Lemma 1, Theorem 3 (p. 4), Theorem 9
-    (p. 15), Assumption 3, at the logistic loss.
+    (2018), arXiv 1710.10345v7: Lemma 1 (p. 3), Theorem 3 (p. 4),
+    Theorem 9 (p. 15) with its genericity as hypotheses, and Assumption 3
+    (p. 3), at the logistic loss, for step [1/L] with
+    [L ≥ β Σᵢ ‖xᵢ‖²] (the paper allows [η < 2 β⁻¹ σ_max⁻²(X)]), under
+    [ExcludedMiddle]; Theorem 3 also uses [HasTrChoice 0 nat].
 
     Contents:
     1. The logistic loss meets the hypotheses

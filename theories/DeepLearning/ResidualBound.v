@@ -36,7 +36,8 @@
     form, and Appendix C.2's closing step, eqs. 69 and 73-76 (pp.
     28-29), with Lemma 14's eq. 74 taken as a hypothesis; there for any step [η < 2 β⁻¹ σ_max⁻²(X)] and residual
     [w(t) - ŵ log t - w̃], here for step [1/L] and the index shifted by
-    one so that [ln] is taken at [t + 1 ≥ 1].
+    one so that [ln] is taken at [t + 1 ≥ 1]. Gradient descent's part
+    is under [ExcludedMiddle].
 
     Contents:
     1. A residual with summable increments

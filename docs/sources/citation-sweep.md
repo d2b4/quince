@@ -43,8 +43,8 @@ none overstated, but one cited the wrong page and one the wrong section.
 
 | Verdict | Files |
 | --- | --- |
-| matches | 633 |
-| differs, says so | 458 |
+| matches | 635 |
+| differs, says so | 471 |
 | overstated, reworded | 141 |
 | wrong result or page | 105 |
 | source unread | 7 |
@@ -837,6 +837,9 @@ recurrences", MIT, 1996-10-09 (batch 54):
 - Golowich, Rakhlin and Shamir, arXiv 1712.06541v5, eq. (8), p. 6: the plain peeling inequality, whose factor `2` gives `2^d`; section 21, Generalisation of norm-bounded networks (b2b).
 - The same, Remark 1, p. 8: Theorem 1's argument for vector-valued networks composed with a Lipschitz loss, by a variant of Lemma 1, details omitted; section 21, Generalisation of norm-bounded networks (b3).
 - Telgarsky, arXiv 1602.04485v2, Lemma 3.10, p. 9: `σ(2σ(z) - 4σ(z - 1/2))`, `min{σ(2z), σ(2 - 2z)}` and `4z(1 - z)` are `(1, [0, 1])`-triangle; section 21, Depth separation (d).
+- Soudry, Hoffer, Nacson, Gunasekar and Srebro, JMLR 19 (2018), arXiv 1710.10345v7, footnote 1, p. 2: the loss need only be monotone decreasing and bounded below, a shift by its limit giving Assumption 2; section 21, Implicit bias (c1).
+- The same, footnote 2, p. 3: the exponential loss has no global smoothness parameter, but with `η < 1/L(w(0))` the iterates keep bounded local smoothness; section 21, Implicit bias (c1).
+- The same, eq. (6), p. 4: the KKT conditions, `ŵ = Σ αₙ xₙ` with `αₙ ≥ 0` on the support vectors and `0` elsewhere; section 21, Implicit bias (b1).
 
 ## Files
 
@@ -2186,3 +2189,18 @@ recurrences", MIT, 1996-10-09 (batch 54):
 | `theories/DeepLearning/FrobeniusLayer.v` | differs, says so | the same, Lemma 1, p. 6, rendered | bounded inhabited `V`, named; no remainder |
 | `theories/DeepLearning/FrobeniusPeel.v` | differs, says so | the same, Lemma 1, p. 6, proof, pp. 6-7, rendered | bounded inhabited `V` and the supremum over `‖u‖ ≤ B` named; proof now read rendered; no remainder |
 | `theories/DeepLearning/FrobeniusNetwork.v` | differs, says so | the same, Theorem 1, p. 7, proof, pp. 7-8, rendered | fixed widths and `2^k` for `2^d` were named; one activation, `ExcludedMiddle` and the second inequality now named; remainder (b3b) added |
+| `theories/DeepLearning/LogisticSeparable.v` | matches | Soudry, Hoffer, Nacson, Gunasekar and Srebro, JMLR 19 (2018), arXiv 1710.10345v7, eq. (1), Assumptions 1 and 2, p. 2, logistic loss, p. 3, rendered, 2026-11-08 | the statements are as cited; no remainder |
+| `theories/DeepLearning/LogisticSmooth.v` | differs, says so | the same, Assumption 2, p. 2, the smoothness note, p. 3, rendered | Assumption 2 instance; `β Σ ‖xᵢ‖²` against the paper's `β σ²_max(X)` and `ExcludedMiddle` now named; remainder (c4) |
+| `theories/DeepLearning/LogisticTail.v` | differs, says so | the same, Lemma 1, Definition 2, Assumption 3, p. 3, Theorem 3, p. 4, Theorem 9, p. 15, rendered | locator of Lemma 1 added; step `1/L`, genericity as hypotheses, `ExcludedMiddle` and `HasTrChoice 0 nat` now named; remainders (c4), (c5) |
+| `theories/Optimization/GradientDescent.v` | differs, says so | Garrigos and Gower, arXiv 2301.11235v3, Theorem 3.4, pp. 14-15, rendered p. 14, text p. 15; Nesterov (2018), closed | step `1/L` against any `γ ≤ 1/L`, any point `xs` against a minimiser, and `ExcludedMiddle` named; version added; Nesterov named as not read, backlog line added; remainder (a2) added |
+| `theories/DeepLearning/MaxMargin.v` | differs, says so | Soudry, Hoffer, Nacson, Gunasekar and Srebro, JMLR 19 (2018), arXiv 1710.10345v7, eq. (4), Theorem 3, p. 4, rendered | the paper's problem taken as given, existence added here; `ExcludedMiddle` and `HasTrChoice 0 nat` now named; no remainder |
+| `theories/DeepLearning/ImplicitBias.v` | differs, says so | the same, Theorem 3, p. 4, rendered | the limit from the residual bound, a step of Theorem 3, named; no remainder |
+| `theories/DeepLearning/ResidualBound.v` | differs, says so | the same, Theorem 9, p. 15, eqs. 30-36, pp. 17-18, text, eq. 41, p. 21, eqs. 69, 73-76, pp. 28-29, rendered or text | step `1/L` and the shifted index named; Lemma 11 and Lemma 14 as hypotheses named; `ExcludedMiddle` now named; remainder (c4) |
+| `theories/DeepLearning/LossRisk.v` | differs, says so | the same, eq. (1), Assumption 2, p. 2, eq. (2), p. 3, rendered | `β Σ ‖xᵢ‖²` against `β σ²_max(X)` and `ExcludedMiddle` now named; remainder (c4) |
+| `theories/DeepLearning/LossDescent.v` | differs, says so | the same, Assumption 2, p. 2, Lemma 1 and proof, p. 3, rendered | the paper's `limsup` route named; step `1/L` against `η < 2 β⁻¹ σ_max⁻²(X)` and `ExcludedMiddle` now named; remainder (c4) |
+| `theories/DeepLearning/TailBounds.v` | differs, says so | the same, eqs. 39-41, p. 21, rendered | the terms bounded point by point, named; no remainder |
+| `theories/DeepLearning/TailResidual.v` | differs, says so | the same, Definition 2, Assumption 3, p. 3, Theorem 9, p. 15, eqs. 39-41, p. 21, rendered | the identity for `ŵ` in place of `P₁`, genericity as hypotheses, named; step `1/L` and `ExcludedMiddle` now named; remainders (c4), (c5) |
+| `theories/Analysis/DiscreteGronwall.v` | differs, says so | the same, Lemma 15, p. 29, rendered, proof, pp. 42-43, p. 42 rendered, p. 43 text | sums from `0` and `φ(0)²` against the paper's `C₂`, `C₃`, named; no remainder |
+| `theories/Analysis/IteratedLog.v` | matches | the same, Lemma 16, change of variables, pp. 29-30, rendered | cites no statement, only the proof it serves; no remainder |
+| `theories/Analysis/IteratedLogSeries.v` | differs, says so | the same, Lemma 16's proof, pp. 29-30, rendered | by telescoping against the integral test, named; no remainder |
+| `theories/Analysis/IteratedLogTerm.v` | differs, says so | the same, Lemma 16 and eq. 77, pp. 29-30, rendered | by telescoping, `ν` from `0`, the sum from a threshold, named; no remainder |

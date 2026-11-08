@@ -11,9 +11,12 @@
     bounded below.
 
     Original; Garrigos and Gower, *Handbook of Convergence Theorems for
-    (Stochastic) Gradient Methods*, arXiv 2301.11235, Theorem 3.4, and
-    Nesterov, *Lectures on Convex Optimization* (2018), Theorem 2.1.14,
-    for the statements.
+    (Stochastic) Gradient Methods*, arXiv 2301.11235v3, Theorem 3.4,
+    pp. 14-15, for the rate: there any step [0 < γ ≤ 1/L] and [x*] a
+    minimiser of [f], here step [1/L] and any point [xs]. Nesterov,
+    *Lectures on Convex Optimization* (2018), Theorem 2.1.14, is
+    cited for the same result and was not read: the book is closed.
+    Under [ExcludedMiddle].
 
     Contents:
     1. The step and its iterates

@@ -17,7 +17,9 @@
     "The implicit bias of gradient descent on separable data", JMLR 19
     (2018), arXiv 1710.10345v7: eq. (1) and Assumption 2, p. 2
     (rendered), and eq. (2) and the gradient in Lemma 1's proof, p. 3
-    (rendered).
+    (rendered). The paper (p. 3) has the risk [β σ²_max(X)]-smooth, of
+    which [β Σᵢ ‖xᵢ‖²] is an upper bound; smoothness and [slope_below]
+    are under [ExcludedMiddle].
 
     Contents:
     1. The risk of a loss and its gradient

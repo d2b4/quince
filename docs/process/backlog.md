@@ -379,3 +379,7 @@ maintain status columns. Pitfalls met while proving are in
   or page; the books are closed and not in the library, so the batch 93 audit
   passed over them. Read the results and record edition and page, or cite a
   work that can be read.
+- 2026-11-08: `Optimization/GradientDescent`'s header and ledger note 9 cite
+  Nesterov, *Lectures on Convex Optimization* (2018), Theorem 2.1.14, as well as
+  Garrigos and Gower; the book is closed and not in the library. Read the
+  theorem, with edition and page, or drop the citation.

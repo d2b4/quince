@@ -14,7 +14,9 @@
     Original, following Soudry, Hoffer, Nacson, Gunasekar and Srebro,
     "The implicit bias of gradient descent on separable data", JMLR 19
     (2018), arXiv 1710.10345v7: Assumption 2, p. 2 (a [β]-smooth loss,
-    its derivative [β]-Lipschitz).
+    its derivative [β]-Lipschitz). The paper (p. 3) has the risk
+    [β σ²_max(X)]-smooth, of which [β Σᵢ ‖xᵢ‖²] is an upper bound; the
+    Lipschitz bound and the smooth risk are under [ExcludedMiddle].
 
     Contents:
     1. The derivative of the logistic function

@@ -26,7 +26,8 @@
     p. 21), whose terms are bounded here point by point with the exact
     identity [ŵ = (1/L) Σ_{i∈S} aᵢ xᵢ] in place of the projection [P₁]
     of A.5; the genericity that Lemma 12 gives for almost every dataset
-    is assumed.
+    is assumed. Step [1/L] and [ExcludedMiddle] as in DeepLearning
+    LossDescent.
 
     Layer: DeepLearning.
 

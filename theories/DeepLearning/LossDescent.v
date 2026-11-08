@@ -16,7 +16,9 @@
     Original, following Soudry, Hoffer, Nacson, Gunasekar and Srebro,
     "The implicit bias of gradient descent on separable data", JMLR 19
     (2018), arXiv 1710.10345v7: Assumption 2, p. 2 (rendered), and Lemma 1
-    with its proof, p. 3 (rendered).
+    with its proof, p. 3 (rendered). The paper allows any step
+    [η < 2 β⁻¹ σ_max⁻²(X)]; here [1/L] with [L ≥ β Σᵢ ‖xᵢ‖²], under
+    [ExcludedMiddle].
 
     Contents:
     1. Lemma 1

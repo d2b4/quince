@@ -15,7 +15,8 @@
     Original, following Soudry, Hoffer, Nacson, Gunasekar and Srebro,
     "The implicit bias of gradient descent on separable data", JMLR 19
     (2018), arXiv 1710.10345v7: the hard-margin SVM problem, eq. 4 in
-    Theorem 3, p. 4, which the paper takes as given.
+    Theorem 3, p. 4, which the paper takes as given. The existence is
+    under [ExcludedMiddle] and [HasTrChoice 0 nat].
 
     Layer: DeepLearning.
 

@@ -763,6 +763,9 @@ one section by these rules ([reviewing.md](reviewing.md)).
 
 ## Builds and make verify
 
+- A comment edit still rebuilds every dependent: after touching a widely imported file such as
+  `Optimization/GradientDescent`, `dune build` took over 570 s and `verify.py` another 504 s. Run
+  them as two separate commands, each within the 600 s tool limit (2026-11-08).
 - `Error: Unknown option -arg` from `rocq compile` on a scratch file: `_CoqProject`'s `-arg`
   lines are not `rocq compile` options. Pass `-R <repository>/_build/default/theories Quince
   -noinit -indices-matter`, without `-arg` (2026-11-06).
