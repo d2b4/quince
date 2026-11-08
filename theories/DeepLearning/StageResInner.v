@@ -24,6 +24,9 @@
     explicit, and summability is bounded partial sums over the
     integers past [t₀].
 
+    The stages are built by [mm_stage], which assumes excluded middle
+    and countable choice.
+
     Original, following Soudry, Hoffer, Nacson, Gunasekar and Srebro,
     "The implicit bias of gradient descent on separable data", JMLR 19
     (2018), arXiv 1710.10345v7, Lemma 14 (eq. 74, p. 29) and its proof

@@ -24,6 +24,9 @@
     ([grad_part_le]). That the conditions hold past a threshold, and
     that [κ₂] is summable, are later rows.
 
+    The stages are built by [mm_stage], which assumes excluded middle
+    and countable choice.
+
     Original, following Soudry, Hoffer, Nacson, Gunasekar and Srebro,
     "The implicit bias of gradient descent on separable data", JMLR 19
     (2018), arXiv 1710.10345v7, Appendix C.3, eqs. 88-93 (pp. 32-33).

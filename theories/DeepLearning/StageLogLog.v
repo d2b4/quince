@@ -23,6 +23,9 @@
     hypotheses on [ℓ']. The paper's limit of [w(t)/‖w(t)‖] is a
     separate map row.
 
+    The stages are built by [mm_stage], which assumes excluded middle
+    and countable choice.
+
     Original, following Soudry, Hoffer, Nacson, Gunasekar and Srebro,
     "The implicit bias of gradient descent on separable data", JMLR 19
     (2018), arXiv 1710.10345v7, Theorem 3 (eq. 3, p. 4), proved for every

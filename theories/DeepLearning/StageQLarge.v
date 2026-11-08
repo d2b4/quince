@@ -18,6 +18,9 @@
     of DeepLearning/StageGradBound's [grad_part_le] hold past a
     threshold, uniformly over the points, is a later row.
 
+    The stages are built by [mm_stage], which assumes excluded middle
+    and countable choice.
+
     Original, following Soudry, Hoffer, Nacson, Gunasekar and Srebro,
     "The implicit bias of gradient descent on separable data", JMLR 19
     (2018), arXiv 1710.10345v7, Appendix C.3, eqs. 88 and 90

@@ -26,6 +26,9 @@
     upper bound [ψ_m ≤ 1] would need the double sum to be nonnegative,
     which p. 33 does not justify; it is not claimed here.
 
+    The stages are built by [mm_stage], which assumes excluded middle
+    and countable choice.
+
     Original, following Soudry, Hoffer, Nacson, Gunasekar and Srebro,
     "The implicit bias of gradient descent on separable data", JMLR 19
     (2018), arXiv 1710.10345v7, Appendix C.3, eqs. 81 and 84-85 (p. 31)

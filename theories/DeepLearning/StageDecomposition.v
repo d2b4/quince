@@ -27,6 +27,9 @@
     [0], so the paper's [log∘ᵐ] for [m = 1, …, M] is [ln∘ᵐ⁺¹] for
     [m < M].
 
+    The stages are built by [mm_stage], which assumes excluded middle
+    and countable choice.
+
     Original, following Soudry, Hoffer, Nacson, Gunasekar and Srebro,
     "The implicit bias of gradient descent on separable data", JMLR 19
     (2018), arXiv 1710.10345v7, Theorem 13 (eq. 62, p. 27) and its proof

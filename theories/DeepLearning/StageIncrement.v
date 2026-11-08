@@ -16,10 +16,13 @@
     expands the square and drops the cross term with [∇L(w(t))] by its
     sign for large [t]; the bound by three squares needs no sign.
 
+    The stages are built by [mm_stage], which assumes excluded middle
+    and countable choice.
+
     Original, following Soudry, Hoffer, Nacson, Gunasekar and Srebro,
     "The implicit bias of gradient descent on separable data", JMLR 19
     (2018), arXiv 1710.10345v7, Appendix C.2, eqs. 70-71 (p. 28) and
-    eq. 73 (p. 29), and Appendix C.3, eqs. 82 and 86 (pp. 30-31).
+    eq. 73 (p. 29), and Appendix C.3, eqs. 82 and 86 (p. 31).
 
     Contents:
     1. A square of a sum

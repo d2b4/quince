@@ -7,13 +7,17 @@
 
     DeepLearning/StageIncrement's [inc_sq_le] bounds [κ₀(t)] by
     [3(‖∇L(w(t))‖²/L² + (Σ_m ‖ŵ_m‖)²/t² + κ₁(t)²)]. The three terms are
-    summable: [Σ ‖∇L(w(t))‖² ≤ 2 L f(w(0))] (Lemma 10, eq. 72,
+    summable: [Σ ‖∇L(w(t))‖² ≤ 2 L f(w(0))] (the explicit form, at step
+    [1/L], of Lemma 10's [Σ ‖∇L(w(t))‖² < ∞], eq. 72;
     Optimization/GradientDescent's [gd_grad_sum]; [grad_sum_from]);
     [Σ 1/t² ≤ s] ([inv_sq_from]); and [κ₁] has partial sums at most
     [K] ([StageResidual.kappa1_series]; [kappa1_bound]), so each
     [κ₁(t) ≤ K] and [κ₁² ≤ K κ₁]. [kappa0_from] sums [κ₀] over
     [t₀ + 1, t₀ + 2, …], the index of DeepLearning/StageResInner's
     [kappa1_from] and [kappa2_from].
+
+    The stages are built by [mm_stage], which assumes excluded middle
+    and countable choice.
 
     Original, following Soudry, Hoffer, Nacson, Gunasekar and Srebro,
     "The implicit bias of gradient descent on separable data", JMLR 19
@@ -112,8 +116,8 @@ Section Kappa0.
     exact (kappa1_sum_from (S t)).
   Qed.
 
-  (** Lemma 10 (eq. 72): [Σ ‖∇L(w(t))‖² ≤ 2 L f(w(0))], here along
-      [t₀ + 1, t₀ + 2, …]. *)
+  (** Lemma 10's summability (eq. 72), with the constant [2 L f(w(0))]
+      at step [1/L], here along [t₀ + 1, t₀ + 2, …]. *)
   Lemma grad_sum_from (T : nat)
     : sum_range (fun t => dot (loss_grad X dl (w (t0 + S t)%nat))
                               (loss_grad X dl (w (t0 + S t)%nat))) T

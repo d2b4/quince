@@ -16,6 +16,9 @@
     [iter_ln_series_le]) sums it along [a + 1, a + 2, …]
     ([plus_series]). This is eq. 88's step (4).
 
+    The stages are built by [mm_stage], which assumes excluded middle
+    and countable choice.
+
     Original, following Soudry, Hoffer, Nacson, Gunasekar and Srebro,
     "The implicit bias of gradient descent on separable data", JMLR 19
     (2018), arXiv 1710.10345v7, Appendix C.3, eq. 88 (p. 32).

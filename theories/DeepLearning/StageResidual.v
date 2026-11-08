@@ -27,9 +27,12 @@
     paper's [η]; [q] is built with any [η] for [w̃], which Lemma 14's
     assembly takes to be [1/L].
 
+    The stages are built by [mm_stage], which assumes excluded middle
+    and countable choice.
+
     Original, following Soudry, Hoffer, Nacson, Gunasekar and Srebro,
     "The implicit bias of gradient descent on separable data", JMLR 19
-    (2018), arXiv 1710.10345v7, Appendix C.3, eqs. 79-87 (pp. 30-31).
+    (2018), arXiv 1710.10345v7, Appendix C.3, eqs. 79-87 (p. 31).
 
     Contents:
     1. Sums of vectors

@@ -23,8 +23,8 @@
     Original, following Soudry, Hoffer, Nacson, Gunasekar and Srebro,
     "The implicit bias of gradient descent on separable data", JMLR 19
     (2018), arXiv 1710.10345v7, Appendix C.1, eqs. 59-61 (pp. 26-27),
-    and Appendix C.3, eqs. 87-88 (pp. 31-32), which use these facts
-    without stating them.
+    and Appendix C.3, eqs. 87-88 (pp. 31-32), which use the margins
+    without stating them and assert the partition from eq. 60 (p. 32).
 
     Contents:
     1. [ŵ_m] in the range of [P̄_{T_m}]

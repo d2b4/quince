@@ -44,9 +44,9 @@ none overstated, but one cited the wrong page and one the wrong section.
 | Verdict | Files |
 | --- | --- |
 | matches | 641 |
-| differs, says so | 481 |
+| differs, says so | 499 |
 | overstated, reworded | 143 |
-| wrong result or page | 106 |
+| wrong result or page | 110 |
 | source unread | 7 |
 
 ## Timing
@@ -842,6 +842,8 @@ recurrences", MIT, 1996-10-09 (batch 54):
 - The same, eq. (6), p. 4: the KKT conditions, `ŵ = Σ αₙ xₙ` with `αₙ ≥ 0` on the support vectors and `0` elsewhere; section 21, Implicit bias (b1).
 - The same, proof of Lemma 17, p. 40: `E(s) = Σ βₙ exp(-Σⱼ sⱼ v_{j,n})` is strictly convex, its Hessian `Σ βₙ (qᵀvₙ)² exp(·)` positive when the `vₙ` span, and tends to `∞` in every direction when `Σ αₙ vₙ = 0` for some `α > 0`; section 21, Implicit bias (c3c1).
 - The same, proof of Lemma 18, p. 42: `rank(A Aᵀ) = rank A` for any real matrix; section 21, Implicit bias (c3c2).
+- The same, proof of Lemma 16, eqs. 77-78, p. 30: `∫_{t₁}^∞ (log t)^ν / t^{1+ε} dt < ∞` for `ε > 0`, by integrating by parts until the power of `log t` is negative; section 21, Implicit bias (c3b).
+- The same, p. 36: `e^{-x} ≤ 1 - x + x²/2` for `x > 0`; section 21, Implicit bias (c3d3a).
 
 ## Files
 
@@ -2225,3 +2227,25 @@ recurrences", MIT, 1996-10-09 (batch 54):
 | `theories/DeepLearning/StageBlocks.v` | differs, says so | the same, eqs. 112-116, p. 41, rendered | eq. 114 telescoped, C.5's block-by-block solution corrected to block-triangular, named; no remainder |
 | `theories/DeepLearning/StageChecks.v` | differs, says so | the same, eqs. 65-66, p. 27, eqs. 112-118, pp. 41-42, rendered | by back-substitution, any weights, named; no remainder |
 | `theories/DeepLearning/StageDecomp.v` | differs, says so | the same, eq. 67, p. 28, rendered | sums over the data, uniqueness of the parts, named; no remainder |
+| `theories/Analysis/IteratedLogStep.v` | differs, says so | the same, p. 28, eqs. 79-83, p. 31, rendered | discrete scalar forms of eq. 82 and the `τ` bound, named; no remainder |
+| `theories/Analysis/IteratedLogError.v` | differs, says so | the same, eqs. 79-83, p. 31, rendered | eq. 82's scalar part, named; no remainder |
+| `theories/Analysis/IteratedLogRecip.v` | differs, says so | the same, eqs. 81, 84, p. 31, rendered | scalar part of `h_m`, named; no remainder |
+| `theories/Analysis/IteratedLogRecipStep.v` | differs, says so | the same, eqs. 81, 85, p. 31, rendered | scalar part of eq. 85, by telescoping, named; no remainder |
+| `theories/DeepLearning/StageH.v` | differs, says so | the same, eqs. 81, 84-85, p. 31, eqs. 90-92, p. 33, rendered | eq. 92's `ψ_m ≤ 1` replaced by a two-sided bound, named; `ExcludedMiddle` and choice now named; no remainder |
+| `theories/DeepLearning/StageGamma.v` | differs, says so | the same, eqs. 93-100, pp. 33-38, rendered | cases of eqs. 96-100 replaced, named; the paper has five cases, not four, corrected; no remainder |
+| `theories/DeepLearning/StagePoint.v` | differs, says so | the same, eqs. 88-95, pp. 32-35, rendered | one point at a time, named; no remainder |
+| `theories/DeepLearning/StageResidual.v` | wrong result or page | the same, eqs. 79-87, p. 31, rendered | cited pp. 30-31, corrected to p. 31; `ḣ_m` as increment and step `1/L` named; no remainder |
+| `theories/DeepLearning/StageMargins.v` | differs, says so | the same, eqs. 59-61, pp. 26-27, eqs. 87-88, pp. 31-32, rendered | margins the paper leaves implicit; it asserts the partition, now said; no remainder |
+| `theories/DeepLearning/StageQPoint.v` | wrong result or page | the same, eq. 66, p. 27, eqs. 88, 90-91, pp. 32-33, rendered | block constraint cited as eq. 65, corrected to eq. 66; no remainder |
+| `theories/DeepLearning/StageGradSplit.v` | wrong result or page | the same, eq. 67, p. 28, eqs. 87, 95, pp. 31, 35, rendered | regrouping cited as eq. 93, is eq. 95's step (2), corrected; no remainder |
+| `theories/DeepLearning/StageGradBound.v` | differs, says so | the same, eqs. 88-93, pp. 32-33, rendered | at a time where the point conditions hold, named; `ExcludedMiddle` and choice now named; no remainder |
+| `theories/DeepLearning/StageQLarge.v` | differs, says so | the same, eqs. 88, 90, pp. 32-33, rendered | `xₙᵀq(t) → ∞` proved from the margins, named; choice now named; no remainder |
+| `theories/DeepLearning/StageGradLarge.v` | differs, says so | the same, eqs. 88-92, pp. 32-33, rendered | one tower threshold, named; choice now named; no remainder |
+| `theories/DeepLearning/StageSuppSeries.v` | differs, says so | the same, eqs. 94-100, pp. 34-38, rendered | point-wise terms in place of the case analysis, named; choice now named; no remainder |
+| `theories/DeepLearning/StagePlusSeries.v` | differs, says so | the same, eq. 88, p. 32, Lemma 16, p. 29, rendered | `θₙ` per point for the paper's `θ_m`; choice now named; no remainder |
+| `theories/DeepLearning/StageResInner.v` | differs, says so | the same, Lemma 14, eq. 74, p. 29, pp. 30-38, rendered | past a threshold with explicit `κ₁`, `κ₂`, named; choice now named; no remainder |
+| `theories/DeepLearning/StageIncrement.v` | wrong result or page | the same, eqs. 70-71, p. 28, eq. 73, p. 29, eqs. 82, 86, p. 31, rendered | cited pp. 30-31, corrected to p. 31; three squares for the cross term, named; no remainder |
+| `theories/DeepLearning/StageKappa0.v` | differs, says so | the same, eqs. 72-73, p. 29, Lemma 10, rendered at p. 29, its statement in PDF text | `2 L f(w(0))` is this file's constant at step `1/L`, Lemma 10's is `< ∞`, now said; no remainder |
+| `theories/DeepLearning/StageDecomposition.v` | differs, says so | the same, Theorem 13, eq. 62, p. 27, C.2, pp. 28-29, rendered | step `1/L` and tail hypotheses named; choice now named; remainder (c4) |
+| `theories/DeepLearning/StageLogLog.v` | differs, says so | the same, Theorem 3, eq. 3, p. 4, pp. 26-27, rendered | step and tail named; nonempty dataset, `ExcludedMiddle` and choice named; remainder (c4) |
+| `theories/DeepLearning/StageDirection.v` | differs, says so | the same, Theorem 3, p. 4, rendered | step and tail named; `ExcludedMiddle` and choice now named; remainder (c4) |

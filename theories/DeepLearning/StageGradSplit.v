@@ -6,8 +6,8 @@
 
     Eq. 67 ([StageDecomp.w_hat_eq67]) writes [ŵ_m] through the points
     of [S_m] and the [w̌_{m,j}] at the points of the earlier [S_j];
-    regrouping the [w̌] terms by the stage of their point, as eq. 93
-    does, gives
+    regrouping the [w̌] terms by the stage of their point, as eq. 95's
+    step (2) does, gives
 
     [⟨q_lin(t), v⟩ = η Σ_m Σ_{n∈S_m} Kₙ(t) (1 - sₙ(t)) xₙᵀv]
 
@@ -28,7 +28,7 @@
     Original, following Soudry, Hoffer, Nacson, Gunasekar and Srebro,
     "The implicit bias of gradient descent on separable data", JMLR 19
     (2018), arXiv 1710.10345v7, Appendix C.1, eq. 67 (p. 28), and
-    Appendix C.3, eqs. 87 and 93 (pp. 31-33).
+    Appendix C.3, eqs. 87 and 95 (pp. 31, 35).
 
     Contents:
     1. Sums

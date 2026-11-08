@@ -1,7 +1,7 @@
 (** The comparison path [q(t)] of Lemma 14 of Soudry et al. at the data.
     At stage [m] (DeepLearning/MaxMarginStages; the paper's stage
     [m + 1]) the vectors [w̌_{m,j}] ([StageChecks.w_check m j], the
-    paper's [w̌_{j+1,m+1}]) lie in the block [Q_j] (eq. 65), which kills
+    paper's [w̌_{j+1,m+1}]) lie in the block [Q_j] (eq. 66), which kills
     every point of [T_j]; so [⟨xₙ, w̌_{m,j}⟩ = 0] for [n ∈ S_l], [l < j]
     ([check_orth]): eq. 66, used in step (2) of eq. 90.
 

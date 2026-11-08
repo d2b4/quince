@@ -17,6 +17,9 @@
     [a + 1, a + 2, …] ([supp_series]). The paper bounds the same terms
     inside its case analysis of [Γ_{m,n}].
 
+    The stages are built by [mm_stage], which assumes excluded middle
+    and countable choice.
+
     Original, following Soudry, Hoffer, Nacson, Gunasekar and Srebro,
     "The implicit bias of gradient descent on separable data", JMLR 19
     (2018), arXiv 1710.10345v7, Appendix C.3, eqs. 94-100 (pp. 34-38).

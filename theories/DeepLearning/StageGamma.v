@@ -11,7 +11,7 @@
     - eq. 95's [Γ_{m,n} = B · (γₙ ψ_m e^{-x} - 1) x], [x = xₙᵀr(t)],
       with [0 ≤ B ≤ K/(t ∏_{r=1}^{m-1} log∘ʳ t)] (eq. 96).
 
-    The paper bounds [Γ_{m,n}] by four cases (eqs. 96-100, pp. 35-38),
+    The paper bounds [Γ_{m,n}] by five cases (eqs. 96-100, pp. 35-38),
     and cases 1(a) and 1(b) use eq. 92's [ψ_m ≤ 1], which
     DeepLearning/StageH does not prove (p. 33 gives no reason for it).
     Here one inequality replaces the cases: when [a = γₙψ_m ≥ 1/4],
