@@ -43,8 +43,8 @@ none overstated, but one cited the wrong page and one the wrong section.
 
 | Verdict | Files |
 | --- | --- |
-| matches | 596 |
-| differs, says so | 343 |
+| matches | 597 |
+| differs, says so | 347 |
 | overstated, reworded | 130 |
 | wrong result or page | 93 |
 | source unread | 6 |
@@ -771,6 +771,7 @@ recurrences", MIT, 1996-10-09 (batch 54):
 
 - UniMath at `5ed6c6b7`, `CategoryTheory/Hyperdoctrines/PartialEqRels/PERMonomorphisms.v`, lines 19-23: subobjects of any partial setoid, with the requirements of Formulas (7) and (8) of Pitts (2002), Lemma 3.3, not read, vacuous for constant objects; section 19, Hyperdoctrines (g2e3b).
 - The same, lines 25-29: formulas and monomorphisms into a constant object form equivalent fibres, so the functor is a morphism of first-order hyperdoctrines; section 19, Hyperdoctrines (g2e3b).
+- UniMath at `5ed6c6b7`, `CategoryTheory/Hyperdoctrines/PartialEqRels/PERSubobjectClassifier.v`, lines 5-9: in a tripos the power object of the terminal object is a generic object `Ω`, whose terms represent propositions; section 19, Hyperdoctrines (g2f1).
 
 ## Files
 
@@ -1944,3 +1945,8 @@ recurrences", MIT, 1996-10-09 (batch 54):
 | `theories/Logic/PartialSetoidFormula.v` | differs, says so | the same, `PERMonomorphisms.v`, lines 74-80, 222-228, 423-432 | restriction of `eq_partial_setoid A` for upstream's direct formula and the morphism from an entailment without `φ(y)`, named already, quotation of the form exact; ledger note 91's "left to" stale, corrected |
 | `theories/Logic/PartialSetoidPoint.v` | differs, says so | the same, lines 767-768, 1345-1362, 1420-1431 | point relation as upstream's `ζ`; no displayed functors, `ps_formula_ff` on hom-sets, truncation of `ps_mono_eq` for upstream's untruncated conclusion and `Univalence`, named already; ledger note 92's "left to" stale, corrected |
 | `theories/Logic/PartialSetoidMonoFormula.v` | differs, says so | the same, lines 1-48, 740-752, 1178-1182, 1325-1341 | image, map and converse formulas as upstream's; displayed isomorphism as an `Iso` with its triangle, inverse laws proved for upstream's local propositionality, propositional order assumed as in UniMath, named already |
+| `theories/Logic/HyperdoctrineIff.v` | matches | UniMath at `5ed6c6b7`, `CategoryTheory/Hyperdoctrines/FirstOrderHyperdoctrine.v`, lines 1531-1625, 2026-11-08 | original, as the header says; the six upstream names exist and each law is upstream's as an inequality in the fibre |
+| `theories/Logic/PartialSetoidOmega.v` | differs, says so | the same, `PartialEqRels/PERSubobjectClassifier.v`, lines 1-48, 71-78, 113-135, 180-262; `GenericPredicate.v`, lines 142-153 | relation and truth formula as upstream's; any predicate for `Prf`, generic only for truth, named already; ledger note 94 said UniMath reindexes the code of `⊤` from the terminal object, but it is taken at the law's context, corrected; "left to" stale, corrected |
+| `theories/Logic/PartialSetoidCharacteristic.v` | differs, says so | the same, `PERSubobjectClassifier.v`, lines 272-290, 450-478 | formula as upstream's; any morphism for upstream's monic, checked (`Hφ` first used at line 696), and the square by one inclusion, named already; ledger note 95's "left to" stale, corrected |
+| `theories/Logic/PartialSetoidCharPullback.v` | differs, says so | the same, lines 540-561, 696-734, 778-792, 893-925, 983, 995-1013 | gap relation as upstream's up to the order of the meet, read as a composite; one inclusion per equation and `Univalence` with propositional entailment, named already |
+| `theories/Logic/PartialSetoidClassifier.v` | differs, says so | the same, lines 1016-1045, 1228-1245, 1391-1415 | test object and point as upstream's, at every context; one inclusion for upstream's two, `Univalence` and propositional entailment, named already |
