@@ -17,7 +17,9 @@
     [lunitor_preserves_leftwhiskering_with_unit],
     [unitors_coincide_on_unit], [unitorsinv_coincide_on_unit],
     [monoidal_triangle_identity_inv], [monoidal_triangle_identity'_inv],
-    [monoidal_pentagon_identity_inv]; the module names no author) into
+    [monoidal_pentagon_identity_inv]; sections 3, 4 and 6, with
+    [monoidal_triangle_identity_inv] and [monoidal_pentagon_identity_inv]
+    from section 1; the module names no author) into
     the Coq-HoTT foundation; reproved by cancelling isomorphisms in
     right-nested composites, the second triangle directly rather than in
     the swapped monoidal structure.

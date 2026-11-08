@@ -8,7 +8,10 @@
     notions are invariant under transformations, are closed under
     composites, cancel on either side against an equivalence, and so
     transfer across a square of functors commuting up to a
-    transformation; on Σ-types over a fixed base they hold fibrewise.
+    transformation. On Σ-types over a fixed base, essential
+    surjectivity holds exactly when it holds fibrewise, and fibrewise
+    equivalences give an equivalence; the converse of the last is not
+    stated, as in Coq-HoTT.
     [WildZeroGpd] shows that [IsSurjInj] is equivalent to bi-invertibility
     in the wild category of 0-groupoids.
 

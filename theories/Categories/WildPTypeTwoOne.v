@@ -7,7 +7,7 @@
     by eliminating the pointed maps and homotopies involved ([pelim]).
 
     Adapted from Coq-HoTT (commit fd312335), module Pointed.Core (lines
-    627-705); the Coq-HoTT contributors. The module is in the closed core
+    627-703); the Coq-HoTT contributors. The module is in the closed core
     of Coq-HoTT and is imported (docs/standards/kernel.md), but these
     instances are named in Coq-HoTT's WildCat, above the kernel line, so
     they are re-proved here onto [WildTwoOneCat] with upstream's proofs.

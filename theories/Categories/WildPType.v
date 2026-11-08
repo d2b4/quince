@@ -10,7 +10,7 @@
     1-functor to [Type] ([is1functor_pointed_type]).
 
     Adapted from Coq-HoTT (commit fd312335), module Pointed.Core (lines
-    535-622, 706-719); the Coq-HoTT contributors. The module is in the
+    535-625, 705-718); the Coq-HoTT contributors. The module is in the
     closed core of Coq-HoTT and is imported (docs/standards/kernel.md),
     but its wild-category instances are named in Coq-HoTT's WildCat,
     above the kernel line, so they are re-proved here onto Quince's wild

@@ -8,9 +8,11 @@
 
     Translated from UniMath CategoryTheory.PreAdditive
     ([PreAdditive_unel_zero], [to_inv_isMonic], [to_inv_isEpi],
-    [KernelInOp], [CokernelOutOp]) and the vanishing characterisations
-    of monics and epis in its section on monics and epis; the module
-    names no author; into the Coq-HoTT foundation.
+    [KernelInOp], [CokernelOutOp]) and CategoryTheory.Additive
+    ([to_isMonic], [to_isEpi]); the modules name no author; into the
+    Coq-HoTT foundation. UniMath proves only that vanishing composites
+    make a morphism monic or epi, in an additive category; here both
+    directions, in a preadditive precategory with no zero object.
 
     Contents:
     1. Zero morphisms are the units

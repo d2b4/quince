@@ -25,7 +25,8 @@
     [fmap_tensor_assoc], [fmap_tensor_left_unitor],
     [fmap_tensor_right_unitor], [fmap_tensor_nat], [fmap_tensor_nat_l],
     [fmap_tensor_nat_r]; the module names no author). The statements
-    are Mac Lane's and Kelly's, as Coq-HoTT gives them.
+    are Coq-HoTT's. Their attribution to Mac Lane's axioms and Kelly's
+    proof comes from Coq-HoTT's comment; those papers were not read.
 
     Contents:
     1. Kelly's coherences

@@ -1,23 +1,28 @@
 (** The four lemmas. Take two rows of morphisms in an abelian
     precategory joined by vertical maps [f_i], every square commuting.
-    For rows [a1 -> a2 -> a3 -> a4] and [b1 -> b2 -> b3 -> b4], exact
-    at the inner objects, with [f1] epi and [f2], [f4] monic, the map
-    [f3] is monic. For rows [a2 -> ... -> a5] and [b2 -> ... -> b5],
-    exact at the inner objects, with [f2], [f4] epi and [f5] monic, the
-    map [f3] is epi.
+    For rows [a1 -> a2 -> a3 -> a4] and [b1 -> b2 -> b3 -> b4], the
+    first exact at [a2] and [a3] and the second at [b2], with [f1] epi
+    and [f2], [f4] monic, the map [f3] is monic. For rows
+    [a2 -> ... -> a5] and [b2 -> ... -> b5], the first exact at [a4]
+    and the second at [b3] and [b4], with [f2], [f4] epi and [f5]
+    monic, the map [f3] is epi.
 
     Both are the weak four lemmas of [WildFourLemma], in the abelian
     epi-stable wild category [AbelianEpiStable] makes of an abelian
     precategory: an exact pair gives an exact pair by generalized
     elements, and epis and monos are epic and monic by definition. Of
-    the three exact pairs of each row, the wild lemma needs only that
-    the third is a complex.
+    the three exact pairs each lemma takes, the wild lemma needs only
+    that one is a complex: [a1 -> a2 -> a3] for the monic lemma,
+    [b3 -> b4 -> b5] for the epi lemma.
 
-    Statements from UniMath CategoryTheory.FiveLemma
-    ([FiveLemma_isMonic], [FiveLemma_isEpi]; the module names no
-    author), in the Coq-HoTT foundation. UniMath chases pseudo-elements;
-    the chase here is [WildFourLemma]'s, after Coq-HoTT
-    WildCat.HomologicalAlgebra.
+    After UniMath CategoryTheory.FiveLemma ([FiveLemma_isMonic],
+    [FiveLemma_isEpi]; the module names no author), in the Coq-HoTT
+    foundation. UniMath's lemmas take rows of five objects, exact at
+    the three inner ones, and all four outer maps isomorphisms; these
+    take four objects, two exact pairs on one row and one on the other,
+    and only the epis and monics its proof uses. UniMath chases
+    pseudo-elements; the chase here is [WildFourLemma]'s, after Coq-HoTT
+    WildCat.HomologicalAlgebra ([weak_four_mono], [weak_four_epi]).
 
     Contents:
     1. The monic four lemma

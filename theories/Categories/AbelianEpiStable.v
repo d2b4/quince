@@ -16,7 +16,8 @@
 
     Original: this file relates Quince's two developments of exactness,
     section 7's abelian precategories (after UniMath) and the abelian
-    epi-stable wild categories (after Coq-HoTT WildCat.AbEpiStable).
+    epi-stable wild categories (after Coq-HoTT WildCat.EpiStable's
+    [IsAbEpiStable]).
 
     Contents:
     1. Pullbacks

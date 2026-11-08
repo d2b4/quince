@@ -9,7 +9,7 @@
     ([isunivalent_ptype]).
 
     Adapted from Coq-HoTT (commit fd312335), module Pointed.Core (lines
-    720-767, 989-1034); the Coq-HoTT contributors. The module is in the
+    720-768, 989-1033); the Coq-HoTT contributors. The module is in the
     closed core of Coq-HoTT and is imported (docs/standards/kernel.md),
     but its wild-category instances are named in Coq-HoTT's WildCat,
     above the kernel line, so they are re-proved here onto Quince's wild

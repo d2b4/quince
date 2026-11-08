@@ -13,7 +13,9 @@
     [identity_isEpi], [isEpi_comp], [isEpi_precomp], [is_iso_isEpi]);
     the modules name no author; into the Coq-HoTT foundation. The sets
     characterisation from UniMath CategoryTheory.Categories.HSET.MonoEpiIso
-    ([MonosAreInjective_HSET]), re-proved.
+    ([MonosAreInjective_HSET]), re-proved; UniMath states it as an
+    equivalence of types with [isInjective], here a logical equivalence
+    with [f x = f y -> x = y].
 
     Contents:
     1. Monics and epis

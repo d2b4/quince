@@ -17,7 +17,10 @@
     [rad_equivalence_of_cats'], [rad_equivalence_of_cats]; Benedikt
     Ahrens, Chris Kapulkin, Mike Shulman) into the Coq-HoTT foundation;
     reproved onto the records of Functor, NatTrans, Adjunction and
-    AdjEquivalence.
+    AdjEquivalence. The file states the pointwise
+    [isaprop_sigma_z_iso] only; the product over [b],
+    [isaprop_split_essentially_surjective], is used through it and not
+    stated.
 
     Contents:
     1. Preimages up to isomorphism form a proposition

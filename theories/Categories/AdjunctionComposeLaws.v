@@ -10,6 +10,10 @@
     [AdjunctionPath.path_adjunction_over] over paths of functors built
     by [FunctorPath.path_functor] with identity object paths, where
     Coq-HoTT uses the tactic [Adjoint.Composition.LawsTactic.law_t].
+    Composition is diagrammatic, so Coq-HoTT's [left_identity], of
+    [1 o A], is [adjunction_compose_id_right] here, its
+    [right_identity] is [adjunction_compose_id_left], and its
+    [associativity] is [adjunction_compose_assoc] reversed.
 
     Contents:
     1. The identity laws

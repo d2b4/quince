@@ -15,7 +15,10 @@
 
     Translated from UniMath CategoryTheory.Monoidal.Categories
     ([monoidal_data], [monoidal_laws], [monoidal], [triangle_identity],
-    [pentagon_identity]) and Monoidal.WhiskeredBifunctors
+    [pentagon_identity], section 1; [tensor_mor_left],
+    [tensor_mor_right], [tensor_id_id], [tensor_comp_mor], section 7,
+    stated there for the bundled [monoidal_cat]) and
+    Monoidal.WhiskeredBifunctors
     ([bifunctor_leftidax], [bifunctor_leftcompax],
     [functoronmorphisms_are_equal], [functoronmorphisms1]; the modules
     name no author) into the Coq-HoTT foundation; one record with the

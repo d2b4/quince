@@ -15,7 +15,8 @@
     [functor_from_equivalence_is_essentially_surjective]; Benedikt
     Ahrens, Chris Kapulkin, Mike Shulman; revised by Marco Maggesi and
     Langston Barrett) into the Coq-HoTT foundation; reproved onto the
-    records of Adjunction and Iso.
+    records of Adjunction and Iso. Upstream states the mere form of
+    essential surjectivity; the split form here is added.
 
     Contents:
     1. The record [AdjEquivalence]

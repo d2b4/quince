@@ -10,13 +10,15 @@
     with its morphism.
 
     Translated from UniMath CategoryTheory.ShortExactSequences
-    ([isExact], [isExactisMonic], [isExactisEpi]) and
-    CategoryTheory.PseudoElements ([PEq_isExact]); the modules name no
-    author; into the Coq-HoTT foundation. UniMath's exactness asks that
-    the image of [f], the kernel of its cokernel, be a kernel of [g];
-    here the factorisation through the kernel of [g] is epi, the
-    formulation that needs no image, and covers stand in for the
-    pseudo-elements of [PEq_isExact].
+    ([isExact], [isExactisMonic], [isExactisEpi],
+    [make_ShortShortExact_isKernel]) and CategoryTheory.PseudoElements
+    ([PEq_isExact]); the modules name no author; into the Coq-HoTT
+    foundation. UniMath's exactness asks that the image of [f], the
+    kernel of its cokernel, be a kernel of [g]; here the factorisation
+    through the kernel of [g] is epi, the formulation that needs no
+    image, and covers stand in for the pseudo-elements of
+    [PEq_isExact]. UniMath proves only that a monic, or an epi, is
+    exact at the end of a sequence; the converses are added here.
 
     Contents:
     1. Exact pairs

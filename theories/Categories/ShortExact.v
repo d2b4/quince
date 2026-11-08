@@ -10,8 +10,12 @@
 
     Translated from UniMath CategoryTheory.ShortExactSequences
     ([ShortExact], [ShortShortExact_isKernel], [ShortShortExact_Cokernel],
-    [ShortExact_from_isShortExact]; the module names no author) into
-    the Coq-HoTT foundation, over the exactness of [Exact].
+    [make_ShortShortExact_isKernel]; the module names no author) into
+    the Coq-HoTT foundation, over the exactness of [Exact]. UniMath's
+    [ShortShortExact_isKernel] makes the image of [f] a kernel of [g],
+    and its [ShortShortExact_Cokernel] makes the cokernel of the kernel
+    of [g] a cokernel of [f]; here [f] is monic and [g] epi, so they
+    are [f] and [g] themselves.
 
     Contents:
     1. Short exact sequences

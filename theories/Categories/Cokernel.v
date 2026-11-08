@@ -12,10 +12,14 @@
     Translated from UniMath CategoryTheory.Limits.Cokernels
     ([isCokernel], [Cokernel], [CokernelArrow], [CokernelCompZero],
     [CokernelOut], [CokernelCommutes], [CokernelOutsEq],
-    [CokernelArrowisEpi], [CokernelOutComp],
-    [iso_from_Cokernel_to_Cokernel]; the module names no author) into
-    the Coq-HoTT foundation; the universal property as [Contr] of the
-    factorisations.
+    [CokernelArrowisEpi], [CokernelEndo_is_identity],
+    [are_inverses_from_Cokernel_to_Cokernel],
+    [iso_from_Cokernel_to_Cokernel], [CokernelOfIdentity]; the module
+    names no author) into the Coq-HoTT foundation; the universal
+    property as [Contr] of the factorisations.
+    [CokernelEndo_is_identity] is stated for the factorisation of [c]
+    itself, as [coker_out_arrow]. [CokernelOutComp], factoring a
+    composite, is not ported.
 
     Contents:
     1. Cokernels and their factorisations

@@ -368,3 +368,9 @@ maintain status columns. Pitfalls met while proving are in
   Billingsley, *Probability and Measure*, section 26, from memory. Read
   it (with the edition and the theorem's number and page), or drop it:
   AHS pp. 30–31 and Gentle's Theorem 1.37 (p. 88) already cover the row.
+- 2026-11-07: map rows Monoidal categories (c) and Wild categories (e)
+  of section 7, and the headers of `Categories/MonoidalCoherence` and
+  `WildMonoidalCoherence`, credit Kelly (and Mac Lane) for the coherence
+  laws, relayed from a Coq-HoTT comment; UniMath does not name him. Read Kelly, "On MacLane's conditions
+  for coherence of natural associativities, commutativities, etc." (J.
+  Algebra 1, 1964) and cite its result and page, or drop the credit.

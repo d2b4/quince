@@ -10,9 +10,12 @@
     Translated from UniMath CategoryTheory.Limits.Kernels ([isKernel],
     [Kernel], [KernelArrow], [KernelCompZero], [KernelIn],
     [KernelCommutes], [KernelInsEq], [KernelArrowisMonic],
-    [KernelInComp], [iso_from_Kernel_to_Kernel]; the module names no
+    [KernelEndo_is_identity], [are_inverses_from_Kernel_to_Kernel],
+    [iso_from_Kernel_to_Kernel], [KernelOfIdentity]; the module names no
     author) into the Coq-HoTT foundation; the universal property as
-    [Contr] of the factorisations.
+    [Contr] of the factorisations. [KernelEndo_is_identity] is stated
+    for the factorisation of [ι] itself, as [ker_in_arrow].
+    [KernelInComp], factoring a composite, is not ported.
 
     Contents:
     1. Kernels and their factorisations

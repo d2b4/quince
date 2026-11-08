@@ -12,7 +12,9 @@
 
     Translated from UniMath CategoryTheory.FiveLemma ([FiveLemma],
     [ShortExactFiveLemma]; the module names no author) into the
-    Coq-HoTT foundation, over the four lemmas of [FourLemma].
+    Coq-HoTT foundation, over the four lemmas of [FourLemma]. UniMath's
+    [FiveLemma] asks that all four outer maps be isomorphisms; here
+    [f1] need only be epi and [f5] monic.
 
     Contents:
     1. The five lemma

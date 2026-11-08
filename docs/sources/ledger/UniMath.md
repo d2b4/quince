@@ -91,7 +91,7 @@
 | UniMath.CategoryTheory.Limits.Graphs.Diagrams, Graphs.Limits, Graphs.Colimits | `theories/Categories/Diagram.v` | 2260 | reproved (partial: records for diagrams, cones, cocones, limits, colimits; limits unique up to isomorphism; the arrow out of a colimit cocone and its uniqueness, added 2026-10-20 for `Adamek.v`; since 2026-10-21 the shape is `Combinatorics/Graph`'s `PreGraph`, not a graph record of its own) |
 | UniMath.CategoryTheory.Limits.Equalizers, Limits.Pullbacks | `theories/Categories/Equalizer.v` | 2716 | reproved (partial: the commuting equation and the universal property as `Contr`; the subset and fibre product of sets) |
 | UniMath.CategoryTheory.Limits.Pullbacks (section `pb_criteria`: `Pullback_from_Equalizer_BinProduct_eq`, `Pullback_from_Equalizer_BinProduct_isPullback`) | `theories/Categories/PullbackEqualizer.v` | 2041 | adapted [104] |
-| UniMath.CategoryTheory.Core.Functors | `theories/Categories/FullyFaithful.v` | 2000 | reproved [26] |
+| UniMath.CategoryTheory.Core.Functors | `theories/Categories/FullyFaithful.v` | 1399 | reproved [26] |
 | UniMath.CategoryTheory.Equivalences.Core, Equivalences.FullyFaithful | `theories/Categories/Equivalence.v` | 1025 | reproved [27] |
 | UniMath.CategoryTheory.Equivalences.Core | `theories/Categories/EquivalenceFromFF.v` | 832 | reproved [28] |
 | UniMath.CategoryTheory.catiso, Equivalences.Core | `theories/Categories/CategoryIso.v` | 1540 | reproved [29] |
@@ -112,9 +112,9 @@
 | UniMath.CategoryTheory.LeftKanExtension | `theories/Categories/KanExtension.v`, `theories/Categories/LanSets.v` | 668 | reproved [40] |
 | UniMath.CategoryTheory.RightKanExtension | `theories/Categories/KanExtension.v`, `theories/Categories/RanSets.v` | 226 | reproved [41] |
 | UniMath.CategoryTheory.Monoidal.Categories, with Monoidal.WhiskeredBifunctors | `theories/Categories/Monoidal.v` | 2796 | reproved [42] |
-| UniMath.CategoryTheory.Monoidal.Examples.CartesianMonoidal, Monoidal.Examples.SetCartesianMonoidal | `theories/Categories/CartesianMonoidal.v` | 705 | reproved [43] |
+| UniMath.CategoryTheory.Monoidal.Examples.CartesianMonoidal | `theories/Categories/CartesianMonoidal.v` | 635 | reproved [43] |
 | UniMath.CategoryTheory.Monoidal.Functors | `theories/Categories/MonoidalFunctor.v`, `theories/Categories/MonoidalNat.v` | 1959 | reproved [44] |
-| UniMath.CategoryTheory.Monoidal.Categories, sections 3, 4 and 6 | `theories/Categories/MonoidalCoherence.v` | 2048 | reproved [45] |
+| UniMath.CategoryTheory.Monoidal.Categories, sections 1, 3, 4 and 6 | `theories/Categories/MonoidalCoherence.v` | 2048 | reproved [45] |
 | UniMath.Algebra.GroupAction | `theories/Algebra/GroupAction.v` | 750 | reproved [46] |
 | UniMath.Algebra.Free_Monoids_and_Groups (Floris van Doorn) | `theories/Algebra/FreeMonoid.v` | 773 | reproved [47] |
 | UniMath.CategoryTheory.Limits.Zero | `theories/Categories/ZeroObject.v` | 200 | reproved [48] |
@@ -122,16 +122,16 @@
 | UniMath.CategoryTheory.Limits.Kernels | `theories/Categories/Kernel.v` | 579 | reproved [49] |
 | UniMath.CategoryTheory.Limits.Cokernels | `theories/Categories/Cokernel.v` | 555 | reproved (the dual of Kernel.v) |
 | UniMath.CategoryTheory.PrecategoriesWithAbgrops, PreAdditive | `theories/Categories/Preadditive.v` | 1355 | reproved [50] |
-| UniMath.CategoryTheory.PreAdditive (the monics and epis section) | `theories/Categories/PreadditiveKernel.v` | 1100 | reproved (monics and epis characterised by vanishing composites in both directions) |
+| UniMath.CategoryTheory.PreAdditive, Additive (the monics and epis sections) | `theories/Categories/PreadditiveKernel.v` | 1716 | reproved (monics and epis characterised by vanishing composites in both directions, without a zero object; Additive's `to_isMonic` and `to_isEpi` give one direction) |
 | UniMath.CategoryTheory.Limits.BinDirectSums | `theories/Categories/DirectSum.v` | 902 | reproved (over the Preadditive class; maps into and out of a direct sum by the sum formulas from the start) |
 | UniMath.CategoryTheory.Additive, Limits.BinDirectSums | `theories/Categories/Additive.v` | 1518 | reproved (chosen zero object and direct sums; quotients and the kernel-equalizer correspondence left out) |
 | UniMath.CategoryTheory.Abelian | `theories/Categories/Abelian.v` | 1492 | reproved [51] |
 | UniMath.CategoryTheory.Abelian | `theories/Categories/AbelianKernel.v` | 1492 | reproved (zero kernels detect monics through the groups of morphisms rather than coequalizers) |
-| UniMath.CategoryTheory.AbelianPushoutPullback, PseudoElements | `theories/Categories/AbelianPullback.v` | 373 | reproved [52] |
-| UniMath.CategoryTheory.ShortExactSequences, PseudoElements | `theories/Categories/Exact.v` | 1056 | reproved [53] |
+| UniMath.CategoryTheory.AbelianPushoutPullback, PseudoElements | `theories/Categories/AbelianPullback.v` | 995 | reproved [52] |
+| UniMath.CategoryTheory.ShortExactSequences, PseudoElements | `theories/Categories/Exact.v` | 1678 | reproved [53] |
 | UniMath.CategoryTheory.ShortExactSequences | `theories/Categories/ShortExact.v` | 1056 | reproved (over the exactness of `Exact`; the opposite and the pullback and pushout correspondences left out) |
-| UniMath.CategoryTheory.FiveLemma | `theories/Categories/FourLemma.v` | 639 | adapted (statements only; since 2026-10-22 proved from `WildFourLemma` through `AbelianEpiStable`) |
-| UniMath.CategoryTheory.FiveLemma | `theories/Categories/FiveLemma.v` | 639 | reproved (over the four lemmas; rows as explicit morphisms rather than a record of five-row data) |
+| UniMath.CategoryTheory.FiveLemma | `theories/Categories/FourLemma.v` | 639 | adapted (four-object rows with only the epis and monics the proof uses, where `FiveLemma_isMonic` and `FiveLemma_isEpi` take five-object rows and four isomorphisms; since 2026-10-22 proved from `WildFourLemma` through `AbelianEpiStable`) |
+| UniMath.CategoryTheory.FiveLemma | `theories/Categories/FiveLemma.v` | 639 | reproved (over the four lemmas; rows as explicit morphisms rather than a record of five-row data; `f1` epi and `f5` monic in place of isomorphisms) |
 | UniMath.OrderTheory.Posets.Basics | `theories/OrderTheory/PartialOrder.v` | 203 | adapted (record on any type over `Hierarchy/Orders`'s `IsPartialOrder`, the laws one field; set-ness derived) |
 | UniMath.OrderTheory.Posets.MonotoneFunctions (sections 1-3) | `theories/OrderTheory/MonotoneMaps.v` | 355 | adapted (record; preorder structures shown to be propositions for the equality of orders) |
 | UniMath.OrderTheory.Posets.MonotoneFunctions (section 4) | `theories/OrderTheory/MonotoneMapOrder.v` | 355 | mechanical |
@@ -248,17 +248,17 @@ Notes:
 40. (partial: Kan extensions as reflections along precomposition; the pointwise formula for set-valued functors as a set quotient, not from colimits in a general target)
 41. (partial: right Kan extensions as coreflections along precomposition; the pointwise formula for set-valued functors as compatible families, not from limits in a general target)
 42. (partial: one record in place of the displayed sigma types; the opposite structure and the derived laws of sections 2 to 6 left to node (c); since 2026-10-21 (known defect S7-7) the record is `SkewMonoidal`'s data with inverses, triangle and pentagon, the old field names kept as definitions and lemmas)
-43. (partial: the laws by splitting into projections; the properties and closed structure of sections 2 and 3 not ported)
+43. (partial: the laws by splitting into projections; the properties and closed structure of sections 2 and 3, the bundled `cartesian_monoidalcat` and the lemmas of section 5 not ported; the sets instance is section 4's, not SetCartesianMonoidal's)
 44. (partial: records in place of sigma types; strict and symmetric functors, whiskering of monoidal transformations and the bundled versions not ported)
 45. (partial: by cancelling isomorphisms; the second triangle directly, not through the swapped structure; the opposite structure and the bundled accessors not ported; every monoidal structure skew-monoidal, `monoidal_skew`, added, moved here from `SkewMonoidal` on 2026-10-21)
 46. (a class over an explicit action map on a set, not a record of a set with a structure; the action on left cosets after Coq-HoTT `Algebra.Groups.QuotientGroup`)
 47. (lists of the kernel's `Spaces.List` with `IsMonoidHom` over explicit operations; abelian free monoids and groups and presented monoids left out)
 48. (a zero object as initial and terminal over Terminal's predicates; the record named `ZeroObject`, apart from Hierarchy's `Zero`)
-49. (the universal property as `Contr` of the factorisations; equalizer correspondence and transport lemmas left out; the kernel of the identity added)
+49. (the universal property as `Contr` of the factorisations; equalizer correspondence and transport lemmas left out; `KernelInComp` left out; the kernel of the identity is upstream's `KernelOfIdentity`)
 50. (a class over explicit hom-set operation families with Hierarchy's `IsAbGroup`; the quotient of a preadditive category left out)
 51. (an additive precategory with chosen kernels and cokernels, not UniMath's zero object with products and coproducts; pullbacks, equalizers and the image factorisation left out)
 52. (pullbacks as kernels of a difference out of the direct sum, not from equalizers; covers in place of pseudo-elements up to equivalence)
-53. (exactness as an epi factorisation through the kernel rather than the image a kernel; one direction of `PEq_isExact` as covers)
+53. (exactness as an epi factorisation through the kernel rather than the image a kernel; both directions of `PEq_isExact` as covers; the converses of `isExactisMonic` and `isExactisEpi` added)
 54. (one general quotient through Coq-HoTT's set quotient, the canonical one as an instance; univalence for the order)
 55. (over section 9's `matrix` and section 11's `matrix_inverse`; the operations entrywise by the kernel's `dec_paths` on `Fin m`, the elementary matrices as the operations on the identity rather than from basis vectors; scaling over `IsDecField`)
 56. (the order on `Fin` through the kernel's `fin_to_nat`; the invariant `IsPivoted` and its extension lemmas original)

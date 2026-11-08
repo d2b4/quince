@@ -1,7 +1,7 @@
 (** The twist construction, third part: a hexagon of twists alone.
     Given [WildTwist]'s braiding and twist, the twist's hexagon against
     the braid and the nine-gon of [WildTwistMonoidal], the two ways of
-    moving the first of four factors past the next two agree:
+    reversing the first three of four factors agree:
     [F a (F b (F c d)) $-> F c (F b (F a d))] by twists in the order
     inner, outer, inner and outer, inner, outer.
 

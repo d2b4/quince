@@ -6,8 +6,11 @@
     through the [idtomor]s of the object paths.
 
     Re-proved from Coq-HoTT Categories.Adjoint.Paths
-    ([equiv_sig_adjunction], [trunc_adjunction], [path_adjunction'],
-    [path_adjunction]); Jason Gross. [path_adjunction_over] is added for
+    ([equiv_sig_adjunction] as [issig_adjunction], [trunc_adjunction]
+    as [ishset_adjunction], and [path_adjunction]); Jason Gross.
+    Coq-HoTT's [path_adjunction'], from equal units and counits as
+    transformations, is not stated apart: [path_adjunction] uses
+    [path_nattrans] inside its proof. [path_adjunction_over] is added for
     the laws of composition, which Coq-HoTT proves with the tactic
     [Adjoint.Composition.LawsTactic.law_t].
 

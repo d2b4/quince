@@ -14,6 +14,13 @@
     Coq-HoTT goes from the hom-set form through the unit and its
     universal property, here straight to the unit-counit form of
     [Adjunction.Adjunction], whose [adj_hom_equiv] gives the converse.
+    Coq-HoTT's [equiv_hom_set_adjunction] is that converse for one [c]
+    and [d], [hom c (G d) ≃ hom (F c) d] built from a unit with its
+    universal property; here it is [adj_hom_equiv] inverted. Coq-HoTT
+    gives maps between the two forms but does not prove them inverse;
+    [equiv_adjunction_hom] is added here. [adjhom_post] and
+    [adjhom_pre] are Coq-HoTT's [adjunction_naturality] and
+    [adjunction_naturality'].
 
     Contents:
     1. The hom-set form

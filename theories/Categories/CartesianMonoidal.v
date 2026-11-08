@@ -10,10 +10,12 @@
     the unit set, are an instance.
 
     Translated from UniMath CategoryTheory.Monoidal.Examples.CartesianMonoidal
-    ([cartesian_monoidalcat], [cartesian_monoidal]) and
-    Monoidal.Examples.SetCartesianMonoidal ([SET_cartesian_monoidal];
-    the modules name no author) into the Coq-HoTT foundation; reproved
-    with one tactic that splits into projections and normalises.
+    ([cartesian_monoidal], section 1; [SET_cartesian_monoidal], section
+    4, the general construction at the sets; the module names no author)
+    into the Coq-HoTT foundation; reproved with one tactic that splits
+    into projections and normalises. The bundled [cartesian_monoidalcat]
+    is not ported, nor the direct construction [SET_cart_monoidal] of
+    Monoidal.Examples.SetCartesianMonoidal.
 
     Contents:
     1. Projections after pairs
