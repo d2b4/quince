@@ -44,9 +44,9 @@ none overstated, but one cited the wrong page and one the wrong section.
 | Verdict | Files |
 | --- | --- |
 | matches | 590 |
-| differs, says so | 274 |
+| differs, says so | 280 |
 | overstated, reworded | 128 |
-| wrong result or page | 87 |
+| wrong result or page | 88 |
 | source unread | 6 |
 
 ## Timing
@@ -728,6 +728,9 @@ recurrences", MIT, 1996-10-09 (batch 54):
 - Forster, Kirst and Wehr, arXiv 2006.04399v2, Lemma 4, p. 5: given `Γ`, `φ` and `ψ` one can compute a fresh variable `x`, with `↑Γ ⊢ φ` iff `Γ ⊢ φ[x]`; section 19, Propositional and first-order logic (a).
 - Forster, Kirst and Wehr, arXiv 2006.04399v2, Fact 45, p. 18: every LJT sequent `Γ ⇒ φ` translates into a normal derivation `Γ ⊢ φ`; section 19, Kripke semantics (b).
 - The same, Fact 7, p. 6: `MP` holds iff all enumerable predicates on discrete types are stable; section 19, Kripke semantics (e).
+- Abramsky and Tzevelekos, arXiv 1102.1313v1, Exercise 76, p. 55: `C` has exponentials iff there is a bijection `C(C × A, B) ≅ C(C, B^A)` natural in `C`; section 7, the cartesian closed row.
+- The same, Exercise 90, p. 63: `λx. xx` and `λf.(λx. f(xx))(λx. f(xx))` cannot be typed; section 19, Proofs as morphisms (a).
+- The same, p. 69: `t[t₁/x₁, ..., tₖ/xₖ] = t[t₁/x₁] ... [tₖ/xₖ]`; section 19, Proofs as morphisms (a).
 
 ## Files
 
@@ -1818,3 +1821,10 @@ recurrences", MIT, 1996-10-09 (batch 54):
 | `theories/Logic/HenkinNd.v` | differs, says so | the same, Lemma 11, step b, p. 8, rendered | constants and `ϕ⊥ := ⊥`, named |
 | `theories/Logic/FormEnum.v` | overstated, reworded | the same, Fact 6, p. 6, and proof of Lemma 11, p. 8, rendered | p. 6 has no statement for an enumerable signature; the file proves part of Fact 6, now named, over merely countable symbols; the rest is in `FormDec` and `NdEnum` |
 | `theories/Logic/HenkinEnum.v` | differs, says so | the same, proof of Lemma 11, p. 8, rendered | quoted exactly; constants, named, and the whole language in scope 1 for `F*`, added to the header |
+| `theories/Logic/ProductLambda.v` | differs, says so | Abramsky and Tzevelekos, arXiv 1102.1313v1, Definition 89 and Table 1.5, p. 63, text, 2026-11-08 | `⊤` added and de Bruijn lists for contexts, named |
+| `theories/Logic/ProductLambdaSubst.v` | wrong result or page | the same, Table 1.5, p. 63, text, Exercise 91, pp. 63-64, p. 64 rendered | Exercise 91's rules are on p. 64; corrected |
+| `theories/Logic/ProductInterp.v` | differs, says so | the same, Definition 96, p. 67, Proposition 97, Definition 98, Proposition 99, pp. 68-69, text | the empty context and the unit type, named; the file's substitution goes between any two contexts, as the ledger says |
+| `theories/Logic/ProductSound.v` | differs, says so | the same, pp. 68 and 70, text | the unit η added with `⊤`, named |
+| `theories/Logic/ProductTermModel.v` | differs, says so | the same, Definition 102, Propositions 103-105, pp. 71-72, text | `⊤` as the terminal object for the paper's extra `1`, named |
+| `theories/Logic/ProductComplete.v` | differs, says so | the same, p. 72, text | the header now says the paper's equivalence is read in the term model and the theorems quantify over every category; the term-model statement is the new absent row Proofs as morphisms (d2b) |
+| `theories/Logic/ProductHeyting.v` | differs, says so | the same, the example after Definition 78, p. 55, text | Heyting algebras for the paper's Boolean algebras, named |

@@ -10,7 +10,7 @@
 
     Original, following Abramsky and Tzevelekos, "Introduction to
     categories and categorical logic", arXiv 1102.1313v1, Table 1.5
-    and Exercise 91 (p. 63), cut as substitution of a term for a
+    and Exercise 91 (pp. 63-64), cut as substitution of a term for a
     variable; the proofs follow section 17's
     [TypeTheory/SimpleLambdaSubst].
 
