@@ -37,11 +37,11 @@ none overstated, but three cited the wrong page or result.
 
 | Verdict | Files |
 | --- | --- |
-| matches | 151 |
-| differs, says so | 93 |
-| overstated, reworded | 31 |
+| matches | 152 |
+| differs, says so | 95 |
+| overstated, reworded | 32 |
 | wrong result or page | 15 |
-| source unread | 3 |
+| source unread | 4 |
 
 ## Timing
 
@@ -197,6 +197,22 @@ Lecture 19 (Fall 2019); Gentle, pp. 136–138 (batch 27):
 - the same, p. 138, Theorem 1.72: `F ∈ L¹` gives
   `‖Fₙ - F‖_p → 0` with probability one (its proof is a placeholder in
   this PDF); section 22, The Glivenko–Cantelli theorem.
+
+Gentle, pp. 43, 170, 222, 234 and 518 (batch 28):
+
+- Gentle, p. 222: a statistic of which a sufficient statistic is a
+  measurable function is sufficient (stated as an exercise); section 22,
+  Sufficiency (a).
+- the same, p. 222, Corollary 3.1.1: the order statistics of a sample
+  from a dominated distribution are sufficient; section 22,
+  Sufficiency (b4).
+- the same, p. 234, the proof of Lemma 3.7.2: the covariance inequality
+  `V(Y) ≥ Cov(Y, Z)² / V(Z)` and its vector form
+  `V(T) ≥ Cov(T, S)ᵀ V(S)⁻¹ Cov(T, S)`; section 22, Fisher
+  information (b2).
+- the same, p. 518, Example 7.4: the most powerful Bernoulli test of
+  `π = 1/4` against `3/4` with `n = 30`, `c = 3⁻⁴` and `γ` from
+  (7.16)–(7.18); section 22, The Neyman–Pearson lemma (a).
 
 ## Files
 
@@ -495,3 +511,8 @@ Lecture 19 (Fall 2019); Gentle, pp. 136–138 (batch 27):
 | `theories/Probability/DistributionQuantile.v` | matches | Gentle, *Theory of Statistics* (author's PDF, © 2000–2025), proof of Theorem 1.71, printed pp. 136–137, rendered 2026-11-07 | `φ(u)` and `F(φ(u)-) ≤ u ≤ F(φ(u))` for `0 < u < 1`, where Gentle's `u` reaches `1`, as GlivenkoCantelli says |
 | `theories/Statistics/EmpiricalCDF.v` | matches | the same, p. 136 | the strong law at each `x` for `Fₙ(x)` and `Fₙ(x-)`, the proof's first step |
 | `theories/Statistics/GlivenkoCantelli.v` | matches | the same, Theorem 1.71 and its proof, pp. 136–138 | the theorem for pairwise independent identically distributed variables, more general than iid, with levels stopping below `1` where `φ(1)` may be undefined, as the header says |
+| `theories/Probability/DensityIntegrable.v` | source unread | none | cites Folland, *Real Analysis*, Theorem 2.28, with no edition or page, for the statement on a bounded interval; closed; added to the backlog line of 2026-11-07 that asks for Folland (batch 28) |
+| `theories/Probability/Ramp.v` | matches | none | cites no work |
+| `theories/Statistics/Sufficiency.v` | overstated, reworded | Gentle, *Theory of Statistics* (author's PDF, © 2000–2025), Definition 3.3 and Theorem 3.1, printed p. 222, and Definition 2.2, (2.7), p. 170, rendered 2026-11-07 | Theorem 3.1 on a finite outcome type, as the header says; map row (a) said "finite and discrete models", now "finite models", countable ones being (b4)'s |
+| `theories/Statistics/FisherInformation.v` | differs, says so | the same, (1.83), p. 43, and Theorem 3.7, (3.39), p. 234, rendered | (3.39) for one parameter, with positive densities and dominating bounds for the regularity conditions and differentiation under the integral, and as a product so `I(θ) = 0` is allowed, as the header says; map row (b2) |
+| `theories/Statistics/NeymanPearsonUnique.v` | differs, says so | the same, Theorem 7.1 (iii), p. 518, rendered | (iii) off the tie set `{p₁ = c p₀}`, where the printed (iii) claims `δ̃ = δ` a.e. everywhere, which fails on the tie set; the header says so |

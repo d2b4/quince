@@ -356,7 +356,8 @@ maintain status columns. Pitfalls met while proving are in
   (with the edition and pages) and record the verdict in
   `docs/sources/citation-sweep.md`, or cite a work that can be read.
   `Probability/DensityHalfLine` cites the same book's Theorem 2.28 the same
-  way, also marked source unread (batch 24 of the sweep, 2026-11-07).
+  way, also marked source unread (batch 24 of the sweep, 2026-11-07); so does
+  `Probability/DensityIntegrable` (batch 28, 2026-11-07).
 - 2026-11-07: map row Characteristic functions (c4) of section 22 cites
   Billingsley, *Probability and Measure*, section 26, from memory. Read
   it (with the edition and the theorem's number and page), or drop it:
