@@ -1,8 +1,9 @@
 (** The linear system of Lemma 18. For points [xₙ] and weights
     [βₙ > 0], the map [w ↦ Σₙ βₙ ⟨xₙ, w⟩ xₙ] ([quad_comb]) is one to
     one on the [span] of the points and onto it:
-    for every [b] in the span exactly one [w] in the span has
-    [Σₙ βₙ ⟨xₙ, w⟩ xₙ = b] ([quad_system]).
+    for every [b] in the span some [w] in the span has
+    [Σₙ βₙ ⟨xₙ, w⟩ xₙ = b] ([quad_system]), and only one
+    ([quad_comb_unique]).
 
     Uniqueness ([quad_comb_unique]) pairs the difference [v] of two
     solutions with the difference of the sides, giving
@@ -16,8 +17,11 @@
     Lemma 18 ([lemma18]) is the system for one block [k] of eq. 112:
     for an orthogonal projection [Q] (self-adjoint, idempotent) whose
     range the [Q xₙ] span (the rank condition, eq. 116), and any [r],
-    exactly one [w] with [Q w = w] has
-    [Q Σₙ βₙ ⟨xₙ, w⟩ xₙ = Q r]. On the range of [Q], [⟨xₙ, w⟩] is
+    some [w] with [Q w = w] has
+    [Q Σₙ βₙ ⟨xₙ, w⟩ xₙ = Q r]. The statement gives existence; the
+    uniqueness of Lemma 18 is [quad_comb_unique] for the points
+    [Q xₙ], stated for a stage's block as
+    [StageBlocks.stage_block_unique]. On the range of [Q], [⟨xₙ, w⟩] is
     [⟨Q xₙ, w⟩], so this is [quad_system] for the points [Q xₙ], whose
     span is the range of [Q] ([range_in_span], [in_span_range]). In the
     paper [Q = Q_k], the [xₙ] are the points of [S_k] with

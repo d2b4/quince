@@ -23,7 +23,11 @@
     [compact_attains_min]), and outside it [F] exceeds [F(0)]. The
     paper changes coordinates to an orthonormal basis of the span and
     finds the minimum of the convex function [E(s₂, …, s_K)] it
-    defines; the compactness argument here needs no basis.
+    defines; the compactness argument here needs no basis. The paper
+    has [ŵ = Σ αₙ xₙ] from the definition of [S₁] (p. 40), and its
+    proof uses [⟨xₙ, ŵ⟩ = 1] on [S₁] (after eq. 107); this proof does
+    not. The minimum comes from compactness, so the file assumes
+    [ExcludedMiddle].
 
     Original, following Soudry, Hoffer, Nacson, Gunasekar and Srebro,
     "The implicit bias of gradient descent on separable data", JMLR 19
@@ -254,8 +258,10 @@ Section Existence.
     exact (dot_self_zero g gg).
   Qed.
 
-  (** Lemma 17: for [ŵ = Σ αₙ xₙ] with every [αₙ > 0], exactly one [w̃]
-      in the span of the points solves eq. 103. *)
+  (** Lemma 17's existence: for [ŵ = Σ αₙ xₙ] with every [αₙ > 0], some
+      [w̃] in the span of the points solves eq. 103. It is the only one
+      by [ExpSystem.exp_comb_unique], which the proof uses to leave the
+      truncation; the statement does not say so. *)
   Theorem lemma17 (wh : fvec (R := R) d) (hw : wh = fvec_rec N X alpha)
     : {w : fvec (R := R) d & span X w * (exp_comb X beta w = wh)}%type.
   Proof.

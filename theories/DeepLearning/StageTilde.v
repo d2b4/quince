@@ -21,6 +21,8 @@
     [P̄_{T ∪ S} w̃ = 0] puts it in the span of the points of [T ∪ S].
     On that span [⟨P̄_T x, w̃⟩ = ⟨x, w̃⟩] ([dot_stage_pts]), so the raw
     points of eq. 63 may replace the projected ones of Lemma 17.
+    Existence ([stage_tilde]) assumes excluded middle, as Lemma 17's
+    does.
 
     Original, following Soudry, Hoffer, Nacson, Gunasekar and Srebro,
     "The implicit bias of gradient descent on separable data", JMLR 19

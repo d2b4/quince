@@ -11,10 +11,11 @@
     [cproj_nest_r]).
 
     The paper's [P̄_m] (eq. 61) is
-    [P̄_{m-1} (I - X_{S_m} X_{S_m}^†)], the projection onto the
+    [P̄_{m-1} (I - X_{S_m} X_{S_m}^†)], meant as the projection onto the
     complement of the span of [S₁ ∪ ⋯ ∪ S_m]; as written the product of
-    [P̄_{m-1}] with the projection onto the span of [X_{S_m}] need not
-    be a projection, since the two need not commute, while its proof of
+    [P̄_{m-1}] with the projection onto the complement of the span of
+    [X_{S_m}] need not be a projection, since the two need not commute,
+    while its proof of
     Lemma 18 uses that [P̄_m] and [Q_k = P_k P̄_{k-1}] are orthogonal
     projections (eq. 114). [cproj_step] proves the form that is one:
     [P̄_{T ∪ S} = P̄_T (I - Π)], with [Π] the projection onto the span
@@ -31,7 +32,7 @@
 
     Original, following Soudry, Hoffer, Nacson, Gunasekar and Srebro,
     "The implicit bias of gradient descent on separable data", JMLR 19
-    (2018), arXiv 1710.10345v7, Appendix C.1, eqs. 59-61 (p. 26), and
+    (2018), arXiv 1710.10345v7, Appendix C.1, eq. 61 (p. 26), and
     Appendix C.5, eqs. 113-116 (p. 41).
 
     Contents:

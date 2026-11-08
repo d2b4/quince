@@ -6,6 +6,7 @@
     finite subcover has a lowest point [y₀] ([list_argmin]), itself in
     [K], and lying in none of them. A continuous function positive on
     a compact set is so bounded away from [0] ([compact_pos_lower]).
+    These assume [ExcludedMiddle], and the minimum exists as [merely].
 
     The closed level sets and intersections that go with it are in
     [MetricClosed].

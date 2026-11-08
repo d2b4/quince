@@ -16,8 +16,11 @@
     Original, following Soudry, Hoffer, Nacson, Gunasekar and Srebro,
     "The implicit bias of gradient descent on separable data", JMLR 19
     (2018), arXiv 1710.10345v7, Appendix C.4, Lemma 17 and its proof
-    (pp. 39-40), where [E(s₂, …, s_K)] is this potential in
-    coordinates.
+    (pp. 39-40). The paper's [E(s₂, …, s_K)] is not this potential: it
+    is [Σ βₙ exp(-Σ_{j≥2} sⱼ v_{j,n})], without the linear term, in the
+    coordinates of an orthonormal basis of the span, with [s₁] left to
+    eq. 108. Here the linear term [Σ αₙ zₙ = ⟨ŵ, w⟩] brings in [ŵ], so
+    a stationary point solves eq. 103 itself.
 
     Contents:
     1. The potential and its gradient

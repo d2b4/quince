@@ -19,9 +19,10 @@
 
     Original, following Soudry, Hoffer, Nacson, Gunasekar and Srebro,
     "The implicit bias of gradient descent on separable data", JMLR 19
-    (2018), arXiv 1710.10345v7: eq. 4 (p. 4), whose KKT conditions
-    the paper uses without proof, and Appendix C.1, eqs. 59-60
-    (p. 26), the dual solutions of the hard-margin problem.
+    (2018), arXiv 1710.10345v7: eqs. 4 and 6 (p. 4), eq. 6 being the
+    KKT conditions of eq. 4, which the paper reaches in a proof sketch
+    and uses without proof, and Appendix C.1, eqs. 59-60 (p. 26), the
+    dual solutions of the hard-margin problem.
 
     Contents:
     1. The first-order condition

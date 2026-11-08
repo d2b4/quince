@@ -43,10 +43,10 @@ none overstated, but one cited the wrong page and one the wrong section.
 
 | Verdict | Files |
 | --- | --- |
-| matches | 635 |
-| differs, says so | 471 |
-| overstated, reworded | 141 |
-| wrong result or page | 105 |
+| matches | 641 |
+| differs, says so | 481 |
+| overstated, reworded | 143 |
+| wrong result or page | 106 |
 | source unread | 7 |
 
 ## Timing
@@ -840,6 +840,8 @@ recurrences", MIT, 1996-10-09 (batch 54):
 - Soudry, Hoffer, Nacson, Gunasekar and Srebro, JMLR 19 (2018), arXiv 1710.10345v7, footnote 1, p. 2: the loss need only be monotone decreasing and bounded below, a shift by its limit giving Assumption 2; section 21, Implicit bias (c1).
 - The same, footnote 2, p. 3: the exponential loss has no global smoothness parameter, but with `η < 1/L(w(0))` the iterates keep bounded local smoothness; section 21, Implicit bias (c1).
 - The same, eq. (6), p. 4: the KKT conditions, `ŵ = Σ αₙ xₙ` with `αₙ ≥ 0` on the support vectors and `0` elsewhere; section 21, Implicit bias (b1).
+- The same, proof of Lemma 17, p. 40: `E(s) = Σ βₙ exp(-Σⱼ sⱼ v_{j,n})` is strictly convex, its Hessian `Σ βₙ (qᵀvₙ)² exp(·)` positive when the `vₙ` span, and tends to `∞` in every direction when `Σ αₙ vₙ = 0` for some `α > 0`; section 21, Implicit bias (c3c1).
+- The same, proof of Lemma 18, p. 42: `rank(A Aᵀ) = rank A` for any real matrix; section 21, Implicit bias (c3c2).
 
 ## Files
 
@@ -2204,3 +2206,22 @@ recurrences", MIT, 1996-10-09 (batch 54):
 | `theories/Analysis/IteratedLog.v` | matches | the same, Lemma 16, change of variables, pp. 29-30, rendered | cites no statement, only the proof it serves; no remainder |
 | `theories/Analysis/IteratedLogSeries.v` | differs, says so | the same, Lemma 16's proof, pp. 29-30, rendered | by telescoping against the integral test, named; no remainder |
 | `theories/Analysis/IteratedLogTerm.v` | differs, says so | the same, Lemma 16 and eq. 77, pp. 29-30, rendered | by telescoping, `ν` from `0`, the sum from a threshold, named; no remainder |
+| `theories/DeepLearning/ExpSystem.v` | differs, says so | the same, Lemma 17, eq. 103, p. 39, rendered | uniqueness half; the span condition by `span`, monotonicity for the Hessian, named; no remainder |
+| `theories/DeepLearning/ExpPotential.v` | wrong result or page | the same, Lemma 17's proof, pp. 39-40, rendered | header called `E(s₂, …, s_K)` this potential in coordinates; `E` has no linear term and leaves `s₁` to eq. 108, corrected; no remainder |
+| `theories/DeepLearning/ExpSystemExists.v` | overstated, reworded | the same, Lemma 17's proof, eqs. 103-111, pp. 39-40, rendered | `lemma17`'s docstring said exactly one, the statement gives one; `⟨xₙ, ŵ⟩ = 1` unused and `ExcludedMiddle` now named; no remainder |
+| `theories/Topology/CompactMin.v` | matches | no result of the work; serves Lemma 17's proof | cites no statement; `ExcludedMiddle` and `merely` now named; no remainder |
+| `theories/Topology/MetricClosed.v` | matches | no result of the work; serves Lemma 17's proof | cites no statement; no remainder |
+| `theories/DeepLearning/QuadSystem.v` | overstated, reworded | the same, Lemma 18, eqs. 112-118, pp. 41-42, rendered | header said exactly one for `quad_system` and `lemma18`, which state existence; uniqueness is `quad_comb_unique`; no remainder |
+| `theories/DeepLearning/BlockProjection.v` | differs, says so | the same, eq. 61, p. 26, eqs. 113-116, p. 41, rendered | eq. 61 corrected, named; the printed factor misdescribed as onto the span, now its complement; no remainder |
+| `theories/DeepLearning/MaxMarginKKT.v` | matches | the same, eqs. 4, 6, p. 4, eqs. 59-60, p. 26, rendered | eq. 6 added as the form stated; no remainder |
+| `theories/Optimization/ConeFarkas.v` | matches | no result of the work; the conic form of `Optimization/Farkas` | cites no statement; no remainder |
+| `theories/DeepLearning/MaxMarginDual.v` | matches | the same, eq. 60, p. 26, rendered | eq. 60's dual solutions for given points; no remainder |
+| `theories/DeepLearning/MaxMarginStage.v` | differs, says so | the same, eqs. 59-61, p. 26, rendered | one stage; `S_m⁼` read over `S̄_{m-1}`, next stage's separability proved, named; no remainder |
+| `theories/DeepLearning/MaxMarginStep.v` | differs, says so | the same, eqs. 59-61, p. 26, rendered | corrected eq. 61, indices into the data, named; no remainder |
+| `theories/DeepLearning/MaxMarginStages.v` | differs, says so | the same, eqs. 59-61, stopping stage, pp. 26-27, rendered | `M ≤ N` added, `ExcludedMiddle` and `HasTrChoice 0 nat` named; no remainder |
+| `theories/Combinatorics/FinSubsetEnum.v` | matches | Mathlib `Finset.orderEmbOfFin`, `Data/Finset/Sort.lean`, at the ledger's commit | after it, for `Fin k` and a map to `Bool`, named; no remainder |
+| `theories/DeepLearning/StageTilde.v` | differs, says so | the same, eqs. 63-64, p. 27, C.4, p. 38, rendered | any positive weights, named; `ExcludedMiddle` now named; no remainder |
+| `theories/DeepLearning/StageTildes.v` | differs, says so | the same, eqs. 63-64 and `w̃`, p. 27, rendered | `η > 0`, stages after `M`, `ExcludedMiddle` and choice named; no remainder |
+| `theories/DeepLearning/StageBlocks.v` | differs, says so | the same, eqs. 112-116, p. 41, rendered | eq. 114 telescoped, C.5's block-by-block solution corrected to block-triangular, named; no remainder |
+| `theories/DeepLearning/StageChecks.v` | differs, says so | the same, eqs. 65-66, p. 27, eqs. 112-118, pp. 41-42, rendered | by back-substitution, any weights, named; no remainder |
+| `theories/DeepLearning/StageDecomp.v` | differs, says so | the same, eq. 67, p. 28, rendered | sums over the data, uniqueness of the parts, named; no remainder |
