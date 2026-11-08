@@ -22,7 +22,9 @@
     equality are those of the regular case, Theorem 4.4.4 (p. 258).
     Jacobs's base has finite products and the fibration is over all
     of it; here the hyperdoctrine is over the chosen binary products
-    of the Heyting category's pullbacks and terminal object.
+    of the Heyting category's pullbacks and terminal object. This is
+    the first half of the proof; the theorem's converse is not proved
+    here.
 
     Contents:
     1. Subobjects as a Heyting preorder

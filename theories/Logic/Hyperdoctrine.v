@@ -24,7 +24,10 @@
     coproducts ([∀], [∃]) and fibred equality [Eq ⊣ δ^*], Frobenius
     for [∃] and [Eq]. Here the fibration is given in indexed form, as
     a family of preorders with reindexing maps, the base has chosen
-    binary products, and Frobenius is derived, not assumed. UniMath's
+    binary products only, with no terminal object, and Frobenius is
+    derived, not assumed. Beck-Chevalley along [s × 1] is the condition
+    of Definition 1.9.1, pp. 94-95, for [∀] and [∃], and of Definition
+    3.4.1, pp. 190-191, for [Eq]. UniMath's
     [CategoryTheory.Hyperdoctrines.Hyperdoctrine] and
     [FirstOrderHyperdoctrine] use displayed categories, with adjoints
     along every morphism; they were read for comparison only.

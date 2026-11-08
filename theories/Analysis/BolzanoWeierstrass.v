@@ -9,7 +9,8 @@
     Original, following Lebl, "Basic Analysis I", version 6.3,
     Theorem 2.3.8 (page 78) for the statement; the proof is through
     monotone subsequences, Lebl's Exercise 2.3.10, rather than Lebl's
-    bisection. Under [ExcludedMiddle]: over Bishop's constructive
+    proof, the subsequence converging to the limit superior of Theorem
+    2.3.4 (page 75). Under [ExcludedMiddle]: over Bishop's constructive
     mathematics the theorem is equivalent to the limited principle of
     omniscience.
 

@@ -20,9 +20,12 @@
     Original, following Jacobs, *Categorical Logic and Type Theory*
     (Elsevier, 1999),
     Definition 4.2.1, p. 233, where Frobenius is part of the
-    definition; that it follows from fibred exponents is the remark
-    UniMath's [CategoryTheory.Hyperdoctrines.FirstOrderHyperdoctrine]
-    makes in its header, read for comparison only.
+    definition; that it follows from fibred exponents is Jacobs's
+    Lemma 1.9.12, p. 102, for coproducts, and his Exercise 3.4.2 (i),
+    p. 199, for equality, and is remarked in the header of UniMath's
+    [CategoryTheory.Hyperdoctrines.FirstOrderHyperdoctrine], read for
+    comparison only. Jacobs's statement is an isomorphism; here it is
+    the half that does not hold always.
 
     Contents:
     1. Derived laws: preservation, Beck-Chevalley, Frobenius

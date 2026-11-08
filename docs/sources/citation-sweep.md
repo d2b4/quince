@@ -43,8 +43,8 @@ none overstated, but one cited the wrong page and one the wrong section.
 
 | Verdict | Files |
 | --- | --- |
-| matches | 595 |
-| differs, says so | 322 |
+| matches | 596 |
+| differs, says so | 326 |
 | overstated, reworded | 130 |
 | wrong result or page | 93 |
 | source unread | 6 |
@@ -753,6 +753,11 @@ recurrences", MIT, 1996-10-09 (batch 54):
 - The same, Definition 4.3.2 and Remark, p. 249: a model of a specification extended with external equations is a morphism over a quotient base category; Hyperdoctrines (d2).
 - The same, Lemma 4.3.4 (Completeness), p. 249: a sequent is derivable from `A` iff it holds in the generic model, the fibration `L(Σ, Π, A)` over `Cl(Σ)`; Hyperdoctrines (d2).
 - The same, Example 4.5.6 (i), p. 268: every topos is a logos, proved in chapter 5; section 19, Subobjects and regular logic (e3a).
+- Jacobs, *Categorical Logic and Type Theory* (1999), Lemma 1.9.12 (ii), p. 102: in a fibred CCC, coproducts `∐_u` along any `u` satisfy Frobenius, as an isomorphism; section 19, Hyperdoctrines (a).
+- The same, Examples 4.2.2 (i)-(iii), pp. 234-235: the classifying fibration `L(Σ, Π, A)` over `Cl(Σ)` of a theory is regular, coherent or first-order as its logic is; section 19, Hyperdoctrines (a).
+- The same, Example 4.2.4, p. 236: the category `Alg(Σ, Π)` of models and their homomorphisms, and Kripke models as functors from a poset to it; section 19, Hyperdoctrines (b).
+- The same, section 3.4, p. 191: in the presence of fibred exponents, left adjoints to the contractions `δ^*` induce right adjoints to them (Exercise 3.4.2); section 19, Hyperdoctrines (a).
+- The same, Theorem 4.4.4, p. 258: for a category with finite limits, being regular is equivalent to the inclusion `Sub(B) → B^→` having a fibred left adjoint, to `Sub` having coproducts `∐_u` satisfying Frobenius, to its having simple coproducts satisfying Frobenius, and to `Sub` being a regular fibration; section 19, Subobjects and regular logic (c).
 
 ## Files
 
@@ -1904,3 +1909,8 @@ recurrences", MIT, 1996-10-09 (batch 54):
 | `theories/Logic/FirstOrderCalculus.v` | differs, says so | the same, Fig. 4.1, p. 225, and Lemma 4.1.8, p. 230, rendered | `[∀]`-mate quotation exact; one formula each side named already |
 | `theories/Logic/FirstOrderSemantics.v` | differs, says so | the same, Theorem 4.5.5 and proof, pp. 267-268, rendered; section 4.3's heading, p. 246, text | the theorem states only the fibred structure; that it does not mention formulas, and section 4.3's functorial interpretation, now named |
 | `theories/Logic/FirstOrderSoundness.v` | differs, says so | the same, Lemma 4.3.3, p. 249, Definition 4.3.2, p. 249, rendered | Lemma 4.3.3 is for a model that is a morphism of fibrations and has no proof, now named; the structure model and the induction named |
+| `theories/Logic/HeytingPreorder.v` | matches | Jacobs, *Categorical Logic and Type Theory* (Elsevier, 1999), Definition 4.2.1, p. 233, rendered, 2026-11-08 | finite products, coproducts and exponents in each preorder fibre |
+| `theories/Logic/Hyperdoctrine.v` | differs, says so | the same, Definition 4.2.1 (iii), p. 233, Definition 1.9.1, pp. 94-95, Definition 3.4.1, pp. 190-191, rendered | indexed form, chosen products, derived Frobenius and halves of each law named already; no terminal object now named and the Beck-Chevalley definitions cited; the remainder is the new absent row (a2) |
+| `theories/Logic/HyperdoctrineLaws.v` | differs, says so | the same, Definition 4.2.1, p. 233, Lemma 1.9.12, p. 102, rendered; Exercise 3.4.2 (i), p. 199, text | the derivation of Frobenius from exponents is Jacobs's own Lemma 1.9.12, credited only to UniMath before, now cited; that it is the half of an isomorphism now named |
+| `theories/Logic/PowersetHyperdoctrine.v` | differs, says so | the same, Example 4.2.3, pp. 235-236, rendered | quotations exact; `HProp`-valued fibres named already; the base, which Jacobs takes to be the sorts of a model, now named in the header; the model's fibration is the new absent row (b2) |
+| `theories/Logic/SubobjectHyperdoctrine.v` | differs, says so | the same, Theorem 4.4.4, p. 258, Theorem 4.5.5 and proof, pp. 267-268, rendered | chosen binary products and the form of equality named already; only the first half of the proof, and the unproved converse, now named; the converse is row (e3f) |

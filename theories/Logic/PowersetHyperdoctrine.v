@@ -19,8 +19,10 @@
     first-order fibration, power sets under inclusion, reindexing by
     inverse image, [∐] and [∏] along the projection as "for some" and
     "for all" in the last coordinate, equality along [δ] as
-    [X ↦ {(x, y, z) | (x, y) ∈ X and y = z}]. Jacobs's fibres are
-    Boolean algebras; here subsets are [HProp]-valued, so the fibres
+    [X ↦ {(x, y, z) | (x, y) ∈ X and y = z}]. Jacobs's base has the
+    sequences of sorts of a model as objects and tuples of functions as
+    morphisms, and his fibres are Boolean algebras; here the base is
+    the category of sets, and subsets are [HProp]-valued, so the fibres
     are Heyting preorders.
 
     Contents:
