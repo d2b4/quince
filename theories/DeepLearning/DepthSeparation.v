@@ -17,9 +17,14 @@
     Original, following Telgarsky, *Deep learning theory lecture
     notes*, version 2021-10-27 v0.0-e7150f2d, section 5.2: Theorem 5.1,
     p. 35, in the sup form and with widths bounded uniformly, and
-    Lemma 5.1, p. 36, for counting the affine pieces layer by layer;
-    and Telgarsky, "Benefits of depth in neural networks", COLT 2016
-    (arXiv 1602.04485v2), Theorem 1.1, as the hint records. The count
+    Lemma 5.1, p. 36, for counting the affine pieces layer by layer.
+    Here [L] counts the hidden layers, [k] is any number with
+    [2 (w + 1)ᴸ ≤ 2ᵏ], and the input has one variable; Theorem 5.1's
+    own form, [Δ^{L²+2}] against at most [2ᴸ] nodes, is not stated.
+    Telgarsky, "Benefits of depth in neural networks", COLT 2016 (arXiv
+    1602.04485v2), Theorem 1.1, p. 2, is the [L¹] separation over
+    [[0, 1]ᵈ] for semi-algebraic gates and boosted trees, with [1/64];
+    the file has only the univariate ReLU sup form. The count
     here, [length l + 2 ≤ 2 (w + 1)ᴸ], is cruder than Lemma 5.1's.
 
     Contents:

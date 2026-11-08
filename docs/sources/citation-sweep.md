@@ -43,10 +43,10 @@ none overstated, but one cited the wrong page and one the wrong section.
 
 | Verdict | Files |
 | --- | --- |
-| matches | 631 |
-| differs, says so | 446 |
+| matches | 633 |
+| differs, says so | 458 |
 | overstated, reworded | 141 |
-| wrong result or page | 103 |
+| wrong result or page | 105 |
 | source unread | 7 |
 
 ## Timing
@@ -829,6 +829,14 @@ recurrences", MIT, 1996-10-09 (batch 54):
 - McAllester, arXiv 1307.2118v1, Theorem 2, (2), p. 5: `L(Q) ≤ (1/(1 - 1/(2λ))) (L̂(Q) + (λ L_max/N)(D(Q, P) + ln 1/δ))` for fixed `λ > 1/2`, and (3), a union over `k` values of `λ`; section 20, PAC-Bayes bounds (a).
 - Bach, *Learning Theory from First Principles*, PDF of May 26, 2025, section 9.3.1, p. 257: piecewise affine functions approximate any function in `L₂` of the interval; the extension to dimension `d` through the Fourier transform and one-dimensional sine and cosine; section 21, ReLU networks in one dimension (b2), Universal approximation (b2).
 - Telgarsky, *Deep learning theory lecture notes*, version 2021-10-27 v0.0-e7150f2d, Lemma 2.2, p. 13: `F_cos,d` universal, the separating function `cos((z - x')ᵀ(x - x')/‖x - x'‖²)`; section 21, Universal approximation (b1).
+- Telgarsky, *Deep learning theory lecture notes*, version 2021-10-27 v0.0-e7150f2d, Remark 5.1, p. 34: `Δᴸ` replicates its input; parity on the hypercube of dimension `2ᴸ`, `∏ xᵢ = Δᴸ⁻¹((d + Σ xᵢ)/2d)`; section 21, Depth separation (a1).
+- The same, Lemma 5.2 (1), p. 36: `N_A(f + g) ≤ N_A(f) + N_A(g)`, the first of the combination rules for affine pieces; section 21, Depth separation (a2).
+- The same, p. 90: the sanity checks `URad({u}) = 0`, `URad({±1}ⁿ) = n`, and `URad({(-1, …, -1), (1, …, 1)}) = Θ(√n)`; section 21, Generalisation of norm-bounded networks (a1).
+- The same, Remark 14.2 (4), p. 100: the union bound holds for `URad` with absolute values directly; section 21, Generalisation of norm-bounded networks (a1).
+- Bartlett and Mendelson, JMLR 3 (2002), Theorem 12 (2), (3), (5)-(7), p. 469: `R_n` of the convex and absolutely convex hulls, of `cF` for every real `c`, the bounded shift, the loss classes `L_{F,h,q}` and sums of classes; section 21, Generalisation of norm-bounded networks (a2).
+- Golowich, Rakhlin and Shamir, arXiv 1712.06541v5, eq. (8), p. 6: the plain peeling inequality, whose factor `2` gives `2^d`; section 21, Generalisation of norm-bounded networks (b2b).
+- The same, Remark 1, p. 8: Theorem 1's argument for vector-valued networks composed with a Lipschitz loss, by a variant of Lemma 1, details omitted; section 21, Generalisation of norm-bounded networks (b3).
+- Telgarsky, arXiv 1602.04485v2, Lemma 3.10, p. 9: `σ(2σ(z) - 4σ(z - 1/2))`, `min{σ(2z), σ(2 - 2z)}` and `4z(1 - z)` are `(1, [0, 1])`-triangle; section 21, Depth separation (d).
 
 ## Files
 
@@ -2162,3 +2170,19 @@ recurrences", MIT, 1996-10-09 (batch 54):
 | `theories/Topology/CompactSubspace.v` | wrong result or page | Lebl, *Basic Analysis I*, version 6.3 (library's PDF of May 15, 2026), Proposition 7.1.10, Definition 7.1.11, p. 261, Proposition 7.2.11, p. 267, section 7.4, p. 282, text | cited section 7.2 for the subspace metric, which is section 7.1, Definition 7.1.11; corrected in the header and ledger; no remainder |
 | `theories/DeepLearning/ExpSpan.v` | wrong result or page | Telgarsky, *Deep learning theory lecture notes*, version 2021-10-27 v0.0-e7150f2d, Lemma 2.3 and proof, pp. 13-14, rendered | the notes were said to separate points by a coordinate, from the hint's record: they separate by the same vector `x - x'`, normalised, as this file does without normalising; corrected in the header and ledger; version added; `[0, 1]`ᵈ against any box named; no remainder |
 | `theories/DeepLearning/UniversalApproximation.v` | differs, says so | Telgarsky, *Deep learning theory lecture notes*, version 2021-10-27 v0.0-e7150f2d, Theorem 2.3, proof sketch, Remark 2.6, p. 14, rendered | any `IsUniversal1` activation and any box, named; bounded sigmoidal for continuous, named; Remark 2.6's route for ReLU against `ReluDensity`, now named; no remainder |
+| `theories/DeepLearning/Feedforward.v` | differs, says so | Telgarsky, *Deep learning theory lecture notes*, version 2021-10-27 v0.0-e7150f2d, Basic setup, the shallow network and eq. (1), p. 4, rendered, 2026-11-08 | the last activation the identity was named; one coordinate-wise `σ` for every layer against eq. (1)'s `σ_j`, and `shallow`'s added constant, now named; no remainder |
+| `theories/DeepLearning/Triangle.v` | differs, says so | the same, section 5.1, p. 34, Proposition 5.1, pp. 34-35, Remark 5.3 and Theorem 5.1, p. 35, rendered; Telgarsky, arXiv 1602.04485v2, Lemma 3.10 and proof of Theorem 1.1, p. 9, rendered | the grid values for the proposition's formula, one layer per `Δ` against the notes' two, now named; the hint's record is replaced by the reading; remainder (c) |
+| `theories/DeepLearning/DepthSeparation.v` | differs, says so | the same, Theorem 5.1, p. 35, Lemma 5.1, p. 36, rendered; Telgarsky, arXiv 1602.04485v2, Theorem 1.1, p. 2, rendered | sup form and uniform widths were named; hidden layers for `L`, any `k`, and the univariate ReLU case now named; the hint's record is replaced by the reading; remainders (c), (d) |
+| `theories/DeepLearning/DepthSeparationL1.v` | differs, says so | the same, Theorem 5.1, p. 35, proof, p. 38, rendered | any `Δᵏ⁺¹` for `Δ^{{L²+2}}` now named; remainder (c) |
+| `theories/DeepLearning/CellIntegral.v` | wrong result or page | the same, proof of Theorem 5.1, p. 38, rendered | cited p. 35 for a plan that bounds the integral cell by cell: the proof is on p. 38 and counts triangles along each affine piece of the network, while this file counts knot-free cells; corrected in the header and ledger; no remainder |
+| `theories/DeepLearning/PwlIntegral.v` | matches | none | cites no work |
+| `theories/Learning/RademacherSet.v` | wrong result or page | Telgarsky, *Deep learning theory lecture notes*, version 2021-10-27 v0.0-e7150f2d, Definition 13.1 and the sanity checks, p. 90, Lemma 14.1, p. 100, rendered | cited section 14, p. 100, for the definition, which is Definition 13.1, p. 90; corrected in the header, ledger and map row; the relational form named; no remainder |
+| `theories/Learning/RademacherSetOps.v` | differs, says so | the same, Lemma 14.1, p. 100, proofs, pp. 100-101, rendered | `c > 0` and the shift separately, and the `ℓ¹` hull in place of (3), (4), named; remainder (a1b) added |
+| `theories/Combinatorics/FinMember.v` | matches | none | cites no work |
+| `theories/Learning/RademacherContract.v` | differs, says so | the same, Lemma 13.3 and proof, p. 95, rendered; Bartlett and Mendelson, JMLR 3 (2002), Theorem 12 (4), p. 469, rendered | `V` bounded was named; inhabited now named; a comparison of two maps in place of one coordinate's step, named; no remainder |
+| `theories/DeepLearning/NetworkRademacher.v` | differs, says so | the same, Theorem 14.1, pp. 99-100, proof, p. 101, rendered | the class of nodes, `ln (d + 1)` and `r` were named; one activation and `ExcludedMiddle` now named; remainder (a3b) added |
+| `theories/Learning/SignBoundedDiff.v` | differs, says so | Golowich, Rakhlin and Shamir, arXiv 1712.06541v5, Theorem 1, p. 7, end of proof, eqs. (9)-(10), p. 8, rendered | the sub-Gaussian step proved on the sign space and `D > 0` named; `ExcludedMiddle` now named; no remainder |
+| `theories/Learning/RademacherConvex.v` | differs, says so | Golowich, Rakhlin and Shamir, arXiv 1712.06541v5, Lemma 1, p. 6, proof, pp. 6-7, rendered | general `G` and `φ`, bounded `V`, named; the two-point inequality the file's own; Ledoux and Talagrand (4.20) named as unread; proof now read rendered; no remainder |
+| `theories/DeepLearning/FrobeniusLayer.v` | differs, says so | the same, Lemma 1, p. 6, rendered | bounded inhabited `V`, named; no remainder |
+| `theories/DeepLearning/FrobeniusPeel.v` | differs, says so | the same, Lemma 1, p. 6, proof, pp. 6-7, rendered | bounded inhabited `V` and the supremum over `‖u‖ ≤ B` named; proof now read rendered; no remainder |
+| `theories/DeepLearning/FrobeniusNetwork.v` | differs, says so | the same, Theorem 1, p. 7, proof, pp. 7-8, rendered | fixed widths and `2^k` for `2^d` were named; one activation, `ExcludedMiddle` and the second inequality now named; remainder (b3b) added |

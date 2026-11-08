@@ -373,3 +373,9 @@ maintain status columns. Pitfalls met while proving are in
   closed. Read the lemma, with edition and page, and fix the header, or drop
   the citation. `Probability/SubGaussian`'s header and ledger note 29 cite the
   same book's section 2.3 and Lemma 2.2 (citation sweep, batch 90).
+- 2026-11-08: `Topology/FunctionAlgebra`'s header cites Rudin, *Principles of
+  Mathematical Analysis*, 7.28 to 7.31, and `Topology/Hausdorff`'s Munkres,
+  *Topology*, sections 17 and 26 (theorems 26.3, 26.6), neither with an edition
+  or page; the books are closed and not in the library, so the batch 93 audit
+  passed over them. Read the results and record edition and page, or cite a
+  work that can be read.

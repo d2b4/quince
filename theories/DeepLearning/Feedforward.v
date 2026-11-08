@@ -16,7 +16,10 @@
     Original; Telgarsky, *Deep learning theory lecture notes*, version
     2021-10-27 v0.0-e7150f2d, "Basic setup", the shallow network and
     eq. (1), p. 4, for the definitions. The last activation of eq. (1),
-    [σ_L], is taken to be the identity here.
+    [σ_L], is taken to be the identity here, the same [σ], applied in
+    each coordinate, serves every other layer where eq. (1) has a
+    multivariate [σ_j] per layer, and [shallow] adds a constant [c] to
+    the notes' sum of neurons.
 
     Contents:
     1. ReLU and activation layers

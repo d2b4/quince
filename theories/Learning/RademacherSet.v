@@ -10,9 +10,11 @@
     to [0] ([expect_signed_sum]).
 
     Original, following Telgarsky, "Deep learning theory lecture
-    notes", version 2021-10-27 v0.0-e7150f2d, section 14, p. 100:
-    [URad(V) = E_ε sup_{u ∈ V} ⟨ε, u⟩] and Lemma 14.1 (1),
-    [URad(V) ≥ 0], read on the rendered page. The signs are those of
+    notes", version 2021-10-27 v0.0-e7150f2d, Definition 13.1, p. 90:
+    [URad(V) = E_ε sup_{u ∈ V} ⟨ε, u⟩], a relation here since the
+    supremum need not exist; the sanity check [V ⊆ V'] of p. 90; and
+    Lemma 14.1 (1), p. 100, [URad(V) ≥ 0], read on the rendered
+    pages. The signs are those of
     Learning/SignAverage, as for [RademacherMassart.rad_fin], which is
     the case of a finite [V] (with [0] added) divided by [n].
 

@@ -11,9 +11,15 @@
 
     Original, following Telgarsky, *Deep learning theory lecture
     notes*, version 2021-10-27 v0.0-e7150f2d, section 5.1, p. 34,
-    for [Δ] as three ReLUs and Proposition 5.1 for [Δᵏ], and
-    Telgarsky, "Benefits of depth in neural networks", COLT 2016
-    (arXiv 1602.04485v2), as the hint records.
+    for [Δ] as three ReLUs and Proposition 5.1, pp. 34-35, whose proof
+    peels [Δ] from the right as here. The proposition's formula
+    [Δᴸ(x) = Δ(⟨2ᴸ⁻¹ x⟩)] is not stated: the file has its values on the
+    grid and [tri_cell]. Remark 5.3 and Theorem 5.1 count two layers per
+    [Δ], [3L² + 6] nodes in [2L² + 4] layers; [tri_iter_net] merges the
+    affine maps, for one layer of width [3] per [Δ]. Telgarsky, "Benefits
+    of depth in neural networks", COLT 2016 (arXiv 1602.04485v2), proof
+    of Theorem 1.1, p. 9, builds its iterates from another map,
+    [σ(2σ(z) - 4σ(z - 1/2))] of Lemma 3.10, not used here.
 
     Contents:
     1. The triangle map

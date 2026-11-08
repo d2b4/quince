@@ -16,9 +16,12 @@
 
     Original, following Golowich, Rakhlin and Shamir, "Size-independent
     sample complexity of neural networks", arXiv 1712.06541v5,
-    Theorem 1, p. 7, read on the rendered page, and its proof, pp. 7-8,
-    read in the LaTeX source. Here the widths are fixed by a sequence
-    [wd], and the paper's [2^d] is [2^k], at most [2^{k+1}].
+    Theorem 1, p. 7, and its proof, pp. 7-8, read on the rendered
+    pages. Here the widths are fixed by a sequence [wd], one activation
+    [σ] serves all layers where the paper allows [σ_j] satisfying
+    Lemma 1, the paper's [2^d] is [2^k], at most [2^{k+1}], and the
+    results are under [ExcludedMiddle]. The paper's second inequality,
+    for [‖x_i‖ ≤ B] with [√m] in the denominator, is not stated.
 
     Contents:
     1. The networks

@@ -17,7 +17,9 @@
     is, each node's weights of [ℓ¹] norm at most [B], and
     [URad(F|_S) ≤ ‖X‖_{2,∞} (2ρB)^L √(2 ln d)]. Here [r] bounds each
     column's norm, so [‖X‖_{2,∞} ≤ r], and the class of a layer is the
-    set of its nodes, as in the notes' proof. The base case has
+    set of its nodes, as in the notes' proof, with one activation for
+    all layers where the notes have [σ_i], under [ExcludedMiddle] (for
+    Massart's lemma). The base case has
     [ln (d + 1)] for the notes' [ln d]: the bound is for each class
     with [0] added, as [RademacherMassart.massart] is, and the notes'
     peeling step needs [0] in the class, which the coordinates of

@@ -19,8 +19,8 @@
 
     Original, following Golowich, Rakhlin and Shamir, "Size-independent
     sample complexity of neural networks", arXiv 1712.06541v5, Lemma 1,
-    p. 6, read on the rendered page, and its proof, pp. 6-7, read in the
-    LaTeX source, whose last step is this comparison with [G = g] and
+    p. 6, and its proof, pp. 6-7, read on the rendered pages, whose
+    last step is this comparison with [G = g] and
     [φ = σ], citing Ledoux and Talagrand, eq. (4.20), which was not
     read. The two-point inequality
     and its case analysis are this file's own. Here [V] is bounded, so

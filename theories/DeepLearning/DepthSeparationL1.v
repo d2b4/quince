@@ -15,8 +15,9 @@
     notes*, version 2021-10-27 v0.0-e7150f2d, section 5.2: Theorem 5.1,
     p. 35, which bounds the [L¹] distance by [1/32] for networks of at
     most [2ᴸ] nodes and [L] layers; here the widths are bounded
-    uniformly, as in DeepLearning/DepthSeparation, and the constant
-    comes from the cell count above.
+    uniformly, as in DeepLearning/DepthSeparation, the hard function
+    is any [Δᵏ⁺¹] with [4 (w + 1)ᴸ ≤ 2ᵏ] where the notes take
+    [Δ^{L²+2}], and the constant comes from the cell count above.
 
     Contents:
     1. Depth separation in [L¹]

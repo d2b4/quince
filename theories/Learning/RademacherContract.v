@@ -18,8 +18,8 @@
     by the same pairing. Bartlett and Mendelson, "Rademacher and
     Gaussian complexities", JMLR 3 (2002), Theorem 12 (4), p. 469
     (rendered), state the form with absolute values, [φ(0) = 0] and
-    the factor [2L]. Here [V] is bounded, so that the complexity of
-    each intermediate set exists.
+    the factor [2L]. Here [V] is bounded and inhabited, so that the
+    complexity of each intermediate set exists.
 
     Contents:
     1. Flipping one sign

@@ -10,10 +10,11 @@
     DeepLearning/DepthSeparation's [knots_miss_cell]).
 
     Original, written for the [L¹] form of depth separation
-    (DeepLearning/DepthSeparationL1), following the plan of Telgarsky,
+    (DeepLearning/DepthSeparationL1), on the outline of Telgarsky,
     *Deep learning theory lecture notes*, version 2021-10-27
-    v0.0-e7150f2d, section 5.2, p. 35, which bounds the integral cell
-    by cell.
+    v0.0-e7150f2d, proof of Theorem 5.1, p. 38, which counts the
+    triangles of the hard function along each affine piece of the
+    network; here the cells free of knots are counted instead.
 
     Contents:
     1. The bound on one cell

@@ -18,8 +18,8 @@
 
     Original, following Golowich, Rakhlin and Shamir, "Size-independent
     sample complexity of neural networks", arXiv 1712.06541v5, Lemma 1,
-    p. 6, read on the rendered page, and its proof, pp. 6-7, read in the
-    LaTeX source. Here [V] is bounded and inhabited, so that each
+    p. 6, and its proof, pp. 6-7, read on the rendered pages. Here [V]
+    is bounded and inhabited, so that each
     supremum exists; the paper's supremum over [‖w‖ = R] is one over
     [‖u‖ ≤ B].
 

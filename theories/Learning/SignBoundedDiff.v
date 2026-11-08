@@ -18,7 +18,8 @@
     leaves [cosh (λ d)] with [|d| ≤ c / 2], which is at most
     [exp (λ² c² / 8)] ([SignAverage.cosh_le_exp]); and [λ] is chosen by
     [RademacherMassart.bound_of_lam]. The depth [D] is positive, as
-    [bound_of_lam] needs [D ln 2 > 0].
+    [bound_of_lam] needs [D ln 2 > 0]. The results are under
+    [ExcludedMiddle].
 
     Contents:
     1. Bounded differences and the exponential moment
