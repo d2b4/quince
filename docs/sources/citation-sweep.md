@@ -39,10 +39,10 @@ none overstated, but one cited the wrong page and one the wrong section.
 
 | Verdict | Files |
 | --- | --- |
-| matches | 481 |
-| differs, says so | 240 |
+| matches | 508 |
+| differs, says so | 245 |
 | overstated, reworded | 113 |
-| wrong result or page | 79 |
+| wrong result or page | 80 |
 | source unread | 6 |
 
 ## Timing
@@ -639,6 +639,26 @@ UniMath at `5ed6c6b7` and Coq-HoTT at `fd312335`, section 7's modules (batch 40)
   `Uᵢ` of families with diagonal Kan composition, closed under Π, Σ,
   path and glue types and itself Kan; section 17, Glue types and a
   univalent universe.
+- Cohen, Coquand, Huber and Mörtberg, arXiv 1611.02108v1, Theorem 14,
+  p. 19: the cwf of cubical sets with Π, Σ and natural numbers extends
+  to fibrant types; section 17, Kan fibrations of cubical sets (d1).
+- The same, p. 19, and Appendix C: the singular cubical set of a
+  topological space is fibrant; section 17, Kan fibrations of cubical
+  sets.
+- The same, section 6.1, Figure 4, p. 13: the rules
+  `glue [1_F ↦ t] (f t) = t` and `b = glue [φ ↦ b] (unglue b)`, and
+  `Γ, φ ⊢ b : T` for `b` in Glue; section 17, Glue types and a
+  univalent universe (b2a).
+- Angiuli et al., MSCS 31(4) (2021), section 2.7, p. 443: "any partial
+  element of `A` extends to a total element" is fibrant, a
+  `(−1)`-type, and equivalent to `Contractible(A)`, remarked without
+  proof; section 17, Glue types and a univalent universe (c1b).
+- Orton and Pitts, arXiv 1712.04864v4, Corollary 6.14, p. 22: from
+  `(A, α) : Fib(Γ|Φ)`, `(B, β) : Fib Γ` and a map
+  `f : (x : Γ)(v : [Φ x]) → A(x, v) → B x`, a `(G, γ) : Fib Γ` with
+  `(A, α) = (G, γ)[ι]`, by strict glueing (Theorem 6.12, p. 21, which
+  asks `f` to be an equivalence) and ax9; section 17, Glue types and a
+  univalent universe (c4b).
 
 ## Files
 
@@ -1563,3 +1583,36 @@ UniMath at `5ed6c6b7` and Coq-HoTT at `fd312335`, section 7's modules (batch 40)
 | `theories/TypeTheory/KanPathComp.v` | matches | the same | `α e p' (φ ∨ i = 0 ∨ i = 1) (f' ∪ f0 ∪ f1) (q i)` as there |
 | `theories/TypeTheory/KanPath.v` | matches | the same, Theorem 5.15, p. 14, and Definition 5.7, p. 10 | over the cubes, uniformity proved, as the header says |
 | `theories/TypeTheory/CubeAxioms.v` | overstated, reworded | Orton and Pitts, LMCS 14(4:23) (2018), arXiv 1712.04864v4, Figure 1, p. 4, Theorems 8.2 and 8.4, pp. 27–28, text; Angiuli et al., MSCS 31(4) (2021), pp. 433–434, text, 2026-11-07 | the header and map row (f) cited ax1 to ax9; ax9, strictness, is not proved, as note 242 said. Both now say so, and ax9 with Theorem 8.2's general case is a new absent row, (f2) |
+| `theories/TypeTheory/PresheafUniverse.v` | differs, says so | Hofmann and Streicher, "Lifting Grothendieck universes", unpublished note dated spring 1997, p. 2, text, 2026-11-07 | codes in a set `U0` in place of small sets, whose type is a groupoid, as the header says. No absent row: the codes are a device for sizes, as for `PresheafTypes` in batch 46 |
+| `theories/TypeTheory/PresheafUniverseClassify.v` | matches | the same | `sf(F) ≅ Ĉ(F, U)` naturally in `F`, with `χ` and `G` as there, over the codes of `PresheafUniverse` |
+| `theories/TypeTheory/PresheafUniverseStr.v` | differs, says so | the same | the codes `uu` and `l0` as hypotheses, named; the note gives no universe structure in a cwf, as the header says |
+| `theories/TypeTheory/PresheafCofType.v` | differs, says so | Cohen, Coquand, Huber and Mörtberg, arXiv 1611.02108v1, section 8.2, "Composition structure", p. 19, text, 2026-11-07 | the codes `cofc` as hypotheses, named; `Γ, φ` a comprehension rather than a subpresheaf, named |
+| `theories/TypeTheory/PresheafPartialMap.v` | matches | Cohen, Coquand, Huber and Mörtberg, arXiv 1611.02108v1, section 8.2, Definition 15, p. 20, text | `w` a natural map and `a` an element at `ρ`, in place of terms, as the header says; the same data in the presheaf model |
+| `theories/TypeTheory/PresheafGlueFibre.v` | differs, says so | the same, Definition 15 and equations (3), p. 20 | the codes `sigc` and `idc` as hypotheses, named, as `PresheafSigma` |
+| `theories/TypeTheory/PresheafPartialMapNat.v` | matches | the same, Definition 15, p. 20 | the two equations that make `glue(φρf, tf, af)` well defined |
+| `theories/TypeTheory/PresheafGlueAction.v` | matches | the same | the restriction by cases, as there |
+| `theories/TypeTheory/PresheafGlueTop.v` | matches | the same, equations (3), p. 20 | the first equation; the header says the second is elsewhere |
+| `theories/TypeTheory/PresheafPartialSubst.v` | matches | the same | parts of the second equation |
+| `theories/TypeTheory/PresheafPartialMapSubst.v` | matches | the same | `wσ` in the second equation |
+| `theories/TypeTheory/PresheafGlueSubst.v` | matches | the same | the second equation, stated there without proof |
+| `theories/TypeTheory/GlueEquivStr.v` | matches | Cohen, Coquand, Huber and Mörtberg, arXiv 1611.02108v1, section 8.2, Definition 16, pp. 20–21, text | uniformity stated as a relation on values, as the header says |
+| `theories/TypeTheory/GlueEquivSubst.v` | matches | the same, and Theorem 17, p. 21 | the structure along a substitution, a step toward Theorem 17's equations (3) |
+| `theories/TypeTheory/GlueUnglueNat.v` | matches | the same, Definition 15, p. 20 | `unglue` as there; its naturality, which the source does not state, proved |
+| `theories/TypeTheory/GlueFamPartial.v` | matches | the same | the partial element `t` of a glued pair |
+| `theories/TypeTheory/KanCapRead.v` | matches | Angiuli et al., MSCS 31(4) (2021), section 2.11, p. 448, text, 2026-11-07 | `com^{1→0}_B` read back over `x` |
+| `theories/TypeTheory/GlueWeakBase.v` | matches | the same | `h : HFiber(f, b)` as the pair of `t` and `ω`, named |
+| `theories/TypeTheory/GlueInMor.v` | matches | Cohen, Coquand, Huber and Mörtberg, arXiv 1611.02108v1, section 8.2, Definition 15, p. 20, text | the restriction of glued elements and `unglue` where `φ` holds |
+| `theories/TypeTheory/GlueWeak.v` | matches | Angiuli et al., MSCS 31(4) (2021), section 2.11, p. 448, text | `wglue (α ↦ h)(b)(β ↦ g)` as there |
+| `theories/TypeTheory/GlueEquivCongr.v` | matches | Cohen, Coquand, Huber and Mörtberg, arXiv 1611.02108v1, section 8.2, Definition 16, pp. 20–21, text | the uniformity `eν f = eν(ρf, φf, bf, af, ωf)`, freed from the restricted element |
+| `theories/TypeTheory/GlueEquivLift.v` | matches | Angiuli et al., MSCS 31(4) (2021), section 2.11, p. 449, text | `f_eq` under `α⟨s'/z⟩`, lifted to `Γ, φ` |
+| `theories/TypeTheory/GlueEquivSieve.v` | differs, says so | the same; Cohen, Coquand, Huber and Mörtberg, arXiv 1611.02108v1, Definition 16, pp. 20–21; Angiuli et al., MSCS 31(4) (2021), section 2.7, pp. 442–443, text | the extension `c` is the equivalence structure of Cohen et al.'s Definition 16, not `contr_extend_partial` of contractible fibres, as the header's two citations and note 255 say. The rest is a new absent row, Glue types and a univalent universe (c1b) |
+| `theories/TypeTheory/GlueEquivFam.v` | matches | Angiuli et al., MSCS 31(4) (2021), section 2.11, p. 449, text | the two components of `c` |
+| `theories/TypeTheory/GlueEquivLaws.v` | matches | the same, and `glue_to_fiber`, p. 448 | `c` restricted on `β` and `s = s'` |
+| `theories/TypeTheory/GlueIcomProblem.v` | matches | the same, pp. 448–449 | `b'`, the filler at `s'`, taken as the composite itself (note 256) |
+| `theories/TypeTheory/GlueIcom.v` | matches | the same, p. 449 | `icom := wglue (α⟨s'/z⟩ ↦ c) (b') [...]` as there |
+| `theories/TypeTheory/GlueWeakAt.v` | matches | the same | uniformity, automatic in the source's internal language, proved |
+| `theories/TypeTheory/GlueKan.v` | matches | the same; Cohen, Coquand, Huber and Mörtberg, arXiv 1611.02108v1, Theorem 17, p. 21 | `icom_G` as the total structure, from an equivalence structure as in Theorem 17 and `GlueEquivSieve`; uniformity proved, as the header says |
+| `theories/TypeTheory/KanAdjustFill.v` | matches | Angiuli et al., MSCS 31(4) (2021), section 2.7, p. 443, text | the face `β` is `∀z. φ` along the line, as the header says |
+| `theories/TypeTheory/KanAdjust.v` | matches | the same | `adjust_com` and its agreement with `pcom` on `β` |
+| `theories/TypeTheory/GlueRestrict.v` | matches | Cohen, Coquand, Huber and Mörtberg, arXiv 1611.02108v1, section 6.1, Figure 4, p. 13, text | `Glue [1_F ↦ (T, f)] A = T` read under `φ`, as the header says |
+| `theories/TypeTheory/GlueAligned.v` | wrong result or page | Angiuli et al., MSCS 31(4) (2021), section 2.11, p. 449, text; Orton and Pitts, LMCS 14(4:23) (2018), arXiv 1712.04864v4, Theorems 6.8, p. 19, and 6.13, p. 22, rendered, 2026-11-07 | the header is right; map row (c4b) cited Orton and Pitts's Theorem 6.8, the unaligned Glue structure, for the aligning step, which is their Theorem 6.13 (adapting composition structures along `∀(i : I). Φ`). The row now cites 6.13, and the section 17 hint lists it |

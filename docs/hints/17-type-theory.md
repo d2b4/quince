@@ -331,7 +331,9 @@ typechecked at `05b6a89`.
   `U(I) = FTy₀(y I)`, with decoding and codes inverse. Corollary 11
   (p. 16): univalence, in the syntax.
 - Orton and Pitts (2018): Theorem 6.8 (p. 19), composition for
-  glueing; Definition 6.11 and Theorem 6.12 (p. 21) and Corollary 6.14
+  glueing, not aligned with `A` on `Γ|Φ`; Theorem 6.13 (p. 22),
+  adapting a composition structure along `∀(i : I). Φ`, the aligning
+  step; Definition 6.11 and Theorem 6.12 (p. 21) and Corollary 6.14
   (p. 22), strict glueing; Theorems 7.2 and 7.3 (p. 23), converting
   paths to equivalences and back; Theorem 7.4 (p. 25), univalence for
   the universe of fibrations. Theorem 8.4 (p. 28): ax9 holds for the Hofmann–Streicher
