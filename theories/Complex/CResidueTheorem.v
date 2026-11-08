@@ -4,9 +4,11 @@
     Original. M. Beck, G. Marchesi, D. Pixton and L. Sabalka, A First Course in
     Complex Analysis, edition 1.6 (August 2025), Theorem 9.2.2 (p. 144), read in
     the authors' PDF on the rendered page. Beck takes any path homotopic to [0]
-    in a region, and subdivides it into circles around the singularities. Here
-    the path is a circle, and each singularity is taken away in turn by
-    subtracting its principal part (Complex/CIsolatedSplit, Complex/CPoleRemoved).
+    in a region, and subdivides it into circles around the singularities; Beck
+    proves that only finitely many lie inside the path, and allows others outside
+    it. Here the path is a circle, the singularities are a given list, all inside
+    it, and [f] has a derivative everywhere else on a larger disc. Each
+    singularity is taken away in turn by subtracting its principal part (Complex/CIsolatedSplit, Complex/CPoleRemoved).
     The singularities are listed without repetition, since a repeated one would
     count its residue twice.
 
@@ -112,6 +114,8 @@ Section ResidueTheorem.
       rewrite (pole_removed_off _ _ _ _ _ nc). cring_paths.
   Qed.
 
+  (** Beck, Theorem 9.2.2, on a circle, for a given list of singularities inside it
+      and none elsewhere in the disc of radius [R0]. *)
   Theorem residue_theorem_circle (f f' : C -> C) (c : C) (R0 r : R) (hr : 0 < r) (hrR : r < R0)
     (ps : list C) (res : C -> C) (hd : list_nodup ps)
     (hin : forall p, InList p ps -> Cmod (p - c) < r)

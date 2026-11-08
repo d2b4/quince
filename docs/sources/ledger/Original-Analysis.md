@@ -414,7 +414,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Complex/CPrincipalPart.v` | original over `Complex/CLaurent`; Beck 9.2.1's coefficient as a principal part's integral, and the split of a pole by induction on its order |
 | `theories/Complex/CResidue.v` | original over `Complex/CPrincipalPart`; residues as integrals around small circles, following Beck 8.3.9 and 9.2.1, and poles |
 | `theories/Complex/CPoleRemoved.v` | original over `Complex/CResidue`; a principal part subtracted; no source |
-| `theories/Complex/CResidueTheorem.v` | original over `Complex/CPoleRemoved`, `CIsolatedSplit`; Beck 9.2.2 on a circle, by induction on the list of singularities |
+| `theories/Complex/CResidueTheorem.v` | original over `Complex/CPoleRemoved`, `CIsolatedSplit`; Beck 9.2.2 on a circle, for a given finite list of singularities, all inside it, where Beck proves finiteness and allows singularities outside the path; by induction on the list |
 | `theories/Complex/CArgument.v` | original over `Complex/CResidue`; Beck 9.3.2 on a circle, for a given factorization with zeros listed by repetition |
 | `theories/Complex/CRouche.v` | original over `Complex/CArgument`; Beck 9.3.3 on a circle, a primitive of `1 / w` on the disc about `1` in place of `Log` |
 | `theories/Complex/CDiscCompact.v` | original over `Topology/CompactProduct`, `CompactInterval`; a closed disc in `C` through `R * R`; no source |

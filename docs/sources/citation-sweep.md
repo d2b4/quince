@@ -37,9 +37,9 @@ none overstated, but three cited the wrong page or result.
 
 | Verdict | Files |
 | --- | --- |
-| matches | 174 |
-| differs, says so | 111 |
-| overstated, reworded | 39 |
+| matches | 178 |
+| differs, says so | 122 |
+| overstated, reworded | 40 |
 | wrong result or page | 15 |
 | source unread | 4 |
 
@@ -271,6 +271,19 @@ Beck, Marchesi, Pixton and Sabalka, *A First Course in Complex Analysis*, editio
   is apart from zero at one of any `n + 1` distinct points, so a
   nonconstant one is apart from zero somewhere; section 25, The
   fundamental theorem of algebra (b3).
+
+Beck, Marchesi, Pixton and Sabalka, *A First Course in Complex Analysis*, edition 1.6 (August 2025), authors' PDF, pp. 129–131, 144 and 148–149 (batch 32):
+
+- Beck, p. 129, Example 8.3.4: `1 / sin z = z⁻¹ + z / 6 + 7 z³ / 360 +
+  31 z⁵ / 15120 + ⋯` for `0 < |z| < π`; section 25, Laurent series (a).
+- the same, p. 131, Corollary 8.3.7: two Laurent series that converge to
+  the same function on an annulus have the same coefficients; section 25,
+  Laurent series (a).
+- the same, p. 131, Corollary 8.3.8: a map holomorphic on `G ∖ {z₀}` has a
+  Laurent series about `z₀` converging for `0 < |z - z₀| < R`, with `R` at
+  least the distance from `z₀` to `∂G`; section 25, Laurent series (a).
+- the same, p. 148, Definition 9.3.1: `f` is meromorphic on a region if it
+  is holomorphic there except for poles; section 25, Laurent series (c1).
 
 ## Files
 
@@ -602,7 +615,7 @@ Beck, Marchesi, Pixton and Sabalka, *A First Course in Complex Analysis*, editio
 | `theories/Complex/CCoefficient.v` | differs, says so | Beck, Marchesi, Pixton and Sabalka, edition 1.6, authors' PDF, Corollary 8.1.13, p. 124, rendered, and Tao, Math 246A Notes 3 (2016-10-02), the page's HTML, Corollary 29 | the header names the coefficient for the derivative and the bound on the circle; the derivative form is now row (c2) |
 | `theories/Complex/CAnalytic.v` | overstated, reworded | Beck, Marchesi, Pixton and Sabalka, edition 1.6, authors' PDF, Theorem 8.1.8, p. 123, rendered, and Tao, Math 246A Notes 3 (2016-10-02), the page's HTML, Corollary 20 | cited both; the statement is Tao's on a disc, where Beck's takes any simple closed path and gives one series on the whole disc. Header, ledger and map row (c) now say so; the rest is row (c2) |
 | `theories/Complex/CAnalyticDeriv.v` | matches | Beck, Marchesi, Pixton and Sabalka, edition 1.6, authors' PDF, Theorems 8.1.2 and 8.1.8, pp. 121 and 123, rendered | cites the two theorems as the steps of its proof, as the header says |
-| `theories/Complex/CPsIdentity.v` | matches | Beck, Marchesi, Pixton and Sabalka, *A First Course in Complex Analysis*, edition 1.6 (August 2025), authors' PDF, the proof of Theorem 8.2.1, p. 126, rendered, 2026-11-07 | cites the proof whose argument the file redoes one coefficient at a time, as the header says |
+| `theories/Complex/CPsIdentity.v` | differs, says so | Beck, Marchesi, Pixton and Sabalka, *A First Course in Complex Analysis*, edition 1.6 (August 2025), authors' PDF, the proof of Theorem 8.2.1, p. 126, rendered, 2026-11-07 | the argument of the proof, as a lemma on power series, redone one coefficient at a time, as the header says; batch 32 corrected the verdict from "matches", a step of a proof being "differs, says so" as in batch 30 |
 | `theories/Complex/CLiouville.v` | matches | the same, Corollary 5.3.4, p. 86, rendered | the statement is Beck's; the proof through the coefficients, as the header says |
 | `theories/Analysis/IntegralPositive.v` | matches | none | cites no work |
 | `theories/Complex/CIdentityDisc.v` | differs, says so | the same, Theorem 8.2.2 and Corollary 8.2.3, pp. 126–127, rendered | the header names the disc for Beck's region; the points avoid the limit, as in Corollary 8.2.3, where 8.2.2 has distinct points; the region form is now row (b2) |
@@ -619,3 +632,19 @@ Beck, Marchesi, Pixton and Sabalka, *A First Course in Complex Analysis*, editio
 | `theories/Algebra/PolyTranslate.v` | matches | none | cites no numbered result |
 | `theories/Complex/KneserSeq.v` | differs, says so | the same, the proof of Lemma 5, (3) and (4), p. 11, rendered | one step of the proof, the sequence and its limit, as the header says; Lemma 5 itself is `KneserFta`'s |
 | `theories/Complex/KneserFta.v` | matches | the same, Lemma 5, pp. 11–12, and Theorem 1 and its proof, pp. 12–13, rendered | `fta_monic` is Lemma 5 and `fta_nonconstant` Theorem 1, with `≠` for their apartness; the proof's differences are in the header |
+| `theories/Complex/CAnnulus.v` | matches | Beck, Marchesi, Pixton and Sabalka, edition 1.6, authors' PDF, Theorem 8.3.5, p. 129, rendered, 2026-11-07 | cites the theorem for the annulus `A` only |
+| `theories/Complex/CCircleJoint.v` | matches | none | cites no work |
+| `theories/Complex/CCircleRadius.v` | differs, says so | the same, the proof of Theorem 8.3.5, p. 131, rendered | the step Beck takes from Theorem 4.3.4, on circles only and by differentiating under the integral, as the header says |
+| `theories/Complex/CSeriesOutside.v` | differs, says so | the same, pp. 130–131, rendered | the proof's expansion of the integral over `γ₁`, as the header says |
+| `theories/Complex/CLaurent.v` | matches | the same, Theorem 8.3.5, pp. 129–131, rendered | Beck's statement, with `b k = c₋ₖ₋₁` as the header says; the coefficients are named by their integrals, which `path_integral_exists` gives |
+| `theories/Complex/CPrincipalPart.v` | differs, says so | the same, Definition 9.2.1, p. 144, rendered | cites the definition for `c₋₁` only; a principal part is defined by its integrals, as the header says |
+| `theories/Complex/CResidue.v` | differs, says so | the same, Definition 9.2.1 and Theorem 9.2.2, p. 144, and Corollary 8.3.9, p. 131, rendered | the header names the residue as the integral around small circles, where Beck's is the coefficient `c₋₁` |
+| `theories/Complex/CPoleRemoved.v` | matches | none | cites no work |
+| `theories/Complex/CResidueTheorem.v` | overstated, reworded | the same, Theorem 9.2.2 and its proof, p. 144, rendered | named the circle, but not that the singularities are a given list, all inside the circle, where Beck proves that finitely many lie inside the path and allows others outside it. Header, docstring and ledger now say so; the rest is row (b2) |
+| `theories/Complex/CArgument.v` | differs, says so | the same, Theorem 9.3.2 and its proof, p. 148, rendered | the header names the circle, no poles, zeros listed with repetition and the factorization a hypothesis; the rest is row (c3) |
+| `theories/Complex/CRouche.v` | differs, says so | the same, Theorem 9.3.3 and its proof, p. 149, rendered | the header names the circle and the counts of given factorizations; the rest is row (c3) |
+| `theories/Complex/CDiscCompact.v` | matches | none | cites no work |
+| `theories/Complex/CZeroOrder.v` | differs, says so | the same, the proof of Theorem 9.3.2, p. 148, rendered | the factorization in the proof, on a disc, as the header says |
+| `theories/Complex/CZerosFactor.v` | differs, says so | the same, the proof of Theorem 9.3.2, Theorem 9.3.3 and Example 9.3.4, pp. 148–149, rendered | Theorem 9.3.3 on a circle with counts that exist, the circle's hypotheses at every point of modulus `r`, as the header says; `zero_count_beck` is Example 9.3.4 |
+| `theories/Complex/CPrincipalSeries.v` | differs, says so | the same, Definition 9.2.1, p. 144, rendered | cites the definition for `c₋₁` only, as the header says |
+| `theories/Complex/CIsolatedSplit.v` | differs, says so | the same, Definition 9.2.1 and the proof of Theorem 9.2.2, p. 144, rendered | a step of the proof, the singularity split off by the Laurent series in place of moving the path, as the header says |
