@@ -14,10 +14,11 @@
     pp. 5-6: Definition 1 (polynomial bounds, by a monotone
     polynomial), Definition 2 (polynomial-time computability, with the
     result size bounded), Definitions 3-5 (P, NP by verifiers,
-    reductions) and Lemma 7.3 (reductions a preorder). Here inputs are
-    bit strings measured by their length, not general encodable types
-    measured by encoding size; the two differ by a constant factor
-    ([tsize_enc_list_le]). The proofs are original.
+    reductions) and Lemma 7.3 (reductions a preorder). Here inputs and
+    certificates are bit strings measured by their length, where theirs
+    are general encodable types measured by encoding size and, in
+    Definition 4, L-terms; length and encoding size differ by a constant
+    factor ([tsize_enc_list_le]). The proofs are original.
 
     Contents:
     1. Pairs of bit strings
@@ -153,7 +154,8 @@ Definition InP (p : list Bool -> Type) : HProp := InPOn enc_list length p.
 (** NP by verifiers (Definition 4): a relation decided in polynomial
     time on pairs, which implies [p], with a certificate of polynomially
     bounded length for each instance of [p]. Gäher and Kunze's item 3
-    bounds the certificate by [f ‖⌜y⌝‖]; the input [x] is meant. *)
+    bounds the certificate by [f ‖⌜y⌝‖]; the input [x] is meant. Their
+    certificates are L-terms; here they are bit strings. *)
 Definition InNP (p : list Bool -> Type) : HProp
   := Build_HProp (merely {R : list Bool -> list Bool -> Type & {b : nat -> nat &
        (InPOn enc_pair pair_size (fun z => R (fst z) (snd z))

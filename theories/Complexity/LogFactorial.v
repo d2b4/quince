@@ -4,8 +4,9 @@
     [ln n! ≤ n ln n ≤ 4 ln n!] for [n ≥ 1].
 
     Original, following Morin, *Open Data Structures (in Java)*,
-    edition 0.1G, section 11.1.4, p. 237, where [log(n!) = n log n -
-    O(n)] is left as Exercise 11.11. Statement only; the proof is
+    edition 0.1G, section 11.1.4, p. 235, where [log(n!) = n log n -
+    O(n)] is left as Exercise 11.11 (p. 245); the error term [O(n)] is
+    not proved here, only the weaker [Θ]. The proof is
     original and needs no Stirling bound (those in
     [Analysis/StirlingSequence] rest on [ExcludedMiddle]).
 

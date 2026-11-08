@@ -43,10 +43,10 @@ none overstated, but one cited the wrong page and one the wrong section.
 
 | Verdict | Files |
 | --- | --- |
-| matches | 582 |
-| differs, says so | 259 |
-| overstated, reworded | 121 |
-| wrong result or page | 86 |
+| matches | 585 |
+| differs, says so | 262 |
+| overstated, reworded | 124 |
+| wrong result or page | 87 |
 | source unread | 6 |
 
 ## Timing
@@ -718,6 +718,11 @@ recurrences", MIT, 1996-10-09 (batch 54):
 - p. 2, Examples: five recurrences with their `p` and solutions, among
   them `T(x) = T(x/2) + Θ(log x)` with `p = 0` and `T = Θ(log² x)`;
   section 18, Recurrences (c3).
+- Morin, *Open Data Structures (in Java)*, edition 0.1G, Theorem 11.6, p. 238: the expected number of comparisons of any comparison-based sort on a random permutation of `{1,...,n}` is at least `log(n!)`; section 18, Lower bounds by counting.
+- The same, Exercises 11.12 and 11.13, p. 245: a binary tree with `k` leaves has height at least `log k`, and a random leaf has expected height at least `log k`; section 18, Lower bounds by counting.
+- Forster, Kunze and Roth, arXiv 1902.07515v1, Theorem 2, p. 3: over a finite alphabet, `f` into `{true, false}` L-computable in time `T` and space `S`, both `Ω(n)`, is computable by a Turing machine in `poly(T(n))` and `O(S(n))`, and conversely; section 18, A reasonable machine model.
+- The same, p. 3: `s_E` reduces to `true` in `Θ(n)` steps through a term of size `Ω(2ⁿ)`, the size explosion; section 18, A reasonable machine model.
+- Gäher and Kunze, ITP 2021, p. 6: in Definition 4 any certificate type `Y` may replace L-terms when its encoding is injective and decodable in polynomial time; section 18, Complexity classes.
 
 ## Files
 
@@ -1777,3 +1782,13 @@ recurrences", MIT, 1996-10-09 (batch 54):
 | `theories/Complexity/AkraBazziNatSteps.v` | matches | none | cites no work |
 | `theories/Complexity/AkraBazziNat.v` | matches | the same, p. 6, rendered 2026-11-07 | `hᵢ(x) = ⌈bᵢ x⌉ - bᵢ x` with `\|hᵢ(x)\| < 1`, as quoted; the theorem over the naturals and the floor are original, as the header says |
 | `theories/Analysis/NatRound.v` | matches | none | cites no work |
+| `theories/Complexity/DecisionTree.v` | overstated, reworded | Morin, *Open Data Structures (in Java)*, edition 0.1G, proof of Theorem 11.5, p. 237, rendered 2026-11-07 | the header and map row (a) cited Theorem 11.5 and named `n!` leaves; the file proves the counting step for any injective evaluation. Theorem 11.5 is `SortingBound`'s. Reworded; (a)'s remainder is (b) |
+| `theories/Complexity/SortingBound.v` | overstated, reworded | the same, Theorem 11.5, p. 237, p. 235, and Exercise 11.11, p. 245, rendered | the header cited Exercise 11.11; the file proves `n! ≤ nⁿ ≤ (n!)⁴`. Reworded; the `n log n - O(n)` form is absent row (c) |
+| `theories/Complexity/LogFactorial.v` | wrong result or page | the same, pp. 235 and 245, rendered | the header and ledger note 98 said p. 237 for the sentence on p. 235; Exercise 11.11 is on p. 245. Corrected, with the unproved error term named |
+| `theories/Complexity/WeakCbv.v` | differs, says so | Forster, Kunze and Roth, arXiv 1902.07515v1, Definitions 3 and 4, and the remark after Definition 4, p. 6, rendered 2026-11-07 | the capturing substitution replaced by `inst` on closed terms, named |
+| `theories/Complexity/WeakCbvMeasures.v` | matches | the same, Definition 1, p. 2, text, and section 2.1's size and `⇓`, p. 6, rendered | `path_space` takes the maximum over the first and last terms as well, as Definition 1 does |
+| `theories/Combinatorics/GraphPaths.v` | matches | UniMath at `5ed6c6b7`, `Combinatorics/GraphPaths.v`, lines 1-25 and the declaration list | `gpaths_of_length` and `IsSymmetric` as upstream; `gpaths_of_length_concat` an original addition, as the header says |
+| `theories/Complexity/ScottEncoding.v` | matches | the same paper, p. 3, rendered 2026-11-07, `true := λxy.x`; Gäher and Kunze, ITP 2021, p. 5, rendered 2026-11-07 | the Scott encodings of strings are written out here, as ledger note 100 says neither paper does |
+| `theories/Complexity/LComputable.v` | differs, says so | Forster, Kunze and Roth, p. 3, rendered | no space bound, the program an abstraction, a given size: named in the header, the docstring and ledger note 100. The space bound is absent row (b2) |
+| `theories/Complexity/ComplexityClasses.v` | overstated, reworded | Gäher and Kunze, section 3, Definitions 1-4, p. 5, and 5 and Lemma 7.3, p. 6, rendered | Definition 4's certificates are L-terms, the file's bit strings, and neither the header, the docstring nor ledger note 101 said so. They do now; the general form is absent row (a2) |
+| `theories/Complexity/NPHardness.v` | differs, says so | the same, Definition 6 and Lemma 7.1-7.2, p. 6, rendered | over bit strings, named in ledger note 102 and now in the header; the general form is absent row (a2) |

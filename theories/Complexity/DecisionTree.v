@@ -6,10 +6,13 @@
     [log₂ |X|] queries.
 
     Original, following Morin, *Open Data Structures (in Java)*,
-    edition 0.1G, section 11.1.4, Theorem 11.5, p. 237 (the comparison
-    tree has at least [n!] leaves, and a binary tree with [k] leaves
-    has height at least [log k]). Statements only; the proofs are
-    original: each input goes to its path, a function [Fin k -> Bool],
+    edition 0.1G, section 11.1.4, the proof of Theorem 11.5, p. 237:
+    its counting step (a binary tree with [k] leaves has height at
+    least [log k]), for any injective evaluation on a finite type.
+    Theorem 11.5 itself, with a comparison tree having at least [n!]
+    leaves, is [sorting_worst_case] in [Complexity/SortingBound].
+    Statements only; the proofs are original: each input goes to its
+    path, a function [Fin k -> Bool],
     and the pigeonhole principle [leq_inj_finite] with [fcard_arrow]
     bounds [|X|].
 

@@ -9,8 +9,11 @@
     Original, following Morin, *Open Data Structures (in Java)*,
     edition 0.1G, section 11.1.4, Theorem 11.5, p. 237 (the comparison
     tree has at least [n!] leaves, so some input costs [log(n!)]
-    comparisons), and its Exercise 11.11 ([log(n!) = n log n - O(n)]).
-    Statements only; the proofs are original. The keys are a
+    comparisons), with an algorithm taken as its comparison tree. The
+    theorem's [log(n!) = n log n - O(n)], left as Exercise 11.11 (p.
+    245), is not proved: the bounds here give only the weaker [Θ] of
+    [Complexity/LogFactorial]. Statements only; the proofs are
+    original. The keys are a
     permutation [s : Fin n <~> Fin n], the relative order of [n]
     distinct keys, as in the source; the leaf reached on [s] must be
     the inverse of [s].

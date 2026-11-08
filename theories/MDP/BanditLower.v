@@ -11,7 +11,11 @@
     global convergence rates of softmax policy gradient methods", arXiv
     2005.06392v3, lemma 5 and theorem 2 (page 4) and the remark on
     non-unique optimal actions (page 5); theirs [5/(c² t)] at
-    [η = 2/5] for a unique optimal arm; nothing copied.
+    [η = 2/5] for a unique optimal arm, with [c] their infimum. Their
+    inequality for several optimal arms, (67) (page 13), has [|A⋆|]
+    where [share_lojasiewicz] has [|l|]: Cauchy-Schwarz runs here over
+    the whole list, so the rate carries the factor [|l|] even for one
+    optimal arm, where theirs has none. Nothing copied.
 
     Contents:
     1. The Łojasiewicz inequality for the optimal share
@@ -65,7 +69,7 @@ Section Lower.
 
 
   (** The Łojasiewicz inequality for the optimal share:
-      [(π(A⋆) δ)² ≤ |l| G]. *)
+      [(π(A⋆) δ)² ≤ |l| G]; Mei et al.'s (67) has [|A⋆|] for [|l|]. *)
   Theorem share_lojasiewicz (t : nat)
     : (pO t * bandit_gap l r astar (th t)) * (pO t * bandit_gap l r astar (th t)) ≤ K * G t.
   Proof.
@@ -96,7 +100,8 @@ Section Lower.
   (** * 2. The rate from any start *)
 
   (** Mei et al.'s theorem 2 from any start: with [c] the lower bound of
-      [share_lower], [δ_T (1 + η (1 - η/2) c² T / |l|) ≤ 1]. *)
+      [share_lower], [δ_T (1 + η (1 - η/2) c² T / |l|) ≤ 1]; the factor
+      [|l|] is not in theirs. *)
   Theorem bandit_rate_any_start
     : merely {c : R & ((0 < c) * (forall T : nat,
         (bandit_gap l r astar (th T) * (1 + ascent_coef η * (c * c) / K * INR T) ≤ 1)%hierarchy))%type}.

@@ -7,8 +7,9 @@
 
     Original, following Gäher and Kunze, "Mechanising complexity
     theory: the Cook-Levin theorem in Coq", ITP 2021, section 3, p. 6:
-    Definition 6 (NP-hardness and NP-completeness) and Lemma 7.1-7.2.
-    The proofs are original.
+    Definition 6 (NP-hardness and NP-completeness) and Lemma 7.1-7.2,
+    over the bit strings of [Complexity/ComplexityClasses]. The proofs
+    are original.
 
     Contents:
     1. Running a program on a pair's first component
