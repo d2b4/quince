@@ -18,7 +18,9 @@
     Heyting algebra with joins over every type, as in
     [Logic/FamilyHyperdoctrine], and must be a set to be an object of
     the base. Subsets are the case [A = HProp] read through
-    [Logic/PowersetHyperdoctrine], whose order is inclusion.
+    [Logic/PowersetHyperdoctrine], whose order is inclusion. Their
+    quantifiers go along every map, [∀f(φ)(j) = ⋀{φ(i) | f(i) = j}]; here
+    along the projections, as in [Logic/Tripos].
 
     Contents:
     1. Families

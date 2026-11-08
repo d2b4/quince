@@ -21,7 +21,11 @@
     [(id_I × f)^*(∈_I)] up to equivalence for some [f]; that property
     is taken here as the definition, over any base with chosen binary
     products. The variable comes last, as for the quantifiers of
-    [Logic/Hyperdoctrine], so comprehension is along [χ × 1]. UniMath's
+    [Logic/Hyperdoctrine], so comprehension is along [χ × 1]. Their
+    Definition 1.2 has quantifiers along every map, with the Beck
+    condition along every pullback; here they are the adjoints along
+    projections, and equality along contractions, of
+    [Logic/Hyperdoctrine]. UniMath's
     [CategoryTheory.Hyperdoctrines.Tripos] (power objects, weak
     triposes, and that every tripos is weak) was read for comparison
     only; its formulas are equal, not equivalent, and its axiom (CA) is

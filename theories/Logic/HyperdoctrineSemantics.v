@@ -22,7 +22,8 @@
     ([hinterp_foshift], [hinterp_foform_inst]).
 
     Original, following Jacobs, *Categorical Logic and Type Theory*
-    (Elsevier, 1999), section 4.3, pp. 246-247: a model is one of the
+    (Elsevier, 1999), section 4.3, pp. 246-248 ([⊤], [∧], [∃] and
+    equality on p. 247, [⊥], [∨], [⊃] and [∀] on p. 248): a model is one of the
     signature's terms in the base with a predicate object over
     [M(σ₁) × ... × M(σₙ)] for each predicate symbol, and a formula in
     context [Γ] is interpreted over [M(Γ)], the connectives in the

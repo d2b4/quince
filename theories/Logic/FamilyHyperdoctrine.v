@@ -21,7 +21,9 @@
     family fibration [Fam(A) -> Sets] is a first-order fibration, with
     joins giving simple coproducts, meets defined from joins giving
     simple products, and the bottom element giving equality as in
-    Example 3.4.4 (iii), p. 194. Here [H] is a Heyting algebra with
+    Example 3.4.4 (iii), p. 194, which is [X(i, j)] where [j = j'] and
+    the initial object elsewhere; here it is the join over the paths
+    [y = z], which needs no decidable equality. Here [H] is a Heyting algebra with
     joins over every type ([Hierarchy/CompleteLattice]); its meets over
     a type are [inf], the join of the lower bounds.
 

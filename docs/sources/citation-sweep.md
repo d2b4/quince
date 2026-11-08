@@ -44,7 +44,7 @@ none overstated, but one cited the wrong page and one the wrong section.
 | Verdict | Files |
 | --- | --- |
 | matches | 596 |
-| differs, says so | 326 |
+| differs, says so | 332 |
 | overstated, reworded | 130 |
 | wrong result or page | 93 |
 | source unread | 6 |
@@ -758,6 +758,13 @@ recurrences", MIT, 1996-10-09 (batch 54):
 - The same, Example 4.2.4, p. 236: the category `Alg(Σ, Π)` of models and their homomorphisms, and Kripke models as functors from a poset to it; section 19, Hyperdoctrines (b).
 - The same, section 3.4, p. 191: in the presence of fibred exponents, left adjoints to the contractions `δ^*` induce right adjoints to them (Exercise 3.4.2); section 19, Hyperdoctrines (a).
 - The same, Theorem 4.4.4, p. 258: for a category with finite limits, being regular is equivalent to the inclusion `Sub(B) → B^→` having a fibred left adjoint, to `Sub` having coproducts `∐_u` satisfying Frobenius, to its having simple coproducts satisfying Frobenius, and to `Sub` being a regular fibration; section 19, Subobjects and regular logic (c).
+- Jacobs, *Categorical Logic and Type Theory* (1999), Definition 4.3.1, p. 248: morphisms of regular, coherent and first-order fibrations, preserving their structure; section 19, Hyperdoctrines (d2).
+- The same, Example 4.2.5, pp. 239-240: the frame `O(X)` of a space gives Tarski's interpretation, the coproduct `∪`, the product `Int(∩)` and implication `Int((X - U) ∪ V)`; section 19, Hyperdoctrines (e).
+- The same, Example 4.2.6, p. 240: Kleene's realisability as a set-indexed preorder of non-standard predicates `(PN)^I`; section 19, Hyperdoctrines (f).
+- Hyland, Johnstone and Pitts, "Tripos theory" (1980), Remark 1.3 (i), p. 207, and Remark 1.5, p. 210: preservation of implication is equivalent to either Frobenius reciprocity or its dual for `∀`; section 19, Hyperdoctrines (f).
+- The same, Example 1.6 (ii), p. 211: a filter on a locale, and on any tripos, gives a new tripos; section 19, Hyperdoctrines (f).
+- The same, Example 1.6 (iii), p. 211: maps with finite image into an infinite Heyting algebra form an indexed preorder with no generic predicate, so no tripos; section 19, Hyperdoctrines (f).
+- The same, Example 1.7, p. 211: realizability triposes over a partial applicative structure; section 19, Hyperdoctrines (f).
 
 ## Files
 
@@ -1914,3 +1921,9 @@ recurrences", MIT, 1996-10-09 (batch 54):
 | `theories/Logic/HyperdoctrineLaws.v` | differs, says so | the same, Definition 4.2.1, p. 233, Lemma 1.9.12, p. 102, rendered; Exercise 3.4.2 (i), p. 199, text | the derivation of Frobenius from exponents is Jacobs's own Lemma 1.9.12, credited only to UniMath before, now cited; that it is the half of an isomorphism now named |
 | `theories/Logic/PowersetHyperdoctrine.v` | differs, says so | the same, Example 4.2.3, pp. 235-236, rendered | quotations exact; `HProp`-valued fibres named already; the base, which Jacobs takes to be the sorts of a model, now named in the header; the model's fibration is the new absent row (b2) |
 | `theories/Logic/SubobjectHyperdoctrine.v` | differs, says so | the same, Theorem 4.4.4, p. 258, Theorem 4.5.5 and proof, pp. 267-268, rendered | chosen binary products and the form of equality named already; only the first half of the proof, and the unproved converse, now named; the converse is row (e3f) |
+| `theories/Logic/HyperdoctrineSemantics.v` | differs, says so | Jacobs, *Categorical Logic and Type Theory* (Elsevier, 1999), section 4.3, pp. 246-248, Notation 3.4.2, p. 191, rendered, 2026-11-08 | one sort and equality over the terminal object named already; the interpretation of `⊥`, `∨`, `⊃`, `∀` is on p. 248, now cited |
+| `theories/Logic/HyperdoctrineSoundness.v` | differs, says so | the same, Lemma 4.3.3 and Definition 4.3.2, p. 249, rendered | Lemma 4.3.3 is for a model that is a morphism of fibrations and has no proof, now named in the header; the morphism form is the new absent row (d3) |
+| `theories/Logic/FamilyHyperdoctrine.v` | differs, says so | the same, Example 4.2.5, pp. 239-240, Example 3.4.4 (iii), p. 194, rendered | a complete Heyting algebra with `inf` for a frame named already; equality as a join over paths, where Jacobs splits on `j = j'`, now named in the header |
+| `theories/Logic/Tripos.v` | differs, says so | Hyland, Johnstone and Pitts, "Tripos theory", Math. Proc. Camb. Phil. Soc. 88 (1980), Definition 1.2 and Remark 1.3 (ii), p. 207, rendered, 2026-11-08, from the authors' copy | power objects as the definition, the base and the variable last named already; Definition 1.2's quantifiers along every map and Beck along every pullback now named, the remainder is the new absent row (f2); Pitts (2002) not read, named already |
+| `theories/Logic/GenericPredicate.v` | differs, says so | the same, Definition 1.2 (iii) and Remark 1.3 (ii), p. 207, rendered | code chosen as there, quotation of `∈_I` exact; the base and the exponentials named already |
+| `theories/Logic/SetTripos.v` | differs, says so | the same, Example 1.6 (i), pp. 210-211, rendered | locale as a set-valued complete Heyting algebra and univalence for `HProp` named already; quantifiers only along projections now named |

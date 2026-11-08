@@ -25,7 +25,10 @@
     Original, following Jacobs, *Categorical Logic and Type Theory*
     (Elsevier, 1999), Lemma 4.3.3 (Soundness), p. 249, for first-order
     logic in a first-order fibration, and [Logic/FirstOrderSoundness]
-    for the shape of the proof.
+    for the shape of the proof. Lemma 4.3.3 is for a model that is a
+    morphism of first-order fibrations and has no proof in the book;
+    here a model is a structure in a hyperdoctrine, and soundness is
+    an induction on derivations.
 
     Contents:
     1. Equality through morphisms
