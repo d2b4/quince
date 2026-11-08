@@ -791,6 +791,7 @@ one section by these rules ([reviewing.md](reviewing.md)).
 - `_build/default/audit/Assumptions.out` with an old mtime after a change: dune's shared
   cache hard-links an identical output. Ask `dune build -j1 audit/Assumptions.out`, not the
   mtime; a `make verify` of about 10 s after a full build has run the audit (2026-10-30).
+- An outer `timeout` shorter than `scripts/verify.py`'s own bound kills the script but leaves its `make verify` and `dune build` running, and the next run stops with "Another Dune instance is currently running": a full rebuild after a comment edit takes about 520 s, so give it `timeout 590`, and if one was orphaned stop only those two PIDs (2026-11-08).
 
 ## Other tactics: truncations, destruct and induction
 
