@@ -8,8 +8,11 @@
 
     Original, following Pfenning, "Lecture notes on sequent calculus",
     15-317 Constructive Logic, Lecture 9 (Carnegie Mellon, 3 October
-    2017), Theorems 4 and 5 (weakening and contraction, p. L9.7). Those
-    notes are propositional; substitution is this file's. Moved here
+    2017), Theorems 4 and 5 (weakening and contraction, p. L9.7), but
+    only that the sequent stays derivable: the theorems' "with a
+    structurally identical deduction" is not stated here, and
+    [Logic/CutAdmissible] needs no derivation height. Those notes are
+    propositional; substitution is this file's. Moved here
     from [Logic/CutAdmissible], sections 1 and 2, on 2026-10-30.
 
     Contents:

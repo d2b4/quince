@@ -43,9 +43,9 @@ none overstated, but one cited the wrong page and one the wrong section.
 
 | Verdict | Files |
 | --- | --- |
-| matches | 585 |
-| differs, says so | 262 |
-| overstated, reworded | 124 |
+| matches | 590 |
+| differs, says so | 269 |
+| overstated, reworded | 125 |
 | wrong result or page | 87 |
 | source unread | 6 |
 
@@ -723,6 +723,9 @@ recurrences", MIT, 1996-10-09 (batch 54):
 - Forster, Kunze and Roth, arXiv 1902.07515v1, Theorem 2, p. 3: over a finite alphabet, `f` into `{true, false}` L-computable in time `T` and space `S`, both `Ω(n)`, is computable by a Turing machine in `poly(T(n))` and `O(S(n))`, and conversely; section 18, A reasonable machine model.
 - The same, p. 3: `s_E` reduces to `true` in `Θ(n)` steps through a term of size `Ω(2ⁿ)`, the size explosion; section 18, A reasonable machine model.
 - Gäher and Kunze, ITP 2021, p. 6: in Definition 4 any certificate type `Y` may replace L-terms when its encoding is injective and decodable in polynomial time; section 18, Complexity classes.
+- Pfenning, 15-317 Lecture 9 (2017), Theorem 6, p. L9.7: `⇒ ¬¬A ⊃ A` has no derivation for arbitrary `A`; section 19, Cut elimination (b).
+- Pfenning, 15-317 Lecture 10 (2017), Theorem 3, p. L10.8: a deduction using cut has a cut-free one; section 19, Cut elimination (a).
+- Forster, Kirst and Wehr, arXiv 2006.04399v2, Lemma 4, p. 5: given `Γ`, `φ` and `ψ` one can compute a fresh variable `x`, with `↑Γ ⊢ φ` iff `Γ ⊢ φ[x]`; section 19, Propositional and first-order logic (a).
 
 ## Files
 
@@ -1792,3 +1795,16 @@ recurrences", MIT, 1996-10-09 (batch 54):
 | `theories/Complexity/LComputable.v` | differs, says so | Forster, Kunze and Roth, p. 3, rendered | no space bound, the program an abstraction, a given size: named in the header, the docstring and ledger note 100. The space bound is absent row (b2) |
 | `theories/Complexity/ComplexityClasses.v` | overstated, reworded | Gäher and Kunze, section 3, Definitions 1-4, p. 5, and 5 and Lemma 7.3, p. 6, rendered | Definition 4's certificates are L-terms, the file's bit strings, and neither the header, the docstring nor ledger note 101 said so. They do now; the general form is absent row (a2) |
 | `theories/Complexity/NPHardness.v` | differs, says so | the same, Definition 6 and Lemma 7.1-7.2, p. 6, rendered | over bit strings, named in ledger note 102 and now in the header; the general form is absent row (a2) |
+| `theories/Logic/Syntax.v` | differs, says so | Forster, Kirst and Wehr, arXiv 2006.04399v2, Definitions 1-2, pp. 4-5, text, 2026-11-07 | scoped where theirs is unscoped, named; the substitution laws are original |
+| `theories/Logic/ContextIncl.v` | matches | none | cites no work |
+| `theories/Logic/Fragments.v` | matches | none | cites no work |
+| `theories/Logic/NaturalDeduction.v` | differs, says so | the same, Definition 90, p. 37, text, Definition 91, p. 38, rendered, the quantifier rules and Lemma 3, p. 5, text | one inductive with a mode for their two systems, and scoped formulas, named |
+| `theories/Logic/SequentG3.v` | differs, says so | Pfenning, 15-317 Lecture 9 (3 October 2017), the summary, p. L9.9, and Lecture 10 (5 October 2017), Theorem 4, p. L10.9, text | identity on atoms only and `⊤` as `⊥ → ⊥`, named; the quantifier rules are original, as the header says |
+| `theories/Logic/G3Structural.v` | overstated, reworded | Pfenning, Lecture 9, Theorems 4-5, p. L9.7, rendered 2026-11-07 | the theorems say "with a structurally identical deduction"; `g3i_weaken` and `g3i_contract` give derivability only, and the header cited them unqualified. It says so now; the structural form is absent row (a2) |
+| `theories/Logic/CutAdmissible.v` | differs, says so | Pfenning, Lecture 10, Theorems 1 and 2, pp. L10.2 and L10.6, text | first-order where the notes are propositional, and no derivation height, named |
+| `theories/Logic/G3Properties.v` | differs, says so | Pfenning, Lecture 9, section 3 and Theorems 1-3, p. L9.6, text | Theorem 3's "for arbitrary A" at an atom, and the existence property original, named |
+| `theories/Logic/NormalDeduction.v` | differs, says so | the same, section 2, pp. L9.2-L9.5, and footnote 1, p. L9.5, text | `↓↑` only at atoms, the footnote's stricter version, named; the quantifier rules are original |
+| `theories/Logic/NormalForm.v` | matches | the same, section 2, pp. L9.2-L9.5, text | the notes read the correspondence off the rules; the proofs both ways are original, as the header says |
+| `theories/Logic/ClassicalG3.v` | differs, says so | the same, section 5, p. L9.10, text | the notes' one paragraph written out, identity at atoms, named |
+| `theories/Logic/ClassicalCut.v` | matches | the same, section 5, p. L9.10, and Lecture 10, Theorem 1, p. L10.2, text | the notes state no classical cut; the statement and proof are original, as the header says |
+| `theories/Logic/ClassicalNd.v` | matches | the same, section 5, p. L9.10, text, and Lecture 10, Theorem 2, p. L10.6, text | the notes state no translation; both are original, as the header says |

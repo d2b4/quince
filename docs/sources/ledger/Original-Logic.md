@@ -13,7 +13,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Logic/SequentG3.v` | original; after Pfenning, 15-317 Lectures 9-10 (2017), pp. L9.9, L10.9 [3] |
 | `theories/Logic/HeytingSemantics.v` | original; after Forster, Kirst and Wehr, arXiv 2006.04399v2, Corollary 71, Fact 75, p. 25 [4] |
 | `theories/Logic/Lindenbaum.v` | original; after the same, Facts 72, 76 and Theorems 74, 79, pp. 25-26 [5] |
-| `theories/Logic/G3Structural.v` | original; after Pfenning, 15-317 Lecture 9 (2017), Theorems 4-5 (p. L9.7); moved from `CutAdmissible`, sections 1-2, on 2026-10-30 |
+| `theories/Logic/G3Structural.v` | original; after Pfenning, 15-317 Lecture 9 (2017), Theorems 4-5 (p. L9.7), without their "structurally identical deduction": derivability only; moved from `CutAdmissible`, sections 1-2, on 2026-10-30 |
 | `theories/Logic/CutAdmissible.v` | original; after Pfenning, 15-317 Lecture 10 (2017), Theorems 1-2 (pp. L10.2, L10.6) [6] |
 | `theories/Logic/G3Properties.v` | original; after Pfenning, 15-317 Lecture 9 (2017), section 3 and Theorems 1-3, p. L9.6 [7] |
 | `theories/Logic/NormalDeduction.v` | original; after Pfenning, 15-317 Lecture 9 (2017), section 2, pp. L9.2-L9.5 [8] |
