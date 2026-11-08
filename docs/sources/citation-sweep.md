@@ -27,7 +27,8 @@ A row names the source's version and the locator read, and the date.
    followed by its files; batch 52 found eighteen files behind rows of
    the second form, section 17's (d5f3c1) to (e1), that batches 50 and
    51 had passed over.
-2. The files whose ledger row mentions a hypothesis.
+2. The files whose ledger row mentions a hypothesis. Finished in batch
+   100 (2026-11-08).
 3. The rest, by map section.
 
 A ledger row or header that says a work was "read through" a hint means
@@ -43,8 +44,8 @@ none overstated, but one cited the wrong page and one the wrong section.
 
 | Verdict | Files |
 | --- | --- |
-| matches | 659 |
-| differs, says so | 519 |
+| matches | 665 |
+| differs, says so | 522 |
 | overstated, reworded | 153 |
 | wrong result or page | 110 |
 | source unread | 10 |
@@ -878,6 +879,17 @@ Batch 99:
 - Jaakkola, Jordan and Singh, Neural Computation 6(6), 1994, Theorem 3,
   p. 1194: TD(λ) converges for absorbing Markov chains; section 15,
   Temporal differences.
+
+Batch 100:
+
+- Azar, Munos and Kappen, Machine Learning 91(3), 2013, authors'
+  manuscript hal-00831875v1, Theorem 3, p. 7: the lower bound
+  `β³N log(N/δ)/ε²` on the transitions of any `(ε, δ)`-correct algorithm;
+  section 15, the sample complexity rows.
+- Shalev-Shwartz and Ben-David, *Understanding Machine Learning*, authors'
+  online copy, Corollary 4.4, p. 55: uniform convergence with sample
+  complexity `m^UC` makes `H` agnostically PAC learnable by ERM; section
+  20, Learning.
 
 ## Files
 
@@ -2334,3 +2346,12 @@ Batch 99:
 | `theories/MDP/JaakkolaLemma2.v` | matches | Jaakkola, Jordan and Singh, Neural Computation 6(6), 1994, Lemma 2, p. 1198, rendered 2026-11-08 | the statement in words made precise by `clip`; the header now cites it |
 | `theories/MDP/JaakkolaTailProb.v` | differs, says so | the same, proof of Lemma 3, p. 1199 | steps of the proof, not the lemma; the header says so |
 | `theories/MDP/QLearnOptimal.v` | differs, says so | the same, Theorem 2, p. 1190 | cited no numbered result; the header now names Theorem 2 and its conditions 3 and 4 as not covered; Q-learning (d) added |
+| `theories/Measure/LpSpaceComplete.v` | matches | FormalML at 8ee433dc, `ProbTheory/RandomVariableLinf` `LiRRVq_Linf_sequential_complete` line 2107 read 2026-11-08 | cites no numbered result; sequences for filters and choice named in the header |
+| `theories/Probability/UpcrossingInequality.v` | matches | FormalML at 8ee433dc, `ProbTheory/MartingaleConvergence` `upcrossing_inequality` lines 1959-1963 read 2026-11-08 | cites no numbered result; `a < b` dropped, as the header says |
+| `theories/Measure/MeasureUnique.v` | differs, says so | Durrett, 5th ed. (version of 11 January 2019), Theorem A.1.5, p. 457, read 2026-11-08 | finite measures only; the header now gives edition and page and names `Measure/SigmaFiniteUnique` for the σ-finite statement |
+| `theories/Analysis/InfiniteProduct.v` | matches | FormalML at 8ee433dc, `QLearn/infprod` lines 137-190 read 2026-11-08 | a lemma collection; cites no numbered result |
+| `theories/MDP/SampleBudgetPolicyIteration.v` | differs, says so | Azar, Munos and Kappen, Machine Learning 91(3), 2013, manuscript hal-00831875v1, Theorem 1 p. 6, Lemma 1 p. 8, read 2026-11-08 | the header names the proof in values, the bound `2γᵏB` and the sequence of rules as a hypothesis |
+| `theories/MDP/RuleSampleBudget.v` | differs, says so | the same, Theorem 2, p. 7, rendered 2026-11-08 | the header names the union over rules, the conditions on `N` left as hypotheses and the bound `2ε` |
+| `theories/Learning/FiniteAgnostic.v` | matches | Shalev-Shwartz and Ben-David, authors' online copy, Definition 4.1, Lemma 4.2 and (4.2) p. 54-55, Corollary 4.6 p. 57, read 2026-11-08 | `uniform_convergence_sample_complexity` and `agnostic_sample_complexity` give Corollary 4.6's two bounds |
+| `theories/Logic/SubobjectClassifier.v` | matches | UniMath at the pinned commit, `SubobjectClassifier.v` lines 32-116 read 2026-11-08 | cites no numbered result; definition and bijection from upstream |
+| `theories/Logic/HSetClassifier.v` | matches | UniMath at the pinned commit, `Categories/HSET/Structures.v` lines 425-463 read 2026-11-08 | cites no numbered result; fibres resized, as the header says |

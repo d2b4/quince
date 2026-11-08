@@ -14,7 +14,10 @@
     Re-proved from FormalML ProbTheory/Dynkin
     ([pi_prob_extension_unique]; the module names no author; IBM's
     FormalML project); Durrett, *Probability: Theory and Examples*,
-    Theorem A.1.5, for the statement.
+    5th ed. (version of 11 January 2019), Theorem A.1.5, p. 457, for the
+    case of finite measures: its sequence [Aₙ ↑ Ω] in the π-system with
+    [νᵢ(Aₙ) < ∞] is here the agreement on the whole space. The σ-finite
+    statement is [Measure/SigmaFiniteUnique].
     Changes: finite measures in place of probability measures, so the
     agreement on the whole space is a hypothesis; the measures defined on
     a σ-algebra containing the generated one rather than on the generated
