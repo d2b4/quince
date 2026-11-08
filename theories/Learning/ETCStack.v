@@ -12,7 +12,10 @@
     Original, following Lattimore and Szepesvári, Bandit Algorithms
     (Cambridge University Press, 2020), authors' free online edition:
     Algorithm 1, p. 92, and the
-    reward-stack model, section 4.6, p. 65.
+    reward-stack model, section 4.6, p. 65. The book's [k] arms are
+    [Fin (S k)] here. Its schedule is [(t mod k) + 1] and its argmax
+    breaks ties arbitrarily; here the schedule is any [arm] and ties go
+    by [fin_argmax].
 
     Contents:
     1. The policy

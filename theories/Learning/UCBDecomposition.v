@@ -13,7 +13,12 @@
     rounds into a sum over the stacks, and each term
     [1{s < T_i(n)} X_{s,i}] has expectation [μ_i P (s < T_i(n))] by the
     independence of the event and the entry
-    ([UCBEntry.gt_ind_independent]).
+    ([UCBEntry.gt_ind_independent]). The entries of one arm share the
+    mean [μ_i], and for Theorem 7.1 the sub-Gaussian bound, where the
+    book gives them one law [P_i]; in the decomposition [best] may be
+    any arm, where the book has [μ_* = max_i μ_i]. The rest of Lemma 4.5,
+    for any policy and countably many arms, is [StackRegret]'s and the
+    map's row (b4c).
 
     Contents:
     1. Lemma 4.5 for UCB
@@ -136,7 +141,8 @@ Section Bound.
     (best : Fin (S k)) (hbest : forall j, mu j ≤ mu best)
     (hsg : forall i s, SubGaussian P (fun x => Z (enc i s) x - mu i) 1).
 
-  (** Theorem 7.1: UCB with [δ = 1/n²] and [n ≥ 2] has regret
+  (** Theorem 7.1: UCB with [δ = 1/n²] and [n ≥ 2] (the book
+      takes any horizon) has regret
       [n μ_* - E [Σ_{t<n} X_t] ≤ 3 Σ_i Δ_i + Σ_{i : Δ_i > 0} 16 ln n / Δ_i]. *)
   Theorem ucb_regret_bound (n : nat) (hn : (1 < n)%nat)
     : INR n * mu best

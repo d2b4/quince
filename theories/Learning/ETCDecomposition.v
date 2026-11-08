@@ -15,7 +15,14 @@
     independence of each event [{s < T_i(n)}] and its entry, and
     [ETCStack] identifies the schedule's rewards, means and counts with
     [ExploreCommit]'s, the rewards a reindexing of [Z] along an injection
-    ([IndependentReindex.independent_seq_inj]).
+    ([IndependentReindex.independent_seq_inj]). The book's [k] arms are
+    [Fin (S k)] here, its schedule [(t mod k) + 1] any [arm] with [m]
+    plays of each arm, and ties in its argmax go by [fin_argmax]
+    ([ETCStack]). The entries of one arm share the mean [μ_i], and for
+    Theorem 6.1 the sub-Gaussian bound, where the book gives them one law
+    [P_i]; in the decomposition [best] may be any arm, where the book has
+    [μ_* = max_i μ_i]. The rest of Lemma 4.5 is [StackRegret]'s and the
+    map's row (b4c).
 
     Contents:
     1. Lemma 4.5 for ETC

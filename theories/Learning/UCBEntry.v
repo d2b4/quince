@@ -13,7 +13,9 @@
     (Cambridge University Press, 2020), authors' free online edition:
     the reward-stack model, section 4.6, p. 65, where the entries are
     independent; the step of the proof of Lemma 4.5, p. 63, that the
-    reward of a round has the mean of its arm.
+    reward of a round has the mean of its arm, which the book gets by
+    conditioning on [A_t]; here the independence of the event and the
+    entry takes its place.
 
     Contents:
     1. Bounds for finitely many indices

@@ -44,7 +44,7 @@ none overstated, but one cited the wrong page and one the wrong section.
 | Verdict | Files |
 | --- | --- |
 | matches | 631 |
-| differs, says so | 430 |
+| differs, says so | 438 |
 | overstated, reworded | 140 |
 | wrong result or page | 100 |
 | source unread | 7 |
@@ -821,6 +821,10 @@ recurrences", MIT, 1996-10-09 (batch 54):
 - Shalev-Shwartz and Ben-David, *Understanding Machine Learning* (2014), authors' online copy (archived snapshot of 2015-09-21), Theorem 26.3, pp. 377-378: ERM in expectation, `E [L_D(ERM(S)) - L_S(ERM(S))] ≤ 2 E R(ℓ ∘ H ∘ S)`, and against `h*`; section 20, Rademacher complexity (a2b).
 - The same, Lemma 26.6, p. 379: `R({c a + a₀}) ≤ \|c\| R(A)`; section 20, Rademacher complexity (b).
 - Lattimore and Szepesvári, *Bandit Algorithms* (2020), authors' free online edition, Lemma 5.4 (a), (c), p. 78: a `σ`-subgaussian variable has mean zero and variance at most `σ²`; sums of independent ones; section 20, Online learning and bandits (b1).
+- Lattimore and Szepesvári, *Bandit Algorithms* (2020), authors' free online edition, Lemma 4.6, p. 63: for a measurable action space, `R_n = E Σ_t Δ_{A_t} = ∫ Δ_a dG(a)`, with `G(U) = E Σ_t 1{A_t ∈ U}`; section 20, Online learning and bandits (b4c).
+- The same, Proposition 4.8, p. 64: two measures on an outcome space satisfying the conditions (a), (b) of the interaction protocol give the outcome the same law; section 20, Online learning and bandits (b4c).
+- The same, (4.7), p. 65: the density of the canonical bandit model's law with respect to the product of counting and a dominating measure; section 20, Online learning and bandits (b4c).
+- The same, section 4.6, p. 65: the random table and reward-stack models give the outcome the same law (Exercise 4.4); section 20, Online learning and bandits (b4a), (b4b).
 
 ## Files
 
@@ -2134,3 +2138,11 @@ recurrences", MIT, 1996-10-09 (batch 54):
 | `theories/Learning/UCBCounts.v` | differs, says so | the same, Algorithm 3, p. 103, p. 105, rendered | measurability of the counts, which the book assumes, named; no remainder |
 | `theories/Learning/UCBTails.v` | differs, says so | the same, Theorem 7.1 and its proof, (7.5)-(7.9), pp. 105-107, p. 107 rendered, Corollary 5.5, p. 78, rendered | `ε` for `c Δ_i`, the arms not assumed independent of each other, named; no remainder |
 | `theories/Learning/UCBRegret.v` | differs, says so | the same, Theorem 7.1, p. 105, end of its proof, pp. 107-108, rendered | pseudo-regret, with Lemma 4.5 in `UCBDecomposition`, named; `n ≥ 2` against the book's any horizon, now named; no remainder |
+| `theories/Learning/StackRun.v` | differs, says so | Lattimore and Szepesvári, *Bandit Algorithms* (2020), authors' free online edition, section 4.6, p. 65, proof of Lemma 4.5, p. 63, rendered, 2026-11-08 | the stack model's definition and the indicator step, counting from `0` and with a policy reading the round and counts, now named; remainder (b4c) |
+| `theories/Learning/UCBLocal.v` | differs, says so | the same, section 4.6, p. 65, proof of Lemma 4.5, p. 63, rendered | locality in place of the book's conditioning, named; ledger note extended; no remainder |
+| `theories/Learning/UCBEntry.v` | differs, says so | the same, section 4.6, p. 65, proof of Lemma 4.5, p. 63, rendered | independence of the event and the entry in place of the book's conditioning, now named; no remainder |
+| `theories/Learning/UCBDecomposition.v` | differs, says so | the same, (4.1), p. 60, Lemma 4.5, p. 62, proof, p. 63, section 4.6, p. 65, Theorem 7.1, p. 105, rendered | UCB's case only, `n ≥ 2`, entries sharing mean and sub-Gaussian bound rather than `P_i`, `best` any arm in the decomposition, now named; remainder (b4c) added |
+| `theories/Learning/StackRegret.v` | differs, says so | the same, (4.1), p. 60, Lemma 4.5, p. 62, proof, p. 63, Definition 4.7, p. 64, rendered | the header understated the theorem: the choice may depend on the outcome in any way, with `ig`, `hp` to prove, corrected; `Fin (S k)` arms and `best` any arm now named; remainder (b4c) added |
+| `theories/Learning/ETCStack.v` | differs, says so | the same, Algorithm 1, p. 92, section 4.6, p. 65, rendered | `Fin (S k)` arms, any schedule, `fin_argmax` for ties, now named; no remainder |
+| `theories/Learning/ETCEntry.v` | differs, says so | the same, Algorithm 1, p. 92, section 4.6, p. 65, proof of Lemma 4.5, p. 63, rendered | independence of the event and the entry in place of the book's conditioning, now named; no remainder |
+| `theories/Learning/ETCDecomposition.v` | differs, says so | the same, (4.1), p. 60, Lemma 4.5, p. 62, proof, p. 63, section 4.6, p. 65, Algorithm 1, Theorem 6.1, p. 92, rendered | any schedule with `m` plays, `fin_argmax`, entries sharing mean and sub-Gaussian bound rather than `P_i`, `best` any arm in the decomposition, now named; remainder (b4c) added |

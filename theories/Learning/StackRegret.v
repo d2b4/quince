@@ -4,15 +4,21 @@
     μ_i P(s < T_i(n))] for every arm [i] and count [s],
     [E [Σ_{t<n} X_t] = Σ_i μ_i E T_i(n)] ([stack_expected_reward]) and the
     regret [n μ_* - E [Σ_{t<n} X_t]] is the pseudo-regret
-    [Σ_i Δ_i E T_i(n)] ([stack_regret_decomposition]). The policy may
-    depend on the outcome only through the table of rewards; the
-    independence is the policy's to prove ([UCBEntry], [ETCEntry]).
+    [Σ_i Δ_i E T_i(n)] ([stack_regret_decomposition]). The choice [ch x]
+    may depend on the outcome [x] in any way; the hypotheses [ig] and
+    [hp], the product formula above, are the policy's to prove
+    ([UCBEntry], [ETCEntry]).
 
     Original, following Lattimore and Szepesvári, Bandit Algorithms
     (Cambridge University Press, 2020), authors' free online edition:
     Lemma 4.5, p. 62, and its proof, p. 63; the reward-stack model,
     section 4.6, p. 65. The sum over rounds is a sum over the stacks
-    ([StackRun.stack_reward_below]).
+    ([StackRun.stack_reward_below]). The book's lemma is for any policy,
+    a kernel on the history (Definition 4.7, p. 64), on any stochastic
+    bandit with finite or countable arms; here the arms are [Fin (S k)],
+    the run is on the stack model, and [best] may be any arm, where the
+    book has [μ_* = max_i μ_i] ((4.1), p. 60). The rest is the map's
+    row (b4c).
 
     Contents:
     1. The run at an outcome

@@ -13,7 +13,11 @@
     the reward-stack model, [X_t = X_{T_{A_t}(t), A_t}], section 4.6,
     p. 65, and the proof of Lemma 4.5, p. 63, which introduces the
     indicators [1{A_t = a}]; here the indicators are [1{s < T_i(n)}],
-    the form the stack model's independence needs.
+    the form the stack model's independence needs. The book counts rounds
+    and entries from [1], and its [T_{A_t}(t)] includes round [t]; here
+    both count from [0] and [T_{A_t}(t)] is the count before the round,
+    which names the same entry. A policy here reads the round and the
+    counts, where the book's reads the history.
 
     Contents:
     1. Sums below a count
