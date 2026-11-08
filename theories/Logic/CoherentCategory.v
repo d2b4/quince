@@ -12,7 +12,9 @@
 
     Original, following Jacobs, *Categorical Logic and Type Theory*
     (Elsevier, 1999), Definition 4.5.1 and the first half of the proof
-    of Theorem 4.5.3, pp. 266-267. Jacobs's joins are those of the
+    of Theorem 4.5.3, pp. 266-267; the theorem's converse, that a
+    regular category whose subobject fibration is coherent has a
+    strict initial object, is not proved here. Jacobs's joins are those of the
     posets [Sub(I)]; here the subobjects form a preorder, and a join is
     a least upper bound in it, chosen with the structure, as the
     pullbacks and images of [IsRegular] are.

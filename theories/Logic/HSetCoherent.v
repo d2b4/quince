@@ -13,8 +13,11 @@
     Original, following Jacobs, *Categorical Logic and Type Theory*
     (Elsevier, 1999), Lemma 4.5.2 (p. 266), the join as the image of the
     cotuple, and Example 4.5.6 (i) (p. 268), sets a coherent category.
-    Jacobs takes subobjects of [I] to be subsets of [I], joined by
-    union; here a union is truncated, so that it is again a subset.
+    Lemma 4.5.2 is for any regular category with universal coproducts;
+    only its construction, for sets, is here. Jacobs takes subobjects of
+    [I] to be subsets of [I], joined by union, and has the joins from
+    those subsets being Boolean algebras; here a union is truncated, so
+    that it is again a subset, and no excluded middle is used.
 
     Contents:
     1. Joins of subsets

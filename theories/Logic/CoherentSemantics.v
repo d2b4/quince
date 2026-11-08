@@ -17,8 +17,10 @@
     Original, following Jacobs, *Categorical Logic and Type Theory*
     (Elsevier, 1999), Theorem 4.5.3 and its proof, pp. 266-267: the
     subobject fibration of a coherent category has a fibred initial
-    object and fibred joins, which interpret [⊥] and [∨]; and Butz,
-    "Regular categories and regular logic" (BRICS Lecture Series
+    object and fibred joins. The theorem does not mention formulas:
+    Jacobs's interpretation is the functorial one of section 4.3, and
+    interpreting [⊥] and [∨] directly by that structure is this file's.
+    And Butz, "Regular categories and regular logic" (BRICS Lecture Series
     LS-98-2, October 1998), section 3, for the regular connectives and
     the shape of the substitution lemma, as in [Logic/RegularSemantics].
 

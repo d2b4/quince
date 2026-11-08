@@ -44,7 +44,7 @@ none overstated, but one cited the wrong page and one the wrong section.
 | Verdict | Files |
 | --- | --- |
 | matches | 595 |
-| differs, says so | 310 |
+| differs, says so | 316 |
 | overstated, reworded | 130 |
 | wrong result or page | 93 |
 | source unread | 6 |
@@ -745,6 +745,9 @@ recurrences", MIT, 1996-10-09 (batch 54):
 - The same, Lemma 2.3, p. 3: in a regular category a regular epi is the coequaliser of its kernel pair, a monic regular epi is an isomorphism, regular epis compose, and `g` is one when `g ∘ f` and `f` are; section 19, Subobjects and regular logic (b2).
 - The same, p. 30: the functors `RegCat(R(T), C) → Mod(T, C)` and back, an equivalence natural in `C`; section 19, Subobjects and regular logic (d5d).
 - The same, Exercise E.13, p. 34: the category `R'(T)` with formulae-in-contexts as objects is equivalent to `R(T)`; can formulae-in-contexts also serve as arrows; section 19, Subobjects and regular logic (d2c2).
+- Jacobs, *Categorical Logic and Type Theory* (1999), p. 227: classical coherent logic is the same as classical first-order logic, since `⊃` and `∀` are definable there; section 19, Subobjects and regular logic (e2a).
+- The same, Definitions 4.1.3 and 4.1.4, p. 227: first-order, regular and coherent specifications and theories, the closure `Th(Σ, Π, A)` under derivability, and the category `FoSpec` of specifications; section 19, Subobjects and regular logic (e2a).
+- The same, Example 4.5.6 (ii) and (iii), pp. 268-269: the category `PER` of partial equivalence relations is a logos, with images and coproducts given; `Fam(A)` for a frame `A` is a logos; section 19, Subobjects and regular logic (e3a).
 
 ## Files
 
@@ -1884,3 +1887,9 @@ recurrences", MIT, 1996-10-09 (batch 54):
 | `theories/Logic/RegularGenericForm.v` | differs, says so | the same | equality as factoring the same arrows named already |
 | `theories/Logic/RegularGenericExists.v` | differs, says so | the same | equality in the preorder of subobjects named already |
 | `theories/Logic/RegularCompleteness.v` | differs, says so | the same, Proposition 6.4 and the paragraph before it, p. 30, rendered | the regular structure on R(T) a hypothesis and the derivation merely, named already; the unconditional form is the new absent row (d5e) |
+| `theories/Logic/CoherentCategory.v` | differs, says so | Jacobs, *Categorical Logic and Type Theory* (Elsevier, 1999), Definition 4.5.1, Theorem 4.5.3 and proof, pp. 266-267, rendered, 2026-11-08 | chosen joins in a preorder and the first half of the proof named already; the unproved converse now named and the new absent row (e1d) |
+| `theories/Logic/HSetCoherent.v` | differs, says so | the same, Lemma 4.5.2, p. 266, and Example 4.5.6 (i), p. 268, rendered | truncated union named already; Lemma 4.5.2 only for sets and no Boolean argument now named; the general lemma is the new absent row (e1c) |
+| `theories/Logic/CoherentSyntax.v` | differs, says so | the same, pp. 223 and 227, rendered | quotation exact; one sort and scopes named already; the many-typed language is the new absent row (e2d) |
+| `theories/Logic/CoherentCalculus.v` | differs, says so | the same, Fig. 4.1, p. 225, rendered | one formula each side and `cd_distr` for Fig. 4.1's context `Θ` named already |
+| `theories/Logic/CoherentSemantics.v` | differs, says so | the same, Theorem 4.5.3 and proof, pp. 266-267, rendered; section 4.3's heading, p. 246, text; Butz as for `Logic/RegularSemantics` | the theorem states only the fibred structure; that it does not mention formulas, and section 4.3's functorial interpretation, now named |
+| `theories/Logic/CoherentSoundness.v` | differs, says so | the same, Theorem 4.5.3 and proof; Butz as for `Logic/RegularSoundness` | the sources prove ingredients only, Butz's soundness regular and Jacobs's theorem the structure, named already |
