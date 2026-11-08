@@ -43,10 +43,10 @@ none overstated, but one cited the wrong page and one the wrong section.
 
 | Verdict | Files |
 | --- | --- |
-| matches | 628 |
-| differs, says so | 404 |
+| matches | 629 |
+| differs, says so | 407 |
 | overstated, reworded | 139 |
-| wrong result or page | 96 |
+| wrong result or page | 98 |
 | source unread | 6 |
 
 ## Timing
@@ -808,6 +808,10 @@ recurrences", MIT, 1996-10-09 (batch 54):
 - The same, Corollary 6.4, p. 35:19: Halt reduces to FRACTRAN; section 19, Incompleteness and ordinal analysis (e4e4b).
 - The same, Corollary 10.6, p. 35:26: µ-rec reduces to MM, the halting problem of µ-recursive algorithms to that of Minsky machines; section 19, Incompleteness and ordinal analysis (e4f7).
 - Kirst and Peters, CSL 2023, LIPIcs 252, p. 30:13, after Fact 34: the authors expect that `CTQ` implies `EPFµ`, by the proof of Fact 25 done for µ-recursive functions, stated as an expectation and not proved; section 19, Incompleteness and ordinal analysis (e5c).
+- Bryce and Goré, arXiv 2603.00487v1, Theorem 4, p. 10: strong induction over ordinals in normal form; section 19, Incompleteness and ordinal analysis (f1).
+- The same, p. 10: predecessor and multiplication on notations, closed under normal forms; section 19, Incompleteness and ordinal analysis (f1).
+- The same, Lemma 5, p. 14: a formula `((C ∨ A) ∨ B)` is a theorem of `PA_ω` iff `(C ∨ (A ∨ B))` is; section 19, Incompleteness and ordinal analysis (f2).
+- The same, Lemma 6, p. 14: the height of a derivation in `PA_ω` is in normal form; section 19, Incompleteness and ordinal analysis (f2).
 
 ## Files
 
@@ -2086,3 +2090,9 @@ recurrences", MIT, 1996-10-09 (batch 54):
 | `theories/Logic/RobinsonOrder.v` | matches | Kirst and Peters, CSL 2023, LIPIcs 252, proof of Fact 34, p. 30:13, rendered 2026-11-08 | the paper's `ȳ ⊕ k̄` is against numerals, as `qd_fle_total` is; the header had dropped the overbars, restored |
 | `theories/Logic/RobinsonRosser.v` | differs, says so | the same, Fact 34 and proof, pp. 30:12-30:13, rendered | `φ'` and `φ` as the paper's; `ψ` positive added, not in the paper, now named in the header and note 104; the tail derived from `Δ₁` decisions, named already |
 | `theories/Logic/RobinsonFact34.v` | differs, says so | the same, Fact 34 and proof, pp. 30:12-30:13, rendered; Theorems 29, 30, p. 30:11, text | `CTQ` has no `Σ₁` condition, named in the header and now in the docstring and ledger row; remainder (e5d) added |
+| `theories/Logic/CantorArith.v` | matches | Bryce and Goré, arXiv 2603.00487v1, section 2.2, p. 10, text, 2026-11-08 | the paper names the operations and omits them; the header says so, and claims no numbered result |
+| `theories/Logic/ArithNnf.v` | differs, says so | the same, Definition 11, p. 10, text | their `¬`, `∨`, `∀` over atoms against negation normal form with `∧`, `∃`, scoped; named in the header and note 107; no remainder, a restatement |
+| `theories/Logic/PAOmega.v` | differs, says so | the same, Definitions 12-14, pp. 11-13, p. 12 rendered | lists for sequents, height and cut bounds, ω-rule over numerals named; their weakening, a height-raising rule, now also named in the header |
+| `theories/Logic/PAOmegaInversion.v` | wrong result or page | the same, Theorem 12, p. 24, text; proof of Theorem 14, p. 30, text | Theorem 12 as restated; the false-atom step cited to the proof of Theorem 13 is in Theorem 14's, corrected in the header and note 109 |
+| `theories/Logic/PAOmegaReduce.v` | wrong result or page | the same, proof of Theorem 14, pp. 29-31, text; Theorem 14, p. 28, rendered | the cut cases are in the proof of Theorem 14, pp. 29-31, not of Theorem 13, pp. 28-31; corrected in the header, ledger row, note 110 and map row (f3), which also now gives the height bound in full |
+| `theories/Logic/PAOmegaCutElim.v` | differs, says so | the same, Theorems 13, 14, p. 28, rendered; proof of Theorem 14, pp. 29-31, Lemma 15, `inconsistent_danger`, pp. 31-32, text | one step to `ω^α` against their `2^α`, named in the header and note 111; remainder (f4b) added; Theorem 13's unknown height is named here |

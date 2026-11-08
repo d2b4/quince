@@ -15,7 +15,7 @@
     De Morgan and ω inversions. Their negation inversion has no
     counterpart, as formulas here are in negation normal form; their
     false atoms are erased from a cut's premise inside the proof of
-    Theorem 13, p. 30, and here by [pw_inv_false]. Their inversions
+    Theorem 14, p. 30, and here by [pw_inv_false]. Their inversions
     keep the height by raising it at a skipped rule; here a height is
     only a bound, so nothing is raised.
 

@@ -24,6 +24,8 @@
     ([sup{αᵢ} + 1]), and their degree is the largest [|φ| + 1] over
     cut formulas [φ]; here sequents are lists, a height only bounds
     the premises' heights, and [ρ] bounds the cut ranks the same way.
+    Their weakening is a rule that raises the height; here weakening
+    is [pw_weaken], which keeps it.
     Their ω-rule in Coq ranges over closed terms; here, as in their
     Definition 12, over numerals.
 

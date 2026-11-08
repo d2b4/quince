@@ -15,7 +15,7 @@
     Original, after Bryce and Goré, "A formally verified constructive
     proof of the consistency of Peano arithmetic using ordinal
     assignments", arXiv 2603.00487v1 (2026), the cut cases in the
-    proof of Theorem 13, section 3.3, pp. 28-31 (atomic and
+    proof of Theorem 14, section 3.3, pp. 29-31 (atomic and
     disjunctive cut formulas, p. 30). They reduce each cut inside
     their cut elimination at exact heights; here the reduction is a
     separate lemma at the bound [α + β].
