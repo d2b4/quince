@@ -374,11 +374,17 @@ maintain status columns. Pitfalls met while proving are in
   the citation. `Probability/SubGaussian`'s header and ledger note 29 cite the
   same book's section 2.3 and Lemma 2.2 (citation sweep, batch 90).
 - 2026-11-08: `Topology/FunctionAlgebra`'s header cites Rudin, *Principles of
-  Mathematical Analysis*, 7.28 to 7.31, and `Topology/Hausdorff`'s Munkres,
-  *Topology*, sections 17 and 26 (theorems 26.3, 26.6), neither with an edition
-  or page; the books are closed and not in the library, so the batch 93 audit
+  Mathematical Analysis*, 7.28 to 7.31, `Topology/Hausdorff`'s Munkres,
+  *Topology*, sections 17 and 26 (theorems 26.3, 26.6), `Topology/Interior`'s
+  the same book, sections 13, 17 and 18, and `LinearAlgebra/InnerProductNorm`'s
+  Kreyszig, *Introductory Functional Analysis with Applications*, section 3.1,
+  none with an edition or page; the books are closed and not in the library, so the batch 93 audit
   passed over them. Read the results and record edition and page, or cite a
   work that can be read.
+- 2026-11-08: `StatsBook/MeanMse`'s header credited P469 to Joram Soch, where
+  the page names Salvador Balkus (citation sweep, batch 97). The other StatsBook
+  headers that name Soch may share the fault; check each page's author when its
+  file is swept.
 - 2026-11-08: `Optimization/GradientDescent`'s header and ledger note 9 cite
   Nesterov, *Lectures on Convex Optimization* (2018), Theorem 2.1.14, as well as
   Garrigos and Gower; the book is closed and not in the library. Read the

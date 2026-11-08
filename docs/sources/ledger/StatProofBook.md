@@ -16,7 +16,7 @@
 | StatProofBook ID | Quince file | Upstream lines | Port kind |
 | --- | --- | --- | --- |
 | P315 (aicc-mll) | `theories/StatsBook/AiccMll.v` | 24 | adapted |
-| P370 (anova1-f) | `theories/StatsBook/Anova1F.v` | 58 | reproved (restated: the non-empty-groups hypothesis dropped; the per-group decomposition through `list_sum_map_ext`) |
+| P370 (anova1-f) | `theories/StatsBook/Anova1F.v` | 58 | reproved (the two-term sum-of-squares partition behind P370, not its F-distribution theorem; the hypothesis that the list of groups is non-empty dropped, that each group is non-empty kept; the per-group decomposition through `list_sum_map_ext`) |
 | P377 (anova1-fols) | `theories/StatsBook/Anova1Fols.v` | 79 | adapted |
 | P369 (anova1-ols) | `theories/StatsBook/Anova1Ols.v` | 56 | adapted (`rss` over the kernel's `list_map2`; the group step is `MeanMinimizesSse`) |
 | P372 (anova2-fme) | `theories/StatsBook/Anova2Fme.v` | 38 | reproved [1] |
@@ -32,7 +32,7 @@
 | P303 (bern-varrange) | `theories/StatsBook/BernVarrange.v` | 31 | adapted (stated of `StatsLibBern`'s `Var_bern` through `BernVar`'s `bern_var`, not a separate definition) |
 | P28 (beta-mome) | `theories/StatsBook/BetaMome.v` | 59 | adapted (positivity facts as section lets; two theorems for the pair) |
 | P23 (bin-mean) | `theories/StatsBook/BinMean.v` | 13 | mechanical |
-| P97 (bin-pmf) | `theories/StatsBook/BinPmf.v` | 18 | adapted (the two bounds on p as separate hypotheses) |
+| P97 (bin-pmf) | `theories/StatsBook/BinPmf.v` | 18 | adapted (the formula is the definition `bin_pmf` and is proved a mass function, not P97's theorem about a variable `Bin(n, p)`; the two bounds on p as separate hypotheses) |
 | P302 (bin-var) | `theories/StatsBook/BinVar.v` | 13 | mechanical |
 | P304 (bin-varrange) | `theories/StatsBook/BinVarrange.v` | 36 | adapted (stated of `Var_disc` through `bin_var` rather than a separate definition) |
 | P163 (bf-trans) | `theories/StatsBook/BfTrans.v` | 21 | adapted (`bayes_factor` is `StatsLibRatios`') |
@@ -68,12 +68,12 @@
 | P137 (lbf-der) | `theories/StatsBook/LbfDer.v` | 23 | adapted (`ln_div` in place of `ln_mult`, `ln_Rinv` and `ring`; `bayes_factor` is `StatsLibRatios`') |
 | P64 (lbf-lme) | `theories/StatsBook/LbfLme.v` | 22 | adapted (`ln_div`) |
 | P65 (lfe-lme) | `theories/StatsBook/LfeLme.v` | 15 | mechanical (`ap011` for `subst`) |
-| P72 (logreg-lonp) | `theories/StatsBook/LogregLonp.v` | 25 | adapted (two order hypotheses for the conjunction; positivity lemmas before `field_lra`) |
+| P72 (logreg-lonp) | `theories/StatsBook/LogregLonp.v` | 25 | adapted (a step of P72's proof at base `e`, for one number `p`, not its theorem; two order hypotheses for the conjunction; positivity lemmas before `field_lra`) |
 | P105 (logreg-pnlo) | `theories/StatsBook/LogregPnlo.v` | 19 | adapted (positivity lemmas before `field_lra`) |
 | P53 (mean-lin) | `theories/StatsBook/MeanLin.v` | 25 | mechanical |
 | P54 (mean-mono) | `theories/StatsBook/MeanMono.v` | 15 | adapted |
 | (original, no page) | `theories/StatsBook/MeanMinimizesSse.v` | 111 | adapted (the list lemmas moved to `StatsLibList`) |
-| P469 (mean-mse) | `theories/StatsBook/MeanMse.v` | 31 | adapted (restated: the unused variance hypothesis dropped; `Rle_0_sqr` and `Rplus_le_compat_l` for `lra`) |
+| P469 (mean-mse) | `theories/StatsBook/MeanMse.v` | 31 | adapted (moments as real numbers, no variable; a minimiser, not the unique one; restated: the unused variance hypothesis dropped; `Rle_0_sqr` and `Rplus_le_compat_l` for `lra`) |
 | P55 (mean-mult) | `theories/StatsBook/MeanMult.v` | 26 | mechanical |
 | P52 (mean-nonneg) | `theories/StatsBook/MeanNonneg.v` | 15 | mechanical |
 | P291 (mean-tot) | `theories/StatsBook/MeanTot.v` | 15 | mechanical |

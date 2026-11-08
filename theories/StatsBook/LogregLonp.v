@@ -1,12 +1,16 @@
 (** Log-odds and probability in logistic regression.
     If l = ln(p / (1 - p)) then p = exp l / (1 + exp l).
-    StatProofBook P72 (logreg-lonp).
+    StatProofBook P72 (logreg-lonp), whose theorem is
+    Pr(y_i = 1) = 1 / (1 + b^(-(x_i beta + eps_i))) for a logistic
+    regression model with log-odds in base b. This file proves that
+    proof's step p = b^l / (1 + b^l), at base e, for one number p with
+    l = ln(p / (1 - p)) in place of the model.
 
     Source: StatProofBook P72 (logreg-lonp), "Log-odds and probability in logistic regression", Joram Soch, 2020-03-03,
     https://statproofbook.github.io/P/logreg-lonp.
     Layer: StatsBook.
     License: CC BY-SA 4.0. This file is an adaptation (a formal proof of
-    the stated theorem); see the LICENSE file in this directory and
+    a step of the stated theorem's proof); see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)
 
 From HoTT Require Import Basics Types.

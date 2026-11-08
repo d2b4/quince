@@ -2,13 +2,17 @@
     f(k | n, p) = C(n, k) p^k (1 - p)^(n - k) on {0, ..., n}, which is
     non-negative for p in [0, 1] and sums to one by the binomial
     theorem.
-    StatProofBook P97 (bin-pmf).
+    StatProofBook P97 (bin-pmf), whose theorem is that a variable
+    X ~ Bin(n, p), the count of successes in n independent trials, has
+    this mass function. This file models no variable: the formula is the
+    definition [bin_pmf], and what is proved, which P97 does not state,
+    is that it is a probability mass function.
 
     Source: StatProofBook P97 (bin-pmf), "Probability mass function of the binomial distribution", Joram Soch, 2020-05-11,
     https://statproofbook.github.io/P/bin-pmf.
     Layer: StatsBook.
     License: CC BY-SA 4.0. This file is an adaptation (a formal proof of
-    the stated theorem); see the LICENSE file in this directory and
+    a fact about the stated theorem's formula); see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.

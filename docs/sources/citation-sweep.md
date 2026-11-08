@@ -43,11 +43,11 @@ none overstated, but one cited the wrong page and one the wrong section.
 
 | Verdict | Files |
 | --- | --- |
-| matches | 641 |
-| differs, says so | 499 |
-| overstated, reworded | 143 |
+| matches | 650 |
+| differs, says so | 500 |
+| overstated, reworded | 147 |
 | wrong result or page | 110 |
-| source unread | 7 |
+| source unread | 10 |
 
 ## Timing
 
@@ -844,6 +844,15 @@ recurrences", MIT, 1996-10-09 (batch 54):
 - The same, proof of Lemma 18, p. 42: `rank(A Aᵀ) = rank A` for any real matrix; section 21, Implicit bias (c3c2).
 - The same, proof of Lemma 16, eqs. 77-78, p. 30: `∫_{t₁}^∞ (log t)^ν / t^{1+ε} dt < ∞` for `ε > 0`, by integrating by parts until the power of `log t` is negative; section 21, Implicit bias (c3b).
 - The same, p. 36: `e^{-x} ≤ 1 - x + x²/2` for `x > 0`; section 21, Implicit bias (c3d3a).
+
+Batch 97:
+
+- Axler, *Linear Algebra Done Right*, 4th ed., after 7.29, p. 245: a real
+  spectral theorem applying simultaneously to several operators (Exercise
+  17); section 11, The spectral theorem (b).
+- nLab, "compact space", revised 2025-08-18, section "Compactness via
+  convergence": assuming the ultrafilter theorem, `X` is compact iff every
+  ultrafilter on `X` converges to some point; section 12, Compactness.
 
 ## Files
 
@@ -2249,3 +2258,20 @@ recurrences", MIT, 1996-10-09 (batch 54):
 | `theories/DeepLearning/StageDecomposition.v` | differs, says so | the same, Theorem 13, eq. 62, p. 27, C.2, pp. 28-29, rendered | step `1/L` and tail hypotheses named; choice now named; remainder (c4) |
 | `theories/DeepLearning/StageLogLog.v` | differs, says so | the same, Theorem 3, eq. 3, p. 4, pp. 26-27, rendered | step and tail named; nonempty dataset, `ExcludedMiddle` and choice named; remainder (c4) |
 | `theories/DeepLearning/StageDirection.v` | differs, says so | the same, Theorem 3, p. 4, rendered | step and tail named; `ExcludedMiddle` and choice now named; remainder (c4) |
+| `theories/Algebra/RingHom.v` | matches | Coq-HoTT at `fd312335`, `Algebra.Rings.Ring`, the five names checked, 2026-11-08 | cites upstream declarations, no numbered result; `ringhom_sum_range` original |
+| `theories/Analysis/Ln.v` | matches | none | cites no numbered result, only Stdlib `Rpower.v` for names; dependency of Recurrences (c1) |
+| `theories/Analysis/Rpower.v` | matches | none | cites no numbered result, only Stdlib `Rpower.v` for names; dependency of Recurrences (c4b1) |
+| `theories/Categories/BinProduct.v` | matches | UniMath at `5ed6c6b7`, `CategoryTheory.Limits.BinProducts`, the four names checked, 2026-11-08 | cites upstream declarations, no numbered result; `isbinproduct_iso` original |
+| `theories/Categories/ExponentialSwap.v` | matches | none | cites no work; states UniMath's form of the universal property and proves it equivalent |
+| `theories/Analysis/MonotoneConvergence.v` | matches | Rocq Stdlib 9.1.0, `Rseries.v` and `SeqProp.v`, the names checked, 2026-11-08 | cites Stdlib for names, no numbered result; `ExcludedMiddle` a section hypothesis and said so |
+| `theories/Differential/DependenceSine.v` | matches | Teschl, author's preliminary version (preface April 2012), section 2.4, p. 46, (2.49), rendered 2026-11-08 | an example of (2.49) at an equilibrium, as the header says |
+| `theories/LinearAlgebra/SpectralSymmetric.v` | differs, says so | Axler, *Linear Algebra Done Right*, 4th ed. (2024), author's PDF of 16 August 2026, 7.29, p. 245, rendered 2026-11-08 | header names the matrix form, (a) ⇒ (b) and (c) only, the section-hypothesis square root and the different proof; the rest of 7.29 is map row (b1) |
+| `theories/LinearAlgebra/EuclideanNorm.v` | matches | Mathlib at `56a00585`, the five names checked, 2026-11-08 | cites Mathlib for statements only, no numbered result |
+| `theories/LinearAlgebra/InnerProductNorm.v` | source unread | Mathlib at `56a00585`, names checked, 2026-11-08; Kreyszig closed | cites Kreyszig, section 3.1, with no edition or page, for the textbook statements; joins the backlog line of 2026-11-08 |
+| `theories/Topology/Interior.v` | source unread | UniMath at `5ed6c6b7`, `Topology.Topology`, `neighborhood_isOpen`, read 2026-11-08; Munkres closed | cites Munkres, sections 13, 17 and 18, with no edition or page; joins the backlog line of 2026-11-08 |
+| `theories/Topology/Hausdorff.v` | source unread | none; Munkres closed | cites Munkres, theorems 26.3 and 26.6, with no edition or page; on the backlog line of 2026-11-08 |
+| `theories/Topology/Ultrafilter.v` | matches | nLab, "compact space", last revised 2025-08-18, section "Compactness via convergence", read 2026-11-08 | cites the page for the textbook definitions; no numbered result; the prime form said so |
+| `theories/StatsBook/Anova1F.v` | overstated, reworded | StatProofBook P370 (anova1-f), page read 2026-11-08 | P370 is `F ~ F(k-1, n-k)` under `H₀`; this is the two-term partition only; ledger said the non-empty hypothesis dropped where the one on each group is kept; remainder a map row |
+| `theories/StatsBook/BinPmf.v` | overstated, reworded | StatProofBook P97 (bin-pmf), page read 2026-11-08 | P97 derives the mass function of a variable `Bin(n, p)`; this proves the formula a mass function; remainder a map row |
+| `theories/StatsBook/LogregLonp.v` | overstated, reworded | StatProofBook P72 (logreg-lonp), page read 2026-11-08 | the step `p = b^l / (1 + b^l)` of P72's proof at base `e`, not the theorem; remainder a map row |
+| `theories/StatsBook/MeanMse.v` | overstated, reworded | StatProofBook P469 (mean-mse), page read 2026-11-08 | moments as reals, a minimiser not the unique one; author corrected from Soch to Balkus; remainder a map row |

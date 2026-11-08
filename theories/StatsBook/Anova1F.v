@@ -2,13 +2,18 @@
     sum-of-squares identity behind it. For non-empty groups the total
     sum of squares about the overall mean is the within-group plus the
     between-group sum of squares.
-    StatProofBook P370 (anova1-f).
+    StatProofBook P370 (anova1-f), whose theorem is that the F statistic
+    follows F(k-1, n-k) under the null hypothesis of the one-way normal
+    model, and whose proof splits the standardised total about the common
+    mean in three terms. This file proves only the two-term partition
+    about the overall mean, over lists of reals: no normal model, no F
+    statistic and no distribution.
 
     Source: StatProofBook P370 (anova1-f), "F-test for main effect in one-way analysis of variance", Joram Soch, 2022-11-06,
     https://statproofbook.github.io/P/anova1-f.
     Layer: StatsBook.
     License: CC BY-SA 4.0. This file is an adaptation (a formal proof of
-    the stated theorem); see the LICENSE file in this directory and
+    an identity behind the stated theorem); see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
