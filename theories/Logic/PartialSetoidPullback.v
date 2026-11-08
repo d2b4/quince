@@ -6,7 +6,8 @@
     ([ispullback_ps], [ps_pullback]), by [ispullback_equalizer] of
     [Categories/PullbackEqualizer], the products [binproducts_ps] of
     [Logic/PartialSetoidProduct] and the equalizers [isequalizer_ps] of
-    [Logic/PartialSetoidEqualizer]. The pullback is chosen for
+    [Logic/PartialSetoidEqualizer], under [Univalence], which
+    [isequalizer_ps] takes and UniMath does not. The pullback is chosen for
     representatives: its object is built from [φ] and [ψ], and a class
     cannot be eliminated into the type of pullbacks, which is not a
     set, so these are not yet [Pullbacks] of [partial_setoid_precategory].

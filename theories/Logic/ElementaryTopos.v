@@ -16,7 +16,8 @@
     accessors; the file names no author), into the Coq-HoTT
     foundation, with UniMath's [PowerObject_from_exponentials] from
     CategoryTheory.PowerObject. The topos of sets is original here:
-    UniMath builds no instance of [Topos].
+    UniMath's instances of [Topos] are those of triposes
+    ([tripos_to_topos]) and presheaves ([psh_topos]).
 
     Contents:
     1. Toposes

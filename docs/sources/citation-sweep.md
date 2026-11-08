@@ -43,9 +43,9 @@ none overstated, but one cited the wrong page and one the wrong section.
 
 | Verdict | Files |
 | --- | --- |
-| matches | 597 |
-| differs, says so | 353 |
-| overstated, reworded | 132 |
+| matches | 598 |
+| differs, says so | 355 |
+| overstated, reworded | 134 |
 | wrong result or page | 94 |
 | source unread | 6 |
 
@@ -773,6 +773,8 @@ recurrences", MIT, 1996-10-09 (batch 54):
 - The same, lines 25-29: formulas and monomorphisms into a constant object form equivalent fibres, so the functor is a morphism of first-order hyperdoctrines; section 19, Hyperdoctrines (g2e3b).
 - UniMath at `5ed6c6b7`, `CategoryTheory/Hyperdoctrines/PartialEqRels/PERSubobjectClassifier.v`, lines 5-9: in a tripos the power object of the terminal object is a generic object `Ω`, whose terms represent propositions; section 19, Hyperdoctrines (g2f1).
 - UniMath at `5ed6c6b7`, `CategoryTheory/Hyperdoctrines/PartialEqRels/ExponentialPER.v`, lines 27-31: power objects of partial setoids constructed directly, as in Pitts (2002), not read, a route to the topos of a tripos other than exponentials; section 19, Hyperdoctrines (g2h2).
+- UniMath at `5ed6c6b7`, `CategoryTheory/Hyperdoctrines/TriposToTopos.v`, lines 43-45: the tripos-to-topos construction is left biadjoint to the subobject hyperdoctrine of a topos, by Theorem 3.6 of Pitts, "Tripos Theory in Retrospect", not read; section 19, Hyperdoctrines (g2h2).
+- The same, lines 47-52: `H`-valued sets for a Heyting algebra `H`, and realizability toposes, as instances of the construction; section 19, Hyperdoctrines (g2h2).
 
 ## Files
 
@@ -1960,3 +1962,8 @@ recurrences", MIT, 1996-10-09 (batch 54):
 | `theories/Logic/PartialSetoidLamBeta.v` | overstated, reworded | the same, lines 322-475 | upstream proves both inclusions (lines 403, 472), the header and note 101 said one; the three `lam_partial_setoid_comm_form` declarations were credited but serve only the inclusion not ported, removed from the header's list and the ledger row; `ps_lam_beta` is the second inclusion, named one way already; no remainder row, the other inclusion follows from `psm_le_ge` |
 | `theories/Logic/PartialSetoidLamEta.v` | differs, says so | the same, lines 555-576, 787, 1020-1026 | `ps_lam_eta` is `lam_partial_setoid_unique_left` for `φ := ζ`; `_unique_right` not ported, hypothesis on classes, named already |
 | `theories/Logic/PartialSetoidExponential.v` | differs, says so | the same, `PERExponentials.v`, lines 1-46 | exponentials on `- × X` through the swap for upstream's coreflections on `X × -`, over a hyperdoctrine with power objects, named already; `cartesianclosed_ps` original |
+| `theories/Categories/PullbackEqualizer.v` | matches | UniMath at `5ed6c6b7`, `CategoryTheory/Limits/Pullbacks.v`, lines 478-525, 2026-11-08 | statement as upstream's, for one product and one equalizer; the contraction for `unique_exists` named already |
+| `theories/Logic/PartialSetoidPullback.v` | overstated, reworded | the same, `Hyperdoctrines/TriposToTopos.v`, lines 88-102 | `Univalence`, through `isequalizer_ps`, was in the map row but not in the header or note 103, named now; chosen for representatives, named already; the rest of `tripos_to_topos` is row (g2h2) |
+| `theories/Logic/PowerObject.v` | overstated, reworded | UniMath at `5ed6c6b7`, `CategoryTheory/PowerObject.v`, lines 1-13, 46-57, 129-141 | transposes and universal property as upstream's with the factors swapped, named already; the header attributed the relational form to Mac Lane and Moerdijk through UniMath's header, which says only that the file follows chapter IV.1, the book not in the library; reworded, the relational form original |
+| `theories/Logic/ElementaryTopos.v` | differs, says so | the same, `ElementaryTopos.v`, lines 40-83 | record as upstream's with products named, named already; "upstream builds no instance" in the header and note 80 was false (`tripos_to_topos`, `psh_topos`), corrected, the topos of sets still original |
+| `theories/Logic/SingletonMap.v` | differs, says so | the same, lines 102-125, 189-250 | `KroneckerDelta`, `SingletonArrow`, `SingletonPred` as upstream's; monicity proved directly and only products, classifier and powers assumed, named already |

@@ -13,9 +13,9 @@
     ([cp_name_natural]). Given chosen pullbacks, [∈_b] classifies a
     subobject of [P b × b] ([cp_mem_sub]), and every relation
     [S ⊆ a × b] is, up to equivalence, its pullback along [g × 1] for
-    exactly one [g] ([cp_rel_classify], [cp_rel_unique]): the form of
-    the definition UniMath's header attributes to Mac Lane and
-    Moerdijk, chapter IV.1.
+    exactly one [g] ([cp_rel_classify], [cp_rel_unique]), original
+    here. UniMath's header says the file follows Mac Lane and Moerdijk,
+    chapter IV.1, which was not read.
 
     Adapted from UniMath CategoryTheory.PowerObject ([is_PowerObject],
     [PowerObject_transpose], [PowerObject_transpose_precomp],
