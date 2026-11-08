@@ -16,7 +16,7 @@
     Original, following Larchey-Wendling and Forster, "Hilbert's tenth
     problem in Coq (extended version)", LMCS 18:1 (2022), arXiv
     2003.04604v5, section 5.2, p. 35:15, where the bitwise operators,
-    "in particular the digit by digit AND", are said to be derived from
+    "in particular, the digit by digit AND", are said to be derived from
     [≼] and [+] without a proof.
 
     Contents:

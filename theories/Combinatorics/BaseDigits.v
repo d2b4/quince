@@ -14,7 +14,8 @@
     sum of base-[r] digits at distinct places when every digit is below
     [r], for [r] a power of [2]. The source states it for digits at
     places [φ(i)] with [φ] injective; here the places are [0, …, N − 1]
-    and a digit that is [0] fills each unused place.
+    and a digit that is [0] fills each unused place. The hypotheses
+    bound every digit of the family, not only those below [N].
 
     Contents:
     1. The AND by blocks

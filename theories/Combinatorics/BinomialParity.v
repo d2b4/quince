@@ -15,10 +15,14 @@
 
     Original, following Larchey-Wendling and Forster, "Hilbert's tenth
     problem in Coq (extended version)", LMCS 18:1 (2022), arXiv
-    2003.04604v5: section 5.2, p. 35:15, for the equivalence [a ≼ b ↔
-    C(b, a) odd], and Lemma B.1, p. 35:36, for Lucas's theorem, stated
-    there for every prime [p] and proved by counting; here only [p =
-    2], by Pascal's rule.
+    2003.04604v5: section 5.2, p. 35:15, Definition B.3 and Corollary
+    B.4, p. 35:38, for the order [a ≼ b] and the equivalence
+    [a ≼ b ↔ C(b, a) odd]; and its Lemma B.1, p. 35:36, for one digit
+    of Lucas's theorem, whose every digit is Theorem B.2, p. 35:38,
+    both stated there for every prime [p] and proved through factorials
+    modulo [p]. Here only the four cases of Lemma B.1 at [p = 2], by
+    Pascal's rule, and from them Corollary B.4 directly, not through
+    that theorem.
 
     Contents:
     1. Lucas's theorem modulo 2

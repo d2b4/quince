@@ -43,10 +43,10 @@ none overstated, but one cited the wrong page and one the wrong section.
 
 | Verdict | Files |
 | --- | --- |
-| matches | 604 |
-| differs, says so | 388 |
-| overstated, reworded | 137 |
-| wrong result or page | 95 |
+| matches | 607 |
+| differs, says so | 391 |
+| overstated, reworded | 138 |
+| wrong result or page | 96 |
 | source unread | 6 |
 
 ## Timing
@@ -795,6 +795,10 @@ recurrences", MIT, 1996-10-09 (batch 54):
 - Mathlib `NumberTheory/PellMatiyasevic` at `56a005855ea1`, `eq_of_xn_modEq`, line 699: for `i, j ≤ 2n`, with an exceptional case at `a = 2`, `n = 1`, `x_i ≡ x_j` modulo `x_n` gives `i = j`; section 19, Incompleteness and ordinal analysis (e4c3).
 - The same, `eq_pellZd`, line 312: every Pell element of `ℤ√d` that is at least `1` is a power of `a + √d`; section 19, Incompleteness and ordinal analysis (e4c1).
 - Larchey-Wendling and Forster, arXiv 2003.04604v5, section 5.1, p. 35:15: for the sequence `α_b`, `n = α₂(n) ≡ α_b(n)` modulo `b − 2`, `α_b(k) ∣ α_b(m) ↔ k ∣ m` and `α_b(k)² ∣ α_b(m) ↔ kα_b(k) ∣ m`; section 19, Incompleteness and ordinal analysis (e4c2).
+- Larchey-Wendling and Forster, arXiv 2003.04604v5, remark after Definition B.3, p. 35:38: the order `a ≼ b` does not depend on which base-2 representations are taken, trailing zeros included; section 19, Incompleteness and ordinal analysis (e4d1).
+- The same, Appendix C, p. 35:38: any power of 2 greater than `2^(2q+1)` serves as the base; section 19, Incompleteness and ordinal analysis (e4d3c).
+- The same, Appendix C, p. 35:39: `&` commutes with the digit by digit OR, and OR is `+` when the binary digits do not overlap; section 19, Incompleteness and ordinal analysis (e4d3a).
+- The same, Appendix C, p. 35:40: with Matiyasevich's `r = 2^(2q)` the digit `bᵢcⱼ + bⱼcᵢ = 2^(2q+1) − 2^(q+2) + 2` overflows for `q > 1` when all four are `2^q − 1`; section 19, Incompleteness and ordinal analysis (e4d3c).
 
 ## Files
 
@@ -2030,3 +2034,11 @@ recurrences", MIT, 1996-10-09 (batch 54):
 | `theories/Logic/Matiyasevic.v` | differs, says so | the same, `matiyasevic`, read; `chineseRemainder` in its proof | Mathlib's ten conditions, the equation and congruences rewritten, `b` explicit, named in the header |
 | `theories/Logic/DioPell.v` | differs, says so | the same; Larchey-Wendling and Forster, arXiv 2003.04604v5, Definition 2.1, p. 35:6, text | the system with `∨` and `∃` truncated and `d` eliminated, named in the header |
 | `theories/Logic/DioPow.v` | differs, says so | the same, `eq_pow_of_pell`, read; the same paper, Theorem 2.7, p. 35:10, text | `w = n + k`, `a − n` named, the Pell equation rewritten, named in the header; `∨`, `∃` truncated, added to the header and ledger |
+| `theories/Combinatorics/BinomialParity.v` | wrong result or page | Larchey-Wendling and Forster, arXiv 2003.04604v5, section 5.2, p. 35:15, text; Lemma B.1, p. 35:36, text; Theorem B.2, Definition B.3, Corollary B.4, p. 35:38, rendered, 2026-11-08 | cited Lemma B.1 as Lucas's theorem, which is Theorem B.2, and did not cite Corollary B.4, its main statement; "by counting" corrected to factorials; remainder row (e4d1a) |
+| `theories/Logic/DioBinomial.v` | differs, says so | the same, section 5.2, p. 35:16, and Lemma 2.9, p. 35:10, text | the binomial theorem only as `binom_expand`, named; `is_digit`'s shape matches; "no sums" now "no Σ" |
+| `theories/Combinatorics/BinaryMeet.v` | matches | the same, section 5.2, p. 35:15, text | cites no numbered result; the quotation's comma restored |
+| `theories/Logic/DioMeet.v` | matches | the same, section 5.2, p. 35:15, text | cites no numbered result; quotation exact |
+| `theories/Combinatorics/BaseDigits.v` | differs, says so | the same, Appendix C, pp. 35:39-35:40, text | places `0, …, N − 1` for `φ`, named; that the bounds cover every digit of the family now named |
+| `theories/Combinatorics/SparseCipher.v` | overstated, reworded | the same, Appendix C, (C.1)-(C.3), pp. 35:38-35:40, text | header said `cipher_mul_digits` gives the cross terms at `2ⁱ + 2ʲ`, which it does not state; "shows" now "states"; only (C.3) reformulates Matiyasevich's (40); remainder row (e4d3c1) |
+| `theories/Combinatorics/CipherMask.v` | differs, says so | the same, (C.3), p. 35:39, text; `q ≥ 1`, p. 35:38, rendered | `cipher_mask_iff`'s bounds `aᵢ + aⱼ < r`, `bᵢcⱼ + bⱼcᵢ < r` now named in the header and note 323 |
+| `theories/Combinatorics/DigitShift.v` | matches | none | cites no numbered result |

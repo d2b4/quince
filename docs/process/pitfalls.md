@@ -1198,6 +1198,10 @@ one section by these rules ([reviewing.md](reviewing.md)).
   sweep note added to a row should be a few words, the detail going to
   the ledger note; run `python3 scripts/check_standards.py` before
   `make verify` (2026-11-07).
+- A comment line in a `.v` file that begins with a declaration keyword,
+  such as `Corollary B.4, p. 35:38`, counts as a declaration of `B`, and
+  can fail the check for a name declared twice: rewrap so that a citation
+  of a numbered result does not start a line (2026-11-08).
 
 ## New files
 

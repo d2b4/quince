@@ -3,9 +3,10 @@
     by [(r − 1)u′] in base [r = 2ᵏ] keeps the digits [bᵢcᵢ] at the
     places [2ⁱ⁺¹] of a product of ciphers and erases the cross terms,
     so [au & (r − 1)u′ = bc & (r − 1)u′] holds exactly when
-    [aᵢ = bᵢcᵢ] for every [i] ([cipher_mask_iff]); for [r = 2^(4q)]
-    and components below [2^q] the bound on the digits holds
-    ([digit_cross_lt], [cipher_mask_iff_pow]). A digit below [2ᵏ] is
+    [aᵢ = bᵢcᵢ] for every [i], provided every [aᵢ + aⱼ] and [bᵢcⱼ +
+    bⱼcᵢ] is below [r] ([cipher_mask_iff]); for [r = 2^(4q)], [q ≥ 1]
+    and components below [2^q] that bound holds ([digit_cross_lt],
+    [cipher_mask_iff_pow]). A digit below [2ᵏ] is
     kept by a mask of [k] ones ([nat_meet_ones]).
 
     Original, following Larchey-Wendling and Forster, "Hilbert's tenth

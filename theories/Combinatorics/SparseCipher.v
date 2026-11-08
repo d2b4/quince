@@ -1,21 +1,23 @@
 (** Sparse ciphers: a vector [[a₁; …; aₙ]] written as the number [a₁
     r^(2¹) + ⋯ + aₙ r^(2ⁿ)], its components at the places [2ⁱ] of base
     [r]. With no carries, [+] of ciphers is [+] of vectors
-    ([cipher_add_iff]). The product of two ciphers has [bᵢcᵢ] at the
-    place [2ⁱ⁺¹] and the cross terms [bᵢcⱼ + bⱼcᵢ] at the places [2ⁱ +
-    2ʲ], [i < j] ([cipher_mul_digits]); Combinatorics/CipherMask masks
-    the cross terms away. The shifted digit families the product is
-    built from are Combinatorics/DigitShift's.
+    ([cipher_add_iff]). The product of two ciphers has digits below
+    [r], with [bᵢcᵢ] at the place [2ⁱ⁺¹] ([cipher_mul_digits]);
+    Combinatorics/CipherMask masks the other digits away. The shifted
+    digit families the product is built from are
+    Combinatorics/DigitShift's.
 
     Original, following Larchey-Wendling and Forster, "Hilbert's tenth
     problem in Coq (extended version)", LMCS 18:1 (2022), arXiv
     2003.04604v5, Appendix C, equations (C.1)-(C.3), pp. 35:38-35:40,
-    which reformulate Matiyasevich's equation (40). The source shows
-    that with [r = 2^(4q)] no digit of (C.1) or (C.2) overflows and
-    gives no proof; here the digits of the product are built by
-    induction on [n], and the cross terms are never named: the mask
-    needs only that every digit is below [r] and that the digit at
-    [2ⁱ⁺¹] is [bᵢcᵢ]. The bound on the digits is a hypothesis
+    of which (C.3) reformulates Matiyasevich's equation (40). The
+    source states that with [r = 2^(4q)] no digit of (C.1) or (C.2)
+    overflows and gives no proof; here the digits of the product are
+    built by induction on [n], and the cross terms [bᵢcⱼ + bⱼcᵢ] at
+    the places [2ⁱ + 2ʲ], [i < j], of (C.1) and (C.2) are never named
+    or proved: the mask needs only that every digit is below [r] and
+    that the digit at [2ⁱ⁺¹] is [bᵢcᵢ]. The bound on the digits is a
+    hypothesis
     ([bᵢcⱼ + bⱼcᵢ < r]), which [r = 2^(4q)] meets. The shifted digit
     families moved to DigitShift and the masks to CipherMask on
     2026-10-31 (S4-17).

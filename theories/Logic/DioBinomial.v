@@ -6,7 +6,7 @@
     of the lower terms ([binom_low]) and every [C(b, i) ≤ 2ᵇ < q]
     ([nat_choose_le_pow]). Digits are unique ([digit_unique]), so
     [choose_rel_iff] states [c = C(b, a)] with [=], [<] and powers
-    only, with no sums and no division. [a ≼ b] is [C(b, a)] odd
+    only, with no [Σ] and no division. [a ≼ b] is [C(b, a)] odd
     ([nat_choose_odd_iff]), a congruence.
 
     Original, following Larchey-Wendling and Forster, "Hilbert's tenth
