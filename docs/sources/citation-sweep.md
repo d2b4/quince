@@ -44,7 +44,7 @@ none overstated, but one cited the wrong page and one the wrong section.
 | Verdict | Files |
 | --- | --- |
 | matches | 596 |
-| differs, says so | 332 |
+| differs, says so | 338 |
 | overstated, reworded | 130 |
 | wrong result or page | 93 |
 | source unread | 6 |
@@ -765,6 +765,9 @@ recurrences", MIT, 1996-10-09 (batch 54):
 - The same, Example 1.6 (ii), p. 211: a filter on a locale, and on any tripos, gives a new tripos; section 19, Hyperdoctrines (f).
 - The same, Example 1.6 (iii), p. 211: maps with finite image into an infinite Heyting algebra form an indexed preorder with no generic predicate, so no tripos; section 19, Hyperdoctrines (f).
 - The same, Example 1.7, p. 211: realizability triposes over a partial applicative structure; section 19, Hyperdoctrines (f).
+
+- UniMath at `5ed6c6b7`, `CategoryTheory/Hyperdoctrines/PartialEqRels/PERCategory.v`, lines 19-25: the category of partial setoids of the trivial hyperdoctrine on sets is not univalent; section 19, Hyperdoctrines (g2b2).
+- The same, lines 25-29: the tripos-to-univalent-topos construction by the Rezk completion of the category of partial setoids, by the universal property of the tripos-to-topos construction, Theorem 3.6 of Pitts (2002), not read; section 19, Hyperdoctrines (g2h2).
 
 ## Files
 
@@ -1927,3 +1930,9 @@ recurrences", MIT, 1996-10-09 (batch 54):
 | `theories/Logic/Tripos.v` | differs, says so | Hyland, Johnstone and Pitts, "Tripos theory", Math. Proc. Camb. Phil. Soc. 88 (1980), Definition 1.2 and Remark 1.3 (ii), p. 207, rendered, 2026-11-08, from the authors' copy | power objects as the definition, the base and the variable last named already; Definition 1.2's quantifiers along every map and Beck along every pullback now named, the remainder is the new absent row (f2); Pitts (2002) not read, named already |
 | `theories/Logic/GenericPredicate.v` | differs, says so | the same, Definition 1.2 (iii) and Remark 1.3 (ii), p. 207, rendered | code chosen as there, quotation of `∈_I` exact; the base and the exponentials named already |
 | `theories/Logic/SetTripos.v` | differs, says so | the same, Example 1.6 (i), pp. 210-211, rendered | locale as a set-valued complete Heyting algebra and univalence for `HProp` named already; quantifiers only along projections now named |
+| `theories/Logic/PartialSetoid.v` | differs, says so | UniMath at `5ed6c6b7`, `CategoryTheory/Hyperdoctrines/PartialEqRels/PERs.v`, lines 1-34, 61-87, 107-114, 163-172, 338-364, 575-587, 622-626, 706-720, 2026-11-08; `Hyperdoctrine.v`, lines 76-100 | axioms at generic elements, relations as predicates, `hd_eqm` for equality, Pitts unread, all named already; UniMath's base (terminal object and binary products) and poset fibres now named |
+| `theories/Logic/PartialSetoidMorphism.v` | differs, says so | the same, `PERMorphisms.v`, lines 1-40, 55-132 | the five laws, in order; internal language for reindexing named; Pitts and van Oosten unread named; no remainder |
+| `theories/Logic/PartialSetoidCompose.v` | differs, says so | the same, `PERCategory.v`, lines 51-57, 178-183 | the identity and composite formulas as upstream's; laws at every context and originals named |
+| `theories/Logic/PartialSetoidCategory.v` | differs, says so | the same, `PERCategory.v`, lines 1-32, 399-419 | hom-sets as a quotient of morphisms, with preorder fibres for posets, and one inclusion per law, named already |
+| `theories/Logic/PartialSetoidTerminal.v` | differs, says so | the same, `PERTerminal.v`, lines 32-37, 136-140, 168-173 | the formula as upstream's; uniqueness as one inclusion named already; ledger note 87's "not ported" for section 4 stale, corrected to row (g2e1) |
+| `theories/Logic/PartialSetoidProduct.v` | differs, says so | the same, `PERBinProducts.v`, lines 1-30, 71-76, 223-228, 383-388, 539-544, 676-677 | formulas as upstream's; equations as one inclusion and eta for uniqueness named already; header and ledger note 88's "not ported" for section 6 stale, corrected to `Logic/PartialSetoidConstant` |

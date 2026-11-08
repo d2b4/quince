@@ -32,8 +32,8 @@
     generating path of the quotient of morphisms. UniMath's uniqueness
     assumes [χ ; π₁ = φ] and [χ ; π₂ = ψ]; here it is the eta law
     [ps_pair_eta], from which the uniqueness follows by rewriting.
-    Section 6 of the source, on the constant object functor, is not
-    ported. [ex_intro_at], [ex_intro_along], [ps_pr1_at], [ps_pr2_at],
+    Section 6 of the source, on the constant object functor, is in
+    [Logic/PartialSetoidConstant]. [ex_intro_at], [ex_intro_along], [ps_pr1_at], [ps_pr2_at],
     [ps_pair_at], [ps_pair_mono] and [ps_hom_pair] are original.
 
     Contents:

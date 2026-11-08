@@ -18,7 +18,9 @@
     [prod_per], [prod_partial_setoid]; the file names no author), into
     the Coq-HoTT foundation, over the first-order hyperdoctrines of
     [Logic/Hyperdoctrine] on a base with a terminal object and
-    pullbacks. UniMath states the axioms and proves them in the
+    pullbacks, where UniMath's base has a terminal object and binary
+    products, and with preorder fibres, where UniMath's are posets.
+    UniMath states the axioms and proves them in the
     internal language, with variables as de Bruijn indices; here they
     are stated by reindexing along pairings of projections, and each
     law is moved to another context by [per_at_rx], so no internal
