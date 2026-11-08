@@ -23,6 +23,10 @@ A row names the source's version and the locator read, and the date.
 
 1. The files behind present map rows that were split (a row marked
    "split" whose state is present).
+   A present row's state cell reads either `present` or `present: `
+   followed by its files; batch 52 found eighteen files behind rows of
+   the second form, section 17's (d5f3c1) to (e1), that batches 50 and
+   51 had passed over.
 2. The files whose ledger row mentions a hypothesis.
 3. The rest, by map section.
 
@@ -39,10 +43,10 @@ none overstated, but one cited the wrong page and one the wrong section.
 
 | Verdict | Files |
 | --- | --- |
-| matches | 556 |
+| matches | 573 |
 | differs, says so | 249 |
 | overstated, reworded | 119 |
-| wrong result or page | 84 |
+| wrong result or page | 85 |
 | source unread | 6 |
 
 ## Timing
@@ -684,6 +688,12 @@ UniMath at `5ed6c6b7` and Coq-HoTT at `fd312335`, section 7's modules (batch 40)
   axiom for `Path` from glueing alone, one direct and one through
   Corollary 10's formulation; section 17, Glue types and a univalent
   universe (f3e).
+
+- Licata, Orton, Pitts and Spitters, FSCD 2018, LIPIcs 108, section 6,
+  p. 22:13: in crisp type theory the CwF of crisp CCHM fibrations models
+  univalent foundations once (a) it has Π and inductive types, (b) the
+  universe of Theorem 5.2 is fibrant and (c) its classifying fibration
+  is univalent; section 17, Glue types and a univalent universe (d5f3e).
 
 ## Files
 
@@ -1703,3 +1713,21 @@ UniMath at `5ed6c6b7` and Coq-HoTT at `fd312335`, section 7's modules (batch 40)
 | `theories/TypeTheory/UnglueEquivFamSubst.v` | matches | Cohen, Coquand, Huber and Mörtberg, arXiv 1611.02108v1, section 7.2, proof of Theorem 9, p. 16, rendered | `t` and `β` stable under substitution, by values |
 | `theories/TypeTheory/UnglueEquivFillSubst.v` | matches | the same | `ã`, `b̃` and `α̃` stable under substitution, by values |
 | `theories/TypeTheory/UnglueEquivSubst.v` | matches | the same | Theorem 9's structure stable under substitution |
+| `theories/TypeTheory/CoeExtDecode.v` | matches | Angiuli et al., MSCS 31(4) (2021), p. 428 and section 2.12, p. 450, text, 2026-11-07 | "implicitly closed under substitution for the 'shape' context", for coercion's extension in decoded types, by values |
+| `theories/TypeTheory/CoeFibPathDecode.v` | matches | the same; Cohen, Coquand, Huber and Mörtberg, arXiv 1611.02108v1, section 7.1, pp. 15–16, text | the same, for the fibre path |
+| `theories/TypeTheory/UpartCoeSubst.v` | matches | Angiuli et al., MSCS 31(4) (2021), p. 428, text | the same, along a map of cubes |
+| `theories/TypeTheory/UnivStrLSubst.v` | matches | Angiuli et al., MSCS 31(4) (2021), p. 428 and section 2.12, p. 450, text | `(λx.coe, e)` along a map of cubes |
+| `theories/TypeTheory/IdDecodePush.v` | matches | Angiuli et al., MSCS 31(4) (2021), p. 428, text | the identity's fill and extension, pushed |
+| `theories/TypeTheory/UnivStrRSubst.v` | matches | Angiuli et al., MSCS 31(4) (2021), p. 428 and section 2.12, p. 450, text | `(λx.x, e')` along a map of cubes |
+| `theories/TypeTheory/UnivEquivStrSubst.v` | matches | Angiuli et al., MSCS 31(4) (2021), section 2.12, p. 450, text | the joined structure along a map of cubes |
+| `theories/TypeTheory/UnivGlueEqvSubst.v` | matches | the same; Cohen, Coquand, Huber and Mörtberg, arXiv 1611.02108v1, Definitions 16 and 18, pp. 20–21, text | the quoted uniformity and "simply substitution along y f" as on the page |
+| `theories/TypeTheory/GlueAlignedPath.v` | matches | Cohen, Coquand, Huber and Mörtberg, arXiv 1611.02108v1, Theorem 17 and Definition 18, p. 21, text | Theorem 17 cited for the stability of Glue's composition structure, as batch 50 asked |
+| `theories/TypeTheory/UnivCodeSubst.v` | matches | the same; Angiuli et al., MSCS 31(4) (2021), section 2.12, p. 450 | the composite's code along `h` |
+| `theories/TypeTheory/UnivKan.v` | wrong result or page | Cohen, Coquand, Huber and Mörtberg, arXiv 1611.02108v1, p. 21, text; Angiuli et al., MSCS 31(4) (2021), section 2.12, p. 450; Licata, Orton, Pitts and Spitters, FSCD 2018, LIPIcs 108, Theorems 3.1, p. 22:7, and 5.2, p. 22:11, and section 6, p. 22:13, text; Orton and Pitts, arXiv 1712.04864v4, Theorem 8.4, p. 28, text | the header and ledger note 291 are right; map row (d5f3e) also cited Licata et al.'s Theorems 3.1 (no internal universe) and 5.2 (a universe from a tiny interval) and Orton and Pitts's Theorem 8.4 (ax9 for `Ω_dec`), none a Kan structure on the universe. The row now cites Cohen et al. and Angiuli et al.; Licata et al.'s section 6, (b), leaves the fibrancy of their universe open |
+| `theories/TypeTheory/UnivCompTypeVal.v` | matches | Cohen, Coquand, Huber and Mörtberg, arXiv 1611.02108v1, Definition 18, p. 21; Angiuli et al., MSCS 31(4) (2021), section 2.12, p. 450, text | the decoded data by values |
+| `theories/TypeTheory/UnivCompMapVal.v` | matches | Angiuli et al., MSCS 31(4) (2021), p. 428 and section 2.12, p. 450, text | `λx.coe` on `α` and `λx.x` on `r = r'`, by values |
+| `theories/TypeTheory/UnivStrLVal.v` | matches | the same | `(λx.coe, e)` by values |
+| `theories/TypeTheory/UnivStrRVal.v` | matches | the same | `(λx.x, e')` by values |
+| `theories/TypeTheory/UnivEquivStrVal.v` | matches | the same; Cohen, Coquand, Huber and Mörtberg, arXiv 1611.02108v1, p. 21 | the joined structure by values |
+| `theories/TypeTheory/UnivKanSubst.v` | matches | Cohen, Coquand, Huber and Mörtberg, arXiv 1611.02108v1, p. 21, after Definition 18, text | "so that U ∈ FTy(Γ)"; its stability under substitution, implicit there, proved, as the header says |
+| `theories/TypeTheory/IntervalCof.v` | matches | Orton and Pitts, LMCS 14(4:23) (2018), arXiv 1712.04864v4, proof of Theorem 7.3 and (7.3), p. 24, text | `Φ` and the side of a line, without ax1 and ax2, as the header says |
