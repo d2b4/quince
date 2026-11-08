@@ -17,11 +17,15 @@
     into the Coq-HoTT foundation, over the first-order hyperdoctrines of
     [Logic/Hyperdoctrine] with the power objects of [Logic/Tripos], as
     [Logic/PartialSetoidLam] is. UniMath unfolds the composite into one
-    formula with three existential parts and reads it with two rules;
+    existential over three parts, two of them existential again, and
+    reads it with two rules, which carry the composite's intermediate
+    witnesses and the partial equivalences between them;
     here the composite is read directly, through the readings
     [ps_pr2_comp_at] and [ps_pr1_id_at] (original) of its two factors,
-    and the elimination rule quantifies over reindexings, as
-    [ps_lam_eq_intro] does, in place of a weakened variant.
+    the two rules are stated at [x] and [z] themselves, which the
+    partial equivalences reduce to, and the elimination rule quantifies
+    over reindexings, as [ps_lam_eq_intro] does, in place of a weakened
+    variant.
 
     Contents:
     1. The two factors of the pairing
@@ -140,8 +144,9 @@ Section ExpComm.
   Definition ps_exp_comm : PsMor XZ Y
     := ps_comp tz PB D (ps_pair tz PB D M1 M2) (ps_eval tz PB D T X Y).
 
-  (** UniMath's [to_exp_comm_partial_setoid]: [ψ(z, f)] and
-      [(x, y) ∈ f] give [(x, z)] related to [y]. *)
+  (** UniMath's [to_exp_comm_partial_setoid] at [t₁ = t₂ = x] and
+      [t₃ = z], whose hypotheses [ψ(z, f)] and the membership imply:
+      [ψ(z, f)] and [(x, y) ∈ f] give [(x, z)] related to [y]. *)
   Lemma ps_exp_comm_intro {A : C} (u : hom A (prod (ob X) (ob Z))) (f : hom A Pw) (y : hom A (ob Y))
     : per_at (mrel ψ) (cat_comp u pr2) f ⊓ mem f (cat_comp u pr1) y ≤ per_at (mrel ps_exp_comm) u y.
   Proof.
@@ -175,9 +180,11 @@ Section ExpComm.
         exact (ps_exp_in_path tz PB D T X Y e2^ e1^ idpath).
   Qed.
 
-  (** UniMath's [from_exp_comm_partial_setoid] and its weakened form:
-      to bound [γ ⊓ (x, z) ~> y], it suffices to bound
-      [γ ⊓ ψ(z, f) ⊓ (x, y) ∈ f] at every [f], over every reindexing. *)
+  (** UniMath's [from_exp_comm_partial_setoid] and its weakened form,
+      with the witnesses [x₁ = x₂ = x₃] and [z₁ = z₂] identified, a
+      weaker hypothesis than upstream's: to bound [γ ⊓ (x, z) ~> y], it
+      suffices to bound [γ ⊓ ψ(z, f) ⊓ (x, y) ∈ f] at every [f], over
+      every reindexing. *)
   Lemma ps_exp_comm_elim {A : C} (u : hom A (prod (ob X) (ob Z))) (y : hom A (ob Y)) (γ θ : P A)
     (h : forall (A' : C) (k : hom A' A) (f : hom A' Pw),
          rx k γ ⊓ (per_at (mrel ψ) (cat_comp k (cat_comp u pr2)) f

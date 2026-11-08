@@ -9,15 +9,14 @@
 
     Adapted from UniMath
     CategoryTheory.Hyperdoctrines.PartialEqRels.ExponentialEqs, section
-    2 ([lam_partial_setoid_comm_form],
-    [is_function_lam_partial_setoid_comm_form],
-    [lam_partial_setoid_eq_lam_partial_setoid_comm_form],
-    [lam_partial_setoid_comm]; the file names no author), into the
+    2 ([lam_partial_setoid_comm]; the file names no author), into the
     Coq-HoTT foundation, over the first-order hyperdoctrines of
     [Logic/Hyperdoctrine] with the power objects of [Logic/Tripos], as
-    [Logic/PartialSetoidLam] is. UniMath proves the inclusion of [φ] in
-    the composite, through the image of [z] under abstraction; here the
-    converse inclusion is proved, which needs only the elimination rule
+    [Logic/PartialSetoidLam] is. UniMath proves both inclusions of the
+    equation, the inclusion of [φ] in the composite through the image of
+    [z] under abstraction ([lam_partial_setoid_comm_form] and the two
+    propositions about it, which are not ported); here only the converse
+    inclusion is proved, which needs only the elimination rule
     [ps_exp_comm_elim] and the agreement [ps_lam_eq_elim_r], and one
     inclusion is enough for an equation of classes ([ps_class_path]).
 

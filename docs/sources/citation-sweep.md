@@ -44,8 +44,8 @@ none overstated, but one cited the wrong page and one the wrong section.
 | Verdict | Files |
 | --- | --- |
 | matches | 597 |
-| differs, says so | 351 |
-| overstated, reworded | 130 |
+| differs, says so | 353 |
+| overstated, reworded | 132 |
 | wrong result or page | 94 |
 | source unread | 6 |
 
@@ -1956,3 +1956,7 @@ recurrences", MIT, 1996-10-09 (batch 54):
 | `theories/Logic/PartialSetoidExpEval.v` | differs, says so | the same, `ExponentialEval.v`, lines 37-49, 212 | formula as upstream's; laws at every context for the internal language, named already |
 | `theories/Logic/PartialSetoidLamImage.v` | differs, says so | the same, `ExponentialLam.v`, lines 302-352 | image formula over `Z × (X × Y)` for `(X × Y) × (1 × Z)`, two inclusions for the equation of formulas, every term for the variable, named already |
 | `theories/Logic/PartialSetoidLam.v` | wrong result or page | the same, lines 51-80, 185, 511-534, 720 | formula as upstream's; header, ledger row and note 100 put section 3's `lam_partial_setoid_eq_image_form` under sections 1, 2 and 4, corrected; other differences named already |
+| `theories/Logic/PartialSetoidExpComm.v` | overstated, reworded | UniMath at `5ed6c6b7`, `CategoryTheory/Hyperdoctrines/PartialEqRels/ExponentialEqs.v`, lines 49-133, 150-260, 2026-11-08 | composite as upstream's; `ps_exp_comm_intro` is `to_exp_comm_partial_setoid` at `t₁ = t₂ = x`, `t₃ = z` and `ps_exp_comm_elim` identifies upstream's witnesses (a weaker hypothesis), unnamed, now named in the docstrings, header and note 101; no remainder row, upstream's more general intro follows by compatibility |
+| `theories/Logic/PartialSetoidLamBeta.v` | overstated, reworded | the same, lines 322-475 | upstream proves both inclusions (lines 403, 472), the header and note 101 said one; the three `lam_partial_setoid_comm_form` declarations were credited but serve only the inclusion not ported, removed from the header's list and the ledger row; `ps_lam_beta` is the second inclusion, named one way already; no remainder row, the other inclusion follows from `psm_le_ge` |
+| `theories/Logic/PartialSetoidLamEta.v` | differs, says so | the same, lines 555-576, 787, 1020-1026 | `ps_lam_eta` is `lam_partial_setoid_unique_left` for `φ := ζ`; `_unique_right` not ported, hypothesis on classes, named already |
+| `theories/Logic/PartialSetoidExponential.v` | differs, says so | the same, `PERExponentials.v`, lines 1-46 | exponentials on `- × X` through the swap for upstream's coreflections on `X × -`, over a hyperdoctrine with power objects, named already; `cartesianclosed_ps` original |
