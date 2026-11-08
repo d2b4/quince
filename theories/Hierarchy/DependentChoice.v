@@ -11,9 +11,10 @@
     by the theorems that use it and is never declared as an axiom, so
     each statement says over which type the choices are made.
 
-    Original. The principle as the nLab page "dependent choice"
-    (revision of 2025-12-10) states it: an entire relation on an
-    inhabited set has a sequence along it.
+    Original. The nLab page "dependent choice" (revision of 2025-12-10)
+    states that an entire relation on an inhabited set has a sequence
+    along it. The class starts the sequence at any given element [a0],
+    which gives that statement at any point of the inhabited type.
 
     Contents:
     1. Dependent choice

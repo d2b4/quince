@@ -13,6 +13,10 @@
     which these satisfy the spheroid's remaining laws, so that [psusp A]
     is a spheroid.
 
+    Buchholtz and Rijke's imaginaroid law is [x x* = 1]; upstream and
+    this file ask for the left inverse [x* x = 1], the same law under
+    the involutive conjugation.
+
     Re-proved from Coq-HoTT (commit fd312335), module
     Homotopy.CayleyDickson, lines 1–156 (to
     [cdi_negate_susp_factornegleft]); the Coq-HoTT contributors. The

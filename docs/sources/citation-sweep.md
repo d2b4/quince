@@ -43,9 +43,9 @@ none overstated, but one cited the wrong page and one the wrong section.
 
 | Verdict | Files |
 | --- | --- |
-| matches | 650 |
-| differs, says so | 500 |
-| overstated, reworded | 147 |
+| matches | 656 |
+| differs, says so | 515 |
+| overstated, reworded | 149 |
 | wrong result or page | 110 |
 | source unread | 10 |
 
@@ -853,6 +853,17 @@ Batch 97:
 - nLab, "compact space", revised 2025-08-18, section "Compactness via
   convergence": assuming the ultrafilter theorem, `X` is compact iff every
   ultrafilter on `X` converges to some point; section 12, Compactness.
+
+Batch 98:
+
+- HoTT Book, first edition, section 11.2, p. 381: Theorem 11.2.12, every
+  Cauchy approximation in `R_d` has a limit; section 2, Numbers.
+- HoTT Book, first edition, section 9.9, p. 332: Lemma 9.9.2, precomposition
+  with an essentially surjective and full functor is fully faithful;
+  section 7, Category theory.
+- Buchholtz and Rijke, arXiv:1610.01134, Definition (imaginaroid H-space):
+  the join of an associative imaginaroid's suspension with itself as an
+  H-space; section 32, H-spaces (b2).
 
 ## Files
 
@@ -2275,3 +2286,26 @@ Batch 97:
 | `theories/StatsBook/BinPmf.v` | overstated, reworded | StatProofBook P97 (bin-pmf), page read 2026-11-08 | P97 derives the mass function of a variable `Bin(n, p)`; this proves the formula a mass function; remainder a map row |
 | `theories/StatsBook/LogregLonp.v` | overstated, reworded | StatProofBook P72 (logreg-lonp), page read 2026-11-08 | the step `p = b^l / (1 + b^l)` of P72's proof at base `e`, not the theorem; remainder a map row |
 | `theories/StatsBook/MeanMse.v` | overstated, reworded | StatProofBook P469 (mean-mse), page read 2026-11-08 | moments as reals, a minimiser not the unique one; author corrected from Soch to Balkus; remainder a map row |
+| `theories/Hierarchy/ConstructiveField.v` | differs, says so | Coq-HoTT at `fd312335`, the cited names checked, 2026-11-08 | ledger note 9 names the restated reciprocal |
+| `theories/Numbers/PremetricProd.v` | differs, says so | Coq-HoTT at `fd312335`, the cited names checked, 2026-11-08; HoTT Book section 11.3 cited for the notions | header and note 86 name the differences; no numbered result |
+| `theories/Algebra/Idempotent.v` | differs, says so | Coq-HoTT at `fd312335`, the cited names checked, 2026-11-08 | note 106 names the classes and the hypothesis moved to each lemma |
+| `theories/Categories/WildEquivCore.v` | differs, says so | Coq-HoTT at `fd312335`, the cited names checked, 2026-11-08 | note 121 names the changes |
+| `theories/Categories/SigmaUnivalent.v` | differs, says so | Coq-HoTT at `fd312335`, the cited names checked, 2026-11-08 | note 203 names the hypothesis on paths between extra data |
+| `theories/Categories/FunctorComposeFunctor.v` | differs, says so | Coq-HoTT at `fd312335`, the cited names checked, 2026-11-08; HoTT Book, first edition, Lemma 9.9.1, p. 332, rendered 2026-11-08 | `pre_whisker_faithful` is Lemma 9.9.1; note 215 names the closure hypothesis |
+| `theories/Categories/Structure.v` | differs, says so | Coq-HoTT at `fd312335`, the cited names checked, 2026-11-08; HoTT Book, first edition, Definition 9.8.1 and Theorem 9.8.2, p. 329, rendered 2026-11-08 | the notion and the principle as the Book states them; note 226 names the proof routes |
+| `theories/Categories/LaxComma.v` | differs, says so | Coq-HoTT at `fd312335`, the cited names checked, 2026-11-08 | note 230 names the dropped hypothesis and omissions |
+| `theories/Categories/LaxCommaLaws.v` | differs, says so | Coq-HoTT at `fd312335`, the cited names checked, 2026-11-08 | note 231 names the sets-of-functors hypothesis kept for strictness |
+| `theories/OrderTheory/Choice.v` | differs, says so | Coq-HoTT at `fd312335`, the cited names checked, 2026-11-08 | note 242: `AxiomOfChoice` a hypothesis, the class not ported |
+| `theories/OrderTheory/GCHtoAC.v` | matches | Coq-HoTT at `fd312335`, the cited names checked, 2026-11-08 | renamed, section variables as binders, per note 248; no numbered result |
+| `theories/Numbers/Locator.v` | differs, says so | Coq-HoTT at `fd312335`, the cited names checked, 2026-11-08 | note 250 names the field and `Bool` locator |
+| `theories/Numbers/LocatorArith.v` | differs, says so | Coq-HoTT at `fd312335`, the cited names checked, 2026-11-08 | note 252 names the changes; `locator_times` a separate row |
+| `theories/SyntheticHomotopy/WhiteheadsPrinciple.v` | differs, says so | Coq-HoTT at `fd312335`, the cited names checked, 2026-11-08; HoTT Book, first edition, 8.8.1 to 8.8.3, PDF pp. 313-314, text, 2026-11-08 | note 268 names the restated hypotheses |
+| `theories/SyntheticHomotopy/CayleyDickson.v` | differs, says so | Coq-HoTT at `fd312335`, the cited names checked, 2026-11-08; Buchholtz and Rijke, arXiv:1610.01134, the definitions in the LaTeX source, 2026-11-08 | paper's imaginaroid law is `x x* = 1`, upstream's and this file's `x* x = 1`; the header now says so |
+| `theories/SyntheticHomotopy/CayleyDicksonJoin.v` | matches | Coq-HoTT at `fd312335`, the cited names checked, 2026-11-08; Buchholtz and Rijke, Definition (imaginaroid H-space), LaTeX, 2026-11-08 | associativity a hypothesis as in the paper and noted in the ledger |
+| `theories/Numbers/CutsField.v` | overstated, reworded | HoTT Book, first edition, Definition 11.2.7 and Theorem 11.2.8, p. 381, rendered 2026-11-08 | the header called it the Book's statement, which is constructive; this is the classical form under `ExcludedMiddle` and Univalence |
+| `theories/Numbers/LinarithSound.v` | matches | none | cites Stdlib `Lra`'s design in outline, no numbered result |
+| `theories/Numbers/LinarithPolyCheck.v` | matches | none | cites no work |
+| `theories/Numbers/LinarithTests.v` | matches | none | cites no work; restates this library's lemmas |
+| `theories/Categories/WildPreCategory.v` | matches | none | cites no numbered result; says upstream has no such statement |
+| `theories/Hierarchy/DependentChoice.v` | overstated, reworded | nLab, "dependent choice", last revised 2025-12-10, read 2026-11-08 | called the nLab statement, which has no starting element; the class fixes `a0`; reworded in header and note 161 |
+| `theories/Hierarchy/LatticeHom.v` | differs, says so | Gehrke and van Gool, arXiv:2203.03286v5, Lemma 3.9 and Theorem 3.10, p. 54, rendered 2026-11-08 | the header states that `HasPrimeFilters` is weaker than Theorem 3.10 |

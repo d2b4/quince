@@ -378,7 +378,8 @@ maintain status columns. Pitfalls met while proving are in
   *Topology*, sections 17 and 26 (theorems 26.3, 26.6), `Topology/Interior`'s
   the same book, sections 13, 17 and 18, and `LinearAlgebra/InnerProductNorm`'s
   Kreyszig, *Introductory Functional Analysis with Applications*, section 3.1,
-  none with an edition or page; the books are closed and not in the library, so the batch 93 audit
+  and `Analysis/TaylorPoly`'s Spivak, *Calculus*, the chapter on Taylor
+  polynomials, none with an edition or page; the books are closed and not in the library, so the batch 93 audit
   passed over them. Read the results and record edition and page, or cite a
   work that can be read.
 - 2026-11-08: `StatsBook/MeanMse`'s header credited P469 to Joram Soch, where

@@ -10,8 +10,12 @@
     middle is the kernel's, taken as a hypothesis here and never as a
     global axiom. The Archimedean property is CutsOrderAlg's.
 
-    Original. The statement is the HoTT Book's (section 11.2), cited for
-    its statement only; the proofs are written fresh.
+    Original. The HoTT Book, first edition, Theorem 11.2.8, p. 381, says
+    that the Dedekind reals form an ordered archimedean field in the
+    sense of Definition 11.2.7, with the proof omitted. This file proves
+    instead, under [ExcludedMiddle] and Univalence, a decidable field and
+    an Archimedean strictly ordered ring; the constructive form, with
+    apartness, is CutsConstructiveField's. The proofs are written fresh.
 
     Contents:
     1. Trichotomy and the inverse
