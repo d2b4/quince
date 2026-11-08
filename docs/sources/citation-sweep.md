@@ -43,8 +43,8 @@ none overstated, but one cited the wrong page and one the wrong section.
 
 | Verdict | Files |
 | --- | --- |
-| matches | 609 |
-| differs, says so | 396 |
+| matches | 615 |
+| differs, says so | 399 |
 | overstated, reworded | 139 |
 | wrong result or page | 96 |
 | source unread | 6 |
@@ -801,6 +801,8 @@ recurrences", MIT, 1996-10-09 (batch 54):
 - The same, Appendix C, p. 35:40: with Matiyasevich's `r = 2^(2q)` the digit `bᵢcⱼ + bⱼcᵢ = 2^(2q+1) − 2^(q+2) + 2` overflows for `q > 1` when all four are `2^q − 1`; section 19, Incompleteness and ordinal analysis (e4d3c).
 - Larchey-Wendling and Forster, arXiv 2003.04604v5, note 10, p. 35:11: the constraint `u = v` is redundant, replaced by `z = 0` and `u = z + v` for a fresh `z`; section 19, Incompleteness and ordinal analysis (e4d4a).
 - The same, note 11, p. 35:11: proving Theorem 3.1 directly renames existential variables and can blow up the number of constraints exponentially; section 19, Incompleteness and ordinal analysis (e4d4a).
+- The same, note 18, p. 35:18: no FRACTRAN program can stop when it contains a fraction with an integer value such as `2/1`; section 19, Incompleteness and ordinal analysis (e4e2).
+- The same, Theorem 7.4, p. 35:20: the reduction chain Halt to PCP to MM to FRACTRAN to DIO FORM to DIO ELEM to DIO SINGLE to H10, so H10 is undecidable; section 19, Incompleteness and ordinal analysis (e4e2).
 
 ## Files
 
@@ -2052,3 +2054,12 @@ recurrences", MIT, 1996-10-09 (batch 54):
 | `theories/Logic/DioElemNormal.v` | differs, says so | the same, Theorem 3.1, Definition 3.2, Lemma 3.3, pp. 35:11-35:12, text | the bound `n ≤ 8\|A\|` named already; Definition 3.2's item (2), Lemma 3.3's `a` and the truncated `∃` now named in the header and note 82; remainder row (e4d4a1) |
 | `theories/Combinatorics/CipherCode.v` | differs, says so | the library's `Code_dio`, `Const_dio`, `is_cipher_of`, statements; p. 35:16, text | `a ≲ (2^q − 1)u` as `a = a & (2^q − 1)u`, named; no `l = 0` split |
 | `theories/Logic/DioCipherCode.v` | matches | the library's `Code_dio`, `Code_mult`, statements; p. 35:16, text | statements only |
+| `theories/Combinatorics/CipherNat.v` | differs, says so | Larchey-Wendling and Forster, arXiv 2003.04604v5, section 5.2, p. 35:16, text; their Coq library, `theories/H10/Matija/cipher.v` at `11c41e06`, `CodeNat`, `is_cipher_of`, `CodeNat_dio`, statements, 2026-11-08 | `z = y + u` named already; the library's `l = 0` case and `l + 1 < q` now named in the header and note 328 |
+| `theories/Logic/DioCipherNat.v` | differs, says so | the same library, `CodeNat_dio`, statement | `u`, `u′` variables pinned by `cipher_ones`, where the library quantifies them, named in note 84, now in the header |
+| `theories/Combinatorics/ChoiceBelow.v` | matches | none | cites no numbered result |
+| `theories/Logic/DioMany.v` | matches | the same paper, Theorem 2.8 and its remark, p. 35:10, section 5.2, p. 35:16, text | no statement attributed to the paper; "used without being named", which the sketch does not show, reworded |
+| `theories/Logic/DioCipherElem.v` | differs, says so | the same, section 5.2, p. 35:16, text | only `+` and `×` are the paper's; the other tests and `m < 2^q` named as written here |
+| `theories/Logic/DioBoundedAll.v` | matches | the same, Theorem 2.8, p. 35:10, section 5.2, p. 35:16, text | `drel_bounded_all` is Theorem 2.8 as stated; "no further detail" corrected, the normalisation by Theorem 3.1 and Matiyasevich's proof now named |
+| `theories/Logic/DioIterate.v` | matches | the same, Lemma 2.9, Theorem 2.10, p. 35:10, text | `is_digit` reordered, `Rⁱ` and `R*` truncated, named |
+| `theories/Logic/Fractran.v` | matches | the same, section 6.2, p. 35:18, text | the two rules, regularity and halting as the paper's |
+| `theories/Logic/DioFractran.v` | matches | the same, Lemmas 7.1, 7.2, Theorem 7.3, pp. 35:19-35:20, text | as stated; the header's "one step of the reflexive-transitive closure" corrected to the closure of one step |

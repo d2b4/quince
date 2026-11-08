@@ -768,7 +768,7 @@ one section by these rules ([reviewing.md](reviewing.md)).
   -noinit -indices-matter`, without `-arg` (2026-11-06).
 - A build that prints nothing: `timeout 170 ... dune build ... > log 2>&1` is silent on
   success and on a hang. Print the status with `; echo "exit $?"` (2026-11-05).
-- "Command got signal KILL" on `theories/dune` (or `audit/dune`) has three causes.
+- "Command got signal KILL" on `theories/dune` (or `audit/dune`) has four causes.
   - From `dune build theories/<Dir>/<File>.vo` on a new file whose dependencies are built:
     a hang in that file, stopped by the memory cap. Do not rerun it; compile truncated
     copies under `systemd-run ... MemoryMax=2G` to find the sentence, or step to it with
@@ -784,6 +784,11 @@ one section by these rules ([reviewing.md](reviewing.md)).
     `make verify`; the server starts a new one. If an audit part grows past the cap, raise
     `SHARDS` in `scripts/check_assumptions.py` and name the new files in `audit/dune`
     (2026-10-30).
+  - From `scripts/verify.py` in a session capped at 6 GB, after edits to the comments of
+    several files with many dependents: eight workers rebuild those dependents at once, and
+    `memory.events` under the session's cgroup shows `oom_kill`. Run `timeout 570 opam exec
+    --switch=. -- dune build -j3`, then `verify.py`, which then has nothing to rebuild
+    (2026-11-08).
 - "Another Dune instance is currently running", after `timeout` around `scripts/verify.py`,
   which killed the script and left its dune running. The script bounds itself: stop that
   dune by its PID, then run it alone with the Bash tool's timeout at 10 minutes

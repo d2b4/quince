@@ -2,8 +2,8 @@
     Diophantine [f] and [g], one step [Q : f ν ↦ g ν] is a [Drel]
     (Lemma 7.1, [drel_fr_step]), so is stopping at [f ν] (Lemma 7.2,
     [drel_fr_stop]), and so is halting from [f ν] (Theorem 7.3,
-    [drel_fr_halts]), as one step of the reflexive-transitive closure
-    of [Logic/DioIterate] followed by a stop. Each of the first two is
+    [drel_fr_halts]), as the reflexive-transitive closure of one step
+    ([Logic/DioIterate]) followed by a stop. Each of the first two is
     by induction on [Q], through the equivalence that unfolds one
     fraction.
 

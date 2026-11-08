@@ -24,7 +24,10 @@
     the products from [m] those of the shifted sequence, rather than
     [part_prod_n] over an interval and [part_prod] up to an index;
     positivity a hypothesis on a real sequence rather than [posreal]
-    values; limits as [Un_cv] rather than Coquelicot's [is_lim_seq]. The
+    values; limits as [Un_cv] rather than Coquelicot's [is_lim_seq];
+    [prod_sq_bounded_1], for squares of factors at most [1], as
+    [prod_range_le_1] for any factors in [[0, 1]], and [pos_sq_fun]
+    written out as [a k * a k]. The
     decrease in [n] for factors in [[0, 1]], the sign from the factors
     below [n] only, linearity in one factor and the limit of products
     are added (original).

@@ -14,9 +14,10 @@
     Original, following Larchey-Wendling and Forster, "Hilbert's tenth
     problem in Coq (extended version)", LMCS 18:1 (2022), arXiv
     2003.04604v5, Theorem 2.8, p. 35:10, and section 5.2, p. 35:16,
-    which state the theorem and name the cipher encoding and give no
-    further detail; the system, the choice of [q] and the proof are
-    written here.
+    which state the theorem, name the cipher encoding and Matiyasevich's
+    direct proof (J. Math. Sci. 87:1 (1997), 3228-3233), and normalise
+    the body by their Theorem 3.1 before eliminating the quantifier;
+    the system, the choice of [q] and the proof are written here.
 
     Contents:
     1. The tests read only the variables of their constraints

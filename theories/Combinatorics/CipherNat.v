@@ -16,6 +16,9 @@
     statement only. The library takes the cipher [z] of [[1; …; n]] as
     a second unknown, with [y + u′ + r² = z + r^(2ⁿ⁺¹)]; here [z] is
     [y + u], since [[1; …; n]] is [[0; …; n − 1]] plus [[1; …; 1]].
+    The library also treats [n = 0] apart, which needs no case here,
+    and keeps [n + 1 < q] inside its [is_cipher_of], which is a
+    hypothesis of [cipher_nat_iff].
 
     Contents:
     1. Vectors and their ciphers

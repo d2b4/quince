@@ -373,3 +373,9 @@ maintain status columns. Pitfalls met while proving are in
   for keeping `{g ≥ 1}` in the decomposition; the citation sweep (batch 43)
   could not read it. Read the theorem, with edition and page, and fix the
   header, or drop the citation: Axler's proof of 9.36 already covers it.
+- 2026-11-08: `Analysis/HoeffdingBound`'s header and ledger note 43 cite
+  Boucheron, Lugosi and Massart, *Concentration Inequalities* (2013), Lemma
+  2.2, for the statement, and call the proof by the sign of `g''` "the
+  textbook one"; the audit of batch 83 could not read the book, which is
+  closed. Read the lemma, with edition and page, and fix the header, or drop
+  the citation.

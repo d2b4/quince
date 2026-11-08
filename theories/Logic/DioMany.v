@@ -12,7 +12,9 @@
     Original, following Larchey-Wendling and Forster, "Hilbert's tenth
     problem in Coq (extended version)", LMCS 18:1 (2022), arXiv
     2003.04604v5, Theorem 2.8, p. 35:10, and section 5.2, p. 35:16,
-    where these steps are used without being named.
+    whose sketch does not state these steps; the remark on p. 35:10
+    that a constant bound reduces to a finitary conjunction is
+    [drel_all_below].
 
     Contents:
     1. Pointwise-equal valuations

@@ -12,7 +12,9 @@
     2003.04604v5, section 5.2, p. 35:16, and the statement of
     [CodeNat] in the authors' Coq library of undecidability (MPL-2.0,
     commit 11c41e06, [theories/H10/Matija/cipher.v]), read for its
-    statement only.
+    statement only. The library's [CodeNat_dio] quantifies [u], [u′]
+    and the cipher of [[1; …; n]] inside the relation; here [u] and
+    [u′] are variables that [cipher_ones] pins down.
 
     Contents:
     1. The system
