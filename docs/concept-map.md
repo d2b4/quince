@@ -100,3 +100,48 @@ reading lists of sections 22–32, with proof ideas, are under
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
+S6-31, found by the audit with the review of section 16 (2026-11-12):
+`StatsBook/FstatMll` and `StatsBook/RsqMll` take as a hypothesis the
+step of StatProofBook's proof that carries the content,
+`exp(ΔMLL)^(2/n) = RSS₀/RSS` (P443, fstat-mll) and
+`exp(ΔMLL)^(-2/n) = RSS/TSS` (P14, rsq-mll), "as fractional powers are
+not available". `Analysis/Rpower` (`Rpower x y = exp (y * ln x)`,
+`Rpower_mult`, `ln_Rpower`) and `Analysis/Ln` (`exp_ln`, `ln_exp`,
+`ln_div`) now give that step, so the reason is stale and the hypothesis
+removable; `rsq_mll` as stated is `ap (fun w => 1 - w)` of its
+hypothesis. Gains: the two files prove their theorems, from the
+maximum log-likelihood `-(n/2) log(RSS/n) - (n/2)(1 + log 2π)` of each
+model (StatProofBook P/mlr-mll, which the proofs cite), rather than one
+algebraic step. Nothing in `theories/` imports either file. Fix, one
+batch: state `ΔMLL` as the difference of the two models' maximum
+log-likelihoods, prove `Rpower (exp ΔMLL) (2/n) = RSS₀/RSS` (and the
+`-2/n` form) from `Rpower` and `Ln` for positive `n`, `RSS`, `RSS₀`
+(`TSS`), drop the hypotheses, and update the headers and ledger rows;
+both files then go through the citation check of
+[review-checklist.md](process/review-checklist.md).
+
+S16-10, found by the review of section 16 (2026-11-12): 48 of the 51
+files under `theories/Tensor/` import modules they compile without.
+Each import of each file was removed in a scratch copy compiled against
+the built tree, one module at a time, and then each file's list at
+once: 154 imports, all of which come out together in every file. Of
+section 16's 43 files, 40 hold 108 (67 of Quince modules, 41 of kernel
+modules, `HoTT.Types` in 37); the eight files under `Tensor/` that
+section 24's rows name (`Wedge`, `WedgeAssoc`, `WedgeComm`,
+`WedgeLinear`, `WedgeOne`, `WedgeOneLast`, `BlockSign`, `PermExtend`)
+hold 46 (22 Quince, 20 of the Stdlib ring modules, 4 kernel). The
+per-file lists are in the review's commit message. Among them:
+`Tensor/WedgeOne` loads `Analysis/TaylorPoly` and three permutation
+modules it does not use; `WedgeOneLast` loads `BlockSign` and
+`WedgeComm`; `Tape` loads `MultilinearExpand`; `KroneckerProduct`
+loads `TensorRec`; `SymmetricAlgebra` loads `TensorProduct` and
+`FreeAlgebra`; `IteratedPartials` and `IteratedPartialsOpen` load
+`Algebra/Matrix` and `MatrixTranspose`. The Quince imports most often
+needless are `Hierarchy/Operations` (12 files), `Hierarchy/Monoid` and
+`Reals/Ring` (8 each). Gains: a change to a needlessly imported module
+rebuilds the files above it for nothing, and files that rely on those
+loads are hidden ([imports-and-layers.md](standards/imports-and-layers.md)).
+Fix, one batch: remove the listed imports, add an import to any
+file above that breaks, and build the whole library; no statement
+changes.
+
