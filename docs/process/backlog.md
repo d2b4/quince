@@ -466,3 +466,18 @@ maintain status columns. Pitfalls met while proving are in
   125 verify took 525 s when the only file to build was one new leaf,
   `Numbers/ApproxIVTUnit` (built beforehand in seconds), so the audit
   alone takes about 500 s of the 570 s bound.
+- 2026-11-12: the citation sweep of section 5 (batch 130) marked 14 files
+  source unread, their books closed and not in the library: Spivak,
+  *Calculus on Manifolds*, chapter 2 (theorems 2-2, 2-3, 2-7, 2-8, problem
+  2-24 and theorem 3-13) for `Analysis/FrechetDerivative`,
+  `DirectionalDerivative`, `VecChainRule`, `Gradient`, `PartialIncrement`,
+  `ContinuousPartials`, `SecondDifference`, `SecondPartials`,
+  `LineDerivative` and `Taylor2`; Apostol, *Mathematical Analysis*,
+  theorems 12.14, 13.1 and 13.10, for `Taylor2` and `SecondOrder`; Folland,
+  *Real Analysis*, section 2.1, for `Reals/Parts`; and Spivak, *Calculus*,
+  for `Analysis/Taylor` and `TaylorPoly` (the line of 2026-11-08 above).
+  None names an edition or page. Read them and record the verdicts in
+  `docs/sources/citation-sweep/05-analysis.md`, or cite a work that can be
+  read: Lebl, *Basic Analysis II*, version 6.3, is in the library and has
+  the derivative on `R`ⁿ and the chain rule (Theorem 8.3.7) in section
+  8.3; its other results were not looked for.

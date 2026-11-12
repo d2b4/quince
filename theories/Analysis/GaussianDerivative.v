@@ -8,7 +8,8 @@
     [G' t = exp (- t²)], the function [G² + B] has derivative zero
     everywhere.
 
-    Original; K. Conrad, "The Gaussian integral", for the proof by
+    Original; K. Conrad, "The Gaussian integral" (the author's note,
+    PDF of 2024-11-23), section 3, "Third proof", p. 2, for the proof by
     differentiation under the integral sign.
 
     Contents:

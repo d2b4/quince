@@ -44,7 +44,12 @@ A row names the source's version and the locator read, and the date.
    finished it. Section 4 followed in batch 127 (2026-11-12): the 64
    unswept files its map file names, which finished it; the eleven
    unswept files under `theories/Combinatorics/` that other sections'
-   map files name wait for those sections. Section 5 is next.
+   map files name wait for those sections. Section 5 followed in batch 130
+   (2026-11-12): the 97 unswept files its map file names (88 under
+   `theories/Analysis/`, six under `theories/Reals/`, three under
+   `theories/Topology/`), which finished it; 14 of them cite closed books
+   (Spivak's two, Apostol, Folland) and are source unread. Section 6 is
+   next.
 
 The back-fill of 2026-11-11 gave the 92 verdicts "differs, says so" and
 "overstated, reworded" recorded before batch 22 their remainders under
@@ -67,11 +72,11 @@ none overstated, but one cited the wrong page and one the wrong section.
 
 | Verdict | Files |
 | --- | --- |
-| matches | 775 |
-| differs, says so | 587 |
-| overstated, reworded | 207 |
-| wrong result or page | 146 |
-| source unread | 10 |
+| matches | 844 |
+| differs, says so | 590 |
+| overstated, reworded | 211 |
+| wrong result or page | 153 |
+| source unread | 24 |
 
 ## Report (2026-11-11)
 
@@ -213,7 +218,7 @@ proposes map rows.
 | 2. Numbers | 102 | 25 | [02-numbers.md](citation-sweep/02-numbers.md) |
 | 3. Order theory and domains | 72 | 13 | [03-order-theory.md](citation-sweep/03-order-theory.md) |
 | 4. Combinatorics | 68 | 25 | [04-combinatorics.md](citation-sweep/04-combinatorics.md) |
-| 5. Analysis | 26 | 10 | [05-analysis.md](citation-sweep/05-analysis.md) |
+| 5. Analysis | 123 | 21 | [05-analysis.md](citation-sweep/05-analysis.md) |
 | 6. Probability and statistics | 18 | 5 | [06-probability.md](citation-sweep/06-probability.md) |
 | 7. Category theory | 47 | 12 | [07-category-theory.md](citation-sweep/07-category-theory.md) |
 | 9. Algebra | 39 | 13 | [09-algebra.md](citation-sweep/09-algebra.md) |

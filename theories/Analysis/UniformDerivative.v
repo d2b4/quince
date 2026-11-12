@@ -7,8 +7,9 @@
     the [f_m] stay uniformly close to those of [f_N], hence so do those
     of [f].
 
-    Original; Rocq Stdlib's PSeries_reg.v ([derivable_pt_lim_CVU]) gave
-    the statement list only; no continuity of the [f_n'] is assumed.
+    Original; Rocq Stdlib's Ranalysis5.v ([derivable_pt_lim_CVU]) gave
+    the statement list only. Stdlib also asks the limit [g] to be
+    continuous; here neither [g] nor the [f_n'] need be.
 
     Contents:
     1. A bounded derivative bounds the increments

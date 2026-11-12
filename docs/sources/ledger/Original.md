@@ -39,7 +39,7 @@ completeness axiom, with Stdlib's `Rseries.v`, `SeqProp.v` and
 intervals, with Stdlib's `Rtopology.v` and `Ranalysis1.v` as statement
 lists only; `Analysis/Rolle.v` and `MeanValue.v` (2026-10-17) are
 Rolle's theorem, the mean value theorem and monotonicity, with Stdlib's
-`Rolle.v` and `MVT.v` as statement lists only. `Analysis/ExpDerivative.v` and
+`Ranalysis1.v` and `MVT.v` as statement lists only. `Analysis/ExpDerivative.v` and
 `LnDerivative.v` (2026-10-17) are the derivatives and continuity of
 the stubbed `exp` and `ln`, from the stub axioms alone, with Stdlib's
 `Exp_prop.v` and `Rpower.v` (rocq-stdlib 9.1.0) as statement lists
@@ -85,8 +85,8 @@ for one. `Analysis/UniformConvergence.v`, `UniformDerivative.v`,
 convergence, the M-test, the derivative of a uniform limit and the
 continuity and termwise derivative of power series, with Stdlib's
 `PSeries_reg.v` as a statement list only; Stdlib's
-`derivable_pt_lim_CVU` asks for continuous derivatives, Quince's does
-not. `Analysis/ExpSeries.v`, `ExpBinomial.v` and `ExpModel.v`
+`derivable_pt_lim_CVU` (in `Ranalysis5.v`) asks for a continuous
+limit derivative, Quince's does not. `Analysis/ExpSeries.v`, `ExpBinomial.v` and `ExpModel.v`
 (2026-10-18) are the exponential series and its proof of the four
 `Analysis/Exp` axioms, with Stdlib's `Exp_prop.v` as a statement list
 only. `Analysis/LnModel.v` (2026-10-18) is its inverse by the

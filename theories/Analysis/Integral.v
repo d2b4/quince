@@ -9,7 +9,8 @@
     sums. Constants integrate to [c (b - a)].
 
     Original. The names follow Rocq Stdlib's RiemannInt.v
-    ([Riemann_integrable], [RiemannInt], [RiemannInt_P_indep]), but
+    ([Riemann_integrable], [RiemannInt]; [RiemannInt_P_indep] states
+    Stdlib's [RiemannInt_P5]), but
     Stdlib integrates by step functions and allows [b < a]; here the
     sums are those of Analysis/DarbouxSums and [a ≤ b]; nothing is
     copied.

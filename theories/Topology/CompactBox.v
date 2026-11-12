@@ -19,8 +19,11 @@
 
     Original over Compact, MetricCompact, CompactInterval, SupMetric
     and CompactProduct; Lebl, Basic Analysis I, version 6.3, Theorem
-    7.4.14 (page 284) for the statement, which Lebl proves through
-    sequential compactness. The sup metric gives the same open sets as
+    7.4.14 (page 284) for the direction closed and bounded gives
+    compact, which Lebl proves through sequential compactness for
+    [n ≤ 2], leaving [n] to Exercise 7.4.5 (page 285); the converse,
+    in any metric space, is his Proposition 7.4.9 (page 280). The sup
+    metric gives the same open sets as
     the Euclidean one, which this file does not prove.
 
     Contents:

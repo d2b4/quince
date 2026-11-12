@@ -7,8 +7,8 @@
     uniformly to the pointwise sum, the tail of [M] bounding every
     tail.
 
-    Original; Rocq Stdlib's PSeries_reg.v ([CVU], [CVU_continuity],
-    [Weierstrass_M]) gave the statement list only.
+    Original; Rocq Stdlib's PSeries_reg.v ([CVU], [CVU_continuity], and
+    [CVN_CVU] for the M-test) gave the statement list only.
 
     Contents:
     1. Uniform convergence

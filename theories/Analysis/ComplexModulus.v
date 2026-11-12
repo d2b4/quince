@@ -8,8 +8,10 @@
 
     Original. Statements from M. Beck, G. Marchesi, D. Pixton and
     L. Sabalka, A First Course in Complex Analysis, edition 1.6 (2025):
-    Definition 1.2.2 (p. 5), Definition 1.3.1 and Proposition 1.3.3
-    (p. 10), and Proposition 1.3.4 (p. 11), whose proof, expanding
+    Definition 1.2.2 (p. 5), Definition 1.3.1 (p. 9), Proposition
+    1.3.3 (p. 10) but its (i), on [exp (i φ)], with (c) for [/ z] and
+    (g), (h) as [z + Cconj z = 2 Re z] and [z - Cconj z = 2 i Im z],
+    and Proposition 1.3.4 (p. 11), whose proof, expanding
     [Cmod (z + w)²] and bounding [Re (z Cconj w)] by [Cmod z Cmod w], is
     the one followed here.
 

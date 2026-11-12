@@ -9,8 +9,15 @@
 
     Original, over Radius. M. Beck, G. Marchesi, D. Pixton and
     L. Sabalka, A First Course in Complex Analysis, edition 1.6 (2025),
-    Definition 7.4.1 and Theorem 7.4.3 (p. 111), for power series and
-    their radius of convergence.
+    Definition 7.4.1 (p. 111) at the centre [0], and Theorem 7.4.3
+    (p. 111) for a radius given as a real least upper bound: its (c),
+    and its (a) under excluded middle. Its (b), uniform convergence on
+    [Cmod z ≤ r < R], and its case [R = ∞] are not stated here. The
+    radius is the least upper bound of the [r ≥ 0] at which
+    [Cmod (a k) rᵏ] is bounded, where Beck et al.'s is that of the
+    [x ≥ 0] at which [Σ a k xᵏ] converges. [C_ps_cv_bounded] then
+    [C_abel_abs] are the two steps of their Proposition 7.4.5
+    (pp. 111-112) at the centre [0].
 
     Contents:
     1. Terms

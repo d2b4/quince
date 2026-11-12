@@ -6,8 +6,8 @@
     inside where its derivative is 0: its maximum or minimum is attained
     inside, or both are attained at the ends and it is constant.
 
-    Original. The statements follow Rocq Stdlib's Rolle.v and
-    Ranalysis1.v ([deriv_maximum], [deriv_minimum], [Rolle]) with the
+    Original. The statements follow Rocq Stdlib's Ranalysis1.v
+    ([deriv_maximum], [deriv_minimum]) and MVT.v ([Rolle]) with the
     truncated existential in place of Stdlib's [exists]; nothing is
     copied.
 

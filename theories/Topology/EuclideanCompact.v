@@ -18,8 +18,10 @@
     [R]ⁿ is compact exactly when it is closed and bounded.
 
     Original over CompactBox, Hilbert and SupMetric; Lebl, Basic
-    Analysis I, version 6.3, Theorem 7.4.14 (page 284) for the
-    statement, there for the Euclidean metric.
+    Analysis I, version 6.3, Theorem 7.4.14 (page 284), for the
+    Euclidean metric, for the direction closed and bounded gives
+    compact; the converse, in any metric space, is his Proposition
+    7.4.9 (page 280).
 
     Contents:
     1. The two metrics compared

@@ -14,8 +14,10 @@
     with the argument before it on p. 9, read on the rendered pages.
     Artin asks [φ] positive and continuous in the interior of the
     interval and the integral to exist; here [φ] is positive on the
-    interval, continuity is replaced by the existence of the integrals,
-    and the integral's positivity is a hypothesis, which Artin leaves
+    interval with its finite endpoints other than [0], so the integral
+    is improper only at [0] and at infinity, continuity is replaced by
+    the existence of the integrals, and the integral's positivity is a
+    hypothesis, which Artin leaves
     implicit in the logarithm. His proof is a limit of Riemann sums of
     log-convex functions through Theorems 1.6 and 1.8; this one is
     Hölder's inequality in the form of the pointwise bound.

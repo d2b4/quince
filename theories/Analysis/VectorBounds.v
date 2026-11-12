@@ -13,7 +13,8 @@
 
     Original over section 11's DotProduct and EuclideanNorm; the bound
     by the sum of squared entries is the Frobenius bound, Mathlib's
-    [Matrix.frobenius_norm_mulVec] for the shape.
+    [Matrix.frobenius_norm_mul] for the shape (a product of two
+    matrices there; Mathlib has no matrix-vector form of it).
 
     Contents:
     1. The parallelogram bound

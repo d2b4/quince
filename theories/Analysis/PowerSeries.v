@@ -9,8 +9,8 @@
     under [ExcludedMiddle] [f] has derivative [g x] at [x], the
     derivatives of the partial sums converging uniformly.
 
-    Original; Rocq Stdlib's PSeries_reg.v ([CVU_cv], [Dpower_series],
-    [derivable_pt_lim_fs]) gave the statement list only.
+    Original; Rocq Stdlib's PSeries_reg.v ([CVU_cv]) and Ranalysis4.v
+    ([derivable_pt_lim_fs]) gave the statement list only.
 
     Contents:
     1. The interval around [x]
