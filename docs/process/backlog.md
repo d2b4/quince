@@ -324,11 +324,10 @@ maintain status columns. Pitfalls met while proving are in
   sweep, now item 0 of `docs/process/selecting-sources.md`, with its
   record in `docs/sources/citation-sweep.md`. Steps (1) and (2) landed on
   2026-11-07, with (1)'s nonlinear example `Differential/DependenceSine`.
-  Step (3)'s first two batches, section 23's Teschl files and its
-  mean value, inverse and implicit function files, landed on
-  2026-11-07; the first was timed. Still to do: the rest of step (3), the
-  high-risk files first, and step (4), reporting the counts per verdict
-  to the owner.
+  Step (3)'s high-risk files and step (4)'s report landed by
+  2026-11-11 (batches 1-102). Still to do, after the restructuring: the
+  batch that sorts the candidates, and the rest of step (3) by map
+  section.
 - 2026-11-07: `Tensor/WedgeAssoc`'s header, ledger note 144, map row
   (a2) of section 24 and the hint attribute the absorption argument for
   associativity to Spivak, *Calculus on Manifolds*, chapter 4, which no

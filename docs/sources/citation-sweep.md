@@ -58,6 +58,40 @@ none overstated, but one cited the wrong page and one the wrong section.
 | wrong result or page | 110 |
 | source unread | 10 |
 
+## Report (2026-11-11)
+
+Step (4), for the owner. The high-risk files are swept: those behind
+split map rows (Order step 1) and those whose ledger row mentions a
+hypothesis (Order step 2, finished in batch 100), in 101 batches from
+2026-11-07 to 2026-11-11, with the back-fill of batch 101. That is 1,460
+of the library's 2,953 files, not counting `Smoke.v`.
+
+| Verdict | Files | Share |
+| --- | --- | --- |
+| matches | 665 | 45.5% |
+| differs, says so | 522 | 35.8% |
+| overstated, reworded | 153 | 10.5% |
+| wrong result or page | 110 | 7.5% |
+| source unread | 10 | 0.7% |
+
+One file in ten claimed more than it proves, and one in thirteen named
+the wrong result, edition or page; every one is now reworded or
+corrected, and no theorem statement changed. Overstated files were most
+frequent in `Measure/` (18 of 58), `Algebra/` (11 of 44), `MDP/` (4 of
+13) and `Differential/` (22 of 167); `TypeTheory/` had 15 of 268. Wrong
+citations were most frequent in `SyntheticHomotopy/` (23 of 111) and
+`Categories/` (13 of 67).
+
+What the literature holds that the library lacks: 98 absent map rows
+marked "citation sweep", the remainders of results cited in part, and
+331 unsorted candidates below. The ten unread sources each have a
+backlog line.
+
+Next, by item 0 of `docs/process/selecting-sources.md`: the
+restructuring of `docs/process/restructuring.md`, then the batch that
+sorts the candidates, then the rest of the files by map section, one
+sweep batch between every two other batches.
+
 ## Timing
 
 The first sweep batch (2026-11-07), section 23's seven remaining Teschl files behind split

@@ -47,14 +47,15 @@ Take the highest item in this order that is not blocked:
    the library for each, drops what is out of scope, and proposes map
    rows; the owner approves rows that open new topics, and extensions of
    existing rows follow the map's usual rules. The verdicts recorded
-   before batch 22 get their remainders under (i) in one back-fill batch,
-   before step (4)'s report; their sections are not reread for (ii).
+   before batch 22 got their remainders under (i) in the back-fill batch
+   of 2026-11-11 (batch 101); step (4)'s report is the Report section of
+   [citation-sweep.md](../sources/citation-sweep.md) (2026-11-11).
    The audit of [reviewing.md](reviewing.md) is not held back with the
    reviews: from `4c197fbb` on, one file is audited per five qualifying
    commits, sweep batches included, in whichever batch comes next.
-   After the back-fill batch and step (4)'s report, the restructuring
-   the owner approved on 2026-11-07 ([restructuring.md](restructuring.md))
-   comes before every other item, sweep batches included; remove this
+   The restructuring the owner approved on 2026-11-07
+   ([restructuring.md](restructuring.md)) now comes before every other
+   item, sweep batches and the candidates' sort included; remove this
    sentence when it lands.
    Remove this item when the sweep is done.
 1. **A review, when one is due** ([reviewing.md](reviewing.md)). It
