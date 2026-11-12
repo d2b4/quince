@@ -23,7 +23,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types.
+From HoTT Require Import Basics.
 From Quince.Hierarchy Require Import FinSets Operations Notations Monoid Ring.
 From Quince.Combinatorics Require Import FinArith.
 From Quince.Algebra Require Import CRingNormal CRingTactic Module ModuleHom Bilinear FreeModule

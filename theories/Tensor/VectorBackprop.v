@@ -28,13 +28,13 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import List FinSets Operations Notations.
-From Quince.Reals Require Import Axioms Ring.
+From HoTT Require Import Basics.
+From Quince.Hierarchy Require Import FinSets Notations.
+From Quince.Reals Require Import Axioms.
 From Quince.Combinatorics Require Import ListSum.
-From Quince.Algebra Require Import Module FreeModule Matrix MatrixRing.
+From Quince.Algebra Require Import FreeModule Matrix MatrixRing.
 From Quince.Analysis Require Import Exp.
-From Quince.Tensor Require Import Shape TensorArray JacobianArray Backprop.
+From Quince.Tensor Require Import TensorArray JacobianArray Backprop.
 
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.

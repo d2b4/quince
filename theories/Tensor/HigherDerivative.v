@@ -20,10 +20,10 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types ExcludedMiddle Spaces.Nat.Core.
+From HoTT Require Import Basics ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import List ListTheory FinSets Operations
   Notations Orders.
-From Quince.Reals Require Import Axioms Ring.
+From Quince.Reals Require Import Axioms.
 From Quince.Combinatorics Require Import ListSum.
 From Quince.Algebra Require Import Module FreeModule.
 From Quince.LinearAlgebra Require Import DotProduct.

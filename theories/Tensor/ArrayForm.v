@@ -26,11 +26,11 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Spaces.Nat.Core.
+From HoTT Require Import Basics Spaces.Nat.Core.
 From Quince.Hierarchy Require Import List FinSets FinSnoc Operations Notations Monoid
   Ring Update.
 From Quince.Combinatorics Require Import ListSum FiniteSum FiniteSumRing.
-From Quince.Algebra Require Import CRingNormal CRingTactic Module FreeModule.
+From Quince.Algebra Require Import CRingTactic Module FreeModule.
 From Quince.Tensor Require Import Shape TensorArray Multilinear MultilinearExpand.
 
 Local Open Scope hierarchy_scope.

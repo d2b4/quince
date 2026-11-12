@@ -35,9 +35,8 @@ From Quince.Hierarchy Require Import FinSets FinNat Operations Notations Monoid 
 From Quince.Reals Require Import Axioms Ring Pow.
 From Quince.Combinatorics Require Import FiniteTypes ListSum FiniteSum FiniteSumTypes FiniteSumRing
   FinArith.
-From Quince.Algebra Require Import SymmetricGroup Sign Module Transpositions.
+From Quince.Algebra Require Import Module.
 From Quince.LinearAlgebra Require Import PermSum.
-From Quince.Analysis Require Import TaylorPoly.
 From Quince.Tensor Require Import Multilinear Alternating Wedge BlockSign PermExtend WedgeComm
   WedgeOneLast.
 

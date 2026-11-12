@@ -26,16 +26,15 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets Operations Notations Monoid Ring.
-From Quince.Reals Require Import Axioms Derived Ring Order.
+From HoTT Require Import Basics Spaces.Nat.Core.
+From Quince.Hierarchy Require Import FinSets Notations.
+From Quince.Reals Require Import Axioms Ring Order.
 From Quince.Combinatorics Require Import FiniteTypes FiniteSum FiniteSumTypes
   FiniteSumRing FinArith.
-From Quince.Algebra Require Import SymmetricGroup Sign PairSums.
+From Quince.Algebra Require Import SymmetricGroup PairSums.
 From Quince.LinearAlgebra Require Import PermSum.
 From Quince.Analysis Require Import TaylorPoly.
 From Quince.Tensor Require Import Wedge BlockSign PermExtend.
-From Stdlib Require Import Setoid Morphisms Ring Field.
 
 Local Open Scope hierarchy_scope.
 

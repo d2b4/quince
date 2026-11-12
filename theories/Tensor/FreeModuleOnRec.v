@@ -22,11 +22,11 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Colimits.Quotient.
+From HoTT Require Import Basics Colimits.Quotient.
 From Quince.Hierarchy Require Import List ListTheory FinSets Operations
   Notations Monoid Ring.
 From Quince.Combinatorics Require Import ListSum.
-From Quince.Algebra Require Import GroupHom Module ModuleHom FreeModule FreeModuleRec.
+From Quince.Algebra Require Import Module ModuleHom FreeModule FreeModuleRec.
 From Quince.Tensor Require Import FormalSum FreeModuleOn.
 
 Local Open Scope list_scope.

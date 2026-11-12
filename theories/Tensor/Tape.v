@@ -33,13 +33,13 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import FinSets FinSnoc Operations Notations.
+From HoTT Require Import Basics.
+From Quince.Hierarchy Require Import FinSets FinSnoc Notations.
 From Quince.Reals Require Import Axioms Ring.
 From Quince.Algebra Require Import Module ModuleHom FreeModule.
 From Quince.LinearAlgebra Require Import DotProduct.
 From Quince.Analysis Require Import FrechetDerivative VecChainRule Gradient GradientProduct Exp.
-From Quince.Tensor Require Import MultilinearExpand Backprop.
+From Quince.Tensor Require Import Backprop.
 
 Local Open Scope hierarchy_scope.
 

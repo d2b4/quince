@@ -20,16 +20,16 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Spaces.Nat.Core.
+From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import FinSets FinNat Operations Notations Monoid Ring Update
   FinTranspose FinEquiv.
-From Quince.Reals Require Import Axioms Ring Pow.
+From Quince.Reals Require Import Axioms Ring.
 From Quince.Combinatorics Require Import FiniteTypes ListSum FiniteSum FiniteSumTypes FiniteSumRing
   FinArith.
 From Quince.Algebra Require Import SymmetricGroup Sign Module Transpositions.
 From Quince.LinearAlgebra Require Import PermSum.
 From Quince.Analysis Require Import TaylorPoly.
-From Quince.Tensor Require Import Multilinear Alternating Wedge BlockSign PermExtend WedgeComm.
+From Quince.Tensor Require Import Multilinear Alternating Wedge PermExtend.
 
 Local Open Scope hierarchy_scope.
 

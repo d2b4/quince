@@ -21,11 +21,11 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types.
+From HoTT Require Import Basics.
 From Quince.Hierarchy Require Import FinSets Operations Notations Monoid Ring.
 From Quince.Combinatorics Require Import FiniteTypes FiniteSum FinInjective.
 From Quince.Algebra Require Import Module FreeModule.
-From Quince.LinearAlgebra Require Import PermSum FunSum Determinant.
+From Quince.LinearAlgebra Require Import FunSum Determinant.
 From Quince.Tensor Require Import Multilinear Alternating MultilinearExpand.
 
 Local Open Scope hierarchy_scope.

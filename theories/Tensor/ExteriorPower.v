@@ -18,9 +18,10 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import FinSets Operations Notations Monoid Ring.
-From Quince.Algebra Require Import Module ModuleHom RingHom KernelImage Submodule AlgebraOver.
+From HoTT Require Import Basics Truncations.Core.
+From Quince.Hierarchy Require Import FinSets Operations Notations Ring.
+From Quince.Algebra Require Import Module ModuleHom RingHom KernelImage
+  Submodule.
 From Quince.Tensor Require Import FreeModuleOn FreeModuleOnRec ExteriorAlgebra ExteriorAlgebraRec
   ExteriorWedge.
 

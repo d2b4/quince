@@ -21,14 +21,13 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets Operations Notations Monoid Ring Update.
+From HoTT Require Import Basics Spaces.Nat.Core.
+From Quince.Hierarchy Require Import FinSets Operations Notations.
 From Quince.Reals Require Import Axioms Ring.
 From Quince.Combinatorics Require Import FiniteTypes FiniteSum FiniteSumRing ListSum.
 From Quince.Algebra Require Import Module.
 From Quince.Analysis Require Import TaylorPoly.
 From Quince.Tensor Require Import Multilinear Alternating Wedge.
-From Stdlib Require Import Setoid Morphisms Ring Field.
 
 Local Open Scope hierarchy_scope.
 

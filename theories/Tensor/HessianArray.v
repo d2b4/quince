@@ -25,15 +25,15 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import List FinSets Operations Notations Orders.
-From Quince.Reals Require Import Axioms Ring Abs.
+From HoTT Require Import Basics Truncations.Core ExcludedMiddle.
+From Quince.Hierarchy Require Import List Notations.
+From Quince.Reals Require Import Axioms Abs.
 From Quince.Combinatorics Require Import ListSum.
-From Quince.Algebra Require Import FreeModule Matrix MatrixRing MatrixTranspose.
-From Quince.LinearAlgebra Require Import DotProduct Semidefinite Symmetric.
+From Quince.Algebra Require Import FreeModule Matrix.
+From Quince.LinearAlgebra Require Import DotProduct Semidefinite.
 From Quince.Analysis Require Import Derivatives FrechetDerivative DirectionalDerivative
   Gradient PartialIncrement SecondPartials Taylor2.
-From Quince.Tensor Require Import Shape TensorArray Contraction JacobianArray.
+From Quince.Tensor Require Import TensorArray Contraction JacobianArray.
 
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.

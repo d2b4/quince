@@ -100,31 +100,6 @@ reading lists of sections 22–32, with proof ideas, are under
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-S16-10, found by the review of section 16 (2026-11-12): 48 of the 51
-files under `theories/Tensor/` import modules they compile without.
-Each import of each file was removed in a scratch copy compiled against
-the built tree, one module at a time, and then each file's list at
-once: 154 imports, all of which come out together in every file. Of
-section 16's 43 files, 40 hold 108 (67 of Quince modules, 41 of kernel
-modules, `HoTT.Types` in 37); the eight files under `Tensor/` that
-section 24's rows name (`Wedge`, `WedgeAssoc`, `WedgeComm`,
-`WedgeLinear`, `WedgeOne`, `WedgeOneLast`, `BlockSign`, `PermExtend`)
-hold 46 (22 Quince, 20 of the Stdlib ring modules, 4 kernel). The
-per-file lists are in the review's commit message. Among them:
-`Tensor/WedgeOne` loads `Analysis/TaylorPoly` and three permutation
-modules it does not use; `WedgeOneLast` loads `BlockSign` and
-`WedgeComm`; `Tape` loads `MultilinearExpand`; `KroneckerProduct`
-loads `TensorRec`; `SymmetricAlgebra` loads `TensorProduct` and
-`FreeAlgebra`; `IteratedPartials` and `IteratedPartialsOpen` load
-`Algebra/Matrix` and `MatrixTranspose`. The Quince imports most often
-needless are `Hierarchy/Operations` (12 files), `Hierarchy/Monoid` and
-`Reals/Ring` (8 each). Gains: a change to a needlessly imported module
-rebuilds the files above it for nothing, and files that rely on those
-loads are hidden ([imports-and-layers.md](standards/imports-and-layers.md)).
-Fix, one batch: remove the listed imports, add an import to any
-file above that breaks, and build the whole library; no statement
-changes.
-
 S6-32, found by the citation sweep of section 6 (batch 136, 2026-11-12):
 seven theorems under `theories/StatsBook/` state `H -> H`, their
 conclusion as their hypothesis, and prove nothing: `ProbExh`'s

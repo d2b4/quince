@@ -25,12 +25,11 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Spaces.Nat.Core.
+From HoTT Require Import Basics Spaces.Nat.Core.
 From Quince.Hierarchy Require Import List ListTheory FinSets Operations
   Notations Orders.
-From Quince.Reals Require Import Axioms Ring Inequalities.
-From Quince.Algebra Require Import Module FreeModule Matrix MatrixTranspose.
-From Quince.LinearAlgebra Require Import DotProduct.
+From Quince.Reals Require Import Axioms.
+From Quince.Algebra Require Import Module FreeModule.
 From Quince.Analysis Require Import Derivatives FrechetDerivative PartialIncrement.
 From Quince.Tensor Require Import Shape TensorArray.
 

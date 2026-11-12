@@ -29,16 +29,16 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import List FinSets Operations Notations Ring.
-From Quince.Reals Require Import Axioms Ring.
+From HoTT Require Import Basics.
+From Quince.Hierarchy Require Import List FinSets Notations Ring.
+From Quince.Reals Require Import Axioms.
 From Quince.Combinatorics Require Import ListSum FiniteSum FiniteSumRing.
 From Quince.Algebra Require Import CRingNormal CRingTactic Module ModuleHom FreeModule Matrix
   MatrixRing MatrixTranspose.
 From Quince.LinearAlgebra Require Import DotProduct LinearMap.
 From Quince.Analysis Require Import Derivatives FrechetDerivative DirectionalDerivative
   VecChainRule Gradient.
-From Quince.Tensor Require Import Shape TensorArray Contraction.
+From Quince.Tensor Require Import TensorArray Contraction.
 
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.

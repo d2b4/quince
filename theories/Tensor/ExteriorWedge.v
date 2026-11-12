@@ -21,7 +21,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types.
+From HoTT Require Import Basics.
 From Quince.Hierarchy Require Import FinSets FinSnoc Operations Notations Monoid
   Group Ring.
 From Quince.Algebra Require Import Module ModuleHom FreeModule AlgebraOver SymmetricGroup.

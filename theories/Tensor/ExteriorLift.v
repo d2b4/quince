@@ -27,7 +27,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core Colimits.Quotient.
+From HoTT Require Import Basics Truncations.Core Colimits.Quotient.
 From Quince.Hierarchy Require Import List ListTheory FinSets FinSnoc Operations
   Notations Monoid Ring ListPairs.
 From Quince.Algebra Require Import Module ModuleHom RingHom KernelImage SubgroupGenerated IdealGenerated

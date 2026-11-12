@@ -23,7 +23,7 @@
 
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import FinSets Operations Notations Monoid Ring.
-From Quince.Reals Require Import Axioms Ring.
+From Quince.Reals Require Import Axioms.
 From Quince.Combinatorics Require Import FiniteTypes ListSum FiniteSum FiniteSumRing
   FiniteClosure FinArith.
 From Quince.Algebra Require Import SymmetricGroup Sign PairSums.

@@ -23,7 +23,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Spaces.Nat.Core.
+From HoTT Require Import Basics.
 From Quince.Hierarchy Require Import List FinSets Operations Notations Monoid
   Ring.
 From Quince.Algebra Require Import CRingNormal CRingTactic Module ModuleHom Bilinear FreeModule Matrix

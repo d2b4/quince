@@ -26,9 +26,9 @@
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
-From HoTT Require Import Basics Types.
+From HoTT Require Import Basics.
 From Quince.Hierarchy Require Import Operations Notations Monoid Group Ring.
-From Quince.Algebra Require Import Module ModuleHom AbHom Bilinear.
+From Quince.Algebra Require Import Module ModuleHom Bilinear.
 From Quince.Tensor Require Import TensorProduct TensorRec TensorFunctor.
 
 Local Open Scope hierarchy_scope.

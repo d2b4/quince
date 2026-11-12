@@ -23,12 +23,12 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core Colimits.Quotient.
+From HoTT Require Import Basics Truncations.Core.
 From Quince.Hierarchy Require Import List Operations Notations Monoid Group
   Ring.
 From Quince.Algebra Require Import Module ModuleHom RingHom Submodule Ideal IdealGenerated QuotientRing
   QuotientAlgebra AlgebraOver.
-From Quince.Tensor Require Import FreeModuleOn TensorProduct FreeAlgebra.
+From Quince.Tensor Require Import FreeModuleOn FreeAlgebra.
 
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.

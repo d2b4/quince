@@ -22,7 +22,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Colimits.Quotient.
+From HoTT Require Import Basics Colimits.Quotient.
 From Quince.Hierarchy Require Import List ListTheory Operations Notations
   Monoid Ring.
 From Quince.Algebra Require Import Module.
