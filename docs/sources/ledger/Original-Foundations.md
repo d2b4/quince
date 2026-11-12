@@ -515,6 +515,8 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Hierarchy/ListSnoc.v` | original (`last_split`, `nil_or_snoc`, `length_snoc`, and `snoc_family`, a family on words from families on their last letter, for `Differential/CkOn`) |
 | `theories/OrderTheory/PreorderLattice.v` | original; after Forster, Kirst and Wehr, arXiv 2006.04399v2, Definition 66, p. 23 [316] |
 | `theories/OrderTheory/PreorderHeyting.v` | original; after the same [316] |
+| `theories/OrderTheory/WTypeWellFounded.v` | original over `OrderTheory/WellFounded` and the kernel's `Types.WType` (HoTT Book, first edition, Example 10.3.6, p. 357, statement and proof: the immediate-subtree relation, by recursion on its second argument, is well-founded; there `A` and each `B a` are sets, here any types) |
+| `theories/OrderTheory/WellFoundedMinimal.v` | original over `OrderTheory/WellFounded` (HoTT Book, first edition, Lemma 10.3.8, p. 358, and the remark before it: under excluded middle, well-founded iff every nonempty subset merely has a minimal element; there `A` is a set and nonempty is unequal to `λx. ⊥`, here any type, with nonempty as mere inhabitation and as `~ (forall a, ~ P a)`; the first direction by well-founded induction, not by contradiction) |
 
 Notes:
 

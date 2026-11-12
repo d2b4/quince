@@ -17,8 +17,9 @@
     propositions (definitions 10.3.1 and 10.3.3, lemmas 10.3.2 and
     10.3.4), [<] on [nat] (example 10.3.5) and recursion through a map
     [P(B) → B] (lemma 10.3.7, a special case of [wf_rec] and
-    [wf_rec_eq]); its W-types (example 10.3.6) and minimal elements
-    under excluded middle (lemma 10.3.8) are not here. Irreflexivity
+    [wf_rec_eq]); its W-types (example 10.3.6) are in
+    WTypeWellFounded.v and its minimal elements under excluded middle
+    (lemma 10.3.8) in WellFoundedMinimal.v. Irreflexivity
     and asymmetry are UniMath Combinatorics.WellFoundedRelations'
     irrefl and notboth, there for weakly well-founded relations.
 
