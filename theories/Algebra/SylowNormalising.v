@@ -10,7 +10,13 @@
     Original. The statement is the content of Mathlib's
     [IsPGroup.inf_normalizer_sylow] and [IsPGroup.sylow_mem_fixedPoints_iff]
     (GroupTheory.Sylow), proved here by the fixed coset rather than
-    Mathlib's product of [P] and [Q]; nothing is copied.
+    Mathlib's product of [P] and [Q]; nothing is copied. Of
+    [inf_normalizer_sylow], [P ⊓ N(Q) = P ⊓ Q], it is the case [P]
+    inside [N(Q)]; of [sylow_mem_fixedPoints_iff], [P] fixes [Q]
+    exactly when [P ≤ Q], it is the forward direction, with fixing
+    [Q] read as lying in [N(Q)]. The group is finite, [Q] Sylow by its
+    order (Sylow.v's [IsSylow]) rather than a maximal [p]-subgroup, and
+    all is under Univalence.
 
     Contents:
     1. [P] acts on the cosets [Q] fixes

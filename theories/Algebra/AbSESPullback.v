@@ -3,7 +3,9 @@
     [A -> E ×_B B' -> B'], whose middle is the pullback of the
     projection and [f]. The pulled-back sequence maps to [E]; every
     morphism of sequences factors through the pullback of its codomain
-    along its third component, uniquely; a morphism whose first
+    along its third component (that the factorisation is unique is
+    not stated, here or in Coq-HoTT, whose comment claims it); a
+    morphism whose first
     component is the identity exhibits its domain as that pullback.
     Pulling back the direct sum along [f × g] is the direct sum of the
     pullbacks.

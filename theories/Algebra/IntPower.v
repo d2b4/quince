@@ -12,6 +12,8 @@
     Algebra.Groups.Group ([grp_pow], [grp_pow_add]) and
     Algebra.AbGroups.FiniteSum ([ab_sum_const]) onto the Quince tower,
     with the kernel's [int_iter], [int_iter_add] (Spaces.Int) imported.
+    [ab_sum_const] sums any family pointwise equal to [a]; here the
+    constant family, [sum_fin_const_pow].
 
     Contents:
     1. Powers and their addition law

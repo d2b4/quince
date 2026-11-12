@@ -14,7 +14,10 @@
 
     Original. The statement shapes are Mathlib's [Equiv.Perm.sign],
     [sign_mul] and [sign_swap]; inversions after [signAux]; nothing is
-    copied.
+    copied. Mathlib's sign is defined on any finite type, independent of
+    an enumeration, with values in the units of the integers; here it is
+    on [Fin n] only, the domain of [signAux], with values in the
+    two-element group.
 
     Contents:
     1. Inversions and the sign

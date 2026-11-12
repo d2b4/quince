@@ -58,6 +58,10 @@ Mathlib at `56a0058`, `Data/Nat/Choose/Sum.lean` (batch 127):
 - `sum_Icc_choose` (line 122), the hockey stick: `Σ_{k ≤ m ≤ n} C(m, k) = C(n+1, k+1)`; same node.
 - `sum_range_mul_choose` (line 146): `Σ_{i ≤ n} i C(n, i) = n 2^(n-1)`; same node.
 
+Coq-HoTT at `fd312335`, `Spaces.Finite.Finite`, read for section 9 (batch 142):
+
+- Coq-HoTT `Spaces.Finite.Finite`, line 208, `finite_choice`: every finite type has choice for families of mere inhabitants; section 4, Finite types, cardinality, counting.
+
 ## Files
 
 | File | Verdict | Read | Note |

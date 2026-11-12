@@ -15,6 +15,8 @@
     [lm_first_iso]; the module names no author) onto the Quince tower,
     over the quotient group of [QuotientGroup] with operation-class
     instances on its carrier; the universal property added.
+    [lm_first_iso], an isomorphism onto the image, is here the injective
+    induced map and the surjective case.
 
     Contents:
     1. The quotient module

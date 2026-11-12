@@ -9,7 +9,10 @@
 
     Original. The statement shape is Mathlib's
     [exists_prime_orderOf_dvd_card] (GroupTheory.Perm.Cycle.Type), and
-    the proof follows the plan of its proof; nothing is copied.
+    the proof follows the plan of its proof; nothing is copied. Its
+    conclusion [orderOf g = p] is stated as [g ≠ e] and [gᵖ = e], and
+    the theorem is under Univalence, which CauchyRotation.v's counting
+    uses.
 
     Contents:
     1. Constant tuples

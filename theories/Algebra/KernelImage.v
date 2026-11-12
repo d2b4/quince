@@ -10,7 +10,11 @@
     Re-proved from Coq-HoTT Algebra.Groups.Subgroup ([grp_kernel],
     [isembedding_istrivial_kernel], [istrivial_kernel_isembedding],
     [grp_image], [grp_image_in]) onto the Quince tower: the kernel and image are
-    predicates with [IsSubgroup] instances, not bundled subgroups.
+    predicates with [IsSubgroup] instances, not bundled subgroups. Upstream
+    concludes [IsEmbedding f] and, under Funext, an equivalence of the two
+    propositions ([equiv_istrivial_kernel_isembedding]); here it is
+    injectivity, the same for a map into a set, and a logical
+    equivalence.
 
     Contents:
     1. The kernel

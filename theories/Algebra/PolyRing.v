@@ -10,8 +10,9 @@
     scalar action, and multiplication by the variable is the shift.
 
     Original. Mathlib's [Polynomial.commRing], [Polynomial.C] as a ring
-    homomorphism, [Polynomial.C_mul'] and [Polynomial.X_mul] for the
-    statement shapes.
+    homomorphism, [Polynomial.C_mul'], and [Polynomial.coeff_X_mul]
+    with [Polynomial.coeff_X_mul_zero] (multiplication by the variable
+    shifts coefficients) for the statement shapes.
 
     Contents:
     1. Products on classes

@@ -14,7 +14,12 @@
     [grp_quotient_ind_hprop], [equiv_grp_quotient_ump],
     [grp_kernel_quotient_iso]) onto the Quince tower: the quotient of a
     carrier with explicit operations by the coset relation, the group
-    Hierarchy's [Group] record. The abelian quotient of section 5 is
+    Hierarchy's [Group] record. Upstream's equivalence
+    [equiv_grp_quotient_ump] is here its parts: the map, its
+    homomorphism instance and uniqueness; [grp_quotient_ind_hprop] is the
+    kernel's [Quotient_ind_hprop], not restated; [grp_kernel_quotient_iso]
+    is [kernel_qclass], [N] and the kernel of the projection as
+    logically equivalent predicates. The abelian quotient of section 5 is
     re-proved from Algebra.AbGroups.AbelianGroup ([QuotientAbGroup]),
     for any normal subgroup, which [isnormal_abelian] gives from any
     subgroup.

@@ -11,9 +11,17 @@
     [issubgroup_precomp_commutator_l], [_agree], [_r]) onto the Quince
     tower, a carrier with explicit operations and subgroups as
     predicates. Differences: [grp_commutator] is [commutator], and
-    names drop upstream's [grp_] prefix; upstream's [grp_conj] is
-    Algebra/NormalClosure's [conj_by]; [_agree] is
-    [commutator_in_symm]; the word identities are by
+    names drop upstream's [grp_] prefix, except [grp_commutator_cancel]
+    ([commutator_self]), [ab_commutator] ([commutator_abgroup]),
+    [grp_commutator_swap_op] ([op_commutator_swap]),
+    [grp_op_l_commutator] ([commutator_op_r_conj]),
+    [grp_op_r_commutator] ([commutator_op_l_conj]) and
+    [issubgroup_precomp_commutator_l], [_r]
+    ([issubgroup_commutator_in_l], [_r]); [grp_homo_commutator] is
+    Algebra/CommutatorSubgroup's [grouphom_commutator]; upstream's
+    [grp_conj] is Algebra/NormalClosure's [conj_by]; [_agree], an
+    equivalence upstream, is the implication [commutator_in_symm],
+    which gives both directions; the word identities are by
     Algebra/NormalSubgroup's [group_paths].
 
     Contents:

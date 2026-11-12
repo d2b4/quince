@@ -10,7 +10,11 @@
     Original. The statement shapes are Mathlib's
     [Equiv.Perm.card_fixedPoints_modEq] and the rotation step of
     [exists_prime_orderOf_dvd_card] (GroupTheory.Perm.Cycle.Type);
-    nothing is copied. The tuples are CauchyTuples.v's.
+    nothing is copied. The tuples are CauchyTuples.v's. Of
+    [card_fixedPoints_modEq], for any [f] with [f^(pⁿ) = id], this is
+    the case of rotation by one place ([n = 1]), and only the residue
+    [0]: [p] divides one count exactly when it divides the other, not
+    the congruence. The counting is under Univalence.
 
     Contents:
     1. The rotation relation

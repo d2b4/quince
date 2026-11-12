@@ -9,7 +9,8 @@
 
     Original. The statement shape is that of Mathlib's [Basis.constr]
     with [Basis.constr_basis] and [Basis.ext], for the standard basis
-    of [Fin n → R].
+    of [Fin n → R]; the correspondence is existence and uniqueness, not
+    [Basis.constr]'s linear equivalence.
 
     Contents:
     1. The induced homomorphism

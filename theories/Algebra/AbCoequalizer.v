@@ -10,13 +10,15 @@
     Re-proved from Coq-HoTT Algebra.AbGroups.Coequalizer ([ab_coeq],
     [ab_coeq_in], [ab_coeq_glue], [ab_coeq_rec], [ab_coeq_rec_beta_in],
     [ab_coeq_ind_hprop], [ab_coeq_ind_homotopy], [functor_ab_coeq],
-    [functor2_ab_coeq], [functor_ab_coeq_compose], [functor_ab_coeq_id],
-    [grp_iso_ab_coeq]) onto the Quince tower. Differences: the abelian
-    coequaliser is GroupCoeq's coequaliser with an abelian-group
-    instance, not a second quotient beside it; upstream's cokernel of
-    [-f + g] appears as [normal_closure_ab_coeq_image]; the maps in and
-    out, induction and functoriality are GroupCoeq's, which hold for
-    any groups, and are not restated.
+    [functor_ab_coeq_compose], [functor_ab_coeq_id], [grp_iso_ab_coeq])
+    onto the Quince tower. Differences: the abelian coequaliser is
+    GroupCoeq's coequaliser with an abelian-group instance, not a
+    second quotient beside it; upstream's cokernel of [-f + g] appears
+    as [normal_closure_ab_coeq_image]; the maps in and out, induction
+    and functoriality are GroupCoeq's, which hold for any groups, and
+    are not restated. Upstream's [functor2_ab_coeq], that homotopic
+    maps of parallel pairs induce homotopic maps, is stated neither
+    here nor in GroupCoeq.
 
     Contents:
     1. The abelian coequaliser

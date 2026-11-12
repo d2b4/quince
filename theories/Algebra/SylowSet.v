@@ -10,8 +10,13 @@
     [A -> Type] has its Boolean form, with the same elements.
 
     Original. The type is Mathlib's [Sylow p G] (GroupTheory.Sylow) and
-    the action its [Sylow.pointwiseMulAction], with a subgroup by its
-    decidable membership; nothing is copied.
+    the action its conjugation action [Sylow.mulAction], built from
+    [Sylow.pointwiseMulAction], with a subgroup by its decidable
+    membership; nothing is copied. Differences: a Sylow subgroup here
+    is one of order [pᴺ], where Mathlib's [Sylow] is a maximal
+    [p]-subgroup, the two agreeing by [Sylow.card_eq_multiplicity] and
+    [Sylow.ofCard], neither stated here; and sections 3 to 5 assume
+    [Univalence], which Mathlib does not.
 
     Contents:
     1. Being a subgroup is a proposition

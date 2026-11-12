@@ -11,7 +11,9 @@
     Re-proved from Coq-HoTT Algebra.Groups.QuotientGroup
     ([grp_image_quotient], [isequiv_grp_image_quotient], [grp_first_iso]),
     with the surjective form from Classes.theory.ua_first_isomorphism
-    ([isomorphic_first_isomorphism_surjection]), onto the Quince tower:
+    ([isomorphic_first_isomorphism_surjection], stated there for an
+    algebra over any signature under Univalence; here its group case,
+    under Funext), onto the Quince tower:
     the quotient by the coset relation of the kernel, the image as a
     subgroup predicate.
 

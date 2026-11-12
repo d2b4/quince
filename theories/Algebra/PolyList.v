@@ -9,7 +9,8 @@
     split into a scalar multiple and a shifted product.
 
     Original. Mathlib's [Polynomial.coeff] and its [coeff_add],
-    [coeff_neg], [coeff_smul] for the statement shapes.
+    [coeff_neg], [coeff_smul] for the statement shapes, the last with
+    scalars from the ring only.
 
     Contents:
     1. Coefficients

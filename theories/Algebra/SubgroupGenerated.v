@@ -12,7 +12,10 @@
     [subgroup_generated], [subgroup_generated_in],
     [subgroup_generated_rec], [functor_subgroup_generated]) onto the
     Quince tower: over a group with explicit operations, the
-    construction a predicate with an [IsSubgroup] instance.
+    construction a predicate with an [IsSubgroup] instance. Upstream's
+    [sgt_inv] and [sgt_op'] close the words themselves under inverses
+    and products; here that closure holds only on the truncation,
+    through the one-step criterion [issubgroup_criterion].
 
     Contents:
     1. Words

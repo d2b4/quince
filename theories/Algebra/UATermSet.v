@@ -15,7 +15,10 @@
     [path_extend_path_term_algebra], [hset_carriers_term_algebra],
     [equiv_path_extend_path_term_algebra], [TermAlgebra],
     [isinj_var_term_algebra], [isinj_ops_term_algebra]; the module
-    names no author), for the finite arities of [UAlgebra].
+    names no author), for the finite arities of [UAlgebra]. Injectivity
+    of variables and of applications assumes Funext and variables in
+    sets, as the term algebra does; upstream's [isinj_var_term_algebra]
+    assumes neither and [isinj_ops_term_algebra] only Funext.
 
     Contents:
     1. Paths of terms

@@ -9,7 +9,10 @@
     [Group.nat_card_center_add_sum_card_noncenter_eq_card]
     (GroupTheory.ClassEquation), [Subgroup.center] and
     [ConjAct.fixedPoints_eq_center]; nothing is copied. Conjugation is
-    NormalClosure's [conj_by].
+    NormalClosure's [conj_by]. The class equation assumes
+    [Univalence], through OrbitCount's counting, which Mathlib does not;
+    the classes of more than one element are those of size other than
+    [1], Mathlib's [noncenter] those with a non-trivial carrier.
 
     Contents:
     1. Conjugation as an action

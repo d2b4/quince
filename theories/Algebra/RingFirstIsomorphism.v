@@ -10,7 +10,9 @@
     Re-proved from Coq-HoTT Algebra.Rings.QuotientRing ([rng_first_iso],
     [rng_first_iso']; the module names no author) onto the Quince
     tower: the isomorphism onto the image, through the image subring,
-    is replaced by injectivity and the surjective case.
+    is replaced by injectivity and the surjective case, and
+    [rng_first_iso'] is stated for the kernel itself, not for any ideal
+    with the kernel's elements.
 
     Contents:
     1. The induced homomorphism

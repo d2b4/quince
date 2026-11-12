@@ -10,7 +10,9 @@
     Original. The statement shapes are Mathlib's [Equiv.Perm] group
     and [Equiv.swap] ([swap_self], [swap_comm], [swap_apply_left],
     [swap_apply_right], [swap_apply_of_ne_of_ne], [swap_mul_self],
-    [swap_mul_swap_mul_swap]); nothing is copied.
+    [swap_mul_swap_mul_swap]); nothing is copied. [swap_conj] assumes
+    [b ≠ c] besides [a ≠ b] and [a ≠ c], which are all that Mathlib's
+    [swap_mul_swap_mul_swap] assumes.
 
     Contents:
     1. The group of permutations

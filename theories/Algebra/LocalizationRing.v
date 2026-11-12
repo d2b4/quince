@@ -12,7 +12,10 @@
     ([rng_localization], [loc_in], [isinvertible_rng_localization],
     [fraction_decompose]; the module names no author) onto the Quince
     tower, the ring laws by [cring_paths] and invertibility stated by
-    an explicit inverse.
+    an explicit inverse. [loc_ind_hprop] is upstream's
+    [rng_localization_ind] with one hypothesis, the property at every
+    [a · (1 / s)], in place of closure under [loc_in], inverses and
+    products.
 
     Contents:
     1. The ring of fractions

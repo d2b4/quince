@@ -14,6 +14,10 @@
     [QuotientRing_ind_hprop], [QuotientRing_rec]; the module names no
     author) onto the Quince tower, over the quotient group of
     [QuotientGroup] with operation-class instances on its carrier.
+    [issurj_rng_quotient_map] and [QuotientRing_ind_hprop] are not
+    restated: [qr_class] is [QuotientGroup]'s [qclass], surjective by
+    [issurj_qclass], and induction into propositions is the kernel's
+    [Quotient_ind_hprop].
 
     Contents:
     1. The quotient ring

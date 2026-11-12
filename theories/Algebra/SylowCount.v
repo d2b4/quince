@@ -12,7 +12,11 @@
     Original. The statements are Mathlib's [card_sylow_modEq_one],
     [not_dvd_card_sylow] and [Sylow.card_dvd_index] (GroupTheory.Sylow),
     the last proved here by the orbit's size and [p] prime to [nₚ]
-    rather than by the normaliser's index; nothing is copied.
+    rather than by the normaliser's index; nothing is copied. Mathlib's
+    hold for any group with finitely many Sylow [p]-subgroups; here the
+    group is finite, a Sylow subgroup is one by its order (Sylow.v's
+    [IsSylow]) rather than a maximal [p]-subgroup, the congruence is
+    [nₚ = 1 + k p], and all is under Univalence.
 
     Contents:
     1. Dividing out a power of a prime

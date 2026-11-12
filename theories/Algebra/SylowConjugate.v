@@ -10,7 +10,12 @@
     Original. The statement shapes are Mathlib's
     [IsPGroup.exists_le_sylow] and [Sylow.isPretransitive_of_finite]
     (GroupTheory.Sylow), proved here by the fixed coset rather than
-    Mathlib's fixed Sylow subgroup; nothing is copied.
+    Mathlib's fixed Sylow subgroup; nothing is copied. Mathlib's hold
+    for any group (the second when it has finitely many Sylow
+    subgroups); here the group is finite, a Sylow subgroup is one by
+    its order (Sylow.v's [IsSylow]) rather than a maximal [p]-subgroup,
+    [pgroup_le_sylow] is given one Sylow subgroup [P] (Sylow.v's
+    [sylow_exists] supplies one), and all is under Univalence.
 
     Contents:
     1. A [p]-subgroup fixes a coset

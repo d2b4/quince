@@ -10,10 +10,13 @@
     Re-proved from Coq-HoTT Algebra.Rings.Vector
     ([isleftmodule_isleftmodule_vector]) and Algebra.Rings.KroneckerDelta
     ([kronecker_delta], [kronecker_delta_refl], [kronecker_delta_neq],
-    [rng_sum_kronecker_delta_l]; the modules name no author) onto the
+    [rng_sum_kronecker_delta_r]; the modules name no author) onto the
     Quince tower: vectors as functions on [Fin n] rather than lists of
     length [n], and sums as [sum_fin]; the decomposition in the basis
-    added.
+    added. Upstream's vectors have entries in any module; here they
+    have entries in the ring, the general case being [Module]'s
+    pointwise module. The delta is on [Fin n], not on any type with
+    decidable paths.
 
     Contents:
     1. Sums with one nonzero term

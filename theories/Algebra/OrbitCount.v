@@ -7,9 +7,17 @@
     order of the group, by the orbit-stabiliser theorem.
 
     Original. The statement shapes are Mathlib's
-    [MulAction.card_eq_sum_card_group_div_card_stabilizer] and
-    [MulAction.mem_fixedPoints_iff_card_orbit_eq_one]; nothing is
-    copied. Classes are counted by Combinatorics/ClassCount.
+    [MulAction.card_eq_sum_card_group_div_card_stabilizer]
+    (GroupTheory.GroupAction.CardCommute) and
+    [MulAction.mem_fixedPoints_iff_card_orbit_eq_one]
+    (GroupTheory.GroupAction.Basic); nothing is copied. Differences:
+    the count [fcard_orbits] splits off the fixed points and sums the
+    sizes of the other orbits, where Mathlib sums [|G| / |Stab ω|] over
+    every orbit, a form not stated here; [solitary_iff_fixed] says a
+    point is fixed when its orbit has no other point, where Mathlib's
+    lemma says when its orbit has cardinality [1]; and sections 1 to 3
+    assume [Univalence], which Mathlib does not. Classes are counted by
+    Combinatorics/ClassCount.
 
     Contents:
     1. The orbit relation, decided

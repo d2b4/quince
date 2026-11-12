@@ -7,16 +7,18 @@
     a common positive factor cancels in the integers, so the
     localisation's identification of fractions is [Q]'s
     cross-multiplication. The localisation's universal property then
-    makes [Q] initial: any two ring maps out of [Q] into a commutative
-    ring agree, and [of_Q] is the only ring map from [Q] to an ordered
-    field. That [of_int] is the only ring map out of [Int] is
+    makes ring maps out of [Q] unique: any two ring maps out of [Q]
+    into a commutative ring agree, and [of_Q] is the only ring map from
+    [Q] to an ordered field. That [of_int] is the only ring map out of [Int] is
     IntInitial.v.
 
     Original. The initiality of the rationals is Coq-HoTT
     Classes.interfaces.rationals ([rationals_initial] of the class
     [Rationals], with [rationals_to_field_mor]), read for the statement
-    shapes; Mathlib's [RingHom.ext_rat] is the statement of
-    [ringhom_Q_unique].
+    shapes; that class makes [Q] initial among fields of characteristic
+    zero, and here [of_Q] is stated only into ordered fields. Mathlib's
+    [RingHom.ext_rat] is the statement of [ringhom_Q_unique] for a
+    commutative ring as codomain, where Mathlib allows any semiring.
 
     Contents:
     1. The integers: positive integers are multiplicative

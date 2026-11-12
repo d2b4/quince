@@ -5,9 +5,12 @@
     multiplication itself. Taking the opposite twice gives the
     multiplication back, by [idpath].
 
-    Re-proved from Coq-HoTT Algebra.Rings.Ring ([rng_op], [rng_op_op];
+    Re-proved from Coq-HoTT Algebra.Rings.Ring ([rng_op], for rings;
     the module names no author) onto the Quince tower: an instance of
-    [Mult] on the same carrier rather than a bundled ring.
+    [Mult] on the same carrier rather than a bundled ring. Upstream has
+    no lemma [rng_op_op]: that the opposite of the opposite is the ring
+    itself by [idpath] is upstream's test [test1] in
+    test/Algebra/Rings/Ring.v, which [mult_op_op] states as a lemma.
 
     Contents:
     1. The opposite multiplication

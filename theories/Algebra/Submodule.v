@@ -10,7 +10,10 @@
     [isleftmodule_leftsubmodule], [isleftsubmodule_grp_kernel],
     [isleftsubmodule_grp_image]; the module names no author) onto the
     Quince tower: submodules as predicates with instances; the zero
-    and whole submodules, intersections, sums and preimages added.
+    and whole submodules, intersections, sums and preimages added. The
+    criterion is upstream's [Build_IsLeftSubmodule'] with closure under
+    sums and under scalars as two hypotheses, not closure under
+    [n + r m] as one.
 
     Contents:
     1. Submodules and their modules

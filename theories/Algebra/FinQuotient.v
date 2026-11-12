@@ -15,7 +15,8 @@
     Original. Coq-HoTT's Classes.theory.ua_quotient_algebra
     ([quotient_ind_prop_family_prod], [op_quotient_algebra]) does the
     same over lists of sorts; Coq-HoTT's Spaces.Finite.Finite
-    ([finite_choice]) for the statement of the last part.
+    ([finite_choice]) for the statement of the last part, here its
+    case of [Fin n] rather than any finite type.
 
     Contents:
     1. Families on [Fin (n + 1)]

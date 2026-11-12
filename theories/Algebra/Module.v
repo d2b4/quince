@@ -11,11 +11,13 @@
 
     Re-proved from Coq-HoTT Algebra.Rings.Module ([IsLeftModule],
     [lm_zero_l], [lm_zero_r], [lm_minus_one], [lm_neg],
-    [isleftmodule_ring]; the module names no author) onto the Quince
-    tower: a class over the operation classes with the action as an
-    operation class, rather than a record over bundled abelian groups;
-    right modules are left out. The pointwise module is original here,
-    generalising Coq-HoTT Algebra.Rings.Vector's module of vectors.
+    [isleftmodule_ring], and [lm_sum_dist_l] and [lm_sum_dist_r] over
+    [Fin n] for its sums over [k < n]; the module names no author)
+    onto the Quince tower: a class over the operation classes with the
+    action as an operation class, rather than a record over bundled
+    abelian groups; right modules are left out. The pointwise module
+    is original here, generalising Coq-HoTT Algebra.Rings.Vector's
+    module of vectors.
 
     Contents:
     1. Scalar actions and left modules

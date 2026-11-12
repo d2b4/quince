@@ -21,7 +21,8 @@
     [is_isomorphism_inv], [is_isomorphism_compose]); the modules name no
     author. Restated for the uncurried finite arities of [UAlgebra]:
     closure of the image uses [fin_merely_choice] rather than
-    recursion on a list of sorts.
+    recursion on a list of sorts, and the inverse of an isomorphism
+    assumes Funext, which upstream's [is_isomorphism_inv] does not.
 
     Contents:
     1. Predicates closed under the operations

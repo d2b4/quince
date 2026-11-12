@@ -6,8 +6,9 @@
     group whose extension to the free group kills every relator kills
     their normal closure, so it descends to a homomorphism out of the
     presented group agreeing with the map on generators; a homomorphism
-    agreeing with the map on generators is equal to it. A presentation
-    with no relators presents the free group.
+    agreeing with the map on generators is equal to it. The
+    presentation with no relators is defined; that its group is the
+    free group is not proved here.
 
     Re-proved from Coq-HoTT Algebra.Groups.Presentation
     ([GroupPresentation], [gp_generators], [gp_rel_index],
@@ -17,7 +18,11 @@
     [presented_gr_universal_property]; Floris van Doorn) onto the Quince
     tower: the presented group is the quotient by a normal closure
     rather than a coequalizer of groups or a quotient by a generated
-    congruence.
+    congruence. Upstream's [grp_pres_rec] and
+    [presented_gr_universal_property] are equivalences of types of
+    homomorphisms, [grp_pres_rec] for any group with a presentation;
+    here the universal property is existence and uniqueness for the
+    presented group itself.
 
     Contents:
     1. Presentations and presented groups

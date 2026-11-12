@@ -7,9 +7,16 @@
     a subgroup divides [|G|] by Lagrange's theorem, so it is no larger
     than the largest such power.
 
-    Original. The statement shapes are Mathlib's [Subgroup.map] along
-    [MulAut.conj] and [Sylow.pointwise_smul] (GroupTheory.Sylow), and
-    [Sylow.card_eq_multiplicity]; nothing is copied.
+    Original. The statement shapes are Mathlib's
+    [Subgroup.pointwiseMulAction], [Subgroup.map] along [MulAut.conj],
+    and [Subgroup.equivSMul] as a bijection of carriers, not an
+    isomorphism (Algebra.Group.Subgroup.Pointwise),
+    [Sylow.pointwiseMulAction] (GroupTheory.Sylow), a conjugate of a
+    Sylow subgroup Sylow, and of [Sylow.card_eq_multiplicity] only its
+    consequence that two Sylow subgroups have one order; nothing is
+    copied. A Sylow subgroup is one by its order, Sylow.v's [IsSylow],
+    where Mathlib's is a maximal [p]-subgroup, and sections 2 and 3
+    are under Univalence.
 
     Contents:
     1. The conjugate of a subgroup

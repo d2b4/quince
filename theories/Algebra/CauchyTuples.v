@@ -10,7 +10,9 @@
     Original. The statement shapes are Mathlib's [vectorsProdEqOne],
     [VectorsProdEqOne.card] and [VectorsProdEqOne.rotate]
     (GroupTheory.Perm.Cycle.Type); nothing is copied. Tuples are
-    functions on Hierarchy/FinNat's [FinNat p] rather than lists.
+    functions on Hierarchy/FinNat's [FinNat p] rather than lists, and
+    of a positive length [p = S m] only, where Mathlib's count
+    [|G|^(n-1)] also covers length [0].
 
     Contents:
     1. Residues

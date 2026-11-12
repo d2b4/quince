@@ -16,9 +16,12 @@
     real Hilbert space (Differential/ConvexWeakLSC) are this definition
     at [K := R].
 
-    Original; Boyd and Vandenberghe, *Convex Optimization*, section 2.1,
-    for the definition, with Mathlib's [Convex] read for its shape (the
-    scalars explicit, the space implicit).
+    Original; Boyd and Vandenberghe, *Convex Optimization*, 2.1.4,
+    p. 23, for convex sets and 3.1.1, p. 67, for convex functions, with
+    Mathlib's [Convex] read for its shape (the scalars explicit, the
+    space implicit). The book and Mathlib's [ConvexOn] also ask the
+    domain [C] of a convex function to be convex; [IsConvexFun] does
+    not, and [f] is defined on all of [V].
 
     Contents:
     1. Convex subsets

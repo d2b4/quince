@@ -10,11 +10,18 @@
     inverse.
 
     Re-proved from Coq-HoTT Algebra.Groups.Subgroup ([IsNormalSubgroup],
-    [isnormal_conj], [in_cosetL], [in_cosetL_unit],
-    [equiv_in_cosetL_symm], [in_cosetL_cong], [isnormal_trivial_subgroup],
+    [isnormal_conj], [in_cosetL], [equiv_in_cosetL_symm],
+    [in_cosetL_cong], [isnormal_trivial_subgroup],
     [isnormal_maximal_subgroup], the normality proof in [grp_kernel])
     onto the Quince tower; the normalising
-    tactic original.
+    tactic original. Normality is defined by closure under conjugation,
+    the hypothesis of upstream's [Build_IsNormalSubgroup'], where
+    upstream's [IsNormalSubgroup] is [N (x · y) -> N (y · x)]; their
+    equivalence [equiv_isnormal_conjugate] is not stated. [isnormal_conj]
+    is its one direction [N n -> N (g · n · g⁻¹)], [equiv_in_cosetL_symm]
+    is symmetry ([coset_symm]), and [in_cosetL_cong] is split into the
+    one-sided [coset_op_l] and [coset_op_r]. [in_cosetL_unit] is not
+    stated here.
 
     Contents:
     1. Normalising group words

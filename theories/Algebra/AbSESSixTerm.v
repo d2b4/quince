@@ -19,8 +19,11 @@
     injectivity of precomposition with a surjection; the extension in
     [abses_pushout_trivial_factors_inclusion] is checked on the first
     coordinate of [A' × B] alone, where Coq-HoTT embeds into the
-    biproduct and checks both; and precomposition is [AbHom]'s
-    [hom_precompose], not [fmap10] of [ab_hom] on [Group^op].
+    biproduct and checks both; precomposition is [AbHom]'s
+    [hom_precompose], not [fmap10] of [ab_hom] on [Group^op]; and
+    exactness at [Hom(E, G)], [isexact_ext_contra_sixterm_ii], assumes
+    [Univalence] where Coq-HoTT assumes [Funext], since it descends
+    through [AbSESKernel.abses_cokernel_iso], which does.
 
     Contents:
     1. Exactness at [Hom(B, G)]

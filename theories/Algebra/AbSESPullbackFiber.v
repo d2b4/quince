@@ -10,7 +10,8 @@
     instances making [AbSES' B A] and [AbSES B A] functors of [B] on
     the opposite of the wild category of abelian groups wait for that
     wild category, which Quince does not define; [AbSESPullbackLaws]
-    has their laws.
+    has their laws for identities and composites, and
+    [AbSESPullbackComplex] their action on homotopic maps.
 
     Contents:
     1. Fibres as path data

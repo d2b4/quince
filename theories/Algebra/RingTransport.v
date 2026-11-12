@@ -3,7 +3,7 @@
     of bundled semirings, rings and commutative rings of
     [Hierarchy/AlgebraStructures]; so any property of a ring holds of
     every ring isomorphic to it. The equivalence is an isomorphism in
-    AlgebraPrecategory's [semiring_precategory], [ring_precategory] or
+    RingPrecategory's [semiring_precategory], [ring_precategory] or
     [cring_precategory], univalent by the structure identity principle,
     and the path between the objects is a path between the records.
 

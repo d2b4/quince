@@ -13,7 +13,10 @@
     module names no author) onto the Quince tower; the action on
     vectors and the correspondence with homomorphisms are original,
     with the statement shape of Mathlib's [Matrix.toLin'] and
-    [LinearMap.toMatrix'].
+    [LinearMap.toMatrix']: the two round trips, [Matrix.toLin'_one] and
+    [Matrix.toLin'_mul], over a commutative ring rather than a
+    commutative semiring; that the correspondence is itself linear in
+    the matrix, as Mathlib's linear equivalence is, is not proved.
 
     Contents:
     1. The ring of square matrices

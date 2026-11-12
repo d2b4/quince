@@ -17,7 +17,9 @@
     no author) onto the Quince tower: injectivity is proved on the
     quotient by the intersection directly, without the first
     isomorphism theorem, and the version for the product of ideals is
-    left out.
+    left out. [issurjection_rng_homo_crt'] gives surjectivity from any
+    [x] and [y] with images [(0, 1)] and [(1, 0)]; here [crt_map_combine]
+    takes [x] in [I] and [y] in [J] with [x + y = 1].
 
     Contents:
     1. Coprime ideals and the map to the product

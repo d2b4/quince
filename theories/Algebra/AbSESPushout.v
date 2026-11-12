@@ -3,7 +3,9 @@
     [A' -> A' ⊔_A E -> B], whose middle is the pushout of [f] and the
     inclusion. [E] maps to the pushed-out sequence; every morphism of
     sequences factors through the pushout of its domain along its first
-    component, uniquely; a morphism whose third component is the
+    component (that the factorisation is unique is not stated, here or
+    in Coq-HoTT, whose comment claims it); a morphism whose third
+    component is the
     identity exhibits its codomain as that pushout. Pushing the direct
     sum out along [f × g] is the direct sum of the pushouts.
 

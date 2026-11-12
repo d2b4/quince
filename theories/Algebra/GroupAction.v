@@ -8,12 +8,18 @@
     the cosets is equivariant from left multiplication.
 
     Translated from UniMath Algebra.GroupAction ([ActionStructure],
-    [ac_assoc], [left_mult], [is_equivariant],
-    [is_equivariant_identity], [is_equivariant_comp]; the module names
-    no author) into the Coq-HoTT foundation; reproved as a class over
-    an explicit action map rather than a record of a set with a
-    structure. The coset action is from Coq-HoTT
-    Algebra.Groups.QuotientGroup, re-proved.
+    [ac_assoc], [is_equivariant], [is_equivariant_comp]; the module
+    names no author) into the Coq-HoTT foundation; reproved as a class
+    over an explicit action map rather than a record of a set with a
+    structure. Upstream's [left_mult g] is the map [x ↦ g · x] of an
+    action, here [act g] and [action_equiv]; the action of a group on
+    itself by left multiplication is the action underlying upstream's
+    [trivialTorsor], without the torsor structure; the trivial action
+    and the equivariance of the identity are original. Upstream's
+    [is_equivariant_identity] is the structure identity statement for
+    actions, not the identity map, and is not ported. The coset action
+    is original, on the left cosets of Coq-HoTT
+    Algebra.Groups.QuotientGroup ([LeftCoset]), which has no action.
 
     Contents:
     1. Actions

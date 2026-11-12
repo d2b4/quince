@@ -15,6 +15,9 @@
     universal algebra; here it is the group form, with subgroups as
     predicates and the subgroup of products, generated in
     Algebra.Groups.Subgroup ([subgroup_product]), described explicitly.
+    Upstream's right side is the subalgebra of [A/Φ] of the classes
+    meeting [P], in groups the image of [H] in [G / N]; here it is the
+    quotient [HN / N] of the subgroup of products.
 
     Contents:
     1. Restricting a normal subgroup

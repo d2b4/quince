@@ -10,7 +10,12 @@
     [IsPGroup.card_modEq_card_fixedPoints] and
     [IsPGroup.center_nontrivial] (GroupTheory.PGroup), with the
     cardinality form of [IsPGroup] for a finite group; nothing is
-    copied.
+    copied. Differences: the congruence is stated as the cardinality
+    of the set being that of its fixed points plus [k p]; a
+    non-trivial [p]-group is one whose order has a positive exponent,
+    Mathlib's [Nontrivial] read through [IsPGroup.nontrivial_iff_card],
+    and its centre non-trivial as [1 < |Z(G)|]; sections 2 and 3
+    assume [Univalence], which Mathlib does not.
 
     Contents:
     1. Divisors of a prime power

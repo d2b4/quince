@@ -11,7 +11,10 @@
     [functor_ab_biprod_surjection], [direct_sum_swap],
     [ab_biprod_twist]). The action on homomorphisms is HoTT's
     [functor_prod] with a homomorphism instance, where Coq-HoTT's is a
-    group homomorphism built from [ab_biprod_corec].
+    group homomorphism built from [ab_biprod_corec]. The swap and the
+    twist are stated as homomorphisms only, where Coq-HoTT's
+    [direct_sum_swap] and [ab_biprod_twist] are isomorphisms; their
+    inverses are not stated here.
 
     Contents:
     1. The biproduct of two abelian groups

@@ -21,6 +21,10 @@
     trivial group, embeddings of sets are injective maps, and
     [equiv_grp_isexact_kernel] is the iff of section 3 with
     KernelImage's [injective_kernel_trivial], without [Univalence].
+    Upstream states [iff_grp_isexact_isembedding] and
+    [equiv_grp_isexact_kernel] for pure exactness, [IsExact purely];
+    here both are for the (-1)-truncated exactness, for which
+    upstream's comment says the first also holds.
 
     Contents:
     1. Complexes and exactness

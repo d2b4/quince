@@ -16,7 +16,8 @@
     the module names no author), for the finite arities of [UAlgebra].
     The wild-category instances are left out; the inverse of an
     isomorphism follows Coq-HoTT's Classes.theory.ua_homomorphism
-    ([is_homomorphism_inv]).
+    ([is_homomorphism_inv]), here under Funext, which upstream's
+    induction on curried operations does not need.
 
     Contents:
     1. Homomorphisms

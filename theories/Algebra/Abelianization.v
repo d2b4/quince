@@ -15,7 +15,9 @@
     derived quotient is the abelianisation, so the two constructions
     are one; upstream's [abel_unit], the projection, is [abel_class],
     and [abel_unit] is the unit of [abel]; the functor laws hold
-    pointwise.
+    pointwise; of [is1functor_abel], the identity and composition laws
+    are stated ([abel_map_id], [abel_map_compose]), its action on
+    homotopic homomorphisms is not.
 
     Contents:
     1. The derived quotient is abelian

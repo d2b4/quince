@@ -8,10 +8,13 @@
     homomorphisms between these groups.
 
     Re-proved from Coq-HoTT Algebra.AbGroups.AbHom ([sgop_hom],
-    [inverse_hom], [grp_hom], [ab_hom], the functoriality of [ab_hom] in
-    each variable) onto the Quince tower: homomorphisms as maps with an
-    [IsGroupHom] instance over explicit operations, and pointwise
-    operations defined directly rather than through biproducts.
+    [inverse_hom], [grp_hom], [ab_hom], and the action of [ab_hom] on
+    maps in each variable, [is0functor_ab_hom01] and
+    [is0functor_ab_hom10]) onto the Quince tower: homomorphisms as maps
+    with an [IsGroupHom] instance over explicit operations, and
+    pointwise operations defined directly rather than through
+    biproducts. The functor laws ([is1functor_ab_hom01],
+    [is1functor_ab_hom10]) and the bifunctor instances are not stated.
 
     Contents:
     1. Pointwise operations on homomorphisms
