@@ -13,7 +13,7 @@
 
     Original over section 9's ModuleHom, MatrixRing and FreeModuleRec,
     with Mathlib [LinearMap.toMatrix'], [Matrix.toLin'_mul],
-    [LinearMap.ker_eq_bot] and [Matrix.invertibleEquivDetInvertible] as
+    [LinearMap.ker_eq_bot] and [Matrix.isUnit_toLin'_iff] as
     the statement list only.
 
     Contents:

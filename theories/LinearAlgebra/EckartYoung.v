@@ -12,8 +12,10 @@
     Original, by the route of docs/hints/11-linear-algebra.md (the
     singular value decomposition, step 5). The statement is Axler,
     *Linear Algebra Done Right*, 4th ed. (2024), 7.92 (p. 284), squared,
-    for matrices, with the singular values ascending rather than
-    decreasing, and the truncation's rank bounded rather than computed.
+    for real matrices, with the singular values ascending rather than
+    decreasing and the zero ones kept, and the truncation's rank
+    bounded rather than computed; the minimum is this file's lower
+    bound with SVDNorm's [svd_truncate_error].
     Axler finds the vector of the lower bound from the dependence of
     [S e₁, …, S e_{k+1}]; here it comes from a basis of the kernel of
     [B], by rank–nullity, and the rest of the argument is his.

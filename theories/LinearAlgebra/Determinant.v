@@ -12,9 +12,13 @@
     commutative ring.
 
     Original; the statement shapes are Mathlib's [Matrix.det_apply],
+    whose product is [Π_i M_{σ i, i}], the transpose's term,
     [Matrix.det_one], [Matrix.det_transpose], [Matrix.det_updateRow_add],
-    [Matrix.det_updateRow_smul], [Matrix.det_zero_of_row_eq] and
-    [Matrix.det_permute].
+    [Matrix.det_updateRow_smul] and [Matrix.det_zero_of_row_eq] (Mathlib,
+    commit 56a005855ea17e0b0958f73ec801ae140b0a1679,
+    [LinearAlgebra.Matrix.Determinant.Basic]); [det_swap_rows] is the
+    case of a transposition of [Matrix.det_permute], which section 11's
+    DetMult proves for every permutation.
 
     Contents:
     1. The Leibniz formula

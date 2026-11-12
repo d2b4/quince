@@ -11,11 +11,13 @@
     coefficients of [charpoly A].
 
     Original over section 11's CharPoly, LinearFactors and Adjugate;
-    Mathlib (commit 56a005855ea17e0b0958f73ec801ae140b0a1679) reaches
-    the same identity through [matPolyEquiv] and [Matrix.mul_adjugate],
-    [LinearAlgebra.Matrix.Charpoly.Basic], in its proof of
-    [Matrix.aeval_self_charpoly]; this file compares coefficients by
-    hand.
+    Mathlib (commit 56a005855ea17e0b0958f73ec801ae140b0a1679), in its
+    proof of [Matrix.aeval_self_charpoly]
+    ([LinearAlgebra.Matrix.Charpoly.Basic]), starts from the mirror
+    identity [adj (x I − A) (x I − A) = charpoly A · I],
+    [Matrix.adjugate_mul], and carries it through [matPolyEquiv] to the
+    polynomials over the matrix ring; this file compares the
+    coefficients of the side of [Matrix.mul_adjugate] by hand.
 
     Contents:
     1. Degrees of determinants of polynomials

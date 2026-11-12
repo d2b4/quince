@@ -141,7 +141,7 @@
 | UniMath.OrderTheory.Posets.QuotientPoset (sections 1, 2, 4) | `theories/OrderTheory/QuotientPartialOrder.v` | 534 | reproved [54] |
 | UniMath.OrderTheory.Posets.QuotientPoset (section 3) | `theories/OrderTheory/SmashLowerSet.v` | 534 | adapted (the smash product named as the quotient) |
 | UniMath.Algebra.GaussianElimination.RowOps (Add_Row, Mult_Row) | `theories/LinearAlgebra/RowOps.v` | 465 | adapted [55] |
-| UniMath.Algebra.GaussianElimination.RowOps (Switch_Row) | `theories/LinearAlgebra/RowSwitch.v` | 465 | adapted (as `RowOps.v`; `matrix_inverse_solutions` added) |
+| UniMath.Algebra.GaussianElimination.RowOps (Switch_Row) | `theories/LinearAlgebra/RowSwitch.v` | 465 | adapted (as `RowOps.v`; `matrix_inverse_solutions` added; `switch_row_equal_rows` and `switch_row_equal_entries` not ported) |
 | UniMath.Algebra.GaussianElimination.Elimination (Echelon_Form) | `theories/LinearAlgebra/Echelon.v` | 1383 | adapted [56] |
 | UniMath.Algebra.GaussianElimination.Elimination | `theories/LinearAlgebra/Elimination.v` | 1383 | reproved [57] |
 | UniMath.Algebra.GaussianElimination.Corollaries (BackSub) | `theories/LinearAlgebra/BackSubstitution.v` | 744 | reproved [58] |
@@ -260,11 +260,11 @@ Notes:
 52. (pullbacks as kernels of a difference out of the direct sum, not from equalizers; covers in place of pseudo-elements up to equivalence)
 53. (exactness as an epi factorisation through the kernel rather than the image a kernel; both directions of `PEq_isExact` as covers; the converses of `isExactisMonic` and `isExactisEpi` added)
 54. (one general quotient through Coq-HoTT's set quotient, the canonical one as an instance; univalence for the order)
-55. (over section 9's `matrix` and section 11's `matrix_inverse`; the operations entrywise by the kernel's `dec_paths` on `Fin m`, the elementary matrices as the operations on the identity rather than from basis vectors; scaling over `IsDecField`)
+55. (over section 9's `matrix` and section 11's `matrix_inverse`; the operations entrywise by the kernel's `dec_paths` on `Fin m`, the elementary matrices as the operations on the identity rather than from basis vectors; scaling over `IsDecField`; `add_row_mult_matrix_commutes`, `scalar_mult_matrix_comm` and `add_row_mult_source_row_zero` not ported)
 56. (the order on `Fin` through the kernel's `fin_to_nat`; the invariant `IsPivoted` and its extension lemmas original)
 57. (by induction on columns peeling the last one, each step interchanging and clearing a column by one matrix, the multiplier computed; upstream clears column by column with partial echelon predicates)
 58. (back substitution by recursion on the size peeling the last row and column; the inverse two-sided at once through `matrix_inverse_of_equiv`)
-59. (full pivots give an upper triangular matrix by comparing pivot columns with row indices from both ends; the decision computes, checked over the two-element field; one-sided inverses are two-sided)
+59. (full pivots give an upper triangular matrix (upstream's `row_echelon_to_upper_triangular` for square matrices with all their pivots only) by comparing pivot columns with row indices from both ends; the decision computes, checked over the two-element field; one-sided inverses are two-sided)
 
 Upstream line counts are `wc -l` of the module at the pinned commit;
 the hProp row counts the Bounded module it completes, and a row naming

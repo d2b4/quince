@@ -18,9 +18,12 @@
     route of docs/hints/11-linear-algebra.md (dual spaces, steps 5-8)
     except for the row rank, which goes by Steinitz in place of the
     hint's echelon rows; the statements are Axler, Linear Algebra Done
-    Right, 4th ed. (2024), 3.121 (p. 109), 3.125 (p. 110), 3.128
-    (p. 111), 3.130 (p. 112) and 3.133 (p. 114), whose proofs, which
-    go through the dual space, are not followed.
+    Right, 4th ed. (2024), 3.121 (p. 109), 3.125 (p. 110), 3.128(a)
+    (p. 111), 3.130 (p. 112) and 3.133 (p. 114), for subspaces of [Fⁿ]
+    and matrices, a functional read as a vector, whose proofs, which
+    go through the dual space, are not followed. 3.128(b),
+    [dim null T′ = dim null T + dim W − dim V], is not proved; 3.130(a)
+    is [rank_transpose].
 
     Contents:
     1. Annihilators

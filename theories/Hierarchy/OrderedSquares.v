@@ -13,13 +13,17 @@
     inner products of section 11 use these for Cauchy-Schwarz and the
     Euclidean norm.
 
-    Original. The statement list is Mathlib's Algebra.Order.Ring.Lemmas
-    ([sub_nonneg], [mul_le_mul_of_nonneg_left], [mul_le_mul], [mul_self_le_mul_self],
-    [add_eq_zero_iff_of_nonneg],
-    [mul_self_nonneg], [mul_self_eq_zero], [abs_le_of_sq_le_sq],
-    [mul_self_inj], [nonneg_of_mul_nonneg_right]), with the strict forms
-    from Algebra.Order.GroupWithZero.Basic ([pos_of_mul_pos_right]) and
-    Algebra.Order.Ring.Unbundled.Basic ([pos_of_mul_neg_right]); the
+    Original. The statement list is Mathlib's (at 56a00585):
+    [sub_nonneg] from Algebra.Order.Group.Unbundled.Basic,
+    [add_eq_zero_iff_of_nonneg] from Algebra.Order.Monoid.Unbundled.Basic,
+    [mul_le_mul_of_nonneg_left] and [mul_le_mul] from
+    Algebra.Order.GroupWithZero.Defs, [mul_self_le_mul_self] and
+    [pos_of_mul_pos_right] from Algebra.Order.GroupWithZero.Basic,
+    [mul_self_eq_zero] from Algebra.GroupWithZero.Defs,
+    [abs_le_of_sq_le_sq] from Algebra.Order.Ring.Abs (here [a ≤ b], not
+    [|a| ≤ b]), and [mul_self_nonneg], [mul_self_inj],
+    [nonneg_of_mul_nonneg_right] and [pos_of_mul_neg_right] (here with
+    [a < 0] for [a ≤ 0]) from Algebra.Order.Ring.Unbundled.Basic; the
     proofs use only the fields of Hierarchy/OrderedRing and the lemmas
     of Hierarchy/OrderedField. No type in this
     layer carries an ordered ring, so the lemmas have no example here;

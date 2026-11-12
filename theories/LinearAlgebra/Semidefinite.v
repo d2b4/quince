@@ -12,7 +12,8 @@
 
     Original over section 9's MatrixTranspose and section 11's
     Symmetric, DotProduct and EuclideanNorm; the statements are the
-    textbook ones, with Mathlib's [Matrix.PosSemidef],
+    textbook ones, no particular text cited, with Mathlib's
+    [Matrix.PosSemidef],
     [Matrix.posSemidef_conjTranspose_mul_self] and
     [Matrix.PosSemidef.conjTranspose_mul_mul_same] as the statement
     shapes only.

@@ -12,14 +12,20 @@
     [cₖ I − A] to a vanishing combination of [k + 1] of them kills the
     last and scales the others by the non-zero [cₖ − cⱼ].
     Original over section 11's VectorSpace, CharPoly and KernelNonzero.
-    The definitions follow agda-unimath's eigenelements of a linear
-    endomap, the kernel of [v ↦ f v − c v] (agda-unimath, commit
+    The eigenvector predicate and its zero follow agda-unimath's
+    eigenelements of a linear endomap of a module, the kernel of
+    [v ↦ f v − c v] (agda-unimath, commit
     75518656f287c203b41cb7f71df46e02b987a084,
     [spectral-theory.eigenvalues-eigenelements-linear-endomaps-left-modules-commutative-rings]
-    and [spectral-theory.eigenvalues-eigenvectors-linear-endomaps-vector-spaces]);
-    the theorems' shapes are Mathlib's
+    and [spectral-theory.eigenvalues-eigenvectors-linear-endomaps-vector-spaces]),
+    here for a matrix, stated as [A v = c v] and shown the kernel of
+    [c I − A]; those modules define no eigenvalue predicate, and
+    [is_eigenvalue] is this file's. The theorems' shapes are the case of
+    a matrix over a decidable field of Mathlib's
     [Module.End.hasEigenvalue_iff_isRoot_charpoly] and
-    [Module.End.eigenvectors_linearIndependent'] (Mathlib, commit
+    [Module.End.eigenvectors_linearIndependent'], stated there for an
+    endomorphism of a module over an integral domain (finite and free
+    for the first, torsion-free for the second) (Mathlib, commit
     56a005855ea17e0b0958f73ec801ae140b0a1679,
     [LinearAlgebra.Eigenspace.Charpoly] and [Eigenspace.Basic]).
     Contents:

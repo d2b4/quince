@@ -72,7 +72,13 @@ A row names the source's version and the locator read, and the date.
    (19 under `theories/NumberTheory/`, five under `theories/Algebra/`,
    `Combinatorics/PrimeDividesPrime`), which finished it; 8 cited the
    wrong result, mostly Stdlib names that 9.1.0 lacks, and two cite
-   Gauss's *Disquisitiones*, unread. Section 11 is next.
+   Gauss's *Disquisitiones*, unread. Batch 148 (2026-11-12) swept
+   section 11's 40 unswept files its map file names (39 under
+   `theories/LinearAlgebra/`, `Hierarchy/OrderedSquares`), which
+   finished it; 9 cited a Mathlib name or module absent at `56a00585`
+   (renamed or deprecated, `orthogonalProjection` now `starProjection`),
+   and 12 were overstated, mostly a whole UniMath section or textbook
+   theorem cited where the file proves part. Section 12 is next.
 
 The back-fill of 2026-11-11 gave the 92 verdicts "differs, says so" and
 "overstated, reworded" recorded before batch 22 their remainders under
@@ -95,11 +101,11 @@ none overstated, but one cited the wrong page and one the wrong section.
 
 | Verdict | Files |
 | --- | --- |
-| matches | 1050 |
-| differs, says so | 714 |
-| overstated, reworded | 330 |
-| wrong result or page | 196 |
-| source unread | 43 |
+| matches | 1066 |
+| differs, says so | 716 |
+| overstated, reworded | 342 |
+| wrong result or page | 205 |
+| source unread | 44 |
 
 ## Report (2026-11-11)
 
@@ -247,7 +253,7 @@ proposes map rows.
 | 8. Experiments | 1 | 0 | [08-experiments.md](citation-sweep/08-experiments.md) |
 | 9. Algebra | 163 | 109 | [09-algebra.md](citation-sweep/09-algebra.md) |
 | 10. Number theory | 15 | 4 | [10-number-theory.md](citation-sweep/10-number-theory.md) |
-| 11. Linear algebra | 9 | 4 | [11-linear-algebra.md](citation-sweep/11-linear-algebra.md) |
+| 11. Linear algebra | 49 | 25 | [11-linear-algebra.md](citation-sweep/11-linear-algebra.md) |
 | 12. Topology and metric spaces | 7 | 1 | [12-topology.md](citation-sweep/12-topology.md) |
 | 13. Measure theory | 44 | 11 | [13-measure-theory.md](citation-sweep/13-measure-theory.md) |
 | 15. Markov decision processes and reinforcement learning | 14 | 6 | [15-mdp.md](citation-sweep/15-mdp.md) |

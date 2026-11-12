@@ -7,10 +7,13 @@
     is [− Σ aᵢ].
 
     Original over section 9's polynomials; the statement shapes are
-    Mathlib's [Polynomial.natDegree_prod_le], [Polynomial.monic_prod_of_monic]
-    and [Polynomial.prod_X_sub_C_coeff_card_pred] (Mathlib, commit
-    56a005855ea17e0b0958f73ec801ae140b0a1679,
-    [Algebra.Polynomial.BigOperators]).
+    Mathlib's [Polynomial.natDegree_prod_le] and
+    [Polynomial.prod_X_sub_C_coeff_card_pred]
+    ([Algebra.Polynomial.BigOperators]), and
+    [Polynomial.monic_prod_of_monic] ([Algebra.Polynomial.Monic]) for
+    linear factors only, whose degree [n] Mathlib states as
+    [Polynomial.natDegree_finsetProd_X_sub_C_eq_card] over a nontrivial
+    ring (Mathlib, commit 56a005855ea17e0b0958f73ec801ae140b0a1679).
 
     Contents:
     1. Degree bounds of products

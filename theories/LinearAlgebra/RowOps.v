@@ -9,7 +9,11 @@
 
     Translated from UniMath.Algebra.GaussianElimination.RowOps (Daniel
     Skantz, 2022; sections Add_Row and Mult_Row) into the Coq-HoTT
-    foundation, over section 9's
+    foundation, all but three of their lemmas: the commutation of two
+    elementary matrices of one kind on the same rows
+    ([add_row_mult_matrix_commutes], [scalar_mult_matrix_comm]) and
+    adding a multiple of a zero row ([add_row_mult_source_row_zero])
+    are not ported. It is over section 9's
     matrices and section 11's invertible matrices. The operations are
     defined entrywise by the kernel's decidable paths on [Fin m], and
     the elementary matrices as the operations on the identity, where

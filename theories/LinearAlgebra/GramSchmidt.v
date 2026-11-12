@@ -11,9 +11,11 @@
     produces an orthogonal family. The definitions compute.
 
     Original over section 11's DotProduct and EuclideanNorm, with
-    Mathlib's [InnerProductSpace.gramSchmidt],
-    [gramSchmidt_orthogonal] and [orthogonalProjection_inner_eq_zero]
-    as the statement list only.
+    Mathlib's (at 56a00585) [InnerProductSpace.gramSchmidt],
+    [InnerProductSpace.gramSchmidt_orthogonal] and
+    [Submodule.starProjection_inner_eq_zero] (the residual orthogonal to
+    the subspace, here to each member of an orthogonal family) as the
+    statement list only.
 
     Contents:
     1. Projection onto a family

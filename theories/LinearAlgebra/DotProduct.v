@@ -7,10 +7,11 @@
     [y ≥ 0] make it monotone in the other argument.
 
     Original over section 9's FreeModule, FreeModuleRec, MatrixRing and
-    MatrixTranspose, with Mathlib's [Matrix.dotProduct],
-    [Matrix.dotProduct_comm], [Matrix.add_dotProduct],
-    [Matrix.smul_dotProduct], [Matrix.dotProduct_single] and
-    [Matrix.dotProduct_mulVec] as the statement list only.
+    MatrixTranspose, with Mathlib's (at 56a00585, Data.Matrix.Mul)
+    [dotProduct], [dotProduct_comm], [add_dotProduct],
+    [smul_dotProduct], [dotProduct_single] and
+    [Matrix.dotProduct_mulVec] as the statement list only; the first
+    five are outside the namespace [Matrix].
 
     Contents:
     1. The dot product

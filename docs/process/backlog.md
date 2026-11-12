@@ -378,8 +378,9 @@ maintain status columns. Pitfalls met while proving are in
   Mathematical Analysis*, 7.28 to 7.31, `Topology/Hausdorff`'s Munkres,
   *Topology*, sections 17 and 26 (theorems 26.3, 26.6), `Topology/Interior`'s
   the same book, sections 13, 17 and 18, and `LinearAlgebra/InnerProductNorm`'s
-  Kreyszig, *Introductory Functional Analysis with Applications*, section 3.1,
-  and `Analysis/TaylorPoly`'s Spivak, *Calculus*, the chapter on Taylor
+  Kreyszig, *Introductory Functional Analysis with Applications*, section 3.1
+  (and `LinearAlgebra/InnerProduct`'s, sections 3.1–3.2, citation sweep, batch
+  148), and `Analysis/TaylorPoly`'s Spivak, *Calculus*, the chapter on Taylor
   polynomials, none with an edition or page; the books are closed and not in the library, so the batch 93 audit
   passed over them. Read the results and record edition and page, or cite a
   work that can be read.

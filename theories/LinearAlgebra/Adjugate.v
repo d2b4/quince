@@ -11,8 +11,10 @@
     signed minor.
 
     Original over section 11's Determinant; the statement shapes are
-    Mathlib's [Matrix.updateRow], [Matrix.det_updateRow_sum],
-    [Matrix.adjugate_apply], [Matrix.mul_adjugate] and
+    Mathlib's [Matrix.updateRow] ([LinearAlgebra.Matrix.RowCol]),
+    [Matrix.det_updateRow_add], here over a finite sum of rows, and
+    [Matrix.det_updateRow_smul] ([LinearAlgebra.Matrix.Determinant.Basic]),
+    and [Matrix.adjugate_apply], [Matrix.mul_adjugate] and
     [Matrix.det_eq_sum_mul_adjugate_row] (Mathlib, commit
     56a005855ea17e0b0958f73ec801ae140b0a1679,
     [LinearAlgebra.Matrix.Adjugate], 520 lines, whose adjugate is this

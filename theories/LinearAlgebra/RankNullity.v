@@ -9,9 +9,11 @@
     invertible matrix keeps the rank.
     Original over section 11's Elimination, Dimension and PivotedBases;
     the statements are Axler, Linear Algebra Done Right, 4th ed. (2024),
-    3.21 (p. 62), and Treil, Linear Algebra Done Wrong (version of
-    2017-09-04), chapter 2, Theorem 7.2 (p. 64), whose proofs are not
-    followed.
+    3.21 (p. 62), for [T] a matrix on [Fⁿ], and Treil, Linear Algebra
+    Done Wrong (version of 2017-09-04), chapter 2, Theorem 7.2 (p. 64),
+    its first statement only, whose proofs are not followed. Treil's
+    second statement, [dim Ker Aᵀ + rank A = m], is the first for [Aᵀ]
+    with Annihilator's [rank_transpose], and is not stated here.
     Contents:
     1. Kernels and images under an invertible matrix
     2. Bases of any matrix

@@ -10,10 +10,15 @@
     the number of columns at every step. Bases and counts are
     computed.
     Original over section 11's Echelon, LinearSystem and Dimension; the
-    statements are those of Treil, Linear Algebra Done Wrong (version of
-    2017-09-04), chapter 2, section 7 (pp. 59-64), bases of the column
-    space and the null space from the echelon form, whose proofs (by
-    pivot and free columns) are not followed.
+    statements are a weaker form of Treil, Linear Algebra Done Wrong
+    (version of 2017-09-04), chapter 2, section 7.1, items 1 and 3
+    (p. 60), for a matrix already in echelon form: its column space
+    and null space have bases, computed, whose lengths add to the
+    number of columns. Treil names the bases (the pivot columns, and
+    one solution per free variable); the statement here does not, and
+    his proofs (by pivot and free columns) are not followed. Item 2
+    (the row space) and Theorem 7.1 are not here; Theorem 7.2's first
+    statement is RankNullity's.
     Contents:
     1. The last column
     2. A leading last column

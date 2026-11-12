@@ -17,10 +17,13 @@
     over any field with decidable paths; the rest needs the order.
 
     Original over section 11's VectorSpace, DotProduct, EuclideanNorm
-    and GramSchmidt, with Mathlib's [orthogonalProjection],
-    [orthogonalProjection_mem_subspace_eq_self],
-    [eq_orthogonalProjection_of_mem_of_inner_eq_zero] and
-    [span_gramSchmidt] as the statement list only.
+    and GramSchmidt, with Mathlib's (at 56a00585)
+    [Submodule.starProjection] (the projection as a map of the whole
+    space; [Submodule.orthogonalProjection] is a deprecated name of
+    [Submodule.orthogonalProjectionOnto], into the subspace),
+    [Submodule.starProjection_mem_subspace_eq_self],
+    [Submodule.eq_starProjection_of_mem_of_inner_eq_zero] and
+    [InnerProductSpace.span_gramSchmidt] as the statement list only.
 
     Contents:
     1. Gram-Schmidt keeps the span

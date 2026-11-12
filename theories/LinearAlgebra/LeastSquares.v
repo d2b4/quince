@@ -14,10 +14,12 @@
 
     Original over section 11's VectorSpace, DotProduct, EuclideanNorm,
     OrthogonalProjection and LinearSystem; the statements are the
-    textbook ones, with Mathlib's [norm_sub_sq_eq_norm_sq_add_norm_sq],
-    [orthogonalProjection_minimal] and
-    [Matrix.transpose_mul_mulVec_eq_iff] (the normal equations) as the
-    statement shapes only.
+    textbook ones, no particular text cited, with Mathlib's (at
+    56a00585) [norm_add_sq_eq_norm_sq_add_norm_sq_real] and
+    [Submodule.starProjection_minimal] (the distance to the projection
+    an infimum; here an inequality against each point of the span) as
+    the statement shapes only. Mathlib has no lemma for the normal
+    equations at that commit.
 
     Contents:
     1. Pythagoras and the nearest point

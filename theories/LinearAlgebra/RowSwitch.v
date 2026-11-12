@@ -7,7 +7,9 @@
 
     Translated from UniMath.Algebra.GaussianElimination.RowOps (Daniel
     Skantz, 2022; section Switch_Row) into the Coq-HoTT foundation, as
-    RowOps.v is; the statement on solutions is original.
+    RowOps.v is, all but interchanging two equal rows or rows with an
+    equal entry ([switch_row_equal_rows], [switch_row_equal_entries]),
+    which are not ported; the statement on solutions is original.
 
     Contents:
     1. Interchanging two rows

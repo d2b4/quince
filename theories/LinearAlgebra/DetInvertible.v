@@ -12,9 +12,14 @@
     decision computes.
 
     Original over section 11's Determinant, DetMult and Invertible; the
-    statement shapes are Mathlib's [Matrix.det_of_upperTriangular],
-    [Matrix.det_of_lowerTriangular], [Matrix.isUnit_iff_isUnit_det]
-    and [Matrix.det_nonsing_inv].
+    statement shapes are Mathlib's [Matrix.det_of_isUpperTriangular] and
+    [Matrix.det_of_isLowerTriangular] ([LinearAlgebra.Matrix.Block]),
+    and the field case of [Matrix.isUnit_iff_isUnit_det] and
+    [Matrix.det_nonsing_inv] ([LinearAlgebra.Matrix.NonsingularInverse];
+    Mathlib, commit 56a005855ea17e0b0958f73ec801ae140b0a1679): these hold
+    over any commutative ring, with a unit determinant for a non-zero
+    one, where this file proves over a commutative ring only
+    [det A · det B = 1] for a right inverse [B].
 
     Contents:
     1. Permutations that move an index down

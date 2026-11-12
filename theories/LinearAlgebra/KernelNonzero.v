@@ -15,8 +15,10 @@
     DetInvertible; the statements are the textbook
     ones (a homogeneous system with more unknowns than pivots has a
     non-zero solution; Mathlib [Matrix.exists_mulVec_eq_zero_iff], commit
-    56a005855ea17e0b0958f73ec801ae140b0a1679, for the shape of the
-    determinant's case).
+    56a005855ea17e0b0958f73ec801ae140b0a1679,
+    [LinearAlgebra.Matrix.ToLinearEquiv], for the shape of the
+    determinant's case, which Mathlib states over any integral domain
+    and this file over a decidable field).
     Contents:
     1. Pivoted matrices
     2. Square matrices

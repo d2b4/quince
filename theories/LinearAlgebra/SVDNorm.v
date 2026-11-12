@@ -9,10 +9,13 @@
 
     Original, by the route of docs/hints/11-linear-algebra.md (the
     singular value decomposition, step 5). The statements follow Axler,
-    *Linear Algebra Done Right*, 4th ed. (2024), 7.82–7.85 (p. 280: the
-    norm of [T] is its largest singular value, by Bessel's inequality)
-    and the truncation's half of 7.92 (p. 284), squared, with the
-    singular values ascending.
+    *Linear Algebra Done Right*, 4th ed. (2024), 7.85 (p. 280: the
+    norm of [T] is its largest singular value), squared, over [R], as
+    two bounds ([opnorm_sq_le], [opnorm_sq_ge]) on a supremum, by
+    7.82's argument with Parseval for the full basis [e] in place of
+    Bessel's inequality; and of 7.92 (p. 284) only [‖T − T_k‖ = s_{k+1}],
+    squared, with the singular values ascending and the zero ones kept.
+    7.92's [dim range T_k = k] is not here (EckartYoung bounds it).
 
     Contents:
     1. The matrix of SVD data, and its two parts
@@ -213,7 +216,7 @@ Section SVDNorm.
 
   (** * 3. The error of the truncation *)
 
-  (** Axler, 7.92, the truncation's half, squared: with [s] ascending,
+  (** Axler, 7.92, the truncation's error, squared: with [s] ascending,
       the truncation keeping the indices above [j] misses [A] by [s_j²]. *)
   Theorem svd_truncate_error {m n : nat} (A : matrix (R := R) m (S n))
     (e : Fin (S n) -> fvec (S n)) (f : Fin (S n) -> fvec m) (s : fvec (S n))

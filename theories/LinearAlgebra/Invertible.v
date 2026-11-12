@@ -11,10 +11,15 @@
 
     The statements are those of
     UniMath.Algebra.GaussianElimination.Corollaries (Daniel Skantz,
-    2022; [row_echelon_to_upper_triangular],
-    [matrix_inverse_or_non_invertible],
+    2022; [matrix_inverse_or_non_invertible],
     [matrix_left_inverse_implies_right],
-    [matrix_right_inverse_implies_left]). The proofs are original: the
+    [matrix_right_inverse_implies_left]), with the given one-sided
+    inverse as the inverse and the second case strengthened to no right
+    inverse. [pivoted_full_upper] is the case of upstream's
+    [row_echelon_to_upper_triangular] for a square pivoted matrix with
+    all its pivots, with the non-zero diagonal added; that every
+    matrix in row echelon form is upper triangular is not proved here.
+    The proofs are original: the
     pivot columns are compared with the row indices from both ends, and
     non-invertibility comes from a zero row rather than a zero on the
     diagonal.
