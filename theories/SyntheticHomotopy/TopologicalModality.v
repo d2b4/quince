@@ -17,10 +17,10 @@
 
 From HoTT Require Import Basics Types.
 From HoTT Require Import Extensions Truncations.Core
-  Truncations.SeparatedTrunc Truncations.Connectedness.
+  Truncations.Connectedness.
 From HoTT Require Import Modalities.Accessible.
 From Quince.SyntheticHomotopy Require Import Nullification LexModality
-  LexCharacterize LexReflective.
+  LexCharacterize.
 
 Local Open Scope path_scope.
 

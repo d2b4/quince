@@ -17,7 +17,7 @@
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
-From HoTT Require Import Basics Types Universes.HSet Spaces.Nat.Core.
+From HoTT Require Import Basics Universes.HSet.
 From Quince.Hierarchy Require Import Fin FinNat.
 
 Local Open Scope nat_scope.

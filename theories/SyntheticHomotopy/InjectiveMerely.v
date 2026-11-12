@@ -23,8 +23,8 @@
     License: BSD 2-clause; adapted from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
-From HoTT Require Import Basics Types HFiber Truncations.Core Modalities.Modality
-  Universes.HProp ExcludedMiddle.
+From HoTT Require Import Basics Types Truncations.Core Modalities.Modality
+  ExcludedMiddle.
 From Quince.SyntheticHomotopy Require Import InjectiveTypes AlgebraicFlabby.
 
 (** * 1. Injectivity and algebraic injectivity *)

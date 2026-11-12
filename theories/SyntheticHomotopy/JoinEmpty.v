@@ -21,10 +21,10 @@
     License: BSD 2-clause; adapted from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
-From HoTT Require Import Basics Types Spaces.Nat.Core.
-From Quince.Categories Require Import Category WildCore WildStrong
-  WildUniverse WildEquiv WildEquivInstances WildNatTrans WildNatEquiv
-  WildBifunctor WildMonoidal.
+From HoTT Require Import Basics Spaces.Nat.Core.
+From Quince.Categories Require Import WildStrong
+  WildUniverse WildEquivInstances WildNatTrans WildNatEquiv
+  WildMonoidal.
 From Quince.SyntheticHomotopy Require Import JoinCore JoinRecData
   JoinFunctor JoinSym.
 

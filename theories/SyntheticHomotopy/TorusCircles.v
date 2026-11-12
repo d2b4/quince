@@ -20,7 +20,7 @@
 
 From HoTT Require Import Basics Types.
 From HoTT Require Import Cubical.DPath Cubical.PathSquare Cubical.DPathSquare
-  Cubical.PathCube Cubical.DPathCube.
+  Cubical.PathCube.
 From HoTT Require Import Spaces.Circle Spaces.Torus.Torus.
 
 (** * 1. The maps between the torus and two circles *)

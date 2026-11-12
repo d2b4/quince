@@ -40,11 +40,11 @@
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
-From HoTT Require Import Basics Types Pointed.Core.
+From HoTT Require Import Basics Pointed.Core.
 From Quince.Hierarchy Require Import Suspension.
 From Quince.SyntheticHomotopy Require Import SuspensionFunctor SuspensionNeg.
 
-From Quince.Hierarchy Require Import Operations Notations.
+From Quince.Hierarchy Require Import Notations.
 From Quince.SyntheticHomotopy Require Import HSpace PointedSusp.
 
 Local Open Scope pointed_scope.

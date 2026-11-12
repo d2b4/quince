@@ -29,10 +29,9 @@ From HoTT Require Import Basics Types Pointed.Core Pointed.Loops Pointed.pEquiv.
 From HoTT Require Import Truncations.Core Truncations.Connectedness.
 From HoTT Require Import Spaces.Nat.Core Spaces.Int Spaces.Circle.
 From Quince.SyntheticHomotopy Require Import Spheres.
-From Quince.Hierarchy Require Import PointedTrunc.
 From Quince.Hierarchy Require Import Operations Monoid AlgebraStructures.
 From Quince.Numbers Require Import Int.
-From Quince.Algebra Require Import GroupHom SubgroupFactor OoGroup.
+From Quince.Algebra Require Import SubgroupFactor OoGroup.
 From Quince.SyntheticHomotopy Require Import LoopsFunctor Pi1 HomotopyGroup.
 
 Local Open Scope pointed_scope.

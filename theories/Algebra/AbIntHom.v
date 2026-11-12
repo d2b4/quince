@@ -29,7 +29,7 @@
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Int.
-From Quince.Hierarchy Require Import Operations Notations Monoid Group Ring AlgebraStructures.
+From Quince.Hierarchy Require Import Operations Monoid Ring AlgebraStructures.
 From Quince.Numbers Require Import Int.
 From Quince.Algebra Require Import GroupHom AbHom AbGroupPath IntPower Cyclic AbProjective AbExt.
 

@@ -34,7 +34,7 @@
 
 From HoTT Require Import Basics Types Pointed.Core Pointed.Loops Pointed.pEquiv
   Modalities.Modality Truncations.Core.
-From Quince.Hierarchy Require Import PointedMap PointedTrunc ObjectClassifier.
+From Quince.Hierarchy Require Import PointedTrunc ObjectClassifier.
 From Quince.SyntheticHomotopy Require Import LoopsFunctor SuccessorStructure ExactSequence
   FiberSequence ConnectingMap IdentityModality.
 

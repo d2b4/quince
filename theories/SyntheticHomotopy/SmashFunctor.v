@@ -24,9 +24,9 @@
     License: BSD 2-clause; adapted from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
-From HoTT Require Import Basics Types Colimits.Pushout Cubical.DPath
+From HoTT Require Import Basics Types
   Pointed.Core.
-From Quince.Categories Require Import Category WildCore WildProd
+From Quince.Categories Require Import WildCore WildProd
   WildBifunctor WildPType.
 From Quince.SyntheticHomotopy Require Import Smash.
 

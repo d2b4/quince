@@ -24,7 +24,7 @@ From HoTT Require Import Basics Types Pointed.Core Pointed.Loops Pointed.pEquiv
   Spaces.Int Spaces.Circle Spaces.Torus.Torus.
 From Quince.Hierarchy Require Import Monoid AlgebraStructures.
 From Quince.Algebra Require Import Biproduct GroupHom SubgroupFactor.
-From Quince.SyntheticHomotopy Require Import LoopsFunctor Pi1 PiSpheres TorusCircles.
+From Quince.SyntheticHomotopy Require Import Pi1 PiSpheres TorusCircles.
 
 Local Open Scope pointed_scope.
 

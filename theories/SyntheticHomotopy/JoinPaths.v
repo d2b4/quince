@@ -21,7 +21,7 @@
     License: BSD 2-clause; adapted from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
-From HoTT Require Import Basics Types Cubical.DPath Cubical.PathSquare.
+From HoTT Require Import Basics Cubical.DPath Cubical.PathSquare.
 From Quince.SyntheticHomotopy Require Import JoinCore.
 
 Local Open Scope path_scope.

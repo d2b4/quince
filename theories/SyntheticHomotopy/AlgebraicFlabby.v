@@ -26,10 +26,9 @@
     License: BSD 2-clause; adapted from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
-From HoTT Require Import Basics Types HFiber Truncations.Core
-  Modalities.Modality Universes.HProp.
-From Quince.Hierarchy Require Import Smallness ConditionallyConstant.
-From Quince.SyntheticHomotopy Require Import TypeFamKanExt InjectiveTypes.
+From HoTT Require Import Basics Types HFiber Truncations.Core.
+From Quince.Hierarchy Require Import ConditionallyConstant.
+From Quince.SyntheticHomotopy Require Import InjectiveTypes.
 
 (** * 1. Algebraic flabbiness and resizing constructions *)
 (** If [D : Type@{u}] is algebraically [u],[su]-injective, then it is algebraically [u],[u]-injective. *)

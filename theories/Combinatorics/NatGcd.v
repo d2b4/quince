@@ -19,9 +19,8 @@
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
-From HoTT Require Import Basics Types Spaces.Nat.Core.
-From Quince.Combinatorics Require Import NatDivides NatDivMod NatDivModLaws
-  NatDivModCancel.
+From HoTT Require Import Basics Spaces.Nat.Core.
+From Quince.Combinatorics Require Import NatDivides NatDivMod NatDivModLaws.
 
 Local Set Universe Minimization ToSet.
 

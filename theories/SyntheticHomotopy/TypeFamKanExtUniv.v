@@ -21,7 +21,7 @@
     License: BSD 2-clause; adapted from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
-From HoTT Require Import Basics Types HFiber.
+From HoTT Require Import Basics Types.
 From Quince.SyntheticHomotopy Require Import TypeFamKanExt.
 
 (** * 1. Universal properties *)

@@ -22,9 +22,8 @@
     License: BSD 2-clause; adapted from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
-From HoTT Require Import Basics Types Colimits.Pushout Pointed.Core.
+From HoTT Require Import Basics Colimits.Pushout Pointed.Core.
 From Quince.Hierarchy Require Import Suspension.
-From Quince.SyntheticHomotopy Require Import SuspensionFunctor.
 From Quince.SyntheticHomotopy Require Import Wedge.
 
 Local Open Scope pointed_scope.

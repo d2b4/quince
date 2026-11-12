@@ -20,7 +20,7 @@
     License: BSD 2-clause; adapted from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
-From HoTT Require Import Basics Types Truncations.Core Pointed.Core.
+From HoTT Require Import Basics Truncations.Core Pointed.Core.
 From Quince.SyntheticHomotopy Require Import Cover.
 
 Local Open Scope pointed_scope.

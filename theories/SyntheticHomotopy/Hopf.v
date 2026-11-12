@@ -47,7 +47,7 @@ From HoTT Require Import Colimits.Pushout.
 From HoTT Require Import Truncations.Core Truncations.Connectedness Truncations.SeparatedTrunc.
 From HoTT Require Import Modalities.Descent.
 From Quince.Hierarchy Require Import Suspension.
-From Quince.SyntheticHomotopy Require Import SuspensionFunctor ConnectingMap.
+From Quince.SyntheticHomotopy Require Import ConnectingMap.
 From Quince.Hierarchy Require Import PointedTrunc.
 From Quince.Hierarchy Require Import Operations Notations.
 From Quince.SyntheticHomotopy Require Import HSpace HSpaceHomotopy PointedSusp JoinCore.

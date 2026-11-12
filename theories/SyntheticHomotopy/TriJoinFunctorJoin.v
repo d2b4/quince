@@ -20,8 +20,8 @@
     License: BSD 2-clause; adapted from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
-From HoTT Require Import Basics Types.
-From Quince.Categories Require Import WildCore WildZeroGpd WildNatEquiv.
+From HoTT Require Import Basics.
+From Quince.Categories Require Import WildZeroGpd WildNatEquiv.
 From Quince.SyntheticHomotopy Require Import JoinCore JoinRecData JoinPaths
   JoinFunctor TriJoinInd TriJoinRec TriJoinRecPath TriJoinRecNat
   TriJoinFunctor.

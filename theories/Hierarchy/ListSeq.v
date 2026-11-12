@@ -17,10 +17,10 @@
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
 From HoTT Require Import Basics.Overture Basics.Tactics Basics.PathGroupoids
-  Basics.Trunc Basics.Equivalences Basics.Decidable Basics.Iff.
-From HoTT Require Import Types.Paths Types.Unit Types.Prod Types.Sigma Types.Sum
+  Basics.Trunc Basics.Equivalences Basics.Decidable.
+From HoTT Require Import Types.Paths Types.Sigma Types.Sum
   Types.Empty Types.Option Spaces.Nat.Core.
-From Quince.Hierarchy Require Import List ListLength ListReverse ListNth ListRemove.
+From Quince.Hierarchy Require Import List ListLength ListReverse ListNth.
 
 Local Set Universe Minimization ToSet.
 Local Set Polymorphic Inductive Cumulativity.

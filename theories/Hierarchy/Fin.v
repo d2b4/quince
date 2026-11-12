@@ -22,7 +22,7 @@
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
-From HoTT Require Import Basics Types Universes.HSet Spaces.Nat.Core.
+From HoTT Require Import Basics Types Universes.HSet.
 
 (** Upstream's setting: with [simple_induction] in place of [induction],
     no declaration of this file has a universe variable. *)

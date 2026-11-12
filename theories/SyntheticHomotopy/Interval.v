@@ -24,7 +24,6 @@
 
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import Suspension.
-From Quince.SyntheticHomotopy Require Import SuspensionFunctor.
 
 Local Open Scope path_scope.
 

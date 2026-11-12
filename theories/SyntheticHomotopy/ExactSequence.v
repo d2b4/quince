@@ -27,10 +27,9 @@
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
-From HoTT Require Import Basics Types HFiber Pointed.Core Pointed.pEquiv
-  Modalities.ReflectiveSubuniverse Modalities.Modality Truncations.Core
-  Truncations.Connectedness.
-From Quince.Hierarchy Require Import PointedFiber PointedMap.
+From HoTT Require Import Basics Types HFiber Pointed.Core
+  Modalities.Modality Truncations.Core.
+From Quince.Hierarchy Require Import PointedFiber.
 From Quince.SyntheticHomotopy Require Import ExactComplex IdentityModality.
 
 Local Open Scope pointed_scope.

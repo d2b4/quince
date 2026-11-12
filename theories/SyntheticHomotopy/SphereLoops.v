@@ -23,7 +23,7 @@
 
 From HoTT Require Import Basics Types Pointed.Core Pointed.Loops Pointed.pEquiv.
 From Quince.Hierarchy Require Import Suspension.
-From Quince.SyntheticHomotopy Require Import Spheres PointedSusp LoopSuspAdjoint
+From Quince.SyntheticHomotopy Require Import Spheres LoopSuspAdjoint
   PointedFiberLoops.
 
 Local Open Scope pointed_scope.

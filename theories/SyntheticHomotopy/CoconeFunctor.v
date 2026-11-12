@@ -15,7 +15,7 @@
     License: BSD 2-clause; adapted from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
-From HoTT Require Import Basics Types Diagrams.CommutativeSquares.
+From HoTT Require Import Basics Types.
 From Quince.Combinatorics Require Import Graph.
 From Quince.SyntheticHomotopy Require Import Diagram DiagramEquiv Cocone.
 

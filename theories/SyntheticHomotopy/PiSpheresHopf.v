@@ -41,11 +41,11 @@ From HoTT Require Import Spaces.Nat.Core.
 From Quince.SyntheticHomotopy Require Import Spheres.
 From HoTT Require Import Universes.HSet.
 From Quince.Hierarchy Require Import Suspension.
-From Quince.SyntheticHomotopy Require Import SuspensionFunctor FiberSequence.
+From Quince.SyntheticHomotopy Require Import FiberSequence.
 From Quince.Hierarchy Require Import Monoid AlgebraStructures.
 From Quince.Algebra Require Import GroupHom SubgroupFactor KernelImage GroupExact.
-From Quince.SyntheticHomotopy Require Import HSpace HSpaceS1 PointedSusp LoopsFunctor Pi1
-  HomotopyGroup HomotopyGroupConnMap PiSpheres Hopf JoinCore JoinSusp HomotopyLES
+From Quince.SyntheticHomotopy Require Import HSpace HSpaceS1 PointedSusp LoopsFunctor
+  HomotopyGroup HomotopyGroupConnMap PiSpheres Hopf JoinCore JoinSusp
   HomotopyLESGroups EMSpace.
 
 Local Open Scope pointed_scope.

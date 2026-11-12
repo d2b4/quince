@@ -22,8 +22,7 @@
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
 From HoTT Require Import Basics Types Colimits.Pushout Pointed.Core
-  Truncations.Core Truncations.Connectedness Extensions
-  Modalities.ReflectiveSubuniverse.
+  Truncations.Core Truncations.Connectedness Extensions.
 From Quince.SyntheticHomotopy Require Import Wedge.
 
 Local Open Scope pointed_scope.

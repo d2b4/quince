@@ -21,7 +21,7 @@
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
-From HoTT Require Import Basics Types Truncations.Core.
+From HoTT Require Import Basics Types.
 From HoTT Require Import Pointed.Core Pointed.Loops Pointed.pEquiv.
 From Quince.Hierarchy Require Import PointedTrunc.
 From Quince.SyntheticHomotopy Require Import PointedTruncLoops.

@@ -32,7 +32,7 @@ From HoTT Require Import Colimits.Pushout Colimits.SpanPushout Limits.Pullback.
 From HoTT Require Import Truncations.Core Truncations.Connectedness.
 From Quince.Hierarchy Require Import Suspension.
 From Quince.SyntheticHomotopy Require Import SuspensionFunctor.
-From Quince.SyntheticHomotopy Require Import JoinCore JoinTrunc BlakersMasseyGBM.
+From Quince.SyntheticHomotopy Require Import JoinTrunc BlakersMasseyGBM.
 
 (** * 1. The classical Blakers–Massey theorem *)
 

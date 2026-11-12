@@ -25,7 +25,7 @@
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
 From HoTT Require Import Basics Types Colimits.Pushout Pointed.Core.
-From Quince.Categories Require Import Category WildCore WildProducts
+From Quince.Categories Require Import WildProducts
   WildCoproducts WildPType WildPTypeEquiv.
 
 Local Open Scope pointed_scope.

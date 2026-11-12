@@ -20,7 +20,7 @@
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
 From HoTT Require Import Basics.
-From Quince.Numbers Require Import Pos PosOps PosNumerals PosLaws BinInt
+From Quince.Numbers Require Import Pos PosOps PosLaws BinInt
   BinIntOps BinIntLaws.
 
 Local Set Universe Minimization ToSet.

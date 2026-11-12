@@ -35,7 +35,7 @@ From HoTT Require Import Basics Types Cubical.DPath Extensions.
 From Quince.Hierarchy Require Import Suspension.
 From Quince.SyntheticHomotopy Require Import SuspensionFunctor SuspensionUnivProp
   SuspensionUnivPropNat.
-From Quince.Categories Require Import Category WildCore WildPaths WildPiSigma
+From Quince.Categories Require Import WildPaths WildPiSigma
   WildEquivGpd.
 
 Local Open Scope path_scope.

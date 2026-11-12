@@ -26,8 +26,7 @@
     License: BSD 2-clause; adapted from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
-From HoTT Require Import Basics Types Modalities.ReflectiveSubuniverse
-  Truncations.Core.
+From HoTT Require Import Basics Types Modalities.ReflectiveSubuniverse.
 From Quince.SyntheticHomotopy Require Import InjectiveTypes AlgebraicFlabby.
 
 (** * 1. Sigma types over an algebraically flabby type *)

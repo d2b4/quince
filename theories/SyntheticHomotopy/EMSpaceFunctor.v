@@ -31,14 +31,13 @@
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
 From HoTT Require Import Basics Types.
-From HoTT Require Import Pointed.Core Pointed.pEquiv.
-From HoTT Require Import Truncations.Core Modalities.ReflectiveSubuniverse.
-From Quince.Hierarchy Require Import Suspension.
+From HoTT Require Import Pointed.Core.
+From HoTT Require Import Modalities.ReflectiveSubuniverse.
 From Quince.SyntheticHomotopy Require Import SuspensionFunctor.
 From Quince.Hierarchy Require Import PointedTrunc.
-From Quince.Hierarchy Require Import Monoid AlgebraStructures.
+From Quince.Hierarchy Require Import AlgebraStructures.
 From Quince.Algebra Require Import GroupHom SubgroupFactor.
-From Quince.SyntheticHomotopy Require Import ClassifyingSpace ClassifyingSpaceFunctor
+From Quince.SyntheticHomotopy Require Import ClassifyingSpaceFunctor
   ClassifyingSpaceHom PointedSusp EMSpace.
 
 Local Open Scope pointed_scope.

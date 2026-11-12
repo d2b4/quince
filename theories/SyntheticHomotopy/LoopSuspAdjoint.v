@@ -29,7 +29,6 @@
 From HoTT Require Import Basics Types.
 From HoTT Require Import Pointed.Core Pointed.Loops Pointed.pEquiv.
 From Quince.Hierarchy Require Import Suspension.
-From Quince.SyntheticHomotopy Require Import SuspensionFunctor.
 
 From Quince.SyntheticHomotopy Require Import LoopsFunctor PointedSusp.
 

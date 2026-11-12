@@ -22,7 +22,6 @@
 
 From HoTT Require Import Basics Types.
 From HoTT Require Import Universes.TruncType Universes.HProp.
-From HoTT Require Import Truncations.Core Modalities.ReflectiveSubuniverse.
 
 Local Open Scope path_scope.
 

@@ -29,8 +29,6 @@
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Combinatorics Require Import Graph.
-From Quince.Categories Require Import Chain.
 From Quince.SyntheticHomotopy Require Import Diagram DiagramEquiv Cocone
   DiagramShapes Colimit SequentialColimit SequentialShift.
 

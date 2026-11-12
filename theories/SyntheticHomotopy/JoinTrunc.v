@@ -21,7 +21,7 @@
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
 From HoTT Require Import Basics Types Colimits.Pushout Truncations.Core
-  Truncations.Connectedness Homotopy.NullHomotopy Extensions.
+  Truncations.Connectedness Homotopy.NullHomotopy.
 From Quince.SyntheticHomotopy Require Import JoinCore JoinPaths JoinSym.
 
 Local Open Scope path_scope.

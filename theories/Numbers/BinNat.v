@@ -25,7 +25,7 @@
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
-From HoTT Require Import Basics Types Spaces.Nat.Core.
+From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import Operations Notations.
 From Quince.Combinatorics Require Import NatDouble.
 From Quince.Numbers Require Import Nat.

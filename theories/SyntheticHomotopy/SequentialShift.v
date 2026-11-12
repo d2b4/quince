@@ -18,8 +18,6 @@
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
-From Quince.Combinatorics Require Import Graph.
-From Quince.Categories Require Import Chain.
 From Quince.SyntheticHomotopy Require Import Diagram DiagramEquiv Cocone
   DiagramShapes Colimit ColimitFunctor SequentialColimit.
 

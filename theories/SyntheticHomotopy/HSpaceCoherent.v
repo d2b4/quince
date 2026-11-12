@@ -21,9 +21,8 @@
     License: BSD 2-clause; adapted from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
-From HoTT Require Import Basics Types Pointed.Core Pointed.Loops
-  Pointed.pEquiv.
-From Quince.Hierarchy Require Import Operations Notations.
+From HoTT Require Import Basics Pointed.Core Pointed.Loops.
+From Quince.Hierarchy Require Import Operations.
 From Quince.SyntheticHomotopy Require Import HSpace HSpaceHomotopy.
 
 Local Open Scope pointed_scope.

@@ -21,7 +21,7 @@
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
 From HoTT Require Import Basics Types Universes.HSet Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Fin FinNat FinInduction.
+From Quince.Hierarchy Require Import Fin FinInduction.
 
 Local Open Scope nat_scope.
 

@@ -27,11 +27,11 @@
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
-From Quince.Categories Require Import Category WildCore WildStrong
-  WildUniverse WildEquiv WildEquivInstances WildNatTrans WildFunctorCat
-  WildBifunctor WildMonoidal.
+From Quince.Categories Require Import WildStrong
+  WildUniverse WildEquivInstances WildNatTrans
+  WildMonoidal.
 From Quince.SyntheticHomotopy Require Import JoinCore JoinFunctor JoinSym
-  JoinEmpty TriJoinInd TriJoinRec TriJoinRecPath TriJoinRecNat
+  JoinEmpty TriJoinInd TriJoinRecPath TriJoinRecNat
   TriJoinFunctor TriJoinFunctorJoin JoinTwist.
 
 Local Open Scope path_scope.

@@ -16,7 +16,7 @@
     License: BSD 2-clause; adapted from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
-From HoTT Require Import Basics Types HProp.
+From HoTT Require Import Basics Types.
 From Quince.SyntheticHomotopy Require Import ImpredNatGraph ImpredNat.
 
 Local Open Scope path_scope.

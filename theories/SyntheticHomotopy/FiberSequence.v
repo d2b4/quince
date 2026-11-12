@@ -30,9 +30,9 @@
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
 From HoTT Require Import Basics Types HFiber Pointed.Core Pointed.Loops Pointed.pEquiv
-  Modalities.ReflectiveSubuniverse Modalities.Modality Modalities.Descent
+  Modalities.Descent
   Truncations.Core Truncations.Connectedness Truncations.SeparatedTrunc.
-From Quince.Hierarchy Require Import PointedFiber PointedMap PointedTrunc.
+From Quince.Hierarchy Require Import PointedFiber PointedTrunc.
 From Quince.SyntheticHomotopy Require Import LoopsFunctor PointedFiberLoops ExactComplex
   ExactSequence IdentityModality.
 

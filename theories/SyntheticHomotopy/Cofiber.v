@@ -31,7 +31,7 @@
     License: MIT; adapted from agda-unimath, whose notice is kept
     verbatim in docs/sources/licenses/agda-unimath.md. *)
 
-From HoTT Require Import Basics Types Pointed.Core Colimits.Pushout Homotopy.NullHomotopy.
+From HoTT Require Import Basics Types Colimits.Pushout Homotopy.NullHomotopy.
 
 (** * 1. The cofiber, its points and its glue *)
 

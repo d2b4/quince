@@ -23,7 +23,7 @@
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
 From HoTT Require Import Basics Types HFiber Truncations.Core
-  Modalities.ReflectiveSubuniverse Modalities.Modality.
+  Modalities.Modality.
 From Quince.SyntheticHomotopy Require Import TypeFamKanExt.
 
 (** * 1. The left Kan extension *)

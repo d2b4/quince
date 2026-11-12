@@ -20,7 +20,7 @@
     License: BSD 2-clause; adapted from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
-From HoTT Require Import Basics Types.
+From HoTT Require Import Basics.
 From Quince.SyntheticHomotopy Require Import Retract PreIdempotent.
 
 Local Open Scope path_scope.

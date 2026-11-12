@@ -15,7 +15,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics.
-From Quince.Hierarchy Require Import Operations Notations Monoid Ring.
+From Quince.Hierarchy Require Import Operations Notations Ring.
 From Quince.Numbers Require Import Pos PosNumerals BinInt BinIntOps
   BinIntLaws BinIntAssoc.
 

@@ -28,7 +28,7 @@
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
 From HoTT Require Import Basics Types Colimits.Pushout Pointed.Core.
-From Quince.Categories Require Import Category WildCore WildBinCoproducts
+From Quince.Categories Require Import WildBinCoproducts
   WildPType.
 
 

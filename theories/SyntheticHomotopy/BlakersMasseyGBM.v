@@ -34,9 +34,9 @@
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
-From HoTT Require Import Basics Types HFiber.
+From HoTT Require Import Basics Types.
 From HoTT Require Import Colimits.Pushout Colimits.SpanPushout.
-From HoTT Require Import Truncations.Core Truncations.Connectedness.
+From HoTT Require Import Truncations.Core.
 From HoTT Require Import Modalities.ReflectiveSubuniverse.
 From Quince.SyntheticHomotopy Require Import JoinCore.
 

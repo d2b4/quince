@@ -23,7 +23,7 @@
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
 From HoTT Require Import Basics Types Pointed.Core Pointed.pEquiv.
-From HoTT Require Import Truncations.Core Truncations.Connectedness.
+From HoTT Require Import Truncations.Core.
 From HoTT Require Import Modalities.ReflectiveSubuniverse Homotopy.ExactSequence.
 From Quince.Hierarchy Require Import PointedFiber ObjectClassifier BAut.
 

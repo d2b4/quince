@@ -441,7 +441,12 @@ maintain status columns. Pitfalls met while proving are in
   alone let 18 removals through that changed which instance a statement used
   (pitfall of this date in `instances-missing.md`). About 1 s a compile; the
   whole of `MDP/` took under an hour. A review that finds this elsewhere can
-  size its fix by directory.
+  size its fix by directory. Section 32's files are done too (S32-3, batch
+  128): of the 264 removals that compiled, 3 changed a transparent
+  definition's body (`BlakersMassey` without `SuspensionFunctor`,
+  `TorusHomotopy` without `Monoid`, `PropTruncColimit` without `Types`) and
+  stayed. `Print` of `TorusCircles`' definitions under `Set Printing All`
+  together exceeded a 2 GB cap; one `Print` per compile fits.
 - 2026-11-12: `python3 scripts/verify.py` took about 500 s twice in batches
   122-123, after each file it builds had already been built one at a time
   with `dune build theories/Numbers/<File>.vo`; the only other edits were to

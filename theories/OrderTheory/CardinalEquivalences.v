@@ -26,7 +26,7 @@
     docs/sources/licenses/Coq-HoTT.md. *)
 
 From HoTT Require Import Basics Types Universes.TruncType Truncations.Core
-  ExcludedMiddle Spaces.Nat.Core.
+  ExcludedMiddle.
 From Quince.Hierarchy Require Import UniqueChoice.
 From Quince.OrderTheory Require Import Injection.
 

@@ -19,10 +19,10 @@
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
 From HoTT Require Import Basics Types.
-From HoTT Require Import HFiber Limits.Pullback Factorization Truncations.Core.
+From HoTT Require Import HFiber Limits.Pullback.
 From HoTT Require Import Modalities.Modality Modalities.Accessible
   Modalities.Localization Modalities.Descent.
-From Quince.SyntheticHomotopy Require Import SeparatedTypes SeparatedReflection.
+From Quince.SyntheticHomotopy Require Import SeparatedTypes.
 
 Local Open Scope path_scope.
 Local Open Scope subuniverse_scope.

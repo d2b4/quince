@@ -23,8 +23,8 @@
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
 From HoTT Require Import Basics Types.
-From HoTT Require Import Extensions Limits.Pullback.
-From HoTT Require Import Modalities.Modality Modalities.Accessible.
+From HoTT Require Import Limits.Pullback.
+From HoTT Require Import Modalities.Modality.
 From Quince.SyntheticHomotopy Require Import LexModality.
 
 Local Open Scope path_scope.

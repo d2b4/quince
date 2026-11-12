@@ -29,11 +29,11 @@
     License: BSD 2-clause; adapted from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
-From HoTT Require Import Basics Types Pointed.Core Cubical.DPath
+From HoTT Require Import Basics Types Cubical.DPath
   Cubical.PathSquare.
 From Quince.Hierarchy Require Import Suspension.
-From Quince.SyntheticHomotopy Require Import SuspensionFunctor Spheres.
-From Quince.Hierarchy Require Import Operations Notations.
+From Quince.SyntheticHomotopy Require Import Spheres.
+From Quince.Hierarchy Require Import Operations.
 From Quince.SyntheticHomotopy Require Import HSpace HSpaceCoherent.
 
 Local Open Scope pointed_scope.

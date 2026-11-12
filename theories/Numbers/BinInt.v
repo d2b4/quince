@@ -24,7 +24,7 @@
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
 From HoTT Require Import Basics.
-From Quince.Numbers Require Import Pos PosOps PosNumerals.
+From Quince.Numbers Require Import Pos PosNumerals.
 
 Local Set Universe Minimization ToSet.
 

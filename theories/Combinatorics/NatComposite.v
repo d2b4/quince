@@ -23,7 +23,7 @@
 From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Hierarchy Require Import List ListTheory.
 From Quince.Combinatorics Require Import NatDivides NatDivMod NatDivModLaws
-  NatDivModCancel NatGcd NatBezoutLcm NatPrime.
+  NatPrime.
 
 Local Set Universe Minimization ToSet.
 

@@ -40,7 +40,7 @@
     License: BSD 2-clause; adapted from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
-From HoTT Require Import Basics Types Cubical.DPath.
+From HoTT Require Import Basics Cubical.DPath.
 From Quince.Hierarchy Require Import Suspension.
 From Quince.SyntheticHomotopy Require Import SuspensionFunctor SuspensionUnivProp.
 From Quince.Categories Require Import Category WildCore WildPaths WildPiSigma

@@ -23,7 +23,7 @@
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
 From HoTT Require Import Basics Types.
-From Quince.SyntheticHomotopy Require Import TriJoinInd TriJoinRec.
+From Quince.SyntheticHomotopy Require Import TriJoinRec.
 
 Local Open Scope path_scope.
 

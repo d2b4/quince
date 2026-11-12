@@ -23,7 +23,7 @@
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import BAut.
 From Quince.SyntheticHomotopy Require Import Retract PreIdempotent
-  QuasiIdempotent CoherentIdempotent BAutBool BAutBoolAut.
+  QuasiIdempotent CoherentIdempotent BAutBoolAut.
 
 Local Open Scope path_scope.
 

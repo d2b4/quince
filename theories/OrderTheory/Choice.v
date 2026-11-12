@@ -22,10 +22,10 @@
     License: BSD 2-clause (Coq-HoTT); the notice is kept verbatim in
     docs/sources/licenses/Coq-HoTT.md. *)
 
-From HoTT Require Import Basics Types Universes.TruncType Truncations.Core
+From HoTT Require Import Basics Types Truncations.Core
   ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders UniqueChoice.
-From Quince.OrderTheory Require Import Injection WellFounded Ordinal
+From Quince.OrderTheory Require Import Injection Ordinal
   OrdinalTrichotomy.
 Local Open Scope hierarchy_scope.
 

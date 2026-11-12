@@ -29,7 +29,7 @@
     License: BSD 2-clause; adapted from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
-From HoTT Require Import Basics Types Pointed.Core Pointed.pEquiv.
+From HoTT Require Import Basics Types Pointed.Core.
 From Quince.Hierarchy Require Import Operations Notations.
 From Quince.SyntheticHomotopy Require Import HSpace HSpaceCoherent.
 

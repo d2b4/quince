@@ -25,7 +25,7 @@
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
-From HoTT Require Import Basics Types Spaces.Int.
+From HoTT Require Import Basics Spaces.Int.
 From Quince.Hierarchy Require Import Operations Notations Monoid AlgebraStructures.
 From Quince.Numbers Require Import Int.
 From Quince.Algebra Require Import GroupHom FreeGroupWords FreeGroup IntPower.

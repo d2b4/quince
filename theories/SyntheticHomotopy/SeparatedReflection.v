@@ -22,8 +22,8 @@
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
 From HoTT Require Import Basics Types.
-From HoTT Require Import HFiber Extensions Factorization.
-From HoTT Require Import Modalities.Modality Modalities.Descent.
+From HoTT Require Import Extensions Factorization.
+From HoTT Require Import Modalities.Modality.
 From HoTT Require Import Truncations.Core.
 From Quince.SyntheticHomotopy Require Import SeparatedTypes.
 

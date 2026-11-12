@@ -31,7 +31,7 @@
     docs/sources/licenses/Coq-HoTT.md. *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
-From Quince.Hierarchy Require Import List ListTheory NatSeq.
+From Quince.Hierarchy Require Import ListTheory NatSeq.
 
 Local Open Scope nat_scope.
 

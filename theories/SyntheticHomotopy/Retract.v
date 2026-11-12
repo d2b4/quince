@@ -20,7 +20,7 @@
     License: BSD 2-clause; adapted from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
-From HoTT Require Import Basics Types HFiber Homotopy.IdentitySystems.
+From HoTT Require Import Basics Types Homotopy.IdentitySystems.
 
 Local Open Scope path_scope.
 Local Set Universe Minimization ToSet.

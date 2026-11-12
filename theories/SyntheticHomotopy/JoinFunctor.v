@@ -23,7 +23,7 @@
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Categories Require Import Category WildCore WildStrong
+From Quince.Categories Require Import WildCore WildStrong
   WildUniverse WildProd WildBifunctor.
 From Quince.SyntheticHomotopy Require Import JoinCore JoinRecData JoinPaths.
 

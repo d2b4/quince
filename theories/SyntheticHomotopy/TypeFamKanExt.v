@@ -27,8 +27,7 @@
     License: BSD 2-clause; adapted from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
-From HoTT Require Import Basics Types HFiber Truncations.Core
-  Modalities.ReflectiveSubuniverse Modalities.Modality.
+From HoTT Require Import Basics Types Truncations.Core.
 
 (** * 1. The two extensions, and extension along embeddings *)
 

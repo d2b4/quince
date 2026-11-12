@@ -36,7 +36,7 @@
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
 From HoTT Require Import Basics Types Colimits.Coeq Cubical.DPath.
-From Quince.Categories Require Import Category WildCore WildPaths WildPiSigma
+From Quince.Categories Require Import WildCore WildPaths WildPiSigma
   WildDisplayed WildDisplayedTotal WildFunctorCat WildEquiv WildEquivGpd
   WildZeroGpd.
 

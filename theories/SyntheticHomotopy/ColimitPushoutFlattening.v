@@ -19,7 +19,6 @@
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Combinatorics Require Import Graph.
 From Quince.SyntheticHomotopy Require Import Diagram DDiagram Cocone DiagramShapes
   Colimit ColimitPushout ColimitFlatteningFamily ColimitFlattening.
 

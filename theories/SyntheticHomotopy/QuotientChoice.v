@@ -21,7 +21,7 @@
     License: BSD 2-clause; adapted from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
-From HoTT Require Import Basics Types Universes.HSet Truncations.Core
+From HoTT Require Import Basics Types Truncations.Core
   Colimits.Quotient.
 From Quince.Hierarchy Require Import Projective.
 

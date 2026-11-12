@@ -25,8 +25,8 @@
 
 From HoTT Require Import Basics Types.
 From HoTT Require Import Extensions Limits.Pullback.
-From HoTT Require Import Modalities.Modality Modalities.Accessible.
-From Quince.SyntheticHomotopy Require Import Nullification LexModality
+From HoTT Require Import Modalities.Modality.
+From Quince.SyntheticHomotopy Require Import Nullification
   OpenModality ClosedModality FractureTheorem.
 
 Local Open Scope path_scope.

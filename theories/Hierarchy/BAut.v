@@ -23,7 +23,7 @@
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
-From HoTT Require Import Basics Types Pointed.Core.
+From HoTT Require Import Basics Types.
 From HoTT Require Import Truncations.Core Truncations.Connectedness.
 
 Local Open Scope type_scope.

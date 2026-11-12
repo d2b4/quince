@@ -30,9 +30,8 @@
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
 From HoTT Require Import Basics Types HFiber Limits.Pullback.
-From HoTT Require Import Pointed.Core Pointed.pEquiv.
+From HoTT Require Import Pointed.Core.
 From HoTT Require Import Truncations.Core Truncations.Connectedness.
-From HoTT Require Import Modalities.ReflectiveSubuniverse.
 From Quince.Hierarchy Require Import PointedFiber.
 
 Local Open Scope pointed_scope.

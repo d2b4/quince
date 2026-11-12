@@ -37,7 +37,7 @@
 
 From HoTT Require Import Basics Types Colimits.Coeq Cubical.DPath Cubical.DPathSquare.
 From Quince.Categories Require Import Category WildCore WildPaths WildPiSigma
-  WildDisplayed WildDisplayedTotal WildNatTrans.
+  WildDisplayedTotal WildNatTrans.
 From Quince.SyntheticHomotopy Require Import CoeqUnivProp.
 
 Local Open Scope path_scope.
