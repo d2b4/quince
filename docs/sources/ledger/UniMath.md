@@ -30,9 +30,9 @@
 | UniMath.Combinatorics.BoundedSearch | `theories/Combinatorics/BoundedSearch.v` | 124 | adapted (minimality truncated, no Funext; Coq-HoTT has its own port, HoTT.Misc.BoundedSearch) |
 | UniMath.OrderTheory.DCPOs.Core.Basics | `theories/OrderTheory/DCPOs.v` | 413 | reproved [13] |
 | UniMath.OrderTheory.DCPOs.Core.Basics (upper and least upper bounds, `eq_lub`) | `theories/OrderTheory/LeastUpperBounds.v` | 413 | reproved (split from `DCPOs.v` on 2026-10-22, known defect S3-5; the type of lubs is a record, not a sigma type) |
-| UniMath.OrderTheory.DCPOs.Core.DirectedSets | `theories/OrderTheory/DirectedSets.v` | 310 | reproved (directed sets are a record, not a sigma type) |
+| UniMath.OrderTheory.DCPOs.Core.DirectedSets | `theories/OrderTheory/DirectedSets.v` | 310 | reproved (directed sets are a record, not a sigma type; constant family indexed by `Unit` only; `nat_directed_set_monotone` not ported) |
 | UniMath.OrderTheory.DCPOs.Core.WayBelow | `theories/OrderTheory/WayBelow.v` | 194 | mechanical |
-| UniMath.OrderTheory.Lattice.CompleteHeyting (the derived top, bottom and lub) | `theories/Hierarchy/CompleteLattice.v` | 756 | reproved [14] |
+| UniMath.OrderTheory.Lattice.CompleteHeyting (sections 1, 3 and 4: the lub and the glb, no exponential; top and bottom derived here) | `theories/Hierarchy/CompleteLattice.v` | 756 | reproved [14] |
 | UniMath.OrderTheory.Lattice.Lattice (lattice axioms) | `theories/Hierarchy/Lattice.v` | 1612 | reproved [15] |
 | UniMath.OrderTheory.Lattice.Lattice (the `Lle` sections) | `theories/Hierarchy/LatticeOrder.v` | 1612 | reproved (the order is a low-priority `Le` instance and an `IsPartialOrder`) |
 | UniMath.OrderTheory.Lattice.Bounded | `theories/Hierarchy/BoundedLattice.v` | 55 | reproved (`IsBoundedLattice` class; Bool instance added) |
@@ -41,13 +41,13 @@
 | UniMath.OrderTheory.Lattice.Distributive | `theories/Hierarchy/DistributiveLattice.v` | 109 | reproved (`IsDistributiveLattice` class; dual laws proved directly; duality as a named instance) |
 | UniMath.OrderTheory.Lattice.Boolean | `theories/Hierarchy/BooleanAlgebra.v` | 83 | reproved [16] |
 | UniMath.OrderTheory.Preorders | `theories/OrderTheory/Preorders.v` | 132 | reproved (downward closed subtypes are a record, not a sigma type) |
-| UniMath.OrderTheory.DCPOs.Core.ScottContinuous (sections 1-3) | `theories/OrderTheory/ScottContinuous.v` | 619 | adapted (is_monotone defined here; structure-identity, Scott-topology and apartness sections not ported) |
+| UniMath.OrderTheory.DCPOs.Core.ScottContinuous (sections 1-3) | `theories/OrderTheory/ScottContinuous.v` | 619 | adapted (is_monotone defined here; structure-identity section not ported; sections 8 and 9 are in `ScottTopology.v` and `IntrinsicApartness.v`) |
 | UniMath.OrderTheory.DCPOs.Core.ScottContinuous (sections 5-7) | `theories/OrderTheory/ScottContinuousMaps.v` | 619 | adapted (record instead of sigma) |
 | UniMath.OrderTheory.DCPOs.Examples.Unit | `theories/OrderTheory/UnitDCPO.v` | 149 | mechanical |
 | UniMath.OrderTheory.DCPOs.Examples.Propositions | `theories/OrderTheory/HPropDCPO.v` | 82 | mechanical (under Univalence) |
 | UniMath.OrderTheory.DCPOs.Examples.SubDCPO | `theories/OrderTheory/SubDCPO.v` | 132 | adapted (reuses sub_rel from Preorders; section 3, the DCPO transported along an equivalence of carriers, is original) |
 | UniMath.OrderTheory.DCPOs.Examples.Fixpoints | `theories/OrderTheory/FixpointDCPO.v` | 60 | mechanical |
-| UniMath.OrderTheory.DCPOs.FixpointTheorems.LeastFixpoint (sections 1-2) | `theories/OrderTheory/LeastFixpoint.v` | 251 | mechanical (section 3 needs the unported exponentials of DCPOs) |
+| UniMath.OrderTheory.DCPOs.FixpointTheorems.LeastFixpoint (sections 1-2) | `theories/OrderTheory/LeastFixpoint.v` | 251 | mechanical (section 3 is in LeastFixpointMap.v) |
 | UniMath.OrderTheory.Lattice.Heyting (the exponential structure) | `theories/Hierarchy/Exponential.v` | 30 | adapted (`Exponential` record over `IsLattice`; uniqueness added) |
 | UniMath.OrderTheory.Lattice.Heyting (as a class) | `theories/Hierarchy/Heyting.v` | 30 | reproved (`IsHeytingAlgebra` class with derived `himp`; Bool and Boolean-algebra instances original; `heyting_join_elim`, `boolean_peirce_le` and `boolean_peirce` original, moved from `Logic/HeytingSemantics` on 2026-10-30) |
 | UniMath.OrderTheory.DCPOs.Examples.Discrete | `theories/OrderTheory/DiscreteDCPO.v` | 323 | adapted |
@@ -56,7 +56,7 @@
 | UniMath.OrderTheory.DCPOs.Examples.Products | `theories/OrderTheory/DepProductDCPO.v` | 252 | adapted [17] |
 | UniMath.OrderTheory.DCPOs.Core.FubiniTheorem | `theories/OrderTheory/Fubini.v` | 240 | reproved (swap for a pair of directed sets proved directly) |
 | UniMath.OrderTheory.DCPOs.Core.CoordinateContinuity | `theories/OrderTheory/CoordinateContinuity.v` | 93 | reproved (by antisymmetry, not through Fubini) |
-| UniMath.OrderTheory.DCPOs.Core.ScottTopology (sections 1-8) and ScottContinuous (section 8) | `theories/OrderTheory/ScottTopology.v` | 491 | adapted |
+| UniMath.OrderTheory.DCPOs.Core.ScottTopology (sections 1-8) and ScottContinuous (section 8) | `theories/OrderTheory/ScottTopology.v` | 491 | adapted (`isaset_scott_open_set` not stated; `path_scott_open` assumes univalence) |
 | UniMath.OrderTheory.DCPOs.Core.ScottTopology (section 9) | `theories/OrderTheory/ScottOpenSets.v` | 491 | mechanical |
 | UniMath.OrderTheory.DCPOs.Examples.Exponentials | `theories/OrderTheory/ExponentialDCPO.v` | 356 | adapted (constant-directed-set lemmas replaced by the cofinality lemma) |
 | UniMath.OrderTheory.DCPOs.Core.IntrinsicApartness and ScottContinuous (section 9) | `theories/OrderTheory/IntrinsicApartness.v` | 254 | mechanical |
@@ -73,7 +73,7 @@
 | UniMath.OrderTheory.DCPOs.Elements.Maximal (sections 1, 5-10) | `theories/OrderTheory/MaximalElements.v` | 467 | mechanical |
 | UniMath.OrderTheory.DCPOs.Examples.BinaryProducts (section 9) | `theories/OrderTheory/ProductScottOpen.v` | 939 | adapted (upward closure replaces rewriting with the constant supremum) |
 | UniMath.OrderTheory.DCPOs.Examples.BinaryProducts (section 10) | `theories/OrderTheory/ProductMaximal.v` | 939 | adapted (componentwise way-below needs no bases) |
-| UniMath.OrderTheory.Posets.PosetSum | `theories/OrderTheory/SumPreorder.v` | 225 | adapted (relations on preorders with antisymmetry separate, as DCPOs.v expects) |
+| UniMath.OrderTheory.Posets.PosetSum | `theories/OrderTheory/SumPreorder.v` | 225 | adapted (relations on preorders with antisymmetry separate, as DCPOs.v expects; no bundled orders or monotone maps) |
 | UniMath.OrderTheory.DCPOs.Examples.BinarySums (section 1) | `theories/OrderTheory/BinarySumDirected.v` | 755 | reproved (summand located through [is_inl]/[un_inl], the decision is a proposition) |
 | UniMath.OrderTheory.DCPOs.Examples.BinarySums (sections 2-4) | `theories/OrderTheory/BinarySumDCPO.v` | 755 | reproved (cofinality lemma replaces rewriting along suprema) |
 | UniMath.OrderTheory.DCPOs.Examples.Sums | `theories/OrderTheory/SumDCPO.v` | 442 | reproved (the common index is a proposition; fibres by transport; one transport lemma replaces the rewriting) |
@@ -135,7 +135,7 @@
 | UniMath.OrderTheory.Posets.Basics | `theories/OrderTheory/PartialOrder.v` | 203 | adapted (record on any type over `Hierarchy/Orders`'s `IsPartialOrder`, the laws one field; set-ness derived) |
 | UniMath.OrderTheory.Posets.MonotoneFunctions (sections 1-3) | `theories/OrderTheory/MonotoneMaps.v` | 355 | adapted (record; preorder structures shown to be propositions for the equality of orders) |
 | UniMath.OrderTheory.Posets.MonotoneFunctions (section 4) | `theories/OrderTheory/MonotoneMapOrder.v` | 355 | mechanical |
-| UniMath.OrderTheory.Posets.PointedPosets (sections 1-5) | `theories/OrderTheory/PointedPartialOrder.v` | 529 | adapted (records) |
+| UniMath.OrderTheory.Posets.PointedPosets (sections 1-5) | `theories/OrderTheory/PointedPartialOrder.v` | 529 | adapted (records; `transportf_bottom_element` not ported) |
 | UniMath.OrderTheory.Posets.PointedPosets (sections 6-8) | `theories/OrderTheory/PointedPartialOrderMaps.v` | 529 | mechanical |
 | UniMath.OrderTheory.Posets.LiftPoset | `theories/OrderTheory/LiftPartialOrder.v` | 169 | mechanical |
 | UniMath.OrderTheory.Posets.QuotientPoset (sections 1, 2, 4) | `theories/OrderTheory/QuotientPartialOrder.v` | 534 | reproved [54] |
@@ -218,12 +218,12 @@ Notes:
 10. (the neighbourhood filter over `Topology/Space`'s `neighborhood`; continuity at a point from continuity by preimages, the converse needing resizing; the characterisation by opens, sequences along `eventually` and the uniqueness of limits in Hausdorff spaces original, Bourbaki, *General Topology*, I.7 and I.8)
 11. (continuous maps as the record `ContinuousMap` over `Topology/Space`'s `IsContinuous`, equal when their functions are under Funext; homeomorphisms as a record of continuous maps both ways, original, Munkres, *Topology*, section 18)
 12. (no displayed categories: the precategory of the record `SetSpace`, topological spaces on sets, built directly onto Categories/Category's classes, with the faithful forgetful functor to `hset_precategory` stated on its own; isomorphisms are homeomorphisms, original)
-13. (the type of lubs is a record, not a sigma type; the DCPO record carries `Hierarchy/Orders`'s `IsPartialOrder`, its laws one field)
+13. (the DCPO record carries `Hierarchy/Orders`'s `IsPartialOrder`, its laws one field; least upper bounds, a record, are in `LeastUpperBounds.v`; upstream's DCPO structures on a set (`dcpo_struct`, `dcppo_struct`, their `isaset` lemmas), `isaprop_directed_complete_poset`, `const_lub` and `dcpo_lub_eq_pointwise` not ported)
 14. (`IsCompleteLattice` over `Meet`, `Join` and the operation class `Sup`, refining `IsLattice`; `inf` derived as the supremum of the lower bounds; `HProp` the example under Univalence)
 15. (partial: `IsMeetSemiLattice`, `IsJoinSemiLattice`, `IsLattice` classes in the shape of Coq-HoTT abstract_algebra; idempotence from absorption kept as a constructor; duality as a named instance)
 16. (`IsBooleanAlgebra` class, a proposition carrying the choice of complement; `compl` derived; double complement added; the aborted Heyting lemma is proved in Heyting.v)
 17. (cofinality lemma replaces pointwise lub rewriting; monotone maps are a record carrying the sub-DCPO structure through [equiv_dcpo])
-18. (restated: the basis data carries a small copy of way-below, after de Jong, because upstream's statement needs unchecked universes)
+18. (restated: the basis data carries a small copy of way-below, after de Jong's thesis, Definition 4.7.1 (ii), because upstream's statement needs unchecked universes)
 19. (way-below characterisation without bases via constant directed sets; continuity structure from the product of approximating families)
 20. (partial: operation classes `Hom`, `CatId`, `CatComp`, the property class `IsPreCategory` with hom-sets a field, the record `PreCategory`; the opposite, preorders, sets and the unit as examples)
 21. (partial: a record, `issig_nattrans` to the sigma type, `path_nattrans` under Funext, identity, vertical composition, whiskering)
@@ -322,7 +322,7 @@ instances live in the file of each class.
 71. (restated: the codomain functor the second projection of `Categories/Comma`'s arrow category rather than a displayed category; the cleaving takes chosen pullbacks as a function; both directions from the universal properties; 2026-10-21)
 72. (restated: the opposite of `Categories/Elements` over a presheaf and its projection, rather than a displayed category; every morphism cartesian, by one factorisation; 2026-10-21)
 73. (restated: over a functor rather than a displayed category, the functor into the arrow category unpacked into extension, projection and maps so that it lies over the fibration by definition, and its cartesian squares asked to be pullbacks; fullness after Jacobs (1999), Definition 10.4.2, p. 613, and the codomain example his identity comprehension category, p. 614, example (i), checked against the book (S17-3), added; 2026-10-21)
-74. (restated: the basis laws as the property class `IsAbstractBasis` over an explicit carrier and relation, an ideal as the record `IsBasisIdeal`; the preorder basis a named definition, not an instance)
+74. (restated: the basis laws as the property class `IsAbstractBasis` over an explicit carrier and relation, an ideal as the record `IsBasisIdeal`; the preorder basis a named definition, not an instance; section 4's `is_ideal_principal_ideal` is here as `isideal_principal_subset`)
 75. (no propositional resizing: an ideal is a predicate `B -> HProp`, one universe above `B`, and the completion the sub-DCPO of `subtype_pdcpo B`, as in de Jong's thesis, section 4.10; the basis carries the small relation `ideal_basis_wb`, equivalent to way-below by upstream's characterisation `way_below_ideal_iff`)
 76. (no quotient: subobjects are the monics into `c` with the factorisation order, a preorder whose equivalent elements have isomorphic domains (`sub_equiv_iso`, the opposite direction to `make_z_iso_in_Subobjectscategory`), not UniMath's set quotient `SubObj`, which needs set quotients and Funext for the functor; the order is the factorisation itself, a proposition because the target is monic, not its truncation; chosen pullbacks the record `PullbackOf`; meets by pullback, preservation of the top and meets, and inverse images in sets original, following Jacobs, *Categorical Logic and Type Theory* (1999), section 1.3 (p. 43), p. 184 and Examples 1.8.3 (iii) (p. 81), read as rendered pages; 2026-10-30)
 77. (Read at `5ed6c6b` on 2026-10-30.) the universal property is the kernel's `Contr`, dual to `Categories/Equalizer`, and the coequalizing equation is a field of `IsCoequalizer` rather than a separate argument; a regular epi merely coequalizes a pair, as upstream. The strong-epi property is given only as the unique diagonal of a square against a monic (`regular_epi_lift`, the centre of the proposition `SquareLift` once the epi is known), not as `is_strong_epi`. Original here: a surjection of sets coequalizes its kernel pair through `merely_rec_hset`, a regular epi of sets is surjective, and the pullback of one is one.

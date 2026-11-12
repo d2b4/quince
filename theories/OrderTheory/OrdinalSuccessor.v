@@ -5,8 +5,8 @@
     Re-proved from Coq-HoTT Sets.Ordinals (successor, lt_successor),
     which is above the kernel line of docs/standards/kernel.md;
     upstream's [PropResizing] is not assumed (see OrdinalOfOrdinals).
-    Statements follow HoTT Book section 10.3 (the successor before
-    theorem 10.3.20).
+    Statements follow HoTT Book lemma 10.3.21, whose proof builds the
+    successor.
 
     Contents:
     1. The successor

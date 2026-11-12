@@ -6,8 +6,9 @@
     foundation.  Upstream states the property for a dcpo_struct on an
     hSet; here the DCPO is the record of DCPOs.v, so the structure
     identity section (4) has no counterpart.  Sections 5 to 7 (bundled
-    maps) are in ScottContinuousMaps.v; sections 8 and 9 need the
-    Scott topology and apartness, which are not ported.
+    maps) are in ScottContinuousMaps.v; section 8 (preimages of Scott
+    opens) is in ScottTopology.v and section 9 (reflecting apartness)
+    in IntrinsicApartness.v.
 
     Contents:
     1. Monotone maps [is_monotone], the monotone maps of

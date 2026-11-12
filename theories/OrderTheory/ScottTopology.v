@@ -9,7 +9,10 @@
     foundation.  The preimage lemma is section 8 of upstream's
     ScottContinuous.  Intersections and unions are in ScottOpenSets.v.
     Subsets, their complements, preimages, top and bottom are those of
-    Hierarchy/Subsets.
+    Hierarchy/Subsets.  Upstream's [isaset_scott_open_set] and
+    [set_of_scott_open_set] are not stated, and [path_scott_open]
+    assumes univalence where upstream's [eq_scott_open_set] uses
+    propositional extensionality ([hPropUnivalence]).
 
     Contents:
     1. Lower and upper sets, Scott open and Scott closed predicates

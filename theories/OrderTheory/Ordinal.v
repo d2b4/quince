@@ -12,8 +12,10 @@
     Ordinal, irreflexive_ordinal_relation, Isomorphism and its
     groupoid laws, equiv_path_Ordinal, path_Ordinal), which is above
     the kernel line of docs/standards/kernel.md; the examples are
-    original. Statements follow HoTT Book definition 10.3.17 and lemma
-    10.3.10.
+    original. Statements follow HoTT Book definitions 10.3.9 and
+    10.3.17 and example 10.3.18 ([nat]); paths in [Ordinal] as order
+    isomorphisms are the univalence step of theorem 10.3.10, whose
+    conclusion, for ordinals only, is Simulation's [ishset_ordinal].
 
     Contents:
     1. Extensionality

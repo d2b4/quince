@@ -1,4 +1,4 @@
-(** Cardinals as in Chapter 10 of the HoTT Book: [Card] is the set
+(** Cardinals as in HoTT Book section 10.2: [Card] is the set
     truncation of the type of sets. Sums, products and exponentials of
     sets give the operations; with univalence the cardinals are a
     commutative semiring, exponentiation satisfies the laws of powers,
@@ -17,7 +17,9 @@
     the order is Hierarchy/Orders' [IsPreOrder]; upstream's sections
     "Cardinality comparisons" and "Infinity" are OrderTheory/Injection.
     The other proofs are upstream's, an algebraic law of cardinals
-    being an equivalence of sets.
+    being an equivalence of sets. Of the Book's section 10.2 this file
+    has definitions 10.2.1 to 10.2.7 and lemmas 10.2.4, 10.2.6 and
+    10.2.8; lemma 10.2.9 to corollary 10.2.13 are not here.
 
     Contents:
     1. Cardinals and their operations

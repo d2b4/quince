@@ -4,8 +4,9 @@
     these ideals.
 
     Translated from UniMath.OrderTheory.DCPOs.Examples.IdealCompletion
-    (Niels van der Weide), sections 1 to 3, into the Coq-HoTT
-    foundation.  Upstream's basis is a sigma type of a type, a relation
+    (Niels van der Weide), sections 1 to 3 and, from section 4,
+    [is_ideal_principal_ideal] (here [isideal_principal_subset]), into
+    the Coq-HoTT foundation.  Upstream's basis is a sigma type of a type, a relation
     and three laws; here the laws are the property class
     [IsAbstractBasis] over an explicit carrier and relation, and an
     ideal is the record [IsBasisIdeal] (standards: hierarchy.md).  A

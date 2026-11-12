@@ -1,6 +1,8 @@
 (** Discrete DCPOs: every set is a DCPO under equality, every map out
     of it is Scott-continuous, and the identity from the discrete DCPO
-    on a DCPO's carrier is the counit of the discrete adjunction.
+    on a DCPO's carrier is Scott-continuous.  Upstream calls this map
+    the counit of the discrete adjunction; the adjunction itself
+    (upstream's displayed-category files) is not ported.
 
     Translated from UniMath.OrderTheory.DCPOs.Examples.Discrete
     (Niels van der Weide), sections 1 to 4, into the Coq-HoTT

@@ -10,13 +10,15 @@
     basis elements way-below [x] is one universe above the index
     universe of the DCPO, because the way-below relation quantifies
     over directed sets, and upstream still takes its supremum.  Here,
-    following de Jong's thesis (Section 4.7), the basis data carries a
-    small relation [basis_wb] equivalent to way-below, so the below-sets
-    are small and have suprema.  For the same reason a continuity
-    structure yields a basis only together with a small copy of the
-    way-below relation [basis_from_continuous_struct].  Records replace
-    the upstream sigma types.  Sections 6 to 8 (maps via bases) are in
-    DCPOBasisMaps.v.
+    following de Jong's thesis (arXiv:2301.12405v8, Definition 4.7.1
+    (ii), p. 93), the basis data carries a small relation [basis_wb]
+    equivalent to way-below, so the below-sets are small and have
+    suprema.  For the same reason a continuity structure yields a basis
+    only together with a small copy of the way-below relation
+    [basis_from_continuous_struct].  Records replace the upstream sigma
+    types.  Sections 6 to 8 (maps via bases) are in DCPOBasisMaps.v.
+    Sections 3 to 5 prove the thesis's Lemmas 4.7.3, 4.7.4 and 4.7.6
+    to 4.7.8 (pp. 94-95); the rest of its Section 4.7 is not ported.
 
     Contents:
     1. Basis data and basis laws [dcpo_basis_data], [dcpo_basis]

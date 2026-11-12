@@ -13,7 +13,10 @@
     [PropResizing]; here the definition of [<] forces the relation of
     an ordinal into its carrier's universe (the inferred constraint on
     [Ordinal]'s universes), and nothing else is assumed. Statements
-    follow HoTT Book lemma 10.3.16 through theorem 10.3.20.
+    follow HoTT Book definition 10.3.19 ([A < B] stated as [A = ↓b] for
+    some [b]) and theorem 10.3.20;
+    [orderiso_initial_segment_self] is the isomorphism [A ≅ Ord/A] of
+    the second proof of lemma 10.3.21.
 
     Contents:
     1. The order on [Ordinal]; the bound of a segment

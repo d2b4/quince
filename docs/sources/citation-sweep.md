@@ -39,7 +39,9 @@ A row names the source's version and the locator read, and the date.
    its 32 files under `theories/Numbers/` that cite the HoTT Book's
    chapter 11 in batch 118 (2026-11-12), and its other 44 files under
    `theories/Numbers/` in batch 121 (2026-11-12), which finished section
-   2. Section 3 is next.
+   2. Section 3 followed in batch 124 (2026-11-12): the 74 unswept files
+   under `theories/OrderTheory/` and `Hierarchy/CompleteLattice`, which
+   finished it. Section 4 is next.
 
 The back-fill of 2026-11-11 gave the 92 verdicts "differs, says so" and
 "overstated, reworded" recorded before batch 22 their remainders under
@@ -62,10 +64,10 @@ none overstated, but one cited the wrong page and one the wrong section.
 
 | Verdict | Files |
 | --- | --- |
-| matches | 703 |
-| differs, says so | 569 |
-| overstated, reworded | 174 |
-| wrong result or page | 130 |
+| matches | 738 |
+| differs, says so | 583 |
+| overstated, reworded | 193 |
+| wrong result or page | 137 |
 | source unread | 10 |
 
 ## Report (2026-11-11)

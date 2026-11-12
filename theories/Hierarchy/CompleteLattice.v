@@ -6,13 +6,17 @@
     existential quantification is the example.
 
     Re-proved from UniMath.OrderTheory.Lattice.CompleteHeyting
-    (is_complete_lattice and the derived top, bottom and lub; Niels van
-    der Weide) onto the Quince tower. Differences: the supremum is an
-    operation class [Sup] and the laws a property class over it, where
-    upstream carries the supremum as data in a sigma type; the infimum
-    is derived as the supremum of the lower bounds; no resizing, so the
-    universe of the index types is a parameter and [HProp] has only
-    small suprema.
+    (sections 1, 3 and 4: is_complete_lattice, the lub and order laws
+    of section 3, and the glb as the supremum of the lower bounds, as
+    upstream's complete_heyting_algebra_glb; Niels van der Weide) onto
+    the Quince tower. Differences: the supremum is an operation class
+    [Sup] and the laws a property class over it, where upstream
+    carries the supremum as data in a sigma type; the top and the bottom are derived from the
+    supremum, where upstream's are a bounded lattice's data; no
+    resizing, so the universe of the index types is a parameter and
+    [HProp] has only small suprema. Not ported: the exponential (the
+    Heyting part) and its laws, complete_lattice_from_glb, bases and
+    complete Boolean algebras (sections 5 to 7).
 
     Contents:
     1. Upper bounds and [IsCompleteLattice]; a proposition under Funext

@@ -5,7 +5,9 @@
 
     Original. Statement list from Mathlib Order.FixedPoints (lfp, gfp,
     lfp_le, le_lfp, map_lfp, isLeast_lfp and their duals), nothing
-    copied; the complete lattice is Hierarchy/CompleteLattice.
+    copied; the complete lattice is Hierarchy/CompleteLattice.  Here
+    [lfp] and [gfp] are the fixpoints of one map, not Mathlib's
+    monotone maps of [f].
 
     Contents:
     1. The least fixpoint [lfp]

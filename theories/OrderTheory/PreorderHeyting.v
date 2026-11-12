@@ -11,7 +11,10 @@
     Original, following Forster, Kirst and Wehr, "Completeness theorems
     for first-order logic analysed in constructive type theory (extended
     version)", arXiv 2006.04399v2, Definition 66 (p. 23): property 2 is
-    the implication's universal property.
+    the implication's universal property.  The Boolean case is not
+    theirs: they call a Heyting algebra Boolean when
+    (x ⇒ y) ⇒ x ≤ x (p. 25); here it is distributivity and
+    complements.
 
     Contents:
     1. The implication on the quotient

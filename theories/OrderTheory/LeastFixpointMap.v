@@ -3,9 +3,10 @@
     Scott-continuous, being the supremum of the maps f ↦ fⁿ(⊥).
 
     Translated from UniMath.OrderTheory.DCPOs.FixpointTheorems.LeastFixpoint
-    (Niels van der Weide), section 3, into the Coq-HoTT foundation,
-    following the construction in Theorem 1.2.17 of Barendregt's "The
-    Lambda Calculus".  Sections 1 and 2 are in LeastFixpoint.v.
+    (Niels van der Weide), section 3, into the Coq-HoTT foundation;
+    upstream credits the construction to the proof of Theorem 1.2.17
+    of Barendregt's "The Lambda Calculus, its Syntax and Semantics".
+    Sections 1 and 2 are in LeastFixpoint.v.
 
     Contents:
     1. Iteration on a point as a Scott-continuous map [iterate_on_pt]

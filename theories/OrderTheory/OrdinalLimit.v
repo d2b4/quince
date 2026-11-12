@@ -12,7 +12,7 @@
     which equals the path relation under Univalence, and the order is
     stated with [OrderIso] in place of a path for the same reason, so
     nothing beyond Univalence is assumed. Statements follow HoTT Book
-    section 10.3 (the limit before theorem 10.3.20).
+    lemma 10.3.22, whose proof takes the same set quotient.
 
     Contents:
     1. The carrier: initial segments of the family, as a set quotient

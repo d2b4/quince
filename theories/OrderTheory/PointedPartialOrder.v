@@ -6,7 +6,9 @@
     Translated from UniMath.OrderTheory.Posets.PointedPosets
     (Niels van der Weide), sections 1 to 5, into the Coq-HoTT
     foundation.  Sections 6 to 8 are in PointedPartialOrderMaps.v.
-    Records replace the upstream sigma types.
+    Records replace the upstream sigma types; upstream's
+    [transportf_bottom_element], a transport lemma for the sigma type,
+    is not needed and not ported.
 
     Contents:
     1. Bottom elements and pointed partial orders [PointedPartialOrder]

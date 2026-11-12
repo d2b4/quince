@@ -448,3 +448,12 @@ maintain status columns. Pitfalls met while proving are in
   load. porting-workflow.md says about 7 s on a built tree. The cause was not
   looked for: check whether verify's `dune build -j8` rebuilds what the
   per-file builds made, or whether other compiles on the machine slow it.
+  Batch 124 measured part of it: after comment-only header edits to 41 files
+  low in the tree (`OrderTheory/`, `Hierarchy/CompleteLattice`), `dune build
+  -j3` timed out at 570 s twice; the third run printed only the twelve `rocq
+  audit/Assumptions.out` actions and exited 0, and `scripts/verify.py` then
+  took 12.5 s. So a plain `dune build` does run the assumption audit, which
+  `audit/dune`'s comment says it skips, and the audit reruns, all twelve
+  shards in sequence, after any change to `theories/`; a run that times out
+  during it loses the audit's work. Check why the empty `default` alias in
+  `audit/dune` does not keep it out, and time the audit alone.

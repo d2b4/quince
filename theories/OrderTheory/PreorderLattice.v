@@ -14,8 +14,11 @@
     Original, following Forster, Kirst and Wehr, "Completeness theorems
     for first-order logic analysed in constructive type theory (extended
     version)", arXiv 2006.04399v2, Definition 66 (p. 23), whose
-    algebras are such preorders, there left unquotiented and here
-    quotiented onto Quince's lattice classes.
+    Heyting algebras are such preorders with an implication added
+    (OrderTheory/PreorderHeyting), there left unquotiented and here
+    quotiented onto Quince's lattice classes.  Definition 66 has no
+    top among its operations; here [⊤] is given.  Its complete
+    algebras, with arbitrary meets and joins, are not treated.
 
     Contents:
     1. Lattice preorders, a property class over explicit operations

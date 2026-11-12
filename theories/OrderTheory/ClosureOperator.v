@@ -3,13 +3,18 @@
     (monotone, deflationary, idempotent); closed elements and their
     characterisations; for a Galois connection l ⊣ u, u ∘ l is a
     closure operator, l ∘ u a kernel operator, and the closed elements
-    are the image of u; a closure operator is itself the upper half of
-    a Galois connection onto its closed elements.
+    are the image of u; a closure operator, corestricted to its closed
+    elements, is the lower half of a Galois connection whose upper half
+    is the inclusion.
 
     Original. Statement list from Mathlib Order.Closure
-    (ClosureOperator, closed, le_closure_iff, closure_le_closed_iff_le,
-    GaloisConnection.closureOperator, ClosureOperator.gi), nothing
-    copied.
+    (ClosureOperator, LowerAdjoint.closed, closure_le_closed_iff_le,
+    here [le_closure_iff], GaloisConnection.closureOperator,
+    closed_eq_range_close, ClosureOperator.gi), nothing copied.
+    Mathlib's own le_closure_iff (x ≤ c y iff c x ≤ c y) is not
+    stated; ClosureOperator.gi is a Galois insertion, of which only
+    the connection is proved here; kernel operators are not in
+    Order.Closure.
 
     Contents:
     1. Closure and kernel operators, propositions under Funext

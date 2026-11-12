@@ -5,8 +5,8 @@
     Translated from UniMath.OrderTheory.DCPOs.FixpointTheorems.LeastFixpoint
     (Niels van der Weide), sections 1 and 2, into the Coq-HoTT
     foundation.  Section 3 upstream (the least fixpoint as a
-    Scott-continuous map on the function space) needs the unported
-    exponentials of DCPOs.
+    Scott-continuous map on the function space) is in
+    LeastFixpointMap.v.
 
     Contents:
     1. The bottom iteration chain [bot_iteration_map]

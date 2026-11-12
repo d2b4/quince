@@ -5,11 +5,11 @@
     Translated from UniMath.OrderTheory.DCPOs.Examples.IdealCompletion
     (Niels van der Weide), section 4, into the Coq-HoTT foundation.
     Upstream resizes: its ideals are predicates into the lowest
-    universe of propositions.  Here an ideal is a predicate
-    [B -> HProp], one universe above [B], with no resizing: the
-    completion is the sub-DCPO of [DepProductDCPO]'s [subtype_pdcpo B],
-    whose directed suprema are unions indexed in any universe, as de
-    Jong's thesis (Section 4.10) builds it.  A [dcpo_basis] here
+    universe of propositions.  Here, as in de Jong's thesis (Section
+    4.10, Definition 4.10.2), an ideal is a predicate [B -> HProp], one
+    universe above [B], with no resizing: the completion is the
+    sub-DCPO of [DepProductDCPO]'s [subtype_pdcpo B], whose directed
+    suprema are unions.  A [dcpo_basis] here
     carries a small relation equivalent to way-below
     ([DCPOBasis.v]); for the principal ideals it is
     [ideal_basis_wb], read off [way_below_ideal_iff], which is

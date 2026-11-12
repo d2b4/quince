@@ -12,7 +12,8 @@
     from the product of the approximating families rather than through
     bases, which avoids the small copies of way-below that
     [basis_from_continuous_struct] needs.  Sections 9 and 10 (products
-    of Scott opens, strongly maximal elements) are not ported.
+    of Scott opens, strongly maximal elements) are in
+    ProductScottOpen.v and ProductMaximal.v.
 
     Contents:
     1. Way-below in the product is componentwise

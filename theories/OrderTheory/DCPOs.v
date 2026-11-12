@@ -6,7 +6,10 @@
 
     A DCPO is a partial order where every directed family has a least
     upper bound. Least upper bounds are [LeastUpperBounds]'; this file
-    defines the DCPO property and pointed DCPOs.
+    defines the DCPO property and pointed DCPOs.  Not ported: upstream's
+    DCPO structures on a set ([dcpo_struct], [dcppo_struct] and their
+    [isaset] lemmas), [isaprop_directed_complete_poset], and section
+    5's [const_lub] and [dcpo_lub_eq_pointwise].
 
     Contents (sections 1 and 2, least upper bounds, moved to
     [LeastUpperBounds] on 2026-10-22):

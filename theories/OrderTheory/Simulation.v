@@ -15,7 +15,12 @@
     isordinal_simulation), which is above the kernel line of
     docs/standards/kernel.md; well-foundedness through the pullback
     of WellFounded.v replaces the upstream induction. Statements follow
-    HoTT Book definition 10.3.11 and theorem 10.3.20.
+    HoTT Book definition 10.3.11, lemma 10.3.12, corollary 10.3.13 and
+    lemma 10.3.16, here between ordinals where the Book has extensional
+    well-founded relations, and theorem 10.3.10 for ordinals only
+    ([ishset_ordinal]); identity and composition are from the proof of
+    theorem 10.3.14, whose standard notion of structure, and the
+    category of corollary 10.3.15, are not here.
 
     Contents:
     1. Simulations, identity, composition, a proposition under Funext

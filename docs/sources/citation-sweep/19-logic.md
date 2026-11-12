@@ -361,6 +361,12 @@ recurrences", MIT, 1996-10-09 (batch 54):
   Incompleteness and ordinal analysis (f5b1). Sort: dropped, an instance of
   `PAOmegaEmbed`'s `pw_embed_closed`, `nd` deriving `A → (B → A)`.
 
+Forster, Kirst and Wehr, arXiv 2006.04399v2, section 4, pp. 23-25 (batch 124):
+
+- Lemma 67, p. 23: a preorder Heyting algebra is `⊓`-`⊔`-distributive up to `≡`, and a complete one `⊓`-`⨆`-distributive; section 19, Propositional and first-order logic (b).
+- Fact 68, p. 23: every Heyting algebra embeds into a complete one (the MacNeille completion), preserving `0`, `⇒`, `⊓` and `⊔` up to `≡`; section 19, Propositional and first-order logic (b2).
+- The definition before Fact 75, p. 25: a Heyting algebra is Boolean when `(x ⇒ y) ⇒ x ≤ x`, equivalent to complements in the quotient; section 19, Propositional and first-order logic (b).
+
 ## Files
 
 | File | Verdict | Read | Note |
@@ -588,3 +594,5 @@ recurrences", MIT, 1996-10-09 (batch 54):
 | `theories/Categories/ExponentialSwap.v` | matches | none | cites no work; states UniMath's form of the universal property and proves it equivalent |
 | `theories/Logic/SubobjectClassifier.v` | matches | UniMath at the pinned commit, `SubobjectClassifier.v` lines 32-116 read 2026-11-08 | cites no numbered result; definition and bijection from upstream |
 | `theories/Logic/HSetClassifier.v` | matches | UniMath at the pinned commit, `Categories/HSET/Structures.v` lines 425-463 read 2026-11-08 | cites no numbered result; fibres resized, as the header says |
+| `theories/OrderTheory/PreorderLattice.v` | overstated, reworded | Forster, Kirst and Wehr, arXiv 2006.04399v2, Definition 66, p. 23, rendered, 2026-11-12 | said the definition's algebras are such preorders; Definition 66 adds an implication, has no top, and defines complete algebras, not treated here; header now says so; remainder row (b2) |
+| `theories/OrderTheory/PreorderHeyting.v` | overstated, reworded | the same, Definition 66, p. 23, and the Boolean definition, p. 25, rendered, 2026-11-12 | Boolean here is distributivity with complements, not the paper's `(x ⇒ y) ⇒ x ≤ x`; header and ledger note 316 now say so |

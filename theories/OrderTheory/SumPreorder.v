@@ -7,8 +7,11 @@
     (Niels van der Weide) into the Coq-HoTT foundation.  Upstream works
     with partial orders on sets; here the relations are defined on
     preorders, with antisymmetry as a separate lemma, as DCPOs.v
-    expects.  These are the order halves of BinarySumDCPO.v and
-    SumDCPO.v.
+    expects; the bundled orders ([coproduct_PartialOrder],
+    [coproduct_set_PartialOrder]) and bundled monotone maps
+    ([inl_monotone_function], [set_in_monotone_function] and the
+    like) are not built.  These are the order halves of
+    BinarySumDCPO.v and SumDCPO.v.
 
     Contents:
     1. The binary sum relation [sum_rel]

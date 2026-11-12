@@ -13,8 +13,10 @@
     carrier's universe with [PropResizing]; here the carrier of the
     segment lives in the join of the carrier's and the relation's
     universes, which later files constrain to coincide, so no resizing
-    is assumed. Statements follow HoTT Book section 10.3 (the
-    definition of [↓a] before lemma 10.3.12, and lemma 10.3.15).
+    is assumed. Statements follow HoTT Book section 10.3: [↓a] is its
+    [A/a], and its injectivity in [a] is the remark between example
+    10.3.18 and definition 10.3.19; the segment along a simulation has
+    no numbered counterpart there.
 
     Contents:
     1. The initial segment at an element, the inclusion a simulation

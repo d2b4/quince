@@ -539,7 +539,7 @@
 | HoTT.Spaces.Finite.Finite (lines 392–493: finite_sigma to finmult_const) | `theories/Combinatorics/FiniteSigma.v` | 86 | mechanical [331] |
 | HoTT.Spaces.Finite.Finite (lines 494–629: finite_detachable_subset to fcard_quotient) | `theories/Combinatorics/FiniteSubset.v` | 126 | mechanical [331] |
 | HoTT.Spaces.Finite.Finite (lines 630–755: leq_inj_finite to finite_enumeration_repeats) | `theories/Combinatorics/FiniteInjSurj.v` | 118 | mechanical [331] |
-| HoTT.Spaces.Card (lines 1–147: Card to ispreorder_card) | `theories/OrderTheory/Cardinal.v` | 113 | adapted [331] |
+| HoTT.Spaces.Card (lines 1–147: Card to preorder_card) | `theories/OrderTheory/Cardinal.v` | 113 | adapted [331] |
 | HoTT.Spaces.Card (lines 148–194: Injection to infinite) | `theories/OrderTheory/Injection.v` | 35 | adapted [331, 335] |
 | HoTT.Spaces.Finite.Fin (whole, re-exported) | `theories/Hierarchy/FinSets.v` | 0 | mechanical [330] |
 | HoTT.Spaces.Finite.Finite (whole, re-exported) | `theories/Combinatorics/FiniteTypes.v` | 0 | mechanical [331] |
@@ -604,10 +604,10 @@ Notes:
 18. (module Frac: the fraction record, its equivalence, the operations and their respect proofs)
 19. (over `Numbers/Int` with a positive denominator, not an arbitrary integral domain with a nonzero one; `Q` the kernel's `Colimits.Quotient`, operations by `Quotient_rec2`; respect proofs by `int_eq_of_diff` and `int_ring`, transitivity by one cancellation)
 20. (decidable paths by a Boolean test descended to the quotient, no univalence; the inverse by the sign of the numerator keeps the denominator positive; `IsDecField` with no axiom, `IsField` and `IsIntegralDomain` under Funext by Hierarchy/Field)
-21. (`IsWellFounded R` over a relation like `IsEquivRel`; well-founded induction and recursion with its computation rule, asymmetry, pullback along a map, subrelations and the well-foundedness of `<` on `nat` original, with the statements of HoTT Book 10.3 and UniMath Combinatorics.WellFoundedRelations)
+21. (`IsWellFounded R` over a relation like `IsEquivRel`; well-founded induction and recursion with its computation rule, asymmetry, pullback along a map, subrelations and the well-foundedness of `<` on `nat` original; HoTT Book definitions 10.3.1 and 10.3.3, lemmas 10.3.2, 10.3.4 and 10.3.7 (a special case of `wf_rec`) and example 10.3.5, not example 10.3.6 or lemma 10.3.8; irreflexivity and asymmetry as UniMath Combinatorics.WellFoundedRelations' `irrefl` and `notboth`)
 22. (Extensional, IsOrdinal, Ordinal, Isomorphism and its groupoid laws, equiv_path_Ordinal, path_Ordinal)
 23. (`IsOrdinal A` over the operation class `Lt`, a strict order by Hierarchy/Orders; `OrderIso` over `Lt` instead of a sigma of types with relations; paths characterised first for variable carriers, then transported to the record; `Empty`, `Unit`, `nat` as examples)
-24. (IsSimulation, isinjective_simulation, simulation_is_minimal, path_simulation, is_simulation_isomorphism, ishprop_Isomorphism, ishset_Ordinal, isordinal_simulation, resize_ordinal)
+24. (IsSimulation, isinjective_simulation, simulation_is_minimal, path_simulation, is_simulation_isomorphism, ishprop_Isomorphism, ishset_Ordinal, isordinal_simulation)
 25. (identity and composition added; well-foundedness along a simulation by the pullback and subrelation lemmas of WellFounded.v, not a fresh induction; `isordinal_equiv` transports along an equivalence without resizing, the relation staying in its universe)
 26. (initial_segment, in_, out, initial_segment_property, is_simulation_out, isinjective_initial_segment, equiv_initial_segment_simulation, path_initial_segment_simulation)
 27. (no `PropResizing`: the segment's carrier lives in the join of the carrier's and the relation's universes; injectivity by transporting a simulation along a path of ordinals; the isomorphism stated from the segment at `a` to the one at `f a`)

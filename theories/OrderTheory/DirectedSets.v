@@ -1,7 +1,12 @@
 (** Directed sets in a partial order.
 
     Translated from UniMath.OrderTheory.DCPOs.Core.DirectedSets
-    (Tom de Jong) into the Coq-HoTT foundation.
+    (Tom de Jong) into the Coq-HoTT foundation.  The order need only
+    be a preorder.  The constant family is indexed by [Unit], not by
+    any merely inhabited type as upstream, and is not bundled; the
+    bundled precomposition [directed_set_comp] is [directed_set_image]
+    in ScottContinuous.v; chains are built from [D n ≤ D (n+1)] only,
+    and upstream's [nat_directed_set_monotone] is not ported.
 
     A directed set in a poset (X, ≤) is a family D : I -> X that is
     inhabited and for any two elements has an upper bound in the family.

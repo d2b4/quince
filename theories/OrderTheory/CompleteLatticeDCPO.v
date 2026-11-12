@@ -1,8 +1,9 @@
 (** Complete lattices as DCPOs: the supremum [sup f] of a complete
     lattice is a least upper bound of [f] in the lattice order, in the
-    sense of [DCPOs]' [is_least_upperbound], whose upper bounds are
-    [CompleteLattice]'s [is_upper_bound]; so every complete lattice is
-    a DCPO [complete_lattice_dcpo], its directed suprema its [sup].
+    sense of [LeastUpperBounds]' [is_least_upperbound], whose upper
+    bounds are [CompleteLattice]'s [is_upper_bound]; so every complete
+    lattice is a DCPO [complete_lattice_dcpo], its directed suprema its
+    [sup].
 
     Original. Joins the two notions of least upper bound, which the
     review of concept-map section 3 (2026-10-20) found defined apart.

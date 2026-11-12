@@ -4,7 +4,8 @@
 
     Translated from UniMath.OrderTheory.DCPOs.Examples.Equalizers
     (Niels van der Weide) into the Coq-HoTT foundation.  Upstream
-    builds the order and the suprema by hand; here the equalizer is
+    builds the suprema by hand on the equalizer poset
+    [Equalizer_order]; here the equalizer is
     the sub-DCPO of SubDCPO.v on the predicate [f x = g x], so only
     closure under suprema and the universal property remain.
 

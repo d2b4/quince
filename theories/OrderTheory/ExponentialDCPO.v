@@ -1,7 +1,8 @@
 (** Exponentials of DCPOs: the Scott-continuous maps between two DCPOs
     form a DCPO under the pointwise order, with pointwise suprema;
-    evaluation and abstraction are Scott-continuous, so DCPOs are
-    cartesian closed.
+    evaluation and abstraction are Scott-continuous, with the beta law
+    [lam_eval].  Uniqueness of the transpose is not proved, here or in
+    upstream's file, so cartesian closedness is not stated.
 
     Translated from UniMath.OrderTheory.DCPOs.Examples.Exponentials
     (Niels van der Weide) into the Coq-HoTT foundation.  Upstream's

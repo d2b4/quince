@@ -5,7 +5,7 @@
     and composition, the flipped connection for the opposite orders,
     and the bundled record [GaloisConnection].
 
-    Original. Statement list from Mathlib Order.GaloisConnection.Basic
+    Original. Statement list from Mathlib Order.GaloisConnection.Defs
     (monotone_l, monotone_u, le_u_l, l_u_le, l_u_l_eq_l, u_l_u_eq_u,
     u_unique, l_unique, id, compose, dual), nothing copied; the
     predicates are over Hierarchy/Orders' [IsPartialOrder].
