@@ -1,0 +1,42 @@
+# Pitfalls: Builds and make verify
+
+Part of the [pitfalls](../pitfalls.md), whose index says how an entry
+is written and when to add one.
+
+- A comment edit still rebuilds every dependent: after touching a widely imported file such as
+  `Optimization/GradientDescent`, `dune build` took over 570 s and `verify.py` another 504 s. Run
+  them as two separate commands, each within the 600 s tool limit (2026-11-08).
+- `Error: Unknown option -arg` from `rocq compile` on a scratch file: `_CoqProject`'s `-arg`
+  lines are not `rocq compile` options. Pass `-R <repository>/_build/default/theories Quince
+  -noinit -indices-matter`, without `-arg` (2026-11-06).
+- A build that prints nothing: `timeout 170 ... dune build ... > log 2>&1` is silent on
+  success and on a hang. Print the status with `; echo "exit $?"` (2026-11-05).
+- "Command got signal KILL" on `theories/dune` (or `audit/dune`) has four causes.
+  - From `dune build theories/<Dir>/<File>.vo` on a new file whose dependencies are built:
+    a hang in that file, stopped by the memory cap. Do not rerun it; compile truncated
+    copies under `systemd-run ... MemoryMax=2G` to find the sentence, or step to it with
+    `rocq_start` from a preamble. The cause is usually a search that does not end (see
+    "Instance search: searches that do not end") (2026-11-07).
+  - From `scripts/verify.py`, with exit 124 twice and no compile error, after a change to
+    a low file (`Reals/`, `Hierarchy/`, `Categories/BinProduct`, `Topology/Base`): the
+    rebuild of most of the library is only slow, over 25 minutes in the worst case, and dune
+    keeps what it built. Before calling a second timeout a hang, run `timeout 540 opam exec
+    --switch=. -- dune build -j8` until it prints nothing, then `verify.py` (2026-11-06).
+  - In a capped session, with the rocq server's `pet` grown (2 GB after a few `rocq_start`s
+    on `MDP` files): it counts against the cap. Stop this session's `pet` by its PID before
+    `make verify`; the server starts a new one. If an audit part grows past the cap, raise
+    `SHARDS` in `scripts/check_assumptions.py` and name the new files in `audit/dune`
+    (2026-10-30).
+  - From `scripts/verify.py` in a session capped at 6 GB, after edits to the comments of
+    several files with many dependents: eight workers rebuild those dependents at once, and
+    `memory.events` under the session's cgroup shows `oom_kill`. Run `timeout 570 opam exec
+    --switch=. -- dune build -j3`, then `verify.py`, which then has nothing to rebuild
+    (2026-11-08).
+- "Another Dune instance is currently running", after `timeout` around `scripts/verify.py`,
+  which killed the script and left its dune running. The script bounds itself: stop that
+  dune by its PID, then run it alone with the Bash tool's timeout at 10 minutes
+  (2026-11-05).
+- `_build/default/audit/Assumptions.out` with an old mtime after a change: dune's shared
+  cache hard-links an identical output. Ask `dune build -j1 audit/Assumptions.out`, not the
+  mtime; a `make verify` of about 10 s after a full build has run the audit (2026-10-30).
+- An outer `timeout` shorter than `scripts/verify.py`'s own bound kills the script but leaves its `make verify` and `dune build` running, and the next run stops with "Another Dune instance is currently running": a full rebuild after a comment edit takes about 520 s, so give it `timeout 590`, and if one was orphaned stop only those two PIDs (2026-11-08).

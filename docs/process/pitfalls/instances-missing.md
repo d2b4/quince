@@ -1,0 +1,121 @@
+# Pitfalls: Instance search: missing or wrong instances
+
+Part of the [pitfalls](../pitfalls.md), whose index says how an entry
+is written and when to add one.
+
+- 2026-11-07: `modulehom_plus (A t) (hA t)` fails, "has type IsModuleHom (A t) while it
+  is expected to have type V": the `IsModuleHom` argument of `modulehom_plus`,
+  `modulehom_scalar`, `isgrouphom_modulehom` and `grouphom_inv` is implicit. For a
+  section hypothesis `hA : forall t, IsModuleHom (A t)`, `pose proof (hA t)` first, then
+  `rewrite (modulehom_plus (A t))` and `grouphom_inv (A t) z`
+  (`Differential/VariationalEquation`).
+- 2026-11-07: `IsNormed (fvec n) (inner_norm dot)` not found, reported as missing
+  `Plus R`, `IsRing R`, `IsAbsValue Rabs` and the rest, even with `Topology/Hilbert` and
+  `LinearAlgebra/EuclideanNorm` imported, while `isnormed_inner dot` typechecks. Declare
+  `#[local] Instance isnormed_V : IsNormed V nV := isnormed_inner dot.` in the section
+  (`Differential/PicardMap`).
+- "Could not find an instance", "Cannot infer the implicit parameter", a leftover
+  `IsHProp` goal or "2 goals are focused", when the instance's file is not imported.
+  Coq-HoTT sets `Loose Hint Behavior "Strict"`: an instance or `::` field is used only
+  in a file that imports, not merely requires, its file. The message does not name the
+  module, and may name the first stuck argument, not the class that failed. When one
+  instance of a term is missing, search leaves all its instance arguments unsolved and
+  reports each, as a missing `Plus Int` beside a missing `Le Int`. `rocq_start` with a
+  wider preamble hides it. After splitting a file, as a missing `Hom Type` or an unsolved
+  `IsHProp (x ≤ y)`, a grep for the moved names misses the files using its instances and
+  `#[export] Hint`s through search: build, and add the new file's import where the build
+  names a missing instance. Known cases: `FiniteType.Finite (Fin n)` at `open_metric
+  sup_dist` needs `Combinatorics/FiniteTypes`; `IsMeasurableMap (fun x => f x - g x)`
+  needs `Measure/MeasurableReal`, or `Measure/IntegralTranslate` for `x ↦ x - t`;
+  `IsMeasurableMap (fun x => of_real (g x))` needs `Measure/MeasurableExtended`; group
+  lemmas at `R` or `Int` need `Monoid` (and `Ring` at `R`); `Le Int` is
+  `Numbers/IntOrder`'s; `Example`s at `Type` needing `HasEquivs Type` need `WildUniverse`;
+  `srapply Quotient_ind_hprop` on a polynomial, a second goal `forall x, IsHProp (...)`,
+  needs `IsHSet R` through `Hierarchy/Monoid` (for `IsMonicDeg`, `unfold` it first and
+  import `Types`, since search does not see through it to the product); `pcoeff P n` at
+  `P : poly (R := C)`, "Cannot infer the implicit parameter H1 of pcoeff" (`Zero C`)
+  while `eval P z` elaborates, needs `Hierarchy.Ring` for `IsRing C`, not only `Field`;
+  `refine (issmoothon_fsum U oU _ _)`, "2 goals are focused", needs `Hierarchy.Monoid`
+  and `Combinatorics` `FiniteType`, `FiniteTypes`, `FiniteClosure`. `Reals/Axioms` and
+  `Numbers/RationalsOrderedField` export `R`'s and `Q`'s (2026-11-06).
+- "Could not find an instance" for one declared local or as a `Definition`, the import
+  being there: add `#[local] Existing Instance`, or pass it by name. `npow_mult_distrib`
+  at `C`, `IsCommutativeMonoid mult 1`: `CRoot.C_mult_commonoid`, local to `CRoot` and
+  `ComplexExp`. `sum_range_add` at `C`, no `IsSemiRing C`: `CPolySum.C_sum_shift` takes
+  off the first term without it. `fold_range_add` over a product of reals, `Monoid.IsMonoid
+  mult 1`: pass `(IsMonoid0 := R_mult_monoid)`. `IsSigmaAlgebra R`, after a lemma over the
+  reals was generalised to `` `{IsSigmaAlgebra Z} ``: beside `#[local] Existing Instance
+  measurable_R` a caller also needs `issigmaalgebra_R`. `sum_range_zeros` and the lemmas
+  beside it over `IsOrderedField F`, a shelved `IsSemiRing F` goal or "Expected a single
+  focused goal": `issemiring_isring` is a `Definition`, so add it as a local instance.
+  `/ 1 = 1` is `DecField.decfield_inv_one`; `Rinv_1` does not exist (2026-11-06).
+- "no type class instance found" or "Could not find an instance" with the instance in
+  context or known, or `rewrite` saying "2 goals are focused": pass it by name.
+  `HasTrChoice 0 nat` from `exact (independent_group_map ...)`: `refine` with `_` and
+  close that goal with `exact HasTrChoice0`. `const_approximation` at `Cut`, no
+  `IsPreMetric Cut`: `@const_approximation Cut _ ispremetric_cr a`. A section's
+  `` `{!IsLp rho 2 g} `` with `rho` a local notation for `measure_plus mu nu`: bind it by
+  name and pass `(IsLp1 := lg)` or `(IsIntegrable0 := i)`. `rewrite inner_norm_zero` on
+  `inner_norm (V := fvec d) dot`, with `isinnerproduct_dot` local: `rewrite
+  (inner_norm_zero dot)` (2026-11-04).
+- `exact _`, or a class field with its structure left to search, silently taking the
+  first instance found: a section's hypothesis, or anything matching an unknown argument.
+  An instance with no premises, or premises of its own class, matches every such goal.
+  `exact _` for `IsHSet` using `setalg_hprop` of `IsSetAlgebra` makes the lemma take that
+  class as an argument: `About` shows it, and the lemma goes in a section without the
+  class. `measure_nonneg _ mU`: declare constructions like a sum or zero measure as
+  definitions, or give `(mu := P)` (2026-10-24).
+- `update U k V` at a constant family has type `forall j, (fun _ => R) j`,
+  "Could not find an instance for "Measurable (forall j : nat, (fun _ : nat
+  => R) j)"", and `apply update_other` fails to unify. Cast `(update (fst p)
+  k (snd p) : nat -> R)`, and give the family, `apply (update_other (fun _
+  => R))` (2026-10-31).
+- `rewrite multilinear_plus` or `multilinear_scalar`, no subterm `a (update
+  _ _ (_ + _))`: the goal's `+` on `V` is the section's and the lemma's the
+  family's at `i`. Write `pose proof (@multilinear_plus R k (fun _ => V) _ _
+  R _ _ a _ v i y z)` and rewrite with it (2026-11-05).
+- `refine (rank_sum_le _ (fun j u v => kronecker k (b j) i * …) _)`, then
+  `cring_paths` failing about unequal lists: `kronecker`'s `Zero` and `One`
+  stay evars. `pose` the matrix first, with `kronecker (R := R)`
+  (2026-11-04).
+- A `Plus Qpos` instance made `+` between `Q` terms elaborate at `Qpos`:
+  `Qpos` has no operation instances, and its sum is `qpos_plus`
+  (2026-10-22).
+- `` `{Recip A} `` adding two hidden arguments: a class binder whose class
+  has class parameters generalizes fresh copies. Write `` `{!Recip A} ``
+  (2026-10-21).
+- A `#[local] Instance : IsTopology space := istopology_sub A` has `open_sub
+  A` as its `Open`, so terms mix it with the global one and print alike.
+  State it as `@IsTopology space (open_boundary_space Uc phi)` (2026-11-05).
+- `generated_rec`, or a lemma over a group action at `subgroup_act Q act`,
+  leaves `IsGroup ?op ?e ?inv` as goals: name them, `(op := plus) (e :=
+  zero) (inv := neg)`, or `(op := subgroup_mul Q) (e := subgroup_one Q) (inv
+  := subgroup_neg Q)` in a `pose proof` (2026-10-22).
+- `ismodulehom_qm_rec` not typing at an algebra's structure: a quotient of
+  an algebra by an ideal has two non-convertible module structures,
+  `plus_qm`, `scalar_qm` and `plus_qr`, `scalar_qa`. Prove the instance by
+  `Quotient_ind_hprop`, or use `ismodulehom_qr_rec` for a ring homomorphism
+  (2026-10-21).
+- `filter_meet _ _` or `filter_imply` with a hypothesis of type
+  `filter_image f F P`, a long `Unable to unify`: the image filter is taken
+  as the class's `F`. Write `@filter_meet _ F _ P Q a b` (2026-10-24).
+- `IsContinuous g` has no `IsHProp` by itself, so `Trunc_rec` cannot reach
+  it and `strip_truncations` says "Failed to progress". In a metric space,
+  `rewrite (open_metric_at d U); exact _` proves `IsHProp (is_open U)`, then
+  `unfold IsContinuous; exact _`; `ContinuousMap.ishprop_iscontinuous` needs
+  `IsTopology` instances (2026-11-01).
+- `chart_open_image (IsChart := atlas_chart j) _ cl`, "Cannot infer the
+  implicit parameter IsSmoothAtlas of atlas_chart": the `_` is solved only
+  by unfolding `closed`, after search has run. Give `(complement K)`
+  (2026-11-05).
+- `Build_IsGroupHom _ _ _ _ g (fun _ _ => idpath)` or
+  `GroupExact.isgrouphom_grp_cxfib` inline in an `AbGroupIso`, "cannot
+  satisfy constraint" on `subgroup_mul` or `fst (abgroup_op P a a0).1`, or a
+  state out of memory: state an instance proved by `constructor; intros x y;
+  reflexivity`, or `apply path_sigma_hprop`, and name it (2026-10-22).
+
+- "Could not find an instance for `IsMonoid plus (scalar t h)`" (or `(- (L h * t))`) from
+  `rewrite monoid_unit_r` or `rewrite (monoid_unit_r y)` in a normed space `E`: the pattern
+  `_ + ?unit` unifies with the first sum it meets, in `R` or in `E`, fixing the unit to that
+  sum's right side before search runs. Rewrite with a named path instead, `assert (y0 : y + 0 =
+  y) by exact (monoid_unit_r y)`, as `Differential/Gateaux` does (2026-11-07).

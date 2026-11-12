@@ -88,7 +88,7 @@ marked "citation sweep", the remainders of results cited in part, and
 backlog line.
 
 Next, by item 0 of `docs/process/selecting-sources.md`: the
-restructuring of `docs/process/restructuring.md`, then the batch that
+restructuring of 2026-11-07 (landed in batches 103 to 105), then the batch that
 sorts the candidates, then the rest of the files by map section, one
 sweep batch between every two other batches.
 

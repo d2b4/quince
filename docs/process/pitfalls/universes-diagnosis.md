@@ -1,0 +1,89 @@
+# Pitfalls: Universes: diagnosis and sections
+
+Part of the [pitfalls](../pitfalls.md), whose index says how an entry
+is written and when to add one.
+
+- `integral_reflect`, and so `integral_circle_reflect`, cannot have its two
+  sides at one level: its printed constraints order position 4 of the two
+  `integral@{...}` instances strictly (checked by a cycle search over `Print`
+  output). So `v = - v` from a reflection fails with "has type T while expected
+  T" when `v` is one integral, however the lemma is arranged, and
+  `integrable_circle_reflect`'s binder and output differ likewise. Compute on the
+  two halves instead, as `even_square_integral` does through `lebesgue_riemann`;
+  to raise an `IsIntegrable` a level, reflect twice (`integrable_circle_lift`)
+  (2026-11-06).
+- A lemma with a `prod` of an integrable and an integral statement ties their
+  levels together and clashes where either alone is fine: state two lemmas. Forcing
+  one instance with `(mu := circle_measure)` hung the build at 300 s (2026-11-06).
+- "Unable to unify" or "The term X has type T while it is expected to have
+  type T", on two terms that print alike, with no "Universe inconsistency";
+  "Could not find an instance" with the instance in context; "typing error
+  while applying ring". The levels clash. Put the attempt in a scratch file
+  with `Set Printing Universes`, `Print` the two lemmas, match the printed
+  instances position by position and search the constraints after `|=` for a
+  cycle. To find the culprit, abstract one argument at a time as a `fun`
+  binder in a `pose proof`. Filter errors through a regex removing `@{...}`:
+  they run to 60,000 characters. Keeping universes flexible with `Definition
+  ... := ltac:(...)` did not help (2026-11-05).
+- A hypothesis in a section `Context`, "Unable to unify" between terms that
+  print alike, or "Cannot enforce Set = …": a `Context` fixes its universes
+  rigidly for the whole section, as `hDa : IsHalfExtDeriv Vc a Da`, `ho :
+  IsOrientedAtlas ...` or `IsCofArchimedean F` (every lemma of `Q`'s order then
+  fails). Each lemma's constraints stay with it, so two lemmas can check and a
+  third using both fail, with an inconsistency or a hang in instance search, and
+  one `Qed` can break a later lemma. A statement that drops a section variable,
+  as `{k & fcard S = 1 + k * p}` drops `P`, has its universes minimised against
+  the rigid ones, so an instance declared in the section is not found. Take the
+  hypothesis as an argument of each lemma, and state theorems after `End`. Give
+  instances by name to see an inconsistency in place of a timeout (2026-11-05).
+- A build that hangs on a `Definition` line, or `Check` taking 50 to 120 s
+  or more, in a section over presheaves, sieves, `glue_ty w`,
+  `psh_partial_ty`, `line_ty` or `ungl w`: their section `Context` variables
+  are slow to elaborate, 0.02 to 0.5 s as binders of each declaration. Make
+  `{Γ} {φ} {T}`, `w`, `K`, `E`, even `{Γ Δ : Psh}` binders of each
+  declaration. If they must stay, declare `w` and every variable whose type
+  mentions `glue_ty w` in one `Context` command. A statement naming a
+  problem and its restriction can also fail with an inconsistency there
+  (2026-10-30).
+- `pose`, `assert`, or a lemma stated separately, then "Unable to unify", "l
+  has type list@{u} ... expected list@{v}", or "universe inconsistency", where
+  the same term given inline works: each fixes its levels where it is written,
+  and a polymorphic statement's proof can order its universes but not equate
+  them with each other or with `R`'s. So `pose (Q := fun i w n => ...)` beside a
+  subcover from `IsCompact`, and a lemma `IsCompact (⊤ : box -> HProp)` beside
+  `stone_weierstrass`, fail. Conversely a transport lemma stated by a local
+  `assert` fails where a top-level lemma works. Try the other side of this before
+  anything else. State constants generally (`c : ennreal`, not `inl c`) and give
+  each instance as a term at its use (2026-11-04).
+- `IsCompact`, "universe inconsistency: Cannot enforce X = R.u0", or "cannot
+  ensure that Type@{..} is a subtype of Type@{..}": `IsCompact` quantifies
+  over the cover's index type, so one hypothesis has one index universe, and
+  `heine_borel_euclid` fixes it at `R`'s. A cover indexed by open sets of
+  `M`, or by a type quantifying over `vec -> HProp`, is refused. Index by
+  `nat` for a countable family, or by data (`vec * R`, or `R` naming a
+  centre and radius) with `LEM (merely (BallData a d))` in the set, as
+  `ball_set` and `compact_bound_local` do, or resize the sets with
+  `lower_subset`. `Base.continuous_base` and `open_base_least` need the
+  base's index in the subsets' universe, so for a base indexed by opens
+  prove continuity point by point and close with
+  `Interior.open_of_neighborhood` under `PropResizing` (2026-11-05).
+- "Cannot enforce Set = …" in a class quantifying over rings, as `IsIntegers
+  Z`: it fixes the ring's universe as one of its own, and `IsRing` is not
+  cumulative with `Int`'s in `Set`. Mapping a model into `Int` and into
+  itself needs `Z : Set`, a lemma argument and not a `Context` (2026-10-22).
+- `rind_out`, "no subterm matching `rind@{_ Set}`", on a `~ (tau x <= n)`
+  from `dec` or `gt_iff_not_leq`, which is `not@{Set}`: `stop_le` and
+  `stop_gt` take propositions above `Set`. Decide the event, `dec (stop_le
+  tau n x)` (2026-10-21).
+- A section `Let` whose body mentions `lintegral` (about forty universe
+  parameters), each lemma using it taking tens of seconds: use a `Local
+  Notation` (2026-10-19).
+- `Add Ring` or `Add Field` in a polymorphic section is refused, and
+  Coq-HoTT's reflective `ring` ran out of memory on `1 * e + 0 = e`: such a
+  section must be monomorphic, and its fixed universe reaches every type its
+  lemmas are used at. `R` is a `Monomorphic Axiom` for this reason;
+  `proofs.md` forbids new generic `Add Ring` sections (2026-10-21).
+- `exact (p @ ap _ q @ r^)` over declarations with dozens of universe
+  variables, failing on instances of `cpsh_mor` and `gp_t`: build it by
+  `refine (p @ _)`, `refine (ap _ q @ _)`, `exact r^`. Likewise rewrite with
+  `psh_pi_restr_value` before `apply elv_inj` (2026-10-29).

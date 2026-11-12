@@ -13,6 +13,11 @@ evidence each step leaves behind.
 | Review a landed section, when due | [reviewing.md](reviewing.md) | Findings under "Known defects" in the concept map; a `Review:` commit |
 | Review before merge | [review-checklist.md](review-checklist.md) | A green `make verify` and a commit |
 
+A session reads only the documents its kind of work needs: the entry
+documents in [entry/](entry/README.md), one per kind (porting, review
+and audit, citation sweep, defect fix), list them. The pitfalls in
+[pitfalls.md](pitfalls.md) are searched when a step fails, not read.
+
 The standards in `docs/standards/` say what the result must look like;
 this directory says how to get there. Neither is a work queue: open
 work lives in `docs/process/backlog.md`, dated, and nowhere else.

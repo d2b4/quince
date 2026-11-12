@@ -126,9 +126,9 @@ alone records it.
 
 ## Consolidating pitfalls
 
-Each review also consolidates one section of
-[pitfalls.md](pitfalls.md), a `##` heading: the one consolidated longest
-ago. Its commit message records it on a line of its own, `Pitfalls
+Each review also consolidates one section of the
+[pitfalls](pitfalls.md), one file under `pitfalls/`, named by the
+heading the index gives it: the one consolidated longest ago. Its commit message records it on a line of its own, `Pitfalls
 consolidated: <heading>`, so `git log --format=%B | grep '^Pitfalls
 consolidated:'` answers which is next. The commit that first consolidated
 the file says `all sections`; ties go in file order, and a heading split
@@ -141,16 +141,18 @@ off later counts from its parent's date.
 - Drop tails that name the file where a trap was first met, unless the
   fix depends on that file.
 - Remove entries for tool problems that no longer occur.
-- Split a section over about 300 lines by subject, keeping its name as
-  the prefix of the new headings, since hints cite sections by name. When
+- Split a section over about 300 lines by subject into files of their
+  own, each with a row in the index, keeping its name as the prefix of
+  the new headings, since hints cite sections by name. When
   a hint cites an entry by date or section, keep the citation true.
 
 Whether two entries describe the same trap takes judgment, so no script
 checks it. The file reached 2,162 lines and 331 entries by 2026-11-05,
 with seven bullets on `strip_truncations`, because nothing removed
 entries; consolidating it once and then at each review was the owner's
-request of that day. Between reviews, the file's header asks a session
-to search before adding.
+request of that day. Between reviews, the index asks a session to
+search before adding. The sections became files on 2026-11-11, when a
+heading's history moved with it.
 
 ## Defect IDs
 

@@ -54,10 +54,6 @@ Take the highest item in this order that is not blocked:
    The audit of [reviewing.md](reviewing.md) is not held back with the
    reviews: from `4c197fbb` on, one file is audited per five qualifying
    commits, sweep batches included, in whichever batch comes next.
-   The restructuring the owner approved on 2026-11-07
-   ([restructuring.md](restructuring.md)) now comes before every other
-   item, sweep batches and the candidates' sort included; remove this
-   sentence when it lands.
    Remove this item when the sweep is done.
 1. **A review, when one is due** ([reviewing.md](reviewing.md)). It
    reads one landed section of the map and records its findings as

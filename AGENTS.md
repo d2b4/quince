@@ -24,9 +24,16 @@ is `theories/` (namespace `Quince`). The rules it must satisfy are in
   its type: the `rocq-search` skill (`.claude/skills/rocq-search/SKILL.md`)
   runs Rocq's `Search` and `About` over every built module. Use it before
   reading `theories/` with grep, sed or cat.
-- To add or change a proof: read `docs/standards/README.md` (the rules)
-  and `docs/process/porting-workflow.md` (the steps), then the file
-  headers in the directory you are changing.
+- Once the batch's kind of work is chosen (by item in
+  `docs/process/selecting-sources.md`), read its entry document under
+  `docs/process/entry/` and the documents it lists, not every process
+  document: `porting.md` (a map node or foundation gap), `review.md`
+  (a review, or the audit when due), `citation-sweep.md`, or
+  `defect-fix.md`. `docs/process/entry/README.md` has the steps every
+  batch shares.
+- When a step fails, search the pitfalls by the error text
+  (`grep -rn '<words>' docs/process/pitfalls/`) rather than reading
+  them at the start; `docs/process/pitfalls.md` indexes them by tool.
 - To find where a theorem came from: `docs/sources/ledger.md`.
 - To build one file: `opam exec --switch=. -- dune build theories/<path>.vo`.
   Never run `rocq compile` on a file inside `theories/`: dune refuses to
