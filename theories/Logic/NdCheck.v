@@ -24,7 +24,7 @@
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets List DiagonalSum Lattice.
-From Quince.Combinatorics Require Import Maybe.
+From Quince.Combinatorics Require Import Maybe ListNoDup.
 From Quince.Logic Require Import Syntax NaturalDeduction FormEnum FormDec.
 
 Local Open Scope nat_scope.

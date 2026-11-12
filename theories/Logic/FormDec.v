@@ -2,8 +2,7 @@
     whose operations have decidable equality, terms have decidable
     equality ([decidablepaths_tm]); over a first-order signature whose
     function and predicate symbols have decidable equality, so do
-    formulas ([decidablepaths_form]). Membership of a list over a type
-    with decidable equality is decidable ([inlist_dec]). Arguments are
+    formulas ([decidablepaths_form]). Arguments are
     functions on [Fin k], compared at each of their finitely many
     points ([decidable_forall_fin]).
 
@@ -17,7 +16,6 @@
     1. Quantifiers over [Fin k]
     2. Terms
     3. Formulas
-    4. Membership of a list
 
     Layer: Logic.
 
@@ -187,24 +185,4 @@ Example form_dec_rel_total `{Funext}
   : (if form_dec (Sg := rel_sig) (H0 := fun a : Empty => match a with end)
           rel_total (fall (fex (rel_atom (n := 2) var0 var1)))
      then true else false) = false
-  := idpath.
-
-(** * 4. Membership of a list *)
-
-Fixpoint inlist_dec {A : Type} `{DecidablePaths A} (a : A) (l : list A) : Decidable (InList a l)
-  := match l with
-     | nil => inr idmap
-     | b :: m =>
-         match dec_paths b a with
-         | inl p => inl (inl p)
-         | inr np =>
-             match inlist_dec a m with
-             | inl i => inl (inr i)
-             | inr ni => inr (fun h => match h with inl p => np p | inr i => ni i end)
-             end
-         end
-     end.
-
-Example inlist_dec_example
-  : (if inlist_dec 2%nat (1%nat :: 2%nat :: nil) then true else false) = true
   := idpath.

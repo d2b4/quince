@@ -121,7 +121,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/NumberTheory/IntModFinite.v` | original [59] |
 | `theories/NumberTheory/Totient.v` | original [60] |
 | `theories/NumberTheory/Euler.v` | original [61] |
-| `theories/Combinatorics/ListNoDup.v` | original (lists without repetition; statement list from Stdlib `NoDup`, `Permutation_NoDup`) |
+| `theories/Combinatorics/ListNoDup.v` | original (lists without repetition; statement list from Stdlib `NoDup`, `Permutation_NoDup`; section 4, `inlist_dec` (moved from `Logic/FormDec`) and `list_nodup_dec`, shape of Rocq Stdlib 9.1.0 `Lists/ListDec.v` (128 lines) `In_decidable`, `NoDup_decidable`, answered in `Decidable` rather than `Prop`, nothing copied) |
 | `theories/NumberTheory/WilsonResidues.v` | original [62] |
 | `theories/NumberTheory/Wilson.v` | original [63] |
 | `theories/NumberTheory/IntCRT.v` | original, section 9's `ChineseRemainder` specialised [64] |
