@@ -22,7 +22,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types ExcludedMiddle.
+From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import Operations Notations Orders
  OrderedSquares HPropLattice Subsets RangeSum.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Pow.
@@ -93,8 +93,6 @@ Section StochasticStep.
       (dot_plus_r v u v), (dot_comm (x - xs) u), (dot_comm (x - xs) v), (dot_comm v u).
     ring_paths.
   Qed.
-
-  Context `{ExcludedMiddle}.
 
   (** At a minimiser of an [L]-smooth function, [|g x|² ≤ 2L (f x - f xs)]. *)
   Lemma grad_sq_le {n : nat} (L : R) (hL : 0 < L) (f : fvec (R := R) n -> R)

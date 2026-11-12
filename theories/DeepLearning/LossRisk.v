@@ -18,8 +18,9 @@
     (2018), arXiv 1710.10345v7: eq. (1) and Assumption 2, p. 2
     (rendered), and eq. (2) and the gradient in Lemma 1's proof, p. 3
     (rendered). The paper (p. 3) has the risk [β σ²_max(X)]-smooth, of
-    which [β Σᵢ ‖xᵢ‖²] is an upper bound; smoothness and [slope_below]
-    are under [ExcludedMiddle].
+    which [β Σᵢ ‖xᵢ‖²] is an upper bound; [slope_below] is under
+    [ExcludedMiddle], through [continuity_ab_min]; smoothness is not,
+    since S14-8 (2026-11-11).
 
     Contents:
     1. The risk of a loss and its gradient
@@ -111,8 +112,6 @@ Section Risk.
             = sum_fin N (fun i => (dl (dot (X i) w) - dl (dot (X i) v)) * X i j)).
     unfold loss_grad. rewrite sum_fin_minus. apply sum_fin_ext. intro i. ring_paths.
   Qed.
-
-  Context `{ExcludedMiddle}.
 
   (** If [ℓ'] is [β]-Lipschitz, [‖∇L(w) - ∇L(v)‖ ≤ β Σᵢ ‖xᵢ‖² ‖w - v‖]. *)
   Theorem loss_grad_lipschitz (dl : R -> R) (beta : R) (hb : 0 ≤ beta)

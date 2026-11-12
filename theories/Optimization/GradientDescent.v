@@ -16,7 +16,8 @@
     minimiser of [f], here step [1/L] and any point [xs]. Nesterov,
     *Lectures on Convex Optimization* (2018), Theorem 2.1.14, is
     cited for the same result and was not read: the book is closed.
-    Under [ExcludedMiddle].
+    No excluded middle since S14-8 (2026-11-11), when the descent
+    lemma's increment bound became Analysis/IncrementBound's.
 
     Contents:
     1. The step and its iterates
@@ -28,7 +29,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types ExcludedMiddle Spaces.Nat.Core.
+From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets Operations Notations Orders
   HPropLattice Subsets RangeSum.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
@@ -67,8 +68,6 @@ Section GradientDescent.
     apply path_forall; intro i.
     change (x i + - (/ L * g x i) + - z i = 1 * (x i + - z i) + - / L * g x i). ring_paths.
   Qed.
-
-  Context `{ExcludedMiddle}.
 
   (** * 2. Sufficient decrease *)
 

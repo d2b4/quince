@@ -25,7 +25,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types ExcludedMiddle.
+From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import FinSets Operations Notations Orders
   HPropLattice Subsets.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Pow.
@@ -95,8 +95,6 @@ Section GradientDescentLinear.
       by ring_paths.
     rewrite e4, e5. exact (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ hmu) h3).
   Qed.
-
-  Context `{ExcludedMiddle}.
 
   (** * 2. The linear rate under PL *)
 

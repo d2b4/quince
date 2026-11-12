@@ -8,7 +8,9 @@
     Cauchy-Schwarz. The descent lemma
     [f y ≤ f x + ⟨g x, y - x⟩ + L/2 |y - x|²] follows: along the
     segment from [x] to [y] the gap between [f] and the quadratic has a
-    non-positive derivative, so it does not increase.
+    non-positive derivative, so it does not increase, by
+    Analysis/IncrementBound's [increment_le_const], with no excluded
+    middle since S14-8 (2026-11-11).
 
     Original; Garrigos and Gower, *Handbook of Convergence Theorems for
     (Stochastic) Gradient Methods*, arXiv 2301.11235, Lemma 2.25, and
@@ -25,14 +27,14 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types ExcludedMiddle.
+From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import FinSets Operations Notations Orders.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import Module FreeModule.
 From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm.
 From Quince.Analysis Require Import Derivatives FrechetDerivative DirectionalDerivative Gradient
-  LineDerivative FTC.
+  LineDerivative IncrementBound.
 From Quince.Optimization Require Import ConvexVec.
 
 Local Open Scope hierarchy_scope.
@@ -126,8 +128,6 @@ Section Smooth.
       rewrite line_point_sub, dot_scalar_l, dot_scalar_r in h.
       refine (Rle_rewrite_r _ h). ring_paths.
   Qed.
-
-  Context `{ExcludedMiddle}.
 
   Theorem descent_lemma {n : nat} (L : R) (hL : 0 ≤ L) (f : fvec (R := R) n -> R)
     (g : fvec n -> fvec n) (hf : IsSmoothVec L f g) (x y : fvec n)

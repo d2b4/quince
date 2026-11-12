@@ -30,7 +30,7 @@ From Quince.Hierarchy Require Import List Operations Notations Orders.
 From Quince.Combinatorics Require Import ListSum ListSumMap.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
 From Quince.Numbers Require Import Linarith.
-From Quince.Analysis Require Import Derivatives FTC.
+From Quince.Analysis Require Import Derivatives IncrementBound.
 From Quince.MDP Require Import StochasticPolicy BanditSoftmax BanditSmooth.
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
