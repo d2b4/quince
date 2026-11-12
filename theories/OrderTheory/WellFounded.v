@@ -35,7 +35,7 @@
     License: BSD 2-clause, derived from Coq-HoTT; notice in
     docs/sources/licenses/Coq-HoTT.md. *)
 
-From HoTT Require Import Basics Types Spaces.Nat.Core.
+From HoTT Require Import Basics Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders.
 Local Open Scope hierarchy_scope.
 

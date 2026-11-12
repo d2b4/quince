@@ -17,7 +17,7 @@
     docs/sources/licenses/UniMath.md. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Operations Orders CompleteLattice.
+From Quince.Hierarchy Require Import CompleteLattice.
 
 (** * 1. Upper bounds and least upper bounds *)
 

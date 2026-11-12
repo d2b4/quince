@@ -99,25 +99,3 @@ reading lists of sections 22–32, with proof ideas, are under
 ## Known defects, in the order the process takes them
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
-
-S3-12, found by the review of section 3 (2026-11-12): 51 of the 79
-files section 3's rows name (the 78 under `OrderTheory/` and
-`Hierarchy/CompleteLattice`) import modules they compile without, 101
-imports in all: 62 of Quince modules (`Preorders` in 13 files, `Orders`
-in 11, `ScottContinuous` in 9), 39 of kernel modules (`Types` in 21,
-`Truncations.Core` in 11). Each import of each file was removed in a
-scratch copy compiled against the built tree, one module at a time, and
-then each file's list at once: every file compiles with its whole list
-removed. The per-file lists are in the message of the commit `Review:
-section 3 (Order theory and domains)` of this date. The import cleanup
-of 01cfca56 missed them. Gains: the files import what they use
-([imports-and-layers.md](standards/imports-and-layers.md)). What builds
-on them: all of `OrderTheory/`, seven files of `Logic/` and
-`TypeTheory/` that import it, and the files that import
-`Hierarchy/CompleteLattice`, so the rebuild is small. Fix, one batch, by
-the method of the backlog line of 2026-11-12 on needless imports: remove
-the imports in dependency order over a scratch copy of the tree, keep a
-removal only when `Set Printing All. Print Module` of the module, and
-`Print` of each transparent definition, stay byte for byte the same,
-add the import to any file further up that then fails, and run `make
-verify`.

@@ -26,7 +26,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core.
 From Quince.OrderTheory Require Import
-  Preorders DirectedSets DCPOs WayBelow ScottTopology IntrinsicApartness
+  DCPOs WayBelow IntrinsicApartness
   ContinuousDCPO DCPOBasis SharpElements HausdorffSeparated.
 
 Local Open Scope dcpo_scope.

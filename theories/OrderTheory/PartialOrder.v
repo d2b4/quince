@@ -25,8 +25,8 @@
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)
 
-From HoTT Require Import Basics Types Universes.HSet.
-From Quince.Hierarchy Require Import Operations Orders.
+From HoTT Require Import Basics Types.
+From Quince.Hierarchy Require Import Orders.
 
 (** * 1. The record, its constructor, and accessors *)
 

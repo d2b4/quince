@@ -27,10 +27,10 @@
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)
 
-From HoTT Require Import Basics Types Truncations.Core Universes.TruncType.
+From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import Operations Subsets.
 From Quince.OrderTheory Require Import
-  Preorders DirectedSets DCPOs ScottContinuous ScottContinuousMaps WayBelow
+  Preorders DirectedSets DCPOs ScottContinuousMaps WayBelow
   ContinuousDCPO ContinuousInterpolation.
 
 Local Open Scope dcpo_scope.

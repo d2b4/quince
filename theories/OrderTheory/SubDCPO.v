@@ -19,7 +19,7 @@
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)
 
-From HoTT Require Import Basics Types Truncations.Core.
+From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import Subsets.
 From Quince.OrderTheory Require Import
   Preorders DirectedSets LeastUpperBounds DCPOs ScottContinuous

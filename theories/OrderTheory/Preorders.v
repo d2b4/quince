@@ -17,7 +17,7 @@
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)
 
-From HoTT Require Import Basics Types Truncations.Core.
+From HoTT Require Import Basics Truncations.Core.
 From Quince.Hierarchy Require Import Subsets.
 
 (** * 1. Subtypes *)

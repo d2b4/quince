@@ -20,10 +20,10 @@
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)
 
-From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import Operations HPropLattice CompleteLattice Subsets.
+From HoTT Require Import Basics Truncations.Core.
+From Quince.Hierarchy Require Import Operations Subsets.
 From Quince.OrderTheory Require Import
-  Preorders DirectedSets DCPOs ScottTopology.
+  DirectedSets DCPOs ScottTopology.
 
 Local Open Scope dcpo_scope.
 

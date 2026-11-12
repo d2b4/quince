@@ -28,8 +28,8 @@
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)
 
-From HoTT Require Import Basics Types Truncations.Core Universes.HSet.
-From Quince.Hierarchy Require Import Operations Orders.
+From HoTT Require Import Basics.
+From Quince.Hierarchy Require Import Orders.
 From Quince.OrderTheory Require Import
   LeastUpperBounds DirectedSets PartialOrder.
 

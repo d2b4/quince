@@ -30,8 +30,8 @@
     docs/sources/licenses/Coq-HoTT.md. *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders.
-From Quince.OrderTheory Require Import WellFounded Ordinal Simulation.
+From Quince.Hierarchy Require Import Operations Notations.
+From Quince.OrderTheory Require Import Ordinal Simulation.
 Local Open Scope hierarchy_scope.
 
 (** * 1. The initial segment at an element, the inclusion a simulation *)

@@ -20,7 +20,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core Colimits.Quotient.
 From Quince.OrderTheory Require Import
-  Preorders PartialOrder MonotoneMaps PointedPartialOrder QuotientPartialOrder.
+  Preorders PartialOrder PointedPartialOrder QuotientPartialOrder.
 
 Section Smash.
 

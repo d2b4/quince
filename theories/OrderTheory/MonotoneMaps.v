@@ -20,7 +20,7 @@
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)
 
-From HoTT Require Import Basics Types Universes.HSet.
+From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import Orders.
 From Quince.OrderTheory Require Import PartialOrder.
 

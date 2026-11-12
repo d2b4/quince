@@ -26,8 +26,8 @@
     docs/sources/licenses/Coq-HoTT.md. *)
 
 From HoTT Require Import Basics Types Truncations.Core Colimits.Quotient.
-From Quince.Hierarchy Require Import Operations Notations Orders.
-From Quince.OrderTheory Require Import WellFounded Ordinal Simulation
+From Quince.Hierarchy Require Import Operations Notations.
+From Quince.OrderTheory Require Import Ordinal Simulation
   InitialSegment OrdinalOfOrdinals.
 Local Open Scope hierarchy_scope.
 

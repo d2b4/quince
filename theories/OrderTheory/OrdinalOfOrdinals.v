@@ -29,8 +29,8 @@
     License: BSD 2-clause, derived from Coq-HoTT; notice in
     docs/sources/licenses/Coq-HoTT.md. *)
 
-From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders.
+From HoTT Require Import Basics Types.
+From Quince.Hierarchy Require Import Operations Notations.
 From Quince.OrderTheory Require Import WellFounded Ordinal Simulation InitialSegment.
 Local Open Scope hierarchy_scope.
 

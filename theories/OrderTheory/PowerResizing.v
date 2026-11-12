@@ -29,7 +29,7 @@
     docs/sources/licenses/Coq-HoTT.md. *)
 
 From HoTT Require Import Basics Types Universes.TruncType Truncations.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders Smallness.
+From Quince.Hierarchy Require Import Operations Notations Smallness.
 From Quince.OrderTheory Require Import Injection Ordinal Simulation
   InitialSegment OrdinalOfOrdinals.
 Local Open Scope hierarchy_scope.

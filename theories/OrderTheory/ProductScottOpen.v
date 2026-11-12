@@ -19,7 +19,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core.
 From Quince.OrderTheory Require Import
-  Preorders DirectedSets DCPOs ScottContinuous ScottContinuousMaps ProductDCPO
+  DirectedSets DCPOs ScottContinuousMaps ProductDCPO
   ScottTopology.
 
 Local Open Scope dcpo_scope.

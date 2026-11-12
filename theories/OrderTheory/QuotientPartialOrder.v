@@ -23,7 +23,7 @@
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)
 
-From HoTT Require Import Basics Types Truncations.Core Colimits.Quotient Universes.HProp
+From HoTT Require Import Basics Types Truncations.Core Colimits.Quotient
   Universes.TruncType.
 From Quince.OrderTheory Require Import Preorders PartialOrder MonotoneMaps PointedPartialOrder.
 

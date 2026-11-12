@@ -19,8 +19,8 @@
 
 From HoTT Require Import Basics Types Truncations.Core.
 From Quince.OrderTheory Require Import
-  DirectedSets DCPOs WayBelow ProductDCPO ScottTopology ContinuousDCPO
-  ContinuousInterpolation ProductDCPOBasis ProductScottOpen HausdorffSeparated
+  DCPOs ProductDCPO ScottTopology ContinuousDCPO
+  ContinuousInterpolation ProductDCPOBasis ProductScottOpen
   MaximalElements.
 
 Local Open Scope dcpo_scope.

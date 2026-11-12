@@ -33,9 +33,9 @@
 
 From HoTT Require Import Basics Types Universes.TruncType Truncations.Core
   ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Orders Subsets Smallness.
+From Quince.Hierarchy Require Import Operations Notations Subsets Smallness.
 From Quince.OrderTheory Require Import Injection Ordinal Simulation
-  InitialSegment OrdinalOfOrdinals PowerResizing SegmentImages.
+  OrdinalOfOrdinals PowerResizing SegmentImages.
 Local Open Scope hierarchy_scope.
 
 Section Hartogs.

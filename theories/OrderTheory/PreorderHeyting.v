@@ -25,9 +25,9 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Colimits.Quotient.
-From Quince.Hierarchy Require Import Operations Notations Lattice LatticeOrder BoundedLattice
-  Complement DistributiveLattice BooleanAlgebra Exponential Heyting.
+From HoTT Require Import Basics Colimits.Quotient.
+From Quince.Hierarchy Require Import Notations LatticeOrder
+  DistributiveLattice BooleanAlgebra Exponential Heyting.
 From Quince.OrderTheory Require Import PreorderLattice.
 Local Open Scope hierarchy_scope.
 

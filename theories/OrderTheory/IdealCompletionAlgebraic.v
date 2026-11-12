@@ -26,7 +26,7 @@
 From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import Operations Orders.
 From Quince.OrderTheory Require Import
-  Preorders DirectedSets LeastUpperBounds DCPOs WayBelow DCPOBasis
+  DirectedSets LeastUpperBounds DCPOs WayBelow
   AlgebraicDCPO CompactBasis HausdorffSeparated AbstractBasis IdealCompletion.
 
 Local Open Scope dcpo_scope.

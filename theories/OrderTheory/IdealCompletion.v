@@ -28,7 +28,7 @@
     docs/sources/licenses/UniMath.md. *)
 
 From HoTT Require Import Basics Types Truncations.Core.
-From Quince.OrderTheory Require Import Preorders DirectedSets DCPOs WayBelow SubDCPO
+From Quince.OrderTheory Require Import DirectedSets DCPOs WayBelow SubDCPO
   DepProductDCPO HPropDCPO DCPOBasis ContinuousDCPO AbstractBasis.
 
 Local Open Scope dcpo_scope.
