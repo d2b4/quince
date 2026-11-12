@@ -17,10 +17,12 @@
 
     Original; Avigad, Hölzl and Serafin, A formally verified proof of
     the central limit theorem, arXiv 1405.7012v3, section 4.1, pages 25
-    and 26, the Portmanteau theorem, condition 1 giving condition 3
-    "by approximating ... by continuous step functions", for the
-    statement; the proof here approximates [g] by step functions with
-    jumps at continuity points.
+    and 26, the Portmanteau theorem, condition 1 giving condition 3,
+    for the statement only. The paper goes from 1 to 3 through
+    condition 2, by Skorohod's theorem; its "continuous step
+    functions" (page 26) approximate an indicator, for condition 3
+    giving condition 1 (WeakDistribution). The proof here approximates
+    [g] by step functions with jumps at continuity points.
 
     Contents:
     1. A grid of continuity points

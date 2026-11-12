@@ -11,8 +11,13 @@
     form for identically distributed random variables.
 
     Original; Chung, *A Course in Probability Theory*, Theorem 5.1.2
-    (Rajchman), and Durrett, *Probability: Theory and Examples*,
-    section 2.3 (Theorem 2.3.5), for the statements.
+    (Rajchman), for the statement. Durrett, *Probability: Theory and
+    Examples*, 5th edition, Theorem 2.3.5 (p. 69), is the i.i.d. case
+    with [E X⁴ < ∞] and the conclusion [S_n / n → μ]; the theorem here
+    asks pairwise independence and bounded variances instead, concludes
+    for the centred average, and is proved by Rajchman's argument
+    through the squares rather than Durrett's fourth-moment bound;
+    StrongLawIID derives Durrett's statement from it.
 
     Contents:
     1. The tail events and the exceptional set

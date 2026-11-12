@@ -6,9 +6,14 @@
     [(f - E f)²] on the event [t ≤ |f - E f|] is Chebyshev's inequality
     [t² P(|f - E f| ≥ t) ≤ Var f].
 
-    Original; Durrett, *Probability: Theory and Examples*, sections 1.6
-    (Theorem 1.6.4) and 2.2, for the statements. The finite-space
-    versions are Markov.
+    Original; Durrett, *Probability: Theory and Examples*, 5th edition
+    (version of January 11, 2019), sections 1.6 and 2.2, for the
+    statements. [markov] is the outer inequality of Theorem 1.6.4
+    (p. 29), [i_A P(X ∈ A) ≤ E φ(X)], for the variable [f] itself, any
+    event on which [t ≤ f] in place of [X ∈ A], and [f] integrable,
+    which Durrett does not ask; its middle term [E (φ(X); X ∈ A)] is not
+    stated. [chebyshev] is (1.6.1) (p. 30) for [f - E f]. The
+    finite-space versions are Markov.
 
     Contents:
     1. Markov's inequality

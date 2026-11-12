@@ -5,7 +5,8 @@
     and a martingale with equality. On a measure with every set of finite
     measure, which a probability measure is, the martingale condition is
     [E[Y (n+1) | F n] = Y n] for the conditional expectation of
-    CondExpL1, and the submartingale condition is [E[Y (n+1) | F n] ≥ Y n].
+    CondExpL1, and a submartingale has [E[Y (n+1) | F n] ≥ Y n] (the
+    converse, for submartingales, is not proved).
     The conditions extend from one step to any [m ≤ n], so the
     expectations of a martingale are constant and those of a
     submartingale increase.
@@ -19,8 +20,14 @@
     FormalML project).
     Changes: defined by the integrals over the sets of the filtration,
     over any measure, and shown to agree with the conditional
-    expectation on [L¹] on a finite measure, rather than defined through
-    almost-everywhere inequalities between conditional expectations.
+    expectation on [L¹] on a finite measure (both ways for martingales,
+    one way for submartingales), rather than defined through
+    almost-everywhere inequalities between conditional expectations; so
+    [is_sub_martingale_lt] and [is_martingale_lt] are stated by the
+    integrals over the sets of [F m], not by conditional expectations;
+    [is_sub_martingale_neg] and [is_super_martingale_neg] one direction
+    each, the negation of a super- (sub-)martingale a sub-
+    (super-)martingale, not as iffs.
 
     Contents:
     1. Processes and martingales

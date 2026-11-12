@@ -13,7 +13,8 @@
     [process_stopped_at_martingale_expectation_0],
     [process_stopped_at_sub_martingale_expectation_0]; the module names
     no author; IBM's FormalML project).
-    Changes: stopping times with values in [nat]; the inequality
+    Changes: stopping times with values in [nat], bounded by [N]
+    everywhere, where upstream asks the bound almost surely; the inequality
     [E Y_τ ≤ E Y_N] for submartingales, which FormalML does not state,
     from the transform by [{τ ≤ n}].
 

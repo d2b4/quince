@@ -16,7 +16,11 @@
 
     Original, following van Handel, Probability in High Dimension (APC
     550 notes, Princeton, version of 2016-12-21), section 3.2,
-    Corollary 3.9 and Theorem 3.11 (p. 52).
+    Theorem 3.11 (p. 52), both its sub-Gaussian bound and its tail, the
+    tail for [t ≥ 0]; it assumes [c i > 0] for every [i] (and
+    [Σ_{i<n} c_i² > 0] for the tail), which the theorem does not. The
+    proof's use of Corollary 3.9 (p. 51) is replaced by the step in
+    Probability/McDiarmidIncrement, for the Doob martingale only.
 
     Contents:
     1. McDiarmid's inequality

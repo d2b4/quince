@@ -8,11 +8,13 @@
     [+∞] ([right_limit]). It is the bound behind Stein's equation
     (SteinBounded).
 
-    Original, following Ross, Fundamentals of Stein's method,
-    Probability Surveys 8 (2011), arXiv 1109.1880v1, Lemma 2.5 (page 9),
-    for the solution and the shape of its bounds; the constants here
-    are cruder and the second-derivative bound is argued afresh, by
-    applying the first-derivative bound to [f'].
+    Original. Ross, Fundamentals of Stein's method, Probability
+    Surveys 8 (2011), arXiv 1109.1880v1, Lemma 2.5 (page 9), states
+    the bounds on the solution of Stein's equation that this tail
+    bound serves (SteinBounded, SteinSolution); Ross gives no proof,
+    referring to Chen, Goldstein and Shao, and states no Mills-type
+    bound, so this file is a step towards those bounds, not a result
+    of that paper.
 
     Contents:
     1. The tail bound on the right

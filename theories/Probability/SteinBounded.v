@@ -10,9 +10,10 @@
 
     Original, following Ross, Fundamentals of Stein's method,
     Probability Surveys 8 (2011), arXiv 1109.1880v1, Lemma 2.5 (page 9),
-    for the solution and the shape of its bounds; the constants here
-    are cruder and the second-derivative bound is argued afresh, by
-    applying the first-derivative bound to [f'].
+    item 1 only, with cruder constants: [|g| ≤ 2 M] and [|g'| ≤ 3 M]
+    where Ross has [√(π/2) M] and [2 M], for [M] bounding [|k|], in
+    Ross [h] minus its normal expectation. The bounds hold for any bounded solution; its
+    existence is in SteinSolution. Item 2 is not proved here.
 
     Contents:
     1. Bounded functions times the density

@@ -9,8 +9,13 @@
     the law of [f]; in particular [E f] is the mean of its law.
 
     Original; Folland, *Real Analysis*, section 10.1, and Durrett,
-    *Probability: Theory and Examples*, section 1.6 (Theorem 1.6.9, the
-    change of variables formula), for the statements.
+    *Probability: Theory and Examples*, 5th edition, Theorem 1.6.9
+    (p. 32, the change of variables formula), for the statements. Of
+    Theorem 1.6.9 this file has the case [S = R] of a real random
+    variable, as an equation of real expectations for measurable [g].
+    Measure/ChangeOfVariables has any measurable codomain
+    ([integral_pushforward]) and the case [g ≥ 0] in [[0, ∞]]
+    ([lintegral_pushforward]).
 
     Contents:
     1. The expectation

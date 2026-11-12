@@ -19,9 +19,16 @@
     one: one proof shared between the independence and an
     integrability fixes universes that the two cannot both meet.
 
-    Original; Durrett, *Probability: Theory and Examples*, Theorem 2.1.7
-    (the π-λ route to grouping independent variables), for the
-    statement.
+    Original; Durrett, *Probability: Theory and Examples*, 5th edition
+    (version of January 11, 2019), for the statements:
+    [leave_out_sum_independent] is the case of Theorem 2.1.10 (p. 47)
+    with two groups, the terms below [n] but [i], taken through [h k],
+    summed and then through [u], and the term [f i] through [v];
+    [expectation_leave_out_product] adds the integrable case of the
+    product formula of Theorem 2.1.12 (p. 48); [leave_out_moments] is
+    its case [v y = y] and [v y = y²] for a bounded continuous [u]. The
+    grouping goes through Theorem 2.1.9 and the π-λ argument of the
+    proof of Theorem 2.1.7 (p. 46), in IndependentSelection.
 
     Contents:
     1. All indices but one

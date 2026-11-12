@@ -17,8 +17,13 @@
     Original; Mathlib [MeasureTheory/Function/ConvergenceInDistribution]
     at 56a0058 ([TendstoInDistribution.prodMk_of_tendstoInMeasure_const],
     Slutsky's theorem for the pair, and its continuous images) for the
-    statement; the sum and the product are its images under addition and
-    multiplication, proved here by closeness in probability.
+    statement; here for real random variables, with the limit [f0] on
+    the same space as the [f n] (Mathlib's limit may live on another
+    space), and only its images under addition (Mathlib's
+    [TendstoInDistribution.add_of_tendstoInMeasure_const]) and
+    multiplication, proved here by closeness in probability; the joint
+    convergence of the pair and its other continuous images are not
+    proved.
 
     Contents:
     1. Tightness

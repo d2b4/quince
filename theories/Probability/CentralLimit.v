@@ -18,8 +18,15 @@
     Original, following Ross, Fundamentals of Stein's method,
     Probability Surveys 8 (2011), arXiv 1109.1880v1, Theorem 3.2 with
     Lemmas 3.3 and 3.4 (pages 10 and 11), in the third-moment form the
-    remark after Theorem 3.2 (page 10) mentions; the variables need
-    not be identically distributed. The normalised sum and Stein's
+    remark after Theorem 3.2 (page 10) mentions without stating it; the
+    variables need not be identically distributed. Theorem 3.2 bounds
+    the Wasserstein distance, a supremum over every [h] with
+    [|h'| ≤ 1], by [Σ E |Xᵢ|³ / n^{3/2} + √2 √(Σ E Xᵢ⁴) / (√π n)];
+    [clt_bound] instead bounds [|E h (W) - c|] for each [h] separately,
+    needs [h] bounded, has a constant depending on [H] and [|c|] and
+    other constants, and so bounds no Wasserstein distance; in place of
+    Ross's Theorem 3.1 it uses SteinTransfer's identity for the one
+    [h]. The normalised sum and Stein's
     step are in SteinStep since fix S6-21 (2026-10-23).
 
     Contents:

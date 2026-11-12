@@ -13,9 +13,12 @@
     independence of [h k ∘ g k] from that of [g], at the same universes,
     and needs no countable choice.
 
-    Original; Durrett, *Probability: Theory and Examples*, Theorem 2.1.12
-    (expectations of products of independent variables), for the
-    statement.
+    Original; Durrett, *Probability: Theory and Examples*, 5th edition
+    (version of January 11, 2019), Theorem 2.1.13 (p. 49), case (b),
+    for the statement, applied to the variables [h k ∘ g k], whose
+    independence is the case of Theorem 2.1.10 (p. 47) with one term
+    in each group; every [h k ∘ g k] is taken integrable, those from
+    [N] on too. Theorem 2.1.12 (p. 48) is its case [N = 2].
 
     Contents:
     1. Products of integrable variables

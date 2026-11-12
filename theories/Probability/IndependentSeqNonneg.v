@@ -9,9 +9,11 @@
     factors. No σ-algebra is generated, so nothing here needs countable
     choice.
 
-    Original; Durrett, *Probability: Theory and Examples*, Theorem 2.1.12
-    (expectations of products of independent variables), for the
-    statement.
+    Original; Durrett, *Probability: Theory and Examples*, 5th edition
+    (version of January 11, 2019), Theorem 2.1.13 (p. 49), case (a),
+    for the statement, with every [g k] integrable added, so that the
+    expectation of the product is finite; Durrett's case (a) asks no
+    integrability, its expectations possibly infinite.
 
     Contents:
     1. Measurability of products

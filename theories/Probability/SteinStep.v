@@ -14,8 +14,11 @@
     Original, following Ross, Fundamentals of Stein's method,
     Probability Surveys 8 (2011), arXiv 1109.1880v1, Lemma 3.4
     (page 11), in the third-moment form the remark after Theorem 3.2
-    (page 10) mentions; the variables need not be identically
-    distributed. Split from CentralLimit (fix S6-21, 2026-10-23).
+    (page 10) mentions without stating it; the variables need not be
+    identically distributed. The first term of the bound is (3.5)'s,
+    with [Σ E |Xᵢ|³ ≤ n β]; the second is [B₂ / √n], from [|g''|] and
+    [E |Xᵢ| ≤ 1], in place of (3.5)'s [|f'| √(Σ E Xᵢ⁴) / n]. Split
+    from CentralLimit (fix S6-21, 2026-10-23).
 
     Contents:
     1. The normalised sum

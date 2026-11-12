@@ -481,3 +481,18 @@ maintain status columns. Pitfalls met while proving are in
   read: Lebl, *Basic Analysis II*, version 6.3, is in the library and has
   the derivative on `R`ⁿ and the chain rule (Theorem 8.3.7) in section
   8.3; its other results were not looked for.
+- 2026-11-12: the citation sweep of section 6 (batch 133) marked eight
+  files under `theories/Probability/` source unread, their books closed
+  and not in the library: Williams, *Probability with Martingales*, E14.2
+  and section 9.7, for `Azuma`, `CondExpIndependent` and
+  `MartingaleDifference`; Boucheron, Lugosi and Massart, *Concentration
+  Inequalities*, Lemma 2.2 and Theorem 2.8, for `Azuma` and
+  `MartingaleDifference`; Folland, *Real Analysis*, Theorem 2.28 and
+  sections 1.3, 1.5 and 10.1, for `DensityMeasure`, `DistributionFunction`,
+  `ProbabilityMeasure` and `RandomVariable`; and Chung, *A Course in
+  Probability Theory*, Theorem 5.1.2, for `StrongLawBounds`. None names an
+  edition. Read them and record the verdicts in
+  `docs/sources/citation-sweep/06-probability.md`, or cite a work that can
+  be read: Durrett, *Probability: Theory and Examples*, 5th edition
+  (version of January 11, 2019), the author's free PDF, covers the
+  martingale, independence and strong-law material.

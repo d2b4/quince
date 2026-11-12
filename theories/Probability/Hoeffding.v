@@ -13,7 +13,11 @@
 
     Original, following Boucheron, Lugosi and Massart, *Concentration
     Inequalities* (2013), Theorem 2.8, and Vershynin, *High-Dimensional
-    Probability* (2018), Theorem 2.2.6, for the statements.
+    Probability* (2018), Theorem 2.2.6, for the statements. Against
+    Vershynin's Theorem 2.2.6 (p. 17): an independent sequence in place
+    of [N] independent variables, [a_k < b_k] strictly where Vershynin
+    allows [m_i = M_i], and [t ≥ 0] in place of [t > 0]; the two-sided
+    bound and the union bound are added.
 
     Contents:
     1. Sums of independent sub-Gaussian variables

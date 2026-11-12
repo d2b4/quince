@@ -24,9 +24,15 @@
     [HasTrChoice 0 nat] as a section hypothesis. Expectations of
     products need none of this (IndependentBlock).
 
-    Original; Durrett, *Probability: Theory and Examples*, Theorems
-    2.1.7 and 2.1.12 (the π-λ route to grouping independent variables),
-    for the statements.
+    Original; Durrett, *Probability: Theory and Examples*, 5th edition
+    (version of January 11, 2019), Theorem 2.1.9 (p. 47), for the
+    statement, in its case of two groups, the selected terms below [n]
+    and the single term [f j], whose events [f j⁻¹(B)] for measurable
+    [B] are taken directly, as they form [σ(f j)]; by the π-λ
+    argument of the proof of Theorem 2.1.7 (p. 46), on the π-system of
+    the selected intersections, for one π-system against one fixed
+    event. [measurable_select_term] is the step [fᵢ(...) ∈ Gᵢ] of the
+    proof of Theorem 2.1.10 (p. 47).
 
     Contents:
     1. Selections that leave an index out

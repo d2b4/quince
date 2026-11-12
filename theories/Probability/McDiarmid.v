@@ -14,7 +14,11 @@
     Original, following van Handel, Probability in High Dimension (APC
     550 notes, Princeton, version of 2016-12-21), section 3.2,
     Theorem 3.11 (p. 52), whose proof applies the Azuma-Hoeffding
-    inequality to the Doob martingale of [f (X_1, ..., X_n)].
+    inequality to the Doob martingale of [f (X_1, ..., X_n)]. Of that
+    theorem this file proves only the tail, with Azuma's constant;
+    the sub-Gaussian bound with proxy [Σ c_i² / 4] and the sharp tail
+    are in Probability/McDiarmidSharp. It assumes [c i > 0] for every
+    [i] and [Σ_{i<n} c_i² > 0], which the theorem does not.
 
     Contents:
     1. McDiarmid's inequality with Azuma's constant

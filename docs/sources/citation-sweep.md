@@ -48,8 +48,12 @@ A row names the source's version and the locator read, and the date.
    (2026-11-12): the 97 unswept files its map file names (88 under
    `theories/Analysis/`, six under `theories/Reals/`, three under
    `theories/Topology/`), which finished it; 14 of them cite closed books
-   (Spivak's two, Apostol, Folland) and are source unread. Section 6 is
-   next.
+   (Spivak's two, Apostol, Folland) and are source unread. Section 6
+   began in batch 133 (2026-11-12) with the 71 unswept files under
+   `theories/Probability/` that its map file names; eight cite closed
+   books (Williams, Folland, Chung) and are source unread. Its other 126
+   unswept files (under `theories/Measure/`, `StatsBook/`, `Analysis/`,
+   `Statistics/` and `LinearAlgebra/`) are next.
 
 The back-fill of 2026-11-11 gave the 92 verdicts "differs, says so" and
 "overstated, reworded" recorded before batch 22 their remainders under
@@ -72,11 +76,11 @@ none overstated, but one cited the wrong page and one the wrong section.
 
 | Verdict | Files |
 | --- | --- |
-| matches | 844 |
-| differs, says so | 590 |
-| overstated, reworded | 211 |
-| wrong result or page | 153 |
-| source unread | 24 |
+| matches | 870 |
+| differs, says so | 596 |
+| overstated, reworded | 231 |
+| wrong result or page | 164 |
+| source unread | 32 |
 
 ## Report (2026-11-11)
 
@@ -219,7 +223,7 @@ proposes map rows.
 | 3. Order theory and domains | 72 | 13 | [03-order-theory.md](citation-sweep/03-order-theory.md) |
 | 4. Combinatorics | 68 | 25 | [04-combinatorics.md](citation-sweep/04-combinatorics.md) |
 | 5. Analysis | 123 | 21 | [05-analysis.md](citation-sweep/05-analysis.md) |
-| 6. Probability and statistics | 18 | 5 | [06-probability.md](citation-sweep/06-probability.md) |
+| 6. Probability and statistics | 89 | 21 | [06-probability.md](citation-sweep/06-probability.md) |
 | 7. Category theory | 47 | 12 | [07-category-theory.md](citation-sweep/07-category-theory.md) |
 | 9. Algebra | 39 | 13 | [09-algebra.md](citation-sweep/09-algebra.md) |
 | 10. Number theory | 15 | 4 | [10-number-theory.md](citation-sweep/10-number-theory.md) |

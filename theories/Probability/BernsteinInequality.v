@@ -13,7 +13,8 @@
     Original, following Vershynin, *High-Dimensional Probability*, 1st
     ed. (2018; the author's PDF of 2024-05-20), Theorem 2.8.4 and
     Exercises 2.8.5 and 2.8.6, p. 38, for the statements. The tail is
-    stated for any [v ≥ σ²], [v > 0]; the book's is the case [v = σ²].
+    stated for any [v ≥ σ²], [v > 0]; the book's is the case [v = σ²]
+    when [σ² > 0], and its case [σ² = 0] is not stated here.
 
     Contents:
     1. The moment generating function of one bounded variable

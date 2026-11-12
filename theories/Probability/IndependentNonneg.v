@@ -7,8 +7,13 @@
     of [E φₙ(f) E ψₙ(g)], that is [E f E g]: [f g] is integrable with
     [E (f g) = E f E g].
 
-    Original; Durrett, *Probability: Theory and Examples*, section 2.1
-    (Theorem 2.1.12), for the statement.
+    Original; Durrett, *Probability: Theory and Examples*, 5th edition
+    (version of January 11, 2019), section 2.1, Theorem 2.1.12 (p. 48),
+    for the statement: its particular case [E f(X) g(Y) = E f(X) E g(Y)]
+    for non-negative [f(X)], [g(Y)] that are also integrable, where
+    Durrett's non-negative case needs no integrability. Its first part,
+    [E h(X, Y)] as a double integral against the two laws, is not
+    stated.
 
     Contents:
     1. Approximants

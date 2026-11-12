@@ -19,7 +19,9 @@
     [process_stopped_at_martingale]; the modules name no author; IBM's
     FormalML project).
     Changes: the transform by the indicators of predictable sets only,
-    not by bounded predictable processes; stopping times with values in
+    not by bounded predictable processes, and starting at [Y 0] rather
+    than at [0], so it is upstream's [martingale_transform] plus [Y 0];
+    stopping times with values in
     [nat]; the martingale conditions by integrals over the sets of the
     filtration (Martingale).
 

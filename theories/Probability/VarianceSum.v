@@ -9,8 +9,10 @@
     it plus [cₙ²], so by induction the variance of [Σ_{k < n} fₖ] is
     [Σ_{k < n} Var fₖ].
 
-    Original; Durrett, *Probability: Theory and Examples*, section 2.2
-    (Theorem 2.2.1), for the statement.
+    Original; Durrett, *Probability: Theory and Examples*, 5th edition
+    (version of January 11, 2019), section 2.2, Theorem 2.2.1 (p. 56),
+    for the statement, under pairwise independence where Durrett asks
+    only that the [fₖ] be uncorrelated.
 
     Contents:
     1. Finite sums

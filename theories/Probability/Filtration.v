@@ -13,8 +13,12 @@
     ProbTheory/SigmaAlgebras ([IsFiltration], [is_filtration_le]) and
     ProbTheory/RandomVariable ([IsAdapted]); the modules name no author;
     IBM's FormalML project).
-    Changes: stopping times with values in [nat], not [option nat]; the
-    filtration a class over families of subsets, not over records of
+    Changes: stopping times with values in [nat], not [option nat], and
+    defined by the events [{τ ≤ n}] (upstream's [is_stopping_time_alt])
+    rather than [{τ = n}]; of [is_stopping_time_as_alt] only the
+    direction from [{τ ≤ n}] to [{τ = n}] ([stopping_eq]); the filtration
+    a class over families of subsets, each inside the ambient σ-algebra
+    (upstream's separate [IsSubAlgebras]), not over records of
     σ-algebras.
 
     Contents:

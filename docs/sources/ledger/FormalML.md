@@ -23,7 +23,7 @@
 | utils/RealAdd (`power_convex`, `power_ineq_convex`, `youngs_ineq`, section `power_minkowski`, lines 2078-2700 read) | `theories/Analysis/Young.v` | 7114 | reproved [3] |
 | ProbTheory/RandomVariableLpR (`IsLp` and its closure instances, `IsL1_Finite`, lines 1-470 read) | `theories/Measure/LpIntegrable.v` | 4680 | reproved [4] |
 | ProbTheory/RandomVariableLpR (`Minkowski_rv` to `Minkowski`, lines 1060-1190 read) | `theories/Measure/Minkowski.v` | 4680 | reproved (the bound at `a`, `b` strictly above the norms, so upstream's three zero-norm cases become one limit) |
-| ProbTheory/RandomVariableLpR (`IsLp_down_le`, `IsLp_Finite`, lines 244-435 read) | `theories/Probability/LpRandom.v` | 4680 | reproved (the bound `1 + power (Rabs f) p`; the monotonicity of the norms in the exponent, by Hölder, is original) |
+| ProbTheory/RandomVariableLpR (`IsLp_down_le`, `IsLp_Finite`, lines 244-435 read) | `theories/Probability/LpRandom.v` | 4680 | reproved (the bound `1 + power (Rabs f) p`; the smaller exponent positive, where `IsLp_down_le` allows `0`; the monotonicity of the norms in the exponent, by Hölder, is original) |
 | ProbTheory/RandomVariableLpR [5] | `theories/Measure/LpSpace.v` | 4680 | reproved [6] |
 | ProbTheory/RandomVariableLinf [7] | `theories/Measure/EssentialSup.v` | 2634 | reproved [8] |
 | ProbTheory/RandomVariableLinf [9] | `theories/Measure/LinfIntegrable.v` | 2634 | reproved (bounds carried by `ae`; the scaling law by dividing by `Rabs c`) |
@@ -53,9 +53,9 @@
 | ProbTheory/ConditionalExpectation (`NonNegCondexp_factor_out`, lines 6032-6075 read) | `theories/Measure/CondExpPosFactor.v` | 9121 | reproved [48] |
 | ProbTheory/VectorConditionalExpectation [49] | `theories/Measure/CondExpVector.v` | 739 | reproved [50] |
 | ProbTheory/VectorConditionalExpectation [51] | `theories/Measure/CondExpVectorLaws.v` | 739 | reproved [52] |
-| ProbTheory/Martingale [53] | `theories/Probability/Filtration.v` | 2185 | reproved (stopping times with values in `nat`, not `option nat`; the filtration a class over families of subsets) |
+| ProbTheory/Martingale [53] | `theories/Probability/Filtration.v` | 2185 | reproved (stopping times with values in `nat`, not `option nat`, defined by `{τ ≤ n}` (upstream's `is_stopping_time_alt`), with only the direction from `{τ ≤ n}` to `{τ = n}` of `is_stopping_time_as_alt`; the filtration a class over families of subsets) |
 | ProbTheory/Martingale [54] | `theories/Probability/Martingale.v` | 2185 | reproved [55] |
-| ProbTheory/Martingale [56] | `theories/Probability/StoppedProcess.v` | 3708 | reproved (transforms by the indicators of predictable sets only; the stopped process the transform by `{n < τ}`) |
+| ProbTheory/Martingale [56] | `theories/Probability/StoppedProcess.v` | 3708 | reproved (transforms by the indicators of predictable sets only, starting at `Y 0` rather than `0`; the stopped process the transform by `{n < τ}`) |
 | ProbTheory/MartingaleStopped [57] | `theories/Probability/OptionalStopping.v` | 1523 | reproved [58] |
 | ProbTheory/MartingaleConvergence [59] | `theories/Probability/Upcrossings.v` | 3763 | reproved [60] |
 | ProbTheory/MartingaleConvergence [61] | `theories/Probability/UpcrossingStates.v` | 3763 | reproved [62] |
@@ -141,12 +141,12 @@ Notes:
 52. (each law componentwise from the `L¹` laws; new: `cond_exp1` a module homomorphism, so it commutes with constant matrices, from the universal property of the free module; the factor-out and Jensen laws not ported)
 53. (`IsStoppingTime`, `stopping_time_pre_event`, `is_stopping_time_as_alt`, `is_stopping_time_constant`, `is_stopping_time_min`, lines 842-1030 read), ProbTheory/SigmaAlgebras (`IsFiltration`, `is_filtration_le`, lines 2190-2215 read), ProbTheory/RandomVariable (`IsAdapted`, line 840 read)
 54. (`IsMartingale`, `is_martingale_sub_super_eq`, `is_martingale_eq_sub`, `is_martingale_eq_super`, `is_sub_martingale_neg`, `is_super_martingale_neg`, `is_sub_martingale_lt`, `is_martingale_lt`, `is_sub_martingale_expectation`, `is_martingale_expectation`, lines 24-560 read)
-55. (by integrals over the sets of the filtration, over any measure; agreement with `cond_exp1` on a finite measure proved, not taken as the definition)
+55. (by integrals over the sets of the filtration, over any measure; agreement with `cond_exp1` on a finite measure proved (both ways for martingales, one way for submartingales), not taken as the definition; the negation lemmas one direction each, not iffs)
 56. (`martingale_transform`, `martingale_transform_predictable_martingale`, `martingale_transform_predictable_sub_martingale`, lines 1357-1716 read), ProbTheory/MartingaleStopped (`process_stopped_at`, `process_stopped_at_as_alt`, `process_stopped_at_alt_diff1_eq`, `process_stopped_at_sub_martingale`, `process_stopped_at_super_martingale`, `process_stopped_at_martingale`, lines 1-470 read)
 57. (`optional_stopping_time_a_stopped_eq`, `optional_stopping_time_a`, `optional_stopping_time_sub_a`, `optional_stopping_time_super_a`, `process_stopped_at_martingale_expectation_0`, `process_stopped_at_sub_martingale_expectation_0`, lines 470-760 read)
-58. (bounded `nat`-valued stopping times; `E Y_τ ≤ E Y_N` for submartingales added, from the transform by `{τ ≤ n}`)
+58. (`nat`-valued stopping times bounded everywhere, where upstream asks the bound almost surely; `E Y_τ ≤ E Y_N` for submartingales added, from the transform by `{τ ≤ n}`)
 59. (`upcrossing_times`, `upcrossing_var`, `upcrossing_bound`, `upcrossing_bound_transform_ge`, lines 40-160 and 1560-1960 read)
-60. (a two-state automaton on a real sequence, as in Durrett, Theorem 4.2.10, rather than the upcrossing times; the count real-valued; the bound by one invariant)
+60. (a two-state automaton on a real sequence, whose state is Durrett's betting sequence `H_m` (p. 220, there built from the upcrossing times), rather than the upcrossing times; the bound the step `(b - a) U_n ≤ (H · Y)_n` of the proof of Durrett's Theorem 4.2.10; the count real-valued; the bound by one invariant)
 61. (`upcrossing_times_is_stop`, `upcrossing_bound_is_predictable`, lines 61-80 and 169-240 read)
 62. (the automaton's states predictable; `(Y - a)⁺` a submartingale by integrals over `A ∩ {Y n > a}`, not by the conditional Jensen inequality)
 63. (`upcrossing_var`, `upcrossing_bound_transform_ge`, `upcrossing_inequality`, lines 1932-2460 read)

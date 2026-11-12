@@ -17,8 +17,11 @@
     expectations of an infimum over the [k]-th coordinate.
 
     Original, following van Handel, Probability in High Dimension (APC
-    550 notes, Princeton, version of 2016-12-21), section 3.2,
-    Corollary 3.9 and Theorem 3.11 (p. 52).
+    550 notes, Princeton, version of 2016-12-21), section 3.2: one step
+    of the proof of Theorem 3.11 (p. 52), namely the proofs of
+    Corollary 3.9 (Hoeffding's lemma applied for a fixed past) and of
+    Lemma 3.7 (integrating over the past), both on p. 51, for the Doob
+    martingale only; neither result is proved in general here.
 
     Contents:
     1. The increment for a fixed past

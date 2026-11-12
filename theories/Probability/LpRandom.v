@@ -9,7 +9,8 @@
     The inclusion is re-proved from FormalML ProbTheory/RandomVariableLpR
     ([IsLp_down_le], [IsLp_Finite]; the module names no author; IBM's
     FormalML project).
-    Changes: the bound [1 + |f|ᵖ] in place of upstream's maximum; over
+    Changes: the bound [1 + |f|ᵖ] in place of upstream's maximum; the
+    smaller exponent [r] positive, where [IsLp_down_le] allows [0]; over
     Quince's probability measures and section 13's integral in place of
     FormalML's expectation. The monotonicity of the norms is original,
     from Hölder's inequality (Measure/Holder); FormalML does not state

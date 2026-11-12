@@ -12,10 +12,14 @@
     ([upcrossing_times], [upcrossing_var], [upcrossing_bound],
     [upcrossing_bound_transform_ge]; the module names no author; IBM's
     FormalML project).
-    Changes: the upcrossing times replaced by a two-state automaton, as
-    in Durrett, Theorem 4.2.10; the count real-valued, a sum of zeros and
-    ones; the bound by one induction on the invariant
-    [(b - a) · count + (z n if in) ≤ gain].
+    Changes: the upcrossing times replaced by a two-state automaton,
+    whose state is the predictable betting sequence [H_m] of Durrett,
+    *Probability: Theory and Examples*, 5th edition, p. 220, there
+    defined from the upcrossing times; the count real-valued, a sum of
+    zeros and ones; the bound by one induction on the invariant
+    [(b - a) · count + (z n if in) ≤ gain]. The bound is the step
+    [(b - a) U_n ≤ (H · Y)_n] of Durrett's proof of Theorem 4.2.10
+    (p. 221), not that theorem, which is Probability/UpcrossingInequality.
 
     Contents:
     1. The automaton

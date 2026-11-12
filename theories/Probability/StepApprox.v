@@ -12,9 +12,14 @@
     difference is at most [eps + c F (s 0) + c (1 - F (s m))]
     ([expectation_step_fn_close]).
 
-    Original; Avigad, Hölzl and Serafin, A formally verified proof of
+    Original. Avigad, Hölzl and Serafin, A formally verified proof of
     the central limit theorem, arXiv 1405.7012v3, section 4.1, page 26,
-    for the approximation by step functions.
+    approximate the indicator of the ray up to [x] by continuous step
+    functions, for condition 3 of the Portmanteau theorem giving
+    condition 1; the step functions here are piecewise constant,
+    approximate a bounded function, and serve the converse
+    (WeakConverse), so that paper gives only the idea of a step
+    approximation.
 
     Contents:
     1. The step functions

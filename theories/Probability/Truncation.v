@@ -9,8 +9,15 @@
       [bₘ = 2 y² / (m + 1)];
     - [E (truncate (n + 1) h) → E h], by dominated convergence.
 
-    Original; Durrett, *Probability: Theory and Examples*, section 2.4
-    (Lemmas 2.4.3 and 2.4.4), for the statements.
+    Original; Durrett, *Probability: Theory and Examples*, 5th edition
+    (version of January 11, 2019), section 2.4, for the statements,
+    for one [h ≥ 0] where Durrett truncates each [Xₖ] at [|Xₖ| ≤ k]
+    and here [h < k] is kept. The first is the bound in the proof of
+    Lemma 2.4.2 (p. 76), with [P(h ≥ k + 1)] for [P(|Xₖ| > k)]. The
+    second is Lemma 2.4.3 (p. 76) with [E Yₖ²] for [var (Yₖ)] and [2]
+    for [4], through the pointwise bound, which is Lemma 2.4.4
+    (p. 76) multiplied by [y / 2]. The third is the dominated
+    convergence step of the proof of Theorem 2.4.1 (p. 77).
 
     Contents:
     1. Truncating a real

@@ -9,10 +9,16 @@
     [k = f + h'], so [|f''| ≤ 3 (2 (H + |c|) + H₁)] ([stein_solution]).
 
     Original, following Ross, Fundamentals of Stein's method,
-    Probability Surveys 8 (2011), arXiv 1109.1880v1, Lemma 2.5 (page 9),
-    for the solution and the shape of its bounds; the constants here
-    are cruder and the second-derivative bound is argued afresh, by
-    applying the first-derivative bound to [f'].
+    Probability Surveys 8 (2011), arXiv 1109.1880v1, Lemma 2.5 (page 9):
+    the existence of a bounded solution, for continuous bounded [h],
+    and item 1 with cruder constants, [|f| ≤ 2 (H + |c|)] and
+    [|f'| ≤ 3 (H + |c|)] where Ross has [√(π/2)] and [2] times the
+    supremum of [|h - c|]. Of item 2 only the second-derivative bound
+    is proved, and in another form, argued afresh by applying the
+    first-derivative bound to [f']: [|f''| ≤ 3 (2 (H + |c|) + H₁)] for
+    [h] bounded and differentiable with [|h'| ≤ H₁], where Ross has
+    [|f''| ≤ 2 |h'|] for absolutely continuous [h]. Item 2's
+    [|f| ≤ 2 |h'|] and [|f'| ≤ √(2/π) |h'|] are not proved.
 
     Contents:
     1. Integrals from the limits of a primitive
