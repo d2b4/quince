@@ -456,4 +456,7 @@ maintain status columns. Pitfalls met while proving are in
   `audit/dune`'s comment says it skips, and the audit reruns, all twelve
   shards in sequence, after any change to `theories/`; a run that times out
   during it loses the audit's work. Check why the empty `default` alias in
-  `audit/dune` does not keep it out, and time the audit alone.
+  `audit/dune` does not keep it out, and time the audit alone. In batch
+  125 verify took 525 s when the only file to build was one new leaf,
+  `Numbers/ApproxIVTUnit` (built beforehand in seconds), so the audit
+  alone takes about 500 s of the 570 s bound.
