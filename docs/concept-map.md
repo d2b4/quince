@@ -100,3 +100,33 @@ reading lists of sections 22–32, with proof ideas, are under
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
+
+S32-3, found by the review of section 32 (2026-11-12): 128 of the 246
+files that section 32's present rows name (four facades not judged)
+import modules they compile without. Each import of each file was
+removed in a scratch copy compiled against the built tree, one module
+at a time, and then each file's list at once: 268 imports in all, 109
+of Quince modules in 67 files and 159 of kernel modules. 124 files
+compile with their whole list removed. In the other four,
+`Hierarchy/BAutClassifying`, `OrderTheory/Choice`,
+`SyntheticHomotopy/BlakersMasseyGBM` and `SyntheticHomotopy/ExactSequence`,
+two listed modules provide the same name, so one of them stays. The
+per-file lists are in the review's commit message. Among the most-loaded files:
+`Hierarchy/Fin` (63 importers), `FinEquiv` and `FinTranspose` without
+`Spaces.Nat.Core`; `Hierarchy/FinSeq` without `FinNat`;
+`Hierarchy/ListLength` without eight of its fifteen kernel modules,
+and the five `List*` files ported with it without between four and
+twelve each, `ListSeq` and `ListForall` without `ListRemove`;
+`Combinatorics/NatDivides` and `NatDivModLaws` without `Types`. The
+Quince imports most often needless are `Categories/Category` (9 files),
+`SyntheticHomotopy/SuspensionFunctor` (8), `Combinatorics/Graph` (7)
+and `Categories/WildCore` (6). Gains: a change to a needlessly
+imported Quince module rebuilds the files above it for nothing, and
+files that rely on those loads are hidden
+([imports-and-layers.md](standards/imports-and-layers.md)); the List
+files form a chain (`ListForall` loads `ListRemove`, which loads
+`ListReverse`) that the removals shorten. Fix, one batch: remove the
+listed imports (in the four files, one module of each overlapping set
+at a time), add an import to any file above that breaks, and build the
+whole library; no statement changes. The rest of the library likely has
+the same defect, as S15-16 found in `MDP/`.

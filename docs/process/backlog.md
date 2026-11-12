@@ -134,11 +134,12 @@ maintain status columns. Pitfalls met while proving are in
   `ExcludedMiddle` declares `Monomorphic Axiom ExcludedMiddle : Type0`
   and `Axiom LEM`; re-proving the module in a Quince file declares an
   `Axiom` outside `AXIOM_FILES` (scripts/check_standards.py) and moves
-  two names of audit/allowed-axioms.txt, and 347 files import the
-  kernel's module. Either the owner allows that file (and the audit
-  names), or the row becomes a class with a `LEM` field and no axiom,
-  which changes the interface; until then the selection rule passes
-  over it.
+  two names of audit/allowed-axioms.txt, and 847 files import the
+  kernel's module (347 on 2026-10-23; recounted by the section 32
+  review of 2026-11-12). Either the owner allows that file (and the
+  audit names), or the row becomes a class with a `LEM` field and no
+  axiom, which changes the interface; until then the selection rule
+  passes over it.
 - 2026-10-23: `SyntheticHomotopy/QuasiIdempotent`'s header cites
   Lurie's Higher Algebra, Lemma 7.3.5.14, from Coq-HoTT's comment in
   `Idempotents`; the work was not in the library, so neither the
