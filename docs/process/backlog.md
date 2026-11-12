@@ -409,3 +409,13 @@ maintain status columns. Pitfalls met while proving are in
   states Gentle's exercise on p. 222 of *Theory of Statistics* from its
   candidate line; whether it needs a dominated family was not read, since
   the book is not in the library. Read p. 222 and state the hypotheses.
+- 2026-11-12: map row The Gamma function (b4b) in
+  `docs/concept-map/05-analysis.md` is blocked: a meromorphic continuation
+  needs `Γ` holomorphic on `Re s > 0`, and no map row holds that.
+  `Analysis/GammaComplex`'s `gamma_C` is only defined and has its functional
+  equation. Two routes: the addition law `Cexp (z + w) = Cexp z Cexp w`
+  (absent) to write `tˢ = Cexp (s ln t)`, then `|eʷ - 1 - w| ≤ |w|² e^|w|`
+  under the integral; or `Complex/CauchyRiemann`'s converse, with partial
+  derivatives of the two parts by differentiation under an improper
+  integral (`Analysis/ParamDerivative` covers proper integrals only).
+  Either is a row of its own, for the owner, before (b4b).
