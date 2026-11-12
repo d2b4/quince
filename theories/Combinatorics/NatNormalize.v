@@ -14,8 +14,10 @@
     monomials with the same multiplicities, and sorting by a total
     order makes those lists equal; so [nat_norm] should prove every
     identity of commutative semirings, though constants are unary and
-    large ones are slow. This completeness is an argument, not proved
-    here: the file proves only soundness ([nx_norm_sound]).
+    large ones are slow. This file proves soundness ([nx_norm_sound]);
+    completeness, that expressions equal by the commutative-semiring
+    laws have one normal form, is NatNormalComplete's
+    [nx_norm_complete].
 
     Original: the textbook normalisation of commutative-semiring terms
     by sorted lists of monomials. It exists because [Logic/] may use
