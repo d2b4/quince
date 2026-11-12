@@ -12,11 +12,11 @@
 
     Original, following Buchholtz and Morehouse, "Varieties of cubical
     sets", RAMiCS 2017, arXiv 1701.08189v2, Definition 2 (page 6): a
-    cube category is the syntactic category of a theory, and cubical
-    sets are presheaves on it; Bezem, Coquand and Huber, "A model of
-    type theory in cubical sets", TYPES 2013, LIPIcs 26 (2014), page
-    109: the representable [y I] a formal [[0, 1]^I], and section 6.1,
-    page 114: the interval, [I(J) = J ∪ {0, 1}], is [y{x}] for a name
+    cube category is the syntactic category of a theory; and page 1,
+    Contributions: cubical sets are presheaves on a cube category;
+    Bezem, Coquand and Huber, "A model of type theory in cubical sets",
+    TYPES 2013, LIPIcs 26 (2014), page 109: the representable [y I] a
+    formal [[0, 1]^I], and section 6.1, page 114: the interval, [I(J) = J ∪ {0, 1}], is [y{x}] for a name
     [x], over their cube category, which has no diagonals.
 
     Contents:

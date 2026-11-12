@@ -12,9 +12,13 @@
     (eq. 84, [h_comb_norm]); each coefficient decreases from [t] to
     [t + 1] by at most [(m - j)/(∏_{r≤m} ln∘ʳ t · ln∘ᵐ t)]
     (Analysis/IteratedLogRecipStep), so
-    [‖h_m(t+1) - h_m(t)‖ ≤ C'/(∏_{r≤m} ln∘ʳ t · ln∘ᵐ t)] (eq. 85,
-    [h_comb_step]), and these increments have bounded partial sums
-    ([h_comb_step_series]).
+    [‖h_m(t+1) - h_m(t)‖ ≤ C'/(∏_{r≤m} ln∘ʳ t · ln∘ᵐ t)]
+    ([h_comb_step]), and these increments have bounded partial sums
+    ([h_comb_step_series]). This is eq. 85 with the forward increment
+    [h_m(t+1) - h_m(t)] in place of the derivative [ḣ_m(t)] that eq. 85
+    bounds by [C'_h / (t (∏_{r=1}^{m-2} log∘ʳ t) (log∘(m-1) t)²)]; the
+    denominators agree after the shift of stage, and the file has no
+    derivative of [h_m].
 
     Eq. 91's [ψ_m] is [exp] of minus a double sum of terms
     [⟨xₙ, w̌_{k,l}⟩ / ∏_{r=k}^{l-1} log∘ʳ t] with [k < m] (paper's
@@ -102,7 +106,8 @@ Proof.
 Qed.
 
 (** [|h_coef m j (t+1) - h_coef m j t| ≤ (m - j)/(∏_{r≤m} ln∘ʳ t · ln∘ᵐ t)]
-    for [j < m]: eq. 85's bound for one coefficient. *)
+    for [j < m]: eq. 85's bound for one coefficient, as a forward
+    increment where eq. 85 bounds a derivative. *)
 Lemma h_coef_step (m : nat) (t : R) (hx : forall r, (r <= m)%nat -> 1 ≤ iter_ln r t)
   (j : nat) (hj : (j < m)%nat)
   : Rabs (h_coef m j (t + 1) - h_coef m j t)
@@ -203,8 +208,9 @@ Section HComb.
   Qed.
 
   (** Eq. 84's companion: [‖h(t+1) - h(t)‖ ≤ C'/(∏_{r≤m} ln∘ʳ t · ln∘ᵐ t)]
-      with [C' = Σ_{j<m} (m - j) ‖w_j‖], eq. 85 at the paper's stage
-      [m + 1]. *)
+      with [C' = Σ_{j<m} (m - j) ‖w_j‖]: eq. 85 at the paper's stage
+      [m + 1], for the forward increment where eq. 85 bounds the
+      derivative [ḣ]. *)
   Theorem h_comb_step (m : nat) (w0 : vec) (w : nat -> vec) (t : R)
     (hx : forall r, (r <= m)%nat -> 1 ≤ iter_ln r t)
     : nrm (h_comb m w0 w (t + 1) - h_comb m w0 w t)
@@ -309,14 +315,14 @@ Section Stages.
     : nrm (h_stage m t) ≤ nrm (wt m) + sum_range (fun j => nrm (wc m j)) m.
   Proof. exact (h_comb_norm m (wt m) (wc m) t hx). Qed.
 
-  (** Eq. 85. *)
+  (** Eq. 85, for the forward increment in place of the derivative. *)
   Theorem h_stage_step (m : nat) (t : R) (hx : forall r, (r <= m)%nat -> 1 ≤ iter_ln r t)
     : nrm (h_stage m (t + 1) - h_stage m t)
       ≤ sum_range (fun j => INR (m - j) * nrm (wc m j)) m
         * / (iter_ln_prod (S m) t * iter_ln m t).
   Proof. exact (h_comb_step m (wt m) (wc m) t hx). Qed.
 
-  (** Eq. 85's bound is summable. *)
+  (** Eq. 85's bound, for the forward increment, is summable. *)
   Theorem h_stage_step_series (m : nat) (a : R) (ha : forall r, (r <= m)%nat -> 1 ≤ iter_ln r a)
     (T : nat)
     : sum_range (fun t => nrm (h_stage m (a + INR (S t) + 1) - h_stage m (a + INR (S t)))) T

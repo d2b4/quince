@@ -322,7 +322,8 @@ maintain status columns. Pitfalls met while proving are in
   `pymupdf.open(path)[n - 1].get_pixmap(dpi=90).save(...)`.
 - 2026-11-07: owner request, relayed by another session: the citation
   sweep, now item 0 of `docs/process/selecting-sources.md`, with its
-  record in `docs/sources/citation-sweep.md`. Steps (1) and (2) landed on
+  record in `docs/sources/citation-sweep.md` and its section files under
+  `docs/sources/citation-sweep/`. Steps (1) and (2) landed on
   2026-11-07, with (1)'s nonlinear example `Differential/DependenceSine`.
   Step (3)'s high-risk files and step (4)'s report landed by
   2026-11-11 (batches 1-102). Still to do, after the restructuring: the
@@ -334,14 +335,14 @@ maintain status columns. Pitfalls met while proving are in
   session has read (the book is closed and not in the library). The
   citation sweep marked it source unread on 2026-11-07. Read chapter 4's
   associativity (with its edition and page) and record the verdict in
-  `docs/sources/citation-sweep.md`, or replace the attribution with a
+  `docs/sources/citation-sweep/24-manifolds.md`, or replace the attribution with a
   source that can be read.
 - 2026-11-07: `Measure/RiemannBoundedConvergence`'s header and ledger row
   cite Folland, *Real Analysis*, Theorems 2.24 and 2.28 a, with no edition
   or page; the book is closed and not in the library, and the citation
   sweep marked the file source unread on 2026-11-07. Read the two theorems
-  (with the edition and pages) and record the verdict in
-  `docs/sources/citation-sweep.md`, or cite a work that can be read.
+  (with the edition and pages) and record the verdict in the files'
+  sections under `docs/sources/citation-sweep/`, or cite a work that can be read.
   `Probability/DensityHalfLine` cites the same book's Theorem 2.28 the same
   way, also marked source unread (batch 24 of the sweep, 2026-11-07); so does
   `Probability/DensityIntegrable` (batch 28, 2026-11-07). `Measure/LpComplete`
@@ -390,3 +391,11 @@ maintain status columns. Pitfalls met while proving are in
   Garrigos and Gower; the book is closed and not in the library. Read the
   theorem, with edition and page, or drop the citation.
 - 2026-11-08: Derman and Sacks, "On Dvoretzky's stochastic approximation theorem", Ann. Math. Statist. 30, 1959, was not read for `MDP/DvoretzkyExtended` and map row (a4b): Project Euclid served only an HTML interstitial. Read it and check the attribution.
+- 2026-11-11: `Fourier/KernelProperties`'s header says its properties are
+  those of Proposition 173 of Lin's notes of Rodriguez's MIT 18.102
+  lectures (Spring 2021, p. 83), but the outside re-check of the citation
+  sweep found that Proposition 173 states neither continuity nor the
+  Dirichlet kernel's evenness and periodicity. Reread p. 83, credit only
+  what it states, and update the row in
+  `docs/sources/citation-sweep/26-fourier.md`; the notes are not in the
+  library.

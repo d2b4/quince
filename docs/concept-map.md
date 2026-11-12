@@ -29,6 +29,8 @@ files it landed in. It does not list declarations: the files hold them,
 and the ledger records each file's origin. Planning reads this map
 often, so a row stays short enough to compare with its neighbours. A
 Sources cell does not explain how a proof goes; the file header does.
+Nor has a row a field for what is proved: the file's header says that,
+under the citation check, and the row names the file.
 An absent row may end with a link to its hint in [hints/](hints/README.md),
 which gives a planning session the statements, a route and the
 declarations to reuse. A present row keeps its link only when file

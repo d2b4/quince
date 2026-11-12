@@ -1211,6 +1211,11 @@ one section by these rules ([reviewing.md](reviewing.md)).
   such as `Corollary B.4, p. 35:38`, counts as a declaration of `B`, and
   can fail the check for a name declared twice: rewrap so that a citation
   of a numbered result does not start a line (2026-11-08).
+- The script finds the map's section files and the other documents it
+  checks with `git ls-files`, so a new, untracked `.md` file is not
+  checked: batch 103 split the map into new files, `make verify` passed,
+  and ten rows over 500 characters surfaced only in the next batch. Run
+  `git add` on new documents before `make verify` (2026-11-11).
 
 ## New files
 

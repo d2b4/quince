@@ -16,6 +16,11 @@
     [Xₖ \ Xₖ₋₁], which are disjoint and cover [X], [hk_outer E] is at
     most the sum of the [μ (Zₖ ⊓ E)], which is [μ E].
 
+    [hk_unique_generated] assumes countable choice
+    ([HasTrChoice 0 nat]) through Measure/HahnKolmogorov's
+    [caratheodory_generated], whose proof picks the covers; Tao's
+    argument uses countable choice without saying so.
+
     Original, following Tao, *An Introduction to Measure Theory* (AMS
     Graduate Studies in Mathematics 126, 2011; the author's preliminary
     version), Exercise 1.7.7 (p. 187) and its hint, first

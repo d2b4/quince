@@ -6,19 +6,9 @@ cap seeming artificial ("maybe we can break it down somehow or separate
 it into phases"). It is scheduled by item 0 of
 [selecting-sources.md](selecting-sources.md): after the citation sweep's
 back-fill batch and step (4)'s report. It moves documents and ports
-nothing. Delete this file when both parts have landed.
-
-## 1. Decentralize the central files
-
-- Split `docs/sources/citation-sweep.md` into one file per map section,
-  each holding that section's verdicts and candidates, with the rules
-  and counts in a short index.
-- A map row gets no new field for what is proved: the file's header
-  carries that, under the citation check, and the row links to the file.
-- Update what reads `citation-sweep.md`: links (in `backlog.md`,
-  `selecting-sources.md` item 0, and `docs/sources/README.md`) and
-  `reviewing.md`. The concept map's sections 1–21 already have their own
-  files under `docs/concept-map/`, with `concept-map.md` as the index.
+nothing. Part 1, splitting the concept map and the citation sweep into
+one file per section, landed in batches 103 and 104 (2026-11-11). Delete
+this file when part 2 has landed.
 
 ## 2. Process documents by kind of work
 

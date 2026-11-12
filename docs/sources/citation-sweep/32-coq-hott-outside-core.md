@@ -1,0 +1,169 @@
+# Citation sweep, section 32: Coq-HoTT outside the closed core
+
+The sweep's verdicts for the files of section 32 of the concept map
+([../../concept-map/32-coq-hott-outside-core.md](../../concept-map/32-coq-hott-outside-core.md)), and the candidates
+its batches found for it. The rules, the order and the counts are in
+the index, [../citation-sweep.md](../citation-sweep.md).
+
+## Candidates
+
+Coq-HoTT at `fd312335`, Buchholtz, Christensen, Taxerås Flaten and Rijke, arXiv 2301.02636v1, Lurie's *Higher Topos Theory* (April 9, 2017) and *Higher Algebra* (September 18, 2017), and Escardó, arXiv 1903.01211v4 (batch 37):
+
+- arXiv 2301.02636v1, Example 2.28, p. 9: `HSpace(S¹) ≃ 1` and
+  `HSpace(S³) ≃ Ω⁶S³`; section 32, H-spaces (b).
+- arXiv 2301.02636v1, Proposition 2.29, p. 9: for `α : πₘ(Sⁿ)`, `m, n ≥ 2`,
+  the evaluation fibration of the component of `α` merely has a section
+  iff the Whitehead product `[α, ιₙ]` vanishes; section 32, H-spaces (b).
+- arXiv 2301.02636v1, Lemma 2.30, p. 9: if `HSpace(A)` is contractible, its
+  structure is coherently abelian; section 32, H-spaces (b).
+
+Coq-HoTT at `fd312335`, Christensen, Opie, Rijke and Scoccola, arXiv 1807.04155v4, Christensen, arXiv 2109.06670v3, and Kraus, Escardó, Coquand and Altenkirch, arXiv 1610.03346v2 (batch 38):
+
+- arXiv 1807.04155v4, Lemma 2.19, p. 9: every family of `L`-local types
+  over `X` extends uniquely along `X → L′X`; section 32, Modalities (a).
+- arXiv 2109.06670v3, Proposition 2.8, p. 5: for `n ≥ 0`, an `n`-truncated
+  `X` is small iff `π₀(X)` and every `πᵢ(X, x)` are; section 32,
+  Universes (a).
+
+Batch 98:
+
+- Buchholtz and Rijke, arXiv:1610.01134, Definition (imaginaroid H-space):
+  the join of an associative imaginaroid's suspension with itself as an
+  H-space; section 32, H-spaces (b2).
+
+## Files
+
+| File | Verdict | Read | Note |
+| --- | --- | --- | --- |
+| `theories/SyntheticHomotopy/Diagram.v` | wrong result or page | Coq-HoTT at `fd312335`, `Diagrams/Diagram`, 2026-11-07 | said upstream writes `edge G i j`; upstream writes `G i j` (lines 17, 32, 48). Header corrected |
+| `theories/SyntheticHomotopy/DiagramEquiv.v` | matches | the same | upstream lines 140–213 |
+| `theories/SyntheticHomotopy/DDiagram.v` | matches | the same | upstream's statements |
+| `theories/SyntheticHomotopy/Cocone.v` | matches | the same | lines 1–90 |
+| `theories/SyntheticHomotopy/CoconeFunctor.v` | matches | the same | lines 93–258 |
+| `theories/SyntheticHomotopy/DiagramShapes.v` | matches | the same | `Span`, `ParallelPair`, `Sequence`; the graphs are Quince's, as the ledger says |
+| `theories/SyntheticHomotopy/EquivGroupoid.v` | matches | Coq-HoTT at `fd312335`, `EquivGroupoids`, `Equiv/Relational`, `Functorish`, `Idempotents` | upstream's statements |
+| `theories/SyntheticHomotopy/RelEquiv.v` | matches | Coq-HoTT at `fd312335`, `EquivGroupoids`, `Equiv/Relational`, `Functorish`, `Idempotents` | upstream's statements |
+| `theories/SyntheticHomotopy/Functorish.v` | matches | Coq-HoTT at `fd312335`, `EquivGroupoids`, `Equiv/Relational`, `Functorish`, `Idempotents` | upstream's statements |
+| `theories/SyntheticHomotopy/Retract.v` | matches | Coq-HoTT at `fd312335`, `EquivGroupoids`, `Equiv/Relational`, `Functorish`, `Idempotents` | upstream's statements |
+| `theories/SyntheticHomotopy/PreIdempotent.v` | matches | Coq-HoTT at `fd312335`, `Idempotents`, lines 134–249 | upstream's statements; ledger note 278 said `Truncations/Constant` was still imported, and now names Quince's `ConditionallyConstant` and the kernel's `Basics/Decidable` |
+| `theories/SyntheticHomotopy/QuasiIdempotent.v` | source unread | Coq-HoTT at `fd312335`, `Idempotents`, lines 251–349; Lurie, *Higher Algebra*, author's version of September 18, 2017, section 7.3.5 | upstream's statements; the cited Lemma 7.3.5.14 of *Higher Algebra* is not in the 2017 version (7.3.5 ends at 7.3.5.13) and the lemma meant was not found; header and the backlog line of 2026-10-23 say so |
+| `theories/SyntheticHomotopy/SplitIdempotent.v` | matches | Coq-HoTT at `fd312335`, `Idempotents`, lines 351–514 | upstream's statements |
+| `theories/SyntheticHomotopy/SplitRetract.v` | matches | the same, lines 516–666 | upstream's statements |
+| `theories/SyntheticHomotopy/CoherentIdempotent.v` | matches | Coq-HoTT at `fd312335`, `Idempotents`, lines 668–845; Lurie, *Higher Topos Theory*, author's version of April 9, 2017, Corollaries 4.4.5.7 and 4.4.5.14, pp. 305 and 307, rendered | upstream's statements and citation; the header now gives the version and page, and names the idempotent split (`splitting_retractof_isqidem f`) where it said "the first" |
+| `theories/SyntheticHomotopy/Colimit.v` | matches | Coq-HoTT at `fd312335`, `Colimits/` | lines 1–200 |
+| `theories/SyntheticHomotopy/ColimitConcreteFunctor.v` | matches | Coq-HoTT at `fd312335`, `Colimits/` | lines 201–280 |
+| `theories/SyntheticHomotopy/ColimitFunctor.v` | matches | Coq-HoTT at `fd312335`, `Colimits/` | lines 282–425 |
+| `theories/SyntheticHomotopy/ColimitCoequalizer.v` | matches | Coq-HoTT at `fd312335`, `Colimits/` | upstream's statements |
+| `theories/SyntheticHomotopy/ColimitPushout.v` | matches | Coq-HoTT at `fd312335`, `Colimits/` | lines 1–151 |
+| `theories/SyntheticHomotopy/ColimitPushoutEquiv.v` | matches | Coq-HoTT at `fd312335`, `Colimits/` | lines 152–234 |
+| `theories/SyntheticHomotopy/ColimitSigma.v` | matches | Coq-HoTT at `fd312335`, `Colimits/` | `Colimit_Sigma`, `Colimit_Prod` |
+| `theories/SyntheticHomotopy/ColimitFlatteningFamily.v` | wrong result or page | Coq-HoTT at `fd312335`, `Colimits/Colimit_Flattening`; the HoTT Book, first edition, section 6.12, p. 213 | lines 1–83 for 1–79: lines 81 and 83 are ported in `ColimitFlattening`. Header and ledger corrected; the HoTT Book's 6.12 is the flattening lemma |
+| `theories/SyntheticHomotopy/ColimitFlattening.v` | wrong result or page | the same | lines 84–233 for 81–233; header and ledger corrected |
+| `theories/SyntheticHomotopy/ColimitPushoutFlattening.v` | matches | Coq-HoTT at `fd312335`, `Colimits/Colimit_Pushout_Flattening` | upstream's `PO_flattening` |
+| `theories/SyntheticHomotopy/TypeFamKanExt.v` | matches | Coq-HoTT at `fd312335`, `Homotopy/InjectiveTypes/TypeFamKanExt`, lines 1–141; Escardó, arXiv 1903.01211v4, section 4 | upstream's statements, upstream's section 4 of Escardó; the header sent the units and counits, which are here, to `TypeFamKanExtUniv`, and now does not |
+| `theories/SyntheticHomotopy/TypeFamKanExtUniv.v` | matches | the same | lines 143–239 |
+| `theories/SyntheticHomotopy/TypeFamKanExtEmbed.v` | matches | the same | lines 241–326 |
+| `theories/SyntheticHomotopy/InjectiveTypes.v` | matches | the same | `InjectiveTypes`, lines 1–133 |
+| `theories/SyntheticHomotopy/AlgebraicFlabby.v` | matches | the same | lines 134–296; ledger note 284 named upstream modules as imported, and now names Quince's |
+| `theories/SyntheticHomotopy/InjectiveMerely.v` | matches | the same | lines 297–437 |
+| `theories/SyntheticHomotopy/JoinCore.v` | wrong result or page | Coq-HoTT at `fd312335`, `Homotopy/Join/Core` | lines 1–172 for 1–173 (`Join_rec_beta_zigzag` ends at 173); header and ledger (147) corrected |
+| `theories/SyntheticHomotopy/JoinRecData.v` | wrong result or page | the same | lines 173–296 for 175–294; header and ledger (96) corrected |
+| `theories/SyntheticHomotopy/JoinRecGpd.v` | wrong result or page | the same | lines 297–450 for 296–448 (450 is the next part's heading); header, ledger and map row Join core (a) corrected |
+| `theories/SyntheticHomotopy/TriJoinInd.v` | matches | Coq-HoTT at `fd312335`, `Homotopy/Join/TriJoin` | upstream's statements; map row Joins (a) gave the module's 889 total lines, now its 789 non-blank |
+| `theories/SyntheticHomotopy/TriJoinRec.v` | matches | the same | upstream's statements |
+| `theories/SyntheticHomotopy/TriJoinRecPath.v` | matches | the same | upstream's statements |
+| `theories/SyntheticHomotopy/TriJoinPrism.v` | matches | the same | upstream's statements |
+| `theories/SyntheticHomotopy/TriJoinRecGpd.v` | matches | the same | upstream's statements |
+| `theories/SyntheticHomotopy/TriJoinRecNat.v` | matches | the same | upstream's statements |
+| `theories/SyntheticHomotopy/TriJoinFunctor.v` | matches | the same | upstream's statements |
+| `theories/SyntheticHomotopy/TriJoinFunctorJoin.v` | matches | the same | upstream's statements |
+| `theories/SyntheticHomotopy/Smash.v` | wrong result or page | Coq-HoTT at `fd312335`, `Homotopy/Smash` | lines 1–221 for 1–218 (220 heads the next part); header and ledger (184) corrected |
+| `theories/SyntheticHomotopy/SmashFunctor.v` | overstated, reworded | the same, lines 220–372 | said "functoriality and symmetry"; the symmetry is `SmashSym`. Header reworded; range and ledger (143) corrected |
+| `theories/SyntheticHomotopy/SmashSym.v` | matches | the same, lines 373–439 | upstream's statements |
+| `theories/SyntheticHomotopy/Wedge.v` | wrong result or page | Coq-HoTT at `fd312335`, `Homotopy/Wedge` | lines 1–204 for 1–201; header and ledger (173) corrected; ledger note 301 named `Homotopy/Suspension` as imported, now Quince's |
+| `theories/SyntheticHomotopy/FamilyWedge.v` | wrong result or page | the same | lines 205–274 for 203–275 (`fwedge_incl` ends at 275); header and ledger (67) corrected |
+| `theories/SyntheticHomotopy/WedgePinch.v` | wrong result or page | the same | lines 275–389 for 277–387; header and ledger (104) corrected |
+| `theories/SyntheticHomotopy/WedgeConnected.v` | overstated, reworded | the same, lines 389–454 | the header said a section on the axes extends to the product; `extension_wedge_incl`, as upstream, takes the section `f` on the product and its agreement on the axes. Header reworded; range and ledger (63) corrected |
+| `theories/SyntheticHomotopy/HSpace.v` | matches | Coq-HoTT at `fd312335`, `HSpace/Core`, lines 1–116 | upstream's statements |
+| `theories/SyntheticHomotopy/HSpaceHomotopy.v` | matches | Coq-HoTT at `fd312335`, `HSpace/Core`, lines 117–193; Buchholtz, Christensen, Taxerås Flaten and Rijke, arXiv 2301.02636v1, Lemma 2.6, p. 5, rendered: an H-space satisfies its (3) | upstream's statements |
+| `theories/SyntheticHomotopy/HSpaceCoherent.v` | matches | Coq-HoTT at `fd312335`, `HSpace/Coherent` | upstream's statements |
+| `theories/SyntheticHomotopy/HSpacePointwise.v` | matches | Coq-HoTT at `fd312335`, `HSpace/Pointwise` | upstream's statements |
+| `theories/SyntheticHomotopy/HSpaceS1.v` | matches | Coq-HoTT at `fd312335`, `HSpaceS1` | upstream's statements |
+| `theories/SyntheticHomotopy/PointedSection.v` | matches | Coq-HoTT at `fd312335`, `Pointed/pSect` | upstream's statements |
+| `theories/SyntheticHomotopy/EvaluationFibration.v` | matches | Coq-HoTT at `fd312335`, `HSpace/EvaluationFibration` | upstream's statements |
+| `theories/SyntheticHomotopy/HSpaceModuli.v` | matches | Coq-HoTT at `fd312335`, `HSpace/Moduli`, lines 1–137; arXiv 2301.02636v1, Definition 2.1 and Theorem 2.27, p. 9, rendered: its H-spaces are coherent, and the smash–hom step is not stated here, as the header says | upstream's statements |
+| `theories/SyntheticHomotopy/HSpaceUpgrade.v` | matches | Coq-HoTT at `fd312335`, `HSpace/Moduli`, lines 138–226 | upstream's statements |
+| `theories/SyntheticHomotopy/FunextVarieties.v` | matches | Coq-HoTT at `fd312335`, `Metatheory/Core`, `FunextVarieties` | upstream's statements |
+| `theories/SyntheticHomotopy/ImpredicativeTruncation.v` | matches | Coq-HoTT at `fd312335`, `Metatheory/ImpredicativeTruncation` | upstream's statements |
+| `theories/SyntheticHomotopy/UnivalenceVarieties.v` | matches | Coq-HoTT at `fd312335`, `Metatheory/UnivalenceVarieties` | upstream's statements |
+| `theories/SyntheticHomotopy/UnivalenceImpliesFunext.v` | differs, says so | Coq-HoTT at `fd312335`, `Metatheory/UnivalenceImpliesFunext` | univalence an explicit argument, as ledger note 287 said; the header now says so too |
+| `theories/SyntheticHomotopy/FunextFromInterval.v` | matches | Coq-HoTT at `fd312335`, `Metatheory/IntervalImpliesFunext`, `TruncImpliesFunext` | upstream's statements; a comma made `Trunc (-1) Bool` read as the suspension of the unit type, now "or" |
+| `theories/Numbers/Pos.v` | wrong result or page | Coq-HoTT at `fd312335`, `Spaces/Pos/Core`, 2026-11-07 | the header said lines 1–120, cutting `decpaths_pos` (ends at 121) and leaving out `ishset_pos` (124), both ported; the ledger's 1–125 was right. Header corrected |
+| `theories/Numbers/PosOps.v` | differs, says so | the same | `pos_pow`, as header, docstring and ledger say |
+| `theories/Numbers/PosNumerals.v` | matches | the same | upstream lines 299–427 |
+| `theories/Numbers/PosLaws.v` | matches | Coq-HoTT at `fd312335`, `Spaces/Pos/Spec` | upstream's statements |
+| `theories/Numbers/PosMult.v` | differs, says so | the same | the renaming the header names |
+| `theories/Numbers/BinInt.v` | differs, says so | Coq-HoTT at `fd312335`, `Spaces/BinInt/Core` | constructors renamed, as the header says |
+| `theories/Numbers/BinIntOps.v` | differs, says so | the same | constructors and `ibnint_` renamed, as the header says |
+| `theories/Numbers/BinIntLaws.v` | overstated, reworded | Coq-HoTT at `fd312335`, `Spaces/BinInt/Spec`, lines 1–162 | claimed negation an involution, which is `BinIntOps`' `binint_negation_negation`; this file proves it injective. Header reworded |
+| `theories/Numbers/BinIntPosSub.v` | matches | the same, lines 163–275 | upstream's statements |
+| `theories/Numbers/BinIntAssoc.v` | matches | the same, lines 276–458 | upstream's statements |
+| `theories/Numbers/BinIntRing.v` | matches | none | original, as the header says; cites no numbered result |
+| `theories/Combinatorics/CantorSpace.v` | matches | Coq-HoTT at `fd312335`, `Spaces/Cantor` | upstream's statements |
+| `theories/Numbers/SurrealNegation.v` | differs, says so | Coq-HoTT at `fd312335`, `Spaces/No/Negation`; the HoTT Book, first edition, section 11.6, p. 409, text | `Goal` as an Example, as the header says |
+| `theories/Numbers/SurrealPlusInner.v` | matches | Coq-HoTT at `fd312335`, `Spaces/No/Addition`, lines 1–152; the HoTT Book, section 11.6, text | upstream's statements; the header said upstream's `Addition` follows section 11.6, which `No/Core` says of itself; reworded |
+| `theories/Numbers/SurrealAddition.v` | differs, says so | Coq-HoTT at `fd312335`, `Spaces/No/Addition` | renaming and the split section, as the header says |
+| `theories/Numbers/SurrealAdditionLaws.v` | differs, says so | the same | the renaming and moved notation, as the header says |
+| `theories/SyntheticHomotopy/Nullification.v` | matches | Coq-HoTT at `fd312335`, `Modalities/Nullification` | upstream's statements |
+| `theories/SyntheticHomotopy/NotNotModality.v` | matches | Coq-HoTT at `fd312335`, `Modalities/Notnot`; the HoTT Book, first edition, Exercise 7.12, text | the exercise's modality |
+| `theories/SyntheticHomotopy/SeparatedTypes.v` | matches | Coq-HoTT at `fd312335`, `Modalities/Separated`, lines 1–149; Christensen, Opie, Rijke and Scoccola, arXiv 1807.04155v4, Lemma 2.15 and Remark 2.16, pp. 8–9, p. 9 rendered | each docstring's part of Remark 2.16; (2)'s subtypes are the embeddings |
+| `theories/SyntheticHomotopy/SeparatedReflection.v` | matches | the same, lines 150–213; Lemmas 2.17, 2.19, 2.21 and Propositions 2.18, 2.22, pp. 9–10 | the numbers as the paper's; Lemma 2.19 not ported, as the header says. Upstream's "using Lemma 2.18" (line 231, not ported) means Proposition 2.18 |
+| `theories/Hierarchy/UniverseLevel.v` | matches | Coq-HoTT at `fd312335`, `Universes/UniverseLevel` | upstream's statements |
+| `theories/Hierarchy/Smallness.v` | wrong result or page | Coq-HoTT at `fd312335`, `Universes/Smallness`; Christensen, arXiv 2109.06670v3, Lemma 2.3, p. 4, and Remark 2.9, p. 5, text | the header said every `(n+1)`-truncated type is `n`-locally small; `islocallysmall_trunc`'s index `trunc_index_to_nat n` is `n+2`, as upstream and Lemma 2.3 say. Header corrected |
+| `theories/Hierarchy/DProp.v` | matches | Coq-HoTT at `fd312335`, `Universes/DProp`, lines 1–143 | upstream's statements |
+| `theories/Hierarchy/DPropOps.v` | matches | the same, lines 144–318 | upstream's statements |
+| `theories/Hierarchy/ConditionallyConstant.v` | matches | Coq-HoTT at `fd312335`, `Truncations/Constant`, lines 1–138; Kraus, Escardó, Coquand and Altenkirch, arXiv 1610.03346v2, Lemma 4.1, p. 12, Corollary 4.4 and Theorem 4.5, p. 14, text | the numbers and pages as cited |
+| `theories/Hierarchy/MerelyRecHSet.v` | matches | Coq-HoTT at `fd312335`, `Truncations/Constant`, lines 139–end | upstream's statements |
+| `theories/SyntheticHomotopy/Spectrum.v` | matches | Coq-HoTT at `fd312335`, `Spectra/Spectrum` | upstream's statements; ledger note 309 said `pTrunc` was still imported, and now names Quince's |
+| `theories/Hierarchy/PointedFiber.v` | differs, says so | Coq-HoTT at `fd312335`, `Pointed/pFiber`, lines 1–19, 59–121 | `<~>*` for `$<~>`, as header and ledger say |
+| `theories/Hierarchy/PointedModality.v` | matches | Coq-HoTT at `fd312335`, `Pointed/pModality` | upstream's statements |
+| `theories/SyntheticHomotopy/PointedFiberLoops.v` | differs, says so | Coq-HoTT at `fd312335`, `Pointed/pFiber`, lines 20–58, 122–end | the `fmap` renamings; the ledger row placed `pequiv_ploops_fun` in LoopsFunctor and now here |
+| `theories/Hierarchy/Suspension.v` | matches | Coq-HoTT at `fd312335`, `Homotopy/Suspension`, lines 1–191 | upstream's statements |
+| `theories/SyntheticHomotopy/SuspensionFunctor.v` | wrong result or page | the same, lines 192–270, 540–588 | lines 192–271 for 192–270 (271 opens the universal property, (b2)'s), and 272–539 for 271–539; the count 110 for 106, the WildCat instances being five lines, not two. Header, ledger and note 320 corrected |
+| `theories/SyntheticHomotopy/SuspensionNeg.v` | matches | the same, lines 589–end | upstream's statements |
+| `theories/SyntheticHomotopy/SuccessorStructure.v` | matches | Coq-HoTT at `fd312335`, `Homotopy/SuccessorStructure`, lines 1–110 | upstream's statements |
+| `theories/SyntheticHomotopy/SuccessorWild.v` | differs, says so | the same, lines 111–end | upstream's WildCat instances as Quince's `Hom`, `CatId`, `CatComp`; the header now names each |
+| `theories/SyntheticHomotopy/IdentityModality.v` | overstated, reworded | Coq-HoTT at `fd312335`, `Modalities/Identity` | sent purely exact sequences to `ExactSequence`; they are `FiberSequence`'s, and the connected-map remark is stated nowhere. Header reworded |
+| `theories/SyntheticHomotopy/ExactComplex.v` | differs, says so | Coq-HoTT at `fd312335`, `Homotopy/ExactSequence`, lines 1–134 | the `fmap` renamings, as the header says |
+| `theories/SyntheticHomotopy/ConnectingMap.v` | wrong result or page | the same, lines 444–617 | lines 444–613 cut `pfiber2_loops_pfib2` (594–617); the kernel lemmas of `square_pequiv_inverse` were swapped (`moveR_pequiv_Vf`, `moveL_pequiv_fV`). Header and ledger (161) corrected |
+| `theories/SyntheticHomotopy/LongExactSequence.v` | wrong result or page | the same, lines 619–689 | header 615–689, ledger 614–689; both corrected to 619–689 (61) |
+| `theories/Numbers/NatArithmetic.v` | differs, says so | Coq-HoTT at `fd312335`, `Spaces/Nat/Arithmetic`, lines 1–172, 224–252 | four lemmas covered by the kernel, as the map row says |
+| `theories/Numbers/NatClimb.v` | matches | the same, lines 173–223, 253–287 | upstream's statements |
+| `theories/Numbers/NatPaths.v` | matches | Coq-HoTT at `fd312335`, `Spaces/Nat/Paths` | upstream's statements |
+| `theories/Combinatorics/Factorial.v` | matches | Coq-HoTT at `fd312335`, `Spaces/Nat/Factorial` | upstream's statements; ledger note 328 named the kernel's `Spaces/Nat/Division`, now Quince's `NatDivision` |
+| `theories/Combinatorics/NatDivides.v` | matches | Coq-HoTT at `fd312335`, `Spaces/Nat/Division`, lines 10–165 | upstream's statements |
+| `theories/Combinatorics/NatDivMod.v` | matches | the same, lines 166–342 | upstream's statements |
+| `theories/Combinatorics/NatDivModLaws.v` | matches | the same, lines 343–505 | upstream's statements; ledger note 329 now says two cuts are at declarations, not section breaks |
+| `theories/Combinatorics/NatDivModCancel.v` | matches | the same, lines 506–677 | upstream's statements |
+| `theories/Combinatorics/NatGcd.v` | matches | the same, lines 678–856 | upstream's statements |
+| `theories/Combinatorics/NatBezoutLcm.v` | matches | the same, lines 857–1043 | upstream's statements |
+| `theories/Combinatorics/NatPrime.v` | matches | the same, lines 1044–1205 | upstream's statements |
+| `theories/Combinatorics/NatComposite.v` | matches | the same, lines 1206–1341 | upstream's statements; the header said "above 1" where `prime_factorization` takes any positive number; reworded |
+| `theories/Combinatorics/NatDivision.v` | matches | none | a facade |
+| `theories/Hierarchy/FinTranspose.v` | matches | the same, lines 127–243 | upstream's statements |
+| `theories/Hierarchy/FinEquiv.v` | matches | the same, lines 244–368 | upstream's statements |
+| `theories/Hierarchy/FinSegments.v` | matches | the same, lines 369–439 | upstream's statements; two docstrings copied from upstream named `fsucc` for `fin_nat` and "hProps" for decidable types; corrected |
+| `theories/Hierarchy/FinNat.v` | matches | Coq-HoTT at `fd312335`, `Spaces/Finite/FinNat` | upstream's statements |
+| `theories/Hierarchy/FinInduction.v` | matches | Coq-HoTT at `fd312335`, `Spaces/Finite/FinInduction` | upstream's statements |
+| `theories/Hierarchy/FinSeq.v` | matches | Coq-HoTT at `fd312335`, `Spaces/Finite/FinSeq` | upstream's statements; a docstring copied from upstream put `fscons`' element at the end, where it is at the front; corrected |
+| `theories/Hierarchy/ListPaths.v` | matches | Coq-HoTT at `fd312335`, `Spaces/List/Paths` | upstream's statements |
+| `theories/Hierarchy/ListLength.v` | matches | Coq-HoTT at `fd312335`, `Spaces/List/Theory`, lines 1–241 | upstream's statements |
+| `theories/Hierarchy/ListReverse.v` | matches | Coq-HoTT at `fd312335`, the same, lines 242–328 | upstream's statements |
+| `theories/Hierarchy/ListNth.v` | overstated, reworded | Coq-HoTT at `fd312335`, `Spaces/List/Theory`, lines 329–557 | claimed `head` and `tail`, which have no lemmas here; header reworded |
+| `theories/Hierarchy/ListRemove.v` | overstated, reworded | the same, lines 558–826 | claimed the interaction with `nth`, absent here; header reworded |
+| `theories/Hierarchy/ListSeq.v` | matches | the same, lines 827–1022 | upstream's statements |
+| `theories/Hierarchy/ListForall.v` | overstated, reworded | the same, lines 1023–1294 | claimed `for_all` on concatenations, absent here; header reworded |
+| `theories/Algebra/AbSES.v` | wrong result or page | Coq-HoTT at `fd312335`, `AbSES.Core` lines 22–76, 148–184, 2026-11-07 | ledger range ended at `iscomplex_abses` (line 56) but the file ports `ispointed_abses` (61); corrected. Statements match, the differences named |
+| `theories/OrderTheory/Choice.v` | differs, says so | Coq-HoTT at `fd312335`, the cited names checked, 2026-11-08 | note 242: `AxiomOfChoice` a hypothesis, the class not ported |
+| `theories/SyntheticHomotopy/CayleyDickson.v` | differs, says so | Coq-HoTT at `fd312335`, the cited names checked, 2026-11-08; Buchholtz and Rijke, arXiv:1610.01134, the definitions in the LaTeX source, 2026-11-08 | paper's imaginaroid law is `x x* = 1`, upstream's and this file's `x* x = 1`; the header now says so |
+| `theories/SyntheticHomotopy/CayleyDicksonJoin.v` | matches | Coq-HoTT at `fd312335`, the cited names checked, 2026-11-08; Buchholtz and Rijke, Definition (imaginaroid H-space), LaTeX, 2026-11-08 | associativity a hypothesis as in the paper and noted in the ledger |

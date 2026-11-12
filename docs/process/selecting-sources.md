@@ -25,8 +25,8 @@ Take the highest item in this order that is not blocked:
    files, first those behind present map rows that were split, then those
    whose ledger row mentions a hypothesis, recording one verdict per file
    (matches; differs and says so; overstated, fixed by rewording; wrong
-   result or page; source unread) in
-   [citation-sweep.md](../sources/citation-sweep.md), and timing the first
+   result or page; source unread) in the section's file under
+   [citation-sweep/](../sources/citation-sweep.md), and timing the first
    batch; (4) report the counts per verdict to the owner. A sweep batch
    is one map section's high-risk files, or as many as one session lands.
    Reviews and known defects wait until the high-risk files are swept;
@@ -41,7 +41,8 @@ Take the highest item in this order that is not blocked:
    `Cᵏ`, and `k > 1`); (ii) results near a cited one, in the section
    already read for the citation and nowhere else, go one line each
    (locator, one-line statement, the map node it would extend) into the
-   candidates list of [citation-sweep.md](../sources/citation-sweep.md),
+   candidates of the section's file under
+   [citation-sweep/](../sources/citation-sweep.md),
    unranked and without a library search. Candidates are not map rows.
    After the high-risk files are swept, one batch sorts them: it searches
    the library for each, drops what is out of scope, and proposes map

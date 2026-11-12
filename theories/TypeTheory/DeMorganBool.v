@@ -12,6 +12,8 @@
     functions of [n] Boolean variables twice, and the monotone
     functions of the names alone are included, faithfully, with
     substitution and every operation but reversal kept by computation.
+    That these functions are the free de Morgan algebra, or that every
+    monotone function is the value of a term, is not proved here.
 
     Original, following Cohen, Coquand, Huber and Mörtberg, "Cubical
     type theory: a constructive interpretation of the univalence

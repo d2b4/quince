@@ -1,0 +1,88 @@
+# Citation sweep, section 31: Synthetic homotopy theory
+
+The sweep's verdicts for the files of section 31 of the concept map
+([../../concept-map/31-synthetic-homotopy.md](../../concept-map/31-synthetic-homotopy.md)), and the candidates
+its batches found for it. The rules, the order and the counts are in
+the index, [../citation-sweep.md](../citation-sweep.md).
+
+## Candidates
+
+Coq-HoTT at `fd312335`, agda-unimath at `75518656`, the HoTT Book, Buchholtz, Christensen, Taxerås Flaten and Rijke, arXiv 2301.02636v1, and Licata and Finster, LICS 2014 (batch 36):
+
+- Coq-HoTT `Homotopy/ClassifyingSpace/Core`, `ClassifyingSpace_rec_hset`:
+  a map `B G -> P` into a set from a point and a loop for each element;
+  section 31, homotopy groups (b).
+- Coq-HoTT `Pointed/Loops`, `loops_prod` and `iterated_loops_prod`:
+  `Ωⁿ (X × Y) ≃* Ωⁿ X × Ωⁿ Y`; section 31, homotopy groups (a).
+- the same, `loops_inv` and `is1natural_loops_inv`: reversal a pointed
+  self-equivalence of `loops A`, natural in `A`; section 31, homotopy
+  groups (a).
+- the same, `hfiber_fmap_loops` and `istrunc_fmap_loops`: the fibres of
+  `Ω f`, so `Ω` lowers the truncation level of a map; section 31,
+  homotopy groups (a).
+- the same, `equiv_loops_image`: `Ω` of the `(n+1)`-image of `f` is the
+  `n`-image of `Ω f`; section 31, homotopy groups (a).
+- agda-unimath `acyclic-types`,
+  `is-contr-pointed-endomaps-loop-space-is-acyclic-loop-space`: for `ΩA`
+  acyclic, the pointed maps `ΩA →* ΩA` are contractible; section 31,
+  acyclic maps and types (a).
+- agda-unimath `eckmann-hilton-argument`, `eckmann-hilton-interchange-Ω²`
+  and the interchange connections: Eckmann–Hilton from the interchange
+  law; section 31, Eckmann–Hilton 3-loops (a).
+- agda-unimath `dependent-universal-property-pushouts`,
+  `uniqueness-dependent-universal-property-pushout` and
+  `dependent-pullback-property-dependent-universal-property-pushout`;
+  section 31, descent (a).
+- agda-unimath `equivalences-descent-data-pushouts`,
+  `inv-equiv-descent-data-pushout` and
+  `extensionality-equiv-descent-data-pushout`; section 31, descent (a).
+- agda-unimath `epimorphisms`, `universal-property-pushout-is-epimorphism`:
+  `f` an epimorphism exactly when the codiagonal cocone under `f, f` is a
+  pushout; section 31, acyclic maps and types (a).
+- the HoTT Book, first edition, p. 282, Lemma 8.5.5: the multiplications
+  of a connected H-space are equivalences; and p. 283, Lemma 8.5.8, the
+  H-space structure on `S¹`; section 31, homotopy groups (d3a).
+- arXiv 2301.02636v1, p. 7, Proposition 2.14: `Sⁿ` merely admits an
+  H-space structure exactly when `[ιₙ, ιₙ] = 0`, so not for even
+  `n > 0`; and Corollary 2.16, `π₅ (S³) → π₆ (S⁴)` an isomorphism;
+  section 31, homotopy groups (d3a).
+- Licata and Finster, LICS 2014, authors' PDF, p. 6, Theorem 4.3:
+  `π₂ (ΣA) = π₁ (A)` for a 0-connected 1-type `A` with an h-structure;
+  section 31, homotopy groups (d2).
+
+## Files
+
+| File | Verdict | Read | Note |
+| --- | --- | --- | --- |
+| `theories/SyntheticHomotopy/LoopsFunctor.v` | overstated, reworded | Coq-HoTT at `fd312335`, `Pointed/Loops`, 2026-11-07 | cited `is1functor_iterated_loops` whole; its action on homotopies is here for one level only. Header and ledger now say so; the rest is row (a1b) |
+| `theories/SyntheticHomotopy/Pi1.v` | overstated, reworded | the same, `Homotopy/HomotopyGroup` | cited `is1functor_pi1` whole; the identity and composite laws only. Header and ledger now say so |
+| `theories/SyntheticHomotopy/HomotopyGroup.v` | overstated, reworded | the same | the same for `is1functor_pi`; header and ledger now say so |
+| `theories/SyntheticHomotopy/HomotopyLES.v` | differs, says so | the same, section `PiLES` | the connecting map named in the header; ledger note 265 and map row (a2) still named the kernel's exactness lemmas, and now name Quince's |
+| `theories/SyntheticHomotopy/HomotopyLESGroups.v` | matches | the same | original; map row (a2) listed it as re-proved and now says original |
+| `theories/SyntheticHomotopy/ClassifyingSpace.v` | wrong result or page | Coq-HoTT at `fd312335`, `Homotopy/ClassifyingSpace/Core` | the header gave upstream's `bloop_pp` reversed; upstream's is `bloop (x * y) = bloop x @ bloop y`. Header and ledger note 266 now give it and name the reversal here |
+| `theories/SyntheticHomotopy/ClassifyingSpaceLoops.v` | matches | the same, section `EncodeDecode` | upstream's statements |
+| `theories/SyntheticHomotopy/ClassifyingSpaceFunctor.v` | differs, says so | the same | the laws as pointed homotopies, as the header says |
+| `theories/SyntheticHomotopy/ClassifyingSpaceHom.v` | matches | the same | upstream's statements; ledger note 270 sent the adjunction to (b3), now (b4) |
+| `theories/SyntheticHomotopy/ClassifyingSpaceRec2.v` | differs, says so | the same, and `ClassifyingSpace/Maps` | the orientation, as the header says |
+| `theories/SyntheticHomotopy/ClassifyingSpaceMaps.v` | overstated, reworded | Coq-HoTT at `fd312335`, `Homotopy/ClassifyingSpace/Maps` | listed `issurj_pointed_fun_conn`, which is inlined and not stated, and `isemb_…`, stated as injectivity. Header and ledger now say so |
+| `theories/SyntheticHomotopy/ClassifyingSpaceMapsPi1.v` | differs, says so | the same | the carrier and route, as the header says |
+| `theories/SyntheticHomotopy/Bouquet.v` | differs, says so | Coq-HoTT at `fd312335`, `Homotopy/Bouquet` | pointwise naturality and freeness as an isomorphism, as the header says |
+| `theories/SyntheticHomotopy/ClassifyingSpaceHSpace.v` | wrong result or page | Coq-HoTT at `fd312335`, `Homotopy/ClassifyingSpace/Core`, section `HSpace_bg` | said upstream's right unit law is definitional; upstream's comment says it is not, only `bg_mul b bbase ≡ fmap B grp_homo_id`. Header and ledger note 314 now say so |
+| `theories/SyntheticHomotopy/EMSpace.v` | wrong result or page | Coq-HoTT at `fd312335`, `Homotopy/EMSpace` | lines 1–110 for 1–113 (`iscohhspace_em` ends at 113); header, ledger (98 lines) and map row (d2) corrected |
+| `theories/SyntheticHomotopy/EMSpaceFunctor.v` | wrong result or page | the same | lines 111–155 and 224–233 for 115–157 and 227–235; header, ledger (50) and map row (d2) corrected |
+| `theories/SyntheticHomotopy/EMSpaceUnique.v` | wrong result or page | the same | lines 324–350 for 329–353; header, ledger (25) and map row (d2) corrected |
+| `theories/SyntheticHomotopy/EMSpaceNatural.v` | wrong result or page | the same | lines 156–222 for 159–225; header, ledger (63) and map row (d2b) corrected |
+| `theories/SyntheticHomotopy/EMSpaceMaps.v` | wrong result or page | the same | lines 270–323 and 351–380 for 273–327 and 355–380; header, ledger (79) and map row (d2b) corrected. `EMSpaceDeloop`'s 246–269, outside this batch, is now 248–271 (100) |
+| `theories/SyntheticHomotopy/Hopf.v` | wrong result or page | Coq-HoTT at `fd312335`, `Homotopy/Hopf`; the HoTT Book, first edition, Definition 8.5.6 and Lemma 8.5.7, pp. 282–283, rendered; arXiv 2301.02636v1, Proposition 2.15, p. 7, rendered; Licata and Finster, LICS 2014, authors' PDF, p. 6, rendered | cited Proposition 2.19 of Buchholtz, Christensen, Rijke and Scoccola, as upstream does; it is Proposition 2.15 of Buchholtz, Christensen, Taxerås Flaten and Rijke. The header now names the Book's connected `A`, Licata and Finster's lemma exactly, and the pages; map row (d3a) said 181 of 198 lines (160 of 181 non-blank) and the ledger 123 lines (102) |
+| `theories/SyntheticHomotopy/HopfCounit.v` | matches | Coq-HoTT at `fd312335`, `Homotopy/Hopf`, lines 138–198 | upstream's statements; ledger note 313 now says `ptr_fmap` |
+| `theories/SyntheticHomotopy/EckmannHilton.v` | wrong result or page | agda-unimath at `75518656`, `eckmann-hilton-argument`, `loop-spaces`, `double-loop-spaces` | the kernel's `eckmann_hilton` has the shape of upstream's `inv-eckmann-hilton-Ω²`, not `eckmann-hilton-Ω²`, and the braid labels were reversed. Header, a docstring and the ledger now pair them right |
+| `theories/SyntheticHomotopy/PushoutDescent.v` | overstated, reworded | agda-unimath at `75518656`, `descent-pushouts`, `equivalences-descent-data-pushouts`, `flattening-lemma-pushouts` | flattening an equivalence of types, where upstream's says the cocone of total spaces is a pushout. Header and ledger now say so; the rest is row (a2) |
+| `theories/SyntheticHomotopy/PushoutSections.v` | overstated, reworded | agda-unimath at `75518656`, `dependent-universal-property-pushouts`, `sections-descent-data-pushouts` | the sections theorem for the family of the descent data only, the inverse map. Header and ledger now say so; the rest is row (a2) |
+| `theories/SyntheticHomotopy/CoeqDescent.v` | overstated, reworded | agda-unimath at `75518656`, `flattening-lemma-coequalizers` | as `PushoutDescent`, for the cofork; header and ledger now say so |
+| `theories/SyntheticHomotopy/Acyclic.v` | matches | agda-unimath at `75518656`, `acyclic-types` | the retract difference named in the header |
+| `theories/SyntheticHomotopy/Codiagonal.v` | matches | agda-unimath at `75518656`, `codiagonals-of-maps` | upstream's statement |
+| `theories/SyntheticHomotopy/Epimorphism.v` | matches | agda-unimath at `75518656`, `epimorphisms` | upstream's statements, over `Type` for every universe level |
+| `theories/SyntheticHomotopy/AcyclicMap.v` | matches | agda-unimath at `75518656`, `acyclic-maps`, lines 1–195 | upstream's statements |
+| `theories/SyntheticHomotopy/ExactSequence.v` | matches | the same, lines 135–320 | upstream's statements |
+| `theories/SyntheticHomotopy/FiberSequence.v` | wrong result or page | the same, lines 321–443 | named `ExactComplex` for `ploops_fun_htpy` and `ploops_fun_compose_htpy`, which are `LoopsFunctor`'s. Header corrected |
+| `theories/SyntheticHomotopy/WhiteheadsPrinciple.v` | differs, says so | Coq-HoTT at `fd312335`, the cited names checked, 2026-11-08; HoTT Book, first edition, 8.8.1 to 8.8.3, PDF pp. 313-314, text, 2026-11-08 | note 268 names the restated hypotheses |
