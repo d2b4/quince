@@ -1,6 +1,8 @@
 (** Bonferroni's inequality.
     StatProofBook P484 (bonf-ineq).
-    P(A ∩ B) >= P(A) + P(B) - 1.
+    P(A ∩ B) >= P(A) + P(B) - 1, for the probabilities as real numbers,
+    with the addition law P(A ∪ B) = P(A) + P(B) - P(A ∩ B) and
+    P(A ∪ B) <= 1, the two facts the page's proof cites, as hypotheses.
 
     Source: StatProofBook P484 (bonf-ineq), "Bonferroni's inequality",
     Joram Soch, 2025-01-10, https://statproofbook.github.io/P/bonf-ineq.

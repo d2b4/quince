@@ -19,14 +19,14 @@
 | --- | --- | --- | --- |
 | ProbTheory/RealVectorHilbert (`Rvector_PreHilbert`, `Rvector_lim_complete`, `Rvector_Hilbert`, lines 1-1086 read) | `theories/Topology/Hilbert.v` | 1724 | reproved [1] |
 | utils/RealAdd (section `power`, lines 1650-2010 read) | `theories/Analysis/RealPower.v` | 7114 | reproved [2] |
-| utils/RealAdd (`derivable_pt_lim_power'`, lines 1978-2010 read) | `theories/Analysis/PowerContinuity.v` | 7114 | reproved (continuity from the ε-δ form through `exp` and `ln`, not derivatives; zero included) |
+| utils/RealAdd (`derivable_pt_lim_power'`, lines 1978-2010 read) | `theories/Analysis/PowerContinuity.v` | 7114 | reproved (continuity from the ε-δ form through `exp` and `ln`, not derivatives; zero included; for a positive exponent only, where upstream's derivative at `0 < x` holds for every exponent; the derivative not proved) |
 | utils/RealAdd (`power_convex`, `power_ineq_convex`, `youngs_ineq`, section `power_minkowski`, lines 2078-2700 read) | `theories/Analysis/Young.v` | 7114 | reproved [3] |
 | ProbTheory/RandomVariableLpR (`IsLp` and its closure instances, `IsL1_Finite`, lines 1-470 read) | `theories/Measure/LpIntegrable.v` | 4680 | reproved [4] |
 | ProbTheory/RandomVariableLpR (`Minkowski_rv` to `Minkowski`, lines 1060-1190 read) | `theories/Measure/Minkowski.v` | 4680 | reproved (the bound at `a`, `b` strictly above the norms, so upstream's three zero-norm cases become one limit) |
 | ProbTheory/RandomVariableLpR (`IsLp_down_le`, `IsLp_Finite`, lines 244-435 read) | `theories/Probability/LpRandom.v` | 4680 | reproved (the bound `1 + power (Rabs f) p`; the smaller exponent positive, where `IsLp_down_le` allows `0`; the monotonicity of the norms in the exponent, by Hölder, is original) |
 | ProbTheory/RandomVariableLpR [5] | `theories/Measure/LpSpace.v` | 4680 | reproved [6] |
 | ProbTheory/RandomVariableLinf [7] | `theories/Measure/EssentialSup.v` | 2634 | reproved [8] |
-| ProbTheory/RandomVariableLinf [9] | `theories/Measure/LinfIntegrable.v` | 2634 | reproved (bounds carried by `ae`; the scaling law by dividing by `Rabs c`) |
+| ProbTheory/RandomVariableLinf [9] | `theories/Measure/LinfIntegrable.v` | 2634 | reproved (bounds carried by `ae`; the scaling law by dividing by `Rabs c`; of the constants only `0`, where `IsLinfty_const` takes any) |
 | ProbTheory/RandomVariableLinf (`LiRRV`, `LiRRV_eq`, `LiRRVq` and its operations and norm laws, lines 1000-1400 read; `LiRRVq` at lines 1424-1650 read in the audit of 2026-11-07) | `theories/Measure/LinfSpace.v` | 2634 | reproved (the kernel's `Colimits.Quotient`; the metric an `IsMetric` of section 12) |
 | ProbTheory/RandomVariableLpR (the finite sums inside `islp_Rbar_lim_telescope_abs`, lines 1860-1930 read) | `theories/Measure/LpSums.v` | 4680 | reproved [10] |
 | ProbTheory/RandomVariableLpR [11] | `theories/Measure/LpTelescope.v` | 4680 | reproved [12] |
@@ -88,11 +88,11 @@
 Notes:
 
 1. (over section 9's `fvec` and section 11's `dot`; the limit coordinatewise from a Cauchy sequence rather than a Cauchy filter; the Hilbert space a class over `IsInnerProduct` and `IsComplete`)
-2. (over Quince's `Rpower` on the `exp` and `ln` stubs; zero at a non-positive base; monotonicity in the exponent in place of `Rle_power`)
-3. (convexity of `exp` and of `x ↦ xᵉ` from tangent lines, `1 + x ≤ exp x` and Bernoulli's inequality, not derivatives, through `Analysis/ConvexTangent`'s `convex_of_supported` since 2026-10-21; Young through the weighted mean inequality; Minkowski's helper stated with the two norms)
-4. (over any `[0, ∞]`-valued measure and section 13's integral; `IsLp` a class over the integrability of `power (Rabs f) p`; the norm a real number; no quotient yet)
+2. (over Quince's `Rpower` on the `exp` and `ln` stubs; zero at a non-positive base; monotonicity in the exponent in place of `Rle_power`; upstream's `power_inv_cancel` and `inv_power_cancel`, here `power_cancel_inv` and `power_inv_cancel`, for a positive exponent where upstream allows any non-zero one)
+3. (convexity of `exp` and of `x ↦ xᵉ` from tangent lines, `1 + x ≤ exp x` and Bernoulli's inequality, not derivatives, through `Analysis/ConvexTangent`'s `convex_of_supported` since 2026-10-21; Young through the weighted mean inequality; Minkowski's helper stated with the two norms; `power_convex` for `0 ≤ x, y` where upstream's holds on all of `R`; the bound of `(a + b)ᵉ` with the constant `2ᵉ` where upstream's `power_ineq_convex` has `2^(e-1)`)
+4. (over any `[0, ∞]`-valued measure and section 13's integral; `IsLp` a class over the integrability of `power (Rabs f) p`; the norm a real number; no quotient yet; closed under sums for `1 ≤ p` only, where `IsLp_plus` takes every `p ≥ 0`; of the constants only `0`, where `IsLp_const` takes any on a probability space)
 5. (`LpRRV`, `LpRRV_eq`, `LpRRVq` and its operations, `LpRRVq_norm` and its laws, lines 465-1060 and 1190-1400 read)
-6. (over any `[0, ∞]`-valued measure; the kernel's `Colimits.Quotient` for `quot`; the metric an `IsMetric` of section 12, not a Coquelicot uniform space); classes equal only for almost everywhere equal representatives, added 2026-10-19 for the conditional expectation
+6. (over any `[0, ∞]`-valued measure; the kernel's `Colimits.Quotient` for `quot`; the metric an `IsMetric` of section 12, not a Coquelicot uniform space; for `1 ≤ p` only, where `LpRRVq_plus` takes every `p ≥ 0`); classes equal only for almost everywhere equal representatives, added 2026-10-19 for the conditional expectation
 7. (`Linfty_term`, `Linfty_norm`, `IsLinfty`, `almostR2_abs_le_Linfty_norm`, `Linfty_norm_almostR2_eq`, `Linfty_norm0`, lines 1-660 read)
 8. (over any `[0, ∞]`-valued measure; the infimum over the non-negative essential bounds a real number from the completeness axiom, not `Glb_Rbar`; attained through countable subadditivity)
 9. (`IsLinfty_scale`, `IsLinfty_plus`, `Linfty_norm_scale`, `Linfty_norm_minkowski`, lines 650-1000 read)
@@ -104,7 +104,7 @@ Notes:
 15. (the pairwise bounds joined by a countable conjunction of almost-everywhere statements; the limit by `Measure/AELimit`; stated for sequences of functions)
 16. (`LpRRVq_lim_complete`, lines 4470-4505 read) and ProbTheory/RandomVariableLinf (`LiRRVq_Linf_sequential_complete`, lines 2107-2140 read)
 17. (completeness for sequences, not Cauchy filters; `IsLp` and `IsLinf` propositions, so the function types are sets and `HasTrChoice 0 nat`, a section hypothesis, picks representatives; the limit from `LpComplete` and `LinfComplete`)
-18. (section 9's `IsLeftModule` on the quotient; the operations named for a given `1 ≤ p`, since that proof is not a class; each law pointwise on representatives)
+18. (section 9's `IsLeftModule` on the quotient; the operations named for a given `1 ≤ p`, since that proof is not a class, where `LpRRVq_ModuleSpace` takes every `p ≥ 0`; each law pointwise on representatives)
 19. (`isfe_sqr_islp2`, `islp2_isfe_sqr`, `is_L2_mult_finite`, `L2RRVinner` and its laws, lines 1-310 and 560-600 read)
 20. (over any `[0, ∞]`-valued measure and section 13's integral; the product dominated by `f² + g²` rather than bounded by Hölder; the indicator of a set of finite measure in `L²`, `islp_rind`, added as original, moved from `CondExpSets` on 2026-10-20 to serve `Probability/SquareMartingale` too)
 21. (`L2RRVq_inner` and its laws, `L2RRVq_PreHilbert_mixin`, `L2RRVq_norm_norm`, `L2RRVq_Hilbert_mixin`, lines 700-890 read)
@@ -127,7 +127,7 @@ Notes:
 38. (`is_conditional_expectation`, `ConditionalExpectation`, `Condexp_id`, `Condexp_L2`, lines 25-48, 5492-5500, 5665-5680 and 6060-6074 read)
 39. (on the quotient `L¹`, defined by unique choice from mere existence and uniqueness; agreement with the `L²` conditional expectation)
 40. (`Condexp_plus`, `Condexp_scale`, `Condexp_opp`, `Condexp_ale`, `Condexp_Expectation`, `Condexp_const`, `is_conditional_expectation_tower`, lines 5680-5690, 5718-5728, 5806-5900 and 4199-4220 read)
-41. (each law from uniqueness and set integrals on the quotient; non-negativity a proposition on classes; the `L¹` bound from the one set where a representative is negative)
+41. (each law from uniqueness and set integrals on the quotient; non-negativity a proposition on classes; the `L¹` bound from the one set where a representative is negative; of `is_cond_rle_abs` only its integral `∫ \|E u\| ≤ ∫ \|u\|`, not the pointwise bound)
 42. (`is_conditional_expectation_nneg_le`, `is_conditional_expectation_nneg_unique`, lines 204-501 read)
 43. (over any measure with every set of finite measure; the sets `{h ≤ c} ∩ {g > c + 1/(j+1)}` for the grid levels `c`, null since in `G`, cover `{h < g}`)
 44. (`NonNegCondexp_direct`, `NonNegCondexp_direct_almost_increasing`, `NonNegCondexp`, `NonNegCondexp_cond_exp`, lines 4845-4867 and 5325-5358 read)

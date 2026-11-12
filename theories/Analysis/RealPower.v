@@ -15,7 +15,10 @@
     Changes: re-proved over Quince's [Rpower] on the exponential and
     logarithm in place of Rocq Stdlib's; the case split is
     [Rle_lt_dec] rather than [Rle_dec]; exponent monotonicity in
-    place of upstream's [Rle_power].
+    place of upstream's [Rle_power]; upstream's [power_inv_cancel],
+    here [power_cancel_inv], and its converse ([inv_power_cancel]
+    upstream, [power_inv_cancel] here) for a positive exponent, where
+    upstream allows any non-zero one.
 
     Contents:
     1. The definition

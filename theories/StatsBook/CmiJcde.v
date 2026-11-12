@@ -2,13 +2,17 @@
     differential entropy.
     StatProofBook P60 (cmi-jcde).
     I(X,Y) = h(X,Y) - h(X|Y) - h(Y|X).
+    The last step of the page's proof, for real numbers: from
+    I(X,Y) = h(X) + h(Y) - h(X,Y) (P59) and the chain rules
+    h(X,Y) = h(X) + h(Y|X) = h(Y) + h(X|Y) as hypotheses; no densities
+    and no integrals.
 
     Source: StatProofBook P60 (cmi-jcde), "Relation of continuous mutual
     information to joint and conditional differential entropy", Joram
     Soch, 2020-02-21, https://statproofbook.github.io/P/cmi-jcde.
     Layer: StatsBook.
     License: CC BY-SA 4.0. This file is an adaptation (a formal proof of
-    the stated theorem); see the LICENSE file in this directory and
+    a step of the stated theorem's proof); see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)
 
 From HoTT Require Import Basics Types.

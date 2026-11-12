@@ -1,13 +1,19 @@
 (** Probability mass function of the discrete uniform distribution:
     P(X = k) = 1 / (n + 1) on {0, ..., n}, non-negative and summing to
     one; with the mean n / 2 of the shared library.
-    StatProofBook P140 (duni-pmf).
+    StatProofBook P140 (duni-pmf), whose theorem is that a variable
+    X ~ U(a, b), equally likely on each integer of {a, ..., b}, has
+    mass function 1 / (b - a + 1). This file models no variable: the
+    formula, with a = 0 and b = n, is the definition [duni_pmf], and
+    what is proved, which P140 does not state, is that it is a
+    probability mass function.
 
     Source: StatProofBook P140 (duni-pmf), "Probability mass function of the discrete uniform distribution", Joram Soch, 2020-07-28,
     https://statproofbook.github.io/P/duni-pmf.
     Layer: StatsBook.
     License: CC BY-SA 4.0. This file is an adaptation (a formal proof of
-    the stated theorem); see the LICENSE file in this directory and
+    a fact about the stated theorem's formula);
+    see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.

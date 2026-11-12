@@ -15,7 +15,9 @@
     names no author; IBM's FormalML project).
     Changes: stated on the quotient [L¹], non-negativity as a
     proposition on classes; the [L¹] bound from one set of [G] rather
-    than from conditional Jensen for [|·|].
+    than from conditional Jensen for [|·|]. Of [is_cond_rle_abs], only
+    its integrated form [∫ |E u| ≤ ∫ |u|]: the pointwise
+    [|E u| ≤ E |u|] almost everywhere is not stated on [L¹].
 
     Contents:
     1. Linearity

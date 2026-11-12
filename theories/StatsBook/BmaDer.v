@@ -1,14 +1,17 @@
-(** Derivation of Bayesian model averaging.
-    StatProofBook P143 (bma-der).
-    p(theta|y) = sum_i p(theta|y,m_i) * p(m_i|y).
-    Marginalization over models. For 2 models.
+(** Derivation of Bayesian model averaging, two models.
+    StatProofBook P143 (bma-der), whose theorem is
+    p(theta|y) = sum_i p(theta|y,m_i) * p(m_i|y) for M models, by
+    marginalization over the model. This file assumes that sum for two
+    models as a hypothesis, with the densities and probabilities as
+    real numbers, and proves only the substitution
+    p(m_2|y) = 1 - p(m_1|y).
 
     Source: StatProofBook P143 (bma-der), "Derivation of Bayesian model
     averaging", Joram Soch, 2020-08-03,
     https://statproofbook.github.io/P/bma-der.
     Layer: StatsBook.
     License: CC BY-SA 4.0. This file is an adaptation (a formal proof of
-    the stated theorem); see the LICENSE file in this directory and
+    a substitution in the stated theorem); see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)
 
 From HoTT Require Import Basics Types.

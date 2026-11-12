@@ -1,12 +1,18 @@
-(** Probability and log-odds in logistic regression.
+(** The two forms of the logistic function.
     The sigmoid 1 / (1 + exp(-l)) equals exp l / (1 + exp l).
-    StatProofBook P105 (logreg-pnlo).
+    This is the last step of the proof of StatProofBook P72
+    (logreg-lonp), p = b^l / (1 + b^l) = 1 / (1 + b^(-l)), at base e.
+    The file was first cited to P105 (logreg-pnlo), "Probability and
+    log-odds in logistic regression", whose name it keeps; P105's
+    theorem, the log-odds as the logarithm of a ratio of likelihood
+    times prior, is not proved here.
 
-    Source: StatProofBook P105 (logreg-pnlo), "Probability and log-odds in logistic regression", Joram Soch, 2020-05-19,
-    https://statproofbook.github.io/P/logreg-pnlo.
+    Source: StatProofBook P72 (logreg-lonp), "Log-odds and probability in logistic regression", Joram Soch, 2020-03-03,
+    https://statproofbook.github.io/P/logreg-lonp.
     Layer: StatsBook.
     License: CC BY-SA 4.0. This file is an adaptation (a formal proof of
-    the stated theorem); see the LICENSE file in this directory and
+    a step of the cited theorem's proof);
+    see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)
 
 From HoTT Require Import Basics Types.

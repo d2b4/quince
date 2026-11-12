@@ -17,6 +17,9 @@
     expectation; [IsLp] a class over the integrability of [|f|ᵖ] rather
     than over a finite expectation; the norm a real number; the
     quotient by almost-everywhere equality is left to a later file.
+    Closed under sums for [1 ≤ p] only, where [IsLp_plus] takes every
+    [p ≥ 0]; of the constants only [0], where [IsLp_const] takes any
+    constant on a probability space.
 
     Contents:
     1. Powers of measurable functions

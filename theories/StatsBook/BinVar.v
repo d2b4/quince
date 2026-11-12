@@ -1,5 +1,8 @@
 (** Variance of the binomial distribution: Var(X) = n p (1 - p), from
-    E[X (X - 1)] = n (n - 1) p^2 and E[X] = n p.
+    E[X (X - 1)] = n (n - 1) p^2 and E[X] = n p, with Var(X) the
+    E[X^2] - E[X]^2 of the binomial mass function on {0, ..., n}
+    ([StatsLibPMF]'s [Var_disc]). No random variable: P302 instead sums
+    the variances of n Bernoulli trials.
     StatProofBook P302 (bin-var).
 
     Source: StatProofBook P302 (bin-var), "Variance of the binomial distribution", Joram Soch, 2022-01-20,

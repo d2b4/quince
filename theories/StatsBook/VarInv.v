@@ -1,14 +1,16 @@
 (** Invariance of the variance under addition of a constant.
-    StatProofBook P126 (var-inv).
-    Var(X + a) = Var(X).
-    Using E[X+a] = E[X]+a and E[(X+a)^2] = E[X^2]+2a*E[X]+a^2.
+    StatProofBook P126 (var-inv), whose theorem is Var(X + a) = Var(X)
+    for a random variable X. This file models no variable: the moments
+    are real numbers, and E[X+a] = E[X]+a and
+    E[(X+a)^2] = E[X^2]+2a*E[X]+a^2, by linearity of E, are written into
+    the statement.
 
     Source: StatProofBook P126 (var-inv), "Invariance of the variance
     under addition of a constant", Joram Soch, 2020-07-07,
     https://statproofbook.github.io/P/var-inv.
     Layer: StatsBook.
     License: CC BY-SA 4.0. This file is an adaptation (a formal proof of
-    the stated theorem); see the LICENSE file in this directory and
+    the stated theorem in terms of moments); see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)
 
 From HoTT Require Import Basics Types.

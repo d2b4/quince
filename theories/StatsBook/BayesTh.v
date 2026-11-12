@@ -1,13 +1,17 @@
-(** Bayes' theorem. P(A_i|B) = P(B|A_i) P(A_i) / sum_j P(B|A_j) P(A_j),
-    from conditional probability and the law of total probability; the
-    likelihoods and priors are lists paired by Hierarchy/List's [list_map2].
-    StatProofBook P4 (bayes-th).
+(** Bayes' theorem on a finite partition.
+    P(A_i|B) = P(B|A_i) P(A_i) / sum_j P(B|A_j) P(A_j); the likelihoods
+    and priors are lists of real numbers paired by Hierarchy/List's
+    [list_map2], and the evidence P(B) is defined as the sum, so the law
+    of total probability is not proved. The posteriors sum to one.
+    StatProofBook P4 (bayes-th), whose theorem is the two-event form
+    p(A|B) = p(B|A) p(A) / p(B) ([BayesRule]); the partition form is not
+    on that page.
 
     Source: StatProofBook P4 (bayes-th), "Bayes' theorem", Joram Soch, 2019-09-27,
     https://statproofbook.github.io/P/bayes-th.
     Layer: StatsBook.
     License: CC BY-SA 4.0. This file is an adaptation (a formal proof of
-    the stated theorem); see the LICENSE file in this directory and
+    a partition form of the stated theorem); see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.

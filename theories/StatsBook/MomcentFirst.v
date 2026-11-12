@@ -1,14 +1,17 @@
 (** First central moment is zero.
-    StatProofBook P167 (momcent-1st).
     mu_1 = E[X - E[X]] = E[X] - E[X] = 0.
-    Follows immediately from linearity of expectation.
+    StatProofBook P167 (momcent-1st), for a random variable. This file
+    models no variable: E[X] is a real number, and it proves the last
+    step, E[X] - E[X] = 0; the step by linearity,
+    E[X - mu] = E[X] - mu, is not proved here.
 
     Source: StatProofBook P167 (momcent-1st), "The first central moment
     equals zero", Joram Soch, 2020-09-09,
     https://statproofbook.github.io/P/momcent-1st.
     Layer: StatsBook.
     License: CC BY-SA 4.0. This file is an adaptation (a formal proof of
-    the stated theorem); see the LICENSE file in this directory and
+    the last step of the stated theorem's proof);
+    see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)
 
 From HoTT Require Import Basics Types.

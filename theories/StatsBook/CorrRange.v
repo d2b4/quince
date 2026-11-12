@@ -1,13 +1,17 @@
 (** Correlation always falls between -1 and +1.
     StatProofBook P300 (corr-range).
     -1 <= rho(X,Y) <= 1.
+    The last step of the page's proof: for a real rho with
+    0 <= 2 + 2 rho and 0 <= 2 - 2 rho, -1 <= rho <= 1. The variance of
+    X / sigma_X ± Y / sigma_Y, which gives 0 <= 2 ± 2 rho, is not
+    computed here.
 
     Source: StatProofBook P300 (corr-range), "Correlation always falls
     between -1 and +1", Joram Soch, 2021-12-14,
     https://statproofbook.github.io/P/corr-range.
     Layer: StatsBook.
     License: CC BY-SA 4.0. This file is an adaptation (a formal proof of
-    the stated theorem); see the LICENSE file in this directory and
+    a step of the stated theorem's proof); see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)
 
 From HoTT Require Import Basics Types.

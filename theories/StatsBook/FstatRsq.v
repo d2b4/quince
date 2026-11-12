@@ -1,13 +1,20 @@
 (** Relationship between F-statistic and R².
-    StatProofBook P442 (fstat-rsq).
     F = (R²/(p-1)) / ((1-R²)/(n-p)).
+    StatProofBook P442 (fstat-rsq), whose theorem is this relation and
+    its converse R² = 1 - 1 / (F (p-1)/(n-p) + 1) for a linear
+    regression model compared with the constant-only model. This file
+    models no regression: TSS, RSS, n and p are real numbers, F is
+    written as ((TSS - RSS)/(p-1)) / (RSS/(n-p)), the form P442's proof
+    reaches with RSS₀ = TSS, and only the first relation is proved,
+    not the converse.
 
     Source: StatProofBook P442 (fstat-rsq), "Relationship between
     F-statistic and R²", Joram Soch, 2024-03-15,
     https://statproofbook.github.io/P/fstat-rsq.
     Layer: StatsBook.
     License: CC BY-SA 4.0. This file is an adaptation (a formal proof of
-    the stated theorem); see the LICENSE file in this directory and
+    the first part of the stated theorem, in terms of sums of squares);
+    see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)
 
 From HoTT Require Import Basics Types.

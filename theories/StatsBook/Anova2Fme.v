@@ -3,7 +3,12 @@
     F_A = MS_A / MS_res and F_B = MS_B / MS_res, and the form of the
     factor sums of squares as a multiple of the squared deviations of
     the row and column means.
-    StatProofBook P372 (anova2-fme).
+    StatProofBook P372 (anova2-fme), whose theorem is that under the
+    two-way normal model F_A ~ F(a - 1, n - ab) and F_B ~ F(b - 1, n - ab)
+    under the null hypotheses for the main effects. This file defines
+    the mean squares and the two statistics for balanced data (n
+    replicates in every cell) and states the factor sums of squares in
+    their form; no normal model and no distribution.
 
     Source: StatProofBook P372 (anova2-fme), "F-test for main effect in
     two-way analysis of variance", Joram Soch, 2022-11-10,
@@ -11,7 +16,7 @@
     by three natural numbers, the page's y_ijk.
     Layer: StatsBook.
     License: CC BY-SA 4.0. This file is an adaptation (a formal proof of
-    the stated theorem); see the LICENSE file in this directory and
+    the statistics of the stated theorem, defined); see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.

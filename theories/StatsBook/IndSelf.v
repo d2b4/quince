@@ -1,13 +1,16 @@
 (** Self-independence of random event.
-    StatProofBook P470 (ind-self).
-    E is independent of itself iff P(E) = 0 or P(E) = 1.
+    StatProofBook P470 (ind-self), whose theorem is that an event E is
+    independent of itself iff P(E) = 0 or P(E) = 1. This file models no
+    event: P(E) is a real number in [0, 1], self-independence is
+    P(E) * P(E) = P(E), and only the forward direction is proved.
 
     Source: StatProofBook P470 (ind-self), "Self-independence of random
     event", Joram Soch, 2024-09-20,
     https://statproofbook.github.io/P/ind-self.
     Layer: StatsBook.
     License: CC BY-SA 4.0. This file is an adaptation (a formal proof of
-    the stated theorem); see the LICENSE file in this directory and
+    one direction of the stated theorem, for a real number);
+    see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)
 
 From HoTT Require Import Basics Types.

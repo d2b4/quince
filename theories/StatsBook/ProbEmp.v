@@ -1,15 +1,19 @@
 (** Probability of the empty set.
-    StatProofBook P244 (prob-emp).
     P(empty) = 0.
-    From finite additivity: A and empty are disjoint, A ∪ empty = A,
-    so P(A) = P(A) + P(empty), hence P(empty) = 0.
+    StatProofBook P244 (prob-emp), proved there from countable
+    additivity and the finiteness of probabilities. This file models no
+    event: the probabilities are real numbers, finite additivity for A
+    and the empty set, P(A) = P(A) + P(empty), is a hypothesis, and
+    what is proved is that P(empty) = 0 follows from it, a route other
+    than P244's.
 
     Source: StatProofBook P244 (prob-emp), "Probability of the empty
     set", Joram Soch, 2021-07-30,
     https://statproofbook.github.io/P/prob-emp.
     Layer: StatsBook.
     License: CC BY-SA 4.0. This file is an adaptation (a formal proof of
-    the stated theorem); see the LICENSE file in this directory and
+    the stated theorem from finite additivity taken as a hypothesis);
+    see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)
 
 From HoTT Require Import Basics Types.

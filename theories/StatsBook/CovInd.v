@@ -1,7 +1,8 @@
 (** Covariance of independent random variables.
     StatProofBook P158 (cov-ind).
     If X and Y are independent, then Cov(X,Y) = 0.
-    Uses Cov(X,Y) = E[XY] - E[X]*E[Y] and independence gives E[XY] = E[X]*E[Y].
+    Uses Cov(X,Y) = E[XY] - E[X]*E[Y]; the moments are real numbers, and
+    E[XY] = E[X]*E[Y], which independence gives, is a hypothesis.
 
     Source: StatProofBook P158 (cov-ind), "Covariance of independent
     random variables", Joram Soch, 2020-09-03,

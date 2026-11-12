@@ -1,6 +1,9 @@
 (** Independent random variables are uncorrelated.
     StatProofBook P472 (corr-ind).
-    If X, Y independent then Corr(X,Y) = 0.
+    If X, Y independent then Corr(X,Y) = 0. The moments are real
+    numbers, independence is replaced by its consequence
+    E[XY] = E[X] E[Y] as a hypothesis, and the standard deviations are
+    positive.
 
     Source: StatProofBook P472 (corr-ind), "Independent random variables
     are uncorrelated", Joram Soch, 2024-09-27,

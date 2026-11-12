@@ -11,10 +11,13 @@
     martingale of such a [g] from splices, and Probability/McDiarmid
     and McDiarmidSharp bound its increments.
 
-    Original, following van Handel, Probability in High Dimension (APC
-    550 notes, Princeton, version of 2016-12-21), section 3.2, the proof
-    of Theorem 3.11 (p. 52); moved from Probability/DoobProcess on
-    2026-10-30.
+    Original. Probability/DoobProcess follows van Handel, Probability
+    in High Dimension (APC 550 notes, Princeton, version of 2016-12-21),
+    section 3.2, the proof of Theorem 3.11 (p. 52): the hypothesis [gc]
+    is his [‖Dᵢ f‖∞ ≤ c i], and the splices carry his conditioning on
+    the first coordinates. The telescoping bounds of section 2 are not
+    in that proof, which takes [E f] to exist. Moved from
+    Probability/DoobProcess on 2026-10-30.
 
     Contents:
     1. Splices

@@ -496,3 +496,16 @@ maintain status columns. Pitfalls met while proving are in
   be read: Durrett, *Probability: Theory and Examples*, 5th edition
   (version of January 11, 2019), the author's free PDF, covers the
   martingale, independence and strong-law material.
+- 2026-11-12: the citation sweep of section 6 (batch 136) marked nine
+  more files source unread: Folland, *Real Analysis*, Propositions 2.7,
+  2.11 (and the remarks after it) and 2.16, Theorem 1.9, Corollary 2.2,
+  Exercise 2.14, Theorems 6.2 and 6.7, sections 1.2, 1.3, 2.1 and 2.2, for
+  `Measure/AELimit`, `AlmostEverywhere`, `Borel`, `ExtendedToReal`,
+  `Holder`, `IntegralAE`, `Pushforward` and `WithDensity`; and Boucheron,
+  Lugosi and Massart, *Concentration Inequalities*, Lemma 2.2, for
+  `Analysis/HoeffdingBound`. None names an edition. `Measure/LpComplete`,
+  `LpTelescope` and `LinfComplete` also cite Folland's Theorems 6.6 and
+  6.8, but their verdicts rest on FormalML and Axler. Read them and record
+  the verdicts in `docs/sources/citation-sweep/06-probability.md`, or cite
+  a work that can be read: Axler, *Measure, Integration & Real Analysis*
+  (2020), is in the library.

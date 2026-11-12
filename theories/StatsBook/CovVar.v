@@ -1,6 +1,8 @@
 (** Self-covariance equals variance.
     StatProofBook P352 (cov-var).
-    Cov(X,X) = Var(X).
+    Cov(X,X) = Var(X), with the moments as real numbers, Cov and Var in
+    their partition forms E[XY] - E[X]E[Y] and E[X^2] - E[X]^2, and
+    E[X X] given as E[X^2]; not the page's centred definitions.
 
     Source: StatProofBook P352 (cov-var), "Self-covariance equals
     variance", Joram Soch, 2022-09-26,

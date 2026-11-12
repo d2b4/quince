@@ -1,14 +1,18 @@
 (** Relationship between signal-to-noise ratio and R².
-    StatProofBook P63 (snr-rsq).
-    SNR = R² / (1 - R²) and R² = SNR / (1 + SNR).
-    From SNR = ESS/RSS, R² = ESS/TSS, TSS = ESS + RSS.
+    StatProofBook P63 (snr-rsq), whose theorem is SNR = R² / (1 - R²)
+    and R² = SNR / (1 + SNR) for an OLS linear regression whose
+    predicted signal mean is the actual one. This file proves the last
+    steps of P63's proof for sums of squares as real numbers: SNR is
+    ESS/RSS, the form the page reaches under that condition, R² is
+    ESS/TSS, and TSS = ESS + RSS is a hypothesis; the regression and the
+    condition are not modelled.
 
     Source: StatProofBook P63 (snr-rsq), "Relationship between
     signal-to-noise ratio and R²", Joram Soch, 2020-02-26,
     https://statproofbook.github.io/P/snr-rsq.
     Layer: StatsBook.
     License: CC BY-SA 4.0. This file is an adaptation (a formal proof of
-    the stated theorem); see the LICENSE file in this directory and
+    a step of the stated theorem's proof); see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)
 
 From HoTT Require Import Basics Types.

@@ -1,13 +1,15 @@
 (** Non-negativity of the Kullback-Leibler divergence (Gibbs'
     inequality), from ln x <= x - 1 and the normalisation of both mass
-    functions.
-    StatProofBook P117 (kl-nonneg).
+    functions, for mass functions on {0, ..., n} with positive values.
+    StatProofBook P117 (kl-nonneg), whose theorem also says
+    KL[P || Q] = 0 iff P = Q; that equality case is not proved here.
 
     Source: StatProofBook P117 (kl-nonneg), "Non-negativity of the Kullback-Leibler divergence", Joram Soch, 2020-05-31,
     https://statproofbook.github.io/P/kl-nonneg.
     Layer: StatsBook.
     License: CC BY-SA 4.0. This file is an adaptation (a formal proof of
-    the stated theorem); see the LICENSE file in this directory and
+    the first part of the stated theorem);
+    see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.

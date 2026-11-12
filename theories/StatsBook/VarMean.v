@@ -1,13 +1,16 @@
 (** Partition of variance into expected values.
-    StatProofBook P104 (var-mean).
-    Var(X) = E[X^2] - E[X]^2.
+    StatProofBook P104 (var-mean), whose theorem is
+    Var(X) = E[X^2] - E[X]^2 for a random variable X. This file models
+    no variable: the moments are real numbers, and E[(X - mu)^2]
+    expanded by linearity of E is the definition [var_centered]; what is
+    proved is the final rearrangement.
 
     Source: StatProofBook P104 (var-mean), "Partition of variance into
     expected values", Joram Soch, 2020-05-19,
     https://statproofbook.github.io/P/var-mean.
     Layer: StatsBook.
     License: CC BY-SA 4.0. This file is an adaptation (a formal proof of
-    the stated theorem); see the LICENSE file in this directory and
+    the stated theorem in terms of moments); see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)
 
 From HoTT Require Import Basics Types.

@@ -1,6 +1,8 @@
 (** Entropy of the Bernoulli distribution:
-    H(X) = - (p ln p + (1 - p) ln (1 - p)).
-    StatProofBook P334 (bern-ent).
+    H(X) = - (p ln p + (1 - p) ln (1 - p)), in nats, with H(X) the
+    two-term sum over the mass function of Bern(p) ([StatsLibBern]'s
+    [H_bern]), not the entropy of a random variable.
+    StatProofBook P334 (bern-ent), which states it in bits, with log_2.
 
     Source: StatProofBook P334 (bern-ent), "Entropy of the Bernoulli distribution", Joram Soch, 2022-09-02,
     https://statproofbook.github.io/P/bern-ent.

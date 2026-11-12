@@ -1,14 +1,20 @@
 (** The second central moment equals the variance.
-    StatProofBook P173 (momcent-2nd).
     mu_2 = E[(X - E[X])^2] = Var(X).
-    The second central moment equals the variance by definition.
+    StatProofBook P173 (momcent-2nd), for a random variable, where it
+    holds by the definition of the variance as E[(X - E[X])^2]. This
+    file models no variable: E[X^2] and E[X] are real numbers, the
+    variance is [StatsLibCov]'s [variance], E[X^2] - E[X]^2, and what
+    is proved is that the centred form after expanding (X - mu)^2 by
+    linearity (not proved here), E[X^2] - 2 E[X] E[X] + E[X]^2,
+    equals it.
 
     Source: StatProofBook P173 (momcent-2nd), "The second central moment
     equals the variance", Joram Soch, 2020-10-08,
     https://statproofbook.github.io/P/momcent-2nd.
     Layer: StatsBook.
     License: CC BY-SA 4.0. This file is an adaptation (a formal proof of
-    the stated theorem); see the LICENSE file in this directory and
+    the stated theorem in terms of moments);
+    see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)
 
 From HoTT Require Import Basics Types.

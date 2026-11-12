@@ -18,7 +18,10 @@
     derivatives, through Analysis/ConvexTangent's
     [convex_of_supported]; Young's inequality through the weighted mean
     inequality; Minkowski's helper stated with the two norms [α] and
-    [β] in place of the parameter [t = α / (α + β)].
+    [β] in place of the parameter [t = α / (α + β)]; [power_convex]
+    for [0 ≤ x] and [0 ≤ y], where upstream's holds on all of [R];
+    [power_sum_le] with the constant [2ᵉ], where upstream's
+    [power_ineq_convex] has [2^(e - 1)].
 
     Contents:
     1. The exponential is convex

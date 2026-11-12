@@ -1,13 +1,20 @@
 (** Relation of mutual information to marginal and conditional entropy.
-    StatProofBook P19 (dmi-mce).
     I(X,Y) = H(X) - H(X|Y) = H(Y) - H(Y|X).
+    StatProofBook P19 (dmi-mce), whose theorem is this identity for
+    discrete random variables with a joint mass function, proved from
+    the definitions as sums over it. This file models no variable: the
+    six quantities are real numbers, and the identity is derived by
+    algebra from P20's relation I(X,Y) = H(X) + H(Y) - H(X,Y) and the
+    chain rules H(X,Y) = H(Y) + H(X|Y) = H(X) + H(Y|X), taken as
+    hypotheses.
 
     Source: StatProofBook P19 (dmi-mce), "Relation of mutual information
     to marginal and conditional entropy", Joram Soch, 2020-01-13,
     https://statproofbook.github.io/P/dmi-mce.
     Layer: StatsBook.
     License: CC BY-SA 4.0. This file is an adaptation (a formal proof of
-    the stated theorem); see the LICENSE file in this directory and
+    the stated theorem's identity from other relations taken as hypotheses);
+    see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)
 
 From HoTT Require Import Basics Types.

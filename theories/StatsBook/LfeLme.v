@@ -1,13 +1,18 @@
 (** Log family evidences in terms of log model evidences.
-    LFE(f) = ln(sum_i exp(LME_i) * p(m_i|f)), from p(y|m_i) =
-    exp(LME(m_i)); for two models.
-    StatProofBook P65 (lfe-lme).
+    LFE(f) = ln(sum_i exp(LME_i) * p(m_i|f)).
+    StatProofBook P65 (lfe-lme), for M models in F families. This file
+    has two models in one family, the probabilities real numbers, and
+    the log family evidence written as
+    ln(p(y|m_1) p(m_1|f) + p(y|m_2) p(m_2|f)), which P65's proof
+    reaches by the law of marginal probability (not proved here); it
+    proves the last step, the substitution p(y|m_i) = exp(LME(m_i)).
 
     Source: StatProofBook P65 (lfe-lme), "Log family evidences in terms of log model evidences", Joram Soch, 2020-02-27,
     https://statproofbook.github.io/P/lfe-lme.
     Layer: StatsBook.
     License: CC BY-SA 4.0. This file is an adaptation (a formal proof of
-    the stated theorem); see the LICENSE file in this directory and
+    the last step of the stated theorem's proof, for two models);
+    see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)
 
 From HoTT Require Import Basics Types.

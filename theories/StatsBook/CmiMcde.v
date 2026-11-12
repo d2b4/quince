@@ -2,13 +2,17 @@
     differential entropy.
     StatProofBook P58 (cmi-mcde).
     I(X,Y) = h(X) - h(X|Y) = h(Y) - h(Y|X).
+    For real numbers, from I(X,Y) = h(X) + h(Y) - h(X,Y) (P59, which
+    [CmiMjde] derives from this relation) and the chain rules
+    h(X,Y) = h(Y) + h(X|Y) = h(X) + h(Y|X) as hypotheses. The page
+    proves it from the integral definitions; this file does not.
 
     Source: StatProofBook P58 (cmi-mcde), "Relation of continuous mutual
     information to marginal and conditional differential entropy", Joram
     Soch, 2020-02-21, https://statproofbook.github.io/P/cmi-mcde.
     Layer: StatsBook.
     License: CC BY-SA 4.0. This file is an adaptation (a formal proof of
-    the stated theorem); see the LICENSE file in this directory and
+    the stated theorem from hypotheses, over real numbers); see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)
 
 From HoTT Require Import Basics Types.

@@ -1,14 +1,17 @@
 (** First raw moment is mean.
-    StatProofBook P171 (momraw-1st).
     mu'_1 = E[(X-0)^1] = E[X] = mu.
-    The first raw moment is the expected value by definition.
+    StatProofBook P171 (momraw-1st), for a random variable. This file
+    models no variable: E[X] is a real number, the raw moment is
+    modelled as [momraw1 E_X = E_X - 0], the centring at 0 taken
+    outside the expectation, and what is proved is E_X - 0 = E_X.
 
     Source: StatProofBook P171 (momraw-1st), "The first raw moment
     equals the mean", Joram Soch, 2020-10-08,
     https://statproofbook.github.io/P/momraw-1st.
     Layer: StatsBook.
     License: CC BY-SA 4.0. This file is an adaptation (a formal proof of
-    the stated theorem); see the LICENSE file in this directory and
+    the stated theorem in terms of moments);
+    see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)
 
 From HoTT Require Import Basics Types.

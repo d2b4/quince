@@ -9,6 +9,9 @@
     Changes: proved directly from the [ε]-[δ] form, through the
     continuity of [exp] and [ln], rather than from derivatives; zero is
     a point of continuity, which upstream's derivative does not cover.
+    Upstream's lemma is the derivative [y * power x (y - 1)] at
+    [0 < x] for every exponent [y]; here continuity only, and for a
+    positive exponent.
 
     Layer: Analysis.
 

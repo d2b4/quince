@@ -1,15 +1,18 @@
 (** Non-negativity of the expected value.
-    StatProofBook P52 (mean-nonneg).
-    If X >= 0, then E[X] >= 0.
-    Since E is a sum/integral of non-negative terms (x * f(x) >= 0),
-    the result is non-negative. Modeled as: E_X >= 0 given X >= 0.
+    StatProofBook P52 (mean-nonneg), whose theorem is E(X) >= 0 for a
+    random variable X >= 0. This file models no variable and proves
+    nothing of P52: its statement is its own hypothesis, 0 <= E_X for a
+    real number E_X. For random variables the theorem is
+    Probability/Expectation's [expect_nonneg] on a finite space and
+    Probability/LebesgueExpectation's [expectation_nonneg].
 
     Source: StatProofBook P52 (mean-nonneg), "Non-negativity of the
     expected value", Joram Soch, 2020-02-13,
     https://statproofbook.github.io/P/mean-nonneg.
     Layer: StatsBook.
     License: CC BY-SA 4.0. This file is an adaptation (a formal proof of
-    the stated theorem); see the LICENSE file in this directory and
+    no part of the stated theorem, whose inequality it takes as
+    a hypothesis); see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)
 
 From HoTT Require Import Basics Types.

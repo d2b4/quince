@@ -1,14 +1,17 @@
 (** Law of total variance.
-    StatProofBook P292 (var-tot).
-    Var(Y) = E[Var(Y|X)] + Var[E(Y|X)].
-    Using E[Y^2] = E[Var(Y|X) + E[Y|X]^2] (iterated expectation)
-    and E[Y] = E[E[Y|X]] (tower property).
+    StatProofBook P292 (var-tot), whose theorem is
+    Var(Y) = E[Var(Y|X)] + Var[E(Y|X)] for random variables X, Y on one
+    probability space, Var(Y) finite. This file proves the algebra of
+    P292's proof with the moments as real numbers: the two uses of the
+    law of total expectation, E[Y] = E[E[Y|X]] and
+    E[Y^2] = E[Var(Y|X)] + E[E[Y|X]^2] (with linearity of E), are
+    hypotheses; no conditional expectation is modelled.
 
     Source: StatProofBook P292 (var-tot), "Law of total variance",
     Joram Soch, 2021-11-26, https://statproofbook.github.io/P/var-tot.
     Layer: StatsBook.
     License: CC BY-SA 4.0. This file is an adaptation (a formal proof of
-    the stated theorem); see the LICENSE file in this directory and
+    the stated theorem's algebra, in terms of moments); see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)
 
 From HoTT Require Import Basics Types.
@@ -18,7 +21,8 @@ From Quince.StatsBook Require Import StatsLibCov.
 Local Open Scope hierarchy_scope.
 
 (** Model: E_VarYX = E[Var(Y|X)], E_EYX2 = E[E[Y|X]^2], E_EYX = E[E[Y|X]].
-    Tower property gives: E[Y] = E_EYX and E[Y^2] = E_VarYX + E_EYX2. *)
+    Hypotheses, from the tower property: E[Y] = E_EYX and
+    E[Y^2] = E_VarYX + E_EYX2. *)
 Theorem var_tot : forall E_Y2 E_Y E_VarYX E_EYX2 E_EYX : R,
   E_Y = E_EYX ->
   E_Y2 = E_VarYX + E_EYX2 ->

@@ -7,8 +7,10 @@
 
     Original over section 9's MatrixTranspose and section 11's
     LinearMap; the statements are the textbook ones, with Mathlib's
-    [Matrix.IsSymm], [Matrix.IsSymm.transpose_mul_mul] and
-    [Matrix.isSymm_transpose_mul_self] as the statement shapes only.
+    [Matrix.IsSymm], [Matrix.isSymm_transpose_mul_self] and
+    [Matrix.IsSymm.inv], and for [Bᵀ W B] the Hermitian
+    [Matrix.isHermitian_conjTranspose_mul_mul], as the statement shapes
+    only.
 
     Contents:
     1. Symmetric matrices

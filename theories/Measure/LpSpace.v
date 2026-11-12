@@ -15,7 +15,9 @@
     Changes: over any [[0, ∞]]-valued measure; the kernel's
     [Colimits.Quotient] in place of FormalML's [quot]; the metric an
     [IsMetric] of section 12 rather than a Coquelicot uniform space; no
-    module or Hilbert structure here.
+    module or Hilbert structure here. The quotient and its operations
+    for [1 ≤ p] only, where upstream's [LpRRVq] and [LpRRVq_plus] take
+    every [p ≥ 0].
 
     Contents:
     1. [Lᵖ] functions as a type

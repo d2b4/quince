@@ -8,7 +8,9 @@
     author; IBM's FormalML project).
     Changes: section 9's [IsLeftModule] in place of Coquelicot's
     [ModuleSpace]; the operations named for the given [1 ≤ p] rather
-    than found by instance search, since that proof is not a class.
+    than found by instance search, since that proof is not a class;
+    for [1 ≤ p] only, where upstream's [LpRRVq_ModuleSpace] takes every
+    [p ≥ 0].
 
     Contents:
     1. The operations

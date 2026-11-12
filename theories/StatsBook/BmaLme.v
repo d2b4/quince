@@ -1,14 +1,17 @@
-(** Bayesian model averaging in terms of log model evidences.
-    p(theta|y) = sum_i p(theta|y,m_i) * exp(LME_i) * p(m_i) / S with
-    S = sum_j exp(LME_j) * p(m_j); combines bma-der and pmp-lme, for
-    two models.
+(** Bayesian model averaging in terms of log model evidences, two
+    models: the right-hand side of P67,
+    sum_i p(theta|y,m_i) * exp(LME_i) * p(m_i) / S with
+    S = sum_j exp(LME_j) * p(m_j), is
+    (sum_i p(theta|y,m_i) * exp(LME_i) * p(m_i)) / S, an identity of
+    real numbers. P67's theorem, that p(theta|y) is that sum for M
+    models, combining bma-der and pmp-lme, is not proved here.
     StatProofBook P67 (bma-lme).
 
     Source: StatProofBook P67 (bma-lme), "Bayesian model averaging in terms of log model evidences", Joram Soch, 2020-02-27,
     https://statproofbook.github.io/P/bma-lme.
     Layer: StatsBook.
     License: CC BY-SA 4.0. This file is an adaptation (a formal proof of
-    the stated theorem); see the LICENSE file in this directory and
+    an identity in the stated theorem); see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)
 
 From HoTT Require Import Basics Types.

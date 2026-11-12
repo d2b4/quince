@@ -2,13 +2,17 @@
     rho(X,Y) = E[z_X z_Y] with z_X = (X - mu_X) / sigma_X: expanding
     (X - mu_X)(Y - mu_Y) by linearity of E gives
     (E[XY] - E[X] E[Y]) / (sigma_X sigma_Y) = Cov(X,Y) / (sigma_X sigma_Y).
-    StatProofBook P299 (corrsamp-z).
+    StatProofBook P299 (corrsamp-z), whose theorem is the sample version
+    r_xy = (1 / (n - 1)) sum_i z_i^(x) z_i^(y) for two samples of size n.
+    This file proves the population analogue, with the moments as real
+    numbers and E[z_X z_Y] given by its expansion ([E_zXzY]); the sample
+    statement is not proved.
 
     Source: StatProofBook P299 (corrsamp-z), "Sample correlation in terms of standard scores", Joram Soch, 2021-12-14,
     https://statproofbook.github.io/P/corrsamp-z.
     Layer: StatsBook.
     License: CC BY-SA 4.0. This file is an adaptation (a formal proof of
-    the stated theorem); see the LICENSE file in this directory and
+    the population analogue of the stated theorem); see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)
 
 From HoTT Require Import Basics Types.

@@ -1,14 +1,19 @@
 (** Addition law of probability.
-    StatProofBook P247 (prob-add).
     P(A union B) = P(A) + P(B) - P(A inter B).
-    From the third axiom of probability applied twice.
+    StatProofBook P247 (prob-add), for events A and B. This file models
+    no event: the probabilities are real numbers, the two instances of
+    the third axiom in P247's proof, P(A u B) = P(A) + P(B \ A) and
+    P(B) = P(B \ A) + P(A n B), are hypotheses, and what is proved is
+    the last step. For events of a finite probability space the law is
+    Probability/FiniteSpace's [prob_or_and].
 
     Source: StatProofBook P247 (prob-add), "Addition law of
     probability", Joram Soch, 2021-07-30,
     https://statproofbook.github.io/P/prob-add.
     Layer: StatsBook.
     License: CC BY-SA 4.0. This file is an adaptation (a formal proof of
-    the stated theorem); see the LICENSE file in this directory and
+    the last step of the stated theorem's proof);
+    see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)
 
 From HoTT Require Import Basics Types.

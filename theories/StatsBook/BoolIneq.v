@@ -1,12 +1,15 @@
-(** Boole's inequality.
-    StatProofBook P483 (bool-ineq).
-    P(A ∪ B) <= P(A) + P(B).
+(** Boole's inequality for two events.
+    StatProofBook P483 (bool-ineq), whose theorem is
+    p(union of the A_i) <= sum of the p(A_i) for a countable sequence of
+    events. This file proves P(A ∪ B) <= P(A) + P(B), the inductive step
+    of the page's proof, for real numbers, with the addition law
+    P(A ∪ B) = P(A) + P(B) - P(A ∩ B) and P(A ∩ B) >= 0 as hypotheses.
 
     Source: StatProofBook P483 (bool-ineq), "Boole's inequality", Joram
     Soch, 2025-01-10, https://statproofbook.github.io/P/bool-ineq.
     Layer: StatsBook.
     License: CC BY-SA 4.0. This file is an adaptation (a formal proof of
-    the stated theorem); see the LICENSE file in this directory and
+    a step of the stated theorem's proof); see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)
 
 From HoTT Require Import Basics Types.

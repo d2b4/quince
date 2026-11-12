@@ -1,13 +1,19 @@
 (** Probability of the complement.
-    StatProofBook P245 (prob-comp).
     P(Ac) = 1 - P(A).
+    StatProofBook P245 (prob-comp), for an event A. This file models no
+    event: the probabilities are real numbers, P(A) + P(Ac) = 1 (from
+    the third and second axioms in P245's proof) is a hypothesis, and
+    what is proved is the rearrangement. For events the law is
+    Probability/FiniteSpace's [prob_not] and
+    Probability/ProbabilityMeasure's [prob_compl].
 
     Source: StatProofBook P245 (prob-comp), "Probability of the
     complement", Joram Soch, 2021-07-30,
     https://statproofbook.github.io/P/prob-comp.
     Layer: StatsBook.
     License: CC BY-SA 4.0. This file is an adaptation (a formal proof of
-    the stated theorem); see the LICENSE file in this directory and
+    the last step of the stated theorem's proof);
+    see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)
 
 From HoTT Require Import Basics Types.

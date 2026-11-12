@@ -13,7 +13,9 @@
     project).
     Changes: over any [[0, ∞]]-valued measure; the bounds carried by
     [ae] in place of FormalML's [almostR2]; the scaling law proved by
-    dividing by [|c|] rather than through [Glb_Rbar].
+    dividing by [|c|] rather than through [Glb_Rbar]; of the constants
+    only [0], where [IsLinfty_const] takes any ([islinf_of_bound] gives
+    one at the bound [|c|]).
 
     Contents:
     1. Closure

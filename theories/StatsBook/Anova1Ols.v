@@ -1,13 +1,15 @@
 (** Ordinary least squares for one-way analysis of variance: the
-    parameters minimising the residual sum of squares are the group
-    means.
-    StatProofBook P369 (anova1-ols).
+    group means minimise the residual sum of squares when every group
+    is non-empty.
+    StatProofBook P369 (anova1-ols), which finds the estimates by setting
+    the derivatives to zero. This file shows, over lists of reals, that
+    the group means are a minimiser; not that they are the only one.
 
     Source: StatProofBook P369 (anova1-ols), "Ordinary least squares for one-way analysis of variance", Joram Soch, 2022-11-06,
     https://statproofbook.github.io/P/anova1-ols.
     Layer: StatsBook.
     License: CC BY-SA 4.0. This file is an adaptation (a formal proof of
-    the stated theorem); see the LICENSE file in this directory and
+    the stated theorem's minimising property, not uniqueness); see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.

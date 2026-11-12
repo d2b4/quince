@@ -1,13 +1,15 @@
 (** The F-statistic in terms of the OLS estimates in one-way analysis
     of variance: the sums-of-squares form of F equals the form written
-    with the group means and the OLS residual sum of squares.
-    StatProofBook P377 (anova1-fols).
+    with the group means and the OLS residual sum of squares, over
+    lists of reals.
+    StatProofBook P377 (anova1-fols), part 1 only: its part 2, F in the
+    OLS estimates of the reparametrized model, is not proved here.
 
     Source: StatProofBook P377 (anova1-fols), "F-statistic in terms of ordinary least squares estimates in one-way analysis of variance", Joram Soch, 2022-11-15,
     https://statproofbook.github.io/P/anova1-fols.
     Layer: StatsBook.
     License: CC BY-SA 4.0. This file is an adaptation (a formal proof of
-    the stated theorem); see the LICENSE file in this directory and
+    part 1 of the stated theorem); see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.

@@ -1,5 +1,8 @@
 (** Variance of the Bernoulli distribution:
-    Var(X) = E[X^2] - E[X]^2 = p - p^2 = p (1 - p).
+    Var(X) = E[X^2] - E[X]^2 = p - p^2 = p (1 - p), with Var(X) defined
+    as E[X^2] - E[X]^2 and the moments the two-term sums over the mass
+    function of Bern(p) ([StatsLibBern]'s [Var_bern]), not the variance
+    of a random variable.
     StatProofBook P301 (bern-var).
 
     Source: StatProofBook P301 (bern-var), "Variance of the Bernoulli distribution", Joram Soch, 2022-01-20,

@@ -1,13 +1,18 @@
 (** Monotonicity of the expected value.
-    StatProofBook P54 (mean-mono).
     If X <= Y then E[X] <= E[Y].
+    StatProofBook P54 (mean-mono), for random variables. This file
+    models no variable: the expectations are real numbers, and it
+    proves the last step of P54's proof, E(X) <= E(Y) from
+    E(Y - X) = E(Y) - E(X) (linearity, P53) and E(Y - X) >= 0
+    (non-negativity, P52), both taken as hypotheses.
 
     Source: StatProofBook P54 (mean-mono), "Monotonicity of the expected
     value", Joram Soch, 2020-02-17,
     https://statproofbook.github.io/P/mean-mono.
     Layer: StatsBook.
     License: CC BY-SA 4.0. This file is an adaptation (a formal proof of
-    the stated theorem); see the LICENSE file in this directory and
+    the last step of the stated theorem's proof);
+    see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)
 
 From HoTT Require Import Basics Types.

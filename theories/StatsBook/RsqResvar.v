@@ -1,13 +1,16 @@
 (** Expression of R² in terms of residual variances.
-    StatProofBook P440 (rsq-resvar).
-    R² = 1 - (n-p)·σ̂² / ((n-1)·s²).
+    StatProofBook P440 (rsq-resvar), whose theorem is
+    R² = 1 - (n-p)·σ̂² / ((n-1)·s²) for a linear regression model. This
+    file models no regression: RSS and TSS are real numbers, the page's
+    definitions σ̂² = RSS/(n-p) and s² = TSS/(n-1) are hypotheses, and
+    R² is [rsq], 1 - RSS/TSS.
 
     Source: StatProofBook P440 (rsq-resvar), "Expression of R² in terms
     of residual variances", Joram Soch, 2024-03-08,
     https://statproofbook.github.io/P/rsq-resvar.
     Layer: StatsBook.
     License: CC BY-SA 4.0. This file is an adaptation (a formal proof of
-    the stated theorem); see the LICENSE file in this directory and
+    the stated theorem's algebra); see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)
 
 From HoTT Require Import Basics Types.

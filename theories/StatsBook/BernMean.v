@@ -1,4 +1,7 @@
-(** Mean of the Bernoulli distribution: E[X] = 0 (1 - p) + 1 p = p.
+(** Mean of the Bernoulli distribution: E[X] = 0 (1 - p) + 1 p = p,
+    with E[X] the two-term sum over the mass function of Bern(p)
+    ([StatsLibBern]'s [E_bern]), the page's first step, not the
+    expectation of a random variable.
     StatProofBook P22 (bern-mean).
 
     Source: StatProofBook P22 (bern-mean), "Mean of the Bernoulli distribution", Joram Soch, 2020-01-16,

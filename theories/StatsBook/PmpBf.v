@@ -1,15 +1,20 @@
 (** Posterior model probabilities in terms of Bayes factors.
-    StatProofBook P74 (pmp-bf).
     p(m_i|y) = BF_{i,0} * alpha_i / sum_j(BF_{j,0} * alpha_j)
     where BF_{i,0} = p(y|m_i)/p(y|m_0) and alpha_i = p(m_i)/p(m_0).
-    Modeled for 2 competing models plus baseline.
+    StatProofBook P74 (pmp-bf) is for M models besides m_0. This file
+    has two, the evidences and priors real numbers, and the posterior
+    p(m_i|y) written as P139's formula
+    p(y|m_i) p(m_i) / sum_j p(y|m_j) p(m_j), the first step of P74's
+    proof (not proved here); it proves the rest, the cancellation of
+    p(y|m_0) p(m_0).
 
     Source: StatProofBook P74 (pmp-bf), "Posterior model probabilities
     in terms of Bayes factors", Joram Soch, 2020-03-03,
     https://statproofbook.github.io/P/pmp-bf.
     Layer: StatsBook.
     License: CC BY-SA 4.0. This file is an adaptation (a formal proof of
-    the stated theorem); see the LICENSE file in this directory and
+    the stated theorem's proof after its first step, for two models);
+    see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)
 
 From HoTT Require Import Basics Types.

@@ -1,15 +1,21 @@
 (** Variance of the parameter estimates for simple linear regression.
-    With the regressors fixed and homoscedastic noise of variance
-    sigma^2, the OLS slope has variance sigma^2 / s_xx and the OLS
-    intercept has variance sigma^2 sum x_i^2 / (n s_xx), where s_xx is
-    the sum of squares of the regressors about their mean.
-    StatProofBook P273 (slr-olsvar).
+    StatProofBook P273 (slr-olsvar), whose theorem is
+    Var(beta1_hat) = sigma^2 / ((n-1) s_x^2) and
+    Var(beta0_hat) = (x^T x / n) sigma^2 / ((n-1) s_x^2) for the OLS
+    estimates of a simple linear regression with independent normal
+    noise. This file models no random variable: the estimates are the
+    linear combinations of the observations with the weights of P273's
+    proof, the variance of such a combination of independent
+    observations of variance sigma^2 is the definition sigma^2 sum w_i^2
+    ([variance_of_linear_comb]), and (n-1) s_x^2 is written s_xx, the
+    sum of squares of the regressors about their mean. What is proved is
+    that these sums are sigma^2 / s_xx and sigma^2 sum x_i^2 / (n s_xx).
 
     Source: StatProofBook P273 (slr-olsvar), "Variance of parameter estimates for simple linear regression", Joram Soch, 2021-10-27,
     https://statproofbook.github.io/P/slr-olsvar.
     Layer: StatsBook.
     License: CC BY-SA 4.0. This file is an adaptation (a formal proof of
-    the stated theorem); see the LICENSE file in this directory and
+    the stated theorem's algebra); see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
@@ -21,7 +27,7 @@ Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
 (** The variance of a linear combination of independent observations of
-    variance sigma^2. *)
+    variance sigma^2, taken as the definition sigma^2 sum w_i^2. *)
 Definition variance_of_linear_comb (weights : list R) (sigma2 : R) : R
   := sigma2 * list_sum (list_map (fun w => w * w) weights).
 

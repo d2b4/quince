@@ -1,5 +1,8 @@
-(** Mean of the binomial distribution: E[X] = n p, by the absorption
-    identity and the sum of the mass function.
+(** Mean of the binomial distribution: E[X] = n p, with E[X] the sum
+    sum_k k f(k) over the binomial mass function on {0, ..., n}
+    ([StatsLibPMF]'s [E_disc]), by the absorption identity and the sum
+    of the mass function. No random variable: P23 instead sums n
+    Bernoulli trials.
     StatProofBook P23 (bin-mean).
 
     Source: StatProofBook P23 (bin-mean), "Mean of the binomial distribution", Joram Soch, 2020-01-16,

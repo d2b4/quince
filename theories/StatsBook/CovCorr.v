@@ -1,6 +1,7 @@
 (** Relationship between covariance and correlation.
     StatProofBook P119 (cov-corr).
-    Cov(X,Y) = rho(X,Y) * sigma_X * sigma_Y.
+    Cov(X,Y) = rho(X,Y) * sigma_X * sigma_Y, with the covariance and the
+    standard deviations as real numbers.
 
     Source: StatProofBook P119 (cov-corr), "Relationship between
     covariance and correlation", Joram Soch, 2020-06-02,

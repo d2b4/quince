@@ -1,12 +1,16 @@
 (** Monotonicity of probability.
-    StatProofBook P243 (prob-mon).
-    A ⊆ B -> P(A) <= P(B).
+    StatProofBook P243 (prob-mon), whose theorem is
+    A ⊆ B -> p(A) <= p(B) for a probability. This file proves the last
+    step of P243's proof for probabilities as real numbers: from
+    P(B) = P(A) + P(B \ A), which the page draws from the third axiom
+    and which is a hypothesis here, and 0 <= P(B \ A), it concludes
+    P(A) <= P(B).
 
     Source: StatProofBook P243 (prob-mon), "Monotonicity of probability",
     Joram Soch, 2021-07-30, https://statproofbook.github.io/P/prob-mon.
     Layer: StatsBook.
     License: CC BY-SA 4.0. This file is an adaptation (a formal proof of
-    the stated theorem); see the LICENSE file in this directory and
+    a step of the stated theorem's proof); see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)
 
 From HoTT Require Import Basics Types.

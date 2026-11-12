@@ -18,8 +18,8 @@
     Original over section 11's LinearMap, DotProduct, LeastSquares and
     Symmetric, which defines the Gram matrix;
     the statements are the textbook ones, with Mathlib's
-    [Matrix.transpose_mul_mulVec_eq_iff], [Matrix.transpose_nonsing_inv]
-    and [Matrix.IsHermitian] as the statement shapes only.
+    [Matrix.transpose_nonsing_inv] and [Matrix.IsHermitian] as the
+    statement shapes only.
 
     Contents:
     1. The estimate and the hat matrix

@@ -51,9 +51,15 @@ A row names the source's version and the locator read, and the date.
    (Spivak's two, Apostol, Folland) and are source unread. Section 6
    began in batch 133 (2026-11-12) with the 71 unswept files under
    `theories/Probability/` that its map file names; eight cite closed
-   books (Williams, Folland, Chung) and are source unread. Its other 126
-   unswept files (under `theories/Measure/`, `StatsBook/`, `Analysis/`,
-   `Statistics/` and `LinearAlgebra/`) are next.
+   books (Williams, Folland, Chung) and are source unread. Batch 136 (2026-11-12)
+   finished it with the other 165: those its map file names, a bare
+   name taking the directory of the name before it, and the files under
+   `theories/StatsBook/` that no map row names (104 under `StatsBook/`,
+   38 under `Measure/`, 21 under `Analysis/`, `LinearAlgebra/Symmetric`,
+   `Statistics/LinearRegression`); 82 were overstated, mostly StatsBook
+   files stating a page's theorem about random variables while proving
+   real-number algebra, and seven of them state `H -> H` (defect S6-32).
+   Section 7 is next.
 
 The back-fill of 2026-11-11 gave the 92 verdicts "differs, says so" and
 "overstated, reworded" recorded before batch 22 their remainders under
@@ -76,11 +82,11 @@ none overstated, but one cited the wrong page and one the wrong section.
 
 | Verdict | Files |
 | --- | --- |
-| matches | 870 |
-| differs, says so | 596 |
-| overstated, reworded | 231 |
-| wrong result or page | 164 |
-| source unread | 32 |
+| matches | 912 |
+| differs, says so | 624 |
+| overstated, reworded | 313 |
+| wrong result or page | 168 |
+| source unread | 41 |
 
 ## Report (2026-11-11)
 

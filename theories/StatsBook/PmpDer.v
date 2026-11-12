@@ -1,14 +1,19 @@
 (** Derivation of the posterior model probability.
-    StatProofBook P139 (pmp-der).
     p(m_i|y) = p(y|m_i)*p(m_i) / sum_j p(y|m_j)*p(m_j).
-    This is Bayes' theorem applied to models. For 2 models.
+    StatProofBook P139 (pmp-der), for M models, by Bayes' theorem and
+    the laws of marginal and conditional probability. This file has two
+    models, the probabilities real numbers, the posterior written as
+    p(y|m_1) p(m_1) / p(y) (Bayes' theorem, not proved here) and
+    p(y) = p(y|m_1) p(m_1) + p(y|m_2) p(m_2) a hypothesis; it proves
+    only the substitution of that sum.
 
     Source: StatProofBook P139 (pmp-der), "Derivation of the posterior
     model probability", Joram Soch, 2020-07-28,
     https://statproofbook.github.io/P/pmp-der.
     Layer: StatsBook.
     License: CC BY-SA 4.0. This file is an adaptation (a formal proof of
-    the stated theorem); see the LICENSE file in this directory and
+    the last substitution of the stated theorem's proof, for two models);
+    see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)
 
 From HoTT Require Import Basics Types.
