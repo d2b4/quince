@@ -125,3 +125,36 @@ batch: move the five product lemmas to `Analysis/InfiniteProduct`
 (211 lines) or a new `Analysis/ProductRange`, `sum_range_pick` beside
 them, derive `prod_range_sqr` from `prod_range_mult`, and import the
 file where they are used; statements unchanged.
+
+S14-8, found by the review of section 14 (2026-11-11): `Optimization/Smooth`'s
+`descent_lemma` takes `ExcludedMiddle` only through `Analysis/FTC`'s
+`increment_le_const` (by the mean value theorem), and `GradientDescent`,
+`GradientDescentLinear` and `StochasticStep` take it only through
+`descent_lemma`: scratch copies with an `ExcludedMiddle`-free descent lemma
+admitted compile without their `ExcludedMiddle` context. Since 2026-11-07
+`Differential/MeanValueCurve` bounds an increment by a continuous induction
+over `Reals/Completeness`'s least upper bound and `Rle_lt_dec`, with no
+excluded middle; `Optimization/` may not import `Differential/`, but the same
+induction on the line, over `derivable_pt_lim`, needs only `Reals/` and
+`Analysis/Derivatives`. Gains: gradient descent rows (a) and (b) lose a
+hypothesis, and so may the about twenty files that import `Smooth` or
+`GradientDescent` (section 21's implicit-bias files among them). Fix, one batch: prove
+`increment_le_const` (and `increment_ge_const`) without `ExcludedMiddle`, in
+`Analysis/FTC` outside its section or a new `Analysis/` file, by that
+induction; drop the `ExcludedMiddle` contexts the scratch check named; update
+headers, ledger rows and map rows (a), (b) and (a1); statements unchanged but
+for the hypothesis.
+
+S14-9, found by the review of section 14 (2026-11-11): `Optimization/GradientDescentLinear`
+cites Garrigos and Gower, arXiv 2301.11235, Theorems 3.6 and 3.9 "for the
+statements", without version or page; in v3 both hold for every step
+`0 < γ ≤ 1/L` (pp. 17 and 18, rendered), and the file proves the step `1/L`
+only, Remark 3.7's choice for 3.6, without saying so; it also states 3.9 at
+any level `fs` where PL holds, not only `inf f`, a generalisation. Karimi,
+Nutini and Schmidt's Theorem 1 (arXiv 1608.04636v4, p. 2, rendered) is the
+step `1/L` and matches. `Optimization/Smooth` cites Nesterov's Lemma 1.2.3,
+from the closed book that the backlog line of 2026-11-08 names only for
+`GradientDescent`. Fix, one batch, comments and docs only: name the special
+case, version and pages in the header, ledger row and map row (b); add the
+remainder, every step up to `1/L` in Theorems 3.6 and 3.9, as an absent row
+beside (a2); extend that backlog line to `Smooth`.
