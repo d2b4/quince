@@ -3,10 +3,13 @@
     [A r] and [B s]; the sum of two cuts takes the sums of their lower
     and of their upper predicates. The negation of a cut swaps its
     predicates through [q ↦ - q]. Zero is the rational cut of 0.
-    Locatedness of the sum uses the approximation lemma.
+    Locatedness of the sum uses CutsApprox's approximation lemma.
 
-    Original. The definitions are the HoTT Book's (section 11.2),
-    cited for their statements only; the proofs are written fresh.
+    Original. The definitions are the HoTT Book's (first edition,
+    section 11.2.1, p. 378), the negation in an equivalent form: the
+    Book's [L_{-x} q] is merely some [r] with [U_x r] and [q = - r],
+    here [U_x (- q)], and dually. Cited for their statements only; the
+    proofs are written fresh.
 
     Contents:
     1. Sums of predicates

@@ -5,9 +5,15 @@
     bound [a] of [x]. Locatedness reduces to locatedness of [x] at the
     reciprocals [1 / r < 1 / q].
 
-    Original. The construction follows the HoTT Book's field structure
-    on cuts (section 11.2), cited for its statement only; the proofs
-    are written fresh.
+    Original. The cut is the reciprocal the HoTT Book defines for
+    [x > 0] in its proof of Theorem 11.2.4 (first edition, p. 380),
+    restated: the Book's lower cut [(q > 0) ⇒ ∃ r, U_x(r) ∧ q r < 1] is
+    here the disjunction [q ≤ 0] or [q b < 1], equivalent since the
+    order of the rationals is decidable, and its upper cut's lower
+    bound is here asked to be positive, which [r > 0] and [r a > 1]
+    force. Only the positive case is here; the negative case and the
+    theorem are CutsConstructiveField's. Cited for the definition only;
+    the proofs are written fresh.
 
     Contents:
     1. Reciprocals on the rationals

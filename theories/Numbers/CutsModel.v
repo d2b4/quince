@@ -8,8 +8,14 @@
     minimize to [Set]). Reals/Model.v gives the axioms as the other
     inhabitant.
 
-    Original. The statement is the HoTT Book's (section 11.2), cited for
-    its statement only.
+    Original. The HoTT Book (first edition, section 11.2) does not state
+    this: its Theorem 11.2.8 (p. 381, proof omitted) has the cuts an
+    ordered archimedean field in the constructive sense of Definition
+    11.2.7, and its remark (iii) on p. 377 says that under excluded
+    middle the construction is the classical one. The least upper bound
+    of CutsComplete is not among its statements; its completeness
+    results are Theorem 11.2.12 (Cauchy) and Corollary 11.2.16 (cuts of
+    reals). Cited for those statements only.
 
     Contents:
     1. The cuts' field over "[<] or [=]"; completeness restated

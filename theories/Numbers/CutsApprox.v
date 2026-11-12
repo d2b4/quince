@@ -5,9 +5,11 @@
     moves [a] up by [δ]; induction on [n] and the Archimedean property
     of the rationals give the result.
 
-    Original. The statement is the HoTT Book's approximation lemma for
-    Dedekind cuts (section 11.2), cited for its statement only; the
-    proof is written fresh.
+    Original. The HoTT Book (first edition, section 11.2) states no
+    such lemma: it only remarks (section 11.2.1, p. 379) that an
+    interval [a, b] with [L_x a] and [U_x b] approximates [x], and its
+    proof of Theorem 11.2.12 (p. 381) uses locatedness once at a fixed
+    width. The statement and proof here are this library's own.
 
     Contents:
     1. Halves

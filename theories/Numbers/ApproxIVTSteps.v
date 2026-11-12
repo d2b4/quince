@@ -12,8 +12,9 @@
     ApproxIVT.v.
 
     Original. HoTT Book (first edition, current online build) Exercise
-    11.13, page 424, whose hint is to use a finite partition rather
-    than bisection.
+    11.13, page 424, whose hint is to avoid bisection, which leads to
+    choice, and to approximate [f] by a piecewise linear map; the
+    finite walk here avoids bisection without that map.
 
     Contents:
     1. The discrete step

@@ -22,7 +22,9 @@
     [lipschitz_compose_nonexpanding_l], [uniform_compose],
     [continuous_compose]; section lipschitz_lim:
     [lipschitz_lim_lipschitz]) onto Numbers/Premetric; HoTT Book section
-    11.3 for the notions. Differences: the classes are
+    11.3 for Lipschitz and non-expanding maps, there only on [Q] and
+    the Cauchy reals (Definition 11.3.14); the Book's section 11.3 has
+    no uniformly continuous or continuous maps. Differences: the classes are
     [IsNonExpanding], [IsLipschitz], [IsUniform] and
     [IsPremetricContinuous], the last so as not to meet
     Topology/'s [IsContinuous]; constants ask for a premetric space,

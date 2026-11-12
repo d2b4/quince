@@ -12,8 +12,10 @@
     larger of [q - r] and [r - q] by [Q_max], where upstream uses the
     absolute value (Numbers/QAbs' [Q_abs]; upstream's [Qclose_alt] is
     Numbers/PremetricQOps' [within_Q_iff_abs]); separation is by
-    trichotomy on [Q] directly, with no apartness; the inequalities are
-    by [linarith].
+    trichotomy on [Q] directly, with no apartness; [Q_triangular_one]
+    and [Qclose_separating_not_lt] are not lemmas here but steps of
+    [istriangular_Q] and [isseparated_Q]; the inequalities are by
+    [linarith].
 
     Contents:
     1. Closeness on [Q]

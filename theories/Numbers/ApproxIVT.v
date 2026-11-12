@@ -5,15 +5,19 @@
     [|f x| < ε]. Neither completeness nor decidable trichotomy is used,
     and no choice beyond a finite walk.
 
-    The proof follows the Book's hint. A modulus [δ] for [ε] is
-    halved, and the Archimedean property gives [m] with
+    The proof avoids bisection, which the Book's hint says leads to
+    choice, but walks a finite partition rather than building the
+    hint's piecewise linear approximation of [f]. A modulus [δ] for
+    [ε] is halved, and the Archimedean property gives [m] with
     [b < a + m (δ / 2)]. The points [(a + i (δ / 2)) ⊓ b] for
     [i ≤ m] lie in [[a, b]], start at [a], end at [b], rise, and are
     [δ]-close in turn, so the values of [f] at them rise by less than
     [ε] at each step; ApproxIVTSteps.v's discrete step finds one.
 
     Original. HoTT Book (first edition, current online build) Exercise
-    11.13, page 424, statement only, there on [[0, 1]].
+    11.13, page 424, statement only, there for [f : [0, 1] → ℝ]; here
+    [f : F → F] on any Archimedean constructive ordered field [F],
+    uniformly continuous on [[a, b]] for [a ≤ b].
 
     Contents:
     1. Intervals and uniform continuity

@@ -9,9 +9,14 @@
     without a resizing axiom. Locatedness of the bound also uses
     excluded middle.
 
-    Original. The statement is Dedekind completeness of the HoTT Book's
-    section 11.2, cited for its statement only; the proof is written
-    fresh.
+    Original. The statement is the least upper bound property of
+    Reals/Completeness, not a result of the HoTT Book: the Book's
+    Dedekind completeness (first edition, section 11.2.3, Corollary
+    11.2.16, p. 383) is the different statement that every real-valued
+    Dedekind cut is given by a unique real, proved there without
+    excluded middle. Deciding propositions to [Unit] or [Empty] follows
+    the Book's remark (iii) on p. 377 (excluded middle makes Omega the
+    booleans). The proof is written fresh.
 
     Contents:
     1. Deciding a proposition into the lowest universe

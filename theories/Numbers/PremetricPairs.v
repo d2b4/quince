@@ -13,15 +13,17 @@
     [snd_nonexpanding]; section prod_equiv:
     [equiv_prod_symm_nonexpanding], [equiv_prod_symm_inv_nonexpanding],
     [equiv_prod_assoc_nonexpanding], [equiv_prod_assoc_inc_nonexpanding];
-    section map2: [map2], [map2_nonexpanding], [map2_lipschitz],
-    [map2_continuous]) onto Numbers/PremetricProd and
-    Numbers/PremetricMaps. Differences: upstream's [map2] is HoTT's
-    [functor_prod], and its [uncurry f] is [fun p => f (fst p) (snd p)];
+    [map2], defined before section closeness; section map2:
+    [map2_nonexpanding], [map2_lipschitz], [map2_continuous]) onto
+    Numbers/PremetricProd and Numbers/PremetricMaps. Differences:
+    upstream's [map2] is HoTT's [functor_prod], and its [uncurry f] is
+    [fun p => f (fst p) (snd p)];
     pairing asks for a premetric space where upstream asks only for
     reflexive closeness, as for constants in Numbers/PremetricMaps;
     names put the conclusion first, so [pair_nonexpanding_l] is
-    [nonexpanding_pair_l]; the larger and smaller indices are
-    Numbers/QPos' [qpos_max] and [qpos_min], upstream's join and meet in
+    [nonexpanding_pair_l], and [equiv_prod_assoc_inc_nonexpanding] is
+    [nonexpanding_equiv_prod_assoc_inv]; the larger and smaller indices
+    are Numbers/QPos' [qpos_max] and [qpos_min], upstream's join and meet in
     [Q+].
 
     Contents:

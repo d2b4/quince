@@ -4,9 +4,16 @@
     the cuts are Archimedean: every cut is below the rational cut of
     some natural number.
 
-    Original. The statements are the ordered-field and Archimedean
-    properties of the HoTT Book's section 11.2, cited for their
-    statements only; the proofs are written fresh.
+    Original. Some statements are clauses of the HoTT Book's Definition
+    11.2.7 (vi) (first edition, p. 380), for the cuts by its Theorem
+    11.2.8 (p. 381): [0 < 1], and the forward directions of
+    [x ≤ y ⇔ x + z ≤ y + z] and [x < y ⇔ x + z < y + z]. The two
+    product facts are positive-cone forms, not the Book's clauses
+    [x ≤ y ∧ 0 ≤ z ⇒ x z ≤ y z] and [0 < z ⇒ (x < y ⇔ x z < y z)]. The
+    Archimedean property here is the bound by a natural number, not the
+    Book's form (Theorem 11.2.6, p. 380, and p. 381: [Q] dense in the
+    cuts), which is CutsConstructiveReals'. Cited for statements only;
+    the proofs are written fresh.
 
     Contents:
     1. Addition and the order

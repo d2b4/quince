@@ -419,3 +419,10 @@ maintain status columns. Pitfalls met while proving are in
   derivatives of the two parts by differentiation under an improper
   integral (`Analysis/ParamDerivative` covers proper integrals only).
   Either is a row of its own, for the owner, before (b4b).
+- 2026-11-12: `scripts/verify.py` took 526 s of its 570 s bound in batch
+  118, after header-only edits to 17 `theories/Numbers/` files (batch
+  117's run, after new Analysis files, took about 490 s). Most of it is
+  the rebuild of everything above `Numbers/`; a run that touches a file
+  low in the tree will soon time out once and need the documented
+  second run. Measure where the time goes, or raise the bound inside
+  the Bash tool's ten minutes.

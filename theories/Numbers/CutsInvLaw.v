@@ -5,7 +5,10 @@
     is an upper bound would lie above [s d] with [d] an upper bound of
     the reciprocal, which is above one.
 
-    Original. The statement is the HoTT Book's (section 11.2), cited
+    Original. The statement is one case of one half of the HoTT Book's
+    Theorem 11.2.4 (first edition, p. 380): for [x > 0], [x] times the
+    reciprocal the Book's proof defines is one, a check the Book leaves
+    to the reader. The theorem itself is CutsConstructiveField's. Cited
     for its statement only; the proof is written fresh.
 
     Contents:

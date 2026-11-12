@@ -5,8 +5,9 @@
     has all corner products within [r - q] of one another, so if some
     corner is at most [q], every corner is below [r].
 
-    Original; the locatedness of the product of cuts is the HoTT
-    Book's (section 11.2), cited for its statement only.
+    Original; the product of cuts is the HoTT Book's (first edition,
+    section 11.2.1, p. 378), cited for its statement only. The Book
+    does not prove the product located; this file supplies that step.
 
     Contents:
     1. Corner products of a narrow box are close

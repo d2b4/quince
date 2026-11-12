@@ -17,6 +17,9 @@
     [Qpos_upper_inject]) onto Numbers/PremetricQ and Numbers/QAbs.
     Differences: names put the conclusion first, so [Qclose_alt] is
     [within_Q_iff_abs] and [Qneg_nonexpanding] is [nonexpanding_Q_neg];
+    upstream's [_l] and [_r] fix the constant on the right and the
+    left, so [Qplus_nonexpanding_l], [(+ s)], is [nonexpanding_Q_plus_r]
+    and [Qmeet_nonexpanding_l] is [nonexpanding_Q_min_r];
     the meet and join are [Q_min] and [Q_max], and their cases are
     closed by [linarith] instead of rewriting the absolute value;
     [Qpos_upper e] is [QposUpper e], the carrier of a subset of [Q],

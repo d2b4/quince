@@ -9,9 +9,11 @@
     is apart from zero.
 
     Original. The statements are the HoTT Book's (first edition,
-    section 11.2.1: Theorem 11.2.4, Definition 11.2.7 and Theorem
-    11.2.8, whose proof the Book omits), cited for their statements
-    only; the proofs are written fresh.
+    section 11.2.1, pp. 380-381: Theorem 11.2.4, Definition 11.2.7 and
+    Theorem 11.2.8 less its Archimedean clause, whose proof the Book
+    omits; the Archimedean clause is CutsConstructiveReals'
+    [iscofarchimedean_cut]), cited for their statements only; the
+    proofs are written fresh.
 
     Contents:
     1. The reciprocal
@@ -72,8 +74,10 @@ Section Univalent.
     - exact cut_mult_recip.
   Qed.
 
-  (** The HoTT Book's Theorem 11.2.8, without the Archimedean property,
-      which is CutsOrderAlg's [cut_archimedean]. *)
+  (** The HoTT Book's Theorem 11.2.8, without the Archimedean property:
+      the Book's form, density of the rationals (p. 381), is
+      CutsConstructiveReals' [iscofarchimedean_cut]; CutsOrderAlg's
+      [cut_archimedean] is the traditional form, a bound by a natural. *)
   Global Instance isconstructiveorderedfield_cut : IsConstructiveOrderedField Cut.
   Proof.
     snapply Build_IsConstructiveOrderedField.

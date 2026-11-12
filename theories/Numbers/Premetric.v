@@ -16,13 +16,19 @@
     [rounded_plus], [rounded_le], and section cauchy: [limit_unique],
     [equiv_through_approx0], [equiv_through_approx], [equiv_lim_lim],
     [lim_same_distance]) onto the Quince tower; HoTT Book section 11.3
-    for the notions. Differences: the relation is [within], not
+    for the notions, there only for the Cauchy reals' relation [∼]
+    (Definition 11.3.2, p. 385) and its characterisation (rounded,
+    p. 392). Differences: the relation is [within], not
     [close], which Numbers/ConstructiveReals names for ordered fields;
     the classes are [IsSeparated], [IsTriangular], [IsRounded] and
     [IsPreMetric], and reflexivity and symmetry are its fields stated
     directly; sums of positive rationals are [qpos_plus] of
-    Numbers/QPos; [approx_limit_unique] for [limit_unique]; the lemmas
-    need no [Univalence].
+    Numbers/QPos; renamed are [premetric_hset] ([ishset_premetric]),
+    [approx_eq] ([path_approximation]), [IsLimit] ([IsApproxLimit]),
+    [CauchyComplete] ([IsCauchyComplete]), [rounded_plus] and
+    [rounded_le] ([within_plus], [within_le]), [equiv_*] ([within_*])
+    and [limit_unique] ([approx_limit_unique]); the lemmas need no
+    [Univalence].
 
     Contents:
     1. The classes

@@ -20,7 +20,11 @@
     its limit) and section 11.3.4 (Cauchy complete), statements only.
     Closeness is the relation [x ∼ε y] of the Book's Cauchy reals,
     stated as two strict inequalities rather than through an absolute
-    value, which the interface does not name.
+    value, which the interface does not name. The ordered field is
+    Hierarchy/ConstructiveOrderedField's class, whose axioms are
+    Coq-HoTT's, not the list (i) to (vi) of Definition 11.2.7 (p. 380);
+    Definition 11.2.10 (p. 381) is stated there for the Dedekind reals,
+    and section 11.3.4 (p. 401) applies it to any archimedean field.
 
     Contents:
     1. Closeness
