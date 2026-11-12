@@ -389,7 +389,9 @@ maintain status columns. Pitfalls met while proving are in
 - 2026-11-08: `Optimization/GradientDescent`'s header and ledger note 9 cite
   Nesterov, *Lectures on Convex Optimization* (2018), Theorem 2.1.14, as well as
   Garrigos and Gower; the book is closed and not in the library. Read the
-  theorem, with edition and page, or drop the citation.
+  theorem, with edition and page, or drop the citation. The same holds for
+  `Optimization/Smooth`'s header and ledger note 8, which cite its
+  Lemma 1.2.3 (S14-9, 2026-11-11).
 - 2026-11-08: Derman and Sacks, "On Dvoretzky's stochastic approximation theorem", Ann. Math. Statist. 30, 1959, was not read for `MDP/DvoretzkyExtended` and map row (a4b): Project Euclid served only an HTML interstitial. Read it and check the attribution.
 - 2026-11-11: `Fourier/KernelProperties`'s header says its properties are
   those of Proposition 173 of Lin's notes of Rodriguez's MIT 18.102

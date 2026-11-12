@@ -13,9 +13,10 @@
     middle since S14-8 (2026-11-11).
 
     Original; Garrigos and Gower, *Handbook of Convergence Theorems for
-    (Stochastic) Gradient Methods*, arXiv 2301.11235, Lemma 2.25, and
-    Nesterov, *Lectures on Convex Optimization* (2018), Lemma 1.2.3,
-    for the statements.
+    (Stochastic) Gradient Methods*, arXiv 2301.11235v3, Lemma 2.25
+    (p. 12), for the statements; Nesterov, *Lectures on Convex
+    Optimization* (2018), Lemma 1.2.3, is cited for the same from a
+    closed book that has not been read.
 
     Contents:
     1. Lipschitz gradients and smooth functions

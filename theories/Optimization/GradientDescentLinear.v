@@ -10,10 +10,20 @@
     [1 - μ/L], since [|g x|² ≤ 2L (f x - f xs)] when [xs] minimises.
 
     Original; Garrigos and Gower, *Handbook of Convergence Theorems for
-    (Stochastic) Gradient Methods*, arXiv 2301.11235, Lemma 2.18 and
-    Theorems 3.6 and 3.9, and Karimi, Nutini and Schmidt, *Linear
-    Convergence of Gradient and Proximal-Gradient Methods under the
-    Polyak-Łojasiewicz Condition* (2016), Theorem 1, for the statements.
+    (Stochastic) Gradient Methods*, arXiv 2301.11235v3, Lemma 2.18
+    (p. 10) and Theorems 3.6 (p. 17) and 3.9 (p. 18), and Karimi,
+    Nutini and Schmidt, *Linear Convergence of Gradient and
+    Proximal-Gradient Methods under the Polyak-Łojasiewicz Condition*,
+    arXiv 1608.04636v4, Theorem 1 (p. 2), for the statements. Theorems
+    3.6 and 3.9 hold for every step [0 < γ ≤ 1/L]; this file proves the
+    step [1/L] only, Remark 3.7's choice, where the rate [1 - γμ] is
+    [1 - μ/L]: [gd_linear_distance] is Theorem 3.6 there, and
+    [gd_linear_pl] is Theorem 3.9 there, which is Karimi, Nutini and
+    Schmidt's Theorem 1. [gd_linear_pl] generalises both: it holds at
+    any level [fs] where the PL inequality holds, not only at [inf f],
+    and asks [μ ≤ L] but not [μ > 0]. Lemma 2.18 gives PL at [inf f];
+    [pl_of_strongly_convex] gives it at the value [f xs] of every
+    point, which follows, since [inf f ≤ f xs].
 
     Contents:
     1. Strong convexity and the PL inequality
