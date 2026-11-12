@@ -129,3 +129,9 @@ is written and when to add one.
   instead the output of `Set Printing All. Print All.`, plus `Print` of each transparent
   definition, appended to copies of the file before and after, each compiled against a
   tree whose dependencies already carry their own change (S15-16, batch 120).
+- 2026-11-12: "Could not find an instance for DecidablePaths (X + Unit)" with
+  `DecidablePaths X` in context, for `X : Type`: the kernel's `decidablepaths_sum` is
+  stated at `Type0`, so search finds nothing for a sum over a type in a higher universe,
+  and `maybe X` (a `Definition` of `X + Unit`) hides the sum anyway. Prove a local
+  `DecidablePaths (maybe X)` by cases on both sides, ending in `Defined` if an example
+  computes through it (`Combinatorics/CountableEmbed`, batch 149).
