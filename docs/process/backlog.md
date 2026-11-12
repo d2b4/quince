@@ -426,3 +426,18 @@ maintain status columns. Pitfalls met while proving are in
   low in the tree will soon time out once and need the documented
   second run. Measure where the time goes, or raise the bound inside
   the Bash tool's ten minutes.
+- 2026-11-12: needless imports outside `MDP/` are untested. Batch 120 (S15-16)
+  removed 1111 of the 1129 Quince imports that the 159 `MDP/` files compile
+  without. Every file had some, and `Hierarchy/Operations` (142 files),
+  `Hierarchy/Orders` (130) and `Reals/Order` (89) were the commonest, so other
+  directories likely have as many. The method that kept every statement
+  unchanged: a module's Quince imports that its `.glob` never references
+  (counting what they re-export) are candidates; walk the files in dependency
+  order over a scratch copy of the tree, and keep the candidates whose removal
+  leaves `Set Printing All. Print Module` (and `Print` of each transparent
+  definition), run from a file that only `Require`s the module, byte for byte
+  the same; build each file there before its dependents. The `.glob` check
+  alone let 18 removals through that changed which instance a statement used
+  (pitfall of this date in `instances-missing.md`). About 1 s a compile; the
+  whole of `MDP/` took under an hour. A review that finds this elsewhere can
+  size its fix by directory.

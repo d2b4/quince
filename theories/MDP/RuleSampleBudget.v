@@ -39,12 +39,12 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Archimedean Abs Dist Pow.
+From Quince.Hierarchy Require Import Notations Subsets.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities
+  Archimedean Abs Pow.
 From Quince.Numbers Require Import Linarith.
-From Quince.Analysis Require Import Exp Ln Sqrt.
-From Quince.Combinatorics Require Import FiniteTypes FiniteClosure FiniteSum FiniteSumRing
-  ClassCount.
+From Quince.Analysis Require Import Ln Sqrt.
+From Quince.Combinatorics Require Import FiniteTypes ClassCount.
 From Quince.Topology Require Import SupMetric.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel.
 From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation Independence.

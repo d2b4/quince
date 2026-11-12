@@ -31,17 +31,16 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle
   Colimits.Quotient Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets FinNat FinInduction FinSeq
-  Operations Notations Orders HPropLattice Subsets Projective.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs.
+From Quince.Hierarchy Require Import Notations Orders Subsets Projective.
+From Quince.Reals Require Import Axioms Derived Ring Abs.
 From Quince.Numbers Require Import Linarith.
-From Quince.Combinatorics Require Import FiniteTypes ListSum FiniteSum.
-From Quince.Analysis Require Import FiniteArgmax.
-From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal ExtendedSeries Measure MeasurableReal
-  AlmostEverywhere IndicatorReal LpIntegrable LpSpace L2Hilbert L2Sub CondExpL2 CondExpPos CondExpPosExists
+From Quince.Combinatorics Require Import FiniteTypes ListSum.
+From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel
+  ExtendedSeries MeasurableReal AlmostEverywhere IndicatorReal LpIntegrable
+  LpSpace L2Hilbert L2Sub CondExpL2 CondExpPos CondExpPosExists
   MeasurableSelect.
-From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation Filtration FiniteSpace
-  CondExpIndependent.
+From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation
+  Filtration CondExpIndependent.
 From Quince.MDP Require Import Pmf PmfExpectation PmfSelect QValues DvoretzkyL2 QLearnIterates.
 
 Local Open Scope hierarchy_scope.

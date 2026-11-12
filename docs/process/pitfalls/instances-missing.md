@@ -119,3 +119,13 @@ is written and when to add one.
   `_ + ?unit` unifies with the first sum it meets, in `R` or in `E`, fixing the unit to that
   sum's right side before search runs. Rewrite with a named path instead, `assert (y0 : y + 0 =
   y) by exact (monoid_unit_r y)`, as `Differential/Gateaux` does (2026-11-07).
+- 2026-11-12: removing an import a file compiles without can still change what its
+  statements say: with `Hierarchy/OrderedRing` gone, `fsum` in `score_grad_factor`
+  (`MDP/SoftmaxPartial`) found the group through `R_ring` instead of the
+  `ordered_ring_ring` chain, and with `Probability/FiniteSpace` gone others lost
+  `R_plus_commonoid`. Both are convertible, but `rewrite` and `generalize` above match
+  syntactically, so `MDP/SoftmaxDomination` broke two levels up. The `.glob` file does not
+  record instances that search found, so an unchanged `.glob` proves nothing here. Compare
+  instead the output of `Set Printing All. Print All.`, plus `Print` of each transparent
+  definition, appended to copies of the file before and after, each compiled against a
+  tree whose dependencies already carry their own change (S15-16, batch 120).

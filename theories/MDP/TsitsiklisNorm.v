@@ -21,10 +21,10 @@
     docs/sources/licenses/FormalML.md. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import FinSets FinNat FinInduction FinSeq
-  Operations Notations Orders.
+From Quince.Hierarchy Require Import FinSets Notations.
 From Quince.Combinatorics Require Import FiniteTypes.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Dist MinMax.
+From Quince.Reals Require Import Axioms Derived Ring Inequalities Abs
+  AbsTriangle MinMax.
 From Quince.Topology Require Import Space RealMetric.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Continuity Pi FiniteMax.

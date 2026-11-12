@@ -26,7 +26,7 @@
 
 From HoTT Require Import Basics.
 From Quince.Hierarchy Require Import Operations Notations RangeSum.
-From Quince.Reals Require Import Axioms Derived Ring Pow.
+From Quince.Reals Require Import Axioms Ring Pow.
 From Quince.MDP Require Import Pmf PmfFunctor PmfExpectation PmfSeries PmfVariance Mdp.
 
 Local Open Scope hierarchy_scope.

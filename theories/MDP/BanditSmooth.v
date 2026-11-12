@@ -29,14 +29,14 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle.
-From Quince.Hierarchy Require Import List Operations Notations Orders Subsets.
+From Quince.Hierarchy Require Import List Notations Subsets.
 From Quince.Combinatorics Require Import ListSum ListSumMap.
 From Quince.Reals Require Import Axioms Ring Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Derivatives.
 From Quince.Analysis Require Import ConvexFunction ConvexTangent.
 From Quince.Optimization Require Import SecondDerivative.
-From Quince.MDP Require Import SoftmaxPartial BanditSoftmax.
+From Quince.MDP Require Import BanditSoftmax.
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 

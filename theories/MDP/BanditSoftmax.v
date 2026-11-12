@@ -28,12 +28,11 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import List Operations Notations Orders.
+From Quince.Hierarchy Require Import List Notations.
 From Quince.Combinatorics Require Import ListSum ListSumMap.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
-From Quince.Numbers Require Import Linarith.
-From Quince.Analysis Require Import Exp Derivatives LimitFiniteSum.
-From Quince.MDP Require Import StochasticPolicy SoftmaxPolicy SoftmaxPartial.
+From Quince.Reals Require Import Axioms Ring Inequalities.
+From Quince.Analysis Require Import Derivatives LimitFiniteSum.
+From Quince.MDP Require Import SoftmaxPolicy.
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 

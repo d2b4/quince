@@ -19,8 +19,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import FinSets Operations Notations Orders.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Abs.
+From Quince.Hierarchy Require Import FinSets Notations.
+From Quince.Reals Require Import Axioms Ring Inequalities Abs.
 From Quince.Combinatorics Require Import FiniteTypes ListSum FiniteSum
   FiniteSumRing.
 From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm.

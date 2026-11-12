@@ -32,14 +32,13 @@
 
 From HoTT Require Import Basics Types Truncations.Core
   Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets FinNat FinInduction FinSeq
-  Operations Notations Orders RangeSum Projective.
+From Quince.Hierarchy Require Import Notations RangeSum.
 From Quince.Combinatorics Require Import FiniteTypes Counting.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist MinMax Pow.
 From Quince.Numbers Require Import Linarith.
-From Quince.Analysis Require Import Sequences LimitAlgebra PowLimit ProductDivergent DermanSacks
-  HarmonicSeries.
-From Quince.MDP Require Import TsitsiklisLemma2 TsitsiklisSandwich TsitsiklisStarts.
+From Quince.Analysis Require Import Sequences LimitAlgebra PowLimit
+  ProductDivergent HarmonicSeries.
+From Quince.MDP Require Import TsitsiklisSandwich TsitsiklisStarts.
 
 Local Open Scope hierarchy_scope.
 

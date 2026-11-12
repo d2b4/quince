@@ -28,14 +28,12 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import FinSets Operations Notations Orders
-  OrderedSquares.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
+From Quince.Hierarchy Require Import FinSets Notations OrderedSquares.
+From Quince.Reals Require Import Axioms Derived Ring Inequalities.
 From Quince.Combinatorics Require Import ListSum FiniteSum FiniteSumRing.
 From Quince.LinearAlgebra Require Import DotProduct.
 From Quince.Numbers Require Import Linarith.
-From Quince.Analysis Require Import Taylor2 VectorBounds.
-From Quince.Probability Require Import FiniteSpace.
+From Quince.Analysis Require Import VectorBounds.
 From Quince.MDP Require Import Pmf PmfExpectation StationaryNorm.
 
 Local Open Scope hierarchy_scope.

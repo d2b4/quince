@@ -29,19 +29,19 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets FinNat FinInduction FinSeq
-  Operations Notations Orders HPropLattice Subsets.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
+From Quince.Hierarchy Require Import FinSets Notations Subsets.
+From Quince.Reals Require Import Axioms Derived Ring Inequalities Abs
+  AbsTriangle.
 From Quince.LinearAlgebra Require Import DotProduct.
 From Quince.Numbers Require Import Linarith.
 From Quince.Combinatorics Require Import FiniteTypes FiniteSum FiniteSumRing.
-From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel Measure MeasurableReal Integrable
-  IndicatorReal CondExpPos CondExpRealFactor.
+From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel
+  MeasurableReal Integrable IndicatorReal CondExpRealFactor.
 From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation FiniteLebesgue Filtration
   Martingale.
-From Quince.MDP Require Import Pmf PmfExpectation StationaryNorm ChainMixing FiniteSelect
-  LinearTDMean LinearTDSample LinearTDIterates ChainProcess ChainStepNoise ChainPoissonFinite LinearTDPoisson
-  LinearTDChainStep LinearTDChainBound LinearTDChainIterates.
+From Quince.MDP Require Import Pmf PmfExpectation StationaryNorm ChainMixing
+  FiniteSelect LinearTDSample LinearTDIterates ChainProcess ChainStepNoise
+  LinearTDPoisson LinearTDChainStep LinearTDChainBound LinearTDChainIterates.
 
 Local Open Scope hierarchy_scope.
 

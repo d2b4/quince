@@ -31,14 +31,14 @@
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core
   ExcludedMiddle.
-From Quince.Hierarchy Require Import List FinSets Operations Notations Orders.
+From Quince.Hierarchy Require Import List Notations.
 From Quince.Combinatorics Require Import FiniteTypes ListSum ListSumMap
-  FiniteSum FiniteSumRing.
+  FiniteSum.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences LimitAlgebra LimitFiniteSum.
-From Quince.MDP Require Import Pmf Mdp StochasticPolicy SoftmaxPolicy SoftmaxRate SoftmaxLimits
-  SoftmaxVanish SoftmaxScores SoftmaxUnbounded SoftmaxOrder BanditLists.
+From Quince.MDP Require Import Pmf SoftmaxPolicy SoftmaxRate SoftmaxLimits
+  SoftmaxVanish SoftmaxScores SoftmaxUnbounded SoftmaxOrder.
 Local Open Scope hierarchy_scope.
 
 Section Lead.

@@ -34,16 +34,14 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle
   Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets FinNat FinInduction FinSeq
-  Operations Notations Orders RangeSum Projective.
-From Quince.Combinatorics Require Import FiniteTypes.
+From Quince.Hierarchy Require Import FinSets Notations Orders RangeSum
+  Projective.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs.
-From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences LimitAlgebra ProductDivergent.
-From Quince.Measure Require Import ExtendedArith SigmaAlgebra MeasurableMap Borel
-  ExtendedReal ExtendedSeries Measure MeasurableReal AlmostEverywhere LpIntegrable LpSpace
-  LpModule L2Hilbert CondExpL2 CondExpPos LpSums IntegralScaling CondExpPosFactor
-  UniformAE MeasurableExtended ExtendedScaling.
+From Quince.Measure Require Import ExtendedArith SigmaAlgebra MeasurableMap
+  Borel ExtendedReal ExtendedSeries MeasurableReal AlmostEverywhere
+  LpIntegrable LpSpace L2Hilbert CondExpL2 CondExpPos CondExpPosFactor
+  UniformAE MeasurableExtended.
 From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation Filtration.
 From Quince.MDP Require Import DvoretzkyL2 TsitsiklisNorm JaakkolaEventually.
 

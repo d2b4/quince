@@ -27,10 +27,10 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Truncations.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders RangeSum.
+From Quince.Hierarchy Require Import Notations RangeSum.
 From Quince.Combinatorics Require Import FiniteTypes.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Dist
-  Pow.
+From Quince.Reals Require Import Axioms Derived Ring Inequalities Abs
+  AbsTriangle Dist Pow.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences LimitAlgebra Series GeometricSeries FiniteMax
   PowLimit RecursionBound.

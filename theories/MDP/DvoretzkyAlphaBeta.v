@@ -32,13 +32,14 @@
     docs/sources/licenses/FormalML.md. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Colimits.Quotient.
-From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice RangeSum Projective.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle MinMax Sum.
+From Quince.Hierarchy Require Import Operations Notations RangeSum Projective.
+From Quince.Reals Require Import Axioms Derived Ring Inequalities Abs
+  AbsTriangle MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences Series AbsoluteSeries ProductDivergent.
-From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal ExtendedSeries Measure
-  MeasurableReal AlmostEverywhere Integrable IntegralAE LpIntegrable LpSpace L2Inner L2Hilbert CondExpL2
-  CondExpTower CondExpPos.
+From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel
+  ExtendedReal ExtendedSeries MeasurableReal AlmostEverywhere IntegralAE
+  LpIntegrable LpSpace L2Inner L2Hilbert CondExpL2 CondExpTower CondExpPos.
 From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation Filtration NoiseMoment.
 From Quince.MDP Require Import DvoretzkyL2 DvoretzkyAS DvoretzkyExtended.
 

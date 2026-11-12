@@ -23,8 +23,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics.
-From Quince.Hierarchy Require Import Operations Notations Orders.
-From Quince.Reals Require Import Axioms Ring Order Inequalities.
+From Quince.Hierarchy Require Import Notations.
+From Quince.Reals Require Import Axioms Ring Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.MDP Require Import Pmf PmfExpectation PmfVariance.
 

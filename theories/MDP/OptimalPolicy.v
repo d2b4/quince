@@ -37,15 +37,13 @@
     docs/sources/licenses/FormalML.md. *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets Operations Notations Orders
-  HPropLattice Subsets.
+From Quince.Hierarchy Require Import Notations.
 From Quince.Combinatorics Require Import FiniteTypes.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist.
+From Quince.Reals Require Import Axioms Derived Abs Dist.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import FiniteArgmax.
-From Quince.Topology Require Import Space Filter FilterConstructions FilterLimit Metric
-  MetricLimit CompleteMetric Contraction SupMetric.
-From Quince.MDP Require Import Pmf PmfExpectation Mdp BellmanPolicy BellmanOptimal.
+From Quince.Topology Require Import MetricLimit Contraction SupMetric.
+From Quince.MDP Require Import Pmf Mdp BellmanPolicy BellmanOptimal.
 Local Open Scope hierarchy_scope.
 
 (** * 1. Contraction coinduction *)

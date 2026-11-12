@@ -32,12 +32,13 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Colimits.Quotient
   Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders RangeSum Projective.
+From Quince.Hierarchy Require Import Operations Notations RangeSum Projective.
 From Quince.Reals Require Import Axioms Derived Inequalities.
 From Quince.Numbers Require Import Linarith.
-From Quince.Analysis Require Import Sequences ProductDivergent HarmonicSeries SquareSums.
-From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal ExtendedSeries Measure
-  MeasurableReal AlmostEverywhere LpIntegrable LpSpace L2Hilbert CondExpL2 CondExpPos UniformAE.
+From Quince.Analysis Require Import Sequences ProductDivergent HarmonicSeries.
+From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel
+  ExtendedReal ExtendedSeries AlmostEverywhere LpIntegrable L2Hilbert
+  CondExpL2 CondExpPos UniformAE.
 From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation Filtration.
 From Quince.MDP Require Import DvoretzkyL2 TsitsiklisLemma1 TsitsiklisTruncation.
 

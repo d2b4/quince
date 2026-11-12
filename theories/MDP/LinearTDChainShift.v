@@ -26,19 +26,19 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets FinNat FinInduction FinSeq
-  Operations Notations Orders HPropLattice Subsets RangeSum.
+From Quince.Hierarchy Require Import FinSets Notations Subsets.
 From Quince.Combinatorics Require Import FiniteTypes.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs.
+From Quince.Reals Require Import Axioms Derived Ring Inequalities Abs.
 From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm.
 From Quince.Numbers Require Import Linarith.
-From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel Measure MeasurableReal Integrable
-  IndicatorReal IntegralLinear IntegrableSets MeasurableSelect.
+From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel
+  MeasurableReal Integrable IndicatorReal IntegralLinear IntegrableSets
+  MeasurableSelect.
 From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation Filtration Martingale
   RobbinsSiegmund.
-From Quince.MDP Require Import Pmf StationaryNorm ChainMixing LinearTDMean FiniteSelect LinearTDSample
-  LinearTDIterates ChainProcess LinearTDChainStep LinearTDChainBound LinearTDChainIterates
-  LinearTDChainSets.
+From Quince.MDP Require Import Pmf StationaryNorm ChainMixing LinearTDMean
+  LinearTDSample LinearTDIterates ChainProcess LinearTDChainStep
+  LinearTDChainBound LinearTDChainIterates LinearTDChainSets.
 
 Local Open Scope hierarchy_scope.
 

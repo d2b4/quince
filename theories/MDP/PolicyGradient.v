@@ -31,13 +31,13 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import List FinSets Operations Notations Orders.
+From Quince.Hierarchy Require Import List Operations Notations.
 From Quince.Combinatorics Require Import FiniteTypes ListSum ListSumMap
   FiniteSum FiniteSumRing.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Abs Dist.
+From Quince.Reals Require Import Axioms Ring Abs.
 From Quince.Analysis Require Import FunctionLimits Derivatives LimitFiniteSum.
-From Quince.MDP Require Import Pmf PmfExpectation Mdp BellmanPolicy BellmanOptimal
-  BellmanResidual PerformanceDifference StochasticPolicy.
+From Quince.MDP Require Import Pmf PmfExpectation Mdp BellmanResidual
+  PerformanceDifference StochasticPolicy.
 Local Open Scope hierarchy_scope.
 
 Section PolicyGradient.

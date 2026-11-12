@@ -24,11 +24,10 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
-From Quince.Hierarchy Require Import List Operations Notations Orders.
+From Quince.Hierarchy Require Import List Notations.
 From Quince.Combinatorics Require Import ListSum ListSumMap.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities MinMax.
+From Quince.Reals Require Import Axioms Derived Ring Inequalities MinMax.
 From Quince.Numbers Require Import Linarith.
-From Quince.MDP Require Import Pmf StochasticPolicy.
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 

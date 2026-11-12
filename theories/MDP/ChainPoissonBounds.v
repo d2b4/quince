@@ -26,8 +26,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Truncations.Core Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders OrderedRing OrderedField
- RangeSum.
+From Quince.Hierarchy Require Import Notations OrderedRing OrderedField
+  RangeSum.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist Pow Sum.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences LimitAlgebra PowLimit CauchyComplete GeometricSeries

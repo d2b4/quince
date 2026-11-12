@@ -26,10 +26,9 @@
     docs/sources/licenses/FormalML.md. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Operations Notations Orders OrderedSquares.
+From Quince.Hierarchy Require Import Notations OrderedSquares.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities MinMax.
 From Quince.Numbers Require Import Linarith.
-From Quince.Analysis Require Import InfiniteProduct.
 From Quince.MDP Require Import TsitsiklisScale.
 
 Local Open Scope hierarchy_scope.

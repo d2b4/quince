@@ -30,13 +30,11 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import List FinSets Operations Notations Orders
-  Ring OrderedRing OrderedField.
+From Quince.Hierarchy Require Import List Notations OrderedRing.
 From Quince.Combinatorics Require Import FiniteTypes FiniteSum FiniteSumRing.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Archimedean.
 From Quince.Numbers Require Import Linarith.
-From Quince.Analysis Require Import Derivatives.
-From Quince.MDP Require Import Pmf Mdp BellmanPolicy BellmanOptimal StochasticPolicy SoftmaxPolicy
+From Quince.MDP Require Import Pmf Mdp BellmanOptimal SoftmaxPolicy
   BanditAscent SoftmaxGradient SoftmaxStep SoftmaxGap SoftmaxLojasiewicz.
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.

@@ -26,13 +26,13 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle.
-From Quince.Hierarchy Require Import List Operations Notations Orders.
+From Quince.Hierarchy Require Import List Notations.
 From Quince.Combinatorics Require Import FiniteTypes ListSum ListSumMap.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Derivatives.
-From Quince.MDP Require Import Pmf PmfExpectation Mdp BellmanOptimal BellmanResidual
-  PerformanceDifference StochasticPolicy PolicyGradient SoftmaxPolicy BanditSoftmax
+From Quince.MDP Require Import Pmf PmfExpectation Mdp BellmanOptimal
+  BellmanResidual StochasticPolicy SoftmaxPolicy BanditSoftmax
   BanditLipschitz.
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.

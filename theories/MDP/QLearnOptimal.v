@@ -27,12 +27,12 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle
   Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets FinNat FinInduction FinSeq
-  Operations Notations Orders HPropLattice Subsets RangeSum Projective.
+From Quince.Hierarchy Require Import Notations Orders Subsets RangeSum
+  Projective.
 From Quince.Combinatorics Require Import FiniteTypes.
-From Quince.Reals Require Import Axioms Derived Order Inequalities Abs.
+From Quince.Reals Require Import Axioms Derived Inequalities Abs.
 From Quince.Analysis Require Import Sequences ProductDivergent.
-From Quince.Measure Require Import SigmaAlgebra MeasurableMap AlmostEverywhere UniformAE.
+From Quince.Measure Require Import SigmaAlgebra AlmostEverywhere UniformAE.
 From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation Filtration.
 From Quince.MDP Require Import Pmf PmfExpectation PmfSelect QValues QLearnIterates QLearnConverge.
 

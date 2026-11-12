@@ -19,8 +19,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import List Operations Notations RangeSum.
-From Quince.Combinatorics Require Import ListSum.
+From Quince.Hierarchy Require Import List Notations RangeSum.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
 From Quince.MDP Require Import Pmf PmfExpectation.
 Local Open Scope hierarchy_scope.

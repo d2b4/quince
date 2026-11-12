@@ -24,18 +24,18 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Dist Pow.
+From Quince.Hierarchy Require Import Notations Subsets.
+From Quince.Reals Require Import Axioms Derived Inequalities Abs Pow.
 From Quince.Numbers Require Import Linarith.
-From Quince.Analysis Require Import Exp Sqrt.
-From Quince.Combinatorics Require Import FiniteTypes FiniteSigma FiniteClosure FiniteSum.
+From Quince.Analysis Require Import Exp.
+From Quince.Combinatorics Require Import FiniteTypes FiniteSum.
 From Quince.Topology Require Import SupMetric.
-From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel MeasurableReal.
+From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel.
 From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation Independence.
-From Quince.MDP Require Import Pmf PmfExpectation PmfVariance Mdp BellmanResidual BellmanOptimal
-  SampleComplexity SampleComplexityBernstein SampleComplexityBernsteinUnion OptimalSimulation
-  OptimalTarget OptimalSampleComplexity RuleSimulation RuleDevUnion SampleBudgetQIterates
-  GreedyQLoss RuleLossBound.
+From Quince.MDP Require Import Pmf PmfExpectation Mdp BellmanResidual
+  BellmanOptimal SampleComplexity SampleComplexityBernsteinUnion
+  OptimalSimulation OptimalTarget OptimalSampleComplexity RuleDevUnion
+  SampleBudgetQIterates GreedyQLoss RuleLossBound.
 Local Open Scope hierarchy_scope.
 
 #[local] Existing Instance measurable_R.

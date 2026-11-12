@@ -39,11 +39,11 @@
     docs/sources/licenses/FormalML.md. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import List FinSets Operations Notations Orders
-  Monoid Ring OrderedRing RangeSum.
+From Quince.Hierarchy Require Import List Operations Notations Monoid
+  RangeSum.
 From Quince.Combinatorics Require Import FiniteTypes.
-From Quince.Reals Require Import Axioms Ring Pow Sum.
-From Quince.Analysis Require Import Sequences Series.
+From Quince.Reals Require Import Axioms Ring Pow.
+From Quince.Analysis Require Import Sequences.
 From Quince.MDP Require Import Pmf PmfExpectation Mdp.
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.

@@ -34,8 +34,9 @@
     docs/sources/licenses/FormalML.md. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders RangeSum.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Dist.
+From Quince.Hierarchy Require Import Notations RangeSum.
+From Quince.Reals Require Import Axioms Derived Ring Inequalities Abs
+  AbsTriangle Dist.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences InfiniteProduct.
 From Quince.Measure Require Import SigmaAlgebra ExtendedReal Measure AlmostEverywhere AELimit.

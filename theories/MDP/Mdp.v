@@ -46,11 +46,11 @@
     docs/sources/licenses/FormalML.md. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets Operations Notations Orders.
+From Quince.Hierarchy Require Import Notations.
 From Quince.Combinatorics Require Import FiniteTypes.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Abs AbsTriangle Pow Sum.
-From Quince.Numbers Require Import Linarith.
-From Quince.Analysis Require Import Sequences LimitAlgebra Series AbsoluteSeries
+From Quince.Reals Require Import Axioms Ring Inequalities Abs AbsTriangle Pow
+  Sum.
+From Quince.Analysis Require Import Sequences Series AbsoluteSeries
   GeometricSeries FiniteMax.
 From Quince.MDP Require Import Pmf PmfFunctor PmfExpectation PmfSeries.
 Local Open Scope hierarchy_scope.

@@ -42,9 +42,10 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle
   Colimits.Quotient.
-From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets
- RangeSum OrderedSquares Projective.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
+From Quince.Hierarchy Require Import Notations RangeSum OrderedSquares
+  Projective.
+From Quince.Reals Require Import Axioms Derived Ring Inequalities Abs
+  AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 From Quince.LinearAlgebra Require Import InnerProduct.
 From Quince.Analysis Require Import Sequences Series InfiniteProduct RecursionBound.

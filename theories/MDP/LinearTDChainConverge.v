@@ -28,21 +28,20 @@
 From HoTT Require Import Basics Types Truncations.Core
   Truncations.SeparatedTrunc Truncations.Connectedness ExcludedMiddle
   Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets FinNat FinInduction FinSeq
-  Operations Notations Orders HPropLattice Subsets RangeSum.
+From Quince.Hierarchy Require Import FinSets Notations Subsets RangeSum.
 From Quince.Combinatorics Require Import FiniteTypes.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Sum.
+From Quince.Reals Require Import Axioms Derived Ring Inequalities Abs Sum.
 From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm.
 From Quince.Numbers Require Import Linarith.
-From Quince.Analysis Require Import Sequences Series LimitAlgebra LimitOrder ProductDivergent
-  RobbinsSiegmundPath.
-From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel Measure MeasurableReal Integrable
-  IndicatorReal IntegralLinear IntegrableSets AlmostEverywhere.
+From Quince.Analysis Require Import Sequences LimitAlgebra LimitOrder
+  ProductDivergent RobbinsSiegmundPath.
+From Quince.Measure Require Import SigmaAlgebra Borel MeasurableReal
+  Integrable AlmostEverywhere.
 From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation Filtration Martingale
   RobbinsSiegmund.
-From Quince.MDP Require Import Pmf StationaryNorm ChainMixing LinearTDMean FiniteSelect LinearTDSample
-  LinearTDIterates ChainProcess LinearTDChainStep LinearTDChainBound LinearTDChainIterates
-  LinearTDChainSets LinearTDChainShift.
+From Quince.MDP Require Import Pmf StationaryNorm ChainMixing LinearTDMean
+  LinearTDIterates ChainProcess LinearTDChainStep LinearTDChainBound
+  LinearTDChainIterates LinearTDChainSets LinearTDChainShift.
 
 Local Open Scope hierarchy_scope.
 

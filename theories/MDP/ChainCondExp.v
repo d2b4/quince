@@ -24,15 +24,14 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle
   Colimits.Quotient Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets FinNat FinInduction FinSeq
-  Operations Notations Orders HPropLattice Subsets Projective.
-From Quince.Reals Require Import Axioms Order Abs.
+From Quince.Hierarchy Require Import Notations Subsets Projective.
+From Quince.Reals Require Import Axioms Abs.
 From Quince.Combinatorics Require Import FiniteTypes FiniteSum FiniteSumRing.
-From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal ExtendedSeries Measure MeasurableReal
-  IndicatorReal MeasurableSelect LpIntegrable LpSpace L2Hilbert L2Sub CondExpL2 CondExpPos CondExpPosExists
-  CondExpSets.
+From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel
+  ExtendedSeries MeasurableReal IndicatorReal MeasurableSelect LpIntegrable
+  LpSpace L2Sub CondExpL2 CondExpPos CondExpPosExists CondExpSets.
 From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation Filtration FiniteSpace.
-From Quince.MDP Require Import Pmf PmfSelect StationaryNorm ChainMixing ChainProcess
+From Quince.MDP Require Import Pmf PmfSelect ChainMixing ChainProcess
   DvoretzkyL2.
 
 Local Open Scope hierarchy_scope.

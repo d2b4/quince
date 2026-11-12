@@ -23,10 +23,9 @@
     docs/sources/licenses/FormalML.md. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import List ListTheory FinSets Operations
-  Notations Orders.
+From Quince.Hierarchy Require Import List FinSets Notations.
 From Quince.Combinatorics Require Import FiniteTypes ListSum FiniteSum.
-From Quince.Reals Require Import Axioms Ring.
+From Quince.Reals Require Import Axioms.
 From Quince.Probability Require Import FiniteSpace Expectation.
 From Quince.MDP Require Import Pmf PmfExpectation.
 Local Open Scope hierarchy_scope.

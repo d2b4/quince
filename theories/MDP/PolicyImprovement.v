@@ -34,11 +34,11 @@
     docs/sources/licenses/FormalML.md. *)
 
 From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import FinSets Operations Notations.
+From Quince.Hierarchy Require Import Notations.
 From Quince.Combinatorics Require Import FiniteTypes.
-From Quince.Reals Require Import Axioms Order.
+From Quince.Reals Require Import Axioms.
 From Quince.Analysis Require Import FiniteArgmax.
-From Quince.Topology Require Import Metric Contraction SupMetric.
+From Quince.Topology Require Import Contraction SupMetric.
 From Quince.MDP Require Import Pmf Mdp BellmanPolicy BellmanOptimal OptimalPolicy.
 Local Open Scope hierarchy_scope.
 

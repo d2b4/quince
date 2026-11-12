@@ -42,15 +42,16 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets OrderedSquares.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Dist Pow.
+From Quince.Hierarchy Require Import Notations OrderedSquares.
+From Quince.Reals Require Import Axioms Derived Ring Inequalities Abs
+  AbsTriangle Dist.
 From Quince.Numbers Require Import Linarith.
-From Quince.Analysis Require Import Exp Sqrt.
-From Quince.Combinatorics Require Import FiniteTypes FiniteSigma FiniteClosure FiniteSum.
+From Quince.Analysis Require Import Sqrt.
+From Quince.Combinatorics Require Import FiniteTypes.
 From Quince.Topology Require Import SupMetric.
-From Quince.MDP Require Import Pmf PmfExpectation PmfVariance Mdp BellmanResidual BellmanOptimal
-  SampleComplexity SampleComplexityBernstein SampleComplexityBernsteinUnion OptimalSimulation OptimalVarianceBound
-  OptimalTarget OptimalSampleComplexity RuleSimulation RuleDevUnion SampleBudgetQIterates.
+From Quince.MDP Require Import Pmf PmfVariance Mdp BellmanResidual
+  BellmanOptimal SampleComplexityBernstein OptimalSimulation
+  OptimalVarianceBound.
 Local Open Scope hierarchy_scope.
 
 Section RuleLoss.

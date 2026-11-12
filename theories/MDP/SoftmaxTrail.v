@@ -25,16 +25,14 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
-From Quince.Hierarchy Require Import List FinSets Operations Notations Orders
-  OrderedSquares.
-From Quince.Combinatorics Require Import FiniteTypes ListSum FiniteSum
-  FiniteSumRing.
+From Quince.Hierarchy Require Import List Notations OrderedSquares.
+From Quince.Combinatorics Require Import FiniteTypes FiniteSum.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities MinMax.
 From Quince.Numbers Require Import Linarith.
-From Quince.Analysis Require Import Sequences MonotoneConvergence Exp.
-From Quince.MDP Require Import Pmf Mdp StochasticPolicy SoftmaxPolicy SoftmaxGradient
-  SoftmaxStep SoftmaxRate SoftmaxDirection SoftmaxImprove SoftmaxLimits SoftmaxVanish
-  SoftmaxScores SoftmaxUnbounded BanditLists.
+From Quince.Analysis Require Import MonotoneConvergence Exp.
+From Quince.MDP Require Import Pmf StochasticPolicy SoftmaxPolicy
+  SoftmaxGradient SoftmaxStep SoftmaxRate SoftmaxDirection SoftmaxImprove
+  SoftmaxLimits SoftmaxUnbounded BanditLists.
 Local Open Scope hierarchy_scope.
 
 Section Trail.

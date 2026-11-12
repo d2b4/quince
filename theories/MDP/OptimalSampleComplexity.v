@@ -30,18 +30,18 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import FinSets Operations Notations Orders HPropLattice Subsets
-  RangeSum.
+From Quince.Hierarchy Require Import Operations Notations Subsets.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp Sqrt.
-From Quince.Combinatorics Require Import FiniteTypes FiniteSigma FiniteSum FiniteSumRing.
-From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel MeasurableReal Integrable.
-From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation Independence
-  SubGaussian Hoeffding FiniteUnion MarkovIntegral.
-From Quince.MDP Require Import Pmf PmfExpectation PmfVariance Mdp BellmanOptimal SampleComplexity
-  SampleComplexityBernstein SampleComplexityBernsteinUnion PluginMean PairBernstein
-  OptimalSimulation OptimalVarianceBound OptimalTarget.
+From Quince.Combinatorics Require Import FiniteTypes FiniteSum FiniteSumRing.
+From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel.
+From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation
+  Independence SubGaussian FiniteUnion.
+From Quince.MDP Require Import Pmf PmfExpectation PmfVariance BellmanOptimal
+  SampleComplexity SampleComplexityBernstein SampleComplexityBernsteinUnion
+  PluginMean PairBernstein OptimalSimulation OptimalVarianceBound
+  OptimalTarget.
 Local Open Scope hierarchy_scope.
 
 #[local] Existing Instance measurable_R.

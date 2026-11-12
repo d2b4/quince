@@ -29,17 +29,15 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle
   Colimits.Quotient Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets FinNat FinInduction FinSeq
-  Operations Notations Orders RangeSum Projective.
-From Quince.Combinatorics Require Import FiniteTypes.
+From Quince.Hierarchy Require Import FinSets Notations RangeSum Projective.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Archimedean Abs.
-From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences ProductDivergent.
-From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal ExtendedSeries Measure
-  MeasurableReal AlmostEverywhere LpIntegrable LpSpace L2Hilbert CondExpL2 CondExpPos CondExpPosFactor
-  CondExpTower CondExpVector MeasurableExtended MeasurableInverse.
+From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel
+  ExtendedReal ExtendedSeries MeasurableReal AlmostEverywhere LpIntegrable
+  L2Hilbert CondExpL2 CondExpPos CondExpTower MeasurableExtended
+  MeasurableInverse.
 From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation Filtration.
-From Quince.MDP Require Import DvoretzkyL2 TsitsiklisNoise TsitsiklisLemma1 TsitsiklisNorm.
+From Quince.MDP Require Import DvoretzkyL2 TsitsiklisNoise TsitsiklisLemma1.
 
 Local Open Scope hierarchy_scope.
 

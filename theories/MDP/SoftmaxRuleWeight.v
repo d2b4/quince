@@ -36,15 +36,16 @@
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core
   ExcludedMiddle.
-From Quince.Hierarchy Require Import List FinSets Operations Notations Orders
-  Monoid Ring OrderedRing OrderedField Group.
-From Quince.Combinatorics Require Import FiniteTypes ListSum ListSumMap
-  FiniteSum FiniteSumRing.
+From Quince.Hierarchy Require Import List Operations Notations Monoid Ring
+  OrderedRing Group.
+From Quince.Combinatorics Require Import FiniteTypes ListSumMap FiniteSum
+  FiniteSumRing.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Archimedean MinMax Dist.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences.
-From Quince.MDP Require Import Pmf Mdp BellmanOptimal StochasticPolicy SoftmaxPolicy SoftmaxRate
-  SoftmaxGap SoftmaxLimits SoftmaxVanish SoftmaxScores SoftmaxOptimal BanditLists.
+From Quince.MDP Require Import Pmf Mdp BellmanOptimal SoftmaxPolicy
+  SoftmaxRate SoftmaxGap SoftmaxLimits SoftmaxVanish SoftmaxScores
+  SoftmaxOptimal BanditLists.
 Local Open Scope hierarchy_scope.
 
 (** A positive function on a finite type has a positive lower bound at

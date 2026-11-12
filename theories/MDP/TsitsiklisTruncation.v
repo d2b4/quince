@@ -35,16 +35,15 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Colimits.Quotient
   Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets RangeSum
+From Quince.Hierarchy Require Import Notations Orders Subsets RangeSum
   Projective.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs MinMax.
-From Quince.Numbers Require Import Linarith.
+From Quince.Reals Require Import Axioms Derived Ring Inequalities MinMax.
 From Quince.Analysis Require Import Sequences ProductDivergent.
-From Quince.Measure Require Import ExtendedArith SigmaAlgebra MeasurableMap Borel
-  ExtendedReal ExtendedSeries Measure MeasurableReal MeasurableExtended SimpleIntegral
-  AlmostEverywhere AELimit IndicatorReal LpIntegrable LpSpace L2Hilbert CondExpL2
-  CondExpTower CondExpPos CondExpPosExists IntegrableSets LpSums ExtendedSets
-  IntegrableFinite IntegralScaling IntegralLinear.
+From Quince.Measure Require Import ExtendedArith SigmaAlgebra MeasurableMap
+  Borel ExtendedReal ExtendedSeries MeasurableReal MeasurableExtended
+  SimpleIntegral AlmostEverywhere AELimit IndicatorReal LpIntegrable LpSpace
+  L2Hilbert CondExpL2 CondExpTower CondExpPos CondExpPosExists IntegrableSets
+  ExtendedSets IntegrableFinite IntegralScaling IntegralLinear.
 From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation Filtration BelowLevel.
 From Quince.MDP Require Import DvoretzkyL2 DvoretzkyAS TsitsiklisLemma1.
 

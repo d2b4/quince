@@ -28,12 +28,12 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import Operations Notations List.
-From Quince.Combinatorics Require Import FiniteTypes FiniteClosure.
+From Quince.Hierarchy Require Import Notations List.
+From Quince.Combinatorics Require Import FiniteTypes.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import FiniteArgmax.
-From Quince.MDP Require Import Pmf PmfExpectation Mdp BellmanOptimal QValues.
+From Quince.MDP Require Import Pmf PmfExpectation BellmanOptimal QValues.
 Local Open Scope hierarchy_scope.
 
 (** * 1. A two-point mass function *)

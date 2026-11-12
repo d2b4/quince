@@ -24,14 +24,14 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Orders RangeSum.
+From Quince.Hierarchy Require Import Notations RangeSum.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp Sqrt.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel.
 From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation Independence
   SubGaussian Hoeffding BernsteinInequality.
-From Quince.MDP Require Import Pmf PmfExpectation PmfVariance SampleComplexity PluginMean.
+From Quince.MDP Require Import Pmf PmfExpectation PmfVariance PluginMean.
 Local Open Scope hierarchy_scope.
 
 #[local] Existing Instance measurable_R.

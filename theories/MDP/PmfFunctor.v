@@ -31,9 +31,9 @@
     docs/sources/licenses/FormalML.md. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import List ListTheory Operations Notations.
+From Quince.Hierarchy Require Import List ListTheory Notations.
 From Quince.Combinatorics Require Import Permutation ListConcat.
-From Quince.Reals Require Import Axioms Derived Ring.
+From Quince.Reals Require Import Axioms Derived.
 From Quince.MDP Require Import Pmf.
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.

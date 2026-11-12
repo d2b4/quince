@@ -26,7 +26,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets.
+From Quince.Hierarchy Require Import Notations.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Dist
   Pow.
 From Quince.Numbers Require Import Linarith.
@@ -35,8 +35,9 @@ From Quince.Combinatorics Require Import FiniteTypes.
 From Quince.Topology Require Import Contraction SupMetric.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel.
 From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation Independence.
-From Quince.MDP Require Import Pmf PmfExpectation Mdp BellmanOptimal OptimalPolicy
-  PerformanceDifference SampleComplexity SampleBudgetLevel OptimalSampleBudget.
+From Quince.MDP Require Import Pmf PmfExpectation BellmanOptimal OptimalPolicy
+  PerformanceDifference SampleComplexity SampleBudgetLevel
+  OptimalSampleBudget.
 Local Open Scope hierarchy_scope.
 
 (** * 1. Value iteration from zero *)

@@ -24,13 +24,13 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics.
-From Quince.Hierarchy Require Import Operations Notations Orders OrderedSquares.
+From Quince.Hierarchy Require Import Notations OrderedSquares.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Archimedean.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp Ln Sqrt.
 From Quince.Combinatorics Require Import FiniteTypes FiniteSum FiniteSumRing.
 From Quince.MDP Require Import SampleComplexity SampleComplexityBernsteinUnion
-  OptimalSampleComplexity SampleBudgetBound.
+  OptimalSampleComplexity.
 Local Open Scope hierarchy_scope.
 
 (** * 1. The radii *)

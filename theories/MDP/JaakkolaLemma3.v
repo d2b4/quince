@@ -32,17 +32,16 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle
   Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets FinNat FinInduction FinSeq
-  Operations Notations Orders DecField RangeSum HPropLattice Subsets.
-From Quince.Combinatorics Require Import FiniteTypes.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Archimedean Abs Dist MinMax
-  Pow.
+From Quince.Hierarchy Require Import FinSets Operations Notations DecField
+  RangeSum Subsets.
+From Quince.Reals Require Import Axioms Derived Ring Inequalities Archimedean
+  Abs Dist MinMax Pow.
 From Quince.Numbers Require Import Linarith.
-From Quince.Analysis Require Import Sequences LimitOrder ProductDivergent InfiniteProduct AveragingLimit
-  PowerProduct.
-From Quince.Measure Require Import ExtendedArith SigmaAlgebra Borel MeasurableMap
-  FiniteMeasure MeasureMonotone MeasureContinuity ExtendedReal ExtendedSeries Measure
-  AlmostEverywhere SimpleFunction.
+From Quince.Analysis Require Import Sequences LimitOrder ProductDivergent
+  AveragingLimit PowerProduct.
+From Quince.Measure Require Import ExtendedArith SigmaAlgebra Borel
+  MeasurableMap MeasureMonotone MeasureContinuity ExtendedSeries
+  AlmostEverywhere.
 From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation.
 From Quince.MDP Require Import TsitsiklisNorm JaakkolaClip JaakkolaTailProb.
 

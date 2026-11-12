@@ -41,19 +41,19 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle
   Colimits.Quotient Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets FinNat FinInduction FinSeq
-  Operations Notations Orders RangeSum OrderedSquares Projective.
-From Quince.Combinatorics Require Import FiniteTypes.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs MinMax Dist.
+From Quince.Hierarchy Require Import FinSets Notations RangeSum OrderedSquares
+  Projective.
+From Quince.Reals Require Import Axioms Derived Inequalities Abs MinMax.
 From Quince.Numbers Require Import Linarith.
-From Quince.Analysis Require Import Sequences LimitAlgebra InfiniteProduct ProductDivergent
+From Quince.Analysis Require Import Sequences LimitAlgebra ProductDivergent
   HarmonicSeries.
-From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal ExtendedSeries Measure
-  MeasurableReal Integrable AlmostEverywhere AELimit LpIntegrable LpSpace L2Hilbert CondExpL2 CondExpPos
-  CondExpVector.
+From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel
+  ExtendedReal ExtendedSeries MeasurableReal Integrable AlmostEverywhere
+  AELimit LpIntegrable L2Hilbert CondExpL2 CondExpPos.
 From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation Filtration.
-From Quince.MDP Require Import DvoretzkyL2 TsitsiklisNorm TsitsiklisLemma1 TsitsiklisTruncation TsitsiklisShift
-  TsitsiklisBeta TsitsiklisTheorem3Any JaakkolaLemma3Full JaakkolaSplit JaakkolaAbsorb.
+From Quince.MDP Require Import DvoretzkyL2 TsitsiklisNorm TsitsiklisLemma1
+  TsitsiklisTruncation TsitsiklisBeta TsitsiklisTheorem3Any JaakkolaLemma3Full
+  JaakkolaSplit JaakkolaAbsorb.
 
 Local Open Scope hierarchy_scope.
 

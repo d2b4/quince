@@ -26,17 +26,18 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets FinNat FinInduction FinSeq
-  Operations Notations Orders Ring OrderedRing.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
+From Quince.Hierarchy Require Import FinSets Notations Orders OrderedRing.
+From Quince.Reals Require Import Axioms Derived Ring Inequalities Abs
+  AbsTriangle.
 From Quince.Combinatorics Require Import FiniteTypes ListSum FiniteSum
   FiniteSumRing.
 From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import VectorBounds.
 From Quince.Probability Require Import FiniteSpace.
-From Quince.MDP Require Import Pmf StationaryNorm ChainMixing ChainPoissonFinite LinearTDMean
-  FiniteSelect LinearTDSample LinearTDPoisson LinearTDChainStep.
+From Quince.MDP Require Import Pmf StationaryNorm ChainMixing
+  ChainPoissonFinite FiniteSelect LinearTDSample LinearTDPoisson
+  LinearTDChainStep.
 
 Local Open Scope hierarchy_scope.
 

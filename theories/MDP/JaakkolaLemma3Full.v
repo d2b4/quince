@@ -24,12 +24,11 @@
     docs/sources/licenses/FormalML.md. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import FinSets FinNat FinInduction FinSeq
-  Operations Notations Orders RangeSum.
-From Quince.Combinatorics Require Import FiniteTypes.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Abs.
+From Quince.Hierarchy Require Import FinSets Notations RangeSum.
+From Quince.Reals Require Import Axioms Ring Inequalities Abs.
 From Quince.Analysis Require Import Sequences ProductDivergent.
-From Quince.Measure Require Import SigmaAlgebra Borel MeasurableMap MeasurableReal Measure AlmostEverywhere.
+From Quince.Measure Require Import SigmaAlgebra Borel MeasurableMap
+  MeasurableReal AlmostEverywhere.
 From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation.
 From Quince.MDP Require Import TsitsiklisNorm JaakkolaClip JaakkolaLemma2 JaakkolaLemma3.
 

@@ -27,10 +27,9 @@
 
 From HoTT Require Import Basics Types Truncations.Core
   Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets FinNat FinInduction FinSeq
-  Operations Notations Orders Projective.
+From Quince.Hierarchy Require Import Notations.
 From Quince.Combinatorics Require Import FiniteTypes Counting.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist.
+From Quince.Reals Require Import Axioms Derived Inequalities Abs.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences ProductDivergent.
 From Quince.MDP Require Import TsitsiklisLemma2.

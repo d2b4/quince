@@ -28,12 +28,12 @@
     docs/sources/licenses/FormalML.md. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Colimits.Quotient.
-From Quince.Hierarchy Require Import Operations Notations Orders Projective.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Abs.
-From Quince.Measure Require Import ExtendedArith SigmaAlgebra MeasurableMap Borel
-  ExtendedReal ExtendedSeries Measure MeasurableReal MeasurableExtended SimpleIntegral
-  Integral AlmostEverywhere ExtendedToReal ExtendedScaling ExtendedSets LpIntegrable
-  LpSpace L2Hilbert CondExpL2 CondExpPos CondExpPosFactor CondExpTower.
+From Quince.Hierarchy Require Import Notations Orders Projective.
+From Quince.Reals Require Import Axioms Ring Inequalities Abs.
+From Quince.Measure Require Import ExtendedArith SigmaAlgebra MeasurableMap
+  Borel ExtendedReal ExtendedSeries Measure MeasurableReal MeasurableExtended
+  SimpleIntegral Integral AlmostEverywhere ExtendedSets LpIntegrable LpSpace
+  L2Hilbert CondExpL2 CondExpPos CondExpPosFactor CondExpTower.
 From Quince.MDP Require Import DvoretzkyL2.
 
 Local Open Scope hierarchy_scope.

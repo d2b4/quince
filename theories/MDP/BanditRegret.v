@@ -30,7 +30,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import List Operations Notations Orders Monoid Ring RangeSum.
+From Quince.Hierarchy Require Import List Operations Notations Monoid
+  RangeSum.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Ln Sqrt SquareSums AbelSummation HarmonicSeries.

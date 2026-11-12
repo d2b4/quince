@@ -27,12 +27,10 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets FinNat FinInduction FinSeq
-  Operations Notations Orders OrderedRing.
-From Quince.Reals Require Import Axioms Ring Order Abs.
+From Quince.Hierarchy Require Import FinSets Notations OrderedRing.
+From Quince.Reals Require Import Axioms Ring Abs.
 From Quince.Combinatorics Require Import FiniteTypes ListSum FiniteSum
   FiniteSumRing.
-From Quince.Probability Require Import FiniteSpace.
 From Quince.MDP Require Import Pmf PmfExpectation StationaryNorm ChainMixing ChainPoissonFinite
   LinearTDMean.
 

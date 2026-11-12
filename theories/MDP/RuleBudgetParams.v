@@ -28,12 +28,12 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import Operations Notations OrderedSquares.
+From Quince.Hierarchy Require Import Notations OrderedSquares.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Archimedean.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp Ln Sqrt.
-From Quince.Combinatorics Require Import FiniteTypes FiniteClosure FiniteSum FiniteSumRing.
-From Quince.MDP Require Import Mdp QValues SampleBudgetBound OptimalSampleComplexity RuleLossBound.
+From Quince.Combinatorics Require Import FiniteTypes FiniteSum FiniteSumRing.
+From Quince.MDP Require Import Mdp OptimalSampleComplexity RuleLossBound.
 Local Open Scope hierarchy_scope.
 
 (** * 1. Arithmetic *)

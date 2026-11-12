@@ -35,7 +35,7 @@
 
 
 From HoTT Require Import Basics.
-From Quince.Hierarchy Require Import Operations Notations Orders OrderedSquares.
+From Quince.Hierarchy Require Import Notations OrderedSquares.
 From Quince.Combinatorics Require Import FiniteTypes.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
 From Quince.Numbers Require Import Linarith.

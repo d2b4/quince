@@ -34,14 +34,14 @@
 
 From HoTT Require Import Basics Types Truncations.Core
   Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets FinNat FinInduction FinSeq
-  Operations Notations Orders.
+From Quince.Hierarchy Require Import Notations.
 From Quince.Combinatorics Require Import FiniteTypes.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist.
+From Quince.Reals Require Import Axioms Derived Ring Inequalities Abs.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences ProductDivergent.
-From Quince.Measure Require Import SigmaAlgebra ExtendedReal Measure AlmostEverywhere AELimit.
-From Quince.MDP Require Import TsitsiklisLemma2 TsitsiklisStarts.
+From Quince.Measure Require Import SigmaAlgebra ExtendedReal Measure
+  AlmostEverywhere.
+From Quince.MDP Require Import TsitsiklisStarts.
 
 Local Open Scope hierarchy_scope.
 

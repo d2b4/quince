@@ -34,13 +34,13 @@
     docs/sources/licenses/FormalML.md. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import List ListTheory Operations Notations
-  Orders.
+From Quince.Hierarchy Require Import List Notations.
 From Quince.Combinatorics Require Import ListSum ListSumMap.
 From Quince.Numbers Require Import Linarith.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
+From Quince.Reals Require Import Axioms Derived Ring Inequalities Abs
+  AbsTriangle.
 From Quince.Analysis Require Import Sqrt.
-From Quince.MDP Require Import Pmf PmfFunctor PmfExpectation PmfSeries.
+From Quince.MDP Require Import Pmf PmfFunctor PmfExpectation.
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 

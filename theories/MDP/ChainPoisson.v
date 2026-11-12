@@ -27,12 +27,12 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders OrderedRing
- RangeSum.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Pow.
+From Quince.Hierarchy Require Import Notations OrderedRing RangeSum.
+From Quince.Reals Require Import Axioms Derived Ring Inequalities Abs
+  AbsTriangle Pow.
 From Quince.Numbers Require Import Linarith.
-From Quince.Analysis Require Import Sequences LimitAlgebra LimitOrder PowLimit CauchyComplete
-  Series AbsoluteSeries.
+From Quince.Analysis Require Import Sequences LimitAlgebra LimitOrder PowLimit
+  CauchyComplete Series.
 From Quince.MDP Require Import Pmf PmfExpectation PmfSeries StationaryNorm ChainMixing
   ChainPoissonBounds.
 

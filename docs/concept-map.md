@@ -100,20 +100,3 @@ reading lists of sections 22–32, with proof ideas, are under
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-S15-16, found by the review of section 15 (2026-11-12): the six `MDP/` files
-the most files load carry imports they compile without. Scratch copies
-compiled against the built tree, each list removed at once: `Pmf` without
-`Reals/Ring` and `Reals/Order`; `PmfExpectation` without `Numbers/Linarith`
-and `Reals/Order`; `Mdp` without `Hierarchy/FinSets`, `Operations`,
-`Orders`, `Reals/Order` and `Numbers/Linarith`; `BellmanOptimal` without
-`Reals/Order`; `StochasticPolicy` without `Hierarchy/FinSets` and
-`Reals/Order`; `SoftmaxPolicy` without `Hierarchy/FinSets`, `Operations`
-and `Orders`. Thirteen imports; `Reals/Order` alone is needless in five of the
-six, so the other 153 `MDP/` files likely have more. Gains: these files are
-loaded by 99, 66, 59, 30, 28 and 24 files, so a change to `Reals/Order` or
-`Linarith` rebuilds them for nothing, and files above that rely on the
-loads are hidden ([imports-and-layers.md](standards/imports-and-layers.md)).
-Fix, one batch: remove the thirteen, test every import of the other `MDP/`
-files the same way (one scratch compile per module, then each file's list
-at once), add an import to any file above that breaks, and build the whole
-library; no statement changes.

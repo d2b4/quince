@@ -30,14 +30,14 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import List FinSets Operations Notations Orders
-  Monoid Ring OrderedRing OrderedField.
+From Quince.Hierarchy Require Import List Notations OrderedRing.
 From Quince.Combinatorics Require Import FiniteTypes ListSum ListSumMap
   FiniteSum FiniteSumRing.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Archimedean.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
 From Quince.Numbers Require Import Linarith.
-From Quince.MDP Require Import Pmf Mdp BellmanPolicy BellmanOptimal StochasticPolicy
-  SoftmaxPolicy SoftmaxGradient SoftmaxRate SoftmaxGap SoftmaxLojasiewicz BanditLists.
+From Quince.MDP Require Import Pmf Mdp BellmanPolicy BellmanOptimal
+  SoftmaxPolicy SoftmaxGradient SoftmaxRate SoftmaxGap SoftmaxLojasiewicz
+  BanditLists.
 Local Open Scope hierarchy_scope.
 
 Section OptimalSet.

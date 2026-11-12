@@ -27,11 +27,11 @@
     docs/sources/licenses/FormalML.md. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities MinMax.
+From Quince.Hierarchy Require Import Notations.
+From Quince.Reals Require Import Axioms Derived Ring Inequalities MinMax.
 From Quince.Numbers Require Import Linarith.
-From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal MeasurableReal
-  IndicatorReal.
+From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel
+  MeasurableReal IndicatorReal.
 From Quince.Probability Require Import Filtration.
 
 Local Open Scope hierarchy_scope.

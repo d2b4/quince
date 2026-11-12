@@ -32,13 +32,14 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Dist.
+From Quince.Hierarchy Require Import Notations.
+From Quince.Reals Require Import Axioms Derived Ring Inequalities Abs
+  AbsTriangle Dist.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import FiniteArgmax.
 From Quince.Combinatorics Require Import FiniteTypes.
 From Quince.Topology Require Import SupMetric.
-From Quince.MDP Require Import Pmf PmfExpectation Mdp BellmanPolicy BellmanResidual
+From Quince.MDP Require Import Pmf Mdp BellmanPolicy BellmanResidual
   BellmanOptimal OptimalPolicy QValues.
 Local Open Scope hierarchy_scope.
 

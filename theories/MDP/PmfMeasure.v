@@ -30,13 +30,12 @@
     docs/sources/licenses/FormalML.md. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle.
-From Quince.Hierarchy Require Import List FinSets Operations Notations
-  HPropLattice.
+From Quince.Hierarchy Require Import Notations.
 From Quince.Combinatorics Require Import FiniteSum.
 From Quince.Reals Require Import Axioms Ring.
-From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel FiniteMeasure Pushforward Measure
-  Integrable ChangeOfVariables.
-From Quince.Probability Require Import ProbabilityMeasure FiniteSpace Expectation
+From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel
+  Pushforward Integrable ChangeOfVariables.
+From Quince.Probability Require Import ProbabilityMeasure FiniteSpace
   LebesgueExpectation FiniteLebesgue.
 From Quince.MDP Require Import Pmf PmfExpectation PmfFinite.
 Local Open Scope hierarchy_scope.

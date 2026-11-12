@@ -28,16 +28,14 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle.
-From Quince.Hierarchy Require Import FinSets Operations Notations Orders
-  HPropLattice Subsets RangeSum.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
+From Quince.Hierarchy Require Import FinSets Notations Subsets RangeSum.
+From Quince.Reals Require Import Axioms Derived Ring Inequalities.
 From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm.
 From Quince.Numbers Require Import Linarith.
-From Quince.Combinatorics Require Import FiniteTypes ListSum FiniteSum
-  FiniteSumRing.
+From Quince.Combinatorics Require Import FiniteTypes FiniteSum FiniteSumRing.
 From Quince.Analysis Require Import Sequences ProductDivergent.
-From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel Measure MeasurableReal Integrable
-  IntegralLinear IndicatorReal IntegrableSets AlmostEverywhere.
+From Quince.Measure Require Import SigmaAlgebra Borel MeasurableReal
+  Integrable IntegralLinear IndicatorReal IntegrableSets AlmostEverywhere.
 From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation FiniteSpace FiniteLebesgue
   Filtration Martingale RobbinsSiegmund.
 From Quince.MDP Require Import Pmf PmfExpectation PmfSelect StationaryNorm LinearTDMean FiniteSelect

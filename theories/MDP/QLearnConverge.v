@@ -40,18 +40,21 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle
   Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets FinNat FinInduction FinSeq
-  Operations Notations Orders HPropLattice Subsets RangeSum Projective.
+From Quince.Hierarchy Require Import FinSets Notations Orders Subsets RangeSum
+  Projective.
 From Quince.Combinatorics Require Import FiniteTypes Counting.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Dist.
+From Quince.Reals Require Import Axioms Derived Ring Inequalities Abs
+  AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences LimitAlgebra ProductDivergent.
 From Quince.Topology Require Import Contraction SupMetric.
-From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal ExtendedSeries Measure
-  MeasurableReal AlmostEverywhere LpIntegrable LpSums CondExpPos UniformAE.
+From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel
+  ExtendedReal ExtendedSeries MeasurableReal AlmostEverywhere LpIntegrable
+  CondExpPos UniformAE.
 From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation Filtration.
-From Quince.MDP Require Import Pmf PmfExpectation PmfSelect QValues DvoretzkyL2 TsitsiklisNorm JaakkolaBounded JaakkolaEventually
-  QLearnIterates QLearnNoise QLearnMoment.
+From Quince.MDP Require Import Pmf PmfExpectation PmfSelect QValues
+  TsitsiklisNorm JaakkolaBounded JaakkolaEventually QLearnIterates QLearnNoise
+  QLearnMoment.
 
 Local Open Scope hierarchy_scope.
 
