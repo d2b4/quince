@@ -6,7 +6,9 @@
     functor on pointed maps ([ptr_fmap]), natural in [ptr]. A type of
     pointed sections is [n]-truncated when the base is [m+1]-connected
     and the fibres [n +2+ m]-truncated (Buchholtz, van Doorn and Rijke,
-    Theorem 4.2), and every pointed type is [(-1)]-connected.
+    "Higher groups in homotopy type theory", arXiv:1802.04315v1,
+    Theorem 3, p. 9, in section 4.1; upstream's comment numbers it
+    Theorem 4.2, not this version's number), and every pointed type is [(-1)]-connected.
 
     Re-proved from Coq-HoTT (commit fd312335), module Pointed.pTrunc,
     lines 1–101 and 160–end; the Coq-HoTT contributors. The module is
@@ -158,7 +160,8 @@ Defined. (* data: a pointed equivalence *)
 
 (** * 3. Truncatedness of pointed sections *)
 
-(** Buchholtz–van Doorn–Rijke, Theorem 4.2 (upstream's comment): let
+(** Buchholtz–van Doorn–Rijke, arXiv:1802.04315v1, Theorem 3, p. 9
+    (upstream's comment calls it Theorem 4.2): let
     [j >= -1] and [n >= -2]. When [X] is [j]-connected and [Y] is a
     pointed family of [j+n+1]-truncated types, the type of pointed
     sections is [n]-truncated. Upstream replaces [j] with a trunc index

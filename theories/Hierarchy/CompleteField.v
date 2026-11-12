@@ -14,7 +14,12 @@
     Numbers/CutsModel.v.
 
     Original. Completeness is stated as in Reals/Completeness.v, the
-    least-upper-bound property of the HoTT Book's section 11.2.
+    least-upper-bound property in the shape of the Stdlib's
+    [Raxioms.completeness]. It is not the HoTT Book's (first edition):
+    section 11.2 proves the Dedekind reals Cauchy complete (Theorem
+    11.2.12, p. 381) and Dedekind complete (Corollary 11.2.16, p. 383);
+    Numbers/CutsModel proves this property for the cuts under
+    [ExcludedMiddle] and [Univalence].
 
     Contents:
     1. Upper bounds of predicates, propositions under a propositional

@@ -22,6 +22,10 @@
     Quince tower: a property class over the field, pseudo-ordered ring
     and lattice order classes, with the reciprocal [Recip] curried over
     the apartness proof (since 2026-10-21; before, the total [Inv]).
+    The Book's Definition 11.2.7 (first edition, p. 380) lists other
+    axioms, (i) to (vi), among them that [x] is invertible exactly when
+    [x # 0]; the class's fields are Coq-HoTT's, and this file does not
+    prove that the two lists agree.
     Halves are [cof_half], multiplication by the reciprocal of [2].
 
     Contents:

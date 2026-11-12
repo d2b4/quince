@@ -6,9 +6,15 @@
     rigid [A], [B] and an [(n+1)]-type [X]. A. B. Booij,
     M. H. Escardó, P. L. Lumsdaine and M. Shulman, "Parametricity,
     automorphisms of the universe, and excluded middle",
-    arXiv:1701.05617v2, Section 3.1: [equiv_swap_types] is Theorem 11
-    and [equiv_swap_rigid] Theorem 12 (p. 10), [equiv_swap_prod_rigid]
-    Theorem 13 (p. 11). The converse is
+    arXiv:1701.05617v2, Section 3.1: [equiv_swap_types] with
+    [equiv_swap_types_swaps] is Theorem 11 and [equiv_swap_rigid] with
+    [equiv_swap_rigid_swaps] Theorem 12 (p. 10), the latter under
+    [Univalence], which makes this library's [IsRigid] the paper's
+    contractible [BAut]. [equiv_swap_prod_rigid] is the automorphism of
+    Theorem 13 (p. 11); the theorem's conclusion, that it merely takes
+    [X * A] to [X * B], is not stated separately: it is
+    [equiv_swap_types_swaps] at [X * A] and [X * B], as the definition
+    unfolds. The converse is
     Hierarchy/UniverseAutomorphismsLEM.
 
     Re-proved from Coq-HoTT (commit fd312335), module

@@ -36,6 +36,22 @@ Batch 98:
   H-space; section 32, H-spaces (b2). Sort: present,
   SyntheticHomotopy/CayleyDicksonJoin (`ishspace_cd_join`).
 
+The HoTT Book, first edition; Booij, Escardó, Lumsdaine and Shulman, arXiv 1701.05617v2; and Buchholtz, van Doorn and Rijke, arXiv 1802.04315v1 (batch 109):
+
+- arXiv 1701.05617v2, Lemma 14, p. 12: excluded middle implies double
+  negation elimination, and the converse holds under 0-valued function
+  extensionality; section 32, Universes (b).
+- arXiv 1701.05617v2, Theorem 10, p. 9: under excluded middle, function
+  extensionality and propositional extensionality, an automorphism of the
+  universe takes `Unit` to a type equivalent to `Empty`, built by deciding
+  whether a type is a proposition; section 32, Universes (b).
+- arXiv 1802.04315v1, Corollary 2, p. 9: the type `(n, k)GType` of
+  higher groups is `(n + 1)`-truncated; section 32,
+  Pointed maps (c).
+- The HoTT Book, first edition, Exercise 7.10, p. 256: the
+  `(-1)`-connected axiom of choice implies the `n`-connected one for every
+  `n ≥ -1`; section 32, Projective types.
+
 ## Files
 
 | File | Verdict | Read | Note |
@@ -172,3 +188,9 @@ Batch 98:
 | `theories/OrderTheory/Choice.v` | differs, says so | Coq-HoTT at `fd312335`, the cited names checked, 2026-11-08 | note 242: `AxiomOfChoice` a hypothesis, the class not ported |
 | `theories/SyntheticHomotopy/CayleyDickson.v` | differs, says so | Coq-HoTT at `fd312335`, the cited names checked, 2026-11-08; Buchholtz and Rijke, arXiv:1610.01134, the definitions in the LaTeX source, 2026-11-08 | paper's imaginaroid law is `x x* = 1`, upstream's and this file's `x* x = 1`; the header now says so |
 | `theories/SyntheticHomotopy/CayleyDicksonJoin.v` | matches | Coq-HoTT at `fd312335`, the cited names checked, 2026-11-08; Buchholtz and Rijke, Definition (imaginaroid H-space), LaTeX, 2026-11-08 | associativity a hypothesis as in the paper and noted in the ledger |
+| `theories/Hierarchy/ObjectClassifier.v` | differs, says so | the HoTT Book, first edition, Theorems 4.8.3 and 4.8.4, pp. 144–145, library PDF, rendered 2026-11-11 | 4.8.3 as `equiv_sigma_fibration`, its inverse direction; 4.8.4 stated for a family `P`, the case `f = pr₁`, as the header says |
+| `theories/Hierarchy/PointedTrunc.v` | wrong result or page | Buchholtz, van Doorn and Rijke, arXiv 1802.04315v1, Theorem 3, p. 9, rendered 2026-11-11 | cited "Theorem 4.2", upstream's comment's number, with no version; v1 numbers it Theorem 3, in section 4.1. Header, docstring and ledger note 319 now give it; the statement matches, `n` one lower allowed, as the docstring says |
+| `theories/Hierarchy/Projective.v` | overstated, reworded | the HoTT Book, first edition, Exercises 7.8 and 7.9, p. 256, rendered 2026-11-11 | `projective_cover_AC` is 7.9 at `n = oo` only (any type under `AC_(oo,-1)`), cited as 7.9; header, docstring and note 332 now say so; remainder Projective types (b) |
+| `theories/Hierarchy/Rigid.v` | differs, says so | Booij, Escardó, Lumsdaine and Shulman, arXiv 1701.05617v2, p. 10 (rigid types) and the proof of Theorem 13, p. 11, text 2026-11-11 | rigid by automorphisms, the paper's contractible `BAut` under univalence, named; `baut_prod_rigid_equiv` is the proof's first step, as cited |
+| `theories/Hierarchy/UniverseAutomorphisms.v` | overstated, reworded | the same, Theorems 11, 12 and 13, pp. 10–11, text 2026-11-11 | named the automorphism `equiv_swap_prod_rigid` as Theorem 13, whose conclusion the file does not state; now named as `equiv_swap_types_swaps` at `X * A` and `X * B`, and Theorem 12 under univalence; note 308 |
+| `theories/Hierarchy/UniverseAutomorphismsLEM.v` | overstated, reworded | the same, Lemma 14, Corollary 17, p. 12, Lemma 18, Theorem 20 and Corollary 21, p. 13, Corollary 22, p. 14, text 2026-11-11 | Corollary 17 assumes propositional extensionality and concludes double negation elimination; the file assumes univalence and concludes excluded middle; header and note 308 now say so; 18, 20 and 21 match; remainder Universes (b2) |

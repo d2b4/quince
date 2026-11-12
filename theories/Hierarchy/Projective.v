@@ -7,8 +7,10 @@
     [purely] gives (oo,-1)-projectivity [IsProjective] and
     (oo,-1)-choice [HasChoice], and [Tr n] gives [IsTrProjective n] and
     [HasTrChoice n]. Choice passes to sigma types, and [Unit] is
-    projective. Under AC_(oo,-1) (the HoTT Book's Exercise 7.8) every
-    type merely has a set as projective cover (Exercise 7.9), and the
+    projective. Under AC_(oo,-1) (the HoTT Book, first edition, Exercise
+    7.8, p. 256) every type merely has a set as projective cover: the
+    case [n = oo] of Exercise 7.9 (p. 256), which asks it for an
+    [n]-type under AC_(n,-1), not proved here for finite [n]; and the
     projective types are exactly the sets.
 
     Re-proved from Coq-HoTT (commit fd312335), module Projective; the
@@ -180,7 +182,7 @@ Section AC_oo_neg1.
   Context {AC : forall X : HSet, HasChoice X}.
 
   (** Under AC_(oo,-1) every type merely has a projective cover
-      (the HoTT Book's Exercise 7.9): a section of [tr : A -> Tr 0 A],
+      (the HoTT Book's Exercise 7.9 at [n = oo]): a section of [tr : A -> Tr 0 A],
       which exists by choice, is a surjection from a set onto [A]. *)
   Proposition projective_cover_AC `{Univalence} (A : Type)
     : merely (exists X:HSet, exists p : X -> A, IsSurjection p).

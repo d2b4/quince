@@ -49,6 +49,13 @@ UniMath at `5ed6c6b7` and Coq-HoTT at `fd312335`, section 7's modules (batch 40)
   isomorphism theorems. Sort: row (Normal subgroups, quotient groups, and the
   first, second and third isomorphism theorems (b)) added.
 
+The HoTT Book, first edition, section 11.2 (batch 109):
+
+- Theorem 11.2.4, p. 380: a Dedekind real is invertible exactly when it
+  is apart from `0`; section 9, Constructive algebra (b).
+- Theorem 11.2.14, p. 382: every archimedean ordered field admissible for
+  `Ω` is a subfield of the Dedekind reals; section 9, Constructive algebra.
+
 ## Files
 
 | File | Verdict | Read | Note |
@@ -91,3 +98,4 @@ UniMath at `5ed6c6b7` and Coq-HoTT at `fd312335`, section 7's modules (batch 40)
 | `theories/Algebra/RingHom.v` | matches | Coq-HoTT at `fd312335`, `Algebra.Rings.Ring`, the five names checked, 2026-11-08 | cites upstream declarations, no numbered result; `ringhom_sum_range` original |
 | `theories/Hierarchy/ConstructiveField.v` | differs, says so | Coq-HoTT at `fd312335`, the cited names checked, 2026-11-08 | ledger note 9 names the restated reciprocal |
 | `theories/Algebra/Idempotent.v` | differs, says so | Coq-HoTT at `fd312335`, the cited names checked, 2026-11-08 | note 106 names the classes and the hypothesis moved to each lemma |
+| `theories/Hierarchy/ConstructiveOrderedField.v` | overstated, reworded | the HoTT Book, first edition, Definition 11.2.7, p. 380, library PDF, rendered 2026-11-11 | cited 11.2.7 as the definition it re-proves; the class's fields are Coq-HoTT's, not the Book's (i) to (vi), and their agreement is not proved; header and note 13 now say so; remainder Constructive algebra (b) |

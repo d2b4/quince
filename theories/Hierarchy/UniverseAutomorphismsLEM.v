@@ -6,7 +6,11 @@
     A. B. Booij, M. H. Escardó, P. L. Lumsdaine and M. Shulman,
     "Parametricity, automorphisms of the universe, and excluded
     middle", arXiv:1701.05617v2, Section 3.2:
-    [lem_from_aut_type_unit_empty] is Corollary 17 (p. 12),
+    [lem_from_aut_type_unit_empty] is Corollary 17 (p. 12) under
+    [Univalence], with excluded middle for its conclusion: the paper
+    assumes propositional extensionality alone and concludes double
+    negation elimination, which gives excluded middle with function
+    extensionality (its Lemma 14);
     [equiv_hprop_idprod] Lemma 18 and
     [lem_from_aut_type_inhabited_empty] Theorem 20 (p. 13), [zero_beers]
     Corollary 21 (p. 13) and [lem_beers] the case [X = LEM] of
