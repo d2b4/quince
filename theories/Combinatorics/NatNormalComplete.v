@@ -16,7 +16,7 @@
     Original: the textbook argument that sorted lists of monomials are
     normal forms of commutative-semiring terms. Completeness for
     [Algebra/CRingNormal]'s ring normal forms, which also cancel, is
-    not proved here.
+    [Algebra/CRingNormalComplete]'s.
 
     Contents:
     1. Insertion sort by a total order
