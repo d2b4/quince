@@ -1791,7 +1791,7 @@ For (b2) this avoids step 5's continuity of `I`: fix `λ₀ ≥ 0` with
 tilted mean above `a`; for `b ∈ (a, m(λ₀)]` the intermediate value
 theorem on `[0, λ₀]` gives `λ_b ≤ λ₀`, so `2λ_b(b - a) ≤ 2λ₀(b - a)`
 is small for `b` near `a`. `integrable_exp_square` and
-`square_le_exp` (`t² ≤ 4(eᵗ + e⁻ᵗ)`) bound the moments that step 3's
+`square_le_exp` (`t² ≤ 4(eᵗ + e⁻ᵗ)`, now in `Analysis/ExpBounds`) bound the moments that step 3's
 continuity needs.
 
 **Landed (b2), 2026-11-04.** `Statistics/TiltedMean` defines

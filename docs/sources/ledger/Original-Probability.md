@@ -111,7 +111,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Learning/VcDimension.v` | original over `Combinatorics/Shattering` [72] |
 | `theories/Learning/SauerPolynomial.v` | original over `Learning/VcDimension`, `Combinatorics/Binomial` and `Analysis/Exp` [72] |
 | `theories/Learning/SignAverage.v` | original over `Probability/Expectation` and `Analysis/HoeffdingBound` [73] |
-| `theories/Learning/SignMassart.v` | original over `Learning/SignAverage` and `Analysis/FiniteMax` [73] |
+| `theories/Learning/SignMassart.v` | original over `Learning/SignAverage`, `Analysis/FiniteMax` and `Analysis/ExpBounds` [73] |
 | `theories/Learning/Symmetrisation.v` | original over `Probability/SampleBlock` and `Learning/FiniteAgnostic` [75] |
 | `theories/Learning/SymmetrisationBlock.v` | original over `Learning/Symmetrisation` and `Probability/SampleBlock` [75] |
 | `theories/Learning/SymmetrisationGhost.v` | original over `Learning/SymmetrisationBlock` [75] |
@@ -279,9 +279,9 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Learning/ETCEntry.v` | original over `Learning/ETCStack`, `Learning/UCBEntry`, `Measure/MeasurableSelect` and `Probability/IndependentSelection`; the event that ETC reads an entry is independent of it [219] |
 | `theories/Learning/ETCDecomposition.v` | original over `Learning/ETCEntry`, `Learning/StackRegret`, `Probability/IndependentProduct` and `Probability/IndependentReindex`; Lemma 4.5 for ETC, and Theorem 6.1 for the regret [220] |
 | `theories/Statistics/CramerUpper.v` | original over `Probability/SubGaussian` and `Probability/IndependentBlock`; Cramér's upper bound on the real line, for one `λ ≥ 0` and at the rate `I(a)`, real here [221] |
-| `theories/Statistics/CramerTilt.v` | original over `Statistics/CramerUpper` and `Analysis/ExpPolyDecay`; products over `i < n` with one marked index, and the tilted second moment about `b` and its integrability [222] |
+| `theories/Statistics/CramerTilt.v` | original over `Statistics/CramerUpper` and `Analysis/ExpBounds`; products over `i < n` with one marked index, and the tilted second moment about `b` and its integrability [222] |
 | `theories/Statistics/CramerLower.v` | original over `Statistics/CramerTilt`, `Probability/IndependentBlock` and `Probability/VarianceSum`; Cramér's lower bound for `n` terms at one tilt, through Chebyshev on a window [222] |
-| `theories/Statistics/TiltedMean.v` | original over `Statistics/CramerTilt`, `Analysis/IntermediateValue` and `Analysis/Reciprocal`; the tilted mean, its continuity through local Lipschitz bounds, and the tilts that reach a value [223] |
+| `theories/Statistics/TiltedMean.v` | original over `Statistics/CramerTilt`, `Analysis/ExpBounds`, `Analysis/IntermediateValue` and `Analysis/Reciprocal`; the tilted mean, its continuity through local Lipschitz bounds, and the tilts that reach a value [223] |
 | `theories/Statistics/CramerRate.v` | original over `Statistics/TiltedMean` and `Statistics/CramerLower`; Cramér's lower bound `e^{-n(I(a)+ε)} ≤ P(Sₙ ≥ na)` for large `n`, `a` below the top of the support [223] |
 | `theories/Probability/DistributionQuantile.v` | original over `Probability/DistributionFunction`, `Measure/MeasureContinuity` and `Reals/Completeness`; the left limit `F(t-) = Q(-∞, t)` and quantiles with `F(s-) ≤ u ≤ F(s)` [224] |
 | `theories/Statistics/EmpiricalCDF.v` | original over `Probability/Etemadi` and `DistributionQuantile`; the empirical distribution function and its strong law at one point, from either side [225] |

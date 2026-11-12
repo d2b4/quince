@@ -3,7 +3,8 @@
     off one marked index, the factors [pick] that put [y - b] at a marked
     index, and the tilted second moment [V = E[e^{λg}(g - b)²] / M(λ)]
     about [b], integrable when every exponential moment is finite,
-    through [t² ≤ 4(eᵗ + e⁻ᵗ)]. [CramerLower] uses them to compute
+    through [t² ≤ 4(eᵗ + e⁻ᵗ)]
+    (Analysis/ExpBounds' [square_le_exp]). [CramerLower] uses them to compute
     [E[e^{λSₙ}(Sₙ - nb)²]].
 
     Original, following Poisat, *Introduction to Large Deviations*
@@ -23,7 +24,7 @@ From HoTT Require Import Basics Types ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations RangeSum.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
 From Quince.Numbers Require Import Linarith.
-From Quince.Analysis Require Import Exp InfiniteProduct ExpPolyDecay.
+From Quince.Analysis Require Import Exp ExpBounds InfiniteProduct.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel MeasurableReal Integrable.
 From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation MarkovIntegral.
 From Quince.Statistics Require Import CramerUpper.
@@ -106,25 +107,7 @@ Proof.
     destruct p. destruct (lt_irrefl _ l).
 Qed.
 
-(** [t² ≤ 4 (eᵗ + e⁻ᵗ)], from [(y/2)² ≤ e^y] for [y ≥ 0]. *)
 (** * 2. The tilted second moment and its integrability *)
-
-Lemma square_le_exp (t : R) : t * t ≤ 4 * (exp t + exp (- t)).
-Proof.
-  assert (k : forall y, 0 ≤ y -> y * y ≤ 4 * exp y).
-  { intros y hy. pose proof (exp_ge_pow y 1 hy) as e. cbn in e.
-    assert (q2 : y / (1 + (1 + 0)) * (y / (1 + (1 + 0)) * 1) = / 4 * (y * y)).
-    { field_paths. split; apply Rlt_Req_neq'; [apply Rmult_lt_0_compat; exact Rlt_0_2 | exact Rlt_0_2]. }
-    rewrite q2 in e. pose proof (Rmult_le_compat_l 4 _ _ ltac:(linarith) e) as e2.
-    assert (q3 : 4 * (/ 4 * (y * y)) = y * y).
-    { field_paths. apply Rlt_Req_neq'. apply Rmult_lt_0_compat; exact Rlt_0_2. }
-    rewrite q3 in e2. exact e2. }
-  pose proof (exp_pos t). pose proof (exp_pos (- t)).
-  destruct (Rle_lt_dec 0 t) as [ht | ht].
-  - pose proof (k t ht). linarith.
-  - assert (ht' : 0 ≤ - t) by linarith. pose proof (k (- t) ht') as kk.
-    assert (q : - t * - t = t * t) by ring_paths. rewrite q in kk. linarith.
-Qed.
 
 (** [y - b] at the indices [j] and [k], [1] elsewhere: the factors whose
     product over [i < n] is [(y_j - b)(y_k - b)]. *)

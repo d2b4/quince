@@ -17,9 +17,7 @@
     value, and divides by [m]; [max] here is [FiniteMax.fmax], a maximum with [0], which is
     harmless for absolute values.
 
-    Contents:
-    1. The exponential of an absolute value
-    2. Massart's inequality
+    [e^{λ|x|} ≤ e^{λx} + e^{-λx}] is Analysis/ExpBounds' [exp_abs_le].
 
     Layer: Learning.
 
@@ -30,28 +28,13 @@ From Quince.Hierarchy Require Import FinSets Operations Notations.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs
   Archimedean.
 From Quince.Numbers Require Import Linarith.
-From Quince.Analysis Require Import Exp Ln Sqrt FiniteMax.
+From Quince.Analysis Require Import Exp ExpBounds Ln Sqrt FiniteMax.
 From Quince.Combinatorics Require Import FiniteTypes FiniteClosure FiniteSum
   FiniteSumRing ListSum.
 From Quince.Probability Require Import FiniteSpace Expectation.
 From Quince.Learning Require Import SignAverage.
 
 Local Open Scope hierarchy_scope.
-
-(** * 1. The exponential of an absolute value *)
-
-(** [e^{λ|x|} ≤ e^{λx} + e^{-λx}] for [λ ≥ 0]. *)
-Lemma exp_abs_le (lam x : R) (hl : 0 ≤ lam)
-  : exp (lam * Rabs x) ≤ exp (lam * x) + exp (- (lam * x)).
-Proof.
-  destruct (Rle_lt_dec 0 x) as [hx | hx].
-  - rewrite (Rabs_right _ hx). pose proof (exp_pos (- (lam * x))). linarith.
-  - rewrite (Rabs_left1 _ (Rlt_le_incl _ _ hx)).
-    assert (e : lam * - x = - (lam * x)) by ring_paths. rewrite e.
-    pose proof (exp_pos (lam * x)). linarith.
-Qed.
-
-(** * 2. Massart's inequality *)
 
 Section Massart.
 

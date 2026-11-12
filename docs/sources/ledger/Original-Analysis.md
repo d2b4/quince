@@ -72,6 +72,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Analysis/Gaussian.v` | original; outline from K. Conrad, "The Gaussian integral" (the bounds and limit giving `gaussian_integral`) |
 | `theories/Analysis/IntegralPiecewise.v` | original (functions agreeing on an open interval have the same integral over its closure) |
 | `theories/Analysis/ExpPolyDecay.v` | original (polynomials times exponential decay vanish at infinity) |
+| `theories/Analysis/ExpBounds.v` | original over `Analysis/Exp` and `ExpPolyDecay` (inequalities of `exp`: the exponential of an absolute value, `t² ≤ 4(eᵗ + e⁻ᵗ)`, the increment bounds and the lower bounds on `h e^{λh}`; moved from `Statistics/TiltedMean`, `Statistics/CramerTilt` and `Learning/SignMassart` by known defect S22-5, 2026-11-11) |
 | `theories/Analysis/ImproperPiecewise.v` | original (improper integrals of functions that vanish, are shifted, agree, or have a primitive) |
 | `theories/Analysis/ImproperAlgebra.v` | original (the whole-line counterparts of `Analysis/Improper`'s lemmas) |
 | `theories/Analysis/ImproperSubstitution.v` | original [22] |

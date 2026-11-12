@@ -100,20 +100,6 @@ reading lists of sections 22–32, with proof ideas, are under
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-S22-5, found by the review of section 22 (2026-11-07): seven
-inequalities of the real exponential with no measure in them
-(`exp_minus_one_bound`, `exp_two_abs_le`, `exp_scaled_minus_one`,
-`exp_shift_bound`, `mul_exp_shift_bound`, `mul_exp_ge_neg_inv`,
-`mul_exp_ge_tail`) are section 1 of `Statistics/TiltedMean`, which has
-391 lines against the 250-line guideline, and `square_le_exp` (`t² ≤
-4 (e^t + e^{-t})`) is in `Statistics/CramerTilt`, beside
-`Analysis/Exp`'s `abs_le_exp_plus_exp_neg`. Users: `TiltedMean` alone,
-and `TiltedMean` and `CramerTilt` for `square_le_exp`. A later file
-needing an increment bound on `exp` would have to load Cramér's theorem.
-Fix, one batch: move the eight lemmas to a new `Analysis/ExpBounds`
-(importing `Exp` and the `Reals` files they use) and import it in
-`TiltedMean` and `CramerTilt`; statements unchanged.
-
 S22-6, found by the review of section 22 (2026-11-07): the algebra of
 finite products `prod_range_mult`, `prod_range_all_one`,
 `prod_range_pick`, `prod_range_off`, `prod_range_swap` and

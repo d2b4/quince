@@ -407,8 +407,9 @@ so because `Algebra/Sign` declares `sign`, the sign of a permutation),
 not `/ pow 2 m`), `sign_space`, `expect_sign_succ`, `cosh_le_exp`
 (needs `ExcludedMiddle`, through `hoeffding_real`), `sign_mgf`,
 `exp_expect_le` and `expect_fsum`. `Learning/SignMassart` has
-`exp_abs_le`, `massart_abs_lam`, `massart_abs` (Lemma 26.8 for the
-vectors `± a_i`, `r ≥ 0`, with `ln (2N)`) and `sign_max_abs` as below.
+`massart_abs_lam`, `massart_abs` (Lemma 26.8 for the
+vectors `± a_i`, `r ≥ 0`, with `ln (2N)`) and `sign_max_abs` as below; its
+`exp_abs_le` moved to `Analysis/ExpBounds` (S22-5, 2026-11-11).
 (b2) and (b3) remain; the shapes below say `sign`, read `rsign`.
 
 **Landed (b2a), 2026-10-31.** Step 3 of the route below:
