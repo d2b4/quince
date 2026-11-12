@@ -35,9 +35,9 @@ From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Archimedean.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences.
-From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel.
+From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel AlmostEverywhere.
 From Quince.Probability Require Import ProbabilityMeasure RandomVariable Independence
-  DistributionFunction DistributionQuantile NullEvents.
+  DistributionFunction DistributionQuantile NullEvents LebesgueExpectation.
 From Quince.Statistics Require Import EmpiricalCDF.
 
 Local Open Scope hierarchy_scope.
@@ -149,10 +149,9 @@ Section GlivenkoCantelli.
 
   (** Off a null event, [sup_t |Fₙ(t) - F(t)| → 0]. *)
   Theorem glivenko_cantelli
-    : {N : X -> HProp & prod (prod (is_measurable N) (P N = 0))
-        (forall x, ~ N x -> forall eps, 0 < eps
+    : ae (pmeasure P) (fun x => forall eps, 0 < eps
          -> merely {M : nat & forall n, (M <= n)%nat
-              -> forall t, Rabs (ecdf f n t x - F t) ≤ eps})}.
+              -> forall t, Rabs (ecdf f n t x - F t) ≤ eps}).
   Proof.
     pose proof (hm 0%nat) as m0.
     pose (Q := law P (f 0%nat)).
@@ -160,26 +159,26 @@ Section GlivenkoCantelli.
     pose (q := fun m j => (quantile_total Q (INR j * / INR (S m))).1).
     pose (cA := fun m j => ecdf_point P f hm hind hlaw (q m j)).
     pose (cB := fun m j => ecdf_left_point P f hm hind hlaw (q m j)).
-    pose (U := fun m j => join (cA m j).1 (cB m j).1).
+    pose (U := fun m j => join (ae_null (cA m j)) (ae_null (cB m j))).
     assert (mU : forall m j, is_measurable (U m j)).
-    { intros m j. exact (measurable_join _ _ (fst (fst (cA m j).2)) (fst (fst (cB m j).2))). }
+    { intros m j. exact (measurable_join _ _ (ae_measurable (cA m j)) (ae_measurable (cB m j))). }
     assert (mU' : forall m, is_measurable (sup (U m))).
     { intro m. exact (measurable_sup _ (mU m)). }
-    exists (sup (fun m => sup (U m))). refine ((measurable_sup _ mU', _), _).
+    refine (ae_pmeasure_intro P _ (sup (fun m => sup (U m))) (measurable_sup _ mU') _ _).
     { refine (null_sup P _ mU' _). intro m. refine (null_sup P _ (mU m) _). intro j.
-      exact (null_join P _ _ (fst (fst (cA m j).2)) (fst (fst (cB m j).2))
-               (snd (fst (cA m j).2)) (snd (fst (cB m j).2))). }
+      exact (null_join P _ _ (ae_measurable (cA m j)) (ae_measurable (cB m j))
+               (ae_pmeasure_null P _ (cA m j)) (ae_pmeasure_null P _ (cB m j))). }
     intros x nx eps he.
     assert (he2 : 0 < eps / 2) by (apply Rmult_lt_0_compat; [exact he | exact (Rinv_pos _ Rlt_0_2)]).
     assert (h2 : eps / 2 + eps / 2 = eps) by (field_paths; exact (Rlt_Req_neq' _ Rlt_0_2)).
     pose proof (archimedes_inv _ he2) as am. strip_truncations. destruct am as [m am].
-    assert (nA : forall j, ~ (cA m j).1 x) by (intros j a; exact (nx (tr (m; tr (j; tr (inl a)))))).
-    assert (nB : forall j, ~ (cB m j).1 x) by (intros j b; exact (nx (tr (m; tr (j; tr (inr b)))))).
+    assert (nA : forall j, ~ ae_null (cA m j) x) by (intros j a; exact (nx (tr (m; tr (j; tr (inl a)))))).
+    assert (nB : forall j, ~ ae_null (cB m j) x) by (intros j b; exact (nx (tr (m; tr (j; tr (inr b)))))).
     pose proof (cv_common_index (fun j n => ecdf f n (q m j) x) (fun j => F (q m j)) (S m)
-                  (fun j _ => snd (cA m j).2 x (nA j)) _ he2) as c1.
+                  (fun j _ => ae_holds (cA m j) x (nA j)) _ he2) as c1.
     pose proof (cv_common_index (fun j n => ecdf_left f n (q m j) x)
                   (fun j => left_distribution Q (q m j)) (S m)
-                  (fun j _ => snd (cB m j).2 x (nB j)) _ he2) as c2.
+                  (fun j _ => ae_holds (cB m j) x (nB j)) _ he2) as c2.
     strip_truncations. destruct c1 as [M1 c1], c2 as [M2 c2].
     apply tr. exists (M1 + M2)%nat. intros n hn t.
     pose proof (leq_trans (leq_add_r M1 M2) hn) as n1.

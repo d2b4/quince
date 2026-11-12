@@ -126,11 +126,11 @@ Section Consistency.
     destruct j as [th [m [c [cp neg]]]]. unfold wald_trunc; cbn.
     pose proof (@integrable_measurable _ _ _ _ mu (p th0) _) as m0.
     pose proof (truncated_sup_integrable mu dTh p th0 hpos th (psi th) (hsup th) c F hF m) as gi.
-    destruct (sample_average_cv mu (p th0) (fun x => Rlt_le_incl _ _ (hpos th0 x)) P Y hind
-                hident hlaw (fun x => Rmax (ln c) (psi th m x))) as [N [[mN pN] cv]].
-    refine (ae_pmeasure_intro P _ N mN pN _). intros w nw.
+    refine (ae_mono _ _ _ _ (sample_average_cv mu (p th0) (fun x => Rlt_le_incl _ _ (hpos th0 x))
+                              P Y hind hident hlaw (fun x => Rmax (ln c) (psi th m x)))).
+    intros w cv.
     assert (ng : 0 < - integral mu (fun x => Rmax (ln c) (psi th m x) * p th0 x)) by linarith.
-    pose proof (cv w nw _ ng) as k. strip_truncations.
+    pose proof (cv _ ng) as k. strip_truncations.
     destruct k as [M hM]. apply tr. exists M. intros n hn.
     pose proof (Rdist_lt_bounds _ _ _ (hM n hn)) as [_ u].
     pose proof (INR_S_pos n) as ip.
@@ -204,9 +204,8 @@ Section Consistency.
   Theorem wald_consistency `{HasTrChoice 0 nat}
     (cTh : @IsCompact Th (open_metric dTh) ⊤)
     (that : nat -> Om -> Th) (hmle : forall n, IsMLE n (that n))
-    : merely {N : Om -> HProp & prod (prod (is_measurable N) (P N = 0))
-        (forall w, ~ N w -> forall eps, 0 < eps
-           -> merely {M : nat & forall n, (M <= n)%nat -> dTh th0 (that n w) < eps})}.
+    : merely (ae (pmeasure P) (fun w => forall eps, 0 < eps
+           -> merely {M : nat & forall n, (M <= n)%nat -> dTh th0 (that n w) < eps})).
   Proof.
     pose (B := fun r : nat => ae (pmeasure P) (fun w => merely {M : nat & forall n, (M <= n)%nat
                  -> forall th, / INR (S r) ≤ dTh th0 th -> log_lik n th w < log_lik n th0 w})).
@@ -214,9 +213,10 @@ Section Consistency.
     assert (each : forall r, merely (B r))
       by (intro r; exact (wald_separation cTh _ (Rinv_pos _ (INR_S_pos r)))).
     refine (Trunc_rec (fun u : forall r, B r => _) (hasochoice B hB each)).
-    apply tr. exists (sup (fun r => ae_null (u r))).
-    refine ((measurable_sup _ (fun r => ae_measurable (u r)),
-             null_sup P _ (fun r => ae_measurable (u r)) (fun r => ae_pmeasure_null P _ (u r))), _).
+    apply tr. refine (ae_pmeasure_intro P _ (sup (fun r => ae_null (u r)))
+                        (measurable_sup _ (fun r => ae_measurable (u r)))
+                        (null_sup P _ (fun r => ae_measurable (u r))
+                                  (fun r => ae_pmeasure_null P _ (u r))) _).
     intros w nw eps he.
     pose proof (Rinv_INR_lt eps he) as k. strip_truncations. destruct k as [r hr].
     pose proof (ae_holds (u r) w (fun z => nw (tr (r; z)))) as k. strip_truncations.

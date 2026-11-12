@@ -49,11 +49,11 @@ From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsT
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences LimitAlgebra LimitOrder Derivatives Sqrt.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal Measure Integrable
-  MeasurableReal MeasurableInverse FiniteMeasure MeasureMonotone Pushforward ChangeOfVariables WithDensity.
+  MeasurableReal MeasurableInverse FiniteMeasure MeasureMonotone Pushforward ChangeOfVariables WithDensity AlmostEverywhere.
 From Quince.Probability Require Import ProbabilityMeasure RandomVariable LebesgueExpectation
   WeakConvergence Independence
   IndependentSample NormalDensity DensityMeasure CentralLimitWeak ConvergenceInProbability SlutskyLaw
-  ProbabilityAlgebra.
+  ProbabilityAlgebra NullEvents.
 From Quince.Statistics Require Import FisherInformation WaldSample ScoreNormal MLELocal.
 
 Local Open Scope hierarchy_scope.
@@ -144,22 +144,22 @@ Section MLENormal.
     pose proof (fun x => Rlt_le_incl _ _ (regular_pos mu th0 x)) as hq.
     pose proof (pairwise_of_independent_seq P Y hind) as hpw.
     assert (cA : converges_in_probability P (fun n w => - D n w * / (c n * c n)) (fun _ => 1)).
-    { destruct (sample_average_cv mu (p th0) hq P Y hpw hident hlaw (l2 th0)) as [N [[mN pN] cv]].
+    { pose proof (sample_average_cv mu (p th0) hq P Y hpw hident hlaw (l2 th0)) as cv.
       assert (mA : forall n, IsMeasurableMap (fun w => - D n w * / (c n * c n)))
         by (intro n; exact (measurable_real_mult (fun w => - D n w) (fun _ => / (c n * c n)))).
-      refine (converges_in_probability_of_as P _ (fun _ => 1) N mN pN _). intros w nw.
-      pose proof (CV_mult _ _ _ _ (cv w nw) (Un_cv_const (- / I))) as k. cbv beta in k.
+      refine (converges_in_probability_of_as P _ (fun _ => 1) (ae_mono _ _ _ _ cv)). intros w cw.
+      pose proof (CV_mult _ _ _ _ cw (Un_cv_const (- / I))) as k. cbv beta in k.
       change (Un_cv (fun n => D n w * / INR (S n) * - / I) (model_expect mu p th0 (l2 th0) * - / I)) in k.
       rewrite hinfo in k.
       assert (e : - I * - / I = I / I) by ring_paths. rewrite (Rinv_l I Inz) in e. rewrite e in k.
       refine (Un_cv_ext _ _ _ _ k). intro n. rewrite icc. ring_paths. }
     assert (cR : converges_in_probability P (fun n w => Rs n w * / (c n * c n))
                    (fun _ => integral mu (fun x => M x * p th0 x) * / I)).
-    { destruct (sample_average_cv mu (p th0) hq P Y hpw hident hlaw M) as [N [[mN pN] cv]].
+    { pose proof (sample_average_cv mu (p th0) hq P Y hpw hident hlaw M) as cv.
       assert (mB : forall n, IsMeasurableMap (fun w => Rs n w * / (c n * c n)))
         by (intro n; exact (measurable_real_mult (Rs n) (fun _ => / (c n * c n)))).
-      refine (converges_in_probability_of_as P _ _ N mN pN _). intros w nw.
-      pose proof (CV_mult _ _ _ _ (cv w nw) (Un_cv_const (/ I))) as k. cbv beta in k.
+      refine (converges_in_probability_of_as P _ _ (ae_mono _ _ _ _ cv)). intros w cw.
+      pose proof (CV_mult _ _ _ _ cw (Un_cv_const (/ I))) as k. cbv beta in k.
       refine (Un_cv_ext _ _ _ _ k). intro n. rewrite icc. unfold Rs. ring_paths. }
     (* The factor tends to [1]. *)
     assert (hh : converges_in_probability P h (fun _ => 1)).

@@ -119,18 +119,16 @@ Section Sample.
       to [∫ g q dμ]. *)
   Theorem sample_average_cv (g : X -> R) `{!IsMeasurableMap g}
     `{!IsIntegrable mu (fun x => g x * q x)}
-    : {N : Om -> HProp & prod (prod (is_measurable N) (P N = 0))
-        (forall w, ~ N w -> Un_cv (fun n => sum_range (fun k => g (Y k w)) (S n) * / INR (S n))
-                                 (integral mu (fun x => g x * q x)))}.
+    : ae (pmeasure P) (fun w => Un_cv (fun n => sum_range (fun k => g (Y k w)) (S n) * / INR (S n))
+                                 (integral mu (fun x => g x * q x))).
   Proof.
     pose proof (sample_integrable g) as gi. pose proof (_ : IsMeasurableMap g) as mg.
     assert (hi : forall i j, i <> j -> IndependentRV P (fun w => g (Y i w)) (fun w => g (Y j w))).
     { intros i j ne A B mA mB. exact (hind i j ne _ _ (mg A mA) (mg B mB)). }
     assert (hl : forall k, law P (fun w => g (Y k w)) = law P (fun w => g (Y O w))).
     { intro k. exact (ap (fun Q => fun U => Q (preimage g U)) (hident k)). }
-    destruct (etemadi P (fun k w => g (Y k w)) _ hi hl) as [N [[mN pN] cv]].
-    exists N. refine ((mN, pN), _). intros w nw.
-    rewrite <- (sample_expectation g). exact (cv w nw).
+    refine (ae_mono _ _ _ _ (etemadi P (fun k w => g (Y k w)) _ hi hl)). intros w cv.
+    rewrite <- (sample_expectation g). exact cv.
   Qed.
 
 End Sample.

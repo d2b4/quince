@@ -24,7 +24,7 @@ From Quince.Reals Require Import Axioms Ring Order Inequalities Abs MinMax Parts
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences LimitAlgebra.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel Measure MeasurableReal
-  Integrable.
+  Integrable AlmostEverywhere.
 From Quince.Probability Require Import ProbabilityMeasure RandomVariable Independence
   IndependentSimple LebesgueExpectation NullEvents EtemadiNonneg.
 
@@ -62,9 +62,8 @@ Section Etemadi.
     (pa : forall y, Rabs (p y) ≤ Rabs y)
     (hind : forall i j, i <> j -> IndependentRV P (f i) (f j))
     (hlaw : forall k, law P (f k) = law P (f 0)) `{!IsIntegrable (pmeasure P) (f 0%nat)}
-    : {N : X -> HProp & prod (prod (is_measurable N) (P N = 0))
-        (forall x, ~ N x -> Un_cv (fun n => sum_range (fun k => p (f k x)) (S n) * / INR (S n))
-                                  (expectation P (fun x => p (f 0%nat x))))}.
+    : ae (pmeasure P) (fun x => Un_cv (fun n => sum_range (fun k => p (f k x)) (S n) * / INR (S n))
+                                  (expectation P (fun x => p (f 0%nat x)))).
   Proof.
     set (g := fun k x => p (f k x)).
     pose proof (fun k => @measurable_compose _ _ _ _ _ _ (f k) p (hm k) _) as mg.
@@ -81,14 +80,17 @@ Section Etemadi.
       [(f₀ + ... + fₙ) / (n + 1)] converge to [E f₀]. *)
   Theorem etemadi (hind : forall i j, i <> j -> IndependentRV P (f i) (f j))
     (hlaw : forall k, law P (f k) = law P (f 0)) `{!IsIntegrable (pmeasure P) (f 0%nat)}
-    : {N : X -> HProp & prod (prod (is_measurable N) (P N = 0))
-        (forall x, ~ N x -> Un_cv (fun n => sum_range (fun k => f k x) (S n) * / INR (S n))
-                                  (expectation P (f 0%nat)))}.
+    : ae (pmeasure P) (fun x => Un_cv (fun n => sum_range (fun k => f k x) (S n) * / INR (S n))
+                                  (expectation P (f 0%nat))).
   Proof.
-    destruct (part_law pos_part pos_part_nonneg pos_part_abs hind hlaw) as [Ng [[mNg pNg] cg]].
-    destruct (part_law neg_part (fun y => pos_part_nonneg (- y)) neg_part_abs hind hlaw)
-      as [Nh [[mNh pNh] ch]].
-    exists (Ng ⊔ Nh). refine ((measurable_join _ _ mNg mNh, null_join P _ _ mNg mNh pNg pNh), _).
+    pose proof (part_law pos_part pos_part_nonneg pos_part_abs hind hlaw) as aNg.
+    pose proof (ae_measurable aNg) as mNg. pose proof (ae_pmeasure_null P _ aNg) as pNg.
+    pose proof (ae_holds aNg) as cg. set (Ng := ae_null aNg) in *.
+    pose proof (part_law neg_part (fun y => pos_part_nonneg (- y)) neg_part_abs hind hlaw) as aNh.
+    pose proof (ae_measurable aNh) as mNh. pose proof (ae_pmeasure_null P _ aNh) as pNh.
+    pose proof (ae_holds aNh) as ch. set (Nh := ae_null aNh) in *.
+    refine (ae_pmeasure_intro P _ (Ng ⊔ Nh) (measurable_join _ _ mNg mNh)
+              (null_join P _ _ mNg mNh pNg pNh) _).
     intros x nx.
     pose proof (CV_minus _ _ _ _ (cg x (fun a => nx (tr (inl a)))) (ch x (fun a => nx (tr (inr a)))))
       as cv.

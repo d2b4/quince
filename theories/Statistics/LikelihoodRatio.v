@@ -83,14 +83,14 @@ Section LikelihoodRatio.
     change (IsMeasurableMap g) in mg.
     pose proof (integrable_truncated mu (p th) (p th0) (hpos th) (hpos th0) c hc) as ig.
     change (IsIntegrable mu (fun x => g x * p th0 x)) in ig.
-    destruct (sample_average_cv mu (p th0) (fun x => Rlt_le_incl _ _ (hpos th0 x)) P Y hind
-                hident hlaw g) as [N [[mN pN] cv]].
-    refine (ae_pmeasure_intro P _ N mN pN _). intros w nw eps pe.
+    refine (ae_mono _ _ _ _ (sample_average_cv mu (p th0) (fun x => Rlt_le_incl _ _ (hpos th0 x))
+                              P Y hind hident hlaw g)).
+    intros w cv eps pe.
     set (m := integral mu (fun x => g x * p th0 x)) in *.
     assert (hm : m < 0) by exact neg.
     set (h := - m / 2). assert (hh : 0 < h) by (apply Rhalf_pos; linarith).
     assert (hn0 : h <> 0) by (intro e; rewrite e in hh; exact (Rlt_irrefl _ hh)).
-    pose proof (cv w nw _ hh) as a. pose proof (archimedes (/ eps / h)) as b.
+    pose proof (cv _ hh) as a. pose proof (archimedes (/ eps / h)) as b.
     strip_truncations. destruct a as [M1 h1], b as [M2 h2].
     apply tr. exists (M1 + M2)%nat. intros n hn.
     (* The sample mean of [g] is below [m / 2 = -h]. *)

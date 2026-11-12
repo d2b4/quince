@@ -31,9 +31,9 @@ From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences Series LimitAlgebra AbsoluteSeries InverseSquares
   SquareSums.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal Measure
-  FiniteMeasure MeasureMonotone MeasurableReal Integrable IntegralLinear.
+  FiniteMeasure MeasureMonotone MeasurableReal Integrable IntegralLinear AlmostEverywhere.
 From Quince.Probability Require Import ProbabilityMeasure Independence
-  LebesgueExpectation MarkovIntegral VarianceSum BorelCantelli UnionBound StrongLawBounds.
+  LebesgueExpectation MarkovIntegral VarianceSum BorelCantelli UnionBound StrongLawBounds NullEvents.
 
 Local Open Scope hierarchy_scope.
 
@@ -186,10 +186,10 @@ Section StrongLaw.
   Qed.
 
   Corollary strong_law_almost_surely (B : R) (hB : forall k, variance P (f k) ≤ B)
-    : {N : X -> HProp & prod (prod (is_measurable N) (P N = 0))
-        (forall x, ~ N x -> Un_cv (fun n => partial P f (S n) x * / INR (S n)) 0)}.
+    : ae (pmeasure P) (fun x => Un_cv (fun n => partial P f (S n) x * / INR (S n)) 0).
   Proof.
-    exact (exceptional; ((measurable_exceptional, exceptional_null B hB), strong_law B hB)).
+    exact (ae_pmeasure_intro P _ exceptional measurable_exceptional (exceptional_null B hB)
+             (strong_law B hB)).
   Qed.
 
 End StrongLaw.

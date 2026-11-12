@@ -34,9 +34,9 @@ From Quince.Hierarchy Require Import Operations Notations Subsets RangeSum.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences.
-From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel IndicatorReal.
+From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel IndicatorReal AlmostEverywhere.
 From Quince.Probability Require Import ProbabilityMeasure RandomVariable Independence
-  LebesgueExpectation DistributionFunction DistributionQuantile Etemadi.
+  LebesgueExpectation DistributionFunction DistributionQuantile Etemadi NullEvents.
 
 Local Open Scope hierarchy_scope.
 
@@ -72,8 +72,7 @@ Section Sample.
   (** Off a null event, the share of the sample in [B] converges to
       [P(f 0 ∈ B)]. *)
   Theorem sample_freq_cv (B : R -> HProp) (mB : measurable_R B)
-    : {N : X -> HProp & prod (prod (is_measurable N) (P N = 0))
-        (forall x, ~ N x -> Un_cv (fun n => sample_freq B f n x) (law P (f 0%nat) B))}.
+    : ae (pmeasure P) (fun x => Un_cv (fun n => sample_freq B f n x) (law P (f 0%nat) B)).
   Proof.
     pose proof (measurable_rind B mB) as mg.
     assert (hi : forall i j, i <> j
@@ -83,23 +82,18 @@ Section Sample.
     { intro k. exact (ap (fun Q => fun U => Q (preimage (rind B) U)) (hlaw k)). }
     pose proof (measurable_preimage (f := f 0%nat) B mB) as m0.
     pose proof (integrable_prind P _ m0) as i0.
-    destruct (etemadi P (fun k x => rind B (f k x)) _ hi hl) as [N [[mN pN] cv]].
-    exists N. refine ((mN, pN), _). intros x nx.
-    exact (transport (Un_cv _) (expectation_rind P _ m0) (cv x nx)).
+    refine (ae_mono _ _ _ _ (etemadi P (fun k x => rind B (f k x)) _ hi hl)). intros x cv.
+    exact (transport (Un_cv _) (expectation_rind P _ m0) cv).
   Qed.
 
   (** [Fₙ(t) → F(t)] almost surely. *)
   Corollary ecdf_point (t : R)
-    : {N : X -> HProp & prod (prod (is_measurable N) (P N = 0))
-        (forall x, ~ N x
-         -> Un_cv (fun n => ecdf f n t x) (distribution_function (law P (f 0%nat)) t))}.
+    : ae (pmeasure P) (fun x => Un_cv (fun n => ecdf f n t x) (distribution_function (law P (f 0%nat)) t)).
   Proof. exact (sample_freq_cv (ray_le t) (borel_ray_le t)). Qed.
 
   (** [Fₙ(t-) → F(t-)] almost surely. *)
   Corollary ecdf_left_point (t : R)
-    : {N : X -> HProp & prod (prod (is_measurable N) (P N = 0))
-        (forall x, ~ N x
-         -> Un_cv (fun n => ecdf_left f n t x) (left_distribution (law P (f 0%nat)) t))}.
+    : ae (pmeasure P) (fun x => Un_cv (fun n => ecdf_left f n t x) (left_distribution (law P (f 0%nat)) t)).
   Proof. exact (sample_freq_cv (ray_lt t) (borel_ray_lt t)). Qed.
 
 End Sample.

@@ -32,7 +32,7 @@ From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences LimitAlgebra LimitOrder SquareSums Cesaro
   GeometricIndices GeometricInterpolation.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal Measure
-  FiniteMeasure MeasureMonotone MeasurableReal Integrable.
+  FiniteMeasure MeasureMonotone MeasurableReal Integrable AlmostEverywhere.
 From Quince.Probability Require Import ProbabilityMeasure RandomVariable Independence
   LebesgueExpectation MarkovIntegral VarianceSum BorelCantelli UnionBound NullEvents Truncation
   EtemadiBounds.
@@ -179,11 +179,11 @@ Section EtemadiNonneg.
 
   Theorem etemadi_nonneg (hind : forall i j, i <> j -> IndependentRV P (f i) (f j))
     (hlaw : forall k, law P (f k) = law P (f 0)) `{!IsIntegrable (pmeasure P) (f 0%nat)}
-    : {N : X -> HProp & prod (prod (is_measurable N) (P N = 0))
-        (forall x, ~ N x -> Un_cv (fun n => sum_range (fun k => f k x) (S n) * / INR (S n))
-                                  (expectation P (f 0%nat)))}.
+    : ae (pmeasure P) (fun x => Un_cv (fun n => sum_range (fun k => f k x) (S n) * / INR (S n))
+                                  (expectation P (f 0%nat))).
   Proof.
-    exists exceptional. refine ((measurable_exceptional, exceptional_null hind hlaw), _).
+    refine (ae_pmeasure_intro P _ exceptional measurable_exceptional
+              (exceptional_null hind hlaw) _).
     intros x nx.
     assert (nb : ~ limsup_event big x) by (intro b; exact (nx (tr (inl b)))).
     assert (nd : forall j i, ~ limsup_event (deviation P f j (/ INR (S i))) x).

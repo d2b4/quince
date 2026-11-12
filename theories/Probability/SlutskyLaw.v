@@ -33,9 +33,9 @@ From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel MeasurableReal Measure
-  MeasureMonotone FiniteMeasure Integrable IndicatorReal DominatedConvergence.
+  MeasureMonotone FiniteMeasure Integrable IndicatorReal DominatedConvergence AlmostEverywhere.
 From Quince.Probability Require Import ProbabilityMeasure RandomVariable LebesgueExpectation
-  WeakConvergence ConvergenceInProbability Slutsky.
+  WeakConvergence ConvergenceInProbability Slutsky NullEvents.
 
 Local Open Scope hierarchy_scope.
 
@@ -79,10 +79,11 @@ Section SlutskyLaw.
 
   (** Convergence off a null event implies convergence in probability. *)
   Theorem converges_in_probability_of_as (f : nat -> X -> R) `{forall n, IsMeasurableMap (f n)}
-    (f0 : X -> R) `{!IsMeasurableMap f0} (N : X -> HProp) (mN : is_measurable N) (pN : P N = 0)
-    (cv : forall x, ~ N x -> Un_cv (fun n => f n x) (f0 x))
+    (f0 : X -> R) `{!IsMeasurableMap f0} (cv : ae (pmeasure P) (fun x => Un_cv (fun n => f n x) (f0 x)))
     : converges_in_probability P f f0.
   Proof.
+    pose (N := ae_null cv). pose proof (ae_measurable cv : is_measurable N) as mN.
+    pose proof (ae_pmeasure_null P _ cv : P N = 0) as pN.
     intros eta he.
     pose (A := fun n => level_gt (fun x => Rdist (f n x) (f0 x)) eta).
     assert (mA : forall n, is_measurable (A n)) by (intro n; exact (measurable_far _ _ _ _ eta)).
@@ -109,7 +110,7 @@ Section SlutskyLaw.
       - apply tr. exists O. intros n _.
         rewrite (rind_out _ x (fun b => snd b y)). unfold Rdist.
         assert (z : 0 - 0 = 0) by ring_paths. rewrite z, Rabs_R0. exact hd.
-      - refine (Trunc_rec _ (cv x y eta he)). intros [M k]. apply tr. exists M. intros n hn.
+      - refine (Trunc_rec _ (ae_holds cv x y eta he)). intros [M k]. apply tr. exists M. intros n hn.
         assert (na : ~ (A n ⊓ complement N) x)
           by (intros [a _]; exact (Rlt_not_le _ _ a (Rlt_le_incl _ _ (k n hn)))).
         rewrite (rind_out _ x na). unfold Rdist.
@@ -130,7 +131,8 @@ Example converges_in_probability_const `{Univalence} `{ExcludedMiddle} {X : Type
   `{!IsMeasurableMap f0}
   : converges_in_probability P (fun _ => f0) f0.
 Proof.
-  refine (converges_in_probability_of_as P (fun _ => f0) f0 ⊥ measurable_bot measure_bot _).
+  refine (converges_in_probability_of_as P (fun _ => f0) f0
+            (ae_pmeasure_intro P _ ⊥ measurable_bot measure_bot _)).
   intros x _ eps pe. apply tr. exists O. intros n _. unfold Rdist.
   assert (z : f0 x - f0 x = 0) by ring_paths. rewrite z, Rabs_R0. exact pe.
 Qed.

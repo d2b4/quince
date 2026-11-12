@@ -22,9 +22,9 @@ From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences Series LimitAlgebra.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal Measure
-  MeasurableReal Integrable IntegralLinear.
+  MeasurableReal Integrable IntegralLinear AlmostEverywhere.
 From Quince.Probability Require Import ProbabilityMeasure RandomVariable Independence
-  LebesgueExpectation MarkovIntegral VarianceSum StrongLawBounds StrongLaw.
+  LebesgueExpectation MarkovIntegral VarianceSum StrongLawBounds StrongLaw NullEvents.
 
 Local Open Scope hierarchy_scope.
 
@@ -95,17 +95,15 @@ Section IdenticallyDistributed.
   Theorem strong_law_iid (hind : forall i j, i <> j -> IndependentRV P (f i) (f j))
     (hlaw : forall k, law P (f k) = law P (f 0))
     (h4 : IsIntegrable (pmeasure P) (fun x => f 0%nat x * f 0%nat x * (f 0%nat x * f 0%nat x)))
-    : {N : X -> HProp & prod (prod (is_measurable N) (P N = 0))
-        (forall x, ~ N x -> Un_cv (fun n => sum_range (fun k => f k x) (S n) * / INR (S n))
-                                  (expectation P (f 0%nat)))}.
+    : ae (pmeasure P) (fun x => Un_cv (fun n => sum_range (fun k => f k x) (S n) * / INR (S n))
+                                  (expectation P (f 0%nat))).
   Proof.
     pose proof (integrable_square_iid hlaw h4) as hs.
     assert (hB : forall k, variance P (f k) ≤ variance P (f 0%nat)).
     { intro k. rewrite (variance_iid hlaw k). exact (Rle_refl _). }
-    destruct (strong_law_almost_surely P f hm hs hind _ hB) as [N [[mN pN] cv]].
-    exists N. refine ((mN, pN), _). intros x nx.
+    refine (ae_mono _ _ _ _ (strong_law_almost_surely P f hm hs hind _ hB)). intros x cv.
     refine (Un_cv_ext _ _ _ _ (transport (Un_cv _) (Rplus_0_l _)
-                                 (CV_plus _ _ _ _ (cv x nx) (Un_cv_const _)))).
+                                 (CV_plus _ _ _ _ cv (Un_cv_const _)))).
     intro n. cbv beta. rewrite (partial_iid hlaw (S n) x).
     pose proof (INR_S_pos n) as pa.
     generalize dependent (INR n.+1). generalize (sum_range (fun k => f k x) n.+1).
