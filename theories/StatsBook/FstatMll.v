@@ -1,7 +1,13 @@
 (** Relationship between the F-statistic and the maximum log-likelihood.
-    F = (exp(dMLL)^(2/n) - 1) * (n - p) / (p - p0). The step
-    exp(dMLL)^(2/n) = RSS0 / RSS is a hypothesis, as fractional powers
-    are not available.
+    F = (exp(ΔMLL)^(2/n) - 1) * (n - p) / (p - p0), where ΔMLL =
+    MLL(m₁) - MLL(m₀) is the difference of the maximum log-likelihoods
+    of the full model [m₁], with residual sum of squares [RSS], and the
+    reduced model [m₀], with [RSS0], each taken through its residual sum
+    of squares ([mll_rss] of StatsBook/RsqMll, StatProofBook P/mlr-mll,
+    whose derivation from the likelihood is not proved here). The
+    proof's step exp(ΔMLL)^(2/n) = RSS0 / RSS is RsqMll's
+    [rpower_exp_dmll]; F is written out as
+    ((RSS0 - RSS) / (p - p0)) / (RSS / (n - p)).
     StatProofBook P443 (fstat-mll).
 
     Source: StatProofBook P443 (fstat-mll), "Relationship between F-statistic and maximum log-likelihood", Joram Soch, 2024-03-28,
@@ -11,16 +17,17 @@
     the stated theorem); see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)
 
-From HoTT Require Import Basics Types.
+From HoTT Require Import Basics.
 From Quince.Hierarchy Require Import Operations Notations.
 From Quince.Reals Require Import Axioms Ring Order Inequalities.
+From Quince.Analysis Require Import Exp Rpower.
+From Quince.StatsBook Require Import RsqMll.
 Local Open Scope hierarchy_scope.
 
-Theorem fstat_mll : forall RSS RSS0 n p p0 exp_dMLL_2n : R,
-  exp_dMLL_2n = RSS0 / RSS ->
-  0 < RSS -> 0 < n - p -> 0 < p - p0 ->
-  (exp_dMLL_2n - 1) * ((n - p) / (p - p0)) =
+Theorem fstat_mll (RSS RSS0 n p p0 : R) :
+  0 < n -> 0 < RSS -> 0 < RSS0 -> 0 < n - p -> 0 < p - p0 ->
+  (Rpower (exp (mll_rss n RSS - mll_rss n RSS0)) (2 / n) - 1) * ((n - p) / (p - p0)) =
     ((RSS0 - RSS) / (p - p0)) / (RSS / (n - p)).
 Proof.
-  intros RSS RSS0 n p p0 e He H1 H2 H3. rewrite He. field_lra.
+  intros hn hR hR0 H1 H2. rewrite (rpower_exp_dmll n RSS RSS0 hn hR hR0). field_lra.
 Qed.

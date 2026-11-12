@@ -1,7 +1,17 @@
 (** Relationship between the signal-to-noise ratio and the maximum
-    log-likelihood. SNR = exp(dMLL)^(2/n) - 1, from SNR = R^2 / (1 - R^2)
-    and R^2 = 1 - exp(dMLL)^(-2/n); exp(dMLL)^(-2/n) = RSS / TSS is a
-    hypothesis.
+    log-likelihood. SNR = exp(ΔMLL)^(2/n) - 1, from SNR = R^2 / (1 - R^2)
+    and R^2 = 1 - exp(ΔMLL)^(-2/n) (StatsBook/RsqMll), where ΔMLL =
+    MLL(m₁) - MLL(m₀) for the regression [m₁], with residual sum of
+    squares [RSS], and the model [m₀] with only a constant regressor,
+    whose residual sum of squares is [TSS], each taken through its
+    residual sum of squares ([mll_rss] of RsqMll, StatProofBook
+    P/mlr-mll, whose derivation from the likelihood is not proved here).
+    R^2 / (1 - R^2) is written ESS / RSS, with TSS = ESS + RSS, so that
+    R^2 = 1 - RSS / TSS = ESS / TSS. The theorem's condition, that the
+    predicted signal mean is the actual one, is what gives SNR =
+    R^2 / (1 - R^2) (StatProofBook P/snr-rsq); it is not stated here. The
+    step exp(ΔMLL)^(2/n) = TSS / RSS is RsqMll's
+    [rpower_exp_dmll].
     StatProofBook P444 (snr-mll).
 
     Source: StatProofBook P444 (snr-mll), "Relationship between signal-to-noise ratio and maximum log-likelihood", Joram Soch, 2024-03-28,
@@ -11,16 +21,16 @@
     the stated theorem); see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)
 
-From HoTT Require Import Basics Types.
+From HoTT Require Import Basics.
 From Quince.Hierarchy Require Import Operations Notations.
 From Quince.Reals Require Import Axioms Ring Order Inequalities.
+From Quince.Analysis Require Import Exp Rpower.
+From Quince.StatsBook Require Import RsqMll.
 Local Open Scope hierarchy_scope.
 
-Theorem snr_mll : forall ESS RSS TSS exp_dMLL_neg2n : R,
-  TSS = ESS + RSS ->
-  exp_dMLL_neg2n = RSS / TSS ->
-  0 < TSS -> 0 < RSS ->
-  ESS / RSS = 1 / exp_dMLL_neg2n - 1.
+Theorem snr_mll (n ESS RSS TSS : R) :
+  TSS = ESS + RSS -> 0 < n -> 0 < RSS -> 0 < TSS ->
+  ESS / RSS = Rpower (exp (mll_rss n RSS - mll_rss n TSS)) (2 / n) - 1.
 Proof.
-  intros ESS RSS TSS e HT He HTSS HRSS. rewrite He. destruct HT^. field_lra.
+  intros HT hn hR hT. rewrite (rpower_exp_dmll n RSS TSS hn hR hT). destruct HT^. field_lra.
 Qed.

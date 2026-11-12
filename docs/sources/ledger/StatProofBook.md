@@ -59,7 +59,7 @@
 | P21 (dmi-jce) | `theories/StatsBook/DmiJce.v` | 17 | adapted (the algebra is `CmiJcde`'s, proved in one line from it) |
 | P19 (dmi-mce) | `theories/StatsBook/DmiMce.v` | 17 | adapted (the algebra is `CmiMcde`'s, proved in one line from it) |
 | P20 (dmi-mje) | `theories/StatsBook/DmiMje.v` | 16 | adapted (the algebra is `CmiMjde`'s, proved in one line from it) |
-| P443 (fstat-mll) | `theories/StatsBook/FstatMll.v` | 17 | mechanical |
+| P443 (fstat-mll) | `theories/StatsBook/FstatMll.v` | 17 | adapted (2026-11-12, S6-31: the step `exp(ΔMLL)^(2/n) = RSS₀/RSS`, a hypothesis until then, is `RsqMll`'s `rpower_exp_dmll`; page at `c93146bf` read 2026-11-12) |
 | P442 (fstat-rsq) | `theories/StatsBook/FstatRsq.v` | 23 | adapted (`rsq` is `StatsLibRatios`') |
 | (original, no page) | `theories/StatsBook/GammaMome.v` | 45 | adapted (the Gamma companion of P28; positivity facts as section lets; two theorems for the pair) |
 | P470 (ind-self) | `theories/StatsBook/IndSelf.v` | 23 | adapted |
@@ -96,13 +96,13 @@
 | P243 (prob-mon) | `theories/StatsBook/ProbMon.v` | 16 | adapted |
 | P246 (prob-range) | `theories/StatsBook/ProbRange.v` | 16 | adapted |
 | P248 (prob-tot) | `theories/StatsBook/ProbTot.v` | 14 | mechanical |
-| P14 (rsq-mll) | `theories/StatsBook/RsqMll.v` | 16 | mechanical |
+| P14 (rsq-mll) | `theories/StatsBook/RsqMll.v` | 16 | adapted (2026-11-12, S6-31: `mll_rss`, the MLL through RSS of P/mlr-mll, a definition whose derivation is not proved; the step `exp(ΔMLL)^(-2/n) = RSS/TSS`, a hypothesis until then, proved with `Rpower`; page at `c93146bf` read 2026-11-12) |
 | P440 (rsq-resvar) | `theories/StatsBook/RsqResvar.v` | 25 | adapted (`rsq` is `StatsLibRatios`', in place of a local `rsq_rss`) |
 | P407 (skew-mean) | `theories/StatsBook/SkewMean.v` | 23 | mechanical |
 | P275 (slr-comp) | `theories/StatsBook/SlrComp.v` | 14 | mechanical |
 | P279 (slr-corr) | `theories/StatsBook/SlrCorr.v` | 16 | mechanical |
 | P273 (slr-olsvar) | `theories/StatsBook/SlrOlsvar.v` | 190 | adapted (a section of positivity facts; the weight sums as lemmas; `list_map2_snd` for `map2_snd_only`) |
-| P444 (snr-mll) | `theories/StatsBook/SnrMll.v` | 17 | mechanical |
+| P444 (snr-mll) | `theories/StatsBook/SnrMll.v` | 17 | adapted (2026-11-12, S6-31: ΔMLL through `RsqMll`'s `mll_rss`, the step a hypothesis until then; `R²/(1 - R²)` as `ESS/RSS`, the signal-mean condition not stated; page at `c93146bf` read 2026-11-12) |
 | P63 (snr-rsq) | `theories/StatsBook/SnrRsq.v` | 23 | adapted |
 | (shared library) | `theories/StatsBook/StatsLibCov.v` | 16 | adapted (`var_centered`, defined in `VarMean` and `MomcentSecond` upstream, moved here) |
 | (shared library) | `theories/StatsBook/StatsLibRatios.v` | 0 | adapted (`cond_prob`, `bayes_factor` and `rsq`, each defined in two page files upstream, defined once) |
