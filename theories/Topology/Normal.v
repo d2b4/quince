@@ -7,12 +7,13 @@
     An open [W] separates [P] from [Q] ([separates]) when it is
     disjoint from [P] and contains every point outside [Q]; then the
     closure of [P] lies in [Q], which is how Badzioch's [V̄ ⊆ U] is
-    stated here without closures. In a normal space a separation of
-    [P] from an open [Q] passes through an open [M] in between
-    ([normal_interpolate], Badzioch's Lemma 10.3 applied to the closed
-    complement of [W]), and disjoint closed sets give the first
-    separation ([normal_start]). Metric spaces are normal
-    ([isnormal_metric]), by the metric Urysohn function.
+    stated here without closures. Under [ExcludedMiddle], in a normal
+    space a separation of [P] from an open [Q] passes through an open
+    [M] in between ([normal_interpolate], Badzioch's Lemma 10.3 applied
+    to the closed complement of [W]), and disjoint closed sets give the
+    first separation ([normal_start]). Metric spaces are normal
+    ([isnormal_metric], under [Funext] and [ExcludedMiddle]), by the
+    metric Urysohn function.
 
     Original, following Badzioch, MTH 427/527 Introduction to Topology I
     (lecture notes, University at Buffalo, dated 2018-08-07): 9.12 and

@@ -18,9 +18,13 @@
     Original; the statement is the textbook one (Kreyszig,
     Introductory Functional Analysis with Applications, section 3.3,
     theorem 3.3-1), with FormalML's ProbTheory/OrthoProject
-    ([ortho_projection_hilbert], Apache-2.0) read for its shape; the
-    proof upstream is in FormalML's CertRL/LM/hilbert, which is LGPL-3
-    and was not used.
+    ([ortho_projection_hilbert], Apache-2.0, at 8ee433dc) read for its
+    shape. Upstream states existence and uniqueness together, for a
+    complete subspace of a pre-Hilbert space; here the subset is
+    convex rather than a subspace but closed in a complete space, so a
+    complete convex subset of an incomplete inner product space is not
+    covered, and uniqueness is [NearestPoint]'s. The proof upstream is
+    in FormalML's CertRL/LM/hilbert, which is LGPL-3 and was not used.
 
     Contents:
     1. Points near the infimum are near each other

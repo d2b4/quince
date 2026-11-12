@@ -10,8 +10,12 @@
     ([isequiv_stone_clopen_of], under [Univalence]), injective by
     [stone_injective]; with [stone_basic_meet], [stone_basic_join] and
     [stone_basic_compl] it preserves the operations. This is Gehrke and
-    van Gool's Corollary 3.41: every Boolean algebra is isomorphic to
-    the algebra of clopens of its dual space.
+    van Gool's Corollary 3.41, every Boolean algebra isomorphic to the
+    algebra of clopens of its dual space, with the Boolean prime ideal
+    theorem as the hypothesis [HasPrimeFilters] in place of their
+    Theorem 3.10, under [ExcludedMiddle] and [Funext] as well; the
+    clopens are a type, not given a Boolean algebra structure, and the
+    operations are preserved pointwise.
 
     Original, following Gehrke and van Gool, *Topological Duality for
     Distributive Lattices*, arXiv:2203.03286v5, Corollary 3.41 (p. 73).

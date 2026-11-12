@@ -7,9 +7,11 @@
     limits form a function, and the sequence tends to it uniformly.
     Example: over [Fin 1] it is the distance of the two values.
 
-    Original; Mathlib's [Pi.dist_def] and the completeness of finite
-    products in Topology.MetricSpace.Pseudo gave the statement shapes
-    only. FormalML's CertRL/mdp ([Rmax_norm], [Rfct_UniformSpace],
+    Original; Mathlib's (commit 56a00585) [dist_pi_def]
+    (Topology.MetricSpace.Pseudo.Pi, the distance on a finite product
+    the supremum of the coordinate distances) and [Pi.complete]
+    (Topology.UniformSpace.Pi, products of complete spaces complete)
+    gave the statement shapes only. FormalML's CertRL/mdp ([Rmax_norm], [Rfct_UniformSpace],
     [Rfct_CompleteSpace]) builds the same space over Coquelicot's
     uniform spaces; none of its proofs is used.
 

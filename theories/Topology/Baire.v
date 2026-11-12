@@ -20,8 +20,9 @@
     [ExcludedMiddle]; the dense-intersection form does not.
 
     Original, following Axler, Measure, Integration & Real Analysis,
-    Springer GTM 282 (2020), section 6E, 6.74-6.79 (Baire's Theorem,
-    p. 185), for the statements and the proof; the theorem here is the
+    Springer GTM 282 (2020), section 6E, 6.74-6.75 (p. 184) and
+    6.76-6.79 (Baire's Theorem and its proof, p. 185), for the
+    statements and the proof; the theorem here is the
     usual stronger form, with a dense intersection, of which Axler's
     (b) is the case of an inhabited space.
 

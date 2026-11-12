@@ -8,11 +8,18 @@
     union. Restrictions of continuous maps are continuous
     ([continuous_restrict]). If [A] is closed, a subset of [A] closed in
     [A] is closed in [X] ([closed_of_closed_sub]), which Tietze's
-    theorem uses to apply Urysohn's lemma to subsets of [A].
+    theorem uses to apply Urysohn's lemma to subsets of [A]; and the
+    part in a closed [A] of a compact subset of [X] is compact in [A]
+    ([compact_sub_closed]). These two take [PropResizing], [Univalence]
+    and [ExcludedMiddle].
 
     Original, following Badzioch, MTH 427/527 Introduction to Topology I
     (lecture notes, University at Buffalo, dated 2018-08-07), where
-    11.1 (p. 71) takes [A] as a closed subspace.
+    Definition 4.15 (pp. 28-29) takes the opens [U ∩ A], Proposition
+    4.18 (1) (p. 29) makes the inclusion continuous, of which
+    [continuous_restrict] is the composite with [f], Proposition 14.13
+    (p. 90) is [compact_sub_closed] for [K = X], and 11.1 (p. 71) takes
+    [A] as a closed subspace.
 
     Contents:
     1. The subspace topology

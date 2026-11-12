@@ -18,9 +18,14 @@
     Original; the statements are the textbook ones (Kreyszig,
     Introductory Functional Analysis with Applications, sections 3.3
     and 3.4, theorem 3.3-4 and the projection of 3.3), with FormalML's
-    ProbTheory/OrthoProject ([ortho_projection_hilbert], Apache-2.0)
-    and Mathlib's [orthogonalProjection] read for the statement
-    shapes; FormalML's CertRL/LM/hilbert is LGPL-3 and was not used.
+    ProbTheory/OrthoProject ([ortho_projection_hilbert], Apache-2.0, at
+    8ee433dc: the unique nearest point of a complete subspace of a
+    pre-Hilbert space, where here the subspace is closed in a Hilbert
+    space) and Mathlib's [Submodule.starProjection] (at 56a00585, the
+    projection as a map of the whole space; the [orthogonalProjection]
+    read before is deprecated there and maps into the subspace) read
+    for the statement shapes; FormalML's CertRL/LM/hilbert is LGPL-3
+    and was not used.
 
     Contents:
     1. The orthogonal complement

@@ -8,10 +8,13 @@
     homeomorphisms have identities, inverses and composites. A
     homeomorphism carries opens to opens both ways.
 
-    Translated from UniMath Topology.CategoryTop (Catherine Lelay: the
-    morphisms of [top_disp_cat_ob_mor], [continuous_funcomp],
-    [isaprop_continuous]) into the Coq-HoTT foundation; a record with
-    named projections in place of the displayed category's sigma types.
+    Translated from UniMath (commit 5ed6c6b7) Topology.CategoryTop
+    (Catherine Lelay: the morphisms of [top_disp_cat_ob_mor]) and
+    Topology.Topology ([continuous_funcomp], [isaprop_continuous]) into
+    the Coq-HoTT foundation; a record with named projections in place
+    of the displayed category's sigma types, and continuity by
+    preimages (Space), where upstream's [continuous] is continuity at
+    every point along the neighbourhood filters.
     Homeomorphisms original, Munkres, *Topology*, section 18.
 
     Contents:

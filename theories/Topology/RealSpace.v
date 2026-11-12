@@ -6,9 +6,11 @@
     ([continuous_space_plus]): [{f + g < a}] is the union over [r] of
     [{f < r} ∩ {g < a - r}]. Negatives, multiples and constants come by
     composing with continuous maps of [R]. A uniform limit of continuous
-    real functions is continuous ([continuous_uniform_lim]), Badzioch's
-    Proposition 11.6. Topology/RealContinuous proves the same facts on a
-    metric space by moduli of continuity; here the domain is any space.
+    real functions is continuous ([continuous_uniform_lim], under
+    [ExcludedMiddle]), Badzioch's Proposition 11.6 for the metric space
+    [R] in place of any metric space. Topology/RealContinuous proves the
+    same facts on a metric space by moduli of continuity; here the
+    domain is any space. The section takes [Univalence].
 
     Original, following Badzioch, MTH 427/527 Introduction to Topology I
     (lecture notes, University at Buffalo, dated 2018-08-07):

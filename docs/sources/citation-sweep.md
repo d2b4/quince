@@ -78,7 +78,15 @@ A row names the source's version and the locator read, and the date.
    finished it; 9 cited a Mathlib name or module absent at `56a00585`
    (renamed or deprecated, `orthogonalProjection` now `starProjection`),
    and 12 were overstated, mostly a whole UniMath section or textbook
-   theorem cited where the file proves part. Section 12 is next.
+   theorem cited where the file proves part. Batch 151 (2026-11-12)
+   swept section 12's 78 unswept files its map file names (69 under
+   `theories/Topology/`, five under `theories/Probability/`,
+   `Analysis/PolyFun` and `HalfPow`, `Hierarchy/Subsets` and `Update`),
+   which finished it; 18 differ and say so, mostly headers that had not
+   named `ExcludedMiddle`, `PropResizing` or dependent choice, 8 cited a
+   Mathlib name absent at `56a00585` or the wrong locator, and 9 cite only
+   closed books (Munkres, Rudin, Feller, Evans) and are source unread.
+   Section 13 is next.
 
 The back-fill of 2026-11-11 gave the 92 verdicts "differs, says so" and
 "overstated, reworded" recorded before batch 22 their remainders under
@@ -101,11 +109,11 @@ none overstated, but one cited the wrong page and one the wrong section.
 
 | Verdict | Files |
 | --- | --- |
-| matches | 1066 |
-| differs, says so | 716 |
-| overstated, reworded | 342 |
-| wrong result or page | 205 |
-| source unread | 44 |
+| matches | 1106 |
+| differs, says so | 734 |
+| overstated, reworded | 345 |
+| wrong result or page | 213 |
+| source unread | 53 |
 
 ## Report (2026-11-11)
 

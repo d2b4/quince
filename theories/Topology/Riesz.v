@@ -17,7 +17,12 @@
     Original; the statement is the textbook one (Kreyszig,
     Introductory Functional Analysis with Applications, section 3.8,
     theorem 3.8-1), with Mathlib's [InnerProductSpace.toDual] read for
-    the shape. FormalML's CertRL/LM/continuous_linear_map covers it but
+    the shape. At 56a00585 (Analysis/InnerProductSpace/Dual) that is
+    a conjugate-linear isometric equivalence of a complete space over
+    [ℝ] or [ℂ] with its continuous dual; here the scalars are real,
+    and the isometry appears only as [riesz_self] and [riesz_bound],
+    with no operator norm or bundled equivalence. FormalML's
+    CertRL/LM/continuous_linear_map covers it but
     is LGPL-3 and was not used.
 
     Contents:

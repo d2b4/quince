@@ -13,8 +13,10 @@
     Original; the statements are the textbook ones (Kreyszig,
     Introductory Functional Analysis with Applications, sections 2.7
     and 2.8, theorem 2.7-9 and the kernel of 2.7-10), with Mathlib's
-    [ContinuousLinearMap] and [LinearMap.continuous_of_bound] read for
-    the shapes.
+    [ContinuousLinearMap] and [AddMonoidHomClass.continuous_of_bound]
+    (at 56a00585, Analysis/Normed/Group/Uniform: a homomorphism with
+    [‖f x‖ ≤ C ‖x‖] is continuous; Mathlib has no
+    [LinearMap.continuous_of_bound]) read for the shapes.
 
     Contents:
     1. The kernel

@@ -13,7 +13,11 @@
     ([tietze_lim_near]): the convergence is uniform, [F] is continuous
     (RealSpace's [continuous_uniform_lim]), equal to [f] on [A] and
     bounded by [1]. Badzioch normalises to [[0, 1]] and sums the steps
-    as a series; here the partial sums are the sequence.
+    as a series; here the partial sums are the sequence. The range is
+    [[-1, 1]] only, where Badzioch's 11.1 takes any [[a, b]]. The
+    theorem takes [PropResizing], [Univalence] and [ExcludedMiddle],
+    and dependent choice on [nat * dyadic_stage X] for Urysohn's lemma
+    besides the one on [nat * (X -> R)].
 
     Original, following Badzioch, MTH 427/527 Introduction to Topology I
     (lecture notes, University at Buffalo, dated 2018-08-07): Theorem

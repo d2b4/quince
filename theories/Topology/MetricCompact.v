@@ -10,10 +10,10 @@
     needs resizing.
 
     Original over Metric and Compact; textbook statements (Munkres,
-    Topology, sections 26 and 27), with Mathlib's
+    Topology, sections 26 and 27), with Mathlib's (commit 56a00585)
     Topology.MetricSpace.Bounded ([IsCompact.isBounded]) and
-    Topology.Separation ([IsCompact.isClosed]) read for the statement
-    shapes.
+    Topology.Separation.Hausdorff ([IsCompact.isClosed], for Hausdorff
+    spaces) read for the statement shapes.
 
     Contents:
     1. Extremes of finite lists

@@ -4,11 +4,15 @@
     [X] and an open of [Y]. The rectangles are a base ([IsBase]), and
     the topology they generate is the product topology [open_prod] on
     [X * Y]. The projections are continuous, and a map into [X * Y] is
-    continuous when its two coordinates are, under [PropResizing].
+    continuous when its two coordinates are, under [PropResizing] and
+    [Univalence].
 
     Original over Space and Base; the definitions are the textbook ones
     (Badzioch, MTH 427/527 Introduction to Topology I, notes dated
-    2018-08-07, section 15, where Theorem 15.5, p. 95, uses them).
+    2018-08-07, Definition 12.6 and Note 12.7 (1), p. 76: the basis of
+    rectangles; Proposition 12.8, pp. 76-77: the projections continuous,
+    and a map continuous iff its coordinates are, of which this file
+    proves the "if" direction; Theorem 15.5, p. 95, uses them).
 
     Contents:
     1. Products of subsets and rectangles

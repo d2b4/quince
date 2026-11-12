@@ -10,7 +10,10 @@
     [decidable_bar_induction_monotone_bar_induction]); contributors per
     Coq-HoTT's history. Differences: the search for a prefix in [C] is
     the kernel's [decidable_exists_bounded_nat], not
-    Misc.BoundedSearch's [decidable_search]. Split from
+    Misc.BoundedSearch's [decidable_search]; the two theorems are
+    [decidablebarinduction'_monotonebarinduction'] and
+    [decidablebarinduction_monotonebarinduction], with the
+    underscores of upstream's names dropped. Split from
     [Topology/BarInduction].
 
     Layer: Topology.

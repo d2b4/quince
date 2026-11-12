@@ -9,7 +9,8 @@
     continuous map to the discrete [Bool] is constant on a preconnected
     subset, so on a preconnected space.
     Original over Space and Compact; the statement shapes are Mathlib's
-    [IsPreconnected], [IsConnectedSubset], [IsPreconnected.union],
+    [IsPreconnected], [IsConnected] (here [IsConnectedSubset]),
+    [IsPreconnected.union],
     [IsPreconnected.image] and [IsPreconnected.constant] (Mathlib,
     commit 56a005855ea17e0b0958f73ec801ae140b0a1679,
     [Topology.Connected.Basic] and

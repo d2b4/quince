@@ -383,7 +383,23 @@ maintain status columns. Pitfalls met while proving are in
   148), and `Analysis/TaylorPoly`'s Spivak, *Calculus*, the chapter on Taylor
   polynomials, none with an edition or page; the books are closed and not in the library, so the batch 93 audit
   passed over them. Read the results and record edition and page, or cite a
-  work that can be read.
+  work that can be read. The section 12 sweep (batch 151) found more, with no edition or
+  page: unread alone in `Topology/OrderTopology` (Munkres, section 14),
+  `TopAdjunction` (Munkres, section 13; Mac Lane, IV.1; Leinster, *Basic
+  Category Theory*, arXiv:1612.09375v2, Example 2.1.5, p. 47, states both
+  adjunctions and could be cited instead), `RealContinuousMult` (Rudin, 4.9),
+  `LaxMilgram` (Evans, 6.2.1, Theorem 1; Brezis, Corollary 5.8),
+  `Probability/Bernstein` and `Weierstrass` (Feller, vol. II, VII.2; Rudin,
+  7.26), `Topology/FunctionAlgebra` (Rudin, 7.28-7.31),
+  `Probability/ClosureLattice` and `StoneWeierstrass` (Rudin, 7.32; Bourbaki,
+  X.4.2), for which Lebl, *Basic Analysis II*, v6.3, 11.7.1 and 11.7.12
+  could be cited instead; and beside a readable source, in the Munkres
+  sections cited by `Topology/Base`, `Metric`, `MetricLimit`, `RealMetric`,
+  `Compact`, `MetricCompact`, `CompactInterval`, `CompleteMetric`,
+  `Contraction`, `ContinuousMap`, Bourbaki I.7-I.8 by `FilterLimit`,
+  Kreyszig by `InnerNorm`, `Parallelogram`, `NearestPoint`, `NearestExists`,
+  `OrthoProjection`, `LinearFunctional`, `Riesz`, Evans 6.2.1 by
+  `BilinearForm`, and Rudin 4.9 and 4.15 by `RealContinuous`.
 - 2026-11-08: `StatsBook/MeanMse`'s header credited P469 to Joram Soch, where
   the page names Salvador Balkus (citation sweep, batch 97). The other StatsBook
   headers that name Soch may share the fault; check each page's author when its

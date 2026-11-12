@@ -23,7 +23,7 @@
 | UniMath.Topology.Filters (sections Filter_def to filterim and the filter version of limits) | `theories/Topology/Filter.v` | 1540 | adapted [8] |
 | UniMath.Topology.Filters (sections filterdirprod, filternat, filtertop, filterintersection) | `theories/Topology/FilterConstructions.v` | 1540 | adapted [9] |
 | UniMath.Topology.Topology (`locally`, `is_filter_lim`, `is_lim`, `continuous_at`, `continuous_comp`) | `theories/Topology/FilterLimit.v` | 1317 | reproved [10] |
-| UniMath.Topology.CategoryTop (the morphisms of `top_disp_cat_ob_mor`, `continuous_funcomp`, `isaprop_continuous`) | `theories/Topology/ContinuousMap.v` | 40 | reproved [11] |
+| UniMath.Topology.CategoryTop (the morphisms of `top_disp_cat_ob_mor`) and UniMath.Topology.Topology (`continuous_funcomp`, `isaprop_continuous`) | `theories/Topology/ContinuousMap.v` | 40 | reproved [11] |
 | UniMath.Topology.CategoryTop (`top_disp_cat_data`, `top_disp_cat_axioms`, `disp_top`) | `theories/Topology/CategoryTop.v` | 40 | reproved [12] |
 | UniMath.Combinatorics.Maybe | `theories/Combinatorics/Maybe.v` | 43 | mechanical |
 | UniMath.Combinatorics.DecSet | `theories/Combinatorics/DecSet.v` | 18 | adapted (record over DecidablePaths; Bool instance added) |
@@ -216,7 +216,7 @@ Notes:
 8. (prefilters and filters as the property classes `IsPreFilter`, `IsFilter` over an explicit predicate on subsets; the binary meet a field and finite meets over `Fin n` derived, where upstream takes sequences; the order is `subset` of `Hierarchy/Subsets` reversed and the image is `preimage (preimage f)`; `filter_const` concludes the proposition, not its double negation)
 9. (`filtertop` as the principal filter of `⊤`; the intersection binary, as the meet of `Hierarchy/Subsets`, since a family indexed by filters is one universe up; principal and point filters added)
 10. (the neighbourhood filter over `Topology/Space`'s `neighborhood`; continuity at a point from continuity by preimages, the converse needing resizing; the characterisation by opens, sequences along `eventually` and the uniqueness of limits in Hausdorff spaces original, Bourbaki, *General Topology*, I.7 and I.8)
-11. (continuous maps as the record `ContinuousMap` over `Topology/Space`'s `IsContinuous`, equal when their functions are under Funext; homeomorphisms as a record of continuous maps both ways, original, Munkres, *Topology*, section 18)
+11. (continuous maps as the record `ContinuousMap` over `Topology/Space`'s `IsContinuous`, continuity by preimages where upstream's `continuous` is continuity at every point along the neighbourhood filters, equal when their functions are under Funext; homeomorphisms as a record of continuous maps both ways, original, Munkres, *Topology*, section 18)
 12. (no displayed categories: the precategory of the record `SetSpace`, topological spaces on sets, built directly onto Categories/Category's classes, with the faithful forgetful functor to `hset_precategory` stated on its own; isomorphisms are homeomorphisms, original)
 13. (the DCPO record carries `Hierarchy/Orders`'s `IsPartialOrder`, its laws one field; least upper bounds, a record, are in `LeastUpperBounds.v`; upstream's DCPO structures on a set (`dcpo_struct`, `dcppo_struct`, their `isaset` lemmas), `isaprop_directed_complete_poset`, `const_lub` and `dcpo_lub_eq_pointwise` not ported)
 14. (`IsCompleteLattice` over `Meet`, `Join` and the operation class `Sup`, refining `IsLattice`; `inf` derived as the supremum of the lower bounds; `HProp` the example under Univalence)

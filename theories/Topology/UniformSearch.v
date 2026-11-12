@@ -11,7 +11,9 @@
     and Dan Christensen. Differences: uniform searchability asks for a
     modulus [IsUModulus n P] into paths rather than uniform continuity
     into [Type] with its trivial structure, which Coq-HoTT's proof reads
-    at level [0] only.
+    at level [0] only and which is logically equivalent to it;
+    [uniformly_searchable] and [has_uniformly_searchable_seq_issearchable]
+    are [IsUniformlySearchable] and [isuniformlysearchable_seq].
 
     Contents:
     1. Uniformly searchable types

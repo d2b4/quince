@@ -165,7 +165,7 @@ Section CompleteTotallyBounded.
     exact (close_index d u x c; (close_index_increasing d u x c, (x; (k, cluster_subseq d u x c)))).
   Qed.
 
-  (** Lebl's Exercise 7.4.12. *)
+  (** Lebl's Exercise 7.4.12, with the nets' points in [K]. *)
   Theorem compact_iff_closed_totally_bounded `{HasTrChoice 0 nat} `{!IsComplete d}
     (K : X -> HProp)
     : IsCompact K <-> (closed K * IsTotallyBounded d K).

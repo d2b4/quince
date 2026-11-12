@@ -6,7 +6,9 @@
     [c/3 ≤ g] are closed in [A], so closed in [X]
     ([closed_level_le], [closed_level_ge]), and disjoint; Urysohn's
     lemma gives [φ], [0] on the first and [1] on the second, and
-    [h = 2 (c/3) φ - c/3].
+    [h = 2 (c/3) φ - c/3]. The lemma takes [PropResizing],
+    [Univalence] and [ExcludedMiddle], and dependent choice on
+    [nat * dyadic_stage X] for Urysohn's lemma.
 
     Original, following Badzioch, MTH 427/527 Introduction to Topology I
     (lecture notes, University at Buffalo, dated 2018-08-07): Lemma 11.7

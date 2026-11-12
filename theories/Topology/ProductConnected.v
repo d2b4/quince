@@ -8,16 +8,22 @@
     point of the first side one coordinate at a time along that meet's
     list ([merge]) reaches a point in both sides, each change staying
     in the first side by the slice through that coordinate ([update]).
-    Mathlib proves the indexed case from the closure of the points
-    that differ from one point in finitely many coordinates, by
-    excluded middle; the decidable paths here take the place of its
-    classical update.
+    Mathlib's [isPreconnected_univ_pi] also changes finitely many
+    coordinates one at a time, by induction on a finite set of indices
+    from [exists_finset_piecewise_mem_of_mem_nhds], with classical
+    decidable equality; the decidable paths here take its place. Both
+    products are taken under [PropResizing] and [Univalence], which
+    ProductTopology's [continuous_pair] and PiTopology's
+    [continuous_pi] use.
     Original over Connected, ProductTopology and PiTopology; the
     statement shapes are Mathlib's [IsPreconnected.prod],
     [IsConnected.prod], [isPreconnected_univ_pi] and
     [isConnected_univ_pi] (Mathlib, commit
     56a005855ea17e0b0958f73ec801ae140b0a1679,
-    [Topology.Connected.Basic]).
+    [Topology.Connected.Basic]). [isConnected_univ_pi] is an iff for
+    any index type; [connected_pi] is its backward direction only, for
+    an index with decidable paths and with the product's inhabitation
+    a hypothesis in place of each factor's.
     Contents:
     1. Two factors
     2. Updating one coordinate

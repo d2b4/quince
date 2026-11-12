@@ -12,9 +12,10 @@
 
     With the Boolean prime ideal theorem, Hierarchy/LatticeHom's
     [HasPrimeFilters], every nonzero element lies in a basic open
-    ([stone_separate]); two elements with the same basic open are equal
-    ([stone_injective]), the injectivity half of Gehrke and van Gool's
-    Corollary 3.41; and the space is compact ([compact_stone]). For
+    ([stone_separate]); under [ExcludedMiddle], two elements with the
+    same basic open are equal ([stone_injective]), the injectivity half
+    of Gehrke and van Gool's Corollary 3.41, and the space is compact
+    ([compact_stone], also under [Funext]). For
     compactness, a cover by opens is refined to the basic opens inside
     its members; if no finitely many of them cover, the complements of
     their elements have nonzero finite meets, and a homomorphism [true]

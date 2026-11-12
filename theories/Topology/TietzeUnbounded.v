@@ -10,6 +10,9 @@
     [squash o f] with values in [(-1, 1)] ([tietze_open_interval]).
     Then [unsquash o (k g1)] extends [f]. Badzioch composes with an
     arbitrary homeomorphism of [R] with [(-1, 1)]; here it is [squash].
+    The hypotheses are TietzeStep's and Tietze's: [PropResizing],
+    [Univalence], [ExcludedMiddle], and dependent choice on
+    [nat * dyadic_stage X] (Urysohn's lemma) and on [nat * (X -> R)].
 
     Original, following Badzioch, MTH 427/527 Introduction to Topology I
     (lecture notes, University at Buffalo, dated 2018-08-07): Theorem
@@ -95,7 +98,7 @@ Section TietzeUnbounded.
 
   (** * 2. Extending into [(-1, 1)] *)
 
-  (** The first paragraph of Badzioch's proof of 11.8. *)
+  (** The second paragraph of Badzioch's proof of 11.8. *)
   Lemma tietze_open_interval (g : {x : X & A x} -> R) (cg : IsContinuous g)
     (hg : forall p, Rabs (g p) < 1)
     : merely {G : X -> R & IsContinuous G * (forall x, Rabs (G x) < 1)
