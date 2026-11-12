@@ -8,7 +8,10 @@
 
     Original (Euler 1763; Fermat 1640), with Mathlib
     [ZMod.pow_totient], [ZMod.pow_card_sub_one_eq_one] and
-    [Int.ModEq.pow_card_sub_one_eq_one] as the statement list only.
+    [Int.ModEq.pow_card_sub_one_eq_one] (FieldTheory.Finite.Basic, read
+    at [56a00585]) as the statement list only. Mathlib's
+    [ZMod.pow_totient] is for any [n] and a unit of [ZMod n]; here [n]
+    is positive and the unit is the class of an [x] coprime to [n].
 
     Contents:
     1. Powers of classes

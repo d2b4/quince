@@ -6,8 +6,9 @@
     field, and so, for the apartness [x <> y], a field.
 
     Original, with Mathlib [ZMod] ([ZMod.instField] for a prime modulus)
-    and Rocq Stdlib ZArith.Znumtheory ([prime_rel_prime]) as the
-    statement list only.
+    as the statement list only, and Rocq Stdlib ZArith.Znumtheory
+    ([prime_rel_prime]) for a step of the proof, through PrimeDivides'
+    [int_coprime_prime].
 
     Contents:
     1. The inverse

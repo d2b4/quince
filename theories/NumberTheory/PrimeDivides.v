@@ -4,9 +4,11 @@
     dividing [x y] divides [x] or [y], and a prime is coprime to exactly
     the integers it does not divide.
 
-    Original, with Rocq Stdlib ZArith.Znumtheory ([prime_mult],
-    [prime_rel_prime], [rel_prime_prime], rocq-stdlib 9.1.0) as the
-    statement list only, over Combinatorics/NatDivision ([IsPrime],
+    Original, with Rocq Stdlib 9.1.0 as the statement list only:
+    ZArith/Znumtheory.v [prime_mult] (line 666) and [prime_rel_prime]
+    (644), and [Z.coprime_prime_l_iff] (ZArith/Zdivisibility.v, line
+    143) for the converse; the prime is a natural [Prime], cast to the
+    integers. Over Combinatorics/NatDivision ([IsPrime],
     [Prime], [nat_divides_prime_l], [nat_coprime_iff_not_divides]) and
     Combinatorics/PrimeDividesPrime ([prime_not_divides_one]), where
     that lemma and [prime_divides_prime] moved on 2026-11-01.

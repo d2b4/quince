@@ -5,7 +5,10 @@
 
     Original (Wilson's theorem, first proved by Lagrange in 1771; the
     pairing proof is Gauss's), with Mathlib [ZMod.wilsons_lemma] and
-    [Nat.prime_iff_fac_equiv_neg_one] as the statement list only.
+    [Nat.prime_iff_fac_equiv_neg_one] (NumberTheory.Wilson, read at
+    [56a00585]) as the statement list only. Of the latter only the
+    forward direction is proved; the converse, that [(n - 1)! ≡ -1]
+    makes [n ≠ 1] prime, is not.
 
     Contents:
     1. Wilson's theorem in [zmod p]

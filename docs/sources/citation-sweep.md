@@ -67,8 +67,12 @@ A row names the source's version and the locator read, and the date.
    `Experiments/SpecEquiv` (original, citing no work), and section 9's 124
    unswept files its map file names (120 under `theories/Algebra/`, four
    under `theories/Hierarchy/`), which finished both; 7 were overstated,
-   mostly headers citing a lemma the file does not state. Section 10 is
-   next.
+   mostly headers citing a lemma the file does not state. Batch 145
+   (2026-11-12) swept section 10's 25 unswept files its map file names
+   (19 under `theories/NumberTheory/`, five under `theories/Algebra/`,
+   `Combinatorics/PrimeDividesPrime`), which finished it; 8 cited the
+   wrong result, mostly Stdlib names that 9.1.0 lacks, and two cite
+   Gauss's *Disquisitiones*, unread. Section 11 is next.
 
 The back-fill of 2026-11-11 gave the 92 verdicts "differs, says so" and
 "overstated, reworded" recorded before batch 22 their remainders under
@@ -91,11 +95,11 @@ none overstated, but one cited the wrong page and one the wrong section.
 
 | Verdict | Files |
 | --- | --- |
-| matches | 1046 |
-| differs, says so | 704 |
-| overstated, reworded | 329 |
-| wrong result or page | 188 |
-| source unread | 41 |
+| matches | 1050 |
+| differs, says so | 714 |
+| overstated, reworded | 330 |
+| wrong result or page | 196 |
+| source unread | 43 |
 
 ## Report (2026-11-11)
 

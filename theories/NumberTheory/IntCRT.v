@@ -6,9 +6,10 @@
     9, so its Chinese remainder theorem applies to them; the two
     congruences are its combination lemma read in [zmod].
 
-    Original, section 9's ChineseRemainder specialised, with Rocq Stdlib
-    ZArith.Znumtheory and Mathlib [Int.chineseRemainder] as the
-    statement list only.
+    Original, section 9's ChineseRemainder specialised, with Mathlib
+    [Nat.chineseRemainder] and [Nat.chineseRemainder_modEq_unique] as
+    the statement list only, over the integers where Mathlib's are
+    natural numbers.
 
     Contents:
     1. Coprime ideals of multiples

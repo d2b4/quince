@@ -4,8 +4,10 @@
     abelian group under multiplication: the inverse of [(x; u)] is
     [(u; x)]. Powers in the group are computed by powers in the ring.
 
-    Original, with Mathlib [IsUnit], [Units] and [Units.instCommGroup]
-    as the statement list only.
+    Original, with Mathlib [IsUnit], [Units] and
+    [Units.instCommGroupUnits] as the statement list only, over a
+    commutative ring rather than a monoid, where an inverse on one side
+    is an inverse on both.
 
     Contents:
     1. The unit predicate

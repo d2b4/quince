@@ -6,9 +6,11 @@
     [0 < u² + v² < 2p], as [⌊√p⌋² < p]; so [u² + v² = p].
 
     Original. The statement is Mathlib's [Nat.Prime.sq_add_sq]
-    (NumberTheory.SumTwoSquares, read at [56a00585]), there proved
-    through the Gaussian integers; the proof by Thue's lemma is the
-    classical one; nothing is copied.
+    (NumberTheory.SumTwoSquares, read at [56a00585]) for [p ≡ 1 (mod 4)]
+    only: its hypothesis [p % 4 ≠ 3] also admits [p = 2 = 1² + 1²],
+    which is not covered here. Mathlib proves it through the Gaussian
+    integers; the proof by Thue's lemma is the classical one; nothing is
+    copied.
 
     Contents:
     1. Squares of absolute values

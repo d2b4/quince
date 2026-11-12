@@ -8,9 +8,10 @@
     decidable paths.
 
     Original, with Mathlib [ZMod] ([ZMod.intCast_eq_intCast_iff_dvd_sub],
-    [ZMod.intCast_zmod_eq_zero_iff_dvd]) and Rocq Stdlib
-    ZArith.Znumtheory as the statement list only, over section 9's
-    QuotientRing.
+    [ZMod.intCast_zmod_eq_zero_iff_dvd]) as the statement list only,
+    for an integer modulus where Mathlib's is natural, and Rocq Stdlib
+    ZArith.Znumtheory's [Zdivide_dec] for the decidable divisibility the
+    test rests on, over section 9's QuotientRing.
 
     Contents:
     1. The ring

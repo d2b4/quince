@@ -7,7 +7,8 @@
     no Univalence is needed, and the inverse computes.
 
     Original, section 9's ChineseRemainder specialised, with Mathlib
-    [ZMod.chineseRemainder] as the statement list only.
+    [ZMod.chineseRemainder] as the statement list only, for positive
+    [m] and [n] where Mathlib's allows either to be zero.
 
     Contents:
     1. The map

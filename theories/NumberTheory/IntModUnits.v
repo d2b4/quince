@@ -5,8 +5,11 @@
     RingUnits.v's predicate.
 
     Original, with Mathlib [ZMod] ([ZMod.unitOfCoprime],
-    [ZMod.isUnit_iff_coprime]) and Rocq Stdlib ZArith.Znumtheory
-    ([rel_prime_bezout], [bezout_rel_prime]) as the statement list only.
+    [ZMod.isUnit_iff_coprime]) as the statement list only, for integers
+    [x] and [n] where Mathlib's are natural, and Rocq Stdlib
+    ZArith.Znumtheory ([rel_prime_bezout], [bezout_rel_prime]) for the
+    Bézout steps of the proof, through IntBezout's
+    [int_coprime_iff_bezout].
 
     Contents:
     1. Units and coprimality

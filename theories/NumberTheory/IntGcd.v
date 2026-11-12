@@ -5,10 +5,13 @@
     commutative and associative, ignores signs, has [gcd x 0 = |x|] and
     [gcd x 1 = 1], and is zero exactly at [(0, 0)].
 
-    Original, with Rocq Stdlib ZArith.Znumtheory ([Zis_gcd], [Z.gcd],
-    [Zis_gcd_unique], [Z.gcd_comm], [Z.gcd_assoc], [Z.gcd_opp_l],
-    [Z.gcd_0_r], [Z.gcd_1_r], [Z.gcd_eq_0], rocq-stdlib 9.1.0) as the
-    statement list only, over the kernel's [nat_gcd] and
+    Original, with Rocq Stdlib 9.1.0 as the statement list only:
+    [Zis_gcd] (ZArith/Znumtheory.v, line 221), [Z.gcd]
+    (ZArith/BinIntDef.v, line 244), [Z.gcd_unique] (197), [Z.gcd_comm]
+    (239), [Z.gcd_assoc] (245), [Z.gcd_1_r] (268) and [Z.gcd_eq_0]
+    (289) of Numbers/NatInt/NZGcd.v, and [Z.gcd_opp_l] (91) and
+    [Z.gcd_0_r] (119) of Numbers/Integer/Abstract/ZGcd.v; over the
+    kernel's [nat_gcd] and
     Combinatorics/NatDivision ([nat_divides_l_gcd], [nat_divides_r_gcd],
     [nat_gcd_unique]).
 

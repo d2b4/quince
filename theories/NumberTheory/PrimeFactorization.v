@@ -4,9 +4,10 @@
     product are permutations of each other, by Euclid's lemma for list
     products and cancellation of the head.
 
-    Original, with Rocq Stdlib's statement of the theorem in
-    ZArith.Znumtheory ([prime]) and Lists.Permutation for the
-    vocabulary only, over Combinatorics/NatDivision
+    Original, with Rocq Stdlib 9.1.0 for the vocabulary only: the
+    predicate [prime] (ZArith/Znumtheory.v, line 592) and
+    [Permutation] (Sorting/Permutation.v, line 27); Stdlib states no
+    factorization theorem. Over Combinatorics/NatDivision
     ([prime_factorization], whose comment leaves uniqueness open).
 
     Contents:

@@ -7,11 +7,13 @@
     unchanged by negating the divisor and preserved by ring
     homomorphisms. Only zero is divisible by zero.
 
-    Original, with Rocq Stdlib ZArith.Znumtheory ([Zdivide_refl],
-    [Zdivide_trans], [Zdivide_0], [Zdivide_1], [Zdivide_mult_l],
-    [Zdivide_plus_r], [Zdivide_opp_l], [Zdivide_0_l], rocq-stdlib
-    9.1.0) as the statement list only, generalised from the integers
-    to a commutative ring.
+    Original, with Rocq Stdlib 9.1.0 as the statement list only,
+    generalised from the integers to a commutative ring: in
+    ZArith/Znumtheory.v [Zone_divide] (line 47), [Zdivide_0] (49),
+    [Zdivide_plus_r] (55), [Zdivide_mult_l] (59) and [Zdivide_opp_l]
+    (76); and [Z.divide_0_l], [Z.divide_refl] and [Z.divide_trans]
+    (Numbers/NatInt/NZGcd.v, lines 66, 100 and 105), which have no
+    [Zdivide_] names in 9.1.0.
 
     Contents:
     1. Reflexivity, transitivity, zero and one

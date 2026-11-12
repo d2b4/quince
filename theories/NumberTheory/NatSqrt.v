@@ -3,9 +3,11 @@
     of [n + 1] is [r + 1] when [(r + 1)² ≤ n + 1], else [r]. A prime is
     not a square, so its root [r] has [r² < p].
 
-    Original. Mathlib's [Nat.sqrt] with [Nat.sqrt_le'] and
+    Original. [Nat.sqrt] with Mathlib's [Nat.sqrt_le'] and
     [Nat.lt_succ_sqrt'] (Mathlib.Data.Nat.Sqrt, read at [56a00585]) is
-    the statement; its definition is not followed.
+    the statement, with [r · r] for [r ^ 2]; [Nat.sqrt] itself is
+    defined upstream of Mathlib, not in that module, and its definition
+    is not followed.
 
     Contents:
     1. The root

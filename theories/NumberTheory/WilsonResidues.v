@@ -5,7 +5,10 @@
     member.
 
     Original, the list on which Wilson.v pairs residues with their
-    inverses; Mathlib [ZMod.prod_Ico_one_prime] for the shape.
+    inverses; Mathlib [ZMod.prod_Ico_one_prime] (NumberTheory.Wilson,
+    read at [56a00585]), that the product over [Ico 1 p] is [-1], for
+    the shape only: here the product is the class of [m!], and Wilson.v
+    proves it [-1] at [m = p - 1].
 
     Contents:
     1. The list and its product

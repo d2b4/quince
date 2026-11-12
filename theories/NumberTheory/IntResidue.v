@@ -5,9 +5,14 @@
     [(n - (m + 1) mod n) mod n]. Two naturals below [n] whose
     difference [n] divides are equal.
 
-    Original, with Rocq Stdlib ZArith ([Z.mod_pos_bound], [Z.mod_unique],
-    [Z.mod_divide], rocq-stdlib 9.1.0) as the statement list only, over
-    Combinatorics/NatDivision ([nat_div_mod_spec''], [nat_mod_lt_r]).
+    Original, with Rocq Stdlib 9.1.0 as the statement list only:
+    [Z.mod_pos_bound] (ZArith/BinInt.v, line 789) and the case
+    [0 <= r < b] of [Z.mod_unique] (Numbers/Integer/Abstract/
+    ZDivFloor.v, line 100), with [n] dividing [x - r] in place of an
+    explicit quotient. [Z.mod_divide] (Numbers/Integer/Abstract/
+    ZLcm.v, line 89), that [x mod n = 0] exactly when [n] divides [x],
+    is not proved here. Over Combinatorics/NatDivision
+    ([nat_div_mod_spec''], [nat_mod_lt_r]).
 
     Contents:
     1. Residues below [n] are determined by their class

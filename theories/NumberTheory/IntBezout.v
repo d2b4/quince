@@ -6,10 +6,14 @@
     Gauss's lemma: a divisor of [y z] coprime to [y] divides [z]; and
     coprime divisors of [z] have a product dividing [z].
 
-    Original, with Rocq Stdlib ZArith.Znumtheory ([Zis_gcd_bezout],
-    [rel_prime], [rel_prime_bezout], [bezout_rel_prime], [Gauss],
-    [rel_prime_sym], [rel_prime_mult] for the shape of the product
-    lemma, rocq-stdlib 9.1.0) as the statement list only, over
+    Original, with Rocq Stdlib 9.1.0 ZArith/Znumtheory.v as the
+    statement list only: [Zis_gcd_bezout] (line 378), here for the gcd
+    [int_gcd] only, not every [d] with [Zis_gcd]; [rel_prime] (407),
+    here [gcd = 1] as in [Z.coprime], equivalent by
+    [rel_prime_iff_coprime] (409); [rel_prime_bezout] (424),
+    [bezout_rel_prime] (430), [Gauss] (440) and [rel_prime_sym] (521).
+    Stdlib has no form of the product lemma; its [rel_prime_mult]
+    (452), coprimality to a product, is not proved here. Over
     Combinatorics/NatDivision ([NatBezout], [nat_bezout]), which
     states Bézout over the naturals as
     [a n = d + b m] in one of the two orders; here the signs are

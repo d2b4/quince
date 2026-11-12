@@ -6,10 +6,11 @@
     a divisor of a non-zero integer is no larger in absolute value; and
     the divisors of one are one and minus one.
 
-    Original, with Rocq Stdlib ZArith.Znumtheory ([Zdivide_dec],
-    [Zdivide_antisym], [Zdivide_bounds], [Zdivide_1], rocq-stdlib
-    9.1.0) as the statement list only, over
-    Combinatorics/NatDivision.
+    Original, with Rocq Stdlib 9.1.0 as the statement list only:
+    ZArith/Znumtheory.v [Zdivide_dec] (line 134), [Zdivide_bounds]
+    (116) and [Zdivide_1] (111), and [Z.divide_antisym]
+    (Numbers/Integer/Abstract/ZGcd.v, line 72), which has no
+    [Zdivide_antisym] name in 9.1.0; over Combinatorics/NatDivision.
 
     Contents:
     1. Agreement with the kernel's divisibility of naturals

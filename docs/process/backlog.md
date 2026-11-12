@@ -519,3 +519,11 @@ maintain status columns. Pitfalls met while proving are in
   *Homology*, credited for the 3×3 lemmas in `Categories/WildThreeByThree`
   through Coq-HoTT's comment. Read them and confirm each credit and
   locator, in `docs/sources/citation-sweep/07-category-theory.md`.
+- 2026-11-12: the citation sweep of section 10 (batch 145) marked
+  `Algebra/InversePairs` and `Algebra/WilsonField` source unread: both
+  credit Gauss's pairing proof of Wilson's theorem to *Disquisitiones
+  Arithmeticae*, art. 77, and no copy is in the library. The Latin first
+  edition (1801) is in the public domain. Read the article and record the
+  verdicts in `docs/sources/citation-sweep/10-number-theory.md`. The same
+  section's headers credit Euler (1763), Fermat (1640), Lagrange (1771),
+  Ivory (1806) and Thue without a locator; those were not checked.
