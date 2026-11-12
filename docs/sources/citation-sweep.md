@@ -58,7 +58,8 @@ A row names the source's version and the locator read, and the date.
    38 under `Measure/`, 21 under `Analysis/`, `LinearAlgebra/Symmetric`,
    `Statistics/LinearRegression`); 82 were overstated, mostly StatsBook
    files stating a page's theorem about random variables while proving
-   real-number algebra, and seven of them state `H -> H` (defect S6-32).
+   real-number algebra, and seven of them state `H -> H` (defect S6-32,
+   fixed in batch 138 by deleting them and six of their files).
    Section 7 is next.
 
 The back-fill of 2026-11-11 gave the 92 verdicts "differs, says so" and

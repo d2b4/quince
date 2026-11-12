@@ -70,13 +70,10 @@
 | P65 (lfe-lme) | `theories/StatsBook/LfeLme.v` | 15 | mechanical (`ap011` for `subst`; two models in one family, the family evidence by marginal probability not proved, only the substitution `p(y\|m) = exp LME`) |
 | P72 (logreg-lonp) | `theories/StatsBook/LogregLonp.v` | 25 | adapted (a step of P72's proof at base `e`, for one number `p`, not its theorem; two order hypotheses for the conjunction; positivity lemmas before `field_lra`) |
 | P72 (logreg-lonp), its last step | `theories/StatsBook/LogregPnlo.v` | 19 | adapted (positivity lemmas before `field_lra`; cited to P105 (logreg-pnlo) until 2026-11-12, whose theorem it does not prove: it is P72's last step `b^l / (1 + b^l) = 1 / (1 + b^(-l))` at base `e`) |
-| P53 (mean-lin) | `theories/StatsBook/MeanLin.v` | 25 | mechanical (both equations taken as hypotheses: nothing of P53 proved; for random variables `Probability/Expectation`'s `expect_plus`, `expect_scal`) |
 | P54 (mean-mono) | `theories/StatsBook/MeanMono.v` | 15 | adapted (P54's last step only, linearity and non-negativity of `E(Y - X)` as hypotheses on real numbers) |
 | (original, no page) | `theories/StatsBook/MeanMinimizesSse.v` | 111 | adapted (the list lemmas moved to `StatsLibList`) |
 | P469 (mean-mse) | `theories/StatsBook/MeanMse.v` | 31 | adapted (moments as real numbers, no variable; a minimiser, not the unique one; restated: the unused variance hypothesis dropped; `Rle_0_sqr` and `Rplus_le_compat_l` for `lra`) |
-| P55 (mean-mult) | `theories/StatsBook/MeanMult.v` | 26 | mechanical (part 1 taken as its own hypothesis; of part 2 only the arithmetic `1/2 ≠ 1/4`, the dependent Bernoulli variables not modelled) |
-| P52 (mean-nonneg) | `theories/StatsBook/MeanNonneg.v` | 15 | mechanical (the inequality taken as its own hypothesis: nothing of P52 proved; for random variables `Probability/Expectation`'s `expect_nonneg`) |
-| P291 (mean-tot) | `theories/StatsBook/MeanTot.v` | 15 | mechanical (a two-cell form taken as its own hypothesis: nothing of P291 proved) |
+| P55 (mean-mult) | `theories/StatsBook/MeanMult.v` | 26 | mechanical (nothing of part 1, whose statement as its own hypothesis was deleted 2026-11-12, S6-32; of part 2 only the arithmetic `1/2 ≠ 1/4`, the dependent Bernoulli variables not modelled) |
 | P167 (momcent-1st) | `theories/StatsBook/MomcentFirst.v` | 13 | mechanical (the last step `E X - E X = 0` only, `E X` a real number; the linearity step not proved) |
 | P173 (momcent-2nd) | `theories/StatsBook/MomcentSecond.v` | 19 | adapted (the centred form is `StatsLibCov`'s `var_centered`, also used by `VarMean`; moments as real numbers, the variance as `E X² - (E X)²`, the linearity step not proved) |
 | P171 (momraw-1st) | `theories/StatsBook/MomrawFirst.v` | 17 | mechanical (`momraw1 E_X = E_X - 0`, the centring outside the expectation; `E X` a real number) |
@@ -90,12 +87,9 @@
 | P245 (prob-comp) | `theories/StatsBook/ProbComp.v` | 13 | adapted (probabilities as real numbers, `P(A) + P(Aᶜ) = 1` a hypothesis; the rearrangement only) |
 | P244 (prob-emp) | `theories/StatsBook/ProbEmp.v` | 15 | mechanical (probabilities as real numbers, finite additivity `P(A) = P(A) + P(∅)` a hypothesis, where P244 argues by countable additivity) |
 | P242 (prob-exc) | `theories/StatsBook/ProbExc.v` | 15 | adapted (the last step of P242's proof for probabilities as real numbers, the addition law a hypothesis; not its theorem) |
-| P249 (prob-exh) | `theories/StatsBook/ProbExh.v` | 21 | adapted (no proof: the hypothesis is the conclusion's two-set case, P(B1) + P(B2) = 1; nothing of P249 is proved) |
-| P319 (prob-exh2) | `theories/StatsBook/ProbExh2.v` | 14 | adapted (the statement is `ProbExh`'s, its hypothesis the conclusion's two-set case, proved in one line from it; nothing of P319 is proved) |
 | P241 (prob-ind) | `theories/StatsBook/ProbInd.v` | 25 | adapted (probabilities as real numbers: independence the product hypothesis, `cond_prob` `StatsLibRatios`' ratio, in place of a local `cond_prob_ind`, the denominators non-zero by hypothesis) |
 | P243 (prob-mon) | `theories/StatsBook/ProbMon.v` | 16 | adapted (the last step of P243's proof for probabilities as real numbers, `P(B) = P(A) + P(B \ A)` a hypothesis; not its theorem) |
 | P246 (prob-range) | `theories/StatsBook/ProbRange.v` | 16 | adapted (the last step of P246's proof for probabilities as real numbers, the first axiom and the complement law hypotheses; not its theorem) |
-| P248 (prob-tot) | `theories/StatsBook/ProbTot.v` | 14 | adapted (no proof: the hypothesis is the conclusion's two-set case; nothing of P248 is proved) |
 | P14 (rsq-mll) | `theories/StatsBook/RsqMll.v` | 16 | adapted (2026-11-12, S6-31: `mll_rss`, the MLL through RSS of P/mlr-mll, a definition whose derivation is not proved; the step `exp(ΔMLL)^(-2/n) = RSS/TSS`, a hypothesis until then, proved with `Rpower`; page at `c93146bf` read 2026-11-12) |
 | P440 (rsq-resvar) | `theories/StatsBook/RsqResvar.v` | 25 | adapted (`RSS`, `TSS` as real numbers, the page's definitions of `σ̂²` and `s²` hypotheses, no regression; `rsq` is `StatsLibRatios`', in place of a local `rsq_rss`) |
 | P407 (skew-mean) | `theories/StatsBook/SkewMean.v` | 23 | adapted (moments as real numbers, no variable; the expansion by linearity the definition `skew_centered`) |

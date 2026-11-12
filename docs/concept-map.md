@@ -99,20 +99,3 @@ reading lists of sections 22–32, with proof ideas, are under
 ## Known defects, in the order the process takes them
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
-
-S6-32, found by the citation sweep of section 6 (batch 136, 2026-11-12):
-seven theorems under `theories/StatsBook/` state `H -> H`, their
-conclusion as their hypothesis, and prove nothing: `ProbExh`'s
-`prob_exh_2`, `ProbExh2`'s `prob_exh2`, `ProbTot`'s `prob_tot`,
-`MeanLin`'s `mean_add` and `mean_scal`, `MeanNonneg`'s `mean_nonneg`,
-`MeanTot`'s `mean_tot` and `MeanMult`'s `mean_mult`. The sweep reworded
-their headers and ledger rows to say so; the statements are unchanged.
-Fix, one batch: restate each over events and random variables where the
-library has them (`Probability/FiniteSpace`, `Conditional` and
-`Expectation`: `prob_split`, `expect_plus`, `expect_scal`,
-`expect_nonneg`), if the layer table in
-[imports-and-layers.md](standards/imports-and-layers.md) lets
-`StatsBook/` import them, or else delete the theorem with its ledger row
-and map mention; search for other `H -> H` statements in the library
-first.
-

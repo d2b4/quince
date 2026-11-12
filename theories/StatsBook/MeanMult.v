@@ -2,18 +2,17 @@
     StatProofBook P55 (mean-mult), whose theorem is
     Part 1: If X, Y independent, then E[XY] = E[X]*E[Y].
     Part 2: For dependent X, Y it can fail.
-    This file models no variable. [mean_mult] states part 1 as its own
-    hypothesis and proves nothing of it. [mean_nonmult_example] proves
-    the arithmetic that ends part 2's counterexample, 1/2 <> 1/4, as:
-    no x has x * 2 = 1 and x = x * x; the dependent Bernoulli variables
-    are not modelled.
+    This file models no variable and proves nothing of part 1.
+    [mean_nonmult_example] proves the arithmetic that ends part 2's
+    counterexample, 1/2 <> 1/4, as: no x has x * 2 = 1 and x = x * x;
+    the dependent Bernoulli variables are not modelled.
 
     Source: StatProofBook P55 (mean-mult), "(Non-)Multiplicativity of
     the expected value", Joram Soch, 2020-02-17,
     https://statproofbook.github.io/P/mean-mult.
     Layer: StatsBook.
     License: CC BY-SA 4.0. This file is an adaptation (a formal proof of
-    the last arithmetic of the stated theorem's part 2; part 1 is a hypothesis);
+    the last arithmetic of the stated theorem's part 2; nothing of part 1);
     see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)
 
@@ -21,17 +20,6 @@ From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import Operations Notations.
 From Quince.Reals Require Import Axioms Ring Order.
 Local Open Scope hierarchy_scope.
-
-(** Part 1, as its own hypothesis: nothing is proved. In P55's proof,
-    under independence E[XY] = E[X]*E[Y] because independence means
-    the joint pmf/pdf factors: p(x,y) = p(x)*p(y),
-    which implies E[XY] = sum/integral x*y*p(x)*p(y) = E[X]*E[Y]. *)
-Theorem mean_mult : forall E_XY E_X E_Y : R,
-  E_XY = E_X * E_Y ->
-  E_XY = E_X * E_Y.
-Proof.
-  intros ? ? ? H. exact H.
-Qed.
 
 (** Part 2: Counterexample with dependent Bernoulli RVs.
     Joint: P(0,0)=1/2, P(0,1)=0, P(1,0)=0, P(1,1)=1/2.
