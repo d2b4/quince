@@ -9,11 +9,14 @@
     categories of elements over [C].
 
     Translated from UniMath CategoryTheory.Elements ([cat_of_elems],
-    [cat_of_elems_mor_eq], [cat_of_elems_forgetful],
-    [reflects_isos_cat_of_elems_forgetful], [cat_of_elems_on_nat_trans];
-    Dan Grayson, Anders Mörtberg) into the Coq-HoTT foundation; the
-    operation instances are on the sigma type of objects, not a
-    displayed category's total category.
+    [cat_of_elems_forgetful], [is_z_iso_cat_of_elems]; Dan Grayson,
+    Anders Mörtberg) into the Coq-HoTT foundation; the operation
+    instances are on the sigma type of objects, not a displayed
+    category's total category. [path_elem_mor] and
+    [elements_on_nattrans] follow [cat_of_elems_mor_eq] and
+    [cat_of_elems_on_nat_trans] of the module's earlier, sigma-type
+    version, which it keeps only inside a comment; the functoriality in
+    the functor has no compiled counterpart there.
 
     Contents:
     1. The precategory of elements

@@ -9,10 +9,14 @@
     extension.
 
     Translated from UniMath CategoryTheory.LeftKanExtension ([lan_point],
-    [lan_mor], [lan], [lan_commute], [lan_nat_trans]; the module names
-    no author) into the Coq-HoTT foundation; reproved for sets with the
-    colimit written as the kernel's set quotient, not taken from a
-    general colimit construction.
+    [lan_mor], [lan], [lan_commute]; the module names no author) into
+    the Coq-HoTT foundation; reproved for sets with the colimit written
+    as the kernel's set quotient, not taken from a general colimit
+    construction. The factorisation of section 3 is the universal
+    property upstream obtains through the counit of
+    [lan_precomposition_are_adjoints]; upstream's [lan_nat_trans], the
+    extension of [F => G] to the extensions of [F] and [G], is not
+    ported.
 
     Contents:
     1. The extension at an object, and its functoriality

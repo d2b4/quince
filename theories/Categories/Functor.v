@@ -1,8 +1,7 @@
 (** Functors between precategories: the record [Functor] of an object
     map [fobj] and a morphism map [fmor] that preserves identities and
     composition, with named projections; the identity functor,
-    composition of functors, the opposite of a functor, and the
-    monotone maps of preorders as functors.
+    composition of functors and the opposite of a functor.
 
     Translated from UniMath CategoryTheory.Core.Functors ([functor_data],
     [is_functor], [functor_id], [functor_comp], [functor_identity],

@@ -11,7 +11,9 @@
     ([is_cartesian_sfib], [isaprop_is_cartesian_sfib],
     [cartesian_factorization_sfib] and its laws,
     [z_iso_is_cartesian_sfib], [comp_is_cartesian_sfib],
-    [lift_unique_sfib]; Niels van der Weide) into the Coq-HoTT
+    [lift_unique_sfib], whose two isomorphisms [β₁], [β₂] from the
+    bases onto a common object are here one isomorphism [i] between
+    the bases; Niels van der Weide) into the Coq-HoTT
     foundation, the definition of a cartesian morphism for a functor
     rather than for a displayed category. That a cartesian morphism
     over an isomorphism is one follows

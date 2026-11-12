@@ -4,13 +4,17 @@
     chooses one for every [e] and [f], and [p] is a fibration when each
     exists merely. A cleaving gives the lifts of the Street form, over
     [f] up to an isomorphism of the base; two lifts of one map have
-    isomorphic domains over the identity; the identity functor has the
-    cleaving lifting [f] by itself.
+    isomorphic domains, over the isomorphism of their two paths to
+    [b]; the identity functor has the cleaving lifting [f] by itself.
 
     Translated from UniMath CategoryTheory.DisplayedCats.Fibrations
-    ([cartesian_lift], [cleaving], [is_fibration]) and
-    CategoryTheory.DisplayedCats.StreetFibration ([street_fib],
-    [fibration_is_street_fib]; Niels van der Weide) into the Coq-HoTT
+    ([cartesian_lift], [cleaving], [is_cleaving], the mere existence
+    of lifts, here [IsFibration], and [cartesian_lifts_iso], there over
+    the identity of the base) and
+    CategoryTheory.DisplayedCats.StreetFibration ([street_fib], a
+    choice of Street lifts where [IsStreetFibration] asks that each
+    merely exist, and [fibration_is_street_fib], from a cleaving there
+    and here from [IsFibration]; Niels van der Weide) into the Coq-HoTT
     foundation, for a functor rather than a displayed category; the
     lift's object lies over [b] by a path, the strict form of
     Grothendieck's definition, as Jacobs, "Categorical Logic and Type

@@ -78,11 +78,11 @@
 | UniMath.OrderTheory.DCPOs.Examples.BinarySums (sections 2-4) | `theories/OrderTheory/BinarySumDCPO.v` | 755 | reproved (cofinality lemma replaces rewriting along suprema) |
 | UniMath.OrderTheory.DCPOs.Examples.Sums | `theories/OrderTheory/SumDCPO.v` | 442 | reproved (the common index is a proposition; fibres by transport; one transport lemma replaces the rewriting) |
 | UniMath.OrderTheory.DCPOs.FixpointTheorems.Pataraia | `theories/OrderTheory/Pataraia.v` | 295 | mechanical (progressive maps are a record, not a sigma type) |
-| UniMath.CategoryTheory.Core.Categories, opp_precat, Categories.HSET.Core, Core.PosetCat, Core.TransportMorphisms (induced_precategory, added 2026-10-21) | `theories/Categories/Category.v` | 1319 | reproved [20] |
+| UniMath.CategoryTheory.Core.Categories, opp_precat, Categories.HSET.Core, Core.PosetCat, Core.TransportMorphisms (induced_precategory, added 2026-10-21) | `theories/Categories/Category.v` | 1474 | reproved [20] |
 | UniMath.CategoryTheory.Core.Functors (identity, composite), opp_precat | `theories/Categories/Functor.v` | 2000 | reproved (partial: a record with named projections) |
 | UniMath.CategoryTheory.Core.NaturalTransformations, whiskering | `theories/Categories/NaturalTransformation.v` | 1016 | reproved [21] |
 | UniMath.CategoryTheory.FunctorCategory | `theories/Categories/FunctorCategory.v` | 626 | reproved (partial: local named instances, the record the interface) |
-| UniMath.CategoryTheory.Core.Isos (identity, composite, inverse), Core.Univalence | `theories/Categories/Iso.v` | 977 | reproved (partial: records `IsIso` and `Iso` with named projections; `IsIso` a proposition by uniqueness of inverses) |
+| UniMath.CategoryTheory.Core.Isos (z_iso: identity, composite, inverse), opp_precat (opp_z_iso), Core.Univalence (idtoiso) | `theories/Categories/Iso.v` | 1917 | reproved (partial: records `IsIso` and `Iso` with named projections, upstream's `is_z_isomorphism` and `z_iso`, not its `is_iso`; `IsIso` a proposition by uniqueness of inverses) |
 | UniMath.CategoryTheory.Core.Univalence, Core.PosetCat, Categories.HSET.Univalence | `theories/Categories/Univalent.v` | 680 | reproved [22] |
 | UniMath.CategoryTheory.yoneda | `theories/Categories/Yoneda.v` | 411 | reproved [23] |
 | UniMath.CategoryTheory.Adjunctions.Core (unit, counit, triangle identities) | `theories/Categories/Adjunction.v` | 1008 | reproved (partial: a record of unit, counit and triangle identities; the hom-set equivalence; the identity adjunction) |
@@ -104,7 +104,7 @@
 | UniMath.CategoryTheory.Monads.KleisliCategory | `theories/Categories/Kleisli.v` | 441 | reproved (partial: since 2026-10-21 the precategory and the two functors are `RelativeKleisli`'s for the monad restricted along the identity; the adjunction by unit and counit; the comparison of monads componentwise) |
 | UniMath.CategoryTheory.Exponentials | `theories/Categories/Exponential.v`, `theories/Categories/CartesianClosed.v` | 1207 | reproved [34] |
 | UniMath.CategoryTheory.Categories.HSET.Structures | `theories/Categories/CartesianClosed.v` | 636 | reproved [35] |
-| UniMath.CategoryTheory.Presheaf, with UniMath.CategoryTheory.FunctorCategory | `theories/Categories/Presheaf.v` | 429 | reproved [36] |
+| UniMath.CategoryTheory.Presheaf, with UniMath.CategoryTheory.FunctorCategory | `theories/Categories/Presheaf.v` | 1055 | reproved [36] |
 | UniMath.CategoryTheory.Elements | `theories/Categories/Elements.v` | 706 | reproved [37] |
 | UniMath.CategoryTheory.RepresentableFunctors.Representation | `theories/Categories/Representable.v` | 1064 | reproved [38] |
 | UniMath.CategoryTheory.Adjunctions.Reflections | `theories/Categories/Reflection.v` | 689 | reproved [39] |
@@ -157,8 +157,8 @@
 | UniMath.CategoryTheory.Monads.RelativeMonads (RelMonadMor, is_nat_trans_RelMonadMor, RelMonad_identity, RelMonad_composition, the precategory) | `theories/Categories/RelativeMonadMor.v` | 1178 | adapted [67] |
 | UniMath.CategoryTheory.Monads.RelativeModules | `theories/Categories/RelativeModule.v` | 370 | adapted [68] |
 | UniMath.CategoryTheory.DisplayedCats.StreetFibration (is_cartesian_sfib, cartesian_factorization_sfib, z_iso_is_cartesian_sfib, comp_is_cartesian_sfib, lift_unique_sfib) | `theories/Categories/CartesianMorphism.v` | 840 | reproved [69] |
-| UniMath.CategoryTheory.DisplayedCats.Fibrations (cartesian_lift, cleaving, is_fibration), StreetFibration (street_fib, fibration_is_street_fib) | `theories/Categories/Fibration.v` | 3053 | reproved [70] |
-| UniMath.CategoryTheory.DisplayedCats.Codomain (cartesian_iff_isPullback, cod_disp_cleaving) | `theories/Categories/CodomainFibration.v` | 561 | reproved [71] |
+| UniMath.CategoryTheory.DisplayedCats.Fibrations (cartesian_lift, cleaving, is_cleaving, cartesian_lifts_iso), StreetFibration (street_fib, fibration_is_street_fib) | `theories/Categories/Fibration.v` | 3893 | reproved [70] |
+| UniMath.CategoryTheory.DisplayedCats.Codomain (cartesian_iff_isPullback, disp_codomain_cleaving) | `theories/Categories/CodomainFibration.v` | 561 | reproved [71] |
 | UniMath.CategoryTheory.DisplayedCats.Fibrations (is_discrete_fibration, fibration_from_discrete_fibration, disc_fib_from_preshv; for the construction, unique lifts not stated) | `theories/Categories/ElementsFibration.v` | 3053 | reproved [72] |
 | UniMath.CategoryTheory.DisplayedCats.ComprehensionC (comprehension_cat_structure, comprehension) | `theories/TypeTheory/ComprehensionCat.v` | 239 | reproved [73] |
 | UniMath.OrderTheory.DCPOs.Examples.IdealCompletion (sections 1-3) | `theories/OrderTheory/AbstractBasis.v` | 745 | adapted [74] |
@@ -228,7 +228,7 @@ Notes:
 20. (partial: operation classes `Hom`, `CatId`, `CatComp`, the property class `IsPreCategory` with hom-sets a field, the record `PreCategory`; the opposite, preorders, sets and the unit as examples)
 21. (partial: a record, `issig_nattrans` to the sigma type, `path_nattrans` under Funext, identity, vertical composition, whiskering)
 22. (partial: posets univalent by `isequiv_iff_hprop`; sets univalent under Univalence through the kernel's `equiv_path_trunctype` and isomorphisms as equivalences)
-23. (partial: presheaves as functors from the opposite into `hset_precategory`; the lemma as an equivalence by `equiv_adjointify`; full faithfulness from it)
+23. (partial: presheaves as functors from the opposite into `hset_precategory`; the lemma as an equivalence by `equiv_adjointify`; from it, the Yoneda embedding's action on morphisms an equivalence on each hom-set; the functor `yoneda` itself not built)
 24. (partial: universal properties as the kernel's `Contr` on hom-types; uniqueness up to isomorphism; the unit and empty sets)
 25. (partial: universal properties as `Contr` of the factorisations; pairing, uniqueness, precomposition with pairing (`precompWithBinProductArrow`, 2026-11-01), products unique up to isomorphism; sets through the kernel's `isequiv_prod_coind` and `isequiv_sum_ind`)
 26. (partial: the hom action an `IsEquiv`; the inverse's laws by rewriting through `fmor`, not injectivity; reflection as an `Iso`)
@@ -242,10 +242,10 @@ Notes:
 34. (partial: the exponential by its universal property, pairing followed by a product of morphisms (`postcompWithBinProductArrow`, 2026-11-01), the adjunction with the product functor built from it and back; preservation, transport along equivalences and exponents not ported)
 35. (partial: function sets as exponentials; natural numbers object, kernel pairs, epis and the topos structure not ported)
 36. (partial: the terminal object and binary products directly, not from pointwise limits; general limits and colimits, exponentials, sieves and the subobject classifier not ported)
-37. (partial: instances on the sigma type of objects, not a displayed category; pointed sets, univalence and opfibration structure not ported)
+37. (partial: instances on the sigma type of objects, not a displayed category; `path_elem_mor` and `elements_on_nattrans` follow `cat_of_elems_mor_eq` and `cat_of_elems_on_nat_trans`, which the module keeps only inside a comment; pointed sets, univalence and opfibration structure not ported)
 38. (partial: universality as initiality in the category of elements and uniqueness of representations through it; the represented-functor categories and the limit and adjoint representations not ported)
 39. (partial: the universal property as `Contr`; the equivalence of the two data and transport along isomorphisms not ported)
-40. (partial: Kan extensions as reflections along precomposition; the pointwise formula for set-valued functors as a set quotient, not from colimits in a general target)
+40. (partial: Kan extensions as reflections along precomposition, a Kan extension of every functor the hypothesis of the adjunction; the pointwise formula for set-valued functors as a set quotient, not from colimits in a general target; `lan_nat_trans` not ported)
 41. (partial: right Kan extensions as coreflections along precomposition; the pointwise formula for set-valued functors as compatible families, not from limits in a general target)
 42. (partial: one record in place of the displayed sigma types; the opposite structure and the derived laws of sections 2 to 6 left to node (c); since 2026-10-21 (known defect S7-7) the record is `SkewMonoidal`'s data with inverses, triangle and pentagon, the old field names kept as definitions and lemmas)
 43. (partial: the laws by splitting into projections; the properties and closed structure of sections 2 and 3, the bundled `cartesian_monoidalcat` and the lemmas of section 5 not ported; the sets instance is section 4's, not SetCartesianMonoidal's)

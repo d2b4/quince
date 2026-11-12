@@ -8,7 +8,8 @@
     construction of its pseudofunctor; the dependent product of such a
     functor, its oplax limit, is the precategory of sections of that
     projection. [Elements], the category of elements of a set-valued
-    functor, is the case of discrete fibres.
+    functor, is the case of discrete fibres, built there directly; the
+    comparison between the two is not proved.
 
     Re-proved from Coq-HoTT Categories.Grothendieck.PseudofunctorToCat
     ([pseudofunctor_to_cat_assoc_helper],

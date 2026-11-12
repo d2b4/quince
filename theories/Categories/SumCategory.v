@@ -4,16 +4,17 @@
     injections are functors, two functors into a common precategory
     pair into one out of the sum, and two natural transformations pair
     likewise. Swapping the summands is an isomorphism of precategories,
-    its own inverse.
+    whose inverse on objects is the swap back.
 
     Re-proved from Coq-HoTT Categories.Category.Sum ([sum_morphism],
     [sum_identity], [sum_compose], [sum]), Categories.Functor.Sum
     ([inl], [inr], [sum], [swap], [swap_involutive]) and
     Categories.NaturalTransformation.Sum ([sum]); Jason Gross.
     Composition is in diagrammatic order. That swapping is involutive
-    is stated on objects and morphisms, by conversion, and as an
-    isomorphism of precategories ([CategoryIso.Catiso]), where
-    Coq-HoTT proves a path of functors.
+    is stated on objects, by a path for each object, on the morphisms
+    of [C], by conversion, and as an isomorphism of precategories
+    ([CategoryIso.Catiso]); Coq-HoTT's [swap_involutive], a path of
+    functors, is not stated.
 
     Contents:
     1. The sum precategory
@@ -150,7 +151,7 @@ Definition sum_swap (C D : PreCategory) : Functor (sum_precategory C D) (sum_pre
 Example sum_swap_fobj (C D : PreCategory) (a : C) : sum_swap C D (inl a) = inr a := idpath.
 
 (** Swapping twice is the identity, on objects up to a path and on
-    morphisms by conversion. *)
+    the morphisms of [C] by conversion. *)
 Lemma sum_swap_swap_fobj (C D : PreCategory) (s : sum_precategory C D)
   : sum_swap D C (sum_swap C D s) = s.
 Proof. destruct s; reflexivity. Qed.

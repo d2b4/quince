@@ -6,13 +6,14 @@
     into the functor algebras, a full subcategory. The free algebra on
     [X] is [(T X, μ_X)]. Forgetting the structure map is a functor, and
     the free algebras form its left adjoint, with unit [η] and counit
-    the structure maps; the monad of this adjunction has [T] as its
-    functor.
+    the structure maps; the functor of the monad of this adjunction
+    sends [X] to [T X] by conversion ([free_forget_monad_functor]).
 
     Translated from UniMath CategoryTheory.Monads.MonadAlgebras
     ([Algebra], [Algebra_mor], [MonadAlg], [free_Algebra],
-    [forget_Alg], [free_Alg], [free_forgetful_are_adjoints],
-    [forget_free_is_T]; the module names no author) into the Coq-HoTT
+    [forget_Alg], [free_Alg], [free_forgetful_are_adjoints], and of
+    [forget_free_is_T], a path of functors, only its action on
+    objects; the module names no author) into the Coq-HoTT
     foundation; reproved onto records, an algebra being a functor
     algebra of Categories/FunctorAlgebra with a property, where
     upstream repeats the carrier, map and morphisms.

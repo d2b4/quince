@@ -12,7 +12,10 @@
     ([RightKanExtension_from_limits]; Benedikt Ahrens, Ralph Matthes,
     Anders Mörtberg) into the Coq-HoTT foundation; reproved for sets
     with the limit written out as compatible families, not taken from
-    a general limit construction.
+    a general limit construction. Upstream's lemma builds the
+    coreflection of every functor and assembles them into a right
+    adjoint to precomposition; here the coreflection of one functor,
+    which [global_ran_adjunction] in KanExtension assembles.
 
     Contents:
     1. The extension at an object, and its functoriality

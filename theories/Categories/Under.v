@@ -13,7 +13,14 @@
     Original, following Leinster, Basic Category Theory, arXiv:1612.09375v2
     (Cambridge Studies in Advanced Mathematics 143), Corollary 2.3.7,
     printed p. 63, and its Lemma A.2, printed p. 172, which leaves the
-    proof as an exercise.
+    proof as an exercise. Of Corollary 2.3.7 this file proves one step,
+    that the initial objects of [(d ⇒ G)] are the reflections of [d];
+    Reflection's [reflections_adjunction] assembles reflections at
+    every [d] into a left adjoint, and the converse is
+    [reflection_of_adjunction]. Of Lemma A.2 it proves the second
+    statement, completeness under [d], through the limit built here
+    from a preserved limit in [C]; that the projection creates limits
+    is not stated.
 
     Contents:
     1. The category under an object

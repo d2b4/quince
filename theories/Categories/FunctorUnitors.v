@@ -11,11 +11,14 @@
     [left_identity_natural_transformation_2],
     [right_identity_natural_transformation_1],
     [right_identity_natural_transformation_2]) and
-    Categories.NaturalTransformation.Isomorphisms ([iso_whisker_r]); Jason
+    Categories.NaturalTransformation.Isomorphisms ([iso_whisker_l]); Jason
     Gross. Read diagrammatically, Coq-HoTT's left identity
     transformations, between [1 ∘ F] and [F], are [nattrans_id_right]
     and its inverse, and its right identity ones [nattrans_id_left] and
-    its inverse.
+    its inverse; its [iso_whisker_l], the isomorphism [K ∘ s] for [s]
+    an isomorphism and [K] a functor, is [iso_post_whisker], [s ; K]
+    here. Coq-HoTT's [iso_whisker_r], whiskering by a functor applied
+    first, is not stated here.
 
     Contents:
     1. Morphisms of concatenated paths

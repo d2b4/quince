@@ -16,8 +16,11 @@
     [dcate_moveR_Ve], [dcate_moveL_V1], [dcate_moveL_1V],
     [dcate_moveR_V1], [dcate_moveR_1V], [dcate_inv2],
     [dcate_inv_compose], [dcate_inv_V]; the module names no author).
-    Coq-HoTT's [dcate_inv_compose] is [dcate_inv_compose'] here, as
-    [WildEquiv] splits [cate_inv_compose]. Displayed functors on
+    Coq-HoTT's [dcate_inv_compose] keeps its statement here;
+    [dcate_inv_compose'], its first step, lies over [WildEquivMove]'s
+    [cate_inv_compose'] with the composite of the inverses as a
+    displayed composite, and has no displayed form in Coq-HoTT.
+    Displayed functors on
     displayed equivalences and univalence are in
     [WildDisplayedEquivMaps].
 

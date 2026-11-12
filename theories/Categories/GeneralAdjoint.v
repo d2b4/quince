@@ -14,7 +14,7 @@
     (Cambridge Studies in Advanced Mathematics 143), Theorem 6.3.10,
     printed p. 162, with its weakly initial sets of the categories
     [(d ⇒ G)] given as solution sets, and its proof in Appendix A,
-    printed pp. 171-172. The solution set is mere, so the reflection is
+    printed pp. 171-173. The solution set is mere, so the reflection is
     built without choice.
 
     Contents:

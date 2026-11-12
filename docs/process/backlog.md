@@ -509,3 +509,13 @@ maintain status columns. Pitfalls met while proving are in
   the verdicts in `docs/sources/citation-sweep/06-probability.md`, or cite
   a work that can be read: Axler, *Measure, Integration & Real Analysis*
   (2020), is in the library.
+- 2026-11-12: the citation sweep of section 7 (batch 139) checked three
+  files' statements against upstream code but could not read the works
+  they credit: Jacobs, *Categorical Logic and Type Theory* (1999),
+  Definition 1.1.3, p. 27, for the strict form of a cleaving in
+  `Categories/Fibration`; Janelidze and Vitale, "The snail lemma in a
+  pointed regular category", credited for the snail lemma in
+  `Categories/WildDiagramLemmas` through Coq-HoTT's comment; and Mac Lane,
+  *Homology*, credited for the 3×3 lemmas in `Categories/WildThreeByThree`
+  through Coq-HoTT's comment. Read them and confirm each credit and
+  locator, in `docs/sources/citation-sweep/07-category-theory.md`.

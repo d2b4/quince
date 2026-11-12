@@ -13,12 +13,13 @@
     adjoint equivalence.
 
     Translated from UniMath CategoryTheory.CategoryEquality
-    ([cat_eq_1], [cat_equiv], [catiso_is_path_precat],
-    [catiso_is_path_cat]) and catiso ([catiso_to_category_path]; the
-    modules name no author) into the Coq-HoTT
-    foundation; reproved by contractibility of the total space and the
-    kernel's [equiv_path_from_contr] in place of UniMath's chain of
-    path equivalences.
+    ([cat_equiv], whose data [catiso_data] lays out as a nested sigma
+    type, [catiso_is_path_precat], [catiso_is_path_cat]) and catiso
+    ([catiso_to_category_path]; the modules name no author) into the
+    Coq-HoTT foundation; reproved by contractibility of the total space
+    and the kernel's [equiv_path_from_contr] in place of UniMath's
+    chain of path equivalences, whose path-valued steps ([cat_eq_1],
+    [cat_eq_2]) have no counterpart here.
 
     Contents:
     1. Contractible based spaces of data

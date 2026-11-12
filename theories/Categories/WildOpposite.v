@@ -21,8 +21,8 @@
     WildCat.Induced ([isgraph_induced], [is01cat_induced],
     [is0gpd_induced], [is0functor_induced], [is2graph_induced],
     [is1cat_induced], [is1functor_induced], [hasmorext_induced]); the
-    modules name no author. [hasequivs_induced] waits for wild
-    categories (b).
+    modules name no author. [hasequivs_induced] is in
+    [WildEquivInstances].
 
     Contents:
     1. The opposite wild category

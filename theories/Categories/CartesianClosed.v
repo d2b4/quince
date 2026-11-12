@@ -13,6 +13,10 @@
     ([exponential_functor], [Exponentials_HSET]; Benedikt Ahrens, Anders
     Mörtberg) into the Coq-HoTT foundation; reproved from the universal
     property of Exponential, the adjunction built from it and back.
+    The product here is [- × a], upstream's [constprod_functor2],
+    where [is_exponentiable] asks [a × -] for a right adjoint; and
+    [Exponentials] asks an exponential of every pair, not a right
+    adjoint for every [a].
 
     Contents:
     1. The exponential functor and the adjunction

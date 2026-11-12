@@ -1,21 +1,26 @@
 (** Exponential objects. Over a choice of binary products, morphisms
     [f : a -> a'] and [g : b -> b'] give [f × g] on the products, with
-    [⟨f, g⟩ · (h × k) = ⟨f · h, g · k⟩], and [c ↦ c × a] is a functor. An exponential of [b] by [a] is an object
-    [e] with an evaluation [e × a -> b] through which every
-    [f : c × a -> b] factors as [(h × 1) · ev] for a unique [h : c -> e].
+    [⟨f, g⟩ · (h × k) = ⟨f · h, g · k⟩], and [c ↦ c × a] is a functor.
+    An exponential of [b] by [a] is an object [e] with an evaluation
+    [e × a -> b] through which every [f : c × a -> b] factors as
+    [(h × 1) · ev] for a unique [h : c -> e].
     The factor is the currying [λ f]; it satisfies the beta and eta laws
     and [g · λ f = λ ((g × 1) · f)], [λ ev] is the identity, being an
     exponential is a proposition under Funext, and two exponentials of
     the same objects are isomorphic. The binary products of sets, the
     choice every file over sets uses, are [binproducts_hset].
 
-    Translated from UniMath CategoryTheory.Exponentials ([exp],
-    [exp_eval], [exp_lam], [exp_beta], [exp_eta], [exp_lam_natural];
+    Translated from UniMath CategoryTheory.Exponentials ([exp], and
+    the forms with the exponent on the right of the product, [c × a],
+    as here: [exp_eval_alt], [exp_lam_alt], [exp_beta_alt],
+    [exp_eta_alt], [exp_lam_natural_alt]; upstream's [exp_eval],
+    [exp_lam], [exp_beta], [exp_eta], [exp_lam_natural] take [a × c];
     Anders Mörtberg, Ralph Matthes) and CategoryTheory.Limits.BinProducts
     ([BinProductOfArrows], [BinProductOfArrows_comp],
-    [BinProductOfArrows_id], [postcompWithBinProductArrow]) into the Coq-HoTT foundation; reproved with
-    the exponential given by its universal property rather than as a
-    left adjoint, the adjunction following in CartesianClosed.
+    [BinProductOfArrows_id], [postcompWithBinProductArrow]) into the
+    Coq-HoTT foundation; reproved with the exponential given by its
+    universal property rather than as a left adjoint, the adjunction
+    following in CartesianClosed.
 
     Contents:
     1. The product of morphisms and the product functor

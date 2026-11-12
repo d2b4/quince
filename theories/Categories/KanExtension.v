@@ -17,6 +17,10 @@
     Ralph Matthes, Anders Mörtberg) into the Coq-HoTT foundation;
     reproved as reflections and coreflections along precomposition,
     the pointwise formulas being LanSets and RanSets.
+    [lan_precomposition_are_adjoints] assumes colimits in [D] and builds
+    the extensions from them; here a left Kan extension of every functor
+    is the hypothesis, and the construction from colimits in a general
+    [D] is not ported.
 
     Contents:
     1. Precomposition

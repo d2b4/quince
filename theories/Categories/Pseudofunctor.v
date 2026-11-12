@@ -9,8 +9,8 @@
     associativity and unit paths of [C], which is the form in which a
     later file rewrites with them. The unit precategory carries a
     constant pseudofunctor at each precategory, and the empty
-    precategory a unique one. Lemmas for chasing a law through
-    components close the file.
+    precategory one (its uniqueness is not proved here). Lemmas for
+    chasing a law through components close the file.
 
     Re-proved from Coq-HoTT Categories.Pseudofunctor.Core
     ([Pseudofunctor]), Categories.Pseudofunctor.RewriteLaws
@@ -180,7 +180,7 @@ Section Unit.
   Example pseudofunctor_const_unit_mor (c : PreCategory) (f : @hom unit_precategory _ tt tt)
     : pf_mor (pseudofunctor_const_unit c) f = functor_identity c := idpath.
 
-  (** The unique pseudofunctor on the empty precategory. *)
+  (** The pseudofunctor on the empty precategory. *)
   Definition pseudofunctor_empty : Pseudofunctor empty_precategory.
   Proof.
     snrefine (@Build_Pseudofunctor _ empty_precategory (fun x => match x with end)

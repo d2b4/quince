@@ -15,10 +15,12 @@
     CategoryTheory.opp_precat (the opposite; the same authors),
     CategoryTheory.Categories.HSET.Core ([HSET]; the same authors and
     Anders Mörtberg), CategoryTheory.Core.TransportMorphisms
-    ([induced_precategory]) and CategoryTheory.Core.PosetCat (a
-    preorder as a category) into the Coq-HoTT foundation; reproved onto operation and
-    property classes in place of iterated sigma types, hom-sets a field
-    of the class as in the HoTT Book's definition 9.1.1.
+    ([induced_precategory]) and CategoryTheory.Core.PosetCat
+    ([poset_to_precategory], stated there for a poset; antisymmetry is
+    not used, so here for any preorder) into the Coq-HoTT foundation;
+    reproved onto operation and property classes in place of iterated
+    sigma types, hom-sets a field of the class as in the HoTT Book's
+    definition 9.1.1.
 
     Contents:
     1. Operation classes

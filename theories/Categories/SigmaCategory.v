@@ -21,9 +21,11 @@
     Category.Subcategory.Full ([full]) and Category.Subcategory.Wide
     ([wide]); Jason Gross. Composition is in diagrammatic order, and
     the Σ-precategory over both families is the wide one over the full
-    subcategory where Coq-HoTT defines each separately, so the
-    comparison on morphisms ([sig_mor_eq]) holds by conversion here; the
-    comparison on objects is in [SigmaCategoryIso].
+    subcategory by definition, where Coq-HoTT defines each separately.
+    Coq-HoTT's comparison on morphisms ([sig_mor_eq]: the Σ-precategory
+    with [Unit] data on objects against the wide one, by two paths of
+    functors) is not stated here; the comparison on objects is in
+    [SigmaCategoryIso].
 
     Contents:
     1. Wide precategories: extra data on morphisms

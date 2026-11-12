@@ -2,8 +2,10 @@
     categories, with no morphisms between the summands.
 
     Re-proved from Coq-HoTT WildCat.EmptyCat, WildCat.UnitCat and
-    WildCat.Sum (the graph, (0,1)-category, 0-groupoid, 2-graph and
-    1-category instances of each; the modules name no author).
+    WildCat.Sum (the graph, (0,1)-category, 2-graph and 1-category
+    instances of each, and the 0-groupoid instances of the first two;
+    the modules name no author). Sum has no 0-groupoid instance of its
+    own; [is0gpd_sum] is new here.
 
     Contents:
     1. The empty and the unit wild categories

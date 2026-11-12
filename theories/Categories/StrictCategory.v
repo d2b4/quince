@@ -1,6 +1,6 @@
 (** Strict, discrete and indiscrete precategories. A strict category is
-    a precategory whose objects form a set (the HoTT Book's definition
-    9.1.13). The discrete precategory of a set has the paths as its
+    a precategory whose objects form a set (the HoTT Book's Definition
+    9.6.1). The discrete precategory of a set has the paths as its
     morphisms; it is strict and univalent. The indiscrete precategory of
     a type has exactly one morphism between any two objects; it is
     strict when the type is a set and univalent when the type is a

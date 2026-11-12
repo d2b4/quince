@@ -11,12 +11,15 @@
     [is01cat_type], [is2graph_type], [is01cat_arrow], [is0gpd_arrow],
     [is0functor_type_postcomp], [is0functor_type_precomp],
     [is1cat_strong_type], [hasmorext_type], [isinitial_zero],
-    [isterminal_unit_type], [is3graph_type], [is1cat_type_hom],
+    [isterminal_unit], [is3graph_type], [is1cat_type_hom],
     [is1gpd_type_hom], [is1functor_cat_postcomp],
-    [is1functor_cat_precomp]; the module names no author). The
+    [is1functor_cat_precomp]; the module names no author), with
+    [isinitial_zero] and [isterminal_unit] renamed
+    [isinitial_empty_type] and [isterminal_unit_type]. The
     equivalences of the universe ([hasequivs_type], [catie_isequiv]) are in
     [WildEquivInstances], and its (2,1)-category structure
-    ([is21cat_type]) is in [WildTwoOneCat].
+    ([is21cat_type]) is in [WildTwoOneCat]. Upstream's
+    [hasmorext_core_type] is not ported.
 
     Contents:
     1. Types and functions

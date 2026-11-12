@@ -60,7 +60,10 @@ A row names the source's version and the locator read, and the date.
    files stating a page's theorem about random variables while proving
    real-number algebra, and seven of them state `H -> H` (defect S6-32,
    fixed in batch 138 by deleting them and six of their files).
-   Section 7 is next.
+   Section 7 followed in batch 139 (2026-11-12): the 125 unswept files
+   its map file names, all under `theories/Categories/`, which finished
+   it; seven cite Leinster's and Riehl's books, read in their open
+   editions. Section 8 is next, with one unswept file.
 
 The back-fill of 2026-11-11 gave the 92 verdicts "differs, says so" and
 "overstated, reworded" recorded before batch 22 their remainders under
@@ -83,10 +86,10 @@ none overstated, but one cited the wrong page and one the wrong section.
 
 | Verdict | Files |
 | --- | --- |
-| matches | 912 |
-| differs, says so | 624 |
-| overstated, reworded | 313 |
-| wrong result or page | 168 |
+| matches | 994 |
+| differs, says so | 645 |
+| overstated, reworded | 322 |
+| wrong result or page | 181 |
 | source unread | 41 |
 
 ## Report (2026-11-11)

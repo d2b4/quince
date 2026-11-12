@@ -2,19 +2,23 @@
     [C] gives a presheaf [yoneda_obj a], sending [x] to the set of
     morphisms from [x] to [a]. For any presheaf [F], natural
     transformations from [yoneda_obj a] to [F] correspond to elements
-    of [F a], by evaluation at the identity ([yoneda_lemma]). The Yoneda
-    functor from [C] to presheaves on [C] is fully faithful.
+    of [F a], by evaluation at the identity ([yoneda_lemma]). The
+    action [yoneda_mor] of the Yoneda embedding on morphisms is an
+    equivalence on each hom-set ([yoneda_fully_faithful]); the Yoneda
+    functor itself, with its identity and composition laws into the
+    presheaf category, is not built here.
 
     Translated from UniMath CategoryTheory.yoneda ([yoneda_objects],
-    [yoneda_morphisms], [yoneda], [yoneda_map_1], [yoneda_map_2],
-    [yoneda_weq], [yoneda_fully_faithful]; Benedikt Ahrens, Chris
+    [yoneda_morphisms], [yoneda_map_1], [yoneda_map_2], [yoneda_weq],
+    and of [yoneda_fully_faithful] the statement for each pair of
+    objects, without the functor [yoneda]; Benedikt Ahrens, Chris
     Kapulkin, Mike Shulman) into the Coq-HoTT foundation; presheaves
     are Functor (opposite C) hset_precategory.
 
     Contents:
     1. Representable presheaves
     2. The Yoneda lemma
-    3. The Yoneda functor is fully faithful
+    3. The action on morphisms an equivalence
 
     Layer: Categories.
 
@@ -69,7 +73,7 @@ Section Yoneda.
       exact (ap (s x) (id_right g)).
   Defined. (* data: an equivalence, whose inverse yoneda_fully_faithful unfolds *)
 
-  (** * 3. The Yoneda functor is fully faithful *)
+  (** * 3. The action on morphisms an equivalence *)
 
   Definition yoneda_mor {a b : C} (f : hom a b) : NatTrans (yoneda_obj a) (yoneda_obj b)
     := yoneda_inv (yoneda_obj b) a f.

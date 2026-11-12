@@ -6,13 +6,17 @@
     objects. An isomorphism of the opposite precategory is one of the
     precategory read backwards, with the same morphism.
 
-    Translated from UniMath CategoryTheory.Core.Isos ([is_iso],
-    [isaprop_is_iso], [iso], [eq_iso], [isaset_iso], [identity_iso],
-    [iso_comp], [iso_inv_from_iso]) and CategoryTheory.Core.Univalence
-    ([idtoiso], [eq_idtoiso_idtomor]); Benedikt Ahrens, Chris Kapulkin,
-    Mike Shulman; into the Coq-HoTT foundation; records with named
-    projections in place of sigma types, the inverse a field of
-    [IsIso] as in the HoTT Book's definition 9.1.2.
+    Translated from UniMath CategoryTheory.Core.Isos, its isomorphisms
+    with an inverse ([is_z_isomorphism], [inverse_unique_precat],
+    [isaprop_is_z_isomorphism], [z_iso], [z_iso_eq], [isaset_z_iso],
+    [identity_z_iso], [z_iso_comp], [z_iso_inv_from_z_iso]), not its
+    [is_iso], which asks precomposition to be an equivalence;
+    CategoryTheory.opp_precat ([opp_z_iso], [z_iso_from_opp]); and
+    CategoryTheory.Core.Univalence ([idtoiso], [eq_idtoiso_idtomor]);
+    Benedikt Ahrens, Chris Kapulkin, Mike Shulman; into the Coq-HoTT
+    foundation; records with named projections in place of sigma types,
+    the inverse a field of [IsIso] as in the HoTT Book's definition
+    9.1.2.
 
     Contents:
     1. [IsIso], a proposition

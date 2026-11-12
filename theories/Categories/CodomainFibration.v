@@ -3,12 +3,13 @@
     squares that are pullbacks, so chosen pullbacks give it a cleaving.
 
     Translated from UniMath CategoryTheory.DisplayedCats.Codomain
-    ([cod_disp], [isPullback_cartesian_in_cod_disp],
+    ([disp_codomain], [isPullback_cartesian_in_cod_disp],
     [cartesian_isPullback_in_cod_disp], [cartesian_iff_isPullback],
-    [cod_disp_cleaving]; Benedikt Ahrens, Paolo Capriotti, Niels van
-    der Weide) into the Coq-HoTT foundation, for the projection out of
-    the arrow category of [Categories/Comma] rather than a displayed
-    category; reproved from the universal properties directly.
+    [disp_codomain_cleaving]; the module names no author, its history
+    being chiefly Benedikt Ahrens's and Niels van der Weide's) into the
+    Coq-HoTT foundation, for the projection out of the arrow category
+    of [Categories/Comma] rather than a displayed category; reproved
+    from the universal properties directly.
 
     Contents:
     1. The codomain functor

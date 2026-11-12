@@ -11,7 +11,9 @@
     Mörtberg) and CategoryTheory.FunctorCategory
     ([nat_trafo_z_iso_if_pointwise_z_iso]; Benedikt Ahrens, Chris
     Kapulkin, Mike Shulman) into the Coq-HoTT foundation; reproved
-    directly rather than from pointwise limits.
+    directly rather than from pointwise limits. Upstream's last lemma
+    holds for functors into any precategory; here the target is sets,
+    and the pointwise isomorphisms are equivalences.
 
     Contents:
     1. The precategory of presheaves and constant presheaves

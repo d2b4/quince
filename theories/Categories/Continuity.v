@@ -11,6 +11,8 @@
     p. 158, which argues through representables; here the factorisations
     are matched directly through the hom-set equivalence and its
     naturality (AdjunctionMate's [adj_left_post] and [adj_right_post]).
+    Of the theorem's two halves only this one is stated: that the left
+    adjoint preserves colimits, its dual, is not.
 
     Contents:
     1. Cones mapped by a functor
