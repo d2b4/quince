@@ -56,6 +56,12 @@ The HoTT Book, first edition, section 11.2 (batch 109):
 - Theorem 11.2.14, p. 382: every archimedean ordered field admissible for
   `Ω` is a subfield of the Dedekind reals; section 9, Constructive algebra.
 
+Coq-HoTT at `fd312335`, `Classes.interfaces.abstract_algebra` (batch 112):
+
+- `FieldCharacteristic`, line 170: a field has characteristic `k` when
+  `n · 1` is apart from zero exactly for the `n > 0` that `k` does not
+  divide; section 9, Algebra.
+
 ## Files
 
 | File | Verdict | Read | Note |

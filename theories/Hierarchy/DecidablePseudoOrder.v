@@ -7,8 +7,11 @@
     elements are apart exactly when one is below the other; [≤] is the
     negation of the flipped [<]; with the trichotomy decided, the
     minimum and the maximum are the greatest lower and least upper
-    bounds; so [A] is a constructive ordered field of HoTT Book
-    chapter 11.
+    bounds; so [A] is a constructive ordered field
+    ([IsConstructiveOrderedField]). That class is Coq-HoTT's form of
+    the ordered field of HoTT Book chapter 11, not the list of the
+    Book's Definition 11.2.7, and ConstructiveOrderedField's header
+    says how the two differ.
 
     Re-proved from Coq-HoTT Classes.orders.orders ([dec_strict_pseudo_order],
     [dec_pseudo_order], [dec_full_pseudo_order]) and Classes.orders.lattices

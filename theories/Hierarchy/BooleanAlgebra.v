@@ -2,9 +2,10 @@
     element has a complement, with the complement as a derived
     operation.
 
-    Translated from UniMath.OrderTheory.Lattice.Boolean (Catherine
-    Lelay, 2016) into the Coq-HoTT foundation; refounded on 2026-10-17
-    as an [IsX] class over an explicit carrier per
+    Translated from UniMath.OrderTheory.Lattice.Boolean (Langston
+    Barrett, 2019, over Catherine Lelay's lattices of 2016) into the
+    Coq-HoTT foundation; refounded on 2026-10-17 as an [IsX] class
+    over an explicit carrier per
     docs/standards/hierarchy.md. The upstream file's final lemma (every
     Boolean algebra is a Heyting algebra) is aborted upstream; Heyting.v
     proves it.

@@ -32,8 +32,10 @@ A row names the source's version and the locator read, and the date.
 3. The rest, by map section. Begun in batch 109 (2026-11-11) with the
    eight `theories/Hierarchy/` files whose header cites a numbered
    result; their verdicts went in sections 2, 9 and 32, whose rows name
-   them. Section 1's own files (those its map file names, and the
-   `Hierarchy/` files no map file names) are next.
+   them. Section 1's own files followed in batch 112 (2026-11-11): the
+   23 unswept files its map file names, since another section's map
+   file names every other `Hierarchy/` file. Section 2's unswept files
+   are next.
 
 The back-fill of 2026-11-11 gave the 92 verdicts "differs, says so" and
 "overstated, reworded" recorded before batch 22 their remainders under
@@ -56,10 +58,10 @@ none overstated, but one cited the wrong page and one the wrong section.
 
 | Verdict | Files |
 | --- | --- |
-| matches | 665 |
-| differs, says so | 523 |
-| overstated, reworded | 158 |
-| wrong result or page | 112 |
+| matches | 669 |
+| differs, says so | 536 |
+| overstated, reworded | 159 |
+| wrong result or page | 117 |
 | source unread | 10 |
 
 ## Report (2026-11-11)
@@ -198,13 +200,14 @@ proposes map rows.
 
 | Section | Files | Candidates | File |
 | --- | --- | --- | --- |
+| 1. Hierarchy | 23 | 1 | [01-hierarchy.md](citation-sweep/01-hierarchy.md) |
 | 2. Numbers | 7 | 2 | [02-numbers.md](citation-sweep/02-numbers.md) |
 | 3. Order theory and domains | 1 | 0 | [03-order-theory.md](citation-sweep/03-order-theory.md) |
 | 4. Combinatorics | 4 | 1 | [04-combinatorics.md](citation-sweep/04-combinatorics.md) |
 | 5. Analysis | 26 | 10 | [05-analysis.md](citation-sweep/05-analysis.md) |
 | 6. Probability and statistics | 18 | 5 | [06-probability.md](citation-sweep/06-probability.md) |
 | 7. Category theory | 47 | 12 | [07-category-theory.md](citation-sweep/07-category-theory.md) |
-| 9. Algebra | 39 | 12 | [09-algebra.md](citation-sweep/09-algebra.md) |
+| 9. Algebra | 39 | 13 | [09-algebra.md](citation-sweep/09-algebra.md) |
 | 10. Number theory | 15 | 4 | [10-number-theory.md](citation-sweep/10-number-theory.md) |
 | 11. Linear algebra | 9 | 4 | [11-linear-algebra.md](citation-sweep/11-linear-algebra.md) |
 | 12. Topology and metric spaces | 7 | 1 | [12-topology.md](citation-sweep/12-topology.md) |

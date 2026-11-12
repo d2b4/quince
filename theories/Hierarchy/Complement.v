@@ -1,9 +1,10 @@
 (** Complements in a bounded lattice: y is a complement of x when
     x ⊔ y = ⊤ and x ⊓ y = ⊥.
 
-    Translated from UniMath.OrderTheory.Lattice.Complement (Catherine
-    Lelay, 2016) into the Coq-HoTT foundation; refounded on 2026-10-17
-    over the [IsBoundedLattice] class.
+    Translated from UniMath.OrderTheory.Lattice.Complement (Langston
+    Barrett, 2019, over Catherine Lelay's lattices of 2016) into the
+    Coq-HoTT foundation; refounded on 2026-10-17 over the
+    [IsBoundedLattice] class.
 
     Complements need not be unique in a general bounded lattice, so
     [complement x] is a type, not a proposition; uniqueness under

@@ -6,12 +6,14 @@
     Re-proved from Coq-HoTT Classes.interfaces.abstract_algebra (the
     upper_classes section: IsSemiCRing, IsRing, IsCRing,
     IsIntegralDomain) onto the Quince tower. Differences: the semiring
-    and ring are not commutative, with both distributive laws and, for
-    the semiring, both absorption laws, as in Mathlib; the commutative
-    ring is a ring with commutative multiplication rather than a
-    second definition; an integral domain's zero-product law is
-    Mathlib's, x * y = 0 -> merely (x = 0 or y = 0), where upstream's
-    NoZeroDivisors is its negative form.
+    is not commutative, with both distributive laws and both absorption
+    laws, as in Mathlib, where upstream's IsSemiCRing has commutative
+    multiplication and the left laws only; the ring is upstream's
+    IsRing, which is not commutative either and has both distributive
+    laws; the commutative ring is a ring with commutative multiplication
+    rather than a second definition; an integral domain's zero-product
+    law is Mathlib's, x * y = 0 -> merely (x = 0 or y = 0), where
+    upstream's NoZeroDivisors is its negative form.
 
     Contents:
     1. Semirings [IsSemiRing]

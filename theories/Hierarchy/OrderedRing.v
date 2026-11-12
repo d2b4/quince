@@ -6,14 +6,17 @@
 
     Re-proved from Coq-HoTT Classes.interfaces.orders (SemiRingOrder,
     StrictSemiRingOrder, OrderedField) onto the Quince tower, in the
-    shape of Mathlib's IsOrderedRing, IsStrictOrderedRing and
-    LinearOrderedField. Differences: the order is a partial order with
+    shape of Mathlib's IsOrderedRing and IsStrictOrderedRing, and of its
+    linear ordered field, a Field with a LinearOrder and
+    IsStrictOrderedRing (Mathlib at 56a00558 has no LinearOrderedField
+    class). Differences: the order is a partial order with
     a strict order coupled by x < y iff x ≤ y and not y ≤ x, where
     upstream's PseudoSemiRingOrder is built on an apartness; the
     ordered field has decidable trichotomy, which upstream's
     constructive OrderedField of HoTT book chapter 11 does not; the
     Archimedean property is stated through the natural numbers, where
-    upstream's ArchimedeanProperty goes through the rationals.
+    upstream's ArchimedeanProperty (Classes.interfaces.archimedean)
+    goes through the rationals.
 
     Contents:
     1. The natural numbers in any type with 0, 1 and + [of_nat]; its

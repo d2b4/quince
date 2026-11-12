@@ -30,8 +30,10 @@ is written and when to add one.
   - From `scripts/verify.py` in a session capped at 6 GB, after edits to the comments of
     several files with many dependents: eight workers rebuild those dependents at once, and
     `memory.events` under the session's cgroup shows `oom_kill`. Run `timeout 570 opam exec
-    --switch=. -- dune build -j3` (twice after `Hierarchy/` comment edits), then
-    `verify.py`, which then has nothing to rebuild (2026-11-11).
+    --switch=. -- dune build -j3` until it exits 0, then `verify.py`, which then has
+    nothing to rebuild. After comment edits to `Hierarchy/Ring` and five other
+    `Hierarchy/` files it took five runs, the last two on the `audit/Assumptions.out`
+    shards; `--display short` shows which target is left (2026-11-11).
 - "Another Dune instance is currently running", after `timeout` around `scripts/verify.py`,
   which killed the script and left its dune running. The script bounds itself: stop that
   dune by its PID, then run it alone with the Bash tool's timeout at 10 minutes

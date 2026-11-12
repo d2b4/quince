@@ -1,9 +1,10 @@
 (** Distributive lattices: meet distributes over join, and
     consequently join distributes over meet.
 
-    Translated from UniMath.OrderTheory.Lattice.Distributive (Catherine
-    Lelay, 2016) into the Coq-HoTT foundation; refounded on 2026-10-17
-    as an [IsX] class over an explicit carrier per
+    Translated from UniMath.OrderTheory.Lattice.Distributive (Langston
+    Barrett, 2019, over Catherine Lelay's lattices of 2016) into the
+    Coq-HoTT foundation; refounded on 2026-10-17 as an [IsX] class
+    over an explicit carrier per
     docs/standards/hierarchy.md.
 
     Contents:
