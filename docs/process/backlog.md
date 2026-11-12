@@ -448,6 +448,10 @@ maintain status columns. Pitfalls met while proving are in
   `TorusHomotopy` without `Monoid`, `PropTruncColimit` without `Types`) and
   stayed. `Print` of `TorusCircles`' definitions under `Set Printing All`
   together exceeded a 2 GB cap; one `Print` per compile fits.
+  Section 1's files are done too (S1-13). Section 3's are tested, not yet
+  fixed: S3-12 (review of 2026-11-12) lists 101 imports in 51 files. A
+  scratch compile of `OrderTheory/Pataraia` takes about 50 s, so a test
+  of one file's imports one at a time can take ten minutes.
 - 2026-11-12: `python3 scripts/verify.py` took about 500 s twice in batches
   122-123, after each file it builds had already been built one at a time
   with `dune build theories/Numbers/<File>.vo`; the only other edits were to
