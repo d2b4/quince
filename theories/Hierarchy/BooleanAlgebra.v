@@ -26,7 +26,7 @@
 
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import
-  Operations Notations Lattice LatticeOrder BoundedLattice Complement
+  Operations Notations BoundedLattice Complement
   DistributiveLattice.
 Local Open Scope hierarchy_scope.
 

@@ -28,7 +28,7 @@
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Operations Notations.
+From Quince.Hierarchy Require Import Notations.
 Local Open Scope hierarchy_scope.
 
 (** * 1. Semigroups *)

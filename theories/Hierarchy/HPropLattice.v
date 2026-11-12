@@ -22,7 +22,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core Universes.TruncType.
 From Quince.Hierarchy Require Import
-  Operations Notations Lattice LatticeOrder BoundedLattice.
+  Operations Notations Lattice BoundedLattice.
 Local Open Scope hierarchy_scope.
 
 (** * 1. The operations *)

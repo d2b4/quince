@@ -29,7 +29,7 @@
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
 From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders Apartness Monoid Ring ApartRing.
+From Quince.Hierarchy Require Import Operations Notations Apartness Monoid Ring ApartRing.
 Local Open Scope hierarchy_scope.
 
 (** * 1. Fields *)

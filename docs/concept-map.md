@@ -99,23 +99,3 @@ reading lists of sections 22–32, with proof ideas, are under
 ## Known defects, in the order the process takes them
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
-
-S1-13, found by the review of section 1 (2026-11-12): ten of the 22
-files section 1's rows name import modules they compile without. Each
-import of each file was removed in a scratch copy compiled against the
-built tree, one module at a time, and then each file's list at once:
-13 imports, all of which come out together in every file.
-`Hierarchy/Group` imports `Operations` and `Notations`; `Monoid`,
-`Operations`; `Field`, `Orders`; `BooleanAlgebra`, `Lattice` and
-`LatticeOrder`; `Complement`, `DistributiveLattice` and `HPropLattice`,
-`LatticeOrder`; `Heyting`, `Complement`; `AlgebraStructures`, `Orders`
-and `Apartness`; `Reals/Axioms`, the kernel's `Types`. The import cleanup of 01cfca56
-missed them; six of the ten files have an import list that continues
-onto a second line. Gains: the files import what they use
-([imports-and-layers.md](standards/imports-and-layers.md)), and a file
-above that relies on one of these loads stops hiding it. What builds on
-them: most of the library (425 files import `Monoid`, 166 `Field`, 152
-`Group`), so the fix rebuilds nearly everything. Fix, one batch: remove
-the 13 imports, build the whole library with `dune build -j3` (a full
-rebuild at `-j8` was killed for memory in batch 142), add the import to
-any file further up that then fails, and run `make verify`.

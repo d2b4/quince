@@ -24,7 +24,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Operations Notations Orders Apartness
+From Quince.Hierarchy Require Import Operations Notations
   Monoid Ring Field OrderedRing.
 Local Open Scope hierarchy_scope.
 

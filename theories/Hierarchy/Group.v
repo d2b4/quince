@@ -27,7 +27,7 @@
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Operations Notations Monoid.
+From Quince.Hierarchy Require Import Monoid.
 Local Open Scope hierarchy_scope.
 
 (** * 1. Group lemmas *)

@@ -29,7 +29,7 @@
     follows the shape of Rocq Stdlib's Raxioms.v but is written fresh
     against Coq-HoTT. *)
 
-From HoTT Require Import Basics Types Truncations.Core.
+From HoTT Require Import Basics Truncations.Core.
 From HoTT Require Import Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders Monoid Ring Field
   OrderedRing OrderedField.
