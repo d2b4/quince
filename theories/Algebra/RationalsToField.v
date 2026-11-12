@@ -8,7 +8,7 @@
 
     Re-proved from Coq-HoTT Classes.interfaces.rationals
     ([RationalsToField], [rationals_to_field_mor], [rationals_initial])
-    and Classes.interfaces.canonical_names ([FieldCharacteristic]); from
+    and Classes.interfaces.abstract_algebra ([FieldCharacteristic]); from
     math-classes, by Eelis van der Weegen, Bas Spitters and Robbert
     Krebbers. The targets are decidable fields ([IsDecField]), not
     fields over an apartness, and characteristic zero is the property

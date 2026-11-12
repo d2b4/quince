@@ -34,8 +34,9 @@ A row names the source's version and the locator read, and the date.
    result; their verdicts went in sections 2, 9 and 32, whose rows name
    them. Section 1's own files followed in batch 112 (2026-11-11): the
    23 unswept files its map file names, since another section's map
-   file names every other `Hierarchy/` file. Section 2's unswept files
-   are next.
+   file names every other `Hierarchy/` file. Section 2's 19 files
+   outside `theories/Numbers/` followed in batch 115 (2026-11-11); its
+   63 unswept files under `theories/Numbers/` are next.
 
 The back-fill of 2026-11-11 gave the 92 verdicts "differs, says so" and
 "overstated, reworded" recorded before batch 22 their remainders under
@@ -58,10 +59,10 @@ none overstated, but one cited the wrong page and one the wrong section.
 
 | Verdict | Files |
 | --- | --- |
-| matches | 669 |
-| differs, says so | 536 |
-| overstated, reworded | 159 |
-| wrong result or page | 117 |
+| matches | 675 |
+| differs, says so | 546 |
+| overstated, reworded | 160 |
+| wrong result or page | 119 |
 | source unread | 10 |
 
 ## Report (2026-11-11)

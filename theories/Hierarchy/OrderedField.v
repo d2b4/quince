@@ -5,11 +5,16 @@
     inverse of a positive element, and the decisions of paths and of
     [≤] against [<] that trichotomy gives.
 
-    Original. The statement list is Mathlib's Order.Basic
-    ([lt_of_lt_of_le], [lt_of_le_of_lt]), Algebra.Order.Ring.Lemmas
-    ([Nat.cast_nonneg], [Nat.cast_add_one_pos], [sub_pos]) and
-    Algebra.Order.Field.Basic ([inv_pos]); the proofs use only the
-    fields of Hierarchy/OrderedRing. No type in this layer carries an
+    Original. The statement list is Mathlib's (at the commit the
+    ledger pins) Order.Defs.PartialOrder ([lt_of_lt_of_le],
+    [lt_of_le_of_lt]), Data.Nat.Cast.Order.Ring ([Nat.cast_nonneg]),
+    Data.Nat.Cast.Order.Basic ([Nat.cast_add_one_pos]),
+    Algebra.Order.Group.Unbundled.Basic ([sub_pos], the additive form
+    of [one_lt_div']) and Algebra.Order.GroupWithZero.Basic
+    ([inv_pos]). Mathlib's [sub_pos] and [inv_pos] are equivalences:
+    here [sub_pos] is the two implications [lt_of_sub_pos] and
+    [sub_pos_of_lt], and [inv_pos] the forward one only. The proofs use
+    only the fields of Hierarchy/OrderedRing. No type in this layer carries an
     ordered field, so the examples of [ordered_field_decidable_paths]
     and [le_lt_dec] are in Numbers/OfQOrder.v, at [Q].
 

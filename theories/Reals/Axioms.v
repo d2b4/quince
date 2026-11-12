@@ -1,8 +1,15 @@
 (** Axiomatic real numbers: a type with the field and order operations
     and one structure axiom, that they form an Archimedean ordered
-    field in the sense of Hierarchy/OrderedRing. Every law that Rocq
-    Stdlib's Raxioms.v states one by one is a lemma projected from
-    that axiom, under Stdlib's name and statement. Refounded on
+    field in the sense of Hierarchy/OrderedRing. The laws that Rocq
+    Stdlib's Raxioms.v states one by one are lemmas projected from
+    that axiom, under Stdlib's names, with these differences in
+    statement: [Rplus_assoc] and [Rmult_assoc] are stated right to
+    left; [Rinv_l] states [x / x = 1], the form of Stdlib's [Rinv_r];
+    [Rlt_trans] and [Rlt_irrefl] are [Transitive] and [Irreflexive].
+    Stdlib's [archimed], through [up] and [IZR], is [archimedes] here,
+    a mere natural above each real; [Rlt_asym] is in
+    Reals/Inequalities; the [Rrepr] lemmas on Stdlib's constructive
+    representation have no counterpart. Refounded on
     2026-10-17 from twenty-seven axioms stating the laws directly.
     Rle is DEFINED as (Rlt x y) + (x = y); the structure axiom couples
     it to Rlt through x < y iff x ≤ y and not y ≤ x. Completeness is

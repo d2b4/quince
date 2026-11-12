@@ -8,7 +8,7 @@
     StrictSemiRingOrder, OrderedField) onto the Quince tower, in the
     shape of Mathlib's IsOrderedRing and IsStrictOrderedRing, and of its
     linear ordered field, a Field with a LinearOrder and
-    IsStrictOrderedRing (Mathlib at 56a00558 has no LinearOrderedField
+    IsStrictOrderedRing (Mathlib at 56a00585 has no LinearOrderedField
     class). Differences: the order is a partial order with
     a strict order coupled by x < y iff x ≤ y and not y ≤ x, where
     upstream's PseudoSemiRingOrder is built on an apartness; the
