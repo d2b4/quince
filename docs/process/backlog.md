@@ -399,3 +399,11 @@ maintain status columns. Pitfalls met while proving are in
   what it states, and update the row in
   `docs/sources/citation-sweep/26-fourier.md`; the notes are not in the
   library.
+- 2026-11-11: the candidates' sort (batch 106) proposed five rows that open
+  new topics; they are listed under "Proposed rows, for the owner" in
+  `docs/sources/citation-sweep.md` and wait for the owner's approval
+  before they enter the map.
+- 2026-11-11: map row Sufficiency (b4c) in `docs/concept-map/22-statistics.md`
+  states Gentle's exercise on p. 222 of *Theory of Statistics* from its
+  candidate line; whether it needs a dominated family was not read, since
+  the book is not in the library. Read p. 222 and state the hypotheses.

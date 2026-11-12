@@ -11,111 +11,135 @@ Avigad, Hölzl and Serafin, arXiv 1405.7012v3 (batch 22):
 
 - section 4.2, p. 28, `char_approx3'`: for `E X = 0` and `Var X = σ²`,
   `|φ(t) - (1 - t²σ²/2)| ≤ (t²/6) E min(6X², |t| |X|³)`; section 22,
-  Characteristic functions (a1).
+  Characteristic functions (a1). Sort: row (Characteristic functions (a1b))
+  added.
 - section 4.2, pp. 28–29, `std_normal_moment_even` and `_odd`: the
   standard normal's moments `E Z^{2k} = (2k)!/(2^k k!)` and
-  `E Z^{2k+1} = 0`; section 22, Characteristic functions (a3).
+  `E Z^{2k+1} = 0`; section 22, Characteristic functions (a3). Sort: row
+  (Characteristic functions (a3b)) added.
 - section 4.3, p. 29, Lévy's inversion theorem: for continuity points
   `a < b`, `μ(a, b] = lim_{T→∞} (1/2π) ∫_{-T}^{T} (e^{-ita} - e^{-itb})/(it) φ(t) dt`;
-  section 22, Characteristic functions (b3).
+  section 22, Characteristic functions (b3). Sort: row (Characteristic
+  functions (b3b)) added.
 
 Gentle, *Theory of Statistics* (author's PDF, © 2000–2025), p. 88 (batch 22):
 
 - Theorem 1.36, Skorokhod's representation: `Xₙ → X` in distribution
   gives `Yₙ =ᵈ Xₙ`, `Y =ᵈ X` with `Yₙ → Y` almost surely; section 22,
-  Characteristic functions (c2).
+  Characteristic functions (c2). Sort: row (Characteristic functions (c2b))
+  added.
 - Theorem 1.38, the central limit theorem for iid variables with
   `0 < σ² < ∞`, by characteristic functions; section 22, The delta
-  method (a).
+  method (a). Sort: present, Probability/LindebergLevy (`lindeberg_levy`).
 
 Mathlib, commit 56a00585 (batch 22):
 
 - `MeasureTheory/Measure/IntegralCharFun.lean`, `integral_charFun_Icc`:
   `∫_{-r}^{r} φ = 2r ∫ sinc(r x) dμ`; section 22, Characteristic functions
-  (c3a).
+  (c3a). Sort: dropped, a step of Mathlib's proof of (c3a)'s bound, which
+  Statistics/TruncationBound proves by Riemann sums.
 - the same file, `measureReal_abs_dual_gt_le_integral_charFunDual`: the
   truncation bound in a normed space, through a dual vector; section 22,
-  Characteristic functions (c3a).
+  Characteristic functions (c3a). Sort: row (Characteristic functions (c4b))
+  added.
 - `MeasureTheory/Measure/LevyConvergence.lean`,
   `ProbabilityMeasure.tendsto_iff_tendsto_charFun`: weak convergence iff
   pointwise convergence of characteristic functions, in a finite
   dimensional inner product space; section 22, Characteristic functions
-  (c4).
+  (c4). Sort: row (Characteristic functions (c4b)) added.
 
 Batch 23:
 
 - Avigad, Hölzl and Serafin, arXiv 1405.7012v3, section 4.1, p. 25,
   Skorokhod's theorem, as Gentle's Theorem 1.36 above;
-  section 22, Characteristic functions (c2).
+  section 22, Characteristic functions (c2). Sort: row (Characteristic
+  functions (c2b)) added.
 - Gentle, *Theory of Statistics* (author's PDF, © 2000–2025), p. 222,
   Corollary 3.1.1: the order statistics of a sample from a distribution
   dominated by a σ-finite measure are sufficient (and, he remarks, without
-  the domination); section 22, Sufficiency (b4).
+  the domination); section 22, Sufficiency (b4). Sort: row (Sufficiency (b4b))
+  added.
 - the same, p. 264, Definitions 3.12 and 3.13: a rule dominating another,
-  and admissible rules; section 22, Sufficiency (b1).
+  and admissible rules; section 22, Sufficiency (b1). Sort: dropped,
+  definitions without a result.
 
 Batch 24:
 
 - Gentle, *Theory of Statistics* (author's PDF, © 2000–2025), p. 518,
   Example 7.4: the binomial test of `π = 1/4` against `π = 3/4` with
   `n = 30` at `α = 0.05` has `c = 3⁻⁴` and `γ = (α - α₋)/(α₊ - α₋)`;
-  section 22, The Neyman–Pearson lemma (a).
+  section 22, The Neyman–Pearson lemma (a). Sort: dropped, a numerical example
+  of (a)'s test.
 - the same, p. 57, (1.125): the density of `h(X)` is
   `p_X(h⁻¹(y)) |J_{h⁻¹}(y)|`, and of `AX` is `f_X |det A⁻¹|`; section 22,
-  The normal family (d2b1).
+  The normal family (d2b1). Sort: row (The normal family (d2b1b)) added.
 - the same, p. 59, Table 1.1's other rows: sums of independent Poisson,
   Bernoulli, binomial, geometric, negative binomial, exponential and gamma
   variables, and of `χ²_{νᵢ}`; and the inverse Gaussian sum below it;
-  section 22, The normal family (c).
+  section 22, The normal family (c). Sort: row (The normal family (c3)) added.
 - the same, p. 59, (1.129): the density of a product,
   `f_U(u) = ∫ f_X(u/v) f_Y(v) v⁻¹ dv`; section 22, The normal family (d4a).
+  Sort: row (The normal family (d4a3)) added.
 - the same, p. 432, Theorem 5.12: any two of Theorem 5.11's (a)–(c) give
-  `rank A = Σ rank Aᵢ`; section 22, The normal family (d3b).
+  `rank A = Σ rank Aᵢ`; section 22, The normal family (d3b). Sort: row (The
+  normal family (d3b3)) added.
 - the same, p. 841, Table A.3: the t law's mean `0` and variance
   `ν/(ν - 2)`, the F law's mean and variance, the noncentral χ² variance
   `2(ν + 2λ)`, the Wishart, noncentral t and noncentral F densities;
-  section 22, The normal family (d3a), (d4b) and (d4c).
+  section 22, The normal family (d3a), (d4b) and (d4c). Sort: row (The normal
+  family (d4e)) added.
 
 Gentle, *Theory of Statistics* (author's PDF, © 2000–2025), and Durrett,
 *Probability: Theory and Examples*, 5th edition (version of January 11,
 2019) (batch 25):
 
 - Gentle, p. 24, Theorem 1.11: `X₁, …, X_k` are independent iff
-  `σ(X₁), …, σ(X_k)` are; section 22, The normal family (d3d2).
+  `σ(X₁), …, σ(X_k)` are; section 22, The normal family (d3d2). Sort: dropped,
+  a restatement: Probability/Independence (`IndependentRV`, `IndependentSeq`)
+  is independence of the preimages of measurable sets, the `σ(Xᵢ)`.
 - the same, p. 24, Definition 1.19: exchangeable random variables, whose
   joint law is unchanged by permuting them; section 22, The normal family
-  (d2a).
+  (d2a). Sort: dropped, a definition; the exchangeability the library uses is
+  Probability/SampleSwap (`exchange`).
 - the same, p. 60, (1.132): the characteristic function of a sum of `n`
   independent copies of `X` is `φ_X(t)ⁿ`; section 22, The normal family
-  (d1).
+  (d1). Sort: dropped, a trivial restatement:
+  Statistics/CharacteristicFunction (`char_fn_add`) by induction.
 - the same, p. 186: the matrix normal `MN_{n×m}(M, Ψ, Σ)`, its density,
-  and `V(vec X) = Ψ ⊗ Σ`; section 22, The normal family (d2b2).
+  and `V(vec X) = Ψ ⊗ Σ`; section 22, The normal family (d2b2). Sort: row (The
+  normal family (d2b4)) added.
 - Durrett, p. 46, Theorem 2.1.6: Dynkin's π–λ theorem; section 22, The
-  normal family (d3d2).
+  normal family (d3d2). Sort: present, Measure/Dynkin (`dynkin`).
 - the same, p. 47, Theorem 2.1.8: `X₁, …, X_n` are independent when
   `P(X₁ ≤ x₁, …, X_n ≤ x_n) = Π P(Xᵢ ≤ xᵢ)` for all `xᵢ ∈ (-∞, ∞]`;
-  section 22, The normal family (d3d2).
+  section 22, The normal family (d3d2). Sort: row (The normal family (d3d2c))
+  added.
 
 Poisat, *Introduction to Large Deviations* (lecture notes, Paris-Dauphine,
 dated December 19, 2025), and Gentle, pp. 337–338 (batch 26):
 
 - Poisat, p. 3, Exercise 2: (1.3) gives `E|X₁|ᵏ < ∞` for every `k`;
-  section 22, Large deviations (a).
+  section 22, Large deviations (a). Sort: row (Large deviations (a2)) added.
 - the same, p. 3, step (1) of the lower bound: `M` and `log M` twice
   differentiable, `E_λ X₁ = (log M)'(λ)`, `V_λ(X₁) = (log M)''(λ)`;
-  section 22, Large deviations (b2).
+  section 22, Large deviations (b2). Sort: row (Large deviations (b2b)) added.
 - the same, p. 4, Exercise 4: Theorem 1.1 for lower deviations,
-  `P(Sₙ ≤ an)` with `a < E X₁`; section 22, Large deviations (b3).
+  `P(Sₙ ≤ an)` with `a < E X₁`; section 22, Large deviations (b3). Sort:
+  dropped, a trivial restatement: (a) and (b2) for `-X₁`.
 - the same, p. 4, Exercise 6: `M` and `log M` smooth, `log M` convex,
-  `I` convex where finite; section 22, Large deviations (a).
+  `I` convex where finite; section 22, Large deviations (a). Sort: row (Large
+  deviations (a2)) added.
 - the same, p. 4, Exercise 7: `E f(Z) g(Z) ≥ E f(Z) E g(Z)` for
   non-increasing `f`, `g` (1.8), and `P_λ(X₁ ≤ x) ≤ P(X₁ ≤ x)` for
-  `λ > 0`; section 22, Large deviations (b2).
+  `λ > 0`; section 22, Large deviations (b2). Sort: row (Large deviations
+  (b2b)) added.
 - Gentle, p. 337, (4.22)–(4.23): the general conjugate prior for a
-  density in the exponential class; section 22, Bayesian inference (a).
+  density in the exponential class; section 22, Bayesian inference (a). Sort:
+  row (Bayesian inference (a2)) added.
 - the same, p. 338, Table 4.1's other rows: geometric–beta,
   normal–normal, normal–inverted gamma, uniform–Pareto and
-  exponential–inverted gamma; section 22, Bayesian inference (a).
+  exponential–inverted gamma; section 22, Bayesian inference (a). Sort: row
+  (Bayesian inference (a2)) added.
 
 Wellner, Statistics 581 handout "Revision of Section 4.4: Consistency of
 Maximum Likelihood Estimates" (2001-11-30); Balakrishnan, CMU 36-705
@@ -124,37 +148,41 @@ Lecture 19 (Fall 2019); Gentle, pp. 136–138 (batch 27):
 - Wellner, p. 2, Theorem 1 (Le Cam): for compact `Θ`, `f(x, ·)`
   continuous and `|f| ≤ F` with `E F < ∞`,
   `sup_θ |ℙₙ f(·, θ) - P f(·, θ)| → 0` almost surely; section 22,
-  Maximum likelihood (a2).
+  Maximum likelihood (a2). Sort: row (Maximum likelihood (a4)) added.
 - the same, p. 2, Theorem 2: under (a)–(d),
   `limsup sup_θ ℙₙ f(·, θ) ≤ sup_θ P f(·, θ)` almost surely; section 22,
-  Maximum likelihood (a2).
+  Maximum likelihood (a2). Sort: row (Maximum likelihood (a4)) added.
 - the same, p. 4, Lemma 1: under Theorem 2's conditions
   `g(θ) = P f(·, θ)` is upper semicontinuous; section 22, Maximum
-  likelihood (a1).
+  likelihood (a1). Sort: row (Maximum likelihood (a4)) added.
 - Balakrishnan, p. 19-4, Example: for `Exp(θ)` the estimator `1/X̄`
-  with `θ̂ - θ → N(0, θ²/n)`; section 22, Maximum likelihood (b2b2).
+  with `θ̂ - θ → N(0, θ²/n)`; section 22, Maximum likelihood (b2b2). Sort:
+  dropped, a worked example of (b2b2).
 - Gentle, p. 136, (1.290): the Dvoretzky–Kiefer–Wolfowitz–Massart
   inequality `Pr(sup_x √n |Fₙ(x) - F(x)| > z) ≤ 2e^{-2z²}`; section 22,
-  The Glivenko–Cantelli theorem.
+  The Glivenko–Cantelli theorem. Sort: row (The Glivenko–Cantelli theorem (b))
+  added.
 - the same, p. 138, Theorem 1.72: `F ∈ L¹` gives
   `‖Fₙ - F‖_p → 0` with probability one (its proof is a placeholder in
-  this PDF); section 22, The Glivenko–Cantelli theorem.
+  this PDF); section 22, The Glivenko–Cantelli theorem. Sort: row (The
+  Glivenko–Cantelli theorem (c)) added.
 
 Gentle, pp. 43, 170, 222, 234 and 518 (batch 28):
 
 - Gentle, p. 222: a statistic of which a sufficient statistic is a
   measurable function is sufficient (stated as an exercise); section 22,
-  Sufficiency (a).
+  Sufficiency (a). Sort: row (Sufficiency (b4c)) added.
 - the same, p. 222, Corollary 3.1.1: the order statistics of a sample
   from a dominated distribution are sufficient; section 22,
-  Sufficiency (b4).
+  Sufficiency (b4). Sort: row (Sufficiency (b4b)) added.
 - the same, p. 234, the proof of Lemma 3.7.2: the covariance inequality
   `V(Y) ≥ Cov(Y, Z)² / V(Z)` and its vector form
   `V(T) ≥ Cov(T, S)ᵀ V(S)⁻¹ Cov(T, S)`; section 22, Fisher
-  information (b2).
+  information (b2). Sort: in row (Fisher information (b2)).
 - the same, p. 518, Example 7.4: the most powerful Bernoulli test of
   `π = 1/4` against `3/4` with `n = 30`, `c = 3⁻⁴` and `γ` from
-  (7.16)–(7.18); section 22, The Neyman–Pearson lemma (a).
+  (7.16)–(7.18); section 22, The Neyman–Pearson lemma (a). Sort: dropped, a
+  numerical example of (a)'s test.
 
 ## Files
 

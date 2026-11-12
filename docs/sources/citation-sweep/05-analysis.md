@@ -10,27 +10,35 @@ the index, [../citation-sweep.md](../citation-sweep.md).
 Flajolet and Sedgewick, *Analytic Combinatorics* (book-site PDF, 2008/10/3), Artin, *The Gamma Function* (transl. Butler, 1964), van Handel's APC 550 notes (2016), Avigad, Hölzl and Serafin, arXiv 1405.7012v3, and Ross, arXiv 1109.1880v1 (batch 39):
 
 - Flajolet and Sedgewick, p. 4: `log n! ∼ n log (n / e)`; section 5, The
-  Gamma function (e1).
+  Gamma function (e1). Sort: dropped, a weaker form of Stirling's formula,
+  `Stirling`'s `stirling_formula`.
 - Flajolet and Sedgewick, p. 744: `Γ (−1/2) = −2√π`; section 5, The Gamma
-  function (b3).
+  function (b3). Sort: in row (The Gamma function (c3)).
 - Flajolet and Sedgewick, p. 744: `Γ` continued to the plane, with residue
-  `(−1)ᵐ / m!` at `−m`; section 5, The Gamma function (b4).
+  `(−1)ᵐ / m!` at `−m`; section 5, The Gamma function (b4). Sort: row (The
+  Gamma function (b4b)) added.
 - Flajolet and Sedgewick, p. 747, Note B.9: the duplication formula
   `2^(2s−1) Γ s Γ (s + 1/2) = √π Γ (2s)`; section 5, The Gamma function (c2).
+  Sort: row (The Gamma function (c2b)) added.
 - Flajolet and Sedgewick, p. 747: `Γ (s + 1) = sˢ e⁻ˢ √(2πs) e^(θ/(12s))`,
-  `0 < θ < 1`, for `s ≥ 1`; section 5, The Gamma function (e2).
+  `0 < θ < 1`, for `s ≥ 1`; section 5, The Gamma function (e2). Sort: row (The
+  Gamma function (e2b)) added.
 - Flajolet and Sedgewick, p. 747, Note B.10: `B (p, q) = ∫₀^∞ y^(p−1) /
   (1 + y)^(p+q) dy` and the trigonometric form; section 5, The Gamma
-  function (d2).
+  function (d2). Sort: row (The Gamma function (d2b)) added.
 - Artin, Theorem 1.6, p. 7: products and positive limits of log-convex
-  functions are log-convex; section 5, The Gamma function (c1).
+  functions are log-convex; section 5, The Gamma function (c1). Sort: row (The
+  Gamma function (c1b)) added.
 - Artin, Theorems 1.9 and 1.10, p. 10: `∫ φ t^(x−1) dt` log-convex for
   positive continuous `φ`; `f (x + c)` and `f (c x)` log-convex with `f`;
-  section 5, The Gamma function (c1).
+  section 5, The Gamma function (c1). Sort: row (The Gamma function (c1b))
+  added.
 - Artin, p. 19: `g = g 1 · Γ` for any `g` with (1) and (2) of Theorem
-  2.1; section 5, The Gamma function (c2).
+  2.1; section 5, The Gamma function (c2). Sort: dropped, `BohrMollerup`'s
+  `bohr_mollerup` applied to `g / g 1`; a trivial restatement.
 - Artin, (2.14), p. 19: `Γ (1/2) = √π` from `B (1/2, 1/2)` by `t = sin² φ`;
-  section 5, The Gamma function (d2).
+  section 5, The Gamma function (d2). Sort: present, Analysis/BetaGamma
+  (`beta_half_half`), with Analysis/GammaHalf (`gamma_half`).
 
 ## Files
 

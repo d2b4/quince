@@ -10,7 +10,8 @@ the index, [../citation-sweep.md](../citation-sweep.md).
 Batch 98:
 
 - HoTT Book, first edition, section 11.2, p. 381: Theorem 11.2.12, every
-  Cauchy approximation in `R_d` has a limit; section 2, Numbers.
+  Cauchy approximation in `R_d` has a limit; section 2, Numbers. Sort:
+  present, Numbers/CutsConstructiveReals (`islimit_cut_lim`).
 
 ## Files
 

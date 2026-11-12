@@ -10,94 +10,356 @@ the index, [../citation-sweep.md](../citation-sweep.md).
 Leighton, "Notes on better master theorems for divide-and-conquer
 recurrences", MIT, 1996-10-09 (batch 54):
 
-- Pfenning, 15-317 Lecture 9 (2017), Theorem 6, p. L9.7: `⇒ ¬¬A ⊃ A` has no derivation for arbitrary `A`; section 19, Cut elimination (b).
-- Pfenning, 15-317 Lecture 10 (2017), Theorem 3, p. L10.8: a deduction using cut has a cut-free one; section 19, Cut elimination (a).
-- Forster, Kirst and Wehr, arXiv 2006.04399v2, Lemma 4, p. 5: given `Γ`, `φ` and `ψ` one can compute a fresh variable `x`, with `↑Γ ⊢ φ` iff `Γ ⊢ φ[x]`; section 19, Propositional and first-order logic (a).
-- Forster, Kirst and Wehr, arXiv 2006.04399v2, Fact 45, p. 18: every LJT sequent `Γ ⇒ φ` translates into a normal derivation `Γ ⊢ φ`; section 19, Kripke semantics (b).
-- The same, Fact 7, p. 6: `MP` holds iff all enumerable predicates on discrete types are stable; section 19, Kripke semantics (e).
-- Abramsky and Tzevelekos, arXiv 1102.1313v1, Exercise 90, p. 63: `λx. xx` and `λf.(λx. f(xx))(λx. f(xx))` cannot be typed; section 19, Proofs as morphisms (a).
-- The same, p. 69: `t[t₁/x₁, ..., tₖ/xₖ] = t[t₁/x₁] ... [tₖ/xₖ]`; section 19, Proofs as morphisms (a).
-- Jacobs, *Categorical Logic and Type Theory* (1999), Examples 1.8.3 (iii), p. 81: a finite-limit-preserving functor induces morphisms of codomain and subobject fibrations preserving fibred finite limits; section 19, Subobjects and regular logic (a).
-- The same, p. 184: for conditional equations in a model `⋀ Eq(M_i, M'_i)` is isomorphic to the single equaliser of the two tupled context morphisms; section 19, Subobjects and regular logic (a).
-- Butz, BRICS LS-98-2 (1998), p. 19: the interpretation `{· | p}^(M) ↣ 1` is `∃_{!} {x̄ | p}^(M)` when `X^(M)` has global support, which holds iff `M ⊨ ∃x. x = x`; section 19, Subobjects and regular logic (c2).
-- The same, Lemma 4.2 (ii), p. 22: `p(x̄) ∧ x̄ = x̄′ ⊢ p(x̄′)`; section 19, Subobjects and regular logic (c1).
-- Butz, BRICS LS-98-2 (1998), Example 3.2, p. 14: an interpretation is a model of `h(x) = g(f(x))` iff `h^(M) = g^(M) ∘ f^(M)`; section 19, Subobjects and regular logic (c3).
-- Butz, BRICS LS-98-2 (1998), p. 16: models of a theory in a regular category form a category `Mod(T, C)`, a morphism being a family `h_X : X^(M) → X^(N)` commuting with the basic operations; section 19, Subobjects and regular logic (c3).
-- Butz, BRICS LS-98-2 (1998), p. 22: classical first-order logic is conservative over regular logic, provided empty domains are allowed; stated without proof; section 19, Subobjects and regular logic (d1).
-- Butz, BRICS LS-98-2 (1998), p. 27: with objects up to provable equivalence the terminal object and products of R(T) are unique, not only up to isomorphism, and the quotient is not necessary (Exercise E.13); section 19, Subobjects and regular logic (d2c).
-- The same, Exercise E.2, p. 33: the pullback `X ×_Z Y` is the pullback of `f × g` along the diagonal `Δ_Z`; section 19, Subobjects and regular logic (d3c).
-- The same, Exercise E.4, p. 33: the graph of `f : X → Y` is the equaliser of `fπ₁, π₂ : X × Y ⇉ Y`; section 19, Subobjects and regular logic (b2).
-- The same, Exercises E.8 and E.9, p. 33: functor categories `[D, C]` and slices `C/C` of a regular category are regular; section 19, Subobjects and regular logic (b2).
-- The same, Lemma 2.3, p. 3: in a regular category a regular epi is the coequaliser of its kernel pair, a monic regular epi is an isomorphism, regular epis compose, and `g` is one when `g ∘ f` and `f` are; section 19, Subobjects and regular logic (b2).
-- The same, p. 30: the functors `RegCat(R(T), C) → Mod(T, C)` and back, an equivalence natural in `C`; section 19, Subobjects and regular logic (d5d).
-- The same, Exercise E.13, p. 34: the category `R'(T)` with formulae-in-contexts as objects is equivalent to `R(T)`; can formulae-in-contexts also serve as arrows; section 19, Subobjects and regular logic (d2c2).
-- Jacobs, *Categorical Logic and Type Theory* (1999), p. 227: classical coherent logic is the same as classical first-order logic, since `⊃` and `∀` are definable there; section 19, Subobjects and regular logic (e2a).
-- The same, Definitions 4.1.3 and 4.1.4, p. 227: first-order, regular and coherent specifications and theories, the closure `Th(Σ, Π, A)` under derivability, and the category `FoSpec` of specifications; section 19, Subobjects and regular logic (e2a).
-- The same, Example 4.5.6 (ii) and (iii), pp. 268-269: the category `PER` of partial equivalence relations is a logos, with images and coproducts given; `Fam(A)` for a frame `A` is a logos; section 19, Subobjects and regular logic (e3a).
-- Jacobs, *Categorical Logic and Type Theory* (1999), Lemma 4.1.8, p. 230: the rules for `∃` and `∀` of Fig. 4.1 are equivalent to two double rules, the mates, `∃` left and `∀` right adjoint to weakening; section 19, Subobjects and regular logic (e3c).
-- The same, pp. 230-231 (p. 231 in the text only): the strengthening rule, dropping a variable not free in the sequent, is not assumed since it may fail where a type is empty; harmless in single-typed logic with a non-empty type; section 19, Subobjects and regular logic (e3c).
-- The same, Definition 4.3.2 and Remark, p. 249: a model of a specification extended with external equations is a morphism over a quotient base category; Hyperdoctrines (d2).
-- The same, Lemma 4.3.4 (Completeness), p. 249: a sequent is derivable from `A` iff it holds in the generic model, the fibration `L(Σ, Π, A)` over `Cl(Σ)`; Hyperdoctrines (d2).
-- The same, Example 4.5.6 (i), p. 268: every topos is a logos, proved in chapter 5; section 19, Subobjects and regular logic (e3a).
-- Jacobs, *Categorical Logic and Type Theory* (1999), Lemma 1.9.12 (ii), p. 102: in a fibred CCC, coproducts `∐_u` along any `u` satisfy Frobenius, as an isomorphism; section 19, Hyperdoctrines (a).
-- The same, Examples 4.2.2 (i)-(iii), pp. 234-235: the classifying fibration `L(Σ, Π, A)` over `Cl(Σ)` of a theory is regular, coherent or first-order as its logic is; section 19, Hyperdoctrines (a).
-- The same, Example 4.2.4, p. 236: the category `Alg(Σ, Π)` of models and their homomorphisms, and Kripke models as functors from a poset to it; section 19, Hyperdoctrines (b).
-- The same, section 3.4, p. 191: in the presence of fibred exponents, left adjoints to the contractions `δ^*` induce right adjoints to them (Exercise 3.4.2); section 19, Hyperdoctrines (a).
-- The same, Theorem 4.4.4, p. 258: for a category with finite limits, being regular is equivalent to the inclusion `Sub(B) → B^→` having a fibred left adjoint, to `Sub` having coproducts `∐_u` satisfying Frobenius, to its having simple coproducts satisfying Frobenius, and to `Sub` being a regular fibration; section 19, Subobjects and regular logic (c).
-- Jacobs, *Categorical Logic and Type Theory* (1999), Definition 4.3.1, p. 248: morphisms of regular, coherent and first-order fibrations, preserving their structure; section 19, Hyperdoctrines (d2).
-- The same, Example 4.2.5, pp. 239-240: the frame `O(X)` of a space gives Tarski's interpretation, the coproduct `∪`, the product `Int(∩)` and implication `Int((X - U) ∪ V)`; section 19, Hyperdoctrines (e).
-- The same, Example 4.2.6, p. 240: Kleene's realisability as a set-indexed preorder of non-standard predicates `(PN)^I`; section 19, Hyperdoctrines (f).
-- Hyland, Johnstone and Pitts, "Tripos theory" (1980), Remark 1.3 (i), p. 207, and Remark 1.5, p. 210: preservation of implication is equivalent to either Frobenius reciprocity or its dual for `∀`; section 19, Hyperdoctrines (f).
-- The same, Example 1.6 (ii), p. 211: a filter on a locale, and on any tripos, gives a new tripos; section 19, Hyperdoctrines (f).
-- The same, Example 1.6 (iii), p. 211: maps with finite image into an infinite Heyting algebra form an indexed preorder with no generic predicate, so no tripos; section 19, Hyperdoctrines (f).
-- The same, Example 1.7, p. 211: realizability triposes over a partial applicative structure; section 19, Hyperdoctrines (f).
-- UniMath at `5ed6c6b7`, `CategoryTheory/Hyperdoctrines/PartialEqRels/PERCategory.v`, lines 19-25: the category of partial setoids of the trivial hyperdoctrine on sets is not univalent; section 19, Hyperdoctrines (g2b2).
-- The same, lines 25-29: the tripos-to-univalent-topos construction by the Rezk completion of the category of partial setoids, by the universal property of the tripos-to-topos construction, Theorem 3.6 of Pitts (2002), not read; section 19, Hyperdoctrines (g2h2).
-- UniMath at `5ed6c6b7`, `CategoryTheory/Hyperdoctrines/PartialEqRels/PERMonomorphisms.v`, lines 19-23: subobjects of any partial setoid, with the requirements of Formulas (7) and (8) of Pitts (2002), Lemma 3.3, not read, vacuous for constant objects; section 19, Hyperdoctrines (g2e3b).
-- The same, lines 25-29: formulas and monomorphisms into a constant object form equivalent fibres, so the functor is a morphism of first-order hyperdoctrines; section 19, Hyperdoctrines (g2e3b).
-- UniMath at `5ed6c6b7`, `CategoryTheory/Hyperdoctrines/PartialEqRels/PERSubobjectClassifier.v`, lines 5-9: in a tripos the power object of the terminal object is a generic object `Ω`, whose terms represent propositions; section 19, Hyperdoctrines (g2f1).
-- UniMath at `5ed6c6b7`, `CategoryTheory/Hyperdoctrines/PartialEqRels/ExponentialPER.v`, lines 27-31: power objects of partial setoids constructed directly, as in Pitts (2002), not read, a route to the topos of a tripos other than exponentials; section 19, Hyperdoctrines (g2h2).
-- UniMath at `5ed6c6b7`, `CategoryTheory/Hyperdoctrines/TriposToTopos.v`, lines 43-45: the tripos-to-topos construction is left biadjoint to the subobject hyperdoctrine of a topos, by Theorem 3.6 of Pitts, "Tripos Theory in Retrospect", not read; section 19, Hyperdoctrines (g2h2).
-- The same, lines 47-52: `H`-valued sets for a Heyting algebra `H`, and realizability toposes, as instances of the construction; section 19, Hyperdoctrines (g2h2).
-- UniMath at `5ed6c6b7`, `CategoryTheory/SubobjectClassifier/Operations.v`, lines 12-15: every topos has a strict initial object, since toposes have finite colimits and initial objects in a cartesian closed category are strict; section 19, Elementary toposes (c2).
-- The same, lines 21-25: every topos is regular, so the map `Ω + Ω -> Ω × Ω` has an epi-mono factorisation, which gives disjunction; section 19, Elementary toposes (c2).
-- Kirst and Peters, CSL 2023, LIPIcs 252, Fact 6, p. 30:5: reductions `H10 ⪯ Q⊢` and `H10 ⪯ PA⊢`; section 19, Incompleteness and ordinal analysis (e4a).
-- Kirst and Peters, CSL 2023, LIPIcs 252, Theorem 22, p. 30:9: if PA is complete, then `H10` is decidable; section 19, Incompleteness and ordinal analysis (e4a).
-- The same, Fact 26, p. 30:10: `CTQ` for total functions, with the simpler capture `Q ⊢ ∀y′. φ(x, y′) ↔ y′ ≡ f x`; section 19, Incompleteness and ordinal analysis (c3).
-- The same, Theorem 28 (1), p. 30:11: every enumerable predicate over `ℕ` is weakly `Σ₁`-representable in Q; section 19, Incompleteness and ordinal analysis (c1).
-- Forster, Kirst and Wehr, arXiv 2006.04399v2, Fact 7, p. 6: Markov's principle holds exactly when all enumerable predicates on discrete types are stable; section 19, Incompleteness and ordinal analysis (a).
-- Castéran et al., *Hydras & Co.*, 19 February 2024, section 4.1.6, p. 79: `compare` as a three-valued comparison reflecting `lt` (`Comparable lt compare`), and `lt` a strict total order; section 19, Incompleteness and ordinal analysis (d).
-- The same, section 4.1.7, p. 81: `LE`, the non-strict order restricted to normal forms, and `plus_is_zero` for terms in normal form; section 19, Incompleteness and ordinal analysis (d), (f1).
-- The same, section 4.2.1.2, p. 88: `Acc_strong_stronger`, a normal term strongly accessible is accessible, through `α < ω^α`; section 19, Incompleteness and ordinal analysis (d).
-- Larchey-Wendling and Forster, arXiv 2003.04604v5, Lemma 10.1, p. 35:24: the relational semantics agrees with the cost-aware big-step semantics of Figure 3; section 19, Incompleteness and ordinal analysis (e1).
-- Kirst and Peters, CSL 2023, LIPIcs 252, remark after Lemma 32, p. 30:12: Q does not recognise addition as commutative, so both bounded forms are needed; section 19, Incompleteness and ordinal analysis (e3b2a).
-- Kirst and Hermes, J. Autom. Reason. 67:13 (2023), Theorem 26, p. 11: `H10` reduces to `Q′`, `Q` and `PA`; section 19, Incompleteness and ordinal analysis (e4a).
-- The same, Theorem 27, p. 11: assuming `LEM`, completeness of any extension of `Q′` satisfied by ℕ decides the halting problem; section 19, Incompleteness and ordinal analysis (e4a).
-- The same, Fact 28, p. 11: `H10` reduces to any axiomatisation satisfied by ℕ; section 19, Incompleteness and ordinal analysis (e4a).
-- The same, remarks, p. 12: `Q′` is incomplete under `LEM` by ℕ and the trivial model, and `∀x. Sx ≠ x` is independent in `Q`, violated by ℕ with a maximal number added; section 19, Incompleteness and ordinal analysis (e4a).
-- Larchey-Wendling and Forster, arXiv 2003.04604v5, proof of Theorem 4.3, p. 35:13: the equation's size is linear in the length of the list, and its degree is less than 4; section 19, Incompleteness and ordinal analysis (e4b2).
-- Mathlib `NumberTheory/PellMatiyasevic` at `56a005855ea1`, `eq_of_xn_modEq`, line 699: for `i, j ≤ 2n`, with an exceptional case at `a = 2`, `n = 1`, `x_i ≡ x_j` modulo `x_n` gives `i = j`; section 19, Incompleteness and ordinal analysis (e4c3).
-- The same, `eq_pellZd`, line 312: every Pell element of `ℤ√d` that is at least `1` is a power of `a + √d`; section 19, Incompleteness and ordinal analysis (e4c1).
-- Larchey-Wendling and Forster, arXiv 2003.04604v5, section 5.1, p. 35:15: for the sequence `α_b`, `n = α₂(n) ≡ α_b(n)` modulo `b − 2`, `α_b(k) ∣ α_b(m) ↔ k ∣ m` and `α_b(k)² ∣ α_b(m) ↔ kα_b(k) ∣ m`; section 19, Incompleteness and ordinal analysis (e4c2).
-- Larchey-Wendling and Forster, arXiv 2003.04604v5, remark after Definition B.3, p. 35:38: the order `a ≼ b` does not depend on which base-2 representations are taken, trailing zeros included; section 19, Incompleteness and ordinal analysis (e4d1).
-- The same, Appendix C, p. 35:38: any power of 2 greater than `2^(2q+1)` serves as the base; section 19, Incompleteness and ordinal analysis (e4d3c).
-- The same, Appendix C, p. 35:39: `&` commutes with the digit by digit OR, and OR is `+` when the binary digits do not overlap; section 19, Incompleteness and ordinal analysis (e4d3a).
-- The same, Appendix C, p. 35:40: with Matiyasevich's `r = 2^(2q)` the digit `bᵢcⱼ + bⱼcᵢ = 2^(2q+1) − 2^(q+2) + 2` overflows for `q > 1` when all four are `2^q − 1`; section 19, Incompleteness and ordinal analysis (e4d3c).
-- Larchey-Wendling and Forster, arXiv 2003.04604v5, note 10, p. 35:11: the constraint `u = v` is redundant, replaced by `z = 0` and `u = z + v` for a fresh `z`; section 19, Incompleteness and ordinal analysis (e4d4a).
-- The same, note 11, p. 35:11: proving Theorem 3.1 directly renames existential variables and can blow up the number of constraints exponentially; section 19, Incompleteness and ordinal analysis (e4d4a).
-- The same, note 18, p. 35:18: no FRACTRAN program can stop when it contains a fraction with an integer value such as `2/1`; section 19, Incompleteness and ordinal analysis (e4e2).
-- The same, Theorem 7.4, p. 35:20: the reduction chain Halt to PCP to MM to FRACTRAN to DIO FORM to DIO ELEM to DIO SINGLE to H10, so H10 is undecidable; section 19, Incompleteness and ordinal analysis (e4e2).
-- The same, section 6.1, p. 35:17: the more specific halting problem `MM0`, a run from `(1, v)` ending at `(0, 0)`, also undecidable; section 19, Incompleteness and ordinal analysis (e4e3).
-- The same, p. 35:18 and note 17: without spare registers the empty predicate is not MM-recognisable, since a machine on large register values runs off its last instruction; section 19, Incompleteness and ordinal analysis (e4e3).
-- The same, Corollary 6.4, p. 35:19: Halt reduces to FRACTRAN; section 19, Incompleteness and ordinal analysis (e4e4b).
-- The same, Corollary 10.6, p. 35:26: µ-rec reduces to MM, the halting problem of µ-recursive algorithms to that of Minsky machines; section 19, Incompleteness and ordinal analysis (e4f7).
-- Kirst and Peters, CSL 2023, LIPIcs 252, p. 30:13, after Fact 34: the authors expect that `CTQ` implies `EPFµ`, by the proof of Fact 25 done for µ-recursive functions, stated as an expectation and not proved; section 19, Incompleteness and ordinal analysis (e5c).
-- Bryce and Goré, arXiv 2603.00487v1, Theorem 4, p. 10: strong induction over ordinals in normal form; section 19, Incompleteness and ordinal analysis (f1).
-- The same, p. 10: predecessor and multiplication on notations, closed under normal forms; section 19, Incompleteness and ordinal analysis (f1).
-- The same, Lemma 5, p. 14: a formula `((C ∨ A) ∨ B)` is a theorem of `PA_ω` iff `(C ∨ (A ∨ B))` is; section 19, Incompleteness and ordinal analysis (f2).
-- The same, Lemma 6, p. 14: the height of a derivation in `PA_ω` is in normal form; section 19, Incompleteness and ordinal analysis (f2).
-- Bryce and Goré, arXiv 2603.00487v1, Theorem 10, p. 20: a closed theorem of PA derivable in `PA_ω` at some height and degree; section 19, Incompleteness and ordinal analysis (f5b2).
-- The same, Example 13, p. 33: the Hilbert axiom `A → (B → A)` derived in `PA_ω` from excluded middle by weakening and exchange; section 19, Incompleteness and ordinal analysis (f5b1).
+- Pfenning, 15-317 Lecture 9 (2017), Theorem 6, p. L9.7: `⇒ ¬¬A ⊃ A` has no
+  derivation for arbitrary `A`; section 19, Cut elimination (b). Sort:
+  dropped, as a schema it fails at `A ∨ ¬A`, `¬¬(A ∨ ¬A)` being derivable; a
+  trivial restatement of `G3Properties`'s `g3i_no_lem`.
+- Pfenning, 15-317 Lecture 10 (2017), Theorem 3, p. L10.8: a deduction using
+  cut has a cut-free one; section 19, Cut elimination (a). Sort: present,
+  Logic/CutAdmissible (`g3i_cut`).
+- Forster, Kirst and Wehr, arXiv 2006.04399v2, Lemma 4, p. 5: given `Γ`, `φ`
+  and `ψ` one can compute a fresh variable `x`, with `↑Γ ⊢ φ` iff `Γ ⊢ φ[x]`;
+  section 19, Propositional and first-order logic (a). Sort: dropped, an
+  artefact of unscoped de Bruijn syntax: over the library's scoped formulas
+  the new variable is fresh by construction.
+- Forster, Kirst and Wehr, arXiv 2006.04399v2, Fact 45, p. 18: every LJT
+  sequent `Γ ⇒ φ` translates into a normal derivation `Γ ⊢ φ`; section 19,
+  Kripke semantics (b). Sort: present, Logic/NormalForm (`g3i_nf_up`).
+- The same, Fact 7, p. 6: `MP` holds iff all enumerable predicates on discrete
+  types are stable; section 19, Kripke semantics (e). Sort: row
+  (Incompleteness and ordinal analysis (a2)) added.
+- Abramsky and Tzevelekos, arXiv 1102.1313v1, Exercise 90, p. 63: `λx. xx` and
+  `λf.(λx. f(xx))(λx. f(xx))` cannot be typed; section 19, Proofs as morphisms
+  (a). Sort: dropped, an exercise on raw terms; the library's terms are
+  intrinsically typed (`ProductLambda`'s `ptm`).
+- The same, p. 69: `t[t₁/x₁, ..., tₖ/xₖ] = t[t₁/x₁] ... [tₖ/xₖ]`; section 19,
+  Proofs as morphisms (a). Sort: present, Logic/ProductLambdaSubst
+  (`psubst_psubst`).
+- Jacobs, *Categorical Logic and Type Theory* (1999), Examples 1.8.3 (iii), p.
+  81: a finite-limit-preserving functor induces morphisms of codomain and
+  subobject fibrations preserving fibred finite limits; section 19, Subobjects
+  and regular logic (a). Sort: row (Subobjects and regular logic (a3)) added.
+- The same, p. 184: for conditional equations in a model `⋀ Eq(M_i, M'_i)` is
+  isomorphic to the single equaliser of the two tupled context morphisms;
+  section 19, Subobjects and regular logic (a). Sort: row (Subobjects and
+  regular logic (a3)) added.
+- Butz, BRICS LS-98-2 (1998), p. 19: the interpretation `{· | p}^(M) ↣ 1` is
+  `∃_{!} {x̄ | p}^(M)` when `X^(M)` has global support, which holds iff `M ⊨
+  ∃x. x = x`; section 19, Subobjects and regular logic (c2). Sort: row
+  (Subobjects and regular logic (c2b)) added.
+- The same, Lemma 4.2 (ii), p. 22: `p(x̄) ∧ x̄ = x̄′ ⊢ p(x̄′)`; section 19,
+  Subobjects and regular logic (c1). Sort: present, Logic/RegularDerived
+  (`rd_replace`).
+- Butz, BRICS LS-98-2 (1998), Example 3.2, p. 14: an interpretation is a model
+  of `h(x) = g(f(x))` iff `h^(M) = g^(M) ∘ f^(M)`; section 19, Subobjects and
+  regular logic (c3). Sort: dropped, an instance of `RegularSoundness`'s
+  `factors_req`; a trivial restatement.
+- Butz, BRICS LS-98-2 (1998), p. 16: models of a theory in a regular category
+  form a category `Mod(T, C)`, a morphism being a family `h_X : X^(M) → X^(N)`
+  commuting with the basic operations; section 19, Subobjects and regular
+  logic (c3). Sort: row (Subobjects and regular logic (c3c)) added.
+- Butz, BRICS LS-98-2 (1998), p. 22: classical first-order logic is
+  conservative over regular logic, provided empty domains are allowed; stated
+  without proof; section 19, Subobjects and regular logic (d1). Sort: dropped,
+  stated without proof.
+- Butz, BRICS LS-98-2 (1998), p. 27: with objects up to provable equivalence
+  the terminal object and products of R(T) are unique, not only up to
+  isomorphism, and the quotient is not necessary (Exercise E.13); section 19,
+  Subobjects and regular logic (d2c). Sort: in row (Subobjects and regular
+  logic (d2c2)).
+- The same, Exercise E.2, p. 33: the pullback `X ×_Z Y` is the pullback of `f
+  × g` along the diagonal `Δ_Z`; section 19, Subobjects and regular logic
+  (d3c). Sort: dropped, the equaliser of `fπ₁, gπ₂` read as a pullback along
+  `Δ_Z`; a trivial restatement of `Categories/PullbackEqualizer`'s
+  `ispullback_equalizer`.
+- The same, Exercise E.4, p. 33: the graph of `f : X → Y` is the equaliser of
+  `fπ₁, π₂ : X × Y ⇉ Y`; section 19, Subobjects and regular logic (b2). Sort:
+  dropped, the pullback of `f` and `1_Y` by `Categories/PullbackEqualizer`'s
+  `ispullback_equalizer`; a trivial restatement.
+- The same, Exercises E.8 and E.9, p. 33: functor categories `[D, C]` and
+  slices `C/C` of a regular category are regular; section 19, Subobjects and
+  regular logic (b2). Sort: row (Subobjects and regular logic (b2b4)) added.
+- The same, Lemma 2.3, p. 3: in a regular category a regular epi is the
+  coequaliser of its kernel pair, a monic regular epi is an isomorphism,
+  regular epis compose, and `g` is one when `g ∘ f` and `f` are; section 19,
+  Subobjects and regular logic (b2). Sort: row (Subobjects and regular logic
+  (b2b3)) added.
+- The same, p. 30: the functors `RegCat(R(T), C) → Mod(T, C)` and back, an
+  equivalence natural in `C`; section 19, Subobjects and regular logic (d5d).
+  Sort: row (Subobjects and regular logic (d5d2)) added.
+- The same, Exercise E.13, p. 34: the category `R'(T)` with
+  formulae-in-contexts as objects is equivalent to `R(T)`; can
+  formulae-in-contexts also serve as arrows; section 19, Subobjects and
+  regular logic (d2c2). Sort: in row (Subobjects and regular logic (d2c2)).
+- Jacobs, *Categorical Logic and Type Theory* (1999), p. 227: classical
+  coherent logic is the same as classical first-order logic, since `⊃` and `∀`
+  are definable there; section 19, Subobjects and regular logic (e2a). Sort:
+  dropped, a remark stated without proof.
+- The same, Definitions 4.1.3 and 4.1.4, p. 227: first-order, regular and
+  coherent specifications and theories, the closure `Th(Σ, Π, A)` under
+  derivability, and the category `FoSpec` of specifications; section 19,
+  Subobjects and regular logic (e2a). Sort: in row (Subobjects and regular
+  logic (e3g)).
+- The same, Example 4.5.6 (ii) and (iii), pp. 268-269: the category `PER` of
+  partial equivalence relations is a logos, with images and coproducts given;
+  `Fam(A)` for a frame `A` is a logos; section 19, Subobjects and regular
+  logic (e3a). Sort: row (Subobjects and regular logic (e3b2)) added.
+- Jacobs, *Categorical Logic and Type Theory* (1999), Lemma 4.1.8, p. 230: the
+  rules for `∃` and `∀` of Fig. 4.1 are equivalent to two double rules, the
+  mates, `∃` left and `∀` right adjoint to weakening; section 19, Subobjects
+  and regular logic (e3c). Sort: in row (Subobjects and regular logic (e3g)).
+- The same, pp. 230-231 (p. 231 in the text only): the strengthening rule,
+  dropping a variable not free in the sequent, is not assumed since it may
+  fail where a type is empty; harmless in single-typed logic with a non-empty
+  type; section 19, Subobjects and regular logic (e3c). Sort: dropped, a
+  remark on the calculus's design.
+- The same, Definition 4.3.2 and Remark, p. 249: a model of a specification
+  extended with external equations is a morphism over a quotient base
+  category; Hyperdoctrines (d2). Sort: in row (Hyperdoctrines (d3)).
+- The same, Lemma 4.3.4 (Completeness), p. 249: a sequent is derivable from
+  `A` iff it holds in the generic model, the fibration `L(Σ, Π, A)` over
+  `Cl(Σ)`; Hyperdoctrines (d2). Sort: row (Hyperdoctrines (d3b)) added.
+- The same, Example 4.5.6 (i), p. 268: every topos is a logos, proved in
+  chapter 5; section 19, Subobjects and regular logic (e3a). Sort: row
+  (Subobjects and regular logic (e3b2)) added.
+- Jacobs, *Categorical Logic and Type Theory* (1999), Lemma 1.9.12 (ii), p.
+  102: in a fibred CCC, coproducts `∐_u` along any `u` satisfy Frobenius, as
+  an isomorphism; section 19, Hyperdoctrines (a). Sort: present,
+  Logic/HyperdoctrineLaws (`hd_frobenius`).
+- The same, Examples 4.2.2 (i)-(iii), pp. 234-235: the classifying fibration
+  `L(Σ, Π, A)` over `Cl(Σ)` of a theory is regular, coherent or first-order as
+  its logic is; section 19, Hyperdoctrines (a). Sort: row (Hyperdoctrines
+  (d3b)) added.
+- The same, Example 4.2.4, p. 236: the category `Alg(Σ, Π)` of models and
+  their homomorphisms, and Kripke models as functors from a poset to it;
+  section 19, Hyperdoctrines (b). Sort: row (Hyperdoctrines (b3)) added.
+- The same, section 3.4, p. 191: in the presence of fibred exponents, left
+  adjoints to the contractions `δ^*` induce right adjoints to them (Exercise
+  3.4.2); section 19, Hyperdoctrines (a). Sort: row (Hyperdoctrines (a3))
+  added.
+- The same, Theorem 4.4.4, p. 258: for a category with finite limits, being
+  regular is equivalent to the inclusion `Sub(B) → B^→` having a fibred left
+  adjoint, to `Sub` having coproducts `∐_u` satisfying Frobenius, to its
+  having simple coproducts satisfying Frobenius, and to `Sub` being a regular
+  fibration; section 19, Subobjects and regular logic (c). Sort: in row
+  (Subobjects and regular logic (b2a2)).
+- Jacobs, *Categorical Logic and Type Theory* (1999), Definition 4.3.1, p.
+  248: morphisms of regular, coherent and first-order fibrations, preserving
+  their structure; section 19, Hyperdoctrines (d2). Sort: in row
+  (Hyperdoctrines (d3)).
+- The same, Example 4.2.5, pp. 239-240: the frame `O(X)` of a space gives
+  Tarski's interpretation, the coproduct `∪`, the product `Int(∩)` and
+  implication `Int((X - U) ∪ V)`; section 19, Hyperdoctrines (e). Sort: in row
+  (Hyperdoctrines (e)).
+- The same, Example 4.2.6, p. 240: Kleene's realisability as a set-indexed
+  preorder of non-standard predicates `(PN)^I`; section 19, Hyperdoctrines
+  (f). Sort: row (Hyperdoctrines (f3)) added.
+- Hyland, Johnstone and Pitts, "Tripos theory" (1980), Remark 1.3 (i), p. 207,
+  and Remark 1.5, p. 210: preservation of implication is equivalent to either
+  Frobenius reciprocity or its dual for `∀`; section 19, Hyperdoctrines (f).
+  Sort: row (Hyperdoctrines (a3)) added.
+- The same, Example 1.6 (ii), p. 211: a filter on a locale, and on any tripos,
+  gives a new tripos; section 19, Hyperdoctrines (f). Sort: row
+  (Hyperdoctrines (f4)) added.
+- The same, Example 1.6 (iii), p. 211: maps with finite image into an infinite
+  Heyting algebra form an indexed preorder with no generic predicate, so no
+  tripos; section 19, Hyperdoctrines (f). Sort: row (Hyperdoctrines (f4))
+  added.
+- The same, Example 1.7, p. 211: realizability triposes over a partial
+  applicative structure; section 19, Hyperdoctrines (f). Sort: row
+  (Hyperdoctrines (f3)) added.
+- UniMath at `5ed6c6b7`,
+  `CategoryTheory/Hyperdoctrines/PartialEqRels/PERCategory.v`, lines 19-25:
+  the category of partial setoids of the trivial hyperdoctrine on sets is not
+  univalent; section 19, Hyperdoctrines (g2b2). Sort: dropped, a remark in
+  UniMath's header, not proved there.
+- The same, lines 25-29: the tripos-to-univalent-topos construction by the
+  Rezk completion of the category of partial setoids, by the universal
+  property of the tripos-to-topos construction, Theorem 3.6 of Pitts (2002),
+  not read; section 19, Hyperdoctrines (g2h2). Sort: in row (Hyperdoctrines
+  (g2h2)).
+- UniMath at `5ed6c6b7`,
+  `CategoryTheory/Hyperdoctrines/PartialEqRels/PERMonomorphisms.v`, lines
+  19-23: subobjects of any partial setoid, with the requirements of Formulas
+  (7) and (8) of Pitts (2002), Lemma 3.3, not read, vacuous for constant
+  objects; section 19, Hyperdoctrines (g2e3b). Sort: row (Hyperdoctrines
+  (g2e3c)) added.
+- The same, lines 25-29: formulas and monomorphisms into a constant object
+  form equivalent fibres, so the functor is a morphism of first-order
+  hyperdoctrines; section 19, Hyperdoctrines (g2e3b). Sort: row
+  (Hyperdoctrines (g2e3c)) added.
+- UniMath at `5ed6c6b7`,
+  `CategoryTheory/Hyperdoctrines/PartialEqRels/PERSubobjectClassifier.v`,
+  lines 5-9: in a tripos the power object of the terminal object is a generic
+  object `Ω`, whose terms represent propositions; section 19, Hyperdoctrines
+  (g2f1). Sort: in row (Hyperdoctrines (g2f1)).
+- UniMath at `5ed6c6b7`,
+  `CategoryTheory/Hyperdoctrines/PartialEqRels/ExponentialPER.v`, lines 27-31:
+  power objects of partial setoids constructed directly, as in Pitts (2002),
+  not read, a route to the topos of a tripos other than exponentials; section
+  19, Hyperdoctrines (g2h2). Sort: in row (Hyperdoctrines (g2h2)).
+- UniMath at `5ed6c6b7`, `CategoryTheory/Hyperdoctrines/TriposToTopos.v`,
+  lines 43-45: the tripos-to-topos construction is left biadjoint to the
+  subobject hyperdoctrine of a topos, by Theorem 3.6 of Pitts, "Tripos Theory
+  in Retrospect", not read; section 19, Hyperdoctrines (g2h2). Sort: row
+  (Hyperdoctrines (g2h3)) added.
+- The same, lines 47-52: `H`-valued sets for a Heyting algebra `H`, and
+  realizability toposes, as instances of the construction; section 19,
+  Hyperdoctrines (g2h2). Sort: row (Hyperdoctrines (g2h3)) added.
+- UniMath at `5ed6c6b7`, `CategoryTheory/SubobjectClassifier/Operations.v`,
+  lines 12-15: every topos has a strict initial object, since toposes have
+  finite colimits and initial objects in a cartesian closed category are
+  strict; section 19, Elementary toposes (c2). Sort: row (Elementary toposes
+  (c2b)) added.
+- The same, lines 21-25: every topos is regular, so the map `Ω + Ω -> Ω × Ω`
+  has an epi-mono factorisation, which gives disjunction; section 19,
+  Elementary toposes (c2). Sort: row (Elementary toposes (c2b)) added.
+- Kirst and Peters, CSL 2023, LIPIcs 252, Fact 6, p. 30:5: reductions `H10 ⪯
+  Q⊢` and `H10 ⪯ PA⊢`; section 19, Incompleteness and ordinal analysis (e4a).
+  Sort: in row (Incompleteness and ordinal analysis (e4a2)).
+- Kirst and Peters, CSL 2023, LIPIcs 252, Theorem 22, p. 30:9: if PA is
+  complete, then `H10` is decidable; section 19, Incompleteness and ordinal
+  analysis (e4a). Sort: in row (Incompleteness and ordinal analysis (e4a2)).
+- The same, Fact 26, p. 30:10: `CTQ` for total functions, with the simpler
+  capture `Q ⊢ ∀y′. φ(x, y′) ↔ y′ ≡ f x`; section 19, Incompleteness and
+  ordinal analysis (c3). Sort: row (Incompleteness and ordinal analysis (c3b))
+  added.
+- The same, Theorem 28 (1), p. 30:11: every enumerable predicate over `ℕ` is
+  weakly `Σ₁`-representable in Q; section 19, Incompleteness and ordinal
+  analysis (c1). Sort: row (Incompleteness and ordinal analysis (c3b)) added.
+- Forster, Kirst and Wehr, arXiv 2006.04399v2, Fact 7, p. 6: Markov's
+  principle holds exactly when all enumerable predicates on discrete types are
+  stable; section 19, Incompleteness and ordinal analysis (a). Sort: row
+  (Incompleteness and ordinal analysis (a2)) added.
+- Castéran et al., *Hydras & Co.*, 19 February 2024, section 4.1.6, p. 79:
+  `compare` as a three-valued comparison reflecting `lt` (`Comparable lt
+  compare`), and `lt` a strict total order; section 19, Incompleteness and
+  ordinal analysis (d). Sort: present, Logic/CantorArith (`cnf_trichotomy`,
+  `cnf_lt_asym`).
+- The same, section 4.1.7, p. 81: `LE`, the non-strict order restricted to
+  normal forms, and `plus_is_zero` for terms in normal form; section 19,
+  Incompleteness and ordinal analysis (d), (f1). Sort: dropped, `LE` is
+  `CantorArith`'s `cnf_le` on normal forms and `plus_is_zero` a case analysis
+  of `cnf_add`; trivial.
+- The same, section 4.2.1.2, p. 88: `Acc_strong_stronger`, a normal term
+  strongly accessible is accessible, through `α < ω^α`; section 19,
+  Incompleteness and ordinal analysis (d). Sort: dropped, a step of the
+  well-foundedness proof, which is `CantorWellFounded`'s
+  `iswellfounded_cnf_LT`.
+- Larchey-Wendling and Forster, arXiv 2003.04604v5, Lemma 10.1, p. 35:24: the
+  relational semantics agrees with the cost-aware big-step semantics of Figure
+  3; section 19, Incompleteness and ordinal analysis (e1). Sort: present,
+  Logic/MuRecursiveEval (`mu_eval_sound`, `mu_eval_complete`).
+- Kirst and Peters, CSL 2023, LIPIcs 252, remark after Lemma 32, p. 30:12: Q
+  does not recognise addition as commutative, so both bounded forms are
+  needed; section 19, Incompleteness and ordinal analysis (e3b2a). Sort:
+  dropped, a remark stated without proof.
+- Kirst and Hermes, J. Autom. Reason. 67:13 (2023), Theorem 26, p. 11: `H10`
+  reduces to `Q′`, `Q` and `PA`; section 19, Incompleteness and ordinal
+  analysis (e4a). Sort: in row (Incompleteness and ordinal analysis (e4a2)).
+- The same, Theorem 27, p. 11: assuming `LEM`, completeness of any extension
+  of `Q′` satisfied by ℕ decides the halting problem; section 19,
+  Incompleteness and ordinal analysis (e4a). Sort: in row (Incompleteness and
+  ordinal analysis (e4a2)).
+- The same, Fact 28, p. 11: `H10` reduces to any axiomatisation satisfied by
+  ℕ; section 19, Incompleteness and ordinal analysis (e4a). Sort: in row
+  (Incompleteness and ordinal analysis (e4a2)).
+- The same, remarks, p. 12: `Q′` is incomplete under `LEM` by ℕ and the
+  trivial model, and `∀x. Sx ≠ x` is independent in `Q`, violated by ℕ with a
+  maximal number added; section 19, Incompleteness and ordinal analysis (e4a).
+  Sort: row (Incompleteness and ordinal analysis (e4a3)) added.
+- Larchey-Wendling and Forster, arXiv 2003.04604v5, proof of Theorem 4.3, p.
+  35:13: the equation's size is linear in the length of the list, and its
+  degree is less than 4; section 19, Incompleteness and ordinal analysis
+  (e4b2). Sort: dropped, a remark on the size of the construction, which no
+  statement of the library measures.
+- Mathlib `NumberTheory/PellMatiyasevic` at `56a005855ea1`, `eq_of_xn_modEq`,
+  line 699: for `i, j ≤ 2n`, with an exceptional case at `a = 2`, `n = 1`,
+  `x_i ≡ x_j` modulo `x_n` gives `i = j`; section 19, Incompleteness and
+  ordinal analysis (e4c3). Sort: in row (Incompleteness and ordinal analysis
+  (e4c3)).
+- The same, `eq_pellZd`, line 312: every Pell element of `ℤ√d` that is at
+  least `1` is a power of `a + √d`; section 19, Incompleteness and ordinal
+  analysis (e4c1). Sort: in row (Incompleteness and ordinal analysis (e4c1)).
+- Larchey-Wendling and Forster, arXiv 2003.04604v5, section 5.1, p. 35:15: for
+  the sequence `α_b`, `n = α₂(n) ≡ α_b(n)` modulo `b − 2`, `α_b(k) ∣ α_b(m) ↔
+  k ∣ m` and `α_b(k)² ∣ α_b(m) ↔ kα_b(k) ∣ m`; section 19, Incompleteness and
+  ordinal analysis (e4c2). Sort: in row (Incompleteness and ordinal analysis
+  (e4c2)).
+- Larchey-Wendling and Forster, arXiv 2003.04604v5, remark after Definition
+  B.3, p. 35:38: the order `a ≼ b` does not depend on which base-2
+  representations are taken, trailing zeros included; section 19,
+  Incompleteness and ordinal analysis (e4d1). Sort: dropped, a remark on a
+  definition.
+- The same, Appendix C, p. 35:38: any power of 2 greater than `2^(2q+1)`
+  serves as the base; section 19, Incompleteness and ordinal analysis (e4d3c).
+  Sort: row (Incompleteness and ordinal analysis (e4d3c2)) added.
+- The same, Appendix C, p. 35:39: `&` commutes with the digit by digit OR, and
+  OR is `+` when the binary digits do not overlap; section 19, Incompleteness
+  and ordinal analysis (e4d3a). Sort: row (Incompleteness and ordinal analysis
+  (e4d3a2)) added.
+- The same, Appendix C, p. 35:40: with Matiyasevich's `r = 2^(2q)` the digit
+  `bᵢcⱼ + bⱼcᵢ = 2^(2q+1) − 2^(q+2) + 2` overflows for `q > 1` when all four
+  are `2^q − 1`; section 19, Incompleteness and ordinal analysis (e4d3c).
+  Sort: row (Incompleteness and ordinal analysis (e4d3c2)) added.
+- Larchey-Wendling and Forster, arXiv 2003.04604v5, note 10, p. 35:11: the
+  constraint `u = v` is redundant, replaced by `z = 0` and `u = z + v` for a
+  fresh `z`; section 19, Incompleteness and ordinal analysis (e4d4a). Sort:
+  dropped, a remark; `DioElem`'s `dcstr` keeps the constraint as `dc_eq`.
+- The same, note 11, p. 35:11: proving Theorem 3.1 directly renames
+  existential variables and can blow up the number of constraints
+  exponentially; section 19, Incompleteness and ordinal analysis (e4d4a).
+  Sort: dropped, a remark on a proof's cost.
+- The same, note 18, p. 35:18: no FRACTRAN program can stop when it contains a
+  fraction with an integer value such as `2/1`; section 19, Incompleteness and
+  ordinal analysis (e4e2). Sort: dropped, `1` divides every number, so
+  `Fractran`'s `fr_stop_cons_iff` fails for it; a trivial restatement.
+- The same, Theorem 7.4, p. 35:20: the reduction chain Halt to PCP to MM to
+  FRACTRAN to DIO FORM to DIO ELEM to DIO SINGLE to H10, so H10 is
+  undecidable; section 19, Incompleteness and ordinal analysis (e4e2). Sort:
+  row (Incompleteness and ordinal analysis (e4e6)) added.
+- The same, section 6.1, p. 35:17: the more specific halting problem `MM0`, a
+  run from `(1, v)` ending at `(0, 0)`, also undecidable; section 19,
+  Incompleteness and ordinal analysis (e4e3). Sort: row (Incompleteness and
+  ordinal analysis (e4e6)) added.
+- The same, p. 35:18 and note 17: without spare registers the empty predicate
+  is not MM-recognisable, since a machine on large register values runs off
+  its last instruction; section 19, Incompleteness and ordinal analysis
+  (e4e3). Sort: dropped, a remark motivating the spare registers of `Minsky`'s
+  `mm_recognisable`.
+- The same, Corollary 6.4, p. 35:19: Halt reduces to FRACTRAN; section 19,
+  Incompleteness and ordinal analysis (e4e4b). Sort: row (Incompleteness and
+  ordinal analysis (e4e6)) added.
+- The same, Corollary 10.6, p. 35:26: µ-rec reduces to MM, the halting problem
+  of µ-recursive algorithms to that of Minsky machines; section 19,
+  Incompleteness and ordinal analysis (e4f7). Sort: present, Logic/MuCompiler
+  (`mu_recognisable`).
+- Kirst and Peters, CSL 2023, LIPIcs 252, p. 30:13, after Fact 34: the authors
+  expect that `CTQ` implies `EPFµ`, by the proof of Fact 25 done for
+  µ-recursive functions, stated as an expectation and not proved; section 19,
+  Incompleteness and ordinal analysis (e5c). Sort: dropped, an expectation,
+  not proved.
+- Bryce and Goré, arXiv 2603.00487v1, Theorem 4, p. 10: strong induction over
+  ordinals in normal form; section 19, Incompleteness and ordinal analysis
+  (f1). Sort: present, Logic/CantorWellFounded (`iswellfounded_cnf_LT`).
+- The same, p. 10: predecessor and multiplication on notations, closed under
+  normal forms; section 19, Incompleteness and ordinal analysis (f1). Sort:
+  row (Incompleteness and ordinal analysis (f1b)) added.
+- The same, Lemma 5, p. 14: a formula `((C ∨ A) ∨ B)` is a theorem of `PA_ω`
+  iff `(C ∨ (A ∨ B))` is; section 19, Incompleteness and ordinal analysis
+  (f2). Sort: row (Incompleteness and ordinal analysis (f2b)) added.
+- The same, Lemma 6, p. 14: the height of a derivation in `PA_ω` is in normal
+  form; section 19, Incompleteness and ordinal analysis (f2). Sort: dropped,
+  an invariant of the source's encoding of heights, not a statement about what
+  `PA_ω` derives.
+- Bryce and Goré, arXiv 2603.00487v1, Theorem 10, p. 20: a closed theorem of
+  PA derivable in `PA_ω` at some height and degree; section 19, Incompleteness
+  and ordinal analysis (f5b2). Sort: in row (Incompleteness and ordinal
+  analysis (f6b)).
+- The same, Example 13, p. 33: the Hilbert axiom `A → (B → A)` derived in
+  `PA_ω` from excluded middle by weakening and exchange; section 19,
+  Incompleteness and ordinal analysis (f5b1). Sort: dropped, an instance of
+  `PAOmegaEmbed`'s `pw_embed_closed`, `nd` deriving `A → (B → A)`.
 
 ## Files
 

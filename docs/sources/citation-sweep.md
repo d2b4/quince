@@ -84,13 +84,61 @@ citations were most frequent in `SyntheticHomotopy/` (23 of 111) and
 
 What the literature holds that the library lacks: 98 absent map rows
 marked "citation sweep", the remainders of results cited in part, and
-331 unsorted candidates below. The ten unread sources each have a
+331 candidates, sorted in batch 106 (below). The ten unread sources each have a
 backlog line.
 
 Next, by item 0 of `docs/process/selecting-sources.md`: the
 restructuring of 2026-11-07 (landed in batches 103 to 105), then the batch that
-sorts the candidates, then the rest of the files by map section, one
-sweep batch between every two other batches.
+sorts the candidates (landed in batch 106), then the rest of the files by
+map section, one sweep batch between every two other batches.
+
+## The candidates' sort (2026-11-11)
+
+Batch 106 sorted the 331 candidates in the "Candidates" sections of the
+files under [citation-sweep/](citation-sweep/), searching the library
+for each with the `rocq-search` skill. Each candidate ends with its
+outcome, a `Sort:` mark.
+
+| Outcome | Candidates |
+| --- | --- |
+| row added | 173 |
+| in an existing row | 47 |
+| present | 42 |
+| dropped | 64 |
+| proposed | 5 |
+
+The 173 went into 132 absent map rows, marked "(candidates' sort,
+2026-11-11)", each beside the row it extends. A candidate was dropped
+when it is out of scope, a remark or an example stated without proof,
+or a trivial restatement of a present result, which its mark names.
+
+### Proposed rows, for the owner
+
+These open topics that no map row holds, so they wait for the owner's
+approval before they enter the map:
+
+- Section 13, after Integration on `R`ⁿ (a3b): Jordan measure:
+  elementary sets, Jordan measurable sets and Jordan measure on `R`ᵈ;
+  a translation-invariant finitely additive measure on the Jordan
+  measurable sets is `c m`. Tao, *An Introduction to Measure Theory*
+  (2011), Exercise 1.1.15, p. 12.
+- Section 17, Kan fibrations of cubical sets: the singular cubical set
+  of a topological space is fibrant. Cohen, Coquand, Huber and
+  Mörtberg, arXiv 1611.02108v1, p. 19 and Appendix C.
+- Section 25, after Liouville (b2b): harmonic functions; a nonconstant
+  harmonic map on a region of `C` has no weak relative maximum or
+  minimum. Beck, Marchesi, Pixton and Sabalka, *A First Course in
+  Complex Analysis*, edition 1.6, Corollary 8.2.7, p. 127.
+- Section 31, homotopy groups (d3a): `Sⁿ` merely admits an H-space
+  structure exactly when the Whitehead product `[ιₙ, ιₙ]` vanishes, so
+  not for even `n > 0`, and `π₅ (S³) → π₆ (S⁴)` an isomorphism.
+  Buchholtz, Christensen, Taxerås Flaten and Rijke, arXiv 2301.02636v1,
+  Proposition 2.14 and Corollary 2.16, p. 7.
+- Section 32, H-spaces (b): for `α : πₘ(Sⁿ)`, `m, n ≥ 2`, the evaluation
+  fibration of the component of `α` merely has a section iff `[α, ιₙ]`
+  vanishes. The same, Proposition 2.29, p. 9.
+
+The last two need Whitehead products, which the library lacks.
 
 ## Outside re-check (2026-11-11)
 

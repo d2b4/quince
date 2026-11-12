@@ -12,71 +12,87 @@ Beck, Marchesi, Pixton and Sabalka, *A First Course in Complex Analysis*, editio
 - Beck, p. 28, Proposition 2.2.8: for open `G`, `H` and a bijection
   `f : G → H` with inverse `g` continuous at `w₀`, `f` differentiable at
   `g (w₀)` with `f' (g (w₀)) ≠ 0` gives `g' (w₀) = 1 / f' (g (w₀))`;
-  section 25, Holomorphic functions (a).
+  section 25, Holomorphic functions (a). Sort: row (Holomorphic functions
+  (a3)) added.
 - the same, p. 28, Proposition 2.2.6: a map holomorphic at `a` with
   `f' (a) ≠ 0` preserves the angle between smooth paths through `a`;
-  section 25, Holomorphic functions (a).
+  section 25, Holomorphic functions (a). Sort: row (Holomorphic functions
+  (a4)) added.
 - the same, p. 27, Example 2.2.4: `z ↦ z̄` is nowhere differentiable;
-  section 25, Holomorphic functions (a).
+  section 25, Holomorphic functions (a). Sort: dropped, an example: the
+  Cauchy–Riemann equations of `CauchyRiemann`'s `cauchy_riemann` fail for `z̄`
+  at every point.
 - the same, p. 65, Example 4.2.3: `sin` is an antiderivative of `cos` on
   `C`; and Example 4.2.4: `Log` is one of `1 / z` on `C ∖ R≤0`; section 25,
-  Holomorphic functions (c).
+  Holomorphic functions (c). Sort: row (Holomorphic functions (c3)) added.
 - the same, p. 121, Example 8.1.3: the series `Σ zᵏ / k!` equals `exp z`,
   by Theorem 8.1.2 and a vanishing derivative; section 25, Holomorphic
-  functions (b).
+  functions (b). Sort: present, Analysis/ComplexExp (`Cexp_unique`,
+  `Cexp_Ci`); `exp` is the series there.
 
 Tao, Math 246A Notes 3 (2016-10-02), Theorem 8 to Corollary 29, and Beck,
 edition 1.6, pp. 68, 71 and 123–124 (batch 30):
 
 - Tao, Corollary 11: on a convex open set, the integral of a holomorphic
   map round every closed polygonal path is zero; section 25, Cauchy's
-  theorem for a disc (a).
+  theorem for a disc (a). Sort: in row (Cauchy's theorem for a disc (a2)).
 - Beck, p. 71, Corollary 4.3.10: an entire map's integral round every
   piecewise smooth closed path is zero; section 25, Cauchy's theorem for a
-  disc (a).
+  disc (a). Sort: in row (Cauchy's theorem for a disc (a2)).
 - Beck, p. 124, Corollary 8.1.10: the power series of a map holomorphic
   on `G` about `z₀` has radius at least the distance from `z₀` to `∂G`;
-  section 25, Cauchy's theorem for a disc (c).
+  section 25, Cauchy's theorem for a disc (c). Sort: in row (Cauchy's theorem
+  for a disc (c2)).
 - the same, p. 124, Corollary 8.1.12: `f⁽ᵏ⁾ (w) = k! / (2πi) ∫ f (z) /
   (z - w)ᵏ⁺¹ dz` round a positively oriented simple closed path about `w`
-  homotopic to `0`; section 25, Cauchy's theorem for a disc (c).
+  homotopic to `0`; section 25, Cauchy's theorem for a disc (c). Sort: in row
+  (Cauchy's theorem for a disc (c2)).
 - the same, p. 124, Example 8.1.11: the series of `1 / (z² + 1)` about
   `0` is `Σ (-1)ᵏ z²ᵏ`, with radius `1`; section 25, Cauchy's theorem for a
-  disc (c).
+  disc (c). Sort: dropped, a worked example, the geometric series at `−z²`.
 
 Beck, Marchesi, Pixton and Sabalka, *A First Course in Complex Analysis*, edition 1.6 (August 2025), authors' PDF, pp. 71–72, 85–86 and 126–127, and Geuvers, Wiedijk and Zwanenburg, "A Constructive Proof of the Fundamental Theorem of Algebra without using the Rationals", authors' preprint of the TYPES 2000 paper (16 pp.), pp. 7–13 (batch 31):
 
 - Beck, p. 126, Corollary 8.2.3: maps holomorphic on a region that agree
   at `aₖ → w ∈ G`, `aₖ ≠ w`, are equal on `G`; section 25, Liouville (b).
+  Sort: in row (Liouville (b2)).
 - the same, p. 127, Corollary 8.2.5: for `f` holomorphic on a bounded
   region and continuous on its closure, `sup_G |f| = max_∂G |f|`;
-  section 25, Liouville (b).
+  section 25, Liouville (b). Sort: row (Liouville (b2b)) added.
 - the same, p. 127, Corollary 8.2.6: the minimum modulus theorem, `|f|`
   has no weak relative minimum at `a` unless `f (a) = 0`; section 25,
-  Liouville (b).
+  Liouville (b). Sort: row (Liouville (b2b)) added.
 - the same, p. 127, Corollary 8.2.7: a nonconstant harmonic map on a
   region has no weak relative maximum or minimum; section 25, Liouville (b).
+  Sort: proposed.
 - the same, p. 86: every polynomial factors into linear terms `z - a`;
-  section 25, The fundamental theorem of algebra (a).
+  section 25, The fundamental theorem of algebra (a). Sort: row (The
+  fundamental theorem of algebra (a2)) added.
 - the same, p. 86, Example 5.3.3: `2x⁴ + 5x² + 3 = (x + i)(x - i)(√2 x +
   √3 i)(√2 x - √3 i)`; section 25, The fundamental theorem of algebra (a).
+  Sort: dropped, a worked example of (a2)'s factorization.
 - GWZ, p. 12, Lemma 6 and Corollary 1: a polynomial of degree at most `n`
   is apart from zero at one of any `n + 1` distinct points, so a
   nonconstant one is apart from zero somewhere; section 25, The
-  fundamental theorem of algebra (b3).
+  fundamental theorem of algebra (b3). Sort: present, Algebra/PolyRoots
+  (`roots_in_length_decfield`), `C` a decidable field by Analysis/Complex
+  (`C_decfield`).
 
 Beck, Marchesi, Pixton and Sabalka, *A First Course in Complex Analysis*, edition 1.6 (August 2025), authors' PDF, pp. 129–131, 144 and 148–149 (batch 32):
 
 - Beck, p. 129, Example 8.3.4: `1 / sin z = z⁻¹ + z / 6 + 7 z³ / 360 +
-  31 z⁵ / 15120 + ⋯` for `0 < |z| < π`; section 25, Laurent series (a).
+  31 z⁵ / 15120 + ⋯` for `0 < |z| < π`; section 25, Laurent series (a). Sort:
+  dropped, a worked example of Laurent coefficients.
 - the same, p. 131, Corollary 8.3.7: two Laurent series that converge to
   the same function on an annulus have the same coefficients; section 25,
-  Laurent series (a).
+  Laurent series (a). Sort: row (Laurent series (a2)) added.
 - the same, p. 131, Corollary 8.3.8: a map holomorphic on `G ∖ {z₀}` has a
   Laurent series about `z₀` converging for `0 < |z - z₀| < R`, with `R` at
-  least the distance from `z₀` to `∂G`; section 25, Laurent series (a).
+  least the distance from `z₀` to `∂G`; section 25, Laurent series (a). Sort:
+  present, Complex/CLaurent (`laurent`, at `R1 = 0`).
 - the same, p. 148, Definition 9.3.1: `f` is meromorphic on a region if it
   is holomorphic there except for poles; section 25, Laurent series (c1).
+  Sort: in row (Laurent series (c3)).
 
 ## Files
 

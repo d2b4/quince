@@ -10,43 +10,55 @@ the index, [../citation-sweep.md](../citation-sweep.md).
 UniMath at `5ed6c6b7` and Coq-HoTT at `fd312335`, section 7's modules (batch 40):
 
 - UniMath `Core.Functors`, line 907, `isaprop_essentially_surjective`;
-  `Equivalences.Core`, line 207, `adj_equivalence_from_right_adjoint`,
-  and line 534, an adjoint equivalence of univalent categories is an
-  equivalence on objects; section 7, Equivalences of categories (a).
+  `Equivalences.Core`, line 207, `adj_equivalence_from_right_adjoint`, and
+  line 534, an adjoint equivalence of univalent categories is an equivalence
+  on objects; section 7, Equivalences of categories (a). Sort: row
+  (Equivalences of categories (a3)) added.
 - UniMath `Monoidal.Categories`, line 975, `leftwhiskering_fullyfaithful`:
-  `I ⊗ -` is fully faithful; section 7, Monoidal categories (c).
-- UniMath `Monoidal.Functors`, lines 205–245: the inverse laws of a
-  monoidal functor; section 7, Monoidal categories (b).
-- UniMath `Limits.Kernels`, line 494, `KernelCompMonic`; `Limits.Zero`,
-  line 160, `ZIsoToisZero`; section 7, Additive and abelian categories (a).
+  `I ⊗ -` is fully faithful; section 7, Monoidal categories (c). Sort: row
+  (Monoidal categories (c2)) added.
+- UniMath `Monoidal.Functors`, lines 205–245: the inverse laws of a monoidal
+  functor; section 7, Monoidal categories (b). Sort: row (Monoidal
+  categories (b2)) added.
+- UniMath `Limits.Kernels`, line 494, `KernelCompMonic`; `Limits.Zero`, line
+  160, `ZIsoToisZero`; section 7, Additive and abelian categories (a). Sort:
+  row (Additive and abelian categories (a3)) added.
 - UniMath `PreAdditive`, line 244, `PreAdditive_cancel_inv`; section 7,
-  Additive and abelian categories (b).
+  Additive and abelian categories (b). Sort: dropped, a group's inverse is
+  injective, by `group_inv_inv`; a trivial restatement.
 - UniMath `Limits.BinDirectSums`, line 607, a binary product in a
-  preadditive category is a direct sum, and line 854, `A ⊕ 0 ≅ A`;
-  section 7, Additive and abelian categories (c).
-- UniMath `Abelian`, line 378, monics have pullbacks, and line 1114, the
-  map `CoIm f → Im f` is an isomorphism; section 7, Additive and abelian
-  categories (d).
-- UniMath `AbelianPushoutPullback`, lines 75–316: the pushout of a monic
-  is monic and a pullback, the pullback of an epi a pushout;
-  `PseudoElements`, line 368, monic iff pseudo-injective;
-  `ShortExactSequences`, line 1007, `LeftShortExact_Equalizer`; section
-  7, Additive and abelian categories (e).
-- Coq-HoTT `Pointed/Core`, lines 1035–1095: `pointify`, left adjoint to
-  the forgetful functor, and `pHom`, `pfmap`; section 7, Wild categories (h).
+  preadditive category is a direct sum, and line 854, `A ⊕ 0 ≅ A`; section
+  7, Additive and abelian categories (c). Sort: row (Additive and abelian
+  categories (c2)) added.
+- UniMath `Abelian`, line 378, monics have pullbacks, and line 1114, the map
+  `CoIm f → Im f` is an isomorphism; section 7, Additive and abelian
+  categories (d). Sort: row (Additive and abelian categories (d2)) added.
+- UniMath `AbelianPushoutPullback`, lines 75–316: the pushout of a monic is
+  monic and a pullback, the pullback of an epi a pushout; `PseudoElements`,
+  line 368, monic iff pseudo-injective; `ShortExactSequences`, line 1007,
+  `LeftShortExact_Equalizer`; section 7, Additive and abelian categories
+  (e). Sort: row (Additive and abelian categories (e2)) added.
+- Coq-HoTT `Pointed/Core`, lines 1035–1095: `pointify`, left adjoint to the
+  forgetful functor, and `pHom`, `pfmap`; section 7, Wild categories (h).
+  Sort: row (Wild categories (h3)) added.
 - Coq-HoTT `Categories.Adjoint.HomCoercions`, lines 100–115: the unit's
-  universal property is a proposition; section 7, Adjunctions (b).
+  universal property is a proposition; section 7, Adjunctions (b). Sort: row
+  (Adjunctions (b4)) added.
 
 Leighton, "Notes on better master theorems for divide-and-conquer
 recurrences", MIT, 1996-10-09 (batch 54):
 
-- Abramsky and Tzevelekos, arXiv 1102.1313v1, Exercise 76, p. 55: `C` has exponentials iff there is a bijection `C(C × A, B) ≅ C(C, B^A)` natural in `C`; section 7, the cartesian closed row.
+- Abramsky and Tzevelekos, arXiv 1102.1313v1, Exercise 76, p. 55: `C` has
+  exponentials iff there is a bijection `C(C × A, B) ≅ C(C, B^A)` natural in
+  `C`; section 7, the cartesian closed row. Sort: row (Exponentials and
+  cartesian closed categories (b)) added.
 
 Batch 98:
 
 - HoTT Book, first edition, section 9.9, p. 332: Lemma 9.9.2, precomposition
-  with an essentially surjective and full functor is fully faithful;
-  section 7, Category theory.
+  with an essentially surjective and full functor is fully faithful; section
+  7, Category theory. Sort: row (The precategory of precategories and the
+  exponential laws (b)) added.
 
 ## Files
 

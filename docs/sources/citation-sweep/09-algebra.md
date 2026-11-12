@@ -11,33 +11,43 @@ UniMath at `5ed6c6b7` and Coq-HoTT at `fd312335`, section 7's modules (batch 40)
 
 - Coq-HoTT `AbGroups.AbelianGroup`, line 77, `equiv_path_abgroup_group`:
   paths in `AbGroup` are paths in `Group`; section 9, Short exact sequences
-  of abelian groups (a).
+  of abelian groups (a). Sort: in row (Groups (d)).
 - Coq-HoTT `AbGroups.AbelianGroup`, lines 213–245, transport of a
   homomorphism along `equiv_path_abgroup phi` is composition with `phi` or
-  its inverse; section 9, Short exact sequences of abelian groups (a).
+  its inverse; section 9, Short exact sequences of abelian groups (a). Sort:
+  dropped, transport along `AbGroupPath`'s `equiv_path_abgroup`, by
+  `abgroup_iso_ind`; a trivial restatement.
 - Coq-HoTT `AbGroups.AbelianGroup`, line 298, `ab_cokernel_embedding_rec`,
   and line 309, `grp_issurj_epi_ab`, an epimorphism into an abelian group
-  surjective under Univalence; section 9, Abelian groups (b).
+  surjective under Univalence; section 9, Abelian groups (b). Sort: row
+  (Abelian groups (b2)) added.
 - Coq-HoTT `AbGroups.Biproduct`, lines 325–330, `ab_triagonal_twist` and
   `ab_cotriagonal_twist`; section 9, Short exact sequences of abelian
-  groups (b).
+  groups (b). Sort: dropped, `AbSESBaerAssoc`'s `ab_triagonal` and
+  `ab_cotriagonal` against `BiprodFunctor`'s `biprod_twist`, pointwise
+  identities; a trivial restatement.
 - Mathlib `GroupTheory.Sylow`, line 699,
   `exists_subgroup_card_pow_prime_le_le`: a subgroup of order `pⁿ` between
-  `H` and `L`; section 9, Group structure (b).
+  `H` and `L`; section 9, Group structure (b). Sort: dropped, `Sylow`'s
+  `sylow_first_above` applied in `L` as a group; a trivial restatement.
 - Mathlib `GroupTheory.Solvable`, line 187, products of solvable groups
   solvable, and line 283, `Equiv.Perm.not_isSolvable_fin_5`; section 9,
-  Group structure (d).
+  Group structure (d). Sort: row (Group structure (d4)) added.
 - Mathlib `GroupTheory.Nilpotent`, line 1288, `IsPGroup.isNilpotent`, and
-  line 1082, `Group.isNilpotent_prod`; section 9, Group structure (d2).
+  line 1082, `Group.isNilpotent_prod`; section 9, Group structure (d2). Sort:
+  row (Group structure (d5)) added.
 - Mathlib `Order.JordanHolder`, line 82, a weakly lower modular lattice a
   Jordan–Hölder lattice; line 175, `CompositionSeries.total`; line 289,
-  `Equivalent.smash`; section 9, Group structure (c).
+  `Equivalent.smash`; section 9, Group structure (c). Sort: row (Group
+  structure (c6)) added.
 - Mathlib `Algebra.Group.Subgroup.Pointwise`, line 264,
   `set_mul_normalizer_comm`, and line 318, `mul_inf_assoc` (Dedekind's
-  modular law); section 9, Group structure (c2).
+  modular law); section 9, Group structure (c2). Sort: row (Group structure
+  (c7)) added.
 - Mathlib `GroupTheory.QuotientGroup.Basic`, line 29, `comapMk'OrderIso`:
   the correspondence theorem; section 9, normal subgroups and the
-  isomorphism theorems.
+  isomorphism theorems. Sort: row (Normal subgroups, quotient groups, and the
+  first, second and third isomorphism theorems (b)) added.
 
 ## Files
 

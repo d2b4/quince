@@ -10,17 +10,23 @@ the index, [../citation-sweep.md](../citation-sweep.md).
 UniMath at `5ed6c6b7` and Coq-HoTT at `fd312335`, section 7's modules (batch 40):
 
 - Axler, 4th ed., 3.28, p. 65: more equations than variables, some
-  constant terms unsolvable; section 11, Gaussian elimination.
+  constant terms unsolvable; section 11, Gaussian elimination. Sort: dropped,
+  `LinearAlgebra/Dimension`'s `kernel_nonzero_wide` applied to the transpose;
+  a trivial restatement.
 - Axler, 4th ed., exercises 3F.31 and 3F.33, pp. 117–118: `null i′ = U⁰`,
-  `range i′ = U′`, and `(V/U)′ ≅ U⁰`; section 11, Dual spaces (b).
+  `range i′ = U′`, and `(V/U)′ ≅ U⁰`; section 11, Dual spaces (b). Sort: row
+  (Dual spaces (b2)) added.
 - Treil (2017-09-04), ch. 2, Prop. 3.2, p. 48: an independent system in
   `Fⁿ` has at most `n` vectors; section 11, Dimension and rank–nullity (a).
+  Sort: present, LinearAlgebra/Dimension (`lin_indep_le_span`, against the
+  standard basis).
 
 Batch 97:
 
 - Axler, *Linear Algebra Done Right*, 4th ed., after 7.29, p. 245: a real
   spectral theorem applying simultaneously to several operators (Exercise
-  17); section 11, The spectral theorem (b).
+  17); section 11, The spectral theorem (b). Sort: row (The spectral theorem
+  for real symmetric matrices (b2)) added.
 
 ## Files
 

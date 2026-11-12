@@ -11,15 +11,19 @@ UniMath at `5ed6c6b7` and Coq-HoTT at `fd312335`, section 7's modules (batch 40)
 
 - Mathlib `RingTheory.ZMod.UnitsCyclic`, line 326, `ZMod.isCyclic_units_iff`:
   `(ZMod n)ˣ` cyclic exactly for `n` in 0, 1, 2, 4, `pᵐ`, `2pᵐ`; section 10,
-  Elementary number theory II (a2).
+  Elementary number theory II (a2). Sort: row (Elementary number theory II
+  (a5)) added.
 - Mathlib `GroupTheory.Exponent`, line 529, `Group.exponent_dvd_card`;
-  section 10, Elementary number theory II (a2).
+  section 10, Elementary number theory II (a2). Sort: in row (Elementary
+  number theory II (a3)).
 - Mathlib `NumberTheory.LegendreSymbol.Basic`, lines 166–170, 250, 279:
   `(a/p)² = 1`, `prime_dvd_of_eq_neg_one`, `at_neg`; section 10,
-  Elementary number theory II (b).
+  Elementary number theory II (b). Sort: row (Elementary number theory II
+  (b5)) added.
 - Mathlib `LegendreSymbol.QuadraticReciprocity`, lines 65–80, `at_neg_two`
   and `exists_sq_eq_neg_two_iff`; lines 133–164, reciprocity by residues
-  mod 4 and the square criteria; section 10, (b2) and (b3).
+  mod 4 and the square criteria; section 10, (b2) and (b3). Sort: row
+  (Elementary number theory II (b5)) added.
 
 ## Files
 

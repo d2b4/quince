@@ -12,19 +12,26 @@ Batch 23:
 - Avigad, Hölzl and Serafin, arXiv 1405.7012v3, section 4.1, p. 25, the
   Portmanteau theorem's items 2 and 4: `∫ f dμₙ → ∫ f dμ` for bounded `f`
   continuous almost everywhere, and `μₙ(A) → μ(A)` for Borel `A` with
-  `μ(∂A) = 0`; section 6, Convergence in distribution (b).
+  `μ(∂A) = 0`; section 6, Convergence in distribution (b). Sort: in row
+  (Convergence in distribution (c)).
 
 Flajolet and Sedgewick, *Analytic Combinatorics* (book-site PDF, 2008/10/3), Artin, *The Gamma Function* (transl. Butler, 1964), van Handel's APC 550 notes (2016), Avigad, Hölzl and Serafin, arXiv 1405.7012v3, and Ross, arXiv 1109.1880v1 (batch 39):
 
 - van Handel, Lemma 3.7 and Corollary 3.9, p. 51: Azuma's lemma for
   conditionally subgaussian increments, and Azuma–Hoeffding with
-  `Aₖ ≤ Δₖ ≤ Bₖ`; section 6, Concentration (b1).
+  `Aₖ ≤ Δₖ ≤ Bₖ`; section 6, Concentration (b1). Sort: row (Concentration
+  (b1b)) added.
 - van Handel, Example 3.10 and Theorem 3.11, p. 52: Hoeffding for averages;
   McDiarmid with variance proxy `¼ Σ ‖Dₖ f‖²`; section 6, Concentration (d).
+  Sort: present, Probability/McDiarmidSharp (`mcdiarmid_subgaussian`) and
+  Probability/Hoeffding (`hoeffding`, whose rescaling is the form for
+  averages).
 - Avigad, Hölzl and Serafin, pp. 25–26: Skorohod's theorem; a measure has
-  countably many atoms; section 6, Convergence in distribution (c).
+  countably many atoms; section 6, Convergence in distribution (c). Sort: row
+  (Convergence in distribution (c2)) added.
 - Ross, Proposition 3.21, p. 30: the zero-bias version of a sum; section
-  6, The central limit theorem (c).
+  6, The central limit theorem (c). Sort: row (The central limit theorem (c2))
+  added.
 
 ## Files
 

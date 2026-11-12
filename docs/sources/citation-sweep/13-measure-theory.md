@@ -10,31 +10,41 @@ the index, [../citation-sweep.md](../citation-sweep.md).
 UniMath at `5ed6c6b7` and Coq-HoTT at `fd312335`, section 7's modules (batch 40):
 
 - Tao (2011), Exercise 1.3.13, p. 66: `∫ f` the measure of the region
-  under the graph of `f ≥ 0`; section 13, Integration on `R`ⁿ (a1).
+  under the graph of `f ≥ 0`; section 13, Integration on `R`ⁿ (a1). Sort: row
+  (Integration on `R`ⁿ (a1b)) added.
 - Tao (2011), Exercise 1.2.23, p. 42: Lebesgue measure the only
   translation-invariant measure on `Rᵈ` giving `[0, 1]ᵈ` measure 1;
-  section 13, Integration on `R`ⁿ (a3).
+  section 13, Integration on `R`ⁿ (a3). Sort: row (Integration on `R`ⁿ (a3b))
+  added.
 - Tao (2011), Exercise 1.1.15, p. 12: a translation-invariant finitely
   additive measure on Jordan sets is `c m`; section 13, Integration on
-  `R`ⁿ (a3).
+  `R`ⁿ (a3). Sort: proposed.
 - Tao (2011), Exercise 1.7.21, p. 199: associativity of product
-  σ-algebras and product measures; section 13, Integration on `R`ⁿ (a1).
+  σ-algebras and product measures; section 13, Integration on `R`ⁿ (a1). Sort:
+  row (Integration on `R`ⁿ (a1c)) added.
 - Tao (2011), Exercise 1.7.4 (ii), p. 185: for a finitely additive `μ₀`,
   countable subadditivity suffices for a pre-measure; section 13, the
-  Carathéodory extension theorem (a).
+  Carathéodory extension theorem (a). Sort: in row (The Carathéodory extension
+  theorem (c3)).
 - Tao (2011), Exercise 1.7.8, p. 188: σ-finiteness cannot be dropped in
-  Exercise 1.7.7; section 13, the Carathéodory extension theorem (b).
+  Exercise 1.7.7; section 13, the Carathéodory extension theorem (b). Sort:
+  row (The Carathéodory extension theorem (b2)) added.
 - Durrett, 5th ed., Lemma 1.1.7, p. 4: the finite disjoint unions of a
   semialgebra's members form an algebra; section 13, the Carathéodory
-  extension theorem (c1).
+  extension theorem (c1). Sort: in row (The Carathéodory extension theorem
+  (c3)).
 - Axler (2020), 9.33, p. 270: `h dμ ≪ μ`; section 13, the Radon–Nikodym
-  theorem (b1).
+  theorem (b1). Sort: dropped, `∫_E h dμ = 0` when `μ(E) = 0`, by
+  `AlmostEverywhere`'s `lintegral_ae_zero`; a trivial restatement.
 - Axler (2020), Exercise 7A.23(b), p. 201: dilation `f(tx)` continuous
-  in `Lᵖ` at `t = 1`; section 13, Density in `Lᵖ` (d).
+  in `Lᵖ` at `t = 1`; section 13, Density in `Lᵖ` (d). Sort: row (Density in
+  `Lᵖ` (d2)) added.
 - Axler (2020), Exercise 7A.16, p. 200: on a finite measure space
-  `‖f‖ₚ → ‖f‖∞` as `p → ∞`; section 13, `Lᵖ` spaces.
+  `‖f‖ₚ → ‖f‖∞` as `p → ∞`; section 13, `Lᵖ` spaces. Sort: row (`Lᵖ` spaces of
+  random variables (a3b)) added.
 - Axler (2020), the remark after 3.46, p. 97: `‖g‖₁ = Σ |aₖ| |Iₖ|` for a
-  step function on disjoint intervals; section 13, Density in `Lᵖ` (b2).
+  step function on disjoint intervals; section 13, Density in `Lᵖ` (b2). Sort:
+  dropped, a remark; linearity of the integral and the measure of an interval.
 
 ## Files
 

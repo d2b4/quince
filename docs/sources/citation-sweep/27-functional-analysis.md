@@ -11,18 +11,20 @@ Axler, *Measure, Integration & Real Analysis*, GTM 282 (2020), author's PDF date
 
 - Axler, p. 163, Example 6.34: `‖·‖₁` and `‖·‖∞` on `Fⁿ`, `‖·‖₁` on
   `ℓ¹`, the sup norm on the bounded functions `b(X)` and `∫|f|` on
-  `C([0, 1])` are norms; section 27, normed spaces (a1).
+  `C([0, 1])` are norms; section 27, normed spaces (a1). Sort: row (Normed
+  spaces (a1b)) added.
 - the same, p. 165, Examples 6.38–6.39: `ℓ¹` with `‖·‖₁` is a Banach
   space; `C([0, 1])` with `∫|f|`, and `ℓ¹` with the sup norm, are not;
-  section 27, normed spaces (a1).
+  section 27, normed spaces (a1). Sort: row (Normed spaces (a1b)) added.
 - the same, p. 166, 6.40–6.41: a normed space is a Banach space exactly
   when every series with `Σ ‖gₖ‖ < ∞` converges; section 27, normed
-  spaces (a1).
+  spaces (a1). Sort: row (Normed spaces (a1c)) added.
 - the same, p. 167, Example 6.44: `(T f) (x) = x² f (x)` on `C([0, 3])`
-  is bounded with `‖T‖ = 9`; section 27, normed spaces (a2).
+  is bounded with `‖T‖ = 9`; section 27, normed spaces (a2). Sort: dropped, a
+  worked example, one operator norm computed.
 - the same, p. 168, Example 6.45: `(a₁, 2a₂, 3a₃, …)` on the finitely
   supported sequences with the sup norm is linear and not bounded;
-  section 27, normed spaces (a2).
+  section 27, normed spaces (a2). Sort: row (Normed spaces (a2b)) added.
 
 ## Files
 

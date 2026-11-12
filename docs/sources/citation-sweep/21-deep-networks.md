@@ -11,22 +11,43 @@ Leighton, "Notes on better master theorems for divide-and-conquer
 recurrences", MIT, 1996-10-09 (batch 54):
 
 - Bach, *Learning Theory from First Principles*, PDF of May 26, 2025, section 9.3.1, p. 257: piecewise affine functions approximate any function in `L₂` of the interval; the extension to dimension `d` through the Fourier transform and one-dimensional sine and cosine; section 21, ReLU networks in one dimension (b2), Universal approximation (b2).
+  Sort: row (ReLU networks in one dimension (b3)) added.
 - Telgarsky, *Deep learning theory lecture notes*, version 2021-10-27 v0.0-e7150f2d, Lemma 2.2, p. 13: `F_cos,d` universal, the separating function `cos((z - x')ᵀ(x - x')/‖x - x'‖²)`; section 21, Universal approximation (b1).
+  Sort: row (Universal approximation (b1b)) added.
 - Telgarsky, *Deep learning theory lecture notes*, version 2021-10-27 v0.0-e7150f2d, Remark 5.1, p. 34: `Δᴸ` replicates its input; parity on the hypercube of dimension `2ᴸ`, `∏ xᵢ = Δᴸ⁻¹((d + Σ xᵢ)/2d)`; section 21, Depth separation (a1).
+  Sort: dropped, a remark without proof.
 - The same, Lemma 5.2 (1), p. 36: `N_A(f + g) ≤ N_A(f) + N_A(g)`, the first of the combination rules for affine pieces; section 21, Depth separation (a2).
+  Sort: present, DeepLearning/PiecewiseLinear (`pwl_plus_app`).
 - The same, p. 90: the sanity checks `URad({u}) = 0`, `URad({±1}ⁿ) = n`, and `URad({(-1, …, -1), (1, …, 1)}) = Θ(√n)`; section 21, Generalisation of norm-bounded networks (a1).
+  Sort: dropped, examples; the first is Learning/RademacherSet
+  (`urad_singleton`).
 - The same, Remark 14.2 (4), p. 100: the union bound holds for `URad` with absolute values directly; section 21, Generalisation of norm-bounded networks (a1).
+  Sort: dropped, a remark without proof; (a1b) has Lemma 14.1's union bound.
 - Bartlett and Mendelson, JMLR 3 (2002), Theorem 12 (2), (3), (5)-(7), p. 469: `R_n` of the convex and absolutely convex hulls, of `cF` for every real `c`, the bounded shift, the loss classes `L_{F,h,q}` and sums of classes; section 21, Generalisation of norm-bounded networks (a2).
+  Sort: row (Generalisation of norm-bounded networks (a1c)) added.
 - Golowich, Rakhlin and Shamir, arXiv 1712.06541v5, eq. (8), p. 6: the plain peeling inequality, whose factor `2` gives `2^d`; section 21, Generalisation of norm-bounded networks (b2b).
+  Sort: in row (Generalisation of norm-bounded networks (a3)).
 - The same, Remark 1, p. 8: Theorem 1's argument for vector-valued networks composed with a Lipschitz loss, by a variant of Lemma 1, details omitted; section 21, Generalisation of norm-bounded networks (b3).
+  Sort: dropped, a remark whose details are omitted.
 - Telgarsky, arXiv 1602.04485v2, Lemma 3.10, p. 9: `σ(2σ(z) - 4σ(z - 1/2))`, `min{σ(2z), σ(2 - 2z)}` and `4z(1 - z)` are `(1, [0, 1])`-triangle; section 21, Depth separation (d).
+  Sort: in row (Depth separation (d)).
 - Soudry, Hoffer, Nacson, Gunasekar and Srebro, JMLR 19 (2018), arXiv 1710.10345v7, footnote 1, p. 2: the loss need only be monotone decreasing and bounded below, a shift by its limit giving Assumption 2; section 21, Implicit bias (c1).
+  Sort: dropped, a remark: shifting the loss by a constant leaves its
+  derivative, so the iterates, unchanged.
 - The same, footnote 2, p. 3: the exponential loss has no global smoothness parameter, but with `η < 1/L(w(0))` the iterates keep bounded local smoothness; section 21, Implicit bias (c1).
+  Sort: row (Implicit bias (c1b)) added.
 - The same, eq. (6), p. 4: the KKT conditions, `ŵ = Σ αₙ xₙ` with `αₙ ≥ 0` on the support vectors and `0` elsewhere; section 21, Implicit bias (b1).
+  Sort: present, DeepLearning/MaxMarginKKT (`max_margin_kkt`).
 - The same, proof of Lemma 17, p. 40: `E(s) = Σ βₙ exp(-Σⱼ sⱼ v_{j,n})` is strictly convex, its Hessian `Σ βₙ (qᵀvₙ)² exp(·)` positive when the `vₙ` span, and tends to `∞` in every direction when `Σ αₙ vₙ = 0` for some `α > 0`; section 21, Implicit bias (c3c1).
+  Sort: dropped, a step of Lemma 17's proof; (c3c1) proves the lemma,
+  DeepLearning/ExpSystem (`exp_comb_unique`).
 - The same, proof of Lemma 18, p. 42: `rank(A Aᵀ) = rank A` for any real matrix; section 21, Implicit bias (c3c2).
+  Sort: row (Dual spaces (b3)) added.
 - The same, proof of Lemma 16, eqs. 77-78, p. 30: `∫_{t₁}^∞ (log t)^ν / t^{1+ε} dt < ∞` for `ε > 0`, by integrating by parts until the power of `log t` is negative; section 21, Implicit bias (c3b).
+  Sort: dropped, a step of Lemma 16's proof, which (c3b) proves by sums.
 - The same, p. 36: `e^{-x} ≤ 1 - x + x²/2` for `x > 0`; section 21, Implicit bias (c3d3a).
+  Sort: dropped, a step of Lemma 14's proof, where (c3d3a) uses
+  DeepLearning/StageGamma (`exp_neg_le_quad`).
 
 ## Files
 

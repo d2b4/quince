@@ -10,26 +10,31 @@ the index, [../citation-sweep.md](../citation-sweep.md).
 Coq-HoTT at `fd312335`, Buchholtz, Christensen, Taxerås Flaten and Rijke, arXiv 2301.02636v1, Lurie's *Higher Topos Theory* (April 9, 2017) and *Higher Algebra* (September 18, 2017), and Escardó, arXiv 1903.01211v4 (batch 37):
 
 - arXiv 2301.02636v1, Example 2.28, p. 9: `HSpace(S¹) ≃ 1` and
-  `HSpace(S³) ≃ Ω⁶S³`; section 32, H-spaces (b).
+  `HSpace(S³) ≃ Ω⁶S³`; section 32, H-spaces (b). Sort: row (H-spaces (b3))
+  added.
 - arXiv 2301.02636v1, Proposition 2.29, p. 9: for `α : πₘ(Sⁿ)`, `m, n ≥ 2`,
-  the evaluation fibration of the component of `α` merely has a section
-  iff the Whitehead product `[α, ιₙ]` vanishes; section 32, H-spaces (b).
+  the evaluation fibration of the component of `α` merely has a section iff
+  the Whitehead product `[α, ιₙ]` vanishes; section 32, H-spaces (b). Sort:
+  proposed.
 - arXiv 2301.02636v1, Lemma 2.30, p. 9: if `HSpace(A)` is contractible, its
-  structure is coherently abelian; section 32, H-spaces (b).
+  structure is coherently abelian; section 32, H-spaces (b). Sort: row
+  (H-spaces (b3)) added.
 
 Coq-HoTT at `fd312335`, Christensen, Opie, Rijke and Scoccola, arXiv 1807.04155v4, Christensen, arXiv 2109.06670v3, and Kraus, Escardó, Coquand and Altenkirch, arXiv 1610.03346v2 (batch 38):
 
-- arXiv 1807.04155v4, Lemma 2.19, p. 9: every family of `L`-local types
-  over `X` extends uniquely along `X → L′X`; section 32, Modalities (a).
+- arXiv 1807.04155v4, Lemma 2.19, p. 9: every family of `L`-local types over
+  `X` extends uniquely along `X → L′X`; section 32, Modalities (a). Sort:
+  row (Modalities (a2)) added.
 - arXiv 2109.06670v3, Proposition 2.8, p. 5: for `n ≥ 0`, an `n`-truncated
-  `X` is small iff `π₀(X)` and every `πᵢ(X, x)` are; section 32,
-  Universes (a).
+  `X` is small iff `π₀(X)` and every `πᵢ(X, x)` are; section 32, Universes
+  (a). Sort: row (Universes (a2)) added.
 
 Batch 98:
 
 - Buchholtz and Rijke, arXiv:1610.01134, Definition (imaginaroid H-space):
   the join of an associative imaginaroid's suspension with itself as an
-  H-space; section 32, H-spaces (b2).
+  H-space; section 32, H-spaces (b2). Sort: present,
+  SyntheticHomotopy/CayleyDicksonJoin (`ishspace_cd_join`).
 
 ## Files
 

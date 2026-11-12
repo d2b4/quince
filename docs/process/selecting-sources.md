@@ -47,7 +47,10 @@ Take the highest item in this order that is not blocked:
    After the high-risk files are swept, one batch sorts them: it searches
    the library for each, drops what is out of scope, and proposes map
    rows; the owner approves rows that open new topics, and extensions of
-   existing rows follow the map's usual rules. The verdicts recorded
+   existing rows follow the map's usual rules. That sort landed in batch
+   106 (2026-11-11); its proposed rows are listed in
+   [citation-sweep.md](../sources/citation-sweep.md), and candidates
+   recorded after it wait, unmarked, for a later sort. The verdicts recorded
    before batch 22 got their remainders under (i) in the back-fill batch
    of 2026-11-11 (batch 101); step (4)'s report is the Report section of
    [citation-sweep.md](../sources/citation-sweep.md) (2026-11-11).

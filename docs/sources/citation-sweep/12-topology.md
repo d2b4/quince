@@ -11,7 +11,8 @@ Batch 97:
 
 - nLab, "compact space", revised 2025-08-18, section "Compactness via
   convergence": assuming the ultrafilter theorem, `X` is compact iff every
-  ultrafilter on `X` converges to some point; section 12, Compactness.
+  ultrafilter on `X` converges to some point; section 12, Compactness. Sort:
+  present, Topology/UltrafilterCompact (`compact_iff_ultrafilter_lim`).
 
 ## Files
 

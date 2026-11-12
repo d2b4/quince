@@ -11,18 +11,31 @@ Leighton, "Notes on better master theorems for divide-and-conquer
 recurrences", MIT, 1996-10-09 (batch 54):
 
 - Shalev-Shwartz and Ben-David, *Understanding Machine Learning* (2014), authors' online copy (archived snapshot of 2015-09-21; the authors' host returns an error page), Theorem 6.8, pp. 72-73: the quantitative fundamental theorem, two-sided sample complexities of uniform convergence, agnostic and PAC learning in `d`, `ε`, `δ`; section 20, VC dimension (b3).
+  Sort: row (VC dimension (b5)) added.
 - The same, Remark 6.3, p. 73: for other learning tasks, learnability without uniform convergence, and learners other than ERM; section 20, VC dimension (b3).
+  Sort: dropped, a remark without proof.
 - The same, Lemma 26.7, p. 380: the convex hull of a set of vectors has its Rademacher complexity; section 20, Rademacher complexity (b).
+  Sort: in row (Generalisation of norm-bounded networks (a1b)).
 - The same, Lemma 26.9, p. 381: contraction, `R(φ ∘ A) ≤ ρ R(A)` for `ρ`-Lipschitz coordinates; section 20, Rademacher complexity (b).
+  Sort: present, Learning/RademacherContract (`urad_contract`).
 - Shalev-Shwartz and Ben-David, *Understanding Machine Learning* (2014), authors' online copy (archived snapshot of 2015-09-21), Theorem 26.3, pp. 377-378: ERM in expectation, `E [L_D(ERM(S)) - L_S(ERM(S))] ≤ 2 E R(ℓ ∘ H ∘ S)`, and against `h*`; section 20, Rademacher complexity (a2b).
+  Sort: row (Rademacher complexity (a2b2)) added.
 - The same, Lemma 26.6, p. 379: `R({c a + a₀}) ≤ \|c\| R(A)`; section 20, Rademacher complexity (b).
+  Sort: in row (Generalisation of norm-bounded networks (a1b)).
 - Lattimore and Szepesvári, *Bandit Algorithms* (2020), authors' free online edition, Lemma 5.4 (a), (c), p. 78: a `σ`-subgaussian variable has mean zero and variance at most `σ²`; sums of independent ones; section 20, Online learning and bandits (b1).
+  Sort: row (Online learning and bandits (b1b)) added.
 - Lattimore and Szepesvári, *Bandit Algorithms* (2020), authors' free online edition, Lemma 4.6, p. 63: for a measurable action space, `R_n = E Σ_t Δ_{A_t} = ∫ Δ_a dG(a)`, with `G(U) = E Σ_t 1{A_t ∈ U}`; section 20, Online learning and bandits (b4c).
+  Sort: row (Online learning and bandits (b4d)) added.
 - The same, Proposition 4.8, p. 64: two measures on an outcome space satisfying the conditions (a), (b) of the interaction protocol give the outcome the same law; section 20, Online learning and bandits (b4c).
+  Sort: row (Online learning and bandits (b4e)) added.
 - The same, (4.7), p. 65: the density of the canonical bandit model's law with respect to the product of counting and a dominating measure; section 20, Online learning and bandits (b4c).
+  Sort: row (Online learning and bandits (b4e)) added.
 - The same, section 4.6, p. 65: the random table and reward-stack models give the outcome the same law (Exercise 4.4); section 20, Online learning and bandits (b4a), (b4b).
+  Sort: row (Online learning and bandits (b4e)) added.
 - Shalev-Shwartz and Ben-David, *Understanding Machine Learning* (2014), authors' online copy (archived snapshot of 2015-09-21), Remark 31.1, p. 417: the learning rule returning a posterior minimising `L_S(Q) + √((D(Q‖P) + ln m/δ)/(2(m-1)))`; section 20, PAC-Bayes bounds (c).
+  Sort: dropped, a remark without proof: the rule minimising (c)'s bound.
 - McAllester, arXiv 1307.2118v1, Theorem 2, (2), p. 5: `L(Q) ≤ (1/(1 - 1/(2λ))) (L̂(Q) + (λ L_max/N)(D(Q, P) + ln 1/δ))` for fixed `λ > 1/2`, and (3), a union over `k` values of `λ`; section 20, PAC-Bayes bounds (a).
+  Sort: row (PAC-Bayes bounds (a2)) added.
 
 ## Files
 

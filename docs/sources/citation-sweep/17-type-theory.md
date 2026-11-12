@@ -9,155 +9,181 @@ the index, [../citation-sweep.md](../citation-sweep.md).
 
 UniMath at `5ed6c6b7` and Coq-HoTT at `fd312335`, section 7's modules (batch 40):
 
-- Castellan, Clairambault and Dybjer, arXiv 1904.00827v2, Theorem 5,
-  p. 27: cartesian closed categories equivalent to small contextual scwfs
-  with `N₁`-, `×`- and `⇒`-structures; section 17, Models of dependent
-  type theory (e3b2).
-- Altenkirch, Chapman and Uustalu, arXiv 1412.7148v2, Proposition 2.3
-  (2), (3), p. 5: a monad morphism restricts to a relative monad morphism,
-  and restriction a functor `Mon(C) → RMon(J)`; section 17, Syntax with
-  binding (d).
-- The same, Theorem 3.5, p. 17: `RMon(J) ≅ SkewMon` as categories;
-  section 17, Syntax with binding (c2).
-- Castellan, Clairambault and Dybjer, arXiv 1904.00827v2, p. 12: the
-  initial ucwf is contextual; p. 18: so is the free scwf over a set;
-  section 17, Models of dependent type theory (e3a), (e3b1).
+- Castellan, Clairambault and Dybjer, arXiv 1904.00827v2, Theorem 5, p. 27:
+  cartesian closed categories equivalent to small contextual scwfs with
+  `N₁`-, `×`- and `⇒`-structures; section 17, Models of dependent type
+  theory (e3b2). Sort: row (Models of dependent type theory (e3b2c)) added.
+- Altenkirch, Chapman and Uustalu, arXiv 1412.7148v2, Proposition 2.3 (2),
+  (3), p. 5: a monad morphism restricts to a relative monad morphism, and
+  restriction a functor `Mon(C) → RMon(J)`; section 17, Syntax with binding
+  (d). Sort: row (Syntax with binding (c4)) added.
+- The same, Theorem 3.5, p. 17: `RMon(J) ≅ SkewMon` as categories; section
+  17, Syntax with binding (c2). Sort: row (Syntax with binding (c4)) added.
+- Castellan, Clairambault and Dybjer, arXiv 1904.00827v2, p. 12: the initial
+  ucwf is contextual; p. 18: so is the free scwf over a set; section 17,
+  Models of dependent type theory (e3a), (e3b1). Sort: row (Models of
+  dependent type theory (e3a3)) added.
 - The same, p. 36: a democratic cwf has an `N₁`-structure; section 17,
-  Models of dependent type theory (d1).
+  Models of dependent type theory (d1). Sort: row (Models of dependent type
+  theory (d1b)) added.
 - Jacobs (1999), p. 614, examples (ii), (iii): the simple comprehension
-  category of a category with products, and the subobject one; section
-  17, Models of dependent type theory (c3).
-- Castellan, Clairambault and Dybjer, arXiv 1904.00827v2, Theorem 7,
-  p. 34: the free cwf `T` on one base type bi-initial among cwfs with a
-  base type under pseudo cwf-morphisms; section 17, Models of dependent
-  type theory (e3c1b2).
+  category of a category with products, and the subobject one; section 17,
+  Models of dependent type theory (c3). Sort: row (Models of dependent type
+  theory (c5)) added.
+- Castellan, Clairambault and Dybjer, arXiv 1904.00827v2, Theorem 7, p. 34:
+  the free cwf `T` on one base type bi-initial among cwfs with a base type
+  under pseudo cwf-morphisms; section 17, Models of dependent type theory
+  (e3c1b2). Sort: in row (Models of dependent type theory (e3c1b2)).
 - The same, p. 35, after Definition 24: with extensional identity types,
-  `r_{A,a}[γ] = r_{A[γ],a[γ]}`, forced by reflection; section 17, Models
-  of dependent type theory (d1).
+  `r_{A,a}[γ] = r_{A[γ],a[γ]}`, forced by reflection; section 17, Models of
+  dependent type theory (d1). Sort: present, TypeTheory/CwFIdentity
+  (`id_refl_subst`).
 - The same, p. 36, after Definition 26: a contextual cwf with `N₁`- and
-  Σ-structures is democratic, and `Γ · A · B ≅ Γ · Σ(A, B)` in any cwf
-  with a Σ-structure; section 17, Models of dependent type theory (d1).
+  Σ-structures is democratic, and `Γ · A · B ≅ Γ · Σ(A, B)` in any cwf with
+  a Σ-structure; section 17, Models of dependent type theory (d1). Sort: row
+  (Models of dependent type theory (d1b)) added.
 - The same, p. 40, after Definition 29: a pseudo cwf-morphism preserving
   application preserves abstraction; section 17, Models of dependent type
-  theory (e3c3c5).
-- The same, Theorem 11, p. 43: the base category of
-  `T^{Iext,N₁,Σ,Π,o}` the bifree locally cartesian closed category on one
-  object; Theorem 12, p. 44: its equality undecidable; section 17, Models
-  of dependent type theory (e3c3c5).
+  theory (e3c3c5). Sort: row (Models of dependent type theory (e3c3c6))
+  added.
+- The same, Theorem 11, p. 43: the base category of `T^{Iext,N₁,Σ,Π,o}` the
+  bifree locally cartesian closed category on one object; Theorem 12, p. 44:
+  its equality undecidable; section 17, Models of dependent type theory
+  (e3c3c5). Sort: row (Models of dependent type theory (e3c3c6)) added.
 - Hofmann, "Syntax and semantics of dependent types" (1997), preprint,
   section 2.1.6, p. 13: rule U-N, a code of the natural numbers in the
   universe, with `El (N̂) = N` as the economic form; section 17, Models of
-  dependent type theory (d5).
+  dependent type theory (d5). Sort: row (Models of dependent type theory
+  (d7)) added.
 - The same, pp. 13-14: rules U-∀, U-∀-I, U-∀-E, U-∀-C, impredicative
   quantification in the universe; section 17, Models of dependent type
-  theory (d6).
-- The same, section 3.5, p. 41: the soundness clauses for context and
-  type equality, `[[Γ]] = [[Δ]]` and `[[Γ; σ]] = [[Γ; τ]]`, and the
-  substitution lemma on p. 42 relating syntactic and semantic
-  substitution; section 17, Models of dependent type theory (e3c2c).
-- The same, section 4.2, p. 46: Π-types in the presheaf model, an element
-  of `Π(σ, τ)` at `(I, γ)` a natural family over later stages
-  `w : J → I`; section 17, Models of dependent type theory (e1).
-- Fiore, "Semantic analysis of normalisation by evaluation for typed
-  lambda calculus", PPDP 2002, author's copy, Proposition 6, p. 8: the
-  forgetful functor from the glueing category to `S` preserves the
-  cartesian closed structure; section 17, Gluing and normalisation by
-  evaluation (a).
-- The same, p. 10, Corollary 13 and the list after it: every
-  interpretation of the base types gives the same normalisation function,
-  and normalisation commutes with renaming, `(nf t)[ρ] = nf(t[ρ])`;
-  section 17, Gluing and normalisation by evaluation (c2).
+  theory (d6). Sort: in row (Models of dependent type theory (d6)).
+- The same, section 3.5, p. 41: the soundness clauses for context and type
+  equality, `[[Γ]] = [[Δ]]` and `[[Γ; σ]] = [[Γ; τ]]`, and the substitution
+  lemma on p. 42 relating syntactic and semantic substitution; section 17,
+  Models of dependent type theory (e3c2c). Sort: present,
+  TypeTheory/CwFSound (`SCtxEq`, `STyEq`, `pdef_tm_sub`).
+- The same, section 4.2, p. 46: Π-types in the presheaf model, an element of
+  `Π(σ, τ)` at `(I, γ)` a natural family over later stages `w : J → I`;
+  section 17, Models of dependent type theory (e1). Sort: present,
+  TypeTheory/PresheafPiStr (`psh_pi_str`).
+- Fiore, "Semantic analysis of normalisation by evaluation for typed lambda
+  calculus", PPDP 2002, author's copy, Proposition 6, p. 8: the forgetful
+  functor from the glueing category to `S` preserves the cartesian closed
+  structure; section 17, Gluing and normalisation by evaluation (a). Sort:
+  present, Categories/GlueExponential (`glue_forget_exp`).
+- The same, p. 10, Corollary 13 and the list after it: every interpretation
+  of the base types gives the same normalisation function, and normalisation
+  commutes with renaming, `(nf t)[ρ] = nf(t[ρ])`; section 17, Gluing and
+  normalisation by evaluation (c2). Sort: row (Gluing and normalisation by
+  evaluation (c4)) added.
 - Altenkirch, Hofmann and Streicher, "Categorical reconstruction of a
-  reduction free normalization proof", CTCS 1995, author's copy, p. 1:
-  every closed term of type `(o → o) → (o → o)` βη-equals a Church
-  numeral `λxy.xⁱy`; section 17, Gluing and normalisation by evaluation
-  (c3).
+  reduction free normalization proof", CTCS 1995, author's copy, p. 1: every
+  closed term of type `(o → o) → (o → o)` βη-equals a Church numeral
+  `λxy.xⁱy`; section 17, Gluing and normalisation by evaluation (c3). Sort:
+  row (Gluing and normalisation by evaluation (c5)) added.
 - Coquand, arXiv 1810.09367v1, sections 3.2 and 3.3, p. 5: the universes
-  `U*ₙ` and the booleans `N*₂` of the reducibility model; Theorem 4.1,
-  p. 5: in the initial model a boolean is `0` or `1`, and `0 ≠ 1`;
-  section 17, Gluing and normalisation by evaluation (e).
-- Bezem, Coquand and Huber, TYPES 2013, LIPIcs 26 (2014), section 6,
-  p. 114: a discrete cubical set `K A` is Kan, with unique fillers;
-  section 17, Kan fibrations of cubical sets (c2).
+  `U*ₙ` and the booleans `N*₂` of the reducibility model; Theorem 4.1, p. 5:
+  in the initial model a boolean is `0` or `1`, and `0 ≠ 1`; section 17,
+  Gluing and normalisation by evaluation (e). Sort: in row (Gluing and
+  normalisation by evaluation (e)).
+- Bezem, Coquand and Huber, TYPES 2013, LIPIcs 26 (2014), section 6, p. 114:
+  a discrete cubical set `K A` is Kan, with unique fillers; section 17, Kan
+  fibrations of cubical sets (c2). Sort: row (Kan fibrations of cubical sets
+  (d3)) added.
 - Buchholtz and Morehouse, arXiv 1701.08189v2, Proposition 1, p. 6: the
   canonical cube category of a language is isomorphic to the monoidal
-  subcategory of Top generated by `[0, 1]`; section 17, Cube categories
-  and cubical sets (b1).
-- Altenkirch, Chapman and Uustalu, arXiv 1412.7148v2, Theorem 2.12,
-  p. 8: the splittings of a relative monad form a category, the Kleisli
-  splitting initial and the Eilenberg–Moore one terminal; section 17,
-  Syntax with binding (c1).
-- Orton and Pitts, arXiv 1712.04864v4, Theorem 5.13, p. 13: an object
-  `N` with decidable equality is fibrant; Theorem 5.14, p. 14: fibrant
-  coproducts; section 17, Kan fibrations of cubical sets (d1).
-- The same, Remark 5.16, p. 15: function extensionality for the path
-  types of (5.27); section 17, Kan fibrations of cubical sets (e2b).
-- The same, Corollary 8.5, p. 28: presheaves on a small category with
-  finite products and a non-trivial connection algebra `i`, with
-  decidable `C(c, i)`, satisfy every axiom of Figure 1 with `I = yi` and
-  `Cof = Ω_dec`; section 17, Kan fibrations of cubical sets (f2).
+  subcategory of Top generated by `[0, 1]`; section 17, Cube categories and
+  cubical sets (b1). Sort: row (Cube categories and cubical sets (b5))
+  added.
+- Altenkirch, Chapman and Uustalu, arXiv 1412.7148v2, Theorem 2.12, p. 8:
+  the splittings of a relative monad form a category, the Kleisli splitting
+  initial and the Eilenberg–Moore one terminal; section 17, Syntax with
+  binding (c1). Sort: in row (Syntax with binding (c3)).
+- Orton and Pitts, arXiv 1712.04864v4, Theorem 5.13, p. 13: an object `N`
+  with decidable equality is fibrant; Theorem 5.14, p. 14: fibrant
+  coproducts; section 17, Kan fibrations of cubical sets (d1). Sort: row
+  (Kan fibrations of cubical sets (d3)) added.
+- The same, Remark 5.16, p. 15: function extensionality for the path types
+  of (5.27); section 17, Kan fibrations of cubical sets (e2b). Sort: in row
+  (Glue types and a univalent universe (f1b)).
+- The same, Corollary 8.5, p. 28: presheaves on a small category with finite
+  products and a non-trivial connection algebra `i`, with decidable
+  `C(c, i)`, satisfy every axiom of Figure 1 with `I = yi` and
+  `Cof = Ω_dec`; section 17, Kan fibrations of cubical sets (f2). Sort: in
+  row (Kan fibrations of cubical sets (f2)).
 - Hofmann, "Syntax and semantics of dependent types" (1997), preprint,
-  section 4.2, p. 46: the presheaf model supports natural numbers and
-  other inductive types, and universes when the ambient set theory does,
-  remarked without proof; section 17, Kan fibrations of cubical sets
-  (b1).
-- Bezem, Coquand and Huber, TYPES 2013, LIPIcs 26 (2014), Theorem 7,
-  p. 120: Kan structures on identity types; section 17, Kan fibrations of
-  cubical sets (e2b).
-- Angiuli et al., MSCS 31(4) (2021), Theorem 2, p. 461 (stated on
-  p. 434): for `Cof ⊆ Ω_dec` closed under `=_I`, `∨` and `∀`, a universe
-  `Uᵢ` of families with diagonal Kan composition, closed under Π, Σ,
-  path and glue types and itself Kan; section 17, Glue types and a
-  univalent universe.
-- Cohen, Coquand, Huber and Mörtberg, arXiv 1611.02108v1, Theorem 14,
-  p. 19: the cwf of cubical sets with Π, Σ and natural numbers extends
-  to fibrant types; section 17, Kan fibrations of cubical sets (d1).
-- The same, p. 19, and Appendix C: the singular cubical set of a
-  topological space is fibrant; section 17, Kan fibrations of cubical
-  sets.
+  section 4.2, p. 46: the presheaf model supports natural numbers and other
+  inductive types, and universes when the ambient set theory does, remarked
+  without proof; section 17, Kan fibrations of cubical sets (b1). Sort: row
+  (Models of dependent type theory (d7)) added.
+- Bezem, Coquand and Huber, TYPES 2013, LIPIcs 26 (2014), Theorem 7, p. 120:
+  Kan structures on identity types; section 17, Kan fibrations of cubical
+  sets (e2b). Sort: present, TypeTheory/KanPath (`kan_path`).
+- Angiuli et al., MSCS 31(4) (2021), Theorem 2, p. 461 (stated on p. 434):
+  for `Cof ⊆ Ω_dec` closed under `=_I`, `∨` and `∀`, a universe `Uᵢ` of
+  families with diagonal Kan composition, closed under Π, Σ, path and glue
+  types and itself Kan; section 17, Glue types and a univalent universe.
+  Sort: present, TypeTheory/UnivKan (`univ_kan`).
+- Cohen, Coquand, Huber and Mörtberg, arXiv 1611.02108v1, Theorem 14, p. 19:
+  the cwf of cubical sets with Π, Σ and natural numbers extends to fibrant
+  types; section 17, Kan fibrations of cubical sets (d1). Sort: row (Kan
+  fibrations of cubical sets (d3)) added.
+- The same, p. 19, and Appendix C: the singular cubical set of a topological
+  space is fibrant; section 17, Kan fibrations of cubical sets. Sort:
+  proposed.
 - The same, section 6.1, Figure 4, p. 13: the rules
   `glue [1_F ↦ t] (f t) = t` and `b = glue [φ ↦ b] (unglue b)`, and
-  `Γ, φ ⊢ b : T` for `b` in Glue; section 17, Glue types and a
-  univalent universe (b2a).
+  `Γ, φ ⊢ b : T` for `b` in Glue; section 17, Glue types and a univalent
+  universe (b2a). Sort: row (Glue types and a univalent universe (b2c))
+  added.
 - Angiuli et al., MSCS 31(4) (2021), section 2.7, p. 443: "any partial
-  element of `A` extends to a total element" is fibrant, a
-  `(−1)`-type, and equivalent to `Contractible(A)`, remarked without
-  proof; section 17, Glue types and a univalent universe (c1b).
+  element of `A` extends to a total element" is fibrant, a `(−1)`-type, and
+  equivalent to `Contractible(A)`, remarked without proof; section 17, Glue
+  types and a univalent universe (c1b). Sort: in row (Glue types and a
+  univalent universe (c1b)).
 - Orton and Pitts, arXiv 1712.04864v4, Corollary 6.14, p. 22: from
   `(A, α) : Fib(Γ|Φ)`, `(B, β) : Fib Γ` and a map
   `f : (x : Γ)(v : [Φ x]) → A(x, v) → B x`, a `(G, γ) : Fib Γ` with
-  `(A, α) = (G, γ)[ι]`, by strict glueing (Theorem 6.12, p. 21, which
-  asks `f` to be an equivalence) and ax9; section 17, Glue types and a
-  univalent universe (c4b).
-- Cohen, Coquand, Huber and Mörtberg, arXiv 1611.02108v1, section 7.1,
-  p. 16, Remark: the equivalence of a line `E` also as
+  `(A, α) = (G, γ)[ι]`, by strict glueing (Theorem 6.12, p. 21, which asks
+  `f` to be an equivalence) and ax9; section 17, Glue types and a univalent
+  universe (c4b). Sort: present, TypeTheory/GlueAligned
+  (`glue_kan_aligned_restrict`).
+- Cohen, Coquand, Huber and Mörtberg, arXiv 1611.02108v1, section 7.1, p.
+  16, Remark: the equivalence of a line `E` also as
   `transpⁱ (Equiv A E) id_A`; section 17, Glue types and a univalent
-  universe (d4d2).
-- The same, section 8.3, p. 21: with tiny and small sets, `U₀ ⊆ U₁`
-  and the code of `U₀` a term of `U₁`; section 17, Glue types and a
-  univalent universe (d1).
+  universe (d4d2). Sort: dropped, a remark giving another construction of
+  the equivalence of (Glue types and a univalent universe (d4d2)).
+- The same, section 8.3, p. 21: with tiny and small sets, `U₀ ⊆ U₁` and the
+  code of `U₀` a term of `U₁`; section 17, Glue types and a univalent
+  universe (d1). Sort: row (Glue types and a univalent universe (d6)) added.
 - Angiuli et al., MSCS 31(4) (2021), section 2.12, p. 450: the full
-  univalence axiom from `ua(f)` and `uaβ(f)`, by Licata's internal
-  argument; section 17, Glue types and a univalent universe (f1).
-- Orton and Pitts, LMCS 14(4:23) (2018), arXiv 1712.04864v4, Remark 7.5,
-  p. 25: a Tarski-style universe of CCHM fibrations is univalent by
-  Theorem 7.4 once path equalities between decoded fibrations give paths
-  between their codes, which the genericity of Cohen et al.'s universe
-  supplies; section 17, Glue types and a univalent universe (f1).
-- Cohen, Coquand, Huber and Mörtberg, arXiv 1611.02108v1, section 7.2,
-  p. 16, Corollary 11: for any `t : (A B : U) → Path U A B → Equiv A B`,
-  each `t A B` is an equivalence, from Corollary 10 and the contractible
-  `(X : U) × Path U A X`; section 17, Glue types and a univalent
-  universe (f3e).
-- The same, Appendix B, p. 32: two further proofs of the univalence
-  axiom for `Path` from glueing alone, one direct and one through
-  Corollary 10's formulation; section 17, Glue types and a univalent
-  universe (f3e).
-- Licata, Orton, Pitts and Spitters, FSCD 2018, LIPIcs 108, section 6,
-  p. 22:13: in crisp type theory the CwF of crisp CCHM fibrations models
+  univalence axiom from `ua(f)` and `uaβ(f)`, by Licata's internal argument;
+  section 17, Glue types and a univalent universe (f1). Sort: row (Glue
+  types and a univalent universe (f5)) added.
+- Orton and Pitts, LMCS 14(4:23) (2018), arXiv 1712.04864v4, Remark 7.5, p.
+  25: a Tarski-style universe of CCHM fibrations is univalent by Theorem 7.4
+  once path equalities between decoded fibrations give paths between their
+  codes, which the genericity of Cohen et al.'s universe supplies; section
+  17, Glue types and a univalent universe (f1). Sort: row (Glue types and a
+  univalent universe (f5)) added.
+- Cohen, Coquand, Huber and Mörtberg, arXiv 1611.02108v1, section 7.2, p.
+  16, Corollary 11: for any `t : (A B : U) → Path U A B → Equiv A B`, each
+  `t A B` is an equivalence, from Corollary 10 and the contractible
+  `(X : U) × Path U A X`; section 17, Glue types and a univalent universe
+  (f3e). Sort: row (Glue types and a univalent universe (f4)) added.
+- The same, Appendix B, p. 32: two further proofs of the univalence axiom
+  for `Path` from glueing alone, one direct and one through Corollary 10's
+  formulation; section 17, Glue types and a univalent universe (f3e). Sort:
+  row (Glue types and a univalent universe (f4)) added.
+- Licata, Orton, Pitts and Spitters, FSCD 2018, LIPIcs 108, section 6, p.
+  22:13: in crisp type theory the CwF of crisp CCHM fibrations models
   univalent foundations once (a) it has Π and inductive types, (b) the
-  universe of Theorem 5.2 is fibrant and (c) its classifying fibration
-  is univalent; section 17, Glue types and a univalent universe (d5f3e).
+  universe of Theorem 5.2 is fibrant and (c) its classifying fibration is
+  univalent; section 17, Glue types and a univalent universe (d5f3e). Sort:
+  dropped, a summary in crisp type theory of rows Kan fibrations of cubical
+  sets (d1), (d2b2) and Glue types and a univalent universe (d5f3e), (f4),
+  (f5).
 
 ## Files
 

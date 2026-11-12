@@ -9,46 +9,60 @@ the index, [../citation-sweep.md](../citation-sweep.md).
 
 Coq-HoTT at `fd312335`, agda-unimath at `75518656`, the HoTT Book, Buchholtz, Christensen, Taxerås Flaten and Rijke, arXiv 2301.02636v1, and Licata and Finster, LICS 2014 (batch 36):
 
-- Coq-HoTT `Homotopy/ClassifyingSpace/Core`, `ClassifyingSpace_rec_hset`:
-  a map `B G -> P` into a set from a point and a loop for each element;
-  section 31, homotopy groups (b).
+- Coq-HoTT `Homotopy/ClassifyingSpace/Core`, `ClassifyingSpace_rec_hset`: a
+  map `B G -> P` into a set from a point and a loop for each element;
+  section 31, homotopy groups (b). Sort: present,
+  SyntheticHomotopy/ClassifyingSpace (`ClassifyingSpace_ind_hset`).
 - Coq-HoTT `Pointed/Loops`, `loops_prod` and `iterated_loops_prod`:
-  `Ωⁿ (X × Y) ≃* Ωⁿ X × Ωⁿ Y`; section 31, homotopy groups (a).
+  `Ωⁿ (X × Y) ≃* Ωⁿ X × Ωⁿ Y`; section 31, homotopy groups (a). Sort:
+  present, Coq-HoTT kernel Pointed/Loops (`loops_prod`,
+  `iterated_loops_prod`).
 - the same, `loops_inv` and `is1natural_loops_inv`: reversal a pointed
-  self-equivalence of `loops A`, natural in `A`; section 31, homotopy
-  groups (a).
+  self-equivalence of `loops A`, natural in `A`; section 31, homotopy groups
+  (a). Sort: present, Coq-HoTT kernel Pointed/Loops (`loops_inv`,
+  `is1natural_loops_inv`).
 - the same, `hfiber_fmap_loops` and `istrunc_fmap_loops`: the fibres of
-  `Ω f`, so `Ω` lowers the truncation level of a map; section 31,
-  homotopy groups (a).
+  `Ω f`, so `Ω` lowers the truncation level of a map; section 31, homotopy
+  groups (a). Sort: present, Coq-HoTT kernel Pointed/Loops
+  (`hfiber_fmap_loops`, `istrunc_fmap_loops`).
 - the same, `equiv_loops_image`: `Ω` of the `(n+1)`-image of `f` is the
-  `n`-image of `Ω f`; section 31, homotopy groups (a).
+  `n`-image of `Ω f`; section 31, homotopy groups (a). Sort: present,
+  Coq-HoTT kernel Pointed/Loops (`equiv_loops_image`).
 - agda-unimath `acyclic-types`,
   `is-contr-pointed-endomaps-loop-space-is-acyclic-loop-space`: for `ΩA`
-  acyclic, the pointed maps `ΩA →* ΩA` are contractible; section 31,
-  acyclic maps and types (a).
+  acyclic, the pointed maps `ΩA →* ΩA` are contractible; section 31, acyclic
+  maps and types (a). Sort: present, SyntheticHomotopy/Acyclic
+  (`contr_isacyclic_loops`).
 - agda-unimath `eckmann-hilton-argument`, `eckmann-hilton-interchange-Ω²`
-  and the interchange connections: Eckmann–Hilton from the interchange
-  law; section 31, Eckmann–Hilton 3-loops (a).
+  and the interchange connections: Eckmann–Hilton from the interchange law;
+  section 31, Eckmann–Hilton 3-loops (a). Sort: present,
+  SyntheticHomotopy/EckmannHilton (`eckmann_hilton'`).
 - agda-unimath `dependent-universal-property-pushouts`,
   `uniqueness-dependent-universal-property-pushout` and
   `dependent-pullback-property-dependent-universal-property-pushout`;
-  section 31, descent (a).
+  section 31, descent (a). Sort: row (Descent and the flattening lemma (a3))
+  added.
 - agda-unimath `equivalences-descent-data-pushouts`,
   `inv-equiv-descent-data-pushout` and
   `extensionality-equiv-descent-data-pushout`; section 31, descent (a).
+  Sort: row (Descent and the flattening lemma (a3)) added.
 - agda-unimath `epimorphisms`, `universal-property-pushout-is-epimorphism`:
   `f` an epimorphism exactly when the codiagonal cocone under `f, f` is a
-  pushout; section 31, acyclic maps and types (a).
-- the HoTT Book, first edition, p. 282, Lemma 8.5.5: the multiplications
-  of a connected H-space are equivalences; and p. 283, Lemma 8.5.8, the
-  H-space structure on `S¹`; section 31, homotopy groups (d3a).
-- arXiv 2301.02636v1, p. 7, Proposition 2.14: `Sⁿ` merely admits an
-  H-space structure exactly when `[ιₙ, ιₙ] = 0`, so not for even
-  `n > 0`; and Corollary 2.16, `π₅ (S³) → π₆ (S⁴)` an isomorphism;
-  section 31, homotopy groups (d3a).
+  pushout; section 31, acyclic maps and types (a). Sort: present,
+  SyntheticHomotopy/Epimorphism (`isequiv_codiag_cocone_iff`).
+- the HoTT Book, first edition, p. 282, Lemma 8.5.5: the multiplications of
+  a connected H-space are equivalences; and p. 283, Lemma 8.5.8, the H-space
+  structure on `S¹`; section 31, homotopy groups (d3a). Sort: present,
+  SyntheticHomotopy/HSpace (`isequiv_hspace_left_op`), HSpaceS1
+  (`hspace_s1`).
+- arXiv 2301.02636v1, p. 7, Proposition 2.14: `Sⁿ` merely admits an H-space
+  structure exactly when `[ιₙ, ιₙ] = 0`, so not for even `n > 0`; and
+  Corollary 2.16, `π₅ (S³) → π₆ (S⁴)` an isomorphism; section 31, homotopy
+  groups (d3a). Sort: proposed.
 - Licata and Finster, LICS 2014, authors' PDF, p. 6, Theorem 4.3:
   `π₂ (ΣA) = π₁ (A)` for a 0-connected 1-type `A` with an h-structure;
-  section 31, homotopy groups (d2).
+  section 31, homotopy groups (d2). Sort: present, SyntheticHomotopy/Hopf
+  (`licata_finster`).
 
 ## Files
 

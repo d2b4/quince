@@ -11,26 +11,32 @@ Batch 99:
 
 - Tsitsiklis, Machine Learning 16, 1994, p. 189: Theorem 2, under the
   monotone Assumption 4 with bounded iterates, `x(t) → x*`; section 15,
-  Stochastic approximation (b4).
+  Stochastic approximation (b4). Sort: row (Stochastic approximation (b4d2))
+  added.
 - Tsitsiklis, the same, pp. 199-201, Theorem 4 and Lemma 9: undiscounted
-  Q-learning under Assumption 7; section 15, Q-learning.
+  Q-learning under Assumption 7; section 15, Q-learning. Sort: row (Q-learning
+  (d2)) added.
 - Dvoretzky, Third Berkeley Symposium, 1956, p. 53: Result 3, a minimax
   bound for the Robbins-Monro procedure; and p. 47, (5.2), the bound with
-  an extra summable `δₙ`; section 15, Stochastic approximation (a3).
+  an extra summable `δₙ`; section 15, Stochastic approximation (a3). Sort: row
+  (Stochastic approximation (a3c)) added.
 - Jaakkola, Jordan and Singh, Neural Computation 6(6), 1994, Theorem 3,
   p. 1194: TD(λ) converges for absorbing Markov chains; section 15,
-  Temporal differences.
+  Temporal differences. Sort: row (Temporal differences (a2)) added.
 
 Batch 100:
 
 - Azar, Munos and Kappen, Machine Learning 91(3), 2013, authors'
   manuscript hal-00831875v1, Theorem 3, p. 7: the lower bound
   `β³N log(N/δ)/ε²` on the transitions of any `(ε, δ)`-correct algorithm;
-  section 15, the sample complexity rows.
+  section 15, the sample complexity rows. Sort: in row (Sample complexity
+  (b5c3b)).
 - Shalev-Shwartz and Ben-David, *Understanding Machine Learning*, authors'
   online copy, Corollary 4.4, p. 55: uniform convergence with sample
   complexity `m^UC` makes `H` agnostically PAC learnable by ERM; section
-  20, Learning.
+  20, Learning. Sort: dropped, a trivial restatement of Lemma 4.2,
+  Learning/FiniteAgnostic (`erm_of_representative`), on the
+  uniform-convergence event.
 
 ## Files
 

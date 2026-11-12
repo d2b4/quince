@@ -12,29 +12,51 @@ Lehman, Leighton and Meyer, *Mathematics for Computer Science*, revised
 
 - section 14.7.2, Definition 14.7.5 and Lemma 14.7.6, p. 631: `f = O(g)`
   iff `limsup |f|/g < ∞`, and a limit, finite or infinite, equals the
-  limsup; section 18, Asymptotic notation (a).
+  limsup; section 18, Asymptotic notation (a). Sort: row (Asymptotic notation
+  (a2)) added.
 - section 14.7.2, Proposition 14.7.12, p. 633: `a_k x^k + ... + a_0 =
-  O(x^k)`; section 18, Asymptotic notation (b).
+  O(x^k)`; section 18, Asymptotic notation (b). Sort: dropped, `GrowthScale`'s
+  `pow_little_o_pow_S` under (a)'s closure under multiples and sums; a trivial
+  restatement.
 - section 14.7.5, Definition 14.7.16, p. 636: little omega, `f = ω(g)`
-  iff `g = o(f)`; section 18, Asymptotic notation (a).
+  iff `g = o(f)`; section 18, Asymptotic notation (a). Sort: dropped, a
+  definition, `f = ω(g)` read as `g = o(f)`; nothing to prove.
 - section 22.3.2, p. 1006: for a root `r` of the characteristic equation
   of multiplicity `k`, `rⁿ, n rⁿ, ..., n^(k-1) rⁿ` are solutions;
-  section 18, Recurrences (b).
+  section 18, Recurrences (b). Sort: row (Recurrences (b2)) added.
 
 Leighton, "Notes on better master theorems for divide-and-conquer
 recurrences", MIT, 1996-10-09 (batch 54):
 
 - p. 2, Remark: if `\|g'(x)\|` is bounded by a polynomial in `x`, `g`
   meets the polynomial-growth condition, so `x^α log^β x` does for any
-  real `α`, `β`; section 18, Recurrences (c2).
+  real `α`, `β`; section 18, Recurrences (c2). Sort: dropped, a remark without
+  proof, false as stated: `g x = e^{-x}` has `\|g'\| ≤ 1` and no polynomial
+  growth.
 - p. 2, Examples: five recurrences with their `p` and solutions, among
   them `T(x) = T(x/2) + Θ(log x)` with `p = 0` and `T = Θ(log² x)`;
-  section 18, Recurrences (c3).
-- Morin, *Open Data Structures (in Java)*, edition 0.1G, Theorem 11.6, p. 238: the expected number of comparisons of any comparison-based sort on a random permutation of `{1,...,n}` is at least `log(n!)`; section 18, Lower bounds by counting.
-- The same, Exercises 11.12 and 11.13, p. 245: a binary tree with `k` leaves has height at least `log k`, and a random leaf has expected height at least `log k`; section 18, Lower bounds by counting.
-- Forster, Kunze and Roth, arXiv 1902.07515v1, Theorem 2, p. 3: over a finite alphabet, `f` into `{true, false}` L-computable in time `T` and space `S`, both `Ω(n)`, is computable by a Turing machine in `poly(T(n))` and `O(S(n))`, and conversely; section 18, A reasonable machine model.
-- The same, p. 3: `s_E` reduces to `true` in `Θ(n)` steps through a term of size `Ω(2ⁿ)`, the size explosion; section 18, A reasonable machine model.
-- Gäher and Kunze, ITP 2021, p. 6: in Definition 4 any certificate type `Y` may replace L-terms when its encoding is injective and decodable in polynomial time; section 18, Complexity classes.
+  section 18, Recurrences (c3). Sort: dropped, worked instances of Leighton's
+  Theorem 1, which (c3) proves; examples, not results.
+- Morin, *Open Data Structures (in Java)*, edition 0.1G, Theorem 11.6, p. 238:
+  the expected number of comparisons of any comparison-based sort on a random
+  permutation of `{1,...,n}` is at least `log(n!)`; section 18, Lower bounds
+  by counting. Sort: row (Lower bounds by counting (b2)) added.
+- The same, Exercises 11.12 and 11.13, p. 245: a binary tree with `k` leaves
+  has height at least `log k`, and a random leaf has expected height at least
+  `log k`; section 18, Lower bounds by counting. Sort: row (Lower bounds by
+  counting (b2)) added.
+- Forster, Kunze and Roth, arXiv 1902.07515v1, Theorem 2, p. 3: over a finite
+  alphabet, `f` into `{true, false}` L-computable in time `T` and space `S`,
+  both `Ω(n)`, is computable by a Turing machine in `poly(T(n))` and
+  `O(S(n))`, and conversely; section 18, A reasonable machine model. Sort: row
+  (A reasonable machine model (b3)) added.
+- The same, p. 3: `s_E` reduces to `true` in `Θ(n)` steps through a term of
+  size `Ω(2ⁿ)`, the size explosion; section 18, A reasonable machine model.
+  Sort: row (A reasonable machine model (a2)) added.
+- Gäher and Kunze, ITP 2021, p. 6: in Definition 4 any certificate type `Y`
+  may replace L-terms when its encoding is injective and decodable in
+  polynomial time; section 18, Complexity classes. Sort: in row (Complexity
+  classes (a2)).
 
 ## Files
 

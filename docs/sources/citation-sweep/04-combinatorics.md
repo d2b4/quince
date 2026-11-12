@@ -11,7 +11,8 @@ Avigad, Hölzl and Serafin, arXiv 1405.7012v3 (batch 22):
 
 - section 4.2, p. 28, `char_distr_setsum`: the characteristic function of
   a finite sum of mutually independent variables is the product; section
-  22, Characteristic functions (a1).
+  22, Characteristic functions (a1). Sort: row (Characteristic functions
+  (a1c)) added.
 
 ## Files
 

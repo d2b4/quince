@@ -11,40 +11,50 @@ Axler, *Measure, Integration & Real Analysis*, GTM 282 (2020), author's PDF date
 
 - Axler, p. 355, before 11.30: the Fourier series of a function in
   `L² (∂D)` converges to it almost everywhere (Carleson), named and not
-  proved there; section 26, Fourier series (c2).
+  proved there; section 26, Fourier series (c2). Sort: dropped, named without
+  proof there; Carleson's theorem is far beyond the section.
 - the same, p. 355, the proof of 11.30: twice continuously differentiable
-  functions are dense in `L² (∂D)`; section 26, Fourier series (b3).
+  functions are dense in `L² (∂D)`; section 26, Fourier series (b3). Sort:
+  present, Fourier/CircleDense (`trig_poly_dense`), for real `f`;
+  trigonometric polynomials are smooth.
 - Lebl, p. 202, after Theorem 11.8.10: `f` continuously differentiable at
   `x` gives convergence at `x` (an exercise); section 26, Fourier series
-  (c1).
+  (c1). Sort: dropped, differentiability at `x` gives `Pointwise`'s
+  `fourier_pointwise_lipschitz` its local bound; a trivial restatement.
 - the same, p. 204, the proof of Theorem 11.8.13 through Exercise 11.7.8:
   trigonometric polynomials approximate a continuous `2π`-periodic
   function uniformly, by Stone–Weierstrass; section 26, Fourier series
-  (b2).
+  (b2). Sort: present, Fourier/Fejer (`fejer`), with Fourier/MeanPolynomial
+  (`fejer_mean_trig`).
 - the notes, p. 85, after Theorem 174: a continuous periodic function
   whose Fourier series diverges at a point; section 26, Fourier series
-  (c1).
+  (c1). Sort: row (Fourier series (c1b)) added.
 - the notes, p. 87, the proof of Theorem 177 through Proposition 176:
-  `‖σ_N f‖₂ ≤ ‖f‖₂`; section 26, Fourier series (b2).
+  `‖σ_N f‖₂ ≤ ‖f‖₂`; section 26, Fourier series (b2). Sort: in row (Fourier
+  series (b4)).
 
 Axler, *Measure, Integration & Real Analysis*, GTM 282 (2020), author's PDF dated 12 June 2026, pp. 171, 205 and 363–376 (batch 34):
 
 - Axler, pp. 363–364, Example 11.48: the transforms of `χ_[b, c]` and of
   `e^{−2π|x|}`, the latter `1 / (π (t² + 1))`; section 26, Fourier
-  transform (a2).
-- the same, p. 364, after 11.49, Exercise 8: a formula for the `n`th
-  derivative of `f̂`; section 26, Fourier transform (a3).
+  transform (a2). Sort: row (Fourier transform (a2c)) added.
+- the same, p. 378, Exercises 11C, Exercise 8 (the locator corrected in
+  the sort): a formula for the `n`th derivative of `f̂`; section 26, Fourier transform (a3). Sort: row (Fourier
+  transform (a3b)) added.
 - the same, p. 367, 11.56–11.58: the transform of `e^{−2πy|t|} e^{2πixt}`
-  is `y / (π ((t − x)² + y²))`; section 26, Fourier transform (a3).
+  is `y / (π ((t − x)² + y²))`; section 26, Fourier transform (a3). Sort: row
+  (Fourier transform (a2c)) added.
 - the same, p. 374, after 11.76: if `f` and `f̂` are in `L¹ (R)`, `f`
   agrees almost everywhere with a uniformly continuous function; and
   Example 11.78, the transform of `P_y` is `e^{−2πy|x|}`; section 26,
-  Fourier transform (a4b).
+  Fourier transform (a4b). Sort: row (Fourier transform (a2c)) added.
 - the same, p. 375, 11.81: convolution on `L¹ (R)` is associative, by
-  injectivity of the transform; section 26, Fourier transform (a4b).
+  injectivity of the transform; section 26, Fourier transform (a4b). Sort: row
+  (Fourier transform (a4b2)) added.
 - the same, p. 171, Exercise 14 (c): the extension can fail when the
   target is only a normed space; and Exercise 13, the completion of a
-  normed space is a Banach space; section 26, Fourier transform (b2).
+  normed space is a Banach space; section 26, Fourier transform (b2). Sort:
+  row (Fourier transform (b3b)) added.
 
 ## Files
 
