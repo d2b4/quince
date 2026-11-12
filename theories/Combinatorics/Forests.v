@@ -19,7 +19,9 @@
     edge being a bridge; here the second form is the definition, since
     it is the one the counting uses. Mathlib's spanning trees come from
     a maximal acyclic subgraph, by Zorn's lemma in general; here they
-    come from deleting edges on a finite graph.
+    come from deleting edges on a finite graph. Mathlib's connected
+    graphs are nonempty; here [IsConnected] is reachability alone, and
+    the edges of trees are counted on [m + 1] vertices.
 
     Contents:
     1. Forests: edges plus components

@@ -4,8 +4,9 @@
     strictly monotone in the base for a positive exponent
     ([nat_pow_lt_base]), and above its exponent for [1 < n]
     ([nat_lt_pow]). The kernel's Spaces.Nat.Core has the weak
-    monotonicity ([nat_pow_l_monotone], [nat_pow_r_monotone]) but none
-    of these. The base-2 instances, which the ciphers of
+    monotonicity ([nat_pow_l_monotone], [nat_pow_r_monotone]); the
+    first is [nat_pow_le_exp] with the base written [k.+1], and the
+    kernel has none of the others. The base-2 instances, which the ciphers of
     Combinatorics/SparseCipher and Logic/DioCipher use throughout, are
     [nat_pow_two_pos], [nat_pow_two_lt] and [nat_lt_pow_two].
 

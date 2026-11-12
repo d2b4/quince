@@ -9,9 +9,13 @@
     reachability is decidable.
 
     Original; the statements follow Mathlib's
-    [Combinatorics.SimpleGraph.Connectivity.Connected] ([Reachable]) and
-    [Combinatorics.SimpleGraph.Acyclic], at the commit recorded in
-    docs/sources/ledger/Mathlib.md.
+    [Combinatorics.SimpleGraph.Connectivity.Connected] ([Reachable],
+    [reachable_deleteEdges_iff_exists_walk],
+    [Reachable.reachable_deleteEdges_of_not_isBridge]), at the commit
+    recorded in docs/sources/ledger/Mathlib.md. Mathlib's lemma for
+    deleting an edge keeps the walks avoiding it; the split here through
+    the ends of the edge, and decidability by induction on the edges,
+    are original.
 
     Contents:
     1. Reachability

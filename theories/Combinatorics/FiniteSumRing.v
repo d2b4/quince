@@ -6,7 +6,8 @@
     [FiniteSum]'s [sum_fin_const_npow]). In an ordered ring sums are monotone, a sum of non-negative terms is
     non-negative, bounds each of its terms, and is zero only when each
     term is. Each holds for [sum_fin]
-    by induction on the length, and for [fsum] at an enumeration.
+    by induction on the length, and each but the difference of sums
+    for [fsum] at an enumeration.
 
     Original; the statement shapes are Mathlib's [Finset.mul_sum],
     [Finset.sum_mul], [Finset.sum_neg_distrib], [Finset.sum_sub_distrib],

@@ -41,7 +41,10 @@ A row names the source's version and the locator read, and the date.
    `theories/Numbers/` in batch 121 (2026-11-12), which finished section
    2. Section 3 followed in batch 124 (2026-11-12): the 74 unswept files
    under `theories/OrderTheory/` and `Hierarchy/CompleteLattice`, which
-   finished it. Section 4 is next.
+   finished it. Section 4 followed in batch 127 (2026-11-12): the 64
+   unswept files its map file names, which finished it; the eleven
+   unswept files under `theories/Combinatorics/` that other sections'
+   map files name wait for those sections. Section 5 is next.
 
 The back-fill of 2026-11-11 gave the 92 verdicts "differs, says so" and
 "overstated, reworded" recorded before batch 22 their remainders under
@@ -64,10 +67,10 @@ none overstated, but one cited the wrong page and one the wrong section.
 
 | Verdict | Files |
 | --- | --- |
-| matches | 738 |
-| differs, says so | 583 |
-| overstated, reworded | 193 |
-| wrong result or page | 137 |
+| matches | 775 |
+| differs, says so | 587 |
+| overstated, reworded | 207 |
+| wrong result or page | 146 |
 | source unread | 10 |
 
 ## Report (2026-11-11)
@@ -207,9 +210,9 @@ proposes map rows.
 | Section | Files | Candidates | File |
 | --- | --- | --- | --- |
 | 1. Hierarchy | 23 | 1 | [01-hierarchy.md](citation-sweep/01-hierarchy.md) |
-| 2. Numbers | 7 | 2 | [02-numbers.md](citation-sweep/02-numbers.md) |
-| 3. Order theory and domains | 1 | 0 | [03-order-theory.md](citation-sweep/03-order-theory.md) |
-| 4. Combinatorics | 4 | 1 | [04-combinatorics.md](citation-sweep/04-combinatorics.md) |
+| 2. Numbers | 102 | 25 | [02-numbers.md](citation-sweep/02-numbers.md) |
+| 3. Order theory and domains | 72 | 13 | [03-order-theory.md](citation-sweep/03-order-theory.md) |
+| 4. Combinatorics | 68 | 25 | [04-combinatorics.md](citation-sweep/04-combinatorics.md) |
 | 5. Analysis | 26 | 10 | [05-analysis.md](citation-sweep/05-analysis.md) |
 | 6. Probability and statistics | 18 | 5 | [06-probability.md](citation-sweep/06-probability.md) |
 | 7. Category theory | 47 | 12 | [07-category-theory.md](citation-sweep/07-category-theory.md) |
@@ -221,7 +224,7 @@ proposes map rows.
 | 15. Markov decision processes and reinforcement learning | 14 | 6 | [15-mdp.md](citation-sweep/15-mdp.md) |
 | 17. Rewriting and the metatheory of dependent type theory | 284 | 40 | [17-type-theory.md](citation-sweep/17-type-theory.md) |
 | 18. Computational complexity | 31 | 11 | [18-complexity.md](citation-sweep/18-complexity.md) |
-| 19. Categorical logic and proof theory | 223 | 88 | [19-logic.md](citation-sweep/19-logic.md) |
+| 19. Categorical logic and proof theory | 225 | 91 | [19-logic.md](citation-sweep/19-logic.md) |
 | 20. Statistical learning theory | 36 | 13 | [20-learning.md](citation-sweep/20-learning.md) |
 | 21. Theory of deep networks | 80 | 17 | [21-deep-networks.md](citation-sweep/21-deep-networks.md) |
 | 22. Mathematical statistics | 101 | 40 | [22-statistics.md](citation-sweep/22-statistics.md) |
@@ -231,4 +234,4 @@ proposes map rows.
 | 26. Fourier and harmonic analysis | 49 | 12 | [26-fourier.md](citation-sweep/26-fourier.md) |
 | 27. Functional analysis and operator theory | 6 | 5 | [27-functional-analysis.md](citation-sweep/27-functional-analysis.md) |
 | 31. Synthetic homotopy theory | 32 | 13 | [31-synthetic-homotopy.md](citation-sweep/31-synthetic-homotopy.md) |
-| 32. Coq-HoTT outside the closed core | 138 | 10 | [32-coq-hott-outside-core.md](citation-sweep/32-coq-hott-outside-core.md) |
+| 32. Coq-HoTT outside the closed core | 140 | 10 | [32-coq-hott-outside-core.md](citation-sweep/32-coq-hott-outside-core.md) |

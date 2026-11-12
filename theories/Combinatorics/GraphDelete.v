@@ -6,9 +6,12 @@
     keeps it a subgraph.
 
     Original; the statements follow Mathlib's
-    [Combinatorics.SimpleGraph.DeleteEdges] and
+    [Combinatorics.SimpleGraph.DeleteEdges] ([deleteEdges],
+    [deleteEdges_le], [deleteEdges_mono], [edgeFinset_deleteEdges]) and
     [Combinatorics.SimpleGraph.DegreeSum], at the commit recorded in
-    docs/sources/ledger/Mathlib.md.
+    docs/sources/ledger/Mathlib.md. Mathlib deletes a set of edges; here
+    one edge. Mathlib states no degrees or dart count after deleting
+    edges; those here are original.
 
     Contents:
     1. Deleting an edge

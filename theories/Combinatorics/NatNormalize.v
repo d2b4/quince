@@ -12,9 +12,10 @@
 
     Two polynomials over ℕ are equal exactly when they have the same
     monomials with the same multiplicities, and sorting by a total
-    order makes those lists equal; so [nat_norm] proves every identity
-    of commutative semirings, though constants are unary and large
-    ones are slow.
+    order makes those lists equal; so [nat_norm] should prove every
+    identity of commutative semirings, though constants are unary and
+    large ones are slow. This completeness is an argument, not proved
+    here: the file proves only soundness ([nx_norm_sound]).
 
     Original: the textbook normalisation of commutative-semiring terms
     by sorted lists of monomials. It exists because [Logic/] may use

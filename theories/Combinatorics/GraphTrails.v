@@ -9,9 +9,10 @@
     of [G] with the same ends, whose remainder is the remainder of the
     remainder, with fewer darts.
 
-    Original; the statements follow Mathlib's
-    [Combinatorics.SimpleGraph.Trails] ([IsTrail], [IsEulerian]), at the
-    commit recorded in docs/sources/ledger/Mathlib.md, and
+    Original; the definitions follow Mathlib's
+    [Combinatorics.SimpleGraph.Paths] ([IsTrail]) and
+    [Combinatorics.SimpleGraph.Trails] ([IsEulerian]), at the commit
+    recorded in docs/sources/ledger/Mathlib.md, and
     agda-unimath's [graph-theory.eulerian-circuits-undirected-graphs],
     at the commit recorded in docs/sources/ledger/agda-unimath.md,
     whose circuits cover every edge exactly once.

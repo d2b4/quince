@@ -5,9 +5,11 @@
     walk's ends and adds its crossings to the walk's.
 
     Original; the statements follow Mathlib's
-    [Combinatorics.SimpleGraph.Walk.Decomp] ([takeUntil], [dropUntil]) and
-    [Combinatorics.SimpleGraph.Trails], at the commit recorded in
-    docs/sources/ledger/Mathlib.md.
+    [Combinatorics.SimpleGraph.Walk.Decomp] ([takeUntil], [dropUntil],
+    [take_spec]) and [Combinatorics.SimpleGraph.Walk.Operations]
+    ([snd_mem_support_of_mem_edges]), at the commit recorded in
+    docs/sources/ledger/Mathlib.md. Splicing a closed walk in has no
+    Mathlib statement; it is original.
 
     Contents:
     1. Vertices on a walk

@@ -1,11 +1,12 @@
 (** Lists without repetition. [list_nodup l] says that no element of
     [l] occurs again later in [l]. It is invariant under permutation, so
     removing a member by [perm_select] leaves a list without repetition
-    that misses the member; with decidable paths it is decidable.
+    that misses the member. Its decidability under decidable paths is
+    not proved here.
 
     Original. The statement list is Rocq Stdlib's Lists.List
-    ([NoDup], [NoDup_cons_iff]) and Lists.Permutation
-    ([Permutation_NoDup]), nothing copied.
+    ([NoDup], [NoDup_cons_iff], which holds here by definition) and
+    Sorting.Permutation ([Permutation_NoDup]), nothing copied.
 
     Contents:
     1. The predicate

@@ -23,7 +23,11 @@
     Rijke, Fredrik Bakke and the agda-unimath contributors. Cantor's
     theorem is the 63rd of Freek Wiedijk's list of 100 theorems, as
     agda-unimath records. The decidable subtypes of agda-unimath are
-    here the maps to [Bool]. [OrderTheory/CantorVariants] states the
+    here the maps to [Bool]; its variants for double-negation-stable and
+    De Morgan subtypes ([theorem-double-negation-stable-Cantor],
+    [theorem-de-morgan-Cantor]) are not ported, and Lawvere's theorem
+    for double-negation dense maps is added here, upstream stating it
+    for surjections only. [OrderTheory/CantorVariants] states the
     diagonal's escape from the image for [OrderTheory/], which may not
     import this layer; this file states surjectivity and density.
 

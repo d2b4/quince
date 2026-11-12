@@ -1,12 +1,15 @@
-(** Flattening a list of lists: [list_concat], its laws for [app],
-    [list_map] and [length], and the sum of a flattened list; and the
+(** Flattening a list of lists: [list_concat], its laws for [app]
+    and [list_map], and the sum of a flattened list; and the
     flat map [flat_map h l],
     the lists [h x] along [l] joined, with its laws for [list_map] and
     membership.
 
     Original. Hierarchy/List has no [concat]; the statement
-    shapes are Stdlib's [List.concat] and [List.flat_map] lemmas and
-    Mathlib's [List.join] and [List.flatMap].
+    shapes are Stdlib's [List.concat] and [List.flat_map] lemmas
+    (membership in one direction of [in_flat_map]: a member of [h x],
+    for [x] in [l], is in the flat map) and
+    [List.flatten] and [List.flatMap] as Mathlib uses them
+    (Data.List.Flatten).
 
     Contents:
     1. [list_concat] and its laws

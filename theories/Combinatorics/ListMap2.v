@@ -2,8 +2,9 @@
     that ignores its first argument is a [list_map] of the second list,
     and a post-composed function factors out as a [list_map].
 
-    Original. The statement shapes are Stdlib's [map2] lemmas written
-    for the statistics line.
+    Original, written for the statistics line. Rocq Stdlib has no
+    [map2] on lists, and the lemmas of its [Vector.map2]
+    ([nth_map2], [map2_ext]) are not these laws.
 
     Layer: Combinatorics.
 

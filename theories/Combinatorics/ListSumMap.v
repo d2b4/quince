@@ -7,8 +7,9 @@
     most the length times a bound of the terms.
 
     Original. The statement shapes are Mathlib's [List.sum_map_add],
-    [List.sum_map_mul_left], [List.sum_const], [List.sum_le_sum],
-    [List.sum_nonneg], [List.single_le_sum] and [List.sum_le_card_nsmul];
+    [List.sum_map_mul_left], [List.sum_replicate] (with
+    [List.map_const']), [List.sum_le_sum], [List.sum_nonneg],
+    [List.single_le_sum] and [List.sum_le_length_nsmul];
     the ring statements are their analogues for negation and difference.
 
     Contents:

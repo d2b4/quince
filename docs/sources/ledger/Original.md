@@ -10,7 +10,7 @@ of the `Hierarchy` classes and, since 2026-10-17, its laws one axiom
 statement lists; `Sum.v` (2026-10-17) is the Stdlib-named facade over
 `Hierarchy/RangeSum`; `Combinatorics/Permutation.v` (2026-10-17) is
 the permutation relation on the kernel's lists, with Rocq Stdlib's
-`Lists.Permutation` as statement list only. `Hierarchy/Power.v`,
+`Sorting.Permutation` as statement list only. `Hierarchy/Power.v`,
 `Combinatorics/Binomial.v` and `Counting.v` (2026-10-17) are powers on
 the hierarchy, the binomial theorem and the bridge from the kernel's
 `fcard` to Quince's sums, with Mathlib's statement shapes; `Reals/Pow.v`

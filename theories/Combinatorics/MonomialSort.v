@@ -1,9 +1,10 @@
 (** Monomials over numbered variables, as syntax: a monomial is a list
     of variable numbers, read as their product. Sorting a monomial puts
     its numbers in increasing order, so two monomials equal up to
-    commutativity sort to the same list; [mono_eqb] decides equality
-    of the sorted lists, and [mono_leb] orders them
-    lexicographically. Nothing here reads a monomial's value:
+    commutativity sort to the same list (by design; not proved
+    here); [mono_eqb] decides equality of the sorted lists, of which
+    only the direction [mono_eqb_eq] is proved, and [mono_leb] orders
+    them lexicographically. Nothing here reads a monomial's value:
     Numbers/Monomial.v gives its product in a commutative ring, on
     which Algebra/CRingNormal.v and Numbers/LinarithPoly.v build their
     normal forms, and Combinatorics/NatNormalize.v sorts by the same

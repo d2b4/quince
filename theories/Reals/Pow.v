@@ -1,11 +1,20 @@
 (** Natural-number powers of a real: [pow] is Hierarchy/Power's [npow]
-    at [R], under the names of Rocq Stdlib's [pow] in Rfunctions.v
-    where one exists, each a projection of the Power lemma at the
-    ordered field of reals; then the laws that need the order and the
+    at [R], each law a projection of the Power lemma at the ordered
+    field of reals; then the laws that need the order and the
     absolute value of the reals: powers of a product, of an absolute
     value, monotonicity in the base and, between [0] and [1], in the
     exponent, and Bernoulli's inequality. No notation: HoTT reserves
     the symbol ^ for path inversion.
+
+    Names: [pow_1], [pow_lt], [pow_le], [pow_incr] (its two
+    hypotheses curried) and [pow_R1_Rle] are Rocq Stdlib
+    Rfunctions.v's lemmas under their names. [pow_0], [pow_plus],
+    [pow_1_l] and [pow_mult_distrib] are Stdlib's [pow_O], [pow_add],
+    [pow1] and [Rpow_mult_distr] under other names; [pow_abs] is
+    Stdlib's [RPow_abs] with its sides swapped; [pow_mult] states
+    [pow x (n * m) = pow (pow x m) n], where Stdlib's [pow_mult]
+    states [x ^ (n1 * n2) = (x ^ n1) ^ n2]. [pow_S] is Stdlib's
+    defining equation; the other names are not Stdlib's.
 
     Contents:
     1. The facade over [npow]

@@ -4,8 +4,9 @@
     variable numbers; normalising sorts each monomial, sorts the terms,
     a negative term before a positive one with the same monomial, and
     cancels each term against an adjacent one with the same monomial
-    and the cterm_opposite sign. Two expressions that are equal as
-    polynomials have the same normal form. [CRingTactic] proves that
+    and the cterm_opposite sign. That two expressions equal as
+    polynomials have the same normal form is the design, not proved
+    here or in [CRingTactic]. [CRingTactic] proves that
     normalising preserves the denotation in a commutative ring and
     builds the [cring_paths] tactic on it.
 

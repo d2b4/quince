@@ -2,8 +2,8 @@
     then [l] is a permutation of [x :: l'] for the list [l'] of the
     other elements, computed by [list_select].
 
-    Original. The statement list is Rocq Stdlib's Lists.Permutation
-    ([Permutation_cons_app] with [in_split]),
+    Original. The statement list is Rocq Stdlib's Sorting.Permutation
+    ([Permutation_cons_app]) with Lists.List's [in_split],
     nothing copied; the proofs compute.
 
     Contents:

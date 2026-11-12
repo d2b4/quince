@@ -1,6 +1,8 @@
 (** Search over a finite type: a decidable predicate on [Fin m] holds
     at some index, found by search, or fails at every index. The
-    search tries the indices in order, so the index found is the least.
+    search tries the indices in order, so the index found is the least;
+    the type of [search_fin] does not record this, and nothing here
+    proves it.
 
     Contents:
     1. Searching [Fin m]

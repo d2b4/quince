@@ -1,8 +1,12 @@
 (** Finite sums and products over a range of naturals: [fold_range op
     unit f n] is [f 0] through [f (n - 1)] folded through a binary
     operation, [sum_range] and [prod_range] its instances at [plus],
-    [zero] and [mult], [one]. The laws are those of Mathlib's
-    [Finset.sum_range_*]: extension, maps preserving the operation,
+    [zero] and [mult], [one]. The laws are Mathlib's Finset big
+    operators read at [Finset.range n]; of them only the recursion,
+    shifting the index and splitting after the first terms are its
+    range lemmas ([Finset.prod_range_succ], [prod_range_succ'],
+    [prod_range_add] and their additive forms), the rest its general
+    Finset laws at a range. They are: extension, maps preserving the operation,
     the unit, shifting the index,
     pointwise operations under a commutative monoid; distributivity,
     splitting after the first terms, sums that stop at a vanishing tail,

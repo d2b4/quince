@@ -6,12 +6,14 @@
     its reversal; a fold by a commutative monoid is invariant under
     permutation, hence so are [list_sum] and [list_prod] of ListSum.
 
-    Original. The statement list is Rocq Stdlib's Lists.Permutation
+    Original. The statement list is Rocq Stdlib's Sorting.Permutation
     (Permutation_refl, Permutation_sym, Permutation_trans,
     Permutation_length, Permutation_in, Permutation_map,
     Permutation_app_head, Permutation_app_tail, Permutation_app,
     Permutation_cons_app, Permutation_app_comm, Permutation_rev),
-    nothing copied; proofs are structural so they compute. The
+    nothing copied; [perm_cons_app] is Permutation_cons_app at the
+    hypothesis [Permutation (l1 ++ l2) (l1 ++ l2)]; proofs are
+    structural so they compute. The
     Hierarchy/List supplies induction, maps, folds and
     membership for the rest of the node; UniMath Combinatorics.Lists
     (vector-encoded) has no permutations.

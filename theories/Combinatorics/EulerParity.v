@@ -11,6 +11,9 @@
     [IsEulerian.connected_of_forall_not_isIsolated]), at the commit
     recorded in docs/sources/ledger/Mathlib.md. Mathlib counts the odd
     vertices as a finite set; here they are summed over [Fin n].
+    Mathlib concludes that [G] is connected when no vertex is isolated;
+    here each vertex with a neighbour is reached from [u], which gives
+    that.
 
     Contents:
     1. Booleans of vertices, and neighbours

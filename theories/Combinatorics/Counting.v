@@ -10,8 +10,9 @@
     Original. Combinatorics/FiniteTypes supplies [Finite], [fcard],
     [finadd] and the closure lemmas (sums, sigmas, decidable
     propositions); the statement shapes are Mathlib's
-    [Fintype.card_sigma] and [Finset.card_eq_sum_ones]; nothing is
-    copied.
+    [Fintype.card_sigma], here with the index type [Fin n], and
+    [Finset.card_filter], the cardinality of a decidable subset as
+    the sum of its indicator; nothing is copied.
 
     Contents:
     1. The cardinality of a sigma over [Fin n]

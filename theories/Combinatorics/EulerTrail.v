@@ -7,9 +7,10 @@
     through [w], the trail from [w] back to it once the edge is
     deleted. Euler's theorem is in [Eulerian].
 
-    Original; the route is Hierholzer's, as in the statement of
-    Mathlib's TODO in [Combinatorics.SimpleGraph.Trails], at the commit
-    recorded in docs/sources/ledger/Mathlib.md.
+    Original; the route is Hierholzer's, toward the converse that
+    Mathlib's [Combinatorics.SimpleGraph.Trails], at the commit recorded
+    in docs/sources/ledger/Mathlib.md, leaves as a TODO naming no route;
+    Mathlib has no statement of these trail lemmas.
 
     Contents:
     1. A trail from [u] to [v]
