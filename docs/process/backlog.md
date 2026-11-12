@@ -441,3 +441,10 @@ maintain status columns. Pitfalls met while proving are in
   (pitfall of this date in `instances-missing.md`). About 1 s a compile; the
   whole of `MDP/` took under an hour. A review that finds this elsewhere can
   size its fix by directory.
+- 2026-11-12: `python3 scripts/verify.py` took about 500 s twice in batches
+  122-123, after each file it builds had already been built one at a time
+  with `dune build theories/Numbers/<File>.vo`; the only other edits were to
+  `Numbers/ConstructiveReals` and `Numbers/BookOrderedField`, which few files
+  load. porting-workflow.md says about 7 s on a built tree. The cause was not
+  looked for: check whether verify's `dune build -j8` rebuilds what the
+  per-file builds made, or whether other compiles on the machine slow it.

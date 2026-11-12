@@ -25,9 +25,7 @@
     (that type is a proposition in a ring that is a set); and the
     conjunction [x ≤ y ∧ 0 ≤ z] is two curried hypotheses. The
     converse, an [IsConstructiveOrderedField] from the Book's list,
-    is not proved: it needs a reciprocal built from (ii) and the
-    strong extensionality of [+] and [*], which the list does not
-    state.
+    is Numbers/BookOrderedFieldConverse.
 
     Contents:
     1. The Book's ordered fields [IsBookOrderedField]
