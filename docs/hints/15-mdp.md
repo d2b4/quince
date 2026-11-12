@@ -1,7 +1,7 @@
 # Hints: 15. Markov decision processes and reinforcement learning
 
 Hints for the absent original nodes of section 15 of the
-[concept map](../concept-map.md); [README.md](README.md) says what a
+[concept map](../concept-map/15-mdp.md); [README.md](README.md) says what a
 hint holds. The statements below typecheck, with their proofs
 `Admitted`, against `05b6a89`.
 

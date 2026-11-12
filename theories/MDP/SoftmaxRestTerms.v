@@ -18,7 +18,14 @@
     Original, following Agarwal, Kakade, Lee and Mahajan, "On the theory
     of policy gradient methods: optimality, approximation, and
     distribution shift", arXiv 1908.00261v5, the proof of theorem 5.1
-    (equations (46) and (47), pages 67 and 68); nothing copied.
+    (equations (46) and (47), pages 67 and 68); nothing copied. The
+    constants and the conclusion differ: (46) bounds the sum over the
+    actions of negative limit advantage, and (47) that over [B̄₀], each
+    by [π(a₊) Δ/16], with [Δ] the least nonzero [|A_∞|] over all states
+    (Lemma C.3, page 61), and steps (a) to (c) then make the sum over
+    [B₀] negative. Here each unmarked term is bounded apart, by
+    [π_k(ap) ε] with [ε] from [A_∞(x, ap)] and [n], and the conclusion
+    is that the unmarked sum is non-negative, not positive.
 
     Contents:
     1. Each unmarked action's term is eventually small

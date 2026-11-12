@@ -1,7 +1,7 @@
 # Hints: 21. Theory of deep networks
 
 Hints for the absent original nodes of section 21 of the
-[concept map](../concept-map.md); [README.md](README.md) says what a
+[concept map](../concept-map/21-deep-networks.md); [README.md](README.md) says what a
 hint holds. The statements below typecheck, with their proofs
 `Admitted`, against `05b6a89`. `theories/DeepLearning/` does not exist
 at that commit, and nothing in `theories/` defines a network, ReLU or

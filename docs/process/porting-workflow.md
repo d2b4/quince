@@ -15,9 +15,9 @@ For one file from an already-selected source.
    the file up; `_CoqProject` lists no files.
 
 3. **Land on the hierarchy.** Before writing a definition, find the
-   node in `docs/concept-map.md` and the existing Quince definition it
-   refines. A new structure is an `IsX` class over an explicit carrier
-   per `docs/standards/hierarchy.md`; a file never names a declaration
+   node in its section file under `docs/concept-map/` and the existing
+   Quince definition it refines. A new structure is an `IsX` class over
+   an explicit carrier per `docs/standards/hierarchy.md`; a file never names a declaration
    from above the kernel line in `docs/standards/kernel.md`.
    To learn what a module or a name offers, use the `rocq-search`
    skill (`.claude/skills/rocq-search/SKILL.md`): `About` prints a

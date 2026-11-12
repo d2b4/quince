@@ -1,7 +1,7 @@
 # Hints: 20. Statistical learning theory
 
 Hints for the absent original nodes of section 20 of the
-[concept map](../concept-map.md); [README.md](README.md) says what a
+[concept map](../concept-map/20-learning.md); [README.md](README.md) says what a
 hint holds. The statements below typecheck, with their proofs
 `Admitted`, against `05b6a89`.
 

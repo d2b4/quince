@@ -5,6 +5,6 @@ sequent calculi, their semantics, and the categorical logic built on
 them.
 
 Its nodes are section 19 of the concept map,
-[docs/concept-map.md](../../docs/concept-map.md). What it may import is
-its row in
+[docs/concept-map/19-logic.md](../../docs/concept-map/19-logic.md).
+What it may import is its row in
 [docs/standards/imports-and-layers.md](../../docs/standards/imports-and-layers.md).

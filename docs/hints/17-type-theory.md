@@ -1,7 +1,7 @@
 # Hints: 17. Rewriting and the metatheory of dependent type theory
 
 Hints for the absent original nodes of section 17 of the
-[concept map](../concept-map.md); [README.md](README.md) says what a
+[concept map](../concept-map/17-type-theory.md); [README.md](README.md) says what a
 hint holds. The statements below typecheck, with their proofs
 `Admitted`, against `05b6a89`. Declarations marked "proposed shape"
 stand for definitions of absent nodes; a batch may change them, and

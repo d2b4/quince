@@ -1,7 +1,7 @@
 # Hints: 19. Categorical logic and proof theory
 
 Hints for the absent original nodes of section 19 of the
-[concept map](../concept-map.md); [README.md](README.md) says what a
+[concept map](../concept-map/19-logic.md); [README.md](README.md) says what a
 hint holds. The statements below typecheck, with their proofs
 `Admitted`, against `05b6a89`. `theories/Logic/` does not exist at that
 commit, so every definition marked "proposed" is a shape for the first

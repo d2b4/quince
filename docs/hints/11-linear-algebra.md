@@ -1,7 +1,7 @@
 # Hints: 11. Linear algebra
 
 Hints for the original nodes of section 11 of the
-[concept map](../concept-map.md); [README.md](README.md) says what a
+[concept map](../concept-map/11-linear-algebra.md); [README.md](README.md) says what a
 hint holds. Every node below has landed: the file stays because the
 headers and ledger rows of `LinearAlgebra/` cite its routes, and
 planning skips it. The statements below typecheck, with their proofs
