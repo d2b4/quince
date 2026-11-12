@@ -12,8 +12,11 @@
     differences and negation have no lemma here: [linarith]
     ([Numbers/Linarith]) proves each where it is used.
 
-    Original; the statement names follow Rocq Stdlib's QArith and
-    RIneq where a name exists there; nothing is copied.
+    Original; some statement names echo Rocq Stdlib's QArith and
+    RIneq ([Qlt_le_trans], [Qle_lt_trans], [Qlt_not_le], [Rlt_le],
+    [Rle_lt_dec]); [Q_mult_le_l] and [Q_mult_le_r] are the compat
+    forms of [Rmult_le_compat_l] and [Qmult_le_compat_r], not Stdlib's
+    iff lemmas [Qmult_le_l] and [Qmult_le_r]; nothing is copied.
 
     Contents:
     1. Mixed transitivity, decision and rewriting

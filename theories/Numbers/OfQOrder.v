@@ -2,12 +2,13 @@
     field is strictly monotone, preserves and reflects both orders, and
     is injective; into [Q] itself it is the identity.
 
-    Original. The statement list is Coq-HoTT Classes.orders.fields and
-    Classes.theory.rationals (the order embedding of the rationals into
-    an ordered field) and Mathlib's [Rat.cast_strictMono],
+    Original. The statement list is Mathlib's [Rat.cast_strictMono],
     [Rat.cast_le], [Rat.cast_lt], [Rat.cast_injective]; strict
     monotonicity is a sign computation on fractions, the rest follows
-    by the trichotomy of [Q].
+    by the trichotomy of [Q]. Coq-HoTT states no order embedding of
+    the rationals: Classes.orders.fields and Classes.theory.rationals
+    have none, and Classes.interfaces.archimedean only names the cast
+    [qinc].
 
     Contents:
     1. Every rational merely is a fraction

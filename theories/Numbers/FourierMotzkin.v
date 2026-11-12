@@ -12,8 +12,9 @@
     field.
 
     Original. The procedure is Fourier-Motzkin elimination; the
-    certificate idea is Rocq Stdlib micromega/Fourier and
-    RingMicromega's [checker] (rocq-stdlib 9.1.0). Only soundness is
+    certificate idea is Rocq Stdlib micromega/RingMicromega's
+    [check_normalised_formulas] with [checker_nf_sound]
+    (rocq-stdlib 9.1.0). Only soundness is
     proved; the procedure is computed in Gallina over [Q].
 
     Contents:

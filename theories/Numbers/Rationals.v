@@ -1,7 +1,7 @@
 (** The rationals as a set quotient: fractions with a positive
     denominator, their equivalence by cross-multiplication, [Q] as the
     kernel's quotient of the fractions by it, and the field operations
-    other than the inverse descended to [Q] by [Quotient_rec]. The ring
+    other than the inverse descended to [Q] by [Quotient_rec2] and [Quotient_rec]. The ring
     laws are RationalsRing.v, the inverse and the decidable field
     RationalsField.v.
 
@@ -13,7 +13,8 @@
     that is nonzero; here the ring is the integers and the denominator
     is positive, so the inverse of a fraction has a positive
     denominator by choosing a sign; the respect proofs are ring
-    identities closed by [int_ring] after one cancellation.
+    identities closed by [int_ring] through [int_eq_of_diff], and
+    transitivity takes one cancellation.
 
     Contents:
     1. Fractions [Frac], a set

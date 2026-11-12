@@ -3,7 +3,8 @@
     [isstrictorderedring_Q] with x < y iff x ≤ y and not y ≤ x as a
     Boolean identity, decidable trichotomy [Q_trichotomy] computed from
     the tests, the ordered field [isorderedfield_Q], and the tight
-    apartness of decidable paths. No axiom: every law is lifted from
+    apartness of decidable paths. No axiom except Funext, for the tight apartness
+    [istightapart_Q]: every law is lifted from
     fractions through RationalsOrder's [Q_lift3].
 
     Original. The statement list is Hierarchy/OrderedRing; the fraction

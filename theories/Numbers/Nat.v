@@ -5,8 +5,10 @@
     and the distance between two numbers.
 
     Re-proved from Coq-HoTT Classes.implementations.peano_naturals
-    (the semiring and order instances, the distance) and
-    Classes.theory.naturals (initiality) onto the Quince tower; the
+    (the semiring and order instances), Classes.theory.naturals
+    (initiality) and Classes.interfaces.naturals with
+    Classes.theory.nat_distance (the distance: [NatDistance],
+    [natdistance_cut_minus]) onto the Quince tower; the
     proofs are the kernel's Spaces.Nat.Core lemmas. Differences:
     initiality is stated for [of_nat] of Hierarchy/OrderedRing, which
     proves it preserves 0, 1, + and *, as uniqueness among such maps,

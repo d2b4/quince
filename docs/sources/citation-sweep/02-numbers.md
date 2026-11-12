@@ -14,8 +14,11 @@ Stdlib 9.1.0's `Reals`. Batch 118 (2026-11-12) swept the 32 files under `theorie
 that cite the HoTT Book's chapter 11: the 22 `Cuts*` files,
 `ApproxIVT`, `ApproxIVTSteps`, `ConstructiveReals`, `OfQConstructive`
 and the six `Premetric*` files, against the library's PDF of the first
-edition, rendered, and Coq-HoTT at `fd312335`. The other unswept files
-under `theories/Numbers/` are next.
+edition, rendered, and Coq-HoTT at `fd312335`. Batch 121 (2026-11-12) swept the other 44 files under
+`theories/Numbers/`, which cite upstream modules and declarations, not
+numbered results, at the ledger's pins: Coq-HoTT at `fd312335`, UniMath
+at `5ed6c6b7`, agda-unimath at `75518656`, Mathlib at `56a00585` and
+Rocq Stdlib 9.1.0. Section 2's files are all swept.
 
 ## Candidates
 
@@ -61,6 +64,50 @@ exercises (batch 118):
   complete archimedean ordered field; section 2, Reals, constructive (a).
 - Exercise 11.12, p. 424: a finite pointwise cover of `(a, b)` has a
   Lebesgue number; section 2, Reals, constructive (d).
+
+Batch 121, from the upstream modules its files cite (Coq-HoTT at
+`fd312335` unless named):
+
+- `binary_naturals`, `binary_preserving` (296), `binnat_toR_unique` (451),
+  `binnat_naturals` (461): `binary` a semiring map, every semiring map
+  from `binnat` the canonical one, `binnat` a model of `Naturals`;
+  Binary naturals.
+- `binary_naturals`, `pred_succ_minus` (671): `Pred (Succ m ∸ n) = m ∸ n`;
+  Binary naturals.
+- `natpair_integers`, `Z_to_ring_unique` (906): every ring map from the
+  integers is the canonical one; Integers.
+- `natpair_integers`, `Zle_cast_embedding` (548), `Z_full_pseudo_srorder`
+  (844): the naturals' order embedding and the full pseudo semiring
+  order of the integers; Integers.
+- `peano_naturals`, `S_strict_embedding` (596), `lt_strong_cotrans`
+  (516), `nat_cut_minus_spec` (703): the successor a strict order
+  embedding, strong cotransitivity of `<`, truncated subtraction's
+  `CutMinusSpec`; Integers.
+- UniMath at `5ed6c6b7`, `Combinatorics/MetricTree.v`, `tree_deceq` (32),
+  `tree_isaset` (39), `tree_induction` (46): a metric tree has decidable
+  equality, is a set, and has induction outward from a point; section 2's
+  `NatTree`.
+- agda-unimath at `75518656`, `set-theory/countable-sets`,
+  `is-countable-ℕ×ℕ` (486), `is-countable-Fin-Set` (501),
+  `is-countable-decidable-subset-is-countable` (516); `CountableNumbers`.
+- `field_of_fractions`, `Frac_inject` (32), `nonzero_num` (134), `lift`
+  and `lift_respects` (206-213): the ring embeds in its fractions, a
+  fraction is nonzero exactly when its numerator is, an injective
+  semiring map carries fractions; Rationals (b).
+- `field_of_fractions`, `mult_num_den` (469), `recip_den_num` (479),
+  `inject_injective` (499): `q = num q / den q`, `/q = den q / num q`,
+  the integers inject; Rationals (b).
+- `Classes.theory.rationals`, `Qmeet_plus_l` (282), `pos_gt_both` (442),
+  `Qpos_neg_le` (554): `meet (a + b) (a + c) = a + meet b c`, a split of
+  a positive rational above two bounds, `-a ≤ a` on `Q+`; Rationals (c).
+- `Classes.theory.rationals`, `pos_recip_through_plus` (177),
+  `Qpos_sum_eq_join_meet` (234), `Qpos_enumerable` (606); Rationals (c).
+- `Analysis/Locator.v`, `equiv_locator_locator'` (162), `locator_left`
+  and `locator_second` (86, 95), `all_reals_locators` (68): locators as
+  Boolean tests, two locators of a rational, every real located under
+  excluded middle; Reals, constructive (e).
+- `Analysis/Locator.v`, `locator_recip` (635), `locator_meet` (715),
+  `locator_join` (725), `locator_minus` (537); Reals, constructive (e).
 
 ## Files
 
@@ -124,3 +171,47 @@ exercises (batch 118):
 | `theories/Numbers/PremetricPairs.v` | wrong result or page | Coq-HoTT at `fd312335`, `Classes/theory/premetric.v`, lines 293-621, 2026-11-12 | `map2` cited in section map2, defined before section closeness; fixed, a rename added |
 | `theories/Numbers/PremetricQ.v` | differs, says so | Coq-HoTT at `fd312335`, `Classes/theory/premetric.v`, line 26 and lines 688-800, 2026-11-12 | `Q_triangular_one` and `Qclose_separating_not_lt` are proof steps here, now said |
 | `theories/Numbers/PremetricQOps.v` | differs, says so | Coq-HoTT at `fd312335`, `Classes/theory/premetric.v`, lines 688-952, `rationals.v` lines 521 and 559-563, 2026-11-12 | upstream's `_l`/`_r` are Quince's `_r`/`_l`, now named |
+| `theories/Numbers/BinNat.v` | differs, says so | Coq-HoTT at `fd312335`, `Classes.implementations.binary_naturals`, sections basics, binary_equiv, semiring_struct, decidable (lines 14-145, 472-537), 2026-11-12 | renames, `nat_of_binnat` as the function and set-ness from decidable paths are named |
+| `theories/Numbers/BinNatOrder.v` | differs, says so | Coq-HoTT at `fd312335`, `binary_naturals`, sections naturals, other_laws, trichotomy (lines 296-348, 539-590), 2026-11-12 | orders as `IsTotalOrder` and `IsStrictOrder` for `FullPseudoSemiRingOrder`, the decidable apartness, named |
+| `theories/Numbers/BinNatSemiRing.v` | differs, says so | Coq-HoTT at `fd312335`, `binary_naturals`, section semiring_laws (lines 147-292), 2026-11-12 | every upstream law has a counterpart; `IsSemiRing` for `IsSemiCRing` named |
+| `theories/Numbers/BinNatSub.v` | overstated, reworded | Coq-HoTT at `fd312335`, `binary_naturals`, section minus (lines 592-749), 2026-11-12 | said the predecessor lemmas serve only `pred_succ_minus`; `pred_double2` serves `binnat_minus_succ`; header now names what is not ported |
+| `theories/Numbers/BinIntIter.v` | differs, says so | Coq-HoTT at `fd312335`, `Spaces/BinInt/Equiv.v`, whole file, 2026-11-12 | mechanical; the renames are named |
+| `theories/Numbers/BinIntLoopExp.v` | differs, says so | Coq-HoTT at `fd312335`, `Spaces/BinInt/LoopExp.v`, lines 1-105, 2026-11-12 | mechanical; the renames are named |
+| `theories/Numbers/BinIntLoopExpAdd.v` | differs, says so | Coq-HoTT at `fd312335`, `Spaces/BinInt/LoopExp.v`, lines 106-198, 2026-11-12 | header right; ledger note 290 gave two Quince names wrong, now corrected |
+| `theories/Numbers/Int.v` | wrong result or page | Coq-HoTT at `fd312335`, `Classes.implementations.natpair_integers` (`Z_ring`, `Z_zero_product`), `Classes.theory.integers` (`int_integral_domain`, line 181), 2026-11-12 | the integral domain is upstream's `Classes.theory.integers`, not `natpair_integers`; header and ledger row now say so, with the proof by signs |
+| `theories/Numbers/IntOrder.v` | overstated, reworded | Coq-HoTT at `fd312335`, `natpair_integers`, lines 494-856 (`Zle`, `Zlt`, `Zapart`, `Z_full_psorder`, `Z_full_pseudo_srorder`, `Zle_cast_embedding`), 2026-11-12 | the apartness and three unstated upstream instances are now named |
+| `theories/Numbers/IntAbs.v` | wrong result or page | Rocq Stdlib 9.1.0, `ZArith/Znat.v` (`Zabs2Nat`), `BinIntDef.v`, `Numbers/Integer/Abstract/ZSgnAbs.v`, 2026-11-12 | cited `Zabs_nat_opp`, which Stdlib 9.1.0 lacks; now `Zabs2Nat.id` and `Z.abs_opp` |
+| `theories/Numbers/IntRing.v` | matches | none | original; cites no work |
+| `theories/Numbers/IntSign.v` | matches | none | original; cites no work |
+| `theories/Numbers/Nat.v` | wrong result or page | Coq-HoTT at `fd312335`, `Classes.implementations.peano_naturals` (712 lines), `Classes.theory.naturals`, `Classes.interfaces.naturals` (`NatDistance`, line 20), `Classes.theory.nat_distance` (`natdistance_cut_minus`, line 39), 2026-11-12 | the distance was cited from `peano_naturals`, which has none; header and ledger row now name its modules |
+| `theories/Numbers/NatTree.v` | differs, says so | UniMath at `5ed6c6b7`, `Combinatorics/MetricTree.v` (`nat_tree`, lines 68-102), `MoreFoundations/Nat.v` (`nat_dist`), 2026-11-12 | the distance and the step are named |
+| `theories/Numbers/CountableNumbers.v` | differs, says so | agda-unimath at `75518656`, `set-theory/countable-sets.lagda.md` (`is-countable-ℤ`, line 490), 2026-11-12 | the surjection route and the rationals as original are named |
+| `theories/Numbers/Rationals.v` | differs, says so | Coq-HoTT at `fd312335`, `Classes.implementations.field_of_fractions`, module Frac (lines 6-191), 2026-11-12 | differences named; the account of the respect proofs (`int_eq_of_diff`) and of `Quotient_rec2` corrected |
+| `theories/Numbers/RationalsRing.v` | matches | Coq-HoTT at `fd312335`, `field_of_fractions` (ring laws, lines 86-160; `F_ring`, line 347), 2026-11-12 | the proof route is named |
+| `theories/Numbers/RationalsField.v` | wrong result or page | Coq-HoTT at `fd312335`, `field_of_fractions`, FracField (lines 395-466), `HIT/quotient.v`, 2026-11-12 | upstream decides paths through `classes_eq_related`, not the kernel's `path_quotient`; header corrected |
+| `theories/Numbers/RationalsOrder.v` | matches | Coq-HoTT at `fd312335`, `natpair_integers` (`Zle`, line 502), 2026-11-12 | a pattern citation only |
+| `theories/Numbers/RationalsOrderedField.v` | overstated, reworded | none, 2026-11-12 | said "no axiom"; `istightapart_Q` takes Funext, now said |
+| `theories/Numbers/RationalsMinMax.v` | overstated, reworded | Rocq Stdlib 9.1.0, `QArith/QArith_base.v` (`Qmult_le_l`, `Qmult_le_r`), `Reals/RIneq.v`, 2026-11-12 | said its names follow Stdlib where one exists; `Q_mult_le_l` and `_r` are not Stdlib's iff lemmas; header names which do |
+| `theories/Numbers/RationalsReduce.v` | matches | none | original; cites no work |
+| `theories/Numbers/RationalsTactic.v` | matches | none | original; cites no work |
+| `theories/Numbers/RationalsArchimedean.v` | matches | none | original; cites no work |
+| `theories/Numbers/RationalsConstructive.v` | overstated, reworded | HoTT Book, first edition, library PDF, Definition 11.2.7, p. 380, rendered; `Hierarchy/ConstructiveOrderedField`, 2026-11-12 | said "in the sense of" chapter 11; the class is not shown to match Definition 11.2.7; remainder is Reals, constructive (a2) |
+| `theories/Numbers/QAbs.v` | differs, says so | Coq-HoTT at `fd312335`, `Classes.theory.rationals`, lines 22-35 and 291-552 (the 17 names), 2026-11-12 | the abstract `Abs` against one definition is named |
+| `theories/Numbers/QPos.v` | overstated, reworded | Coq-HoTT at `fd312335`, `Classes.theory.rationals`, lines 41-275, 2026-11-12 | the ledger row's "`Qpos` through `Qpos_diff_pr`" spanned about 15 lemmas the file lacks; it now lists the ported names |
+| `theories/Numbers/QIntervals.v` | matches | none | original; cites no work |
+| `theories/Numbers/OfInt.v` | matches | Coq-HoTT at `fd312335`, `Classes.interfaces.integers` (lines 7, 15); Mathlib at `56a00585` (`Int.cast_add`, `Int.cast_mul`, `Int.cast_strictMono`), 2026-11-12 | each named statement has a counterpart |
+| `theories/Numbers/OfQ.v` | matches | Coq-HoTT at `fd312335`, `Classes.interfaces.rationals` (lines 11, 25); Mathlib at `56a00585`, `Data/Rat/Cast/CharZero.lean`, `Defs.lean`, 2026-11-12 | each named statement has a counterpart |
+| `theories/Numbers/OfQOrder.v` | wrong result or page | Coq-HoTT at `fd312335`, `Classes.orders.fields`, `Classes.theory.rationals`, `Classes.interfaces.archimedean` (`qinc`, line 17); Mathlib at `56a00585`, `Data/Rat/Cast/Order.lean`, 2026-11-12 | neither cited Coq-HoTT module has an order embedding of `Q`; the statement list is now Mathlib's alone; map row (a) too |
+| `theories/Numbers/LocatorBounds.v` | differs, says so | Coq-HoTT at `fd312335`, `Analysis/Locator.v` (`lower_bound` 246, `upper_bound` 284, `tight_bound` 300, `archimedean_structure` 514), 2026-11-12 | the enumerations and Sperner's lemma upstream against bounded search here are named |
+| `theories/Numbers/LocatorLimit.v` | differs, says so | Coq-HoTT at `fd312335`, `Analysis/Locator.v` (`locator_limit`, line 743), 2026-11-12 | sequences with a modulus upstream against Cauchy approximations named |
+| `theories/Numbers/LocatorScale.v` | overstated, reworded | Coq-HoTT at `fd312335`, `Analysis/Locator.v` (`locator_times`, line 712, aborted), 2026-11-12 | credited upstream's statement, which this file does not prove; now groundwork for `LocatorTimes` |
+| `theories/Numbers/LocatorTimes.v` | matches | Coq-HoTT at `fd312335`, `Analysis/Locator.v` (`locator_times`, lines 712-713, `Abort`), 2026-11-12 | upstream's statement, which upstream leaves open |
+| `theories/Numbers/Linarith.v` | differs, says so | Rocq Stdlib 9.1.0, `micromega/Lra.v`; Mathlib at `56a00585`, `Tactic/Linarith/Frontend.lean`, 2026-11-12 | interface and name only; soundness only, no certificate search, named |
+| `theories/Numbers/LinarithAtoms.v` | matches | none | original; cites no work |
+| `theories/Numbers/LinarithPoly.v` | matches | none | original; cites only this library's files |
+| `theories/Numbers/LinearConstraint.v` | wrong result or page | Rocq Stdlib 9.1.0, `micromega/RingMicromega.v` (`check_normalised_formulas` 604, `checker_nf_sound` 611), `micromega/Fourier.v`, 2026-11-12 | cited `RingMicromega`'s `checker`, which does not exist, and `Fourier`, a five-line alias of `lra`; header, ledger row and map row (c) corrected |
+| `theories/Numbers/LinearForm.v` | differs, says so | Rocq Stdlib 9.1.0, `micromega/EnvRing.v` (`Pol`, line 65), `RingMicromega.v`, 2026-11-12 | linear forms over `Q` against general polynomials, named |
+| `theories/Numbers/LinearTerm.v` | wrong result or page | Rocq Stdlib 9.1.0, `micromega/EnvRing.v` (`PExpr` 24, `Pol` 65, `norm_aux_spec` 1093), 2026-11-12 | called `Pol` coefficient lists; it is sparse Horner form; header corrected |
+| `theories/Numbers/Monomial.v` | matches | none | original; cites no work |
+| `theories/Numbers/FourierMotzkin.v` | wrong result or page | Rocq Stdlib 9.1.0, `micromega/RingMicromega.v`, `micromega/Fourier.v`, 2026-11-12 | the same `checker` and `Fourier` citation as `LinearConstraint`, corrected |
+| `theories/Numbers/DecFieldTactic.v` | matches | none | original; cites no work |

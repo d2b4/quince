@@ -7,10 +7,11 @@
     Re-proved from Coq-HoTT Classes.implementations.field_of_fractions
     (the FracField module: F_dec, Fdec_rec, F_field) onto the Quince
     tower over Numbers/RationalsRing. Differences: upstream decides
-    paths on the quotient by univalence through the kernel's
-    [path_quotient]; here a Boolean test descended by [Quotient_rec]
-    decides them with no axiom, and the equivalence's reflexivity is
-    the only fact about it used. The inverse keeps the denominator
+    paths on the quotient by univalence, through [classes_eq_related]
+    of HoTT.HIT.quotient (FracField's [dec_class]); here a Boolean
+    test descended by [Quotient_rec2] decides them with no axiom, and
+    recovering the equivalence from a path uses only the test's
+    reflexivity. The inverse keeps the denominator
     positive by negating both parts of a fraction with a negative
     numerator.
 

@@ -7,7 +7,10 @@
     (Zle, Zlt and the semiring-order instances) onto the Quince tower
     on the kernel's Spaces.Int. Difference: the order is defined by the
     sign of the difference rather than by a witness in the naturals, so
-    it is decidable by computation.
+    it is decidable by computation. The apartness is that of decidable
+    paths, where upstream's [Zapart] comes from the pairs; upstream's
+    [Z_full_psorder], [Z_full_pseudo_srorder] and [Zle_cast_embedding]
+    are not stated.
 
     Contents:
     1. Non-negative integers; the orders as instances

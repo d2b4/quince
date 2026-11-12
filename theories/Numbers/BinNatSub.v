@@ -6,8 +6,10 @@
     (section minus) onto the Quince tower. Differences: subtraction is
     the function [binnat_sub] with its two laws [binnat_sub_plus] and
     [binnat_sub_le], where upstream gives the [CutMinus] class and
-    [CutMinusSpec]; the predecessor's lemmas upstream uses only for
-    [pred_succ_minus], which nothing needs, are not ported.
+    [CutMinusSpec]; upstream's predecessor lemmas ([pred_succ], [pred_double1],
+    [pred_double2]), [binnat_minus_succ], [pred_succ_minus] and
+    [double_cases] are not ported: [pred_double2] serves only
+    [binnat_minus_succ], and upstream uses none of the others.
 
     Contents:
     1. The function [binnat_sub]

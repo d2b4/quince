@@ -7,8 +7,8 @@
     [(z + a) (w + c) = z w + (c z + (a w + a c))]. Numbers/LocatorTimes
     builds the locator of a product on these.
 
-    Original (Coq-HoTT `Analysis.Locator`, whose `locator_times` is
-    aborted, for the statement only).
+    Original. Groundwork for Numbers/LocatorTimes, whose statement is
+    Coq-HoTT `Analysis.Locator`'s aborted `locator_times`.
 
     Contents:
     1. A ring identity and two product bounds

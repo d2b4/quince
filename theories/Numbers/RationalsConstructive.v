@@ -3,13 +3,16 @@
     their apartness is [x <> y] ([apart_Q]); with the minimum and the
     maximum of [Numbers/RationalsMinMax], which are [dec_min] and
     [dec_max] at [Q], Hierarchy's [isconstructiveorderedfield_decidable]
-    makes them an ordered field in the sense of HoTT Book chapter 11,
-    the instance against which the Cauchy reals of that chapter are
-    built. Its reciprocal [recip_Q] is the total inverse of [Q]. Back
+    makes them an [IsConstructiveOrderedField], Hierarchy's class for
+    the ordered fields of HoTT Book chapter 11 (Definition 11.2.7,
+    p. 380, first edition), which is not shown to agree with that
+    definition's clauses; it is the instance against which the Cauchy
+    reals of that chapter are built. Its reciprocal [recip_Q] is the total inverse of [Q]. Back
     through Hierarchy's [ClassicalOrderedField], with [<] decided by
     computation, the inverse and the trichotomy compute.
 
-    Original. HoTT Book section 11.2 for the statement.
+    Original. HoTT Book section 11.2 (Definition 11.2.7) motivates the
+    statement.
 
     Contents:
     1. The constructive ordered field

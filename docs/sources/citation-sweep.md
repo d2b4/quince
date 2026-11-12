@@ -37,8 +37,9 @@ A row names the source's version and the locator read, and the date.
    file names every other `Hierarchy/` file. Section 2's 19 files
    outside `theories/Numbers/` followed in batch 115 (2026-11-11), and
    its 32 files under `theories/Numbers/` that cite the HoTT Book's
-   chapter 11 in batch 118 (2026-11-12); the other unswept files under
-   `theories/Numbers/` are next.
+   chapter 11 in batch 118 (2026-11-12), and its other 44 files under
+   `theories/Numbers/` in batch 121 (2026-11-12), which finished section
+   2. Section 3 is next.
 
 The back-fill of 2026-11-11 gave the 92 verdicts "differs, says so" and
 "overstated, reworded" recorded before batch 22 their remainders under
@@ -61,10 +62,10 @@ none overstated, but one cited the wrong page and one the wrong section.
 
 | Verdict | Files |
 | --- | --- |
-| matches | 688 |
-| differs, says so | 555 |
-| overstated, reworded | 167 |
-| wrong result or page | 122 |
+| matches | 703 |
+| differs, says so | 569 |
+| overstated, reworded | 174 |
+| wrong result or page | 130 |
 | source unread | 10 |
 
 ## Report (2026-11-11)

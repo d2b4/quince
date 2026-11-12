@@ -4,8 +4,8 @@
     a unit [1] or [- 1] times its absolute value, and integers with the
     same absolute value are equal up to sign.
 
-    Original, with Rocq Stdlib ZArith ([Z.abs_nat], [Zabs2Nat.inj_mul],
-    [Zabs_nat_opp], rocq-stdlib 9.1.0) as the statement list only, on
+    Original, with Rocq Stdlib ZArith ([Z.abs_nat], [Zabs2Nat.inj_mul], [Zabs2Nat.id], and [Z.abs_opp]
+    for [Z.abs], rocq-stdlib 9.1.0) as the statement list only, on
     the kernel's Spaces.Int.
 
     Contents:

@@ -4,11 +4,13 @@
     it is the kernel's [int_of_nat]. The order is IntOrder.v.
 
     Re-proved from Coq-HoTT Classes.implementations.natpair_integers
-    (the ring and integral-domain instances) onto the Quince tower on
+    (the ring [Z_ring] and the zero-product law [Z_zero_product]) and
+    Classes.theory.integers ([int_integral_domain]) onto the Quince tower on
     the kernel's Spaces.Int, whose lemmas are the proofs. Difference:
     upstream constructs the integers as a quotient of pairs of
     naturals; the kernel line makes that a duplicate of the kernel's
-    [Int], so the node lands on the kernel's type.
+    [Int], so the node lands on the kernel's type; the zero-product law
+    is proved by signs, where upstream goes through the absolute value.
 
     Contents:
     1. Instances of the operation classes

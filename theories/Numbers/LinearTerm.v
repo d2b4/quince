@@ -10,7 +10,7 @@
 
     Original. The shape is Rocq Stdlib micromega/RingMicromega and
     EnvRing (rocq-stdlib 9.1.0): a syntax ([PExpr]) normalised to
-    coefficient lists ([Pol]) with a soundness lemma ([norm_aux_spec]);
+    sparse Horner polynomials ([Pol]) with a soundness lemma ([norm_aux_spec]);
     here a product of two variables is not linear, and the forms are
     LinearForm.v's.
 

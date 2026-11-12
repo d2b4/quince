@@ -4,8 +4,9 @@
     which holds when both do; and a Boolean test that a constraint is
     constant and false, which then holds under no environment.
 
-    Original. The certificate idea is Rocq Stdlib micromega/Fourier and
-    RingMicromega's [checker] (rocq-stdlib 9.1.0): a contradiction is a
+    Original. The certificate idea is Rocq Stdlib micromega/RingMicromega's
+    [check_normalised_formulas] and its soundness lemma
+    [checker_nf_sound] (rocq-stdlib 9.1.0): a contradiction is a
     positive combination of hypotheses that is a false constant; here
     the combinations are formed one pair at a time.
 
