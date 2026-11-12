@@ -59,15 +59,6 @@ Proof.
   destruct (Rlt_not_le _ _ hk (transport (fun w => w ≤ 0) (z k (leq_refl _))^ (Rle_refl 0))).
 Qed.
 
-(** Positive factors below [N] give a positive product. *)
-Lemma prod_range_pos_lt (a : nat -> R) (N : nat) (ha : forall i, (i < N)%nat -> 0 < a i)
-  : 0 < prod_range a N.
-Proof.
-  induction N as [| N IH].
-  - exact Rlt_0_1.
-  - exact (Rmult_lt_0_compat _ _ (IH (fun i p => ha i (leq_succ_r p))) (ha N (leq_refl _))).
-Qed.
-
 Section BumpSum.
 
   Context `{ExcludedMiddle} `{PropResizing} `{Univalence} {M : Type} `{IsTopology M}

@@ -42,7 +42,7 @@ From Quince.Algebra Require Import FreeModule.
 From Quince.LinearAlgebra Require Import DotProduct InnerProduct EuclideanNorm.
 From Quince.Topology Require Import InnerNorm.
 From Quince.Analysis Require Import Exp Ln Rpower IteratedLog IteratedLogSeries IteratedLogTerm
-  AbsoluteSeries.
+  AbsoluteSeries InfiniteProduct.
 From Quince.DeepLearning Require Import LogisticSeparable MaxMarginStages StageTildes
   StageBlocks StageChecks StageMargins StageH StageResidual StageQPoint StageQLarge.
 
@@ -70,20 +70,10 @@ Proof. induction m as [|m IH]; [reflexivity | exact IH]. Qed.
 Lemma shift_nu_next (m : nat) (th c : R) : shift_nu m th c (S m) = - c.
 Proof. induction m as [|m IH]; [reflexivity | exact IH]. Qed.
 
-(** [∏_{r<n} e^{g_r} = e^{Σ_{r<n} g_r}]. *)
-Lemma prod_range_exp (g : nat -> R) (n : nat)
-  : prod_range (fun r => exp (g r)) n = exp (sum_range g n).
-Proof.
-  induction n as [|n IH].
-  - exact (exp_0)^.
-  - change (prod_range (fun r => exp (g r)) n * exp (g n) = exp (sum_range g n + g n)).
-    rewrite exp_plus, IH. reflexivity.
-Qed.
-
 (** [∏_{r<n} (ln∘ʳ x)^{-ν_r} = e^{-Σ_{r<n} ν_r ln∘ʳ⁺¹ x}]. *)
 Lemma iter_log_term_exp (nu : nat -> R) (n : nat) (x : R)
   : iter_log_term nu n x = exp (sum_range (fun r => - nu r * iter_ln (S r) x) n).
-Proof. exact (prod_range_exp _ n). Qed.
+Proof. exact (exp_sum_range _ n)^. Qed.
 
 Section Plus.
 

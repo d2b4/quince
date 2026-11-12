@@ -2,7 +2,7 @@
     the first [n] terms of a real sequence (Hierarchy/RangeSum). With
     positive factors it is positive, and with factors in [[0, 1]] it is
     at most 1 and decreasing in [n]. A product splits at any index,
-    grows with its factors, and squares termwise. The exponential of a
+    grows with its factors, and is multiplicative termwise. The exponential of a
     sum is the product of the exponentials, and the logarithm of a
     product of positive factors is the sum of their logarithms. If the
     products of a positive sequence tend to zero, so do the products of
@@ -107,6 +107,15 @@ Proof.
   exact (Rmult_le_pos _ _ (IH (fun k lt => h k (leq_succ_r lt))) (h N (leq_refl _))).
 Qed.
 
+(** Positive factors below [N] give a positive product. *)
+Lemma prod_range_pos_lt (a : nat -> R) (N : nat) (ha : forall i, (i < N)%nat -> 0 < a i)
+  : 0 < prod_range a N.
+Proof.
+  induction N as [| N IH].
+  - exact Rlt_0_1.
+  - exact (Rmult_lt_0_compat _ _ (IH (fun i p => ha i (leq_succ_r p))) (ha N (leq_refl _))).
+Qed.
+
 (** * 2. Splitting *)
 
 (** The first [k + m] terms: the first [m], then [k] more from [m]. *)
@@ -120,12 +129,16 @@ Proof.
     rewrite IH. ring_paths.
 Qed.
 
+(** [Π_{i<n} (a i c i) = Π_{i<n} a i Π_{i<n} c i]. *)
+Lemma prod_range_mult (a c : nat -> R) (n : nat)
+  : prod_range (fun i => a i * c i) n = prod_range a n * prod_range c n.
+Proof.
+  induction n as [|n IH]; [cbn; ring_paths | rewrite !prod_range_S, IH; ring_paths].
+Qed.
+
 Lemma prod_range_sqr (a : nat -> R) (n : nat)
   : prod_range (fun k => a k * a k) n = prod_range a n * prod_range a n.
-Proof.
-  induction n as [| n IH]; [exact (Rmult_1_r _)^ |].
-  rewrite !prod_range_S, IH. ring_paths.
-Qed.
+Proof. exact (prod_range_mult a a n). Qed.
 
 (** If [p n = a p₁ n + b p₂ n] and [p₁], [p₂] agree with [p] elsewhere,
     then [Π_{k<N} p = a Π_{k<N} p₁ + b Π_{k<N} p₂] for [n < N]. *)

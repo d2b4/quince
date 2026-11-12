@@ -100,18 +100,6 @@ reading lists of sections 22–32, with proof ideas, are under
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-S22-6, found by the review of section 22 (2026-11-07): the algebra of
-finite products `prod_range_mult`, `prod_range_all_one`,
-`prod_range_pick`, `prod_range_off`, `prod_range_swap` and
-`sum_range_pick` is section 1 of `Statistics/CramerTilt`, though none is
-about probability, and `Analysis/InfiniteProduct`'s `prod_range_sqr` is
-`prod_range_mult` at `c = a`, proved again. Users: `CramerTilt` and
-`CramerLower`; `prod_range_sqr` in `InfiniteProduct` alone. Fix, one
-batch: move the five product lemmas to `Analysis/InfiniteProduct`
-(211 lines) or a new `Analysis/ProductRange`, `sum_range_pick` beside
-them, derive `prod_range_sqr` from `prod_range_mult`, and import the
-file where they are used; statements unchanged.
-
 S14-8, found by the review of section 14 (2026-11-11): `Optimization/Smooth`'s
 `descent_lemma` takes `ExcludedMiddle` only through `Analysis/FTC`'s
 `increment_le_const` (by the mean value theorem), and `GradientDescent`,

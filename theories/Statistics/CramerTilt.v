@@ -1,6 +1,5 @@
 (** Cramér's theorem on the real line: the tilted second moment. The
-    products and sums over [i < n] whose factors are [1] (or terms [0])
-    off one marked index, the factors [pick] that put [y - b] at a marked
+    factors [pick] that put [y - b] at a marked
     index, and the tilted second moment [V = E[e^{λg}(g - b)²] / M(λ)]
     about [b], integrable when every exponential moment is finite,
     through [t² ≤ 4(eᵗ + e⁻ᵗ)]
@@ -13,8 +12,7 @@
     (pp. 3-4), read and rendered.
 
     Contents:
-    1. Products and sums over [i < n] with one marked index
-    2. The tilted second moment and its integrability
+    1. The tilted second moment and its integrability
 
     Layer: Statistics.
 
@@ -24,7 +22,7 @@ From HoTT Require Import Basics Types ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations RangeSum.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
 From Quince.Numbers Require Import Linarith.
-From Quince.Analysis Require Import Exp ExpBounds InfiniteProduct.
+From Quince.Analysis Require Import Exp ExpBounds InfiniteProduct ProductRange.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel MeasurableReal Integrable.
 From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation MarkovIntegral.
 From Quince.Statistics Require Import CramerUpper.
@@ -34,80 +32,7 @@ Local Open Scope hierarchy_scope.
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 
-(** * 1. Products and sums over [i < n] with one marked index *)
-
-(** [Π_{i<n} (a i c i) = Π_{i<n} a i Π_{i<n} c i]. *)
-Lemma prod_range_mult (a c : nat -> R) (n : nat)
-  : prod_range (fun i => a i * c i) n = prod_range a n * prod_range c n.
-Proof.
-  induction n as [|n IH]; [cbn; ring_paths | rewrite !prod_range_S, IH; ring_paths].
-Qed.
-
-Lemma prod_range_all_one (a : nat -> R) (n : nat) (h1 : forall i, (i < n)%nat -> a i = 1)
-  : prod_range a n = 1.
-Proof.
-  induction n as [|m IH]; [reflexivity |].
-  rewrite prod_range_S, IH, h1; [ring_paths | exact (leq_refl _) |].
-  intros i hi. exact (h1 i (lt_succ_r hi)).
-Qed.
-
-(** A product whose factors are [1] off [j < n] is its [j]-th factor. *)
-Lemma prod_range_pick (y : nat -> R) (j n : nat) (hj : (j < n)%nat)
-  : prod_range (fun i => if dec (i = j) then y i else 1) n = y j.
-Proof.
-  induction n as [|m IH]; [destruct (not_lt_zero_r _ hj) |].
-  rewrite prod_range_S. destruct (leq_succ_dichotomy hj) as [e | l].
-  - pose proof (path_nat_succ _ _ e) as e'. destruct e'.
-    rewrite prod_range_all_one.
-    + destruct (dec (j = j)) as [_ | ne]; [ring_paths | destruct (ne idpath)].
-    + intros i hi. destruct (dec (i = j)) as [p | _]; [| reflexivity].
-      destruct p. destruct (lt_irrefl _ hi).
-  - rewrite (IH l). destruct (dec (m = j)) as [p | _]; [| ring_paths].
-    destruct p. destruct (lt_irrefl _ l).
-Qed.
-
-Lemma prod_range_off (u v : R) (j n : nat) (hj : (n <= j)%nat)
-  : prod_range (fun i => if dec (i = j) then u else v) n = prod_range (fun _ => v) n.
-Proof.
-  apply fold_range_ext. intros i hi. destruct (dec (i = j)) as [p | _]; [| reflexivity].
-  destruct p. destruct (lt_irrefl _ (leq_trans hi hj)).
-Qed.
-
-(** Trading the [j]-th factor [u] of a product of [v]s for a [v]. *)
-Lemma prod_range_swap (u v : R) (j n : nat) (hj : (j < n)%nat)
-  : prod_range (fun i => if dec (i = j) then u else v) n * v = u * prod_range (fun _ => v) n.
-Proof.
-  induction n as [|m IH]; [destruct (not_lt_zero_r _ hj) |].
-  rewrite !prod_range_S. destruct (leq_succ_dichotomy hj) as [e | l].
-  - pose proof (path_nat_succ _ _ e) as e'. destruct e'.
-    rewrite (prod_range_off u v j j (leq_refl _)).
-    destruct (dec (j = j)) as [_ | ne]; [ring_paths | destruct (ne idpath)].
-  - destruct (dec (m = j)) as [p | _].
-    + destruct p. destruct (lt_irrefl _ l).
-    + transitivity ((prod_range (fun i => if dec (i = j) then u else v) m * v) * v);
-        [ring_paths |].
-      rewrite (IH l). ring_paths.
-Qed.
-
-Lemma sum_range_pick (u : R) (j n : nat) (hj : (j < n)%nat)
-  : sum_range (fun k => if dec (k = j) then u else 0) n = u.
-Proof.
-  induction n as [|m IH]; [destruct (not_lt_zero_r _ hj) |].
-  change (sum_range (fun k => if dec (k = j) then u else 0) m
-          + (if dec (m = j) then u else 0) = u).
-  destruct (leq_succ_dichotomy hj) as [e | l].
-  - pose proof (path_nat_succ _ _ e) as e'. destruct e'.
-    assert (z : sum_range (fun k => if dec (k = j) then u else 0) j = 0).
-    { transitivity (sum_range (fun _ => 0) j).
-      - apply fold_range_ext. intros i hi. destruct (dec (i = j)) as [p | _]; [| reflexivity].
-        destruct p. destruct (lt_irrefl _ hi).
-      - rewrite sum_range_const. ring_paths. }
-    rewrite z. destruct (dec (j = j)) as [_ | ne]; [ring_paths | destruct (ne idpath)].
-  - rewrite (IH l). destruct (dec (m = j)) as [p | _]; [| ring_paths].
-    destruct p. destruct (lt_irrefl _ l).
-Qed.
-
-(** * 2. The tilted second moment and its integrability *)
+(** * 1. The tilted second moment and its integrability *)
 
 (** [y - b] at the indices [j] and [k], [1] elsewhere: the factors whose
     product over [i < n] is [(y_j - b)(y_k - b)]. *)

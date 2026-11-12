@@ -256,7 +256,7 @@ exp(-ν ln x)`; then `IteratedLogTerm.iter_log_series` with `m₀ = m`,
 `iter_log_term (plus_nu m i) (S m + 1)`, where `shift_nu m θ c` is
 `(1, …, 1, θ, -c, -c, …)` by recursion on `m` (no decidable `<`), and
 `iter_log_term_exp` rewrites the product as `exp` of a sum
-(`prod_range_exp`). The sum then uses `IteratedLogTerm.iter_log_term_le`
+(`InfiniteProduct.exp_sum_range`). The sum then uses `IteratedLogTerm.iter_log_term_le`
 and `iter_ln_series_le` directly, not `iter_log_series`, so the bound
 is an explicit term and needs no `iter_exp` threshold. `S m + 1` is not
 convertible to `S (S m)`: rewrite `nat_add_comm (S m) 1` first, and
