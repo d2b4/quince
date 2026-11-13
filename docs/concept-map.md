@@ -99,3 +99,59 @@ reading lists of sections 22–32, with proof ideas, are under
 ## Known defects, in the order the process takes them
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
+
+S6-33, found by the review of section 6 (2026-11-13): two lemmas about
+one group's sum of squared errors are each proved twice.
+`StatsBook/FstatRsqInv`'s `const_fit_min` (`tss y <= sse c y`, where
+`tss y` is `sse (mean y) y`) is `MeanMinimizesSse`'s
+`mean_minimizes_sse`, and its `const_fit_unique`
+(`sse c y = tss y -> c = mean y`) is `Anova1OlsUnique`'s `sse_eq_mean`,
+added by batch 201; all four rest on `StatsLibList`'s `sse_decomp_mean`.
+Stating each once gains one lemma that a later least-squares file
+finds by `Search`. Built on: `FstatRsqInv`'s `const_rss_tss` and
+`rsq_fstat_data`; `Anova1OlsUnique`'s `anova1_ols_rss_eq` and
+`anova1_ols_unique`. Fix, one batch: move `sse_eq_mean` into
+`MeanMinimizesSse` beside `mean_minimizes_sse`, and have `FstatRsqInv`
+and `Anova1OlsUnique` use the two; drop `const_fit_min` and
+`const_fit_unique` (or keep them as one-line restatements through
+`tss`); no other statement changes.
+
+S6-34, found by the review of section 6 (2026-11-13): the sample mean
+of a sequence `x 0, ..., x (n - 1)` is defined twice in `StatsBook/`.
+`StatsLibRange`'s `range_mean f n` (equal to `sum_range f n / INR n` by
+`range_mean_sum`) and `range_sse c f n` (`range_sse_sum`) are
+`CorrSampZ`'s `smean x n := sum_range x n / INR n` and its `dev_ss x n`,
+the sum of squares about `smean x n`, defined a second time with the
+same lemmas (`sqrt_dev_ss` beside `range_sse_decomp_mean`'s family).
+One definition gains the range lemmas for `CorrSampZ`'s `svar_unb`, `ssd`
+and `zscore`, and one name for D/mean-samp over sequences. Built on:
+`CorrSampZ`'s `corr_samp_z`, and `WaldMomeEst`, which imports it. Fix,
+one batch: define `smean` as `range_mean` and `dev_ss` as
+`range_sse (smean x n) x n` (or replace them), import `StatsLibRange` in
+`CorrSampZ`, and keep every statement of `CorrSampZ` and `WaldMomeEst`.
+
+S6-35, found by the review of section 6 (2026-11-13): five of section
+6's six files added since the last review import modules they compile
+without (each removed alone from a scratch copy compiled against the
+built tree): `StatsBook/CorrSampZ` HoTT's `Types`; `FstatRsqInv` and
+`LogregProb` `Types` and `Hierarchy.Operations`; `Anova1OlsUnique`
+`Types`, `Operations`, `Combinatorics.ListSum` and `Reals.Inequalities`;
+`Anova1FolsRepara` `Types`, `Spaces.Nat.Core`, `Hierarchy.ListTheory`,
+`Operations`, `Reals.Order` and `StatsBook.Anova1Ols`. The two Anova
+files, from batch 201, copied a neighbour's list against
+`docs/standards/imports-and-layers.md`. Removing them gains smaller
+rebuilds. Built on: `WaldMomeEst` imports `CorrSampZ`; nothing imports
+the rest. Fix, one batch: remove each, compiling after each removal,
+since two may be needed together; then build the library.
+
+S6-36, found by the review of section 6 (2026-11-13): the backlog line
+of 2026-11-05 on section 22's Bayesian inference (c), Doob's theorem,
+asks for two rows, "an infinite product of probability measures and the
+Lévy upward theorem (`E(g | F_n) → E(g | F_∞)`)", as section 6 or 13
+rows; no map file holds either, so (c) and (d) wait on rows that do not
+exist. Adding them gains a gap the selection rules can take. Built on:
+section 22's Bayesian inference (c) and (d). Fix, one batch: add the two
+absent rows to section 6 after Martingales, with their sources (Durrett,
+*Probability: Theory and Examples*, 5th edition, is named in the backlog
+for this material), point Bayesian inference (c) at them, and drop the
+backlog line.

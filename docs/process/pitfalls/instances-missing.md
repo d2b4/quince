@@ -3,17 +3,11 @@
 Part of the [pitfalls](../pitfalls.md), whose index says how an entry
 is written and when to add one.
 
-- 2026-11-07: `modulehom_plus (A t) (hA t)` fails, "has type IsModuleHom (A t) while it
+- `modulehom_plus (A t) (hA t)` fails, "has type IsModuleHom (A t) while it
   is expected to have type V": the `IsModuleHom` argument of `modulehom_plus`,
   `modulehom_scalar`, `isgrouphom_modulehom` and `grouphom_inv` is implicit. For a
   section hypothesis `hA : forall t, IsModuleHom (A t)`, `pose proof (hA t)` first, then
-  `rewrite (modulehom_plus (A t))` and `grouphom_inv (A t) z`
-  (`Differential/VariationalEquation`).
-- 2026-11-07: `IsNormed (fvec n) (inner_norm dot)` not found, reported as missing
-  `Plus R`, `IsRing R`, `IsAbsValue Rabs` and the rest, even with `Topology/Hilbert` and
-  `LinearAlgebra/EuclideanNorm` imported, while `isnormed_inner dot` typechecks. Declare
-  `#[local] Instance isnormed_V : IsNormed V nV := isnormed_inner dot.` in the section
-  (`Differential/PicardMap`).
+  `rewrite (modulehom_plus (A t))` and `grouphom_inv (A t) z` (2026-11-07).
 - "Could not find an instance", "Cannot infer the implicit parameter", a leftover
   `IsHProp` goal or "2 goals are focused", when the instance's file is not imported.
   Coq-HoTT sets `Loose Hint Behavior "Strict"`: an instance or `::` field is used only
@@ -38,26 +32,30 @@ is written and when to add one.
   `refine (issmoothon_fsum U oU _ _)`, "2 goals are focused", needs `Hierarchy.Monoid`
   and `Combinatorics` `FiniteType`, `FiniteTypes`, `FiniteClosure`. `Reals/Axioms` and
   `Numbers/RationalsOrderedField` export `R`'s and `Q`'s (2026-11-06).
-- "Could not find an instance" for one declared local or as a `Definition`, the import
-  being there: add `#[local] Existing Instance`, or pass it by name. `npow_mult_distrib`
-  at `C`, `IsCommutativeMonoid mult 1`: `CRoot.C_mult_commonoid`, local to `CRoot` and
-  `ComplexExp`. `sum_range_add` at `C`, no `IsSemiRing C`: `CPolySum.C_sum_shift` takes
-  off the first term without it. `fold_range_add` over a product of reals, `Monoid.IsMonoid
-  mult 1`: pass `(IsMonoid0 := R_mult_monoid)`. `IsSigmaAlgebra R`, after a lemma over the
-  reals was generalised to `` `{IsSigmaAlgebra Z} ``: beside `#[local] Existing Instance
-  measurable_R` a caller also needs `issigmaalgebra_R`. `sum_range_zeros` and the lemmas
-  beside it over `IsOrderedField F`, a shelved `IsSemiRing F` goal or "Expected a single
-  focused goal": `issemiring_isring` is a `Definition`, so add it as a local instance.
-  `/ 1 = 1` is `DecField.decfield_inv_one`; `Rinv_1` does not exist (2026-11-06).
-- "no type class instance found" or "Could not find an instance" with the instance in
-  context or known, or `rewrite` saying "2 goals are focused": pass it by name.
-  `HasTrChoice 0 nat` from `exact (independent_group_map ...)`: `refine` with `_` and
-  close that goal with `exact HasTrChoice0`. `const_approximation` at `Cut`, no
-  `IsPreMetric Cut`: `@const_approximation Cut _ ispremetric_cr a`. A section's
-  `` `{!IsLp rho 2 g} `` with `rho` a local notation for `measure_plus mu nu`: bind it by
-  name and pass `(IsLp1 := lg)` or `(IsIntegrable0 := i)`. `rewrite inner_norm_zero` on
-  `inner_norm (V := fvec d) dot`, with `isinnerproduct_dot` local: `rewrite
-  (inner_norm_zero dot)` (2026-11-04).
+- "Could not find an instance" or "no type class instance found", or `rewrite` saying
+  "2 goals are focused", the import being there and the instance in context, known, or
+  declared local or as a `Definition`: add `#[local] Existing Instance`, or pass it by
+  name. `IsNormed (fvec n) (inner_norm dot)` not found, reported as missing `Plus R`,
+  `IsRing R`, `IsAbsValue Rabs` and the rest, even with `Topology/Hilbert` and
+  `LinearAlgebra/EuclideanNorm` imported, while `isnormed_inner dot` typechecks: declare
+  `#[local] Instance isnormed_V : IsNormed V nV := isnormed_inner dot.` in the section.
+  `npow_mult_distrib` at `C`, `IsCommutativeMonoid mult 1`: `CRoot.C_mult_commonoid`,
+  local to `CRoot` and `ComplexExp`. `sum_range_add` at `C`, no `IsSemiRing C`:
+  `CPolySum.C_sum_shift` takes off the first term without it. `fold_range_add` over a
+  product of reals, `Monoid.IsMonoid mult 1`: pass `(IsMonoid0 := R_mult_monoid)`.
+  `IsSigmaAlgebra R`, after a lemma over the reals was generalised to
+  `` `{IsSigmaAlgebra Z} ``: beside `#[local] Existing Instance measurable_R` a caller
+  also needs `issigmaalgebra_R`. `sum_range_zeros` and the lemmas beside it over
+  `IsOrderedField F`, a shelved `IsSemiRing F` goal or "Expected a single focused goal":
+  `issemiring_isring` is a `Definition`, so add it as a local instance. `/ 1 = 1` is
+  `DecField.decfield_inv_one`; `Rinv_1` does not exist. `HasTrChoice 0 nat` from `exact
+  (independent_group_map ...)`: `refine` with `_` and close that goal with `exact
+  HasTrChoice0`. `const_approximation` at `Cut`, no `IsPreMetric Cut`:
+  `@const_approximation Cut _ ispremetric_cr a`. A section's `` `{!IsLp rho 2 g} `` with
+  `rho` a local notation for `measure_plus mu nu`: bind it by name and pass `(IsLp1 :=
+  lg)` or `(IsIntegrable0 := i)`. `rewrite inner_norm_zero` on `inner_norm (V := fvec
+  d) dot`, with `isinnerproduct_dot` local: `rewrite (inner_norm_zero dot)`
+  (2026-11-07).
 - `exact _`, or a class field with its structure left to search, silently taking the
   first instance found: a section's hypothesis, or anything matching an unknown argument.
   An instance with no premises, or premises of its own class, matches every such goal.
@@ -74,11 +72,16 @@ is written and when to add one.
   _ _ (_ + _))`: the goal's `+` on `V` is the section's and the lemma's the
   family's at `i`. Write `pose proof (@multilinear_plus R k (fun _ => V) _ _
   R _ _ a _ v i y z)` and rewrite with it (2026-11-05).
+- "Could not find an instance for `IsMonoid plus (scalar t h)`" (or `(- (L h * t))`) from
+  `rewrite monoid_unit_r` or `rewrite (monoid_unit_r y)` in a normed space `E`: the pattern
+  `_ + ?unit` unifies with the first sum it meets, in `R` or in `E`, fixing the unit to that
+  sum's right side before search runs. Rewrite with a named path instead, `assert (y0 : y + 0 =
+  y) by exact (monoid_unit_r y)` (2026-11-07).
 - `refine (rank_sum_le _ (fun j u v => kronecker k (b j) i * …) _)`, then
   `cring_paths` failing about unequal lists: `kronecker`'s `Zero` and `One`
   stay evars. `pose` the matrix first, with `kronecker (R := R)`
   (2026-11-04).
-- A `Plus Qpos` instance made `+` between `Q` terms elaborate at `Qpos`:
+- `+` between `Q` terms elaborating at `Qpos`, after a `Plus Qpos` instance:
   `Qpos` has no operation instances, and its sum is `qpos_plus`
   (2026-10-22).
 - `` `{Recip A} `` adding two hidden arguments: a class binder whose class
@@ -99,8 +102,8 @@ is written and when to add one.
 - `filter_meet _ _` or `filter_imply` with a hypothesis of type
   `filter_image f F P`, a long `Unable to unify`: the image filter is taken
   as the class's `F`. Write `@filter_meet _ F _ P Q a b` (2026-10-24).
-- `IsContinuous g` has no `IsHProp` by itself, so `Trunc_rec` cannot reach
-  it and `strip_truncations` says "Failed to progress". In a metric space,
+- `strip_truncations` saying "Failed to progress", or `Trunc_rec` not reaching
+  `IsContinuous g`: it has no `IsHProp` by itself. In a metric space,
   `rewrite (open_metric_at d U); exact _` proves `IsHProp (is_open U)`, then
   `unfold IsContinuous; exact _`; `ContinuousMap.ishprop_iscontinuous` needs
   `IsTopology` instances (2026-11-01).
@@ -113,25 +116,24 @@ is written and when to add one.
   satisfy constraint" on `subgroup_mul` or `fst (abgroup_op P a a0).1`, or a
   state out of memory: state an instance proved by `constructor; intros x y;
   reflexivity`, or `apply path_sigma_hprop`, and name it (2026-10-22).
-
-- "Could not find an instance for `IsMonoid plus (scalar t h)`" (or `(- (L h * t))`) from
-  `rewrite monoid_unit_r` or `rewrite (monoid_unit_r y)` in a normed space `E`: the pattern
-  `_ + ?unit` unifies with the first sum it meets, in `R` or in `E`, fixing the unit to that
-  sum's right side before search runs. Rewrite with a named path instead, `assert (y0 : y + 0 =
-  y) by exact (monoid_unit_r y)`, as `Differential/Gateaux` does (2026-11-07).
-- 2026-11-12: removing an import a file compiles without can still change what its
-  statements say: with `Hierarchy/OrderedRing` gone, `fsum` in `score_grad_factor`
-  (`MDP/SoftmaxPartial`) found the group through `R_ring` instead of the
-  `ordered_ring_ring` chain, and with `Probability/FiniteSpace` gone others lost
-  `R_plus_commonoid`. Both are convertible, but `rewrite` and `generalize` above match
-  syntactically, so `MDP/SoftmaxDomination` broke two levels up. The `.glob` file does not
-  record instances that search found, so an unchanged `.glob` proves nothing here. Compare
+- `rewrite` or `generalize` breaking in a file two levels up after removing an import a
+  file compiles without: the removal can still change what its statements say. With
+  `Hierarchy/OrderedRing` gone, `fsum` in `score_grad_factor` (`MDP/SoftmaxPartial`)
+  found the group through `R_ring` instead of the `ordered_ring_ring` chain, and with
+  `Probability/FiniteSpace` gone others lost `R_plus_commonoid`. Both are convertible,
+  but `rewrite` and `generalize` match syntactically. The `.glob` file does not record
+  instances that search found, so an unchanged `.glob` proves nothing here. Compare
   instead the output of `Set Printing All. Print All.`, plus `Print` of each transparent
   definition, appended to copies of the file before and after, each compiled against a
-  tree whose dependencies already carry their own change (S15-16, batch 120).
-- 2026-11-12: "Could not find an instance for DecidablePaths (X + Unit)" with
+  tree whose dependencies already carry their own change (2026-11-12).
+- "Could not find an instance for DecidablePaths (X + Unit)" with
   `DecidablePaths X` in context, for `X : Type`: the kernel's `decidablepaths_sum` is
   stated at `Type0`, so search finds nothing for a sum over a type in a higher universe,
   and `maybe X` (a `Definition` of `X + Unit`) hides the sum anyway. Prove a local
   `DecidablePaths (maybe X)` by cases on both sides, ending in `Defined` if an example
-  computes through it (`Combinatorics/CountableEmbed`, batch 149).
+  computes through it (2026-11-12).
+- `Ring.intdom_zero_product_l` at `R`, "Cannot infer the implicit parameter ... whose type
+  is \"Ring.IsIntegralDomain R\" (no type class instance found)": the reals have no
+  integral-domain instance. From `n * q = 0` and `0 < n`, multiply by `/ n` with
+  `Rinv_l_left _ (Rlt_neq _ hn)` and close with `ring_paths`; for `d * d = 0` use
+  `OrderedSquares.square_zero` (2026-11-13).
