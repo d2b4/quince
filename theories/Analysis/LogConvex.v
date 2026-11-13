@@ -14,9 +14,9 @@
     convex set for the product and the limit, and any set for the
     shift and the scaling. Theorem 1.10 asks [c ≠ 0], which
     [log_convex_scale] does not need. Artin's weakly log-convex
-    functions (convex at midpoints only) are not covered, nor his
-    variant of the limit with convergent logarithms in place of a
-    positive limit.
+    functions (convex at midpoints only), and his variant of the limit
+    with convergent logarithms in place of a positive limit, are in
+    LogConvexWeak.
 
     Contents:
     1. The definition

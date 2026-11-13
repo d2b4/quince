@@ -15,7 +15,8 @@
     Artin asks [φ] positive and continuous in the interior of the
     interval and the integral to exist; here [φ] is positive on the
     interval with its finite endpoints other than [0], so the integral
-    is improper only at [0] and at infinity, continuity is replaced by
+    is improper only at [0] and at infinity (LogConvexImproper has the
+    other finite improper ends), continuity is replaced by
     the existence of the integrals, and the integral's positivity is a
     hypothesis, which Artin leaves
     implicit in the logarithm. His proof is a limit of Riemann sums of
