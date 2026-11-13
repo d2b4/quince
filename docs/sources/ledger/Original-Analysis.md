@@ -149,8 +149,11 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Analysis/BetaRecurrence.v` | original over `Analysis/BetaReal`, `ImproperPower` and `ImproperShift`, under `ExcludedMiddle` [75] |
 | `theories/Analysis/BetaGamma.v` | original over `Analysis/BetaRecurrence`, `GammaConvex`, `BohrMollerup` and `GammaHalf`, under `ExcludedMiddle` [76] |
 | `theories/Analysis/GammaDuplication.v` | original over `Analysis/BohrMollerup`, `GammaConvex`, `LogConvexUnique` and `GammaHalf`, under `ExcludedMiddle` [128] |
-| `theories/Analysis/GaussFormula.v` | original over `Analysis/BohrMollerup`, `LogConvexUnique` and `GammaReal`, under `ExcludedMiddle` [129] |
-| `theories/Analysis/GammaNegative.v` | original over `Analysis/GaussFormula`, `BohrMollerup` and `NatRound`, under `ExcludedMiddle` [129] |
+| `theories/Analysis/RisingProduct.v` | original; the rising product and the regular points, moved from `GaussFormula` and `GammaNegative` (2026-11-12) [129] |
+| `theories/Analysis/GammaChordBounds.v` | original over `Analysis/RisingProduct`, `BohrMollerup`, `LogConvexUnique` and `GammaReal`, under `ExcludedMiddle`; (2.3) for `Γ` and the bounds of `GaussFormula`'s proof, moved from it (2026-11-12) [129] |
+| `theories/Analysis/GaussFormula.v` | original over `Analysis/GammaChordBounds`, under `ExcludedMiddle` [129] |
+| `theories/Analysis/GammaNegative.v` | original over `Analysis/RisingProduct`, `GammaChordBounds`, `BohrMollerup` and `NatRound`, under `ExcludedMiddle` [129] |
+| `theories/Analysis/GaussFormulaAll.v` | original over `Analysis/GaussFormula` and `GammaNegative`, under `ExcludedMiddle`; moved from `GammaNegative` (2026-11-12) [129] |
 | `theories/Analysis/SubstitutionOn.v` | original over `Analysis/IntegrationRules`, `Primitive`, `FTC` and `Reals/MinMax.clamp`, under `ExcludedMiddle`; `continuity_pt_clamped` moved here from `Differential/FundamentalLemma`, and `Measure/LebesgueContinuous` now uses it [130] |
 | `theories/Analysis/BetaHalfLine.v` | original over `Analysis/BetaReal`, `SubstitutionOn`, `Reciprocal` and `IntegralLinear`, under `ExcludedMiddle` [130] |
 | `theories/Analysis/ConvexSet.v` | original over section 2's axiomatic reals and `Reals/Sum` [62] |

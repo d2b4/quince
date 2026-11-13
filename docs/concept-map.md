@@ -100,27 +100,8 @@ reading lists of sections 22–32, with proof ideas, are under
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-S5-26, found by the review of section 5 (2026-11-12): two files over the
-250-line guideline, each splitting by subject. `Analysis/GaussFormula`
-(330 lines): section 1, the rising product `rising` with `rising_pos` and
-`rising_shift` (also used by `GammaNegative`), and section 2, the bounds
-of `Γ (x + n + 1)` from log-convexity, are separate from sections 3 and
-4, Gauss's sequence and its limit. `Analysis/GammaNegative` (263 lines):
-section 4, Gauss's formula at every regular point (`gauss_seq_pred` to
-`gauss_formula_all`), is separate from the extension of `Γ` in sections
-1 to 3.
-Gains: files under the guideline, and `rising` importable without
-Gauss's formula.
-What builds on it: `GammaNegative` imports `GaussFormula`; nothing
-imports `GammaNegative`. Fix, one batch: move `rising` and its two lemmas
-to a new `Analysis/RisingProduct` (with `recurrence_rising` and
-`rising_neq` from `GammaNegative` if they fit there), and section 4 of
-`GammaNegative` to a new `Analysis/GaussFormulaAll`, with headers, ledger
-rows in `Original-Analysis.md` and the map row The Gamma function (c3)
-updated.
-
-S5-27, found by the review of section 5 (2026-11-12): 20 of the 33 files
-added under `Analysis/` since the last review (`c58b4ec0`) import 36
+S5-27, found by the review of section 5 (2026-11-12): 19 of the 33 files
+added under `Analysis/` since the last review (`c58b4ec0`) import 35
 Quince modules they compile without. The candidates were the imports a
 file's `.glob` never references, less tactic and instance modules
 (`Ring`, `Linarith`, `Operations`, `Orders`, `Order`); each file compiled
@@ -129,8 +110,7 @@ with its whole list removed, in a scratch copy against the built tree:
 Derivatives ChainRule IntegralRel ParamDerivative JointContinuity
 OpenSubsets PartialIncrement Module; `CylinderPartial`: IntegralLinear;
 `GammaComplex`: TrigDerivative; `GammaComplexRecurrence`: Continuity
-TrigBounds; `GammaDuplication`: Exp GammaRecurrence; `GammaNegative`:
-TaylorPoly; `Gronwall`: ExpDerivative;
+TrigBounds; `GammaDuplication`: Exp GammaRecurrence; `Gronwall`: ExpDerivative;
 `IncrementBound`, `RealPoly`, `SmoothStep`: FunctionLimits each;
 `IntegralPositive`: List Field Abs; `IteratedLogError`: Ln;
 `IteratedLogRecipStep`: IteratedLogStep; `LogConvexImproper`: Exp Ln
@@ -141,5 +121,5 @@ ModuleHom Inequalities. Gains: shorter rebuilds, and imports that say
 what a file uses ([imports-and-layers.md](standards/imports-and-layers.md)).
 What builds on it: a file further up that relied on one of these loads
 fails once it is removed; the fix finds it in the full build. Fix, one
-batch: remove the 36 imports, build, and add each to any file further up
+batch: remove the 35 imports, build, and add each to any file further up
 that then fails.

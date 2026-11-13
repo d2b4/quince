@@ -1,17 +1,17 @@
 (** Gauss's formula for [Γ] on [(0, ∞)]:
-    [Γ x = lim nˣ n! / (x (x + 1) ⋯ (x + n))]. [rising x n] is the
-    product [x (x + 1) ⋯ (x + n - 1)], so [Γ (x + n) = rising x n · Γ x]
-    (Artin's (2.3)), and [gauss_seq x n] is the term under the limit.
-    For [0 < x ≤ 1] and [n ≥ 1], log-convexity of [Γ] on the chords
-    through [n + 1] gives [nˣ n! ≤ Γ (x + n + 1) ≤ (n + 1)ˣ n!], so
+    [Γ x = lim nˣ n! / (x (x + 1) ⋯ (x + n))]. [gauss_seq x n] is the
+    term under the limit, with [Analysis/RisingProduct]'s [rising] for
+    the denominator. For [0 < x ≤ 1] and [n ≥ 1], the bounds of
+    [Analysis/GammaChordBounds], from log-convexity of [Γ] on the chords
+    through [n + 1], give [nˣ n! ≤ Γ (x + n + 1) ≤ (n + 1)ˣ n!], so
     [Γ x · n / (n + 1) ≤ gauss_seq x n ≤ Γ x] and the limit follows;
     [gauss_seq (x + 1) n = x · gauss_seq x n · n / (x + n + 1)] carries
     it to every [x > 0] ([gauss_formula]).
 
     Original. The statement is E. Artin, The Gamma Function (transl.
     M. Butler, 1964), eq. (2.7), p. 15, here on [(0, ∞)]
-    ([Analysis/GammaNegative] gives it on the negative non-integers);
-    (2.3) is on p. 12. The proof is Artin's (pp. 14–15): the
+    ([Analysis/GaussFormulaAll] gives it on the negative non-integers).
+    The proof is Artin's (pp. 14–15): the
     difference quotients of [log Γ] about [n + 1] bound
     [Γ (x + n + 1)], whence [Γ x · n / (n + 1) ≤ gauss_seq x n ≤ Γ x]
     for [0 < x ≤ 1], and the recurrence of [gauss_seq] reaches every
@@ -19,10 +19,8 @@
     [n / (x + n)] in place of [n / (n + 1)].
 
     Contents:
-    1. The rising product
-    2. Two bounds from log-convexity
-    3. Gauss's sequence between them
-    4. Gauss's formula
+    1. Gauss's sequence between the bounds
+    2. Gauss's formula
 
     Layer: Analysis.
 
@@ -32,38 +30,10 @@ From HoTT Require Import Basics Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Notations.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Archimedean.
 From Quince.Analysis Require Import Exp Ln Rpower TaylorPoly GammaReal LogConvexUnique
-  ConvexFunction BohrMollerup Sequences LimitAlgebra LimitOrder.
+  ConvexFunction BohrMollerup RisingProduct GammaChordBounds Sequences LimitAlgebra LimitOrder.
 From Quince.Numbers Require Import Linarith.
 
 Local Open Scope hierarchy_scope.
-
-(** * 1. The rising product *)
-
-(** [rising x n = x (x + 1) ⋯ (x + n - 1)]. *)
-Fixpoint rising (x : R) (n : nat) : R :=
-  match n with
-  | O => 1
-  | S k => rising x k * (x + INR k)
-  end.
-
-(** [1 · 2 = 2]. *)
-Example rising_example : rising 1 2 = 1 + 1.
-Proof. cbn. ring_paths. Qed.
-
-Lemma rising_pos (x : R) (hx : 0 < x) (n : nat) : 0 < rising x n.
-Proof.
-  induction n as [| k IH]; cbn [rising].
-  - exact Rlt_0_1.
-  - apply Rmult_lt_0_compat; [exact IH |]. pose proof (INR_nonneg k). linarith.
-Qed.
-
-Lemma rising_shift (x : R) (n : nat) : rising x (S n) = x * rising (x + 1) n.
-Proof.
-  induction n as [| k IH].
-  - cbn. ring_paths.
-  - change (rising x (S k) * (x + INR (S k)) = x * (rising (x + 1) k * (x + 1 + INR k))).
-    rewrite IH. cbn [INR]. ring_paths.
-Qed.
 
 (** The term of Gauss's limit, [nˣ n! / (x (x + 1) ⋯ (x + n))]. *)
 Definition gauss_seq (x : R) (n : nat) : R := Rpower (INR n) x * Rfact n / rising x (S n).
@@ -95,83 +65,7 @@ Section Gauss.
 
   Context `{ExcludedMiddle}.
 
-  (** Artin's (2.3): [Γ (x + n) = x (x + 1) ⋯ (x + n - 1) Γ x]. *)
-  Lemma gamma_ext_rising (x : R) (hx : 0 < x) (n : nat)
-    : gamma_ext (x + INR n) = rising x n * gamma_ext x.
-  Proof.
-    induction n as [| k IH].
-    - cbn [rising INR]. rewrite Rplus_0_r. ring_paths.
-    - assert (e : x + INR (S k) = (x + INR k) + 1) by (cbn [INR]; ring_paths).
-      pose proof (INR_nonneg k).
-      rewrite e, (gamma_ext_succ (x + INR k) ltac:(linarith)), IH. cbn [rising]. ring_paths.
-  Qed.
-
-  Lemma gamma_ext_nat_succ (n : nat) : gamma_ext (INR n + 1) = Rfact n.
-  Proof.
-    pose proof (INR_nonneg n) as h.
-    assert (hs : 0 < INR n + 1) by linarith.
-    exact (gamma_ext_eq _ hs @ gamma_nat_succ n hs).
-  Qed.
-
-  (** * 2. Two bounds from log-convexity *)
-
-  Let lg := fun y => ln (gamma_ext y).
-
-  Let conv : IsConvexOn (fun x => Build_HProp (0 < x)) lg
-    := ln_log_convex gamma_ext gamma_ext_pos gamma_ext_log_convex.
-
-  Let rec : forall x : R, 0 < x -> lg (x + 1) = ln x + lg x
-    := ln_recurrence gamma_ext gamma_ext_pos gamma_ext_succ.
-
-  (** The chord on [[N, N + 1 + x]] lies above [N + 1]. *)
-  Lemma gamma_ext_lower (N x : R) (hN : 0 < N) (hx : 0 < x)
-    : Rpower N x * gamma_ext (N + 1) ≤ gamma_ext (N + 1 + x).
-  Proof.
-    assert (hx1 : 0 < 1 + x) by linarith.
-    assert (hb : 0 < N + 1 + x) by linarith.
-    assert (ha : 0 < N + 1) by linarith.
-    apply ln_le_inv;
-      [exact (Rmult_lt_0_compat _ _ (Rpower_pos _ _) (gamma_ext_pos _ ha))
-      | exact (gamma_ext_pos _ hb) |].
-    rewrite (ln_mult _ _ (Rpower_pos _ _) (gamma_ext_pos _ ha)), ln_Rpower.
-    set (y := / (1 + x)).
-    assert (ey : (1 + x) * y = 1) by (unfold y; field_paths; exact (Rlt_Req_neq' _ hx1)).
-    assert (hy : 0 < y) by exact (Rinv_pos _ hx1).
-    assert (hl0 : 0 ≤ x * y) by exact (Rmult_le_pos x y (Rlt_le_incl _ _ hx) (Rlt_le_incl _ _ hy)).
-    assert (hl1 : x * y ≤ 1)
-      by (assert (e : x * y = 1 - y) by (rewrite <- ey; ring_paths); linarith).
-    pose proof (conv N (N + 1 + x) (x * y) hN hb hl0 hl1) as c.
-    assert (e1 : x * y * N + (1 - x * y) * (N + 1 + x) = N + 1)
-      by (assert (e : x * y * N + (1 - x * y) * (N + 1 + x)
-                       = N + 1 + x - (1 + x) * y * x) by ring_paths;
-          rewrite e, ey; ring_paths).
-    cbn in c. rewrite e1 in c. change (lg (N + 1) ≤ x * y * lg N + (1 - x * y) * lg (N + 1 + x)) in c.
-    rewrite (rec N hN) in c.
-    pose proof (Rmult_le_compat_l (1 + x) _ _ ltac:(linarith) c) as c'.
-    assert (e2 : (1 + x) * (x * y * lg N + (1 - x * y) * lg (N + 1 + x))
-                 = x * lg N + lg (N + 1 + x))
-      by (assert (e : (1 + x) * (x * y * lg N + (1 - x * y) * lg (N + 1 + x))
-                      = ((1 + x) * y) * (x * lg N - x * lg (N + 1 + x)) + (1 + x) * lg (N + 1 + x))
-            by ring_paths;
-          rewrite e, ey; ring_paths).
-    rewrite e2 in c'.
-    assert (e3 : (1 + x) * (ln N + lg N) = ln N + lg N + x * ln N + x * lg N) by ring_paths.
-    rewrite e3 in c'. pose proof (rec N hN) as r. unfold lg in c', r. rewrite r. linarith.
-  Qed.
-
-  (** The chord on [[N, N + 1]] lies above [N + x]. *)
-  Lemma gamma_ext_upper (N x : R) (hN : 0 < N) (hx : 0 < x) (hx1 : x ≤ 1)
-    : gamma_ext (N + x) ≤ Rpower N x * gamma_ext N.
-  Proof.
-    assert (ha : 0 < N + x) by linarith.
-    apply ln_le_inv;
-      [exact (gamma_ext_pos _ ha)
-      | exact (Rmult_lt_0_compat _ _ (Rpower_pos _ _) (gamma_ext_pos _ hN)) |].
-    rewrite (ln_mult _ _ (Rpower_pos _ _) (gamma_ext_pos _ hN)), ln_Rpower.
-    pose proof (log_convex_upper lg conv rec N x hN hx hx1) as u. unfold lg in u. linarith.
-  Qed.
-
-  (** * 3. Gauss's sequence between them *)
+  (** * 1. Gauss's sequence between the bounds *)
 
   Lemma gauss_seq_gamma (x : R) (hx : 0 < x) (k : nat)
     : gauss_seq x (S k)
@@ -242,7 +136,7 @@ Section Gauss.
     rewrite e1, e3 in m1. rewrite e2 in m2. exact (Rle_trans _ _ _ m1 m2).
   Qed.
 
-  (** * 4. Gauss's formula *)
+  (** * 2. Gauss's formula *)
 
   Lemma gauss_formula_unit (x : R) (hx : 0 < x) (hx1 : x ≤ 1)
     : Un_cv (gauss_seq x) (gamma_ext x).
