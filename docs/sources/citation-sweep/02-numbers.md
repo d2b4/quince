@@ -18,7 +18,8 @@ edition, rendered, and Coq-HoTT at `fd312335`. Batch 121 (2026-11-12) swept the 
 `theories/Numbers/`, which cite upstream modules and declarations, not
 numbered results, at the ledger's pins: Coq-HoTT at `fd312335`, UniMath
 at `5ed6c6b7`, agda-unimath at `75518656`, Mathlib at `56a00585` and
-Rocq Stdlib 9.1.0. Section 2's files are all swept.
+Rocq Stdlib 9.1.0. Section 2's files are all swept. Batch 191
+(2026-11-13) swept the four that landed after it, citing the HoTT Book.
 
 ## Candidates
 
@@ -108,6 +109,10 @@ Batch 121, from the upstream modules its files cite (Coq-HoTT at
   excluded middle; Reals, constructive (e).
 - `Analysis/Locator.v`, `locator_recip` (635), `locator_meet` (715),
   `locator_join` (725), `locator_minus` (537); Reals, constructive (e).
+
+The HoTT Book, first edition, p. 424, read for `ApproxIVTUnit` (batch 191):
+
+- Exercise 11.12, p. 424: a finite pointwise cover of `(a, b)` by rational intervals `(qᵢ, rᵢ)` has a Lebesgue number `ε : Q₊`; section 2, Reals, constructive.
 
 ## Files
 
@@ -215,3 +220,7 @@ Batch 121, from the upstream modules its files cite (Coq-HoTT at
 | `theories/Numbers/Monomial.v` | matches | none | original; cites no work |
 | `theories/Numbers/FourierMotzkin.v` | wrong result or page | Rocq Stdlib 9.1.0, `micromega/RingMicromega.v`, `micromega/Fourier.v`, 2026-11-12 | the same `checker` and `Fourier` citation as `LinearConstraint`, corrected |
 | `theories/Numbers/DecFieldTactic.v` | matches | none | original; cites no work |
+| `theories/Numbers/ApproxIVTUnit.v` | differs, says so | HoTT Book, first edition (current online build), library PDF, Exercise 11.13, p. 424, rendered 2026-11-13 | the Book's statement for `f` on `[0, 1]`, over any Archimedean constructive ordered field and at the Dedekind cuts, as named (§11.5 lets `R` be either reals); the modulus of uniform continuity is merely given, where Definition 11.5.5 gives a `Σ`, a weaker hypothesis; no remainder |
+| `theories/Numbers/BookOrderedField.v` | matches | the same, Definition 11.2.7 and Remark 11.2.5, p. 380, rendered 2026-11-13 | the clauses (i)-(vi) one field each, with the three readings the header names; the instance from `IsConstructiveOrderedField` is the file's own, as it says |
+| `theories/Numbers/BookOrderedFieldConverse.v` | matches | the same | the converse is the file's own, as it says; Remark 11.2.5 holds "in any ring", as cited |
+| `theories/Numbers/CutsBookOrderedField.v` | matches | HoTT Book, first edition (current online build), library PDF, Theorem 11.2.8 and the definition of archimedean before it, p. 381, text, 2026-11-13 | the Book's statement, which it does not prove, at the Dedekind cuts under `Univalence`, as the header says |

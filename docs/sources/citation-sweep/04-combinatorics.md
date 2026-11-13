@@ -62,6 +62,11 @@ Coq-HoTT at `fd312335`, `Spaces.Finite.Finite`, read for section 9 (batch 142):
 
 - Coq-HoTT `Spaces.Finite.Finite`, line 208, `finite_choice`: every finite type has choice for families of mere inhabitants; section 4, Finite types, cardinality, counting.
 
+agda-unimath at `75518656`, `foundation/cantors-theorem` and `set-theory/countable-sets`, read for `CantorStable` and `CountableEmbed` (batch 191):
+
+- `theorem-decidable-Cantor` (cantors-theorem, line 98 on): no map from `X` onto its decidable subtypes, nor a double-negation dense one; section 4, Cardinality (a2).
+- countable-sets, line 305 on: a set that a countable set surjects onto is countable; section 4, Cardinality (b2).
+
 ## Files
 
 | File | Verdict | Read | Note |
@@ -134,3 +139,13 @@ Coq-HoTT at `fd312335`, `Spaces.Finite.Finite`, read for section 9 (batch 142):
 | `theories/Hierarchy/RangeSum.v` | wrong result or page | Mathlib at `56a0058`, `Algebra/BigOperators/`, the `prod_range_*` and `sum_range_*` lemmas, 2026-11-12 | called its laws Mathlib's `Finset.sum_range_*`; only the recursion, the shift and the split are range lemmas (`prod_range_succ`, `prod_range_succ'`, `prod_range_add`), the rest general Finset laws; header and ledger reworded |
 | `theories/Reals/Pow.v` | overstated, reworded | Rocq Stdlib 9.1.0, `Reals/Rfunctions.v` (lines 70-483), 2026-11-12 | said the lemmas carry Stdlib's names where one exists; `pow_0`, `pow_plus`, `pow_1_l`, `pow_mult_distrib`, `pow_abs` are Stdlib's `pow_O`, `pow_add`, `pow1`, `Rpow_mult_distr`, `RPow_abs` (the last with sides swapped), and `pow_mult` swaps the iterated exponents; header and ledger list each |
 | `theories/Reals/Sum.v` | matches | Rocq Stdlib 9.1.0, `Reals/PartSum.v` (lines 110-365), 2026-11-12 | `sum_f_R0 f N` is `sum_range f (S N)` |
+| `theories/Algebra/CRingNormalComplete.v` | matches | none | original; cites no numbered result |
+| `theories/Algebra/CRingPolyMul.v` | matches | none | original; cites no numbered result |
+| `theories/Algebra/CRingTermOrder.v` | matches | none | original; cites no numbered result |
+| `theories/Algebra/CRingZperm.v` | matches | none | original; cites no numbered result |
+| `theories/Combinatorics/MonomialOrder.v` | matches | none | original; cites no numbered result |
+| `theories/Combinatorics/NatNormalComplete.v` | matches | none | original; cites no numbered result |
+| `theories/Combinatorics/CantorStable.v` | matches | agda-unimath at `75518656`, `foundation/cantors-theorem.lagda.md`, "Alternative statements", its second and third subsections (lines 131-199), 2026-11-13 | the six cited names, upstream's statements, a subtype a map to the propositions of the kind |
+| `theories/Combinatorics/CountableEmbed.v` | differs, says so | agda-unimath at `75518656`, `set-theory/countable-sets.lagda.md`, lines 115-303 and 593-599, 2026-11-13 | `is-countable'` and its two directions, and `exists-emb-ℕ-countable-discrete-Set`, for any type where upstream has sets, as named |
+| `theories/Combinatorics/FiniteSelfMap.v` | differs, says so | Mathlib at `56a0058`, `Data/Fintype/Card.lean`, lines 320-350, 2026-11-13 | the five cited theorems, with Mathlib's surjective and bijective conclusions read as an equivalence, as named |
+| `theories/Combinatorics/SchroederBernsteinWLPO.v` | matches | agda-unimath at `75518656`, `foundation/cantor-schroder-bernstein-decidable-embeddings.lagda.md`, lines 290-318, 2026-11-13 | `schroeder_bernstein_wlpo` is `Cantor-Schröder-Bernstein-WLPO`, a decidable embedding being an embedding with decidable fibers; the lemmas' differences are named |

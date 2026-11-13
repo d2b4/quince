@@ -175,7 +175,27 @@ A row names the source's version and the locator read, and the date.
    re-proofs of Coq-HoTT with upstream's statements; `PointedSusp` now
    gives the HoTT Book's pages for Lemma 6.5.4 and Theorem 8.6.4;
    `SequentialColimit` names that Lemma 3.3 of Sojakova, van Doorn and
-   Rijke concludes a path where it gives a homotopy.
+   Rijke concludes a path where it gives a homotopy. Batch 191
+   (2026-11-13) swept 39 files: the 22 that sections 2 to 5's map files
+   name and that landed after those sections were swept,
+   `Differential/HalfAtlasExtDeriv`, split from `HalfFormDeriv` in batch
+   189, and 16 more that a map row names by a bare file name, after a
+   name with its directory, or that no row names (`Analysis/ExpBounds`,
+   `IntegralReflect`, `PSeries`, `ProductRange`), in sections 2, 3, 5 and
+   24. Twenty-four match, fifteen differ and say so, none overstated.
+   `BetaHalfLine` and `BetaWallis` leave the complex case of Note B.10's
+   integrals, now in section 5's absent row The Gamma function (d3);
+   `GammaDuplication` leaves the complex case of Note B.9, now the absent
+   row (c2c). Bare names were missed before: 71 files still have no
+   verdict, 55 in section 32 (`Combinatorics/FiniteClosure`,
+   `FiniteInjSurj`, `FiniteSigma`, `FiniteSubset`,
+   `Hierarchy/BAutCenter`, `PointedForallFunctor`, `SyntheticHomotopy/Equalizer`,
+   which section 7's map also names, and 48 more under
+   `SyntheticHomotopy/`), 14 in section 31, `PiSpheres` among them,
+   which section 32's map also names, and section 12's `Topology/Urysohn` and `UrysohnStages`. They
+   are the next sweep batches'. To list them, take every tracked
+   `theories/*.v` but `Smoke.v` whose path appears in no file under
+   [citation-sweep/](citation-sweep/).
 
 The back-fill of 2026-11-11 gave the 92 verdicts "differs, says so" and
 "overstated, reworded" recorded before batch 22 their remainders under
@@ -200,8 +220,8 @@ row: all three overstated, citing a Banach algebra's results for operators.
 
 | Verdict | Files |
 | --- | --- |
-| matches | 1254 |
-| differs, says so | 847 |
+| matches | 1278 |
+| differs, says so | 862 |
 | overstated, reworded | 402 |
 | wrong result or page | 247 |
 | source unread | 137 |
@@ -343,10 +363,10 @@ proposes map rows.
 | Section | Files | Candidates | File |
 | --- | --- | --- | --- |
 | 1. Hierarchy | 23 | 1 | [01-hierarchy.md](citation-sweep/01-hierarchy.md) |
-| 2. Numbers | 102 | 25 | [02-numbers.md](citation-sweep/02-numbers.md) |
-| 3. Order theory and domains | 72 | 13 | [03-order-theory.md](citation-sweep/03-order-theory.md) |
-| 4. Combinatorics | 68 | 26 | [04-combinatorics.md](citation-sweep/04-combinatorics.md) |
-| 5. Analysis | 123 | 22 | [05-analysis.md](citation-sweep/05-analysis.md) |
+| 2. Numbers | 106 | 26 | [02-numbers.md](citation-sweep/02-numbers.md) |
+| 3. Order theory and domains | 74 | 14 | [03-order-theory.md](citation-sweep/03-order-theory.md) |
+| 4. Combinatorics | 78 | 28 | [04-combinatorics.md](citation-sweep/04-combinatorics.md) |
+| 5. Analysis | 144 | 25 | [05-analysis.md](citation-sweep/05-analysis.md) |
 | 6. Probability and statistics | 89 | 21 | [06-probability.md](citation-sweep/06-probability.md) |
 | 7. Category theory | 47 | 12 | [07-category-theory.md](citation-sweep/07-category-theory.md) |
 | 8. Experiments | 1 | 0 | [08-experiments.md](citation-sweep/08-experiments.md) |
@@ -365,7 +385,7 @@ proposes map rows.
 | 21. Theory of deep networks | 80 | 17 | [21-deep-networks.md](citation-sweep/21-deep-networks.md) |
 | 22. Mathematical statistics | 101 | 40 | [22-statistics.md](citation-sweep/22-statistics.md) |
 | 23. Differential calculus in normed spaces | 50 | 0 | [23-differential-calculus.md](citation-sweep/23-differential-calculus.md) |
-| 24. Calculus on manifolds | 152 | 0 | [24-manifolds.md](citation-sweep/24-manifolds.md) |
+| 24. Calculus on manifolds | 154 | 0 | [24-manifolds.md](citation-sweep/24-manifolds.md) |
 | 25. Complex analysis | 61 | 21 | [25-complex-analysis.md](citation-sweep/25-complex-analysis.md) |
 | 26. Fourier and harmonic analysis | 49 | 12 | [26-fourier.md](citation-sweep/26-fourier.md) |
 | 27. Functional analysis and operator theory | 9 | 7 | [27-functional-analysis.md](citation-sweep/27-functional-analysis.md) |

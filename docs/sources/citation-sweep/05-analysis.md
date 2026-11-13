@@ -76,6 +76,12 @@ Lebl, *Basic Analysis II*, version 6.3, p. 148, rendered (batch 176, 2026-11-13)
   `fₙ : [a, b] → C` is Riemann integrable, and its integral is the limit of
   theirs; section 5, Integration (c).
 
+Flajolet and Sedgewick, p. 747, and Artin, pp. 5 and 7, rendered (batch 191):
+
+- Flajolet and Sedgewick, p. 747, Note B.9: the expansion of `Γ (s + 1/2)` at `s = 0` to order `s²`, with `γ` and `log 2`; section 5, The Gamma function (c2b).
+- Artin, p. 5, (1.8): a weakly convex `f` has `f ((x₁ + ⋯ + xₙ) / n) ≤ (f x₁ + ⋯ + f xₙ) / n`; section 5, The Gamma function (c1c).
+- Artin, p. 7: the arithmetic-geometric mean inequality from (1.8) at `−log`; section 5, The Gamma function (c1c).
+
 ## Files
 
 | File | Verdict | Read | Note |
@@ -203,3 +209,24 @@ Lebl, *Basic Analysis II*, version 6.3, p. 148, rendered (batch 176, 2026-11-13)
 | `theories/Analysis/Taylor.v` | source unread | none | cites Spivak, *Calculus*, the chapter on Taylor polynomials, no edition or page; the book is closed and not in the library. A backlog line of 2026-11-12 asks for it |
 | `theories/Analysis/TaylorPoly.v` | source unread | none | cites Spivak, *Calculus*, the chapter on Taylor polynomials, no edition or page; the book is closed and not in the library. A backlog line of 2026-11-12 asks for it |
 | `theories/Reals/Parts.v` | source unread | none | cites Folland, *Real Analysis*, section 2.1, no edition or page; the book is closed and not in the library. A backlog line of 2026-11-12 asks for it |
+| `theories/Analysis/BetaHalfLine.v` | differs, says so | Flajolet and Sedgewick, *Analytic Combinatorics* (book-site PDF, 2008/10/3), Note B.10, p. 747, rendered 2026-11-13 | the second integral for real `p, q > 0`, where the note has complex `p, q` with positive real parts, as named; the integral is stated as its two pieces; remainder in row The Gamma function (d3) |
+| `theories/Analysis/BetaWallis.v` | differs, says so | the same | the Wallis integral for real `p, q > 0`, as named, stated as its two pieces at `π/4`; remainder in row (d3) |
+| `theories/Analysis/GammaDuplication.v` | differs, says so | the same, Note B.9, p. 747 | the formula for real `s > 0`, where the note gives no domain beside the complex `Γ`, as named; remainder row The Gamma function (c2c) |
+| `theories/Analysis/LnRatioBounds.v` | matches | the same, p. 747 | cites no numbered result; p. 747 states the Stirling bound with `0 < θ < 1` the step serves, as the header says |
+| `theories/Analysis/LogConvexWeak.v` | differs, says so | Artin, *The Gamma Function* (transl. Butler, 1964), library scan, pp. 5 and 7, rendered 2026-11-13 | weak convexity is (1.7), p. 5; Theorem 1.6 and the remark after it, p. 7, for weakly log-convex functions, on any convex set where Artin has an interval, as named |
+| `theories/Analysis/RisingProduct.v` | matches | the same, (2.3) and (2.4), p. 12, rendered 2026-11-13 | the product of (2.3) and (2.4); `recurrence_rising` is (2.3) for any `f` with the recurrence |
+| `theories/Complex/CExpAdd.v` | differs, says so | Beck, Marchesi, Pixton and Sabalka, *A First Course in Complex Analysis*, edition 1.6 (August 2025), authors' PDF, Definition 3.4.1, p. 47, Proposition 3.4.2, p. 48, Proposition 1.3.3, p. 10, text, 2026-11-13 | Definition 3.4.1 a theorem about the series, (b) as `exp z exp (-z) = 1`, and 1.3.3 (i), as named; Proposition 3.4.2's (c)-(f) are not cited and are candidates already |
+| `theories/Complex/CPowerSeriesCentre.v` | differs, says so | the same, Definition 7.4.1 and Theorem 7.4.3, p. 111, rendered 2026-11-13 | (a)-(c) at any centre and `R = ∞`, with the radius under excluded middle and a bounded radius without it, as named; no remainder |
+| `theories/Analysis/ExpBounds.v` | matches | none | original; cites no work |
+| `theories/Analysis/ProductRange.v` | matches | none | original; cites no work |
+| `theories/Analysis/IntegralReflect.v` | matches | none | original; cites no work |
+| `theories/Analysis/PSeries.v` | matches | none | original; cites no work |
+| `theories/Analysis/ImproperLimit.v` | matches | none | original; cites no work |
+| `theories/Analysis/ImproperRight.v` | matches | none | original; cites no work |
+| `theories/Analysis/SubstitutionOn.v` | matches | none | original; cites no work |
+| `theories/Analysis/GammaChordBounds.v` | differs, says so | Artin, *The Gamma Function* (transl. Butler, 1964), library scan, (2.3), p. 12, and the proof of Theorem 2.1, p. 14, rendered 2026-11-13 | the proof's bounds on `Γ (x + n)`, taken about `N + 1` where Artin takes them about `n`, as named |
+| `theories/Analysis/GammaNegative.v` | matches | the same, (2.4), p. 12, and Theorem 2.1, p. 14, rendered 2026-11-13 | (2.4) as `gamma_all_eq`; Theorem 2.1 on all of `Γ`'s domain, conditions (1)-(3) as Artin's |
+| `theories/Analysis/GaussFormula.v` | differs, says so | the same, (2.7) and its proof, pp. 14-15, rendered 2026-11-13 | (2.7) on `(0, ∞)`, the rest in `GaussFormulaAll`; the quotients about `n + 1`, as named |
+| `theories/Analysis/GaussFormulaAll.v` | matches | the same, p. 15 | (2.7) wherever `Γ` is defined, by Artin's argument on that page |
+| `theories/Analysis/LogConvexImproper.v` | differs, says so | Artin, *The Gamma Function* (transl. Butler, 1964), library scan, Theorem 1.9, p. 10, rendered 2026-11-13 | the integral's positivity a hypothesis and continuity replaced by the integrals' existence, as named, like `LogConvexIntegral`; the rest of Theorem 1.9 is row The Gamma function (c1c) |
+| `theories/Analysis/StirlingError.v` | matches | Flajolet and Sedgewick, *Analytic Combinatorics* (book-site PDF, 2008/10/3), p. 747, rendered 2026-11-13 | the quotation is the page's; proved for every `s > 0`, which contains the cited `s ≥ 1` |

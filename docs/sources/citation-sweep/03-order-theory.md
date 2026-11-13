@@ -17,6 +17,8 @@ sections 10.2 and 10.3; de Jong's thesis, arXiv 2301.12405v8, sections
 4.7 and 4.10; Forster, Kirst and Wehr, arXiv 2006.04399v2, section 4.
 Barendregt's The Lambda Calculus, credited in `LeastFixpointMap` for
 upstream's construction, was not read. Section 3's files are all swept.
+Batch 191 (2026-11-13) swept `WTypeWellFounded` and `WellFoundedMinimal`, which landed
+after it.
 
 ## Candidates
 
@@ -41,6 +43,10 @@ The HoTT Book, first edition, section 10.3 (batch 124):
 - Theorem 10.3.14 and Corollary 10.3.15, pp. 359-360: simulations form a standard notion of structure over sets, so a category that is a poset; section 3, the same row.
 - The remark after Lemma 10.3.16, p. 360: `A ≤ B` and `B ≤ A` give `A = B`, so `≤` on `Ord` is antisymmetric; section 3, The ordinal of ordinals.
 - The remark after Corollary 10.3.13, p. 359: by univalence every simulation is the inclusion of an initial segment of its codomain; section 3, The ordinal of ordinals.
+
+The HoTT Book, first edition, p. 357, read for `WTypeWellFounded` (batch 191):
+
+- Lemma 10.3.7, p. 357: for a set `B`, `g : P(B) → B` and a well-founded `<` on `A`, some `f : A → B` has `f a = g {f a' | a' < a}`; section 3, Well-founded relations.
 
 ## Files
 
@@ -118,3 +124,5 @@ The HoTT Book, first edition, section 10.3 (batch 124):
 | `theories/OrderTheory/CantorVariants.v` | matches | Coq-HoTT at `fd312335`, `Sets/GCHtoAC.v` (lines 108-190), 2026-11-12 | |
 | `theories/OrderTheory/CardinalEquivalences.v` | matches | Coq-HoTT at `fd312335`, `Sets/GCHtoAC.v` (lines 13-107), 2026-11-12 | |
 | `theories/Hierarchy/CompleteLattice.v` | overstated, reworded | UniMath at `5ed6c6b7`, `OrderTheory/Lattice/CompleteHeyting.v`, sections 1-7 (756 lines), 2026-11-12 | called the derived infimum a difference, but upstream's `complete_heyting_algebra_glb` is the same; said top and bottom are derived upstream, where they are a bounded lattice's data; header and ledger row now say so, and that the exponential, `complete_lattice_from_glb`, bases and complete Boolean algebras (sections 5 to 7) are not ported |
+| `theories/OrderTheory/WTypeWellFounded.v` | differs, says so | HoTT Book, first edition (current online build), library PDF, Example 10.3.6, p. 357, rendered 2026-11-13 | the Book's relation and proof, for any `A` and `B a` where the Book has sets, as named; no remainder |
+| `theories/OrderTheory/WellFoundedMinimal.v` | differs, says so | HoTT Book, first edition (current online build), library PDF, Lemma 10.3.8, its proof and the remark before it, p. 358, text, 2026-11-13 | for any type where the Book has a set, "nonempty" as `~ (forall a, ~ P a)` and mere inhabitation both, as named; the direction from well-foundedness by induction, as named |

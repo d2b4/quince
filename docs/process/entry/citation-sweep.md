@@ -15,7 +15,11 @@ candidates. The steps common to every batch are in the
 3. The index [citation-sweep.md](../../sources/citation-sweep.md): the
    verdicts, the order, the counts. Then the section's file under
    [citation-sweep/](../../sources/citation-sweep/), its verdicts and
-   candidates so far.
+   candidates so far. A file is unswept when its path is in no file
+   under citation-sweep/. Map rows often give a bare file name after
+   one with its directory, so match names that way too, or list the
+   unswept files from `git ls-files` instead of from the map (batch 191
+   found 71 files that earlier batches had missed this way).
 4. The section's map file under [concept-map/](../../concept-map.md),
    for the rows behind the files and where a remainder row goes; the
    preamble of [concept-map.md](../../concept-map.md) for what a row
