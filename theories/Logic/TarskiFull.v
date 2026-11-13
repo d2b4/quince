@@ -16,7 +16,11 @@
     for first-order logic analysed in constructive type theory
     (extended version)", arXiv 2006.04399v2, section 3.2, Lemma 21
     (p. 11), Lemma 22, Corollary 23 and Theorem 24 (p. 12), for finite
-    contexts at any scope.
+    contexts at any scope. The conclusion is one scope up,
+    [ctx_shift Γ ⊢ fshift φ] ([tarski_complete_full]), and the sequent
+    itself only at a scope [S n] ([tarski_complete_full_succ]): a closed
+    sequent, which Theorem 24 derives as it stands, is derived here at
+    scope 1.
 
     Contents:
     1. The translation and substitution
@@ -159,7 +163,7 @@ Section TarskiFull.
     exact (transport (nd clas _) (ggn_fsubst φ _)^ d).
   Qed.
 
-  (** Theorem 24, for finite contexts at any scope. *)
+  (** Theorem 24, for finite contexts at any scope, derived one scope up. *)
   Theorem tarski_complete_full {n : nat} {Γ : list (form Sg n)} {φ : form Sg n}
     (v : TValid Γ φ) : merely (nd clas (ctx_shift Γ) (fshift φ)).
   Proof.

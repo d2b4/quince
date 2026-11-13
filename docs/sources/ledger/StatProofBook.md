@@ -59,6 +59,7 @@
 | P410 (duni-ent) | `theories/StatsBook/DuniEnt.v` | 24 | adapted (`ln_duni_pmf` by `ln_div`; the sum by `sum_cte`) |
 | P411 (duni-maxent) | `theories/StatsBook/DuniMaxent.v` | 14 | adapted [4] |
 | P57 (ent-nonneg) | `theories/StatsBook/EntNonneg.v` | 14 | mechanical |
+| P57 (ent-nonneg), P113 (kl-ent), P117 (kl-nonneg), P411 (duni-maxent) | `theories/StatsBook/EntZero.v` | 109 | reproved (2026-11-13: the four pages' 26, 25, 22 and 36 non-blank lines, at `c93146bf`; no Stdlib proof allows a zero mass; masses `≥ 0`, with `q` positive wherever `p` is for the divergence; `0 ln 0 = 0` as `0 * a = 0`; P57 also as a convergent series; P117's equality case term by term through `ln x = x - 1` only at `1`, which the page takes from Gibbs' inequality unproved) |
 | P21 (dmi-jce) | `theories/StatsBook/DmiJce.v` | 17 | adapted (P21's last step as real-number algebra from P20's relation and the chain rules as hypotheses, where P21 uses P19; the algebra is `CmiJcde`'s, proved in one line from it) |
 | P19 (dmi-mce) | `theories/StatsBook/DmiMce.v` | 17 | adapted (P19's identity as real-number algebra from P20's relation and the chain rules as hypotheses, not from the mass function; the algebra is `CmiMcde`'s, proved in one line from it) |
 | P20 (dmi-mje) | `theories/StatsBook/DmiMje.v` | 16 | adapted (P20's identity as real-number algebra from P19's first relation and the chain rule as hypotheses, not from the mass function; the algebra is `CmiMjde`'s, proved in one line from it) |
