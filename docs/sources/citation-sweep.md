@@ -209,6 +209,13 @@ A row names the source's version and the locator read, and the date.
    32's 55 files are next; list them as above, matching a name followed
    by a character that cannot continue it, since `PiSpheres` is a
    prefix of `PiSpheresHopf`.
+   Batch 197 (2026-11-13) swept the first eleven by path, from
+   `Combinatorics/FiniteClosure` to `SyntheticHomotopy/BlakersMassey`:
+   nine match; `BAutBoolAut`'s header gave lines 370-441 for 369–443;
+   `BAutBoolIncoherent` called the 2-central element an incoherent
+   witness, where it proves, as upstream says, only that not every
+   witness is coherent, now reworded. Every declaration in the ranges
+   read is ported, so no candidates. Section 32's other 44 are next.
 
 The back-fill of 2026-11-11 gave the 92 verdicts "differs, says so" and
 "overstated, reworded" recorded before batch 22 their remainders under
@@ -233,10 +240,10 @@ row: all three overstated, citing a Banach algebra's results for operators.
 
 | Verdict | Files |
 | --- | --- |
-| matches | 1283 |
+| matches | 1292 |
 | differs, says so | 872 |
-| overstated, reworded | 405 |
-| wrong result or page | 247 |
+| overstated, reworded | 406 |
+| wrong result or page | 248 |
 | source unread | 137 |
 
 ## Report (2026-11-11)

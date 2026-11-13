@@ -4,11 +4,12 @@
     nontrivial 2-central element [negb_center2_baut_baut_bool] of
     [BAut (BAut Bool)].
 
-    Re-proved from Coq-HoTT Spaces.BAut.Bool (lines 370-441) onto the
+    Re-proved from Coq-HoTT Spaces.BAut.Bool (lines 369–443) onto the
     Quince tower, with upstream's definitions and proofs, over the
     Hierarchy/BAut, BAutCenter, BAutBool and BAutBoolPairing.
-    BAutBoolIncoherent makes the 2-central element a quasi-idempotence
-    witness that is not coherent.
+    BAutBoolIncoherent takes the 2-central element as a
+    quasi-idempotence witness of the identity to show that not every
+    such witness is coherent.
 
     Contents:
     1. Automorphisms of [BAut Bool]

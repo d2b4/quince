@@ -1,9 +1,11 @@
-(** An incoherent quasi-idempotent: the identity of [BAut (BAut Bool)]
-    with BAutBoolAut's nontrivial 2-central element as its
-    quasi-idempotence witness. Since the identity's splittings form a
+(** Not every quasi-idempotence witness of the identity of
+    [BAut (BAut Bool)] is coherent. BAutBoolAut's nontrivial 2-central
+    element is such a witness; since the identity's splittings form a
     contractible type, not every witness is recovered from its own
     splitting, and not every quasi-idempotence witness of the identity
-    comes from a splitting at all.
+    comes from a splitting at all. That the 2-central element itself is
+    the incoherent witness is not proved, here or upstream, whose
+    closing comment is kept below.
 
     Re-proved from Coq-HoTT Spaces.BAut.Bool.IncoherentIdempotent onto
     the Quince tower, with upstream's definitions and proofs, over
