@@ -13,10 +13,12 @@
     Re-proved from Coq-HoTT Algebra.Rings.Matrix
     ([matrix_transpose], [matrix_transpose_transpose],
     [matrix_transpose_plus], [matrix_transpose_lact],
+    [matrix_transpose_negate], [matrix_transpose_zero],
     [matrix_transpose_mult_comm], [matrix_transpose_identity],
     [matrix_trace], [matrix_trace_plus], [matrix_trace_lact],
     [matrix_trace_mult], [trace_transpose], [matrix_diag],
-    [matrix_diag_plus], [matrix_diag_mult]; the module names no author)
+    [matrix_diag_plus], [matrix_diag_mult], [matrix_transpose_diag];
+    the module names no author)
     onto the Quince tower, over the matrices of [Matrix]. The transpose
     of a product is upstream's commutative case
     [matrix_transpose_mult_comm]; its [matrix_transpose_mult], over any

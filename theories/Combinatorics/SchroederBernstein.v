@@ -30,8 +30,8 @@
     contributors, after Martín Escardó's TypeTopology formalisation and
     König (1906). agda-unimath decides perfect images under the weak
     limited principle of omniscience for decidable embeddings; here
-    excluded middle decides them for all embeddings, so the refinement
-    is not ported. The Cantor–Schröder–Bernstein theorem is the 25th of
+    excluded middle decides them for all embeddings, and the refinement
+    is [Combinatorics/SchroederBernsteinWLPO]. The Cantor–Schröder–Bernstein theorem is the 25th of
     Freek Wiedijk's list of 100 theorems, as agda-unimath records.
 
     Contents:
