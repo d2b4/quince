@@ -69,6 +69,23 @@ The HoTT Book, first edition; Escardó, arXiv 1903.01211v4; and Rijke, Shulman a
 - arXiv 1706.07526v6, Example 3.10, p. 47: the open modality of a mere
   proposition is lex; section 32, Modalities (b).
 
+The HoTT Book, first edition, and Sojakova, van Doorn and Rijke, "Sequential Colimits in Homotopy Type Theory", LICS '20, the authors' PDF (batch 188):
+
+- The HoTT Book, first edition, Lemma 6.5.3, p. 193: for a type `A` and a
+  pointed type `B`, `Map∗(A₊, B) ≃ (A → B)`; section 32, Pointed maps (b).
+- LICS '20, Corollary 7.5, p. 12: for a pointed sequence,
+  `ΩA∞ ≃ colim(n ↦ ΩA(n), n ↦ Ωa(n))`, pointed; section 32, Colimits of
+  diagrams (c).
+- LICS '20, Corollary 7.6, p. 12: for a natural transformation
+  `τ : (A′, a′) → (A, a)` and `x : A∞`, `fib_τ∞(x) ≃ (fib_τ)∞(x)`; section
+  32, Colimits of diagrams (c).
+- LICS '20, Corollary 7.7, items 1–5, p. 12, for every `k ≥ −2`: colimits
+  of `k`-truncated types are `k`-truncated, `‖A∞‖ₖ ≃ colimₙ(‖A(n)‖ₖ)`,
+  colimits of `k`-connected types are `k`-connected, and levelwise
+  `k`-truncated (`k`-connected) transformations and maps `a(n)` give
+  `k`-truncated (`k`-connected) `τ∞` and `ι(0)`; section 32, Colimits of
+  diagrams (c).
+
 ## Files
 
 | File | Verdict | Read | Note |
@@ -231,3 +248,12 @@ The HoTT Book, first edition; Escardó, arXiv 1903.01211v4; and Rijke, Shulman a
 | `theories/SyntheticHomotopy/JoinPaths.v` | matches | Coq-HoTT at `fd312335`, `Homotopy/Join/Core.v`, lines 451–573 (99 non-blank) | upstream's text, word for word, without its section |
 | `theories/SyntheticHomotopy/JoinTwist.v` | matches | Coq-HoTT at `fd312335`, `Homotopy/Join/JoinAssoc.v`, lines 1–148 and 176–216 (167 non-blank) | fifteen statements upstream's, composition diagrammatic as the header says; `twijoin_twist_check2` spelled `trijoin_twist_check2` |
 | `theories/SyntheticHomotopy/LexModality.v` | overstated, reworded | Coq-HoTT at `fd312335`, `Modalities/Lex.v`, lines 1–206 (177 non-blank); Rijke, Shulman and Spitters, arXiv 1706.07526v6, Theorem 3.1, pp. 44–45, Corollary 3.9, p. 47, Theorem 3.11, p. 48, rendered, 2026-11-13 | the header claimed Corollary 3.9 for `n`-truncated maps and the docstring all of Theorem 3.1; the file proves items (i), (iii), (iv), (vi)–(xiii) from lexness, (xi) as left cancellation, and Corollary 3.9 for `n`-types; remainder Modalities (b2) |
+| `theories/SyntheticHomotopy/PointedSusp.v` | matches | Coq-HoTT at `fd312335`, `Pointed/pSusp.v`, lines 1–197; the HoTT Book, first edition (current online build), Lemma 6.5.4, p. 193, and Theorem 8.6.4, p. 287, rendered, 2026-11-13 | ten statements upstream's, `fmap` written `psusp_fun` and `ploops_fun` as the header says; upstream's book-module `loop_susp_adjoint_nat_r` is commented out; `loop_susp_adjoint_book` is 6.5.4, `conn_map_loop_susp_unit` 8.6.4 at `n+1`; pages added |
+| `theories/SyntheticHomotopy/PointedTruncLoops.v` | matches | Coq-HoTT at `fd312335`, `Pointed/pTrunc.v`, lines 102–159, 2026-11-13 | six statements upstream's, `fmap loops` written `ploops_fun` |
+| `theories/SyntheticHomotopy/PropTruncColimit.v` | matches | Coq-HoTT at `fd312335`, `Metatheory/PropTrunc.v`, 2026-11-13 | five statements upstream's; `equiv_proptrunc_merely` original, as the header says |
+| `theories/SyntheticHomotopy/SequentialColimit.v` | differs, says so | Coq-HoTT at `fd312335`, `Colimits/Sequential.v`, lines 1–123 and 247–264; Sojakova, van Doorn and Rijke, LICS '20, the authors' PDF, Lemma 3.3, p. 4, and Corollary 7.7, p. 12, rendered, 2026-11-13 | nine statements upstream's (`n.+1` spelled `S n`); Lemma 3.3 concludes `F₁ = F₂`, `seq_colimit_uniq` the homotopy without `Funext`, now named in the header, docstring and note 282; `contr_colim_contr_seq` is 7.7(1) at `k = −2`. No remainder: the path follows under `Funext` |
+| `theories/SyntheticHomotopy/SetCone.v` | matches | Coq-HoTT at `fd312335`, `HIT/SetCone.v`, 2026-11-13 | three statements upstream's |
+| `theories/SyntheticHomotopy/Spheres.v` | matches | Coq-HoTT at `fd312335`, `Spaces/Spheres.v`, lines 1–62, 74–119 and 245–293, 2026-11-13 | nineteen statements upstream's; `pmap_from_bool` (line 64) and the `TwoSphere` part are elsewhere, as the header says |
+| `theories/SyntheticHomotopy/SuspensionUnivProp.v` | matches | Coq-HoTT at `fd312335`, `Homotopy/Suspension.v`, section `UnivProp`, lines 272–336, 2026-11-13 | five statements upstream's, `issurjinj_Susp_ind_inv` an instance; `equiv_0gpd_Susp_ind` new, as the ledger row says |
+| `theories/SyntheticHomotopy/SyllepsisNatConcat.v` | matches | Coq-HoTT at `fd312335`, `Homotopy/Syllepsis.v`, lines 529–724, 2026-11-13 | four statements upstream's |
+| `theories/SyntheticHomotopy/TorusCircles.v` | matches | Coq-HoTT at `fd312335`, `Spaces/Torus/TorusEquivCircles.v`, 2026-11-13 | nine statements upstream's |

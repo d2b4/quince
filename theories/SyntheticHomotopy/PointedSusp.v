@@ -2,13 +2,14 @@
     adjunction. The suspension of a type is pointed at [North]; a map
     acts on it by [functor_susp], up to pointed homotopy functorially.
     Pointed maps out of [psusp A] are pointed maps [A ->* loops B] (the
-    HoTT Book's Lemma 6.5.4, by its proof); the unit
+    HoTT Book, first edition, Lemma 6.5.4, p. 193, by its proof); the unit
     [loop_susp_unit X : X ->* loops (psusp X)] sends [x] to
     [merid x @ (merid pt)^], the counit
     [loop_susp_counit X : psusp (loops X) ->* X] sends a meridian to its
     loop, and both are natural. By the Freudenthal suspension theorem
-    the unit is [n +2+ n]-connected when [X] is [n+1]-connected, so it is
-    an equivalence on [n +2+ n]-truncations.
+    (the Book's Theorem 8.6.4, p. 287) the unit is [n +2+ n]-connected
+    when [X] is [n+1]-connected, so it is an equivalence on
+    [n +2+ n]-truncations.
 
     Re-proved from Coq-HoTT (commit fd312335), module Pointed.pSusp,
     lines 1–197 (to [loop_susp_counit_natural]); the Coq-HoTT
@@ -111,8 +112,9 @@ Defined. (* data: a pointed homotopy *)
 
 (** * 3. The book's adjunction *)
 
-(** The HoTT Book's proof of Lemma 6.5.4, through the recursion
-    principle of the suspension and contractible based path spaces.
+(** The HoTT Book's proof of Lemma 6.5.4 (first edition, p. 193),
+    through the recursion principle of the suspension and contractible
+    based path spaces.
     Its naturality is hard to see from this proof, so the adjunction of
     SyntheticHomotopy/LoopSuspAdjoint is built from the unit and counit
     instead, as upstream's is. *)
@@ -141,7 +143,8 @@ Example loop_susp_unit_apply (X : pType) (x : X)
   : loop_susp_unit X x = merid x @ (merid pt)^ := idpath.
 
 (** By Freudenthal the unit is [n +2+ n]-connected when [X] is
-    [n+1]-connected. *)
+    [n+1]-connected: the HoTT Book, first edition, Theorem 8.6.4,
+    p. 287, at [n+1], whose [2(n+1)] is [n +2+ n]. *)
 Global Instance conn_map_loop_susp_unit `{Univalence} (n : trunc_index)
   (X : pType) `{IsConnected n.+1 X}
   : IsConnMap (n +2+ n) (loop_susp_unit X).

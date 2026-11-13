@@ -169,8 +169,13 @@ A row names the source's version and the locator read, and the date.
    `InjectiveSigma` now names how its subuniverse lemmas differ from
    Escardó's item 23; `LexModality` claimed Corollary 3.9 for maps and
    all of Theorem 3.1 of Rijke, Shulman and Spitters, now reworded, with
-   the rest as section 32's absent row Modalities (b2). The next is
-   `SyntheticHomotopy/PointedSusp`.
+   the rest as section 32's absent row Modalities (b2). Batch 188
+   (2026-11-13) swept the last nine, from `SyntheticHomotopy/PointedSusp`
+   to `TorusCircles`, which finished section 32: eight match, all
+   re-proofs of Coq-HoTT with upstream's statements; `PointedSusp` now
+   gives the HoTT Book's pages for Lemma 6.5.4 and Theorem 8.6.4;
+   `SequentialColimit` names that Lemma 3.3 of Sojakova, van Doorn and
+   Rijke concludes a path where it gives a homotopy.
 
 The back-fill of 2026-11-11 gave the 92 verdicts "differs, says so" and
 "overstated, reworded" recorded before batch 22 their remainders under
@@ -195,8 +200,8 @@ row: all three overstated, citing a Banach algebra's results for operators.
 
 | Verdict | Files |
 | --- | --- |
-| matches | 1246 |
-| differs, says so | 846 |
+| matches | 1254 |
+| differs, says so | 847 |
 | overstated, reworded | 402 |
 | wrong result or page | 247 |
 | source unread | 137 |
@@ -365,4 +370,4 @@ proposes map rows.
 | 26. Fourier and harmonic analysis | 49 | 12 | [26-fourier.md](citation-sweep/26-fourier.md) |
 | 27. Functional analysis and operator theory | 9 | 7 | [27-functional-analysis.md](citation-sweep/27-functional-analysis.md) |
 | 31. Synthetic homotopy theory | 42 | 13 | [31-synthetic-homotopy.md](citation-sweep/31-synthetic-homotopy.md) |
-| 32. Coq-HoTT outside the closed core | 158 | 15 | [32-coq-hott-outside-core.md](citation-sweep/32-coq-hott-outside-core.md) |
+| 32. Coq-HoTT outside the closed core | 167 | 19 | [32-coq-hott-outside-core.md](citation-sweep/32-coq-hott-outside-core.md) |

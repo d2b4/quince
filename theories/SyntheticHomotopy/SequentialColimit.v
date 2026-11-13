@@ -8,7 +8,8 @@
     first types of a sequence is SequentialShift. The numbers are those of
     Sojakova, van Doorn and Rijke, "Sequential Colimits in Homotopy Type
     Theory", LICS '20, which upstream cites (the authors' PDF: Lemma
-    3.3 on page 4, Corollary 7.7 on page 12).
+    3.3 on page 4, Corollary 7.7 on page 12). Lemma 3.3 concludes that
+    the two maps are equal; [seq_colimit_uniq] gives a homotopy.
 
     Adapted from Coq-HoTT (commit fd312335), module Colimits.Sequential
     (lines 1–123 and 247–264); the Coq-HoTT contributors. The module is outside the
@@ -157,7 +158,9 @@ Defined. (* computes: SequentialPaths' equiv_path_colim_zero transports along it
 
 (** * 3. Uniqueness *)
 
-(** The uniqueness principle for sequential colimits; Lemma 3.3. *)
+(** The uniqueness principle for sequential colimits; Lemma 3.3, whose
+    conclusion [F = G] is here the homotopy [F == G], with no [Funext]
+    (under [Funext] it gives the path). *)
 Definition seq_colimit_uniq {A : Sequence} E (F G : Colimit A -> E)
   (h : forall n, F o inj A n == G o inj A n)
   (H : forall n a, ap F (glue A n a) @ h n a = h (S n) a^+ @ ap G (glue A n a))
