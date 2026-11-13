@@ -100,6 +100,15 @@ Rijke, Shulman and Spitters, arXiv 1706.07526v6 (batch 203):
   `○`-connected, `○◇` is the meet `○ ∧ ◇` (`○` strongly disjoint from
   `◇`); section 32, Modalities (b).
 
+Sojakova, van Doorn and Rijke, "Sequential Colimits in Homotopy Type Theory", LICS '20, the authors' PDF (batch 206):
+
+- LICS '20, Lemma 4.2, p. 5: type families over `colim(A, a)` are
+  equivalent to equifibered sequences over `(A, a)`; section 32, Colimits
+  of diagrams (c).
+- LICS '20, Lemma 7.1, p. 11: for `(B, b)` fibered over `(A, a)` and
+  `a : A(n)`, `B∞(ι(n, a)) ≃ colim(k ↦ B((n, a)⁺ᵏ), k ↦ b((n, a)⁺ᵏ))`;
+  section 32, Colimits of diagrams (c).
+
 ## Files
 
 | File | Verdict | Read | Note |
@@ -314,3 +323,15 @@ Rijke, Shulman and Spitters, arXiv 1706.07526v6 (batch 203):
 | `theories/SyntheticHomotopy/OpenModality.v` | matches | Coq-HoTT at `fd312335`, `Modalities/Open.v` (75 non-blank), 2026-11-13 | upstream's statements and two Examples; no other work cited |
 | `theories/SyntheticHomotopy/QuotientChoice.v` | wrong result or page | Coq-HoTT at `fd312335`, `Colimits/Quotient/Choice.v`, lines 1–168 (145 non-blank), 2026-11-13 | upstream's statements and one Example; the ledger row gave 282 lines, the module's non-blank count, for this file and for `QuotientChoiceInd`; now 145 |
 | `theories/SyntheticHomotopy/QuotientChoiceInd.v` | wrong result or page | Coq-HoTT at `fd312335`, `Colimits/Quotient/Choice.v`, lines 170–325 (137 non-blank), 2026-11-13 | upstream's statements and two Examples; the ledger row gave 282 lines, the whole module's; now 137 |
+| `theories/SyntheticHomotopy/SequentialPaths.v` | wrong result or page | Coq-HoTT at `fd312335`, `Colimits/Sequential.v`, lines 579–631 (49 non-blank); Sojakova, van Doorn and Rijke, LICS '20, the authors' PDF, Theorem 7.4, p. 11, and Corollary 7.7, item 1, p. 12, rendered, 2026-11-13 | four statements upstream's and three Examples; Theorem 7.4's two equivalences, the second over `shift_seq` (`A(k + n)` for `A(n + k)`); the docstring gave item 1 for `k ≥ −1`, the instance is every `k ≥ −2`, now said; the ledger row gave 552 lines, the module's; now 49 |
+| `theories/SyntheticHomotopy/SequentialShift.v` | wrong result or page | Coq-HoTT at `fd312335`, `Colimits/Sequential.v`, lines 125–245 (107 non-blank); Sojakova, van Doorn and Rijke, LICS '20, the authors' PDF, Lemmas 3.6 and 3.7, p. 5, rendered, 2026-11-13 | upstream's statements and five Examples; both equivalences with their action on `ι` and `κ` (`inj`, `glue`), `A(n + k)` indexed `k + n`; the ledger row gave 552 lines; now 107 |
+| `theories/SyntheticHomotopy/SequentialSigma.v` | wrong result or page | Coq-HoTT at `fd312335`, `Colimits/Sequential.v`, lines 371–578 (179 non-blank); Sojakova, van Doorn and Rijke, LICS '20, the authors' PDF, Theorem 5.1, p. 6, and Lemmas 5.2 to 5.4, pp. 6–7, rendered, 2026-11-13 | upstream's statements and three Examples; Theorem 5.1's equivalence over the projections, Lemma 5.2's point rule by `idpath`, Lemma 5.4 as a homotopy, under `Univalence` as the paper; the ledger row gave 552 lines; now 179. `SequentialColimit`'s and `FibSequence`'s rows, swept earlier, gave 552; now 124 and 91 |
+| `theories/SyntheticHomotopy/SetEpi.v` | matches | Coq-HoTT at `fd312335`, `HIT/epi.v` (174 non-blank), 2026-11-13 | upstream's statements and three Examples; no other work cited |
+| `theories/SyntheticHomotopy/SetIso.v` | matches | Coq-HoTT at `fd312335`, `HIT/iso.v` (35 non-blank), 2026-11-13 | upstream's statements and three Examples; no other work cited |
+| `theories/SyntheticHomotopy/SphereLoops.v` | matches | Coq-HoTT at `fd312335`, `Spaces/Spheres.v`, lines 63–73 and 294–303 (20 non-blank), 2026-11-13 | `pmap_from_bool` and `pmap_from_psphere_iterated_loops` as upstream states them, `emap loops` as `pequiv_ploops_fun`, and two Examples |
+| `theories/SyntheticHomotopy/SphereTwo.v` | wrong result or page | Coq-HoTT at `fd312335`, `Spaces/Spheres.v`, lines 120–244 (114 non-blank), 2026-11-13 | upstream's statements and three Examples; the ledger row gave 116 lines; now 114 |
+| `theories/SyntheticHomotopy/SuspensionExtendable.v` | matches | Coq-HoTT at `fd312335`, `Homotopy/Suspension.v`, lines 451–539 (83 non-blank), 2026-11-13 | upstream's three statements and three Examples; no other work cited |
+| `theories/SyntheticHomotopy/SuspensionUnivPropNat.v` | matches | Coq-HoTT at `fd312335`, `Homotopy/Suspension.v`, lines 337–450 (98 non-blank), 2026-11-13 | upstream's statements, its graph instance on `Susp_ind_data''` as `hom_Susp_ind_data''`, and six Examples |
+| `theories/SyntheticHomotopy/SyllepsisConcat.v` | wrong result or page | Coq-HoTT at `fd312335`, `Homotopy/Syllepsis.v`, lines 201–205 and 726–1026 (261 non-blank), 2026-11-13 | upstream's statements and two Examples, `generalize_goal` in upstream's earlier Ltac1 form as the header says; the ledger row gave 1026 lines, the module's raw count; now 261. The five other rows on the module gave 1026 too: `EckmannHiltonSquares`, `EckmannHiltonNatural`, `EckmannHiltonConcat` and `Syllepsis`, swept in section 31's file, now 136, 103, 156 and 83, and `SyllepsisNatConcat`, swept here, now 192 |
+| `theories/SyntheticHomotopy/TopologicalModality.v` | matches | Coq-HoTT at `fd312335`, `Modalities/Topological.v` (129 non-blank), 2026-11-13 | upstream's statements and one Example; no other work cited |
+| `theories/SyntheticHomotopy/TorusHomotopy.v` | matches | Coq-HoTT at `fd312335`, `Spaces/Torus/TorusHomotopy.v` (53 non-blank), 2026-11-13 | upstream's statements onto `Pi1`, with `grp_iso_pi1_prod` and `group_iso_prod` for upstream's WildCat lemmas as the header says, and four Examples |

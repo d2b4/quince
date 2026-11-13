@@ -237,6 +237,16 @@ A row names the source's version and the locator read, and the date.
    said. Remainders: Modalities (b2) extended, (b3) added. Four
    candidates from pp. 48 and 55. Section 32's last twelve, from
    `SequentialPaths` to `TorusHomotopy`, are next, and section 6's four.
+   Batch 206 (2026-11-13) swept those twelve, which finished section 32:
+   seven match; five ledger rows gave wrong line counts
+   (`SequentialPaths`, `SequentialShift` and `SequentialSigma` the
+   module's 552, `SyllepsisConcat` the module's raw 1026, `SphereTwo`
+   116 for 114), as did the swept `SequentialColimit`, `FibSequence`,
+   `Syllepsis`, `SyllepsisNatConcat` and the three `EckmannHilton` files
+   on the same modules, all corrected. `SequentialPaths` gave Corollary
+   7.7, item 1, of Sojakova, van Doorn and Rijke for `k ≥ −1`, where its
+   instance holds for every `k ≥ −2`, now said. No remainders; two
+   candidates from pp. 5 and 11. Section 6's four are next.
 
 The back-fill of 2026-11-11 gave the 92 verdicts "differs, says so" and
 "overstated, reworded" recorded before batch 22 their remainders under
@@ -261,10 +271,10 @@ row: all three overstated, citing a Banach algebra's results for operators.
 
 | Verdict | Files |
 | --- | --- |
-| matches | 1311 |
+| matches | 1318 |
 | differs, says so | 874 |
 | overstated, reworded | 409 |
-| wrong result or page | 256 |
+| wrong result or page | 261 |
 | source unread | 137 |
 
 ## Report (2026-11-11)

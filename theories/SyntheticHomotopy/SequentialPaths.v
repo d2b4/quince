@@ -81,7 +81,8 @@ Defined. (* data: an equivalence, composed of two *)
 Local Open Scope trunc_scope.
 
 (** A sequence of [k]-truncated types has a [k]-truncated colimit;
-    Corollary 7.7, item 1, for [k >= -1]. *)
+    Corollary 7.7, item 1, for every [k >= -2], by induction on [k] from
+    SequentialColimit's [contr_colim_contr_seq], its case [k = -2]. *)
 #[export] Instance trunc_seq_colim `{Univalence} {A : Sequence} k :
   (forall n, IsTrunc k (A n)) -> IsTrunc k (Colimit A) | 100.
 Proof.
