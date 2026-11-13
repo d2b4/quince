@@ -13,7 +13,9 @@
 
     Original, over [Tensor/FreeModuleOn]; Mathlib [FreeAlgebra] and
     [FreeAlgebra.lift] read for the statement shapes (there a quotient of
-    a free magma algebra, here the free module on words).
+    the inductive type [FreeAlgebra.Pre] of formal expressions built from
+    letters and scalars by sums and products, here the free module on
+    words).
 
     Contents:
     1. The multiplication

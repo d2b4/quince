@@ -12,10 +12,12 @@
     Re-proved from Coq-HoTT Algebra.AbGroups.TensorProduct
     ([ab_tensor_prod_rec_helper], [ab_tensor_prod_rec],
     [ab_tensor_prod_ind_hprop], [ab_tensor_prod_ind_homotopy],
-    [equiv_ab_tensor_prod_rec]; the module names no author) onto the
-    Quince tower: bilinear maps of modules in place of biadditive maps
-    of abelian groups; induction over formal sums in place of the free
-    abelian group's.
+    and of [equiv_ab_tensor_prod_rec] only its content, the computation
+    rule and uniqueness, not the equivalence of the type of bilinear
+    maps with that of homomorphisms; the module names no author) onto
+    the Quince tower: bilinear maps of modules in place of biadditive
+    maps of abelian groups; induction over formal sums in place of the
+    free abelian group's.
 
     Contents:
     1. The induced homomorphism

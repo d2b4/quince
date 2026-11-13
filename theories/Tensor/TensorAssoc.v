@@ -9,11 +9,13 @@
     [A ⊗ (B ⊗ C) ≃ (A ⊗ B) ⊗ C].
 
     Re-proved from Coq-HoTT Algebra.AbGroups.TensorProduct
-    ([ab_tensor_prod_twist_map], [ab_tensor_prod_twist_map_tensor],
-    [ab_tensor_prod_twist], [ab_tensor_prod_assoc],
-    [ab_tensor_prod_assoc_tensor]; the module names no author) onto the
-    Quince tower: modules over a commutative ring in place of abelian
-    groups, so the twist also commutes with scalars.
+    ([ab_tensor_prod_twist_map], [ab_tensor_prod_twist_map_additive_l],
+    [ab_tensor_prod_twist], [ab_tensor_prod_twist_twist], and of
+    [associator_ab_tensor_prod], built by [associator_twist'] of
+    WildCat.MonoidalTwistConstruction as swap, twist, swap, only the
+    isomorphism, not its naturality; the module names no author) onto
+    the Quince tower: modules over a commutative ring in place of
+    abelian groups, so the twist also commutes with scalars.
 
     Contents:
     1. The twist

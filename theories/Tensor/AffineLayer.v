@@ -15,7 +15,10 @@
 
     Original; Selsam, Liang and Dill, "Developing bug-free machine
     learning systems with formal mathematics" (Certigrad), ICML 2017,
-    PMLR 70, section 4.2, for the shape of the correctness statement.
+    PMLR 70, section 4.2, equation (3), page 5, for the shape of the
+    correctness statement, here without the expectation, for a loss
+    through one affine layer with the weights as the parameter
+    (section 4).
 
     Contents:
     1. The affine layer

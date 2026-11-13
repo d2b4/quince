@@ -16,7 +16,11 @@
 
     Original; Selsam, Liang and Dill, "Developing bug-free machine
     learning systems with formal mathematics" (Certigrad), ICML 2017,
-    PMLR 70, section 4.2, for the shape of the correctness statement.
+    PMLR 70, section 4.1, page 4, for tensors of a given shape with the
+    gradient as an operation on them, and section 4.2, equation (3),
+    page 5, for the gradient in a parameter, here an array. No backward
+    pass and no expectation here; Tensor/AffineLayer reads a backward
+    pass into such a gradient.
 
     Contents:
     1. Flattening an array

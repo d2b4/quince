@@ -17,7 +17,12 @@
 
     Original; Selsam, Liang and Dill, "Developing bug-free machine
     learning systems with formal mathematics" (Certigrad), ICML 2017,
-    PMLR 70, section 4.2, for the shape of the correctness statement.
+    PMLR 70, section 4.2, equation (3), page 5, for the shape of the
+    correctness statement, which Tensor/VectorJacobian proves for these
+    expressions without the expectation; this file gives only the
+    expressions, their two passes and their coordinates. The paper
+    states (3) for scalar values; Certigrad's values are tensors
+    (section 4.1, page 5).
 
     Contents:
     1. Vector expressions

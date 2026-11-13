@@ -8,8 +8,10 @@
     a module are bilinear. A bilinear form of section 12 is the case
     [M = N] and [P = R].
 
-    Original; Mathlib [LinearMap.BilinMap] read for the statement
-    shapes, there stated as linear maps into linear maps.
+    Original; Mathlib [LinearMap.mk₂] and [LinearMap.BilinMap]
+    ([LinearAlgebra.BilinearMap] at 56a00585) read for the statement
+    shapes, there stated as linear maps into linear maps, [BilinMap]
+    with both arguments in one module.
 
     Contents:
     1. Bilinear maps

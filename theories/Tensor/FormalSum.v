@@ -9,7 +9,8 @@
     either side. No decidable equality on [S] is needed, so the free
     module on [M × N] of the tensor product is an instance.
 
-    Original; Mathlib [LinearAlgebra.Finsupp] read for the statement
+    Original; Mathlib [Finsupp] ([Data.Finsupp.Defs]) and
+    [LinearAlgebra.Finsupp.Defs] at 56a00585 read for the statement
     shapes, where the free module is the finitely supported functions.
 
     Contents:

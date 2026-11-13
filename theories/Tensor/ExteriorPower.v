@@ -3,10 +3,13 @@
     [f] induces. [Λⁿ(M)] is the image of the linear map from the free
     module on [n]-tuples. [Λ(f)] is the lift of [ι ∘ f], whose squares
     vanish; it takes a product of letters to the product of their
-    images, so [Λⁿ(M)] into [Λⁿ(M')], and [Λ] is a functor.
+    images, so [Λⁿ(M)] into [Λⁿ(M')], and [Λ] preserves composites
+    ([ealg_map_compose]); the identity is checked on letters only.
 
     Original, over [Tensor/ExteriorWedge] and
-    [Tensor/ExteriorAlgebraRec]; Mathlib [exteriorPower] and
+    [Tensor/ExteriorAlgebraRec]; Mathlib [ExteriorAlgebra.exteriorPower]
+    (there the [n]-th power of the range of [ι], the span of the same
+    products by [ExteriorAlgebra.ιMulti_span_fixedDegree]) and
     [ExteriorAlgebra.map] read for the statement shapes.
 
     Contents:

@@ -8,7 +8,7 @@
 
     Original, over [Tensor/Multilinear], [Algebra/FreeModuleRec] and
     [LinearAlgebra/FunSum]; Mathlib [MultilinearMap.map_sum] and
-    [Basis.ext_multilinear] read for the statement shapes.
+    [Module.Basis.ext_multilinear] read for the statement shapes.
 
     Contents:
     1. Sums in a module

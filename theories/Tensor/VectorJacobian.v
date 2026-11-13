@@ -11,7 +11,10 @@
 
     Original; Selsam, Liang and Dill, "Developing bug-free machine
     learning systems with formal mathematics" (Certigrad), ICML 2017,
-    PMLR 70, section 4.2, for the shape of the correctness statement.
+    PMLR 70, section 4.2, equation (3), page 5, for the shape of the
+    correctness statement (section 5 here), without the expectation and
+    for expression trees with vector values rather than stochastic
+    graphs with scalar values.
 
     Contents:
     4. The backward pass is the vector-Jacobian product with the Jacobian

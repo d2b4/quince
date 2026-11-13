@@ -19,8 +19,12 @@
     [partials_array_symmetric]) from the ones on [U]. Examples: the two
     predicates unfold to their statements.
 
-    Original; Lebl, *Basic Analysis II*, version 6.3, Proposition 8.6.2
-    and Exercise 8.6.3 (pages 60 to 62), for the statements.
+    Original; Lebl, *Basic Analysis II*, version 6.3, Definition 8.6.1,
+    Proposition 8.6.2 and Exercise 8.6.3 (pages 60 to 62), for the
+    statements. Exercise 8.6.3 permutes the letters of a word by any
+    permutation; this file proves it only for the exchange of two
+    adjacent letters and does not compose such exchanges into an
+    arbitrary permutation. Lebl's [f] is defined on [U] only.
 
     Contents:
     1. Iterated partials on an open set
@@ -176,7 +180,7 @@ Section Symmetric.
              (length_word_of_idx k a)).
   Qed.
 
-  (** At the front: Lebl's Proposition 8.6.2 in array form. *)
+  (** At the front; at [k = 0], Lebl's Proposition 8.6.2 in array form. *)
   Corollary partials_array_symmetric_on {n : nat} (U : fvec (R := R) n -> HProp)
     (oU : IsOpenVec U) (K : nat) (f : fvec (R := R) n -> R)
     (P : list (Fin n) -> fvec (R := R) n -> R) (hP : IsIteratedPartialsOn U K f P)

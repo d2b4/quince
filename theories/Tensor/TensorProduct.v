@@ -15,8 +15,8 @@
     tower: modules over a commutative ring in place of abelian groups,
     so the relations also move scalars across [⊗]; the relations the
     image of a homomorphism from a free module, in place of the subgroup
-    a family generates; Mathlib [LinearAlgebra.TensorProduct] read for
-    the statement shapes.
+    a family generates; Mathlib [LinearAlgebra.TensorProduct.Defs] at
+    56a00585 read for the statement shapes.
 
     Contents:
     1. The relations

@@ -9,7 +9,9 @@
 
     Original; Selsam, Liang and Dill, "Developing bug-free machine
     learning systems with formal mathematics" (Certigrad), ICML 2017,
-    PMLR 70, section 4.2, for the shape of the correctness statement.
+    PMLR 70, section 4.2, equation (3), page 5, for the shape of the
+    correctness statement, here without the expectation and for the
+    composite of two expressions (section 8).
 
     Contents:
     7. Linearity in the seed

@@ -10,7 +10,9 @@
 
     Original, over [Tensor/MultilinearExpand], [Tensor/Alternating] and
     [LinearAlgebra/FunSum]; Mathlib [AlternatingMap.eq_smul_basis_det]
-    and [Basis.det_unique] read for the statement shapes.
+    (there for maps into [R]; here into any module) and
+    [Module.Basis.det_self] read for the statement shapes; uniqueness
+    is the first at a map with value [1] at the basis.
 
     Contents:
     1. The determinant times the value at the basis

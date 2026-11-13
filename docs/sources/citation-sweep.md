@@ -103,7 +103,14 @@ A row names the source's version and the locator read, and the date.
    Jaakkola, Jordan and Singh (1994) or Mei et al. (2020) for a step of
    its proof or a case of it, and the 11 linear-TD files of the 15
    source unread rest on two closed books, Benveniste, Métivier and
-   Priouret's and Williams's. Section 16 is next.
+   Priouret's and Williams's. Batch 158 (2026-11-12) swept section 16's 49
+   unswept files its map file names (41 under `theories/Tensor/`, the rest
+   under `Algebra/`, `Hierarchy/FinSnoc` and `Analysis/`), which finished
+   it; none cites a numbered result but Lebl's and Certigrad's; 12 named a
+   Mathlib or Coq-HoTT declaration or module absent at the pin, 9 were
+   overstated (five Certigrad files citing equation (3) without saying
+   they drop its expectation), and 7 cite only Spivak's *Calculus on
+   Manifolds*, chapter 2, closed. Section 17 is next.
 
 The back-fill of 2026-11-11 gave the 92 verdicts "differs, says so" and
 "overstated, reworded" recorded before batch 22 their remainders under
@@ -126,11 +133,11 @@ none overstated, but one cited the wrong page and one the wrong section.
 
 | Verdict | Files |
 | --- | --- |
-| matches | 1184 |
-| differs, says so | 802 |
-| overstated, reworded | 381 |
-| wrong result or page | 225 |
-| source unread | 128 |
+| matches | 1203 |
+| differs, says so | 804 |
+| overstated, reworded | 390 |
+| wrong result or page | 237 |
+| source unread | 135 |
 
 ## Report (2026-11-11)
 
@@ -283,6 +290,7 @@ proposes map rows.
 | 13. Measure theory | 44 | 11 | [13-measure-theory.md](citation-sweep/13-measure-theory.md) |
 | 14. Optimisation | 25 | 8 | [14-optimisation.md](citation-sweep/14-optimisation.md) |
 | 15. Markov decision processes and reinforcement learning | 194 | 47 | [15-mdp.md](citation-sweep/15-mdp.md) |
+| 16. Multilinear algebra and tensors | 49 | 18 | [16-tensors.md](citation-sweep/16-tensors.md) |
 | 17. Rewriting and the metatheory of dependent type theory | 284 | 40 | [17-type-theory.md](citation-sweep/17-type-theory.md) |
 | 18. Computational complexity | 31 | 11 | [18-complexity.md](citation-sweep/18-complexity.md) |
 | 19. Categorical logic and proof theory | 225 | 91 | [19-logic.md](citation-sweep/19-logic.md) |

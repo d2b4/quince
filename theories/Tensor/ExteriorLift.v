@@ -1,6 +1,7 @@
 (** An alternating [n]-linear map [g] on [M] induces a linear map
-    [Λ(M) -> N] sending [ι (v 0) ⋯ ι (v (n-1))] to [g v]: the universal
-    property of the [n]-th exterior power, without a grading.
+    [Λ(M) -> N] sending [ι (v 0) ⋯ ι (v (n-1))] to [g v]: the existence
+    half of the universal property of the [n]-th exterior power, without
+    a grading; uniqueness on [Λⁿ(M)] is not proved here.
 
     The map is built on the words of the free algebra, read into [g] by
     [Tensor/ExteriorWords]: a word of [n] letters goes to [g] of them,
@@ -15,7 +16,8 @@
 
     Original, over [Tensor/ExteriorWords], [Tensor/ExteriorWedge] and
     [Tensor/ExteriorAlgebra]; Mathlib [ExteriorAlgebra.liftAlternating]
-    read for the statement shape.
+    (there from a family of alternating maps, one in each degree; here
+    one degree [n], [0] in the others) read for the statement shape.
 
     Contents:
     1. The map out of the free algebra
@@ -149,7 +151,7 @@ Section Lift.
     reflexivity.
   Qed.
 
-  (** The universal property: the lift takes the value of [g]. *)
+  (** The lift takes the value of [g] on a product of [n] letters. *)
   Theorem ealg_lift_wedge (v : Fin n -> M) : ealg_lift (ealg_wedge n v) = g v.
   Proof.
     rewrite ealg_wedge_word. exact (fa_lift_word _ @ ap (wapp n g) (reverse_reverse _) @ wapp_fin_list n g v).

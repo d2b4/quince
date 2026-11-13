@@ -11,8 +11,8 @@
     functor.
 
     Original, over [Tensor/ExteriorLift], [Tensor/ExteriorPower] and
-    [Tensor/ExteriorWedge]; Mathlib [exteriorPower] read for the
-    statement shape.
+    [Tensor/ExteriorWedge]; Mathlib [ExteriorAlgebra.exteriorPower] read
+    for the statement shape.
 
     Contents:
     1. The top power of Rⁿ, free of rank one

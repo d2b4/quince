@@ -513,7 +513,10 @@ maintain status columns. Pitfalls met while proving are in
   theorems 12.14, 13.1 and 13.10, for `Taylor2` and `SecondOrder`; Folland,
   *Real Analysis*, section 2.1, for `Reals/Parts`; and Spivak, *Calculus*,
   for `Analysis/Taylor` and `TaylorPoly` (the line of 2026-11-08 above).
-  None names an edition or page. Read them and record the verdicts in
+  None names an edition or page. Batch 158 (section 16) added seven more
+  citing Spivak, *Calculus on Manifolds*, chapter 2, for the statements:
+  `Tensor/JacobianArray`, `HessianArray`, `IteratedPartials`, `ArrayForm`,
+  `HigherDerivative`, `IteratedDirectional` and `Analysis/GradientProduct`. Read them and record the verdicts in
   `docs/sources/citation-sweep/05-analysis.md`, or cite a work that can be
   read: Lebl, *Basic Analysis II*, version 6.3, is in the library and has
   the derivative on `R`ⁿ and the chain rule (Theorem 8.3.7) in section

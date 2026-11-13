@@ -8,11 +8,12 @@
     tensor products are isomorphic modules.
 
     Re-proved from Coq-HoTT Algebra.AbGroups.TensorProduct
-    ([functor_ab_tensor_prod], [functor_ab_tensor_prod_idmap],
-    [functor_ab_tensor_prod_compose], [ab_tensor_swap],
-    [ab_tensor_swap_swap], [ab_tensor_swap_natural]; the module names no
-    author) onto the Quince tower: homomorphisms of modules over a
-    commutative ring in place of abelian groups.
+    ([functor_ab_tensor_prod], [functor_ab_tensor_prod_id],
+    [functor_ab_tensor_prod_compose], [functor2_ab_tensor_prod],
+    [ab_tensor_swap], [ab_tensor_swap_swap], and [ab_tensor_swap_natural]
+    only for endomorphisms [f : M -> M], [g : N -> N], as an example;
+    the module names no author) onto the Quince tower: homomorphisms of
+    modules over a commutative ring in place of abelian groups.
 
     Contents:
     1. The tensor product of two homomorphisms

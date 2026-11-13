@@ -6,10 +6,13 @@
     [M ⊗ R] and [M].
 
     Re-proved from Coq-HoTT Algebra.AbGroups.TensorProduct
-    ([ab_tensor_prod_Z_l], [ab_tensor_prod_Z_r]; the module names no
-    author) onto the Quince tower: the ring [R] and its action in place
-    of the integers and theirs; Mathlib [TensorProduct.lid] and
-    [TensorProduct.rid] read for the statement shapes.
+    ([ab_tensor_prod_Z_r], [left_unitor_ab_tensor_prod]; the module
+    names no author) onto the Quince tower: the ring [R] and its action
+    in place of the integers and theirs; upstream proves the right unit
+    and gets the left through the swap, here the left unit is proved
+    and the right follows through the swap; the isomorphisms only, not
+    the naturality of the unitors. Mathlib [TensorProduct.lid] and
+    [TensorProduct.rid] at 56a00585 read for the statement shapes.
 
     Contents:
     1. The left unit

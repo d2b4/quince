@@ -9,7 +9,8 @@
     zero term. So the quotient is a left module, a set whether or not
     [S] is, and each generator [s] gives the class of [1 s].
 
-    Original; Mathlib [LinearAlgebra.Finsupp] read for the statement
+    Original; Mathlib [Finsupp] ([Data.Finsupp.Defs]) and
+    [LinearAlgebra.Finsupp.Defs] at 56a00585 read for the statement
     shapes.
 
     Contents:

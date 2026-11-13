@@ -9,9 +9,9 @@
     the homomorphism out of [Rᵐⁿ] sending that basis vector back to
     [eᵢ ⊗ eⱼ] is its inverse.
 
-    Original. Mathlib [Basis.tensorProduct] and
-    [TensorProduct.finrank_tensorProduct] read for the statement shapes;
-    no code is ported.
+    Original. Mathlib [Module.Basis.tensorProduct] and
+    [Module.finrank_tensorProduct] (at [56a00585]) read for the statement
+    shapes; no code is ported.
 
     Contents:
     1. Homomorphisms out of [Rᵐ ⊗ Rⁿ]

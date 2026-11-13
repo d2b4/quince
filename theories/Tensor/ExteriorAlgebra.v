@@ -10,8 +10,9 @@
     Mathlib [ExteriorAlgebra] (there the Clifford algebra of the zero
     quadratic form, the quotient of [TensorAlgebra R M] by the relation
     [ι u ι u = 0]), [ExteriorAlgebra.ι_sq_zero] and
-    [ExteriorAlgebra.ι_mul_ι_comm] (reading [ι u ι v = - (ι v ι u)])
-    read for the statement shapes.
+    [ExteriorAlgebra.ι_add_mul_swap] ([ι u ι v + ι v ι u = 0], here
+    [ealg_iota_plus_comm], from which [ι u ι v = - (ι v ι u)]) read for
+    the statement shapes.
 
     Contents:
     1. The ideal of squares
