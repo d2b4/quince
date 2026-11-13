@@ -2,7 +2,8 @@
     For samples [x] and [y] of size [n], given as [x y : nat -> R] read
     at [0, ..., n - 1], D/corr-samp defines the sample correlation
     [r_xy = Σᵢ (xᵢ - x̄)(yᵢ - ȳ) / (√(Σᵢ (xᵢ - x̄)²) √(Σᵢ (yᵢ - ȳ)²))]
-    ([corr_samp]), with D/mean-samp's sample mean [x̄] ([smean]).
+    ([corr_samp]), with D/mean-samp's sample mean [x̄] ([smean], which
+    is StatsLibRange's [range_mean]).
     D/var-samp's unbiased sample variance is
     [s² = (1/(n - 1)) Σᵢ (xᵢ - x̄)²] ([svar_unb]); its square root
     [s] ([ssd]) gives the standard scores [zᵢ = (xᵢ - x̄)/s]
@@ -37,19 +38,25 @@ From Quince.Hierarchy Require Import Notations RangeSum.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Derived
   Archimedean.
 From Quince.Analysis Require Import Sqrt.
+From Quince.StatsBook Require Import StatsLibRange.
 Local Open Scope hierarchy_scope.
 
 (** * 1. Sample mean, variance and standard deviation *)
 
-(** D/mean-samp: the mean of [x 0, ..., x (n - 1)]. *)
-Definition smean (x : nat -> R) (n : nat) : R := sum_range x n / INR n.
+(** D/mean-samp: the mean of [x 0, ..., x (n - 1)], StatsLibRange's
+    [range_mean], so that its lemmas apply. *)
+Definition smean (x : nat -> R) (n : nat) : R := range_mean x n.
 
 Example smean_unfold (x : nat -> R) (n : nat)
-  : smean x n = sum_range x n / INR n := idpath.
+  : smean x n = sum_range x n / INR n := range_mean_sum x n.
 
-(** The sum of squared deviations from the sample mean. *)
-Definition dev_ss (x : nat -> R) (n : nat) : R
-  := sum_range (fun i => (x i - smean x n) * (x i - smean x n)) n.
+(** The sum of squared deviations from the sample mean, StatsLibRange's
+    [range_sse] about [smean x n]. *)
+Definition dev_ss (x : nat -> R) (n : nat) : R := range_sse (smean x n) x n.
+
+Lemma dev_ss_sum (x : nat -> R) (n : nat)
+  : dev_ss x n = sum_range (fun i => (x i - smean x n) * (x i - smean x n)) n.
+Proof. exact (range_sse_sum (smean x n) x n). Qed.
 
 Example dev_ss_zero (x : nat -> R) : dev_ss x 0 = 0 := idpath.
 
@@ -72,7 +79,7 @@ Definition dev_sp (x y : nat -> R) (n : nat) : R
   := sum_range (fun i => (x i - smean x n) * (y i - smean y n)) n.
 
 Example dev_sp_diag (x : nat -> R) (n : nat) : dev_sp x x n = dev_ss x n
-  := idpath.
+  := (dev_ss_sum x n)^.
 
 (** D/corr-samp: the sample correlation coefficient. *)
 Definition corr_samp (x y : nat -> R) (n : nat) : R

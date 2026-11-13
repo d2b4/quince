@@ -100,20 +100,6 @@ reading lists of sections 22–32, with proof ideas, are under
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-S6-34, found by the review of section 6 (2026-11-13): the sample mean
-of a sequence `x 0, ..., x (n - 1)` is defined twice in `StatsBook/`.
-`StatsLibRange`'s `range_mean f n` (equal to `sum_range f n / INR n` by
-`range_mean_sum`) and `range_sse c f n` (`range_sse_sum`) are
-`CorrSampZ`'s `smean x n := sum_range x n / INR n` and its `dev_ss x n`,
-the sum of squares about `smean x n`, defined a second time with the
-same lemmas (`sqrt_dev_ss` beside `range_sse_decomp_mean`'s family).
-One definition gains the range lemmas for `CorrSampZ`'s `svar_unb`, `ssd`
-and `zscore`, and one name for D/mean-samp over sequences. Built on:
-`CorrSampZ`'s `corr_samp_z`, and `WaldMomeEst`, which imports it. Fix,
-one batch: define `smean` as `range_mean` and `dev_ss` as
-`range_sse (smean x n) x n` (or replace them), import `StatsLibRange` in
-`CorrSampZ`, and keep every statement of `CorrSampZ` and `WaldMomeEst`.
-
 S6-35, found by the review of section 6 (2026-11-13): five of section
 6's six files added since the last review import modules they compile
 without (each removed alone from a scratch copy compiled against the
