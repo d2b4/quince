@@ -17,8 +17,12 @@
     Re-proved from FormalML ProbTheory/Dynkin ([generated_lambda],
     [pi_generated_lambda_pi], [pi_generated_lambda_generated_sa],
     [Dynkin]; the module names no author; IBM's FormalML project);
-    Durrett, *Probability: Theory and Examples*, Theorem A.1.4, for the
-    statement.
+    Durrett, *Probability: Theory and Examples*, 5th edition (version of
+    January 11, 2019), Theorem A.1.4, p. 456, for the statement, which
+    [dynkin] proves under [ExcludedMiddle], with the σ-algebra read one
+    universe below, and for λ-systems closed under complements and
+    disjoint unions where Durrett's are closed under proper differences
+    and increasing unions (an equivalent definition).
     Changes: the λ-systems quantified over one universe below; the
     π-property proved inside each λ-system rather than for the
     generated one, so that its λ-systems [{V | A ⊓ V ∈ L}] stay at the

@@ -554,3 +554,17 @@ maintain status columns. Pitfalls met while proving are in
   verdicts in `docs/sources/citation-sweep/10-number-theory.md`. The same
   section's headers credit Euler (1763), Fermat (1640), Lagrange (1771),
   Ivory (1806) and Thue without a locator; those were not checked.
+- 2026-11-12: the citation sweep of section 13 (batch 153) marked 56
+  files under `theories/Measure/` source unread, and two of section 6's
+  (`ChangeOfVariables`, `HolderLinf`): they cite only Folland, *Real
+  Analysis* (chapters 0–2 and 6, section 10.1; Theorems 1.8, 1.11, 2.10,
+  2.14, 2.24, 2.28, 2.36, 2.37, 6.8, Propositions 1.10, 2.1, 2.3, 2.6,
+  2.7, 2.13–2.16, 2.21, 2.22, 2.34, Lemma 2.18), and six of them Royden,
+  *Real Analysis*, chapters 1 and 2; neither names an edition, and no copy
+  is in the library. The files are listed with their locators in
+  `docs/sources/citation-sweep/13-measure-theory.md`. Read Folland and
+  record the verdicts there, or cite a work that can be read: Axler,
+  *Measure, Integration & Real Analysis* (2020), in the library, covers
+  the same ground: outer measure and measures (chapter 2), the integral
+  with monotone and dominated convergence (3.11, 3.31), and products with
+  Tonelli's and Fubini's theorems (section 5B).

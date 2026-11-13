@@ -16,7 +16,9 @@
 
     Original, following Axler, *Measure, Integration & Real Analysis*
     (Springer GTM 282, 2020; author's PDF dated 12 June 2026),
-    Definition 2.6 and 2.7 (p. 16) and Exercise 2A.2 (p. 23).
+    Definition 2.6 and 2.7 (p. 16) and Exercise 2A.2 (p. 23). Both
+    theorems are stated under [ExcludedMiddle], which [lebesgue_outer]
+    itself needs.
 
     Contents:
     1. Translates and dilates

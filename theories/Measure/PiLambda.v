@@ -13,7 +13,11 @@
     Re-proved from FormalML ProbTheory/Dynkin ([Pi_system],
     [Lambda_system], [Pi_Lambda_sa]; the module names no author; IBM's
     FormalML project); Durrett, *Probability: Theory and Examples*,
-    section 2.1 and appendix A, for the statements.
+    5th edition (version of January 11, 2019), section 2.1 and appendix
+    A (pp. 456–457, Theorem A.1.4 and its proof), for the statements.
+    Durrett's λ-systems are closed under proper differences and
+    increasing unions; these, as FormalML's, under complements and
+    disjoint unions, an equivalent definition.
     Changes: the families as predicates in [Type] rather than [Prop],
     membership a proposition as a law; the complement law asks for any
     subset with the complement's members, as [IsSigmaAlgebra]'s does,

@@ -10,8 +10,12 @@
     a W-type and so a set, so every member of the generated σ-algebra
     has a tree.
 
-    Original; Durrett, *Probability: Theory and Examples*, appendix A,
-    for the statement of Dynkin's theorem.
+    Original; Durrett, *Probability: Theory and Examples*, 5th edition
+    (version of January 11, 2019), Theorem A.1.4, p. 456, for the
+    statement of Dynkin's theorem, which [dynkin_choice] proves under
+    [ExcludedMiddle] and [HasTrChoice 0 nat], for λ-systems closed under
+    complements and disjoint unions where Durrett's are closed under
+    proper differences and increasing unions (an equivalent definition).
 
     Contents:
     1. Trees and the subsets they name
