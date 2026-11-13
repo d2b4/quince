@@ -39,7 +39,7 @@ From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsT
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences FunctionLimits Continuity Derivatives ExtremeValue
   Integral IntegralLinear IntegralContinuous IntegralPositive ImproperShift IntegrationRules
-  Primitive.
+  Primitive SubstitutionOn.
 Local Open Scope hierarchy_scope.
 
 (** * 1. Variations *)
@@ -96,15 +96,6 @@ Proof.
   rewrite (hz _ k1 k2) in H.
   assert (e : (F x - F x) / k = 0) by ring_paths. rewrite e in H.
   rewrite Rdist_sym, Rdist_0_r in H. exact (Rlt_irrefl _ H).
-Qed.
-
-(** A map continuous on [[a, b]], read through the clamp onto [[a, b]], is continuous
-    everywhere, and agrees with the map on [[a, b]]. *)
-Lemma continuity_pt_clamped (xi : R -> R) (a b : R) (hab : a ≤ b) (hc : continuous_on xi a b)
-  (x : R) : continuity_pt (fun t => xi (clamp a b t)) x.
-Proof.
-  exact (continuity_pt_comp (clamp a b) xi x (continuity_pt_clamp a b x)
-           (hc _ (clamp_lo a b x) (clamp_hi a b x hab))).
 Qed.
 
 Example clamp_inside_ab (xi : R -> R) (a b x : R) (ax : a ≤ x) (xb : x ≤ b)

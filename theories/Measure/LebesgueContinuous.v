@@ -28,7 +28,7 @@ From Quince.Hierarchy Require Import Operations Notations Orders Projective.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Continuity ExtremeValue Integral IntegralContinuous
-  ImproperShift.
+  ImproperShift SubstitutionOn.
 From Quince.Topology Require Import RealMetric CompactInterval.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedSeries LebesgueBorel
   MeasurableReal Integrable IndicatorReal LebesgueIntervals LebesgueRiemann.
@@ -82,8 +82,7 @@ Section ContinuousOn.
 
   Lemma continuity_clamped (x : R) : continuity_pt clamped x.
   Proof.
-    refine (continuity_pt_comp (clamp a b) g x (continuity_pt_clamp _ _ x) _).
-    exact (hc _ (clamp_lo _ _ _) (clamp_hi _ _ _ hab)).
+    exact (continuity_pt_clamped g a b hab hc x).
   Qed.
 
   Lemma clamped_on (y : R) (p : a ≤ y) (q : y ≤ b) : g y = clamped y.
