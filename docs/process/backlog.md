@@ -448,6 +448,28 @@ maintain status columns. Pitfalls met while proving are in
   needs `GammaComplex`'s improper integrals read as Lebesgue integrals on
   the half-line, with `Measure/ComplexFubini` for the swap. Either is a row
   of its own, for the owner, before (d3).
+- 2026-11-13: map row The Gamma function (c2c) in
+  `docs/concept-map/05-analysis.md`, the duplication formula for complex
+  `s`, is blocked with (b4b) and (d3): the real proof goes through
+  Bohr–Mollerup, which has no complex form, and continuation from the
+  reals needs `Γ` holomorphic on `Re s > 0`, which no row holds.
+- 2026-11-13: the first seven absent rows of
+  `docs/concept-map/06-probability.md`, Probability axioms and elementary
+  theorems (b), Expectation and variance identities (b), Moments of a
+  random variable (b), Correlation (b), Covariance (b), Model evidence (b)
+  and (b2), are blocked: each states a StatProofBook page for events of a
+  probability space or for random variables, which `Probability/` and
+  `Measure/` hold (`ProbabilityMeasure`'s `ProbabilitySpace`,
+  `Probability/Expectation`). A formal proof of a StatProofBook page is a
+  share-alike adaptation that stays in `theories/StatsBook/`
+  (`docs/standards/licensing.md`), and `StatsBook/` may not import
+  `Probability/` or `Measure/` (`docs/standards/imports-and-layers.md`).
+  For the owner: let `StatsBook/` import `Measure/` and `Probability/`
+  (neither imports `StatsBook/`, so no cycle), or take these statements
+  from a permissive source (Mathlib, statements only, which licensing.md
+  allows as original MIT) and prove them in `Probability/`. Batch 192
+  took Logistic regression (b), the first row after them that needs only
+  real arithmetic.
 - 2026-11-12: `scripts/verify.py` took 526 s of its 570 s bound in batch
   118, after header-only edits to 17 `theories/Numbers/` files (batch
   117's run, after new Analysis files, took about 490 s). Most of it is
