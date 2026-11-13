@@ -10,8 +10,9 @@
 
     Original, following Forster, Kirst and Wehr, "Completeness theorems
     for first-order logic analysed in constructive type theory
-    (extended version)", arXiv 2006.04399v2, p. 9 (the syntactic model
-    and its equivalence with the theory, Theorem 12) and the proof of
+    (extended version)", arXiv 2006.04399v2, p. 9 (the syntactic model,
+    its equivalence with the theory, and the proof of Theorem 12, which
+    [Logic/TarskiComplete]'s model existence completes) and the proof of
     Lemma 18 (pp. 10-11): the model with [A := ⊥ ∈ T']. The paper's
     models are classical when they validate Peirce's law for every
     formula of its language, the [→, ∀, ⊥] fragment; here

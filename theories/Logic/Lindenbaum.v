@@ -17,7 +17,10 @@
     Original, following Forster, Kirst and Wehr, "Completeness theorems
     for first-order logic analysed in constructive type theory (extended
     version)", arXiv 2006.04399v2, Fact 72, Theorem 74 (p. 25), Fact 76
-    and Theorem 79 (pp. 25-26). The paper keeps the Lindenbaum algebra a
+    for [⊢i := ⊢c] and Theorem 79 (pp. 25-26), the theorems for
+    quantifier-free formulas over [prop_sig A] valid in every Heyting or
+    Boolean algebra, where the paper's range over all formulas valid in
+    every complete one. The paper keeps the Lindenbaum algebra a
     preorder and completes it (Fact 68) for the first-order case; for
     propositional completeness the algebra itself is the universal one,
     and here it is quotiented onto Quince's lattice classes.

@@ -8,8 +8,9 @@
 
     Original, following Forster, Kirst and Wehr, "Completeness theorems
     for first-order logic analysed in constructive type theory (extended
-    version)", arXiv 2006.04399v2, Definition 51 and Lemma 52 (2) (p. 19), there with
-    unscoped contexts and LJT derivations; here with
+    version)", arXiv 2006.04399v2, Definition 51 and the hypothesis of
+    Lemma 52 (2) (p. 19), which [Logic/StandardComplete] proves; there
+    with unscoped contexts and LJT derivations; here with
     [Logic/UniversalModel]'s scoped worlds and G3.
 
     Contents:

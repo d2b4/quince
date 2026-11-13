@@ -116,7 +116,17 @@ A row names the source's version and the locator read, and the date.
    overstated (`GlueEquivExtension` cited Corollary 10 of Cohen et al. for
    the step of its proof before Lemma 5, `RewritingDiamond` Hindley's lemma
    for any family for two relations), each leaving an absent row; three cited
-   a wrong page, definition or UniMath name. Section 18 is next.
+   a wrong page, definition or UniMath name. Batch 164 (2026-11-12)
+   swept section 18's two unswept files, `Complexity/Cost` and
+   `Amortised`, source unread (Danielsson's POPL 2008 paper, whose
+   author's server did not answer; their other works read and as cited),
+   and section 19's 21, all under `theories/Logic/`, which finished both:
+   14 differ and say so; 5 were overstated, citing a whole definition,
+   theorem or list of items for the part the file proves (`NdNegation`,
+   `Lindenbaum`, `StandardModel`, `SyntacticModel`, `TarskiModel`),
+   leaving the absent rows Propositional and first-order logic (b3) and
+   Tarski semantics (b3b) and (c2) for the remainders of the files that
+   differ; `NdcTheoryLaws` cited the wrong page. Section 20 is next.
 
 The back-fill of 2026-11-11 gave the 92 verdicts "differs, says so" and
 "overstated, reworded" recorded before batch 22 their remainders under
@@ -139,11 +149,11 @@ none overstated, but one cited the wrong page and one the wrong section.
 
 | Verdict | Files |
 | --- | --- |
-| matches | 1222 |
-| differs, says so | 814 |
-| overstated, reworded | 392 |
-| wrong result or page | 240 |
-| source unread | 135 |
+| matches | 1223 |
+| differs, says so | 828 |
+| overstated, reworded | 397 |
+| wrong result or page | 241 |
+| source unread | 137 |
 
 ## Report (2026-11-11)
 

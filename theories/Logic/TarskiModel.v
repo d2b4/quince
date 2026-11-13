@@ -15,8 +15,10 @@
 
     Original, following Forster, Kirst and Wehr, "Completeness theorems
     for first-order logic analysed in constructive type theory (extended
-    version)", arXiv 2006.04399v2, Definition 9 (p. 7) for the [→, ∀,
-    ⊥] fragment, extended to the whole language by the clauses of
+    version)", arXiv 2006.04399v2, Definition 9 (p. 7), its models and
+    satisfaction (classical models and validity are in
+    [Logic/TarskiSound]), for the [→, ∀, ⊥] fragment, extended to the
+    whole language by the clauses of
     section 3.2 (p. 11), truncated, and the satisfaction relation
     relaxed at [⊥] to a proposition [A] as on p. 10.
 

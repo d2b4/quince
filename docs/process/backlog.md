@@ -626,3 +626,12 @@ maintain status columns. Pitfalls met while proving are in
   `ps2pdf` absent); a work served only as PostScript had to be converted
   with a ghostscript unpacked into a scratch directory. Add ghostscript
   to the machine's setup notes, or record the workaround.
+- 2026-11-12: `Complexity/Cost` and `Amortised` cite Danielsson,
+  "Lightweight semiformal time complexity analysis for purely functional
+  data structures" (POPL 2008, author's version), section 3, p. 2, and
+  section 9.3, p. 8, as ledger notes 94 and 95 of `Original-Analysis.md`
+  took them from `docs/hints/18-complexity.md`; the citation sweep (batch
+  164) could not read the paper, since the author's server
+  (`www.cse.chalmers.se/~nad/publications/`) did not answer. Read the two
+  sections (the paper is also a chapter of Danielsson's PhD thesis) and
+  record the verdicts in `docs/sources/citation-sweep/18-complexity.md`.

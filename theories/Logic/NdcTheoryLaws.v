@@ -9,7 +9,7 @@
 
     Original, following Forster, Kirst and Wehr, "Completeness theorems
     for first-order logic analysed in constructive type theory
-    (extended version)", arXiv 2006.04399v2, section 2 (p. 6), where
+    (extended version)", arXiv 2006.04399v2, section 2.2 (p. 5), where
     [T ⊢c φ] means [Γ ⊢c φ] for some [Γ ⊆ T].
 
     Contents:

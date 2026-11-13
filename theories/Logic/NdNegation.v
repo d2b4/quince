@@ -8,9 +8,13 @@
 
     Original, following Ferreira and Oliva, "On various negative
     translations", Classical Logic and Computation 2010, EPTCS 47
-    (2011), pp. 21-33 (arXiv 1101.5442v1), Lemma 1 (p. 23), items 1 to
-    4, which states them in intuitionistic logic and omits the proofs;
-    the derivations are this file's.
+    (2011), pp. 21-33 (arXiv 1101.5442v1), Lemma 1 (p. 23), which
+    states its items in intuitionistic logic and omits the proofs; the
+    derivations are this file's. Items 1 and 3 appear composed with
+    items 9 and 11, as [¬¬(A ∧ B) ↔ ¬¬A ∧ ¬¬B] and
+    [¬¬(A → B) ↔ (¬¬A → ¬¬B)]; of items 2 and 4 only the
+    left-to-right halves are stated, their converses following from
+    [A → ¬¬A] and monotonicity.
 
     Contents:
     1. Structural rules
