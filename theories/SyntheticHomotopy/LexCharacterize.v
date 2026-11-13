@@ -2,7 +2,11 @@
     Theorem 3.1 of Rijke, Shulman and Spitters (RSS), "Modalities in
     homotopy type theory", arXiv:1706.07526v6, read in that version,
     implies that a modality is lex, as does the universe
-    of modal types being modal (Theorem 3.11 (iii)).
+    of modal types being modal (Theorem 3.11 (iii)). Items (i), (iii),
+    (iv), (vii), (xi) and (xiii) are proved to imply lexness, pp. 44-45;
+    (xi), 2-out-of-3 for connected maps, is assumed only as left
+    cancellation, a weaker hypothesis. The other items' implications are
+    not proved here.
 
     Re-proved from Coq-HoTT Modalities.Lex (lines 207-338), with
     upstream's definitions and proofs.
@@ -54,7 +58,8 @@ Section ImpliesLex.
     exact (O_lex_leq_inO_TypeO O O).
   Defined. (* data: the descent data *)
 
-  (** RSS Theorem 3.1 (xi) implies lex-ness *)
+  (** RSS Theorem 3.1 (xi) implies lex-ness; only its left cancellation
+      of connected maps is assumed *)
   Definition lex_from_cancelL_conn_map
              (cancel : forall {Y X Z : Type} (f : Y -> X) (g : X -> Z),
                  (IsConnMap O (g o f)) -> (IsConnMap O g)

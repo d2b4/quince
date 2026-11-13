@@ -86,6 +86,20 @@ The HoTT Book, first edition, and Sojakova, van Doorn and Rijke, "Sequential Col
   `k`-truncated (`k`-connected) `τ∞` and `ι(0)`; section 32, Colimits of
   diagrams (c).
 
+Rijke, Shulman and Spitters, arXiv 1706.07526v6 (batch 203):
+
+- arXiv 1706.07526v6, Corollary 3.12, p. 48: nullification at a family of
+  mere propositions is a lex modality; section 32, Modalities (b).
+- arXiv 1706.07526v6, Theorem 3.29, p. 55: a family of accessible
+  reflective subuniverses indexed by a type in `U` has a canonical meet,
+  accessible, and a modality or topological if each is; section 32,
+  Modalities (b).
+- arXiv 1706.07526v6, Example 3.31, p. 55: for lex `○`, the composite
+  `○ ∘ Trₙ` is the meet `○ ∧ Trₙ`; section 32, Modalities (b).
+- arXiv 1706.07526v6, Example 3.32, p. 55: if every `◇`-modal type is
+  `○`-connected, `○◇` is the meet `○ ∧ ◇` (`○` strongly disjoint from
+  `◇`); section 32, Modalities (b).
+
 ## Files
 
 | File | Verdict | Read | Note |
@@ -280,3 +294,23 @@ The HoTT Book, first edition, and Sojakova, van Doorn and Rijke, "Sequential Col
 | `theories/SyntheticHomotopy/FractureOpenClosed.v` | matches | Coq-HoTT at `fd312335`, `Modalities/Fracture.v`, lines 156–212 (51 non-blank), 2026-11-13 | four statements upstream's and two original Examples, as the ledger row says |
 | `theories/SyntheticHomotopy/FractureTheorem.v` | matches | Coq-HoTT at `fd312335`, `Modalities/Fracture.v`, lines 1–154 (130 non-blank), 2026-11-13 | eleven statements upstream's; the header's line 155 is blank |
 | `theories/SyntheticHomotopy/FreeIntQuotient.v` | overstated, reworded | Coq-HoTT at `fd312335`, `HIT/FreeIntQuotient.v`, lines 7–101 (87 non-blank), 2026-11-13 | one statement upstream's, `isset_RmodZ`; the header said the set-quotient of the action needs no 0-truncation, which upstream leaves as a TODO (line 99) and neither proves; header and map row reworded. No remainder: upstream proves no more |
+| `theories/SyntheticHomotopy/ImpredNat.v` | matches | Coq-HoTT at `fd312335`, `Metatheory/Nat.v`, lines 194–386 (173 non-blank), 2026-11-13 | nineteen statements upstream's and two Examples; the module's introduction gives the topos remark; lines 194 and 386 are blank, the five files partitioning the module |
+| `theories/SyntheticHomotopy/ImpredNatAdd.v` | wrong result or page | Coq-HoTT at `fd312335`, `Metatheory/Nat.v`, lines 458–546 (76 non-blank), 2026-11-13 | eleven statements upstream's and two Examples; the ledger row gave 77 lines, and `ImpredNatOrder`'s 188 for 189, the pair's sum right; now 76 |
+| `theories/SyntheticHomotopy/ImpredNatOrder.v` | wrong result or page | Coq-HoTT at `fd312335`, `Metatheory/Nat.v`, lines 547–760 (189 non-blank), 2026-11-13 | twenty-four statements upstream's; the ledger row gave 188 lines; now 189 |
+| `theories/SyntheticHomotopy/ImpredNatRec.v` | matches | Coq-HoTT at `fd312335`, `Metatheory/Nat.v`, lines 761–1088 (305 non-blank), 2026-11-13 | twenty-two statements upstream's and one Example; `contr_NRec` is the universal property the header names |
+| `theories/SyntheticHomotopy/JoinAssoc.v` | matches | Coq-HoTT at `fd312335`, `Homotopy/Join/JoinAssoc.v`, lines 149–175 and 217–311 (106 non-blank), 2026-11-13 | upstream's statements, `Join` as `JoinT`, and one Example; lines 175 and 311 are blank |
+| `theories/SyntheticHomotopy/JoinEmpty.v` | matches | Coq-HoTT at `fd312335`, `Homotopy/Join/Core.v`, lines 901–998 (82 non-blank), 2026-11-13 | upstream's statements, `Join` as `JoinT`, and five Examples |
+| `theories/SyntheticHomotopy/JoinFunctor.v` | matches | Coq-HoTT at `fd312335`, `Homotopy/Join/Core.v`, lines 574–676 (91 non-blank), 2026-11-13 | upstream's statements, `Join` as `JoinT`; the uncurried functor instances the ledger names, and two Examples |
+| `theories/SyntheticHomotopy/JoinHexagon.v` | matches | Coq-HoTT at `fd312335`, `Homotopy/Join/JoinAssoc.v`, lines 312–435 (118 non-blank), 2026-11-13 | five statements upstream's and one Example; the permutations (1,2), (2,3) and order three as upstream's comment gives them |
+| `theories/SyntheticHomotopy/JoinSusp.v` | matches | Coq-HoTT at `fd312335`, `Homotopy/Join/JoinSusp.v` (78 non-blank), 2026-11-13 | upstream's statements, `emap Susp` as `equiv_functor_susp` and `psusp X` as `[Susp X, North]`, as the header says |
+| `theories/SyntheticHomotopy/JoinSym.v` | matches | Coq-HoTT at `fd312335`, `Homotopy/Join/Core.v`, lines 677–820 (124 non-blank), 2026-11-13 | upstream's statements, composition diagrammatic as the header says, and four Examples |
+| `theories/SyntheticHomotopy/JoinTrunc.v` | matches | Coq-HoTT at `fd312335`, `Homotopy/Join/Core.v`, lines 821–900 (72 non-blank), 2026-11-13 | five statements upstream's and two Examples |
+| `theories/SyntheticHomotopy/LexCharacterize.v` | differs, says so | Coq-HoTT at `fd312335`, `Modalities/Lex.v`, lines 207–338 (122 non-blank); Rijke, Shulman and Spitters, arXiv 1706.07526v6, Theorem 3.1, pp. 44–45, and Theorem 3.11, p. 48, rendered, 2026-11-13 | seven statements upstream's; items (i), (iii), (iv), (vii), (xi), (xiii) and 3.11 (iii) each imply lexness, as cited, but (xi), 2-out-of-3, is assumed only as left cancellation, now named in header, docstring and ledger row; the other items' implications go to Modalities (b2) |
+| `theories/SyntheticHomotopy/LexReflective.v` | matches | Coq-HoTT at `fd312335`, `Modalities/Lex.v`, lines 339–445 (100 non-blank), 2026-11-13 | four statements upstream's and two Examples; Anel, Biedermann, Finster and Joyal, credited as upstream cites them, without a locator, were not read |
+| `theories/SyntheticHomotopy/Limit.v` | wrong result or page | Coq-HoTT at `fd312335`, `Limits/Limit.v`, lines 1–189 (150 non-blank), 2026-11-13 | upstream's statements over `PreGraph`, and three Examples; the ledger row gave 189 lines, the raw count; now 150. `Cone`'s row, swept earlier, gave 247 for lines 1–95; now 73 |
+| `theories/SyntheticHomotopy/LoopSuspAdjoint.v` | wrong result or page | Coq-HoTT at `fd312335`, `Pointed/pSusp.v`, lines 198–305 (98 non-blank), 2026-11-13 | five statements upstream's with `fmap` as `ploops_fun`, `psusp_fun`; upstream's `is1natural_` and `natequiv_loop_susp_adjoint_r` are `loop_susp_adjoint_nat_r`, as header and ledger say; the ledger row gave 97 lines; now 98 |
+| `theories/SyntheticHomotopy/ModalityMeet.v` | differs, says so | Coq-HoTT at `fd312335`, `Modalities/Meet.v`, lines 1–148 (112 non-blank); Rijke, Shulman and Spitters, arXiv 1706.07526v6, Theorem 3.30, p. 55, rendered, 2026-11-13 | nineteen statements upstream's, `Meet`, `Plus` as `MeetRSU`, `PlusRSU`, and two Examples; the header names Theorem 3.30's first sentence as proved and its second as not, now in the ledger row too; remainder Modalities (b3) |
+| `theories/SyntheticHomotopy/ModalityMeetLex.v` | matches | Coq-HoTT at `fd312335`, `Modalities/Meet.v`, lines 149–341 (177 non-blank), 2026-11-13 | fourteen statements upstream's and one Example; the hypothesis that plus inverts plus-connected embeddings is upstream's, as the header says |
+| `theories/SyntheticHomotopy/OpenModality.v` | matches | Coq-HoTT at `fd312335`, `Modalities/Open.v` (75 non-blank), 2026-11-13 | upstream's statements and two Examples; no other work cited |
+| `theories/SyntheticHomotopy/QuotientChoice.v` | wrong result or page | Coq-HoTT at `fd312335`, `Colimits/Quotient/Choice.v`, lines 1–168 (145 non-blank), 2026-11-13 | upstream's statements and one Example; the ledger row gave 282 lines, the module's non-blank count, for this file and for `QuotientChoiceInd`; now 145 |
+| `theories/SyntheticHomotopy/QuotientChoiceInd.v` | wrong result or page | Coq-HoTT at `fd312335`, `Colimits/Quotient/Choice.v`, lines 170–325 (137 non-blank), 2026-11-13 | upstream's statements and two Examples; the ledger row gave 282 lines, the whole module's; now 137 |

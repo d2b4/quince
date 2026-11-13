@@ -226,6 +226,17 @@ A row names the source's version and the locator read, and the date.
    32's other 32 are next, and section 6's `StatsBook/CorrSampZ`,
    `WaldMomeEst`, `Anova1OlsUnique` and `Anova1FolsRepara`, landed since
    its sweep.
+   Batch 203 (2026-11-13) swept the next twenty by path, from
+   `SyntheticHomotopy/ImpredNat` to `QuotientChoiceInd`: twelve match;
+   six ledger rows gave wrong line counts (`ImpredNatAdd`,
+   `ImpredNatOrder`, `Limit`, `LoopSuspAdjoint`, `QuotientChoice`,
+   `QuotientChoiceInd`, the last two the whole module's), as did the
+   swept `Cone`'s, all corrected; `LexCharacterize` assumes Theorem 3.1
+   (xi) of Rijke, Shulman and Spitters only as left cancellation, now
+   said, and `ModalityMeet` proves Theorem 3.30's first sentence, as it
+   said. Remainders: Modalities (b2) extended, (b3) added. Four
+   candidates from pp. 48 and 55. Section 32's last twelve, from
+   `SequentialPaths` to `TorusHomotopy`, are next, and section 6's four.
 
 The back-fill of 2026-11-11 gave the 92 verdicts "differs, says so" and
 "overstated, reworded" recorded before batch 22 their remainders under
@@ -250,10 +261,10 @@ row: all three overstated, citing a Banach algebra's results for operators.
 
 | Verdict | Files |
 | --- | --- |
-| matches | 1299 |
-| differs, says so | 872 |
+| matches | 1311 |
+| differs, says so | 874 |
 | overstated, reworded | 409 |
-| wrong result or page | 250 |
+| wrong result or page | 256 |
 | source unread | 137 |
 
 ## Report (2026-11-11)
@@ -420,4 +431,4 @@ proposes map rows.
 | 26. Fourier and harmonic analysis | 49 | 12 | [26-fourier.md](citation-sweep/26-fourier.md) |
 | 27. Functional analysis and operator theory | 9 | 7 | [27-functional-analysis.md](citation-sweep/27-functional-analysis.md) |
 | 31. Synthetic homotopy theory | 42 | 13 | [31-synthetic-homotopy.md](citation-sweep/31-synthetic-homotopy.md) |
-| 32. Coq-HoTT outside the closed core | 190 | 19 | [32-coq-hott-outside-core.md](citation-sweep/32-coq-hott-outside-core.md) |
+| 32. Coq-HoTT outside the closed core | 210 | 23 | [32-coq-hott-outside-core.md](citation-sweep/32-coq-hott-outside-core.md) |

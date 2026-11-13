@@ -270,7 +270,7 @@
 | HoTT.Modalities.Separated (lines 1–149) | `theories/SyntheticHomotopy/SeparatedTypes.v` | 127 | mechanical [294] |
 | HoTT.Modalities.Separated (lines 150–213) | `theories/SyntheticHomotopy/SeparatedReflection.v` | 57 | mechanical [294] |
 | HoTT.Modalities.Lex (lines 1–206) | `theories/SyntheticHomotopy/LexModality.v` | 177 | mechanical [295]; RSS Theorem 3.1's items from lexness, without (ii) and (v), and (xi) as left cancellation; Corollary 3.9 for `n`-types, not `n`-truncated maps |
-| HoTT.Modalities.Lex (lines 207–338) | `theories/SyntheticHomotopy/LexCharacterize.v` | 122 | mechanical [295] |
+| HoTT.Modalities.Lex (lines 207–338) | `theories/SyntheticHomotopy/LexCharacterize.v` | 122 | mechanical [295]; Rijke, Shulman and Spitters' Theorem 3.1 (xi), 2-out-of-3 for connected maps, is assumed only as left cancellation |
 | HoTT.Modalities.Lex (lines 339–445) | `theories/SyntheticHomotopy/LexReflective.v` | 100 | mechanical [295] |
 | HoTT.Modalities.Topological | `theories/SyntheticHomotopy/TopologicalModality.v` | 129 | mechanical [295] |
 | HoTT.Modalities.Open | `theories/SyntheticHomotopy/OpenModality.v` | 75 | mechanical [295] |
@@ -278,7 +278,7 @@
 | HoTT.Modalities.Fracture (lines 1–155) | `theories/SyntheticHomotopy/FractureTheorem.v` | 130 | mechanical [305] |
 | HoTT.Modalities.Fracture (lines 156–212) | `theories/SyntheticHomotopy/FractureOpenClosed.v` | 51 | mechanical [305]; extended: the examples `ispullback_fracture_open_closed`, `equiv_fracture_open_closed` are original |
 | HoTT.Modalities.CoreflectiveSubuniverse | `theories/SyntheticHomotopy/CoreflectiveSubuniverse.v` | 118 | mechanical [295] |
-| HoTT.Modalities.Meet (lines 1–148) | `theories/SyntheticHomotopy/ModalityMeet.v` | 112 | mechanical [295] |
+| HoTT.Modalities.Meet (lines 1–148) | `theories/SyntheticHomotopy/ModalityMeet.v` | 112 | mechanical [295]; the first sentence of Rijke, Shulman and Spitters' Theorem 3.30, not its second |
 | HoTT.Modalities.Meet (lines 149–341) | `theories/SyntheticHomotopy/ModalityMeetLex.v` | 177 | mechanical [295] |
 | HoTT.Algebra.AbSES.SixTerm (`cyclic'` to `ext_cyclic_ab`) | `theories/Algebra/AbExtCyclic.v` | 248 | reproved [201] |
 | HoTT.Categories.Category.Sigma.Core, Sigma.OnObjects, Sigma.OnMorphisms, Subcategory.Full, Subcategory.Wide | `theories/Categories/SigmaCategory.v` | 414 | reproved [202] |
@@ -383,10 +383,10 @@
 | HoTT.Diagrams.Span | `theories/SyntheticHomotopy/DiagramShapes.v` | 35 | adapted [276] |
 | HoTT.Diagrams.ParallelPair (parallel_pair, the cocone; parallel_pair_graph covered by Combinatorics/Graph's `parallel_pair_graph`) | `theories/SyntheticHomotopy/DiagramShapes.v` | 34 | adapted [276] |
 | HoTT.Diagrams.Sequence (Sequence, Build_Sequence, equiv_sequence; sequence_graph covered by Categories/Chain's `nat_graph`) | `theories/SyntheticHomotopy/DiagramShapes.v` | 52 | adapted [276] |
-| HoTT.Diagrams.Cone (lines 1–95: Cone, path_cone, cone_precompose, UniversalCone) | `theories/SyntheticHomotopy/Cone.v` | 247 | adapted [277] |
+| HoTT.Diagrams.Cone (lines 1–95: Cone, path_cone, cone_precompose, UniversalCone) | `theories/SyntheticHomotopy/Cone.v` | 73 | adapted [277] |
 | HoTT.Diagrams.Cone (lines 92–246: section FunctorialityCone) | `theories/SyntheticHomotopy/ConeFunctor.v` | 133 | adapted [277] |
 | HoTT.Diagrams.ConstantDiagram | `theories/SyntheticHomotopy/ConstantDiagram.v` | 71 | adapted [277] |
-| HoTT.Limits.Limit | `theories/SyntheticHomotopy/Limit.v` | 189 | adapted [277] |
+| HoTT.Limits.Limit | `theories/SyntheticHomotopy/Limit.v` | 150 | adapted [277] |
 | HoTT.Limits.Equalizer | `theories/SyntheticHomotopy/Equalizer.v` | 32 | adapted [277] |
 | HoTT.EquivGroupoids | `theories/SyntheticHomotopy/EquivGroupoid.v` | 222 | adapted [278] |
 | HoTT.Equiv.Relational | `theories/SyntheticHomotopy/RelEquiv.v` | 64 | adapted [278] |
@@ -413,8 +413,8 @@
 | HoTT.Colimits.Sequential (lines 266–370: FibSequence, sig_seq, fib_seq_to_seq, equiv_fib_seq_to_seq, fib_seq_to_type_fam, seq_colim_sum_to_sum_seq_colim) | `theories/SyntheticHomotopy/FibSequence.v` | 552 | adapted [282] |
 | HoTT.Colimits.Sequential (lines 371–578: seq_colim_sum_ind, seq_colim_sum_rec, seq_colimit_sum_uniq, equiv_seq_colim_sum_to_sum_seq_colim) | `theories/SyntheticHomotopy/SequentialSigma.v` | 552 | adapted [282] |
 | HoTT.Colimits.Sequential (lines 579–631: path_seq, equiv_path_colim_zero, equiv_path_colim, trunc_seq_colim) | `theories/SyntheticHomotopy/SequentialPaths.v` | 552 | adapted [282] |
-| HoTT.Colimits.Quotient.Choice (lines 1–168: HasQuotientChoice, equiv_has_tr0_choice_has_quotient_choice) | `theories/SyntheticHomotopy/QuotientChoice.v` | 282 | adapted [282] |
-| HoTT.Colimits.Quotient.Choice (lines 170–325: choose_quotient_ind, choose_quotient_rec and their computation rules) | `theories/SyntheticHomotopy/QuotientChoiceInd.v` | 282 | adapted [282] |
+| HoTT.Colimits.Quotient.Choice (lines 1–168: HasQuotientChoice, equiv_has_tr0_choice_has_quotient_choice) | `theories/SyntheticHomotopy/QuotientChoice.v` | 145 | adapted [282] |
+| HoTT.Colimits.Quotient.Choice (lines 170–325: choose_quotient_ind, choose_quotient_rec and their computation rules) | `theories/SyntheticHomotopy/QuotientChoiceInd.v` | 137 | adapted [282] |
 | HoTT.Colimits.CoeqUnivProp (lines 1–117: section UnivProp, Coeq_ind_type, Coeq_ind_data and its displayed 0-groupoid, Coeq_ind_inv, issurjinj_Coeq_ind_inv, equiv_0gpd_Coeq_ind) | `theories/SyntheticHomotopy/CoeqUnivProp.v` | 204 | adapted [283] |
 | HoTT.Colimits.CoeqUnivProp (lines 119–228: section UnivPropNat, functor_Coeq_ind_data, functor_Coeq_ind_type, their 0-functors, Coeq_ind_inv_nat) | `theories/SyntheticHomotopy/CoeqUnivPropNat.v` | 100 | adapted [283] |
 | HoTT.Homotopy.InjectiveTypes.TypeFamKanExt (lines 1–141: LeftKanFam, RightKanFam, isext_leftkanfam, isext_rightkanfam, equiv_leftkanfam, equiv_rightkanfam, MapFam, units and counits) | `theories/SyntheticHomotopy/TypeFamKanExt.v` | 281 | adapted [284] |
@@ -555,7 +555,7 @@
 | HoTT.Spaces.NatSeq.Core | `theories/Hierarchy/NatSeq.v` | 59 | mechanical [333] |
 | HoTT.Spaces.List.Theory (whole, re-exported) | `theories/Hierarchy/ListTheory.v` | 0 | mechanical [334] |
 | HoTT.Pointed.pSusp (lines 1–197: ispointed_susp, ispointed_path_susp, ispointed_path_susp', psusp, is0functor_psusp, is1functor_psusp, Book_Loop_Susp_Adjunction.loop_susp_adjoint, loop_susp_unit, conn_map_loop_susp_unit, pequiv_ptr_loop_psusp, loop_susp_unit_natural, loop_susp_counit, loop_susp_counit_natural) | `theories/SyntheticHomotopy/PointedSusp.v` | 176 | adapted [312]; restated: the functor instances are `psusp_fun` on any map with `psusp_fun_homotopic`, `psusp_fun_idmap`, `psusp_fun_compose`; the book's adjunction is `loop_susp_adjoint_book` (the HoTT Book, first edition, Lemma 6.5.4, p. 193) |
-| HoTT.Pointed.pSusp (lines 198–end: loop_susp_triangle1, loop_susp_triangle2, loop_susp_adjoint, loop_susp_adjoint_nat_r, loop_susp_adjoint_nat_l, is1natural_loop_susp_adjoint_r, natequiv_loop_susp_adjoint_r) | `theories/SyntheticHomotopy/LoopSuspAdjoint.v` | 97 | adapted [312]; restated: `is1natural_loop_susp_adjoint_r` and `natequiv_loop_susp_adjoint_r` are the pointed homotopy `loop_susp_adjoint_nat_r` |
+| HoTT.Pointed.pSusp (lines 198–end: loop_susp_triangle1, loop_susp_triangle2, loop_susp_adjoint, loop_susp_adjoint_nat_r, loop_susp_adjoint_nat_l, is1natural_loop_susp_adjoint_r, natequiv_loop_susp_adjoint_r) | `theories/SyntheticHomotopy/LoopSuspAdjoint.v` | 98 | adapted [312]; restated: `is1natural_loop_susp_adjoint_r` and `natequiv_loop_susp_adjoint_r` are the pointed homotopy `loop_susp_adjoint_nat_r` |
 | HoTT.Metatheory.Core, HoTT.Metatheory.FunextVarieties | `theories/SyntheticHomotopy/FunextVarieties.v` | 10, 125 | adapted [287] |
 | HoTT.Metatheory.UnivalenceImpliesFunext | `theories/SyntheticHomotopy/UnivalenceImpliesFunext.v` | 85 | adapted [287] |
 | HoTT.Metatheory.ImpredicativeTruncation | `theories/SyntheticHomotopy/ImpredicativeTruncation.v` | 101 | adapted [287] |
@@ -563,8 +563,8 @@
 | HoTT.Metatheory.UnivalenceVarieties | `theories/SyntheticHomotopy/UnivalenceVarieties.v` | 79 | adapted [287]; restated: `VeryWeakUnivalence`'s fields carry the prefix `vwu_` |
 | HoTT.Metatheory.Nat (lines 1–193, 387–457) | `theories/SyntheticHomotopy/ImpredNatGraph.v` | 229 | adapted [288] |
 | HoTT.Metatheory.Nat (lines 194–386) | `theories/SyntheticHomotopy/ImpredNat.v` | 173 | adapted [288] |
-| HoTT.Metatheory.Nat (lines 458–546) | `theories/SyntheticHomotopy/ImpredNatAdd.v` | 77 | adapted [288] |
-| HoTT.Metatheory.Nat (lines 547–760) | `theories/SyntheticHomotopy/ImpredNatOrder.v` | 188 | adapted [288] |
+| HoTT.Metatheory.Nat (lines 458–546) | `theories/SyntheticHomotopy/ImpredNatAdd.v` | 76 | adapted [288] |
+| HoTT.Metatheory.Nat (lines 547–760) | `theories/SyntheticHomotopy/ImpredNatOrder.v` | 189 | adapted [288] |
 | HoTT.Metatheory.Nat (lines 761–1088) | `theories/SyntheticHomotopy/ImpredNatRec.v` | 305 | adapted [288]; restated: `srefine` in `contr_partial_Nrec_zero` leaves the instances `PropResizing`, `Univalence` and `IsEquiv` as goals, closed by `exact _` |
 | HoTT.Metatheory.PropTrunc | `theories/SyntheticHomotopy/PropTruncColimit.v` | 52 | adapted [304]; extended: `equiv_proptrunc_merely`, the agreement with the kernel's `merely`, is original |
 | HoTT.Spaces.Pos.Core (lines 1–125) | `theories/Numbers/Pos.v` | 99 | mechanical [289] |
