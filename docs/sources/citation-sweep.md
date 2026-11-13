@@ -154,7 +154,12 @@ A row names the source's version and the locator read, and the date.
    whose remainder is section 12's absent row Uniform limits into a
    metric space. Section 27 is finished. The unswept files the map names
    are now in sections 31 and 32, and in sections 2 to 5 the files that
-   landed after those sections were swept.
+   landed after those sections were swept. Batch 179 (2026-11-13) swept
+   section 31's ten, which finished it: `PrespectrumMap` credited
+   agda-unimath's `pointed-structure-equiv-Spectrum`, which is
+   `Spectrum`'s; `ClassifyingSpaceAdjoint` leaves out upstream's
+   naturality in `G`, now section 31's absent row Homotopy groups (b4b);
+   map row (d3b) understated `pin_sn`. Section 32 is next.
 
 The back-fill of 2026-11-11 gave the 92 verdicts "differs, says so" and
 "overstated, reworded" recorded before batch 22 their remainders under
@@ -179,10 +184,10 @@ row: all three overstated, citing a Banach algebra's results for operators.
 
 | Verdict | Files |
 | --- | --- |
-| matches | 1226 |
-| differs, says so | 840 |
+| matches | 1231 |
+| differs, says so | 844 |
 | overstated, reworded | 401 |
-| wrong result or page | 246 |
+| wrong result or page | 247 |
 | source unread | 137 |
 
 ## Report (2026-11-11)
@@ -348,5 +353,5 @@ proposes map rows.
 | 25. Complex analysis | 61 | 21 | [25-complex-analysis.md](citation-sweep/25-complex-analysis.md) |
 | 26. Fourier and harmonic analysis | 49 | 12 | [26-fourier.md](citation-sweep/26-fourier.md) |
 | 27. Functional analysis and operator theory | 9 | 7 | [27-functional-analysis.md](citation-sweep/27-functional-analysis.md) |
-| 31. Synthetic homotopy theory | 32 | 13 | [31-synthetic-homotopy.md](citation-sweep/31-synthetic-homotopy.md) |
+| 31. Synthetic homotopy theory | 42 | 13 | [31-synthetic-homotopy.md](citation-sweep/31-synthetic-homotopy.md) |
 | 32. Coq-HoTT outside the closed core | 140 | 10 | [32-coq-hott-outside-core.md](citation-sweep/32-coq-hott-outside-core.md) |

@@ -11,8 +11,9 @@
     Adapted from agda-unimath (commit 75518656), modules
     synthetic-homotopy-theory.prespectra
     ([pointed-structure-map-Prespectrum]),
-    synthetic-homotopy-theory.spectra ([is-spectrum-Prop],
-    [pointed-structure-equiv-Spectrum]) and
+    synthetic-homotopy-theory.spectra ([is-spectrum-Prop]; its
+    [pointed-structure-equiv-Spectrum] is SyntheticHomotopy/Spectrum's
+    [equiv_glue], not restated here) and
     synthetic-homotopy-theory.maps-of-prespectra
     ([coherence-map-Prespectrum], [map-Prespectrum],
     [id-map-Prespectrum]); the agda-unimath contributors. Upstream

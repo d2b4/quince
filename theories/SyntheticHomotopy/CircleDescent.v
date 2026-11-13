@@ -20,7 +20,11 @@
     descent for any type with a free loop satisfying the universal
     property of the circle; here it is stated for the kernel's
     [Circle], whose universal property is the kernel's
-    [equiv_Circle_rec].
+    [equiv_Circle_rec]. Upstream's uniqueness
+    ([unique-family-property-circle]) pairs a family with an
+    equivalence of descent data; [contr_circle_family_for_descent_data]
+    pairs it with a path, which [equiv_path_circle_descent_data] turns
+    into such an equivalence.
 
     Contents:
     1. Descent data and the family of descent data

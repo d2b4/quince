@@ -16,7 +16,8 @@
     [pequiv_ptr_rec]; here the equivalence [B (π_1 X) ≃* Tr 1 X] is built
     directly by the pointed recursion on [path_Tr], and the precomposition
     equivalences are proved here, so the adjunction is stated on the
-    functions it acts on. Naturality in [G] is upstream's; the forward
+    functions it acts on, without upstream's naturality in [G]
+    (section 31's Homotopy groups (b4b), absent); the forward
     naturality square is SyntheticHomotopy/ClassifyingSpaceFunctor's
     [bg_fmap_loops].
 
