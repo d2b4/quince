@@ -25,24 +25,6 @@ From Quince.StatsBook Require Import StatsLibList MeanMinimizesSse Anova1Ols.
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
-(** One group: a parameter with the same sum of squared errors as the
-    group's mean is the mean. *)
-Lemma sse_eq_mean (g : list R) (mu : R)
-  : (0 < length g)%nat -> sse mu g = sse (mean g) g -> mu = mean g.
-Proof.
-  intros Hpos Heq. rewrite (sse_decomp_mean g mu Hpos) in Heq.
-  pose proof (INR_length_pos g Hpos) as Hn.
-  assert (H0 : INR (length g) * ((mu - mean g) * (mu - mean g)) = 0).
-  { refine (_ @ ap (fun s => s - sse (mean g) g) Heq @ _); ring_paths. }
-  assert (Hsq : (mu - mean g) * (mu - mean g) = 0).
-  { pose (q := (mu - mean g) * (mu - mean g)). change (q = 0).
-    refine (_ @ (ap (fun t => t * q) (Rinv_l_left _ (Rlt_neq _ Hn)))^ @ _
-            @ ap (fun s => / INR (length g) * s) H0 @ _).
-    all: subst q; ring_paths. }
-  pose proof (OrderedSquares.square_zero _ Hsq) as Hz.
-  refine ((_ @ ap (fun s => s + mean g) Hz) @ _); ring_paths.
-Qed.
-
 (** The residual sum of squares at parameters other than the group
     means is never equal to its value at the means. *)
 Theorem anova1_ols_rss_eq (groups : list (list R)) (mus : list R)

@@ -1,6 +1,8 @@
 (** The sample mean minimises the sum of squared errors: for a non-empty
-    list of reals, the constant with the least sum of squared residuals
-    is the sample mean.
+    list of reals, no constant has a smaller sum of squared residuals
+    than the sample mean ([mean_minimizes_sse]), and a constant with the
+    mean's sum is the mean ([sse_eq_mean]), so the mean is the only
+    minimiser.
 
     Source: Original. The least-squares fact behind StatProofBook P369
     (anova1-ols) and P469 (mean-mse), which has no StatProofBook page
@@ -26,4 +28,22 @@ Proof.
   refine (Rle_rewrite_l _ (Rplus_le_compat_l (sse (mean l) l) 0 _
             (Rle_rewrite_r _ (Rmult_le_pos _ _ (INR_nonneg (length l))
                                 (Rle_0_sqr (c - mean l)))))); ring_paths.
+Qed.
+
+(** One group: a parameter with the same sum of squared errors as the
+    group's mean is the mean. *)
+Lemma sse_eq_mean (g : list R) (mu : R)
+  : (0 < length g)%nat -> sse mu g = sse (mean g) g -> mu = mean g.
+Proof.
+  intros Hpos Heq. rewrite (sse_decomp_mean g mu Hpos) in Heq.
+  pose proof (INR_length_pos g Hpos) as Hn.
+  assert (H0 : INR (length g) * ((mu - mean g) * (mu - mean g)) = 0).
+  { refine (_ @ ap (fun s => s - sse (mean g) g) Heq @ _); ring_paths. }
+  assert (Hsq : (mu - mean g) * (mu - mean g) = 0).
+  { pose (q := (mu - mean g) * (mu - mean g)). change (q = 0).
+    refine (_ @ (ap (fun t => t * q) (Rinv_l_left _ (Rlt_neq _ Hn)))^ @ _
+            @ ap (fun s => / INR (length g) * s) H0 @ _).
+    all: subst q; ring_paths. }
+  pose proof (OrderedSquares.square_zero _ Hsq) as Hz.
+  refine ((_ @ ap (fun s => s + mean g) Hz) @ _); ring_paths.
 Qed.

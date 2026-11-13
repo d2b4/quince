@@ -6,7 +6,8 @@
     takes for [m₀] the model with the constant regressor [1ₙ] alone;
     its least-squares fit is the data's mean, the unique minimiser of
     the residual sum of squares about a constant
-    ([const_fit_min], [const_fit_unique]), so [RSS₀] is D/tss's total
+    (StatsBook/MeanMinimizesSse's [mean_minimizes_sse] and
+    [sse_eq_mean]), so [RSS₀] is D/tss's total
     sum of squares ([tss], [const_rss_tss]) and [F] is
     StatsBook/FstatRsq's [fstat] ([fstat_cmp_const]). Part 2 of P442's
     theorem, its converse [R² = 1 - 1/(F (p-1)/(n-p) + 1)], is
@@ -39,9 +40,10 @@
     docs/sources/licenses/StatProofBook.md. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
-From Quince.Hierarchy Require Import List Operations Notations OrderedSquares.
+From Quince.Hierarchy Require Import List Operations Notations.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Derived.
-From Quince.StatsBook Require Import StatsLibList StatsLibRatios FstatRsq.
+From Quince.StatsBook Require Import StatsLibList StatsLibRatios FstatRsq
+  MeanMinimizesSse.
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
@@ -71,38 +73,6 @@ Qed.
 
 (** * 2. The constant-only model *)
 
-(** The mean minimises the residual sum of squares of the model
-    [yᵢ = β₀ + εᵢ] over [β₀]. *)
-Lemma const_fit_min (y : list R) (c : R)
-  : (0 < length y)%nat -> tss y <= sse c y.
-Proof.
-  intro h. rewrite (sse_decomp_mean y c h). unfold tss.
-  assert (e : sse (mean y) y = sse (mean y) y + 0) by ring_paths.
-  refine (transport (fun w => w <= _) e^ _).
-  apply Rplus_le_compat; [ exact (Rle_of_eq _ _ idpath) | ].
-  assert (e2 : INR (length y) * ((c - mean y) * (c - mean y))
-               = INR (length y) * (c - mean y) * (c - mean y)) by ring_paths.
-  refine (transport (fun w => 0 <= w) e2 _).
-  apply Rmult_le_pos; [ apply INR_nonneg | exact (Rle_0_sqr _) ].
-Qed.
-
-(** And it is the only minimiser. *)
-Lemma const_fit_unique (y : list R) (c : R)
-  : (0 < length y)%nat -> sse c y = tss y -> c = mean y.
-Proof.
-  intros h e. rewrite (sse_decomp_mean y c h) in e. unfold tss in e.
-  pose proof (INR_length_pos y h) as hn.
-  set (d := c - mean y) in e. set (n := INR (length y)) in *.
-  set (t := sse (mean y) y) in e.
-  assert (z : d * d = 0).
-  { assert (e3 : d * d = / n * ((t + n * d * d) - t))
-      by (field_paths; apply Rlt_Req_neq'; exact hn).
-    rewrite e3, e. ring_paths. }
-  pose proof (square_zero d z) as z2.
-  assert (e4 : c = d + mean y) by (unfold d; ring_paths).
-  rewrite e4, z2. ring_paths.
-Qed.
-
 (** So the constant-only model's residual sum of squares, at its
     least-squares estimate, is the total sum of squares. *)
 Lemma const_rss_tss (y : list R) (b0 : R)
@@ -110,7 +80,7 @@ Lemma const_rss_tss (y : list R) (b0 : R)
     -> (forall c, sse b0 y <= sse c y) -> sse b0 y = tss y.
 Proof.
   intros h hmin. apply Rle_antisym; [ exact (hmin (mean y)) | ].
-  exact (const_fit_min y b0 h).
+  exact (mean_minimizes_sse y b0 h).
 Qed.
 
 (** With [p0 = 1] and [RSS0 = TSS], D/fstat's statistic is the [F] of

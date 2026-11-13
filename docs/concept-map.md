@@ -100,22 +100,6 @@ reading lists of sections 22–32, with proof ideas, are under
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-S6-33, found by the review of section 6 (2026-11-13): two lemmas about
-one group's sum of squared errors are each proved twice.
-`StatsBook/FstatRsqInv`'s `const_fit_min` (`tss y <= sse c y`, where
-`tss y` is `sse (mean y) y`) is `MeanMinimizesSse`'s
-`mean_minimizes_sse`, and its `const_fit_unique`
-(`sse c y = tss y -> c = mean y`) is `Anova1OlsUnique`'s `sse_eq_mean`,
-added by batch 201; all four rest on `StatsLibList`'s `sse_decomp_mean`.
-Stating each once gains one lemma that a later least-squares file
-finds by `Search`. Built on: `FstatRsqInv`'s `const_rss_tss` and
-`rsq_fstat_data`; `Anova1OlsUnique`'s `anova1_ols_rss_eq` and
-`anova1_ols_unique`. Fix, one batch: move `sse_eq_mean` into
-`MeanMinimizesSse` beside `mean_minimizes_sse`, and have `FstatRsqInv`
-and `Anova1OlsUnique` use the two; drop `const_fit_min` and
-`const_fit_unique` (or keep them as one-line restatements through
-`tss`); no other statement changes.
-
 S6-34, found by the review of section 6 (2026-11-13): the sample mean
 of a sequence `x 0, ..., x (n - 1)` is defined twice in `StatsBook/`.
 `StatsLibRange`'s `range_mean f n` (equal to `sum_range f n / INR n` by
