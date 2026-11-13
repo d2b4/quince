@@ -100,20 +100,6 @@ reading lists of sections 22–32, with proof ideas, are under
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-S6-35, found by the review of section 6 (2026-11-13): five of section
-6's six files added since the last review import modules they compile
-without (each removed alone from a scratch copy compiled against the
-built tree): `StatsBook/CorrSampZ` HoTT's `Types`; `FstatRsqInv` and
-`LogregProb` `Types` and `Hierarchy.Operations`; `Anova1OlsUnique`
-`Types`, `Operations`, `Combinatorics.ListSum` and `Reals.Inequalities`;
-`Anova1FolsRepara` `Types`, `Spaces.Nat.Core`, `Hierarchy.ListTheory`,
-`Operations`, `Reals.Order` and `StatsBook.Anova1Ols`. The two Anova
-files, from batch 201, copied a neighbour's list against
-`docs/standards/imports-and-layers.md`. Removing them gains smaller
-rebuilds. Built on: `WaldMomeEst` imports `CorrSampZ`; nothing imports
-the rest. Fix, one batch: remove each, compiling after each removal,
-since two may be needed together; then build the library.
-
 S6-36, found by the review of section 6 (2026-11-13): the backlog line
 of 2026-11-05 on section 22's Bayesian inference (c), Doob's theorem,
 asks for two rows, "an infinite product of probability measures and the

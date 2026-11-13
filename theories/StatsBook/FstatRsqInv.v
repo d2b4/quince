@@ -39,8 +39,8 @@
     the stated theorem); see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)
 
-From HoTT Require Import Basics Types Spaces.Nat.Core.
-From Quince.Hierarchy Require Import List Operations Notations.
+From HoTT Require Import Basics Spaces.Nat.Core.
+From Quince.Hierarchy Require Import List Notations.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Derived.
 From Quince.StatsBook Require Import StatsLibList StatsLibRatios FstatRsq
   MeanMinimizesSse.

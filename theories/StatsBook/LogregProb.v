@@ -29,8 +29,8 @@
     the stated theorem); see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)
 
-From HoTT Require Import Basics Types Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations RangeSum.
+From HoTT Require Import Basics Spaces.Nat.Core.
+From Quince.Hierarchy Require Import Notations RangeSum.
 From Quince.Reals Require Import Axioms Ring Order Inequalities.
 From Quince.Analysis Require Import Exp Ln Rpower.
 Local Open Scope hierarchy_scope.

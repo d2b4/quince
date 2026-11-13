@@ -17,10 +17,9 @@
     the uniqueness of the stated estimates); see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)
 
-From HoTT Require Import Basics Types Spaces.Nat.Core.
-From Quince.Hierarchy Require Import List ListTheory Operations Notations.
-From Quince.Combinatorics Require Import ListSum.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
+From HoTT Require Import Basics Spaces.Nat.Core.
+From Quince.Hierarchy Require Import List ListTheory Notations.
+From Quince.Reals Require Import Axioms Derived Ring Order.
 From Quince.StatsBook Require Import StatsLibList MeanMinimizesSse Anova1Ols.
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
