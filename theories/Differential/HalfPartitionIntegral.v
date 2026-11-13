@@ -32,8 +32,8 @@ From Quince.Algebra Require Import FreeModule.
 From Quince.Topology Require Import Space Compact.
 From Quince.Measure Require Import SigmaAlgebra Borel IndicatorReal Integrable IntegralLinear VecSigma
   LebesgueVec.
-From Quince.Differential Require Import Chart LabelSum ChartSum HalfSpace HalfAtlas HalfOrientation
-  HalfHull HalfForm HalfBump HalfInterior HalfChartIntegral PartitionValue.
+From Quince.Differential Require Import Chart LabelSum ChartSum HalfAtlas HalfOrientation
+  HalfForm HalfBump HalfInterior HalfChartIntegral PartitionValue.
 
 Local Open Scope hierarchy_scope.
 

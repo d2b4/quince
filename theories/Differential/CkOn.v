@@ -32,13 +32,13 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import List ListTheory ListSnoc FinSets Operations Notations Orders.
+From Quince.Hierarchy Require Import List ListSnoc FinSets Operations Notations Orders.
 From Quince.Reals Require Import Axioms Ring.
 From Quince.Combinatorics Require Import ListSum FiniteTypes FiniteDecidable.
 From Quince.Algebra Require Import Module FreeModule.
 From Quince.LinearAlgebra Require Import DotProduct.
 From Quince.Analysis Require Import Derivatives FrechetDerivative OpenVec PartialIncrement
-  Gradient DirectionalDerivative ContinuityVec OpenSubsets.
+  Gradient DirectionalDerivative ContinuityVec.
 From Quince.Tensor Require Import IteratedPartialsOpen.
 
 Local Open Scope hierarchy_scope.

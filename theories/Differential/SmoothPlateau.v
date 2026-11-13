@@ -27,7 +27,7 @@ From Quince.Algebra Require Import FreeModule.
 From Quince.LinearAlgebra Require Import DotProduct.
 From Quince.Analysis Require Import OpenVec OpenSubsets FrechetDerivative SmoothStep.
 From Quince.Topology Require Import RealContinuous EuclideanCompact.
-From Quince.Differential Require Import ClosedBall CkOn CkOnCompose SmoothOn SmoothOne SmoothLocal
+From Quince.Differential Require Import CkOn CkOnCompose SmoothOn SmoothOne SmoothLocal
   SmoothBump SmoothInv.
 
 Local Open Scope hierarchy_scope.

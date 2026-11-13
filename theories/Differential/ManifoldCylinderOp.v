@@ -23,15 +23,15 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import List FinSets Operations Notations Update.
+From Quince.Hierarchy Require Import FinSets Operations Notations Update.
 From Quince.Reals Require Import Axioms Derived Ring.
 From Quince.Algebra Require Import Module FreeModule.
 From Quince.Topology Require Import Space FilterLimit.
-From Quince.Analysis Require Import Integral OpenVec CylinderIntegral.
+From Quince.Analysis Require Import Integral CylinderIntegral.
 From Quince.Tensor Require Import Multilinear Alternating.
 From Quince.Differential Require Import VecInsert.
-From Quince.Differential Require Import CkOn Forms ExtDeriv Chart Atlas SmoothMap Tangent TangentMap
-  TangentBasis ManifoldForm FormChart SmoothForm ChartExtDeriv ManifoldExtDeriv ManifoldClosedForms
+From Quince.Differential Require Import Forms Chart Atlas Tangent TangentMap
+  TangentBasis ManifoldForm FormChart ManifoldExtDeriv ManifoldClosedForms
   ClosedForms VecPrepend CylinderSmooth CylinderOp CylinderAtlas CylinderField.
 
 Local Open Scope hierarchy_scope.

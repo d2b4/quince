@@ -31,8 +31,7 @@ From Quince.Reals Require Import Axioms Derived Ring Pow Order.
 From Quince.Algebra Require Import FreeModule.
 From Quince.Analysis Require Import OpenVec Derivatives ChainRule Reciprocal SmoothStep.
 From Quince.Topology Require Import Space RealContinuous EuclideanCompact.
-From Quince.Differential Require Import CkOn SmoothOn SmoothLocal SmoothOne Chart Atlas
-  ClosedBall.
+From Quince.Differential Require Import CkOn SmoothOn SmoothLocal SmoothOne Chart Atlas.
 
 Local Open Scope hierarchy_scope.
 

@@ -32,7 +32,7 @@ From Quince.Reals Require Import Axioms Ring.
 From Quince.Combinatorics Require Import ListSum.
 From Quince.Algebra Require Import Module ModuleHom FreeModule Matrix MatrixRing.
 From Quince.Analysis Require Import OpenVec PartialIncrement.
-From Quince.Tensor Require Import Multilinear Alternating Wedge IteratedPartialsOpen.
+From Quince.Tensor Require Import Multilinear Alternating.
 From Quince.Differential Require Import Forms FormPartials ExtDeriv.
 
 Local Open Scope hierarchy_scope.

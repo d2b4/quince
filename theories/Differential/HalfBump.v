@@ -26,7 +26,6 @@ From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import FreeModule.
 From Quince.LinearAlgebra Require Import DotProduct.
-From Quince.Analysis Require Import OpenVec OpenSubsets.
 From Quince.Topology Require Import Space FilterLimit Compact Hausdorff.
 From Quince.Differential Require Import Chart SmoothPlateau ClosedBall HalfSpace HalfAtlas HalfHull
   HalfForm.

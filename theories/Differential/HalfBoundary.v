@@ -29,10 +29,10 @@ From Quince.Numbers Require Import Linarith.
 From Quince.Combinatorics Require Import ListSum FiniteSum.
 From Quince.Algebra Require Import Module FreeModule Matrix MatrixRing.
 From Quince.LinearAlgebra Require Import DotProduct.
-From Quince.Analysis Require Import Derivatives FrechetDerivative PartialIncrement Rolle
+From Quince.Analysis Require Import FrechetDerivative Rolle
   DirectionalDerivative.
 From Quince.Topology Require Import Space.
-From Quince.Differential Require Import CkOn C1On HalfSpace HalfJacobian HalfAtlas.
+From Quince.Differential Require Import C1On HalfSpace HalfJacobian HalfAtlas.
 
 Local Open Scope hierarchy_scope.
 

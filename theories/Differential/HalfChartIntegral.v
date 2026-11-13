@@ -31,9 +31,9 @@ From Quince.LinearAlgebra Require Import Determinant Dual.
 From Quince.Tensor Require Import Multilinear Alternating AlternatingDet.
 From Quince.Analysis Require Import FrechetDerivative.
 From Quince.Topology Require Import Space.
-From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel IndicatorReal Integrable VecSigma
+From Quince.Measure Require Import MeasurableMap Borel IndicatorReal Integrable VecSigma
   LebesgueVec.
-From Quince.Differential Require Import Forms C1Diffeo DiffeoIntegral HalfSpace HalfJacobian HalfAtlas
+From Quince.Differential Require Import Forms C1Diffeo DiffeoIntegral HalfJacobian HalfAtlas
   HalfOrientation HalfHull HalfForm HalfInterior.
 
 Local Open Scope hierarchy_scope.

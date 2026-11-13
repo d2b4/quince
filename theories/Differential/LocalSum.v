@@ -32,8 +32,7 @@ From Quince.Hierarchy Require Import FinSets Operations Notations Subsets RangeS
 From Quince.Reals Require Import Axioms Derived.
 From Quince.Algebra Require Import FreeModule.
 From Quince.Topology Require Import Space.
-From Quince.Analysis Require Import OpenVec.
-From Quince.Differential Require Import CkOn SmoothOn SmoothLocal Chart Atlas.
+From Quince.Differential Require Import SmoothLocal Chart Atlas.
 
 Local Open Scope hierarchy_scope.
 

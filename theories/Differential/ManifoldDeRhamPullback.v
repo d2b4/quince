@@ -25,8 +25,7 @@ From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat
 From Quince.Hierarchy Require Import FinSets Operations Notations.
 From Quince.Reals Require Import Axioms Ring.
 From Quince.Algebra Require Import FreeModule.
-From Quince.Topology Require Import Space FilterLimit Hausdorff.
-From Quince.Analysis Require Import OpenVec.
+From Quince.Topology Require Import Space FilterLimit.
 From Quince.Differential Require Import Chart Atlas SmoothMap Tangent ManifoldForm
   ManifoldFormPullback SmoothForm ManifoldExtDeriv ManifoldClosedForms ManifoldDeRham.
 

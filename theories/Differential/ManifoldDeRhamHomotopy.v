@@ -26,9 +26,9 @@ From Quince.Hierarchy Require Import FinSets Operations Notations.
 From Quince.Reals Require Import Axioms Ring.
 From Quince.Algebra Require Import FreeModule.
 From Quince.Topology Require Import Space FilterLimit.
-From Quince.Analysis Require Import OpenVec CylinderIntegral.
-From Quince.Differential Require Import Forms ExtDeriv Pullback ClosedForms Chart Atlas SmoothMap
-  Tangent ChartJacobian ManifoldForm ManifoldFormPullback FormChart ManifoldExtDeriv ManifoldClosedForms
+From Quince.Analysis Require Import CylinderIntegral.
+From Quince.Differential Require Import Forms Pullback ClosedForms Chart Atlas SmoothMap
+  ChartJacobian ManifoldForm ManifoldFormPullback FormChart ManifoldExtDeriv ManifoldClosedForms
   ManifoldDeRham ManifoldDeRhamPullback CylinderOp CylinderExact CylinderAtlas CylinderField
   ManifoldCylinderOp.
 

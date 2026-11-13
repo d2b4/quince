@@ -33,7 +33,7 @@ From Quince.LinearAlgebra Require Import DotProduct Determinant.
 From Quince.Analysis Require Import FrechetDerivative ContinuityVec OpenVec.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel MeasurableReal IndicatorReal
   Integrable VecSigma VecGrid LebesgueVec.
-From Quince.Differential Require Import CkOn CkOnCompose SmoothOn Chart Atlas ManifoldForm
+From Quince.Differential Require Import CkOn CkOnCompose Chart Atlas ManifoldForm
   FormChart SmoothForm TransitionJacobian Orientation C1Diffeo DetMeasurable DiffeoIntegral
   TransitionDiffeo.
 

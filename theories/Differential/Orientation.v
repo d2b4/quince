@@ -30,12 +30,12 @@
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import FinSets Operations Notations Subsets.
 From Quince.Reals Require Import Axioms Ring Order Inequalities.
-From Quince.Algebra Require Import Module FreeModule Matrix MatrixRing.
+From Quince.Algebra Require Import Module FreeModule MatrixRing.
 From Quince.LinearAlgebra Require Import Determinant Dual.
 From Quince.Topology Require Import Space.
 From Quince.Analysis Require Import FrechetDerivative ContinuityVec.
 From Quince.Tensor Require Import Multilinear Alternating AlternatingDet.
-From Quince.Differential Require Import Forms Pullback Chart Atlas SmoothMap ChartJacobian
+From Quince.Differential Require Import Forms Pullback Chart Atlas SmoothMap
   ManifoldForm FormChart TransitionJacobian.
 
 Local Open Scope hierarchy_scope.

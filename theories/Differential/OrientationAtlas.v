@@ -32,7 +32,6 @@ From Quince.Reals Require Import Axioms Ring Order Inequalities.
 From Quince.Algebra Require Import FreeModule Matrix.
 From Quince.LinearAlgebra Require Import Determinant.
 From Quince.Topology Require Import Space.
-From Quince.Analysis Require Import PartialIncrement OpenVec OpenSubsets.
 From Quince.Differential Require Import CkOn SmoothOn Chart Atlas SmoothMap ChartJacobian
   TransitionJacobian Orientation ReflectCoord ReflectedChart.
 

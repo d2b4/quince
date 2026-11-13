@@ -32,7 +32,7 @@ From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsT
 From Quince.Combinatorics Require Import ListSum FiniteSumRing.
 From Quince.Algebra Require Import Module ModuleHom FreeModule Matrix MatrixRing.
 From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm.
-From Quince.Analysis Require Import Derivatives VectorBounds FrechetDerivative
+From Quince.Analysis Require Import VectorBounds FrechetDerivative
   DirectionalDerivative Gradient PartialIncrement.
 
 Local Open Scope hierarchy_scope.

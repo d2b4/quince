@@ -22,9 +22,9 @@ From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist
 From Quince.Numbers Require Import Linarith.
 From Quince.Combinatorics Require Import ListSum FiniteSum.
 From Quince.Algebra Require Import Module FreeModule.
-From Quince.Analysis Require Import Derivatives PartialIncrement Rolle OpenVec.
+From Quince.Analysis Require Import PartialIncrement Rolle OpenVec.
 From Quince.Topology Require Import CompactBox.
-From Quince.Tensor Require Import IteratedPartialsOpen WedgeOne.
+From Quince.Tensor Require Import WedgeOne.
 From Quince.Differential Require Import Forms FormPartials ExtDeriv ExtDerivExpand VecInsert VecPrepend.
 
 Local Open Scope hierarchy_scope.

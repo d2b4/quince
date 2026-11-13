@@ -28,9 +28,8 @@ From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import FreeModule.
 From Quince.LinearAlgebra Require Import DotProduct.
-From Quince.Analysis Require Import OpenVec.
 From Quince.Topology Require Import Space FilterLimit Compact.
-From Quince.Differential Require Import Chart LabelSum SmoothPlateau HalfSpace HalfAtlas HalfHull
+From Quince.Differential Require Import Chart LabelSum SmoothPlateau HalfAtlas HalfHull
   HalfForm HalfBump.
 
 Local Open Scope hierarchy_scope.

@@ -25,11 +25,11 @@
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import FinSets Operations Notations Update Subsets.
 From Quince.Reals Require Import Axioms Ring.
-From Quince.Algebra Require Import Module FreeModule Matrix MatrixRing.
+From Quince.Algebra Require Import Module FreeModule MatrixRing.
 From Quince.Analysis Require Import OpenVec OpenSubsets.
 From Quince.Topology Require Import Space Compact.
 From Quince.Tensor Require Import Multilinear Alternating.
-From Quince.Differential Require Import CkOn SmoothOn Atlas Forms HalfSpace HalfJacobian HalfAtlas
+From Quince.Differential Require Import CkOn SmoothOn Atlas Forms HalfJacobian HalfAtlas
   HalfHull.
 
 Local Open Scope hierarchy_scope.

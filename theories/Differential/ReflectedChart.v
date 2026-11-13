@@ -23,7 +23,7 @@ From Quince.Reals Require Import Axioms Ring Order Inequalities MinMax Derived.
 From Quince.Algebra Require Import FreeModule.
 From Quince.LinearAlgebra Require Import DotProduct.
 From Quince.Topology Require Import Space.
-From Quince.Analysis Require Import FrechetDerivative OpenVec OpenSubsets.
+From Quince.Analysis Require Import OpenVec OpenSubsets.
 From Quince.Differential Require Import CkOn SmoothOn Chart Atlas TransitionJacobian Orientation
   ReflectCoord.
 

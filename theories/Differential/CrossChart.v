@@ -22,15 +22,15 @@
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import FinSets Operations Notations Subsets Projective.
 From Quince.Reals Require Import Axioms Derived Ring Order Abs.
-From Quince.Algebra Require Import Module FreeModule Matrix MatrixRing.
+From Quince.Algebra Require Import Module FreeModule MatrixRing.
 From Quince.LinearAlgebra Require Import Determinant Dual.
 From Quince.Topology Require Import Space.
-From Quince.Analysis Require Import FrechetDerivative ContinuityVec OpenVec OpenSubsets.
+From Quince.Analysis Require Import FrechetDerivative ContinuityVec OpenSubsets.
 From Quince.Tensor Require Import Multilinear Alternating AlternatingDet.
-From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel MeasurableReal IndicatorReal
+From Quince.Measure Require Import Borel MeasurableReal IndicatorReal
   Integrable VecSigma LebesgueVec.
-From Quince.Differential Require Import CkOn CkOnCompose SmoothOn Forms Pullback Chart Atlas SmoothMap
-  ChartJacobian ManifoldForm ManifoldFormPullback FormChart SmoothForm TransitionJacobian Orientation
+From Quince.Differential Require Import CkOn CkOnCompose Forms Pullback Chart Atlas SmoothMap
+  ChartJacobian ManifoldForm ManifoldFormPullback FormChart SmoothForm Orientation
   C1Diffeo DiffeoIntegral ChartIntegral.
 
 Local Open Scope hierarchy_scope.

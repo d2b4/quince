@@ -33,7 +33,7 @@ From Quince.Combinatorics Require Import NatDouble.
 From Quince.Analysis Require Import HalfPow.
 From Quince.Topology Require Import Dyadic.
 From Quince.Measure Require Import ExtendedReal ExtendedSeries ExtendedArith ExtendedSup
-  ExtendedScaling MeasurableExtended.
+  ExtendedScaling.
 
 Local Open Scope hierarchy_scope.
 

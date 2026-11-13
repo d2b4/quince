@@ -29,7 +29,7 @@ From Quince.LinearAlgebra Require Import Determinant.
 From Quince.Tensor Require Import WedgeOne.
 From Quince.Topology Require Import Space.
 From Quince.Differential Require Import HalfSpace HalfJacobian HalfJacobianTop HalfAtlas
-  HalfBoundary VecInsert.
+  HalfBoundary.
 
 Local Open Scope hierarchy_scope.
 

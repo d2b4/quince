@@ -33,11 +33,10 @@ From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets FinNat Operations Notations Monoid Ring Update
   FinTranspose FinEquiv.
 From Quince.Reals Require Import Axioms Ring Pow.
-From Quince.Combinatorics Require Import FiniteTypes ListSum FiniteSum FiniteSumTypes FiniteSumRing
-  FinArith.
+From Quince.Combinatorics Require Import FiniteTypes ListSum FiniteSumRing.
 From Quince.Algebra Require Import Module.
 From Quince.LinearAlgebra Require Import PermSum.
-From Quince.Tensor Require Import Multilinear Alternating Wedge BlockSign PermExtend WedgeComm
+From Quince.Tensor Require Import Multilinear Alternating Wedge WedgeComm
   WedgeOneLast.
 
 Local Open Scope hierarchy_scope.

@@ -25,7 +25,7 @@ From Quince.Reals Require Import Axioms Derived Ring Order.
 From Quince.Algebra Require Import FreeModule.
 From Quince.Topology Require Import Space FilterLimit Compact.
 From Quince.Differential Require Import Chart Atlas SmoothMap ManifoldForm ManifoldFormPullback
-  SmoothForm Orientation BumpCover LabelSum ChartIntegral CompactIntegrable ChartSum
+  SmoothForm Orientation BumpCover LabelSum ChartIntegral ChartSum
   PartitionIntegral PartitionExists ManifoldIntegral CrossChart.
 
 Local Open Scope hierarchy_scope.

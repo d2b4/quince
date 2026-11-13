@@ -17,14 +17,14 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Universes.TruncType
   Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets Operations Notations Subsets Projective RangeSum List.
+From Quince.Hierarchy Require Import FinSets Operations Notations Subsets Projective List.
 From Quince.Reals Require Import Axioms Derived Ring Order.
 From Quince.Algebra Require Import FreeModule.
 From Quince.Topology Require Import Space FilterLimit Compact.
-From Quince.Measure Require Import SigmaAlgebra Borel MeasurableReal IndicatorReal Integrable
+From Quince.Measure Require Import Borel MeasurableReal IndicatorReal Integrable
   IntegralLinear VecSigma LebesgueVec.
-From Quince.Differential Require Import Chart Atlas ManifoldForm FormChart SmoothForm Orientation
-  BumpCover Partition LabelSum ChartIntegral CompactIntegrable ChartSum PartitionIntegral PartitionExists
+From Quince.Differential Require Import Chart Atlas ManifoldForm SmoothForm Orientation
+  BumpCover LabelSum ChartIntegral CompactIntegrable ChartSum PartitionIntegral PartitionExists
   PartitionValue.
 
 Local Open Scope hierarchy_scope.

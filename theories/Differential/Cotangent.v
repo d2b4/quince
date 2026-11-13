@@ -27,10 +27,10 @@
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Universes.TruncType.
 From Quince.Hierarchy Require Import FinSets Operations Notations Monoid.
 From Quince.Reals Require Import Axioms Ring.
-From Quince.Combinatorics Require Import ListSum FiniteSumRing.
+From Quince.Combinatorics Require Import ListSum.
 From Quince.Algebra Require Import Module ModuleHom FreeModule.
 From Quince.LinearAlgebra Require Import DotProduct.
-From Quince.Topology Require Import Space FilterLimit Hausdorff.
+From Quince.Topology Require Import Space FilterLimit.
 From Quince.Differential Require Import Chart Atlas Tangent ChartDerivation TangentBasis.
 
 Local Open Scope hierarchy_scope.

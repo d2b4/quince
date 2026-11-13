@@ -20,11 +20,11 @@
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import FinSets Operations Notations Subsets.
 From Quince.Reals Require Import Axioms.
-From Quince.Algebra Require Import FreeModule Matrix MatrixRing.
+From Quince.Algebra Require Import FreeModule MatrixRing.
 From Quince.Topology Require Import Space.
-From Quince.Analysis Require Import ContinuityVec FrechetDerivative OpenVec OpenSubsets.
-From Quince.Differential Require Import CkOn CkOnCompose SmoothOn Chart Atlas SmoothMap
-  ChartJacobian SmoothForm TransitionJacobian C1Diffeo.
+From Quince.Analysis Require Import ContinuityVec FrechetDerivative OpenSubsets.
+From Quince.Differential Require Import CkOn CkOnCompose Chart Atlas SmoothMap
+  SmoothForm TransitionJacobian C1Diffeo.
 
 Local Open Scope hierarchy_scope.
 

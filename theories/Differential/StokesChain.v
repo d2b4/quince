@@ -41,7 +41,7 @@ From Quince.Reals Require Import Axioms Ring Pow.
 From Quince.Combinatorics Require Import ListSum FiniteSum.
 From Quince.Algebra Require Import FreeModule Matrix.
 From Quince.Tensor Require Import IteratedPartialsOpen.
-From Quince.Differential Require Import Forms ExtDeriv VecInsert StokesBox StokesCube.
+From Quince.Differential Require Import Forms ExtDeriv StokesCube.
 
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.

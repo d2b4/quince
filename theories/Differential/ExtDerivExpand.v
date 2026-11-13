@@ -26,7 +26,7 @@ From Quince.Hierarchy Require Import FinSets Operations Notations Monoid Ring.
 From Quince.Reals Require Import Axioms Ring Pow.
 From Quince.Combinatorics Require Import ListSum FiniteTypes FiniteSum FiniteSumRing.
 From Quince.Algebra Require Import Module FreeModule.
-From Quince.Tensor Require Import Multilinear Alternating Wedge WedgeOne.
+From Quince.Tensor Require Import Multilinear Alternating WedgeOne.
 From Quince.Differential Require Import Forms ExtDeriv.
 
 Local Open Scope hierarchy_scope.

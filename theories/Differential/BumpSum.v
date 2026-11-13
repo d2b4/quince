@@ -35,7 +35,7 @@ From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import FreeModule.
 From Quince.Topology Require Import Space RealContinuous.
 From Quince.Analysis Require Import SmoothStep InfiniteProduct.
-From Quince.Differential Require Import Atlas ClosedBall SmoothBump BumpCover SmoothInv LocalSum.
+From Quince.Differential Require Import Atlas SmoothBump BumpCover SmoothInv LocalSum.
 
 Local Open Scope hierarchy_scope.
 

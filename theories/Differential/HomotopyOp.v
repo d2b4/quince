@@ -39,9 +39,9 @@ From Quince.Reals Require Import Axioms Ring Pow.
 From Quince.Numbers Require Import Linarith.
 From Quince.Combinatorics Require Import ListSum FiniteSum FiniteSumRing.
 From Quince.Algebra Require Import Module FreeModule.
-From Quince.Analysis Require Import Derivatives Integral IntegralLinear IntegralRel RadialIntegral OpenVec OpenSubsets
+From Quince.Analysis Require Import Derivatives Integral IntegralLinear IntegralRel RadialIntegral OpenVec
   PartialIncrement FrechetDerivative ContinuityVec LineDerivative.
-From Quince.Tensor Require Import Multilinear IteratedPartialsOpen.
+From Quince.Tensor Require Import Multilinear.
 From Quince.Differential Require Import Forms FormPartials FormSums VecPrepend PullbackPartials.
 
 Local Open Scope hierarchy_scope.

@@ -31,9 +31,8 @@ From Quince.Hierarchy Require Import FinSets Operations Notations.
 From Quince.Reals Require Import Axioms Ring.
 From Quince.Combinatorics Require Import ListSum FiniteTypes FiniteDecidable.
 From Quince.Algebra Require Import Module FreeModule.
-From Quince.LinearAlgebra Require Import DotProduct.
 From Quince.Analysis Require Import Derivatives FrechetDerivative OpenVec PartialIncrement
-  Gradient DirectionalDerivative ContinuityVec OpenSubsets.
+  DirectionalDerivative ContinuityVec OpenSubsets.
 From Quince.Differential Require Import CkOn.
 
 Local Open Scope hierarchy_scope.

@@ -25,8 +25,8 @@ From Quince.Hierarchy Require Import FinSets Operations Notations.
 From Quince.Reals Require Import Axioms Ring.
 From Quince.Algebra Require Import Module FreeModule MatrixRing.
 From Quince.Topology Require Import Space FilterLimit.
-From Quince.Analysis Require Import Derivatives PartialIncrement OpenVec CylinderIntegral.
-From Quince.Differential Require Import Chart Atlas SmoothMap FormSums Tangent ChartDerivation
+From Quince.Analysis Require Import Derivatives CylinderIntegral.
+From Quince.Differential Require Import Chart Atlas FormSums Tangent ChartDerivation
   TangentMap TangentBasis ChartJacobian CylinderOp CylinderAtlas.
 
 Local Open Scope hierarchy_scope.

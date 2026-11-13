@@ -24,13 +24,13 @@
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import FinSets Operations Notations Subsets Update.
 From Quince.Reals Require Import Axioms Derived Ring Order.
-From Quince.Combinatorics Require Import ListSum FiniteSumRing.
+From Quince.Combinatorics Require Import ListSum.
 From Quince.Algebra Require Import Module ModuleHom FreeModule Matrix MatrixRing.
 From Quince.Tensor Require Import Multilinear Alternating WedgeOne.
 From Quince.Analysis Require Import OpenVec OpenSubsets.
-From Quince.Topology Require Import Space Subspace Compact CompactSubspace FilterLimit.
-From Quince.Differential Require Import CkOn SmoothOn SmoothLocal Chart Atlas Forms Pullback VecInsert VecPrepend
-  PrependAlternating DetFirstRow HalfSpace HalfJacobian HalfAtlas HalfBoundary HalfOrientation HalfForm
+From Quince.Topology Require Import Space Subspace Compact FilterLimit.
+From Quince.Differential Require Import SmoothOn SmoothLocal Chart Atlas Forms Pullback VecInsert VecPrepend
+  PrependAlternating HalfSpace HalfJacobian HalfAtlas HalfBoundary HalfOrientation HalfForm
   BoundaryChart BoundaryAtlas BoundaryOrientation ChartJacobian TransitionJacobian Tangent
   TangentBasis ManifoldForm FormChart SmoothForm SmoothMap ManifoldExtDeriv ChartIntegral
   PartitionIntegral HalfInterior.

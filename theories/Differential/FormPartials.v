@@ -26,7 +26,7 @@ From Quince.Combinatorics Require Import ListSum FiniteTypes FiniteSum.
 From Quince.Algebra Require Import Module FreeModule.
 From Quince.Analysis Require Import Derivatives FrechetDerivative OpenVec PartialIncrement
   LineDerivative ContinuityVec.
-From Quince.Tensor Require Import Multilinear Alternating IteratedPartialsOpen.
+From Quince.Tensor Require Import Multilinear Alternating.
 From Quince.Differential Require Import Forms.
 
 Local Open Scope hierarchy_scope.

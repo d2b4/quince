@@ -21,13 +21,12 @@ From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import FinSets Operations Notations Subsets.
 From Quince.Reals Require Import Axioms Derived Ring Inequalities.
 From Quince.Numbers Require Import Linarith.
-From Quince.Combinatorics Require Import ListSum.
 From Quince.Algebra Require Import FreeModule.
-From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm.
+From Quince.LinearAlgebra Require Import DotProduct.
 From Quince.Tensor Require Import WedgeOne.
 From Quince.Analysis Require Import OpenVec.
 From Quince.Topology Require Import Space Subspace.
-From Quince.Differential Require Import CkOn SmoothOn Chart VecInsert VecPrepend
+From Quince.Differential Require Import Chart VecInsert VecPrepend
   PrependAlternating HalfSpace HalfAtlas HalfBoundary.
 
 Local Open Scope hierarchy_scope.

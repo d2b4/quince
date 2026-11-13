@@ -27,7 +27,7 @@ From Quince.Combinatorics Require Import ListSum FiniteTypes FiniteSum FiniteSum
   FiniteSumTypes.
 From Quince.Algebra Require Import Module FreeModule SymmetricGroup.
 From Quince.LinearAlgebra Require Import PermSum Determinant.
-From Quince.Analysis Require Import Derivatives OpenVec PartialIncrement TaylorPoly.
+From Quince.Analysis Require Import Derivatives OpenVec PartialIncrement.
 From Quince.Tensor Require Import Multilinear Wedge WedgeLinear.
 From Quince.Differential Require Import Forms ExtDeriv.
 

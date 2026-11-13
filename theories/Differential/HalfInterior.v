@@ -29,12 +29,12 @@ From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import FreeModule Matrix MatrixRing.
 From Quince.LinearAlgebra Require Import DotProduct.
 From Quince.Analysis Require Import FrechetDerivative ContinuityVec OpenVec OpenSubsets.
-From Quince.Topology Require Import Space RealContinuous Compact CompactBox EuclideanCompact
+From Quince.Topology Require Import Space RealContinuous Compact EuclideanCompact
   SupContinuous.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel MeasurableReal IndicatorReal Integrable
   BoxContinuous VecSigma LebesgueVec.
-From Quince.Differential Require Import CkOn CkOnCompose SmoothOn SmoothLocal C1On C1Diffeo Chart
-  Atlas ClosedBall DetMeasurable HalfSpace HalfJacobian HalfAtlas HalfBoundary HalfHull SmoothPlateau
+From Quince.Differential Require Import CkOn CkOnCompose SmoothLocal C1On C1Diffeo Chart
+  Atlas DetMeasurable HalfSpace HalfJacobian HalfAtlas HalfBoundary HalfHull SmoothPlateau
   CompactIntegrable ChartIntegral.
 
 Local Open Scope hierarchy_scope.

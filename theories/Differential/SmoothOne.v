@@ -25,7 +25,7 @@ From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import List Fin FinSets Operations Notations.
 From Quince.Reals Require Import Axioms Ring.
 From Quince.Algebra Require Import FreeModule.
-From Quince.Analysis Require Import Derivatives ChainRule FrechetDerivative PartialIncrement
+From Quince.Analysis Require Import Derivatives ChainRule FrechetDerivative
   Gradient SmoothStep.
 From Quince.Differential Require Import CkOn SmoothLocal.
 

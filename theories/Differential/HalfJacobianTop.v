@@ -23,12 +23,12 @@ From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import FinSets Operations Notations Subsets.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist MinMax.
 From Quince.Numbers Require Import Linarith.
-From Quince.Algebra Require Import Module FreeModule Matrix MatrixRing.
+From Quince.Algebra Require Import Module FreeModule Matrix.
 From Quince.LinearAlgebra Require Import DotProduct Determinant.
 From Quince.Tensor Require Import WedgeOne.
-From Quince.Analysis Require Import Sequences Derivatives FrechetDerivative PartialIncrement Rolle
+From Quince.Analysis Require Import Sequences Derivatives Rolle
   DirectionalDerivative.
-From Quince.Differential Require Import CkOn C1On HalfSpace HalfJacobian VecInsert DetFirstRow.
+From Quince.Differential Require Import C1On HalfSpace HalfJacobian VecInsert DetFirstRow.
 
 Local Open Scope hierarchy_scope.
 

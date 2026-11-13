@@ -26,12 +26,12 @@
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import List FinSets Operations Notations Subsets Monoid Ring.
 From Quince.Reals Require Import Axioms Ring.
-From Quince.Algebra Require Import Module FreeModule Matrix MatrixRing.
-From Quince.Combinatorics Require Import ListSum FiniteTypes FiniteSum FiniteClosure.
+From Quince.Algebra Require Import Module FreeModule Matrix.
+From Quince.Combinatorics Require Import FiniteTypes.
 From Quince.Topology Require Import Space.
 From Quince.Analysis Require Import Derivatives OpenVec OpenSubsets PartialIncrement.
 From Quince.Tensor Require Import IteratedPartialsOpen Wedge.
-From Quince.Differential Require Import CkOn SmoothOn SmoothLocal SmoothSum Forms FormPartials
+From Quince.Differential Require Import CkOn SmoothOn SmoothSum Forms
   FormSums Pullback ExtDeriv PullbackExtDeriv Chart Atlas SmoothMap ChartJacobian ManifoldForm
   ManifoldFormPullback FormChart SmoothForm.
 

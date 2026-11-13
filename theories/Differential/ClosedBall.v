@@ -34,9 +34,9 @@ From Quince.Combinatorics Require Import FiniteTypes.
 From Quince.Algebra Require Import Module FreeModule.
 From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm.
 From Quince.Analysis Require Import Sequences OpenVec OpenSubsets VectorBounds RadialIntegral.
-From Quince.Topology Require Import Space Metric RealMetric RealContinuous SupMetric Compact
+From Quince.Topology Require Import Space Metric RealContinuous SupMetric Compact
   CompactBox EuclideanCompact.
-From Quince.Differential Require Import CkOn CkOnCompose SmoothOn SmoothBump Chart.
+From Quince.Differential Require Import CkOn CkOnCompose SmoothBump Chart.
 
 Local Open Scope hierarchy_scope.
 

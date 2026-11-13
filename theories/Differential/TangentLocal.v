@@ -23,7 +23,7 @@ From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders Subsets.
 From Quince.Reals Require Import Axioms Ring Order.
 From Quince.Algebra Require Import FreeModule.
-From Quince.Topology Require Import Space FilterLimit Compact.
+From Quince.Topology Require Import Space FilterLimit.
 From Quince.Differential Require Import Atlas BumpCover Tangent.
 
 Local Open Scope hierarchy_scope.

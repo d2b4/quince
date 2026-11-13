@@ -36,8 +36,8 @@ From Quince.Numbers Require Import Linarith.
 From Quince.Combinatorics Require Import ListSum FiniteSum FiniteSumRing.
 From Quince.Algebra Require Import FreeModule.
 From Quince.LinearAlgebra Require Import DotProduct.
-From Quince.Analysis Require Import Sequences Derivatives OpenVec PartialIncrement.
-From Quince.Topology Require Import Space FilterLimit Compact Hausdorff.
+From Quince.Analysis Require Import Sequences Derivatives PartialIncrement.
+From Quince.Topology Require Import Space FilterLimit.
 From Quince.Differential Require Import CkOn CkOnCompose Chart Atlas SmoothBump ClosedBall ChartBump
   ChartExtend Tangent ChartDerivation TangentChart.
 

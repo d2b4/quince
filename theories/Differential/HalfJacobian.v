@@ -26,8 +26,8 @@ From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsT
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import Module FreeModule Matrix MatrixRing.
 From Quince.LinearAlgebra Require Import DotProduct.
-From Quince.Analysis Require Import Derivatives FunctionLimits FrechetDerivative
-  DirectionalDerivative VecChainRule PartialIncrement OpenVec.
+From Quince.Analysis Require Import FunctionLimits FrechetDerivative
+  DirectionalDerivative VecChainRule PartialIncrement.
 From Quince.Differential Require Import CkOn C1On HalfSpace.
 
 Local Open Scope hierarchy_scope.

@@ -24,9 +24,9 @@ From Quince.Combinatorics Require Import FiniteTypes.
 From Quince.Reals Require Import Axioms Derived Ring Inequalities Abs AbsTriangle Dist.
 From Quince.Algebra Require Import FreeModule.
 From Quince.LinearAlgebra Require Import DotProduct.
-From Quince.Analysis Require Import OpenVec FrechetDerivative ContinuityVec PartialIncrement
+From Quince.Analysis Require Import FrechetDerivative ContinuityVec PartialIncrement
   ContinuousPartials.
-From Quince.Topology Require Import Space Metric MetricLimit RealMetric SupMetric InnerNorm
+From Quince.Topology Require Import Space Metric MetricLimit RealMetric SupMetric
   EuclideanCompact.
 
 Local Open Scope hierarchy_scope.

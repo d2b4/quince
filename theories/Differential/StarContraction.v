@@ -22,7 +22,7 @@ From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat
 From Quince.Hierarchy Require Import List FinSets Operations Notations.
 From Quince.Reals Require Import Axioms Derived Ring Inequalities.
 From Quince.Numbers Require Import Linarith.
-From Quince.Algebra Require Import FreeModule Matrix MatrixRing MatrixTranspose.
+From Quince.Algebra Require Import FreeModule Matrix MatrixTranspose.
 From Quince.LinearAlgebra Require Import DotProduct.
 From Quince.Analysis Require Import Derivatives OpenVec OpenSubsets PartialIncrement
   CylinderIntegral RadialIntegral.

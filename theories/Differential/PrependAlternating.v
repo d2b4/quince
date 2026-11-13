@@ -28,9 +28,9 @@ From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets FinNat FinTranspose Operations Notations Update.
 From Quince.Reals Require Import Axioms Ring Pow.
 From Quince.Combinatorics Require Import ListSum FiniteSumRing.
-From Quince.Algebra Require Import SymmetricGroup Module.
+From Quince.Algebra Require Import Module.
 From Quince.LinearAlgebra Require Import PermSum.
-From Quince.Tensor Require Import Multilinear Alternating WedgeOne WedgeOneLast.
+From Quince.Tensor Require Import Multilinear Alternating WedgeOne.
 From Quince.Differential Require Import VecInsert VecPrepend.
 
 Local Open Scope hierarchy_scope.

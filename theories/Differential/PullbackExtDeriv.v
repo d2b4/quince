@@ -33,7 +33,7 @@ From Quince.Hierarchy Require Import List FinSets Operations Notations Orders Mo
   Update.
 From Quince.Reals Require Import Axioms Ring.
 From Quince.Combinatorics Require Import ListSum FiniteTypes FiniteSum FiniteSumRing
-  FiniteSumTypes FinArith.
+  FinArith.
 From Quince.Algebra Require Import Module FreeModule Matrix MatrixRing SymmetricGroup.
 From Quince.LinearAlgebra Require Import PermSum.
 From Quince.Analysis Require Import Derivatives OpenVec PartialIncrement LineDerivative

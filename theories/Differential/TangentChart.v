@@ -38,9 +38,8 @@ From Quince.Numbers Require Import Linarith.
 From Quince.Combinatorics Require Import ListSum FiniteSumRing.
 From Quince.Algebra Require Import FreeModule.
 From Quince.LinearAlgebra Require Import DotProduct.
-From Quince.Analysis Require Import OpenVec PartialIncrement RadialIntegral.
-From Quince.Topology Require Import Space FilterLimit Compact Hausdorff.
-From Quince.Differential Require Import CkOn Chart Atlas SmoothOn SmoothBump ClosedBall ChartBump
+From Quince.Topology Require Import Space FilterLimit.
+From Quince.Differential Require Import Chart Atlas SmoothOn SmoothBump ClosedBall ChartBump
   ChartExtend Tangent ChartDerivation Hadamard.
 
 Local Open Scope hierarchy_scope.

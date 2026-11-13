@@ -30,8 +30,8 @@ From Quince.Topology Require Import Space Metric InnerNorm Compact CompactBox Eu
 From Quince.Analysis Require Import FrechetDerivative ContinuityVec OpenVec.
 From Quince.Measure Require Import SigmaAlgebra Borel MeasurableReal IndicatorReal Integrable VecSigma
   LebesgueVec BoxContinuous.
-From Quince.Differential Require Import CkOn CkOnCompose SmoothOn Chart Atlas ManifoldForm
-  FormChart SmoothForm ChartIntegral.
+From Quince.Differential Require Import CkOn CkOnCompose Chart Atlas ManifoldForm
+  SmoothForm ChartIntegral.
 
 Local Open Scope hierarchy_scope.
 

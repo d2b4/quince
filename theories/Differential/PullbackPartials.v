@@ -31,7 +31,7 @@ From Quince.Reals Require Import Axioms Ring.
 From Quince.Combinatorics Require Import ListSum FiniteTypes FiniteSum.
 From Quince.Algebra Require Import Module FreeModule Matrix MatrixRing.
 From Quince.LinearAlgebra Require Import PermSum.
-From Quince.Analysis Require Import OpenVec PartialIncrement OpenSubsets FrechetDerivative
+From Quince.Analysis Require Import OpenVec OpenSubsets FrechetDerivative
   ContinuityVec ContinuityDet.
 From Quince.Tensor Require Import Multilinear MultilinearExpand IteratedPartialsOpen.
 From Quince.Differential Require Import Forms FormPartials FormSums Pullback PullbackExtDeriv.

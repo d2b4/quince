@@ -30,12 +30,11 @@ From Quince.Hierarchy Require Import FinSets Operations Notations Subsets.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import Module FreeModule Matrix.
-From Quince.LinearAlgebra Require Import DotProduct Determinant.
+From Quince.LinearAlgebra Require Import Determinant.
 From Quince.Tensor Require Import WedgeOne.
 From Quince.Topology Require Import Space.
-From Quince.Analysis Require Import Derivatives FunctionLimits PartialIncrement.
-From Quince.Differential Require Import CkOn C1On Chart Atlas SmoothMap ChartJacobian VecInsert VecPrepend HalfSpace
-  HalfJacobian HalfJacobianTop HalfAtlas HalfBoundary HalfOrientation DetFirstRow BoundaryChart BoundaryAtlas
+From Quince.Differential Require Import C1On Chart Atlas ChartJacobian VecPrepend HalfSpace
+  HalfJacobian HalfJacobianTop HalfAtlas HalfOrientation DetFirstRow BoundaryChart BoundaryAtlas
   TransitionJacobian Orientation.
 
 Local Open Scope hierarchy_scope.

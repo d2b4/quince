@@ -32,11 +32,10 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Fin Operations Notations Orders Subsets HPropLattice.
+From Quince.Hierarchy Require Import Fin Operations Notations Orders Subsets.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import FreeModule.
-From Quince.LinearAlgebra Require Import DotProduct.
 From Quince.Analysis Require Import OpenVec OpenSubsets VectorBounds Sqrt.
 From Quince.Topology Require Import CompactBox.
 From Quince.Measure Require Import SigmaAlgebra SigmaGenerated PiLambda VecSigma VecGrid

@@ -21,13 +21,13 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core
   Colimits.Quotient.
-From Quince.Hierarchy Require Import List FinSets Operations Notations Subsets.
+From Quince.Hierarchy Require Import FinSets Operations Notations Subsets.
 From Quince.Reals Require Import Axioms Ring.
 From Quince.Algebra Require Import Module FreeModule.
-From Quince.Topology Require Import Space FilterLimit Hausdorff.
-From Quince.Analysis Require Import Derivatives OpenVec PartialIncrement.
-From Quince.Differential Require Import SmoothOn SmoothLocal Forms FormSums ExtDeriv ClosedForms Chart Atlas
-  Tangent ManifoldForm FormChart SmoothForm ChartExtDeriv ManifoldExtDeriv ManifoldClosedForms.
+From Quince.Topology Require Import Space FilterLimit.
+From Quince.Analysis Require Import Derivatives.
+From Quince.Differential Require Import SmoothOn SmoothLocal Forms FormSums ClosedForms Chart Atlas
+  Tangent ManifoldForm FormChart ManifoldExtDeriv ManifoldClosedForms.
 
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.

@@ -24,7 +24,7 @@ From Quince.Hierarchy Require Import FinSets Operations Notations.
 From Quince.Reals Require Import Axioms Ring.
 From Quince.Algebra Require Import Module FreeModule Matrix MatrixRing MatrixTranspose.
 From Quince.Analysis Require Import Derivatives OpenVec OpenSubsets PartialIncrement.
-From Quince.Differential Require Import CkOn SmoothOn SmoothSum ChartJacobian Forms ExtDeriv
+From Quince.Differential Require Import CkOn SmoothOn SmoothSum ChartJacobian Forms
   FormPartials Pullback ChartExtDeriv SmoothForm ClosedForms DeRham.
 
 Local Open Scope hierarchy_scope.

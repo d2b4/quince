@@ -26,7 +26,7 @@ From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import List FinSets FinNat Operations Notations Projective.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Pow.
 From Quince.Combinatorics Require Import ListSum.
-From Quince.Algebra Require Import FreeModule Matrix.
+From Quince.Algebra Require Import FreeModule.
 From Quince.Analysis Require Import OpenVec OpenSubsets.
 From Quince.Topology Require Import Space RealMetric.
 From Quince.Measure Require Import Integrable IndicatorReal VecSigma LebesgueVec BoxContinuous.

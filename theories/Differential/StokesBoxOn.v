@@ -27,15 +27,14 @@ From Quince.Hierarchy Require Import List FinSets FinNat Operations Notations Pr
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs MinMax Dist Pow.
 From Quince.Combinatorics Require Import ListSum FiniteSumRing.
 From Quince.Algebra Require Import FreeModule.
-From Quince.LinearAlgebra Require Import DotProduct.
-From Quince.Analysis Require Import FunctionLimits Continuity Derivatives FTC OpenVec
+From Quince.Analysis Require Import Derivatives FTC OpenVec
   PartialIncrement FrechetDerivative ContinuityVec ContinuousPartials.
 From Quince.Topology Require Import Space RealMetric CompactBox SupContinuous.
-From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel MeasurableReal Measure
+From Quince.Measure Require Import Borel MeasurableReal
   Integrable IntegralLinear IndicatorReal VecSigma VecGrid LebesgueVec LebesgueVecInvariant BoxContinuous.
-From Quince.Tensor Require Import IteratedPartialsOpen WedgeOne.
+From Quince.Tensor Require Import WedgeOne.
 From Quince.Differential Require Import Forms FormPartials FormSums ExtDeriv ExtDerivExpand
-  VecInsert StokesBox PullbackPartials.
+  VecInsert StokesBox.
 
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.

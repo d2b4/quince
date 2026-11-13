@@ -26,12 +26,12 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Fin Operations Notations Orders OrderedRing Subsets
-  HPropLattice RangeSum Projective.
+  RangeSum Projective.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import FreeModule Matrix.
-From Quince.LinearAlgebra Require Import DotProduct Determinant.
-From Quince.Analysis Require Import FrechetDerivative ContinuityVec ContinuityDet OpenVec HalfPow.
+From Quince.LinearAlgebra Require Import Determinant.
+From Quince.Analysis Require Import OpenVec HalfPow.
 From Quince.Topology Require Import Dyadic.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal ExtendedSeries ExtendedArith
   ExtendedSup MeasurableExtended MeasurableReal IndicatorReal SimpleIntegral Integral

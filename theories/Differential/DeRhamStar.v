@@ -30,7 +30,7 @@ From Quince.Hierarchy Require Import FinSets Operations Notations.
 From Quince.Reals Require Import Axioms Ring.
 From Quince.Algebra Require Import Module FreeModule Matrix MatrixRing.
 From Quince.Tensor Require Import Multilinear.
-From Quince.Analysis Require Import OpenVec OpenSubsets CylinderIntegral RadialIntegral.
+From Quince.Analysis Require Import OpenVec CylinderIntegral RadialIntegral.
 From Quince.Differential Require Import Forms Pullback ClosedForms DeRham DeRhamHomotopy
   StarContraction.
 

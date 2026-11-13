@@ -21,7 +21,7 @@ From Quince.Hierarchy Require Import FinSets Operations Notations Update.
 From Quince.Reals Require Import Axioms Ring.
 From Quince.Algebra Require Import Module FreeModule.
 From Quince.Topology Require Import Space.
-From Quince.Tensor Require Import Multilinear Alternating Wedge.
+From Quince.Tensor Require Import Multilinear Alternating.
 From Quince.Differential Require Import Atlas SmoothMap Tangent TangentMap ManifoldForm.
 
 Local Open Scope hierarchy_scope.

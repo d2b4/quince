@@ -23,12 +23,12 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Fin Operations Notations Orders Subsets HPropLattice.
+From Quince.Hierarchy Require Import Fin Operations Notations Orders Subsets.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import FreeModule Matrix.
 From Quince.LinearAlgebra Require Import DotProduct Determinant.
-From Quince.Analysis Require Import FrechetDerivative ContinuityVec ContinuityDet OpenVec.
+From Quince.Analysis Require Import ContinuityVec ContinuityDet OpenVec.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal ExtendedSeries
   ExtendedArith MeasurableExtended MeasurableReal IndicatorReal SimpleIntegral VecSigma VecGrid.
 From Quince.Differential Require Import C1Diffeo.

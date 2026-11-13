@@ -27,10 +27,10 @@ From Quince.Numbers Require Import Linarith.
 From Quince.Combinatorics Require Import ListSum FiniteSum.
 From Quince.Algebra Require Import Module FreeModule.
 From Quince.Topology Require Import Space RealMetric CompactBox.
-From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel MeasurableReal Measure Integrable Integral
+From Quince.Measure Require Import Borel MeasurableReal Integrable
   IndicatorReal VecSigma VecGrid LebesgueVec BoxContinuous.
 From Quince.Tensor Require Import WedgeOne.
-From Quince.Differential Require Import Forms FormPartials ExtDeriv ExtDerivExpand VecInsert VecPrepend
+From Quince.Differential Require Import Forms ExtDeriv VecInsert VecPrepend
   PrependAlternating HalfSpace StokesBoxGeneral CompactSupportForm.
 
 Local Open Scope hierarchy_scope.

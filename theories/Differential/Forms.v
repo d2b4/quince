@@ -32,10 +32,9 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
-From Quince.Hierarchy Require Import List FinSets Operations Notations Update.
+From Quince.Hierarchy Require Import List FinSets Operations Notations.
 From Quince.Reals Require Import Axioms Ring Pow.
 From Quince.Algebra Require Import Module FreeModule.
-From Quince.Analysis Require Import TaylorPoly.
 From Quince.Tensor Require Import Multilinear Alternating IteratedPartialsOpen Wedge
   WedgeComm WedgeAssoc.
 

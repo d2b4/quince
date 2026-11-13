@@ -34,8 +34,7 @@ From Quince.Hierarchy Require Import FinSets Operations Notations Orders Subsets
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import FreeModule.
-From Quince.LinearAlgebra Require Import DotProduct.
-From Quince.Analysis Require Import OpenVec OpenSubsets.
+From Quince.Analysis Require Import OpenSubsets.
 From Quince.Topology Require Import Space Base FilterLimit Compact Interior RealMetric
   RealContinuous EuclideanCompact Lindelof.
 From Quince.Differential Require Import CkOn CkOnCompose Chart Atlas ChartBump ClosedBall.

@@ -26,7 +26,7 @@ From Quince.Hierarchy Require Import FinSets Operations Notations Subsets Projec
 From Quince.Reals Require Import Axioms Ring.
 From Quince.Algebra Require Import FreeModule.
 From Quince.Topology Require Import Space FilterLimit Compact.
-From Quince.Measure Require Import SigmaAlgebra Borel IndicatorReal Integrable IntegralLinear VecSigma
+From Quince.Measure Require Import Borel IndicatorReal Integrable IntegralLinear VecSigma
   LebesgueVec.
 From Quince.Differential Require Import LabelSum ChartSum HalfAtlas HalfOrientation HalfForm HalfBump
   HalfPartition HalfInterior HalfChartIntegral HalfPartitionIntegral PartitionValue.

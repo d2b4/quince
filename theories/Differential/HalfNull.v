@@ -24,7 +24,7 @@ From Quince.LinearAlgebra Require Import PermSum DotProduct.
 From Quince.Tensor Require Import WedgeOne.
 From Quince.Topology Require Import CompactInterval CompactBox.
 From Quince.Measure Require Import ExtendedArith ExtendedReal ExtendedSeries SigmaAlgebra Measure
-  MeasureLimits MeasurableMap Borel IndicatorReal Integrable AlmostEverywhere IntegralAE VecSigma
+  MeasureLimits Borel IndicatorReal Integrable AlmostEverywhere IntegralAE VecSigma
   LebesgueVec.
 From Quince.Differential Require Import VecInsert VecPrepend HalfSpace HalfInterior.
 

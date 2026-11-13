@@ -25,8 +25,8 @@ From Quince.Reals Require Import Axioms Ring Inequalities.
 From Quince.Algebra Require Import FreeModule Matrix MatrixTranspose.
 From Quince.LinearAlgebra Require Import Determinant DetMult.
 From Quince.Topology Require Import Space.
-From Quince.Analysis Require Import Derivatives OpenVec OpenSubsets PartialIncrement.
-From Quince.Differential Require Import CkOn SmoothOn Forms FormPartials FormSums Chart
+From Quince.Analysis Require Import OpenVec OpenSubsets PartialIncrement.
+From Quince.Differential Require Import CkOn FormPartials FormSums Chart
   Atlas SmoothMap ChartJacobian.
 
 Local Open Scope hierarchy_scope.

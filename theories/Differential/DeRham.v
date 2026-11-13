@@ -27,7 +27,7 @@ From Quince.Hierarchy Require Import FinSets Operations Notations.
 From Quince.Reals Require Import Axioms Ring.
 From Quince.Algebra Require Import Module FreeModule.
 From Quince.Analysis Require Import Derivatives OpenVec.
-From Quince.Differential Require Import CkOn SmoothOn Forms ExtDeriv FormSums ClosedForms.
+From Quince.Differential Require Import SmoothOn Forms FormSums ClosedForms.
 
 Local Open Scope hierarchy_scope.
 

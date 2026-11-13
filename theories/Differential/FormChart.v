@@ -31,10 +31,10 @@ From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import FinSets Operations Notations Update Subsets.
 From Quince.Reals Require Import Axioms Ring.
 From Quince.Combinatorics Require Import ListSum.
-From Quince.Algebra Require Import Module FreeModule Matrix MatrixRing.
-From Quince.Topology Require Import Space FilterLimit Hausdorff.
+From Quince.Algebra Require Import Module FreeModule.
+From Quince.Topology Require Import Space FilterLimit.
 From Quince.Tensor Require Import Multilinear Alternating.
-From Quince.Differential Require Import Chart Atlas SmoothMap Tangent ChartDerivation TangentMap
+From Quince.Differential Require Import Chart Atlas SmoothMap Tangent ChartDerivation
   TangentBasis ChartJacobian ManifoldForm ManifoldFormPullback Forms Pullback.
 
 Local Open Scope hierarchy_scope.

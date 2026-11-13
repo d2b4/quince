@@ -20,7 +20,6 @@ From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat
 From Quince.Hierarchy Require Import List FinSets Operations Notations.
 From Quince.Reals Require Import Axioms.
 From Quince.Algebra Require Import FreeModule.
-From Quince.Tensor Require Import IteratedPartialsOpen.
 From Quince.Analysis Require Import Integral IntegralRel OpenVec OpenSubsets ContinuityVec
   FrechetDerivative PartialIncrement CylinderIntegral CylinderPartial.
 From Quince.Differential Require Import CkOn SmoothOn SmoothSum FormSums.

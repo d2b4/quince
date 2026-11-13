@@ -36,7 +36,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import List ListSnoc FinSets Operations Notations Orders
-  Monoid Ring Update.
+  Monoid Ring.
 From Quince.Reals Require Import Axioms Ring Pow.
 From Quince.Numbers Require Import Linarith.
 From Quince.Combinatorics Require Import ListSum FiniteTypes FiniteSum FiniteSumRing.

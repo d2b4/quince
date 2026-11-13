@@ -33,7 +33,7 @@ From Quince.Hierarchy Require Import FinSets Operations Notations Monoid.
 From Quince.Reals Require Import Axioms Ring.
 From Quince.Combinatorics Require Import ListSum.
 From Quince.Algebra Require Import Module FreeModule.
-From Quince.Topology Require Import Space FilterLimit Hausdorff.
+From Quince.Topology Require Import Space FilterLimit.
 From Quince.Differential Require Import Atlas Tangent TangentLocal ChartDerivation TangentBasis.
 
 Local Open Scope hierarchy_scope.

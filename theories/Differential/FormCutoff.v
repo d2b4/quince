@@ -28,7 +28,7 @@ From Quince.LinearAlgebra Require Import DotProduct.
 From Quince.Analysis Require Import Derivatives PartialIncrement OpenVec FrechetDerivative
   ContinuityVec.
 From Quince.Tensor Require Import Multilinear Alternating IteratedPartialsOpen.
-From Quince.Differential Require Import SmoothPlateau FormSums CkOn CkOnCompose HalfSpace Forms
+From Quince.Differential Require Import SmoothPlateau FormSums CkOnCompose HalfSpace Forms
   FormPartials CompactSupportForm.
 
 Local Open Scope hierarchy_scope.
