@@ -432,8 +432,8 @@ maintain status columns. Pitfalls met while proving are in
   needs `Γ` holomorphic on `Re s > 0`, and no map row holds that.
   `Analysis/GammaComplex`'s `gamma_C` is only defined and has its functional
   equation. Two routes: the addition law `Cexp (z + w) = Cexp z Cexp w`
-  (absent) to write `tˢ = Cexp (s ln t)`, then `|eʷ - 1 - w| ≤ |w|² e^|w|`
-  under the integral; or `Complex/CauchyRiemann`'s converse, with partial
+  (present since batch 181, `Complex/CExpAdd.Cexp_add`) to write
+  `tˢ = Cexp (s ln t)`, then `|eʷ - 1 - w| ≤ |w|² e^|w|` under the integral; or `Complex/CauchyRiemann`'s converse, with partial
   derivatives of the two parts by differentiation under an improper
   integral (`Analysis/ParamDerivative` covers proper integrals only).
   Either is a row of its own, for the owner, before (b4b).
