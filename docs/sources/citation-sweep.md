@@ -196,6 +196,19 @@ A row names the source's version and the locator read, and the date.
    are the next sweep batches'. To list them, take every tracked
    `theories/*.v` but `Smoke.v` whose path appears in no file under
    [citation-sweep/](citation-sweep/).
+   Batch 194 (2026-11-13) swept section 6's two files landed since,
+   `StatsBook/LogregProb` and `FstatRsqInv`, section 12's two and section
+   31's fourteen, which finished both: five match, ten differ and say
+   so, three overstated and reworded. `CircleSections`,
+   `CircleUniversalCover` and `SequentialFlattening` did not say that
+   they state agda-unimath's results for the kernel's circle or
+   `Colimit`; `Urysohn` and `UrysohnStages` now name `Univalence` and
+   `ExcludedMiddle`. New absent rows: section 6's F-statistic and R²
+   (b2), section 12's Urysohn's lemma (b2), section 31's Acyclic maps
+   and types (c2) and Descent and the flattening lemma (b2). Section
+   32's 55 files are next; list them as above, matching a name followed
+   by a character that cannot continue it, since `PiSpheres` is a
+   prefix of `PiSpheresHopf`.
 
 The back-fill of 2026-11-11 gave the 92 verdicts "differs, says so" and
 "overstated, reworded" recorded before batch 22 their remainders under
@@ -220,9 +233,9 @@ row: all three overstated, citing a Banach algebra's results for operators.
 
 | Verdict | Files |
 | --- | --- |
-| matches | 1278 |
-| differs, says so | 862 |
-| overstated, reworded | 402 |
+| matches | 1283 |
+| differs, says so | 872 |
+| overstated, reworded | 405 |
 | wrong result or page | 247 |
 | source unread | 137 |
 

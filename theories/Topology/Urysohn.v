@@ -1,11 +1,13 @@
 (** Urysohn's lemma. In a normal space, disjoint closed [A] and [B] have
     a continuous [f : X -> [0, 1]] that is [0] on [A] and [1] on [B]
-    ([urysohn]), given dependent choice on [nat * dyadic_stage X].
+    ([urysohn]), given dependent choice on [nat * dyadic_stage X], under
+    [Univalence] and [ExcludedMiddle].
 
     The stages of Topology/UrysohnStages give opens [V_{k/2^n}] and opens
     [W_{k/2^n}] separating each from the next. [f x] is the infimum of
     the [k / 2^n] with [x] in [V_{k/2^n}] ([dyadic_inf], Badzioch's
-    Lemma 10.2), at most [1] because the stages are the whole space past
+    Lemma 10.2 for these dyadic opens, not for his family indexed by
+    the rationals of [[0, 1]] with nested closures), at most [1] because the stages are the whole space past
     [2^n]. The set [{f < a}] is the union of the [V_{k/2^n}] with
     [k / 2^n < a], and for [0 ≤ a] the set [{a < f}] is the union of the
     [W_{k/2^n}] with [a < k / 2^n]: both unions are indexed by

@@ -11,6 +11,7 @@
     sequence of stages, starting from an open around [A] separated from
     the complement of [B] ([dyadic_stage_sequence]). Badzioch instead
     enumerates the rationals of [[0, 1]] and inserts one set at a time.
+    The file works under [Univalence] and [ExcludedMiddle].
 
     Original, following Badzioch, MTH 427/527 Introduction to Topology I
     (lecture notes, University at Buffalo, dated 2018-08-07): the proof

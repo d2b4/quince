@@ -4,9 +4,10 @@
     [k]-connected, and [π_(k+1) X] when [X] is [k]-truncated, so the
     circle's groups vanish from [π_2] on.
 
-    Re-proved from Coq-HoTT Homotopy.PiSpheres (section [Pi1S1]:
-    [pi1_circle], [pi1_s1]; from section [Pi3S2], the vanishing
-    [contr_pi_succ_succ_psphere_1]) onto Quince's [Pi1], [pi_pset] and
+    Re-proved from Coq-HoTT (commit fd312335) Homotopy.PiSpheres
+    (section [Pi1S1], lines 23–48: [pi1_circle], [pi1_s1]; from section
+    [Pi3S2], lines 105–107, the vanishing [contr_pi_succ_succ_psphere_1],
+    here [contr_pi_s1]) onto Quince's [Pi1], [pi_pset] and
     [GroupIso], with the integers [Int] under [plus] (Numbers/Int) in
     place of upstream's [abgroup_Z]. The vanishing below the dimension
     upstream leaves to its connectivity lemmas; here it is

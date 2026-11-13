@@ -474,7 +474,8 @@ maintain status columns. Pitfalls met while proving are in
   193), and so is Goodness of fit and maximum log-likelihood (b)
   (P443, P14, P444, P63): its regression model is
   `Statistics/LinearRegression` over `LinearAlgebra/`, which `StatsBook/`
-  may not import either.
+  may not import either; so is F-statistic and R² (b2), added by batch
+  194.
 - 2026-11-12: `scripts/verify.py` took 526 s of its 570 s bound in batch
   118, after header-only edits to 17 `theories/Numbers/` files (batch
   117's run, after new Analysis files, took about 490 s). Most of it is

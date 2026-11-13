@@ -18,7 +18,9 @@
     contributors. Upstream proves the total space contractible first
     and derives the encode–decode; here the kernel's encode–decode
     ([Circle_encode], [Circle_encode_isequiv], Spaces/Circle) comes
-    first and contractibility follows.
+    first and contractibility follows. Upstream states each result for
+    any free loop with the dependent universal property; here the
+    circle is the kernel's [Circle].
 
     Contents:
     1. The universal cover and paths from [base]

@@ -6,7 +6,8 @@
     along SyntheticHomotopy/ClassifyingSpaceAdjoint's [equiv_map_bg],
     which sends [B v] to the adjunct of [v] definitionally.
 
-    Re-proved from Coq-HoTT Homotopy.ClassifyingSpace.Maps
+    Re-proved from Coq-HoTT (commit fd312335) Homotopy.ClassifyingSpace.Maps,
+    lines 219–243
     ([pi0_map_bg_groupreps_pi1], [pi1_map_bg_groupreps_pi1]) onto
     SyntheticHomotopy/ClassifyingSpaceMaps' [groupreps],
     ClassifyingSpaceMapsPi1's [pmap_bg] and PiSpheres'

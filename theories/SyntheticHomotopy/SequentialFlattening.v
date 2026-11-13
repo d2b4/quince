@@ -16,7 +16,10 @@
     Štěpančík, Fredrik Bakke, Egbert Rijke and the agda-unimath
     contributors. Upstream deduces it from the flattening lemma for
     coequalizers; here it is the general flattening lemma over
-    Categories/Chain's [nat_graph].
+    Categories/Chain's [nat_graph]. Restated: for [Colimit A], not any
+    cocone with the universal property, and as an equivalence out of the
+    colimit of the sequence of total spaces, not as the universal
+    property of the total cocone.
 
     Contents:
     1. The sigma sequence of descent data

@@ -16,6 +16,10 @@
     synthetic-homotopy-theory.universal-property-circle, is proved here
     for the kernel's [Circle] from [Circle_ind_beta_loop], as Coq-HoTT's
     [Coeq_ind_eta_homotopic] (Colimits/Coeq) does for coequalizers.
+    Upstream states the equivalence for any free loop with the
+    dependent universal property and any family with descent data;
+    here the circle is the kernel's [Circle] and the family is
+    [circle_family D].
 
     Contents:
     1. The dependent universal property of the circle
