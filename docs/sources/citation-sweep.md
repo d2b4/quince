@@ -247,6 +247,14 @@ A row names the source's version and the locator read, and the date.
    7.7, item 1, of Sojakova, van Doorn and Rijke for `k ≥ −1`, where its
    instance holds for every `k ≥ −2`, now said. No remainders; two
    candidates from pp. 5 and 11. Section 6's four are next.
+   Batch 209 (2026-11-13) swept those four, so every tracked
+   `theories/*.v` file but `Smoke.v` now has a verdict: three match, and
+   `WaldMomeEst` differs and says so, taking the Wald mean and variance
+   as formulas, as `BetaMome` does. No remainders; two candidates, from
+   P375 and from P169 and P170. The same batch corrected section 6's
+   map row Martingales (b2b), which gave Durrett's Theorem 4.2.11 at
+   p. 222, its proof's page, for p. 221. What remains of the sweep is
+   the sort of the candidates recorded after batch 106.
 
 The back-fill of 2026-11-11 gave the 92 verdicts "differs, says so" and
 "overstated, reworded" recorded before batch 22 their remainders under
@@ -271,8 +279,8 @@ row: all three overstated, citing a Banach algebra's results for operators.
 
 | Verdict | Files |
 | --- | --- |
-| matches | 1318 |
-| differs, says so | 874 |
+| matches | 1321 |
+| differs, says so | 875 |
 | overstated, reworded | 409 |
 | wrong result or page | 261 |
 | source unread | 137 |

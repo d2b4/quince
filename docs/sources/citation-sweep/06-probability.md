@@ -73,6 +73,15 @@ StatProofBook at `c93146bf`, FormalML at `8ee433dc`, Axler, *Measure, Integratio
 - Durrett, Exercise 2.3.19, p. 76: independent Poisson `Xₙ` with `Σ λₙ = ∞` give `Sₙ/ESₙ → 1` almost surely; section 6, The strong law of large numbers (b).
 - Durrett, Exercise 2.3.20, p. 76: St. Petersburg plays have `lim sup Xₙ/(n log₂ n) = ∞` almost surely, so `Sₙ/(n log₂ n) → 1` fails almost surely; section 6, The strong law of large numbers (c).
 
+StatProofBook at `c93146bf` (batch 209):
+
+- StatProofBook P375 (anova1-repara), parts 1 and 2: the one-way model
+  `yᵢⱼ = μᵢ + εᵢⱼ` rewritten as `yᵢⱼ = μ + δᵢ + εᵢⱼ` with
+  `Σᵢ (nᵢ/n) δᵢ = 0` has `δᵢ = μᵢ − μ`, and OLS estimates `δ̂ᵢ = ȳᵢ − ȳ`,
+  `μ̂ = ȳ`; section 6, One-way ANOVA (c).
+- StatProofBook P169 (wald-mean) and P170 (wald-var): `X ~ Wald(γ, α)` has
+  `E(X) = α/γ` and `Var(X) = α/γ³`; section 6, Method of moments (b).
+
 ## Files
 
 | File | Verdict | Read | Note |
@@ -335,3 +344,7 @@ StatProofBook at `c93146bf`, FormalML at `8ee433dc`, Axler, *Measure, Integratio
 | `theories/Measure/HolderLinf.v` | source unread | Folland, Theorem 6.8 (a) and Proposition 2.16, closed, 2026-11-12 (batch 153) | original; passed over by batch 136, its map row giving the bare name after a `Probability/` file |
 | `theories/StatsBook/LogregProb.v` | matches | StatProofBook P72 (logreg-lonp) and D/logreg at `c93146bf`, pages read 2026-11-13 (batch 194) | P72's theorem for each `i < n`; `b > 0`, `b ≠ 1` and `Pr(yᵢ = 1)` in `(0, 1)`, which `log_b` of the odds needs, named in the header |
 | `theories/StatsBook/FstatRsqInv.v` | differs, says so | StatProofBook P442 (fstat-rsq), D/fstat, D/tss, D/rss at `c93146bf`, pages read 2026-11-13 (batch 194) | part 2 as stated, with the positivity the divisions need; the full model's `RSS` a real number, as the header says; remainder the map row F-statistic and R² (b2) |
+| `theories/StatsBook/CorrSampZ.v` | matches | StatProofBook P299 (corrsamp-z), D/corr-samp, D/var-samp, D/mean-samp at `c93146bf`, pages read 2026-11-13 (batch 209) | samples `nat -> R`; `1 < n` and non-constant samples, which the page's divisions need, named in the header, as is the page's slip calling `s_x` a variance |
+| `theories/StatsBook/WaldMomeEst.v` | differs, says so | StatProofBook P423 (wald-mome), D/mean-samp, D/var-samp at `c93146bf`, pages read 2026-11-13 (batch 209) | the Wald mean and variance (P169, P170) as `WaldMome`'s formulas, the distribution not formalised, as the header says; the converse `wald_mome_solves` added; no remainder, as for `BetaMome` |
+| `theories/StatsBook/Anova1OlsUnique.v` | matches | StatProofBook P369 (anova1-ols) at `c93146bf`, page read 2026-11-13 (batch 209) | with `Anova1Ols`, P369's estimates as the minimiser of the RSS over lists of reals, for non-empty groups; uniqueness by the SSE decomposition, not the page's derivatives, as the header says |
+| `theories/StatsBook/Anova1FolsRepara.v` | matches | StatProofBook P377 (anova1-fols), part 2, and P375 (anova1-repara) at `c93146bf`, pages read 2026-11-13 (batch 209) | part 2 as stated; the estimates `μ̂ = ȳ`, `δ̂ᵢ = ȳᵢ − ȳ` by P375's formulas, as the page takes them and the header says |

@@ -668,8 +668,3 @@ maintain status columns. Pitfalls met while proving are in
   (`www.cse.chalmers.se/~nad/publications/`) did not answer. Read the two
   sections (the paper is also a chapter of Danielsson's PhD thesis) and
   record the verdicts in `docs/sources/citation-sweep/18-complexity.md`.
-- 2026-11-13: section 6's Martingales (b2b) cites Durrett's Theorem
-  4.2.11 (5th edition, version of January 11, 2019) at p. 222; its
-  statement is on p. 221 (PDF page 229, rendered), and only the proof
-  is on p. 222. Correct the page in the row and in any ledger row or
-  header that copies it.

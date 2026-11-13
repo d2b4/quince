@@ -19,7 +19,9 @@
     the upper limit of the integrals of the positive parts; the limit a
     real function off a null set, not an extended one; rational endpoints
     replaced by grid points; on a measure with every set of finite
-    measure. Durrett, Theorem 4.2.11, for the proof shape.
+    measure. Durrett, Probability: Theory and Examples, 5th edition
+    (version of January 11, 2019), Theorem 4.2.11, p. 221, for the
+    proof shape.
 
     Contents:
     1. Integrals of non-negative functions

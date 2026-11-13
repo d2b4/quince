@@ -57,7 +57,12 @@ Take the highest item in this order that is not blocked:
    The audit of [reviewing.md](reviewing.md) is not held back with the
    reviews: from `4c197fbb` on, one file is audited per five qualifying
    commits, sweep batches included, in whichever batch comes next.
-   Remove this item when the sweep is done.
+   Since batch 209 (2026-11-13) every file has a verdict, so the check
+   that held porting back is done; what remains of the sweep is the
+   later sort of the candidates recorded after batch 106 (453 on that
+   day), as one sweep batch, or several if one session cannot land it,
+   each still between two other batches. Remove this item when the
+   sort lands.
 1. **A review, when one is due** ([reviewing.md](reviewing.md)). It
    reads one landed section of the map and records its findings as
    known defects; it edits no `.v` file.
