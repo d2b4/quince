@@ -27,8 +27,8 @@
     docs/sources/licenses/UniMath.md. *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets Operations HPropLattice
-  CompleteLattice Subsets.
+From Quince.Hierarchy Require Import FinSets Operations
+  Subsets.
 From Quince.Combinatorics Require Import FiniteTypes KFiniteTypes.
 Local Open Scope nat_scope.
 

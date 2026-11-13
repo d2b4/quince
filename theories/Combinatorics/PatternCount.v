@@ -20,7 +20,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets FinSnoc Operations Notations Lattice.
+From Quince.Hierarchy Require Import FinSets FinSnoc Operations Lattice.
 From Quince.Combinatorics Require Import SimpleGraph FiniteType FiniteClosure
   FiniteSubset FiniteSumTypes.
 

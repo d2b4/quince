@@ -22,8 +22,7 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets Operations Notations Monoid
-  RangeSum.
+From Quince.Hierarchy Require Import FinSets Operations Notations Monoid.
 From Quince.Combinatorics Require Import ListSum.
 Local Open Scope hierarchy_scope.
 

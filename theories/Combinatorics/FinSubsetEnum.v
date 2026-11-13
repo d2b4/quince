@@ -25,7 +25,7 @@
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets.
-From Quince.Combinatorics Require Import ListSum FinSubsets.
+From Quince.Combinatorics Require Import FinSubsets.
 
 Local Open Scope nat_scope.
 

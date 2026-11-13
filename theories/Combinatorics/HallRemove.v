@@ -24,7 +24,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets Operations Notations Lattice Monoid.
+From Quince.Hierarchy Require Import FinSets Operations Lattice Monoid.
 From Quince.Combinatorics Require Import ListSum FiniteSum SimpleGraph
   GraphDelete GraphWalks FinSubsets HallCondition.
 

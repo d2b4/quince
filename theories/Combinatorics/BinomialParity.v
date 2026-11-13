@@ -33,7 +33,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Spaces.Nat.Core.
+From HoTT Require Import Basics Spaces.Nat.Core.
 From Quince.Combinatorics Require Import BinomialCoefficient NatCongruence
   NatDouble NatNormalize.
 

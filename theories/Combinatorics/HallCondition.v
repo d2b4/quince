@@ -25,9 +25,9 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets Operations Notations Monoid.
+From Quince.Hierarchy Require Import FinSets Operations Monoid.
 From Quince.Combinatorics Require Import ListSum FiniteSum SimpleGraph
-  GraphDelete GraphWalks FinSubsets.
+  GraphDelete FinSubsets.
 
 (** The natural numbers as the carrier of the sums, as in
     [SimpleGraph]; Numbers/Nat registers them globally, one layer up. *)

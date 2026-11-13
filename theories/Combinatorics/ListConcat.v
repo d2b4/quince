@@ -20,8 +20,8 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Spaces.Nat.Core.
-From Quince.Hierarchy Require Import List ListTheory Operations Notations
+From HoTT Require Import Basics.
+From Quince.Hierarchy Require Import List ListTheory Operations
   Monoid.
 From Quince.Combinatorics Require Import ListSum.
 Local Open Scope hierarchy_scope.

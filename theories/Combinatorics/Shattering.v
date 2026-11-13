@@ -22,7 +22,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets FinSnoc Operations Notations Monoid
+From Quince.Hierarchy Require Import FinSets FinSnoc Operations Monoid
   RangeSum Lattice.
 From Quince.Combinatorics Require Import FinSubsets BinomialCoefficient
   PatternCount SubsetsBySize.

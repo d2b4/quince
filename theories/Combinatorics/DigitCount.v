@@ -15,7 +15,7 @@
 
     License: MIT (this repository's LICENSE). *)
 
-From HoTT Require Import Basics Types Spaces.Nat.Core.
+From HoTT Require Import Basics Spaces.Nat.Core.
 From Quince.Combinatorics Require Import NatDivMod NatDivModLaws.
 
 (** * 1. Base-[b] digits *)

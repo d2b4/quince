@@ -21,8 +21,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import FinSets Operations Notations Monoid Group Ring.
-From Quince.Combinatorics Require Import FiniteTypes FiniteClosure FiniteSum
+From Quince.Hierarchy Require Import FinSets Operations Notations Monoid Ring.
+From Quince.Combinatorics Require Import FiniteTypes FiniteSum
   FiniteSumTypes FiniteSumRing.
 Local Open Scope hierarchy_scope.
 

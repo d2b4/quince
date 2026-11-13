@@ -17,8 +17,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets Operations Notations.
-From Quince.Combinatorics Require Import FiniteTypes ListSum FiniteSum
+From Quince.Hierarchy Require Import FinSets Operations.
+From Quince.Combinatorics Require Import FiniteTypes ListSum
   SimpleGraph GraphDelete FinSubsets Counting.
 
 (** The natural numbers as the carrier of the sums, as in

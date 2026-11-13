@@ -100,29 +100,6 @@ reading lists of sections 22–32, with proof ideas, are under
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-S4-22, found by the review of section 4 (2026-11-12): 32 of the 104
-files under `Combinatorics/` import 53 Quince modules they compile
-without: `Hierarchy/Notations` in 21 files, `Combinatorics/FiniteSum` in
-6, `Hierarchy/ListTheory` and `Combinatorics/ListSum` in 4 each,
-`Hierarchy/RangeSum` and `Hierarchy/Monoid` in 3 each, and 12 others.
-The candidates were the Quince imports a file's `.glob` never
-references, counting re-exports (`Combinatorics/NatNormalize`, imported
-for the tactic `nat_norm`, which `.glob` does not record, left out); each
-file was compiled in a scratch copy against the built tree with its
-whole list removed, and where that failed, one module at a time. Kernel
-imports were not checked. The per-file lists are in the message of the
-commit `Review: section 4 (Combinatorics)` of this date. Gains: the
-files import what they use
-([imports-and-layers.md](standards/imports-and-layers.md)). What builds
-on them: most of the library above `Combinatorics/`, so the fix rebuilds
-nearly everything once. Fix, one batch, by the method of the backlog
-line of 2026-11-12 on needless imports: remove them in dependency order
-over a scratch copy of the tree, keep a removal only when `Set Printing
-All. Print Module` of the module, and `Print` of each transparent
-definition, stay byte for byte the same, add the import to any file
-further up that then fails, check the kernel imports the same way, and
-run `make verify`.
-
 S4-23, found by the review of section 4 (2026-11-12): the library has
 four insertion sorts by a boolean order, `cinsert_nat`/`csort_nat`
 (`Combinatorics/MonomialSort`), `nxp_ins`/`nxp_sort`

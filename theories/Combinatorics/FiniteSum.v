@@ -28,7 +28,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets Operations Notations Monoid
-  Power RangeSum MerelyRecHSet.
+  Power MerelyRecHSet.
 From Quince.Combinatorics Require Import FiniteTypes ListSum FinSumPermute.
 Local Open Scope hierarchy_scope.
 

@@ -19,7 +19,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Spaces.Nat.Core.
+From HoTT Require Import Basics Spaces.Nat.Core.
 From Quince.Hierarchy Require Import List ListTheory FinSets Operations
   Notations Monoid RangeSum.
 Local Open Scope hierarchy_scope.

@@ -33,8 +33,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets Operations Notations Monoid.
-From Quince.Combinatorics Require Import ListSum FiniteSum FinInjective
+From Quince.Hierarchy Require Import FinSets Operations.
+From Quince.Combinatorics Require Import ListSum FinInjective
   SimpleGraph GraphDelete GraphReach GraphComponents.
 
 (** The natural numbers as the carrier of the sums, as in

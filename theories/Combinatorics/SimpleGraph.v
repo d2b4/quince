@@ -26,7 +26,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets FinNat Operations Notations
+From Quince.Hierarchy Require Import FinSets FinNat Operations
   Monoid.
 From Quince.Combinatorics Require Import ListSum FiniteSum FinSearch.
 

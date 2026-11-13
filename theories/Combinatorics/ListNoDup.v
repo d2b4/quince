@@ -24,7 +24,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
-From Quince.Hierarchy Require Import List ListTheory.
+From Quince.Hierarchy Require Import List.
 From Quince.Combinatorics Require Import Permutation PermutationCons.
 Local Open Scope list_scope.
 

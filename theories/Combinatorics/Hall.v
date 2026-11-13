@@ -26,9 +26,9 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets Operations Notations Lattice Monoid.
-From Quince.Combinatorics Require Import FiniteTypes ListSum FiniteSum
-  FinSearch SimpleGraph GraphDelete GraphWalks FinSubsets FinSubsetsCard
+From Quince.Hierarchy Require Import FinSets Operations Lattice Monoid.
+From Quince.Combinatorics Require Import FiniteTypes
+  FinSearch GraphDelete GraphWalks FinSubsets FinSubsetsCard
   HallCondition HallRemove.
 
 (** The natural numbers as the carrier of the sums, as in

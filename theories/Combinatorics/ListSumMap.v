@@ -22,9 +22,9 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Spaces.Nat.Core.
-From Quince.Hierarchy Require Import List ListTheory Operations Notations
-  Orders Monoid Group Ring OrderedRing RangeSum.
+From HoTT Require Import Basics.
+From Quince.Hierarchy Require Import List Operations Notations
+  Orders Monoid Group Ring OrderedRing.
 From Quince.Combinatorics Require Import ListSum.
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.

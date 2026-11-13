@@ -34,6 +34,10 @@ is written and when to add one.
     nothing to rebuild. After comment edits to `Hierarchy/Ring` and five other
     `Hierarchy/` files it took five runs, the last two on the `audit/Assumptions.out`
     shards; `--display short` shows which target is left (2026-11-11).
+  - From `dune build -j4` or `-j6` after a change under `Combinatorics/`, with every
+    other target built: `Complexity/AkraBazziCorrection` alone peaks near 3 GB, and was
+    killed twice beside other compiles. Find the unbuilt target (the `.v` with no `.vo`
+    under `_build/default`) and build it alone: 85 s (2026-11-12).
 - "Another Dune instance is currently running", after `timeout` around `scripts/verify.py`,
   which killed the script and left its dune running. The script bounds itself: stop that
   dune by its PID, then run it alone with the Bash tool's timeout at 10 minutes

@@ -29,9 +29,9 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Spaces.Nat.Core.
+From HoTT Require Import Basics Spaces.Nat.Core.
 From Quince.Combinatorics Require Import NatPow SparseCipher DigitShift CipherMask CipherCode
-  BaseDigits BaseSquare BinaryMeet NatNormalize.
+  BaseDigits BinaryMeet NatNormalize.
 
 Local Open Scope nat_scope.
 

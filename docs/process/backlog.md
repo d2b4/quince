@@ -474,6 +474,16 @@ maintain status columns. Pitfalls met while proving are in
   scratch copy that recompiles a module must recompile every module above
   it that a later compile loads, or the load fails with "makes
   inconsistent assumptions over library".
+  Section 4's `Combinatorics/` files are done too (S4-22, batch 158), on
+  the real tree rather than a scratch copy: each removal built with `dune
+  build` of the one file and compared there, and the order-only removals
+  then kept after a full build, comparing every dependent with its output
+  at HEAD (1029 modules for the Quince imports, 1525 for the kernel ones;
+  about 1 s a module; the dune cache restores HEAD's build in a second).
+  Of 53 Quince imports, 51 landed; 2 dropped a library. Of 28 kernel
+  imports (`Types`, `Spaces.Nat.Core`, `Truncations.Core`) the `.glob`
+  never references, 23 landed and 5 were needed (`strip_truncations`,
+  instances, a computing `Example`).
 - 2026-11-12: `python3 scripts/verify.py` took about 500 s twice in batches
   122-123, after each file it builds had already been built one at a time
   with `dune build theories/Numbers/<File>.vo`; the only other edits were to

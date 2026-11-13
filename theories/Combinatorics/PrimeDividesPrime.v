@@ -15,7 +15,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Spaces.Nat.Core.
+From HoTT Require Import Basics.
 From Quince.Combinatorics Require Import NatDivides NatPrime.
 
 (** * 1. Primes dividing primes and one *)

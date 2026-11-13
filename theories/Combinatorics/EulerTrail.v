@@ -21,8 +21,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
-From Quince.Hierarchy Require Import List FinSets Operations Notations Monoid.
-From Quince.Combinatorics Require Import ListSum FiniteSum SimpleGraph
+From Quince.Hierarchy Require Import List FinSets Operations Monoid.
+From Quince.Combinatorics Require Import SimpleGraph
   GraphDelete GraphWalks GraphTrails EulerParity.
 
 (** The natural numbers as the carrier of the sums, as in
