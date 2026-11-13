@@ -100,28 +100,6 @@ reading lists of sections 22–32, with proof ideas, are under
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-S4-21, found by the review of section 4 (2026-11-12):
-`Combinatorics/SchroederBernstein`'s section 2 (König's construction:
-`schroeder_bernstein_map`, `isinj_schroeder_bernstein_map`,
-`hasnonperfectfiber_not_perfect_image`, `schroeder_bernstein_section`,
-`schroeder_bernstein_sect`, `isequiv_schroeder_bernstein_map`, about 75
-lines) is `Combinatorics/SchroederBernsteinWLPO`'s section `Decided`
-(`schroeder_bernstein_decided_map` to
-`isequiv_schroeder_bernstein_decided_map`) with the decisions taken by
-`LEM`: the proofs of the map's injectivity, its section and the
-equivalence match step for step, and only the fiber lemma differs,
-deciding `HasNonPerfectFiber` by `LEM` where the decided one decides
-the fiber of `f`. Gains: one construction, the
-classical theorem an instance of the decided one. What builds on it:
-only `SchroederBernsteinWLPO` imports `SchroederBernstein`, and no other
-file names the section's declarations. Fix, one batch: move the section
-`Decided` (with `IsInjective` hypotheses, decidable fibers of `f` and a
-decision on perfect images) into `SchroederBernstein` in place of section
-2, prove `schroeder_bernstein` from `isequiv_schroeder_bernstein_decided_map`
-with the decisions `LEM (hfiber f b) _` and `LEM (IsPerfectImage f g a) _`,
-drop the LEM-only lemmas, and update both headers, the ledger rows and
-the map rows Cardinality (c) and (c2).
-
 S4-22, found by the review of section 4 (2026-11-12): 32 of the 104
 files under `Combinatorics/` import 53 Quince modules they compile
 without: `Hierarchy/Notations` in 21 files, `Combinatorics/FiniteSum` in

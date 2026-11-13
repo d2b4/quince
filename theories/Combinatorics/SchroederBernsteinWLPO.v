@@ -12,33 +12,28 @@
 
     Adapted from agda-unimath (commit 75518656), modules
     foundation.cantor-schroder-bernstein-decidable-embeddings
-    ([map-construction-Cantor-Schröder-Bernstein],
-    [map-section-construction-Cantor-Schröder-Bernstein],
-    [is-injective-map-construction-Cantor-Schröder-Bernstein'],
-    [is-equiv-map-construction-Cantor-Schröder-Bernstein],
-    [Cantor-Schröder-Bernstein-WLPO]) and foundation.perfect-images
+    ([Cantor-Schröder-Bernstein-WLPO]; its construction,
+    [map-construction-Cantor-Schröder-Bernstein] and the lemmas after
+    it, is [Combinatorics/SchroederBernstein]'s section 2) and
+    foundation.perfect-images
     ([is-decidable-prop-is-perfect-image-at'],
     [is-decidable-is-perfect-image-WLPO]); WLPO as in
     foundation.weak-limited-principle-of-omniscience ([level-WLPO]);
     Egbert Rijke, Fredrik Bakke, Elisabeth Stenholm and the
     agda-unimath contributors, after Martín Escardó's TypeTopology
     formalisation ([CantorSchroederBernstein.CSB-WLPO]) and König
-    (1906). Differences: the construction here assumes the fibers of
-    [f] decidable, where agda-unimath assumes double negation
-    elimination on the fibers of [f] and [g] and double-negation-dense
-    equality of [f]; decidable fibers then give the point of the fiber
-    of [f] over [b] outside the perfect images directly, without
-    double negation. The decidability of a perfect image assumes [f]
-    and [g] decidable embeddings, where agda-unimath needs of [f] only
-    a decidable map with double-negation-dense equality. WLPO is
+    (1906). Differences: the construction assumes the fibers of [f]
+    decidable, as [Combinatorics/SchroederBernstein] says. The
+    decidability of a perfect image assumes [f] and [g] decidable
+    embeddings, where agda-unimath needs of [f] only a decidable map
+    with double-negation-dense equality. WLPO is
     stated for families of decidable propositions over [nat], as
     agda-unimath's [has-decidable-∀-Level].
 
     Contents:
     1. Decidable fibers of composites and iterates
-    2. The construction from a decision on perfect images
-    3. WLPO decides perfect images
-    4. The theorem
+    2. WLPO decides perfect images
+    3. The theorem
 
     Layer: Combinatorics.
 
@@ -117,93 +112,7 @@ Example decidable_hfiber_nat_iter_succ
     end = 1%nat
   := idpath.
 
-(** * 2. The construction from a decision on perfect images *)
-
-Section Decided.
-
-Context {A B : Type} (f : A -> B) (g : B -> A)
-  `{IsInjective A B f} `{IsInjective B A g}
-  (df : forall b, Decidable (hfiber f b))
-  (D : forall a, Decidable (IsPerfectImage f g a)).
-
-(** König's map, by the given decision. *)
-Definition schroeder_bernstein_decided_map (a : A) : B
-  := schroeder_bernstein_map' f g a (D a).
-
-Lemma isinj_schroeder_bernstein_decided_map
-  : IsInjective schroeder_bernstein_decided_map.
-Proof.
-  intros x x'. unfold schroeder_bernstein_decided_map.
-  destruct (D x) as [r|nr], (D x') as [r'|nr']; cbn; intro p.
-  - exact ((perfect_image_inv_beta f g r)^ @ ap g p
-             @ perfect_image_inv_beta f g r').
-  - exact (Empty_rec (perfect_image_distinct f g x' x nr' r p^)).
-  - exact (Empty_rec (perfect_image_distinct f g x x' nr r' p)).
-  - exact (injective f _ _ p).
-Qed.
-
-(** If [g b] is not a perfect image, the fiber of [f] over [b] has a
-    point, and it is not a perfect image: were the fiber empty, or its
-    point a perfect image, [g b] would be one. *)
-Definition hasnonperfectfiber_decided (b : B)
-  (nr : ~ IsPerfectImage f g (g b))
-  : HasNonPerfectFiber f g b.
-Proof.
-  destruct (df b) as [[a p]|np].
-  - exists (a; p). intro r. apply nr. intros a0 n q. destruct n as [|n].
-    + exact (b; q^).
-    + apply (r a0 n). apply (injective f).
-      exact (injective g _ _ q @ p^).
-  - apply Empty_rec, nr. intros a0 n q. destruct n as [|n].
-    + exact (b; q^).
-    + exact (Empty_rec (np (nat_iter n (g o f) a0; injective g _ _ q))).
-Defined. (* data: the point of the fiber, used by the section *)
-
-(** The section of König's map. *)
-Definition schroeder_bernstein_decided_section (b : B) : A
-  := match D (g b) with
-     | inl _ => g b
-     | inr nr => (hasnonperfectfiber_decided b nr).1.1
-     end.
-
-Lemma schroeder_bernstein_decided_sect (b : B)
-  : schroeder_bernstein_decided_map
-      (schroeder_bernstein_decided_section b) = b.
-Proof.
-  unfold schroeder_bernstein_decided_section.
-  destruct (D (g b)) as [r|nr].
-  - unfold schroeder_bernstein_decided_map.
-    destruct (D (g b)) as [r'|nr']; cbn.
-    + exact (injective g _ _ (perfect_image_inv_beta f g r')).
-    + exact (Empty_rec (nr' r)).
-  - destruct (hasnonperfectfiber_decided b nr) as [[a p] na].
-    cbn. unfold schroeder_bernstein_decided_map.
-    destruct (D a) as [r'|nr']; cbn.
-    + exact (Empty_rec (na r')).
-    + exact p.
-Qed.
-
-(** An injective map with a section is an equivalence. *)
-Definition isequiv_schroeder_bernstein_decided_map
-  : IsEquiv schroeder_bernstein_decided_map.
-Proof.
-  snapply isequiv_adjointify.
-  - exact schroeder_bernstein_decided_section.
-  - exact schroeder_bernstein_decided_sect.
-  - intro a. apply isinj_schroeder_bernstein_decided_map.
-    apply schroeder_bernstein_decided_sect.
-Defined. (* data: the inverse map *)
-
-End Decided.
-
-(** On the identity every point is a perfect image, and König's map is
-    the identity. *)
-Example schroeder_bernstein_decided_idmap {X : Type} (x : X)
-  : schroeder_bernstein_decided_map idmap idmap
-      (fun a => inl (perfect_image_idmap a)) x = x
-  := idpath.
-
-(** * 3. WLPO decides perfect images *)
+(** * 2. WLPO decides perfect images *)
 
 (** The weak limited principle of omniscience: whether a family of
     decidable propositions over [nat] holds everywhere is decidable. *)
@@ -240,7 +149,7 @@ Proof.
                (decidable_hfiber_nat_iter h dh n a) (fun q => dg q.1)).
 Defined. (* data: the decision *)
 
-(** * 4. The theorem *)
+(** * 3. The theorem *)
 
 (** The Cantor–Schröder–Bernstein theorem for decidable embeddings
     under WLPO. *)
