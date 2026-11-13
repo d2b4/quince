@@ -100,4 +100,90 @@ reading lists of sections 22–32, with proof ideas, are under
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-(none)
+S5-24, found by the review of section 5 (2026-11-12): general laws of
+`Rpower`, `ln` and `/` proved inside the files that first needed them,
+some twice. `Analysis/BetaHalfLine` proves `Rpower_Rinv` (`Rpower (/ x) s
+= Rpower x (- s)`), `Rinv_Rpower` (`/ x = Rpower x (- 1)`), `inv_one`
+(`/ 1 = 1`) and `inv_le`, which is `Reals/Archimedean`'s
+`Rinv_le_contravar` word for word; `Analysis/IteratedLogSeries`'
+`rpower_neg_one` is `Rinv_Rpower` reversed; `Statistics/ChiSquared`'s
+`Rpower_inv_2` (`Rpower (/ 2) s = / Rpower 2 s`) is a special case of
+`Rpower_Rinv` with `Rpower x (- s) = / Rpower x s`, which no file states;
+and `Analysis/GaussFormula`'s `le_of_ln_le` is the `≤` form of
+`Analysis/Ln`'s `ln_lt_inv`. Gains: one statement of each law where a
+search finds it, and `BetaHalfLine` shorter by about 25 lines (it has 278,
+over the guideline). What builds on it: `rpower_neg_one` is used in
+`IteratedLogRecipStep`, `IteratedLogTerm` and `DeepLearning/StageSuppSeries`,
+`Rpower_inv_2` in `Statistics/TDensity`; the absent row The Gamma
+function (d2b2) will need `Rpower` of a quotient again. Fix, one batch:
+add `Rpower_inv_base`, `Rpower_neg` (`Rpower x (- s) = / Rpower x s` for
+`0 < x`) and `Rpower_neg_one` to `Analysis/Rpower`, and `ln_le_inv` beside
+`ln_lt_inv` in `Analysis/Ln`; move `inv_one` to `Reals/` if no lemma there
+already gives it; replace the five local copies and `inv_le` by them, and
+derive `Rpower_inv_2` or drop it.
+
+S5-25, found by the review of section 5 (2026-11-12):
+`Analysis/ImproperRight` (batch 154, 126 lines) repeats
+`Analysis/ImproperLeft`'s section 2 and 3 with the ends exchanged:
+`improper_right_unique`, `_le`, `_plus` and `_scal` are
+`improper_left_unique`, `_le`, `_plus` and `_scal` step for step (a diff
+with `left`/`right` and `head`/`foot` renamed differs only in which end
+is fixed), and `foot` and `foot_bounds` mirror `head` and `head_bounds`.
+`Analysis/Improper` (`improper_from_*`) proves the same four laws a third
+time for the end at infinity. Gains: the four laws once, for any limit of
+integrals as one end moves, and the next right-end lemmas (the absent
+row The Gamma function (d2b2) needs an improper integral at `π/2`)
+written once. What builds on it: only `Analysis/LogConvexImproper` uses
+`ImproperRight`; 20 other files name `ImproperLeft`, so its
+definitions stay. Fix, one batch: state the laws for a one-sided limit of
+a family indexed by the moving end and its integrability proof (a
+predicate such as `tends_within (P : forall c, Riemann_integrable f … ->
+R) …`), prove uniqueness, order, sums and scalars there once, and make
+the `improper_left_*` and `improper_right_*` laws one-line instances
+without changing `is_improper_left` or `is_improper_right`; or, if
+`Riemann_integrable` is closed under `t ↦ a + b - t` without continuity,
+derive `ImproperRight`'s laws from `ImproperLeft`'s by that reflection.
+
+S5-26, found by the review of section 5 (2026-11-12): two files over the
+250-line guideline, each splitting by subject. `Analysis/GaussFormula`
+(333 lines): section 1, the rising product `rising` with `rising_pos` and
+`rising_shift` (also used by `GammaNegative`), and section 2, the bounds
+of `Γ (x + n + 1)` from log-convexity, are separate from sections 3 and
+4, Gauss's sequence and its limit. `Analysis/GammaNegative` (263 lines):
+section 4, Gauss's formula at every regular point (`gauss_seq_pred` to
+`gauss_formula_all`), is separate from the extension of `Γ` in sections
+1 to 3. (`BetaHalfLine`, 278 lines, comes under the guideline by S5-24.)
+Gains: files under the guideline, and `rising` importable without
+Gauss's formula.
+What builds on it: `GammaNegative` imports `GaussFormula`; nothing
+imports `GammaNegative`. Fix, one batch: move `rising` and its two lemmas
+to a new `Analysis/RisingProduct` (with `recurrence_rising` and
+`rising_neq` from `GammaNegative` if they fit there), and section 4 of
+`GammaNegative` to a new `Analysis/GaussFormulaAll`, with headers, ledger
+rows in `Original-Analysis.md` and the map row The Gamma function (c3)
+updated.
+
+S5-27, found by the review of section 5 (2026-11-12): 21 of the 33 files
+added under `Analysis/` since the last review (`c58b4ec0`) import 37
+Quince modules they compile without. The candidates were the imports a
+file's `.glob` never references, less tactic and instance modules
+(`Ring`, `Linarith`, `Operations`, `Orders`, `Order`); each file compiled
+with its whole list removed, in a scratch copy against the built tree:
+`BetaHalfLine`: Abs ChainRule; `CylinderIntegral`: EuclideanNorm
+Derivatives ChainRule IntegralRel ParamDerivative JointContinuity
+OpenSubsets PartialIncrement Module; `CylinderPartial`: IntegralLinear;
+`GammaComplex`: TrigDerivative; `GammaComplexRecurrence`: Continuity
+TrigBounds; `GammaDuplication`: Exp GammaRecurrence; `GammaNegative`:
+TaylorPoly; `Gronwall`: ExpDerivative; `ImproperRight`: Abs;
+`IncrementBound`, `RealPoly`, `SmoothStep`: FunctionLimits each;
+`IntegralPositive`: List Field Abs; `IteratedLogError`: Ln;
+`IteratedLogRecipStep`: IteratedLogStep; `LogConvexImproper`: Exp Ln
+ConvexFunction Inequalities; `RadialContinuity`: IntegralRel;
+`RadialIntegral`: ListSum IntegralLinear; `SubstitutionOn`:
+IntegralContinuous; `ProductRange`: Inequalities; `OpenSubsets`:
+ModuleHom Inequalities. Gains: shorter rebuilds, and imports that say
+what a file uses ([imports-and-layers.md](standards/imports-and-layers.md)).
+What builds on it: a file further up that relied on one of these loads
+fails once it is removed; the fix finds it in the full build. Fix, one
+batch: remove the 37 imports, build, and add each to any file further up
+that then fails.
