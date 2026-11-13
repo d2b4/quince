@@ -11,9 +11,13 @@
     [E]. [banach_fixed_point] ends in [Qed], so [neumann_inv] does not compute; its laws come
     from the fixed-point equation and uniqueness.
 
-    Original; the statement is Exercise 3 of B. Wang, *Banach Calculus* (lecture notes dated
-    2012-04-26), p. 2, read through hint 23's record of it; the fixed-point route is the
-    hint's.
+    Original; the statement is the first part of Exercise 3 of C.-L. Wang, *Banach Calculus*
+    (lecture notes dated 2012-04-26), p. 2, read in the author's PDF (rendered 2026-11-13):
+    [1 + a] invertible for [|a| < 1] in a Banach algebra with identity. Here the algebra is
+    that of the bounded operators on [E], with [a = - A] and the bound [k < 1] for
+    [|a| < 1]; the general Banach algebra is not treated. The second part, the invertible
+    elements open, is Differential/OperatorInverse's. The fixed-point route is
+    docs/hints/23-calculus.md's.
 
     Contents:
     1. The step and its fixed point

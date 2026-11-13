@@ -11,9 +11,13 @@
 
     Continuity and the derivative of inversion are in Differential/InverseDeriv.
 
-    Original; the statement is B. Wang, *Banach Calculus* (lecture notes dated 2012-04-26),
-    Exercise 3, p. 2, read through hint 23's record of it; the perturbation bounds and the
-    route by Functional/Neumann are the hint's.
+    Original; the statement is the second part of Exercise 3 of C.-L. Wang, *Banach
+    Calculus* (lecture notes dated 2012-04-26), p. 2, read in the author's PDF (rendered
+    2026-11-13): the invertible elements of a Banach algebra with identity are open. Here
+    they are the bounded operators [E → F] with a bounded inverse, for [E] complete and [F]
+    normed, not the units of a Banach algebra; the general algebra is not treated. The first
+    part is Functional/Neumann's. The perturbation bounds and the route by
+    Functional/Neumann are docs/hints/23-calculus.md's.
 
     Contents:
     1. Inverses and their bound

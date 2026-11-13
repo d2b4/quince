@@ -1,9 +1,13 @@
 (** The canonical binary meet of two reflective subuniverses [L] and
     [O], their intersection, without accessibility: the plus
     construction [L (O X)] is a reflection into the meet whenever it is
-    [O]-modal, in particular when [L] preserves [O]-modal types (Theorem
-    3.30 of Rijke, Shulman and Spitters (RSS), "Modalities in homotopy
-    type theory", arXiv:1706.07526v6, read in that version).
+    [O]-modal, in particular when [L] preserves [O]-modal types. This is
+    the first sentence of Theorem 3.30 of Rijke, Shulman and Spitters
+    (RSS), "Modalities in homotopy type theory", arXiv:1706.07526v6,
+    p. 55, read in that version (rendered 2026-11-13); its second, that
+    the meet is a modality, accessible, lex or topological when [L] and
+    [O] are, is not proved here. Upstream's comment below names a second
+    result, the lex case; it is in SyntheticHomotopy/ModalityMeetLex.
 
     Re-proved from Coq-HoTT Modalities.Meet (lines 1-148), with
     upstream's definitions and proofs.  Upstream's [Meet] and [Plus]

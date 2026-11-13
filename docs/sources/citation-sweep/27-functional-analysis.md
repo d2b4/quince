@@ -26,6 +26,14 @@ Axler, *Measure, Integration & Real Analysis*, GTM 282 (2020), author's PDF date
   supported sequences with the sup norm is linear and not bounded;
   section 27, normed spaces (a2). Sort: row (Normed spaces (a2b)) added.
 
+C.-L. Wang, *Banach Calculus* (lecture notes dated 2012-04-26), author's PDF, p. 2, rendered (batch 173, 2026-11-13):
+
+- Wang, p. 2, Exercise 2: the unit sphere of a normed space is compact
+  exactly when the space is finite-dimensional; section 27, Normed spaces
+  (b).
+- the same, p. 2: `\|g f\| ≤ \|g\| \|f\|` for bounded linear maps, so `End(E)` is
+  a Banach algebra for `E` Banach; section 27, Banach algebras.
+
 ## Files
 
 | File | Verdict | Read | Note |

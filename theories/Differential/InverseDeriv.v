@@ -14,8 +14,13 @@
     No completeness is needed here; Differential/OperatorInverse uses it to show the [C] near
     [A] invertible.
 
-    Original; the statement is B. Wang, *Banach Calculus* (lecture notes dated 2012-04-26),
-    2.1.3, p. 5, read through hint 23's record of it; the bounds are the hint's.
+    Original, following C.-L. Wang, *Banach Calculus* (lecture notes dated 2012-04-26),
+    2.1.3, p. 5, read in the author's PDF (rendered 2026-11-13): in a Banach algebra [B]
+    with identity, inversion on the invertible elements is differentiable at every [x],
+    with derivative [h ↦ - x⁻¹ h x⁻¹]. Here it is stated for the bounded operators
+    [E → F] with a bounded inverse, at each of them, and needs no completeness; the general
+    Banach algebra is not treated. Wang expands [(1 + x⁻¹ h)⁻¹] as a series; the bounds
+    here are docs/hints/23-calculus.md's.
 
     Contents:
     1. Continuity and the derivative of inversion

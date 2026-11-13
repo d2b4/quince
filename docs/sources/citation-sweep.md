@@ -136,7 +136,15 @@ A row names the source's version and the locator read, and the date.
    differ and say so; `Sigmoidal` cited section 6, p. 7 of arXiv
    2512.03635v1 for the definition of sigmoidal, which is section 4.1,
    p. 5. The AFP entry's document of February 2026 is no longer served;
-   the one of October 26, 2026 was read. Section 23 is next.
+   the one of October 26, 2026 was read. Batch 173 (2026-11-13) swept
+   section 23's five unswept files, which finished it: two cite no work and
+   match; `Functional/Neumann`, `Differential/OperatorInverse` and
+   `InverseDeriv` cited Wang's Exercise 3 and 2.1.3, stated in a Banach
+   algebra, for bounded operators, and Neumann and OperatorInverse each
+   prove one part of the exercise. Their remainder is section 23's absent
+   row Operators (b). `Differential/C1On`, which no map file names, is about
+   section 24's `C¹` maps on open sets and waits for it. Section 24 is
+   next.
 
 The back-fill of 2026-11-11 gave the 92 verdicts "differs, says so" and
 "overstated, reworded" recorded before batch 22 their remainders under
@@ -154,14 +162,16 @@ The fourth batch found six more, in section 23's calculus of variations:
 none overstated, but three cited the wrong page or result.
 The forty-seventh batch found five more, in section 17's gluing rows:
 none overstated, but one cited the wrong page and one the wrong section.
+Batch 173 found three more, Wang's citations in section 23's Operators
+row: all three overstated, citing a Banach algebra's results for operators.
 
 ## Counts
 
 | Verdict | Files |
 | --- | --- |
-| matches | 1224 |
+| matches | 1226 |
 | differs, says so | 840 |
-| overstated, reworded | 397 |
+| overstated, reworded | 400 |
 | wrong result or page | 243 |
 | source unread | 137 |
 
@@ -323,10 +333,10 @@ proposes map rows.
 | 20. Statistical learning theory | 36 | 13 | [20-learning.md](citation-sweep/20-learning.md) |
 | 21. Theory of deep networks | 80 | 17 | [21-deep-networks.md](citation-sweep/21-deep-networks.md) |
 | 22. Mathematical statistics | 101 | 40 | [22-statistics.md](citation-sweep/22-statistics.md) |
-| 23. Differential calculus in normed spaces | 45 | 0 | [23-differential-calculus.md](citation-sweep/23-differential-calculus.md) |
+| 23. Differential calculus in normed spaces | 50 | 0 | [23-differential-calculus.md](citation-sweep/23-differential-calculus.md) |
 | 24. Calculus on manifolds | 151 | 0 | [24-manifolds.md](citation-sweep/24-manifolds.md) |
 | 25. Complex analysis | 61 | 21 | [25-complex-analysis.md](citation-sweep/25-complex-analysis.md) |
 | 26. Fourier and harmonic analysis | 49 | 12 | [26-fourier.md](citation-sweep/26-fourier.md) |
-| 27. Functional analysis and operator theory | 6 | 5 | [27-functional-analysis.md](citation-sweep/27-functional-analysis.md) |
+| 27. Functional analysis and operator theory | 6 | 7 | [27-functional-analysis.md](citation-sweep/27-functional-analysis.md) |
 | 31. Synthetic homotopy theory | 32 | 13 | [31-synthetic-homotopy.md](citation-sweep/31-synthetic-homotopy.md) |
 | 32. Coq-HoTT outside the closed core | 140 | 10 | [32-coq-hott-outside-core.md](citation-sweep/32-coq-hott-outside-core.md) |
