@@ -51,7 +51,8 @@
 | P352 (cov-var) | `theories/StatsBook/CovVar.v` | 14 | mechanical (moments as reals, Cov and Var in their partition forms) |
 | P472 (corr-ind) | `theories/StatsBook/CorrInd.v` | 18 | mechanical (moments as reals; `E[XY] = E[X]E[Y]` a hypothesis in place of independence) |
 | P300 (corr-range) | `theories/StatsBook/CorrRange.v` | 16 | adapted (the last step of P300's proof: from `0 ≤ 2 ± 2ρ` for a real `ρ`) |
-| P299 (corrsamp-z) | `theories/StatsBook/CorrZ.v` | 26 | mechanical (the population analogue of P299, moments as reals; the sample statement not proved) |
+| P299 (corrsamp-z) | `theories/StatsBook/CorrZ.v` | 26 | mechanical (the population analogue of P299, moments as reals; the sample statement is `CorrSampZ`) |
+| P299 (corrsamp-z), with D/corr-samp, D/var-samp, D/mean-samp | `theories/StatsBook/CorrSampZ.v` | 21 | reproved (2026-11-13: the page's 21 non-blank lines, no Stdlib proof; samples `nat -> R` of size `n` summed by `sum_range`; `s_x` the square root of the unbiased variance, which the page calls the variance; `1 < n` and non-constant samples assumed) |
 | P140 (duni-pmf) | `theories/StatsBook/DuniPmf.v` | 15 | adapted [3] (the formula, at a = 0 and b = n, is the definition `duni_pmf` and is proved a mass function, not P140's theorem about a variable `U(a, b)`) |
 | P410 (duni-ent) | `theories/StatsBook/DuniEnt.v` | 24 | adapted (`ln_duni_pmf` by `ln_div`; the sum by `sum_cte`) |
 | P411 (duni-maxent) | `theories/StatsBook/DuniMaxent.v` | 14 | adapted [4] |

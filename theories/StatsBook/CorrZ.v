@@ -6,7 +6,7 @@
     r_xy = (1 / (n - 1)) sum_i z_i^(x) z_i^(y) for two samples of size n.
     This file proves the population analogue, with the moments as real
     numbers and E[z_X z_Y] given by its expansion ([E_zXzY]); the sample
-    statement is not proved.
+    statement is StatsBook/CorrSampZ.
 
     Source: StatProofBook P299 (corrsamp-z), "Sample correlation in terms of standard scores", Joram Soch, 2021-12-14,
     https://statproofbook.github.io/P/corrsamp-z.
