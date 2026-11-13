@@ -2,7 +2,8 @@
     [JoinT U X]): its modal types are those contractible under [U]
     ([equiv_inO_closed]); it is accessible, as nullification at the
     family [fun _ : U => Empty], hence topological and, under
-    univalence, lex. HoTT Book, Exercise 7.13(ii).
+    univalence, lex. HoTT Book (first edition), Exercise
+    7.13(ii), p. 256.
 
     Re-proved from Coq-HoTT (commit fd312335), module
     Modalities.Closed; the Coq-HoTT contributors. The module is outside

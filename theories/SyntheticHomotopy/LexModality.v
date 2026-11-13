@@ -2,10 +2,15 @@
     their properties from Theorem 3.1 of Rijke, Shulman and Spitters
     (RSS), "Modalities in homotopy type theory", arXiv:1706.07526v6
     (published in Logical Methods in Computer Science 16:1), read in
-    that version: connected path types, connected maps between connected
-    types, fibers and pullbacks preserved, identity types of
-    reflections, cancellation of connected maps, and the preservation of
-    [n]-types and [n]-truncated maps (Corollary 3.9).
+    that version, Theorem 3.1, pp. 44-45: connected path types,
+    connected maps between connected types, fibers and pullbacks
+    preserved, identity types of reflections, left cancellation of
+    connected maps; and the preservation of [n]-types, the first step
+    of the proof of Corollary 3.9 (p. 47), which states it for
+    [n]-truncated maps. Items (ii) and (v) of Theorem 3.1 are not
+    proved, and the items are derived from lexness, not shown
+    equivalent to it (SyntheticHomotopy/LexCharacterize has converses);
+    nor is Corollary 3.9 for maps.
 
     Re-proved from Coq-HoTT Modalities.Lex (lines 1-206), with
     upstream's definitions and proofs, over the kernel's [Descent].
@@ -43,8 +48,9 @@ Notation Lex O := (O <<< O).
 
 (** * 1. Properties of lex modalities *)
 
-(** We now show that lex modalities have all the other properties from RSS
-    Theorem 3.1 (which are equivalent to lex-ness).  All of them are simple
+(** We now show that lex modalities have the other properties from RSS
+    Theorem 3.1 (which are equivalent to lex-ness), except (ii) and (v).
+    All of them are simple
     specializations of properties from [Descent.v] to the case [O' = O]
     (although in the general case they are not known to be equivalent). *)
 Section LexModality.
@@ -189,7 +195,9 @@ Section LexModality.
     apply moveL_pV; exact (concat_1p_p1 _).
   Defined. (* data: the homotopy *)
 
-  (** RSS Theorem 3.1 (xi) *)
+  (** RSS Theorem 3.1 (xi), its part that needs lexness: left
+      cancellation. Composition and right cancellation of connected
+      maps hold for every modality. *)
   Definition cancelL_conn_map
              {Y X Z : Type} (f : Y -> X) (g : X -> Z)
              `{IsConnMap O _ _ (g o f)} `{IsConnMap O _ _ g}
@@ -220,7 +228,8 @@ Section LexModality.
     := _.
 
   (** Part of RSS Corollary 3.9: lex modalities preserve [n]-types for all
-      [n].  This is definitely not equivalent to lex-ness, since it is true
+      [n], the first step of its proof; the corollary's [n]-truncated
+      maps are not done here.  This is definitely not equivalent to lex-ness, since it is true
       for the truncation modalities that are not lex.  But it is also not
       true of all modalities; e.g. the shape modality in a cohesive topos
       can take 0-types to [oo]-types.  With a little more work, this can

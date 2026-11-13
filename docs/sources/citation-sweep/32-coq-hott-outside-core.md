@@ -52,6 +52,23 @@ The HoTT Book, first edition; Booij, Escardó, Lumsdaine and Shulman, arXiv 1701
   `(-1)`-connected axiom of choice implies the `n`-connected one for every
   `n ≥ -1`; section 32, Projective types.
 
+The HoTT Book, first edition; Escardó, arXiv 1903.01211v4; and Rijke, Shulman and Spitters, arXiv 1706.07526v6 (batch 185):
+
+- The HoTT Book, first edition, Exercise 7.13(i), p. 256: for a mere
+  proposition `P`, `X ↦ (P → X)` is a left exact modality, the open
+  modality; section 32, Modalities (b).
+- The HoTT Book, first edition, Exercise 7.11, p. 256: the
+  `n`-truncation modality is not left exact for any `n ≥ -1`; section
+  32, Modalities (b).
+- arXiv 1903.01211v4, Corollary 24, pp. 16–17: the `n`-types of a
+  universe are algebraically flabby, so the subsingletons `Ω_U` and
+  powersets are algebraically injective; section 32, Injective types (b).
+- arXiv 1706.07526v6, Theorem 3.8, p. 47: a reflective subuniverse for
+  which every `○(fib_f b) → fib_○f (η b)` is an equivalence is Σ-closed,
+  hence a lex modality; section 32, Modalities (b).
+- arXiv 1706.07526v6, Example 3.10, p. 47: the open modality of a mere
+  proposition is lex; section 32, Modalities (b).
+
 ## Files
 
 | File | Verdict | Read | Note |
@@ -205,3 +222,12 @@ The HoTT Book, first edition; Booij, Escardó, Lumsdaine and Shulman, arXiv 1701
 | `theories/Hierarchy/UniqueChoice.v` | matches | Coq-HoTT at `fd312335`, `HIT/unique_choice.v` (27 non-blank), 2026-11-13 | six statements upstream's, with binder types written out |
 | `theories/SyntheticHomotopy/BAutBool.v` | matches | Coq-HoTT at `fd312335`, `Spaces/BAut/Bool.v`, lines 1–208 (181 non-blank), 2026-11-13 | eighteen statements upstream's; the header said lines 1-209, line 209 being `BAutBoolPairing`'s heading, and now says 1–208, as the ledger row does |
 | `theories/SyntheticHomotopy/BlakersMasseyGBM.v` | matches | Coq-HoTT at `fd312335`, `Homotopy/BlakersMassey.v`, lines 1–524 (439 non-blank), 2026-11-13 | 47 statements upstream's, `code` renamed `bm_code` as the ledger row says; ABFJ (arXiv 1703.09050v1) and HFLL (arXiv 1605.03227v1) are credited as upstream's guides, with no numbered result cited |
+| `theories/SyntheticHomotopy/ClosedModality.v` | matches | Coq-HoTT at `fd312335`, `Modalities/Closed.v` (92 non-blank); the HoTT Book, first edition (current online build), Exercise 7.13(ii), p. 256, rendered, 2026-11-13 | six statements upstream's; `Cl` is the exercise's `X ↦ P * X` (`O_reflector_closed`), lex under the Book's univalence; page added |
+| `theories/SyntheticHomotopy/CoeqUnivProp.v` | matches | Coq-HoTT at `fd312335`, `Colimits/CoeqUnivProp.v`, lines 1–117, 2026-11-13 | nine statements upstream's, composition diagrammatic as the header says |
+| `theories/SyntheticHomotopy/Cone.v` | matches | Coq-HoTT at `fd312335`, `Diagrams/Cone.v`, lines 1–95 | upstream's statements over `PreGraph`; upstream's `path_cocone_naive` is `path_cone_naive` |
+| `theories/SyntheticHomotopy/ImpredNatGraph.v` | matches | Coq-HoTT at `fd312335`, `Metatheory/Nat.v`, lines 1–193 and 387–457 (229 non-blank) | 27 statements upstream's; local `Ha`, `Hb` named `graph_succ_equiv_inl`, `graph_succ_equiv_inr'`; the unused `PropResizing` not assumed |
+| `theories/SyntheticHomotopy/InjectiveSigma.v` | differs, says so | Coq-HoTT at `fd312335`, `Homotopy/InjectiveTypes/InjectiveSigma.v` (155 non-blank); Escardó, arXiv 1903.01211v4, section 7, Definition 22 and item 23, p. 16, rendered, 2026-11-13 | statements upstream's; the subuniverse lemmas assume closure under proposition-indexed sums or products where item 23 assumes closure under subsingletons and under sums or products, and conclude flabbiness only (injectivity is `alg_flab_alg_inj`); now named. No remainder |
+| `theories/SyntheticHomotopy/Interval.v` | matches | Coq-HoTT at `fd312335`, `HIT/Interval.v` (37 non-blank) | upstream's statements, the interval `Susp Unit` and `interval_ind_beta_seg` a theorem, as the ledger says |
+| `theories/SyntheticHomotopy/JoinPaths.v` | matches | Coq-HoTT at `fd312335`, `Homotopy/Join/Core.v`, lines 451–573 (99 non-blank) | upstream's text, word for word, without its section |
+| `theories/SyntheticHomotopy/JoinTwist.v` | matches | Coq-HoTT at `fd312335`, `Homotopy/Join/JoinAssoc.v`, lines 1–148 and 176–216 (167 non-blank) | fifteen statements upstream's, composition diagrammatic as the header says; `twijoin_twist_check2` spelled `trijoin_twist_check2` |
+| `theories/SyntheticHomotopy/LexModality.v` | overstated, reworded | Coq-HoTT at `fd312335`, `Modalities/Lex.v`, lines 1–206 (177 non-blank); Rijke, Shulman and Spitters, arXiv 1706.07526v6, Theorem 3.1, pp. 44–45, Corollary 3.9, p. 47, Theorem 3.11, p. 48, rendered, 2026-11-13 | the header claimed Corollary 3.9 for `n`-truncated maps and the docstring all of Theorem 3.1; the file proves items (i), (iii), (iv), (vi)–(xiii) from lexness, (xi) as left cancellation, and Corollary 3.9 for `n`-types; remainder Modalities (b2) |

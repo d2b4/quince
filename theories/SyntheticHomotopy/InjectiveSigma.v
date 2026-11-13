@@ -12,9 +12,15 @@
     Homotopy.InjectiveTypes.InjectiveSigma; the Coq-HoTT contributors,
     after M. Escardó's TypeTopology (InjectiveTypes.Sigma and
     InjectiveTypes.MathematicalStructuresMoreGeneral) and section 7 of
-    his "Injective types in univalent mathematics". The module is
-    outside the closed core of Coq-HoTT (docs/standards/kernel.md), so
-    it is re-proved here.
+    his "Injective types in univalent mathematics" (arXiv 1903.01211v4,
+    p. 16). That section's item 23 assumes a subuniverse closed under
+    subsingletons and under sums (or products) and concludes algebraic
+    flabbiness and injectivity; [alg_flab_subuniverse_sigma] and
+    [alg_flab_subuniverse_forall] assume only closure under sums (or
+    products) indexed by a proposition, which item 23's hypothesis
+    implies, and conclude the flabbiness. The module is outside the
+    closed core of Coq-HoTT (docs/standards/kernel.md), so it is
+    re-proved here.
 
     Contents:
     1. Sigma types over an algebraically flabby type
