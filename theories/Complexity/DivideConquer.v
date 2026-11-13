@@ -30,7 +30,7 @@
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
 From Quince.Combinatorics Require Import NatDivMod NatDivModLaws NatDivModCancel
   DigitCount.
-From Quince.Hierarchy Require Import Operations Notations RangeSum.
+From Quince.Hierarchy Require Import Notations RangeSum.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle
   Archimedean Pow.
 From Quince.Numbers Require Import Linarith.

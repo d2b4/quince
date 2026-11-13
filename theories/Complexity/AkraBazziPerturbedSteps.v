@@ -29,10 +29,10 @@
 
 From Stdlib Require Import Setoid Morphisms Ring Field.
 From HoTT Require Import Basics Types Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Monoid Group Ring OrderedRing RangeSum.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities MinMax Archimedean.
+From Quince.Hierarchy Require Import Notations RangeSum.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities MinMax.
 From Quince.Numbers Require Import Linarith.
-From Quince.Analysis Require Import Rpower Integral IntegralLinear IntegralAdditive.
+From Quince.Analysis Require Import Rpower Integral IntegralAdditive.
 From Quince.Complexity Require Import AkraBazziExponent LeightonLemma LeightonLemma2 AkraBazzi.
 
 Local Open Scope hierarchy_scope.
@@ -67,7 +67,7 @@ Section Perturbed.
   Local Notation F := (ab_integrand g p).
   Local Notation y i x := (b i * x + h i x).
 
-  (** * 2. One step of the induction *)
+  (** * 1. One step of the induction *)
 
   (** For [x > x₀], every argument lies in [[x₁, x - 1]]. *)
   Lemma perturbed_range (x : R) (hx : x0 < x) (i : nat) (hi : (i < k)%nat)

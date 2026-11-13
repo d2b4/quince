@@ -53,10 +53,10 @@
 
 From Stdlib Require Import Setoid Morphisms Ring Field.
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Monoid Group Ring OrderedRing RangeSum.
+From Quince.Hierarchy Require Import Notations RangeSum.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities MinMax Archimedean Abs.
 From Quince.Numbers Require Import Linarith.
-From Quince.Analysis Require Import Exp Ln Rpower Integral IntegralLinear IntegralAdditive.
+From Quince.Analysis Require Import Rpower Integral.
 From Quince.Complexity Require Import Asymptotic AkraBazziExponent LeightonLemma LeightonLemma2
   AkraBazziPerturbedSteps AkraBazzi.
 

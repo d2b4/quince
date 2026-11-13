@@ -19,8 +19,8 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Derived Order Inequalities Archimedean.
+From Quince.Hierarchy Require Import Notations.
+From Quince.Reals Require Import Axioms Derived Inequalities Archimedean.
 From Quince.Numbers Require Import Linarith.
 From Quince.Combinatorics Require Import BoundedSearch.
 

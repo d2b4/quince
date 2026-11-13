@@ -30,12 +30,11 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
-From Quince.Combinatorics Require Import NatDivMod NatDivModLaws DigitCount.
-From Quince.Hierarchy Require Import Operations Notations RangeSum.
+From Quince.Combinatorics Require Import NatDivModLaws DigitCount.
+From Quince.Hierarchy Require Import Notations RangeSum.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs MinMax Archimedean Pow.
 From Quince.Numbers Require Import Linarith.
-From Quince.Analysis Require Import Exp Ln RealPower.
-From Quince.Topology Require Import FilterConstructions.
+From Quince.Analysis Require Import Ln RealPower.
 From Quince.Complexity Require Import Asymptotic DivideConquer MasterTheorem.
 
 Local Open Scope hierarchy_scope.

@@ -27,12 +27,11 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations.
+From Quince.Hierarchy Require Import Notations.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle
   Archimedean Pow.
 From Quince.Numbers Require Import Linarith.
-From Quince.Analysis Require Import Exp Ln Rpower RealPower ExpPolyDecay.
-From Quince.Topology Require Import FilterConstructions.
+From Quince.Analysis Require Import Ln Rpower RealPower ExpPolyDecay.
 From Quince.Complexity Require Import Asymptotic AsymptoticSmall.
 
 Local Open Scope hierarchy_scope.

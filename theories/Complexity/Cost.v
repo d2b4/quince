@@ -29,7 +29,7 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Monoid List.
+From Quince.Hierarchy Require Import Operations Monoid List.
 From Quince.Numbers Require Import Nat.
 From Quince.Categories Require Import Category Functor NaturalTransformation Monad
   RelativeKleisli Kleisli.

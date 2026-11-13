@@ -29,10 +29,10 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Monoid Group Ring OrderedRing RangeSum.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities MinMax Abs.
+From Quince.Hierarchy Require Import Operations Notations RangeSum.
+From Quince.Reals Require Import Axioms Derived Inequalities MinMax Abs.
 From Quince.Numbers Require Import Linarith.
-From Quince.Analysis Require Import Continuity ExtremeValue IntermediateValue Exp ExpDerivative Ln
+From Quince.Analysis Require Import Continuity IntermediateValue Exp ExpDerivative Ln
   Rpower RealPower.
 
 Local Open Scope hierarchy_scope.

@@ -20,7 +20,7 @@
 
 From Stdlib Require Import Setoid Morphisms Ring Field.
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Operations Notations.
+From Quince.Hierarchy Require Import Notations.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Rpower Integral IntegralLinear.

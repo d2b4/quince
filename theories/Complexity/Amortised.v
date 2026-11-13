@@ -24,7 +24,7 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations List RangeSum.
+From Quince.Hierarchy Require Import List RangeSum.
 From Quince.Numbers Require Import Nat.
 From Quince.Complexity Require Import Cost.
 

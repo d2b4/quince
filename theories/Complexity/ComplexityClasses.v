@@ -30,10 +30,9 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets List.
-From Quince.Combinatorics Require Import GraphPaths.
+From Quince.Hierarchy Require Import List.
 From Quince.TypeTheory Require Import Binding Substitution.
-From Quince.Complexity Require Import WeakCbv WeakCbvMeasures ScottEncoding LComputable PolyBound.
+From Quince.Complexity Require Import WeakCbv ScottEncoding LComputable PolyBound.
 
 Local Open Scope nat_scope.
 Local Open Scope list_scope.

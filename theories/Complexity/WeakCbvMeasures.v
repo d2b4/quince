@@ -21,7 +21,6 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets.
 From Quince.Combinatorics Require Import GraphPaths.
 From Quince.TypeTheory Require Import Binding Substitution NormalForm.
 From Quince.Complexity Require Import WeakCbv.
