@@ -5,8 +5,8 @@
     regression model compared with the constant-only model. This file
     models no regression: TSS, RSS, n and p are real numbers, F is
     written as ((TSS - RSS)/(p-1)) / (RSS/(n-p)), the form P442's proof
-    reaches with RSS₀ = TSS, and only the first relation is proved,
-    not the converse.
+    reaches with RSS₀ = TSS, and only the first relation is proved;
+    the converse is StatsBook/FstatRsqInv.
 
     Source: StatProofBook P442 (fstat-rsq), "Relationship between
     F-statistic and R²", Joram Soch, 2024-03-15,

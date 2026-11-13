@@ -469,7 +469,12 @@ maintain status columns. Pitfalls met while proving are in
   from a permissive source (Mathlib, statements only, which licensing.md
   allows as original MIT) and prove them in `Probability/`. Batch 192
   took Logistic regression (b), the first row after them that needs only
-  real arithmetic.
+  real arithmetic. The mean as minimiser (b) (StatProofBook P469, the
+  expectation of a random variable) is blocked by the same rule (batch
+  193), and so is Goodness of fit and maximum log-likelihood (b)
+  (P443, P14, P444, P63): its regression model is
+  `Statistics/LinearRegression` over `LinearAlgebra/`, which `StatsBook/`
+  may not import either.
 - 2026-11-12: `scripts/verify.py` took 526 s of its 570 s bound in batch
   118, after header-only edits to 17 `theories/Numbers/` files (batch
   117's run, after new Analysis files, took about 490 s). Most of it is
