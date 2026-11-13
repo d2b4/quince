@@ -159,7 +159,12 @@ A row names the source's version and the locator read, and the date.
    agda-unimath's `pointed-structure-equiv-Spectrum`, which is
    `Spectrum`'s; `ClassifyingSpaceAdjoint` leaves out upstream's
    naturality in `G`, now section 31's absent row Homotopy groups (b4b);
-   map row (d3b) understated `pin_sn`. Section 32 is next.
+   map row (d3b) understated `pin_sn`. Section 32 is next. Batch 182
+   (2026-11-13) swept the first nine of its 27 unswept files, eight of
+   them re-proofs of Coq-HoTT whose statements are upstream's: all
+   match, except that `Algebra/FreeInt` proves upstream's TODO and drops
+   `Funext`, as it says; `BAutBool`'s header gave one line too many.
+   The next is `SyntheticHomotopy/ClosedModality`.
 
 The back-fill of 2026-11-11 gave the 92 verdicts "differs, says so" and
 "overstated, reworded" recorded before batch 22 their remainders under
@@ -184,8 +189,8 @@ row: all three overstated, citing a Banach algebra's results for operators.
 
 | Verdict | Files |
 | --- | --- |
-| matches | 1231 |
-| differs, says so | 844 |
+| matches | 1239 |
+| differs, says so | 845 |
 | overstated, reworded | 401 |
 | wrong result or page | 247 |
 | source unread | 137 |
@@ -354,4 +359,4 @@ proposes map rows.
 | 26. Fourier and harmonic analysis | 49 | 12 | [26-fourier.md](citation-sweep/26-fourier.md) |
 | 27. Functional analysis and operator theory | 9 | 7 | [27-functional-analysis.md](citation-sweep/27-functional-analysis.md) |
 | 31. Synthetic homotopy theory | 42 | 13 | [31-synthetic-homotopy.md](citation-sweep/31-synthetic-homotopy.md) |
-| 32. Coq-HoTT outside the closed core | 140 | 10 | [32-coq-hott-outside-core.md](citation-sweep/32-coq-hott-outside-core.md) |
+| 32. Coq-HoTT outside the closed core | 149 | 10 | [32-coq-hott-outside-core.md](citation-sweep/32-coq-hott-outside-core.md) |

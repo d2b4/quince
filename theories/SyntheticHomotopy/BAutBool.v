@@ -4,7 +4,7 @@
     merely inhabited, and an element [z : Z] gives an equivalence
     [Bool <~> Z], so that [Z <~> (Bool <~> Z)].
 
-    Re-proved from Coq-HoTT Spaces.BAut.Bool (lines 1-209) onto the
+    Re-proved from Coq-HoTT Spaces.BAut.Bool (lines 1–208) onto the
     Quince tower, with upstream's definitions and proofs, over the
     Hierarchy/BAut, BAutCenter. BAutBoolPairing makes [BAut Bool] a group
     from it.
