@@ -89,8 +89,8 @@ Section Class.
 
   (** * 3. The Sauer-Shelah lemma for a class *)
 
-  (** Lemma 6.10: VC dimension at most [d] bounds the growth at [m] by
-      [sum_{i <= d} C(m, i)]. *)
+  (** The first bound of Lemma 6.10: VC dimension at most [d] bounds
+      the growth at [m] by [sum_{i <= d} C(m, i)]. *)
   Theorem growth_of_vcdim `{Funext} (d : nat) (hv : VCdimLe d) (m : nat)
     : GrowthLe m (sum_range (nat_choose m) (S d)).
   Proof.

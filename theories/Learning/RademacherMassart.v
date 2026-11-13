@@ -5,7 +5,7 @@
 
     Original, following Shalev-Shwartz and Ben-David, Understanding
     Machine Learning (2014), authors' online copy: the definition
-    (26.4), p. 376, and Lemma 26.8 (Massart), p. 380, read on the
+    (26.5), p. 376, and Lemma 26.8 (Massart), p. 380, read on the
     rendered page. As in the book's proof, [e^{λ max}] is below a sum of
     exponentials, Jensen's inequality moves the average inside the
     logarithm, each exponential moment is at most [e^{λ² r² / 2}], and

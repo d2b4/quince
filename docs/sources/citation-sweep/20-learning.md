@@ -37,6 +37,13 @@ recurrences", MIT, 1996-10-09 (batch 54):
 - McAllester, arXiv 1307.2118v1, Theorem 2, (2), p. 5: `L(Q) ≤ (1/(1 - 1/(2λ))) (L̂(Q) + (λ L_max/N)(D(Q, P) + ln 1/δ))` for fixed `λ > 1/2`, and (3), a union over `k` values of `λ`; section 20, PAC-Bayes bounds (a).
   Sort: row (PAC-Bayes bounds (a2)) added.
 
+Batch 167 (2026-11-12):
+
+- Shalev-Shwartz and Ben-David, *Understanding Machine Learning* (2014), authors' online copy (archived snapshot of 2015-09-21), Corollary 6.4, p. 69: if `H` shatters a set of size `2m`, every learner on `m` examples has, for some `D` and `h ∈ H` with `L_D(h) = 0`, `L_D(A(S)) ≥ 1/8` with probability at least `1/7`; section 20, VC dimension (b4).
+- The same, Lemma 26.11, p. 383: for `S` in `R^n`, `R(H₁ ∘ S) ≤ max_i ‖x_i‖_∞ √(2 log(2n) / m)`, the `ℓ¹` ball by Hölder and Massart; section 20, Rademacher complexity (b).
+- Lattimore and Szepesvári, *Bandit Algorithms* (2020), authors' free online edition, Theorem 11.2, p. 156: Exp3 with `η = √(2 log(k) / (nk))` has `R_n ≤ √(2nk log(k))` against any adversarial bandit in `[0, 1]^{n×k}`; section 20, Online learning and bandits (a).
+- The same, section 11.5, note 1, p. 157: the random regret of Exp3 exceeds `n/4` with probability above `1/131` for some bandit (Exercise 11.6); section 20, Online learning and bandits (a).
+
 ## Files
 
 | File | Verdict | Read | Note |
@@ -77,3 +84,14 @@ recurrences", MIT, 1996-10-09 (batch 54):
 | `theories/Probability/ExpSquareTail.v` | differs, says so | Shalev-Shwartz and Ben-David, *Understanding Machine Learning* (2014), authors' online copy (archived snapshot of 2015-09-21), section 31.3, Exercise 1, p. 417, rendered | `Y ≥ 0`, `Y ≤ 1` added, named; the exercise gives no route, corrected; numbering named; remainder (b2) added |
 | `theories/Learning/PACBayesMcAllester.v` | overstated, reworded | the same, Theorem 31.1 and proof, pp. 416-417, remarks, p. 417, rendered | "the statement is the book's" held only for a finite class and `q > 0`, reworded in the header, ledger and map rows; McAllester (1999), not read, removed as a source; remainder (c2) added |
 | `theories/Learning/FiniteAgnostic.v` | matches | Shalev-Shwartz and Ben-David, authors' online copy, Definition 4.1, Lemma 4.2 and (4.2) p. 54-55, Corollary 4.6 p. 57, read 2026-11-08 | `uniform_convergence_sample_complexity` and `agnostic_sample_complexity` give Corollary 4.6's two bounds |
+| `theories/Combinatorics/PatternCount.v` | differs, says so | Shalev-Shwartz and Ben-David, *Understanding Machine Learning* (2014), authors' online copy (archived snapshot of 2015-09-21), Definition 6.2, p. 69, text, proof of Lemma 6.10, pp. 74-75, text, 2026-11-12 | any set of patterns standing for `H_C`, named; the restriction of a class is `Learning/VcDimension`'s; `npatterns_or_and` is the count `\|H_C\| = \|Y0\| + \|Y1\|` for the last point; no remainder |
+| `theories/Combinatorics/SubsetsBySize.v` | differs, says so | the same, proof of Lemma 6.10, p. 74, text | one step of the proof, the count of subsets of size at most `d`, named as such; no remainder |
+| `theories/Combinatorics/Shattering.v` | differs, says so | the same, Definition 6.3, p. 69, Lemma 6.10, (6.3) and its proof, pp. 74-75, text | for a set of patterns, named; the split on the last point where the book splits on `c1`, now named in the header; the polynomial bound is `SauerPolynomial`'s; no remainder |
+| `theories/Probability/IndependentSample.v` | matches | the same, section 2.3.1, (2.8), p. 40, text | (2.8) for any measurable set in place of the set where `h` and `f` agree, which the docstring says |
+| `theories/Learning/FiniteRealizable.v` | differs, says so | the same, section 2.3.1, (2.7)-(2.9), pp. 39-40, Corollary 2.3, pp. 40-41, text | hypotheses as error sets, `n + 1` of them, the event as an explicit exceptional set, `δ > 0` for `δ ∈ (0, 1)`, named; no remainder |
+| `theories/Learning/VcDimension.v` | differs, says so | the same, Definitions 6.2, 6.3, p. 69, 6.5, p. 70, 6.9 and Lemma 6.10, p. 74, text | the maxima of Definitions 6.5 and 6.9 as bounds, named; the theorem's docstring narrowed from Lemma 6.10 to its first bound, which the header already said; no remainder |
+| `theories/Learning/SauerPolynomial.v` | differs, says so | the same, Lemma A.5, p. 420, Lemma 6.10, p. 74, text | `0 < d <= m` for the book's `d <= m - 2` and `m > d + 1`, a weaker hypothesis, named; no remainder |
+| `theories/Learning/RademacherMassart.v` | wrong result or page | the same, (26.4)-(26.5), p. 376, Lemma 26.8, p. 380, rendered | cited (26.4), the complexity of `F ∘ S`, for that of a finite set of vectors, which is (26.5): corrected; the maximum with `0` and no centring, named; remainder in (b1b) |
+| `theories/Learning/RademacherLinear.v` | differs, says so | the same, (26.4)-(26.5), p. 376, Lemma 26.10 and its proof, pp. 382-383, rendered | `R^d` for a Hilbert space and a sequence `w_i` for the unit ball, named; remainder (b2) added |
+| `theories/Learning/Hedge.v` | differs, says so | Lattimore and Szepesvári, *Bandit Algorithms* (2020), authors' free online edition, (11.7), p. 152, Algorithm 9, p. 153, text, proof of Theorem 11.2, p. 156, text, section 11.5, note 3, pp. 157-158, rendered, 2026-11-12 | the note's bound with its constants worked out, the expected reward `Σ_t Σ_i P_ti x_ti` of an oblivious adversary, `k ≥ 2`, `n ≥ 1`, named; no remainder |
+| `theories/Learning/UCBGapFree.v` | differs, says so | the same, Theorem 7.2 and its proof, p. 108, rendered | the pseudo-regret for the regret, `n ≥ 2`, `K = k + 1` arms, named; remainder (b5b) added |

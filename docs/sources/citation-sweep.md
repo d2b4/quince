@@ -126,7 +126,12 @@ A row names the source's version and the locator read, and the date.
    `Lindenbaum`, `StandardModel`, `SyntacticModel`, `TarskiModel`),
    leaving the absent rows Propositional and first-order logic (b3) and
    Tarski semantics (b3b) and (c2) for the remainders of the files that
-   differ; `NdcTheoryLaws` cited the wrong page. Section 20 is next.
+   differ; `NdcTheoryLaws` cited the wrong page. Batch 167 (2026-11-12) swept section 20's 11 unswept
+   files its map file names (seven under `theories/Learning/`, three under
+   `Combinatorics/`, one under `Probability/`), which finished it: one
+   matches; nine differ and say so, leaving the absent rows Rademacher
+   complexity (b2) and Online learning and bandits (b5b); `RademacherMassart`
+   cited (26.4) for (26.5). Section 21 is next.
 
 The back-fill of 2026-11-11 gave the 92 verdicts "differs, says so" and
 "overstated, reworded" recorded before batch 22 their remainders under
@@ -149,10 +154,10 @@ none overstated, but one cited the wrong page and one the wrong section.
 
 | Verdict | Files |
 | --- | --- |
-| matches | 1223 |
-| differs, says so | 828 |
+| matches | 1224 |
+| differs, says so | 837 |
 | overstated, reworded | 397 |
-| wrong result or page | 241 |
+| wrong result or page | 242 |
 | source unread | 137 |
 
 ## Report (2026-11-11)
