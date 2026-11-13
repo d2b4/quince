@@ -4,9 +4,10 @@
     constants of continuous maps are continuous, and so is [x ↦ ‖f x‖]
     ([continuous_norm_comp]), by the reverse triangle inequality.
 
-    Original; the statements are the textbook ones (Lebl, *Basic Analysis II*, version 6.3,
-    Exercise 11.2.3, p. 148, for [C(X, C)] a vector space), with Topology/RealContinuous's
-    real-valued case as the model.
+    Original; the statements are the textbook ones, with Topology/RealContinuous's real-valued
+    case as the model. Lebl, *Basic Analysis II*, version 6.3, Exercise 11.2.3, p. 151, takes
+    the continuous maps [C(X, C)] to be a vector space; the closure lemmas here prove it, for
+    any metric space [X] and any normed module.
 
     Layer: Functional.
 

@@ -144,7 +144,17 @@ A row names the source's version and the locator read, and the date.
    prove one part of the exercise. Their remainder is section 23's absent
    row Operators (b). `Differential/C1On`, which no map file names, is about
    section 24's `C¹` maps on open sets and waits for it. Section 24 is
-   next.
+   next. Batch 176 (2026-11-13) swept it, which finished section 24, and
+   section 27's three unswept files, sections 25 and 26 having none:
+   `C1On` credited Sjamaar's Theorem B.9 to the wrong file and called it a
+   definition; `Functional/ContinuousNormed` and `ContinuousMaps` cited
+   Lebl's Exercise 11.2.3 on p. 148, where the text mentions it, for
+   p. 151, and `ContinuousMaps` also Corollary 11.2.9, the next file's;
+   `ContinuousMapsComplete` called its special case Corollary 11.2.8,
+   whose remainder is section 12's absent row Uniform limits into a
+   metric space. Section 27 is finished. The unswept files the map names
+   are now in sections 31 and 32, and in sections 2 to 5 the files that
+   landed after those sections were swept.
 
 The back-fill of 2026-11-11 gave the 92 verdicts "differs, says so" and
 "overstated, reworded" recorded before batch 22 their remainders under
@@ -171,8 +181,8 @@ row: all three overstated, citing a Banach algebra's results for operators.
 | --- | --- |
 | matches | 1226 |
 | differs, says so | 840 |
-| overstated, reworded | 400 |
-| wrong result or page | 243 |
+| overstated, reworded | 401 |
+| wrong result or page | 246 |
 | source unread | 137 |
 
 ## Report (2026-11-11)
@@ -315,7 +325,7 @@ proposes map rows.
 | 2. Numbers | 102 | 25 | [02-numbers.md](citation-sweep/02-numbers.md) |
 | 3. Order theory and domains | 72 | 13 | [03-order-theory.md](citation-sweep/03-order-theory.md) |
 | 4. Combinatorics | 68 | 26 | [04-combinatorics.md](citation-sweep/04-combinatorics.md) |
-| 5. Analysis | 123 | 21 | [05-analysis.md](citation-sweep/05-analysis.md) |
+| 5. Analysis | 123 | 22 | [05-analysis.md](citation-sweep/05-analysis.md) |
 | 6. Probability and statistics | 89 | 21 | [06-probability.md](citation-sweep/06-probability.md) |
 | 7. Category theory | 47 | 12 | [07-category-theory.md](citation-sweep/07-category-theory.md) |
 | 8. Experiments | 1 | 0 | [08-experiments.md](citation-sweep/08-experiments.md) |
@@ -334,9 +344,9 @@ proposes map rows.
 | 21. Theory of deep networks | 80 | 17 | [21-deep-networks.md](citation-sweep/21-deep-networks.md) |
 | 22. Mathematical statistics | 101 | 40 | [22-statistics.md](citation-sweep/22-statistics.md) |
 | 23. Differential calculus in normed spaces | 50 | 0 | [23-differential-calculus.md](citation-sweep/23-differential-calculus.md) |
-| 24. Calculus on manifolds | 151 | 0 | [24-manifolds.md](citation-sweep/24-manifolds.md) |
+| 24. Calculus on manifolds | 152 | 0 | [24-manifolds.md](citation-sweep/24-manifolds.md) |
 | 25. Complex analysis | 61 | 21 | [25-complex-analysis.md](citation-sweep/25-complex-analysis.md) |
 | 26. Fourier and harmonic analysis | 49 | 12 | [26-fourier.md](citation-sweep/26-fourier.md) |
-| 27. Functional analysis and operator theory | 6 | 7 | [27-functional-analysis.md](citation-sweep/27-functional-analysis.md) |
+| 27. Functional analysis and operator theory | 9 | 7 | [27-functional-analysis.md](citation-sweep/27-functional-analysis.md) |
 | 31. Synthetic homotopy theory | 32 | 13 | [31-synthetic-homotopy.md](citation-sweep/31-synthetic-homotopy.md) |
 | 32. Coq-HoTT outside the closed core | 140 | 10 | [32-coq-hott-outside-core.md](citation-sweep/32-coq-hott-outside-core.md) |

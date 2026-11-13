@@ -14,9 +14,10 @@
     the norm of the empty space's one map at [0].
 
     Original; S. Axler, *Measure, Integration & Real Analysis*, Springer GTM 282 (2020),
-    author's PDF dated 12 June 2026, 6.38, p. 165 ([C([0, 1])] with the sup norm), and J. Lebl,
-    *Basic Analysis II*, version 6.3, Exercise 11.2.3 and Corollary 11.2.9, p. 148
-    ([C(X, C)] for a compact metric space [X]), for the statements.
+    author's PDF dated 12 June 2026, 6.38, p. 165 ([C([0, 1])] with the sup norm a Banach
+    space, of which this file proves the norm and Functional/ContinuousMapsComplete the
+    completeness), and J. Lebl, *Basic Analysis II*, version 6.3, Exercise 11.2.3, p. 151 (the
+    uniform norm a norm on [C(X, C)] for a compact metric space [X]), for the statements.
 
     Contents:
     1. The module of continuous maps

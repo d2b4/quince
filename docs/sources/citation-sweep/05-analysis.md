@@ -70,6 +70,12 @@ Lebl, *Basic Analysis I*, version 6.3 (rendered pages 75–81, 280–285), Artin
 - Beck, p. 112, Corollary 7.4.6: the root test, `R = 1 / lim |c_k|^(1/k)`
   when the limit exists; section 5, Complex numbers (b).
 
+Lebl, *Basic Analysis II*, version 6.3, p. 148, rendered (batch 176, 2026-11-13):
+
+- Lebl, p. 148, Proposition 11.2.11: a uniform limit of Riemann integrable
+  `fₙ : [a, b] → C` is Riemann integrable, and its integral is the limit of
+  theirs; section 5, Integration (c).
+
 ## Files
 
 | File | Verdict | Read | Note |

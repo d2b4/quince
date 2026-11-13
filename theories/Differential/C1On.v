@@ -15,10 +15,13 @@
     [IsC1DiffeoOn] ([isc1diffeoon_of_isckmapon]). Example: the identity of
     [Rⁿ] is [C¹].
 
-    Original. The two definitions are Lebl's, *Basic Analysis II*, version
-    6.3, Definition 8.6.1 (p. 60), and Sjamaar's, *Manifolds and
-    Differential Forms*, revised edition (2017), Theorem B.9 (p. 151), as
-    cited in Differential/CkOn and Differential/DiffeoCube.
+    Original. The two forms are Lebl's, *Basic Analysis II*, version 6.3,
+    Definition 8.6.1 (p. 60), as cited in Differential/CkOn, and the
+    hypothesis of Sjamaar's, *Manifolds and Differential Forms*, revised
+    edition (2017), Theorem B.9 (p. 151), the change of variables formula,
+    as cited in Differential/C1Diffeo. Their agreement is Lebl's
+    Proposition 8.4.6 (p. 48) with the derivative continuous row by row,
+    where Lebl asks [f'] continuous into [L(Rⁿ, Rᵐ)].
 
     Contents:
     1. A derivative with continuous rows is [C¹]

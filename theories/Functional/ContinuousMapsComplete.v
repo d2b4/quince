@@ -7,13 +7,15 @@
     pointwise limit is data, since limits are unique, so no choice enters. Past the Cauchy
     index for [e] every value is within [e] of the limit ([cmap_lim_uniform]), a bound that
     passes to the limit by Topology/ClosedLimit's [dist_le_of_lim]. So the convergence is
-    uniform, and a uniform limit of continuous maps is continuous ([continuous_cmap_lim]):
+    uniform, and this uniform limit of continuous maps is continuous ([continuous_cmap_lim]):
     near [x] the limit is within [e/4] of one continuous term at both points.
 
     Original; J. Lebl, *Basic Analysis II*, version 6.3, Corollaries 11.2.8 and 11.2.9,
-    p. 148, for the statements and the route, and S. Axler, *Measure, Integration & Real
-    Analysis*, Springer GTM 282 (2020), author's PDF dated 12 June 2026, 6.38, p. 165, for
-    [C([0, 1])].
+    p. 148, for the statements and the route: 11.2.8, a uniform limit of continuous maps
+    between metric spaces is continuous, only for the limit of a Cauchy sequence of
+    [C(X, F)] in the sup norm, [X] compact; 11.2.9 for any Banach module in place of [C].
+    And S. Axler, *Measure, Integration & Real Analysis*, Springer GTM 282 (2020), author's
+    PDF dated 12 June 2026, 6.38, p. 165, for [C([0, 1])].
 
     Contents:
     1. The pointwise limit
@@ -82,7 +84,7 @@ Section Limit.
     exact (Rlt_le_incl _ _ (Rle_lt_trans _ _ _ (cmap_diff_le (u n) (u m) x) (h n m hn hm))).
   Qed.
 
-  (** Lebl's 11.2.8: the uniform limit is continuous. *)
+  (** Lebl's 11.2.8, for this sequence only: the uniform limit is continuous. *)
   Lemma continuous_cmap_lim : IsContinuous cmap_lim.
   Proof.
     apply (snd (continuous_normed_iff abs dX nF _)). intros x e he.
