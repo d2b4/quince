@@ -100,20 +100,6 @@ reading lists of sections 22–32, with proof ideas, are under
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-S23-5, found by the review of section 23 (2026-11-13): the closed ball
-defined twice. `Topology/Baire` defines `closed_ball d x r` for a metric
-inside its section, beside `Topology/Metric`'s open `ball`, which has no
-closed partner; `Functional/NormBall` defines `cball_pred nE x0 r`,
-`nE (x - x0) ≤ r`, the closed ball of `norm_dist nE` with the arguments of
-the distance swapped. (`Differential/ClosedBall`'s `vec_closed_ball`, in
-squared dot products on `R`ⁿ, is a different predicate and stays.) Gains:
-one closed ball for every metric, and `NormBall`'s lemmas stated about it.
-What builds on it: `cball` in `Differential/InverseFunction`,
-`PicardLindelof` and `PicardUnique`; `Baire`'s nested balls. Fix, one
-batch: move `closed_ball` to `Topology/Metric` beside `ball`, define
-`cball_pred nE x0 r` as `closed_ball (norm_dist nE) x0 r` (or prove them
-equivalent where the orientation matters) and adjust `NormBall`'s proofs.
-
 S23-6, found by the review of section 23 (2026-11-13): 30 Quince imports
 in 22 of the section's files that the file compiles without, each removed
 alone from a scratch copy compiled against the built tree:

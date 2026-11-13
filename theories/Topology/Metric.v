@@ -2,7 +2,8 @@
     [d] ([IsMetric d]) that vanishes exactly on the diagonal, is
     symmetric, and satisfies the triangle inequality; it is then
     non-negative, and positive between distinct points. The open ball
-    [ball d x e] holds of the points within [e] of [x]. The balls form
+    [ball d x e] holds of the points within [e] of [x], the closed ball
+    [closed_ball d x r] of those within at most [r]. The balls form
     a base ([IsBase]), and the metric topology [open_metric d] is the
     topology they generate (Base). A subset is open in it exactly when
     each of its points is the centre of a ball inside it, and every
@@ -52,6 +53,15 @@ Definition ball {X : Type} (d : X -> X -> R) (x : X) (e : R) : X -> HProp
 Example ball_at {X : Type} (d : X -> X -> R) (x y : X) (e : R)
   : ball d x e y = Build_HProp (d x y < e) := idpath.
 
+(** The closed ball [closed_ball d x r] holds of the points within
+    distance at most [r] of [x]. *)
+
+Definition closed_ball {X : Type} (d : X -> X -> R) (x : X) (r : R) : X -> HProp
+  := fun y => Build_HProp (d x y ≤ r).
+
+Example closed_ball_at {X : Type} (d : X -> X -> R) (x y : X) (r : R)
+  : closed_ball d x r y = Build_HProp (d x y ≤ r) := idpath.
+
 Section Metric.
 
   Context {X : Type} (d : X -> X -> R) `{!IsMetric d}.
@@ -93,6 +103,13 @@ Section Metric.
 
   Definition ball_sub (x : X) (e e' : R) (p : e ≤ e') : subset (ball d x e) (ball d x e')
     := fun y b => Rlt_le_trans _ _ _ b p.
+
+  Definition closed_ball_ball (x : X) (r s : R) (h : r < s)
+    : subset (closed_ball d x r) (ball d x s)
+    := fun y b => Rle_lt_trans _ _ _ b h.
+
+  Definition closed_ball_center (x : X) (r : R) (h : 0 ≤ r) : closed_ball d x r x
+    := Rle_rewrite_l (dist_self x)^ h.
 
   (** * 2. The metric topology *)
 

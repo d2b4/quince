@@ -164,7 +164,8 @@ Section PicardUnique.
   Lemma fixed_in_ball (x : C) (hx : K x = x) (bx : InBall a b x0 delta x)
     : {p : cball _ (picard_center a b x0) delta & (p.1 = x) * (Kb p = p)}%type.
   Proof.
-    refine ((x; fst (inball_cball a b x0 delta delta0 x) bx); (idpath, _)).
+    refine ((x; snd (cball_pred_iff _ (picard_center a b x0) delta x)
+                  (fst (inball_cball a b x0 delta delta0 x) bx)); (idpath, _)).
     apply path_sigma_hprop. exact hx.
   Qed.
 

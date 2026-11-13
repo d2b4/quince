@@ -17,7 +17,8 @@
     form with closed sets passes to complements, which are dense when
     the interior is empty ([dense_complement]); that step, from "no ball
     lies in [F]" to "each ball has a point outside [F]", takes
-    [ExcludedMiddle]; the dense-intersection form does not.
+    [ExcludedMiddle]; the dense-intersection form does not. Closed
+    balls are [Topology/Metric]'s [closed_ball].
 
     Original, following Axler, Measure, Integration & Real Analysis,
     Springer GTM 282 (2020), section 6E, 6.74-6.75 (p. 184) and
@@ -27,11 +28,9 @@
     (b) is the case of an inhabited space.
 
     Contents:
-    1. Closed balls
-    2. Shrinking a ball into a dense open subset
-    3. Nested closed balls
-    4. The Baire category theorem
-    5. Examples
+    1. Shrinking a ball into a dense open subset
+    2. Nested closed balls
+    3. The Baire category theorem
 
     Layer: Topology.
 
@@ -53,17 +52,7 @@ Section Baire.
 
   #[local] Instance open_X : Open X := open_metric d.
 
-  (** * 1. Closed balls *)
-
-  Definition closed_ball (x : X) (r : R) : X -> HProp := fun y => Build_HProp (d x y ≤ r).
-
-  Lemma closed_ball_ball (x : X) (r s : R) (h : r < s) : subset (closed_ball x r) (ball d x s).
-  Proof. intros y b. cbn in *. linarith. Qed.
-
-  Lemma closed_ball_center (x : X) (r : R) (h : 0 ≤ r) : closed_ball x r x.
-  Proof. cbn. pose proof (dist_self x). linarith. Qed.
-
-  (** * 2. Shrinking a ball into a dense open subset *)
+  (** * 1. Shrinking a ball into a dense open subset *)
 
   (** A point [y] of [G] in the ball; a radius below the distance to
       the ball's edge, below a ball about [y] inside [G], and below
@@ -71,7 +60,7 @@ Section Baire.
   Lemma shrink_ball (G : X -> HProp) (oG : is_open G) (dG : IsDense d G)
     (x : X) (r : R) (hr : 0 < r) (n : nat)
     : merely {y : X & {s : R & ((0 < s) * (s ≤ / INR (S n))
-                                * subset (closed_ball y s) (ball d x r ⊓ G))%type}}.
+                                * subset (closed_ball d y s) (ball d x r ⊓ G))%type}}.
   Proof.
     pose proof (dG x r hr) as a. strip_truncations. destruct a as [y [b g]].
     refine (Trunc_functor (-1) _ (fst (open_metric_iff d G) oG y g)). intros [ρ [pρ sρ]].
@@ -88,23 +77,23 @@ Section Baire.
     - apply sρ. cbn in c |- *. unfold m in *. linarith.
   Qed.
 
-  (** * 3. Nested closed balls *)
+  (** * 2. Nested closed balls *)
 
   Section Nested.
 
     Context (u : nat -> X) (r : nat -> R) (hp : forall n, 0 ≤ r n)
-      (hn : forall n, subset (closed_ball (u (S n)) (r (S n))) (closed_ball (u n) (r n))).
+      (hn : forall n, subset (closed_ball d (u (S n)) (r (S n))) (closed_ball d (u n) (r n))).
 
     Lemma nested_sub (m n : nat) (p : (n <= m)%nat)
-      : subset (closed_ball (u m) (r m)) (closed_ball (u n) (r n)).
+      : subset (closed_ball d (u m) (r m)) (closed_ball d (u n) (r n)).
     Proof.
       induction p as [| m p IH].
       - exact (fun z c => c).
       - exact (fun z c => IH z (hn m z c)).
     Qed.
 
-    Lemma nested_in (m n : nat) (p : (n <= m)%nat) : closed_ball (u n) (r n) (u m).
-    Proof. exact (nested_sub m n p (u m) (closed_ball_center (u m) (r m) (hp m))). Qed.
+    Lemma nested_in (m n : nat) (p : (n <= m)%nat) : closed_ball d (u n) (r n) (u m).
+    Proof. exact (nested_sub m n p (u m) (closed_ball_center d (u m) (r m) (hp m))). Qed.
 
     Lemma nested_cauchy (hr : forall n, r n ≤ / INR (S n)) : IsCauchy d u.
     Proof.
@@ -121,14 +110,14 @@ Section Baire.
         [n]-th, by [e], the late centers, which are in that ball, would
         be [e] from it. *)
     Lemma nested_lim_in (y : X) (l : is_lim u eventually y) (n : nat)
-      : closed_ball (u n) (r n) y.
+      : closed_ball d (u n) (r n) y.
     Proof.
       exact (dist_le_of_lim d u y (u n) l n (r n) (fun m hm => nested_in m n hm)).
     Qed.
 
   End Nested.
 
-  (** * 4. The Baire category theorem *)
+  (** * 3. The Baire category theorem *)
 
   (** Dependent choice runs [shrink_ball] from the ball [B(x, e)]; a
       radius that is not positive is related to anything, so that the
@@ -141,7 +130,7 @@ Section Baire.
     pose (Rel := fun (n : nat) (p q : X * R)
                  => Build_HProp ((0 < snd p)
                                  -> ((0 < snd q) * (snd q ≤ / INR (S n))
-                                     * subset (closed_ball (fst q) (snd q))
+                                     * subset (closed_ball d (fst q) (snd q))
                                               (ball d (fst p) (snd p) ⊓ G n))%type)).
     assert (entire : forall n p, merely {q : X * R & Rel n p q}).
     { intros n [x' r']. destruct (Rle_lt_dec r' 0) as [le | lt].
@@ -155,7 +144,8 @@ Section Baire.
       - exact (fst (fst (hv n IH))). }
     pose (step := fun n => hv n (pos n)).
     pose (u := fun n => fst (v (S n))). pose (r := fun n => snd (v (S n))).
-    assert (nest : forall n, subset (closed_ball (u (S n)) (r (S n))) (closed_ball (u n) (r n))).
+    assert (nest : forall n,
+              subset (closed_ball d (u (S n)) (r (S n))) (closed_ball d (u n) (r n))).
     { intros n z c. pose proof (fst (snd (step (S n)) z c)) as b.
       exact (Rlt_le_incl _ _ b). }
     assert (hp : forall n, 0 ≤ r n) by (intros n; exact (Rlt_le_incl _ _ (pos (S n)))).
@@ -204,8 +194,3 @@ Section Baire.
   Qed.
 
 End Baire.
-
-(** * 5. Examples *)
-
-Example closed_ball_at {X : Type} (d : X -> X -> R) (x y : X) (r : R)
-  : closed_ball d x r y = Build_HProp (d x y ≤ r) := idpath.

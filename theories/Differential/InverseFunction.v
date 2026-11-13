@@ -152,7 +152,8 @@ Section InverseFunction.
 
   Definition ift_ball_step (y : F) (hy : nF (y - f x0) ≤ ift_radius)
     (p : cball nE x0 r) : cball nE x0 r
-    := (ift_step y p.1; ift_step_maps y hy p.1 p.2).
+    := (ift_step y p.1; snd (cball_pred_iff nE x0 r _)
+                          (ift_step_maps y hy p.1 (fst (cball_pred_iff nE x0 r _) p.2))).
 
   Global Instance iscontraction_ift_ball_step (y : F) (hy : nF (y - f x0) ≤ ift_radius)
     : IsContraction (cball_dist nE x0 r) (1 / 2) (ift_ball_step y hy).
@@ -162,7 +163,9 @@ Section InverseFunction.
     - assert (e : 1 / 2 = (1 : R) - 1 / 2).
       { field_paths. exact (Rlt_Req_neq' _ Rlt_0_2). }
       pose proof (Rdiv_pos _ _ Rlt_0_1 Rlt_0_2). linarith.
-    - intros p q. exact (ift_step_half y p.1 q.1 p.2 q.2).
+    - intros p q.
+      exact (ift_step_half y p.1 q.1 (fst (cball_pred_iff nE x0 r _) p.2)
+               (fst (cball_pred_iff nE x0 r _) q.2)).
   Qed.
 
   (** * 3. The local inverse *)
@@ -187,11 +190,12 @@ Section InverseFunction.
     unfold ift_inverse. destruct (Rle_lt_dec (nF (y - f x0)) ift_radius) as [hy' | bad];
       [| apply Empty_rec; linarith].
     destruct (ift_fixed y hy') as [[x hx] fx].
-    refine ((hx, ift_step_fixed y x (ap pr1 fx)), fun x' hx' fx' => _).
+    refine ((fst (cball_pred_iff nE x0 r x) hx, ift_step_fixed y x (ap pr1 fx)),
+             fun x' hx' fx' => _).
+    pose (p' := (x'; snd (cball_pred_iff nE x0 r x') hx') : cball nE x0 r).
     refine (ap pr1 (fixed_point_unique (cball_dist nE x0 r) (1 / 2) (ift_ball_step y hy')
-                      (x'; hx') (x; hx) _ fx)).
-    exact (path_sigma_hprop (ift_ball_step y hy' (x'; hx')) (x'; hx')
-             (ift_step_of_fixed y x' fx')).
+                      p' (x; hx) _ fx)).
+    exact (path_sigma_hprop (ift_ball_step y hy' p') p' (ift_step_of_fixed y x' fx')).
   Qed.
 
 End InverseFunction.

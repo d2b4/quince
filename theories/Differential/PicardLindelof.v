@@ -94,9 +94,9 @@ Section PicardBall.
 
   (** [K] restricted to the ball. *)
   Definition picard_ball (p : Ball) : Ball
-    := (K p.1; fst (inball_cball (K p.1))
+    := (K p.1; snd (cball_pred_iff nC picard_center delta _) (fst (inball_cball (K p.1))
                  (picard_maps_ball a b hab f cf x0 delta M L M0 L0 hM hT p.1
-                    (snd (inball_cball p.1) p.2))).
+                    (snd (inball_cball p.1) (fst (cball_pred_iff nC picard_center delta _) p.2))))).
 
   #[local] Instance iscontraction_picard_ball
     : IsContraction (cball_dist nC picard_center delta) (of_nat n * (L * (b - a))) picard_ball.
@@ -107,14 +107,15 @@ Section PicardBall.
     - exact hk.
     - intros p q.
       exact (picard_sup_lipschitz a b hab f cf x0 delta M L M0 L0 hL p.1 q.1
-               (snd (inball_cball p.1) p.2) (snd (inball_cball q.1) q.2)).
+               (snd (inball_cball p.1) (fst (cball_pred_iff nC picard_center delta _) p.2))
+               (snd (inball_cball q.1) (fst (cball_pred_iff nC picard_center delta _) q.2))).
   Qed.
 
   Theorem picard_fixed_point : {x : C & (K x = x) * InBall a b x0 delta x}%type.
   Proof.
     destruct (banach_fixed_point (cball_dist nC picard_center delta) _ picard_ball
                 (tr (cball_center nC picard_center delta delta0))) as [[x hx] e].
-    exact (x; (ap pr1 e, snd (inball_cball x) hx)).
+    exact (x; (ap pr1 e, snd (inball_cball x) (fst (cball_pred_iff nC picard_center delta x) hx))).
   Qed.
 
   (** * 3. The local solution *)
