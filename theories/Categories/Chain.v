@@ -11,8 +11,8 @@
 
     Translated from UniMath CategoryTheory.Chains.Chains ([nat_graph],
     [chain], [mapchain], [initChain], [is_omega_cocont]) and
-    Limits.Graphs.Colimits ([mapdiagram], [mapcocone],
-    [preserves_colimit]); Anders Mörtberg and Benedikt Ahrens; into the
+    Limits.Graphs.Diagrams ([mapdiagram]) and Limits.Graphs.Colimits
+    ([mapcocone], [preserves_colimit]); Anders Mörtberg and Benedikt Ahrens; into the
     Coq-HoTT foundation, over the records of Categories/Diagram.
 
     Contents:

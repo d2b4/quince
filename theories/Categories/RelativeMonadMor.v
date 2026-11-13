@@ -8,11 +8,12 @@
     Translated from UniMath CategoryTheory.Monads.RelativeMonads
     ([RelMonadMor_axioms], [RelMonadMor], [is_nat_trans_RelMonadMor],
     [RelMonad_identity], [RelMonad_composition],
-    [RelMonad_precategory]; Benedikt Ahrens, Ralph Matthes) into the
+    [precategory_RelMonad]; Benedikt Ahrens, Ralph Matthes) into the
     Coq-HoTT foundation; morphisms a sigma with the two laws, as in
     [FunctorAlgebra]. The notion is Ahrens, "Modules over relative
-    monads for syntax and semantics", arXiv 1107.5252v3, Definitions 6
-    and 7 (page 7).
+    monads for syntax and semantics", arXiv 1107.5252v3, Definition 6
+    (pages 7-8) and the category [RMon(F)] of the paragraph after it
+    (page 8); its Definition 7 is the category of ordinary monads.
 
     Contents:
     1. Morphisms of relative monads

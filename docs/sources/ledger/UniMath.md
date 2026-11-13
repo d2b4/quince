@@ -147,7 +147,7 @@
 | UniMath.Algebra.GaussianElimination.Corollaries (BackSub) | `theories/LinearAlgebra/BackSubstitution.v` | 744 | reproved [58] |
 | UniMath.Algebra.GaussianElimination.Corollaries (Inverse, Misc) | `theories/LinearAlgebra/Invertible.v` | 744 | reproved [59] |
 | UniMath.CategoryTheory.FunctorAlgebras (Algebra_Definition, Lambeks_lemma; section Nats in sets) | `theories/Categories/FunctorAlgebra.v` | 813 | adapted [60] |
-| UniMath.CategoryTheory.Chains.Chains (nat_graph, initChain, is_omega_cocont); Limits.Graphs.Colimits (mapdiagram, mapcocone) | `theories/Categories/Chain.v` | 150 | adapted (chains built from objects and neighbouring morphisms, cocones from legs commuting with them; `chain_mor` and connectedness not ported) |
+| UniMath.CategoryTheory.Chains.Chains (nat_graph, initChain, is_omega_cocont); Limits.Graphs.Diagrams (mapdiagram); Limits.Graphs.Colimits (mapcocone) | `theories/Categories/Chain.v` | 150 | adapted (chains built from objects and neighbouring morphisms, cocones from legs commuting with them; `chain_mor` and connectedness not ported) |
 | UniMath.CategoryTheory.Chains.Adamek | `theories/Categories/Adamek.v` | 212 | reproved [61] |
 | UniMath.CategoryTheory.ProductCategory (product_precategory, power_category, family_functor, pr_functor) | `theories/Categories/ProductCategory.v` | 207 | adapted [62] |
 | UniMath.CategoryTheory.Monads.RelativeMonads (RelMonad, r_lift, R_functor, r_eta_nat_trans, r_lift_r_bind, r_bind_r_lift) | `theories/Categories/RelativeMonad.v` | 1178 | adapted [63] |

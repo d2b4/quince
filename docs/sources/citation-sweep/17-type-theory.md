@@ -185,6 +185,31 @@ UniMath at `5ed6c6b7` and Coq-HoTT at `fd312335`, section 7's modules (batch 40)
   sets (d1), (d2b2) and Glue types and a univalent universe (d5f3e), (f4),
   (f5).
 
+Klop, CWI Note CS-N8701 (1987), section 1, and Fiore, Plotkin and Turi, LICS 1999, read for section 17's last 34 files (batch 161):
+
+- Klop, CS-N8701, Proposition 1.2 (ii)–(iv), p. 3: confluence iff `↠` weakly
+  confluent, self-commuting, or subcommutative; section 17, Abstract
+  rewriting (a).
+- The same, Definition 1.3 (vi)–(viii) and Theorem 1.6 (iv)–(vi), pp. 3–5:
+  inductive, increasing and finitely branching systems; `UN & WN ⇒ Ind`,
+  `Ind & Inc ⇒ SN`, `WCR & WN & Inc ⇒ SN`; section 17, Abstract rewriting (b).
+- The same, Definition 1.4, pp. 3–4: sub-ARSs, every property of section 1
+  preserved downwards; section 17, Abstract rewriting (b).
+- The same, Exercise 1.7 (3), (4), p. 6: Hindley's and Staples's one-step
+  criteria for two relations to commute; section 17, Abstract rewriting (a).
+- The same, Exercise 1.7 (15), p. 8: Newman's `WCR¹ & WN ⇒ SN`; section 17,
+  Abstract rewriting (b).
+- Fiore, Plotkin and Turi, LICS 1999, author's copy, Theorem 3.2, PDF p. 7:
+  the terms of a binding signature a substitution algebra; Theorem 3.3:
+  substitution algebras and clones equivalent; Theorems 4.1 and 4.2, PDF
+  p. 9: the terms the initial Σ-monoid, Σ-substitution algebras and
+  Σ-monoids equivalent; section 17, Syntax with binding (a).
+- Hofmann, "Syntax and semantics of dependent types" (1997), p. 17: ECC's
+  `Prop` contained in `U₀`; section 17, Models of dependent type theory (d4).
+- Ahrens, arXiv 1107.5252v3, Definitions 17 and 18, p. 10: constant and
+  terminal modules, and postcomposition of a module with a functor;
+  section 17, Syntax with binding.
+
 ## Files
 
 | File | Verdict | Read | Note |
@@ -473,3 +498,37 @@ UniMath at `5ed6c6b7` and Coq-HoTT at `fd312335`, section 7's modules (batch 40)
 | `theories/TypeTheory/UnivEquivStrVal.v` | matches | the same; Cohen, Coquand, Huber and Mörtberg, arXiv 1611.02108v1, p. 21 | the joined structure by values |
 | `theories/TypeTheory/UnivKanSubst.v` | matches | Cohen, Coquand, Huber and Mörtberg, arXiv 1611.02108v1, p. 21, after Definition 18, text | "so that U ∈ FTy(Γ)"; its stability under substitution, implicit there, proved, as the header says |
 | `theories/TypeTheory/IntervalCof.v` | matches | Orton and Pitts, LMCS 14(4:23) (2018), arXiv 1712.04864v4, proof of Theorem 7.3 and (7.3), p. 24, text | `Φ` and the side of a line, without ax1 and ax2, as the header says |
+| `theories/Categories/Adamek.v` | matches | UniMath at `5ed6c6b7`, `Chains/Adamek` (`colimAlgIsInitial`, lines 43–210), read 2026-11-12 | the same hypotheses (initial object, ω-cocontinuous `F`, a colimit of the initial chain); Adámek (1974) as UniMath cites it, as the header says |
+| `theories/Categories/Chain.v` | wrong result or page | the same, `Chains/Chains`, `Limits/Graphs/Diagrams`, `Limits/Graphs/Colimits` | cites no numbered result; `mapdiagram` is in `Limits.Graphs.Diagrams` at the pin, not `Colimits`; header and UniMath ledger row corrected |
+| `theories/Categories/FunctorAlgebra.v` | matches | the same, `FunctorAlgebras` (sections `Algebra_Definition`, `Nats`, `Lambeks_lemma`) | every named declaration present |
+| `theories/Categories/RelativeModule.v` | matches | the same, `Monads/RelativeModules`; Ahrens, arXiv 1107.5252v3, Definitions 9, 14 and 16, pp. 8–10, text, 2026-11-12 | codomain any `E`, as Ahrens; UniMath takes `E = D`, as the header says |
+| `theories/Categories/RelativeModuleConstructions.v` | differs, says so | Ahrens, arXiv 1107.5252v3, Definitions 19, 21 and 23, p. 10, text | products of set-valued modules over any index type where Definition 23 has a binary product in any `E`, named; no remainder |
+| `theories/Categories/RelativeMonadMor.v` | wrong result or page | the same, Definitions 6 and 7, pp. 7–8, text; UniMath at `5ed6c6b7`, `Monads/RelativeMonads` | Definition 6 runs to p. 8 and `RMon(F)` is the paragraph after it; Definition 7 is the category of ordinary monads; UniMath's `RelMonad_precategory` is `precategory_RelMonad` at the pin. Header corrected |
+| `theories/TypeTheory/CoeExtend.v` | matches | Cohen, Coquand, Huber and Mörtberg, arXiv 1611.02108v1, section 7.1, pp. 15–16, text, 2026-11-12 | `θ₁` read at `i0`, as the square `Q` read at `ρ`, as the header says |
+| `theories/TypeTheory/CoeFibrePath.v` | matches | the same, p. 16 | the path `⟨k⟩ (ω(j/k), ⟨j⟩ δ)`, as the extension of `ω` that `EquivStr` asks |
+| `theories/TypeTheory/CoeFibreTube.v` | differs, says so | the same, p. 16 | `δ`'s composite from `ρ` to `ρ'` with tube `u a'` on `j = 0`, named |
+| `theories/TypeTheory/CoeSquare.v` | differs, says so | the same, p. 15 | `θ₁` filled from any end with the tube on `j = 0` and a total cap, where the source fills from `i1` along the reversed line, named |
+| `theories/TypeTheory/CwFMorphism.v` | matches | Castellan, Clairambault and Dybjer, arXiv 1904.00827v2, Definition 4, pp. 9–10, text, 2026-11-12 | the `Fam`-valued transformation as maps of types and terms, object equalities as paths; the category of p. 10 not claimed (map (e2): laws not proved) |
+| `theories/TypeTheory/CwFPi.v` | matches | the same, Definitions 22 and 28 and Remark 8, pp. 26–27 and 40, text | abstraction an equivalence and `ap = λ⁻¹(c)[⟨id, a⟩]`, Remark 8's form, as the header says |
+| `theories/TypeTheory/CwFSigma.v` | matches | the same, Definitions 12 and 26, pp. 20 and 36, text | pairing an equivalence, the isomorphism after Definition 26 |
+| `theories/TypeTheory/CwFTermPi.v` | matches | the same, Definition 28, p. 40, Theorem 6, p. 34, and Theorem 10, p. 43, text | as `CwFTermLam`; Theorem 10 gives no proof, as the header says |
+| `theories/TypeTheory/CwFTermUnitId.v` | matches | the same, Definitions 24 and 25, pp. 35–36, and Theorem 10, p. 43, text | as `CwFTermPi`, for `N₁` and `Iext` |
+| `theories/TypeTheory/CwFUniverseHierarchy.v` | matches | Hofmann, "Syntax and semantics of dependent types" (1997), preprint of 54 pages (archived copy of the author's LMU page), section 2.1.6, pp. 12–13, and p. 17, text, 2026-11-12 | "closure under other type formers including another universe"; ECC's `U₀, U₁, …`; cumulativity added, as the header says |
+| `theories/TypeTheory/CwFWeaken.v` | matches | Castellan, Clairambault and Dybjer, arXiv 1904.00827v2, Definitions 26 and 28, pp. 36 and 40, text | `⟨γ ∘ p, q⟩` and `⟨id, a⟩` |
+| `theories/TypeTheory/FreeLambdaMor.v` | matches | the same, Proposition 4, p. 18, and Construction 2, p. 28, text | the morphism only; uniqueness in `FreeSCwFInitial` |
+| `theories/TypeTheory/GlueEquivExtension.v` | overstated, reworded | Cohen, Coquand, Huber and Mörtberg, arXiv 1611.02108v1, Corollary 10 and footnote 4, p. 16, Lemma 5 and footnote 3, p. 12, footnote 11, p. 32, text, 2026-11-12 | stated as "Corollary 10" but proves the step before Lemma 5, the extension of a partial element; contractibility not proved. Header, note 315 and map (f3e) reworded; new absent row (f3f), and (f4) now over it |
+| `theories/TypeTheory/LambdaCwFInitial.v` | differs, says so | Castellan, Clairambault and Dybjer, arXiv 1904.00827v2, Definition 22 and Proposition 7, pp. 26–27, text | uniqueness along paths of contexts, as `FreeSCwFInitial`, named |
+| `theories/TypeTheory/LineGenElEnd.v` | matches | Cohen, Coquand, Huber and Mörtberg, arXiv 1611.02108v1, section 7.1, p. 15, text | `E(i0) = A` |
+| `theories/TypeTheory/NaturalModel.v` | differs, says so | Awodey, arXiv 1406.3219v4, Definitions 1 and 3, pp. 2 and 5, and p. 4, text, 2026-11-12 | representability chosen, as Awodey assumes from p. 5; the pullback pointwise, proved the square (1) in `NaturalModelPullback`, named |
+| `theories/TypeTheory/NaturalModelCwF.v` | matches | the same, Proposition 2, p. 5, and pp. 3–4 | both directions of Proposition 2's correspondence |
+| `theories/TypeTheory/NaturalModelPullback.v` | matches | the same, Definition 1 and square (1), pp. 2–3 | the fibre condition iff the square (1) is a pullback |
+| `theories/TypeTheory/NaturalModelRoundTrip.v` | differs, says so | the same, Proposition 2, p. 5 | the round trips isomorphic on terms, not equal, named; Proposition 2 has no proof there |
+| `theories/TypeTheory/NaturalModelUniverse.v` | wrong result or page | the same, pp. 2–5 and section 2, p. 8 | p. 3 does not state that a universe of sets gives a natural model, and nor does the paper; p. 8 only likens `p : Ũ → U` to Voevodsky's universes. Header and note 93 now cite Definitions 1 and 3 and say so |
+| `theories/TypeTheory/Newman.v` | matches | Klop, CWI Note CS-N8701 (1987), CWI repository copy, Definition 1.1 (iv), p. 2, Theorem 1.6 (ii), p. 5, Figure 3, p. 6, rendered, 2026-11-12 | Figure 3 is `a ← b ⇄ c → d`; SN as in `NormalForm` |
+| `theories/TypeTheory/NormalForm.v` | differs, says so | the same, Definition 1.3 (i)–(v), p. 3, Theorem 1.6 (i), (iii), p. 5, text | strong normalisation as accessibility of the converse, normal forms carried with their reductions, named |
+| `theories/TypeTheory/Rewriting.v` | matches | the same, Definition 1.1, p. 2, Proposition 1.2 (i), (v), (vi), p. 3, text | semi-confluence is (v) |
+| `theories/TypeTheory/RewritingDiamond.v` | overstated, reworded | the same, Definition 1.1 (iii), (v), p. 2, Exercise 1.7 (1), (2), p. 6, (10), p. 7, text | Hindley's (2) is for any family of pairwise commuting relations, the file for two; header, note 73 and map (a) say so; new absent row Abstract rewriting (a2) |
+| `theories/TypeTheory/SignatureMorphism.v` | differs, says so | Ahrens, arXiv 1107.5252v3, Definitions 6, pp. 7–8, and 39, p. 14, text | the relative monad on `Fin` in sets for Ahrens's `Δ : Set → Pre`; morphisms of signatures added, named |
+| `theories/TypeTheory/SyntaxModule.v` | differs, says so | the same, Definitions 25, 27, 32, 34 and 35, pp. 11–13, text | the same base, arities a family of binder counts, named |
+| `theories/TypeTheory/TermAlgebra.v` | differs, says so | Fiore, Plotkin and Turi, LICS 1999, extended abstract, author's copy (Turi's Edinburgh page), section 2, equation (10) and Theorem 2.1, PDF p. 5, text, 2026-11-12 | scopes a discrete `nat` in place of presheaves on `F`, renaming as `Binding`'s, named |
+| `theories/TypeTheory/TermSet.v` | matches | Coq-HoTT at `fd312335`, `Types/IWType` (`istrunc_iwtype`, after Hugunin), read 2026-11-12 | cites no numbered result; the declaration present |

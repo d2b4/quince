@@ -110,7 +110,13 @@ A row names the source's version and the locator read, and the date.
    Mathlib or Coq-HoTT declaration or module absent at the pin, 9 were
    overstated (five Certigrad files citing equation (3) without saying
    they drop its expectation), and 7 cite only Spivak's *Calculus on
-   Manifolds*, chapter 2, closed. Section 17 is next.
+   Manifolds*, chapter 2, closed. Batch 161 (2026-11-12) swept section
+   17's 34 unswept files its map file names (28 under `theories/TypeTheory/`,
+   six under `Categories/`), which finished it: 19 match; two were
+   overstated (`GlueEquivExtension` cited Corollary 10 of Cohen et al. for
+   the step of its proof before Lemma 5, `RewritingDiamond` Hindley's lemma
+   for any family for two relations), each leaving an absent row; three cited
+   a wrong page, definition or UniMath name. Section 18 is next.
 
 The back-fill of 2026-11-11 gave the 92 verdicts "differs, says so" and
 "overstated, reworded" recorded before batch 22 their remainders under
@@ -133,10 +139,10 @@ none overstated, but one cited the wrong page and one the wrong section.
 
 | Verdict | Files |
 | --- | --- |
-| matches | 1203 |
-| differs, says so | 804 |
-| overstated, reworded | 390 |
-| wrong result or page | 237 |
+| matches | 1222 |
+| differs, says so | 814 |
+| overstated, reworded | 392 |
+| wrong result or page | 240 |
 | source unread | 135 |
 
 ## Report (2026-11-11)
@@ -291,7 +297,7 @@ proposes map rows.
 | 14. Optimisation | 25 | 8 | [14-optimisation.md](citation-sweep/14-optimisation.md) |
 | 15. Markov decision processes and reinforcement learning | 194 | 47 | [15-mdp.md](citation-sweep/15-mdp.md) |
 | 16. Multilinear algebra and tensors | 49 | 18 | [16-tensors.md](citation-sweep/16-tensors.md) |
-| 17. Rewriting and the metatheory of dependent type theory | 284 | 40 | [17-type-theory.md](citation-sweep/17-type-theory.md) |
+| 17. Rewriting and the metatheory of dependent type theory | 318 | 48 | [17-type-theory.md](citation-sweep/17-type-theory.md) |
 | 18. Computational complexity | 31 | 11 | [18-complexity.md](citation-sweep/18-complexity.md) |
 | 19. Categorical logic and proof theory | 225 | 91 | [19-logic.md](citation-sweep/19-logic.md) |
 | 20. Statistical learning theory | 36 | 13 | [20-learning.md](citation-sweep/20-learning.md) |

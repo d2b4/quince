@@ -7,9 +7,10 @@
     pullback of [Ũ -> U] along [A].
 
     Original, following Awodey, "Natural models of homotopy type
-    theory", arXiv 1406.3219v4, page 3: a map of sets [Ũ -> U] that is
-    a universe in the sense of Voevodsky gives a natural model on sets
-    through the Yoneda embedding. [TypeTheory/CwFFamilies] is the same
+    theory", arXiv 1406.3219v4, Definitions 1 and 3 (pages 2 and 5), of
+    which this is one instance. The paper does not state it: section 2
+    (page 8) only likens the notation [p : Ũ -> U] to Voevodsky's
+    universes. [TypeTheory/CwFFamilies] is the same
     model as a cwf, with terms dependent functions.
 
     Contents:

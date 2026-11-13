@@ -1,6 +1,7 @@
-(** Corollary 10 of Cohen et al. in the form of their Lemma 5: a
-    partial element of [(X : U) × Equiv X A] extends, by Glue, to a
-    total one. An element of that type over [Γ] is read by its parts
+(** The step of Cohen et al.'s proof of Corollary 10 that their Lemma 5
+    takes as hypothesis: a partial element of [(X : U) × Equiv X A]
+    extends, by Glue, to a total one. Corollary 10 itself, that this
+    type is contractible, by Lemma 5, is not proved here. An element of that type over [Γ] is read by its parts
     ([EqvPart A]): a type [X] over [Γ] with a Kan structure, a map [u :
     X → A] and an equivalence structure on [u]. A partial element on
     [φ] is such a triple over [Γ, φ] for [A] restricted, that is [T],

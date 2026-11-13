@@ -21,8 +21,9 @@
     Original, following Klop, "Term rewriting systems: a tutorial", CWI
     Note CS-N8701 (1987), section 1: Definition 1.1 (iii) and (v)
     (commutation, subcommutativity), page 2; Exercise 1.7 (1) (Rosen)
-    and (2) (Hindley), page 6, and (10) (Huet's strong confluence),
-    page 7, pages of the note.
+    and (2) (Hindley; here for two relations, there for any family of
+    pairwise commuting ones), page 6, and (10) (Huet's strong
+    confluence), page 7, pages of the note.
 
     Contents:
     1. Diamonds, subcommutativity and strong confluence
