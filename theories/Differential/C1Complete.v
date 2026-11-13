@@ -32,7 +32,7 @@ From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsT
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import Module.
 From Quince.Analysis Require Import Sequences CauchyComplete Continuity Derivatives ExtremeValue
-  UniformConvergence UniformDerivative.
+  UniformConvergence UniformDerivative DerivativeBound.
 From Quince.Topology Require Import Space Filter FilterConstructions FilterLimit Metric MetricLimit
   CompleteMetric ClosedLimit RealMetric IntervalSup LinearFunctional.
 From Quince.Functional Require Import Normed NormedInstances.

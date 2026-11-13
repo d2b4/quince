@@ -1,6 +1,10 @@
 (** Bounds from bounded derivatives. A function whose derivative is
     bounded by [B] in absolute value moves by at most [B |y - x|]
-    between [x] and [y]: [B s - f s] and [B s + f s] increase. A
+    between [x] and [y], by the mean value theorem: in general for [f]
+    continuous on [[a, b]] with the bound on [(a, b)]
+    ([mean_value_bound]), and in the forms the library uses, on an
+    interval ([increment_bound]), on all of [R] ([abs_increment_le])
+    and near a point ([abs_increment_le_near]). A
     function whose second derivative is bounded by [B] stays within
     [B t² / 2] of its tangent line at [x], at [x + t]: the first
     derivative stays within [B |s|] of [f' x], so
@@ -19,10 +23,10 @@
 
     License: MIT (this repository's LICENSE). *)
 
-From HoTT Require Import Basics Types ExcludedMiddle.
+From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
-From Quince.Analysis Require Import FunctionLimits Derivatives ChainRule MeanValue.
+From Quince.Analysis Require Import FunctionLimits Continuity Derivatives ChainRule MeanValue.
 From Quince.Numbers Require Import Linarith.
 Local Open Scope hierarchy_scope.
 
@@ -32,25 +36,88 @@ Section DerivativeBound.
 
   (** * 1. A bounded derivative *)
 
+  (** The mean value inequality in its most general form here: [f] continuous on [[a, b]],
+      with a derivative bounded by [B] at each point of [(a, b)]. *)
+  Lemma mean_value_bound (f : R -> R) (B a b : R) (hab : a < b) (hf : forall y, a ≤ y -> y ≤ b -> continuity_pt f y)
+    (hd : forall c, a < c -> c < b -> {l : R & prod (derivable_pt_lim f c l) (Rabs l ≤ B)})
+    : Rabs (f b - f a) ≤ B * (b - a).
+  Proof.
+    pose proof (Rlt_minus_pos _ _ hab) as pba.
+    pose proof (MVT f a b hab hf (fun c p q => ((hd c p q).1; fst (hd c p q).2))) as m.
+    strip_truncations. destruct m as [c [[p q] dc]].
+    destruct (hd c p q) as [l [dl bl]].
+    pose proof (uniqueness_limite _ _ _ _ dc dl) as e.
+    assert (r : f b - f a = l * (b - a)).
+    { rewrite <- e.
+      assert (i : / (b - a) * (b - a) = 1) by exact (Rinv_l_left _ (Rlt_neq _ pba)).
+      assert (k : forall u v : R, u / v * v = (/ v * v) * u) by (intros; ring_paths).
+      rewrite k, i. ring_paths. }
+    rewrite r, Rabs_mult, (Rabs_pos_eq _ (Rlt_le_incl _ _ pba)).
+    exact (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ pba) bl).
+  Qed.
+
+  (** A derivative on [[u, v]] bounded by [c]. *)
+  Lemma increment_bound_lt (p p' : R -> R) (u v c : R) (uv : u < v)
+    (hd : forall y, u ≤ y -> y ≤ v -> derivable_pt_lim p y (p' y))
+    (hb : forall y, u ≤ y -> y ≤ v -> Rabs (p' y) ≤ c)
+    : Rabs (p v - p u) ≤ c * (v - u).
+  Proof.
+    refine (mean_value_bound p c u v uv (fun y h1 h2 => derivable_continuous_pt _ y _ (hd y h1 h2)) _).
+    intros y h1 h2.
+    exact (p' y; (hd y (Rlt_le_incl _ _ h1) (Rlt_le_incl _ _ h2),
+                  hb y (Rlt_le_incl _ _ h1) (Rlt_le_incl _ _ h2))).
+  Qed.
+
+  (** Any two points of [[lo, hi]], in either order. *)
+  Lemma increment_bound (p p' : R -> R) (lo hi u v c : R)
+    (hd : forall y, lo ≤ y -> y ≤ hi -> derivable_pt_lim p y (p' y))
+    (hb : forall y, lo ≤ y -> y ≤ hi -> Rabs (p' y) ≤ c)
+    (lu : lo ≤ u) (uh : u ≤ hi) (lv : lo ≤ v) (vh : v ≤ hi)
+    : Rabs (p v - p u) ≤ c * Rabs (v - u).
+  Proof.
+    destruct (Rlt_trichotomy u v) as [[uv | e] | vu].
+    - rewrite (Rabs_pos_eq (v - u) (Rlt_le_incl _ _ (Rlt_minus_pos _ _ uv))).
+      refine (increment_bound_lt p p' u v c uv (fun y h1 h2 => hd y _ _)
+                (fun y h1 h2 => hb y _ _)); solve [exact (Rle_trans _ _ _ lu h1)
+                                                 | exact (Rle_trans _ _ _ h2 vh)].
+    - destruct e. rewrite (Rplus_opp_r (p u)), (Rplus_opp_r u), Rabs_R0.
+      right. ring_paths.
+    - rewrite Rabs_minus_sym, (Rabs_minus_sym v u).
+      rewrite (Rabs_pos_eq (u - v) (Rlt_le_incl _ _ (Rlt_minus_pos _ _ vu))).
+      refine (increment_bound_lt p p' v u c vu (fun y h1 h2 => hd y _ _)
+                (fun y h1 h2 => hb y _ _)); solve [exact (Rle_trans _ _ _ lv h1)
+                                                 | exact (Rle_trans _ _ _ h2 uh)].
+  Qed.
+
+  (** The derivative and the bound on all of [R]. *)
   Theorem abs_increment_le (f f' : R -> R) (B : R)
     (hd : forall x, derivable_pt_lim f x (f' x)) (hb : forall x, Rabs (f' x) ≤ B) (x y : R)
     : Rabs (f y - f x) ≤ B * Rabs (y - x).
   Proof.
-    assert (up : forall s, f' s ≤ B).
-    { intro s. exact (Rle_trans _ _ _ (Rle_abs _) (hb s)). }
-    assert (dn : forall s, - f' s ≤ B).
-    { intro s. exact (Rle_trans _ _ _ (Rle_rewrite_r (Rabs_Ropp _) (Rle_abs _)) (hb s)). }
-    pose proof (fun u v uv => increment_le_of_deriv f f' B hd up u v uv) as h1.
-    pose proof (fun u v uv => increment_le_of_deriv (fun s => - f s) (fun s => - f' s) B
-                                (fun s => derivable_pt_lim_opp f s _ (hd s)) dn u v uv) as h2.
-    cbv beta in h2.
     destruct (Rle_lt_dec x y) as [xy | yx].
-    - rewrite (Rabs_pos_eq (y - x)) by linarith.
-      apply Rabs_le; [pose proof (h2 x y xy) | pose proof (h1 x y xy)]; linarith.
-    - rewrite (Rabs_left (y - x)) by linarith.
-      assert (e : B * - (y - x) = B * (x - y)) by ring_paths. rewrite e.
-      apply Rabs_le; [pose proof (h1 y x (Rlt_le_incl _ _ yx))
-                     | pose proof (h2 y x (Rlt_le_incl _ _ yx))]; linarith.
+    - exact (increment_bound f f' x y x y B (fun s _ _ => hd s) (fun s _ _ => hb s)
+               (Rle_refl _) xy xy (Rle_refl _)).
+    - pose proof (Rlt_le_incl _ _ yx) as yx'.
+      exact (increment_bound f f' y x x y B (fun s _ _ => hd s) (fun s _ _ => hb s)
+               yx' (Rle_refl _) (Rle_refl _) yx').
+  Qed.
+
+  (** [|f y - f x| ≤ B |y - x|] for [x], [y] within [delta] of [th],
+      when [|f'| ≤ B] there. *)
+  Lemma abs_increment_le_near (f f' : R -> R) (hd : forall s, derivable_pt_lim f s (f' s))
+    (th delta B : R) (hb : forall s, Rabs (s - th) < delta -> Rabs (f' s) ≤ B)
+    (x y : R) (hx : Rabs (x - th) < delta) (hy : Rabs (y - th) < delta)
+    : Rabs (f y - f x) ≤ B * Rabs (y - x).
+  Proof.
+    destruct (Rabs_def2 _ _ hx) as [x1 x2]. destruct (Rabs_def2 _ _ hy) as [y1 y2].
+    destruct (Rle_lt_dec x y) as [xy | yx].
+    - refine (increment_bound f f' x y x y B (fun s _ _ => hd s) (fun s p q => hb s _)
+               (Rle_refl _) xy xy (Rle_refl _)).
+      apply Rabs_def1; linarith.
+    - pose proof (Rlt_le_incl _ _ yx) as yx'.
+      refine (increment_bound f f' y x x y B (fun s _ _ => hd s) (fun s p q => hb s _)
+               yx' (Rle_refl _) (Rle_refl _) yx').
+      apply Rabs_def1; linarith.
   Qed.
 
   (** * 2. A bounded second derivative *)

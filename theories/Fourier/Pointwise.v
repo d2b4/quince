@@ -24,8 +24,8 @@ From Quince.Hierarchy Require Import Notations Projective.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Archimedean
   MinMax.
 From Quince.Numbers Require Import Linarith.
-From Quince.Analysis Require Import Sequences LimitAlgebra Continuity Derivatives MeanValue
-  Pi TrigSeries TrigDerivative TrigBounds.
+From Quince.Analysis Require Import Sequences LimitAlgebra Continuity Derivatives
+  Pi TrigSeries TrigDerivative TrigBounds DerivativeBound.
 From Quince.Measure Require Import MeasurableMap Borel Integrable IntegralLinear MeasurableReal
   MeasurableInverse.
 From Quince.Fourier Require Import TrigIntegrals FejerKernel FejerIntegral KernelProperties
@@ -131,24 +131,6 @@ Section Pointwise.
       { rewrite Rabs_Ropp, (Rabs_pos_eq _ (Rlt_le_incl _ _ pt)). exact ht. }
       pose proof (hL (- t) na) as h.
       rewrite Rabs_Ropp, (Rabs_pos_eq _ (Rlt_le_incl _ _ pt)) in h. exact h.
-  Qed.
-
-  Lemma mean_value_bound (f : R -> R) (B a b : R) (hab : a < b) (hf : forall y, a ≤ y -> y ≤ b -> continuity_pt f y)
-    (hd : forall c, a < c -> c < b -> {l : R & prod (derivable_pt_lim f c l) (Rabs l ≤ B)})
-    : Rabs (f b - f a) ≤ B * (b - a).
-  Proof.
-    pose proof (Rlt_minus_pos _ _ hab) as pba.
-    pose proof (MVT f a b hab hf (fun c p q => ((hd c p q).1; fst (hd c p q).2))) as m.
-    strip_truncations. destruct m as [c [[p q] dc]].
-    destruct (hd c p q) as [l [dl bl]].
-    pose proof (uniqueness_limite _ _ _ _ dc dl) as e.
-    assert (r : f b - f a = l * (b - a)).
-    { rewrite <- e.
-      assert (i : / (b - a) * (b - a) = 1) by exact (Rinv_l_left _ (Rlt_neq _ pba)).
-      assert (k : forall u v : R, u / v * v = (/ v * v) * u) by (intros; ring_paths).
-      rewrite k, i. ring_paths. }
-    rewrite r, Rabs_mult, (Rabs_pos_eq _ (Rlt_le_incl _ _ pba)).
-    exact (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ pba) bl).
   Qed.
 
   (** Lebl's Corollary 11.8.11: [f] continuous near [x] with a bounded derivative on each side

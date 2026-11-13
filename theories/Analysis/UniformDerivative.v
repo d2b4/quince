@@ -3,7 +3,8 @@
     pointwise there and the [f_n'] tend to [g] uniformly, then [f] has
     derivative [g x] at every interior [x]. By the mean value theorem a
     function whose derivative is bounded by [c] moves by at most
-    [c |v - u|]; applied to [f_m - f_N], the difference quotients of
+    [c |v - u|] ([DerivativeBound.increment_bound]); applied to
+    [f_m - f_N], the difference quotients of
     the [f_m] stay uniformly close to those of [f_N], hence so do those
     of [f].
 
@@ -12,9 +13,8 @@
     continuous; here neither [g] nor the [f_n'] need be.
 
     Contents:
-    1. A bounded derivative bounds the increments
-    2. Difference quotients
-    3. The theorem
+    1. Difference quotients
+    2. The theorem
 
     Layer: Analysis.
 
@@ -24,7 +24,7 @@ From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat
 From Quince.Hierarchy Require Import Operations Notations.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities MinMax Abs AbsTriangle Dist.
 From Quince.Analysis Require Import Sequences LimitAlgebra LimitOrder FunctionLimits Continuity
-  Derivatives ExtremeValue Rolle MeanValue IntermediateValue UniformConvergence.
+  Derivatives ExtremeValue Rolle IntermediateValue UniformConvergence DerivativeBound.
 From Quince.Numbers Require Import Linarith.
 Local Open Scope hierarchy_scope.
 
@@ -32,46 +32,7 @@ Section UniformDerivative.
 
   Context `{ExcludedMiddle}.
 
-  (** * 1. A bounded derivative bounds the increments *)
-
-  Lemma increment_bound_lt (p p' : R -> R) (u v c : R) (uv : u < v)
-    (hd : forall y, u ≤ y -> y ≤ v -> derivable_pt_lim p y (p' y))
-    (hb : forall y, u ≤ y -> y ≤ v -> Rabs (p' y) ≤ c)
-    : Rabs (p v - p u) ≤ c * (v - u).
-  Proof.
-    pose proof (Rlt_minus_pos _ _ uv) as pvu.
-    refine (Trunc_rec _ (MVT p u v uv (fun y h1 h2 => derivable_continuous_pt _ y _ (hd y h1 h2))
-                          (fun y h1 h2 => (p' y; hd y (Rlt_le_incl _ _ h1) (Rlt_le_incl _ _ h2))))).
-    intros [z [[uz zv] hz]].
-    pose proof (uniqueness_limite _ _ _ _ hz (hd z (Rlt_le_incl _ _ uz) (Rlt_le_incl _ _ zv))) as e.
-    assert (e' : p v - p u = p' z * (v - u)).
-    { rewrite <- e. field_paths. exact (Rlt_Req_neq' _ pvu). }
-    rewrite e', Rabs_mult, (Rabs_pos_eq (v - u) (Rlt_le_incl _ _ pvu)).
-    exact (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ pvu)
-             (hb z (Rlt_le_incl _ _ uz) (Rlt_le_incl _ _ zv))).
-  Qed.
-
-  Lemma increment_bound (p p' : R -> R) (lo hi u v c : R)
-    (hd : forall y, lo ≤ y -> y ≤ hi -> derivable_pt_lim p y (p' y))
-    (hb : forall y, lo ≤ y -> y ≤ hi -> Rabs (p' y) ≤ c)
-    (lu : lo ≤ u) (uh : u ≤ hi) (lv : lo ≤ v) (vh : v ≤ hi)
-    : Rabs (p v - p u) ≤ c * Rabs (v - u).
-  Proof.
-    destruct (Rlt_trichotomy u v) as [[uv | e] | vu].
-    - rewrite (Rabs_pos_eq (v - u) (Rlt_le_incl _ _ (Rlt_minus_pos _ _ uv))).
-      refine (increment_bound_lt p p' u v c uv (fun y h1 h2 => hd y _ _)
-                (fun y h1 h2 => hb y _ _)); solve [exact (Rle_trans _ _ _ lu h1)
-                                                 | exact (Rle_trans _ _ _ h2 vh)].
-    - destruct e. rewrite (Rplus_opp_r (p u)), (Rplus_opp_r u), Rabs_R0.
-      right. ring_paths.
-    - rewrite Rabs_minus_sym, (Rabs_minus_sym v u).
-      rewrite (Rabs_pos_eq (u - v) (Rlt_le_incl _ _ (Rlt_minus_pos _ _ vu))).
-      refine (increment_bound_lt p p' v u c vu (fun y h1 h2 => hd y _ _)
-                (fun y h1 h2 => hb y _ _)); solve [exact (Rle_trans _ _ _ lv h1)
-                                                 | exact (Rle_trans _ _ _ h2 uh)].
-  Qed.
-
-  (** * 2. Difference quotients *)
+  (** * 1. Difference quotients *)
 
   Definition quotient (f : R -> R) (x h : R) : R := (f (x + h) - f x) / h.
 
@@ -86,7 +47,7 @@ Section UniformDerivative.
     unfold quotient. field_paths. intro q. exact (Empty_False (hh (Req_paths _ _ q))).
   Qed.
 
-  (** * 3. The theorem *)
+  (** * 2. The theorem *)
 
   Context (fn fn' : nat -> R -> R) (f g : R -> R) (lo hi : R)
     (hd : forall n y, lo ≤ y -> y ≤ hi -> derivable_pt_lim (fn n) y (fn' n y))

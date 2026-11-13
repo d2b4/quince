@@ -25,7 +25,7 @@ From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities MinMax Abs Dist.
 From Quince.Analysis Require Import Sequences FunctionLimits Derivatives Rolle IntermediateValue
-  Integral IntegralLinear UniformDerivative ParamContinuity.
+  Integral IntegralLinear UniformDerivative ParamContinuity DerivativeBound.
 Local Open Scope hierarchy_scope.
 
 Section Leibniz.

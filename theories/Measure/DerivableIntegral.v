@@ -5,7 +5,7 @@
     [s ↦ ∫ f s] is derivable at [th] with derivative [∫ f' th]
     ([derivable_integral]). By the mean value theorem the difference
     quotients [(f (th + h) - f th) / h] are dominated by [g] for
-    [|h| < delta] ([abs_increment_le_near]), so dominated convergence
+    [|h| < delta] ([DerivativeBound.abs_increment_le_near]), so dominated convergence
     gives the limit along every sequence [h n → 0] avoiding [0]; and a
     limit along every such sequence is a limit ([limit_pt_of_seq]),
     with the sequence chosen by countable choice ([HasTrChoice 0 nat]).
@@ -22,9 +22,8 @@
     and the Fréchet form, here through sequences.
 
     Contents:
-    1. A derivative bounded near a point
-    2. Limits along sequences
-    3. Differentiation under the integral
+    1. Limits along sequences
+    2. Differentiation under the integral
 
     Layer: Measure.
 
@@ -34,7 +33,8 @@ From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat
 From Quince.Hierarchy Require Import Operations Notations Orders Projective.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Dist MinMax
   Archimedean.
-From Quince.Analysis Require Import Sequences FunctionLimits Continuity Derivatives MeanValue.
+From Quince.Analysis Require Import Sequences FunctionLimits Continuity Derivatives
+  DerivativeBound.
 From Quince.Numbers Require Import Linarith.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal Measure
   MeasurableReal Integral Integrable IntegralLinear DominatedConvergence.
@@ -46,49 +46,7 @@ Section DerivableIntegral.
 
   Context `{ExcludedMiddle}.
 
-  (** * 1. A derivative bounded near a point *)
-
-  (** [|f y - f x| ≤ B |y - x|] for [x], [y] within [delta] of [th],
-      when [|f'| ≤ B] there. *)
-  Lemma abs_increment_le_near (f f' : R -> R) (hd : forall s, derivable_pt_lim f s (f' s))
-    (th delta B : R) (hb : forall s, Rabs (s - th) < delta -> Rabs (f' s) ≤ B)
-    (x y : R) (hx : Rabs (x - th) < delta) (hy : Rabs (y - th) < delta)
-    : Rabs (f y - f x) ≤ B * Rabs (y - x).
-  Proof.
-    assert (key : forall a b, Rabs (a - th) < delta -> Rabs (b - th) < delta -> a ≤ b ->
-              (f b - f a ≤ B * (b - a)) * (f a - f b ≤ B * (b - a))).
-    { intros a b ha hb' ab.
-      assert (bnd : forall s, a < s -> s < b -> Rabs (f' s) ≤ B).
-      { intros s as_ sb. apply hb.
-        destruct (Rabs_def2 _ _ ha) as [a1 a2]. destruct (Rabs_def2 _ _ hb') as [b1 b2].
-        apply Rabs_def1; linarith. }
-      split.
-      - assert (n1 : forall s, a < s -> s < b -> 0 ≤ B * 1 - f' s).
-        { intros s as_ sb. pose proof (Rle_trans _ _ _ (Rle_abs _) (bnd s as_ sb)). linarith. }
-        pose proof (increasing_of_deriv_on (fun s => B * s - f s) (fun s => B * 1 - f' s) a b
-          (fun s _ _ => derivable_pt_lim_plus _ _ s _ _
-             (derivable_pt_lim_scal B idmap s 1 (derivable_pt_lim_id s))
-             (derivable_pt_lim_opp f s _ (hd s)))
-          n1 ab) as m.
-        cbv beta in m. linarith.
-      - assert (n1 : forall s, a < s -> s < b -> 0 ≤ B * 1 + f' s).
-        { intros s as_ sb.
-          pose proof (Rle_trans _ _ _ (Rle_rewrite_r (Rabs_Ropp _) (Rle_abs _)) (bnd s as_ sb)).
-          linarith. }
-        pose proof (increasing_of_deriv_on (fun s => B * s + f s) (fun s => B * 1 + f' s) a b
-          (fun s _ _ => derivable_pt_lim_plus _ _ s _ _
-             (derivable_pt_lim_scal B idmap s 1 (derivable_pt_lim_id s)) (hd s))
-          n1 ab) as m.
-        cbv beta in m. linarith. }
-    destruct (Rle_lt_dec x y) as [xy | yx].
-    - destruct (key x y hx hy xy) as [k1 k2]. rewrite (Rabs_pos_eq (y - x)) by linarith.
-      apply Rabs_le; linarith.
-    - destruct (key y x hy hx (Rlt_le_incl _ _ yx)) as [k1 k2].
-      rewrite (Rabs_left (y - x)) by linarith.
-      apply Rabs_le; linarith.
-  Qed.
-
-  (** * 2. Limits along sequences *)
+  (** * 1. Limits along sequences *)
 
   Lemma limit_pt_seq (f : R -> R) (x0 l : R) (hl : limit_pt f x0 l) (u : nat -> R)
     (hu : forall n, u n <> x0) (cu : Un_cv u x0) : Un_cv (fun n => f (u n)) l.
@@ -140,7 +98,7 @@ Section DerivableIntegral.
 
 End DerivableIntegral.
 
-(** * 3. Differentiation under the integral *)
+(** * 2. Differentiation under the integral *)
 
 Section Integral.
 
