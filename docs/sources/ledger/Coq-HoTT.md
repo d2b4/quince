@@ -384,7 +384,7 @@
 | HoTT.Diagrams.ParallelPair (parallel_pair, the cocone; parallel_pair_graph covered by Combinatorics/Graph's `parallel_pair_graph`) | `theories/SyntheticHomotopy/DiagramShapes.v` | 34 | adapted [276] |
 | HoTT.Diagrams.Sequence (Sequence, Build_Sequence, equiv_sequence; sequence_graph covered by Categories/Chain's `nat_graph`) | `theories/SyntheticHomotopy/DiagramShapes.v` | 52 | adapted [276] |
 | HoTT.Diagrams.Cone (lines 1–95: Cone, path_cone, cone_precompose, UniversalCone) | `theories/SyntheticHomotopy/Cone.v` | 247 | adapted [277] |
-| HoTT.Diagrams.Cone (lines 97–247: section FunctorialityCone) | `theories/SyntheticHomotopy/ConeFunctor.v` | 247 | adapted [277] |
+| HoTT.Diagrams.Cone (lines 92–246: section FunctorialityCone) | `theories/SyntheticHomotopy/ConeFunctor.v` | 133 | adapted [277] |
 | HoTT.Diagrams.ConstantDiagram | `theories/SyntheticHomotopy/ConstantDiagram.v` | 71 | adapted [277] |
 | HoTT.Limits.Limit | `theories/SyntheticHomotopy/Limit.v` | 189 | adapted [277] |
 | HoTT.Limits.Equalizer | `theories/SyntheticHomotopy/Equalizer.v` | 32 | adapted [277] |
@@ -416,7 +416,7 @@
 | HoTT.Colimits.Quotient.Choice (lines 1–168: HasQuotientChoice, equiv_has_tr0_choice_has_quotient_choice) | `theories/SyntheticHomotopy/QuotientChoice.v` | 282 | adapted [282] |
 | HoTT.Colimits.Quotient.Choice (lines 170–325: choose_quotient_ind, choose_quotient_rec and their computation rules) | `theories/SyntheticHomotopy/QuotientChoiceInd.v` | 282 | adapted [282] |
 | HoTT.Colimits.CoeqUnivProp (lines 1–117: section UnivProp, Coeq_ind_type, Coeq_ind_data and its displayed 0-groupoid, Coeq_ind_inv, issurjinj_Coeq_ind_inv, equiv_0gpd_Coeq_ind) | `theories/SyntheticHomotopy/CoeqUnivProp.v` | 204 | adapted [283] |
-| HoTT.Colimits.CoeqUnivProp (lines 118–228: section UnivPropNat, functor_Coeq_ind_data, functor_Coeq_ind_type, their 0-functors, Coeq_ind_inv_nat) | `theories/SyntheticHomotopy/CoeqUnivPropNat.v` | 204 | adapted [283] |
+| HoTT.Colimits.CoeqUnivProp (lines 119–228: section UnivPropNat, functor_Coeq_ind_data, functor_Coeq_ind_type, their 0-functors, Coeq_ind_inv_nat) | `theories/SyntheticHomotopy/CoeqUnivPropNat.v` | 100 | adapted [283] |
 | HoTT.Homotopy.InjectiveTypes.TypeFamKanExt (lines 1–141: LeftKanFam, RightKanFam, isext_leftkanfam, isext_rightkanfam, equiv_leftkanfam, equiv_rightkanfam, MapFam, units and counits) | `theories/SyntheticHomotopy/TypeFamKanExt.v` | 281 | adapted [284] |
 | HoTT.Homotopy.InjectiveTypes.TypeFamKanExt (lines 143–239: univ_property_leftkanfam, univ_property_rightkanfam and their contractibility, leftadjoint_leftkanfam, rightadjoint_rightkanfam) | `theories/SyntheticHomotopy/TypeFamKanExtUniv.v` | 281 | adapted [284] |
 | HoTT.Homotopy.InjectiveTypes.TypeFamKanExt (lines 241–326: sections EmbedProofLeft, EmbedProofRight, isembed_leftkanfam_ext, isembed_rightkanfam_ext) | `theories/SyntheticHomotopy/TypeFamKanExtEmbed.v` | 281 | adapted [284] |

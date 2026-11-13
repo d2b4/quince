@@ -1,11 +1,15 @@
 (** Coreflective subuniverses, dual to reflective ones: a subuniverse
     with a coreflector [F X -> X] through which every map from a type
     of the subuniverse factors uniquely.  The co-open subuniverse of a
-    proposition [U], the types with a map to [U], is one, and the
-    co-open and open subuniverses are equivalent.
+    proposition [U], the types with a map to [U], is one, and the open
+    modality of [U] inverts its coreflection:
+    [Op U (X * U) <~> Op U X] ([coopen_equiv_open]), which upstream
+    calls a concise form of the two subuniverses' equivalence; that
+    equivalence is not built.
 
-    Re-proved from Coq-HoTT Modalities.CoreflectiveSubuniverse, with
-    upstream's definitions and proofs.
+    Re-proved from Coq-HoTT (commit fd312335), module
+    Modalities.CoreflectiveSubuniverse (lines 1–141), with upstream's
+    definitions and proofs; the Coq-HoTT contributors.
 
     Contents:
     1. Coreflective subuniverses

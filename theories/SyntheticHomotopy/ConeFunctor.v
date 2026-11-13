@@ -6,7 +6,7 @@
     SyntheticHomotopy/CoconeFunctor.
 
     Adapted from Coq-HoTT (commit fd312335), module Diagrams.Cone,
-    lines 97–247 (section [FunctorialityCone]); the Coq-HoTT
+    lines 92–246 (section [FunctorialityCone]); the Coq-HoTT
     contributors. The module is outside the closed core of Coq-HoTT
     (docs/standards/kernel.md), so it is re-proved here, over
     Combinatorics/Graph's [PreGraph]. Upstream names the two [IsEquiv]

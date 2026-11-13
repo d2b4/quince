@@ -215,7 +215,16 @@ A row names the source's version and the locator read, and the date.
    `BAutBoolIncoherent` called the 2-central element an incoherent
    witness, where it proves, as upstream says, only that not every
    witness is coherent, now reworded. Every declaration in the ranges
-   read is ported, so no candidates. Section 32's other 44 are next.
+   read is ported, so no candidates.
+   Batch 200 (2026-11-13) swept the next twelve by path, from
+   `SyntheticHomotopy/CoeqUnivPropNat` to `FreeIntQuotient`: seven match;
+   `CoeqUnivPropNat` and `ConeFunctor` gave wrong line ranges or counts;
+   `CoreflectiveSubuniverse` called the co-open and open subuniverses
+   equivalent, `Cover`'s map row called its covers covering spaces, and
+   `FreeIntQuotient` claimed the set-quotient that upstream leaves as a
+   TODO, all three reworded. No candidates and no remainders. Section
+   32's other 32 are next, and section 6's `StatsBook/CorrSampZ` and
+   `WaldMomeEst`, landed since its sweep.
 
 The back-fill of 2026-11-11 gave the 92 verdicts "differs, says so" and
 "overstated, reworded" recorded before batch 22 their remainders under
@@ -240,10 +249,10 @@ row: all three overstated, citing a Banach algebra's results for operators.
 
 | Verdict | Files |
 | --- | --- |
-| matches | 1292 |
+| matches | 1299 |
 | differs, says so | 872 |
-| overstated, reworded | 406 |
-| wrong result or page | 248 |
+| overstated, reworded | 409 |
+| wrong result or page | 250 |
 | source unread | 137 |
 
 ## Report (2026-11-11)
@@ -410,4 +419,4 @@ proposes map rows.
 | 26. Fourier and harmonic analysis | 49 | 12 | [26-fourier.md](citation-sweep/26-fourier.md) |
 | 27. Functional analysis and operator theory | 9 | 7 | [27-functional-analysis.md](citation-sweep/27-functional-analysis.md) |
 | 31. Synthetic homotopy theory | 42 | 13 | [31-synthetic-homotopy.md](citation-sweep/31-synthetic-homotopy.md) |
-| 32. Coq-HoTT outside the closed core | 167 | 19 | [32-coq-hott-outside-core.md](citation-sweep/32-coq-hott-outside-core.md) |
+| 32. Coq-HoTT outside the closed core | 190 | 19 | [32-coq-hott-outside-core.md](citation-sweep/32-coq-hott-outside-core.md) |

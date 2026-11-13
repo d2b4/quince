@@ -1,11 +1,12 @@
 (** Quotients by free actions of the integers. An automorphism [f] of
     a set [R] whose iterates are pointwise distinct is a free action of
     [Int]; its coequalizer with the identity, [Coeq f idmap], is then a
-    set ([isset_RmodZ]), so the set-quotient of the action needs no
-    0-truncation and maps into every type. By the flattening lemma the
-    coequalizer is the total space of the family over the circle with
-    fibre [R] and monodromy [f], and a path in that total space over a
-    loop [loop^n] is an equation [f^n r = r'], unique by freeness.
+    set ([isset_RmodZ]). That it is the set-quotient of [R] by the
+    action, with no 0-truncation, is upstream's aim but a TODO there,
+    and is not proved here. By the flattening lemma the coequalizer is
+    the total space of the family over the circle with fibre [R] and
+    monodromy [f]; a path in that total space over [loop^n] gives an
+    equation [f^n r = r'], and freeness makes [n] unique.
 
     Re-proved from Coq-HoTT (commit fd312335), module
     HIT.FreeIntQuotient; the Coq-HoTT contributors. The module is
