@@ -36,7 +36,7 @@ From Quince.Measure Require Import SigmaAlgebra Borel IndicatorReal Integrable V
 From Quince.Differential Require Import Chart Atlas Forms ManifoldForm FormChart SmoothForm Orientation
   ChartIntegral PartitionIntegral PartitionExists ManifoldIntegral VecPrepend DetFirstRow HalfSpace HalfAtlas
   HalfBoundary HalfOrientation HalfForm HalfBump HalfPartition HalfInterior HalfChartIntegral
-  HalfPartitionIntegral HalfIntegral HalfFormDeriv LabelSum ChartSum BoundaryChart BoundaryAtlas BoundaryOrientation
+  HalfPartitionIntegral HalfIntegral HalfFormDeriv HalfAtlasExtDeriv LabelSum ChartSum BoundaryChart BoundaryAtlas BoundaryOrientation
   BoundaryForm StokesHalfReading.
 
 Local Open Scope hierarchy_scope.

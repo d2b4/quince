@@ -100,20 +100,8 @@ reading lists of sections 22–32, with proof ideas, are under
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-S24-7, found by the review of section 24 (2026-11-13):
-`Differential/HalfFormDeriv` has 414 lines and splits by subject: its
-sections 1-3 (lines 40-242) are the derivative of a reading on a
-half-open set of `R`ⁿ⁺¹ (`IsSmoothHalfReading`, `half_ext_deriv`, its
-sums and support), used by `StokesHalfReading`; sections 4-5 are `half_d`
-on an atlas with boundary and its naturality, used by `StokesManifold`,
-as `ExtDeriv` and `ManifoldExtDeriv` are two files. Gains: the line
-guideline, and `StokesHalfReading` no longer loads the atlas part. What
-builds on it: those two files. Fix, one batch: move sections 4-5 to a new
-file `Differential/HalfAtlasExtDeriv` with its own header and ledger row,
-and point `StokesManifold` at it.
-
-S24-8, found by the review of section 24 (2026-11-13): 263 Quince imports
-in 95 of the files the section's rows name that the file compiles
+S24-8, found by the review of section 24 (2026-11-13): 261 Quince imports
+in 94 of the files the section's rows name that the file compiles
 without. Each file's imports whose declared names it never mentions
 (modules of notations or instances among them, unlike S23-6) were removed
 together from a scratch copy compiled against the built tree; where that
@@ -155,8 +143,7 @@ TaylorPoly; `Differential/HalfAtlas`: DotProduct CkOn;
 `Differential/HalfBoundary`: Derivatives PartialIncrement CkOn;
 `Differential/HalfBump`: OpenVec OpenSubsets;
 `Differential/HalfChartIntegral`: SigmaAlgebra HalfSpace;
-`Differential/HalfForm`: Matrix HalfSpace; `Differential/HalfFormDeriv`:
-PartialIncrement SmoothLocal; `Differential/HalfIntegral`: SigmaAlgebra;
+`Differential/HalfForm`: Matrix HalfSpace; `Differential/HalfIntegral`: SigmaAlgebra;
 `Differential/HalfInterior`: CompactBox SmoothOn ClosedBall;
 `Differential/HalfJacobian`: Derivatives OpenVec;
 `Differential/HalfJacobianTop`: MatrixRing FrechetDerivative
