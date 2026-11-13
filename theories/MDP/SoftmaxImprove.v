@@ -18,8 +18,10 @@
     Original, following Agarwal, Kakade, Lee and Mahajan, "On the theory
     of policy gradient methods: optimality, approximation, and
     distribution shift", arXiv 1908.00261v5, lemma C.2 (page 60), whose
-    step bound is [(1 - γ)² / 5] from a smoothness constant [5/2] where
-    BanditLipschitz has 1; nothing copied.
+    step bound is [(1 - γ)² / 5] (proof, page 61) from lemma D.1's
+    smoothness constant [5 ‖c‖_∞] (page 71) with [‖c‖_∞ ≤ 1/(1 - γ)],
+    where BanditLipschitz's ascent inequality has [1/(1 - γ)] for
+    Q-values in [[0, 1/(1 - γ)]]; nothing copied.
 
     Contents:
     1. The discounted visits bounded

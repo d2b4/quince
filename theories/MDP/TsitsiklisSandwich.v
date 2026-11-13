@@ -1,4 +1,5 @@
-(** The sandwich of Tsitsiklis's lemma 3. A sequence [x] whose steps
+(** The sandwich of Tsitsiklis's lemma 8, in the proof of his theorem 3
+    (Machine Learning 16, 1994, p. 196). A sequence [x] whose steps
     satisfy [x_{t+1} ≤ (1 - αₜ) xₜ + βₜ (bD + wₜ)] and
     [x_{t+1} ≥ (1 - αₜ) xₜ + βₜ (-bD + wₜ)], with [|x₀| ≤ D], lies
     between [-Yₜ + Wₜ] and [Yₜ + Wₜ], where [W] is the averaging
@@ -25,6 +26,10 @@
     place of [LimSup_seq], so the combined bound is an index merely
     existing at each point rather than a function chosen by
     [exists_almost]; over any measure.
+    Against lemma 8 and the bound after it (p. 196): step sizes [α] and
+    [β], the paper's [Yᵢ] the case [β = α] with [b] its factor [β]; the
+    bound [b (1 + 2ε) D] from some time on in place of
+    [lim sup |xᵢ(t)| ≤ β (1 + ε) Dₖ].
 
     Contents:
     1. The comparison sequence

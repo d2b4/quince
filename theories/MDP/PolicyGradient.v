@@ -16,9 +16,14 @@
     along the coordinate directions. Example: a family constant in [u]
     has derivative 0 at every state.
 
-    Original, following Sutton, McAllester, Singh and Mansour (2000),
-    theorem 1, and Agarwal, Jiang, Kakade and Sun, *Reinforcement
-    Learning: Theory and Algorithms*, chapter 11; nothing copied.
+    Original, following Sutton, McAllester, Singh and Mansour, "Policy
+    gradient methods for reinforcement learning with function
+    approximation", NeurIPS 12 (2000), theorem 1 (p. 1059), and Agarwal,
+    Jiang, Kakade and Sun, *Reinforcement Learning: Theory and
+    Algorithms*, draft of January 31, 2022, chapter 11; nothing copied.
+    This is theorem 1's start-state formulation only, for [γ < 1],
+    finitely many states and one real parameter; its average-reward
+    formulation is not proved.
 
     Contents:
     1. The value difference of two policies

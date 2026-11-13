@@ -17,8 +17,11 @@
     [‖Q̂^{π_k} - Q̂*‖ ≤ 2γᵏβ²] and [‖V̂^{π_k} - V̂*‖ ≤ 2γᵏβ²] for rewards
     in [[0, 1]], which it derives from lemma 1 and Singh and Yee, "An
     upper bound on the loss from approximate optimal-value functions",
-    Machine Learning 16(3), 1994, pp. 227–233, cited there and not read
-    here. Differences: the bound here is [2γᵏBβ], which is the
+    Machine Learning 16(3), 1994, pp. 227–233, cited there: their
+    corollary 2 (p. 231, rendered), the loss [V* - V^σ] of a rule [σ]
+    greedy for a [Q̃] within [ε] of [Q*] at most [2ε/(1 - γ)], is
+    [greedy_q_value] below; the bound on the Q-values is not theirs.
+    Differences: the bound here is [2γᵏBβ], which is the
     paper's at [ρ = 1], and [2γ^{k+1}Bβ] for the Q-values; the paper's
     case of policy iteration, where [Q^{π_k}] is the next iterate, is
     [MDP/SampleBudgetPolicyIteration]'s [policy_iteration_q]; the

@@ -17,7 +17,9 @@
     (p. 12) and 8 (p. 14), the events at the fixed [V*] and their union
     over the [N] state-action pairs. Differences: the paper's lemma 4 is replaced as in
     [MDP/SampleComplexityBernstein], and the bound is on the optimal
-    values, not yet on the iterates [Q_k] of theorem 1.
+    values, not on lemma 8's optimal action values, and not yet on the
+    iterates [Q_k] of theorem 1; its terms are the radii's, not lemma
+    8's [ε'] of (20), whose parameters are MDP/OptimalSampleBudget's.
 
     Contents:
     1. The pair deviations as plug-in means

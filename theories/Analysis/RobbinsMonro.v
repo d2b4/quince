@@ -7,6 +7,10 @@
     cost there being [σ² V² / (σ² + (A V)²)]. Examples: the cost of the
     zero step, the optimal step at zero error.
 
+    These are the steps (8.11), (8.12) and (8.13)-(8.15) of Dvoretzky's
+    proof of his Result 3, Third Berkeley Symposium, 1956, pp. 53-54,
+    at [θ = 0]; Result 3 itself is not stated.
+
     Re-proved from FormalML QLearn/infprod ([Robbins_Monro_0],
     [Robbins_Monro_1], [Robbins_Monro_1b], [Robbins_Monro_2a],
     [Robbins_Monro_2b], [Robbins_Monro_2c], [Robbins_Monro_2d]; lines

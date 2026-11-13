@@ -10,7 +10,11 @@
     the sample complexity of reinforcement learning with a generative
     model", Machine Learning 91(3), 2013, read in the authors'
     manuscript hal-00831875v1: lemma 3 (p. 10, rendered), whose
-    deviations are of [P - P̂] applied to the fixed [V*].
+    deviations are of [P - P̂] applied to the fixed [V*]. The lemma's
+    bounds are not proved here: the step without probability is
+    MDP/OptimalSimulation's, and the event is one of
+    MDP/OptimalSampleComplexity's, taken over the pairs where the paper
+    takes the states.
 
     Contents:
     1. The target and its bound

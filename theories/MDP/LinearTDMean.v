@@ -14,8 +14,17 @@
 
     Original, following Tsitsiklis and Van Roy, *An analysis of
     temporal-difference learning with function approximation* (IEEE
-    Transactions on Automatic Control, 1997), lemma 3 and the
-    characterisation of the limit in theorem 1; nothing copied.
+    Transactions on Automatic Control 42(5), 1997), at λ = 0: the
+    expected update is lemma 8's [E₀[s(r, X)] = Φ'D(T(Φr) - Φr)]
+    (printed p. 682); the monotonicity bound is the last inequality of
+    the proof of lemma 9 (p. 683), there between a parameter and the
+    fixed point, here between any two parameters; uniqueness of the
+    TD fixed point is the uniqueness in theorem 1, part 3 (p. 679), in
+    the form [Φ'D(T(Φr⋆) - Φr⋆) = 0] of section VI (p. 684), [r⋆]
+    the paper's starred [r], for
+    features with [c ‖u‖² ≤ ‖Φu‖²_d], [0 < c]. Existence of the fixed
+    point, and theorem 1's error bound, are not proved here; nothing
+    copied.
 
     Contents:
     1. Features, the expected update, the TD fixed point

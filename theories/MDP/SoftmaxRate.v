@@ -19,7 +19,7 @@
     2005.06392v3, theorem 4 (page 6); the constants differ (theirs
     [16 S / (c² (1 - γ)⁶ t)] times distribution-mismatch factors), as
     the Łojasiewicz inequality here is weighted by [1/μ(x)] and the step
-    is [(1 - γ)³ / 4]; nothing copied.
+    is [(1 - γ)³ / 4]; their [ρ] is [μ] here; nothing copied.
 
     Contents:
     1. The pseudo-rate

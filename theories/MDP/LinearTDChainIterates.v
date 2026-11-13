@@ -10,8 +10,10 @@
 
     Original, following J. N. Tsitsiklis and B. Van Roy, *An analysis of
     temporal-difference learning with function approximation* (IEEE
-    Transactions on Automatic Control, 1997), section VI; nothing
-    copied.
+    Transactions on Automatic Control 42(5), 1997), section II (printed
+    p. 676), for the iterates along the chain, here at λ = 0; nothing
+    copied. The measurability and integrability of the perturbation are
+    not in the paper.
 
     Contents:
     1. Measurability of the perturbation

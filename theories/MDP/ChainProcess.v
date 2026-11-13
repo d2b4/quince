@@ -15,8 +15,11 @@
     [sₖ] moved [n] steps.
 
     Original, following D. A. Levin, Y. Peres and E. L. Wilmer, *Markov
-    Chains and Mixing Times*, section 1.1, for the Markov property;
-    nothing copied.
+    Chains and Mixing Times*, second edition, section 1.1, for the
+    Markov property (1.1) (p. 2) and the law [μₜ = μ₀ Pᵗ] (1.10)
+    (p. 4); nothing copied. (1.1) conditions on the chain's own history
+    [H_{t-1} ∩ {Xₜ = x}] of positive probability; here the property is
+    assumed over every set of a filtration, in product form.
 
     Contents:
     1. The events of the chain and its transition probabilities

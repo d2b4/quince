@@ -7,8 +7,8 @@
     [B = ρ / (1 - γ)]: [Σ(s) ≤ B² - V(s)²], bound (16); the discounted
     sum of the one-step variances is at most [(1 + γ) B²]; and the
     discounted sum of their square roots is at most
-    [√((1 + γ) / (1 - γ)) · B], bound (17), which is [√2 β^{3/2}] for
-    [ρ = 1] where the paper has [2 log 2 · β^{3/2}].
+    [√((1 + γ) / (1 - γ)) · B], bound (17), which is at most [√2 β^{3/2}]
+    for [ρ = 1] where the paper has [2 log 2 · β^{3/2}].
 
     Original, following Azar, Munos and Kappen, "Minimax PAC bounds on
     the sample complexity of reinforcement learning with a generative

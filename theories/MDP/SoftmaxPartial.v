@@ -14,9 +14,11 @@
     [(x, σ x)].
 
     Original, following Mei, Xiao, Szepesvári and Schuurmans, "On the
-    global convergence rates of softmax policy gradient methods" (2020),
-    lemma 8, and Agarwal, Kakade, Lee and Mahajan (2021), lemma C.1;
-    nothing copied.
+    global convergence rates of softmax policy gradient methods", arXiv
+    2005.06392v3, lemma 1 (page 3) at the coordinates [(x, σ x)], as used
+    in the proof of their lemma 8 (equation (266), page 28), and Agarwal,
+    Kakade, Lee and Mahajan, arXiv 1908.00261v5, lemma C.1 (page 59);
+    lemma 8 itself is SoftmaxDomination's; nothing copied.
 
     Contents:
     1. The first discounted step

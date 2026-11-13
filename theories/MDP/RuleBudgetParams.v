@@ -1,4 +1,4 @@
-(** The parameters of theorem 2 of Azar, Munos and Kappen. In the
+(** Parameters for theorem 2 of Azar, Munos and Kappen. In the
     setting of [MDP/SampleComplexity], with [N = n + 1] draws at every
     pair and [β = 1/(1 - γ)]: [MDP/RuleLossBound]'s [var_dev_bound] is
     affine in the target's error, and once [N ≥ β³L] the shift costs at
@@ -14,7 +14,13 @@
     the sample complexity of reinforcement learning with a generative
     model", Machine Learning 91(3), 2013, read in the authors'
     manuscript hal-00831875v1: the end of the proof of lemma 14 with
-    the proof of theorem 2 (p. 18, rendered). Split from
+    the proof of theorem 2 (p. 18, rendered). Differences: the paper's
+    condition (25) is [n ≥ 8γ²β²|X| log(4N/δ)], from Weissman et al.'s
+    bound (lemma 12); here [L' = ln(4K/δ)] counts the rules, as
+    MDP/RuleDevUnion's events do; the paper's [ε ≤ c√(β/(γ|X|))], which
+    reconciles (25) with its budget, is not assumed, so both conditions
+    on [N] stay; and the factors [2] and [(ε/4)²] are this file's.
+    Split from
     MDP/RuleSampleBudget on 2026-10-29 (fix of S15-12), statements
     unchanged.
 

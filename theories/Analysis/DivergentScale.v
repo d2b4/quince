@@ -9,6 +9,11 @@
     divergent. For the scaled forms of Dvoretzky's theorem. Example:
     the factor for the constant series.
 
+    This is Dvoretzky's reduction of his (5.1),
+    [|Tₙ| ≤ max (αₙ, (1 + βₙ - γₙ) |rₙ|)], to (2.4), Third Berkeley
+    Symposium, 1956, pp. 46-47, with the same [alₙ'] and [gₙ'] and with
+    [ρₙ] given rather than shown to exist.
+
     Re-proved from FormalML utils/Sums ([no_best_diverge]; lines
     2495-2531 read) and QLearn/Dvoretzky ([Dvoretzky_DS_scale_prop];
     lines 2296-2361 read; Koundinya Vajjha, Avraham Shinnar, Barry

@@ -10,6 +10,12 @@
     [Vₙ₊₁² ≤ Fₙ² Vₙ² + σₙ²] is an instance, and gives [Vₙ → 0].
     Examples: a segment product, the weighted noise of two terms.
 
+    The squared form is the deterministic step of Dvoretzky's section 8,
+    Third Berkeley Symposium, 1956, pp. 52-53, (8.3)-(8.6), with [Vₙ²]
+    his [E (Xₙ - θ)²] and [Fₙ ≤ 1]; the general form takes as a
+    hypothesis the bound on the segment products that he draws from
+    (8.2).
+
     Re-proved from FormalML QLearn/infprod ([Dvoretzky4_0],
     [sum_bound_prod_A], [sum_bound_prod_A_sigma1], [Dvoretzky4_A],
     [Dvoretzky4_A_Vpos], [Dvoretzky4B], [Dvoretzky4B_Vpos]; lines

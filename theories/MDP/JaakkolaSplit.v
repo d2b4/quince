@@ -5,6 +5,9 @@
     [rₜ₊₁ = (1 - αₜ) rₜ + wₜ βₜ] add up to [x]. Where [|Fₜ(i)| ≤ γ ‖xₜ‖]
     and [‖rₜ‖ ≤ e], the drift run satisfies
     [|δₜ₊₁(i)| ≤ (1 - αₜ(i)) |δₜ(i)| + γ βₜ(i) (‖δₜ‖ + e)].
+    These are the runs (22) and the first bound of the paper's proof of
+    Theorem 1 (Neural Computation 6(6), 1994; p. 16 of the authors'
+    copy), in the maximum norm.
 
     Re-proved from FormalML (QLearn/jaakkola_vector, the runs [δ] and [w]
     inside [Jaakkola_alpha_beta_bounded] and their sum, lines 2994-3045

@@ -92,7 +92,18 @@ A row names the source's version and the locator read, and the date.
    `HolderLinf`); 56 of section 13's and both of section 6's cite only
    Folland's or Royden's *Real Analysis*, closed, and are source unread;
    four differ and now say so (`ExcludedMiddle` unnamed, and Durrett's
-   λ-systems defined by proper differences). Section 14 is next.
+   λ-systems defined by proper differences). Batch 156 (2026-11-12)
+   swept section 14's 25 unswept files, which finished it; 5 SGD files
+   were overstated, citing Garrigos and Gower for rates the paper states
+   only for finite sums. Batch 157 (2026-11-12) swept section 15's 180
+   unswept files its map file names (146 under `theories/MDP/`, the rest
+   under `Analysis/`, `Probability/`, `Measure/` and
+   `Combinatorics/FiniteProduct`), which finished it; 31 were overstated,
+   mostly headers citing a whole lemma or theorem of Tsitsiklis (1994),
+   Jaakkola, Jordan and Singh (1994) or Mei et al. (2020) for a step of
+   its proof or a case of it, and the 11 linear-TD files of the 15
+   source unread rest on two closed books, Benveniste, Métivier and
+   Priouret's and Williams's. Section 16 is next.
 
 The back-fill of 2026-11-11 gave the 92 verdicts "differs, says so" and
 "overstated, reworded" recorded before batch 22 their remainders under
@@ -115,11 +126,11 @@ none overstated, but one cited the wrong page and one the wrong section.
 
 | Verdict | Files |
 | --- | --- |
-| matches | 1118 |
-| differs, says so | 746 |
-| overstated, reworded | 350 |
-| wrong result or page | 213 |
-| source unread | 113 |
+| matches | 1184 |
+| differs, says so | 802 |
+| overstated, reworded | 381 |
+| wrong result or page | 225 |
+| source unread | 128 |
 
 ## Report (2026-11-11)
 
@@ -271,7 +282,7 @@ proposes map rows.
 | 12. Topology and metric spaces | 7 | 1 | [12-topology.md](citation-sweep/12-topology.md) |
 | 13. Measure theory | 44 | 11 | [13-measure-theory.md](citation-sweep/13-measure-theory.md) |
 | 14. Optimisation | 25 | 8 | [14-optimisation.md](citation-sweep/14-optimisation.md) |
-| 15. Markov decision processes and reinforcement learning | 14 | 6 | [15-mdp.md](citation-sweep/15-mdp.md) |
+| 15. Markov decision processes and reinforcement learning | 194 | 47 | [15-mdp.md](citation-sweep/15-mdp.md) |
 | 17. Rewriting and the metatheory of dependent type theory | 284 | 40 | [17-type-theory.md](citation-sweep/17-type-theory.md) |
 | 18. Computational complexity | 31 | 11 | [18-complexity.md](citation-sweep/18-complexity.md) |
 | 19. Categorical logic and proof theory | 225 | 91 | [19-logic.md](citation-sweep/19-logic.md) |

@@ -10,7 +10,8 @@
 
     Original, following Mei, Xiao, Szepesvári and Schuurmans, "On the
     global convergence rates of softmax policy gradient methods", arXiv
-    2005.06392v3, algorithm 1 and the step size of theorem 4 (page 6),
+    2005.06392v3, algorithm 1 (page 3) and the step size of theorem 4
+    (page 6),
     [(1 - γ)³ / 8] there for the constant here; nothing copied.
 
     Contents:

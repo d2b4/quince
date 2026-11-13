@@ -10,7 +10,12 @@
 
     Original, following Tsitsiklis and Van Roy, *An analysis of
     temporal-difference learning with function approximation* (IEEE
-    Transactions on Automatic Control, 1997), lemma 1; nothing copied.
+    Transactions on Automatic Control 42(5), 1997), lemma 1 (printed
+    p. 680), [‖PJ‖_D ≤ ‖J‖_D]; nothing copied. The lemma is stated for a
+    finite or countable state space under their assumption 1-1
+    (irreducible, aperiodic, [π > 0]); here the mass functions are
+    finitely supported, only stationarity is assumed, and the norms are
+    squared. The bound [E_d (u · P u) ≤ ‖u‖²_d] is not in the lemma.
     Jensen's inequality is [MDP/PmfVariance]'s non-negative variance.
 
     Contents:

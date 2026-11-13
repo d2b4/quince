@@ -7,13 +7,14 @@
     [K π_t(a⋆) ≥ Σ_b π_t(b) = 1] for [K] the number of listed arms, and
     [BanditAscent]'s pseudo-rate with [m = 1/K] gives
     [δ_T (K² + c T) ≤ K²] for any step [0 ≤ η ≤ 2], [c = η (1 - η/2)].
-    At [η = 2/5], [c = 8/25] and [δ_T (T + 1) ≤ 5 K²]: Mei et al.'s
-    theorem 3, whose [t] is [T + 1]. Example: on a one-arm support the
-    single arm ranks first and [K = 1].
+    At [η = 2/5], [c = 8/25] and [δ_T (T + 1) ≤ 5 K²]: the first bound
+    of Mei et al.'s theorem 3, whose [t] is [T + 1]. Example: on a
+    one-arm support the single arm ranks first and [K = 1].
 
     Original, following Mei, Xiao, Szepesvári and Schuurmans, "On the
     global convergence rates of softmax policy gradient methods",
-    arXiv 2005.06392v3, section 3.2.1, theorem 3, for the statement;
+    arXiv 2005.06392v3, section 3.2.1, theorem 3's first bound (page 4),
+    for the statement; its bound on the summed gaps is BanditRegret's;
     the ranking invariant replaces their proposition 2; nothing copied.
 
     Contents:
@@ -105,7 +106,7 @@ Section Ranked.
 
   (** * 2. The rate *)
 
-  (** Mei et al.'s theorem 3, for any step [0 ≤ η ≤ 2]:
+  (** The first bound of Mei et al.'s theorem 3, for any step [0 ≤ η ≤ 2]:
       [δ_T ≤ K² / (K² + c T)]. *)
   Theorem bandit_rate_ranked (T : nat)
     : bandit_gap l r astar (bandit_iter l r η θ1 T) * (K * K + ascent_coef η * INR T) ≤ K * K.
@@ -133,7 +134,8 @@ Section Ranked.
 End Ranked.
 
 (** At Mei et al.'s step [η = 2/5], [c = 8/25] and
-    [δ_T (T + 1) ≤ 5 K²]: their theorem 3, whose [t] is [T + 1]. *)
+    [δ_T (T + 1) ≤ 5 K²]: the first bound of their theorem 3, whose [t]
+    is [T + 1]. *)
 Corollary bandit_rate_mei `{Funext} `{ExcludedMiddle} {B : Type} (l : list B) (ne : l <> nil)
   (r : B -> R) (hr0 : forall b, InList b l -> 0 ≤ r b) (hr1 : forall b, InList b l -> r b ≤ 1)
   (astar : B) (ia : InList astar l) (hopt : forall b, InList b l -> r b ≤ r astar)

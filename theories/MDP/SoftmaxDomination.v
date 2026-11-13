@@ -7,9 +7,13 @@
     softmax policy whose partial derivatives are all small is nearly as
     good as [σ], in particular as an optimal policy; with [μ ≥ m] and
     [π_θ(σ x | x) ≥ c] everywhere the gap is at most
-    [Σ_x |g_x| / ((1 - γ) m c)]. This is the non-uniform Łojasiewicz
-    inequality of Mei et al., in ℓ1 form: [Σ_x |g_x| ≤ √|X| ‖∇V‖₂] gives
-    their ℓ2 statement. The proof: [V^σ - V_θ] is the
+    [Σ_x |g_x| / ((1 - γ) m c)]. This is a form of the non-uniform
+    Łojasiewicz inequality of Mei et al.'s lemma 8, in ℓ1 form, weighted
+    by [1/μ(x)], and with their [ρ] equal to [μ]: with
+    [Σ_x |g_x| ≤ √|X| ‖∇V‖₂] it gives their ℓ2 statement with
+    [1/((1 - γ) m)] in place of their distribution mismatch coefficient
+    [‖d^{π*}_μ / d^{π_θ}_μ‖_∞], which is at most [1/((1 - γ) m)]; it
+    does not give theirs. The proof: [V^σ - V_θ] is the
     discounted expectation along [σ] of the advantage
     [A(x, σ x) = Q_θ(x, σ x) - V_θ(x)] (the Bellman residual of [V_θ]
     under [σ]), so at most [Σ_x |A(x, σ x)| / (1 - γ)]. By the softmax
@@ -21,9 +25,13 @@
     [SoftmaxPartial]'s; this file defines nothing new.
 
     Original, following Mei, Xiao, Szepesvári and Schuurmans, "On the
-    global convergence rates of softmax policy gradient methods" (2020),
-    lemma 8, and Agarwal, Kakade, Lee and Mahajan (2021), lemma 4.1, for
-    the statement; nothing copied.
+    global convergence rates of softmax policy gradient methods", arXiv
+    2005.06392v3, lemma 8 (page 6; its first inequality proved on page
+    28), and Agarwal, Kakade, Lee and Mahajan, "On the theory of policy
+    gradient methods: optimality, approximation, and distribution
+    shift", arXiv 1908.00261v5, lemma 4.1 (page 14), the gradient
+    domination of the direct parameterization, for the form of the
+    statement; nothing copied.
 
     Contents:
     1. The gap to a deterministic policy

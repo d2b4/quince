@@ -20,6 +20,12 @@
     the next step rather than a map of [xₜ], so upstream's [_orig] is an
     instance; [0 ≤ A, B] in place of [0 < A, B]; the square of the running
     maximum of the norms rather than the maximum of their squares.
+    Against Theorem 3 of the paper (Tsitsiklis, Machine Learning 16,
+    1994, p. 189; Assumptions 2, 3 and 5, pp. 188-189),
+    whose proof bounds the iterates by Theorem 1 as here: no outdated
+    components, [τʲᵢ(t) = t]; the unit weights, the maximum norm, for
+    the vector [v]; a step [βₜ(i) ≤ αₜ(i)] on drift and noise, [βₜ = αₜ]
+    being its recursion; the noise square integrable.
 
     Contents:
     1. The form with fixed point 0

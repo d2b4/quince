@@ -2,8 +2,10 @@
     theorem 3. For the iterates of [MDP/TsitsiklisTheorem3], adapted when
     [x₀] is ([MDP/TsitsiklisBeta]), the bound [A + B Mₜ²] with [Mₜ] the
     running maximum of the norms is adapted, and bounded almost surely
-    when the iterates are; so theorem 3 holds with the conditional
-    second moments at most [A + B Mₜ²], upstream's hypothesis.
+    when the iterates are; so theorem 3, with the iterates bounded as in
+    [MDP/TsitsiklisTheorem3], holds with the conditional second moments
+    at most [A + B Mₜ²], upstream's hypothesis and the paper's
+    Assumption 2(e) (Tsitsiklis, Machine Learning 16, 1994, p. 188).
 
     Re-proved from FormalML QLearn/Tsitsiklis (the bound [BB] and its
     bound by [D0'] inside [Tsitsiklis3_beta_pos], lines 6440-6545 read;

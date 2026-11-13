@@ -1,4 +1,5 @@
-(** Noise divided by the scale of Tsitsiklis's theorem 1. For a factor
+(** Noise divided by the scale of Tsitsiklis's theorem 1, the paper's
+    [w̃ᵢ(t) = wᵢ(t)/G(t)] (Machine Learning 16, 1994, p. 191). For a factor
     [φ] measurable over a sub-σ-algebra [G] and bounded, the noise
     [φ w] keeps a conditional expectation zero given [G]
     ([Measure/CondExpTower]); if [g] is a conditional expectation of

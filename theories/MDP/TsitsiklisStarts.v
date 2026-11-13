@@ -1,4 +1,6 @@
-(** Starts for Tsitsiklis's lemma 3. Over a finite index set, the
+(** Starts for Tsitsiklis's lemma 3: the time [t₀] with
+    [M(t₀) ≤ G(t₀)] and (15) that the paper finds from lemma 2 and (14)
+    (Machine Learning 16, 1994, p. 192). Over a finite index set, the
     restarted runs of the averaging recursion of lemma 2 are uniformly
     small from one late start for all indices: each index has its start
     and a finite family of naturals is bounded. A nondecreasing sequence

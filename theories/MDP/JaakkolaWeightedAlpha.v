@@ -12,6 +12,11 @@
     maximum norm (unit weights recover them); [0 ≤ αₜ ≤ 1] only from
     some [N] on, or from uniformly converging sums of squares; [Σ αₜ²]
     given as tails, as in [MDP/JaakkolaEventually].
+    Against Theorem 1 of the paper (Jaakkola, Jordan and Singh, Neural
+    Computation 6(6), 1994; pp. 6 and 15 of the authors' copy) with
+    [βₙ = αₙ]: [αₜ ≤ 1] and the tails of [Σ αₜ²] at most [ε] from a
+    given [N], or the sums converging uniformly, in place of
+    [Σ αₙ² < ∞] w.p.1; the noise square integrable.
 
     Contents:
     1. The form with [α = β]

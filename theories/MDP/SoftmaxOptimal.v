@@ -15,7 +15,8 @@
     Original, following Agarwal, Kakade, Lee and Mahajan, "On the theory
     of policy gradient methods: optimality, approximation, and
     distribution shift", arXiv 1908.00261v5, theorem 5.1 (page 18,
-    proved on pages 67 and 68); nothing copied.
+    proved on pages 67 and 68), at the one step [(1 - γ)³ / 4] where
+    theirs allows every [η ≤ (1 - γ)³ / 8]; nothing copied.
 
     Contents:
     1. Rules below a function no listed action improves on

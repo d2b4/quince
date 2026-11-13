@@ -1,4 +1,5 @@
-(** Tsitsiklis's lemma 3. A process [x] over an index set [I] with
+(** Tsitsiklis's lemma 3 (Machine Learning 16, 1994, p. 192), with the
+    contradiction after it that ends the proof of his theorem 1. A process [x] over an index set [I] with
     [x_{t+1}(i) = (1 - αₜ(i)) xₜ(i) + βₜ(i) (Fₜ(i) + Gₜ wₜ(i))], where
     [|Fₜ(i)| ≤ Gₜ] and [0 ≤ β ≤ α ≤ 1], stays within
     [(W_t(i) - 1) G_{t₀}] and [(1 + W_t(i)) G_{t₀}] from a start [t₀]

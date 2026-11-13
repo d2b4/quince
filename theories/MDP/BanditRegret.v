@@ -15,7 +15,8 @@
     global convergence rates of softmax policy gradient methods",
     arXiv 2005.06392v3, section 3.2.1, theorem 3 (its bound on
     [Σ_{t=1}^T (π* - π_{θ_t})ᵀ r], p. 4) and lemma 4's second part
-    (proved on pp. 14-15 and 19), for the statements; nothing copied.
+    (proved on pp. 14-15 and 19), for the statements, with [1/K] for
+    their [c_T]; nothing copied.
     Their [t] is [s + 1], and their [T] terms are [S T] here in the
     [log] bound. With smoothness constant [1] in place of their [5/2],
     the [√] bound's constant is [25/8 ≤ 5].

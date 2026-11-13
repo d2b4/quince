@@ -15,7 +15,7 @@
 
     Original, following Mei, Xiao, Szepesvári and Schuurmans, "On the
     global convergence rates of softmax policy gradient methods", arXiv
-    2005.06392v3, lemma 1 (page 6); nothing copied.
+    2005.06392v3, lemma 1 (page 3, proved on page 11); nothing copied.
 
     Contents:
     1. Discounted expectations as sums over the visits

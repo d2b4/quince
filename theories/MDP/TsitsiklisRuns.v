@@ -1,4 +1,6 @@
-(** The restarted runs of the noise in Tsitsiklis's theorem 1. The
+(** The restarted runs of the noise in Tsitsiklis's theorem 1, the
+    paper's [W̃ᵢ(t; t₀)] and, by lemma 1, [W̃ᵢ(t; 0) → 0] (Machine
+    Learning 16, 1994, p. 192). The
     noise divided by an adapted scale [Gₜ ≥ 1], [ts_ww], keeps
     conditional expectation zero and has conditional second moment at
     most [K] when [b/Gₜ² ≤ K] for a bound [b] on that of the noise

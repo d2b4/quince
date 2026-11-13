@@ -17,17 +17,19 @@
     [T ≥ N ln (1/(4δ)) / (2048 ε² u³)], [N] the number of pairs.
 
     This is theorem 3's bound with [ln (1/(4δ))] in place of
-    [ln (N/(16δ))]: the algorithm here may adapt, where the paper's
-    proof reduces to algorithms that do not (its footnote 8, an
-    informal remark), and its [ln N] factor rests on the pairs' draws
-    being independent, which an adaptive algorithm's are not. The
+    [ln (N/(16δ))]: the algorithm here may adapt. The paper's proof
+    (p. 23) reduces to algorithms whose estimate at each pair reads
+    that pair's draws only, the count [T_z] random (its footnote 8, an
+    informal remark), and its [ln N] factor rests on the events at
+    different pairs being independent given the counts, which an
+    adaptive algorithm's draws do not give. The
     hypothesis asks less than the paper's: a bound on each pair's miss,
     which correctness at every pair at once implies.
 
     Original; nothing copied. Azar, Munos and Kappen (2013), "Minimax
     PAC bounds on the sample complexity of reinforcement learning with a
     generative model", authors' manuscript hal-00831875v1, theorem 3
-    (p. 7), lemma 16 and footnote 8 (pp. 21-23).
+    and footnote 6 (p. 7), lemma 16 and footnote 8 (pp. 21-23).
 
     Contents:
     1. The two models and their cost

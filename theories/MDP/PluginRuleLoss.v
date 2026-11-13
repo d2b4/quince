@@ -10,8 +10,12 @@
     Original, following Azar, Munos and Kappen, "Minimax PAC bounds on
     the sample complexity of reinforcement learning with a generative
     model", Machine Learning 91(3), 2013, read in the authors'
-    manuscript hal-00831875v1: lemma 14 (p. 17, rendered), lemmas 10,
-    11 and 13 combined. Split from MDP/RuleLossBound on 2026-10-29
+    manuscript hal-00831875v1: lemma 14 (pp. 17–18, rendered), lemmas
+    10, 11 and 13 combined, with MDP/RuleLossBound's differences: in
+    values, the kernel deviations over the rules of MDP/RuleDevUnion in
+    place of lemma 13's, and the constants not yet set by theorem 2's
+    parameters, which are MDP/RuleBudgetParams'. Split from
+    MDP/RuleLossBound on 2026-10-29
     (fix of S15-12), statements unchanged.
 
     Contents:

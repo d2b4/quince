@@ -22,8 +22,9 @@
     model", Machine Learning 91(3), 2013, read in the authors'
     manuscript hal-00831875v1: lemma 11 (p. 16, rendered), there
     [γ(I - γP̂^{π_k})^{-1}(P - P̂)V*] bounded through lemma 5, the
-    variance of [Q̂^{π_k}] within [γ‖Q̂^{π_k} - Q̂*‖] of that of [Q̂*],
-    corollary 1 and lemma 7; and lemma 14 (p. 17, rendered), lemmas 10,
+    variance of [Q̂*] at most that of [Q̂^{π_k}] plus
+    [γ²‖Q̂^{π_k} - Q̂*‖²], corollary 1 and lemma 7, its (24); and lemma
+    14 (pp. 17–18, rendered), lemmas 10,
     11 and 13 combined and solved for [‖Q* - Q^{π_k}‖]. Differences: in
     values, not Q-values; the variance is moved from [V*_t] to [V^σ_u]
     in one step, by [e₂], as in [MDP/OptimalVarianceBound], where the

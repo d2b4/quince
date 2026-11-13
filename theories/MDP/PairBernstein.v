@@ -12,8 +12,11 @@
     Original, following Azar, Munos and Kappen, "Minimax PAC bounds on
     the sample complexity of reinforcement learning with a generative
     model", Machine Learning 91(3), 2013, read in the authors'
-    manuscript hal-00831875v1: lemma 5 (p. 12), Bernstein's inequality
-    for the plug-in model's next-state means.
+    manuscript hal-00831875v1: the first step of the proof of lemma 5
+    (p. 12), Bernstein's inequality for the plug-in model's next-state
+    mean at one pair with the true variance, here for any bounded [g]
+    in place of [V*]. The lemma's bounds (11) and (12), in the plug-in
+    model's variances through lemma 4, are not proved here.
 
     Contents:
     1. Bernstein's inequality for one pair

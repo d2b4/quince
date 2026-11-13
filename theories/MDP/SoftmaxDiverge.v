@@ -11,8 +11,9 @@
 
     Original, following Agarwal, Kakade, Lee and Mahajan, "On the theory
     of policy gradient methods: optimality, approximation, and
-    distribution shift", arXiv 1908.00261v5, lemma C.11 (pages 65 and
-    66); nothing copied.
+    distribution shift", arXiv 1908.00261v5, the second claim of lemma
+    C.11 (page 65, proved on pages 65 and 66); its first claim is
+    SoftmaxScores' [score_up_from]; nothing copied.
 
     Contents:
     1. The score of [a] tends to [-∞]

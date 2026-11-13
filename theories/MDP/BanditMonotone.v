@@ -8,9 +8,11 @@
 
     Original, following Mei, Xiao, Szepesvári and Schuurmans, "On the
     global convergence rates of softmax policy gradient methods", arXiv
-    2005.06392v3, lemma 5 (page 4), whose proof cites the asymptotic
-    convergence of Agarwal, Kakade, Lee and Mahajan (2021); the argument
-    here differs; nothing copied.
+    2005.06392v3, the proof of lemma 5 (stated on page 4, proved on
+    pages 15 to 18): a step of an argument in place of its claim c)
+    (page 18), which takes [π_t(a⋆) → 1] from the asymptotic convergence
+    of Agarwal, Kakade, Lee and Mahajan, arXiv 1908.00261v5, theorem 5.1
+    (page 18); lemma 5 itself is BanditShare's; nothing copied.
 
     Contents:
     1. Softmax ratios and an exponential bound

@@ -22,6 +22,12 @@
     expectation; [lemma1_alpha_beta_alt_uniform] and
     [lemma1_alpha_alpha] are instances not stated here; [Σ βₙ = ∞]
     dropped; partial sums of [Σ βₙ²] bounded; the bound on [B] merely exists.
+    Against Lemma 1 of the paper (J. N. Tsitsiklis, "Asynchronous
+    stochastic approximation and Q-learning", Machine Learning 16, 1994,
+    p. 190), which has one step size [α(t)] with [Σ α(t)² ≤ C]: a
+    separate step [βₙ] on the noise, [βₙ = αₙ] being its recursion,
+    with [Σ βₙ²] bounded almost surely; each [wₙ] square integrable, a
+    hypothesis the lemma does not make.
 
     Contents:
     1. The truncated noise

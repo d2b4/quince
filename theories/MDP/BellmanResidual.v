@@ -13,13 +13,14 @@
     [γᴺ E_{Pᴺ(s)} W], which tends to 0. Example: a constant [c] has
     discounted expectation [c / (1 - γ)].
 
-    Original, following Kakade and Langford (2002), section 6, and
-    Agarwal, Jiang, Kakade and Sun, *Reinforcement Learning: Theory and
-    Algorithms*, chapter 1, where the occupancy measure is
-    [(1 - γ) Σ γⁿ Pⁿ(s)]; nothing copied. Mass functions here are lists
-    of weighted outcomes without decidable equality on states, so the
-    occupancy measure is given by its expectations, not by the mass at
-    each state.
+    Original, following Kakade and Langford (2002), the occupancy
+    measure (2.1) of section 2 and the telescoping proof of lemma 6.1 in
+    section 6, and Agarwal, Jiang, Kakade and Sun, *Reinforcement
+    Learning: Theory and Algorithms*, chapter 1, where the occupancy
+    measure is [(1 - γ) Σ γⁿ Pⁿ(s)]; nothing copied. Mass functions
+    here are lists of weighted outcomes without decidable equality on
+    states, so the occupancy measure is given by its expectations, not
+    by the mass at each state.
 
     Contents:
     1. Discounted expectations

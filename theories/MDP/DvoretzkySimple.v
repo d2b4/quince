@@ -1,15 +1,21 @@
-(** Dvoretzky's theorem for the process defined by its recursion. From
-    [X₀] measurable over [F₀] and noise [Yₙ] measurable over [Fₙ₊₁],
-    the process [Xₙ₊₁ = Tₙ + Yₙ] is built rather than assumed, and its
-    adaptedness derived. Two forms of [Tₙ]: a random map [Tₙ (r, ω)]
-    jointly measurable for the product of the Borel σ-algebra and [Fₙ],
-    evaluated at [Xₙ]; and a random map of the history
+(** Dvoretzky's theorem, almost surely, for the process defined by its
+    recursion. From [X₀] measurable over [F₀] and noise [Yₙ] measurable
+    over [Fₙ₊₁], the process [Xₙ₊₁ = Tₙ + Yₙ] is built rather than
+    assumed, and its adaptedness derived. Two forms of [Tₙ]: a random
+    map [Tₙ (r, ω)] jointly measurable for the product of the Borel
+    σ-algebra and [Fₙ], evaluated at [Xₙ]; and a random map of the history
     [X₀, ..., Xₙ], kept as the sequence frozen after [n] and measurable
     for the σ-algebra on sequences ([Measure/SequenceSigma]). In both,
     [Tₙ] at the process is measurable over [Fₙ] because the pair of the
     process and [ω] is, and the θ-centred theorem ([MDP/DvoretzkyExtended])
     applies with random bounds or with constant ones. Examples: the
     process and the history at zero, the history after one step.
+
+    Of the Theorem of Dvoretzky, Third Berkeley Symposium, 1956, p. 40,
+    this is the conclusion (2.9), not the mean-square conclusion (2.8);
+    the random maps of [Xₙ] are his Generalization 5, p. 49, with
+    (2.7) given the filtration; the bound on [Tₙ] is assumed along the
+    process only, not for all arguments as in his (2.4).
 
     Re-proved from FormalML QLearn/Dvoretzky ([DS_X],
     [Dvoretzky_DS_extended_simpl], [Dvoretzky_DS_extended_vector_almost],

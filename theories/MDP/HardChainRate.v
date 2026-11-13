@@ -9,7 +9,8 @@
     Original; nothing copied. Azar, Munos and Kappen (2013), "Minimax
     PAC bounds on the sample complexity of reinforcement learning with a
     generative model", authors' manuscript hal-00831875v1, lemma 16
-    (pp. 21-22), with constants of this file's own: the paper's are
+    and its consequence at [p = (4γ - 1)/(3γ)] (pp. 21-23), with
+    constants of this file's own: the paper's are
     [c₁ = 8100], [c'₂ = 6] and [γ ≥ 0.4]. The parameters and the gap
     between the two values moved to MDP/HardChainParams on 2026-10-29
     (fix of S15-12), statements unchanged.

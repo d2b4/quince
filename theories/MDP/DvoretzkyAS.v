@@ -14,6 +14,12 @@
     reuses the null set for random [alpha], [beta] and [gamma].
     Example: the signed noise at a point.
 
+    Of the Theorem of Dvoretzky, Third Berkeley Symposium, 1956, p. 40,
+    this is the conclusion (2.9) at [θ = 0], not the mean-square
+    conclusion (2.8); his [E X₁² < ∞] is not assumed, and his (2.7),
+    given [x₁, ..., xₙ], is taken given a filtration to which [Xₙ] and
+    [Tₙ] are adapted.
+
     Re-proved from FormalML QLearn/Dvoretzky ([IsFiniteExpectation_mult_sign],
     [DS_Dvor_ash_6_2_1], [Dvoretzky_DS]; lines 1616-1904 read;
     Koundinya Vajjha, Avraham Shinnar, Barry Trager, Vasily Pestun,

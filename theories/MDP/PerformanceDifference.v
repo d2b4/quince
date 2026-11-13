@@ -22,7 +22,11 @@
     Original, following Kakade and Langford (2002), lemma 6.1, and
     Agarwal, Jiang, Kakade and Sun, *Reinforcement Learning: Theory and
     Algorithms*, chapters 1 and 2 (the performance difference and
-    simulation lemmas); nothing copied. The reward here depends on the
+    simulation lemmas); nothing copied. Lemma 6.1 is stated for
+    stochastic policies and a start distribution [μ], with values
+    normalised by [1 - γ]; here both rules are deterministic decision
+    rules and the start is one state [s], the case of a point mass [μ],
+    with values not normalised. The reward here depends on the
     next state, so the backups differ in their reward term as well, and
     the bound has [ρ / (1 - γ)] where the reward on state-action pairs
     gives [γ ρ / (1 - γ)].

@@ -13,9 +13,12 @@
     [Vₖ → 0] almost surely.
 
     Original; Tsitsiklis and Van Roy, "An analysis of temporal-difference
-    learning with function approximation" (1997), for the statement, here
-    with i.i.d. samples from the stationary distribution in place of the
-    Markov chain, and Robbins and Siegmund (1971) for the method. The
+    learning with function approximation" (1997), for the statement of
+    theorem 1, part 2 (printed p. 679), here at λ = 0, on a finite state
+    space with rewards depending on the state, with i.i.d. samples from
+    the stationary distribution in place of the Markov chain, and with a
+    TD fixed point [θs] assumed to exist; and Robbins and Siegmund (1971)
+    for the method. The
     step-size bound [αₖ K₁ ≤ (1 - γ) c] keeps the drift term non-negative,
     since this Robbins-Siegmund lemma has no factor [1 + aₖ].
 

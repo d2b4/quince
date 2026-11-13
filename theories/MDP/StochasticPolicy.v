@@ -15,10 +15,12 @@
     Example: a list of one action with weight 1 makes the policy's
     expectation the value at that action.
 
-    Original, following Sutton, McAllester, Singh and Mansour (2000),
-    section 1, and Agarwal, Jiang, Kakade and Sun, *Reinforcement
-    Learning: Theory and Algorithms*, chapter 1, for stochastic policies;
-    nothing copied.
+    Original, following Sutton, McAllester, Singh and Mansour, "Policy
+    gradient methods for reinforcement learning with function
+    approximation", NeurIPS 12 (2000), section 1 (p. 1058), and Agarwal,
+    Jiang, Kakade and Sun, *Reinforcement Learning: Theory and
+    Algorithms*, draft of January 31, 2022, chapter 1, for stochastic
+    policies; nothing copied.
 
     Contents:
     1. Mass functions from weights on a list

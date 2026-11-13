@@ -5,10 +5,10 @@
     [a v]) and with the triangle inequalities for a sum and a difference; it is measurable when its entries are. The map [y ↦ 1/max(y, 1)] is
     continuous ([Analysis/Pi]'s [inv_dist_le]).
 
-    Re-proved from FormalML ([Rvector_max_abs] of utils/RealVectorHilbert
-    as used by QLearn/Tsitsiklis; the module names no author; IBM's
+    Re-proved from FormalML ([Rvector_max_abs] of
+    ProbTheory/RealVectorHilbert, line 60, as used by QLearn/Tsitsiklis; the module names no author; IBM's
     FormalML project).
-    Changes: coordinates [Fin n] in place of vectors of length [n + 1],
+    Changes: coordinates [Fin n] in place of [vector R n],
     the maximum by recursion on [n].
 
     Contents:

@@ -576,3 +576,40 @@ maintain status columns. Pitfalls met while proving are in
   theorem, with its page, and record the verdicts in
   `docs/sources/citation-sweep/14-optimisation.md`, or cite a work that can be
   read.
+- 2026-11-12: the citation sweep of section 15 (batch 157) marked 15
+  files source unread, their books closed and not in the library:
+  Benveniste, Métivier and Priouret, *Adaptive Algorithms and Stochastic
+  Approximations* (Springer, 1990), the theorem 17, p. 239, that
+  Tsitsiklis and Van Roy (1997) cite, for `MDP/ChainPoissonBounds`,
+  `ChainPoisson`, `ChainPoissonFinite`, `LinearTDPoisson`,
+  `LinearTDChainStep`, `LinearTDChainBound`, `LinearTDChainSets` and
+  `LinearTDChainShift`; Williams, *Probability with Martingales* (1991),
+  sections 9.5 and 9.7, for `MDP/LinearTDNoise`, `LinearTDChainNoise`,
+  `ChainCondExp` and `Measure/CondExpPosL2`; Ash, *Probability and Measure
+  Theory*, Theorem 6.2.1, for `Probability/SquareMartingale`; Knopp,
+  *Theory and Application of Infinite Series*, section 43, for
+  `Analysis/AbelSummation`; Folland, *Real Analysis*, Propositions 1.4
+  and 2.4, for `Measure/SequenceSigma`. `MDP/LinearTDConverge` also cites
+  Robbins and Siegmund (1971) for its method (the line above). Read them
+  and record the verdicts in `docs/sources/citation-sweep/15-mdp.md`, or
+  cite a work that can be read: Durrett, *Probability: Theory and
+  Examples*, 5th edition, the author's free PDF, covers the martingale
+  material.
+- 2026-11-12: Jaakkola, Jordan and Singh, Neural Computation 6(6),
+  1185-1201, 1994: the sweep of section 15 (batch 157) read the authors'
+  PostScript copy (18 pages, no journal pagination) and cites its pages
+  as "p. N of the authors' copy"; the journal PDF is not open and MIT
+  DSpace's AI Memo 1441 answered HTTP 429. The journal pages that batches
+  99 and 100 wrote (pp. 1190, 1194, 1198-1199) were not checked against
+  the journal. Read the journal version and make the two agree.
+- 2026-11-12: Agarwal, Jiang, Kakade and Sun, *Reinforcement Learning:
+  Theory and Algorithms*: the book's site now serves a newer draft that
+  adds Brantley as an author, beside the draft of January 31, 2022.
+  `MDP/StochasticPolicy` and `PolicyGradient` now cite the 2022 draft;
+  other section 15 headers (`MDP/BellmanResidual`, `PerformanceDifference`,
+  `SampleComplexity` and others) cite the book with four authors and no
+  version. Pin one draft in each.
+- 2026-11-12: tool: no PostScript renderer on the machine (`gs` and
+  `ps2pdf` absent); a work served only as PostScript had to be converted
+  with a ghostscript unpacked into a scratch directory. Add ghostscript
+  to the machine's setup notes, or record the workaround.

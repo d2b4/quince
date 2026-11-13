@@ -17,6 +17,12 @@
     from [β ≤ α], not a separate hypothesis; [α ≤ 1] from [N] on almost
     surely in both forms; [0 ≤ A, B] in place of [0 < A, B]; coordinates
     [Fin n]; the drift any sequence measurable over the next step.
+    Against Theorem 3 of the paper (Tsitsiklis, Machine Learning 16,
+    1994, p. 189): no outdated components, [τʲᵢ(t) = t]; the
+    unit weights, the maximum norm; the conditional second moments
+    below [A + B ‖xₜ‖²], a stronger hypothesis than Assumption 2(e)'s
+    [A + B maxⱼ max_{τ ≤ t} |xⱼ(τ)|²] (p. 188); the noise square
+    integrable.
 
     Contents:
     1. The form with fixed point 0

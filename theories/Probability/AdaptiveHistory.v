@@ -11,8 +11,11 @@
     Original; nothing copied. The algorithms of Azar, Munos and Kappen
     (2013), "Minimax PAC bounds on the sample complexity of
     reinforcement learning with a generative model", authors'
-    manuscript hal-00831875v1, footnote 8 (p. 23), which may choose the
-    next state-action pair to sample from the samples so far.
+    manuscript hal-00831875v1: footnote 6 (p. 7), by which an algorithm
+    can generate samples arbitrarily, not the same number at every
+    pair, and footnote 8 (p. 23), by which the count [T_z] of each pair
+    is random. Here the algorithm names the next state-action pair from
+    the samples so far.
 
     Contents:
     1. Algorithms and the law of their records

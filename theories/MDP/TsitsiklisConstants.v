@@ -1,4 +1,5 @@
-(** The constants of Tsitsiklis's theorem 1. For [0 ≤ β < 1] and
+(** The constants of Tsitsiklis's theorem 1 (Machine Learning 16,
+    1994, p. 191: (11) and the constant [K]). For [0 ≤ β < 1] and
     [D ≥ 0], the constants [γ = (1 + β)/2], [ε = (1 - β)/2] and
     [G₀ = (D + 1)/ε + 1] give [β y + D ≤ γ max (y, G₀)] for [y ≥ 0] and
     [γ (1 + ε) ≤ 1]; so for the running maximum [M] and the scale [G] of

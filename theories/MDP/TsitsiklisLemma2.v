@@ -22,6 +22,10 @@
     [ε] at each point, rather than a function [T] of the point chosen
     by [exists_almost], which needs choice over the sample space; over
     any measure.
+    Against Lemma 2 of the paper (Tsitsiklis, Machine Learning 16, 1994,
+    p. 192): the step of its proof by lemma 1, that the run from [0]
+    tends to [0], is a hypothesis here; the noise any sequence, the
+    paper's [w̃ᵢ(t) = wᵢ(t)/G(t)] an instance.
 
     Contents:
     1. The restart split

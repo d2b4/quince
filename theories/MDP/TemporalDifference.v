@@ -8,10 +8,11 @@
     Q-functions; the long-term value of [σ] is one, by
     [MDP/BellmanPolicy].
 
-    Original, following Agarwal, Jiang, Kakade and Sun, *Reinforcement
-    Learning: Theory and Algorithms*, where TD(0) is a corollary of the
-    stochastic approximation theorem of Jaakkola, Jordan and Singh, as
-    Q-learning is; nothing copied. As in [MDP/QLearnIterates], a next
+    Original, following Jaakkola, Jordan and Singh, Neural Computation
+    6(6), 1994, the section on TD(λ) (p. 8 of the authors' copy), where
+    TD(λ) converges to the same predictions as Q-learning with one
+    action at each state; here TD(0) is that Q-learning; nothing
+    copied. As in [MDP/QLearnIterates], a next
     state is sampled at every state at every step, and a state not
     updated has step size 0.
 

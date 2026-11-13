@@ -11,7 +11,8 @@
     [δ_{t+1} ≤ δ_t - c π_t(a⋆)² δ_t²]; and a sequence in [[0, 1]] with
     [δ_{s+1} ≤ δ_s - a δ_s²] and [2a ≤ 1] has [δ_T (1 + a T) ≤ 1], by
     [1 - (b - a b²)(p + a) = (1 - b p)(1 - a b) + (a b)²] for
-    [p = 1 + a T]. Hence the pseudo-rate, Mei et al.'s lemma 4: if
+    [p = 1 + a T]. Hence the pseudo-rate, the first bound of Mei et
+    al.'s lemma 4 for any step, with [m] for their [c_t]: if
     [π_s(a⋆) ≥ m] for [s < T], then [δ_T (1 + c m² T) ≤ 1].
     [BanditRanked] supplies [m = 1/K]. Examples: on a one-arm support
     the update leaves the scores unchanged and the gap is 0; [c = 8/25]
@@ -19,8 +20,9 @@
 
     Original, following Mei, Xiao, Szepesvári and Schuurmans, "On the
     global convergence rates of softmax policy gradient methods",
-    arXiv 2005.06392v3, section 3.2.1, update 1 and lemmas 3 and 4, for
-    the statements; nothing copied.
+    arXiv 2005.06392v3, section 3.2.1, update 1, lemma 3 and the first
+    bound of lemma 4 (page 4), for the statements; lemma 4's second
+    bound is BanditRegret's, for [m = 1/K] only; nothing copied.
 
     Contents:
     1. A rate for a quadratic recurrence
@@ -157,8 +159,8 @@ Section Update.
 
   Context (θ1 : B -> R).
 
-  (** Mei et al.'s lemma 4: a lower bound [m] on [π_s(a⋆)] before [T]
-      gives [δ_T ≤ 1 / (1 + c m² T)]. *)
+  (** The first bound of Mei et al.'s lemma 4: a lower bound [m] on
+      [π_s(a⋆)] before [T] gives [δ_T ≤ 1 / (1 + c m² T)]. *)
   Theorem bandit_pseudo_rate (m : R) (hm0 : 0 ≤ m) (hm1 : m ≤ 1) (T : nat)
     (hm : forall s, (s < T)%nat -> m ≤ bandit_pi l (bandit_iter θ1 s) astar)
     : bandit_gap (bandit_iter θ1 T) * (1 + ascent_coef * (m * m) * INR T) ≤ 1.

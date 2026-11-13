@@ -11,10 +11,16 @@
 
     Original, following J. N. Tsitsiklis and B. Van Roy, *An analysis of
     temporal-difference learning with function approximation* (IEEE
-    Transactions on Automatic Control, 1997), theorem 1, and A.
-    Benveniste, M. Métivier and P. Priouret, *Adaptive Algorithms and
-    Stochastic Approximations*, part II, chapter 2; nothing copied. The
-    step-size bounds [4 KH αₖ ≤ 1] and [βₖ ≤ αₖ (1 - γ) c] keep [Uₖ]
+    Transactions on Automatic Control 42(5), 1997), theorem 1, part 2
+    (printed p. 679), at λ = 0: here on a finite state space with
+    rewards depending on the state, under Doeblin's condition and a
+    stationary [d] in place of irreducibility and aperiodicity, for
+    features with [c ‖u‖² ≤ ‖Φu‖²_d], [0 < c], steps at most 1, and a
+    TD fixed point [θs] assumed to exist. Parts 1, 3 and 4 of theorem 1,
+    and λ > 0, are not proved here. Also following A. Benveniste, M.
+    Métivier and P. Priouret, *Adaptive Algorithms and Stochastic
+    Approximations*, part II, chapter 2; nothing copied. The step-size
+    bounds [4 KH αₖ ≤ 1] and [βₖ ≤ αₖ (1 - γ) c] keep [Uₖ]
     and the drift non-negative, since this Robbins-Siegmund lemma has no
     factor [1 + aₖ].
 

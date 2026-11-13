@@ -13,14 +13,18 @@
     pairs where the models differ, at the rate those draws were
     expected under [P].
 
-    Original; nothing copied. Lemma 16 of Azar, Munos and Kappen
-    (2013), "Minimax PAC bounds on the sample complexity of
-    reinforcement learning with a generative model", authors'
-    manuscript hal-00831875v1, pp. 21-23, for an algorithm that chooses
-    the pair it samples from the samples so far (the paper's footnote 8,
-    p. 23), with the expected number of draws from the pair in place of
-    a fixed count; the paper bounds the likelihood ratio on a Chernoff
-    event, where this file uses Jensen's inequality on the affinity.
+    Original; nothing copied. The two-point step of lemma 16 of Azar,
+    Munos and Kappen (2013), "Minimax PAC bounds on the sample
+    complexity of reinforcement learning with a generative model",
+    authors' manuscript hal-00831875v1, pp. 21-23, for an algorithm that
+    chooses the pair it samples from the samples so far (the paper's
+    footnotes 6, p. 7, and 8, p. 23, make the counts random; the
+    adaptive choice is this file's), with the expected number of draws
+    from the pair in place of a fixed count; the paper bounds the
+    likelihood ratio on a Chernoff event, where this file uses Jensen's
+    inequality on the affinity. The two models are of the pairs'
+    success probabilities; MDP/HardChainAdaptive puts in the chains'
+    optimal Q-values.
 
     Contents:
     1. The affinity of two models' records

@@ -17,6 +17,11 @@
     adapted bound, per coordinate, bounded almost surely, upstream's an
     instance ([MDP/TsitsiklisMomentBound]); the iterates' bound merely
     existing at each point.
+    Against Theorem 3 of the paper (Tsitsiklis, Machine Learning 16,
+    1994, p. 189; Assumption 5): no outdated components,
+    [τʲᵢ(t) = t]; the unit weights, the maximum norm, for the vector
+    [v]; [ρ > 0]; the iterates bounded as a hypothesis, which the paper
+    derives from its Theorem 1 (p. 195); the noise square integrable.
 
     Contents:
     1. The restarted runs of the noise

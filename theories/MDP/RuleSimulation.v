@@ -19,9 +19,10 @@
     manuscript hal-00831875v1: lemma 10 (p. 15, rendered), there
     [Q̂^{π_k} - Q^{π_k} ≤ γ(I - γP̂^{π_k})^{-1}(P - P̂)V* + γβ‖(P - P̂)(V* -
     V^{π_k})‖]. Differences: an identity and a two-sided bound in place
-    of the upper bound; the deviation is [u]'s less [t]'s, the sign the
-    first line of the paper's proof gives, which its statement writes
-    [P - P̂]; the resolvent is the discounted sum of
+    of the upper bound; the deviation is [u]'s less [t]'s, the sign that
+    the difference of resolvents in the first line of the paper's proof
+    gives, where the paper writes [P - P̂] in that line and in the
+    statement; the resolvent is the discounted sum of
     [MDP/BellmanResidual], and the rewards, which here depend on the
     next state, enter through the pair deviation.
 

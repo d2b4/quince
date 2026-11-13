@@ -19,6 +19,12 @@
     uniformly by [prod_pow_near_one] rather than through their limits;
     [ε] chosen as a minimum of three bounds, with the margin of
     [Analysis/AveragingLimit].
+    Against Lemma 3 of the paper (Jaakkola, Jordan and Singh, Neural
+    Computation 6(6), 1994; p. 15 of the authors' copy), whose proof
+    clips as here: [βₜ ≤ αₜ ≤ 1] at every point almost surely in place
+    of [E{βₙ(x) | Pₙ} ≤ E{αₙ(x) | Pₙ}]; the lemma's square-summability,
+    divergent [Σ βₙ] and conditional independence of [αₙ] and [βₙ] not
+    used.
 
     Contents:
     1. Eventual bounds

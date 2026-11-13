@@ -15,6 +15,11 @@
     Changes: coordinates [Fin n]; the drift and the noise given apart;
     [(1 + y)² ≤ 2 + 2y²] in place of [3 + 3y²]; [Σ βₜ²] bounded as a
     second form beside upstream's uniform tails.
+    Against Theorem 1 of the paper (Jaakkola, Jordan and Singh, Neural
+    Computation 6(6), 1994; pp. 6 and 15 of the authors' copy), as in
+    [MDP/JaakkolaBounded]: [βₜ ≤ αₜ ≤ 1] at every point almost surely in
+    place of [E{βₙ | Pₙ} ≤ E{αₙ | Pₙ}]; [Σ βₜ²] below a constant; the
+    maximum norm; the noise square integrable.
 
     Contents:
     1. The moment bound

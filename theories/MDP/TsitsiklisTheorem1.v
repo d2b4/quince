@@ -21,6 +21,11 @@
     maximum rather than the maximum of the squares, which are equal;
     the bound found at each point, [merely] existing, rather than one
     random variable chosen over the sample space.
+    Against Theorem 1 of the paper (Tsitsiklis, Machine Learning 16,
+    1994, p. 189; Assumptions 1, 2, 3 and 6, pp. 188-189): no outdated
+    components, [τʲᵢ(t) = t], so Assumption 1 is not used; the unit
+    weights, the maximum norm, for the vector [v] of Assumption 6; the
+    noise square integrable, which Assumption 2 does not ask.
 
     Contents:
     1. A nondecreasing sequence that does not diverge is bounded

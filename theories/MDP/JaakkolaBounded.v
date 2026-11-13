@@ -29,6 +29,13 @@
     probability at least [1 - ε] and their limit; [Σ βₜ²] bounded as a
     second form beside upstream's uniform tails; upstream's divergent
     [Σ βₜ] and convergent [Σ αₜ²] not needed.
+    Against Theorem 1 of the paper (Jaakkola, Jordan and Singh, Neural
+    Computation 6(6), 1994; pp. 6 and 15 of the authors' copy), whose
+    proof treats bounded iterates first (p. 16): [βₜ ≤ αₜ ≤ 1] at every
+    point almost surely in place of [E{βₙ | Pₙ} ≤ E{αₙ | Pₙ}]; [Σ βₜ²]
+    below a constant, or its tails from a given [N], in place of
+    [Σ βₙ² < ∞] w.p.1; the maximum norm, weights in
+    [MDP/JaakkolaWeighted]; the noise square integrable.
 
     Contents:
     1. The noise run and lemma 3's recursion

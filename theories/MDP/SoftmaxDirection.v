@@ -14,7 +14,9 @@
 
     Original, following Mei, Xiao, Szepesvári and Schuurmans, "On the
     global convergence rates of softmax policy gradient methods", arXiv
-    2005.06392v3, lemma 7 (page 6); nothing copied.
+    2005.06392v3, page 6: the bound [Q(s, a) ∈ [0, 1/(1 - γ)]] stated
+    before their lemma 7, and a per-state step toward the ascent half of
+    lemma 7, which SoftmaxSmooth proves; nothing copied.
 
     Contents:
     1. The value and the Q-values bounded

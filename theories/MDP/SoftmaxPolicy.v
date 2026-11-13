@@ -13,9 +13,14 @@
     [Σ γⁿ E_{Pⁿ(s)} 1{x = s'} π(a' | s') A(s', a')]. Example: on a
     one-action support the softmax weight is 1.
 
-    Original, following Agarwal, Kakade, Lee and Mahajan (2021),
-    lemma C.1, and Mei et al. (2020), lemma 1, for the softmax policy
-    gradient; nothing copied.
+    Original, following Agarwal, Kakade, Lee and Mahajan, "On the theory
+    of policy gradient methods: optimality, approximation, and
+    distribution shift", arXiv 1908.00261v5, lemma C.1 (page 59), and
+    Mei, Xiao, Szepesvári and Schuurmans, "On the global convergence
+    rates of softmax policy gradient methods", arXiv 2005.06392v3,
+    lemma 1 (page 3), for the softmax policy gradient, here along a
+    direction [d] and from a start state rather than in one score and
+    from start weights; nothing copied.
 
     Contents:
     1. Softmax weights

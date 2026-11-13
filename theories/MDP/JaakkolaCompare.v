@@ -7,6 +7,9 @@
     each coordinate. When each [Σₜ αₜ,ᵢ] diverges, [fₘ,ᵢ] tends to
     [γ c], so for any [c' > γ c] the run's tail from some point on lies
     below [c'].
+    This is the bound [|Xₙ₊₁(x)| ≤ (1 - αₙ(x)) |Xₙ(x)| + γ βₙ(x) C₁] and
+    its limit in the proof of the lemma (Neural Computation 6(6), 1994;
+    p. 15 of the authors' copy).
 
     Re-proved from FormalML (QLearn/jaakkola_vector,
     [lemma3_helper_vector_forall], [vecrvclip_le],

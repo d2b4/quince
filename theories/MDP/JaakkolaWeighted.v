@@ -20,6 +20,13 @@
     finiteness of the expectations of the rescaled drift and its
     conditional expectation not needed; [Σ αₜ² < ∞] given as tails, as
     in [MDP/JaakkolaEventually].
+    Against Theorem 1 of the paper (Jaakkola, Jordan and Singh, Neural
+    Computation 6(6), 1994; pp. 6 and 15 of the authors' copy), stated
+    in a weighted maximum norm: [βₜ ≤ αₜ] at every point almost surely
+    in place of [E{βₙ | Pₙ} ≤ E{αₙ | Pₙ}]; the step sizes at most 1 and
+    the tails of the sums of squares bounded from a given [N], or the
+    sums converging uniformly, in place of [Σ αₙ², Σ βₙ² < ∞] w.p.1;
+    the noise square integrable.
 
     Contents:
     1. The weighted maximum norm

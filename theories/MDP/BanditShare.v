@@ -11,9 +11,10 @@
 
     Original, following Mei, Xiao, Szepesvári and Schuurmans, "On the
     global convergence rates of softmax policy gradient methods", arXiv
-    2005.06392v3, lemma 5 and theorem 2 (page 4) and the remark on
-    non-unique optimal actions (page 5); theirs [5/(c² t)] at
-    [η = 2/5] for a unique optimal arm; nothing copied.
+    2005.06392v3, lemma 5 (page 4, proved on pages 15 to 18, theirs
+    for [η = 2/5] and a unique optimal arm) and the remark on
+    non-unique optimal actions (page 5); the rate of their theorem 2 is
+    BanditLower's; nothing copied.
 
     Contents:
     1. The optimal share

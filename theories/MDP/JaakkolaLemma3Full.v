@@ -13,6 +13,12 @@
     place of a local [pose] and two proofs of the same identity;
     coordinates [Fin n]; the clipped run's measurability by
     [MDP/JaakkolaClip]'s [measurable_clip].
+    Against Lemma 3 of the paper (Jaakkola, Jordan and Singh, Neural
+    Computation 6(6), 1994; p. 15 of the authors' copy): [βₜ ≤ αₜ ≤ 1]
+    at every point almost surely in place of
+    [E{βₙ(x) | Pₙ} ≤ E{αₙ(x) | Pₙ}]; the lemma's square-summability,
+    divergent [Σ βₙ] and conditional independence of [αₙ] and [βₙ] not
+    used.
 
     Contents:
     1. The update and the clipped run

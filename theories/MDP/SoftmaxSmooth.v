@@ -27,10 +27,12 @@
 
     Original, following Mei, Xiao, Szepesvári and Schuurmans, "On the
     global convergence rates of softmax policy gradient methods", arXiv
-    2005.06392v3, lemma 7 (page 6), for the statement, and Agarwal,
-    Kakade, Lee and Mahajan (2021) for the smoothness of the softmax
-    value; the proof differs (theirs bounds the second derivative along
-    a line through the inverse of [I - γ P]); nothing copied.
+    2005.06392v3, lemma 7 (page 6, proved on pages 22 to 27), for the
+    statement, and Agarwal, Kakade, Lee and Mahajan, arXiv
+    1908.00261v5, lemma D.4 (page 75) at [λ = 0], for the smoothness of
+    the softmax value; the proof differs (theirs bounds the second
+    derivative along a line through the inverse of [I - γ P]); nothing
+    copied.
 
     Contents:
     1. The ascent inequality

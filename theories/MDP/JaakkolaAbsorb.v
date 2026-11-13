@@ -8,7 +8,9 @@
     [‖dₜ‖ + e ≤ (C + 1)/C ‖dₜ‖]. So when that recursion tends to 0, [dₜ]
     is eventually at most [C e]. If this holds from every start where a
     noise run [rₜ] has fallen below [e], and [rₜ] tends to 0, then [dₜ]
-    tends to 0.
+    tends to 0. This is the step of the paper's proof of Theorem 1 with
+    [γ (C + 1)/C < 1] (Neural Computation 6(6), 1994; p. 16 of the
+    authors' copy).
 
     Re-proved from FormalML (QLearn/jaakkola_vector, the margin [C] with
     [γ (C + 1)/C < 1], the bound [‖|δ| + ε‖ ≤ (C + 1)/C ‖δ‖] and the

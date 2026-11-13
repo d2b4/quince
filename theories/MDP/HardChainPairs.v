@@ -1,7 +1,8 @@
-(** Lemma 17 of Azar, Munos and Kappen for draws counted in advance.
-    The class of MDP/HardChain with each pair [z = (s, a)] at [p₀] or
-    at [p₀ + α] (the parameters of MDP/HardChainParams) is indexed by the
-    models [m : S * A -> Bool]. An algorithm draws [t z] transitions from
+(** The probability bound in the proof of lemma 17 of Azar, Munos and
+    Kappen, for draws counted in advance. The class of MDP/HardChain
+    with each pair [z = (s, a)] at [p₀] or at [p₀ + α] (the parameters
+    of MDP/HardChainParams) is indexed by the models
+    [m : S * A -> Bool]. An algorithm draws [t z] transitions from
     each pair's rewarding state, the counts fixed in advance, and
     returns an estimate [f w z] of every pair's optimal Q-value from the
     whole history [w]. If under every model it is within [ε] of
@@ -16,6 +17,10 @@
     its proof (pp. 23-24), for counts fixed in advance; the paper's
     algorithm may choose its counts as it samples (its footnote 8), and
     its two models are here the [2^|S × A|] models choosing per pair.
+    The lemma's statement, a bound on the total count [T] below which
+    some model is missed with probability more than [δ'], is not proved
+    here; MDP/HardChainBound draws the count from this bound, with
+    theorem 3.
 
     Contents:
     1. Lemma 17 for counts fixed in advance

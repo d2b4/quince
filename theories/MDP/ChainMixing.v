@@ -15,10 +15,16 @@
     function.
 
     Original, following D. A. Levin, Y. Peres and E. L. Wilmer, *Markov
-    Chains and Mixing Times*, theorem 4.9, and S. Meyn and R. L.
-    Tweedie, *Markov Chains and Stochastic Stability*, chapter 16, for
+    Chains and Mixing Times*, second edition, theorem 4.9 (p. 52), and
+    S. Meyn and R. L. Tweedie, *Markov Chains and Stochastic Stability*
+    (1993), chapter 16, theorem 16.0.2 (v) with (16.11) (p. 389), for
     uniform ergodicity under Doeblin's condition; nothing copied.
     Bounds on functions stand in for the total-variation distance.
+    Theorem 4.9 assumes the chain irreducible and aperiodic; its proof
+    derives from that, by proposition 1.7, the bound
+    [Pʳ(x, y) ≥ δ π(y)], Doeblin's condition with [ν = π], which is the
+    hypothesis here. Doeblin's condition here is Meyn and Tweedie's
+    (v), the whole space [ν_m]-small, not their (iv).
 
     Contents:
     1. The action of n steps

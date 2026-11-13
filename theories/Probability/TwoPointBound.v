@@ -13,13 +13,16 @@
     misses by more than [ε] with probability at least [exp (-4th) / 4]
     under one of the two laws.
 
-    Original; nothing copied. This is lemma 16 of Azar, Munos and Kappen
-    (2013), "Minimax PAC bounds on the sample complexity of reinforcement
-    learning with a generative model", authors' manuscript
-    hal-00831875v1, pp. 21-23, for one state-action pair, with the
-    pair's draws as the history; the paper bounds the likelihood ratio
-    on a Chernoff event (its lemma 15), where this file uses the
-    Hellinger affinity, which multiplies over the draws.
+    Original; nothing copied. This is the two-point step of lemma 16 of
+    Azar, Munos and Kappen (2013), "Minimax PAC bounds on the sample
+    complexity of reinforcement learning with a generative model",
+    authors' manuscript hal-00831875v1, pp. 21-23, for one state-action
+    pair, with the pair's draws as the history; the paper bounds the
+    likelihood ratio on a Chernoff event (its lemma 15), where this file
+    uses the Hellinger affinity, which multiplies over the draws. The
+    targets [c₀] and [c₁] stand for the two chains' optimal Q-values,
+    which MDP/HardChainRate puts in, and the constants are this file's:
+    [exp (-4th) / 4] for the paper's [θ / c'₂].
 
     Contents:
     1. A weighted mean bounds a square root

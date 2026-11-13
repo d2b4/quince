@@ -1,4 +1,6 @@
-(** The deterministic core of Tsitsiklis's theorem 3. Over a finite
+(** The deterministic core of Tsitsiklis's theorem 3: the induction on
+    the bounds [Dₖ] in its proof, with lemma 8 (Machine Learning 16,
+    1994, pp. 195-196). Over a finite
     index set, let [x_{t+1}(i) = (1 - αₜ(i)) xₜ(i) + βₜ(i) (Fₜ(i) + wₜ(i))]
     with [|Fₜ(i)| ≤ ρ ‖xₜ‖], [0 < ρ < 1], [0 ≤ β ≤ α ≤ 1], [Σ αₜ(i)]
     divergent, and the runs of the noise from 0 tending to 0. If every

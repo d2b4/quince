@@ -1,5 +1,6 @@
-(** The scale of Tsitsiklis's theorem 1. For a sequence [m] (the norms
-    of the iterates), its running maximum [M] and a scale [G] starting
+(** The scale of Tsitsiklis's theorem 1 (Machine Learning 16, 1994,
+    p. 191, (12) to (14)). For a sequence [m] (the norms of the
+    iterates), its running maximum [M] and a scale [G] starting
     at [max (M₀, G₀)] and moving up to [M_{t+1}] only when [M_{t+1}]
     passes [(1 + ε) Gₜ]: so [M ≤ (1 + ε) G], [G] is nondecreasing and at
     least [G₀], it stays fixed while [M_{t+1} ≤ (1 + ε) Gₜ], and when it
