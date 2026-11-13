@@ -99,15 +99,3 @@ reading lists of sections 22–32, with proof ideas, are under
 ## Known defects, in the order the process takes them
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
-
-S6-36, found by the review of section 6 (2026-11-13): the backlog line
-of 2026-11-05 on section 22's Bayesian inference (c), Doob's theorem,
-asks for two rows, "an infinite product of probability measures and the
-Lévy upward theorem (`E(g | F_n) → E(g | F_∞)`)", as section 6 or 13
-rows; no map file holds either, so (c) and (d) wait on rows that do not
-exist. Adding them gains a gap the selection rules can take. Built on:
-section 22's Bayesian inference (c) and (d). Fix, one batch: add the two
-absent rows to section 6 after Martingales, with their sources (Durrett,
-*Probability: Theory and Examples*, 5th edition, is named in the backlog
-for this material), point Bayesian inference (c) at them, and drop the
-backlog line.

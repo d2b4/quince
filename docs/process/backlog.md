@@ -302,12 +302,6 @@ maintain status columns. Pitfalls met while proving are in
   does once, and drop the hypothesis. `MLENormal` and `ScoreNormal`
   also cite Balakrishnan's 36-705 Lecture 19 through hint 22 without
   re-reading it; read the notes and cite the page.
-- 2026-11-05: section 22's Bayesian inference (c), Doob's theorem, is
-  blocked: it needs an infinite product of probability measures and the
-  Lévy upward theorem (`E(g | F_n) → E(g | F_∞)`), and no map row holds
-  either. `Measure/SequenceSigma` gives only the σ-algebra on sequences,
-  and `MartingaleConvergence` gives a limit without identifying it. Add
-  the two as section 6 or 13 rows before (c) can start; (d) waits on (c).
 - 2026-11-06: `integral_reflect` keeps its two sides at strictly ordered
   universe levels, so an odd function's integral over Lebesgue measure
   cannot be shown `0` by reflection (`v = - v` will not typecheck at one
@@ -674,3 +668,8 @@ maintain status columns. Pitfalls met while proving are in
   (`www.cse.chalmers.se/~nad/publications/`) did not answer. Read the two
   sections (the paper is also a chapter of Danielsson's PhD thesis) and
   record the verdicts in `docs/sources/citation-sweep/18-complexity.md`.
+- 2026-11-13: section 6's Martingales (b2b) cites Durrett's Theorem
+  4.2.11 (5th edition, version of January 11, 2019) at p. 222; its
+  statement is on p. 221 (PDF page 229, rendered), and only the proof
+  is on p. 222. Correct the page in the row and in any ledger row or
+  header that copies it.
