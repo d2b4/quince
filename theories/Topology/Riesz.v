@@ -37,7 +37,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders OrderedRing
- OrderedSquares HPropLattice Subsets Projective.
+ HPropLattice Subsets Projective.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs.
 From Quince.Algebra Require Import Module ModuleHom.
 From Quince.Numbers Require Import Linarith.

@@ -100,19 +100,3 @@ reading lists of sections 22–32, with proof ideas, are under
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-S23-6, found by the review of section 23 (2026-11-13): 30 Quince imports
-in 22 of the section's files that the file compiles without, each removed
-alone from a scratch copy compiled against the built tree:
-`ProductNorm`: Abs; `ImplicitFunctionRn`: Abs Sqrt; `FundamentalLemma`:
-AbsTriangle; `C1Interval`, `IntervalSup`, `ActionDerivative`, `Plateau`,
-`MultiplierPlane`, `LagrangeMultiplier`, `Neumann`, `OperatorInverse`,
-`InverseDeriv`, `DependenceRemainder`, `LinearizeAlong`: Dist each;
-`WeakLimit`, `ConvexWeakLSC`: Abs each; `Riesz`: OrderedSquares;
-`PicardMap`: Derivatives; `PicardLindelof`, `PicardDependence`: FinSets
-each; `VariationalEquation`: FinSets Abs Dist; `DifferentiableDependence`:
-FinSets Abs AbsTriangle Dist Primitive. Only imports whose names the file
-never mentions were tried; modules of notations or instances were not.
-Gains: the standard of `imports-and-layers.md`. What builds on it:
-nothing. Fix, one batch: remove them together, compile each file, and add
-back any one a file then needs; the full build shows whether a file further
-up relied on a removed load.

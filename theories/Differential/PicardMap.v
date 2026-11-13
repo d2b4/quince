@@ -34,7 +34,7 @@ From Quince.Numbers Require Import Linarith.
 From Quince.Combinatorics Require Import ListSum FiniteSumRing.
 From Quince.Algebra Require Import Module FreeModule.
 From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm InnerProduct.
-From Quince.Analysis Require Import FunctionLimits Continuity Derivatives Integral ExtremeValue
+From Quince.Analysis Require Import FunctionLimits Continuity Integral ExtremeValue
   ParamContinuity Primitive.
 From Quince.Topology Require Import Space Metric RealMetric CompactInterval CompactSubspace
   ContinuousMap InnerNorm Hilbert.

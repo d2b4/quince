@@ -24,7 +24,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Derived Inequalities Abs.
+From Quince.Reals Require Import Axioms Derived Inequalities.
 From Quince.Hierarchy Require Import Fin.
 From Quince.Algebra Require Import Module FreeModule.
 From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm.
