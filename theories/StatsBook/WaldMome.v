@@ -1,10 +1,12 @@
 (** Method of moments for Wald-distributed data.
     With E[X] = alpha / gamma and Var(X) = alpha / gamma^3 the
     estimators are gamma = sqrt(m / v) and alpha = sqrt(m^3 / v); the
-    squared forms gamma^2 = m / v and alpha^2 = m^3 / v are proved.
+    squared forms gamma^2 = m / v and alpha^2 = m^3 / v are proved;
+    StatsBook/WaldMomeEst has the square roots over a sample.
     StatProofBook P423 (wald-mome).
 
-    Source: StatProofBook P423 (wald-mome), "Method of moments for Wald-distributed data", Joram Soch, 2023-10-30,
+    Source: StatProofBook P423 (wald-mome), "Method of moments for Wald-distributed data",
+    Thomas J. Faulkenberry, 2023-10-30,
     https://statproofbook.github.io/P/wald-mome.
     Layer: StatsBook.
     License: CC BY-SA 4.0. This file is an adaptation (a formal proof of

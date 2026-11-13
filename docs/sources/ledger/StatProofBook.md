@@ -119,7 +119,8 @@
 | P127 (var-scal) | `theories/StatsBook/VarScal.v` | 14 | adapted (moments as real numbers, no variable; the expansions by linearity in the statement) |
 | P128 (var-sum) | `theories/StatsBook/VarSum.v` | 15 | adapted (moments as real numbers, no variable; the expansions by linearity in the statement) |
 | P292 (var-tot) | `theories/StatsBook/VarTot.v` | 19 | adapted (the algebra of P292's proof, moments as real numbers; the two uses of the law of total expectation hypotheses; no conditional expectation) |
-| P423 (wald-mome) | `theories/StatsBook/WaldMome.v` | 26 | adapted (positivity facts as section lets) |
+| P423 (wald-mome) | `theories/StatsBook/WaldMome.v` | 26 | adapted (positivity facts as section lets; 2026-11-13: header's author corrected to the page's, Thomas J. Faulkenberry) |
+| P423 (wald-mome), with D/mean-samp, D/var-samp | `theories/StatsBook/WaldMomeEst.v` | 58 | reproved (2026-11-13: the page's 58 non-blank lines, no Stdlib proof; the sample `nat -> R` of size `n` with `CorrSampZ`'s `smean`, `svar_unb`; the Wald mean and variance `WaldMome`'s formulas, the distribution not formalised; the converse `wald_mome_solves` added) |
 
 Notes:
 
