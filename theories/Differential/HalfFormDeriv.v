@@ -69,17 +69,6 @@ Section Reading.
     exact ((oW, wy), ((hF, isformpartialson_form_family W oW F sF 1), eF)).
   Qed.
 
-  (** Being a form at a point is a proposition, so an extension may be chosen. *)
-  Local Lemma ishprop_form_at {l : nat} (f : (Fin l -> vec) -> R)
-    : IsHProp (prod (IsMultilinear (R := R) (M := fun _ => vec) f) (IsAlternating f)).
-  Proof.
-    assert (hm : IsHProp (IsMultilinear (R := R) (M := fun _ => vec) f)).
-    { apply hprop_allpath. intros [a b] [a' b'].
-      assert (e1 : a = a') by apply path_ishprop. assert (e2 : b = b') by apply path_ishprop.
-      destruct e1, e2. reflexivity. }
-    unfold IsAlternating. exact _.
-  Qed.
-
   (** * 2. The derivative of a reading *)
 
   (** The value at [y], the one that every extension gives. *)
@@ -143,7 +132,7 @@ Section Reading.
 
     Theorem isformon_half_ext_deriv : IsFormOn A Da.
     Proof.
-      intros y ay. refine (@Trunc_rec (-1) _ _ (ishprop_form_at (Da y)) _ (ha y ay)).
+      intros y ay. refine (Trunc_rec _ (ha y ay)).
       intros [W [F h]].
       rewrite (half_ext_deriv_value y ay W F _ (ishalfextension_smooth_at h)).
       destruct (ishalfextension_smooth_at h) as [[oW wy] [[hF hP] _]].

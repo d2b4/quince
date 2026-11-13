@@ -41,6 +41,13 @@ Class IsAlternating {n : nat} {M N : Type} `{Zero N} (f : (Fin n -> M) -> N)
 
 Arguments alternating_eq {n M N _} f {_} v a b _ _.
 
+(** Into a set, being alternating is a proposition. *)
+Global Instance ishprop_isalternating `{Funext} {n : nat} {M N : Type} `{Zero N}
+  `{!IsHSet N} (f : (Fin n -> M) -> N) : IsHProp (IsAlternating f).
+Proof.
+  unfold IsAlternating. exact _.
+Qed.
+
 Section Alternating.
 
   Context `{Funext} {R : Type} `{IsCommutativeRing R}

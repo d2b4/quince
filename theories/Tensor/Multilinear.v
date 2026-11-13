@@ -41,6 +41,16 @@ Class IsMultilinear {R : Type} {n : nat} {M : Fin n -> Type} `{forall i, Plus (M
   multilinear_scalar : forall (v : forall i, M i) (i : Fin n) (r : R) (x : M i),
       f (update v i (scalar r x)) = scalar r (f (update v i x)) }.
 
+(** Into a set, being multilinear is a proposition. *)
+Global Instance ishprop_ismultilinear `{Funext} {R : Type} {n : nat} {M : Fin n -> Type}
+  `{forall i, Plus (M i)} `{forall i, Scalar R (M i)} {P : Type} `{Plus P, Scalar R P}
+  `{!IsHSet P} (f : (forall i, M i) -> P) : IsHProp (IsMultilinear (R := R) f).
+Proof.
+  apply hprop_allpath. intros [a b] [a' b'].
+  assert (e1 : a = a') by apply path_ishprop. assert (e2 : b = b') by apply path_ishprop.
+  destruct e1, e2. reflexivity.
+Qed.
+
 Section Multilinear.
 
   Context {R : Type} `{IsRing R} {n : nat} {M : Fin n -> Type}

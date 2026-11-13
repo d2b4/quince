@@ -52,7 +52,7 @@ Section Readings.
   Lemma ismanifoldform_of_readings {k : nat} (w : manifold_form psi Vc k)
     (h : forall i, IsFormOn (Vc i) (chart_form Uc phi psi Vc w i)) : IsManifoldForm psi Vc w.
   Proof.
-    intro p. pose proof (ishprop_form_at psi Vc p (w p)) as hp.
+    intro p.
     pose proof (atlas_cover p) as c. strip_truncations. destruct c as [i u].
     set (cv := tangent_space_chart Uc phi psi Vc i p u).
     destruct (h i (phi i p) (chart_maps_to (IsChart := atlas_chart i) p u)) as [mw aw].

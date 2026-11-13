@@ -155,23 +155,11 @@ Section ManifoldExtDeriv.
 
   (** * 3. A smooth form *)
 
-  (** Being a form at a point is a proposition, so a chart may be chosen. *)
-  Lemma ishprop_form_at {k : nat} (p : M) (f : (Fin k -> tangent_space psi Vc p) -> R)
-    : IsHProp (prod (IsMultilinear (R := R) (M := fun _ => tangent_space psi Vc p) f)
-                    (IsAlternating f)).
-  Proof.
-    assert (hm : IsHProp (IsMultilinear (R := R) (M := fun _ => tangent_space psi Vc p) f)).
-    { apply hprop_allpath. intros [a b] [a' b'].
-      assert (e1 : a = a') by apply path_ishprop. assert (e2 : b = b') by apply path_ishprop.
-      destruct e1, e2. reflexivity. }
-    unfold IsAlternating. exact _.
-  Qed.
-
   Theorem ismanifoldform_mform_d {k : nat} (w : manifold_form psi Vc k)
     (hw : IsManifoldForm psi Vc w) (hs : IsSmoothForm Uc phi psi Vc w)
     : IsManifoldForm psi Vc (mform_d w hw hs).
   Proof.
-    intro p. pose proof (ishprop_form_at p (mform_d w hw hs p)) as hp.
+    intro p.
     pose proof (atlas_cover p) as c. strip_truncations. destruct c as [i u].
     set (cv := tangent_space_chart Uc phi psi Vc i p u).
     destruct (isformon_chart_ext_deriv Uc phi psi Vc w hw hs i (phi i p)

@@ -13,9 +13,10 @@ is written and when to add one.
   (2026-11-05).
 - `strip_truncations`, "Failed to progress". The goal is not a truncation: a
   dependent product, as `little_o f g`, needs `intros eps he` first. The
-  goal has no `IsHProp` instance: `IsMultilinear f * IsAlternating f` is a
-  record, so prove the proposition first, as
-  `ManifoldExtDeriv.ishprop_form_at` does. The hypothesis is a `pose`d
+  goal has no `IsHProp` instance: give the class one where it is defined,
+  as `Tensor/Multilinear.ishprop_ismultilinear` and
+  `Tensor/Alternating.ishprop_isalternating` do (since batch 187), or prove
+  the proposition first with `pose proof`. The hypothesis is a `pose`d
   definition (use `pose proof ... as b`, or `clearbody b`), or another
   hypothesis's type mentions it (`change` that type to drop the dependency)
   (2026-11-05).

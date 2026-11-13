@@ -100,20 +100,9 @@ reading lists of sections 22–32, with proof ideas, are under
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-S24-6, found by the review of section 24 (2026-11-13): that being
-multilinear and alternating is a proposition is proved three times, as a
-`Local Lemma ishprop_form_at` with one script in
-`Differential/HalfFormDeriv`, `BoundaryForm` and `ManifoldExtDeriv`
-(public there), each proving `IsHProp (IsMultilinear f)` inline;
-`Tensor/Multilinear` has no such instance. Gains: an instance where the
-class is defined, found by `exact _`, and three proofs fewer. What builds
-on it: the three lemmas' callers, one each. Fix, one batch: an instance
-`ishprop_ismultilinear` in `Tensor/Multilinear` (the target a set), and
-the three lemmas replaced by `exact _`.
-
 S24-7, found by the review of section 24 (2026-11-13):
-`Differential/HalfFormDeriv` has 425 lines and splits by subject: its
-sections 1-3 (lines 40-240) are the derivative of a reading on a
+`Differential/HalfFormDeriv` has 414 lines and splits by subject: its
+sections 1-3 (lines 40-242) are the derivative of a reading on a
 half-open set of `R`ⁿ⁺¹ (`IsSmoothHalfReading`, `half_ext_deriv`, its
 sums and support), used by `StokesHalfReading`; sections 4-5 are `half_d`
 on an atlas with boundary and its naturality, used by `StokesManifold`,

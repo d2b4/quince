@@ -243,21 +243,10 @@ Section BoundaryForm.
     exact (tchart_chart_vector c _ _ _ (v a)).
   Qed.
 
-  Local Lemma ishprop_form_at {k : nat} (p : space) (f : (Fin k -> tangent_space theta cod p) -> R)
-    : IsHProp (prod (IsMultilinear (R := R) (M := fun _ => tangent_space theta cod p) f)
-                    (IsAlternating f)).
-  Proof.
-    assert (hm : IsHProp (IsMultilinear (R := R) (M := fun _ => tangent_space theta cod p) f)).
-    { apply hprop_allpath. intros [a b] [a' b'].
-      assert (e1 : a = a') by apply path_ishprop. assert (e2 : b = b') by apply path_ishprop.
-      destruct e1, e2. reflexivity. }
-    unfold IsAlternating. exact _.
-  Qed.
-
   Theorem ismanifoldform_boundary_form {k : nat} (w : half_form (I := I) (n := n) k)
     (hw : IsHalfForm Uc phi psi Vc w) : IsManifoldForm theta cod (boundary_form w hw).
   Proof.
-    intro p. pose proof (ishprop_form_at p (boundary_form w hw p)) as hp.
+    intro p.
     pose proof (atlas_cover (IsSmoothAtlas := issmoothatlas_boundary Uc phi psi Vc) p) as c.
     strip_truncations. destruct c as [c u].
     set (cv := tchart c p u).
