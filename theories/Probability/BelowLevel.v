@@ -2,9 +2,10 @@
     indicators. [below B k t] holds where [B₀, ..., Bₜ] are at most [k];
     it is defined by recursion on [t], is in [Fₜ] when [B] is adapted to
     [F], gives [Bₜ ≤ k], and holds for every [t] where every [Bₙ] is at
-    most [k]. The indicator of a meet is the product of the indicators,
-    and the real indicator is its own square and at most [1]. Examples:
-    the event at [0].
+    most [k]. The indicator of a meet is the product of the indicators;
+    the real indicator's square and bound are [rind_square] and
+    [rind_le_one], in [Measure/IndicatorReal]. Examples:
+    the event at [0] and at [t + 1].
 
     Re-proved from FormalML QLearn/Tsitsiklis (the events [tau_coll]
     and [tau_int] and the indicators [IB] inside [lemma1_alpha_beta];

@@ -367,7 +367,10 @@ maintain status columns. Pitfalls met while proving are in
   textbook one"; the audit of batch 83 could not read the book, which is
   closed. Read the lemma, with edition and page, and fix the header, or drop
   the citation. `Probability/SubGaussian`'s header and ledger note 29 cite the
-  same book's section 2.3 and Lemma 2.2 (citation sweep, batch 90).
+  same book's section 2.3 and Lemma 2.2 (citation sweep, batch 90), and
+  `Probability/Azuma`'s cites it with Williams, *Probability with
+  Martingales*, exercise E14.2, also closed and with no edition or page;
+  the audit of batch 213 passed over it.
 - 2026-11-08: `Topology/FunctionAlgebra`'s header cites Rudin, *Principles of
   Mathematical Analysis*, 7.28 to 7.31, `Topology/Hausdorff`'s Munkres,
   *Topology*, sections 17 and 26 (theorems 26.3, 26.6), `Topology/Interior`'s

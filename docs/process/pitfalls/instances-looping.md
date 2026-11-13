@@ -3,20 +3,18 @@
 Part of the [pitfalls](../pitfalls.md), whose index says how an entry
 is written and when to add one.
 
-- `exact _` for `IsMeasurableMap` past every timeout or out of memory: the search does not
-  fail. Met on `/ e w` (no instance covers the reciprocal), `f x * pow (f x) n`, `Rmax (ln c)
-  (...)`, a map after `destruct (dec (i = j))`, and a hole of `refine (_, _, _)`. Name the
-  pieces: `measurable_real_plus`, `_mult`, `_const`, `_opp`, `_max`,
+- `exact _` for `IsMeasurableMap`, or a `rewrite` or lemma that needs one, past every
+  timeout or out of memory: the search does not fail. Met on `/ e w` (no instance covers
+  the reciprocal), `f x * pow (f x) n`, `Rmax (ln c) (...)`, a map after `destruct (dec (i =
+  j))`, a hole of `refine (_, _, _)`, `rewrite (expectation_scal P c f)` with only
+  `IsIntegrable (pmeasure P) f'` for `f'` a `pose` of `f`, and `weak_conv_of_close` with
+  limit `dprob (normal_density 0 1 Rlt_0_1)`, where the search is for `IsMeasurableMap (dens
+  ...)`. Name the pieces: `measurable_real_plus`, `_mult`, `_const`, `_opp`, `_max`,
   `Measure/MeasurableInverse.measurable_real_inv`, after `pose proof` of each factor, with
   `(IsMeasurableMap0 := m1) (IsMeasurableMap1 := m2)`; on a nested product, give every
-  instance, and for section variables every implicit argument by name (2026-11-04).
-- `rewrite (expectation_scal P c f)` to the timeout, with only `IsIntegrable (pmeasure P) f'`
-  and `f'` equal to `f` by unfolding a `pose`: the same search, unfolding without end. Assert
-  it first, `assert (IsMeasurableMap f) by (unfold G; exact _)` (2026-11-01).
-- A lemma with limit `dprob (normal_density 0 1 Rlt_0_1)` and an `IsProbabilityMeasure Q0`
-  argument (`weak_conv_of_close`) past every timeout: the search for `IsMeasurableMap (dens
-  ...)` never fails. Add `#[local] Existing Instance measurable_std_normal_density.`
-  (2026-11-02).
+  instance, and for section variables every implicit argument by name. Assert the instance
+  for a `pose` first, `assert (IsMeasurableMap f) by (unfold G; exact _)`; for the normal
+  density, `#[local] Existing Instance measurable_std_normal_density.` (2026-11-04).
 - `integrable_finite _ _ I` past every timeout, or `ismodulehom_qr_rec _ _ _` against a
   recursor defined as `qr_rec` for minutes: a lemma with `_` for its parameters. Give them,
   `@integrable_finite _ _ _ _ _ _ I`, or the ideal, the map and the vanishing proof. A
@@ -44,6 +42,6 @@ is written and when to add one.
   for `IsMetric (norm_dist _)` leaves `ismetric_norm_dist`'s scalar ring open and does not
   end. Give the absolute value, `#[local] Instance : IsMetric (norm_dist (prod_norm nE nF))
   := ismetric_norm_dist Rabs (prod_norm nE nF)`, or pass `(ismetric_norm_dist Rabs nE)`
-  with `@` (`Functional/ProductBanach`, 2026-11-07).
+  with `@` (2026-11-07).
 - `rewrite !(abgroup_minus_interchange ...)` runs without end: each rewrite makes a new
   `(a + b) - (c + d)`. Give the four arguments and rewrite once (2026-11-07).
