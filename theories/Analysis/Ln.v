@@ -108,6 +108,11 @@ Proof.
            (Rlt_rewrite_r (exp_ln y Hy) (exp_increasing _ _ H))).
 Qed.
 
+Lemma ln_le_inv (x y : R) : 0 < x -> 0 < y -> ln x ≤ ln y -> x ≤ y.
+Proof.
+  intros Hx Hy H. rewrite <- (exp_ln x Hx), <- (exp_ln y Hy). exact (exp_le _ _ H).
+Qed.
+
 Lemma ln_inv (x y : R) : 0 < x -> 0 < y -> ln x = ln y -> x = y.
 Proof.
   intros Hx Hy H.

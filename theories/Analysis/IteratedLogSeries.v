@@ -41,14 +41,6 @@ Proof.
   rewrite e2 in m. linarith.
 Qed.
 
-(** [y^(-1) = 1/y] for [y > 0]. *)
-Lemma rpower_neg_one (y : R) (hy : 0 < y) : Rpower y (- 1) = / y.
-Proof.
-  unfold Rpower.
-  assert (e : - 1 * ln y = - ln y) by ring_paths.
-  rewrite e, (exp_Ropp (ln y)), (exp_ln y hy). reflexivity.
-Qed.
-
 (** One step: [1/∏_{r<k} ln∘ʳ(x+1) · (ln∘ᵏ(x+1))^(-1-ε)
     ≤ ((ln∘ᵏ x)^(-ε) - (ln∘ᵏ(x+1))^(-ε))/ε]. *)
 Lemma iter_ln_step (k : nat) (eps : R) (he : 0 < eps) (x : R)
@@ -68,7 +60,7 @@ Proof.
   set (P := iter_ln_prod k (x + 1)) in *.
   assert (P0 : 0 < P) by linarith.
   assert (e : Rpower b (- (1 + eps)) = Rpower b (- eps) * / b)
-    by (rewrite <- (rpower_neg_one b b0), <- Rpower_plus; apply ap; ring_paths).
+    by (rewrite <- (Rpower_neg_one b b0), <- Rpower_plus; apply ap; ring_paths).
   rewrite e.
   assert (e2 : / (P * b) = / P * / b)
     by (field_paths; split; [exact (Rlt_Req_neq' _ b0) | exact (Rlt_Req_neq' _ P0)]).

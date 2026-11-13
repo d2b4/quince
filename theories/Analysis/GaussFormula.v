@@ -75,9 +75,6 @@ Proof.
   unfold Rfact. cbn. field_paths. exact (Rlt_Req_neq' _ Rlt_0_2).
 Qed.
 
-Lemma le_of_ln_le (a b : R) (ha : 0 < a) (hb : 0 < b) (h : ln a ≤ ln b) : a ≤ b.
-Proof. rewrite <- (exp_ln a ha), <- (exp_ln b hb). exact (exp_le _ _ h). Qed.
-
 (** For [x ≤ 1], [(N / (N + 1)) (N + 1)ˣ ≤ Nˣ]: the logarithms differ
     by [(1 - x) (ln (N + 1) - ln N) ≥ 0]. *)
 Lemma rpower_ratio (N x : R) (hN : 0 < N) (hx1 : x ≤ 1)
@@ -85,7 +82,7 @@ Lemma rpower_ratio (N x : R) (hN : 0 < N) (hx1 : x ≤ 1)
 Proof.
   assert (hN1 : 0 < N + 1) by linarith.
   assert (hq : 0 < N / (N + 1)) by exact (Rmult_lt_0_compat _ _ hN (Rinv_pos _ hN1)).
-  apply le_of_ln_le; [exact (Rmult_lt_0_compat _ _ hq (Rpower_pos _ _)) | exact (Rpower_pos _ _) |].
+  apply ln_le_inv; [exact (Rmult_lt_0_compat _ _ hq (Rpower_pos _ _)) | exact (Rpower_pos _ _) |].
   rewrite (ln_mult _ _ hq (Rpower_pos _ _)), (ln_div _ _ hN hN1), !ln_Rpower.
   pose proof (ln_le N (N + 1) hN ltac:(linarith)) as l.
   pose proof (Rmult_le_pos (1 - x) (ln (N + 1) - ln N) ltac:(linarith) ltac:(linarith)) as p.
@@ -133,7 +130,7 @@ Section Gauss.
     assert (hx1 : 0 < 1 + x) by linarith.
     assert (hb : 0 < N + 1 + x) by linarith.
     assert (ha : 0 < N + 1) by linarith.
-    apply le_of_ln_le;
+    apply ln_le_inv;
       [exact (Rmult_lt_0_compat _ _ (Rpower_pos _ _) (gamma_ext_pos _ ha))
       | exact (gamma_ext_pos _ hb) |].
     rewrite (ln_mult _ _ (Rpower_pos _ _) (gamma_ext_pos _ ha)), ln_Rpower.
@@ -167,7 +164,7 @@ Section Gauss.
     : gamma_ext (N + x) ≤ Rpower N x * gamma_ext N.
   Proof.
     assert (ha : 0 < N + x) by linarith.
-    apply le_of_ln_le;
+    apply ln_le_inv;
       [exact (gamma_ext_pos _ ha)
       | exact (Rmult_lt_0_compat _ _ (Rpower_pos _ _) (gamma_ext_pos _ hN)) |].
     rewrite (ln_mult _ _ (Rpower_pos _ _) (gamma_ext_pos _ hN)), ln_Rpower.

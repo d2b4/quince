@@ -49,7 +49,7 @@ Proof.
     pose proof (hx m (leq_refl _)) as g1.
     pose proof (iter_ln_prod_ge_1 m x (fun r hr => hx r (leq_succ_r hr))) as P1.
     assert (g0 : 0 < iter_ln m x) by linarith.
-    rewrite (rpower_neg_one _ g0).
+    rewrite (Rpower_neg_one _ g0).
     field_paths. split; [exact (Rlt_Req_neq' _ g0) | apply Rlt_Req_neq'; linarith].
 Qed.
 

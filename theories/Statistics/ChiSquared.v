@@ -53,18 +53,13 @@ Section ChiSquared.
   Lemma inv_two_pos : 0 < (/ 2 : R).
   Proof. exact (Rinv_pos _ Rlt_0_2). Qed.
 
-  Lemma Rpower_inv_2 (s : R) : Rpower (/ 2) s = / Rpower 2 s.
-  Proof.
-    unfold Rpower. rewrite (ln_Rinv 2 Rlt_0_2).
-    assert (e : s * - ln 2 = - (s * ln 2)) by ring_paths. rewrite e. exact (exp_Ropp _).
-  Qed.
-
   Theorem chi2_formula (k : nat) (hk : 0 < INR k / 2) (x : R) (hx : 0 < x)
     : chi2_dens k hk x
       = Rpower x (INR k / 2 - 1) * exp (- (x / 2)) / gamma (INR k / 2) hk
         / Rpower 2 (INR k / 2).
   Proof.
-    unfold chi2_dens. rewrite (gamma_dens_formula _ _ hk inv_two_pos x hx), Rpower_inv_2.
+    unfold chi2_dens.
+    rewrite (gamma_dens_formula _ _ hk inv_two_pos x hx), (Rpower_inv_base 2 _ Rlt_0_2).
     assert (e : / 2 * x = x / 2) by ring_paths. rewrite e. ring_paths.
   Qed.
 

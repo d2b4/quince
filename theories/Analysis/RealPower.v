@@ -126,7 +126,7 @@ Qed.
 Lemma power_inv_base (c e : R) : 0 < c -> power (/ c) e = / power c e.
 Proof.
   intros hc. rewrite (power_pos_base _ e (Rinv_pos c hc)), (power_pos_base c e hc).
-  unfold Rpower. rewrite (ln_Rinv c hc), <- exp_Ropp. refine (ap exp _). ring_paths.
+  exact (Rpower_inv_base c e hc).
 Qed.
 
 Lemma power_pred (b e : R) : 0 < b -> power b e = power b (e - 1) * b.

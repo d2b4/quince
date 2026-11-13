@@ -128,7 +128,7 @@ Section TDensity.
       assert (e : exp (ln v / 2) = Rpower v (/ 2)) by (unfold Rpower; apply ap; ring_paths).
       rewrite e, <- Rpower_plus. apply ap. ring_paths. }
     assert (e5 : Rpower (/ 2) (/ 2) = / sqrt 2).
-    { rewrite Rpower_inv_2, (sqrt_exp_ln 2 Rlt_0_2). apply ap. unfold Rpower. apply ap. ring_paths. }
+    { rewrite (Rpower_inv_base 2 _ Rlt_0_2), (sqrt_exp_ln 2 Rlt_0_2). apply ap. unfold Rpower. apply ap. ring_paths. }
     rewrite e1, e2, e4, e5, (sqrt_mult 2 pi Rlt_0_2 pi_pos), (sqrt_mult _ pi pn pi_pos).
     pose proof (Rpower_pos (1 + w * w / INR nu) ((INR nu + 1) / 2)) as pB.
     assert (eA : Rpower (1 + w * w / INR nu) (- ((INR nu + 1) / 2))

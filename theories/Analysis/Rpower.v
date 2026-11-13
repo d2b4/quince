@@ -1,6 +1,6 @@
 (** Real powers, defined as Rpower x y = exp (y * ln x), with the
-    exponent laws, agreement with the natural-number power on the
-    positive reals, and monotonicity in the exponent and the base.
+    exponent laws, negative exponents and reciprocal bases, agreement
+    with the natural-number power on the positive reals, and monotonicity in the exponent and the base.
 
     Original. The definition and the lemma names follow Rocq Stdlib's
     Rpower.v; nothing is copied.
@@ -69,6 +69,19 @@ Lemma Rpower_pred (x s : R) (hx : 0 < x) : Rpower x s = Rpower x (s - 1) * x.
 Proof.
   refine (_ @ ap (fun z => Rpower x (s - 1) * z) (Rpower_1 x hx)).
   rewrite <- Rpower_plus. apply (ap (Rpower x)). ring_paths.
+Qed.
+
+(** A negative exponent, and a power of a reciprocal. *)
+
+Lemma Rpower_neg (x s : R) : Rpower x (- s) = / Rpower x s.
+Proof. unfold Rpower. refine (ap exp _ @ exp_Ropp _). ring_paths. Qed.
+
+Lemma Rpower_neg_one (x : R) (hx : 0 < x) : Rpower x (- 1) = / x.
+Proof. rewrite Rpower_neg. exact (ap inv (Rpower_1 x hx)). Qed.
+
+Lemma Rpower_inv_base (x s : R) (hx : 0 < x) : Rpower (/ x) s = / Rpower x s.
+Proof.
+  unfold Rpower. rewrite (ln_Rinv x hx). refine (ap exp _ @ exp_Ropp _). ring_paths.
 Qed.
 
 Lemma Rpower_le_exponent (t u v : R) (ht : 1 ≤ t) (uv : u ≤ v) : Rpower t u ≤ Rpower t v.

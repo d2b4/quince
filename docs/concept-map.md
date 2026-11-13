@@ -100,28 +100,6 @@ reading lists of sections 22–32, with proof ideas, are under
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-S5-24, found by the review of section 5 (2026-11-12): general laws of
-`Rpower`, `ln` and `/` proved inside the files that first needed them,
-some twice. `Analysis/BetaHalfLine` proves `Rpower_Rinv` (`Rpower (/ x) s
-= Rpower x (- s)`), `Rinv_Rpower` (`/ x = Rpower x (- 1)`), `inv_one`
-(`/ 1 = 1`) and `inv_le`, which is `Reals/Archimedean`'s
-`Rinv_le_contravar` word for word; `Analysis/IteratedLogSeries`'
-`rpower_neg_one` is `Rinv_Rpower` reversed; `Statistics/ChiSquared`'s
-`Rpower_inv_2` (`Rpower (/ 2) s = / Rpower 2 s`) is a special case of
-`Rpower_Rinv` with `Rpower x (- s) = / Rpower x s`, which no file states;
-and `Analysis/GaussFormula`'s `le_of_ln_le` is the `≤` form of
-`Analysis/Ln`'s `ln_lt_inv`. Gains: one statement of each law where a
-search finds it, and `BetaHalfLine` shorter by about 25 lines (it has 278,
-over the guideline). What builds on it: `rpower_neg_one` is used in
-`IteratedLogRecipStep`, `IteratedLogTerm` and `DeepLearning/StageSuppSeries`,
-`Rpower_inv_2` in `Statistics/TDensity`; the absent row The Gamma
-function (d2b2) will need `Rpower` of a quotient again. Fix, one batch:
-add `Rpower_inv_base`, `Rpower_neg` (`Rpower x (- s) = / Rpower x s` for
-`0 < x`) and `Rpower_neg_one` to `Analysis/Rpower`, and `ln_le_inv` beside
-`ln_lt_inv` in `Analysis/Ln`; move `inv_one` to `Reals/` if no lemma there
-already gives it; replace the five local copies and `inv_le` by them, and
-derive `Rpower_inv_2` or drop it.
-
 S5-25, found by the review of section 5 (2026-11-12):
 `Analysis/ImproperRight` (batch 154, 126 lines) repeats
 `Analysis/ImproperLeft`'s section 2 and 3 with the ends exchanged:
@@ -146,13 +124,13 @@ derive `ImproperRight`'s laws from `ImproperLeft`'s by that reflection.
 
 S5-26, found by the review of section 5 (2026-11-12): two files over the
 250-line guideline, each splitting by subject. `Analysis/GaussFormula`
-(333 lines): section 1, the rising product `rising` with `rising_pos` and
+(330 lines): section 1, the rising product `rising` with `rising_pos` and
 `rising_shift` (also used by `GammaNegative`), and section 2, the bounds
 of `Γ (x + n + 1)` from log-convexity, are separate from sections 3 and
 4, Gauss's sequence and its limit. `Analysis/GammaNegative` (263 lines):
 section 4, Gauss's formula at every regular point (`gauss_seq_pred` to
 `gauss_formula_all`), is separate from the extension of `Γ` in sections
-1 to 3. (`BetaHalfLine`, 278 lines, comes under the guideline by S5-24.)
+1 to 3.
 Gains: files under the guideline, and `rising` importable without
 Gauss's formula.
 What builds on it: `GammaNegative` imports `GaussFormula`; nothing

@@ -145,7 +145,7 @@ Lemma iter_ln_level_series (K : nat) (a : R) (ha : forall r, (r <= K)%nat -> 1 â
 Proof.
   pose proof (iter_ln_series_le K 1 Rlt_0_1 a ha T) as s.
   pose proof (ha K (leq_refl _)) as a1.
-  rewrite (rpower_neg_one (iter_ln K a) ltac:(linarith)), decfield_inv_one in s.
+  rewrite (Rpower_neg_one (iter_ln K a) ltac:(linarith)), decfield_inv_one in s.
   assert (e : 1 * / iter_ln K a = / iter_ln K a) by ring_paths.
   rewrite e in s.
   refine (Rle_trans _ _ _ (Rle_of_eq _ _ _) s).
@@ -157,7 +157,7 @@ Proof.
   pose proof (y1 K (leq_refl _)) as L1.
   pose proof (iter_ln_prod_ge_1 K y (fun r hr => y1 r (leq_succ_l hr))) as P1.
   assert (e2 : - (1 + 1) = - 1 + - 1) by ring_paths.
-  rewrite e2, Rpower_plus, (rpower_neg_one (iter_ln K y) ltac:(linarith)).
+  rewrite e2, Rpower_plus, (Rpower_neg_one (iter_ln K y) ltac:(linarith)).
   change (iter_ln_prod (S K) y) with (iter_ln_prod K y * iter_ln K y).
   field_paths. repeat split; apply Rlt_Req_neq'; linarith.
 Qed.

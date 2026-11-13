@@ -158,7 +158,7 @@ Section Series.
     assert (l0 : 0 < iter_ln (S m) t) by linarith.
     assert (e : Rpower (iter_ln (S m) t) (- (1 + 1)) = / iter_ln (S m) t * / iter_ln (S m) t).
     { assert (r : - (1 + 1) = - 1 + - 1) by ring_paths.
-      rewrite r, Rpower_plus, (rpower_neg_one _ l0). reflexivity. }
+      rewrite r, Rpower_plus, (Rpower_neg_one _ l0). reflexivity. }
     rewrite e.
     pose proof (snd (k_point_nonneg m i t (fun r hr => hx r (leq_trans hr (leq_succ_l hm)))))
       as K0.
@@ -189,7 +189,7 @@ Section Series.
     rewrite decfield_inv_one.
     assert (eR : Rpower t (- (1 + 2 * mu)) = / t * exp (- (2 * mu) * ln t)).
     { assert (r : - (1 + 2 * mu) = - 1 + - (2 * mu)) by ring_paths.
-      rewrite r, Rpower_plus, (rpower_neg_one _ t0). reflexivity. }
+      rewrite r, Rpower_plus, (Rpower_neg_one _ t0). reflexivity. }
     rewrite eR.
     assert (ee : tail_point mu i t * tail_point mu i t
                  ≤ exp (2 * mu * (B + 3)) * exp (- (2 * mu) * ln t)).

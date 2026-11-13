@@ -29,7 +29,8 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs MinMax.
+From Quince.Hierarchy Require DecField.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs MinMax Archimedean.
 From Quince.Analysis Require Import Exp Ln Rpower Continuity Derivatives ChainRule Reciprocal
   Integral IntegralContinuous IntegralLinear Improper ImproperLeft ImproperPower BetaReal
   SubstitutionOn.
@@ -46,12 +47,6 @@ Proof.
   unfold beta_line. rewrite (Rpower_base_1 (p - 1)).
   refine (Rmult_1_l _ @ ap (fun z => Rpower z _) _). ring_paths.
 Qed.
-
-Lemma Rpower_Rinv (x s : R) (hx : 0 < x) : Rpower (/ x) s = Rpower x (- s).
-Proof. unfold Rpower. rewrite (ln_Rinv x hx). apply ap. ring_paths. Qed.
-
-Lemma Rinv_Rpower (x : R) (hx : 0 < x) : / x = Rpower x (- 1).
-Proof. rewrite <- (Rpower_Rinv x 1 hx). exact (Rpower_1 _ (Rinv_pos x hx))^. Qed.
 
 Lemma continuity_beta_line (p q y : R) (hy : 0 < y) : continuity_pt (beta_line p q) y.
 Proof.
@@ -98,7 +93,7 @@ Proof.
   { unfold frac_deriv. field_paths. exact (Rlt_Req_neq' _ hu). }
   unfold beta_integrand, beta_line. rewrite e1, e2.
   rewrite (Rpower_mult_base y (/ (1 + y)) (p - 1) hy (Rinv_pos _ hu)).
-  rewrite !(Rpower_Rinv (1 + y) _ hu), (Rinv_Rpower (1 + y) hu).
+  rewrite !(Rpower_inv_base (1 + y) _ hu), <- !Rpower_neg, <- (Rpower_neg_one (1 + y) hu).
   unfold Rpower. rewrite <- !exp_plus. apply ap. ring_paths.
 Qed.
 
@@ -114,7 +109,7 @@ Proof.
   unfold beta_line. rewrite e1, (Rpower_mult_base (1 + y) (/ y) _ hu (Rinv_pos _ hy)).
   transitivity (Rpower (/ y) (q - 1) * (Rpower (1 + y) (- (q + p)) * Rpower (/ y) (- (q + p)))
                 * (- (- 1 / (y * y)))); [| ring_paths].
-  rewrite e2, !(Rpower_Rinv y _ hy), (Rinv_Rpower y hy).
+  rewrite e2, !(Rpower_inv_base y _ hy), <- !Rpower_neg, <- (Rpower_neg_one y hy).
   unfold Rpower. rewrite <- !exp_plus. apply ap. ring_paths.
 Qed.
 
@@ -187,32 +182,6 @@ Qed.
 
 (** * 3. The piece to infinity *)
 
-Lemma inv_le (x y : R) (hx : 0 < x) (xy : x ≤ y) : / y ≤ / x.
-Proof.
-  assert (hy : 0 < y) by linarith.
-  assert (e : / x - / y = (y - x) * (/ x * / y)).
-  { field_paths. split; first [exact (Rlt_Req_neq' _ hx) | exact (Rlt_Req_neq' _ hy)]. }
-  assert (h : 0 ≤ (y - x) * (/ x * / y)).
-  { refine (Rmult_le_pos _ _ _ (Rlt_le_incl _ _ (Rmult_lt_0_compat _ _ (Rinv_pos _ hx)
-                                                   (Rinv_pos _ hy)))).
-    linarith. }
-  rewrite <- e in h. linarith.
-Qed.
-
-Lemma inv_lt_of (b d : R) (hd : 0 < d) (hb : / d < b) : / b < d.
-Proof.
-  pose proof (Rinv_pos d hd) as hid.
-  assert (hb0 : 0 < b) by linarith.
-  assert (e : d - / b = d * (b - / d) * / b).
-  { field_paths. split; first [exact (Rlt_Req_neq' _ hd) | exact (Rlt_Req_neq' _ hb0)]. }
-  assert (h : 0 < d * (b - / d) * / b).
-  { refine (Rmult_lt_0_compat _ _ (Rmult_lt_0_compat _ _ hd _) (Rinv_pos _ hb0)). linarith. }
-  rewrite <- e in h. linarith.
-Qed.
-
-Lemma inv_one : / 1 = (1 : R).
-Proof. field_paths. exact (Rlt_Req_neq' _ Rlt_0_1). Qed.
-
 (** [∫_1^b beta_line p q = ∫_{1/b}^1 beta_line q p], by [y = 1 / u]. *)
 Lemma beta_line_subst_right (p q b : R) (b1 : 1 ≤ b)
   (pr : Riemann_integrable (beta_line p q) 1 b)
@@ -221,7 +190,7 @@ Lemma beta_line_subst_right (p q b : R) (b1 : 1 ≤ b)
 Proof.
   pose proof Rlt_0_1 as h01.
   assert (hb0 : 0 < b) by linarith.
-  assert (hib : / b ≤ 1) by (rewrite <- inv_one; exact (inv_le 1 b h01 b1)).
+  pose proof (Rle_rewrite_r DecField.decfield_inv_one (Rinv_le_contravar 1 b h01 b1)) as hib.
   assert (pn : Riemann_integrable (fun y => - beta_line p q y) 1 b).
   { refine (continuity_implies_RiemannInt _ 1 b b1 (fun y h1 h2 => _)).
     exact (continuity_pt_opp _ y (continuity_beta_line p q y ltac:(linarith))). }
@@ -229,15 +198,15 @@ Proof.
   { intros t h1 h2.
     exact (derivable_pt_lim_inv (fun z => z) t 1 ltac:(intro e; linarith) (derivable_pt_lim_id t)). }
   assert (hd : forall t, 1 ≤ t -> t ≤ b -> / t ≤ 1).
-  { intros t h1 h2. rewrite <- inv_one. exact (inv_le 1 t h01 h1). }
+  { intros t h1 h2. exact (Rle_rewrite_r DecField.decfield_inv_one (Rinv_le_contravar 1 t h01 h1)). }
   assert (hh : forall t, 1 ≤ t -> t ≤ b
                  -> - beta_line p q t = beta_line q p (/ t) * (- 1 / (t * t))).
   { intros t h1 h2. rewrite (beta_line_inv p q t ltac:(linarith)). ring_paths. }
   pose proof (RiemannInt_subst_on_rev (beta_line q p) (fun y => / y) (fun y => - 1 / (y * y))
                 (fun y => - beta_line p q y) 1 b (/ b) 1 hib
                 (fun t h1 h2 => continuity_beta_line q p t (Rlt_le_trans _ _ _ (Rinv_pos _ hb0) h1))
-                hphi (fun t h1 h2 => inv_le t b ltac:(linarith) h2)
-                hd hh b1 1 (/ b) inv_one idpath hib pn qr) as e.
+                hphi (fun t h1 h2 => Rinv_le_contravar t b ltac:(linarith) h2)
+                hd hh b1 1 (/ b) DecField.decfield_inv_one idpath hib pn qr) as e.
   rewrite (RiemannInt_opp (beta_line p q) 1 b pr pn) in e.
   rewrite <- (Ropp_involutive (RiemannInt (beta_line p q) 1 b pr)), e.
   exact (Ropp_involutive _).
@@ -256,8 +225,9 @@ Proof.
     pose proof (Rinv_pos d hd) as hid.
     assert (b1 : 1 ≤ b) by linarith.
     assert (hb0 : 0 < b) by linarith.
-    assert (hib : / b ≤ 1) by (rewrite <- inv_one; exact (inv_le 1 b Rlt_0_1 b1)).
-    pose proof (inv_lt_of b d hd ltac:(linarith)) as hlt.
+    pose proof (Rle_rewrite_r DecField.decfield_inv_one (Rinv_le_contravar 1 b Rlt_0_1 b1)) as hib.
+    pose proof (Rlt_rewrite_r (Rinv_involutive_pos d hd)
+                  (Rinv_lt_contravar (/ d) b hid ltac:(linarith))) as hlt.
     rewrite (beta_line_subst_right p q b b1 pr (beta_line_integrable q p _ _ (Rinv_pos _ hb0) hib)).
     exact (hcl _ _ (Rinv_pos _ hb0) ltac:(linarith)).
 Qed.
