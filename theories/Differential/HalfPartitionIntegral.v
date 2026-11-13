@@ -8,8 +8,8 @@
     one chart has the integral through it ([half_partition_integral_chart]).
 
     Original, the half-space case of [Differential/PartitionIntegral] and [ChartSum], over
-    [HalfChartIntegral] and [HalfBump]. Michor, *Topics in Differential Geometry* (2008), author's
-    PDF, 10.3 (p. 125), the double sum in the lemma there, for one atlas, and 10.7-10.8 (p. 128).
+    [HalfChartIntegral], [HalfBump] and [PartitionValue]. Michor, *Topics in Differential
+    Geometry* (2008), author's PDF, 10.3 (p. 125), the double sum in the lemma there, for one atlas, and 10.7-10.8 (p. 128).
     Michor's [f_α] are a partition of unity indexed by the atlas with [supp(f_α) ⊂ U_α]; a
     partition here is a finite list of bumps, a chart may repeat, and the sum is [1] only where
     [w] is not [0]. Michor states 10.3 and 10.7 for charts without boundary; 10.11
@@ -33,7 +33,7 @@ From Quince.Topology Require Import Space Compact.
 From Quince.Measure Require Import SigmaAlgebra Borel IndicatorReal Integrable IntegralLinear VecSigma
   LebesgueVec.
 From Quince.Differential Require Import Chart LabelSum ChartSum HalfSpace HalfAtlas HalfOrientation
-  HalfHull HalfForm HalfBump HalfInterior HalfChartIntegral.
+  HalfHull HalfForm HalfBump HalfInterior HalfChartIntegral PartitionValue.
 
 Local Open Scope hierarchy_scope.
 
@@ -228,14 +228,10 @@ Section HalfPartitionIntegral.
     (ht : IsHalfPartitionOf w t) (hu : IsHalfPartitionOf w u)
     : half_partition_integral w t = half_partition_integral w u.
   Proof.
-    unfold half_partition_integral.
-    rewrite (sum_list_ext_in _ _ t
-               (fun e ie => half_chart_integral_split w hs hc _ _ (fst ht e ie) u hu)).
-    rewrite (sum_list_ext_in _ (fun b => sum_list (fun e => cint (mult (snd e) (mult (snd b) w)) (fst b)) t) u
-               (fun b ib => half_chart_integral_split w hs hc _ _ (fst hu b ib) t ht)).
-    refine (sum_list_swap _ t u @ _).
-    refine (sum_list_ext_in _ _ u (fun b ib => sum_list_ext_in _ _ t (fun e ie => _))).
-    exact (half_chart_integral_swap w hw hs ho _ _ _ _ (fst ht e ie) (fst hu b ib)).
+    exact (partition_value_unique cint mult (fun i f => Bump (Uc i) f) w
+             (IsHalfPartitionOf w) (fun s hp => fst hp)
+             (fun f i hb s hp => half_chart_integral_split w hs hc f i hb s hp)
+             (fun f g i j hf hg => half_chart_integral_swap w hw hs ho f g i j hf hg) t u ht hu).
   Qed.
 
   (** A form supported in one chart has the integral through it. *)

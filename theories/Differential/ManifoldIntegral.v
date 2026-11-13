@@ -4,7 +4,8 @@
     in one chart has the integral through it ([manifold_integral_chart]); the integral is additive
     ([manifold_integral_plus]). Independence of the atlas is the next row.
 
-    Original, over [Differential/PartitionIntegral] and [PartitionExists]. Michor, *Topics in
+    Original, over [Differential/PartitionIntegral], [PartitionExists] and [PartitionValue],
+    whose value of every partition is the integral. Michor, *Topics in
     Differential Geometry* (2008), author's PDF, 10.3 (p. 125), and 10.7 (p. 128).
 
     Contents:
@@ -23,7 +24,8 @@ From Quince.Topology Require Import Space FilterLimit Compact.
 From Quince.Measure Require Import SigmaAlgebra Borel MeasurableReal IndicatorReal Integrable
   IntegralLinear VecSigma LebesgueVec.
 From Quince.Differential Require Import Chart Atlas ManifoldForm FormChart SmoothForm Orientation
-  BumpCover Partition LabelSum ChartIntegral CompactIntegrable ChartSum PartitionIntegral PartitionExists.
+  BumpCover Partition LabelSum ChartIntegral CompactIntegrable ChartSum PartitionIntegral PartitionExists
+  PartitionValue.
 
 Local Open Scope hierarchy_scope.
 
@@ -47,25 +49,17 @@ Section ManifoldIntegral.
 
   (** The number every partition of [w] gives. *)
   Definition IntegralValue (w : manifold_form psi Vc n) : Type
-    := {v : R & forall t, IsPart w t -> pint w t = v}.
+    := PartitionValue cint mult IsPart w.
 
   Lemma ishprop_integralvalue (w : manifold_form psi Vc n) (hc : IsCS w)
     : IsHProp (IntegralValue w).
-  Proof.
-    apply hprop_allpath. intros [r hr] [r' hr'].
-    apply path_sigma_hprop. cbn.
-    pose proof (exists_partition Uc phi psi Vc w hc) as c. strip_truncations. destruct c as [t ht].
-    exact ((hr t ht)^ @ hr' t ht).
-  Qed.
+  Proof. exact (ishprop_partitionvalue cint mult IsPart w (exists_partition Uc phi psi Vc w hc)). Qed.
 
   Definition manifold_integral_value (w : manifold_form psi Vc n) (hw : IsManifoldForm psi Vc w)
     (hs : IsSmoothForm Uc phi psi Vc w) (hc : IsCS w) (ho : IsOrientedAtlas Uc phi psi Vc)
     : IntegralValue w
-    := @Trunc_rec (-1) _ _ (ishprop_integralvalue w hc)
-         (fun c : {t : list (I * (M -> R)) & IsPart w t} =>
-            (pint w c.1;
-             fun t ht => partition_integral_unique Uc phi psi Vc w hw hs hc ho t c.1 ht c.2))
-         (exists_partition Uc phi psi Vc w hc).
+    := partition_value_of cint mult IsPart w (exists_partition Uc phi psi Vc w hc)
+         (fun t u ht hu => partition_integral_unique Uc phi psi Vc w hw hs hc ho t u ht hu).
 
   (** Michor's [∫_M ω], on an oriented atlas. *)
   Definition manifold_integral (w : manifold_form psi Vc n) (hw : IsManifoldForm psi Vc w)
@@ -81,7 +75,7 @@ Section ManifoldIntegral.
     (hs : IsSmoothForm Uc phi psi Vc w) (hc : IsCS w) (ho : IsOrientedAtlas Uc phi psi Vc)
     (t : list (I * (M -> R))) (ht : IsPart w t)
     : manifold_integral w hw hs hc ho = pint w t.
-  Proof. exact ((manifold_integral_value w hw hs hc ho).2 t ht)^. Qed.
+  Proof. exact (partition_value_of_eq cint mult IsPart w _ _ t ht). Qed.
 
   (** A form that vanishes has integral [0], through the empty partition. *)
   Example manifold_integral_vanish (w : manifold_form psi Vc n) (hw : IsManifoldForm psi Vc w)
@@ -99,9 +93,8 @@ Section ManifoldIntegral.
     (K : M -> HProp) (cK : IsCompact K) (sK : subset K (Uc i)) (hK : IsSupportedIn psi Vc w K)
     : manifold_integral w hw hs hc ho = cint w i.
   Proof.
-    refine (Trunc_rec _ (exists_partition Uc phi psi Vc w hc)). intros [t ht].
-    exact (manifold_integral_eq w hw hs hc ho t ht
-           @ partition_integral_chart Uc phi psi Vc w hw hs ho i K cK sK hK t ht).
+    exact (partition_value_of_const cint mult IsPart w _ _ (cint w i)
+             (fun t ht => partition_integral_chart Uc phi psi Vc w hw hs ho i K cK sK hK t ht)).
   Qed.
 
   Lemma chart_integral_mult_plus (a b : manifold_form psi Vc n) (hsa : IsSmoothForm Uc phi psi Vc a)
@@ -142,8 +135,7 @@ Section ManifoldIntegral.
     rewrite (manifold_integral_eq _ hw hs hc ho t (ispartitionof_on Uc psi Vc _ t hb h1 _ sp)),
       (manifold_integral_eq a hwa hsa hca ho t (ispartitionof_on Uc psi Vc _ t hb h1 _ sa)),
       (manifold_integral_eq b hwb hsb hcb ho t (ispartitionof_on Uc psi Vc _ t hb h1 _ sb)).
-    unfold partition_integral. rewrite <- sum_list_plus.
-    exact (sum_list_ext_in _ _ t (fun e ie =>
+    exact (partition_value_plus cint mult a b _ t (fun e ie =>
              chart_integral_mult_plus a b hsa hsb hca hcb _ _ (hb e ie))).
   Qed.
 

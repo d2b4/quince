@@ -5,7 +5,8 @@
     through a chart for a form supported in one ([half_integral_chart]), and it is additive
     ([half_integral_plus]).
 
-    Original, the half-space case of [Differential/ManifoldIntegral]. Michor, *Topics in
+    Original, the half-space case of [Differential/ManifoldIntegral], over
+    [PartitionValue]. Michor, *Topics in
     Differential Geometry* (2008), author's PDF, 10.3 (p. 125) and 10.7-10.8 (p. 128), through
     every finite partition of [HalfPartitionIntegral] where Michor takes a partition of unity
     indexed by the atlas. Michor states 10.3 and 10.7 for manifolds without boundary; 10.11
@@ -28,7 +29,7 @@ From Quince.Topology Require Import Space FilterLimit Compact.
 From Quince.Measure Require Import SigmaAlgebra Borel IndicatorReal Integrable IntegralLinear VecSigma
   LebesgueVec.
 From Quince.Differential Require Import LabelSum ChartSum HalfAtlas HalfOrientation HalfForm HalfBump
-  HalfPartition HalfInterior HalfChartIntegral HalfPartitionIntegral.
+  HalfPartition HalfInterior HalfChartIntegral HalfPartitionIntegral PartitionValue.
 
 Local Open Scope hierarchy_scope.
 
@@ -79,23 +80,15 @@ Section HalfIntegral.
 
   (** The number every partition of [w] gives. *)
   Definition HalfIntegralValue (w : hform) : Type
-    := {v : R & forall t, IsPart w t -> pint w t = v}.
+    := PartitionValue cint mult IsPart w.
 
   Lemma ishprop_halfintegralvalue (w : hform) (hc : IsCS w) : IsHProp (HalfIntegralValue w).
-  Proof.
-    apply hprop_allpath. intros [r hr] [r' hr'].
-    apply path_sigma_hprop. cbn.
-    pose proof (exists_half_partition w hc) as c. strip_truncations. destruct c as [t ht].
-    exact ((hr t ht)^ @ hr' t ht).
-  Qed.
+  Proof. exact (ishprop_partitionvalue cint mult IsPart w (exists_half_partition w hc)). Qed.
 
   Definition half_integral_value (w : hform) (hw : IsHF w) (hs : IsSHF w) (hc : IsCS w)
     (ho : IsOr) : HalfIntegralValue w
-    := @Trunc_rec (-1) _ _ (ishprop_halfintegralvalue w hc)
-         (fun c : {t : list (I * (M -> R)) & IsPart w t} =>
-            (pint w c.1;
-             fun t ht => half_partition_integral_unique Uc phi psi Vc w hw hs hc ho t c.1 ht c.2))
-         (exists_half_partition w hc).
+    := partition_value_of cint mult IsPart w (exists_half_partition w hc)
+         (fun t u ht hu => half_partition_integral_unique Uc phi psi Vc w hw hs hc ho t u ht hu).
 
   (** [∫_M ω], on an oriented atlas with boundary. *)
   Definition half_integral (w : hform) (hw : IsHF w) (hs : IsSHF w) (hc : IsCS w) (ho : IsOr) : R
@@ -108,7 +101,7 @@ Section HalfIntegral.
   Theorem half_integral_eq (w : hform) (hw : IsHF w) (hs : IsSHF w) (hc : IsCS w) (ho : IsOr)
     (t : list (I * (M -> R))) (ht : IsPart w t)
     : half_integral w hw hs hc ho = pint w t.
-  Proof. exact ((half_integral_value w hw hs hc ho).2 t ht)^. Qed.
+  Proof. exact (partition_value_of_eq cint mult IsPart w _ _ t ht). Qed.
 
   (** A form that vanishes has integral [0], through the empty partition. *)
   Example half_integral_vanish (w : hform) (hw : IsHF w) (hs : IsSHF w) (hc : IsCS w) (ho : IsOr)
@@ -125,9 +118,8 @@ Section HalfIntegral.
     (i : I) (K : M -> HProp) (cK : IsCompact K) (sK : subset K (Uc i)) (hK : IsSupp w K)
     : half_integral w hw hs hc ho = cint w i.
   Proof.
-    refine (Trunc_rec _ (exists_half_partition w hc)). intros [t ht].
-    exact (half_integral_eq w hw hs hc ho t ht
-           @ half_partition_integral_chart Uc phi psi Vc w hw hs ho i K cK sK hK t ht).
+    exact (partition_value_of_const cint mult IsPart w _ _ (cint w i)
+             (fun t ht => half_partition_integral_chart Uc phi psi Vc w hw hs ho i K cK sK hK t ht)).
   Qed.
 
   Lemma half_chart_integral_mult_plus (a b : hform) (hsa : IsSHF a) (hsb : IsSHF b) (hca : IsCS a)
@@ -168,8 +160,7 @@ Section HalfIntegral.
     rewrite (half_integral_eq _ hw hs hc ho t (ishalfpartitionof_on _ t hb h1 _ sp)),
       (half_integral_eq a hwa hsa hca ho t (ishalfpartitionof_on _ t hb h1 _ sa)),
       (half_integral_eq b hwb hsb hcb ho t (ishalfpartitionof_on _ t hb h1 _ sb)).
-    unfold half_partition_integral. rewrite <- sum_list_plus.
-    exact (sum_list_ext_in _ _ t (fun e ie =>
+    exact (partition_value_plus cint mult a b _ t (fun e ie =>
              half_chart_integral_mult_plus a b hsa hsb hca hcb _ _ (hb e ie))).
   Qed.
 

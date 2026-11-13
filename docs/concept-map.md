@@ -100,30 +100,6 @@ reading lists of sections 22–32, with proof ideas, are under
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-
-S24-5, found by the review of section 24 (2026-11-13): the integral of a
-compactly supported top form is built twice, for an oriented atlas
-(`Differential/ChartIntegral`, `PartitionIntegral`, `ManifoldIntegral`)
-and for an oriented atlas with boundary (`HalfChartIntegral`,
-`HalfPartitionIntegral`, `HalfIntegral`, whose headers call them "the
-half-space case" of the first three). The second copies the first's
-proofs step for step: the local lemmas `integrand_i`, `integrand_j` and
-`top_arith` have one name in both chart files, `chart_integral_split`,
-`chart_integral_swap`, `partition_integral_unique` and
-`partition_integral_chart` reappear with `half_` and the same tactic
-scripts, and `IntegralValue`, its `ishprop`, `_eq`, `_chart` and `_plus`
-likewise. The six files have 1,197 lines. Gains: Michor's double sum
-(10.3) and the choice-free integral proved once, and the absent density
-row (c3) would reuse them rather than copy them a third time. What
-builds on it: `StokesManifold` uses both integrals,
-`DiffeoManifoldIntegral` the first. Fix, one batch: state the double sum
-and the integral value once over an abstract chart integral (a function
-of a chart and a form, additive over a finite list of multiples, with
-one value through two charts for a form supported in their overlap), in
-a new file under `Differential/`, and derive `partition_integral_unique`,
-`manifold_integral` and their `half_` forms from it, deleting the copied
-proofs; the chart-level files stay.
-
 S24-6, found by the review of section 24 (2026-11-13): that being
 multilinear and alternating is a proposition is proved three times, as a
 `Local Lemma ishprop_form_at` with one script in

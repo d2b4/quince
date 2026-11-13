@@ -4,7 +4,8 @@
     partitions give one value on an oriented atlas ([partition_integral_unique]), by the double
     sum through the products [ρ σ], each supported in an overlap.
 
-    Original, over [Differential/ChartSum], [CompactIntegrable] and [Orientation]. Michor,
+    Original, over [Differential/ChartSum], [CompactIntegrable], [Orientation] and
+    [PartitionValue], whose double sum gives [partition_integral_unique]. Michor,
     *Topics in Differential Geometry* (2008), author's PDF, 10.3 (p. 125), the double sum in the
     lemma there, for one atlas, and 10.7 (p. 128), the oriented integral. Michor's [f_α] are a
     partition of unity indexed by the atlas with [supp(f_α) ⊂ U_α]; a partition here is a finite
@@ -27,7 +28,7 @@ From Quince.Topology Require Import Space Compact.
 From Quince.Measure Require Import SigmaAlgebra Borel MeasurableReal IndicatorReal Integrable
   IntegralLinear VecSigma LebesgueVec.
 From Quince.Differential Require Import Chart Atlas ManifoldForm FormChart SmoothForm Orientation
-  BumpCover Partition LabelSum ChartIntegral CompactIntegrable ChartSum.
+  BumpCover Partition LabelSum ChartIntegral CompactIntegrable ChartSum PartitionValue.
 
 Local Open Scope hierarchy_scope.
 
@@ -148,14 +149,10 @@ Section PartitionIntegral.
     (hu : IsPartitionOf w u)
     : partition_integral w t = partition_integral w u.
   Proof.
-    unfold partition_integral.
-    rewrite (sum_list_ext_in _ _ t
-               (fun e ie => chart_integral_split w hs hc _ _ (fst ht e ie) u hu)).
-    rewrite (sum_list_ext_in _ (fun b => sum_list (fun e => cint (mult (snd e) (mult (snd b) w)) (fst b)) t) u
-               (fun b ib => chart_integral_split w hs hc _ _ (fst hu b ib) t ht)).
-    refine (sum_list_swap _ t u @ _).
-    refine (sum_list_ext_in _ _ u (fun b ib => sum_list_ext_in _ _ t (fun e ie => _))).
-    exact (chart_integral_swap w hw hs ho _ _ _ _ (fst ht e ie) (fst hu b ib)).
+    exact (partition_value_unique cint mult (fun i f => IsBumpIn psi Vc (Uc i) f) w
+             (IsPartitionOf w) (fun s hp => fst hp)
+             (fun f i hb s hp => chart_integral_split w hs hc f i hb s hp)
+             (fun f g i j hf hg => chart_integral_swap w hw hs ho f g i j hf hg) t u ht hu).
   Qed.
 
   (** Through one chart, when the form is supported in it. *)
