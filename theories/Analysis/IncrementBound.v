@@ -33,7 +33,7 @@ From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import Operations Notations.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities MinMax Abs Dist Completeness.
 From Quince.Numbers Require Import Linarith.
-From Quince.Analysis Require Import Sequences FunctionLimits Derivatives.
+From Quince.Analysis Require Import Sequences Derivatives.
 Local Open Scope hierarchy_scope.
 
 (** * 1. The increment near a point *)

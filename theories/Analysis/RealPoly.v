@@ -28,7 +28,7 @@ From Quince.Hierarchy Require Import List Operations Notations.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Pow MinMax Abs
   AbsTriangle.
 From Quince.Numbers Require Import Linarith.
-From Quince.Analysis Require Import Exp ExpPolyDecay FunctionLimits Derivatives.
+From Quince.Analysis Require Import Exp ExpPolyDecay Derivatives.
 
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.

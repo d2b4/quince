@@ -34,9 +34,9 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import FinSets Operations Notations Orders Subsets.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities MinMax.
+From Quince.Reals Require Import Axioms Derived Ring Order MinMax.
 From Quince.Combinatorics Require Import ListSum.
-From Quince.Algebra Require Import Module ModuleHom FreeModule Matrix MatrixRing.
+From Quince.Algebra Require Import Module FreeModule Matrix MatrixRing.
 From Quince.LinearAlgebra Require Import DotProduct.
 From Quince.Analysis Require Import FrechetDerivative VecChainRule
   DirectionalDerivative Gradient PartialIncrement ContinuousPartials OpenVec.

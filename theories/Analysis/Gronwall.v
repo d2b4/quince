@@ -24,7 +24,7 @@ From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
 From Quince.Numbers Require Import Linarith.
-From Quince.Analysis Require Import Exp ExpDerivative Continuity Derivatives MeanValue Primitive
+From Quince.Analysis Require Import Exp Continuity Derivatives MeanValue Primitive
   ImproperExp.
 
 Local Open Scope hierarchy_scope.

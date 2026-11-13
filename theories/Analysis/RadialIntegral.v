@@ -28,10 +28,9 @@ From Quince.Hierarchy Require Import FinSets Operations Notations.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Dist MinMax
   Pow.
 From Quince.Numbers Require Import Linarith.
-From Quince.Combinatorics Require Import ListSum.
 From Quince.Algebra Require Import Module FreeModule.
 From Quince.LinearAlgebra Require Import DotProduct.
-From Quince.Analysis Require Import Continuity Derivatives ChainRule Integral IntegralLinear
+From Quince.Analysis Require Import Continuity Derivatives ChainRule Integral
   IntegralRel IntegralContinuous ExtremeValue ParamContinuity ParamDerivative JointContinuity
   JointContinuityVec FrechetDerivative ContinuityVec OpenVec OpenSubsets PartialIncrement.
 

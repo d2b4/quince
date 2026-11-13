@@ -34,8 +34,8 @@
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist MinMax Pow.
-From Quince.Analysis Require Import Exp Ln LnDerivative Rpower Continuity Derivatives ChainRule
-  TrigSeries TrigDerivative TrigBounds Integral IntegralLinear Improper ImproperLeft ImproperShift
+From Quince.Analysis Require Import Exp Ln LnDerivative Rpower Derivatives ChainRule
+  TrigSeries TrigDerivative Integral IntegralLinear Improper ImproperLeft ImproperShift
   ImproperExp ImproperPower ImproperPiecewise ExpPolyDecay GammaReal GammaComplex Complex.
 From Quince.Numbers Require Import Linarith.
 

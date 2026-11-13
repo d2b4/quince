@@ -99,27 +99,3 @@ reading lists of sections 22–32, with proof ideas, are under
 ## Known defects, in the order the process takes them
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
-
-S5-27, found by the review of section 5 (2026-11-12): 19 of the 33 files
-added under `Analysis/` since the last review (`c58b4ec0`) import 35
-Quince modules they compile without. The candidates were the imports a
-file's `.glob` never references, less tactic and instance modules
-(`Ring`, `Linarith`, `Operations`, `Orders`, `Order`); each file compiled
-with its whole list removed, in a scratch copy against the built tree:
-`BetaHalfLine`: Abs ChainRule; `CylinderIntegral`: EuclideanNorm
-Derivatives ChainRule IntegralRel ParamDerivative JointContinuity
-OpenSubsets PartialIncrement Module; `CylinderPartial`: IntegralLinear;
-`GammaComplex`: TrigDerivative; `GammaComplexRecurrence`: Continuity
-TrigBounds; `GammaDuplication`: Exp GammaRecurrence; `Gronwall`: ExpDerivative;
-`IncrementBound`, `RealPoly`, `SmoothStep`: FunctionLimits each;
-`IntegralPositive`: List Field Abs; `IteratedLogError`: Ln;
-`IteratedLogRecipStep`: IteratedLogStep; `LogConvexImproper`: Exp Ln
-ConvexFunction Inequalities; `RadialContinuity`: IntegralRel;
-`RadialIntegral`: ListSum IntegralLinear; `SubstitutionOn`:
-IntegralContinuous; `ProductRange`: Inequalities; `OpenSubsets`:
-ModuleHom Inequalities. Gains: shorter rebuilds, and imports that say
-what a file uses ([imports-and-layers.md](standards/imports-and-layers.md)).
-What builds on it: a file further up that relied on one of these loads
-fails once it is removed; the fix finds it in the full build. Fix, one
-batch: remove the 35 imports, build, and add each to any file further up
-that then fails.

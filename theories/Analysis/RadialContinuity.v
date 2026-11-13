@@ -33,7 +33,7 @@ From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsT
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import Module FreeModule.
 From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm.
-From Quince.Analysis Require Import Sequences Integral IntegralLinear IntegralRel ParamCover
+From Quince.Analysis Require Import Sequences Integral IntegralLinear ParamCover
   ParamContinuity FrechetDerivative ContinuityVec VectorBounds Sqrt OpenVec
   RadialIntegral.
 

@@ -30,7 +30,7 @@ From Quince.Hierarchy Require Import List Operations Notations.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Archimedean Pow Abs
   Dist.
 From Quince.Numbers Require Import Linarith.
-From Quince.Analysis Require Import Exp ExpDerivative FunctionLimits Derivatives ChainRule
+From Quince.Analysis Require Import Exp ExpDerivative Derivatives ChainRule
   Reciprocal RealPoly.
 
 Local Open Scope hierarchy_scope.

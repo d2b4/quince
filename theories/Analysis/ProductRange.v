@@ -16,7 +16,7 @@
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations RangeSum.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
+From Quince.Reals Require Import Axioms Derived Ring Order.
 From Quince.Analysis Require Import InfiniteProduct.
 
 Local Open Scope hierarchy_scope.

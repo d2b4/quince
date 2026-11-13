@@ -30,8 +30,8 @@
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
-From Quince.Analysis Require Import Exp Ln Rpower Sqrt Pi ConvexSet ConvexFunction GammaReal
-  GammaRecurrence GammaConvex GammaHalf LogConvexUnique BohrMollerup.
+From Quince.Analysis Require Import Ln Rpower Sqrt Pi ConvexSet ConvexFunction GammaReal
+  GammaConvex GammaHalf LogConvexUnique BohrMollerup.
 From Quince.Numbers Require Import Linarith.
 
 Local Open Scope hierarchy_scope.

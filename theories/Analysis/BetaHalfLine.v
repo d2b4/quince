@@ -30,8 +30,8 @@
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders.
 From Quince.Hierarchy Require DecField.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs MinMax Archimedean.
-From Quince.Analysis Require Import Exp Ln Rpower Continuity Derivatives ChainRule Reciprocal
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities MinMax Archimedean.
+From Quince.Analysis Require Import Exp Ln Rpower Continuity Derivatives Reciprocal
   Integral IntegralContinuous IntegralLinear Improper ImproperLeft ImproperPower BetaReal
   SubstitutionOn.
 From Quince.Numbers Require Import Linarith.

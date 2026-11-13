@@ -28,7 +28,7 @@ From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities MinMax.
 From Quince.Analysis Require Import Continuity Derivatives ChainRule ExtremeValue Integral.
-From Quince.Analysis Require Import IntegralContinuous Primitive FTC ImproperShift.
+From Quince.Analysis Require Import Primitive FTC ImproperShift.
 Local Open Scope hierarchy_scope.
 
 (** * 1. The clamped integrand *)

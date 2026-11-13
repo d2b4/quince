@@ -16,7 +16,7 @@ From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsT
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import Module FreeModule.
 From Quince.LinearAlgebra Require Import DotProduct.
-From Quince.Analysis Require Import Derivatives ChainRule Integral IntegralLinear IntegralRel
+From Quince.Analysis Require Import Derivatives ChainRule Integral IntegralRel
   IntegralContinuous ParamContinuity ParamDerivative JointContinuity JointContinuityVec
   FrechetDerivative ContinuityVec OpenVec OpenSubsets PartialIncrement CylinderIntegral.
 

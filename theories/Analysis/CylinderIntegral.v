@@ -21,11 +21,11 @@ From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import FinSets FinSnoc Operations Notations.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Dist MinMax.
 From Quince.Numbers Require Import Linarith.
-From Quince.Algebra Require Import Module FreeModule.
-From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm.
-From Quince.Analysis Require Import Sequences Continuity Derivatives ChainRule Integral IntegralLinear
-  IntegralRel IntegralContinuous ParamContinuity ParamDerivative ParamCover JointContinuity
-  JointContinuityVec FrechetDerivative ContinuityVec OpenVec OpenSubsets PartialIncrement
+From Quince.Algebra Require Import FreeModule.
+From Quince.LinearAlgebra Require Import DotProduct.
+From Quince.Analysis Require Import Sequences Continuity Integral IntegralLinear
+  IntegralContinuous ParamContinuity ParamCover
+  JointContinuityVec FrechetDerivative ContinuityVec OpenVec
   RadialContinuity.
 
 Local Open Scope hierarchy_scope.

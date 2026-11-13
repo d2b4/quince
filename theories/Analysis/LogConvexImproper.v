@@ -34,9 +34,9 @@
 
 From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
+From Quince.Reals Require Import Axioms Derived Ring Order.
 From Quince.Algebra Require Import Module Convex.
-From Quince.Analysis Require Import Exp Ln Rpower ConvexFunction ImproperLeft ImproperRight
+From Quince.Analysis Require Import Rpower ImproperLeft ImproperRight
   LogConvex LogConvexIntegral.
 From Quince.Numbers Require Import Linarith.
 

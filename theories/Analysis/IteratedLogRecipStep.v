@@ -33,7 +33,7 @@ From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders DecField RangeSum.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Archimedean.
 From Quince.Numbers Require Import Linarith.
-From Quince.Analysis Require Import Ln Rpower IteratedLog IteratedLogSeries IteratedLogStep
+From Quince.Analysis Require Import Ln Rpower IteratedLog IteratedLogSeries
   IteratedLogRecip.
 
 Local Open Scope hierarchy_scope.

@@ -32,7 +32,7 @@ From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
 From Quince.Analysis Require Import Exp Ln LnDerivative Rpower Continuity Derivatives TrigSeries
-  TrigDerivative TrigBounds Integral IntegralContinuous Improper ImproperLeft ImproperShift
+  TrigBounds Integral IntegralContinuous Improper ImproperLeft ImproperShift
   ImproperExp ImproperPower ImproperAbsolute GammaReal Complex.
 From Quince.Numbers Require Import Linarith.
 
