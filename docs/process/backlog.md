@@ -437,6 +437,17 @@ maintain status columns. Pitfalls met while proving are in
   derivatives of the two parts by differentiation under an improper
   integral (`Analysis/ParamDerivative` covers proper integrals only).
   Either is a row of its own, for the owner, before (b4b).
+- 2026-11-13: map row The Gamma function (d3) in
+  `docs/concept-map/05-analysis.md` is blocked: `B (p, q) = Γ p Γ q / Γ (p + q)`
+  for complex `p, q` has no complex `B` to state it on, and neither proof
+  route has its rows. The real proof (`Analysis/BetaGamma`) goes through
+  Bohr–Mollerup, which has no complex form. Analytic continuation from the
+  reals needs both sides holomorphic in `p` and `q`, the gap (b4b) waits on
+  (backlog, 2026-11-12). The classical proof writes `Γ p Γ q` as a double
+  integral over `(0, ∞)²`, substitutes `t = s w` and swaps the order; that
+  needs `GammaComplex`'s improper integrals read as Lebesgue integrals on
+  the half-line, with `Measure/ComplexFubini` for the swap. Either is a row
+  of its own, for the owner, before (d3).
 - 2026-11-12: `scripts/verify.py` took 526 s of its 570 s bound in batch
   118, after header-only edits to 17 `theories/Numbers/` files (batch
   117's run, after new Analysis files, took about 490 s). Most of it is
