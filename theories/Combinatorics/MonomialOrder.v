@@ -8,7 +8,8 @@
     its variables ([csort_nat_perm]). The completeness proofs of
     [nat_norm]'s and [cring_paths]' normal forms,
     Combinatorics/NatNormalComplete.v and
-    Algebra/CRingNormalComplete.v, build on these.
+    Algebra/CRingTermOrder.v to Algebra/CRingNormalComplete.v, build
+    on these.
 
     Original: the textbook argument that insertion sort by a total
     order is canonical on permutations. Moved on 2026-11-12 from

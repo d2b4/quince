@@ -100,15 +100,4 @@ reading lists of sections 22–32, with proof ideas, are under
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-S4-24, found by the review of section 4 (2026-11-12):
-`Algebra/CRingNormalComplete` has 558 lines, over twice the guideline of
-[file-layout.md](standards/file-layout.md), in six parts on separate
-subjects: the order on terms and cancelling an inserted opposite pair
-(sections 1–2, about 165 lines), the relation `zperm` (section 3,
-about 110 lines), products of lists of terms (section 4, about 175
-lines), and `cx_equiv` with completeness (sections 5–6, about 60
-lines). Gains: files of one subject each, the definitions `zperm` and
-`cx_equiv` heading their own files. What builds on it: no file imports
-it. Fix, one batch: split it into four files along those lines, each with its
-header and ledger row, and name all four in the map row Semiring
-normalisation (b2).
+(none)
