@@ -100,3 +100,176 @@ reading lists of sections 22–32, with proof ideas, are under
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
+
+S24-4, found by the review of section 24 (2026-11-13): the strict
+comparison of squares on `R` proved five times, in four sections, while
+the non-strict forms each have one home (`Hierarchy/OrderedSquares`'s
+`square_le` and `le_of_square_le`, `Reals/AbsTriangle`'s
+`sq_le_of_abs_le`). `Differential/FDerivEuclid`'s `sqr_lt_compat`
+(`0 ≤ a`, `a < b` give `a a < b b`); `Differential/CylinderAtlas`'s
+`sqr_lt_of_abs_lt` (`|x| < e` gives `x x < e e`); `Topology/EuclideanCompact`'s
+`lt_of_mult_self_lt` (`0 ≤ a`, `0 ≤ b`, `a a < b b` give `a < b`);
+`Analysis/Sqrt`'s `abs_lt_of_sqr_lt` (`0 < e`, `x x < e e` give `|x| < e`)
+and `Differential/DetMeasurable`'s `abs_lt_of_sq_lt`, the same with
+`0 ≤ b`. Gains: one statement where a search finds it, and three proofs
+fewer. What builds on it: `abs_lt_of_sqr_lt` is used in eleven files
+(`Analysis/JointContinuityVec`, `RadialContinuity`, `RecursionBound`,
+`ProductDivergent`, `Fourier/RiemannLebesgue`, `Measure/VecOpenSigma`
+and five of `Differential/`), `abs_lt_of_sq_lt` in `HalfInterior` and
+`ChartIntegral`, `sqr_lt_compat` in `InverseFunctionRn`,
+`lt_of_mult_self_lt` in `Topology/SupContinuous`. Fix, one batch: state
+the four forms once beside `sq_le_of_abs_le` (or in `Analysis/Sqrt` if
+`linarith` is needed and `Reals/` cannot load it), `abs_lt_of_sqr_lt`
+under `0 ≤ e`, delete the other copies and point their users there.
+
+S24-5, found by the review of section 24 (2026-11-13): the integral of a
+compactly supported top form is built twice, for an oriented atlas
+(`Differential/ChartIntegral`, `PartitionIntegral`, `ManifoldIntegral`)
+and for an oriented atlas with boundary (`HalfChartIntegral`,
+`HalfPartitionIntegral`, `HalfIntegral`, whose headers call them "the
+half-space case" of the first three). The second copies the first's
+proofs step for step: the local lemmas `integrand_i`, `integrand_j` and
+`top_arith` have one name in both chart files, `chart_integral_split`,
+`chart_integral_swap`, `partition_integral_unique` and
+`partition_integral_chart` reappear with `half_` and the same tactic
+scripts, and `IntegralValue`, its `ishprop`, `_eq`, `_chart` and `_plus`
+likewise. The six files have 1,197 lines. Gains: Michor's double sum
+(10.3) and the choice-free integral proved once, and the absent density
+row (c3) would reuse them rather than copy them a third time. What
+builds on it: `StokesManifold` uses both integrals,
+`DiffeoManifoldIntegral` the first. Fix, one batch: state the double sum
+and the integral value once over an abstract chart integral (a function
+of a chart and a form, additive over a finite list of multiples, with
+one value through two charts for a form supported in their overlap), in
+a new file under `Differential/`, and derive `partition_integral_unique`,
+`manifold_integral` and their `half_` forms from it, deleting the copied
+proofs; the chart-level files stay.
+
+S24-6, found by the review of section 24 (2026-11-13): that being
+multilinear and alternating is a proposition is proved three times, as a
+`Local Lemma ishprop_form_at` with one script in
+`Differential/HalfFormDeriv`, `BoundaryForm` and `ManifoldExtDeriv`
+(public there), each proving `IsHProp (IsMultilinear f)` inline;
+`Tensor/Multilinear` has no such instance. Gains: an instance where the
+class is defined, found by `exact _`, and three proofs fewer. What builds
+on it: the three lemmas' callers, one each. Fix, one batch: an instance
+`ishprop_ismultilinear` in `Tensor/Multilinear` (the target a set), and
+the three lemmas replaced by `exact _`.
+
+S24-7, found by the review of section 24 (2026-11-13):
+`Differential/HalfFormDeriv` has 425 lines and splits by subject: its
+sections 1-3 (lines 40-240) are the derivative of a reading on a
+half-open set of `R`ⁿ⁺¹ (`IsSmoothHalfReading`, `half_ext_deriv`, its
+sums and support), used by `StokesHalfReading`; sections 4-5 are `half_d`
+on an atlas with boundary and its naturality, used by `StokesManifold`,
+as `ExtDeriv` and `ManifoldExtDeriv` are two files. Gains: the line
+guideline, and `StokesHalfReading` no longer loads the atlas part. What
+builds on it: those two files. Fix, one batch: move sections 4-5 to a new
+file `Differential/HalfAtlasExtDeriv` with its own header and ledger row,
+and point `StokesManifold` at it.
+
+S24-8, found by the review of section 24 (2026-11-13): 263 Quince imports
+in 95 of the files the section's rows name that the file compiles
+without. Each file's imports whose declared names it never mentions
+(modules of notations or instances among them, unlike S23-6) were removed
+together from a scratch copy compiled against the built tree; where that
+failed, each was removed alone, and those listed compiled alone (removed
+together they may not, so the fix adds back any one a file needs). Four
+single removals timed out and are not listed. `Analysis/ContinuousPartials`: Derivatives; `Analysis/VecChainRule`:
+Matrix; `Differential/BoundaryChart`: ListSum EuclideanNorm CkOn
+SmoothOn; `Differential/BoundaryForm`: FiniteSumRing CompactSubspace CkOn
+DetFirstRow; `Differential/BoundaryOrientation`: DotProduct Derivatives
+FunctionLimits PartialIncrement CkOn SmoothMap VecInsert HalfBoundary;
+`Differential/BumpCover`: DotProduct OpenVec; `Differential/BumpSum`:
+ClosedBall; `Differential/ChartExtDeriv`: MatrixRing ListSum FiniteSum
+FiniteClosure SmoothLocal FormPartials; `Differential/ChartExtend`:
+Hausdorff; `Differential/ChartIntegral`: SmoothOn;
+`Differential/ChartSum`: RangeSum Compact SigmaAlgebra FormChart
+Orientation BumpCover Partition; `Differential/CkOn`: ListTheory
+OpenSubsets; `Differential/CkOnCompose`: DotProduct Gradient;
+`Differential/ClosedBall`: RealMetric SmoothOn;
+`Differential/CompactIntegrable`: SmoothOn FormChart;
+`Differential/CompactSupportForm`: Derivatives IteratedPartialsOpen;
+`Differential/Cotangent`: FiniteSumRing Hausdorff;
+`Differential/CrossChart`: Matrix OpenVec SigmaAlgebra MeasurableMap
+SmoothOn TransitionJacobian; `Differential/CylinderField`:
+PartialIncrement OpenVec SmoothMap; `Differential/CylinderSmooth`:
+IteratedPartialsOpen; `Differential/DeRham`: CkOn ExtDeriv;
+`Differential/DeRhamPullback`: ExtDeriv; `Differential/DeRhamStar`:
+OpenSubsets; `Differential/DetMeasurable`: HPropLattice
+FrechetDerivative; `Differential/DiffeoIntegral`: HPropLattice OpenVec
+OpenSubsets Metric CompactBox EuclideanCompact MeasureLimits ExtendedSup;
+`Differential/DiffeoLsc`: HPropLattice DotProduct FrechetDerivative
+ContinuityVec ContinuityDet; `Differential/DiffeoManifoldIntegral`:
+CompactIntegrable; `Differential/DiffeoMeasurableEq`: HPropLattice
+IntegralScaling; `Differential/ExtDeriv`: Update;
+`Differential/ExtDerivExpand`: Wedge; `Differential/FormChart`: Matrix
+MatrixRing Hausdorff TangentMap; `Differential/FormCutoff`: CkOn;
+`Differential/FormPartials`: IteratedPartialsOpen;
+`Differential/FormSums`: TaylorPoly; `Differential/Forms`: Update
+TaylorPoly; `Differential/HalfAtlas`: DotProduct CkOn;
+`Differential/HalfBoundary`: Derivatives PartialIncrement CkOn;
+`Differential/HalfBump`: OpenVec OpenSubsets;
+`Differential/HalfChartIntegral`: SigmaAlgebra HalfSpace;
+`Differential/HalfForm`: Matrix HalfSpace; `Differential/HalfFormDeriv`:
+PartialIncrement SmoothLocal; `Differential/HalfIntegral`: SigmaAlgebra;
+`Differential/HalfInterior`: CompactBox SmoothOn ClosedBall;
+`Differential/HalfJacobian`: Derivatives OpenVec;
+`Differential/HalfJacobianTop`: MatrixRing FrechetDerivative
+PartialIncrement CkOn; `Differential/HalfNull`: MeasurableMap;
+`Differential/HalfOrientation`: VecInsert; `Differential/HalfPartition`:
+OpenVec HalfSpace; `Differential/HalfPartitionIntegral`: HalfSpace
+HalfHull; `Differential/HomotopyOp`: OpenSubsets IteratedPartialsOpen;
+`Differential/HomotopyOpForm`: Update; `Differential/LocalSum`: OpenVec
+CkOn SmoothOn; `Differential/ManifoldClosedForms`: Update Hausdorff
+OpenVec PartialIncrement IteratedPartialsOpen FormPartials ExtDeriv;
+`Differential/ManifoldCylinderOp`: List OpenVec CkOn ExtDeriv SmoothMap
+SmoothForm ChartExtDeriv; `Differential/ManifoldDeRham`: List Hausdorff
+OpenVec PartialIncrement ExtDeriv SmoothForm ChartExtDeriv;
+`Differential/ManifoldDeRhamHomotopy`: OpenVec ExtDeriv Tangent;
+`Differential/ManifoldDeRhamPullback`: Hausdorff OpenVec;
+`Differential/ManifoldExtDeriv`: ListSum Matrix Hausdorff OpenVec
+PartialIncrement IteratedPartialsOpen SmoothOn;
+`Differential/ManifoldFormPullback`: Wedge;
+`Differential/ManifoldIntegral`: RangeSum SigmaAlgebra FormChart
+Partition; `Differential/Orientation`: Matrix ChartJacobian;
+`Differential/OrientationAtlas`: PartialIncrement OpenVec OpenSubsets;
+`Differential/PartitionExists`: SigmaAlgebra FormChart SmoothForm
+Orientation; `Differential/PartitionIntegral`: RangeSum SigmaAlgebra
+FormChart Partition; `Differential/PrependAlternating`: SymmetricGroup
+WedgeOneLast; `Differential/Pullback`: Wedge IteratedPartialsOpen;
+`Differential/PullbackExtDeriv`: FiniteSumTypes;
+`Differential/PullbackPartials`: PartialIncrement;
+`Differential/ReflectedChart`: FrechetDerivative;
+`Differential/SmoothForm`: Matrix MatrixRing FiniteType FiniteClosure
+PartialIncrement; `Differential/SmoothInv`: ClosedBall;
+`Differential/SmoothOn`: DotProduct FrechetDerivative;
+`Differential/SmoothOne`: PartialIncrement; `Differential/SmoothPlateau`:
+ClosedBall; `Differential/StarContraction`: MatrixRing;
+`Differential/StokesBox`: DotProduct Continuity FrechetDerivative
+SigmaAlgebra MeasurableMap Measure IteratedPartialsOpen;
+`Differential/StokesBoxGeneral`: DotProduct FunctionLimits Continuity
+FrechetDerivative SigmaAlgebra MeasurableMap Measure Integral
+IteratedPartialsOpen; `Differential/StokesBoxOn`: DotProduct
+FunctionLimits Continuity SigmaAlgebra MeasurableMap Measure
+IteratedPartialsOpen PullbackPartials; `Differential/StokesChain`:
+VecInsert StokesBox; `Differential/StokesCube`: MatrixRing;
+`Differential/StokesCubeOn`: Matrix; `Differential/StokesHalf`:
+SigmaAlgebra MeasurableMap Measure Integral FormPartials ExtDerivExpand;
+`Differential/StokesHalfReading`: CompactBox HalfHull HalfExtDeriv;
+`Differential/TangentBasis`: OpenVec Compact Hausdorff;
+`Differential/TangentChart`: OpenVec PartialIncrement RadialIntegral
+Compact Hausdorff CkOn; `Differential/TangentLocal`: Compact;
+`Differential/TransitionDiffeo`: Matrix OpenVec SmoothOn ChartJacobian;
+`Differential/TransitionJacobian`: Derivatives SmoothOn Forms;
+`Differential/VectorField`: Hausdorff; `Measure/DyadicSteps`:
+MeasurableExtended; `Measure/VecOpenSigma`: HPropLattice DotProduct;
+`Tensor/WedgeOne`: FiniteSum FiniteSumTypes FinArith BlockSign
+PermExtend; `Tensor/WedgeOneLast`: Update FinArith; `Topology/Subspace`:
+HPropLattice; `Topology/SupContinuous`: OpenVec InnerNorm.
+Gains: the standard of `imports-and-layers.md`, and fewer loads in the
+slowest part of the build. What builds on it: nothing. Fix, one batch
+(two, split by file name, if the build runs past the bound): remove them
+with a script that keeps line breaks, build each file, add back any one a
+file then needs; the full build shows whether a file further up relied on
+a removed load.
