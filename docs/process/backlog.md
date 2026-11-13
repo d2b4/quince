@@ -568,3 +568,11 @@ maintain status columns. Pitfalls met while proving are in
   the same ground: outer measure and measures (chapter 2), the integral
   with monotone and dominated convergence (3.11, 3.31), and products with
   Tonelli's and Fubini's theorems (section 5B).
+- 2026-11-12: `Analysis/RobbinsSiegmundPath` and `Probability/RobbinsSiegmund`
+  cite H. Robbins and D. Siegmund, "A convergence theorem for non negative
+  almost supermartingales and some applications", in *Optimizing Methods in
+  Statistics* (ed. J. S. Rustagi, Academic Press, 1971; these details from
+  memory, unchecked), which is not in the library; the citation sweep (batch 156) recorded "source unread". Read the
+  theorem, with its page, and record the verdicts in
+  `docs/sources/citation-sweep/14-optimisation.md`, or cite a work that can be
+  read.

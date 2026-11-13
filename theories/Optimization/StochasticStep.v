@@ -10,9 +10,15 @@
     [2γL ≤ 1], and the distance with it at most [(1 - γμ) |x - xs|²] for
     a [μ]-strongly convex one when [γL ≤ 1].
 
-    Original; Garrigos and Gower, *Handbook of Convergence Theorems for
-    (Stochastic) Gradient Methods*, arXiv 2301.11235, for the
-    statements.
+    Original. Garrigos and Gower, *Handbook of Convergence Theorems for
+    (Stochastic) Gradient Methods*, arXiv 2301.11235v3, state
+    [|g x|² ≤ 2L (f x - inf f)] as Lemma 2.28, (11), p. 13. The one-step
+    bounds are steps of their proofs of Theorems 5.3 (p. 26) and 5.8
+    (p. 29), stated there as no result of their own: those proofs bound
+    the noise of a sum of [L_max]-smooth functions through the variance
+    transfer Lemma 4.20 (p. 25), with steps up to [1/(4 L_max)] and
+    below [1/(2 L_max)]; here the noise [u] is a separate term and the
+    steps satisfy [2γL ≤ 1] and [γL ≤ 1]. The recursions are not there.
 
     Contents:
     1. Two recursions on real sequences

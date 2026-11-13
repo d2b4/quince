@@ -115,11 +115,11 @@ none overstated, but one cited the wrong page and one the wrong section.
 
 | Verdict | Files |
 | --- | --- |
-| matches | 1108 |
-| differs, says so | 738 |
-| overstated, reworded | 345 |
+| matches | 1118 |
+| differs, says so | 746 |
+| overstated, reworded | 350 |
 | wrong result or page | 213 |
-| source unread | 111 |
+| source unread | 113 |
 
 ## Report (2026-11-11)
 
@@ -270,6 +270,7 @@ proposes map rows.
 | 11. Linear algebra | 49 | 25 | [11-linear-algebra.md](citation-sweep/11-linear-algebra.md) |
 | 12. Topology and metric spaces | 7 | 1 | [12-topology.md](citation-sweep/12-topology.md) |
 | 13. Measure theory | 44 | 11 | [13-measure-theory.md](citation-sweep/13-measure-theory.md) |
+| 14. Optimisation | 25 | 8 | [14-optimisation.md](citation-sweep/14-optimisation.md) |
 | 15. Markov decision processes and reinforcement learning | 14 | 6 | [15-mdp.md](citation-sweep/15-mdp.md) |
 | 17. Rewriting and the metatheory of dependent type theory | 284 | 40 | [17-type-theory.md](citation-sweep/17-type-theory.md) |
 | 18. Computational complexity | 31 | 11 | [18-complexity.md](citation-sweep/18-complexity.md) |

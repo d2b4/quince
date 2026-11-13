@@ -9,9 +9,11 @@
     equations, minimises it, by section 11's [least_squares_iff_normal]
     over the reals' decidable paths.
 
-    Original; Boyd and Vandenberghe, *Convex Optimization*, sections
-    3.1.3 and 4.2.3 (least squares as an unconstrained convex problem),
-    for the statements.
+    Original; Boyd and Vandenberghe, *Convex Optimization* (2004,
+    seventh printing 2009), section 3.1.3, (3.2), p. 69, and section
+    4.2.3, Example 4.5, p. 140, for the statements: least squares is
+    that example's quadratic with [P = 2 AᵀA], and of its criterion
+    [P x + q = 0] this file proves that a solution minimises.
 
     Contents:
     1. The supporting gradient of the residual sum of squares

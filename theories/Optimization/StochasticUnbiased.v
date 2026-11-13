@@ -14,9 +14,13 @@
     that the rates assume, since [|a b| ≤ a² + b²] and a coordinate's
     square is at most the squared norm.
 
-    Original; Garrigos and Gower, *Handbook of Convergence Theorems for
-    (Stochastic) Gradient Methods*, arXiv 2301.11235, for the
-    statements.
+    Original. Garrigos and Gower, *Handbook of Convergence Theorems for
+    (Stochastic) Gradient Methods*, arXiv 2301.11235v3, Remark 5.2
+    (p. 25), note that [E (∇f_i (x^t) | x^t) = ∇f (x^t)] when [i] is
+    sampled uniformly from a finite sum; here the conditional
+    unbiasedness is a hypothesis, for any filtration, and the
+    orthogonality it gives, which their proof of Theorem 5.3 (p. 26)
+    uses without stating it, is this file's.
 
     Contents:
     1. Conditional unbiasedness

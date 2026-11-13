@@ -12,9 +12,11 @@
     [|X t - xs|² → 0], since then [Z t = γ t μ |X t - xs|²] with
     [Σ γ t μ] divergent.
 
-    Original; Garrigos and Gower, *Handbook of Convergence Theorems for
-    (Stochastic) Gradient Methods*, arXiv 2301.11235, for the
-    statements; Robbins and Siegmund (1971) for the method.
+    Original. Garrigos and Gower, *Handbook of Convergence Theorems for
+    (Stochastic) Gradient Methods*, arXiv 2301.11235v3, whose setting
+    [Optimization/StochasticSets] follows, prove rates in expectation
+    only and state no almost-sure convergence of SGD; the method is
+    Robbins and Siegmund (1971), not read here.
 
     Contents:
     1. Almost-sure convergence

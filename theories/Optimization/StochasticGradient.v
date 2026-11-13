@@ -14,10 +14,17 @@
     also [μ]-strongly convex and [γ ≤ 1/L],
     [E |X t - xs|² ≤ (1 - γμ)^t E |X 0 - xs|² + γ σ² / μ].
 
-    Original; Garrigos and Gower, *Handbook of Convergence Theorems for
-    (Stochastic) Gradient Methods*, arXiv 2301.11235, the rates of SGD
-    for smooth convex and smooth strongly convex functions, in their
-    bounded-variance form, for the statements.
+    Original. Garrigos and Gower, *Handbook of Convergence Theorems for
+    (Stochastic) Gradient Methods*, arXiv 2301.11235v3, Theorems 5.3
+    (p. 26) and 5.8 (pp. 28–29), give these rates for a sum of
+    [L_max]-smooth convex functions sampled uniformly, with the gradient
+    noise [σ_f*] at a minimiser in place of a bound on the variance,
+    steps up to [1/(4 L_max)] and below [1/(2 L_max)], and Theorem 5.3
+    for the weighted average of the iterates; they state no
+    bounded-variance form. This file proves the bounded-variance
+    analogues by the same expansion of the squared distance, with a
+    constant step and the sum of the expected gaps in place of the
+    average.
 
     Contents:
     1. The expected step

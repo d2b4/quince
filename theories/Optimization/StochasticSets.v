@@ -17,9 +17,13 @@
     Robbins-Siegmund lemma, which [Optimization/StochasticAlmostSure]
     applies.
 
-    Original; Garrigos and Gower, *Handbook of Convergence Theorems for
-    (Stochastic) Gradient Methods*, arXiv 2301.11235, for the
-    statements.
+    Original. The bound is the step that Garrigos and Gower, *Handbook
+    of Convergence Theorems for (Stochastic) Gradient Methods*, arXiv
+    2301.11235v3, take conditioned on [x^t] in their proofs of Theorems
+    5.3 (p. 26) and 5.8 (p. 29), stated there as no result of its own:
+    there for a finite sum, with the noise bounded through the variance
+    transfer Lemma 4.20 (p. 25); here with a conditional second moment
+    at most [σ²] and step sizes [γ t], on the sets of a filtration.
 
     Contents:
     1. Measurability of the squared distance
