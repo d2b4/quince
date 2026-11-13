@@ -125,14 +125,14 @@ Section Denote.
   Lemma poly_denote_insert (t : cterm) (p : list cterm)
     : poly_denote (insert_term t p) = term_denote t + poly_denote p.
   Proof.
-    induction p as [| u p IH]; cbn [insert_term]; [reflexivity |].
+    induction p as [| u p IH]; cbn [ins_by]; [reflexivity |].
     destruct (term_leb t u); [reflexivity |]. cbn [poly_denote]. rewrite IH.
     exact (@commonoid_left_comm _ _ _ iscommutativemonoid_isabgroup _ _ _).
   Qed.
 
   Lemma poly_denote_sort (p : list cterm) : poly_denote (sort_terms p) = poly_denote p.
   Proof.
-    induction p as [| t p IH]; [reflexivity |]. cbn [sort_terms poly_denote].
+    induction p as [| t p IH]; [reflexivity |]. cbn [sort_by poly_denote].
     rewrite poly_denote_insert, IH. reflexivity.
   Qed.
 

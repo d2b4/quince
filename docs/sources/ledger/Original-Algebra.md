@@ -14,7 +14,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Algebra/NormalClosure.v` | original [4] |
 | `theories/Algebra/CRingNormal.v` | original [5] |
 | `theories/Algebra/CRingTactic.v` | original [6] |
-| `theories/Algebra/CRingNormalComplete.v` | original over `Algebra/CRingNormal`, `Combinatorics/NatNormalComplete`, `MonomialSort` and `Permutation` [146] |
+| `theories/Algebra/CRingNormalComplete.v` | original over `Algebra/CRingNormal`, `Combinatorics/NatNormalComplete`, `MonomialSort`, `MonomialOrder` and `Permutation` [146] |
 | `theories/Algebra/FreeModuleRec.v` | original [7] |
 | `theories/Algebra/PolyList.v` | original [8] |
 | `theories/Algebra/PolyCongruence.v` | original [9] |

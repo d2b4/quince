@@ -4,8 +4,9 @@
     commutative semiring and [S k = 1 + k] for constants; its classes
     are the polynomials with natural coefficients. The proof: an
     insertion sort by a total order sends lists that are permutations
-    of each other to the same list ([sort_by_perm]); [cnat_leb] and
-    [mono_leb] are total orders; and each law changes an expression's
+    of each other to the same list, and [cnat_leb] and [mono_leb] are
+    total orders (Combinatorics/MonomialOrder.v's [sort_by_perm] and
+    the lemmas after it); and each law changes an expression's
     polynomial ([nx_poly]) only up to a permutation of its monomials
     and of the variables in each. So [nx_norm_complete]: [nx_equiv a b]
     gives [nx_norm a = nx_norm b], the converse of NatNormalize's
@@ -19,11 +20,10 @@
     [Algebra/CRingNormalComplete]'s.
 
     Contents:
-    1. Insertion sort by a total order
-    2. The orders on variables and monomials
-    3. Polynomials up to permutation
-    4. Expressions equal as polynomials
-    5. Completeness
+    1. Sorting lists of monomials
+    2. Polynomials up to permutation
+    3. Expressions equal as polynomials
+    4. Completeness
 
     Layer: Combinatorics.
 
@@ -31,216 +31,18 @@
 
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import List ListLength.
-From Quince.Combinatorics Require Import MonomialSort Permutation NatNormalize.
+From Quince.Combinatorics Require Import MonomialSort MonomialOrder Permutation NatNormalize.
 
 Local Open Scope list_scope.
 
-(** Case on a boolean [t], keeping [H : t = true] or [H : t = false]. *)
-Local Ltac case_b t H := let x := fresh in remember t as x eqn:H; destruct x.
-
-(** * 1. Insertion sort by a total order *)
-
-Section InsertionSort.
-
-Context {A : Type} (leb : A -> A -> Bool).
-
-Fixpoint ins_by (a : A) (l : list A) : list A
-  := match l with
-     | nil => a :: nil
-     | b :: l' => if leb a b then a :: l else b :: ins_by a l'
-     end.
-
-Fixpoint sort_by (l : list A) : list A
-  := match l with nil => nil | a :: l => ins_by a (sort_by l) end.
-
-Lemma perm_ins_by (a : A) (l : list A) : Permutation (ins_by a l) (a :: l).
-Proof.
-  induction l as [| b l IH]; cbn; [apply perm_refl |].
-  destruct (leb a b); [apply perm_refl |].
-  exact (perm_trans (perm_skip b IH) (perm_swap a b l)).
-Qed.
-
-Lemma perm_sort_by (l : list A) : Permutation (sort_by l) l.
-Proof.
-  induction l as [| a l IH]; cbn; [apply perm_nil |].
-  exact (perm_trans (perm_ins_by a _) (perm_skip a IH)).
-Qed.
-
-Context (leb_total : forall a b, leb a b = false -> leb b a = true)
-  (leb_antisym : forall a b, leb a b = true -> leb b a = true -> a = b)
-  (leb_trans : forall a b c, leb a b = true -> leb b c = true -> leb a c = true).
-
-Lemma ins_by_comm (a b : A) (l : list A)
-  : ins_by a (ins_by b l) = ins_by b (ins_by a l).
-Proof.
-  induction l as [| c l IH]; cbn.
-  - case_b (leb a b) ab; case_b (leb b a) ba; try reflexivity.
-    + destruct (leb_antisym a b ab ba). reflexivity.
-    + rewrite (leb_total a b ab) in ba. discriminate.
-  - case_b (leb b c) bc; case_b (leb a c) ac; cbn; rewrite ?ac, ?bc; cbn.
-    + case_b (leb a b) ab; case_b (leb b a) ba; try reflexivity.
-      * destruct (leb_antisym a b ab ba). reflexivity.
-      * rewrite (leb_total a b ab) in ba. discriminate.
-    + case_b (leb a b) ab; [rewrite (leb_trans a b c ab bc) in ac; discriminate | reflexivity].
-    + case_b (leb b a) ba; [rewrite (leb_trans b a c ba ac) in bc; discriminate | reflexivity].
-    + exact (ap (cons c) IH).
-Qed.
-
-(** Lists that are permutations of each other sort alike. *)
-Theorem sort_by_perm {l l' : list A} (p : Permutation l l') : sort_by l = sort_by l'.
-Proof.
-  induction p as [| x l l' p IH | x y l | l l' l'' p IH q IH']; cbn.
-  - reflexivity.
-  - exact (ap (ins_by x) IH).
-  - apply ins_by_comm.
-  - exact (IH @ IH').
-Qed.
-
-End InsertionSort.
-
-Example ins_by_example
-  : ins_by cnat_leb 1%nat (0 :: 2 :: nil)%nat = (0 :: 1 :: 2 :: nil)%nat
-  := idpath.
-
-Example sort_by_example
-  : sort_by cnat_leb (2 :: 0 :: 1 :: nil)%nat = (0 :: 1 :: 2 :: nil)%nat
-  := idpath.
-
-(** * 2. The orders on variables and monomials *)
-
-Lemma cnat_leb_total (i j : nat) : cnat_leb i j = false -> cnat_leb j i = true.
-Proof.
-  revert j. induction i as [| i IH]; intros [| j] p; cbn in *;
-    try reflexivity; try discriminate.
-  exact (IH j p).
-Qed.
-
-Lemma cnat_leb_antisym (i j : nat) : cnat_leb i j = true -> cnat_leb j i = true -> i = j.
-Proof.
-  revert j. induction i as [| i IH]; intros [| j] p q; cbn in *;
-    try reflexivity; try discriminate.
-  exact (ap S (IH j p q)).
-Qed.
-
-Lemma cnat_leb_trans (i j k : nat)
-  : cnat_leb i j = true -> cnat_leb j k = true -> cnat_leb i k = true.
-Proof.
-  revert j k. induction i as [| i IH]; intros [| j] [| k] p q; cbn in *;
-    try reflexivity; try discriminate.
-  exact (IH j k p q).
-Qed.
-
-Lemma cnat_eqb_refl (i : nat) : cnat_eqb i i = true.
-Proof.
-  induction i as [| i IH]; [reflexivity | exact IH].
-Qed.
-
-(** [cnat_eqb] decides the paths of [nat]. *)
-Lemma cnat_eqb_cases (i j : nat)
-  : ((cnat_eqb i j = true) * (i = j)) + ((cnat_eqb i j = false) * (i <> j)).
-Proof.
-  case_b (cnat_eqb i j) e.
-  - left. exact (idpath, cnat_eqb_eq i j e).
-  - right. refine (idpath, _). intro q. destruct q.
-    rewrite cnat_eqb_refl in e. discriminate.
-Qed.
-
-Lemma mono_leb_total (m1 m2 : list nat) : mono_leb m1 m2 = false -> mono_leb m2 m1 = true.
-Proof.
-  revert m2. induction m1 as [| i m1 IH]; intros [| j m2] p; cbn in *;
-    try reflexivity; try discriminate.
-  destruct (cnat_eqb_cases i j) as [[e q] | [e q]]; rewrite e in p.
-  - destruct q. rewrite cnat_eqb_refl. exact (IH m2 p).
-  - destruct (cnat_eqb_cases j i) as [[e' q'] | [e' q']].
-    + elim (q q'^).
-    + rewrite e'. exact (cnat_leb_total i j p).
-Qed.
-
-Lemma mono_leb_antisym (m1 m2 : list nat)
-  : mono_leb m1 m2 = true -> mono_leb m2 m1 = true -> m1 = m2.
-Proof.
-  revert m2. induction m1 as [| i m1 IH]; intros [| j m2] p p'; cbn in *;
-    try reflexivity; try discriminate.
-  destruct (cnat_eqb_cases i j) as [[e q] | [e q]]; rewrite e in p.
-  - destruct q. rewrite cnat_eqb_refl in p'. exact (ap (cons i) (IH m2 p p')).
-  - destruct (cnat_eqb_cases j i) as [[e' q'] | [e' q']].
-    + elim (q q'^).
-    + rewrite e' in p'. elim (q (cnat_leb_antisym i j p p')).
-Qed.
-
-Lemma mono_leb_trans (m1 m2 m3 : list nat)
-  : mono_leb m1 m2 = true -> mono_leb m2 m3 = true -> mono_leb m1 m3 = true.
-Proof.
-  revert m2 m3. induction m1 as [| i m1 IH]; intros [| j m2] [| k m3] p q; cbn in *;
-    try reflexivity; try discriminate.
-  destruct (cnat_eqb_cases i j) as [[e r] | [e r]]; rewrite e in p;
-    destruct (cnat_eqb_cases j k) as [[e' r'] | [e' r']]; rewrite e' in q.
-  - destruct r, r'. rewrite cnat_eqb_refl. exact (IH m2 m3 p q).
-  - destruct r. rewrite e'. exact q.
-  - destruct r'. rewrite e. exact p.
-  - destruct (cnat_eqb_cases i k) as [[e'' r''] | [e'' r'']]; rewrite e''.
-    + destruct r''. elim (r (cnat_leb_antisym i j p q)).
-    + exact (cnat_leb_trans i j k p q).
-Qed.
-
-Lemma cinsert_nat_by (i : nat) (m : list nat) : cinsert_nat i m = ins_by cnat_leb i m.
-Proof.
-  induction m as [| j m IH]; cbn; [reflexivity |].
-  destruct (cnat_leb i j); [reflexivity | exact (ap (cons j) IH)].
-Qed.
-
-Lemma csort_nat_by (m : list nat) : csort_nat m = sort_by cnat_leb m.
-Proof.
-  induction m as [| i m IH]; cbn; [reflexivity |].
-  rewrite IH. apply cinsert_nat_by.
-Qed.
-
-Lemma nxp_ins_by (m : list nat) (p : list (list nat)) : nxp_ins m p = ins_by mono_leb m p.
-Proof.
-  induction p as [| m' p IH]; cbn; [reflexivity |].
-  destruct (mono_leb m m'); [reflexivity | exact (ap (cons m') IH)].
-Qed.
-
-Lemma nxp_sort_by (p : list (list nat)) : nxp_sort p = sort_by mono_leb p.
-Proof.
-  induction p as [| m p IH]; cbn; [reflexivity |].
-  rewrite IH. apply nxp_ins_by.
-Qed.
-
-(** A monomial's sorted form depends only on its variables. *)
-Lemma csort_nat_perm {m m' : list nat} (p : Permutation m m') : csort_nat m = csort_nat m'.
-Proof.
-  rewrite !csort_nat_by.
-  exact (sort_by_perm _ cnat_leb_total cnat_leb_antisym cnat_leb_trans p).
-Qed.
+(** * 1. Sorting lists of monomials *)
 
 Lemma nxp_sort_perm {p q : list (list nat)} (r : Permutation p q) : nxp_sort p = nxp_sort q.
 Proof.
-  rewrite !nxp_sort_by.
   exact (sort_by_perm _ mono_leb_total mono_leb_antisym mono_leb_trans r).
 Qed.
 
-Lemma perm_csort_nat (m : list nat) : Permutation (csort_nat m) m.
-Proof.
-  rewrite csort_nat_by. apply perm_sort_by.
-Qed.
-
-Lemma csort_nat_app_l (m n : list nat) : csort_nat (csort_nat m ++ n) = csort_nat (m ++ n).
-Proof.
-  exact (csort_nat_perm (perm_app_tail (perm_csort_nat m) n)).
-Qed.
-
-Lemma csort_nat_app_r (m n : list nat) : csort_nat (m ++ csort_nat n) = csort_nat (m ++ n).
-Proof.
-  exact (csort_nat_perm (perm_app_head m (perm_csort_nat n))).
-Qed.
-
-Lemma csort_nat_app_comm (m n : list nat) : csort_nat (m ++ n) = csort_nat (n ++ m).
-Proof.
-  exact (csort_nat_perm (perm_app_comm m n)).
-Qed.
-
-(** * 3. Polynomials up to permutation
+(** * 2. Polynomials up to permutation
 
     Two lists of monomials are the same polynomial when, each monomial
     sorted, one is a permutation of the other. *)
@@ -369,7 +171,7 @@ Proof.
   induction q as [| n q IH]; [reflexivity | exact (ap (cons n) IH)].
 Qed.
 
-(** * 4. Expressions equal as polynomials
+(** * 3. Expressions equal as polynomials
 
     The congruence generated by the commutative-semiring laws, with a
     constant [S k] equal to [1 + k]. *)
@@ -420,7 +222,7 @@ Proof.
   - apply perm_refl.
 Qed.
 
-(** * 5. Completeness *)
+(** * 4. Completeness *)
 
 Theorem nx_norm_complete {a b : nexpr} (r : nx_equiv a b) : nx_norm a = nx_norm b.
 Proof.

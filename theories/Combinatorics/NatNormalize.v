@@ -144,14 +144,8 @@ Qed.
 
 (** A monomial is sorted by [csort_nat]; the list of monomials by
     insertion, ordered by [mono_leb]. *)
-Fixpoint nxp_ins (m : list nat) (p : list (list nat)) : list (list nat)
-  := match p with
-     | nil => [m]
-     | m' :: p' => if mono_leb m m' then m :: p else m' :: nxp_ins m p'
-     end.
-
-Fixpoint nxp_sort (p : list (list nat)) : list (list nat)
-  := match p with nil => nil | m :: p => nxp_ins m (nxp_sort p) end.
+Notation nxp_ins := (ins_by mono_leb).
+Notation nxp_sort := (sort_by mono_leb).
 
 Definition nx_norm (e : nexpr) : list (list nat)
   := nxp_sort (list_map csort_nat (nx_poly e)).

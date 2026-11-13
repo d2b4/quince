@@ -23,6 +23,7 @@
 
     Original: the textbook argument that sorted, cancelled lists of
     signed monomials are normal forms of commutative-ring terms, over
+    [Combinatorics/MonomialOrder]'s orders and
     [Combinatorics/NatNormalComplete]'s argument for the semiring case.
 
     Contents:
@@ -39,7 +40,7 @@
 
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import List ListLength.
-From Quince.Combinatorics Require Import MonomialSort Permutation NatNormalComplete.
+From Quince.Combinatorics Require Import MonomialSort MonomialOrder Permutation NatNormalComplete.
 From Quince.Algebra Require Import CRingNormal.
 
 Local Open Scope list_scope.
@@ -48,22 +49,6 @@ Local Open Scope list_scope.
 Local Ltac case_b t H := let x := fresh in remember t as x eqn:H; destruct x.
 
 (** * 1. The order on terms *)
-
-Lemma mono_eqb_refl (m : list nat) : mono_eqb m m = true.
-Proof.
-  induction m as [| i m IH]; cbn; [reflexivity |].
-  rewrite cnat_eqb_refl. exact IH.
-Qed.
-
-(** [mono_eqb] decides the paths of monomials. *)
-Lemma mono_eqb_cases (m1 m2 : list nat)
-  : ((mono_eqb m1 m2 = true) * (m1 = m2)) + ((mono_eqb m1 m2 = false) * (m1 <> m2)).
-Proof.
-  case_b (mono_eqb m1 m2) e.
-  - left. exact (idpath, mono_eqb_eq m1 m2 e).
-  - right. refine (idpath, _). intro q. destruct q.
-    rewrite mono_eqb_refl in e. discriminate.
-Qed.
 
 Lemma term_leb_total (t u : cterm) : term_leb t u = false -> term_leb u t = true.
 Proof.
@@ -100,21 +85,8 @@ Proof.
     + exact (mono_leb_trans m1 m2 m3 p q).
 Qed.
 
-Lemma insert_term_by (t : cterm) (p : list cterm) : insert_term t p = ins_by term_leb t p.
-Proof.
-  induction p as [| u p IH]; cbn; [reflexivity |].
-  destruct (term_leb t u); [reflexivity | exact (ap (cons u) IH)].
-Qed.
-
-Lemma sort_terms_by (p : list cterm) : sort_terms p = sort_by term_leb p.
-Proof.
-  induction p as [| t p IH]; cbn; [reflexivity |].
-  rewrite IH. apply insert_term_by.
-Qed.
-
 Lemma sort_terms_perm {p q : list cterm} (r : Permutation p q) : sort_terms p = sort_terms q.
 Proof.
-  rewrite !sort_terms_by.
   exact (sort_by_perm term_leb term_leb_total term_leb_antisym term_leb_trans r).
 Qed.
 
@@ -145,7 +117,7 @@ Qed.
 Lemma for_all_insert_term (P : cterm -> Type) (t : cterm) (p : list cterm)
   : P t -> for_all P p -> for_all P (insert_term t p).
 Proof.
-  intros x y. rewrite insert_term_by.
+  intros x y.
   exact (perm_for_all P (perm_sym (perm_ins_by term_leb t p)) (x, y)).
 Qed.
 

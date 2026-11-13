@@ -65,11 +65,8 @@ Example to_poly_square
 Definition term_leb (t u : cterm) : Bool
   := if mono_eqb (snd t) (snd u) then (if fst t then fst u else true) else mono_leb (snd t) (snd u).
 
-Fixpoint insert_term (t : cterm) (p : list cterm) : list cterm :=
-  match p with nil => [t] | u :: p' => if term_leb t u then t :: p else u :: insert_term t p' end.
-
-Fixpoint sort_terms (p : list cterm) : list cterm :=
-  match p with nil => nil | t :: p => insert_term t (sort_terms p) end.
+Notation insert_term := (ins_by term_leb).
+Notation sort_terms := (sort_by term_leb).
 
 Definition cterm_opposite (t u : cterm) : Bool
   := if mono_eqb (snd t) (snd u) then (if fst t then negb (fst u) else fst u) else false.

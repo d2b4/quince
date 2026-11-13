@@ -42,14 +42,14 @@ Section Denotation.
   Lemma mono_den_insert (i : nat) (m : list nat)
     : mono_den env (cinsert_nat i m) = env i * mono_den env m.
   Proof.
-    induction m as [| j m IH]; cbn [cinsert_nat]; [reflexivity |].
+    induction m as [| j m IH]; cbn [ins_by]; [reflexivity |].
     destruct (cnat_leb i j); [reflexivity |]. cbn [mono_den]. rewrite IH.
     exact (@commonoid_left_comm _ _ _ iscommutativemonoid_mult_iscommutativering _ _ _).
   Qed.
 
   Lemma mono_den_sort (m : list nat) : mono_den env (csort_nat m) = mono_den env m.
   Proof.
-    induction m as [| i m IH]; [reflexivity |]. cbn [csort_nat mono_den].
+    induction m as [| i m IH]; [reflexivity |]. cbn [sort_by mono_den].
     rewrite mono_den_insert, IH. reflexivity.
   Qed.
 
