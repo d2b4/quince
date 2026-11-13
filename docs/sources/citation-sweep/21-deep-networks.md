@@ -49,6 +49,13 @@ recurrences", MIT, 1996-10-09 (batch 54):
   Sort: dropped, a step of Lemma 14's proof, where (c3d3a) uses
   DeepLearning/StageGamma (`exp_neg_le_quad`).
 
+Bryant, Woodcock and Foster, arXiv 2512.03635v1, and their AFP entry
+*Sigmoid_Universal_Approximation*, document of October 26, 2026
+(batch 170):
+
+- the AFP entry, section 4.4, p. 23, `sigmoid-derivative-range`: `0 < σ'(x) ≤ 1/4` for the logistic function `σ`; section 21, Universal approximation (a).
+- arXiv 2512.03635v1, section 4.1, p. 5: `σ'(x) → 0` at `-∞` and at `+∞` for the logistic function; section 21, Universal approximation (a).
+
 ## Files
 
 | File | Verdict | Read | Note |
@@ -133,3 +140,6 @@ recurrences", MIT, 1996-10-09 (batch 54):
 | `theories/DeepLearning/StageDecomposition.v` | differs, says so | the same, Theorem 13, eq. 62, p. 27, C.2, pp. 28-29, rendered | step `1/L` and tail hypotheses named; choice now named; remainder (c4) |
 | `theories/DeepLearning/StageLogLog.v` | differs, says so | the same, Theorem 3, eq. 3, p. 4, pp. 26-27, rendered | step and tail named; nonempty dataset, `ExcludedMiddle` and choice named; remainder (c4) |
 | `theories/DeepLearning/StageDirection.v` | differs, says so | the same, Theorem 3, p. 4, rendered | step and tail named; `ExcludedMiddle` and choice now named; remainder (c4) |
+| `theories/DeepLearning/Sigmoidal.v` | wrong result or page | Bryant, Woodcock and Foster, arXiv 2512.03635v1, section 4.1, Listing 4, p. 5, Lemma 6.1 and Listing 9, p. 7, rendered; their AFP entry *Sigmoid_Universal_Approximation*, document of October 26, 2026, section 4.4, p. 23, and p. 25, rendered, 2026-11-13 | the paper's sigmoidal was cited at section 6, p. 7, corrected to section 4.1, p. 5; the February 2026 document no longer served, the October one read; `sigmoidal_step` as Lemma 6.1 for one shift and one weight, where the lemma has every weight past `w̄`, now named; no remainder: the density theorem needs one weight |
+| `theories/DeepLearning/SigmoidalDensity.v` | differs, says so | the same, Lemma 6.1, p. 7, Theorem 6.2, pp. 7-8, rendered; the AFP entry, `sigmoidal-approximation-theorem`, p. 25, rendered | the network and bound as Theorem 6.2's, the paper's `N > 0` as `S N`; Theorem 6.2's locator extended to p. 8; `ExcludedMiddle` and the truncated existence now named; no remainder |
+| `theories/DeepLearning/FeedforwardGradient.v` | differs, says so | Selsam, Liang and Dill, ICML 2017, PMLR 70, section 4.2, eq. (3), p. 5, rendered; Telgarsky's notes as for `Feedforward` | eq. (3)'s expectation and scalar parameter against a deterministic gradient at a point, now named; remainder section 16's absent Reverse-mode automatic differentiation (d), already a row |

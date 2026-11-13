@@ -12,8 +12,13 @@
     with it [μ]-almost everywhere off the tie set ([np_unique_laws]).
 
     Original, following Gentle, *Theory of Statistics* (the author's
-    PDF ©2000–2025), Theorem 7.1 (p. 518), whose hypothesis is densities
-    over a common σ-finite measure; here that measure is built.
+    PDF ©2000–2025), Theorem 7.1 (ii) and (iii) (p. 518), whose
+    hypothesis is densities over a common σ-finite measure; here that
+    measure is built. The test is given by [c ≥ 0] and [γ ∈ [0, 1]], not
+    by a level [α]: part (i) is Statistics/NeymanPearsonLevel's, over
+    densities. Part (iii) holds off the tie set, as
+    Statistics/NeymanPearsonUnique explains. Under [Univalence] and
+    [ExcludedMiddle], and countable choice for the densities.
 
     Contents:
     1. The dominating measure and law densities

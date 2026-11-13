@@ -5,10 +5,16 @@
     lies in [(0, 1)] and is sigmoidal: [1 - logistic y = e^{-y} logistic y
     ≤ e^{-y}], and [e^y ≥ 1 + y].
 
-    Original; the AFP entry *Sigmoid_Universal_Approximation* (BSD,
-    document of February 6, 2026), p. 25, and arXiv 2512.03635v1,
-    section 6, p. 7, for the definitions (sigmoidal, bounded), as the
-    hint records.
+    Original; for the definitions, the AFP entry
+    *Sigmoid_Universal_Approximation* (BSD, document of October 26,
+    2026), section 4.4, p. 23 ([sigmoidal], and [sigmoid-is-sigmoidal]
+    for its [e^x / (1 + e^x)], which is [logistic]), and p. 25
+    ([bounded-function]); arXiv 2512.03635v1, section 4.1, p. 5,
+    Listing 4 (sigmoidal), and section 6, p. 7, Listing 9 (bounded).
+    The hint cited section 6, p. 7 of the paper for both definitions.
+    [sigmoidal_step] is the paper's Lemma 6.1, p. 7, for one shift
+    [x_k = 0] and one weight, where the lemma gives every weight past a
+    threshold [w̄].
 
     Contents:
     1. Sigmoidal activations
@@ -35,7 +41,8 @@ Definition IsBoundedFun (sigma : R -> R) : Type := {M : R & forall z, Rabs (sigm
 Example isbounded_const (c : R) : IsBoundedFun (fun _ => c)
   := (Rabs c; fun _ => Rle_refl _).
 
-(** A steep enough [σ] is within [ε] of the step outside [(-h, h)]. *)
+(** A steep enough [σ] is within [ε] of the step outside [(-h, h)]:
+    Lemma 6.1 of arXiv 2512.03635v1 for one shift and one weight. *)
 Lemma sigmoidal_step (sigma : R -> R) (hs : IsSigmoidal sigma) (eps h : R)
   (he : 0 < eps) (hh : 0 < h)
   : merely {w : R & prod (0 < w) (prod (forall z, h ≤ z -> Rabs (sigma (w * z) - 1) < eps)

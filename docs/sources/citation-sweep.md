@@ -131,7 +131,12 @@ A row names the source's version and the locator read, and the date.
    `Combinatorics/`, one under `Probability/`), which finished it: one
    matches; nine differ and say so, leaving the absent rows Rademacher
    complexity (b2) and Online learning and bandits (b5b); `RademacherMassart`
-   cited (26.4) for (26.5). Section 21 is next.
+   cited (26.4) for (26.5). Batch 170 (2026-11-13) swept section 21's
+   three unswept files and section 22's one, which finished both: three
+   differ and say so; `Sigmoidal` cited section 6, p. 7 of arXiv
+   2512.03635v1 for the definition of sigmoidal, which is section 4.1,
+   p. 5. The AFP entry's document of February 2026 is no longer served;
+   the one of October 26, 2026 was read. Section 23 is next.
 
 The back-fill of 2026-11-11 gave the 92 verdicts "differs, says so" and
 "overstated, reworded" recorded before batch 22 their remainders under
@@ -155,9 +160,9 @@ none overstated, but one cited the wrong page and one the wrong section.
 | Verdict | Files |
 | --- | --- |
 | matches | 1224 |
-| differs, says so | 837 |
+| differs, says so | 840 |
 | overstated, reworded | 397 |
-| wrong result or page | 242 |
+| wrong result or page | 243 |
 | source unread | 137 |
 
 ## Report (2026-11-11)

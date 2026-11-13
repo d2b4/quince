@@ -17,7 +17,13 @@
     2021-10-27 v0.0-e7150f2d, "Basic setup", eq. (1), p. 4, for the
     networks; Selsam, Liang and Dill, "Developing bug-free machine
     learning systems with formal mathematics" (Certigrad), ICML 2017,
-    PMLR 70, section 4.2, for the shape of the correctness statement.
+    PMLR 70, section 4.2, eq. (3), p. 5, for the shape of the
+    correctness statement. The statements here are deterministic: the
+    backward pass is the gradient at a point, where eq. (3) equates
+    expectations over a stochastic computation graph and differentiates
+    in one scalar parameter (section 16's absent row Reverse-mode
+    automatic differentiation (d)). The networks are those of
+    DeepLearning/Feedforward, which says how they differ from eq. (1).
 
     Contents:
     1. Networks as vector expressions

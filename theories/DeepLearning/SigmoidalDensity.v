@@ -16,11 +16,13 @@
     of the AFP entry below with [x_{k+1} = t_k].
 
     Original; the AFP entry *Sigmoid_Universal_Approximation* (BSD,
-    document of February 6, 2026), theorem
-    [sigmoidal_approximation_theorem], p. 25, and arXiv 2512.03635v1,
-    Lemma 6.1 and Theorem 6.2, p. 7, for the statement, as the hint
-    records; Costarelli and Spigler, Anal. Theory Appl. 29 (2013), not
-    read (closed).
+    document of October 26, 2026), theorem
+    [sigmoidal-approximation-theorem], p. 25, and arXiv 2512.03635v1,
+    Lemma 6.1, p. 7, and Theorem 6.2, pp. 7-8, for the statement;
+    Costarelli and Spigler, Anal. Theory Appl. 29 (2013), not read
+    (closed). [sigmoidal_approximation] is Theorem 6.2 with the paper's
+    [N > 0] as [S N], under [ExcludedMiddle], and its [N] and [w]
+    exist merely.
 
     Contents:
     1. The network and its error
