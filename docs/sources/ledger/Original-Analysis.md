@@ -138,6 +138,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Analysis/LogConvexIntegral.v` | original over `Analysis/LogConvex`, `GammaConvex`, `IntegralLinear`, `Improper` and `ImproperLeft`, under `ExcludedMiddle` [124] |
 | `theories/Analysis/LogConvexWeak.v` | original over `Analysis/LogConvex`, `ConvexFunction` and `LimitOrder` [125] |
 | `theories/Analysis/ImproperRight.v` | original over `Analysis/Integral` and `IntegralLinear`, mirroring `ImproperLeft` [126] |
+| `theories/Analysis/ImproperLimit.v` | original over `Analysis/Integral` and `IntegralLinear` (`tends_integral`, a limit of integrals as one end of the interval moves, with uniqueness, order, sums and scalars; merged 2026-11-12 from `Improper`, `ImproperLeft` and `ImproperRight`, whose laws are now its instances (S5-25)) |
 | `theories/Analysis/LogConvexImproper.v` | original over `Analysis/LogConvexIntegral`, `ImproperLeft` and `ImproperRight`, under `ExcludedMiddle` [127] |
 | `theories/Analysis/BohrMollerup.v` | original over `Analysis/GammaConvex`, `GammaRecurrence` and `LogConvexUnique`, under `ExcludedMiddle` [59] |
 | `theories/Analysis/LnBounds.v` | original over `Analysis/LnDerivative` and `MeanValue`, the bounds under `ExcludedMiddle` [60] |

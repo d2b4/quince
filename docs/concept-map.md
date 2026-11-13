@@ -100,28 +100,6 @@ reading lists of sections 22–32, with proof ideas, are under
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-S5-25, found by the review of section 5 (2026-11-12):
-`Analysis/ImproperRight` (batch 154, 126 lines) repeats
-`Analysis/ImproperLeft`'s section 2 and 3 with the ends exchanged:
-`improper_right_unique`, `_le`, `_plus` and `_scal` are
-`improper_left_unique`, `_le`, `_plus` and `_scal` step for step (a diff
-with `left`/`right` and `head`/`foot` renamed differs only in which end
-is fixed), and `foot` and `foot_bounds` mirror `head` and `head_bounds`.
-`Analysis/Improper` (`improper_from_*`) proves the same four laws a third
-time for the end at infinity. Gains: the four laws once, for any limit of
-integrals as one end moves, and the next right-end lemmas (the absent
-row The Gamma function (d2b2) needs an improper integral at `π/2`)
-written once. What builds on it: only `Analysis/LogConvexImproper` uses
-`ImproperRight`; 20 other files name `ImproperLeft`, so its
-definitions stay. Fix, one batch: state the laws for a one-sided limit of
-a family indexed by the moving end and its integrability proof (a
-predicate such as `tends_within (P : forall c, Riemann_integrable f … ->
-R) …`), prove uniqueness, order, sums and scalars there once, and make
-the `improper_left_*` and `improper_right_*` laws one-line instances
-without changing `is_improper_left` or `is_improper_right`; or, if
-`Riemann_integrable` is closed under `t ↦ a + b - t` without continuity,
-derive `ImproperRight`'s laws from `ImproperLeft`'s by that reflection.
-
 S5-26, found by the review of section 5 (2026-11-12): two files over the
 250-line guideline, each splitting by subject. `Analysis/GaussFormula`
 (330 lines): section 1, the rising product `rising` with `rising_pos` and
@@ -141,8 +119,8 @@ to a new `Analysis/RisingProduct` (with `recurrence_rising` and
 rows in `Original-Analysis.md` and the map row The Gamma function (c3)
 updated.
 
-S5-27, found by the review of section 5 (2026-11-12): 21 of the 33 files
-added under `Analysis/` since the last review (`c58b4ec0`) import 37
+S5-27, found by the review of section 5 (2026-11-12): 20 of the 33 files
+added under `Analysis/` since the last review (`c58b4ec0`) import 36
 Quince modules they compile without. The candidates were the imports a
 file's `.glob` never references, less tactic and instance modules
 (`Ring`, `Linarith`, `Operations`, `Orders`, `Order`); each file compiled
@@ -152,7 +130,7 @@ Derivatives ChainRule IntegralRel ParamDerivative JointContinuity
 OpenSubsets PartialIncrement Module; `CylinderPartial`: IntegralLinear;
 `GammaComplex`: TrigDerivative; `GammaComplexRecurrence`: Continuity
 TrigBounds; `GammaDuplication`: Exp GammaRecurrence; `GammaNegative`:
-TaylorPoly; `Gronwall`: ExpDerivative; `ImproperRight`: Abs;
+TaylorPoly; `Gronwall`: ExpDerivative;
 `IncrementBound`, `RealPoly`, `SmoothStep`: FunctionLimits each;
 `IntegralPositive`: List Field Abs; `IteratedLogError`: Ln;
 `IteratedLogRecipStep`: IteratedLogStep; `LogConvexImproper`: Exp Ln
@@ -163,5 +141,5 @@ ModuleHom Inequalities. Gains: shorter rebuilds, and imports that say
 what a file uses ([imports-and-layers.md](standards/imports-and-layers.md)).
 What builds on it: a file further up that relied on one of these loads
 fails once it is removed; the fix finds it in the full build. Fix, one
-batch: remove the 37 imports, build, and add each to any file further up
+batch: remove the 36 imports, build, and add each to any file further up
 that then fails.

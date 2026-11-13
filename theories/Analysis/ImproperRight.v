@@ -4,7 +4,8 @@
     counterpart of ImproperLeft's [is_improper_left], for integrands
     unbounded near [b]. The limit is unique when [a < b] and keeps the
     order of the integrands ([improper_right_le]); it respects sums and
-    scalar multiples.
+    scalar multiples, as instances of ImproperLimit's laws for the end
+    moving up to [b].
 
     Original, mirroring ImproperLeft.
 
@@ -19,8 +20,8 @@
 
 From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist MinMax.
-From Quince.Analysis Require Import Sequences LimitAlgebra Integral IntegralLinear.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Dist MinMax.
+From Quince.Analysis Require Import Integral ImproperLimit.
 From Quince.Numbers Require Import Linarith.
 
 Local Open Scope hierarchy_scope.
@@ -55,20 +56,54 @@ Proof.
   unfold foot. refine ((_, _), _); linarith.
 Qed.
 
+(** [is_improper_right f a b] is [tends_integral] over [[a, c]] as [c] increases to [b]. *)
+Local Notation right_tends a b
+  := (tends_integral (fun _ => a%hierarchy) (fun c => c) (fun c => prod (a ≤ c) (c < b))
+        (fun d => 0 < d) (fun d c => prod (b - d < c) (c < b))).
+
+Lemma improper_right_tends (f : R -> R) (a b l : R)
+  : is_improper_right f a b l -> right_tends a b f l.
+Proof.
+  intros [pf hl]. refine (fun c ac => pf c (fst ac) (snd ac), fun eps he => _).
+  refine (Trunc_functor (-1) _ (hl eps he)). intros [d [p h]].
+  exact (d; (p, fun c pr n => h c pr (fst n) (snd n))).
+Qed.
+
+Lemma tends_improper_right (f : R -> R) (a b l : R)
+  : right_tends a b f l -> is_improper_right f a b l.
+Proof.
+  intros [pf hl]. refine (fun c ac cb => pf c (ac, cb), fun eps he => _).
+  refine (Trunc_functor (-1) _ (hl eps he)). intros [d [p h]].
+  exact (d; (p, fun c pr dc cb => h c pr (dc, cb))).
+Qed.
+
+Lemma right_meets (b : R) : meets_near (fun d => 0 < d) (fun d c => prod (b - d < c) (c < b)).
+Proof.
+  intros d1 d2 p1 p2. refine (Rmin d1 d2; (Rmin_pos _ _ p1 p2, fun c n => _)).
+  pose proof (Rmin_l d1 d2). pose proof (Rmin_r d1 d2). destruct n as [dc cb].
+  refine ((_, cb), (_, cb)); linarith.
+Qed.
+
+Lemma right_inhabited (a b : R) (ab : a < b)
+  : inhabited_near (fun c => prod (a ≤ c) (c < b)) (fun d => 0 < d)
+      (fun d c => prod (b - d < c) (c < b)).
+Proof.
+  intros d p. destruct (foot_bounds a b d ab p) as [[h1 h2] h3].
+  exact (foot a b d; ((h1, h2), (h3, h2))).
+Qed.
+
+Lemma right_near_in (a b : R)
+  : near_in (fun _ => a) (fun c => c) (fun c => prod (a ≤ c) (c < b))
+      (fun d c => prod (b - d < c) (c < b)).
+Proof. intros d c n ac. exact (ac, snd n). Qed.
+
 (** * 2. Uniqueness and order *)
 
 Lemma improper_right_unique (f : R -> R) (a b l m : R) (ab : a < b)
   : is_improper_right f a b l -> is_improper_right f a b m -> l = m.
 Proof.
-  intros [pf hl] [_ hm]. apply cond_eq. intros eps he.
-  refine (Trunc_rec _ (hl _ (Rhalf_pos eps he))). intros [d1 [p1 h1]].
-  refine (Trunc_rec _ (hm _ (Rhalf_pos eps he))). intros [d2 [p2 h2]].
-  destruct (foot_bounds a b (Rmin d1 d2) ab (Rmin_pos _ _ p1 p2)) as [[dc cb] ac].
-  pose proof (Rmin_l d1 d2). pose proof (Rmin_r d1 d2).
-  set (c := foot a b (Rmin d1 d2)) in *. pose proof (pf c ac cb) as pr.
-  refine (Rdist_halves l (RiemannInt f a c pr) m eps _ _).
-  - refine (Rlt_rewrite_l (Rdist_sym _ _) (h1 c pr _ cb)). linarith.
-  - refine (h2 c pr _ cb). linarith.
+  intros h1 h2. exact (tends_integral_unique (right_meets b) (right_inhabited a b ab) f l m
+                         (improper_right_tends _ _ _ _ h1) (improper_right_tends _ _ _ _ h2)).
 Qed.
 
 (** Integrals over [[a, b)] keep the order of their integrands. *)
@@ -76,18 +111,9 @@ Lemma improper_right_le (f g : R -> R) (a b l m : R) (ab : a < b)
   (hfg : forall y, a ≤ y -> y < b -> f y ≤ g y)
   : is_improper_right f a b l -> is_improper_right g a b m -> l ≤ m.
 Proof.
-  intros [pf hl] [pg hm]. apply Rle_of_lt_plus. intros eps he.
-  refine (Trunc_rec _ (hl _ (Rhalf_pos eps he))). intros [d1 [p1 h1]].
-  refine (Trunc_rec _ (hm _ (Rhalf_pos eps he))). intros [d2 [p2 h2]].
-  destruct (foot_bounds a b (Rmin d1 d2) ab (Rmin_pos _ _ p1 p2)) as [[dc cb] ac].
-  pose proof (Rmin_l d1 d2). pose proof (Rmin_r d1 d2).
-  set (c := foot a b (Rmin d1 d2)) in *.
-  assert (c1 : b - d1 < c) by linarith. assert (c2 : b - d2 < c) by linarith.
-  pose proof (Rdist_lt_bounds _ _ _ (h1 c (pf c ac cb) c1 cb)) as [u1 u2].
-  pose proof (Rdist_lt_bounds _ _ _ (h2 c (pg c ac cb) c2 cb)) as [v1 v2].
-  pose proof (RiemannInt_le f g a c (pf c ac cb) (pg c ac cb)
-                (fun y h h' => hfg y h (Rle_lt_trans _ _ _ h' cb))) as fg.
-  linarith.
+  intros h1 h2. exact (tends_integral_le (right_meets b) (right_inhabited a b ab) f g l m
+                         (fun c ac y h h' => hfg y h (Rle_lt_trans _ _ _ h' (snd ac)))
+                         (improper_right_tends _ _ _ _ h1) (improper_right_tends _ _ _ _ h2)).
 Qed.
 
 (** * 3. Sums and scalars *)
@@ -96,31 +122,14 @@ Lemma improper_right_plus (f g : R -> R) (a b l m : R)
   : is_improper_right f a b l -> is_improper_right g a b m
     -> is_improper_right (fun y => f y + g y) a b (l + m).
 Proof.
-  intros [pf hl] [pg hm].
-  refine (fun c ac cb => Riemann_integrable_plus f g a c (pf c ac cb) (pg c ac cb), _).
-  intros eps he.
-  refine (Trunc_rec _ (hl _ (Rhalf_pos eps he))). intros [d1 [p1 h1]].
-  refine (Trunc_functor (-1) _ (hm _ (Rhalf_pos eps he))). intros [d2 [p2 h2]].
-  refine (Rmin d1 d2; (Rmin_pos _ _ p1 p2, fun c pr dc cb => _)).
-  pose proof (integrable_le _ a c pr) as ac.
-  pose proof (Rmin_l d1 d2). pose proof (Rmin_r d1 d2).
-  rewrite (RiemannInt_plus f g a c (pf c ac cb) (pg c ac cb) pr).
-  refine (Rle_lt_trans _ _ _ (Rdist_plus _ _ _ _) _).
-  refine (Rlt_rewrite_r (Rhalf_sum eps) (Rplus_lt_compat _ _ _ _ _ _)).
-  - refine (h1 c _ _ cb). linarith.
-  - refine (h2 c _ _ cb). linarith.
+  intros h1 h2. exact (tends_improper_right _ _ _ _ (tends_integral_plus (right_meets b)
+                         (right_near_in a b) f g l m (improper_right_tends _ _ _ _ h1)
+                         (improper_right_tends _ _ _ _ h2))).
 Qed.
 
 Lemma improper_right_scal (k : R) (f : R -> R) (a b l : R)
   : is_improper_right f a b l -> is_improper_right (fun y => k * f y) a b (k * l).
 Proof.
-  intros [pf hl].
-  refine (fun c ac cb => Riemann_integrable_scal k f a c (pf c ac cb), _).
-  intros eps he. pose proof (Rabs_plus_1_pos k) as hk.
-  refine (Trunc_functor (-1) _ (hl _ (Rdiv_pos _ _ he hk))). intros [d [p h]].
-  refine (d; (p, fun c pr dc cb => _)).
-  pose proof (integrable_le _ a c pr) as ac.
-  rewrite (RiemannInt_scal k f a c (pf c ac cb) pr), Rdist_mult_l.
-  exact (Rmult_bound_lt _ _ _ _ hk (Rlt_le_incl _ _ (Rlt_plus_pos _ _ Rlt_0_1)) (Rdist_pos _ _)
-           (h c _ dc cb)).
+  intros h. exact (tends_improper_right _ _ _ _ (tends_integral_scal (right_near_in a b) k f l
+                                                   (improper_right_tends _ _ _ _ h))).
 Qed.

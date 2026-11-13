@@ -90,3 +90,9 @@ is written and when to add one.
   (Core.Tr 0) nat`, so a grep of their output for `HasTrChoice` calls the
   hypothesis unused: look for `HasOChoice`, and confirm by compiling a scratch
   copy without it (2026-11-06).
+- "Argument a was previously inferred to be in scope hierarchy_scope but is
+  here used in the empty scope stack" `[inconsistent-scopes]`, on a `Local
+  Notation name a := (... (fun _ => a) ... (a ≤ c) ...)`: the notation
+  variable stands both under `≤`, which gives it `hierarchy_scope`, and as a
+  bare lambda body, which has no scope. Mark the bare use, `(fun _ =>
+  a%hierarchy)` (2026-11-12).
