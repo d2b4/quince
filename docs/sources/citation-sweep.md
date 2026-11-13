@@ -367,6 +367,22 @@ approval before they enter the map:
 
 The last two need Whitehead products, which the library lacks.
 
+## The second candidates' sort (from 2026-11-13)
+
+The 453 candidates recorded after batch 106 are sorted section by
+section, in map order, one sweep batch between every two other batches,
+with the same `Sort:` marks. Rows added are marked "(candidates' sort,
+2026-11-13)" or the date of their batch.
+
+| Batch | Sections | Row added | In an existing row | Present | Dropped | Proposed |
+| --- | --- | --- | --- | --- | --- | --- |
+| 212 (2026-11-13) | 1-3, 40 candidates | 14 | 9 | 9 | 8 | 0 |
+
+Batch 212's 14 candidates went into 14 absent map rows. Three dropped
+candidates are out of scope: the HoTT Book's Cauchy reals are a higher
+inductive-inductive type, which Rocq cannot define. 413 candidates
+remain, from section 4 on.
+
 ## Outside re-check (2026-11-11)
 
 Another session, with the owner's approval, re-checked a sample of the

@@ -24,29 +24,29 @@ after it.
 
 De Jong, arXiv 2301.12405v8, section 4.7 (batch 124):
 
-- Proposition 4.7.5, p. 94: a DCPO with a small basis is locally small and its way-below relation is small-valued; section 3, bases.
-- Lemma 4.7.9, p. 95: a directed cofinal subfamily of the basis below `x` suffices for a basis; section 3, bases.
-- Theorem 4.7.10, p. 95: small bases transfer along Scott-continuous retracts; section 3, bases.
-- Proposition 4.7.11, p. 96: the exponential from a DCPO with a small basis into a locally small DCPO is locally small; section 3, bases and exponentials.
+- Proposition 4.7.5, p. 94: a DCPO with a small basis is locally small and its way-below relation is small-valued; section 3, bases. Sort: row (Scott topology, way-below, bases (b)) added.
+- Lemma 4.7.9, p. 95: a directed cofinal subfamily of the basis below `x` suffices for a basis; section 3, bases. Sort: in row (Scott topology, way-below, bases (b)).
+- Theorem 4.7.10, p. 95: small bases transfer along Scott-continuous retracts; section 3, bases. Sort: in row (Scott topology, way-below, bases (b)).
+- Proposition 4.7.11, p. 96: the exponential from a DCPO with a small basis into a locally small DCPO is locally small; section 3, bases and exponentials. Sort: in row (Scott topology, way-below, bases (b)).
 
 De Jong, arXiv 2301.12405v8, section 4.10 (batch 124):
 
-- Theorem 4.10.16, p. 102: a monotone map from the basis into a dcpo extends to a Scott-continuous map on ideals, sending `↓b` to `f b` when the basis is reflexive; section 3, the ideal completion.
-- Proposition 4.10.22 (with Definition 4.10.17, Lemma 4.10.20, Proposition 4.10.21), pp. 103-104: the ideal completion of the dyadics is continuous with no compact elements, so not algebraic; section 3, the ideal completion.
-- Lemma 4.10.10 (iii), p. 100: `I ≪ J` iff some `a ≺ b` have `I ⊆ ↓a ⊆ ↓b ⊆ J`; section 3, the ideal completion.
-- Lemma 4.10.13, p. 101: for a reflexive `b`, `b ∈ I` iff `↓b ⊆ I`; section 3, the ideal completion.
+- Theorem 4.10.16, p. 102: a monotone map from the basis into a dcpo extends to a Scott-continuous map on ideals, sending `↓b` to `f b` when the basis is reflexive; section 3, the ideal completion. Sort: row (The ideal completion (b)) added.
+- Proposition 4.10.22 (with Definition 4.10.17, Lemma 4.10.20, Proposition 4.10.21), pp. 103-104: the ideal completion of the dyadics is continuous with no compact elements, so not algebraic; section 3, the ideal completion. Sort: row (The ideal completion (c)) added.
+- Lemma 4.10.10 (iii), p. 100: `I ≪ J` iff some `a ≺ b` have `I ⊆ ↓a ⊆ ↓b ⊆ J`; section 3, the ideal completion. Sort: present, `OrderTheory/IdealCompletion`'s `way_below_ideal_iff`, as `I ⊆ ↓c` for some `c ∈ J`; the chain `a ≺ b` follows by roundedness.
+- Lemma 4.10.13, p. 101: for a reflexive `b`, `b ∈ I` iff `↓b ⊆ I`; section 3, the ideal completion. Sort: present, `IdealCompletion`'s `principal_ideal_le` one way, `IdealCompletionAlgebraic`'s `in_principal_ideal_self` the other.
 
 The HoTT Book, first edition, section 10.3 (batch 124):
 
-- Theorem 10.3.10, p. 358: the type of extensional well-founded relations, not only transitive ones, is a set; section 3, Well-founded relations; ordinals as a set.
-- Lemmas 10.3.12 and 10.3.16, pp. 359-360: simulations between extensional well-founded relations are injective and unique, without transitivity; section 3, the same row.
-- Theorem 10.3.14 and Corollary 10.3.15, pp. 359-360: simulations form a standard notion of structure over sets, so a category that is a poset; section 3, the same row.
-- The remark after Lemma 10.3.16, p. 360: `A ≤ B` and `B ≤ A` give `A = B`, so `≤` on `Ord` is antisymmetric; section 3, The ordinal of ordinals.
-- The remark after Corollary 10.3.13, p. 359: by univalence every simulation is the inclusion of an initial segment of its codomain; section 3, The ordinal of ordinals.
+- Theorem 10.3.10, p. 358: the type of extensional well-founded relations, not only transitive ones, is a set; section 3, Well-founded relations; ordinals as a set. Sort: row (Well-founded relations (c)) added.
+- Lemmas 10.3.12 and 10.3.16, pp. 359-360: simulations between extensional well-founded relations are injective and unique, without transitivity; section 3, the same row. Sort: in row (Well-founded relations (c)).
+- Theorem 10.3.14 and Corollary 10.3.15, pp. 359-360: simulations form a standard notion of structure over sets, so a category that is a poset; section 3, the same row. Sort: in row (Well-founded relations (c)).
+- The remark after Lemma 10.3.16, p. 360: `A ≤ B` and `B ≤ A` give `A = B`, so `≤` on `Ord` is antisymmetric; section 3, The ordinal of ordinals. Sort: row (The ordinal of ordinals (b)) added.
+- The remark after Corollary 10.3.13, p. 359: by univalence every simulation is the inclusion of an initial segment of its codomain; section 3, The ordinal of ordinals. Sort: present, `OrderTheory/InitialSegment` (`orderiso_initial_segment_simulation`, `path_initial_segment_simulation`).
 
 The HoTT Book, first edition, p. 357, read for `WTypeWellFounded` (batch 191):
 
-- Lemma 10.3.7, p. 357: for a set `B`, `g : P(B) → B` and a well-founded `<` on `A`, some `f : A → B` has `f a = g {f a' | a' < a}`; section 3, Well-founded relations.
+- Lemma 10.3.7, p. 357: for a set `B`, `g : P(B) → B` and a well-founded `<` on `A`, some `f : A → B` has `f a = g {f a' | a' < a}`; section 3, Well-founded relations. Sort: dropped, an instance of `OrderTheory/WellFounded`'s `wf_rec` and `wf_rec_eq`, the step applying `g` to the image.
 
 ## Files
 

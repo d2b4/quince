@@ -33,38 +33,38 @@ The HoTT Book, first edition, section 11.2 (batch 109):
 
 - Corollary 11.2.16, p. 383: the Dedekind reals are Dedekind complete,
   every real-valued Dedekind cut is the cut of a unique real; section 2,
-  Reals, constructed.
+  Reals, constructed. Sort: row (Reals, constructive (c3)) added.
 
 Coq-HoTT at `fd312335` and Rocq Stdlib 9.1.0, `Reals/Raxioms.v` (batch 115):
 
 - Coq-HoTT `Classes.theory.integers`, `from_int_stmt`, line 135: a
   statement about one model of the integers transports to any other,
-  under Univalence; section 2, Integers.
+  under Univalence; section 2, Integers. Sort: dropped, a trivial restatement of `Algebra/Integers`' `equiv_integers` under univalence.
 - Stdlib `Raxioms.v`, `archimed`, line 364: an integer part `up r` with
   `IZR (up r) > r` and `IZR (up r) - r <= 1`, for every real; section 2,
-  Reals, axiomatic.
+  Reals, axiomatic. Sort: row (Reals, axiomatic (b)) added.
 
 The HoTT Book, first edition, sections 11.2 and 11.3 and the chapter 11
 exercises (batch 118):
 
 - Remark 11.2.5, p. 380: a real is invertible exactly when it is merely
-  invertible; section 2, Reals, constructive.
+  invertible; section 2, Reals, constructive. Sort: dropped, a remark; an inverse is unique, so being invertible is a proposition.
 - Corollary 11.2.13, p. 382: a Cauchy sequence of Dedekind reals with
-  the condition (11.2.9) has a limit; section 2, Reals, constructive (c).
+  the condition (11.2.9) has a limit; section 2, Reals, constructive (c). Sort: row (Reals, constructive (c2)) added.
 - Theorem 11.2.14, p. 382: every archimedean ordered field admissible
   for Ω is a subfield of the Dedekind reals; section 2, Reals,
-  constructive.
+  constructive. Sort: row (Reals, constructive (c4)) added.
 - Lemma 11.2.15, p. 383: the Dedekind completion of a field admissible
-  for Ω is admissible; section 2, Reals, constructive.
+  for Ω is admissible; section 2, Reals, constructive. Sort: in row (Reals, constructive (c4)).
 - Definition 11.3.2, p. 385, and Theorem 11.3.16, p. 392: the Cauchy
   reals as a higher inductive-inductive type, with the closeness `≈`;
-  section 2, Reals, constructive.
+  section 2, Reals, constructive. Sort: dropped, out of scope: the Cauchy reals are a higher inductive-inductive type, which Rocq cannot define.
 - Theorem 11.3.47, p. 401: a Cauchy real is invertible exactly when it
-  is apart from zero; section 2, Reals, constructive.
+  is apart from zero; section 2, Reals, constructive. Sort: dropped, out of scope: a theorem about the Cauchy reals, a higher inductive-inductive type.
 - Theorem 11.3.50, p. 401: the Cauchy reals embed into every Cauchy
-  complete archimedean ordered field; section 2, Reals, constructive (a).
+  complete archimedean ordered field; section 2, Reals, constructive (a). Sort: dropped, out of scope: a theorem about the Cauchy reals, a higher inductive-inductive type.
 - Exercise 11.12, p. 424: a finite pointwise cover of `(a, b)` has a
-  Lebesgue number; section 2, Reals, constructive (d).
+  Lebesgue number; section 2, Reals, constructive (d). Sort: row (Reals, constructive (d3)) added.
 
 Batch 121, from the upstream modules its files cite (Coq-HoTT at
 `fd312335` unless named):
@@ -72,47 +72,47 @@ Batch 121, from the upstream modules its files cite (Coq-HoTT at
 - `binary_naturals`, `binary_preserving` (296), `binnat_toR_unique` (451),
   `binnat_naturals` (461): `binary` a semiring map, every semiring map
   from `binnat` the canonical one, `binnat` a model of `Naturals`;
-  Binary naturals.
+  Binary naturals. Sort: present, `Algebra/BinNatInitial` (`isringhom_of_binnat`, `of_binnat_unique`, `of_binnat_unique_hom`).
 - `binary_naturals`, `pred_succ_minus` (671): `Pred (Succ m ∸ n) = m ∸ n`;
-  Binary naturals.
+  Binary naturals. Sort: dropped, a one-line law of truncated subtraction, which `Numbers/BinNatSub`'s `binnat_of_nat_sub` carries from `nat`.
 - `natpair_integers`, `Z_to_ring_unique` (906): every ring map from the
-  integers is the canonical one; Integers.
+  integers is the canonical one; Integers. Sort: present, `Algebra/Integers` (`to_ring_unique`).
 - `natpair_integers`, `Zle_cast_embedding` (548), `Z_full_pseudo_srorder`
   (844): the naturals' order embedding and the full pseudo semiring
-  order of the integers; Integers.
+  order of the integers; Integers. Sort: row (Integers (b)) added.
 - `peano_naturals`, `S_strict_embedding` (596), `lt_strong_cotrans`
   (516), `nat_cut_minus_spec` (703): the successor a strict order
   embedding, strong cotransitivity of `<`, truncated subtraction's
-  `CutMinusSpec`; Integers.
+  `CutMinusSpec`; Integers. Sort: dropped, laws of the kernel's `nat`: `Core.lt_succ`, and cotransitivity and truncated subtraction from decidable trichotomy.
 - UniMath at `5ed6c6b7`, `Combinatorics/MetricTree.v`, `tree_deceq` (32),
   `tree_isaset` (39), `tree_induction` (46): a metric tree has decidable
   equality, is a set, and has induction outward from a point; section 2's
-  `NatTree`.
+  `NatTree`. Sort: present, `Combinatorics/MetricTree` (`tree_decidable_paths`, `tree_ishset`, `tree_induction`).
 - agda-unimath at `75518656`, `set-theory/countable-sets`,
   `is-countable-ℕ×ℕ` (486), `is-countable-Fin-Set` (501),
-  `is-countable-decidable-subset-is-countable` (516); `CountableNumbers`.
+  `is-countable-decidable-subset-is-countable` (516); `CountableNumbers`. Sort: present, `Combinatorics/Countable` (`countable_nat_prod_nat`, `countable_fin`, `countable_decidable_subtype`).
 - `field_of_fractions`, `Frac_inject` (32), `nonzero_num` (134), `lift`
   and `lift_respects` (206-213): the ring embeds in its fractions, a
   fraction is nonzero exactly when its numerator is, an injective
-  semiring map carries fractions; Rationals (b).
+  semiring map carries fractions; Rationals (b). Sort: row (Rationals (b2)) added.
 - `field_of_fractions`, `mult_num_den` (469), `recip_den_num` (479),
   `inject_injective` (499): `q = num q / den q`, `/q = den q / num q`,
-  the integers inject; Rationals (b).
+  the integers inject; Rationals (b). Sort: in row (Rationals (b2)).
 - `Classes.theory.rationals`, `Qmeet_plus_l` (282), `pos_gt_both` (442),
   `Qpos_neg_le` (554): `meet (a + b) (a + c) = a + meet b c`, a split of
-  a positive rational above two bounds, `-a ≤ a` on `Q+`; Rationals (c).
+  a positive rational above two bounds, `-a ≤ a` on `Q+`; Rationals (c). Sort: row (Rationals (c2)) added, without `Qpos_neg_le`, `-a ≤ a` for `0 < a`, a trivial restatement.
 - `Classes.theory.rationals`, `pos_recip_through_plus` (177),
-  `Qpos_sum_eq_join_meet` (234), `Qpos_enumerable` (606); Rationals (c).
+  `Qpos_sum_eq_join_meet` (234), `Qpos_enumerable` (606); Rationals (c). Sort: in row (Rationals (c2)), `Qpos_sum_eq_join_meet`; dropped `pos_recip_through_plus`, a field identity, and `Qpos_enumerable`, which `Numbers/CountableNumbers`' `countable_Q` with `Combinatorics/Countable`'s `countable_decidable_subtype` gives.
 - `Analysis/Locator.v`, `equiv_locator_locator'` (162), `locator_left`
   and `locator_second` (86, 95), `all_reals_locators` (68): locators as
   Boolean tests, two locators of a rational, every real located under
-  excluded middle; Reals, constructive (e).
+  excluded middle; Reals, constructive (e). Sort: present, `Numbers/Locator` (`equiv_locator_bool`, `locator_of_Q`, `locator_of_Q_upper`, `locator_lem`).
 - `Analysis/Locator.v`, `locator_recip` (635), `locator_meet` (715),
-  `locator_join` (725), `locator_minus` (537); Reals, constructive (e).
+  `locator_join` (725), `locator_minus` (537); Reals, constructive (e). Sort: present, `Numbers/LocatorArith` (`locator_recip`, `locator_meet`, `locator_join`; `locator_neg` with `locator_plus` for `locator_minus`).
 
 The HoTT Book, first edition, p. 424, read for `ApproxIVTUnit` (batch 191):
 
-- Exercise 11.12, p. 424: a finite pointwise cover of `(a, b)` by rational intervals `(qᵢ, rᵢ)` has a Lebesgue number `ε : Q₊`; section 2, Reals, constructive.
+- Exercise 11.12, p. 424: a finite pointwise cover of `(a, b)` by rational intervals `(qᵢ, rᵢ)` has a Lebesgue number `ε : Q₊`; section 2, Reals, constructive. Sort: in row (Reals, constructive (d3)).
 
 ## Files
 

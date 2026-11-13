@@ -18,7 +18,7 @@ verdicts are there.
 Coq-HoTT at `fd312335`, `Classes.interfaces.abstract_algebra` (batch 112):
 
 - `IsBoundedSemiLattice`, line 104: a commutative monoid whose operation
-  is idempotent; section 1, Semilattice and lattice predicates.
+  is idempotent; section 1, Semilattice and lattice predicates. Sort: row (Semilattice and lattice predicates (b)) added.
 
 ## Files
 
