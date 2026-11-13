@@ -9,7 +9,7 @@
     (Analysis/ContinuityDet's [continuous_at_vec_det]), and
     Measure/VecGrid makes open sets measurable. Differential/DiffeoLsc
     integrates it term by term. Example: the square bound
-    [abs_lt_of_sq_lt] at [0 < 1].
+    [abs_lt_of_sqr_lt] at [0 < 1].
 
     Original.
 
@@ -41,17 +41,6 @@ Local Open Scope hierarchy_scope.
 
 (** * 1. Open superlevel and sublevel sets *)
 
-Lemma abs_lt_of_sq_lt (a b : R) (pb : 0 ≤ b) (q : a * a < b * b) : Rabs a < b.
-Proof.
-  destruct (Rle_lt_dec b (Rabs a)) as [l | l]; [| exact l].
-  apply Empty_rec.
-  assert (e : Rabs a * Rabs a = a * a).
-  { rewrite <- Rabs_mult. exact (Rabs_pos_eq _ (Rle_0_sqr a)). }
-  pose proof (Rmult_le_compat_l _ _ _ pb l) as k1.
-  pose proof (Rmult_le_compat_r _ _ _ (Rabs_pos a) l) as k2.
-  rewrite e in k2. linarith.
-Qed.
-
 Section DetMeasurable.
 
   Context `{Univalence} `{ExcludedMiddle} {n : nat}
@@ -77,7 +66,7 @@ Section DetMeasurable.
       change (dot (fun _ : Fin 1 => det (Dg (x + k)) - det (Dg x))
                 (fun _ => det (Dg (x + k)) - det (Dg x)) < s * s) in q.
       rewrite dot_fin1 in q.
-      pose proof (abs_lt_of_sq_lt _ _ (Rlt_le_incl _ _ ps) q) as a.
+      pose proof (abs_lt_of_sqr_lt _ _ ps q) as a.
       change (t < Rabs (det (Dg (x + k)))).
       pose proof (Rabs_triang (det (Dg x) - det (Dg (x + k))) (det (Dg (x + k)))) as tr'.
       assert (e : det (Dg x) - det (Dg (x + k)) + det (Dg (x + k)) = det (Dg x)) by ring_paths.
@@ -102,7 +91,7 @@ Section DetMeasurable.
       change (dot (fun _ : Fin 1 => det (Dg (x + k)) - det (Dg x))
                 (fun _ => det (Dg (x + k)) - det (Dg x)) < s * s) in q.
       rewrite dot_fin1 in q.
-      pose proof (abs_lt_of_sq_lt _ _ (Rlt_le_incl _ _ ps) q) as a.
+      pose proof (abs_lt_of_sqr_lt _ _ ps q) as a.
       change (Rabs (det (Dg (x + k))) < t).
       pose proof (Rabs_triang (det (Dg (x + k)) - det (Dg x)) (det (Dg x))) as tr'.
       assert (e : det (Dg (x + k)) - det (Dg x) + det (Dg x) = det (Dg (x + k)))
@@ -152,9 +141,9 @@ End DetMeasurable.
 
 (** * 3. Examples *)
 
-Example abs_lt_of_sq_lt_one : Rabs 0 < 1.
+Example abs_lt_of_sqr_lt_one : Rabs 0 < 1.
 Proof.
-  refine (abs_lt_of_sq_lt 0 1 (Rlt_le_incl _ _ Rlt_0_1) _).
+  refine (abs_lt_of_sqr_lt 0 1 Rlt_0_1 _).
   assert (e : (0 : R) * 0 = 0) by ring_paths. assert (e' : (1 : R) * 1 = 1) by ring_paths.
   rewrite e, e'. exact Rlt_0_1.
 Qed.

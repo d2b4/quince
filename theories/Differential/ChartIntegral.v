@@ -25,7 +25,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import FinSets Operations Notations Subsets Projective.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs MinMax.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import FreeModule.
 From Quince.Topology Require Import Space.
@@ -64,7 +64,7 @@ Section MeasurableOn.
     - pose proof (hd k (Rlt_le_trans _ _ _ hk (Rmin_r r d))) as q.
       change (dot (fun _ : Fin 1 => f (x + k) - f x) (fun _ => f (x + k) - f x) < s * s) in q.
       rewrite dot_fin1 in q.
-      pose proof (snd (Rabs_def2 _ _ (abs_lt_of_sq_lt _ _ (Rlt_le_incl _ _ ps) q))) as a.
+      pose proof (snd (Rabs_def2 _ _ (abs_lt_of_sqr_lt _ _ ps q))) as a.
       change (t < f (x + k)). unfold s in a. linarith.
   Qed.
 

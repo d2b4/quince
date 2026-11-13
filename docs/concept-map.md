@@ -101,27 +101,6 @@ reading lists of sections 22–32, with proof ideas, are under
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
 
-S24-4, found by the review of section 24 (2026-11-13): the strict
-comparison of squares on `R` proved five times, in four sections, while
-the non-strict forms each have one home (`Hierarchy/OrderedSquares`'s
-`square_le` and `le_of_square_le`, `Reals/AbsTriangle`'s
-`sq_le_of_abs_le`). `Differential/FDerivEuclid`'s `sqr_lt_compat`
-(`0 ≤ a`, `a < b` give `a a < b b`); `Differential/CylinderAtlas`'s
-`sqr_lt_of_abs_lt` (`|x| < e` gives `x x < e e`); `Topology/EuclideanCompact`'s
-`lt_of_mult_self_lt` (`0 ≤ a`, `0 ≤ b`, `a a < b b` give `a < b`);
-`Analysis/Sqrt`'s `abs_lt_of_sqr_lt` (`0 < e`, `x x < e e` give `|x| < e`)
-and `Differential/DetMeasurable`'s `abs_lt_of_sq_lt`, the same with
-`0 ≤ b`. Gains: one statement where a search finds it, and three proofs
-fewer. What builds on it: `abs_lt_of_sqr_lt` is used in eleven files
-(`Analysis/JointContinuityVec`, `RadialContinuity`, `RecursionBound`,
-`ProductDivergent`, `Fourier/RiemannLebesgue`, `Measure/VecOpenSigma`
-and five of `Differential/`), `abs_lt_of_sq_lt` in `HalfInterior` and
-`ChartIntegral`, `sqr_lt_compat` in `InverseFunctionRn`,
-`lt_of_mult_self_lt` in `Topology/SupContinuous`. Fix, one batch: state
-the four forms once beside `sq_le_of_abs_le` (or in `Analysis/Sqrt` if
-`linarith` is needed and `Reals/` cannot load it), `abs_lt_of_sqr_lt`
-under `0 ≤ e`, delete the other copies and point their users there.
-
 S24-5, found by the review of section 24 (2026-11-13): the integral of a
 compactly supported top form is built twice, for an oriented atlas
 (`Differential/ChartIntegral`, `PartitionIntegral`, `ManifoldIntegral`)

@@ -13,17 +13,16 @@
     agrees with.
 
     Contents:
-    1. Comparing squares
-    2. Linear maps on Rⁿ are bounded
-    3. The two derivatives agree
+    1. Linear maps on Rⁿ are bounded
+    2. The two derivatives agree
 
     Layer: Differential.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Truncations.Core.
-From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs.
+From Quince.Hierarchy Require Import Operations Notations OrderedSquares.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import Module ModuleHom FreeModule MatrixRing.
 From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm.
@@ -33,32 +32,6 @@ From Quince.Functional Require Import Normed NormedInstances BoundedLinear.
 From Quince.Differential Require Import FDeriv FDerivChain.
 
 Local Open Scope hierarchy_scope.
-
-(** * 1. Comparing squares *)
-
-Lemma le_of_sqr_le (a b : R) (ha : 0 ≤ a) (hb : 0 ≤ b) (h : a * a ≤ b * b) : a ≤ b.
-Proof.
-  pose proof (abs_le_sqrt a (b * b) h) as q.
-  rewrite (Rabs_pos_eq a ha), (sqrt_square b hb) in q. exact q.
-Qed.
-
-Lemma sqr_le_compat (a b : R) (ha : 0 ≤ a) (h : a ≤ b) : a * a ≤ b * b.
-Proof.
-  assert (hb : 0 ≤ b) by linarith.
-  pose proof (Rmult_le_compat_l _ _ _ ha h) as p.
-  pose proof (Rmult_le_compat_l _ _ _ hb h) as q.
-  assert (e : b * a = a * b) by ring_paths.
-  rewrite e in q. linarith.
-Qed.
-
-Lemma sqr_lt_compat (a b : R) (ha : 0 ≤ a) (h : a < b) : a * a < b * b.
-Proof.
-  assert (pb : 0 < b) by linarith.
-  pose proof (Rmult_le_compat_l _ _ _ ha (Rlt_le_incl _ _ h)) as p.
-  pose proof (Rmult_lt_compat_l _ _ _ pb h) as q.
-  assert (e : b * a = a * b) by ring_paths.
-  rewrite e in q. linarith.
-Qed.
 
 Section Agreement.
 
@@ -75,7 +48,7 @@ Section Agreement.
     exact (inner_norm_square dot v).
   Qed.
 
-  (** * 2. Linear maps on Rⁿ are bounded *)
+  (** * 1. Linear maps on Rⁿ are bounded *)
 
   Lemma isboundedlinear_hom {n m : nat} (L : fvec (R := R) n -> fvec (R := R) m)
     `{!IsModuleHom (R := R) L}
@@ -87,8 +60,7 @@ Section Agreement.
     refine (tr (sqrt K; (sqrt_pos K, fun v => _))).
     pose proof (sqrt_pos K) as ps.
     pose proof (inner_norm_nonneg dot v) as nv.
-    apply le_of_sqr_le.
-    - exact (inner_norm_nonneg dot _).
+    apply le_of_square_le.
     - exact (Rmult_le_pos _ _ ps nv).
     - assert (e : sqrt K * inner_norm dot v * (sqrt K * inner_norm dot v)
                   = (sqrt K * sqrt K) * (inner_norm dot v * inner_norm dot v)) by ring_paths.
@@ -96,7 +68,7 @@ Section Agreement.
       exact (linear_bound L v).
   Qed.
 
-  (** * 3. The two derivatives agree *)
+  (** * 2. The two derivatives agree *)
 
   Theorem fderiv_iff_deriv {n m : nat} (f : fvec (R := R) n -> fvec (R := R) m) (x : fvec n)
     (L : fvec n -> fvec m)
@@ -110,7 +82,7 @@ Section Agreement.
       { rewrite <- (dot_norm_square h) in hh.
         pose proof (abs_lt_of_sqr_lt _ _ pd hh) as q.
         rewrite (Rabs_pos_eq _ (inner_norm_nonneg dot h)) in q. exact q. }
-      pose proof (sqr_le_compat _ _ (inner_norm_nonneg dot _) (h1 h nh)) as b.
+      pose proof (square_le _ _ (inner_norm_nonneg dot _) (h1 h nh)) as b.
       change (inner_norm dot (remainder f x L h) * inner_norm dot (remainder f x L h)
               ≤ sqrt eps * inner_norm dot h * (sqrt eps * inner_norm dot h)) in b.
       assert (e : sqrt eps * inner_norm dot h * (sqrt eps * inner_norm dot h)
@@ -125,8 +97,7 @@ Section Agreement.
       rewrite (sqrt_sqrt d (Rlt_le_incl _ _ pd)), dot_norm_square in q.
       pose proof (h1 h q) as b.
       change (inner_norm dot (remainder f x L h) ≤ eps * inner_norm dot h).
-      apply le_of_sqr_le.
-      + exact (inner_norm_nonneg dot _).
+      apply le_of_square_le.
       + exact (Rmult_le_pos _ _ (Rlt_le_incl _ _ pe) (inner_norm_nonneg dot h)).
       + assert (e : eps * inner_norm dot h * (eps * inner_norm dot h)
                     = (eps * eps) * (inner_norm dot h * inner_norm dot h)) by ring_paths.

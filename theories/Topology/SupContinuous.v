@@ -55,7 +55,7 @@ Section Continuity.
     change (dot (fun _ : Fin 1 => f (x + k) - f x) (fun _ => f (x + k) - f x) < e * e) in h1.
     rewrite dot_fin1 in h1.
     change (Rabs (f x - f (x + k)) < e).
-    refine (lt_of_mult_self_lt _ _ (Rabs_pos _) (Rlt_le_incl _ _ pe) _).
+    refine (lt_of_sqr_lt _ _ pe _).
     rewrite Rabs_square. refine (transport (fun r => r < e * e) _ h1). ring_paths.
   Qed.
 

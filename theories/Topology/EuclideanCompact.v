@@ -37,7 +37,7 @@
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import FinSets Operations Notations Orders
   OrderedRing OrderedField DecField HPropLattice Subsets.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities MinMax Dist.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle MinMax Dist.
 From Quince.Numbers Require Import Linarith.
 From Quince.Combinatorics Require Import FiniteTypes ListSum FiniteSumRing.
 From Quince.Algebra Require Import FreeModule.
@@ -107,13 +107,6 @@ Section Compare.
       refine (Rdiv_pos _ _ pe _). pose proof (of_nat_nonneg (A := R) n). linarith.
   Qed.
 
-  Lemma lt_of_mult_self_lt (a b : R) (ha : 0 ≤ a) (hb : 0 ≤ b) (h : a * a < b * b) : a < b.
-  Proof.
-    destruct (Rle_lt_dec b a) as [k | k]; [| exact k].
-    pose proof (Rmult_le_compat_l _ _ _ hb k) as k1.
-    pose proof (Rmult_le_compat_r _ _ _ ha k) as k2. linarith.
-  Qed.
-
   (** Analysis/OpenVec's open sets, around each point a ball
       [dot k k < r], are the Euclidean metric's: a ball of radius [e]
       holds the squared ball of radius [e * e], and a squared ball of
@@ -146,7 +139,7 @@ Section Compare.
       assert (ek : x - (x + k) = - k).
       { apply path_forall; intro i. change (x i - (x i + k i) = - k i). ring_paths. }
       unfold inner_dist. rewrite ek, (inner_norm_neg dot k).
-      refine (lt_of_mult_self_lt _ _ (inner_norm_nonneg dot k) (Rlt_le_incl _ _ pe) _).
+      refine (lt_of_sqr_lt _ _ pe _).
       rewrite (inner_norm_square dot k). exact hk.
   Qed.
 

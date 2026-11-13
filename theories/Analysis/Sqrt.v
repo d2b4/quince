@@ -6,8 +6,9 @@
     [a * a ≤ b], and is the only non-negative root, so it is
     multiplicative on the non-negative reals ([sqrt_le_mono] moved here
     from SeriesThresholds and [abs_le_sqrt] from MDP/SoftmaxStep on
-    2026-10-21, for the complex modulus; [abs_lt_of_sqr_lt] from
-    ProductDivergent on 2026-11-06, for its users outside infinite products).
+    2026-10-21, for the complex modulus; [abs_lt_of_sqr_lt], here from
+    2026-11-06, moved to Reals/AbsTriangle on 2026-11-13, known defect
+    S24-4).
 
     Original. The lemma names follow Rocq Stdlib's R_sqrt.v; the
     definition does not: Stdlib builds sqrt from a completeness
@@ -124,20 +125,6 @@ Proof.
   assert (e : Rabs a * Rabs a = a * a).
   { rewrite <- Rabs_mult. exact (Rabs_pos_eq _ (Rle_0_sqr a)). }
   rewrite e in k2. destruct (Rlt_not_le _ _ (Rle_lt_trans _ _ _ k1 k2) h).
-Qed.
-
-Lemma abs_lt_of_sqr_lt (x e : R) (he : 0 < e) (h : x * x < e * e) : Rabs x < e.
-Proof.
-  pose proof (Rabs_pos x) as p. assert (q : 0 < Rabs x + e) by linarith.
-  assert (s : Rabs x * Rabs x = x * x)
-    by (rewrite <- Rabs_mult; exact (Rabs_pos_eq _ (Rle_0_sqr x))).
-  assert (n : (Rabs x - e) * (Rabs x + e) < 0).
-  { assert (r : (Rabs x - e) * (Rabs x + e) = x * x - e * e) by (rewrite <- s; ring_paths).
-    rewrite r. linarith. }
-  pose proof (Rmult_lt_compat_r _ _ _ (Rinv_pos _ q) n) as m.
-  assert (r : (Rabs x - e) * (Rabs x + e) * / (Rabs x + e) = Rabs x - e).
-  { rewrite <- Rmult_assoc, (Rinv_l _ (Rlt_neq _ q)). ring_paths. }
-  rewrite r in m. assert (z : 0 * / (Rabs x + e) = 0) by ring_paths. rewrite z in m. linarith.
 Qed.
 
 (** A non-negative [r] with [r * r = x] is [sqrt x]. *)

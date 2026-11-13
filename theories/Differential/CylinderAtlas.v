@@ -68,16 +68,6 @@ Section Open.
 
   Context `{ExcludedMiddle} {n : nat}.
 
-  Lemma sqr_lt_of_abs_lt (x e : R) (h : Rabs x < e) : x * x < e * e.
-  Proof.
-    pose proof (Rabs_pos x) as a.
-    assert (p : 0 < (e - Rabs x) * (e + Rabs x)).
-    { apply Rmult_lt_0_compat; linarith. }
-    refine (Rlt_rewrite_l (Rabs_square x) _).
-    assert (q : (e - Rabs x) * (e + Rabs x) = e * e - Rabs x * Rabs x) by ring_paths.
-    rewrite q in p. linarith.
-  Qed.
-
   (** The square of the last coordinate is at most the square of the vector. *)
   Local Lemma last_sqr_le_dot (k : fvec (R := R) n.+1) : k (inr tt) * k (inr tt) ≤ dot k k.
   Proof.

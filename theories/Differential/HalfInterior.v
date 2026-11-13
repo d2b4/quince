@@ -24,7 +24,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import FinSets Operations Notations Subsets Projective List.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs MinMax.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import FreeModule Matrix MatrixRing.
 From Quince.LinearAlgebra Require Import DotProduct.
@@ -110,7 +110,7 @@ Section HalfInterior.
       pose proof (hd (z - y) nz) as q. rewrite s in q.
       change (dot (fun _ : Fin 1 => G z - G y) (fun _ => G z - G y) < 1 * 1) in q.
       rewrite dot_fin1 in q.
-      pose proof (Rabs_def2 _ _ (abs_lt_of_sq_lt _ _ (Rlt_le_incl _ _ Rlt_0_1) q)) as [a1 a2].
+      pose proof (Rabs_def2 _ _ (abs_lt_of_sqr_lt _ _ Rlt_0_1 q)) as [a1 a2].
       pose proof (Rle_abs (G y)) as b1. pose proof (Rle_abs (- G y)) as b2.
       rewrite Rabs_Ropp in b2.
       destruct (Rle_lt_dec 0 (G z)) as [l | l].

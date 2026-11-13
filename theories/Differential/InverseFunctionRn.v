@@ -32,8 +32,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import Operations Notations Monoid Group Ring.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs.
+From Quince.Hierarchy Require Import Operations Notations Monoid Group Ring OrderedSquares.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import Module ModuleHom FreeModule.
 From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm.
@@ -70,14 +70,14 @@ Section Rn.
   Lemma dot_le_of_norm_le {n : nat} (v : fvec (R := R) n) (r : R)
     (h : inner_norm dot v ≤ r) : dot v v ≤ r * r.
   Proof.
-    rewrite <- (dot_norm_square v). exact (sqr_le_compat _ _ (inner_norm_nonneg dot v) h).
+    rewrite <- (dot_norm_square v). exact (square_le _ _ (inner_norm_nonneg dot v) h).
   Qed.
 
   Lemma norm_le_of_dot_le {n : nat} (v : fvec (R := R) n) (r : R) (pr : 0 ≤ r)
     (h : dot v v ≤ r * r) : inner_norm dot v ≤ r.
   Proof.
     rewrite <- (dot_norm_square v) in h.
-    exact (le_of_sqr_le _ _ (inner_norm_nonneg dot v) pr h).
+    exact (le_of_square_le _ _ pr h).
   Qed.
 
   (** Derivatives tending to [A] in squared distances tend to it in

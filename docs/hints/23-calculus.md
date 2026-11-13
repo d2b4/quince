@@ -81,8 +81,9 @@ Notes on the shape:
 step 6. `IsBoundedLinear` takes its scalars implicitly, so `HasFDerivAt` says
 `IsBoundedLinear (K := R) nE nF L`. Added: `fsmall_diff_bound`, `fsmall_unique`
 (pointwise, no `Funext`), `fsmall_of_vanishing`, `fremainder_split`,
-`fremainder_compose`, `dot_norm_square`, `le_of_sqr_le`, `sqr_le_compat`,
-`sqr_lt_compat`. The local-agreement lemma is `fderiv_local`.
+`fremainder_compose`, `dot_norm_square`, and comparisons of squares, since
+2026-11-13 (S24-4) `OrderedSquares`' `square_le` and `le_of_square_le` and
+`Reals/AbsTriangle`'s `sqr_lt_compat`. The local-agreement lemma is `fderiv_local`.
 `isinnerproduct_dot` is not a global instance, so a file that needs it declares
 it `#[local] Existing Instance`. Wang's definition is on an open `U`, and these
 maps are total; `fderiv_local` is the bridge. Wang's section 2 assumes Banach

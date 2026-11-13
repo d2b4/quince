@@ -2,7 +2,10 @@
     values, and of an inverse the inverse; bounds on the factors bound
     the product; the triangle inequality and
     its two inverse forms; a square as the square of its absolute value,
-    bounded above and below through it, and [|a b| ≤ a² + b²].
+    bounded above and below through it, strictly as well
+    ([sqr_lt_of_abs_lt], [sqr_lt_compat], [abs_lt_of_sqr_lt],
+    [lt_of_sqr_lt], gathered here on 2026-11-13, known defect S24-4),
+    and [|a b| ≤ a² + b²].
 
     Original. The statements follow Rocq Stdlib's Rbasic_fun.v in name;
     nothing is copied, the proofs are written against Axioms.v and
@@ -116,6 +119,30 @@ Proof.
   exact (Rle_trans _ _ _ (Rmult_le_compat_r _ _ _ ha h)
            (Rmult_le_compat_l _ _ _ (Rabs_pos d) h)).
 Qed.
+
+(** [a² < b²] from [|a| < b]. *)
+Lemma sqr_lt_of_abs_lt (a b : R) (h : Rabs a < b) : a * a < b * b.
+Proof.
+  rewrite <- Rabs_square.
+  pose proof (Rabs_pos a) as p.
+  exact (Rle_lt_trans _ _ _ (Rmult_le_compat_l _ _ _ p (Rlt_le_incl _ _ h))
+           (Rmult_lt_compat_r _ _ _ (Rle_lt_trans _ _ _ p h) h)).
+Qed.
+
+(** Squaring is strictly increasing on the non-negative reals. *)
+Lemma sqr_lt_compat (a b : R) (ha : 0 ≤ a) (h : a < b) : a * a < b * b.
+Proof. exact (sqr_lt_of_abs_lt a b (Rlt_rewrite_l (Rabs_pos_eq a ha)^ h)). Qed.
+
+(** [|x| < e] from [x² < e²], for [e > 0]. *)
+Lemma abs_lt_of_sqr_lt (x e : R) (he : 0 < e) (h : x * x < e * e) : Rabs x < e.
+Proof.
+  destruct (Rle_lt_dec e (Rabs x)) as [l | l]; [| exact l].
+  exact (Empty_rec (Rlt_not_le _ _ h (sqr_le_of_abs e x (Rlt_le_incl _ _ he) l))).
+Qed.
+
+(** [a < b] from [a² < b²], for [b > 0]. *)
+Lemma lt_of_sqr_lt (a b : R) (hb : 0 < b) (h : a * a < b * b) : a < b.
+Proof. exact (Rle_lt_trans _ _ _ (Rle_abs a) (abs_lt_of_sqr_lt a b hb h)). Qed.
 
 Lemma abs_mult_le_squares (a b : R) : Rabs (a * b) ≤ a * a + b * b.
 Proof.
