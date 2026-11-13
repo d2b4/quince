@@ -99,3 +99,52 @@ reading lists of sections 22–32, with proof ideas, are under
 ## Known defects, in the order the process takes them
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
+
+S23-4, found by the review of section 23 (2026-11-13): the real mean value
+inequality, a derivative bounded by `B` bounds the increments by `B` times
+the distance, proved four times. `Analysis/DerivativeBound`'s
+`abs_increment_le` has the derivative and the bound on all of `R`;
+`Measure/DerivableIntegral`'s `abs_increment_le_near` on an interval about
+a point; `Analysis/UniformDerivative`'s `increment_bound_lt` and
+`increment_bound` on `[lo, hi]`, from `MVT`; and
+`Fourier/Pointwise`'s `mean_value_bound`, the most general, for `f`
+continuous on `[a, b]` with the bounded derivative on `(a, b)`. Gains: one
+statement where a search finds it, and three proofs fewer. What builds on it: `abs_increment_le` is used in `TrigBounds`,
+`Probability/SteinRow`, `TailSplit` and `DeepLearning/LogisticSmooth`;
+`increment_bound` in `Differential/C1Complete` and
+`Analysis/ParamDerivative`. Fix, one batch: state `mean_value_bound`'s form
+and `increment_bound`'s two-point form on `[lo, hi]` in
+`Analysis/DerivativeBound`, derive `abs_increment_le` from them, delete the
+other copies and point their users there (`IntegralDerivative`'s
+`increment_bound` is another statement and stays).
+
+S23-5, found by the review of section 23 (2026-11-13): the closed ball
+defined twice. `Topology/Baire` defines `closed_ball d x r` for a metric
+inside its section, beside `Topology/Metric`'s open `ball`, which has no
+closed partner; `Functional/NormBall` defines `cball_pred nE x0 r`,
+`nE (x - x0) ≤ r`, the closed ball of `norm_dist nE` with the arguments of
+the distance swapped. (`Differential/ClosedBall`'s `vec_closed_ball`, in
+squared dot products on `R`ⁿ, is a different predicate and stays.) Gains:
+one closed ball for every metric, and `NormBall`'s lemmas stated about it.
+What builds on it: `cball` in `Differential/InverseFunction`,
+`PicardLindelof` and `PicardUnique`; `Baire`'s nested balls. Fix, one
+batch: move `closed_ball` to `Topology/Metric` beside `ball`, define
+`cball_pred nE x0 r` as `closed_ball (norm_dist nE) x0 r` (or prove them
+equivalent where the orientation matters) and adjust `NormBall`'s proofs.
+
+S23-6, found by the review of section 23 (2026-11-13): 30 Quince imports
+in 22 of the section's files that the file compiles without, each removed
+alone from a scratch copy compiled against the built tree:
+`ProductNorm`: Abs; `ImplicitFunctionRn`: Abs Sqrt; `FundamentalLemma`:
+AbsTriangle; `C1Interval`, `IntervalSup`, `ActionDerivative`, `Plateau`,
+`MultiplierPlane`, `LagrangeMultiplier`, `Neumann`, `OperatorInverse`,
+`InverseDeriv`, `DependenceRemainder`, `LinearizeAlong`: Dist each;
+`WeakLimit`, `ConvexWeakLSC`: Abs each; `Riesz`: OrderedSquares;
+`PicardMap`: Derivatives; `PicardLindelof`, `PicardDependence`: FinSets
+each; `VariationalEquation`: FinSets Abs Dist; `DifferentiableDependence`:
+FinSets Abs AbsTriangle Dist Primitive. Only imports whose names the file
+never mentions were tried; modules of notations or instances were not.
+Gains: the standard of `imports-and-layers.md`. What builds on it:
+nothing. Fix, one batch: remove them together, compile each file, and add
+back any one a file then needs; the full build shows whether a file further
+up relied on a removed load.

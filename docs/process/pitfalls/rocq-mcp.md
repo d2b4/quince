@@ -46,3 +46,11 @@ is written and when to add one.
   to a copy and start from its end (2026-10-29).
 - A `last_valid_state_id` after a failed `rocq_check` may sit inside a `{`
   the body opened: restart from the state before the body (2026-10-21).
+- The `rocq-search` skill: `Search (Rabs (_ _ - _ _) <= _)`, "Unknown
+  interpretation for notation "_ - _"", or "The reference
+  Quince.Reals.Axioms.Rabs was not found": the search opens no Quince
+  scope, and names need their defining module (`Locate Rabs` gives
+  `Quince.Reals.Abs.Rabs`). Search by constants instead, `Search
+  Quince.Analysis.Derivatives.derivable_pt_lim Quince.Reals.Abs.Rabs`, and
+  pass `--lines 3000` with a grep for `^Module.name:` to list only names
+  (2026-11-13).
