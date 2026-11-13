@@ -99,3 +99,89 @@ reading lists of sections 22–32, with proof ideas, are under
 ## Known defects, in the order the process takes them
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
+
+S4-21, found by the review of section 4 (2026-11-12):
+`Combinatorics/SchroederBernstein`'s section 2 (König's construction:
+`schroeder_bernstein_map`, `isinj_schroeder_bernstein_map`,
+`hasnonperfectfiber_not_perfect_image`, `schroeder_bernstein_section`,
+`schroeder_bernstein_sect`, `isequiv_schroeder_bernstein_map`, about 75
+lines) is `Combinatorics/SchroederBernsteinWLPO`'s section `Decided`
+(`schroeder_bernstein_decided_map` to
+`isequiv_schroeder_bernstein_decided_map`) with the decisions taken by
+`LEM`: the proofs of the map's injectivity, its section and the
+equivalence match step for step, and only the fiber lemma differs,
+deciding `HasNonPerfectFiber` by `LEM` where the decided one decides
+the fiber of `f`. Gains: one construction, the
+classical theorem an instance of the decided one. What builds on it:
+only `SchroederBernsteinWLPO` imports `SchroederBernstein`, and no other
+file names the section's declarations. Fix, one batch: move the section
+`Decided` (with `IsInjective` hypotheses, decidable fibers of `f` and a
+decision on perfect images) into `SchroederBernstein` in place of section
+2, prove `schroeder_bernstein` from `isequiv_schroeder_bernstein_decided_map`
+with the decisions `LEM (hfiber f b) _` and `LEM (IsPerfectImage f g a) _`,
+drop the LEM-only lemmas, and update both headers, the ledger rows and
+the map rows Cardinality (c) and (c2).
+
+S4-22, found by the review of section 4 (2026-11-12): 32 of the 104
+files under `Combinatorics/` import 53 Quince modules they compile
+without: `Hierarchy/Notations` in 21 files, `Combinatorics/FiniteSum` in
+6, `Hierarchy/ListTheory` and `Combinatorics/ListSum` in 4 each,
+`Hierarchy/RangeSum` and `Hierarchy/Monoid` in 3 each, and 12 others.
+The candidates were the Quince imports a file's `.glob` never
+references, counting re-exports (`Combinatorics/NatNormalize`, imported
+for the tactic `nat_norm`, which `.glob` does not record, left out); each
+file was compiled in a scratch copy against the built tree with its
+whole list removed, and where that failed, one module at a time. Kernel
+imports were not checked. The per-file lists are in the message of the
+commit `Review: section 4 (Combinatorics)` of this date. Gains: the
+files import what they use
+([imports-and-layers.md](standards/imports-and-layers.md)). What builds
+on them: most of the library above `Combinatorics/`, so the fix rebuilds
+nearly everything once. Fix, one batch, by the method of the backlog
+line of 2026-11-12 on needless imports: remove them in dependency order
+over a scratch copy of the tree, keep a removal only when `Set Printing
+All. Print Module` of the module, and `Print` of each transparent
+definition, stay byte for byte the same, add the import to any file
+further up that then fails, check the kernel imports the same way, and
+run `make verify`.
+
+S4-23, found by the review of section 4 (2026-11-12): the library has
+four insertion sorts by a boolean order, `cinsert_nat`/`csort_nat`
+(`Combinatorics/MonomialSort`), `nxp_ins`/`nxp_sort`
+(`Combinatorics/NatNormalize`), `insert_term`/`sort_terms`
+(`Algebra/CRingNormal`) and the generic `ins_by`/`sort_by`
+(`Combinatorics/NatNormalComplete`, section 1), and six lemmas
+(`cinsert_nat_by`, `csort_nat_by`, `nxp_ins_by`, `nxp_sort_by`,
+`insert_term_by`, `sort_terms_by`) prove the first three instances of the
+fourth. The lemmas about `MonomialSort`'s orders (totality, antisymmetry
+and transitivity of `cnat_leb` and `mono_leb`, `NatNormalComplete`
+section 2; `mono_eqb_refl` and `mono_eqb_cases`, `CRingNormalComplete`
+section 1) sit in the completeness files, not beside the definitions,
+and `MonomialSort`'s header still says that sorting is canonical on
+permutations is not proved and that only `mono_eqb_eq` is. Gains: one
+sort, as S2-17's `MonomialSort` intended; the order lemmas where a later
+user of the orders finds them. What builds on it: `nat_norm`,
+`cring_paths` and `linarith` compute with these sorts, so every file
+using them rebuilds. Fix, one batch: put `ins_by` and `sort_by` in
+`MonomialSort` and define the three concrete sorts by them at their
+orders, deleting the six bridging lemmas; move `NatNormalComplete`'s
+sections 1 and 2 (but the bridging lemmas) and the two `mono_eqb`
+lemmas into a new file `Combinatorics/MonomialOrder` over
+`MonomialSort` and `Permutation`; correct `MonomialSort`'s header.
+Should the files that run the three tactics build measurably slower,
+keep the concrete Fixpoints and their bridging lemmas, and do only the
+move and the header.
+
+S4-24, found by the review of section 4 (2026-11-12):
+`Algebra/CRingNormalComplete` has 586 lines, over twice the guideline of
+[file-layout.md](standards/file-layout.md), in six parts on separate
+subjects: the order on terms and cancelling an inserted opposite pair
+(sections 1–2, about 195 lines), the relation `zperm` (section 3,
+about 110 lines), products of lists of terms (section 4, about 175
+lines), and `cx_equiv` with completeness (sections 5–6, about 60
+lines). Gains: files of one subject each, the definitions `zperm` and
+`cx_equiv` heading their own files. What builds on it: no file imports
+it. Fix, one batch, after S4-23 (which removes the `mono_eqb` lemmas
+from it): split it into four files along those lines, each with its
+header and ledger row, and name all four in the map row Semiring
+normalisation (b2).
