@@ -223,8 +223,9 @@ A row names the source's version and the locator read, and the date.
    equivalent, `Cover`'s map row called its covers covering spaces, and
    `FreeIntQuotient` claimed the set-quotient that upstream leaves as a
    TODO, all three reworded. No candidates and no remainders. Section
-   32's other 32 are next, and section 6's `StatsBook/CorrSampZ` and
-   `WaldMomeEst`, landed since its sweep.
+   32's other 32 are next, and section 6's `StatsBook/CorrSampZ`,
+   `WaldMomeEst`, `Anova1OlsUnique` and `Anova1FolsRepara`, landed since
+   its sweep.
 
 The back-fill of 2026-11-11 gave the 92 verdicts "differs, says so" and
 "overstated, reworded" recorded before batch 22 their remainders under

@@ -3,7 +3,8 @@
     is non-empty.
     StatProofBook P369 (anova1-ols), which finds the estimates by setting
     the derivatives to zero. This file shows, over lists of reals, that
-    the group means are a minimiser; not that they are the only one.
+    the group means are a minimiser; that they are the only one is
+    `StatsBook/Anova1OlsUnique`.
 
     Source: StatProofBook P369 (anova1-ols), "Ordinary least squares for one-way analysis of variance", Joram Soch, 2022-11-06,
     https://statproofbook.github.io/P/anova1-ols.

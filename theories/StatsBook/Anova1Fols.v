@@ -3,7 +3,8 @@
     with the group means and the OLS residual sum of squares, over
     lists of reals.
     StatProofBook P377 (anova1-fols), part 1 only: its part 2, F in the
-    OLS estimates of the reparametrized model, is not proved here.
+    OLS estimates of the reparametrized model, is
+    `StatsBook/Anova1FolsRepara`.
 
     Source: StatProofBook P377 (anova1-fols), "F-statistic in terms of ordinary least squares estimates in one-way analysis of variance", Joram Soch, 2022-11-15,
     https://statproofbook.github.io/P/anova1-fols.

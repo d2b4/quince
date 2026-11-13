@@ -17,8 +17,10 @@
 | --- | --- | --- | --- |
 | P315 (aicc-mll) | `theories/StatsBook/AiccMll.v` | 24 | adapted |
 | P370 (anova1-f) | `theories/StatsBook/Anova1F.v` | 58 | reproved (the two-term sum-of-squares partition behind P370, not its F-distribution theorem; the hypothesis that the list of groups is non-empty dropped, that each group is non-empty kept; the per-group decomposition through `list_sum_map_ext`) |
-| P377 (anova1-fols) | `theories/StatsBook/Anova1Fols.v` | 79 | adapted (part 1 of P377 only, F in the OLS group means over lists of reals; part 2, the reparametrized form, not proved) |
-| P369 (anova1-ols) | `theories/StatsBook/Anova1Ols.v` | 56 | adapted (`rss` over the kernel's `list_map2`; the group step is `MeanMinimizesSse`; the group means a minimiser for non-empty groups, not shown the unique one) |
+| P377 (anova1-fols) | `theories/StatsBook/Anova1Fols.v` | 79 | adapted (part 1 of P377 only, F in the OLS group means over lists of reals; part 2, the reparametrized form, is `Anova1FolsRepara`) |
+| P369 (anova1-ols) | `theories/StatsBook/Anova1Ols.v` | 56 | adapted (`rss` over the kernel's `list_map2`; the group step is `MeanMinimizesSse`; the group means a minimiser for non-empty groups; that they are the only one is `Anova1OlsUnique`) |
+| P369 (anova1-ols) | `theories/StatsBook/Anova1OlsUnique.v` | 67 | reproved (2026-11-13: the page's 67 non-blank lines, no Stdlib proof; the uniqueness of the estimates over lists of reals, through `StatsLibList`'s `sse_decomp_mean` in place of the page's derivatives: `anova1_ols_rss_eq`, `anova1_ols_unique`) |
+| P377 (anova1-fols), part 2 | `theories/StatsBook/Anova1FolsRepara.v` | 76 | reproved (2026-11-13: the page's 76 non-blank lines, no Stdlib proof; the estimates `μ̂ = ȳ`, `δ̂ᵢ = ȳᵢ - ȳ` defined by P375's formulas, as the page takes them, P375's derivation not formalised: `anova1_f_eq_repara`) |
 | P372 (anova2-fme) | `theories/StatsBook/Anova2Fme.v` | 38 | reproved [1] (the statistics for balanced data only, not P372's theorem that `F_A` and `F_B` follow F distributions under `H₀`) |
 | P379 (anova2-pss) | `theories/StatsBook/Anova2Pss.v` | 606 | reproved [2] |
 | P316 (aicc-aic) | `theories/StatsBook/AiccAic.v` | 141 | reproved (stated as `Un_cv`; the limit from `Un_cv_inv_INR`, the shift and the limit algebra, no epsilon argument) |
