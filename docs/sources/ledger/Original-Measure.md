@@ -264,3 +264,5 @@ Notes:
 | `theories/Measure/IntegralTranslateExtended.v` | original over `Measure/IntegralTranslate` and `ExtendedRealLine`; Axler, *Measure, Integration & Real Analysis* (GTM 282, 2020), Exercise 3A.15(a), p. 86 |
 | `theories/Measure/SigmaFiniteCover.v` | original over `Measure/HahnKolmogorovUnique`; Durrett, *Probability: Theory and Examples* (5th edition, version of 11 January 2019), section 1.1, p. 4 |
 | `theories/Measure/SetSemialgebra.v` | original over `Measure/SetSemiring`; Durrett, *Probability: Theory and Examples* (5th edition, version of 11 January 2019), section 1.1, p. 3 |
+| `theories/Measure/SemialgebraAlgebra.v` | original over `Measure/SetSemialgebra`, `Hierarchy/SeqApp`; Durrett, *Probability: Theory and Examples* (5th edition, version of 11 January 2019), Lemma 1.1.7, p. 4 |
+| `theories/Measure/SemialgebraExtension.v` | original over `Measure/SemialgebraAlgebra`, `SemiringSubadditive`, `SigmaFiniteCover`; Durrett, *Probability: Theory and Examples* (5th edition, version of 11 January 2019), Theorem 1.1.9, p. 5; not through appendix A.1 |

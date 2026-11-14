@@ -16,9 +16,10 @@
     of [μ] only finite additivity and subadditivity over countable
     disjoint unions, from which appendix A.1, p. 456, proves countable
     additivity; here [μ₀] is a pre-measure, countably additive, and only
-    the extension to the generated σ-algebra is proved, not its
-    uniqueness on the algebra of finite disjoint unions or, for a
-    σ-finite [μ₀], on the σ-algebra. Mathlib's
+    the extension to the generated σ-algebra is proved.
+    Measure/SemialgebraExtension proves Durrett's theorem from his two
+    conditions, with its uniqueness on the algebra of finite disjoint
+    unions and, when σ-finite, on the σ-algebra. Mathlib's
     [AddContent.isCaratheodory_inducedOuterMeasure_of_mem],
     [AddContent.inducedOuterMeasure_eq] and
     [AddContent.measureCaratheodory] (Apache-2.0, commit [56a00585])

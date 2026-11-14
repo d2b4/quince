@@ -11,6 +11,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Hierarchy/AlgebraStructures.v` | original (structure records for the algebra and ordered-algebra predicates; mechanical) |
 | `theories/Hierarchy/RangeSum.v` | original [1] |
 | `theories/Hierarchy/DiagonalSum.v` | original over `Hierarchy/RangeSum` [2] |
+| `theories/Hierarchy/SeqApp.v` | original; joining two sequences end to end, for `Measure/SemialgebraAlgebra` |
 | `theories/Hierarchy/FinBlocks.v` | original; section 1 of `LinearAlgebra/BlockVector`, moved [317] |
 | `theories/Hierarchy/FinSnoc.v` | original; `fin_snoc` and `fin_snoc_eta` from `LinearAlgebra/FinSnoc`, `equiv_fun_succ` from `LinearAlgebra/FunSum`, moved [318] |
 | `theories/Hierarchy/Update.v` | original; `update` and its lemmas from `Topology/ProductConnected`, moved; statement shapes from Mathlib [319] |
