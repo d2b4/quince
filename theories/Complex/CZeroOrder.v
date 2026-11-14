@@ -39,21 +39,6 @@ Section ZeroOrder.
 
   Context `{ExcludedMiddle}.
 
-  (** The slope from any point of a disc is holomorphic on the disc. *)
-  Lemma C_slope_disc_at (g g' : C -> C) (c a : C) (R0 : R) (ha : Cdisc c R0 a)
-    (hg : holomorphic_on (Cdisc c R0) g g')
-    : {h' : C -> C & holomorphic_on (Cdisc c R0) (C_slope g a (g' a)) h'}.
-  Proof.
-    assert (pd : 0 < R0 - Cmod (a - c)) by (unfold Cdisc in ha; linarith).
-    destruct (C_slope_derivable_at g g' a _ pd (fun z hz => hg z (Cdisc_ball c a z R0 hz)))
-      as [l hl].
-    refine (C_disc_values c R0 (fun z m => C_derivable_pt_lim (C_slope g a (g' a)) z m)
-              (fun z hz => _)).
-    destruct (C_decpaths z a) as [q | n].
-    - exists l. rewrite q. exact hl.
-    - exact (_; C_slope_derivable g a _ z _ n (hg z hz)).
-  Qed.
-
   (** Divide once more by [z - a] at a zero of the cofactor. *)
   Lemma zero_factor_step (f g g' : C -> C) (c a : C) (R0 : R) (ha : Cdisc c R0 a) (k : nat)
     (hg : holomorphic_on (Cdisc c R0) g g')
@@ -61,7 +46,8 @@ Section ZeroOrder.
     : {g1 : C -> C & {g1' : C -> C & (holomorphic_on (Cdisc c R0) g1 g1'
          * forall z, f z = (npow (z - a) (S k) * g1 z)%hierarchy)%type}}.
   Proof.
-    destruct (C_slope_disc_at g g' c a R0 ha hg) as [h' hh].
+    assert (pd : 0 < R0 - Cmod (a - c)) by (unfold Cdisc in ha; linarith).
+    destruct (C_slope_holomorphic _ g g' a _ pd (fun w hw => Cdisc_ball c a w R0 hw) hg) as [h' hh].
     refine (_; (h'; (hh, fun z => _))).
     pose proof (C_slope_mult g a (g' a) z) as M.
     rewrite hz in M.

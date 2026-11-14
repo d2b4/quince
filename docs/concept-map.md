@@ -100,18 +100,6 @@ reading lists of sections 22–32, with proof ideas, are under
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-**S25-5.** Three lemmas of section 25 state that the slope `C_slope g a (g' a)` of a
-holomorphic `g` is holomorphic on `g`'s set, one per kind of set: `CPrincipalPart.C_slope_disc`
-(a disc, at its centre), `CZeroOrder.C_slope_disc_at` (a disc, at any of its points, which
-covers the first) and `CLaurent.C_slope_annulus` (an annulus). Each adapts
-`CLaurent.C_slope_derivable_at` to its set by the ball around each point. One statement, for
-a set `U` with a disc about each of its points in `U`, gives all three. What it costs: a
-fourth set (a half-plane, a region) would need a fourth copy. Builds on it: `CPrincipalPart`,
-`CZeroOrder`, `CLaurent` and what loads them. Fix, in one batch: state the general lemma in
-`CLaurent` beside `C_slope_derivable_at`, move `CZeroOrder.Cdisc_ball` down into
-`CDerivative` beside `Cdisc`, since `CPrincipalPart` does not load `CZeroOrder`, give the
-disc and annulus cases through it and `CAnnulus.Cannulus_ball`, and delete the three.
-
 **S25-6.** Section 25 has imports its files compile without, against
 [imports-and-layers.md](standards/imports-and-layers.md), each dropping a module from the
 file's closure: `CIntegral` (`CDerivative`), `CSeriesAlgebra` (`CLimit`),

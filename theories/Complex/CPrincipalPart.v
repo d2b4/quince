@@ -171,19 +171,6 @@ Section Principal.
 
   (** * 3. The split of a pole *)
 
-  (** The slope of a map holomorphic on a disc is holomorphic there. *)
-  Lemma C_slope_disc (g g' : C -> C) (p : C) (rho : R) (prho : 0 < rho)
-    (hg : holomorphic_on (Cdisc p rho) g g')
-    : {h' : C -> C & holomorphic_on (Cdisc p rho) (C_slope g p (g' p)) h'}.
-  Proof.
-    destruct (C_slope_derivable_at g g' p rho prho hg) as [l hl].
-    refine (C_disc_values p rho (fun z m => C_derivable_pt_lim (C_slope g p (g' p)) z m)
-              (fun z hz => _)).
-    destruct (C_decpaths z p) as [q | n].
-    - exists l. rewrite q. exact hl.
-    - exact (_; C_slope_derivable g p _ z _ n (hg z hz)).
-  Qed.
-
   Theorem pole_split (p : C) (m : nat)
     : forall (g g' : C -> C) (rho : R) (prho : 0 < rho)
              (hg : holomorphic_on (Cdisc p rho) g g'),
@@ -195,7 +182,7 @@ Section Principal.
     - refine (fun _ => 0; (0; (g; (isprincipalpart_zero p, fun z dz => (_; hg z dz),
                 fun z _ _ => _)))).
       cbn [npow]. rewrite decfield_inv_one. cring_paths.
-    - destruct (C_slope_disc g g' p rho prho hg) as [h' hh].
+    - destruct (C_slope_holomorphic _ g g' p rho prho (fun w hw => hw) hg) as [h' hh].
       destruct (IH _ h' rho prho hh) as [P1 [a1 [h2 [[hP hd] he]]]].
       refine (fun z => P1 z + g p * / npow (z - p) (S m);
               (a1 + g p * neg_power_coef m;

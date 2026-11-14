@@ -305,8 +305,8 @@ Theorem max_modulus_disc (f f' : C -> C) (c : C) (R0 : R) (hf : holomorphic_on (
 
 Laurent series (a) landed on 2026-11-06 (`Complex/CCircleRadius`,
 `CLaurent`). `Ccircle_integral_radius` takes its two radii in either order,
-and `C_slope_annulus` makes the slope `C_slope f z (f' z)` holomorphic on the
-annulus. Laurent series (b) landed the same day (`Complex/CPrincipalPart`,
+and `C_slope_holomorphic` makes the slope `C_slope f z (f' z)` holomorphic on
+any set holding a disc about `z`, the annulus through `Cannulus_ball`. Laurent series (b) landed the same day (`Complex/CPrincipalPart`,
 `CResidue`, `CPoleRemoved`, `CResidueTheorem`). Its `residue_theorem_circle`
 adds `list_nodup ps` to the statement this hint proposed, which a repeated pole
 made false, and it takes a pole's split from `pole_split` by induction on the

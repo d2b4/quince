@@ -66,7 +66,7 @@ Section Laurent.
 
   Context `{ExcludedMiddle}.
 
-  (** * 1. The slope on the annulus *)
+  (** * 1. The slope on a set holding a disc about its point *)
 
   Lemma C_slope_derivable_at (f f' : C -> C) (z : C) (rho : R) (prho : 0 < rho)
     (hf : holomorphic_on (Cdisc z rho) f f')
@@ -80,11 +80,12 @@ Section Laurent.
     exact (holomorphic_deriv_at F _ z rho hF z dz).
   Qed.
 
-  Lemma C_slope_annulus (f f' : C -> C) (c z : C) (R1 R2 : R)
-    (hf : holomorphic_on (Cannulus c R1 R2) f f') (hz : Cannulus c R1 R2 z)
-    : {h' : C -> C & holomorphic_on (Cannulus c R1 R2) (C_slope f z (f' z)) h'}.
+  (** The slope from [z] is holomorphic on any set on which [f] is, given a disc about
+      [z] inside the set: a disc, an annulus, any open set. *)
+  Lemma C_slope_holomorphic (U : C -> Type) (f f' : C -> C) (z : C) (rho : R) (prho : 0 < rho)
+    (hb : forall w, Cdisc z rho w -> U w) (hf : holomorphic_on U f f')
+    : {h' : C -> C & holomorphic_on U (C_slope f z (f' z)) h'}.
   Proof.
-    destruct (Cannulus_ball c z R1 R2 hz) as [rho [prho hb]].
     destruct (C_slope_derivable_at f f' z rho prho (fun w hw => hf w (hb w hw))) as [l hl].
     exists (fun w => match C_decpaths w z with
                      | inl _ => l
@@ -189,7 +190,8 @@ Section Laurent.
     { intros s t s1 s2 s0.
       exact (C_derivable_continuous _ _ _ (hf _ (Cannulus_circle c R1 R2 s t s0 s1 s2))). }
     (** The slope has one integral [J] on both circles. *)
-    destruct (C_slope_annulus f f' c z R1 R2 hf (z1, z2)) as [h' hh].
+    destruct (Cannulus_ball c z R1 R2 (z1, z2)) as [rho [prho hball]].
+    destruct (C_slope_holomorphic _ f f' z rho prho hball hf) as [h' hh].
     destruct (path_integral_exists (C_slope f z (f' z)) _ _ 0 (2 * pi) nil
                 (Ccircle_piecewise c r1)
                 (fun t _ _ => C_derivable_continuous _ _ _
