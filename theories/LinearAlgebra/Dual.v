@@ -6,8 +6,9 @@
     functional is the combination of the dual basis with its values on
     the columns as weights, and the dual basis is independent. The dual
     map of a matrix is precomposition with it, and on [dot w] it is
-    [dot (Aᵀ w)]. The dual space is a carrier only: it gets no module
-    structure. The double dual is in DoubleDual.
+    [dot (Aᵀ w)]. Here the dual space is a carrier; its module
+    structure is Functionals', and DualDimension computes its dimension.
+    The double dual is in DoubleDual.
 
     Original over section 9's FreeModuleRec and section 11's
     DotProduct and LinearMap, by the route of
@@ -16,8 +17,8 @@
     3.110 (p. 105), 3.112, 3.114 and 3.116 (pp. 106-107), 3.118
     (p. 107) and 3.132 (p. 113, for the standard basis only), whose
     proofs are not followed; 3.111, [dim V′ = dim V], and the linearity
-    of the dual map in 3.118 are not stated, the dual space being a
-    carrier only.
+    of the dual map in 3.118 are stated in DualDimension and
+    Functionals.
 
     Contents:
     1. Functionals as dot products

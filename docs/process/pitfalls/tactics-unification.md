@@ -120,3 +120,12 @@ is written and when to add one.
 - "Could not find an instance for \"IsHProp (v = 0)\"" over a general module `M`:
   Quince's modules are not sets, so `strip_truncations` cannot reach a path in `M`;
   add `` `{IsHSet M} `` to that lemma only (2026-11-14).
+- A compile killed (status 137, `Command got signal KILL` from dune) at a term
+  `Build_IsModuleHom _ _ _ _ _ _ f p q`: the count of underscores was wrong, so
+  `f` landed in an instance argument and unification ran out of memory instead of
+  failing. Build the instance with `snapply Build_IsModuleHom` and one bullet per
+  law, as `Functionals.evaluation_map` does (2026-11-14).
+- "Could not find an instance for \"IsHProp (IsModuleHom phi)\"" over a general
+  module: `LinearMap.ishprop_ismodulehom` needs `IsLeftModule R M` for the domain;
+  add `` `{!IsLeftModule R M} `` and import `LinearMap`. With `phi : functionals M`,
+  `modulehom_plus phi.1` finds no instance: pass `(IsModuleHom := phi.2)` (2026-11-14).

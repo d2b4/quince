@@ -353,9 +353,19 @@ Theorem annihilator_kernel {m n : nat} (A : matrix (R := F) m n) (a : fvec n)
 - `dual_space` is a sigma type used once as the carrier of a subobject,
   as `hierarchy.md` allows. It gets no module instances; the double
   dual is stated through `Psi`'s linearity on linear functionals
-  instead. If a later node needs `V′` as a module, the pointwise
-  operations (`Module.plus_pointwise` and the rest, which are
-  definitions) restrict to it.
+  instead. (c) gave `V′` its module structure, as below.
+- (c) landed on 2026-11-14 as `LinearAlgebra/Functionals` and
+  `DualDimension`. `functionals M` is the sigma type of linear
+  functionals on any module `M`, made a module as the submodule
+  (`issubmodule_functionals`) of the pointwise operations restricted to
+  `M → R`, so `dual_space n` is `functionals (fvec n)` by definition.
+  The dual map of a linear `T` is `dual_hom T`; Axler's `Λ` is
+  `evaluation_map`, and 3F.32(b) holds for any linear `T : M → N`.
+  3.111 for `Fⁿ` goes through 3.116 (`is_basis_dual_functional`, from
+  `dual_basis_indep` and `dual_basis_expand`), not through 3.72, so it
+  holds over any commutative ring; uniqueness of the dimension needs a
+  decidable field. 3.132 is `dual_hom_matrix_transpose`, the matrix of
+  `A` in the bases of the columns of `V` and `V'` being `W' A V`.
 - The annihilator through the dot product is, over an ordered field,
   the orthogonal complement. A later "orthogonal complement" should be
   this definition, not a second one.
