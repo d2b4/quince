@@ -64,7 +64,7 @@ except `StatsBook/`.
 | `Analysis/` | HoTT, Stdlib allow-list, `Hierarchy/`, `Combinatorics/`, `Reals/`, `Algebra/`, `LinearAlgebra/`, `Analysis/` |
 | `StatsBook/` | HoTT, `Hierarchy/`, `Reals/`, `Combinatorics/`, `Analysis/`, `StatsBook/` |
 | `Categories/` | HoTT, `Hierarchy/`, `Combinatorics/`, `Categories/` |
-| `Algebra/` | HoTT, `Hierarchy/`, `Combinatorics/`, `Numbers/`, `Categories/`, `Algebra/` |
+| `Algebra/` | HoTT, `Hierarchy/`, `Combinatorics/`, `Numbers/`, `OrderTheory/`, `Categories/`, `Algebra/` |
 | `NumberTheory/` | HoTT, `Hierarchy/`, `Combinatorics/`, `Numbers/`, `Algebra/`, `NumberTheory/` |
 | `LinearAlgebra/` | HoTT, Stdlib allow-list, `Hierarchy/`, `Combinatorics/`, `Reals/`, `Algebra/`, `LinearAlgebra/` |
 | `Topology/` | HoTT, `Hierarchy/`, `Combinatorics/`, `Reals/`, `Analysis/`, `Algebra/`, `LinearAlgebra/`, `Categories/`, `Topology/` |
@@ -168,6 +168,11 @@ imports `TypeTheory/`, so this makes no cycle. It imports `Categories/`
 (since 2026-10-21) for functor algebras, so that syntax is an initial
 algebra; `Categories/` imports only `Hierarchy/` and `Combinatorics/`,
 so this makes no cycle either.
+
+`Algebra/` may import `OrderTheory/` (since 2026-11-14) for
+well-founded relations, which are the chain conditions on submodules
+(`Algebra/ModuleCompositionExists`). `OrderTheory/` imports only HoTT
+and `Hierarchy/`, so this makes no cycle.
 
 `Categories/` may import `Combinatorics/` (since 2026-10-21) so that a
 diagram's shape is `Combinatorics/Graph`'s `PreGraph`, the graphs that
