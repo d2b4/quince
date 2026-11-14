@@ -18,7 +18,9 @@
     rather than decreasing; the proof of 7.70 is Axler's. The matrix form
     is the full one, [A = G diag(s) Eᵀ] with [E] square and orthogonal
     and the columns of [G], the [fₖ], orthonormal where [s] is positive,
-    not 7.80's thin [B D C*], which would need the rank as a size.
+    not 7.80's thin [B D C*], which needs the rank as a size and is
+    SVDThin's [svd_thin]; [svd_eigen] is the construction from any
+    diagonalising [Q], which SVDThin reuses with the order reversed.
 
     Contents:
     1. Orthonormal expansions
@@ -142,12 +144,13 @@ Section SVD.
     intro v. apply path_forall; intro a. exact idpath.
   Qed.
 
-  (** Axler, 7.70, with the zero singular values kept. *)
-  Theorem svd_sum {m n : nat} (A : matrix (R := R) m n)
-    : {e : Fin n -> fvec n & {f : Fin n -> fvec m & {s : fvec n & is_svd A e f s}}}.
+  (** The construction from any orthogonal [Q] that diagonalises
+      [Aᵀ A]: [eₖ] the columns of [Q] and [sₖ = √dₖ]. *)
+  Lemma svd_eigen {m n : nat} (A : matrix (R := R) m n) (Q : matrix n n) (d : fvec n)
+    (hQ : matrix_orthogonal Q)
+    (hd : matrix_mult (matrix_transpose Q) (matrix_mult (gram A) Q) = matrix_diag d)
+    : {f : Fin n -> fvec m & is_svd A (matrix_col Q) f (fun k => sqrt (d k))}.
   Proof.
-    destruct (spectral_symmetric sqrt sqrt_square (gram A) (gram_symmetric A))
-      as [Q [d [[hQ hd] _]]].
     pose (s := fun k => sqrt (d k)).
     assert (hs : forall k, s k * s k = d k)
       by (intro k; exact (sqrt_square _ (gram_eigen_nonneg A Q d hQ hd k))).
@@ -165,7 +168,7 @@ Section SVD.
         cring_paths.
       - rewrite <- scalar_mult, (decfield_mult_inv (s k) z).
         exact (scalar_one _)^. }
-    exists (matrix_col Q), f, s.
+    exists f.
     refine (((orthogonal_col_dot Q hQ, fun k => sqrt_nonneg _), _), _).
     - intros i j hi hj.
       rewrite (hfpos i (fun z => ne_of_lt _ _ hi z^)), (hfpos j (fun z => ne_of_lt _ _ hj z^)),
@@ -179,6 +182,16 @@ Section SVD.
     - intro v. unfold svd_apply. rewrite (matrix_apply_orthonormal A Q hQ v).
       apply sum_fin_ext; intro k.
       rewrite hf, <- scalar_mult. apply (ap (fun r => scalar r (f k))). exact (cring_mult_comm _ _).
+  Qed.
+
+  (** Axler, 7.70, with the zero singular values kept. *)
+  Theorem svd_sum {m n : nat} (A : matrix (R := R) m n)
+    : {e : Fin n -> fvec n & {f : Fin n -> fvec m & {s : fvec n & is_svd A e f s}}}.
+  Proof.
+    destruct (spectral_symmetric sqrt sqrt_square (gram A) (gram_symmetric A))
+      as [Q [d [[hQ hd] _]]].
+    destruct (svd_eigen A Q d hQ hd) as [f h].
+    exact (matrix_col Q; f; _; h).
   Qed.
 
   (** The matrix form, Axler 7.80 with [E] square and orthogonal and

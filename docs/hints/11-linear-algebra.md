@@ -759,7 +759,11 @@ Theorem eckart_young_lower {m n : nat} (A : matrix (R := R) m (S n))
   than Axler's decreasing one.
 - 7.80's thin form needs the rank `r` as a size and the positive
   singular values reindexed by `Fin r`; `svd_sum` carries the zero
-  ones instead. The thin form is a corollary if a consumer needs it.
+  ones instead. `SVDThin` (2026-11-14) gets the decreasing order without
+  a reversal of `Fin n`, from the spectral theorem for `-(Aᵀ A)`; the
+  positive singular values are then the first `r`, read through
+  `fin_first`, and `r` is shown to be the rank afterwards, since the
+  columns of `B` are a basis of the image.
 - `svd_truncate` uses `dec` on `lt`, whose negative branch is
   `not@{Set}` (`pitfalls.md`, Universes): eta-expand if a rewrite
   fails to match.
