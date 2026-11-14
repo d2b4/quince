@@ -70,6 +70,10 @@ space and the null space read off the echelon form, Theorem 7.1
    contradicts independence. Decide `k ≤ l` by `leq_dichotomy`.
 4. Step 3 both ways gives 2.34, and `has_dim_unique` after stripping
    the truncations.
+   Since row (c) (2026-11-14) steps 3 and 4 are stated for any vector
+   space `M` over `F` (step 3's proof never used `M = Fⁿ`); the `fvec`
+   statements below are their instances, and a predicate on `fvec n`
+   now needs `(R := F)` written so instance search does not pick `M`.
 5. Images. `image (matrix_apply U) w` holds exactly when `w` vanishes
    from row `p` down: `pivoted_solvable` one way, `pivoted_zero` the
    other. So the first `min p m` standard basis vectors (indexed

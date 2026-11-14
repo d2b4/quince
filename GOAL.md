@@ -11,7 +11,9 @@ Landed batches are recorded in their commit messages, not here; each
 batch commit carries its plan. `git log --format='%h %ad %s'
 --date=short` lists them. Until 2026-10-18 this file also kept a batch
 log, which grew with every batch and was read in full at the start of
-every session; `git show 51851c3:GOAL.md` has its last version.
+every session; `git show 51851c3:GOAL.md` has its last version. Commit titles
+carry no batch number; an earlier batch is cited by its short commit
+hash.
 
 ## Standing goal
 

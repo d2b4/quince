@@ -1,4 +1,4 @@
-(** Dimension of subspaces of [Fⁿ]. A matrix with fewer rows than
+(** Dimension of subspaces of a vector space. A matrix with fewer rows than
     columns sends some non-zero vector to zero: eliminate, and the
     echelon form has fewer pivots than columns, so KernelNonzero's
     [pivoted_kernel_nonzero] applies. The Steinitz exchange lemma then
@@ -6,12 +6,14 @@
     of [w₁, …, w_l] with [l < k], their coefficient vectors are the
     columns of an [l × k] matrix, a kernel vector of which combines the
     [vᵢ] to zero. So any two bases of a subspace have the same length,
-    and a subspace has at most one dimension. The kernel vector is
-    computed; the subspaces are predicates on [Fⁿ], and the dimension
-    is a property of one, not computed from it.
+    and a subspace has at most one dimension. Sections 3 and 4 hold in
+    any vector space [M] over [F], not only [Fⁿ]; the whole space is
+    the subspace [fun _ => Unit]. The kernel vector is computed; the
+    subspaces are predicates on [M], and the dimension is a property of
+    one, not computed from it.
     Original over section 11's Elimination and KernelNonzero; the
     statements are Axler, Linear Algebra Done Right, 4th ed. (2024),
-    2.22 (p. 35), 2.34 and 2.35 (p. 44), for subspaces of [Fⁿ], the
+    2.22 (p. 35), 2.34 and 2.35 (p. 44), also for subspaces, the
     dimension a property rather than a number, and 3.26 (p. 65), and the
     elimination route is that of Treil, Linear Algebra Done Wrong
     (version of 2017-09-04), chapter 2, Propositions 3.1 and 3.3
@@ -26,9 +28,9 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets FinNat Notations Ring Field.
+From Quince.Hierarchy Require Import FinSets FinNat Operations Notations Ring Field.
 From Quince.Combinatorics Require Import FiniteTypes.
-From Quince.Algebra Require Import KernelImage ModuleHom FreeModule
+From Quince.Algebra Require Import KernelImage Module ModuleHom FreeModule
   FreeModuleRec Matrix MatrixRing.
 From Quince.LinearAlgebra Require Import VectorSpace LinearMap Echelon Elimination
   KernelNonzero.
@@ -65,11 +67,20 @@ Section Dimension.
     - exact (pivoted_kernel_nonzero _ p (lt_trans q h)).
   Defined. (* data: its value is computed with *)
 
-  (** * 3. Independent families and spanning families *)
+  (** * 3. Independent families and spanning families
+
+      From here to the end of section 4's [is_basis_zero], [M] is any
+      vector space over [F]; [Fⁿ] is the instance [M = fvec n]. *)
+
+  Section AnySpace.
+
+  Context {M : Type} `{Plus M, Zero M, Neg M, Scalar F M} `{!IsLeftModule F M}.
 
   (** Steinitz: an independent family in the span of another is no
-      longer than it. *)
-  Theorem lin_indep_le_span {n k l : nat} (vs : Fin k -> fvec (R := F) n) (ws : Fin l -> fvec n)
+      longer than it. The coefficient vectors of the first family in the
+      second are independent in [F^l], so a wide matrix's kernel vector
+      gives a vanishing combination. *)
+  Theorem lin_indep_le_span {k l : nat} (vs : Fin k -> M) (ws : Fin l -> M)
     (hv : lin_indep (R := F) vs) (hs : forall j, span (R := F) ws (vs j)) : (k <= l)%nat.
   Proof.
     pose proof (finite_choice _ (fun _ => tt) hs) as hc. strip_truncations.
@@ -83,16 +94,24 @@ Section Dimension.
     - exact (ap (fvec_rec l ws) z @ modulehom_zero _).
   Qed.
 
+  (** Axler 2.22: in a vector space spanned by [ws], an independent
+      family is no longer than [ws]. *)
+  Corollary lin_indep_le_spanning {k l : nat} (vs : Fin k -> M) (ws : Fin l -> M)
+    (hv : lin_indep (R := F) vs) (hs : forall v, span (R := F) ws v) : (k <= l)%nat.
+  Proof. exact (lin_indep_le_span vs ws hv (fun j => hs (vs j))). Qed.
+
   (** * 4. Bases and dimension *)
 
-  Definition is_basis {n k : nat} (P : fvec (R := F) n -> Type) (vs : Fin k -> fvec n) : Type
+  (** A basis of a subspace [P]: an independent family spanning exactly
+      [P]. A basis of the whole space is one of [fun _ => Unit]. *)
+  Definition is_basis {k : nat} (P : M -> Type) (vs : Fin k -> M) : Type
     := lin_indep (R := F) vs * (forall v, P v <-> span (R := F) vs v).
 
-  Definition has_dim {n : nat} (P : fvec (R := F) n -> Type) (d : nat) : Type
-    := merely {vs : Fin d -> fvec n & is_basis P vs}.
+  Definition has_dim (P : M -> Type) (d : nat) : Type
+    := merely {vs : Fin d -> M & is_basis P vs}.
 
-  Theorem basis_length_unique {n k l : nat} (P : fvec (R := F) n -> Type)
-    (vs : Fin k -> fvec n) (ws : Fin l -> fvec n) (bv : is_basis P vs) (bw : is_basis P ws)
+  Theorem basis_length_unique {k l : nat} (P : M -> Type)
+    (vs : Fin k -> M) (ws : Fin l -> M) (bv : is_basis P vs) (bw : is_basis P ws)
     : k = l.
   Proof.
     apply leq_antisym.
@@ -100,12 +119,34 @@ Section Dimension.
     - exact (lin_indep_le_span ws vs (fst bw) (fun j => fst (snd bv _) (snd (snd bw _) (span_in ws j)))).
   Qed.
 
-  Corollary has_dim_unique {n : nat} (P : fvec (R := F) n -> Type) (d d' : nat)
+  Corollary has_dim_unique (P : M -> Type) (d d' : nat)
     : has_dim P d -> has_dim P d' -> d = d'.
   Proof.
     intros h h'. strip_truncations.
     exact (basis_length_unique P h.1 h'.1 h.2 h'.2).
   Qed.
+
+  (** Axler 2.34 and 2.35: any two bases of the whole space have the
+      same length, so it has at most one dimension. *)
+  Corollary basis_length_unique_space {k l : nat} (vs : Fin k -> M) (ws : Fin l -> M)
+    (bv : is_basis (fun _ => Unit) vs) (bw : is_basis (fun _ => Unit) ws) : k = l.
+  Proof. exact (basis_length_unique _ vs ws bv bw). Qed.
+
+  (** A basis of [P] is one of any [Q] with the same vectors. *)
+  Lemma is_basis_iff {k : nat} (P Q : M -> Type) (h : forall v, P v <-> Q v)
+    (vs : Fin k -> M) (b : is_basis P vs) : is_basis Q vs.
+  Proof. exact (fst b, fun v => iff_compose (iff_inverse (h v)) (snd b v)). Qed.
+
+  (** The zero subspace has the empty basis (in a space that is a set,
+      as [Fⁿ] is). *)
+  Lemma is_basis_zero `{IsHSet M} (P : M -> Type) (h : forall v, P v <-> v = 0)
+    (vs : Fin 0 -> M) : is_basis P vs.
+  Proof.
+    refine (lin_indep_empty _, fun v => iff_compose (h v) (fun p => tr (0; p^), _)).
+    intro s. strip_truncations. exact s.2^.
+  Qed.
+
+  End AnySpace.
 
   Lemma matrix_inverse_apply {n : nat} (E E' : matrix (R := F) n n) (e : matrix_inverse E E')
     (w : fvec n) : matrix_apply E' (matrix_apply E w) = w.
@@ -117,8 +158,8 @@ Section Dimension.
   (** An invertible matrix carries a basis of [P] to one of [P]'s
       image under it. *)
   Lemma is_basis_invertible {n k : nat} (E E' : matrix (R := F) n n) (e : matrix_inverse E E')
-    (P : fvec n -> Type) (vs : Fin k -> fvec n) (b : is_basis P vs)
-    : is_basis (fun w => P (matrix_apply E' w)) (fun j => matrix_apply E (vs j)).
+    (P : fvec (R := F) n -> Type) (vs : Fin k -> fvec n) (b : is_basis P vs)
+    : is_basis (fun w : fvec (R := F) n => P (matrix_apply E' w)) (fun j => matrix_apply E (vs j)).
   Proof.
     assert (r : forall c, fvec_rec k (fun j => matrix_apply E (vs j)) c
                           = matrix_apply E (fvec_rec k vs c)).
@@ -136,8 +177,8 @@ Section Dimension.
   Qed.
 
   Lemma has_dim_invertible {n : nat} (E E' : matrix (R := F) n n) (e : matrix_inverse E E')
-    (P : fvec n -> Type) (d : nat) (h : has_dim P d)
-    : has_dim (fun w => P (matrix_apply E' w)) d.
+    (P : fvec (R := F) n -> Type) (d : nat) (h : has_dim P d)
+    : has_dim (fun w : fvec (R := F) n => P (matrix_apply E' w)) d.
   Proof.
     strip_truncations. exact (tr (_; is_basis_invertible E E' e P h.1 h.2)).
   Qed.
@@ -149,19 +190,6 @@ Section Dimension.
 
   Lemma has_dim_full (n : nat) : has_dim (fun _ : fvec (R := F) n => Unit) n.
   Proof. exact (tr (fbasis n; is_basis_fbasis n)). Qed.
-
-  (** A basis of [P] is one of any [Q] with the same vectors. *)
-  Lemma is_basis_iff {n k : nat} (P Q : fvec (R := F) n -> Type) (h : forall v, P v <-> Q v)
-    (vs : Fin k -> fvec n) (b : is_basis P vs) : is_basis Q vs.
-  Proof. exact (fst b, fun v => iff_compose (iff_inverse (h v)) (snd b v)). Qed.
-
-  (** The zero subspace has the empty basis. *)
-  Lemma is_basis_zero {n : nat} (P : fvec (R := F) n -> Type) (h : forall v, P v <-> v = 0)
-    (vs : Fin 0 -> fvec n) : is_basis P vs.
-  Proof.
-    refine (lin_indep_empty _, fun v => iff_compose (h v) (fun p => tr (0; p^), _)).
-    intro s. strip_truncations. exact s.2^.
-  Qed.
 
   Example has_dim_zero (n : nat) : has_dim (fun v : fvec (R := F) n => v = 0) 0
     := tr (Empty_rec; is_basis_zero _ (fun v => (idmap, idmap)) _).

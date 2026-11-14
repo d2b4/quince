@@ -112,3 +112,11 @@ is written and when to add one.
   bare `inl`/`inr` for `InList`: `InList` does not unfold at an unknown
   list. Use `inlist_here _ _`, `inlist_there b h`, and in natural deduction
   `nd_h1` to `nd_h3` and `nd_hyp` from `Logic/NdNegation` (2026-10-30).
+- "The term \"matrix_apply E' w\" has type \"@fvec F n\" while it is expected to have type
+  \"@fvec (Fin ?n -> F) n\"": a binder `(P : fvec n -> Type)` leaves the ring implicit,
+  and a lemma generic in the carrier `M` (`Dimension.is_basis` since row (c)) lets
+  instance search solve `Scalar F (fvec ?R n)` with the pointwise instance first. Write
+  `fvec (R := F) n` in the binder (2026-11-14).
+- "Could not find an instance for \"IsHProp (v = 0)\"" over a general module `M`:
+  Quince's modules are not sets, so `strip_truncations` cannot reach a path in `M`;
+  add `` `{IsHSet M} `` to that lemma only (2026-11-14).
