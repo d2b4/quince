@@ -46,51 +46,51 @@ is written and when to add one.
   expected to have type `cat_ob C`": bind `rx0 : forall a b : C, ...` and
   `Local Notation rx := (rx0 _ _)` (2026-10-30).
 - "Cannot infer the implicit parameter Γ of IsNaturalEl" at `(x : GenEl
-  (cube (S n)))` in a `Context`, or "expected to have type PFam ?A ...", or
-  the same type twice with `?A` in the second: a context binder is
-  elaborated alone, and an implicit argument is not inferred through a
-  definition unfolding to its type. Give it by name, `GenEl (Γ := Γ) _`,
-  `PAgree (A := A) t b` (2026-10-29).
-- "Cannot infer the implicit parameter n of tr" at `pose (h := (p; tr x) : w
-  ≤ v)`: the cast does not unfold `≤`. Write `exist (fun p => ...) p (tr x)`
+  (cube (S n)))` in a `Context`, "Cannot infer the implicit parameter n of
+  tr" at `pose (h := (p; tr x) : w ≤ v)`, "expected to have type PFam ?A
+  ...", or the same type twice with `?A` in the second: an implicit argument
+  is not inferred through a definition unfolding to its type, and a context
+  binder or a cast is elaborated alone. Give it by name, `GenEl (Γ := Γ) _`,
+  `PAgree (A := A) t b`, or write the pair as `exist (fun p => ...) p (tr x)`
   (2026-10-30).
-- A `match` pattern, "expected to be applied to N arguments": a constructor
-  of an indexed inductive takes every argument after the parameters,
-  implicit or not, `g3_ax _ _ _ _ _`, `ce_trans _ _ _ d1 d2`, `@mu_prj _ q`.
-  Recursive calls of a `Fixpoint` with `{...}` binders may omit them;
-  outside, pass `@sound_ctx` (2026-10-31).
-- "false has type Bool while it is expected to have type RCtx" in a mutual
-  inductive over `Context {u : Bool}`: `u` is implicit on families too.
+- A `match` pattern, "expected to be applied to N arguments", or "false has
+  type Bool while it is expected to have type RCtx" in a mutual inductive
+  over `Context {u : Bool}`: a constructor of an indexed inductive takes
+  every argument after the parameters, implicit or not (`g3_ax _ _ _ _ _`,
+  `ce_trans _ _ _ d1 d2`, `@mu_prj _ q`), and an implicit section variable is
+  implicit on the families too. Recursive calls of a `Fixpoint` with `{...}`
+  binders may omit them; outside, pass `@sound_ctx`. For the families,
   `Arguments CtxEqU u _ _ : clear implicits.`, then `@ce_sym false`
-  (2026-10-28).
+  (2026-10-31).
 - `{| ... |}` or `@Build_...` failing on a record over a category and a
-  family, as `GenericPredicate`, "`hom Γ ?S`" against "`?X -> ?H`": the
-  field is typed before the parameters are known. `snapply
-  Build_GenericPredicate` with one `exact` per field (2026-10-30).
-- `pose proof (lemma ... ω hω ...)` not finishing in 45 s, `hω : ~ E δ ω`
-  with `E` unfolding to the lemma's event: `assert (hω' : ~ <the lemma's
-  event> ω) by exact hω`, then pass it (2026-10-24).
-- `refine (L … _ _ …)^` or a long `exact` through a large unfolded
-  definition, past 90 s or restarting the server: state the step as a lemma
-  over variable inputs with every argument given, or keep the application
-  in one definition and refer to the constant; holes fixed by the value
-  lemmas are fast, every input written out is slow (2026-10-29).
-- "Stack overflow", or running out of memory (status 137), at a `refine`
-  whose holes unify against large terms: a lemma's proof term given inline
-  in `refine (transport (fun w => 0 ≤ w) _ (lemma ...))`, a `path_contr`
-  with both endpoints as holes in `refine (p @ _ @ q)`, `pb_lift_pr1 P _ _
-  _` with a local lemma, a hole unified against a characteristic map, as in
-  `omega_and φ ψ`. `pose proof` the lemma and `generalize` its term to a
-  variable, give one endpoint, name the equation, `unfold` the composites
-  first, or close the `ap` step separately (2026-11-06).
+  family, as `GenericPredicate`, "`hom Γ ?S`" against "`?X -> ?H`", or a
+  compile killed (status 137, `Command got signal KILL` from dune) at
+  `Build_IsModuleHom _ _ _ _ _ _ f p q`: a field is typed before the
+  parameters are known, or a miscounted underscore puts `f` in an instance
+  argument, where unification runs out of memory instead of failing. Build
+  it with `snapply Build_GenericPredicate` (`Build_IsModuleHom`) and one
+  `exact` or bullet per field, as `Functionals.evaluation_map` does
+  (2026-11-14).
+- A `refine`, `exact` or `pose proof` not finishing (45 s, 90 s, the
+  server restarting), "Stack overflow", or running out of memory (status
+  137), where unification meets a large term: a hypothesis `hω : ~ E δ ω`
+  whose `E` unfolds to the lemma's event, `refine (L … _ _ …)^` through a
+  large unfolded definition, a lemma's proof term inline in `refine
+  (transport (fun w => 0 ≤ w) _ (lemma ...))`, a `path_contr` with both
+  endpoints as holes in `refine (p @ _ @ q)`, `pb_lift_pr1 P _ _ _` with a
+  local lemma, a hole against a characteristic map, as in `omega_and φ ψ`.
+  Restate the hypothesis in the lemma's form (`assert (hω' : ~ <event> ω)
+  by exact hω`); state the step as a lemma over variable inputs, or keep the
+  application in one definition and refer to the constant; `pose proof` the
+  lemma and `generalize` its term; give one endpoint; `unfold` the
+  composites first; close the `ap` step separately (2026-11-06).
 - A `refine` or `exact` hole for `?P` solved with the wrong value or
-  family: `pdef_pret _` by the last value in scope, `ap _ p` picking a
+  family (`pdef_pret _` by the last value in scope, `ap _ p` picking a
   tuple, `transport_pp` picking `trunctype_type`, a side function `s := fun
-  _ _ => e` from a goal already evaluated at a point. Give the value or
-  family (2026-10-29).
-- "cannot satisfy constraint" at `(_; (h1, (h2, h3)))`, when the components
-  give the value up to unfolding: write the value as the first component
-  (2026-10-28).
+  _ _ => e` from a goal already evaluated at a point), or "cannot satisfy
+  constraint" at `(_; (h1, (h2, h3)))` when the components give the value
+  only up to unfolding. Give the value or family, as the pair's first
+  component (2026-10-29).
 - `ap (fun c => c.1 m g h) e`, or a `pagree_join`, failing when a type is
   only convertible: the lambda's domain is inferred, and unification does
   not unfold. Use a lemma, as `pfam_ap_value`, or apply to points, `intros
@@ -117,15 +117,10 @@ is written and when to add one.
   and a lemma generic in the carrier `M` (`Dimension.is_basis` since row (c)) lets
   instance search solve `Scalar F (fvec ?R n)` with the pointwise instance first. Write
   `fvec (R := F) n` in the binder (2026-11-14).
-- "Could not find an instance for \"IsHProp (v = 0)\"" over a general module `M`:
-  Quince's modules are not sets, so `strip_truncations` cannot reach a path in `M`;
-  add `` `{IsHSet M} `` to that lemma only (2026-11-14).
-- A compile killed (status 137, `Command got signal KILL` from dune) at a term
-  `Build_IsModuleHom _ _ _ _ _ _ f p q`: the count of underscores was wrong, so
-  `f` landed in an instance argument and unification ran out of memory instead of
-  failing. Build the instance with `snapply Build_IsModuleHom` and one bullet per
-  law, as `Functionals.evaluation_map` does (2026-11-14).
-- "Could not find an instance for \"IsHProp (IsModuleHom phi)\"" over a general
-  module: `LinearMap.ishprop_ismodulehom` needs `IsLeftModule R M` for the domain;
-  add `` `{!IsLeftModule R M} `` and import `LinearMap`. With `phi : functionals M`,
-  `modulehom_plus phi.1` finds no instance: pass `(IsModuleHom := phi.2)` (2026-11-14).
+- "Could not find an instance for \"IsHProp (v = 0)\"" or "\"IsHProp
+  (IsModuleHom phi)\"" over a general module `M`: Quince's modules are not
+  sets, so `strip_truncations` cannot reach a path in `M`, and
+  `LinearMap.ishprop_ismodulehom` needs `IsLeftModule R M` for the domain.
+  Add `` `{IsHSet M} `` to that lemma only, or `` `{!IsLeftModule R M} `` with
+  an import of `LinearMap`. With `phi : functionals M`, `modulehom_plus
+  phi.1` finds no instance: pass `(IsModuleHom := phi.2)` (2026-11-14).

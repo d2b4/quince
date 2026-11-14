@@ -99,3 +99,43 @@ reading lists of sections 22–32, with proof ideas, are under
 ## Known defects, in the order the process takes them
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
+
+**S25-4.** Section 25 proves one fact about a circle in five forms and two
+algebraic facts about `C` that a general lemma already gives. `CPrincipalPart`'s
+`Ccircle_misses` (a point of the circle of radius `r` about `c` is not `p` when
+`|p - c| ≠ r`) has as instances `CResidue.Ccircle_center_neq` (`p = c`),
+`CCoefficient.Ccircle_sub_center_neq` (the same as a difference), `CWinding.Ccircle_sub_neq`
+(`|w - c| < r`) and `CSeriesOutside.Ccircle_outside_neq` (`|z - c| > r`), the last three
+through `x ≠ y → x - y ≠ 0`, which is proved twice, as `CPrincipalPart.C_sub_neq` and
+`CPsIdentity.C_sub_neq_0`. `CRoot.Cmult_cancel_l` is `Ring.intdom_mult_cancel_l` at `C`,
+whose integral domain `Field.isintegraldomain_isdecfield` gives. What it costs: each new
+circle argument picks one of five names, and a sixth form is easy to add. Builds on it:
+`CZeroOrder`, `CIsolatedSplit`, `CMaxModulus`, `CAnalytic`, `CLaurent`, `CIntegralFormula`,
+`CPoleRemoved`, `CArgument`, `CResidueTheorem` and `CPrincipalSeries` use them. Fix, in one
+batch: move `Ccircle_misses` into `CWinding` beside `Ccircle_dist`, which its proof uses,
+and `C_sub_neq` into `Analysis/ComplexModulus` beside `Cmod_pos`, delete the four instances, `C_sub_neq_0` and
+`Cmult_cancel_l`, and call the general lemmas at their use sites.
+
+**S25-5.** Three lemmas of section 25 state that the slope `C_slope g a (g' a)` of a
+holomorphic `g` is holomorphic on `g`'s set, one per kind of set: `CPrincipalPart.C_slope_disc`
+(a disc, at its centre), `CZeroOrder.C_slope_disc_at` (a disc, at any of its points, which
+covers the first) and `CLaurent.C_slope_annulus` (an annulus). Each adapts
+`CLaurent.C_slope_derivable_at` to its set by the ball around each point. One statement, for
+a set `U` with a disc about each of its points in `U`, gives all three. What it costs: a
+fourth set (a half-plane, a region) would need a fourth copy. Builds on it: `CPrincipalPart`,
+`CZeroOrder`, `CLaurent` and what loads them. Fix, in one batch: state the general lemma in
+`CLaurent` beside `C_slope_derivable_at`, move `CZeroOrder.Cdisc_ball` down into
+`CDerivative` beside `Cdisc`, since `CPrincipalPart` does not load `CZeroOrder`, give the
+disc and annulus cases through it and `CAnnulus.Cannulus_ball`, and delete the three.
+
+**S25-6.** Section 25 has imports its files compile without, against
+[imports-and-layers.md](standards/imports-and-layers.md), each dropping a module from the
+file's closure: `CIntegral` (`CDerivative`), `CSeriesAlgebra` (`CLimit`),
+`CPowerSeriesCentre` (`CPolySum`), `CResidue` (`ListNoDup`) and `CSqrt` (`CRingTactic`).
+Tested: each Quince import of the section's 64 files that no other import of the file loads,
+127 in all, by removing it from a scratch copy compiled against the built tree. Not tested:
+Coq-HoTT imports, and imports loaded through another import, which
+[backlog.md](process/backlog.md)'s line of 2026-11-06 holds for the owner. What it costs:
+`CIntegral` and `CSeriesAlgebra` are loaded by most of the section, so a change to
+`CDerivative` or `CLimit` rebuilds files through them. Fix, in one batch: remove the five,
+and add an import to any file further up that then needs it.
