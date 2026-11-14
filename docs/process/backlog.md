@@ -107,6 +107,14 @@ maintain status columns. Pitfalls met while proving are in
   a 590 s bound; after header edits in eight files (batch 51), `make` timed
   out at 500 s in the audit, then `@@theories/default` took 2 min 39 s and
   the audit alone 8 min 21 s. A comment edit reruns the whole audit.
+  Again 2026-11-14, after one new leaf file (`Measure/IteratedVecOrder`):
+  `verify.py` timed out twice and `dune build -j8 audit/Assumptions.out`
+  alone twice at 580 s, each shard taking about 100 s (shards 6 and 7
+  timed alone, the new theorems 2 s), with the machine mostly idle;
+  `timeout 1800 dune build -j1 audit/Assumptions.out` in the background
+  took 11 min 38 s and exited 0, then `verify.py` passed in 16 s. The
+  audit no longer fits `verify.py`'s 570 s bound: split the action or
+  run only the shards whose modules changed.
 - 2026-10-23: `make verify`'s `dune build -j8` was killed (signal KILL)
   under a session memory cap when an import change to
   `Combinatorics/FiniteSum` rebuilt most of the library; `dune build -j3`
