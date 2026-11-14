@@ -31,7 +31,8 @@ is written and when to add one.
   `destruct ... as`, `pose proof ... as`, `intros`, a `Lemma` binder or a
   later `Context` binder (a `Definition` and `fun` shadow silently), and an
   anonymous `` `{Funext} `` or `` `{ExcludedMiddle} `` is named `H`. Pick
-  section names no proof binds (2026-11-05).
+  section names no proof binds. The partial-setoid files of `Logic/` name
+  the terminal object `z`, so write `{z0 : C}` there (2026-11-05).
 - A positional `@`-application off by one, or a type mismatch at the next
   argument: a section variable or generalized instance binder is an
   argument only if the statement or proof uses it, so `@hinterp` takes no

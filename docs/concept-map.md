@@ -99,3 +99,87 @@ reading lists of sections 22–32, with proof ideas, are under
 ## Known defects, in the order the process takes them
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
+
+**S9-9.** `Algebra/OrderProduct`'s order lemmas for a finite abelian group are
+special cases of `CommuteOrder` and `MonoidOrder`, which came later and work in any
+(commutative) monoid. `OrderProduct.pow_unit_mul_l` (`zʲ = e → z^(m j) = e`) is
+`MonoidOrder.pow_unit_mul` with the arguments renamed; `elem_order_op_prime`
+(`p ∤ ord x`, `ord y = pᵏ` give `ord (x y) = ord x · pᵏ`) is
+`CommuteOrder.isorderof_op_coprime` with coprimality from the prime power; and
+`common_order` (some `c` with `ord a | ord c` and `ord b | ord c`), with its steps
+`common_order_le` and `common_order_step`, is `CommuteOrder.common_multiple_order`
+read through `isorderof_elem_order`, and copies the induction of
+`common_multiple_order_step`. What it costs: two proofs of the same induction,
+and a third order lemma about products is easy to add in either file. Builds on it:
+`CommuteOrder` imports `OrderProduct` (for `prime_pow_cancel`, `prime_split`,
+`prime_split_lt`); `CyclicUnits` and `DomainCyclic` use `exponent_element` and
+`pow_exponent_element`, whose statements stay. Fix, in one batch: move the three
+prime lemmas to `Combinatorics/` (beside `NatPrime` or `NatCoprime`), make
+`OrderProduct` import `CommuteOrder` and `MonoidOrder`, derive `common_order` from
+`common_multiple_order`, and delete `pow_unit_mul_l`, `pow_op_unit_l`,
+`elem_order_op_prime`, `common_order_le` and `common_order_step`, none used outside
+`OrderProduct`.
+
+**S9-10.** `Algebra/SecondIsomorphism` is the normal case of
+`NormaliserSecondIso`, with the same proof. `NormaliserSecondIso.second_iso_normalising`
+assumes only that `H` normalises `N` and takes any subgroup `K` with the elements of
+`products H N`; `SecondIsomorphism.second_isomorphism` is the case `K := products H N`
+with `N` normal, and its proof is line for line the other's. The two `Global Instance`s
+`issubgroup_products_normalising` and `SecondIsomorphism.issubgroup_products` are
+for the same predicate, and `FactorSecondIso.second_factor_isequiv` repeats the
+surjective-and-embedding proof a third time over subgroups as maps to `Bool`. What it
+costs: three proofs to keep in step, and two instances for one predicate, which
+instance search may pick either way. Builds on it: `FactorSecondIso`,
+`CommutatorSubgroup`, `FactorAnyGroup` and `UASecondIso` import
+`SecondIsomorphism`; `NormaliserSecondIso` imports it for `products`. Fix, in one
+batch: move `products`, `products_in` and the instance into `NormaliserSecondIso`
+(or `Normaliser`), make `SecondIsomorphism` import it and state `issubgroup_products`,
+`isnormal_restrict` and `second_isomorphism` as instances of the normaliser form,
+and, if it fits, derive `second_factor_isequiv` from it too.
+
+**S9-11.** `Algebra/CyclicUnits.units_cyclic` (the units of a finite decidable
+field form a cyclic group) is a special case of `DomainCyclic.domain_units_cyclic`
+(the units of an integral domain, when finite), which `Field.isintegraldomain_isdecfield`
+and `CyclicUnits.finite_units` supply; `CyclicUnits.unit_root` and `units_power`
+repeat `DomainCyclic.embedded_root` and `embedded_power`, as `DomainCyclic`'s header
+says it reuses the proof. What it costs: two copies of the counting argument.
+Builds on it: `DomainCyclic` imports `CyclicUnits` (for `pow_minus_one` and
+`pow_list`); `EulerCriterion` and `NumberTheory/PrimitiveRoot` use `units_cyclic`
+and `field_generator`, whose statements stay. Fix, in one batch: move
+`pow_minus_one` and `pow_list` (`CyclicUnits` sections 1–2) to a file both can
+import, make `CyclicUnits` import `DomainCyclic`, derive `units_cyclic` from
+`domain_units_cyclic`, and delete `unit_root` and `units_power`.
+
+**S9-12.** The permutation of composition factors up to isomorphism is defined
+three times, and the isomorphism of factors twice. `JordanHolderAnyGroup.PermFactorAny`
+and `permfactor_of_permiso_any` are constructor for constructor
+`FactorSecondIso.PermFactor` and `permfactor_of_permiso`, and both repeat the
+shape of `CompositionSeries.PermIso` with another relation;
+`FactorAnyGroup.FactorIsoAny` with `factoriso_refl_any`, `_symm_any`, `_trans_any`
+has the text of `SubgroupFactor.FactorIso` and its three lemmas, over `SG` for `SB`.
+What it costs: a fourth Jordan–Hölder variant (modules, (c5)) would copy them
+again. Builds on it: `JordanHolderGroup` and `JordanHolderAnyGroup` state their
+theorems with them. Fix, in one batch: in `CompositionSeries`, define the
+permutation of lists up to any relation `R` with a lemma mapping it along
+`R → R'`, make `PermIso`, `PermFactor` and `PermFactorAny` instances, and define
+one factor-isomorphism relation over a normality relation and a factor map, with
+its reflexivity, symmetry and transitivity, of which `FactorIso` and
+`FactorIsoAny` are instances.
+
+**S9-13.** `Algebra/SimpleModule`'s `qm_class_merely_surj` (`merely {m & cls m = q}`)
+and `qm_class_path` (`cls m = cls m' → N (-m + m')`) restate
+`QuotientGroup.issurj_qclass` and `QuotientGroup.qclass_path_coset` at `op := plus`,
+since `coset N x y` is `N (op (inv x) y)`. What it costs: little, two lemmas only
+`SimpleModule` uses; but a module file that misses the group lemmas proves them a
+third time. Builds on it: nothing outside `SimpleModule`. Fix, in a small batch
+(it may ride with S9-14): use the `QuotientGroup` lemmas at their use sites and
+delete the two.
+
+**S9-14.** `Algebra/CommuteOrder.pow_op_commute` (`x y = y x` gives
+`(x y)ⁿ = xⁿ yⁿ` in any monoid) generalises `Hierarchy/Power.npow_mult_distrib`,
+stated for a commutative monoid, and its helpers `commute_pow_r` and `commute_pow`
+are about powers, not orders. What it costs: a session wanting the commuting form
+looks in `Power` and does not find it. Builds on it: `npow_mult_distrib`'s users
+keep its statement. Fix, in a small batch: move `commute_pow_r`, `commute_pow` and
+`pow_op_commute` to `Hierarchy/Power` (its `Mult`/`One` classes against `CommuteOrder`'s
+`op` and `e` may need a restatement there) and derive `npow_mult_distrib` from them.
