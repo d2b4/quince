@@ -98,6 +98,12 @@ is written and when to add one.
   v because v <= ... < u"). Resize the target with `DistSet.resize_hprop` under `ExcludedMiddle`
   and read it at two instances, as `measurable_vec` and `VecBoxUnique.generated_vec_box` do
   (2026-10-24).
+- The same trap on one type: a measure on `nat -> A` built by induction through the product with
+  `A` (`Probability/SequenceProduct`) fails at `exact` of the hypothesis's `IsMeasure` ("Cannot
+  enforce u = v because v <= ... < u"), since the step reads `nat -> A` below the product and the
+  conclusion above it. Resize the σ-algebra (`measurable_seq_small`) and convert `IsMeasure`
+  itself between instances with a lemma stated outside any section (`ismeasure_seq_change`), on
+  both the hypothesis and the goal (2026-11-13).
 - `measurable_real_const` or `independent_product`, "universe inconsistency", on measurability for
   a generated σ-algebra `G` (`measurable_generated`) proved inside a proof, by `assert` or `set (G
   := ...)`, or at `X`'s σ-algebra in a section over `G`, where a fact derived through a map
