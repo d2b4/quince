@@ -1,7 +1,7 @@
-(** Eisenstein's lattice-point count. For odd [p = 2h + 1] and
-    [q = 2g + 1] with [q·k ≠ p·j] for [1 ≤ k ≤ h], [1 ≤ j ≤ g], so for
-    distinct odd primes,
-    [Σ_{k=1}^{h} ⌊qk/p⌋ + Σ_{j=1}^{g} ⌊pj/q⌋ = h·g]. Each floor [⌊qk/p⌋]
+(** Eisenstein's lattice-point count. For positive [p] and [q], with
+    [h = p/2], [g = q/2] and [q·k ≠ p·j] for [1 ≤ k ≤ h], [1 ≤ j ≤ g],
+    [Σ_{k=1}^{h} ⌊qk/p⌋ + Σ_{j=1}^{g} ⌊pj/q⌋ = h·g]; for odd [p] and [q]
+    this is [lattice_count]. Each floor [⌊qk/p⌋] is at most [g] and
     counts the [j ≤ g] with [pj ≤ qk], the points of the rectangle
     [[1, h] × [1, g]] on or below the diagonal over [k]; the other sum
     counts the points above it. Section 4 also gives [nat_cring], which
@@ -10,9 +10,9 @@
 
     Original. The statement is Mathlib's
     [ZMod.sum_mul_div_add_sum_mul_div_eq_mul] under other hypotheses
-    (Mathlib: [p] prime, [p ∤ q], [q] of any parity; here [p] and [q]
-    odd, no point on the diagonal), and the count of a floor
-    its [ZMod.div_eq_filter_card]
+    (Mathlib: [p] prime, [p ∤ q]; here [p], [q] positive with no point
+    on the diagonal, which [NumberTheory/ReciprocityAll] derives from
+    Mathlib's), and the count of a floor its [ZMod.div_eq_filter_card]
     (NumberTheory.LegendreSymbol.GaussEisensteinLemmas, read at
     [56a00585]); the proof by double counting is the classical one;
     nothing is copied.
@@ -121,13 +121,6 @@ Ltac nat_cring :=
 Example nat_cring_odd (a s b : nat) : (S (2 * a) * s + 2 * b = 2 * (a * s + b) + s)%nat.
 Proof. nat_cring. Qed.
 
-(** [(2g + 1)h < (2h + 1)(g + 1)], the difference being [h + g + 1]. *)
-Lemma odd_mul_bound (h g : nat) : (S (2 * g) * h < S (2 * h) * S g)%nat.
-Proof.
-  assert (e : (S (2 * h) * S g = S (2 * g) * h + S (h + g))%nat) by nat_cring.
-  rewrite e, nat_add_succ_r. exact (leq_succ (leq_add_r _ _)).
-Qed.
-
 (** A sum of the two indicators of [a ≤ b] and [b < a] is [1]. *)
 Lemma indicator_le_gt (a b : nat)
   : ((if dec (a <= b)%nat then 1 else 0) + (if dec (b < a)%nat then 1 else 0) = 1)%nat.
@@ -139,40 +132,44 @@ Proof.
   - elim (nc (fst gt_iff_not_leq nl)).
 Qed.
 
-Section Lattice.
-  Context (p q : nat) (hp : p = S (2 * (p / 2))) (hq : q = S (2 * (q / 2)))
-    (nc : forall k j : nat, (S k <= p / 2)%nat -> (S j <= q / 2)%nat -> q * S k <> p * S j).
+(** For [0 < p] and [k ≤ p/2], [⌊qk/p⌋ ≤ q/2]: otherwise
+    [2p(q/2 + 1) ≤ 2q(p/2) ≤ qp < 2p(q/2 + 1)]. *)
+Lemma floor_bound (p q k : nat) (p0 : (0 < p)%nat) (l : (k <= p / 2)%nat)
+  : ((q * k) / p <= q / 2)%nat.
+Proof.
+  apply div_le_of_lt. refine (lt_leq_lt_trans (nat_mul_l_monotone q l) _).
+  apply gt_iff_not_leq. intro c.
+  assert (c2 : (2 * (p * S (q / 2)) <= q * p)%nat).
+  { refine (leq_trans (nat_mul_l_monotone 2 c) _).
+    rewrite nat_mul_comm, <- nat_mul_assoc. apply nat_mul_l_monotone.
+    rewrite nat_mul_comm. exact (nat_leq_mul_div_l 2 p). }
+  assert (c3 : (q * p < 2 * (p * S (q / 2)))%nat).
+  { rewrite (nat_mul_comm p), nat_mul_assoc. refine (nat_mul_r_strictly_monotone p p0 _).
+    refine (transport (fun w => (q < 2 * w)%nat) _ (nat_lt_mul_div_succ 2 q _)).
+    exact (nat_add_succ_r _ 0 @ ap S (nat_add_zero_r _)). }
+  exact (lt_irrefl _ (lt_leq_lt_trans c2 c3)).
+Qed.
 
-  Local Notation h := (p / 2)%nat.
-  Local Notation g := (q / 2)%nat.
-
-  Lemma floor_bound (k : nat) (l : (k <= h)%nat) : ((q * k) / p <= g)%nat.
-  Proof.
-    apply div_le_of_lt. refine (lt_leq_lt_trans (nat_mul_l_monotone q l) _).
-    refine (transport (fun w => (q * h < w * S g)%nat) hp^ _).
-    exact (transport (fun w => (w * h < S (2 * h) * S g)%nat) hq^ (odd_mul_bound h g)).
-  Qed.
-
-  Lemma floor_sum_count
-    : floor_sum p q
-      = sum_fin h (fun x : Fin h =>
-          sum_fin g (indicator (fun y : Fin g => (p * S (fin_to_nat y) <= q * S (fin_to_nat x))%nat))).
-  Proof.
-    apply sum_fin_ext. intro x. symmetry. apply count_quotient.
-    - exact (transport (fun w => (0 < w)%nat) hp^ (leq_succ (leq_zero_l _))).
-    - exact (floor_bound _ (is_bounded_fin_to_nat x)).
-  Qed.
-
-End Lattice.
+(** Each floor of Eisenstein's sum counts the points of the column over
+    it on or below the diagonal. *)
+Lemma floor_sum_count (p q : nat) (p0 : (0 < p)%nat)
+  : floor_sum p q
+    = sum_fin (p / 2) (fun x : Fin (p / 2) =>
+        sum_fin (q / 2) (indicator (fun y : Fin (q / 2) =>
+                                      (p * S (fin_to_nat y) <= q * S (fin_to_nat x))%nat))).
+Proof.
+  apply sum_fin_ext. intro x. symmetry. apply (count_quotient _ _ _ p0).
+  exact (floor_bound p q _ p0 (is_bounded_fin_to_nat x)).
+Qed.
 
 (** Eisenstein's count: the floors of the two sums together count the
     points of the rectangle [[1, p/2] × [1, q/2]], none of which lies on
     its diagonal. *)
-Theorem lattice_count (p q : nat) (hp : p = S (2 * (p / 2))) (hq : q = S (2 * (q / 2)))
+Theorem lattice_count_pos (p q : nat) (p0 : (0 < p)%nat) (q0 : (0 < q)%nat)
   (nc : forall k j : nat, (S k <= p / 2)%nat -> (S j <= q / 2)%nat -> q * S k <> p * S j)
   : floor_sum p q + floor_sum q p = ((p / 2) * (q / 2))%nat.
 Proof.
-  rewrite (floor_sum_count p q hp hq), (floor_sum_count q p hq hp).
+  rewrite (floor_sum_count p q p0), (floor_sum_count q p q0).
   assert (e : forall y : Fin (q / 2),
              sum_fin (p / 2) (indicator (fun x : Fin (p / 2) =>
                                            (q * S (fin_to_nat x) <= p * S (fin_to_nat y))%nat))
@@ -186,4 +183,14 @@ Proof.
   refine (_ @ sum_fin_const_nat (p / 2) (q / 2)).
   apply sum_fin_ext. intro x. rewrite <- sum_fin_plus.
   refine (_ @ sum_fin_const_nat (q / 2) 1 @ nat_mul_one_r _). apply sum_fin_ext. intro y. apply indicator_le_gt.
+Qed.
+
+(** The count for odd [p] and [q]. *)
+Corollary lattice_count (p q : nat) (hp : p = S (2 * (p / 2))) (hq : q = S (2 * (q / 2)))
+  (nc : forall k j : nat, (S k <= p / 2)%nat -> (S j <= q / 2)%nat -> q * S k <> p * S j)
+  : floor_sum p q + floor_sum q p = ((p / 2) * (q / 2))%nat.
+Proof.
+  refine (lattice_count_pos p q _ _ nc).
+  - exact (transport (fun w => (0 < w)%nat) hp^ (leq_succ (leq_zero_l _))).
+  - exact (transport (fun w => (0 < w)%nat) hq^ (leq_succ (leq_zero_l _))).
 Qed.
