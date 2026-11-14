@@ -30,8 +30,8 @@ From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import FinSets FinSnoc List.
 From Quince.Combinatorics Require Import Maybe.
 From Quince.TypeTheory Require Import Binding Substitution.
-From Quince.Logic Require Import Syntax ContextIncl Fragments NaturalDeduction KripkeModel
-  KripkeComplete KripkeStability TarskiModel TarskiSound HenkinSig FormEnum SyntacticModel
+From Quince.Logic Require Import Syntax ContextIncl Fragments NaturalDeduction
+  KripkeStability TarskiModel FormEnum
   TarskiComplete.
 
 Local Open Scope list_scope.

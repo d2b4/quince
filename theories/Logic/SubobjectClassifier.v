@@ -39,7 +39,7 @@
     docs/sources/licenses/UniMath.md. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Operations Notations Orders.
+From Quince.Hierarchy Require Import Notations.
 From Quince.Categories Require Import Category Terminal MonicEpi Equalizer.
 From Quince.Logic Require Import Subobject SubobjectPullback.
 

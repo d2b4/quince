@@ -32,7 +32,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
-From Quince.TypeTheory Require Import Binding Substitution.
+From Quince.TypeTheory Require Import Substitution.
 From Quince.Logic Require Import Syntax NaturalDeduction.
 From Quince.Logic Require Import SyntheticComputability FormalSystem Undecidability Robinson.
 

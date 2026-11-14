@@ -29,8 +29,8 @@
 
 From HoTT Require Import Basics Types Truncations.Core Colimits.Quotient Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets FinBlocks.
-From Quince.TypeTheory Require Import Binding Substitution.
-From Quince.Categories Require Import Category MonicEpi Equalizer.
+From Quince.TypeTheory Require Import Substitution.
+From Quince.Categories Require Import Category.
 From Quince.Logic Require Import Syntax RegularSyntax RegularCalculus RegularDerived RegularBlock
   RegularFunctional RegularCompose RegularLaws RegularProduct RegularPullback RegularCover
   RegularEqualizer Subobject SubobjectImage RegularSynCat RegularTerminal RegularMonic

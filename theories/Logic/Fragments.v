@@ -18,7 +18,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Spaces.Nat.Core.
+From HoTT Require Import Basics.
 From Quince.Hierarchy Require Import FinSets.
 From Quince.TypeTheory Require Import Binding.
 From Quince.Logic Require Import Syntax.

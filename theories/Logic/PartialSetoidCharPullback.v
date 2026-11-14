@@ -42,10 +42,10 @@
     docs/sources/licenses/UniMath.md. *)
 
 From HoTT Require Import Basics Types Truncations.Core Colimits.Quotient.
-From Quince.Hierarchy Require Import Operations Notations Orders Heyting.
-From Quince.Categories Require Import Category MonicEpi Terminal BinProduct Equalizer.
+From Quince.Hierarchy Require Import Operations Notations.
+From Quince.Categories Require Import Category MonicEpi Terminal Equalizer.
 From Quince.Logic Require Import Subobject FinitePowers ExtensionSquare HeytingPreorder Hyperdoctrine
-  HyperdoctrineLaws Tripos HyperdoctrineIff GenericPredicate PartialSetoid PartialSetoidMorphism PartialSetoidCompose
+  HyperdoctrineLaws HyperdoctrineIff GenericPredicate PartialSetoid PartialSetoidMorphism PartialSetoidCompose
   PartialSetoidProduct PartialSetoidTerminal PartialSetoidCategory PartialSetoidPoint PartialSetoidEqualizer
   PartialSetoidOmega PartialSetoidCharacteristic.
 

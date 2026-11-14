@@ -29,8 +29,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import Notations Orders.
-From Quince.Categories Require Import Category Iso MonicEpi Equalizer Terminal.
+From Quince.Hierarchy Require Import Notations.
+From Quince.Categories Require Import Category Iso Equalizer Terminal.
 From Quince.Logic Require Import Subobject SubobjectImage SubobjectPullback RegularCategory
   CoherentCategory.
 

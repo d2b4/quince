@@ -36,10 +36,10 @@
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)
 
-From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Notations Orders.
+From HoTT Require Import Basics.
+From Quince.Hierarchy Require Import Notations.
 From Quince.Categories Require Import Category Terminal BinProduct Exponential.
-From Quince.Logic Require Import Subobject SubobjectClassifier SingletonMap ProductInterp
+From Quince.Logic Require Import Subobject SubobjectClassifier SingletonMap
   OmegaConjunction.
 
 Local Open Scope hierarchy_scope.

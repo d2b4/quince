@@ -26,8 +26,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets List ListLength.
-From Quince.TypeTheory Require Import Binding.
-From Quince.Logic Require Import Syntax NaturalDeduction TarskiModel TarskiSound.
+From Quince.Logic Require Import Syntax TarskiModel TarskiSound.
 From Quince.Logic Require Import NegativeFragment Robinson.
 
 Local Open Scope nat_scope.

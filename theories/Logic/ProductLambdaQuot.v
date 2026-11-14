@@ -24,7 +24,6 @@
 
 From HoTT Require Import Basics Types Colimits.Quotient.
 From Quince.Hierarchy Require Import List.
-From Quince.TypeTheory Require Import FreeSCwF.
 From Quince.Logic Require Import ProductLambda ProductLambdaSubst ProductConversion.
 
 Section Quot.

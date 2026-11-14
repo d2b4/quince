@@ -24,7 +24,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Colimits.Quotient Spaces.Nat.Core.
+From HoTT Require Import Basics Colimits.Quotient Spaces.Nat.Core.
 From Quince.Categories Require Import Category.
 From Quince.Logic Require Import Syntax RegularSyntax RegularCalculus RegularFunctional
   RegularCompose RegularLaws.

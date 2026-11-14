@@ -26,10 +26,10 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets List DiagonalSum.
+From Quince.Hierarchy Require Import List DiagonalSum.
 From Quince.Combinatorics Require Import Maybe.
 From Quince.Logic Require Import Syntax NaturalDeduction ContextIncl TarskiSound.
-From Quince.Logic Require Import SyntheticComputability FormEnum FormDec NdCheck.
+From Quince.Logic Require Import SyntheticComputability FormEnum NdCheck.
 
 Local Open Scope nat_scope.
 Local Open Scope list_scope.

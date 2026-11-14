@@ -28,9 +28,9 @@
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)
 
-From HoTT Require Import Basics Types Universes.TruncType Universes.HProp.
+From HoTT Require Import Basics Types Universes.TruncType.
 From Quince.Categories Require Import Category Terminal MonicEpi Equalizer.
-From Quince.Logic Require Import Subobject SubobjectPullback SubobjectClassifier.
+From Quince.Logic Require Import SubobjectClassifier.
 
 (** * 1. Truth values *)
 

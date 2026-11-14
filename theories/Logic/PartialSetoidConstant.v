@@ -43,8 +43,8 @@
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)
 
-From HoTT Require Import Basics Types Colimits.Quotient.
-From Quince.Hierarchy Require Import Operations Notations Orders.
+From HoTT Require Import Basics Types.
+From Quince.Hierarchy Require Import Operations Notations.
 From Quince.Categories Require Import Category Functor Iso Terminal BinProduct.
 From Quince.Logic Require Import Subobject FinitePowers ExtensionSquare HeytingPreorder Hyperdoctrine
   HyperdoctrineLaws HyperdoctrineSoundness PartialSetoid PartialSetoidMorphism PartialSetoidCompose

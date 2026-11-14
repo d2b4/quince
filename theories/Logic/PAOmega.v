@@ -42,8 +42,8 @@
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Hierarchy Require Import List.
-From Quince.Logic Require Import Syntax NaturalDeduction Robinson RobinsonLeibniz.
-From Quince.Logic Require Import CantorNormalForm CantorWellFounded CantorArith ArithNnf.
+From Quince.Logic Require Import Syntax NaturalDeduction Robinson.
+From Quince.Logic Require Import CantorNormalForm CantorArith ArithNnf.
 
 Local Open Scope nat_scope.
 Local Open Scope list_scope.

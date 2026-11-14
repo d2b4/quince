@@ -29,7 +29,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Colimits.Quotient.
-From Quince.Hierarchy Require Import FinSets FinBlocks.
+From Quince.Hierarchy Require Import FinSets.
 From Quince.TypeTheory Require Import Binding Substitution.
 From Quince.Categories Require Import Category BinProduct.
 From Quince.Logic Require Import Syntax RegularSyntax RegularCalculus RegularBlock RegularFunctional

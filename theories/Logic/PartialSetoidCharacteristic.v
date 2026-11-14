@@ -35,8 +35,8 @@
     docs/sources/licenses/UniMath.md. *)
 
 From HoTT Require Import Basics Types.Bool.
-From Quince.Hierarchy Require Import Operations Notations Orders Heyting.
-From Quince.Categories Require Import Category Terminal BinProduct.
+From Quince.Hierarchy Require Import Operations Notations Heyting.
+From Quince.Categories Require Import Category Terminal.
 From Quince.Logic Require Import Subobject FinitePowers ExtensionSquare HeytingPreorder Hyperdoctrine
   HyperdoctrineLaws Tripos HyperdoctrineIff GenericPredicate PartialSetoid PartialSetoidMorphism PartialSetoidCompose
   PartialSetoidProduct PartialSetoidTerminal PartialSetoidCategory PartialSetoidOmega.

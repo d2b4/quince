@@ -32,7 +32,6 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders.
 From Quince.Categories Require Import Category MonicEpi Terminal.
 From Quince.Logic Require Import Subobject SubobjectPullback SubobjectImage SubobjectStable
   RegularCategory RegularEpi.

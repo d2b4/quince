@@ -29,7 +29,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
+From HoTT Require Import Basics Truncations.Core Spaces.Nat.Core.
 From Quince.Hierarchy Require Import List ListLength Update FinSets FinNat FinSnoc.
 From Quince.Combinatorics Require Import GraphPaths.
 From Quince.Logic Require Import Minsky MinskySubcode MinskyGadgets MinskyLoop MuRecursive

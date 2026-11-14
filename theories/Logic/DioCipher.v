@@ -32,7 +32,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
 From Quince.Combinatorics Require Import NatPow CipherOnesUnique CipherOnes SparseCipher CipherMask
-  BaseDigits BinaryMeet NatNormalize.
+  BinaryMeet NatNormalize.
 From Quince.Logic Require Import DioLogic DioFun DioPell DioPow DioMeet.
 
 Local Open Scope nat_scope.

@@ -30,14 +30,14 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core Colimits.Quotient Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets FinBlocks Notations Orders.
+From HoTT Require Import Basics Types Colimits.Quotient.
+From Quince.Hierarchy Require Import FinSets FinBlocks Notations.
 From Quince.TypeTheory Require Import Binding Substitution.
-From Quince.Categories Require Import Category Iso MonicEpi.
-From Quince.Logic Require Import Syntax RegularSyntax RegularCalculus RegularDerived RegularBlock
-  RegularFunctional RegularCompose RegularLaws RegularProduct RegularPullback RegularCover
-  RegularCoverEpi RegularEpi Subobject SubobjectImage SubobjectPullback SubobjectExists SubobjectStable
-  RegularCategory RegularImage FinitePowers RegularSemantics RegularSoundness RegularSynCat
+From Quince.Categories Require Import Category.
+From Quince.Logic Require Import Syntax RegularSyntax RegularCalculus RegularBlock
+  RegularFunctional RegularCompose RegularLaws RegularProduct RegularPullback
+  RegularCoverEpi RegularEpi Subobject SubobjectImage SubobjectExists SubobjectStable
+  RegularCategory RegularImage FinitePowers RegularSemantics RegularSynCat
   RegularTerminal RegularMonic RegularTuples RegularGenericPower RegularGeneric RegularInclFactor
   RegularGenericForm.
 

@@ -19,11 +19,11 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Spaces.Nat.Core.
+From HoTT Require Import Basics.
 From Quince.Hierarchy Require Import FinSets List.
 From Quince.TypeTheory Require Import Binding Substitution.
 From Quince.Logic Require Import Syntax NaturalDeduction Robinson RobinsonChurch
-  RobinsonOpen RobinsonLeibniz RobinsonBounded.
+  RobinsonOpen RobinsonBounded.
 
 Local Open Scope nat_scope.
 Local Open Scope list_scope.

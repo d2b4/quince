@@ -37,7 +37,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets.
+From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets.
 From Quince.Categories Require Import Category BinProduct Exponential.
 From Quince.Logic Require Import HeytingPreorder Hyperdoctrine HyperdoctrineLaws.
 

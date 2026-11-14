@@ -67,5 +67,12 @@ is written and when to add one.
     dune's start-up, took two hours for `Categories/`' 198 files. A slow file pays its
     compile once per import (`TypeTheory/KanCoe`, 230 s): test each import alone for 60 s,
     where an error means it is needed, then remove the rest together in one full compile.
-    The rebuild of the files above a pruned directory then needs the first entry above
-    (2026-11-13).
+    The rebuild of the files above a pruned directory then needs the first entry above.
+    Where no file of the directory re-exports, skip the per-file `dune build`: test every
+    file against the unedited built tree, then each file's passing removals together
+    (adding them back one at a time if that fails), write all the edits, and build once,
+    restoring an import where a file further up breaks; `Logic/`'s 424 removals in 180
+    files took about 15 minutes so, and nothing broke (2026-11-14).
+  - Writing removals back joins lines: deleting a name with the whitespace before it takes
+    the newline when the name ends a line. Delete it with the spaces on its own line, and
+    drop a line left empty (2026-11-14).

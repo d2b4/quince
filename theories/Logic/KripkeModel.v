@@ -37,7 +37,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
+From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders FinSets FinSnoc List.
 From Quince.TypeTheory Require Import Binding Substitution.
 From Quince.Logic Require Import Syntax.

@@ -31,8 +31,8 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Orders FinSets FinSnoc.
+From HoTT Require Import Basics Types Truncations.Core.
+From Quince.Hierarchy Require Import Operations FinSets FinSnoc.
 From Quince.TypeTheory Require Import Binding.
 From Quince.Logic Require Import Syntax KripkeModel.
 

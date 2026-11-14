@@ -51,10 +51,10 @@
     docs/sources/licenses/UniMath.md. *)
 
 From HoTT Require Import Basics Types Colimits.Quotient.
-From Quince.Hierarchy Require Import Operations Notations Orders.
+From Quince.Hierarchy Require Import Operations Notations.
 From Quince.Categories Require Import Category Terminal BinProduct Exponential.
 From Quince.Logic Require Import Subobject FinitePowers ExtensionSquare HeytingPreorder Hyperdoctrine
-  HyperdoctrineLaws HyperdoctrineSoundness PartialSetoid PartialSetoidMorphism PartialSetoidCompose
+  HyperdoctrineLaws PartialSetoid PartialSetoidMorphism PartialSetoidCompose
   PartialSetoidCategory.
 
 Local Open Scope hierarchy_scope.

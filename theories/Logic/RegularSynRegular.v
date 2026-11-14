@@ -30,10 +30,9 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core Colimits.Quotient.
-From Quince.Categories Require Import Category Equalizer MonicEpi Terminal.
-From Quince.Logic Require Import Syntax RegularSyntax RegularCalculus RegularBlock RegularFunctional
-  RegularCompose RegularLaws RegularSynCat RegularTerminal RegularPullback RegularMonic RegularCoverEpi
-  RegularPbStable Subobject RegularCategory RegularEpi RegularImage RegularMere.
+From Quince.Logic Require Import Syntax RegularCalculus RegularBlock
+  RegularLaws RegularSynCat RegularTerminal RegularPullback RegularMonic RegularCoverEpi
+  RegularPbStable Subobject RegularCategory RegularImage RegularMere.
 
 (** * 1. Factorisations *)
 

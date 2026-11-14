@@ -31,7 +31,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import Notations Orders.
+From Quince.Hierarchy Require Import Notations.
 From Quince.Categories Require Import Category Iso.
 From Quince.Logic Require Import Syntax RegularSyntax RegularCalculus RegularFunctional
   RegularPullback RegularMonic Subobject SubobjectStable RegularCategory RegularSemantics

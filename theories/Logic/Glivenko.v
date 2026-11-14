@@ -26,9 +26,8 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets List ListLength.
-From Quince.TypeTheory Require Import Binding Substitution.
+From HoTT Require Import Basics Types.
+From Quince.Hierarchy Require Import List ListLength.
 From Quince.Logic Require Import Syntax ContextIncl NaturalDeduction NdNegation NegativeTranslation.
 
 Local Open Scope list_scope.

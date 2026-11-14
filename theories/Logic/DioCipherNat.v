@@ -24,7 +24,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
+From HoTT Require Import Basics Truncations.Core Spaces.Nat.Core.
 From Quince.Combinatorics Require Import NatPow SparseCipher CipherMask CipherNat BinaryMeet.
 From Quince.Logic Require Import DioLogic DioFun DioPell DioPow DioMeet DioCipher DioCipherCode.
 

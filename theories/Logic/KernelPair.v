@@ -24,7 +24,6 @@
     docs/sources/licenses/UniMath.md. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Operations.
 From Quince.Categories Require Import Category MonicEpi Equalizer.
 From Quince.Logic Require Import Subobject RegularEpi.
 

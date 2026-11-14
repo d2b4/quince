@@ -33,9 +33,8 @@
 From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Fin List ListLength.
 From Quince.TypeTheory Require Import Binding Substitution.
-From Quince.Logic Require Import Syntax NaturalDeduction KripkeModel TarskiModel Robinson.
-From Quince.Logic Require Import RobinsonModel RobinsonLeibniz.
-From Quince.Logic Require Import CantorNormalForm CantorWellFounded CantorArith.
+From Quince.Logic Require Import Syntax NaturalDeduction Robinson.
+From Quince.Logic Require Import CantorArith.
 From Quince.Logic Require Import ArithNnf PAOmega PAOmegaInversion PAOmegaCutElim.
 From Quince.Logic Require Import PAOmegaLem PAOmegaRules.
 

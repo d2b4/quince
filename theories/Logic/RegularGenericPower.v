@@ -29,10 +29,10 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types.
+From HoTT Require Import Basics.
 From Quince.Hierarchy Require Import FinSets.
 From Quince.Categories Require Import Category BinProduct Iso Terminal.
-From Quince.Logic Require Import Syntax RegularSyntax RegularCalculus Subobject SubobjectPullback RegularCategory
+From Quince.Logic Require Import Syntax RegularCalculus SubobjectPullback RegularCategory
   FinitePowers ExtensionSquare RegularSynCat RegularTerminal RegularTuples.
 
 (** * 1. Products and isos *)

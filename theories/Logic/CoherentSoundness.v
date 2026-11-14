@@ -34,10 +34,10 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import FinSets Notations Orders.
+From Quince.Hierarchy Require Import FinSets Notations.
 From Quince.TypeTheory Require Import Binding.
 From Quince.Categories Require Import Category.
-From Quince.Logic Require Import Syntax RegularSyntax RegularCalculus CoherentSyntax
+From Quince.Logic Require Import Syntax RegularCalculus CoherentSyntax
   CoherentCalculus Subobject SubobjectPullback SubobjectImage SubobjectExists SubobjectStable
   RegularCategory CoherentCategory HSetCoherent FinitePowers RegularSemantics RegularSoundness
   CoherentSemantics.

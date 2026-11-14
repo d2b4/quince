@@ -30,11 +30,11 @@
     docs/sources/licenses/UniMath.md. *)
 
 From HoTT Require Import Basics.
-From Quince.Hierarchy Require Import Operations Notations Orders.
-From Quince.Categories Require Import Category Terminal BinProduct.
-From Quince.Logic Require Import Subobject FinitePowers ExtensionSquare HeytingPreorder Hyperdoctrine HyperdoctrineLaws Tripos
-  PartialSetoid PartialSetoidMorphism PartialSetoidCompose PartialSetoidProduct PartialSetoidCategory
-  PartialSetoidFunRel PartialSetoidExpPer PartialSetoidExpEval PartialSetoidLam PartialSetoidExpComm.
+From Quince.Hierarchy Require Import Operations Notations.
+From Quince.Categories Require Import Category Terminal.
+From Quince.Logic Require Import Subobject FinitePowers ExtensionSquare HeytingPreorder Hyperdoctrine Tripos
+  PartialSetoid PartialSetoidMorphism PartialSetoidProduct PartialSetoidCategory
+  PartialSetoidExpEval PartialSetoidLam PartialSetoidExpComm.
 
 Local Open Scope hierarchy_scope.
 

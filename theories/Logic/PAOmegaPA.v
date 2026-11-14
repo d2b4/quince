@@ -40,11 +40,11 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
+From HoTT Require Import Basics Truncations.Core Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Fin List.
 From Quince.TypeTheory Require Import Binding Substitution.
-From Quince.Logic Require Import Syntax NaturalDeduction TarskiSound TarskiOpen.
-From Quince.Logic Require Import Robinson RobinsonLeibniz.
+From Quince.Logic Require Import Syntax TarskiOpen.
+From Quince.Logic Require Import Robinson.
 From Quince.Logic Require Import CantorNormalForm CantorArith ArithNnf PAOmega.
 From Quince.Logic Require Import PAOmegaLem PAOmegaRules PAOmegaQ.
 

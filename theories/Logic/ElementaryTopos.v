@@ -29,8 +29,8 @@
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)
 
-From HoTT Require Import Basics Types Universes.TruncType Universes.HProp.
-From Quince.Categories Require Import Category Functor Terminal BinProduct Exponential
+From HoTT Require Import Basics Types.
+From Quince.Categories Require Import Category Functor Terminal Exponential
   CartesianClosed.
 From Quince.Logic Require Import Subobject SubobjectPullback SubobjectClassifier HSetClassifier
   ExtensionSquare PowerObject.

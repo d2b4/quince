@@ -37,8 +37,7 @@
     docs/sources/licenses/UniMath.md. *)
 
 From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import Operations.
-From Quince.Categories Require Import Category MonicEpi Equalizer Coequalizer Terminal.
+From Quince.Categories Require Import Category MonicEpi Coequalizer Terminal.
 From Quince.Logic Require Import Subobject SubobjectPullback RegularCategory RegularEpi
   RegularImage KernelPair.
 

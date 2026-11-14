@@ -30,8 +30,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets List ListLength.
-From Quince.Logic Require Import Syntax NaturalDeduction TarskiModel TarskiSound TarskiFull
+From Quince.Hierarchy Require Import FinSets ListLength.
+From Quince.Logic Require Import Syntax TarskiModel TarskiSound TarskiFull
   NegativeFragment Robinson RobinsonModel SigmaCompleteness.
 
 Local Open Scope nat_scope.

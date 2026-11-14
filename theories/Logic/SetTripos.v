@@ -32,10 +32,10 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Universes.TruncType.
-From Quince.Hierarchy Require Import Operations Notations Orders LatticeOrder Heyting
+From Quince.Hierarchy Require Import Operations Heyting
   CompleteLattice Subsets.
-From Quince.Categories Require Import Category Terminal BinProduct Exponential.
-From Quince.Logic Require Import HeytingPreorder Hyperdoctrine PowersetHyperdoctrine
+From Quince.Categories Require Import Category Terminal Exponential.
+From Quince.Logic Require Import Hyperdoctrine PowersetHyperdoctrine
   FamilyHyperdoctrine Tripos GenericPredicate.
 
 Local Open Scope hierarchy_scope.

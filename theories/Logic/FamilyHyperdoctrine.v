@@ -37,10 +37,10 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types.
+From HoTT Require Import Basics.
 From Quince.Hierarchy Require Import Operations Notations Orders LatticeOrder Heyting
   CompleteLattice.
-From Quince.Categories Require Import Category BinProduct Exponential.
+From Quince.Categories Require Import Category Exponential.
 From Quince.Logic Require Import HeytingPreorder Hyperdoctrine HyperdoctrineLaws
   PowersetHyperdoctrine.
 

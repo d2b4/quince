@@ -26,8 +26,8 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
-From Quince.Combinatorics Require Import NatPow SparseCipher BinaryMeet.
+From HoTT Require Import Basics Truncations.Core Spaces.Nat.Core.
+From Quince.Combinatorics Require Import NatPow BinaryMeet.
 From Quince.Logic Require Import DioLogic DioFun DioPell DioPow DioMeet.
 
 Local Open Scope nat_scope.

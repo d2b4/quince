@@ -29,7 +29,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets FinSnoc DiagonalSum.
+From Quince.Hierarchy Require Import DiagonalSum.
 From Quince.Combinatorics Require Import Maybe NatDouble.
 From Quince.Logic Require Import SyntheticComputability Undecidability FormEnum
   MuRecursive MuRecursiveEval.

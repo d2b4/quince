@@ -32,10 +32,10 @@
 
 From HoTT Require Import Basics Types Truncations.Core Colimits.Quotient Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets FinBlocks.
-From Quince.TypeTheory Require Import Binding Substitution.
+From Quince.TypeTheory Require Import Substitution.
 From Quince.Categories Require Import Category Equalizer Coequalizer.
-From Quince.Logic Require Import Syntax RegularSyntax RegularCalculus RegularDerived RegularBlock
-  RegularFunctional RegularCompose RegularLaws RegularSynCat RegularTerminal RegularProduct
+From Quince.Logic Require Import Syntax RegularSyntax RegularCalculus RegularBlock
+  RegularFunctional RegularCompose RegularLaws RegularSynCat RegularProduct
   RegularPullback RegularCover RegularCoverEpi RegularEpi Subobject.
 
 (** * 1. Regular epis along two pullbacks of one cospan *)

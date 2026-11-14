@@ -24,9 +24,9 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets List ListLength.
-From Quince.TypeTheory Require Import Binding Substitution.
+From HoTT Require Import Basics.
+From Quince.Hierarchy Require Import FinSets List.
+From Quince.TypeTheory Require Import Substitution.
 From Quince.Logic Require Import Syntax ContextIncl NaturalDeduction G3Structural CutAdmissible
   ClassicalG3.
 

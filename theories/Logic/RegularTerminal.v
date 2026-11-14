@@ -25,10 +25,9 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Colimits.Quotient Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets FinBlocks.
-From Quince.TypeTheory Require Import Binding Substitution.
-From Quince.Categories Require Import Category Terminal.
+From HoTT Require Import Basics Colimits.Quotient Spaces.Nat.Core.
+From Quince.Hierarchy Require Import FinBlocks.
+From Quince.Categories Require Import Terminal.
 From Quince.Logic Require Import Syntax RegularSyntax RegularCalculus RegularDerived RegularBlock
   RegularFunctional RegularCompose RegularLaws RegularSynCat.
 

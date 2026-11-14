@@ -32,7 +32,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Types.Option Truncations.Core Spaces.Nat.Core.
+From HoTT Require Import Basics Types.Option Truncations.Core Spaces.Nat.Core.
 From Quince.Hierarchy Require Import List Update.
 From Quince.Combinatorics Require Import GraphPaths NatDivides NatDivModLaws NatPrime
   PrimeDividesPrime.

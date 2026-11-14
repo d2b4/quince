@@ -22,10 +22,10 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
+From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Combinatorics Require Import Maybe.
-From Quince.Logic Require Import Syntax TarskiSound SyntheticComputability FormalSystem.
-From Quince.Logic Require Import FormEnum FormDec NdEnum.
+From Quince.Logic Require Import Syntax SyntheticComputability FormalSystem.
+From Quince.Logic Require Import FormEnum NdEnum.
 From Quince.Logic Require Import Undecidability Robinson RobinsonIncompleteness.
 
 Local Open Scope nat_scope.

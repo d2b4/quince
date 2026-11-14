@@ -32,11 +32,11 @@
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)
 
-From HoTT Require Import Basics Types Colimits.Quotient.
-From Quince.Hierarchy Require Import Operations Notations Orders.
-From Quince.Categories Require Import Category Terminal BinProduct.
+From HoTT Require Import Basics Colimits.Quotient.
+From Quince.Hierarchy Require Import Operations Notations.
+From Quince.Categories Require Import Category Terminal.
 From Quince.Logic Require Import Subobject FinitePowers ExtensionSquare HeytingPreorder Hyperdoctrine HyperdoctrineLaws Tripos
-  PartialSetoid PartialSetoidMorphism PartialSetoidCompose PartialSetoidProduct PartialSetoidCategory
+  PartialSetoid PartialSetoidMorphism PartialSetoidProduct PartialSetoidCategory
   PartialSetoidFunRel PartialSetoidExpPer PartialSetoidExpEval PartialSetoidLam PartialSetoidExpComm
   PartialSetoidLamBeta.
 

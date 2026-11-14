@@ -26,8 +26,8 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders.
+From HoTT Require Import Basics Truncations.Core.
+From Quince.Hierarchy Require Import Notations.
 From Quince.Categories Require Import Category Equalizer Terminal.
 From Quince.Logic Require Import Subobject SubobjectPullback SubobjectImage SubobjectExists
   SubobjectStable.

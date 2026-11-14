@@ -29,7 +29,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders FinSets List ListLength.
+From Quince.Hierarchy Require Import Operations Notations FinSets List.
 From Quince.TypeTheory Require Import Binding Substitution.
 From Quince.Logic Require Import Syntax ContextIncl Fragments NaturalDeduction SequentG3
   G3Structural CutAdmissible KripkeModel KripkeSound UniversalModel KripkeComplete StandardModel.

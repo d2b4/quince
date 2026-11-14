@@ -29,10 +29,9 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Spaces.Nat.Core.
+From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import Operations Notations FinSets List Lattice LatticeOrder
-  BoundedLattice Complement DistributiveLattice BooleanAlgebra Exponential Heyting.
-From Quince.TypeTheory Require Import Binding Substitution.
+  BoundedLattice BooleanAlgebra Heyting.
 From Quince.Logic Require Import Syntax NaturalDeduction.
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.

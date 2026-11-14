@@ -35,11 +35,11 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders FinSets List Lattice LatticeOrder
-  BoundedLattice Complement DistributiveLattice BooleanAlgebra Exponential Heyting.
+From HoTT Require Import Basics Types Truncations.Core.
+From Quince.Hierarchy Require Import Operations Notations Orders List LatticeOrder
+  BooleanAlgebra Heyting.
 From Quince.OrderTheory Require Import PreorderLattice PreorderHeyting.
-From Quince.Logic Require Import Syntax ContextIncl Fragments NaturalDeduction HeytingSemantics.
+From Quince.Logic Require Import Syntax Fragments NaturalDeduction HeytingSemantics.
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 

@@ -99,26 +99,3 @@ reading lists of sections 22–32, with proof ideas, are under
 ## Known defects, in the order the process takes them
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
-
-S19-8, found by the review of section 19 (2026-11-13): the import policy
-of `docs/standards/imports-and-layers.md` (2026-11-06) was applied to
-`theories/Logic/` only for the worst cases (`01cfca56`), as S7-16 and
-S17-10 found for `Categories/` and `TypeTheory/`. The review tested every
-import of a `Quince` module that a file's built `.glob` does not reference
-outside its import statements, 427 imports in 192 of the section's 227
-files, each removed alone from a scratch copy compiled against the built
-tree: 319 of them, in 140 files, are not needed. By module: 119 are of
-`Hierarchy/` (`Orders` 58, `FinSets` 16, `Operations` 11, `ListLength` 11,
-`Notations` 7, 16 others), 52 of `Categories/` (`BinProduct` 28,
-`MonicEpi` 10, `Category` 6, 8 others), 35 of `TypeTheory/` (`Substitution`
-17, `Binding` 14, `FreeSCwF` 4), 2 of `Combinatorics/`, and 111 of
-`Logic/` itself (63 modules, `RobinsonLeibniz` 7 the most). The `HoTT`
-facades and the imports the `.glob` references were not tested, so the
-count is a lower bound. What fixing gains: imports that say what a file
-uses, and fewer rebuilds of `Logic/` when a low file changes. What builds
-on it: no file outside `Logic/` imports a `Logic/` module, so the fix
-needs no import added further up. Fix sized to one batch, as S7-16's:
-re-run the test file by file in dependency order (the scratch compiles of
-the whole section took 3 minutes), keep each removal whose copy compiles,
-test the `HoTT` facades too, and build each file with dune before the
-next (pitfalls, "Builds and make verify").

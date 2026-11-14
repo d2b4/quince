@@ -26,7 +26,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
+From HoTT Require Import Basics Truncations.Core Spaces.Nat.Core.
 From Quince.Hierarchy Require Import List FinSets FinNat.
 From Quince.Logic Require Import Minsky MinskyGadgets MuRecursive MuCompile MuCompileComp
   MuCompileRec MuCompileMin Diophantine DioMinsky.

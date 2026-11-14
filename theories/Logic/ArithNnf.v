@@ -28,7 +28,7 @@
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Fin.
-From Quince.TypeTheory Require Import Binding Substitution.
+From Quince.TypeTheory Require Import Substitution.
 From Quince.Logic Require Import Syntax Robinson RobinsonLeibniz.
 
 Local Open Scope nat_scope.

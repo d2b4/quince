@@ -40,8 +40,8 @@
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)
 
-From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Notations Orders.
+From HoTT Require Import Basics.
+From Quince.Hierarchy Require Import Notations.
 From Quince.Categories Require Import Category Functor Terminal BinProduct Exponential
   CartesianClosed.
 From Quince.Logic Require Import Subobject SubobjectPullback SubobjectClassifier.

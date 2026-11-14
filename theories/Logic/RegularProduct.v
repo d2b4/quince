@@ -31,7 +31,7 @@
 From HoTT Require Import Basics Types Colimits.Quotient Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets FinBlocks.
 From Quince.TypeTheory Require Import Binding Substitution.
-From Quince.Categories Require Import Category BinProduct.
+From Quince.Categories Require Import BinProduct.
 From Quince.Logic Require Import Syntax RegularSyntax RegularCalculus RegularDerived RegularBlock
   RegularFunctional RegularCompose RegularLaws RegularSynCat RegularTerminal.
 

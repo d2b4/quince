@@ -29,9 +29,9 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
+From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders FinSets FinSnoc List ListLength.
-From Quince.TypeTheory Require Import Binding Substitution.
+From Quince.TypeTheory Require Import Binding.
 From Quince.Logic Require Import Syntax NaturalDeduction KripkeModel.
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.

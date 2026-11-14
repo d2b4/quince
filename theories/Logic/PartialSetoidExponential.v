@@ -32,11 +32,11 @@
     docs/sources/licenses/UniMath.md. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Operations Notations.
+From Quince.Hierarchy Require Import Operations.
 From Quince.Categories Require Import Category Terminal BinProduct Exponential ExponentialSwap
   CartesianClosed.
 From Quince.Logic Require Import Subobject ExtensionSquare Hyperdoctrine Tripos PartialSetoid
-  PartialSetoidMorphism PartialSetoidProduct PartialSetoidCategory PartialSetoidTerminal
+  PartialSetoidProduct PartialSetoidCategory PartialSetoidTerminal
   PartialSetoidExpPer PartialSetoidExpEval PartialSetoidLamEta.
 
 Local Open Scope hierarchy_scope.

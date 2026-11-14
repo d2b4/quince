@@ -34,10 +34,9 @@
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets.
-From Quince.TypeTheory Require Import Binding Substitution.
 From Quince.Logic Require Import Syntax NaturalDeduction SyntheticComputability Robinson
   RobinsonChurch RobinsonOpen RobinsonLeibniz RobinsonBounded RobinsonMerge SigmaPrefix
-  SigmaCompleteness Diophantine MuRecursive MuRecursiveEval MuGraph RobinsonIncompleteness
+  SigmaCompleteness Diophantine MuRecursiveEval MuGraph RobinsonIncompleteness
   MuRecursiveEnum FormalSystem RobinsonRosser.
 
 Local Open Scope nat_scope.

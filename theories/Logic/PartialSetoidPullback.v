@@ -32,9 +32,8 @@
     docs/sources/licenses/UniMath.md. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Categories Require Import Category Terminal BinProduct Equalizer PullbackEqualizer
-  Exponential.
+From Quince.Hierarchy Require Import Operations.
+From Quince.Categories Require Import Category Terminal Equalizer PullbackEqualizer.
 From Quince.Logic Require Import Subobject ExtensionSquare Hyperdoctrine PartialSetoid
   PartialSetoidMorphism PartialSetoidCompose PartialSetoidCategory PartialSetoidProduct
   PartialSetoidEqualizer.

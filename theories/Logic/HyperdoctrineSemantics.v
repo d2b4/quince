@@ -44,9 +44,9 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics.
-From Quince.Hierarchy Require Import FinSets Operations Notations Orders.
+From Quince.Hierarchy Require Import FinSets Operations Notations.
 From Quince.TypeTheory Require Import Binding Substitution.
-From Quince.Categories Require Import Category Terminal BinProduct.
+From Quince.Categories Require Import Category Terminal.
 From Quince.Logic Require Import Syntax FirstOrderSyntax Subobject FinitePowers ExtensionSquare
   TermInterp HeytingPreorder Hyperdoctrine HyperdoctrineLaws RegularCategory CoherentCategory
   HeytingCategory SubobjectPullback SubobjectExists SubobjectHyperdoctrine.

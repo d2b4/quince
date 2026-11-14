@@ -36,13 +36,13 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import FinSets Notations Orders.
+From HoTT Require Import Basics.
+From Quince.Hierarchy Require Import FinSets Notations.
 From Quince.TypeTheory Require Import Binding Substitution.
-From Quince.Categories Require Import Category Terminal.
+From Quince.Categories Require Import Category.
 From Quince.Logic Require Import Syntax CoherentSyntax FirstOrderSyntax Subobject
-  SubobjectPullback SubobjectImage SubobjectExists SubobjectStable RegularCategory
-  CoherentCategory HSetCoherent HeytingCategory HSetHeyting FinitePowers ExtensionSquare
+  SubobjectPullback SubobjectExists RegularCategory
+  CoherentCategory HeytingCategory HSetHeyting FinitePowers ExtensionSquare
   RegularSemantics CoherentSemantics.
 
 Local Open Scope hierarchy_scope.

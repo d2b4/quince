@@ -33,9 +33,9 @@
 From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Fin List.
 From Quince.TypeTheory Require Import Binding Substitution.
-From Quince.Logic Require Import Syntax KripkeModel TarskiModel Robinson RobinsonModel.
+From Quince.Logic Require Import Syntax KripkeModel TarskiModel Robinson.
 From Quince.Logic Require Import RobinsonLeibniz.
-From Quince.Logic Require Import CantorNormalForm CantorWellFounded CantorArith.
+From Quince.Logic Require Import CantorNormalForm CantorArith.
 From Quince.Logic Require Import ArithNnf PAOmega PAOmegaInversion.
 
 Local Open Scope nat_scope.

@@ -35,7 +35,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types.
+From HoTT Require Import Basics.
 From Quince.Hierarchy Require Import FinSets.
 From Quince.TypeTheory Require Import Binding Substitution.
 From Quince.Logic Require Import Syntax RegularSyntax RegularCalculus.

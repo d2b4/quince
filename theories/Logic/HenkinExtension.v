@@ -31,7 +31,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets List.
+From Quince.Hierarchy Require Import List.
 From Quince.Combinatorics Require Import Maybe.
 From Quince.Logic Require Import Syntax NaturalDeduction NdNegation TarskiSound NdcTheoryLaws
   HenkinSig HenkinNd FormEnum HenkinEnum HenkinStep.

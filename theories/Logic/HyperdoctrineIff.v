@@ -24,7 +24,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types.Bool.
-From Quince.Hierarchy Require Import Operations Notations Orders Heyting.
+From Quince.Hierarchy Require Import Operations Notations Heyting.
 From Quince.Categories Require Import Category BinProduct.
 From Quince.Logic Require Import HeytingPreorder Hyperdoctrine HyperdoctrineLaws Tripos.
 

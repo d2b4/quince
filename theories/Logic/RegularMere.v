@@ -23,7 +23,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Categories Require Import Category Equalizer MonicEpi Terminal.
+From Quince.Categories Require Import Category Equalizer Terminal.
 From Quince.Logic Require Import Subobject RegularCategory RegularEpi RegularImage.
 
 (** * 1. Regularity as a proposition *)

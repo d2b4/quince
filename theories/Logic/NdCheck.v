@@ -23,7 +23,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets List DiagonalSum Lattice.
+From Quince.Hierarchy Require Import List DiagonalSum Lattice.
 From Quince.Combinatorics Require Import Maybe ListNoDup.
 From Quince.Logic Require Import Syntax NaturalDeduction FormEnum FormDec.
 

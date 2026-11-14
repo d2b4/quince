@@ -40,7 +40,7 @@
     docs/sources/licenses/UniMath.md. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Categories Require Import Category Terminal MonicEpi BinProduct Exponential
+From Quince.Categories Require Import Category Terminal Exponential
   CartesianClosed Monoidal CartesianMonoidal.
 From Quince.Logic Require Import Subobject SubobjectClassifier PowerObject ElementaryTopos
   SingletonMap.

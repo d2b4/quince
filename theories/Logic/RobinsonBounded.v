@@ -27,7 +27,7 @@
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets List ListLength.
 From Quince.TypeTheory Require Import Binding Substitution.
-From Quince.Logic Require Import Syntax NaturalDeduction ContextIncl TarskiSound Robinson
+From Quince.Logic Require Import Syntax NaturalDeduction ContextIncl Robinson
   RobinsonChurch RobinsonOpen RobinsonLeibniz.
 
 Local Open Scope nat_scope.

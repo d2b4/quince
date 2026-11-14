@@ -25,11 +25,11 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Notations Orders.
-From Quince.Categories Require Import Category MonicEpi Equalizer.
-From Quince.Logic Require Import Subobject SubobjectImage SubobjectPullback RegularCategory
-  CoherentCategory HSetCoherent HeytingCategory.
+From HoTT Require Import Basics.
+From Quince.Hierarchy Require Import Notations.
+From Quince.Categories Require Import Category Equalizer.
+From Quince.Logic Require Import Subobject SubobjectImage SubobjectPullback
+  HSetCoherent HeytingCategory.
 
 Local Open Scope hierarchy_scope.
 

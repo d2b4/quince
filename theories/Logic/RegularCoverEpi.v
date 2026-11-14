@@ -25,10 +25,10 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core Colimits.Quotient Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets FinBlocks.
-From Quince.TypeTheory Require Import Binding Substitution.
-From Quince.Categories Require Import Category Coequalizer MonicEpi.
-From Quince.Logic Require Import Syntax RegularSyntax RegularCalculus RegularDerived RegularBlock
+From Quince.Hierarchy Require Import FinBlocks.
+From Quince.TypeTheory Require Import Binding.
+From Quince.Categories Require Import Coequalizer.
+From Quince.Logic Require Import Syntax RegularSyntax RegularCalculus RegularBlock
   RegularFunctional RegularCompose RegularLaws RegularSynCat RegularTerminal RegularProduct
   RegularPullback RegularMonic RegularCover RegularEpi.
 

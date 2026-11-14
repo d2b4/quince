@@ -27,7 +27,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Types.Option Spaces.Nat.Core.
+From HoTT Require Import Basics Types.Option Spaces.Nat.Core.
 From Quince.Hierarchy Require Import List Fin.
 From Quince.Combinatorics Require Import NatPrime.
 From Quince.Logic Require Import DioLogic DioFun DioPow Diophantine DioFinite Fractran
