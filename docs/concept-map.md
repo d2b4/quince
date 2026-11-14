@@ -100,26 +100,6 @@ reading lists of sections 22–32, with proof ideas, are under
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-**S9-9.** `Algebra/OrderProduct`'s order lemmas for a finite abelian group are
-special cases of `CommuteOrder` and `MonoidOrder`, which came later and work in any
-(commutative) monoid. `OrderProduct.pow_unit_mul_l` (`zʲ = e → z^(m j) = e`) is
-`MonoidOrder.pow_unit_mul` with the arguments renamed; `elem_order_op_prime`
-(`p ∤ ord x`, `ord y = pᵏ` give `ord (x y) = ord x · pᵏ`) is
-`CommuteOrder.isorderof_op_coprime` with coprimality from the prime power; and
-`common_order` (some `c` with `ord a | ord c` and `ord b | ord c`), with its steps
-`common_order_le` and `common_order_step`, is `CommuteOrder.common_multiple_order`
-read through `isorderof_elem_order`, and copies the induction of
-`common_multiple_order_step`. What it costs: two proofs of the same induction,
-and a third order lemma about products is easy to add in either file. Builds on it:
-`CommuteOrder` imports `OrderProduct` (for `prime_pow_cancel`, `prime_split`,
-`prime_split_lt`); `CyclicUnits` and `DomainCyclic` use `exponent_element` and
-`pow_exponent_element`, whose statements stay. Fix, in one batch: move the three
-prime lemmas to `Combinatorics/` (beside `NatPrime` or `NatCoprime`), make
-`OrderProduct` import `CommuteOrder` and `MonoidOrder`, derive `common_order` from
-`common_multiple_order`, and delete `pow_unit_mul_l`, `pow_op_unit_l`,
-`elem_order_op_prime`, `common_order_le` and `common_order_step`, none used outside
-`OrderProduct`.
-
 **S9-10.** `Algebra/SecondIsomorphism` is the normal case of
 `NormaliserSecondIso`, with the same proof. `NormaliserSecondIso.second_iso_normalising`
 assumes only that `H` normalises `N` and takes any subgroup `K` with the elements of

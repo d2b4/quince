@@ -8,17 +8,17 @@
     whose positive order both divide, by strong induction on [b]: split
     [b = pᵏ u] with [p ∤ u], find [z] serving [a] and [u] (the order of
     [y^(pᵏ)]), split the order of [z] as [pʲ v]; if [k ≤ j], [z] serves,
-    else [z^(pʲ) yᵘ], of order [v pᵏ], does.
+    else [z^(pʲ) yᵘ], of order [v pᵏ], does; [prime_split] gives the
+    splitting, from Sylow's [max_prime_power].
 
     Original. The statements are Mathlib's
     [Commute.orderOf_mul_eq_mul_orderOf_of_coprime]
     (GroupTheory/OrderOfElement.lean, line 484, read at [56a00585]),
     and the common multiple is the step of
     [Monoid.exists_orderOf_eq_exponent] (GroupTheory/Exponent.lean,
-    line 441); the induction is the one of Quince's
-    [Algebra/OrderProduct], there for a finite abelian group, here for
-    a commutative monoid with orders as the relation [IsOrderOf];
-    nothing is copied.
+    line 441), for a commutative monoid with orders as the relation
+    [IsOrderOf]; Algebra/OrderProduct reads it in a finite abelian
+    group. Nothing is copied.
 
     Contents:
     1. Powers of commuting elements
@@ -32,7 +32,7 @@
 From HoTT Require Import Basics Types Spaces.Nat.Core ExcludedMiddle.
 From Quince.Combinatorics Require Import NatDivision NatCoprime.
 From Quince.Hierarchy Require Import Operations Notations Monoid Group Power.
-From Quince.Algebra Require Import ConjugateSubgroup SylowCount OrderProduct MonoidOrder.
+From Quince.Algebra Require Import Sylow ConjugateSubgroup SylowCount MonoidOrder.
 
 Local Open Scope nat_scope.
 
@@ -115,6 +115,26 @@ Section CommuteOrder.
   Qed.
 
 End CommuteOrder.
+
+(** A positive [n] is [pᵏ u] with [p ∤ u]. *)
+Lemma prime_split (p : Prime) (n : nat) (hn : 0 < n)
+  : {k : nat & {u : nat & ((n = (nat_pow p k * u)%nat) * ~ (p | u))%type}}.
+Proof.
+  destruct (max_prime_power p gt_one_isprime n hn) as [k [[u hu] np]].
+  exists k, u. split. 1: exact (hu^ @ nat_mul_comm _ _).
+  intros [w hw]. apply np. exists w. refine (nat_mul_assoc _ _ _ @ _). destruct hw. exact hu.
+Defined. (* computes: prime_split_12 reduces through it *)
+
+(** If [p | n] then the part [u] of [n = pᵏ u] prime to [p] is below [n]. *)
+Lemma prime_split_lt (p : Prime) (n k u : nat) (hn0 : 0 < n) (dp : (p | n))
+  (hn : n = nat_pow p k * u) (nu : ~ (p | u)) : u < n.
+Proof.
+  apply lt_iff_not_geq. intro g. apply nu.
+  pose proof (leq_antisym (leq_divides u n hn0 (nat_pow p k; hn^)) g) as q.
+  destruct q^. exact dp.
+Qed.
+
+Example prime_split_12 : (prime_split (2; isprime_2) 12 _).1 = 2 := idpath.
 
 Section CommonOrder.
   Context {A : Type} {op : A -> A -> A} {e : A} `{!IsCommutativeMonoid op e}.
