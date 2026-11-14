@@ -30,6 +30,11 @@ is written and when to add one.
   `Truncations.Core` imported a bare `0` or `n.+1` can read as a `trunc_index`.
   Write `1%nat`, `0%nat` or `O`, `(7%nat; isprime_7) : Prime`, `p <> 2%nat`,
   `legendre p 2%int`, `(n.+1 / b)%nat`, and `S n` in a hypothesis (2026-11-06).
+- "Could not find an instance for `Plus nat`" at `Context (f : (Fin (n + m)
+  -> R) -> ennreal)`, though `Fin (n + m)` parses in the same file's `Lemma`
+  statements and `(n + m)%nat` fails the same way: write `Fin (Core.nat_add n
+  m)` in the `Context`; the statements that use `f` may keep `n + m`
+  (2026-11-14).
 - A numeral alone on a side of `=`: it reads as `idpath` ("a term of type
   `?a = ?a`" expected to be `R`), or, with `Analysis/Complex` imported, an
   equation between numerals alone such as `assert (z : 2 * 1 = 2) by

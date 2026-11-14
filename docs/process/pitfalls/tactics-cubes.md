@@ -14,29 +14,31 @@ is written and when to add one.
   `pshpic : forall I : cart_cube, ...` is written out with its own
   universes: declare `Γ`, `A`, `B` first and read the hypotheses' types
   off the Π-type by `ltac`, as `KanPiApp`'s `pi_at` does (2026-10-29).
-- A pair in the elements of a presheaf:
-  `(u; idpath)` ascribed `: hom ((I; γ) : elements Γ) (J; fmor Γ u γ)`,
-  "Cannot infer this placeholder", and `(L; cat_id L)` of a
-  representable: use `elem_mor K u γ`. In the elements of `yoneda_obj K
-  c`, "cannot satisfy constraint `cat_hom K c c0 == cat_hom K c0 c`": take
-  `c d : opposite K`, `u : hom c d`, and `@id_left K _ _ _ _ d c u` for
-  the laws. For `(u; e)` out of a comprehension, `cbn in u, e. destruct
-  e` (2026-10-29).
-- Reading a path of natural transformations at a point: `ap (fun s =>
-  nt_component s m) P` fails, the component being a `hom` of
-  `hset_precategory`, and `ap (fun T : NatTrans _ _ => T m g) p` gives
-  "Illegal application (Non-functional construction)". Name the
+- "Cannot infer this placeholder" at a pair in the elements of a
+  presheaf, `(u; idpath)` ascribed `: hom ((I; γ) : elements Γ) (J; fmor
+  Γ u γ)`, or `(L; cat_id L)` of a representable: use `elem_mor K u γ`.
+  For `(u; e)` out of a comprehension, `cbn in u, e. destruct e`
+  (2026-10-29).
+- "cannot satisfy constraint `cat_hom K c c0 == cat_hom K c0 c`" in the
+  elements of `yoneda_obj K c`: take `c d : opposite K`, `u : hom c d`,
+  and `@id_left K _ _ _ _ d c u` for the laws (2026-10-29).
+- "Illegal application (Non-functional construction)" from `ap (fun T :
+  NatTrans _ _ => T m g) p`, or `ap (fun s => nt_component s m) P`
+  failing, when reading a path of natural transformations at a point:
+  the component is a `hom` of `hset_precategory`. Name the
   presheaves, `ap (fun T : NatTrans X Y => T m w) p`, or use `ap10 (apD10
   (ap (@nt_component _ _ _ _) P) m) z`; `components_of` is not a name here
   (2026-10-29).
 
 ## Codes and `El`
 
-- `snapply (Build_CodePsh ... (fun a b f w => ...))`, "a is already
-  used" later: it keeps the binder names; `refine (Build_CodePsh ... _
-  _)`. After `path_codepsh` with `idpath`, `apply ap` cannot see through
-  `transport ... 1`: `refine (ap (El_sigc _ _)^-1 _)` (2026-10-29).
-- `unfold` or `rewrite !eisretr` hanging, or over 4 GB, on a code `(El_pshpic
+- "a is already used" after `snapply (Build_CodePsh ... (fun a b f w =>
+  ...))`: `snapply` keeps the binder names; `refine (Build_CodePsh ... _
+  _)` (2026-10-29).
+- `apply ap` failing after `path_codepsh` with `idpath`, unable to see
+  through `transport ... 1`: `refine (ap (El_sigc _ _)^-1 _)`
+  (2026-10-29).
+- `unfold` or `rewrite !eisretr` hanging or running out of memory on a code `(El_pshpic
   _ _)^-1` of an inline Π-term: define the Π-term alone (`glue_fam_tm`),
   use `eisretr _ (glue_fam_tm f)` through `ap`, and never unfold the code
   (2026-10-29).
