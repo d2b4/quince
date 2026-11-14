@@ -52,7 +52,10 @@ Section SubgroupCompleteLattice.
 
   Example subgroups_trivial_apply (x : A) : subgroups_trivial.1 x = (x = e) := idpath.
 
-  Definition subgroups_whole : Subgroups := (fun _ => Unit; issubgroup_whole).
+  (** [Unit : Type] keeps the predicate in the universe of the other
+      subgroups; with [Unit] alone it was in [Set], and the whole group
+      could not be compared with subgroups at other universes. *)
+  Definition subgroups_whole : Subgroups := (fun _ => (Unit : Type); issubgroup_whole).
 
   Example subgroups_whole_unit (x : A) : subgroups_whole.1 x := tt.
 

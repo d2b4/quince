@@ -104,3 +104,9 @@ is written and when to add one.
   predicates (`Algebra/SubgroupCompleteLattice`'s subgroups) takes only index
   types in the predicates' universe, below `X`'s. State the top element
   directly instead (2026-11-14).
+- "Cannot enforce Set = …" where a constant of a polymorphic type is
+  expected: `Algebra/SubgroupCompleteLattice`'s `subgroups_whole`, built as
+  `(fun _ => Unit; _)`, had its predicate in `Set`, so it could not share a
+  `Series` with `subgroups_trivial`. Find the fixed universe with
+  `Set Printing Universes. About <name>.` and write `(Unit : Type)` in the
+  definition (2026-11-14).
