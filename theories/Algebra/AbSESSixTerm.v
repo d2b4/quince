@@ -20,10 +20,10 @@
     [abses_pushout_trivial_factors_inclusion] is checked on the first
     coordinate of [A' × B] alone, where Coq-HoTT embeds into the
     biproduct and checks both; precomposition is [AbHom]'s
-    [hom_precompose], not [fmap10] of [ab_hom] on [Group^op]; and
-    exactness at [Hom(E, G)], [isexact_ext_contra_sixterm_ii], assumes
-    [Univalence] where Coq-HoTT assumes [Funext], since it descends
-    through [AbSESKernel.abses_cokernel_iso], which does.
+    [hom_precompose], not [fmap10] of [ab_hom] on [Group^op].
+    Exactness at [Hom(E, G)], [isexact_ext_contra_sixterm_ii], assumes
+    [Funext], as Coq-HoTT's does, and descends through
+    [AbSESKernel.abses_cokernel_iso].
 
     Contents:
     1. Exactness at [Hom(B, G)]
@@ -80,7 +80,7 @@ Section SixTerm.
 
   (** A map [g : E -> G] vanishing on [A] factors through [B], as the
       map out of the cokernel of [A -> E]. *)
-  Definition abses_hom_descend `{Univalence} (g : hom E G)
+  Definition abses_hom_descend `{Funext} (g : hom E G)
     (k : forall a, g.1 (abses_inclusion E a) = abgroup_unit G)
     : hom B G.
   Proof.
@@ -91,7 +91,7 @@ Section SixTerm.
     exact (q o abgroup_iso_inverse iso; isgrouphom_compose (abgroup_iso_inverse iso) q).
   Defined. (* data: the factorisation, read by isexact_ext_contra_sixterm_ii *)
 
-  Lemma abses_hom_descend_beta `{Univalence} (g : hom E G)
+  Lemma abses_hom_descend_beta `{Funext} (g : hom E G)
     (k : forall a, g.1 (abses_inclusion E a) = abgroup_unit G) (e : E)
     : (abses_hom_descend g k).1 (abses_projection E e) = g.1 e.
   Proof.
@@ -99,7 +99,7 @@ Section SixTerm.
   Qed.
 
   (** [Hom(B, G) -> Hom(E, G) -> Hom(A, G)] is exact. *)
-  Theorem isexact_ext_contra_sixterm_ii `{Univalence}
+  Theorem isexact_ext_contra_sixterm_ii `{Funext}
     : IsGroupExact (eC := abgroup_unit (abhom A G)) hom_p hom_i.
   Proof.
     snapply Build_IsGroupExact.
@@ -152,7 +152,7 @@ Section SixTerm.
 
 End SixTerm.
 
-Example abses_hom_descend_apply `{Univalence} {B A G : AbGroup} (E : AbSES B A)
+Example abses_hom_descend_apply `{Funext} {B A G : AbGroup} (E : AbSES B A)
   (g : hom_carrier (opA := abgroup_op E) (opB := abgroup_op G))
   (k : forall a, g.1 (abses_inclusion E a) = abgroup_unit G) (b : B)
   : (abses_hom_descend E g k).1 b

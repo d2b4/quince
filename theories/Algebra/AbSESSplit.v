@@ -13,7 +13,8 @@
     the projection ([projection_split_to_kernel],
     [projection_split_to_kernel_beta], [projection_split_iso1]); here
     it is the inverse of [(a, b) |-> i a + s b], an equivalence by
-    [AbSES.short_five_lemma_abses], and those three are not ported.
+    [AbSES.short_five_lemma_abses]; those three are in
+    [AbSESSplitKernel].
 
     Contents:
     1. The isomorphism of a section

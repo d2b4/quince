@@ -8,9 +8,10 @@
     inclusion ([abses_cokernel_iso]); each needs only the exactness at
     [E] and the injectivity, or the surjectivity, at its own end.
     [abses_cokernel_iso] and [abses_cokernel_iso_inv_beta] assume
-    [Univalence], where Coq-HoTT assumes [Funext], since the quotient
-    here is effective under [Univalence]; and [ab_cokernel] takes an
-    abelian domain, where Coq-HoTT's takes any group.
+    [Funext], as Coq-HoTT's do: injectivity needs only that related
+    elements have equal classes, not that the quotient is effective.
+    [ab_cokernel] takes an abelian domain, where Coq-HoTT's takes any
+    group.
 
     Re-proved from Coq-HoTT Algebra.AbSES.Core ([abses_from_inclusion],
     [abses_kernel_iso], [abses_kernel_iso_inv_beta],
@@ -129,7 +130,7 @@ Defined. (* data: a short exact sequence, computed with *)
 (** In a sequence [A -> E -> B], [B] is the cokernel of [A -> E]. *)
 Section CokernelIso.
 
-  Context `{Univalence} {A E B : AbGroup} (f : A -> E) (g : E -> B)
+  Context `{Funext} {A E B : AbGroup} (f : A -> E) (g : E -> B)
     `{!IsGroupHom (abgroup_op A) (abgroup_op E) f} `{!IsGroupHom (abgroup_op E) (abgroup_op B) g}
     `{!IsSurjection g} (ex : IsGroupExact (eC := abgroup_unit B) f g).
 
@@ -175,7 +176,7 @@ Example abses_kernel_iso_apply {A E B : AbGroup} (i : A -> E) (p : E -> B)
   : (abses_kernel_iso i p ex a).1 = i a
   := idpath.
 
-Example abses_cokernel_map_class `{Univalence} {A E B : AbGroup} (f : A -> E) (g : E -> B)
+Example abses_cokernel_map_class `{Funext} {A E B : AbGroup} (f : A -> E) (g : E -> B)
   `{!IsGroupHom (abgroup_op A) (abgroup_op E) f} `{!IsGroupHom (abgroup_op E) (abgroup_op B) g}
   (ex : IsGroupExact (eC := abgroup_unit B) f g) (e : E)
   : abses_cokernel_map f g ex (ab_cokernel_map f e) = g e
