@@ -14,15 +14,12 @@
     [abext_trivial_projective], [contr_abext_projective],
     [abext_projective_trivial]). Differences: [Ext B A] is the group's
     carrier [abext], not a pointed type; the group is one [AbGroup],
-    where Coq-HoTT builds a [Group] first; the four functor and two
-    bifunctor instances on [AbGroup^op] ([is0functor_abext01] to
-    [is1bifunctor_abext]) and [is0bifunctor_ext], [is1bifunctor_ext]
-    are stated instead as the homomorphisms [ab_ext_pushout] and
-    [ab_ext_pullback] with their identity, composition and interchange
-    laws, without the action on homotopic maps ([fmap2]), for want of a
-    wild category of abelian groups, as in [AbSESPullbackFiber];
-    [Ext'], the unpointed copy, and its instances [is0bifunctor_ext'],
-    [is1bifunctor_ext'] are left out.
+    where Coq-HoTT builds a [Group] first; the homomorphisms
+    [ab_ext_pushout] and [ab_ext_pullback] are given here with their
+    identity, composition and interchange laws, and the functor and
+    bifunctor instances on [AbGroup^op] ([is0bifunctor_ext] to
+    [is1bifunctor_abext], with [Ext'] and its instances) are in
+    [AbExtBifunctor].
 
     Contents:
     1. The group of extensions

@@ -47,23 +47,6 @@ maintain status columns. Pitfalls met while proving are in
   `CRelationClasses`, which are not on the Stdlib allow-list of
   `docs/standards/imports-and-layers.md`; port it once the owner adds
   `CMorphisms` there, or rewrite it on the kernel's own classes.
-- 2026-10-22: `Algebra/AbSESPullbackFiber` leaves out Coq-HoTT
-  `AbSES.Pullback`'s four instances (`is0functor_abses'10` to
-  `is1functor_abses10`) making sequences a functor of `B` on
-  `AbGroup^op`, and `Algebra/AbSESPushoutLaws` leaves out
-  `AbSES.Pushout`'s four (`is0functor_abses'01` to
-  `is1functor_abses01`) making them a functor of `A`: Quince had no
-  wild category of abelian groups and their homomorphisms. Since
-  2026-10-22 `Algebra/AlgebraPrecategory`'s `abgroup_precategory` is
-  the precategory of abelian groups; the wild category is it through
-  `Categories/WildPreCategory`, and the instances can land on it.
-  `AbSESPullbackLaws` and `AbSESPushoutLaws` have the laws they
-  package.
-  The same holds for `AbSES.BaerSum`'s bifunctor instances
-  (`is0bifunctor_abses'` to `is1bifunctor_abses`, left out of
-  `Algebra/AbSESBaerSum` and `AbSESBaerAssoc`) and `AbSES.Ext`'s
-  (`is0bifunctor_ext` to `is1bifunctor_abext`; `Algebra/AbExt` has
-  their laws as `ab_ext_pushout_id` to `ab_ext_pushout_pullback`).
 - 2026-10-21: measure and probability universes, two traps still
   worked around (known defect S6-16, fixed 2026-10-21, left them). The
   product σ-algebra's `swap_pair` puts the source's σ-algebra a

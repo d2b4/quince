@@ -14,8 +14,8 @@
     Re-proved from Coq-HoTT Algebra.AbSES.Pushout
     ([abses_pushout_trivial_morphism] to [abses_pushout_pcompose]),
     without the four functor instances on [AbGroup^op]
-    ([is0functor_abses'01] to [is1functor_abses01]), for want of a
-    wild category of abelian groups, as in [AbSESPullbackFiber]. The
+    ([is0functor_abses'01] to [is1functor_abses01]), which are in
+    [AbSESBifunctor] and package the laws here. The
     maps of middles are [AbPushoutMaps.functor_ab_pushout] and
     [ab_pushout_rec]; the 2-cells are checked on representatives. The
     homomorphisms [A -> G] are [AbHom.ab_hom], pointed at zero.

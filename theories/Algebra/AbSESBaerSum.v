@@ -12,10 +12,9 @@
     Re-proved from Coq-HoTT Algebra.AbSES.BaerSum ([abses_baer_sum] to
     [baer_sum_distributive_pushouts]), without the bifunctor instances
     on [AbGroup^op] ([is0bifunctor_abses'], [is1bifunctor_abses']),
-    for want of a wild category of abelian groups, as in
-    [AbSESPullbackFiber]; [abses_reorder_pullback_pushout], a second
-    copy of [abses_pushout_pullback_reorder], is left out. The sum of
-    maps is the pointwise sum [AbHom.isgrouphom_pointwise_op], and
+    which are in [AbSESBifunctor]; [abses_reorder_pullback_pushout],
+    a second copy of [abses_pushout_pullback_reorder], is left out. The
+    sum of maps is the pointwise sum [AbHom.isgrouphom_pointwise_op], and
     negation is [AbHom.isgrouphom_abgroup_neg]. Where Coq-HoTT uses
     that two composites of maps are equal by definition, the instances
     proving them homomorphisms differ here, and the step is

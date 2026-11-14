@@ -8,10 +8,10 @@
     Re-proved from Coq-HoTT Algebra.AbSES.Pullback
     ([equiv_hfiber_abses] to [equiv_hfiber_abses_pullback]). Its four
     instances making [AbSES' B A] and [AbSES B A] functors of [B] on
-    the opposite of the wild category of abelian groups wait for that
-    wild category, which Quince does not define; [AbSESPullbackLaws]
-    has their laws for identities and composites, and
-    [AbSESPullbackComplex] their action on homotopic maps.
+    the opposite of the wild category of abelian groups are in
+    [AbSESBifunctor], built from [AbSESPullbackLaws]'s laws for
+    identities and composites and [AbSESPullbackComplex]'s action on
+    homotopic maps.
 
     Contents:
     1. Fibres as path data

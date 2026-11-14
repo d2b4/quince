@@ -9,12 +9,9 @@
 
     Re-proved from Coq-HoTT Algebra.AbSES.BaerSum
     ([abses_trinary_baer_sum] to [baer_sum_pullback]), without
-    [ishspace_abses], since Coq-HoTT's [IsHSpace] is stated with the
-    [SgOp] and [LeftIdentity] classes of Coq-HoTT's Classes, above the
-    kernel line ([AbExt] has the group structure on classes instead),
-    and without the bifunctor instances on [AbGroup^op]
-    ([is0bifunctor_abses], [is1bifunctor_abses]), as in
-    [AbSESBaerSum]. [ab_triagonal] and [ab_cotriagonal], from Coq-HoTT
+    [ishspace_abses] and the bifunctor instances on [AbGroup^op]
+    ([is0bifunctor_abses], [is1bifunctor_abses]), which are in
+    [SyntheticHomotopy.AbSESHSpace] on Quince's [HSpace.IsHSpace]. [ab_triagonal] and [ab_cotriagonal], from Coq-HoTT
     Algebra.AbGroups.Biproduct, are composites of [Biproduct]'s
     diagonal and codiagonal.
 
