@@ -19,11 +19,11 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Spaces.Nat.Core.
-From Quince.Hierarchy Require Import List ListLength FinSets Operations Notations.
+From HoTT Require Import Basics Spaces.Nat.Core.
+From Quince.Hierarchy Require Import List ListLength FinSets Notations.
 From Quince.Reals Require Import Axioms.
 From Quince.Combinatorics Require Import ListSum.
-From Quince.Algebra Require Import FreeModule Matrix MatrixRing.
+From Quince.Algebra Require Import FreeModule Matrix.
 From Quince.Tensor Require Import AffineLayer.
 From Quince.DeepLearning Require Import Feedforward PiecewiseLinear ReluPiecewiseLinear.
 

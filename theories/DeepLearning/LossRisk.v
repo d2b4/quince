@@ -31,14 +31,14 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types ExcludedMiddle Truncations.Core.
-From Quince.Hierarchy Require Import FinSets Operations Notations Orders.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Dist.
+From HoTT Require Import Basics ExcludedMiddle Truncations.Core.
+From Quince.Hierarchy Require Import FinSets Notations.
+From Quince.Reals Require Import Axioms Derived Ring Inequalities Abs AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import Module FreeModule.
 From Quince.Combinatorics Require Import ListSum FiniteSumRing.
 From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm.
-From Quince.Analysis Require Import Derivatives Continuity FunctionLimits ExtremeValue
+From Quince.Analysis Require Import Derivatives Continuity ExtremeValue
   Gradient GradientProduct.
 From Quince.Optimization Require Import Smooth.
 From Quince.DeepLearning Require Import Sigmoidal LogisticSeparable LogisticSmooth.

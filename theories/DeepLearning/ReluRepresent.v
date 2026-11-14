@@ -32,7 +32,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
-From Quince.Hierarchy Require Import List ListLength FinBlocks Operations Notations.
+From Quince.Hierarchy Require Import List ListLength FinBlocks Notations.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Parts.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import FreeModule Matrix.

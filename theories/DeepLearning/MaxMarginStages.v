@@ -33,10 +33,10 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import FinSets Operations Notations Projective.
+From Quince.Hierarchy Require Import FinSets Projective.
 From Quince.Reals Require Import Axioms.
 From Quince.Algebra Require Import FreeModule.
-From Quince.Combinatorics Require Import FinSubsetEnum BoundedSearch.
+From Quince.Combinatorics Require Import BoundedSearch.
 From Quince.LinearAlgebra Require Import DotProduct.
 From Quince.DeepLearning Require Import LogisticSeparable MaxMargin MaxMarginStep BlockProjection.
 

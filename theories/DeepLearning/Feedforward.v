@@ -32,11 +32,11 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets FinBlocks Operations Notations.
-From Quince.Reals Require Import Axioms Derived Ring Order MinMax Parts Dist Abs.
-From Quince.Combinatorics Require Import ListSum FiniteSum FiniteSumRing.
-From Quince.Algebra Require Import Module FreeModule Matrix MatrixRing.
+From HoTT Require Import Basics Spaces.Nat.Core.
+From Quince.Hierarchy Require Import FinSets FinBlocks Notations.
+From Quince.Reals Require Import Axioms Ring MinMax Parts Dist.
+From Quince.Combinatorics Require Import ListSum.
+From Quince.Algebra Require Import FreeModule Matrix MatrixRing.
 From Quince.LinearAlgebra Require Import BlockVector.
 From Quince.Tensor Require Import AffineLayer.
 

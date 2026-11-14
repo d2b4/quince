@@ -32,8 +32,8 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import RangeSum FinBlocks Operations Notations OrderedSquares.
+From HoTT Require Import Basics Truncations.Core ExcludedMiddle Spaces.Nat.Core.
+From Quince.Hierarchy Require Import RangeSum FinBlocks Notations OrderedSquares.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Dist
   Archimedean.
 From Quince.Numbers Require Import Linarith.

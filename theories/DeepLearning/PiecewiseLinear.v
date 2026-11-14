@@ -20,8 +20,8 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import List ListLength FinSets Operations Notations.
+From HoTT Require Import Basics.
+From Quince.Hierarchy Require Import List ListLength FinSets Notations.
 From Quince.Reals Require Import Axioms Derived Ring.
 From Quince.Combinatorics Require Import ListSum.
 

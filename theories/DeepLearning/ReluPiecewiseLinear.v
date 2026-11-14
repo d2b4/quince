@@ -24,7 +24,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types.
+From HoTT Require Import Basics.
 From Quince.Hierarchy Require Import List ListLength Operations Notations OrderedSquares.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Parts.
 From Quince.Numbers Require Import Linarith.

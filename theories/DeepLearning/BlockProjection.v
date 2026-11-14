@@ -45,15 +45,15 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import FinSets Operations Notations.
-From Quince.Reals Require Import Axioms Derived Ring Order.
+From HoTT Require Import Basics Types.
+From Quince.Hierarchy Require Import FinSets Notations.
+From Quince.Reals Require Import Axioms Ring Order.
 From Quince.Numbers Require Import Linarith.
-From Quince.Algebra Require Import Module FreeModule.
-From Quince.Combinatorics Require Import ListSum FiniteSum FinSubsetEnum.
+From Quince.Algebra Require Import FreeModule.
+From Quince.Combinatorics Require Import FinSubsetEnum.
 From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm VectorSpace
   OrthogonalProjection.
-From Quince.DeepLearning Require Import ExpSystem QuadSystem.
+From Quince.DeepLearning Require Import QuadSystem.
 
 Local Open Scope hierarchy_scope.
 

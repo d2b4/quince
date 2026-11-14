@@ -18,8 +18,8 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import List Operations Notations.
+From HoTT Require Import Basics.
+From Quince.Hierarchy Require Import List Notations.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Dist Parts.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Integral IntegralAdditive LipschitzIntegrable.

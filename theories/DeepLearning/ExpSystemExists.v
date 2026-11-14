@@ -44,15 +44,15 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import FinSets Operations Notations Orders OrderedSquares Subsets.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Dist.
+From Quince.Hierarchy Require Import FinSets Notations OrderedSquares.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import Subgroup Module Submodule FreeModule FreeModuleRec.
 From Quince.Combinatorics Require Import ListSum FiniteSum FiniteSumRing.
 From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm VectorSpace
   OrthogonalProjection.
-From Quince.Analysis Require Import Exp Gradient LineDerivative Rolle.
-From Quince.Topology Require Import Space Metric RealMetric Compact InnerNorm Hilbert
+From Quince.Analysis Require Import Gradient LineDerivative Rolle.
+From Quince.Topology Require Import Space Metric RealMetric Compact InnerNorm
   EuclideanCompact CompactMin MetricClosed.
 From Quince.DeepLearning Require Import ExpSystem ExpPotential.
 

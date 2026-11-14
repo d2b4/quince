@@ -36,13 +36,13 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core.
+From HoTT Require Import Basics.
 From Quince.Hierarchy Require Import FinSets Operations Notations.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
 From Quince.Numbers Require Import Linarith.
-From Quince.Algebra Require Import Subgroup Module Submodule FreeModule FreeModuleRec.
+From Quince.Algebra Require Import Subgroup Submodule FreeModule FreeModuleRec.
 From Quince.Combinatorics Require Import ListSum FiniteSum FiniteSumRing.
-From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm VectorSpace
+From Quince.LinearAlgebra Require Import DotProduct VectorSpace
   OrthogonalProjection.
 From Quince.Analysis Require Import Exp.
 

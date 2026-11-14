@@ -34,11 +34,11 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types.
+From HoTT Require Import Basics.
 From Quince.Hierarchy Require Import List FinSets Operations Notations Monoid.
-From Quince.Reals Require Import Axioms Ring.
+From Quince.Reals Require Import Axioms.
 From Quince.Combinatorics Require Import ListSum.
-From Quince.Algebra Require Import Module FreeModule Matrix MatrixRing.
+From Quince.Algebra Require Import Module FreeModule Matrix.
 From Quince.LinearAlgebra Require Import DotProduct.
 From Quince.Analysis Require Import Gradient GradientProduct.
 From Quince.Tensor Require Import Backprop TensorArray ArrayGradient VectorBackprop

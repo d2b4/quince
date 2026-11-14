@@ -22,15 +22,15 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import FinSets Operations Notations Orders
+From HoTT Require Import Basics Truncations.Core ExcludedMiddle.
+From Quince.Hierarchy Require Import FinSets Notations
   OrderedSquares Projective.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import Module FreeModule Convex.
 From Quince.Combinatorics Require Import ListSum FiniteSumRing.
 From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm InnerProduct.
-From Quince.Topology Require Import Space Metric Compact InnerNorm Hilbert NearestPoint
+From Quince.Topology Require Import Compact InnerNorm Hilbert NearestPoint
   NearestExists LinearFunctional MetricClosed.
 From Quince.DeepLearning Require Import LogisticSeparable.
 

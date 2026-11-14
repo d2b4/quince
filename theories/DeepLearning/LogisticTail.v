@@ -33,12 +33,12 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle Truncations.Core Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets Operations Notations Orders Projective.
+From Quince.Hierarchy Require Import FinSets Notations Projective.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Archimedean.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import Module FreeModule FreeModuleRec.
-From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm InnerProduct.
-From Quince.Analysis Require Import Derivatives Sqrt Exp Ln.
+From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm.
+From Quince.Analysis Require Import Sqrt Exp Ln.
 From Quince.Topology Require Import InnerNorm.
 From Quince.Optimization Require Import Smooth GradientDescent.
 From Quince.DeepLearning Require Import Sigmoidal LogisticSeparable LogisticSmooth LossRisk

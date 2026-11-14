@@ -36,15 +36,15 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Spaces.Nat.Core Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import FinSets Operations Notations Projective.
-From Quince.Reals Require Import Axioms Ring Order Inequalities.
+From HoTT Require Import Basics Types Spaces.Nat.Core ExcludedMiddle.
+From Quince.Hierarchy Require Import FinSets Notations Projective.
+From Quince.Reals Require Import Axioms Ring Order.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp.
 From Quince.Algebra Require Import FreeModule FreeModuleRec.
 From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm VectorSpace
   OrthogonalProjection.
-From Quince.DeepLearning Require Import LogisticSeparable MaxMargin MaxMarginStep MaxMarginStages
+From Quince.DeepLearning Require Import LogisticSeparable MaxMarginStages
   BlockProjection QuadSystem StageTildes StageBlocks.
 
 Local Open Scope hierarchy_scope.

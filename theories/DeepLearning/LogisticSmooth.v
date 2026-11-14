@@ -27,15 +27,15 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types ExcludedMiddle.
-From Quince.Hierarchy Require Import FinSets Operations Notations Orders.
+From HoTT Require Import Basics ExcludedMiddle.
+From Quince.Hierarchy Require Import FinSets Notations.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
 From Quince.Numbers Require Import Linarith.
-From Quince.Algebra Require Import Module FreeModule.
+From Quince.Algebra Require Import FreeModule.
 From Quince.Combinatorics Require Import ListSum FiniteSum FiniteSumRing.
 From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm.
 From Quince.Analysis Require Import Exp Derivatives ChainRule ExpDerivative Reciprocal
-  DerivativeBound Gradient.
+  DerivativeBound.
 From Quince.Optimization Require Import Smooth.
 From Quince.DeepLearning Require Import Sigmoidal LogisticSeparable.
 

@@ -33,20 +33,20 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets Operations Notations CompleteField HPropLattice
+From HoTT Require Import Basics Truncations.Core ExcludedMiddle Spaces.Nat.Core.
+From Quince.Hierarchy Require Import FinSets Notations
   Subsets.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Pow Completeness.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Pow.
 From Quince.Numbers Require Import Linarith.
-From Quince.Algebra Require Import Module FreeModule.
+From Quince.Algebra Require Import FreeModule.
 From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm.
 From Quince.Topology Require Import InnerNorm.
 From Quince.Analysis Require Import Exp Ln Sqrt Young ConvexFunction.
-From Quince.Combinatorics Require Import FiniteSum FiniteSumRing ListSum.
-From Quince.Probability Require Import FiniteSpace Expectation.
-From Quince.Learning Require Import SignAverage RademacherSet RademacherSetOps RademacherLinear
+From Quince.Combinatorics Require Import FiniteSumRing ListSum.
+From Quince.Probability Require Import Expectation.
+From Quince.Learning Require Import SignAverage RademacherSet RademacherLinear
   SignBoundedDiff.
-From Quince.DeepLearning Require Import Feedforward FrobeniusLayer FrobeniusPeel.
+From Quince.DeepLearning Require Import FrobeniusLayer FrobeniusPeel.
 
 Local Open Scope hierarchy_scope.
 

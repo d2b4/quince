@@ -100,27 +100,6 @@ reading lists of sections 22–32, with proof ideas, are under
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-**S21-8.** Section 21 has imports its files compile without, against
-[imports-and-layers.md](standards/imports-and-layers.md): 64 imports in the 18 of its
-64 files tested. The first 13 files below compile with their listed imports dropped
-together; the last five were tested one import at a time: `LogisticSeparable`, its most loaded file (`Types`,
-`Operations`), `MaxMarginStages` (`Operations`, `Notations`, `FinSubsetEnum`),
-`Feedforward` (`Types`, `Operations`, `Derived`, `Order`, `Abs`, `FiniteSum`,
-`FiniteSumRing`, `Module`), `MaxMargin` (`Types`, `Operations`, `Orders`, `Space`,
-`Metric`), `LossRisk` (`Types`, `Operations`, `Orders`, `Order`, `Dist`,
-`FunctionLimits`), `PiecewiseLinear` and `Sigmoidal` (`Types`, `Operations`), `ExpSystem` (`Types`, `Truncations.Core`, `Module`, `EuclideanNorm`),
-`MaxMarginStep` (`Orders`, `Module`, `MaxMarginKKT`, `ExpSystem`, `QuadSystem`),
-`StageTildes` (`Types`, `Truncations.Core`, `Operations`, `MaxMargin`), `StageChecks`
-(`Truncations.Core`, `Operations`, `Inequalities`, `MaxMargin`, `MaxMarginStep`),
-`ReluPiecewiseLinear` (`Types`), `BlockProjection` (`Truncations.Core`, `Operations`,
-`Derived`, `Module`, `ListSum`, `FiniteSum`, `ExpSystem`); and, one at a time,
-`CellIntegral` (`Types`, `ListLength`, `Operations`), `DepthSeparation`
-(`Operations`), `DepthSeparationL1`, `ExpPotential` (`Types`, `Operations`), `ExpSpan`
-(`Operations`, `Subsets`). What it costs: a change to a dropped module rebuilds files
-that do not use it, and files further up may rely on these imports. Fix, in one batch:
-remove them, add an import to any file further up that then needs it, and test the
-other 46 files of the section the same way.
-
 **S21-9.** `DeepLearning/ResidualBound` has 455 lines, against the guideline of
 250 in [file-layout.md](standards/file-layout.md), and splits by subject: its section
 1 (`dot_sq_step` to `residual_sq_le_from`, about 165 lines) bounds any sequence of

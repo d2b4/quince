@@ -24,8 +24,8 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Spaces.Nat.Core.
-From Quince.Hierarchy Require Import List ListLength Operations Notations.
+From HoTT Require Import Basics Spaces.Nat.Core.
+From Quince.Hierarchy Require Import List Notations.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Pow Archimedean.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import DarbouxSums Integral IntegralAdditive.
