@@ -16,56 +16,56 @@ Avigad, Hölzl and Serafin, arXiv 1405.7012v3 (batch 22):
 
 Coq-HoTT at `fd312335`, `Misc/CompactTypes.v` (batch 127):
 
-- section `Uniform_Search`, `has_uniformly_searchable_seq_issearchable`: if `A` is searchable, `nat -> A` is uniformly searchable over uniformly continuous predicates; section 4, Compact and searchable types.
+- section `Uniform_Search`, `has_uniformly_searchable_seq_issearchable`: if `A` is searchable, `nat -> A` is uniformly searchable over uniformly continuous predicates; section 4, Compact and searchable types. Sort: present, `Topology/UniformSearch`'s `isuniformlysearchable_seq`.
 
 agda-unimath at `75518656`, `set-theory/cantor-space`, `set-theory/baire-space`, `foundation/perfect-images` (batch 127):
 
-- `tight-apartness-relation-cantor-space`, `has-double-negation-stable-equality-cantor-space`: Cantor space has a tight apartness, so double-negation-stable equality; section 4, Cardinality (b).
-- `has-double-negation-stable-equality-baire-space`: the same for Baire space; section 4, Cardinality (b).
-- `is-decidable-is-perfect-image-WLPO`: under WLPO, being a perfect image of decidable embeddings is decidable; section 4, Cardinality (c).
-- `double-negation-elim-is-perfect-image`: being a perfect image is double-negation stable; section 4, Cardinality (c).
+- `tight-apartness-relation-cantor-space`, `has-double-negation-stable-equality-cantor-space`: Cantor space has a tight apartness, so double-negation-stable equality; section 4, Cardinality (b). Sort: row (Cardinality (b3)) added.
+- `has-double-negation-stable-equality-baire-space`: the same for Baire space; section 4, Cardinality (b). Sort: in row (Cardinality (b3)).
+- `is-decidable-is-perfect-image-WLPO`: under WLPO, being a perfect image of decidable embeddings is decidable; section 4, Cardinality (c). Sort: present, `Combinatorics/SchroederBernsteinWLPO`'s `decidable_perfect_image_wlpo`.
+- `double-negation-elim-is-perfect-image`: being a perfect image is double-negation stable; section 4, Cardinality (c). Sort: row (Cardinality (c3)) added.
 
 Mathlib at `56a0058`, `Combinatorics/SimpleGraph/` (batch 127):
 
-- `Trails.lean`, `IsEulerian.mem_support_iff` (line 111): a nonempty Eulerian walk passes through exactly the non-isolated vertices; section 4, Graph theory I (b).
-- `DegreeSum.lean`, `even_card_odd_degree_vertices` (line 125): a finite graph has an even number of odd-degree vertices; section 4, Graph theory I (a).
-- `Acyclic.lean`, `isAcyclic_iff_path_unique` (line 202): acyclic iff any two paths with the same ends are equal; section 4, Graph theory I (a).
-- `Acyclic.lean`, `isTree_iff_minimal_connected` (line 349): a tree is a minimal connected graph; section 4, Graph theory I (a).
-- `Acyclic.lean`, `IsTree.exists_vert_degree_one_of_nontrivial` (line 501): a finite tree on two or more vertices has a leaf; section 4, Graph theory I (a).
-- `Acyclic.lean`, `IsAcyclic.colorable_two` (line 629): a forest is 2-colourable; section 4, Graph theory I (a).
+- `Trails.lean`, `IsEulerian.mem_support_iff` (line 111): a nonempty Eulerian walk passes through exactly the non-isolated vertices; section 4, Graph theory I (b). Sort: row (Graph theory I (b2)) added.
+- `DegreeSum.lean`, `even_card_odd_degree_vertices` (line 125): a finite graph has an even number of odd-degree vertices; section 4, Graph theory I (a). Sort: row (Graph theory I (a2)) added.
+- `Acyclic.lean`, `isAcyclic_iff_path_unique` (line 202): acyclic iff any two paths with the same ends are equal; section 4, Graph theory I (a). Sort: row (Graph theory I (a3)) added.
+- `Acyclic.lean`, `isTree_iff_minimal_connected` (line 349): a tree is a minimal connected graph; section 4, Graph theory I (a). Sort: in row (Graph theory I (a3)).
+- `Acyclic.lean`, `IsTree.exists_vert_degree_one_of_nontrivial` (line 501): a finite tree on two or more vertices has a leaf; section 4, Graph theory I (a). Sort: in row (Graph theory I (a3)).
+- `Acyclic.lean`, `IsAcyclic.colorable_two` (line 629): a forest is 2-colourable; section 4, Graph theory I (a). Sort: in row (Graph theory I (a3)).
 
 UniMath at `5ed6c6b7`, `Combinatorics/StandardFiniteSets.v` (batch 127):
 
-- `weqfromfunstntostn` (line 1536): `(Fin n -> Fin m) ≃ Fin (m ^ n)`; section 4, Finite types, cardinality, counting.
-- `weqfromweqstntostn` (line 1622): `(Fin n ≃ Fin n) ≃ Fin (n!)`; section 4, Finite types, cardinality, counting.
-- `weqfromdecsubsetofstn` (line 1463): a decidable subset of `Fin n` is equivalent to some `Fin x`; section 4, Finite types, cardinality, counting.
-- `weqstnprod` (line 1584): a product over `Fin n` of types equivalent to `Fin (f i)` is equivalent to `Fin (stnprod f)`; section 4, Finite types, cardinality, counting.
+- `weqfromfunstntostn` (line 1536): `(Fin n -> Fin m) ≃ Fin (m ^ n)`; section 4, Finite types, cardinality, counting. Sort: present, `Combinatorics/FiniteClosure`'s `fcard_arrow`, as a count.
+- `weqfromweqstntostn` (line 1622): `(Fin n ≃ Fin n) ≃ Fin (n!)`; section 4, Finite types, cardinality, counting. Sort: present, `Combinatorics/FiniteClosure`'s `fcard_aut`, as a count.
+- `weqfromdecsubsetofstn` (line 1463): a decidable subset of `Fin n` is equivalent to some `Fin x`; section 4, Finite types, cardinality, counting. Sort: present, `Combinatorics/FiniteSigma`'s `finite_sigma` with `Combinatorics/FiniteType`'s `finite_decidable_hprop`.
+- `weqstnprod` (line 1584): a product over `Fin n` of types equivalent to `Fin (f i)` is equivalent to `Fin (stnprod f)`; section 4, Finite types, cardinality, counting. Sort: present, `Combinatorics/FiniteSigma`'s `fcard_forall`, as a count.
 
 Mathlib at `56a0058`, `Data/Fintype/Card.lean` (batch 127):
 
-- `Finite.injective_iff_surjective_of_equiv` (line 348): given `α ≃ β` finite, `f : α → β` is injective iff surjective; section 4, Finite types (b).
+- `Finite.injective_iff_surjective_of_equiv` (line 348): given `α ≃ β` finite, `f : α → β` is injective iff surjective; section 4, Finite types (b). Sort: present, `Combinatorics/FiniteSelfMap`'s `_equiv` forms.
 
 Rocq Stdlib 9.1.0, `Sorting/Permutation.v` (batch 127):
 
-- `NoDup_Permutation` (line 484): two lists without repetition with the same members are permutations of each other; section 4, Lists.
+- `NoDup_Permutation` (line 484): two lists without repetition with the same members are permutations of each other; section 4, Lists. Sort: row (Lists (c)) added.
 
 Mathlib at `56a0058`, `Data/Nat/Choose/Sum.lean` (batch 127):
 
-- `sub_pow` (line 81): the binomial theorem for `(x - y)^n` in a commutative ring; section 4, Finite types, cardinality, counting.
-- `Int.alternating_sum_range_choose` (line 185): `Σ_{m ≤ n} (-1)^m C(n, m)` is `1` at `n = 0` and `0` otherwise; same node.
-- `sum_range_choose_halfway` (line 98): `Σ_{i ≤ m} C(2m+1, i) = 4^m`; same node.
-- `choose_middle_le_pow` (line 116): `C(2n+1, n) ≤ 4^n`; same node.
-- `sum_Icc_choose` (line 122), the hockey stick: `Σ_{k ≤ m ≤ n} C(m, k) = C(n+1, k+1)`; same node.
-- `sum_range_mul_choose` (line 146): `Σ_{i ≤ n} i C(n, i) = n 2^(n-1)`; same node.
+- `sub_pow` (line 81): the binomial theorem for `(x - y)^n` in a commutative ring; section 4, Finite types, cardinality, counting. Sort: row (Finite types, cardinality, counting (c)) added.
+- `Int.alternating_sum_range_choose` (line 185): `Σ_{m ≤ n} (-1)^m C(n, m)` is `1` at `n = 0` and `0` otherwise; same node. Sort: in row (Finite types, cardinality, counting (c)).
+- `sum_range_choose_halfway` (line 98): `Σ_{i ≤ m} C(2m+1, i) = 4^m`; same node. Sort: row (Finite types, cardinality, counting (c2)) added.
+- `choose_middle_le_pow` (line 116): `C(2n+1, n) ≤ 4^n`; same node. Sort: in row (Finite types, cardinality, counting (c2)).
+- `sum_Icc_choose` (line 122), the hockey stick: `Σ_{k ≤ m ≤ n} C(m, k) = C(n+1, k+1)`; same node. Sort: in row (Finite types, cardinality, counting (c2)).
+- `sum_range_mul_choose` (line 146): `Σ_{i ≤ n} i C(n, i) = n 2^(n-1)`; same node. Sort: in row (Finite types, cardinality, counting (c)).
 
 Coq-HoTT at `fd312335`, `Spaces.Finite.Finite`, read for section 9 (batch 142):
 
-- Coq-HoTT `Spaces.Finite.Finite`, line 208, `finite_choice`: every finite type has choice for families of mere inhabitants; section 4, Finite types, cardinality, counting.
+- Coq-HoTT `Spaces.Finite.Finite`, line 208, `finite_choice`: every finite type has choice for families of mere inhabitants; section 4, Finite types, cardinality, counting. Sort: present, `Combinatorics/FiniteDecidable`'s `finite_choice`.
 
 agda-unimath at `75518656`, `foundation/cantors-theorem` and `set-theory/countable-sets`, read for `CantorStable` and `CountableEmbed` (batch 191):
 
-- `theorem-decidable-Cantor` (cantors-theorem, line 98 on): no map from `X` onto its decidable subtypes, nor a double-negation dense one; section 4, Cardinality (a2).
-- countable-sets, line 305 on: a set that a countable set surjects onto is countable; section 4, Cardinality (b2).
+- `theorem-decidable-Cantor` (cantors-theorem, line 98 on): no map from `X` onto its decidable subtypes, nor a double-negation dense one; section 4, Cardinality (a2). Sort: present, `Combinatorics/Cantor`'s `cantor_bool_not_dense`, decidable subtypes being maps to `Bool`.
+- countable-sets, line 305 on: a set that a countable set surjects onto is countable; section 4, Cardinality (b2). Sort: present, `Combinatorics/Countable`'s `countable_image`.
 
 ## Files
 

@@ -377,11 +377,14 @@ with the same `Sort:` marks. Rows added are marked "(candidates' sort,
 | Batch | Sections | Row added | In an existing row | Present | Dropped | Proposed |
 | --- | --- | --- | --- | --- | --- | --- |
 | 212 (2026-11-13) | 1-3, 40 candidates | 14 | 9 | 9 | 8 | 0 |
+| 215 (2026-11-13) | 4, 26 candidates | 8 | 8 | 10 | 0 | 0 |
 
 Batch 212's 14 candidates went into 14 absent map rows. Three dropped
 candidates are out of scope: the HoTT Book's Cauchy reals are a higher
-inductive-inductive type, which Rocq cannot define. 413 candidates
-remain, from section 4 on.
+inductive-inductive type, which Rocq cannot define. Batch 215's 8
+went into 8 absent map rows. Three of its present candidates, UniMath
+equivalences with `Fin`, are present as counts (`fcard`), as their
+marks say. 387 candidates remain, from section 5 on.
 
 ## Outside re-check (2026-11-11)
 
