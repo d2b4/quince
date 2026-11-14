@@ -12,8 +12,9 @@
     inclusion [H -> K] induces an equivalence of groups
     [H / (H ∩ N) ≃ K / N] ([second_iso_normalising]); for [K = H ⊔ N]
     this is [H / (H ∩ N) ≃ (H ⊔ N) / N] ([second_iso_join]).
-    [Algebra.SecondIsomorphism] is the case of [N] normal in the group,
-    there with [K = HN].
+    [Algebra.SecondIsomorphism] is the case of [N] normal in the group
+    ([normal_normaliser]), there with [K = HN], and takes [products]
+    from here.
 
     Original. The statements are Mathlib's
     [Subgroup.coe_mul_of_left_le_normalizer_right]
@@ -37,10 +38,25 @@
 
 From HoTT Require Import Basics Types Truncations.Core Universes.HSet Colimits.Quotient.
 From Quince.Hierarchy Require Import Notations Monoid.
-From Quince.Algebra Require Import GroupHom Subgroup SubgroupGenerated NormalSubgroup QuotientGroup
-  SecondIsomorphism Normaliser SubgroupCompleteLattice.
+From Quince.Algebra Require Import GroupHom Subgroup SubgroupGenerated NormalSubgroup NormalClosure
+  QuotientGroup Normaliser SubgroupCompleteLattice.
 
 Local Open Scope hierarchy_scope.
+
+(** The products [h n] with [h ∈ H] and [n ∈ N]. *)
+Definition products {A : Type} {op : A -> A -> A} (H N : A -> Type) (x : A) : Type
+  := merely {h : A & {n : A & (H h * N n * (x = op h n))%type}}.
+
+(** Every element normalises a normal subgroup, so a normal [N] is the
+    case of [hHN] that [Algebra.SecondIsomorphism] takes. *)
+Lemma normal_normaliser {A : Type} {op : A -> A -> A} {e : A} {inv : A -> A}
+  `{!IsGroup op e inv} (N : A -> Type) `{!IsNormalSubgroup op e inv N} (g : A)
+  : normaliser (op := op) (inv := inv) N g.
+Proof.
+  intro x. split; intro p.
+  - refine (transport N _ (normal_conj N (inv g) _ p)). unfold conj_by. group_paths op e inv.
+  - exact (normal_conj N g x p).
+Qed.
 
 Section Products.
 

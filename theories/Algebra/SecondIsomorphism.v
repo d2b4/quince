@@ -19,6 +19,13 @@
     meeting [P], in groups the image of [H] in [G / N]; here it is the
     quotient [HN / N] of the subgroup of products.
 
+    Every declaration here is the case of [N] normal of
+    [Algebra.NormaliserSecondIso], where [H] need only normalise [N];
+    [products] is defined there, and the subgroup, the restriction and
+    the theorem are its [issubgroup_products_normalising],
+    [isnormal_restrict_normalising_l] and [second_iso_normalising] at
+    [hHN := normal_normaliser N].
+
     Contents:
     1. Restricting a normal subgroup
     2. The subgroup of products
@@ -31,7 +38,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core Universes.HSet Colimits.Quotient.
 From Quince.Hierarchy Require Import Operations Notations Monoid AlgebraStructures.
-From Quince.Algebra Require Import GroupHom Subgroup NormalSubgroup QuotientGroup.
+From Quince.Algebra Require Import GroupHom Subgroup NormalSubgroup QuotientGroup NormaliserSecondIso.
 
 Section Second.
 
@@ -42,36 +49,21 @@ Section Second.
   Global Instance isnormal_restrict (P : A -> Type) `{!IsSubgroup op e inv P}
     (N : A -> Type) `{!IsNormalSubgroup op e inv N}
     : IsNormalSubgroup (subgroup_mul P) (subgroup_one P) (subgroup_neg P)
-        (fun u : subgroup_carrier P => N u.1).
-  Proof.
-    constructor.
-    - exact (issubgroup_preimage pr1 N).
-    - intros g n p. exact (normal_conj N g.1 n.1 p).
-  Defined. (* data: an instance whose fields are computed with *)
+        (fun u : subgroup_carrier P => N u.1)
+    := isnormal_restrict_normalising_l P N (fun g _ => normal_normaliser N g).
 
   (** * 2. The subgroup of products *)
 
   Context (H : A -> Type) `{!IsSubgroup op e inv H} (N : A -> Type) `{!IsNormalSubgroup op e inv N}.
 
-  Definition products (x : A) : Type := merely {h : A & {n : A & H h * N n * (x = op h n)}}.
+  Local Notation products := (NormaliserSecondIso.products (op := op) H N).
+  Local Notation hN := (fun h (_ : H h) => normal_normaliser (op := op) (e := e) (inv := inv) N h).
+  Local Notation hK := (fun x : A => (fun p : products x => p, fun p : products x => p)).
 
-  Global Instance issubgroup_products : IsSubgroup op e inv products.
-  Proof.
-    srefine (Build_IsSubgroup A op e inv products _ _ _ _).
-    - exact (tr (e; (e; (subgroup_unit H, subgroup_unit N, (monoid_unit_l e)^)))).
-    - intros x y px py. unfold products in *. strip_truncations.
-      destruct px as [h [n [[ph pn] px]]], py as [h' [n' [[ph' pn'] py]]].
-      refine (tr (op h h'; (op (op (inv h') (op n (inv (inv h')))) n'; _))).
-      refine (subgroup_op H _ _ ph ph', subgroup_op N _ _ (normal_conj N _ n pn) pn', _).
-      rewrite px, py. group_paths op e inv.
-    - intros x px. unfold products in *. strip_truncations. destruct px as [h [n [[ph pn] px]]].
-      refine (tr (inv h; (op h (op (inv n) (inv h)); _))).
-      refine (subgroup_inv H _ ph, normal_conj N h _ (subgroup_inv N _ pn), _).
-      rewrite px. group_paths op e inv.
-  Qed.
+  Global Instance issubgroup_products : IsSubgroup op e inv products
+    := issubgroup_products_normalising H N hN.
 
-  Definition products_in (h : A) (ph : H h) : products h
-    := tr (h; (e; (ph, subgroup_unit N, (monoid_unit_r h)^))).
+  Definition products_in (h : A) (ph : H h) : products h := products_in_l H N h ph.
 
   Example products_unit : products e := products_in e (subgroup_unit H).
 
@@ -93,32 +85,19 @@ Section Second.
   Example second_incl_pr1 (u : SH) : (second_incl u).1 = u.1 := idpath.
 
   Global Instance isgrouphom_second_incl : IsGroupHom mulH mulHN second_incl
-    := Build_IsGroupHom _ _ _ _ second_incl
-         (fun u v => path_sigma_hprop (second_incl (mulH u v))
-                      (mulHN (second_incl u) (second_incl v)) idpath).
+    := isgrouphom_normalising_incl H N products hK.
 
   Global Instance isgrouphom_second_proj : IsGroupHom mulH (qmul NHN) (fun u => clsHN (second_incl u))
     := isgrouphom_compose _ _.
 
-  Definition second_iso_map : QH -> QHN
-    := quotient_rec NH (fun u => clsHN (second_incl u))
-         (fun u p => qclass_normal NHN (second_incl u) p).
+  Definition second_iso_map : QH -> QHN := second_iso_normalising_map H N hN products hK.
 
   Example second_iso_map_class (u : SH) : second_iso_map (clsH u) = clsHN (second_incl u) := idpath.
 
   Context `{Univalence}.
 
   Theorem second_isomorphism : IsEquiv second_iso_map.
-  Proof.
-    apply isequiv_surj_emb.
-    - apply BuildIsSurjection. srapply Quotient_ind_hprop. intros [x px].
-      pose proof px as q. unfold products in q. strip_truncations.
-      destruct q as [h [n [[ph pn] p]]].
-      refine (tr (clsH (h; ph); qglue _)). change (N (op (inv h) x)).
-      rewrite p. refine (transport N _ pn). group_paths op e inv.
-    - apply isembedding_isinj_hset. hnf. srapply Quotient_ind2_hprop.
-      intros u v p. apply qglue. exact (qclass_path_coset NHN _ _ p).
-  Qed.
+  Proof. exact (second_iso_normalising H N hN products hK). Qed.
 
   Definition second_isomorphism_equiv : QH <~> QHN
     := Build_Equiv _ _ second_iso_map second_isomorphism.

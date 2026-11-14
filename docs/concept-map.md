@@ -100,23 +100,6 @@ reading lists of sections 22–32, with proof ideas, are under
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-**S9-10.** `Algebra/SecondIsomorphism` is the normal case of
-`NormaliserSecondIso`, with the same proof. `NormaliserSecondIso.second_iso_normalising`
-assumes only that `H` normalises `N` and takes any subgroup `K` with the elements of
-`products H N`; `SecondIsomorphism.second_isomorphism` is the case `K := products H N`
-with `N` normal, and its proof is line for line the other's. The two `Global Instance`s
-`issubgroup_products_normalising` and `SecondIsomorphism.issubgroup_products` are
-for the same predicate, and `FactorSecondIso.second_factor_isequiv` repeats the
-surjective-and-embedding proof a third time over subgroups as maps to `Bool`. What it
-costs: three proofs to keep in step, and two instances for one predicate, which
-instance search may pick either way. Builds on it: `FactorSecondIso`,
-`CommutatorSubgroup`, `FactorAnyGroup` and `UASecondIso` import
-`SecondIsomorphism`; `NormaliserSecondIso` imports it for `products`. Fix, in one
-batch: move `products`, `products_in` and the instance into `NormaliserSecondIso`
-(or `Normaliser`), make `SecondIsomorphism` import it and state `issubgroup_products`,
-`isnormal_restrict` and `second_isomorphism` as instances of the normaliser form,
-and, if it fits, derive `second_factor_isequiv` from it too.
-
 **S9-11.** `Algebra/CyclicUnits.units_cyclic` (the units of a finite decidable
 field form a cyclic group) is a special case of `DomainCyclic.domain_units_cyclic`
 (the units of an integral domain, when finite), which `Field.isintegraldomain_isdecfield`
@@ -144,7 +127,10 @@ permutation of lists up to any relation `R` with a lemma mapping it along
 `R → R'`, make `PermIso`, `PermFactor` and `PermFactorAny` instances, and define
 one factor-isomorphism relation over a normality relation and a factor map, with
 its reflexivity, symmetry and transitivity, of which `FactorIso` and
-`FactorIsoAny` are instances.
+`FactorIsoAny` are instances. `FactorSecondIso.second_factor_isequiv` repeats
+the proof of `NormaliserSecondIso.second_iso_normalising` over subgroups as maps
+to `Bool`, as `FactorAnyGroup.factor_second_iso` no longer does; once the factor
+relations are one, derive it as that one is derived.
 
 **S9-13.** `Algebra/SimpleModule`'s `qm_class_merely_surj` (`merely {m & cls m = q}`)
 and `qm_class_path` (`cls m = cls m' → N (-m + m')`) restate
