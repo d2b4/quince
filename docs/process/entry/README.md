@@ -7,7 +7,7 @@ they were written; an entry document points at them and repeats none.
 
 | Kind | Selected by ([selecting-sources.md](../selecting-sources.md)) | Entry document |
 | --- | --- | --- |
-| Citation sweep, and the candidates' sort after it | item 0 | [citation-sweep.md](citation-sweep.md) |
+| The candidates' sort, on demand | item 0 | [citation-sweep.md](citation-sweep.md) |
 | Review, and the audit that rides with any batch | item 1, and the audit's own count | [review.md](review.md) |
 | Defect fix | item 2 | [defect-fix.md](defect-fix.md) |
 | Porting: a foundation gap or a map node | items 3 and 4 | [porting.md](porting.md) |

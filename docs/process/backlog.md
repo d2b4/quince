@@ -315,15 +315,6 @@ maintain status columns. Pitfalls met while proving are in
   renders with `uv run --no-project --with pymupdf python`, from a
   directory outside the repository, saving a PNG through
   `pymupdf.open(path)[n - 1].get_pixmap(dpi=90).save(...)`.
-- 2026-11-07: owner request, relayed by another session: the citation
-  sweep, now item 0 of `docs/process/selecting-sources.md`, with its
-  record in `docs/sources/citation-sweep.md` and its section files under
-  `docs/sources/citation-sweep/`. Steps (1) and (2) landed on
-  2026-11-07, with (1)'s nonlinear example `Differential/DependenceSine`.
-  Step (3)'s high-risk files and step (4)'s report landed by
-  2026-11-11 (batches 1-102). Still to do, after the restructuring: the
-  batch that sorts the candidates, and the rest of step (3) by map
-  section.
 - 2026-11-07: `Tensor/WedgeAssoc`'s header, ledger note 144, map row
   (a2) of section 24 and the hint attribute the absorption argument for
   associativity to Spivak, *Calculus on Manifolds*, chapter 4, which no

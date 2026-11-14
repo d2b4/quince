@@ -369,9 +369,11 @@ The last two need Whitehead products, which the library lacks.
 
 ## The second candidates' sort (from 2026-11-13)
 
-The 453 candidates recorded after batch 106 are sorted section by
+The 453 candidates recorded after batch 106 were sorted section by
 section, in map order, one sweep batch between every two other batches,
-with the same `Sort:` marks. Rows added are marked "(candidates' sort,
+with the same `Sort:` marks, until batch 221. Since the owner's decision
+of 2026-11-13 the rest are sorted on demand: item 0 of
+[selecting-sources.md](../process/selecting-sources.md) says when. Rows added are marked "(candidates' sort,
 2026-11-13)" or the date of their batch.
 
 | Batch | Sections | Row added | In an existing row | Present | Dropped | Proposed |
@@ -441,10 +443,11 @@ first row or candidate there.
 
 Candidates are results near a cited one, in a section a sweep batch read,
 that the batch did not check against the library
-(`docs/process/selecting-sources.md`, item 0, part (ii)). One line each:
-locator, statement, the map node it would extend, under its source's
-heading. Unsorted; a later batch searches the library for each and
-proposes map rows.
+(item 0, part (ii), of `docs/process/selecting-sources.md` until
+2026-11-13). One line each: locator, statement, the map node it would
+extend, under its source's heading. A sorted candidate ends with a
+`Sort:` mark; the rest are sorted on demand, as item 0 of
+`selecting-sources.md` now says.
 
 | Section | Files | Candidates | File |
 | --- | --- | --- | --- |
