@@ -44,7 +44,6 @@ From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Series AbsoluteSeries Radius Complex ComplexModulus
   ComplexSeries ComplexPowerSeries ComplexExp.
 From Quince.Algebra Require Import CRingTactic.
-From Quince.Complex Require Import CPolySum.
 From Stdlib Require Import Field.
 Local Open Scope hierarchy_scope.
 

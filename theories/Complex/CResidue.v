@@ -19,7 +19,6 @@ From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import List Notations DecField Power.
 From Quince.Reals Require Import Axioms Derived Inequalities MinMax.
 From Quince.Numbers Require Import Linarith.
-From Quince.Combinatorics Require Import ListNoDup.
 From Quince.Algebra Require Import CRingTactic.
 From Quince.Analysis Require Import Sequences Pi Complex ComplexModulus.
 From Quince.Complex Require Import CDerivative CIntegral CPathIntegral CCircle CWinding

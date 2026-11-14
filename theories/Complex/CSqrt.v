@@ -17,7 +17,6 @@ From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import List Notations Monoid Ring Field.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
 From Quince.Numbers Require Import Linarith.
-From Quince.Algebra Require Import CRingTactic.
 From Quince.Analysis Require Import Sqrt Complex ComplexModulus.
 Local Open Scope hierarchy_scope.
 

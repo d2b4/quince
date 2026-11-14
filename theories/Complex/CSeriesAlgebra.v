@@ -24,7 +24,6 @@ From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import CRingTactic.
 From Quince.Analysis Require Import Sequences LimitAlgebra Complex ComplexModulus ComplexCauchy
   ComplexSeries.
-From Quince.Complex Require Import CLimit.
 From Stdlib Require Import Setoid Morphisms Ring Field.
 Local Open Scope hierarchy_scope.
 

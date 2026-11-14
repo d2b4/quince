@@ -99,15 +99,3 @@ reading lists of sections 22–32, with proof ideas, are under
 ## Known defects, in the order the process takes them
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
-
-**S25-6.** Section 25 has imports its files compile without, against
-[imports-and-layers.md](standards/imports-and-layers.md), each dropping a module from the
-file's closure: `CIntegral` (`CDerivative`), `CSeriesAlgebra` (`CLimit`),
-`CPowerSeriesCentre` (`CPolySum`), `CResidue` (`ListNoDup`) and `CSqrt` (`CRingTactic`).
-Tested: each Quince import of the section's 64 files that no other import of the file loads,
-127 in all, by removing it from a scratch copy compiled against the built tree. Not tested:
-Coq-HoTT imports, and imports loaded through another import, which
-[backlog.md](process/backlog.md)'s line of 2026-11-06 holds for the owner. What it costs:
-`CIntegral` and `CSeriesAlgebra` are loaded by most of the section, so a change to
-`CDerivative` or `CLimit` rebuilds files through them. Fix, in one batch: remove the five,
-and add an import to any file further up that then needs it.
