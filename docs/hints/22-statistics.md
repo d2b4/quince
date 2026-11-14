@@ -1990,7 +1990,8 @@ is out of `Statistics/`'s reach), `Etemadi.etemadi`, `DensityKL.is_kl`,
 - Step 3 needs three pieces: an infinite product of probability
   measures (present since 2026-11-13: `Probability/InfiniteProduct`,
   `seq_infinite_prod`, by `Measure/HahnKolmogorov`; the measurability
-  in `θ` is section 6's Infinite products (c), absent), the Lévy upward
+  in `θ` since 2026-11-14: `Probability/InfiniteProductMeasurable`,
+  `measurable_seq_iid_prod`), the Lévy upward
   theorem, and measurable recovery, both absent.
 
 **Split.** (a) step 1, conjugate families, landed 2026-11-04 as
