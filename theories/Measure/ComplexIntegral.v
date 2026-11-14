@@ -125,14 +125,22 @@ Section ComplexIntegral.
 
   (** * 3. The modulus *)
 
-  Global Instance measurable_Cmod (g : X -> C) `{!IsCIntegrable g}
+  (** The modulus of a function with measurable parts is measurable. *)
+  Lemma measurable_Cmod_of_parts (g : X -> C) `{mr : !IsMeasurableMap (fun x => Re (g x))}
+    `{mi : !IsMeasurableMap (fun x => Im (g x))}
     : IsMeasurableMap (fun x => Cmod (g x)).
   Proof.
-    destruct IsCIntegrable0 as [[mr _] [mi _]].
     pose proof (measurable_real_mult (fun x => Re (g x)) (fun x => Re (g x))) as a.
     pose proof (measurable_real_mult (fun x => Im (g x)) (fun x => Im (g x))) as b.
     pose proof (measurable_real_plus _ _ (IsMeasurableMap0 := a) (IsMeasurableMap1 := b)) as c.
     exact (measurable_sqrt _ (IsMeasurableMap0 := c)).
+  Qed.
+
+  Global Instance measurable_Cmod (g : X -> C) `{!IsCIntegrable g}
+    : IsMeasurableMap (fun x => Cmod (g x)).
+  Proof.
+    destruct IsCIntegrable0 as [[mr _] [mi _]].
+    exact (measurable_Cmod_of_parts g).
   Qed.
 
   Global Instance integrable_Cmod (g : X -> C) `{!IsCIntegrable g}

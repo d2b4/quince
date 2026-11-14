@@ -182,3 +182,8 @@ is written and when to add one.
 - `measurable_bot`, `measurable_join` and `measurable_complement_of` for sets of sequences, with
   `measurable_seq_small` a local instance and `Measurable A` in context, pick `Measurable A`'s
   instance and fail to unify. Pass `issigmaalgebra_seq_small` explicitly (2026-11-13).
+- A `pose proof (measurable_real_plus f g) as mr` passed as `(mr := mr)` to a lemma whose
+  instance argument is `IsMeasurableMap (fun x => Re (h x))`, with `Re (h x)` reducing to
+  `f x + g x`, fails outside the section that declared the lemma with "cannot satisfy constraint
+  `H1 (preimage ...) == H1 (preimage ...)`", though the two maps are convertible. Pass
+  `(mr := _)` with `mr` in context: resolution finds it (`Measure/LpComplexOps`, 2026-11-14).
