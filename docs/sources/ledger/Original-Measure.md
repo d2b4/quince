@@ -260,3 +260,5 @@ Notes:
 | `theories/Measure/L2Complex.v` | original over `Measure/L2Hilbert`; complex `L²` as pairs of real classes, a real Hilbert space |
 | `theories/Measure/L2Truncate.v` | original over `Measure/DominatedConvergence`, `Measure/L2Hilbert`; Axler, *Measure, Integration & Real Analysis* (GTM 282, 2020), after 11.86, p. 376, by dominated convergence |
 | `theories/Measure/SetIntegralAgree.v` | original over `Measure/Dynkin`, `DominatedConvergence` and `IntegrableSets`; Durrett, *Probability: Theory and Examples*, 5th edition (version of January 11, 2019), the proof of Theorem 4.6.8, p. 247 [120] |
+| `theories/Measure/ExtendedRealLine.v` | original over `Measure/Integrable` and `MeasurableExtended`; Axler, *Measure, Integration & Real Analysis* (GTM 282, 2020), Definitions 2.50 (p. 36), 3.17 and 3.18 (p. 81) |
+| `theories/Measure/IntegralTranslateExtended.v` | original over `Measure/IntegralTranslate` and `ExtendedRealLine`; Axler, *Measure, Integration & Real Analysis* (GTM 282, 2020), Exercise 3A.15(a), p. 86 |
