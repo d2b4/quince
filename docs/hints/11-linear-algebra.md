@@ -619,6 +619,14 @@ for the deflated matrix. `SpectralSymmetric` needs only
 step 7 and `spectral_eigenbasis` both use. Axler's 7.29 checked on
 p. 245 (rendered).
 
+**Landed (c), 2026-11-14.** `LinearAlgebra/CourantFischer`, after
+`EckartYoung`'s wide-matrix argument rather than a dimension sum:
+`orthogonal_in_subspace` finds a non-zero vector of a subspace with a
+basis of `k` vectors orthogonal to `c < k` given ones, and
+`quad_form_eigen` writes `xᵀ A x` as `Σ d_l (x·q_l)²`. Unit vectors are
+replaced by bounds against `d_j |x|²`, and the eigenvectors after `j`
+are indexed by `fin_offset`, whose inverse uses `nat_sub`.
+
 **Checked against.** Axler, 4th ed., pp. 233, 243–245 and 249 (text;
 p. 245 rendered); Treil, p. 211 (rendered); Axler, *Measure,
 Integration & Real Analysis*, pp. 326–329 (text; p. 326 rendered).
