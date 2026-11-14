@@ -64,7 +64,8 @@ products) are not restated for wild categories with set homs.
 - `Numbers/Nat`, `Int`, `IntOrder`, `Rationals`, `RationalsRing`,
   `RationalsField`: `Classes/implementations/peano_naturals`,
   `Classes/implementations/natpair_integers`,
-  `Classes/implementations/field_of_fractions`,
+  `Classes/implementations/field_of_fractions` (in general, in
+  `Algebra/FracField`, `FracFieldLift`),
   `Classes/implementations/assume_rationals` (an assumed model, replaced
   by the constructed one), `Classes/interfaces/naturals`,
   `Classes/theory/naturals`, `Classes/theory/nat_distance`.
