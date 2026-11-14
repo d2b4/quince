@@ -3,19 +3,18 @@
 Part of the [pitfalls](../pitfalls.md), whose index says how an entry
 is written and when to add one.
 
-- `Hom` is a definitional class (`Hom A` is `A -> A -> Type`), so unification
-  solves a hidden `Hom` with any function of the right type: a defined `GpdHom
-  f g := hom f g` becomes the hom-type's own graph, `@Hom_path (hom a b) _ _ f
-  g` elaborates at `fun _ _ => A`, and `(t : cat_comp f g $== h)` elaborates as
-  a 1-cell hom, since `$==` is notation for `hom` at any level. Write 2-cells
-  with `$==` and the type argument `_`, or in full, `@hom (@hom A _ a b)
-  (is2graph_hom a b) f g`; after writing such a class, `Set Printing All` and
+- `Hom` and `DHom` are definitional classes (`Hom A` is `A -> A ->
+  Type`), so unification solves a hidden one from the wrong argument,
+  with an error far from the cause: a defined `GpdHom f g := hom f g`
+  becomes the hom-type's own graph, `@Hom_path (hom a b) _ _ f g`
+  elaborates at `fun _ _ => A`, `(t : cat_comp f g $== h)` elaborates as
+  a 1-cell hom (`$==` is `hom` at any level), and `DHom p f' g'` or `DId
+  x.2` fail. Write 2-cells with `$==` and the type argument `_`, or in
+  full, `@hom (@hom A _ a b) (is2graph_hom a b) f g`; write `DHom (D :=
+  fun k : hom a b => DHom k a' b') p f' g'`, build pairs of the total
+  category with `exist`, and composites of displayed 2-cells from the
+  last factor back. After writing such a class, `Set Printing All` and
   look for a constant function as a `Hom` (2026-10-22).
-- `DHom p f' g'` or `DId x.2` failing far from the cause: `DHom` is a
-  definitional class solved from the wrong argument. Write `DHom (D := fun k
-  : hom a b => DHom k a' b') p f' g'`, build pairs of the total category
-  with `exist`, and build composites of displayed 2-cells from the last
-  factor back (2026-10-22).
 - Over `wild_op A`, `Is2Graph`, `CatId`, `Is1Cat`, `HasEquivs`, or `Hom
   (wild_op A)` not found, or over 120 s: pass by name, `@opyoneda_isinj
   (wild_op A) _ (is2graph_op (A := A)) (catid_op (A := A)) ...`, give
@@ -30,8 +29,8 @@ is written and when to add one.
   at `A`'s `CatEquiv` (2026-10-22).
 - `cat_comp (wild_associator a b c) f` in a class field, instances unsolved:
   write `cate_fun` out (2026-10-22).
-- A definition standing for a hom-type, `elt P B := hom P B`, hides it from
-  search in later statements: make it a notation (2026-10-22).
+- `Search` missing lemmas whose statements use a definition standing for
+  a hom-type, as `elt P B := hom P B`: make it a notation (2026-10-22).
 - An `Example` about `cat_pb_pr1` over `Type`, over 2 GB and killed: name
   the `CatPullback` and `IsHSet` instances (2026-10-22).
 - `refine` with holes at each position in a long composite, inside `first`,

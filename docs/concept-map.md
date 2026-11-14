@@ -99,3 +99,47 @@ reading lists of sections 22–32, with proof ideas, are under
 ## Known defects, in the order the process takes them
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
+
+S17-10, found by the review of section 17 (2026-11-13): the import
+policy of `docs/standards/imports-and-layers.md` (2026-11-06) was never
+applied file by file to `theories/TypeTheory/`, and of the 35 files the
+review checked (the 14 that the most files load, from `CwF`, loaded by
+175, to `GlueEquivStr`, 69, and the first 26 in path order, `Binding` to
+`CwFArrow`), 30 compile without some of their imports, each removed
+alone from a scratch copy compiled against the built tree, 86 in all:
+`CartesianCube` 1 (`Functor`); `CaseEquivStr` 1 (`Presheaf`); `CaseMap`
+1 (`Presheaf`); `CoeEquivStr` 2 (`Types`, `Presheaf`); `CoeExtDecode` 5
+(`Presheaf`, `Elements`, `KanFill`, `KanCoe`, `CoePartial`); `CoeExtend`
+4 (`NaturalTransformation`, `Presheaf`, `KanSubst`, `KanCoe`);
+`CoeExtendUniform` 4 (`NaturalTransformation`, `Presheaf`, `KanFill`,
+`CoeSquare`); `CoeFibPathDecode` 7 (`Presheaf`, `Elements`, `KanFill`,
+`KanCoe`, `KanJoin`, `CoePartial`, `CoeSquare`); `CoeFibrePath` 4
+(`NaturalTransformation`, `Presheaf`, `KanFill`, `KanCoe`);
+`CoeFibreTube` 3 (`NaturalTransformation`, `Presheaf`, `KanFill`);
+`CoeFibreUniform` 8 (`NaturalTransformation`, `Presheaf`, `KanFill`,
+`KanCoe`, `KanJoin`, `LineGenEl`, `CoePartial`, `CoeSquare`); `CoeMap` 3
+(`NaturalTransformation`, `Presheaf`, `KanFill`); `CoePartial` 4
+(`Types`, `NaturalTransformation`, `Presheaf`, `KanFill`); `CoeSameEnds`
+2 (`Presheaf`, `CoeSquare`); `CoeSquare` 3 (`Types`,
+`NaturalTransformation`, `Presheaf`); `ComprehensionCat` 2
+(`Operations`, `Notations`); `ComprehensionTypeCat` 5 (`Types`,
+`Operations`, `Notations`, `Elements`, `CartesianMorphism`);
+`CpshMapJoin` 3 (`Presheaf`, `PresheafCwF`, `KanJoin`); `CubeUniversal`
+1 (`SyntaxMonad`); `CwF` 2 (`Operations`, `Notations`); `CwFArrow` 4
+(`Types`, `Operations`, `Notations`, `Elements`); `GlueEquivStr` 2
+(`NaturalTransformation`, `Presheaf`); `KanFamily` 1 (`Presheaf`);
+`KanPiApp` 2 (`Presheaf`, `PresheafTerms`); `KanStructure` 1
+(`Presheaf`); `PresheafCofType` 2 (`Operations`, `Notations`);
+`PresheafCwF` 2 (`Operations`, `Notations`); `PresheafPartialMap` 3
+(`Operations`, `Notations`, `Presheaf`); `PresheafTypes` 3
+(`Operations`, `Notations`, `FunctorCategory`); `Substitution` 1
+(`Types`). `Categories/Presheaf`, `NaturalTransformation`,
+`Hierarchy/Operations` and `Notations` recur. Removing them gains
+smaller rebuilds, most for the files many load. Built on: every file of
+the section loads some of them; `CwF`, `PresheafTypes` and
+`CartesianCube` are loaded by 175, 145 and 141 files. Fix, one batch:
+remove each, compiling after each removal, since two may be needed
+together; check the other 261 files of the section the same way (about
+20 s a file, so about 90 minutes), recording what remains for a second
+batch if one session cannot finish; then build the library, and add an
+import to any file further up that relied on one.
