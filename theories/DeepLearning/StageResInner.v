@@ -14,7 +14,7 @@
       [stage_res_inner_le] and [grad_part_le_large];
     - [κ₁(τ) ≥ 0] for [τ > 0] and [κ₂(τ) ≥ 0] where the levels are
       at least [1] ([kappa1_nonneg], [kappa2_nonneg]), as
-      DeepLearning/ResidualBound's [residual_sq_le_kappa] asks;
+      DeepLearning/ResidualSequence's [residual_sq_le_kappa] asks;
     - the partial sums of [κ₁] and [κ₂] from [t₀] are bounded
       ([kappa1_from], [kappa2_from]), by
       DeepLearning/StageResidual's [kappa1_series] and by

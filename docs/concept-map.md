@@ -99,16 +99,3 @@ reading lists of sections 22–32, with proof ideas, are under
 ## Known defects, in the order the process takes them
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
-
-**S21-9.** `DeepLearning/ResidualBound` has 455 lines, against the guideline of
-250 in [file-layout.md](standards/file-layout.md), and splits by subject: its section
-1 (`dot_sq_step` to `residual_sq_le_from`, about 165 lines) bounds any sequence of
-vectors `r(t)` from summable increments or Theorem 13's `κ₁`, `κ₂` form, with no
-gradient descent in it, while sections 2 and 3 are gradient descent on a loss. The
-review of 2026-11-05 expected S21-4 to shorten the file; it did not. What it costs:
-`StageDecomposition` loads the gradient-descent sections for `residual_bounded_kappa`
-alone, and `StageResInner` names `residual_sq_le_kappa` in its header. Builds on it:
-`TailResidual`, `StageDecomposition`, `StageResInner` and what loads them. Fix, in one
-batch: move section 1 into its own file under `DeepLearning/` (statements unchanged),
-import it where section 1's lemmas are used, and point the headers that name
-`ResidualBound` for them at the new file.

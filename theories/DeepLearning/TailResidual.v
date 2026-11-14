@@ -43,7 +43,8 @@ From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm.
 From Quince.Analysis Require Import Derivatives Sqrt Exp Ln Rpower Series AbsoluteSeries
   HarmonicSeries InverseSquares PSeries.
 From Quince.Optimization Require Import GradientDescent.
-From Quince.DeepLearning Require Import LogisticSmooth LossRisk MaxMargin ResidualBound TailBounds.
+From Quince.DeepLearning Require Import LogisticSmooth LossRisk MaxMargin ResidualSequence
+  ResidualBound TailBounds.
 
 Local Open Scope hierarchy_scope.
 

@@ -7,7 +7,7 @@
     The residual [r(t) = w(t) - q(t)] (eq. 79, DeepLearning
     StageResidual's [stage_res]) is bounded past an integer [t₀] above
     DeepLearning/StageGradLarge's tower ([ceil_nat], so no truncation):
-    DeepLearning/ResidualBound's [residual_bounded_kappa] (Appendix C.2,
+    DeepLearning/ResidualSequence's [residual_bounded_kappa] (Appendix C.2,
     eqs. 69 and 73-76) takes [κ₀] summable from DeepLearning
     StageKappa0's [kappa0_from] (eq. 73), Lemma 14 (eq. 74) from
     DeepLearning/StageResInner's [res_inner_le], and [κ₁, κ₂] summable
@@ -55,7 +55,7 @@ From Quince.Analysis Require Import Exp InverseSquares IteratedLog NatRound.
 From Quince.Optimization Require Import Smooth GradientDescent.
 From Quince.DeepLearning Require Import LogisticSeparable LossRisk MaxMarginStages StageChecks
   StageTildes StageH StageResidual StageGradBound StageGradLarge StageResInner StageIncrement StageKappa0
-  ResidualBound.
+  ResidualSequence.
 
 Local Open Scope hierarchy_scope.
 

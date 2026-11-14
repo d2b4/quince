@@ -279,7 +279,7 @@ an integer `t0` with `exp∘^{Ms+1}(a) ≤ INR t0`: `res_inner_le` gives
 eq. 74 at each `t ≥ t0`; `kappa1_from` and `kappa2_from` bound
 `Σ_{t<T} κ(INR (t0 + S t))`. `kappa1_nonneg` (`0 < τ`) and
 `kappa2_nonneg` (levels `r ≤ Ms` at `τ`) give the signs. For (c3d4b):
-`ResidualBound.residual_sq_le_kappa` takes `r' t := stage_res (S t0 +
+`ResidualSequence.residual_sq_le_kappa` takes `r' t := stage_res (S t0 +
 t)` (or `t0 + S t`, matching the sums' index; `nat_add_succ_r`), with
 `k1 t := kappa1 (INR (t0 + S t))` and the same for `k2`; its `κ₀`
 input is (c3d4a)'s `kappa0_from`. The threshold `t0`
@@ -1381,7 +1381,7 @@ pseudo-inverse (eq. 61), and `w̃_m`, `w̌_{k,m}` (C.4-C.5, Lemmas
 for any real `φ`: the step `hφ ≤ h(1 + φ²)` needs only `h ≥ 0`
 (`gronwall_step`), and the paper's product `∏ (1 + h)` is replaced by
 `e^{Σ h}` inside the induction (`gronwall_exp`), so no `prod_range`
-lemma is needed. `ResidualBound.residual_sq_le_kappa` is C.2's closing
+lemma is needed. `ResidualSequence.residual_sq_le_kappa` is C.2's closing
 step with `φ = ‖r‖`, `h = 2κ₁`, `z = ‖r(t+1) - r(t)‖² + 2κ₂`;
 `κ₁, κ₂ ≥ 0` are hypotheses (the paper's `κ ∈ L1`, so a caller passes
 `|κ|`). `sum_range_mult_l c f n` reads `c * sum_range f n = …`, so
@@ -1404,7 +1404,7 @@ Lemma 16 with `ν` from `0` (`ν₀` on `t`), `m₀` the first index with
 `a ≥ exp∘^(m₀+L)(1)`; the case `L = 0` needs its own branch, as
 `ln G > 0` is not available there. For (c3d): Lemma 14's `κ`'s are
 sums of such terms, so `iter_log_series` and
-`ResidualBound.residual_sq_le_kappa` are its two ends.
+`ResidualSequence.residual_sq_le_kappa` are its two ends.
 
 **Split again** 2026-11-01: the map splits (c3c) into (c3c1), Lemma
 17 (C.4, pp. 38-40); (c3c2), Lemma 18 (C.5, pp. 41-42); (c3c3), the
@@ -1624,7 +1624,7 @@ discrete calculus of `log∘ᵏ` behind eq. 82 and the `τ` bound before
 eq. 69; (c3d2), the reciprocal products of `h_m` (eqs. 81, 84-85) and
 `ψ_m` (eqs. 91-92); (c3d3), Lemma 14 itself (eqs. 86-93 and the cases
 of pp. 34-38); (c3d4), Theorem 13's assembly (eqs. 62, 68-76) through
-`ResidualBound.residual_bounded_kappa`. The paper states eq. 82, eq. 85
+`ResidualSequence.residual_bounded_kappa`. The paper states eq. 82, eq. 85
 and the `τ` bound without proof.
 
 **Landed (c3d1)** 2026-11-01: `Analysis/IteratedLogStep`, and
