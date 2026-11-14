@@ -84,6 +84,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Measure/IntegralTranslate.v` | original over `Measure/LebesgueTranslate`, `LebesgueBorel` and `ChangeOfVariables` [74] |
 | `theories/Measure/IntegralDilate.v` | original over `Measure/LebesgueTranslate`, `Integrable` and `ChangeOfVariables` [75] |
 | `theories/Measure/SimpleDense.v` | original over `Measure/LpIntegrable`, `DominatedConvergence` and `SimpleFunction` [76] |
+| `theories/Measure/SimpleDenseLinf.v` | original over `Measure/SimpleDense`, `SimpleFunction`, `RealDense` and `EssentialSup`: the approximants uniform on a bounded range, past the grid indices of the fractions `j/(n₀+1)`, and a difference of two simple functions within any `ε` of `f` in `‖·‖∞`; the statement Axler, *Measure, Integration & Real Analysis* (Springer GTM 282, 2020; author's PDF dated 12 June 2026), Exercise 7A.17, p. 200 (rendered), at `p = ∞`, for real `f`; statements only (2026-11-14) |
 | `theories/Measure/IntervalApprox.v` | original over `Measure/LebesgueBorel`, `LebesgueOuter` and `OuterMeasure` [77] |
 | `theories/Measure/StepFunction.v` | original over `Measure/IntervalApprox`, `IndicatorReal` and `LpIntegrable` [78] |
 | `theories/Measure/LpIndicatorBound.v` | original over `Measure/LpIntegrable`, `IndicatorReal`, `LebesgueIntervals` and section 6's `Analysis/RealPower` [115] |
