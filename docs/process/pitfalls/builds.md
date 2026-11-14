@@ -76,3 +76,7 @@ is written and when to add one.
   - Writing removals back joins lines: deleting a name with the whitespace before it takes
     the newline when the name ends a line. Delete it with the spaces on its own line, and
     drop a line left empty (2026-11-14).
+- A wait loop `until ! pgrep -f '<pattern>'; do sleep 5; done` never ends: the loop's
+  own shell command line contains the pattern, so `pgrep -f` always finds it. Wait on
+  the background task's notification, or on the PID it printed (`kill -0 <pid>`)
+  (2026-11-14).

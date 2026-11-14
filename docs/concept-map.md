@@ -99,3 +99,37 @@ reading lists of sections 22–32, with proof ideas, are under
 ## Known defects, in the order the process takes them
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
+
+**S21-8.** Section 21 has imports its files compile without, against
+[imports-and-layers.md](standards/imports-and-layers.md): 64 imports in the 18 of its
+64 files tested. The first 13 files below compile with their listed imports dropped
+together; the last five were tested one import at a time: `LogisticSeparable`, its most loaded file (`Types`,
+`Operations`), `MaxMarginStages` (`Operations`, `Notations`, `FinSubsetEnum`),
+`Feedforward` (`Types`, `Operations`, `Derived`, `Order`, `Abs`, `FiniteSum`,
+`FiniteSumRing`, `Module`), `MaxMargin` (`Types`, `Operations`, `Orders`, `Space`,
+`Metric`), `LossRisk` (`Types`, `Operations`, `Orders`, `Order`, `Dist`,
+`FunctionLimits`), `PiecewiseLinear` and `Sigmoidal` (`Types`, `Operations`), `ExpSystem` (`Types`, `Truncations.Core`, `Module`, `EuclideanNorm`),
+`MaxMarginStep` (`Orders`, `Module`, `MaxMarginKKT`, `ExpSystem`, `QuadSystem`),
+`StageTildes` (`Types`, `Truncations.Core`, `Operations`, `MaxMargin`), `StageChecks`
+(`Truncations.Core`, `Operations`, `Inequalities`, `MaxMargin`, `MaxMarginStep`),
+`ReluPiecewiseLinear` (`Types`), `BlockProjection` (`Truncations.Core`, `Operations`,
+`Derived`, `Module`, `ListSum`, `FiniteSum`, `ExpSystem`); and, one at a time,
+`CellIntegral` (`Types`, `ListLength`, `Operations`), `DepthSeparation`
+(`Operations`), `DepthSeparationL1`, `ExpPotential` (`Types`, `Operations`), `ExpSpan`
+(`Operations`, `Subsets`). What it costs: a change to a dropped module rebuilds files
+that do not use it, and files further up may rely on these imports. Fix, in one batch:
+remove them, add an import to any file further up that then needs it, and test the
+other 46 files of the section the same way.
+
+**S21-9.** `DeepLearning/ResidualBound` has 455 lines, against the guideline of
+250 in [file-layout.md](standards/file-layout.md), and splits by subject: its section
+1 (`dot_sq_step` to `residual_sq_le_from`, about 165 lines) bounds any sequence of
+vectors `r(t)` from summable increments or Theorem 13's `κ₁`, `κ₂` form, with no
+gradient descent in it, while sections 2 and 3 are gradient descent on a loss. The
+review of 2026-11-05 expected S21-4 to shorten the file; it did not. What it costs:
+`StageDecomposition` loads the gradient-descent sections for `residual_bounded_kappa`
+alone, and `StageResInner` names `residual_sq_le_kappa` in its header. Builds on it:
+`TailResidual`, `StageDecomposition`, `StageResInner` and what loads them. Fix, in one
+batch: move section 1 into its own file under `DeepLearning/` (statements unchanged),
+import it where section 1's lemmas are used, and point the headers that name
+`ResidualBound` for them at the new file.
