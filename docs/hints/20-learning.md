@@ -1369,6 +1369,111 @@ losses, would be later rows.
 from the PDF); the tuned constant of step 4 computed here; the
 statements typechecked at `1d100d5`, with proofs `Admitted`.
 
+## Online convex optimisation (b)
+
+**Statements.** Orabona, *Online Learning: A Modern Introduction Using
+Convex Optimization*, arXiv 1912.13213v10 (2026); pages are the printed
+ones, twelve less than the PDF's:
+
+- Theorem 4.7, p. 37: for losses `ℓ_t` that are `μ_t`-strongly convex
+  with respect to `‖·‖₂` and subdifferentiable on a non-empty closed
+  convex `V`, `μ_t > 0`, projected online subgradient descent with
+  `η_t = 1/Σ_{i≤t} μ_i` has, for every `u ∈ V`,
+  `Σ_t (ℓ_t(x_t) - ℓ_t(u)) ≤ ½ Σ_t ‖g_t‖²/Σ_{i≤t} μ_i`.
+- Corollary 4.8, p. 38: if moreover `μ_t = μ` and each `ℓ_t` is
+  `L`-Lipschitz, the regret is at most `(L²/2μ)(1 + ln T)`.
+- Remark 4.9, p. 38: the corollary needs a bounded domain, since a
+  strongly convex function on all of `Rᵈ` is not Lipschitz.
+
+**Route.**
+
+1. One step: Online convex optimisation (a)'s `ogd_one_step` holds for
+   any step, so at `η_t` it gives
+   `2 η_t ⟨g_t, x_t - u⟩ ≤ ‖x_t - u‖² - ‖x_{t+1} - u‖² + η_t² ‖g_t‖²`.
+2. `hsub` bounds `ℓ_t(x_t) - ℓ_t(u)` by
+   `⟨g_t, x_t - u⟩ - (μ_t/2) ‖x_t - u‖²`.
+3. Divide step 1 by `2 η_t` and add step 2. With
+   `1/η_t = Σ_{i≤t} μ_i`, the coefficient `1/(2η_t) - μ_t/2` of
+   `‖x_t - u‖²` is `1/(2η_{t-1})`, and `0` at the first round, so the
+   sum telescopes; drop the last square.
+4. Corollary: the theorem at `μ_t = μ`, after rewriting the steps
+   (`sum_range_const`, `Funext`). Then
+   `Σ_{t<T} 1/(t+1) = 1 + Σ_{k<T-1} 1/(k+2) ≤ 1 + ln T` by
+   `harmonic_ln_upper` at `T - 1`.
+
+As in (a), `hsub` asks for the strong-convexity inequality at the
+iterates only, so the losses are arbitrary and no derivative is needed;
+`‖g_t‖ ≤ L` stands in for Lipschitz continuity. The iterates need not
+start in `C`: the first round's coefficient is `0`.
+
+**Lemmas in build order.**
+
+```coq
+Section OSD.
+  Context `{Funext} {n : nat} (C : fvec (R := R) n -> HProp) (cC : IsConvex R C)
+    (proj : fvec n -> fvec n) (hproj : forall x, IsNearest dot C x (proj x)).
+
+  (** Projected online (sub)gradient descent with steps [eta t]; Online convex
+      optimisation (a)'s [ogd] is the constant case. *)
+  Fixpoint osd (eta : nat -> R) (g : nat -> fvec n) (x1 : fvec n) (t : nat) : fvec n
+    := match t with
+       | 0%nat => x1
+       | S t => proj (osd eta g x1 t - scalar (eta t) (g t))
+       end.
+
+  (** Orabona, Theorem 4.7: [μ_t]-strongly convex losses, [η_t = 1/Σ_{i≤t} μ_i]. *)
+  Theorem osd_strongly_convex (mu : nat -> R) (hmu : forall t, 0 < mu t)
+    (l : nat -> fvec n -> R) (g : nat -> fvec n) (x1 u : fvec n) (cu : C u)
+    (hsub : forall t, l t (osd (fun s => / sum_range mu (S s)) g x1 t)
+                      + dot (g t) (u - osd (fun s => / sum_range mu (S s)) g x1 t)
+                      + mu t / 2 * dot (u - osd (fun s => / sum_range mu (S s)) g x1 t)
+                                       (u - osd (fun s => / sum_range mu (S s)) g x1 t)
+                      ≤ l t u)
+    (T : nat)
+    : sum_range (fun t => l t (osd (fun s => / sum_range mu (S s)) g x1 t) - l t u) T
+      ≤ / 2 * sum_range (fun t => dot (g t) (g t) / sum_range mu (S t)) T.
+  Admitted.
+
+  (** Orabona, Corollary 4.8: [μ_t = μ] and [‖g_t‖ ≤ L]. *)
+  Corollary osd_strongly_convex_log (mu L : R) (hmu : 0 < mu) (T : nat) (hT : T <> 0%nat)
+    (l : nat -> fvec n -> R) (g : nat -> fvec n) (x1 u : fvec n) (cu : C u)
+    (hg : forall t, dot (g t) (g t) ≤ L * L)
+    (hsub : forall t, l t (osd (fun s => / (INR (S s) * mu)) g x1 t)
+                      + dot (g t) (u - osd (fun s => / (INR (S s) * mu)) g x1 t)
+                      + mu / 2 * dot (u - osd (fun s => / (INR (S s) * mu)) g x1 t)
+                                     (u - osd (fun s => / (INR (S s) * mu)) g x1 t)
+                      ≤ l t u)
+    : sum_range (fun t => l t (osd (fun s => / (INR (S s) * mu)) g x1 t) - l t u) T
+      ≤ L * L / (2 * mu) * (1 + ln (INR T)).
+  Admitted.
+End OSD.
+```
+
+**Already in Quince.**
+
+- Online convex optimisation (a), when present: `nearest_dist_le`,
+  `ogd`, `ogd_one_step`.
+- `Optimization/GradientDescentLinear.IsStronglyConvexVec`: the same
+  inequality for a gradient map on all of `fvec n`; by Remark 4.9 it
+  cannot hold together with bounded gradients there, so `hsub` takes it
+  at the iterates.
+- `Analysis/HarmonicSeries.harmonic_ln_upper`; `Analysis/Ln.ln`;
+  `Hierarchy/RangeSum.sum_range_const`.
+
+**Obstacles.**
+
+- Needs (a). If (a) lands with `ogd` for a constant step only, `osd`
+  generalises it; `osd` at a constant step is `ogd` by induction.
+- Steps given as `fun s => / sum_range mu (S s)` and as
+  `fun s => / (INR (S s) * mu)` are different terms, so the corollary
+  rewrites one into the other under `osd`.
+
+**Split.** One batch, in the file of (a) or beside it.
+
+**Checked against.** Orabona v10, pp. 36–38 (text extracted from the
+PDF); the constant of step 4 computed here; the statements typechecked
+at `25c3dc2`, with proofs `Admitted`.
+
 ## Online-to-batch conversion (a)
 
 **Statements.** Orabona, *Online Learning: A Modern Introduction Using
@@ -1486,6 +1591,385 @@ learning (section 3.2, p. 29) are not part of this row.
 
 **Checked against.** Orabona v10, pp. 24–25 (text extracted from the
 PDF); the statements typechecked at `1d100d5`, with proofs `Admitted`.
+
+## Adam does not converge (a)
+
+**Statements.** Reddi, Kale and Kumar, *On the Convergence of Adam and
+Beyond*, arXiv 1904.09237v1 (ICLR 2018):
+
+- Algorithm 1 and (1), pp. 2–3: Adam's moving averages
+  `m_t = β₁ m_{t-1} + (1 - β₁) g_t`, `v_t = β₂ v_{t-1} + (1 - β₂) g_t²`
+  from `m_0 = v_0 = 0`, the step `x̂_{t+1} = x_t - α_t m_t/√v_t`, and the
+  projection back onto `F`. Footnote 1, p. 3: the debiasing step is left
+  out.
+- Section 3, p. 4: on `F = [-1, 1]` the losses are `f_t(x) = C x` for
+  `t mod 3 = 1` and `-x` otherwise, with `C > 2`; `x = -1` gives the
+  least loss. Theorem 1, p. 4: there is an online convex optimisation
+  problem on which Adam's average regret `R_T/T` does not tend to `0`.
+- Appendix A, pp. 10–11: with `β₁ = 0`, `β₂ = 1/(1 + C²)`,
+  `α_t = α/√t`, `α < √(1 - β₂)` and `x_1 = 1`, induction on `t` gives
+  `x_{3t+1} = 1` and `x_{3t+2}, x_{3t+3} > 0`; each cycle of three
+  rounds costs at least `2C - 4` against `-1`, so `R_T ≥ (2C - 4) T/3`.
+
+Rounds are counted from `0` here, so round `3c` has the gradient `C`,
+and the step at round `t` is `α/√(t+1)`. `adam0` is Algorithm 1 with
+`β₁ = 0` in one dimension, where the projection of Algorithm 1 is
+`clip1`. The statements fix `x = 1` at the start rather than translating
+coordinates as the proof does.
+
+**Route.**
+
+1. Invariants: `0 ≤ v_t ≤ C²`, and `v_{t+1} ≥ (1 - β₂) g_t² > 0`, so
+   every square root in a step is of a positive number.
+2. `adam_cycle`, by induction on `c`. At round `3c` the step down is
+   `αC/√((3c+1) v_{3c+1}) ≤ α/√((3c+1)(1 - β₂)) < 1`, since
+   `v_{3c+1} ≥ (1 - β₂) C²`; so `x_{3c+1} ∈ (0, 1)`, unclipped. The
+   two steps up, at rounds `3c+1` and `3c+2`, are at least
+   `α/√((3c+2)(β₂ C² + 1 - β₂))` and `α/√((3c+3)(β₂ C² + 1 - β₂))`,
+   since `v ≤ C²`; with
+   `1/√(3c+2), 1/√(3c+3) ≥ 1/√(2(3c+1))` and
+   `β₂ C² + 1 - β₂ = 2(1 - β₂)` at `β₂ = 1/(1 + C²)`, their sum is at
+   least the step down, so `x̂_{3c+3} ≥ 1` and `x_{3c+3} = 1`. If
+   `x̂_{3c+2} ≥ 1` already, `x_{3c+2} = 1` and the last step keeps it
+   there.
+3. `adam_regret`: the cycle's regret is
+   `2C - 2 - x_{3c+1} - x_{3c+2} ≥ 2C - 4`, the iterates being at most
+   `1` after `clip1`; sum over cycles (`sum_range_blocks` with blocks of
+   `3`).
+4. `adam_comparator`: over a cycle `Σ g_t u = (C - 2) u ≥ -(C - 2)`.
+5. `adam_average_regret`: divide step 3 by `3c`.
+
+**Lemmas in build order.**
+
+```coq
+(** The projection onto [[-1, 1]]. *)
+Definition clip1 (x : R) : R := Rmax (-1) (Rmin x 1).
+
+(** Adam with [β₁ = 0] in one dimension on [[-1, 1]], from [x = 1] and [v = 0]:
+    round [t] (counted from 0) uses the gradient [g t] and the step [α/√(t+1)]. The
+    state after [t] rounds is [(x_t, v_t)]. *)
+Fixpoint adam0 (beta2 alpha : R) (g : nat -> R) (t : nat) : R * R
+  := match t with
+     | 0%nat => (1, 0)
+     | S t => let s := adam0 beta2 alpha g t in
+              let v := beta2 * snd s + (1 - beta2) * (g t * g t) in
+              (clip1 (fst s - alpha / sqrt (INR (S t)) * g t / sqrt v), v)
+     end.
+
+Section AdamCounterexample.
+  Context (C alpha : R) (hC : 2 < C) (ha : 0 < alpha)
+    (ha' : alpha < sqrt (1 - / (1 + C * C))) (g : nat -> R)
+    (hg : forall c, prod (g (3 * c)%nat = C)
+                         (prod (g (3 * c + 1)%nat = -1) (g (3 * c + 2)%nat = -1))).
+
+  Definition adam_x (t : nat) : R := fst (adam0 (/ (1 + C * C)) alpha g t).
+
+  (** The induction of Reddi, Kale and Kumar's proof. *)
+  Lemma adam_cycle (c : nat)
+    : prod (adam_x (3 * c)%nat = 1)
+        (prod (0 < adam_x (3 * c + 1)%nat) (0 < adam_x (3 * c + 2)%nat)).
+  Admitted.
+
+  (** [-1] is the best fixed point over whole cycles. *)
+  Lemma adam_comparator (c : nat) (u : R) (hu : -1 ≤ u) (hu' : u ≤ 1)
+    : sum_range (fun t => g t * (-1)) (3 * c)%nat ≤ sum_range (fun t => g t * u) (3 * c)%nat.
+  Admitted.
+
+  (** Each cycle costs at least [2C - 4] against [-1]. *)
+  Theorem adam_regret (c : nat)
+    : (2 * C - 4) * INR c ≤ sum_range (fun t => g t * adam_x t - g t * (-1)) (3 * c)%nat.
+  Admitted.
+
+  (** Theorem 1: the average regret stays at least [(2C - 4)/3]. *)
+  Corollary adam_average_regret (c : nat) (hc : c <> 0%nat)
+    : (2 * C - 4) / 3
+      ≤ sum_range (fun t => g t * adam_x t - g t * (-1)) (3 * c)%nat / INR (3 * c)%nat.
+  Admitted.
+End AdamCounterexample.
+```
+
+**Already in Quince.**
+
+- `Reals/MinMax` (`Rmax`, `Rmin`, `Rmax_l`, `Rmin_l` and the rest);
+  `Analysis/Sqrt` (`sqrt_lt_pos`, `sqrt_le_mono`, `sqrt_mult_nonneg`).
+- `MDP/ChainPoissonBounds.sum_range_blocks`, the sum over `L m` terms
+  in `L` blocks of `m`.
+
+**Obstacles.**
+
+- The appendix states `C ≥ 2` (p. 10). At `C = 2` the bound `2C - 4` is
+  `0` and Theorem 1 does not follow; the body's `C > 2` (p. 4) is the
+  hypothesis here.
+- The appendix's last display (p. 11) writes `f_{3t+2}(x_{3t+2})`
+  twice; the second term is `f_{3t+3}(x_{3t+3})`.
+- `adam_cycle`'s three claims need proving together, since the step
+  down at round `3c` uses `x_{3c} = 1`.
+
+**Split.** One batch: `Learning/AdamCounterexample`. Theorem 2 (any
+`β₁ < √β₂`) and Theorem 3 (the stochastic setting) would be later rows.
+
+**Checked against.** Reddi, Kale and Kumar, arXiv 1904.09237v1, pp. 2–4
+and 10–11 (text extracted from the PDF); the arithmetic of step 2 and
+the case `C = 2` checked here; the statements typechecked at
+`25c3dc2`, with proofs `Admitted`.
+
+## Forgetting in sequential linear regression
+
+**Statements.** Evron, Moroshko, Ward, Srebro and Soudry, *How
+catastrophic can catastrophic forgetting be in linear regression?*,
+arXiv 2205.09588v2 (COLT 2022); printed pages equal the PDF's:
+
+- Section 2, pp. 3–4: tasks `(X_m, y_m)`, `X_m ∈ R^{n_m × d}`, are seen
+  in an order `τ`; from `w_0 = 0`, each `w_t` is the solution of task
+  `τ(t)` nearest `w_{t-1}`, (1), p. 4. Assumption 1 is `‖X_m‖ ≤ 1`;
+  Assumption 2 is a common `w⋆` with `‖w⋆‖ ≤ 1` and `y_m = X_m w⋆`,
+  p. 3. Definition 3, p. 4: the forgetting after `k` tasks is
+  `(1/k) Σ_{t≤k} ‖X_{τ(t)} w_k - y_{τ(t)}‖²`.
+- Section 3, pp. 5–6: with `P_m` the orthogonal projection onto
+  `null(X_m)`, `w_t - w⋆ = P_{τ(t)} (w_{t-1} - w⋆)`, (5);
+  `w_t - w⋆ = P_{τ(t)} ⋯ P_{τ(1)} (w_0 - w⋆)`, (7); the forgetting is
+  `(1/k) Σ_t ‖X_{τ(t)} P_{τ(k)} ⋯ P_{τ(1)} w⋆‖²`, at most
+  `(1/k) Σ_t ‖(I - P_{τ(t)}) P_{τ(k)} ⋯ P_{τ(1)} w⋆‖²`, (8).
+- Theorem 6, p. 7, (1) ⇔ (2): for two tasks seen once, the forgetting is
+  `0` for every labelling exactly when `X_1 P_2 P_1 = 0`. Proof in
+  Appendix B.1.2, pp. 26–27.
+- Theorem 11, p. 10, the dimension-independent upper bound: for `T`
+  tasks in cyclic order, after `k = nT ≥ T²` iterations the worst-case
+  forgetting is at most `T²/√k`. Proof in Appendix C.2.1, pp. 33–38,
+  from Lemma 16, p. 20 (`‖Σ_{i≤T} x_i‖² ≤ T Σ_i ‖x_i‖²`), Claim 24 and
+  Corollary 25, p. 35, and Lemma 22 (a)–(e), pp. 33, 36–38.
+
+The statements count tasks and rounds from `0`. They fix the labels as
+`X_m w⋆` for an arbitrary `w⋆`, which is Assumption 2 without its norm
+bound; (b) adds `‖w⋆‖² ≤ 1` and Assumption 1. `IsSequentialFit` is (1)
+with the nearest solution given by `IsNearest`, not by the
+pseudo-inverse formula (2); and the projections `P m` are any maps with
+`IsNearest` onto `null_space (X m)`. Theorem 11's upper bound is stated
+here for every `n ≥ 1`: its proof (p. 34) uses only `n ≥ 1`.
+
+**Route.**
+
+(a):
+
+1. `null_space X` is a submodule: `Algebra/Submodule.issubmodule_kernel`
+   for `matrix_apply X`, with `ismodulehom_matrix_apply`, wrapped as
+   `Topology/LinearFunctional.kernel_hprop` wraps a functional's kernel.
+2. Each `P m` is linear, idempotent and Pythagorean:
+   `‖u‖² = ‖P u‖² + ‖u - P u‖²`. All three follow from
+   `nearest_subspace_iff` and `orthogonal_decomposition_unique`, as
+   `Topology/OrthoProjection` proves them for `ortho_proj`; the given
+   `P m` needs no `ExcludedMiddle` or choice.
+3. `fit_step`, (5): `p := wstar + P (w - wstar)` solves `X p = X wstar`,
+   and `w - p = (w - wstar) - P (w - wstar)` is orthogonal to the null
+   space, which contains `z - p` for every solution `z`; so
+   `nearest_of_inner`.
+4. `fit_dynamics`, (7): induction on `t`, with `fit_step` and
+   `nearest_unique` (the solution set is convex).
+5. `forgetting_eq`: `X (w k - wstar) = - X (proj_chain tau k wstar)` by
+   step 4 and linearity. `forgetting_le`: `X v = X (v - P v)`, since
+   `P v` is in the null space, and then `hX`.
+6. `no_forgetting_two_tasks`. The forgetting at `k = 2` is
+   `½ ‖X_0 P_1 P_0 wstar‖²`, the term of task `1` vanishing because
+   `P_1 (…)` is in `null X_1`. For (2) ⇒ (1) it is `0`. For (1) ⇒ (2),
+   given `u`, take `wstar := u` and the fit
+   `w t := u + proj_chain idmap t (- u)` (steps 3 and 4); the forgetting
+   is `0`, so `X_0 (P_1 (P_0 u)) = 0`.
+
+(b):
+
+1. `dot_sum_le`, Lemma 16: coordinatewise `Analysis/SquareSums.sum_square_le`,
+   then exchange the two sums.
+2. `proj_residual_le`, Lemma 22a. The residuals
+   `r_l := chain l v - chain (S l) v` sum to `v - chain (S m) v`
+   (Claim 24), and `(I - P m) (chain (S m) v) = 0` by idempotence, so
+   `(I - P m) v = Σ_{l≤m} (I - P m) r_l` (Corollary 25). Then
+   `dot_sum_le`, `‖(I - P m) r‖ ≤ ‖r‖`, Pythagoras
+   `‖r_l‖² = ‖chain l v‖² - ‖chain (S l) v‖²`, telescoping, and
+   `‖chain T v‖ ≤ ‖chain (S m) v‖`.
+3. `cyc_residual_le`, Lemma 22b: the same with `m = T`, without
+   `I - P m`.
+4. `cyc_step_le`, Lemma 22e: `cyc_residual_le` at `Mᵗ v`, summed over
+   `t ≤ n`, telescopes to at most `T ‖v‖²`; the terms
+   `‖Mᵗ v - Mᵗ⁺¹ v‖²` do not increase in `t`, since `M` is linear with
+   `‖M x‖ ≤ ‖x‖`; so `n + 1` times the last is at most the sum.
+5. `cyc_decrease_le`, Lemmas 22c–d: for `a = Mⁿ u`, `b = Mⁿ⁺¹ u`,
+   `‖a‖² - ‖b‖² = ⟨a - b, a + b⟩ ≤ 2 ‖a - b‖` by Cauchy–Schwarz and
+   `‖a‖, ‖b‖ ≤ 1`, then step 4 and `T/(n+1) ≤ T/n`. This replaces the
+   paper's operator-norm argument (p. 37).
+6. `cyclic_forgetting_le`. By `hc`, `proj_chain tau (n * T) = Mⁿ`. By
+   `sum_range_blocks`, the forgetting is
+   `(1/T) Σ_{m<T} ‖X_m Mⁿ wstar‖²`; bound each term as in (a) step 5.
+   The term `m = T - 1` is `0`, since `Mⁿ` ends with `P_{T-1}`. Then
+   step 2 at `v = Mⁿ wstar` and step 5 give
+   `(1/T) Σ_{m<T-1} (m+1) · 2 √(T/n) = (T - 1) √(T/n) ≤ T²/√(nT)`.
+
+**Lemmas in build order.**
+
+```coq
+(** * Products of orthogonal projections *)
+
+Section Cyclic.
+  Context `{Funext} {d : nat} (M : nat -> fvec (R := R) d -> HProp)
+    `{forall m, IsSubmodule (R := R) (M m)}
+    (P : nat -> fvec d -> fvec d) (hP : forall m u, IsNearest dot (M m) u (P m u)) (T : nat).
+
+  (** [P_{m-1} ⋯ P_0 u]; the cyclic operator is [chain T]. *)
+  Fixpoint chain (m : nat) (u : fvec d) : fvec d
+    := match m with
+       | 0%nat => u
+       | S m => P m (chain m u)
+       end.
+
+  Definition cyc (u : fvec d) : fvec d := chain T u.
+
+  (** Evron et al., Lemma 16: [‖Σ_{i<m} a i‖² ≤ m Σ_{i<m} ‖a i‖²]. *)
+  Lemma dot_sum_le (a : nat -> fvec d) (m : nat)
+    : dot (sum_range a m) (sum_range a m) ≤ INR m * sum_range (fun i => dot (a i) (a i)) m.
+  Admitted.
+
+  (** Lemma 22a, with [m] counted from 0. *)
+  Lemma proj_residual_le (m : nat) (hm : (m < T)%nat) (v : fvec d)
+    : dot (v - P m v) (v - P m v) ≤ INR (S m) * (dot v v - dot (cyc v) (cyc v)).
+  Admitted.
+
+  (** Lemma 22b. *)
+  Lemma cyc_residual_le (v : fvec d)
+    : dot (v - cyc v) (v - cyc v) ≤ INR T * (dot v v - dot (cyc v) (cyc v)).
+  Admitted.
+
+  (** Lemma 22e, for vectors: [‖Mⁿ v - Mⁿ⁺¹ v‖² ≤ T/(n+1) ‖v‖²]. *)
+  Lemma cyc_step_le (n : nat) (v : fvec d)
+    : dot (nat_iter n cyc v - nat_iter (S n) cyc v) (nat_iter n cyc v - nat_iter (S n) cyc v)
+      ≤ INR T / INR (S n) * dot v v.
+  Admitted.
+
+  (** Lemmas 22c and 22d, for vectors of norm at most 1. *)
+  Lemma cyc_decrease_le (n : nat) (hn : n <> 0%nat) (u : fvec d) (hu : dot u u ≤ 1)
+    : dot (nat_iter n cyc u) (nat_iter n cyc u)
+      - dot (nat_iter (S n) cyc u) (nat_iter (S n) cyc u)
+      ≤ 2 * sqrt (INR T / INR n).
+  Admitted.
+End Cyclic.
+
+(** * Sequential linear regression *)
+
+Section Forgetting.
+  Context `{Funext} {d : nat}.
+
+  Definition null_space {r : nat} (X : matrix (R := R) r d) : fvec d -> HProp
+    := fun w => Build_HProp (kernel (eB := 0) (matrix_apply X) w).
+
+  Definition solutions {r : nat} (X : matrix (R := R) r d) (y : fvec r) : fvec d -> HProp
+    := fun w => Build_HProp (matrix_apply X w = y).
+
+  (** Evron et al. (5): the solution of [X w' = X wstar] nearest [w] is [wstar + P (w - wstar)]. *)
+  Lemma fit_step {r : nat} (X : matrix (R := R) r d) (P : fvec d -> fvec d)
+    (hP : forall u, IsNearest dot (null_space X) u (P u)) (wstar w : fvec d)
+    : IsNearest dot (solutions X (matrix_apply X wstar)) w (wstar + P (w - wstar)).
+  Admitted.
+
+  Context {r : nat -> nat} (X : forall m, matrix (R := R) (r m) d)
+    (P : nat -> fvec d -> fvec d) (hP : forall m u, IsNearest dot (null_space (X m)) u (P m u)).
+
+  (** [P_{τ(t-1)} ⋯ P_{τ(0)} u]. *)
+  Fixpoint proj_chain (tau : nat -> nat) (t : nat) (u : fvec d) : fvec d
+    := match t with
+       | 0%nat => u
+       | S t => P (tau t) (proj_chain tau t u)
+       end.
+
+  (** Evron et al. (1): from [w 0 = 0], [w (t+1)] is the solution of task [τ t]
+      nearest [w t], the labels being [X m wstar]. *)
+  Definition IsSequentialFit (tau : nat -> nat) (wstar : fvec d) (w : nat -> fvec d) : Type
+    := prod (w 0%nat = 0)
+         (forall t, IsNearest dot (solutions (X (tau t)) (matrix_apply (X (tau t)) wstar))
+                      (w t) (w (S t))).
+
+  (** Evron et al. (7). *)
+  Theorem fit_dynamics (tau : nat -> nat) (wstar : fvec d) (w : nat -> fvec d)
+    (hw : IsSequentialFit tau wstar w) (t : nat)
+    : w t - wstar = proj_chain tau t (- wstar).
+  Admitted.
+
+  (** Definition 3: the mean loss, after [k] tasks, on the tasks seen. *)
+  Definition forgetting (tau : nat -> nat) (wstar : fvec d) (w : nat -> fvec d) (k : nat) : R
+    := / INR k * sum_range (fun t => dot (matrix_apply (X (tau t)) (w k - wstar))
+                                         (matrix_apply (X (tau t)) (w k - wstar))) k.
+
+  (** Evron et al. (8), the equality. *)
+  Theorem forgetting_eq (tau : nat -> nat) (wstar : fvec d) (w : nat -> fvec d)
+    (hw : IsSequentialFit tau wstar w) (k : nat)
+    : forgetting tau wstar w k
+      = / INR k * sum_range (fun t => dot (matrix_apply (X (tau t)) (proj_chain tau k wstar))
+                                          (matrix_apply (X (tau t)) (proj_chain tau k wstar))) k.
+  Admitted.
+
+  (** Evron et al. (8), the bound, under Assumption 1. *)
+  Theorem forgetting_le
+    (hX : forall m v, dot (matrix_apply (X m) v) (matrix_apply (X m) v) ≤ dot v v)
+    (tau : nat -> nat) (wstar : fvec d) (w : nat -> fvec d) (hw : IsSequentialFit tau wstar w)
+    (k : nat)
+    : forgetting tau wstar w k
+      ≤ / INR k * sum_range (fun t => dot (proj_chain tau k wstar - P (tau t) (proj_chain tau k wstar))
+                                          (proj_chain tau k wstar - P (tau t) (proj_chain tau k wstar))) k.
+  Admitted.
+
+  (** Evron et al., Theorem 6, (1) ⇔ (2), for tasks 0 then 1. *)
+  Theorem no_forgetting_two_tasks
+    : (forall wstar w, IsSequentialFit idmap wstar w -> forgetting idmap wstar w 2 = 0)
+      <-> (forall u, matrix_apply (X 0%nat) (P 1%nat (P 0%nat u)) = 0).
+  Admitted.
+
+  (** Evron et al., Theorem 11, the dimension-independent upper bound, after [n] cycles over
+      [T] tasks. *)
+  Theorem cyclic_forgetting_le (T n : nat) (hT : T <> 0%nat) (hn : n <> 0%nat)
+    (tau : nat -> nat) (hc : forall c m, (m < T)%nat -> tau (m + c * T)%nat = m)
+    (hX : forall m v, dot (matrix_apply (X m) v) (matrix_apply (X m) v) ≤ dot v v)
+    (wstar : fvec d) (hs : dot wstar wstar ≤ 1) (w : nat -> fvec d)
+    (hw : IsSequentialFit tau wstar w)
+    : forgetting tau wstar w (n * T)%nat ≤ INR T * INR T / sqrt (INR (n * T)%nat).
+  Admitted.
+End Forgetting.
+```
+
+**Already in Quince.**
+
+- `Topology/NearestPoint` (`IsNearest`, `nearest_unique`,
+  `nearest_of_inner`); `Topology/OrthoProjection`
+  (`orthogonal_complement`, `nearest_subspace_iff`,
+  `orthogonal_decomposition_unique`, and the proofs of `ortho_proj_plus`,
+  `ortho_proj_scalar`, `ortho_proj_idem` and `ortho_proj_pythagoras` to
+  follow).
+- `Algebra/KernelImage.kernel`, `Algebra/Submodule.issubmodule_kernel`,
+  `Algebra/MatrixRing.ismodulehom_matrix_apply`.
+- `Analysis/SquareSums.sum_square_le`;
+  `LinearAlgebra/EuclideanNorm.cauchy_schwarz`;
+  `MDP/ChainPoissonBounds.sum_range_blocks`.
+
+**Obstacles.**
+
+- The paper's proof of (1) ⇒ (2) in Theorem 6 (p. 27) says that
+  `range(P_1) = range(X_1ᵀ)` and restricts `w⋆` to `range(X_1ᵀ)`. But
+  `P_1` projects onto `null(X_1)` (p. 3), so `P_1 w⋆ = 0` there and the
+  restricted condition holds trivially. The theorem stands by step 6 of
+  (a), which lets `w⋆` range over all of `Rᵈ`.
+- `null_space` needs an `IsSubmodule` instance; `Build_HProp` around
+  the kernel hides `issubmodule_kernel` from instance search, as in
+  `Topology/LinearFunctional`.
+- Comments must not contain `w*)`, which closes a Rocq comment; the
+  statements write `wstar`.
+
+**Split.** (a) is one batch, `Learning/SequentialRegression`. (b) is
+one or two: Lemmas 16 and 22 for any finite family of orthogonal
+projections (`LinearAlgebra/ProjectionProducts`), then
+`cyclic_forgetting_le`. Theorem 6 (3) on principal angles, Theorem 11's
+lower bound and its dimension-dependent bound (Lemma 23), and the random
+orderings of section 6 would be later rows.
+
+**Checked against.** Evron et al., arXiv 2205.09588v2, pp. 3–7, 10,
+20–21, 26–27 and 33–38 (text extracted from the PDF); the arithmetic of
+(b) step 6 computed here; the statements typechecked at `25c3dc2`,
+with proofs `Admitted`.
 
 ## PAC-Bayes bounds
 

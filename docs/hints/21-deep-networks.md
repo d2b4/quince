@@ -1993,6 +1993,153 @@ Subsection C.1) has not been read, and it is not part of this row.
 source and the PDF's text); the statements typechecked at `1d100d5`,
 with proofs `Admitted`.
 
+## In-context learning (b)
+
+**Statements.** Ahn, Cheng, Daneshmand and Sra, *Transformers learn to
+implement preconditioned gradient descent for in-context learning*, arXiv
+2306.00297v2 (NeurIPS 2023); printed pages equal the PDF's:
+
+- Section 2, p. 3: tokens `z_i = (x_i, y_i)`, `i = 1, …, n`, and a query
+  `(x_{n+1}, 0)`; the layer `Attn_{P,Q}(Z) = P Z M (Zᵀ Q Z)`, (3), with
+  the mask `M` keeping keys and values from the first `n` tokens, and
+  `Z_{ℓ+1} = Z_ℓ + (1/n) Attn_{P_ℓ, Q_ℓ}(Z_ℓ)`, (4).
+- (8), p. 5: `P_ℓ = [[0, 0], [0, 1]]`, `Q_ℓ = -[[A_ℓ, 0], [0, 0]]`.
+- Lemma 1, p. 5: the query's last entry after `ℓ` layers is
+  `-⟨x_{n+1}, w_ℓ⟩`, where `w_0 = 0`,
+  `w_{ℓ+1} = w_ℓ - A_ℓ ∇R(w_ℓ)` and
+  `R(w) = (1/2n) Σ_i (wᵀ x_i - w⋆ᵀ x_i)²`, (9). Proof in Appendix C.1,
+  pp. 33–34.
+
+Column `j` of `P Z M (Zᵀ Q Z)` is `Σ_{i≤n} P z_i (z_iᵀ Q z_j)`. So the
+layer is In-context learning (a)'s `lsa` with keys `z_i`, query `Q z_j`,
+values `P z_i` and the scale `1/n`, and `ahn_layer` writes it so.
+Working the product out, token `j`'s label moves by
+`-(1/n) Σ_i y_i x_iᵀ A x_j = -(1/n) ⟨Aᵀ Σ_i y_i x_i, x_j⟩`. So the step
+is preconditioned by `A_ℓᵀ`, and Lemma 1 as printed holds when each
+`A_ℓ` is symmetric, as in Theorem 2's setting (p. 5). `ahn_forward_gd`
+states the `Aᵀ` form for every token. `ahn_lemma1` is the printed form
+for symmetric `A_ℓ`.
+
+**Route.**
+
+1. The `x` block of every token is fixed: `P z_i` is `0` there
+   (`block_apply` with the zero blocks).
+2. Induction on `l`, for all tokens at once: if token `i` is
+   `(x_i, y_i - ⟨w, x_i⟩)`, then with `y_i = ⟨w⋆, x_i⟩` for `i < N`
+   the current labels of the context are `⟨w⋆ - w, x_i⟩`. The layer
+   moves token `j`'s label by
+   `-(1/N) Σ_{i<N} ⟨w⋆ - w, x_i⟩ ⟨x_i, A x_j⟩ = ⟨Aᵀ ∇R(w), x_j⟩`,
+   with `∇R(w) = (1/N) Σ_i ⟨w - w⋆, x_i⟩ x_i` (`ahn_grad`). So the new
+   label is `y_j - ⟨w - Aᵀ ∇R(w), x_j⟩`.
+3. `ahn_lemma1`: rewrite `matrix_transpose (A l)` to `A l` under `hA`
+   (`path_forall` inside `ahn_gd`), take `i = N` with `y N = 0`, and read
+   the last entry with `fin_app_r`.
+
+`N = 0` makes `/ INR N` a division by zero, and the identity holds
+there too: both sums are empty.
+
+**Lemmas in build order.**
+
+```coq
+Section InContextPreconditioned.
+  Context `{Funext}.
+
+  (* From Attention and gradient descent (a) and In-context learning (a). *)
+  Definition lin_attn {dk dv : nat} (k : nat -> fvec (R := R) dk) (v : nat -> fvec (R := R) dv)
+    (T : nat) (q : fvec dk) : fvec dv
+    := sum_range (fun t => scalar (dot (k t) q) (v t)) T.
+
+  Definition block {a b : nat} (A : matrix (R := R) a a) (B : matrix a b) (C : matrix b a)
+    (D : matrix b b) : matrix (a + b) (a + b)
+    := fin_app a b (fun i => fin_app a b (A i) (B i)) (fun i => fin_app a b (C i) (D i)).
+
+  Definition lsa {d : nat} (WK WQ WV P : matrix (R := R) d d) (e : nat -> fvec d) (N : nat)
+    (z : fvec d) : fvec d
+    := z + matrix_apply P (lin_attn (fun i => matrix_apply WK (e i))
+                             (fun i => matrix_apply WV (e i)) N (matrix_apply WQ z)).
+
+  Context {dx : nat}.
+
+  (** Ahn et al.'s layer (3)-(4) with the parameters (8): [P = block 0 0 0 I₁],
+      [Q = -block A 0 0 0], scaled by [1/N]; keys and values come from the first [N] tokens. *)
+  Definition ahn_layer (A : matrix (R := R) dx dx) (N : nat) (e : nat -> fvec (dx + 1))
+    (z : fvec (dx + 1)) : fvec (dx + 1)
+    := lsa (identity_matrix (dx + 1)) (- block A 0 0 0) (block 0 0 0 (identity_matrix 1))
+         (scalar (/ INR N) (identity_matrix (dx + 1))) e N z.
+
+  (** The tokens after [l] layers; every token, the query included, is updated. *)
+  Fixpoint ahn_tokens (A : nat -> matrix (R := R) dx dx) (N : nat) (e0 : nat -> fvec (dx + 1))
+    (l : nat) : nat -> fvec (dx + 1)
+    := match l with
+       | 0%nat => e0
+       | S l => fun i => ahn_layer (A l) N (ahn_tokens A N e0 l) (ahn_tokens A N e0 l i)
+       end.
+
+  (** The gradient of [R(w) = (1/2N) Σ_{i<N} (⟨w, x_i⟩ - ⟨wstar, x_i⟩)²]. *)
+  Definition ahn_grad (x : nat -> fvec (R := R) dx) (N : nat) (wstar w : fvec dx) : fvec dx
+    := scalar (/ INR N) (sum_range (fun i => scalar (dot w (x i) - dot wstar (x i)) (x i)) N).
+
+  (** Ahn et al. (9): preconditioned gradient descent from [0], the step at [l]
+      preconditioned by [B l]. *)
+  Fixpoint ahn_gd (B : nat -> matrix (R := R) dx dx) (x : nat -> fvec dx) (N : nat)
+    (wstar : fvec dx) (l : nat) : fvec dx
+    := match l with
+       | 0%nat => 0
+       | S l => ahn_gd B x N wstar l
+                - matrix_apply (B l) (ahn_grad x N wstar (ahn_gd B x N wstar l))
+       end.
+
+  (** Ahn et al., Lemma 1, with [A_lᵀ]: after [l] layers every token [(x_i, y_i)] is
+      [(x_i, y_i - ⟨w_l, x_i⟩)], when the first [N] labels are [⟨wstar, x_i⟩]. *)
+  Theorem ahn_forward_gd (A : nat -> matrix (R := R) dx dx) (x : nat -> fvec dx) (y : nat -> R)
+    (N : nat) (wstar : fvec dx) (hy : forall i, (i < N)%nat -> y i = dot wstar (x i))
+    (l i : nat)
+    : ahn_tokens A N (fun j => fin_app dx 1 (x j) (fun _ => y j)) l i
+      = fin_app dx 1 (x i)
+          (fun _ => y i - dot (ahn_gd (fun k => matrix_transpose (A k)) x N wstar l) (x i)).
+  Admitted.
+
+  (** Ahn et al.'s statement, for symmetric [A_l]: the query [N], its label [0], reads
+      [-⟨x_N, w_l⟩] in its last entry. *)
+  Corollary ahn_lemma1 (A : nat -> matrix (R := R) dx dx)
+    (hA : forall l, matrix_transpose (A l) = A l) (x : nat -> fvec dx) (y : nat -> R) (N : nat)
+    (wstar : fvec dx) (hy : forall i, (i < N)%nat -> y i = dot wstar (x i)) (hN : y N = 0)
+    (l : nat)
+    : ahn_tokens A N (fun j => fin_app dx 1 (x j) (fun _ => y j)) l N (fin_r dx 1 (inr tt))
+      = - dot (x N) (ahn_gd A x N wstar l).
+  Admitted.
+End InContextPreconditioned.
+```
+
+**Already in Quince.**
+
+- In-context learning (a), when present: `lin_attn`, `block`,
+  `block_apply`, `lsa`.
+- `Algebra/MatrixTranspose` (`matrix_transpose`), `Algebra/MatrixRing`
+  (`matrix_apply`, `ismodulehom_matrix_apply`);
+  `Hierarchy/FinBlocks` (`fin_app`, `fin_r`, `fin_app_l`, `fin_app_r`);
+  `LinearAlgebra/BlockVector` (`dot_app`, `sum_fin_split`).
+
+**Obstacles.**
+
+- Lemma 1 has `A_ℓ` where the layer applies `A_ℓᵀ`. The proof in C.1
+  (p. 33) writes the label update as `Σ_j x_iᵀ A_k x_j y_j`, with the
+  indices of `x_iᵀ A x_j` exchanged, which is where the transpose is
+  lost.
+- Lemma 1 defines `w_{ℓ+1}` for `ℓ = 1, …, L - 1`, leaving `w_1`
+  undefined; the recursion here starts at `ℓ = 0`.
+- C.1's last steps (p. 34) carry an extra factor `1/n` in
+  `w_{k+1} = w_k - (1/n) A_k ∇R(w_k)` and a sign slip in the read-out;
+  the lemma's statement has neither.
+
+**Split.** One batch, in `DeepLearning/InContextGD` or beside it; needs
+(a).
+
+**Checked against.** Ahn et al., arXiv 2306.00297v2, pp. 3–5 and 33–34,
+and the LaTeX source of Lemma 1 and C.1; the transpose worked out here
+from (3), (4) and (8); the statements typechecked at `25c3dc2`, with
+proofs `Admitted`.
+
 ## Far targets
 
 **Statements.**
