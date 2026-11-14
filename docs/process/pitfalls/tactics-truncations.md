@@ -17,7 +17,10 @@ is written and when to add one.
   the proposition first with `pose proof`. The hypothesis is a `pose`d
   definition (use `pose proof ... as b`, or `clearbody b`), or another
   hypothesis's type mentions it (`change` that type to drop the dependency)
-  (2026-11-05).
+  (2026-11-05). With a goal `N (op g.1 (op n.1 (inv g.1)))`, `N` a subgroup and
+  `g` in a subgroup's carrier, it failed although `Trunc_rec` finds the
+  instance: `revert q; apply Trunc_rec; intros [h [m [[ph pm] q]]]` works
+  (`Algebra/NormaliserSecondIso`, 2026-11-14).
 - `destruct p` for a path whose end is not a variable. A closed end, as
   `p : k = 0` from `path_zero_leq_zero_r` or `path_ishprop p idpath`, is
   generalized, so every `0` (every `idpath` of the type) in the goal
