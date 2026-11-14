@@ -72,13 +72,6 @@ Section SimpleQuotient.
 
   (** * 2. The quotient's submodules against those above [N] *)
 
-  Lemma qm_class_merely_surj (q : Q) : merely {m : M & cls m = q}.
-  Proof. revert q. srapply Quotient_ind_hprop. intro m. exact (tr (m; idpath)). Qed.
-
-  (** Two classes agree when the difference lies in [N]. *)
-  Lemma qm_class_path (m m' : M) : cls m = cls m' -> N.1 (plus (- m) m').
-  Proof. exact (related_quotient_paths _ m m'). Qed.
-
   (** The preimage of a submodule of the quotient. *)
   Definition qm_preimage (S : Submodules (R := R) (M := Q)) : SM
     := (fun m => S.1 (cls m); issubmodule_preimage (R := R) cls S.1).
@@ -127,7 +120,7 @@ Section SimpleQuotient.
       + right. apply path_submodules. intro m. split; [intros _; exact tt |]. intros _.
         pose proof (transport (fun S : Submodules (R := R) (M := Q) => S.1 (cls m)) p^ tt) as w.
         revert w. apply Trunc_rec. intros [[z' hz'] e].
-        pose proof (hz _ (qm_class_path z' m e)) as d.
+        pose proof (hz _ (qclass_path_coset (op := plus) (e := zero) (inv := neg) N.1 z' m e)) as d.
         refine (transport z.1 _ (subgroup_op z.1 _ _ hz' d)).
         rewrite (sg_assoc (op := plus)), (group_inv_r (op := plus)). exact (monoid_unit_l m).
   Qed.
@@ -146,7 +139,8 @@ Section SimpleQuotient.
           exact (transport (fun P : SM => P.1 m) p sm).
         * intro e. change (q = 0) in e. destruct e^. exact (subgroup_unit S.1).
       + right. apply path_submodules. intro q. split; [intros _; exact tt |]. intros _.
-        pose proof (qm_class_merely_surj q) as w. revert w. apply Trunc_rec. intros [m e].
+        pose proof (@center _ (issurj_qclass (op := plus) (inv := neg) N.1 q)) as w.
+        revert w. apply Trunc_rec. intros [m e].
         destruct e. exact (transport (fun P : SM => P.1 m) p^ tt).
   Qed.
 

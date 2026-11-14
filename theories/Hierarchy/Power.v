@@ -2,8 +2,9 @@
     [npow x n] is x multiplied n times, by recursion on the exponent.
     A map preserving products and one preserves powers.
     The laws: zero and successor exponents, the unit, addition and
-    multiplication of exponents under a monoid; the power of a product
-    under a commutative monoid; [0 ^ (S n) = 0] under a semiring;
+    multiplication of exponents under a monoid, and for commuting [x]
+    and [y] the powers commuting and [(x y)ⁿ = xⁿ yⁿ]; their case of a
+    commutative monoid; [0 ^ (S n) = 0] under a semiring;
     non-negativity under an ordered ring and positivity under a strictly
     ordered ring. Reals/Pow is this definition at [R] under Rocq
     Stdlib's names.
@@ -87,6 +88,35 @@ Section PowerMonoid.
     - exact (npow_add x n (m * n) @ ap (mult (npow x n)) IH).
   Qed.
 
+  (** Powers of commuting elements commute, and the power of their
+      product is the product of their powers. *)
+  Lemma commute_pow_r (x y : A) (c : x * y = y * x) (n : nat)
+    : x * npow y n = npow y n * x.
+  Proof.
+    induction n as [| n IH].
+    - exact (monoid_unit_r x @ (monoid_unit_l x)^).
+    - change (x * (y * npow y n) = (y * npow y n) * x).
+      refine (sg_assoc _ _ _ @ ap (fun w => w * _) c @ (sg_assoc _ _ _)^ @ _).
+      exact (ap (mult y) IH @ sg_assoc _ _ _).
+  Qed.
+
+  Lemma commute_pow (x y : A) (c : x * y = y * x) (i j : nat)
+    : npow x i * npow y j = npow y j * npow x i.
+  Proof. apply commute_pow_r. exact (commute_pow_r y x c^ i)^. Qed.
+
+  Lemma pow_op_commute (x y : A) (c : x * y = y * x) (n : nat)
+    : npow (x * y) n = npow x n * npow y n.
+  Proof.
+    induction n as [| n IH].
+    - exact (monoid_unit_l (op := mult) (unit := one) one)^.
+    - change ((x * y) * npow (x * y) n = (x * npow x n) * (y * npow y n)).
+      refine (ap (mult (x * y)) IH @ (sg_assoc x y (npow x n * npow y n))^ @ ap (mult x) _
+                @ sg_assoc x (npow x n) (y * npow y n)).
+      exact (sg_assoc (op := mult) y (npow x n) (npow y n)
+               @ ap (fun w : A => w * npow y n) (commute_pow_r y x c^ n)
+               @ (sg_assoc (op := mult) (npow x n) y (npow y n))^).
+  Qed.
+
 End PowerMonoid.
 
 (** * 3. Laws under a commutative monoid *)
@@ -96,16 +126,10 @@ Section PowerCommutativeMonoid.
   Context {A : Type} `{Mult A, One A} `{!IsCommutativeMonoid (A := A) mult one}.
 
   Lemma npow_mult_distrib (x y : A) (n : nat) : npow (x * y) n = npow x n * npow y n.
-  Proof.
-    induction n as [| n IH].
-    - exact (monoid_unit_l (op := mult) (unit := one) one)^.
-    - exact (ap (mult (x * y)) IH @ commonoid_interchange x y _ _).
-  Qed.
+  Proof. exact (pow_op_commute x y (commonoid_comm x y) n). Qed.
 
   Lemma npow_comm (x y : A) (n : nat) : x * npow y n = npow y n * x.
-  Proof.
-    exact (commonoid_comm x (npow y n)).
-  Qed.
+  Proof. exact (commute_pow_r x y (commonoid_comm x y) n). Qed.
 
 End PowerCommutativeMonoid.
 

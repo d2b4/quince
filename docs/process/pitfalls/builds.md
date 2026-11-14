@@ -7,7 +7,8 @@ is written and when to add one.
   time, after a change to a widely imported file, even a comment edit (`Reals/`,
   `Hierarchy/`, `Categories/BinProduct`, `Topology/Base`, `Topology/Metric`: 735
   dependents): the rebuild of most of the library is only slow, over 25 minutes in the
-  worst case, and dune keeps what it built. A second 124 is not yet a hang. Run `timeout
+  worst case (over 30 at `-j2` after a `Hierarchy/Power` change, 2026-11-14), and dune
+  keeps what it built. A second 124 is not yet a hang. Run `timeout
   560 opam exec --switch=. -- dune build -j8` as its own command until it exits 0, then
   `verify.py`, which then has little to rebuild. If no `.vo` appears, `ps` may show a
   `rocqworker ... -l AssumptionsN.v` child of this session's dune: the theories are built

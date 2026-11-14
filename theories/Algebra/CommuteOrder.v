@@ -1,6 +1,6 @@
 (** Orders of products of commuting elements of a monoid. If [x y = y x]
     then powers of [x] commute with powers of [y] and
-    [(x y)ⁿ = xⁿ yⁿ]. If [x] and [y] commute and have coprime orders [a]
+    [(x y)ⁿ = xⁿ yⁿ] ([Hierarchy.Power]). If [x] and [y] commute and have coprime orders [a]
     and [b], then [x y] has order [a b]: from [(x y)ʲ = e], raising to
     the power [b] gives [x^(b j) = e], so [a | b j] and [a | j] by
     Gauss's lemma; likewise [b | j], so [a b | j]. In a commutative
@@ -21,9 +21,8 @@
     group. Nothing is copied.
 
     Contents:
-    1. Powers of commuting elements
-    2. Coprime orders
-    3. A common multiple of two orders
+    1. Coprime orders
+    2. A common multiple of two orders
 
     Layer: Algebra.
 
@@ -52,34 +51,7 @@ Section CommuteOrder.
   Local Notation IsOrderOf := (@MonoidOrder.IsOrderOf A op e).
   Local Notation ord := (order_of (op := op) (e := e)).
 
-  (** * 1. Powers of commuting elements *)
-
-  Lemma commute_pow_r (x y : A) (c : op x y = op y x) (n : nat)
-    : op x (pow y n) = op (pow y n) x.
-  Proof.
-    induction n as [| n IH].
-    - exact (monoid_unit_r x @ (monoid_unit_l x)^).
-    - change (pow y n.+1) with (op y (pow y n)).
-      refine (sg_assoc _ _ _ @ ap (fun w => op w _) c @ (sg_assoc _ _ _)^ @ _).
-      exact (ap (op y) IH @ sg_assoc _ _ _).
-  Qed.
-
-  Lemma commute_pow (x y : A) (c : op x y = op y x) (i j : nat)
-    : op (pow x i) (pow y j) = op (pow y j) (pow x i).
-  Proof. apply commute_pow_r. exact (commute_pow_r y x c^ i)^. Qed.
-
-  Lemma pow_op_commute (x y : A) (c : op x y = op y x) (n : nat)
-    : pow (op x y) n = op (pow x n) (pow y n).
-  Proof.
-    induction n as [| n IH].
-    - exact (monoid_unit_l e)^.
-    - change (op (op x y) (pow (op x y) n) = op (op x (pow x n)) (op y (pow y n))).
-      rewrite IH. refine ((sg_assoc _ _ _)^ @ ap (op x) _ @ sg_assoc _ _ _).
-      refine (sg_assoc _ _ _ @ ap (fun w => op w _) _ @ (sg_assoc _ _ _)^).
-      exact (commute_pow_r y x c^ n).
-  Qed.
-
-  (** * 2. Coprime orders *)
+  (** * 1. Coprime orders *)
 
   (** If [(x y)ʲ = e] and [y] has order [b], then [x^(b j) = e]. *)
   Lemma pow_unit_of_op (x y : A) (b j : nat) (c : op x y = op y x) (hy : IsOrderOf y b)
@@ -142,7 +114,7 @@ Section CommonOrder.
   Local Notation pow := (@npow A op e).
   Local Notation IsOrderOf := (@MonoidOrder.IsOrderOf A op e).
 
-  (** * 3. A common multiple of two orders *)
+  (** * 2. A common multiple of two orders *)
 
   (** Some element has a positive order that [a] and [b] divide. *)
   Definition CommonMultipleOrder (a b : nat) : Type

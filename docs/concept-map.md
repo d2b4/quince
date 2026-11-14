@@ -99,21 +99,3 @@ reading lists of sections 22–32, with proof ideas, are under
 ## Known defects, in the order the process takes them
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
-
-**S9-13.** `Algebra/SimpleModule`'s `qm_class_merely_surj` (`merely {m & cls m = q}`)
-and `qm_class_path` (`cls m = cls m' → N (-m + m')`) restate
-`QuotientGroup.issurj_qclass` and `QuotientGroup.qclass_path_coset` at `op := plus`,
-since `coset N x y` is `N (op (inv x) y)`. What it costs: little, two lemmas only
-`SimpleModule` uses; but a module file that misses the group lemmas proves them a
-third time. Builds on it: nothing outside `SimpleModule`. Fix, in a small batch
-(it may ride with S9-14): use the `QuotientGroup` lemmas at their use sites and
-delete the two.
-
-**S9-14.** `Algebra/CommuteOrder.pow_op_commute` (`x y = y x` gives
-`(x y)ⁿ = xⁿ yⁿ` in any monoid) generalises `Hierarchy/Power.npow_mult_distrib`,
-stated for a commutative monoid, and its helpers `commute_pow_r` and `commute_pow`
-are about powers, not orders. What it costs: a session wanting the commuting form
-looks in `Power` and does not find it. Builds on it: `npow_mult_distrib`'s users
-keep its statement. Fix, in a small batch: move `commute_pow_r`, `commute_pow` and
-`pow_op_commute` to `Hierarchy/Power` (its `Mult`/`One` classes against `CommuteOrder`'s
-`op` and `e` may need a restatement there) and derive `npow_mult_distrib` from them.

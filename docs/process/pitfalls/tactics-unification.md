@@ -85,6 +85,12 @@ is written and when to add one.
   application in one definition and refer to the constant; `pose proof` the
   lemma and `generalize` its term; give one endpoint; `unfold` the
   composites first; close the `ap` step separately (2026-11-06).
+- `sg_assoc y (npow x n) (npow y n)` with its `op` left implicit, in a
+  section over `Mult A` and `IsMonoid mult one`, as the second step of a
+  path chain: "Stack overflow" in a build, a timeout in the `rocq` server,
+  though the same lemma in the first step of the chain went through. Name
+  the operation, `sg_assoc (op := mult) ...`, and bind the `ap` function's
+  variable at its type, `fun w : A => w * npow y n` (2026-11-14).
 - A `refine` or `exact` hole for `?P` solved with the wrong value or
   family (`pdef_pret _` by the last value in scope, `ap _ p` picking a
   tuple, `transport_pp` picking `trunctype_type`, a side function `s := fun
