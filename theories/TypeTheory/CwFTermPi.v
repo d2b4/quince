@@ -27,8 +27,8 @@
 
 From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import UniqueChoice.
-From Quince.TypeTheory Require Import CwF CwFWeaken CwFCalculus CwFCalculusBoundary
-  CwFTermClasses CwFTermCategory CwFTermTypes CwFTermTerms CwFTermModel.
+From Quince.TypeTheory Require Import CwFWeaken CwFCalculus CwFTermClasses CwFTermCategory
+  CwFTermTypes CwFTermTerms CwFTermModel.
 
 Section PiType.
 

@@ -23,10 +23,9 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Spaces.Nat.Core.
+From HoTT Require Import Basics Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets.
-From Quince.Categories Require Import Category RelativeMonad RelativeModule
-  RelativeModuleConstructions.
+From Quince.Categories Require Import Category RelativeModule RelativeModuleConstructions.
 From Quince.TypeTheory Require Import Binding Substitution SyntaxMonad.
 
 Section SyntaxModule.

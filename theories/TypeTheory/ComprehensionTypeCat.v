@@ -31,10 +31,8 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Categories Require Import Category Functor Elements Equalizer CartesianMorphism
-  ElementsFibration.
+From HoTT Require Import Basics.
+From Quince.Categories Require Import Category Functor Equalizer ElementsFibration.
 From Quince.TypeTheory Require Import CwF TypeCategory TypeCategoryLift ComprehensionCat.
 
 Section ComprehensionTypeCat.

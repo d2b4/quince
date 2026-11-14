@@ -32,9 +32,9 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core Colimits.Quotient.
-From Quince.Hierarchy Require Import List Operations Notations.
-From Quince.Categories Require Import Category Functor Elements.
+From HoTT Require Import Basics Colimits.Quotient.
+From Quince.Hierarchy Require Import List.
+From Quince.Categories Require Import Category Functor.
 From Quince.TypeTheory Require Import CwF CwFMorphism CwFTransport NaturalModelCwF SimplyTyped
   CwFArrow CwFArrowLaws FreeSCwF SimplyTypedTuples FreeSCwFInitial SimpleTypes SimpleLambda
   SimpleLambdaQuot LambdaCwF LambdaInterp LambdaCwFMor FreeLambdaMor.

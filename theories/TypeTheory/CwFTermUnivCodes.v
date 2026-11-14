@@ -32,10 +32,9 @@
 
 From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import UniqueChoice.
-From Quince.TypeTheory Require Import CwF CwFWeaken CwFUniverse CwFUniverseCodes CwFUniverseSigma
-  CwFUniverseStr CwFCalculus CwFCalculusBoundary CwFTermClasses CwFTermCategory CwFTermTypes
-  CwFTermTerms CwFTermModel CwFTermUnitId CwFTermPi CwFTermLam CwFTermSigma CwFTermProj
-  CwFTermUniv.
+From Quince.TypeTheory Require Import CwFUniverseCodes CwFUniverseSigma CwFUniverseStr CwFCalculus
+  CwFCalculusBoundary CwFTermClasses CwFTermCategory CwFTermTypes CwFTermTerms CwFTermModel
+  CwFTermUnitId CwFTermPi CwFTermLam CwFTermSigma CwFTermProj CwFTermUniv.
 
 Section UnivCodes.
 

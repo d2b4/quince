@@ -28,12 +28,11 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core Colimits.Quotient.
-From Quince.Hierarchy Require Import List Operations Notations.
-From Quince.Categories Require Import Category Functor Elements.
-From Quince.TypeTheory Require Import CwF CwFMorphism CwFTransport CwFWeaken NaturalModelCwF
-  SimplyTyped CwFArrow FreeSCwF SimplyTypedTuples SimpleTypes SimpleLambda SimpleLambdaSubst
-  SimpleLambdaQuot LambdaCwF LambdaInterp.
+From HoTT Require Import Basics Truncations.Core Colimits.Quotient.
+From Quince.Hierarchy Require Import List.
+From Quince.Categories Require Import Category Functor.
+From Quince.TypeTheory Require Import CwF CwFMorphism CwFTransport CwFWeaken SimplyTyped CwFArrow
+  SimplyTypedTuples SimpleTypes SimpleLambda SimpleLambdaQuot LambdaCwF LambdaInterp.
 
 Section Mor.
 

@@ -25,7 +25,6 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Operations Notations.
 From Quince.Categories Require Import Category Functor NaturalTransformation Presheaf Elements.
 From Quince.TypeTheory Require Import CwF PresheafTypes PresheafTerms.
 

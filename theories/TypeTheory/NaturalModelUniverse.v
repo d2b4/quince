@@ -23,7 +23,6 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations.
 From Quince.Categories Require Import Category Functor NaturalTransformation Terminal Yoneda.
 From Quince.TypeTheory Require Import CwF NaturalModel.
 

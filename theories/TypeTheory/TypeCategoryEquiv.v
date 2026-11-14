@@ -29,10 +29,9 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Operations Notations.
 From Quince.Categories Require Import Category Functor.
-From Quince.TypeTheory Require Import CwF NaturalModel TypeCategory TypeCategoryOfModel
-  SectionTerms ModelOfTypeCategory TermStructure TermStructureIso.
+From Quince.TypeTheory Require Import NaturalModel TypeCategory TypeCategoryOfModel TermStructure
+  TermStructureIso.
 
 (** * 1. A relation with unique partners is an equivalence *)
 

@@ -27,7 +27,7 @@
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets.
-From Quince.Categories Require Import Category RelativeMonad RelativeMonadMor.
+From Quince.Categories Require Import RelativeMonadMor.
 From Quince.TypeTheory Require Import Binding Substitution SyntaxMonad.
 
 (** * 1. Signature morphisms and the translation of terms *)

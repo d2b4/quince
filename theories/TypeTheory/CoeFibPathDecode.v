@@ -26,12 +26,10 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Categories Require Import Category Functor NaturalTransformation Presheaf Elements
-  RelativeKleisli.
+From Quince.Categories Require Import Category Functor NaturalTransformation RelativeKleisli.
 From Quince.TypeTheory Require Import CartesianCube CubeSieve CubeCofibration PresheafTypes
-  KanFamily KanStructure KanSubst KanPiApp KanFill KanCoe KanJoin KanCapRead GlueEquivStr
-  LineEnds LineGenEl LineGenElEnd CoeMap CoePartial CoeSquare CoeExtend CoeFibreTube
-  CoeFibrePath FibUniverse FibDecode CoeExtDecode.
+  KanFamily KanStructure KanSubst KanPiApp KanCapRead GlueEquivStr LineEnds LineGenEl LineGenElEnd
+  CoeMap CoeExtend CoeFibreTube CoeFibrePath FibUniverse FibDecode CoeExtDecode.
 
 Section CoeFibPathDecode.
 

@@ -28,7 +28,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Categories Require Import Category Functor Presheaf Yoneda.
+From Quince.Categories Require Import Category Functor Yoneda.
 From Quince.TypeTheory Require Import CartesianCube CubeSieve PresheafPiData KanFamily KanStructure
   CwF KanCwF FibUniverse UnivCompCap UnivCodeSubst.
 

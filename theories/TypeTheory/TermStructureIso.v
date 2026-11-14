@@ -23,7 +23,6 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Operations Notations.
 From Quince.Categories Require Import Category Functor NaturalTransformation.
 From Quince.TypeTheory Require Import CwF NaturalModel TypeCategory TypeCategoryLift
   TypeCategoryOfModel SectionTerms ModelOfTypeCategory TermStructure TermStructurePath.

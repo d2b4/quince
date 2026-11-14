@@ -18,7 +18,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Categories Require Import Category Functor Presheaf Elements.
+From Quince.Categories Require Import Category Functor Elements.
 From Quince.TypeTheory Require Import CartesianCube CubeSieve CubeCofibration PresheafTypes
   KanFamily KanStructure KanPiApp PresheafPartialMap GlueEquivStr.
 

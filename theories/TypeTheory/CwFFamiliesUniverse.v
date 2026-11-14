@@ -32,9 +32,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Categories Require Import Category Terminal.
-From Quince.TypeTheory Require Import CwF CwFFamilies CwFUnit CwFFamiliesUnitId CwFUniverse
+From Quince.Categories Require Import Terminal.
+From Quince.TypeTheory Require Import CwFFamilies CwFFamiliesUnitId CwFUniverse
   CwFUniverseHierarchy.
 
 (** * 1. Universes in the families model *)

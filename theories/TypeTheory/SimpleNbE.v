@@ -23,7 +23,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Colimits.Quotient.
+From HoTT Require Import Basics Colimits.Quotient.
 From Quince.Hierarchy Require Import List.
 From Quince.TypeTheory Require Import SimpleTypes FreeSCwF SimpleLambda SimpleLambdaSubst
   SimpleConversion SimpleLambdaQuot SimpleNormal SimpleNbEModel.

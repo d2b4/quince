@@ -22,10 +22,10 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types.
-From Quince.Categories Require Import Category Functor NaturalTransformation Presheaf Elements.
-From Quince.TypeTheory Require Import CwF CartesianCube PresheafTypes PresheafCwF KanStructure
-  KanSubst KanCwF FibUniverse FibDecode FibCode FibCodeDecode.
+From HoTT Require Import Basics.
+From Quince.Categories Require Import Category Functor NaturalTransformation Elements.
+From Quince.TypeTheory Require Import CwF CartesianCube PresheafTypes KanStructure KanSubst KanCwF
+  FibUniverse FibDecode FibCode FibCodeDecode.
 
 Section FibCodeSubst.
 

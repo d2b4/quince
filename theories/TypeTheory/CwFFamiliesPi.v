@@ -22,8 +22,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Operations Notations.
-From Quince.TypeTheory Require Import CwF CwFFamilies CwFWeaken CwFPi.
+From Quince.TypeTheory Require Import CwFFamilies CwFPi.
 
 Section FamiliesPi.
 

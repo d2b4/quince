@@ -28,10 +28,10 @@
 
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import FinSets.
-From Quince.Categories Require Import Category Functor NaturalTransformation Presheaf Elements
-  Yoneda RelativeKleisli.
+From Quince.Categories Require Import Category Functor NaturalTransformation Presheaf
+  RelativeKleisli.
 From Quince.TypeTheory Require Import CartesianCube CubicalSet CubeSieve CubeCofibration
-  PresheafTypes PresheafCwF PresheafCofType KanFamily.
+  PresheafCofType KanFamily.
 
 Section IntervalCof.
 

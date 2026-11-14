@@ -33,7 +33,7 @@ From Quince.Hierarchy Require Import FinSets.
 From Quince.Categories Require Import Category Functor NaturalTransformation Iso Terminal
   BinProduct Exponential CartesianMonoidal ObjectPower RelativeKleisli.
 From Quince.Combinatorics Require Import FinArith.
-From Quince.TypeTheory Require Import SyntaxMonad CartesianCube.
+From Quince.TypeTheory Require Import CartesianCube.
 
 (** * 1. The reading of the cube category *)
 

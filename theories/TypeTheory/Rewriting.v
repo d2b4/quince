@@ -32,7 +32,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types.
+From HoTT Require Import Basics.
 From Quince.Combinatorics Require Import GraphPaths.
 
 (** * 1. Reduction and conversion *)

@@ -17,8 +17,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Operations Notations.
+From HoTT Require Import Basics.
 From Quince.Categories Require Import Category Functor NaturalTransformation Presheaf Elements
   Yoneda.
 From Quince.TypeTheory Require Import CwF CwFWeaken CwFPi PresheafTypes PresheafTerms

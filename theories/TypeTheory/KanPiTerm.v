@@ -28,10 +28,9 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Categories Require Import Category Functor Presheaf Elements Yoneda RelativeKleisli.
+From Quince.Categories Require Import Category Functor Elements RelativeKleisli.
 From Quince.TypeTheory Require Import CartesianCube CubeSieve CubeCofibration PresheafTypes
-  PresheafTerms PresheafCwF PresheafPiData PresheafPi KanFamily KanStructure KanFill KanCoe
-  KanSigma KanPiApp KanPiValue.
+  PresheafCwF PresheafPiData PresheafPi KanFamily KanStructure KanCoe KanPiApp KanPiValue.
 
 Section KanPiTerm.
 

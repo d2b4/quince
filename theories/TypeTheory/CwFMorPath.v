@@ -21,7 +21,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Categories Require Import Category Functor Elements FunctorPath.
+From Quince.Categories Require Import Category Functor FunctorPath.
 From Quince.TypeTheory Require Import CwF NaturalModelCwF CwFUnit CwFIdentity CwFPi CwFSigma
   CwFMorphism CwFTransport CwFMorUnitId CwFMorPi CwFMorSigma CwFMorAgree.
 

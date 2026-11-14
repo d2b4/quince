@@ -27,11 +27,11 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import List Operations Notations.
-From Quince.Categories Require Import Category Functor Elements.
-From Quince.TypeTheory Require Import CwF SimplyTyped NaturalModelCwF CwFWeaken CwFTransport
-  CwFArrow CwFArrowLaws FreeSCwF SimplyTypedTuples SimpleTypes SimpleLambda SimpleLambdaSubst
+From HoTT Require Import Basics.
+From Quince.Hierarchy Require Import List.
+From Quince.Categories Require Import Category Functor.
+From Quince.TypeTheory Require Import CwF SimplyTyped NaturalModelCwF CwFWeaken CwFArrow
+  CwFArrowLaws FreeSCwF SimplyTypedTuples SimpleTypes SimpleLambda SimpleLambdaSubst
   SimpleConversion.
 
 Section Interp.

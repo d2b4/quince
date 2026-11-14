@@ -28,12 +28,10 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Categories Require Import Category Functor.
-From Quince.TypeTheory Require Import CwF NaturalModelCwF CwFUnit CwFPi CwFSigma CwFUniverse
-  CwFUniverseCodes CwFUniverseSigma CwFMorphism CwFMorUniv CwFMorUnivCodes CwFCalculus
-  CwFCalculusBoundary CwFTermClasses CwFTermCategory CwFTermTypes CwFTermTerms CwFTermModel
-  CwFTermUnitId CwFTermLam CwFTermProj CwFTermUniv CwFTermUnivCodes CwFMorAgree CwFMorAgreeUniv
-  CwFMorAgreeUnivCodes CwFTermAgree.
+From Quince.Categories Require Import Category.
+From Quince.TypeTheory Require Import CwF CwFUnit CwFPi CwFSigma CwFUniverse CwFUniverseCodes
+  CwFUniverseSigma CwFMorphism CwFMorUniv CwFMorUnivCodes CwFCalculus CwFTermClasses CwFTermModel
+  CwFTermUniv CwFTermUnivCodes CwFMorAgreeUniv CwFMorAgreeUnivCodes CwFTermAgree.
 
 (** * 1. Closure under the universe *)
 

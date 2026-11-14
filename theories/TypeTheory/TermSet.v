@@ -23,8 +23,8 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Spaces.Nat.Core Types.IWType HFiber
-  Truncations.Core Modalities.ReflectiveSubuniverse.
+From HoTT Require Import Basics Types Spaces.Nat.Core HFiber Truncations.Core
+  Modalities.ReflectiveSubuniverse.
 From Quince.Hierarchy Require Import FinSets.
 From Quince.TypeTheory Require Import Binding.
 

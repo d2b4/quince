@@ -35,8 +35,8 @@ From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import FinSets.
 From Quince.Categories Require Import Category Functor RelativeMonad RelativeMonadMor
   RelativeKleisli RelativeKleisliMor.
-From Quince.TypeTheory Require Import SyntaxMonad CartesianCube CubicalSet MonotoneBool
-  DedekindCube DeMorganBool.
+From Quince.TypeTheory Require Import SyntaxMonad CartesianCube CubicalSet DedekindCube
+  DeMorganBool.
 
 Section DeMorganCube.
 

@@ -20,9 +20,8 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Categories Require Import Category Functor Equalizer.
+From HoTT Require Import Basics.
+From Quince.Categories Require Import Category Functor.
 From Quince.TypeTheory Require Import CwF TypeCategory.
 
 (** * 1. The algebra of [Δ] *)

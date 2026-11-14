@@ -17,10 +17,10 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Categories Require Import Category Functor.
-From Quince.TypeTheory Require Import CwF NaturalModelCwF CwFMorphism CwFPi CwFMorPi CwFCalculus
-  CwFCalculusBoundary CwFTermClasses CwFTermCategory CwFTermTypes CwFTermTerms CwFTermModel
-  CwFTermPi CwFTermLam CwFMorAgree CwFMorAgreePi CwFTermAgree.
+From Quince.Categories Require Import Category.
+From Quince.TypeTheory Require Import CwF CwFMorphism CwFPi CwFMorPi CwFCalculus
+  CwFCalculusBoundary CwFTermClasses CwFTermCategory CwFTermModel CwFTermPi CwFTermLam
+  CwFMorAgreePi CwFTermAgree.
 
 Section AgreePi.
 

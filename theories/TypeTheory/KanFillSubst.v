@@ -21,10 +21,9 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Categories Require Import Category Functor NaturalTransformation Presheaf Elements.
+From Quince.Categories Require Import Category Functor NaturalTransformation Elements.
 From Quince.TypeTheory Require Import CartesianCube CubeSieve CubeCofibration PresheafTypes
-  KanFamily KanStructure KanSubst KanFill KanFillValue KanCapRead KanPiApp GlueEquivStr
-  CoeExtend IdEquivStr.
+  KanFamily KanStructure KanSubst KanFill KanFillValue KanPiApp GlueEquivStr CoeExtend IdEquivStr.
 
 Section KanFillSubst.
 

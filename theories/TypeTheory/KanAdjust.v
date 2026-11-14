@@ -24,11 +24,10 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Categories Require Import Category Functor NaturalTransformation Presheaf Elements
-  RelativeKleisli.
+From Quince.Categories Require Import Category Functor NaturalTransformation RelativeKleisli.
 From Quince.TypeTheory Require Import CwF PresheafTypes PresheafCwF CartesianCube CubeSieve
-  CubeCofibration KanFamily KanStructure KanSubst KanPiApp KanCoe KanJoin KanCapRead
-  PresheafCofType GlueUnglueNat GlueEquivLift GlueEquivFam KanAdjustFill.
+  CubeCofibration KanFamily KanStructure KanSubst KanPiApp KanJoin KanCapRead PresheafCofType
+  GlueUnglueNat GlueEquivFam KanAdjustFill.
 
 Section KanAdjust.
 

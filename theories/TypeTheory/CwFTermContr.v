@@ -27,10 +27,9 @@
 
 From HoTT Require Import Basics Types.
 From Quince.Categories Require Import Category Functor.
-From Quince.TypeTheory Require Import CwF NaturalModelCwF CwFUnit CwFIdentity CwFPi CwFSigma
-  CwFMorphism CwFMorUnitId CwFMorPi CwFMorSigma CwFTermCategory CwFTermTypes CwFTermTerms
-  CwFTermModel CwFTermUnitId CwFTermLam CwFTermProj CwFTermMor CwFTermMorUnitId CwFTermMorPi
-  CwFTermMorSigma CwFTermInitial CwFMorPath.
+From Quince.TypeTheory Require Import CwF CwFUnit CwFIdentity CwFPi CwFSigma CwFMorphism
+  CwFMorUnitId CwFMorPi CwFMorSigma CwFTermModel CwFTermUnitId CwFTermLam CwFTermProj CwFTermMor
+  CwFTermMorUnitId CwFTermMorPi CwFTermMorSigma CwFTermInitial CwFMorPath.
 
 Section Contr.
 

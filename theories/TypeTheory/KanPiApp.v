@@ -27,10 +27,9 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Categories Require Import Category Functor Presheaf Elements Yoneda.
-From Quince.TypeTheory Require Import CartesianCube CubeSieve PresheafTypes PresheafTerms
-  PresheafCwF PresheafLift PresheafPiData PresheafPi PresheafPiLam KanFamily KanStructure
-  KanSigma.
+From Quince.Categories Require Import Category Functor Elements Yoneda.
+From Quince.TypeTheory Require Import CartesianCube CubeSieve PresheafTypes PresheafCwF
+  PresheafLift PresheafPiData PresheafPi PresheafPiLam KanFamily KanStructure KanSigma.
 
 (** [psh_pi_ty] with its types read as presheaves of codes. *)
 Definition psh_pi_cpsh `{Funext} (U : HSet) (El : U -> HSet) (K : PreCategory)

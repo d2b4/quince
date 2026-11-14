@@ -25,7 +25,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Categories Require Import Category Functor Elements Comma Glue.
+From Quince.Categories Require Import Category Functor.
 From Quince.TypeTheory Require Import CwF NaturalModelCwF CwFWeaken CwFTransport CwFPi CwFMorPi
   Reducibility ReducibilityCwF ReducibilityPi.
 

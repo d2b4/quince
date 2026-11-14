@@ -24,8 +24,8 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Colimits.Quotient.
-From Quince.Hierarchy Require Import List Operations Notations.
+From HoTT Require Import Basics Colimits.Quotient.
+From Quince.Hierarchy Require Import List.
 From Quince.Categories Require Import Category Functor Terminal Elements Presheaf.
 From Quince.TypeTheory Require Import CwF SimplyTyped CwFArrow SimpleTypes FreeSCwF SimpleLambda
   SimpleLambdaSubst SimpleConversion SimpleLambdaQuot.

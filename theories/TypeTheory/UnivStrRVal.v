@@ -28,12 +28,10 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Categories Require Import Category Functor NaturalTransformation Presheaf Elements
-  Yoneda RelativeKleisli.
+From Quince.Categories Require Import Category Functor NaturalTransformation Yoneda.
 From Quince.TypeTheory Require Import CartesianCube CubeSieve CubeCofibration PresheafTypes
-  PresheafCofType KanFamily KanStructure KanSubst KanPiApp PresheafPartialMap LineEnds CoeMap
-  GlueEquivStr CoeExtend IdEquivStr FibUniverse FibDecode UnivPartial UnivCompType
-  UnivCompTypeVal CpshMapJoin UnivCompMap EquivStrTransport UnivCompStrs IdDecodePush.
+  PresheafCofType KanFamily KanStructure KanSubst KanPiApp GlueEquivStr IdEquivStr FibUniverse
+  UnivPartial UnivCompType UnivCompTypeVal EquivStrTransport UnivCompStrs IdDecodePush.
 
 Section UnivStrRVal.
 

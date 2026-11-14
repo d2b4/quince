@@ -21,9 +21,9 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types.
+From HoTT Require Import Basics.
 From Quince.Hierarchy Require Import FinSets.
-From Quince.Categories Require Import Category Functor Presheaf Elements RelativeKleisli.
+From Quince.Categories Require Import Category Functor RelativeKleisli.
 From Quince.TypeTheory Require Import CartesianCube CubeCofibration KanFamily KanStructure
   KanPiValue LineEnds.
 

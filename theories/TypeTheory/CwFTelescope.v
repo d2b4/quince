@@ -23,7 +23,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
-From Quince.Categories Require Import Category Functor Elements.
+From Quince.Categories Require Import Category Functor.
 From Quince.TypeTheory Require Import CwF.
 
 (** * 1. Partial values *)

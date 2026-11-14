@@ -33,7 +33,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Categories Require Import Category Functor Elements.
+From Quince.Categories Require Import Category Functor.
 From Quince.TypeTheory Require Import CwF CwFUniverseStr CwFUnit CwFIdentity CwFPi CwFSigma CwFCalculus
   CwFTelescope CwFInterp CwFSoundness CwFMorphism CwFTermCategory CwFTermTypes CwFTermTerms CwFTermModel
   CwFTermInterp CwFTermInterpSub CwFTermInterpLaws.

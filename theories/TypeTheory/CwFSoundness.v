@@ -30,9 +30,9 @@
 
 From HoTT Require Import Basics Types.Bool.
 From Quince.Categories Require Import Category Functor.
-From Quince.TypeTheory Require Import CwF CwFUniverseStr CwFUnit CwFIdentity CwFPi CwFSigma CwFCalculus
-  CwFTelescope CwFInterp CwFSound CwFSoundSub CwFSoundUnitId CwFSoundPi CwFSoundSigma
-  CwFValueUniv CwFSoundUniv CwFSoundCodes.
+From Quince.TypeTheory Require Import CwF CwFUniverseStr CwFUnit CwFIdentity CwFPi CwFSigma
+  CwFCalculus CwFTelescope CwFInterp CwFSound CwFSoundSub CwFSoundUnitId CwFSoundPi CwFSoundSigma
+  CwFSoundUniv CwFSoundCodes.
 
 Section Soundness.
 

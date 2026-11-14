@@ -26,9 +26,9 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types.
+From HoTT Require Import Basics.
 From Quince.Hierarchy Require Import Lattice.
-From Quince.Categories Require Import Category Functor Presheaf Elements.
+From Quince.Categories Require Import Category Functor Elements.
 From Quince.TypeTheory Require Import CartesianCube CubeSieve CubeCofibration PresheafTypes
   KanFamily KanStructure KanFill KanCoe KanPiApp KanPathRead KanJoin.
 

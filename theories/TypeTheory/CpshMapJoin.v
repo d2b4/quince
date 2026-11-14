@@ -27,10 +27,9 @@
 
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import Lattice.
-From Quince.Categories Require Import Category Functor NaturalTransformation Presheaf Elements
-  Yoneda.
-From Quince.TypeTheory Require Import CartesianCube CubeSieve PresheafTypes PresheafCwF
-  PresheafCofType KanPiApp KanJoin PresheafPartialMap UnivPartial UnivCompType.
+From Quince.Categories Require Import Category Functor NaturalTransformation Elements Yoneda.
+From Quince.TypeTheory Require Import CartesianCube CubeSieve PresheafTypes PresheafCofType
+  KanPiApp PresheafPartialMap UnivPartial UnivCompType.
 
 Section CpshMapJoin.
 

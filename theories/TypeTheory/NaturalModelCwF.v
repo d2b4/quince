@@ -24,7 +24,6 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types HFiber.
-From Quince.Hierarchy Require Import Operations Notations.
 From Quince.Categories Require Import Category Functor NaturalTransformation Terminal Elements.
 From Quince.TypeTheory Require Import CwF NaturalModel.
 

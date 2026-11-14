@@ -25,7 +25,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import FinSets Operations Notations.
+From Quince.Hierarchy Require Import FinSets.
 From Quince.Categories Require Import Category Functor Terminal Elements Presheaf.
 From Quince.TypeTheory Require Import CwF SyntaxMonad.
 

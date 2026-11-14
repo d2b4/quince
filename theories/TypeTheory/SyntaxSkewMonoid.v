@@ -23,7 +23,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Colimits.Quotient Spaces.Nat.Core.
+From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import FinSets.
 From Quince.Categories Require Import Category Functor NaturalTransformation FunctorCategory
   RelativeMonad SkewMonoidal SkewMonoid LanSets PointwiseLan PointwiseLanSets LanSkewMonoidal

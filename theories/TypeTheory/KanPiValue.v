@@ -33,9 +33,9 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Categories Require Import Category Functor Presheaf Elements Yoneda.
+From Quince.Categories Require Import Category Functor Elements.
 From Quince.TypeTheory Require Import CartesianCube CubeSieve CubeCofibration PresheafTypes
-  PresheafCwF PresheafPiData KanFamily KanStructure KanFill KanCoe KanSigma KanPiApp.
+  PresheafCwF KanFamily KanStructure KanFill KanCoe KanSigma KanPiApp.
 
 (** [⟨id, r'⟩ · u = u · ⟨id, r' u⟩], the end moved along [u]. *)
 Lemma dim_inst_restrict `{Funext} {j k : nat} (u : hom (cube j) (cube k)) (r' : dim_term k)

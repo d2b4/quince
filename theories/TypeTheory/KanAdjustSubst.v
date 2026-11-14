@@ -23,7 +23,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Categories Require Import Category Functor NaturalTransformation Presheaf Elements.
+From Quince.Categories Require Import Category Functor NaturalTransformation Elements.
 From Quince.TypeTheory Require Import CwF PresheafTypes PresheafCwF CartesianCube CubeSieve
   CubeCofibration KanFamily KanStructure KanSubst KanPiApp KanJoin KanCwF PresheafCofType
   PresheafPartialSubst GlueUnglueNat KanAdjustFill KanAdjust.
