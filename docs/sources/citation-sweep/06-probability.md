@@ -35,52 +35,52 @@ Flajolet and Sedgewick, *Analytic Combinatorics* (book-site PDF, 2008/10/3), Art
 
 Durrett, *Probability: Theory and Examples*, 5th edition (version of January 11, 2019), van Handel's APC 550 notes (2016-12-21), Vershynin, *High-Dimensional Probability*, first edition (author's PDF of 2024-05-20), Ross, arXiv 1109.1880v1, FormalML at `8ee433dc` (batch 133):
 
-- Durrett, Theorem 2.1.8, p. 47: `X₁, …, Xₙ` are independent if their joint distribution function factors; section 6, Independence.
-- Durrett, Theorem 2.1.11, p. 48: independent `(X₁, …, Xₙ)` has law `μ₁ × ⋯ × μₙ`; section 6, Independence.
-- Durrett, Theorem 2.1.15, p. 49: `P(X + Y ≤ z) = ∫ F(z − y) dG(y)` for independent `X`, `Y`, and Theorem 2.1.16, p. 50, the density of the sum; section 6, Independence.
-- Durrett, Example 2.1.14, p. 49: `E(XY) = EX EY` without independence; section 6, The strong law of large numbers (a).
-- Durrett, Theorem 2.3.4, p. 69: a continuous `f` preserves convergence in probability, and for bounded `f`, `E f(Xₙ) → E f(X)`; section 6, Convergence in distribution (b).
-- Durrett, Theorem 2.3.8, p. 70: i.i.d. with `E|Xᵢ| = ∞` gives `P(|Xₙ| ≥ n i.o.) = 1`, so `Sₙ/n` has no finite limit; section 6, The strong law of large numbers (c).
-- Durrett, Theorem 2.4.5, p. 78: i.i.d. with `EX⁺ = ∞`, `EX⁻ < ∞` gives `Sₙ/n → ∞` almost surely; section 6, The strong law of large numbers (c).
-- Durrett, Theorem 2.4.7, p. 78: the renewal theorem, `N_t/t → 1/μ` almost surely; section 6, The strong law of large numbers (c).
-- Durrett, Theorem 4.2.12, p. 222: a non-negative supermartingale converges almost surely, with `E X ≤ E X₀`; section 6, Martingales (b2).
-- Durrett, Example 4.2.13, p. 222: the stopped simple random walk converges almost surely but not in `L¹`; section 6, Martingales (b2).
-- FormalML, `ProbTheory/Martingale.v` line 1023, `is_stopping_time_max`: the maximum of two stopping times is one; section 6, Martingales (a).
-- van Handel, Remark 3.8, p. 51: a conditional sub-Gaussian bound on the moment generating function forces `E[Δₖ | Fₖ₋₁] = 0`; section 6, Concentration (b1b).
-- van Handel, Problems 3.6 and 3.7, p. 53: bin packing, `P[|Bₙ − EBₙ| ≥ t] ≤ 2e^{−2t²/n}`; the supremum of a Rademacher process, where McDiarmid's proxy scales wrongly in `n`; section 6, Concentration (d).
-- Vershynin, Theorem 2.2.5 and Exercise 2.2.8, p. 17: two-sided Hoeffding for weighted Rademacher sums, `2 exp(−t²/(2‖a‖²))`; boosting by majority vote with `N ≥ ln(1/ε)/(2δ²)`; section 6, Concentration (a).
-- Vershynin, Theorems 2.8.1 and 2.8.2, Corollary 2.8.3, pp. 36–37, text: Bernstein for independent mean-zero sub-exponential variables, weighted and averaged; section 6, Concentration (c).
-- Ross, p. 9, through his Proposition 1.2: `d_K(W, Z) ≤ (2/π)^{1/4} √(d_W(W, Z))`, the Kolmogorov distance from the Wasserstein one; section 6, The central limit theorem (c).
+- Durrett, Theorem 2.1.8, p. 47: `X₁, …, Xₙ` are independent if their joint distribution function factors; section 6, Independence. Sort: row (Independence (d)) added.
+- Durrett, Theorem 2.1.11, p. 48: independent `(X₁, …, Xₙ)` has law `μ₁ × ⋯ × μₙ`; section 6, Independence. Sort: row (Independence (d)) added.
+- Durrett, Theorem 2.1.15, p. 49: `P(X + Y ≤ z) = ∫ F(z − y) dG(y)` for independent `X`, `Y`, and Theorem 2.1.16, p. 50, the density of the sum; section 6, Independence. Sort: row (Independence (e)) added.
+- Durrett, Example 2.1.14, p. 49: `E(XY) = EX EY` without independence; section 6, The strong law of large numbers (a). Sort: in row (Finite probability spaces (b)).
+- Durrett, Theorem 2.3.4, p. 69: a continuous `f` preserves convergence in probability, and for bounded `f`, `E f(Xₙ) → E f(X)`; section 6, Convergence in distribution (b). Sort: row (Convergence in distribution (b3)) added. Its second part is present, `Probability/ConvergenceInProbability` (`converges_in_distribution_of_probability`).
+- Durrett, Theorem 2.3.8, p. 70: i.i.d. with `E|Xᵢ| = ∞` gives `P(|Xₙ| ≥ n i.o.) = 1`, so `Sₙ/n` has no finite limit; section 6, The strong law of large numbers (c). Sort: row (The strong law of large numbers (c2)) added.
+- Durrett, Theorem 2.4.5, p. 78: i.i.d. with `EX⁺ = ∞`, `EX⁻ < ∞` gives `Sₙ/n → ∞` almost surely; section 6, The strong law of large numbers (c). Sort: row (The strong law of large numbers (c2)) added.
+- Durrett, Theorem 2.4.7, p. 78: the renewal theorem, `N_t/t → 1/μ` almost surely; section 6, The strong law of large numbers (c). Sort: row (The strong law of large numbers (c3)) added.
+- Durrett, Theorem 4.2.12, p. 222: a non-negative supermartingale converges almost surely, with `E X ≤ E X₀`; section 6, Martingales (b2). Sort: row (Martingales (b2c)) added.
+- Durrett, Example 4.2.13, p. 222: the stopped simple random walk converges almost surely but not in `L¹`; section 6, Martingales (b2). Sort: row (Martingales (b2c)) added.
+- FormalML, `ProbTheory/Martingale.v` line 1023, `is_stopping_time_max`: the maximum of two stopping times is one; section 6, Martingales (a). Sort: in row (Martingales (a2)). `Probability/Filtration` has `isstoppingtime_min` only.
+- van Handel, Remark 3.8, p. 51: a conditional sub-Gaussian bound on the moment generating function forces `E[Δₖ | Fₖ₋₁] = 0`; section 6, Concentration (b1b). Sort: in row (Concentration (b1b)).
+- van Handel, Problems 3.6 and 3.7, p. 53: bin packing, `P[|Bₙ − EBₙ| ≥ t] ≤ 2e^{−2t²/n}`; the supremum of a Rademacher process, where McDiarmid's proxy scales wrongly in `n`; section 6, Concentration (d). Sort: row (Concentration (d3)) added. for bin packing; Problem 3.7 dropped, a remark on the scaling of McDiarmid's proxy.
+- Vershynin, Theorem 2.2.5 and Exercise 2.2.8, p. 17: two-sided Hoeffding for weighted Rademacher sums, `2 exp(−t²/(2‖a‖²))`; boosting by majority vote with `N ≥ ln(1/ε)/(2δ²)`; section 6, Concentration (a). Sort: row (Concentration (a2)) added. for Exercise 2.2.8; Theorem 2.2.5 is present, `Probability/Hoeffding` (`hoeffding_abs` with `aᵢXᵢ ∈ [−|aᵢ|, |aᵢ|]`, `aᵢ ≠ 0`).
+- Vershynin, Theorems 2.8.1 and 2.8.2, Corollary 2.8.3, pp. 36–37, text: Bernstein for independent mean-zero sub-exponential variables, weighted and averaged; section 6, Concentration (c). Sort: row (Concentration (c2)) added.
+- Ross, p. 9, through his Proposition 1.2: `d_K(W, Z) ≤ (2/π)^{1/4} √(d_W(W, Z))`, the Kolmogorov distance from the Wasserstein one; section 6, The central limit theorem (c). Sort: row (The central limit theorem (c3)) added.
 
 StatProofBook at `c93146bf`, FormalML at `8ee433dc`, Axler, *Measure, Integration & Real Analysis* (2020), Durrett, *Probability: Theory and Examples*, 5th edition (version of January 11, 2019) (batch 136):
 
-- StatProofBook P12 (bayes-rule): for mutually exclusive `A₁`, `A₂`, `p(A₁|B)/p(A₂|B) = p(B|A₁)/p(B|A₂) · p(A₁)/p(A₂)`, posterior odds as the Bayes factor times the prior odds; section 6, Probability axioms and elementary theorems.
-- StatProofBook P105 (logreg-pnlo): in logistic regression the log-odds are `lᵢ = log_b [p(xᵢ|yᵢ=1) p(yᵢ=1) / (p(xᵢ|yᵢ=0) p(yᵢ=0))]`, by Bayes' theorem; no file proves it since its citation moved to P72; section 6, Model evidence.
-- StatProofBook P305 (mlr-mll), eq. (v2): `MLL(m) = -(n/2) log(wRSS/n) - (n/2)[1 + log 2π] - ½ log|V|` for `ε ~ N(0, σ²V)`; section 6, Goodness of fit and maximum log-likelihood.
-- StatProofBook P319 (prob-exh2), proof: `p(B₁ ∪ … ∪ Bₙ) = Σᵢ p(Bᵢ) − Σ_{i<n} p(Bᵢ ∩ ⋃_{j>i} Bⱼ)` for any events; section 6, Probability axioms and elementary theorems.
-- Axler, *Measure, Integration & Real Analysis* (2020), 7.23, p. 205: a sequence converging in `Lᵖ` has a subsequence converging almost everywhere, for `1 ≤ p ≤ ∞`; section 6, `Lᵖ` spaces of random variables (a4).
-- Axler (2020), Exercise 7A.9, p. 206: 7.20 also holds for `p ∈ (0, 1)`; section 6, `Lᵖ` spaces of random variables (a4).
-- Axler (2020), Exercise 7A.10, p. 206: 7.23 also holds for `p ∈ (0, 1)`; section 6, `Lᵖ` spaces of random variables (a4).
-- FormalML, `ProbTheory/RandomVariableLinf.v` line 568, `Linfty_norm_const`: `‖c‖∞ = |c|` on a probability space; section 6, `Lᵖ` spaces of random variables (a3).
-- FormalML, `ProbTheory/RandomVariableLpR.v` line 230, `IsLp_bounded`: `|X|ᵖ ≤ Y` with `Y` integrable gives `X ∈ Lᵖ`; section 6, `Lᵖ` spaces of random variables (a1).
-- FormalML `utils/RealAdd.v` line 1691, `power_Ropp`: `power x (−y) = / power x y` for `0 < x`; section 6, `Lᵖ` spaces (a1).
-- FormalML `utils/RealAdd.v` line 1798, `power_lt`: `power x y < power x z` for `1 < x`, `y < z`; section 6, `Lᵖ` spaces (a1).
-- FormalML `utils/RealAdd.v` line 1838, `power_eq_inv`: `power x n = power y n` gives `x = y` for `n ≠ 0`, `x, y ≥ 0`; section 6, `Lᵖ` spaces (a1).
-- FormalML `utils/RealAdd.v` lines 1850, 1932, `power_pow`, `power_sqrt`: `power x (INR n) = xⁿ` for `0 < x`; `power x (/2) = sqrt x` for `0 ≤ x`; section 6, `Lᵖ` spaces (a1).
-- FormalML `utils/RealAdd.v` line 2009, `derivable_pt_lim_abs_power2'`: the derivative of `|x|^y` at `0 ≤ x` is `y · x^(y−1)` for `1 < y`; section 6, `Lᵖ` spaces (a1).
-- FormalML `utils/RealAdd.v` line 2094, `power_scale_le`: `(a x)ᵉ ≤ a xᵉ` for `1 ≤ e`, `a ∈ [0, 1]`, `0 < x`; section 6, `Lᵖ` spaces (a1).
-- FormalML `utils/RealAdd.v` line 2228, `power_abs_ineq`: `|x + y|ᵖ ≤ 2ᵖ (|x|ᵖ + |y|ᵖ)` for every `0 ≤ p`; section 6, `Lᵖ` spaces (a1).
-- Durrett, Exercise 2.3.19, p. 76: independent Poisson `Xₙ` with `Σ λₙ = ∞` give `Sₙ/ESₙ → 1` almost surely; section 6, The strong law of large numbers (b).
-- Durrett, Exercise 2.3.20, p. 76: St. Petersburg plays have `lim sup Xₙ/(n log₂ n) = ∞` almost surely, so `Sₙ/(n log₂ n) → 1` fails almost surely; section 6, The strong law of large numbers (c).
+- StatProofBook P12 (bayes-rule): for mutually exclusive `A₁`, `A₂`, `p(A₁|B)/p(A₂|B) = p(B|A₁)/p(B|A₂) · p(A₁)/p(A₂)`, posterior odds as the Bayes factor times the prior odds; section 6, Probability axioms and elementary theorems. Sort: row (Probability axioms and elementary theorems (c)) added.
+- StatProofBook P105 (logreg-pnlo): in logistic regression the log-odds are `lᵢ = log_b [p(xᵢ|yᵢ=1) p(yᵢ=1) / (p(xᵢ|yᵢ=0) p(yᵢ=0))]`, by Bayes' theorem; no file proves it since its citation moved to P72; section 6, Model evidence. Sort: row (Logistic regression (b2)) added.
+- StatProofBook P305 (mlr-mll), eq. (v2): `MLL(m) = -(n/2) log(wRSS/n) - (n/2)[1 + log 2π] - ½ log|V|` for `ε ~ N(0, σ²V)`; section 6, Goodness of fit and maximum log-likelihood. Sort: row (Goodness of fit and maximum log-likelihood (b2)) added.
+- StatProofBook P319 (prob-exh2), proof: `p(B₁ ∪ … ∪ Bₙ) = Σᵢ p(Bᵢ) − Σ_{i<n} p(Bᵢ ∩ ⋃_{j>i} Bⱼ)` for any events; section 6, Probability axioms and elementary theorems. Sort: row (Probability axioms and elementary theorems (c)) added.
+- Axler, *Measure, Integration & Real Analysis* (2020), 7.23, p. 205: a sequence converging in `Lᵖ` has a subsequence converging almost everywhere, for `1 ≤ p ≤ ∞`; section 6, `Lᵖ` spaces of random variables (a4). Sort: row (`Lᵖ` spaces of random variables (a4c)) added. Present for `p = 1`, `Measure/L1Subsequence` (`ae_subseq_of_l1_cv`).
+- Axler (2020), Exercise 7A.9, p. 206: 7.20 also holds for `p ∈ (0, 1)`; section 6, `Lᵖ` spaces of random variables (a4). Sort: row (`Lᵖ` spaces of random variables (a4c)) added.
+- Axler (2020), Exercise 7A.10, p. 206: 7.23 also holds for `p ∈ (0, 1)`; section 6, `Lᵖ` spaces of random variables (a4). Sort: row (`Lᵖ` spaces of random variables (a4c)) added.
+- FormalML, `ProbTheory/RandomVariableLinf.v` line 568, `Linfty_norm_const`: `‖c‖∞ = |c|` on a probability space; section 6, `Lᵖ` spaces of random variables (a3). Sort: in row (`Lᵖ` spaces of random variables (a3b)).
+- FormalML, `ProbTheory/RandomVariableLpR.v` line 230, `IsLp_bounded`: `|X|ᵖ ≤ Y` with `Y` integrable gives `X ∈ Lᵖ`; section 6, `Lᵖ` spaces of random variables (a1). Sort: row (`Lᵖ` spaces of random variables (a1f)) added.
+- FormalML `utils/RealAdd.v` line 1691, `power_Ropp`: `power x (−y) = / power x y` for `0 < x`; section 6, `Lᵖ` spaces (a1). Sort: dropped, two lines from `Analysis/RealPower`'s `power_plus` and `power_zero_exp`.
+- FormalML `utils/RealAdd.v` line 1798, `power_lt`: `power x y < power x z` for `1 < x`, `y < z`; section 6, `Lᵖ` spaces (a1). Sort: row (`Lᵖ` spaces of random variables (a1e)) added.
+- FormalML `utils/RealAdd.v` line 1838, `power_eq_inv`: `power x n = power y n` gives `x = y` for `n ≠ 0`, `x, y ≥ 0`; section 6, `Lᵖ` spaces (a1). Sort: row (`Lᵖ` spaces of random variables (a1e)) added.
+- FormalML `utils/RealAdd.v` lines 1850, 1932, `power_pow`, `power_sqrt`: `power x (INR n) = xⁿ` for `0 < x`; `power x (/2) = sqrt x` for `0 ≤ x`; section 6, `Lᵖ` spaces (a1). Sort: row (`Lᵖ` spaces of random variables (a1e)) added.
+- FormalML `utils/RealAdd.v` line 2009, `derivable_pt_lim_abs_power2'`: the derivative of `|x|^y` at `0 ≤ x` is `y · x^(y−1)` for `1 < y`; section 6, `Lᵖ` spaces (a1). Sort: row (`Lᵖ` spaces of random variables (a1f)) added.
+- FormalML `utils/RealAdd.v` line 2094, `power_scale_le`: `(a x)ᵉ ≤ a xᵉ` for `1 ≤ e`, `a ∈ [0, 1]`, `0 < x`; section 6, `Lᵖ` spaces (a1). Sort: row (`Lᵖ` spaces of random variables (a1e)) added.
+- FormalML `utils/RealAdd.v` line 2228, `power_abs_ineq`: `|x + y|ᵖ ≤ 2ᵖ (|x|ᵖ + |y|ᵖ)` for every `0 ≤ p`; section 6, `Lᵖ` spaces (a1). Sort: row (`Lᵖ` spaces of random variables (a1e)) added. Present for `1 ≤ p`, `Analysis/Young` (`power_sum_le`).
+- Durrett, Exercise 2.3.19, p. 76: independent Poisson `Xₙ` with `Σ λₙ = ∞` give `Sₙ/ESₙ → 1` almost surely; section 6, The strong law of large numbers (b). Sort: row (The strong law of large numbers (b2)) added.
+- Durrett, Exercise 2.3.20, p. 76: St. Petersburg plays have `lim sup Xₙ/(n log₂ n) = ∞` almost surely, so `Sₙ/(n log₂ n) → 1` fails almost surely; section 6, The strong law of large numbers (c). Sort: row (The strong law of large numbers (c2)) added.
 
 StatProofBook at `c93146bf` (batch 209):
 
 - StatProofBook P375 (anova1-repara), parts 1 and 2: the one-way model
   `yᵢⱼ = μᵢ + εᵢⱼ` rewritten as `yᵢⱼ = μ + δᵢ + εᵢⱼ` with
   `Σᵢ (nᵢ/n) δᵢ = 0` has `δᵢ = μᵢ − μ`, and OLS estimates `δ̂ᵢ = ȳᵢ − ȳ`,
-  `μ̂ = ȳ`; section 6, One-way ANOVA (c).
+  `μ̂ = ȳ`; section 6, One-way ANOVA (c). Sort: row (One-way ANOVA (c2)) added.
 - StatProofBook P169 (wald-mean) and P170 (wald-var): `X ~ Wald(γ, α)` has
-  `E(X) = α/γ` and `Var(X) = α/γ³`; section 6, Method of moments (b).
+  `E(X) = α/γ` and `Var(X) = α/γ³`; section 6, Method of moments (b). Sort: row (Method of moments (b2)) added.
 
 ## Files
 

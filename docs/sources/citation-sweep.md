@@ -379,6 +379,7 @@ with the same `Sort:` marks. Rows added are marked "(candidates' sort,
 | 212 (2026-11-13) | 1-3, 40 candidates | 14 | 9 | 9 | 8 | 0 |
 | 215 (2026-11-13) | 4, 26 candidates | 8 | 8 | 10 | 0 | 0 |
 | 218 (2026-11-13) | 5, 15 candidates | 14 | 0 | 1 | 0 | 0 |
+| 221 (2026-11-13) | 6, 36 candidates | 31 | 4 | 0 | 1 | 0 |
 
 Batch 212's 14 candidates went into 14 absent map rows. Three dropped
 candidates are out of scope: the HoTT Book's Cauchy reals are a higher
@@ -387,7 +388,11 @@ went into 8 absent map rows. Three of its present candidates, UniMath
 equivalences with `Fin`, are present as counts (`fcard`), as their
 marks say. Batch 218's 14 went into 10 absent map rows; its present
 candidate, Beck et al.'s reverse triangle inequality, is
-`Cmod_triang_inv` used twice. 372 candidates remain, from section 6 on.
+`Cmod_triang_inv` used twice. Batch 221's 31 went into 19 absent map
+rows; four of them are present in part, as their marks say, and its
+dropped candidate, FormalML's `power_Ropp`, is two lines from
+`power_plus` and `power_zero_exp`. 336 candidates remain, from section 7
+on.
 
 ## Outside re-check (2026-11-11)
 
