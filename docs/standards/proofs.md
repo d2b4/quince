@@ -67,6 +67,11 @@ counts them. Excluded middle is never an axiom: a file that needs it,
 such as the agreement of the constructed reals with `Reals/Axioms`
 (classical, since `IsOrderedField` carries decidable trichotomy),
 takes the kernel's `ExcludedMiddle` as a section hypothesis.
+Decidable trichotomy on the reals implies LPO, a weak form of excluded
+middle. A file over `R` that takes no `ExcludedMiddle` is therefore
+constructive relative to `R`'s structure axiom, not outright, and the
+Dedekind cuts model `R` only under `ExcludedMiddle`
+(`Numbers/CutsField`).
 
 **The assumption audit.** `make verify` runs
 `scripts/check_assumptions.py`, which prints the assumptions of every

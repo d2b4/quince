@@ -1,192 +1,194 @@
 # Vision
 
-Quince is a library of univalent mathematics in Rocq. It re-proves
-results from existing formalizations onto a single hierarchy, makes each
-theorem's assumptions explicit, and records where each result came from.
-It aims to do better than its sources on coherence, on assumption
-tracking, and on the provenance record; it does not aim to match their
-size.
+AI agents can now produce a great deal of work, and the hard part is
+knowing whether the work is right. Formal mathematics is a field where
+correctness can be put to a strict test. A proof assistant checks every
+step of a proof, the foundations fix what a proof may assume, and the
+literature says what the theorem should be.
 
-## Why re-prove instead of import
+Quince is an experiment in how much agents can build under that test.
+Coding agents, working unattended in a direction the owner sets, write a
+library of mathematics in homotopy type theory. They take their theorems
+from textbooks, papers and earlier formal libraries, and submit every
+proof to the Rocq proof assistant. The experiment asks whether agents
+can grow a large library that stays coherent and faithful to its
+sources, and what it takes to keep it that way.
 
-Each existing univalent library has strengths the others lack and a
-weakness the others avoid. Coq-HoTT keeps universe checking on (its
-universe-polymorphic library builds without `-type-in-type`), provides
-higher inductive types, tracks axioms as hypotheses, and has synthetic
-homotopy theory, but its set-level mathematics is thin and
-split across three partly overlapping hierarchies. UniMath has breadth
-in category theory, algebra, and constructive reals, but builds with
-`-type-in-type`, has no higher inductive types, and repeats several
-notions in parallel developments. TypeTopology and agda-unimath are
-better organized than either, but they are written in Agda. No Rocq
-library combines a sound kernel, univalence, set-level breadth, and one
-organization; Quince aims to be that library. The literature behind
-this assessment is reviewed in [literature.md](literature.md).
+The proof assistant settles the first worry. Agents write more than
+anyone could review by hand, but Rocq checks every proof and rejects a
+wrong one whoever wrote it, which is what makes it reasonable to let
+agents work unattended. The harder questions are the ones Rocq cannot
+answer: whether a statement is the theorem it claims to be, and whether
+the definitions written in one session fit those written in the last.
+The foundations and the literature are there for these. Because the
+library starts from a small core, whatever a theorem uses is either
+built in the library or written into the formal text as an assumption,
+where it can be read. Because every result follows a published source,
+a later session can compare the statement with the source.
 
-Importing would carry the sources' overlapping hierarchies into Quince.
-Re-proving each result onto one hierarchy avoids that. The work consists
-of faithful translation, comparison of alternative proofs, and uniform
-restatement, and the agent result described below suggests that coding
-agents can do it.
+The library is meant to be used, and use is part of the test. It should
+be broad and useful, a platform for formal proof that a person or
+another agent can build on. Here a theorem of learning theory rests on
+probability, which rests on measure theory and analysis, all over the
+same structures of order and algebra, and each such proof tests the work
+beneath it.
 
-Quince chooses homotopy type theory for three properties it gives a
-library that agents grow. Equivalent structures are equal, so one
-theorem serves every presentation of a structure. Proofs carry programs
-an agent can run, up to the axioms: Rocq takes univalence and function
-extensionality as axioms, so computation stops wherever a term uses
-them. Transport along an equivalence replaces re-proving a result for
-each presentation. These properties are meant to keep an
-agent-built library from filling with duplicates. The choice does not
-assume that the foundation makes an agent a better prover.
+## One broad library
 
-There is recent, direct evidence that a coding agent can work in this
-foundation. Carranza, Liu, Riehl, and Rijke report that an agent
-formalized π_3(S^2) ≅ ℤ in agda-unimath over three weeks of prompting,
-with no human-written code, and they credit the existing libraries the
-agent could read. Section 10 of the
-[literature review](literature.md) has the reference.
+A library is useful when a reader can find the result they need, trust
+that it says what its source says, see what it assumes, and use it
+beside anything else in the library. Size alone does not make it so. A
+result earns its place when it is checked, matches its source and fits
+the rest of the library.
 
-## Four commitments
+Fitting the rest is why Quince has a hierarchy of its own. The existing
+univalent libraries are strong in different places. Coq-HoTT keeps
+universe checking on and has higher inductive types and synthetic
+homotopy theory, but its set-level mathematics is thin and split across
+three partly overlapping hierarchies. UniMath has breadth in algebra and
+category theory, but turns universe checking off and has no higher
+inductive types. agda-unimath and TypeTopology are better organized than
+either, but are written in Agda. Importing from all of them would give
+Quince several definitions of the same structure, and a theorem about
+one would not apply to the others.
 
-Quince commits to four properties. The
-[measures of progress](#measures-of-progress) say how each is counted.
+So Quince proves each result again on one hierarchy. Every structure is
+defined once, as a class over an explicit carrier, and a lemma about
+lattices then applies to every lattice in the library
+([standards/hierarchy.md](standards/hierarchy.md)). The price is
+re-proving what others have proved, and the results do not move back to
+the libraries they came from. The return is that a theorem in one
+subject can be used in another.
 
-1. **One hierarchy.** Every mathematical structure is defined exactly
-   once, in one style, as a refinement of one tower that runs from the
-   kernel up. There are no parallel developments of the same notion.
-   The rule is [standards/hierarchy.md](standards/hierarchy.md).
-2. **Audited assumptions.** Every theorem's assumption set is
-   reproducible with `Print Assumptions` and published in a generated
-   table. The assumptions fall into three groups:
-   - hypotheses explicit at the statement: function extensionality,
-     univalence, propositional resizing, excluded middle and choice;
-   - global axioms in the files allow-listed by
-     `scripts/check_standards.py`: the axiomatic reals of `Reals/` and
-     the functions of `Analysis/`;
-   - the axioms behind Coq-HoTT's higher inductive types, such as the
-     path constructor `gqglue` under `Colimits.Quotient`, which
-     `Print Assumptions` lists for every theorem that uses quotients.
+## Built on foundations
 
-   `R`'s structure axiom includes decidable trichotomy, which for the
-   reals implies LPO, a weak form of excluded middle. A file over `R`
-   that takes no `ExcludedMiddle` is constructive relative to that
-   axiom, not outright; the same trichotomy is why the Dedekind cuts
-   model `R` only under `ExcludedMiddle` (`Numbers/CutsField`).
+A checked proof is worth as much as what it rests on, and Quince rests
+on univalent foundations. They began as a proposal by Vladimir
+Voevodsky: formalize mathematics in a type theory in which types behave
+like spaces and equivalent types, and with them isomorphic structures,
+are equal, and have a proof assistant check the whole development from
+the first definition onward. The book *Homotopy Type Theory* showed how
+much of ordinary mathematics can be developed this way, and the
+libraries UniMath, Coq-HoTT and agda-unimath have each carried part of
+it out. The [literature review](literature.md) covers that work.
 
-   The table records which assumptions a theorem uses, not whether
-   they are consistent together. Consistency comes from a model of the
-   type theory, so the table also names, for each combination, the
-   model that justifies it, or says none is known. Coq-HoTT tracks
-   axioms but publishes no such table. UniMath turns universe checking
-   off for the whole library, so `Print Assumptions` there reports
-   every theorem as relying on a collapsed type hierarchy and cannot
-   tell which theorems need it.
-3. **Provenance as content.** Every result names the sources it was
-   proved from. Where two sources prove the same thing, Quince records
-   the comparison and which proof it kept, so the record also maps which
-   formal libraries prove what. The record is `sources/ledger.md`.
-4. **Computational content.** Definitions compute up to the axioms
-   of commitment 2. Data ends in `Defined`, propositions in `Qed`, and
-   every definition that uses no axiom carries an example that
-   reduces. Definitions over the axiomatic reals, and anything
-   transported along univalence, cannot reduce, so the measure counts
-   axiom-free definitions only. Computing definitions let the library
-   serve extraction and applied work as well as proof checking.
+This foundation suits a broad library because one theory covers both
+ordinary set-level mathematics and the spaces of homotopy theory. A
+quotient, a truncation and a circle are all higher inductive types, and
+propositions, sets and groupoids are types at successive levels of one
+scale. The integers, the rationals and the Dedekind reals are
+constructed in the library, and algebra, analysis and homotopy theory
+are developed in it side by side.
 
-## Large, efficient, flexible, coherent
+It also keeps classical reasoning in view. The library is constructive
+unless a theorem assumes otherwise: excluded middle and choice are
+hypotheses of the theorems that need them, and so are univalence,
+function extensionality and propositional resizing, so a reader sees in
+a statement what it rests on. Where a subject is developed from axioms,
+[standards/proofs.md](standards/proofs.md) lists them. These assumptions
+are audited, so a session cannot quietly add to them: `make verify`
+checks the axioms under every `Theorem`, fails when one rests on an
+unfinished proof or on an axiom that is not on the allowed list, and
+counts the theorems that rest on each group.
 
-These four words name the library's design goals. Each rests on one or
-more of the commitments above:
+A constructive foundation has a further benefit, which is that a
+definition using no axiom is also a program and can be run. Quince keeps
+this computational content where it can, and tests each new definition
+on an example, which computes when the definition uses no axiom. Rocq
+takes univalence and function extensionality as axioms, so computation
+stops where a term uses them.
 
-- **Large** means the concept map, not the file count. The map is
-  written ahead of the content and coverage is counted against it.
-- **Efficient** means build cost stays flat as the tree grows: opaque
-  proofs for propositions, acyclic layers so `make -j` scales, a
-  per-file time budget, and no instance chains whose resolution cost
-  depends on unrelated imports. Commitment 4 and `standards/portability.md`.
-- **Flexible** means a theorem proved once applies everywhere it
-  should: unbundled classes over an explicit carrier, so a result about
-  `IsLattice A` reaches every lattice-shaped thing in the tree, and
-  transport along equivalences for the rest. Commitment 1.
-- **Coherent** means one definition per concept, one tower, one record
-  of where everything came from. Commitments 1 and 3.
+The library does not start from nothing. It imports a fixed core of
+Coq-HoTT and trusts it: paths and equivalences, the basic types,
+universes, and higher inductive types such as truncations and quotients.
+[standards/kernel.md](standards/kernel.md) draws the line, and
+everything above it is Quince's to build. A Quince theorem therefore
+rests on Rocq's kernel, which checks the proof; on Coq-HoTT's encoding
+of higher inductive types, which Rocq's kernel does not check; on the
+axioms the theorem names; and on the models, worked out on paper, that
+show those axioms consistent together.
 
-Two further aims are methods rather than commitments. The first is
-uniformity that helps agents work in the library: a concrete example for
-every definition, canonical statement forms, a machine-readable index,
-and a continuous pass that refactors existing files toward the
-hierarchy. The second is reach into applied mathematics (probability,
-statistics, optimization), the direction the library grows toward in the
-long run.
+## Drawn from the literature
 
-## The trusted base
+The mathematics in Quince is known mathematics, and Quince claims no
+result as new. What it adds is the formal proof.
 
-Quince does not re-prove everything. Higher inductive types need
-Coq-HoTT's private-inductive construction and the universe machinery
-needs its settings, so a fixed lower part of Coq-HoTT is imported and
-trusted. Everything above that line is Quince's to re-prove into its own
-hierarchy. The line is drawn in [standards/kernel.md](standards/kernel.md),
-and `scripts/check_standards.py` rejects imports from above it.
+Some files are ported or adapted from earlier formal libraries and keep
+their licenses. Most had no proof to port: a session wrote the
+statements from a textbook, a paper or another library's list of
+statements, and proved them. Files of shared definitions and helper
+lemmas connect the two kinds. The [ledger](sources/ledger.md) records
+the work each file follows and, where two sources prove the same result,
+which proof Quince kept.
 
-The standards call that imported part the kernel. It is a trusted
-library base, distinct from Rocq's kernel, which checks every proof.
-A Quince theorem is trusted in four layers:
+The literature is also the standard for the statements. A proof
+assistant settles whether the proof proves the statement. It does not
+settle whether the statement is the theorem it is named after. An agent
+that is stuck can add a hypothesis, drop a case or use a narrower
+definition, prove the weaker statement, and cite the full theorem, and
+Rocq will accept it. This is the main risk in a library that machines
+grow.
 
-1. Rocq's kernel, which checks the proof;
-2. Coq-HoTT's private-inductive encodings of higher inductive types,
-   whose safe use Rocq's kernel does not check: only the defining module
-   may match on a private inductive type;
-3. the axioms of commitment 2;
-4. the models, on paper, that make those axioms consistent together.
+To guard against it, a file names the work it follows, and a result it
+cites is stated as the source states it, or the file's header names each
+difference ([process/review-checklist.md](process/review-checklist.md)).
+The comparison is itself made by agents, in scheduled
+[reviews](process/reviewing.md) and in audits that read sampled files
+again against their sources. It is a different job from the one that
+went wrong. The auditing session has no proof to rescue, and it has only
+to read a statement and its definitions against a cited page, which is
+far easier than proving the theorem. What it finds, errors included,
+goes in [sources/audit-log.md](sources/audit-log.md).
+
+## Written by agents
+
+The owner sets the library's direction and decides what comes first. The
+agents do the writing, in sessions that each start afresh: a session
+reads part of the library, chooses a gap in its table of contents, and
+fills it.
+
+A session remembers nothing of the sessions before it and can read only
+a small part of the library at once. So the library is made to be read
+in pieces. A file covers one subject and is short enough to read whole
+([standards/file-layout.md](standards/file-layout.md)). Names follow one
+pattern ([standards/naming.md](standards/naming.md)), and the
+`rocq-search` skill finds a result by its name or by its type. A planned
+subject may have a [hint](hints/README.md) that gives its statements and
+a route, and mistakes that cost an earlier session time are recorded in
+[process/pitfalls.md](process/pitfalls.md). Proofs of propositions are
+sealed, a file imports only what it uses, and no layer imports from one
+above it, so the build grows no faster than the library
+([standards/proofs.md](standards/proofs.md),
+[standards/imports-and-layers.md](standards/imports-and-layers.md)).
+
+There is evidence that an agent can do serious work in this foundation.
+Carranza, Liu, Riehl and Rijke report one that formalized π₃(S²) ≅ ℤ in
+agda-unimath, and they credit the libraries it could read (section 10 of
+the literature review). Quince asks a harder question: whether one
+library can hold together across many independent sessions. The reviews
+and audits are how the test is kept honest, and a defect that a review
+finds counts as progress.
 
 ## How work is chosen
 
-The library's table of contents is written before its content. The
-[concept map](concept-map.md) lists the subjects Quince intends to cover,
-the state of each, and the sources each draws on. Each unit of work
-fills a gap in the map. A source is reference material for filling a
-gap, not a reason to start work: choosing by source rewards whatever is
-cheapest to translate next. The procedure is
-[process/selecting-sources.md](process/selecting-sources.md).
+The table of contents is written before the content. The
+[concept map](concept-map.md) lists the subjects Quince means to cover
+and the state of each, and a unit of work fills a gap in it. A source is
+material for filling a gap, not a reason to start work: choosing by
+source rewards whatever is cheapest to translate next.
 
-## Measures of progress
+Repair comes before growth, because every file built on a defect makes
+the defect costlier to fix.
 
-A session has made progress when one of these numbers moved, and not
-otherwise:
+A session takes its work from the selection order in
+[process/selecting-sources.md](process/selecting-sources.md), which also
+holds the owner's decisions on what comes first. It does not start a
+tool, an index or a report unless a map row or the owner asks for one. A
+missing tactic or decision procedure is a gap in the map like any other.
 
-| Measure | Method |
-| --- | --- |
-| Concept-map coverage | Nodes marked present, over nodes listed |
-| Single definitions | Structures with exactly one definition in the tree, over structures; the target is all of them |
-| Assumption audit coverage | Theorems whose `Print Assumptions` output is in the generated table |
-| Computing examples | Axiom-free definitions with an `Example` that reduces, over axiom-free definitions |
-| Build cost | Seconds per file and per subject under `make -j`, against the budget in `standards/portability.md` |
-
-The number of files added is not a measure. On 2026-10-16 the automated
-batches optimized for it and added about fifty order-theory files (the
-2026-10-16 port commits `43c15a5` to `6121963`) on a lattice definition
-that the hierarchy rule required to be refounded, which happened on
-2026-10-17.
-
-## Non-goals
-
-- Being a drop-in replacement for Coq-HoTT or UniMath. Quince shares
-  the kernel with Coq-HoTT and nothing else; results do not transfer
-  back.
-- Classical mathematics by default. Excluded middle and choice are
-  hypotheses, named where used, never global.
-- Tactic engineering beyond what the ring and field bridge needs. A
-  decision procedure for the ordered field is a gap in the map, not a
-  side project.
-
-## Status
-
-On 2026-10-16 the library held about ninety files
-(`find theories -name '*.v'` that day): an axiomatic Archimedean ordered
-field, twenty-seven statistics theorems, and an order-theory development
-translated from UniMath, including DCPOs, bases, Scott topology, and
-fixpoint theorems. The order-theory files were correct, but their
-lattice layer duplicated a structure the hierarchy rule says to define
-once, and their monotone maps kept the source's sigma-type packaging.
-Both were refounded by 2026-10-17. The [concept map](concept-map.md)
-holds the current state of every subject.
+A batch of work has made progress when it fills a gap in the map, fixes
+a known defect, corrects a statement or a citation that did not match
+its source, or finds an error in a review or an audit. The number of
+files is not a measure of progress. What matters is how much of the map
+is proved, what those theorems assume, and how well their statements
+hold up under audit.
