@@ -100,25 +100,6 @@ reading lists of sections 22–32, with proof ideas, are under
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-**S9-12.** The permutation of composition factors up to isomorphism is defined
-three times, and the isomorphism of factors twice. `JordanHolderAnyGroup.PermFactorAny`
-and `permfactor_of_permiso_any` are constructor for constructor
-`FactorSecondIso.PermFactor` and `permfactor_of_permiso`, and both repeat the
-shape of `CompositionSeries.PermIso` with another relation;
-`FactorAnyGroup.FactorIsoAny` with `factoriso_refl_any`, `_symm_any`, `_trans_any`
-has the text of `SubgroupFactor.FactorIso` and its three lemmas, over `SG` for `SB`.
-What it costs: a fourth Jordan–Hölder variant (modules, (c5)) would copy them
-again. Builds on it: `JordanHolderGroup` and `JordanHolderAnyGroup` state their
-theorems with them. Fix, in one batch: in `CompositionSeries`, define the
-permutation of lists up to any relation `R` with a lemma mapping it along
-`R → R'`, make `PermIso`, `PermFactor` and `PermFactorAny` instances, and define
-one factor-isomorphism relation over a normality relation and a factor map, with
-its reflexivity, symmetry and transitivity, of which `FactorIso` and
-`FactorIsoAny` are instances. `FactorSecondIso.second_factor_isequiv` repeats
-the proof of `NormaliserSecondIso.second_iso_normalising` over subgroups as maps
-to `Bool`, as `FactorAnyGroup.factor_second_iso` no longer does; once the factor
-relations are one, derive it as that one is derived.
-
 **S9-13.** `Algebra/SimpleModule`'s `qm_class_merely_surj` (`merely {m & cls m = q}`)
 and `qm_class_path` (`cls m = cls m' → N (-m + m')`) restate
 `QuotientGroup.issurj_qclass` and `QuotientGroup.qclass_path_coset` at `op := plus`,

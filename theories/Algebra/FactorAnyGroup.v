@@ -112,31 +112,10 @@ Section FactorAnyGroup.
 
   (** * 3. Isomorphic factors *)
 
-  Definition FactorIsoAny (a b : SG * SG) : Type
-    := (IsNormalInAny (fst a) (snd a) <-> IsNormalInAny (fst b) (snd b))
-       * (forall ha hb, GroupIso (factor_any (fst a) (snd a) ha) (factor_any (fst b) (snd b) hb)).
+  Definition FactorIsoAny (a b : SG * SG) : Type := FactorIsoBy IsNormalInAny factor_any a b.
 
-  Lemma factoriso_refl_any (a : SG * SG) : FactorIsoAny a a.
-  Proof.
-    refine ((idmap, idmap), _). intros ha hb.
-    destruct (path_ishprop ha hb). exact (group_iso_id _).
-  Defined. (* data: the identity isomorphism *)
-
-  Lemma factoriso_symm_any (a b : SG * SG) (h : FactorIsoAny a b) : FactorIsoAny b a.
-  Proof.
-    destruct h as [[f g] i]. refine ((g, f), _). intros hb ha.
-    exact (group_iso_inverse (i ha hb)).
-  Defined. (* data: the inverse isomorphism *)
-
-  Lemma factoriso_trans_any (a b c : SG * SG) (h1 : FactorIsoAny a b) (h2 : FactorIsoAny b c)
-    : FactorIsoAny a c.
-  Proof.
-    destruct h1 as [[f1 g1] i1], h2 as [[f2 g2] i2].
-    refine ((f2 o f1, g1 o g2), _). intros ha hc.
-    exact (group_iso_compose (i2 (f1 ha) hc) (i1 ha (f1 ha))).
-  Defined. (* data: the composite isomorphism *)
-
-  Example factoriso_refl_fst_any (a : SG * SG) : fst (factoriso_refl_any a) = (idmap, idmap)
+  Example factoriso_refl_fst_any (a : SG * SG)
+    : fst (factorisoby_refl (F := factor_any) a) = (idmap, idmap)
     := idpath.
 
   (** [x] normal in [x ⊔ y] gives [x ⊓ y] normal in [y]. *)
@@ -194,7 +173,8 @@ Section FactorAnyGroup.
   (** Intervals related by [JHIso] have isomorphic factors. *)
   Theorem jhiso_factoriso_any (a b : SG * SG) (h : JHIso IsMaximalNormalAny a b) : FactorIsoAny a b.
   Proof.
-    exact (jhiso_rel FactorIsoAny factoriso_refl_any factoriso_symm_any factoriso_trans_any factoriso_second_any a b h).
+    exact (jhiso_rel FactorIsoAny factorisoby_refl factorisoby_symm factorisoby_trans
+             factoriso_second_any a b h).
   Defined. (* data: the isomorphism of factors *)
 
 End FactorAnyGroup.

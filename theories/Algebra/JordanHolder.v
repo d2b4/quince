@@ -59,7 +59,7 @@ Section JordanHolder.
                       (jh_maximal_of_eq_inf y x t n m hm)) as hmtx.
         exists (series_snoc (x ⊓ y) x s' hmtx). split.
         * exact (ap S hl).
-        * refine (permiso_trans _ _ _ (permiso_cons _ _ _ _ (jhiso_refl _) hp) _).
+        * refine (permrel_trans _ _ _ (permrel_cons _ _ _ _ (jhiso_refl _) hp) _).
           apply permiso_swap_iso.
           -- exact (transport (fun z => JHIso M (y, t) (z, x)) (meet_comm y x)
                       (jhiso_second_of_eq y x t m (jh_sup_eq y x t m hm n))).
@@ -74,14 +74,14 @@ Section JordanHolder.
   Proof.
     unfold SeriesEquiv. revert t s1 s2 hn. induction n as [|n IH]; intros t s1 s2 hn.
     - revert s2. destruct s1 as [|y t s1 m1]; intro s2.
-      + rewrite (factors_loop s2 idpath). exact permiso_nil.
+      + rewrite (factors_loop s2 idpath). exact permrel_nil.
       + exact (Empty_rec (succ_ne_zero hn)).
     - revert s1 hn. destruct s2 as [|y2 t s2 m2]; intros s1 hn.
       + unfold series_length in hn. rewrite (factors_loop s1 idpath) in hn.
         exact (Empty_rec (succ_ne_zero hn^)).
       + destruct (exists_snoc_equiv s1 y2 m2 (series_le s2)) as [s' [hl hp]].
         pose proof (IH _ s' s2 (ap nat_pred (hl @ hn))) as h.
-        exact (permiso_trans _ _ _ hp (permiso_cons _ _ _ _ (jhiso_refl _) h)).
+        exact (permrel_trans _ _ _ hp (permrel_cons _ _ _ _ (jhiso_refl _) h)).
   Qed.
 
   (** The Jordan–Hölder theorem. *)

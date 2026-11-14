@@ -2,11 +2,11 @@
     a finite group with [x] normal in [x ⊔ y], the meet [x ⊓ y] is
     normal in [y], and the inclusion of [y] in [x ⊔ y] induces an
     isomorphism [y / (x ⊓ y) ≅ (x ⊔ y) / x], the second isomorphism
-    theorem inside [x ⊔ y]: it is surjective because every element of
-    [x ⊔ y] is [k m] with [k] in [y] and [m] in [x], and injective
-    because, the quotient being effective under Univalence, two classes
-    equal in [(x ⊔ y) / x] differ by an element of [x], which lies in
-    [y]. So the intervals that [JHIso] relates have isomorphic factors,
+    theorem inside [x ⊔ y]: every element of [y] normalises [x] and
+    every element of [x ⊔ y] is [k m] with [k] in [y] and [m] in [x], so
+    under Univalence the map is [NormaliserSecondIso]'s
+    [second_iso_normalising] between quotients by predicates with the
+    same elements. So the intervals that [JHIso] relates have isomorphic factors,
     and two composition series of a finite group have the same factors
     up to order and isomorphism, every factor of a series of normal
     steps being a group.
@@ -16,8 +16,8 @@
     (GroupTheory.QuotientGroup.Basic; its case [x] normal in the group
     is [quotientInfEquivProdNormalQuotient]), and the theorem is
     [CompositionSeries.jordan_holder] (Order.JordanHolder) read through
-    the isomorphism of factors; nothing is copied. The surjectivity and
-    injectivity arguments follow [SecondIsomorphism].
+    the isomorphism of factors; nothing is copied. The isomorphism is
+    derived as [FactorAnyGroup.factor_second_iso] is.
 
     Contents:
     1. The second isomorphism inside the join
@@ -34,8 +34,8 @@ From Quince.Hierarchy Require Import List Operations Notations Monoid
   AlgebraStructures.
 From Quince.Combinatorics Require Import FiniteTypes.
 From Quince.Algebra Require Import GroupHom Subgroup NormalSubgroup NormalClosure QuotientGroup
-  SylowSet SubgroupLattice SubgroupNormalising MaximalNormal JordanHolderLattice CompositionSeries
-  JordanHolderGroup SubgroupFactor.
+  Normaliser SylowSet SubgroupLattice SubgroupNormalising MaximalNormal JordanHolderLattice
+  CompositionSeries JordanHolderGroup SubgroupFactor NormaliserSecondIso FactorAnyGroup.
 
 Local Open Scope hierarchy_scope.
 Local Open Scope type_scope.
@@ -58,6 +58,31 @@ Section FactorSecondIso.
       + exact (snd hn g (sb_sub_join_r x y g hg) k kx).
       + unfold conj_by. exact (subgroup_op (bool_pred y.1) _ _ hg
                  (subgroup_op (bool_pred y.1) _ _ ky (subgroup_inv (bool_pred y.1) _ hg))).
+  Qed.
+
+  (** Every element of [y] normalises [x], when [x] is normal in [x ⊔ y]. *)
+  Lemma join_normaliser (x y : SB) (hn : IsNormalIn x (x ⊔ y)) (k : A) (hk : bool_pred y.1 k)
+    : normaliser (op := op) (inv := inv) (bool_pred x.1) k.
+  Proof.
+    apply (fst (normaliser_pred_iff x k)). split.
+    - exact (snd hn k (sb_sub_join_r x y k hk)).
+    - exact (snd hn (inv k) (sb_sub_join_r x y _ (subgroup_inv (bool_pred y.1) k hk))).
+  Qed.
+
+  (** The elements of [x ⊔ y] are the products of [y] and [x], when [x]
+      is normal in [x ⊔ y]: [FactorAnyGroup.join_products_normalin] for
+      subgroups as maps to [Bool]. *)
+  Lemma join_products_bool (x y : SB) (hn : IsNormalIn x (x ⊔ y)) (a : A)
+    : bool_pred (x ⊔ y).1 a <-> products (op := op) (bool_pred y.1) (bool_pred x.1) a.
+  Proof.
+    split.
+    - intro ha.
+      pose proof (join_in_product y x (fun k hk => snd hn k (sb_sub_join_r x y k hk)) a
+                    (sb_join_least x y (y ⊔ x) (sb_sub_join_r y x) (sb_sub_join_l y x) a ha)) as q.
+      unfold in_product in q. strip_truncations. destruct q as [k [hk hka]].
+      refine (tr (k; (op (inv k) a; ((hk, hka), _)))). group_paths op e inv.
+    - apply Trunc_rec. intros [h [m [[ph pm] p]]]. refine (transport (bool_pred (x ⊔ y).1) p^ _).
+      exact (subgroup_op (bool_pred (x ⊔ y).1) _ _ (sb_sub_join_r x y h ph) (sb_sub_join_l x y m pm)).
   Qed.
 
   Section Second.
@@ -107,23 +132,27 @@ Section FactorSecondIso.
 
     Context `{Univalence}.
 
+    Local Notation hHN := (join_normaliser x y hn).
+    Local Notation hK := (join_products_bool x y hn).
+
+    (** The map is [NormaliserSecondIso.second_iso_normalising_map] at
+        [y], [x] and [x ⊔ y], between quotients by predicates with the
+        same elements, as [FactorAnyGroup.factor_second_iso] is. *)
     Theorem second_factor_isequiv : IsEquiv second_factor_map.
     Proof.
-      apply isequiv_surj_emb.
-      - apply BuildIsSurjection. srapply Quotient_ind_hprop. intros [a ha].
-        assert (n : forall k, bool_pred y.1 k -> Normalises k x).
-        { intros k hk. exact (snd hn k (sb_sub_join_r x y k hk)). }
-        assert (ha' : bool_pred (y ⊔ x).1 a).
-        { refine (sb_join_least x y (y ⊔ x) (sb_sub_join_r y x) (sb_sub_join_l y x) a ha). }
-        pose proof (join_in_product y x n a ha') as q. strip_truncations.
-        destruct q as [k [hk hka]].
-        refine (tr (factor_class (x ⊓ y) y hm (k; hk); qglue _)). exact hka.
-      - apply isembedding_isinj_hset. hnf. srapply Quotient_ind2_hprop.
-        intros u v p. apply qglue.
-        pose proof (@qclass_path_coset _ _ _ _ _ _ _ (isnormal_factor_pred _ _ hn) _ _ p) as c.
-        apply (snd (bool_pred_meet x y _)). split.
-        + exact c.
-        + exact (subgroup_op (bool_pred y.1) _ _ (subgroup_inv (bool_pred y.1) _ u.2) v.2).
+      pose (iL := isnormal_restrict_normalising_l (bool_pred y.1) (bool_pred x.1) hHN).
+      pose (iK := isnormal_restrict_normalising (bool_pred y.1) (bool_pred x.1) hHN
+                    (bool_pred (x ⊔ y).1) hK).
+      pose (f := quotient_iso_iff _ _ (iP := isnormal_factor_pred _ _ hm) (iQ := iL)
+                   (fun u => (fun hu => fst (fst (bool_pred_meet x y u.1) hu),
+                              fun hu => snd (bool_pred_meet x y u.1) (hu, u.2)))).
+      pose (g := quotient_iso_iff _ _ (iP := iK) (iQ := isnormal_factor_pred _ _ hn)
+                   (fun u => (idmap, idmap))).
+      pose (s := Build_Equiv _ _ _ (second_iso_normalising _ _ hHN _ hK)).
+      snrefine (isequiv_homotopic (g o s o f) _).
+      - exact (equiv_isequiv (group_iso_equiv g oE s oE group_iso_equiv f)).
+      - srapply Quotient_ind_hprop. intro u. cbn beta. refine (ap (qclass _) _).
+        apply path_sigma_hprop. reflexivity.
     Qed.
 
     (** The second isomorphism theorem: [y / (x ⊓ y) ≅ (x ⊔ y) / x]. *)
@@ -149,7 +178,8 @@ Section FactorSecondIso.
   (** Intervals related by [JHIso] have isomorphic factors. *)
   Theorem jhiso_factoriso (a b : SB * SB) (h : JHIso IsMaximalNormal a b) : FactorIso a b.
   Proof.
-    exact (jhiso_rel FactorIso factoriso_refl factoriso_symm factoriso_trans factoriso_second a b h).
+    exact (jhiso_rel FactorIso factorisoby_refl factorisoby_symm factorisoby_trans factoriso_second
+             a b h).
   Defined. (* data: the isomorphism of factors *)
 
   (** * 3. The factors of composition series *)
@@ -167,32 +197,15 @@ Section FactorSecondIso.
   Defined. (* data: a factor's proof of maximal normality *)
 
   (** Lists of intervals equal up to order and isomorphic factors. *)
-  Inductive PermFactor : list (SB * SB) -> list (SB * SB) -> Type :=
-  | permfactor_nil : PermFactor nil nil
-  | permfactor_cons (a a' : SB * SB) (l l' : list (SB * SB))
-    : FactorIso a a' -> PermFactor l l' -> PermFactor (a :: l) (a' :: l')
-  | permfactor_swap (a a' : SB * SB) (l : list (SB * SB))
-    : PermFactor (a :: a' :: l) (a' :: a :: l)
-  | permfactor_trans (l l' l'' : list (SB * SB))
-    : PermFactor l l' -> PermFactor l' l'' -> PermFactor l l''.
+  Definition PermFactor : list (SB * SB) -> list (SB * SB) -> Type := PermRel FactorIso.
 
   Example permfactor_one (a : SB * SB) : PermFactor (a :: nil) (a :: nil)
-    := permfactor_cons a a nil nil (factoriso_refl a) permfactor_nil.
-
-  Lemma permfactor_of_permiso (l l' : list (SB * SB)) (h : PermIso IsMaximalNormal l l')
-    : PermFactor l l'.
-  Proof.
-    induction h as [|a a' l l' i h IH|a a' l|l l' l'' h1 IH1 h2 IH2].
-    - exact permfactor_nil.
-    - exact (permfactor_cons a a' l l' (jhiso_factoriso a a' i) IH).
-    - exact (permfactor_swap a a' l).
-    - exact (permfactor_trans _ _ _ IH1 IH2).
-  Defined. (* data: the permutation and the isomorphisms of factors *)
+    := permrel_cons a a nil nil (factorisoby_refl a) permrel_nil.
 
   (** The Jordan–Hölder theorem for finite groups: two composition series
       have the same factors up to order and isomorphism, under
       Univalence. *)
   Theorem jordan_holder_factors (s1 s2 : CompositionSeries) : PermFactor (factors s1) (factors s2).
-  Proof. exact (permfactor_of_permiso _ _ (jordan_holder_group s1 s2)). Defined. (* data: the permutation and the isomorphisms *)
+  Proof. exact (permrel_map _ _ jhiso_factoriso _ _ (jordan_holder_group s1 s2)). Defined. (* data: the permutation and the isomorphisms *)
 
 End FactorSecondIso.

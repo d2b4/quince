@@ -36,7 +36,7 @@ From HoTT Require Import Basics Types Universes.HSet ExcludedMiddle.
 From Quince.Hierarchy Require Import List Operations Notations Monoid AlgebraStructures Lattice
   LatticeOrder.
 From Quince.Algebra Require Import Subgroup SubgroupCompleteLattice JordanHolderLattice
-  CompositionSeries JordanHolder MaximalNormalSubgroups FactorAnyGroup.
+  CompositionSeries JordanHolder MaximalNormalSubgroups SubgroupFactor FactorAnyGroup.
 
 Local Open Scope hierarchy_scope.
 Local Open Scope type_scope.
@@ -53,27 +53,10 @@ Section JordanHolderAnyGroup.
   (** * 1. Isomorphic factors up to order *)
 
   (** Lists of intervals equal up to order and isomorphic factors. *)
-  Inductive PermFactorAny : list (SG * SG) -> list (SG * SG) -> Type :=
-  | permfactor_nil_any : PermFactorAny nil nil
-  | permfactor_cons_any (a a' : SG * SG) (l l' : list (SG * SG))
-    : FactorIsoAny a a' -> PermFactorAny l l' -> PermFactorAny (a :: l) (a' :: l')
-  | permfactor_swap_any (a a' : SG * SG) (l : list (SG * SG))
-    : PermFactorAny (a :: a' :: l) (a' :: a :: l)
-  | permfactor_trans_any (l l' l'' : list (SG * SG))
-    : PermFactorAny l l' -> PermFactorAny l' l'' -> PermFactorAny l l''.
+  Definition PermFactorAny : list (SG * SG) -> list (SG * SG) -> Type := PermRel FactorIsoAny.
 
   Example permfactor_one_any (a : SG * SG) : PermFactorAny (a :: nil) (a :: nil)
-    := permfactor_cons_any a a nil nil (factoriso_refl_any a) permfactor_nil_any.
-
-  Lemma permfactor_of_permiso_any (l l' : list (SG * SG)) (h : PermIso IsMaximalNormalAny l l')
-    : PermFactorAny l l'.
-  Proof.
-    induction h as [|a a' l l' i h IH|a a' l|l l' l'' h1 IH1 h2 IH2].
-    - exact permfactor_nil_any.
-    - exact (permfactor_cons_any a a' l l' (jhiso_factoriso_any a a' i) IH).
-    - exact (permfactor_swap_any a a' l).
-    - exact (permfactor_trans_any _ _ _ IH1 IH2).
-  Defined. (* data: the permutation and the isomorphisms of factors *)
+    := permrel_cons a a nil nil (factorisoby_refl a) permrel_nil.
 
   (** * 2. The theorem *)
 
@@ -123,7 +106,7 @@ Section JordanHolderAnyGroup.
       series, have the same factors up to order and isomorphism. *)
   Theorem jordan_holder_factors_any {b t : SG} (s1 s2 : NormalSeriesAny b t)
     : PermFactorAny (factors s1) (factors s2).
-  Proof. exact (permfactor_of_permiso_any _ _ (jordan_holder_any s1 s2)). Defined. (* data: the permutation and the isomorphisms *)
+  Proof. exact (permrel_map _ _ jhiso_factoriso_any _ _ (jordan_holder_any s1 s2)). Defined. (* data: the permutation and the isomorphisms *)
 
   Corollary jordan_holder_composition (s1 s2 : CompositionSeriesAny)
     : PermFactorAny (factors s1) (factors s2).

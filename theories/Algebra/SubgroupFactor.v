@@ -7,7 +7,8 @@
     [(s', t')] have isomorphic factors ([FactorIso]) when [s] is normal
     in [t] exactly when [s'] is normal in [t'], and then the factors
     are isomorphic; normality in a subgroup being a proposition, this
-    is an equivalence relation.
+    is an equivalence relation ([FactorIsoBy], for any relation of
+    normality and any factor groups).
 
     Original. The factor is Mathlib's [t ⧸ s.subgroupOf t], the
     quotients of [QuotientGroup.quotientInfEquivProdNormalizerQuotient]
@@ -16,8 +17,9 @@
 
     Contents:
     1. Isomorphisms of groups
-    2. The factor group of a normal step
-    3. Isomorphic factors
+    2. Isomorphic factors over any normality relation
+    3. The factor group of a normal step
+    4. Isomorphic factors
 
     Layer: Algebra.
 
@@ -56,13 +58,54 @@ Definition group_iso_compose {G H K : Group} (g : GroupIso H K) (f : GroupIso G 
   : GroupIso G K
   := (equiv_compose' (group_iso_equiv g) (group_iso_equiv f); isgrouphom_compose _ _).
 
+(** * 2. Isomorphic factors over any normality relation *)
+
+(** For a relation [N] of being normal in, and the factor group [F s t n]
+    of each normal step: the intervals [a] and [b] are both normal steps
+    or neither, and the factors are isomorphic. [FactorIso] (subgroups as
+    maps to [Bool]) and [FactorAnyGroup.FactorIsoAny] (any subgroups) are
+    its instances. *)
+Definition FactorIsoBy {S : Type} (N : S -> S -> Type) (F : forall s t, N s t -> Group)
+  (a b : S * S) : Type
+  := (N (fst a) (snd a) <-> N (fst b) (snd b))
+     * (forall ha hb, GroupIso (F (fst a) (snd a) ha) (F (fst b) (snd b) hb)).
+
+Section FactorIsoBy.
+  Context {S : Type} {N : S -> S -> Type} {F : forall s t, N s t -> Group}.
+
+  Lemma factorisoby_refl `{forall s t, IsHProp (N s t)} (a : S * S) : FactorIsoBy N F a a.
+  Proof.
+    refine ((idmap, idmap), _). intros ha hb.
+    destruct (path_ishprop ha hb). exact (group_iso_id _).
+  Defined. (* data: the identity isomorphism *)
+
+  Lemma factorisoby_symm (a b : S * S) (h : FactorIsoBy N F a b) : FactorIsoBy N F b a.
+  Proof.
+    destruct h as [[f g] i]. refine ((g, f), _). intros hb ha.
+    exact (group_iso_inverse (i ha hb)).
+  Defined. (* data: the inverse isomorphism *)
+
+  Lemma factorisoby_trans (a b c : S * S) (h1 : FactorIsoBy N F a b) (h2 : FactorIsoBy N F b c)
+    : FactorIsoBy N F a c.
+  Proof.
+    destruct h1 as [[f1 g1] i1], h2 as [[f2 g2] i2].
+    refine ((f2 o f1, g1 o g2), _). intros ha hc.
+    exact (group_iso_compose (i2 (f1 ha) hc) (i1 ha (f1 ha))).
+  Defined. (* data: the composite isomorphism *)
+End FactorIsoBy.
+
+Example factorisoby_refl_fst {S : Type} (N : S -> S -> Type) `{forall s t, IsHProp (N s t)}
+  (F : forall s t, N s t -> Group) (a : S * S)
+  : fst (factorisoby_refl (F := F) a) = (idmap, idmap)
+  := idpath.
+
 Section Factor.
   Context `{Funext} {A : Type} {op : A -> A -> A} {e : A} {inv : A -> A}
     `{!IsGroup op e inv} `{!Finite A}.
 
   Local Notation SB := (@SubgroupBool A op e inv).
 
-  (** * 2. The factor group of a normal step *)
+  (** * 3. The factor group of a normal step *)
 
   Global Instance ishprop_isnormalin (s t : SB) : IsHProp (IsNormalIn s t).
   Proof. unfold IsNormalIn, Normalises, bool_pred. exact _. Qed.
@@ -96,33 +139,11 @@ Section Factor.
     : factor_class s t h (subgroup_one (bool_pred t.1)) = group_unit (sb_factor s t h)
     := idpath.
 
-  (** * 3. Isomorphic factors *)
+  (** * 4. Isomorphic factors *)
 
-  Definition FactorIso (a b : SB * SB) : Type
-    := (IsNormalIn (fst a) (snd a) <-> IsNormalIn (fst b) (snd b))
-       * (forall ha hb, GroupIso (sb_factor (fst a) (snd a) ha) (sb_factor (fst b) (snd b) hb)).
+  Definition FactorIso (a b : SB * SB) : Type := FactorIsoBy IsNormalIn sb_factor a b.
 
-  Lemma factoriso_refl (a : SB * SB) : FactorIso a a.
-  Proof.
-    refine ((idmap, idmap), _). intros ha hb.
-    destruct (path_ishprop ha hb). exact (group_iso_id _).
-  Defined. (* data: the identity isomorphism *)
-
-  Lemma factoriso_symm (a b : SB * SB) (h : FactorIso a b) : FactorIso b a.
-  Proof.
-    destruct h as [[f g] i]. refine ((g, f), _). intros hb ha.
-    exact (group_iso_inverse (i ha hb)).
-  Defined. (* data: the inverse isomorphism *)
-
-  Lemma factoriso_trans (a b c : SB * SB) (h1 : FactorIso a b) (h2 : FactorIso b c)
-    : FactorIso a c.
-  Proof.
-    destruct h1 as [[f1 g1] i1], h2 as [[f2 g2] i2].
-    refine ((f2 o f1, g1 o g2), _). intros ha hc.
-    exact (group_iso_compose (i2 (f1 ha) hc) (i1 ha (f1 ha))).
-  Defined. (* data: the composite isomorphism *)
-
-  Example factoriso_refl_fst (a : SB * SB) : fst (factoriso_refl a) = (idmap, idmap)
+  Example factoriso_refl_fst (a : SB * SB) : fst (factorisoby_refl (F := sb_factor) a) = (idmap, idmap)
     := idpath.
 
 End Factor.
