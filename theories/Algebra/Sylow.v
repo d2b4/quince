@@ -12,8 +12,8 @@
     [Sylow.exists_subgroup_card_pow_prime], the existence of a
     [Sylow p G] ([Sylow.nonempty]) and [Sylow.not_dvd_index]
     (GroupTheory.Sylow), with a Sylow subgroup by its order in place of
-    a maximal [p]-subgroup (for a finite group the two agree; this file
-    does not prove it); nothing is copied.
+    a maximal [p]-subgroup (for a finite group the two agree,
+    SylowMaximal.v's [issylow_iff_maxpgroup]); nothing is copied.
 
     Contents:
     1. The largest power of [p] dividing a number
