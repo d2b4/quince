@@ -1,41 +1,41 @@
 (** Pulling back along a short exact sequence is exact. For
-    [E : AbSES C B], pulling back sequences along [E]'s projection and
-    then along its inclusion is an exact sequence of pointed types
-    [AbSES C A -> AbSES E A -> AbSES B A], exact in the strongest sense:
-    each fibre of the map into the fibre is contractible. The centre is
-    the descended sequence of [AbSESPullbackPreimage]; any other point
-    of the fibre has path data to it.
+ [E : AbSES C B], pulling back sequences along [E]'s projection and
+ then along its inclusion is an exact sequence of pointed types
+ [AbSES C A -> AbSES E A -> AbSES B A], exact in the strongest sense:
+ each fibre of the map into the fibre is contractible. The centre is
+ the descended sequence of [AbSESPullbackPreimage]; any other point
+ of the fibre has path data to it.
 
-    Re-proved from Coq-HoTT Algebra.AbSES.PullbackFiberSequence
-    ([hfiber_cxfib'_inhabited] to [isexact_abses_pullback]).
-    Differences: the 2-cells, homotopies of maps of middles, are
-    checked at [p⁻¹ y] for [y] in the split sequence, which moves
-    every inverse onto a point, where Coq-HoTT moves them with
-    [gpd_moveR_Vh] and [gpd_moveL_hM] and splits [A × B] by
-    [equiv_ab_biprod_ind_homotopy]; [hfiber_cxfib'_pr1] replaces
-    [fmap_hfiber_abses_lemma] and [induced_map_eq], which are not
-    ported, nor is [abses_pullback_splits_induced_map'];
-    [hfiber_cxfib'_induced_map] is the map out of [F / B], where
-    Coq-HoTT's local map of that name goes out of [A × B].
+ Re-proved from Coq-HoTT Algebra.AbSES.PullbackFiberSequence
+ ([hfiber_cxfib'_inhabited] to [isexact_abses_pullback]).
+ Differences: the 2-cells, homotopies of maps of middles, are
+ checked at [p⁻¹ y] for [y] in the split sequence, which moves
+ every inverse onto a point, where Coq-HoTT moves them with
+ [gpd_moveR_Vh] and [gpd_moveL_hM] and splits [A × B] by
+ [equiv_ab_biprod_ind_homotopy]; [hfiber_cxfib'_pr1] replaces
+ [fmap_hfiber_abses_lemma] and [induced_map_eq], which are in
+ [AbSESPullbackInduced] with [abses_pullback_splits_induced_map'];
+ [hfiber_cxfib'_induced_map] is the map out of [F / B], where
+ Coq-HoTT's local map of that name goes out of [A × B].
 
-    Contents:
-    1. The centre of the fibre
-    2. Path data to any point
-    3. Exactness
+ Contents:
+ 1. The centre of the fibre
+ 2. Path data to any point
+ 3. Exactness
 
-    Layer: Algebra.
+ Layer: Algebra.
 
-    License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
-    verbatim in docs/sources/licenses/Coq-HoTT.md. *)
+ License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
+ verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
-From HoTT Require Import Basics Types Truncations.Core Colimits.Quotient Pointed.Core
+From HoTT Require Import Basics Types Truncations.Core Colimits.Quotient
   Homotopy.ExactSequence Modalities.Identity.
-From Quince.Hierarchy Require Import Operations Notations Monoid Group AlgebraStructures.
-From Quince.Categories Require Import WildCore WildStrong WildGroupoid.
-From Quince.Algebra Require Import GroupHom KernelImage QuotientGroup Biproduct GroupPullback
-  AbGroupPath AbSES AbSESPath AbSESWild AbSESPathData AbSESMorphism AbSESKernel AbSESPullback
-  AbSESPullbackFunctor AbSESPullbackLaws AbSESPullbackComplex AbSESPullbackFiber
-  AbSESPullbackPreimage AbSESPullbackFiberSeq.
+From Quince.Hierarchy Require Import Monoid AlgebraStructures.
+From Quince.Categories Require Import WildCore.
+From Quince.Algebra Require Import GroupHom KernelImage QuotientGroup GroupPullback AbGroupPath
+  AbSES AbSESPath AbSESWild AbSESKernel AbSESPullback AbSESPullbackFunctor AbSESPullbackLaws
+  AbSESPullbackComplex AbSESPullbackFiber AbSESPullbackTranspose AbSESPullbackPreimage
+  AbSESPullbackFiberSeq.
 
 Local Open Scope wild_scope.
 Local Open Scope pointed_scope.
@@ -103,7 +103,7 @@ Section Exact.
   Definition hfiber_cxfib'_induced_map (Y : hfiber_cxfib' E F p)
     : abses_pullback_trivial_preimage E F p -> Y.1.
   Proof.
-    refine (quotient_rec (image (abses_pullback_inclusion_transpose_map E F p))
+    refine (quotient_rec (image (abses_pullback_inclusion_transpose_map (abses_inclusion E) F p))
               (grp_pullback_pr1 _ _ o (Y.2.1.1)^-1)
               (IsGroupHom0 := isgrouphom_compose (abgroup_iso_inverse Y.2.1.1) _) _).
     intros f q; strip_truncations; destruct q as [b q]; destruct q.

@@ -1,41 +1,40 @@
 (** Sequences that split after pulling back along an inclusion descend.
-    Let [E : AbSES C B] be [B -> E -> C] and [F : AbSES E A] be
-    [A -> F -> E], and let the pullback of [F] along [E]'s inclusion
-    split, by path data [p] to [A -> A × B -> B]. Then [b ↦ (0, b)],
-    carried back by [p] and projected to [F], is an inclusion
-    [B -> F] over [E]'s inclusion, and [A -> F / B -> C] is a short
-    exact sequence whose pullback along [E]'s projection is [F]: what
-    splits on [B] comes from [C].
+ Let [E : AbSES C B] be [B -> E -> C] and [F : AbSES E A] be
+ [A -> F -> E], and let the pullback of [F] along [E]'s inclusion
+ split, by path data [p] to [A -> A × B -> B]. Then [b ↦ (0, b)],
+ carried back by [p] and projected to [F], is an inclusion
+ [B -> F] over [E]'s inclusion, and [A -> F / B -> C] is a short
+ exact sequence whose pullback along [E]'s projection is [F]: what
+ splits on [B] comes from [C].
 
-    Re-proved from Coq-HoTT Algebra.AbSES.PullbackFiberSequence
-    ([abses_pullback_inclusion_transpose_map] to
-    [abses_pullback_inclusion0_map']). Differences: the map [B -> F],
-    its cokernel and [abses_pullback_inclusion_transpose_beta] are
-    stated for [E]'s inclusion, where Coq-HoTT states them for any
-    embedding [i : B -> E]; the map [B -> F] is an embedding because its projection to [E] is [E]'s inclusion, an
-    embedding, where Coq-HoTT composes embeddings through the pullback;
-    the new inclusion [A -> F / B] is an embedding by the same
-    projection, where Coq-HoTT lifts the coset relation to [A × B];
-    exactness is [GroupExact.IsGroupExact], proved on representatives;
-    the quotient is [AbSESKernel.ab_cokernel] of the map [B -> F].
+ Re-proved from Coq-HoTT Algebra.AbSES.PullbackFiberSequence
+ ([abses_pullback_trivial_preimage] to
+ [abses_pullback_inclusion0_map']). Differences: the map [B -> F],
+ its cokernel and [abses_pullback_inclusion_transpose_beta] are
+ [AbSESPullbackTranspose]'s, for any embedding, taken here at
+ [E]'s inclusion; the new inclusion [A -> F / B] is an embedding
+ because the image of [b] in [F] lies over [E]'s inclusion of [b],
+ where Coq-HoTT lifts the coset relation to [A × B];
+ exactness is [GroupExact.IsGroupExact], proved on representatives;
+ the quotient is [AbSESKernel.ab_cokernel] of the map [B -> F].
 
-    Contents:
-    1. The inclusion of [B] in [F]
-    2. The descended sequence
-    3. It pulls back to [F]
+ Contents:
+ 1. The inclusion of [B] in [F]
+ 2. The descended sequence
+ 3. It pulls back to [F]
 
-    Layer: Algebra.
+ Layer: Algebra.
 
-    License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
-    verbatim in docs/sources/licenses/Coq-HoTT.md. *)
+ License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
+ verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
 From HoTT Require Import Basics Types Truncations.Core Truncations.Connectedness
   Colimits.Quotient Universes.HSet.
-From Quince.Hierarchy Require Import Operations Notations Monoid Group AlgebraStructures.
+From Quince.Hierarchy Require Import Monoid AlgebraStructures.
 From Quince.Categories Require Import WildCore.
 From Quince.Algebra Require Import GroupHom KernelImage NormalSubgroup QuotientGroup GroupExact
-  Biproduct GroupPullback
-  AbGroupPath AbSES AbSESPath AbSESWild AbSESMorphism AbSESKernel AbSESPullback.
+  GroupPullback AbGroupPath AbSES AbSESWild AbSESMorphism AbSESKernel AbSESPullback
+  AbSESPullbackTranspose.
 
 Local Open Scope wild_scope.
 
@@ -46,36 +45,15 @@ Section Preimage.
 
   (** * 1. The inclusion of [B] in [F] *)
 
-  (** [b ↦ pr1 (p⁻¹ (0, b))]. *)
-  Definition abses_pullback_inclusion_transpose_map : B -> F
-    := grp_pullback_pr1 _ _ o (p^$).1 o biprod_inr (eA := abgroup_unit A).
-
-  Local Notation t := abses_pullback_inclusion_transpose_map.
-
-  Global Instance isgrouphom_abses_pullback_inclusion_transpose_map
-    : IsGroupHom (abgroup_op B) (abgroup_op F) t.
-  Proof. unfold abses_pullback_inclusion_transpose_map; rapply isgrouphom_compose. Defined. (* data: a homomorphism, read by its cokernel *)
-
-  (** Over [E]'s inclusion. *)
-  Lemma abses_pullback_inclusion_transpose_beta (b : B)
-    : abses_projection F (t b) = abses_inclusion E b.
-  Proof.
-    refine (grp_pullback_commsq _ _ _ @ ap (abses_inclusion E) _).
-    exact (snd (p^$).2 _)^.
-  Qed.
-
-  Global Instance isembedding_abses_pullback_inclusion_transpose_map : IsEmbedding t.
-  Proof.
-    apply isembedding_isinj_hset; intros b b' q.
-    apply (isinj_embedding (abses_inclusion E) _).
-    exact ((abses_pullback_inclusion_transpose_beta b)^ @ ap _ q
-           @ abses_pullback_inclusion_transpose_beta b').
-  Qed.
+  (** [AbSESPullbackTranspose]'s map [B -> F], at [E]'s inclusion. *)
+  Local Notation t := (abses_pullback_inclusion_transpose_map (abses_inclusion E) F p).
+  Local Notation tbeta := (abses_pullback_inclusion_transpose_beta (abses_inclusion E) F p).
 
   (** * 2. The descended sequence *)
 
   (** [F / B]. *)
-  Definition abses_pullback_inclusion_transpose_endpoint : AbGroup := ab_cokernel t.
+  Definition abses_pullback_inclusion_transpose_endpoint : AbGroup
+    := abses_pullback_inclusion_transpose_endpoint' (abses_inclusion E) F p.
 
   Local Notation Q := abses_pullback_inclusion_transpose_endpoint.
 
@@ -87,7 +65,7 @@ Section Preimage.
     refine (quotient_rec (image t) (abses_projection E o abses_projection F)
               (IsGroupHom0 := isgrouphom_compose _ _) _).
     intros x b; strip_truncations; destruct b as [b q]; destruct q.
-    exact (ap (abses_projection E) (abses_pullback_inclusion_transpose_beta b)
+    exact (ap (abses_projection E) (tbeta b)
            @ iscomplex_abses E b).
   Defined. (* data: the projection, computed with *)
 
@@ -110,7 +88,7 @@ Section Preimage.
       strip_truncations; destruct m as [b r].
       assert (s : b = abgroup_unit B).
       { apply (isinj_embedding (abses_inclusion E) _).
-        exact ((abses_pullback_inclusion_transpose_beta b)^ @ ap (abses_projection F) r
+        exact ((tbeta b)^ @ ap (abses_projection F) r
                @ iscomplex_abses F a @ (grouphom_unit _)^). }
       apply (isinj_embedding (abses_inclusion F) _).
       exact (r^ @ ap t s @ grouphom_unit _ @ (grouphom_unit _)^).
@@ -131,7 +109,7 @@ Section Preimage.
                        (abgroup_op F f (abgroup_inv F (t b)))).
         { refine (grouphom_op _ _ _ @ ap (abgroup_op E _) (grouphom_inv _ _) @ _).
           refine (ap (fun x => abgroup_op E _ (abgroup_inv E x))
-                    (abses_pullback_inclusion_transpose_beta b @ q) @ _).
+                    (tbeta b @ q) @ _).
           exact (group_inv_r _). }
         pose proof (exact_kernel_image (abses_inclusion F) (abses_projection F)
                       (isexact_abses _ _) _ k') as a.
@@ -161,6 +139,7 @@ Section Preimage.
     refine (ap (ab_cokernel_map _)
               (grouphom_op (grp_pullback_pr1 (abses_projection F) (abses_inclusion E)) _ _) @ _).
     refine (grouphom_op (ab_cokernel_map _) _ _ @ _).
+    change (abgroup_iso_inverse p.1) with ((p^$).1).
     refine (ap011 (abgroup_op _)
               (ap (fun y => ab_cokernel_map _ (grp_pullback_pr1 (abses_projection F)
                                                  (abses_inclusion E) y))
