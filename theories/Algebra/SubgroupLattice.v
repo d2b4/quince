@@ -13,7 +13,8 @@
     over a finite group, without infinite meets and joins; the join is,
     as in Mathlib, the meet of the subgroups above both, which Mathlib
     proves is the closure of the union ([Subgroup.sup_eq_closure]), not
-    proved here; nothing is copied.
+    proved here; nothing is copied. The complete lattice of the
+    subgroups of any group, as predicates, is [SubgroupCompleteLattice].
 
     Contents:
     1. Subgroups as maps to [Bool]

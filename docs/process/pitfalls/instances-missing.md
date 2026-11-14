@@ -137,3 +137,9 @@ is written and when to add one.
   integral-domain instance. From `n * q = 0` and `0 < n`, multiply by `/ n` with
   `Rinv_l_left _ (Rlt_neq _ hn)` and close with `ring_paths`; for `d * d = 0` use
   `OrderedSquares.square_zero` (2026-11-13).
+- "Could not find an instance for \"IsHProp (P.1 x)\"" (or for
+  `IsSubgroup op e inv P.1`) with `P : {P : A -> Type & IsSubgroup op e inv P}`:
+  `pose proof P.2` gives the beta-redex `(fun P => IsSubgroup ...) P.1`, which
+  instance search does not use. Destruct first, `destruct P as [P iP]; cbn in iP`,
+  or pass the instance by name, `@issubgroup_intersection _ _ _ _ P.1 Q.1 P.2 Q.2`
+  (2026-11-14).

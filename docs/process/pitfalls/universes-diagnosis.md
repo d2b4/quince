@@ -98,3 +98,9 @@ is written and when to add one.
   inconsistency there. A section `Let` whose body mentions `lintegral` (about
   forty universe parameters) has the same cost: use a `Local Notation`
   (2026-10-30).
+- "Could not find an instance for \"Sup X\"" at `top_sup` from
+  `Hierarchy/CompleteLattice`, though `bot_sup` and `sup` work: `top_sup` is
+  `sup idmap`, indexed by `X` itself, and a `Sup` built from a union of
+  predicates (`Algebra/SubgroupCompleteLattice`'s subgroups) takes only index
+  types in the predicates' universe, below `X`'s. State the top element
+  directly instead (2026-11-14).
