@@ -11,13 +11,18 @@
     ([IsConstructiveOrderedField]). That class is Coq-HoTT's form of
     the ordered field of HoTT Book chapter 11, not the list of the
     Book's Definition 11.2.7, and ConstructiveOrderedField's header
-    says how the two differ.
+    says how the two differ. The pseudo-order and the pseudo-ordered
+    ring use no division: they are proved for any strictly ordered ring
+    with decidable paths and a given trichotomy
+    ([ispseudoorderedring_trichotomy]), such as the integers
+    ([Numbers/IntPseudoOrder]), and taken at an ordered field after.
 
     Re-proved from Coq-HoTT Classes.orders.orders ([dec_strict_pseudo_order],
     [dec_pseudo_order], [dec_full_pseudo_order]) and Classes.orders.lattices
     ([total_meet_min], [total_join_max]; the modules name no author)
     onto the Quince tower: from Quince's [IsOrderedField], where
-    upstream starts from a decidable strict order, and with the minimum
+    upstream starts from a decidable strict order (for the
+    pseudo-order, from a strictly ordered ring), and with the minimum
     and maximum defined by cases on the trichotomy.
 
     Contents:
@@ -36,18 +41,20 @@ From Quince.Hierarchy Require Import Operations Notations Orders Apartness Monoi
   Field OrderedRing PseudoOrder PseudoOrderedRing LatticeOfOrder ConstructiveOrderedField.
 Local Open Scope hierarchy_scope.
 
-Section DecidablePseudoOrder.
+Section TrichotomyPseudoOrder.
 
-  Context `{Funext} {A : Type} `{IsOrderedField A} `{DecidablePaths A}.
+  (** Sections 1 and 2 need only a strictly ordered ring whose
+      trichotomy is decided; the integers are one ([Numbers/IntPseudoOrder]). *)
 
-  Local Notation tri := ordered_field_trichotomy.
+  Context `{Funext} {A : Type} `{IsStrictOrderedRing A} `{DecidablePaths A}
+    (tri : forall x y : A, ((x < y) + (x = y)) + (y < x)).
 
   Local Lemma lt_ne (x y : A) (p : x < y) : x <> y.
   Proof. intro e. destruct e. exact (irreflexivity x p). Qed.
 
   (** * 1. The full pseudo-order *)
 
-  Definition ispseudoorder_decidable : @IsPseudoOrder A apart_decidable _.
+  Definition ispseudoorder_trichotomy : @IsPseudoOrder A apart_decidable _.
   Proof.
     constructor.
     - exact istightapart_decidable.
@@ -62,10 +69,10 @@ Section DecidablePseudoOrder.
       + intros [p | p]; [exact (lt_ne x y p) | exact (fun e => lt_ne y x p e^)].
   Qed.
 
-  Definition isfullpseudoorder_decidable : @IsFullPseudoOrder A apart_decidable _ _.
+  Definition isfullpseudoorder_trichotomy : @IsFullPseudoOrder A apart_decidable _ _.
   Proof.
     constructor.
-    - exact ispseudoorder_decidable.
+    - exact ispseudoorder_trichotomy.
     - exact _.
     - intros x y. split.
       + intros p q. exact (strict_ordered_ring_lt_not_le y x q p).
@@ -77,14 +84,34 @@ Section DecidablePseudoOrder.
 
   (** * 2. The pseudo-ordered ring *)
 
-  Definition ispseudoorderedring_decidable : @IsPseudoOrderedRing A _ _ _ _ _ apart_decidable _ _.
+  Definition ispseudoorderedring_trichotomy
+    : @IsPseudoOrderedRing A _ _ _ _ _ apart_decidable _ _.
   Proof.
     constructor.
     - exact isapartring_decidable.
-    - exact isfullpseudoorder_decidable.
+    - exact isfullpseudoorder_trichotomy.
     - exact strict_ordered_ring_plus_lt_l.
     - exact strict_ordered_ring_mult_pos.
   Qed.
+
+End TrichotomyPseudoOrder.
+
+Section DecidablePseudoOrder.
+
+  Context `{Funext} {A : Type} `{IsOrderedField A} `{DecidablePaths A}.
+
+  Local Notation tri := ordered_field_trichotomy.
+
+  (** Sections 1 and 2 at an ordered field, whose trichotomy is a field. *)
+
+  Definition ispseudoorder_decidable : @IsPseudoOrder A apart_decidable _
+    := ispseudoorder_trichotomy tri.
+
+  Definition isfullpseudoorder_decidable : @IsFullPseudoOrder A apart_decidable _ _
+    := isfullpseudoorder_trichotomy tri.
+
+  Definition ispseudoorderedring_decidable : @IsPseudoOrderedRing A _ _ _ _ _ apart_decidable _ _
+    := ispseudoorderedring_trichotomy tri.
 
   (** * 3. Minimum and maximum *)
 

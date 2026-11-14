@@ -38,7 +38,8 @@ is written and when to add one.
     or `Reals/`, with every other target built: `Complexity/AkraBazziCorrection` alone
     peaks near 3 GB, and is killed beside other compiles. Find the unbuilt target (the `.v`
     with no `.vo` under `_build/default`) and build it alone with `-j1`: 85 to 92 s
-    (2026-11-13).
+    (2026-11-13). Also after a change to `Hierarchy/DecidablePseudoOrder`, in a 6 GB
+    session, where `-j3` was killed as well (2026-11-13, batch 217).
 - "Another Dune instance is currently running", after `timeout` around `scripts/verify.py`,
   which killed the script and left its dune running. The script bounds itself: stop that
   dune by its PID, then run it alone with the Bash tool's timeout at 10 minutes
