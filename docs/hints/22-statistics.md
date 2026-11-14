@@ -1992,7 +1992,10 @@ is out of `Statistics/`'s reach), `Etemadi.etemadi`, `DensityKL.is_kl`,
   `seq_infinite_prod`, by `Measure/HahnKolmogorov`; the measurability
   in `θ` since 2026-11-14: `Probability/InfiniteProductMeasurable`,
   `measurable_seq_iid_prod`), the Lévy upward
-  theorem, and measurable recovery, both absent.
+  theorem, and measurable recovery, both absent. The Lévy upward
+  theorem's uniform integrability (Durrett's Theorems 4.6.1, 4.6.3,
+  4.6.7) is present since 2026-11-13: `Probability/UniformIntegrable`,
+  `UniformIntegrableL1`.
 
 **Split.** (a) step 1, conjugate families, landed 2026-11-04 as
 `Statistics/BetaBinomial` and `GammaPoisson` over `BetaLaw` and
