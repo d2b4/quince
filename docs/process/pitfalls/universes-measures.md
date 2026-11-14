@@ -170,3 +170,15 @@ is written and when to add one.
   annotate `(fun x : Fin n -> R => (matrix_apply A x : Fin n -> R))` (2026-10-24).
 - `measure_vec_unique` with `rho` left to search takes `rho := lebesgue_vec n`: pass it
   (2026-10-24).
+- A proof that a set of sequences is a cylinder (`Probability/SequenceCylinder`'s
+  `seq_cylinder_rect`) built in one file does not fit `seq_infinite_prod_cylinder` in the next:
+  `is_seq_cylinder` carries `measurable_seq_small` at a universe instance of its own. Rebuild the
+  measurability part with `measurable_seq_small_change` and keep the `reads_below` part
+  (2026-11-13).
+- `emeasure_bot` or `emeasure_sigma_additive` of a measure on `measurable_generated F`, with the
+  σ-algebra left to unification while `measurable_seq_small` is a local instance, ran the compile
+  out of memory (status 137). Pass the σ-algebra explicitly:
+  `@emeasure_sigma_additive _ (measurable_generated F) _ m U ...` (2026-11-13).
+- `measurable_bot`, `measurable_join` and `measurable_complement_of` for sets of sequences, with
+  `measurable_seq_small` a local instance and `Measurable A` in context, pick `Measurable A`'s
+  instance and fail to unify. Pass `issigmaalgebra_seq_small` explicitly (2026-11-13).

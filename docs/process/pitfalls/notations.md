@@ -104,3 +104,5 @@ is written and when to add one.
   (Core.Tr 0) nat`, so a grep of their output for `HasTrChoice` calls the
   hypothesis unused: look for `HasOChoice`, and confirm by compiling a scratch
   copy without it (2026-11-06).
+- `{o : T & P o}` is a syntax error ("'{' or [term level 99] expected"): `o` is the notation
+  for composition. Name the variable otherwise (2026-11-13).

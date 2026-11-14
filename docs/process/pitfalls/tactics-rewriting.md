@@ -93,3 +93,6 @@ is written and when to add one.
 - `nat_cring` failing on an identity of naturals written with the
   hierarchy's `+` on `nat`: it reads `+`, `*`, `S` and numerals only as
   `nat_add`, `nat_mul` (`%nat`) (2026-10-22).
+- `rewrite (lemma ... (fun _ _ _ b => b)) in h` failed to elaborate a proof of
+  `reads_below 0 ⊥` ("`⊥ a` expected `⊥ a0`") that `pose proof` of the same term accepts.
+  `pose proof` the equation, then `rewrite` it (2026-11-13).
