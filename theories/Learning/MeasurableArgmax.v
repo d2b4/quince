@@ -16,15 +16,13 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets RangeSum Operations Notations HPropLattice
-  Subsets.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Archimedean.
+From HoTT Require Import Basics Types ExcludedMiddle.
+From Quince.Hierarchy Require Import FinSets Notations.
+From Quince.Reals Require Import Axioms Derived.
 From Quince.Numbers Require Import Linarith.
-From Quince.Analysis Require Import Exp FiniteArgmax.
-From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel MeasurableReal Integrable
-  MeasureMonotone IndicatorReal.
-From Quince.Probability Require Import ProbabilityMeasure MarkovIntegral.
+From Quince.Analysis Require Import FiniteArgmax.
+From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel MeasurableReal.
+From Quince.Probability Require Import MarkovIntegral.
 
 Local Open Scope hierarchy_scope.
 

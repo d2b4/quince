@@ -29,21 +29,18 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets RangeSum FinSets FinNat
-  Projective.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Archimedean Pow.
+From HoTT Require Import Basics Types ExcludedMiddle Spaces.Nat.Core.
+From Quince.Hierarchy Require Import Notations FinSets Projective.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Pow.
 From Quince.Numbers Require Import Linarith.
-From Quince.Combinatorics Require Import ListSum FiniteTypes FiniteClosure FiniteSum FiniteSumTypes
-  FiniteSumRing PatternCount.
-From Quince.Measure Require Import SigmaAlgebra SigmaGenerated MeasurableMap Borel Measure
-  MeasurableReal Integrable IndicatorReal ExtendedSeries IntegralScaling IntegrableFinite ExtendedSup
-  MeasurableExtended SequenceSigma.
-From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation FiniteSpace Expectation
+From Quince.Combinatorics Require Import FiniteTypes FiniteSumTypes.
+From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel Measure
+  MeasurableReal Integrable IntegralScaling.
+From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation
   Independence IndependentSample FiniteLebesgue MarkovIntegral.
-From Quince.Analysis Require Import Exp Ln Sqrt FiniteMax.
-From Quince.Learning Require Import FiniteAgnostic SignAverage SignMassart Symmetrisation SymmetrisationGhost
-  GhostSigns GhostSignAverage VcDimension SauerPolynomial GrowthDeviation.
+From Quince.Analysis Require Import Exp Ln Sqrt.
+From Quince.Learning Require Import FiniteAgnostic SignAverage Symmetrisation SymmetrisationGhost
+  GhostSigns GhostSignAverage VcDimension GrowthDeviation.
 
 Local Open Scope hierarchy_scope.
 

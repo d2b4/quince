@@ -21,16 +21,15 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets RangeSum Projective.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs MinMax.
+From HoTT Require Import Basics Types ExcludedMiddle Spaces.Nat.Core.
+From Quince.Hierarchy Require Import Notations Subsets Projective.
+From Quince.Reals Require Import Axioms Derived Ring Inequalities Abs MinMax.
 From Quince.Numbers Require Import Linarith.
-From Quince.Analysis Require Import Exp.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel SigmaGenerated MeasurableReal
-  ExtendedReal ExtendedSeries ExtendedSup IntegralScaling IntegrableFinite MeasurableExtended
+  MeasurableExtended
   SequenceSigma IndicatorReal.
 From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation Independence
-  IndependentSample MarkovIntegral SubGaussian McDiarmid McDiarmidSharp SampleBlock Expectation.
+  IndependentSample SampleBlock Expectation.
 From Quince.Learning Require Import FiniteAgnostic SignAverage Symmetrisation SymmetrisationBlock
   SymmetrisationGhost GhostSigns GhostSignAverage Representativeness.
 
