@@ -33,8 +33,7 @@
     docs/sources/licenses/UniMath.md. *)
 
 From HoTT Require Import Basics Types Homotopy.IdentitySystems.
-From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Categories Require Import Category Functor Iso Univalent FullyFaithful Equivalence
+From Quince.Categories Require Import Category Functor Univalent Equivalence
   CategoryIso.
 
 (** * 1. Contractible based spaces of data *)

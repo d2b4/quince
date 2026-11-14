@@ -29,9 +29,8 @@
     docs/sources/licenses/UniMath.md. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Categories Require Import Category Iso ZeroObject MonicEpi Kernel Cokernel
-  Preadditive DirectSum Additive.
+From Quince.Categories Require Import Category Iso ZeroObject MonicEpi Kernel
+  Cokernel Preadditive Additive.
 
 (** * 1. Abelian precategories *)
 

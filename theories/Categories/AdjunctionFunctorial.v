@@ -23,7 +23,7 @@
     docs/sources/licenses/Coq-HoTT.md. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Categories Require Import Category Functor NaturalTransformation FunctorCategory
+From Quince.Categories Require Import Category Functor FunctorCategory
   ProdCategory SigmaCategory Adjunction AdjunctionConjugate.
 
 Section AdjointFunctor.

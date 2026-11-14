@@ -28,8 +28,8 @@
     License: BSD 2-clause (Coq-HoTT); the notice is kept verbatim in
     docs/sources/licenses/Coq-HoTT.md. *)
 
-From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Categories Require Import Category Functor Iso FullyFaithful CategoryIso
+From HoTT Require Import Basics Truncations.Core.
+From Quince.Categories Require Import Category Functor Iso CategoryIso
   GroupoidCategory.
 
 (** * 1. The fundamental pregroupoid *)

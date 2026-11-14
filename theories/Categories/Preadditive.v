@@ -26,8 +26,8 @@
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)
 
-From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Operations Notations Monoid Group AlgebraStructures.
+From HoTT Require Import Basics.
+From Quince.Hierarchy Require Import Monoid Group.
 From Quince.Categories Require Import Category.
 
 (** * 1. Preadditive precategories *)

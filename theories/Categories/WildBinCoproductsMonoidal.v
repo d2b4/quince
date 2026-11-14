@@ -28,10 +28,9 @@
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Categories Require Import Category WildCore WildStrong WildInitialTerminal
-  WildOpposite WildProd WildEquiv WildEquivMove WildEquivInstances WildBifunctor
-  WildBifunctorCompose WildNatTrans WildNatEquiv WildMonoidal WildBraiding WildSymmetricMonoidal
-  WildProducts WildBinProducts WildBinProductsFunctor WildBinProductsSym WildBinCoproducts
+From Quince.Categories Require Import Category WildCore WildStrong
+  WildInitialTerminal WildOpposite WildEquiv WildEquivMove WildEquivInstances
+  WildNatEquiv WildMonoidal WildBinProducts WildBinCoproducts
   WildBinProductsAssoc WildBinProductsMonoidal WildMonoidalOp WildUniverse.
 
 Local Open Scope wild_scope.

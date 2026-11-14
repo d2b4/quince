@@ -26,8 +26,8 @@
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Categories Require Import Category WildCore WildEquiv WildEquivFunctor WildDisplayed
-  WildDisplayedTotal WildDisplayedFunctor WildDisplayedEquiv
+From Quince.Categories Require Import WildCore WildEquiv WildEquivFunctor
+  WildDisplayed WildDisplayedTotal WildDisplayedFunctor WildDisplayedEquiv
   WildDisplayedEquivCompose.
 
 Local Open Scope wild_scope.

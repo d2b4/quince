@@ -31,7 +31,7 @@
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
 From HoTT Require Import Basics.
-From Quince.Hierarchy Require Import Operations Notations.
+From Quince.Hierarchy Require Import Notations.
 From Quince.Categories Require Import Category WildCore WildGroupoid WildEpiStable
   WildAbGroup0Gpd WildAbEnriched.
 

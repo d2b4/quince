@@ -33,10 +33,10 @@
 
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import Monoid.
-From Quince.Categories Require Import Category WildCore WildInitialTerminal WildStrong
-  WildOpposite WildEquiv WildEquivInstances WildBifunctor WildBifunctorCompose WildNatTrans
-  WildNatEquiv WildMonoidal WildMonoidalCoherence WildProducts WildBinProducts
-  WildBinProductsFunctor WildBinProductsSym WildBinProductsAssoc WildBinProductsMonoidal
+From Quince.Categories Require Import Category WildCore WildInitialTerminal
+  WildStrong WildEquiv WildEquivInstances WildBifunctor WildNatTrans
+  WildMonoidal WildMonoidalCoherence WildBinProducts WildBinProductsFunctor
+  WildBinProductsSym WildBinProductsAssoc WildBinProductsMonoidal
   WildMonoidObject WildUniverse.
 
 Local Open Scope wild_scope.

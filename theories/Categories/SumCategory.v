@@ -28,7 +28,7 @@
     docs/sources/licenses/Coq-HoTT.md. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Categories Require Import Category Functor NaturalTransformation FullyFaithful
+From Quince.Categories Require Import Category Functor NaturalTransformation
   CategoryIso.
 
 (** * 1. The sum precategory *)

@@ -26,7 +26,6 @@
     docs/sources/licenses/UniMath.md. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Operations Notations.
 From Quince.Categories Require Import Category Functor NaturalTransformation RelativeMonad.
 
 (** * 1. Morphisms of relative monads *)

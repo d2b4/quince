@@ -24,9 +24,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Operations Notations.
 From Quince.Combinatorics Require Import Graph.
-From Quince.Categories Require Import Category Functor NaturalTransformation Adjunction
+From Quince.Categories Require Import Category Functor Adjunction
   AdjunctionMate Diagram Chain.
 
 (** * 1. Cones mapped by a functor *)

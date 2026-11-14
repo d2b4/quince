@@ -34,8 +34,9 @@
     docs/sources/licenses/UniMath.md. *)
 
 From HoTT Require Import Basics.
-From Quince.Categories Require Import Category MonicEpi Preadditive Additive Abelian Exact WildCore
-  WildPaths WildPreCategory WildAbEpiStable WildFourLemma AbelianEpiStable.
+From Quince.Categories Require Import Category MonicEpi Preadditive Additive
+  Abelian Exact WildPaths WildPreCategory WildAbEpiStable WildFourLemma
+  AbelianEpiStable.
 
 (** * 1. The monic four lemma *)
 

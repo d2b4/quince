@@ -28,7 +28,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Categories Require Import Category Functor Comma Terminal BinProduct Exponential
+From Quince.Categories Require Import Category Functor Comma Exponential
   CartesianClosed Glue GlueProducts.
 
 Section GlueExponential.

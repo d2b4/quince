@@ -28,7 +28,7 @@
     docs/sources/licenses/UniMath.md. *)
 
 From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import Operations Notations MerelyRecHSet.
+From Quince.Hierarchy Require Import MerelyRecHSet.
 From Quince.Categories Require Import Category MonicEpi Equalizer.
 
 (** * 1. Coequalizers *)

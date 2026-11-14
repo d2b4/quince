@@ -30,8 +30,8 @@
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
 From HoTT Require Import Basics Types Pointed.Core.
-From Quince.Categories Require Import Category WildCore WildStrong WildGroupoid
-  WildInitialTerminal WildPointed WildUniverse.
+From Quince.Categories Require Import Category WildCore WildStrong
+  WildGroupoid WildPointed WildUniverse.
 
 Local Open Scope pointed_scope.
 Local Open Scope wild_scope.

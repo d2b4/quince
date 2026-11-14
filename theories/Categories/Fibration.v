@@ -30,8 +30,7 @@
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)
 
-From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import Operations Notations.
+From HoTT Require Import Basics Truncations.Core.
 From Quince.Categories Require Import Category Functor Iso CartesianMorphism.
 
 (** * 1. Cartesian lifts, cleavings and fibrations *)

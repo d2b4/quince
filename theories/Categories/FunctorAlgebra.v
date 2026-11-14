@@ -36,7 +36,6 @@
     docs/sources/licenses/UniMath.md. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations.
 From Quince.Categories Require Import Category Iso Functor Terminal.
 
 (** * 1. Algebras and their morphisms *)

@@ -40,7 +40,7 @@
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
 From HoTT Require Import Basics.
-From Quince.Categories Require Import Category WildCore WildGroupoid.
+From Quince.Categories Require Import Category WildCore.
 
 Local Open Scope wild_scope.
 

@@ -33,7 +33,6 @@
     docs/sources/licenses/UniMath.md. *)
 
 From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import Operations Notations.
 From Quince.Categories Require Import Category Functor NaturalTransformation Iso Univalent
   Adjunction FullyFaithful Equivalence.
 

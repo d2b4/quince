@@ -31,8 +31,7 @@
     docs/sources/licenses/UniMath.md. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Categories Require Import Category Functor Iso FullyFaithful.
+From Quince.Categories Require Import Category Functor Iso.
 
 (** * 1. Cartesian morphisms and their factorisations *)
 

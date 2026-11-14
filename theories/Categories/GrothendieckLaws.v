@@ -35,9 +35,10 @@
     License: BSD 2-clause (Coq-HoTT); the notice is kept verbatim in
     docs/sources/licenses/Coq-HoTT.md. *)
 
-From HoTT Require Import Basics Types.
-From Quince.Categories Require Import Category Functor NaturalTransformation FunctorCategory
-  Iso StrictCategory CatPrecategory SectionCategory Pseudofunctor PseudofunctorCat Grothendieck.
+From HoTT Require Import Basics.
+From Quince.Categories Require Import Category Functor NaturalTransformation
+  Iso StrictCategory CatPrecategory SectionCategory Pseudofunctor
+  PseudofunctorCat Grothendieck.
 
 Section Laws.
 

@@ -26,10 +26,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Combinatorics Require Import Graph.
-From Quince.Categories Require Import Category Iso Functor Comma Adjunction Diagram Chain
-  Continuity MonicEpi Terminal Reflection Under LimitMonic SpecialInitial.
+From Quince.Categories Require Import Category Iso Functor Comma Adjunction
+  Diagram Chain Continuity MonicEpi Reflection Under LimitMonic SpecialInitial.
 
 (** * 1. Monomorphisms under an object *)
 

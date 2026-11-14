@@ -36,9 +36,10 @@
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Categories Require Import Category WildCore WildStrong WildInitialTerminal
-  WildOpposite WildProd WildPiSigma WildEquiv WildEquivGpd WildNatTrans WildNatEquiv
-  WildFunctorCat WildUniverse WildZeroGpd WildZeroGpdLimits WildYonedaZeroGpd.
+From Quince.Categories Require Import Category WildCore WildStrong
+  WildInitialTerminal WildOpposite WildPiSigma WildEquiv WildEquivGpd
+  WildNatTrans WildNatEquiv WildFunctorCat WildUniverse WildZeroGpd
+  WildZeroGpdLimits WildYonedaZeroGpd.
 
 Local Open Scope wild_scope.
 

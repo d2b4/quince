@@ -36,7 +36,7 @@
     License: BSD 2-clause (Coq-HoTT); the notice is kept verbatim in
     docs/sources/licenses/Coq-HoTT.md. *)
 
-From HoTT Require Import Basics Types.
+From HoTT Require Import Basics.
 From Quince.Categories Require Import Category Functor NaturalTransformation FunctorCategory
   FunctorPath Iso CatPrecategory FunctorUnitors.
 

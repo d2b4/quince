@@ -17,7 +17,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Colimits.Quotient.
+From HoTT Require Import Basics Colimits.Quotient.
 From Quince.Categories Require Import Category Functor LanSets PointwiseLan.
 
 (** * 1. Set-valued functors *)

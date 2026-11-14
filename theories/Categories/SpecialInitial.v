@@ -29,10 +29,9 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import Operations Notations.
 From Quince.Combinatorics Require Import Graph.
-From Quince.Categories Require Import Category Iso Diagram Equalizer MonicEpi Terminal Continuity
-  WeaklyInitial LimitMonic.
+From Quince.Categories Require Import Category Iso Diagram MonicEpi Terminal
+  Continuity WeaklyInitial LimitMonic.
 
 (** * 1. Coseparating families and well-powerings *)
 

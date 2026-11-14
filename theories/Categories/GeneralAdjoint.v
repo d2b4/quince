@@ -26,9 +26,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Combinatorics Require Import Graph.
+From HoTT Require Import Basics Truncations.Core.
 From Quince.Categories Require Import Category Functor Adjunction Diagram Chain Continuity
   WeaklyInitial Terminal Reflection Under.
 

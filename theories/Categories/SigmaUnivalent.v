@@ -31,7 +31,7 @@
     docs/sources/licenses/Coq-HoTT.md. *)
 
 From HoTT Require Import Basics Types HFiber.
-From Quince.Categories Require Import Category Iso Univalent Functor FullyFaithful
+From Quince.Categories Require Import Category Iso Univalent FullyFaithful
   CategoryEquality Slice SigmaCategory.
 
 (** A path between isomorphisms is a path between their morphisms. *)

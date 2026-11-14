@@ -28,12 +28,12 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Operations Notations.
+From HoTT Require Import Basics.
+From Quince.Hierarchy Require Import Notations.
 From Quince.Categories Require Import Category ZeroObject MonicEpi Preadditive
-  PreadditiveKernel Additive Abelian AbelianPullback Exact Equalizer WildCore WildGroupoid
-  WildPaths WildPreCategory WildPullbacks WildEpiStable WildAbGroup0Gpd WildAbEnriched
-  WildAbEpiStable.
+  PreadditiveKernel Additive Abelian AbelianPullback Exact WildCore
+  WildGroupoid WildPaths WildPreCategory WildPullbacks WildEpiStable
+  WildAbGroup0Gpd WildAbEnriched WildAbEpiStable.
 
 Local Open Scope wild_scope.
 Local Open Scope hierarchy_scope.

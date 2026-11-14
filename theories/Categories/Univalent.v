@@ -25,7 +25,7 @@
     docs/sources/licenses/UniMath.md. *)
 
 From HoTT Require Import Basics Types Universes.HSet Universes.TruncType.
-From Quince.Hierarchy Require Import Operations Notations Orders OrderStructures.
+From Quince.Hierarchy Require Import Operations Orders OrderStructures.
 From Quince.Categories Require Import Category Iso.
 Local Open Scope hierarchy_scope.
 

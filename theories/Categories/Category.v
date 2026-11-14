@@ -36,7 +36,7 @@
     docs/sources/licenses/UniMath.md. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Operations Notations Orders OrderStructures.
+From Quince.Hierarchy Require Import Operations Orders OrderStructures.
 Local Open Scope hierarchy_scope.
 
 (** * 1. Operation classes *)

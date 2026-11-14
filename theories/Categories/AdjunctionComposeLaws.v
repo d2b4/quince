@@ -24,9 +24,9 @@
     License: BSD 2-clause (Coq-HoTT); the notice is kept verbatim in
     docs/sources/licenses/Coq-HoTT.md. *)
 
-From HoTT Require Import Basics Types.
-From Quince.Categories Require Import Category Functor NaturalTransformation FunctorPath
-  Adjunction AdjunctionPath AdjunctionCompose.
+From HoTT Require Import Basics.
+From Quince.Categories Require Import Category Functor FunctorPath Adjunction
+  AdjunctionPath AdjunctionCompose.
 
 (** [path_adjunction_over] along functor paths with identity object
     paths, leaving the units and counits to compare. *)

@@ -99,25 +99,3 @@ reading lists of sections 22–32, with proof ideas, are under
 ## Known defects, in the order the process takes them
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
-
-S7-16, found by the review of section 7 (2026-11-13): the import policy
-of `docs/standards/imports-and-layers.md` (2026-11-06) was applied to
-`theories/Categories/` only for the worst cases (`01cfca56`). The review
-tested every import of a `Quince` module that a file's built `.glob`
-does not reference outside its import statements, 351 imports in 137 of
-the section's 198 files, each removed alone from a scratch copy compiled
-against the built tree: 259 of them, in 120 files, are not needed.
-Of these, 160 are `Hierarchy/Operations` or `Hierarchy/Notations` (in
-82 files, `Abelian` to `ZeroObject`), and 99, in 54 files, are other
-modules: `Abelian` 1 (`DirectSum`); `AbelianEpiStable` 1 (`Equalizer`); `Additive` 1 (`Monoid`); `AdjunctionComposeLaws` 1 (`NaturalTransformation`); `AdjunctionFunctorial` 1 (`NaturalTransformation`); `CartesianMorphism` 1 (`FullyFaithful`); `CategoryEquality` 2 (`Iso`, `FullyFaithful`); `Cokernel` 1 (`Terminal`); `Continuity` 1 (`NaturalTransformation`); `FourLemma` 1 (`WildCore`); `FundamentalPregroupoid` 1 (`FullyFaithful`); `GeneralAdjoint` 1 (`Graph`); `GlueExponential` 2 (`Terminal`, `BinProduct`); `GlueProducts` 2 (`Terminal`, `CartesianClosed`); `GrothendieckLaws` 1 (`FunctorCategory`); `GroupoidCategory` 1 (`FullyFaithful`); `Kernel` 1 (`Terminal`); `LaxCommaLaws` 2 (`FunctorCategory`, `CatPrecategory`); `MonoidalCoherence` 1 (`MonoidalFunctor`); `Preadditive` 1 (`AlgebraStructures`); `PresheafExponential` 3 (`FunctorCategory`, `Terminal`, `BinProduct`); `RelativeSkewMonoid` 2 (`FunctorCategory`, `SkewMonoidal`); `RelativeSkewRoundTrip` 1 (`FunctorCategory`); `SigmaUnivalent` 1 (`Functor`); `SpecialAdjoint` 2 (`Graph`, `Terminal`); `SpecialInitial` 1 (`Equalizer`); `SumCategory` 1 (`FullyFaithful`); `WildAdjointBuild` 2 (`WildProd`, `WildEquivInstances`); `WildBinCoproducts` 2 (`WildProd`, `WildProducts`); `WildBinCoproductsMonoidal` 9 (`WildProd`, `WildBifunctor`, `WildBifunctorCompose`, `WildNatTrans`, `WildBraiding`, `WildSymmetricMonoidal`, `WildProducts`, `WildBinProductsFunctor`, `WildBinProductsSym`); `WildBinProducts` 1 (`WildEquiv`); `WildBinProductsAssoc` 3 (`WildBifunctorCompose`, `WildBraiding`, `WildProducts`); `WildBinProductsMonoidal` 7 (`WildBifunctorCompose`, `WildNatTrans`, `WildBraiding`, `WildTwist`, `WildTwistMonoidal`, `WildProducts`, `WildBinProductsSym`); `WildBinProductsSym` 2 (`WildEquivInstances`, `WildProducts`); `WildBraiding` 1 (`WildProd`); `WildCoproducts` 3 (`WildProd`, `WildNatEquiv`, `WildZeroGpd`); `WildDisplayedEquivLaws` 1 (`WildGroupoid`); `WildDisplayedEquivMaps` 1 (`Category`); `WildEquiv` 1 (`WildGroupoid`); `WildEquivGpd` 1 (`WildProd`); `WildEquivInstances` 1 (`WildCore`); `WildMonoidEnriched` 4 (`WildOpposite`, `WildBifunctorCompose`, `WildNatEquiv`, `WildProducts`); `WildMonoidObject` 1 (`WildNatTrans`); `WildMonoidObjectOp` 1 (`WildNatTrans`); `WildMonoidalOp` 3 (`Category`, `WildProd`, `WildNatTrans`); `WildPType` 1 (`WildInitialTerminal`); `WildPTypeEquiv` 2 (`Category`, `WildCore`); `WildPTypeTwoOne` 2 (`Category`, `WildGroupoid`); `WildProducts` 1 (`WildProd`); `WildSymmetricMonoidal` 3 (`WildProd`, `WildNatTrans`, `WildNatEquiv`); `WildTwist` 5 (`WildProd`, `WildEquivFunctor`, `WildEquivInstances`, `WildBifunctorCompose`, `WildNatEquiv`); `WildTwistMonoidal` 3 (`WildProd`, `WildEquivInstances`, `WildBifunctorCompose`); `WildYonedaZeroGpd` 1 (`WildEquivCore`); `WildZeroGpdLimits` 2 (`WildOpposite`, `WildNatTrans`).
-Imports the `.glob` references were not tested, so the count is a lower
-bound. What fixing gains: smaller dependency sets, so fewer rebuilds when
-a low file of `Categories/` changes, and imports that say what a file
-uses. What builds on it: section 17's `TypeTheory/` and section 19's
-`Logic/` load these files; removing an import from a file does not
-change what files further up see, since `Require Import` does not
-re-export, so no other file needs an import added. Fix, one batch, as
-S17-10's was: in dependency order, remove each import alone from a
-scratch copy compiled against the built tree, rebuild each file with
-dune, and drop the ones it compiles without (`WildBinProducts`'s
-`WildProd` test ended with status 129 and needs a rerun).

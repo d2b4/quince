@@ -27,10 +27,10 @@
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
-From HoTT Require Import Basics Types.
-From Quince.Categories Require Import Category WildCore WildOpposite WildProd
-  WildEquiv WildEquivInstances WildBifunctor WildBifunctorCompose WildNatTrans
-  WildNatEquiv WildMonoidal WildBraiding.
+From HoTT Require Import Basics.
+From Quince.Categories Require Import Category WildCore WildOpposite WildEquiv
+  WildEquivInstances WildBifunctor WildBifunctorCompose WildMonoidal
+  WildBraiding.
 
 Local Open Scope wild_scope.
 

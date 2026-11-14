@@ -32,8 +32,8 @@
     docs/sources/licenses/Coq-HoTT.md. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Categories Require Import Category Functor Iso Univalent FullyFaithful CategoryIso
-  CategoryEquality.
+From Quince.Categories Require Import Category Functor Iso Univalent
+  CategoryIso CategoryEquality.
 
 (** * 1. Groupoids *)
 

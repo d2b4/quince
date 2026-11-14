@@ -32,7 +32,7 @@
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
-From HoTT Require Import Basics Types Limits.Pullback.
+From HoTT Require Import Basics Limits.Pullback.
 From Quince.Categories Require Import Category WildCore WildStrong WildOpposite WildEquiv
   WildEquivGpd WildUniverse WildFunctorCat WildZeroGpd WildZeroGpdLimits
   WildYonedaZeroGpd.

@@ -25,7 +25,6 @@
     docs/sources/licenses/UniMath.md. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Operations Notations.
 From Quince.Categories Require Import Category SkewMonoidal.
 
 (** * 1. Skew-monoids and their morphisms *)

@@ -24,7 +24,6 @@
     docs/sources/licenses/UniMath.md. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Operations Notations.
 From Quince.Categories Require Import Category Iso Functor NaturalTransformation Adjunction.
 
 Section Reflections.
