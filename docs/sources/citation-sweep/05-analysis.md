@@ -44,43 +44,56 @@ Lebl, *Basic Analysis I*, version 6.3 (rendered pages 75–81, 280–285), Artin
 
 - Lebl, p. 75, Theorem 2.3.4: a bounded sequence has a subsequence
   converging to its lim sup, and one to its lim inf; section 5,
-  Bolzano–Weierstrass.
+  Bolzano–Weierstrass. Sort: row (Bolzano–Weierstrass (b)) added.
 - Lebl, p. 81, Exercises 2.3.6–2.3.8: lim sup and lim inf monotone;
   `liminf x + liminf y ≤ liminf (x + y)` and `limsup (x + y) ≤ limsup x +
   limsup y`, each strict for some bounded sequences; section 5,
-  Bolzano–Weierstrass.
+  Bolzano–Weierstrass. Sort: row (Bolzano–Weierstrass (b)) added.
 - Lebl, p. 81, Exercise 2.3.9: a bounded infinite subset of `R` has a
-  cluster point; section 5, Bolzano–Weierstrass.
+  cluster point; section 5, Bolzano–Weierstrass. Sort: row
+  (Bolzano–Weierstrass (c)) added.
 - Lebl, p. 285, Example 7.4.15 and Exercise 7.4.3: an infinite set with
   the discrete metric is complete and every subset closed and bounded,
   but it is compact only when finite; section 5, Heine–Borel in `R`ⁿ.
+  Sort: row (Heine–Borel (b)) added.
 - Artin, p. 6, Theorem 1.5: a function is convex exactly when it is
   continuous and midpoint convex; section 5, The Gamma function (c1b).
+  Sort: row (The Gamma function (c1d)) added.
 - Artin, p. 7, Theorem 1.7: a twice differentiable `f > 0` with
   `f f'' − f'² ≥ 0` is log-convex; section 5, The Gamma function (c1b).
+  Sort: row (The Gamma function (c1d)) added.
 - Artin, p. 8, Theorem 1.8: the sum of two log-convex functions on an
-  interval is log-convex; section 5, The Gamma function (c1b).
+  interval is log-convex; section 5, The Gamma function (c1b). Sort: row
+  (The Gamma function (c1d)) added.
 - Beck, p. 11, Corollary 1.3.5 (b): `|z₁ ± z₂| ≥ ||z₁| − |z₂||`;
-  section 5, Complex numbers (a).
+  section 5, Complex numbers (a). Sort: present, `Analysis/ComplexModulus`'s
+  `Cmod_triang_inv` (`Cmod z ≤ Cmod (z − l) + Cmod l`), at `l = ∓z₂` and with
+  the roles swapped.
 - Beck, p. 48, Proposition 3.4.2: `exp z₁ exp z₂ = exp (z₁ + z₂)`,
   `1 / exp z = exp (−z)`, `exp z ≠ 0`, `exp (z + 2πi) = exp z`,
-  `|exp z| = exp (Re z)`; section 5, Complex numbers (b).
+  `|exp z| = exp (Re z)`; section 5, Complex numbers (b). Sort: row (Complex
+  numbers (b4)) added; the sum and `exp z exp (−z) = 1` are present,
+  `Complex/CExpAdd`'s `Cexp_add` and `Cexp_mult_neg`.
 - Beck, p. 103, Proposition 7.1.10: `p(n) / cⁿ → 0` for a polynomial `p`
-  and `|c| > 1`, and `cⁿ / n! → 0`; section 5, Complex numbers (a).
+  and `|c| > 1`, and `cⁿ / n! → 0`; section 5, Complex numbers (a). Sort: row
+  (Complex numbers (a2)) added.
 - Beck, p. 112, Corollary 7.4.6: the root test, `R = 1 / lim |c_k|^(1/k)`
-  when the limit exists; section 5, Complex numbers (b).
+  when the limit exists; section 5, Complex numbers (b). Sort: row (Complex
+  numbers (b5)) added.
 
 Lebl, *Basic Analysis II*, version 6.3, p. 148, rendered (batch 176, 2026-11-13):
 
 - Lebl, p. 148, Proposition 11.2.11: a uniform limit of Riemann integrable
   `fₙ : [a, b] → C` is Riemann integrable, and its integral is the limit of
-  theirs; section 5, Integration (c).
+  theirs; section 5, Integration (c). Sort: row (Integration (c2)) added;
+  `Analysis/IntegralUniform`'s `RiemannInt_cvu` has the limit of the
+  integrals, real-valued, with the limit's integrability assumed.
 
 Flajolet and Sedgewick, p. 747, and Artin, pp. 5 and 7, rendered (batch 191):
 
-- Flajolet and Sedgewick, p. 747, Note B.9: the expansion of `Γ (s + 1/2)` at `s = 0` to order `s²`, with `γ` and `log 2`; section 5, The Gamma function (c2b).
-- Artin, p. 5, (1.8): a weakly convex `f` has `f ((x₁ + ⋯ + xₙ) / n) ≤ (f x₁ + ⋯ + f xₙ) / n`; section 5, The Gamma function (c1c).
-- Artin, p. 7: the arithmetic-geometric mean inequality from (1.8) at `−log`; section 5, The Gamma function (c1c).
+- Flajolet and Sedgewick, p. 747, Note B.9: the expansion of `Γ (s + 1/2)` at `s = 0` to order `s²`, with `γ` and `log 2`; section 5, The Gamma function (c2b). Sort: row (The Gamma function (c2d)) added.
+- Artin, p. 5, (1.8): a weakly convex `f` has `f ((x₁ + ⋯ + xₙ) / n) ≤ (f x₁ + ⋯ + f xₙ) / n`; section 5, The Gamma function (c1c). Sort: row (The Gamma function (c1e)) added.
+- Artin, p. 7: the arithmetic-geometric mean inequality from (1.8) at `−log`; section 5, The Gamma function (c1c). Sort: row (The Gamma function (c1e)) added.
 
 ## Files
 
