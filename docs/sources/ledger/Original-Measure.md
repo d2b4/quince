@@ -262,3 +262,5 @@ Notes:
 | `theories/Measure/SetIntegralAgree.v` | original over `Measure/Dynkin`, `DominatedConvergence` and `IntegrableSets`; Durrett, *Probability: Theory and Examples*, 5th edition (version of January 11, 2019), the proof of Theorem 4.6.8, p. 247 [120] |
 | `theories/Measure/ExtendedRealLine.v` | original over `Measure/Integrable` and `MeasurableExtended`; Axler, *Measure, Integration & Real Analysis* (GTM 282, 2020), Definitions 2.50 (p. 36), 3.17 and 3.18 (p. 81) |
 | `theories/Measure/IntegralTranslateExtended.v` | original over `Measure/IntegralTranslate` and `ExtendedRealLine`; Axler, *Measure, Integration & Real Analysis* (GTM 282, 2020), Exercise 3A.15(a), p. 86 |
+| `theories/Measure/SigmaFiniteCover.v` | original over `Measure/HahnKolmogorovUnique`; Durrett, *Probability: Theory and Examples* (5th edition, version of 11 January 2019), section 1.1, p. 4 |
+| `theories/Measure/SetSemialgebra.v` | original over `Measure/SetSemiring`; Durrett, *Probability: Theory and Examples* (5th edition, version of 11 January 2019), section 1.1, p. 3 |
