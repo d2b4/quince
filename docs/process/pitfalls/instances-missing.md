@@ -143,3 +143,7 @@ is written and when to add one.
   instance search does not use. Destruct first, `destruct P as [P iP]; cbn in iP`,
   or pass the instance by name, `@issubgroup_intersection _ _ _ _ P.1 Q.1 P.2 Q.2`
   (2026-11-14).
+- "Could not find an instance for \"IsMonoid (unit_name (unit_name tt)) tt\"" in an
+  `Example` on the trivial monoid `(op := fun _ _ : Unit => tt) (e := tt)`: the only
+  instance is `isgroup_unit` in `Hierarchy/Group`, found through `group_monoid`, so a
+  file that imports `Monoid` but not `Group` has none. Import `Group` (2026-11-14).
