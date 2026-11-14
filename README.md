@@ -12,8 +12,8 @@ Statistical Proofs, and the others were written for Quince. Each file's
 header says which, and names the work it follows. The source ledger
 lists every file with its source, and the upstream commit each library
 was read at; [`docs/sources/ledger.md`](docs/sources/ledger.md) is its
-index. [`docs/vision.md`](docs/vision.md) explains why Quince translates
-its sources instead of importing them.
+index. [`docs/vision.md`](docs/vision.md) explains what the project is
+for and why Quince proves its results again instead of importing them.
 
 ## Build
 
@@ -40,9 +40,8 @@ and `make verify` checks them. Among them:
 - Each structure, such as a lattice, a ring or a DCPO, is defined once and
   extends the structures it refines (`docs/standards/hierarchy.md`).
 - A theorem that needs univalence, function extensionality or excluded
-  middle takes it as a hypothesis. Only four files declare axioms: the
-  axiomatic reals in `theories/Reals/`, and the exponential and logarithm
-  in `theories/Analysis/`.
+  middle takes it as a hypothesis. Only two files declare axioms, both
+  for the real numbers, in `theories/Reals/`.
 
 ## How the library is developed
 

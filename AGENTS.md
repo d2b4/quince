@@ -5,10 +5,12 @@ this file.
 
 ## What this is
 
-A library of proofs ported to homotopy type theory in Rocq. The library
-is `theories/` (namespace `Quince`). The rules it must satisfy are in
+A library of mathematics in homotopy type theory in Rocq, written by
+coding-agent sessions from the mathematical literature. The library is
+`theories/` (namespace `Quince`). The rules it must satisfy are in
 `docs/standards/`; the way work is chosen and recorded is in
-`docs/process/`; the origin of every ported proof is in `docs/sources/`.
+`docs/process/`; the work each file follows is recorded in
+`docs/sources/`.
 
 ## Start here
 
