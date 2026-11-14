@@ -581,6 +581,7 @@
 | HoTT.Spaces.BinInt.LoopExp (lines 1–105) | `theories/Numbers/BinIntLoopExp.v` | 93 | mechanical [290] |
 | HoTT.Spaces.BinInt.LoopExp (lines 106–198) | `theories/Numbers/BinIntLoopExpAdd.v` | 88 | mechanical [290] |
 | HoTT.Spaces.FreeInt (`Z1`, `Z1_gen`, `Z1_rec`, `Z1_rec_beta`, `Z1_commutative`, `ab_Z1`, `Z1_to_Z`) | `theories/Algebra/FreeInt.v` | 57 | reproved [290]; restated: `Z1_to_Z` is proved an equivalence, upstream's TODO, and `Z1_commutative` is carried across it, without `Funext` |
+| HoTT.Classes.interfaces.abstract_algebra (`IsBoundedSemiLattice`, `IsBoundedJoinSemiLattice`, `IsBoundedMeetSemiLattice`) and Classes.theory.lattices (`bounded_join_sl_is_join_sl`, `bounded_meet_sl_is_meet_sl`, `projected_bounded_sl`) | `theories/Hierarchy/BoundedSemiLattice.v` | 34 | reproved [337] |
 
 Notes:
 
@@ -927,3 +928,4 @@ Coq-HoTT's law classes.
 334. (for section 32's Lists and sequences of naturals (b), 2026-10-23, at fd312335: a facade re-exporting `ListLength`, `ListReverse`, `ListNth`, `ListRemove`, `ListSeq` and `ListForall`, the parts of `Spaces/List/Theory`, so the files that imported the kernel module import one Quince module; no proof.)
 335. (S3-8, 2026-10-28, at fd312335: `Spaces/Card` split at its heading "Cardinality comparisons", non-blank upstream lines counted per range. `OrderTheory/Injection` takes upstream's last two sections unchanged from `OrderTheory/Cardinal`, with every statement and name kept; the eight Hartogs files import it in place of `Cardinal`, none of them using the cardinals.)
 336. (S12-19, 2026-11-06: section 3 of `Topology/BarInduction`, split off with its statements and names kept; the search for a prefix is `decidable_prefix`, over the kernel's `decidable_exists_bounded_nat` instead of `Misc.BoundedSearch`'s `decidable_search`)
+337. (for section 1's Semilattice and lattice predicates (b), 2026-11-13, at fd312335; non-blank upstream lines of the ranges read: `abstract_algebra.v` lines 104-106 and 210-219, `lattices.v` lines 12-20 and 142-155. The operation and unit explicit, as in `Hierarchy/Monoid`; idempotency a law of the class; upstream's bounded join and meet semilattices are not classes here: `IsJoinSemiLattice` and `IsMeetSemiLattice` of `Hierarchy/Lattice` with a left unit are proved the same as the class, and a bounded lattice gives both instances.)
