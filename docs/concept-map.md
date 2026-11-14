@@ -100,19 +100,6 @@ reading lists of sections 22–32, with proof ideas, are under
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-**S9-11.** `Algebra/CyclicUnits.units_cyclic` (the units of a finite decidable
-field form a cyclic group) is a special case of `DomainCyclic.domain_units_cyclic`
-(the units of an integral domain, when finite), which `Field.isintegraldomain_isdecfield`
-and `CyclicUnits.finite_units` supply; `CyclicUnits.unit_root` and `units_power`
-repeat `DomainCyclic.embedded_root` and `embedded_power`, as `DomainCyclic`'s header
-says it reuses the proof. What it costs: two copies of the counting argument.
-Builds on it: `DomainCyclic` imports `CyclicUnits` (for `pow_minus_one` and
-`pow_list`); `EulerCriterion` and `NumberTheory/PrimitiveRoot` use `units_cyclic`
-and `field_generator`, whose statements stay. Fix, in one batch: move
-`pow_minus_one` and `pow_list` (`CyclicUnits` sections 1–2) to a file both can
-import, make `CyclicUnits` import `DomainCyclic`, derive `units_cyclic` from
-`domain_units_cyclic`, and delete `unit_root` and `units_power`.
-
 **S9-12.** The permutation of composition factors up to isomorphism is defined
 three times, and the isomorphism of factors twice. `JordanHolderAnyGroup.PermFactorAny`
 and `permfactor_of_permiso_any` are constructor for constructor

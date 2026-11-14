@@ -17,9 +17,10 @@
     [isCyclic_subgroup_units] (line 150) in
     RingTheory/IntegralDomain.lean, read at [56a00585], with "cyclic"
     stated as an element whose powers below its order are every element
-    and whose order is the number of elements; the proof is the one of
-    Quince's [Algebra/CyclicUnits], there for a finite field, here over
-    an integral domain; nothing is copied.
+    and whose order is the number of elements; the proof through an
+    element of maximal order is the classical one, and
+    [Algebra.CyclicUnits] is its case of a finite field; nothing is
+    copied.
 
     Contents:
     1. A finite group in an integral domain
@@ -33,7 +34,7 @@
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
 From Quince.Hierarchy Require Import List Operations Notations Monoid Group Ring Power.
 From Quince.Algebra Require Import ElementOrder OrderProduct RingUnits Subgroup PolyEval
-  PolyRoots CyclicUnits.
+  PolyRoots PowMinusOne.
 From Quince.Combinatorics Require Import FiniteTypes FiniteDecidable ListNoDup.
 
 Local Open Scope hierarchy_scope.
