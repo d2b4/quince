@@ -27,7 +27,7 @@ From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import CRingTactic.
 From Quince.Analysis Require Import Sequences Radius Pi Complex ComplexModulus ComplexSeries
   ComplexPowerSeries ComplexExp.
-From Quince.Complex Require Import CLimit CDerivative CIntegral CPathIntegral CCircle
+From Quince.Complex Require Import CLimit CDerivative CIntegral CPathIntegral CCircle CWinding
   CPowerRemainder CPowerDerivative CPsIdentity CAnalyticDeriv CAnnulus CLaurent CPrincipalPart
   CPrincipalSeries CResidue CPoleRemoved CCoefficient.
 Local Open Scope hierarchy_scope.

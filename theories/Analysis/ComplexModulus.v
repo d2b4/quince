@@ -101,6 +101,13 @@ Proof.
   destruct (ne (Cmod_zero_eq z e^)).
 Qed.
 
+Lemma C_sub_neq (z p : C) (n : z <> p) : z - p <> 0.
+Proof.
+  intro e. apply n. pose proof (ap Re e) as a. pose proof (ap Im e) as b. cbn in a, b.
+  apply path_C; [refine (_ @ ap (fun x => x + Re p) a @ _) | refine (_ @ ap (fun x => x + Im p) b @ _)];
+    ring_paths.
+Qed.
+
 Lemma Cmod_plus_1_pos (l : C) : 0 < Cmod l + 1.
 Proof. pose proof (Cmod_nonneg l). pose proof Rlt_0_1. linarith. Qed.
 

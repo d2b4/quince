@@ -23,7 +23,7 @@ From Quince.Numbers Require Import Linarith.
 From Quince.Combinatorics Require Import ListNoDup.
 From Quince.Algebra Require Import CRingTactic.
 From Quince.Analysis Require Import Pi Complex ComplexModulus ComplexExp.
-From Quince.Complex Require Import CDerivative CIntegral CPathIntegral CCircle
+From Quince.Complex Require Import CDerivative CIntegral CPathIntegral CCircle CWinding
   CPowerDerivative CPrincipalPart CResidue CPoleRemoved CIsolatedSplit.
 Local Open Scope hierarchy_scope.
 

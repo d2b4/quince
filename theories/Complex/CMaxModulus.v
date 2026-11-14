@@ -96,7 +96,7 @@ Section MaxModulus.
     rewrite e in S.
     refine (C_has_integral_ext _ _ 0 (2 * pi) _ (fun t => _) S).
     rewrite (Ccircle'_eq c r t).
-    pose proof (Ccircle_sub_center_neq c r t hr) as n.
+    pose proof (C_sub_neq _ _ (Ccircle_center_neq c r t hr)) as n.
     pose proof (Cdiv_mult_cancel (f (Ccircle c r t)) _ n) as D.
     transitivity (- Ci * Ci * (f (Ccircle c r t) / (Ccircle c r t - c) * (Ccircle c r t - c)));
       [cring_paths |].

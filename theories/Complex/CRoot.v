@@ -39,15 +39,6 @@ Local Open Scope hierarchy_scope.
 #[local] Instance C_mult_commonoid : IsCommutativeMonoid (A := C) mult one
   := iscommutativemonoid_mult_iscommutativering.
 
-Lemma Cmult_cancel_l (v X Y : C) (hv : v <> 0) (e : v * X = v * Y) : X = Y.
-Proof.
-  pose proof (decfield_inv_l v hv) as I.
-  assert (Ex : forall U : C, / v * (v * U) = U).
-  { intro U. assert (A : / v * (v * U) = / v * v * U) by cring_paths.
-    rewrite A, I. cring_paths. }
-  rewrite <- (Ex X), e. exact (Ex Y).
-Qed.
-
 Lemma Rmult_cancel_zero (c x : R) (hc : c <> 0) (e : c * x = 0) : x = 0.
 Proof.
   pose proof (Rinv_l c hc) as I.
@@ -246,12 +237,12 @@ Proof.
     set (s := Re (Cconj w * g)).
     assert (es : Cconj w * g = C_of_R s) by (apply path_C; [reflexivity | exact ht]).
     assert (hs : s <> 0).
-    { intro z. apply hg. refine (Cmult_cancel_l (Cconj w) _ _ hv _).
+    { intro z. apply hg. refine (@intdom_mult_cancel_l C _ _ _ _ _ isintegraldomain_isdecfield (Cconj w) _ _ hv _).
       rewrite es, z. apply path_C; cbn; ring_paths. }
     destruct (R_odd_root j (C_norm_sq w / s)) as [y hy].
     refine (C_of_R y * (1 + Ci * C_of_R t); _).
     rewrite npow_mult_distrib, npow_C_of_R, hy.
-    refine (Cmult_cancel_l (Cconj w) _ _ hv _).
+    refine (@intdom_mult_cancel_l C _ _ _ _ _ isintegraldomain_isdecfield (Cconj w) _ _ hv _).
     assert (E : Cconj w * (C_of_R (C_norm_sq w / s) * g)
                 = C_of_R (C_norm_sq w / s) * (Cconj w * g)) by cring_paths.
     rewrite E, es, Cconj_mult_self, <- C_of_R_mult.

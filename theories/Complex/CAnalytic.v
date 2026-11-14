@@ -102,7 +102,7 @@ Section Analytic.
   Proof.
     refine (C_has_integral_ext _ _ 0 (2 * pi) _ (fun t => _)
               (path_integral_linear _ _ (- npow (z - c) n) _ _ _ _ _ _ hV hA)).
-    pose proof (Ccircle_sub_center_neq c r t hr) as nv.
+    pose proof (C_sub_neq _ _ (Ccircle_center_neq c r t hr)) as nv.
     pose proof (Ccircle_sub_neq c z r t hz) as nw.
     pose proof (Cinv_npow_S _ n nv) as e1.
     assert (e2 : / (Ccircle c r t - z) * ((Ccircle c r t - c) - (z - c)) = 1).
@@ -156,7 +156,7 @@ Section Analytic.
   Proof.
     pose proof (Rlt_le_incl _ _ hr) as hr0.
     pose proof (Ccircle_sub_neq c z r t hz) as nw.
-    pose proof (Cnpow_neq_0 _ (Ccircle_sub_center_neq c r t hr) n) as nV.
+    pose proof (Cnpow_neq_0 _ (C_sub_neq _ _ (Ccircle_center_neq c r t hr)) n) as nV.
     pose proof (Cmod_nonneg (z - c)) as Nu.
     assert (pd : 0 < r - Cmod (z - c)) by linarith.
     pose proof (Ccircle_away c z r _ t hr0 (Rle_refl _)) as A.

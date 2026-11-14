@@ -31,12 +31,6 @@ From Quince.Analysis Require Import Sequences PowLimit Radius Complex ComplexMod
 From Quince.Complex Require Import CLimit CDerivative CSeriesAlgebra CPowerDerivative CAnalyticDeriv.
 Local Open Scope hierarchy_scope.
 
-Lemma C_sub_neq_0 (z c : C) (h : z <> c) : z - c <> 0.
-Proof.
-  intro e. apply h.
-  transitivity (z - c + c); [cring_paths |]. rewrite e. cring_paths.
-Qed.
-
 (** * 1. A series with its first coefficient removed *)
 
 Lemma Csum_ps_shift (a : nat -> C) (w : C) (n : nat)
@@ -130,7 +124,7 @@ Proof.
   - exact (C_ps_first_coef a r hr hb c u hu hne hz).
   - pose proof (C_ps_first_coef a r hr hb c u hu hne hz) as h0.
     exact (IH (fun j => a (S j)) (C_ps_shift_bounded a r hr hb)
-             (fun n => C_ps_shift_sum a _ h0 (C_sub_neq_0 _ _ (hne n)) (hz n))).
+             (fun n => C_ps_shift_sum a _ h0 (C_sub_neq _ _ (hne n)) (hz n))).
 Qed.
 
 Theorem C_ps_identity (a : nat -> C) (r : R) (c : C) (f : C -> C)
@@ -139,7 +133,7 @@ Theorem C_ps_identity (a : nat -> C) (r : R) (c : C) (f : C -> C)
   (hin : forall n, Cmod (u n - c) < r) (hz : forall n, f (u n) = 0) (k : nat)
   : a k = 0.
 Proof.
-  refine (C_ps_all_coef c u hu hne _ (Cmod_pos _ (C_sub_neq_0 _ _ (hne 0%nat))) k a
+  refine (C_ps_all_coef c u hu hne _ (Cmod_pos _ (C_sub_neq _ _ (hne 0%nat))) k a
             (C_ps_cv_bounded a _ _ (hf _ (hin 0%nat))) (fun n => _)).
   rewrite <- (hz n). exact (hf _ (hin n)).
 Qed.

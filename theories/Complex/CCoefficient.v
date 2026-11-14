@@ -54,11 +54,6 @@ Section Coefficient.
     rewrite k in Q. exact (Rlt_irrefl _ Q).
   Qed.
 
-  Lemma Ccircle_sub_center_neq (c : C) (r t : R) (hr : 0 < r) : Ccircle c r t - c <> 0.
-  Proof.
-    refine (Ccircle_sub_neq c c r t _). rewrite Cmod_sub_self. exact hr.
-  Qed.
-
   Theorem Ccircle_coef (f : C -> C) (c : C) (r : R) (hr : 0 < r)
     (hf : forall t, 0 ≤ t -> t ≤ 2 * pi -> C_continuous_at f (Ccircle c r t)) (k : nat)
     : {a : C & has_path_integral (fun z => f z / npow (z - c) (S k)) (Ccircle c r) (Ccircle' r)
@@ -67,7 +62,7 @@ Section Coefficient.
     pose proof (path_integrable (fun z => f z / npow (z - c) (S k)) (Ccircle c r) (Ccircle' r)
                   nil 0 (2 * pi) (Ccircle_piecewise c r)
                   (fun t t1 t2 => C_limit_mult _ _ _ _ _ (hf t t1 t2)
-                     (Cinv_npow_sub_continuous c _ k (Ccircle_sub_center_neq c r t hr)))) as pr.
+                     (Cinv_npow_sub_continuous c _ k (C_sub_neq _ _ (Ccircle_center_neq c r t hr))))) as pr.
     exists (C_RiemannInt _ 0 (2 * pi) pr / (C_of_R (2 * pi) * Ci)).
     exists pr.
     pose proof (Cdiv_mult_cancel (C_RiemannInt _ 0 (2 * pi) pr) _ two_pi_i_neq_0) as e.
@@ -88,7 +83,7 @@ Section Coefficient.
     assert (B : forall t, 0 ≤ t -> t ≤ 2 * pi
       -> Cmod (f (Ccircle c r t) / npow (Ccircle c r t - c) (S k)) ≤ M * / pow r (S k)).
     { intros t t1 t2.
-      rewrite Cmod_mult, (Cmod_inv _ (Cnpow_neq_0 _ (Ccircle_sub_center_neq c r t hr) (S k))),
+      rewrite Cmod_mult, (Cmod_inv _ (Cnpow_neq_0 _ (C_sub_neq _ _ (Ccircle_center_neq c r t hr)) (S k))),
         Cmod_npow, (Ccircle_dist c r t hr0).
       exact (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ (Rinv_pos _ PS)) (hM t t1 t2)). }
     pose proof (Ccircle_integral_bound _ c r _ hr0 _ ha B) as K.

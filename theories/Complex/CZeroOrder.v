@@ -21,7 +21,7 @@ From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import CRingTactic.
 From Quince.Analysis Require Import Sequences Pi Complex ComplexModulus ComplexSeries
   ComplexPowerSeries.
-From Quince.Complex Require Import CLimit CLimitAlgebra CDerivative CIntegral CPathIntegral CCircle
+From Quince.Complex Require Import CLimit CLimitAlgebra CDerivative CIntegral CPathIntegral CCircle CWinding
   CIntegralFormula CAnalytic CAnalyticDeriv CSeriesAlgebra CLaurent CPsIdentity CIdentityDisc
   CPrincipalPart CResidue
   CArgument.

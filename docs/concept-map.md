@@ -100,22 +100,6 @@ reading lists of sections 22–32, with proof ideas, are under
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-**S25-4.** Section 25 proves one fact about a circle in five forms and two
-algebraic facts about `C` that a general lemma already gives. `CPrincipalPart`'s
-`Ccircle_misses` (a point of the circle of radius `r` about `c` is not `p` when
-`|p - c| ≠ r`) has as instances `CResidue.Ccircle_center_neq` (`p = c`),
-`CCoefficient.Ccircle_sub_center_neq` (the same as a difference), `CWinding.Ccircle_sub_neq`
-(`|w - c| < r`) and `CSeriesOutside.Ccircle_outside_neq` (`|z - c| > r`), the last three
-through `x ≠ y → x - y ≠ 0`, which is proved twice, as `CPrincipalPart.C_sub_neq` and
-`CPsIdentity.C_sub_neq_0`. `CRoot.Cmult_cancel_l` is `Ring.intdom_mult_cancel_l` at `C`,
-whose integral domain `Field.isintegraldomain_isdecfield` gives. What it costs: each new
-circle argument picks one of five names, and a sixth form is easy to add. Builds on it:
-`CZeroOrder`, `CIsolatedSplit`, `CMaxModulus`, `CAnalytic`, `CLaurent`, `CIntegralFormula`,
-`CPoleRemoved`, `CArgument`, `CResidueTheorem` and `CPrincipalSeries` use them. Fix, in one
-batch: move `Ccircle_misses` into `CWinding` beside `Ccircle_dist`, which its proof uses,
-and `C_sub_neq` into `Analysis/ComplexModulus` beside `Cmod_pos`, delete the four instances, `C_sub_neq_0` and
-`Cmult_cancel_l`, and call the general lemmas at their use sites.
-
 **S25-5.** Three lemmas of section 25 state that the slope `C_slope g a (g' a)` of a
 holomorphic `g` is holomorphic on `g`'s set, one per kind of set: `CPrincipalPart.C_slope_disc`
 (a disc, at its centre), `CZeroOrder.C_slope_disc_at` (a disc, at any of its points, which

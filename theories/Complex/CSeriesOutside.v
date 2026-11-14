@@ -43,13 +43,6 @@ Section Outside.
     rewrite e, Cmod_neg, (Ccircle_dist c r t hr) in T. linarith.
   Qed.
 
-  Lemma Ccircle_outside_neq (c z : C) (r t : R) (hr : 0 ≤ r) (hz : r < Cmod (z - c))
-    : Ccircle c r t - z <> 0.
-  Proof.
-    intro e. pose proof (Ccircle_outside_away c z r t hr) as A.
-    rewrite e, Cmod_0 in A. linarith.
-  Qed.
-
   Lemma Cmod_outside_neq (c z : C) (r : R) (hr : 0 ≤ r) (hz : r < Cmod (z - c)) : z - c <> 0.
   Proof.
     intro e. rewrite e, Cmod_0 in hz. linarith.

@@ -79,19 +79,6 @@ Section Principal.
 
   (** * 2. Negative powers *)
 
-  (** The circle misses a point at another distance from its centre. *)
-  Lemma Ccircle_misses (c p : C) (r t : R) (hr : 0 ≤ r) (hp : Cmod (p - c) <> r)
-    : Ccircle c r t <> p.
-  Proof.
-    intro e. apply hp. rewrite <- e. exact (Ccircle_dist c r t hr).
-  Qed.
-
-  Lemma C_sub_neq (z p : C) (n : z <> p) : z - p <> 0.
-  Proof.
-    intro e. apply n.
-    transitivity ((z - p) + p); [cring_paths | rewrite e; cring_paths].
-  Qed.
-
   Lemma C_derivable_inv_npow_sub (p z : C) (k : nat) (n : z <> p)
     : C_derivable_pt_lim (fun w => / npow (w - p) k) z
         (- (npow_sub_deriv p k z / (npow (z - p) k * npow (z - p) k))).

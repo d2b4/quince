@@ -67,11 +67,6 @@ Section Residue.
     assert (e : p - p = 0) by cring_paths. rewrite e, Cmod_0. exact hs.
   Qed.
 
-  Lemma Ccircle_center_neq (p : C) (s t : R) (hs : 0 < s) : Ccircle p s t <> p.
-  Proof.
-    intro e. apply (Ccircle_sub_center_neq p s t hs). rewrite e. cring_paths.
-  Qed.
-
   Lemma Cdisc_circle (p : C) (rho s t : R) (hs : 0 ≤ s) (hl : s < rho)
     : Cdisc p rho (Ccircle p s t).
   Proof.

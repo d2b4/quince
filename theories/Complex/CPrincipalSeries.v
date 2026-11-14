@@ -26,7 +26,7 @@ From Quince.Algebra Require Import CRingTactic.
 From Quince.Analysis Require Import Radius Pi Complex ComplexModulus
   ComplexCauchy ComplexSeries ComplexPowerSeries.
 From Quince.Topology Require Import ClosedLimit.
-From Quince.Complex Require Import CDerivative CDerivativeRational CPathIntegral
+From Quince.Complex Require Import CDerivative CDerivativeRational CPathIntegral CWinding
   CPathPrimitive CCircle CSeriesAlgebra CPowerDerivative CPsIdentity CLaurent
   CPrincipalPart.
 Local Open Scope hierarchy_scope.

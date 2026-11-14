@@ -43,6 +43,20 @@ Section Winding.
     rewrite (Cmod_unit _ _ e). ring_paths.
   Qed.
 
+  (** The circle misses a point at another distance from its centre; the centre,
+      the points inside and the points outside are its cases. *)
+  Lemma Ccircle_misses (c p : C) (r t : R) (hr : 0 ≤ r) (hp : Cmod (p - c) <> r)
+    : Ccircle c r t <> p.
+  Proof.
+    intro e. apply hp. rewrite <- e. exact (Ccircle_dist c r t hr).
+  Qed.
+
+  Lemma Ccircle_center_neq (p : C) (s t : R) (hs : 0 < s) : Ccircle p s t <> p.
+  Proof.
+    refine (Ccircle_misses p p s t (Rlt_le_incl _ _ hs) _). rewrite Cmod_sub_self.
+    intro e. rewrite e in hs. exact (Rlt_irrefl _ hs).
+  Qed.
+
   Lemma Ccircle_away (c w : C) (r rho t : R) (hr : 0 ≤ r) (hw : Cmod (w - c) ≤ rho)
     : r - rho ≤ Cmod (Ccircle c r t - w).
   Proof.
@@ -53,10 +67,15 @@ Section Winding.
 
   Lemma Ccircle_sub_neq (c w : C) (r t : R) (hw : Cmod (w - c) < r) : Ccircle c r t - w <> 0.
   Proof.
-    pose proof (Cmod_nonneg (w - c)) as N.
-    assert (hr : 0 ≤ r) by linarith.
-    intro e. pose proof (Ccircle_away c w r _ t hr (Rle_refl _)) as A.
-    rewrite e, Cmod_0 in A. linarith.
+    pose proof (Cmod_nonneg (w - c)) as N. apply C_sub_neq.
+    refine (Ccircle_misses c w r t _ _); [linarith | intro e; rewrite e in hw; exact (Rlt_irrefl _ hw)].
+  Qed.
+
+  Lemma Ccircle_outside_neq (c z : C) (r t : R) (hr : 0 ≤ r) (hz : r < Cmod (z - c))
+    : Ccircle c r t - z <> 0.
+  Proof.
+    apply C_sub_neq.
+    refine (Ccircle_misses c z r t hr _). intro e. rewrite e in hz. exact (Rlt_irrefl _ hz).
   Qed.
 
   (** * 2. The integrals exist, and that of the square is zero *)
