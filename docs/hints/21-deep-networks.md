@@ -1740,6 +1740,259 @@ rendered), C.6
 (pp. 42-43, rendered); the statements
 typechecked at `05b6a89`.
 
+## Attention and gradient descent
+
+**Statements.**
+
+- Irie, Csordás and Schmidhuber, arXiv 2202.05798v2 (ICML 2022),
+  pp. 2–3, counting PDF pages, since the paper prints none.
+  Definition 2.1 and Lemma 2.2, p. 2: unnormalised linear attention
+  over keys `k_t`, values `v_t` and a query `q` is `Σ_t v_t k_tᵀ q`. Proposition 1, p. 3: for
+  `W = Σ_t v_t ⊗ k_t`, `W q` is that attention. Corollary 1, p. 3: a
+  linear layer trained by gradient descent has
+  `W = W_0 + Σ_t e_t ⊗ x_t`, with `e_t = -η_t (∇_y L)_t` the scaled
+  error at the output (footnote 3), so `W q = W_0 q + Σ_t e_t x_tᵀ q`,
+  attention over the training inputs and errors.
+- Wang, Shi and Fox, arXiv 2501.12352v3, (26)–(29), pp. 12–13. One step
+  of single-example gradient descent from `M` is
+  `M + β (v_t - M k_t) k_tᵀ = M (I - β k_t k_tᵀ) + β v_t k_tᵀ`; taken
+  once per token from `M_{t-1}` it is the DeltaNet recurrence (29),
+  which they identify with the delta rule. The gradient in (27) is that
+  of `½ ‖M k_t - v_t‖²`, the factor `½` from their loss (8), p. 6.
+- Sun et al., arXiv 2407.04620v4, Theorem 1, p. 10. A test-time
+  training layer with model `f(x) = W x`, loss
+  `ℓ(W; x_t) = ‖W θ_K x_t - θ_V x_t‖²`, batch gradient descent
+  `W_t = W_{t-1} - η ∇ℓ(W_0; x_t)` with every gradient taken at `W_0`,
+  `η = 1/2` and `W_0 = 0` outputs
+  `z_t = W_t θ_Q x_t = Σ_{s ≤ t} (θ_V x_s)(θ_K x_s)ᵀ(θ_Q x_t)`, linear
+  attention. The proof computes `∇ℓ(W_0; x_t) = -2 (θ_V x_t)(θ_K x_t)ᵀ`.
+
+**Route.**
+
+1. `outer_sum_attn`: entrywise, swap the two finite sums.
+2. `layer_gd_attn`: induction on `T`; `matrix_apply` is additive and
+   homogeneous; then step 1. The errors `δ_t` are an arbitrary
+   sequence, so the identity needs no gradient. For the squared loss
+   the error at step `t` is `W_t x_t - y_t`, by `sq_loss_grad`.
+3. `sq_loss_grad`: `affine_grad_weights` with `b := -v` and
+   `l z := ½ ⟨z, z⟩`, whose gradient is `z`; then
+   `array_of_matrix_outer`, entrywise by `array_outer_fvec`.
+4. `delta_rule_step`: entrywise, with `matrix_mult_identity_r`.
+5. (b), `ttt_linear_attn`: at `W0 = 0` each summand of `ttt_weight` is
+   `2 (0 - θ_V x_s)(θ_K x_s)ᵀ`, so the weight is
+   `Σ_{s ≤ t} (θ_V x_s)(θ_K x_s)ᵀ`; then step 1. The first `t + 1`
+   tokens are `s < S t`.
+
+**Lemmas in build order.**
+
+```coq
+Section Attention.
+  Context `{Funext}.
+
+  (** Unnormalised linear attention over the first [T] tokens: [Σ_{t<T} ⟨k t, q⟩ v t]. *)
+  Definition lin_attn {dk dv : nat} (k : nat -> fvec (R := R) dk) (v : nat -> fvec (R := R) dv)
+    (T : nat) (q : fvec dk) : fvec dv
+    := sum_range (fun t => scalar (dot (k t) q) (v t)) T.
+
+  Definition outer {m n : nat} (a : fvec (R := R) m) (b : fvec (R := R) n) : matrix m n
+    := fun i j => a i * b j.
+
+  (** The outer product as an array is Tensor/TensorArray's [array_outer]. *)
+  Lemma array_of_matrix_outer {m n : nat} (a : fvec (R := R) m) (b : fvec (R := R) n)
+    : array_of_matrix (outer a b) = array_outer (array_of_fvec a) (array_of_fvec b).
+
+  (** The gradient of [½ ‖W k - v‖²] in [W] is [(W k - v) kᵀ]. *)
+  Lemma sq_loss_grad {m n : nat} (W : tensor_array (R := R) (m :: n :: nil)) (k : fvec (R := R) n)
+    (v : fvec (R := R) m)
+    : HasArrayGradientAt
+        (fun V => / 2 * dot (matrix_apply (matrix_of_array V) k - v)
+                            (matrix_apply (matrix_of_array V) k - v)) W
+        (array_of_matrix (outer (matrix_apply (matrix_of_array W) k - v) k)).
+
+  (** Irie et al., Proposition 1. *)
+  Theorem outer_sum_attn {dk dv : nat} (k : nat -> fvec dk) (v : nat -> fvec dv) (T : nat)
+    (q : fvec dk)
+    : matrix_apply (sum_range (fun t => outer (v t) (k t)) T) q = lin_attn k v T q.
+
+  (** A linear layer [y = W x] after [T] gradient steps, the step at [t] being
+      [W ← W - η_t δ_t x_tᵀ] for the loss's gradient [δ_t] in the output. *)
+  Fixpoint layer_gd {m n : nat} (W0 : matrix m n) (eta : nat -> R) (delta : nat -> fvec m)
+    (x : nat -> fvec n) (t : nat) : matrix m n
+    := match t with
+       | 0%nat => W0
+       | S t => layer_gd W0 eta delta x t - scalar (eta t) (outer (delta t) (x t))
+       end.
+
+  (** Irie et al., Corollary 1. *)
+  Theorem layer_gd_attn {m n : nat} (W0 : matrix m n) (eta : nat -> R) (delta : nat -> fvec m)
+    (x : nat -> fvec n) (T : nat) (q : fvec n)
+    : matrix_apply (layer_gd W0 eta delta x T) q
+      = matrix_apply W0 q + lin_attn x (fun t => scalar (- eta t) (delta t)) T q.
+
+  (** Sun et al., Theorem 1: the gradient of [‖W k - v‖²] is [2 (W k - v) kᵀ]; batch
+      gradient descent takes every gradient at [W0]. *)
+  Definition ttt_weight {d dk dv : nat} (thK : matrix dk d) (thV : matrix dv d)
+    (W0 : matrix dv dk) (eta : R) (x : nat -> fvec d) (t : nat) : matrix dv dk
+    := W0 - scalar eta (sum_range (fun s => scalar 2
+         (outer (matrix_apply W0 (matrix_apply thK (x s)) - matrix_apply thV (x s))
+                (matrix_apply thK (x s)))) t).
+
+  Theorem ttt_linear_attn {d dk dv : nat} (thK : matrix dk d) (thQ : matrix dk d)
+    (thV : matrix dv d) (x : nat -> fvec d) (t : nat)
+    : matrix_apply (ttt_weight thK thV 0 (/ 2) x (S t)) (matrix_apply thQ (x t))
+      = lin_attn (fun s => matrix_apply thK (x s)) (fun s => matrix_apply thV (x s)) (S t)
+          (matrix_apply thQ (x t)).
+
+  (** Wang, Shi and Fox, (26)-(29): one gradient step on [½ ‖M k - v‖²] is the delta rule. *)
+  Lemma delta_rule_step {dk dv : nat} (M : matrix (R := R) dv dk) (k : fvec dk) (v : fvec dv) (beta : R)
+    : M - scalar beta (outer (matrix_apply M k - v) k)
+      = matrix_mult M (identity_matrix dk - scalar beta (outer k k)) + scalar beta (outer v k).
+End Attention.
+```
+
+**Already in Quince.**
+
+- `Algebra/Matrix` (`matrix`, `matrix_mult`, `identity_matrix`,
+  `matrix_mult_identity_r`, and `Plus`, `Zero`, `Neg` and `Scalar` on
+  `matrix m n`); `Algebra/MatrixRing` (`matrix_apply`,
+  `matrix_apply_plus`, `ismodulehom_matrix_apply`).
+- `Tensor/AffineLayer.affine_grad_weights`: the gradient of a loss of
+  `W x + b` in `W` is `δ xᵀ`, as an array.
+  `DeepLearning/FeedforwardGradient.ffnet_grad_weights` is the same for
+  a network's first layer.
+- `Tensor/ArrayGradient.HasArrayGradientAt`; `Tensor/TensorArray`
+  (`array_outer`, `array_outer_fvec`, `array_of_matrix`,
+  `matrix_of_array`, `matrix_of_array_of_matrix`, `array_of_fvec`).
+- `Hierarchy/RangeSum.sum_range` sums matrices and vectors through
+  their `Plus` and `Zero`.
+- Nothing in `theories/` defines attention (`grep -ri attention`,
+  2026-11-14).
+
+**Obstacles.**
+
+- `matrix` takes its scalars implicitly. A definition with no `fvec`
+  argument to fix them needs `matrix (R := R)`; the scratch file failed
+  without it.
+- The shape `m :: n :: nil` needs `Hierarchy/List` and
+  `Local Open Scope list_scope`.
+
+**Split.** (a) is one batch, `DeepLearning/LinearAttention`: the
+definitions, steps 1–4. (b) is a short batch over it, or part of the
+same one.
+
+**Checked against.** Irie et al. pp. 2–3, Sun et al. p. 10, Wang, Shi
+and Fox pp. 12–13 (text extracted from the PDFs); the statements
+typechecked at `1d100d5`, with proofs `Admitted`.
+
+## In-context learning
+
+**Statements.** von Oswald et al., *Transformers Learn In-Context by
+Gradient Descent*, arXiv 2212.07677v2 (ICML 2023):
+
+- Section 2, p. 3: the linear self-attention layer, softmax omitted,
+  `e_j ← e_j + Σ_h P_h V_h K_hᵀ q_{h,j}`; one head here.
+- (2) and (3), p. 3: the loss `L(W) = (1/2N) Σ_i ‖W x_i - y_i‖²` and
+  the step `ΔW = -η ∇L(W) = -(η/N) Σ_i (W x_i - y_i) x_iᵀ`.
+- Proposition 1, p. 4: for context tokens `e_i = (x_i, y_i)`,
+  `i = 1, …, N`, there are `W_K, W_Q, W_V, P` with `e_j ← (x_j, y_j) + (0, -ΔW x_j)`, which is
+  `e_j + P V Kᵀ q_j`; the same holds for the test token. Keys and
+  values come from the context tokens only (p. 4, "Full
+  self-attention").
+- Appendix A.1, p. 13: `W_K = W_Q = [[I_x, 0], [0, 0]]`,
+  `W_V = [[0, 0], [W_0, -I_y]]`, `P = (η/N) I`.
+- p. 4, "Reading out predictions": with the test token's `y` set to
+  `-W_0 x_test`, minus its updated `y` is `(W_0 + ΔW) x_test`.
+
+**Route.**
+
+1. `block_apply`: entrywise, splitting the sum over `Fin (a + b)`
+   (`sum_fin_split`) and evaluating `fin_app` on `fin_l` and `fin_r`.
+2. With the construction, `W_K e_i = (x_i, 0)` and `W_Q z = (x_z, 0)`,
+   so `⟨W_K e_i, W_Q z⟩ = ⟨x_i, x_z⟩` (`dot_app`); and
+   `W_V e_i = (0, W_0 x_i - y_i)`.
+3. The attention is `(0, Σ_i ⟨x_i, x_z⟩ (W_0 x_i - y_i))`, scaled by
+   `η/N`; `outer_sum_attn` rewrites the sum as
+   `(Σ_i (W_0 x_i - y_i) x_iᵀ) x_z`.
+4. `lsa_readout`: put `y_z = -W_0 x_z` and negate.
+
+The theorem states `ΔW` in closed form. That it is `-η` times the
+gradient of `L` at `W_0` follows from `sq_loss_grad`, summed and
+scaled; a corollary may say so. `N = 0` makes `η/N` a division by zero,
+and the identity holds there too.
+
+**Lemmas in build order.**
+
+```coq
+Section InContext.
+  Context `{Funext}.
+  (* lin_attn and outer as in Attention and gradient descent (a). *)
+
+  (** Block matrices on [Fin (a + b)]. *)
+  Definition block {a b : nat} (A : matrix (R := R) a a) (B : matrix a b) (C : matrix b a) (D : matrix b b)
+    : matrix (a + b) (a + b)
+    := fin_app a b (fun i => fin_app a b (A i) (B i)) (fun i => fin_app a b (C i) (D i)).
+
+  (** A block matrix against a vector in two blocks. *)
+  Lemma block_apply {a b : nat} (A : matrix (R := R) a a) (B : matrix (R := R) a b)
+    (C : matrix (R := R) b a) (D : matrix (R := R) b b) (u : fvec (R := R) a)
+    (v : fvec (R := R) b)
+    : matrix_apply (block A B C D) (fin_app a b u v)
+      = fin_app a b (matrix_apply A u + matrix_apply B v) (matrix_apply C u + matrix_apply D v).
+
+  (** One linear self-attention layer over [N] context tokens, query [z]. *)
+  Definition lsa {d : nat} (WK WQ WV P : matrix (R := R) d d) (e : nat -> fvec d) (N : nat) (z : fvec d)
+    : fvec d
+    := z + matrix_apply P (lin_attn (fun i => matrix_apply WK (e i))
+                             (fun i => matrix_apply WV (e i)) N (matrix_apply WQ z)).
+
+  (** von Oswald et al., Proposition 1 and Appendix A.1. *)
+  Theorem lsa_gd_step {nx ny : nat} (x : nat -> fvec nx) (y : nat -> fvec ny) (N : nat)
+    (W0 : matrix ny nx) (eta : R) (xz : fvec nx) (yz : fvec ny)
+    : lsa (block (identity_matrix nx) 0 0 0) (block (identity_matrix nx) 0 0 0)
+          (block 0 0 W0 (- identity_matrix ny))
+          (scalar (eta / INR N) (identity_matrix (nx + ny)))
+          (fun i => fin_app nx ny (x i) (y i)) N (fin_app nx ny xz yz)
+      = fin_app nx ny xz
+          (yz - matrix_apply (scalar (- (eta / INR N))
+                  (sum_range (fun i => outer (matrix_apply W0 (x i) - y i) (x i)) N)) xz).
+
+  (** Reading out at [y = -W0 x]: minus the updated [y] is [(W0 + ΔW) x]. *)
+  Corollary lsa_readout {nx ny : nat} (x : nat -> fvec nx) (y : nat -> fvec ny) (N : nat)
+    (W0 : matrix ny nx) (eta : R) (xz : fvec nx)
+    : (fun j => - lsa (block (identity_matrix nx) 0 0 0) (block (identity_matrix nx) 0 0 0)
+                     (block 0 0 W0 (- identity_matrix ny))
+                     (scalar (eta / INR N) (identity_matrix (nx + ny)))
+                     (fun i => fin_app nx ny (x i) (y i)) N
+                     (fin_app nx ny xz (- matrix_apply W0 xz)) (fin_r nx ny j))
+      = matrix_apply (W0 + scalar (- (eta / INR N))
+                       (sum_range (fun i => outer (matrix_apply W0 (x i) - y i) (x i)) N)) xz.
+End InContext.
+```
+
+**Already in Quince.**
+
+- `Hierarchy/FinBlocks` (`fin_app`, `fin_l`, `fin_r`, `fin_app_l`,
+  `fin_app_r`); `LinearAlgebra/BlockVector` (`sum_fin_split`,
+  `dot_split`, `dot_app`, `dot_app_l`).
+- Attention and gradient descent (a): `lin_attn`, `outer`,
+  `outer_sum_attn`, `sq_loss_grad`.
+
+**Obstacles.**
+
+- `block` builds a square matrix of side `a + b` from its four blocks;
+  `LinearAlgebra/BlockCorner.block_corner` covers only a `1 × 1`
+  bottom-right corner with zero off-diagonal blocks.
+
+**Split.** One batch, `DeepLearning/InContextGD`. Ahn et al.,
+arXiv 2306.00297v2, Lemma 1 (p. 5), extends this to `L` layers and `L`
+steps of preconditioned gradient descent, for their parameterisation
+(8); its proof (their
+Subsection C.1) has not been read, and it is not part of this row.
+
+**Checked against.** von Oswald et al. pp. 3–4 and 13 (the LaTeX
+source and the PDF's text); the statements typechecked at `1d100d5`,
+with proofs `Admitted`.
+
 ## Far targets
 
 **Statements.**

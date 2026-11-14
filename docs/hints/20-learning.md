@@ -1249,6 +1249,244 @@ policies, with the reindexing lemma. Four batches; (b4) may wait.
 pp. 62, 65, 77–78, 92, 105 (text, and the rendered pp. 78, 92, 105);
 the statements typechecked at `05b6a89`.
 
+## Online convex optimisation (a)
+
+**Statements.** Orabona, *Online Learning: A Modern Introduction Using
+Convex Optimization*, arXiv 1912.13213v10 (2026); pages are the printed
+ones, twelve less than the PDF's:
+
+- Proposition 2.11, p. 12: for a non-empty closed convex `V ⊆ Rᵈ` and
+  `Π_V(x)` the point of `V` nearest `x`, `‖Π_V(x) - y‖ ≤ ‖x - y‖` for
+  every `y ∈ V`. The proof goes through the optimality condition
+  `⟨Π_V(x) - x, y - Π_V(x)⟩ ≥ 0`.
+- Lemma 2.12, p. 13: for convex differentiable `ℓ_t`, `η_t > 0`,
+  `g_t = ∇ℓ_t(x_t)` and `x_{t+1} = Π_V(x_t - η_t g_t)`, for every
+  `u ∈ V`,
+  `η_t (ℓ_t(x_t) - ℓ_t(u)) ≤ η_t ⟨g_t, x_t - u⟩ ≤ ½‖x_t - u‖² - ½‖x_{t+1} - u‖² + (η_t²/2) ‖g_t‖²`.
+- Theorem 2.13, p. 13: with `x_1 ∈ V`, `V` of diameter `D` and
+  non-increasing steps, the regret against `u` is at most
+  `D²/(2η_T) + Σ_t (η_t/2) ‖g_t‖²`; with a constant step `η`, at most
+  `‖u - x_1‖²/(2η) + (η/2) Σ_t ‖g_t‖²`. Both bounds carry a further
+  `- ‖x_{T+1} - u‖²/(2η_T)`.
+- (2.1), p. 15: with `‖g_t‖ ≤ L`, `‖u - x_1‖ ≤ D` and `η = D/(L √T)`,
+  regret `D L √T`.
+- Lemma 2.31, p. 19: Lemma 2.12 with a subgradient `g_t ∈ ∂ℓ_t(x_t)`
+  in place of the gradient.
+
+**Route.**
+
+1. Distance to the set. With `p` nearest `x` in `C` and `y ∈ C`,
+   `‖x - y‖² = ‖x - p‖² + ‖p - y‖² - 2 ⟨x - p, y - p⟩`, and
+   `inner_of_nearest` gives `⟨x - p, y - p⟩ ≤ 0`.
+2. One step. Expand `‖x - η g - u‖²` and apply step 1 at `y = u`. The
+   sign of `η` plays no part here.
+3. Regret. The supporting inequality `hsub` bounds each round's gap
+   `ℓ_t(x_t) - ℓ_t(u)` by `⟨g_t, x_t - u⟩`. Divide step 2 by `2η`,
+   telescope, and drop the last square.
+4. Tuning. With `‖u - x_1‖² ≤ D²` and `‖g_t‖² ≤ L²`, the step
+   `η = D/(L √T)` makes each half of step 3's bound `D L √T / 2`.
+
+Everything is deterministic. The losses `l t` and the vectors `g t` are
+arbitrary sequences, so the bound covers an adversary that chooses them
+after seeing the iterates. The statements take Lemma 2.31's subgradient
+form through `hsub`, an inequality at the iterate only, so no derivative
+is needed. Squared norms are written as `dot v v`, so no square root is
+taken until step 4. The theorem takes the projection as a map `proj`
+with `IsNearest` at every point; the constant-step bound does not need
+`x_1 ∈ C`.
+
+**Lemmas in build order.**
+
+```coq
+Section OGD.
+  Context `{Funext} {n : nat} (C : fvec (R := R) n -> HProp) (cC : IsConvex R C).
+
+  Lemma nearest_dist_le (x p y : fvec n) (h : IsNearest dot C x p) (cy : C y)
+    : dot (p - y) (p - y) ≤ dot (x - y) (x - y).
+
+  Context (proj : fvec n -> fvec n) (hproj : forall x, IsNearest dot C x (proj x)).
+
+  Fixpoint ogd (eta : R) (g : nat -> fvec n) (x1 : fvec n) (t : nat) : fvec n
+    := match t with
+       | 0%nat => x1
+       | S t => proj (ogd eta g x1 t - scalar eta (g t))
+       end.
+
+  Lemma ogd_one_step (eta : R) (x u gt : fvec n) (cu : C u)
+    : 2 * eta * dot gt (x - u)
+      ≤ dot (x - u) (x - u)
+        - dot (proj (x - scalar eta gt) - u) (proj (x - scalar eta gt) - u)
+        + eta * eta * dot gt gt.
+
+  Theorem ogd_regret (eta : R) (he : 0 < eta) (l : nat -> fvec n -> R) (g : nat -> fvec n)
+    (x1 u : fvec n) (cu : C u)
+    (hsub : forall t, l t (ogd eta g x1 t) + dot (g t) (u - ogd eta g x1 t) ≤ l t u)
+    (T : nat)
+    : sum_range (fun t => l t (ogd eta g x1 t) - l t u) T
+      ≤ dot (u - x1) (u - x1) / (2 * eta)
+        + eta / 2 * sum_range (fun t => dot (g t) (g t)) T.
+
+  Corollary ogd_regret_tuned (D L : R) (hD : 0 < D) (hL : 0 < L) (T : nat) (hT : T <> 0%nat)
+    (l : nat -> fvec n -> R) (g : nat -> fvec n) (x1 u : fvec n) (cu : C u)
+    (hu : dot (u - x1) (u - x1) ≤ D * D) (hg : forall t, dot (g t) (g t) ≤ L * L)
+    (hsub : forall t, l t (ogd (D / (L * sqrt (INR T))) g x1 t)
+                      + dot (g t) (u - ogd (D / (L * sqrt (INR T))) g x1 t) ≤ l t u)
+    : sum_range (fun t => l t (ogd (D / (L * sqrt (INR T))) g x1 t) - l t u) T
+      ≤ D * L * sqrt (INR T).
+End OGD.
+```
+
+**Already in Quince.**
+
+- `Topology/NearestPoint`: `IsNearest`, `nearest_unique`, and
+  `inner_of_nearest`, step 1's inequality.
+- `Topology/NearestExists.nearest_point` gives a nearest point of a
+  closed, convex, merely inhabited set in a complete inner-product
+  space; `Topology/Hilbert.ishilbert_dot` makes `fvec n` with `dot` one.
+  Together they give `proj` and `hproj`.
+- `Optimization/ConvexVec`: `IsConvexOnVec`, and `IsSupportedOnVec`, the
+  supporting inequality for a gradient map on all of `C`; `hsub` asks
+  for it at the iterates only.
+- `Optimization/GradientDescent.gd_step` and `gd_iter`: the unprojected
+  step at `1/L`, a model for `ogd`.
+- `Hierarchy/RangeSum` (`sum_range`, `sum_range_succ`); `Analysis/Sqrt`.
+
+**Obstacles.**
+
+- `nearest_point` needs `ExcludedMiddle` and `HasTrChoice 0 nat`. The
+  theorem itself does not, since it takes `proj` as a hypothesis; only
+  the existence of `proj` uses them.
+- `dot` needs `#[local] Existing Instance isinnerproduct_dot` for
+  `IsNearest dot`, as in `Topology/Hilbert`.
+- `(0 < T)%nat` found no `Lt nat` instance in the scratch file under
+  `hierarchy_scope`; the statements use `T <> 0%nat`.
+
+**Split.** One batch: `Learning/OnlineGradientDescent`. Theorem 2.13's
+non-increasing steps, and Orabona's Corollary 4.8 for strongly convex
+losses, would be later rows.
+
+**Checked against.** Orabona v10, pp. 12–15 and 19 (text extracted
+from the PDF); the tuned constant of step 4 computed here; the
+statements typechecked at `1d100d5`, with proofs `Admitted`.
+
+## Online-to-batch conversion (a)
+
+**Statements.** Orabona, *Online Learning: A Modern Introduction Using
+Convex Optimization*, arXiv 1912.13213v10 (2026), Theorem 3.1,
+pp. 24–25 (printed pages). Let `F(x) = E f(x, ξ)` with `f` convex and
+subdifferentiable in `x` on `V`, the `ξ_t` i.i.d., and losses
+`ℓ_t(x) = α_t f(x, ξ_t)` with deterministic `α_t > 0`, fed to any
+online convex optimisation algorithm whose own randomness is
+independent of the `ξ_t`. Then for every `u ∈ V`,
+`E F(Σ_t α_t x_t / Σ_t α_t) ≤ F(u) + E Regret_T(u) / Σ_t α_t`. The
+proof: `E ℓ_t(x_t) = α_t E F(x_t)`, since `x_t` depends only on the
+earlier samples and `ξ_t` is independent of them; then Jensen.
+
+The statements below ask less than the theorem: `F` convex on `C`
+rather than `f` convex in `x` (the first follows from the second), and
+the mean of each round's loss equal to `F` (`hF`) rather than identical
+laws. The learner is deterministic: `x t` is a measurable function of
+the first `t` samples. A learner with its own randomness fits by adding
+that randomness to the sequence as further independent variables.
+
+**Route.**
+
+1. `convex_vec_average`, the finite Jensen inequality on `Rⁿ`, by
+   induction on `T` from `IsConvexOnVec`, with weights `α_t / A`,
+   `A = Σ_t α_t`.
+2. `round_expectation`, by `freeze_expectation` with `W := x t`,
+   `s := fun _ => true`, `n = j = t` (`LeavesOut` by `leaves_out_ge`)
+   and `φ (w, z) := f w z`:
+   `E f(x_t, ξ_t) = E_s E_w f(x_t(s), ξ_t(w)) = E_s F(x_t(s))` by `hF`.
+3. `online_to_batch`. Step 1 pointwise and `expectation_mono` give
+   `E F(x̄) ≤ Σ_t α_t E F(x_t) / A`. Step 2 turns each term into
+   `α_t E f(x_t, ξ_t)`. With `E f(u, ξ_t) = F(u)` (`hF`) and
+   `Σ_t α_t F(u) = A F(u)`, the right side is
+   `F(u) + E Σ_t α_t (f(x_t, ξ_t) - f(u, ξ_t)) / A`.
+
+**Lemmas in build order.**
+
+```coq
+(** The finite Jensen inequality for a convex function on [Rⁿ], weights [α t > 0]. *)
+Lemma convex_vec_average `{Funext} {n : nat} (C : fvec (R := R) n -> HProp) (cC : IsConvex R C)
+  (F : fvec n -> R) (hF : IsConvexOnVec C F) (alpha : nat -> R) (ha : forall t, 0 < alpha t)
+  (x : nat -> fvec n) (hx : forall t, C (x t)) (T : nat) (hT : T <> 0%nat)
+  : F (scalar (/ sum_range alpha T) (sum_range (fun t => scalar (alpha t) (x t)) T))
+    ≤ sum_range (fun t => alpha t * F (x t)) T / sum_range alpha T.
+
+Section OnlineToBatch.
+  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X}
+    (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
+    {Z : Type} `{IsSigmaAlgebra Z}
+    (xi : nat -> X -> Z) (hm : forall k, IsMeasurableMap (xi k)) (hi : IndependentSeq P xi)
+    {n : nat} (C : fvec (R := R) n -> HProp) (cC : IsConvex R C)
+    (f : fvec n -> Z -> R) (mf : IsMeasurableMap (fun p : fvec n * Z => f (fst p) (snd p)))
+    (F : fvec n -> R) (hF : forall t w, expectation P (fun s => f w (xi t s)) = F w)
+    (cF : IsConvexOnVec C F)
+    (** The learner's point at round [t] depends on the first [t] samples only. *)
+    (x : nat -> X -> fvec n) (hC : forall t s, C (x t s))
+    (mx : forall t, @IsMeasurableMap X (fvec n)
+                      (measurable_generated (select_event xi (fun _ => true) t)) _ (x t)).
+
+  (** The round's loss has the risk's mean, by the freezing lemma. *)
+  Lemma round_expectation (t : nat)
+    (it : IsIntegrable (pmeasure P) (fun s => f (x t s) (xi t s)))
+    : expectation P (fun s => f (x t s) (xi t s)) = expectation P (fun s => F (x t s)).
+
+  (** Orabona, Theorem 3.1, for a deterministic learner. *)
+  Theorem online_to_batch (alpha : nat -> R) (ha : forall t, 0 < alpha t) (T : nat)
+    (hT : T <> 0%nat) (u : fvec n) (cu : C u)
+    (it : forall t, IsIntegrable (pmeasure P) (fun s => f (x t s) (xi t s)))
+    (iF : forall t, IsIntegrable (pmeasure P) (fun s => F (x t s)))
+    (iu : forall t, IsIntegrable (pmeasure P) (fun s => f u (xi t s)))
+    (ia : IsIntegrable (pmeasure P)
+            (fun s => F (scalar (/ sum_range alpha T)
+                           (sum_range (fun t => scalar (alpha t) (x t s)) T))))
+    : expectation P (fun s => F (scalar (/ sum_range alpha T)
+                                   (sum_range (fun t => scalar (alpha t) (x t s)) T)))
+      ≤ F u + expectation P (fun s => sum_range (fun t => alpha t * (f (x t s) (xi t s)
+                                                                  - f u (xi t s))) T)
+              / sum_range alpha T.
+End OnlineToBatch.
+```
+
+**Already in Quince.**
+
+- `Probability/Freezing.freeze_expectation`, step 2's identity;
+  `Probability/IndependentSelection` (`select_event`, `LeavesOut`,
+  `leaves_out_ge`).
+- `Probability/LebesgueExpectation` (`expectation`, `expectation_plus`,
+  `expectation_mono`, `expectation_const`);
+  `Probability/VarianceSum.expectation_sum_range`.
+- `Measure/VecSigma.measurable_vec`, the σ-algebra on `fvec n`;
+  `Measure/ProductSigma` for the pair `(x t, ξ t)`.
+- `Optimization/ConvexVec.IsConvexOnVec`. `Optimization/Jensen.jensen`
+  and `Analysis/ConvexSet.convex_combination` are the finite Jensen
+  inequality and convex combinations on `R` only; step 1 is new.
+
+**Obstacles.**
+
+- `Freezing` needs `Univalence`, `ExcludedMiddle` and
+  `HasTrChoice 0 nat`, and so does the theorem.
+- `measurable_R`, `issigmaalgebra_R`, `measurable_prod` and
+  `issigmaalgebra_prod` are local instances; the scratch file declared
+  them with `#[local] Existing Instance`, as `Freezing` does, and
+  imported `Hierarchy/Projective` for `HasTrChoice`.
+- Integrability is assumed term by term. `iF` may follow from `it` by
+  Fubini; the hint does not claim it.
+- With online convex optimisation (a) this gives the rate of stochastic
+  gradient descent, but only once the iterates are measurable: the
+  projection is 1-Lipschitz, a stronger fact than Proposition 2.11 and
+  not in Quince, hence Borel, and the subgradient must be a
+  measurable choice. That corollary is not part of this row.
+
+**Split.** One batch: `Learning/OnlineToBatch`. Orabona's
+high-probability conversion (section 3.1.2, p. 27) and agnostic PAC
+learning (section 3.2, p. 29) are not part of this row.
+
+**Checked against.** Orabona v10, pp. 24–25 (text extracted from the
+PDF); the statements typechecked at `1d100d5`, with proofs `Admitted`.
+
 ## PAC-Bayes bounds
 
 **Statements.** McAllester, "PAC-Bayesian model averaging", COLT 1999,
