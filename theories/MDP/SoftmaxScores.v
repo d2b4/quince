@@ -57,16 +57,16 @@ Section Scores.
     (hr0 : forall s a y, 0 ≤ reward s a y) (hr1 : forall s a y, reward s a y ≤ 1)
     (acts : forall s, list (A s)) (ne : forall s, acts s <> nil)
     (γ : R) (hγ0 : 0 ≤ γ) (hγ1 : γ < 1) (μ : X -> R) (hμ0 : forall s, 0 ≤ μ s)
-    (hμ1 : fsum μ = 1) (θ1 : forall s, A s -> R).
+    (hμ1 : fsum μ = 1) (η : R) (hη0 : 0 < η) (hη1 : η ≤ step_size γ)
+    (θ1 : forall s, A s -> R).
 
-  Local Notation η := (step_size γ).
-  Local Notation th k := (softmax_iter t reward acts ne γ hγ0 hγ1 μ θ1 k).
+  Local Notation th k := (softmax_iter_at t reward acts ne γ hγ0 hγ1 μ η θ1 k).
   Local Notation V k := (pol_value t reward acts (softmax acts ne (th k)) γ hγ0 hγ1).
   Local Notation Q k := (pol_q t reward acts (softmax acts ne (th k)) γ hγ0 hγ1).
   Local Notation p k := (softmax_weight acts (th k)).
   Local Notation g k := (softmax_grad t reward acts ne γ hγ0 hγ1 μ (th k)).
   Local Notation d k := (softmax_visits t acts ne γ hγ0 hγ1 μ (th k)).
-  Local Notation Al := (adv_lim t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 θ1).
+  Local Notation Al := (adv_lim t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 η hη0 hη1 θ1).
 
   (** * 1. One step, and the positive weights *)
 
@@ -120,13 +120,13 @@ Section Scores.
   Qed.
 
   Lemma eta_pos : 0 < η.
-  Proof. exact (step_size_pos γ hγ0 hγ1). Qed.
+  Proof. exact hη0. Qed.
 
   Theorem score_up (h : 0 < Al x a)
     : merely {T : nat & forall k, (T <= k)%nat -> th k x a < th (S k) x a}.
   Proof.
     refine (Trunc_functor (-1) _ (adv_eventually_pos t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0
-                                    hμ1 θ1 x a h)).
+                                    hμ1 η hη0 hη1 θ1 x a h)).
     intros [T hT]. exists T. intros k hk.
     pose proof (fst (grad_sign k) (Rlt_trans _ _ _ (Rhalf_pos _ h) (hT k hk))) as b.
     rewrite iter_succ. pose proof (Rmult_lt_0_compat _ _ eta_pos b). linarith.
@@ -136,7 +136,7 @@ Section Scores.
     : merely {T : nat & forall k, (T <= k)%nat -> th (S k) x a < th k x a}.
   Proof.
     refine (Trunc_functor (-1) _ (adv_eventually_neg t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0
-                                    hμ1 θ1 x a h)).
+                                    hμ1 η hη0 hη1 θ1 x a h)).
     intros [T hT]. exists T. intros k hk.
     pose proof (hT k hk) as hk'.
     pose proof (snd (grad_sign k) ltac:(linarith)) as b.
@@ -168,15 +168,15 @@ Section Examples.
   Context `{Funext} `{ExcludedMiddle} {X : Type} `{Finite X} {A : X -> Type}
     (t : forall s, A s -> Pmf X) (reward : forall s, A s -> X -> R)
     (acts : forall s, list (A s)) (ne : forall s, acts s <> nil)
-    (γ : R) (hγ0 : 0 ≤ γ) (hγ1 : γ < 1) (μ : X -> R)
+    (γ : R) (hγ0 : 0 ≤ γ) (hγ1 : γ < 1) (μ : X -> R) (η : R)
     (θ1 : forall s, A s -> R).
 
   Example score_sum_first (x : X)
-    : list_sum (list_map (softmax_iter t reward acts ne γ hγ0 hγ1 μ θ1 1 x) (acts x))
+    : list_sum (list_map (softmax_iter_at t reward acts ne γ hγ0 hγ1 μ η θ1 1 x) (acts x))
       = list_sum (list_map (θ1 x) (acts x)).
-  Proof. exact (score_sum_const t reward acts ne γ hγ0 hγ1 μ θ1 1 x). Qed.
+  Proof. exact (score_sum_const t reward acts ne γ hγ0 hγ1 μ η θ1 1 x). Qed.
 
   Example weight_start_pos (x : X) (a : A x) : 0 < softmax_weight acts θ1 x a.
-  Proof. exact (weight_pos t reward acts ne γ hγ0 hγ1 μ θ1 0 x a). Qed.
+  Proof. exact (weight_pos t reward acts ne γ hγ0 hγ1 μ η θ1 0 x a). Qed.
 
 End Examples.

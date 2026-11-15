@@ -30,7 +30,7 @@ From Quince.Combinatorics Require Import FiniteTypes FiniteSum.
 From Quince.Reals Require Import Axioms Derived Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import MonotoneConvergence.
-From Quince.MDP Require Import Pmf SoftmaxRate SoftmaxLimits SoftmaxUnbounded
+From Quince.MDP Require Import Pmf SoftmaxStep SoftmaxRate SoftmaxLimits SoftmaxUnbounded
   SoftmaxTrail.
 Local Open Scope hierarchy_scope.
 
@@ -49,11 +49,12 @@ Section Tends.
     (hr0 : forall s a y, 0 ≤ reward s a y) (hr1 : forall s a y, reward s a y ≤ 1)
     (acts : forall s, list (A s)) (ne : forall s, acts s <> nil)
     (γ : R) (hγ0 : 0 ≤ γ) (hγ1 : γ < 1) (μ : X -> R) (hμ0 : forall s, 0 ≤ μ s)
-    (hμ1 : fsum μ = 1) (θ1 : forall s, A s -> R) (x : X) (hμ : 0 < μ x)
+    (hμ1 : fsum μ = 1) (η : R) (hη0 : 0 < η) (hη1 : η ≤ step_size γ)
+    (θ1 : forall s, A s -> R) (x : X) (hμ : 0 < μ x)
     (ap : A x) (ip : InList ap (acts x)).
 
-  Local Notation th k := (softmax_iter t reward acts ne γ hγ0 hγ1 μ θ1 k).
-  Local Notation Al := (adv_lim t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 θ1).
+  Local Notation th k := (softmax_iter_at t reward acts ne γ hγ0 hγ1 μ η θ1 k).
+  Local Notation Al := (adv_lim t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 η hη0 hη1 θ1).
 
   Context (hp : 0 < Al x ap) (a : A x) (hn : Al x a < 0).
 
@@ -61,10 +62,11 @@ Section Tends.
     : merely {K : nat & forall k, (K <= k)%nat -> th k x a < L}.
   Proof.
     set (c := - Al x a / 2). pose proof (half_opp_pos _ hn) as hc.
-    pose proof (adv_eventually_neg t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 θ1 x a hn) as hT.
+    pose proof (adv_eventually_neg t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 η hη0 hη1 θ1 x a
+        hn) as hT.
     strip_truncations. destruct hT as [T hT].
     pose proof (fun k hk => lt_half_opp _ _ (hT k hk)) as hA.
-    pose proof (score_falls t reward acts ne γ hγ0 hγ1 μ hμ0 hμ1 θ1 x a c hc T hA)
+    pose proof (score_falls t reward acts ne γ hγ0 hγ1 μ hμ0 hμ1 η hη0 hη1 θ1 x a c hc T hA)
       as hf.
     destruct (LEM (merely {K : nat & forall k, (K <= k)%nat -> th k x a < L}) _) as [y | no];
       [exact y |].
@@ -73,9 +75,11 @@ Section Tends.
     { intros k hk. destruct (Rle_lt_dec L (th k x a)) as [h | h]; [exact h |].
       refine (Empty_rec (no (tr (k; fun j hj => Rle_lt_trans _ _ _ _ h)))).
       exact (shrinking_from (fun k => th k x a) k (fun i hi => hf i (leq_trans hk hi)) j hj). }
-    destruct (scores_bounded t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 θ1 x hμ a c hc T hA L
+    destruct (scores_bounded t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 η hη0 hη1 θ1 x hμ a c
+        hc T hA L
                 hL) as [B hB].
-    pose proof (scores_unbounded_below t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 θ1 x hμ ap
+    pose proof (scores_unbounded_below t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 η hη0 hη1 θ1
+        x hμ ap
                   ip hp B) as hK.
     strip_truncations. destruct hK as [K hK].
     destruct (hK (nat_max K T) (leq_nat_max_l K T)) as [b [i hb]].
@@ -93,16 +97,19 @@ Section Examples.
     (hr0 : forall s a y, 0 ≤ reward s a y) (hr1 : forall s a y, reward s a y ≤ 1)
     (acts : forall s, list (A s)) (ne : forall s, acts s <> nil)
     (γ : R) (hγ0 : 0 ≤ γ) (hγ1 : γ < 1) (μ : X -> R) (hμ0 : forall s, 0 ≤ μ s)
-    (hμ1 : fsum μ = 1) (θ1 : forall s, A s -> R) (x : X) (hμ : 0 < μ x)
+    (hμ1 : fsum μ = 1) (η : R) (hη0 : 0 < η) (hη1 : η ≤ step_size γ)
+    (θ1 : forall s, A s -> R) (x : X) (hμ : 0 < μ x)
     (ap : A x) (ip : InList ap (acts x))
-    (hp : 0 < adv_lim t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 θ1 x ap) (a : A x)
-    (hn : adv_lim t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 θ1 x a < 0).
+    (hp : 0 < adv_lim t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 η hη0 hη1 θ1 x ap) (a : A x)
+    (hn : adv_lim t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 η hη0 hη1 θ1 x a < 0).
 
   Example score_passes_start
     : merely {K : nat & forall k, (K <= k)%nat
-                         -> softmax_iter t reward acts ne γ hγ0 hγ1 μ θ1 k x a < θ1 x a}.
+                         -> softmax_iter_at t reward acts ne γ hγ0 hγ1 μ η θ1 k x a < θ1 x a}.
   Proof.
-    exact (score_tends_down t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 θ1 x hμ ap ip hp a hn _).
+    exact (score_tends_down t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 η hη0 hη1 θ1 x hμ ap ip
+        hp a hn
+             _).
   Qed.
 
 End Examples.

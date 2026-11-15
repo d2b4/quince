@@ -43,7 +43,7 @@ From Quince.Combinatorics Require Import FiniteTypes ListSum ListSumMap
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Dist.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences Exp.
-From Quince.MDP Require Import Pmf StochasticPolicy SoftmaxPolicy SoftmaxRate
+From Quince.MDP Require Import Pmf StochasticPolicy SoftmaxPolicy SoftmaxStep SoftmaxRate
   SoftmaxDirection SoftmaxLimits SoftmaxScores SoftmaxUnbounded SoftmaxDiverge
   SoftmaxOrder SoftmaxLead BanditLists.
 Local Open Scope hierarchy_scope.
@@ -63,18 +63,19 @@ Section Terms.
     (hr0 : forall s a y, 0 ≤ reward s a y) (hr1 : forall s a y, reward s a y ≤ 1)
     (acts : forall s, list (A s)) (ne : forall s, acts s <> nil)
     (γ : R) (hγ0 : 0 ≤ γ) (hγ1 : γ < 1) (μ : X -> R) (hμ0 : forall s, 0 ≤ μ s)
-    (hμ1 : fsum μ = 1) (θ1 : forall s, A s -> R) (x : X) (hμ : 0 < μ x)
+    (hμ1 : fsum μ = 1) (η : R) (hη0 : 0 < η) (hη1 : η ≤ step_size γ)
+    (θ1 : forall s, A s -> R) (x : X) (hμ : 0 < μ x)
     (ap : A x) (ip : InList ap (acts x))
-    (hp : 0 < adv_lim t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 θ1 x ap)
-    (T : nat) (hT : IsLeadTime t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 θ1 x ap T).
+    (hp : 0 < adv_lim t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 η hη0 hη1 θ1 x ap)
+    (T : nat) (hT : IsLeadTime t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 η hη0 hη1 θ1 x ap T).
 
   Local Notation ι := (/ (1 - γ)).
-  Local Notation th k := (softmax_iter t reward acts ne γ hγ0 hγ1 μ θ1 k).
+  Local Notation th k := (softmax_iter_at t reward acts ne γ hγ0 hγ1 μ η θ1 k).
   Local Notation V k := (pol_value t reward acts (softmax acts ne (th k)) γ hγ0 hγ1).
   Local Notation Q k := (pol_q t reward acts (softmax acts ne (th k)) γ hγ0 hγ1).
   Local Notation p k := (softmax_weight acts (th k)).
-  Local Notation Al := (adv_lim t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 θ1).
-  Local Notation w := (lead_ind t reward acts ne γ hγ0 hγ1 μ θ1 x ap T).
+  Local Notation Al := (adv_lim t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 η hη0 hη1 θ1).
+  Local Notation w := (lead_ind t reward acts ne γ hγ0 hγ1 μ η θ1 x ap T).
   Local Notation n := (INR (length (acts x))).
 
   (** * 1. Each unmarked action's term is eventually small *)
@@ -95,9 +96,11 @@ Section Terms.
   Lemma weight_ratio_small (a : A x) (ha : Al x a < 0) (c : R) (hc : 0 < c)
     : merely {K : nat & forall k, (K <= k)%nat -> p k x a ≤ p k x ap * c}.
   Proof.
-    pose proof (score_up_from t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 θ1 x hμ ap hp) as hL.
+    pose proof (score_up_from t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 η hη0 hη1 θ1 x hμ ap
+        hp) as hL.
     strip_truncations. destruct hL as [T1 hL]. set (L := th T1 x ap) in hL.
-    pose proof (score_tends_down t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 θ1 x hμ ap ip hp
+    pose proof (score_tends_down t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 η hη0 hη1 θ1 x hμ
+        ap ip hp
                   a ha (L + - / c)) as hK.
     strip_truncations. destruct hK as [K hK]. apply tr.
     exists (nat_max K T1). intros k hk.
@@ -107,7 +110,7 @@ Section Terms.
     pose proof (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ hc)
                   (exp_le _ _ (hL k (leq_trans (leq_nat_max_r K T1) hk)))) as b3.
     pose proof (Rle_trans _ _ _ b1 (Rle_trans _ _ _ b2 b3)) as b.
-    rewrite !(exp_weight t reward acts ne γ hγ0 hγ1 μ θ1 x k) in b.
+    rewrite !(exp_weight t reward acts ne γ hγ0 hγ1 μ η θ1 x k) in b.
     refine (Rmult_le_reg_r _ _ _ (softmax_Z_pos acts ne (th k) x) (Rle_rewrite_r _ b)).
     ring_paths.
   Qed.
@@ -117,7 +120,7 @@ Section Terms.
                          -> - (p k x ap * ε) ≤ (1 - w a) * (p k x a * (Q k x a - V k x))}.
   Proof.
     pose proof eps_pos as he.
-    destruct (lead_ind_cases t reward acts ne γ hγ0 hγ1 μ θ1 x ap T a) as [[e _] | [e hn]].
+    destruct (lead_ind_cases t reward acts ne γ hγ0 hγ1 μ η θ1 x ap T a) as [[e _] | [e hn]].
     { apply tr. exists O. intros k _. rewrite e.
       pose proof (Rmult_le_pos _ _ (softmax_nonneg acts ne (th k) x ap) (Rlt_le_incl _ _ he)).
       assert (e0 : (1 - 1) * (p k x a * (Q k x a - V k x)) = 0) by ring_paths.
@@ -127,9 +130,10 @@ Section Terms.
     destruct (Rle_lt_dec (Al x a) 0) as [ha | ha].
     - destruct (Rle_lt_dec 0 (Al x a)) as [h0 | h0].
       + (** Limit advantage 0: a weight below [ap]'s, an advantage above [-ε]. *)
-        pose proof (weight_below_lead t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 θ1 x ap T hT
+        pose proof (weight_below_lead t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 η hη0 hη1 θ1
+            x ap T hT
                       a ha hn) as hK.
-        pose proof (adv_lim_spec t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 θ1 x a ε he)
+        pose proof (adv_lim_spec t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 η hη0 hη1 θ1 x a ε he)
           as hN.
         strip_truncations. destruct hK as [K hK], hN as [N hN]. apply tr.
         exists (nat_max K N). intros k hk. rewrite e1.
@@ -142,7 +146,8 @@ Section Terms.
         assert (hc : 0 < ε * (1 - γ)) by exact (Rmult_lt_0_compat _ _ he (Rlt_minus_pos _ _ hγ1)).
         refine (Trunc_functor (-1) _ (weight_ratio_small a h0 _ hc)). intros [K hK].
         exists K. intros k hk. rewrite e1.
-        pose proof (fst (pol_q_bounds t reward hr0 hr1 acts γ hγ0 hγ1 (softmax acts ne (th k)) x a)).
+        pose proof (fst (pol_q_bounds t reward hr0 hr1 acts γ hγ0 hγ1 (softmax acts ne (th k))
+                                x a)).
         pose proof (snd (pol_value_bounds t reward hr0 hr1 acts γ hγ0 hγ1 (softmax acts ne (th k))
                            x)).
         assert (hA : - ι ≤ Q k x a - V k x) by linarith.
@@ -152,7 +157,7 @@ Section Terms.
         field_paths. exact (Rlt_Req_neq' _ (Rlt_minus_pos _ _ hγ1)).
     - (** Positive limit advantage: eventually a positive advantage. *)
       refine (Trunc_functor (-1) _ (adv_eventually_pos t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0
-                                      hμ1 θ1 x a ha)).
+                                      hμ1 η hη0 hη1 θ1 x a ha)).
       intros [K hK]. exists K. intros k hk. rewrite e1.
       pose proof (Rhalf_pos _ ha). pose proof (hK k hk).
       assert (hq : 0 ≤ Q k x a - V k x) by linarith.
@@ -170,7 +175,8 @@ Section Terms.
     pose proof (list_common_time (acts x) (fun b K => forall k, (K <= k)%nat
                   -> - (p k x ap * ε) ≤ (1 - w b) * (p k x b * (Q k x b - V k x)))
                   (fun b s u hsu P k hk => P k (leq_trans hsu hk)) term_eventually) as hK.
-    pose proof (adv_eventually_pos t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 θ1 x ap hp) as hA.
+    pose proof (adv_eventually_pos t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 η hη0 hη1 θ1 x
+        ap hp) as hA.
     strip_truncations. destruct hK as [K hK], hA as [N hA]. apply tr.
     exists (nat_max K N). intros k hk.
     set (δ := p k x ap * ε).
@@ -183,7 +189,7 @@ Section Terms.
     pose proof (list_sum_map_inlist_le _ (acts x) hb ap ip) as hs. cbn beta in hs.
     rewrite list_sum_map_plus, list_sum_map_const, <- INR_of_nat in hs.
     assert (e0 : h ap = p k x ap * (Q k x ap - V k x)).
-    { unfold h. rewrite (lead_ind_ap t reward acts ne γ hγ0 hγ1 μ θ1 x ap T). ring_paths. }
+    { unfold h. rewrite (lead_ind_ap t reward acts ne γ hγ0 hγ1 μ η θ1 x ap T). ring_paths. }
     pose proof (Rmult_le_compat_l _ _ _ (softmax_nonneg acts ne (th k) x ap)
                   (Rlt_le_incl _ _ (hA k (leq_trans (leq_nat_max_r K N) hk)))) as b.
     assert (e1 : n * δ = p k x ap * (Al x ap / 2)).
@@ -205,19 +211,21 @@ Section Examples.
     (hr0 : forall s a y, 0 ≤ reward s a y) (hr1 : forall s a y, reward s a y ≤ 1)
     (acts : forall s, list (A s)) (ne : forall s, acts s <> nil)
     (γ : R) (hγ0 : 0 ≤ γ) (hγ1 : γ < 1) (μ : X -> R) (hμ0 : forall s, 0 ≤ μ s)
-    (hμ1 : fsum μ = 1) (θ1 : forall s, A s -> R) (x : X) (hμ : 0 < μ x)
+    (hμ1 : fsum μ = 1) (η : R) (hη0 : 0 < η) (hη1 : η ≤ step_size γ)
+    (θ1 : forall s, A s -> R) (x : X) (hμ : 0 < μ x)
     (ap : A x) (ip : InList ap (acts x))
-    (hp : 0 < adv_lim t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 θ1 x ap) (a : A x)
-    (ha : adv_lim t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 θ1 x a < 0).
+    (hp : 0 < adv_lim t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 η hη0 hη1 θ1 x ap) (a : A x)
+    (ha : adv_lim t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 η hη0 hη1 θ1 x a < 0).
 
   Example weight_eventually_below
     : merely {K : nat & forall k, (K <= k)%nat
-                         -> softmax_weight acts (softmax_iter t reward acts ne γ hγ0 hγ1 μ θ1 k) x a
-                            ≤ softmax_weight acts (softmax_iter t reward acts ne γ hγ0 hγ1 μ θ1 k)
-                                x ap}.
+                         -> softmax_weight acts
+                              (softmax_iter_at t reward acts ne γ hγ0 hγ1 μ η θ1 k) x a
+                            ≤ softmax_weight acts
+                                (softmax_iter_at t reward acts ne γ hγ0 hγ1 μ η θ1 k) x ap}.
   Proof.
     refine (Trunc_functor (-1) _ (weight_ratio_small t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1
-                                    θ1 x hμ ap ip hp a ha 1 Rlt_0_1)).
+                                    η hη0 hη1 θ1 x hμ ap ip hp a ha 1 Rlt_0_1)).
     intros [K hK]. exists K. intros k hk. refine (Rle_rewrite_r _ (hK k hk)). ring_paths.
   Qed.
 

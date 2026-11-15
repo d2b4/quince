@@ -55,15 +55,16 @@ Section Order.
     (hr0 : forall s a y, 0 ≤ reward s a y) (hr1 : forall s a y, reward s a y ≤ 1)
     (acts : forall s, list (A s)) (ne : forall s, acts s <> nil)
     (γ : R) (hγ0 : 0 ≤ γ) (hγ1 : γ < 1) (μ : X -> R) (hμ0 : forall s, 0 ≤ μ s)
-    (hμ1 : fsum μ = 1) (θ1 : forall s, A s -> R) (x : X) (ap : A x).
+    (hμ1 : fsum μ = 1) (η : R) (hη0 : 0 < η) (hη1 : η ≤ step_size γ)
+    (θ1 : forall s, A s -> R) (x : X) (ap : A x).
 
-  Local Notation th k := (softmax_iter t reward acts ne γ hγ0 hγ1 μ θ1 k).
+  Local Notation th k := (softmax_iter_at t reward acts ne γ hγ0 hγ1 μ η θ1 k).
   Local Notation V k := (pol_value t reward acts (softmax acts ne (th k)) γ hγ0 hγ1).
   Local Notation Q k := (pol_q t reward acts (softmax acts ne (th k)) γ hγ0 hγ1).
   Local Notation p k := (softmax_weight acts (th k)).
   Local Notation g k := (softmax_grad t reward acts ne γ hγ0 hγ1 μ (th k)).
   Local Notation d k := (softmax_visits t acts ne γ hγ0 hγ1 μ (th k)).
-  Local Notation Al := (adv_lim t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 θ1).
+  Local Notation Al := (adv_lim t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 η hη0 hη1 θ1).
 
   (** The property of a lead time [T]. *)
   Definition IsLeadTime (T : nat) : Type
@@ -74,16 +75,18 @@ Section Order.
 
   Theorem lead_time (hp : 0 < Al x ap) : merely {T : nat & IsLeadTime T}.
   Proof.
-    pose proof (adv_eventually_pos t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 θ1 x ap hp)
+    pose proof (adv_eventually_pos t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 η hη0 hη1 θ1 x
+        ap hp)
       as h1.
-    pose proof (q_lim_spec t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 θ1 x ap _ hp) as h2.
+    pose proof (q_lim_spec t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 η hη0 hη1 θ1 x ap _ hp)
+        as h2.
     strip_truncations. destruct h1 as [T1 h1], h2 as [T2 h2]. apply tr.
     exists (nat_max T1 T2). intros k hk. split.
     - pose proof (h1 k (leq_trans (leq_nat_max_l T1 T2) hk)) as b.
       pose proof (Rhalf_pos _ hp). linarith.
     - intros a ha.
       pose proof (fst (Rdist_lt_bounds _ _ _ (h2 k (leq_trans (leq_nat_max_r T1 T2) hk)))) as b.
-      pose proof (q_le_lim t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 θ1 k x a).
+      pose proof (q_le_lim t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 η hη0 hη1 θ1 k x a).
       unfold adv_lim in ha, b. linarith.
   Qed.
 
@@ -109,10 +112,10 @@ Section Order.
   Lemma lead_step (k : nat) (hk : (T <= k)%nat) (a : A x) (ha : Al x a ≤ 0)
     (h : th k x a ≤ th k x ap) : th (S k) x a ≤ th (S k) x ap.
   Proof.
-    rewrite !(iter_succ t reward acts ne γ hγ0 hγ1 μ θ1 k x).
-    pose proof (grad_le_lead k hk a ha (weight_mono t reward acts ne γ hγ0 hγ1 μ θ1 x ap k a h))
+    rewrite !(iter_succ t reward acts ne γ hγ0 hγ1 μ η θ1 k x).
+    pose proof (grad_le_lead k hk a ha (weight_mono t reward acts ne γ hγ0 hγ1 μ η θ1 x ap k a h))
       as hg.
-    pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ (step_size_pos γ hγ0 hγ1)) hg).
+    pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ hη0) hg).
     linarith.
   Qed.
 
@@ -132,7 +135,7 @@ Section Order.
     destruct (LEM (merely {k : nat & ((T <= k)%nat * (th k x a ≤ th k x ap))%type}) _)
       as [y | no].
     - strip_truncations. destruct y as [k [hk h]]. apply tr. exists k. intros j hj.
-      exact (weight_mono t reward acts ne γ hγ0 hγ1 μ θ1 x ap j a (lead_kept k hk a ha h j hj)).
+      exact (weight_mono t reward acts ne γ hγ0 hγ1 μ η θ1 x ap j a (lead_kept k hk a ha h j hj)).
     - refine (Empty_rec (hn _)). intros k hk.
       destruct (Rle_lt_dec (th k x a) (th k x ap)) as [h | h]; [| exact h].
       destruct (no (tr (k; (hk, h)))).
@@ -149,15 +152,17 @@ Section Examples.
     (hr0 : forall s a y, 0 ≤ reward s a y) (hr1 : forall s a y, reward s a y ≤ 1)
     (acts : forall s, list (A s)) (ne : forall s, acts s <> nil)
     (γ : R) (hγ0 : 0 ≤ γ) (hγ1 : γ < 1) (μ : X -> R) (hμ0 : forall s, 0 ≤ μ s)
-    (hμ1 : fsum μ = 1) (θ1 : forall s, A s -> R) (x : X) (ap : A x)
-    (T : nat) (hT : IsLeadTime t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 θ1 x ap T).
+    (hμ1 : fsum μ = 1) (η : R) (hη0 : 0 < η) (hη1 : η ≤ step_size γ)
+    (θ1 : forall s, A s -> R) (x : X) (ap : A x)
+    (T : nat) (hT : IsLeadTime t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 η hη0 hη1 θ1 x ap T).
 
   (** A lead time's advantage of [ap] is positive at the time itself. *)
   Example lead_time_adv
-    : 0 < pol_q t reward acts (softmax acts ne (softmax_iter t reward acts ne γ hγ0 hγ1 μ θ1 T))
+    : 0 < pol_q t reward acts
+            (softmax acts ne (softmax_iter_at t reward acts ne γ hγ0 hγ1 μ η θ1 T))
             γ hγ0 hγ1 x ap
           - pol_value t reward acts
-              (softmax acts ne (softmax_iter t reward acts ne γ hγ0 hγ1 μ θ1 T)) γ hγ0 hγ1 x.
+              (softmax acts ne (softmax_iter_at t reward acts ne γ hγ0 hγ1 μ η θ1 T)) γ hγ0 hγ1 x.
   Proof. exact (fst (hT T (leq_refl T))). Qed.
 
 End Examples.

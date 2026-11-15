@@ -4,8 +4,8 @@
     [θ + η g] satisfies
     [V_{θ+ηg}(μ) ≥ V_θ(μ) + η G - 2 η² G / (1 - γ)³], by the ascent
     inequality of SoftmaxSmooth with [B = η² G] and [m = η √G], since
-    the pairing of [g] with itself is [G]; at [η = (1 - γ)³ / 4] the
-    step gains at least [η G / 2]. Examples: a step of size 0 does not
+    the pairing of [g] with itself is [G]; at any [η ≤ (1 - γ)³ / 4]
+    the step gains at least [η G / 2]. Examples: a step of size 0 does not
     move the scores; [η = 1/4] at [γ = 0].
 
     Original, following Mei, Xiao, Szepesvári and Schuurmans, "On the
@@ -116,6 +116,28 @@ Section Step.
     pose proof Rlt_0_2 as h2.
     split; [exact (Rlt_Req_neq' _ hg) | split; [| exact (Rlt_Req_neq' _ h2)]].
     exact (Rlt_Req_neq' _ (Rmult_lt_0_compat _ _ h2 h2)).
+  Qed.
+
+  (** So does every step [0 ≤ η ≤ (1 - γ)³ / 4]. *)
+  Corollary softmax_step_improves_le (η : R) (hη0 : 0 ≤ η) (hη1 : η ≤ step_size)
+    (θ : forall s, A s -> R)
+    : J θ + η / 2 * G θ ≤ J (softmax_update η θ).
+  Proof.
+    pose proof (Rlt_minus_pos _ _ hγ1) as hg.
+    pose proof (grad_sq_nonneg t reward acts ne γ hγ0 hγ1 μ θ) as hG.
+    refine (Rle_trans _ _ _ _ (softmax_update_ascent η hη0 θ)).
+    assert (hk : step_size * (ι * ι * ι) = / 4).
+    { unfold step_size. field_paths. pose proof Rlt_0_2 as h2.
+      split; [exact (Rlt_Req_neq' _ (Rmult_lt_0_compat _ _ h2 h2)) | exact (Rlt_Req_neq' _ hg)]. }
+    assert (hk0 : 0 ≤ ι * ι * ι).
+    { pose proof (Rlt_le_incl _ _ (Rinv_pos _ hg)) as hi.
+      exact (Rmult_le_pos _ _ (Rmult_le_pos _ _ hi hi) hi). }
+    pose proof (Rmult_le_compat_r _ _ _ hk0 hη1) as h1. rewrite hk in h1.
+    pose proof (Rmult_le_compat_l _ _ _ (Rmult_le_pos _ _ hη0 hG) h1) as h2.
+    assert (e : 2 * (η * η * G θ) * (ι * ι * ι) = 2 * (η * G θ * (η * (ι * ι * ι))))
+      by ring_paths.
+    assert (e2 : η / 2 * G θ = η * G θ / 2) by ring_paths. rewrite e, e2.
+    set (P := η * G θ * _) in *. set (Q := η * G θ) in *. clearbody P Q. linarith.
   Qed.
 
 End Step.

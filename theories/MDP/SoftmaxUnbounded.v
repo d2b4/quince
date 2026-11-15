@@ -36,7 +36,7 @@ From Quince.Combinatorics Require Import FiniteTypes ListSum ListSumMap
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences Exp.
-From Quince.MDP Require Import Pmf SoftmaxPolicy SoftmaxRate SoftmaxLimits
+From Quince.MDP Require Import Pmf SoftmaxPolicy SoftmaxStep SoftmaxRate SoftmaxLimits
   SoftmaxVanish SoftmaxScores BanditLists.
 Local Open Scope hierarchy_scope.
 
@@ -47,12 +47,13 @@ Section Unbounded.
     (hr0 : forall s a y, 0 ≤ reward s a y) (hr1 : forall s a y, reward s a y ≤ 1)
     (acts : forall s, list (A s)) (ne : forall s, acts s <> nil)
     (γ : R) (hγ0 : 0 ≤ γ) (hγ1 : γ < 1) (μ : X -> R) (hμ0 : forall s, 0 ≤ μ s)
-    (hμ1 : fsum μ = 1) (θ1 : forall s, A s -> R) (x : X) (hμ : 0 < μ x).
+    (hμ1 : fsum μ = 1) (η : R) (hη0 : 0 < η) (hη1 : η ≤ step_size γ)
+    (θ1 : forall s, A s -> R) (x : X) (hμ : 0 < μ x).
 
-  Local Notation th k := (softmax_iter t reward acts ne γ hγ0 hγ1 μ θ1 k).
+  Local Notation th k := (softmax_iter_at t reward acts ne γ hγ0 hγ1 μ η θ1 k).
   Local Notation p k := (softmax_weight acts (th k)).
   Local Notation Z k := (softmax_Z acts (th k) x).
-  Local Notation Al := (adv_lim t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 θ1).
+  Local Notation Al := (adv_lim t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 η hη0 hη1 θ1).
   Local Notation n := (INR (length (acts x))).
 
   (** * 1. Weights and the normaliser *)
@@ -76,12 +77,14 @@ Section Unbounded.
 
   Theorem Z_unbounded (M : R) : merely {K : nat & forall k, (K <= k)%nat -> M < Z k}.
   Proof.
-    pose proof (score_up_from t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 θ1 x hμ ap hp) as hT.
+    pose proof (score_up_from t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 η hη0 hη1 θ1 x hμ ap
+        hp) as hT.
     set (c := Rmax M 1).
     assert (hc : 0 < c) by exact (Rlt_le_trans _ _ _ Rlt_0_1 (Rmax_r M 1)).
     strip_truncations. destruct hT as [T hT].
     pose proof (exp_pos (th T x ap)) as he.
-    refine (Trunc_functor (-1) _ (weight_vanish t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 θ1
+    refine (Trunc_functor (-1) _ (weight_vanish t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 η
+        hη0 hη1 θ1
                                     x hμ ap ip (Rlt_neq _ hp) (exp (th T x ap) / c)
                                     (Rmult_lt_0_compat _ _ he (Rinv_pos _ hc)))).
     intros [N hN]. exists (nat_max N T). intros k hk.
@@ -147,14 +150,14 @@ Section Unbounded.
     : merely {K : nat & forall k, (K <= k)%nat
                          -> {b : A x & (InList b (acts x) * (Al x b = 0) * (M < th k x b))%type}}.
   Proof.
-    set (w := adv_zero_ind t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 θ1 x).
-    pose proof (adv_zero_cases t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 θ1 x) as hc.
+    set (w := adv_zero_ind t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 η hη0 hη1 θ1 x).
+    pose proof (adv_zero_cases t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 η hη0 hη1 θ1 x) as hc.
     assert (hw0 : forall b, 0 ≤ w b).
     { intros b. destruct (hc b) as [[e _] | [e _]]; unfold w; rewrite e; linarith. }
     assert (hw1 : forall b, w b ≤ 1).
     { intros b. destruct (hc b) as [[e _] | [e _]]; unfold w; rewrite e; linarith. }
     refine (Trunc_functor (-1) _ (share_scores_unbounded w hw0 hw1
-              (zero_share_lim t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 θ1 x hμ) M)).
+              (zero_share_lim t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 η hη0 hη1 θ1 x hμ) M)).
     intros [K hK]. exists K. intros k hk. destruct (hK k hk) as [b [[i hb0] hb]].
     exists b. refine ((i, _), hb). destruct (hc b) as [[_ e] | [e _]]; [exact e |].
     unfold w in hb0. rewrite e in hb0. destruct (Rlt_not_le _ _ hb0 (Rle_refl 0)).
@@ -174,7 +177,7 @@ Section Unbounded.
       { intros b i. pose proof (hl b i). linarith. }
       pose proof (list_sum_map_inlist_le (fun b => th k x b - L) (acts x) hn a0 i0) as hs.
       rewrite list_sum_map_minus, list_sum_map_const, <- INR_of_nat in hs.
-      rewrite (score_sum_const t reward acts ne γ hγ0 hγ1 μ θ1 k x) in hs.
+      rewrite (score_sum_const t reward acts ne γ hγ0 hγ1 μ η θ1 k x) in hs.
       unfold c0 in h0. destruct (Rlt_not_le _ _ h0 ltac:(linarith)).
     - exists b. refine (i, _). linarith.
   Qed.

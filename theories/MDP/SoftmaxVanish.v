@@ -1,7 +1,7 @@
 (** The gradient vanishes along exact softmax policy gradient. Take the
     setting of SoftmaxLimits: rewards in [[0, 1]], start weights
     [μ ≥ 0] summing to 1, and the iterates [θ_k] from any [θ_1] at
-    SoftmaxStep's step [η = (1 - γ)³ / 4]. Each step raises the
+    any step [0 < η ≤ (1 - γ)³ / 4]. Each step raises the
     objective [J(θ) = Σ_s μ(s) V_θ(s)] by at least [η G(θ_k) / 2], and
     [J ≤ 1/(1 - γ)], so [J(θ_k)] converges and [G(θ_k) → 0]; so does
     every coordinate [g_k(x, a) = d_k(x) π_k(a | x) A_k(x, a)] of the
@@ -50,10 +50,10 @@ Section Vanish.
     (hr0 : forall s a y, 0 ≤ reward s a y) (hr1 : forall s a y, reward s a y ≤ 1)
     (acts : forall s, list (A s)) (ne : forall s, acts s <> nil)
     (γ : R) (hγ0 : 0 ≤ γ) (hγ1 : γ < 1) (μ : X -> R) (hμ0 : forall s, 0 ≤ μ s)
-    (hμ1 : fsum μ = 1) (θ1 : forall s, A s -> R).
+    (hμ1 : fsum μ = 1) (η : R) (hη0 : 0 < η) (hη1 : η ≤ step_size γ)
+    (θ1 : forall s, A s -> R).
 
-  Local Notation η := (step_size γ).
-  Local Notation th k := (softmax_iter t reward acts ne γ hγ0 hγ1 μ θ1 k).
+  Local Notation th k := (softmax_iter_at t reward acts ne γ hγ0 hγ1 μ η θ1 k).
   Local Notation V k := (pol_value t reward acts (softmax acts ne (th k)) γ hγ0 hγ1).
   Local Notation Q k := (pol_q t reward acts (softmax acts ne (th k)) γ hγ0 hγ1).
   Local Notation p k := (softmax_weight acts (th k)).
@@ -61,12 +61,15 @@ Section Vanish.
   Local Notation G k := (grad_sq t reward acts ne γ hγ0 hγ1 μ (th k)).
   Local Notation g k := (softmax_grad t reward acts ne γ hγ0 hγ1 μ (th k)).
   Local Notation d k := (softmax_visits t acts ne γ hγ0 hγ1 μ (th k)).
-  Local Notation Al := (adv_lim t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 θ1).
+  Local Notation Al := (adv_lim t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 η hη0 hη1 θ1).
 
   (** * 1. The objective converges and the gradient vanishes *)
 
   Lemma objective_step (k : nat) : J k + η / 2 * G k ≤ J (S k).
-  Proof. exact (softmax_step_improves t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 (th k)). Qed.
+  Proof.
+    exact (softmax_step_improves_le t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 η
+             (Rlt_le_incl _ _ hη0) hη1 (th k)).
+  Qed.
 
   Lemma objective_le (k : nat) : J k ≤ / (1 - γ).
   Proof.
@@ -79,7 +82,7 @@ Section Vanish.
 
   Theorem grad_sq_vanish : Un_cv (fun k => G k) 0.
   Proof.
-    pose proof (Rhalf_pos _ (step_size_pos γ hγ0 hγ1)) as he.
+    pose proof (Rhalf_pos _ hη0) as he.
     assert (hG : forall k, 0 ≤ η / 2 * G k).
     { intros k. apply Rmult_le_pos; [exact (Rlt_le_incl _ _ he) |].
       exact (grad_sq_nonneg t reward acts ne γ hγ0 hγ1 μ (th k)). }
@@ -117,12 +120,12 @@ Section Vanish.
     destruct (Rle_lt_dec (Al x a) 0) as [h1 | h1].
     - destruct (Rle_lt_dec 0 (Al x a)) as [h2 | h2]; [destruct (h (Rle_antisym _ _ h1 h2)) |].
       refine (Trunc_functor (-1) _ (adv_eventually_neg t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0
-                                      hμ1 θ1 x a h2)).
+                                      hμ1 η hη0 hη1 θ1 x a h2)).
       intros [T hT]. exists T. intros k hk. pose proof (hT k hk) as b.
       assert (hn : Q k x a - V k x < 0) by linarith.
       rewrite (Rabs_left _ h2), (Rabs_left _ hn). linarith.
     - refine (Trunc_functor (-1) _ (adv_eventually_pos t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0
-                                      hμ1 θ1 x a h1)).
+                                      hμ1 η hη0 hη1 θ1 x a h1)).
       intros [T hT]. exists T. intros k hk. pose proof (hT k hk) as b.
       rewrite (Rabs_pos_eq _ (Rlt_le_incl _ _ h1)).
       rewrite (Rabs_pos_eq _ (Rlt_le_incl _ _ (Rlt_trans _ _ _ (Rhalf_pos _ h1) b))). exact b.
@@ -150,7 +153,8 @@ Section Vanish.
     assert (k1 : μ x * c * p k x a ≤ d k x * (p k x a * Rabs (Q k x a - V k x))).
     { refine (Rle_trans _ (d k x * (p k x a * c)) _ _ _).
       - refine (Rle_rewrite_l _ (Rmult_le_compat_r _ _ _ (Rmult_le_pos _ _ hp (Rlt_le_incl _ _ hc))
-                                   (visits_ge_start t acts ne γ hγ0 hγ1 μ (th k) hμ0 x))). ring_paths.
+                                   (visits_ge_start t acts ne γ hγ0 hγ1 μ (th k) hμ0 x))).
+                                       ring_paths.
       - exact (Rmult_le_compat_l _ _ _ hd (Rmult_le_compat_l _ _ _ hp (Rlt_le_incl _ _ b2))). }
     refine (Rmult_lt_reg_l _ _ _ hmc _).
     refine (Rle_lt_trans _ _ _ k1 (Rlt_rewrite_r _ b)). ring_paths.
@@ -178,7 +182,8 @@ Section Vanish.
   Theorem zero_share_lim (x : X) (hμ : 0 < μ x)
     : Un_cv (fun k => list_sum (list_map (fun a => adv_zero_ind x a * p k x a) (acts x))) 1.
   Proof.
-    assert (h0 : forall a, InList a (acts x) -> Un_cv (fun k => (1 - adv_zero_ind x a) * p k x a) 0).
+    assert (h0 : forall a, InList a (acts x) -> Un_cv (fun k => (1 - adv_zero_ind x a) * p k x
+        a) 0).
     { intros a i. destruct (adv_zero_cases x a) as [[e _] | [e hn]]; rewrite e.
       - refine (Un_cv_ext _ _ _ _ (Un_cv_const 0)). intros k. ring_paths.
       - refine (Un_cv_ext _ _ _ _ (weight_vanish x hμ a i hn)). intros k. ring_paths. }

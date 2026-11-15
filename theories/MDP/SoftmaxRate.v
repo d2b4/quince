@@ -11,8 +11,10 @@
     bound [c] that their lemma 9 supplies. The proof assumes only the
     squared Łojasiewicz inequality at each step
     ([softmax_pseudo_rate_loj]), so SoftmaxOptimalWeight may apply it
-    with a rule that changes from step to step. Examples: two iterates
-    are two updates; the coefficient is 0 for [m = 0].
+    with a rule that changes from step to step. The iterates are defined
+    at any step [η] ([softmax_iter_at]), for SoftmaxLimits and the files
+    after it. Examples: two iterates are two updates, and one iterate
+    at any step is one update; the coefficient is 0 for [m = 0].
 
     Original, following Mei, Xiao, Szepesvári and Schuurmans, "On the
     global convergence rates of softmax policy gradient methods", arXiv
@@ -22,8 +24,9 @@
     is [(1 - γ)³ / 4]; their [ρ] is [μ] here; nothing copied.
 
     Contents:
-    1. The pseudo-rate
-    2. Examples
+    1. The iterates
+    2. The pseudo-rate
+    3. Examples
 
     Layer: MDP.
 
@@ -39,7 +42,29 @@ From Quince.MDP Require Import Pmf Mdp BellmanOptimal SoftmaxPolicy
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
-(** * 1. The pseudo-rate *)
+(** * 1. The iterates *)
+
+Section Iterates.
+
+  Context `{Funext} `{ExcludedMiddle} {X : Type} `{Finite X} {A : X -> Type}
+    (t : forall s, A s -> Pmf X) (reward : forall s, A s -> X -> R)
+    (acts : forall s, list (A s)) (ne : forall s, acts s <> nil)
+    (γ : R) (hγ0 : 0 ≤ γ) (hγ1 : γ < 1) (μ : X -> R).
+
+  (** The iterates [θ_{k+1} = θ_k + η g(θ_k)] from [θ1], at any step [η]. *)
+  Fixpoint softmax_iter_at (η : R) (θ1 : forall s, A s -> R) (k : nat) : forall s, A s -> R
+    := match k with
+       | O => θ1
+       | S k => softmax_update t reward acts ne γ hγ0 hγ1 μ η (softmax_iter_at η θ1 k)
+       end.
+
+End Iterates.
+
+(** The iterates at SoftmaxStep's step [(1 - γ)³ / 4]. *)
+Notation softmax_iter t reward acts ne γ hγ0 hγ1 μ :=
+  (softmax_iter_at t reward acts ne γ hγ0 hγ1 μ (step_size γ)).
+
+(** * 2. The pseudo-rate *)
 
 Section PseudoRate.
 
@@ -55,16 +80,10 @@ Section PseudoRate.
 
   Local Notation ι := (/ (1 - γ)).
   Local Notation η := (step_size γ).
+  Local Notation softmax_iter θ1 k := (softmax_iter_at t reward acts ne γ hγ0 hγ1 μ η θ1 k).
   Local Notation gap := (softmax_gap t reward acts ne γ hγ0 hγ1 μ σ).
   Local Notation G θ := (grad_sq t reward acts ne γ hγ0 hγ1 μ θ).
   Local Notation n := (fsum (fun _ : X => 1)).
-
-  (** The iterates [θ_{k+1} = θ_k + η g(θ_k)] from [θ1]. *)
-  Fixpoint softmax_iter (θ1 : forall s, A s -> R) (k : nat) : forall s, A s -> R
-    := match k with
-       | O => θ1
-       | S k => softmax_update t reward acts ne γ hγ0 hγ1 μ η (softmax_iter θ1 k)
-       end.
 
   Lemma gap_step (θ : forall s, A s -> R)
     : gap (softmax_update t reward acts ne γ hγ0 hγ1 μ η θ) ≤ gap θ - η / 2 * G θ.
@@ -199,7 +218,7 @@ Section PseudoRate.
 
 End PseudoRate.
 
-(** * 2. Examples *)
+(** * 3. Examples *)
 
 Section Examples.
 
@@ -214,6 +233,12 @@ Section Examples.
     : softmax_iter t reward acts ne γ hγ0 hγ1 μ θ1 2
       = softmax_update t reward acts ne γ hγ0 hγ1 μ (step_size γ)
           (softmax_update t reward acts ne γ hγ0 hγ1 μ (step_size γ) θ1).
+  Proof. reflexivity. Qed.
+
+  (** At any step, one iterate is one update. *)
+  Example softmax_iter_at_one (η : R)
+    : softmax_iter_at t reward acts ne γ hγ0 hγ1 μ η θ1 1
+      = softmax_update t reward acts ne γ hγ0 hγ1 μ η θ1.
   Proof. reflexivity. Qed.
 
   (** With no start weight bound the coefficient is 0. *)

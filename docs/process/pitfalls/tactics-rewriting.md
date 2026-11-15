@@ -100,3 +100,12 @@ is written and when to add one.
 - `nat_cring` failing on an identity of naturals written with the
   hierarchy's `+` on `nat`: it reads `+`, `*`, `S` and numerals only as
   `nat_add`, `nat_mul` (`%nat`) (2026-10-22).
+- `apply (Rmult_le_compat_l _ _ _ h)` never ending (a build killed by its
+  timeout, with no error) on a goal `d * u ≤ d * v` that prints exactly as
+  the lemma's conclusion, after a section's step constant became a section
+  variable (`MDP/SoftmaxTrail.score_fall_lower`, where `η := step_size γ`
+  became `(η : R)`); `exact` of a proof with the same printed type hung too,
+  while `change` to it was instant. Give the factor:
+  `refine (Rmult_le_compat_l (d k x) _ _ h _)`. Find the step with
+  truncated copies, then `try (timeout 5 tac; idtac "ok")` lines after a
+  `Show.` (2026-11-14).

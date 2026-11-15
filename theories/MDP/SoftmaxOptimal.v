@@ -1,7 +1,7 @@
 (** Exact softmax policy gradient on an MDP converges to the optimal
     value (Agarwal et al.'s theorem 5.1). Take rewards in [[0, 1]],
     start weights [μ > 0] at every state summing to 1, any start
-    [θ₁] and SoftmaxRate's step size. The values [V_k] rise to the
+    [θ₁] and any step [0 < η ≤ (1 - γ)³ / 4]. The values [V_k] rise to the
     limit [V_∞] (SoftmaxLimits), and [Q_∞(x, a)] is the action value of
     [V_∞], the limit passing through the expectation. By SoftmaxNoGain
     no listed action has a positive limit advantage, so no listed action
@@ -15,8 +15,10 @@
     Original, following Agarwal, Kakade, Lee and Mahajan, "On the theory
     of policy gradient methods: optimality, approximation, and
     distribution shift", arXiv 1908.00261v5, theorem 5.1 (page 18,
-    proved on pages 67 and 68), at the one step [(1 - γ)³ / 4] where
-    theirs allows every [η ≤ (1 - γ)³ / 8]; nothing copied.
+    proved on pages 67 and 68), at every step [0 < η ≤ (1 - γ)³ / 4],
+    which contains theirs, every [η ≤ (1 - γ)³ / 8]
+    ([softmax_pg_optimal_step]); they leave [η > 0] unstated; nothing
+    copied.
 
     Contents:
     1. Rules below a function no listed action improves on
@@ -30,11 +32,11 @@
 From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import List Notations.
 From Quince.Combinatorics Require Import FiniteTypes FiniteSum.
-From Quince.Reals Require Import Axioms Derived Ring.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences LimitAlgebra LimitOrder.
 From Quince.MDP Require Import Pmf PmfSeries Mdp BellmanPolicy BellmanOptimal BellmanResidual
-  StochasticPolicy SoftmaxPolicy SoftmaxRate SoftmaxLimits SoftmaxGap SoftmaxNoGain.
+  StochasticPolicy SoftmaxPolicy SoftmaxStep SoftmaxRate SoftmaxLimits SoftmaxGap SoftmaxNoGain.
 Local Open Scope hierarchy_scope.
 
 (** * 1. Rules below a function no listed action improves on *)
@@ -69,20 +71,22 @@ Section Optimal.
     (hr0 : forall s a y, 0 ≤ reward s a y) (hr1 : forall s a y, reward s a y ≤ 1)
     (acts : forall s, list (A s)) (ne : forall s, acts s <> nil)
     (γ : R) (hγ0 : 0 ≤ γ) (hγ1 : γ < 1) (μ : X -> R) (hμ0 : forall s, 0 ≤ μ s)
-    (hμ1 : fsum μ = 1) (hμ : forall s, 0 < μ s) (θ1 : forall s, A s -> R).
+    (hμ1 : fsum μ = 1) (hμ : forall s, 0 < μ s) (η : R) (hη0 : 0 < η)
+    (hη1 : η ≤ step_size γ) (θ1 : forall s, A s -> R).
 
-  Local Notation th k := (softmax_iter t reward acts ne γ hγ0 hγ1 μ θ1 k).
+  Local Notation th k := (softmax_iter_at t reward acts ne γ hγ0 hγ1 μ η θ1 k).
   Local Notation V k := (pol_value t reward acts (softmax acts ne (th k)) γ hγ0 hγ1).
-  Local Notation Vl := (value_lim t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 θ1).
-  Local Notation Ql := (q_lim t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 θ1).
+  Local Notation Vl := (value_lim t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 η hη0 hη1 θ1).
+  Local Notation Ql := (q_lim t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 η hη0 hη1 θ1).
 
   Lemma q_lim_act (x : X) (a : A x) : Ql x a = act_value t reward γ Vl x a.
   Proof.
-    refine (UL_sequence _ _ _ (q_lim_spec t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 θ1 x a) _).
+    refine (UL_sequence _ _ _ (q_lim_spec t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 η hη0 hη1
+        θ1 x a) _).
     exact (CV_plus _ _ _ _ (Un_cv_const _)
              (CV_mult _ _ _ _ (Un_cv_const γ)
                 (pmf_expect_limit (t x a) (fun k => V k) Vl
-                   (value_lim_spec t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 θ1)))).
+                   (value_lim_spec t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 η hη0 hη1 θ1)))).
   Qed.
 
   (** No listed action improves on the limit value. *)
@@ -90,7 +94,8 @@ Section Optimal.
     : act_value t reward γ Vl x a ≤ Vl x.
   Proof.
     rewrite <- q_lim_act.
-    pose proof (adv_lim_nonpos t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 θ1 x (hμ x) a i) as h.
+    pose proof (adv_lim_nonpos t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 η hη0 hη1 θ1 x
+                  (hμ x) a i) as h.
     unfold adv_lim in h. linarith.
   Qed.
 
@@ -111,7 +116,8 @@ Section Optimal.
     : Vl x = ltv t reward σ γ hγ0 hγ1 x.
   Proof.
     apply Rle_antisym; [| exact (lim_ge_rule σ hσ x)].
-    exact (Un_cv_le_const _ _ _ (value_lim_spec t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 θ1 x)
+    exact (Un_cv_le_const _ _ _ (value_lim_spec t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 η
+        hη0 hη1 θ1 x)
              (fun k => softmax_le_optimal t reward acts ne γ hγ0 hγ1 σ hopt (th k) x)).
   Qed.
 
@@ -123,10 +129,56 @@ Section Optimal.
     : Un_cv (fun k => V k x) (ltv t reward σ γ hγ0 hγ1 x).
   Proof.
     rewrite <- (value_lim_rule σ hσ hopt x).
-    exact (value_lim_spec t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 θ1 x).
+    exact (value_lim_spec t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 η hη0 hη1 θ1 x).
   Qed.
 
 End Optimal.
+
+(** Agarwal et al.'s bound [(1 - γ)³ / 8] on the step is within SoftmaxStep's. *)
+Lemma step_eighth_le (γ : R) (hγ0 : 0 ≤ γ) (hγ1 : γ < 1) (η : R)
+  (hη : η ≤ (1 - γ) * (1 - γ) * (1 - γ) / 8)
+  : η ≤ step_size γ.
+Proof.
+  refine (Rle_trans _ _ _ hη _). unfold step_size.
+  assert (hg : 0 < 1 - γ) by linarith.
+  pose proof (Rlt_le_incl _ _ (Rmult_lt_0_compat _ _ (Rmult_lt_0_compat _ _ hg hg) hg)) as h3.
+  set (c := (1 - γ) * (1 - γ) * (1 - γ)) in *. clearbody c.
+  assert (e : c / 4 - c / 8 = c / 8).
+  { field_paths. pose proof Rlt_0_2 as h2. pose proof (Rmult_lt_0_compat _ _ h2 h2) as h4.
+    split; [exact (Rlt_Req_neq' _ (Rmult_lt_0_compat _ _ h2 h4)) | exact (Rlt_Req_neq' _ h4)]. }
+  assert (h8 : 0 < (8 : R)) by linarith.
+  pose proof (Rmult_le_pos _ _ h3 (Rlt_le_incl _ _ (Rinv_pos _ h8))).
+  linarith.
+Qed.
+
+Section Eighth.
+
+  Context `{Funext} `{ExcludedMiddle} {X : Type} `{Finite X} {A : X -> Type}
+    (t : forall s, A s -> Pmf X) (reward : forall s, A s -> X -> R)
+    (hr0 : forall s a y, 0 ≤ reward s a y) (hr1 : forall s a y, reward s a y ≤ 1)
+    (acts : forall s, list (A s)) (ne : forall s, acts s <> nil)
+    (γ : R) (hγ0 : 0 ≤ γ) (hγ1 : γ < 1) (μ : X -> R) (hμ0 : forall s, 0 ≤ μ s)
+    (hμ1 : fsum μ = 1) (hμ : forall s, 0 < μ s) (η : R) (hη0 : 0 < η)
+    (hη8 : η ≤ (1 - γ) * (1 - γ) * (1 - γ) / 8) (θ1 : forall s, A s -> R).
+
+  (** Theorem 5.1 at every step [0 < η ≤ (1 - γ)³ / 8], as Agarwal et
+      al. state it: [V_k(x) → V^σ(x)] for a rule [σ] on the listed
+      actions that no listed action improves on. *)
+  Theorem softmax_pg_optimal_step (σ : DecRule (A := A))
+    (hσ : forall s, InList (σ s) (acts s))
+    (hopt : forall x a, InList a (acts x)
+                        -> act_value t reward γ (ltv t reward σ γ hγ0 hγ1) x a
+                           ≤ ltv t reward σ γ hγ0 hγ1 x) (x : X)
+    : Un_cv (fun k => pol_value t reward acts
+                        (softmax acts ne (softmax_iter_at t reward acts ne γ hγ0 hγ1 μ η θ1 k))
+                        γ hγ0 hγ1 x)
+        (ltv t reward σ γ hγ0 hγ1 x).
+  Proof.
+    exact (softmax_pg_optimal t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 hμ η hη0
+             (step_eighth_le γ hγ0 hγ1 η hη8) θ1 σ hσ hopt x).
+  Qed.
+
+End Eighth.
 
 (** * 3. Examples *)
 
@@ -137,14 +189,16 @@ Section Examples.
     (hr0 : forall s a y, 0 ≤ reward s a y) (hr1 : forall s a y, reward s a y ≤ 1)
     (acts : forall s, list (A s)) (ne : forall s, acts s <> nil)
     (γ : R) (hγ0 : 0 ≤ γ) (hγ1 : γ < 1) (μ : X -> R) (hμ0 : forall s, 0 ≤ μ s)
-    (hμ1 : fsum μ = 1) (hμ : forall s, 0 < μ s) (θ1 : forall s, A s -> R).
+    (hμ1 : fsum μ = 1) (hμ : forall s, 0 < μ s) (η : R) (hη0 : 0 < η)
+    (hη1 : η ≤ step_size γ) (θ1 : forall s, A s -> R).
 
   (** The start policy's value is at most the limit value. *)
   Example start_le_lim (x : X)
     : pol_value t reward acts (softmax acts ne θ1) γ hγ0 hγ1 x
-      ≤ value_lim t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 θ1 x.
+      ≤ value_lim t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 η hη0 hη1 θ1 x.
   Proof.
-    exact (lim_ge_policy t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 hμ θ1 (softmax acts ne θ1) x).
+    exact (lim_ge_policy t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 hμ η hη0 hη1 θ1
+             (softmax acts ne θ1) x).
   Qed.
 
 End Examples.

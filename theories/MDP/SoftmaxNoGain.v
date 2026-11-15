@@ -48,19 +48,19 @@ Section NoGain.
     (hr0 : forall s a y, 0 ≤ reward s a y) (hr1 : forall s a y, reward s a y ≤ 1)
     (acts : forall s, list (A s)) (ne : forall s, acts s <> nil)
     (γ : R) (hγ0 : 0 ≤ γ) (hγ1 : γ < 1) (μ : X -> R) (hμ0 : forall s, 0 ≤ μ s)
-    (hμ1 : fsum μ = 1) (θ1 : forall s, A s -> R) (x : X) (hμ : 0 < μ x)
+    (hμ1 : fsum μ = 1) (η : R) (hη0 : 0 < η) (hη1 : η ≤ step_size γ)
+    (θ1 : forall s, A s -> R) (x : X) (hμ : 0 < μ x)
     (ap : A x) (ip : InList ap (acts x))
-    (hp : 0 < adv_lim t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 θ1 x ap)
-    (T : nat) (hT : IsLeadTime t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 θ1 x ap T).
+    (hp : 0 < adv_lim t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 η hη0 hη1 θ1 x ap)
+    (T : nat) (hT : IsLeadTime t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 η hη0 hη1 θ1 x ap T).
 
-  Local Notation η := (step_size γ).
-  Local Notation th k := (softmax_iter t reward acts ne γ hγ0 hγ1 μ θ1 k).
+  Local Notation th k := (softmax_iter_at t reward acts ne γ hγ0 hγ1 μ η θ1 k).
   Local Notation V k := (pol_value t reward acts (softmax acts ne (th k)) γ hγ0 hγ1).
   Local Notation Q k := (pol_q t reward acts (softmax acts ne (th k)) γ hγ0 hγ1).
   Local Notation p k := (softmax_weight acts (th k)).
   Local Notation g k := (SoftmaxGradient.softmax_grad t reward acts ne γ hγ0 hγ1 μ (th k)).
   Local Notation d k := (softmax_visits t acts ne γ hγ0 hγ1 μ (th k)).
-  Local Notation w := (lead_ind t reward acts ne γ hγ0 hγ1 μ θ1 x ap T).
+  Local Notation w := (lead_ind t reward acts ne γ hγ0 hγ1 μ η θ1 x ap T).
 
   (** * 1. The marked actions' summed score does not rise *)
 
@@ -69,7 +69,8 @@ Section NoGain.
                          -> list_sum (list_map (fun b => w b * th (S k) x b) (acts x))
                             ≤ list_sum (list_map (fun b => w b * th k x b) (acts x))}.
   Proof.
-    refine (Trunc_functor (-1) _ (rest_sum_nonneg t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 θ1
+    refine (Trunc_functor (-1) _ (rest_sum_nonneg t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 η
+        hη0 hη1 θ1
                                     x hμ ap ip hp T hT)).
     intros [K hK]. exists K. intros k hk.
     set (Sr := list_sum (list_map (fun b => (1 - w b) * (p k x b * (Q k x b - V k x))) (acts x))).
@@ -77,9 +78,9 @@ Section NoGain.
                  = list_sum (list_map (fun b => w b * th k x b) (acts x))
                    + η * list_sum (list_map (fun b => w b * g k x b) (acts x))).
     { rewrite <- list_sum_map_mult_l, <- list_sum_map_plus. apply list_sum_map_ext. intros b _.
-      rewrite (iter_succ t reward acts ne γ hγ0 hγ1 μ θ1 k x b). ring_paths. }
+      rewrite (iter_succ t reward acts ne γ hγ0 hγ1 μ η θ1 k x b). ring_paths. }
     assert (e2 : list_sum (list_map (fun b => w b * g k x b) (acts x)) = 0 - d k x * Sr).
-    { rewrite <- (grad_sum_zero t reward acts ne γ hγ0 hγ1 μ θ1 k x).
+    { rewrite <- (grad_sum_zero t reward acts ne γ hγ0 hγ1 μ η θ1 k x).
       unfold Sr. rewrite <- list_sum_map_mult_l, <- list_sum_map_minus.
       apply list_sum_map_ext. intros b _. unfold SoftmaxGradient.softmax_grad. ring_paths. }
     rewrite e1, e2.
@@ -87,7 +88,7 @@ Section NoGain.
                   (hK k hk)) as h1.
     change (0 ≤ d k x * Sr) in h1.
     assert (h2 : 0 - d k x * Sr ≤ 0) by linarith.
-    pose proof (mult_nonneg_nonpos _ _ (Rlt_le_incl _ _ (step_size_pos γ hγ0 hγ1)) h2).
+    pose proof (mult_nonneg_nonpos _ _ (Rlt_le_incl _ _ hη0) h2).
     linarith.
   Qed.
 
@@ -97,7 +98,8 @@ Section NoGain.
   Proof.
     pose proof lead_sum_falls as hf. strip_truncations. destruct hf as [K1 hf].
     set (u := fun k => list_sum (list_map (fun b => w b * th k x b) (acts x))).
-    pose proof (lead_scores_unbounded t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 θ1 x hμ ap ip
+    pose proof (lead_scores_unbounded t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 η hη0 hη1 θ1
+        x hμ ap ip
                   hp T hT (u K1)) as hK.
     strip_truncations. destruct hK as [K2 hK].
     pose proof (hK (nat_max K1 K2) (leq_nat_max_r K1 K2)) as b.
@@ -113,17 +115,19 @@ Section Nonpositive.
     (hr0 : forall s a y, 0 ≤ reward s a y) (hr1 : forall s a y, reward s a y ≤ 1)
     (acts : forall s, list (A s)) (ne : forall s, acts s <> nil)
     (γ : R) (hγ0 : 0 ≤ γ) (hγ1 : γ < 1) (μ : X -> R) (hμ0 : forall s, 0 ≤ μ s)
-    (hμ1 : fsum μ = 1) (θ1 : forall s, A s -> R).
+    (hμ1 : fsum μ = 1) (η : R) (hη0 : 0 < η) (hη1 : η ≤ step_size γ)
+    (θ1 : forall s, A s -> R).
 
-  Local Notation Al := (adv_lim t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 θ1).
+  Local Notation Al := (adv_lim t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 η hη0 hη1 θ1).
 
   Theorem adv_lim_nonpos (x : X) (hμ : 0 < μ x) (a : A x) (i : InList a (acts x))
     : Al x a ≤ 0.
   Proof.
     destruct (Rle_lt_dec (Al x a) 0) as [h | hp]; [exact h |].
-    pose proof (lead_time t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 θ1 x a hp) as hT.
+    pose proof (lead_time t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 η hη0 hη1 θ1 x a hp) as hT.
     refine (Empty_rec _). strip_truncations. destruct hT as [T hT].
-    exact (no_gain t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 θ1 x hμ a i hp T hT).
+    exact (no_gain t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 η hη0 hη1 θ1 x hμ a i hp T
+             hT).
   Qed.
 
   (** * 3. Examples *)

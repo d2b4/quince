@@ -186,6 +186,15 @@ Proof.
     rewrite <- e in h3. linarith.
 Qed.
 
+(** So is every step [0 < η ≤ (1 - γ)³ / 4]. *)
+Lemma step_admissible (γ : R) (hγ0 : 0 ≤ γ) (hγ1 : γ < 1) (η : R) (hη0 : 0 < η)
+  (hη1 : η ≤ step_size γ)
+  : 0 ≤ η /\ η ≤ 2 * ((1 - γ) * (1 - γ)).
+Proof.
+  pose proof (snd (step_size_admissible γ hγ0 hγ1)) as h.
+  split; [exact (Rlt_le_incl _ _ hη0) | exact (Rle_trans _ _ _ hη1 h)].
+Qed.
+
 (** * 3. Examples *)
 
 (** At [γ = 0] the step [1/4] is within the bound [2]. *)

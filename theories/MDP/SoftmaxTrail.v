@@ -42,17 +42,17 @@ Section Trail.
     (hr0 : forall s a y, 0 ≤ reward s a y) (hr1 : forall s a y, reward s a y ≤ 1)
     (acts : forall s, list (A s)) (ne : forall s, acts s <> nil)
     (γ : R) (hγ0 : 0 ≤ γ) (hγ1 : γ < 1) (μ : X -> R) (hμ0 : forall s, 0 ≤ μ s)
-    (hμ1 : fsum μ = 1) (θ1 : forall s, A s -> R) (x : X) (hμ : 0 < μ x).
+    (hμ1 : fsum μ = 1) (η : R) (hη0 : 0 < η) (hη1 : η ≤ step_size γ)
+    (θ1 : forall s, A s -> R) (x : X) (hμ : 0 < μ x).
 
   Local Notation ι := (/ (1 - γ)).
-  Local Notation η := (step_size γ).
-  Local Notation th k := (softmax_iter t reward acts ne γ hγ0 hγ1 μ θ1 k).
+  Local Notation th k := (softmax_iter_at t reward acts ne γ hγ0 hγ1 μ η θ1 k).
   Local Notation V k := (pol_value t reward acts (softmax acts ne (th k)) γ hγ0 hγ1).
   Local Notation Q k := (pol_q t reward acts (softmax acts ne (th k)) γ hγ0 hγ1).
   Local Notation p k := (softmax_weight acts (th k)).
   Local Notation g k := (softmax_grad t reward acts ne γ hγ0 hγ1 μ (th k)).
   Local Notation d k := (softmax_visits t acts ne γ hγ0 hγ1 μ (th k)).
-  Local Notation Al := (adv_lim t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 θ1).
+  Local Notation Al := (adv_lim t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 η hη0 hη1 θ1).
 
   (** The most a score at or below [a]'s falls in one step, per unit of
       [a]'s weight. *)
@@ -66,7 +66,7 @@ Section Trail.
   Lemma fall_coef_nonneg : 0 ≤ fall_coef.
   Proof.
     pose proof iota_pos as hi. unfold fall_coef.
-    exact (Rlt_le_incl _ _ (Rmult_lt_0_compat _ _ (step_size_pos γ hγ0 hγ1)
+    exact (Rlt_le_incl _ _ (Rmult_lt_0_compat _ _ hη0
                               (Rmult_lt_0_compat _ _ hi hi))).
   Qed.
 
@@ -79,7 +79,7 @@ Section Trail.
     destruct (pol_value_bounds t reward hr0 hr1 acts γ hγ0 hγ1 (softmax acts ne (th k)) x)
       as [_ hv1].
     pose proof (softmax_nonneg acts ne (th k) x b) as hp.
-    pose proof (Rlt_le_incl _ _ (step_size_pos γ hγ0 hγ1)) as he.
+    pose proof (Rlt_le_incl _ _ hη0) as he.
     assert (hn : - (Q k x b - V k x) ≤ ι) by linarith.
     pose proof (Rle_trans _ _ _ (Rmult_le_compat_l _ _ _ hd0 (Rmult_le_compat_l _ _ _ hp hn))
                   (Rmult_le_compat_r _ _ _ (Rmult_le_pos _ _ hp (Rlt_le_incl _ _ iota_pos)) hd1))
@@ -126,11 +126,11 @@ Section Trail.
     rewrite score_fall_eq.
     pose proof (fst (visits_bounds t acts ne γ hγ0 hγ1 μ hμ0 hμ1 (th k) x)) as hd0.
     pose proof (softmax_nonneg acts ne (th k) x a) as hp.
-    pose proof (Rlt_le_incl _ _ (step_size_pos γ hγ0 hγ1)) as he.
+    pose proof (Rlt_le_incl _ _ hη0) as he.
     apply (Rmult_le_compat_l _ _ _ he).
     refine (Rle_trans _ _ _ (Rmult_le_compat_r _ _ _ (Rmult_le_pos _ _ hp (Rlt_le_incl _ _ hc))
                                (visits_ge_start t acts ne γ hγ0 hγ1 μ (th k) hμ0 x)) _).
-    apply (Rmult_le_compat_l _ _ _ hd0), (Rmult_le_compat_l _ _ _ hp).
+    refine (Rmult_le_compat_l (d k x) _ _ hd0 (Rmult_le_compat_l (p k x a) _ _ hp _)).
     pose proof (hA k hk). clear hμ. linarith.
   Qed.
 
@@ -147,9 +147,10 @@ Section Trail.
   Lemma score_falls (k : nat) (hk : (T <= k)%nat) : th (S k) x a ≤ th k x a.
   Proof.
     apply le_of_sub_nonneg. refine (Rle_trans _ _ _ _ (score_fall_lower k hk)).
-    pose proof (Rlt_le_incl _ _ (step_size_pos γ hγ0 hγ1)) as he.
+    pose proof (Rlt_le_incl _ _ hη0) as he.
     pose proof (softmax_nonneg acts ne (th k) x a) as hp.
-    exact (Rmult_le_pos _ _ he (Rmult_le_pos _ _ (hμ0 x) (Rmult_le_pos _ _ hp (Rlt_le_incl _ _ hc)))).
+    exact (Rmult_le_pos _ _ he (Rmult_le_pos _ _ (hμ0 x) (Rmult_le_pos _ _ hp (Rlt_le_incl _ _
+        hc)))).
   Qed.
 
   (** * 2. Every score bounded while [a]'s stays above [L] *)
@@ -174,7 +175,7 @@ Section Trail.
         rewrite e. linarith.
       + (** Above [L], [b] falls by at most [fall_coef] in one step. *)
         pose proof (Rmult_le_compat_l _ _ _ fall_coef_nonneg
-                      (weight_le_one t reward acts ne γ hγ0 hγ1 μ θ1 x k b i)) as h2.
+                      (weight_le_one t reward acts ne γ hγ0 hγ1 μ η θ1 x k b i)) as h2.
         assert (e : fall_coef * 1 = fall_coef) by ring_paths. rewrite e in h2.
         pose proof (shrinking_from (fun k => th k x a) T score_falls (S k) (leq_succ_r hk)) as h5.
         pose proof (Rmult_le_pos _ _ pay_coef_nonneg (sub_nonneg_of_le _ _ h5)) as h6.
@@ -196,7 +197,7 @@ End Trail.
 
 (** * 3. Examples *)
 
-Example fall_coef_unfold (γ : R) : fall_coef γ = step_size γ * (/ (1 - γ) * / (1 - γ)).
+Example fall_coef_unfold (γ η : R) : fall_coef γ η = η * (/ (1 - γ) * / (1 - γ)).
 Proof. reflexivity. Qed.
 
 Example pay_coef_unfold (γ : R) (μ : Unit -> R) (c : R)

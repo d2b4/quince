@@ -40,7 +40,7 @@ From Quince.Reals Require Import Axioms Derived Ring Order Inequalities MinMax
   Dist.
 From Quince.Analysis Require Import Sequences.
 From Quince.MDP Require Import Pmf Mdp BellmanOptimal SoftmaxPolicy
-  SoftmaxRate SoftmaxGap SoftmaxLimits SoftmaxVanish SoftmaxScores
+  SoftmaxStep SoftmaxRate SoftmaxGap SoftmaxLimits SoftmaxVanish SoftmaxScores
   SoftmaxOptimal SoftmaxRuleWeight SoftmaxOptimalSet BanditLists.
 Local Open Scope hierarchy_scope.
 
@@ -59,12 +59,15 @@ Section OptimalWeight.
 
   Local Notation Vσ := (ltv t reward σ γ hγ0 hγ1).
   Local Notation gap := (softmax_gap t reward acts ne γ hγ0 hγ1 μ σ).
+  Local Notation η := (step_size γ).
+  Local Notation hη0 := (step_size_pos γ hγ0 hγ1).
+  Local Notation hη1 := (Rle_refl (step_size γ)).
   Local Notation th k := (softmax_iter t reward acts ne γ hγ0 hγ1 μ θ1 k).
   Local Notation p k := (softmax_weight acts (th k)).
-  Local Notation Al := (adv_lim t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 θ1).
+  Local Notation Al := (adv_lim t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 η hη0 hη1 θ1).
   Local Notation oind := (opt_act_ind t reward γ hγ0 hγ1 σ).
   Local Notation optw := (opt_weight t reward acts γ hγ0 hγ1 σ).
-  Local Notation ind := (adv_zero_ind t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 θ1).
+  Local Notation ind := (adv_zero_ind t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 η hη0 hη1 θ1).
 
   (** * 1. A lower bound at all times and states (lemma 9) *)
 
@@ -73,10 +76,11 @@ Section OptimalWeight.
   Lemma adv_zero_optimal (x : X) (a : A x) (i : InList a (acts x)) (h : Al x a = 0)
     : act_value t reward γ Vσ x a = Vσ x.
   Proof.
-    assert (e : value_lim t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 θ1 = Vσ).
+    assert (e : value_lim t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 η hη0 hη1 θ1 = Vσ).
     { apply path_forall. intros y.
-      exact (value_lim_rule t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 hμ θ1 σ hσ hopt y). }
-    rewrite <- e, <- (q_lim_act t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 θ1 x a).
+      exact (value_lim_rule t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 hμ η hη0 hη1 θ1 σ hσ
+          hopt y). }
+    rewrite <- e, <- (q_lim_act t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 η hη0 hη1 θ1 x a).
     unfold adv_lim in h. exact (group_eq_of_op_inv (op := plus) _ _ h).
   Qed.
 
@@ -84,13 +88,14 @@ Section OptimalWeight.
     : merely {K : nat & forall k, (K <= k)%nat -> / 2 ≤ optw (th k) x}.
   Proof.
     pose proof (Rhalf_pos _ Rlt_0_1) as h2.
-    refine (Trunc_functor (-1) _ (zero_share_lim t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 θ1
+    refine (Trunc_functor (-1) _ (zero_share_lim t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 η
+        hη0 hη1 θ1
                                     x (hμ x) _ h2)).
     intros [K hK]. exists K. intros k hk.
     pose proof (fst (Rdist_lt_bounds _ _ _ (hK k hk))) as b.
     assert (hl : forall a, InList a (acts x) -> ind x a * p k x a ≤ oind x a * p k x a).
     { intros a i. pose proof (softmax_nonneg acts ne (th k) x a) as w0.
-      destruct (adv_zero_cases t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 θ1 x a)
+      destruct (adv_zero_cases t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 η hη0 hη1 θ1 x a)
         as [[e z] | [e _]]; rewrite e.
       - destruct (opt_act_ind_cases t reward acts γ hγ0 hγ1 σ hopt x a i) as [[e' _] | [_ q]].
         + rewrite e'. exact (Rle_refl _).
@@ -107,7 +112,7 @@ Section OptimalWeight.
   Proof.
     refine (Trunc_functor (-1) _ (opt_weight_eventually x)). intros [K hK].
     destruct (nat_pos_lower (fun k => p k x (σ x))
-                (fun k => weight_pos t reward acts ne γ hγ0 hγ1 μ θ1 k x (σ x)) K) as [e [he hk]].
+                (fun k => weight_pos t reward acts ne γ hγ0 hγ1 μ η θ1 k x (σ x)) K) as [e [he hk]].
     exists (Rmin e (/ 2)). split.
     - exact (Rmin_pos _ _ he (Rinv_pos _ Rlt_0_2)).
     - intros k. destruct (leq_dichotomy k K) as [l | l].
@@ -151,7 +156,7 @@ Section OptimalWeight.
   (** The summed weight along the iterates is positive. *)
   Example opt_weight_iter_pos (k : nat) (x : X) : 0 < optw (th k) x.
   Proof.
-    exact (Rlt_le_trans _ _ _ (weight_pos t reward acts ne γ hγ0 hγ1 μ θ1 k x (σ x))
+    exact (Rlt_le_trans _ _ _ (weight_pos t reward acts ne γ hγ0 hγ1 μ η θ1 k x (σ x))
              (rule_le_opt_weight t reward acts ne γ hγ0 hγ1 σ hσ hopt (th k) x)).
   Qed.
 

@@ -37,7 +37,7 @@ From Quince.Combinatorics Require Import FiniteTypes ListSum ListSumMap
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences LimitAlgebra LimitFiniteSum.
-From Quince.MDP Require Import Pmf SoftmaxPolicy SoftmaxRate SoftmaxLimits
+From Quince.MDP Require Import Pmf SoftmaxPolicy SoftmaxStep SoftmaxRate SoftmaxLimits
   SoftmaxVanish SoftmaxScores SoftmaxUnbounded SoftmaxOrder.
 Local Open Scope hierarchy_scope.
 
@@ -48,14 +48,15 @@ Section Lead.
     (hr0 : forall s a y, 0 ≤ reward s a y) (hr1 : forall s a y, reward s a y ≤ 1)
     (acts : forall s, list (A s)) (ne : forall s, acts s <> nil)
     (γ : R) (hγ0 : 0 ≤ γ) (hγ1 : γ < 1) (μ : X -> R) (hμ0 : forall s, 0 ≤ μ s)
-    (hμ1 : fsum μ = 1) (θ1 : forall s, A s -> R) (x : X) (hμ : 0 < μ x)
+    (hμ1 : fsum μ = 1) (η : R) (hη0 : 0 < η) (hη1 : η ≤ step_size γ)
+    (θ1 : forall s, A s -> R) (x : X) (hμ : 0 < μ x)
     (ap : A x) (ip : InList ap (acts x))
-    (hp : 0 < adv_lim t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 θ1 x ap)
-    (T : nat) (hT : IsLeadTime t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 θ1 x ap T).
+    (hp : 0 < adv_lim t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 η hη0 hη1 θ1 x ap)
+    (T : nat) (hT : IsLeadTime t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 η hη0 hη1 θ1 x ap T).
 
-  Local Notation th k := (softmax_iter t reward acts ne γ hγ0 hγ1 μ θ1 k).
+  Local Notation th k := (softmax_iter_at t reward acts ne γ hγ0 hγ1 μ η θ1 k).
   Local Notation p k := (softmax_weight acts (th k)).
-  Local Notation Al := (adv_lim t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 θ1).
+  Local Notation Al := (adv_lim t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 η hη0 hη1 θ1).
 
   (** * 1. The indicator of the actions ahead of [ap] *)
 
@@ -91,9 +92,10 @@ Section Lead.
     destruct (Rle_lt_dec (Al x a) 0) as [ha | ha].
     - (** Below [ap]'s weight, which tends to 0. *)
       intros eps heps.
-      pose proof (weight_below_lead t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 θ1 x ap T hT a
+      pose proof (weight_below_lead t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 η hη0 hη1 θ1 x
+          ap T hT a
                     ha hn) as hK.
-      pose proof (weight_vanish t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 θ1 x hμ ap ip
+      pose proof (weight_vanish t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 η hη0 hη1 θ1 x hμ ap ip
                     (Rlt_neq _ hp) eps heps) as hN.
       strip_truncations. destruct hK as [K hK], hN as [N hN]. apply tr.
       exists (nat_max K N). intros k hk.
@@ -104,7 +106,8 @@ Section Lead.
       assert (e1 : (1 - 0) * p k x a = p k x a) by ring_paths. rewrite e1.
       rewrite (Rabs_pos_eq _ (softmax_nonneg acts ne (th k) x a)).
       exact (Rle_lt_trans _ _ _ b2 b).
-    - refine (Un_cv_ext _ _ _ _ (weight_vanish t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 θ1
+    - refine (Un_cv_ext _ _ _ _ (weight_vanish t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 η
+        hη0 hη1 θ1
                                    x hμ a i (Rlt_neq _ ha))).
       intros k. ring_paths.
   Qed.
@@ -130,10 +133,12 @@ Section Lead.
     : merely {K : nat & forall k, (K <= k)%nat
                          -> M < list_sum (list_map (fun b => lead_ind b * th k x b) (acts x))}.
   Proof.
-    pose proof (score_up_from t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 θ1 x hμ ap hp) as hL.
+    pose proof (score_up_from t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 η hη0 hη1 θ1 x hμ ap
+        hp) as hL.
     strip_truncations. destruct hL as [T1 hL]. set (L := th T1 x ap) in hL.
     set (S := list_sum (list_map lead_ind (acts x))).
-    pose proof (share_scores_unbounded t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 θ1 x hμ ap ip
+    pose proof (share_scores_unbounded t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 η hη0 hη1 θ1
+        x hμ ap ip
                   hp lead_ind (fun b => fst (lead_ind_bounds b)) (fun b => snd (lead_ind_bounds b))
                   lead_share_lim (M + L - L * S)) as hK.
     strip_truncations. destruct hK as [K hK]. apply tr.
@@ -169,11 +174,12 @@ Section Examples.
     (hr0 : forall s a y, 0 ≤ reward s a y) (hr1 : forall s a y, reward s a y ≤ 1)
     (acts : forall s, list (A s)) (ne : forall s, acts s <> nil)
     (γ : R) (hγ0 : 0 ≤ γ) (hγ1 : γ < 1) (μ : X -> R) (hμ0 : forall s, 0 ≤ μ s)
-    (hμ1 : fsum μ = 1) (θ1 : forall s, A s -> R) (x : X) (ap : A x) (T : nat).
+    (hμ1 : fsum μ = 1) (η : R) (hη0 : 0 < η) (hη1 : η ≤ step_size γ)
+    (θ1 : forall s, A s -> R) (x : X) (ap : A x) (T : nat).
 
   (** [ap] does not stay ahead of itself. *)
   Example lead_ind_self
-    : lead_ind t reward acts ne γ hγ0 hγ1 μ θ1 x ap T ap = 0.
-  Proof. exact (lead_ind_ap t reward acts ne γ hγ0 hγ1 μ θ1 x ap T). Qed.
+    : lead_ind t reward acts ne γ hγ0 hγ1 μ η θ1 x ap T ap = 0.
+  Proof. exact (lead_ind_ap t reward acts ne γ hγ0 hγ1 μ η θ1 x ap T). Qed.
 
 End Examples.

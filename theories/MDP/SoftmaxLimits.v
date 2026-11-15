@@ -1,7 +1,7 @@
 (** The limits of the values along exact softmax policy gradient. Take
     rewards in [[0, 1]], start weights [μ ≥ 0] summing to 1, and the
-    iterates [θ_k] of SoftmaxRate from any [θ_1], with SoftmaxStep's
-    step [(1 - γ)³ / 4]. By SoftmaxImprove the value [V_k(x)] at every
+    iterates [θ_k] of SoftmaxRate from any [θ_1], at any step
+    [0 < η ≤ (1 - γ)³ / 4], SoftmaxStep's. By SoftmaxImprove the value [V_k(x)] at every
     state and every Q-value [Q_k(x, a)] increase with [k], and they are
     at most [1/(1 - γ)], so they converge, to [V_∞(x)] and
     [Q_∞(x, a)], and stay below their limits. So the advantage
@@ -37,7 +37,7 @@ From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Dist.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences LimitAlgebra LimitOrder MonotoneConvergence.
 From Quince.MDP Require Import Pmf StochasticPolicy SoftmaxPolicy
-  SoftmaxDirection SoftmaxRate SoftmaxImprove.
+  SoftmaxDirection SoftmaxStep SoftmaxRate SoftmaxImprove.
 Local Open Scope hierarchy_scope.
 
 Section Limits.
@@ -47,9 +47,10 @@ Section Limits.
     (hr0 : forall s a y, 0 ≤ reward s a y) (hr1 : forall s a y, reward s a y ≤ 1)
     (acts : forall s, list (A s)) (ne : forall s, acts s <> nil)
     (γ : R) (hγ0 : 0 ≤ γ) (hγ1 : γ < 1) (μ : X -> R) (hμ0 : forall s, 0 ≤ μ s)
-    (hμ1 : fsum μ = 1) (θ1 : forall s, A s -> R).
+    (hμ1 : fsum μ = 1) (η : R) (hη0 : 0 < η) (hη1 : η ≤ step_size γ)
+    (θ1 : forall s, A s -> R).
 
-  Local Notation th k := (softmax_iter t reward acts ne γ hγ0 hγ1 μ θ1 k).
+  Local Notation th k := (softmax_iter_at t reward acts ne γ hγ0 hγ1 μ η θ1 k).
   Local Notation V k := (pol_value t reward acts (softmax acts ne (th k)) γ hγ0 hγ1).
   Local Notation Q k := (pol_q t reward acts (softmax acts ne (th k)) γ hγ0 hγ1).
 
@@ -57,13 +58,13 @@ Section Limits.
 
   Lemma iter_value_step (k : nat) (x : X) : V k x ≤ V (S k) x.
   Proof.
-    destruct (step_size_admissible γ hγ0 hγ1) as [h0 h1].
+    destruct (step_admissible γ hγ0 hγ1 η hη0 hη1) as [h0 h1].
     exact (softmax_improve_value t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 _ h0 h1 (th k) x).
   Qed.
 
   Lemma iter_q_step (k : nat) (x : X) (a : A x) : Q k x a ≤ Q (S k) x a.
   Proof.
-    destruct (step_size_admissible γ hγ0 hγ1) as [h0 h1].
+    destruct (step_admissible γ hγ0 hγ1 η hη0 hη1) as [h0 h1].
     exact (softmax_improve_q t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 _ h0 h1 (th k) x a).
   Qed.
 
