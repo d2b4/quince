@@ -3,11 +3,14 @@
 Part of the [pitfalls](../pitfalls.md), whose index says how an entry
 is written and when to add one.
 
-- `ring_paths`, "not a valid ring equation", when two sides agree only up
-  to conversion: a `set` name on one side (`B := eps / (Q + 1) * nV h`),
-  which ring takes as an atom; a hidden type argument (`inr` at `Fin
-  (nat_add l k)` against `Fin (l + k)`); a term kept after `generalize`.
-  `unfold` the name first (`by (unfold B; ring_paths)`), or state the
+- `ring_paths` or `cring_paths`, "not a valid ring equation", or
+  `cring_paths` failing at `vm_compute` with two different atom lists, when
+  the two sides agree only up to conversion: a `set` or `pose` name on one
+  side (`B := eps / (Q + 1) * nV h`), which ring takes as one atom and its
+  body as others; a hidden type argument (`inr` at `Fin (nat_add l k)`
+  against `Fin (l + k)`); a term kept after `generalize`; a beta-redex
+  `(fun n => ...) N` left by `rewrite Csum_S` or `Csum_0`. `unfold` the name
+  first (`by (unfold B; ring_paths)`), `cbn beta` a redex, or state the
   regrouping as a lemma over variables, `assert (q : forall N S : R, N * (L
   * S * (b - a)) = N * (L * (b - a)) * S) by (intros; ring_paths)`, and
   close with `rewrite <- q` or `exact (q _ _)`, which unifies up to
@@ -26,11 +29,6 @@ is written and when to add one.
   = 1)` or `rewrite <- (Rabs_pos_eq 2 _)`: the rewrite also changed other
   numerals and denominators. Use `refine (_ @ lemma)`, or assert the one
   equation you want (2026-11-06).
-- `cring_paths` failing at `vm_compute` with two different atom lists: a
-  term that one side hides as one atom. After `rewrite Csum_S` or `Csum_0`
-  the summand is a beta-redex, `(fun n => ...) N`: `cbn beta` first. A
-  `pose`d local is one atom and its body others: `unfold` the name first
-  (2026-11-06).
 - `ring_paths`, `field_paths`, `rewrite` ("Found no subterm"), `refine`,
   `reflexivity`, `fsum_ext` ("Unable to unify"), on sums that print alike:
   `fsum` carries different `IsCommutativeMonoid` instance terms. Search over

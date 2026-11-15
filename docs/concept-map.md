@@ -99,3 +99,46 @@ reading lists of sections 22–32, with proof ideas, are under
 ## Known defects, in the order the process takes them
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
+
+**S13-20.** `Measure/SimpleDenseLinf`'s `nat_floor`, `0 ≤ y` giving merely some `j` with
+`INR j ≤ y < INR (S j)`, proved by its own induction under the archimedean property, is
+`Analysis/NatRound`'s `floor_nat_le` and `floor_nat_lt` at `j := floor_nat y`, which give
+the integer untruncated and need neither `Univalence` nor `ExcludedMiddle`. Its one use is
+`approx_uniform` in the same file; nothing else builds on it. What fixing it gains: one
+lemma and its proof fewer, and no `strip_truncations` at the use. Fix, in one batch: import
+`Analysis/NatRound` into `SimpleDenseLinf`, replace the use by `floor_nat (y * c)` with the
+two lemmas (`y < INR (S j)` is `y < 1 + INR j` by `cbn [INR]`), and delete `nat_floor`.
+
+**S13-21.** `Measure/ShearedPlane` has 389 lines against the guideline of 250, in three
+sections of separate subjects: the shear on the plane, integrable (section 1, lines
+52-174), and the difference on the plane with the `L¹` modulus of translation and the
+iterated limit `plane_iterated_cv` (sections 2 and 3, lines 175-389). Seven files of
+`Fourier/` load it (`GaussL1`, `GaussL2`, `GaussPlane`, `InversionAE`, `Plancherel`,
+`PlancherelL2`, `PlancherelLimit`). What fixing it gains: two files under the guideline,
+each loaded only where it is used. Fix, in one batch: move sections 2 and 3, with the
+level-shifting lemmas they use (`Un_cv_relevel`, `choice_relevel`, `integral_relevel`), to
+a new `Measure/ShearedPlaneLimit` over `ShearedPlane`, with its header, ledger row and map
+reference, and import it in the `Fourier/` files that name its declarations.
+
+**S13-22.** 43 imports in 14 of the 24 files added under `Measure/` since the last review
+of section 13 (dc7b8581), each one removable alone with the file still compiling against
+the built tree (not tested together; the other 165 files of the section were not
+checked):
+- `Completion`: `HPropLattice`
+- `CompletionUnique`: `Universes.TruncType`, `Operations`
+- `IntegralTranslateExtended`: `ExtendedReal`, `ChangeOfVariables`
+- `IteratedVecSplit`: `Operations`, `FinArith`, `LebesgueBorel`
+- `LebesgueDecompositionAny`: `HPropLattice`, `Order`
+- `LinearLebesgue`: `Operations`
+- `LinearLebesgueIntegral`: `Operations`, `HPropLattice`, `Subsets`, `DetMult`, `LinearChange`, `LinearElementary`, Stdlib's `Setoid`, `Morphisms`, `Ring`, `Field`
+- `LinearSingular`: `Operations`, `Derived`, `MeasurableMap`, `Measure`, Stdlib's `Setoid`, `Morphisms`, `Ring`, `Field`
+- `LinfComplex`: `Ring` (Reals)
+- `SectionGenerators`: `HPropLattice`
+- `SetIntegralAgree`: `Orders`, `HPropLattice`, `Derived`, `Order`, `Inequalities`, `Linarith`, `MeasurableMap`
+- `ShearedPlane`: `ChangeOfVariables`
+- `VecAppend`: `Operations`, `Derived`, `ExtendedSeries`, `LebesgueBorel`
+
+What fixing it gains: each file names only the modules it uses, as S12-22's fix did for
+`Topology/`; files that load these files gain nothing unless a module leaves their
+closure. Fix, in one batch: drop them all, rebuild, and add back to any file further up
+an import it relied on through these.
