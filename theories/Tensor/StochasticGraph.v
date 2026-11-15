@@ -43,8 +43,8 @@
     Certigrad's integrability and differentiation-under-the-integral
     preconditions are not needed. The surrogate loss (Schulman's
     Corollary 1) is [Tensor/SurrogateLoss], and the backward pass on it
-    [Tensor/SurrogateBackprop]; continuous densities are a later row of
-    the map.
+    [Tensor/SurrogateBackprop]; densities against a measure are
+    [DeepLearning/StochasticGraphDensity].
 
     Contents:
     1. Graphs, expectations and distributions
