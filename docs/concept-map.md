@@ -100,29 +100,6 @@ reading lists of sections 22–32, with proof ideas, are under
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-**S14-10.** `Optimization/GradientDescentLinear` proves the linear rates at the step `1/L`
-(`gd_step_pl`, `rate_nonneg`, `gd_linear_pl`, `gd_linear_strongly_convex`,
-`gd_step_contract`, `gd_linear_distance`, lines 111–210), and
-`Optimization/GradientDescentLinearStep`, landed 2026-11-14 for row (b2), proves the same
-statements for every step `0 ≤ γ ≤ 1/L` (`gds_step_pl`, `rate_step_nonneg`, `gds_linear_pl`,
-`gds_linear_strongly_convex`, `gds_step_contract`, `gds_linear_distance`), whose step at
-`γ = 1/L` is `gd_step L` by `idpath` (`gds_step_inv`). The six `1/L` statements are
-instances of the general ones, proved a second time; no other file uses them. Likewise
-`gds_decrease` at `γ = 1/L` is `GradientDescent.gd_decrease`, and `gds_step_sub`
-`gd_step_sub`, but `GradientDescent` sits below both files and is used by
-`StochasticStep`, so those two are left.
-
-What fixing it gains: one proof of each rate, about 100 lines fewer, and the `1/L` rates
-visibly the special case the map rows (b) and (b2) describe. What builds on it: nothing
-imports either file's rate theorems; `StochasticStep` and the stochastic files import
-`GradientDescentLinear` for `IsStronglyConvexVec`, `dot_swap_sub` and `dot_self_swap_sub`
-only. Fix, in one batch: move the six `1/L` statements to the end of
-`GradientDescentLinearStep`, each proved from its `gds_` form at `γ = / L` (with
-`gds_iter (/ L) g x0 t = gd_iter L g x0 t` by induction, and `mu / L = / L * mu` by
-`ring_paths`), keep the notions (`IsStronglyConvexVec`, `IsPLVec`,
-`pl_of_strongly_convex` and the two dot lemmas) in `GradientDescentLinear`, and update rows
-(b) and (b2) and both ledger rows to say where each statement now is.
-
 **S14-11.** Three files of section 14 import a module they compile without and that none of
 their other imports loads, each found by removing the one import from a scratch copy and
 compiling it against the built tree: `Optimization/FourierMotzkinStep` imports

@@ -12,9 +12,13 @@
     (Stochastic) Gradient Methods*, arXiv 2301.11235v3, Theorems 3.6
     (p. 17) and 3.9 (p. 18), for the statements and the first-order
     proof of 3.6. [gds_linear_distance] is Theorem 3.6 and
-    [gds_linear_pl] Theorem 3.9, for every step [0 < γ ≤ 1/L];
-    Optimization/GradientDescentLinear proves them at [γ = 1/L] only,
-    Remark 3.7's choice. They differ from the theorems as stated in
+    [gds_linear_pl] Theorem 3.9, for every step [0 < γ ≤ 1/L]; at
+    [γ = 1/L], Remark 3.7's choice, where the rate [1 - γμ] is
+    [1 - μ/L], they give [gd_linear_distance] and [gd_linear_pl] for
+    Optimization/GradientDescent's iterates, and [gd_linear_pl] is also
+    Karimi, Nutini and Schmidt, *Linear Convergence of Gradient and
+    Proximal-Gradient Methods under the Polyak-Łojasiewicz Condition*,
+    arXiv 1608.04636v4, Theorem 1 (p. 2). They differ from the theorems as stated in
     four ways, each a generalisation: neither asks [μ > 0], only
     [μ ≤ L]; both allow [γ = 0]; [gds_linear_pl] holds at any level
     [fs] where the PL inequality holds, not only at [inf f]; and
@@ -28,7 +32,8 @@
     2. Sufficient decrease
     3. The rate under PL
     4. The contraction of the distance
-    5. Examples
+    5. The step [1/L]
+    6. Examples
 
     Layer: Optimization.
 
@@ -226,7 +231,84 @@ Section GradientDescentLinearStep.
 
 End GradientDescentLinearStep.
 
-(** * 5. Examples *)
+(** * 5. The step [1/L] *)
+
+(** At [γ = 1/L] the iterates are [gd_iter]'s. *)
+Lemma gds_iter_inv {n : nat} (L : R) (g : fvec (R := R) n -> fvec n) (x0 : fvec n) (t : nat)
+  : gds_iter (/ L) g x0 t = gd_iter L g x0 t.
+Proof.
+  induction t as [| t IH].
+  - exact idpath.
+  - exact (ap (gd_step L g) IH).
+Qed.
+
+Section StepInv.
+
+  Context `{Funext}.
+
+  Local Lemma inv_le_inv (L : R) (hL : 0 < L) : 0 ≤ / L.
+  Proof. exact (Rlt_le_incl _ _ (Rinv_pos _ hL)). Qed.
+
+  Local Lemma rate_inv (L mu : R) : 1 - / L * mu = 1 - mu / L.
+  Proof. ring_paths. Qed.
+
+  Theorem gd_step_pl {n : nat} (L mu fs : R) (hL : 0 < L) (f : fvec (R := R) n -> R)
+    (g : fvec n -> fvec n) (hf : IsSmoothVec L f g) (hpl : IsPLVec mu f g fs) (x : fvec n)
+    : f (gd_step L g x) - fs ≤ (1 - mu / L) * (f x - fs).
+  Proof.
+    rewrite <- rate_inv.
+    exact (gds_step_pl L mu fs (/ L) hL (inv_le_inv L hL) (Rle_refl _) f g hf hpl x).
+  Qed.
+
+  Lemma rate_nonneg (L mu : R) (hL : 0 < L) (hmuL : mu ≤ L) : 0 ≤ 1 - mu / L.
+  Proof.
+    rewrite <- rate_inv. exact (rate_step_nonneg L mu (/ L) hL (inv_le_inv L hL) (Rle_refl _) hmuL).
+  Qed.
+
+  (** Theorem 3.9 at Remark 3.7's step, and Karimi, Nutini and Schmidt's
+      Theorem 1. *)
+  Theorem gd_linear_pl {n : nat} (L mu fs : R) (hL : 0 < L) (hmuL : mu ≤ L)
+    (f : fvec (R := R) n -> R) (g : fvec n -> fvec n) (hf : IsSmoothVec L f g)
+    (hpl : IsPLVec mu f g fs) (x0 : fvec n) (t : nat)
+    : f (gd_iter L g x0 t) - fs ≤ pow (1 - mu / L) t * (f x0 - fs).
+  Proof.
+    rewrite <- rate_inv, <- gds_iter_inv.
+    exact (gds_linear_pl L mu fs (/ L) hL (inv_le_inv L hL) (Rle_refl _) hmuL f g hf hpl x0 t).
+  Qed.
+
+  Corollary gd_linear_strongly_convex {n : nat} (L mu : R) (hL : 0 < L) (hmu : 0 < mu)
+    (hmuL : mu ≤ L) (f : fvec (R := R) n -> R) (g : fvec n -> fvec n)
+    (hf : IsSmoothVec L f g) (hs : IsStronglyConvexVec mu f g) (x0 xs : fvec n) (t : nat)
+    : f (gd_iter L g x0 t) - f xs ≤ pow (1 - mu / L) t * (f x0 - f xs).
+  Proof.
+    exact (gd_linear_pl L mu (f xs) hL hmuL f g hf (pl_of_strongly_convex mu hmu f g hs xs) x0 t).
+  Qed.
+
+  Theorem gd_step_contract {n : nat} (L mu : R) (hL : 0 < L) (f : fvec (R := R) n -> R)
+    (g : fvec n -> fvec n) (hf : IsSmoothVec L f g) (hs : IsStronglyConvexVec mu f g)
+    (xs : fvec n) (hmin : forall y, f xs ≤ f y) (x : fvec n)
+    : dot (gd_step L g x - xs) (gd_step L g x - xs) ≤ (1 - mu / L) * dot (x - xs) (x - xs).
+  Proof.
+    rewrite <- rate_inv.
+    exact (gds_step_contract L mu (/ L) hL (inv_le_inv L hL) (Rle_refl _) f g hf hs xs hmin x).
+  Qed.
+
+  (** Theorem 3.6 at Remark 3.7's step. *)
+  Corollary gd_linear_distance {n : nat} (L mu : R) (hL : 0 < L) (hmuL : mu ≤ L)
+    (f : fvec (R := R) n -> R) (g : fvec n -> fvec n) (hf : IsSmoothVec L f g)
+    (hs : IsStronglyConvexVec mu f g) (xs : fvec n) (hmin : forall y, f xs ≤ f y)
+    (x0 : fvec n) (t : nat)
+    : dot (gd_iter L g x0 t - xs) (gd_iter L g x0 t - xs)
+      ≤ pow (1 - mu / L) t * dot (x0 - xs) (x0 - xs).
+  Proof.
+    rewrite <- rate_inv, <- gds_iter_inv.
+    exact (gds_linear_distance L mu (/ L) hL (inv_le_inv L hL) (Rle_refl _) hmuL f g hf hs xs
+             hmin x0 t).
+  Qed.
+
+End StepInv.
+
+(** * 6. Examples *)
 
 Example gds_iter_two {n : nat} (gamma : R) (g : fvec (R := R) n -> fvec n) (x0 : fvec n)
   : gds_iter gamma g x0 2 = gds_step gamma g (gds_step gamma g x0)

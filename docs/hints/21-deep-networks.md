@@ -2254,8 +2254,8 @@ Theorem du_linear_rate (lam eta : R) (hl : 0 < lam) (he : 0 < eta) (W0 : matrix 
 
 **Already in Quince.**
 
-- `Optimization/GradientDescentLinear` (section 14's gradient descent
-  (b)) proves linear rates under the Polyak-Łojasiewicz inequality; a
+- `Optimization/GradientDescentLinearStep` (section 14's gradient
+  descent (b) and (b2)) proves linear rates under the Polyak-Łojasiewicz inequality; a
   batch should check whether `du_linear_rate` is an instance of its
   iteration lemma before proving it.
 - `Probability/NormalDensity` and the section 6 rows on the normal
