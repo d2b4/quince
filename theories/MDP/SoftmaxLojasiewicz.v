@@ -13,8 +13,8 @@
     global convergence rates of softmax policy gradient methods", arXiv
     2005.06392v3, lemma 8 (page 6); the inequality here is weighted by
     [1/μ(x)] in place of their distribution mismatch coefficient
-    [‖d^{π*}_ρ / d^{π_θ}_μ‖_∞], with their [ρ] equal to [μ];
-    nothing copied.
+    [‖d^{π*}_ρ / d^{π_θ}_μ‖_∞], with their [ρ] equal to [μ]
+    (SoftmaxMismatch has their form); nothing copied.
 
     Contents:
     1. A sum of absolute values squared

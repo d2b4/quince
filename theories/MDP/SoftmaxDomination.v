@@ -13,7 +13,7 @@
     [Σ_x |g_x| ≤ √|X| ‖∇V‖₂] it gives their ℓ2 statement with
     [1/((1 - γ) m)] in place of their distribution mismatch coefficient
     [‖d^{π*}_μ / d^{π_θ}_μ‖_∞], which is at most [1/((1 - γ) m)]; it
-    does not give theirs. The proof: [V^σ - V_θ] is the
+    does not give theirs, which SoftmaxMismatch proves. The proof: [V^σ - V_θ] is the
     discounted expectation along [σ] of the advantage
     [A(x, σ x) = Q_θ(x, σ x) - V_θ(x)] (the Bellman residual of [V_θ]
     under [σ]), so at most [Σ_x |A(x, σ x)| / (1 - γ)]. By the softmax
