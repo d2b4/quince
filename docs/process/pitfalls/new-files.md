@@ -21,9 +21,13 @@ is written and when to add one.
   (`awk 'NR==a||NR==b'`), read a paper upstream cites before repeating the
   citation, and take an upstream credit from the file or from `git log
   --follow --format='%an %ad'` on it (2026-11-11).
-- A cited PDF whose author's page no longer serves it (the link returns
-  HTML): try the Wayback Machine, `https://web.archive.org/web/2016/<the
-  old URL>`, before marking the source unread (2026-11-07).
+- A cited work not in the daily library, or whose author's page no
+  longer serves it (the link returns HTML), left marked "not read": look
+  for it before giving up. Course notes are on the course's own page (MIT
+  OCW's `pages/lecture-notes/` lists each lecture's PDF and the full
+  notes, as for 18.102, Spring 2021); a dead author's link is often in the
+  Wayback Machine, `https://web.archive.org/web/2016/<the old URL>`
+  (2026-11-14).
 - grep on a cited PDF's extracted text finds only the headings, because
   the text is symbol soup: render each page the citation names and read
   the image. Such authors' copies carry no printed page numbers; cite them

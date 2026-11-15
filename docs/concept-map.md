@@ -99,3 +99,91 @@ reading lists of sections 22–32, with proof ideas, are under
 ## Known defects, in the order the process takes them
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
+
+**S26-7.** Three small lemmas in section 26 are proved again beside a copy the library
+already has. `GaussL1`'s local `lintegral_translate` is, statement and proof,
+`Measure/IntegralTranslateExtended`'s theorem of the same name, which landed after it
+(f8d9d283); `gaussian_nonneg` is proved twice as a local lemma, in `GaussL1` and
+`PlancherelLimit`, each as `Rlt_le_incl` of `GaussKernel`'s `gaussian_pos`; and `Gaussian`'s
+local `two_pi_pos` repeats `Analysis/Pi`'s, which that file imports and eleven other files
+in `Fourier/` use. What fixing it gains: one statement each. Nothing outside the three
+files depends on the copies. Fix, in one batch: move `lintegral_translate` from
+`IntegralTranslateExtended` into `Measure/IntegralTranslate`, beside `integral_translate`
+(both files import it), and delete `GaussL1`'s copy, keeping its per-lemma `HasTrChoice`
+binder if the universe levels ask for it (the header says some steps need another level);
+put `gaussian_nonneg` after `gaussian_pos` in `GaussKernel` and delete both copies; delete
+`Gaussian`'s `two_pi_pos`.
+
+**S26-8.** Two files in section 26 run over the 250-line guideline and split by subject,
+against [file-layout.md](standards/file-layout.md). `GaussL1` (548 lines): its sections 1
+to 3 (lines 53 to 397: `integrable_sheared_gen`, `integrable_plane_diff`, `translate_mod`
+and its bounds, `plane_iterated_cv`) are about `(x, u) ↦ h (x − e u) g (u)` for any
+integrable `h` and `g` and name no Gaussian, while sections 4 and 5 are the Gaussian
+smoothing in `L¹`. `TransformDecay` (308 lines): sections 1 to 3 are the transform's uniform
+continuity (`fourier_transform_uniform`), section 4 the Riemann–Lebesgue lemma
+(`riemann_lebesgue_line`), two results the row names apart. Users: `GaussPlane` uses
+sections 1 to 3 of `GaussL1`; `GaussL2`, `PlancherelL2`, `InversionAE`, `PlancherelDamped`,
+`PlancherelLimit` and `Plancherel` load `GaussL1`; `TransformDerivative`, `PlancherelDamped`
+and `PlancherelLimit` load `TransformDecay`. Fix, in one batch: move `GaussL1`'s sections 1
+to 3 into a file of their own (under `Measure/` if its imports stay inside that layer, as
+they appear to), loaded by `GaussL1` and `GaussPlane`; split `TransformDecay` into the
+uniform continuity and `Fourier/RiemannLebesgueLine`; point each user at the file it needs.
+
+**S26-9.** Files landed in section 26 since its last review compile without imports they
+name, against [imports-and-layers.md](standards/imports-and-layers.md), by the test S11-20
+took: each candidate (a Quince module none of whose declared names the file mentions)
+dropped from a scratch copy, and the set that compiles dropped together.
+The 92 imports, by file: `CircleMeasure` (`TrigDerivative`); `CircleReflect`
+(`IntegralLinear`, `IntegrableSets`); `CircleWindow` (`Abs`, `AbsTriangle`,
+`TrigDerivative`, `ChangeOfVariables`, `IntegralDilate`, `TrigIntegrals`);
+`DirichletQuotient` (`MeasurableMap`, `TrigIntegrals`, `FejerIntegral`); `GaussL2`
+(`Derived`, `Dist`, `IntegralTranslate`, `IntegralDilate`, `ProductMeasure`,
+`ProductSigmaFinite`, `Tonelli`, `LinearChange`, `ChangeOfVariables`, `ComplexFubini`);
+`GaussPlane` (`Dist`, `Sequences`, `LimitAlgebra`, `DominatedConvergence`, `LpTranslate`,
+`Tonelli`, `Fubini`, `LinearChange`, `ChangeOfVariables`); `Gaussian`
+(`ProbabilityMeasure`); `KernelProduct` (`Projective`); `MeanPolynomial` (`Projective`);
+`Multiplication` (`Integrable`, `SigmaFinite`); `Plancherel` (`AbsTriangle`, `Dist`,
+`FunctionLimits`, `Multiplication`); `PlancherelDamped` (`Abs`, `AbsTriangle`,
+`Archimedean`, `Sequences`, `LimitAlgebra`, `FunctionLimits`, `Exp`, `Pi`,
+`IncreasingLimit`, `LpIntegrable`, `L2Inner`, `IntegralDilate`); `PlancherelL2` (`Dist`,
+`Filter`, `FilterConstructions`, `FilterLimit`, `MetricLimit`, `LpSpace`, `LpModule`,
+`LpSpaceComplete`); `PlancherelLimit` (`Ring`, `Abs`, `AbsTriangle`, `Dist`, `Archimedean`,
+`FunctionLimits`, `Exp`, `Pi`, `IncreasingLimit`, `L2Inner`, `IntegralDilate`,
+`Multiplication`); `Pointwise` (`AbsTriangle`, `Archimedean`, `MeasurableMap`,
+`MeasurableInverse`); `QuotientBound` (`AbsTriangle`, `MeasurableMap`, `IntegralLinear`,
+`TrigIntegrals`, `KernelProperties`); `SquareWave` (`AbsTriangle`, `FejerIntegral`);
+`Transform` (`Sqrt`, `IntegralLinear`); `TransformDecay` (`MeasurableMap`);
+`TransformDerivative` (`MeasurableMap`); `TranslatePairing` (`AbsTriangle`, `LimitAlgebra`,
+`MeasurableMap`, `DominatedConvergence`); `TrigFunctions` (`Projective`). Only modules none
+of whose names the file mentions were tried, so `Hierarchy/Notations`, `Reals/Axioms` and
+imports used by name were not.
+What it costs: a change to a dropped module rebuilds files that do not use it. Fix, in one
+batch: remove them, rebuild, and add an import further up wherever a file relied on one
+transitively.
+
+**S26-10.** `Fourier/KernelProperties`'s header says its properties "are those of
+Proposition 173" of the MIT 18.102 notes (Spring 2021, p. 83), and the citation sweep's row
+in [26-fourier.md](sources/citation-sweep/26-fourier.md) marks it "matches" with
+"non-negative, even and of period `2π`, and continuous". The proposition, read on the
+rendered page of the full notes from the course's OCW lecture-notes page, states (1) `K_N ≥
+0` and `K_N (x) = K_N (−x)` and (2) period `2π` for the Fejér kernel only: not continuity,
+and nothing of the Dirichlet kernel, whose `dirichlet_even`, `dirichlet_periodic` and
+`continuity_pt_dirichlet` the file also proves. The 2026-11-11 backlog line found this and
+waited on the notes, which are now known to be on that page. What fixing it gains: a citation
+that credits only what the source states. Fix, in one batch: the header credits
+Proposition 173 (1) and (2) for `fejer_nonneg`, `fejer_even` and `fejer_periodic` and calls
+the rest original steps; the sweep row and the ledger row in `Original-Analysis` say the
+same; the backlog line goes.
+
+**S26-11.** The hint for section 26's Fourier transform (b),
+[hints/26-fourier.md](hints/26-fourier.md), was last edited by the batch that landed (b2)
+(9d03ccb0) and still reads as a plan for it: its Route ends "What is left is (b2)", its step 5
+says the extension lemma "is absent from `Topology/`", and its Obstacles say "the isometric
+extension (step 5) needs a general Topology lemma that does not exist". That batch added
+`Topology/IsometricExtension` (`isometric_extension_map`, `isometric_extension_at`,
+`isometric_extension_iso`, for an isometry on a dense part into a complete space). The rows
+left, (b3) and (b3b), are not mentioned. What it costs: a session planning (b3) reads that its
+first step is missing, as S26-6's reader did for density. Fix, in one batch: rewrite the (b)
+hint for (b3) and (b3b): what `IsometricExtension` and `PlancherelL2` give, what (b3) adds
+(linearity of `fourier_l2_map`, the bounded linear extension of Axler's Exercise 14 of 6C),
+and the obstacles that remain (no complex Hilbert space: `L2C` is real).
