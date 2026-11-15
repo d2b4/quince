@@ -147,3 +147,9 @@ is written and when to add one.
   `Example` on the trivial monoid `(op := fun _ _ : Unit => tt) (e := tt)`: the only
   instance is `isgroup_unit` in `Hierarchy/Group`, found through `group_monoid`, so a
   file that imports `Monoid` but not `Group` has none. Import `Group` (2026-11-14).
+- A lemma over a decidable field (`KernelNonzero`'s `det_zero_kernel`) applied at `R` to a
+  hypothesis `det T = 0` fails with "The term has type `@det ... R_cring ...` while it is expected
+  to have type `@det ... (decfield_cring R_decfield) ...`": `det` takes the ring proof, and the two
+  proofs are not convertible. Move along `ap (fun r => @det _ R _ _ _ _ _ r n T)` and
+  `path_ishprop` (with `Hierarchy/Ring` imported for `ishprop_iscommutativering`), as
+  `Measure/LinearSingular`'s `singular_hyperplane` does (2026-11-14).
