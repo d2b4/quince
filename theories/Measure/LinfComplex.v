@@ -25,7 +25,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Notations.
-From Quince.Reals Require Import Axioms Derived Ring Abs.
+From Quince.Reals Require Import Axioms Derived Abs.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences Complex ComplexModulus.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal Measure

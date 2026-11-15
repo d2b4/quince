@@ -35,8 +35,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle Truncations.Core Universes.TruncType.
-From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets Projective.
-From Quince.Reals Require Import Axioms Derived Order Inequalities Archimedean.
+From Quince.Hierarchy Require Import Operations Notations Orders Subsets Projective.
+From Quince.Reals Require Import Axioms Derived Inequalities Archimedean.
 From Quince.Numbers Require Import Linarith.
 From Quince.Measure Require Import SigmaAlgebra ExtendedReal ExtendedSeries ExtendedArith
   ExtendedSupSet Measure MeasureLimits RadonNikodym.

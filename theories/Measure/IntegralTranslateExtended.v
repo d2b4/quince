@@ -27,8 +27,8 @@
 From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import Notations Projective.
 From Quince.Reals Require Import Axioms.
-From Quince.Measure Require Import ExtendedReal MeasurableMap Borel MeasurableExtended Integral
-  ChangeOfVariables LebesgueBorel IntegralTranslate ExtendedRealLine.
+From Quince.Measure Require Import MeasurableMap Borel MeasurableExtended Integral
+  LebesgueBorel IntegralTranslate ExtendedRealLine.
 
 Local Open Scope hierarchy_scope.
 

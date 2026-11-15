@@ -33,13 +33,12 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle.
-From Quince.Hierarchy Require Import Fin Operations Notations Subsets Projective.
+From Quince.Hierarchy Require Import Fin Notations Subsets Projective.
 From Quince.Reals Require Import Axioms.
-From Quince.Combinatorics Require Import FinArith.
 From Quince.Topology Require Import CompactBox.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ProductSigma ExtendedReal
   MeasurableExtended Measure Integral Integrable AlmostEverywhere ProductMeasure
-  ProductSigmaFinite Tonelli Fubini ChangeOfVariables MeasureAgree LebesgueBorel VecSigma
+  ProductSigmaFinite Tonelli Fubini ChangeOfVariables MeasureAgree VecSigma
   LebesgueVec VecAppend.
 
 Local Open Scope hierarchy_scope.

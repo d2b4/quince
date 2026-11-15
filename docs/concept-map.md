@@ -99,26 +99,3 @@ reading lists of sections 22–32, with proof ideas, are under
 ## Known defects, in the order the process takes them
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
-
-**S13-22.** 43 imports in 14 of the 24 files added under `Measure/` since the last review
-of section 13 (dc7b8581), each one removable alone with the file still compiling against
-the built tree (not tested together; the other 165 files of the section were not
-checked):
-- `Completion`: `HPropLattice`
-- `CompletionUnique`: `Universes.TruncType`, `Operations`
-- `IntegralTranslateExtended`: `ExtendedReal`, `ChangeOfVariables`
-- `IteratedVecSplit`: `Operations`, `FinArith`, `LebesgueBorel`
-- `LebesgueDecompositionAny`: `HPropLattice`, `Order`
-- `LinearLebesgue`: `Operations`
-- `LinearLebesgueIntegral`: `Operations`, `HPropLattice`, `Subsets`, `DetMult`, `LinearChange`, `LinearElementary`, Stdlib's `Setoid`, `Morphisms`, `Ring`, `Field`
-- `LinearSingular`: `Operations`, `Derived`, `MeasurableMap`, `Measure`, Stdlib's `Setoid`, `Morphisms`, `Ring`, `Field`
-- `LinfComplex`: `Ring` (Reals)
-- `SectionGenerators`: `HPropLattice`
-- `SetIntegralAgree`: `Orders`, `HPropLattice`, `Derived`, `Order`, `Inequalities`, `Linarith`, `MeasurableMap`
-- `ShearedPlane`: `ChangeOfVariables`
-- `VecAppend`: `Operations`, `Derived`, `ExtendedSeries`, `LebesgueBorel`
-
-What fixing it gains: each file names only the modules it uses, as S12-22's fix did for
-`Topology/`; files that load these files gain nothing unless a module leaves their
-closure. Fix, in one batch: drop them all, rebuild, and add back to any file further up
-an import it relied on through these.

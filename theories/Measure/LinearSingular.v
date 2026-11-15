@@ -30,16 +30,15 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle Truncations.Core.
-From Quince.Hierarchy Require Import Fin Operations Notations Subsets Projective Ring Field.
-From Quince.Reals Require Import Axioms Derived Ring Order.
+From Quince.Hierarchy Require Import Fin Notations Subsets Projective Ring Field.
+From Quince.Reals Require Import Axioms Ring Order.
 From Quince.Combinatorics Require Import ListSum.
 From Quince.Algebra Require Import FreeModule Matrix MatrixRing MatrixTranspose.
 From Quince.LinearAlgebra Require Import Determinant LinearMap KernelNonzero DotProduct.
 From Quince.Topology Require Import CompactBox Compact.
-From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal
-  MeasurableExtended Measure Integral LebesgueBorel LebesgueIntervals VecSigma LebesgueVec
+From Quince.Measure Require Import SigmaAlgebra Borel ExtendedReal
+  MeasurableExtended Integral LebesgueBorel LebesgueIntervals VecSigma LebesgueVec
   IteratedVec LinearChange SimpleIntegral IteratedIntegral.
-From Stdlib Require Import Setoid Morphisms Ring Field.
 
 Local Open Scope hierarchy_scope.
 

@@ -31,15 +31,15 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle.
-From Quince.Hierarchy Require Import Fin Operations Notations Subsets Projective.
-From Quince.Reals Require Import Axioms Derived Ring.
+From Quince.Hierarchy Require Import Fin Notations Subsets Projective.
+From Quince.Reals Require Import Axioms Ring.
 From Quince.Numbers Require Import Linarith.
 From Quince.Combinatorics Require Import FinArith.
 From Quince.LinearAlgebra Require Import PermSum.
 From Quince.Topology Require Import CompactBox.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ProductSigma ExtendedReal
-  ExtendedSeries ExtendedArith MeasurableExtended Measure ProductMeasure ProductSigmaFinite ChangeOfVariables
-  SequenceSigma LebesgueBorel VecSigma LebesgueVec VecBoxUnique.
+  ExtendedArith MeasurableExtended Measure ProductMeasure ProductSigmaFinite ChangeOfVariables
+  SequenceSigma VecSigma LebesgueVec VecBoxUnique.
 
 Local Open Scope hierarchy_scope.
 

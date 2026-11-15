@@ -29,7 +29,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core Universes.TruncType ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets DiagonalSum
+From Quince.Hierarchy Require Import Operations Notations Subsets DiagonalSum
   Projective.
 From Quince.Measure Require Import SigmaAlgebra SigmaGenerated ProductSigma.
 

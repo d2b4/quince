@@ -40,15 +40,13 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle Truncations.Core.
-From Quince.Hierarchy Require Import Fin Operations Notations Orders HPropLattice Subsets Projective.
+From Quince.Hierarchy Require Import Fin Notations Orders Projective.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
 From Quince.Algebra Require Import Matrix MatrixRing.
-From Quince.LinearAlgebra Require Import Determinant DetMult LinearMap.
+From Quince.LinearAlgebra Require Import Determinant LinearMap.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap ExtendedReal ExtendedSeries ExtendedArith Measure
-  MeasurableExtended SimpleIntegral Integral IntegralScaling ChangeOfVariables VecSigma LebesgueVec LinearChange
-  LinearElementary AlmostEverywhere MeasureAgree Completion LinearLebesgue LinearIntegral.
-
-From Stdlib Require Import Setoid Morphisms Ring Field.
+  MeasurableExtended SimpleIntegral Integral IntegralScaling ChangeOfVariables VecSigma LebesgueVec
+  AlmostEverywhere MeasureAgree Completion LinearLebesgue LinearIntegral.
 
 Local Open Scope hierarchy_scope.
 

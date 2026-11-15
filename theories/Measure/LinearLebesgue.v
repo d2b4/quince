@@ -32,7 +32,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle Truncations.Core.
-From Quince.Hierarchy Require Import Fin Operations Notations Subsets Projective.
+From Quince.Hierarchy Require Import Fin Notations Subsets Projective.
 From Quince.Reals Require Import Axioms Abs.
 From Quince.Algebra Require Import Matrix MatrixRing.
 From Quince.LinearAlgebra Require Import Determinant LinearMap.

@@ -30,7 +30,7 @@ From Quince.Measure Require Import MeasurableMap Borel ExtendedReal ExtendedArit
   MeasurableExtended Measure Integral IntegralAdditive IntegralScaling MeasurableReal Integrable
   IntegralLinear LpIntegrable LebesgueBorel IntegralTranslate IntegralDilate DominatedConvergence
   TranslateContinuous ProductSigma ProductMeasure ProductSigmaFinite Tonelli Fubini LebesgueVec
-  LinearChange ChangeOfVariables ComplexFubini.
+  LinearChange ComplexFubini.
 
 Local Open Scope hierarchy_scope.
 
