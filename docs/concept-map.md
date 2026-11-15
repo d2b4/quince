@@ -99,14 +99,3 @@ reading lists of sections 22–32, with proof ideas, are under
 ## Known defects, in the order the process takes them
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
-
-**S11-20.** Three files landed in section 11 since S11-18 compile without imports they
-name, against [imports-and-layers.md](standards/imports-and-layers.md), by the test that
-S11-18 took (backlog, 2026-11-06 line on the two tests): dropping them together compiles
-`Functionals` (`FinSets`, `FreeModule`), `DualDimension` (`Operations`, `Module`,
-`ModuleHom`, `DotProduct`) and `CourantFischer` (`Operations`, `Monoid`, `Field`,
-`OrderedRing`, `OrderedField`), 11 in all. `SVDThin`, `Dimension` and `SVD` need every
-import. What it costs: a change to a dropped module rebuilds files that do not use it.
-Only `DualDimension` loads `Functionals`, and nothing loads `DualDimension` or
-`CourantFischer`. Fix, in one batch: remove the 11, rebuild, and add an import to
-`DualDimension` if dropping `FreeModule` from `Functionals` breaks it.

@@ -28,11 +28,11 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import FinSets Operations Notations Ring Field.
+From Quince.Hierarchy Require Import FinSets Notations Ring Field.
 From Quince.Combinatorics Require Import ListSum.
-From Quince.Algebra Require Import Module ModuleHom FreeModule FreeModuleRec Matrix MatrixRing
+From Quince.Algebra Require Import FreeModule FreeModuleRec Matrix MatrixRing
   MatrixTranspose.
-From Quince.LinearAlgebra Require Import VectorSpace LinearMap DotProduct Dual Functionals
+From Quince.LinearAlgebra Require Import VectorSpace LinearMap Dual Functionals
   Dimension.
 
 Local Open Scope hierarchy_scope.

@@ -24,8 +24,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import FinSets Operations Notations Monoid Group Ring.
-From Quince.Algebra Require Import Subgroup Module ModuleHom Submodule FreeModule.
+From Quince.Hierarchy Require Import Operations Notations Monoid Group Ring.
+From Quince.Algebra Require Import Subgroup Module ModuleHom Submodule.
 From Quince.LinearAlgebra Require Import LinearMap.
 
 Local Open Scope hierarchy_scope.
