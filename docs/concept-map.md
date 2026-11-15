@@ -99,16 +99,3 @@ reading lists of sections 22–32, with proof ideas, are under
 ## Known defects, in the order the process takes them
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
-
-**S26-11.** The hint for section 26's Fourier transform (b),
-[hints/26-fourier.md](hints/26-fourier.md), was last edited by the batch that landed (b2)
-(9d03ccb0) and still reads as a plan for it: its Route ends "What is left is (b2)", its step 5
-says the extension lemma "is absent from `Topology/`", and its Obstacles say "the isometric
-extension (step 5) needs a general Topology lemma that does not exist". That batch added
-`Topology/IsometricExtension` (`isometric_extension_map`, `isometric_extension_at`,
-`isometric_extension_iso`, for an isometry on a dense part into a complete space). The rows
-left, (b3) and (b3b), are not mentioned. What it costs: a session planning (b3) reads that its
-first step is missing, as S26-6's reader did for density. Fix, in one batch: rewrite the (b)
-hint for (b3) and (b3b): what `IsometricExtension` and `PlancherelL2` give, what (b3) adds
-(linearity of `fourier_l2_map`, the bounded linear extension of Axler's Exercise 14 of 6C),
-and the obstacles that remain (no complex Hilbert space: `L2C` is real).

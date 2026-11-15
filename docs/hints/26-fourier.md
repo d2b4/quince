@@ -169,77 +169,82 @@ the PDF, 2026-11-06.
 ## Fourier transform (b)
 
 **Statements.** Axler, 11.82 (Plancherel, p. 375): for
-`f ∈ L¹(R) ∩ L²(R)`, `‖f̂‖₂ = ‖f‖₂`. The proof first takes `f̂ ∈ L¹`
-and computes `‖f‖² = ∫ (f̂)^(x) g(x) dx = ∫ f̂ ĝ` with
-`g(x) = conj f(−x)`, by inversion and 11.59. It then smooths with
-`P_y`: `f ∗ P_y` has transform `f̂ e^{−2πy|t|} ∈ L¹`, the left norms
-converge by 11.74 and the right by monotone convergence. 11.86
-(p. 376) extends `f ↦ f̂` from the dense `L¹ ∩ L²` to a bounded
-operator on `L²(R)` (Axler's Exercise 14 in section 6C), an isometry.
+`f ∈ L¹(R) ∩ L²(R)`, `‖f̂‖₂ = ‖f‖₂`. 11.86 (p. 376) extends `f ↦ f̂`
+from the dense `L¹ ∩ L²` to a bounded operator on `L²(R)`, an isometry,
+by Exercise 14 of section 6C (p. 171): for a subspace `U` of a normed
+space `V`, a Banach space `W` and a bounded linear `S : U → W`, (a) there
+is a unique continuous `T : Ū → W` with `T|_U = S`; (b) `T` is bounded
+linear with `‖T‖ = ‖S‖`; (c) an example where (a) fails when `W` is only
+a normed space. Exercise 13 of 6C (p. 170), (b3b)'s other half: the
+metric completion of a normed space (Exercise 16 of 6A) is a vector
+space, and a Banach space under a natural norm.
 
-**Route.** (b1) is present (`Fourier/Plancherel`, 2026-11-06), by a route that needs neither the
-case `f̂ ∈ L¹` nor `f ∗ φ_e → f` in `L²`: `∫ |f̂|² G(e t) dt = ∫ f conj (f ∗ K_e)` by
-`fourier_multiplication` and `fourier_gauss_damped` (`plancherel_damped`), the right side tends to
-`∫ |f|²` by Fubini and `L²` continuity of translation (`pairing_cv`), and the left increases to
-`∫ |f̂|²` by monotone convergence (`damped_increasing_limit`). What is left is (b2):
+**Route.** (b1) and (b2) are present. (b1), `Fourier/Plancherel`, avoids
+both the case `f̂ ∈ L¹` and `f ∗ φ_e → f` in `L²` (`plancherel_damped`,
+`pairing_cv`, `damped_increasing_limit`). (b2) built three pieces:
 
-3. Complex `L²` as pairs of real classes: `L2C` with
-   `l2c_inner u v = ⟨Re u, Re v⟩ + ⟨Im u, Im v⟩`, the real part of the
-   complex inner product.
-4. Density: `f · 1_{[−n, n)}` is in `L¹ ∩ L²` (Hölder on a set of finite
-   measure) and tends to `f` in `L²` by dominated convergence.
-5. Extension: an isometry on a dense subset of a complete space extends
-   uniquely. The general lemma is absent from `Topology/`; `L²`'s
-   completeness is `ishilbert_l2`.
+- `Measure/L2Complex`: complex `L²` as pairs of real classes, `L2C mu`,
+  with `l2c_inner` (the real part of the complex inner product), its
+  module and inner-product instances and `ishilbert_l2c`.
+- `Topology/IsometricExtension`: for `i : D → X` with dense image and an
+  isometry `F : D → Y` into a complete metric space,
+  `isometric_extension_map`, `isometric_extension_at` (agreement on `D`)
+  and `isometric_extension_iso`; the value at `u` is the unique `y` of
+  `IsExtensionValue` (`extension_value_unique`). It asks only for
+  metrics, not linearity.
+- `Fourier/PlancherelL2`: the part `L1L2` (with `l1l2_class`),
+  `l1_l2_dense` (truncation, from `Measure/L2Truncate`),
+  `l1l2_fourier`, `fourier_part_iso`, then `fourier_l2_map` as the
+  isometric extension, with `fourier_l2_at`, `fourier_l2_iso`,
+  `fourier_l2_norm` and `fourier_l2`.
 
-**Lemmas in build order.**
+What is left is (b3) and (b3b).
 
-```coq
-(* Fourier/Plancherel; over `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} *)
-Definition L2C : Type := (Lp lebesgue 2 * Lp lebesgue 2)%type.
-Definition l2c_of (g : R -> C) (r : IsLp lebesgue 2 (fun x => Re (g x)))
-  (i : IsLp lebesgue 2 (fun x => Im (g x))) : L2C
-  := (lp_class lebesgue 2 (Build_LpFun lebesgue 2 _ r),
-      lp_class lebesgue 2 (Build_LpFun lebesgue 2 _ i)).
-Definition l2c_inner (u v : L2C) : R
-  := l2_qinner lebesgue (fst u) (fst v) + l2_qinner lebesgue (snd u) (snd v).
+1. (b3), linearity of the transform on `L²`: `fourier_transform` has no
+   additivity or scalar lemma yet; prove them for integrable `g`, then
+   for `l1l2_fourier` on sums and real multiples of points of `L1L2`.
+   Extend by density: `d2` is `inner_dist l2c_inner`, the norm of the
+   difference, so translation invariant; with
+   `fourier_l2_map` an isometry, `d2 (T (u + v)) (T u + T v)` is at most
+   `d2 (u + v) (a + b) + d2 a u + d2 b v` for `a`, `b` in the part, which
+   `l1_l2_dense` makes small. Complex linearity is real linearity plus
+   commuting with `(u, v) ↦ (− v, u)`.
+2. (b3), Exercise 14 (a) and (b) in general: `IsometricExtension` covers
+   isometries only. A bounded linear `S` is Lipschitz, so either
+   generalize the extension to Lipschitz maps (the same Cauchy argument
+   with a constant) or state it over `Functional/BoundedLinear`'s
+   `IsBoundedLinear` and `Functional/OperatorNorm`, with `Ū` the closure
+   of a subspace of an `IsNormed` space and `W` `IsBanach`.
+   `L2C`, as a real Hilbert space, is an instance through
+   `Functional/NormedInstances`' `isnormed_inner` and
+   `isbanach_hilbert`.
+3. (b3b), Exercise 14 (c) and Exercise 13: also over section 27's
+   Normed spaces (a1). Exercise 13 needs the metric completion of 6A's
+   Exercise 16; whether `Topology/` has one was not checked.
 
-Theorem l1_l2_dense (u : L2C) (eps : R) (he : 0 < eps)
-  : merely {g : R -> C & {_ : IsCIntegrable lebesgue g &
-      {r : IsLp lebesgue 2 (fun x => Re (g x)) & {i : IsLp lebesgue 2 (fun x => Im (g x)) &
-        l2c_inner (fst u - fst (l2c_of g r i), snd u - snd (l2c_of g r i))
-                  (fst u - fst (l2c_of g r i), snd u - snd (l2c_of g r i)) < eps * eps}}}}.
-(* as landed: the part is L1L2, and fourier_l2_map extends l1l2_fourier *)
-Theorem fourier_l2_norm `{ch : HasTrChoice 0 nat} (u : L2C)
-  : let _ : HasTrChoice 0 nat := choice_lift (ch := ch) in
-    l2c_inner (fourier_l2_map u) (fourier_l2_map u) = l2c_inner u u.
-Theorem fourier_l2 `{ch : HasTrChoice 0 nat} (g : R -> C) (c : IsCIntegrable lebesgue g)
-  (r : IsLp lebesgue 2 (fun x => Re (g x))) (i : IsLp lebesgue 2 (fun x => Im (g x)))
-  : fourier_l2_map (l2c_of g r i)
-    = l2c_of (fourier_transform g) (fourier_part_re g c r i) (fourier_part_im g c r i).
-```
-
-**Already in Quince.**
-
-- `L2Hilbert.l2_qinner`, `isinnerproduct_l2`, `ishilbert_l2`,
-  `l2_inner_dist`, and its `plus_l2` and `neg_l2` instances;
-  `LpSpace.lp_class`, `Build_LpFun`.
-- `Holder.holder`, `L2Inner.islp_rind` for step 4.
-- (b1)'s `plancherel_re`, `plancherel_im`, `plancherel` (each with the implicit `I`, `r`, `i`).
+**Already in Quince.** Besides the declarations above:
+`L2Hilbert.l2_qinner`, `isinnerproduct_l2`, `ishilbert_l2`;
+`Functional/Normed`, `NormedInstances`, `BoundedLinear`, `OperatorNorm`,
+`BoundedLinearSpace`, `BoundedLinearComplete`.
 
 **Obstacles.**
 
-- Quince has no complex Hilbert space. `L2C` is a real Hilbert space,
-  and complex linearity is real linearity plus commuting with
-  `(u, v) ↦ (−v, u)`. Section 27's normed spaces (a), which make `C` an
-  instance, may give a better carrier; until then the pair is enough.
-- The isometric extension (step 5) needs a general Topology lemma that
-  does not exist; it serves section 27 too. Completeness takes
-  `HasTrChoice 0 nat` (`ishilbert_l2`).
-- `fourier_part_re` and `fourier_part_im` are `plancherel_re` and `plancherel_im` at lowered
-  levels: `L1L2` has `r` and `c` in an order `plancherel_re` itself does not allow. A single
-  statement with the map under a `{F2 & ...}` clashes; the norm and the agreement are two theorems.
-- Axler's 11.87 (unitarity, `F⁴ = I`) is outside the row.
+- Quince has no complex Hilbert space: `L2C` is a real Hilbert space,
+  and complex scalars on it are not stated (`Measure/L2Complex`'s
+  header). A complex-linear statement of (b3) needs them, or states
+  real linearity and the commuting with `(u, v) ↦ (− v, u)` apart.
+- Completeness, and so every statement about `fourier_l2_map`, takes
+  `HasTrChoice 0 nat`; `fourier_l2_map` lowers its level (`cl ch`), as
+  `fourier_l2_iso` and `fourier_l2_norm` show.
+- `fourier_part_re` and `fourier_part_im` are `plancherel_re` and
+  `plancherel_im` at lowered levels: `L1L2` has `r` and `c` in an order
+  `plancherel_re` itself does not allow. A single statement with the map
+  under a `{F2 & ...}` clashes; the norm and the agreement are two
+  theorems.
+- Axler's 11.87 (unitarity, `F⁴ = I`) is outside the rows.
 
-**Checked against.** Axler, 11.82–11.87, pp. 375–377 (rendered, 2026-11-06); (b2)'s statements
-as landed in `Fourier/PlancherelL2`, 2026-11-06.
+**Checked against.** Axler, 11.82–11.87, pp. 375–377 (rendered,
+2026-11-06); Exercises 13 and 14 of 6C, pp. 170–171 (rendered, 2026-11-15); (b2)'s
+declarations as landed in `Measure/L2Complex`,
+`Topology/IsometricExtension` and `Fourier/PlancherelL2`, read
+2026-11-15.
