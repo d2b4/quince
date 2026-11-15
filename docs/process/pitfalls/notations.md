@@ -29,12 +29,11 @@ is written and when to add one.
   carries `nat_scope`, `n / b` is the field's division, and with
   `Truncations.Core` imported a bare `0` or `n.+1` can read as a `trunc_index`.
   Write `1%nat`, `0%nat` or `O`, `(7%nat; isprime_7) : Prime`, `p <> 2%nat`,
-  `legendre p 2%int`, `(n.+1 / b)%nat`, and `S n` in a hypothesis (2026-11-06).
-- "Could not find an instance for `Plus nat`" at `Context (f : (Fin (n + m)
-  -> R) -> ennreal)`, though `Fin (n + m)` parses in the same file's `Lemma`
-  statements and `(n + m)%nat` fails the same way: write `Fin (Core.nat_add n
-  m)` in the `Context`; the statements that use `f` may keep `n + m`
-  (2026-11-14).
+  `legendre p 2%int`, `(n.+1 / b)%nat`, and `S n` in a hypothesis. In a
+  `Context`, as `Context (f : (Fin (n + m) -> R) -> ennreal)`, `Fin (n + m)`
+  fails with "`Plus nat`" even where the same file's `Lemma` statements parse
+  it, and `(n + m)%nat` fails the same way: write `Fin (Core.nat_add n m)`
+  there; the statements that use `f` may keep `n + m` (2026-11-14).
 - A numeral alone on a side of `=`: it reads as `idpath` ("a term of type
   `?a = ?a`" expected to be `R`), or, with `Analysis/Complex` imported, an
   equation between numerals alone such as `assert (z : 2 * 1 = 2) by
@@ -62,11 +61,12 @@ is written and when to add one.
 
 - A variable named `o`, `oD` or `oR`, syntax errors "[open_binders] expected
   after 'fun'", "[simple_intropattern] expected after 'as'", "[name]
-  expected after '('", "[term level 200] expected after '('": these are
+  expected after '('", "[term level 200] expected after '('", and at `{o : T
+  & P o}`, "'{' or [term level 99] expected": these are
   tokens of HoTT's composition notations. `oR` and others come from
   `Reserved Infix` in `HoTT/Basics/Notations.v`, so `Locate "oR"` finds
   nothing. An unexplained syntax error at a short name is this: rename it,
-  as `odom`, `oDk` (2026-11-05).
+  as `odom`, `oDk` (2026-11-13).
 - A section variable or binder named `S`, "Illegal application", "The term t
   has type nat while it is expected to have type Fin N", or a type error
   about the family: it hides the constructor `S` of `nat`, in `ap S e`, `tr
@@ -109,5 +109,3 @@ is written and when to add one.
   (Core.Tr 0) nat`, so a grep of their output for `HasTrChoice` calls the
   hypothesis unused: look for `HasOChoice`, and confirm by compiling a scratch
   copy without it (2026-11-06).
-- `{o : T & P o}` is a syntax error ("'{' or [term level 99] expected"): `o` is the notation
-  for composition. Name the variable otherwise (2026-11-13).

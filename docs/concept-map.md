@@ -99,3 +99,23 @@ reading lists of sections 22–32, with proof ideas, are under
 ## Known defects, in the order the process takes them
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
+
+**S27-5.** 40 of the 250 import names in the nine section 27 files under `Functional/`
+(`Normed`, `NormedInstances`, `BoundedLinear`, `OperatorNorm`, `BoundedLinearSpace`,
+`BoundedLinearComplete`, `ContinuousNormed`, `ContinuousMaps`, `ContinuousMapsComplete`),
+in seven of them, each removable alone with the file still compiling against the built tree
+(not tested together):
+- `BoundedLinear`: `Types`, `Orders`, `NormedInstances`
+- `OperatorNorm`: `Types`, `Orders`, `Monoid`, `Group`, `CompleteField`
+- `BoundedLinearSpace`: `Types`, `Truncations.Core`, `Orders`, `Group`, `OrderedRing`, `Dist`, `ModuleHom`
+- `BoundedLinearComplete`: `Types`, `Orders`, `OrderedRing`, `Order` (Reals), `Dist`, `Space`, `OperatorNorm`
+- `ContinuousNormed`: `Types`, `Orders`, `Ring` (Reals), `Order` (Reals), `Dist`, `NormedInstances`
+- `ContinuousMaps`: `Orders`, `Group`, `Dist`, `MinMax`, `Sequences`, `RealMetric`
+- `ContinuousMapsComplete`: `Types`, `Orders`, `Monoid`, `Group`, `Ring` (Reals), `Order` (Reals)
+
+What fixing it gains: each file names only the modules it uses
+([imports-and-layers.md](standards/imports-and-layers.md)), as S12-22's and S13-22's fixes
+did for `Topology/` and `Measure/`. What builds on it: `Differential/` imports
+`BoundedLinear` (20 files), `ContinuousMaps` (7), `ContinuousNormed` (2) and `OperatorNorm`
+(1); they lose a module from their closures only where no other import brings it. Fix, in one batch: drop them all, rebuild,
+and add back to any file further up an import it relied on through these.
