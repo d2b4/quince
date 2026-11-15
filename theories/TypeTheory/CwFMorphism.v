@@ -20,6 +20,7 @@
     1. Strict morphisms
     2. The identity
     3. Composition
+    4. Terms with their types
 
     Layer: TypeTheory.
 
@@ -27,7 +28,7 @@
 
 From HoTT Require Import Basics Types.
 From Quince.Categories Require Import Category Functor.
-From Quince.TypeTheory Require Import CwF.
+From Quince.TypeTheory Require Import CwF NaturalModelCwF.
 
 (** * 1. Strict morphisms *)
 
@@ -152,3 +153,21 @@ Section Compose.
     : cm_ty cwfmor_compose A = cm_ty G (cm_ty F A) := idpath.
 
 End Compose.
+
+(** * 4. Terms with their types *)
+
+Section Total.
+
+  Context `{Funext} {C D : PreCategory} {M : CwF C} {N : CwF D} (F : CwFMor M N).
+
+  (** [F] on a term with its type: [(A, a) ↦ (FA, Fa)]. *)
+  Definition cm_total {Δ : C} (z : total_tm_ob M Δ) : total_tm_ob N (cm_fun F Δ)
+    := (cm_ty F z.1; cm_tm F z.2).
+
+  Example cm_total_ty {Δ : C} (z : total_tm_ob M Δ) : (cm_total z).1 = cm_ty F z.1 := idpath.
+
+  Lemma cm_total_fmor {Δ Θ : C} (s : hom Θ Δ) (z : total_tm_ob M Δ)
+    : cm_total (total_tm_fmor M s z) = total_tm_fmor N (fmor (cm_fun F) s) (cm_total z).
+  Proof. exact (path_sigma' _ (cm_ty_subst F s z.1) (cm_tm_subst F s z.1 z.2)). Qed.
+
+End Total.

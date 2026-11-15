@@ -50,13 +50,9 @@ Section Preserves.
     : hom (cm_fun F Δ) (cwf_ext N (cm_fun F Γ) (cm_ty F A))
     := transport (fun X : D => hom (cm_fun F Δ) X) (cm_ext F Γ A) (fmor (cm_fun F) u).
 
-  (** [F] on a term with its type. *)
-  Definition cm_total {Δ : C} (z : total_tm_ob M Δ) : total_tm_ob N (cm_fun F Δ)
-    := (cm_ty F z.1; cm_tm F z.2).
-
-  Lemma cm_total_fmor {Δ Θ : C} (s : hom Θ Δ) (z : total_tm_ob M Δ)
-    : cm_total (total_tm_fmor M s z) = total_tm_fmor N (fmor (cm_fun F) s) (cm_total z).
-  Proof. exact (path_sigma' _ (cm_ty_subst F s z.1) (cm_tm_subst F s z.1 z.2)). Qed.
+  (** [F] on a term with its type ([CwFMorphism]). *)
+  Local Notation cm_total := (cm_total F).
+  Local Notation cm_total_fmor := (cm_total_fmor F).
 
   (** [F u] read by [N]'s comprehension is [F u] read by [F p] and [F q]. *)
   Lemma cm_ext_mor {Γ Δ : C} {A : cwf_ty M Γ} (u : hom Δ (cwf_ext M Γ A))
