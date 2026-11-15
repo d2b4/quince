@@ -112,7 +112,13 @@ maintain status columns. Pitfalls met while proving are in
   alone twice at 580 s, each shard taking about 100 s (shards 6 and 7
   timed alone, the new theorems 2 s), with the machine mostly idle;
   `timeout 1800 dune build -j1 audit/Assumptions.out` in the background
-  took 11 min 38 s and exited 0, then `verify.py` passed in 16 s. The
+  took 11 min 38 s and exited 0, then `verify.py` passed in 16 s.
+  Again 2026-11-14, after `Analysis/LineDerivative` gained an import and a
+  lemma: `verify.py` timed out twice and `dune build -j8` once at 540 s, each
+  time in the audit only; the twelve shards timed alone, one after another,
+  took 9, 27, 36, 115, 53, 10, 100, 81, 32, 67, 16 and 70 s, 616 s in all,
+  so no shard hangs and the sum alone passes the bound. The
+  background `-j1` build of the audit, then `verify.py`, as above. The
   audit no longer fits `verify.py`'s 570 s bound: split the action or
   run only the shards whose modules changed.
 - 2026-10-23: `make verify`'s `dune build -j8` was killed (signal KILL)

@@ -1,17 +1,18 @@
 (** The partials of a differential form on an open set are forms, and
-    finite sums of derivatives and of continuous maps. Two maps equal on
+    finite sums of continuous maps. Two maps equal on
     an open set [U] have the same partials at its points, since a
     partial is fixed by the map on a ball. So the partial along [i] of
     the coefficient [z ↦ P u z v] of a multilinear alternating family
     is again multilinear and alternating in [v]: the sum, scalar and
     zero relations the family satisfies on [U] pass to the limit. A
-    finite sum over any finite type of derivable or continuous maps is
-    derivable or continuous, through an enumeration of the type.
+    finite sum over any finite type of continuous maps is continuous,
+    through an enumeration of the type; the derivable case is
+    Analysis/LineDerivative's [derivable_pt_lim_fsum].
 
     Original, over [Differential/Forms] and [Analysis/PartialIncrement].
 
     Contents:
-    1. Finite sums of derivatives and of continuous maps
+    1. Finite sums of continuous maps
     2. The partials of a form are forms
 
     Layer: Differential.
@@ -31,21 +32,11 @@ From Quince.Differential Require Import Forms.
 
 Local Open Scope hierarchy_scope.
 
-(** * 1. Finite sums of derivatives and of continuous maps *)
+(** * 1. Finite sums of continuous maps *)
 
 Section FiniteSums.
 
   Context `{Funext}.
-
-  Lemma derivable_pt_lim_fsum {X : Type} `{Finite X} (F : X -> R -> R) (L : X -> R) (t : R)
-    (h : forall x, derivable_pt_lim (F x) t (L x))
-    : derivable_pt_lim (fun s => fsum (fun x => F x s)) t (fsum L).
-  Proof.
-    refine (Trunc_rec (fun e => _) (merely_equiv_fin X)).
-    rewrite (fsum_enum _ e L).
-    refine (derivable_pt_lim_ext _ _ _ _ (fun s => (fsum_enum _ e (fun x => F x s))^) _).
-    exact (derivable_pt_lim_sum_fin _ _ _ t (fun j => h _)).
-  Qed.
 
   Lemma continuous_at_vec_fsum {X : Type} `{Finite X} {n m : nat}
     (F : X -> fvec (R := R) n -> fvec (R := R) m) (x : fvec n)

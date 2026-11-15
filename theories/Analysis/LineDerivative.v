@@ -2,7 +2,8 @@
     [g] at [x + t h] gives [s ↦ f (x + s h)] the derivative [g · h] at
     [t]: the directional derivative of section 1 of
     Analysis/DirectionalDerivative, moved from [0] to [t]. Derivatives
-    of finite sums over [Fin n] are the sums of the derivatives. If the
+    of finite sums over [Fin n], or over any finite type, are the sums
+    of the derivatives. If the
     partials [y ↦ D y j] have gradients [H y j] along the line, then
     [s ↦ D (x + s h) · h] has the derivative [hᵀ H h] there, the
     quadratic form of section 11's Semidefinite.
@@ -19,10 +20,10 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types.
+From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import FinSets Operations Notations.
 From Quince.Reals Require Import Axioms Ring.
-From Quince.Combinatorics Require Import ListSum.
+From Quince.Combinatorics Require Import ListSum FiniteTypes FiniteSum.
 From Quince.Algebra Require Import Module FreeModule Matrix MatrixRing.
 From Quince.LinearAlgebra Require Import DotProduct Semidefinite.
 From Quince.Analysis Require Import Derivatives FrechetDerivative DirectionalDerivative Gradient
@@ -71,6 +72,18 @@ Section LineDerivative.
                (IH (fun j => phi (inl j)) (fun j => l (inl j)) (fun j => hp (inl j)))
                (hp (inr tt))).
   Qed.
+
+  (** Over any finite type, through an enumeration. *)
+  Lemma derivable_pt_lim_fsum {X : Type} `{Finite X} (F : X -> R -> R) (L : X -> R) (t : R)
+    (h : forall x, derivable_pt_lim (F x) t (L x))
+    : derivable_pt_lim (fun s => fsum (fun x => F x s)) t (fsum L).
+  Proof.
+    refine (Trunc_rec (fun e => _) (merely_equiv_fin X)).
+    rewrite (fsum_enum _ e L).
+    refine (derivable_pt_lim_ext _ _ _ _ (fun s => (fsum_enum _ e (fun x => F x s))^) _).
+    exact (derivable_pt_lim_sum_fin _ _ _ t (fun j => h _)).
+  Qed.
+
 
   (** * 3. The gradient along a line *)
 
