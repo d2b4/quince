@@ -23,7 +23,7 @@
     Algorithms*, draft of January 31, 2022, chapter 11; nothing copied.
     This is theorem 1's start-state formulation only, for [γ < 1],
     finitely many states and one real parameter; its average-reward
-    formulation is not proved.
+    formulation is MDP/PolicyGradientAverage.
 
     Contents:
     1. The value difference of two policies
