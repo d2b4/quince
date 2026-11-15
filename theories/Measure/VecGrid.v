@@ -34,7 +34,7 @@ From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat
 From Quince.Hierarchy Require Import Fin Operations Notations Orders HPropLattice Subsets
   DiagonalSum.
 From Quince.Combinatorics Require Import FiniteTypes.
-From Quince.Algebra Require Import FinQuotient.
+From Quince.Hierarchy Require Import FinQuotient.
 From Quince.Reals Require Import Axioms Derived Dist.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import FreeModule.

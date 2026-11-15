@@ -24,7 +24,7 @@
     3. Maps out of families of classes
     4. Finite choice for mere inhabitants
 
-    Layer: Algebra.
+    Layer: Hierarchy.
 
     License: MIT (this repository's LICENSE). Original. *)
 

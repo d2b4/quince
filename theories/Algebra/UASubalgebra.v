@@ -36,8 +36,8 @@
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
 From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import FinSets.
-From Quince.Algebra Require Import FinQuotient UAlgebra UAHom.
+From Quince.Hierarchy Require Import FinSets FinQuotient.
+From Quince.Algebra Require Import UAlgebra UAHom.
 
 (** * 1. Predicates closed under the operations *)
 

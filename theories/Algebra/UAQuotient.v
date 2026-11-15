@@ -35,8 +35,8 @@
 
 From HoTT Require Import Basics Types Truncations.Core
   Truncations.Connectedness Colimits.Quotient.
-From Quince.Hierarchy Require Import FinSets Orders.
-From Quince.Algebra Require Import FinQuotient UAlgebra UAHom UACongruence.
+From Quince.Hierarchy Require Import FinSets Orders FinQuotient.
+From Quince.Algebra Require Import UAlgebra UAHom UACongruence.
 
 Section QuotientAlgebra.
 
