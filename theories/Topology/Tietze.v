@@ -35,11 +35,10 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle
   Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations DependentChoice Smallness.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Dist
-  Pow.
+From Quince.Hierarchy Require Import Notations DependentChoice.
+From Quince.Reals Require Import Axioms Derived Ring Abs AbsTriangle Dist Pow.
 From Quince.Numbers Require Import Linarith.
-From Quince.Analysis Require Import Sequences PowLimit CauchyComplete.
+From Quince.Analysis Require Import PowLimit CauchyComplete.
 From Quince.Topology Require Import Space Compact ContinuousMap RealMetric Normal
   UrysohnStages RealSpace Subspace TietzeStep.
 

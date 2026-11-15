@@ -28,8 +28,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets.
-From Quince.Reals Require Import Axioms Derived Order Inequalities MinMax Dist.
+From Quince.Hierarchy Require Import Notations HPropLattice Subsets.
+From Quince.Reals Require Import Axioms Derived MinMax Dist.
 From Quince.Analysis Require Import Continuity ExtremeValue IntermediateValue.
 From Quince.Numbers Require Import Linarith.
 From Quince.Topology Require Import Space Metric RealMetric CompactInterval Connected.

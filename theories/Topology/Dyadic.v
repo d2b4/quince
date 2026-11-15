@@ -22,7 +22,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations.
+From Quince.Hierarchy Require Import Notations.
 From Quince.Combinatorics Require Import NatDouble.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Archimedean.
 From Quince.Analysis Require Import HalfPow.

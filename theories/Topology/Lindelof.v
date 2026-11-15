@@ -22,8 +22,8 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Universes.TruncType.
-From Quince.Hierarchy Require Import Operations Subsets Projective.
+From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
+From Quince.Hierarchy Require Import Subsets Projective.
 From Quince.Topology Require Import Space Base.
 
 Section Lindelof.

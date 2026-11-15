@@ -27,8 +27,8 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core Universes.TruncType ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Orders.
+From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
+From Quince.Hierarchy Require Import Notations.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import PolyFun.

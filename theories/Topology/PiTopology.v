@@ -28,9 +28,9 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core Universes.TruncType.
-From Quince.Hierarchy Require Import List Operations Notations HPropLattice Subsets LatticeHom.
-From Quince.Topology Require Import Space Base Interior CompactProductTop Filter FilterLimit.
+From HoTT Require Import Basics Types Truncations.Core.
+From Quince.Hierarchy Require Import List Notations Subsets LatticeHom.
+From Quince.Topology Require Import Space Base Interior Filter FilterLimit.
 
 Local Open Scope hierarchy_scope.
 

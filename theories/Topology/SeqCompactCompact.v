@@ -38,15 +38,13 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core Universes.TruncType
-  ExcludedMiddle.
-From Quince.Hierarchy Require Import List ListTheory Operations Notations Orders
-  HPropLattice Subsets Projective.
-From Quince.Reals Require Import Axioms Derived Order Inequalities Archimedean.
+From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core ExcludedMiddle.
+From Quince.Hierarchy Require Import List Notations Subsets Projective.
+From Quince.Reals Require Import Axioms Derived Archimedean.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences MonotoneSubsequence.
-From Quince.Topology Require Import Space Filter FilterConstructions FilterLimit Metric MetricLimit
-  Compact CompleteMetric ClosedLimit CompactMetric SeqCompact.
+From Quince.Topology Require Import Space Metric MetricLimit Compact CompleteMetric ClosedLimit
+  CompactMetric SeqCompact.
 
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.

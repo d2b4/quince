@@ -22,9 +22,8 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Operations Notations Orders
- OrderedSquares.
+From HoTT Require Import Basics.
+From Quince.Hierarchy Require Import Operations Notations.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
 From Quince.Algebra Require Import Module Convex.
 From Quince.Analysis Require Import Sequences.

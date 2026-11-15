@@ -41,8 +41,8 @@ From Quince.Hierarchy Require Import Notations Subsets DependentChoice.
 From Quince.Reals Require Import Axioms Derived Inequalities Archimedean MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences.
-From Quince.Topology Require Import Space FilterConstructions FilterLimit Metric MetricLimit
-  Compact CompleteMetric ClosedLimit Dense.
+From Quince.Topology Require Import Space FilterConstructions FilterLimit Metric Compact
+  CompleteMetric ClosedLimit Dense.
 
 Local Open Scope hierarchy_scope.
 

@@ -23,8 +23,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import List Operations Notations Subsets.
-From Quince.Reals Require Import Axioms Derived Ring Order.
+From Quince.Hierarchy Require Import Notations Subsets.
+From Quince.Reals Require Import Axioms.
 From Quince.Numbers Require Import Linarith.
 From Quince.Topology Require Import Space Metric Compact.
 

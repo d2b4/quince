@@ -29,8 +29,8 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core Universes.TruncType ExcludedMiddle.
-From Quince.Hierarchy Require Import List ListLength Operations Notations HPropLattice Subsets.
+From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
+From Quince.Hierarchy Require Import List ListLength Notations Subsets.
 From Quince.Topology Require Import Space Compact Filter FilterConstructions FilterLimit
   Ultrafilter.
 

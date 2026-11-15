@@ -24,13 +24,12 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core Universes.TruncType Universes.HSet
-  Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets.
-From Quince.Reals Require Import Axioms Derived Order Inequalities Dist.
+From HoTT Require Import Basics Types Truncations.Core Universes.HSet Spaces.Nat.Core.
+From Quince.Hierarchy Require Import Notations.
+From Quince.Reals Require Import Axioms Derived Inequalities Dist.
 From Quince.Analysis Require Import Sequences CauchyComplete.
-From Quince.Topology Require Import Space Filter FilterConstructions FilterLimit Metric
-  MetricLimit RealMetric.
+From Quince.Topology Require Import Space FilterConstructions FilterLimit Metric MetricLimit
+  RealMetric.
 
 Local Open Scope hierarchy_scope.
 

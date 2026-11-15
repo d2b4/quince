@@ -22,8 +22,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import List Operations Notations Lattice BooleanAlgebra
-  LatticeHom HPropLattice Subsets.
+From Quince.Hierarchy Require Import List Operations Notations BooleanAlgebra LatticeHom Subsets.
 From Quince.Topology Require Import Filter Ultrafilter.
 
 Local Open Scope hierarchy_scope.

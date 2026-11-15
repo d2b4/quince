@@ -29,15 +29,14 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders Monoid Group OrderedRing
- OrderedSquares HPropLattice Subsets.
+From HoTT Require Import Basics Truncations.Core.
+From Quince.Hierarchy Require Import Operations Notations Monoid Group OrderedRing.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Dist.
-From Quince.Algebra Require Import Subgroup KernelImage Module ModuleHom Submodule.
+From Quince.Algebra Require Import KernelImage Module ModuleHom Submodule.
 From Quince.Numbers Require Import Linarith.
 From Quince.LinearAlgebra Require Import InnerProduct.
-From Quince.Topology Require Import Space FilterLimit Metric MetricLimit RealMetric Compact InnerNorm Parallelogram
-  MetricClosed.
+From Quince.Topology Require Import Space FilterLimit Metric MetricLimit RealMetric Compact
+  InnerNorm MetricClosed.
 
 Local Open Scope hierarchy_scope.
 

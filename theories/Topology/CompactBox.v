@@ -37,12 +37,10 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core Universes.TruncType
-  ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets FinSnoc Operations Notations Orders
-  HPropLattice Subsets.
+From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
+From Quince.Hierarchy Require Import FinSets FinSnoc Notations Subsets.
 From Quince.Combinatorics Require Import FiniteTypes.
-From Quince.Reals Require Import Axioms Derived Ring Order MinMax Dist.
+From Quince.Reals Require Import Axioms Derived MinMax Dist.
 From Quince.Numbers Require Import Linarith.
 From Quince.Topology Require Import Space Metric MetricLimit RealMetric Compact MetricCompact
   CompactInterval SupMetric ProductTopology CompactProduct.

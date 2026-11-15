@@ -21,9 +21,9 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core Universes.TruncType.
-From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets.
-From Quince.Reals Require Import Axioms Order MinMax.
+From HoTT Require Import Basics Truncations.Core.
+From Quince.Hierarchy Require Import Notations.
+From Quince.Reals Require Import Axioms MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Topology Require Import Space ProductTopology Metric Compact CompactProduct
   CompactProductTop.

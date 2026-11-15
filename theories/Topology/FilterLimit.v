@@ -40,8 +40,8 @@
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)
 
-From HoTT Require Import Basics Types Truncations.Core Universes.TruncType Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets.
+From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
+From Quince.Hierarchy Require Import Notations Subsets.
 From Quince.Topology Require Import Space Filter FilterConstructions.
 
 Local Open Scope hierarchy_scope.

@@ -36,16 +36,13 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle
   Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders
- OrderedSquares HPropLattice Subsets Projective.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Archimedean Completeness.
+From Quince.Hierarchy Require Import Operations Notations OrderedSquares Projective.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Archimedean.
 From Quince.Algebra Require Import Module Convex.
-From Quince.Analysis Require Import Sequences IntervalCover.
 From Quince.Numbers Require Import Linarith.
 From Quince.LinearAlgebra Require Import InnerProduct.
-From Quince.Topology Require Import Space Filter FilterConstructions FilterLimit Metric
-  MetricLimit Compact CompleteMetric ClosedLimit InnerNorm Hilbert Parallelogram NearestPoint
-  DistSet.
+From Quince.Topology Require Import Space Metric Compact CompleteMetric ClosedLimit InnerNorm
+  Hilbert Parallelogram NearestPoint DistSet.
 
 Local Open Scope hierarchy_scope.
 

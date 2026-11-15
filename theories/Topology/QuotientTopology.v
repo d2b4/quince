@@ -25,8 +25,8 @@
 
 From HoTT Require Import Basics Types Truncations.Core Truncations.Connectedness
   Colimits.Quotient.
-From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets.
-From Quince.Topology Require Import Space Compact Connected.
+From Quince.Hierarchy Require Import Notations Subsets.
+From Quince.Topology Require Import Space Connected.
 
 Local Open Scope hierarchy_scope.
 

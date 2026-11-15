@@ -21,14 +21,13 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders Monoid Group Ring Field OrderedRing
-  OrderedField OrderedSquares.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs.
+From HoTT Require Import Basics Truncations.Core.
+From Quince.Hierarchy Require Import Operations Notations Monoid Group OrderedSquares.
+From Quince.Reals Require Import Axioms Derived Ring Inequalities Abs.
 From Quince.Algebra Require Import Module Bilinear.
 From Quince.Numbers Require Import Linarith.
 From Quince.LinearAlgebra Require Import InnerProduct.
-From Quince.Topology Require Import InnerNorm Parallelogram LinearFunctional.
+From Quince.Topology Require Import InnerNorm LinearFunctional.
 
 Local Open Scope hierarchy_scope.
 

@@ -31,14 +31,13 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import List Operations Notations Orders Subsets.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle MinMax.
+From Quince.Hierarchy Require Import List Notations.
+From Quince.Reals Require Import Axioms Derived Ring Inequalities Abs AbsTriangle MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import FreeModule.
-From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm InnerProduct.
+From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm.
 From Quince.Analysis Require Import FrechetDerivative Gradient.
-From Quince.Topology Require Import Space Metric RealMetric Compact RealContinuous InnerNorm
-  Hilbert.
+From Quince.Topology Require Import Space Metric RealMetric Compact RealContinuous InnerNorm.
 
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.

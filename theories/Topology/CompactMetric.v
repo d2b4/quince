@@ -31,10 +31,9 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core Universes.TruncType.
-From Quince.Hierarchy Require Import List ListTheory Operations Notations Orders
-  HPropLattice Subsets.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
+From HoTT Require Import Basics Truncations.Core.
+From Quince.Hierarchy Require Import List ListTheory Notations Subsets.
+From Quince.Reals Require Import Axioms.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences.
 From Quince.Topology Require Import Space Metric Compact MetricCompact.

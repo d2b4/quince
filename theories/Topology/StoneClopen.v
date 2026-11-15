@@ -31,9 +31,9 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Universes.HSet Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import List Operations Notations Lattice BooleanAlgebra
-  LatticeHom HPropLattice Subsets.
-From Quince.Topology Require Import Space Base Compact Stone.
+From Quince.Hierarchy Require Import List Operations Notations Lattice BooleanAlgebra LatticeHom
+  Subsets.
+From Quince.Topology Require Import Space Compact Stone.
 
 Local Open Scope hierarchy_scope.
 

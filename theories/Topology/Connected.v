@@ -25,7 +25,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets.
+From Quince.Hierarchy Require Import Notations Subsets.
 From Quince.Topology Require Import Space Compact.
 
 Local Open Scope hierarchy_scope.

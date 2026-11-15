@@ -39,15 +39,14 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Orders Monoid Group
- OrderedSquares HPropLattice Subsets Projective.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
+From HoTT Require Import Basics Truncations.Core ExcludedMiddle.
+From Quince.Hierarchy Require Import Operations Notations Monoid Group OrderedSquares Projective.
+From Quince.Reals Require Import Axioms Derived Ring Order.
 From Quince.Algebra Require Import Subgroup Module Submodule Convex.
 From Quince.Numbers Require Import Linarith.
 From Quince.LinearAlgebra Require Import InnerProduct.
-From Quince.Topology Require Import Space Metric Compact CompleteMetric InnerNorm
-  Hilbert Parallelogram NearestPoint NearestExists.
+From Quince.Topology Require Import Space Metric Compact InnerNorm Hilbert Parallelogram
+  NearestPoint NearestExists.
 
 Local Open Scope hierarchy_scope.
 

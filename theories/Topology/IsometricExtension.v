@@ -21,12 +21,11 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Projective.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist Archimedean.
+From Quince.Hierarchy Require Import Notations Projective.
+From Quince.Reals Require Import Axioms Derived Inequalities Dist Archimedean.
 From Quince.Analysis Require Import Sequences.
 From Quince.Numbers Require Import Linarith.
-From Quince.Topology Require Import Space Filter FilterConstructions FilterLimit Metric MetricLimit
-  RealMetric CompleteMetric.
+From Quince.Topology Require Import Metric MetricLimit RealMetric CompleteMetric.
 
 Local Open Scope hierarchy_scope.
 

@@ -25,8 +25,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Operations Notations Orders Monoid Group Ring Field OrderedRing
-  OrderedField OrderedSquares.
+From Quince.Hierarchy Require Import Operations Notations Monoid Group OrderedSquares.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
 From Quince.Algebra Require Import Module Convex.
 From Quince.Analysis Require Import Sequences.

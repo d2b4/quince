@@ -31,16 +31,15 @@
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 
-From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import FinSets Operations Notations Orders
-  OrderedSquares HPropLattice Subsets.
+From HoTT Require Import Basics Truncations.Core.
+From Quince.Hierarchy Require Import FinSets Operations Notations.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist.
 From Quince.Combinatorics Require Import ListSum FiniteSumRing.
 From Quince.Algebra Require Import Module FreeModule.
 From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm InnerProduct.
 From Quince.Analysis Require Import Sqrt.
-From Quince.Topology Require Import Space Filter FilterConstructions FilterLimit Metric
-  MetricLimit RealMetric CompleteMetric InnerNorm.
+From Quince.Topology Require Import Space Filter FilterConstructions Metric MetricLimit RealMetric
+  CompleteMetric InnerNorm.
 
 Local Open Scope hierarchy_scope.
 

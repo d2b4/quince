@@ -99,18 +99,3 @@ reading lists of sections 22–32, with proof ideas, are under
 ## Known defects, in the order the process takes them
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
-
-**S12-22.** 343 imports in 75 of the 84 files under `theories/Topology/` are not used:
-each file compiles against the built tree with any one of them removed (checked
-2026-11-15 by removing one module from a `Require Import` line of a scratch copy at a
-time). Most are `Hierarchy`'s `Operations`, `HPropLattice` and `Orders`, HoTT's
-`Universes.TruncType` and `Types`, and `Reals`' `Order`, `Ring` and `Derived`; a few are
-`Topology/` files, such as `Filter`, `FilterLimit` and `MetricLimit` in
-`SeqCompactCompact` and `NearestExists`. The review's commit message (`Review: section 12`,
-2026-11-15) lists them file by file. What fixing it gains: each file imports what it uses
-(`docs/standards/imports-and-layers.md`), and dune rebuilds fewer files after an edit to
-`Hierarchy/` or `Reals/`. Nothing builds on the extra imports, since `Require Import` does
-not pass them on and no file in `Topology/` uses `Require Export`. Fix, in one batch:
-drop each file's listed imports together, rebuild it, and restore any one the build then
-asks for (two can each supply the same name, so a pair removable one at a time may not
-be removable together).

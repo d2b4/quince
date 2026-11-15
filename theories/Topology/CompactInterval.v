@@ -25,16 +25,12 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core Universes.TruncType
-  ExcludedMiddle.
-From Quince.Hierarchy Require Import List Operations Notations Orders
-  HPropLattice Subsets.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities MinMax Abs Dist
-  Completeness.
+From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
+From Quince.Hierarchy Require Import List Notations Subsets.
+From Quince.Reals Require Import Axioms Derived Inequalities MinMax Abs Dist Completeness.
 From Quince.Analysis Require Import Sequences Continuity IntervalCover.
 From Quince.Numbers Require Import Linarith.
-From Quince.Topology Require Import Space Base Metric MetricLimit RealMetric Compact
-  MetricCompact RealContinuous.
+From Quince.Topology Require Import Metric RealMetric Compact MetricCompact RealContinuous.
 
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.

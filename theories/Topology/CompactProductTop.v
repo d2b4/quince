@@ -32,13 +32,12 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core Universes.TruncType ExcludedMiddle.
-From Quince.Hierarchy Require Import List ListTheory FinSets Operations Notations
-  Orders HPropLattice Subsets LatticeHom.
+From HoTT Require Import Basics Truncations.Core ExcludedMiddle.
+From Quince.Hierarchy Require Import List ListTheory FinSets Notations Subsets LatticeHom.
 From Quince.Combinatorics Require Import ListConcat.
 From Quince.Reals Require Import Axioms Dist.
-From Quince.Topology Require Import Space Base ProductTopology Metric RealMetric Compact
-  CompactInterval CompactBox.
+From Quince.Topology Require Import Space ProductTopology Metric RealMetric Compact CompactInterval
+  CompactBox.
 
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.

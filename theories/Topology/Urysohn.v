@@ -27,13 +27,12 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets
-  DependentChoice.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist.
+From Quince.Hierarchy Require Import Notations DependentChoice.
+From Quince.Reals Require Import Axioms Derived Ring.
 From Quince.Numbers Require Import Linarith.
-From Quince.Analysis Require Import IntervalCover HalfPow.
-From Quince.Topology Require Import Space Compact Metric RealMetric DistSet Normal Dyadic
-  UrysohnStages RealSpace.
+From Quince.Analysis Require Import HalfPow.
+From Quince.Topology Require Import Space Compact RealMetric DistSet Normal Dyadic UrysohnStages
+  RealSpace.
 
 Local Open Scope hierarchy_scope.
 

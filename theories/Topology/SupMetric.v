@@ -25,15 +25,13 @@
 
     License: MIT (this repository's LICENSE). *)
 
-From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets Operations Notations Orders
-  HPropLattice Subsets.
+From HoTT Require Import Basics Truncations.Core Spaces.Nat.Core.
+From Quince.Hierarchy Require Import FinSets Notations.
 From Quince.Combinatorics Require Import FiniteTypes.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist.
+From Quince.Reals Require Import Axioms Derived Inequalities Dist.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import FiniteMax.
-From Quince.Topology Require Import Space Filter FilterConstructions FilterLimit Metric
-  MetricLimit RealMetric CompleteMetric.
+From Quince.Topology Require Import Metric MetricLimit RealMetric CompleteMetric.
 Local Open Scope hierarchy_scope.
 
 Section SupMetric.

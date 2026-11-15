@@ -24,13 +24,11 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core Universes.TruncType
-  Spaces.Nat.Core.
-From Quince.Hierarchy Require Import List Operations Notations HPropLattice
-  Subsets.
-From Quince.Reals Require Import Axioms Derived Order Inequalities MinMax Archimedean.
+From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
+From Quince.Hierarchy Require Import List Notations Subsets.
+From Quince.Reals Require Import Axioms Derived Inequalities MinMax Archimedean.
 From Quince.Analysis Require Import Sequences.
-From Quince.Topology Require Import Space Base Metric Compact.
+From Quince.Topology Require Import Space Metric Compact.
 
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.

@@ -26,9 +26,8 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core Universes.TruncType.
-From Quince.Hierarchy Require Import List ListTheory Operations Notations
-  HPropLattice CompleteLattice Subsets.
+From HoTT Require Import Basics Types Truncations.Core.
+From Quince.Hierarchy Require Import List ListTheory Operations Notations Subsets.
 From Quince.Topology Require Import Space Base.
 
 Local Open Scope hierarchy_scope.

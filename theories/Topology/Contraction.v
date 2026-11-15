@@ -30,12 +30,12 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core Universes.TruncType Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist Pow.
+From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
+From Quince.Hierarchy Require Import Notations.
+From Quince.Reals Require Import Axioms Derived Ring Inequalities Abs Dist Pow.
 From Quince.Analysis Require Import Sequences LimitAlgebra PowLimit.
-From Quince.Topology Require Import Space Filter FilterConstructions FilterLimit Metric
-  MetricLimit RealMetric CompleteMetric.
+From Quince.Topology Require Import Space FilterConstructions FilterLimit Metric MetricLimit
+  RealMetric CompleteMetric.
 
 Local Open Scope hierarchy_scope.
 

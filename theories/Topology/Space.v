@@ -38,9 +38,8 @@
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)
 
-From HoTT Require Import Basics Types Truncations.Core Universes.TruncType.
-From Quince.Hierarchy Require Import FinSets Operations Notations
-  HPropLattice CompleteLattice Subsets.
+From HoTT Require Import Basics Types Truncations.Core.
+From Quince.Hierarchy Require Import FinSets Operations Notations Subsets.
 
 Local Open Scope hierarchy_scope.
 
