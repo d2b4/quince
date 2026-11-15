@@ -100,14 +100,3 @@ reading lists of sections 22–32, with proof ideas, are under
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-**S2-18.** `Numbers/ApproxIVTUnit` imports five modules it compiles without, removed
-together against the built tree: `Apartness`, `Group`, `OrderedRing` and `OrderedField`
-(from `Quince.Hierarchy`) and `RationalsOrder` (from `Quince.Numbers`). The other six files
-section 2 gained since its last review (`Algebra/FracField`, `FracFieldLift`,
-`Numbers/IntPseudoOrder`, `BookOrderedField`, `BookOrderedFieldConverse`,
-`CutsBookOrderedField`) need every import they name.
-
-What fixing it gains: the file names only the modules it uses
-([imports-and-layers.md](standards/imports-and-layers.md)). What builds on it: no file
-imports `ApproxIVTUnit`, so nothing further up relies on these. Fix, in one batch: drop the
-five names and rebuild the file.

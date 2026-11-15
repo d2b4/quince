@@ -27,10 +27,9 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders Apartness Monoid Group Ring ApartRing
- PseudoOrder PseudoOrderedRing LatticeOfOrder ConstructiveOrderedField OrderedRing
- OrderedField.
-From Quince.Numbers Require Import Rationals RationalsOrder RationalsConstructive
+From Quince.Hierarchy Require Import Operations Notations Orders Monoid Ring ApartRing
+ PseudoOrder PseudoOrderedRing LatticeOfOrder ConstructiveOrderedField.
+From Quince.Numbers Require Import Rationals RationalsConstructive
  RationalsOrderedField RationalsMinMax RationalsTactic OfQConstructive QPos
  ConstructiveReals ApproxIVT Cuts CutsRing CutsApart CutsMinMax CutsConstructiveField
  CutsConstructiveReals.
