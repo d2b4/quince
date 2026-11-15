@@ -100,6 +100,7 @@ Axler, *Measure, Integration & Real Analysis*, GTM 282 (2020), author's PDF date
 | `theories/Fourier/Inversion.v` | matches | the same, 11.76, p. 374, rendered; Mathlib's `Analysis.Fourier.Inversion`, `Integrable.fourierInv_fourier_eq` | Mathlib's statement at a continuity point; Axler's almost-everywhere form is named as `Fourier/InversionAE`'s |
 | `theories/Fourier/GaussL1.v` | differs, says so | Axler, *Measure, Integration & Real Analysis*, GTM 282 (2020), author's PDF dated 12 June 2026, 11.74 and its proof, p. 373, rendered | the argument of 11.74 at `p = 1`, the Gaussian for the Poisson kernel, as the header says; the rest is row (a4c) |
 | `theories/Measure/ShearedPlane.v` | differs, says so | the same, 11.74 and its proof, p. 373, rendered | the steps of 11.74's proof on the plane that name no kernel; the row of `Fourier/GaussL1`, split on 2026-11-14 |
+| `theories/Measure/ShearedPlaneLimit.v` | differs, says so | the same, 11.74 and its proof, p. 373, rendered | sections 2 and 3 of `Measure/ShearedPlane`, split from it on 2026-11-15; its row's reading carries over |
 | `theories/Fourier/InversionAE.v` | matches | the same, 11.76 and 11.80, pp. 374–375, rendered | both statements as Axler's; the Gaussian in his proof's place, as the header says |
 | `theories/Fourier/TranslatePairing.v` | differs, says so | the same, 11.74, p. 373, and the proof of 11.82, pp. 375–376, rendered | a step, the role of 11.74 at `p = 2`, as the header says |
 | `theories/Fourier/GaussPlane.v` | matches | none | cites no work |

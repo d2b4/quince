@@ -4,7 +4,7 @@
     Tonelli gives [‖h ∗ K_e − h‖₁ ≤ ∫ G(u) ‖h(· − e u) − h‖₁ du], which tends to [0] by continuity
     of translation ([lp_translate_small]) and dominated convergence ([plane_iterated_cv]). This is
     the argument of Axler's 11.74, with the Gaussian in place of the Poisson kernel. The steps on
-    the plane that name no kernel are in [Measure/ShearedPlane].
+    the plane that name no kernel are in [Measure/ShearedPlane] and [Measure/ShearedPlaneLimit].
 
     Most lemmas here take their own [HasTrChoice] binder, and some proofs pass [integrable_lift],
     [choice_relevel] and [integral_relevel] explicitly. These repeat a fact at another universe
@@ -30,7 +30,8 @@ From Quince.Measure Require Import Borel ExtendedReal ExtendedArith ExtendedSeri
   MeasurableExtended Measure Integral IntegralAdditive IntegralScaling MeasurableReal Integrable
   IntegralLinear LpIntegrable LebesgueBorel IntegralTranslate IntegralDilate DominatedConvergence
   TranslateContinuous ProductSigma ProductMeasure ProductSigmaFinite Tonelli Fubini LebesgueVec
-  LinearChange ChangeOfVariables ComplexIntegral ComplexFubini ShearedPlane.
+  LinearChange ChangeOfVariables ComplexIntegral ComplexFubini ShearedPlane
+  ShearedPlaneLimit.
 From Quince.Fourier Require Import Gaussian GaussKernel GaussApprox.
 
 Local Open Scope hierarchy_scope.

@@ -94,7 +94,7 @@ point `v` where `f` is continuous.
    (`bounded_near_cv`), and the kernel is at most `e / (π d²)` on the rest (`vanishing_near_cv`).
 7. Axler's almost-everywhere form landed as (a4b) on 2026-11-06, `Fourier/GaussL1`
    (`gauss_approx_l1_real`, `gauss_approx_l1`), with its steps on the plane in
-   `Measure/ShearedPlane` (`integrable_sheared_gen`, `plane_iterated_cv`) and `Fourier/InversionAE` (`fourier_inversion`,
+   `Measure/ShearedPlane` (`integrable_sheared_gen`), `Measure/ShearedPlaneLimit` (`plane_iterated_cv`) and `Fourier/InversionAE` (`fourier_inversion`,
    `fourier_injective`). `gauss_approx_l1_real` is Tonelli on the sheared integrand, then step 1's
    continuity of translation and dominated convergence (`plane_iterated_cv`); a subsequence
    converges almost everywhere (`ae_subseq_of_l1_cv`).

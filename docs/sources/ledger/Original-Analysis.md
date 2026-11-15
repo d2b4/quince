@@ -479,7 +479,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Fourier/GaussKernel.v` | original over `Fourier/Gaussian`, `Fourier/Multiplication`; Mathlib's `Analysis.Fourier.Inversion` for the shape |
 | `theories/Fourier/GaussApprox.v` | original over `Fourier/GaussKernel`, `Measure/DominatedConvergence`; Mathlib's `Analysis.Fourier.Inversion` for the shape |
 | `theories/Fourier/Inversion.v` | original over `Fourier/GaussApprox`; Mathlib's `Analysis.Fourier.Inversion` for the statement at a continuity point; Axler (2020), 11.76, states the almost-everywhere form, in `Fourier/InversionAE` |
-| `theories/Fourier/GaussL1.v` | original over `Fourier/GaussApprox`, `Measure/ShearedPlane`, following Axler (2020), 11.74, with the Gaussian in place of the Poisson kernel |
+| `theories/Fourier/GaussL1.v` | original over `Fourier/GaussApprox`, `Measure/ShearedPlane`, `ShearedPlaneLimit`, following Axler (2020), 11.74, with the Gaussian in place of the Poisson kernel |
 | `theories/Fourier/InversionAE.v` | original over `Fourier/GaussL1`, `Fourier/Inversion` and `Measure/L1Subsequence`, following Axler (2020), 11.76 and 11.80, with the Gaussian in place of the Poisson kernel |
 | `theories/Fourier/TranslatePairing.v` | original over `Measure/LpTranslate`, `Measure/TranslateContinuous`, `Measure/L2Inner`, following the role of Axler (2020), 11.74 at `p = 2` in 11.82 |
 | `theories/Fourier/GaussPlane.v` | original over `Fourier/TranslatePairing`, `Measure/Fubini`, `Measure/ShearedPlane`; the Fubini step of `Fourier/GaussL2` |

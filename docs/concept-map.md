@@ -100,17 +100,6 @@ reading lists of sections 22–32, with proof ideas, are under
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-**S13-21.** `Measure/ShearedPlane` has 389 lines against the guideline of 250, in three
-sections of separate subjects: the shear on the plane, integrable (section 1, lines
-52-174), and the difference on the plane with the `L¹` modulus of translation and the
-iterated limit `plane_iterated_cv` (sections 2 and 3, lines 175-389). Seven files of
-`Fourier/` load it (`GaussL1`, `GaussL2`, `GaussPlane`, `InversionAE`, `Plancherel`,
-`PlancherelL2`, `PlancherelLimit`). What fixing it gains: two files under the guideline,
-each loaded only where it is used. Fix, in one batch: move sections 2 and 3, with the
-level-shifting lemmas they use (`Un_cv_relevel`, `choice_relevel`, `integral_relevel`), to
-a new `Measure/ShearedPlaneLimit` over `ShearedPlane`, with its header, ledger row and map
-reference, and import it in the `Fourier/` files that name its declarations.
-
 **S13-22.** 43 imports in 14 of the 24 files added under `Measure/` since the last review
 of section 13 (dc7b8581), each one removable alone with the file still compiling against
 the built tree (not tested together; the other 165 files of the section were not
