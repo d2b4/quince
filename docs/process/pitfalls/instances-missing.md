@@ -153,3 +153,9 @@ is written and when to add one.
   proofs are not convertible. Move along `ap (fun r => @det _ R _ _ _ _ _ r n T)` and
   `path_ishprop` (with `Hierarchy/Ring` imported for `ishprop_iscommutativering`), as
   `Measure/LinearSingular`'s `singular_hyperplane` does (2026-11-14).
+- A lemma taking a second σ-algebra `(M' : Measurable X)` beside the context's `Measurable X`:
+  instance search takes `M'` for every implicit `is_measurable`, `measurable_completion mu E` and
+  `ae`, "The term mN has type @is_measurable X M' N while it is expected to have type
+  @is_measurable X HM N". Bind it as `(M' : (X -> HProp) -> Type)`, which is not a class, and
+  write `@IsSigmaAlgebra X M'`, `@IsMeasure X M' nu`; `IsHProp (M' E)` then needs
+  `@measurable_hprop X M' _ E` before `strip_truncations` (`Measure/CompletionUnique`, 2026-11-14).

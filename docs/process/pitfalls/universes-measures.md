@@ -135,6 +135,13 @@ is written and when to add one.
 
 ## Vectors and `lebesgue_vec`
 
+- A lemma over the completion of `lebesgue_vec n` (`Measure/Completion`) applied with its
+  hypotheses given inline as `fun F mF => lebesgue_vec_linear n A B inv F mF`, "Could not find an
+  instance for IsMeasure (lebesgue_vec n)", and `rewrite` with `completion_measure_eq` on a
+  destructed completed set, "mF has type is_measurable@{..} F while it is expected ...@{..}".
+  `refine` the lemma with `_` for those hypotheses, prove them as goals, and pass each `mF`
+  through `measurable_vec_change`; state the result outside a section, as
+  `Measure/LinearLebesgue` does with `completion_preimage` (2026-11-14).
 - The σ-algebra on `fvec n` at two levels: two `integral (lebesgue_vec n)` that print alike,
   "Unable to unify" (from `integral_diffeo` and `integral_lebesgue_vec_permute`), or
   `IsMeasurableMap` on `fvec n` rejected for "the same" instance, "Could not find an instance",
