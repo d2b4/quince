@@ -421,8 +421,9 @@ the audit log, since the checkers are the same kind of model.
 - Cosmetic: `TypeTheory/DeMorganBool`'s header now says that freeness and
   onto-ness are not proved. `Fourier/KernelProperties`'s header credits
   continuity and the Dirichlet kernel's evenness and periodicity to
-  Proposition 173, which the re-check says does not state them; left for
-  a session that rereads the notes (backlog, 2026-11-11).
+  Proposition 173, which the re-check says does not state them; the
+  header now credits only properties (1) and (2) of the Fejér kernel
+  (S26-10, 2026-11-15).
 
 ## Timing
 

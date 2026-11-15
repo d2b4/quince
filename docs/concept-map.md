@@ -100,20 +100,6 @@ reading lists of sections 22–32, with proof ideas, are under
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-**S26-10.** `Fourier/KernelProperties`'s header says its properties "are those of
-Proposition 173" of the MIT 18.102 notes (Spring 2021, p. 83), and the citation sweep's row
-in [26-fourier.md](sources/citation-sweep/26-fourier.md) marks it "matches" with
-"non-negative, even and of period `2π`, and continuous". The proposition, read on the
-rendered page of the full notes from the course's OCW lecture-notes page, states (1) `K_N ≥
-0` and `K_N (x) = K_N (−x)` and (2) period `2π` for the Fejér kernel only: not continuity,
-and nothing of the Dirichlet kernel, whose `dirichlet_even`, `dirichlet_periodic` and
-`continuity_pt_dirichlet` the file also proves. The 2026-11-11 backlog line found this and
-waited on the notes, which are now known to be on that page. What fixing it gains: a citation
-that credits only what the source states. Fix, in one batch: the header credits
-Proposition 173 (1) and (2) for `fejer_nonneg`, `fejer_even` and `fejer_periodic` and calls
-the rest original steps; the sweep row and the ledger row in `Original-Analysis` say the
-same; the backlog line goes.
-
 **S26-11.** The hint for section 26's Fourier transform (b),
 [hints/26-fourier.md](hints/26-fourier.md), was last edited by the batch that landed (b2)
 (9d03ccb0) and still reads as a plan for it: its Route ends "What is left is (b2)", its step 5

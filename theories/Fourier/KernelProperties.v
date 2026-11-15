@@ -2,10 +2,14 @@
     closed forms in [Fourier/FejerKernel]; both kernels are even, of period [2π] and
     continuous.
 
-    Original over [Fourier/FejerKernel]. The properties are those of Proposition 173 in
-    C. Rodriguez's MIT 18.102 lecture notes by A. Lin (Spring 2021), lecture of April 15,
-    p. 83, read on the rendered page. The proofs here go through the closed forms and the
-    definitions rather than following theirs.
+    Original over [Fourier/FejerKernel]. [fejer_nonneg], [fejer_even] and [fejer_periodic]
+    are properties (1) and (2) of the Fejér kernel in Proposition 173 of C. Rodriguez's
+    MIT 18.102 lecture notes by A. Lin (Spring 2021, complete notes from OCW), lecture of
+    April 15, p. 83, read on the rendered page; the proofs here go through the closed forms
+    and the definitions rather than following theirs. The proposition states nothing of the
+    Dirichlet kernel or of continuity: the text after Proposition 170 (p. 81) says, without
+    proof, that the Dirichlet kernel is continuous. [dirichlet_even], [dirichlet_periodic],
+    the continuity of both kernels and the remaining lemmas are original steps.
 
     Contents:
     1. Non-negative, even, periodic

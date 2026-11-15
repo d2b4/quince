@@ -5,9 +5,12 @@
     the Fejér kernel where [sin (x/2) = 0]. [Fourier/KernelProperties] holds what
     follows of its shape, [Fourier/FejerIntegral] its integral and tail.
 
-    Original over [Fourier/TrigIntegrals]. The properties are those of
-    Proposition 173 in C. Rodriguez's MIT 18.102 lecture notes by A. Lin (Spring
-    2021), lecture of April 15, p. 83, read on the rendered page. The proofs here
+    Original over [Fourier/TrigIntegrals]. In C. Rodriguez's MIT 18.102 lecture
+    notes by A. Lin (Spring 2021, complete notes from OCW), read on the rendered
+    pages, [dirichlet_closed] with [dirichlet_of_zero] is the closed form of
+    Proposition 170 (p. 81), and [fejer_closed] with [fejer_zero] that of
+    Proposition 173 (lecture of April 15, p. 83). The notes reach the kernels as
+    geometric sums of [e^{inx}]; here they are sums of cosines, and the proofs
     multiply by [sin (x/2)] rather than following theirs.
 
     Contents:

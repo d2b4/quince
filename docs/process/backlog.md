@@ -396,14 +396,6 @@ maintain status columns. Pitfalls met while proving are in
   `Optimization/Smooth`'s header and ledger note 8, which cite its
   Lemma 1.2.3 (S14-9, 2026-11-11).
 - 2026-11-08: Derman and Sacks, "On Dvoretzky's stochastic approximation theorem", Ann. Math. Statist. 30, 1959, was not read for `MDP/DvoretzkyExtended` and map row (a4b): Project Euclid served only an HTML interstitial. Read it and check the attribution.
-- 2026-11-11: `Fourier/KernelProperties`'s header says its properties are
-  those of Proposition 173 of Lin's notes of Rodriguez's MIT 18.102
-  lectures (Spring 2021, p. 83), but the outside re-check of the citation
-  sweep found that Proposition 173 states neither continuity nor the
-  Dirichlet kernel's evenness and periodicity. Reread p. 83, credit only
-  what it states, and update the row in
-  `docs/sources/citation-sweep/26-fourier.md`; the notes are not in the
-  library.
 - 2026-11-11: the candidates' sort (batch 106) proposed five rows that open
   new topics; they are listed under "Proposed rows, for the owner" in
   `docs/sources/citation-sweep.md` and wait for the owner's approval

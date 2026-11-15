@@ -7,7 +7,7 @@ the index, [../citation-sweep.md](../citation-sweep.md).
 
 ## Candidates
 
-Axler, *Measure, Integration & Real Analysis*, GTM 282 (2020), author's PDF dated 12 June 2026, pp. 241, 340, 344 and 355; Lebl, *Basic Analysis II*, version 6.3, pp. 199, 202 and 204; and C. Rodriguez's MIT 18.102 lecture notes by A. Lin (Spring 2021), complete notes from OCW, pp. 83, 85 and 87 (batch 33):
+Axler, *Measure, Integration & Real Analysis*, GTM 282 (2020), author's PDF dated 12 June 2026, pp. 241, 340, 344 and 355; Lebl, *Basic Analysis II*, version 6.3, pp. 199, 202 and 204; and C. Rodriguez's MIT 18.102 lecture notes by A. Lin (Spring 2021), complete notes from OCW, pp. 81, 83, 85 and 87 (batch 33; p. 81 read 2026-11-15):
 
 - Axler, p. 355, before 11.30: the Fourier series of a function in
   `L² (∂D)` converges to it almost everywhere (Carleson), named and not
@@ -66,8 +66,8 @@ Axler, *Measure, Integration & Real Analysis*, GTM 282 (2020), author's PDF date
 | `theories/Fourier/TrigFunctions.v` | matches | the same, 11.1, p. 340, rendered | Axler's family `e_k`, enumerated |
 | `theories/Fourier/TrigSystem.v` | matches | the same, 11.1 and the paragraph after it, p. 340, rendered | the family orthonormal, which Axler leaves to the product formulas |
 | `theories/Fourier/RiemannLebesgue.v` | differs, says so | the same, 8.57, p. 241, and 11.10 and its proof, p. 344, rendered; Lebl, *Basic Analysis II*, version 6.3, Theorem 11.8.9, p. 199, rendered | the real system's coefficients where Axler's 11.10 is on the unit circle, as the header says, and truncations for his 3.44; Lebl's 11.8.9 is for Riemann integrable functions, as it says; the complex form is row (b4) |
-| `theories/Fourier/FejerKernel.v` | matches | C. Rodriguez's MIT 18.102 lecture notes by A. Lin (Spring 2021), complete notes from OCW, Proposition 173, p. 83, rendered | the kernels and their closed forms, with a different proof, as the header says |
-| `theories/Fourier/KernelProperties.v` | matches | the same, Proposition 173, (1) and (2), p. 83, rendered | non-negative, even and of period `2π`, and continuous |
+| `theories/Fourier/FejerKernel.v` | matches | C. Rodriguez's MIT 18.102 lecture notes by A. Lin (Spring 2021), complete notes from OCW, Proposition 170, p. 81, and Proposition 173, p. 83, rendered | the Dirichlet kernel's closed form (170) and the Fejér kernel's (173), with a different proof, as the header says (header narrowed 2026-11-15, S26-10) |
+| `theories/Fourier/KernelProperties.v` | matches | the same, Proposition 173, (1) and (2), p. 83, rendered | the Fejér kernel non-negative, even and of period `2π`; the header calls the Dirichlet kernel's evenness and periodicity and both kernels' continuity original steps (narrowed 2026-11-15, S26-10) |
 | `theories/Fourier/FejerIntegral.v` | differs, says so | the same, Proposition 173, (3) and (4), p. 83, and its proof, p. 85, rendered | the header names the integral over a period where the notes write it over `R`; the tail bound matches |
 | `theories/Fourier/Periodic.v` | differs, says so | the same, the proof of Theorem 174, p. 85, rendered | the first steps of the proof, cited as such |
 | `theories/Fourier/KernelProduct.v` | differs, says so | the same, Proposition 173, p. 83, rendered | a step toward the means, cited as such |
