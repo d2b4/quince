@@ -100,20 +100,6 @@ reading lists of sections 22–32, with proof ideas, are under
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-**S12-21.** `Topology/IntervalSup`'s `sup_abs`, the maximum of `|f|` on `[a, b]`, takes
-`ExcludedMiddle`, which it needs only because it is built from `Topology/DistSet`'s
-`fun_inf`, whose resizing is for values on a large type. The points of `[a, b]` are a
-type in the universe of `R`, and `Functional/ContinuousMaps` (1a2b2412, the same day,
-after it) builds the same kind of bound, `sup_norm`, as `completeness` applied to `0`
-and the values `‖f x‖`, with neither excluded middle nor choice. What fixing it gains:
-`ExcludedMiddle` leaves `IntervalSup` and, where nothing else needs it,
-`Differential/C1Interval`, `C1Complete` and `ActionDerivative`, whose sections take it
-and call `sup_abs` (no other use of it shows in their text), and the files above them (`LagrangeMultiplier`, `LagrangianUniform`).
-Fix, in one batch: define `sup_abs` as the least upper bound of `0` and the `|f x|` for
-`a ≤ x ≤ b` by `completeness`, bounded by `ExtremeValue`'s bound as now, keeping the
-statements of `sup_abs_ge`, `sup_abs_le` and the seminorm lemmas, and drop the
-`ExcludedMiddle` hypotheses that then go unused.
-
 **S12-22.** 343 imports in 75 of the 84 files under `theories/Topology/` are not used:
 each file compiles against the built tree with any one of them removed (checked
 2026-11-15 by removing one module from a `Require Import` line of a scratch copy at a

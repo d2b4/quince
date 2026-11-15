@@ -1,13 +1,13 @@
 (** The maximum of [|f|] on [[a, b]], for [f] continuous on [[a, b]] and [a ≤ b]. It is
-    [- inf (- |f|)], the infimum of Topology/DistSet's [fun_inf] over the points of [[a, b]];
-    the extreme value theorem's bound makes [- |f|] bounded below. [sup_abs] bounds [|f x|]
+    the least upper bound, by the completeness axiom, of the values [|f x|] for
+    [a ≤ x ≤ b]; Analysis/ExtremeValue's bound makes them bounded above. [sup_abs] bounds [|f x|]
     on [[a, b]] ([sup_abs_ge]) and is below every such bound ([sup_abs_le]); these two
     characterise it, so it depends only on the values of [|f|] on [[a, b]] ([sup_abs_ext]),
     not on the continuity proof. It is a seminorm on such maps: nonnegative, zero only for
     maps zero on [[a, b]], subadditive and absolutely homogeneous. Excluded middle enters
-    through [fun_inf].
+    through that bound, which comes from the compactness of [[a, b]].
 
-    Original, over Topology/DistSet and Analysis/ExtremeValue.
+    Original, over Reals/Completeness and Analysis/ExtremeValue.
 
     Contents:
     1. The maximum and its two bounds
@@ -19,10 +19,9 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Field.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Completeness.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Continuity ExtremeValue.
-From Quince.Topology Require Import DistSet.
 Local Open Scope hierarchy_scope.
 
 Section IntervalSup.
@@ -31,40 +30,35 @@ Section IntervalSup.
 
   (** * 1. The maximum and its two bounds *)
 
-  Local Lemma neg_le (u v : R) : u ≤ v -> - v ≤ - u.
-  Proof. intro h. linarith. Qed.
+  Local Definition sup_set (f : R -> R) (a b : R) : R -> HProp
+    := fun r => Build_HProp (merely {x : R & prod (prod (a ≤ x) (x ≤ b)) (r = Rabs (f x))}).
 
-  Local Lemma neg_bound (f : R -> R) (a b : R) (hab : a ≤ b) (hc : continuous_on f a b)
-    : merely {m : R & forall y : {x : R & prod (a ≤ x) (x ≤ b)}, m ≤ - Rabs (f y.1)}.
+  Local Lemma sup_set_bound (f : R -> R) (a b : R) (hab : a ≤ b) (hc : continuous_on f a b)
+    : bound (sup_set f a b).
   Proof.
     refine (Trunc_functor (-1) _ (continuous_on_Rabs_bound f a b hab hc)). intros [B hB].
-    exists (- B). intros [y [y1 y2]]. exact (neg_le _ _ (hB y y1 y2)).
+    exists B. intros r p. strip_truncations. destruct p as [x [[x1 x2] p]].
+    exact (transport (fun w => w ≤ B) p^ (hB x x1 x2)).
   Qed.
 
   Local Definition sup_data (f : R -> R) (a b : R) (hab : a ≤ b) (hc : continuous_on f a b)
-    := fun_inf (fun y : {x : R & prod (a ≤ x) (x ≤ b)} => - Rabs (f y.1))
-         (tr (a; (Rle_refl a, hab))) (neg_bound f a b hab hc).
+    := completeness (sup_set f a b) (sup_set_bound f a b hab hc)
+         (tr (Rabs (f a); tr (a; ((Rle_refl a, hab), idpath)))).
 
   Definition sup_abs (f : R -> R) (a b : R) (hab : a ≤ b) (hc : continuous_on f a b) : R
-    := - (sup_data f a b hab hc).1.
+    := (sup_data f a b hab hc).1.
 
   Lemma sup_abs_ge (f : R -> R) (a b : R) (hab : a ≤ b) (hc : continuous_on f a b)
     (x : R) (x1 : a ≤ x) (x2 : x ≤ b)
     : Rabs (f x) ≤ sup_abs f a b hab hc.
-  Proof.
-    pose proof (fst (sup_data f a b hab hc).2 (x; (x1, x2))) as K. cbn in K.
-    unfold sup_abs. linarith.
-  Qed.
+  Proof. exact (fst (sup_data f a b hab hc).2 _ (tr (x; ((x1, x2), idpath)))). Qed.
 
   Lemma sup_abs_le (f : R -> R) (a b : R) (hab : a ≤ b) (hc : continuous_on f a b) (M : R)
     (hM : forall x, a ≤ x -> x ≤ b -> Rabs (f x) ≤ M)
     : sup_abs f a b hab hc ≤ M.
   Proof.
-    destruct (Rle_lt_dec (sup_abs f a b hab hc) M) as [l | p]; [exact l |].
-    assert (pe : 0 < sup_abs f a b hab hc - M) by linarith.
-    refine (Empty_rec (Trunc_rec _ (snd (sup_data f a b hab hc).2 _ pe))).
-    intros [[y [y1 y2]] hy]. cbn in hy. pose proof (hM y y1 y2) as K.
-    unfold sup_abs in *. linarith.
+    apply (snd (sup_data f a b hab hc).2). intros r p. strip_truncations.
+    destruct p as [x [[x1 x2] p]]. exact (transport (fun w => w ≤ M) p^ (hM x x1 x2)).
   Qed.
 
   Lemma sup_abs_nonneg (f : R -> R) (a b : R) (hab : a ≤ b) (hc : continuous_on f a b)

@@ -148,7 +148,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Topology/Tychonoff.v` | original over `Topology/PiTopology` and `UltrafilterCompact` [117] |
 | `theories/Topology/RealContinuousMult.v` | original over `Topology/RealContinuous` and `Analysis/Reciprocal` [118] |
 | `theories/Topology/DistSet.v` | original over `Topology/RealContinuous`; `resize_hprop` and the infimum moved from `NearestExists` [119] |
-| `theories/Topology/IntervalSup.v` | original over `Topology/DistSet.fun_inf`, `Analysis/ExtremeValue`; the maximum of `\|f\|` on `[a, b]`, for the `C¹ [a, b]` norm of section 23 |
+| `theories/Topology/IntervalSup.v` | original over `Reals/Completeness`, `Analysis/ExtremeValue`; the maximum of `\|f\|` on `[a, b]`, for the `C¹ [a, b]` norm of section 23 |
 | `theories/Topology/MetricUrysohn.v` | original over `Topology/DistSet` and `RealContinuousMult` [120] |
 | `theories/Topology/Normal.v` | original over `Topology/Space` and `MetricUrysohn` [121] |
 | `theories/Topology/Dyadic.v` | original [123] (`interleave` read through `Combinatorics/NatDouble`'s `nat_split` since 2026-10-30, fixing S4-14) |
