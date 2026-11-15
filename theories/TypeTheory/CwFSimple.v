@@ -15,9 +15,9 @@
     category with families of [CwF] with a constant presheaf of types;
     and the second construction on page 22, before Definition 15: the
     contexts are [C] itself and comprehension is the product.
-    Definition 15's [L(C)], whose contexts are lists of objects, is not
-    built, and the types are a set [S] interpreted by [I : S -> C], not
-    the objects of [C], which need not form a set.
+    Definition 15's [L(C)], whose contexts are lists of objects, is
+    [CwFList]; here the types are a set [S] interpreted by
+    [I : S -> C], not the objects of [C], which need not form a set.
 
     Contents:
     1. Terms as morphisms
