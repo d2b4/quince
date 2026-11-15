@@ -26,9 +26,9 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Orders Subsets Monoid Group Ring.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist.
+From HoTT Require Import Basics Truncations.Core Spaces.Nat.Core ExcludedMiddle.
+From Quince.Hierarchy Require Import Operations Notations Subsets Ring.
+From Quince.Reals Require Import Axioms Derived Inequalities Abs Dist.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import Module.
 From Quince.Analysis Require Import Sequences Complex ComplexModulus.

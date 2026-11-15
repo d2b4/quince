@@ -28,8 +28,8 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders Monoid Group Ring OrderedRing OrderedSquares CompleteField.
+From HoTT Require Import Basics Truncations.Core.
+From Quince.Hierarchy Require Import Operations Notations Ring OrderedRing OrderedSquares.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Completeness.
 From Quince.Algebra Require Import Module ModuleHom.
 From Quince.Functional Require Import Normed NormedInstances BoundedLinear.
