@@ -20,7 +20,7 @@
     [lan_precomposition_are_adjoints] assumes colimits in [D] and builds
     the extensions from them; here a left Kan extension of every functor
     is the hypothesis, and the construction from colimits in a general
-    [D] is not ported.
+    [D] is Categories/LanColimit.
 
     Contents:
     1. Precomposition
