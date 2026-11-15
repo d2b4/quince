@@ -40,7 +40,7 @@ From Quince.Analysis Require Import Exp ExpBounds Continuity Reciprocal ExtremeV
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel MeasurableReal Integrable
   IndicatorReal.
 From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation MarkovIntegral.
-From Quince.Statistics Require Import CramerUpper CramerTilt.
+From Quince.Statistics Require Import CramerUpper.
 
 Local Open Scope hierarchy_scope.
 

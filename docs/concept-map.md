@@ -99,23 +99,3 @@ reading lists of sections 22–32, with proof ideas, are under
 ## Known defects, in the order the process takes them
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
-
-**S22-7.** Three files of section 22 import a module they compile without and that none of
-their other imports loads, each found by removing the one import from a scratch copy and
-compiling it against the built tree: `Statistics/CramerTilt` imports `Analysis/ProductRange`
-(its finite-product lemmas went there in S22-6's fix, and only `CramerLower` uses them),
-`Statistics/TiltedMean` imports `Statistics/CramerTilt` (whose `square_le_exp` went to
-`Analysis/ExpBounds` in S22-5's fix), and `Statistics/TDensity` imports
-`Statistics/FDensity`. The other imports these three and the eight other files the fixes of
-S22-4 to S22-6 and S5-24 touched (`EmpiricalCDF`, `GlivenkoCantelli`, `LikelihoodRatio`,
-`MLENormal`, `WaldConsistency`, `WaldSample`, `CramerLower`, `ChiSquared`) compile without,
-44 of them, are each loaded through another import, the case the backlog's 2026-11-06 line
-leaves to the owner, and are not recorded.
-
-What fixing it gains: the files name only the modules they use, and a change to
-`ProductRange`, `CramerTilt` or `FDensity` no longer rebuilds the file
-([imports-and-layers.md](standards/imports-and-layers.md)). What builds on it: `CramerRate`
-imports `TiltedMean` (and `CramerTilt` itself); nothing imports `TDensity`; `CramerLower`
-and `CramerRate` import `CramerTilt`, so a file of theirs relying on `ProductRange` through
-it would need the import added. Fix, in one batch: drop the three names, build the whole
-library, and add an import where a file further up breaks.

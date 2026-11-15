@@ -39,7 +39,7 @@ From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal
   ProductSigma LebesgueContinuous MeasurableSqrt.
 From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation Independence
   DensityHalfLine NormalDensity QuotientMap.
-From Quince.Statistics Require Import GammaLaw ChiSquared FDensity.
+From Quince.Statistics Require Import GammaLaw ChiSquared.
 
 Local Open Scope hierarchy_scope.
 

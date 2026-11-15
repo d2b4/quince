@@ -22,7 +22,7 @@ From HoTT Require Import Basics Types ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations RangeSum.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
 From Quince.Numbers Require Import Linarith.
-From Quince.Analysis Require Import Exp ExpBounds InfiniteProduct ProductRange.
+From Quince.Analysis Require Import Exp ExpBounds InfiniteProduct.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel MeasurableReal Integrable.
 From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation MarkovIntegral.
 From Quince.Statistics Require Import CramerUpper.
