@@ -51,17 +51,6 @@ Section ReducibilityPi.
   (** A closed type with a type over its comprehension. *)
   Definition ClSig : Type := {X : Ty one & Ty (cwf_ext M one X)}.
 
-  (** [g⁺ ∘ ⟨id, u⟩ = ⟨g, u⟩]. *)
-  Lemma cwf_inst_weaken {Γ Δ : C} (g : hom Δ Γ) {A : Ty Γ} (u : Tm (Δ; ty_subst Ty g A))
-    : cat_comp (cwf_inst M u) (cwf_weaken M g A) = cwf_pair M g u.
-  Proof.
-    apply path_cwf_ext.
-    - refine (assoc' _ _ _ @ ap (cat_comp _) (cwf_p_weaken M g A) @ assoc _ _ _ @ _).
-      exact (ap (fun k => cat_comp k g) (cwf_p_inst M u) @ id_left g @ (cwf_p_pair M g u)^).
-    - refine (cwf_ext_tm_comp M _ _ @ ap (total_tm_fmor M _) (cwf_ext_tm_weaken M g A) @ _).
-      exact ((cwf_ext_tm_subst M _)^ @ cwf_ext_tm_inst M u @ (cwf_ext_tm_pair M g u)^).
-  Qed.
-
   (** Substitutions out of [Θ.X], carried along a path of [X]. *)
   Lemma transport_ext_ty_subst {Θ Ξ : C} {X X' : Ty Θ} (e : X = X') (k : hom (cwf_ext M Θ X) Ξ)
     (B : Ty Ξ)
@@ -182,7 +171,7 @@ Section ReducibilityPi.
   Definition red_inst_ty {Γ : C} {A : Ty Γ} (B : Ty (cwf_ext M Γ A)) (g : hom one Γ)
     (u : Tm (one; ty_subst Ty g A))
     : ty_subst Ty (cwf_inst M u) (ty_subst Ty (cwf_weaken M g A) B) = ty_subst Ty (cwf_pair M g u) B
-    := (ty_subst_comp Ty _ _ B)^ @ ap (fun k => ty_subst Ty k B) (cwf_inst_weaken g u).
+    := (ty_subst_comp Ty _ _ B)^ @ ap (fun k => ty_subst Ty k B) (cwf_inst_weaken M g u).
 
   (** [Π (A, P) (B, Q)]: at [x], the predicate of [app(w, u)] at
       [(x, u, u')], for every [u] and [u']. *)

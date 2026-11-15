@@ -7,7 +7,8 @@
     [s⁺ = ⟨p · s, q⟩ : Δ.A[s] -> Γ.A] and for a term [a] of [A] the
     instantiation [⟨id, a⟩ : Γ -> Γ.A] satisfy
     [s · ⟨id, a⟩ = ⟨id, a[s]⟩ · s⁺], so a type [B] in [Γ.A] has
-    [B[⟨id, a⟩][s] = B[s⁺][⟨id, a[s]⟩]]; and [⟨id, q⟩ · p⁺ = id]. In
+    [B[⟨id, a⟩][s] = B[s⁺][⟨id, a[s]⟩]]; [⟨id, u⟩ · s⁺ = ⟨s, u⟩]; and
+    [⟨id, q⟩ · p⁺ = id]. In
     the families model [s⁺] is [(δ, x) ↦ (s δ, x)] and [⟨id, a⟩] is
     [γ ↦ (γ, a γ)].
 
@@ -162,6 +163,17 @@ Section Weaken.
                @ ap (fun x => cat_comp x _) (cwf_p_inst _)).
     - refine (cwf_ext_tm_comp _ _ @ ap (total_tm_fmor M _) (cwf_ext_tm_weaken _ A) @ _).
       exact ((cwf_ext_tm_subst _)^ @ cwf_ext_tm_inst _ @ (cwf_ext_tm_subst _ @ total_tm_fmor_id M _ _)^).
+  Qed.
+
+  (** [g⁺ ∘ ⟨id, u⟩ = ⟨g, u⟩]. *)
+  Lemma cwf_inst_weaken {Γ Δ : C} (g : hom Δ Γ) {A : Ty Γ} (u : Tm (Δ; ty_subst Ty g A))
+    : cat_comp (cwf_inst u) (cwf_weaken g A) = cwf_pair M g u.
+  Proof.
+    apply path_cwf_ext.
+    - refine (assoc' _ _ _ @ ap (cat_comp _) (cwf_p_weaken g A) @ assoc _ _ _ @ _).
+      exact (ap (fun k => cat_comp k g) (cwf_p_inst u) @ id_left g @ (cwf_p_pair M g u)^).
+    - refine (cwf_ext_tm_comp _ _ @ ap (total_tm_fmor M _) (cwf_ext_tm_weaken g A) @ _).
+      exact ((cwf_ext_tm_subst _)^ @ cwf_ext_tm_inst u @ (cwf_ext_tm_pair g u)^).
   Qed.
 
   (** [B[p⁺][⟨id, q⟩] = B]. *)
