@@ -8,7 +8,8 @@
     at the same universes. The image of
     Lebesgue measure under [x ↦ x - t] gives a subset [V] the measure of
     [t + V], so it is Lebesgue measure itself ([epushforward_translate]),
-    and by Measure/ChangeOfVariables [∫ g(x - t) dx = ∫ g]
+    and by Measure/ChangeOfVariables [∫ g(x - t) dx = ∫ g], for [g]
+    into [[0, ∞]] ([lintegral_translate]) and real [g]
     ([integral_translate]); [x ↦ g(x - t)] is integrable when [g] is
     ([integrable_translate]).
 
@@ -33,7 +34,7 @@ From Quince.Reals Require Import Axioms Abs.
 From Quince.Analysis Require Import Continuity.
 From Quince.Topology Require Import Space.
 From Quince.Measure Require Import ExtendedReal SigmaAlgebra MeasurableMap Borel MeasurableReal
-  Measure Integrable ChangeOfVariables LebesgueBorel LebesgueTranslate.
+  MeasurableExtended Measure Integral Integrable ChangeOfVariables LebesgueBorel LebesgueTranslate.
 
 Local Open Scope hierarchy_scope.
 
@@ -41,6 +42,7 @@ Local Open Scope hierarchy_scope.
 
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
+#[local] Existing Instance measurable_ennreal.
 
 Section TranslateIntegral.
 
@@ -76,6 +78,13 @@ Section TranslateIntegral.
   (** The image of Lebesgue measure under a translation is itself. *)
   Lemma epushforward_translate (t : R) : epushforward (fun x => x - t) lebesgue = lebesgue.
   Proof. apply path_forall. intro V. exact (lebesgue_outer_translate t V). Qed.
+
+  Theorem lintegral_translate (t : R) (g : R -> ennreal) `{!IsMeasurableMap g}
+    : lintegral lebesgue (fun x => g (x - t)) = lintegral lebesgue g.
+  Proof.
+    refine ((lintegral_pushforward (fun x => x - t) lebesgue g)^ @ _).
+    exact (ap (fun mu => lintegral mu g) (epushforward_translate t)).
+  Qed.
 
   Theorem integral_translate (t : R) (g : R -> R) `{!IsMeasurableMap g}
     : integral lebesgue (fun x => g (x - t)) = integral lebesgue g.

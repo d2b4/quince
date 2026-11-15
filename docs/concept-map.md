@@ -100,20 +100,6 @@ reading lists of sections 22–32, with proof ideas, are under
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-**S26-7.** Three small lemmas in section 26 are proved again beside a copy the library
-already has. `GaussL1`'s local `lintegral_translate` is, statement and proof,
-`Measure/IntegralTranslateExtended`'s theorem of the same name, which landed after it
-(f8d9d283); `gaussian_nonneg` is proved twice as a local lemma, in `GaussL1` and
-`PlancherelLimit`, each as `Rlt_le_incl` of `GaussKernel`'s `gaussian_pos`; and `Gaussian`'s
-local `two_pi_pos` repeats `Analysis/Pi`'s, which that file imports and eleven other files
-in `Fourier/` use. What fixing it gains: one statement each. Nothing outside the three
-files depends on the copies. Fix, in one batch: move `lintegral_translate` from
-`IntegralTranslateExtended` into `Measure/IntegralTranslate`, beside `integral_translate`
-(both files import it), and delete `GaussL1`'s copy, keeping its per-lemma `HasTrChoice`
-binder if the universe levels ask for it (the header says some steps need another level);
-put `gaussian_nonneg` after `gaussian_pos` in `GaussKernel` and delete both copies; delete
-`Gaussian`'s `two_pi_pos`.
-
 **S26-8.** Two files in section 26 run over the 250-line guideline and split by subject,
 against [file-layout.md](standards/file-layout.md). `GaussL1` (548 lines): its sections 1
 to 3 (lines 53 to 397: `integrable_sheared_gen`, `integrable_plane_diff`, `translate_mod`

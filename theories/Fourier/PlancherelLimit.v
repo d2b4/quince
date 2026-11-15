@@ -56,9 +56,6 @@ Section PlancherelLimit.
   Qed.
 
 
-  Local Lemma gaussian_nonneg (u : R) : 0 ≤ gaussian u.
-  Proof. exact (Rlt_le_incl _ _ (gaussian_pos u)). Qed.
-
   (** A smoothing integral at two universe levels, by a third above both. *)
   Local Lemma kernel_relevel `{ch1 : HasTrChoice 0 nat} `{ch2 : HasTrChoice 0 nat} (w : R -> R)
     (m1 m2 : IsMeasurableMap w) (e x : R) (he : 0 < e)

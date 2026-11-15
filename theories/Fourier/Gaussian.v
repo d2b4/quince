@@ -49,9 +49,6 @@ Section Gaussian.
   Local Notation N := (dprob (normal_density 0 1 Rlt_0_1)).
   Local Notation r := (sqrt (2 * pi)).
 
-  Local Lemma two_pi_pos : 0 < 2 * pi.
-  Proof. exact (Rmult_lt_0_compat _ _ Rlt_0_2 pi_pos). Qed.
-
   Local Lemma r_pos : 0 < r.
   Proof. exact (sqrt_lt_pos _ two_pi_pos). Qed.
 

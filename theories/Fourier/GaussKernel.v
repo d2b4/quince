@@ -45,6 +45,9 @@ Section GaussKernel.
   Lemma gaussian_pos (x : R) : 0 < gaussian x.
   Proof. exact (exp_pos _). Qed.
 
+  Lemma gaussian_nonneg (x : R) : 0 ≤ gaussian x.
+  Proof. exact (Rlt_le_incl _ _ (gaussian_pos x)). Qed.
+
   Local Lemma pi_mult_sq_nonneg (x : R) : 0 ≤ pi * (x * x).
   Proof. exact (Rmult_le_pos _ _ (Rlt_le_incl _ _ pi_pos) (Rle_0_sqr x)). Qed.
 

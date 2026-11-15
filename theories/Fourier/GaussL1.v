@@ -66,14 +66,6 @@ Section GaussL1.
     exact (measurable_real_plus (@fst R R) (fun p : R * R => - (e * snd p))).
   Qed.
 
-  Local Lemma lintegral_translate `{HasTrChoice 0 nat} (t : R) (g : R -> ennreal)
-    `{!IsMeasurableMap g}
-    : lintegral lebesgue (fun x => g (x - t)) = lintegral lebesgue g.
-  Proof.
-    refine ((lintegral_pushforward (fun x => x - t) lebesgue g)^ @ _).
-    exact (ap (fun mu => lintegral mu g) (epushforward_translate t)).
-  Qed.
-
   Local Lemma measurable_sheared `{HasTrChoice 0 nat} (h g : R -> R) `{!IsMeasurableMap h}
     `{!IsMeasurableMap g} (e : R)
     : IsMeasurableMap (fun p : R * R => h (fst p - e * snd p) * g (snd p)).
@@ -396,9 +388,6 @@ Section GaussL1.
   Qed.
 
   (** * 4. The limit in [L¹] *)
-
-  Local Lemma gaussian_nonneg (u : R) : 0 ≤ gaussian u.
-  Proof. exact (Rlt_le_incl _ _ (gaussian_pos u)). Qed.
 
   (** [|(h ∗ K_e)(x) − h x| ≤ ∫ |h(x − e u) − h x| G(u) du]. *)
   Lemma smooth_section_le `{HasTrChoice 0 nat} (h : R -> R) `{!IsIntegrable lebesgue h} (e x : R)

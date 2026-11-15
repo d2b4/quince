@@ -3,7 +3,7 @@
     [x ↦ x - t] is Lebesgue measure ([epushforward_translate]), so by
     Measure/ChangeOfVariables [∫ g(x - t) dx = ∫ g] for Borel
     [g : R → [0, ∞]], both sides possibly infinite
-    ([lintegral_translate]). Applied to the positive and negative parts
+    (Measure/IntegralTranslate's [lintegral_translate]). Applied to the positive and negative parts
     of a Borel [f : R → [-∞, ∞]], it says that [f(· - t)] has an
     integral when [f] has one ([has_eintegral_translate]) and that the
     two integrals are equal ([eintegral_translate],
@@ -17,9 +17,8 @@
     Measure/ExtendedRealLine's [eintegral].
 
     Contents:
-    1. Functions into [[0, ∞]]
-    2. Functions into [[-∞, ∞]]
-    3. Examples
+    1. Functions into [[-∞, ∞]]
+    2. Examples
 
     Layer: Measure.
 
@@ -42,16 +41,7 @@ Section TranslateExtended.
 
   Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat}.
 
-  (** * 1. Functions into [[0, ∞]] *)
-
-  Theorem lintegral_translate (t : R) (g : R -> ennreal) `{!IsMeasurableMap g}
-    : lintegral lebesgue (fun x => g (x - t)) = lintegral lebesgue g.
-  Proof.
-    refine ((lintegral_pushforward (fun x => x - t) lebesgue g)^ @ _).
-    exact (ap (fun mu => lintegral mu g) (epushforward_translate t)).
-  Qed.
-
-  (** * 2. Functions into [[-∞, ∞]] *)
+  (** * 1. Functions into [[-∞, ∞]] *)
 
   Lemma lintegral_epos_translate (t : R) (f : R -> ereal) `{!IsMeasurableMap f}
     : lintegral lebesgue (fun x => epos (f (x - t))) = lintegral lebesgue (fun x => epos (f x)).
@@ -86,7 +76,7 @@ Section TranslateExtended.
 
 End TranslateExtended.
 
-(** * 3. Examples *)
+(** * 2. Examples *)
 
 (** At [t = 0]. *)
 Example eintegral_translate_zero `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat}
