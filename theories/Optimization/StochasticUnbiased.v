@@ -40,7 +40,7 @@ From Quince.LinearAlgebra Require Import DotProduct.
 From Quince.Analysis Require Import VectorBounds.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel Measure MeasurableReal Integrable
   IntegralLinear IndicatorReal IntegrableSets LpIntegrable DominatedConvergence CondExpRealFactor.
-From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation FiniteLebesgue
+From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation
   Filtration.
 From Quince.Optimization Require Import StochasticGradient.
 

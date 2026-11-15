@@ -27,7 +27,6 @@ From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import Module FreeModule Matrix MatrixRing MatrixTranspose
   CRingTactic.
 From Quince.LinearAlgebra Require Import DotProduct BlockVector.
-From Quince.Optimization Require Import LinearCone.
 Local Open Scope hierarchy_scope.
 
 

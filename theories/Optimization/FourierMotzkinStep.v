@@ -28,7 +28,7 @@ From Quince.Hierarchy Require Import List ListTheory FinSets FinSnoc Operations
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import Module FreeModule CRingTactic.
 From Quince.LinearAlgebra Require Import DotProduct.
-From Quince.Optimization Require Import LinearCone ListBounds.
+From Quince.Optimization Require Import LinearCone.
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 

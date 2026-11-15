@@ -99,21 +99,3 @@ reading lists of sections 22–32, with proof ideas, are under
 ## Known defects, in the order the process takes them
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
-
-**S14-11.** Three files of section 14 import a module they compile without and that none of
-their other imports loads, each found by removing the one import from a scratch copy and
-compiling it against the built tree: `Optimization/FourierMotzkinStep` imports
-`Optimization/ListBounds` (which only `FourierMotzkinExtend` uses), `Optimization/LPStacked`
-imports `Optimization/LinearCone`, and `Optimization/StochasticUnbiased` imports
-`Probability/FiniteLebesgue`. Every other import of the section's 21 files that compiles
-away, 132 of them, is loaded through another import, the case the backlog's 2026-11-06 line
-leaves to the owner, and is not recorded.
-
-What fixing it gains: the files name only the modules they use, and a change to
-`ListBounds`, `LinearCone` or `FiniteLebesgue` no longer rebuilds them
-([imports-and-layers.md](standards/imports-and-layers.md)). What builds on it:
-`FourierMotzkinExtend` imports `FourierMotzkinStep` and `ListBounds` itself; `LPDuality`
-imports `LPStacked`; `StochasticSets` and `StochasticAlmostSure` import `StochasticUnbiased`,
-so a file of theirs relying on `FiniteLebesgue` through it would need the import added. Fix, in one batch:
-drop the three names, build the whole library, and add an import where a file further up
-breaks.
