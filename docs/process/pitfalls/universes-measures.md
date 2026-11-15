@@ -187,3 +187,8 @@ is written and when to add one.
   `f x + g x`, fails outside the section that declared the lemma with "cannot satisfy constraint
   `H1 (preimage ...) == H1 (preimage ...)`", though the two maps are convertible. Pass
   `(mr := _)` with `mr` in context: resolution finds it (`Measure/LpComplexOps`, 2026-11-14).
+- `generated_least` from one generated σ-algebra into another (`measurable_generated G`) raises
+  the universe: the target lives one level above the σ-algebras the source quantifies over. A
+  lemma so proved compiles, but a σ-algebra built from it fails with "universe inconsistency:
+  Cannot enforce u = v because u < v". Prove the inclusion directly: `intros M s hG` and apply the
+  source to the same `M` (`Measure/SectionGenerators`' `measurable_seq_gen_merge`, 2026-11-14).
