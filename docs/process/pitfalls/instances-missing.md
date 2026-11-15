@@ -34,8 +34,11 @@ is written and when to add one.
   `P : poly (R := C)`, "Cannot infer the implicit parameter H1 of pcoeff" (`Zero C`)
   while `eval P z` elaborates, needs `Hierarchy.Ring` for `IsRing C`, not only `Field`;
   `refine (issmoothon_fsum U oU _ _)`, "2 goals are focused", needs `Hierarchy.Monoid`
-  and `Combinatorics` `FiniteType`, `FiniteTypes`, `FiniteClosure`. `Reals/Axioms` and
-  `Numbers/RationalsOrderedField` export `R`'s and `Q`'s (2026-11-06).
+  and `Combinatorics` `FiniteType`, `FiniteTypes`, `FiniteClosure`; an `Example` on the
+  trivial monoid, "Could not find an instance for \"IsMonoid (unit_name (unit_name tt))
+  tt\"", needs `Hierarchy/Group`, whose `isgroup_unit` is the only instance, found
+  through `group_monoid`. `Reals/Axioms` and `Numbers/RationalsOrderedField` export `R`'s
+  and `Q`'s (2026-11-14).
 - "Could not find an instance" or "no type class instance found", or `rewrite` saying
   "2 goals are focused", the import being there and the instance in context, known, or
   declared local or as a `Definition`: add `#[local] Existing Instance`, or pass it by
@@ -58,15 +61,25 @@ is written and when to add one.
   `@const_approximation Cut _ ispremetric_cr a`. A section's `` `{!IsLp rho 2 g} `` with
   `rho` a local notation for `measure_plus mu nu`: bind it by name and pass `(IsLp1 :=
   lg)` or `(IsIntegrable0 := i)`. `rewrite inner_norm_zero` on `inner_norm (V := fvec
-  d) dot`, with `isinnerproduct_dot` local: `rewrite (inner_norm_zero dot)`
-  (2026-11-07).
+  d) dot`, with `isinnerproduct_dot` local: `rewrite (inner_norm_zero dot)`.
+  `IsHProp (P.1 x)` or `IsSubgroup op e inv P.1` with `P : {P : A -> Type & IsSubgroup op
+  e inv P}`: `pose proof P.2` gives the beta-redex `(fun P => IsSubgroup ...) P.1`, which
+  search does not use; `destruct P as [P iP]; cbn in iP`, or pass it by name,
+  `@issubgroup_intersection _ _ _ _ P.1 Q.1 P.2 Q.2` (2026-11-14).
 - `exact _`, or a class field with its structure left to search, silently taking the
-  first instance found: a section's hypothesis, or anything matching an unknown argument.
+  first instance found, or "The term has type @C X M' ... while it is expected to have
+  type @C X HM ...": a section's hypothesis, or anything matching an unknown argument.
   An instance with no premises, or premises of its own class, matches every such goal.
   `exact _` for `IsHSet` using `setalg_hprop` of `IsSetAlgebra` makes the lemma take that
   class as an argument: `About` shows it, and the lemma goes in a section without the
   class. `measure_nonneg _ mU`: declare constructions like a sum or zero measure as
-  definitions, or give `(mu := P)` (2026-10-24).
+  definitions, or give `(mu := P)`. A lemma taking a second σ-algebra `(M' : Measurable
+  X)` beside the context's: search takes `M'` for every implicit `is_measurable`,
+  `measurable_completion mu E` and `ae`, "The term mN has type @is_measurable X M' N while
+  it is expected to have type @is_measurable X HM N". Bind it as `(M' : (X -> HProp) ->
+  Type)`, which is not a class, and write `@IsSigmaAlgebra X M'`, `@IsMeasure X M' nu`;
+  `IsHProp (M' E)` then needs `@measurable_hprop X M' _ E` before `strip_truncations`
+  (`Measure/CompletionUnique`, 2026-11-14).
 - `update U k V` at a constant family has type `forall j, (fun _ => R) j`,
   "Could not find an instance for "Measurable (forall j : nat, (fun _ : nat
   => R) j)"", and `apply update_other` fails to unify. Cast `(update (fst p)
@@ -81,10 +94,6 @@ is written and when to add one.
   `_ + ?unit` unifies with the first sum it meets, in `R` or in `E`, fixing the unit to that
   sum's right side before search runs. Rewrite with a named path instead, `assert (y0 : y + 0 =
   y) by exact (monoid_unit_r y)` (2026-11-07).
-- `refine (rank_sum_le _ (fun j u v => kronecker k (b j) i * …) _)`, then
-  `cring_paths` failing about unequal lists: `kronecker`'s `Zero` and `One`
-  stay evars. `pose` the matrix first, with `kronecker (R := R)`
-  (2026-11-04).
 - `+` between `Q` terms elaborating at `Qpos`, after a `Plus Qpos` instance:
   `Qpos` has no operation instances, and its sum is `qpos_plus`
   (2026-10-22).
@@ -95,9 +104,12 @@ is written and when to add one.
   A` as its `Open`, so terms mix it with the global one and print alike.
   State it as `@IsTopology space (open_boundary_space Uc phi)` (2026-11-05).
 - `generated_rec`, or a lemma over a group action at `subgroup_act Q act`,
-  leaves `IsGroup ?op ?e ?inv` as goals: name them, `(op := plus) (e :=
-  zero) (inv := neg)`, or `(op := subgroup_mul Q) (e := subgroup_one Q) (inv
-  := subgroup_neg Q)` in a `pose proof` (2026-10-22).
+  leaves `IsGroup ?op ?e ?inv` as goals, or class arguments stay evars:
+  name them, `(op := plus) (e := zero) (inv := neg)`, or `(op := subgroup_mul Q) (e := subgroup_one Q) (inv
+  := subgroup_neg Q)` in a `pose proof`. The same with `refine (rank_sum_le _ (fun j u v
+  => kronecker k (b j) i * …) _)`, then `cring_paths` failing about unequal lists:
+  `kronecker`'s `Zero` and `One` stay evars; `pose` the matrix first, with `kronecker (R
+  := R)` (2026-11-04).
 - `ismodulehom_qm_rec` not typing at an algebra's structure: a quotient of
   an algebra by an ideal has two non-convertible module structures,
   `plus_qm`, `scalar_qm` and `plus_qr`, `scalar_qa`. Prove the instance by
@@ -141,25 +153,9 @@ is written and when to add one.
   integral-domain instance. From `n * q = 0` and `0 < n`, multiply by `/ n` with
   `Rinv_l_left _ (Rlt_neq _ hn)` and close with `ring_paths`; for `d * d = 0` use
   `OrderedSquares.square_zero` (2026-11-13).
-- "Could not find an instance for \"IsHProp (P.1 x)\"" (or for
-  `IsSubgroup op e inv P.1`) with `P : {P : A -> Type & IsSubgroup op e inv P}`:
-  `pose proof P.2` gives the beta-redex `(fun P => IsSubgroup ...) P.1`, which
-  instance search does not use. Destruct first, `destruct P as [P iP]; cbn in iP`,
-  or pass the instance by name, `@issubgroup_intersection _ _ _ _ P.1 Q.1 P.2 Q.2`
-  (2026-11-14).
-- "Could not find an instance for \"IsMonoid (unit_name (unit_name tt)) tt\"" in an
-  `Example` on the trivial monoid `(op := fun _ _ : Unit => tt) (e := tt)`: the only
-  instance is `isgroup_unit` in `Hierarchy/Group`, found through `group_monoid`, so a
-  file that imports `Monoid` but not `Group` has none. Import `Group` (2026-11-14).
 - A lemma over a decidable field (`KernelNonzero`'s `det_zero_kernel`) applied at `R` to a
   hypothesis `det T = 0` fails with "The term has type `@det ... R_cring ...` while it is expected
   to have type `@det ... (decfield_cring R_decfield) ...`": `det` takes the ring proof, and the two
   proofs are not convertible. Move along `ap (fun r => @det _ R _ _ _ _ _ r n T)` and
   `path_ishprop` (with `Hierarchy/Ring` imported for `ishprop_iscommutativering`), as
   `Measure/LinearSingular`'s `singular_hyperplane` does (2026-11-14).
-- A lemma taking a second σ-algebra `(M' : Measurable X)` beside the context's `Measurable X`:
-  instance search takes `M'` for every implicit `is_measurable`, `measurable_completion mu E` and
-  `ae`, "The term mN has type @is_measurable X M' N while it is expected to have type
-  @is_measurable X HM N". Bind it as `(M' : (X -> HProp) -> Type)`, which is not a class, and
-  write `@IsSigmaAlgebra X M'`, `@IsMeasure X M' nu`; `IsHProp (M' E)` then needs
-  `@measurable_hprop X M' _ E` before `strip_truncations` (`Measure/CompletionUnique`, 2026-11-14).
