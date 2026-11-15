@@ -651,3 +651,15 @@ maintain status columns. Pitfalls met while proving are in
   (`www.cse.chalmers.se/~nad/publications/`) did not answer. Read the two
   sections (the paper is also a chapter of Danielsson's PhD thesis) and
   record the verdicts in `docs/sources/citation-sweep/18-complexity.md`.
+- 2026-11-15: section 17's (e3c3c5c2), the unique 2-cell of the term
+  model's bi-initiality, needs its 2-cells fixed before it is planned.
+  With all natural transformations between the base functors (arXiv
+  1904.00827v2, p. 34, Theorem 7) uniqueness looks false: an
+  automorphism `f` of the target's base type (negation on `Bool` in
+  sets) acts on the interpretation of every context, conjugating at
+  Π-types, and syntactic substitutions commute with that action. The
+  pseudo cwf-transformations `(φ, ψ)` of Clairambault and Dybjer
+  (arXiv 1112.3456v1, Definition 9, p. 9) have the same problem unless
+  `ψ` at the base type is tied to the preservation isomorphism. Read
+  the 2-cells of Castellan, Clairambault and Dybjer's TLCA 2015 paper
+  (reference [10] of 1904.00827v2) and state the row with them.
