@@ -142,7 +142,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Logic/DioLogic.v` | original; after Larchey-Wendling and Forster, LMCS 18:1 (2022), section 2.2, Definition 2.1, Proposition 2.2, pp. 35:6-35:7 [76] |
 | `theories/Logic/DioFun.v` | original over `Logic/DioLogic`; after the same, Definition 2.3, Propositions 2.4 and 2.5, pp. 35:7-35:8 [76], and Proposition 2.6, p. 35:9 [77] |
 | `theories/Logic/DioConvex.v` | original; after Larchey-Wendling and Forster, LMCS 18:1 (2022), section 4, Proposition 4.1, pp. 35:12-35:13 [77] |
-| `theories/Logic/DioSingle.v` | original over `Logic/DioConvex` and `DioLogic`; after the same, sections 3 and 4, Theorem 4.3, Corollary 4.4, pp. 35:11-35:13 [77] |
+| `theories/Logic/DioSingle.v` | original over `Logic/DioConvex` and `DioLogic`; after the same, sections 3 and 4, Theorem 4.3, Corollary 4.4 with finitely many unknowns, as in the paragraph after Proposition 4.5, pp. 35:11-35:13 [77] |
 | `theories/Logic/DioFinite.v` | original over `Logic/DioSingle` and `Diophantine`; after the same, Proposition 4.5, p. 35:13 [77] |
 | `theories/Logic/Pell.v` | original; after the statements of Mathlib `Mathlib/NumberTheory/PellMatiyasevic.lean` (Apache-2.0, commit `56a005855ea1`, 931 lines), and Larchey-Wendling and Forster, LMCS 18:1 (2022), section 5.1, p. 35:15 [78] |
 | `theories/Logic/PellSolutions.v` | original over `Logic/Pell`; after the statement of Mathlib's `eq_pell` in the same file [78] |

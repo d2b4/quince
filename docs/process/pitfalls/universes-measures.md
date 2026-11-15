@@ -87,6 +87,11 @@ is written and when to add one.
 - `measurable_select`, "Unable to unify" on two `Build_HProp (... = d)`, with levels from
   `measurable_fin_argmax`: pass `measurable_iff _ _ (measurable_fin_argmax ...) (fun x => (idmap,
   idmap))` (2026-11-04).
+- "cannot satisfy constraint `H1 (preimage ...) == H1 (preimage ...)`", outside the section that
+  declared the lemma, from `(mr := mr)` with `mr` a `pose proof (measurable_real_plus f g)`, where
+  the lemma's instance argument is `IsMeasurableMap (fun x => Re (h x))` and `Re (h x)` reduces to
+  `f x + g x`: the maps are convertible, the levels not. Pass `(mr := _)` with `mr` in context, and
+  resolution finds it (2026-11-14).
 
 ## Generated σ-algebras
 
@@ -98,12 +103,6 @@ is written and when to add one.
   v because v <= ... < u"). Resize the target with `DistSet.resize_hprop` under `ExcludedMiddle`
   and read it at two instances, as `measurable_vec` and `VecBoxUnique.generated_vec_box` do
   (2026-10-24).
-- The same trap on one type: a measure on `nat -> A` built by induction through the product with
-  `A` (`Probability/SequenceProduct`) fails at `exact` of the hypothesis's `IsMeasure` ("Cannot
-  enforce u = v because v <= ... < u"), since the step reads `nat -> A` below the product and the
-  conclusion above it. Resize the σ-algebra (`measurable_seq_small`) and convert `IsMeasure`
-  itself between instances with a lemma stated outside any section (`ismeasure_seq_change`), on
-  both the hypothesis and the goal (2026-11-13).
 - `measurable_real_const` or `independent_product`, "universe inconsistency", on measurability for
   a generated σ-algebra `G` (`measurable_generated`) proved inside a proof, by `assert` or `set (G
   := ...)`, or at `X`'s σ-algebra in a section over `G`, where a fact derived through a map
@@ -132,6 +131,11 @@ is written and when to add one.
   a map from `X` as first factor ties that σ-algebra to `X`'s. The conclusion does not mention the
   measure, so pass a point mass, `pmeasure (dirac y0)`. Route composites through one shape, as a
   `g` on sequences composed from `X` and from a product set cannot be both (2026-10-23).
+- "universe inconsistency: Cannot enforce u = v because u < v" on a σ-algebra built from an
+  inclusion of generated σ-algebras proved by `generated_least` into `measurable_generated G`: that
+  lemma compiles, but raises the universe, the target living one level above the σ-algebras the
+  source quantifies over. Prove the inclusion directly: `intros M s hG` and apply the source to the
+  same `M` (2026-11-14).
 
 ## Vectors and `lebesgue_vec`
 
@@ -177,25 +181,22 @@ is written and when to add one.
   annotate `(fun x : Fin n -> R => (matrix_apply A x : Fin n -> R))` (2026-10-24).
 - `measure_vec_unique` with `rho` left to search takes `rho := lebesgue_vec n`: pass it
   (2026-10-24).
-- A proof that a set of sequences is a cylinder (`Probability/SequenceCylinder`'s
-  `seq_cylinder_rect`) built in one file does not fit `seq_infinite_prod_cylinder` in the next:
-  `is_seq_cylinder` carries `measurable_seq_small` at a universe instance of its own. Rebuild the
-  measurability part with `measurable_seq_small_change` and keep the `reads_below` part
+
+## Sequences and `measurable_seq_small`
+
+- `exact` of the hypothesis's `IsMeasure`, "Cannot enforce u = v because v <= ... < u", in a
+  measure on `nat -> A` built by induction through the product with `A`: the step reads `nat -> A`
+  below the product and the conclusion above it: `IsSigmaAlgebra` not cumulative (Generated
+  σ-algebras) on one type. Resize the σ-algebra (`measurable_seq_small`) and convert `IsMeasure`
+  itself between instances with a lemma stated outside any section (`ismeasure_seq_change`), on
+  both the hypothesis and the goal (2026-11-13).
+- A cylinder proof from one file (`seq_cylinder_rect`) not fitting `seq_infinite_prod_cylinder` in
+  the next: `is_seq_cylinder` carries `measurable_seq_small` at a universe instance of its own.
+  Rebuild the measurability part with `measurable_seq_small_change` and keep the `reads_below` part
   (2026-11-13).
-- `emeasure_bot` or `emeasure_sigma_additive` of a measure on `measurable_generated F`, with the
-  σ-algebra left to unification while `measurable_seq_small` is a local instance, ran the compile
-  out of memory (status 137). Pass the σ-algebra explicitly:
+- With `measurable_seq_small` a local instance, a lemma on a σ-algebra of sequences left to
+  unification picks the wrong one: `measurable_bot`, `measurable_join` or
+  `measurable_complement_of`, with `Measurable A` in context, take `Measurable A`'s instance and fail
+  to unify; `emeasure_bot` or `emeasure_sigma_additive` on `measurable_generated F` ran the compile
+  out of memory (status 137). Pass the σ-algebra explicitly, `issigmaalgebra_seq_small` or
   `@emeasure_sigma_additive _ (measurable_generated F) _ m U ...` (2026-11-13).
-- `measurable_bot`, `measurable_join` and `measurable_complement_of` for sets of sequences, with
-  `measurable_seq_small` a local instance and `Measurable A` in context, pick `Measurable A`'s
-  instance and fail to unify. Pass `issigmaalgebra_seq_small` explicitly (2026-11-13).
-- A `pose proof (measurable_real_plus f g) as mr` passed as `(mr := mr)` to a lemma whose
-  instance argument is `IsMeasurableMap (fun x => Re (h x))`, with `Re (h x)` reducing to
-  `f x + g x`, fails outside the section that declared the lemma with "cannot satisfy constraint
-  `H1 (preimage ...) == H1 (preimage ...)`", though the two maps are convertible. Pass
-  `(mr := _)` with `mr` in context: resolution finds it (`Measure/LpComplexOps`, 2026-11-14).
-- `generated_least` from one generated σ-algebra into another (`measurable_generated G`) raises
-  the universe: the target lives one level above the σ-algebras the source quantifies over. A
-  lemma so proved compiles, but a σ-algebra built from it fails with "universe inconsistency:
-  Cannot enforce u = v because u < v". Prove the inclusion directly: `intros M s hG` and apply the
-  source to the same `M` (`Measure/SectionGenerators`' `measurable_seq_gen_merge`, 2026-11-14).

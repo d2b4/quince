@@ -5,17 +5,21 @@
     ([ds_sem]). Every formula of Diophantine logic becomes one equation
     ([df_single]) equivalent to it ([df_single_spec]), so every
     Diophantine relation is the solvability of one equation
-    ([drel_single], Corollary 4.4); [DioFinite] restricts it to [n]
-    parameters, as an [IsDiophantine] relation (Proposition 4.5).
+    ([drel_single]); [DioFinite] restricts it to [n] parameters, as an
+    [IsDiophantine] relation.
 
     Original, following Larchey-Wendling and Forster, "Hilbert's
     tenth problem in Coq (extended version)", LMCS 18:1 (2022),
-    sections 3 and 4, Proposition 4.1, Theorem 4.3 and Corollary 4.4,
-    pp. 35:11-35:13. The source passes through lists of elementary
-    constraints (section 3) to keep the unknowns of [∧] and [∨]
-    disjoint; here the unknowns of the two halves are the two blocks
-    of [Fin (m₁ + m₂)], so each connective merges two equations into
-    one directly, by [DioConvex].
+    sections 3 and 4, Proposition 4.1, Theorem 4.3, Corollary 4.4 and
+    the paragraph after Proposition 4.5, pp. 35:11-35:13. The source
+    passes through lists of elementary constraints (section 3) to keep
+    the unknowns of [∧] and [∨] disjoint; here the unknowns of the two
+    halves are the two blocks of [Fin (m₁ + m₂)], so each connective
+    merges two equations into one directly, by [DioConvex]. The
+    source's Corollary 4.4 has unknowns [φ : ℕ -> ℕ]; [drel_single],
+    with unknowns [Fin m], is the form the paragraph after its
+    Proposition 4.5 draws from the two, Proposition 4.5 renaming the
+    unknowns that occur into a finite type.
 
     Contents:
     1. Polynomials with unknowns and parameters
@@ -273,7 +277,8 @@ Proof.
            Trunc_functor (-1) (fun s => (s.1; snd (IH (vcons s.1 ν)) s.2))).
 Qed.
 
-(** Corollary 4.4. *)
+(** Corollary 4.4 with finitely many unknowns, as in the paragraph after
+    Proposition 4.5. *)
 Theorem drel_single {R : (nat -> nat) -> Type} (h : Drel R)
   : {E : dsingle & forall ν, R ν <-> ds_sem E ν}.
 Proof.

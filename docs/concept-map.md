@@ -100,3 +100,23 @@ reading lists of sections 22–32, with proof ideas, are under
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
+
+**S31-5.** `docs/process/backlog.md` holds traps that belong in the pitfalls, where a session
+searches by error text and does not find them, and one work item written three times. The
+traps, all of 2026-10-23: a port that splits an upstream section over several files, whose
+`Context` classes become implicit arguments that `srefine` leaves as goals (naming
+`SyntheticHomotopy/ImpredNatRec`); the numerals of `Pos` needing `Numbers/PosNumerals`; `Is1Cat
+Type` needing `Categories/WildStrong` beside `WildUniverse`; and the last two sentences of the
+`SyntheticHomotopy/HatcherAcyclic` line, `A * B` as the pointed product under `pointed_scope`.
+None is in `docs/process/pitfalls/`. The repeated item: the lines of 2026-10-21 ("`make verify`
+runs `dune build -j8`") and the two of 2026-10-23 ("`make verify`'s `dune build -j8` was
+killed") each ask for a `JOBS` setting in the Makefile, whose trap is already in
+`pitfalls/builds.md` ("Command got signal KILL").
+
+What fixing it gains: the traps are found by the search the pitfalls index asks for, and the
+backlog keeps work, blocked items and decisions only ([pitfalls.md](process/pitfalls.md)).
+What builds on it: nothing; each later trap filed the same way adds to it. Fix, in one batch:
+move the four traps into `pitfalls/tactics-unification.md`, `notations.md` (two) and
+`instances-missing.md`, each opening with its error text, after searching each file for a
+matching entry; leave HatcherAcyclic's missing initial algebra in the backlog; merge the three
+`JOBS` lines into one, keeping the dates it recurred.
