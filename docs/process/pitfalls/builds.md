@@ -87,3 +87,8 @@ is written and when to add one.
   own shell command line contains the pattern, so `pgrep -f` always finds it. Wait on
   the background task's notification, or on the PID it printed (`kill -0 <pid>`)
   (2026-11-14).
+- A background `timeout 1800 ... dune build -j1 audit/Assumptions.out`
+  started without raising the Bash tool's own `timeout` is stopped at the
+  tool's 10-minute background default, whatever `timeout(1)` says; after
+  an edit to a base file such as `Categories/RelativeMonad.v` the rebuild
+  takes about 25 minutes. Give the tool `timeout` 1900000 too (2026-11-15).

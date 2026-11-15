@@ -34,18 +34,6 @@ Section RoundTrip.
 
   (** * 1. From a relative monad and back *)
 
-  Lemma path_relmonad_bind {ob : A -> C} {e : forall c, hom (J c) (ob c)}
-    {b b' : forall c d : A, hom (J c) (ob d) -> hom (ob c) (ob d)} {l1 l2 l3 l1' l2' l3'}
-    (q : forall (c d : A) (k : hom (J c) (ob d)), b c d k = b' c d k)
-    : Build_RelMonad A C J ob e b l1 l2 l3 = Build_RelMonad A C J ob e b' l1' l2' l3'.
-  Proof.
-    assert (p : b = b').
-    { apply path_forall. intro c. apply path_forall. intro d. apply path_forall. exact (q c d). }
-    destruct p.
-    destruct (path_ishprop l1 l1'), (path_ishprop l2 l2'), (path_ishprop l3 l3').
-    reflexivity.
-  Qed.
-
   Theorem relmonad_skewmonoid_relmonad (T : RelMonad J)
     : skewmonoid_relmonad J L (relmonad_skewmonoid J L T) = T.
   Proof.

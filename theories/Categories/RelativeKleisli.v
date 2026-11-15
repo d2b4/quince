@@ -13,7 +13,7 @@
     record as in [Kleisli]. The construction is Altenkirch, Chapman and
     Uustalu, "Monads need not be endofunctors", LMCS 11 (2015), arXiv
     1412.7148v2, section 2.3 (page 8); the relative adjunction between
-    the two functors is not ported.
+    the two functors is [RelativeKleisliAdjunction].
 
     Contents:
     1. The Kleisli precategory

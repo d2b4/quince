@@ -10,7 +10,8 @@
 
     Translated from UniMath CategoryTheory.Monads.RelativeMonads
     ([RelMonad], [r_lift], [R_functor], [r_eta_nat_trans],
-    [r_lift_r_bind], [r_bind_r_lift]); Benedikt Ahrens, Ralph Matthes;
+    [r_lift_r_bind], [r_bind_r_lift], and [RelMonad_eq] for laws that
+    are propositions); Benedikt Ahrens, Ralph Matthes;
     into the Coq-HoTT foundation, a record with the laws as fields. The
     restriction of a monad follows Altenkirch, Chapman and Uustalu,
     "Monads need not be endofunctors", LMCS 11 (2015), arXiv
@@ -22,6 +23,7 @@
     1. The record [RelMonad]
     2. The functor of a relative monad
     3. A monad restricted along a functor
+    4. Paths of relative monads
 
     Layer: Categories.
 
@@ -111,3 +113,32 @@ Defined. (* data: the Example below computes with it *)
 Example monad_restrict_identity_ob {C D : PreCategory} (J : Functor C D) (c : C)
   : relmonad_functor (monad_restrict J (identity_monad D)) c = J c
   := idpath.
+
+(** * 4. Paths of relative monads *)
+
+(** The laws are propositions, so two relative monads with the same
+    objects and units are equal when their Kleisli extensions agree. *)
+Lemma path_relmonad_bind `{Funext} {C D : PreCategory} {J : Functor C D}
+  {ob : C -> D} {e : forall c, hom (J c) (ob c)}
+  {b b' : forall c d : C, hom (J c) (ob d) -> hom (ob c) (ob d)} {l1 l2 l3 l1' l2' l3'}
+  (q : forall (c d : C) (k : hom (J c) (ob d)), b c d k = b' c d k)
+  : Build_RelMonad C D J ob e b l1 l2 l3 = Build_RelMonad C D J ob e b' l1' l2' l3'.
+Proof.
+  assert (p : b = b').
+  { apply path_forall. intro c. apply path_forall. intro d. apply path_forall. exact (q c d). }
+  destruct p.
+  destruct (path_ishprop l1 l1'), (path_ishprop l2 l2'), (path_ishprop l3 l3').
+  reflexivity.
+Qed.
+
+(** The same when the units agree too. *)
+Lemma path_relmonad `{Funext} {C D : PreCategory} {J : Functor C D} {ob : C -> D}
+  {e e' : forall c, hom (J c) (ob c)}
+  {b b' : forall c d : C, hom (J c) (ob d) -> hom (ob c) (ob d)} {l1 l2 l3 l1' l2' l3'}
+  (qe : forall c : C, e c = e' c)
+  (qb : forall (c d : C) (k : hom (J c) (ob d)), b c d k = b' c d k)
+  : Build_RelMonad C D J ob e b l1 l2 l3 = Build_RelMonad C D J ob e' b' l1' l2' l3'.
+Proof.
+  assert (p : e = e') by (apply path_forall; exact qe).
+  destruct p. exact (path_relmonad_bind qb).
+Qed.

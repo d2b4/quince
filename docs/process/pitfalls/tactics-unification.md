@@ -131,3 +131,8 @@ is written and when to add one.
   Add `` `{IsHSet M} `` to that lemma only, or `` `{!IsLeftModule R M} `` with
   an import of `LinearMap`. With `phi : functionals M`, `modulehom_plus
   phi.1` finds no instance: pass `(IsModuleHom := phi.2)` (2026-11-14).
+- `snapply (Build_RelMonad C D J ob e b)` with an `e` that mentions
+  `cat_id` leaves the instance goals (`CatId E`, `IsEquiv ...`) first, so
+  the bullets meant for the laws meet them and `intros c` fails with
+  "c is already used". Use `refine (Build_RelMonad ... _ _ _)`, which
+  resolves the instances (2026-11-15).
