@@ -16,14 +16,13 @@
 
 From HoTT Require Import Basics Types ExcludedMiddle Truncations.Core.
 From Quince.Hierarchy Require Import Notations Projective.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
 From Quince.Numbers Require Import Linarith.
-From Quince.Analysis Require Import Continuity TrigSeries TrigDerivative Pi.
+From Quince.Analysis Require Import Continuity TrigSeries Pi.
 From Quince.Measure Require Import MeasurableMap SigmaAlgebra Borel ExtendedReal ExtendedArith
-  ChangeOfVariables Integrable IntegralLinear
-  MeasurableReal IndicatorReal IntegrableSets LebesgueIntervals LebesgueBorel WithDensity
-  AlmostEverywhere IntegralAE IntegralTranslate IntegralDilate.
-From Quince.Fourier Require Import TrigIntegrals CircleMeasure Periodic.
+  Integrable IntegralLinear MeasurableReal IndicatorReal IntegrableSets LebesgueIntervals
+  LebesgueBorel WithDensity AlmostEverywhere IntegralAE IntegralTranslate.
+From Quince.Fourier Require Import CircleMeasure Periodic.
 
 Local Open Scope hierarchy_scope.
 

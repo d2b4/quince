@@ -28,8 +28,8 @@ From Quince.Analysis Require Import Exp TrigSeries Pi Sqrt Complex.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal Measure
   MeasurableReal MeasurableTrig Integrable IntegralLinear LpIntegrable WithDensity LebesgueBorel
   IntegralDilate ComplexIntegral.
-From Quince.Probability Require Import ProbabilityMeasure Density LebesgueExpectation
-  NormalDensity DensityMeasure DensityIntegrable NormalTrig.
+From Quince.Probability Require Import Density LebesgueExpectation NormalDensity DensityMeasure
+  DensityIntegrable NormalTrig.
 From Quince.Fourier Require Import Transform.
 
 Local Open Scope hierarchy_scope.

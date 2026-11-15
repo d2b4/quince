@@ -24,8 +24,8 @@ From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat
 From Quince.Hierarchy Require Import Notations Projective.
 From Quince.Reals Require Import Axioms Derived Ring Inequalities.
 From Quince.Numbers Require Import Linarith.
-From Quince.Analysis Require Import Continuity TrigSeries TrigDerivative TrigIdentities TrigBounds
-  Pi Integral IntegralContinuous.
+From Quince.Analysis Require Import Continuity TrigSeries TrigIdentities TrigBounds Pi Integral
+  IntegralContinuous.
 From Quince.Measure Require Import MeasurableMap Borel MeasurableReal ExtendedReal ExtendedSeries
   Measure Integral Integrable IntegralLinear IndicatorReal LebesgueBorel LebesgueIntervals
   LebesgueRiemann LebesgueContinuous WithDensity.

@@ -100,38 +100,6 @@ reading lists of sections 22–32, with proof ideas, are under
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-**S26-9.** Files landed in section 26 since its last review compile without imports they
-name, against [imports-and-layers.md](standards/imports-and-layers.md), by the test S11-20
-took: each candidate (a Quince module none of whose declared names the file mentions)
-dropped from a scratch copy, and the set that compiles dropped together.
-The 91 imports, by file (`TransformDecay`'s one went when S26-8 split it): `CircleMeasure` (`TrigDerivative`); `CircleReflect`
-(`IntegralLinear`, `IntegrableSets`); `CircleWindow` (`Abs`, `AbsTriangle`,
-`TrigDerivative`, `ChangeOfVariables`, `IntegralDilate`, `TrigIntegrals`);
-`DirichletQuotient` (`MeasurableMap`, `TrigIntegrals`, `FejerIntegral`); `GaussL2`
-(`Derived`, `Dist`, `IntegralTranslate`, `IntegralDilate`, `ProductMeasure`,
-`ProductSigmaFinite`, `Tonelli`, `LinearChange`, `ChangeOfVariables`, `ComplexFubini`);
-`GaussPlane` (`Dist`, `Sequences`, `LimitAlgebra`, `DominatedConvergence`, `LpTranslate`,
-`Tonelli`, `Fubini`, `LinearChange`, `ChangeOfVariables`); `Gaussian`
-(`ProbabilityMeasure`); `KernelProduct` (`Projective`); `MeanPolynomial` (`Projective`);
-`Multiplication` (`Integrable`, `SigmaFinite`); `Plancherel` (`AbsTriangle`, `Dist`,
-`FunctionLimits`, `Multiplication`); `PlancherelDamped` (`Abs`, `AbsTriangle`,
-`Archimedean`, `Sequences`, `LimitAlgebra`, `FunctionLimits`, `Exp`, `Pi`,
-`IncreasingLimit`, `LpIntegrable`, `L2Inner`, `IntegralDilate`); `PlancherelL2` (`Dist`,
-`Filter`, `FilterConstructions`, `FilterLimit`, `MetricLimit`, `LpSpace`, `LpModule`,
-`LpSpaceComplete`); `PlancherelLimit` (`Ring`, `Abs`, `AbsTriangle`, `Dist`, `Archimedean`,
-`FunctionLimits`, `Exp`, `Pi`, `IncreasingLimit`, `L2Inner`, `IntegralDilate`,
-`Multiplication`); `Pointwise` (`AbsTriangle`, `Archimedean`, `MeasurableMap`,
-`MeasurableInverse`); `QuotientBound` (`AbsTriangle`, `MeasurableMap`, `IntegralLinear`,
-`TrigIntegrals`, `KernelProperties`); `SquareWave` (`AbsTriangle`, `FejerIntegral`);
-`Transform` (`Sqrt`, `IntegralLinear`);
-`TransformDerivative` (`MeasurableMap`); `TranslatePairing` (`AbsTriangle`, `LimitAlgebra`,
-`MeasurableMap`, `DominatedConvergence`); `TrigFunctions` (`Projective`). Only modules none
-of whose names the file mentions were tried, so `Hierarchy/Notations`, `Reals/Axioms` and
-imports used by name were not.
-What it costs: a change to a dropped module rebuilds files that do not use it. Fix, in one
-batch: remove them, rebuild, and add an import further up wherever a file relied on one
-transitively.
-
 **S26-10.** `Fourier/KernelProperties`'s header says its properties "are those of
 Proposition 173" of the MIT 18.102 notes (Spring 2021, p. 83), and the citation sweep's row
 in [26-fourier.md](sources/citation-sweep/26-fourier.md) marks it "matches" with

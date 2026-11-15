@@ -13,7 +13,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Notations RangeSum Projective.
+From Quince.Hierarchy Require Import Notations RangeSum.
 From Quince.Reals Require Import Axioms Ring.
 From Quince.Fourier Require Import RiemannLebesgue TrigFunctions PartialSums.
 

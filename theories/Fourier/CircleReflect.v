@@ -20,9 +20,8 @@ From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsT
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Continuity TrigSeries TrigDerivative Pi.
 From Quince.Measure Require Import MeasurableMap SigmaAlgebra Borel ExtendedReal ExtendedArith
-  ChangeOfVariables Integrable IntegralLinear
-  MeasurableReal IndicatorReal IntegrableSets LebesgueIntervals LebesgueBorel WithDensity
-  AlmostEverywhere IntegralAE IntegralTranslate IntegralDilate.
+  ChangeOfVariables Integrable MeasurableReal IndicatorReal LebesgueIntervals LebesgueBorel
+  WithDensity AlmostEverywhere IntegralAE IntegralTranslate IntegralDilate.
 From Quince.Fourier Require Import TrigIntegrals CircleMeasure Periodic CircleWindow.
 
 Local Open Scope hierarchy_scope.

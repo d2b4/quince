@@ -20,8 +20,8 @@ From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import Notations Projective.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
 From Quince.Analysis Require Import Derivatives TrigSeries TrigDerivative Pi Complex ComplexModulus.
-From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal Measure
-  MeasurableReal Integrable IntegralLinear LebesgueBorel ComplexIntegral DerivableIntegral.
+From Quince.Measure Require Import SigmaAlgebra Borel ExtendedReal Measure MeasurableReal
+  Integrable IntegralLinear LebesgueBorel ComplexIntegral DerivableIntegral.
 From Quince.Probability Require Import NormalTrig.
 From Quince.Fourier Require Import Transform.
 

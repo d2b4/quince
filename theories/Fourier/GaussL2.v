@@ -19,14 +19,12 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Notations Projective.
-From Quince.Reals Require Import Axioms Derived Ring Inequalities Abs AbsTriangle Dist MinMax.
+From Quince.Reals Require Import Axioms Ring Inequalities Abs AbsTriangle MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences LimitAlgebra.
 From Quince.Measure Require Import MeasurableMap Borel ExtendedReal Measure MeasurableReal
-  Integrable IntegralLinear LpIntegrable L2Inner LebesgueBorel IntegralTranslate IntegralDilate
-  DominatedConvergence TranslateContinuous LpTranslate ProductSigma ProductMeasure
-  ProductSigmaFinite Tonelli Fubini LebesgueVec LinearChange ChangeOfVariables ComplexFubini
-  ShearedPlane.
+  Integrable IntegralLinear LpIntegrable L2Inner LebesgueBorel DominatedConvergence
+  TranslateContinuous LpTranslate ProductSigma Fubini LebesgueVec ShearedPlane.
 From Quince.Fourier Require Import GaussApprox TranslatePairing GaussPlane.
 
 Local Open Scope hierarchy_scope.

@@ -15,17 +15,15 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Notations Projective.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Dist
-  Archimedean.
+From Quince.Reals Require Import Axioms Derived Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import CRingTactic.
-From Quince.Analysis Require Import Sequences LimitAlgebra FunctionLimits Continuity Exp Pi Complex
-  ComplexModulus.
+From Quince.Analysis Require Import Sequences LimitAlgebra Continuity Complex ComplexModulus.
 From Quince.Measure Require Import MeasurableMap Borel ExtendedReal ExtendedArith ExtendedSeries
-  Measure MeasurableReal Integral Integrable IntegralLinear IncreasingLimit LpIntegrable L2Inner
-  LebesgueBorel IntegralDilate ComplexIntegral ShearedPlane.
-From Quince.Fourier Require Import Transform Multiplication Gaussian GaussKernel GaussApprox
-  GaussL2 PlancherelDamped Inversion.
+  Measure MeasurableReal Integral Integrable IntegralLinear LpIntegrable LebesgueBorel
+  ComplexIntegral ShearedPlane.
+From Quince.Fourier Require Import Transform Gaussian GaussKernel GaussApprox GaussL2
+  PlancherelDamped Inversion.
 
 Local Open Scope hierarchy_scope.
 

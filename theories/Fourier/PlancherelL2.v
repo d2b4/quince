@@ -20,16 +20,16 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Colimits.Quotient.
 From Quince.Hierarchy Require Import Notations Monoid Projective.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences Sqrt Complex ComplexModulus.
 From Quince.Algebra Require Import Module.
 From Quince.LinearAlgebra Require Import InnerProduct.
-From Quince.Topology Require Import Space Filter FilterConstructions FilterLimit Metric MetricLimit
-  CompleteMetric InnerNorm Hilbert IsometricExtension.
+From Quince.Topology Require Import Space Metric CompleteMetric InnerNorm Hilbert
+  IsometricExtension.
 From Quince.Measure Require Import MeasurableMap Borel ExtendedReal Measure MeasurableReal
-  Integrable IntegralLinear LpIntegrable LpSpace L2Inner LpModule LpSpaceComplete L2Hilbert
-  L2Complex L2Truncate LebesgueBorel IntegralDilate ComplexIntegral ShearedPlane.
+  Integrable IntegralLinear LpIntegrable L2Inner L2Hilbert L2Complex L2Truncate LebesgueBorel
+  IntegralDilate ComplexIntegral ShearedPlane.
 From Quince.Fourier Require Import Transform GaussL2 PlancherelLimit Plancherel.
 
 Local Open Scope hierarchy_scope.

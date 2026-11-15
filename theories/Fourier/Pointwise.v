@@ -21,13 +21,11 @@
 
 From HoTT Require Import Basics Types ExcludedMiddle Truncations.Core.
 From Quince.Hierarchy Require Import Notations Projective.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Archimedean
-  MinMax.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences LimitAlgebra Continuity Derivatives
   Pi TrigSeries TrigDerivative TrigBounds DerivativeBound.
-From Quince.Measure Require Import MeasurableMap Borel Integrable IntegralLinear MeasurableReal
-  MeasurableInverse.
+From Quince.Measure Require Import Borel Integrable IntegralLinear MeasurableReal.
 From Quince.Fourier Require Import TrigIntegrals FejerKernel FejerIntegral KernelProperties
   Periodic CircleMeasure CircleReflect SquareWave PartialSums DirichletQuotient QuotientBound.
 

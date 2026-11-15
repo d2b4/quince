@@ -24,10 +24,9 @@ From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsT
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences LimitAlgebra TrigSeries TrigIdentities TrigBounds
   Pi CosZero Sqrt Tan.
-From Quince.Measure Require Import MeasurableMap Borel Integrable IntegralLinear L2Inner
-  MeasurableReal.
-From Quince.Fourier Require Import TrigIntegrals TrigFunctions KernelProduct FejerKernel
-  FejerIntegral KernelProperties Periodic CircleMeasure CircleWindow RiemannLebesgue.
+From Quince.Measure Require Import Borel Integrable IntegralLinear L2Inner MeasurableReal.
+From Quince.Fourier Require Import TrigFunctions KernelProduct FejerKernel KernelProperties
+  Periodic CircleMeasure CircleWindow RiemannLebesgue.
 
 Local Open Scope hierarchy_scope.
 

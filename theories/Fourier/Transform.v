@@ -24,11 +24,10 @@ From Quince.Hierarchy Require Import Notations Projective.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import CRingTactic.
-From Quince.Analysis Require Import Continuity TrigSeries TrigIdentities TrigBounds Pi Sqrt
-  Complex ComplexModulus ComplexExp.
+From Quince.Analysis Require Import Continuity TrigSeries TrigIdentities TrigBounds Pi Complex
+  ComplexModulus ComplexExp.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal Measure
-  MeasurableReal Integrable IntegralLinear LebesgueBorel IntegralTranslate IntegralDilate
-  ComplexIntegral.
+  MeasurableReal Integrable LebesgueBorel IntegralTranslate IntegralDilate ComplexIntegral.
 
 Local Open Scope hierarchy_scope.
 
