@@ -84,7 +84,10 @@ is written and when to add one.
   for Overture.Transitive le", needs `Hierarchy/Orders` imported.
   `irreflexivity lt b' r'`, "of type Empty cannot be applied": a kernel
   module loading Coq-HoTT's `Classes` changes `Arguments` in every
-  importer; write `irreflexivity (R := lt) x` (2026-11-02).
+  importer; write `irreflexivity (R := lt) x` (2026-11-02). The term
+  `reflexivity _` for `a ≤ a` in `[0, ∞]` fails the same way, "Unable to
+  satisfy ... relation_equivalence": close it with `ennreal_solve`
+  (2026-11-14).
 - `snrapply` warns as deprecated: write `snapply` (2026-10-29).
 - `Example ... := idpath` failing or exponential. A component of a lemma's
   result needs the lemma closed with `Defined`. A `Fixpoint` naming its
