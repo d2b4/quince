@@ -100,26 +100,11 @@ reading lists of sections 22–32, with proof ideas, are under
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-**S26-8.** Two files in section 26 run over the 250-line guideline and split by subject,
-against [file-layout.md](standards/file-layout.md). `GaussL1` (548 lines): its sections 1
-to 3 (lines 53 to 397: `integrable_sheared_gen`, `integrable_plane_diff`, `translate_mod`
-and its bounds, `plane_iterated_cv`) are about `(x, u) ↦ h (x − e u) g (u)` for any
-integrable `h` and `g` and name no Gaussian, while sections 4 and 5 are the Gaussian
-smoothing in `L¹`. `TransformDecay` (308 lines): sections 1 to 3 are the transform's uniform
-continuity (`fourier_transform_uniform`), section 4 the Riemann–Lebesgue lemma
-(`riemann_lebesgue_line`), two results the row names apart. Users: `GaussPlane` uses
-sections 1 to 3 of `GaussL1`; `GaussL2`, `PlancherelL2`, `InversionAE`, `PlancherelDamped`,
-`PlancherelLimit` and `Plancherel` load `GaussL1`; `TransformDerivative`, `PlancherelDamped`
-and `PlancherelLimit` load `TransformDecay`. Fix, in one batch: move `GaussL1`'s sections 1
-to 3 into a file of their own (under `Measure/` if its imports stay inside that layer, as
-they appear to), loaded by `GaussL1` and `GaussPlane`; split `TransformDecay` into the
-uniform continuity and `Fourier/RiemannLebesgueLine`; point each user at the file it needs.
-
 **S26-9.** Files landed in section 26 since its last review compile without imports they
 name, against [imports-and-layers.md](standards/imports-and-layers.md), by the test S11-20
 took: each candidate (a Quince module none of whose declared names the file mentions)
 dropped from a scratch copy, and the set that compiles dropped together.
-The 92 imports, by file: `CircleMeasure` (`TrigDerivative`); `CircleReflect`
+The 91 imports, by file (`TransformDecay`'s one went when S26-8 split it): `CircleMeasure` (`TrigDerivative`); `CircleReflect`
 (`IntegralLinear`, `IntegrableSets`); `CircleWindow` (`Abs`, `AbsTriangle`,
 `TrigDerivative`, `ChangeOfVariables`, `IntegralDilate`, `TrigIntegrals`);
 `DirichletQuotient` (`MeasurableMap`, `TrigIntegrals`, `FejerIntegral`); `GaussL2`
@@ -138,7 +123,7 @@ The 92 imports, by file: `CircleMeasure` (`TrigDerivative`); `CircleReflect`
 `Multiplication`); `Pointwise` (`AbsTriangle`, `Archimedean`, `MeasurableMap`,
 `MeasurableInverse`); `QuotientBound` (`AbsTriangle`, `MeasurableMap`, `IntegralLinear`,
 `TrigIntegrals`, `KernelProperties`); `SquareWave` (`AbsTriangle`, `FejerIntegral`);
-`Transform` (`Sqrt`, `IntegralLinear`); `TransformDecay` (`MeasurableMap`);
+`Transform` (`Sqrt`, `IntegralLinear`);
 `TransformDerivative` (`MeasurableMap`); `TranslatePairing` (`AbsTriangle`, `LimitAlgebra`,
 `MeasurableMap`, `DominatedConvergence`); `TrigFunctions` (`Projective`). Only modules none
 of whose names the file mentions were tried, so `Hierarchy/Notations`, `Reals/Axioms` and

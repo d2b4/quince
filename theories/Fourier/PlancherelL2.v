@@ -29,8 +29,8 @@ From Quince.Topology Require Import Space Filter FilterConstructions FilterLimit
   CompleteMetric InnerNorm Hilbert IsometricExtension.
 From Quince.Measure Require Import MeasurableMap Borel ExtendedReal Measure MeasurableReal
   Integrable IntegralLinear LpIntegrable LpSpace L2Inner LpModule LpSpaceComplete L2Hilbert
-  L2Complex L2Truncate LebesgueBorel IntegralDilate ComplexIntegral.
-From Quince.Fourier Require Import Transform GaussL1 GaussL2 PlancherelLimit Plancherel.
+  L2Complex L2Truncate LebesgueBorel IntegralDilate ComplexIntegral ShearedPlane.
+From Quince.Fourier Require Import Transform GaussL2 PlancherelLimit Plancherel.
 
 Local Open Scope hierarchy_scope.
 

@@ -18,10 +18,10 @@ From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences LimitAlgebra.
 From Quince.Measure Require Import MeasurableMap Borel ExtendedReal Measure MeasurableReal
   Integrable IntegralLinear LpIntegrable L2Inner LebesgueBorel IntegralTranslate IntegralDilate
-  DominatedConvergence
-  TranslateContinuous LpTranslate ProductSigma ProductMeasure ProductSigmaFinite Tonelli Fubini
-  LebesgueVec LinearChange ChangeOfVariables ComplexFubini.
-From Quince.Fourier Require Import GaussApprox GaussL1 TranslatePairing.
+  DominatedConvergence TranslateContinuous LpTranslate ProductSigma ProductMeasure
+  ProductSigmaFinite Tonelli Fubini LebesgueVec LinearChange ChangeOfVariables ComplexFubini
+  ShearedPlane.
+From Quince.Fourier Require Import GaussApprox TranslatePairing.
 
 Local Open Scope hierarchy_scope.
 

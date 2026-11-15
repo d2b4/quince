@@ -25,8 +25,8 @@ From Quince.Analysis Require Import Sequences LimitAlgebra FunctionLimits Contin
 From Quince.Measure Require Import MeasurableMap Borel ExtendedReal ExtendedArith ExtendedSeries
   Measure MeasurableReal Integral Integrable IntegralLinear IncreasingLimit LpIntegrable L2Inner
   LebesgueBorel IntegralDilate ComplexIntegral.
-From Quince.Fourier Require Import Transform TransformDecay Multiplication Gaussian GaussKernel
-  GaussApprox GaussL1 GaussL2 Inversion.
+From Quince.Fourier Require Import Transform Multiplication Gaussian GaussKernel GaussApprox
+  GaussL2 Inversion TransformUniform.
 
 Local Open Scope hierarchy_scope.
 

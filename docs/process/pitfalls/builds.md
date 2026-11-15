@@ -47,7 +47,9 @@ is written and when to add one.
 - `verify.py` times out twice with the last log line `rocq audit/Assumptions.out`: the
   audit is one action and restarts after a timeout. Time one shard alone; if it finishes,
   run `timeout 1800 dune build -j1 audit/Assumptions.out` in the background, wait for its
-  notice, then run `verify.py` (11 min 38 s, then 16 s, 2026-11-14).
+  notice, then run `verify.py` (11 min 38 s, then 16 s, 2026-11-14). Make every edit under
+  `theories/` before that build: any later one, even a dropped import in a leaf file,
+  reruns the whole audit (2026-11-15).
 - A wait loop `until ! pgrep -f '<script>'` never ends: `pgrep -f` matches the loop's own
   command line, which contains the pattern. Wait on the background task's own notice, or
   match a PID file, and stop such a loop by its task ID (2026-11-12).

@@ -18,7 +18,7 @@ From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Notations Projective.
 From Quince.Reals Require Import Axioms Derived Ring Inequalities Abs AbsTriangle Dist MinMax.
 From Quince.Numbers Require Import Linarith.
-From Quince.Analysis Require Import Sequences LimitAlgebra.
+From Quince.Analysis Require Import Sequences LimitAlgebra LimitOrder.
 From Quince.Measure Require Import MeasurableMap Borel ExtendedReal Measure MeasurableReal
   Integrable IntegralLinear LpIntegrable L2Inner LebesgueBorel IntegralTranslate
   DominatedConvergence TranslateContinuous LpTranslate.
@@ -78,7 +78,7 @@ Section TranslatePairing.
     assert (h12 : (1 : R) ≤ 2) by linarith.
     pose proof (lp_translate_small 2 h12 h s ps) as k. strip_truncations.
     destruct k as [d [pd kd]].
-    pose proof (en_mult_cv u d pd) as t. strip_truncations. destruct t as [N t].
+    pose proof (Un_cv_inv_INR_mult u d pd) as t. strip_truncations. destruct t as [N t].
     refine (tr (N; fun n p => _)).
     pose proof (t n p) as tn. unfold Rdist in *.
     assert (q : forall a : R, a - 0 = a) by (intros a; ring_paths).

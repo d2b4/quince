@@ -2,8 +2,8 @@
     [fourier_transform f t = ∫ f(x) e^{−2πitx} dx]. The character has modulus one and turns sums
     into products, so the transform is bounded by [∫ |f|] ([fourier_transform_bound]). Translation,
     modulation and dilation follow from the invariance of Lebesgue measure ([fourier_translate],
-    [fourier_modulate], [fourier_dilate]). Uniform continuity and the decay at infinity are in
-    Fourier/TransformDecay.
+    [fourier_modulate], [fourier_dilate]). Uniform continuity is in Fourier/TransformUniform,
+    and the decay at infinity in Fourier/RiemannLebesgueLine.
 
     Original, following Axler, *Measure, Integration & Real Analysis* (Springer GTM 282, 2020;
     author's PDF dated 12 June 2026), 11.47, 11.49 and 11.55, read in the extracted text.

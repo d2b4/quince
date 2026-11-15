@@ -88,16 +88,18 @@ Axler, *Measure, Integration & Real Analysis*, GTM 282 (2020), author's PDF date
 | `theories/Measure/MeasurableSqrt.v` | matches | none | cites no work |
 | `theories/Measure/L1Subsequence.v` | differs, says so | Axler, *Measure, Integration & Real Analysis*, GTM 282 (2020), author's PDF dated 12 June 2026, 7.23 and its proof, p. 205, rendered, 2026-11-07 | 7.23 at `p = 1`, as the header says; the rest is row (a1b) |
 | `theories/Fourier/Transform.v` | matches | the same, 11.47, 11.49 and 11.55, pp. 363–364 and 367, rendered | the definition, the bound and the three formulas as Axler's |
-| `theories/Fourier/TransformDecay.v` | matches | the same, 11.49 and its proof, p. 364, rendered | uniform continuity and the limit `0` as Axler's; the proof is not his, as the header says |
+| `theories/Fourier/TransformUniform.v` | matches | the same, 11.49 and its proof, p. 364, rendered | uniform continuity as Axler's; the row of `Fourier/TransformDecay`, split on 2026-11-14 |
+| `theories/Fourier/RiemannLebesgueLine.v` | matches | the same, 11.49 and its proof, p. 364, rendered | the limit `0` as Axler's; the proof is not his, as the header says; the row of `Fourier/TransformDecay`, split on 2026-11-14 |
 | `theories/Measure/ComplexFubini.v` | matches | none | cites no work |
 | `theories/Fourier/Multiplication.v` | matches | Axler, 11.59, p. 367, rendered | Axler's statement |
-| `theories/Fourier/TransformDerivative.v` | differs, says so | the same, 11.50, p. 365, rendered | the derivative by real and imaginary parts, and its continuity in `Fourier/TransformDecay`, as the header says; the ledger row now says so too |
+| `theories/Fourier/TransformDerivative.v` | differs, says so | the same, 11.50, p. 365, rendered | the derivative by real and imaginary parts, and its continuity in `Fourier/TransformUniform`, as the header says; the ledger row now says so too |
 | `theories/Fourier/Gaussian.v` | matches | the same, 11.51, p. 365, rendered | `e^{−πx²}` its own transform; the proof is not his, as the header says |
 | `theories/Measure/MeasurableTrig.v` | matches | none | cites no work |
 | `theories/Fourier/GaussKernel.v` | differs, says so | Axler, 11.76 and its proof, p. 374, rendered; Mathlib's `Analysis.Fourier.Inversion` | the identity in place of Axler's 11.77, with the Gaussian for his Poisson kernel, as the header says |
 | `theories/Fourier/GaussApprox.v` | matches | the same, 11.74, p. 373, rendered; Mathlib's `Analysis.Fourier.Inversion`, `tendsto_integral_gaussian_smul'` | the shape of Mathlib's, at a continuity point; 11.74 is named as another form |
 | `theories/Fourier/Inversion.v` | matches | the same, 11.76, p. 374, rendered; Mathlib's `Analysis.Fourier.Inversion`, `Integrable.fourierInv_fourier_eq` | Mathlib's statement at a continuity point; Axler's almost-everywhere form is named as `Fourier/InversionAE`'s |
 | `theories/Fourier/GaussL1.v` | differs, says so | Axler, *Measure, Integration & Real Analysis*, GTM 282 (2020), author's PDF dated 12 June 2026, 11.74 and its proof, p. 373, rendered | the argument of 11.74 at `p = 1`, the Gaussian for the Poisson kernel, as the header says; the rest is row (a4c) |
+| `theories/Measure/ShearedPlane.v` | differs, says so | the same, 11.74 and its proof, p. 373, rendered | the steps of 11.74's proof on the plane that name no kernel; the row of `Fourier/GaussL1`, split on 2026-11-14 |
 | `theories/Fourier/InversionAE.v` | matches | the same, 11.76 and 11.80, pp. 374–375, rendered | both statements as Axler's; the Gaussian in his proof's place, as the header says |
 | `theories/Fourier/TranslatePairing.v` | differs, says so | the same, 11.74, p. 373, and the proof of 11.82, pp. 375–376, rendered | a step, the role of 11.74 at `p = 2`, as the header says |
 | `theories/Fourier/GaussPlane.v` | matches | none | cites no work |

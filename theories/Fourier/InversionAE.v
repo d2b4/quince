@@ -23,7 +23,7 @@ From Quince.Hierarchy Require Import Notations Projective.
 From Quince.Reals Require Import Axioms Ring Inequalities.
 From Quince.Analysis Require Import Sequences MonotoneSubsequence Complex ComplexModulus.
 From Quince.Measure Require Import Borel Integrable AlmostEverywhere LebesgueBorel L1Subsequence
-  ComplexIntegral.
+  ComplexIntegral ShearedPlane.
 From Quince.Fourier Require Import Transform GaussKernel GaussL1 Inversion.
 
 Local Open Scope hierarchy_scope.

@@ -5,7 +5,7 @@
 
     Original, following Axler, *Measure, Integration & Real Analysis* (Springer GTM 282, 2020;
     author's PDF dated 12 June 2026), 11.50, for the statement; continuity of the derivative,
-    which he also states, is Fourier/TransformDecay's [fourier_transform_uniform] for [g].
+    which he also states, is Fourier/TransformUniform's [fourier_transform_uniform] for [g].
 
     Contents:
     1. The character's derivative

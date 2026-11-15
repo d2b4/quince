@@ -76,13 +76,6 @@ Section GaussApprox.
 
   (** * 2. The limit at a continuity point *)
 
-  Lemma en_mult_cv (c : R) : Un_cv (fun n => en n * c) 0.
-  Proof.
-    pose proof (CV_mult _ _ _ _ Un_cv_inv_INR (Un_cv_const c)) as t.
-    assert (q : 0 * c = 0) by ring_paths.
-    rewrite q in t. exact t.
-  Qed.
-
   Lemma cv_abs_le (u v : nat -> R) (hb : forall n, Rabs (u n) ≤ v n) (hv : Un_cv v 0)
     : Un_cv u 0.
   Proof.
@@ -104,7 +97,7 @@ Section GaussApprox.
   Proof.
     assert (cw : forall u, Un_cv (fun n => w (x - en n * u)) l).
     { intros u eps pe. pose proof (hw eps pe) as k. strip_truncations. destruct k as [d [pd kd]].
-      pose proof (en_mult_cv u d pd) as t. strip_truncations. destruct t as [N t].
+      pose proof (Un_cv_inv_INR_mult u d pd) as t. strip_truncations. destruct t as [N t].
       refine (tr (N; fun n p => kd _ _)).
       pose proof (t n p) as tn. unfold Rdist in *.
       assert (q : x - en n * u - x = - (en n * u - 0)) by ring_paths.
@@ -168,7 +161,7 @@ Section GaussApprox.
     pose (A := pi * (d * d)).
     assert (pA : 0 < A) by exact (Rmult_lt_0_compat _ _ pi_pos (Rmult_lt_0_compat _ _ pd pd)).
     pose (c := integral lebesgue (fun s => Rabs (w s)) / A).
-    refine (cv_abs_le _ _ _ (en_mult_cv c)).
+    refine (cv_abs_le _ _ _ (Un_cv_inv_INR_mult c)).
     intros n.
     pose proof (integrable_mult_kernel w (en n) x (en_pos n)) as ik.
     pose proof (integrable_abs lebesgue (fun s => w s * gauss_kernel (en n) (x - s))) as ika.

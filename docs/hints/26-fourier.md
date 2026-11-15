@@ -74,8 +74,9 @@ point `v` where `f` is continuous.
    `Cintegral_scal`, `Cintegral_of_R`) and `Measure/L1Subsequence` (`ae_subseq_of_l1_cv`).
 3. The transform: landed as (a2) on 2026-11-06, `Fourier/Transform` (`fourier_char`,
    `fourier_transform`, `fourier_transform_bound`, `fourier_transform_minus`,
-   `Cintegral_translate`, `Cintegral_dilate`) and `Fourier/TransformDecay`
-   (`fourier_transform_uniform`, `riemann_lebesgue_line`, `integral_window_cv`).
+   `Cintegral_translate`, `Cintegral_dilate`), `Fourier/TransformUniform`
+   (`fourier_transform_uniform`, `integral_window_cv`) and `Fourier/RiemannLebesgueLine`
+   (`riemann_lebesgue_line`).
 4. Translation, modulation and dilation landed with step 3, `fourier_dilate` for any `b <> 0`
    with `/ Rabs b`, as Axler's 11.55(c). The multiplication formula landed as (a2b) on 2026-11-06,
    `Fourier/Multiplication` (`fourier_multiplication`), over `Measure/ComplexFubini`
@@ -92,7 +93,8 @@ point `v` where `f` is continuous.
    with a tail of `φ_e`: the part of `h` near `x` is bounded, so dominated convergence takes it
    (`bounded_near_cv`), and the kernel is at most `e / (π d²)` on the rest (`vanishing_near_cv`).
 7. Axler's almost-everywhere form landed as (a4b) on 2026-11-06, `Fourier/GaussL1`
-   (`gauss_approx_l1_real`, `gauss_approx_l1`) and `Fourier/InversionAE` (`fourier_inversion`,
+   (`gauss_approx_l1_real`, `gauss_approx_l1`), with its steps on the plane in
+   `Measure/ShearedPlane` (`integrable_sheared_gen`, `plane_iterated_cv`) and `Fourier/InversionAE` (`fourier_inversion`,
    `fourier_injective`). `gauss_approx_l1_real` is Tonelli on the sheared integrand, then step 1's
    continuity of translation and dominated convergence (`plane_iterated_cv`); a subsequence
    converges almost everywhere (`ae_subseq_of_l1_cv`).

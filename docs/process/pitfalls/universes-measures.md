@@ -28,7 +28,7 @@ is written and when to add one.
   on `R * R` beside a section integral through `lintegral_pushforward`, want `h` at levels one
   `IsIntegrable` cannot give. Take each fact (the integrand's measurability) as a hypothesis of a
   small lemma and supply it at each use from an integrability lemma for the changed integrand or
-  `integrable_lift h IsIntegrable0`, as `bounded_near_cv`, `integrable_shift` and `Fourier/GaussL1`'s
+  `integrable_lift h IsIntegrable0`, as `bounded_near_cv`, `integrable_shift` and `Measure/ShearedPlane`'s
   `integrable_sheared_gen` do (2026-11-06).
 - Two facts that disagree only inside an integrand: do not relevel. Leave the inner term abstract in
   the lemma (`S` in `Fourier/GaussL2`'s `pairing_cv`, `SR`, `SI` in `Fourier/PlancherelLimit`'s
