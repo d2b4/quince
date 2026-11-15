@@ -100,15 +100,6 @@ reading lists of sections 22–32, with proof ideas, are under
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-**S13-20.** `Measure/SimpleDenseLinf`'s `nat_floor`, `0 ≤ y` giving merely some `j` with
-`INR j ≤ y < INR (S j)`, proved by its own induction under the archimedean property, is
-`Analysis/NatRound`'s `floor_nat_le` and `floor_nat_lt` at `j := floor_nat y`, which give
-the integer untruncated and need neither `Univalence` nor `ExcludedMiddle`. Its one use is
-`approx_uniform` in the same file; nothing else builds on it. What fixing it gains: one
-lemma and its proof fewer, and no `strip_truncations` at the use. Fix, in one batch: import
-`Analysis/NatRound` into `SimpleDenseLinf`, replace the use by `floor_nat (y * c)` with the
-two lemmas (`y < INR (S j)` is `y < 1 + INR j` by `cbn [INR]`), and delete `nat_floor`.
-
 **S13-21.** `Measure/ShearedPlane` has 389 lines against the guideline of 250, in three
 sections of separate subjects: the shear on the plane, integrable (section 1, lines
 52-174), and the difference on the plane with the `L¹` modulus of translation and the

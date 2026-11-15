@@ -30,6 +30,7 @@ From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat
 From Quince.Hierarchy Require Import Notations.
 From Quince.Reals Require Import Axioms Derived Ring Inequalities Abs Archimedean.
 From Quince.Numbers Require Import Linarith.
+From Quince.Analysis Require Import NatRound.
 From Quince.Measure Require Import SigmaAlgebra Borel ExtendedReal ExtendedSeries Measure
   MeasurableExtended SimpleFunction RealGrid RealDense SimpleDense AlmostEverywhere
   EssentialSup LinfIntegrable.
@@ -44,16 +45,6 @@ Local Open Scope hierarchy_scope.
 Section Uniform.
 
   Context `{Univalence} `{ExcludedMiddle}.
-
-  Lemma nat_floor (y : R) (hy : 0 ≤ y) : merely {j : nat & ((INR j ≤ y) * (y < INR (S j)))%type}.
-  Proof.
-    pose proof (archimedes y) as a. strip_truncations. destruct a as [K hK]. apply tr.
-    induction K as [| K IH].
-    - elim (Rlt_not_le _ _ hK hy).
-    - destruct (Rle_lt_dec (INR K) y) as [p | p].
-      + exact (K; (p, hK)).
-      + exact (IH p).
-  Qed.
 
   Lemma approx_mono (a : ennreal) (n m : nat) (q : (n <= m)%nat) : approx a n ≤ approx a m.
   Proof.
@@ -82,8 +73,10 @@ Section Uniform.
     pose (c := INR (S n0)).
     assert (hc : 0 < c) by exact (INR_S_pos n0).
     assert (hyc : 0 ≤ y * c) by exact (Rmult_le_pos _ _ hy (Rlt_le_incl _ _ hc)).
-    pose proof (nat_floor (y * c) hyc) as fl. strip_truncations. destruct fl as [j [hj1 hj2]].
-    change (y * c < 1 + INR j) in hj2. change (y - / c ≤ approx (of_real y) N).
+    pose (j := floor_nat (y * c)).
+    pose proof (floor_nat_le (y * c) hyc) as hj1. change (INR j ≤ y * c) in hj1.
+    assert (hj2 : y * c < 1 + INR j).
+    { pose proof (floor_nat_lt (y * c)) as q. change (y * c < INR j + 1) in q. linarith. } change (y - / c ≤ approx (of_real y) N).
     change (y < INR K / c) in hyK.
     assert (hcc : c / c = 1) by exact (Rinv_INR_S_mult n0).
     assert (hci : 0 < / c) by exact (Rinv_pos _ hc).
