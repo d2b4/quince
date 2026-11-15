@@ -23,13 +23,21 @@ is written and when to add one.
 - `Proof. unfold IsOrientationPreserving. exact _. Qed.` never returning: do not state an
   `IsHProp` by search for `forall i j y, read_dom ... i j y -> 0 < det (read_jacobian ...)`
   (2026-11-05).
-- A record of two equations at `prod A B`'s ring structure given as `{| f := path_prod' ...
-  |}`, killed at 120 s: `constructor; apply path_prod; cbn`, then one `exact` per component.
-  When a compile hangs, try this before suspecting looping instances (2026-10-22).
-- `Command got signal KILL` after adding `#[local] Existing Instance` of a definition `Open
-  (M * R)` that takes `Open M`: a goal `Open ?X` unifies `?X` with `?M * R` and asks `Open ?M`
-  without end. Keep it a definition, and in a section with `M` fixed add `#[local] Hint Extern
-  0 (Open (M * R)) => exact open_mcyl : typeclass_instances.` (2026-11-05).
+- Killed at 120 s on a record of two equations at `prod A B`'s ring structure given as
+  `{| f := path_prod' ... |}`: not a looping search. `constructor; apply path_prod; cbn`,
+  then one `exact` per component. When a compile hangs, try this before suspecting looping
+  instances (2026-10-22).
+- `Command got signal KILL`, or a kill at the memory cap, where an instance's premise leaves
+  a variable open and each answer asks the same question again. After `#[local] Existing
+  Instance` of a definition `Open (M * R)` that takes `Open M`, a goal `Open ?X` unifies `?X`
+  with `?M * R` and asks `Open ?M` without end: keep it a definition, and in a section with
+  `M` fixed add `#[local] Hint Extern 0 (Open (M * R)) => exact open_mcyl :
+  typeclass_instances.` With `IsBanach E nE` and `IsBanach F nF` in context, `IsComplete
+  (norm_dist (prod_norm nE nF))` or `is_lim_sequence_metric_iff (norm_dist nE)`: the search
+  for `IsMetric (norm_dist _)` leaves `ismetric_norm_dist`'s scalar ring open. Give the
+  absolute value, `#[local] Instance : IsMetric (norm_dist (prod_norm nE nF)) :=
+  ismetric_norm_dist Rabs (prod_norm nE nF)`, or pass `(ismetric_norm_dist Rabs nE)` with
+  `@` (2026-11-07).
 - `rewrite (modulehom_minus C x y)`, or `bl_le nE nF (C - D) v` checked against
   `nF (C v - D v) ≤ ...`, killed at the 2 G cap: `C` a bound variable whose
   `IsBoundedLinear` sits inside a hypothesis (`hC : IsInverseOp nE nF C B'`), so the search
@@ -37,14 +45,11 @@ is written and when to add one.
   to the pointwise difference in reasonable time. Put the instance in context first, `pose
   proof (fst (fst hC)) as iC`, and use `BoundedLinearComplete.bl_diff_le`, stated
   pointwise (2026-11-07).
-- `IsComplete (norm_dist (prod_norm nE nF))`, or `is_lim_sequence_metric_iff (norm_dist nE)`,
-  killed at the memory cap with `IsBanach E nE` and `IsBanach F nF` in context: the search
-  for `IsMetric (norm_dist _)` leaves `ismetric_norm_dist`'s scalar ring open and does not
-  end. Give the absolute value, `#[local] Instance : IsMetric (norm_dist (prod_norm nE nF))
-  := ismetric_norm_dist Rabs (prod_norm nE nF)`, or pass `(ismetric_norm_dist Rabs nE)`
-  with `@` (2026-11-07).
-- `rewrite !(abgroup_minus_interchange ...)` runs without end: each rewrite makes a new
-  `(a + b) - (c + d)`. Give the four arguments and rewrite once (2026-11-07).
+- `rewrite !(abgroup_minus_interchange ...)` running without end, or `rewrite
+  !tensor_map_tmul` taking 28 s: a repeated rewrite of a lemma whose arguments are left to
+  unification. Each `abgroup_minus_interchange` rewrite makes a new `(a + b) - (c + d)`, and
+  each `tensor_map_tmul` match unfolds the tensor maps. Give the arguments and rewrite once
+  per occurrence (2026-11-14).
 - An `IsModuleHom` goal on a tensor product, `exact _` or a `refine` of `tensor_hom_ext` on
   a composite such as `fun x => tensor_swap (tensor_map f g x)`, seconds per goal (4 s for
   `IsModuleHom tensor_swap` alone) and past every timeout on three-map composites, once
@@ -54,5 +59,4 @@ is written and when to add one.
   `fun u => f u w`, `tensor_unit_r`). `Local Typeclasses Opaque` on the tensor maps, and a
   composite's instance built by `notypeclasses refine (ismodulehom_compose f g)` with the
   structure instances solved before the homomorphism ones: `Tensor/TensorNatural`'s
-  `modhom` and `by_ext`. A `rewrite !tensor_map_tmul` on such a goal also took 28 s; give
-  each rewrite its arguments (2026-11-14).
+  `modhom` and `by_ext` (2026-11-14).
