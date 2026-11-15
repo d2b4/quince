@@ -23,8 +23,9 @@
     Proposition 8.6.2 and Exercise 8.6.3 (pages 60 to 62), for the
     statements. Exercise 8.6.3 permutes the letters of a word by any
     permutation; this file proves it only for the exchange of two
-    adjacent letters and does not compose such exchanges into an
-    arbitrary permutation. Lebl's [f] is defined on [U] only.
+    adjacent letters; Tensor/IteratedPartialsPerm composes such
+    exchanges into an arbitrary permutation. Lebl's [f] is defined on
+    [U] only.
 
     Contents:
     1. Iterated partials on an open set
