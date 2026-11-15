@@ -29,7 +29,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets FinNat Operations Notations
+From Quince.Hierarchy Require Import FinSets FinNat FinOffset Operations Notations
   Monoid Ring Field OrderedRing OrderedField OrderedSquares.
 From Quince.Combinatorics Require Import ListSum FiniteSumRing.
 From Quince.Algebra Require Import PairSums Module KernelImage FreeModule FreeModuleRec
@@ -115,19 +115,19 @@ Section SVDThin.
   Lemma sum_fin_vanish_from {X : Type} `{Plus X} `{Zero X} (hX : IsMonoid (A := X) plus 0)
     {r n : nat} (h : (r <= n)%nat) (g : Fin n -> X)
     (hz : forall k, (r <= fin_to_nat k)%nat -> g k = 0)
-    : sum_fin n g = sum_fin r (fun j => g (fin_first h j)).
+    : sum_fin n g = sum_fin r (fun j => g (fin_offset 0 h j)).
   Proof.
     revert r h g hz. induction n as [| n IH]; intros r h g hz.
     - destruct r as [| r]; [reflexivity | elim (not_lt_zero_r _ h)].
     - destruct (leq_dichotomy r n) as [q | q].
       + change (sum_fin n (fun k => g (inl k)) + g (inr tt)
-                = sum_fin r (fun j => g (fin_first h j))).
+                = sum_fin r (fun j => g (fin_offset 0 h j))).
         rewrite (hz (inr tt) q), (monoid_unit_r (op := plus)).
         refine (IH r q _ (fun k => hz (inl k)) @ _).
         apply sum_fin_ext; intro j. apply ap. apply fin_to_nat_inj.
-        exact (fin_first_nat q j @ (fin_first_nat h j)^).
+        exact (fin_offset_nat 0 q j @ (fin_offset_nat 0 h j)^).
       + destruct (leq_antisym q h). apply sum_fin_ext; intro j. apply ap.
-        apply fin_to_nat_inj. exact (fin_first_nat h j)^.
+        apply fin_to_nat_inj. exact (fin_offset_nat 0 h j)^.
   Qed.
 
   (** * 3. The thin decomposition and its size *)
@@ -164,14 +164,14 @@ Section SVDThin.
       - left. exact p. }
     destruct (fin_lower_split (fun k => 0 < s k) dpos
                 (fun i j q p => Rlt_le_trans _ _ _ p (hsdesc i j q))) as [r [[hr h1] h2]].
-    pose (idx := fin_first hr).
+    pose (idx := fin_offset 0 hr).
     assert (hidx : forall j, 0 < s (idx j)).
-    { intro j. apply h2. unfold idx. rewrite fin_first_nat. exact (is_bounded_fin_to_nat j). }
+    { intro j. apply h2. unfold idx. rewrite fin_offset_nat. exact (is_bounded_fin_to_nat j). }
     exists r, (fun a j => f (idx j) a), (fun j => s (idx j)), (fun a j => Q a (idx j)).
     refine ((((_, _), hidx), _), _).
-    - intros i j. exact (hf (idx i) (idx j) (hidx i) (hidx j) @ fin_first_kronecker hr i j).
-    - intros i j. exact (he (idx i) (idx j) @ fin_first_kronecker hr i j).
-    - intros i j q. apply hsdesc. unfold idx. rewrite !fin_first_nat. exact q.
+    - intros i j. exact (hf (idx i) (idx j) (hidx i) (hidx j) @ fin_offset_kronecker 0 hr i j).
+    - intros i j. exact (he (idx i) (idx j) @ fin_offset_kronecker 0 hr i j).
+    - intros i j q. apply hsdesc. unfold idx. rewrite !fin_offset_nat. exact q.
     - apply matrix_eq_of_apply; intro v.
       rewrite hA, !matrix_apply_mult, matrix_apply_columns, fvec_rec_at, matrix_apply_diag.
       unfold svd_apply. refine (sum_fin_vanish_from _ hr _ _ @ _).

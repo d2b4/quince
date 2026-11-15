@@ -77,7 +77,7 @@ space and the null space read off the echelon form, Theorem 7.1
 5. Images. `image (matrix_apply U) w` holds exactly when `w` vanishes
    from row `p` down: `pivoted_solvable` one way, `pivoted_zero` the
    other. So the first `min p m` standard basis vectors (indexed
-   through `Invertible.fin_of_nat`) are a basis of the image of `U`, and
+   through `Hierarchy/FinOffset`'s `fin_of_nat`) are a basis of the image of `U`, and
    their images under `E⁻¹` a basis of the image of `A`.
    `matrix_rank` takes the count from `elimination_pivoted`.
 6. Kernels, by the same peeling of the last column. A free column adds
@@ -157,7 +157,7 @@ Lemma rank_mult_invertible {m n : nat} (E E' : matrix (R := F) m m) (e : matrix_
 - `Solutions`: `matrix_kernel`, `equiv_solutions_mult`,
   `equiv_solutions_kernel`; `LinearMap`: `matrix_inverse`,
   `isequiv_matrix_apply`.
-- `Invertible`: `matrix_invertible_dec`, `fin_of_nat`.
+- `Invertible`: `matrix_invertible_dec`; `Hierarchy/FinOffset`: `fin_of_nat`.
 - `Combinatorics/FiniteDecidable`'s `finite_choice` for step 3;
   `Combinatorics/FinSearch.search_fin`.
 
@@ -334,7 +334,7 @@ Theorem annihilator_kernel {m n : nat} (A : matrix (R := F) m n) (a : fvec n)
   `dot (matrix_col A j) w`).
 - `LinearMap`: `matrix_of_hom`, `equiv_matrix_hom` (linear maps
   `Fⁿ → Fᵐ` are matrices), `matrix_inverse`; `Invertible`:
-  `left_inverse_invertible`, `fin_of_nat`.
+  `left_inverse_invertible`; `Hierarchy/FinOffset`: `fin_of_nat`.
 - `LinearSystem.solutions_dec` decides span membership for step 8.
 - `DotProduct.dot_transpose_apply` is step 3's identity; it was moved
   down from `Optimization/LeastSquaresConvex` on 2026-10-23.
@@ -762,7 +762,7 @@ Theorem eckart_young_lower {m n : nat} (A : matrix (R := R) m (S n))
   ones instead. `SVDThin` (2026-11-14) gets the decreasing order without
   a reversal of `Fin n`, from the spectral theorem for `-(Aᵀ A)`; the
   positive singular values are then the first `r`, read through
-  `fin_first`, and `r` is shown to be the rank afterwards, since the
+  `fin_offset 0`, and `r` is shown to be the rank afterwards, since the
   columns of `B` are a basis of the image.
 - `svd_truncate` uses `dec` on `lt`, whose negative branch is
   `not@{Set}` (`pitfalls.md`, Universes): eta-expand if a rewrite
@@ -788,7 +788,7 @@ than the sum above; `A - svd_truncate` is again an SVD (`is_svd_low`),
 so `opnorm_sq_le` and `opnorm_sq_ge` give its error. Ranks are stated
 as `rank + j ≤ n`. `has_dim_meet` was not needed: the lower bound takes
 a basis of `ker B` (`has_dim_kernel`) and a kernel vector of the wide
-matrix of its inner products with `e₀, …, e_{j-1}`, which `fin_first`
+matrix of its inner products with `e₀, …, e_{j-1}`, which `fin_offset 0`
 indexes. Axler's 7.82–7.85 and 7.92 checked on pp. 280 and 284
 (rendered).
 

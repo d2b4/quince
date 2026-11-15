@@ -13,6 +13,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Hierarchy/DiagonalSum.v` | original over `Hierarchy/RangeSum` [2] |
 | `theories/Hierarchy/SeqApp.v` | original; joining two sequences end to end, for `Measure/SemialgebraAlgebra` |
 | `theories/Hierarchy/FinBlocks.v` | original; section 1 of `LinearAlgebra/BlockVector`, moved [317] |
+| `theories/Hierarchy/FinOffset.v` | original; `fin_of_nat` from `LinearAlgebra/Invertible` and `fin_offset` from `LinearAlgebra/CourantFischer`, moved, `EckartYoung`'s `fin_first` (offset `0`) dropped (fixes S11-19) |
 | `theories/Hierarchy/FinSnoc.v` | original; `fin_snoc` and `fin_snoc_eta` from `LinearAlgebra/FinSnoc`, `equiv_fun_succ` from `LinearAlgebra/FunSum`, moved [318] |
 | `theories/Hierarchy/Update.v` | original; `update` and its lemmas from `Topology/ProductConnected`, moved; statement shapes from Mathlib [319] |
 | `theories/Combinatorics/ListSum.v` | original [3] |

@@ -37,19 +37,12 @@
     docs/sources/licenses/UniMath.md. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets FinNat Notations Ring Field.
+From Quince.Hierarchy Require Import FinSets FinNat FinOffset Notations Ring Field.
 From Quince.Algebra Require Import PairSums FreeModule Matrix MatrixRing.
 From Quince.LinearAlgebra Require Import LinearMap Echelon ClearColumn Elimination
   BackSubstitution.
 
 Local Open Scope hierarchy_scope.
-
-Definition fin_of_nat {n : nat} (k : nat) (h : (k < n)%nat) : Fin n := finnat_to_fin (k; h).
-
-Lemma fin_of_nat_to_nat {n : nat} (k : nat) (h : (k < n)%nat) : fin_to_nat (fin_of_nat k h) = k.
-Proof. exact (ap pr1 (path_finnat_to_fin_to_finnat _)). Qed.
-
-Example fin_of_nat_two : fin_to_nat (fin_of_nat (n := 4) 2 _) = 2%nat := idpath.
 
 Section Invertible.
 

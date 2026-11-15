@@ -32,7 +32,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets Operations Notations Monoid Ring
+From Quince.Hierarchy Require Import FinSets FinOffset Operations Notations Monoid Ring
   Field DecField.
 From Quince.Combinatorics Require Import FiniteSum FinInjective.
 From Quince.Algebra Require Import SymmetricGroup Sign Matrix.

@@ -40,7 +40,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets FinNat Operations Notations
+From Quince.Hierarchy Require Import FinSets FinNat FinOffset Operations Notations
   Monoid Ring Field OrderedRing OrderedField OrderedSquares.
 From Quince.Combinatorics Require Import ListSum FiniteSum FiniteSumRing.
 From Quince.Algebra Require Import PairSums FreeModule FreeModuleRec Matrix MatrixRing
@@ -118,32 +118,6 @@ Section CourantFischer.
     refine (fvec_rec k ks x; ((snd (snd b _) (tr (x; idpath)), fun z => nx (fst b x z)), _)).
     intro r. rewrite dot_fvec_rec_l. refine (_ @ ap (fun y => y r) hx).
     rewrite matrix_apply_at. apply sum_fin_ext; intro i. exact (cring_mult_comm _ _).
-  Qed.
-
-  (** The indices [off, …, off + a - 1] of [Fin b]. *)
-  Definition fin_offset {a b : nat} (off : nat) (h : (off + a <= b)%nat) (r : Fin a) : Fin b.
-  Proof.
-    refine (fin_of_nat (off + fin_to_nat r) (leq_trans _ h)).
-    rewrite <- nat_add_succ_r. exact (nat_add_l_monotone off (is_bounded_fin_to_nat r)).
-  Defined. (* data: an index, computed with *)
-
-  Example fin_offset_one : fin_to_nat (fin_offset (a := 1) (b := 3) 2 _ (inr tt)) = 2%nat
-    := idpath.
-
-  Lemma fin_offset_nat {a b : nat} (off : nat) (h : (off + a <= b)%nat) (r : Fin a)
-    : fin_to_nat (fin_offset off h r) = (off + fin_to_nat r)%nat.
-  Proof. exact (fin_of_nat_to_nat _ _). Qed.
-
-  Lemma fin_offset_kronecker {a b : nat} (off : nat) (h : (off + a <= b)%nat) (r r' : Fin a)
-    : kronecker (R := R) b (fin_offset off h r) (fin_offset off h r') = kronecker a r r'.
-  Proof.
-    destruct (dec_paths r r') as [p | p].
-    - destruct p. rewrite !kronecker_refl. reflexivity.
-    - rewrite (kronecker_neq _ r r' p). apply kronecker_neq. intro q. apply p.
-      apply fin_to_nat_inj.
-      refine ((nat_add_sub_cancel_l _ off)^ @ _ @ nat_add_sub_cancel_l _ off).
-      exact (ap (fun t => nat_sub t off) ((fin_offset_nat off h r)^ @ ap fin_to_nat q
-        @ fin_offset_nat off h r')).
   Qed.
 
   (** Orthonormal columns of [Q], taken at an injective family of
@@ -232,12 +206,12 @@ Section CourantFischer.
   Proof.
     pose (hj := leq_trans (leq_succ_r (leq_refl _)) (is_bounded_fin_to_nat j)
                 : (fin_to_nat j <= n)%nat).
-    destruct (orthogonal_in_subspace P ks b (fun r => matrix_col Q (fin_first hj r)) (leq_refl _))
+    destruct (orthogonal_in_subspace P ks b (fun r => matrix_col Q (fin_offset 0 hj r)) (leq_refl _))
       as [x [[px nx] hx]].
     refine (x; ((px, nx), _)).
     apply (quad_form_ge_low A Q d hQ hd sorted). intros l hl.
-    assert (q : fin_first hj (fin_of_nat (fin_to_nat l) hl) = l).
-    { apply fin_to_nat_inj. rewrite fin_first_nat. exact (fin_of_nat_to_nat _ _). }
+    assert (q : fin_offset 0 hj (fin_of_nat (fin_to_nat l) hl) = l).
+    { apply fin_to_nat_inj. rewrite fin_offset_nat. exact (fin_of_nat_to_nat _ _). }
     rewrite <- q. exact (hx _).
   Qed.
 
@@ -250,17 +224,17 @@ Section CourantFischer.
   (** On the span of [q_0, …, q_j], a subspace of dimension [j + 1],
       [xᵀ A x ≤ d_j |x|²] throughout. *)
   Theorem min_max_attained (j : Fin n)
-    : (is_basis (F := R) (span (R := R) (fun r => matrix_col Q (fin_first (is_bounded_fin_to_nat j) r)))
-        (fun r => matrix_col Q (fin_first (is_bounded_fin_to_nat j) r))
-      * (forall x, span (R := R) (fun r => matrix_col Q (fin_first (is_bounded_fin_to_nat j) r)) x
+    : (is_basis (F := R) (span (R := R) (fun r => matrix_col Q (fin_offset 0 (is_bounded_fin_to_nat j) r)))
+        (fun r => matrix_col Q (fin_offset 0 (is_bounded_fin_to_nat j) r))
+      * (forall x, span (R := R) (fun r => matrix_col Q (fin_offset 0 (is_bounded_fin_to_nat j) r)) x
           -> quad_form A x <= d j * dot x x))%type.
   Proof.
     split.
-    - apply is_basis_span_cols; [exact hQ | exact (fin_first_kronecker _)].
+    - apply is_basis_span_cols; [exact hQ | exact (fin_offset_kronecker 0 _)].
     - intros x hx. apply (quad_form_le_high A Q d hQ hd sorted). intros l hl.
       refine (span_cols_orthogonal Q hQ _ l _ x hx). intros r p.
       apply (lt_irrefl (fin_to_nat j)). refine (leq_trans hl _).
-      rewrite <- (ap fin_to_nat p), fin_first_nat.
+      rewrite <- (ap fin_to_nat p), fin_offset_nat.
       exact (leq_reflects_add_l 1 (is_bounded_fin_to_nat r)).
   Qed.
 

@@ -100,22 +100,6 @@ reading lists of sections 22–32, with proof ideas, are under
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-**S11-19.** One map from `Fin a` into `Fin b` is defined twice in section 11, against
-the hierarchy's rule of one notion in one place: `EckartYoung`'s `fin_first h r`
-(the index `r`, given `a ≤ b`), with `fin_first_nat` and `fin_first_kronecker`, and
-`CourantFischer`'s `fin_offset off h r` (the index `off + r`, given `off + a ≤ b`), with
-`fin_offset_nat` and `fin_offset_kronecker`, whose proofs repeat the first three with the
-offset added. `fin_first` is `fin_offset 0`. Both rest on `Invertible`'s `fin_of_nat`, a
-map on `Fin` alone kept in a matrix file, and `Logic/UniversalModel`'s `fin_lift` is a
-third copy, by recursion on `a ≤ b`. Users: `EckartYoung`, `SVDThin` (`fin_first`) and
-`CourantFischer` (`fin_offset`). What fixing it gains: one embedding and one pair of
-lemmas, and `CourantFischer`, at 269 lines over the 250-line guideline, drops to about 242.
-Fix, in one batch: move `fin_of_nat`, `fin_of_nat_to_nat`, `fin_offset` and
-`fin_offset_nat` to `Hierarchy/FinNat`, and `fin_offset_kronecker` to `Algebra/FreeModule`
-beside `kronecker`; delete `fin_first` and its two lemmas, the callers taking
-`fin_offset 0`; then replace `fin_lift` by `fin_offset 0` in `Logic/UniversalModel` if its
-proofs allow (it computes by recursion on the proof of `a ≤ b`, so they may not).
-
 **S11-20.** Three files landed in section 11 since S11-18 compile without imports they
 name, against [imports-and-layers.md](standards/imports-and-layers.md), by the test that
 S11-18 took (backlog, 2026-11-06 line on the two tests): dropping them together compiles

@@ -30,7 +30,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets FinNat Operations Notations
+From Quince.Hierarchy Require Import FinSets FinNat FinOffset Operations Notations
   Monoid Ring Field OrderedRing OrderedField OrderedSquares.
 From Quince.Combinatorics Require Import ListSum FiniteSum FiniteSumRing.
 From Quince.Algebra Require Import PairSums FreeModule FreeModuleRec
@@ -61,24 +61,17 @@ Section EckartYoung.
     - refine (_ @ d^). apply sum_fin_ext; intro j. rewrite h, kronecker_symm. reflexivity.
   Qed.
 
-  (** The first [a] indices of [Fin b]. *)
-  Definition fin_first {a b : nat} (h : (a <= b)%nat) (r : Fin a) : Fin b
-    := fin_of_nat (fin_to_nat r) (leq_trans (is_bounded_fin_to_nat r) h).
-
-  Example fin_first_one : fin_to_nat (fin_first (a := 2) (b := 3) _ (inr tt)) = 1%nat
-    := idpath.
-
-  Lemma fin_first_nat {a b : nat} (h : (a <= b)%nat) (r : Fin a)
-    : fin_to_nat (fin_first h r) = fin_to_nat r.
-  Proof. exact (fin_of_nat_to_nat _ _). Qed.
-
-  Lemma fin_first_kronecker {a b : nat} (h : (a <= b)%nat) (r r' : Fin a)
-    : kronecker (R := R) b (fin_first h r) (fin_first h r') = kronecker a r r'.
+  (** [fin_offset] keeps the Kronecker delta. *)
+  Lemma fin_offset_kronecker {a b : nat} (off : nat) (h : (off + a <= b)%nat) (r r' : Fin a)
+    : kronecker (R := R) b (fin_offset off h r) (fin_offset off h r') = kronecker a r r'.
   Proof.
     destruct (dec_paths r r') as [p | p].
     - destruct p. rewrite !kronecker_refl. reflexivity.
     - rewrite (kronecker_neq _ r r' p). apply kronecker_neq. intro q. apply p.
-      apply fin_to_nat_inj. exact ((fin_first_nat h r)^ @ ap fin_to_nat q @ fin_first_nat h r').
+      apply fin_to_nat_inj.
+      refine ((nat_add_sub_cancel_l _ off)^ @ _ @ nat_add_sub_cancel_l _ off).
+      exact (ap (fun t => nat_sub t off) ((fin_offset_nat off h r)^ @ ap fin_to_nat q
+        @ fin_offset_nat off h r')).
   Qed.
 
   (** * 2. The rank of the truncation *)
@@ -107,11 +100,11 @@ Section EckartYoung.
     assert (hk : (S (fin_to_nat j) <= matrix_nullity T)%nat).
     { pose proof (has_dim_kernel T) as hd. strip_truncations. destruct hd as [ks [_ hks]].
       pose (hj := is_bounded_fin_to_nat j : (S (fin_to_nat j) <= S n)%nat).
-      refine (lin_indep_le_span (fun r => e (fin_first hj r)) ks _ _).
+      refine (lin_indep_le_span (fun r => e (fin_offset 0 hj r)) ks _ _).
       - apply orthonormal_lin_indep. intros r r'.
-        rewrite (fst (fst (fst h))). exact (fin_first_kronecker hj r r').
+        rewrite (fst (fst (fst h))). exact (fin_offset_kronecker 0 hj r r').
       - intro r. apply (fst (hks _)). apply (svd_truncate_kernel A e f s h).
-        rewrite fin_first_nat. exact (leq_reflects_add_l 1 (is_bounded_fin_to_nat r)). }
+        rewrite fin_offset_nat. exact (leq_reflects_add_l 1 (is_bounded_fin_to_nat r)). }
     apply (leq_reflects_add_l 1). change (S (matrix_rank T + fin_to_nat j) <= S n)%nat.
     rewrite <- nat_add_succ_r, <- (nullity_plus_rank T), (nat_add_comm (matrix_nullity T)).
     exact (nat_add_l_monotone _ hk).
@@ -136,15 +129,15 @@ Section EckartYoung.
     pose proof (has_dim_kernel B) as hd. strip_truncations. destruct hd as [ks [ind hks]].
     pose (hj := leq_trans (leq_succ_r (leq_refl _)) (is_bounded_fin_to_nat j)
                 : (fin_to_nat j <= S n)%nat).
-    pose (C := (fun r i => dot (ks i) (e (fin_first hj r))) : matrix (fin_to_nat j) _).
+    pose (C := (fun r i => dot (ks i) (e (fin_offset 0 hj r))) : matrix (fin_to_nat j) _).
     destruct (kernel_nonzero_wide C hk) as [x [hx nx]].
     pose (v := fvec_rec _ ks x).
     assert (hv : matrix_apply B v = 0) by exact (snd (hks v) (tr (x; idpath))).
     assert (nv : v <> 0) by exact (fun z => nx (ind x z)).
     assert (hperp : forall l, (fin_to_nat l < fin_to_nat j)%nat -> dot v (e l) = 0).
     { intros l hl.
-      assert (q : fin_first hj (fin_of_nat (fin_to_nat l) hl) = l).
-      { apply fin_to_nat_inj. rewrite fin_first_nat. exact (fin_of_nat_to_nat _ _). }
+      assert (q : fin_offset 0 hj (fin_of_nat (fin_to_nat l) hl) = l).
+      { apply fin_to_nat_inj. rewrite fin_offset_nat. exact (fin_of_nat_to_nat _ _). }
       rewrite <- q. unfold v. rewrite dot_fvec_rec_l.
       refine (_ @ ap (fun y => y (fin_of_nat (fin_to_nat l) hl)) hx).
       rewrite matrix_apply_at. apply sum_fin_ext; intro i. exact (cring_mult_comm _ _). }
