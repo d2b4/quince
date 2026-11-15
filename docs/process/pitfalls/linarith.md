@@ -25,18 +25,17 @@ is written and when to add one.
   y`, and `x * / x` is not `1`, since an inverse of a term with atoms is one
   atom. Products are distributed over sums. Give such facts as hypotheses,
   `field_paths` equations proved first (2026-10-22).
-- `linarith`, "no certificate", on a function written inside `refine (tr
-  (fun x => ...; ...))`: its `Plus`, `Mult` and `One` are shelved evars that
-  print as the usual operations. `pose (h := (fun x => ...) : X -> R)`
-  first, then `refine (tr (h; ...)); unfold h` (2026-10-24).
-- `ltac:(linarith)` or any `ltac:(tac)` in a term, "no certificate", "Not
-  convertible", "No matching clauses for match": `ltac:` runs before the
-  term around it is unified, so its goal still has evars (`0 ≤ ?y`, `b <>
-  ?j`) and may not see the surrounding hypotheses; `hz a (inl
-  ltac:(linarith))` fails where `assert (l : a ≤ - pi) by linarith` then `hz
-  a (inl l)` succeeds. Give the arguments, `assert` the fact first, cast the
-  goal (`(ltac:(linarith) : 0 < 1 - v)`), or `apply lemma; [.. | linarith]`
-  (2026-11-07).
+- `linarith`, or any `ltac:(tac)` in a term, "no certificate", "Not
+  convertible", "No matching clauses for match", on a goal that still holds
+  evars. `ltac:` runs before the term around it is unified, so its goal has
+  evars (`0 ≤ ?y`, `b <> ?j`) and may not see the surrounding hypotheses:
+  `hz a (inl ltac:(linarith))` fails where `assert (l : a ≤ - pi) by
+  linarith` then `hz a (inl l)` succeeds. Give the arguments, `assert` the
+  fact first, cast the goal (`(ltac:(linarith) : 0 < 1 - v)`), or `apply
+  lemma; [.. | linarith]`. The same in a function written inside `refine
+  (tr (fun x => ...; ...))`: its `Plus`, `Mult` and `One` are shelved evars
+  that print as the usual operations; `pose (h := (fun x => ...) : X -> R)`
+  first, then `refine (tr (h; ...)); unfold h` (2026-11-07).
 - `linarith` running out of memory or timing out, status 137, in a proof
   with fifty or so order facts: it reads every hypothesis. Before the
   closing steps, `clear - h1 h2 ...` to the dozen needed; in a large context
