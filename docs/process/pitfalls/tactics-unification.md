@@ -46,6 +46,12 @@ is written and when to add one.
   a}` loses the implicit binders, "`f` has type `hom a b` while it is
   expected to have type `cat_ob C`": bind `rx0 : forall a b : C, ...` and
   `Local Notation rx := (rx0 _ _)` (2026-10-30).
+- `srefine` leaving goals for `Univalence` or `PropResizing` ahead of
+  upstream's bullets, in a port that splits an upstream section over several
+  files: the section's `Context` classes become implicit arguments of the
+  earlier files' definitions. Close them first, as `1-4: exact _`. Upstream's
+  universe annotations `@{}` carry over when each file redeclares the section's
+  universes (2026-10-23).
 - "Cannot infer the implicit parameter Γ of IsNaturalEl" at `(x : GenEl
   (cube (S n)))` in a `Context`, "Cannot infer the implicit parameter n of
   tr" at `pose (h := (p; tr x) : w ≤ v)`, "expected to have type PFam ?A

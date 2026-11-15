@@ -56,6 +56,13 @@ is written and when to add one.
   failed unification inside `zmod`: a product is `@sum_fin A mult one n f`,
   and unifying `?f k * ?g k` with a class unfolds the quotient. Give `A`,
   `mult`, `one` and both integrands (2026-10-22).
+- `3%pos`, "The term "3" has type "BinInt" while it is expected to have type
+  "Pos"": the numerals of `Pos` come from `Numbers/PosNumerals`' `Number
+  Notation`, not from `Numbers/Pos`, and without it the numeral is read in the
+  open `binint_scope`. Import `PosNumerals`; only `1` (`xH`) and the digit
+  notations `p~0`, `p~1` are in `Pos` itself (2026-10-23).
+- `A * B` in a file that opens `pointed_scope` is the pointed product, not the
+  product of types: write `(A * B)%type` for the latter (2026-10-23).
 
 ## Names that clash
 

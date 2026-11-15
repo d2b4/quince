@@ -92,6 +92,10 @@ maintain status columns. Pitfalls met while proving are in
   (`dmesg` names it); `-j2` on the unbuilt modules, then `make verify`, passed.
   Again on 2026-11-07 after `Hierarchy/Group` gained a lemma: `verify.py` timed
   out, then was killed; `dune build -j3 @@theories/default`, then `verify.py`, passed.
+  Seen too on 2026-10-23, when an import change to `Combinatorics/FiniteSum`,
+  a change to `Hierarchy/Ring` and S9-7's header rewrite of 476 files each
+  rebuilt most of the library under a 6 GB cap; `dune build -j3`, then `make
+  verify`, passed (two lines of that date, merged here by S31-5).
 - 2026-11-06: a plain `dune build -j3 --display short` ran `rocq
   audit/Assumptions.out`, though `audit/dune` says a plain build skips the
   audit. Stopped by `timeout`, it starts again from its first part, so two
@@ -121,12 +125,6 @@ maintain status columns. Pitfalls met while proving are in
   background `-j1` build of the audit, then `verify.py`, as above. The
   audit no longer fits `verify.py`'s 570 s bound: split the action or
   run only the shards whose modules changed.
-- 2026-10-23: `make verify`'s `dune build -j8` was killed (signal KILL)
-  under a session memory cap when an import change to
-  `Combinatorics/FiniteSum` rebuilt most of the library; `dune build -j3`
-  finished it and `make verify` then passed. A `-j` setting for the
-  Makefile (or a lower default) would avoid the rerun. Seen again
-  2026-10-23 (S9-7's header rewrite of 476 files, a 6 GB cap).
 - 2026-10-23: section 32's row "Excluded middle" is blocked. Coq-HoTT's
   `ExcludedMiddle` declares `Monomorphic Axiom ExcludedMiddle : Type0`
   and `Axiom LEM`; re-proving the module in a Quince file declares an
@@ -161,46 +159,18 @@ maintain status columns. Pitfalls met while proving are in
   Categories' `Wild*` files, whose classes (`Hom`, `CatId`,
   `CatComp`) differ from upstream's `IsGraph` and `Is01Cat`, and is
   better its own row, as Colimits of diagrams (d) is.
-- 2026-10-23: a port that splits an upstream section over several files
-  turns the section's `Context` classes (`Univalence`, `PropResizing`)
-  into implicit arguments of the earlier files' definitions, and
-  `srefine` leaves those as goals ahead of upstream's bullets
-  (`SyntheticHomotopy/ImpredNatRec`'s `contr_partial_Nrec_zero` closes
-  them with `1-4: exact _`). Upstream's universe annotations `@{}`
-  carry over when each file redeclares the section's universes.
-- 2026-10-23: the numerals of `Pos` (`3%pos`) come from
-  `Numbers/PosNumerals`' `Number Notation`, not from `Numbers/Pos`; a
-  file that writes one without importing `PosNumerals` fails with "The
-  term "3" has type "BinInt" while it is expected to have type "Pos"",
-  the numeral read in the open `binint_scope`. Only `1` (`xH`) and the
-  digit notations `p~0`, `p~1` are in `Pos`.
 - 2026-10-23: a kernel seed may declare axioms of its own, beyond its
   path constructors: `Spaces/No/Core` has `No_Empty_admitted`, an
   element of an empty type, behind its order eliminators. The
   assumption audit fails on the first theorem that reaches one until
   `audit/allowed-axioms.txt` lists it with why; before porting over a
   seed, `Print Assumptions` one of its eliminators.
-- 2026-10-23: `make verify`'s `dune build -j8` was killed (dune: "Command
-  got signal KILL") in a session capped at 6 GiB, after a change to
-  `Hierarchy/Ring` rebuilt most of the library; eight compiles at once
-  passed the cap. `opam exec --switch=. -- dune build -j3` finished the
-  build, and `make verify` then passed. A memory-capped session that
-  edits a low layer builds with fewer workers first; a `JOBS` variable
-  in the Makefile would let it say so.
-- 2026-10-23: `Is1Cat Type` (so `Fun11 Type _`, `Is1Functor` from
-  `Type`, `opyon_0gpd` at a type) comes from `Categories/WildStrong`'s
-  `#[export] Hint Immediate is1cat_is1cat_strong` over `WildUniverse`'s
-  `is1cat_strong_type`; a file that imports `WildUniverse` without
-  `WildStrong` fails with "Could not find an instance for Hom Type"
-  and a list of the 1-category's classes. Import `WildStrong` too.
 - 2026-10-23: `SyntheticHomotopy/HatcherAcyclic` proves an initial
   Hatcher algebra acyclic but, like agda-unimath, does not construct
   one. The presentation complex (the bouquet of two circles,
   `SyntheticHomotopy/Bouquet`, with two discs attached along
   `a⁵ b⁻³` and `b³ (ab)⁻²`, as pushouts of the kernel) and its
-  initiality would make the result unconditional. Also, in a file that
-  opens `pointed_scope`, `A * B` is the pointed product: write
-  `(A * B)%type` for a product of types.
+  initiality would make the result unconditional.
 - 2026-10-23: section 32's Suspensions (b4b2) is blocked by the layer
   table: `Hierarchy/BAutClassifying` (`FiberSeq`, `classify_fiberseq`)
   and `Algebra/AbSESPullbackComplex`, `AbSESSixTermExt`,

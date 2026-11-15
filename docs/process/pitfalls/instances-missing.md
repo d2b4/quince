@@ -24,6 +24,10 @@ is written and when to add one.
   `IsMeasurableMap (fun x => of_real (g x))` needs `Measure/MeasurableExtended`; group
   lemmas at `R` or `Int` need `Monoid` (and `Ring` at `R`); `Le Int` is
   `Numbers/IntOrder`'s; `Example`s at `Type` needing `HasEquivs Type` need `WildUniverse`;
+  `Is1Cat Type` (so `Fun11 Type _`, `Is1Functor` from `Type`, `opyon_0gpd` at a type), "Could
+  not find an instance for Hom Type" with a list of the 1-category's classes, needs
+  `Categories/WildStrong` beside `WildUniverse`, whose `#[export] Hint Immediate
+  is1cat_is1cat_strong` gives it from `is1cat_strong_type`;
   `srapply Quotient_ind_hprop` on a polynomial, a second goal `forall x, IsHProp (...)`,
   needs `IsHSet R` through `Hierarchy/Monoid` (for `IsMonicDeg`, `unfold` it first and
   import `Types`, since search does not see through it to the product); `pcoeff P n` at
