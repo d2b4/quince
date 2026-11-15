@@ -21,7 +21,8 @@
     to be natural transformations between the base functors (page 34,
     Theorem 7), while Clairambault and Dybjer, arXiv 1112.3456v1,
     Definition 9 (page 9), take pseudo cwf-transformations [(φ, ψ)],
-    with [ψ] on types.
+    with [ψ] on types; the corrected
+    definition of the authors' arXiv 1504.03995v3 is in [CwFPseudoTrans].
 
     Contents:
     1. The structures preserved up to isomorphism
