@@ -45,3 +45,14 @@ is written and when to add one.
   with `@` (2026-11-07).
 - `rewrite !(abgroup_minus_interchange ...)` runs without end: each rewrite makes a new
   `(a + b) - (c + d)`. Give the four arguments and rewrite once (2026-11-07).
+- An `IsModuleHom` goal on a tensor product, `exact _` or a `refine` of `tensor_hom_ext` on
+  a composite such as `fun x => tensor_swap (tensor_map f g x)`, seconds per goal (4 s for
+  `IsModuleHom tensor_swap` alone) and past every timeout on three-map composites, once
+  `Tensor/TensorUnit` is imported, while `TensorFunctor` alone answers in milliseconds:
+  the unifier unfolds the tensor maps and the quotient modules under them while trying
+  instances whose head is a λ-term or a transparent map (`ismodulehom_bilinear_l`'s
+  `fun u => f u w`, `tensor_unit_r`). `Local Typeclasses Opaque` on the tensor maps, and a
+  composite's instance built by `notypeclasses refine (ismodulehom_compose f g)` with the
+  structure instances solved before the homomorphism ones: `Tensor/TensorNatural`'s
+  `modhom` and `by_ext`. A `rewrite !tensor_map_tmul` on such a goal also took 28 s; give
+  each rewrite its arguments (2026-11-14).

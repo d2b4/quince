@@ -101,7 +101,8 @@ products) are not restated for wild categories with set homs.
   `Algebra/AbGroups/AbPushout`, `Algebra/AbGroups/Coequalizer`,
   `Algebra/AbGroups/FreeAbelianGroup`, `Algebra/AbGroups/AbProjective`.
 - `Algebra/AbHom`, `Biproduct`, `IntPower`, `Cyclic`, and section 16's
-  `Tensor/TensorProduct` to `TensorAssoc`: `Algebra/AbGroups/AbHom`,
+  `Tensor/TensorProduct` to `TensorAssoc`, `TensorNatural` and
+  `TensorUniversal`: `Algebra/AbGroups/AbHom`,
   `Algebra/AbGroups/Biproduct`, `Algebra/AbGroups/FiniteSum`,
   `Algebra/AbGroups/Cyclic`, `Algebra/AbGroups/Z`,
   `Algebra/AbGroups/TensorProduct`.
