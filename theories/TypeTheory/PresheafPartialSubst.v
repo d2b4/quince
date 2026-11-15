@@ -22,8 +22,8 @@
 From HoTT Require Import Basics Types.
 From Quince.Categories Require Import Category Functor NaturalTransformation Presheaf Elements
   Yoneda.
-From Quince.TypeTheory Require Import CwF ReducibilityPi PresheafTypes PresheafCwF PresheafLift
-  PresheafPiData PresheafPi PresheafPiSubst CartesianCube CubeSieve KanPiApp PresheafCofType
+From Quince.TypeTheory Require Import CwF CwFWeaken CwFWeakenComp PresheafTypes PresheafCwF
+  PresheafLift PresheafPiData PresheafPi PresheafPiSubst CartesianCube CubeSieve KanPiApp PresheafCofType
   PresheafPartialMap.
 
 Section PartialSubst.

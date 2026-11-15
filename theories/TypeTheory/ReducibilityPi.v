@@ -30,7 +30,7 @@
 
 From HoTT Require Import Basics Types.
 From Quince.Categories Require Import Category Functor.
-From Quince.TypeTheory Require Import CwF NaturalModelCwF CwFWeaken CwFTransport CwFPi
+From Quince.TypeTheory Require Import CwF NaturalModelCwF CwFWeaken CwFWeakenComp CwFTransport CwFPi
   Reducibility ReducibilityCwF.
 
 Section ReducibilityPi.
@@ -51,56 +51,6 @@ Section ReducibilityPi.
   (** A closed type with a type over its comprehension. *)
   Definition ClSig : Type := {X : Ty one & Ty (cwf_ext M one X)}.
 
-  (** Substitutions out of [Θ.X], carried along a path of [X]. *)
-  Lemma transport_ext_ty_subst {Θ Ξ : C} {X X' : Ty Θ} (e : X = X') (k : hom (cwf_ext M Θ X) Ξ)
-    (B : Ty Ξ)
-    : transport (fun Z => Ty (cwf_ext M Θ Z)) e (ty_subst Ty k B)
-      = ty_subst Ty (transport (fun Z => hom (cwf_ext M Θ Z) Ξ) e k) B.
-  Proof. destruct e. reflexivity. Qed.
-
-  Lemma transport_ext_comp {Θ Ξ Ξ' : C} {X X' : Ty Θ} (e : X = X') (k : hom (cwf_ext M Θ X) Ξ)
-    (r : hom Ξ Ξ')
-    : cat_comp (transport (fun Z => hom (cwf_ext M Θ Z) Ξ) e k) r
-      = transport (fun Z => hom (cwf_ext M Θ Z) Ξ') e (cat_comp k r).
-  Proof. destruct e. reflexivity. Qed.
-
-  Lemma transport_ext_p {Θ Ξ : C} {X X' : Ty Θ} (e : X = X') (r : hom Θ Ξ)
-    : transport (fun Z => hom (cwf_ext M Θ Z) Ξ) e (cat_comp (cwf_p M Θ X) r)
-      = cat_comp (cwf_p M Θ X') r.
-  Proof. destruct e. reflexivity. Qed.
-
-  Lemma transport_ext_tm {Θ Γ : C} {A : Ty Γ} {X X' : Ty Θ} (e : X = X')
-    (k : hom (cwf_ext M Θ X) (cwf_ext M Γ A))
-    : cwf_ext_tm M (transport (fun Z => hom (cwf_ext M Θ Z) (cwf_ext M Γ A)) e k)
-      = transport (fun Z => TT (cwf_ext M Θ Z)) e (cwf_ext_tm M k).
-  Proof. destruct e. reflexivity. Qed.
-
-  Lemma transport_ext_el {Θ : C} {X X' : Ty Θ} (e : X = X')
-    : transport (fun Z => TT (cwf_ext M Θ Z)) e (cwf_total_el M Θ X) = cwf_total_el M Θ X'.
-  Proof. destruct e. reflexivity. Qed.
-
-  (** [(h · s)⁺ = h⁺ · s⁺], along [A[h · s] = A[s][h]]. *)
-  Lemma cwf_weaken_comp {Γ Δ Θ : C} (h : hom Θ Δ) (s : hom Δ Γ) (A : Ty Γ)
-    : transport (fun Z => hom (cwf_ext M Θ Z) (cwf_ext M Γ A)) (ty_subst_comp Ty h s A)
-        (cwf_weaken M (cat_comp h s) A)
-      = cat_comp (cwf_weaken M h (ty_subst Ty s A)) (cwf_weaken M s A).
-  Proof.
-    apply path_cwf_ext.
-    - refine (transport_ext_comp _ _ _
-                @ ap (transport (fun Z => hom (cwf_ext M Θ Z) Γ) (ty_subst_comp Ty h s A))
-                     (cwf_p_weaken M _ A)
-                @ transport_ext_p _ _ @ _).
-      refine (_ @ (assoc' _ _ _ @ ap (cat_comp _) (cwf_p_weaken M s A) @ assoc _ _ _
-                   @ ap (fun k => cat_comp k s) (cwf_p_weaken M h _) @ assoc' _ _ _)^).
-      reflexivity.
-    - refine (transport_ext_tm _ _
-                @ ap (transport (fun Z => TT (cwf_ext M Θ Z)) (ty_subst_comp Ty h s A))
-                     (cwf_ext_tm_weaken M _ A)
-                @ transport_ext_el _ @ _).
-      refine (_ @ (cwf_ext_tm_comp M _ _ @ ap (total_tm_fmor M _) (cwf_ext_tm_weaken M s A))^).
-      exact ((cwf_ext_tm_weaken M h _)^ @ cwf_ext_tm_subst M _).
-  Qed.
-
   (** The closed data of [A] and [B] at a closed substitution [g]. *)
   Definition clsig_at {Γ : C} (A : Ty Γ) (B : Ty (cwf_ext M Γ A)) (g : hom one Γ) : ClSig
     := (ty_subst Ty g A; ty_subst Ty (cwf_weaken M g A) B).
@@ -118,8 +68,8 @@ Section ReducibilityPi.
   Proof.
     destruct hk, eg. srapply path_sigma'.
     - exact (ty_subst_comp Ty h s A).
-    - cbn. refine (transport_ext_ty_subst _ _ _ @ _).
-      exact (ap (fun k => ty_subst Ty k B) (cwf_weaken_comp h s A) @ ty_subst_comp Ty _ _ B).
+    - cbn. refine (transport_ext_ty_subst M _ _ _ @ _).
+      exact (ap (fun k => ty_subst Ty k B) (cwf_weaken_comp M h s A) @ ty_subst_comp Ty _ _ B).
   Qed.
 
   (** * 2. The Π predicate *)
