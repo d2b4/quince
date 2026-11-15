@@ -41,9 +41,10 @@
     are asked to be nonzero, since the score divides by them; the
     values lie in a finite type, so the expectations are finite sums and
     Certigrad's integrability and differentiation-under-the-integral
-    preconditions are not needed. The surrogate loss and its backward
-    pass (Schulman's Corollary 1) and continuous densities are later
-    rows of the map.
+    preconditions are not needed. The surrogate loss (Schulman's
+    Corollary 1) is [Tensor/SurrogateLoss], and the backward pass on it
+    [Tensor/SurrogateBackprop]; continuous densities are a later row of
+    the map.
 
     Contents:
     1. Graphs, expectations and distributions
