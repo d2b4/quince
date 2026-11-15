@@ -5,7 +5,7 @@
     to [C] is a fibration: every morphism is cartesian, and the cleaving
     lifts [s : Δ -> Γ] at [(Γ, A)] to [s] itself out of [(Δ, X s A)].
     The uniqueness of lifts that makes it discrete, UniMath's
-    [is_discrete_fibration], is not stated.
+    [is_discrete_fibration], is in [ElementsDiscrete].
 
     Translated from UniMath CategoryTheory.DisplayedCats.Fibrations
     ([is_discrete_fibration], [fibration_from_discrete_fibration],
