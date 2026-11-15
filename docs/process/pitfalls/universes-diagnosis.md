@@ -83,6 +83,18 @@ is written and when to add one.
   variables, failing on instances of `cpsh_mor` and `gp_t`: build it by
   `refine (p @ _)`, `refine (ap _ q @ _)`, `exact r^`. Likewise rewrite with
   `psh_pi_restr_value` before `apply elv_inj` (2026-10-29).
+- `top_sup`, "Could not find an instance for \"Sup X\"", from
+  `Hierarchy/CompleteLattice`, though `bot_sup` and `sup` work: `top_sup` is
+  `sup idmap`, indexed by `X` itself, and a `Sup` built from a union of
+  predicates (`Algebra/SubgroupCompleteLattice`'s subgroups) takes only index
+  types in the predicates' universe, below `X`'s. State the top element
+  directly instead (2026-11-14).
+- A constant built as `(fun _ => Unit; _)`, "Cannot enforce Set = …" where
+  a constant of a polymorphic type is expected: its predicate is in `Set`,
+  as `Algebra/SubgroupCompleteLattice`'s `subgroups_whole`'s was, so it
+  could not share a `Series` with `subgroups_trivial`. Find the fixed universe with
+  `Set Printing Universes. About <name>.` and write `(Unit : Type)` in the
+  definition (2026-11-14).
 
 ## Slow sections
 
@@ -98,15 +110,3 @@ is written and when to add one.
   inconsistency there. A section `Let` whose body mentions `lintegral` (about
   forty universe parameters) has the same cost: use a `Local Notation`
   (2026-10-30).
-- "Could not find an instance for \"Sup X\"" at `top_sup` from
-  `Hierarchy/CompleteLattice`, though `bot_sup` and `sup` work: `top_sup` is
-  `sup idmap`, indexed by `X` itself, and a `Sup` built from a union of
-  predicates (`Algebra/SubgroupCompleteLattice`'s subgroups) takes only index
-  types in the predicates' universe, below `X`'s. State the top element
-  directly instead (2026-11-14).
-- "Cannot enforce Set = …" where a constant of a polymorphic type is
-  expected: `Algebra/SubgroupCompleteLattice`'s `subgroups_whole`, built as
-  `(fun _ => Unit; _)`, had its predicate in `Set`, so it could not share a
-  `Series` with `subgroups_trivial`. Find the fixed universe with
-  `Set Printing Universes. About <name>.` and write `(Unit : Type)` in the
-  definition (2026-11-14).
