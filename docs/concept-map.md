@@ -99,15 +99,3 @@ reading lists of sections 22–32, with proof ideas, are under
 ## Known defects, in the order the process takes them
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
-
-**S5-31.** The recurrence `f (x + n) = rising x n · f x` is proved by the same induction twice:
-`Analysis/RisingProduct.recurrence_rising`, for an `f` with the recurrence at every regular point,
-and `Analysis/GammaChordBounds.gamma_ext_rising`, for `Γ` at `x > 0`, where `gamma_ext_succ`
-holds only for `x > 0`, so the first cannot give the second.
-
-What fixing it gains: one proof, with each use an instance. What builds on it:
-`gamma_ext_rising` is used by `StirlingError` and `GaussFormula`; `recurrence_rising` by
-`GammaNegative`. Fix, in one batch: state the induction once in RisingProduct for a predicate `P`
-closed under `x ↦ x + 1` on which `f` has the recurrence; `recurrence_rising` is its instance at
-`gamma_regular` (with the closure step from its proof), `gamma_ext_rising` its instance at
-`0 < x`, keeping both statements.

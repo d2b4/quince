@@ -38,11 +38,8 @@ Section ChordBounds.
   Lemma gamma_ext_rising (x : R) (hx : 0 < x) (n : nat)
     : gamma_ext (x + INR n) = rising x n * gamma_ext x.
   Proof.
-    induction n as [| k IH].
-    - cbn [rising INR]. rewrite Rplus_0_r. ring_paths.
-    - assert (e : x + INR (S k) = (x + INR k) + 1) by (cbn [INR]; ring_paths).
-      pose proof (INR_nonneg k).
-      rewrite e, (gamma_ext_succ (x + INR k) ltac:(linarith)), IH. cbn [rising]. ring_paths.
+    refine (rising_recurrence_on (fun y => 0 < y) _ gamma_ext gamma_ext_succ x hx n).
+    intros y hy. cbn in hy |- *. linarith.
   Qed.
 
   Lemma gamma_ext_nat_succ (n : nat) : gamma_ext (INR n + 1) = Rfact n.
