@@ -22,8 +22,8 @@
     [Γ; φ ⇒ ψ]. Here part 2 of Lemma 47 reads "[Γ'; φ[σ] ⇒ ψ] implies
     [Γ' ⇒ ψ]" as "[φ[σ] :: Γ' ⇒ ψ] merely implies [Γ' ⇒ ψ]" in G3, whose
     left rules keep their principal formula, and Lemma 50's [Γ; φ ⇒ ψ]
-    is [φ :: Γ ⇒ ψ]. Fact 49 (2), the [→, ∀] fragment over all models,
-    is not proved.
+    is [φ :: Γ ⇒ ψ]. Fact 49 (2), the [→, ∀] fragment over standard
+    models, and Corollary 48 are in [Logic/UniversalForce].
 
     Contents:
     1. Usable formulas

@@ -267,6 +267,17 @@ leaves `tr`'s index unsolved), or with `assert` when only `h.1 : leq
 n n` matters. Fact 49 (2), the minimal fragment for all models, is not
 in (b).
 
+**Landed** (2026-11-16): (b2), as `Logic/UniversalForce`, with
+`min_fragment` in `Fragments`. Fact 49 (2)'s `⊨` is over standard
+models (Definition 43, p. 17), not all models; the universal model is
+not standard, so it is used with `⊥` read as empty (`kinterp_bot`,
+`umodel_std`), which forces the same `⊥`-free formulas (`kforce_bot`).
+Corollary 48's converse uses the syntactic `g3i_cut`, as
+`cmodel_force_iff` does. A model built with `{| ... |}` from another's
+fields needs its `IsKripkeModel` fields passed explicitly
+(`@kdom_map_id Sg W _ K hK`): the instance of the old model is not
+found for the new one.
+
 **Landed** (2026-10-30): (c), as `Logic/StandardModel` (the model,
 `CUsable`) and `StandardComplete`. Worlds are
 `cworld`, a scoped context with a proof that it does not derive `⊥`,
