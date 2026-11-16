@@ -113,4 +113,12 @@ is written and when to add one.
   body is a `cat_comp`, such as `glue_plus` (`cwf_glue_pair · ρ⁻¹`): it
   unfolds it, and a later `rewrite` or `set` for that constant finds no
   match. Reassociate with `refine (assoc' _ _ _ @ ap (cat_comp _) ... @ _)`
-  chains instead, as `CwFGlueSigmaSubst.glue_sig_subst` does (2026-11-15).
+  chains instead, as `CwFGlueSigmaSubst.glue_sig_subst` does. The same
+  holds for `rewrite (ty_subst_hom_comp M)` and `tm_along_comp`, which
+  split `pm_pi_cmp_iso` (an `iso_comp`) even when it is `set` first: give
+  the first morphism, `rewrite (ty_subst_hom_comp M s f)`, or the second,
+  `(ty_subst_hom_comp M s _ (tymor _ _))`, as `CwFGluePiSubstMap` does.
+  `change` from `iso_inv (iso_is_iso (glue_subst_iso m z))` to its
+  composite timed out; `unfold cwf_glue_subst, glue_subst_iso; cbn
+  [iso_inv iso_is_iso iso_comp functor_on_iso fmor ty_subst_functor]` is
+  instant (2026-11-15).
