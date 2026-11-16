@@ -157,3 +157,11 @@ is written and when to add one.
   definition, then `cbn [iso_mor iso_comp pr1]`, then
   `refine (ap (fun w => cat_comp w _) (idpath : _ = cat_comp a.1 (cat_comp b.1 c.1)) @ _)`
   checks in milliseconds (`CwFGluePiTy.glue_pi_plus`, 2026-11-15).
+- A `refine (assoc _ _ _ @ ap (fun w => cat_comp w _) (_ : _ = X) @ ...)`
+  whose annotation `X` names `pm_theta (cm_pseudo_data F) γ A` and
+  `pi_tm_map` terms ran past the 30 s limit of the rocq MCP server: the
+  unifier unfolds `cm_pseudo_data` to match the goal. `set` the large
+  subterms first (`set (L := (pi_tm_map N Q' _ _ _).1)`), then
+  `assert (key : ... = ...)` the intermediate equation and `rewrite key`;
+  each step checks in milliseconds
+  (`CwFMorPseudoPiStable.cm_pseudo_preserves_pi_stable`, 2026-11-16).
