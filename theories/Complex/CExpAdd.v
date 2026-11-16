@@ -58,29 +58,13 @@ Definition C_cauchy_coef (a b : nat -> C) (n : nat) : C
 Example C_cauchy_coef_0 (a b : nat -> C) : C_cauchy_coef a b 0 = 0 + a 0%nat * b 0%nat.
 Proof. reflexivity. Qed.
 
-Lemma R_sum_range_minus (f g : nat -> R) (m : nat)
-  : sum_range (fun k => f k - g k) m = sum_range f m - sum_range g m.
-Proof.
-  induction m as [| m IH].
-  - cbn. ring_paths.
-  - rewrite !sum_range_succ, IH. ring_paths.
-Qed.
-
-Lemma R_sum_range_plus (f g : nat -> R) (m : nat)
-  : sum_range (fun k => f k + g k) m = sum_range f m + sum_range g m.
-Proof.
-  induction m as [| m IH].
-  - cbn. ring_paths.
-  - rewrite !sum_range_succ, IH. ring_paths.
-Qed.
-
 Lemma Re_C_cauchy_coef (a b : nat -> C) (n : nat)
   : Re (C_cauchy_coef a b n)
     = cauchy_coef (fun k => Re (a k)) (fun k => Re (b k)) n
       - cauchy_coef (fun k => Im (a k)) (fun k => Im (b k)) n.
 Proof.
   unfold C_cauchy_coef, Csum, cauchy_coef, sum_f_R0.
-  rewrite Re_sum_range. exact (R_sum_range_minus _ _ _).
+  rewrite Re_sum_range. exact (sum_range_minus _ _ _).
 Qed.
 
 Lemma Im_C_cauchy_coef (a b : nat -> C) (n : nat)
@@ -89,7 +73,7 @@ Lemma Im_C_cauchy_coef (a b : nat -> C) (n : nat)
       + cauchy_coef (fun k => Im (a k)) (fun k => Re (b k)) n.
 Proof.
   unfold C_cauchy_coef, Csum, cauchy_coef, sum_f_R0.
-  rewrite Im_sum_range. exact (R_sum_range_plus _ _ _).
+  rewrite Im_sum_range. exact (sum_range_plus _ _ _).
 Qed.
 
 (** Mertens' theorem for complex series, the first absolutely

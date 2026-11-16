@@ -100,14 +100,6 @@ reading lists of sections 22–32, with proof ideas, are under
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-**S5-29.** `Complex/CExpAdd` proves `R_sum_range_minus` and `R_sum_range_plus` by induction, and
-they are `Hierarchy/RangeSum`'s `sum_range_minus` and `sum_range_plus` at `R` (any ring and
-semiring). Each is used once, in `Re_C_cauchy_coef` and `Im_C_cauchy_coef`.
-
-What fixing it gains: no real copy of a ring law beside the general one. What builds on it:
-nothing imports CExpAdd. Fix, in one batch: delete the two lemmas and use
-`sum_range_minus` and `sum_range_plus` in their place.
-
 **S5-30.** `Analysis/StirlingSequence` bounds the step of `stirling_log` by hand, while
 `Analysis/LnRatioBounds.stirling_step_bounds` bounds the same step more sharply.
 `stirling_log_step` makes `stirling_log n - stirling_log (S n)` convertibly
