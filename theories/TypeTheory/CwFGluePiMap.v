@@ -15,7 +15,8 @@
     path [QB₂[κ] = QB₂[ρ⁻¹][φ_w]], by the composition law of weakenings
     ([CwFMorPiEval.weaken_comp_tymor]); moving a term of [Π(A, B)]
     along a path of codomains [B = B'] composes its map with that path
-    ([pi_tm_map_cod]).
+    ([pi_tm_map_cod]); section 1 also has small lemmas on the maps of
+    paths of types that [CwFGluePiSubstMap] uses.
 
     Original. A step of the gluing route to the 2-cell of Castellan,
     Clairambault and Dybjer, "Undecidability of equality in the free
@@ -26,7 +27,7 @@
     page 22) is compared on these maps.
 
     Contents:
-    1. A path of codomains on maps of terms
+    1. Tools: a path of codomains on maps of terms, paths of types
     2. The maps of contexts
     3. The isomorphism on maps of terms
 
@@ -40,7 +41,7 @@ From Quince.TypeTheory Require Import CwF CwFWeaken CwFTypeCat CwFTySubst CwFTyS
   CwFPseudoMor CwFPi CwFPiMaps CwFPiMapsWk CwFPiIsoTy CwFPseudoPreserves CwFPseudoPiStable
   CwFMorPiEval CwFGlueTy CwFGlueLift CwFGlueExt CwFGluePb CwFGluePiTy.
 
-(** * 1. A path of codomains on maps of terms *)
+(** * 1. Tools: a path of codomains on maps of terms, paths of types *)
 
 (** Moving a term of [Π(A, B)[s]] along a path [B = B'] of codomains moves its map. *)
 Lemma pi_tm_map_cod `{Funext} {C : PreCategory} (M : CwF C) (Q : PiStr M) {Γ : C}
@@ -56,6 +57,32 @@ Proof.
             (ap (fun f => tm_along M W f t) (ty_subst_hom_id M s _) @ tm_along_id M _ _ t)
          @ (id_right _)^).
 Qed.
+
+Section Tools.
+
+  Context `{Funext} {C : PreCategory} (M : CwF C).
+
+  Local Notation TyM := (cwf_ty M).
+  Local Notation tymor Γ e := (iso_mor (idtoiso (C := ty_precategory M Γ) e)).
+
+  (** [ext_along e · f = g] solved for [f]. *)
+  Lemma ext_along_solve {Δ Θ : C} {X X' : TyM Δ} (e : X = X') (f : hom (cwf_ext M Δ X) Θ)
+    (g : hom (cwf_ext M Δ X') Θ) (h : cat_comp (ext_along M e) f = g)
+    : f = cat_comp (ext_along M e^) g.
+  Proof. destruct h, e. exact (id_left _ @ id_left _)^. Qed.
+
+  Lemma idtoiso_inv_tymor {Δ : C} {X X' : TyM Δ} (e : X = X')
+    : iso_inv (iso_is_iso (idtoiso (C := ty_precategory M Δ) e)) = tymor Δ e^.
+  Proof. destruct e. reflexivity. Qed.
+
+  (** [e₀ · f · e₁ · g] depends only on the ends of the paths. *)
+  Lemma tymor_sandwich2 {Γ : C} {A0 A1 B1 A2 B2 : TyM Γ} (f : ty_hom M Γ A1 B1)
+    (g : ty_hom M Γ A2 B2) (e0 e0' : A0 = A1) (e1 e1' : B1 = A2)
+    : ty_comp M Γ (tymor Γ e0) (ty_comp M Γ f (ty_comp M Γ (tymor Γ e1) g))
+      = ty_comp M Γ (tymor Γ e0') (ty_comp M Γ f (ty_comp M Γ (tymor Γ e1') g)).
+  Proof. rewrite (path_ishprop e0 e0'), (path_ishprop e1 e1'). reflexivity. Qed.
+
+End Tools.
 
 Section GluePiMap.
 
