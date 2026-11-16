@@ -984,6 +984,26 @@ square, wrapped as a `PullbackOf` to use `pb_lift`. Write `ap (fun z :
 hom _ a => cat_comp z m)`: without the binder's type, `ap` leaves the
 category's instances unsolved.
 
+**Landed** (2026-11-16): (b2a2), as `Logic/RegularCoproducts`:
+`SubCoproducts PB`, a Σ-family `(∐_u; adjunction)` for every `u`, with
+`sub_coprod`, its unit, counit and `sub_coprod_mono`;
+`factors_iff_top_le_pull` (`u` through `S` iff `⊤ ≤ u^*S`) turns the
+unit into `im_factor` and transposition into `im_least`. Stability is
+Beck-Chevalley at `⊤` then `sub_le_top`. `subcoproducts_of_simple`
+composes `sub_postcomp_adj` along the graph `bp_pair u id` (monic by
+`ismonic_cancel` against `bp_pr2`) with the projection's adjoint, by
+`iff_compose`, `sub_pull_comp` and `sub_pull_path_le`.
+
+**Plan for (b2a2b).** No subobject fibration exists as a `Functor` yet:
+`Logic/SubobjectHyperdoctrine` and `CoherentCategory` use indexed
+preorders. Build the total category of pairs `(I, S : Subobject I)`
+with `u : I -> J` and `S ≤ u^*T` as morphisms (a mere proposition, by
+`ishprop_factorsthrough`), its projection, and the cleaving by
+`sub_pull`, after `Categories/CodomainFibration`; then (v) and (iv)
+from `RegularCoproducts`. Beck-Chevalley in (iv) ⇒ (iii) is the
+composite of `sub_postcomp_beck_chevalley` with the projection's
+condition, two pullback squares pasted.
+
 ## Incompleteness and ordinal analysis
 
 **Statements.** Kirst and Peters, "Gödel's theorem without tears:
