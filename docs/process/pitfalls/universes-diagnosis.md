@@ -120,3 +120,10 @@ is written and when to add one.
   outside the repository to find the sentence. State the lemma for any path
   of the types (they form a set), as a binder of the lemma, and pass the
   particular path where the lemma is used (2026-11-15).
+- The same 20 to 35 s per statement when the glued term is a section
+  `Context` variable: in `TypeTheory/CwFGluePi`, `Context ... (z₂ : GlueTy
+  P (cwf_ext G x z)) (t : GTm (cwf_ext G x z) z₂)` made `glue_pi_lam ... t`
+  ascribed to its own type take 17 s, though the same check with every
+  variable bound by `fun` took 5 ms. Bind `m`, `z`, `z₂` and `t` in each
+  lemma, typed with `cwf_glue_ext P x z` as the definition used, and the
+  file builds in 2 s instead of 110 s (2026-11-16).
