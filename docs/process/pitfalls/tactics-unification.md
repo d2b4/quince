@@ -179,3 +179,9 @@ is written and when to add one.
   _ _`), split a chain into `refine (assoc _ _ _ @ _ @ (assoc _ _ _)^)`
   then `apply (ap ...)`, and `refine` the lemma with its contexts named
   (`Logic/SortedSubstitution`, `SortedSoundness`, 2026-11-16).
+- A wrapper `path_X_hom {a b} {f g : X_hom a b} (e : f.1 = g.1) : f = g`
+  around `path_sigma_hprop` fails to unify, with `exact` or `apply`, when
+  the goal's hom type is a category's `hom` or has been unfolded by
+  `srefine`/`Quotient_rec` ("?f.1 = ?g.1", "Unable to unify @paths
+  (X_hom ...)"). Use `refine (path_sigma_hprop _ _ _)` and then prove the
+  first components equal (`Logic/RegularClassCat`, 2026-11-16).

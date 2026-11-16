@@ -1043,6 +1043,19 @@ slow: give `term_unique`, `assoc`, `pbpair_comp`, `famtup_comp` and the
 contexts of the induction hypotheses explicitly, or a step can run out
 of memory.
 
+**Landed** (2026-11-16): (d2c2), as `Logic/RegularClasses`,
+`RegularClassCat` and `RegularClassLimits`, one-sorted like (d2c).
+Classes are `Quotient` by the truncated relation `rpeq`, so
+`related_quotient_paths` reads an equation back as a derivation;
+functionality on classes, `rfun_cls`, is a `Quotient_rec` into `HProp`
+(Univalence) that computes to `merely (RFunctional p q γ)`. A morphism
+is a class with that proof, compared by `path_sigma_hprop`; write
+`refine (path_sigma_hprop _ _ _)`, since `apply` and a named wrapper
+fail to unify with the unfolded hom type. Universal properties go along
+the fully faithful comparison functor (`Categories/FullyFaithfulLimits`)
+after `rt_cls_surj` puts each object in its image. Further limits on
+classes (pullbacks, equalisers) would go the same way.
+
 ## Incompleteness and ordinal analysis
 
 **Statements.** Kirst and Peters, "Gödel's theorem without tears:
