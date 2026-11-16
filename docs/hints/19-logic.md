@@ -974,6 +974,16 @@ of `Logic/Subobject` returns); `sub_le_of_iso`, `sub_ge_of_iso`;
 `sub_equiv_iso_equiv : (S ≤ T) * (T ≤ S) <~> SubIso S T` by
 `equiv_iff_hprop`, and Theorem `sub_equiv_iff_iso`. No Funext.
 
+**Landed** (2026-11-16): (b1b), as `Logic/SubobjectMonic`, over
+`sub_postcomp` of `Logic/SubobjectExists` (no images): `sub_postcomp_adj`
+(`∐_m K ≤ T <-> K ≤ m^*T`, from `sub_le_pull` and `sub_pull_factor`),
+`sub_pull_postcomp` (`m^*∐_m K ≤ K`, by `m` monic), and
+`sub_le_postcomp_pull` (`U` through `m` gives `U ≤ ∐_m m^*U`), which
+gives Frobenius's hard half. Beck-Chevalley takes any `IsPullback`
+square, wrapped as a `PullbackOf` to use `pb_lift`. Write `ap (fun z :
+hom _ a => cat_comp z m)`: without the binder's type, `ap` leaves the
+category's instances unsolved.
+
 ## Incompleteness and ordinal analysis
 
 **Statements.** Kirst and Peters, "Gödel's theorem without tears:

@@ -18,7 +18,7 @@
     holds, satisfies ∐_u(m) ≤ n". Composition with a monic is shown to
     be [∃] only given chosen images ([sub_exists_monic]): Observation
     4.4.1 (pp. 256-257), the adjunction along monics without images
-    and its Beck-Chevalley and Frobenius, is not proved here.
+    and its Beck-Chevalley and Frobenius, is in [SubobjectMonic].
 
     Contents:
     1. Quantification along a morphism
