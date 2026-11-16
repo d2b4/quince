@@ -99,3 +99,19 @@ reading lists of sections 22–32, with proof ideas, are under
 ## Known defects, in the order the process takes them
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
+
+**S17-11.** A wrong title for arXiv 1504.03995v3 in eight section 17 headers. That
+arXiv number is Castellan, Clairambault and Dybjer, "Undecidability of equality in the
+free locally cartesian closed category (extended version)", Logical Methods in Computer
+Science 13(4), 2017 (its PDF's first page, read 2026-11-15; section 3.4.1, "Existence of
+(ϕ, ψ)", starts on page 11, so the locators stand). The headers of `TypeTheory/CwFTySubstLaws`,
+`CwFPseudoTransTerm`, `CwFGlueTy`, `CwFGlueTm`, `CwFGlueExt`, `CwFGlueLift`, `CwFGlue` and
+`CwFGlueUnit` give it instead the title of the same authors' "Categories with families:
+unityped, simply typed, dependently typed", which is arXiv 1904.00827v2 (as
+`CwFTermPseudo` and `CwFPseudoTransUnique` cite them). Found while porting row
+(e3c3c5c2d4b), whose `CwFGlueId` cites it correctly.
+
+What fixing it gains: the citations name the work they locate. What builds on it:
+nothing; headers only. Fix, in one batch: replace the title in those eight headers (and
+any other place `grep -rn -A1 'unityped' theories docs` pairs it with 1504.03995), keeping
+the locators.
