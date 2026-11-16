@@ -7,7 +7,10 @@
     ([ty_subst_hom_cat_id], [ty_subst_hom_cat_comp]), and [f[w]] is
     [f[w']] between those of a path [w = w'] ([ty_subst_hom_along]).
     Each follows from the characterization of [f[s]] by its composite
-    with the weakening [s⁺] ([ty_subst_hom_unique]).
+    with the weakening [s⁺] ([ty_subst_hom_unique]). A composite of
+    morphisms and morphisms of paths depends only on the ends of the
+    paths ([tymor_sandwich], [tymor_sandwich3]), the normal form in
+    which [CwFGlueTy] proves the laws of glued types.
 
     Original. They are the laws the types of the glued cwf of a pseudo
     cwf-morphism need to form a presheaf; that cwf gives the 2-cell of
@@ -20,6 +23,7 @@
     1. Paths of types
     2. Along a path of substitutions
     3. Along the identity and a composite
+    4. Composites of morphisms and paths
 
     Layer: TypeTheory.
 
@@ -118,6 +122,69 @@ Section Laws.
     refine (ap (fun w => cat_comp w _) (ty_subst_hom_weaken M u (ty_subst_hom M s f)) @ _).
     refine (assoc' _ _ _ @ _). apply ap.
     exact (ty_subst_hom_weaken M s f).
+  Qed.
+
+  (** * 4. Composites of morphisms and paths *)
+
+  Lemma ty_assoc {Γ : C} {A B E G : Ty Γ} (f : ty_hom M Γ A B) (g : ty_hom M Γ B E)
+    (h : ty_hom M Γ E G)
+    : ty_comp M Γ (ty_comp M Γ f g) h = ty_comp M Γ f (ty_comp M Γ g h).
+  Proof. exact (assoc' (A := ty_precategory M Γ) f g h). Qed.
+
+  Lemma ty_id_r {Γ : C} {A B : Ty Γ} (f : ty_hom M Γ A B) : ty_comp M Γ f (ty_id M Γ B) = f.
+  Proof. exact (id_right (A := ty_precategory M Γ) f). Qed.
+
+  Lemma ty_id_l {Γ : C} {A B : Ty Γ} (f : ty_hom M Γ A B) : ty_comp M Γ (ty_id M Γ A) f = f.
+  Proof. exact (id_left (A := ty_precategory M Γ) f). Qed.
+
+  (** Two morphisms of paths in a row are the morphism of the composite path. *)
+  Lemma tymor_pp_l {Γ : C} {A B E G : Ty Γ} (e : A = B) (e' : B = E) (g : ty_hom M Γ E G)
+    : ty_comp M Γ (tymor Γ e) (ty_comp M Γ (tymor Γ e') g) = ty_comp M Γ (tymor Γ (e @ e')) g.
+  Proof. destruct e, e'. exact (ty_id_l _). Qed.
+
+  (** Substitution carries the morphism of a path to that of its image. *)
+  Lemma ty_subst_hom_tymor {Γ Δ : C} (s : hom Δ Γ) {A B : Ty Γ} (e : A = B)
+    : ty_subst_hom M s (tymor Γ e) = tymor Δ (ap (ty_subst Ty s) e).
+  Proof. destruct e. exact (ty_subst_hom_id M s A). Qed.
+
+  (** [e · f · e'] depends only on the ends of the paths [e], [e']. *)
+  Lemma tymor_sandwich {Γ : C} {A A' B B' : Ty Γ} (f : ty_hom M Γ A B) (e1 e1' : A' = A)
+    (e2 e2' : B = B')
+    : ty_comp M Γ (tymor Γ e1) (ty_comp M Γ f (tymor Γ e2))
+      = ty_comp M Γ (tymor Γ e1') (ty_comp M Γ f (tymor Γ e2')).
+  Proof. rewrite (path_ishprop e1 e1'), (path_ishprop e2 e2'). reflexivity. Qed.
+
+  Lemma tymor_1_l {Γ : C} {A B : Ty Γ} (f : ty_hom M Γ A B)
+    : ty_comp M Γ (tymor Γ (idpath A)) f = f.
+  Proof. exact (ty_id_l f). Qed.
+
+  Lemma tymor_1_r {Γ : C} {A B : Ty Γ} (f : ty_hom M Γ A B)
+    : ty_comp M Γ f (tymor Γ (idpath B)) = f.
+  Proof. exact (ty_id_r f). Qed.
+
+  (** [f[s][u] = e⁻¹ · f[u · s] · e'⁻¹], [ty_subst_hom_cat_comp] solved for [f[s][u]]. *)
+  Lemma ty_subst_hom_cat_comp_inv {Γ Δ Θ : C} (u : hom Θ Δ) (s : hom Δ Γ) {A B : Ty Γ}
+    (f : ty_hom M Γ A B)
+    : ty_subst_hom M u (ty_subst_hom M s f)
+      = ty_comp M Θ (tymor Θ (ty_subst_comp Ty u s A)^)
+          (ty_comp M Θ (ty_subst_hom M (cat_comp u s) f) (tymor Θ (ty_subst_comp Ty u s B))).
+  Proof.
+    rewrite (ty_subst_hom_cat_comp u s f), !ty_assoc, tymor_pp_l, concat_Vp, tymor_1_l.
+    rewrite tymor_pp, concat_Vp. exact (tymor_1_r _)^.
+  Qed.
+
+  (** [e · f · e' · g · e''] depends only on the ends of the paths. *)
+  Lemma tymor_sandwich3 {Γ : C} {A0 A1 B1 A2 B2 A3 B3 A4 : Ty Γ} (f1 : ty_hom M Γ A1 B1)
+    (f2 : ty_hom M Γ A2 B2) (f3 : ty_hom M Γ A3 B3) (e0 e0' : A0 = A1) (e1 e1' : B1 = A2)
+    (e2 e2' : B2 = A3) (e3 e3' : B3 = A4)
+    : ty_comp M Γ (tymor Γ e0) (ty_comp M Γ f1 (ty_comp M Γ (tymor Γ e1)
+        (ty_comp M Γ f2 (ty_comp M Γ (tymor Γ e2) (ty_comp M Γ f3 (tymor Γ e3))))))
+      = ty_comp M Γ (tymor Γ e0') (ty_comp M Γ f1 (ty_comp M Γ (tymor Γ e1')
+          (ty_comp M Γ f2 (ty_comp M Γ (tymor Γ e2') (ty_comp M Γ f3 (tymor Γ e3')))))).
+  Proof.
+    rewrite (path_ishprop e0 e0'), (path_ishprop e1 e1'), (path_ishprop e2 e2'),
+      (path_ishprop e3 e3').
+    reflexivity.
   Qed.
 
 End Laws.
