@@ -150,3 +150,10 @@ is written and when to add one.
   `pi_lam P b`), while the other fields and lemmas take the cwf first
   and the context explicitly (`pi_lam_equiv M P Γ A B`,
   `pi_ty_subst M P Γ Δ s A B`, `pi_unlam M P c`) (2026-11-15).
+- `change (iso_mor i).1 with (cat_comp a.1 (cat_comp b.1 c.1))`, for `i`
+  an `iso_comp` of isomorphisms in `ty_precategory` (one built by
+  `pi_iso`), ran past the 30 s limit of the rocq MCP server: `change`
+  checks the conversion by unfolding the components. `unfold` the
+  definition, then `cbn [iso_mor iso_comp pr1]`, then
+  `refine (ap (fun w => cat_comp w _) (idpath : _ = cat_comp a.1 (cat_comp b.1 c.1)) @ _)`
+  checks in milliseconds (`CwFGluePiTy.glue_pi_plus`, 2026-11-15).
