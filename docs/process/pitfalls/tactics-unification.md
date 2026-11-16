@@ -133,9 +133,9 @@ is written and when to add one.
 - "Could not find an instance for \"IsHProp (v = 0)\"" or "\"IsHProp
   (IsModuleHom phi)\"" over a general module `M`: Quince's modules are not
   sets, so `strip_truncations` cannot reach a path in `M`, and
-  `LinearMap.ishprop_ismodulehom` needs `IsLeftModule R M` for the domain.
-  Add `` `{IsHSet M} `` to that lemma only, or `` `{!IsLeftModule R M} `` with
-  an import of `LinearMap`. With `phi : functionals M`, `modulehom_plus
+  `ModuleHom.ishprop_ismodulehom` needs `IsLeftModule R M` for the domain.
+  Add `` `{IsHSet M} `` to that lemma only, or `` `{!IsLeftModule R M} ``
+  (`LinearMap` held the instance until 2026-11-15). With `phi : functionals M`, `modulehom_plus
   phi.1` finds no instance: pass `(IsModuleHom := phi.2)` (2026-11-14).
 - `snapply (Build_RelMonad C D J ob e b)` with an `e` that mentions
   `cat_id` leaves the instance goals (`CatId E`, `IsEquiv ...`) first, so

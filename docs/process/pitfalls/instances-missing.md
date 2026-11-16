@@ -15,7 +15,10 @@ is written and when to add one.
   module, and may name the first stuck argument, not the class that failed. When one
   instance of a term is missing, search leaves all its instance arguments unsolved and
   reports each, as a missing `Plus Int` beside a missing `Le Int`. `rocq_start` with a
-  wider preamble hides it. After splitting a file, as a missing `Hom Type` or an unsolved
+  wider preamble hides it. After splitting a file, or moving an instance down to a file
+  that the users import only through others (`ishprop_ismodulehom`, moved from
+  `LinearMap` to `ModuleHom`, then missing in `Functional/BoundedLinearSpace`, 2026-11-15),
+  as a missing `Hom Type` or an unsolved
   `IsHProp (x ≤ y)`, a grep for the moved names misses the files using its instances and
   `#[export] Hint`s through search: build, and add the new file's import where the build
   names a missing instance. Known cases: `FiniteType.Finite (Fin n)` at `open_metric

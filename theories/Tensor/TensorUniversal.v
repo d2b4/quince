@@ -1,6 +1,6 @@
 (** The universal property of the tensor product as an equivalence.
-    Being bilinear is a proposition, as being a homomorphism is
-    ([LinearAlgebra/LinearMap]). A bilinear map [f : M -> N -> P]
+    Being bilinear is a proposition (Algebra/Bilinear), as being a
+    homomorphism is (Algebra/ModuleHom). A bilinear map [f : M -> N -> P]
     induces the homomorphism [tensor_rec f] on [M ⊗ N]
     ([Tensor/TensorRec]); a homomorphism [h] on [M ⊗ N] restricts to
     the bilinear map [(u, w) ↦ h (u ⊗ w)]. Restricting [tensor_rec f]
@@ -18,9 +18,8 @@
     records [Biadditive] and group homomorphisms.
 
     Contents:
-    1. Being bilinear is a proposition
-    2. The equivalence
-    3. Examples
+    1. The equivalence
+    2. Examples
 
     Layer: Tensor.
 
@@ -35,24 +34,7 @@ From Quince.Tensor Require Import TensorProduct TensorRec.
 
 Local Open Scope hierarchy_scope.
 
-(** * 1. Being bilinear is a proposition *)
-
-Section IsBilinearProp.
-
-  Context `{Funext} {R : Type} `{IsCommutativeRing R}
-    {M : Type} `{Plus M, Zero M, Neg M, Scalar R M} `{!IsLeftModule R M}
-    {N : Type} `{Plus N, Zero N, Neg N, Scalar R N} `{!IsLeftModule R N}
-    {P : Type} `{Plus P, Zero P, Neg P, Scalar R P} `{!IsLeftModule R P}.
-
-  Global Instance ishprop_isbilinear (f : M -> N -> P) : IsHProp (IsBilinear (R := R) f).
-  Proof.
-    apply hprop_allpath. intros [a b c d] [a' b' c' d'].
-    destruct (path_ishprop a a'), (path_ishprop b b'), (path_ishprop c c'), (path_ishprop d d').
-    reflexivity.
-  Qed.
-End IsBilinearProp.
-
-(** * 2. The equivalence *)
+(** * 1. The equivalence *)
 
 Section Universal.
 
@@ -95,7 +77,7 @@ Section Universal.
   Proof. exact (tensor_rec_tmul fb.1 (IsBilinear0 := fb.2) u w). Qed.
 End Universal.
 
-(** * 3. Examples *)
+(** * 2. Examples *)
 
 Section Examples.
 

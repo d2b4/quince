@@ -1,5 +1,6 @@
 (** Homomorphisms of left modules. A map of modules over the same ring
-    is a homomorphism when it preserves sums and scalars. It is then a
+    is a homomorphism when it preserves sums and scalars, which is a
+    proposition. It is then a
     homomorphism of the additive groups, so it preserves zero,
     negatives and differences. Identities and composites of homomorphisms are
     homomorphisms, and so is the inverse of one that is an
@@ -40,6 +41,13 @@ Section ModuleHom.
   Context {R : Type} `{IsRing R}
     {M : Type} `{Plus M, Zero M, Neg M, Scalar R M} `{!IsLeftModule R M}
     {N : Type} `{Plus N, Zero N, Neg N, Scalar R N} `{!IsLeftModule R N}.
+
+  (** Being a homomorphism is a proposition. *)
+  Global Instance ishprop_ismodulehom `{Funext} (f : M -> N) : IsHProp (IsModuleHom (R := R) f).
+  Proof.
+    apply hprop_allpath. intros [p s] [p' s'].
+    destruct (path_ishprop p p'), (path_ishprop s s'). reflexivity.
+  Qed.
 
   Global Instance isgrouphom_modulehom (f : M -> N) `{!IsModuleHom (R := R) f}
     : IsGroupHom (A := M) plus plus f := Build_IsGroupHom _ _ _ _ f (modulehom_plus f).

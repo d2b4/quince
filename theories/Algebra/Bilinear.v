@@ -1,6 +1,7 @@
 (** Bilinear maps between modules. A map [f : M -> N -> P] of left
     modules over a ring [R] is bilinear ([IsBilinear f]) when it is
-    additive and commutes with the scalar action in each argument; so
+    additive and commutes with the scalar action in each argument, a
+    proposition of [f] (by function extensionality); so
     each [f u] and each [fun u => f u w] is a homomorphism, and [f]
     vanishes when either argument is zero. Bilinearity is kept by a
     homomorphism after [f] and by homomorphisms before either argument.
@@ -11,7 +12,10 @@
     Original; Mathlib [LinearMap.mk₂] and [LinearMap.BilinMap]
     ([LinearAlgebra.BilinearMap] at 56a00585) read for the statement
     shapes, there stated as linear maps into linear maps, [BilinMap]
-    with both arguments in one module.
+    with both arguments in one module; Coq-HoTT's [istrunc_isbiadditive]
+    (Algebra.AbGroups.TensorProduct, at fd312335) states for biadditive
+    maps of abelian groups what [ishprop_isbilinear] states here, which
+    is proved directly.
 
     Contents:
     1. Bilinear maps
@@ -41,6 +45,22 @@ Arguments bilinear_plus_l {R M N P _ _ _ _ _ _} f {_} u v w.
 Arguments bilinear_scalar_l {R M N P _ _ _ _ _ _} f {_} r u w.
 Arguments bilinear_plus_r {R M N P _ _ _ _ _ _} f {_} u v w.
 Arguments bilinear_scalar_r {R M N P _ _ _ _ _ _} f {_} r u w.
+
+(** Being bilinear is a proposition. *)
+Section IsBilinearProp.
+
+  Context `{Funext} {R : Type} `{IsCommutativeRing R}
+    {M : Type} `{Plus M, Zero M, Neg M, Scalar R M} `{!IsLeftModule R M}
+    {N : Type} `{Plus N, Zero N, Neg N, Scalar R N} `{!IsLeftModule R N}
+    {P : Type} `{Plus P, Zero P, Neg P, Scalar R P} `{!IsLeftModule R P}.
+
+  Global Instance ishprop_isbilinear (f : M -> N -> P) : IsHProp (IsBilinear (R := R) f).
+  Proof.
+    apply hprop_allpath. intros [a b c d] [a' b' c' d'].
+    destruct (path_ishprop a a'), (path_ishprop b b'), (path_ishprop c c'), (path_ishprop d d').
+    reflexivity.
+  Qed.
+End IsBilinearProp.
 
 Section Bilinear.
 

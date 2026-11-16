@@ -111,18 +111,16 @@ Section TwistTwist.
   Theorem tensor_twist_twist (x : tensor_carrier (R := R) A (tensor_carrier (R := R) B C))
     : tensor_twist (tensor_twist x) = x.
   Proof.
-    refine (tensor_hom_ext (fun x => tensor_twist (tensor_twist x)) idmap (fun a y => _) x).
-    revert y. refine (tensor_hom_ext (fun y => tensor_twist (tensor_twist (tmul a y))) (tmul a) (fun b c => _)).
-    cbn. rewrite !tensor_twist_tmul. reflexivity.
+    refine (tensor_hom_ext3_r (fun x => tensor_twist (tensor_twist x)) idmap (fun a b c => _) x).
+    rewrite !tensor_twist_tmul. reflexivity.
   Qed.
 
   (** Swapping the inner factors twice changes nothing. *)
   Lemma tensor_swap_r_swap_r (x : tensor_carrier (R := R) A (tensor_carrier (R := R) B C))
     : tensor_swap_r (tensor_swap_r x) = x.
   Proof.
-    refine (tensor_hom_ext (fun x => tensor_swap_r (tensor_swap_r x)) idmap (fun a y => _) x).
-    revert y. refine (tensor_hom_ext (fun y => tensor_swap_r (tensor_swap_r (tmul a y))) (tmul a) (fun b c => _)).
-    cbn. rewrite !tensor_swap_r_tmul. reflexivity.
+    refine (tensor_hom_ext3_r (fun x => tensor_swap_r (tensor_swap_r x)) idmap (fun a b c => _) x).
+    rewrite !tensor_swap_r_tmul. reflexivity.
   Qed.
 End TwistTwist.
 

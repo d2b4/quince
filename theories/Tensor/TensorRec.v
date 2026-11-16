@@ -7,11 +7,16 @@
     pure tensors, so a property closed under sums that holds on pure
     tensors holds everywhere; in particular two homomorphisms agreeing on
     pure tensors are equal, and [tensor_rec f] is the only homomorphism
-    through which [f] factors.
+    through which [f] factors. Applied twice, or three times, the
+    uniqueness gives the same for homomorphisms out of [A ⊗ (B ⊗ C)],
+    [(A ⊗ B) ⊗ C] and [A ⊗ (B ⊗ (C ⊗ D))] agreeing on the triple or
+    quadruple pure tensors.
 
     Re-proved from Coq-HoTT Algebra.AbGroups.TensorProduct
     ([ab_tensor_prod_rec_helper], [ab_tensor_prod_rec],
     [ab_tensor_prod_ind_hprop], [ab_tensor_prod_ind_homotopy],
+    [ab_tensor_prod_ind_homotopy_triple],
+    [ab_tensor_prod_ind_homotopy_quad],
     and of [equiv_ab_tensor_prod_rec] only its content, the computation
     rule and uniqueness, not the equivalence of the type of bilinear
     maps with that of homomorphisms; the module names no author) onto
@@ -23,7 +28,8 @@
     1. The induced homomorphism
     2. Induction over sums of pure tensors
     3. Uniqueness
-    4. Examples
+    4. Induction over triple and quadruple pure tensors
+    5. Examples
 
     Layer: Tensor.
 
@@ -114,7 +120,68 @@ Section TensorRec.
   Proof. exact (tensor_hom_ext h (tensor_rec f) (fun u w => e u w @ (tensor_rec_tmul f u w)^) x). Qed.
 End TensorRec.
 
-(** * 4. Examples *)
+(** * 4. Induction over triple and quadruple pure tensors *)
+
+Section Ext.
+
+  Context {R : Type} `{IsCommutativeRing R}
+    {A : Type} `{Plus A, Zero A, Neg A, Scalar R A} `{!IsLeftModule R A}
+    {B : Type} `{Plus B, Zero B, Neg B, Scalar R B} `{!IsLeftModule R B}
+    {C : Type} `{Plus C, Zero C, Neg C, Scalar R C} `{!IsLeftModule R C}
+    {P : Type} `{Plus P, Zero P, Neg P, Scalar R P} `{!IsLeftModule R P}.
+
+  Theorem tensor_hom_ext3_r
+    (h h' : tensor_carrier (R := R) A (tensor_carrier (R := R) B C) -> P)
+    `{!IsModuleHom (R := R) h} `{!IsModuleHom (R := R) h'}
+    (e : forall a b c, h (tmul a (tmul b c)) = h' (tmul a (tmul b c))) x : h x = h' x.
+  Proof.
+    refine (tensor_hom_ext h h' (fun a y => _) x). revert y.
+    (* Given by hand: found by search, these two take seconds each. *)
+    pose proof (isbilinear_tmul (R := R) A (tensor_carrier (R := R) B C)).
+    pose proof (ismodulehom_bilinear_r (R := R) (tmul (M := A) (N := tensor_carrier (R := R) B C)) a).
+    exact (tensor_hom_ext (fun y => h (tmul a y)) (fun y => h' (tmul a y))
+             (IsModuleHom0 := ismodulehom_compose (tmul a) h) (IsModuleHom1 := ismodulehom_compose (tmul a) h') (e a)).
+  Qed.
+
+  Theorem tensor_hom_ext3_l
+    (h h' : tensor_carrier (R := R) (tensor_carrier (R := R) A B) C -> P)
+    `{!IsModuleHom (R := R) h} `{!IsModuleHom (R := R) h'}
+    (e : forall a b c, h (tmul (tmul a b) c) = h' (tmul (tmul a b) c)) x : h x = h' x.
+  Proof.
+    refine (tensor_hom_ext h h' (fun y c => _) x). revert y.
+    pose proof (isbilinear_tmul (R := R) (tensor_carrier (R := R) A B) C).
+    pose proof (ismodulehom_bilinear_l (R := R) (tmul (M := tensor_carrier (R := R) A B) (N := C)) c).
+    exact (tensor_hom_ext (fun y => h (tmul y c)) (fun y => h' (tmul y c))
+             (IsModuleHom0 := ismodulehom_compose (fun y => tmul y c) h)
+             (IsModuleHom1 := ismodulehom_compose (fun y => tmul y c) h') (fun a b => e a b c)).
+  Qed.
+End Ext.
+
+Section Ext4.
+
+  Context {R : Type} `{IsCommutativeRing R}
+    {A : Type} `{Plus A, Zero A, Neg A, Scalar R A} `{!IsLeftModule R A}
+    {B : Type} `{Plus B, Zero B, Neg B, Scalar R B} `{!IsLeftModule R B}
+    {C : Type} `{Plus C, Zero C, Neg C, Scalar R C} `{!IsLeftModule R C}
+    {D : Type} `{Plus D, Zero D, Neg D, Scalar R D} `{!IsLeftModule R D}
+    {P : Type} `{Plus P, Zero P, Neg P, Scalar R P} `{!IsLeftModule R P}.
+
+  Theorem tensor_hom_ext4
+    (h h' : tensor_carrier (R := R) A (tensor_carrier (R := R) B (tensor_carrier (R := R) C D)) -> P)
+    `{!IsModuleHom (R := R) h} `{!IsModuleHom (R := R) h'}
+    (e : forall a b c d, h (tmul a (tmul b (tmul c d))) = h' (tmul a (tmul b (tmul c d)))) x
+    : h x = h' x.
+  Proof.
+    refine (tensor_hom_ext h h' (fun a y => _) x). revert y.
+    pose proof (isbilinear_tmul (R := R) A (tensor_carrier (R := R) B (tensor_carrier (R := R) C D))).
+    pose proof (ismodulehom_bilinear_r (R := R)
+                  (tmul (M := A) (N := tensor_carrier (R := R) B (tensor_carrier (R := R) C D))) a).
+    exact (tensor_hom_ext3_r (fun y => h (tmul a y)) (fun y => h' (tmul a y))
+             (IsModuleHom0 := ismodulehom_compose (tmul a) h) (IsModuleHom1 := ismodulehom_compose (tmul a) h') (e a)).
+  Qed.
+End Ext4.
+
+(** * 5. Examples *)
 
 Section Examples.
 

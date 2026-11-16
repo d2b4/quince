@@ -1,15 +1,13 @@
-(** The symmetric monoidal structure of the tensor product. Two
-    homomorphisms out of [A ⊗ (B ⊗ C)], or out of [(A ⊗ B) ⊗ C], that
-    agree on the triple pure tensors are equal, and so are two out of
-    [A ⊗ (B ⊗ (C ⊗ D))] that agree on the quadruple ones. With these,
-    the swap, the twist, the two unitors and the associator commute with
+(** The symmetric monoidal structure of the tensor product. With
+    Tensor/TensorRec's induction over triple and quadruple pure tensors
+    ([tensor_hom_ext3_r], [tensor_hom_ext3_l], [tensor_hom_ext4]), the
+    swap, the twist, the two unitors and the associator commute with
     the tensor products of any homomorphisms (each is natural), and the
     triangle, pentagon and hexagon identities hold, each checked on
     pure tensors.
 
     Re-proved from Coq-HoTT Algebra.AbGroups.TensorProduct
-    ([ab_tensor_prod_ind_homotopy_triple],
-    [ab_tensor_prod_ind_homotopy_quad], [ab_tensor_swap_natural],
+    ([ab_tensor_swap_natural],
     [ab_tensor_prod_twist_natural], the naturality in
     [rightunitor_ab_tensor_prod] and [left_unitor_ab_tensor_prod], the
     naturality of [associator_ab_tensor_prod], [triangle_ab_tensor_prod],
@@ -25,10 +23,9 @@
     directly, which on pure tensors is the same check.
 
     Contents:
-    1. Induction over triple and quadruple pure tensors
-    2. Naturality
-    3. The triangle, pentagon and hexagon identities
-    4. Examples
+    1. Naturality
+    2. The triangle, pentagon and hexagon identities
+    3. Examples
 
     Layer: Tensor.
 
@@ -70,69 +67,7 @@ Local Tactic Notation "by_ext" uconstr(t) :=
   lazymatch goal with |- IsModuleHom _ => idtac | |- _ = _ => idtac | |- _ => exact _ end;
   lazymatch goal with |- IsModuleHom _ => modhom | |- _ => idtac end.
 
-(** * 1. Induction over triple and quadruple pure tensors *)
-
-Section Ext.
-
-  Context {R : Type} `{IsCommutativeRing R}
-    {A : Type} `{Plus A, Zero A, Neg A, Scalar R A} `{!IsLeftModule R A}
-    {B : Type} `{Plus B, Zero B, Neg B, Scalar R B} `{!IsLeftModule R B}
-    {C : Type} `{Plus C, Zero C, Neg C, Scalar R C} `{!IsLeftModule R C}
-    {D : Type} `{Plus D, Zero D, Neg D, Scalar R D} `{!IsLeftModule R D}
-    {P : Type} `{Plus P, Zero P, Neg P, Scalar R P} `{!IsLeftModule R P}.
-
-  Theorem tensor_hom_ext3_r
-    (h h' : tensor_carrier (R := R) A (tensor_carrier (R := R) B C) -> P)
-    `{!IsModuleHom (R := R) h} `{!IsModuleHom (R := R) h'}
-    (e : forall a b c, h (tmul a (tmul b c)) = h' (tmul a (tmul b c))) x : h x = h' x.
-  Proof.
-    refine (tensor_hom_ext h h' (fun a y => _) x). revert y.
-    (* Given by hand: found by search, these two take seconds each. *)
-    pose proof (isbilinear_tmul (R := R) A (tensor_carrier (R := R) B C)).
-    pose proof (ismodulehom_bilinear_r (R := R) (tmul (M := A) (N := tensor_carrier (R := R) B C)) a).
-    exact (tensor_hom_ext (fun y => h (tmul a y)) (fun y => h' (tmul a y))
-             (IsModuleHom0 := ismodulehom_compose (tmul a) h) (IsModuleHom1 := ismodulehom_compose (tmul a) h') (e a)).
-  Qed.
-
-  Theorem tensor_hom_ext3_l
-    (h h' : tensor_carrier (R := R) (tensor_carrier (R := R) A B) C -> P)
-    `{!IsModuleHom (R := R) h} `{!IsModuleHom (R := R) h'}
-    (e : forall a b c, h (tmul (tmul a b) c) = h' (tmul (tmul a b) c)) x : h x = h' x.
-  Proof.
-    refine (tensor_hom_ext h h' (fun y c => _) x). revert y.
-    pose proof (isbilinear_tmul (R := R) (tensor_carrier (R := R) A B) C).
-    pose proof (ismodulehom_bilinear_l (R := R) (tmul (M := tensor_carrier (R := R) A B) (N := C)) c).
-    exact (tensor_hom_ext (fun y => h (tmul y c)) (fun y => h' (tmul y c))
-             (IsModuleHom0 := ismodulehom_compose (fun y => tmul y c) h)
-             (IsModuleHom1 := ismodulehom_compose (fun y => tmul y c) h') (fun a b => e a b c)).
-  Qed.
-End Ext.
-
-Section Ext4.
-
-  Context {R : Type} `{IsCommutativeRing R}
-    {A : Type} `{Plus A, Zero A, Neg A, Scalar R A} `{!IsLeftModule R A}
-    {B : Type} `{Plus B, Zero B, Neg B, Scalar R B} `{!IsLeftModule R B}
-    {C : Type} `{Plus C, Zero C, Neg C, Scalar R C} `{!IsLeftModule R C}
-    {D : Type} `{Plus D, Zero D, Neg D, Scalar R D} `{!IsLeftModule R D}
-    {P : Type} `{Plus P, Zero P, Neg P, Scalar R P} `{!IsLeftModule R P}.
-
-  Theorem tensor_hom_ext4
-    (h h' : tensor_carrier (R := R) A (tensor_carrier (R := R) B (tensor_carrier (R := R) C D)) -> P)
-    `{!IsModuleHom (R := R) h} `{!IsModuleHom (R := R) h'}
-    (e : forall a b c d, h (tmul a (tmul b (tmul c d))) = h' (tmul a (tmul b (tmul c d)))) x
-    : h x = h' x.
-  Proof.
-    refine (tensor_hom_ext h h' (fun a y => _) x). revert y.
-    pose proof (isbilinear_tmul (R := R) A (tensor_carrier (R := R) B (tensor_carrier (R := R) C D))).
-    pose proof (ismodulehom_bilinear_r (R := R)
-                  (tmul (M := A) (N := tensor_carrier (R := R) B (tensor_carrier (R := R) C D))) a).
-    exact (tensor_hom_ext3_r (fun y => h (tmul a y)) (fun y => h' (tmul a y))
-             (IsModuleHom0 := ismodulehom_compose (tmul a) h) (IsModuleHom1 := ismodulehom_compose (tmul a) h') (e a)).
-  Qed.
-End Ext4.
-
-(** * 2. Naturality *)
+(** * 1. Naturality *)
 
 Section Natural.
 
@@ -202,7 +137,7 @@ Section Natural.
   Qed.
 End Natural.
 
-(** * 3. The triangle, pentagon and hexagon identities *)
+(** * 2. The triangle, pentagon and hexagon identities *)
 
 Section Coherence.
 
@@ -260,7 +195,7 @@ Section Coherence.
   Qed.
 End Coherence.
 
-(** * 4. Examples *)
+(** * 3. Examples *)
 
 Section Examples.
 

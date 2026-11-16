@@ -99,31 +99,3 @@ reading lists of sections 22–32, with proof ideas, are under
 ## Known defects, in the order the process takes them
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
-
-**S16-11.** General lemmas placed in a file above their subject, in section 16's tensor
-product files. `Tensor/TensorNatural`, landed 2026-11-14 for row (d), opens with three
-extensionality principles for homomorphisms out of nested tensor products,
-`tensor_hom_ext3_r`, `tensor_hom_ext3_l` and `tensor_hom_ext4` (lines 75–135), which use only
-`TensorRec.tensor_hom_ext`, `isbilinear_tmul` and `Algebra/Bilinear`'s
-`ismodulehom_bilinear_r` and `_l`; upstream keeps them beside the induction principle
-(Coq-HoTT `Algebra.AbGroups.TensorProduct`, `ab_tensor_prod_ind_hprop_triple` and the rest,
-ledger row in `docs/sources/ledger/Coq-HoTT.md`). Below it, `Tensor/TensorAssoc`, which
-`TensorNatural` imports, proves `tensor_twist_twist` and `tensor_swap_r_swap_r` by nesting
-`tensor_hom_ext` by hand, the argument of `tensor_hom_ext3_r` written twice more. Likewise
-`Tensor/TensorUniversal` declares the global instance `ishprop_isbilinear` for
-`Algebra/Bilinear`'s class `IsBilinear`, so it is found only where a tensor file is
-loaded; `ishprop_ismodulehom`, in `LinearAlgebra/LinearMap` for `Algebra/ModuleHom`'s
-class `IsModuleHom`, is the same placement one layer down.
-`TensorNatural` is 283 lines, over the 250-line guideline, by about the extensionality
-section's length.
-
-What fixing it gains: the extensionality principles where a file below the associator can
-use them, two hand-written nestings gone, `TensorNatural` under the guideline, and
-`IsBilinear`'s propositionality beside its class. What builds on it: only `TensorNatural`
-uses the three principles, and no file uses `ishprop_isbilinear` by name. Fix, in one
-batch: move `tensor_hom_ext3_r`, `_l` and `tensor_hom_ext4` into `Tensor/TensorRec` after
-`tensor_hom_ext`, prove `tensor_twist_twist` and `tensor_swap_r_swap_r` from
-`tensor_hom_ext3_r`, move `ishprop_isbilinear` (with its `Funext`) into `Algebra/Bilinear`,
-and `ishprop_ismodulehom` into `Algebra/ModuleHom`, and update the headers' contents lists
-and the ledger rows of the files touched. As the fix batch's scan, search `theories/` for
-other `IsHProp` instances on a class declared in a lower layer than the instance's file.

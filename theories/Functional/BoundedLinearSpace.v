@@ -20,7 +20,7 @@ From HoTT Require Import Basics Universes.HSet.
 From Quince.Hierarchy Require Import Operations Notations Monoid Ring.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs.
 From Quince.Numbers Require Import Linarith.
-From Quince.Algebra Require Import Module.
+From Quince.Algebra Require Import Module ModuleHom.
 From Quince.LinearAlgebra Require Import LinearMap.
 From Quince.Functional Require Import Normed NormedInstances BoundedLinear OperatorNorm.
 

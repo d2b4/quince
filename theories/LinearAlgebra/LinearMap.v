@@ -1,5 +1,6 @@
 (** Linear maps between spaces of vectors, and matrices as linear maps.
-    A linear map is a module homomorphism; being one is a proposition.
+    A linear map is a module homomorphism; being one is a proposition
+    (Algebra/ModuleHom's [ishprop_ismodulehom]).
     A linear map is injective exactly when only zero goes to zero, so a
     family is linearly independent exactly when its combination map is
     injective. Section 9 sends a linear map [g] to the matrix of the
@@ -42,12 +43,6 @@ Section LinearMaps.
   Context {R : Type} `{IsRing R}
     {M : Type} `{Plus M, Zero M, Neg M, Scalar R M} `{!IsLeftModule R M}
     {N : Type} `{Plus N, Zero N, Neg N, Scalar R N} `{!IsLeftModule R N}.
-
-  Global Instance ishprop_ismodulehom `{Funext} (f : M -> N) : IsHProp (IsModuleHom (R := R) f).
-  Proof.
-    apply hprop_allpath. intros [p s] [p' s'].
-    destruct (path_ishprop p p'), (path_ishprop s s'). reflexivity.
-  Qed.
 
   Theorem modulehom_injective (f : M -> N) `{!IsModuleHom (R := R) f}
     : (forall m, f m = 0 -> m = 0) <-> IsInjective f.
