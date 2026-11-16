@@ -109,3 +109,8 @@ is written and when to add one.
   `refine (Rmult_le_compat_l (d k x) _ _ h _)`. Find the step with
   truncated copies, then `try (timeout 5 tac; idtac "ok")` lines after a
   `Show.` (2026-11-14).
+- `rewrite <- !assoc` in a category also rewrites inside a constant whose
+  body is a `cat_comp`, such as `glue_plus` (`cwf_glue_pair · ρ⁻¹`): it
+  unfolds it, and a later `rewrite` or `set` for that constant finds no
+  match. Reassociate with `refine (assoc' _ _ _ @ ap (cat_comp _) ... @ _)`
+  chains instead, as `CwFGlueSigmaSubst.glue_sig_subst` does (2026-11-15).

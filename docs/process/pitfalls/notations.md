@@ -116,3 +116,6 @@ is written and when to add one.
   (Core.Tr 0) nat`, so a grep of their output for `HasTrChoice` calls the
   hypothesis unused: look for `HasOChoice`, and confirm by compiling a scratch
   copy without it (2026-11-06).
+- `π` is a notation once HoTT's `Basics` is imported ("Unknown interpretation
+  for notation"), and `φ⁺` is not an identifier ("Lexer: Undefined token");
+  name a variable `pe` and a local notation `φp` (`CwFGluePb`, 2026-11-15).

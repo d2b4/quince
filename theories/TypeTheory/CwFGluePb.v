@@ -123,6 +123,13 @@ Section Pb.
       exact e''.
   Defined. (* data: its lift is the lift of [G] at [k · Fj] *)
 
+  Example gpb_iso_base_lift {Y Y' : D} {r : hom Y X} {r' : hom Y' X} (j : Iso Y' Y)
+    (ej : cat_comp (iso_mor j) r = r') {E : C} {pe : hom E Γ} {ke : hom E (F Y)}
+    (G : GluePb φ r pe ke) {Δ : C} (m : hom Δ Γ) (k : hom Δ (F Y'))
+    (h : cat_comp m φ = cat_comp k (fmor F r'))
+    : gpb_lift (gpb_iso_base j ej G) m k h = gpb_lift G m (cat_comp k (fmor F (iso_mor j))) _
+    := idpath.
+
   (** Along an isomorphism [i : E' ≅ E]. *)
   Definition gpb_iso_top {Y : D} {r : hom Y X} {E E' : C} {pe : hom E Γ} {ke : hom E (F Y)}
     (i : Iso E' E) (G : GluePb φ r pe ke)
