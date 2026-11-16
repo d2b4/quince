@@ -17,7 +17,8 @@
     morphism, and [pread ⟦t⟧ = [t]]. The paper's equivalence is read in
     the term model; [ccc_complete] and [ccc_complete_iff] quantify over
     every cartesian closed category, and the proof passes through the
-    term model without stating the equivalence there.
+    term model; [Logic/ProductTermInterp] states the paper's two
+    statements there.
 
     Contents:
     1. Substitution on classes

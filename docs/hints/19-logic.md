@@ -948,6 +948,16 @@ and `thin_ccc`; `heyting_preorder`, `heyting_ccc` (top, `⊓`, `himp`),
 Definition 78, p. 55, which states it for Boolean algebras. No Funext.
 The node is complete.
 
+**Landed** (2026-11-16): (d2b), as `Logic/ProductTermInterp`: the
+projection substitution `pproj Γ : PSub Γ [⟦Γ⟧]` (the last variable to
+`π₂ x` transported along `pty_term`, an earlier one to its projection
+with `π₁ x` substituted); `ptuple_pproj`, `ptuple Γ[pproj Γ] ∼ x` by
+the pair and unit η-laws; `pread_pproj`, so substituting the
+projections undoes `pread`; `ptm_interp_term`, the paper's
+`⟦Γ ⊢ t : T⟧ = [x, t[πᵢx/xᵢ]]` with the interpretation transported
+along `pty_term`, from `pread_interp` with no new induction on terms;
+`term_model_complete`. No Funext.
+
 **Checked against.** Abramsky and Tzevelekos, arXiv 1102.1313v1,
 pp. 66–73, text, p. 70 rendered; Lambek and Scott not read (closed);
 the statements typechecked at `05b6a89`.
