@@ -21,7 +21,7 @@
     [BetaHalfLine] states the one to [∞].
 
     Contents:
-    1. The integrand and the trigonometric facts
+    1. The integrand (the quarter-turn facts are [Tan]'s section 4)
     2. The piece at 0
     3. The piece at π/2
     4. The theorem
@@ -39,7 +39,7 @@ From Quince.Analysis Require Import Rpower Continuity Derivatives Integral Integ
 From Quince.Numbers Require Import Linarith.
 Local Open Scope hierarchy_scope.
 
-(** * 1. The integrand and the trigonometric facts *)
+(** * 1. The integrand *)
 
 (** [cos^(2p-1) θ sin^(2q-1) θ]. *)
 Definition wallis (p q t : R) : R := Rpower (cos t) (2 * p - 1) * Rpower (sin t) (2 * q - 1).
@@ -54,12 +54,6 @@ Qed.
 Section Wallis.
 
   Context `{ExcludedMiddle}.
-
-Lemma sin_cos_pos (t : R) (h0 : 0 < t) (h1 : t < pi / 2) : (0 < sin t) * (0 < cos t).
-Proof.
-  destruct pi_half_bounds as [a b].
-  exact (sin_pos_02 t h0 ltac:(linarith), cos_pos_pi_half t ltac:(linarith) h1).
-Qed.
 
 Lemma continuity_wallis (p q t : R) (h0 : 0 < t) (h1 : t < pi / 2)
   : continuity_pt (wallis p q) t.
@@ -77,57 +71,6 @@ Lemma wallis_integrable (p q c b : R) (hc : 0 < c) (cb : c ≤ b) (hb : b < pi /
 Proof.
   refine (continuity_implies_RiemannInt _ c b cb (fun y h1 h2 => _)).
   exact (continuity_wallis p q y ltac:(linarith) ltac:(linarith)).
-Qed.
-
-(** [cos²] decreases and [sin²] increases on [[0, π/2)]. *)
-Lemma cos_sq_anti (x y : R) (hx : 0 ≤ x) (xy : x ≤ y) (hy : y < pi / 2)
-  : cos y * cos y ≤ cos x * cos x.
-Proof.
-  destruct pi_half_bounds as [a b].
-  assert (cy : 0 < cos y) by exact (cos_pos_pi_half y ltac:(linarith) hy).
-  destruct (Rle_lt_dec y x) as [k | k].
-  - assert (e : x = y) by exact (Rle_antisym _ _ xy k). rewrite e. exact (Rle_refl _).
-  - exact (square_le _ _ (Rlt_le_incl _ _ cy)
-             (Rlt_le_incl _ _ (cos_decreasing_02 x y hx k ltac:(linarith)))).
-Qed.
-
-Lemma sin_sq_mono (x y : R) (hx : 0 ≤ x) (xy : x ≤ y) (hy : y < pi / 2)
-  : sin x * sin x ≤ sin y * sin y.
-Proof.
-  pose proof (cos_sq_anti x y hx xy hy) as k.
-  pose proof (sin2_cos2 x) as ex. pose proof (sin2_cos2 y) as ey.
-  linarith.
-Qed.
-
-Lemma pi_quarter_bounds : (0 < pi / 4) * (pi / 4 < pi / 2) * (pi / 2 - pi / 4 = pi / 4).
-Proof.
-  destruct pi_half_bounds as [a b].
-  pose proof (Rmult_lt_0_compat _ _ Rlt_0_2 Rlt_0_2) as p4.
-  assert (e : pi / 4 = pi / 2 / 2).
-  { field_paths. exact (Logic.conj (Rlt_Req_neq' _ Rlt_0_2) (Rlt_Req_neq' _ p4)). }
-  rewrite e. refine ((_, _), _); [linarith | linarith |].
-  field_paths. exact (Rlt_Req_neq' _ Rlt_0_2).
-Qed.
-
-Lemma sin_cos_quarter : sin (pi / 4) = cos (pi / 4).
-Proof.
-  destruct pi_quarter_bounds as [[a b] _].
-  pose proof tan_pi_quarter as t. unfold tan in t.
-  refine (_ @ ap (fun w => w * cos (pi / 4)) t @ Rmult_1_l _).
-  field_paths. exact (Rlt_Req_neq' _ (snd (sin_cos_pos _ a b))).
-Qed.
-
-Lemma sin_sq_quarter : sin (pi / 4) * sin (pi / 4) = / 2.
-Proof.
-  pose proof (sin2_cos2 (pi / 4)) as k. rewrite <- sin_cos_quarter in k.
-  transitivity ((sin (pi / 4) * sin (pi / 4) + sin (pi / 4) * sin (pi / 4)) / 2).
-  - field_paths. exact (Rlt_Req_neq' _ Rlt_0_2).
-  - rewrite k. field_paths. exact (Rlt_Req_neq' _ Rlt_0_2).
-Qed.
-
-Lemma cos_sq_quarter : cos (pi / 4) * cos (pi / 4) = / 2.
-Proof.
-  rewrite <- sin_cos_quarter. exact sin_sq_quarter.
 Qed.
 
 (** [x = sin² θ] carries half the Beta integrand at [q, p] to [wallis p q]. *)

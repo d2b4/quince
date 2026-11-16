@@ -17,6 +17,9 @@
     1. The tangent and its derivative
     2. Substitution by the tangent
     3. The zero of [cos] is [π / 2]; [cos π = -1], [sin π = 0]
+    4. The quarter turn: [0 < π / 4 < π / 2], [tan (π / 4) = 1],
+       [sin² (π / 4) = cos² (π / 4) = 1 / 2]; [sin] and [cos] positive
+       on [(0, π / 2)], where [cos²] decreases and [sin²] increases
 
     Layer: Analysis.
 
@@ -150,20 +153,73 @@ Section Tan.
     rewrite <- pi_half_double, (fst (sin_cos_plus _ _)), cos_pi_half, sin_pi_half. ring_paths.
   Qed.
 
+  (** * 4. The quarter turn *)
+
+  Lemma pi_quarter_bounds : (0 < pi / 4) * (pi / 4 < pi / 2) * (pi / 2 - pi / 4 = pi / 4).
+  Proof.
+    destruct pi_half_bounds as [a b].
+    pose proof (Rmult_lt_0_compat _ _ Rlt_0_2 Rlt_0_2) as p4.
+    assert (e : pi / 4 = pi / 2 / 2).
+    { field_paths. exact (Logic.conj (Rlt_Req_neq' _ Rlt_0_2) (Rlt_Req_neq' _ p4)). }
+    rewrite e. refine ((_, _), _); [linarith | linarith |].
+    field_paths. exact (Rlt_Req_neq' _ Rlt_0_2).
+  Qed.
+
+  Lemma sin_cos_pos (t : R) (h0 : 0 < t) (h1 : t < pi / 2) : (0 < sin t) * (0 < cos t).
+  Proof.
+    destruct pi_half_bounds as [a b].
+    exact (sin_pos_02 t h0 ltac:(linarith), cos_pos_pi_half t ltac:(linarith) h1).
+  Qed.
+
   Theorem tan_pi_quarter : tan (pi / 4) = 1.
   Proof.
-    destruct pi_half_bounds as [p q].
-    assert (e : pi / 4 = pi / 2 / 2).
-    { pose proof (Rmult_lt_0_compat _ _ Rlt_0_2 Rlt_0_2) as p4.
-      field_paths. exact (Logic.conj (Rlt_Req_neq' _ Rlt_0_2) (Rlt_Req_neq' _ p4)). }
-    assert (p' : 0 < pi / 4) by (rewrite e; linarith).
-    assert (q' : pi / 4 < pi / 2) by (rewrite e; linarith).
-    assert (a1 : - (pi / 2) < pi / 4) by linarith.
-    assert (a2 : pi / 4 ≤ 2) by linarith.
-    refine (tan_half_of_cos_double _ (cos_pos_pi_half _ a1 q') (sin_pos_02 _ p' a2) _).
+    destruct pi_quarter_bounds as [[p' q'] d].
+    destruct (sin_cos_pos _ p' q') as [s c].
+    refine (tan_half_of_cos_double _ c s _).
     assert (e2 : pi / 4 + pi / 4 = pi / 2)
-      by (rewrite e; field_paths; exact (Rlt_Req_neq' _ Rlt_0_2)).
+      by (refine (ap (fun w => w + pi / 4) d^ @ _); ring_paths).
     rewrite e2. exact cos_pi_half.
+  Qed.
+
+  Lemma sin_cos_quarter : sin (pi / 4) = cos (pi / 4).
+  Proof.
+    destruct pi_quarter_bounds as [[a b] _].
+    pose proof tan_pi_quarter as t. unfold tan in t.
+    refine (_ @ ap (fun w => w * cos (pi / 4)) t @ Rmult_1_l _).
+    field_paths. exact (Rlt_Req_neq' _ (snd (sin_cos_pos _ a b))).
+  Qed.
+
+  Lemma sin_sq_quarter : sin (pi / 4) * sin (pi / 4) = / 2.
+  Proof.
+    pose proof (sin2_cos2 (pi / 4)) as k. rewrite <- sin_cos_quarter in k.
+    transitivity ((sin (pi / 4) * sin (pi / 4) + sin (pi / 4) * sin (pi / 4)) / 2).
+    - field_paths. exact (Rlt_Req_neq' _ Rlt_0_2).
+    - rewrite k. field_paths. exact (Rlt_Req_neq' _ Rlt_0_2).
+  Qed.
+
+  Lemma cos_sq_quarter : cos (pi / 4) * cos (pi / 4) = / 2.
+  Proof.
+    rewrite <- sin_cos_quarter. exact sin_sq_quarter.
+  Qed.
+
+  (** [cos²] decreases and [sin²] increases on [[0, π/2)]. *)
+  Lemma cos_sq_anti (x y : R) (hx : 0 ≤ x) (xy : x ≤ y) (hy : y < pi / 2)
+    : cos y * cos y ≤ cos x * cos x.
+  Proof.
+    destruct pi_half_bounds as [a b].
+    assert (cy : 0 < cos y) by exact (cos_pos_pi_half y ltac:(linarith) hy).
+    destruct (Rle_lt_dec y x) as [k | k].
+    - assert (e : x = y) by exact (Rle_antisym _ _ xy k). rewrite e. exact (Rle_refl _).
+    - exact (square_le _ _ (Rlt_le_incl _ _ cy)
+               (Rlt_le_incl _ _ (cos_decreasing_02 x y hx k ltac:(linarith)))).
+  Qed.
+
+  Lemma sin_sq_mono (x y : R) (hx : 0 ≤ x) (xy : x ≤ y) (hy : y < pi / 2)
+    : sin x * sin x ≤ sin y * sin y.
+  Proof.
+    pose proof (cos_sq_anti x y hx xy hy) as k.
+    pose proof (sin2_cos2 x) as ex. pose proof (sin2_cos2 y) as ey.
+    linarith.
   Qed.
 
 End Tan.

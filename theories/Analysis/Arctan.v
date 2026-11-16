@@ -113,11 +113,8 @@ Section Arctan.
 
   Theorem arctan_1 : arctan 1 = pi / 4.
   Proof.
-    destruct pi_half_bounds as [p _].
-    pose proof (Rmult_lt_0_compat _ _ Rlt_0_2 Rlt_0_2) as p4.
-    assert (e : pi / 4 = pi / 2 / 2)
-      by (field_paths; exact (Logic.conj (Rlt_Req_neq' _ Rlt_0_2) (Rlt_Req_neq' _ p4))).
-    refine (ap arctan tan_pi_quarter^ @ arctan_tan _ _ _); rewrite e; linarith.
+    destruct pi_quarter_bounds as [[p q] _].
+    refine (ap arctan tan_pi_quarter^ @ arctan_tan _ _ _); linarith.
   Qed.
 
   Theorem arctan_opp (y : R) : arctan (- y) = - arctan y.

@@ -100,20 +100,6 @@ reading lists of sections 22–32, with proof ideas, are under
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-**S5-28.** General facts about the quarter turn sit in a Beta file, and π/4's bounds are proved
-three times. `Analysis/BetaWallis` (326 lines, over the guideline) opens with seven trigonometric
-lemmas nothing about Beta needs to own: `sin_cos_pos`, `cos_sq_anti`, `sin_sq_mono`,
-`pi_quarter_bounds` (`0 < π/4 < π/2` and `π/2 - π/4 = π/4`), `sin_cos_quarter`,
-`sin_sq_quarter` and `cos_sq_quarter`. `Tan.tan_pi_quarter` and `Arctan.arctan_1` each prove
-`π/4 = π/2/2` and π/4's bounds inline.
-
-What fixing it gains: one statement of each fact, found where trigonometry is; BetaWallis falls to
-about the guideline. What builds on it: nothing imports BetaWallis; `Tan` is imported by ten files,
-none of which the move breaks. Fix, in one batch: move the seven lemmas to `Analysis/Tan` (169
-lines, whose imports already give `cos_decreasing_02`, `sin2_cos2` and `square_le`), after
-`pi_half_bounds`; prove `tan_pi_quarter` and `arctan_1` from `pi_quarter_bounds`; BetaWallis
-imports them from Tan.
-
 **S5-29.** `Complex/CExpAdd` proves `R_sum_range_minus` and `R_sum_range_plus` by induction, and
 they are `Hierarchy/RangeSum`'s `sum_range_minus` and `sum_range_plus` at `R` (any ring and
 semiring). Each is used once, in `Re_C_cauchy_coef` and `Im_C_cauchy_coef`.
