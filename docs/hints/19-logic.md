@@ -994,15 +994,26 @@ composes `sub_postcomp_adj` along the graph `bp_pair u id` (monic by
 `ismonic_cancel` against `bp_pr2`) with the projection's adjoint, by
 `iff_compose`, `sub_pull_comp` and `sub_pull_path_le`.
 
-**Plan for (b2a2b).** No subobject fibration exists as a `Functor` yet:
-`Logic/SubobjectHyperdoctrine` and `CoherentCategory` use indexed
-preorders. Build the total category of pairs `(I, S : Subobject I)`
-with `u : I -> J` and `S ≤ u^*T` as morphisms (a mere proposition, by
-`ishprop_factorsthrough`), its projection, and the cleaving by
-`sub_pull`, after `Categories/CodomainFibration`; then (v) and (iv)
-from `RegularCoproducts`. Beck-Chevalley in (iv) ⇒ (iii) is the
-composite of `sub_postcomp_beck_chevalley` with the projection's
-condition, two pullback squares pasted.
+**(b2a2b) split.** (b2a2b1) landed as `Logic/SubobjectFibration`:
+the total category `sub_total` of pairs `(I, S)`, a morphism the base
+map `u` with `FactorsThrough (S·u) T`, so equality is on `.1`
+(`path_sub_total_hom`); `sub_proj`, cartesian morphisms by
+`iscartesian_sub_iff` (`u^*T ≤ S`), `sub_cleaving` by `sub_pull`.
+Plans for the rest:
+
+- (b2a2b2): state Beck-Chevalley for `SimpleCoproducts` along
+  `w × id : l × a -> c × a` (`bp_pair` of `bp_pr1·w` and `bp_pr2`),
+  and prove `SubCoproductsBC (subcoproducts_of_simple ...)`: the
+  square `P -> a`, `P -> l × a` by `⟨pb_pr1, pb_pr2⟩`, over the graph
+  of `u` and `w × id`, is a pullback of monics, so
+  `sub_postcomp_beck_chevalley` applies; then `∐_{π_l} ∘ ⟨pb_pr1,
+  pb_pr2⟩_!` and `∐_{pb_pr1}` are both left adjoint to `pb_pr1^*`, so
+  `sub_coprod_unique`'s argument compares them.
+- (b2a2b3): a functor `sub_total C -> arrow_category C` over `C`
+  (the monic as an arrow); with images, `u ↦ im u` its left adjoint;
+  fibred (cartesian maps kept) exactly when images are stable.
+- (b2a2b4): needs Hyperdoctrines (a2)'s simple coproducts for a
+  fibration first.
 
 ## Incompleteness and ordinal analysis
 
