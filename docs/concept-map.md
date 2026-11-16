@@ -99,3 +99,19 @@ reading lists of sections 22–32, with proof ideas, are under
 ## Known defects, in the order the process takes them
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
+
+**S3-13.** A row asks for a relation the library already has. Section 3's absent row "The
+ordinal of ordinals (b)", added by the candidates' sort of 2026-11-13 (4687c8bc), asks for
+"`A ≤ B` on `Ord` as a simulation `A → B`, antisymmetric" (HoTT Book, first edition, the
+remark after Lemma 10.3.16, p. 360). `OrderTheory/OrdinalLimit` already declares
+`le_Ordinal : Le Ordinal`, the type of simulations `A → B`, with `le_Ordinal_refl` and
+`ishprop_le_Ordinal`; only antisymmetry is missing. Neither the row's node nor its Sources
+cell names `OrdinalLimit`, so a batch porting the row from its text could declare a second
+`≤` on `Ordinal` beside it.
+
+What fixing it gains: the row asks only for what is absent, and its port lands on
+`le_Ordinal`. What builds on it: nothing yet; the row is absent and marked, so it comes in
+the second pass of item 4. Fix, in one batch, editing no `.v` file: reword the row's node to
+the antisymmetry of `OrdinalLimit`'s `le_Ordinal` (with `Simulation.path_simulation` and
+`OrdinalOfOrdinals`' univalence as the likely route), and name `OrdinalLimit` in its Sources
+cell.
