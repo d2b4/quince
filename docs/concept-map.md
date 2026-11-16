@@ -99,3 +99,17 @@ reading lists of sections 22–32, with proof ideas, are under
 ## Known defects, in the order the process takes them
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
+
+**S4-25.** A row is absent that the library proves. Section 4's row "Lists (c)", added by the
+candidates' sort of 2026-11-13 (93f866e8), asks that "two lists without repetition with the
+same members are permutations of each other", after Rocq Stdlib's `NoDup_Permutation`.
+`Combinatorics/PermutationFin` (af1ec703, a section 16 batch) proves exactly this as
+`perm_nodup_inlist`, citing the same Stdlib lemma, over `ListNoDup` and `Permutation`; the row
+still says absent and names no file, and no section 4 row names `PermutationFin` (its
+`fin_list` lemmas and `perm_fin_list_equiv` included).
+
+What fixing it gains: the map says what the library has, so no batch ports the row a second
+time beside `perm_nodup_inlist`. What builds on it: `Tensor/IteratedPartialsPerm` (section 16)
+uses the file; nothing waits on the row. Fix, in one batch, editing no `.v` file: mark the row
+present, name `Combinatorics/PermutationFin` (`perm_nodup_inlist`, and `perm_fin_list_equiv`
+for the list of a finite family) in its Sources cell.

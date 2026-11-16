@@ -76,8 +76,12 @@ is written and when to add one.
   parameters are known, or a miscounted underscore puts `f` in an instance
   argument, where unification runs out of memory instead of failing. Build
   it with `snapply Build_GenericPredicate` (`Build_IsModuleHom`) and one
-  `exact` or bullet per field, as `Functionals.evaluation_map` does
-  (2026-11-14).
+  `exact` or bullet per field, as `Functionals.evaluation_map` does. But
+  when the arguments given to the constructor mention `cat_id`, as in
+  `snapply (Build_RelMonad C D J ob e b)`, `snapply` leaves the instance
+  goals (`CatId E`, `IsEquiv ...`) first and the bullets meant for the
+  laws fail ("c is already used"); there use `refine (Build_RelMonad ... _
+  _ _)`, which resolves the instances (2026-11-15).
 - A `refine`, `exact` or `pose proof` not finishing (45 s, 90 s, the
   server restarting), "Stack overflow", or running out of memory (status
   137), where unification meets a large term: a hypothesis `hω : ~ E δ ω`
@@ -91,12 +95,6 @@ is written and when to add one.
   application in one definition and refer to the constant; `pose proof` the
   lemma and `generalize` its term; give one endpoint; `unfold` the
   composites first; close the `ap` step separately (2026-11-06).
-- `sg_assoc y (npow x n) (npow y n)` with its `op` left implicit, in a
-  section over `Mult A` and `IsMonoid mult one`, as the second step of a
-  path chain: "Stack overflow" in a build, a timeout in the `rocq` server,
-  though the same lemma in the first step of the chain went through. Name
-  the operation, `sg_assoc (op := mult) ...`, and bind the `ap` function's
-  variable at its type, `fun w : A => w * npow y n` (2026-11-14).
 - A `refine` or `exact` hole for `?P` solved with the wrong value or
   family (`pdef_pret _` by the last value in scope, `ap _ p` picking a
   tuple, `transport_pp` picking `trunctype_type`, a side function `s := fun
@@ -104,10 +102,15 @@ is written and when to add one.
   constraint" at `(_; (h1, (h2, h3)))` when the components give the value
   only up to unfolding. Give the value or family, as the pair's first
   component (2026-10-29).
-- `ap (fun c => c.1 m g h) e`, or a `pagree_join`, failing when a type is
-  only convertible: the lambda's domain is inferred, and unification does
-  not unfold. Use a lemma, as `pfam_ap_value`, or apply to points, `intros
-  m f h h'; exact (...)` (2026-10-29).
+- `ap (fun z => cat_comp z m) p` or `ap (fun c => c.1 m g h) e`: "Unable
+  to satisfy the following constraints: ?CatId0 : CatId C", a failure
+  where a type is only convertible, or, as the second step of a path
+  chain such as `sg_assoc y (npow x n) (npow y n)` over `Mult A`, "Stack
+  overflow" or a server timeout. The lambda's domain is inferred, and
+  unification neither finds the category's instances nor unfolds. Bind
+  the variable at its type, `fun z : hom _ a => cat_comp z m`, name the
+  operation (`sg_assoc (op := mult) ...`), or use a lemma such as
+  `pfam_ap_value` (2026-11-16).
 - A lemma `d / Q_two < d`, or a `transport` of `Q_mid_lt_r`, failing on two
   instances of `Q_two`: `pose proof (Q_mid_lt_r 0 d p)` then `unfold
   Q_mid`, and leave a `Qpos` a variable (2026-10-21).
@@ -134,14 +137,8 @@ is written and when to add one.
   (IsModuleHom phi)\"" over a general module `M`: Quince's modules are not
   sets, so `strip_truncations` cannot reach a path in `M`, and
   `ModuleHom.ishprop_ismodulehom` needs `IsLeftModule R M` for the domain.
-  Add `` `{IsHSet M} `` to that lemma only, or `` `{!IsLeftModule R M} ``
-  (`LinearMap` held the instance until 2026-11-15). With `phi : functionals M`, `modulehom_plus
-  phi.1` finds no instance: pass `(IsModuleHom := phi.2)` (2026-11-14).
-- `snapply (Build_RelMonad C D J ob e b)` with an `e` that mentions
-  `cat_id` leaves the instance goals (`CatId E`, `IsEquiv ...`) first, so
-  the bullets meant for the laws meet them and `intros c` fails with
-  "c is already used". Use `refine (Build_RelMonad ... _ _ _)`, which
-  resolves the instances (2026-11-15).
+  Add `` `{IsHSet M} `` to that lemma only, or `` `{!IsLeftModule R M} ``.
+  With `phi : functionals M`, `modulehom_plus phi.1` finds no instance: pass `(IsModuleHom := phi.2)` (2026-11-14).
 - `pi_ty P Δ X Y` outside `TypeTheory/CwFPi`: "The term "Δ" has type
   "cat_ob C" while it is expected to have type "trunctype_type (Ty ?Γ)"";
   and `pi_lam_equiv P ...`: "The term "P" has type "PiStr M" while it is
@@ -150,18 +147,13 @@ is written and when to add one.
   `pi_lam P b`), while the other fields and lemmas take the cwf first
   and the context explicitly (`pi_lam_equiv M P Γ A B`,
   `pi_ty_subst M P Γ Δ s A B`, `pi_unlam M P c`) (2026-11-15).
-- `change (iso_mor i).1 with (cat_comp a.1 (cat_comp b.1 c.1))`, for `i`
-  an `iso_comp` of isomorphisms in `ty_precategory` (one built by
-  `pi_iso`), ran past the 30 s limit of the rocq MCP server: `change`
-  checks the conversion by unfolding the components. `unfold` the
-  definition, then `cbn [iso_mor iso_comp pr1]`, then
-  `refine (ap (fun w => cat_comp w _) (idpath : _ = cat_comp a.1 (cat_comp b.1 c.1)) @ _)`
-  checks in milliseconds (`CwFGluePiTy.glue_pi_plus`, 2026-11-15).
-- A `refine (assoc _ _ _ @ ap (fun w => cat_comp w _) (_ : _ = X) @ ...)`
-  whose annotation `X` names `pm_theta (cm_pseudo_data F) γ A` and
-  `pi_tm_map` terms ran past the 30 s limit of the rocq MCP server: the
-  unifier unfolds `cm_pseudo_data` to match the goal. `set` the large
-  subterms first (`set (L := (pi_tm_map N Q' _ _ _).1)`), then
-  `assert (key : ... = ...)` the intermediate equation and `rewrite key`;
-  each step checks in milliseconds
-  (`CwFMorPseudoPiStable.cm_pseudo_preserves_pi_stable`, 2026-11-16).
+- `change (iso_mor i).1 with (cat_comp a.1 (cat_comp b.1 c.1))`, or a
+  `refine (assoc _ _ _ @ ap (fun w => cat_comp w _) (_ : _ = X) @ ...)`
+  whose `X` names large composites (`pm_theta (cm_pseudo_data F) γ A`,
+  `pi_tm_map` terms), running past the 30 s limit of the rocq MCP server:
+  the conversion check unfolds the components. `unfold` the definition and
+  `cbn [iso_mor iso_comp pr1]`, then `refine (ap (fun w => cat_comp w _)
+  (idpath : _ = cat_comp a.1 (cat_comp b.1 c.1)) @ _)`; or `set` the large
+  subterms (`set (L := (pi_tm_map N Q' _ _ _).1)`), `assert` the
+  intermediate equation and `rewrite` with it. Each step then checks in
+  milliseconds (2026-11-16).
