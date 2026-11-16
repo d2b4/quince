@@ -1001,14 +1001,10 @@ map `u` with `FactorsThrough (S·u) T`, so equality is on `.1`
 `iscartesian_sub_iff` (`u^*T ≤ S`), `sub_cleaving` by `sub_pull`.
 Plans for the rest:
 
-- (b2a2b2): state Beck-Chevalley for `SimpleCoproducts` along
-  `w × id : l × a -> c × a` (`bp_pair` of `bp_pr1·w` and `bp_pr2`),
-  and prove `SubCoproductsBC (subcoproducts_of_simple ...)`: the
-  square `P -> a`, `P -> l × a` by `⟨pb_pr1, pb_pr2⟩`, over the graph
-  of `u` and `w × id`, is a pullback of monics, so
-  `sub_postcomp_beck_chevalley` applies; then `∐_{π_l} ∘ ⟨pb_pr1,
-  pb_pr2⟩_!` and `∐_{pb_pr1}` are both left adjoint to `pb_pr1^*`, so
-  `sub_coprod_unique`'s argument compares them.
+- (b2a2b2) landed as `Logic/RegularSimple`: the square of the graph
+  of `u`, `w × id` and `⟨q₁, q₂⟩` is a pullback (`graph_ispullback`),
+  so `sub_postcomp_bc_ge` applies; `simple_postcomp_le` compares
+  `∐_π ∘ ⟨q₁, q₂⟩_!` with `∐_{q₁}`.
 - (b2a2b3): a functor `sub_total C -> arrow_category C` over `C`
   (the monic as an arrow); with images, `u ↦ im u` its left adjoint;
   fibred (cartesian maps kept) exactly when images are stable.
