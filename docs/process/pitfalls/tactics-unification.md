@@ -168,3 +168,14 @@ is written and when to add one.
   give hypotheses typed by `x.2.1` that later `(b; S)` pairs cannot be
   checked against `sub_total C`; write the term without `pose`, with
   the object spelled out (`Logic/SubobjectReflection`, 2026-11-16).
+- Over a product of objects computed by a `Fixpoint` (`ctx_ob Γ`,
+  `famprod A`), `exact (assoc _ _ _ @ ap (fun w => cat_comp w _)
+  (term_unique tz _ _))`, `refine (assoc _ _ _ @ ap (...) _ @ assoc' _ _ _)`
+  and `ctx_proj_irr M _ _ _ _` (an index `fst ?x` against `X`) ran until
+  the compile was killed for memory, with no error; `apply` of a lemma
+  whose arrow is `pbpr1` against `ctx_ob ?Δ` fails to unify. Give the
+  arrows and indices explicitly (`assoc ρ _ _`, `term_unique tz
+  (cat_comp ρ (term_mor tz _)) (term_mor tz _)`, `ctx_proj_irr M Γ (X, i)
+  _ _`), split a chain into `refine (assoc _ _ _ @ _ @ (assoc _ _ _)^)`
+  then `apply (ap ...)`, and `refine` the lemma with its contexts named
+  (`Logic/SortedSubstitution`, `SortedSoundness`, 2026-11-16).

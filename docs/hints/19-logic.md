@@ -1027,6 +1027,22 @@ and may repeat a variable (rules 1.3 and 2.3's first half cons without
 a check), so the interpretation of a context should read a variable at
 its first occurrence; 2.3's second half has `y ∉ F`.
 
+**Landed** (2026-11-16): (c3b), as `Logic/SortedSemantics`,
+`SortedSubstitution` and `SortedSoundness`. A context is read as nested `pbprod_ob`s, the head
+last; `ctx_proj` reads a variable at its first occurrence, and every
+interpretation takes the proof that the free variables lie in the
+context, so lemmas quantify over those proofs (`ctx_proj_irr`,
+`sinterp_term_irr`, `sinterp_irr`). One renaming lemma,
+`sinterp_rename`, for any arrow `ρ` between contexts that reads each
+free variable as the target does (`Agree`), gives Lemma 3.3, weakening
+along `sctx_incl` and proof irrelevance; Lemma 3.4 is `sinterp_subst` for
+any `ρ` reading `y` as `b`, and rule 1.4 uses `ctx_subst_mor`. Rule
+2.3's first half, with `y` possibly in `F`, goes through
+`sinterp_ex_unit`, the arrow doubling the head. Unification here is
+slow: give `term_unique`, `assoc`, `pbpair_comp`, `famtup_comp` and the
+contexts of the induction hypotheses explicitly, or a step can run out
+of memory.
+
 ## Incompleteness and ordinal analysis
 
 **Statements.** Kirst and Peters, "Gödel's theorem without tears:
