@@ -962,6 +962,18 @@ along `pty_term`, from `pread_interp` with no new induction on terms;
 pp. 66–73, text, p. 70 rendered; Lambek and Scott not read (closed);
 the statements typechecked at `05b6a89`.
 
+## Subobjects and regular logic
+
+This file had no section for these rows until 2026-11-16, though
+several link it; the rows' own Sources cells carry their plans.
+
+**Landed** (2026-11-16): (a2), as `Logic/SubobjectIso`: `SubIso S T`,
+an isomorphism of domains with `i ; T = S` (the type `sub_equiv_iso`
+of `Logic/Subobject` returns); `sub_le_of_iso`, `sub_ge_of_iso`;
+`ishprop_subiso` (by `path_iso` and `T`'s monic);
+`sub_equiv_iso_equiv : (S ≤ T) * (T ≤ S) <~> SubIso S T` by
+`equiv_iff_hprop`, and Theorem `sub_equiv_iff_iso`. No Funext.
+
 ## Incompleteness and ordinal analysis
 
 **Statements.** Kirst and Peters, "Gödel's theorem without tears:
