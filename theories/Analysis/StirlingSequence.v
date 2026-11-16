@@ -2,8 +2,8 @@
     [a n = ln m! - (m + 1 / 2) ln m + m], the logarithm of
     [m! / (mᵐ e⁻ᵐ √m)]. Its step is
     [a n - a (n + 1) = (m + 1 / 2) ln (1 + 1 / m) - 1], which
-    [Analysis/LnBounds] puts between [0] and
-    [1 / (12 m²) + 1 / (6 m³) ≤ (1 / m - 1 / (m + 1)) / 2]. So [a]
+    [Analysis/LnRatioBounds] puts between [0] and
+    [1 / (12 m) - 1 / (12 (m + 1)) ≤ (1 / m - 1 / (m + 1)) / 2]. So [a]
     decreases, [a n - 1 / (2 m)] increases from [a 0 - 1 / 2 = 1 / 2],
     and [a] converges to a limit [l ≥ 1 / 2]; the ratio
     [m! / (mᵐ e⁻ᵐ √m)] decreases to [exp l], a positive limit. That
@@ -27,7 +27,7 @@ From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders Field.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Pow Completeness.
 From Quince.Analysis Require Import Exp Ln Sqrt TaylorPoly Sequences LimitAlgebra LimitOrder
-  MonotoneConvergence Continuity ExpDerivative LnBounds.
+  MonotoneConvergence Continuity ExpDerivative LnRatioBounds.
 From Quince.Numbers Require Import Linarith.
 From Stdlib Require Import Setoid Morphisms Ring Field.
 Local Open Scope hierarchy_scope.
@@ -83,52 +83,39 @@ Section Bounds.
 
   Context `{ExcludedMiddle}.
 
+  (** The step is [LnRatioBounds.stirling_step] at [m], which lies
+      between [0] and [1 / (12 m) - 1 / (12 (m + 1))]. *)
+  Lemma stirling_log_step_bounds (n : nat)
+    : (0 < stirling_log n - stirling_log (S n))
+      * (stirling_log n - stirling_log (S n) < / (12 * INR (S n)) - / (12 * (INR (S n) + 1))).
+  Proof.
+    rewrite (stirling_log_step n). exact (stirling_step_bounds (INR (S n)) (INR_S_pos n)).
+  Qed.
+
   Lemma stirling_log_decreasing (n : nat) : stirling_log (S n) ≤ stirling_log n.
   Proof.
-    pose proof (stirling_log_step n) as e.
-    pose proof (INR_S_pos n) as hm.
-    set (m := INR (S n)) in *.
-    pose proof (Rinv_pos _ hm) as hi.
-    assert (hh : 0 ≤ m + / 2) by linarith.
-    pose proof (Rmult_le_compat_l _ _ _ hh (ln_one_plus_lower (/ m) (Rlt_le_incl _ _ hi))) as hl.
-    assert (e2 : (m + / 2) * (2 * / m / (2 + / m)) = 1).
-    { field_paths. assert (h2m : 0 < 2 * m + 1) by linarith.
-      split; [exact (Rlt_Req_neq' _ hm)
-             | split; [exact (Rlt_Req_neq' _ h2m) | exact (Rlt_Req_neq' _ Rlt_0_2)]]. }
-    rewrite e2 in hl.
-    assert (h0 : 0 ≤ stirling_log n - stirling_log (S n)) by (rewrite e; linarith).
-    linarith.
+    pose proof (fst (stirling_log_step_bounds n)). linarith.
   Qed.
 
   Lemma stirling_log_step_upper (n : nat)
     : stirling_log n - stirling_log (S n) ≤ / 2 * (/ INR (S n) - / INR (S (S n))).
   Proof.
-    rewrite (stirling_log_step n).
+    pose proof (snd (stirling_log_step_bounds n)) as h.
     change (INR (S (S n))) with (1 + INR (S n)).
     pose proof (INR_S_pos n) as hm.
-    assert (hm1 : 1 ≤ INR (S n))
-      by (change (INR (S n)) with (1 + INR n); pose proof (INR_nonneg n); linarith).
     set (m := INR (S n)) in *.
-    pose proof (Rinv_pos _ hm) as hi.
-    assert (hh : 0 ≤ m + / 2) by linarith.
-    pose proof (Rmult_le_compat_l _ _ _ hh (ln_one_plus_upper (/ m) (Rlt_le_incl _ _ hi))) as hl.
-    assert (hm2 : 0 < m + 1) by linarith.
-    assert (h3 : (0 : R) < 3) by linarith.
-    assert (h12 : (0 : R) < 3 * 4) by linarith.
-    assert (hq : 0 < 3 * 4 * (m * m * m) * (m + 1))
-      by exact (Rmult_lt_0_compat _ _ (Rmult_lt_0_compat _ _ h12
-                  (Rmult_lt_0_compat _ _ (Rmult_lt_0_compat _ _ hm hm) hm)) hm2).
-    (* The gap is [(5 m + 2) (m - 1) / (12 m³ (m + 1))], at least [0] for [m ≥ 1]. *)
-    assert (hp : 0 ≤ (4 * m + m + 2) * (m - 1) * / (3 * 4 * (m * m * m) * (m + 1))).
-    { assert (ha : 0 ≤ 4 * m + m + 2) by linarith. assert (hb : 0 ≤ m - 1) by linarith.
-      exact (Rmult_le_pos _ _ (Rmult_le_pos _ _ ha hb) (Rlt_le_incl _ _ (Rinv_pos _ hq))). }
-    assert (e : / 2 * (/ m - / (1 + m))
-                - ((m + / 2) * (/ m - / m * / m / 2 + / m * / m * / m / 3) - 1)
-                = (4 * m + m + 2) * (m - 1) * / (3 * 4 * (m * m * m) * (m + 1))).
+    assert (hm1 : 0 < m + 1) by linarith.
+    assert (h12 : (0 : R) < 12) by linarith.
+    (* The gap is [5 / (12 m (m + 1))]. *)
+    assert (e : / 2 * (/ m - / (1 + m)) - (/ (12 * m) - / (12 * (m + 1)))
+                = 5 * / (12 * m * (m + 1))).
     { field_paths. assert (h223 : (0 : R) < 2 * (2 * 3)) by linarith.
-      split; [exact (Rlt_Req_neq' _ hm2) | split; [exact (Rlt_Req_neq' _ hm) | split;
-        [exact (Rlt_Req_neq' _ h223)
-        | split; [exact (Rlt_Req_neq' _ h3) | exact (Rlt_Req_neq' _ Rlt_0_2)]]]]. }
+      split; [exact (Rlt_Req_neq' _ hm1) | split; [exact (Rlt_Req_neq' _ hm) | split;
+        [exact (Rlt_Req_neq' _ h223) | exact (Rlt_Req_neq' _ Rlt_0_2)]]]. }
+    assert (hp : 0 ≤ 5 * / (12 * m * (m + 1))).
+    { assert (h5 : (0 : R) ≤ 5) by linarith.
+      exact (Rmult_le_pos _ _ h5 (Rlt_le_incl _ _ (Rinv_pos _
+               (Rmult_lt_0_compat _ _ (Rmult_lt_0_compat _ _ h12 hm) hm1)))). }
     rewrite <- e in hp. linarith.
   Qed.
 

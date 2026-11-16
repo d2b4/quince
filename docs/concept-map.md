@@ -100,21 +100,6 @@ reading lists of sections 22–32, with proof ideas, are under
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-**S5-30.** `Analysis/StirlingSequence` bounds the step of `stirling_log` by hand, while
-`Analysis/LnRatioBounds.stirling_step_bounds` bounds the same step more sharply.
-`stirling_log_step` makes `stirling_log n - stirling_log (S n)` convertibly
-`stirling_step (INR (S n))`; `stirling_log_decreasing` proves it nonnegative from
-`ln_one_plus_lower`, and `stirling_log_step_upper` proves it at most `1/2 (1/(n+1) - 1/(n+2))`
-from `ln_one_plus_upper`, together about 45 lines, where `stirling_step_bounds` gives `0 <` and `< 1/(12 s) -
-1/(12 (s + 1))` for every real `s > 0`.
-
-What fixing it gains: one proof of the step's bounds. What builds on it: `Stirling`,
-`StirlingError` and `Complexity/LogFactorial` import StirlingSequence; the two lemmas are used
-only inside it (by `stirling_log_lower`, `stirling_log_cv` and `stirling_ratio_decreasing`). LnRatioBounds imports
-nothing that reaches StirlingSequence. Fix, in one batch: StirlingSequence imports LnRatioBounds
-and proves the two lemmas from `stirling_step_bounds` at `INR (S n)` (the upper with `1/12 ≤
-1/2`), keeping their statements.
-
 **S5-31.** The recurrence `f (x + n) = rising x n · f x` is proved by the same induction twice:
 `Analysis/RisingProduct.recurrence_rising`, for an `f` with the recurrence at every regular point,
 and `Analysis/GammaChordBounds.gamma_ext_rising`, for `Γ` at `x > 0`, where `gamma_ext_succ`

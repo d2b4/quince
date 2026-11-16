@@ -142,7 +142,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Analysis/LogConvexImproper.v` | original over `Analysis/LogConvexIntegral`, `ImproperLeft` and `ImproperRight`, under `ExcludedMiddle` [127] |
 | `theories/Analysis/BohrMollerup.v` | original over `Analysis/GammaConvex`, `GammaRecurrence` and `LogConvexUnique`, under `ExcludedMiddle` [59] |
 | `theories/Analysis/LnBounds.v` | original over `Analysis/LnDerivative` and `MeanValue`, the bounds under `ExcludedMiddle` [60] |
-| `theories/Analysis/StirlingSequence.v` | original over `Analysis/LnBounds`, `MonotoneConvergence` and `TaylorPoly`, under `ExcludedMiddle` [60] |
+| `theories/Analysis/StirlingSequence.v` | original over `Analysis/LnRatioBounds`, `MonotoneConvergence` and `TaylorPoly`, under `ExcludedMiddle` [60] |
 | `theories/Analysis/GammaHalfInt.v` | original over `Analysis/GammaConvex`, `GammaRecurrence` and `GammaHalf`, under `ExcludedMiddle` [61] |
 | `theories/Analysis/Stirling.v` | original over `Analysis/StirlingSequence` and `GammaHalfInt`, under `ExcludedMiddle` [61] |
 | `theories/Analysis/LnRatioBounds.v` | original over `Analysis/LnDerivative`, `Reciprocal` and `MeanValue`, the bounds under `ExcludedMiddle` [132] |
