@@ -1005,9 +1005,14 @@ Plans for the rest:
   of `u`, `w × id` and `⟨q₁, q₂⟩` is a pullback (`graph_ispullback`),
   so `sub_postcomp_bc_ge` applies; `simple_postcomp_le` compares
   `∐_π ∘ ⟨q₁, q₂⟩_!` with `∐_{q₁}`.
-- (b2a2b3): a functor `sub_total C -> arrow_category C` over `C`
-  (the monic as an arrow); with images, `u ↦ im u` its left adjoint;
-  fibred (cartesian maps kept) exactly when images are stable.
+- (b2a2b3) landed as `Logic/SubobjectReflection`: `sub_incl`, fibred
+  by `ispullback_sub_cartesian`; a fibred left adjoint as vertical
+  universal arrows (`SubReflection`, uniqueness free by
+  `contr_vertical_factor`), with `refl_functor` and `refl_adjunction`
+  derived; `Categories/Adjunction` served unchanged, and no general
+  fibred adjunction was defined. A cartesian arrow morphism is not a
+  chosen pullback, so stability is used with `im (pb_pr1) ≤ im f`
+  from the comparison map.
 - (b2a2b4): needs Hyperdoctrines (a2)'s simple coproducts for a
   fibration first.
 
