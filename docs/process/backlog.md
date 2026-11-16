@@ -127,6 +127,8 @@ maintain status columns. Pitfalls met while proving are in
   run only the shards whose modules changed.
   On 2026-11-15, after one new leaf file each in `TypeTheory/`,
   `verify.py` passed in 522, 537 and 560 s: within 10 s of that bound.
+  On 2026-11-16, after one new leaf file each in `TypeTheory/`,
+  `verify.py` passed in 531 and 547 s.
 - 2026-10-23: section 32's row "Excluded middle" is blocked. Coq-HoTT's
   `ExcludedMiddle` declares `Monomorphic Axiom ExcludedMiddle : Type0`
   and `Axiom LEM`; re-proving the module in a Quince file declares an
