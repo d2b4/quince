@@ -104,6 +104,16 @@ Section Ranked.
     rewrite e in h1. clearbody K. linarith.
   Qed.
 
+  (** So [1/K] is a lower bound of the optimal arm's weight at every step. *)
+  Lemma bandit_iter_pi_inv (s : nat) : / K ≤ bandit_pi l (bandit_iter l r η θ1 s) astar.
+  Proof.
+    pose proof bandit_arms_ge_one as hK.
+    assert (hKp : 0 < K) by linarith.
+    pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ (Rinv_pos _ hKp)) (bandit_iter_pi_lower s))
+      as q.
+    refine (Rle_rewrite_l _ (Rle_rewrite_r _ q)); field_paths; exact (Rlt_Req_neq' _ hKp).
+  Qed.
+
   (** * 2. The rate *)
 
   (** The first bound of Mei et al.'s theorem 3, for any step [0 ≤ η ≤ 2]:
@@ -118,13 +128,8 @@ Section Ranked.
     assert (hm1 : / K ≤ 1).
     { pose proof (Rmult_le_compat_l _ _ _ hm0 hK) as q. rewrite eK in q.
       assert (e : / K * 1 = / K) by ring_paths. rewrite e in q. exact q. }
-    assert (hlow : forall s, / K ≤ bandit_pi l (bandit_iter l r η θ1 s) astar).
-    { intros s. pose proof (Rmult_le_compat_l _ _ _ hm0 (bandit_iter_pi_lower s)) as q.
-      refine (Rle_rewrite_l _ (Rle_rewrite_r _ q)).
-      - ring_paths.
-      - transitivity ((/ K * K) * bandit_pi l (bandit_iter l r η θ1 s) astar); [ring_paths |].
-        rewrite eK. ring_paths. }
-    pose proof (bandit_pseudo_rate l ne r hr0 hr1 η hη0 hη2 astar ia hopt θ1 (/ K) hm0 hm1 T (fun s _ => hlow s)) as h.
+    pose proof (bandit_pseudo_rate l ne r hr0 hr1 η hη0 hη2 astar ia hopt θ1 (/ K) hm0 hm1 T
+                  (fun s _ => bandit_iter_pi_inv s)) as h.
     pose proof (Rmult_le_compat_l _ _ _ (Rle_0_sqr K) h) as q.
     refine (Rle_rewrite_l _ (Rle_rewrite_r _ q)).
     - field_paths. exact (Rlt_Req_neq' _ hKp).

@@ -19,7 +19,7 @@
     FormalML project).
     [ln_succ_lower] and [harmonic_ln_upper], the bound from above
     [Σ_{k<n} 1/(k + 2) ≤ ln (n + 1)], are original, for the summed
-    gaps of MDP/BanditRegret.
+    gaps of MDP/BanditRegret, now of MDP/BanditRegretWeight.
     Changes: the harmonic sums bounded below by [ln (n + 1)], from
     [ln x ≤ x - 1], rather than by Cauchy condensation over powers of
     2; divergence as [cv_infty] rather than a limit in [Rbar]; one

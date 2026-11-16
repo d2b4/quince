@@ -99,27 +99,3 @@ reading lists of sections 22–32, with proof ideas, are under
 ## Known defects, in the order the process takes them
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
-
-**S15-17.** Special cases proved a second time in section 15's policy-gradient files.
-`MDP/BanditRegret` proves the bandit's summed-gap bounds for scores ranking an optimal arm
-first (`bandit_gap_step_ranked`, `bandit_gap_sq_sum`, `bandit_regret_sq`,
-`bandit_regret_sqrt`, `bandit_regret_log`, `bandit_regret_mei`), and `MDP/BanditRegretWeight`,
-landed 2026-11-14 for row (b2b′), proves the same bounds for any lower bound `c > 0` on the
-optimal arm's weight along the iterates (`bandit_gap_step_weight`, `bandit_gap_sq_sum_weight`,
-`bandit_regret_sq_weight`, `bandit_regret_sqrt_weight`, `bandit_regret_log_weight`,
-`bandit_regret_lemma4`); its header says BanditRegret is the case `c = 1/K`, which
-`BanditRanked.bandit_iter_pi_lower` (`1 ≤ K π_s(a⋆)`) supplies at every step. Each of
-BanditRegret's six is that instance (multiplied through by `K²`, or with `/ (1/K) = K`), and
-BanditRegret's log bound reaches through `BanditRanked`'s rate the bound
-`bandit_gap_succ_weight` gives at `c = 1/K`. Likewise `SoftmaxStep.softmax_step_improves`
-is `softmax_step_improves_le` at `η = step_size`, proved beside it.
-
-What fixing it gains: one proof of each bound, BanditRegret's proofs (lines 57–170) becoming instances, and row (b2a′) visibly
-the case `c = 1/K` of (b2b′). What builds on it: no file imports `BanditRegret`;
-`SoftmaxRate` uses `softmax_step_improves`. Fix, in one batch: prove BanditRegret's six
-statements from the `_weight` ones at `c = / K` (importing `BanditRegretWeight`, which does
-not import it), keeping their statements and the example; prove `softmax_step_improves`
-from `softmax_step_improves_le` with `Rle_refl`; update row (b2a′) and BanditRegret's ledger
-row in `docs/sources/ledger/Original-Optimization.md` to say so. Search the library for
-other statements of the same shape beside a general form (the S14-10 class) as the
-fix batch's scan.

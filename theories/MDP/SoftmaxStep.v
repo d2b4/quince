@@ -106,19 +106,7 @@ Section Step.
     - apply Rinv_pos. pose proof Rlt_0_2. linarith.
   Qed.
 
-  (** At [η = (1 - γ)³ / 4] one step gains at least [η G / 2]. *)
-  Corollary softmax_step_improves (θ : forall s, A s -> R)
-    : J θ + step_size / 2 * G θ ≤ J (softmax_update step_size θ).
-  Proof.
-    pose proof (Rlt_minus_pos _ _ hγ1) as hg.
-    refine (Rle_trans _ _ _ _ (softmax_update_ascent _ (Rlt_le_incl _ _ step_size_pos) θ)).
-    refine (Rle_rewrite_r _ (Rle_refl _)). unfold step_size. field_paths.
-    pose proof Rlt_0_2 as h2.
-    split; [exact (Rlt_Req_neq' _ hg) | split; [| exact (Rlt_Req_neq' _ h2)]].
-    exact (Rlt_Req_neq' _ (Rmult_lt_0_compat _ _ h2 h2)).
-  Qed.
-
-  (** So does every step [0 ≤ η ≤ (1 - γ)³ / 4]. *)
+  (** Every step [0 ≤ η ≤ (1 - γ)³ / 4] gains at least [η G / 2]. *)
   Corollary softmax_step_improves_le (η : R) (hη0 : 0 ≤ η) (hη1 : η ≤ step_size)
     (θ : forall s, A s -> R)
     : J θ + η / 2 * G θ ≤ J (softmax_update η θ).
@@ -138,6 +126,13 @@ Section Step.
       by ring_paths.
     assert (e2 : η / 2 * G θ = η * G θ / 2) by ring_paths. rewrite e, e2.
     set (P := η * G θ * _) in *. set (Q := η * G θ) in *. clearbody P Q. linarith.
+  Qed.
+
+  (** In particular the step [η = (1 - γ)³ / 4]. *)
+  Corollary softmax_step_improves (θ : forall s, A s -> R)
+    : J θ + step_size / 2 * G θ ≤ J (softmax_update step_size θ).
+  Proof.
+    exact (softmax_step_improves_le step_size (Rlt_le_incl _ _ step_size_pos) (Rle_refl _) θ).
   Qed.
 
 End Step.

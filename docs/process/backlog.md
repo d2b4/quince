@@ -435,6 +435,10 @@ maintain status columns. Pitfalls met while proving are in
   Again 2026-11-15: a run adding only one new leaf file
   (`TypeTheory/CwFGlueUnit.v`) timed out at 570 s; the second run
   passed in 13 s. Runs that day took 458-544 s with no low-tree edit.
+  Again 2026-11-15 (fix of S15-17): edits to four leaf-level `MDP/` and
+  `Analysis/` files; the first run timed out at 570 s and the second
+  still took 556 s, so the second run is not always a quick finish; a
+  review run with no `.v` edit took 13 s.
 - 2026-11-12: needless imports outside `MDP/` are untested. Batch 120 (S15-16)
   removed 1111 of the 1129 Quince imports that the 159 `MDP/` files compile
   without. Every file had some, and `Hierarchy/Operations` (142 files),
