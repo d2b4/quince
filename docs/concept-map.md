@@ -100,4 +100,51 @@ reading lists of sections 22–32, with proof ideas, are under
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-(none)
+**S5-28.** General facts about the quarter turn sit in a Beta file, and π/4's bounds are proved
+three times. `Analysis/BetaWallis` (326 lines, over the guideline) opens with seven trigonometric
+lemmas nothing about Beta needs to own: `sin_cos_pos`, `cos_sq_anti`, `sin_sq_mono`,
+`pi_quarter_bounds` (`0 < π/4 < π/2` and `π/2 - π/4 = π/4`), `sin_cos_quarter`,
+`sin_sq_quarter` and `cos_sq_quarter`. `Tan.tan_pi_quarter` and `Arctan.arctan_1` each prove
+`π/4 = π/2/2` and π/4's bounds inline.
+
+What fixing it gains: one statement of each fact, found where trigonometry is; BetaWallis falls to
+about the guideline. What builds on it: nothing imports BetaWallis; `Tan` is imported by ten files,
+none of which the move breaks. Fix, in one batch: move the seven lemmas to `Analysis/Tan` (169
+lines, whose imports already give `cos_decreasing_02`, `sin2_cos2` and `square_le`), after
+`pi_half_bounds`; prove `tan_pi_quarter` and `arctan_1` from `pi_quarter_bounds`; BetaWallis
+imports them from Tan.
+
+**S5-29.** `Complex/CExpAdd` proves `R_sum_range_minus` and `R_sum_range_plus` by induction, and
+they are `Hierarchy/RangeSum`'s `sum_range_minus` and `sum_range_plus` at `R` (any ring and
+semiring). Each is used once, in `Re_C_cauchy_coef` and `Im_C_cauchy_coef`.
+
+What fixing it gains: no real copy of a ring law beside the general one. What builds on it:
+nothing imports CExpAdd. Fix, in one batch: delete the two lemmas and use
+`sum_range_minus` and `sum_range_plus` in their place.
+
+**S5-30.** `Analysis/StirlingSequence` bounds the step of `stirling_log` by hand, while
+`Analysis/LnRatioBounds.stirling_step_bounds` bounds the same step more sharply.
+`stirling_log_step` makes `stirling_log n - stirling_log (S n)` convertibly
+`stirling_step (INR (S n))`; `stirling_log_decreasing` proves it nonnegative from
+`ln_one_plus_lower`, and `stirling_log_step_upper` proves it at most `1/2 (1/(n+1) - 1/(n+2))`
+from `ln_one_plus_upper`, together about 45 lines, where `stirling_step_bounds` gives `0 <` and `< 1/(12 s) -
+1/(12 (s + 1))` for every real `s > 0`.
+
+What fixing it gains: one proof of the step's bounds. What builds on it: `Stirling`,
+`StirlingError` and `Complexity/LogFactorial` import StirlingSequence; the two lemmas are used
+only inside it (by `stirling_log_lower`, `stirling_log_cv` and `stirling_ratio_decreasing`). LnRatioBounds imports
+nothing that reaches StirlingSequence. Fix, in one batch: StirlingSequence imports LnRatioBounds
+and proves the two lemmas from `stirling_step_bounds` at `INR (S n)` (the upper with `1/12 ≤
+1/2`), keeping their statements.
+
+**S5-31.** The recurrence `f (x + n) = rising x n · f x` is proved by the same induction twice:
+`Analysis/RisingProduct.recurrence_rising`, for an `f` with the recurrence at every regular point,
+and `Analysis/GammaChordBounds.gamma_ext_rising`, for `Γ` at `x > 0`, where `gamma_ext_succ`
+holds only for `x > 0`, so the first cannot give the second.
+
+What fixing it gains: one proof, with each use an instance. What builds on it:
+`gamma_ext_rising` is used by `StirlingError` and `GaussFormula`; `recurrence_rising` by
+`GammaNegative`. Fix, in one batch: state the induction once in RisingProduct for a predicate `P`
+closed under `x ↦ x + 1` on which `f` has the recurrence; `recurrence_rising` is its instance at
+`gamma_regular` (with the closure step from its proof), `gamma_ext_rising` its instance at
+`0 < x`, keeping both statements.
