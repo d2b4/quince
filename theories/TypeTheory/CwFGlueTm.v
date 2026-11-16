@@ -29,7 +29,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Categories Require Import Category Functor NaturalTransformation Iso Comma Elements.
+From Quince.Categories Require Import Category Functor NaturalTransformation Iso.
 From Quince.TypeTheory Require Import CwF CwFTypeCat CwFTySubst CwFPseudoMor CwFGlueTy
   NaturalModelCwF CwFWeaken CwFPseudoSigmaTm CwFMorPseudo.
 
