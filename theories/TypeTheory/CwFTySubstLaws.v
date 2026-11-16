@@ -14,10 +14,11 @@
 
     Original. They are the laws the types of the glued cwf of a pseudo
     cwf-morphism need to form a presheaf; that cwf gives the 2-cell of
-    Castellan, Clairambault and Dybjer, "Categories with families:
-    unityped, simply typed, dependently typed", arXiv 1504.03995v3,
-    section 3.4.1 (pages 11-12), whose construction substitutes the
-    isomorphisms [ψ] along composites.
+    Castellan, Clairambault and Dybjer, "Undecidability of equality in the
+    free locally cartesian closed category (extended version)", Logical
+    Methods in Computer Science 13(4), 2017, arXiv 1504.03995v3, section
+    3.4.1 (pages 11-12), whose construction substitutes the isomorphisms
+    [ψ] along composites.
 
     Contents:
     1. Paths of types

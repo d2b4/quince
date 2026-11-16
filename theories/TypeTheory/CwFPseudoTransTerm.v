@@ -15,13 +15,14 @@
     [CwFPseudoTransPi]; [term_pseudo_mor] is the pseudo morphism of a
     strict Π-preserving morphism, as [pt_psi_pi_agree] needs.
 
-    Original, following Castellan, Clairambault and Dybjer, "Categories
-    with families: unityped, simply typed, dependently typed", arXiv
-    1504.03995v3, section 3.4.2 (page 14): "We prove the following by
-    induction: if [Γ = Γ' ⊢], then [φ_Γ = φ'_Γ]; if [Γ ⊢ A = A'], then
-    [ψ_A = ψ'_A]", with the cases for the type formers of section 4.4.2
-    (page 27). It gives the uniqueness half of the 2-cell part of
-    bi-initiality, arXiv 1904.00827v2, Theorem 10 (page 43).
+    Original, following Castellan, Clairambault and Dybjer,
+    "Undecidability of equality in the free locally cartesian closed
+    category (extended version)", Logical Methods in Computer Science
+    13(4), 2017, arXiv 1504.03995v3, section 3.4.2 (page 14): "We prove
+    the following by induction: if [Γ = Γ' ⊢], then [φ_Γ = φ'_Γ]; if
+    [Γ ⊢ A = A'], then [ψ_A = ψ'_A]", with the cases for the type formers of
+    section 4.4.2 (page 27). It gives the uniqueness half of the 2-cell
+    part of bi-initiality, arXiv 1904.00827v2, Theorem 10 (page 43).
 
     Contents:
     1. Agreement of [φ] at members

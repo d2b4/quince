@@ -17,14 +17,15 @@
     the second morphism), so the glued types form a presheaf of sets
     on [1 ↓ F] ([cwf_glue_ty]).
 
-    Original. It is the presheaf of types of the glued cwf [Gl(Q)],
-    the route this library takes to the 2-cell of Castellan,
-    Clairambault and Dybjer, "Categories with families: unityped, simply
-    typed, dependently typed", arXiv 1504.03995v3, section 3.4.1 (pages
-    11-12), in place of that paper's induction on the rules: the term
-    model's strict morphism into [Gl(Q)] projects to a 2-cell. The
-    types carry isomorphisms [ψ], not morphisms, because that 2-cell's
-    components on types are isomorphisms.
+    Original. It is the presheaf of types of the glued cwf [Gl(Q)], the
+    route this library takes to the 2-cell of Castellan, Clairambault and
+    Dybjer, "Undecidability of equality in the free locally cartesian
+    closed category (extended version)", Logical Methods in Computer
+    Science 13(4), 2017, arXiv 1504.03995v3, section 3.4.1 (pages 11-12),
+    in place of that paper's induction on the rules: the term model's
+    strict morphism into [Gl(Q)] projects to a 2-cell. The types carry
+    isomorphisms [ψ], not morphisms, because that 2-cell's components on
+    types are isomorphisms.
 
     Contents:
     1. Glued contexts and glued types

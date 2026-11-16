@@ -13,11 +13,12 @@
     [N] componentwise.
 
     Original. A step of the gluing route to the 2-cell of Castellan,
-    Clairambault and Dybjer, "Categories with families: unityped, simply
-    typed, dependently typed", arXiv 1504.03995v3, section 3.4.1 (pages
-    11-12), in place of that paper's induction on the rules; the strict
-    morphisms are those of Definition 4 of arXiv 1904.00827v2, in the form
-    of [TypeTheory/CwFMorphism].
+    Clairambault and Dybjer, "Undecidability of equality in the free
+    locally cartesian closed category (extended version)", Logical Methods
+    in Computer Science 13(4), 2017, arXiv 1504.03995v3, section 3.4.1
+    (pages 11-12), in place of that paper's induction on the rules; the
+    strict morphisms are those of Definition 4 of arXiv 1904.00827v2, in
+    the form of [TypeTheory/CwFMorphism].
 
     Contents:
     1. The glued cwf

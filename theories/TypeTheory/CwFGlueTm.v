@@ -15,8 +15,9 @@
 
     Original. It is the presheaf of terms of the glued cwf [Gl(Q)], the
     route this library takes to the 2-cell of Castellan, Clairambault and
-    Dybjer, "Categories with families: unityped, simply typed,
-    dependently typed", arXiv 1504.03995v3, section 3.4.1 (pages 11-12),
+    Dybjer, "Undecidability of equality in the free locally cartesian
+    closed category (extended version)", Logical Methods in Computer
+    Science 13(4), 2017, arXiv 1504.03995v3, section 3.4.1 (pages 11-12),
     in place of that paper's induction on the rules.
 
     Contents:
