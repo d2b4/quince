@@ -1056,6 +1056,14 @@ the fully faithful comparison functor (`Categories/FullyFaithfulLimits`)
 after `rt_cls_surj` puts each object in its image. Further limits on
 classes (pullbacks, equalisers) would go the same way.
 
+**Landed** (2026-11-16): (d4c), as `Logic/RegularKernelCoeq`: any
+kernel pair of `e ; m`, `m` monic, is one of `e`, and two pullbacks of a
+cospan map to each other over the projections, so `iscoequalizer_compare`
+moves (d3e2)'s `iscoequalizer_rt_cover` to every kernel pair; `fac_comm`
+of `rt_factorisation` gives `e ; m = {φ}`. Over (d2c2)'s class objects
+the image is a function of the class, so the coequalisers could be
+chosen there, not only merely.
+
 ## Incompleteness and ordinal analysis
 
 **Statements.** Kirst and Peters, "Gödel's theorem without tears:
