@@ -632,3 +632,11 @@ maintain status columns. Pitfalls met while proving are in
   (`www.cse.chalmers.se/~nad/publications/`) did not answer. Read the two
   sections (the paper is also a chapter of Danielsson's PhD thesis) and
   record the verdicts in `docs/sources/citation-sweep/18-complexity.md`.
+- 2026-11-16: `Probability/DensityMeasure` (and the section 6 map row
+  "Expectation as a Lebesgue integral (b)") cite Folland, *Real
+  Analysis*, "sections 2.4 (Theorem 2.28) and 10.1"; the audit at
+  `65fdbe00` could not read the book (no copy in the library). Course
+  notes cite Theorem 2.28 as the Riemann-Lebesgue comparison, which may
+  sit in section 2.3, not 2.4. Read the book (2nd ed., Wiley 1999), check
+  the section numbers, and record the verdict in the audit log and in
+  `docs/sources/citation-sweep/06-probability.md`.

@@ -157,3 +157,14 @@ is written and when to add one.
   subterms (`set (L := (pi_tm_map N Q' _ _ _).1)`), `assert` the
   intermediate equation and `rewrite` with it. Each step then checks in
   milliseconds (2026-11-16).
+- A sort (or other index) given as `tt` to a constructor whose
+  signature argument is implicit fails with "The term "tt" has type
+  "Unit" while it is expected to have type "ss_sort ?Sg"", even under a
+  type ascription naming the signature: the index is elaborated before
+  the expected type fixes `?Sg`. Name the index once with its type
+  (`Definition pm_sort : ss_sort pointed_magma_rsig := tt`) and use the
+  name (`Logic/SortedRegularSyntax`, 2026-11-16).
+- Lemmas over a `pose`d arrow-category object (`pose (x := (a; (b; f)))`)
+  give hypotheses typed by `x.2.1` that later `(b; S)` pairs cannot be
+  checked against `sub_total C`; write the term without `pose`, with
+  the object spelled out (`Logic/SubobjectReflection`, 2026-11-16).

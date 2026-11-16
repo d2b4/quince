@@ -11,7 +11,7 @@ batch to adopt or change, typechecked over Quince's hierarchy. Since
 `HeytingSemantics`, `Lindenbaum`, `Fragments` for `qfree` and
 `neg_fragment`, and `ContextIncl` for `ctx_incl` and its laws), and its
 hint is deleted; where a hint below proposes `FolSig`, `form`,
-`fsubst`, `nd`, `g3i`, `prop_sig`, `heval`, `qfree`, `neg_fragment` or
+`sfsubst`, `nd`, `g3i`, `prop_sig`, `heval`, `qfree`, `neg_fragment` or
 `ctx_incl`, those files' declarations are the ones to use.
 
 The hints share one design choice, made in `Logic/Syntax`: formulas use
@@ -210,7 +210,7 @@ Theorem g3c_nd {n : nat} {Γ : list (form Sg n)} {φ : form Sg n} : g3c Γ (cons
   `(fsize φ, height d + height e)`.
 - In the quantifier principal case the cut formula `finst φ t` has the
   size of `φ`, which is smaller than `fall φ` only through
-  `fsize_fsubst`. The proof goes through `fsubst`, and `fsubst` is not
+  `fsize_fsubst`. The proof goes through `sfsubst`, and `sfsubst` is not
   definitionally size-preserving.
 - Contexts are lists with `InList`, which is Type-valued. A
   derivation can depend on which occurrence it uses. Weakening only
@@ -1016,6 +1016,17 @@ Plans for the rest:
 - (b2a2b4): needs Hyperdoctrines (a2)'s simple coproducts for a
   fibration first.
 
+**Landed** (2026-11-16): (c1b), as `Logic/SortedRegularSyntax` and
+`SortedRegularCalculus`. Variables are `(sort, name)` pairs, decided by
+`dec_svar` from the sorts' `DecidablePaths`; terms are indexed by their
+sort, so (T1)-(T3) need no typing judgement. Substitution is Butz's,
+without renaming, and `Substitutable` is rule 1.4's side condition; the
+free variables of `φ[b/y]` are bounded by `ffree_sfsubst` alone, so
+`sderiv_fv` needs no substitutability. For (c3b): contexts are lists
+and may repeat a variable (rules 1.3 and 2.3's first half cons without
+a check), so the interpretation of a context should read a variable at
+its first occurrence; 2.3's second half has `y ∉ F`.
+
 ## Incompleteness and ordinal analysis
 
 **Statements.** Kirst and Peters, "Gödel's theorem without tears:
@@ -1245,7 +1256,7 @@ Theorem pa_consistent : tprv peano fbot -> Empty.
 
 **Already in Quince.**
 
-- The first node's syntax, `nd clas`, `fsubst`; the cut node is not
+- The first node's syntax, `nd clas`, `sfsubst`; the cut node is not
   needed until Gentzen's proof, and there `PA_ω` has its own cut
   elimination.
 - `OrderTheory/WellFounded`: `Accessible`, `IsWellFounded`, `wf_ind`,
@@ -2357,7 +2368,7 @@ a derivation at height `ω + k` need a version at any `cnf`.
 `peano_consistent_pw`), as planned above: no cut, the iterate at
 height `ind_ht (nrank A) m`, the instance at `ind_top` (`ω + 4`). The
 translated instance under `σ` is brought to `pw_induction`'s form by
-`rewrite <- ntr_fsubst` and a `change` to the computed `fsubst`, then
+`rewrite <- ntr_fsubst` and a `change` to the computed `sfsubst`, then
 `nsubst_ext` pointwise (`subst_lift_inst`, `subst_tzero`). In
 `pw_ax` and `pw_lit`, give `InList` proofs after unification
 (`refine (pw_ax X _ _); [exact ...|exact ...]`), not as arguments.
