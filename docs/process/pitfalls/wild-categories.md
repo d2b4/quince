@@ -23,14 +23,14 @@ is written and when to add one.
   `wild_op (wild_op A)` and `A` untyped; write `gpd_comp (A := F a) p q` for
   `p $@ q` in a 0-groupoid; pass `isnat`'s instance. `wild_op (wild_op A)` has
   `A`'s `Is1Cat` up to conversion but not its `HasEquivs`: rebuild natural
-  equivalences with `Build_NatEquiv'` (2026-10-22).
-- An instance stated over `B : wild_op A`, as `Is0Functor (F B)` for a
-  bifunctor `F : wild_op A -> A' -> C`, is not found for `B : A`: "no type
+  equivalences with `Build_NatEquiv'`. The same mismatch the other way: an
+  instance stated over `B : wild_op A`, as `Is0Functor (F B)` for a
+  bifunctor `F : wild_op A -> A' -> C`, is not found for `B : A` ("no type
   class instance found" for `Is0Functor (F B)`, though `Check` of the
-  instance at `B` has that type. State it over `B : A`, and give it to
+  instance at `B` has that type). State it over `B : A`, and give it to
   `Build_Is0Bifunctor''` and `Build_Is1Bifunctor''` by name,
   `@Build_Is0Bifunctor'' _ _ _ _ _ _ _ F (fun B => inst B) (fun a => inst' a)`
-  (`Algebra/AbSESBifunctor`, 2026-11-14).
+  (2026-11-14).
 - `pose (p := (t : T))` hanging, on a 2-cell of `wild_op A` cast inline: `pose
   (p := t)`, then a second `pose` casting `p`. Likewise an equivalence named
   at `A`'s `CatEquiv` (2026-10-22).
