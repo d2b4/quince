@@ -10,17 +10,24 @@ is written and when to add one.
   truncations. Strip one with `revert h. apply Trunc_rec. intros [x hx].`
   (or `refine (Trunc_rec _ h). clear h.`), and revert quotient elements
   first (2026-11-05).
-- `strip_truncations`, "Failed to progress". The goal is not a truncation: a
-  dependent product, as `little_o f g`, needs `intros eps he` first. The
-  goal has no `IsHProp` instance: give the class one where it is defined,
-  as `ishprop_ismultilinear` does, or prove
-  the proposition first with `pose proof`. The hypothesis is a `pose`d
-  definition (use `pose proof ... as b`, or `clearbody b`), or another
-  hypothesis's type mentions it (`change` that type to drop the dependency)
-  (2026-11-05). With a goal `N (op g.1 (op n.1 (inv g.1)))`, `N` a subgroup and
-  `g` in a subgroup's carrier, it failed although `Trunc_rec` finds the
-  instance: `revert q; apply Trunc_rec; intros [h [m [[ph pm] q]]]` works
-  (`Algebra/NormaliserSecondIso`, 2026-11-14).
+- `strip_truncations` saying "Failed to progress", or `Trunc_rec` not
+  reaching the goal. Find which of these holds:
+  - the goal is not a truncation: a dependent product, as `little_o f g`,
+    needs `intros eps he` first;
+  - the goal has no `IsHProp` instance: give the class one where it is
+    defined, as `ishprop_ismultilinear` does, or prove the proposition
+    first with `pose proof`. `IsContinuous g` has none by itself: in a
+    metric space `rewrite (open_metric_at d U); exact _` proves
+    `IsHProp (is_open U)`, then `unfold IsContinuous; exact _`, and
+    `ContinuousMap.ishprop_iscontinuous` needs `IsTopology` instances;
+  - the hypothesis is a `pose`d definition (use `pose proof ... as b`, or
+    `clearbody b`), or another hypothesis's type mentions it (`change`
+    that type to drop the dependency);
+  - with a goal `N (op g.1 (op n.1 (inv g.1)))`, `N` a subgroup and `g`
+    in a subgroup's carrier, it failed although `Trunc_rec` finds the
+    instance: `revert q; apply Trunc_rec; intros [h [m [[ph pm] q]]]`
+    works (`Algebra/NormaliserSecondIso`).
+  (2026-11-14)
 - `destruct p` for a path whose end is not a variable. A closed end, as
   `p : k = 0` from `path_zero_leq_zero_r` or `path_ishprop p idpath`, is
   generalized, so every `0` (every `idpath` of the type) in the goal

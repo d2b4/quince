@@ -121,11 +121,6 @@ is written and when to add one.
 - `filter_meet _ _` or `filter_imply` with a hypothesis of type
   `filter_image f F P`, a long `Unable to unify`: the image filter is taken
   as the class's `F`. Write `@filter_meet _ F _ P Q a b` (2026-10-24).
-- `strip_truncations` saying "Failed to progress", or `Trunc_rec` not reaching
-  `IsContinuous g`: it has no `IsHProp` by itself. In a metric space,
-  `rewrite (open_metric_at d U); exact _` proves `IsHProp (is_open U)`, then
-  `unfold IsContinuous; exact _`; `ContinuousMap.ishprop_iscontinuous` needs
-  `IsTopology` instances (2026-11-01).
 - `chart_open_image (IsChart := atlas_chart j) _ cl`, "Cannot infer the
   implicit parameter IsSmoothAtlas of atlas_chart": the `_` is solved only
   by unfolding `closed`, after search has run. Give `(complement K)`
