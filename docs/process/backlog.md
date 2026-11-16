@@ -432,6 +432,9 @@ maintain status columns. Pitfalls met while proving are in
   low in the tree will soon time out once and need the documented
   second run. Measure where the time goes, or raise the bound inside
   the Bash tool's ten minutes.
+  Again 2026-11-15: a run adding only one new leaf file
+  (`TypeTheory/CwFGlueUnit.v`) timed out at 570 s; the second run
+  passed in 13 s. Runs that day took 458-544 s with no low-tree edit.
 - 2026-11-12: needless imports outside `MDP/` are untested. Batch 120 (S15-16)
   removed 1111 of the 1129 Quince imports that the 159 `MDP/` files compile
   without. Every file had some, and `Hierarchy/Operations` (142 files),
