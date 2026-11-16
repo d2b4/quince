@@ -142,3 +142,11 @@ is written and when to add one.
   the bullets meant for the laws meet them and `intros c` fails with
   "c is already used". Use `refine (Build_RelMonad ... _ _ _)`, which
   resolves the instances (2026-11-15).
+- `pi_ty P Δ X Y` outside `TypeTheory/CwFPi`: "The term "Δ" has type
+  "cat_ob C" while it is expected to have type "trunctype_type (Ty ?Γ)"";
+  and `pi_lam_equiv P ...`: "The term "P" has type "PiStr M" while it is
+  expected to have type "CwF ?C0"". The file's `Arguments` make the
+  context implicit in `pi_ty`, `pi_lam` and `pi_app` (`pi_ty P A B`,
+  `pi_lam P b`), while the other fields and lemmas take the cwf first
+  and the context explicitly (`pi_lam_equiv M P Γ A B`,
+  `pi_ty_subst M P Γ Δ s A B`, `pi_unlam M P c`) (2026-11-15).
