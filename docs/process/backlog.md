@@ -131,9 +131,9 @@ maintain status columns. Pitfalls met while proving are in
   `ExcludedMiddle` declares `Monomorphic Axiom ExcludedMiddle : Type0`
   and `Axiom LEM`; re-proving the module in a Quince file declares an
   `Axiom` outside `AXIOM_FILES` (scripts/check_standards.py) and moves
-  two names of audit/allowed-axioms.txt, and 847 files import the
+  two names of audit/allowed-axioms.txt, and 874 files import the
   kernel's module (347 on 2026-10-23; recounted by the section 32
-  review of 2026-11-12). Either the owner allows that file (and the
+  reviews of 2026-11-12 and 2026-11-15). Either the owner allows that file (and the
   audit names), or the row becomes a class with a `LEM` field and no
   axiom, which changes the interface; until then the selection rule
   passes over it.

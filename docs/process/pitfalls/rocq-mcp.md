@@ -4,23 +4,26 @@ Part of the [pitfalls](../pitfalls.md), whose index says how an entry
 is written and when to add one.
 
 - `rocq_start` succeeding but a name unbound, "The reference ... was not
-  found", or `Locate` finding nothing. Four causes: the preamble swallows
-  errors, so an import of a module not in that directory, or not built,
-  drops that line's names silently, and "Compiled library ... makes
-  inconsistent assumptions" shows only when `rocq_check` runs the last
-  `Require` line; a preamble state is cached by the preamble's text, so
-  it misses a lemma rebuilt since; a running server does not see a new
-  directory; and a file-and-position start, even with `force_restart`,
-  may miss an import just added. `dune build` every module imported,
-  start again with `force_restart`, and where the state still lags, test
-  the step by editing and building with dune (2026-11-13).
-- "The reference ... was not found" for a `Definition` given in
-  `rocq_start`'s preamble: the returned state does not keep it. Put only
-  imports, scopes, `Section` and `Context` in the preamble, and run
-  definitions with `rocq_check` (2026-11-01).
-- `rocq_start` by theorem name on a lemma using `Context` variables, "The
-  reference th0 was not found", or no goals by position: start from a
-  preamble with the variables as explicit arguments (2026-11-02).
+  found" (for a lemma, a `Definition` or a section variable such as
+  `th0`), or `Locate` finding nothing. The causes, and what to do:
+  - The preamble swallows errors: an import of a module not in that
+    directory, or not built, drops that line's names silently, and
+    "Compiled library ... makes inconsistent assumptions" shows only when
+    `rocq_check` runs the last `Require` line. `dune build` every module
+    imported.
+  - A state is stale: a preamble state is cached by the preamble's text,
+    so it misses a lemma rebuilt since; a running server does not see a
+    new directory; and a file-and-position start, even with
+    `force_restart`, may miss an import just added. Start again with
+    `force_restart`, and where the state still lags, test the step by
+    editing and building with dune.
+  - A `Definition` in the preamble: the returned state does not keep it.
+    Put only imports, scopes, `Section` and `Context` there, and run
+    definitions with `rocq_check`.
+  - A start by theorem name, or by position, on a lemma using `Context`
+    variables: they are unbound, or there are no goals. Start from a
+    preamble with the variables as explicit arguments.
+  (2026-11-13)
 - `rocq_start` on a file timing out, `memory_exhausted` or "Stack
   overflow": it checks the whole file, so a slow or broken proof anywhere
   in it, or an `Example ... := idpath` on numbers near `16⁸` in unary
