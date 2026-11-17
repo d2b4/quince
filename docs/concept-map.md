@@ -100,19 +100,6 @@ reading lists of sections 22–32, with proof ideas, are under
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-**S23-7.** Section 23's rows "Calculus of variations (a3a)" and "(a3b)" say that
-excluded middle enters `Differential/C1Interval` and `C1Complete` "through `fun_inf`".
-Since `adc3a969` (fixes S12-21, 2026-11-15), `Topology/IntervalSup`'s `sup_abs` is
-built by `Reals/Completeness`, not from `Topology/DistSet`'s `fun_inf`, and its
-header says excluded middle enters through `Analysis/ExtremeValue`'s bound
-`continuous_on_Rabs_bound`, which comes from the compactness of `[a, b]`; neither
-file mentions `fun_inf`. What fixing it gains: the rows name the dependency the
-files have, so a session looking for the route to drop `ExcludedMiddle` from the
-calculus of variations is sent to `ExtremeValue`, not to `DistSet`. Nothing builds
-on the wording. Fix, in one batch: in both rows, replace "through `fun_inf`" with
-"through `Analysis/ExtremeValue`'s bound on `[a, b]`", keeping (a3b)'s "and section
-5's uniform limits" after checking it against `C1Complete`'s imports.
-
 **S23-8.** 301 imports in 51 of the 54 files that section 23's present rows name
 (the 43 under `theories/Differential/` and `Algebra/ProductModule`,
 `Analysis/CauchyComplete`, `DiagonalSubsequence`, `Gronwall`, `Functional/Neumann`,
