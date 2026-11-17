@@ -338,6 +338,24 @@ ring identity on series once `set` named `b∘g` and `tail a∘g`; a
 `fps_path _ _` on `fps_comp 0 g = 0` needs both sides written, since
 `c 0 n` is `0` only by conversion.
 
+**(f4) landed** on 2026-11-17 as `AnalyticCombinatorics/FpsDeriv`
+(`fps_deriv` with `of_nat` from `Hierarchy/OrderedRing`,
+`fps_deriv_ext`, `fps_deriv_head`, and the `_coef` laws for sums,
+scaling, `0`, constants, `z`, the shift, `fps_deriv_head_tail_coef` and
+finite sums) and `FpsDerivLaws` (the series forms under `Funext`,
+`fps_deriv_const_mult`, `fps_deriv_mult`, `fps_deriv_npow` with the
+factor `fps_const (of_nat (S k))`, `fps_deriv_inv`,
+`fps_deriv_comp_trunc` for every `g`, `fps_deriv_comp`). Leibniz went by
+induction on the index with two step lemmas,
+`(f g)' = f₀ g' + tail f · g + z · (tail f · g)'` and the same for
+`f' g + f g'`; after `fps_var_mult` the `z · X` summand at `n + 1` is
+`X` at `n` by conversion. For `of_nat (S n)` under `cring_paths`,
+`change` the goal to `1 + of_nat n`: `cbn` does not unfold `plus_fps`.
+`ringhom_plus`, `ringhom_mult` and `ringhom_one` on
+`isringhom_fps_const` move scalars into `fps_const`. For (f5), lemma
+20's `f' = 0 ⇒ f = f₀` needs `of_nat (S n)` invertible, which is where
+`IsCharZero` enters.
+
 **Faults in the source.** None found in A.5.
 
 **Checked against.** F&S, pp. 19, 730–731 (rendered pages). The Quince
