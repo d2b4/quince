@@ -78,6 +78,19 @@ lemma 17 uses it. Lemmas 4, 6 and `pfrac_num_inj` are stated over a
 commutative ring; 12 divides by `P(λ)`, so it and 13 are over a
 decidable field.
 
+**(b3) landed** on 2026-11-17 as `Algebra/PartialFractionsRingHom`
+(lemma 15) and `PartialFractionsEval` (the rest). Names
+as proposed for lemmas 7, 17 and 18, with `pfrac_deg l` for `Σ mⱼ` and
+`pfrac_exists_division` for lemma 18 applied to `pfrac_exists`. Lemma 15
+is `pfrac_ringhom` over the sums `pfrac_uden`, `pfrac_uterms`,
+`pfrac_uconsts` and `pfrac_uvalue`, with the inverses as a hypothesis
+`pfrac_units φ u l`; lemma 16 is `pfrac_eval`, whose right-hand side is
+`pfrac_value z l css` with terms `c / npow (z − λ) k`. Neither needs
+distinct roots, and lemmas 16–18 hold for any decomposition, not only the
+one `pfrac_exists` computes. Lemma 19 (P5) is not proved: the map row
+does not ask for it, and stating "the `j`-th root" over lists needs a
+splitting of the shape that nothing else uses.
+
 Ready: its one prerequisite, section 10's
 "Elementary number theory II (a)", is present (`Algebra/PolyRoots`).
 
