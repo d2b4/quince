@@ -119,32 +119,6 @@ Proof.
     refine (_ @ ap (fun w => - w) He @ _); ring_paths.
 Qed.
 
-(** Non-negative terms summing to [0] all vanish. *)
-Lemma sum_nonneg_zero_le (f : nat -> R) (n : nat)
-  : (forall i, (i <= n)%nat -> 0 ≤ f i) -> sum_f_R0 f n = 0
-    -> forall i, (i <= n)%nat -> f i = 0.
-Proof.
-  induction n as [ | n IH]; intros Hf Hs i Hi.
-  - rewrite (path_zero_leq_zero_r i Hi).
-    apply Rle_antisym; [ | exact (Hf 0%nat (leq_refl _))].
-    rewrite sum_f_R0_zero in Hs.
-    exact (Rle_of_eq _ _ ((Rplus_0_l _)^ @ Hs)).
-  - rewrite tech5 in Hs.
-    assert (Hn : forall j, (j <= n)%nat -> 0 ≤ f j).
-    { intros j Hj. exact (Hf j (leq_succ_r Hj)). }
-    pose proof (sum_f_R0_nonneg_bounded f n Hn) as Ha.
-    pose proof (Hf _ (leq_refl _)) as Hb.
-    assert (Hb0 : f (S n) = 0).
-    { apply Rle_antisym; [ | exact Hb].
-      refine (Rle_rewrite_l _ (Rle_rewrite_r Hs (Rplus_le_compat_r _ _ (f (S n)) Ha))).
-      ring_paths. }
-    assert (Ha0 : sum_f_R0 f n = 0).
-    { refine (_ @ Hs). rewrite Hb0. ring_paths. }
-    destruct (leq_succ_dichotomy Hi) as [e | Hi'].
-    + rewrite e. exact Hb0.
-    + exact (IH Hn Ha0 i Hi').
-Qed.
-
 (** * 3. Entropy *)
 
 (** P57 on {0, ..., n}, for masses in [[0, 1]]. *)

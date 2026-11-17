@@ -161,20 +161,6 @@ says so.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-S6-38, found by the review of section 6 (2026-11-16): a sum of
-non-negative terms that is zero has every term zero, stated twice for
-`sum_f_R0`. `StatsBook/EntZero`'s `sum_nonneg_zero_le` (non-negative for
-`i ≤ n` only) is `Analysis/ConvexSet`'s `sum_nonneg_zero` (non-negative
-for every `i`) with a weaker hypothesis; `Combinatorics/FiniteSumRing`'s
-`fsum_nonneg_zero` is the same fact for a sum over a finite type. One
-statement, the weaker-hypothesis one, in the module that defines
-`sum_f_R0`'s order lemmas gains one lemma for `Search` to find. Built on:
-`EntZero`'s `kl_zero_iff`; `ConvexSet`'s convex-combination lemma at
-its line 109. Fix, one batch: state `sum_nonneg_zero_le` once in
-`Reals/Sum` (or the `Reals/` file that holds `sum_f_R0`'s order
-lemmas), derive `ConvexSet`'s `sum_nonneg_zero` from it or replace it,
-and use it in `EntZero`.
-
 S6-40, found by the review of section 6 (2026-11-16): five of the ten
 files added to section 6 since its last review import modules they
 compile without (each removed alone from a scratch copy compiled against

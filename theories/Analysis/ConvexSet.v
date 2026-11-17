@@ -88,25 +88,12 @@ Qed.
 
 (** * 2. Weights *)
 
-Lemma sum_nonneg_zero (w : nat -> R) (hw : forall i, 0 ≤ w i) (n : nat)
-  (z : sum_f_R0 w n = 0) (i : nat) (p : (i <= n)%nat)
-  : w i = 0.
-Proof.
-  revert i p z. induction n as [| n IH]; intros i p z.
-  - destruct (path_zero_leq_zero_r _ p)^. exact ((Rplus_0_l _)^ @ z).
-  - pose proof (nonneg_plus_zero_l _ _ (cond_pos_sum w n hw) (hw (S n)) z) as zn.
-    destruct (leq_succ_dichotomy p) as [e | q].
-    + destruct e^. refine (nonneg_plus_zero_l _ _ (hw (S n)) (cond_pos_sum w n hw) _).
-      exact (Rplus_comm _ _ @ z).
-    + exact (IH i q zn).
-Qed.
-
 Lemma sum_zero_weights (w g : nat -> R) (hw : forall i, 0 ≤ w i) (n : nat)
   (z : sum_f_R0 w n = 0)
   : sum_f_R0 (fun i => w i * g i) n = 0.
 Proof.
   refine (sum_eq _ (fun _ => 0) n _ @ sum_cte 0 n @ _).
-  - intros i p. rewrite (sum_nonneg_zero w hw n z i p). ring_paths.
+  - intros i p. rewrite (sum_nonneg_zero_le w n (fun j _ => hw j) z i p). ring_paths.
   - ring_paths.
 Qed.
 

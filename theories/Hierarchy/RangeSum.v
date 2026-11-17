@@ -11,7 +11,8 @@
     pointwise operations under a commutative monoid; distributivity,
     splitting after the first terms, sums that stop at a vanishing tail,
     the constant sum and negation under the semiring and ring classes,
-    and subtracting a constant from each term; non-negativity, monotonicity and
+    and subtracting a constant from each term; non-negativity, the vanishing
+    terms of a zero sum of non-negative terms, monotonicity and
     growth with the length under an ordered ring. Sums over
     lists and finite types are Combinatorics/ListSum.v.
 
@@ -256,6 +257,27 @@ Section SumOrderedRing.
     - exact (reflexivity 0).
     - exact (ordered_ring_plus_nonneg _ _ (IH (fun i p => h i (leq_succ_r p)))
                (h n (leq_refl _))).
+  Qed.
+
+  (** Non-negative terms summing to [0] all vanish. *)
+  Lemma sum_range_nonneg_zero (f : nat -> A) (n : nat) (h : forall i, (i < n)%nat -> 0 ≤ f i)
+    (z : sum_range f n = 0) (i : nat) (p : (i < n)%nat)
+    : f i = 0.
+  Proof.
+    induction n as [| n IH].
+    - elim (not_lt_zero_r _ p).
+    - assert (hs : 0 ≤ sum_range f n) by exact (sum_range_nonneg f n (fun j q => h j (leq_succ_r q))).
+      pose proof (h n (leq_refl _)) as hn.
+      assert (zn : f n = 0).
+      { apply (antisymmetry le); [| exact hn].
+        refine (transport (fun w => f n ≤ w) z _).
+        refine (transport (fun w => w ≤ _) (monoid_unit_l (op := plus) (unit := zero) (f n)) _).
+        exact (ordered_ring_plus_le _ _ _ _ hs (reflexivity _)). }
+      destruct (leq_succ_dichotomy p) as [e | q].
+      + refine (ap f _ @ zn). exact (path_nat_succ _ _ e).
+      + refine (IH (fun j q' => h j (leq_succ_r q')) _ q).
+        refine (_ @ z). refine ((monoid_unit_r (op := plus) (unit := zero) _)^ @ _).
+        exact (ap (plus (sum_range f n)) zn^).
   Qed.
 
   Lemma sum_range_le (f g : nat -> A) (n : nat) (h : forall i, (i < n)%nat -> f i ≤ g i)

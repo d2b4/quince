@@ -6,8 +6,9 @@
 
     Original; the names are Stdlib's Reals.PartSum (tech5, sum_eq,
     plus_sum, minus_sum, scal_sum, sum_cte, cond_pos_sum, sum_Rle,
-    decomp_sum), nothing is copied; [sum_f_R0_scal] and
-    [sum_f_R0_nonneg_bounded] are the route's own two additions.
+    decomp_sum), nothing is copied; [sum_f_R0_scal],
+    [sum_f_R0_nonneg_bounded] and [sum_nonneg_zero_le] are the route's
+    own three additions.
 
     Contents:
     1. [sum_f_R0] and its recursion
@@ -75,6 +76,13 @@ Definition sum_f_R0_nonneg_bounded (f : nat -> R) (N : nat)
   (h : forall i, (i <= N)%nat -> 0 ≤ f i)
   : 0 ≤ sum_f_R0 f N
   := sum_range_nonneg f (S N) (fun i p => h i (leq_pred' p)).
+
+(** Non-negative terms summing to [0] all vanish. *)
+Definition sum_nonneg_zero_le (f : nat -> R) (n : nat)
+  (h : forall i, (i <= n)%nat -> 0 ≤ f i) (z : sum_f_R0 f n = 0)
+  (i : nat) (p : (i <= n)%nat)
+  : f i = 0
+  := sum_range_nonneg_zero f (S n) (fun j q => h j (leq_pred' q)) z i (leq_succ p).
 
 Definition sum_Rle (f g : nat -> R) (N : nat) (h : forall n, (n <= N)%nat -> f n ≤ g n)
   : sum_f_R0 f N ≤ sum_f_R0 g N
