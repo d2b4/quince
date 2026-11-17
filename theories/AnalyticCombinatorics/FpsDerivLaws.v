@@ -54,6 +54,9 @@ Section Laws.
   Lemma fps_deriv_plus (f g : fps R) : fps_deriv (f + g) = fps_deriv f + fps_deriv g.
   Proof. exact (fps_path _ _ (fps_deriv_plus_coef f g)). Qed.
 
+  Lemma fps_deriv_neg (f : fps R) : fps_deriv (- f) = - fps_deriv f.
+  Proof. exact (fps_path _ _ (fps_deriv_neg_coef f)). Qed.
+
   Lemma fps_deriv_scale (a : R) (f : fps R)
     : fps_deriv (fps_scale a f) = fps_scale a (fps_deriv f).
   Proof. exact (fps_path _ _ (fps_deriv_scale_coef a f)). Qed.

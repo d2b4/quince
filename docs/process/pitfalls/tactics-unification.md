@@ -185,3 +185,9 @@ is written and when to add one.
   `srefine`/`Quotient_rec` ("?f.1 = ?g.1", "Unable to unify @paths
   (X_hom ...)"). Use `refine (path_sigma_hprop _ _ _)` and then prove the
   first components equal (`Logic/RegularClassCat`, 2026-11-16).
+- "Unable to unify" between two identical-looking `fold_range` terms, or
+  "The term "1" has type "c ?a 0 = c ?a 0"", at a lemma applied to
+  `idpath` for a hypothesis `c g 0 = 0` on formal power series: `idpath`
+  is elaborated before `g` is known, or with `g` the series `0`. Name `g`
+  in the application, or write `rewrite (lemma f 0); [| reflexivity]`
+  (`AnalyticCombinatorics/FpsExpLaws`, 2026-11-17).

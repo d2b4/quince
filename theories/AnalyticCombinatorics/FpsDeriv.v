@@ -2,9 +2,10 @@
     coefficient: [[zⁿ] f' = (n + 1) f_(n+1)] ([fps_deriv]), with
     [n + 1] the image [of_nat (S n)] of the natural number in the ring.
     The coefficient laws: the derivative is additive and commutes with
-    scaling and with finite sums ([fps_deriv_plus_coef],
-    [fps_deriv_scale_coef], [fps_deriv_sum_range_coef]); constants have
-    derivative [0] and [z] has derivative [1]
+    negation, scaling and finite sums ([fps_deriv_plus_coef],
+    [fps_deriv_neg_coef], [fps_deriv_scale_coef],
+    [fps_deriv_sum_range_coef]); constants have derivative [0] and [z]
+    has derivative [1]
     ([fps_deriv_const_coef], [fps_deriv_var_coef]); [(z · f)' = f + z · f']
     ([fps_deriv_shift_coef]), and so [f' = tail f + z · (tail f)']
     ([fps_deriv_head_tail_coef]). [[zⁿ] f'] reads [f] only at [n + 1]
@@ -65,6 +66,10 @@ Section Deriv.
     : c (fps_deriv (f + g)) n = c (fps_deriv f + fps_deriv g) n.
   Proof. exact (ring_distr_l _ _ _). Qed.
 
+  Lemma fps_deriv_neg_coef (f : fps R) (n : nat)
+    : c (fps_deriv (- f)) n = c (- fps_deriv f) n.
+  Proof. exact (ring_neg_mult_r _ _). Qed.
+
   Lemma fps_deriv_scale_coef (a : R) (f : fps R) (n : nat)
     : c (fps_deriv (fps_scale a f)) n = c (fps_scale a (fps_deriv f)) n.
   Proof. cbn [fps_coef fps_deriv fps_scale]. cring_paths. Qed.
@@ -115,5 +120,5 @@ Example fps_deriv_var_plus_sq
   := idpath.
 
 (** [(1/(1 − z))' = Σ (n + 1) zⁿ] has [4] at [z³]. *)
-Example fps_deriv_geom : fps_coef (fps_deriv (fps_geom : fps Int)) 3 = int_of_nat 4
+Example fps_deriv_geom_coef_3 : fps_coef (fps_deriv (fps_geom : fps Int)) 3 = int_of_nat 4
   := idpath.

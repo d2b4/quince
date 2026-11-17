@@ -356,6 +356,23 @@ induction on the index with two step lemmas,
 20's `f' = 0 ⇒ f = f₀` needs `of_nat (S n)` invertible, which is where
 `IsCharZero` enters.
 
+**(f5) landed** on 2026-11-17 as `AnalyticCombinatorics/FpsExp` (over
+any commutative ring `sum_range_ones`, `fps_deriv_geom`,
+`fps_geom_mult_one_minus_var`; over `IsDecField F` with `IsCharZero F`
+from `Algebra/RationalsToField`: `fps_coef_succ_deriv`,
+`fps_eq_of_deriv`, `fps_deriv_eq_zero` (lemma 20's `fps_deriv_zero`,
+renamed: that name would read as `0' = 0`), `fps_linear_ode_below` and
+`fps_linear_ode_unique`, `fps_exp` by the recursion
+`e_(n+1) = e_n / (n+1)` with `fps_exp_coef_factorial`, `fps_lg`, and
+their derivatives) and `FpsExpLaws` (`fps_comp_zero_r`,
+`fps_geom_comp_neg_mult`, `fps_exp_plus`, `fps_exp_npow` with the
+`of_nat` of `fps F`, `fps_exp_lg`, `fps_log1p h := −lg∘(−h)` with
+`fps_deriv_log1p`, `fps_log1p_exp`, `fps_exp_log1p`, and the book's
+forms `fps_log_exp`, `fps_exp_log`). Field coefficients compute: the
+examples are `Q_eqb … = true := idpath`. In a field context an
+argument `idpath : c g 0 = 0` fails to elaborate when `g` is left to
+unification or is `0`: name `g`, or `rewrite (lemma f 0); [| reflexivity]`.
+
 **Faults in the source.** None found in A.5.
 
 **Checked against.** F&S, pp. 19, 730–731 (rendered pages). The Quince
