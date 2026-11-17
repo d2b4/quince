@@ -375,6 +375,1159 @@ steps 3, 4 and 6 are this hint's routes; step 7's bound was checked
 against Mathlib's `measureReal_abs_gt_le_integral_charFun` (commit
 `56a00585`); the statements typechecked at `05b6a89`.
 
+## Characteristic functions (a1b)
+
+This section and the next six, to (c4b), continue the hint
+"Characteristic functions and Lévy's continuity theorem" in
+`docs/hints/22-statistics.md` and reuse its facts without restating
+them: `char_fn` is the pair `(E cos (t x), E sin (t x))`, there are no
+complex integrals, and the statements sit in sections over
+`` `{Univalence} `{ExcludedMiddle} `` as the parent's files do. Every
+prerequisite row of these seven is present, so none is blocked.
+
+Works read for the seven:
+
+- Avigad, Hölzl and Serafin (AHS), "A formally verified proof of the
+  Central Limit Theorem", arXiv 1405.7012v3. The PDF page is the printed
+  page.
+- Durrett, *Probability: Theory and Examples*, 5th edition, version of
+  January 11, 2019. The PDF page is the printed page plus 8.
+- Gentle, *Theory of Statistics* (author's PDF, © 2000–2025). The PDF page
+  is the printed page plus 18.
+- Mathlib at commit `56a005855ea17e0b0958f73ec801ae140b0a1679`, the files
+  `Mathlib/.../LevyConvergence.lean` and `IntegralCharFun.lean`, cited by
+  declaration and line.
+
+Billingsley, *Probability and Measure*, which AHS follow for the
+estimate of `e^{ix}` and the normal moments, was not available.
+
+A block headed "in a section over ..." states
+its lemmas inside that section, so the section variables are hypotheses
+of each lemma that uses them. The numeric tests named below ran in floating
+point except where they say "exact".
+
+Four of the seven rows have a complete proof in a source that a session
+can follow: (a1c) in AHS and Quince's own `char_fn_linear_form`, (a1b)
+in Durrett, (c2b) in Durrett and (c3c) in Durrett and Mathlib. Their
+sections are short and say where the Quince form departs. (a3b), (b3b)
+and (c4b) get full hints.
+
+Durrett proves this row's estimate in full (Lemma 3.3.19 and (3.3.3)),
+with complex integrals. The section gives the real form that Quince's
+`char_fn` needs and the one lemma that replaces `|E Z| ≤ E |Z|` for a
+complex `Z`.
+
+**Statements.**
+
+- F1. AHS, section 4.2, `char_approx3'`, p. 28: for a random variable
+  `X` with `X` and `X²` integrable, `E X = 0` and `Var X = σ²`, and `μ`
+  the law of `X`,
+  `cmod (char μ t - (1 - t² σ²/2)) ≤ (t²/6) E min(6 X², |t| |X|³)`.
+- F2. Durrett, Lemma 3.3.19, (3.3.2), p. 134: for every real `x` and
+  `n ≥ 0`, `|e^{ix} - Σ_{m=0}^{n} (ix)^m/m!| ≤ min(|x|^{n+1}/(n+1)!, 2|x|^n/n!)`.
+  This hint uses `n = 2`, where the bound is `min(|x|³/6, x²)`.
+- F3. Durrett, (3.3.3), p. 135: taking expectations in F2 at `x = tX`.
+  Durrett drops the factorials there and writes `E min(|tX|^{n+1}, 2|tX|^n)`.
+  This hint keeps them, because F1 needs them:
+  `|φ(t) - (1 + i t E X - t² E X²/2)| ≤ E min(|tX|³/6, (tX)²)`.
+
+F1 is F3 with `E X = 0`, rewritten with the factor `t²/6` outside the
+minimum.
+
+**Route.**
+
+1. Fix `a² + b² ≤ 1` and put `g(x) = a cos x + b sin x`. Then `g(0) = a`,
+   `g'(0) = b`, `g''(0) = -a`, and every derivative of `g` is again
+   `a' cos + b' sin` with `a'² + b'² = a² + b²`, so it is bounded by `1`
+   (Cauchy–Schwarz with `sin2_cos2`, as in `char_fn_bound`). The real
+   combination of the two remainders is a Taylor remainder of `g`:
+   `a (cos x - 1 + x²/2) + b (sin x - x) = g(x) - g(0) - g'(0) x - g''(0) x²/2`.
+2. The cube bound (L4): the remainder after order 2 with `|g'''| ≤ 1` is at
+   most `|x|³/6`. Use `taylor_lagrange` at `n = 2` for `x > 0` and the
+   reflection `x ↦ -x`, `(a, b) ↦ (a, -b)` for `x < 0`; or apply
+   `taylor1_bound` to `g'` and integrate once with `deriv_compare`.
+3. The square bound (L2, L3): `taylor1_bound` with `B = 1` gives
+   `|g(x) - g(0) - g'(0) x| ≤ x²/2`, and `|g''(0) x²/2| = |a| x²/2 ≤ x²/2`,
+   so the remainder is at most `x²`. This is Durrett's estimate (c) in
+   real form.
+4. The modulus of a pair of expectations (L6): if `a u + b v ≤ h`
+   pointwise for every `a² + b² ≤ 1`, then `Cmod (E u, E v) ≤ E h`. With
+   `c = Cmod (E u, E v)`, the case `c = 0` uses `(a, b) = (0, 0)`, which
+   gives `0 ≤ h`; when `c > 0` take `(a, b) = (E u, E v)/c`, so that
+   `c = E (a u + b v) ≤ E h`. The two cases are decided by `LEM`. This is
+   the argument of `char_fn_bound`.
+5. F3 (L8): apply step 4 to `u = cos (tX) - 1 + (tX)²/2`, `v = sin (tX) - tX`
+   and `h = min(|tX|³/6, (tX)²)`. By `expectation_law` and linearity
+   `E u = Re φ(t) - 1 + t² E X²/2` and `E v = Im φ(t) - t E X`. `h` is
+   measurable (`measurable_real_min`) and integrable, since `0 ≤ h ≤ (tX)²`
+   (`integrable_dominated`).
+6. F1 (L9, L10): with `E X = 0` the variance is `E X²`, and pointwise
+   `(t²/6) min(6 X², |t| |X|³) = min((tX)², |tX|³/6)` because `t²/6 ≥ 0`.
+
+**Lemmas in build order.**
+
+L1. The two remainders, `cos x - 1 + x²/2` and `sin x - x`:
+
+```coq
+Definition cos_rem2 (x : R) : R := cos x - 1 + x * x / 2.
+Definition sin_rem2 (x : R) : R := sin x - x.
+Example cos_rem2_at (x : R) : cos_rem2 x = cos x - 1 + x * x / 2 := idpath.
+```
+
+L2–L5. For `a² + b² ≤ 1`: `|a (cos x - 1) + b (sin x - x)| ≤ x²/2`; the
+combined remainder is at most `x²`, at most `|x|³/6`, and so at most the
+minimum:
+
+```coq
+(* in a section over `{ExcludedMiddle} *)
+Lemma trig_pair_taylor1 (a b x : R) (hab : a * a + b * b ≤ 1)
+  : Rabs (a * (cos x - 1) + b * (sin x - x)) ≤ x * x / 2.
+Lemma trig_pair_rem2_sq (a b x : R) (hab : a * a + b * b ≤ 1)
+  : a * cos_rem2 x + b * sin_rem2 x ≤ x * x.
+Lemma trig_pair_rem2_cube (a b x : R) (hab : a * a + b * b ≤ 1)
+  : a * cos_rem2 x + b * sin_rem2 x ≤ Rabs x * (x * x) / 6.
+Lemma trig_pair_rem2 (a b x : R) (hab : a * a + b * b ≤ 1)
+  : a * cos_rem2 x + b * sin_rem2 x ≤ Rmin (Rabs x * (x * x) / 6) (x * x).
+```
+
+L6–L10. The modulus lemma, the bound's integrand, F3, and F1 in two
+forms:
+
+```coq
+(* in a section over `{Univalence} `{ExcludedMiddle} {X : Type} `{IsSigmaAlgebra X}
+   (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P} *)
+Lemma cmod_expectation_le (u v g : X -> R) `{!IsIntegrable (pmeasure P) u}
+  `{!IsIntegrable (pmeasure P) v} `{!IsIntegrable (pmeasure P) g}
+  (h : forall a b x, a * a + b * b ≤ 1 -> a * u x + b * v x ≤ g x)
+  : Cmod (Build_C (expectation P u) (expectation P v)) ≤ expectation P g.
+
+(* adding (f : X -> R) `{!IsMeasurableMap f} (i1 : IsIntegrable (pmeasure P) f)
+   (i2 : IsIntegrable (pmeasure P) (fun x => f x * f x)) *)
+Definition char_rem2_bound (t y : R) : R
+  := Rmin (Rabs (t * y) * (t * y * (t * y)) / 6) (t * y * (t * y)).
+Lemma integrable_char_rem2_bound (t : R)
+  : IsIntegrable (pmeasure P) (fun x => char_rem2_bound t (f x)).
+Theorem char_fn_taylor2 (t : R)
+  : Cmod (char_fn (law P f) t
+          - Build_C (1 - t * t * expectation P (fun x => f x * f x) / 2)
+                    (t * expectation P f))
+    ≤ expectation P (fun x => char_rem2_bound t (f x)).
+Corollary char_fn_approx3 (s2 : R) (hmean : expectation P f = 0)
+  (hvar : expectation P (fun x => f x * f x) = s2) (t : R)
+  : Cmod (char_fn (law P f) t - C_of_R (1 - t * t * s2 / 2))
+    ≤ t * t / 6
+      * expectation P (fun x => Rmin (6 * (f x * f x))
+                                     (Rabs t * (Rabs (f x) * (f x * f x)))).
+Corollary char_fn_approx3_variance (s2 : R) (hmean : expectation P f = 0)
+  (hvar : variance P f = s2) (t : R)
+  : Cmod (char_fn (law P f) t - C_of_R (1 - t * t * s2 / 2))
+    ≤ t * t / 6
+      * expectation P (fun x => Rmin (6 * (f x * f x))
+                                     (Rabs t * (Rabs (f x) * (f x * f x)))).
+```
+
+Tested: L5 on 200,000 random `(a, b, x)` with `a² + b² ≤ 1` (the largest
+excess of the left side over the right was `3.8e-17`, rounding); F2 at
+`n = 2` in complex arithmetic on 10,000 points; and F1 for the law
+`X = 2` with probability `1/3`, `X = -1` with probability `2/3`
+(`E X = 0`, `E X² = 2`, nonzero imaginary part) at `t = 0.3, 1, 4`. No
+example computes in `R`, so only the definitional `cos_rem2_at` was
+typechecked.
+
+**Already in Quince.**
+
+- `Analysis/DerivativeBound.v`: `taylor1_bound`
+  (`|f (x + t) - f x - f' x t| ≤ B t²/2` for `|f''| ≤ B`).
+- `Analysis/Taylor.v`: `taylor_lagrange`, over `Analysis/TaylorPoly.v`'s
+  `derivs_upto`, `taylor` and `Rfact`.
+- `Analysis/MeanValue.v`: `deriv_compare`.
+- `Analysis/TrigDerivative.v`: `derivable_pt_lim_sin`,
+  `derivable_pt_lim_cos`; `Analysis/TrigIdentities.v`: `sin2_cos2`;
+  `Analysis/Sqrt.v`: `abs_le_sqrt`.
+- `Statistics/CharacteristicFunction.v`: `char_fn`, and `char_fn_bound`,
+  whose proof is the model for L6.
+- `Probability/LebesgueExpectation.v`: `expectation_mono`,
+  `expectation_plus`, `expectation_scal`, `integrable_bounded`,
+  `expectation_law`; `Probability/MarkovIntegral.v`: `variance`;
+  `Measure/Integrable.v`: `integrable_dominated`;
+  `Measure/MeasurableReal.v`: `measurable_real_min`;
+  `Reals/MinMax.v`: `Rmin`, `Rmin_l`, `Rmin_r`, `Rmin_glb`;
+  `Analysis/ComplexModulus.v`: `Cmod`; `Analysis/Complex.v`: `C_of_R`.
+
+The row needs L1–L10; none is in Quince.
+
+**Obstacles.** None classical beyond the parent's: `Rmin` is a decided
+minimum, and step 4 decides `c = 0` by `LEM`. For the measurability of
+`cos (t ·)` follow the parent hint's note under Landed (a1): pass
+`measurable_cos_scale t` afresh at each use, since one proof shared
+between two uses was a universe inconsistency in `char_fn_add`. The
+same applies to `sin (t ·)` and the remainders
+(`pitfalls.md`, Universes: measures and σ-algebras).
+
+**Split.** One session: (a1b) L1–L5 in an Analysis file (a name such as
+`Analysis/TrigTaylor.v`) and L6–L10 in `Statistics/CharFnApprox.v`.
+Locators: AHS p. 28; Durrett pp. 134–135.
+
+**Faults in the source.**
+
+- AHS, section 3.7, p. 18, prints the estimate F2 with `2x^n/n!` where
+  Durrett has `2|x|^n/n!`. Without the absolute value the bound is
+  negative for odd `n` and `x < 0` and so false: at `n = 1`, `x = -1` the
+  left side is about `0.486` and the right side is `min(1/2, -2) = -2`.
+  Checked on the rendered page and numerically. Corrected form:
+  `2|x|^n/n!`.
+- Durrett, p. 135, below (3.3.2): "applying Lemma 3.3.2 to `x = tX`"
+  refers to Lemma 3.3.19. There is no Lemma 3.3.2; Theorem 3.3.2 is about
+  independent sums. Checked on the rendered page. The proof of Theorem
+  3.3.25, p. 142, repeats the reference ("Taking x = tX in Lemma 3.3.2");
+  checked in the page text by the working session.
+
+**Checked against.** Avigad, Hölzl and Serafin, pp. 18, 28 (rendered pages);
+Durrett, pp. 134–135 (rendered pages). The Quince declarations named were
+found by `git grep` at `ff165b0d`; the statements typecheck at `2c4ebfcd`,
+with their proofs `Admitted` unless a proof is shown, in a scratch file
+outside the repository.
+
+## Characteristic functions (a1c)
+
+The proof is a short induction that Quince has already carried out once,
+for linear forms of normals, so this section is short.
+
+**Statements.**
+
+- F1. AHS, section 4.2, `char_distr_setsum`, p. 28: for a finite set `A`
+  and mutually independent `(Xᵢ)_{i∈A}`,
+  `φ_{Σ_{i∈A} Xᵢ}(t) = Π_{i∈A} φ_{Xᵢ}(t)`. AHS prove it by induction on
+  `A` from the two-variable case.
+
+Quince form: the first `n` indices of an independent sequence
+(`IndependentRVSeq`), with `sum_range` and `prod_range`; a finite set
+`A` is a list of indices and adds nothing for the uses in this section.
+
+**Route.** Follow the proof of `GaussianLinear.char_fn_linear_form`
+with every coefficient `1`:
+
+1. The empty sum: the law of the constant `0` has `φ = 1` (as
+   `char_fn_0`).
+2. `Σ_{k<n} fₖ` is independent of `fₙ`. Either call `indep_next` with
+   `a = fun _ => 1` and rewrite `1 * f k x`, or copy its proof (leave out
+   index `n` among the first `n + 1` with `leave_out_sum_independent` and
+   `leave_out_split`).
+3. Induction with `char_fn_add`.
+
+**Lemmas in build order.**
+
+```coq
+Example sum_range_R_0 (g : nat -> R) : sum_range g 0 = 0 := idpath.
+Example prod_range_C_0 (z : nat -> C) : prod_range z 0 = 1 := idpath.
+Example prod_range_C_succ (z : nat -> C) (n : nat)
+  : prod_range z (S n) = prod_range z n * z n := idpath.
+
+(* in a section over `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} {X : Type}
+   `{IsSigmaAlgebra X} (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
+   (f : nat -> X -> R) (hm : forall k, IsMeasurableMap (f k)) (hi : IndependentRVSeq P f) *)
+Lemma sum_range_independent_next (n : nat)
+  : IndependentRV P (fun x => sum_range (fun k => f k x) n) (f n).
+Lemma char_fn_const_zero (t : R) : char_fn (law P (fun _ : X => 0)) t = 1.
+Theorem char_fn_sum_range (n : nat) (t : R)
+  : char_fn (law P (fun x => sum_range (fun k => f k x) n)) t
+    = prod_range (fun k => char_fn (law P (f k)) t) n.
+Corollary char_fn_sum_range_iid (Q : (R -> HProp) -> R) (hQ : forall k, law P (f k) = Q)
+  (n : nat) (t : R)
+  : char_fn (law P (fun x => sum_range (fun k => f k x) n)) t
+    = prod_range (fun _ => char_fn Q t) n.
+```
+
+**Already in Quince.** `Statistics/CharacteristicFunction.v`:
+`char_fn_add`, `char_fn_0`; `Statistics/GaussianLinear.v`: `indep_next`
+(it does not use the section's normality hypothesis `hZ`, as `About`
+shows), `char_fn_linear_form`, the model; `Probability/IndependentLeaveOut.v`:
+`leave_out_sum_independent`, `leave_out_split`; `Probability/Independence.v`:
+`IndependentRV`, `IndependentRVSeq`; `Hierarchy/RangeSum.v`: `sum_range`,
+`prod_range`; `Measure/MeasurableReal.v`: `measurable_sum_range`.
+`GaussianLinear.char_fn_linear_form` is the special case of normal
+summands; after this row it could be restated through
+`char_fn_sum_range`, but that is optional.
+
+**Obstacles.** `HasTrChoice 0 nat` enters through
+`leave_out_sum_independent`, as in `GaussianLinear`. Pass the
+measurability of `sum_range (fun k => f k x) n` (`measurable_sum_range`)
+explicitly to `char_fn_add`, as the parent hint's Landed (a1) note
+says for `measurable_cos_scale` (`pitfalls.md`, Universes: measures
+and σ-algebras).
+
+**Split.** One session, one file (`Statistics/CharFnSum.v`). Locator:
+AHS p. 28.
+
+**Checked against.** Avigad, Hölzl and Serafin, p. 28 (rendered pages). The
+Quince declarations named were found by `git grep` at `ff165b0d`; the
+statements typecheck at `2c4ebfcd`, with their proofs `Admitted` unless a
+proof is shown, in a scratch file outside the repository.
+
+## Characteristic functions (a3b)
+
+**Statements.**
+
+- F1. AHS, section 4.2, `std_normal_moment_even`, p. 28:
+  `∫ φ(x) x^{2k} dx = (2k)!/(2^k k!)` over Lebesgue measure on `R`, with
+  `φ` the standard normal density.
+- F2. AHS, section 4.2, `std_normal_moment_odd`, p. 29:
+  `∫ φ(x) x^{2k+1} dx = 0`.
+- Durrett, Exercise 3.3.12, p. 136, states F1 as
+  `E X^{2n} = (2n)!/2^n n! = (2n - 1)(2n - 3) ⋯ 3 · 1` and asks for a
+  proof from Theorem 3.3.18 (moments as derivatives of `φ` at `0`) and
+  the series expansion of `e^{-t²/2}`. Quince has neither step, so this
+  hint does not take that route.
+
+AHS give no proof beyond "an inductive proof" from the cases `k = 0, 1`
+(p. 29). This hint's route is the integration-by-parts recursion that
+Quince already uses for the variance.
+
+**Route.**
+
+1. Define the moments by their recursion, `m₀ = 1`, `m₁ = 0`,
+   `m_{n+2} = (n + 1) mₙ` (L1), and prove the closed forms by induction
+   on `k`: `m_{2k} = (2k)!/(2^k k!)` and `m_{2k+1} = 0` (L2, L3), with
+   `Rfact`. The step for the even form is
+   `(2k + 1) (2k)!/(2^k k!) = (2k + 2)!/(2^{k+1} (k + 1)!)`.
+2. One integration by parts (L5–L6): `(-x^{n+1} φ)' = x^{n+2} φ - (n + 1) xⁿ φ`
+   by `derivable_std_normal`, and `x^{n+1} φ` vanishes at both ends (L4:
+   for `|x| ≥ 1`, `e^{-x²/2} ≤ e^{-|x|/2}`, then `poly_plus_exp_decay` at
+   `lam = 1/2`). `improper_derivative_vanishing` gives
+   `∫ (x^{n+2} - (n + 1) xⁿ) φ = 0`, and `improper_plus` and
+   `improper_scal` turn this into the recursion for `is_expectation`, as
+   in `NormalDensity.normal_variance`.
+3. Two-step induction (L7): the base cases are `normal_total`
+   (`n = 0`) and `normal_mean 0 1` (`n = 1`). F1 and F2 follow (L8, L9).
+4. The law form (L10–L13): `x^{2k} ≥ 0`, so `integrable_dprob` gives its
+   integrability; for odd powers use `|x^{2k+1}| ≤ x^{2k} + x^{2k+2}` and
+   `integrable_dominated`. Then `expectation_density` gives
+   `E_{N(0,1)} xⁿ = mₙ`.
+
+**Lemmas in build order.**
+
+L1–L3. The recursion and its closed forms:
+
+```coq
+Fixpoint normal_moment (n : nat) : R
+  := match n with
+     | O => 1
+     | S O => 0
+     | S (S k as p) => INR p * normal_moment k
+     end.
+Example normal_moment_0 : normal_moment 0 = 1 := idpath.
+Example normal_moment_1 : normal_moment 1 = 0 := idpath.
+Example normal_moment_4 : normal_moment 4 = INR 3 * (INR 1 * 1) := idpath.
+Example normal_moment_succ (n : nat)
+  : normal_moment (S (S n)) = INR (S n) * normal_moment n := idpath.
+Lemma normal_moment_odd (k : nat) : normal_moment (S (2 * k)) = 0.
+Lemma normal_moment_even (k : nat)
+  : normal_moment (2 * k) = Rfact (2 * k) / (pow 2 k * Rfact k).
+```
+
+L4–L9. The improper integrals:
+
+```coq
+(* in a section over `{ExcludedMiddle} *)
+Example dens_std_normal (x : R) : dens (normal_density 0 1 Rlt_0_1) x = std_normal x := idpath.
+Lemma pow_std_normal_vanishes (n : nat) : vanishes (fun x => pow x n * std_normal x).
+Lemma derivable_pow_std_normal (n : nat) (x : R)
+  : derivable_pt_lim (fun y => - (pow y (S n) * std_normal y)) x
+      (pow x (S (S n)) * std_normal x - INR (S n) * (pow x n * std_normal x)).
+Lemma std_normal_moment_step (n : nat) (m : R)
+  (hm : is_expectation (normal_density 0 1 Rlt_0_1) (fun x => pow x n) m)
+  : is_expectation (normal_density 0 1 Rlt_0_1) (fun x => pow x (S (S n))) (INR (S n) * m).
+Theorem std_normal_moment (n : nat)
+  : is_expectation (normal_density 0 1 Rlt_0_1) (fun x => pow x n) (normal_moment n).
+Corollary std_normal_moment_even (k : nat)
+  : is_expectation (normal_density 0 1 Rlt_0_1) (fun x => pow x (2 * k))
+      (Rfact (2 * k) / (pow 2 k * Rfact k)).
+Corollary std_normal_moment_odd (k : nat)
+  : is_expectation (normal_density 0 1 Rlt_0_1) (fun x => pow x (S (2 * k))) 0.
+```
+
+L10–L13. The law form:
+
+```coq
+(* in a section over `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat}, with
+   the local instance IsMeasurableMap (dens (normal_density 0 1 Rlt_0_1)) of
+   Statistics/NoncentralMean and N := dprob (normal_density 0 1 Rlt_0_1) *)
+Lemma integrable_normal_pow (n : nat) : IsIntegrable (pmeasure N) (fun x => pow x n).
+Theorem normal_expectation_pow (n : nat)
+  : expectation N (fun x => pow x n) = normal_moment n.
+Corollary normal_expectation_pow_even (k : nat)
+  : expectation N (fun x => pow x (2 * k)) = Rfact (2 * k) / (pow 2 k * Rfact k).
+Corollary normal_expectation_pow_odd (k : nat)
+  : expectation N (fun x => pow x (S (2 * k))) = 0.
+```
+
+Tested: the recursion against the closed form for `k < 10`, in exact
+rational arithmetic (`m₄ = 3`, `m₆ = 15`, `m₈ = 105`), and against a
+numerical integral of `xⁿ φ(x)` for `n = 2, 4, 6`. The `idpath`
+examples above compute.
+
+**Already in Quince.**
+
+- `Probability/NormalDensity.v`: `normal_density`, `normal_total`,
+  `normal_mean`, `normal_variance` (the model for step 2), `std_normal`,
+  `derivable_std_normal`, `std_normal_vanishes`.
+- `Analysis/ImproperSubstitution.v`: `vanishes`,
+  `improper_derivative_vanishing`; `Analysis/ImproperAlgebra.v`:
+  `improper_ext`, `improper_plus`, `improper_scal`.
+- `Analysis/ExpPolyDecay.v`: `poly_plus_exp_decay`.
+- `Probability/Density.v`: `is_expectation`;
+  `Probability/DensityIntegrable.v`: `integrable_dprob`;
+  `Probability/DensityMeasure.v`: `dprob`, `expectation_density`;
+  `Measure/Integrable.v`: `integrable_dominated`.
+- `Statistics/NoncentralMean.v`: `normal_expectation_id` and
+  `normal_expectation_sq`, the cases `n = 1, 2` for the integrands `x`
+  and `x * x`. `pow x 2` is not syntactically `x * x`, so keep both and
+  derive nothing twice: either prove the old lemmas from
+  `normal_expectation_pow` or leave them.
+
+**Obstacles.** None classical beyond `LEM` in the improper-integral
+library. Put L1–L9 in `Probability` (beside `NormalDensity`) and L10–L13
+where `NoncentralMean` is, or both in one Statistics file.
+
+**Split.** One session, one or two files. Locators: AHS pp. 28–29;
+Durrett p. 136.
+
+**Checked against.** Avigad, Hölzl and Serafin, pp. 28–29 (rendered pages);
+Durrett, p. 136 (rendered pages), p. 134 (page text). The Quince
+declarations named were found by `git grep` at `ff165b0d`; the statements
+typecheck at `2c4ebfcd`, with their proofs `Admitted` unless a proof is
+shown, in a scratch file outside the repository.
+
+## Characteristic functions (b3b)
+
+**Statements.**
+
+- F1. AHS, section 4.3, p. 29: if `a < b` are continuity points of a
+  probability measure `μ` (`μ{a} = μ{b} = 0`), then
+  `μ(a, b] = lim_{T→∞} (1/2π) ∫_{-T}^{T} (e^{-ita} - e^{-itb})/(it) φ(t) dt`.
+  AHS give only a sketch.
+- F2. Durrett, Theorem 3.3.11, p. 128, proof p. 129: for any `a < b`, the
+  limit exists and equals `μ(a, b) + ½ μ({a, b})`.
+- F3. Durrett, Exercise 1.7.5, p. 42, used on p. 129 for
+  `S(T) = ∫₀ᵀ sin x/x dx → π/2`. Read with the correction under "Faults in
+  the source": `S(a) = π/2 - cos a ∫₀^∞ e^{-ay}/(1 + y²) dy - sin a ∫₀^∞ y e^{-ay}/(1 + y²) dy`,
+  so `|S(a) - π/2| ≤ 2/a` for `a ≥ 1`.
+
+Departures, each stated next to the lemma it concerns:
+
+- The integrand is complex. Its imaginary part is odd in `t`, because
+  `φ(-t)` is the conjugate of `φ(t)`, so it integrates to `0` over
+  `[-T, T]`. The hint states the real part,
+  `K(t) = ((sin tb - sin ta)/t) Re φ(t) + ((cos ta - cos tb)/t) Im φ(t)`,
+  written with `sinc` so that it is continuous at `t = 0`.
+- `∫_{-T}^{T} K` is `inversion_integral`, a difference of two values of
+  `Primitive.primitive`, so it needs no integrability hypothesis.
+- The sine-integral bound is `|Si(u) - π/2| ≤ 1/u + 1/u²` for every
+  `u > 0`. This is what the proof gives, and it implies Durrett's `2/u`
+  for `u ≥ 1`.
+- Durrett proves the identity in F3 by Fubini on a strip, and the limit
+  in F2 by bounded convergence as `T → ∞`. This route uses neither: it
+  differentiates in a parameter (steps 2 and 6) and bounds the limit
+  explicitly (step 7).
+
+**Route.**
+
+1. `sinc x = sin x / x`, with `sinc 0 = 1`, decided by `LEM`. It is even,
+   `|sinc| ≤ 1` (from `sin_lipschitz` at `0`), and continuous. Put
+   `Si(u) = primitive sinc 0 u`. Then `Si' = sinc`, and `Si` is odd.
+2. The damped integral `F(a, y) = ∫₀ᵃ e^{-xy} sinc x dx`
+   (`damped_sine`). Its value at `y = 0` is `Si(a)`. For `Y > 0`,
+   `|F(a, Y)| ≤ ∫₀ᵃ e^{-xY} dx ≤ 1/Y`. By `param_derivative`,
+   `∂_y F(a, y) = -∫₀ᵃ e^{-xy} sin x dx`, and `FTC_Riemann` with the
+   primitive `-e^{-xy}(y sin x + cos x)/(1 + y²)` gives
+   `∫₀ᵃ e^{-xy} sin x dx = (1 - e^{-ay}(y sin a + cos a))/(1 + y²)`.
+3. Integrate in `y` over `[0, Y]` (`FTC_Riemann` again):
+   `Si(a) - F(a, Y) = arctan Y - R(a, Y)`, where
+   `R(a, Y) = ∫₀^Y e^{-ay}(y sin a + cos a)/(1 + y²) dy` and
+   `∫₀^Y dy/(1 + y²) = arctan Y` (`arctan_primitive`). Since
+   `|y sin a + cos a| ≤ 1 + y` and `1/(1 + y²) ≤ 1`, the remainder satisfies
+   `|R(a, Y)| ≤ ∫₀^Y e^{-ay}(1 + y) dy ≤ 1/a + 1/a²`
+   (`ImproperExp.exp_decay` primitives).
+4. `arctan Y → π/2` (L11): take `K = tan (π/2 - ε')` with
+   `ε' = min(ε, π/4)`; `arctan` is increasing (`tan_strict_incr`,
+   `tan_arctan`, `arctan_tan`). Combining steps 2–4 gives
+   `|Si(a) - π/2| ≤ 1/Y + (π/2 - arctan Y) + 1/a + 1/a²` for every
+   `Y > 0`, and so the bound of L17. `|Si| ≤ 4` (L18) follows:
+   `|Si(u)| ≤ |u|` for `|u| ≤ 1`, and `π/2 + 2 ≤ 4` from `pi_bounds`.
+5. The kernel (L19–L27). By the addition formulas (`sin_cos_plus`) and
+   linearity, `K(t) = E [(x - a) sinc ((x - a) t) - (x - b) sinc ((x - b) t)]`,
+   which is Durrett's integrand `(sin t(x - a) - sin t(x - b))/t`. Its
+   modulus is at most `b - a` (`sin_lipschitz`). `K` is even.
+6. Exchange without Fubini (L28). Let
+   `H(T) = E [2 Si((x - a) T) - 2 Si((x - b) T)]`. Both `I(T) = ∫_{-T}^{T} K`
+   and `H` vanish at `T = 0` and have derivative `2 K(T)`: `I` by
+   `derivable_pt_lim_primitive` and evenness, and `H` by
+   `derivable_integral` with the constant bound `2 (b - a)` from step 5.
+   `deriv_zero_const` then gives `I = H`. This is Durrett's (∗).
+7. The limit with an explicit bound (L29). Put
+   `D_T(x) = 2 Si((x - a) T) - 2 Si((x - b) T)` and
+   `h(x) = π sgn(x - a) - π sgn(x - b)`, which is `2π` on `(a, b)`, `π` at
+   `a` and `b`, and `0` outside. Then
+   `E h = 2π (Q(a, b) + ½ (Q{a} + Q{b}))`. For `δ > 0`:
+   - if `|x - a| ≥ δ` and `|x - b| ≥ δ`, then
+     `|D_T(x) - h(x)| ≤ 4 (1/(Tδ) + 1/(Tδ)²)`, by L17 and oddness;
+   - at `x = a` and at `x = b`, `|D_T(x) - h(x)| ≤ 2 (1/(T(b - a)) + 1/(T(b - a))²)`;
+   - everywhere, `|D_T(x) - h(x)| ≤ 16 + 2π ≤ 24`, by L18.
+
+   `Q(0 < |x - a| < 1/(n + 1)) → 0` by `measure_continuous_above`,
+   because the sets decrease to the empty set; the same holds at `b`. So
+   choose `δ` first and then `T`. Quince's `dominated_convergence` runs
+   along `nat`-indexed sequences, so this bound replaces Durrett's
+   bounded convergence in the real parameter `T`.
+8. F1 (L30): `F(b) - F(a) = Q(a, b) + Q{b}`, and `Q{a} = Q{b} = 0` at
+   continuity points.
+
+**Lemmas in build order.**
+
+L1–L18. The sine integral (`Analysis` layer):
+
+```coq
+(* in a section over `{ExcludedMiddle} *)
+Definition sinc (x : R) : R
+  := match LEM (x = 0) _ with
+     | inl _ => 1
+     | inr _ => sin x / x
+     end.
+Lemma sinc_0 : sinc 0 = 1.
+Lemma sinc_mult (x : R) : x * sinc x = sin x.
+Lemma sinc_opp (x : R) : sinc (- x) = sinc x.
+Lemma sinc_abs_le (x : R) : Rabs (sinc x) ≤ 1.
+Lemma continuity_pt_sinc (x : R) : continuity_pt sinc x.
+Definition sine_integral (u : R) : R := primitive sinc continuity_pt_sinc 0 u.
+Lemma sine_integral_0 : sine_integral 0 = 0.
+Lemma derivable_pt_lim_sine_integral (u : R) : derivable_pt_lim sine_integral u (sinc u).
+Lemma sine_integral_opp (u : R) : sine_integral (- u) = - sine_integral u.
+Lemma arctan_limit (eps : R) (he : 0 < eps)
+  : {K : R & forall Y, K ≤ Y -> pi / 2 - eps < arctan Y}.
+Lemma continuity_damped_sinc (y x : R) : continuity_pt (fun z => exp (- (z * y)) * sinc z) x.
+Definition damped_sine (a y : R) : R
+  := primitive (fun z => exp (- (z * y)) * sinc z) (continuity_damped_sinc y) 0 a.
+Lemma damped_sine_0 (a : R) : damped_sine a 0 = sine_integral a.
+Lemma damped_sine_bound (a Y : R) (ha : 0 ≤ a) (hY : 0 < Y) : Rabs (damped_sine a Y) ≤ / Y.
+Lemma derivable_pt_lim_damped_sine (a y : R) (ha : 0 ≤ a)
+  : derivable_pt_lim (damped_sine a) y
+      (- ((1 - exp (- (a * y)) * (y * sin a + cos a)) / (1 + y * y))).
+Theorem sine_integral_near (u : R) (hu : 0 < u)
+  : Rabs (sine_integral u - pi / 2) ≤ / u + / (u * u).
+Corollary sine_integral_bound (u : R) : Rabs (sine_integral u) ≤ 4.
+```
+
+L19–L30. The inversion formula (`Statistics` layer):
+
+```coq
+(* in a section over `{Univalence} `{ExcludedMiddle} (Q : (R -> HProp) -> R)
+   `{!IsProbabilityMeasure Q} *)
+Definition sinc_diff (a b t : R) : R := b * sinc (t * b) - a * sinc (t * a).
+Definition cosc_diff (a b t : R) : R
+  := b * (sin (t * b / 2) * sinc (t * b / 2)) - a * (sin (t * a / 2) * sinc (t * a / 2)).
+Definition inversion_kernel (a b t : R) : R
+  := sinc_diff a b t * Re (char_fn Q t) + cosc_diff a b t * Im (char_fn Q t).
+Lemma sinc_diff_mult (a b t : R) : t * sinc_diff a b t = sin (t * b) - sin (t * a).
+Lemma cosc_diff_mult (a b t : R) : t * cosc_diff a b t = cos (t * a) - cos (t * b).
+Lemma continuity_inversion_kernel (a b t : R) : continuity_pt (inversion_kernel a b) t.
+Lemma inversion_kernel_even (a b t : R) : inversion_kernel a b (- t) = inversion_kernel a b t.
+Definition inversion_integral (a b T : R) : R
+  := primitive (inversion_kernel a b) (continuity_inversion_kernel a b) 0 T
+     - primitive (inversion_kernel a b) (continuity_inversion_kernel a b) 0 (- T).
+Lemma inversion_kernel_expectation (a b t : R)
+  : inversion_kernel a b t
+    = expectation Q (fun x => (x - a) * sinc ((x - a) * t) - (x - b) * sinc ((x - b) * t)).
+Lemma sinc_increment_bound (a b x t : R) (hab : a ≤ b)
+  : Rabs ((x - a) * sinc ((x - a) * t) - (x - b) * sinc ((x - b) * t)) ≤ b - a.
+Theorem inversion_exchange `{HasTrChoice 0 nat} (a b T : R) (hab : a ≤ b)
+  : inversion_integral a b T
+    = expectation Q (fun x => 2 * sine_integral ((x - a) * T) - 2 * sine_integral ((x - b) * T)).
+Theorem levy_inversion `{HasTrChoice 0 nat} (a b : R) (hab : a < b) (eps : R) (he : 0 < eps)
+  : merely {K : R & forall T, K ≤ T
+              -> Rabs (/ (2 * pi) * inversion_integral a b T
+                       - (Q (open_interval a b) + / 2 * (Q (point a) + Q (point b)))) < eps}.
+Corollary levy_inversion_continuity `{HasTrChoice 0 nat} (a b : R) (hab : a < b)
+  (ha : Q (point a) = 0) (hb : Q (point b) = 0) (eps : R) (he : 0 < eps)
+  : merely {K : R & forall T, K ≤ T
+              -> Rabs (/ (2 * pi) * inversion_integral a b T
+                       - (distribution_function Q b - distribution_function Q a)) < eps}.
+Example inversion_kernel_at (a b t : R)
+  : inversion_kernel a b t
+    = (b * sinc (t * b) - a * sinc (t * a)) * Re (char_fn Q t)
+      + (b * (sin (t * b / 2) * sinc (t * b / 2)) - a * (sin (t * a / 2) * sinc (t * a / 2)))
+        * Im (char_fn Q t)
+  := idpath.
+```
+
+Tested: L17 on a grid of `u ∈ (0, 30]` (the largest excess of
+`|Si(u) - π/2|` over `1/u + 1/u²` was `-0.0013`, so the bound held
+everywhere on the grid), and `|Si| ≤ 4` on the same grid; the identity of
+step 3 at `(a, Y) = (1, 3), (5, 0.7), (2.5, 10)`, with `|F(a, Y)| ≤ 1/Y`;
+the closed form of step 2; L22, L23 and the expectation form of L26
+(against the real part of `(e^{-ita} - e^{-itb})/(it) e^{itx}`) on 1,000
+random points; and the whole formula for `½δ₀ + ½δ₁` on `(0, 1)` (target
+`½`; `0.4998` at `T = 1000`) and for `δ₀` on `(-1, 1)` (target `1`;
+`0.9996` at `T = 1000`), through L28's right side.
+
+**Already in Quince.**
+
+- `Analysis/Primitive.v`: `primitive`, `derivable_pt_lim_primitive`,
+  `primitive_increment` (so `inversion_integral` is `RiemannInt` over
+  `[-T, T]` when `T ≥ 0`).
+- `Analysis/Arctan.v`: `arctan`, `arctan_primitive`, `arctan_bounds`,
+  `tan_strict_incr`, `tan_arctan`, `arctan_tan`; `Analysis/Pi.v`: `pi`,
+  `atan_density`, `pi_bounds`.
+- `Analysis/ParamDerivative.v`: `param_derivative`; `Analysis/FTC.v`:
+  `FTC_Riemann`; `Analysis/MeanValue.v`: `deriv_zero_const`;
+  `Analysis/ImproperExp.v`: `exp_decay`,
+  `derivable_pt_lim_exp_decay_primitive`; `Analysis/ExpDerivative.v`:
+  `derivable_pt_lim_exp_comp`.
+- `Analysis/TrigBounds.v`: `sin_lipschitz`, `sin_abs_le`;
+  `Analysis/TrigIdentities.v`: `sin_cos_plus`, `sin_cos_neg`.
+- `Measure/DerivableIntegral.v`: `derivable_integral`;
+  `Measure/MeasureContinuity.v`: `measure_continuous_above`;
+  `Measure/LebesgueIntervals.v`: `point`; `Probability/DistributionFunction.v`:
+  `distribution_function`.
+- `Statistics/CharFnContinuity.v`: `char_fn_re_continuous`,
+  `char_fn_im_continuous` (continuity of `K`).
+
+Quince has no sine integral and no Dirichlet integral `∫₀^∞ sin x/x dx`
+(`git grep` for `sinc` finds only a comment in
+`Statistics/TruncationBound.v`). (b3) was proved without inversion, so
+nothing else depends on this row.
+
+**Obstacles.**
+
+- `sinc` and `sgn` are decided by `LEM`; continuity of `sinc` at `0` needs
+  `|sin x - x| ≤ |x|³/6` (`CosZero.sin_ge_cubic` and its mirror, or
+  (a1b)'s L4 at `(a, b) = (0, 1)`).
+- `derivable_integral` takes `HasTrChoice 0 nat`, so L28–L30 do too.
+- With `Analysis/Complex` imported, write `(2 : R)` and `(4 : R)` where the
+  scope is ambiguous (parent hint, Landed (a2)).
+
+**Split.**
+
+- (b3b1) L1–L18, `Analysis/SineIntegral.v`. One session. Locator:
+  Durrett p. 42 (with the correction below).
+- (b3b2) L19–L30, `Statistics/LevyInversion.v`, over (b3b1). One
+  session. Locators: Durrett pp. 128–129; AHS p. 29.
+
+**Faults in the source.** Durrett, Exercise 1.7.5, p. 42, prints
+`∫₀ᵃ (sin x)/x dx = arctan(a) - (cos a) ∫₀^∞ e^{-ay}/(1 + y²) dy - (sin a) ∫₀^∞ y e^{-ay}/(1 + y²) dy`.
+Integrating in `y` first gives `∫₀^∞ dy/(1 + y²) = π/2`, not `arctan(a)`.
+Corrected: `π/2` in place of `arctan(a)`, and the conclusion
+`|∫₀ᵃ (sin x)/x dx - π/2| ≤ 2/a`. It gives the limit `S(T) → π/2`
+that the proof of Theorem 3.3.11 cites on p. 129. Checked numerically at `a = 1, 2, 10`: the `π/2`
+form agrees with `Si(a)` to `10⁻⁶`, while the `arctan` form is off by
+`0.785` at `a = 1`. The printed inequality with `arctan(a)` happens to
+hold on `[1, 31]` in the same test, but the exercise's argument does not
+give it.
+
+**Checked against.** Avigad, Hölzl and Serafin, p. 29 (rendered pages);
+Durrett, pp. 42, 128–129 (rendered pages). The Quince declarations named
+were found by `git grep` at `ff165b0d`; the statements typecheck at
+`2c4ebfcd`, with their proofs `Admitted` unless a proof is shown, in a
+scratch file outside the repository.
+
+## Characteristic functions (c2b)
+
+Durrett proves Skorokhod's representation on the line in full (Theorem
+3.2.8, pp. 118–119), and Quince has the quantile law that his proof
+uses, so this section is short. It lists only the departures.
+
+**Statements.**
+
+- F1. Gentle, Theorem 1.36, p. 88: if `Xₙ →d X`, there are `Yₙ =d Xₙ`
+  and `Y =d X` with `Yₙ → Y` almost surely. Gentle states it for random
+  vectors and leaves the proof as an exercise. The row and this hint are
+  on the line.
+- F2. Durrett, Theorem 3.2.8, p. 118: if `Fₙ ⇒ F_∞`, there are `Yₙ`,
+  `1 ≤ n ≤ ∞`, with distribution `Fₙ` and `Yₙ → Y_∞` a.s. The proof is on
+  `Ω = (0, 1)` with Lebesgue measure and `Yₙ(x) = sup{y : Fₙ(y) < x}`.
+- F3. AHS, section 4.1, theorem `Skorohod`, p. 25: the same, with
+  `Yₙ x → Y x` for every `x` of the sample space.
+
+**Route.** Durrett's two steps, (a) `lim inf ≥` and (b) `lim sup ≤`
+(p. 119), with these departures:
+
+1. Quince's `quantile G u = inf {t | u ≤ G t}` is Durrett's
+   `sup {y : F(y) < u}` for `u ∈ (0, 1)`. Off `(0, 1)` every quantile is
+   `0` (`QuantileLaw`), so there is nothing to prove there.
+2. Durrett's exceptional set is "countable since the `(a_x, b_x)` are
+   disjoint and each nonempty interval contains a different rational
+   number". Replace it by an inclusion that needs no enumeration and no
+   choice. If `u ∈ (0, 1)` is not a value `F₀(grid_point j)` of `F₀` on
+   the grid, then `F₀` is not constant `= u` on any open interval, since
+   such an interval contains a grid point (`grid_point_between`). Hence
+   `F₀(y) < u` below the quantile and `F₀(y) > u` above it (L2, L3). The
+   exceptional set lies inside `{F₀(grid_point j) | j}`, a countable union
+   of points of Lebesgue measure `0` (`lebesgue_point`, `ae_countable`).
+3. Continuity points of `F₀` in any open interval come from
+   `monotone_continuity_point`, and weak convergence gives convergence at
+   them (`weak_conv_iff_distribution`).
+4. The conclusion is stated with distribution functions, as
+   `GaussianLinear.linear_form_normal` is. Equal laws on Borel sets
+   need (b4)'s route through `MeasureUnique`.
+5. AHS's everywhere form (L7): set `Yₙ` and `Y` to `0` on the null set
+   `ae_null` of L5, decided by `LEM`. That set is measurable, so the maps
+   stay measurable, and the distribution functions change by a null set
+   only.
+
+**Lemmas in build order.**
+
+```coq
+(* in a section over `{Univalence} `{ExcludedMiddle} *)
+Definition law_quantile (Q : (R -> HProp) -> R) `{!IsProbabilityMeasure Q} : R -> R
+  := quantile (distribution_function Q) (distribution_mono Q) (distribution_lim_neg Q)
+       (distribution_lim_pos Q).
+Example law_quantile_at (Q : (R -> HProp) -> R) `{!IsProbabilityMeasure Q}
+  : law_quantile Q
+    = quantile (distribution_function Q) (distribution_mono Q) (distribution_lim_neg Q)
+        (distribution_lim_pos Q)
+  := idpath.
+Lemma lt_of_lt_quantile (Q : (R -> HProp) -> R) `{!IsProbabilityMeasure Q} (u y : R)
+  (p : open_interval 0 1 u) (h : y < law_quantile Q u)
+  : distribution_function Q y < u.
+Lemma le_of_quantile_lt (Q : (R -> HProp) -> R) `{!IsProbabilityMeasure Q} (u y : R)
+  (p : open_interval 0 1 u) (h : law_quantile Q u < y)
+  : u ≤ distribution_function Q y.
+Lemma lt_of_quantile_lt (Q : (R -> HProp) -> R) `{!IsProbabilityMeasure Q} (u y : R)
+  (p : open_interval 0 1 u) (hu : forall j, u <> distribution_function Q (grid_point j))
+  (h : law_quantile Q u < y)
+  : u < distribution_function Q y.
+
+(* adding (Q : nat -> (R -> HProp) -> R) `{forall n, IsProbabilityMeasure (Q n)}
+   (Q0 : (R -> HProp) -> R) `{!IsProbabilityMeasure Q0}
+   (hF : forall t, continuity_pt (distribution_function Q0) t
+         -> Un_cv (fun n => distribution_function (Q n) t) (distribution_function Q0 t)) *)
+Theorem quantile_converges (u : R) (p : open_interval 0 1 u)
+  (hu : forall j, u <> distribution_function Q0 (grid_point j))
+  : Un_cv (fun n => law_quantile (Q n) u) (law_quantile Q0 u).
+(* adding `{HasTrChoice 0 nat} *)
+Theorem quantile_converges_ae
+  : ae (pmeasure unit_uniform)
+      (fun u => Un_cv (fun n => law_quantile (Q n) u) (law_quantile Q0 u)).
+
+(* back in the first section *)
+Theorem skorokhod `{HasTrChoice 0 nat} (Q : nat -> (R -> HProp) -> R)
+  `{forall n, IsProbabilityMeasure (Q n)} (Q0 : (R -> HProp) -> R) `{!IsProbabilityMeasure Q0}
+  (w : weak_conv Q Q0)
+  : (forall n t, distribution_function (law unit_uniform (law_quantile (Q n))) t
+                 = distribution_function (Q n) t)
+    * (forall t, distribution_function (law unit_uniform (law_quantile Q0)) t
+                 = distribution_function Q0 t)
+    * ae (pmeasure unit_uniform)
+        (fun u => Un_cv (fun n => law_quantile (Q n) u) (law_quantile Q0 u)).
+Theorem skorokhod_pointwise `{HasTrChoice 0 nat} (Q : nat -> (R -> HProp) -> R)
+  `{forall n, IsProbabilityMeasure (Q n)} (Q0 : (R -> HProp) -> R) `{!IsProbabilityMeasure Q0}
+  (w : weak_conv Q Q0)
+  : {Y : nat -> R -> R & {Y0 : R -> R &
+      (forall n, IsMeasurableMap (Y n)) * IsMeasurableMap Y0
+      * (forall n t, distribution_function (law unit_uniform (Y n)) t
+                     = distribution_function (Q n) t)
+      * (forall t, distribution_function (law unit_uniform Y0) t = distribution_function Q0 t)
+      * (forall u, Un_cv (fun n => Y n u) (Y0 u))}}%type.
+```
+
+These are L1–L7 in order. Tested by hand on `Fₙ` uniform on
+`(0, 1 + 1/n)`, where `qₙ(u) = u (1 + 1/n) → u`.
+
+**Already in Quince.** `Statistics/QuantileLaw.v`: `quantile`,
+`quantile_spec`, `quantile_le`, `le_of_quantile_le`, `measurable_quantile`,
+`quantile_law_distribution`; `Probability/UnitUniform.v`: `unit_uniform`;
+`Probability/DistributionFunction.v`: `distribution_mono`,
+`distribution_lim_neg`, `distribution_lim_pos`,
+`distribution_right_continuous` (the right-continuity that
+`le_of_quantile_le` asks for); `Analysis/MonotoneContinuity.v`:
+`monotone_continuity_point`; `Measure/RealDense.v`: `grid_point`,
+`grid_point_between`; `Measure/LebesgueBorel.v`: `lebesgue_point`;
+`Measure/AlmostEverywhere.v`: `ae` (a record carrying its null set
+`ae_null`); `Measure/AELimit.v`: `ae_countable`;
+`Probability/WeakConverse.v`: `weak_conv_iff_distribution`. Section 6's
+Convergence in distribution (c2), countable atoms, is not needed on this
+route.
+
+**Obstacles.** `LEM` decides the order comparisons and step 5's case
+split. `HasTrChoice 0 nat` enters through `quantile_law_distribution` and
+`ae_countable`. In a `{_ & _ * _}` type write `%type` or `prod`
+(`pitfalls.md`, Notations).
+
+**Split.** One session, `Statistics/Skorokhod.v`. Locators: Durrett
+pp. 118–119; Gentle p. 88; AHS p. 25.
+
+**Faults in the source.** None found. Durrett's countability argument is
+sound; step 2 replaces it only to avoid enumerating a countable set.
+
+**Checked against.** Gentle, p. 88 (rendered pages); Durrett, pp. 118–119
+(rendered pages); Avigad, Hölzl and Serafin, p. 25 (rendered pages). The
+Quince declarations named were found by `git grep` at `ff165b0d`; the
+statements typecheck at `2c4ebfcd`, with their proofs `Admitted` unless a
+proof is shown, in a scratch file outside the repository.
+
+## Characteristic functions (c3c)
+
+Durrett, Theorem 3.3.17 (ii), pp. 132–133, and Mathlib's
+`isTightMeasureSet_of_tendsto_charFun` both give complete proofs, and
+Quince's `CharFnTight.tight_of_char_fn` is the same proof with a limit
+known to be a characteristic function. So this section is short. The one
+missing piece is bounded convergence when the limit is only measurable.
+
+**Statements.**
+
+- F1. Mathlib `LevyConvergence.lean`, `isTightMeasureSet_of_tendsto_charFun`,
+  line 44: on a finite-dimensional real inner product space, if
+  `charFun (μ n) t → f t` for every `t` and `f` is continuous at `0`, then
+  `{μ n}` is tight. On `R` this is the row.
+- F2. Durrett, Theorem 3.3.17 (ii), p. 132: if `φₙ(t)` converges
+  pointwise to a limit `φ(t)` that is continuous at `0`, then the `μₙ` are
+  tight, and they converge weakly to the measure with characteristic
+  function `φ`. The tightness part is on pp. 132–133.
+
+Quince form: only the real parts need converge, to a real `f`
+continuous at `0`. This is weaker than F1's hypothesis, as
+`tight_of_char_fn`'s is.
+
+**Route.**
+
+1. `f 0 = 1`, since `Re φₙ(0) = 1` (`char_fn_0`) and limits are unique.
+2. Bounded convergence to an arbitrary pointwise limit `g` (L1): `g` is
+   measurable (`measurable_real_lim`) and bounded, so `piece g a b` is
+   integrable (`integrable_piece`), and `dominated_convergence` applies
+   exactly as in `riemann_bounded_convergence`, without
+   `RiemannInt g`.
+3. If `g ≤ c` on `[a, b)`, then `∫ piece g ≤ c (b - a)` (L2), so the Riemann
+   integrals of `1 - Re φₙ` over `[-u, u]` are eventually below
+   `2u · ε/4 + ε'` (L3). Choose `u` from the continuity of `f` at `0`.
+4. Then follow `tight_of_char_fn`'s proof with this eventual bound in
+   place of `I₀`: `truncation_bound` for `n ≥ K` and `tail_small_finite`
+   for `n < K`.
+
+**Lemmas in build order.**
+
+```coq
+(* in a section over `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} *)
+Theorem riemann_bounded_limit (f : nat -> R -> R) (g : R -> R)
+  (cf : forall n x, continuity_pt (f n) x)
+  (B : R) (hb : forall n x, Rabs (f n x) ≤ B) (hl : forall x, Un_cv (fun n => f n x) (g x))
+  (a b : R) (hab : a ≤ b) (pf : forall n, Riemann_integrable (f n) a b)
+  : Un_cv (fun n => RiemannInt (f n) a b (pf n)) (integral lebesgue (piece g a b)).
+Lemma integral_piece_le (g : R -> R) (a b c : R)
+  `{!IsIntegrable lebesgue (piece g a b)} (hab : a ≤ b) (hg : forall y, a ≤ y -> y < b -> g y ≤ c)
+  : integral lebesgue (piece g a b) ≤ c * (b - a).
+Lemma riemann_bounded_limsup (f : nat -> R -> R) (g : R -> R)
+  (cf : forall n x, continuity_pt (f n) x)
+  (B : R) (hb : forall n x, Rabs (f n x) ≤ B) (hl : forall x, Un_cv (fun n => f n x) (g x))
+  (a b c : R) (hab : a ≤ b) (hg : forall y, a ≤ y -> y < b -> g y ≤ c)
+  (pf : forall n, Riemann_integrable (f n) a b) (eps : R) (he : 0 < eps)
+  : merely {K : nat & forall n, (K <= n)%nat -> RiemannInt (f n) a b (pf n) < c * (b - a) + eps}.
+
+(* adding (Q : nat -> (R -> HProp) -> R) `{forall n, IsProbabilityMeasure (Q n)} *)
+Lemma char_limit_0 (f : R -> R)
+  (hc : forall t, Un_cv (fun n => Re (char_fn (Q n) t)) (f t))
+  : f 0 = 1.
+Theorem tight_of_char_limit (f : R -> R) (cf : continuity_pt f 0)
+  (hc : forall t, Un_cv (fun n => Re (char_fn (Q n) t)) (f t))
+  : tight Q.
+```
+
+These are L1–L5. No numeric test applies, since L5 is a tightness
+statement; L1 is `riemann_bounded_convergence` with its continuity
+hypothesis on `g` dropped.
+
+**Already in Quince.** `Measure/RiemannBoundedConvergence.v`:
+`riemann_bounded_convergence` (the model for L1);
+`Measure/DominatedConvergence.v`: `dominated_convergence`,
+`integrable_dominated_limit`; `Measure/MeasurableLimit.v`:
+`measurable_real_lim`; `Measure/LebesgueRiemann.v`: `integrable_piece`;
+`Measure/LebesgueContinuous.v`: `lebesgue_riemann_continuous`;
+`Statistics/CharFnTight.v`: `tight`, `tight_of_char_fn` (the model for
+L5), `tail_small_finite`; `Statistics/TruncationBound.v`:
+`truncation_bound`; `Statistics/CharacteristicFunction.v`: `char_fn_0`.
+
+A corollary, not part of the row: with `tight_subseq`, `char_fn_weak`,
+`levy_uniqueness` and `Un_cv_of_subseq`, L5 gives the rest of Durrett's
+3.3.17 (ii), that `f` is the real part of a characteristic function and
+the `Qₙ` converge weakly to its law. It needs the imaginary parts to
+converge too. The hint proposes no row for it.
+
+**Obstacles.** `HasTrChoice 0 nat`, through `integrable_piece` and
+`lebesgue_riemann_continuous`, as in (c3b).
+
+**Split.** One session, beside `CharFnTight` (L1–L3 in
+`Measure/RiemannBoundedConvergence.v` or a new Measure file, L4–L5 in a
+Statistics file). Locators: Mathlib `LevyConvergence.lean` line 44;
+Durrett pp. 132–133.
+
+**Checked against.** Durrett, p. 132 (page text), pp. 132–133 (rendered
+pages); Mathlib at `56a00585`. The Quince declarations named were found by
+`git grep` at `ff165b0d`; the statements typecheck at `2c4ebfcd`, with their
+proofs `Admitted` unless a proof is shown, in a scratch file outside the
+repository.
+
+## Characteristic functions (c4b)
+
+**Statements.**
+
+- F1. Mathlib `LevyConvergence.lean`,
+  `ProbabilityMeasure.tendsto_iff_tendsto_charFun`, line 214: on a
+  finite-dimensional real inner product space `E`, probability measures
+  `μ n` converge weakly to `μ₀` if and only if
+  `charFun (μ n) t → charFun μ₀ t` for every `t : E`.
+- F2. Mathlib `IntegralCharFun.lean`,
+  `measureReal_abs_dual_gt_le_integral_charFunDual`, line 153: for a
+  probability measure `μ` on a real normed space `E`, `L : StrongDual ℝ E`
+  and `r > 0`,
+  `μ.real {x | r < |L x|} ≤ 2⁻¹ * r * ‖∫ t in -2 * r⁻¹..2 * r⁻¹, 1 - charFunDual μ (t • L)‖`.
+- F3. Durrett, Theorem 3.10.5, p. 200: random vectors `Xₙ ⇒ X_∞` if and
+  only if `φₙ(t) → φ_∞(t)`. Theorem 3.10.6 (Cramér–Wold), p. 200:
+  `θ · Xₙ ⇒ θ · X_∞` for every `θ ∈ R^d` suffices.
+
+Durrett's proof of 3.10.5 reduces to tightness of the coordinates and
+then argues "as in the proof of Theorem 3.3.17". That needs Helly's
+theorem in `R^d` (Theorem 3.10.3, p. 199, whose last step is left to the
+reader) and uniqueness (Theorem 3.10.4, p. 199). Mathlib's proof
+(`tendsto_of_tendsto_charFun`, line 201) uses tightness (line 44) and
+`tendsto_of_tight_of_separatesPoints` (line 152), which rests on
+Prokhorov's compactness theorem. Quince has none of these in `R^d`.
+
+Quince form and departures:
+
+- `E` is `Fin d -> R` with `dot`. Quince has no class of
+  finite-dimensional inner product spaces with a Borel σ-algebra
+  (`git grep` finds only `LinearAlgebra/InnerProduct.IsInnerProduct`),
+  and every such space is isometric to this one.
+- F2 holds for any measurable `L : X -> R` on any probability space,
+  with no norm. It is `truncation_bound` for the law of `L`, and its
+  proof is one line (L4, with proof).
+- Weak convergence is tested on bounded continuous `g` for the sup
+  metric, the topology of `Measure/VecGrid`'s local `open_vec`.
+
+**Route.** Tightness and Stone–Weierstrass, with no Helly and no
+separate uniqueness theorem. The idea follows the (b2) plan of the
+parent hint (`CharFnCompact`) and the shape of Mathlib's
+`tendsto_of_tight_of_separatesPoints`.
+
+1. Definitions (L1–L3): `weak_conv_vec`; `char_fn_vec Q t` is the
+   characteristic function of the law of `t · x` at `1`, so its parts are
+   `E cos (t · x)` and `E sin (t · x)` (L6).
+2. The easy direction (L9): `cos (t · x)` and `sin (t · x)` are bounded
+   and continuous.
+3. Tightness (L10–L12): `φ` of the law of `t · x` at `s` is `char_fn_vec`
+   at `s t` (L7), so each coordinate's characteristic functions converge,
+   and `tight_of_char_fn` makes each coordinate tight. A union bound over
+   the `d` coordinates gives one box `[-M, M]^d` carrying `1 - ε` of every
+   `Qₙ`; enlarge `M` for `Q0` by `tail_small`.
+4. Approximation on a box (L13–L17). Put
+   `uᵢ(x) = cos (c xᵢ + c (M + 1))` with `c = π/(2(M + 1))`, which is
+   `CharFnInterval.ucos` in each coordinate. The polynomials in the `uᵢ`
+   (`IsCosPolyVec`) form a function algebra on the compact box
+   `[-(M + 1), M + 1]^d` (`compact_box`, as a subtype like
+   `ExpSpan.box_space`). It contains the constants and separates points,
+   because each `ucos` is strictly decreasing there (`ucos_decreasing`).
+   So `stone_weierstrass` gives `p` within `ε` of `g` on the box. Off the
+   box each `uᵢ(xᵢ)` is a value `uᵢ(yᵢ)` with `yᵢ` in the interval
+   (`ucos_value`), so `p(x) = p(y)` for a `y` in the box (L15), and
+   `|p| ≤ B + ε` everywhere. Products of cosines are cosine sums
+   (`cos_mult_cos`), so `p` is a `cosine_sum_vec` (L14).
+5. Convergence on cosine sums (L18):
+   `E cos (w · x + b) = cos b Re φ(w) - sin b Im φ(w)`, which is linear
+   in the list.
+6. The theorem (L19): split `|Eₙ g - E₀ g|` into `|Eₙ (g - p)|`,
+   `|Eₙ p - E₀ p|` and `|E₀ (p - g)|`. The outer two are at most
+   `ε + 2 (B + ε) ε` by the box bound, as in
+   `CharFnCompact.expectation_near_poly`. The iff (L20) adds step 2.
+   Cramér–Wold (L21): weak convergence of each line gives convergence of
+   `char_fn_vec` at every `t` by `char_fn_weak` at `s = 1`.
+
+**Lemmas in build order.**
+
+L1–L4. Definitions and the functional truncation bound:
+
+```coq
+(* with the local instance  #[local] Instance open_vec_scratch (n : nat)
+   : Open (Fin n -> R) := open_metric sup_dist,  as Measure/VecGrid's open_vec *)
+Definition weak_conv_vec `{Univalence} `{ExcludedMiddle} {d : nat}
+  (Q : nat -> ((Fin d -> R) -> HProp) -> R) (Q0 : ((Fin d -> R) -> HProp) -> R) : Type
+  := forall g : (Fin d -> R) -> R, IsContinuous g -> forall c : R, (forall x, Rabs (g x) ≤ c)
+     -> Un_cv (fun n => expectation (Q n) g) (expectation Q0 g).
+Definition char_fn_vec `{Univalence} `{ExcludedMiddle} {d : nat}
+  (Q : ((Fin d -> R) -> HProp) -> R) (t : Fin d -> R) : C
+  := char_fn (law Q (fun x => dot t x)) 1.
+Definition tight_vec {d : nat} (Q : nat -> ((Fin d -> R) -> HProp) -> R) : Type
+  := forall i : Fin d, tight (fun n => law (Q n) (fun x => x i)).
+
+(* in a section over `{Univalence} `{ExcludedMiddle} {X : Type} `{IsSigmaAlgebra X}
+   (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P} (L : X -> R) `{!IsMeasurableMap L} *)
+Theorem truncation_bound_functional (u I : R) (hu : 0 < u)
+  (hI : is_integral (fun t => 1 - Re (char_fn (law P L) t)) (- u) u I)
+  : P (level_gt (fun x => Rabs (L x)) (2 / u)) ≤ / u * I.
+Proof.
+  exact (truncation_bound (law P L) (IsProbabilityMeasure0 := isprobabilitymeasure_law P L)
+           u I hu hI).
+Qed.
+```
+
+L5–L12. Lines, the easy direction, tightness:
+
+```coq
+(* in a section over `{Univalence} `{ExcludedMiddle} {d : nat} *)
+Lemma measurable_dot_l (t : Fin d -> R) : IsMeasurableMap (fun x : Fin d -> R => dot t x).
+Lemma char_fn_vec_line (Q : ((Fin d -> R) -> HProp) -> R) `{!IsProbabilityMeasure Q}
+  (t : Fin d -> R) (s : R)
+  : char_fn (law Q (fun x => dot t x)) s = char_fn_vec Q (fun i => s * t i).
+Lemma char_fn_vec_parts (Q : ((Fin d -> R) -> HProp) -> R) `{!IsProbabilityMeasure Q}
+  (t : Fin d -> R)
+  : char_fn_vec Q t
+    = Build_C (expectation Q (fun x => cos (dot t x))) (expectation Q (fun x => sin (dot t x))).
+(* adding (Q : nat -> ((Fin d -> R) -> HProp) -> R) `{forall n, IsProbabilityMeasure (Q n)}
+   (Q0 : ((Fin d -> R) -> HProp) -> R) `{!IsProbabilityMeasure Q0} *)
+Theorem char_fn_vec_weak (w : weak_conv_vec Q Q0) (t : Fin d -> R)
+  : Un_cv (fun n => Re (char_fn_vec (Q n) t)) (Re (char_fn_vec Q0 t))
+    * Un_cv (fun n => Im (char_fn_vec (Q n) t)) (Im (char_fn_vec Q0 t)).
+Lemma weak_conv_line
+  (hc : forall t, Un_cv (fun n => Re (char_fn_vec (Q n) t)) (Re (char_fn_vec Q0 t))
+                  * Un_cv (fun n => Im (char_fn_vec (Q n) t)) (Im (char_fn_vec Q0 t)))
+  `{HasTrChoice 0 nat} (t : Fin d -> R)
+  : weak_conv (fun n => law (Q n) (fun x => dot t x)) (law Q0 (fun x => dot t x)).
+Theorem tight_vec_of_char_fn `{HasTrChoice 0 nat}
+  (hc : forall t, Un_cv (fun n => Re (char_fn_vec (Q n) t)) (Re (char_fn_vec Q0 t)))
+  : tight_vec Q.
+Lemma tight_vec_box (ht : tight_vec Q) (eps : R) (he : 0 < eps)
+  : merely {M : R & forall n,
+      Q n (fun x => Build_HProp (~ vec_box (fun _ => - M) (fun _ => M) x)) < eps}.
+```
+
+L13–L18. Cosine sums and the box approximation:
+
+```coq
+Fixpoint cosine_sum_vec {d : nat} (l : list (R * ((Fin d -> R) * R))) (x : Fin d -> R) : R
+  := match l with
+     | nil => 0
+     | (c, (w, b)) :: l' => c * cos (dot w x + b) + cosine_sum_vec l' x
+     end.
+Example cosine_sum_vec_nil {d : nat} (x : Fin d -> R) : cosine_sum_vec nil x = 0 := idpath.
+Inductive IsCosPolyVec {d : nat} (c s : R) : ((Fin d -> R) -> R) -> Type :=
+| cospoly_const (k : R) : IsCosPolyVec c s (fun _ => k)
+| cospoly_coord (i : Fin d) : IsCosPolyVec c s (fun x => cos (c * x i + s))
+| cospoly_plus (p q : (Fin d -> R) -> R)
+    : IsCosPolyVec c s p -> IsCosPolyVec c s q -> IsCosPolyVec c s (fun x => p x + q x)
+| cospoly_mult (p q : (Fin d -> R) -> R)
+    : IsCosPolyVec c s p -> IsCosPolyVec c s q -> IsCosPolyVec c s (fun x => p x * q x).
+
+(* in a section over `{Funext} `{ExcludedMiddle} {d : nat} *)
+Lemma cospoly_cosine_sum_vec (c s : R) (p : (Fin d -> R) -> R) (hp : IsCosPolyVec c s p)
+  : {l : list (R * ((Fin d -> R) * R)) & forall x, p x = cosine_sum_vec l x}.
+Lemma cospoly_box_value (M : R) (hM : 0 ≤ M) (p : (Fin d -> R) -> R)
+  (hp : IsCosPolyVec (pi / ((M + 1) + (M + 1))) (pi / ((M + 1) + (M + 1)) * (M + 1)) p)
+  (x : Fin d -> R)
+  : {y : Fin d -> R & prod (vec_box (fun _ => - (M + 1)) (fun _ => M + 1) y) (p y = p x)}.
+
+(* in a section over `{Univalence} `{ExcludedMiddle} {d : nat} *)
+Theorem approx_cosine_sum_vec (g : (Fin d -> R) -> R) `{!IsContinuous g} (B : R)
+  (hB : forall x, Rabs (g x) ≤ B) (M eps : R) (hM : 0 ≤ M) (he : 0 < eps)
+  : merely {l : list (R * ((Fin d -> R) * R)) &
+      prod (forall x, vec_box (fun _ => - M) (fun _ => M) x -> Rabs (cosine_sum_vec l x - g x) ≤ eps)
+           (forall x, Rabs (cosine_sum_vec l x) ≤ B + eps)}.
+(* adding Q and Q0 as above *)
+Lemma expectation_cosine_sum_vec_cv
+  (hc : forall t, Un_cv (fun n => Re (char_fn_vec (Q n) t)) (Re (char_fn_vec Q0 t))
+                  * Un_cv (fun n => Im (char_fn_vec (Q n) t)) (Im (char_fn_vec Q0 t)))
+  (l : list (R * ((Fin d -> R) * R)))
+  : Un_cv (fun n => expectation (Q n) (cosine_sum_vec l))
+      (expectation Q0 (cosine_sum_vec l)).
+```
+
+L19–L21. The theorem, the iff and Cramér–Wold:
+
+```coq
+(* in the section of L5–L12 *)
+Theorem levy_continuity_vec `{HasTrChoice 0 nat}
+  (hc : forall t, Un_cv (fun n => Re (char_fn_vec (Q n) t)) (Re (char_fn_vec Q0 t))
+                  * Un_cv (fun n => Im (char_fn_vec (Q n) t)) (Im (char_fn_vec Q0 t)))
+  : weak_conv_vec Q Q0.
+Corollary levy_continuity_vec_iff `{HasTrChoice 0 nat}
+  : weak_conv_vec Q Q0
+    <-> (forall t, Un_cv (fun n => Re (char_fn_vec (Q n) t)) (Re (char_fn_vec Q0 t))
+                   * Un_cv (fun n => Im (char_fn_vec (Q n) t)) (Im (char_fn_vec Q0 t))).
+Corollary cramer_wold `{HasTrChoice 0 nat}
+  (hw : forall t : Fin d -> R,
+        weak_conv (fun n => law (Q n) (fun x => dot t x)) (law Q0 (fun x => dot t x)))
+  : weak_conv_vec Q Q0.
+Example dot_fin_0 (t x : Fin 0 -> R) : dot t x = 0 := idpath.
+```
+
+When typechecked, L19–L21 sat before L13–L18 in one section; a session
+builds them after L18. L4 is proved; it is the row's second clause.
+Test: in dimension `1`, L19 is `levy_continuity` up to the identification
+`dot t x = t x`, which is a check on the statement's shape, not a proof.
+
+**Already in Quince.**
+
+- `Statistics/TruncationBound.v`: `truncation_bound`;
+  `Probability/RandomVariable.v`: `law`, `isprobabilitymeasure_law`.
+- `Statistics/CharFnTight.v`: `tight`, `tight_of_char_fn`;
+  `Statistics/CharFnContinuity.v`: `tail_small`;
+  `Statistics/CharacteristicFunction.v`: `char_fn_weak`;
+  `Statistics/CharFnAffine.v`: `char_fn_scale`.
+- `Probability/StoneWeierstrass.v`: `stone_weierstrass`;
+  `Topology/CompactBox.v`: `compact_box`; `DeepLearning/ExpSpan.v`:
+  `box_space`, `exp_span_dense` (the model for a box as a compact
+  subtype); `Statistics/CharFnInterval.v`: `ucos`, `ucos_decreasing`,
+  `ucos_value`, `approx_poly_cos` (the one-dimensional step 4);
+  `Statistics/CharFnCompact.v`: `expectation_near_poly`,
+  `char_fn_eq_compact`; `Analysis/CosineSum.v`: `cosine_sum`,
+  `cos_mult_cos`.
+- `Measure/VecGrid.v`: `measurable_vec_continuous`;
+  `Measure/VecSigma.v`: `measurable_vec_coord`;
+  `LinearAlgebra/DotProduct.v`: `dot`;
+  `Probability/LebesgueExpectation.v`: `expectation_law`.
+
+Quince lacks every statement of the row, any characteristic function on
+`R^d`, and weak convergence on `R^d`. It also lacks the multivariate
+Helly theorem and the multivariate inversion formula, which this route
+does not need. `Measure/VecBoxUnique.measure_vec_unique` would give
+uniqueness of laws on `R^d` from L19 if a later row wants it.
+
+**Obstacles.**
+
+- The topology on `Fin d -> R` is a local instance in each file
+  (`BoxContinuous`, `VecGrid`, `CompactBox`, `SupContinuous`); the new
+  files declare the same `open_metric sup_dist`, so that
+  `measurable_vec_continuous` and `compact_box` apply by conversion.
+- `stone_weierstrass` on a subtype of `Fin d -> R`: follow `ExpSpan`, and
+  read its universe note at `exp_span_dense` first. The parent's Landed
+  (b2) note says `stone_weierstrass` took the subtype of `R` with the
+  compactness term inline; a separate lemma `IsCompact (⊤ : box -> HProp)`
+  fails (`pitfalls.md`, Universes: diagnosis and sections).
+- `%type` or `prod` in `{_ & _ * _}`: a `%type` around a term reaches
+  into `- (M + 1)` and fails with "has type R while it is expected to
+  have type Type", as in L15's first attempt (`pitfalls.md`, Notations).
+- `HasTrChoice 0 nat` through `tight_of_char_fn`.
+
+**Split.**
+
+- (c4b1) L1–L12: definitions, the functional truncation bound, lines,
+  the easy direction, tightness and the box. One session,
+  `Statistics/CharFnVec.v`. Locators: Mathlib `IntegralCharFun.lean`
+  line 153; Durrett p. 200.
+- (c4b2) L13–L17: `cosine_sum_vec`, `IsCosPolyVec` and the box
+  approximation. One session, an Analysis file for L13–L15 and
+  `Statistics/CharFnVecApprox.v`. Locators: none beyond the parent's
+  (b2) plan; Durrett p. 199 for the role of the box.
+- (c4b3) L18–L21: convergence on cosine sums, the continuity theorem,
+  the iff and Cramér–Wold. One session, `Statistics/LevyContinuityVec.v`.
+  Locators: Mathlib `LevyConvergence.lean` lines 201 and 214; Durrett
+  p. 200.
+
+**Faults in the source.** None found. Durrett leaves the last step of
+Theorem 3.10.3 to the reader ("We leave it to the reader to check that
+Fₙ ⇒ F", p. 199); this route does not use that theorem.
+
+**Checked against.** Mathlib at `56a00585`; Durrett, pp. 199–200 (page
+text). The Quince declarations named were found by `git grep` at `ff165b0d`;
+the statements typecheck at `2c4ebfcd`, with their proofs `Admitted` unless
+a proof is shown, in a scratch file outside the repository.
+
 ## The delta method
 
 **Statements.** Gentle, Theorem 1.46 (p. 94): if `aₙ (Xₙ - bₙ) → X`
