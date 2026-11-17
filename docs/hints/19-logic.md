@@ -24,6 +24,386 @@ unscoped indices, where a fresh variable always exists. Where a proof
 in those texts needs freshness, the hint says how the scoped version
 replaces it.
 
+## Propositional and first-order logic (b2)
+
+Complete Heyting algebras on a preorder. The section "Propositional and first-order logic" has
+no hint in this file: its hint was deleted when the first node landed.
+This hint and the next start it again, before "Cut elimination".
+
+Ready now: (b) is present (`Logic/HeytingPreorder`, `Logic/Lindenbaum`).
+The row is a definition and three one-line consequences.
+
+**Statements.**
+
+- F1. FKW, Definition 66, p. 23. A Heyting algebra is a preorder
+  `(H, ≤)` with `0`, `⊓`, `⊔`, `⇒` such that `0 ≤ x`;
+  `z ⊓ x ≤ y ↔ z ≤ x ⇒ y`; `z ≤ x ∧ z ≤ y ↔ z ≤ x ⊓ y`;
+  `x ≤ z ∧ y ≤ z ↔ x ⊔ y ≤ z`. It is complete if there is
+  `⨅ : (H → ℙ) → H` with `(∀ y ∈ P. x ≤ y) ↔ x ≤ ⨅ P`.
+- F2. Same paragraph: `⨆ P := ⨅ (λx. ∀ y ∈ P. y ≤ x)` satisfies
+  `(∀ y ∈ P. y ≤ x) ↔ ⨆ P ≤ x`.
+- F3. FKW p. 23, next paragraph: `⨅_i F i := ⨅ (λx. ∃i. x = F i)` and
+  `⨆_i F i := ⨆ (λx. ∃i. x = F i)`; equations hold only up to
+  `x ≡ y := x ≤ y ∧ y ≤ x`.
+
+**Route.**
+
+1. Extend Quince's `IsHeytingPreorder` with the meet of a predicate (F1).
+   Quince's class has a top, which FKW's lacks; keep it, since
+   `Logic/Lindenbaum` supplies `⊥ → ⊥`.
+2. F2: `x` is an upper bound of `P` iff `x` lies in the predicate of upper
+   bounds, so `⨆ P ≤ x` by the meet's lower-bound property, and conversely
+   each `y ∈ P` is below every upper bound, hence below their meet.
+3. F3: unfold to F1 and F2 through the image predicate, using
+   `hexists` for "∃i".
+
+**Lemmas in build order.**
+
+1. The class (F1); a predicate's meet is a lower bound.
+
+```coq
+Class IsCompleteHeytingPreorder (H : Type) `{Le H, Meet H, Join H, Top H, Bot H}
+  (imp : H -> H -> H) (pinf : (H -> HProp) -> H) := {
+  chp_heyting :: IsHeytingPreorder H imp ;
+  chp_pinf : forall (P : H -> HProp) (x : H), (forall y, P y -> x ≤ y) <-> x ≤ pinf P }.
+
+Lemma chp_pinf_lower (P : L -> HProp) (y : L) (p : P y) : pinf P ≤ y.
+```
+
+2. Joins from meets (F2).
+
+```coq
+Definition chp_ub (P : L -> HProp) (x : L) : HProp
+  := Build_HProp (forall y, P y -> y ≤ x).
+Definition psup (P : L -> HProp) : L := pinf (chp_ub P).
+Theorem psup_spec (P : L -> HProp) (x : L) : (forall y, P y -> y ≤ x) <-> psup P ≤ x.
+```
+
+3. Families (F3).
+
+```coq
+Definition chp_image {I : Type} (F : I -> L) (x : L) : HProp
+  := Build_HProp (hexists (fun i => x = F i)).
+Definition finf {I : Type} (F : I -> L) : L := pinf (chp_image F).
+Definition fsup {I : Type} (F : I -> L) : L := psup (chp_image F).
+Theorem finf_spec {I : Type} (F : I -> L) (x : L) : (forall i, x ≤ F i) <-> x ≤ finf F.
+Theorem fsup_spec {I : Type} (F : I -> L) (x : L) : (forall i, F i ≤ x) <-> fsup F ≤ x.
+```
+
+4. Instances. The one-point preorder, with a real proof
+   (`repeat constructor; intros; try exact _; try exact tt.`):
+
+```coq
+Example iscompleteheytingpreorder_unit
+  : IsCompleteHeytingPreorder Unit (fun _ _ => tt) (fun _ => tt).
+```
+
+   `HProp` under `PropResizing`, the meet of `P` being "every member of `P`
+   holds", resized:
+
+```coq
+Definition hprop_pinf `{Funext} `{PropResizing} (P : HProp -> HProp) : HProp
+  := let s := issmall_hprop (forall Q : HProp, P Q -> Q) _ in
+     @Build_HProp (smalltype _ (IsSmall := s))
+       (istrunc_equiv_istrunc _ (equiv_smalltype _)^-1).
+Theorem hprop_pinf_spec (P : HProp -> HProp) (x : HProp)
+  : (forall y, P y -> x ≤ y) <-> x ≤ hprop_pinf P.
+```
+
+**Already in Quince.** `Logic/HeytingPreorder`: `IsHeytingPreorder`
+(fields `hpo_*`, with `hpo_imp_intro`, `hpo_imp_elim`).
+`OrderTheory/PreorderLattice`: `IsLatticePreorder`; `OrderTheory/PreorderHeyting`:
+`lp_imp_quot`, `isbooleanalgebra_lp_quot`; its header records that FKW
+call a Heyting algebra Boolean when `(x ⇒ y) ⇒ x ≤ x` (p. 25).
+`Hierarchy/CompleteLattice`: `IsCompleteLattice`, set-level, with `Sup`
+over families indexed by a parameter universe. `Logic/Lindenbaum`:
+`nd_le`, `islatticepreorder_nd`. The names proposed here were checked with
+`git grep -w` at `f34319d0`: none occurs.
+
+**Obstacles.**
+
+- Universes (`pitfalls.md`, Universes). FKW's `ℙ` is Coq's impredicative
+  `Prop`, so the meet of a predicate on `H` is unproblematic there. In
+  Quince the meet of a predicate on a type of predicates does not land
+  among those predicates: a `Fail` check records that
+  `fun P x => Build_HProp (forall S : X -> HProp, P S -> S x)` cannot have
+  type `let T := X -> HProp in (T -> HProp) -> T` (universe inconsistency),
+  and that the resized version typechecks. So F1 as the row states it
+  makes the MacNeille completion in (b3) depend on `PropResizing`.
+- Predicative alternative, for the planner and not a rewording: (b3) uses
+  only meets and joins of families indexed by closed terms, and finite
+  meets of contexts. A class with family meets and joins over a parameter
+  universe, as `IsCompleteLattice` has, would make the completion work
+  without resizing, because the intersection of a family of down-complete
+  sets indexed by a small type stays in the same universe. This is
+  inference; it was not typechecked.
+- `Le` is a `Type`-valued relation, but Quince's `IsPreOrder`
+  (`Hierarchy/Orders`) has the field `preorder_mere : forall x y,
+  IsHProp (x ≤ y)`, reached through `hpo_preorder`. That instance is what
+  lets `Build_HProp` accept `chp_ub`'s body under `Funext`.
+
+**Split.** None; one session.
+
+**Checked against.** FKW, p. 23 (rendered pages). FKW is Forster, Kirst and
+Wehr, arXiv 2006.04399v2, whose printed pages equal the PDF's; Kirst and
+Peters' page 30:N and Kirst and Hermes' page 23:N are PDF page N. The Quince
+declarations named were found by `git grep` at `a2c0a23c`; the statements
+typecheck at `f34319d0`, with their proofs `Admitted` unless a proof is
+shown, in a scratch file outside the repository.
+
+## Propositional and first-order logic (b3)
+
+Algebraic semantics and completeness through the MacNeille completion.
+
+Ready after (b2). The row's locator, "Definition 69 to Theorem 79
+(pp. 24-26)", omits two results it needs: Lemma 67 (p. 23), used in
+Fact 70's proof, and Fact 68, the MacNeille completion (pp. 23-24).
+
+**Statements.**
+
+- F1. FKW, Definition 69, p. 24. For a complete Heyting algebra `H` and an
+  interpretation of atoms `∀P. T^|P| → H`: `[[⊥]] := 0`, `[[φ ∧ ψ]] :=
+  [[φ]] ⊓ [[ψ]]`, `[[φ → ψ]] := [[φ]] ⇒ [[ψ]]`, `[[φ ∨ ψ]] := [[φ]] ⊔ [[ψ]]`,
+  `[[∀φ]] := ⨅_t [[φ[t]]]`, `[[∃φ]] := ⨆_t [[φ[t]]]`, `t` over terms;
+  `[[Γ]] := ⨅ λx. ∃φ ∈ Γ. x = [[φ]]`; `φ` is valid in `H` when
+  `x ≤ [[φ]]` for all `x`.
+- F2. Fact 70, p. 24: `Γ ⊢ φ` implies `∀σ. [[Γ[σ]]] ≤ [[φ[σ]]]` in every
+  complete Heyting algebra; Corollary 71, p. 25. Fact 75, p. 25: `Γ ⊢c φ`
+  implies `[[Γ]] ≤ [[φ]]` in every complete Boolean algebra, Boolean
+  meaning `(x ⇒ y) ⇒ x ≤ x` (p. 25).
+- F3. Lemma 67, p. 23: `x ⊓ (y ⊔ z) ≡ (x ⊓ y) ⊔ (x ⊓ z)`, and in a complete
+  algebra `x ⊓ ⨆_i F ≡ ⨆_i (λi. x ⊓ F i)`.
+- F4. Fact 68, pp. 23-24: every Heyting algebra `H` embeds in a complete
+  one `H_c` by `f` with `x ≤ y ↔ f x ≤_c f y`, preserving `0`, `⇒`, `⊓`,
+  `⊔` up to `≡`. The proof (p. 24): `L X := λx. ∀y ∈ X. x ≤ y`,
+  `U X := λx. ∀y ∈ X. y ≤ x`; `H_c := ΣX. L (U X) ⊆ X` under `⊆`;
+  `⨅_c P := ⋂ P`, `0_c := 0⇓`, `X ⊓_c Y := X ∩ Y`,
+  `X ⊔_c Y := L (U (X ∪ Y))`, `X ⇒_c Y := λx. ∀y ∈ X. x ⊓ y ∈ Y`;
+  `f x := x⇓`.
+- F5. Fact 72, p. 25, and Fact 76, p. 26: formulas under `φ ⊢ ψ` (for
+  Fact 76, any `⊢i` with the rules of intuitionistic ND, weakening and
+  Lemma 4's fresh-variable equivalences, p. 26) form a Heyting algebra.
+- F6. Lemma 73, p. 25: in the completion of the Lindenbaum algebra, with
+  `[[P t⃗]] := (P t⃗)⇓`, `[[φ]] ≡ φ⇓`. Lemma 77, p. 26, the same for `⊢i`.
+- F7. Lemma 78, p. 26 (no proof given): the MacNeille completion of a
+  Boolean algebra is Boolean.
+- F8. Theorem 74, p. 25: valid in every complete Heyting algebra implies
+  `⊢ φ`. Theorem 79, p. 26: valid in every complete Boolean algebra
+  implies `⊢c φ`.
+
+**Route.**
+
+1. Evaluate over closed terms of an arbitrary signature `S`, with an
+   environment `σ : Fin n → term S 0`, so `[[φ[σ]]]` is `aeval φ σ` and
+   the size recursion of F1 becomes structural recursion. A completeness
+   proof uses `S := hsig Sg`, whose closed terms play the role of FKW's
+   terms with free variables (FKW's variables become Henkin constants).
+2. Soundness (F2) by induction on `nd`. Disjunction and existential
+   elimination use F3; `nd_peirce` uses the Boolean inequality.
+3. The MacNeille completion (F4) of any Heyting preorder whose order is
+   propositional, with `⨅_c` the resized intersection (see Obstacles).
+   Down-complete sets are down-closed and contain `0`.
+4. Lemma 78 (F7), by this argument, written here because FKW give none:
+   let `z ∈ (X ⇒_c Y) ⇒_c X` and `u ∈ U X`; to get `z ∈ X` it suffices
+   that `z ≤ u`. Then `¬u := u ⇒ 0` lies in `X ⇒_c Y`: for `y ∈ X`,
+   `¬u ⊓ y ≤ ¬u ⊓ u ≤ 0`, and `0 ∈ Y` and `Y` is down-closed. So
+   `z ⊓ ¬u ∈ X`, hence `z ⊓ ¬u ≤ u`, so `z ≤ ¬u ⇒ u = (u ⇒ 0) ⇒ u ≤ u` by
+   the Boolean inequality with `y := 0`. The argument is constructive.
+5. The Lindenbaum preorder (F5) on closed formulas of `hsig Sg` under
+   `nd_le m 0`; Peirce's inequality in the classical mode.
+6. Lemma 73 (F6) by induction on `φ`, generalising over `σ`. The `∀`
+   case: from `ψ ⊢ φ[c; σ]` for a constant `c` fresh for `ψ` and `φ[σ]`,
+   `nd_gen_const` gives `ψ ⊢ ∀φ[σ]`; take `c` above `fcmax` of both. The
+   `∃` case uses existential elimination with a fresh constant, the dual
+   of `nd_gen_const`, which a session derives from `nd_exE` and
+   `nd_fcsub`.
+7. Completeness (F8): instantiate validity at the completion with
+   `syn_iota`; `⊤⇓ ≤ [[φ]] ≤ φ⇓` gives `⊤ ⊢ φ` over `hsig Sg` at scope 0,
+   and `nd_unhenkin` returns it to `Sg` one scope up, the form all of
+   Quince's completeness results take, since scope 0 admits empty
+   domains.
+
+**Lemmas in build order.**
+
+1. Evaluation (F1), with `ι` the interpretation of atoms.
+
+```coq
+Fixpoint aeval {n : nat} (φ : form Sg n) : (Fin n -> term Sg 0) -> L
+  := match φ with
+     | @fbot _ _ => fun σ => ⊥
+     | @fatom _ _ P ts => fun σ => ι P (fun i => subst (ts i) σ)
+     | @fimp _ _ φ ψ => fun σ => imp (aeval φ σ) (aeval ψ σ)
+     | @fand _ _ φ ψ => fun σ => aeval φ σ ⊓ aeval ψ σ
+     | @forr _ _ φ ψ => fun σ => aeval φ σ ⊔ aeval ψ σ
+     | @fall _ _ φ => fun σ => finf (pinf := pinf) (fun t : term Sg 0 => aeval φ (fin_snoc σ t))
+     | @fex _ _ φ => fun σ => fsup (pinf := pinf) (fun t : term Sg 0 => aeval φ (fin_snoc σ t))
+     end.
+
+Example aeval_fbot (σ : Fin 0 -> term Sg 0) : aeval fbot σ = ⊥ := idpath.
+
+Lemma aeval_fsubst {m : nat} (φ : form Sg m) {n : nat} (τ : Fin m -> term Sg n)
+  (σ : Fin n -> term Sg 0) : aeval (fsubst φ τ) σ = aeval φ (fun i => subst (τ i) σ).
+
+Fixpoint actx {n : nat} (Γ : list (form Sg n)) (σ : Fin n -> term Sg 0) : L
+  := match Γ with nil => ⊤ | φ :: Γ => aeval φ σ ⊓ actx Γ σ end.
+
+Definition AValid (φ : form Sg 0) : Type := forall (x : L) (σ : Fin 0 -> term Sg 0), x ≤ aeval φ σ.
+```
+
+   `actx` folds finite meets; FKW's `[[Γ]]` is the predicate meet of the
+   members, equivalent up to `≡`.
+
+2. Soundness (F2), with F3 as its first sublemmas.
+
+```coq
+Theorem aeval_sound {m : ndmode} {n : nat} {Γ : list (form Sg n)} {φ : form Sg n}
+  (d : nd m Γ φ) (hb : m = clas -> forall x y : L, imp (imp x y) x ≤ x)
+  (σ : Fin n -> term Sg 0) : actx Γ σ ≤ aeval φ σ.
+```
+
+3. The Lindenbaum preorder (F5), as local instances `le_lind := nd_le m 0`,
+   `fand`, `forr`, `fimp fbot fbot`, `fbot` on `form (hsig Sg) 0`.
+
+```coq
+Lemma isheytingpreorder_lind : IsHeytingPreorder (form (hsig Sg) 0) fimp.
+Lemma lind_peirce (hm : m = clas) (φ ψ : form (hsig Sg) 0) : fimp (fimp φ ψ) φ ≤ φ.
+```
+
+4. The completion (F4), over a Heyting preorder `X`, with
+   `hle : forall x y, IsHProp (x ≤ y)` passed explicitly. The argument is
+   redundant, since `preorder_mere` (`Hierarchy/Orders`) supplies it
+   through `hpo_preorder`; a session can drop it.
+
+```coq
+Definition mn_lower (S : X -> HProp) (x : X) : HProp := Build_HProp (forall y, S y -> x ≤ y).
+Definition mn_upper (S : X -> HProp) (x : X) : HProp := Build_HProp (forall y, S y -> y ≤ x).
+Definition macneille : Type := {S : X -> HProp & forall x, mn_lower (mn_upper S) x -> S x}.
+Definition mn_le (S T : macneille) : Type := forall x, S.1 x -> T.1 x.
+Definition mn_emb (x : X) : macneille.
+Lemma mn_emb_le (x y : X) : x ≤ y <-> mn_le (mn_emb x) (mn_emb y).
+Definition mn_bot : macneille := mn_emb ⊥.
+Definition mn_meet (S T : macneille) : macneille.
+Definition mn_join (S T : macneille) : macneille.
+Definition mn_imp (S T : macneille) : macneille.
+Lemma mn_emb_imp (x y : X)
+  : mn_le (mn_emb (imp x y)) (mn_imp (mn_emb x) (mn_emb y))
+    * mn_le (mn_imp (mn_emb x) (mn_emb y)) (mn_emb (imp x y)).
+Lemma mn_emb_join (x y : X)
+  : mn_le (mn_emb (x ⊔ y)) (mn_join (mn_emb x) (mn_emb y))
+    * mn_le (mn_join (mn_emb x) (mn_emb y)) (mn_emb (x ⊔ y)).
+```
+
+   A session adds `mn_emb_meet` and `mn_emb_bot` in the same form.
+
+5. The meet, under `PropResizing`.
+
+```coq
+Definition mn_pinf (P : macneille -> HProp) : macneille.
+Lemma mn_pinf_spec (P : macneille -> HProp) (S : macneille)
+  : (forall T, P T -> mn_le S T) <-> mn_le S (mn_pinf P).
+```
+
+6. Lemma 78 (F7), by Route step 4.
+
+```coq
+Theorem macneille_boolean (hb : forall x y : X, imp (imp x y) x ≤ x) (S T : macneille)
+  : mn_le (mn_imp (mn_imp S T) S) S.
+```
+
+7. The completion of the Lindenbaum preorder is a complete Heyting
+   preorder; the syntactic interpretation.
+
+```coq
+Lemma ishprop_nd_le : is_mere_relation F (nd_le m 0).
+Proof. intros φ ψ. exact _. Qed.
+
+Local Instance iscompleteheytingpreorder_lm
+  : IsCompleteHeytingPreorder LM (mn_imp (imp := fimp) ishprop_nd_le)
+      (mn_pinf (imp := fimp) ishprop_nd_le).
+
+Definition syn_iota (P : fol_pred (hsig Sg)) (ts : Fin (fol_pred_arity P) -> term (hsig Sg) 0)
+  : LM := mn_emb ishprop_nd_le (fatom P ts).
+```
+
+8. Lemma 73 and Lemma 77 (F6), by Route step 6.
+
+```coq
+Theorem aeval_syn {n : nat} (φ : form (hsig Sg) n) (σ : Fin n -> term (hsig Sg) 0)
+  : (aeval (imp := mn_imp (imp := fimp) ishprop_nd_le)
+       (pinf := mn_pinf (imp := fimp) ishprop_nd_le) syn_iota φ σ
+       ≤ mn_emb (imp := fimp) ishprop_nd_le (fsubst φ σ))
+    * (mn_emb (imp := fimp) ishprop_nd_le (fsubst φ σ)
+         ≤ aeval (imp := mn_imp (imp := fimp) ishprop_nd_le)
+             (pinf := mn_pinf (imp := fimp) ishprop_nd_le) syn_iota φ σ).
+```
+
+9. Theorems 74 and 79 (F8): `b := Empty` for `m := intu`, `b := Unit` for
+   `m := clas`.
+
+```coq
+Definition AValidAll `{Funext} {Sg : FolSig} (boolean : Type) (φ : form Sg 0) : Type
+  := forall (L : Type) `(Le L, Meet L, Join L, Top L, Bot L)
+       (imp : L -> L -> L) (pinf : (L -> HProp) -> L) `(!IsCompleteHeytingPreorder L imp pinf),
+       (boolean -> forall x y : L, imp (imp x y) x ≤ x) ->
+       forall ι : forall P : fol_pred Sg, (Fin (fol_pred_arity P) -> term Sg 0) -> L,
+       AValid (imp := imp) (pinf := pinf) ι φ.
+
+Theorem avalid_complete `{Funext} `{PropResizing} {Sg : FolSig} (m : ndmode) (b : Type)
+  (hb : m = clas -> b) (φ : form Sg 0) (v : AValidAll b (femb φ))
+  : merely (nd m nil (fshift φ)).
+```
+
+**Already in Quince.** `Logic/Lindenbaum`: `nd_le`,
+`islatticepreorder_nd`, `nd_imp_intro`, `nd_imp_elim`, `nd_distr`; its
+`heyting_complete` and `boolean_complete` are the quantifier-free cases,
+and its header says the paper's first-order case completes the preorder
+(Fact 68). `Logic/HeytingSemantics`: `heval`, `nd_sound` (propositional,
+quantifiers read as their bodies). `Logic/NaturalDeduction`: `nd_peirce`,
+`nd_exE`. `Logic/HenkinSig`: `hsig`, `hconst`, `fcsub`. `Logic/HenkinNd`:
+`femb`, `nd_fcsub`, `nd_gen_const`, `nd_unhenkin`. `Logic/HenkinEnum`:
+`fcmax`. `Hierarchy/FinSnoc`: `fin_snoc`.
+
+**Obstacles.**
+
+- Universes (`pitfalls.md`, Universes). The completion's meet needs
+  `PropResizing` (see (b2)); `mn_pinf` takes it, and so does
+  `avalid_complete`. Without resizing, Theorem 74 needs the family form of
+  completeness described under (b2).
+- Freshness. FKW use Lemma 4 for a fresh variable (p. 25); here a constant
+  above `fcmax` is fresh, and `nd_gen_const` needs `AllBound c Γ` and
+  `fbound c φ`, so Lemma 73 is stated on single-formula contexts, as
+  `nd_le` has.
+- Implicit arguments: `finf`, `fsup` and the `mn_*` operations do not
+  infer `pinf` or `imp`; pass `(pinf := pinf)` and
+  `(imp := fimp)` by name.
+- With `Funext` named `H`, a carrier also named `H` clashes
+  ("H already exists"), so name the carrier `L`.
+
+**Split.**
+
+- (b3x1) Evaluation, `aeval_fsubst`, Lemma 67, soundness (Lemmas 1-2).
+  FKW Definition 69, p. 24; Lemma 67, p. 23; Fact 70, p. 24;
+  Corollary 71 and Fact 75, p. 25.
+- (b3x2) The MacNeille completion and Lemma 78 (Lemmas 4-6). FKW Fact 68,
+  pp. 23-24; Lemma 78, p. 26.
+- (b3x3) The Lindenbaum preorder of closed `hsig` formulas and Lemma 73
+  (Lemmas 3, 7, 8). FKW Fact 72, Lemma 73, p. 25; Fact 76, Lemma 77,
+  p. 26.
+- (b3x4) Theorems 74 and 79 (Lemma 9). FKW pp. 25-26.
+
+**Faults in the source.** Lemma 77 (p. 26, rendered) reads "the set of all
+`ψ` with `φ ⊢i ψ`", the up-set of `φ`; Lemma 73 (p. 25), which it
+generalises, has `ψ ⊢ φ`, and only the down-set `φ⇓` is an element of the
+completion. Lemma 77 should read `ψ ⊢i φ`.
+
+**Checked against.** FKW, pp. 23, 26 (rendered pages), pp. 24–25 (page
+text). FKW is Forster, Kirst and Wehr, arXiv 2006.04399v2, whose printed
+pages equal the PDF's; Kirst and Peters' page 30:N and Kirst and Hermes'
+page 23:N are PDF page N. The Quince declarations named were found by `git
+grep` at `a2c0a23c`; the statements typecheck at `f34319d0`, with their
+proofs `Admitted` unless a proof is shown, in a scratch file outside the
+repository.
+
 ## Cut elimination
 
 **Landed (a), 2026-10-30.** `Logic/G3Structural` has `g3i_weaken`,
@@ -693,6 +1073,265 @@ pp. 5–10, 17–20 (text; pp. 10 and 19 rendered); Herbelin and Lee
 2401.13304v1, pp. 1, 10–11, text; Ferreira and Oliva, EPTCS 47,
 pp. 21–23, text, p. 22 rendered; Troelstra and van Dalen not read
 (closed); the statements typechecked at `05b6a89`.
+
+## Tarski semantics (b3b)
+
+Continues "Kripke semantics and translations": the extension lemma for a
+falsity substitute `φ⊥`.
+
+Ready now: (b3) is present (`HenkinStep`, `HenkinExtension`).
+
+**Statements.** FKW, Lemma 11, pp. 7-8, and its proof, pp. 8-9.
+
+- F1. For every closed `φ⊥` and closed `T` there is `T′ ⊇ T` that keeps
+  `φ⊥`-consistency (`T ⊢c φ⊥` whenever `T′ ⊢c φ⊥`), is deductively closed
+  and respects `→` and `∀` (clauses 1-4, p. 8).
+- F2. Step a, p. 8: `E := T ∪ {φ⊥ → φ | φ closed}` keeps
+  `φ⊥`-consistency: a context member `φ⊥ → φ` is removed by Peirce's
+  rule.
+- F3. Steps b and c: the Henkin and maximal extensions of `E` keep
+  `φ⊥`-consistency (pp. 8-9).
+
+**Route.**
+
+1. Step a, generic in the signature and scope: from
+   `fimp φ⊥ φ :: Γ ⊢c φ⊥` get `Γ ⊢c (φ⊥ → φ) → φ⊥` and apply `nd_peirce`
+   (with `ψ := φ`) and modus ponens; iterate over the context.
+2. `E` contains `φ⊥ → ⊥`, that is `¬φ⊥`. So any theory containing `E`
+   derives `φ⊥` iff it derives `⊥` (`nd_botE` one way, modus ponens with
+   `¬φ⊥` the other). Steps b and c therefore keep `φ⊥`-consistency
+   because the existing steps keep `⊥`-consistency: take
+   `Ω := omega_thy fe pe E`. This replaces FKW's sketch of step b ("in a
+   context `∆′` extending `∆` by suitable instances of `φ⊥`-explosion",
+   p. 8), which a session cannot follow as written.
+3. Clause 1: `Ω ⊢ φ⊥` gives `Ω ⊢ ⊥`, so `thy_emb E ⊢ ⊥` by
+   `omega_consistent`, so `thy_emb E ⊢ φ⊥`. Since
+   `thy_emb E ⊆ thy_explode (thy_emb T) (femb φ⊥)`, step a over `hsig Sg`
+   gives `thy_emb T ⊢ φ⊥`.
+4. Explosion for every closed `hsig` formula holds in `Ω`, from `¬φ⊥ ∈ Ω`
+   and `omega_closed`. Maximality for `φ⊥` follows from `omega_maximal`
+   through the equivalence of step 2. Clauses 2-4 are the existing
+   `omega_closed`, `omega_imp`, `omega_all`.
+
+**Lemmas in build order.**
+
+1. Step a.
+
+```coq
+Definition thy_explode {n : nat} (A : form Sg n -> Type) (φb : form Sg n) : form Sg n -> Type
+  := fun χ => A χ + {φ : form Sg n & fimp φb φ = χ}.
+
+Example thy_explode_bot {n : nat} (A : form Sg n -> Type) (φb : form Sg n)
+  : thy_explode A φb (fneg φb) := inr (fbot; idpath).
+
+Lemma nd_explode_elim {n : nat} {Γ : list (form Sg n)} {φb φ : form Sg n}
+  (d : nd clas (fimp φb φ :: Γ) φb) : nd clas Γ φb.
+
+Theorem explode_consistent {n : nat} (A : form Sg n -> Type) (φb : form Sg n)
+  (d : NdcTheory (thy_explode A φb) φb) : NdcTheory A φb.
+```
+
+2. In the section with `fe`, `pe`, `hfe`, `hpe`, `T`, `φb`, and
+   `E := thy_explode T φb`, `Ω := omega_thy fe pe E`:
+
+```coq
+Lemma thy_emb_explode (χ : form (hsig Sg) 0) (h : thy_emb E χ)
+  : thy_explode (thy_emb T) (femb φb) χ.
+
+Lemma ndc_phibot_bot {A : form (hsig Sg) 0 -> Type} (hA : A (fneg (femb φb)))
+  : (NdcTheory A (femb φb) -> NdcTheory A fbot) * (NdcTheory A fbot -> NdcTheory A (femb φb)).
+```
+
+3. Steps b and c, and clause 1.
+
+```coq
+Theorem henkin_phibot_consistent (d : NdcTheory (henkin_thy fe pe E) (femb φb))
+  : NdcTheory (thy_emb T) (femb φb).
+
+Theorem omega_phibot_consistent (d : merely (NdcTheory Ω (femb φb)))
+  : merely (NdcTheory (thy_emb T) (femb φb)).
+
+Theorem omega_phibot_maximal {φ : form (hsig Sg) 0}
+  (h : merely (NdcTheory (thy_add Ω φ) (femb φb)) -> merely (NdcTheory Ω (femb φb)))
+  : Ω φ.
+
+Theorem omega_phibot_exploding (φ : form (hsig Sg) 0) : Ω (fimp (femb φb) φ).
+
+Example omega_phibot_extends {ψ : form Sg 0} (t : T ψ) : Ω (femb ψ)
+  := omega_theory fe pe E (inl t).
+```
+
+**Already in Quince.** `Logic/NaturalDeduction`: `nd_peirce`, `nd_botE`.
+`Logic/TarskiSound`: `NdcTheory`. `Logic/NdcTheoryLaws`: `thy_add`,
+`ndc_mono`, `ndc_deduct`. `Logic/HenkinStep`: `thy_emb`, `henkin_thy`,
+`henkin_consistent`. `Logic/HenkinExtension`: `cons_keep`, `omega_thy`,
+`omega_consistent`, `omega_maximal`, `omega_theory`, `omega_closed`,
+`omega_henkin`. `omega_theory` takes the section's `fe`, `pe` and `T`
+only, not `hfe` and `hpe` (an `Example` that passed them
+failed).
+
+**Obstacles.** The explosion instances in `E` range over closed formulas
+of `Sg`, as FKW's "closed" does; instances with Henkin constants would
+break the freshness that `henkin_consistent` needs, and Route step 4 gets
+them from `¬φ⊥` instead.
+
+**Split.** None; one session.
+
+**Checked against.** FKW, pp. 7–9 (page text). FKW is Forster, Kirst and
+Wehr, arXiv 2006.04399v2, whose printed pages equal the PDF's; Kirst and
+Peters' page 30:N and Kirst and Hermes' page 23:N are PDF page N. The Quince
+declarations named were found by `git grep` at `a2c0a23c`; the statements
+typecheck at `f34319d0`, with their proofs `Admitted` unless a proof is
+shown, in a scratch file outside the repository.
+
+## Tarski semantics (c2)
+
+Continues "Kripke semantics and translations": completeness for infinite
+and open theories.
+
+Ready now: (c) and (b1) are present (`TarskiComplete`, `TarskiOpen`,
+`TarskiFull`, `HenkinSig`). The hint for Kripke semantics and translations
+recorded this as open: "completeness for infinite theories with free
+variables (Lemma 26 proper), and for `TValid` at scope 0".
+
+**Statements.**
+
+- F1. FKW, Fact 13, p. 9: `T ⊨ φ` implies `¬¬(T ⊢c φ)` for arbitrary `T`
+  and `φ`. Its proof does the closed case and defers the open case to
+  Lemma 26.
+- F2. Lemma 26, p. 13: if `T ⊨ φ` entails `¬¬(T ⊢c φ)` for closed `T` and
+  `φ`, this extends to arbitrary `T` and `φ`, through (1) `φ[c⁻]` is
+  closed and `⇓⁰((⇑φ)[c⁻]) = φ`, and (2) `T ⊨ φ → ⇑T ⊨ ⇑φ` and
+  `φ, T ⊢c φ → ⇓ₘT ⊢c ⇓ₘφ`.
+- F3. Theorem 24, p. 12: given `EM`, `T ⊨ φ` implies `T ⊢c φ` for closed
+  `T` and `φ` in the whole language.
+
+**Route.**
+
+1. Theory validity: `TValidTSF T φ`, the theory form of `TValidSF`
+   (inhabited, standard, classical in the fragment).
+2. F1, closed: as `tarski_complete_std_nn`, with `tarski_model_existence`
+   applied to `T` plus `¬φ`, where the existing proof applies `syn_refute`
+   to the list `¬φ :: Γ`. A model of `T, ¬φ` refutes `T ⊨ φ`, and the
+   model's `⊥` gives a finite `Γ ⊆ T` with `Γ, ¬φ ⊢c ⊥` one scope up.
+3. F2, open, scope `n`: close `T` and `φ` with the Henkin constants
+   `c₀ … c_{n-1}` (`hclose`); validity passes to the closed theory over
+   `hsig Sg` (`tvalidtsf_hclose`); apply step 2 over `hsig Sg` with the
+   enumerations `hsig_fdec`; map constants back to variables one scope up
+   with `nd_fcsub` and `kdrop` (`fcsub_hclose_kdrop`).
+4. For theories at a successor scope, as `tarski_complete_full_succ`
+   does for contexts, drop the extra shift (`nd_unshift`), giving
+   `T ⊢c φ` without a shift.
+5. F3: as `tarski_complete_full`, through `ggn`, `tsat_ggn` and
+   `isclassical_lem`, with the theory form of `ggn_clas_back`.
+
+**Lemmas in build order.**
+
+1. Theory validity and the shifted theory.
+
+```coq
+Definition TValidTSF {n : nat} (T : form Sg n -> Type) (φ : form Sg n) : Type
+  := forall (D : Type) (M : TarskiStructure Sg D) (A : HProp),
+       D -> (A -> Empty) -> IsClassicalFrag M A ->
+       forall ρ : Fin n -> D, (forall ψ, T ψ -> tsat M A ψ ρ) -> tsat M A φ ρ.
+
+Definition thy_shift {n : nat} (T : form Sg n -> Type) : form Sg (S n) -> Type
+  := fun χ => {ψ : form Sg n & (T ψ * (fshift ψ = χ))%type}.
+
+Example thy_shift_mem {n : nat} (T : form Sg n -> Type) (ψ : form Sg n) (t : T ψ)
+  : thy_shift T (fshift ψ) := (ψ; (t, idpath)).
+```
+
+2. F1 for closed theories.
+
+```coq
+Theorem tarski_theory_complete_nn (T : form Sg 0 -> Type)
+  (hT : forall ψ, T ψ -> neg_fragment ψ) (φ : form Sg 0) (hφ : neg_fragment φ)
+  (v : TValidTSF T φ)
+  : ~ ~ merely (NdcTheory (thy_shift T) (fshift φ)).
+```
+
+3. Closing with constants and opening again.
+
+```coq
+Definition hclose {n : nat} (φ : form Sg n) : form (hsig Sg) 0
+  := fsubst (femb φ) (fun i => hconst (fin_to_nat i)).
+
+Definition thy_hclose {n : nat} (T : form Sg n -> Type) : form (hsig Sg) 0 -> Type
+  := fun χ => {ψ : form Sg n & (T ψ * (hclose ψ = χ))%type}.
+
+Definition kdrop (n : nat) (k : nat) : term Sg (S n)
+  := match fin_of_nat_opt n k with
+     | inl i => tvar (fin_incl i)
+     | inr _ => tvar var0
+     end.
+
+Lemma tvalidtsf_hclose {n : nat} (T : form Sg n -> Type) (φ : form Sg n)
+  (v : TValidTSF T φ) : TValidTSF (thy_hclose T) (hclose φ).
+
+Lemma fcsub_hclose_kdrop {n : nat} (φ : form Sg n)
+  : fcsub (sigmap_id Sg) (fshift (hclose φ)) (kdrop n) (fun _ => tvar var0) = fshift φ.
+```
+
+4. F2.
+
+```coq
+Theorem tarski_theory_complete_nn_open {n : nat} (T : form Sg n -> Type)
+  (hT : forall ψ, T ψ -> neg_fragment ψ) (φ : form Sg n) (hφ : neg_fragment φ)
+  (v : TValidTSF T φ)
+  : ~ ~ merely (NdcTheory (thy_shift T) (fshift φ)).
+
+Theorem tarski_theory_complete_nn_succ {n : nat} (T : form Sg (S n) -> Type)
+  (hT : forall ψ, T ψ -> neg_fragment ψ) (φ : form Sg (S n)) (hφ : neg_fragment φ)
+  (v : TValidTSF T φ)
+  : ~ ~ merely (NdcTheory T φ).
+```
+
+5. F3.
+
+```coq
+Theorem tarski_theory_complete_full `{ExcludedMiddle} (T : form Sg 0 -> Type)
+  (φ : form Sg 0) (v : TValidT T φ)
+  : merely (NdcTheory (thy_shift T) (fshift φ)).
+```
+
+**Already in Quince.** `Logic/TarskiComplete`: `TValidSF`,
+`tarski_model_existence` (for any closed theory in the fragment, as a
+predicate), `syn_refute`, `tarski_complete_std_nn`,
+`tarski_complete_std_stable`. `Logic/TarskiOpen`:
+`tarski_complete_std_nn_open`, `tarski_complete_std_stable_open`
+(contexts). `Logic/TarskiFull`: `tsat_ggn`, `isclassical_lem`,
+`tarski_complete_full`. `Logic/TarskiSound`: `TValidT`, `NdcTheory`,
+`ggn_clas_back`. `Logic/SyntacticModel`: `IsClassicalFrag`.
+`Logic/HenkinSig`: `hconst`, `fcsub`; `Logic/HenkinNd`: `femb`,
+`nd_fcsub`; `Logic/DioFinite`: `fin_of_nat_opt`,
+`fin_of_nat_opt_to_nat`. `Logic/NegativeFragment`: `ggn`,
+`ggn_neg_fragment`.
+
+**Obstacles.**
+
+- The open case over `hsig Sg` needs enumerations of `hsig Sg`'s symbols;
+  `hsig_fdec` and `hsig_fdec_hits` (`Logic/HenkinEnum`) supply them, as
+  `TarskiOpen` does.
+- `ExcludedMiddle` comes from `HoTT.ExcludedMiddle`; a first attempt
+  failed with "Unbound and ungeneralizable variable
+  ExcludedMiddle" until it was imported.
+- `kdrop` sends constants at or above `n` to the new variable; the proof of
+  `fcsub_hclose_kdrop` needs `fbound n (hclose φ)` and
+  `fin_of_nat_opt_to_nat`.
+
+**Split.**
+
+- (c2x1) Lemmas 1-2: closed infinite theories. FKW Fact 13, p. 9.
+- (c2x2) Lemmas 3-4: open theories. FKW Lemma 26, p. 13.
+- (c2x3) Lemma 5: `EM`. FKW Theorem 24, p. 12.
+
+**Checked against.** FKW, pp. 9, 12–13 (page text). FKW is Forster, Kirst
+and Wehr, arXiv 2006.04399v2, whose printed pages equal the PDF's; Kirst and
+Peters' page 30:N and Kirst and Hermes' page 23:N are PDF page N. The Quince
+declarations named were found by `git grep` at `a2c0a23c`; the statements
+typecheck at `f34319d0`, with their proofs `Admitted` unless a proof is
+shown, in a scratch file outside the repository.
 
 ## Proofs as morphisms
 
@@ -2557,3 +3196,410 @@ and the PDF's table of contents, p. 2 (text), pp. 24, 28 and 30
 rendered;
 Swan and Uemura, arXiv 1905.03014, abstract; the statements typechecked
 at `05b6a89`.
+
+## Incompleteness and ordinal analysis (a2)
+
+Continues "Incompleteness and ordinal analysis": Markov's principle and stable
+enumerable predicates.
+
+Ready now; one short session. FKW give only one direction of Fact 7.
+
+**Statements.** FKW p. 6 (rendered).
+
+- F0. Definition 5, p. 6: `p` is enumerable if there is
+  `f : ℕ → O(X)` with `∀x. p x ↔ ∃n. f n = ⌜x⌝`; `X` is discrete if its
+  equality is decidable. These are Quince's `enumerator` and
+  `DecidablePaths`.
+- F1. `MP := ∀f : ℕ → 𝔹. ¬¬(∃n. f n = tt) → ∃n. f n = tt`.
+- F2. Fact 7: `MP` holds iff all enumerable predicates on discrete types
+  are stable. The left-to-right direction is cited as "Fact 2.18 in
+  [16]" (Forster, Kirst and Smolka, CPP 2019), not stored; only the
+  converse is proved.
+
+**Route.**
+
+1. Left to right: given `¬¬P x` and an enumerator `e`, test each `e n`
+   against `x` with decidable equality (`enum_test`); `¬¬P x` gives
+   `¬¬∃n. enum_test e x n = true`, `MP` removes the double negation, and
+   the enumerator returns `P x`. Written here; FKW cite [16].
+2. Right to left, following FKW: the predicate `λ_ : 1. ∃n. f n = tt` on
+   `Unit` is enumerated by `unit_enum f`.
+
+**Lemmas in build order.**
+
+```coq
+Definition MarkovPrinciple : Type
+  := forall f : nat -> Bool, ~ ~ hexists (fun n => f n = true) -> hexists (fun n => f n = true).
+
+Definition enum_test {X : Type} `{DecidablePaths X} (e : nat -> option X) (x : X) (n : nat) : Bool
+  := match e n with
+     | Some y => if dec_paths y x then true else false
+     | None => false
+     end.
+
+Example enum_test_hit : enum_test (fun n : nat => Some n) 3 3 = true := idpath.
+Example enum_test_miss : enum_test (fun n : nat => Some n) 3 2 = false := idpath.
+
+Lemma enum_test_spec {X : Type} `{DecidablePaths X} (e : nat -> option X) (x : X) (n : nat)
+  : enum_test e x n = true <-> e n = Some x.
+
+Theorem enumerable_stable_of_mp (mp : MarkovPrinciple)
+  {X : Type} `{DecidablePaths X} (P : X -> Type) (e : nat -> option X) (he : enumerator P e)
+  (x : X) : ~ ~ P x -> P x.
+
+Definition unit_enum (f : nat -> Bool) (n : nat) : option Unit
+  := if f n then Some tt else None.
+
+Theorem mp_of_enumerable_stable
+  (h : forall (X : Type) `{DecidablePaths X} (P : X -> Type) (e : nat -> option X),
+         enumerator P e -> forall x, ~ ~ P x -> P x)
+  : MarkovPrinciple.
+
+Theorem markov_iff_enumerable_stable
+  : MarkovPrinciple
+    <-> (forall (X : Type) `{DecidablePaths X} (P : X -> Type) (e : nat -> option X),
+          enumerator P e -> forall x, ~ ~ P x -> P x).
+```
+
+**Already in Quince.** `Logic/SyntheticComputability`: `enumerator`
+(`P x <-> hexists (fun n => e n = Some x)`). `HoTT.Basics.Decidable`:
+`Stable` (`~~P -> P`), `DecidablePaths`. No Markov's principle is defined
+anywhere in Quince at `f34319d0`.
+
+**Obstacles.** `MarkovPrinciple` is PascalCase, as Quince's other
+propositions about logic are (`StableClas`, `TValid`); naming.md asks
+snake_case for definitions, so a session decides. `dec_paths` computes in
+the `Example`s only with `Spaces.Nat.Core` imported.
+
+**Split.** None.
+
+**Checked against.** FKW, p. 6 (rendered pages). FKW is Forster, Kirst and
+Wehr, arXiv 2006.04399v2, whose printed pages equal the PDF's; Kirst and
+Peters' page 30:N and Kirst and Hermes' page 23:N are PDF page N. The Quince
+declarations named were found by `git grep` at `a2c0a23c`; the statements
+typecheck at `f34319d0`, with their proofs `Admitted` unless a proof is
+shown, in a scratch file outside the repository.
+
+## Incompleteness and ordinal analysis (c3b)
+
+Continues "Incompleteness and ordinal analysis": total `CTQ` and weak
+representability.
+
+Ready now. (c3) is present (`RobinsonIncompleteness`, `RobinsonChurch`),
+and (e4a) gives the constructive soundness the route needs.
+
+**Statements.** Kirst and Peters, pp. 30:10-30:11 (rendered).
+
+- F1. Fact 26 (Total CTQ, cf. [20]), p. 30:10: for all `f : ℕ → ℕ` there
+  is a `Σ₁`-formula `φ(x, y)` with `∀x. Q ⊢ ∀y′. φ(x̄, y′) ↔ y′ ≡ f x`.
+  No proof is given; it is the special case of Axiom 24 (CTQ), p. 30:10,
+  for a total function.
+- F2. Theorem 28 (1), p. 30:11, with Definition 27, p. 30:11: every
+  enumerable predicate on `ℕ` is weakly `Σ₁`-representable,
+  `P n ↔ Q ⊢ φ(n̄)`. The proof recasts the enumerator as `e` with
+  `P x ↔ ∃n. e n = x + 1`, captures `e` by `φ`, and sets
+  `ψ(x) := ∃k. φ(k, S x)`.
+
+**Route.**
+
+1. F1: apply `CTQ_sigma1` to `pf_of_fun f`, a partial function returning
+   `f x` at every stage; its graph is `f`'s.
+2. F2, the formula: `enum_code e n := S x` when `e n = Some x`, else `0`;
+   capture `enum_code e` by `φ` (F1); `ψ := ctq_repr φ`.
+3. Forward: from `e n = Some x`, `Q ⊢ φ(n̄, S x̄)` by
+   `tprv_capture_inst`, and `Q ⊢ ∃k. φ(k, S x̄)` by `tprv_exI`.
+4. Backward. The paper's chain ends with `∃n. Q ⊢ φ(n̄, S x̄) ⇔
+   Q ⊢ ∃k. φ(k, S x̄)` (p. 30:11); right to left needs a step it does not
+   state. Here it is constructive, by the Friedman translation with
+   `A := hexists (fun n => enum_code e n = S x)`: `robinson_sound_friedman`
+   gives `ψ(x̄)` in `nat_fmodel A`, that is, for each `k`, either a
+   witness or a refutation. For each `k`, either `enum_code e k = S x`,
+   which is `A`, or `Q` refutes `φ(k̄, S x̄)` by capture and `qd_num_neq`,
+   and Friedman soundness of that refutation gives `A`. No `Δ₁` reasoning
+   and no Markov's principle are used.
+5. `Σ₁` of `ψ`: push `fsubst` through `fexs` and use `delta1_fsubst`.
+
+**Lemmas in build order.**
+
+1. Total functions as partial ones, and F1.
+
+```coq
+Definition pf_of_fun (f : nat -> nat) : pfun nat nat := fun x _ => Some (f x).
+
+Example pf_of_fun_double : pf_of_fun (fun x => x + x) 3 0 = Some 6 := idpath.
+
+Lemma pf_of_fun_det (f : nat -> nat) : pf_deterministic (pf_of_fun f).
+
+Lemma pf_of_fun_returns (f : nat -> nat) (x : nat) : pf_returns (pf_of_fun f) x (f x).
+Proof. exact (tr (0; idpath)). Qed.
+
+Theorem ctq_total `{Funext} (ct : CTQ_sigma1) (f : nat -> nat)
+  : hexists (fun φ : form pa_sig 2 =>
+      (sigma1 φ * forall x, tprv robinson (ctq_capture φ x (f x)))%type).
+```
+
+2. The enumerator as a function.
+
+```coq
+Definition enum_code (e : nat -> option nat) (n : nat) : nat
+  := match e n with Some x => S x | None => 0 end.
+
+Example enum_code_some : enum_code (fun n => Some (n + 1)) 2 = 4 := idpath.
+Example enum_code_none : enum_code (fun _ => None) 5 = 0 := idpath.
+
+Lemma enum_code_iff (e : nat -> option nat) (n x : nat)
+  : enum_code e n = S x <-> e n = Some x.
+```
+
+3. The representing formula. The two `Example`s check that `sub2` sends
+   `φ`'s input variable to `k` and its output to `S x`.
+
+```coq
+Definition ctq_repr (φ : form pa_sig 2) : form pa_sig 1
+  := fex (fsubst φ (sub2 v0 (tsucc v1))).
+
+Example ctq_repr_out
+  : subst (sub2 (n := 2) v0 (tsucc v1) (inr tt)) (sub2 (n := 0) (num 3) (num 5)) = num 4
+  := idpath.
+Example ctq_repr_in
+  : subst (sub2 (n := 2) v0 (tsucc v1) (inl (inr tt))) (sub2 (n := 0) (num 3) (num 5)) = num 5
+  := idpath.
+
+Lemma ctq_repr_inst (φ : form pa_sig 2) (n x : nat)
+  : fsubst (fsubst φ (sub2 (n := 2) v0 (tsucc v1))) (sub2 (n := 0) (num x) (num n))
+    = fsubst φ (sub2 (num n) (num (S x))).
+```
+
+4. The two directions and `Σ₁`.
+
+```coq
+Lemma ctq_repr_complete `{Funext} (φ : form pa_sig 2) (g : nat -> nat)
+  (hφ : forall n, tprv robinson (ctq_capture φ n (g n))) (n x : nat) (e : g n = S x)
+  : tprv robinson (finst (ctq_repr φ) (num x)).
+
+Lemma ctq_repr_sound `{Funext} (φ : form pa_sig 2) (g : nat -> nat)
+  (hφ : forall n, tprv robinson (ctq_capture φ n (g n))) (x : nat)
+  (p : tprv robinson (finst (ctq_repr φ) (num x)))
+  : hexists (fun n => g n = S x).
+
+Lemma sigma1_ctq_repr `{Funext} (φ : form pa_sig 2) (h : sigma1 φ) : sigma1 (ctq_repr φ).
+```
+
+5. F2, and the same without `Σ₁` from plain `CTQ`.
+
+```coq
+Theorem ctq_weak_repr `{Funext} (ct : CTQ_sigma1) (P : nat -> Type) (e : nat -> option nat)
+  (he : enumerator P e)
+  : hexists (fun ψ : form pa_sig 1 =>
+      (sigma1 ψ * forall x, P x <-> tprv robinson (finst ψ (num x)))%type).
+
+Theorem ctq_weak_repr_plain `{Funext} (ct : CTQ) (P : nat -> Type) (e : nat -> option nat)
+  (he : enumerator P e)
+  : hexists (fun ψ : form pa_sig 1 => forall x, P x <-> tprv robinson (finst ψ (num x))).
+```
+
+**Already in Quince.** `Logic/SyntheticComputability`: `pfun`,
+`pf_deterministic`, `pf_returns`, `enumerator`. `Logic/RobinsonIncompleteness`:
+`CTQ`, `ctq_capture`, `tprv_capture_inst`. `Logic/RobinsonChurch`:
+`CTQ_sigma1`, `sigma1`, `delta1`, `fexs`. `Logic/RobinsonBounded`:
+`delta1_fsubst`. `Logic/SigmaCompleteness`: `tprv_exI`.
+`Logic/RobinsonFriedman`: `robinson_sound_friedman`.
+`Logic/RobinsonLeibniz`: `qd_num_neq`. `Logic/Robinson`: `robinson`,
+`tprv`, `sub2`, `num`.
+
+**Obstacles.**
+
+- `sub2` and `subst` need their scope given, `(n := 0)` or `(n := 2)`,
+  even in an `Example`; a first attempt failed with "Cannot infer the
+  implicit parameter n".
+- An `Example` comparing `finst (ctq_repr φ) (num 2)` with a hand-written
+  normal form fails by `reflexivity`: the lifted substitution under `fex`
+  leaves `rename` and `inst_sub` terms that do not reduce to `num`. Test
+  on `subst` of single variables, as above.
+- `delta1` is a truncated disjunction (`hor`), not data, so the `Σ₁`
+  lemma moves the truncation, not a decision.
+
+**Split.** None; one session.
+
+**Checked against.** Kirst and Peters, CSL 2023, pp. 10–11, 30 (rendered
+pages). FKW is Forster, Kirst and Wehr, arXiv 2006.04399v2, whose printed
+pages equal the PDF's; Kirst and Peters' page 30:N and Kirst and Hermes'
+page 23:N are PDF page N. The Quince declarations named were found by `git
+grep` at `a2c0a23c`; the statements typecheck at `f34319d0`, with their
+proofs `Admitted` unless a proof is shown, in a scratch file outside the
+repository.
+
+## Incompleteness and ordinal analysis (e4a3)
+
+Continues "Incompleteness and ordinal analysis": independence results for `Q′` and
+`Q`.
+
+Ready now, with `Q′` defined here. (e4a2), absent, also needs `Q′`; the
+two sessions should share one definition.
+
+**Statements.** Kirst and Hermes, ITP 2021.
+
+- F1. p. 23:7: `Q′` is the four axioms `⊕`-base `∀x. O ⊕ x ≡ x`,
+  `⊕`-recursion `∀xy. (Sx) ⊕ y ≡ S(x ⊕ y)`, `⊗`-base `∀x. O ⊗ x ≡ O`,
+  `⊗`-recursion `∀xy. (Sx) ⊗ y ≡ y ⊕ x ⊗ y`.
+- F2. Remark at the end of section 4, p. 23:9 (rendered): "For any
+  `n : ℕ`, the quotient `ℤ/nℤ` is a model of `Q′`. So in particular `Q′`
+  admits the trivial model and can hence be completed with
+  `∀xy. x ≡ y`, separating it from both Q and PA since they only admit
+  infinite models and are essentially incomplete. A well-known model
+  separating Q and PA is obtained by extending ℕ to ℕ^∞ with a maximal
+  number ∞."
+- The row cites the journal version, p. 12, for "`Q′` incomplete under
+  `LEM`" and for "`∀x. Sx ≠ x` independent of Q". Neither the journal page
+  nor that sentence was available: the ITP text names no sentence for
+  the ℕ^∞ model.
+
+**Route.**
+
+1. `Q′` as Quince's equality axioms plus the four, a sub-theory of
+  `robinson` (`qprime_robinson`).
+2. Soundness through `ggn` for any structure satisfying the translated
+   axioms (`tprv_sound_ggn`), generalising `robinson_sound_ggn`.
+3. F1 for `Q′`: `∀x∀y. x ≡ y` is not derivable, since `nat_model`
+   refutes it (per-axiom facts from `tsat_ggn_q_axiom`); its negation is
+   not derivable, since the one-point model satisfies everything. Both
+   models decide their atoms, so no `LEM` is used: this is stronger than
+   the row's "under `LEM`".
+4. F2 for Q: `∀x. Sx ≠ x` is not refuted, since `nat_model` satisfies it
+   (`robinson_sound_ggn`), and not derived, since `ninf_model` satisfies
+   every axiom of Q and has `S∞ = ∞`. The axioms at `∞`: `S∞ = ∞`;
+   `∞ + y = x + ∞ = ∞`; `0 · y = 0`, including `0 · ∞`; `∞ · 0 = 0`;
+   otherwise a product with `∞` is `∞`. Successor is injective, never
+   `0`, and `∞ = S∞` satisfies the case axiom. Each axiom was checked by
+   hand; the `Example`s below compute the cases at `∞` for
+   `mult_succ` and `mult_zero`.
+
+**Lemmas in build order.**
+
+1. `Q′` and soundness.
+
+```coq
+Inductive qp_ax :=
+  | qp_refl | qp_sym | qp_trans | qp_succ_cong | qp_plus_cong | qp_mult_cong
+  | qp_plus_zero | qp_plus_succ | qp_mult_zero | qp_mult_succ.
+
+Definition qp_embed (a : qp_ax) : q_ax := (* each to the q_ax of the same name *).
+
+Definition qprime : theory := fun φ => hexists (fun a => q_axiom (qp_embed a) = φ).
+
+Lemma qprime_robinson (φ : form pa_sig 0) : qprime φ -> robinson φ.
+Proof. apply Trunc_functor. intros [a p]. exact (qp_embed a; p). Qed.
+
+Lemma tprv_sound_ggn `{Funext} {D : Type} (M : TarskiStructure pa_sig D) (T : theory)
+  (hT : forall ψ, T ψ -> forall ρ, tsat M (Build_HProp Empty) (ggn ψ) ρ)
+  (φ : form pa_sig 0) (p : tprv T φ) (ρ : Fin 0 -> D)
+  : merely (tsat M (Build_HProp Empty) (ggn φ) ρ).
+```
+
+2. F1.
+
+```coq
+Definition all_eq : form pa_sig 0 := fall (fall (feq v1 v0)).
+
+Definition triv_model : TarskiStructure pa_sig Unit
+  := Build_TarskiStructure pa_sig Unit (fun _ _ => tt) (fun _ _ => Build_HProp Unit).
+
+Example triv_model_all_eq (ρ : Fin 0 -> Unit)
+  : tsat triv_model (Build_HProp Empty) all_eq ρ := fun _ _ => tt.
+
+Lemma triv_model_qprime `{Funext} (ψ : form pa_sig 0) (h : qprime ψ) (ρ : Fin 0 -> Unit)
+  : tsat triv_model (Build_HProp Empty) (ggn ψ) ρ.
+Theorem qprime_not_all_eq `{Funext} : tprv qprime all_eq -> Empty.
+Theorem qprime_not_neg_all_eq `{Funext} : tprv qprime (fneg all_eq) -> Empty.
+Theorem qprime_independent_all_eq `{Funext} : fs_independent fneg (tprv qprime) all_eq.
+Proof. exact (qprime_not_all_eq, qprime_not_neg_all_eq). Qed.
+```
+
+3. ℕ with a maximal element.
+
+```coq
+Definition ninf : Type := nat + Unit.
+Definition ninf_inf : ninf := inr tt.
+Definition ninf_succ (x : ninf) : ninf
+  := match x with inl n => inl (S n) | inr u => inr u end.
+Definition ninf_plus (x y : ninf) : ninf
+  := match x, y with inl a, inl b => inl (a + b) | _, _ => ninf_inf end.
+Definition ninf_mult (x y : ninf) : ninf
+  := match x, y with
+     | inl 0, _ => inl 0
+     | _, inl 0 => inl 0
+     | inl a, inl b => inl (a * b)
+     | _, _ => ninf_inf
+     end.
+
+Example ninf_succ_fix : ninf_succ ninf_inf = ninf_inf := idpath.
+Example ninf_mult_zero_inf : ninf_mult (inl 0) ninf_inf = inl 0 := idpath.
+Example ninf_mult_inf_zero : ninf_mult ninf_inf (inl 0) = inl 0 := idpath.
+Example ninf_mult_succ_inf
+  : (ninf_mult (ninf_succ (inl 2)) ninf_inf, ninf_plus ninf_inf (ninf_mult (inl 2) ninf_inf))
+    = (ninf_inf, ninf_inf) := idpath.
+Example ninf_mult_succ_at_inf
+  : (ninf_mult (ninf_succ ninf_inf) (inl 0), ninf_plus (inl 0) (ninf_mult ninf_inf (inl 0)))
+    = (inl 0, inl 0) := idpath.
+Example ninf_mult_finite : ninf_mult (inl 3) (inl 4) = inl 12 := idpath.
+```
+
+   `ninf_model` interprets the symbols as `nat_model` does, argument order
+   included, with these operations.
+
+```coq
+Example ninf_model_succ_inf (ρ : Fin 0 -> ninf)
+  : tsat ninf_model (Build_HProp Empty) (fex (feq (tsucc v0) v0)) ρ
+  := tr (ninf_inf; idpath).
+
+Lemma tsat_ggn_q_axiom_ninf `{Funext} (a : q_ax) (ρ : Fin 0 -> ninf)
+  : tsat ninf_model (Build_HProp Empty) (ggn (q_axiom a)) ρ.
+```
+
+4. F2.
+
+```coq
+Definition succ_neq_self : form pa_sig 0 := fall (fneg (feq (tsucc v0) v0)).
+Theorem robinson_not_succ_neq_self `{Funext} : tprv robinson succ_neq_self -> Empty.
+Theorem robinson_not_neg_succ_neq_self `{Funext} : tprv robinson (fneg succ_neq_self) -> Empty.
+Theorem robinson_independent_succ_neq_self `{Funext}
+  : fs_independent fneg (tprv robinson) succ_neq_self.
+Proof. exact (robinson_not_succ_neq_self, robinson_not_neg_succ_neq_self). Qed.
+```
+
+**Already in Quince.** `Logic/Robinson`: `q_ax` (13 axioms, recursion in
+the first argument, `mult_succ` as `(S x) · y = y + x · y`, as Kirst and
+Hermes write it), `q_axiom`, `robinson`, `tprv`, `theory`.
+`Logic/RobinsonModel`: `nat_model`, `tsat_ggn_q_axiom`,
+`robinson_sound_ggn`. `Logic/FormalSystem`: `fs_independent`.
+`Logic/TarskiModel`: `TarskiStructure`, `tsat`. No `Q′` is defined
+(`Logic/Diophantine`'s header, lines 18-20, says Fact 25 for `Q′` is not
+stated).
+
+**Obstacles.**
+
+- `Q′` here keeps Quince's equality axioms, because Quince's `≡` is a
+  predicate fixed by axioms. Kirst and Hermes list four axioms (p. 23:7);
+  whether their `≡` carries axioms or is read as equality was not
+  checked. F1 and F2 hold either way, since both models satisfy the
+  equality axioms.
+- `Build_HProp (x = y)` on `option nat` found no `IsHProp` instance; `ninf`
+  is `nat + Unit`, whose paths are propositions by instance search.
+- `ggn` doubles negations on atoms, so per-axiom proofs go through
+  `tsat` of the translated axiom, as `tsat_ggn_q_axiom` does.
+
+**Split.**
+
+- (e4a3x1) Lemmas 1-2: `Q′`, generic `ggn` soundness, `∀x∀y. x ≡ y`.
+  Kirst and Hermes pp. 23:7, 23:9.
+- (e4a3x2) Lemmas 3-4: ℕ^∞ and `∀x. Sx ≠ x`. Kirst and Hermes p. 23:9;
+  the journal p. 12 unchecked.
+
+**Checked against.** Kirst and Hermes, ITP 2021, pp. 7, 23 (page text), pp.
+9, 23 (rendered pages). Not read: Kirst and Hermes, J. Autom. Reason. 2023,
+(cited by the row). FKW is Forster, Kirst and Wehr, arXiv 2006.04399v2,
+whose printed pages equal the PDF's; Kirst and Peters' page 30:N and Kirst
+and Hermes' page 23:N are PDF page N. The Quince declarations named were
+found by `git grep` at `a2c0a23c`; the statements typecheck at `f34319d0`,
+with their proofs `Admitted` unless a proof is shown, in a scratch file
+outside the repository.
