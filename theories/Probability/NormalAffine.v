@@ -19,8 +19,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Projective.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs.
+From Quince.Hierarchy Require Import Operations Notations Projective CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs.
 From Quince.Analysis Require Import Sqrt Pi Continuity.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel MeasurableReal LebesgueBorel
   Integrable WithDensity IntegralLinear IntegralTranslate IntegralDilate.
@@ -39,8 +39,8 @@ Proof.
   unfold normal, normal_scale.
   pose proof (sqrt_lt_pos _ Rlt_0_2). pose proof (sqrt_lt_pos _ pi_pos).
   assert (e : (m + s * y - m) / (s * sqrt 2) = (y - 0) / (1 * sqrt 2)).
-  { field_paths. split; apply Rlt_Req_neq'; assumption. }
-  rewrite e. field_paths; repeat split; apply Rlt_Req_neq'; assumption.
+  { cfield_paths. split; apply Rlt_neq; assumption. }
+  rewrite e. cfield_paths; repeat split; apply Rlt_neq; assumption.
 Qed.
 
 Example normal_affine_at_0 `{ExcludedMiddle} (m s : R) (hs : 0 < s)
@@ -80,13 +80,13 @@ Section Affine.
     assert (e : (fun y => g (m + s * y) * dens (normal_density 0 1 Rlt_0_1) y)
                 = (fun y => s * G (s * y - - m))).
     { apply path_forall; intro y. unfold G. cbn [dens normal_density].
-      assert (a : s * y - - m = m + s * y) by ring_paths.
-      rewrite a, (normal_affine_at m s hs y). field_paths. apply Rlt_Req_neq'; exact hs. }
+      assert (a : s * y - - m = m + s * y) by cring_paths.
+      rewrite a, (normal_affine_at m s hs y). cfield_paths. apply Rlt_neq; exact hs. }
     assert (s0 : s <> 0)
       by (intro z; pose proof hs as h'; rewrite z in h'; exact (Rlt_irrefl _ h')).
     rewrite e, (integral_scal lebesgue s _),
       (integral_dilate s s0 (fun x => G (x - - m))), (integral_translate (- m) G).
-    rewrite (Rabs_pos_eq s (Rlt_le_incl _ _ hs)). field_paths. apply Rlt_Req_neq'; exact hs.
+    rewrite (Rabs_pos_eq s (Rlt_le_incl _ _ hs)). cfield_paths. apply Rlt_neq; exact hs.
   Qed.
 
   (** At [m = 0] and [s = 1] the identity is trivial. *)

@@ -17,8 +17,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders RangeSum.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs.
+From Quince.Hierarchy Require Import Operations Notations Orders RangeSum CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences Series LimitAlgebra.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal Measure
@@ -83,10 +83,10 @@ Section IdenticallyDistributed.
     : partial P f n x = sum_range (fun k => f k x) n - INR n * expectation P (f 0%nat).
   Proof.
     induction n as [| n IH].
-    - change (@paths R 0 (0 - 0 * expectation P (f 0%nat))). ring_paths.
+    - change (@paths R 0 (0 - 0 * expectation P (f 0%nat))). cring_paths.
     - change (partial P f n x + centered P f n x
               = sum_range (fun k => f k x) n + f n x - (1 + INR n) * expectation P (f 0%nat)).
-      rewrite IH. unfold centered. rewrite (mean_iid hlaw n). ring_paths.
+      rewrite IH. unfold centered. rewrite (mean_iid hlaw n). cring_paths.
   Qed.
 
   (** The strong law for independent identically distributed random
@@ -108,7 +108,7 @@ Section IdenticallyDistributed.
     pose proof (INR_S_pos n) as pa.
     generalize dependent (INR n.+1). generalize (sum_range (fun k => f k x) n.+1).
     generalize (expectation P (f 0%nat)). intros u s a pa.
-    field_paths. exact (Rlt_Req_neq' _ pa).
+    cfield_paths. exact (Rlt_neq _ pa).
   Qed.
 
 End IdenticallyDistributed.

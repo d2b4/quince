@@ -20,8 +20,8 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders BoundedLattice HPropLattice Subsets
-  Projective.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
+  Projective CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Measure Require Import SigmaAlgebra Borel ExtendedReal ExtendedSeries ExtendedSup
   ExtendedToReal IntegralScaling IntervalLength StepFunction LebesgueBorel SigmaFinite.
@@ -43,7 +43,7 @@ Section UnitUniform.
 
   Lemma lebesgue_unit_interval : lebesgue (open_interval 0 1) = of_real 1.
   Proof.
-    refine (lebesgue_open_interval 0 1 (Rlt_le_incl _ _ Rlt_0_1) @ ap of_real _). ring_paths.
+    refine (lebesgue_open_interval 0 1 (Rlt_le_incl _ _ Rlt_0_1) @ ap of_real _). cring_paths.
   Qed.
 
   Lemma unit_uniform_finite (U : R -> HProp) : restrict lebesgue (open_interval 0 1) U <> infty.
@@ -69,7 +69,7 @@ Section UnitUniform.
     : unit_uniform S = c.
   Proof.
     assert (e : restrict lebesgue (open_interval 0 1) S = of_real c).
-    { assert (ec : of_real (c - 0) = of_real c) by (apply ap; ring_paths).
+    { assert (ec : of_real (c - 0) = of_real c) by (apply ap; cring_paths).
       refine (partial_order_antisymmetric _ _ _ _).
       - rewrite <- ec, <- (lebesgue_closed_interval 0 c h0).
         apply lebesgue_outer_mono. intros u [s [p q]]. exact (Rlt_le_incl _ _ p, hi u p q s).

@@ -12,8 +12,8 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Ring Order Inequalities.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Order Inequalities.
 From Quince.Analysis Require Import Exp Ln Sqrt Pi GaussianDerivative GaussianTail ImproperLine
   ImproperAlgebra.
 From Quince.Probability Require Import Density DiffEntropy NormalDensity.
@@ -36,7 +36,7 @@ Section NormalEntropy.
     rewrite (ln_mult _ _ (Rinv_pos _ q0) (Rmult_lt_0_compat _ _ g0 (Rinv_pos _ s0))),
       (ln_mult _ _ g0 (Rinv_pos _ s0)), (ln_Rinv _ q0), (ln_Rinv _ s0).
     unfold gauss. rewrite ln_exp.
-    field_paths; repeat split; apply Rlt_Req_neq'; assumption.
+    cfield_paths; repeat split; apply Rlt_neq; assumption.
   Qed.
 
   Lemma normal_entropy_value
@@ -51,8 +51,8 @@ Section NormalEntropy.
       (ln_mult _ _ a0 e0), (ln_mult _ _ p2 pp), (ln_mult _ _ hs hs), ln_exp.
     unfold normal_scale. rewrite (ln_mult _ _ hs r0), (ln_sqrt _ pp), (ln_sqrt _ p2).
     assert (e : sigma * sqrt 2 * (sigma * sqrt 2) = (sigma * sigma) * (sqrt 2 * sqrt 2))
-      by ring_paths.
-    rewrite e, sqrt2_sq. field_paths; repeat split; apply Rlt_Req_neq'; assumption.
+      by cring_paths.
+    rewrite e, sqrt2_sq. cfield_paths; repeat split; apply Rlt_neq; assumption.
   Qed.
 
   Theorem normal_entropy

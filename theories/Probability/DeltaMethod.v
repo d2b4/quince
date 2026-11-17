@@ -32,8 +32,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle MinMax Dist.
+From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle MinMax Dist.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences FunctionLimits Continuity Derivatives.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel MeasureMonotone FiniteMeasure
@@ -60,16 +60,16 @@ Proof.
   assert (key : h <> 0 -> Rabs (g (theta + h) - g theta - d * h) ≤ c * Rabs h).
   { intros nz.
     assert (hh' : Rdist h 0 < delta)
-      by (unfold Rdist; rewrite (ltac:(ring_paths) : h - 0 = h); exact hh).
+      by (unfold Rdist; rewrite (ltac:(cring_paths) : h - 0 = h); exact hh).
     pose proof (hdelta h nz hh') as q. unfold Rdist in q.
-    rewrite (ltac:(field_paths; exact (neq_not_Req _ _ nz))
+    rewrite (ltac:(cfield_paths; exact (nz))
       : g (theta + h) - g theta - d * h = h * ((g (theta + h) - g theta) / h - d)).
     rewrite Rabs_mult, (Rmult_comm c).
     exact (Rmult_le_compat_l _ _ _ (Rabs_pos h) (Rlt_le_incl _ _ q)). }
   destruct (Rle_lt_dec h 0) as [l0 | l0]; [destruct (Rle_lt_dec 0 h) as [l1 | l1] |].
-  - rewrite (Rle_antisym _ _ l0 l1), (ltac:(ring_paths) : theta + 0 = theta).
-    rewrite (ltac:(ring_paths) : g theta - g theta - d * 0 = 0), Rabs_R0.
-    rewrite (ltac:(ring_paths) : c * 0 = 0). exact (Rle_refl 0).
+  - rewrite (Rle_antisym _ _ l0 l1), (ltac:(cring_paths) : theta + 0 = theta).
+    rewrite (ltac:(cring_paths) : g theta - g theta - d * 0 = 0), Rabs_R0.
+    rewrite (ltac:(cring_paths) : c * 0 = 0). exact (Rle_refl 0).
   - apply key. intros e. rewrite e in l1. exact (Rlt_irrefl 0 l1).
   - apply key. intros e. rewrite e in l0. exact (Rlt_irrefl 0 l0).
 Qed.
@@ -107,7 +107,7 @@ Section Delta.
       refine (Rle_lt_trans _ _ _ _ (Rmult_lt_compat_l _ _ _ pr hx)).
       refine (Rle_trans _ (M / eta * eta) _ (Rle_of_eq _ _ _)
                 (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ he) e2)).
-      field_paths. exact (Rlt_Req_neq' _ he). }
+      cfield_paths. exact (Rlt_neq _ he). }
     pose proof (measure_nonneg _ (measurable_far (T n) (fun _ => theta) _ _ eta)).
     apply Rdist_lt_of_bounds; linarith.
   Qed.
@@ -155,20 +155,20 @@ Section Delta.
       elim (Rlt_not_le _ _ hx).
       assert (l3 : Rabs (T n x - theta) < delta) by (unfold Rdist in l2; linarith).
       pose proof (hdel (T n x - theta) l3) as q.
-      rewrite (ltac:(ring_paths) : theta + (T n x - theta) = T n x) in q.
+      rewrite (ltac:(cring_paths) : theta + (T n x - theta) = T n x) in q.
       rewrite Rabs_mult, (Rabs_pos_eq _ e3) in l1.
       unfold Rdist.
-      rewrite (ltac:(ring_paths) : d * (r n * (T n x - theta)) - r n * (g (T n x) - g theta)
+      rewrite (ltac:(cring_paths) : d * (r n * (T n x - theta)) - r n * (g (T n x) - g theta)
                                    = r n * - (g (T n x) - g theta - d * (T n x - theta))).
       rewrite Rabs_mult, Rabs_Ropp, (Rabs_pos_eq _ e3).
       refine (Rle_trans _ (r n * (eta / M * Rabs (T n x - theta))) _
                 (Rmult_le_compat_l _ _ _ e3 q) _).
-      rewrite (ltac:(ring_paths) : r n * (eta / M * Rabs (T n x - theta))
+      rewrite (ltac:(cring_paths) : r n * (eta / M * Rabs (T n x - theta))
                                    = eta / M * (r n * Rabs (T n x - theta))).
       refine (Rle_trans _ (eta / M * M) _
                 (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ (Rdiv_pos _ _ he pM)) l1)
                 (Rle_of_eq _ _ _)).
-      field_paths. exact (Rlt_Req_neq' _ pM). }
+      cfield_paths. exact (Rlt_neq _ pM). }
     pose proof (measure_nonneg _ (measurable_far (T n) (fun _ => theta) _ _ (delta / 2))).
     pose proof (measure_nonneg _ (measurable_abs_gt (fun x => r n * (T n x - theta)) _ M)).
     pose proof (measure_nonneg _ (measurable_far (fun x => d * (r n * (T n x - theta)))

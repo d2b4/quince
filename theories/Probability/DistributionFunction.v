@@ -23,8 +23,8 @@
 
 From HoTT Require Import Basics Types Truncations.Core Universes.TruncType ExcludedMiddle
   Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations HPropLattice CompleteLattice Subsets.
-From Quince.Reals Require Import Axioms Derived Ring Inequalities Archimedean.
+From Quince.Hierarchy Require Import Operations Notations HPropLattice CompleteLattice Subsets CRingTactic.
+From Quince.Reals Require Import Axioms Derived Inequalities Archimedean.
 From Quince.Analysis Require Import Sequences.
 From Quince.Measure Require Import SigmaAlgebra FiniteMeasure MeasureMonotone MeasureContinuity
   Borel.
@@ -81,7 +81,7 @@ Section Distribution.
         pose proof (archimedes_inv (x - t) (Rlt_minus_pos _ _ lt)) as m.
         strip_truncations. destruct m as [N q]. apply Empty_rec.
         refine (Rlt_not_le _ _ _ (a N)).
-        refine (Rlt_rewrite_l _ (Rlt_rewrite_r _ (Rplus_lt_compat_l t _ _ q))); ring_paths.
+        refine (Rlt_rewrite_l _ (Rlt_rewrite_r _ (Rplus_lt_compat_l t _ _ q))); cring_paths.
       + intros x le n. exact (Rle_trans _ _ _ le
           (Rle_plus_nonneg _ _ (Rlt_le_incl _ _ (Rinv_pos _ (INR_S_pos n))))).
     - intros n x le. exact (Rle_trans _ _ _ le (Rplus_le_compat_l t _ _ (inv_INR_S_le n))).
@@ -97,7 +97,7 @@ Section Distribution.
     - refine (_ @ measure_bot (mu := Q)). apply (measure_ext Q).
       + intros x a. pose proof (archimedes (- x)) as m. strip_truncations.
         destruct m as [n q]. refine (Rlt_not_le _ _ _ (a n)).
-        refine (Rlt_rewrite_l _ (Rlt_rewrite_r _ (Ropp_lt_contravar _ _ q))); ring_paths.
+        refine (Rlt_rewrite_l _ (Rlt_rewrite_r _ (Ropp_lt_contravar _ _ q))); cring_paths.
       + intros x e. destruct e.
     - intros n x le.
       exact (Rle_trans _ _ _ le (Ropp_le_contravar _ _ (INR_le _ _ (leq_succ_r (leq_refl _))))).

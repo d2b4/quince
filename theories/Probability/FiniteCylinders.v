@@ -20,7 +20,7 @@
 
 From HoTT Require Import Basics Types Universes.TruncType ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets FinNat Operations Notations HPropLattice Subsets.
-From Quince.Reals Require Import Axioms Derived Ring Order.
+From Quince.Reals Require Import Axioms Derived Order.
 From Quince.Combinatorics Require Import FiniteTypes FiniteClosure FiniteSum FiniteSumTypes
   FiniteProduct.
 From Quince.Measure Require Import SigmaAlgebra SigmaGenerated MeasurableMap PiLambda

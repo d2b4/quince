@@ -26,8 +26,8 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets
- RangeSum OrderedSquares.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
+ RangeSum OrderedSquares CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import InfiniteProduct Sqrt Sequences Series AbsoluteSeries SeriesThresholds.
 From Quince.Measure Require Import ExtendedArith SigmaAlgebra MeasurableMap Borel
@@ -68,7 +68,7 @@ Section Noise.
                   (measurable_noise_event n) (alpha n * alpha n) (fun x e => e)) as m.
     change (expectation P (fun x => Y n x * Y n x)) with (l2_inner (pmeasure P) (Y n) (Y n)) in m.
     pose proof (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ (Rinv_pos _ pa)) m) as m2.
-    refine (Rle_rewrite_l _ m2). field_paths. exact (Rlt_Req_neq' _ a0).
+    refine (Rle_rewrite_l _ m2). cfield_paths. exact (Rlt_neq _ a0).
   Qed.
 
   (** * 2. Eventually below the thresholds *)

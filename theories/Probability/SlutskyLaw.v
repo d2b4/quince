@@ -28,8 +28,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders Subsets.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist MinMax.
+From Quince.Hierarchy Require Import Operations Notations Orders Subsets CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Dist MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel MeasurableReal Measure
@@ -109,12 +109,12 @@ Section SlutskyLaw.
       intros x d hd. destruct (LEM (N x) _) as [y | y].
       - apply tr. exists O. intros n _.
         rewrite (rind_out _ x (fun b => snd b y)). unfold Rdist.
-        assert (z : 0 - 0 = 0) by ring_paths. rewrite z, Rabs_R0. exact hd.
+        assert (z : 0 - 0 = 0) by cring_paths. rewrite z, Rabs_R0. exact hd.
       - refine (Trunc_rec _ (ae_holds cv x y eta he)). intros [M k]. apply tr. exists M. intros n hn.
         assert (na : ~ (A n ⊓ complement N) x)
           by (intros [a _]; exact (Rlt_not_le _ _ a (Rlt_le_incl _ _ (k n hn)))).
         rewrite (rind_out _ x na). unfold Rdist.
-        assert (z : 0 - 0 = 0) by ring_paths. rewrite z, Rabs_R0. exact hd. }
+        assert (z : 0 - 0 = 0) by cring_paths. rewrite z, Rabs_R0. exact hd. }
     intros eps pe. refine (Trunc_rec _ (cB eps pe)). intros [M k]. apply tr. exists M.
     intros n hn. pose proof (k n hn) as kn. destruct (Rdist_lt_bounds _ _ _ kn) as [_ e1].
     pose proof (le n). pose proof (measure_nonneg (mu := P) _ (mA n)).
@@ -134,5 +134,5 @@ Proof.
   refine (converges_in_probability_of_as P (fun _ => f0) f0
             (ae_pmeasure_intro P _ ⊥ measurable_bot measure_bot _)).
   intros x _ eps pe. apply tr. exists O. intros n _. unfold Rdist.
-  assert (z : f0 x - f0 x = 0) by ring_paths. rewrite z, Rabs_R0. exact pe.
+  assert (z : f0 x - f0 x = 0) by cring_paths. rewrite z, Rabs_R0. exact pe.
 Qed.

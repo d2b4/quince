@@ -32,8 +32,8 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets
- RangeSum.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Sum.
+ RangeSum CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Sum.
 From Quince.Analysis Require Import Sequences Series LimitAlgebra ProductDivergent RobbinsSiegmundPath.
 From Quince.Numbers Require Import Linarith.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal ExtendedSeries Measure MeasurableReal
@@ -77,7 +77,7 @@ Section RobbinsSiegmund.
   Proof.
     pose proof (integrable_mult_rind mu f A mA). pose proof (integrable_mult_rind mu g A mA).
     unfold sint. rewrite <- integral_plus; try exact _. apply ap, path_forall. intros x.
-    ring_paths.
+    cring_paths.
   Qed.
 
   Lemma measurable_zsum (t : nat) : @IsMeasurableMap X R (F t) _ (rs_zsum t).
@@ -111,7 +111,7 @@ Section RobbinsSiegmund.
     constructor; [exact _ |]. intros t A a. pose proof (filtration_sub t A a) as mA.
     pose proof (hstep t A a) as h.
     assert (e : rs_sub (S t) = fun x => (rs_sub t x + (V t x - Z t x + c t)) + - V (S t) x).
-    { apply path_forall. intros x. unfold rs_sub, rs_zsum. cbn. ring_paths. }
+    { apply path_forall. intros x. unfold rs_sub, rs_zsum. cbn. cring_paths. }
     rewrite e, (sint_plus A mA), (sint_plus A mA), (sint_neg mu A); try exact _. linarith.
   Qed.
 
@@ -121,7 +121,7 @@ Section RobbinsSiegmund.
   Proof.
     induction t as [| t IH].
     - assert (e : (fun x => V 0%nat x + rs_zsum 0 x) = V 0%nat).
-      { apply path_forall. intros x. change (V 0%nat x + 0 = V 0%nat x). ring_paths. }
+      { apply path_forall. intros x. change (V 0%nat x + 0 = V 0%nat x). cring_paths. }
       rewrite e. change (integral mu (V 0%nat) ≤ integral mu (V 0%nat) + 0). linarith.
     - pose proof (hstep t ⊤ (@measurable_top _ _ (filtration_sigma t))) as h.
       rewrite !sint_top in h.

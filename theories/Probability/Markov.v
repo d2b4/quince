@@ -20,8 +20,8 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Operations Notations OrderedSquares.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
+From Quince.Hierarchy Require Import Operations Notations OrderedSquares CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle.
 From Quince.Probability Require Import FiniteSpace Expectation.
 Local Open Scope hierarchy_scope.
 
@@ -37,7 +37,7 @@ Section Markov.
   Example variance_const (c : R) : variance (fun _ => c) = 0.
   Proof.
     unfold variance. rewrite (expect_const P c).
-    rewrite (expect_const P ((c - c) * (c - c))). ring_paths.
+    rewrite (expect_const P ((c - c) * (c - c))). cring_paths.
   Qed.
 
   Lemma variance_nonneg (X : random_variable P) : 0 ≤ variance X.
@@ -60,7 +60,7 @@ Section Markov.
     rewrite <- expect_indicator, <- expect_scal. apply expect_le. intro w.
       unfold indicator, ev_ge. destruct (Rle_lt_dec a (X w)) as [h | h].
     - exact (Rle_rewrite_l (Rmult_1_r a)^ h).
-    - exact (Rle_rewrite_l (ltac:(ring_paths) : 0 = a * 0) (hX w)).
+    - exact (Rle_rewrite_l (ltac:(cring_paths) : 0 = a * 0) (hX w)).
   Qed.
 
   (** * 4. Chebyshev's inequality *)

@@ -20,9 +20,9 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Operations Notations.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic CFieldTactic.
 From Quince.Combinatorics Require Import FiniteTypes FiniteSum.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
+From Quince.Reals Require Import Axioms Derived Order Inequalities.
 From Quince.Probability Require Import FiniteSpace.
 Local Open Scope hierarchy_scope.
 
@@ -38,7 +38,7 @@ Section Conditional.
   Lemma prob_split (A B : event P) : prob P A = prob P (ev_and P A B) + prob P (ev_and P A (ev_not P B)).
   Proof.
     unfold prob. refine (fsum_ext _ _ (fun w => _) @ fsum_plus _ _).
-    unfold ev_and, ev_not. destruct (A w), (B w); cbn; ring_paths.
+    unfold ev_and, ev_not. destruct (A w), (B w); cbn; cring_paths.
   Qed.
 
   Lemma prob_and_comm (A B : event P) : prob P (ev_and P A B) = prob P (ev_and P B A).
@@ -52,12 +52,12 @@ Section Conditional.
   Proof.
     assert (e : prob P (ev_and P A (fun _ => true)) = prob P A).
     { apply prob_ext. intro w. unfold ev_and. destruct (A w); reflexivity. }
-    unfold cond_prob. rewrite prob_full, e. field_paths. exact (Rlt_Req_neq' _ Rlt_0_1).
+    unfold cond_prob. rewrite prob_full, e. cfield_paths.
   Qed.
 
   Lemma cond_prob_mult (A B : event P) (hB : 0 < prob P B)
     : prob P (ev_and P A B) = cond_prob A B * prob P B.
-  Proof. unfold cond_prob. field_paths. exact (Rlt_Req_neq' _ hB). Qed.
+  Proof. unfold cond_prob. cfield_paths. exact (Rlt_neq _ hB). Qed.
 
   Theorem total_probability (A B : event P) (hB : 0 < prob P B) (hB' : 0 < prob P (ev_not P B))
     : prob P A = cond_prob A B * prob P B + cond_prob A (ev_not P B) * prob P (ev_not P B).
@@ -70,7 +70,7 @@ Section Conditional.
     : cond_prob B A = cond_prob A B * prob P B / prob P A.
   Proof.
     unfold cond_prob. rewrite (prob_and_comm B A).
-    field_paths; repeat split; apply Rlt_Req_neq'; assumption.
+    cfield_paths; repeat split; apply Rlt_neq; assumption.
   Qed.
 
   (** * 3. Independence *)
@@ -86,19 +86,19 @@ Section Conditional.
 
   Lemma independent_sym (A B : event P) : independent A B -> independent B A.
   Proof.
-    unfold independent. intro h. refine ((prob_and_comm A B)^ @ h @ _). ring_paths.
+    unfold independent. intro h. refine ((prob_and_comm A B)^ @ h @ _). cring_paths.
   Qed.
 
   Lemma independent_cond (A B : event P) (hB : 0 < prob P B) (h : independent A B)
     : cond_prob A B = prob P A.
-  Proof. unfold cond_prob. rewrite h. field_paths. exact (Rlt_Req_neq' _ hB). Qed.
+  Proof. unfold cond_prob. rewrite h. cfield_paths. exact (Rlt_neq _ hB). Qed.
 
   Theorem independent_not (A B : event P) : independent A B -> independent A (ev_not P B).
   Proof.
     unfold independent. intro h. rewrite (prob_not P B).
     assert (e : prob P (ev_and P A (ev_not P B)) = prob P A - prob P (ev_and P A B)).
-    { refine (_ @ ap (fun w => w - prob P (ev_and P A B)) (prob_split A B)^). ring_paths. }
-    rewrite e, h. ring_paths.
+    { refine (_ @ ap (fun w => w - prob P (ev_and P A B)) (prob_split A B)^). cring_paths. }
+    rewrite e, h. cring_paths.
   Qed.
 
 End Conditional.

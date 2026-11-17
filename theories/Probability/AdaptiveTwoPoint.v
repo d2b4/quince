@@ -36,8 +36,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp Ln Sqrt.
 From Quince.Combinatorics Require Import FiniteTypes FiniteSum FiniteSumTypes FiniteSumRing.
@@ -78,12 +78,12 @@ Section AdaptiveAffinity.
   Lemma mass_log_ratio (t : nat) (w : hist t) : Q t w = P t w * exp (log_ratio t w).
   Proof.
     induction t as [| t IH]; cbn.
-    - rewrite exp_0. ring_paths.
+    - rewrite exp_0. cring_paths.
     - set (s := sel t (fst w)).
       pose proof (draw_mass_pos _ (h00 s) (h01 s) (snd w)) as d0.
       pose proof (draw_mass_pos _ (h10 s) (h11 s) (snd w)) as d1.
       rewrite IH, exp_plus, exp_ln by exact (Rmult_lt_0_compat _ _ d1 (Rinv_pos _ d0)).
-      field_paths. exact (Rlt_Req_neq' _ d0).
+      cfield_paths. exact (Rlt_neq _ d0).
   Qed.
 
   (** The expected log ratio is at least minus the expected cost. *)
@@ -92,20 +92,20 @@ Section AdaptiveAffinity.
   Proof.
     induction t as [| t IH].
     - rewrite !(fsum_contr (X := Unit)). cbn.
-      assert (e : 1 * 0 = 0) by ring_paths. rewrite e. linarith.
+      assert (e : 1 * 0 = 0) by cring_paths. rewrite e. linarith.
     - rewrite !fsum_hist_succ.
       assert (eC : fsum (fun w : hist t => P (S t) (w, true) * chi_cost (S t) (w, true)
                                            + P (S t) (w, false) * chi_cost (S t) (w, false))
                    = fsum (fun w => P t w * chi_cost t w)
                      + fsum (fun w => P t w * chi2 (q0 (sel t w)) (q1 (sel t w)))).
-      { rewrite <- fsum_plus. apply fsum_ext; intro w. cbn. ring_paths. }
+      { rewrite <- fsum_plus. apply fsum_ext; intro w. cbn. cring_paths. }
       assert (eL : fsum (fun w : hist t => P (S t) (w, true) * log_ratio (S t) (w, true)
                                            + P (S t) (w, false) * log_ratio (S t) (w, false))
                    = fsum (fun w => P t w * log_ratio t w)
                      + fsum (fun w => P t w * (q0 (sel t w) * ln (q1 (sel t w) / q0 (sel t w))
                                                + (1 - q0 (sel t w))
                                                  * ln ((1 - q1 (sel t w)) / (1 - q0 (sel t w)))))).
-      { rewrite <- fsum_plus. apply fsum_ext; intro w. cbn. ring_paths. }
+      { rewrite <- fsum_plus. apply fsum_ext; intro w. cbn. cring_paths. }
       rewrite eC, eL.
       (** Each draw costs at most its chi-square divergence. *)
       assert (k : fsum (fun w => P t w * - chi2 (q0 (sel t w)) (q1 (sel t w)))
@@ -120,10 +120,10 @@ Section AdaptiveAffinity.
                   = - fsum (fun w => P t w * chi2 (q0 (sel t w)) (q1 (sel t w)))).
       { assert (e1 : fsum (fun w => P t w * - chi2 (q0 (sel t w)) (q1 (sel t w)))
                      = fsum (fun w => -1 * (P t w * chi2 (q0 (sel t w)) (q1 (sel t w)))))
-          by (apply fsum_ext; intro w; ring_paths).
+          by (apply fsum_ext; intro w; cring_paths).
         rewrite e1, <- fsum_mult_l.
         set (s := fsum (fun x : hist t => P t x * chi2 (q0 (sel t x)) (q1 (sel t x)))).
-        ring_paths. }
+        cring_paths. }
       rewrite e in k. linarith.
   Qed.
 
@@ -141,7 +141,7 @@ Section AdaptiveAffinity.
     { apply fsum_ext; intro w. rewrite mass_log_ratio, (exp_half (log_ratio t w)).
       set (E := exp (log_ratio t w * / (1 + 1))).
       assert (hE : 0 ≤ P t w * E) by exact (Rmult_le_pos _ _ (hP0 w) (Rlt_le_incl _ _ (exp_pos _))).
-      assert (e2 : P t w * (P t w * (E * E)) = (P t w * E) * (P t w * E)) by ring_paths.
+      assert (e2 : P t w * (P t w * (E * E)) = (P t w * E) * (P t w * E)) by cring_paths.
       rewrite e2, (sqrt_square _ hE). reflexivity. }
     rewrite e.
     refine (Rle_trans _ _ _ _ (exp_mean_le (P t) (fun w => log_ratio t w * / 2) hP0
@@ -149,7 +149,7 @@ Section AdaptiveAffinity.
     apply exp_le.
     assert (e3 : fsum (fun w => P t w * (log_ratio t w * / 2))
                  = fsum (fun w => P t w * log_ratio t w) * / 2).
-    { rewrite fsum_mult_r. apply fsum_ext; intro w. ring_paths. }
+    { rewrite fsum_mult_r. apply fsum_ext; intro w. cring_paths. }
     rewrite e3. apply Rmult_le_compat_r; [apply Rlt_le_incl, Rinv_pos; linarith |].
     exact (log_ratio_mean t).
   Qed.
@@ -169,7 +169,7 @@ Section AdaptiveAffinity.
   Proof.
     set (x := fsum (fun w => P t w * chi_cost t w)).
     assert (hx : exp (- x) = exp (- x * / 2) * exp (- x * / 2)).
-    { rewrite <- exp_plus. apply ap. field_paths. exact (Rlt_Req_neq' _ Rlt_0_2). }
+    { rewrite <- exp_plus. apply ap. cfield_paths. exact (Rlt_neq _ Rlt_0_2). }
     pose proof (adapt_affinity t) as a. fold x in a.
     pose proof (Rlt_le_incl _ _ (exp_pos (- x * / 2))) as e0.
     pose proof (mass_two_point (P t) (Q t)
@@ -181,7 +181,7 @@ Section AdaptiveAffinity.
     assert (e : fsum (fun w => if A w then Q t w else P t w)
                 = prob (P0 t) (ev_not (P0 t) A) + prob (P1 t) A).
     { unfold prob. refine (_ @ fsum_plus _ _). apply fsum_ext; intro w.
-      unfold ev_not; cbn. destruct (A w); cbn; ring_paths. }
+      unfold ev_not; cbn. destruct (A w); cbn; cring_paths. }
     rewrite e in m. rewrite hx.
     exact (Rle_trans _ _ _ (Rle_trans _ _ _ (Rmult_le_compat_r _ _ _ e0 a)
                               (Rmult_le_compat_l _ _ _ (Rle_trans _ _ _ e0 a) a)) m).

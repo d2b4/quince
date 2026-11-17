@@ -31,8 +31,8 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Orders RangeSum Projective.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist.
+From Quince.Hierarchy Require Import Operations Notations Orders RangeSum Projective CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Dist.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel Integrable.
 From Quince.Analysis Require Import Derivatives Sequences.
 From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation Independence
@@ -75,9 +75,9 @@ Section Lindeberg.
     assert (t3 : 0 < 3 * (B2 + 1)) by (apply Rmult_lt_0_compat; [linarith | exact K1p]).
     assert (ep : 0 < eps) by exact (Rmult_lt_0_compat _ _ hdp (Rinv_pos _ t3)).
     assert (e1 : d / 2 - B2 * (3 * eps / 2) = d / 2 * / (B2 + 1)).
-    { unfold eps. field_paths.
-      constructor; [apply Rlt_Req_neq'; exact K1p |].
-      constructor; apply Rlt_Req_neq'; [exact Rlt_0_2 | change (0 < (3 : R)); linarith]. }
+    { unfold eps. cfield_paths.
+      repeat split; apply Rlt_neq;
+        first [exact K1p | exact Rlt_0_2 | change (0 < (3 : R)); linarith]. }
     assert (q1 : 0 < d / 2 * / (B2 + 1))
       by exact (Rmult_lt_0_compat _ _ (Rmult_lt_0_compat _ _ hdp (Rinv_pos _ Rlt_0_2))
                   (Rinv_pos _ K1p)).
@@ -91,18 +91,18 @@ Section Lindeberg.
       by exact (Rmult_lt_0_compat _ _ (Rmult_lt_0_compat _ _ hdp (Rinv_pos _ Rlt_0_2))
                   (Rinv_pos _ K2p)).
     assert (e2 : d / 2 - K * eta = eta).
-    { unfold eta. field_paths. constructor; apply Rlt_Req_neq'; [exact K2p | exact Rlt_0_2]. }
+    { unfold eta. cfield_paths. constructor; apply Rlt_neq; first [exact K2p | exact Rlt_0_2]. }
     refine (Trunc_functor (-1) _ (hL eps ep eta etap)). intros [N hN']. exists N.
     intros m lm. pose proof (hN' m lm) as q. unfold Rdist in q |- *.
     set (L := lindeberg_sum P (F m) (len m) eps) in *.
-    assert (e0 : L - 0 = L) by ring_paths. rewrite e0 in q.
+    assert (e0 : L - 0 = L) by cring_paths. rewrite e0 in q.
     pose proof (Rle_abs L) as la.
     pose proof (Rmult_le_compat_l _ _ _ Kp (Rlt_le_incl _ _ (Rle_lt_trans _ _ _ la q))) as kl.
     pose proof (row_bound P (F m) (hm m) (hi m) (hint1 m) (hint2 m) (hmean m) (len m) (hvar m)
                   h h' hd Hb Hd hb hb1 c hN eps ep) as rb.
     fold B1 B2 L in rb.
     assert (e3 : B2 * (3 * eps / 2 + / eps * L) + 2 * B1 * L = B2 * (3 * eps / 2) + K * L)
-      by (unfold K; ring_paths).
+      by (unfold K; cring_paths).
     rewrite e3 in rb.
     (* linarith reads only inequalities. *)
     rewrite <- e1 in q1. rewrite <- e2 in etap. linarith.

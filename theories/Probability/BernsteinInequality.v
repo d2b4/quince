@@ -26,8 +26,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets RangeSum.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle
+From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets RangeSum CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle
   Archimedean.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp ExpSeries ExpModel ExpBernsteinBound InfiniteProduct.
@@ -35,7 +35,6 @@ From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel MeasurableRe
   MeasureMonotone.
 From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation Independence
   MarkovIntegral SubGaussian IndependentBlock.
-From Stdlib Require Import Setoid Morphisms Ring Field.
 
 Local Open Scope hierarchy_scope.
 
@@ -97,10 +96,10 @@ Section Bernstein.
       assert (c : / (1 - Rabs (lam * f x) / 3) ≤ / (1 - Rabs lam * K / 3)).
       { apply Rinv_le_contravar; [exact d |]. pose proof (hz x); linarith. }
       assert (e1 : lam * f x * (lam * f x) / 2 / (1 - Rabs (lam * f x) / 3)
-                   = (f x * f x * (lam * lam / 2)) * / (1 - Rabs (lam * f x) / 3)) by ring_paths.
+                   = (f x * f x * (lam * lam / 2)) * / (1 - Rabs (lam * f x) / 3)) by cring_paths.
       assert (e2 : bernstein_g K lam * (f x * f x)
                    = (f x * f x * (lam * lam / 2)) * / (1 - Rabs lam * K / 3))
-        by (unfold bernstein_g; ring_paths).
+        by (unfold bernstein_g; cring_paths).
       rewrite e1, e2. refine (Rmult_le_compat_l _ _ _ _ c).
       exact (Rmult_le_pos _ _ (Rle_0_sqr _)
                (Rmult_le_pos _ _ (Rle_0_sqr _) (Rlt_le_incl _ _ (Rinv_pos _ Rlt_0_2)))). }
@@ -111,7 +110,7 @@ Section Bernstein.
       (expectation_plus P (fun _ => 1) (fun x => lam * f x)), (expectation_const P),
       (expectation_scal P lam f), (expectation_scal P (bernstein_g K lam) (fun x => f x * f x)), h0.
     assert (z : 1 + lam * 0 + bernstein_g K lam * expectation P (fun x => f x * f x)
-                = 1 + bernstein_g K lam * expectation P (fun x => f x * f x)) by ring_paths.
+                = 1 + bernstein_g K lam * expectation P (fun x => f x * f x)) by cring_paths.
     rewrite z, exp_is_series. exact (exps_ineq1_le _).
   Qed.
 
@@ -157,13 +156,13 @@ Section Bernstein.
     Proof.
       assert (hD : 0 < v + K * t / 3) by (pose proof (Rmult_le_pos _ _ hK ht); linarith).
       set (D := v + K * t / 3) in *.
-      assert (ev : v = D - K * t / 3) by (unfold D; ring_paths). clearbody D.
+      assert (ev : v = D - K * t / 3) by (unfold D; cring_paths). clearbody D.
       (** Chernoff's bound at [λ = t / D], where [1 - λ K/3 = v / D]. *)
       set (lam := t / D).
       assert (hl0 : 0 ≤ lam) by exact (Rmult_le_pos _ _ ht (Rlt_le_incl _ _ (Rinv_pos _ hD))).
       assert (e1 : 1 - Rabs lam * K / 3 = v / D).
-      { rewrite (Rabs_pos_eq _ hl0), ev. unfold lam. field_paths.
-        assert (p3 : (0 : R) < 3) by linarith. split; apply Rlt_Req_neq'; assumption. }
+      { rewrite (Rabs_pos_eq _ hl0), ev. unfold lam. cfield_paths.
+        assert (p3 : (0 : R) < 3) by linarith. split; apply Rlt_neq; assumption. }
       assert (hl : Rabs lam * K < 3).
       { assert (q : 0 < v / D) by exact (Rmult_lt_0_compat _ _ hv (Rinv_pos _ hD)). linarith. }
       pose proof (measurable_sum_range f hm n) as mS.
@@ -174,14 +173,14 @@ Section Bernstein.
       set (A := ge_event (fun x => sum_range (fun k => f k x) n) t) in *.
       assert (z : P A = exp (- (lam * t)) * (exp (lam * t) * P A)).
       { transitivity ((exp (lam * t) * exp (- (lam * t))) * P A); [rewrite exp_mult_opp |];
-          ring_paths. }
+          cring_paths. }
       rewrite z.
       refine (Rle_trans _ _ _ (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ (exp_pos _))
                                  (Rle_trans _ _ _ c (exp_le _ _ gv))) _).
       rewrite <- exp_plus.
       assert (q : - (lam * t) + bernstein_g K lam * v = - (t * t / 2) / D).
-      { unfold bernstein_g. rewrite e1. unfold lam. field_paths.
-        repeat split; apply Rlt_Req_neq'; first [exact hD | exact hv | exact Rlt_0_2]. }
+      { unfold bernstein_g. rewrite e1. unfold lam. cfield_paths.
+        repeat split; apply Rlt_neq; first [exact hD | exact hv | exact Rlt_0_2]. }
       rewrite q. exact (Rle_refl _).
     Qed.
 
@@ -199,11 +198,11 @@ Section Bernstein.
     assert (hm' : forall k, IsMeasurableMap (fun x => - f k x)) by (intros k; exact _).
     assert (hf' : forall k x, Rabs (- f k x) ≤ K) by (intros k x; rewrite Rabs_Ropp; exact (hf k x)).
     assert (h0' : forall k, expectation P (fun x => - f k x) = 0).
-    { intros k. rewrite (expectation_opp P (f k)), h0. ring_paths. }
+    { intros k. rewrite (expectation_opp P (f k)), h0. cring_paths. }
     assert (hs' : bernstein_variance (fun k x => - f k x) n ≤ v).
     { assert (ev : bernstein_variance (fun k x => - f k x) n = bernstein_variance f n).
       { unfold bernstein_variance. apply ap011; [| reflexivity]. apply path_forall. intros k.
-        apply ap. apply path_forall. intros x. ring_paths. }
+        apply ap. apply path_forall. intros x. cring_paths. }
       rewrite ev. exact hs. }
     pose proof (bernstein_inequality (fun k x => - f k x) hm' hi' K hf' h0' hK n v hv hs' t ht) as t2.
     pose proof (bernstein_inequality f hm hi K hf h0 hK n v hv hs t ht) as t1.
@@ -225,7 +224,7 @@ Section Bernstein.
     refine (Rle_trans _ _ _ (prob_join_le P _ _ m1 m2) _).
     assert (z : 2 * exp (- (t * t / 2) / (v + K * t / 3))
                 = exp (- (t * t / 2) / (v + K * t / 3)) + exp (- (t * t / 2) / (v + K * t / 3)))
-      by ring_paths.
+      by cring_paths.
     rewrite z. exact (Rplus_le_compat _ _ _ _ t1 t2).
   Qed.
 

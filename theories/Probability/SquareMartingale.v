@@ -25,8 +25,8 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets
- RangeSum.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs.
+ RangeSum CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs.
 From Quince.Analysis Require Import Sequences Series.
 From Quince.Numbers Require Import Linarith.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal ExtendedSeries Measure MeasurableReal
@@ -85,8 +85,8 @@ Section SquareMartingale.
                     (fun w => 2 * (Z n w * psum n w))).
       rewrite <- (integral_plus (pmeasure P) (fun w => psum n w * psum n w + 2 * (Z n w * psum n w))
                     (fun w => Z n w * Z n w)).
-      apply ap, path_forall. intros w. change (psum (S n) w) with (psum n w + Z n w). ring_paths. }
-    refine (e @ _). rewrite e0. ring_paths.
+      apply ap, path_forall. intros w. change (psum (S n) w) with (psum n w + Z n w). cring_paths. }
+    refine (e @ _). rewrite e0. cring_paths.
   Qed.
 
   Theorem psum_inner (n : nat)
@@ -94,7 +94,7 @@ Section SquareMartingale.
   Proof.
     induction n as [| n IH].
     - unfold l2_inner. refine (_ @ integral_zero (pmeasure P)). apply ap, path_forall. intros x.
-      change ((0 : R) * 0 = 0). ring_paths.
+      change ((0 : R) * 0 = 0). cring_paths.
     - refine (psum_inner_step n @ _). rewrite IH. reflexivity.
   Qed.
 
@@ -110,8 +110,8 @@ Section SquareMartingale.
       refine (_ @ ap (fun t => integral (pmeasure P) (fun x => psum n x * rind A x) + t) e0 @ _).
       + refine (_ @ integral_plus (pmeasure P) (fun x => psum n x * rind A x)
                       (fun x => Z n x * rind A x)).
-        apply ap, path_forall. intros x. change (psum (S n) x) with (psum n x + Z n x). ring_paths.
-      + ring_paths.
+        apply ap, path_forall. intros x. change (psum (S n) x) with (psum n x + Z n x). cring_paths.
+      + cring_paths.
   Qed.
 
   Context (L : R) (hL : forall N, sum_range (fun n => l2_inner (pmeasure P) (Z n) (Z n)) N ≤ L).

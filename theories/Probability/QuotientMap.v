@@ -32,8 +32,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets Projective.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
+From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets Projective CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities.
 From Quince.Measure Require Import ExtendedArith ExtendedReal ExtendedSeries SigmaAlgebra MeasurableMap Borel
   MeasurableReal MeasurableExtended Measure Integrable IndicatorReal Integral IntegralScaling
   ChangeOfVariables MeasureAgree WithDensity ProductSigma ProductMeasure Tonelli LebesgueVec
@@ -93,7 +93,7 @@ Section SwapMap.
       change (indicator (fun p : R * R => B (snd p)) (v, w)) with (indicator B w).
       rewrite <- of_real_rind, (rind_in B w b),
         (of_real_mult_nonneg _ _ (Rmult_le_pos _ _ (hfX _) (hn v))).
-      apply ap. rewrite (Rmult_comm (g v) w). ring_paths.
+      apply ap. rewrite (Rmult_comm (g v) w). cring_paths.
     - rewrite (rind_out B w nb), of_real_zero, ennreal_mult_zero_l.
       refine (_ @ lintegral_zero lebesgue).
       apply lintegral_ext. intros v. unfold F; cbn [fst snd].
@@ -145,18 +145,18 @@ Section QuotientMap.
       (lintegral_with_density lebesgue fY hfY _).
     assert (hn : forall v, 0 ≤ fY v * g v).
     { intros v. destruct (Rle_lt_dec v 0) as [hv | hv].
-      - rewrite (hY0 v hv). assert (e : 0 * g v = 0) by ring_paths. rewrite e. exact (Rle_refl 0).
+      - rewrite (hY0 v hv). assert (e : 0 * g v = 0) by cring_paths. rewrite e. exact (Rle_refl 0).
       - exact (Rmult_le_pos _ _ (hfY v) (Rlt_le_incl _ _ (hg v hv))). }
     assert (mS : measurable_prod (fun p : R * R => B (snd p))).
     { pose proof (measurable_real_mult (X := R * R) (fun _ => 1) snd
                     (IsMeasurableMap0 := measurable_const_map _)) as m.
       refine (transport measurable_prod _ (m B mB)).
-      apply path_forall; intros p. apply (ap B). ring_paths. }
+      apply path_forall; intros p. apply (ap B). cring_paths. }
     refine (_ @ swap_quotient_map g fX fY mgp mXp hfX hn B mS).
     apply lintegral_ext. intros v. destruct (Rle_lt_dec v 0) as [hv | hv].
     - rewrite (hY0 v hv), of_real_zero, ennreal_mult_zero_l.
       refine ((lintegral_zero lebesgue)^ @ _). apply lintegral_ext. intros w.
-      assert (e : fX (g v * w) * (0 * g v) = 0) by ring_paths.
+      assert (e : fX (g v * w) * (0 * g v) = 0) by cring_paths.
       rewrite e, of_real_zero, ennreal_mult_zero_l. reflexivity.
     - pose proof (hg v hv) as hgv.
       change (epushforward X mu (section_l (quot_set B) (g v)))

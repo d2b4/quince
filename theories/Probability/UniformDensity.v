@@ -19,8 +19,8 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Ring.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
+From Quince.Hierarchy Require Import Operations Notations Ring CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities.
 From Quince.Analysis Require Import Continuity Derivatives Integral IntegralAdditive
   IntegralPiecewise ImproperLine ImproperPiecewise.
 From Quince.Probability Require Import Density.
@@ -91,7 +91,7 @@ Section Uniform.
     pose proof (integrable_le _ u v pr) as uv.
     rewrite (RiemannInt_agree_open unif _ u v uv (unif_open u v au vb) pr
                (Riemann_integrable_const (/ (b - a)) u v uv)), RiemannInt_const.
-    ring_paths.
+    cring_paths.
   Qed.
 
   Lemma unif_total : is_improper unif 1.
@@ -99,7 +99,7 @@ Section Uniform.
     pose proof (unif_integrable a b (Rle_refl a) ab' (Rle_refl b)) as pr.
     refine (transport (is_improper unif) _ (improper_compact unif a b unif_below unif_above pr)).
     rewrite (RiemannInt_unif a b (Rle_refl a) (Rle_refl b) pr).
-    field_paths. exact (Rlt_Req_neq' _ w0).
+    cfield_paths. exact (Rlt_neq _ w0).
   Qed.
 
   Definition uniform : Density := Build_Density unif unif_nonneg unif_total.
@@ -121,7 +121,7 @@ Section Uniform.
     pose proof (unif_integrable a x (Rle_refl a) ax xb) as pr.
     refine (transport (is_improper_to unif x) _
               (improper_to_shift unif a x 0 (improper_to_zero unif a unif_below) pr)).
-    rewrite (RiemannInt_unif a x (Rle_refl a) xb pr). ring_paths.
+    rewrite (RiemannInt_unif a x (Rle_refl a) xb pr). cring_paths.
   Qed.
 
   Theorem uniform_cdf : is_cdf uniform unif_cdf.
@@ -135,7 +135,7 @@ Section Uniform.
         refine (transport (is_improper_to unif x) _
                   (improper_to_shift unif b x _ (unif_cdf_mid b ab' (Rle_refl b)) pr)).
         rewrite (RiemannInt_zero_open unif b x bx' (fun y h1 _ => unif_above y h1) pr).
-        field_paths. exact (Rlt_Req_neq' _ w0).
+        cfield_paths. exact (Rlt_neq _ w0).
   Qed.
 
   (** * 3. Mean and variance *)
@@ -154,7 +154,7 @@ Section Uniform.
     set (c := / (b - a)). pose proof Rlt_0_2 as p2.
     pose proof (fun x => derivable_pt_lim_mult _ _ x _ _ (derivable_lin 0 x) (derivable_pt_lim_const c x))
       as dh.
-    assert (e0 : forall x, x * / (b - a) = (x - 0) * c) by (intro x; unfold c; ring_paths).
+    assert (e0 : forall x, x * / (b - a) = (x - 0) * c) by (intro x; unfold c; cring_paths).
     refine (transport (is_improper _) _
               (improper_compact_primitive _ (fun y => (y - 0) * c)
                  (fun y => c / 2 * ((y - 0) * (y - 0))) a b ab'
@@ -163,10 +163,10 @@ Section Uniform.
                  (fun x h1 h2 => ap (fun z => x * z) (unif_open a b (Rle_refl a) (Rle_refl b) x h1 h2)
                                  @ e0 x)
                  (fun x => derivable_continuous_pt _ x _ (dh x)) (fun x => _))).
-    - unfold unif_mean, c. field_paths; repeat split; apply Rlt_Req_neq'; assumption.
+    - unfold unif_mean, c. cfield_paths; repeat split; apply Rlt_neq; assumption.
     - refine (transport (derivable_pt_lim _ x) _ (derivable_pt_lim_scal (c / 2) _ x _
                 (derivable_pt_lim_mult _ _ x _ _ (derivable_lin 0 x) (derivable_lin 0 x)))).
-      field_paths. exact (Rlt_Req_neq' _ p2).
+      cfield_paths. exact (Rlt_neq _ p2).
   Qed.
 
   Theorem uniform_variance : is_variance uniform unif_mean ((b - a) * (b - a) / (3 * 4)).
@@ -185,13 +185,13 @@ Section Uniform.
                  (fun x h1 h2 => ap (fun z => (x - m) * (x - m) * z)
                                    (unif_open a b (Rle_refl a) (Rle_refl b) x h1 h2))
                  (fun x => derivable_continuous_pt _ x _ (dh x)) (fun x => _))).
-    - pose proof (Rmult_lt_0_compat _ _ p2 (Rmult_lt_0_compat _ _ p2 p3)) as p12.
-      unfold m, unif_mean, c. field_paths; repeat split; apply Rlt_Req_neq'; assumption.
+    - pose proof (Rplus_lt_0_compat _ _ Rlt_0_1 p3 : 0 < 4) as p4.
+      unfold m, unif_mean, c. cfield_paths; repeat split; apply Rlt_neq; assumption.
     - refine (transport (derivable_pt_lim _ x) _ (derivable_pt_lim_scal (c / 3) _ x _
                 (derivable_pt_lim_mult _ _ x _ _
                    (derivable_pt_lim_mult _ _ x _ _ (derivable_lin m x) (derivable_lin m x))
                    (derivable_lin m x)))).
-      field_paths. exact (Rlt_Req_neq' _ p3).
+      cfield_paths. exact (Rlt_neq _ p3).
   Qed.
 
 End Uniform.

@@ -38,8 +38,8 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders RangeSum Projective.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
+From Quince.Hierarchy Require Import Operations Notations Orders RangeSum Projective CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel MeasurableReal Integrable.
 From Quince.Analysis Require Import Continuity Derivatives DerivativeBound AbsoluteSeries.
 From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation Independence
@@ -135,7 +135,7 @@ Section Row.
       { refine (Rle_trans _ _ _ (expectation_dist_le P _ _ (fun x => B2 * Rabs (f i x)) _) _).
         - intro x. refine (Rle_trans _ _ _ (abs_increment_le g1 g2 B2 hd1 b2 _ _) _).
           rewrite (sp_W x).
-          assert (e : leave_out_sum f n i x + f i x - leave_out_sum f n i x = f i x) by ring_paths.
+          assert (e : leave_out_sum f n i x + f i x - leave_out_sum f n i x = f i x) by cring_paths.
           rewrite e. apply Rle_refl.
         - rewrite (expectation_scal P B2 (fun x => Rabs (f i x))). apply Rle_refl. }
       (* The Taylor remainder of [g] at [Wᵢ], with step [Xᵢ]. *)
@@ -160,7 +160,7 @@ Section Row.
                                            + g1 (leave_out_sum f n i x) * (f i x * f i x))
                    = expectation P (fun x => g1 (leave_out_sum f n i x)) * v).
       { rewrite (expectation_plus P _ _ (IsIntegrable0 := iZ1) (IsIntegrable1 := iZ2)), m0, m1.
-        ring_paths. }
+        cring_paths. }
       assert (d0 : Rabs (expectation P (fun x => f i x * g (row_sum f n x))
                          - expectation P (fun x => g (leave_out_sum f n i x) * f i x
                                            + g1 (leave_out_sum f n i x) * (f i x * f i x)))
@@ -170,7 +170,7 @@ Section Row.
                     - (g (leave_out_sum f n i x) * f i x
                        + g1 (leave_out_sum f n i x) * (f i x * f i x))
                     = f i x * (g (leave_out_sum f n i x + f i x) - g (leave_out_sum f n i x)
-                               - g1 (leave_out_sum f n i x) * f i x)) by ring_paths.
+                               - g1 (leave_out_sum f n i x) * f i x)) by cring_paths.
         rewrite e. exact (hD _ x). }
       rewrite ez in d0.
       set (a := expectation P (fun x => f i x * g (row_sum f n x))) in *.
@@ -180,10 +180,10 @@ Section Row.
       assert (e0 : Rabs (b - c) * v = Rabs ((b - c) * v))
         by (rewrite Rabs_mult, (Rabs_pos_eq v vp); reflexivity).
       rewrite e0 in d1'.
-      assert (e1 : B2 * m * v = v * (B2 * m)) by ring_paths. rewrite e1 in d1'.
+      assert (e1 : B2 * m * v = v * (B2 * m)) by cring_paths. rewrite e1 in d1'.
       pose proof (Rle_abs (a - c * v)). pose proof (Rabs_opp_le (a - c * v)).
       pose proof (Rle_abs ((b - c) * v)). pose proof (Rabs_opp_le ((b - c) * v)).
-      assert (e2 : a - v * b = (a - c * v) - (b - c) * v) by ring_paths.
+      assert (e2 : a - v * b = (a - c * v) - (b - c) * v) by cring_paths.
       rewrite e2. apply Rabs_le; linarith.
     Qed.
 
@@ -228,7 +228,7 @@ Section Row.
                    - expectation P (fun x => f k x * g (row_sum f n x)))
                 = expectation P (fun x => f k x * g (row_sum f n x))
                   - expectation P (fun x => f k x * f k x) * expectation P (fun x => g1 (row_sum f n x)))
-      by ring_paths.
+      by cring_paths.
     rewrite q. exact (he k lk).
   Qed.
 

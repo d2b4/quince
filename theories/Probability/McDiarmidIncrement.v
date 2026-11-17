@@ -32,8 +32,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders RangeSum Projective Update.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs.
+From Quince.Hierarchy Require Import Operations Notations Orders RangeSum Projective Update CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp HoeffdingBound BoundedOscillation BoundedDifferences.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel SigmaGenerated SequenceSigma
@@ -117,7 +117,7 @@ Section Increment.
       rewrite (expectation_plus P (fun w => next (y, f k w)) (fun _ => - doob_at P f g k y)
                  (IsIntegrable1 := integrable_const _ _)).
       rewrite (expectation_const P), (doob_at_step P f hm hi z0 n c g mg gn gc k y).
-      unfold expectation. ring_paths.
+      unfold expectation. cring_paths.
     Qed.
 
     Lemma next_close (y : nat -> Z) (u u' : Z) : Rabs (next (y, u) - next (y, u')) ≤ c k.
@@ -149,7 +149,7 @@ Section Increment.
       destruct (oscillation_interval (increment_at y) _ (c k) hB ho) as [a ha].
       assert (lt : a < a + c k) by (pose proof (hc k); linarith).
       pose proof (hoeffding_lemma P (increment_at y) a (a + c k) lt ha (increment_mean y)) as s.
-      assert (z : (a + c k - a) * (a + c k - a) / 4 = c k * c k / 4) by ring_paths.
+      assert (z : (a + c k - a) * (a + c k - a) / 4 = c k * c k / 4) by cring_paths.
       rewrite z in s. exact s.
     Qed.
 
@@ -185,7 +185,7 @@ Section Increment.
       assert (e : (fun w => mgf_phi lam (y, f k w))
                   = (fun w => exp (lam * (doob_at P f g k y - EZ)) * exp (lam * increment_at y w))).
       { apply path_forall. intros w. unfold mgf_phi, increment_at. rewrite <- exp_plus. apply ap.
-        ring_paths. }
+        cring_paths. }
       rewrite e, (integral_scal mu _ (fun w => exp (lam * increment_at y w))).
       rewrite (Rmult_comm (exp (lam * lam * (c k * c k / 4) / 2))).
       apply Rmult_le_compat_l; [exact (Rlt_le_incl _ _ (exp_pos _)) |].

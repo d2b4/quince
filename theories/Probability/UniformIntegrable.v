@@ -32,8 +32,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Notations Subsets.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle MinMax Dist
+From Quince.Hierarchy Require Import Notations Subsets CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle MinMax Dist
   Archimedean.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences.
@@ -120,8 +120,8 @@ Section UniformIntegrable.
     assert (e : tail_fun f (INR n) x = 0).
     { assert (nl : ~ tail_set f (INR n) x).
       { intros l. pose proof (INR_le _ _ hn). change (INR n < Rabs (f x)) in l. linarith. }
-      unfold tail_fun. rewrite (rind_out _ x nl). ring_paths. }
-    rewrite e. assert (e' : (0 : R) - 0 = 0) by ring_paths. rewrite e', Rabs_R0. exact he.
+      unfold tail_fun. rewrite (rind_out _ x nl). cring_paths. }
+    rewrite e. assert (e' : (0 : R) - 0 = 0) by cring_paths. rewrite e', Rabs_R0. exact he.
   Qed.
 
   Theorem tail_int_single (f : X -> R) `{!IsIntegrable mu f} (eps : R) (he : 0 < eps)
@@ -208,16 +208,16 @@ Section UniformIntegrable.
     - rewrite (rind_out (level_gt g M) x (fun a => Rlt_not_le _ _ a l1)).
       destruct (Rle_lt_dec (- M) (g x)) as [l2 | b].
       + rewrite (rind_out (level_lt g (- M)) x (fun b => Rlt_not_le _ _ b l2)).
-        rewrite (rind_out (tail_set g M) x); [ring_paths |].
+        rewrite (rind_out (tail_set g M) x); [cring_paths |].
         intros c. exact (Rlt_not_le _ _ c (Rabs_le _ _ l2 l1)).
       + rewrite (rind_in (level_lt g (- M)) x b), (Rabs_left (g x) ltac:(linarith)).
         rewrite (rind_in (tail_set g M) x);
-          [ring_paths | change (M < Rabs (g x)); rewrite (Rabs_left (g x) ltac:(linarith)); linarith].
+          [cring_paths | change (M < Rabs (g x)); rewrite (Rabs_left (g x) ltac:(linarith)); linarith].
     - rewrite (rind_in (level_gt g M) x a), (Rabs_pos_eq (g x) ltac:(linarith)).
       rewrite (rind_out (level_lt g (- M)) x);
         [| intros b; change (g x < - M) in b; linarith].
       rewrite (rind_in (tail_set g M) x);
-        [ring_paths | change (M < Rabs (g x)); rewrite (Rabs_pos_eq (g x) ltac:(linarith)); exact a].
+        [cring_paths | change (M < Rabs (g x)); rewrite (Rabs_pos_eq (g x) ltac:(linarith)); exact a].
   Qed.
 
   Lemma tail_split_le (f g : X -> R) (M : R) (hM : 0 ≤ M) (x : X)
@@ -322,9 +322,9 @@ Section UniformIntegrable.
     set (c := eps / 2 / (J + 1)).
     assert (hc : 0 < c) by exact (Rdiv_pos _ _ he2 hJ1).
     assert (ec : c * (J + 1) = eps / 2).
-    { assert (h2 : 0 < (1 : R) + 1) by linarith. unfold c. field_lra. }
+    { assert (h2 : 0 < (1 : R) + 1) by linarith. unfold c. cfield_lra. }
     assert (ecK : c * (K / c) = K).
-    { field_lra. }
+    { cfield_lra. }
     assert (hM : 0 ≤ K / c) by exact (Rmult_le_pos _ _ hK (Rlt_le_incl _ _ (Rinv_pos _ hc))).
     refine (tr (K / c; fun i => _)).
     pose proof (tail_int_cond_exp_bound f (G i) (sG i) (g i) (mg i) (hg i) K c (K / c)

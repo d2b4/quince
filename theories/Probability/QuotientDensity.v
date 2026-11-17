@@ -40,8 +40,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets Projective.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs.
+From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets Projective CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs.
 From Quince.Measure Require Import ExtendedArith ExtendedReal ExtendedSeries SigmaAlgebra MeasurableMap Borel
   MeasurableReal MeasurableExtended MeasurableInverse Measure Integrable IndicatorReal
   Integral IntegralScaling ChangeOfVariables MeasureAgree WithDensity ProductSigma ProductMeasure
@@ -93,11 +93,11 @@ Section Undilate.
                (IsMeasurableMap0 := mgv))^ @ _).
     apply lintegral_ext. intros w. unfold g.
     change (rind (fun x0 => B (x0 / v)) (v * w)) with (rind B (v * w / v)).
-    assert (e : v * w / v = w) by (field_paths; exact (neq_not_Req _ _ hv0)).
+    assert (e : v * w / v = w) by (cfield_paths; exact (hv0)).
     rewrite e, <- of_real_scale, <- of_real_rind.
     rewrite (of_real_mult_nonneg _ _
                (Rmult_le_pos _ _ (hfX _) (Rmult_le_pos _ _ hc (Rlt_le_incl _ _ hv)))).
-    apply ap. cbn. rewrite (Rabs_pos_eq v (Rlt_le_incl _ _ hv)). ring_paths.
+    apply ap. cbn. rewrite (Rabs_pos_eq v (Rlt_le_incl _ _ hv)). cring_paths.
   Qed.
 
   (** Tonelli on the integrand [f_X(vw) f_Y(v) v 1_B(w)]. It takes
@@ -135,7 +135,7 @@ Section Undilate.
       change (indicator (fun p : R * R => B (snd p)) (v, w)) with (indicator B w).
       rewrite <- of_real_rind, (rind_in B w b),
         (of_real_mult_nonneg _ _ (Rmult_le_pos _ _ (hfX _) (hn v))).
-      apply ap. rewrite (Rmult_comm v w). ring_paths.
+      apply ap. rewrite (Rmult_comm v w). cring_paths.
     - rewrite (rind_out B w nb), of_real_zero, ennreal_mult_zero_l.
       refine (_ @ lintegral_zero lebesgue).
       apply lintegral_ext. intros v. unfold F; cbn [fst snd].
@@ -224,7 +224,7 @@ Section Quotient.
     rewrite (lintegral_agree (epushforward Y mu) (with_density lebesgue fY) lY _),
       (lintegral_with_density lebesgue fY hfY _).
     assert (h0 : forall v, v ≤ 0 -> fY v * v = 0)
-      by (intros v hv; rewrite (hY0 v hv); ring_paths).
+      by (intros v hv; rewrite (hY0 v hv); cring_paths).
     assert (hn : forall v, 0 ≤ fY v * v).
     { intros v. destruct (Rle_lt_dec v 0) as [hv | hv].
       - rewrite (h0 v hv). exact (Rle_refl 0).
@@ -235,12 +235,12 @@ Section Quotient.
     { pose proof (measurable_real_mult (X := R * R) (fun _ => 1) snd
                     (IsMeasurableMap0 := measurable_const_map _)) as m.
       refine (transport measurable_prod _ (m B mB)).
-      apply path_forall; intros p. apply (ap B). ring_paths. }
+      apply path_forall; intros p. apply (ap B). cring_paths. }
     refine (_ @ swap_quotient fX fY mXp hfX hn B mS).
     apply lintegral_ext. intros v. destruct (Rle_lt_dec v 0) as [hv | hv].
     - rewrite (hY0 v hv), of_real_zero, ennreal_mult_zero_l.
       refine ((lintegral_zero lebesgue)^ @ _). apply lintegral_ext. intros w.
-      assert (e : fX (v * w) * (0 * v) = 0) by ring_paths.
+      assert (e : fX (v * w) * (0 * v) = 0) by cring_paths.
       rewrite e, of_real_zero, ennreal_mult_zero_l. reflexivity.
     - change (epushforward X mu (section_l (quot_set B) v))
         with (mu (preimage X (fun x => B (x / v)))).

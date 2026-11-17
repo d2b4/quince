@@ -30,8 +30,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Orders Subsets DecField.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Archimedean Abs AbsTriangle Dist
+From Quince.Hierarchy Require Import Operations Notations Orders Subsets DecField CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Archimedean Abs AbsTriangle Dist
   MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences LimitAlgebra LimitOrder.
@@ -54,19 +54,19 @@ Proof.
   assert (h2 : 0 < / 2) by exact (Rinv_pos _ Rlt_0_2).
   assert (i2 : / / 2 = 2) by exact (Rinv_involutive_pos _ Rlt_0_2).
   pose proof (Rhalf_sum 1) as hs.
-  assert (e3 : Rabs (1 - h) = Rabs (h - 1)) by (rewrite <- Rabs_Ropp; apply ap; ring_paths).
+  assert (e3 : Rabs (1 - h) = Rabs (h - 1)) by (rewrite <- Rabs_Ropp; apply ap; cring_paths).
   unfold inv_clip, Rdist. destruct (Rle_lt_dec (/ 2) h) as [l | l].
   - rewrite (Rmax_left _ _ l).
     assert (hp : 0 < h) by linarith.
     assert (hz : h <> 0) by (intro z; rewrite z in hp; exact (Rlt_irrefl 0 hp)).
     assert (e : / h - 1 = (1 - h) * / h).
-    { assert (e1 : (1 - h) * / h = / h - h / h) by ring_paths.
+    { assert (e1 : (1 - h) * / h = / h - h / h) by cring_paths.
       rewrite e1, (Rinv_l h hz). reflexivity. }
     rewrite e, Rabs_mult, (Rabs_pos_eq (/ h) (Rlt_le_incl _ _ (Rinv_pos _ hp))).
     assert (le2 : / h ≤ 2) by (rewrite <- i2; exact (Rinv_le_contravar _ _ h2 l)).
     rewrite e3, (Rmult_comm 2). exact (Rmult_le_compat_l _ _ _ (Rabs_pos _) le2).
   - rewrite (Rmax_right _ _ (Rlt_le_incl _ _ l)), i2.
-    assert (e : 2 - 1 = 1) by ring_paths. rewrite e, Rabs_R1.
+    assert (e : 2 - 1 = 1) by cring_paths. rewrite e, Rabs_R1.
     pose proof (Rle_abs (1 - h)) as k. rewrite e3 in k. linarith.
 Qed.
 
@@ -82,7 +82,7 @@ Section ProbabilityAlgebra.
     : Un_cv (fun n => P (complement (E n))) 0.
   Proof.
     pose proof (CV_minus _ _ _ _ (Un_cv_const 1) pE) as c. cbv beta in c.
-    assert (z : 1 - 1 = 0) by ring_paths. rewrite z in c.
+    assert (z : 1 - 1 = 0) by cring_paths. rewrite z in c.
     refine (Un_cv_ext _ _ _ _ c). intro n. exact (prob_compl P (E n) (mE n))^.
   Qed.
 
@@ -122,8 +122,8 @@ Section ProbabilityAlgebra.
         apply (Rmult_lt_reg_l c _ _ hc).
         assert (e : c * (eta / c) = eta).
         { assert (cz : c <> 0) by (intro z; rewrite z in hc; exact (Rlt_irrefl 0 hc)).
-          assert (e1 : c * (eta / c) = (c / c) * eta) by ring_paths.
-          rewrite e1, (Rinv_l c cz). ring_paths. }
+          assert (e1 : c * (eta / c) = (c / c) * eta) by cring_paths.
+          rewrite e1, (Rinv_l c cz). cring_paths. }
         rewrite e. exact (Rlt_le_trans _ _ _ hx k).
   Qed.
 
@@ -140,7 +140,7 @@ Section ProbabilityAlgebra.
     - intro n. refine (measure_mono P _ _ (measurable_far _ _ _ _ eta) (mB n) _).
       intros x hx. destruct (LEM (B n x) _) as [b | b]; [exact b |].
       change (eta < Rdist (f n x) (g n x)) in hx. rewrite (heq n x b) in hx.
-      unfold Rdist in hx. assert (z : g n x - g n x = 0) by ring_paths.
+      unfold Rdist in hx. assert (z : g n x - g n x = 0) by cring_paths.
       rewrite z, Rabs_R0 in hx. exact (Empty_rec (Rlt_irrefl 0 (Rlt_trans _ _ _ he hx))).
   Qed.
 
@@ -164,7 +164,7 @@ Section ProbabilityAlgebra.
       refine (measure_mono P _ _ (measurable_far _ _ _ _ eta) (measurable_join _ _ (mA n) (mB n)) _).
       intros x hx. change (eta < Rdist (a n x + b n x) 0) in hx.
       assert (t : Rdist (a n x + b n x) 0 ≤ Rdist (a n x) 0 + Rdist (b n x) 0).
-      { unfold Rdist. assert (e : a n x + b n x - 0 = (a n x - 0) + (b n x - 0)) by ring_paths.
+      { unfold Rdist. assert (e : a n x + b n x - 0 = (a n x - 0) + (b n x - 0)) by cring_paths.
         rewrite e. exact (Rabs_triang _ _). }
       pose proof (Rhalf_sum eta) as hs.
       destruct (Rle_lt_dec (Rdist (a n x) 0) (eta / 2)) as [l | l].
@@ -185,10 +185,10 @@ Section ProbabilityAlgebra.
     intros n x nb. assert (l : Rdist (b n x) b0 ≤ 1).
     { destruct (Rle_lt_dec (Rdist (b n x) b0) 1) as [l | l]; [exact l | exact (Empty_rec (nb l))]. }
     unfold Rdist in *.
-    assert (e : a n x * b n x - 0 = (a n x - 0) * b n x) by ring_paths. rewrite e, Rabs_mult.
+    assert (e : a n x * b n x - 0 = (a n x - 0) * b n x) by cring_paths. rewrite e, Rabs_mult.
     assert (bb : Rabs (b n x) ≤ 1 + Rabs b0).
     { pose proof (Rabs_triang (b n x - b0) b0) as t.
-      assert (e2 : b n x - b0 + b0 = b n x) by ring_paths. rewrite e2 in t. linarith. }
+      assert (e2 : b n x - b0 + b0 = b n x) by cring_paths. rewrite e2 in t. linarith. }
     rewrite (Rmult_comm (1 + Rabs b0)). exact (Rmult_le_compat_l _ _ _ (Rabs_pos _) bb).
   Qed.
 

@@ -25,8 +25,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Projective.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist MinMax
+From Quince.Hierarchy Require Import Operations Notations Projective CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Dist MinMax
   Archimedean.
 From Quince.Numbers Require Import Linarith.
 From Quince.Topology Require Import CompactInterval.
@@ -86,7 +86,7 @@ Section HalfLineCdf.
   Proof.
     unfold cut_le. destruct (LEM (closed_interval (cut_lo n) t x) _) as [p | p].
     - rewrite (rind_in _ x p), Rmult_1_l. exact (hn x (Rlt_le_trans _ _ _ (cut_lo_pos n) (fst p))).
-    - rewrite (rind_out _ x p). assert (e : 0 * g x = 0) by ring_paths. rewrite e.
+    - rewrite (rind_out _ x p). assert (e : 0 * g x = 0) by cring_paths. rewrite e.
       exact (Rle_refl 0).
   Qed.
 
@@ -98,7 +98,7 @@ Section HalfLineCdf.
       rewrite (rind_in _ x (l, u)), (rind_in (closed_interval (cut_lo (S n)) t) x (l1, u)).
       exact (Rle_refl _).
     - refine (Rle_trans _ _ _ _ (cut_le_nonneg (S n) x)). unfold cut_le.
-      rewrite (rind_out _ x no). assert (e : 0 * g x = 0) by ring_paths. rewrite e.
+      rewrite (rind_out _ x no). assert (e : 0 * g x = 0) by cring_paths. rewrite e.
       exact (Rle_refl 0).
   Qed.
 
@@ -113,17 +113,17 @@ Section HalfLineCdf.
         by (intros [p _]; exact (Rlt_not_le _ _ (Rlt_le_trans _ _ _ (cut_lo_pos n) p) l)).
       rewrite (rind_out _ x out),
         (rind_out (level_gt (fun y => y) 0) x (fun r => Rlt_not_le _ _ r l)).
-      ring_paths.
+      cring_paths.
     - destruct (Rle_lt_dec x t) as [u | u].
       + pose proof (cut_lo_around x l) as a. strip_truncations. destruct a as [N hN].
         refine (tr (N; fun n p => _)).
         rewrite (rind_in _ x (hN n p, u)), (rind_in (level_gt (fun y => y) 0) x l),
           (rind_in (fun y => Build_HProp (y ≤ t)) x u).
-        ring_paths.
+        cring_paths.
       + refine (tr (0%nat; fun n _ => _)).
         rewrite (rind_out (closed_interval (cut_lo n) t) x (fun r => Rlt_not_le _ _ u (snd r))),
           (rind_out (fun y => Build_HProp (y ≤ t)) x (Rlt_not_le _ _ u)).
-        ring_paths.
+        cring_paths.
   Qed.
 
   (** * 2. Cuts as Riemann integrals *)

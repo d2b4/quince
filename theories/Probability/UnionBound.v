@@ -21,8 +21,8 @@
 
 From HoTT Require Import Basics Types Truncations.Core Universes.TruncType ExcludedMiddle
   Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets RangeSum.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Sum.
+From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets RangeSum CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Sum.
 From Quince.Analysis Require Import Sequences Series LimitOrder.
 From Quince.Measure Require Import SigmaAlgebra FiniteMeasure MeasureMonotone MeasureContinuity.
 From Quince.Probability Require Import ProbabilityMeasure.
@@ -37,11 +37,11 @@ Proof.
   induction n as [| n IH].
   - rewrite nat_add_succ_r, nat_add_zero_r.
     change (0 + f (m + 0)%nat + sum_range f m = sum_range f m + f m).
-    rewrite nat_add_zero_r. ring_paths.
+    rewrite nat_add_zero_r. cring_paths.
   - rewrite (nat_add_succ_r m n.+1).
     change (sum_f_R0 (fun k => f (m + k)%nat) n + f (m + n.+1)%nat + sum_range f m
             = sum_range f (m + n.+1) + f (m + n.+1)%nat).
-    rewrite <- IH. ring_paths.
+    rewrite <- IH. cring_paths.
 Qed.
 
 (** * 2. Finite unions *)

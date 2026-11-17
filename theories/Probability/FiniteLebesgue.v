@@ -26,8 +26,8 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import FinSets Operations Notations
-  HPropLattice.
-From Quince.Reals Require Import Axioms Derived Ring Abs.
+  HPropLattice CRingTactic.
+From Quince.Reals Require Import Axioms Derived Abs.
 From Quince.Combinatorics Require Import FiniteTypes ListSum FiniteSum.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel FiniteMeasure ExtendedReal
   ExtendedSeries Measure MeasurableReal Integrable IntegralLinear IndicatorReal.
@@ -128,7 +128,7 @@ Section FiniteSpace.
     - refine (isfinitemeasure_fsum (fun w U => fp_mass S w * dirac w U) (fun w => _)).
       exact (isfinitemeasure_scal _ (fp_mass_nonneg S w) (dirac w)).
     - refine (_ @ fp_mass_sum S). apply fsum_ext. intros w.
-      rewrite (dirac_in w ⊤ tt). ring_paths.
+      rewrite (dirac_in w ⊤ tt). cring_paths.
   Qed.
 
   (** On an event, [fin_prob] is the event's probability. *)
@@ -137,8 +137,8 @@ Section FiniteSpace.
   Proof.
     apply fsum_ext. intros w.
     pose (b := E w). assert (p : E w = b) by reflexivity. clearbody b. destruct b.
-    - rewrite (dirac_in w _ p), p. ring_paths.
-    - rewrite (dirac_out w _ (fun q => false_ne_true (p^ @ q))), p. ring_paths.
+    - rewrite (dirac_in w _ p), p. cring_paths.
+    - rewrite (dirac_out w _ (fun q => false_ne_true (p^ @ q))), p. cring_paths.
   Qed.
 
   (** * 3. The two expectations agree *)
@@ -151,16 +151,16 @@ Section FiniteSpace.
   Lemma fin_prob_single (w : fp_outcome S) : fin_prob (single w) = fp_mass S w.
   Proof.
     unfold fin_prob. rewrite (fsum_single _ w).
-    - rewrite (dirac_in w (single w) idpath). ring_paths.
-    - intros x nx. rewrite (dirac_out x (single w) nx). ring_paths.
+    - rewrite (dirac_in w (single w) idpath). cring_paths.
+    - intros x nx. rewrite (dirac_out x (single w) nx). cring_paths.
   Qed.
 
   Lemma sum_single (f : fp_outcome S -> R) (x : fp_outcome S)
     : f x = fsum (fun w => f w * rind (single w) x).
   Proof.
     symmetry. rewrite (fsum_single _ x).
-    - rewrite (rind_in (single x) x idpath). ring_paths.
-    - intros w nw. rewrite (rind_out (single w) x (fun p => nw p^)). ring_paths.
+    - rewrite (rind_in (single x) x idpath). cring_paths.
+    - intros w nw. rewrite (rind_out (single w) x (fun p => nw p^)). cring_paths.
   Qed.
 
   Lemma integrable_single_scal (f : fp_outcome S -> R) (w : fp_outcome S)

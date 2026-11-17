@@ -22,7 +22,7 @@
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import FinSets Operations Notations
   HPropLattice Subsets.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
+From Quince.Reals Require Import Axioms Derived Order Inequalities.
 From Quince.Combinatorics Require Import FiniteTypes ListSum FiniteSum.
 From Quince.Measure Require Import SigmaAlgebra FiniteMeasure MeasureMonotone.
 From Quince.Probability Require Import ProbabilityMeasure FiniteSpace.

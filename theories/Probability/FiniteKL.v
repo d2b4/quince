@@ -24,8 +24,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations RangeSum.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
+From Quince.Hierarchy Require Import Operations Notations RangeSum CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp Ln.
 
@@ -40,8 +40,8 @@ Definition kl_fin (p q : nat -> R) (n : nat) : R := sum_range (fun i => p i * ln
 Example kl_fin_self_one (p : nat -> R) (h : 0 < p 0%nat) : kl_fin p p 1 = 0.
 Proof.
   change (0 + p 0%nat * ln (p 0%nat / p 0%nat) = 0).
-  assert (e : p 0%nat / p 0%nat = 1) by (field_paths; exact (Rlt_Req_neq' _ h)).
-  rewrite e, ln_1. ring_paths.
+  assert (e : p 0%nat / p 0%nat = 1) by (cfield_paths; exact (Rlt_neq _ h)).
+  rewrite e, ln_1. cring_paths.
 Qed.
 
 (** One term: [p - q ≤ p ln (p / q)] for [p ≥ 0] and [q > 0]. *)
@@ -49,14 +49,14 @@ Lemma kl_term_lower (p q : R) (hp : 0 ≤ p) (hq : 0 < q) : p - q ≤ p * ln (p 
 Proof.
   destruct (Rle_lt_dec p 0) as [l | l].
   - assert (z : p = 0) by exact (LinarithSound.linarith_eq _ _ l hp).
-    rewrite z. assert (z' : 0 * ln (0 / q) = 0) by ring_paths. rewrite z'. linarith.
+    rewrite z. assert (z' : 0 * ln (0 / q) = 0) by cring_paths. rewrite z'. linarith.
   - assert (hqp : 0 < q / p) by exact (Rmult_lt_0_compat _ _ hq (Rinv_pos _ l)).
     pose proof (ln_le_sub1 _ hqp) as h.
     rewrite (ln_div q p hq l) in h. rewrite (ln_div p q l hq).
     pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ l) h) as h'.
-    assert (e : p * (q / p - 1) = q - p) by (field_paths; exact (Rlt_Req_neq' _ l)).
+    assert (e : p * (q / p - 1) = q - p) by (cfield_paths; exact (Rlt_neq _ l)).
     rewrite e in h'.
-    assert (e1 : p * (ln q - ln p) = - (p * (ln p - ln q))) by ring_paths.
+    assert (e1 : p * (ln q - ln p) = - (p * (ln p - ln q))) by cring_paths.
     rewrite e1 in h'. linarith.
 Qed.
 
@@ -105,19 +105,19 @@ Proof.
   assert (hr : forall i, (i < n)%nat -> 0 < r i).
   { intros i hi. exact (Rmult_lt_0_compat _ _ (hqe i hi) (Rinv_pos _ hZ)). }
   assert (sr : sum_range r n = 1).
-  { unfold r. rewrite <- sum_range_mult_r. change (Z / Z = 1). field_paths. exact (Rlt_Req_neq' _ hZ). }
+  { unfold r. rewrite <- sum_range_mult_r. change (Z / Z = 1). cfield_paths. exact (Rlt_neq _ hZ). }
   pose proof (kl_fin_nonneg p r n hp hr sp sr) as hk.
   assert (e : kl_fin p r n
               = sum_range (fun i => p i * ln (p i / q i) + p i * ln Z - p i * g i) n).
   { apply fold_range_ext. intros i hi. destruct (Rle_lt_dec (p i) 0) as [l | l].
     - assert (z : p i = 0) by exact (LinarithSound.linarith_eq _ _ l (hp i hi)).
-      rewrite z. ring_paths.
+      rewrite z. cring_paths.
     - unfold r. rewrite (ln_div _ _ l (hr i hi)), (ln_div _ _ l (hq i hi)),
         (ln_div _ _ (hqe i hi) hZ), (ln_mult _ _ (hq i hi) (exp_pos _)), ln_exp.
-      ring_paths. }
+      cring_paths. }
   rewrite e, sum_range_minus in hk. unfold sum_range in hk. rewrite fold_range_op in hk.
   change (0 ≤ kl_fin p q n + sum_range (fun i => p i * ln Z) n
               - sum_range (fun i => p i * g i) n) in hk.
   rewrite <- sum_range_mult_r, sp in hk.
-  assert (u1 : 1 * ln Z = ln Z) by ring_paths. rewrite u1 in hk. linarith.
+  assert (u1 : 1 * ln Z = ln Z) by cring_paths. rewrite u1 in hk. linarith.
 Qed.

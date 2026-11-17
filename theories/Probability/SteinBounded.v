@@ -24,8 +24,8 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Orders.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Dist MinMax.
+From Quince.Hierarchy Require Import Operations Notations Orders CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle Dist MinMax.
 From Quince.Analysis Require Import FunctionLimits Derivatives ImproperSubstitution LimitAtInfinity.
 From Quince.Probability Require Import NormalDensity NormalTail.
 From Quince.Numbers Require Import Linarith.
@@ -55,8 +55,8 @@ Section SteinBounded.
       pose proof (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ q) (hu y)) as a.
       pose proof (Rmult_lt_compat_l _ _ _ p v) as b.
       assert (e : (G + 1) * (eps / (G + 1)) = eps).
-      { field_paths. apply Rlt_Req_neq'; exact p. }
-      assert (e2 : (G + 1) * std_normal y = G * std_normal y + std_normal y) by ring_paths.
+      { cfield_paths. apply Rlt_neq; exact p. }
+      assert (e2 : (G + 1) * std_normal y = G * std_normal y + std_normal y) by cring_paths.
       rewrite e, e2 in b. linarith. }
     split; intros eps he; refine (Trunc_functor (-1) _ (core eps he)); intros [K hK];
       exists (Rmax K 0); intros y hy; pose proof (Rmax_l K 0); pose proof (Rmax_r K 0).
@@ -76,7 +76,7 @@ Section SteinBounded.
     Proof.
       refine (limit_value _ _ _ _ _
                 (derivable_pt_lim_mult _ _ w _ _ (hg w) (derivable_std_normal w))).
-      ring_paths.
+      cring_paths.
     Qed.
 
     Theorem bounded_solution (w : R) : Rabs (g w) * (1 + Rabs w) ≤ 2 * M.
@@ -87,14 +87,14 @@ Section SteinBounded.
       pose proof (std_normal_pos w) as q.
       rewrite Rdist_sym, Rdist_0_r, Rabs_mult, (Rabs_pos_eq _ (Rlt_le_incl _ _ q)) in h.
       apply (Rmult_le_reg_r _ _ _ q).
-      refine (Rle_rewrite_l _ h). ring_paths.
+      refine (Rle_rewrite_l _ h). cring_paths.
     Qed.
 
     Corollary solution_bound (w : R) : Rabs (g w) ≤ 2 * M.
     Proof.
       pose proof (bounded_solution w) as h.
       pose proof (Rmult_le_pos _ _ (Rabs_pos (g w)) (Rabs_pos w)).
-      assert (e : Rabs (g w) * (1 + Rabs w) = Rabs (g w) + Rabs (g w) * Rabs w) by ring_paths.
+      assert (e : Rabs (g w) * (1 + Rabs w) = Rabs (g w) + Rabs (g w) * Rabs w) by cring_paths.
       rewrite e in h. linarith.
     Qed.
 
@@ -102,7 +102,7 @@ Section SteinBounded.
     Proof.
       pose proof (bounded_solution w) as h. rewrite Rabs_mult.
       pose proof (Rabs_pos (g w)).
-      assert (e : Rabs (g w) * (1 + Rabs w) = Rabs (g w) + Rabs w * Rabs (g w)) by ring_paths.
+      assert (e : Rabs (g w) * (1 + Rabs w) = Rabs (g w) + Rabs w * Rabs (g w)) by cring_paths.
       rewrite e in h. linarith.
     Qed.
 
@@ -122,6 +122,6 @@ Example bounded_solution_zero `{ExcludedMiddle} (w : R)
 Proof.
   refine (bounded_solution (fun _ => 0) (fun _ => 0) 0 0 _ _ _ w).
   - intros x. rewrite Rabs_R0. apply Rle_refl.
-  - intros v. refine (limit_value _ _ _ _ _ (derivable_pt_lim_const 0 v)). ring_paths.
+  - intros v. refine (limit_value _ _ _ _ _ (derivable_pt_lim_const 0 v)). cring_paths.
   - intros v. rewrite Rabs_R0. apply Rle_refl.
 Qed.

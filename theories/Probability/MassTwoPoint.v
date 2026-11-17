@@ -27,8 +27,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp Ln Sqrt.
 From Quince.Combinatorics Require Import FiniteTypes FiniteSum FiniteSumRing.
@@ -55,8 +55,8 @@ Section MassTwoPoint.
     assert (hS' : fsum s + fsum s' = 2).
     { refine ((fsum_plus _ _)^ @ _).
       assert (e : fsum (fun x => s x + s' x) = fsum (fun x => P x + Q x)).
-      { apply fsum_ext; intro x. unfold s, s'. destruct (A x); ring_paths. }
-      rewrite e, fsum_plus, hP, hQ. ring_paths. }
+      { apply fsum_ext; intro x. unfold s, s'. destruct (A x); cring_paths. }
+      rewrite e, fsum_plus, hP, hQ. cring_paths. }
     assert (hB0 : 0 ≤ B).
     { apply fsum_nonneg; intro x. apply sqrt_pos. }
     assert (hs : forall x, 0 ≤ s x) by (intro x; unfold s; destruct (A x); trivial).
@@ -67,12 +67,12 @@ Section MassTwoPoint.
       apply fsum_le; intro x.
       assert (e : sqrt (P x * Q x) * sqrt (P x * Q x) = s x * s' x).
       { rewrite (sqrt_sqrt _ (Rmult_le_pos _ _ (hP0 x) (hQ0 x))).
-        unfold s, s'; destruct (A x); ring_paths. }
+        unfold s, s'; destruct (A x); cring_paths. }
       exact (mean_sqrt_le _ _ _ 2 B (hs x) (hs' x) e). }
     assert (hS0 : 0 ≤ fsum s) by exact (fsum_nonneg _ hs).
     pose proof (Rmult_le_pos _ _ (Rle_0_sqr B) hS0).
     assert (e2 : B * B * fsum s' = B * B * 2 - B * B * fsum s).
-    { rewrite <- hS'. ring_paths. }
+    { rewrite <- hS'. cring_paths. }
     rewrite e2 in hsum. linarith.
   Qed.
 
@@ -89,9 +89,9 @@ Proof.
   set (m := fsum (fun x => w x * a x)).
   assert (e : fsum (fun x => w x * (exp m * (1 + (a x - m))))
               = fsum (fun x => exp m * (1 - m) * w x + exp m * (w x * a x))).
-  { apply fsum_ext; intro x. ring_paths. }
+  { apply fsum_ext; intro x. cring_paths. }
   rewrite fsum_plus, <- fsum_mult_l, <- fsum_mult_l, h1 in e. fold m in e.
-  assert (e' : exp m * (1 - m) * 1 + exp m * m = exp m) by ring_paths.
+  assert (e' : exp m * (1 - m) * 1 + exp m * m = exp m) by cring_paths.
   rewrite e' in e. rewrite <- e.
   apply fsum_le; intro x. exact (Rmult_le_compat_l _ _ _ (h0 x) (exp_tangent m (a x))).
 Qed.
@@ -102,7 +102,7 @@ Qed.
 Definition chi2 (p q : R) : R := (q - p) * (q - p) / (q * (1 - q)).
 
 Lemma chi2_same (p : R) : chi2 p p = 0.
-Proof. unfold chi2. ring_paths. Qed.
+Proof. unfold chi2. cring_paths. Qed.
 
 Lemma ln_ge_one_minus_inv (x : R) (hx : 0 < x) : 1 - / x ≤ ln x.
 Proof.
@@ -119,14 +119,14 @@ Proof.
   pose proof (ln_ge_one_minus_inv ((1 - q) / (1 - p)) (Rmult_lt_0_compat _ _ hq' (Rinv_pos _ hp')))
     as k2.
   assert (e1 : / (q / p) = p / q).
-  { field_paths. repeat split; apply Rlt_Req_neq'; assumption. }
+  { cfield_paths. repeat split; apply Rlt_neq; assumption. }
   assert (e2 : / ((1 - q) / (1 - p)) = (1 - p) / (1 - q)).
-  { field_paths. repeat split; apply Rlt_Req_neq'; assumption. }
+  { cfield_paths. repeat split; apply Rlt_neq; assumption. }
   rewrite e1 in k1. rewrite e2 in k2.
   pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ hp) k1) as m1.
   pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ hp') k2) as m2.
   assert (e : - chi2 p q = p * (1 - p / q) + (1 - p) * (1 - (1 - p) / (1 - q))).
-  { unfold chi2. field_paths. repeat split; apply Rlt_Req_neq'; assumption. }
+  { unfold chi2. cfield_paths. repeat split; apply Rlt_neq; assumption. }
   rewrite e. linarith.
 Qed.
 

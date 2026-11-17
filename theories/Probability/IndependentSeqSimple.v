@@ -27,8 +27,8 @@
 
 From HoTT Require Import Basics Types ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import List Operations Notations Orders
-  HPropLattice Subsets RangeSum Update.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
+  HPropLattice Subsets RangeSum Update CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle.
 From Quince.Analysis Require Import InfiniteProduct.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal MeasurableReal
   IndicatorReal SimpleIntegral SimpleStandard ExtendedToReal Integrable IntegralLinear.
@@ -61,7 +61,7 @@ Section SeqSimple.
 
   Lemma isrep_rind (B : R -> HProp) (mB : is_measurable B) : IsSrep (rind B).
   Proof.
-    refine ([((1; (Rlt_le_incl _ _ Rlt_0_1)), B)]; ((mB, tt), fun y => _)). cbn. ring_paths.
+    refine ([((1; (Rlt_le_incl _ _ Rlt_0_1)), B)]; ((mB, tt), fun y => _)). cbn. cring_paths.
   Qed.
 
   Lemma measurable_isrep (phi : R -> R) (s : IsSrep phi) : IsMeasurableMap phi.
@@ -173,16 +173,16 @@ Section SeqSimple.
       assert (e0 : forall y, phi n y = 0) by (intros y; exact (eL y)).
       assert (z : forall x, sprod phi N x = 0).
       { intros x. rewrite (sprod_linear phi phi phi 0 0 n N ln
-                             (fun y => ltac:(rewrite (e0 y); ring_paths))
+                             (fun y => ltac:(rewrite (e0 y); cring_paths))
                              (fun k _ => idpath) (fun k _ => idpath) x).
-        ring_paths. }
+        cring_paths. }
       rewrite (expectation_ext P _ (fun _ => 0) z), (expectation_const P 0).
       assert (en : expectation P (fun x => phi n (g n x)) = 0).
       { rewrite (expectation_ext P _ (fun _ => 0) (fun x => e0 _)). exact (expectation_const P 0). }
       set (p := fun k => expectation P (fun x => phi k (g k x))).
-      assert (hp : p n = 0 * p n + 0 * p n) by (unfold p; rewrite en; ring_paths).
+      assert (hp : p n = 0 * p n + 0 * p n) by (unfold p; rewrite en; cring_paths).
       rewrite (prod_range_linear p p p 0 0 n hp (fun k _ => idpath) (fun k _ => idpath) N ln).
-      ring_paths.
+      cring_paths.
     - (* The factor [n] is [c 1_B + ψ]: replace it by [1_B] and by [ψ]. *)
       assert (lnl : forall k, (n <= k)%nat -> k <> n -> (n.+1 <= k)%nat).
       { intros k l ne. destruct (dec (n < k)%nat) as [q | q]; [exact q |].
@@ -194,7 +194,7 @@ Section SeqSimple.
       assert (o1 : forall k, k <> n -> phi1 k = phi k) by (intros k ne; exact (update_other _ phi n k _ (fun p => ne p^))).
       assert (o2 : forall k, k <> n -> phi2 k = phi k) by (intros k ne; exact (update_other _ phi n k _ (fun p => ne p^))).
       assert (hn : forall y, phi n y = c.1 * phi1 n y + 1 * phi2 n y).
-      { intros y. rewrite e1, e2, eL. cbn [srep_rvalue]. ring_paths. }
+      { intros y. rewrite e1, e2, eL. cbn [srep_rvalue]. cring_paths. }
       assert (hs1 : forall k, (k < N)%nat -> IsSrep (phi1 k)).
       { intros k l. destruct (dec (k = n)) as [q | q].
         - destruct q. rewrite e1. exact (isrep_rind B mB).

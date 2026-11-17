@@ -29,7 +29,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core Universes.TruncType ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice.
+From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Dist MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import FunctionLimits Continuity Derivatives ChainRule Rolle.
@@ -47,7 +47,7 @@ Proof.
   assert (hi : 0 < / (b - a)) by (apply Rinv_pos; linarith).
   rewrite (Rabs_right _ (Rlt_le_incl _ _ hi)).
   apply Rmult_le_compat_l; [exact (Rlt_le_incl _ _ hi) |].
-  unfold Rdist. assert (e : b - y - (b - x) = - (y - x)) by ring_paths. rewrite e, Rabs_Ropp.
+  unfold Rdist. assert (e : b - y - (b - x) = - (y - x)) by cring_paths. rewrite e, Rabs_Ropp.
   exact (Rle_refl _).
 Qed.
 
@@ -73,7 +73,7 @@ Section SmoothRamp.
   Lemma ramp_mid (y : R) (h1 : a ≤ y) (h2 : y ≤ b) : ramp a b y = / (b - a) * (b - y).
   Proof.
     apply clamp_id.
-    - assert (e : / (b - a) * 0 = 0) by ring_paths. rewrite <- e.
+    - assert (e : / (b - a) * 0 = 0) by cring_paths. rewrite <- e.
       apply (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ hinv)). linarith.
     - rewrite <- hba. apply (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ hinv)). linarith.
   Qed.
@@ -82,7 +82,7 @@ Section SmoothRamp.
     : derivable_pt_lim (smooth_ramp a b) x (smooth_ramp_deriv a b x).
   Proof.
     assert (e : smooth_ramp_deriv a b x = 0).
-    { unfold smooth_ramp_deriv. rewrite (ramp_left a b hab x (Rlt_le_incl _ _ hx)). ring_paths. }
+    { unfold smooth_ramp_deriv. rewrite (ramp_left a b hab x (Rlt_le_incl _ _ hx)). cring_paths. }
     rewrite e. refine (deriv_locally_const _ x (a - x) ltac:(linarith) (fun y hy => _)).
     destruct (Rdist_lt_bounds _ _ _ hy).
     unfold smooth_ramp.
@@ -94,7 +94,7 @@ Section SmoothRamp.
     : derivable_pt_lim (smooth_ramp a b) x (smooth_ramp_deriv a b x).
   Proof.
     assert (e : smooth_ramp_deriv a b x = 0).
-    { unfold smooth_ramp_deriv. rewrite (ramp_right a b hab x (Rlt_le_incl _ _ hx)). ring_paths. }
+    { unfold smooth_ramp_deriv. rewrite (ramp_right a b hab x (Rlt_le_incl _ _ hx)). cring_paths. }
     rewrite e. refine (deriv_locally_const _ x (x - b) ltac:(linarith) (fun y hy => _)).
     destruct (Rdist_lt_bounds _ _ _ hy).
     unfold smooth_ramp.
@@ -123,7 +123,7 @@ Section SmoothRamp.
       unfold smooth_ramp, g. rewrite (ramp_mid y ltac:(linarith) ltac:(linarith)). reflexivity.
     - refine (transport (derivable_pt_lim _ x) _ dc).
       unfold smooth_ramp_deriv. rewrite (ramp_mid x (Rlt_le_incl _ _ h1) (Rlt_le_incl _ _ h2)).
-      unfold u. field_paths. apply Rlt_Req_neq'; linarith.
+      unfold u. cfield_paths. apply Rlt_neq; linarith.
   Qed.
 
   Let glue_bound (t c k : R) (h0 : 0 ≤ t) (ht : t ≤ Rabs (/ (b - a) * k)) (hc0 : 0 ≤ c) (hc : c ≤ 3)
@@ -133,7 +133,7 @@ Section SmoothRamp.
     assert (tt : 0 ≤ t * t) by exact (Rmult_le_pos _ _ h0 h0).
     refine (Rle_trans _ (t * t * 3) _ (Rmult_le_compat_l _ _ _ tt hc) _).
     assert (e : 3 * (/ (b - a) * / (b - a)) * (k * k) = (/ (b - a) * k) * (/ (b - a) * k) * 3)
-      by ring_paths.
+      by cring_paths.
     rewrite e. apply Rmult_le_compat_r; [linarith | exact s].
   Qed.
 
@@ -141,14 +141,14 @@ Section SmoothRamp.
   Proof.
     refine (Rle_trans _ _ _ (ramp_dist a b x (x + k) hab) _).
     rewrite Rabs_mult, (Rabs_right _ (Rlt_le_incl _ _ hinv)).
-    unfold Rdist. assert (e : x + k - x = k) by ring_paths. rewrite e. exact (Rle_refl _).
+    unfold Rdist. assert (e : x + k - x = k) by cring_paths. rewrite e. exact (Rle_refl _).
   Qed.
 
   (** At [a] the ramp is [1], where the cubic's derivative vanishes. *)
   Lemma smooth_ramp_a_deriv : derivable_pt_lim (smooth_ramp a b) a (smooth_ramp_deriv a b a).
   Proof.
     pose proof (ramp_left a b hab a (Rle_refl a)) as ra.
-    assert (e : smooth_ramp_deriv a b a = 0) by (unfold smooth_ramp_deriv; rewrite ra; ring_paths).
+    assert (e : smooth_ramp_deriv a b a = 0) by (unfold smooth_ramp_deriv; rewrite ra; cring_paths).
     rewrite e.
     refine (derivable_pt_lim_quadratic _ a 0 1 (3 * (/ (b - a) * / (b - a))) Rlt_0_1 _
               (fun k _ _ => _)).
@@ -158,9 +158,9 @@ Section SmoothRamp.
       set (s := ramp a b (a + k)) in *.
       assert (ex : smooth_ramp a b (a + k) - smooth_ramp a b a - 0 * k
                    = - ((1 - s) * (1 - s) * (1 + 2 * s))).
-      { unfold smooth_ramp. rewrite ra. unfold s. ring_paths. }
+      { unfold smooth_ramp. rewrite ra. unfold s. cring_paths. }
       assert (ed : Rdist s 1 = 1 - s).
-      { unfold Rdist. assert (e1 : s - 1 = - (1 - s)) by ring_paths. rewrite e1, Rabs_Ropp.
+      { unfold Rdist. assert (e1 : s - 1 = - (1 - s)) by cring_paths. rewrite e1, Rabs_Ropp.
         apply Rabs_right. linarith. }
       rewrite ed in hs.
       assert (hn : 0 ≤ (1 - s) * (1 - s) * (1 + 2 * s)).
@@ -173,7 +173,7 @@ Section SmoothRamp.
   Lemma smooth_ramp_b_deriv : derivable_pt_lim (smooth_ramp a b) b (smooth_ramp_deriv a b b).
   Proof.
     pose proof (ramp_right a b hab b (Rle_refl b)) as rb.
-    assert (e : smooth_ramp_deriv a b b = 0) by (unfold smooth_ramp_deriv; rewrite rb; ring_paths).
+    assert (e : smooth_ramp_deriv a b b = 0) by (unfold smooth_ramp_deriv; rewrite rb; cring_paths).
     rewrite e.
     refine (derivable_pt_lim_quadratic _ b 0 1 (3 * (/ (b - a) * / (b - a))) Rlt_0_1 _
               (fun k _ _ => _)).
@@ -182,9 +182,9 @@ Section SmoothRamp.
       pose proof (ramp_nonneg a b (b + k)). pose proof (ramp_le_one a b (b + k)).
       set (s := ramp a b (b + k)) in *.
       assert (ex : smooth_ramp a b (b + k) - smooth_ramp a b b - 0 * k = s * s * (3 - 2 * s)).
-      { unfold smooth_ramp. rewrite rb. unfold s. ring_paths. }
+      { unfold smooth_ramp. rewrite rb. unfold s. cring_paths. }
       assert (ed : Rdist s 0 = s).
-      { unfold Rdist. assert (e1 : s - 0 = s) by ring_paths. rewrite e1. apply Rabs_right. linarith. }
+      { unfold Rdist. assert (e1 : s - 0 = s) by cring_paths. rewrite e1. apply Rabs_right. linarith. }
       rewrite ed in hs.
       assert (hn : 0 ≤ s * s * (3 - 2 * s)).
       { refine (Rmult_le_pos _ _ (Rmult_le_pos _ _ _ _) _); linarith. }
@@ -216,19 +216,19 @@ Section SmoothRamp.
     assert (q : r * (1 - r) ≤ 1).
     { refine (Rle_trans _ (1 * (1 - r)) _ (Rmult_le_compat_r _ _ _ _ _) _); linarith. }
     assert (e : smooth_ramp_deriv a b x = - (6 * / (b - a) * (r * (1 - r))))
-      by (unfold smooth_ramp_deriv, r; ring_paths).
+      by (unfold smooth_ramp_deriv, r; cring_paths).
     rewrite e, Rabs_Ropp.
     assert (c : 0 ≤ 6 * / (b - a)) by (pose proof (Rlt_le_incl _ _ hinv); linarith).
     rewrite (Rabs_right _ (Rmult_le_pos _ _ c p)).
-    assert (e1 : 6 * / (b - a) = 6 * / (b - a) * 1) by ring_paths.
+    assert (e1 : 6 * / (b - a) = 6 * / (b - a) * 1) by cring_paths.
     pose proof (Rmult_le_compat_l _ _ _ c q) as w. rewrite <- e1 in w. exact w.
   Qed.
 
   Lemma smooth_ramp_left (x : R) (hx : x ≤ a) : smooth_ramp a b x = 1.
-  Proof. unfold smooth_ramp. rewrite (ramp_left a b hab x hx). ring_paths. Qed.
+  Proof. unfold smooth_ramp. rewrite (ramp_left a b hab x hx). cring_paths. Qed.
 
   Lemma smooth_ramp_right (x : R) (hx : b ≤ x) : smooth_ramp a b x = 0.
-  Proof. unfold smooth_ramp. rewrite (ramp_right a b hab x hx). ring_paths. Qed.
+  Proof. unfold smooth_ramp. rewrite (ramp_right a b hab x hx). cring_paths. Qed.
 
 End SmoothRamp.
 
@@ -245,7 +245,7 @@ Proof.
   assert (p : 0 ≤ (1 - r) * (1 - r) * (1 + 2 * r)).
   { refine (Rmult_le_pos _ _ (Rmult_le_pos _ _ _ _) _); linarith. }
   assert (e : smooth_ramp a b x = 1 - (1 - r) * (1 - r) * (1 + 2 * r))
-    by (unfold smooth_ramp, r; ring_paths).
+    by (unfold smooth_ramp, r; cring_paths).
   rewrite e. linarith.
 Qed.
 
@@ -278,12 +278,12 @@ Example smooth_ramp_mid_value : smooth_ramp 0 2 1 = / 2.
 Proof.
   assert (r : ramp 0 2 1 = / 2).
   { refine (ramp_mid 0 2 _ 1 _ _ @ _). 1-3: linarith.
-    field_paths. apply Rlt_Req_neq'; exact Rlt_0_2. }
-  unfold smooth_ramp. rewrite r. field_paths. apply Rlt_Req_neq'; exact Rlt_0_2.
+    cfield_paths. repeat split; apply Rlt_neq; linarith. }
+  unfold smooth_ramp. rewrite r. cfield_paths. repeat split; apply Rlt_neq; linarith.
 Qed.
 
 Example smooth_ramp_deriv_at_left : smooth_ramp_deriv 0 1 (- (1 : R)) = 0.
 Proof.
   unfold smooth_ramp_deriv. rewrite (ramp_left 0 1 Rlt_0_1 (- (1 : R)) ltac:(linarith)).
-  ring_paths.
+  cring_paths.
 Qed.

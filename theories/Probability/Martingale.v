@@ -41,8 +41,8 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle
   Spaces.Nat.Core Colimits.Quotient.
-From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets Projective.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
+From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets Projective CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal Measure
   MeasurableReal AlmostEverywhere Integrable IntegralLinear IntegralAE IndicatorReal LpIntegrable
@@ -68,12 +68,12 @@ Section Martingale.
 
   Lemma sint_top (f : X -> R) : sint ⊤ f = integral mu f.
   Proof.
-    unfold sint. apply ap. apply path_forall. intros x. rewrite rind_top. ring_paths.
+    unfold sint. apply ap. apply path_forall. intros x. rewrite rind_top. cring_paths.
   Qed.
 
   Lemma sint_neg (A : X -> HProp) (f : X -> R) : sint A (fun x => - f x) = - sint A f.
   Proof.
-    unfold sint. rewrite <- integral_opp. apply ap. apply path_forall. intros x. ring_paths.
+    unfold sint. rewrite <- integral_opp. apply ap. apply path_forall. intros x. cring_paths.
   Qed.
 
   Class IsProcess (Y : nat -> X -> R) := {
@@ -214,7 +214,7 @@ Section Martingale.
       pose proof (integrable_mult_rind mu k A (filtration_sub n A a)).
       pose proof (integrable_mult_rind mu (Y n) A (filtration_sub n A a)).
       assert (e : (fun x => (k x - Y n x) * rind A x) = (fun x => k x * rind A x - Y n x * rind A x))
-        by (apply path_forall; intros x; ring_paths).
+        by (apply path_forall; intros x; cring_paths).
       rewrite e, (integral_minus mu _ _), q. linarith.
     - apply lp_class_eq. exact (ae_of_all mu _ (fun x => idpath)).
   Qed.

@@ -24,7 +24,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core Universes.TruncType ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders
- HPropLattice.
+ HPropLattice CRingTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import FunctionLimits Continuity.
@@ -68,7 +68,7 @@ Section Ramp.
   Lemma ramp_right (x : R) (hx : b ≤ x) : ramp a b x = 0.
   Proof.
     apply clamp_below.
-    assert (e : / (b - a) * 0 = 0) by ring_paths.
+    assert (e : / (b - a) * 0 = 0) by cring_paths.
     rewrite <- e. apply (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ hinv)). linarith.
   Qed.
 

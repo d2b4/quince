@@ -23,8 +23,8 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Orders.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
+From Quince.Hierarchy Require Import Operations Notations Orders CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel MeasurableReal Integrable.
 From Quince.Analysis Require Import Continuity Derivatives.
 From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation Density NormalDensity
@@ -82,7 +82,7 @@ Section Transfer.
     rewrite e in stg.
     assert (e2 : expectation P (fun x => W x * g (W x)) + (expectation P (fun x => h (W x)) - c)
                  - expectation P (fun x => W x * g (W x))
-                 = expectation P (fun x => h (W x)) - c) by ring_paths.
+                 = expectation P (fun x => h (W x)) - c) by cring_paths.
     rewrite e2 in stg. exact stg.
   Qed.
 

@@ -25,7 +25,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core Universes.TruncType ExcludedMiddle
   Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations HPropLattice CompleteLattice Subsets.
+From Quince.Hierarchy Require Import Operations Notations HPropLattice CompleteLattice Subsets CRingTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Sum.
 From Quince.Analysis Require Import Sequences.
 From Quince.Measure Require Import SigmaAlgebra FiniteMeasure MeasureMonotone.
@@ -67,7 +67,7 @@ Section Laws.
         + exact (tr (inr nu)).
       - intros x _. exact tt.
       - intros x u nu. exact (nu u). }
-    rewrite probability_top in e. rewrite e. ring_paths.
+    rewrite probability_top in e. rewrite e. cring_paths.
   Qed.
 
   Corollary prob_join_le (U V : X -> HProp) (mU : is_measurable U) (mV : is_measurable V)

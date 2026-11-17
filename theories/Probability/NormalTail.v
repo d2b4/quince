@@ -26,8 +26,8 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Orders.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Dist MinMax.
+From Quince.Hierarchy Require Import Operations Notations Orders CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle Dist MinMax.
 From Quince.Analysis Require Import Sequences FunctionLimits Continuity Derivatives ChainRule Reciprocal
   MeanValue LimitAtInfinity.
 From Quince.Probability Require Import NormalDensity.
@@ -63,7 +63,7 @@ Section NormalTail.
                    (derivable_std_normal t)
                    (derivable_pt_lim_plus _ _ t _ _ (derivable_pt_lim_const 1 t)
                       (derivable_pt_lim_id t)))).
-      unfold mills_rate. field_paths. apply Rlt_Req_neq'; exact p.
+      unfold mills_rate. cfield_paths. apply Rlt_neq; exact p.
     Qed.
 
     Lemma mills_rate_ge (t : R) (ht : 0 ≤ t) : std_normal t ≤ 2 * mills_rate t.
@@ -71,7 +71,7 @@ Section NormalTail.
       assert (p : 0 < 1 + t) by linarith. pose proof (std_normal_pos t) as q.
       assert (e : 2 * mills_rate t - std_normal t
                   = std_normal t * (t * t + 1) * / ((1 + t) * (1 + t))).
-      { unfold mills_rate. field_paths. apply Rlt_Req_neq'; exact p. }
+      { unfold mills_rate. cfield_paths. apply Rlt_neq; exact p. }
       assert (n : 0 ≤ std_normal t * (t * t + 1) * / ((1 + t) * (1 + t))).
       { pose proof (Rmult_le_pos _ _ ht ht).
         apply Rmult_le_pos; [apply Rmult_le_pos; [exact (Rlt_le_incl _ _ q) | linarith] |].
@@ -90,7 +90,7 @@ Section NormalTail.
     Proof.
       assert (p : 0 < 1 + t) by linarith.
       assert (e : std_normal t - mills t = std_normal t * t * / (1 + t)).
-      { unfold mills. field_paths. apply Rlt_Req_neq'; exact p. }
+      { unfold mills. cfield_paths. apply Rlt_neq; exact p. }
       assert (n : 0 ≤ std_normal t * t * / (1 + t)).
       { exact (Rmult_le_pos _ _ (Rmult_le_pos _ _ (Rlt_le_incl _ _ (std_normal_pos t)) ht)
                  (Rlt_le_incl _ _ (Rinv_pos _ p))). }
@@ -114,12 +114,12 @@ Section NormalTail.
                    x y (Rle_refl x) (Rle_refl y) xy)).
       - unfold E. intro h.
         assert (e : 2 * M * (mills x - mills y) = 2 * M * mills x - 2 * M * mills y)
-          by ring_paths.
+          by cring_paths.
         rewrite e. linarith.
       - pose proof (Rle_trans _ _ _ hx (Rlt_le_incl _ _ h1)) as ht.
         pose proof (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ (std_normal_pos t)) (hk0 t)) as a.
         pose proof (Rmult_le_compat_l _ _ _ M_nonneg (mills_rate_ge t ht)) as b.
-        assert (e1 : M * (2 * mills_rate t) = - (2 * M * - mills_rate t)) by ring_paths.
+        assert (e1 : M * (2 * mills_rate t) = - (2 * M * - mills_rate t)) by cring_paths.
         rewrite e1 in b. linarith.
     Qed.
 
@@ -128,7 +128,7 @@ Section NormalTail.
       : Rdist (Phi y) (Phi x) ≤ 2 * M * (mills x - mills y).
     Proof.
       assert (hN : forall t, derivable_pt_lim (fun t => - Phi t) t ((- k t) * std_normal t)).
-      { intro t. refine (limit_value _ _ _ _ _ (derivable_pt_lim_opp _ t _ (hP t))). ring_paths. }
+      { intro t. refine (limit_value _ _ _ _ _ (derivable_pt_lim_opp _ t _ (hP t))). cring_paths. }
       pose proof (mills_one_side k Phi (fun t => Rle_trans _ _ _ (Rle_abs _) (hk t)) hP x y hx xy).
       pose proof (mills_one_side (fun t => - k t) (fun t => - Phi t)
                     (fun t => Rle_trans _ _ _ (Rle_rewrite_r (Rabs_Ropp _) (Rle_abs _)) (hk t))
@@ -143,7 +143,7 @@ Section NormalTail.
       pose proof (mills_increment x y hx xy) as h.
       pose proof (mills_nonneg y (Rle_trans _ _ _ hx xy)) as m.
       pose proof M_nonneg as m0.
-      assert (e : 2 * M * (mills x - mills y) = 2 * M * mills x - 2 * M * mills y) by ring_paths.
+      assert (e : 2 * M * (mills x - mills y) = 2 * M * mills x - 2 * M * mills y) by cring_paths.
       pose proof (Rmult_le_pos _ _ (Rmult_le_pos _ _ (Rlt_le_incl _ _ Rlt_0_2) m0) m).
       rewrite e in h. linarith.
     Qed.
@@ -156,7 +156,7 @@ Section NormalTail.
         pose proof (mills_nonneg y (Rle_trans _ _ _ hx xy)) as m.
         pose proof (Rmult_le_pos _ _ (Rmult_le_pos _ _ (Rlt_le_incl _ _ Rlt_0_2) M_nonneg) m).
         assert (e : 2 * M * (mills x - mills y) = 2 * M * mills x - 2 * M * mills y)
-          by ring_paths.
+          by cring_paths.
         rewrite e in h. cbv beta. linarith.
       - pose proof M_nonneg as m0.
         assert (p : 0 < 2 * M + 1) by linarith.
@@ -169,12 +169,12 @@ Section NormalTail.
         rewrite (Rabs_pos_eq _ (Rlt_le_incl _ _ (std_normal_pos x))) in v.
         pose proof (Rmult_lt_compat_l _ _ _ p v) as a.
         assert (e : (2 * M + 1) * (eps / (2 * M + 1)) = eps).
-        { field_paths. apply Rlt_Req_neq'; exact p. }
+        { cfield_paths. apply Rlt_neq; exact p. }
         rewrite e in a.
         pose proof (Rmult_le_compat_l _ _ _ (Rmult_le_pos _ _ (Rlt_le_incl _ _ Rlt_0_2) m0)
                       (mills_le x x0)) as b.
         assert (e2 : (2 * M + 1) * std_normal x = 2 * M * std_normal x + std_normal x)
-          by ring_paths.
+          by cring_paths.
         rewrite e2 in a. pose proof (std_normal_pos x). cbv beta. linarith.
     Qed.
 
@@ -189,7 +189,7 @@ Section NormalTail.
     : derivable_pt_lim (fun t => Phi (- t)) x ((fun t => - k (- t)) x * std_normal x).
   Proof.
     refine (limit_value _ _ _ _ _ (derivable_pt_lim_reflect Phi x _ (hP (- x)))).
-    rewrite std_normal_opp. ring_paths.
+    rewrite std_normal_opp. cring_paths.
   Qed.
 
   Theorem stein_tail (k Phi : R -> R) (M I : R) (hk : forall x, Rabs (k x) ≤ M)
@@ -199,7 +199,7 @@ Section NormalTail.
   Proof.
     assert (cancel : forall t, 0 ≤ t -> 2 * M * mills t * (1 + t) = 2 * M * std_normal t).
     { intros t ht. assert (p : 0 < 1 + t) by linarith.
-      unfold mills. field_paths. apply Rlt_Req_neq'; exact p. }
+      unfold mills. cfield_paths. apply Rlt_neq; exact p. }
     destruct (Rle_lt_dec 0 x) as [hx | hx].
     - rewrite (Rabs_pos_eq x hx), <- (cancel x hx).
       apply Rmult_le_compat_r; [linarith | exact (stein_right_tail k Phi M hk hP I hplus x hx)].

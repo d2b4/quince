@@ -145,8 +145,10 @@ likewise (2026-11-17: 94 files had called `ring_paths`, `field_paths` or
 `Field`), keeping `Reals/Ring` in 8 files for `Rinv_l_left` and
 `Rmult_plus_distr_r`; `Complex/` likewise (2026-11-17: 43 files had
 called `ring_paths`, `field_paths` or `field_lra`, and 11 imported Stdlib
-modules), and none of its files imports `Reals/Ring`; the other layers
-above `Analysis/` remain);
+modules), and none of its files imports `Reals/Ring`; `Probability/`
+likewise (2026-11-17: 109 files had called `ring_paths`, `field_paths`
+or `field_lra`, and 2 imported Stdlib modules), keeping `Reals/Ring` in
+3 files for `Rinv_l_left`; the other layers above `Analysis/` remain);
 (4) delete the
 `Prop` parts of `Reals/Ring`, `Reals/Order`, `Numbers/RationalsTactic`,
 `Numbers/IntRing` and `Numbers/DecFieldTactic` once nothing uses them;

@@ -27,8 +27,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations RangeSum OrderedSquares.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Archimedean.
+From Quince.Hierarchy Require Import Operations Notations RangeSum OrderedSquares CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Archimedean.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp Sqrt AbelSummation.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel MeasurableReal Integrable
@@ -40,8 +40,8 @@ Local Open Scope hierarchy_scope.
 
 #[local] Existing Instance measurable_R.
 
-(** [2 ≠ 0], the side condition [field_paths] leaves for halves. *)
-Local Ltac two_nonzero := apply Rlt_Req_neq'; exact (Rplus_lt_0_compat _ _ Rlt_0_1 Rlt_0_1).
+(** [2 ≠ 0], the side condition [cfield_paths] leaves for halves. *)
+Local Ltac two_nonzero := apply Rlt_neq; exact (Rplus_lt_0_compat _ _ Rlt_0_1 Rlt_0_1).
 
 (** * 1. The geometric sum *)
 
@@ -53,10 +53,10 @@ Proof.
   transitivity (sum_range (fun k => exp (- (INR k * y)) + - exp (- (INR (S k) * y))) K).
   - apply fold_range_ext. intros k _.
     assert (e : - (INR (S k) * y) = - (INR k * y) + - y)
-      by (change (INR (S k)) with (1 + INR k); ring_paths).
-    rewrite e, exp_plus. ring_paths.
+      by (change (INR (S k)) with (1 + INR k); cring_paths).
+    rewrite e, exp_plus. cring_paths.
   - rewrite (sum_range_telescope (fun k => exp (- (INR k * y))) K).
-    assert (e : - (INR 0 * y) = 0) by (change (INR 0) with 0; ring_paths).
+    assert (e : - (INR 0 * y) = 0) by (change (INR 0) with 0; cring_paths).
     rewrite e, exp_0. reflexivity.
 Qed.
 
@@ -67,11 +67,11 @@ Proof.
   { pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ (exp_pos (/ 2)))
                   (exp_ineq1_le (- (/ 2)))) as h.
     rewrite (exp_mult_opp (/ 2)) in h.
-    assert (e : exp (/ 2) * (1 + - (/ 2)) = exp (/ 2) / 2) by (field_paths; two_nonzero).
+    assert (e : exp (/ 2) * (1 + - (/ 2)) = exp (/ 2) / 2) by (cfield_paths; two_nonzero).
     rewrite e in h. linarith. }
   assert (h0 : 0 ≤ exp (/ 2)) by exact (Rlt_le_incl _ _ (exp_pos _)).
   assert (h1 : exp 1 ≤ 4).
-  { assert (e : 1 = / 2 + / 2) by (field_paths; two_nonzero).
+  { assert (e : 1 = / 2 + / 2) by (cfield_paths; two_nonzero).
     rewrite e, exp_plus.
     refine (Rle_trans _ (2 * 2) _ (mult_le_both _ _ _ _ h0 h0 h2 h2) _). linarith. }
   rewrite exp_plus.
@@ -96,12 +96,12 @@ Proof.
   { pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ (exp_pos (- (2 * d))))
                   (exp_ineq1_le (2 * d))) as h.
     assert (e : exp (- (2 * d)) * exp (2 * d) = 1)
-      by (transitivity (exp (2 * d) * exp (- (2 * d))); [ring_paths | exact (exp_mult_opp _)]).
+      by (transitivity (exp (2 * d) * exp (- (2 * d))); [cring_paths | exact (exp_mult_opp _)]).
     rewrite e in h. exact h. }
   assert (F3 : 1 - exp (- 2) ≤ 15 / 16).
   { pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ (exp_pos (- 2))) exp_two_le) as h.
     assert (e : exp (- 2) * exp 2 = 1)
-      by (transitivity (exp 2 * exp (- 2)); [ring_paths | exact (exp_mult_opp _)]).
+      by (transitivity (exp 2 * exp (- 2)); [cring_paths | exact (exp_mult_opp _)]).
     rewrite e in h. linarith. }
   assert (hd2 : 0 < 1 + 2 * d) by linarith.
   assert (A : (E - 1) * (1 - exp (- 2)) ≤ (E - 1) * (15 / 16))
@@ -110,19 +110,19 @@ Proof.
      ≤ (a/2) (1 - e^{-2d}) (1 + 2d)]. *)
   assert (B1 : (E - 1) * (15 / 16 * (1 + 2 * d)) ≤ (E - 1) * (1 - x)).
   { apply Rmult_le_compat_l; [linarith |].
-    assert (e : (a + 2) * d = x + 2 * d) by (unfold x; ring_paths). rewrite e in hs. linarith. }
+    assert (e : (a + 2) * d = x + 2 * d) by (unfold x; cring_paths). rewrite e in hs. linarith. }
   assert (B2 : (E - 1) * (1 - x) ≤ x).
-  { assert (e : (E - 1) * (1 - x) = E * (1 - x) - 1 + x) by ring_paths.
+  { assert (e : (E - 1) * (1 - x) = E * (1 - x) - 1 + x) by cring_paths.
     rewrite e. clear - F1. linarith. }
   assert (B3 : a / 2 * (2 * d) ≤ a / 2 * ((1 - D) * (1 + 2 * d))).
   { apply Rmult_le_compat_l; [linarith |].
-    assert (e : (1 - D) * (1 + 2 * d) = 1 + 2 * d - D * (1 + 2 * d)) by ring_paths.
+    assert (e : (1 - D) * (1 + 2 * d) = 1 + 2 * d - D * (1 + 2 * d)) by cring_paths.
     rewrite e. clear - F2. linarith. }
-  assert (e3 : a / 2 * (2 * d) = x) by (unfold x; field_paths; two_nonzero).
+  assert (e3 : a / 2 * (2 * d) = x) by (unfold x; cfield_paths; two_nonzero).
   refine (Rle_trans _ _ _ A _). apply (Rmult_le_reg_r _ _ _ hd2).
   assert (e4 : (E - 1) * (15 / 16) * (1 + 2 * d) = (E - 1) * (15 / 16 * (1 + 2 * d)))
-    by ring_paths.
-  assert (e5 : a / 2 * (1 - D) * (1 + 2 * d) = a / 2 * ((1 - D) * (1 + 2 * d))) by ring_paths.
+    by cring_paths.
+  assert (e5 : a / 2 * (1 - D) * (1 + 2 * d) = a / 2 * ((1 - D) * (1 + 2 * d))) by cring_paths.
   rewrite e4, e5. rewrite e3 in B3. clear - B1 B2 B3. linarith.
 Qed.
 
@@ -153,17 +153,17 @@ Section ExpTail.
   Proof.
     induction K as [| K [IH1 IH2]].
     - change (INR 0) with 0. change (layer_sum a d Z 0 x) with 0.
-      assert (e : 0 * d = 0) by ring_paths. rewrite e. split.
-      + intros h. assert (e1 : 1 + 0 = exp 0) by (rewrite exp_0; ring_paths). rewrite e1.
+      assert (e : 0 * d = 0) by cring_paths. rewrite e. split.
+      + intros h. assert (e1 : 1 + 0 = exp 0) by (rewrite exp_0; cring_paths). rewrite e1.
         apply exp_le. assert (h2 : a * Z x ≤ a * 0) by exact (Rmult_le_compat_l _ _ _ ha h).
-        assert (e2 : a * 0 = 0) by ring_paths. rewrite e2 in h2. exact h2.
-      + intros _. assert (e1 : a * 0 = 0) by ring_paths. rewrite e1, exp_0. linarith.
+        assert (e2 : a * 0 = 0) by cring_paths. rewrite e2 in h2. exact h2.
+      + intros _. assert (e1 : a * 0 = 0) by cring_paths. rewrite e1, exp_0. linarith.
     - change (layer_sum a d Z (S K) x)
         with (layer_sum a d Z K x + (exp (a * (INR (S K) * d)) - exp (a * (INR K * d)))
                                     * rind (ge_event Z (INR K * d)) x).
       assert (hK : INR K * d ≤ INR (S K) * d).
       { change (INR (S K)) with (1 + INR K).
-        assert (e : (1 + INR K) * d = d + INR K * d) by ring_paths. rewrite e. linarith. }
+        assert (e : (1 + INR K) * d = d + INR K * d) by cring_paths. rewrite e. linarith. }
       assert (hc : 0 ≤ exp (a * (INR (S K) * d)) - exp (a * (INR K * d))).
       { pose proof (exp_le _ _ (Rmult_le_compat_l _ _ _ ha hK)). linarith. }
       set (c := exp (a * (INR (S K) * d)) - exp (a * (INR K * d))) in *.
@@ -198,12 +198,12 @@ Section ExpTail.
     set (K := S N). set (d := / INR K).
     assert (hK : 0 < INR K) by exact (INR_S_pos N).
     assert (hd : 0 < d) by exact (Rinv_pos _ hK).
-    assert (hKd : INR K * d = 1) by (unfold d; field_paths; exact (Rlt_Req_neq' _ hK)).
+    assert (hKd : INR K * d = 1) by (unfold d; cfield_paths; exact (Rlt_neq _ hK)).
     assert (hs : (a + 2) * d ≤ / 16).
     { pose proof (Rmult_lt_compat_l _ _ _ ha2 hN) as h.
       assert (e : (a + 2) * / (16 * (a + 2)) = / 16).
-      { field_paths. pose proof (Rlt_Req_neq' _ ha2).
-        repeat split; try assumption; apply Rlt_Req_neq';
+      { cfield_paths. pose proof (Rlt_neq _ ha2).
+        repeat split; try assumption; apply Rlt_neq;
           repeat first [apply Rmult_lt_0_compat | apply Rplus_lt_0_compat];
           first [exact Rlt_0_1 | assumption]. }
       rewrite e in h. exact (Rlt_le_incl _ _ h). }
@@ -212,7 +212,7 @@ Section ExpTail.
     assert (hc : forall k, 0 ≤ c k).
     { intros k. unfold c. assert (hk : INR k * d ≤ INR (S k) * d).
       { change (INR (S k)) with (1 + INR k).
-        assert (e : (1 + INR k) * d = d + INR k * d) by ring_paths. rewrite e. linarith. }
+        assert (e : (1 + INR k) * d = d + INR k * d) by cring_paths. rewrite e. linarith. }
       pose proof (exp_le _ _ (Rmult_le_compat_l _ _ _ ha hk)). linarith. }
     pose (h := fun k x => c k * rind (ge_event Z (INR k * d)) x).
     assert (ih : forall k, IsIntegrable (pmeasure P) (h k)).
@@ -224,7 +224,7 @@ Section ExpTail.
     { refine (integrable_bounded P _ (exp a) _). intros x.
       rewrite (Rabs_pos_eq _ (Rlt_le_incl _ _ (exp_pos _))). apply exp_le.
       pose proof (Rmult_le_compat_l _ _ _ ha (hZ1 x)) as q.
-      assert (e : a * 1 = a) by ring_paths. rewrite e in q. exact q. }
+      assert (e : a * 1 = a) by cring_paths. rewrite e in q. exact q. }
     assert (iG : IsIntegrable (pmeasure P) (fun x => 1 + layer_sum a d Z K x)) by exact _.
     (* The discrete layer cake, then its expectation. *)
     assert (hp : forall x, exp (a * Z x) ≤ 1 + layer_sum a d Z K x).
@@ -252,25 +252,25 @@ Section ExpTail.
                 (Rle_rewrite_r _ (Rle_refl _))).
       unfold c, g.
       assert (e1 : exp (a * (INR (S k) * d)) = exp (a * (INR k * d)) * exp (a * d)).
-      { rewrite <- exp_plus. apply ap. change (INR (S k)) with (1 + INR k). ring_paths. }
+      { rewrite <- exp_plus. apply ap. change (INR (S k)) with (1 + INR k). cring_paths. }
       assert (e2 : exp (a * (INR k * d)) * exp (- ((a + 2) * (INR k * d)))
                    = exp (- (INR k * (2 * d)))).
-      { rewrite <- exp_plus. apply ap. ring_paths. }
-      rewrite e1, <- e2. ring_paths. }
+      { rewrite <- exp_plus. apply ap. cring_paths. }
+      rewrite e1, <- e2. cring_paths. }
     (* The geometric sum, and [grid_ratio]. *)
     assert (hD : exp (- (2 * d)) < 1).
     { assert (q : exp (- (2 * d)) < exp 0) by (apply exp_increasing; linarith).
       rewrite exp_0 in q. exact q. }
     pose proof (exp_geometric (2 * d) K) as hg.
     assert (e3 : - (INR K * (2 * d)) = - 2)
-      by (transitivity (- (2 * (INR K * d))); [ring_paths | rewrite hKd; ring_paths]).
+      by (transitivity (- (2 * (INR K * d))); [cring_paths | rewrite hKd; cring_paths]).
     rewrite e3 in hg.
     change (sum_range (fun k => exp (- (INR k * (2 * d)))) K) with (sum_range g K) in hg.
     rewrite <- hg in hr.
     assert (hq : (exp (a * d) - 1) * sum_range g K ≤ a / 2).
     { assert (hD0 : 0 < 1 - exp (- (2 * d))) by linarith. apply (Rmult_le_reg_r _ _ _ hD0).
       assert (e : (exp (a * d) - 1) * sum_range g K * (1 - exp (- (2 * d)))
-                  = (exp (a * d) - 1) * ((1 - exp (- (2 * d))) * sum_range g K)) by ring_paths.
+                  = (exp (a * d) - 1) * ((1 - exp (- (2 * d))) * sum_range g K)) by cring_paths.
       rewrite e. exact hr. }
     clear - hle hq. linarith.
   Qed.
@@ -307,9 +307,9 @@ Section ExpTail.
         exact (sqrt_le_mono _ _ hu q). }
       refine (Rle_trans _ _ _ hsub
                 (Rle_trans _ _ _ (ht _ (sqrt_pos u)) (Rle_rewrite_r _ (Rle_refl _)))).
-      rewrite (sqrt_sqrt u hu). apply ap. unfold a. ring_paths. }
+      rewrite (sqrt_sqrt u hu). apply ap. unfold a. cring_paths. }
     refine (Rle_trans _ _ _ (exp_tail_mgf Z hZ hZ1 a ha ht') (Rle_rewrite_l _ (Rle_refl _))).
-    unfold a. field_paths. two_nonzero.
+    unfold a. cfield_paths. two_nonzero.
   Qed.
 
 End ExpTail.

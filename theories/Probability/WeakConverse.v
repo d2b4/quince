@@ -36,8 +36,8 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders
- HPropLattice.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs MinMax Dist Archimedean.
+ HPropLattice CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs MinMax Dist Archimedean.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences Continuity LimitAlgebra UniformContinuity
   MonotoneContinuity.
@@ -77,7 +77,7 @@ Section WeakConverse.
 
     Lemma INR_S_mult (i : nat) : INR (S i) * h = INR i * h + h.
     Proof.
-      change (INR (S i)) with (1 + INR i). ring_paths.
+      change (INR (S i)) with (1 + INR i). cring_paths.
     Qed.
 
     Lemma grid_lt (i : nat) : continuity_grid i < continuity_grid (S i).
@@ -119,7 +119,7 @@ Section WeakConverse.
     - exact (Rdiv_pos _ _ hL X).
     - assert (0 < / INR (S N)) by (apply Rinv_pos; exact X).
       exact (Rmult_bound_lt L L _ d hL (Rle_refl L) (Rlt_le_incl _ _ X0) hN).
-    - field_paths. exact (Rlt_Req_neq' _ X).
+    - cfield_paths. exact (Rlt_neq _ X).
   Qed.
 
   (** * 3. Distribution functions give weak convergence *)

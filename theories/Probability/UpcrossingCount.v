@@ -24,8 +24,8 @@
     docs/sources/licenses/FormalML.md. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
+From Quince.Hierarchy Require Import Operations Notations Orders CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Probability Require Import Upcrossings Oscillation.
 
@@ -81,7 +81,7 @@ Section UpcrossingCount.
             [apply Empty_rec; linarith | reflexivity]. }
         assert (e : upc_count a b y (S n) = upc_count a b y n).
         { cbn. rewrite i. destruct (Rle_lt_dec b (y (S n))) as [l' | _];
-            [apply Empty_rec; linarith | ring_paths]. }
+            [apply Empty_rec; linarith | cring_paths]. }
         rewrite <- e. change (b ≤ y (S (S (m + n)))) in h.
         change (upc_count a b y (S n) + 1 ≤ upc_count a b y (S (S (m + n)))).
         rewrite <- (nat_add_succ_r m n) in h |- *. exact (IH (S n) i' h).

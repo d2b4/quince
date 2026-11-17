@@ -26,8 +26,8 @@
 From HoTT Require Import Basics Types Truncations.Core Universes.TruncType ExcludedMiddle
   Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets
- RangeSum.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Sum.
+ RangeSum CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Sum.
 From Quince.Analysis Require Import Sequences Series LimitAlgebra LimitOrder.
 From Quince.Measure Require Import SigmaAlgebra FiniteMeasure MeasureMonotone MeasureContinuity.
 From Quince.Probability Require Import ProbabilityMeasure Independence IndependentComplements
@@ -56,7 +56,7 @@ Proof.
     change (prod_upto (fun k => 1 - q k) O) with (1 - q O).
     pose proof (hq O) as a. pose proof (hq1 O) as b.
     refine (_, _); [linarith |].
-    assert (e : (1 - q O) * (1 + (0 + q O)) = 1 - q O * q O) by ring_paths.
+    assert (e : (1 - q O) * (1 + (0 + q O)) = 1 - q O * q O) by cring_paths.
     rewrite e. pose proof (Rmult_le_pos _ _ a a). linarith.
   - change (prod_upto (fun k => 1 - q k) (S n))
       with (prod_upto (fun k => 1 - q k) n * (1 - q (S n))).
@@ -69,7 +69,7 @@ Proof.
     refine (Rmult_le_pos _ _ IH0 b', _).
     (* [A (1 - t) (1 + S' + t) = A (1 + S') - A t (S' + t)] *)
     assert (e : A * (1 - t) * (1 + (S' + t)) = A * (1 + S') - (A * t) * (S' + t))
-      by ring_paths.
+      by cring_paths.
     rewrite e. assert (st : 0 ≤ S' + t) by linarith.
     pose proof (Rmult_le_pos _ _ (Rmult_le_pos _ _ IH0 a) st) as c.
     clearbody A S' t. clear e. linarith.
@@ -83,7 +83,7 @@ Proof.
   assert (k : A * / e ≤ 1).
   { refine (Rle_trans _ _ _ (Rmult_le_compat_l _ _ _ pA _) h). linarith. }
   pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ pe) k) as k'.
-  assert (q : e * (A * / e) = A) by (field_paths; exact (Rlt_Req_neq' _ pe)).
+  assert (q : e * (A * / e) = A) by (cfield_paths; exact (Rlt_neq _ pe)).
   rewrite q, Rmult_1_r in k'. exact k'.
 Qed.
 
@@ -113,7 +113,7 @@ Section BorelCantelli.
       intro n. cbv beta.
       change (sum_f_R0 p (n + m)%nat) with (sum_range p (S (n + m))).
       rewrite (nat_add_comm n m), <- nat_add_succ_r, <- (sum_tail p m n).
-      change (fun k => P (U (m + k)%nat)) with (fun k => p (m + k)%nat). ring_paths. }
+      change (fun k => P (U (m + k)%nat)) with (fun k => p (m + k)%nat). cring_paths. }
     assert (bnd : forall m, P (limsup_event U) ≤ l - sum_range p m).
     { intro m. refine (Rle_trans _ _ _ _ (prob_sup_le P _ (fun k => mU _) _ (tail m))).
       refine (measure_mono P _ _ measurable_limsup (measurable_tail_sup m) _).
@@ -177,7 +177,7 @@ Section BorelCantelli.
       rewrite cV, (tail_compl_null h hd m) in c.
       set (a := P (V m)) in *. clearbody a.
       assert (e : (0 : R) + a = 1 - a + a) by exact (ap (fun w => w + a) c).
-      assert (e1 : a = 0 + a) by ring_paths. assert (e2 : 1 - a + a = 1) by ring_paths.
+      assert (e1 : a = 0 + a) by cring_paths. assert (e2 : 1 - a + a = 1) by cring_paths.
       exact (e1 @ e @ e2). }
     assert (dec : forall n, subset (V (S n)) (V n)).
     { intros n x w. strip_truncations. destruct w as [k u].

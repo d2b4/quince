@@ -35,8 +35,8 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders RangeSum Projective.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs.
+From Quince.Hierarchy Require Import Operations Notations Orders RangeSum Projective CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel MeasurableReal Integrable
   IntegrableSets IndicatorReal.
 From Quince.Analysis Require Import Derivatives.
@@ -116,9 +116,9 @@ Section Row.
                                                         (Rlt_le_incl _ _ (Rinv_pos _ he))) Lp)
                     (ltac:(linarith) : 0 ≤ 1 - v)) as q.
       assert (e1 : B2 * (eps * v + / eps * L) - v * B2 * (eps + / eps * L)
-                   = B2 * / eps * L * (1 - v)) by ring_paths.
+                   = B2 * / eps * L * (1 - v)) by cring_paths.
       assert (e2 : v * (B2 * expectation P (fun x => Rabs (f i x)))
-                   = v * B2 * expectation P (fun x => Rabs (f i x))) by ring_paths.
+                   = v * B2 * expectation P (fun x => Rabs (f i x))) by cring_paths.
       rewrite e2 in t. linarith.
     Qed.
 
@@ -141,7 +141,7 @@ Section Row.
       change (lindeberg_sum f n eps) with (sum_range T n).
       set (al := B2 * eps / 2 + B2 * eps). set (be := 2 * B1 + B2 * / eps).
       assert (er : forall p q, B2 * eps / 2 * p + 2 * B1 * q + B2 * (eps * p + / eps * q)
-                               = al * p + be * q) by (intros p q; unfold al, be; ring_paths).
+                               = al * p + be * q) by (intros p q; unfold al, be; cring_paths).
       pose proof (stein_row_sum P f hm hint1 g g1 B0 hd0 b0 n (fun k => al * V k + be * T k)
                     (fun k lk => transport (fun r => _ ≤ r) (er _ _) (row_term_bound k lk (vle k lk))))
         as t.
@@ -150,11 +150,11 @@ Section Row.
       fold (sum_range (fun k => al * V k) n) (sum_range (fun k => be * T k) n) in t.
       rewrite <- !sum_range_mult_l, hvar in t.
       assert (e1 : 1 * expectation P (fun x => g1 (row_sum f n x))
-                   = expectation P (fun x => g1 (row_sum f n x))) by ring_paths.
+                   = expectation P (fun x => g1 (row_sum f n x))) by cring_paths.
       rewrite e1 in t.
       assert (e2 : B2 * (3 * eps / 2 + / eps * sum_range T n) + 2 * B1 * sum_range T n
                    = al * 1 + be * sum_range T n)
-        by (unfold al, be; field_paths; constructor; apply Rlt_Req_neq'; [exact he | exact Rlt_0_2]).
+        by (unfold al, be; cfield_paths; constructor; apply Rlt_neq; first [exact he | exact Rlt_0_2]).
       rewrite e2. exact t.
     Qed.
 

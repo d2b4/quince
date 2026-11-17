@@ -30,8 +30,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations RangeSum Projective.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs.
+From Quince.Hierarchy Require Import Operations Notations RangeSum Projective CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp HoeffdingBound.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ProductSigma SequenceSigma
@@ -83,17 +83,17 @@ Section Sharp.
     induction m as [| m IH].
     - assert (q : (fun x => exp (lam * (D 0 x - EZ))) = (fun _ : X => 1)).
       { apply path_forall. intros x. rewrite (doob_zero P f g x).
-        assert (z : lam * (EZ - EZ) = 0) by ring_paths. rewrite z. exact exp_0. }
+        assert (z : lam * (EZ - EZ) = 0) by cring_paths. rewrite z. exact exp_0. }
       rewrite q, (expectation_const P).
       assert (z : lam * lam * (width 0 / 4) / 2 = 0).
-      { change (lam * lam * (0 / 4) / 2 = 0). ring_paths. }
+      { change (lam * lam * (0 / 4) / 2 = 0). cring_paths. }
       rewrite z, exp_0. exact (Rle_refl _).
     - refine (Rle_trans _ _ _ (mgf_step P f hm hi z0 n c g mg gn gc hc m lam) _).
       refine (Rle_trans _ _ _ (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ (exp_pos _)) IH) _).
       rewrite <- exp_plus.
       assert (z : lam * lam * (c m * c m / 4) / 2 + lam * lam * (width m / 4) / 2
                   = lam * lam * (width (S m) / 4) / 2).
-      { change (width (S m)) with (width m + c m * c m). ring_paths. }
+      { change (width (S m)) with (width m + c m * c m). cring_paths. }
       rewrite z. exact (Rle_refl _).
   Qed.
 
@@ -126,7 +126,7 @@ Section Sharp.
     assert (h4 : 0 < width n / 4) by exact (Rmult_lt_0_compat _ _ hw (Rinv_pos _ p4)).
     pose proof (subgaussian_tail P _ _ h4 mcdiarmid_subgaussian t ht) as q.
     assert (z : - (t * t) / (2 * (width n / 4)) = - (2 * (t * t)) / width n).
-    { field_paths. repeat split; first [exact (Rlt_Req_neq' _ hw) | apply Rlt_Req_neq';
+    { cfield_paths. repeat split; first [exact (Rlt_neq _ hw) | apply Rlt_neq;
         repeat apply Rmult_lt_0_compat; first [exact Rlt_0_2 | exact p4]]. }
     rewrite z in q. exact q.
   Qed.

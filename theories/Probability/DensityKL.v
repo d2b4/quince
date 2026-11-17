@@ -22,8 +22,8 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities.
 From Quince.Analysis Require Import Exp Ln ImproperExp ImproperLine ImproperAlgebra.
 From Quince.Probability Require Import Density ExponentialDensity.
 Local Open Scope hierarchy_scope.
@@ -49,10 +49,10 @@ Theorem kl_self (d : Density) : is_kl d d 0.
 Proof.
   refine (transport (is_kl d d) _ (improper_ext _ _ _ (fun x => _)
             (improper_scal 0 _ _ (dens_total d)))).
-  - ring_paths.
-  - unfold kl_integrand. destruct (Rle_lt_dec (dens d x) 0) as [_ | h]; [ring_paths |].
-    assert (e : dens d x / dens d x = 1) by (field_paths; exact (Rlt_Req_neq' _ h)).
-    rewrite e, ln_1. ring_paths.
+  - cring_paths.
+  - unfold kl_integrand. destruct (Rle_lt_dec (dens d x) 0) as [_ | h]; [cring_paths |].
+    assert (e : dens d x / dens d x = 1) by (cfield_paths; exact (Rlt_neq _ h)).
+    rewrite e, ln_1. cring_paths.
 Qed.
 
 (** * 2. Gibbs' inequality *)
@@ -66,10 +66,10 @@ Proof.
   - pose proof (ln_le_sub1 _ (Rdiv_pos _ _ hg h)) as l.
     rewrite (ln_div _ _ hg h) in l. rewrite (ln_div _ _ h hg).
     pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ h) l) as l'.
-    assert (e1 : f x * (g x / f x - 1) = g x - f x) by (field_paths; exact (Rlt_Req_neq' _ h)).
+    assert (e1 : f x * (g x / f x - 1) = g x - f x) by (cfield_paths; exact (Rlt_neq _ h)).
     rewrite e1 in l'.
     refine (Rle_rewrite_l (x := - (g x - f x)) _ (Rle_rewrite_r _ (Ropp_le_contravar _ _ l')));
-      ring_paths.
+      cring_paths.
 Qed.
 
 Theorem kl_nonneg (d e : Density) (he : forall x, 0 < dens e x) (k : R)
@@ -80,8 +80,8 @@ Proof.
             (fun x => kl_integrand_ge _ _ x (dens_nonneg d x) (he x)) _ h).
   refine (transport (is_improper _) _ (improper_ext _ _ _ (fun x => _)
             (improper_plus _ _ _ _ (dens_total d) (improper_scal (neg 1) _ _ (dens_total e))))).
-  - ring_paths.
-  - ring_paths.
+  - cring_paths.
+  - cring_paths.
 Qed.
 
 (** * 3. Exponential densities *)
@@ -102,9 +102,9 @@ Section Exponential.
       + exact (Empty_rec (Rlt_not_le _ _ f0 h)).
       + rewrite (ln_div _ _ f0 (Rmult_lt_0_compat _ _ hm e2)), (ln_mult _ _ hl e1),
           (ln_mult _ _ hm e2), !ln_exp, (ln_div _ _ hl hm).
-        ring_paths.
+        cring_paths.
     - rewrite (expo_below lam x x0).
-      destruct (Rle_lt_dec 0 0) as [_ | h]; [ring_paths |].
+      destruct (Rle_lt_dec 0 0) as [_ | h]; [cring_paths |].
       exact (Empty_rec (Rlt_irrefl _ h)).
   Qed.
 
@@ -115,7 +115,7 @@ Section Exponential.
               (improper_ext _ _ _ (fun x => (exponential_kl_integrand x)^)
                  (improper_plus _ _ _ _ (improper_scal (ln (lam / mu)) _ _ (expo_total lam hl))
                     (improper_scal (mu - lam) _ _ (exponential_mean lam hl))))).
-    field_paths. exact (Rlt_Req_neq' _ hl).
+    cfield_paths. exact (Rlt_neq _ hl).
   Qed.
 
 End Exponential.

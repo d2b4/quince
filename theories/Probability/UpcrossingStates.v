@@ -24,8 +24,8 @@
     docs/sources/licenses/FormalML.md. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets.
-From Quince.Reals Require Import Axioms Derived Ring Order MinMax Abs.
+From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order MinMax Abs.
 From Quince.Numbers Require Import Linarith.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal Measure
   MeasurableReal Integrable IntegralLinear IndicatorReal DominatedConvergence IntegrableSets
@@ -135,24 +135,24 @@ Section UpcrossingStates.
       destruct (Rle_lt_dec (Y n x) a) as [l | l].
       - assert (nb : ~ B x) by (intros g; change (a < Y n x) in g; apply Empty_rec; linarith).
         assert (lz : Y n x - a ≤ 0) by linarith.
-        rewrite (rind_out B x nb), (Rmax_right _ _ lz). ring_paths.
-      - rewrite (rind_in B x l). rewrite (Rmax_left (Y n x - a) 0); [ring_paths | linarith]. }
+        rewrite (rind_out B x nb), (Rmax_right _ _ lz). cring_paths.
+      - rewrite (rind_in B x l). rewrite (Rmax_left (Y n x - a) 0); [cring_paths | linarith]. }
     assert (l1 : integral mu (fun x => Y (S n) x * rind (A ⊓ B) x - a * rind (A ⊓ B) x)
                  ≤ integral mu (fun x => zpart (S n) x * rind A x)).
     { apply integral_mono; [exact _ .. |]. intros x. rewrite <- (rind_meet A B x). unfold zpart, upc_z.
       pose proof (Rmax_r (Y (S n) x - a) 0) as z0. pose proof (Rmax_l (Y (S n) x - a) 0) as z1.
-      assert (e1 : forall u : R, u * 1 = u) by (intros; ring_paths).
+      assert (e1 : forall u : R, u * 1 = u) by (intros; cring_paths).
       destruct (LEM (A x) _) as [ia | na].
       - rewrite (rind_in A x ia). destruct (LEM (B x) _) as [ib | nb].
         + rewrite (rind_in B x ib).
-          assert (e : forall u : R, u * (1 * 1) - a * (1 * 1) = u - a) by (intros; ring_paths).
+          assert (e : forall u : R, u * (1 * 1) - a * (1 * 1) = u - a) by (intros; cring_paths).
           rewrite e, e1. linarith.
         + rewrite (rind_out B x nb).
-          assert (e : forall u : R, u * (1 * 0) - a * (1 * 0) = 0) by (intros; ring_paths).
+          assert (e : forall u : R, u * (1 * 0) - a * (1 * 0) = 0) by (intros; cring_paths).
           rewrite e, e1. exact z0.
       - rewrite (rind_out A x na).
-        assert (e : forall u : R, u * (0 * rind B x) - a * (0 * rind B x) = 0) by (intros; ring_paths).
-        assert (e' : forall u : R, u * 0 = 0) by (intros; ring_paths). rewrite e, e'. exact (Rle_refl 0). }
+        assert (e : forall u : R, u * (0 * rind B x) - a * (0 * rind B x) = 0) by (intros; cring_paths).
+        assert (e' : forall u : R, u * 0 = 0) by (intros; cring_paths). rewrite e, e'. exact (Rle_refl 0). }
     rewrite e0, (integral_minus mu (fun x => Y n x * rind (A ⊓ B) x) (fun x => a * rind (A ⊓ B) x)).
     rewrite (integral_minus mu (fun x => Y (S n) x * rind (A ⊓ B) x) (fun x => a * rind (A ⊓ B) x))
       in l1.

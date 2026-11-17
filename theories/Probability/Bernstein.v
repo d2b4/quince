@@ -25,8 +25,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Dist
+From Quince.Hierarchy Require Import Operations Notations CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle Dist
   Archimedean Sum.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import PolyFun UniformContinuity.
@@ -75,20 +75,20 @@ Section Bernstein.
     : bin_expect x n (fun k => g k - c) = bin_expect x n g - c.
   Proof.
     transitivity (bin_expect x n g + - c * bin_expect x n (fun _ => 1)).
-    - rewrite <- bin_expect_scal, <- bin_expect_plus. apply bin_expect_ext. intros k. ring_paths.
-    - rewrite bin_total. ring_paths.
+    - rewrite <- bin_expect_scal, <- bin_expect_plus. apply bin_expect_ext. intros k. cring_paths.
+    - rewrite bin_total. cring_paths.
   Qed.
 
   Lemma bin_expect_sq_dev (m : nat)
     : bin_expect x (S m) (fun k => (INR k / INR (S m) - x) * (INR k / INR (S m) - x))
       = x * (1 - x) / INR (S m).
   Proof.
-    pose proof (Rlt_Req_neq' _ (INR_S_pos m)) as nz.
+    pose proof (Rlt_neq _ (INR_S_pos m)) as nz.
     assert (e : forall k, (INR k / INR (S m) - x) * (INR k / INR (S m) - x)
                           = / (INR (S m) * INR (S m))
                             * ((INR k - INR (S m) * x) * (INR k - INR (S m) * x))).
-    { intros k. field_paths. exact nz. }
-    rewrite (bin_expect_ext x _ _ _ e), bin_expect_scal, bin_variance. field_paths. exact nz.
+    { intros k. cfield_paths. exact nz. }
+    rewrite (bin_expect_ext x _ _ _ e), bin_expect_scal, bin_variance. cfield_paths. exact nz.
   Qed.
 
   (** * 3. The error bound *)
@@ -121,7 +121,7 @@ Section Bernstein.
         exact (Rmult_le_compat_l _ _ _ (Rabs_pos _) far). }
       pose proof (Rmult_le_compat_l _ _ _ K0 s) as u.
       assert (e : 2 * M / (d * d) * (d * d) = 2 * M).
-      { field_paths. exact (Rlt_Req_neq' _ d0). }
+      { cfield_paths. exact (Rlt_neq _ d0). }
       rewrite e in u. pose proof eps_nonneg. linarith.
     - pose proof (hd y x y0 y1 x0 x1 near) as c. unfold Rdist in c. linarith.
   Qed.
@@ -143,20 +143,20 @@ Section Bernstein.
         by exact (Rmult_le_pos _ _ (INR_nonneg k) (Rlt_le_incl _ _ (Rinv_pos _ n0))).
       assert (y1 : INR k / INR (S m) ≤ 1).
       { pose proof (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ (Rinv_pos _ n0)) (INR_le _ _ hk)) as q.
-        assert (e : INR (S m) * / INR (S m) = 1) by (field_paths; exact (Rlt_Req_neq' _ n0)).
+        assert (e : INR (S m) * / INR (S m) = 1) by (cfield_paths; exact (Rlt_neq _ n0)).
         rewrite e in q. exact q. }
-      assert (e : eps * 1 = eps) by ring_paths. rewrite e.
+      assert (e : eps * 1 = eps) by cring_paths. rewrite e.
       exact (near_or_far _ y0 y1). }
     assert (sm : bin_expect x (S m) (fun k => eps * 1 + K * s k)
                  = eps + K * (x * (1 - x) / INR (S m))).
     { rewrite (bin_expect_plus x (S m) (fun _ => eps * 1) (fun k => K * s k)),
         (bin_expect_scal x (S m) eps (fun _ => 1)), (bin_expect_scal x (S m) K s), bin_total.
-      unfold s. rewrite bin_expect_sq_dev. ring_paths. }
+      unfold s. rewrite bin_expect_sq_dev. cring_paths. }
     assert (xb : K * (x * (1 - x) / INR (S m)) ≤ K / INR (S m)).
-    { assert (e : K * (x * (1 - x) / INR (S m)) = K / INR (S m) * (x * (1 - x))) by ring_paths.
-      rewrite e. assert (e1 : K / INR (S m) = K / INR (S m) * 1) by ring_paths.
+    { assert (e : K * (x * (1 - x) / INR (S m)) = K / INR (S m) * (x * (1 - x))) by cring_paths.
+      rewrite e. assert (e1 : K / INR (S m) = K / INR (S m) * 1) by cring_paths.
       assert (h1 : x * (1 - x) ≤ 1).
-      { pose proof (Rle_0_sqr x). assert (e2 : x * (1 - x) = x - x * x) by ring_paths.
+      { pose proof (Rle_0_sqr x). assert (e2 : x * (1 - x) = x - x * x) by cring_paths.
         rewrite e2. linarith. }
       pose proof (Rmult_le_compat_l _ _ _
                     (Rmult_le_pos _ _ K0 (Rlt_le_incl _ _ (Rinv_pos _ n0))) h1) as q.
@@ -168,8 +168,8 @@ Section Bernstein.
     { apply bin_expect_le. intros k hk. pose proof (Rabs_opp_le (g k)). pose proof (pk k hk).
       linarith. }
     assert (ng : bin_expect x (S m) (fun k => - g k) = - bin_expect x (S m) g).
-    { transitivity (- (1 : R) * bin_expect x (S m) g); [| ring_paths].
-      rewrite <- bin_expect_scal. apply bin_expect_ext. intros k. ring_paths. }
+    { transitivity (- (1 : R) * bin_expect x (S m) g); [| cring_paths].
+      rewrite <- bin_expect_scal. apply bin_expect_ext. intros k. cring_paths. }
     rewrite ng, sm in lo. rewrite sm in up.
     unfold bernstein. rewrite <- bin_expect_minus_const.
     change (Rabs (bin_expect x (S m) g) ≤ eps + K / INR (S m)). apply Rabs_le; linarith.

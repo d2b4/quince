@@ -20,8 +20,8 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist Pow.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Dist Pow.
 From Quince.Analysis Require Import Exp ExpPolyDecay ImproperExp Continuity Derivatives Integral
   IntegralLinear IntegralContinuous IntegralPiecewise Improper ImproperLine ImproperPiecewise.
 From Quince.Probability Require Import Density.
@@ -66,7 +66,7 @@ Section Exponential.
     pose proof (improper_from_scal lam _ 0 _ (improper_exp_decay lam hl)) as h.
     refine (transport (is_improper expo) _ (improper_of_halves expo 0 0 _
               (improper_to_zero expo 0 expo_below) (improper_from_agree _ _ 0 _ agree h))).
-    field_paths. exact (Rlt_Req_neq' _ hl).
+    cfield_paths. exact (Rlt_neq _ hl).
   Qed.
 
   Definition exponential : Density := Build_Density expo expo_nonneg expo_total.
@@ -92,7 +92,7 @@ Section Exponential.
                 (improper_to_shift expo 0 x 0 (improper_to_zero expo 0 expo_below) pr)).
       rewrite (RiemannInt_agree_open expo _ 0 x x0' (fun y h1 _ => agree y h1) pr ps).
       rewrite (RiemannInt_scal lam _ 0 x pe ps), (RiemannInt_exp_decay lam x hl pe).
-      unfold exp_decay. field_paths. exact (Rlt_Req_neq' _ hl).
+      unfold exp_decay. cfield_paths. exact (Rlt_neq _ hl).
   Qed.
 
   (** * 3. Mean and variance *)
@@ -124,7 +124,7 @@ Section Exponential.
               (fun b hb => continuity_implies_RiemannInt g 0 b hb
                              (fun x _ _ => derivable_continuous_pt g x _ (dg x).2))
               (fun x _ => hP x) (decay_lim q k c hc hq))).
-    rewrite exp_decay_0. ring_paths.
+    rewrite exp_decay_0. cring_paths.
   Qed.
 
   Theorem exponential_mean : is_mean exponential (/ lam).
@@ -139,11 +139,11 @@ Section Exponential.
                  (transport (is_improper_from g 0) (Rplus_0_l _)
                     (moment_from g (fun y => y + / lam) 1 (/ lam) il
                        (fun b => ap (fun z => z + / lam) (pow_1 b)^) (fun x => (_; dg x)) (fun x => _)))))).
-    - ring_paths.
+    - cring_paths.
     - refine (transport (derivable_pt_lim _ x) _ (derivable_pt_lim_opp _ x _ (derivable_pt_lim_mult _ _ x _ _
                 (derivable_pt_lim_plus _ _ x _ _ (derivable_pt_lim_id x) (derivable_pt_lim_const _ x))
                 (derivable_pt_lim_exp_decay lam x)))).
-      unfold g. field_paths. exact (Rlt_Req_neq' _ hl).
+      unfold g. cfield_paths. exact (Rlt_neq _ hl).
   Qed.
 
   Theorem exponential_variance : is_variance exponential (/ lam) (/ (lam * lam)).
@@ -164,14 +164,14 @@ Section Exponential.
                  (transport (is_improper_from g 0) _
                     (moment_from g (fun y => y * y + / (lam * lam)) 2 _ il hq
                        (fun x => (_; dg x)) (fun x => _)))))).
-    - ring_paths.
-    - ring_paths.
+    - cring_paths.
+    - cring_paths.
     - refine (transport (derivable_pt_lim _ x) _ (derivable_pt_lim_opp _ x _ (derivable_pt_lim_mult _ _ x _ _
                 (derivable_pt_lim_plus _ _ x _ _
                    (derivable_pt_lim_mult _ _ x _ _ (derivable_pt_lim_id x) (derivable_pt_lim_id x))
                    (derivable_pt_lim_const _ x))
                 (derivable_pt_lim_exp_decay lam x)))).
-      unfold g, m. field_paths. exact (Rlt_Req_neq' _ hl).
+      unfold g, m. cfield_paths. exact (Rlt_neq _ hl).
   Qed.
 
 End Exponential.

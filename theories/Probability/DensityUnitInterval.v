@@ -30,8 +30,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Projective.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities MinMax Archimedean.
+From Quince.Hierarchy Require Import Operations Notations Projective CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities MinMax Archimedean.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences LimitAlgebra Continuity Integral IntegralAdditive
   IntegralContinuous IntegralLinear ExtremeValue ImproperLeft ImproperShift Primitive
@@ -93,7 +93,7 @@ Section DensityUnitInterval.
   Proof.
     pose proof (uend_lt_half n) as hl. pose proof (uend_pos n) as hp.
     assert (half : 1 - / 2 = / 2).
-    { pose proof (Rhalf_sum 1) as e. assert (e2 : (1 : R) / 2 = / 2) by ring_paths.
+    { pose proof (Rhalf_sum 1) as e. assert (e2 : (1 : R) / 2 = / 2) by cring_paths.
       rewrite e2 in e. linarith. }
     pose (k := clamped g (uend n) (1 - uend n)).
     assert (hcl : forall t, uend n ≤ t -> t ≤ / 2 -> g (1 - t) = k (1 - t)).

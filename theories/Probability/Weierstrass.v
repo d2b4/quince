@@ -21,8 +21,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Archimedean.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Archimedean.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Continuity ExtremeValue UniformContinuity PolyFun.
 From Quince.Probability Require Import Bernstein.
@@ -74,9 +74,9 @@ Section Weierstrass.
       - refine (Rmult_le_compat_r _ _ _ n0 _). linarith.
       - pose proof (Rmult_lt_compat_l _ _ _ K1 hm) as u.
         assert (e : (K + 1) * (eps / 2 / (K + 1)) = eps / 2)
-          by (field_paths; split; [exact (Rlt_Req_neq' _ Rlt_0_2) | exact (Rlt_Req_neq' _ K1)]).
+          by (cfield_paths; split; [exact (Rlt_neq _ Rlt_0_2) | exact (Rlt_neq _ K1)]).
         rewrite e in u. exact u. }
-    assert (e : eps / 2 + eps / 2 = eps) by (field_paths; exact (Rlt_Req_neq' _ Rlt_0_2)).
+    assert (e : eps / 2 + eps / 2 = eps) by (cfield_paths; exact (Rlt_neq _ Rlt_0_2)).
     exact (Rlt_rewrite_r e (Rle_lt_trans _ _ _ q (Rplus_lt_compat_l _ _ _ t))).
   Qed.
 
@@ -85,26 +85,26 @@ Section Weierstrass.
     : merely {g : R -> R & (IsPolyFun g * forall x, a ≤ x -> x ≤ b -> Rabs (g x - f x) < eps)%type}.
   Proof.
     assert (w : 0 < b - a) by linarith.
-    pose proof (Rlt_Req_neq' _ w) as wz.
+    pose proof (Rlt_neq _ w) as wz.
     assert (hc' : continuous_on (fun t => f (a + (b - a) * t)) 0 1).
     { intros t t0 t1. refine (continuity_pt_comp (fun t => a + (b - a) * t) f t
                                 (polyfun_continuous _ (polyfun_affine a (b - a)) t) (hc _ _ _)).
       - pose proof (Rmult_le_pos _ _ (Rlt_le_incl _ _ w) t0). linarith.
       - pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ w) t1) as u.
-        assert (e : (b - a) * 1 = b - a) by ring_paths. rewrite e in u. linarith. }
+        assert (e : (b - a) * 1 = b - a) by cring_paths. rewrite e in u. linarith. }
     pose proof (weierstrass_unit _ hc' eps he) as h. strip_truncations. destruct h as [g0 [hg0 hg]].
     apply tr. exists (fun x => g0 (- a / (b - a) + / (b - a) * x)).
     refine (polyfun_comp _ _ (polyfun_affine _ _) hg0, _).
     intros x xa xb.
     pose proof (Rlt_le_incl _ _ (Rinv_pos _ w)) as iw.
-    assert (e : - a / (b - a) + / (b - a) * x = (x - a) * / (b - a)) by ring_paths.
+    assert (e : - a / (b - a) + / (b - a) * x = (x - a) * / (b - a)) by cring_paths.
     assert (t0 : 0 ≤ - a / (b - a) + / (b - a) * x).
     { rewrite e. refine (Rmult_le_pos _ _ _ iw). linarith. }
     assert (t1 : - a / (b - a) + / (b - a) * x ≤ 1).
-    { rewrite e. assert (e1 : 1 = (b - a) * / (b - a)) by (field_paths; exact wz).
+    { rewrite e. assert (e1 : 1 = (b - a) * / (b - a)) by (cfield_paths; exact wz).
       rewrite e1. refine (Rmult_le_compat_r _ _ _ iw _). linarith. }
     pose proof (hg _ t0 t1) as q.
-    assert (e2 : a + (b - a) * (- a / (b - a) + / (b - a) * x) = x) by (field_paths; exact wz).
+    assert (e2 : a + (b - a) * (- a / (b - a) + / (b - a) * x) = x) by (cfield_paths; exact wz).
     rewrite e2 in q. exact q.
   Qed.
 

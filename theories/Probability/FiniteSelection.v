@@ -18,8 +18,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Universes.TruncType ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets.
-From Quince.Reals Require Import Axioms Ring.
+From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets CRingTactic.
+From Quince.Reals Require Import Axioms.
 From Quince.Measure Require Import SigmaAlgebra.
 
 Local Open Scope hierarchy_scope.
@@ -102,10 +102,10 @@ Section Selections.
         rewrite (sel_prod_ext p (sel_drop s k) s k
                    (fun m l => sel_drop_ne s k m
                                  (fun e => lt_irrefl k (transport (fun w => (w < k)%nat) e l)))).
-        ring_paths.
+        cring_paths.
       + rewrite (IH l),
           (sel_drop_ne s k N (fun e => lt_irrefl k (transport (fun w => (k < w)%nat) e l))).
-        ring_paths.
+        cring_paths.
   Qed.
 
   Context `{Univalence}.
@@ -142,7 +142,7 @@ Section Selections.
     induction N as [| N IH].
     - reflexivity.
     - change (sel_prod p s N * (if s N then p N else 1) = 1).
-      rewrite (IH (fun k l => h k (leq_succ_r l))), (h N (leq_refl _)). ring_paths.
+      rewrite (IH (fun k l => h k (leq_succ_r l))), (h N (leq_refl _)). cring_paths.
   Qed.
 
   Lemma measurable_sel_inter `{IsSigmaAlgebra X} `{ExcludedMiddle}

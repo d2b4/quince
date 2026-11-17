@@ -28,8 +28,8 @@
     docs/sources/licenses/FormalML.md. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders.
-From Quince.Reals Require Import Axioms Ring Order.
+From Quince.Hierarchy Require Import Operations Notations Orders CRingTactic.
+From Quince.Reals Require Import Axioms Order.
 From Quince.Numbers Require Import Linarith.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal Measure
   MeasurableReal Integrable IntegralLinear IndicatorReal DominatedConvergence.
@@ -97,7 +97,7 @@ Section OptionalStopping.
     change (integral mu (Y O) ≤ integral mu (transform Y (stop_le tau) N)) in l.
     revert q l. generalize (integral mu (transform Y (stop_le tau) N)) (integral mu (stopped_value Y))
       (integral mu (Y N)) (integral mu (Y O)).
-    intros a b c d q l. assert (e : b = c + d - a) by (rewrite <- q; ring_paths). rewrite e. linarith.
+    intros a b c d q l. assert (e : b = c + d - a) by (rewrite <- q; cring_paths). rewrite e. linarith.
   Qed.
 
   Theorem optional_stopping_super (Y : nat -> X -> R) `{!IsSuperMartingale mu F Y}

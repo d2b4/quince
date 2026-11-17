@@ -25,8 +25,8 @@
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle
   Colimits.Quotient.
 From Quince.Hierarchy Require Import FinSets FinNat FinInduction FinSeq
-  Operations Notations Lattice Orders HPropLattice Subsets Projective.
-From Quince.Reals Require Import Axioms Ring Order Abs.
+  Operations Notations Lattice Orders HPropLattice Subsets Projective CRingTactic.
+From Quince.Reals Require Import Axioms Order Abs.
 From Quince.Combinatorics Require Import FiniteTypes ListSum.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal ExtendedSeries Measure
   MeasurableReal AlmostEverywhere FiniteMeasure Integrable IndicatorReal IntegralScaling IntegralLinear
@@ -107,7 +107,7 @@ Section Independent.
       change (P B * to_real (of_real (P A)) = to_real (of_real (P (B ⊓ A)))).
       rewrite (to_real_of_real _ (measure_nonneg A mA)),
         (to_real_of_real _ (measure_nonneg _ (measurable_meet _ _ mB mA))).
-      rewrite (meet_comm B A), (hB A gA). ring_paths.
+      rewrite (meet_comm B A), (hB A gA). cring_paths.
   Qed.
 
   (** A bounded [G]-measurable factor comes out: [E(g 1_B | G) = P(B) g]. *)

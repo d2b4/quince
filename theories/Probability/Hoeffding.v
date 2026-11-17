@@ -30,8 +30,8 @@
 
 From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets
- RangeSum.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Sum.
+ RangeSum CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Sum.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp InfiniteProduct.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel MeasurableReal Integrable.
@@ -77,8 +77,8 @@ Section Hoeffding.
               (fun k => snd (hs k lam)) n) _).
     rewrite <- exp_sum_range.
     assert (z : lam * lam * sum_range s2 n / 2 = sum_range (fun k => lam * lam * s2 k / 2) n).
-    { transitivity (lam * lam / 2 * sum_range s2 n); [ring_paths |]. rewrite sum_range_mult_l.
-      apply ap011; [| reflexivity]. apply path_forall. intros k. ring_paths. }
+    { transitivity (lam * lam / 2 * sum_range s2 n); [cring_paths |]. rewrite sum_range_mult_l.
+      apply ap011; [| reflexivity]. apply path_forall. intros k. cring_paths. }
     rewrite z. exact (Rle_refl _).
   Qed.
 
@@ -106,18 +106,18 @@ Section Hoeffding.
       pose proof (independent_seq_compose P f hi (fun k y => y - mu k) hc) as hi'.
       assert (hs : forall k, SubGaussian P (fun x => f k x - mu k) ((b k - a k) * (b k - a k) / 4)).
       { intros k. pose proof (integrable_between P (f k) (a k) (b k) (hf k)) as ik.
-        assert (e : (b k - mu k - (a k - mu k)) = b k - a k) by ring_paths.
+        assert (e : (b k - mu k - (a k - mu k)) = b k - a k) by cring_paths.
         rewrite <- e. refine (hoeffding_lemma P _ (a k - mu k) (b k - mu k) _ _ _).
         - pose proof (hab k). linarith.
         - intros x. destruct (hf k x) as [l u]. split; linarith.
         - rewrite (expectation_plus P (f k) (fun _ => - mu k)), (expectation_const P). unfold mu.
-          ring_paths. }
+          cring_paths. }
       pose proof (subgaussian_sum _ (fun k => _) hi' _ hs n) as q.
       assert (z : sum_range (fun k => (b k - a k) * (b k - a k) / 4) n = hoeffding_width n / 4).
       { unfold hoeffding_width. transitivity (/ 4 * sum_range (fun k => (b k - a k) * (b k - a k)) n);
-          [| ring_paths].
+          [| cring_paths].
         rewrite sum_range_mult_l. apply ap011; [| reflexivity]. apply path_forall. intros k.
-        ring_paths. }
+        cring_paths. }
       rewrite z in q. exact q.
     Qed.
 
@@ -128,7 +128,7 @@ Section Hoeffding.
       assert (h4 : 0 < hoeffding_width n / 4) by exact (Rmult_lt_0_compat _ _ hw (Rinv_pos _ p4)).
       pose proof (subgaussian_tail P _ _ h4 (subgaussian_centred_sum n) t ht) as q.
       assert (z : - (t * t) / (2 * (hoeffding_width n / 4)) = - (2 * (t * t)) / hoeffding_width n).
-      { field_paths. repeat split; first [exact (Rlt_Req_neq' _ hw) | apply Rlt_Req_neq';
+      { cfield_paths. repeat split; first [exact (Rlt_neq _ hw) | apply Rlt_neq;
           repeat apply Rmult_lt_0_compat; first [exact Rlt_0_2 | exact p4]]. }
       rewrite z in q. exact q.
     Qed.
@@ -141,7 +141,7 @@ Section Hoeffding.
       assert (h4 : 0 < hoeffding_width n / 4) by exact (Rmult_lt_0_compat _ _ hw (Rinv_pos _ p4)).
       pose proof (subgaussian_tail_abs P _ _ h4 (subgaussian_centred_sum n) t ht) as q.
       assert (z : - (t * t) / (2 * (hoeffding_width n / 4)) = - (2 * (t * t)) / hoeffding_width n).
-      { field_paths. repeat split; first [exact (Rlt_Req_neq' _ hw) | apply Rlt_Req_neq';
+      { cfield_paths. repeat split; first [exact (Rlt_neq _ hw) | apply Rlt_neq;
           repeat apply Rmult_lt_0_compat; first [exact Rlt_0_2 | exact p4]]. }
       rewrite z in q. exact q.
     Qed.

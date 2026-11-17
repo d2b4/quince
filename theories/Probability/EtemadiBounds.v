@@ -24,8 +24,8 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders
- HPropLattice Subsets RangeSum OrderedSquares.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Archimedean Sum.
+ HPropLattice Subsets RangeSum OrderedSquares CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Archimedean Sum.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences Series MonotoneConvergence SquareSums
   GeometricIndices.
@@ -158,7 +158,7 @@ Section EtemadiBounds.
     refine (transport (fun z => _ ≤ z) _ w). clear c vs v w.
     generalize dependent (sum_range (fun m => expectation P (fun x => cut m x * cut m x)) K).
     intros s. clearbody K. generalize dependent (INR K). intros a pa pt.
-    field_paths. split; [exact (Rlt_Req_neq' _ pa) | exact (Rlt_Req_neq' _ pe)].
+    cfield_paths. split; [exact (Rlt_neq _ pe) | exact (Rlt_neq _ pa)].
   Qed.
 
   Lemma deviation_sum_bound (hind : forall i j, i <> j -> IndependentRV P (f i) (f j))
@@ -188,7 +188,7 @@ Section EtemadiBounds.
       refine (fold_range_swap _ N M @ _).
       refine (fold_range_ext _ _ _ _ M _). intros m _. cbv beta.
       refine (_ @ (sum_range_mult_l (g m) _ N)^).
-      refine (fold_range_ext _ _ _ _ N _). intros n _. ring_paths. }
+      refine (fold_range_ext _ _ _ _ N _). intros n _. cring_paths. }
     rewrite s2 in s1. refine (Rle_trans _ _ _ s1 _).
     refine (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ (Rinv_pos _ (Rmult_lt_0_compat _ _ pe pe))) _).
     (* the tail over the indices, then the truncated second moments of [f₀] *)
@@ -208,7 +208,7 @@ Section EtemadiBounds.
     refine (Rle_trans _ _ _ _ (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ (tail_constant_pos j)) ts)).
     rewrite (sum_range_mult_l (tail_constant j)).
     refine (sum_range_le _ _ M _). intros m _. rewrite (eg m).
-    refine (transport (fun z => z ≤ _) _ (Rle_refl _)). ring_paths.
+    refine (transport (fun z => z ≤ _) _ (Rle_refl _)). cring_paths.
   Qed.
 
   Theorem deviation_null (hind : forall i j, i <> j -> IndependentRV P (f i) (f j))

@@ -35,8 +35,8 @@
     docs/sources/licenses/FormalML.md. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets.
-From Quince.Reals Require Import Axioms Ring Order.
+From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets CRingTactic.
+From Quince.Reals Require Import Axioms Order.
 From Quince.Numbers Require Import Linarith.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal Measure
   MeasurableReal Integrable IntegralLinear IndicatorReal DominatedConvergence IntegrableSets.
@@ -73,8 +73,8 @@ Section StoppedProcess.
     change ((transform Y B n x + (Y (S n) x - Y n x) * rind (B n) x)
             + (transform Y C n x + (Y (S n) x - Y n x) * rind (C n) x) = Y (S n) x + Y O x).
     assert (e : forall a b d r s : R, (a + d * r) + (b + d * s) = (a + b) + d * (r + s))
-      by (intros; ring_paths).
-    rewrite e, IH, hBC. ring_paths.
+      by (intros; cring_paths).
+    rewrite e, IH, hBC. cring_paths.
   Qed.
 
   Lemma measurable_increment `{!IsProcess mu F Y} (n : nat)
@@ -113,7 +113,7 @@ Section StoppedProcess.
     intros x. change ((transform Y B n x + (Y (S n) x - Y n x) * rind (B n) x) * rind A x
                       = transform Y B n x * rind A x
                         + (Y (S n) x * rind (A ⊓ B n) x - Y n x * rind (A ⊓ B n) x)).
-    rewrite <- (rind_meet A (B n) x). ring_paths.
+    rewrite <- (rind_meet A (B n) x). cring_paths.
   Qed.
 
   Global Instance issubmartingale_transform `{!IsSubMartingale mu F Y}
@@ -140,7 +140,7 @@ Section StoppedProcess.
     constructor; [exact _ |]. intros n A a.
     rewrite (sint_transform_succ n A (filtration_sub n A a)).
     rewrite (martingale_step mu F (Y := Y) n (A ⊓ B n) (measurable_meet (H := F n) _ _ a (hB n))).
-    ring_paths.
+    cring_paths.
   Qed.
 
 End StoppedProcess.
@@ -166,10 +166,10 @@ Section Stopped.
     change (stopped Y (S n) x = transform Y (stop_gt tau) n x
                                 + (Y (S n) x - Y n x) * rind (stop_gt tau n) x).
     rewrite <- IH. unfold stopped. destruct (dec (n < tau x)%nat) as [l | l].
-    - rewrite (nat_min_r l), (nat_min_r (leq_succ_l l)), (rind_in _ x l). ring_paths.
+    - rewrite (nat_min_r l), (nat_min_r (leq_succ_l l)), (rind_in _ x l). cring_paths.
     - apply leq_iff_not_gt in l.
       assert (ng : ~ stop_gt tau n x) by (intros g; exact (lt_irrefl _ (leq_trans g l))).
-      rewrite (nat_min_l l), (nat_min_l (leq_succ_r l)), (rind_out _ x ng). ring_paths.
+      rewrite (nat_min_l l), (nat_min_l (leq_succ_r l)), (rind_out _ x ng). cring_paths.
   Qed.
 
   Lemma path_stopped_transform (Y : nat -> X -> R) : stopped Y = transform Y (stop_gt tau).
@@ -182,8 +182,8 @@ Section Stopped.
   Proof.
     destruct (dec (stop_le tau n x)) as [l | l].
     - assert (ng : ~ stop_gt tau n x) by (intros g; exact (lt_irrefl _ (leq_trans g l))).
-      rewrite (rind_in _ x l), (rind_out _ x ng). ring_paths.
-    - rewrite (rind_out _ x l), (rind_in _ x (fst gt_iff_not_leq l)). ring_paths.
+      rewrite (rind_in _ x l), (rind_out _ x ng). cring_paths.
+    - rewrite (rind_out _ x l), (rind_in _ x (fst gt_iff_not_leq l)). cring_paths.
   Qed.
 
   (** So the transform by the sets [{τ ≤ n}] and the stopped process,

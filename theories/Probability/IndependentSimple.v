@@ -19,8 +19,8 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import List Operations Notations Orders Ring
-  HPropLattice Subsets.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs MinMax.
+  HPropLattice Subsets CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences LimitAlgebra.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal ExtendedSup
@@ -69,7 +69,7 @@ Section Product.
     induction l as [| [c A] l IH]; [exact (Rle_refl _) |].
     cbn [srep_rvalue srep_bound]. refine (Rplus_le_compat _ _ _ _ _ IH).
     refine (Rle_trans _ _ _ (Rmult_le_compat_l _ _ _ c.2 (rind_le_one A y)) _).
-    assert (e : c.1 * 1 = c.1) by ring_paths. rewrite e. exact (Rle_refl _).
+    assert (e : c.1 * 1 = c.1) by cring_paths. rewrite e. exact (Rle_refl _).
   Qed.
 
   Lemma measurable_srep_comp (h : X -> R) `{!IsMeasurableMap h} (l : srep R)
@@ -134,7 +134,7 @@ Section Product.
     - rewrite (expectation_ext _ (fun _ => 0) (fun x => ring_mult_0_r _)), (expectation_const P 0),
         (expectation_ext (fun x => srep_rvalue nil (g x)) (fun _ => 0) (fun x => idpath)),
         (expectation_const P 0).
-      ring_paths.
+      cring_paths.
     - pose proof (measurable_preimage (f := g) B (fst ml)) as mG.
       pose proof (measurable_rind _ (measurable_meet _ _ mF mG)).
       pose proof (integrable_prind P _ (measurable_meet _ _ mF mG)).
@@ -145,7 +145,7 @@ Section Product.
       rewrite (expectation_ext _ (fun x => d.1 * rind (preimage f A ⊓ preimage g B) x
                                            + rind (preimage f A) x * srep_rvalue l (g x))).
       2: { intros x. cbn [srep_rvalue]. rewrite <- (rind_meet (preimage f A) (preimage g B) x).
-           change (rind B (g x)) with (rind (preimage g B) x). ring_paths. }
+           change (rind B (g x)) with (rind (preimage g B) x). cring_paths. }
       rewrite (expectation_ext (fun x => srep_rvalue ((d, B) :: l) (g x))
                  (fun x => d.1 * rind (preimage g B) x + srep_rvalue l (g x)) (fun x => idpath)).
       rewrite (expectation_plus P (fun x => d.1 * rind (preimage f A ⊓ preimage g B) x)
@@ -155,7 +155,7 @@ Section Product.
         (expectation_scal P d.1 (rind (preimage g B))),
         (expectation_rind P _ (measurable_meet _ _ mF mG)), (expectation_rind P _ mG),
         (hfg A B mA (fst ml)), (IH (snd ml)).
-      ring_paths.
+      cring_paths.
   Qed.
 
   Theorem expectation_srep_product (l l' : srep R) (ml : srep_measurable l)
@@ -168,7 +168,7 @@ Section Product.
         (expectation_const P 0),
         (expectation_ext (fun x => srep_rvalue nil (f x)) (fun _ => 0) (fun x => idpath)),
         (expectation_const P 0).
-      ring_paths.
+      cring_paths.
     - pose proof (measurable_preimage (f := f) A (fst ml)) as mF.
       pose proof (integrable_rind_srep _ mF l' ml').
       pose proof (integrable_srep_product l l' (snd ml) ml').
@@ -178,7 +178,7 @@ Section Product.
       rewrite (expectation_ext _ (fun x => c.1 * (rind (preimage f A) x * srep_rvalue l' (g x))
                                            + srep_rvalue l (f x) * srep_rvalue l' (g x))).
       2: { intros x. cbn [srep_rvalue]. change (rind A (f x)) with (rind (preimage f A) x).
-           ring_paths. }
+           cring_paths. }
       rewrite (expectation_ext (fun x => srep_rvalue ((c, A) :: l) (f x))
                  (fun x => c.1 * rind (preimage f A) x + srep_rvalue l (f x)) (fun x => idpath)).
       rewrite (expectation_plus P (fun x => c.1 * (rind (preimage f A) x * srep_rvalue l' (g x)))
@@ -187,7 +187,7 @@ Section Product.
         (expectation_scal P c.1 (fun x => rind (preimage f A) x * srep_rvalue l' (g x))),
         (expectation_scal P c.1 (rind (preimage f A))),
         (expectation_rind_srep A (fst ml) l' ml'), (expectation_rind P _ mF), (IH (snd ml)).
-      ring_paths.
+      cring_paths.
   Qed.
 
 End Product.

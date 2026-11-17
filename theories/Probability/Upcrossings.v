@@ -31,8 +31,8 @@
     docs/sources/licenses/FormalML.md. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Operations Notations Orders.
-From Quince.Reals Require Import Axioms Derived Ring Order MinMax.
+From Quince.Hierarchy Require Import Operations Notations Orders CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order MinMax.
 From Quince.Numbers Require Import Linarith.
 
 Local Open Scope hierarchy_scope.
@@ -88,14 +88,14 @@ Section Upcrossings.
     : (b - a) * upc_count y n + (if upc_in y n then upc_z y n else 0) ≤ upc_gain y n.
   Proof.
     induction n as [| n IH].
-    - cbn. assert (e : (b - a) * 0 = 0) by ring_paths. rewrite e.
+    - cbn. assert (e : (b - a) * 0 = 0) by cring_paths. rewrite e.
       destruct (Rle_lt_dec (y O) a) as [l | l]; [rewrite (upc_z_low y O l) |]; linarith.
     - cbn. assert (e1 : forall t, (b - a) * (upc_count y n + t) = (b - a) * upc_count y n + (b - a) * t)
-        by (intros; ring_paths).
+        by (intros; cring_paths).
       rewrite e1. revert IH. generalize ((b - a) * upc_count y n). intros p IH.
-      assert (e0 : (b - a) * 0 = 0) by ring_paths. destruct (upc_in y n).
+      assert (e0 : (b - a) * 0 = 0) by cring_paths. destruct (upc_in y n).
       + destruct (Rle_lt_dec b (y (S n))) as [l | l].
-        * pose proof (upc_z_high y (S n) l). assert (e : (b - a) * 1 = b - a) by ring_paths.
+        * pose proof (upc_z_high y (S n) l). assert (e : (b - a) * 1 = b - a) by cring_paths.
           rewrite e. linarith.
         * rewrite e0. linarith.
       + rewrite e0. destruct (Rle_lt_dec (y (S n)) a) as [l | l].

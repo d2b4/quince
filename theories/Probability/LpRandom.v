@@ -26,14 +26,13 @@
     docs/sources/licenses/FormalML.md. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Orders.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs.
+From Quince.Hierarchy Require Import Operations Notations Orders CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import RealPower.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal Measure
   MeasurableReal Integrable IntegralLinear LpIntegrable Holder.
 From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation.
-From Stdlib Require Import Setoid Morphisms Ring Field.
 
 Local Open Scope hierarchy_scope.
 
@@ -97,10 +96,10 @@ Section LpRandom.
     pose (F := fun x => power (Rabs (f x)) r).
     pose proof (Rdiv_pos p r hp hr) as hpr.
     pose proof (Rdiv_pos p (p - r) hp hpr0) as hq.
-    assert (hpq : / (p / r) + / (p / (p - r)) = 1) by field_lra.
+    assert (hpq : / (p / r) + / (p / (p - r)) = 1) by cfield_lra.
     assert (eF : forall x, power (Rabs (f x)) p = power (Rabs (F x)) (p / r)).
     { intros x. unfold F. rewrite (Rabs_pos_eq _ (power_nonneg _ _)), power_mult.
-      refine (ap (power (Rabs (f x))) _). field_lra. }
+      refine (ap (power (Rabs (f x))) _). cfield_lra. }
     assert (hF : IsLp (pmeasure P) (p / r) F).
     { split; [exact (measurable_power r hr f) |].
       exact (integrable_ext (pmeasure P) (fun x => power (Rabs (f x)) p) _ eF). }
@@ -110,7 +109,7 @@ Section LpRandom.
     pose proof (holder (pmeasure P) (p / r) (p / (p - r)) hpr hq hpq F (fun _ => 1)) as Hh.
     assert (e1 : integral (pmeasure P) (fun x => Rabs (F x * 1)) = lp_integral (pmeasure P) r f).
     { unfold lp_integral. refine (ap (integral (pmeasure P)) (path_forall _ _ _)). intros x.
-      assert (q : F x * 1 = F x) by ring_paths. rewrite q.
+      assert (q : F x * 1 = F x) by cring_paths. rewrite q.
       exact (Rabs_pos_eq _ (power_nonneg _ _)). }
     assert (e2 : lp_norm (pmeasure P) (p / (p - r)) (fun _ : X => 1) = 1).
     { rewrite (lp_norm_const _ hq 1). exact Rabs_R1. }
@@ -121,12 +120,12 @@ Section LpRandom.
       exact (path_forall _ _ eF)^. }
     rewrite e1, e2, e3 in Hh.
     assert (q : power (lp_integral (pmeasure P) p f) (/ (p / r)) * 1
-                = power (lp_integral (pmeasure P) p f) (/ (p / r))) by ring_paths.
+                = power (lp_integral (pmeasure P) p f) (/ (p / r))) by cring_paths.
     rewrite q in Hh.
     pose proof (Rinv_pos r hr) as hr'.
     pose proof (power_le_base _ _ (/ r) (Rlt_le_incl _ _ hr') Hh) as K.
     rewrite power_mult in K.
-    assert (q' : / (p / r) * / r = / p) by field_lra.
+    assert (q' : / (p / r) * / r = / p) by cfield_lra.
     rewrite q' in K. exact K.
   Qed.
 

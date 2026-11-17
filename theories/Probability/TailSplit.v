@@ -20,8 +20,8 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Orders.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
+From Quince.Hierarchy Require Import Operations Notations Orders CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle.
 From Quince.Measure Require Import IndicatorReal.
 From Quince.Analysis Require Import Derivatives DerivativeBound.
 From Quince.Numbers Require Import Linarith.
@@ -54,7 +54,7 @@ Section Bounds.
       pose proof (Rmult_le_pos _ _ (Rmult_le_pos _ _ (Rabs_pos (f x)) d) (Rlt_le_incl _ _ ie)) as p.
       assert (e : / eps * (Rabs (f x) * Rabs (f x) * 1)
                   = Rabs (f x) + Rabs (f x) * (Rabs (f x) - eps) * / eps)
-        by (field_paths; apply Rlt_Req_neq'; exact he).
+        by (cfield_paths; apply Rlt_neq; exact he).
       rewrite e. linarith.
   Qed.
 
@@ -73,25 +73,25 @@ Section Bounds.
     rewrite Rabs_mult.
     pose proof (Rmult_le_pos _ _ (Rmult_le_pos _ _ (Rmult_le_pos _ _ (Rlt_le_incl _ _ Rlt_0_2) B1p)
                                     (Rle_0_sqr t)) hI0) as p0.
-    assert (e0 : 2 * B1 * (t * t * I) = 2 * B1 * (t * t) * I) by ring_paths.
+    assert (e0 : 2 * B1 * (t * t * I) = 2 * B1 * (t * t) * I) by cring_paths.
     destruct (Rle_lt_dec (Rabs t) eps) as [a | a].
     - pose proof (Rmult_le_compat_l _ _ _ (Rabs_pos t) tb) as c1.
       assert (q : 0 ≤ B2 * (t * t) / 2)
         by (apply Rmult_le_pos; [exact (Rmult_le_pos _ _ B2p (Rle_0_sqr t))
                                 | exact (Rlt_le_incl _ _ (Rinv_pos _ Rlt_0_2))]).
       pose proof (Rmult_le_compat_r _ _ _ q a) as c2.
-      assert (e : eps * (B2 * (t * t) / 2) = B2 * eps / 2 * (t * t)) by ring_paths.
+      assert (e : eps * (B2 * (t * t) / 2) = B2 * eps / 2 * (t * t)) by cring_paths.
       rewrite e in c2. rewrite e0. linarith.
     - rewrite (hI a).
       pose proof (abs_increment_le g g1 B1 hd0 b1 w (w + t)) as ai.
-      assert (e1 : w + t - w = t) by ring_paths. rewrite e1 in ai.
+      assert (e1 : w + t - w = t) by cring_paths. rewrite e1 in ai.
       pose proof (Rabs_triang (g (w + t) - g w) (- (g1 w * t))) as tr.
       rewrite Rabs_Ropp, Rabs_mult in tr.
       pose proof (Rmult_le_compat_r _ _ _ (Rabs_pos t) (b1 w)) as c3.
-      assert (e4 : 2 * B1 * Rabs t = B1 * Rabs t + B1 * Rabs t) by ring_paths.
+      assert (e4 : 2 * B1 * Rabs t = B1 * Rabs t + B1 * Rabs t) by cring_paths.
       assert (r : Rabs (g (w + t) - g w - g1 w * t) ≤ 2 * B1 * Rabs t) by (rewrite e4; linarith).
       pose proof (Rmult_le_compat_l _ _ _ (Rabs_pos t) r) as c4.
-      assert (e3 : Rabs t * (2 * B1 * Rabs t) = 2 * B1 * (t * t * 1)) by (rewrite sq; ring_paths).
+      assert (e3 : Rabs t * (2 * B1 * Rabs t) = 2 * B1 * (t * t * 1)) by (rewrite sq; cring_paths).
       rewrite e3 in c4.
       assert (q : 0 ≤ B2 * eps / 2 * (t * t))
         by (apply Rmult_le_pos; [apply Rmult_le_pos; [exact (Rmult_le_pos _ _ B2p (Rlt_le_incl _ _ he))

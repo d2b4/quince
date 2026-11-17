@@ -18,8 +18,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Derived Ring.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic.
+From Quince.Reals Require Import Axioms Derived.
 From Quince.Probability Require Import FiniteSelection.
 
 Local Open Scope hierarchy_scope.
@@ -54,14 +54,14 @@ Lemma sel_prod_union (q : nat -> R) (u v : nat -> Bool) (n : nat)
   : sel_prod q (fun j => if u j then true else v j) n = sel_prod q u n * sel_prod q v n.
 Proof.
   induction n as [| n IH].
-  - cbn. ring_paths.
+  - cbn. cring_paths.
   - cbn [sel_prod]. rewrite (IH (fun j l => d j (leq_succ_r l))).
     pose proof (d n (leq_refl _)) as dn.
     destruct (u n), (v n).
     + destruct (dn idpath idpath).
-    + ring_paths.
-    + ring_paths.
-    + ring_paths.
+    + cring_paths.
+    + cring_paths.
+    + cring_paths.
 Qed.
 
 (** The product over the labels of the products over their indices is

@@ -30,8 +30,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Projective.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist MinMax
+From Quince.Hierarchy Require Import Operations Notations Projective CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Dist MinMax
   Archimedean.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences LimitAlgebra LimitOrder Continuity Integral
@@ -113,7 +113,7 @@ Section DensityHalfLine.
   Proof.
     unfold half_line. destruct (LEM (level_gt (fun y => y) 0 x) _) as [p | p].
     - rewrite (rind_in _ x p). rewrite Rmult_1_l. exact (hn x p).
-    - rewrite (rind_out _ x p). assert (e : 0 * g x = 0) by ring_paths. rewrite e.
+    - rewrite (rind_out _ x p). assert (e : 0 * g x = 0) by cring_paths. rewrite e.
       exact (Rle_refl 0).
   Qed.
 
@@ -130,7 +130,7 @@ Section DensityHalfLine.
   Proof.
     unfold piece_pos, piece. destruct (LEM (ico (lo_end n) (hi_end n) x) _) as [p | p].
     - rewrite (rind_in _ x p), Rmult_1_l. exact (hn x (ico_pos n x p)).
-    - rewrite (rind_out _ x p). assert (e : 0 * g x = 0) by ring_paths. rewrite e.
+    - rewrite (rind_out _ x p). assert (e : 0 * g x = 0) by cring_paths. rewrite e.
       exact (Rle_refl 0).
   Qed.
 
@@ -143,7 +143,7 @@ Section DensityHalfLine.
       rewrite (rind_in _ x (l, u)), (rind_in (ico (lo_end (S n)) (hi_end (S n))) x (l1, l2)).
       exact (Rle_refl _).
     - refine (Rle_trans _ _ _ _ (piece_pos_nonneg (S n) x)). unfold piece_pos, piece.
-      rewrite (rind_out _ x no). assert (e : 0 * g x = 0) by ring_paths. rewrite e.
+      rewrite (rind_out _ x no). assert (e : 0 * g x = 0) by cring_paths. rewrite e.
       exact (Rle_refl 0).
   Qed.
 

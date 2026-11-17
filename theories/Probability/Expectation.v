@@ -23,10 +23,10 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets Operations Notations RangeSum.
+From Quince.Hierarchy Require Import FinSets Operations Notations RangeSum CRingTactic.
 From Quince.Combinatorics Require Import FiniteTypes ListSum FiniteSum
   FiniteSumRing.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Sum.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Sum.
 From Quince.Probability Require Import FiniteSpace.
 Local Open Scope hierarchy_scope.
 
@@ -42,12 +42,12 @@ Section Expectation.
 
   Lemma expect_plus (X Y : random_variable) : expect (fun w => X w + Y w) = expect X + expect Y.
   Proof.
-    unfold expect. refine (fsum_ext _ _ (fun w => _) @ fsum_plus _ _). ring_paths.
+    unfold expect. refine (fsum_ext _ _ (fun w => _) @ fsum_plus _ _). cring_paths.
   Qed.
 
   Lemma expect_scal (c : R) (X : random_variable) : expect (fun w => c * X w) = c * expect X.
   Proof.
-    unfold expect. refine (fsum_ext _ _ (fun w => _) @ (fsum_mult_l c _)^). ring_paths.
+    unfold expect. refine (fsum_ext _ _ (fun w => _) @ (fsum_mult_l c _)^). cring_paths.
   Qed.
 
   Lemma expect_const (c : R) : expect (fun _ => c) = c.
@@ -74,7 +74,7 @@ Section Expectation.
 
   Theorem expect_indicator (E : event P) : expect (indicator E) = prob P E.
   Proof.
-    unfold expect, prob, indicator. apply fsum_ext. intro w. destruct (E w); ring_paths.
+    unfold expect, prob, indicator. apply fsum_ext. intro w. destruct (E w); cring_paths.
   Qed.
 
 End Expectation.

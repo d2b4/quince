@@ -22,8 +22,8 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities.
 From Quince.Analysis Require Import Exp ExpDerivative Sqrt Pi GaussianDerivative Gaussian
   GaussianTail Continuity Derivatives ImproperLine ImproperAlgebra ImproperSubstitution.
 From Quince.Probability Require Import Density.
@@ -69,8 +69,8 @@ Section Normal.
     assert (e : forall r, 0 < r -> r * r = 2
                 -> - ((x - mu) / (sigma * r) * ((x - mu) / (sigma * r)))
                    = - ((x - mu) * (x - mu)) / (2 * (sigma * sigma))).
-    { intros r hr hrr. rewrite <- hrr. field_paths; repeat split; apply Rlt_Req_neq'; assumption. }
-    rewrite (e _ r0 sqrt2_sq). field_paths; repeat split; apply Rlt_Req_neq'; assumption.
+    { intros r hr hrr. rewrite <- hrr. cfield_paths; repeat split; apply Rlt_neq; assumption. }
+    rewrite (e _ r0 sqrt2_sq). cfield_paths; repeat split; apply Rlt_neq; assumption.
   Qed.
 
   Theorem normal_total : is_improper normal 1.
@@ -78,7 +78,7 @@ Section Normal.
     pose proof sqrt_pi_pos as q0.
     refine (transport (is_improper normal) _ (improper_scal (/ sqrt pi) _ _
               (improper_affine gauss continuity_gauss mu normal_scale _ scale_pos gaussian_integral))).
-    field_paths. exact (Rlt_Req_neq' _ q0).
+    cfield_paths. exact (Rlt_neq _ q0).
   Qed.
 
   Definition normal_density : Density
@@ -98,7 +98,7 @@ Section Normal.
                  (derivable_pt_lim_exp_comp _ x _ (derivable_pt_lim_opp _ x _
                     (derivable_pt_lim_mult _ _ x _ _ d d)))
                  (derivable_pt_lim_const (/ normal_scale) x)))).
-    unfold normal, gauss. field_paths; repeat split; apply Rlt_Req_neq'; assumption.
+    unfold normal, gauss. cfield_paths; repeat split; apply Rlt_neq; assumption.
   Qed.
 
   Lemma continuity_normal (x : R) : continuity_pt normal x.
@@ -110,7 +110,7 @@ Section Normal.
     refine (vanishes_ext _ _ (fun x => _) (vanishes_scal (- (normal_scale * normal_scale / 2)
               * / sqrt pi * / normal_scale) _ (vanishes_affine gauss mu normal_scale scale_pos
                                                  gauss_vanishes))).
-    unfold normal. ring_paths.
+    unfold normal. cring_paths.
   Qed.
 
   Lemma normal_moment_vanishes
@@ -121,7 +121,7 @@ Section Normal.
               * / sqrt pi) _ (vanishes_affine (fun y => y * gauss y) mu normal_scale scale_pos
                                 id_gauss_vanishes))).
     pose proof sqrt_pi_pos as q0. pose proof Rlt_0_2 as p2.
-    unfold normal. field_paths; repeat split; apply Rlt_Req_neq'; assumption.
+    unfold normal. cfield_paths; repeat split; apply Rlt_neq; assumption.
   Qed.
 
   (** * 3. Mean and variance *)
@@ -133,15 +133,15 @@ Section Normal.
                             ((x - mu) * normal x)).
     { intro x. refine (transport (derivable_pt_lim _ x) _
                          (derivable_pt_lim_scal _ _ x _ (derivable_normal x))).
-      field_paths; repeat split; apply Rlt_Req_neq'; assumption. }
+      cfield_paths; repeat split; apply Rlt_neq; assumption. }
     assert (c : forall x, continuity_pt (fun y => (y - mu) * normal y) x).
     { intro x. exact (continuity_pt_mult _ _ x (continuity_pt_minus _ _ x (continuity_pt_id x)
                         (continuity_pt_const mu x)) (continuity_normal x)). }
     refine (transport (is_mean normal_density) _ (improper_ext _ _ _ (fun x => _)
               (improper_plus _ _ _ _ (improper_derivative_vanishing _ _ c d normal_tail_vanishes)
                  (improper_scal mu _ _ normal_total)))).
-    - ring_paths.
-    - change ((x - mu) * normal x + mu * normal x = x * normal x). ring_paths.
+    - cring_paths.
+    - change ((x - mu) * normal x + mu * normal x = x * normal x). cring_paths.
   Qed.
 
   Theorem normal_variance : is_variance normal_density mu (sigma * sigma).
@@ -155,7 +155,7 @@ Section Normal.
                          (derivable_pt_lim_mult _ _ x _ _ (derivable_pt_lim_minus _ _ x _ _
                             (derivable_pt_lim_id x) (derivable_pt_lim_const mu x))
                             (derivable_normal x)))).
-      unfold k. field_paths; repeat split; apply Rlt_Req_neq'; assumption. }
+      unfold k. cfield_paths; repeat split; apply Rlt_neq; assumption. }
     assert (c : forall x, continuity_pt (fun y => (y - mu) * (y - mu) * normal y + - k * normal y) x).
     { intro x. pose proof (continuity_pt_minus _ _ x (continuity_pt_id x) (continuity_pt_const mu x)) as cl.
       exact (continuity_pt_plus _ _ x (continuity_pt_mult _ _ x (continuity_pt_mult _ _ x cl cl)
@@ -165,11 +165,11 @@ Section Normal.
                  (improper_scal k _ _ normal_total)))).
     - unfold k, normal_scale. rewrite (Rmult_comm sigma (sqrt 2)).
       assert (e : sqrt 2 * sigma * (sqrt 2 * sigma) = (sqrt 2 * sqrt 2) * (sigma * sigma))
-        by ring_paths.
-      rewrite e, sqrt2_sq. field_paths. exact (Rlt_Req_neq' _ p2).
+        by cring_paths.
+      rewrite e, sqrt2_sq. cfield_paths. exact (Rlt_neq _ p2).
     - change ((x - mu) * (x - mu) * normal x + - k * normal x + k * normal x
               = (x - mu) * (x - mu) * normal x).
-      ring_paths.
+      cring_paths.
   Qed.
 
 End Normal.
@@ -189,15 +189,15 @@ Section Standard.
   Proof.
     refine (limit_value _ _ _ _ _ (derivable_normal 0 1 Rlt_0_1 x)).
     pose proof sqrt2_sq as s2. unfold normal_scale, std_normal.
-    assert (e : 1 * Sqrt.sqrt 2 * (1 * Sqrt.sqrt 2) = 2) by (refine (_ @ s2); ring_paths).
-    rewrite e. field_paths. apply Rlt_Req_neq'; exact Rlt_0_2.
+    assert (e : 1 * Sqrt.sqrt 2 * (1 * Sqrt.sqrt 2) = 2) by (refine (_ @ s2); cring_paths).
+    rewrite e. cfield_paths. apply Rlt_neq; exact Rlt_0_2.
   Qed.
 
   Lemma std_normal_opp (x : R) : std_normal (- x) = std_normal x.
   Proof.
     unfold std_normal, normal, gauss.
     assert (e : (- x - 0) / normal_scale 1 * ((- x - 0) / normal_scale 1)
-                = (x - 0) / normal_scale 1 * ((x - 0) / normal_scale 1)) by ring_paths.
+                = (x - 0) / normal_scale 1 * ((x - 0) / normal_scale 1)) by cring_paths.
     rewrite e. reflexivity.
   Qed.
 
@@ -206,9 +206,9 @@ Section Standard.
     pose proof (normal_tail_vanishes 0 1 Rlt_0_1) as v. pose proof sqrt2_sq as s2.
     assert (e : normal_scale 1 * normal_scale 1 / 2 = 1).
     { unfold normal_scale. refine (_ @ ap (fun z => z / 2) s2 @ _);
-        [ring_paths | field_paths; apply Rlt_Req_neq'; exact Rlt_0_2]. }
+        [cring_paths | cfield_paths; apply Rlt_neq; exact Rlt_0_2]. }
     refine (vanishes_ext _ _ (fun x => _) (vanishes_scal (- (1)) _ v)).
-    cbv beta. rewrite e. unfold std_normal. ring_paths.
+    cbv beta. rewrite e. unfold std_normal. cring_paths.
   Qed.
 
   Lemma continuity_std_normal (x : R) : continuity_pt std_normal x.

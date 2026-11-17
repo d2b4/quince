@@ -21,8 +21,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Universes.TruncType ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations BoundedLattice HPropLattice Subsets Update.
-From Quince.Reals Require Import Axioms Ring.
+From Quince.Hierarchy Require Import Operations Notations BoundedLattice HPropLattice Subsets Update CRingTactic.
+From Quince.Reals Require Import Axioms.
 From Quince.Measure Require Import SigmaAlgebra FiniteMeasure MeasureMonotone.
 From Quince.Probability Require Import FiniteSelection ProbabilityMeasure Independence.
 
@@ -124,7 +124,7 @@ Section Complements.
       (h (sel_drop s k) N) in sp.
     rewrite (prob_compl P (U k) (mU k)).
     refine (_ @ ap (fun w => w - sel_prod (fun j => P (U j)) (sel_drop s k) N * P (U k)) sp^ @ _);
-      ring_paths.
+      cring_paths.
   Qed.
 
   Theorem mutual_compl (U : nat -> X -> HProp) (mU : forall k, is_measurable (U k))
@@ -172,7 +172,7 @@ Section Complements.
     assert (ep : forall n', prod_upto (fun k => P (U k)) n'
                             = sel_prod (fun k => P (U k)) (fun _ => true) (S n')).
     { intro n'. induction n' as [| n' IH].
-      - change (P (U 0%nat) = 1 * P (U 0%nat)). ring_paths.
+      - change (P (U 0%nat) = 1 * P (U 0%nat)). cring_paths.
       - exact (ap (fun w => w * P (U (S n'))) IH). }
     rewrite ei, ep. exact (h _ _).
   Qed.

@@ -33,7 +33,7 @@
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders
  HPropLattice.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs MinMax Dist.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs MinMax Dist.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences LimitOrder Continuity MonotoneContinuity.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel Measure MeasureMonotone FiniteMeasure

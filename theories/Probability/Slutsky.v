@@ -37,8 +37,8 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders
- HPropLattice.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs MinMax Dist.
+ HPropLattice CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs MinMax Dist.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences Continuity MonotoneContinuity.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel MeasureMonotone FiniteMeasure
@@ -138,7 +138,7 @@ Section Slutsky.
     refine (converges_in_distribution_of_close P (fun n x => f n x + c) _ _ w' _).
     refine (close_in_probability_le P _ _ g (fun _ _ => c) _ pg).
     intros n x. unfold Rdist.
-    assert (e : f n x + c - (f n x + g n x) = - (g n x - c)) by ring_paths.
+    assert (e : f n x + c - (f n x + g n x) = - (g n x - c)) by cring_paths.
     rewrite e, Rabs_Ropp. exact (Rle_refl _).
   Qed.
 
@@ -166,7 +166,7 @@ Section Slutsky.
     destruct (Rlt_not_le _ _ hx). rewrite Rdist_sym.
     pose proof (Rmult_le_compat_r _ _ _ (Rdist_pos (b x) c) l).
     pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ pM) l').
-    assert (e : M * (eta / M) = eta) by (field_paths; exact (Rlt_Req_neq' _ pM)).
+    assert (e : M * (eta / M) = eta) by (cfield_paths; exact (Rlt_neq _ pM)).
     rewrite e in X1. linarith.
   Qed.
 

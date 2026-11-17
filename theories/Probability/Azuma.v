@@ -26,8 +26,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations HPropLattice RangeSum CFieldTactic.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
+From Quince.Hierarchy Require Import Operations Notations HPropLattice RangeSum CFieldTactic CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp HoeffdingBound.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel Measure MeasurableReal Integrable
@@ -65,19 +65,19 @@ Section Azuma.
     pose proof (martingale_step mu F (Y := Y) n A fA) as e. unfold sint in e.
     assert (q : (fun x => increment n x * rind A x)
                 = (fun x => Y (S n) x * rind A x + - (Y n x * rind A x))).
-    { apply path_forall. intros x. unfold increment. ring_paths. }
+    { apply path_forall. intros x. unfold increment. cring_paths. }
     rewrite q, (expectation_plus P (fun x => Y (S n) x * rind A x) (fun x => - (Y n x * rind A x))),
       (expectation_opp P).
     change (integral mu (fun x => Y (S n) x * rind A x) + - integral mu (fun x => Y n x * rind A x)
             = 0).
-    rewrite e. ring_paths.
+    rewrite e. cring_paths.
   Qed.
 
   Lemma diff_sum (n : nat) (x : X) : Y n x - Y 0 x = sum_range (fun k => increment k x) n.
   Proof.
-    induction n as [| n IH]; [change (Y 0 x - Y 0 x = 0); ring_paths |].
+    induction n as [| n IH]; [change (Y 0 x - Y 0 x = 0); cring_paths |].
     change (Y (S n) x - Y 0 x = sum_range (fun k => increment k x) n + increment n x).
-    rewrite <- IH. unfold increment. ring_paths.
+    rewrite <- IH. unfold increment. cring_paths.
   Qed.
 
   Lemma measurable_diff (n : nat) : @IsMeasurableMap X R (F n) _ (fun x => Y n x - Y 0 x).
@@ -124,18 +124,18 @@ Section Azuma.
         exact (Rlt_le_incl _ _ (exp_pos _), exp_between lam _ _ _ l u). }
       refine (iW n, _). clear mX. induction n as [| n IH].
       - assert (q : (fun x => exp (lam * (Y 0 x - Y 0 x))) = (fun _ : X => 1)).
-        { apply path_forall. intros x. assert (z : lam * (Y 0 x - Y 0 x) = 0) by ring_paths.
+        { apply path_forall. intros x. assert (z : lam * (Y 0 x - Y 0 x) = 0) by cring_paths.
           rewrite z. exact exp_0. }
         rewrite q, (expectation_const P).
         assert (z : lam * lam * (hoeffding_width a b 0 / 4) / 2 = 0).
-        { change (lam * lam * (0 / 4) / 2 = 0). ring_paths. }
+        { change (lam * lam * (0 / 4) / 2 = 0). cring_paths. }
         rewrite z, exp_0. exact (Rle_refl _).
       - (** [e^{λ (Y (n+1) - Y 0)} = W e^{λ (Y (n+1) - Y n)}] with [W] bounded and [F n]-measurable. *)
         pose (W := fun x => exp (lam * (Y n x - Y 0 x))).
         assert (q : (fun x => exp (lam * (Y (S n) x - Y 0 x)))
                     = (fun x => W x * exp (lam * increment n x))).
         { apply path_forall. intros x. unfold W, increment. rewrite <- exp_plus. apply ap.
-          ring_paths. }
+          cring_paths. }
         rewrite q.
         pose proof (measurable_exp_scal (H1 := F n) (H2 := filtration_sigma n) lam
                       (fun x => Y n x - Y 0 x) (IsMeasurableMap0 := measurable_diff n)) as mW.
@@ -171,7 +171,7 @@ Section Azuma.
       pose proof (subgaussian_tail P _ _ h4 (azuma_subgaussian n) t ht) as q.
       assert (z : - (t * t) / (2 * (hoeffding_width a b n / 4))
                   = - (2 * (t * t)) / hoeffding_width a b n).
-      { field_paths. repeat split; first [exact (Rlt_Req_neq' _ hw) | apply Rlt_Req_neq';
+      { cfield_paths. repeat split; first [exact (Rlt_neq _ hw) | apply Rlt_neq;
           repeat apply Rmult_lt_0_compat; first [exact Rlt_0_2 | exact p4]]. }
       rewrite z in q. exact q.
     Qed.
@@ -186,7 +186,7 @@ Section Azuma.
       pose proof (subgaussian_tail_abs P _ _ h4 (azuma_subgaussian n) t ht) as q.
       assert (z : - (t * t) / (2 * (hoeffding_width a b n / 4))
                   = - (2 * (t * t)) / hoeffding_width a b n).
-      { field_paths. repeat split; first [exact (Rlt_Req_neq' _ hw) | apply Rlt_Req_neq';
+      { cfield_paths. repeat split; first [exact (Rlt_neq _ hw) | apply Rlt_neq;
           repeat apply Rmult_lt_0_compat; first [exact Rlt_0_2 | exact p4]]. }
       rewrite z in q. exact q.
     Qed.
@@ -207,7 +207,7 @@ Section Azuma.
       pose proof (Rle_abs (increment k x)). split; linarith. }
     assert (w : hoeffding_width (fun k => - c k) c n = 4 * sum_range (fun k => c k * c k) n).
     { unfold hoeffding_width. rewrite sum_range_mult_l. apply ap011; [| reflexivity].
-      apply path_forall. intros k. ring_paths. }
+      apply path_forall. intros k. cring_paths. }
     assert (p4 : (0 : R) < 4) by linarith.
     assert (hw' : 0 < hoeffding_width (fun k => - c k) c n)
       by (rewrite w; exact (Rmult_lt_0_compat _ _ p4 hw)).

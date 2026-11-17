@@ -28,8 +28,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders RangeSum.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Archimedean Dist.
+From Quince.Hierarchy Require Import Operations Notations Orders RangeSum CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Archimedean Dist.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences SquareSums GeometricIndices.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal Measure
@@ -53,12 +53,12 @@ Section Truncation.
 
   Lemma truncate_lt (t y : R) (h : y < t) : truncate t y = y.
   Proof.
-    unfold truncate. rewrite (rind_in _ y h). ring_paths.
+    unfold truncate. rewrite (rind_in _ y h). cring_paths.
   Qed.
 
   Lemma truncate_ge (t y : R) (h : t ≤ y) : truncate t y = 0.
   Proof.
-    unfold truncate. rewrite (rind_out _ y (fun l => Rlt_not_le _ _ l h)). ring_paths.
+    unfold truncate. rewrite (rind_out _ y (fun l => Rlt_not_le _ _ l h)). cring_paths.
   Qed.
 
   Lemma measurable_truncate (t : R) : IsMeasurableMap (truncate t).
@@ -101,9 +101,9 @@ Section Truncation.
         pose proof (sum_range_le_const _ 1
                       (fun k => rind_le_one (ge_event idmap (INR (S k))) y) N) as c.
         change (INR (S N)) with (1 + INR N) in l.
-        assert (z : INR N * 1 = INR N) by ring_paths. rewrite z in c. linarith.
+        assert (z : INR N * 1 = INR N) by cring_paths. rewrite z in c. linarith.
       + rewrite (rind_out _ y (fun q => Rlt_not_le _ _ l q)).
-        assert (z : forall a : R, a + 0 = a) by (intro; ring_paths). rewrite z. exact IH.
+        assert (z : forall a : R, a + 0 = a) by (intro; cring_paths). rewrite z. exact IH.
   Qed.
 
   Lemma truncate_square_sum (y : R) (hy : 0 ≤ y) (M : nat)
@@ -119,7 +119,7 @@ Section Truncation.
               (fun m => 2 * (y * y) * / INR (S m)) _ _ _ _ _ _ M).
     - intros m q. change (INR (S (S m))) with (1 + INR (S m)). pose proof Rlt_0_1. linarith.
     - intros m nq. destruct (Rle_lt_dec (INR (S m)) y) as [l | l]; [| destruct (nq l)].
-      rewrite (truncate_ge _ y l). ring_paths.
+      rewrite (truncate_ge _ y l). cring_paths.
     - (* [y²/a² ≤ 2y²/a - 2y²/(a + 1)], the difference being [y² (a - 1)/(a² (a + 1))] *)
       intros m q. rewrite (truncate_lt _ y q).
       change (INR (S (S m))) with (1 + INR (S m)).
@@ -129,8 +129,8 @@ Section Truncation.
       pose proof (Rle_0_sqr y) as py. set (Y := y * y) in *.
       assert (e : 2 * Y * / a - 2 * Y * / (1 + a) - Y * / (a * a)
                   = Y * (a - 1) * / (a * a * (1 + a))).
-      { field_paths.
-        split; refine (Rlt_Req_neq' _ _); [change (0 < 1 + a); linarith | exact pa]. }
+      { cfield_paths.
+        split; refine (Rlt_neq _ _); [exact pa | change (0 < 1 + a); linarith]. }
       assert (qq : 0 ≤ Y * (a - 1) * / (a * a * (1 + a))).
       { refine (Rmult_le_pos _ _ (Rmult_le_pos _ _ py _) (Rlt_le_incl _ _ (Rinv_pos _ _)));
           [linarith |].
@@ -143,14 +143,14 @@ Section Truncation.
     - linarith.
     - (* [2y²/a ≤ 2y] for [y < a] *)
       intros m q. pose proof (INR_S_pos m) as pa. set (a := INR (S m)) in *.
-      assert (e : 2 * (y * y) * / a = 2 * y * (y * / a)) by ring_paths. rewrite e.
+      assert (e : 2 * (y * y) * / a = 2 * y * (y * / a)) by cring_paths. rewrite e.
       assert (b : y * / a ≤ 1).
-      { assert (one : a * / a = 1) by (field_paths; exact (Rlt_Req_neq' _ pa)).
+      { assert (one : a * / a = 1) by (cfield_paths; exact (Rlt_neq _ pa)).
         rewrite <- one.
         exact (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ (Rinv_pos _ pa)) (Rlt_le_incl _ _ q)). }
       assert (p2y : 0 ≤ 2 * y) by linarith.
       pose proof (Rmult_le_compat_l _ _ _ p2y b) as c.
-      assert (z : 2 * y * 1 = 2 * y) by ring_paths. rewrite z in c. exact c.
+      assert (z : 2 * y * 1 = 2 * y) by cring_paths. rewrite z in c. exact c.
   Qed.
 
   (** * 2. Truncating a random variable *)
@@ -206,11 +206,11 @@ Section Truncation.
                              * / (INR (S m) * INR (S m)))
                    = (fun x => / (INR (S m) * INR (S m))
                                * (truncate (INR (S m)) (h x) * truncate (INR (S m)) (h x))))
-        by (apply path_forall; intro x; ring_paths).
+        by (apply path_forall; intro x; cring_paths).
       rewrite pf.
       rewrite (expectation_scal P _ (fun x => truncate (INR (S m)) (h x)
                                              * truncate (INR (S m)) (h x))).
-      ring_paths. }
+      cring_paths. }
     (* the sum of expectations is the expectation of the sum, at most [E (2 h)] *)
     rewrite (ap (fun w => sum_range w M) (path_forall _ _ e)).
     rewrite <- (expectation_sum_range P g ig M).
@@ -234,7 +234,7 @@ Section Truncation.
       assert (l : h x < INR (S n))
         by exact (Rlt_le_trans _ _ _ hN (INR_le _ _ (leq_trans hn (leq_succ_r (leq_refl n))))).
       unfold Rdist. cbv beta. rewrite (truncate_lt _ _ l).
-      assert (z : h x - h x = 0) by ring_paths. rewrite z, Rabs_R0. exact pe.
+      assert (z : h x - h x = 0) by cring_paths. rewrite z, Rabs_R0. exact pe.
     - intros n x. refine (Rle_trans _ _ _ (truncate_abs_le _ _) _).
       rewrite (Rabs_pos_eq _ (h0 x)). exact (Rle_refl _).
   Qed.

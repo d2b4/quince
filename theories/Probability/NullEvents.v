@@ -16,8 +16,8 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders
- HPropLattice Subsets RangeSum.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Sum.
+ HPropLattice Subsets RangeSum CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Sum.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences Series MonotoneConvergence.
 From Quince.Measure Require Import SigmaAlgebra ExtendedReal ExtendedSeries ExtendedArith Measure
@@ -62,7 +62,7 @@ Section NullEvents.
     rewrite pU, pV in e. apply Rle_antisym; [| exact z'].
     assert (w : P (U ⊔ V) ≤ P (U ⊔ V) + P (U ⊓ V)) by linarith.
     rewrite e in w. refine (Rle_trans _ _ _ w (transport (fun t => t ≤ 0) _ (Rle_refl 0))).
-    ring_paths.
+    cring_paths.
   Qed.
 
   Lemma null_sup (U : nat -> X -> HProp) (mU : forall n, is_measurable (U n))
@@ -71,8 +71,8 @@ Section NullEvents.
   Proof.
     assert (zs : forall n, sum_f_R0 (fun k => P (U k)) n = 0).
     { induction n as [| n IH].
-      - change (0 + P (U 0%nat) = 0). rewrite pU. ring_paths.
-      - change (sum_f_R0 (fun k => P (U k)) n + P (U (S n)) = 0). rewrite IH, pU. ring_paths. }
+      - change (0 + P (U 0%nat) = 0). rewrite pU. cring_paths.
+      - change (sum_f_R0 (fun k => P (U k)) n + P (U (S n)) = 0). rewrite IH, pU. cring_paths. }
     apply Rle_antisym.
     - exact (prob_sup_le P _ mU 0 (Un_cv_ext _ _ _ (fun n => (zs n)^) (Un_cv_const 0))).
     - apply measure_nonneg. exact (measurable_sup _ mU).

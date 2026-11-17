@@ -26,8 +26,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Pow.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Pow.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sqrt.
 From Quince.Combinatorics Require Import FiniteTypes FiniteClosure FiniteSum
@@ -95,7 +95,7 @@ Proof.
   induction t as [| t IH].
   - exact (fsum_contr (X := Unit) _).
   - refine (fsum_hist_succ t _ @ _ @ IH).
-    apply fsum_ext; intro w. cbn. ring_paths.
+    apply fsum_ext; intro w. cbn. cring_paths.
 Qed.
 
 (** The histories of [t] draws under [p], as a finite probability space. *)
@@ -126,7 +126,7 @@ Section Affinity.
   Proof.
     induction t as [| t IH].
     - refine (fsum_contr (X := Unit) _ @ _). cbn.
-      refine (_ @ sqrt_1). apply ap. ring_paths.
+      refine (_ @ sqrt_1). apply ap. cring_paths.
     - refine (fsum_hist_succ t _ @ _). rewrite pow_S, <- IH.
       refine (_ @ (fsum_mult_l _ _)^).
       apply fsum_ext; intro w. cbn.
@@ -138,12 +138,12 @@ Section Affinity.
       assert (e1 : sqrt (hist_mass p t w * p * (hist_mass q t w * q))
                    = sqrt m * sqrt (p * q)).
       { refine (ap sqrt _ @ sqrt_mult_nonneg _ _ hm (Rmult_le_pos _ _ hp0 hq0)).
-        unfold m; ring_paths. }
+        unfold m; cring_paths. }
       assert (e2 : sqrt (hist_mass p t w * (1 - p) * (hist_mass q t w * (1 - q)))
                    = sqrt m * sqrt ((1 - p) * (1 - q))).
       { refine (ap sqrt _ @ sqrt_mult_nonneg _ _ hm (Rmult_le_pos _ _ hp' hq')).
-        unfold m; ring_paths. }
-      rewrite e1, e2. unfold affinity. ring_paths.
+        unfold m; cring_paths. }
+      rewrite e1, e2. unfold affinity. cring_paths.
   Qed.
 
 End Affinity.

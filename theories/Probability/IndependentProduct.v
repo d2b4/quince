@@ -23,8 +23,8 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import List Operations Notations Orders
-  HPropLattice Subsets.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Abs MinMax Parts.
+  HPropLattice Subsets CRingTactic.
+From Quince.Reals Require Import Axioms Order Inequalities Abs MinMax Parts.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences LimitAlgebra.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal ExtendedSup
@@ -84,7 +84,7 @@ Section General.
   Proof.
     transitivity ((Rmax y 0 - Rmax (- y) 0) * (Rmax z 0 - Rmax (- z) 0)).
     - rewrite !pos_part_minus_neg_part. reflexivity.
-    - ring_paths.
+    - cring_paths.
   Qed.
 
   (** * 2. Products of integrable random variables *)
@@ -148,7 +148,7 @@ Section General.
         (expectation_plus P (fun x => - (fn x * gp x)) (fun x => fn x * gn x)),
         (expectation_opp P (fun x => fp x * gn x)), (expectation_opp P (fun x => fn x * gp x)),
         epp, epn, enp, enn, (expectation_parts f), (expectation_parts g).
-      unfold fp, fn, gp, gn. ring_paths.
+      unfold fp, fn, gp, gn. cring_paths.
   Qed.
 
 End General.

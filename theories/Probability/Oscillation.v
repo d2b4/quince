@@ -30,7 +30,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist Completeness.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Dist Completeness.
 From Quince.Analysis Require Import Sequences CauchyComplete AbsoluteSeries.
 From Quince.Numbers Require Import Linarith.
 From Quince.Measure Require Import RealDense.

@@ -32,7 +32,7 @@
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Lattice BoundedLattice HPropLattice Subsets Update
   Projective.
-From Quince.Reals Require Import Axioms Ring.
+From Quince.Reals Require Import Axioms.
 From Quince.Measure Require Import SigmaAlgebra FiniteMeasure PiLambda SigmaGenerated MeasureUnique.
 From Quince.Probability Require Import ProbabilityMeasure FiniteSelection Independence.
 

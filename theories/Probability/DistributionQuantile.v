@@ -23,8 +23,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Derived Ring Inequalities Abs Dist Archimedean
+From Quince.Hierarchy Require Import Operations Notations CRingTactic.
+From Quince.Reals Require Import Axioms Derived Inequalities Abs Dist Archimedean
   Completeness.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences LimitOrder.
@@ -116,7 +116,7 @@ Section Quantile.
       pose proof (c N (leq_refl _)) as cN. unfold Rdist in cN.
       pose proof (Rle_abs (- (F (INR N) - 1))) as a. rewrite Rabs_Ropp in a.
       apply tr. exists (- INR N). change (u ≤ F (- - INR N)).
-      assert (e2 : - - INR N = INR N) by ring_paths. rewrite e2. linarith. }
+      assert (e2 : - - INR N = INR N) by cring_paths. rewrite e2. linarith. }
     destruct (completeness T bT nT) as [m [ub lub]].
     exists (- m). split.
     - (* Below [s], [F < u]. *)
@@ -125,7 +125,7 @@ Section Quantile.
       destruct (Rle_lt_dec (F (- m - / INR (S n))) u) as [l | l]; [exact l |].
       assert (k : - (- m - / INR (S n)) ≤ m).
       { apply ub. change (u ≤ F (- - (- m - / INR (S n)))).
-        assert (e : - - (- m - / INR (S n)) = - m - / INR (S n)) by ring_paths.
+        assert (e : - - (- m - / INR (S n)) = - m - / INR (S n)) by cring_paths.
         rewrite e. exact (Rlt_le_incl _ _ l). }
       apply Empty_rec. linarith.
     - (* From the right, [u ≤ F(s)]. *)

@@ -37,8 +37,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Notations Orders Subsets.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle MinMax
+From Quince.Hierarchy Require Import Notations Orders Subsets CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle MinMax
   Dist Archimedean.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences LimitAlgebra LimitOrder.
@@ -68,7 +68,7 @@ Section UniformL1.
     unfold tail_fun. destruct (Rle_lt_dec (Rabs (f x)) M) as [l | a].
     - rewrite (rind_out (tail_set f M) x (fun a => Rlt_not_le _ _ a l)).
       destruct (Rabs_le_bounds _ _ l) as [l1 l2]. rewrite (clamp_id _ _ _ l1 l2).
-      assert (e : f x - f x = 0) by ring_paths. rewrite e, Rabs_R0. apply Rle_of_eq. ring_paths.
+      assert (e : f x - f x = 0) by cring_paths. rewrite e, Rabs_R0. apply Rle_of_eq. cring_paths.
     - rewrite (rind_in (tail_set f M) x a). change (M < Rabs (f x)) in a.
       destruct (Rle_lt_dec 0 (f x)) as [p | n].
       + rewrite (Rabs_pos_eq (f x) p) in *.
@@ -88,7 +88,7 @@ Section UniformL1.
     change (Rabs (a - ca) ≤ tail_fun u M x) in hu. change (Rabs (cb - b) ≤ tail_fun f M x) in hf.
     pose proof (Rabs_triang (a - ca) ((ca - cb) + (cb - b))) as t1.
     pose proof (Rabs_triang (ca - cb) (cb - b)) as t2.
-    assert (e : a - ca + (ca - cb + (cb - b)) = a - b) by ring_paths. rewrite e in t1. linarith.
+    assert (e : a - ca + (ca - cb + (cb - b)) = a - b) by cring_paths. rewrite e in t1. linarith.
   Qed.
 
   (** * 2. The limit is integrable *)
@@ -145,13 +145,13 @@ Section UniformL1.
       assert (cv : forall x, Un_cv (fun n => v n x) 0).
       { intros x. unfold v. destruct (LEM (N x) _) as [w | w].
         - rewrite (rind_out (complement N) x (fun h => h w)).
-          refine (Un_cv_ext (fun _ => 0) _ _ (fun n => _) (Un_cv_const 0)). ring_paths.
+          refine (Un_cv_ext (fun _ => 0) _ _ (fun n => _) (Un_cv_const 0)). cring_paths.
         - rewrite (rind_in (complement N) x w). intros eps he.
           pose proof (ae_holds c x w eps he) as t. strip_truncations. destruct t as [K t].
           refine (tr (K; fun n hn => _)). pose proof (t n hn) as d.
           pose proof (clamp_dist (- M) M (u n x) (f x)) as d'. unfold Rdist, clamp_gap in *.
           assert (e : 1 * Rabs (clamp (- M) M (u n x) - clamp (- M) M (f x)) - 0
-                      = Rabs (clamp (- M) M (u n x) - clamp (- M) M (f x))) by ring_paths.
+                      = Rabs (clamp (- M) M (u n x) - clamp (- M) M (f x))) by cring_paths.
           rewrite e, Rabs_Rabsolu. exact (Rle_lt_trans _ _ _ d' d). }
       assert (hb : forall n x, Rabs (v n x) ≤ M + M).
       { intros n x. unfold v. rewrite Rabs_mult, (Rabs_pos_eq _ (rind_nonneg _ x)).
@@ -165,7 +165,7 @@ Section UniformL1.
                     (fun n x => hb n x)) as d.
       rewrite (integral_zero mu) in d. refine (Un_cv_ext _ _ _ (fun n => _) d).
       refine (integral_ae_eq mu _ _ (Build_ae mu N (ae_measurable c) (ae_zero c) (fun x w => _))).
-      unfold v. rewrite (rind_in (complement N) x w). ring_paths.
+      unfold v. rewrite (rind_in (complement N) x w). cring_paths.
     Qed.
 
     (** Durrett's Theorem 4.6.3, (i) ⇒ (ii). *)
@@ -184,7 +184,7 @@ Section UniformL1.
       pose proof (tail_int_mono mu f M2 M (Rmax_r _ _)). pose proof (t1 n).
       pose proof (integral_nonneg mu _ (fun x => Rabs_pos (u n x - f x))) as p.
       pose proof (integral_nonneg mu (clamp_gap M n) (fun x => Rabs_pos _)) as p'.
-      assert (e : forall y : R, y - 0 = y) by (intros y; ring_paths).
+      assert (e : forall y : R, y - 0 = y) by (intros y; cring_paths).
       rewrite e in *. rewrite (Rabs_pos_eq _ p). rewrite (Rabs_pos_eq _ p') in d.
       pose proof (integrable_clamp_gap M hM n).
       pose proof (integral_mono mu (fun x => Rabs (u n x - f x))
@@ -240,7 +240,7 @@ Section Martingales.
     refine (UL_sequence _ _ _ _ s). intros eps he. refine (tr (n; fun m hm => _)). unfold Rdist.
     change (integral mu (fun x => Y m x * rind A x)) with (sint mu A (Y m)).
     rewrite (martingale_eq mu F Y n m hm A a).
-    assert (e : sint mu A (Y n) - sint mu A (Y n) = 0) by ring_paths. rewrite e, Rabs_R0. exact he.
+    assert (e : sint mu A (Y n) - sint mu A (Y n) = 0) by cring_paths. rewrite e, Rabs_R0. exact he.
   Qed.
 
   (** Durrett's Theorem 4.6.7, (i) ⇒ (ii) and (iv): a uniformly
@@ -289,11 +289,11 @@ Section Examples.
       rewrite (Rabs_pos_eq _ (Rlt_le_incl _ _ (Rinv_pos _ p))).
       assert (q : 1 ≤ INR (S n)) by (pose proof (INR_nonneg n); cbn; linarith).
       pose proof (Rinv_le_contravar 1 (INR (S n)) Rlt_0_1 q) as r.
-      assert (e : / (1 : R) = 1) by (pose proof Rlt_0_1; field_lra). rewrite e in r. exact r. }
+      assert (e : / (1 : R) = 1) by (pose proof Rlt_0_1; cfield_lra). rewrite e in r. exact r. }
     pose proof (isuniformlyintegrable_scaled mu f (fun n => / INR (S n)) hc).
     refine (unif_integrable_l1_cv mu hfin _ (fun _ => 0) (ae_of_all mu _ (fun x => _))).
     pose proof (CV_scal (f x) _ _ Un_cv_inv_INR) as c.
-    refine (Un_cv_ext _ _ _ (fun n => _) (transport (Un_cv _) _ c)); ring_paths.
+    refine (Un_cv_ext _ _ _ (fun n => _) (transport (Un_cv _) _ c)); cring_paths.
   Qed.
 
 End Examples.

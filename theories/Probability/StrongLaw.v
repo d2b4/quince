@@ -29,8 +29,8 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders
- HPropLattice Subsets RangeSum.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Archimedean
+ HPropLattice Subsets RangeSum CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle Archimedean
   Sum.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences Series LimitAlgebra AbsoluteSeries InverseSquares
@@ -97,7 +97,7 @@ Section StrongLaw.
     pose proof (gap_tail_bound P f hm hs B hB k e pe) as b.
     assert (z : (1 + 3 * 3) * B / (e * e) * / (INR (S k) * INR (S k))
                 = B / (e * e) * / (INR (S k) * INR (S k))
-                  + 3 * 3 * B / (e * e) * / (INR (S k) * INR (S k))) by ring_paths.
+                  + 3 * 3 * B / (e * e) * / (INR (S k) * INR (S k))) by cring_paths.
     rewrite z. exact (Rplus_le_compat _ _ _ _ a b).
   Qed.
 
@@ -133,8 +133,8 @@ Section StrongLaw.
       by (intro j; exact (tail_event_null B hB _ (Rinv_pos _ (INR_S_pos j)))).
     assert (zs : forall n, sum_f_R0 g n = 0).
     { induction n as [| n IH].
-      - change (0 + g 0%nat = 0). rewrite z. ring_paths.
-      - change (sum_f_R0 g n + g (S n) = 0). rewrite IH, z. ring_paths. }
+      - change (0 + g 0%nat = 0). rewrite z. cring_paths.
+      - change (sum_f_R0 g n + g (S n) = 0). rewrite IH, z. cring_paths. }
     apply Rle_antisym.
     - exact (prob_sup_le P _ (fun j => measurable_limsup _ (measurable_tail_event _)) 0
                (Un_cv_ext _ _ _ (fun n => (zs n)^) (Un_cv_const 0))).
@@ -184,9 +184,9 @@ Section StrongLaw.
     pose proof (average_below P f e pe x m hm' n hn) as a.
     unfold Dist.Rdist.
     assert (z : partial P f n.+1 x / INR n.+1 - 0 = partial P f n.+1 x / INR n.+1)
-      by ring_paths.
+      by cring_paths.
     rewrite z.
-    assert (ee : eps = 2 * (eps * / 2)) by (field_paths; exact (Rlt_Req_neq' _ two)).
+    assert (ee : eps = 2 * (eps * / 2)) by (cfield_paths; exact (Rlt_neq _ two)).
     rewrite ee. linarith.
   Qed.
 

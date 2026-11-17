@@ -13,8 +13,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Archimedean.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Archimedean.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences LimitOrder.
 From Quince.Measure Require Import IndicatorReal LebesgueIntervals LebesgueRiemann.
@@ -76,7 +76,7 @@ Section UnitIntervalCuts.
   Proof.
     unfold unit_cut. destruct (LEM (unit_open x) _) as [[p q] | p].
     - rewrite (rind_in _ x (p, q)), Rmult_1_l. exact (hn x p q).
-    - rewrite (rind_out _ x p). assert (e : 0 * g x = 0) by ring_paths. rewrite e.
+    - rewrite (rind_out _ x p). assert (e : 0 * g x = 0) by cring_paths. rewrite e.
       exact (Rle_refl 0).
   Qed.
 
@@ -95,7 +95,7 @@ Section UnitIntervalCuts.
     unfold piece_unit, piece. destruct (LEM (ico (uend n) (1 - uend n) x) _) as [p | p].
     - rewrite (rind_in _ x p), Rmult_1_l. destruct (ico_unit n x p) as [p0 p1].
       exact (hn x p0 p1).
-    - rewrite (rind_out _ x p). assert (e : 0 * g x = 0) by ring_paths. rewrite e.
+    - rewrite (rind_out _ x p). assert (e : 0 * g x = 0) by cring_paths. rewrite e.
       exact (Rle_refl 0).
   Qed.
 
@@ -108,7 +108,7 @@ Section UnitIntervalCuts.
       rewrite (rind_in _ x (l, u)), (rind_in (ico (uend (S n)) (1 - uend (S n))) x (l1, l2)).
       exact (Rle_refl _).
     - refine (Rle_trans _ _ _ _ (piece_unit_nonneg (S n) x)). unfold piece_unit, piece.
-      rewrite (rind_out _ x no). assert (e : 0 * g x = 0) by ring_paths. rewrite e.
+      rewrite (rind_out _ x no). assert (e : 0 * g x = 0) by cring_paths. rewrite e.
       exact (Rle_refl 0).
   Qed.
 

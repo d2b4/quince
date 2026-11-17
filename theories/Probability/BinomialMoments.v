@@ -27,8 +27,8 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets Operations Notations.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Sum.
+From Quince.Hierarchy Require Import FinSets Operations Notations CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Sum.
 From Quince.Probability Require Import FiniteSpace Expectation.
 Local Open Scope hierarchy_scope.
 
@@ -57,7 +57,7 @@ Section Binomial.
     - destruct (not_lt_zero_r _ h).
     - change (p * binp n k + (1 - p) * binp n (S k) = 0).
       pose proof (leq_pred' h) as h'.
-      rewrite (IH k h'), (IH (S k) (leq_succ_r h')). ring_paths.
+      rewrite (IH k h'), (IH (S k) (leq_succ_r h')). cring_paths.
   Qed.
 
   (** * 2. Expectations and their recursion *)
@@ -73,13 +73,13 @@ Section Binomial.
   Lemma bin_expect_plus (n : nat) (g h : nat -> R)
     : bin_expect n (fun k => g k + h k) = bin_expect n g + bin_expect n h.
   Proof.
-    unfold bin_expect. rewrite <- plus_sum. apply sum_eq. intros k _. ring_paths.
+    unfold bin_expect. rewrite <- plus_sum. apply sum_eq. intros k _. cring_paths.
   Qed.
 
   Lemma bin_expect_scal (n : nat) (c : R) (g : nat -> R)
     : bin_expect n (fun k => c * g k) = c * bin_expect n g.
   Proof.
-    unfold bin_expect. rewrite <- sum_f_R0_scal. apply sum_eq. intros k _. ring_paths.
+    unfold bin_expect. rewrite <- sum_f_R0_scal. apply sum_eq. intros k _. cring_paths.
   Qed.
 
   Theorem bin_expect_succ (n : nat) (g : nat -> R)
@@ -90,17 +90,17 @@ Section Binomial.
     assert (h1 : T = g O * binp n O + sum_f_R0 (fun i => g (S i) * binp n (S i)) n).
     { exact (decomp_sum _ (S n) (leq_succ (leq_zero_l n))). }
     assert (h2 : T = sum_f_R0 (fun k => g k * binp n k) n).
-    { unfold T. rewrite tech5, (binp_support n (S n) (leq_refl _)). ring_paths. }
+    { unfold T. rewrite tech5, (binp_support n (S n) (leq_refl _)). cring_paths. }
     assert (split : sum_f_R0 (fun i => g (S i) * (p * binp n i + (1 - p) * binp n (S i))) n
                     = p * sum_f_R0 (fun i => g (S i) * binp n i) n
                       + (1 - p) * sum_f_R0 (fun i => g (S i) * binp n (S i)) n).
-    { rewrite <- !sum_f_R0_scal, <- plus_sum. apply sum_eq. intros i _. ring_paths. }
+    { rewrite <- !sum_f_R0_scal, <- plus_sum. apply sum_eq. intros i _. cring_paths. }
     rewrite (decomp_sum _ (S n) (leq_succ (leq_zero_l n))).
     change (g O * ((1 - p) * binp n O)
             + sum_f_R0 (fun i => g (S i) * (p * binp n i + (1 - p) * binp n (S i))) n
             = p * sum_f_R0 (fun i => g (S i) * binp n i) n
               + (1 - p) * sum_f_R0 (fun k => g k * binp n k) n).
-    rewrite split, <- h2, h1. ring_paths.
+    rewrite split, <- h2, h1. cring_paths.
   Qed.
 
   (** * 3. The moments *)
@@ -108,31 +108,31 @@ Section Binomial.
   Theorem bin_total (n : nat) : bin_expect n (fun _ => 1) = 1.
   Proof.
     induction n as [| n IH].
-    - change (0 + 1 * 1 = (1 : R)). ring_paths.
-    - rewrite bin_expect_succ, IH. ring_paths.
+    - change (0 + 1 * 1 = (1 : R)). cring_paths.
+    - rewrite bin_expect_succ, IH. cring_paths.
   Qed.
 
   Theorem bin_mean (n : nat) : bin_expect n INR = INR n * p.
   Proof.
     induction n as [| n IH].
-    - change (0 + 0 * 1 = 0 * p :> R). ring_paths.
+    - change (0 + 0 * 1 = 0 * p :> R). cring_paths.
     - rewrite bin_expect_succ, IH.
       change (p * bin_expect n (fun k => 1 + INR k) + (1 - p) * (INR n * p) = (1 + INR n) * p).
-      rewrite bin_expect_plus, bin_total, IH. ring_paths.
+      rewrite bin_expect_plus, bin_total, IH. cring_paths.
   Qed.
 
   Theorem bin_second (n : nat)
     : bin_expect n (fun k => INR k * INR k) = INR n * p + INR n * (INR n - 1) * (p * p).
   Proof.
     induction n as [| n IH].
-    - change (0 + 0 * 0 * 1 = 0 * p + 0 * (0 - 1) * (p * p) :> R). ring_paths.
+    - change (0 + 0 * 0 * 1 = 0 * p + 0 * (0 - 1) * (p * p) :> R). cring_paths.
     - rewrite bin_expect_succ, IH.
       assert (e : bin_expect n (fun k => INR (S k) * INR (S k))
                   = bin_expect n (fun k => INR k * INR k) + 2 * bin_expect n INR
                     + bin_expect n (fun _ => 1)).
       { rewrite <- bin_expect_scal, <- !bin_expect_plus. apply bin_expect_ext. intro k.
-        change ((1 + INR k) * (1 + INR k) = INR k * INR k + 2 * INR k + 1). ring_paths. }
-      rewrite e, IH, bin_mean, bin_total. change (INR (S n)) with (1 + INR n). ring_paths.
+        change ((1 + INR k) * (1 + INR k) = INR k * INR k + 2 * INR k + 1). cring_paths. }
+      rewrite e, IH, bin_mean, bin_total. change (INR (S n)) with (1 + INR n). cring_paths.
   Qed.
 
   Theorem bin_variance (n : nat)
@@ -141,9 +141,9 @@ Section Binomial.
     assert (e : forall k, (INR k - INR n * p) * (INR k - INR n * p)
                           = INR k * INR k + (neg (2 * (INR n * p)) * INR k
                                              + (INR n * p * (INR n * p)) * 1)).
-    { intro k. ring_paths. }
+    { intro k. cring_paths. }
     rewrite (bin_expect_ext n _ _ e), !bin_expect_plus, !bin_expect_scal.
-    rewrite bin_second, bin_mean, bin_total. ring_paths.
+    rewrite bin_second, bin_mean, bin_total. cring_paths.
   Qed.
 
   (** * 4. The binomial space *)
@@ -165,7 +165,7 @@ Section Binomial.
 
   Lemma binp_sum (n : nat) : sum_f_R0 (binp n) n = 1.
   Proof.
-    refine (_ @ bin_total n). apply sum_eq. intros k _. ring_paths.
+    refine (_ @ bin_total n). apply sum_eq. intros k _. cring_paths.
   Qed.
 
   Definition binomial_space (n : nat) : FinProbSpace

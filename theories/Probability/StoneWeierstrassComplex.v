@@ -43,8 +43,8 @@
 
 From HoTT Require Import Basics Types Truncations.Core Universes.TruncType
   ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs.
+From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Complex ComplexModulus.
 From Quince.Topology Require Import Space Metric RealMetric Compact RealContinuous
@@ -114,7 +114,7 @@ Section ContinuousComplex.
   Lemma continuous_complex_const (c : C) : continuous_complex (fun _ => c).
   Proof.
     intros x e p. refine (tr (1; (Rlt_0_1, fun y _ => _))).
-    assert (e1 : c - c = 0) by (apply path_C; cbn; ring_paths).
+    assert (e1 : c - c = 0) by (apply path_C; cbn; cring_paths).
     rewrite e1. assert (e2 : Cmod 0 = 0).
     { exact (Cmod_C_of_R 0 @ Rabs_R0). }
     rewrite e2. exact p.
@@ -154,7 +154,7 @@ Section RealMembers.
   Lemma real_part_alg_Re (f : X -> C) (hf : A f) : real_part_alg A (fun x => Re (f x)).
   Proof.
     refine (cfalg_ext A _ _ _ (cfalg_conj_comb A sa (C_of_R (1 / 2)) (C_of_R (1 / 2)) f hf)).
-    intros x. apply path_C; cbn; field_paths; apply Rlt_Req_neq'; exact Rlt_0_2.
+    intros x. apply path_C; cbn; cfield_paths; apply Rlt_neq; exact Rlt_0_2.
   Qed.
 
   (** [Im f = (f - f̄) / 2i]. *)
@@ -162,7 +162,7 @@ Section RealMembers.
   Proof.
     refine (cfalg_ext A _ _ _
               (cfalg_conj_comb A sa (Build_C 0 (- (1 / 2))) (Build_C 0 (1 / 2)) f hf)).
-    intros x. apply path_C; cbn; field_paths; apply Rlt_Req_neq'; exact Rlt_0_2.
+    intros x. apply path_C; cbn; cfield_paths; apply Rlt_neq; exact Rlt_0_2.
   Qed.
 
   (** If [A] separates points, so do its real members: a member with
@@ -211,9 +211,9 @@ Section StoneWeierstrassComplex.
     - exact (cfalg_plus _ _ au (cfalg_scal A Ci _ av)).
     - refine (Rle_lt_trans _ _ _ (Cmod_le_parts _) _).
       assert (e1 : Re (C_of_R (u x) + Ci * C_of_R (v x) - f x) = u x - Re (f x))
-        by (cbn; ring_paths).
+        by (cbn; cring_paths).
       assert (e2 : Im (C_of_R (u x) + Ci * C_of_R (v x) - f x) = v x - Im (f x))
-        by (cbn; ring_paths).
+        by (cbn; cring_paths).
       rewrite e1, e2. pose proof (bu x). pose proof (bv x). linarith.
   Qed.
 

@@ -29,8 +29,8 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations BoundedLattice HPropLattice Subsets Update
-  Projective.
-From Quince.Reals Require Import Axioms Ring.
+  Projective CRingTactic.
+From Quince.Reals Require Import Axioms.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap FiniteMeasure PiLambda SigmaGenerated
   MeasureUnique.
 From Quince.Probability Require Import ProbabilityMeasure FiniteSelection Independence
@@ -112,7 +112,7 @@ Section Block.
     pose proof (isfinitemeasure_scal (P W) pW P) as i2.
     assert (htop : P (⊤ ⊓ W) = P W * P ⊤).
     { rewrite probability_top.
-      rewrite meet_top_l. ring_paths. }
+      rewrite meet_top_l. cring_paths. }
     pose proof (measure_unique_choice (fun U => P (U ⊓ W)) (fun U => P W * P U)
                   (block_event z n) measurable_block_event
                   (fun V b => block_event_independent j le B mB V b) htop U g) as q.

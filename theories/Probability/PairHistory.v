@@ -29,8 +29,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import FinSets Operations Notations Monoid Ring OrderedSquares.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs.
+From Quince.Hierarchy Require Import FinSets Operations Notations Monoid Ring OrderedSquares CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp.
 From Quince.Combinatorics Require Import FiniteTypes FiniteClosure ListSum FiniteSum FiniteSumTypes
@@ -145,7 +145,7 @@ Section PairHistory.
     refine (@fsum_hom Bool andb true iscommutativemonoid_andb R mult one
               iscommutativemonoid_mult_iscommutativering (fun b : Bool => if b then (1 : R) else 0)
               idpath _ Z _ _ @ _).
-    - intros [|] [|]; change (@plus R mult) with (@mult R R_mult); cbn; ring_paths.
+    - intros [|] [|]; change (@plus R mult) with (@mult R R_mult); cbn; cring_paths.
     - apply fprod_ext; intro z. destruct (Rle_lt_dec (Rabs (c z - f w z)) ε); reflexivity.
   Qed.
 

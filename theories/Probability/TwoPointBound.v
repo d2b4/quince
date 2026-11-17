@@ -36,8 +36,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Pow.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Pow.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp Sqrt ExpPolyDecay ProductBounds.
 From Quince.Combinatorics Require Import FiniteTypes FiniteSum FiniteSumRing.
@@ -56,11 +56,11 @@ Proof.
   refine (Rle_trans _ _ _ (Rle_abs _) _).
   rewrite <- (sqrt_square _ hs). apply abs_le_sqrt.
   assert (e' : 2 * μ * ν * c * (2 * μ * ν * c) = 4 * (μ * μ) * (ν * ν) * (a * b)).
-  { rewrite <- e. ring_paths. }
+  { rewrite <- e. cring_paths. }
   assert (d : (μ * μ * a + ν * ν * b) * (μ * μ * a + ν * ν * b)
               - 4 * (μ * μ) * (ν * ν) * (a * b)
               = (μ * μ * a - ν * ν * b) * (μ * μ * a - ν * ν * b)).
-  { ring_paths. }
+  { cring_paths. }
   pose proof (Rle_0_sqr (μ * μ * a - ν * ν * b)). rewrite e'. linarith.
 Qed.
 
@@ -85,14 +85,14 @@ Section TwoPoint.
     pose (s' := fun w => if A w then hist_mass p t w else hist_mass q t w).
     assert (hS : prob P (ev_not P A) + prob Q A = fsum s).
     { unfold prob. refine ((fsum_plus _ _)^ @ _). apply fsum_ext; intro w.
-      unfold s, ev_not; cbn. destruct (A w); cbn; ring_paths. }
+      unfold s, ev_not; cbn. destruct (A w); cbn; cring_paths. }
     assert (hS' : fsum s + fsum s' = 2).
     { refine ((fsum_plus _ _)^ @ _).
       assert (e : fsum (fun w => s w + s' w)
                   = fsum (fun w => hist_mass p t w + hist_mass q t w)).
-      { apply fsum_ext; intro w. unfold s, s'. destruct (A w); ring_paths. }
+      { apply fsum_ext; intro w. unfold s, s'. destruct (A w); cring_paths. }
       rewrite e.
-      rewrite fsum_plus, !hist_mass_sum. ring_paths. }
+      rewrite fsum_plus, !hist_mass_sum. cring_paths. }
     assert (hB : B = fsum (fun w => sqrt (hist_mass p t w * hist_mass q t w)))
       by exact (hist_affinity_sum p q hp0 hp1 hq0 hq1 t)^.
     assert (hB0 : 0 ≤ B) by exact (pow_le _ _ (affinity_nonneg p q)).
@@ -106,7 +106,7 @@ Section TwoPoint.
       assert (e : sqrt (hist_mass p t w * hist_mass q t w)
                   * sqrt (hist_mass p t w * hist_mass q t w) = s w * s' w).
       { rewrite (sqrt_sqrt _ (Rmult_le_pos _ _ mp mq)).
-        unfold s, s'; destruct (A w); ring_paths. }
+        unfold s, s'; destruct (A w); cring_paths. }
       assert (hs : 0 ≤ s w) by (unfold s; destruct (A w); assumption).
       assert (hs' : 0 ≤ s' w) by (unfold s'; destruct (A w); assumption).
       pose proof (mean_sqrt_le _ _ _ 2 B hs hs' e) as m.
@@ -116,7 +116,7 @@ Section TwoPoint.
       pose proof (prob_nonneg Q A); linarith).
     pose proof (Rmult_le_pos _ _ (Rle_0_sqr B) hS0).
     assert (e2 : B * B * fsum s' = B * B * 2 - B * B * fsum s).
-    { rewrite <- hS'. ring_paths. }
+    { rewrite <- hS'. cring_paths. }
     rewrite e2 in hsum. linarith.
   Qed.
 
@@ -149,38 +149,38 @@ Proof.
   (** [(b - a)² · 4p ≤ (q - p)²], since [(b - a)(b + a) = q - p] and [b + a ≥ 2a]. *)
   assert (k1 : (b - a) * (b - a) * (4 * p) ≤ (q - p) * (q - p)).
   { assert (e : (q - p) * (q - p) = (b - a) * (b - a) * ((b + a) * (b + a))).
-    { rewrite <- aa, <- bb. ring_paths. }
+    { rewrite <- aa, <- bb. cring_paths. }
     rewrite e. apply Rmult_le_compat_l; [exact (Rle_0_sqr _) |].
     rewrite <- aa.
-    assert (e4 : 4 * (a * a) = (2 * a) * (2 * a)) by ring_paths. rewrite e4.
+    assert (e4 : 4 * (a * a) = (2 * a) * (2 * a)) by cring_paths. rewrite e4.
     assert (h2 : 0 ≤ 2 * a) by linarith. assert (h3 : 2 * a ≤ b + a) by linarith.
     exact (Rle_trans _ _ _ (Rmult_le_compat_r _ _ _ h2 h3) (Rmult_le_compat_l _ _ _ (Rle_trans _ _ _ h2 h3) h3)). }
   assert (k2 : (c - d) * (c - d) * (4 * (1 - q)) ≤ (q - p) * (q - p)).
   { assert (e : (q - p) * (q - p) = (c - d) * (c - d) * ((c + d) * (c + d))).
-    { assert (e0 : q - p = (1 - p) - (1 - q)) by ring_paths.
-      rewrite e0, <- cc, <- dd. ring_paths. }
+    { assert (e0 : q - p = (1 - p) - (1 - q)) by cring_paths.
+      rewrite e0, <- cc, <- dd. cring_paths. }
     rewrite e. apply Rmult_le_compat_l; [exact (Rle_0_sqr _) |].
     rewrite <- dd.
-    assert (e4 : 4 * (d * d) = (2 * d) * (2 * d)) by ring_paths. rewrite e4.
+    assert (e4 : 4 * (d * d) = (2 * d) * (2 * d)) by cring_paths. rewrite e4.
     assert (h2 : 0 ≤ 2 * d) by linarith. assert (h3 : 2 * d ≤ c + d) by linarith.
     exact (Rle_trans _ _ _ (Rmult_le_compat_r _ _ _ h2 h3) (Rmult_le_compat_l _ _ _ (Rle_trans _ _ _ h2 h3) h3)). }
   (** Divided by [p] and [1 - q]. *)
   assert (i1 : (b - a) * (b - a) * 4 ≤ (q - p) * (q - p) * / p).
   { assert (e : (b - a) * (b - a) * 4 = (b - a) * (b - a) * (4 * p) * / p).
-    { field_paths. exact (Rlt_Req_neq' _ hp). }
+    { cfield_paths. exact (Rlt_neq _ hp). }
     rewrite e. exact (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ (Rinv_pos _ hp)) k1). }
   assert (i2 : (c - d) * (c - d) * 4 ≤ (q - p) * (q - p) * / (1 - q)).
   { assert (e : (c - d) * (c - d) * 4 = (c - d) * (c - d) * (4 * (1 - q)) * / (1 - q)).
-    { field_paths. exact (Rlt_Req_neq' _ hp'). }
+    { cfield_paths. exact (Rlt_neq _ hp'). }
     rewrite e. exact (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ (Rinv_pos _ hp')) k2). }
   (** [2 (1 - ρ) = (b - a)² + (c - d)²], as [a² + b² + c² + d² = 2]. *)
   assert (e : 2 * (1 - (a * b + c * d))
               = (b - a) * (b - a) + (c - d) * (c - d) + (2 - (a * a + c * c + b * b + d * d))).
-  { ring_paths. }
+  { cring_paths. }
   rewrite aa, bb, cc, dd in e.
   assert (e3 : (q - p) * (q - p) * (/ p + / (1 - q)) / 8
                = ((q - p) * (q - p) * / p + (q - p) * (q - p) * / (1 - q)) / 8)
-    by ring_paths.
+    by cring_paths.
   rewrite hρ, e3. linarith.
 Qed.
 
@@ -218,7 +218,7 @@ Section TwoPointRate.
     assert (pw : exp (INR t * - (2 * h)) ≤ pow (affinity p q) t).
     { rewrite exp_nat_mult. exact (pow_incr _ _ _ (Rlt_le_incl _ _ (exp_pos _)) r). }
     assert (e : exp (- (4 * INR t * h)) = exp (INR t * - (2 * h)) * exp (INR t * - (2 * h))).
-    { rewrite <- exp_plus. apply ap. ring_paths. }
+    { rewrite <- exp_plus. apply ap. cring_paths. }
     rewrite e. pose proof (Rlt_le_incl _ _ (exp_pos (INR t * - (2 * h)))) as x0.
     exact (Rle_trans _ _ _ (Rmult_le_compat_r _ _ _ x0 pw)
              (Rmult_le_compat_l _ _ _ (pow_le _ _ (affinity_nonneg p q)) pw)).

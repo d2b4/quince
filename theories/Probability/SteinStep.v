@@ -30,8 +30,8 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders RangeSum Projective.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Archimedean.
+From Quince.Hierarchy Require Import Operations Notations Orders RangeSum Projective CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle Archimedean.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel MeasurableReal Integrable.
 From Quince.Analysis Require Import Derivatives Sqrt DerivativeBound AbsoluteSeries ChainRule.
 From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation Independence
@@ -74,15 +74,15 @@ Section SteinStep.
     { intro y. assert (e : Rabs y * Rabs y = y * y).
       { rewrite <- Rabs_mult. apply Rabs_pos_eq.
         destruct (Rle_lt_dec 0 y) as [a | a]; [exact (Rmult_le_pos _ _ a a) |].
-        assert (e2 : y * y = (- y) * (- y)) by ring_paths. rewrite e2.
+        assert (e2 : y * y = (- y) * (- y)) by cring_paths. rewrite e2.
         apply Rmult_le_pos; linarith. }
       pose proof (Rmult_le_pos _ _ (Rabs_pos y) (Rabs_pos y)).
       assert (sq : 0 ≤ (Rabs y - 1) * (Rabs y - 1)).
       { destruct (Rle_lt_dec 1 (Rabs y)) as [a | a]; [apply Rmult_le_pos; linarith |].
-        assert (e2 : (Rabs y - 1) * (Rabs y - 1) = (1 - Rabs y) * (1 - Rabs y)) by ring_paths.
+        assert (e2 : (Rabs y - 1) * (Rabs y - 1) = (1 - Rabs y) * (1 - Rabs y)) by cring_paths.
         rewrite e2. apply Rmult_le_pos; linarith. }
       assert (e3 : (Rabs y - 1) * (Rabs y - 1) = Rabs y * Rabs y - 2 * Rabs y + 1)
-        by ring_paths.
+        by cring_paths.
       rewrite e3, e in sq. linarith. }
     pose proof (hint1 k). pose proof (hint2 k).
     refine (Rle_trans _ _ _ (expectation_mono P _ (fun x => / 2 + / 2 * (f k x * f k x))
@@ -90,7 +90,7 @@ Section SteinStep.
     rewrite (expectation_plus P (fun _ => / 2) (fun x => / 2 * (f k x * f k x))),
       expectation_const, expectation_scal, hvar.
     2-4: first [exact _ | exact (measurable_real_mult _ _)].
-    assert (e : / 2 + / 2 * 1 = 1) by (field_paths; apply Rlt_Req_neq'; exact Rlt_0_2).
+    assert (e : / 2 + / 2 * 1 = 1) by (cfield_paths; apply Rlt_neq; exact Rlt_0_2).
     rewrite e. apply Rle_refl.
   Qed.
 
@@ -116,11 +116,11 @@ Section SteinStep.
     assert (aff : forall (u : R -> R) (l w : R), derivable_pt_lim u (w / s) l
                   -> derivable_pt_lim (fun y => u (y / s)) w (/ s * l)).
     { intros u l w hu.
-      assert (e0 : w / s = 0 + w * / s) by ring_paths. rewrite e0 in hu.
+      assert (e0 : w / s = 0 + w * / s) by cring_paths. rewrite e0 in hu.
       pose proof (derivable_pt_lim_affine u 0 (/ s) w l hu) as d.
       assert (e1 : (fun t => u (0 + t * / s)) = (fun y => u (y / s)))
-        by (apply path_forall; intro y; apply ap; ring_paths).
-      assert (e2 : l * / s = / s * l) by ring_paths.
+        by (apply path_forall; intro y; apply ap; cring_paths).
+      assert (e2 : l * / s = / s * l) by cring_paths.
       rewrite e1, e2 in d. exact d. }
     set (G := fun y => g (y / s)). set (G1 := fun y => / s * g1 (y / s)).
     set (G2 := fun y => / s * (/ s * g2 (y / s))).
@@ -151,20 +151,20 @@ Section SteinStep.
       - intros w x. rewrite Rabs_mult.
         refine (Rle_trans _ _ _ (Rmult_le_compat_l _ _ _ (Rabs_pos _)
                   (taylor1_bound G G1 G2 _ dG dG1 bG2 w (f i x))) _).
-        apply Rle_of_eq. ring_paths.
+        apply Rle_of_eq. cring_paths.
       - rewrite (expectation_scal P _ _), (hvar i).
         pose proof (Rmult_le_compat_l _ _ _ (Rmult_le_pos _ _ (Rmult_le_pos _ _ sp
                       (Rmult_le_pos _ _ sp B2p)) (Rlt_le_incl _ _ (Rinv_pos _ Rlt_0_2))) (hbeta i)).
         pose proof (Rmult_le_compat_l _ _ _ (Rmult_le_pos _ _ sp (Rmult_le_pos _ _ sp B2p))
                       (abs_moment_le i)).
         assert (e : K = / s * (/ s * B2) / 2 * beta + 1 * (/ s * (/ s * B2) * 1))
-          by (unfold K; field_paths; constructor; apply Rlt_Req_neq'; [exact hs | exact Rlt_0_2]).
+          by (unfold K; cfield_paths; constructor; apply Rlt_neq; first [exact hs | exact Rlt_0_2]).
         rewrite e. linarith. }
     pose proof (stein_row_sum P f hm hint1 G G1 B0 dG bG n (fun _ => K) tb) as t.
     (* [Σ E Xᵢ² = n], [E G' (W) = E g' (W / √n) / √n] and
        [E [W G (W)] = √n E [(W / √n) g (W / √n)]]. *)
     assert (ev : sum_range (fun k => expectation P (fun x => f k x * f k x)) n = s * s).
-    { rewrite (path_forall _ (fun _ => 1) hvar), sum_range_const, ss, INR_of_nat. ring_paths. }
+    { rewrite (path_forall _ (fun _ => 1) hvar), sum_range_const, ss, INR_of_nat. cring_paths. }
     pose proof (fun w => derivable_continuous_pt _ w _ (hd0 w)) as cg.
     pose proof (fun w => derivable_continuous_pt _ w _ (hd1 w)) as cg1.
     pose proof (measurable_normalized n).
@@ -192,21 +192,21 @@ Section SteinStep.
                     (Rmult_le_compat_r _ _ _ sp a)) as m1.
       pose proof (Rmult_le_compat_l _ _ _ (Rmult_le_pos _ _ nn sp)
                     (b0 (sum_range (fun k => f k x) n / s))) as m2.
-      refine (Rle_trans _ _ _ m1 (Rle_trans _ _ _ m2 (Rle_of_eq _ _ _))). ring_paths. }
+      refine (Rle_trans _ _ _ m1 (Rle_trans _ _ _ m2 (Rle_of_eq _ _ _))). cring_paths. }
     assert (ewg : expectation P (fun x => row_sum f n x * G (row_sum f n x))
                   = s * expectation P (fun x => normalized_sum f n x * g (normalized_sum f n x))).
     { rewrite <- (expectation_scal P s _). apply ap. apply path_forall; intro x.
       change (row_sum f n x * g (row_sum f n x / s)
               = s * (row_sum f n x / s * g (row_sum f n x / s))).
-      field_paths. apply Rlt_Req_neq'; exact hs. }
+      cfield_paths. apply Rlt_neq; exact hs. }
     rewrite ev, eg1, ewg, sum_range_const, <- INR_of_nat, <- ss in t.
     set (a := expectation P (fun x => g1 (normalized_sum f n x))) in *.
     set (b := expectation P (fun x => normalized_sum f n x * g (normalized_sum f n x))) in *.
     assert (e1 : s * s * (/ s * a) - s * b = s * (a - b))
-      by (field_paths; apply Rlt_Req_neq'; exact hs).
+      by (cfield_paths; apply Rlt_neq; exact hs).
     rewrite e1, Rabs_mult, (Rabs_pos_eq s (Rlt_le_incl _ _ hs)) in t.
     assert (e2 : s * s * K = s * (B2 * (1 + beta / 2) / s))
-      by (unfold K; field_paths; constructor; apply Rlt_Req_neq'; [exact hs | exact Rlt_0_2]).
+      by (unfold K; cfield_paths; constructor; apply Rlt_neq; first [exact hs | exact Rlt_0_2]).
     rewrite e2 in t. exact (Rmult_le_reg_l _ _ _ hs t).
   Qed.
 

@@ -24,8 +24,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets Projective.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist Archimedean.
+From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets Projective CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Dist Archimedean.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences Integral ImproperLine.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel FiniteMeasure ExtendedReal
@@ -58,7 +58,7 @@ Section DensityMeasure.
     rewrite Rabs_Ropp in q.
     assert (l1 : - INR n ≤ x) by linarith. assert (l2 : x < INR n) by linarith.
     unfold piece. rewrite (rind_in (ico (- INR n) (INR n)) x (l1, l2)).
-    unfold Rdist. assert (e : 1 * h x - h x = 0) by ring_paths. rewrite e, Rabs_R0. exact pe.
+    unfold Rdist. assert (e : 1 * h x - h x = 0) by cring_paths. rewrite e, Rabs_R0. exact pe.
   Qed.
 
   Lemma piece_sym_inc (h : R -> R) (hh : forall x, 0 ≤ h x) (n : nat) (x : R)
@@ -69,7 +69,7 @@ Section DensityMeasure.
     - assert (l1 : - INR (S n) ≤ x) by linarith. assert (l2 : x < INR (S n)) by linarith.
       rewrite (rind_in _ x (l, u)), (rind_in (ico (- INR (S n)) (INR (S n))) x (l1, l2)).
       exact (Rle_refl _).
-    - rewrite (rind_out _ x no). assert (e : 0 * h x = 0) by ring_paths. rewrite e.
+    - rewrite (rind_out _ x no). assert (e : 0 * h x = 0) by cring_paths. rewrite e.
       exact (Rmult_le_pos _ _ (rind_nonneg (ico (- INR (S n)) (INR (S n))) x) (hh x)).
   Qed.
 
@@ -111,7 +111,7 @@ Section DensityMeasure.
     { intros x. rewrite (rind_in ⊤ x tt). refine (_ @ (sup_seq_of_is_sup _ _ _)^).
       2: exact (is_sup_of_real_cv _ (fun n => hp n x)
                   (fun n => piece_sym_inc _ (dens_nonneg dd) n x) _ (piece_sym_cv _ x)).
-      apply ap. ring_paths. }
+      apply ap. cring_paths. }
     unfold dmeasure, with_density. rewrite (lintegral_ext lebesgue _ _ e).
     rewrite (lintegral_sup_seq lebesgue u (fun n => _)
                (fun n x => of_real_le _ _ (piece_sym_inc _ (dens_nonneg dd) n x))).
@@ -162,9 +162,9 @@ Section DensityMeasure.
     pose proof (fun n => measurable_rind (ico (- INR n) (INR n)) (measurable_ico _ _)).
     assert (hb : forall n x, Rabs (piece F (- INR n) (INR n) x) ≤ Rabs (F x)).
     { intros n x. unfold piece. destruct (LEM (ico (- INR n) (INR n) x) _) as [i | no].
-      - rewrite (rind_in _ x i). assert (e : 1 * F x = F x) by ring_paths. rewrite e.
+      - rewrite (rind_in _ x i). assert (e : 1 * F x = F x) by cring_paths. rewrite e.
         exact (Rle_refl _).
-      - rewrite (rind_out _ x no). assert (e : 0 * F x = 0) by ring_paths. rewrite e, Rabs_R0.
+      - rewrite (rind_out _ x no). assert (e : 0 * F x = 0) by cring_paths. rewrite e, Rabs_R0.
         exact (Rabs_pos _). }
     refine (UL_sequence _ _ _ (dominated_convergence lebesgue
                                  (fun n => piece F (- INR n) (INR n)) (fun n => _) F

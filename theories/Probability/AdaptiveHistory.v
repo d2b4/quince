@@ -28,8 +28,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Combinatorics Require Import FiniteTypes FiniteSum FiniteSumTypes FiniteSumRing.
 From Quince.Probability Require Import FiniteSpace BernoulliHistory.
@@ -68,7 +68,7 @@ Section Records.
     induction t as [| t IH].
     - exact (fsum_contr (X := Unit) _).
     - refine (fsum_hist_succ t _ @ _ @ IH).
-      apply fsum_ext; intro w. cbn. ring_paths.
+      apply fsum_ext; intro w. cbn. cring_paths.
   Qed.
 
   (** The records of [t] draws, as a finite probability space. *)
@@ -117,7 +117,7 @@ Section Visits.
             [destruct (n p^) | reflexivity].
         - destruct (dec (sel t (fst w) = sel t (fst w))) as [_ | n];
             [reflexivity | destruct (n idpath)]. }
-      rewrite e. ring_paths.
+      rewrite e. cring_paths.
   Qed.
 
   Context (q : Z -> R) (h0 : forall z, 0 ≤ q z) (h1 : forall z, q z ≤ 1).
@@ -135,7 +135,7 @@ Section Visits.
     assert (e : fsum (fun w => fsum (fun z => adapt_mass q sel t w * visits sel z t w))
                 = fsum (fun w => adapt_mass q sel t w * INR t)).
     { apply fsum_ext; intro w. rewrite <- fsum_mult_l, visits_sum. reflexivity. }
-    rewrite e, <- fsum_mult_r, adapt_mass_sum. ring_paths.
+    rewrite e, <- fsum_mult_r, adapt_mass_sum. cring_paths.
   Qed.
 
 End Visits.

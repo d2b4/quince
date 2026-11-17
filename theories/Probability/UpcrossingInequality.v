@@ -27,8 +27,8 @@
     docs/sources/licenses/FormalML.md. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets.
-From Quince.Reals Require Import Axioms Derived Ring Order.
+From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order.
 From Quince.Numbers Require Import Linarith.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal Measure
   MeasurableReal Integrable IntegralLinear IndicatorReal DominatedConvergence.
@@ -74,15 +74,15 @@ Section UpcrossingInequality.
   Lemma transform_upc_gain (n : nat) (x : X)
     : transform zpart upc_set n x = zpart O x + upc_gain a b (fun k => Y k x) n.
   Proof.
-    induction n as [| n IH]; [cbn; ring_paths |].
+    induction n as [| n IH]; [cbn; cring_paths |].
     change (transform zpart upc_set n x + (zpart (S n) x - zpart n x) * rind (upc_set n) x
             = zpart O x + (upc_gain a b (fun k => Y k x) n
                            + (if upc_in a b (fun k => Y k x) n then zpart (S n) x - zpart n x else 0))).
     rewrite IH. set (c := upc_in a b (fun k => Y k x) n).
     assert (E : upc_in a b (fun k => Y k x) n = c) by reflexivity. clearbody c. destruct c.
-    - rewrite (rind_in (upc_set n) x E). ring_paths.
+    - rewrite (rind_in (upc_set n) x E). cring_paths.
     - assert (ns : ~ upc_set n x) by (intros h; exact (false_ne_true (E^ @ h))).
-      rewrite (rind_out (upc_set n) x ns). ring_paths.
+      rewrite (rind_out (upc_set n) x ns). cring_paths.
   Qed.
 
   Lemma upc_D_measurable (mY : IsAdapted F Y) (n : nat) : is_measurable (upc_D n).
@@ -125,8 +125,8 @@ Section UpcrossingInequality.
       refine (transform_compl zpart upc_set (fun k => complement (upc_set k)) _ n x). intros k z.
       destruct (LEM (upc_set k z) _) as [i | ni].
       - assert (nc : ~ complement (upc_set k) z) by (intros c; exact (c i)).
-        rewrite (rind_in _ z i), (rind_out _ z nc). ring_paths.
-      - rewrite (rind_out _ z ni), (rind_in (fun x => complement (upc_set k) x) z ni). ring_paths. }
+        rewrite (rind_in _ z i), (rind_out _ z nc). cring_paths.
+      - rewrite (rind_out _ z ni), (rind_in (fun x => complement (upc_set k) x) z ni). cring_paths. }
     assert (m : (b - a) * integral mu (upc_U n)
                 ≤ integral mu (transform zpart upc_set n) - integral mu (zpart O)).
     { rewrite <- (integral_scal mu (b - a) (upc_U n)),
@@ -136,7 +136,7 @@ Section UpcrossingInequality.
     revert q l m. generalize (integral mu (transform zpart upc_set n))
       (integral mu (transform zpart (fun k => complement (upc_set k)) n))
       (integral mu (zpart n)) (integral mu (zpart O)) ((b - a) * integral mu (upc_U n)).
-    intros t t' zn z0 u q l m. assert (e : t = zn + z0 - t') by (rewrite <- q; ring_paths).
+    intros t t' zn z0 u q l m. assert (e : t = zn + z0 - t') by (rewrite <- q; cring_paths).
     rewrite e in m. linarith.
   Qed.
 

@@ -29,8 +29,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders RangeSum.
-From Quince.Reals Require Import Axioms Ring Order MinMax Parts.
+From Quince.Hierarchy Require Import Operations Notations Orders RangeSum CRingTactic.
+From Quince.Reals Require Import Axioms Order MinMax Parts.
 From Quince.Analysis Require Import InfiniteProduct.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal MeasurableReal
   Integrable IntegralLinear.
@@ -107,7 +107,7 @@ Section Signed.
                           (fun k ne => ap10 (on k ne) _) N lm).
       rewrite ep, en.
       transitivity (Rmax (h m (g m x)) 0 - Rmax (- h m (g m x)) 0);
-        [exact (pos_part_minus_neg_part _)^ | ring_paths]. }
+        [exact (pos_part_minus_neg_part _)^ | cring_paths]. }
     rewrite (path_forall _ _ pw).
     split; [exact _ |].
     rewrite (expectation_plus P (fun x => 1 * prod_range (fun k => hp k (g k x)) N)
@@ -118,7 +118,7 @@ Section Signed.
     refine (prod_range_linear _ _ _ 1 (- 1) m _
               (fun k ne => ap (fun q => expectation P (fun x => q (g k x))) (op k ne))
               (fun k ne => ap (fun q => expectation P (fun x => q (g k x))) (on k ne)) N lm).
-    rewrite ep, en, (expectation_parts P (fun x => h m (g m x))). ring_paths.
+    rewrite ep, en, (expectation_parts P (fun x => h m (g m x))). cring_paths.
   Qed.
 
 End Signed.

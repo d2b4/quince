@@ -38,8 +38,8 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders RangeSum Projective.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist Archimedean.
+From Quince.Hierarchy Require Import Operations Notations Orders RangeSum Projective CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Dist Archimedean.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel MeasurableReal Integrable.
 From Quince.Analysis Require Import Sequences Derivatives Sqrt LimitAlgebra LimitOrder
   SeriesThresholds.
@@ -94,7 +94,7 @@ Section CentralLimit.
     assert (inv0 : forall m, 0 ≤ / INR (S m))
       by (intro m; exact (Rlt_le_incl _ _ (Rinv_pos _ (INR_S_pos m)))).
     pose proof (CV_scal K _ 0 (sqrt_lim_0 _ inv0 Un_cv_inv_INR)) as hv.
-    assert (z : K * 0 = 0) by ring_paths. rewrite z in hv. cbv beta in hv.
+    assert (z : K * 0 = 0) by cring_paths. rewrite z in hv. cbv beta in hv.
     assert (hn : forall m, (0 < S m)%nat) by (intro m; exact _).
     assert (bd : forall m, Rabs (expectation P (fun x => h (normalized_sum f (S m) x)) - c)
                            ≤ K * sqrt (/ INR (S m))).
@@ -104,12 +104,12 @@ Section CentralLimit.
       set (t := sqrt (INR (S m))) in *.
       assert (e : sqrt (/ INR (S m)) = / t).
       { apply sqrt_unique; [exact (Rlt_le_incl _ _ (Rinv_pos _ q)) |].
-        assert (w : / t * / t = / (t * t)) by (field_paths; apply Rlt_Req_neq'; exact q).
+        assert (w : / t * / t = / (t * t)) by (cfield_paths; apply Rlt_neq; exact q).
         rewrite r in w. exact w. }
       rewrite e. apply Rle_refl. }
     intros eps he. refine (Trunc_functor (-1) _ (hv eps he)). intros [N hN']. exists N.
     intros m lm. pose proof (hN' m lm) as q. unfold Rdist in q |- *.
-    assert (e0 : K * sqrt (/ INR (S m)) - 0 = K * sqrt (/ INR (S m))) by ring_paths.
+    assert (e0 : K * sqrt (/ INR (S m)) - 0 = K * sqrt (/ INR (S m))) by cring_paths.
     rewrite e0 in q. pose proof (bd m) as b.
     pose proof (Rabs_pos (expectation P (fun x => h (normalized_sum f (S m) x)) - c)).
     rewrite (Rabs_pos_eq (K * _)) in q by linarith. linarith.

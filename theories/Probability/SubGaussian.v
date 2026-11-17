@@ -26,8 +26,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets CFieldTactic.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs.
+From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets CFieldTactic CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp ExpDerivative Derivatives Continuity HoeffdingBound.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel MeasurableReal Integrable
@@ -72,8 +72,8 @@ Section SubGaussian.
   Proof.
     intros lam. destruct (h (- lam)) as [i e].
     assert (q : (fun x => exp (- lam * f x)) = (fun x => exp (lam * - f x))).
-    { apply path_forall. intros x. apply ap. ring_paths. }
-    assert (r : - lam * - lam * s2 / 2 = lam * lam * s2 / 2) by ring_paths.
+    { apply path_forall. intros x. apply ap. cring_paths. }
+    assert (r : - lam * - lam * s2 / 2 = lam * lam * s2 / 2) by cring_paths.
     rewrite q, r in *. exact (i, e).
   Qed.
 
@@ -85,8 +85,8 @@ Section SubGaussian.
   Proof.
     intros lam. destruct (h (lam * c)) as [i e].
     assert (q : (fun x => exp (lam * c * f x)) = (fun x => exp (lam * (c * f x)))).
-    { apply path_forall. intros x. apply ap. ring_paths. }
-    assert (r : lam * c * (lam * c) * s2 / 2 = lam * lam * (c * c * s2) / 2) by ring_paths.
+    { apply path_forall. intros x. apply ap. cring_paths. }
+    assert (r : lam * c * (lam * c) * s2 / 2 = lam * lam * (c * c * s2) / 2) by cring_paths.
     rewrite q, r in *. exact (i, e).
   Qed.
 
@@ -112,13 +112,13 @@ Section SubGaussian.
     pose proof (Rle_trans _ _ _ (chernoff f lam t hl) e) as c.
     assert (z : P (ge_event f t) = exp (- (lam * t)) * (exp (lam * t) * P (ge_event f t))).
     { transitivity ((exp (lam * t) * exp (- (lam * t))) * P (ge_event f t));
-        [rewrite exp_mult_opp |]; ring_paths. }
+        [rewrite exp_mult_opp |]; cring_paths. }
     rewrite z.
     refine (Rle_trans _ _ _ (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ (exp_pos _)) c) _).
     rewrite <- exp_plus.
     assert (q : - (lam * t) + lam * lam * s2 / 2 = - (t * t) / (2 * s2)).
-    { rewrite el. field_paths.
-      repeat split; first [exact (Rlt_Req_neq' _ hs) | exact (Rlt_Req_neq' _ Rlt_0_2)]. }
+    { rewrite el. cfield_paths.
+      repeat split; first [exact (Rlt_neq _ hs) | exact (Rlt_neq _ Rlt_0_2)]. }
     rewrite q. exact (Rle_refl _).
   Qed.
 
@@ -141,7 +141,7 @@ Section SubGaussian.
                                (measurable_join _ _ m1 m2) sub) _).
     refine (Rle_trans _ _ _ (prob_join_le P _ _ m1 m2) _).
     assert (z : 2 * exp (- (t * t) / (2 * s2))
-                = exp (- (t * t) / (2 * s2)) + exp (- (t * t) / (2 * s2))) by ring_paths.
+                = exp (- (t * t) / (2 * s2)) + exp (- (t * t) / (2 * s2))) by cring_paths.
     rewrite z. exact (Rplus_le_compat _ _ _ _ t1 t2).
   Qed.
 
@@ -184,12 +184,12 @@ Section SubGaussian.
       refine (Rle_trans _ _ _ (exp_chord lam a b (f x) hab l u) _).
       assert (z : ((b - f x) * exp (lam * a) + (f x - a) * exp (lam * b)) / (b - a)
                   = c0 + c1 * f x).
-      { unfold c0, c1. field_paths. exact (Rlt_Req_neq' _ ba). }
+      { unfold c0, c1. cfield_paths. exact (Rlt_neq _ ba). }
       rewrite z. exact (Rle_refl _). }
     refine (Rle_trans _ _ _ (expectation_mono P _ _ ch) _).
     rewrite (expectation_plus P (fun _ => c0) (fun x => c1 * f x)), (expectation_const P c0),
       (expectation_scal P c1 f), h0.
-    assert (z : c0 + c1 * 0 = c0) by ring_paths. rewrite z.
+    assert (z : c0 + c1 * 0 = c0) by cring_paths. rewrite z.
     assert (z' : lam * lam * ((b - a) * (b - a) / 4) / 2
                  = lam * lam * ((b - a) * (b - a)) / (2 * 4)).
     { cfield_paths. hb_nonzero. }

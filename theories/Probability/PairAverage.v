@@ -31,8 +31,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp.
 From Quince.Combinatorics Require Import FiniteTypes FiniteClosure FiniteSum FiniteSumTypes
@@ -40,9 +40,8 @@ From Quince.Combinatorics Require Import FiniteTypes FiniteClosure FiniteSum Fin
 From Quince.Probability Require Import FiniteSpace BernoulliHistory TwoPointBound PairHistory.
 Local Open Scope hierarchy_scope.
 
-(** The side conditions of [field_paths] here, where [4] reads as [2 * 2]. *)
-Local Ltac nonzero := repeat split; apply Rlt_Req_neq';
-  first [ change (0 < (2 : R)); linarith | change (0 < (2 : R) * 2); linarith ].
+(** The side conditions of [cfield_paths] here, where [4] reads as [2 * 2]. *)
+Local Ltac nonzero := repeat split; apply Rlt_neq; linarith.
 
 Section PairAverage.
 
@@ -80,7 +79,7 @@ Section PairAverage.
       assert (e : fsum (mass_max s) = prob Q (A : event Q) + prob P (ev_not P A)).
       { refine (_ @ fsum_plus _ _). apply fsum_ext; intro v.
         unfold mass_max, A, ev_not. cbn.
-        destruct (Rle_lt_dec (hist_mass p1 s v) (hist_mass p0 s v)); cbn; ring_paths. }
+        destruct (Rle_lt_dec (hist_mass p1 s v) (hist_mass p0 s v)); cbn; cring_paths. }
       pose proof (two_point_exp p0 p1 hp00 hp01 hp10 hp11 s hp hpq hq hh (ev_not P A)) as b.
       rewrite prob_not, prob_not in b.
       rewrite prob_not in e. pose proof (prob_not Q A) as nq.
@@ -137,7 +136,7 @@ Section PairAverage.
       refine (_ @ ap (fun u => pair_mass t (model_law p0 p1 m) w * u)
                     (all_hit_indicator t f (fun z => c (m z)) ε w) @ _).
       - change (fp_mass (pair_space t p0 p1 hp00 hp01 hp10 hp11 m) w) with (pair_mass t (model_law p0 p1 m) w).
-        destruct (all_hit t f (fun z => c (m z)) ε w); ring_paths.
+        destruct (all_hit t f (fun z => c (m z)) ε w); cring_paths.
       - unfold pair_mass. refine ((fprod_mult _ _)^ @ _). reflexivity.
     Qed.
 
@@ -168,7 +167,7 @@ Section PairAverage.
             pose proof (hist_mass_nonneg _ hp00 hp01 (t z) v). linarith.
           * intro z. exact (mass_max_sum hp hpq hq hh (t z)).
       - rewrite <- fprod_mult. apply Rle_of_eq. apply fprod_ext; intro z.
-        unfold e. field_paths. nonzero.
+        unfold e. cfield_paths. nonzero.
     Qed.
 
     (** So if every model has every pair hit with probability at least
@@ -182,9 +181,9 @@ Section PairAverage.
         assert (w : fsum (fun m : Z -> Bool => fprod (fun _ : Z => / 2 : R)) = 1).
         { refine (fsum_fprod (fun _ => Bool) (fun _ _ => / 2) @ _).
           refine (_ @ fprod_one (A := R) (X := Z)). apply fprod_ext; intro z.
-          rewrite fsum_bool. field_paths. nonzero. }
+          rewrite fsum_bool. cfield_paths. nonzero. }
         refine (Rle_trans _ (fsum (fun m : Z -> Bool => fprod (fun _ : Z => / 2) * (1 - δ))) _ _ _).
-        + rewrite <- fsum_mult_r, w. apply Rle_of_eq. ring_paths.
+        + rewrite <- fsum_mult_r, w. apply Rle_of_eq. cring_paths.
         + apply fsum_le; intro m. apply Rmult_le_compat_l; [| exact (hδ m)].
           apply fprod_nonneg_R. intros _. apply Rlt_le_incl, Rinv_pos. linarith.
       - intro z. pose proof (exp_pos (- (4 * INR (t z) * two_point_rate p0 p1))).

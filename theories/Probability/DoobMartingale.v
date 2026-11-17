@@ -25,7 +25,7 @@
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets RangeSum
   Projective Update.
-From Quince.Reals Require Import Axioms Derived Ring Abs.
+From Quince.Reals Require Import Axioms Derived Abs.
 From Quince.Analysis Require Import BoundedDifferences.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel SigmaGenerated Integrable
   IndicatorReal ProductSigma SequenceSigma MeasurableReal MeasurableConst IntegralLinear IntegrableSets.

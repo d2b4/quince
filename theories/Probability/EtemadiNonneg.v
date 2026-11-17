@@ -25,8 +25,8 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders
- HPropLattice Subsets RangeSum.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Archimedean
+ HPropLattice Subsets RangeSum CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle Archimedean
   Dist Sum.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences LimitAlgebra LimitOrder SquareSums Cesaro
@@ -111,17 +111,17 @@ Section EtemadiNonneg.
     { exact (hm2 n (leq_trans (transport (fun w => (m2 <= w)%nat) (nat_add_comm m2 m1)
                                  (leq_add_r m2 m1)) hn)). }
     assert (d3 : Rabs (T * / INR K - E * / INR K) < eps / 2).
-    { assert (z : T * / INR K - E * / INR K = (T - E) * / INR K) by ring_paths.
+    { assert (z : T * / INR K - E * / INR K = (T - E) * / INR K) by cring_paths.
       rewrite z, Rabs_mult, (Rabs_pos_eq _ (Rlt_le_incl _ _ (Rinv_pos _ pK))).
       refine (Rlt_le_trans _ _ _ (Rmult_lt_compat_r _ _ _ (Rinv_pos _ pK) d1) _).
       assert (z' : / INR (S i) * INR K * / INR K = / INR (S i))
-        by (field_paths; split; [exact (Rlt_Req_neq' _ (INR_S_pos i)) | exact (Rlt_Req_neq' _ pK)]).
+        by (cfield_paths; split; [exact (Rlt_neq _ (INR_S_pos i)) | exact (Rlt_neq _ pK)]).
       rewrite z'. exact (Rlt_le_incl _ _ hi). }
     unfold Rdist in *.
     pose proof (Rabs_triang (T * / INR K - E * / INR K) (E * / INR K - expectation P (f 0%nat)))
       as tr3.
     assert (z : T * / INR K - E * / INR K + (E * / INR K - expectation P (f 0%nat))
-                = T * / INR K - expectation P (f 0%nat)) by ring_paths.
+                = T * / INR K - expectation P (f 0%nat)) by cring_paths.
     rewrite z in tr3. rewrite <- (Rhalf_sum eps). linarith.
   Qed.
 
@@ -174,7 +174,7 @@ Section EtemadiNonneg.
       refine (truncate_lt _ _ _).
       destruct (Rle_lt_dec (INR (S (m0 + i))) (f (m0 + i)%nat x)) as [l | l]; [| exact l].
       destruct (hm0 _ (leq_add_r m0 i) l). }
-    rewrite e. ring_paths.
+    rewrite e. cring_paths.
   Qed.
 
   Theorem etemadi_nonneg (hind : forall i j, i <> j -> IndependentRV P (f i) (f j))
@@ -203,8 +203,8 @@ Section EtemadiNonneg.
     refine (Un_cv_ext _ _ _ _ (transport (Un_cv _) _ cv)).
     - intro n. cbv beta.
       rewrite (sum_total_shift x m0 hm0 (S (n + m0)) (leq_succ_r (leq_add_l m0 n))).
-      unfold c. ring_paths.
-    - ring_paths.
+      unfold c. cring_paths.
+    - cring_paths.
   Qed.
 
 End EtemadiNonneg.

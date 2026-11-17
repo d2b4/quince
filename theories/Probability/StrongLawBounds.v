@@ -30,8 +30,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders RangeSum OrderedSquares.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Archimedean.
+From Quince.Hierarchy Require Import Operations Notations Orders RangeSum OrderedSquares CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle Archimedean.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import SquareSums AbsoluteSeries.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal Measure
@@ -100,7 +100,7 @@ Section Bounds.
     { refine (markov P _ (fun x => Rle_0_sqr _) _ (measurable_ge_event _ t) (t * t) _).
       intros x e. exact (sqr_le_of_abs _ _ (Rlt_le_incl _ _ pt) e). }
     assert (e : c * c * B * / (t * t) = B / (eps * eps) * / (c * c)).
-    { unfold t. field_paths. split; refine (Rlt_Req_neq' _ _); assumption. }
+    { unfold t. cfield_paths. split; refine (Rlt_neq _ _); assumption. }
     rewrite <- e. exact (le_div_of_mult _ _ _ (Rmult_lt_0_compat _ _ pt pt) (Rle_trans _ _ _ m ev)).
   Qed.
 
@@ -151,7 +151,7 @@ Section Bounds.
                                  (Rmult_le_compat_r _ _ _ pB Mle)) _).
       exact (Rmult_le_compat_r _ _ _ (Rmult_le_pos _ _ p3 pB) Mle). }
     assert (e : 3 * c * (3 * c * B) * / (t * t) = 3 * 3 * B / (eps * eps) * / (c * c)).
-    { unfold t. field_paths. split; refine (Rlt_Req_neq' _ _); assumption. }
+    { unfold t. cfield_paths. split; refine (Rlt_neq _ _); assumption. }
     rewrite <- e.
     exact (le_div_of_mult _ _ _ (Rmult_lt_0_compat _ _ pt pt)
              (Rle_trans _ _ _ m (Rle_trans _ _ _ ev MM))).
@@ -182,7 +182,7 @@ Section Bounds.
       assert (sq : (1 + c) * (1 + c) ≤ (1 + M) * (1 + M)).
       { refine (Rle_trans _ _ _ (Rmult_le_compat_l _ _ _ _ _) (Rmult_le_compat_r _ _ _ _ _));
           linarith. }
-      assert (ex : (1 + c) * (1 + c) = c * c + (c + c) + 1) by ring_paths.
+      assert (ex : (1 + c) * (1 + c) = c * c + (c + c) + 1) by cring_paths.
       rewrite ex in sq. generalize dependent ((1 + M) * (1 + M)). generalize dependent (c * c).
       intros. assert (rn1 : 1 + INR n ≤ r + INR d) by (rewrite rn; exact (Rle_refl _)).
       refine (Rlt_not_le (INR n) r0 _ rm). linarith. }
@@ -198,12 +198,12 @@ Section Bounds.
     pose proof (INR_S_pos n) as pa. pose proof (INR_nonneg d) as d0.
     rewrite Rabs_mult, (Rabs_pos_eq (/ INR n.+1) (Rlt_le_incl _ _ (Rinv_pos _ pa))).
     assert (e2 : 2 * e = 2 * e * INR n.+1 * / INR n.+1)
-      by (field_paths; exact (Rlt_Req_neq' _ pa)).
+      by (cfield_paths; exact (Rlt_neq _ pa)).
     rewrite e2. refine (Rmult_lt_compat_r _ _ _ (Rinv_pos _ pa) _).
     rewrite rn. set (c := INR (S K)) in *.
     assert (ce : 0 ≤ (c * c) * e) by exact (Rmult_le_pos _ _ (Rle_0_sqr _) (Rlt_le_incl _ _ pe)).
     assert (de : 0 ≤ INR d * e) by exact (Rmult_le_pos _ _ d0 (Rlt_le_incl _ _ pe)).
-    assert (ee : 2 * e * (c * c + INR d) = 2 * (c * c * e) + 2 * (INR d * e)) by ring_paths.
+    assert (ee : 2 * e * (c * c + INR d) = 2 * (c * c * e) + 2 * (INR d * e)) by cring_paths.
     rewrite ee. linarith.
   Qed.
 

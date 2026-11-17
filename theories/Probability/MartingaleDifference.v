@@ -23,8 +23,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
+From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp HoeffdingBound.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedSeries Measure MeasurableReal Integrable
@@ -92,7 +92,7 @@ Section Difference.
     pose proof (integrable_between P D a b hD) as iD.
     assert (e0 : expectation P D = 0).
     { rewrite <- (hs ⊤ (@measurable_top X G sG)). apply ap. apply path_forall. intros x.
-      rewrite (rind_in ⊤ x tt). ring_paths. }
+      rewrite (rind_in ⊤ x tt). cring_paths. }
     assert (a0 : a ≤ 0).
     { rewrite <- e0, <- (expectation_const P a). exact (expectation_mono P _ _ (fun x => fst (hD x))). }
     assert (b0 : 0 ≤ b).
@@ -117,12 +117,12 @@ Section Difference.
                 (Rmult_le_compat_l _ _ _ (fst (hW x)) (exp_chord lam a b (D x) hab l u)) _).
       assert (z : W x * (((b - D x) * exp (lam * a) + (D x - a) * exp (lam * b)) / (b - a))
                   = c0 * W x + c1 * (D x * W x)).
-      { unfold c0, c1. field_paths. exact (Rlt_Req_neq' _ ba). }
+      { unfold c0, c1. cfield_paths. exact (Rlt_neq _ ba). }
       rewrite z. exact (Rle_refl _). }
     refine (Rle_trans _ _ _ (expectation_mono P _ _ ch) _).
     rewrite (expectation_plus P (fun x => c0 * W x) (fun x => c1 * (D x * W x))),
       (expectation_scal P c0 W), (expectation_scal P c1 (fun x => D x * W x)), orth.
-    assert (z : c0 * expectation P W + c1 * 0 = c0 * expectation P W) by ring_paths. rewrite z.
+    assert (z : c0 * expectation P W + c1 * 0 = c0 * expectation P W) by cring_paths. rewrite z.
     exact (Rmult_le_compat_r _ _ _ (expectation_nonneg P W (fun x => fst (hW x)))
              (hoeffding_chord lam a b hab a0 b0)).
   Qed.

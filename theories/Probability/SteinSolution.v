@@ -30,8 +30,8 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Orders.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Dist MinMax.
+From Quince.Hierarchy Require Import Operations Notations Orders CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle Dist MinMax.
 From Quince.Analysis Require Import Sequences FunctionLimits Continuity Derivatives ChainRule Reciprocal
   MeanValue Integral IntegralContinuous FTC Primitive ImproperLine ImproperAlgebra LimitAtInfinity.
 From Quince.Probability Require Import Density NormalDensity NormalTail SteinBounded.
@@ -114,9 +114,9 @@ Section SteinSolution.
       Proof.
         pose proof (improper_plus _ _ _ _ hN (improper_scal (- c) _ _ (normal_total 0 1 Rlt_0_1)))
           as t.
-        assert (e : c + - c * 1 = 0) by ring_paths. rewrite e in t.
+        assert (e : c + - c * 1 = 0) by cring_paths. rewrite e in t.
         refine (improper_ext _ _ _ (fun y => _) t). unfold std_normal.
-        change (h y * normal 0 1 y + - c * normal 0 1 y = (h y - c) * normal 0 1 y). ring_paths.
+        change (h y * normal 0 1 y + - c * normal 0 1 y = (h y - c) * normal 0 1 y). cring_paths.
       Qed.
 
       Theorem stein_first
@@ -131,7 +131,7 @@ Section SteinSolution.
                    (fun x => continuity_pt_mult _ _ x (kc x) (continuity_std_normal x))
                    hP L1 L2 h1 h2) centered_total). }
         assert (e2 : L2 = L1).
-        { refine (_ @ ap (fun z => L1 - z) e @ _); ring_paths. }
+        { refine (_ @ ap (fun z => L1 - z) e @ _); cring_paths. }
         rewrite e2 in h2.
         exists (fun w => (P w - L1) / std_normal w). split.
         - intro w. pose proof (std_normal_pos w) as q.
@@ -139,19 +139,19 @@ Section SteinSolution.
                     (derivable_pt_lim_div (fun v => P v - L1) std_normal w _ _ (Rlt_neq _ q)
                        (derivable_pt_lim_minus _ _ w _ _ (hP w) (derivable_pt_lim_const L1 w))
                        (derivable_std_normal w))).
-          unfold stein_d1. field_paths. apply Rlt_Req_neq'; exact q.
+          unfold stein_d1. cfield_paths. apply Rlt_neq; exact q.
         - intro w. pose proof (std_normal_pos w) as q.
           pose proof (stein_tail _ P (Hb + Rabs c) L1 centered_bound hP h1 h2 w) as t.
           rewrite Rdist_sym in t. unfold Rdist in t.
           assert (e3 : Rabs ((P w - L1) / std_normal w) * std_normal w = Rabs (P w - L1)).
           { rewrite Rabs_mult, (Rabs_pos_eq (/ std_normal w)) by
               exact (Rlt_le_incl _ _ (Rinv_pos _ q)).
-            field_paths. apply Rlt_Req_neq'; exact q. }
+            cfield_paths. apply Rlt_neq; exact q. }
           apply (Rmult_le_reg_r _ _ _ q). rewrite e3.
           pose proof (Rabs_pos w). pose proof (Rabs_pos (P w - L1)).
           pose proof (Rmult_le_pos _ _ (Rabs_pos (P w - L1)) (Rabs_pos w)).
           assert (e4 : Rabs (P w - L1) * (1 + Rabs w)
-                       = Rabs (P w - L1) + Rabs (P w - L1) * Rabs w) by ring_paths.
+                       = Rabs (P w - L1) + Rabs (P w - L1) * Rabs w) by cring_paths.
           assert (e5 : 2 * (Hb + Rabs c) * std_normal w = 2 * (Hb + Rabs c) * std_normal w)
             by reflexivity.
           rewrite e4 in t. linarith.
@@ -181,7 +181,7 @@ Section SteinSolution.
               (derivable_pt_lim_plus _ _ w _ _
                  (derivable_pt_lim_mult _ _ w _ _ (derivable_pt_lim_id w) (hf w))
                  (derivable_pt_lim_minus _ _ w _ _ (hd w) (derivable_pt_lim_const c w)))).
-            unfold stein_d2. ring_paths. }
+            unfold stein_d2. cring_paths. }
           assert (b1 : forall w, Rabs (stein_d1 f w) ≤ 3 * (Hb + Rabs c)).
           { exact (solution_deriv_bound f (fun t => h t - c) (Hb + Rabs c) (2 * (Hb + Rabs c))
                      centered_bound hf bf). }
@@ -191,10 +191,10 @@ Section SteinSolution.
             linarith. }
           assert (d1' : forall x, derivable_pt_lim (stein_d1 f) x
                                     (x * stein_d1 f x + (f x + h' x))).
-          { intro x. refine (limit_value _ _ _ _ _ (d1 x)). unfold stein_d2. ring_paths. }
+          { intro x. refine (limit_value _ _ _ _ _ (d1 x)). unfold stein_d2. cring_paths. }
           pose proof (solution_deriv_bound (stein_d1 f) (fun x => f x + h' x)
                         (2 * (Hb + Rabs c) + H1) (3 * (Hb + Rabs c)) kb d1' b1 w) as r.
-          refine (Rle_rewrite_l (ap Rabs _) r). unfold stein_d2. ring_paths.
+          refine (Rle_rewrite_l (ap Rabs _) r). unfold stein_d2. cring_paths.
         Qed.
 
       End Second.

@@ -21,8 +21,8 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities.
 From Quince.Analysis Require Import DarbouxSums Integral ImproperLine ImproperPiecewise.
 Local Open Scope hierarchy_scope.
 
@@ -53,7 +53,7 @@ Theorem cdf_increment (d : Density) (F : R -> R) (hF : is_cdf d F) (x y : R)
   : F y - F x = RiemannInt (dens d) x y pr.
 Proof.
   rewrite (improper_to_unique (dens d) y _ _ (hF y) (improper_to_shift (dens d) x y _ (hF x) pr)).
-  ring_paths.
+  cring_paths.
 Qed.
 
 Lemma RiemannInt_dens_nonneg (d : Density) (x y : R) (pr : Riemann_integrable (dens d) x y)
@@ -63,7 +63,7 @@ Proof.
   refine (Rle_rewrite_l (x := 0 * (y - x)) _
             (fst (RiemannInt_is_integral _ x y pr) _
                (lower_sum_one _ x y 0 xy (fun z _ _ => dens_nonneg d z)))).
-  ring_paths.
+  cring_paths.
 Qed.
 
 Corollary cdf_mono (d : Density) (F : R -> R) (hF : is_cdf d F) (x y : R) (xy : x ≤ y)
@@ -73,7 +73,7 @@ Proof.
   pose proof (cdf_increment d F hF x y pr) as e.
   refine (Rle_rewrite_l (Rplus_0_r _) (Rle_rewrite_r (y := F x + (F y - F x)) _
             (Rplus_le_compat_l _ _ _ (Rle_rewrite_r e^ (RiemannInt_dens_nonneg d x y pr))))).
-  ring_paths.
+  cring_paths.
 Qed.
 
 (** * 3. Expectations, means and variances *)

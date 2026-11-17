@@ -28,8 +28,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets.
-From Quince.Reals Require Import Axioms Derived Ring Abs.
+From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets CRingTactic.
+From Quince.Reals Require Import Axioms Derived Abs.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel FiniteMeasure Pushforward
   ExtendedReal ExtendedSeries Measure MeasurableReal Integral IntegralScaling Integrable
   IntegralLinear IndicatorReal ChangeOfVariables.
@@ -123,7 +123,7 @@ Section Expectation.
 
   Lemma const_rind_top (c : R) : (fun x : X => c * rind ⊤ x) = (fun _ => c).
   Proof.
-    apply path_forall. intros x. rewrite (rind_in ⊤ x tt). ring_paths.
+    apply path_forall. intros x. rewrite (rind_in ⊤ x tt). cring_paths.
   Qed.
 
   Global Instance integrable_const (c : R) : IsIntegrable (pmeasure P) (fun _ : X => c).
@@ -144,7 +144,7 @@ Section Expectation.
     pose proof (measurable_rind (X := X) ⊤ measurable_top).
     rewrite <- (const_rind_top c), (expectation_scal c (rind ⊤)),
       (expectation_rind ⊤ measurable_top), probability_top.
-    ring_paths.
+    cring_paths.
   Qed.
 
 End Expectation.

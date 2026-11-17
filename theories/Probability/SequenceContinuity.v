@@ -33,8 +33,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations RangeSum Subsets NatSeq DependentChoice.
-From Quince.Reals Require Import Axioms Derived Ring Inequalities.
+From Quince.Hierarchy Require Import Operations Notations RangeSum Subsets NatSeq DependentChoice CRingTactic.
+From Quince.Reals Require Import Axioms Derived Inequalities.
 From Quince.Analysis Require Import HalfPow.
 From Quince.Numbers Require Import Linarith.
 From Quince.Measure Require Import SigmaAlgebra ExtendedReal ExtendedArith ExtendedSeries Measure
@@ -105,7 +105,7 @@ Section Choice.
     assert (hE' : forall N, of_real (d * half_pow (S k) + d * half_pow (S k))
                             ≤ seq_cyl_mass (seq_shift k mu) c (E N)).
     { intros N. refine (transport (fun t => of_real t ≤ _) _ (hE N)).
-      rewrite <- (half_pow_halves k). ring_paths. }
+      rewrite <- (half_pow_halves k). cring_paths. }
     refine (Trunc_functor (-1) _ (seq_cyl_step (seq_shift k mu) c (ismassone_seq_shift k) E cE dE
                                     _ pk hE')).
     intros [x hx]. refine (x; ((_, _), hx)).

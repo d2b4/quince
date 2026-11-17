@@ -25,8 +25,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders RangeSum Projective.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Dist
+From Quince.Hierarchy Require Import Operations Notations Orders RangeSum Projective CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle Dist
   Archimedean.
 From Quince.Analysis Require Import Sequences Sqrt.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel MeasurableReal Integrable
@@ -105,7 +105,7 @@ Section Iid.
       set (s := sqrt (INR (S n))) in *. set (m := INR (S n)) in *. rewrite <- ss.
       pose proof (Rinv_l s (Rlt_neq _ sp)) as si.
       transitivity (y * y * (s * / s) * (s * / s) * rind (abs_exceeds idmap eps) (y / s)).
-      1: ring_paths. rewrite si. ring_paths. }
+      1: cring_paths. rewrite si. cring_paths. }
     assert (q : (fun n => lindeberg_sum P (fun k x => f k x / sqrt (INR (S n))) (S n) eps)
                 = fun n => integral (pmeasure P) (fun x => f 0%nat x * f 0%nat x
                              * rind (abs_exceeds idmap eps) (f 0%nat x / sqrt (INR (S n))))).
@@ -133,7 +133,7 @@ Section Iid.
     { pose proof (INR_le N (S n) (leq_trans hn (leq_succ_r (leq_refl n)))) as hNm.
       pose proof (Rmult_lt_compat_l (eps * eps) _ _ ee (Rlt_le_trans _ _ _ hN hNm)) as c.
       assert (r : eps * eps * (y * y * / (eps * eps)) = y * y * ((eps * eps) * / (eps * eps)))
-        by ring_paths.
+        by cring_paths.
       rewrite r, (Rinv_l _ (Rlt_neq _ ee)) in c. apply Rlt_le_incl.
       rewrite <- (Rmult_1_r (y * y)). exact c. }
     assert (h2 : Rabs y ≤ eps * s).
@@ -144,11 +144,11 @@ Section Iid.
     assert (h3 : Rabs (y / s) ≤ eps).
     { rewrite Rabs_mult, (Rabs_pos_eq (/ s) (Rlt_le_incl _ _ (Rinv_pos _ sp))).
       refine (Rle_trans _ _ _ (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ (Rinv_pos _ sp)) h2) _).
-      assert (r : eps * s * / s = eps * (s * / s)) by ring_paths.
+      assert (r : eps * s * / s = eps * (s * / s)) by cring_paths.
       rewrite r, (Rinv_l _ (Rlt_neq _ sp)), Rmult_1_r. exact (Rle_refl _). }
     assert (na : ~ abs_exceeds idmap eps (y / s)) by (intro a; exact (Rlt_not_le _ _ a h3)).
     rewrite (rind_out (abs_exceeds idmap eps) (y / s) na).
-    unfold Rdist. assert (z : y * y * 0 - 0 = 0) by ring_paths. rewrite z, Rabs_R0. exact hd.
+    unfold Rdist. assert (z : y * y * 0 - 0 = 0) by cring_paths. rewrite z, Rabs_R0. exact hd.
   Qed.
 
 End Iid.
@@ -157,9 +157,9 @@ End Iid.
 
 (** The Lindeberg integrand vanishes at [0]. *)
 Example scaled_tail_zero `{ExcludedMiddle} (c eps : R) : scaled_tail c eps 0 = 0.
-Proof. unfold scaled_tail. ring_paths. Qed.
+Proof. unfold scaled_tail. cring_paths. Qed.
 
 (** It is [(y / c)²] on the tail [|y / c| > ε]. *)
 Example scaled_tail_in `{ExcludedMiddle} (c eps y : R) (h : eps < Rabs (y / c))
   : scaled_tail c eps y = y / c * (y / c).
-Proof. unfold scaled_tail. rewrite (rind_in (abs_exceeds idmap eps) (y / c) h). ring_paths. Qed.
+Proof. unfold scaled_tail. rewrite (rind_in (abs_exceeds idmap eps) (y / c) h). cring_paths. Qed.

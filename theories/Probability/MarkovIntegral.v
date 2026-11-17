@@ -24,8 +24,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
+From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal ExtendedSeries
   Measure MeasurableReal Integrable IntegralLinear IndicatorReal.
@@ -72,8 +72,8 @@ Section Markov.
     rewrite <- (expectation_rind P E mE), <- (expectation_scal P t (rind E)).
     refine (expectation_mono P _ _ _). intros x.
     destruct (LEM (E x) _) as [e | n].
-    - rewrite (rind_in E x e). assert (z : t * 1 = t) by ring_paths. rewrite z. exact (hE x e).
-    - rewrite (rind_out E x n). assert (z : t * 0 = 0) by ring_paths.
+    - rewrite (rind_in E x e). assert (z : t * 1 = t) by cring_paths. rewrite z. exact (hE x e).
+    - rewrite (rind_out E x n). assert (z : t * 0 = 0) by cring_paths.
       rewrite z. exact (hf x).
   Qed.
 
@@ -87,7 +87,7 @@ Section Markov.
     destruct (Rle_lt_dec (Rabs y) 1) as [l | l].
     - pose proof (Rle_0_sqr y). linarith.
     - pose proof (Rmult_le_compat_l _ _ _ p (Rlt_le_incl _ _ l)) as q.
-      assert (z : Rabs y * 1 = Rabs y) by ring_paths. rewrite z, sq in q.
+      assert (z : Rabs y * 1 = Rabs y) by cring_paths. rewrite z, sq in q.
       pose proof Rlt_0_1. linarith.
   Qed.
 
@@ -103,7 +103,7 @@ Section Markov.
   Lemma square_shift (f : X -> R) (m : R)
     : (fun x => (f x - m) * (f x - m))
       = (fun x => (f x * f x + (- (m + m)) * f x) + m * m).
-  Proof. apply path_forall. intros x. ring_paths. Qed.
+  Proof. apply path_forall. intros x. cring_paths. Qed.
 
   Lemma integrable_square_shift (f : X -> R) `{!IsMeasurableMap f}
     `{!IsIntegrable (pmeasure P) (fun x => f x * f x)} (m : R)
@@ -119,7 +119,7 @@ Section Markov.
     pose proof (integrable_of_square f). unfold variance. rewrite square_shift.
     rewrite (expectation_plus P (fun x => f x * f x + (- (expectation P f + expectation P f)) * f x)),
       (expectation_plus P (fun x => f x * f x)), (expectation_scal P _ f), expectation_const.
-    1: ring_paths. all: exact _.
+    1: cring_paths. all: exact _.
   Qed.
 
   Theorem chebyshev (f : X -> R) `{!IsMeasurableMap f}

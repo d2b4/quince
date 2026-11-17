@@ -24,8 +24,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets RangeSum.
-From Quince.Reals Require Import Axioms Derived Ring Order.
+From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets RangeSum CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedSeries Integrable
   ChangeOfVariables MeasureAgree.
 From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation Independence
@@ -125,11 +125,11 @@ Section PointMass.
     destruct (LEM (U x0) _) as [hu | hu].
     - destruct (LEM (V x0) _) as [hv | hv].
       + rewrite (dirac_in x0 (U ⊓ V) (hu, hv)), (dirac_in x0 U hu), (dirac_in x0 V hv).
-        ring_paths.
+        cring_paths.
       + rewrite (dirac_out x0 (U ⊓ V) (fun h => hv (snd h))), (dirac_out x0 V hv).
-        ring_paths.
+        cring_paths.
     - rewrite (dirac_out x0 (U ⊓ V) (fun h => hu (fst h))), (dirac_out x0 U hu).
-      ring_paths.
+      cring_paths.
   Qed.
 
   Lemma dirac_mutually_independent (U : nat -> X -> HProp)

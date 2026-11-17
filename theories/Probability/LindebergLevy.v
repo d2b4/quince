@@ -25,8 +25,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Orders RangeSum Projective.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
+From Quince.Hierarchy Require Import Operations Notations Orders RangeSum Projective CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities.
 From Quince.Analysis Require Import Sequences Continuity Derivatives Sqrt.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel MeasurableReal Integrable.
 From Quince.Probability Require Import ProbabilityMeasure RandomVariable LebesgueExpectation
@@ -105,7 +105,7 @@ Section Levy.
     pose (F := fun n k x => f k x / sigma / sqrt (INR (S n))).
     pose (c := fun n => / sigma * / sqrt (INR (S n))).
     assert (eF : forall n k, F n k = fun x => c n * f k x)
-      by (intros n k; apply path_forall; intro x; unfold F, c; ring_paths).
+      by (intros n k; apply path_forall; intro x; unfold F, c; cring_paths).
     assert (er : (fun n => law P (fun x => sum_range (fun k => f k x) (S n)
                                             / (sigma * sqrt (INR (S n)))))
                  = fun n => law P (row_sum (F n) (S n))).
@@ -114,12 +114,12 @@ Section Levy.
       pose proof (sqrt_lt_pos _ (INR_S_pos n)) as sp. set (r := sqrt (INR (S n))) in *.
       assert (iv : / (sigma * r) = / sigma * / r).
       { transitivity (/ (sigma * r) * ((sigma * / sigma) * (r * / r))).
-        - rewrite (Rinv_l _ (Rlt_neq _ hs)), (Rinv_l _ (Rlt_neq _ sp)). ring_paths.
-        - transitivity ((sigma * r) * / (sigma * r) * / sigma * / r). 1: ring_paths.
-          rewrite (Rinv_l _ (Rlt_neq _ (Rmult_lt_0_compat _ _ hs sp))). ring_paths. }
+        - rewrite (Rinv_l _ (Rlt_neq _ hs)), (Rinv_l _ (Rlt_neq _ sp)). cring_paths.
+        - transitivity ((sigma * r) * / (sigma * r) * / sigma * / r). 1: cring_paths.
+          rewrite (Rinv_l _ (Rlt_neq _ (Rmult_lt_0_compat _ _ hs sp))). cring_paths. }
       rewrite iv.
       rewrite sum_range_mult_r. apply (ap (fun g => sum_range g (S n))). apply path_forall.
-      intro k. unfold F, r. cbv beta. ring_paths. }
+      intro k. unfold F, r. cbv beta. cring_paths. }
     rewrite er. clear er.
     (* Measurability through [f k], whose instance [lindeberg_clt] accepts. *)
     assert (mg : forall n, IsMeasurableMap (fun y : R => y / sigma / sqrt (INR (S n))))
@@ -137,16 +137,16 @@ Section Levy.
       rewrite eF. exact (integrable_scal (pmeasure P) (c n) (f k)).
     - intros n k. pose proof (integrable_identical P f hm hl (fun y => y * y) k).
       assert (e : (fun x => F n k x * F n k x) = fun x => c n * c n * (f k x * f k x))
-        by (apply path_forall; intro x; rewrite eF; ring_paths).
+        by (apply path_forall; intro x; rewrite eF; cring_paths).
       rewrite e. exact (integrable_scal (pmeasure P) (c n * c n) _).
     - intros n k. rewrite eF, (expectation_scal P (c n) (f k) (IsMeasurableMap0 := hm k)).
-      rewrite (expectation_identical P f hm hl idmap _ k), hmean. ring_paths.
+      rewrite (expectation_identical P f hm hl idmap _ k), hmean. cring_paths.
     - intro n.
       assert (e : forall k, expectation P (fun x => F n k x * F n k x)
                             = c n * c n * (sigma * sigma)).
       { intro k. pose proof (hm k).
         assert (e : (fun x => F n k x * F n k x) = fun x => c n * c n * (f k x * f k x))
-          by (apply path_forall; intro x; rewrite eF; ring_paths).
+          by (apply path_forall; intro x; rewrite eF; cring_paths).
         rewrite e, (expectation_scal P (c n * c n) (fun x => f k x * f k x)), (expectation_identical P f hm hl (fun y => y * y) _ k), hvar.
         reflexivity. }
       rewrite (ap (fun g => sum_range g (S n)) (path_forall _ _ e)), sum_range_const,
@@ -155,8 +155,8 @@ Section Levy.
       pose proof (sqrt_sqrt _ (Rlt_le_incl _ _ mp)) as ss. pose proof (sqrt_lt_pos _ mp) as sp.
       set (s := sqrt (INR (S n))) in *. rewrite <- ss.
       transitivity ((sigma * / sigma) * (sigma * / sigma) * (s * / s) * (s * / s)).
-      1: ring_paths.
-      rewrite (Rinv_l _ (Rlt_neq _ hs)), (Rinv_l _ (Rlt_neq _ sp)). ring_paths.
+      1: cring_paths.
+      rewrite (Rinv_l _ (Rlt_neq _ hs)), (Rinv_l _ (Rlt_neq _ sp)). cring_paths.
     - (* [f k / σ] is i.i.d. with a finite second moment. *)
       intros eps he.
       pose proof (measurable_real_mult (fun y : R => y) (fun _ => / sigma)) as ms.
@@ -164,7 +164,7 @@ Section Levy.
         by (intros k V mV; exact (hl k _ (ms V mV))).
       assert (e : (fun x => f 0%nat x / sigma * (f 0%nat x / sigma))
                   = fun x => / sigma * / sigma * (f 0%nat x * f 0%nat x))
-        by (apply path_forall; intro x; ring_paths).
+        by (apply path_forall; intro x; cring_paths).
       pose proof (integrable_scal (pmeasure P) (/ sigma * / sigma) (fun x => f 0%nat x * f 0%nat x))
         as ig.
       rewrite <- e in ig.

@@ -34,8 +34,8 @@
 
 From HoTT Require Import Basics Types ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders
- HPropLattice.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist.
+ HPropLattice CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Dist.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences LimitAlgebra MonotoneConvergence.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel MeasurableReal Integrable
@@ -77,7 +77,7 @@ Section StepFn.
     - reflexivity.
     - pose proof (grid_le 0 k (leq_zero_l k)). pose proof (hs k).
       rewrite IH, (rind_ray_in (s (S k)) x ltac:(linarith)), (rind_ray_in (s k) x ltac:(linarith)).
-      ring_paths.
+      cring_paths.
   Qed.
 
   Lemma step_fn_above (m : nat) (x : R) (hx : s m < x) : step_fn g s m x = 0.
@@ -87,20 +87,20 @@ Section StepFn.
     - pose proof (hs k).
       rewrite (IH ltac:(linarith)), (rind_ray_out (s (S k)) x hx),
         (rind_ray_out (s k) x ltac:(linarith)).
-      ring_paths.
+      cring_paths.
   Qed.
 
   Lemma step_fn_earlier (k : nat) (x : R) (hx : x ≤ s k) : step_fn g s (S k) x = step_fn g s k x.
   Proof.
     simpl. pose proof (hs k).
-    rewrite (rind_ray_in (s (S k)) x ltac:(linarith)), (rind_ray_in (s k) x hx). ring_paths.
+    rewrite (rind_ray_in (s (S k)) x ltac:(linarith)), (rind_ray_in (s k) x hx). cring_paths.
   Qed.
 
   Lemma step_fn_cell (k : nat) (x : R) (h1 : s k < x) (h2 : x ≤ s (S k))
     : step_fn g s (S k) x = g (s (S k)).
   Proof.
     simpl. rewrite (step_fn_above k x h1), (rind_ray_in (s (S k)) x h2), (rind_ray_out (s k) x h1).
-    ring_paths.
+    cring_paths.
   Qed.
 
   (** * 3. The approximation bound *)
@@ -113,9 +113,9 @@ Section StepFn.
       ≤ eps + c * rind (ray_le (s 0)) x + c * (1 - rind (ray_le (s m)) x).
   Proof.
     induction m as [| k IH].
-    - simpl. assert (e : g x - 0 = g x) by ring_paths. rewrite e.
+    - simpl. assert (e : g x - 0 = g x) by cring_paths. rewrite e.
       assert (e' : eps + c * rind (ray_le (s 0)) x + c * (1 - rind (ray_le (s 0)) x) = eps + c)
-        by ring_paths.
+        by cring_paths.
       rewrite e'. pose proof (hc x). linarith.
     - destruct (Rle_lt_dec x (s k)) as [hk | hk].
       + rewrite (step_fn_earlier k x hk). pose proof (hs k).
@@ -126,10 +126,10 @@ Section StepFn.
         destruct (Rle_lt_dec x (s (S k))) as [hk1 | hk1].
         * rewrite (step_fn_cell k x hk hk1), (rind_ray_in (s (S k)) x hk1).
           pose proof (hmod k x (leq_refl _) hk hk1) as hm. unfold Rdist in hm.
-          assert (e : eps + c * 0 + c * (1 - 1) = eps) by ring_paths. rewrite e. exact hm.
+          assert (e : eps + c * 0 + c * (1 - 1) = eps) by cring_paths. rewrite e. exact hm.
         * rewrite (step_fn_above (S k) x hk1), (rind_ray_out (s (S k)) x hk1).
-          assert (e : g x - 0 = g x) by ring_paths. rewrite e.
-          assert (e' : eps + c * 0 + c * (1 - 0) = eps + c) by ring_paths. rewrite e'.
+          assert (e : g x - 0 = g x) by cring_paths. rewrite e.
+          assert (e' : eps + c * 0 + c * (1 - 0) = eps + c) by cring_paths. rewrite e'.
           pose proof (hc x). linarith.
   Qed.
 

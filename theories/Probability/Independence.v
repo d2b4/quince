@@ -23,8 +23,8 @@
 
 From HoTT Require Import Basics Types Truncations.Core Universes.TruncType ExcludedMiddle
   Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Lattice BoundedLattice HPropLattice Subsets.
-From Quince.Reals Require Import Axioms Derived Ring.
+From Quince.Hierarchy Require Import Operations Notations Lattice BoundedLattice HPropLattice Subsets CRingTactic.
+From Quince.Reals Require Import Axioms Derived.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel FiniteMeasure MeasureMonotone.
 From Quince.Probability Require Import FiniteSelection ProbabilityMeasure RandomVariable.
 
@@ -57,7 +57,7 @@ Section Events.
 
   Lemma independent_sym (U V : X -> HProp) (h : IndependentEvents P U V)
     : IndependentEvents P V U.
-  Proof. unfold IndependentEvents in *. rewrite meet_comm, h. ring_paths. Qed.
+  Proof. unfold IndependentEvents in *. rewrite meet_comm, h. cring_paths. Qed.
 
   Theorem independent_compl (U V : X -> HProp) (mU : is_measurable U) (mV : is_measurable V)
     (h : IndependentEvents P U V)
@@ -68,7 +68,7 @@ Section Events.
     pose proof (measure_split P U V mU mV) as sp.
     rewrite (meet_comm V U), h, (meet_comm V (complement U)) in sp.
     rewrite (prob_compl P U mU).
-    refine (_ @ ap (fun w => w - P U * P V) sp^ @ _); ring_paths.
+    refine (_ @ ap (fun w => w - P U * P V) sp^ @ _); cring_paths.
   Qed.
 
   Theorem mutual_pairwise (U : nat -> X -> HProp) (h : MutuallyIndependent P U) (i j : nat)
@@ -100,7 +100,7 @@ Section Events.
       (sel_prod_none _ _ N s0) in hs.
     unfold IndependentEvents. refine (ap P _ @ hs @ _).
     - rewrite meet_top_l. apply meet_comm.
-    - ring_paths.
+    - cring_paths.
   Qed.
 
 End Events.

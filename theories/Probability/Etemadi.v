@@ -19,8 +19,8 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders
- HPropLattice Subsets RangeSum.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Abs MinMax Parts.
+ HPropLattice Subsets RangeSum CRingTactic.
+From Quince.Reals Require Import Axioms Order Inequalities Abs MinMax Parts.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences LimitAlgebra.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel Measure MeasurableReal
@@ -101,14 +101,14 @@ Section Etemadi.
         by exact (fold_range_ext _ _ _ (fun k => f k x + neg_part (f k x)) _
                     (fun k _ => pos_part_neg_part (f k x)) @ fold_range_op _ _ _).
       rewrite e.
-      ring_paths.
+      cring_paths.
     - pose proof (fun k => @measurable_compose _ _ _ _ _ _ (f k) neg_part (hm k) _) as mh.
       pose proof (mh 0%nat).
       pose proof (integrable_dominated (pmeasure P) (fun x => neg_part (f 0%nat x)) (f 0%nat)
                     (fun x => neg_part_abs (f 0%nat x))).
       rewrite (expectation_ext P _ _ (fun x => pos_part_neg_part (f 0%nat x))).
       rewrite (expectation_plus P (f 0%nat) (fun x => neg_part (f 0%nat x))).
-      ring_paths.
+      cring_paths.
   Qed.
 
 End Etemadi.

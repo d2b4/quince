@@ -35,8 +35,8 @@
     docs/sources/licenses/FormalML.md. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs.
+From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs.
 From Quince.Analysis Require Import Sequences CauchyComplete AbsoluteSeries LimitAlgebra.
 From Quince.Numbers Require Import Linarith.
 From Quince.Combinatorics Require Import InfinitelyOften.
@@ -108,8 +108,8 @@ Section MartingaleConvergence.
       apply of_real_le. pose proof (upc_U_bound n) as l. unfold C.
       refine (Rle_trans _ _ _ _ (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ (Rinv_pos _ pba)) l)).
       refine (Rle_rewrite_l _ (Rle_refl _)).
-      transitivity (integral mu (U n) * ((b - a) / (b - a))); [ring_paths |].
-      rewrite (Rinv_l (b - a) (fun e => Rlt_irrefl 0 (Rlt_rewrite_r e pba))). ring_paths.
+      transitivity (integral mu (U n) * ((b - a) / (b - a))); [cring_paths |].
+      rewrite (Rinv_l (b - a) (fun e => Rlt_irrefl 0 (Rlt_rewrite_r e pba))). cring_paths.
     Qed.
 
     Example upc_sup_at (x : X) : upc_sup x = sup_seq (fun n => of_real (U n x)) := idpath.

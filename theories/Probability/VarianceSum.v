@@ -24,8 +24,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders RangeSum.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
+From Quince.Hierarchy Require Import Operations Notations Orders RangeSum CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal Measure
   MeasurableReal Integrable IntegralLinear.
@@ -102,7 +102,7 @@ Section VarianceSum.
   Proof.
     pose proof (integrable_f k).
     unfold centered. rewrite (expectation_plus P (f k) (fun _ => - expectation P (f k))),
-      (expectation_const P). ring_paths.
+      (expectation_const P). cring_paths.
   Qed.
 
   Lemma expectation_centered_product (i j : nat) (ij : i <> j)
@@ -112,7 +112,7 @@ Section VarianceSum.
     pose proof (independent_compose P (f i) (f j) (hind i j ij)
                   (fun y => y - expectation P (f i)) (fun y => y - expectation P (f j))) as hc.
     rewrite (snd (independent_product P (centered i) (centered j) hc)), expectation_centered.
-    ring_paths.
+    cring_paths.
   Qed.
 
   Lemma centered_sum (n : nat) (x : X)
@@ -149,7 +149,7 @@ Section VarianceSum.
     rewrite <- (expectation_ext P _ _ (cross_sum n k)),
       (expectation_sum_range _ (integrable_centered_product k) n).
     refine (fold_range_ext _ _ _ (fun _ : nat => 0) n _ @ sum_range_const 0 n @ _).
-    2: ring_paths.
+    2: cring_paths.
     intros j p. apply expectation_centered_product. intros e. destruct e.
     exact (lt_irrefl _ (leq_trans p hk)).
   Qed.
@@ -170,7 +170,7 @@ Section VarianceSum.
   Proof.
     induction n as [| n IH].
     - refine (expectation_ext P _ (fun _ => 0) (fun x => _) @ expectation_const P 0).
-      change (@paths R (0 * 0) 0). ring_paths.
+      change (@paths R (0 * 0) 0). cring_paths.
     - pose proof (integrable_sum_square n). pose proof (integrable_cross n n).
       pose proof (integrable_centered_sq n).
       assert (ee : forall x,
@@ -180,14 +180,14 @@ Section VarianceSum.
                    + (centered n x * sum_range (fun k => centered k x) n
                       + centered n x * sum_range (fun k => centered k x) n)
                    + centered n x * centered n x).
-      { intros x. ring_paths. }
+      { intros x. cring_paths. }
       rewrite (expectation_ext P _ _ ee).
       rewrite (expectation_plus P _ (fun x => centered n x * centered n x)),
         (expectation_plus P _ (fun x => centered n x * sum_range (fun k => centered k x) n
                                         + centered n x * sum_range (fun k => centered k x) n)),
         (expectation_plus P (fun x => centered n x * sum_range (fun k => centered k x) n)),
         (expectation_cross n n (leq_refl n)), IH.
-      1: cbn [sum_range fold_range]; ring_paths.
+      1: cbn [sum_range fold_range]; cring_paths.
       all: exact _.
   Qed.
 

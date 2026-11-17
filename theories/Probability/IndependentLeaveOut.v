@@ -41,8 +41,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets RangeSum Projective.
-From Quince.Reals Require Import Axioms Ring Abs.
+From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets RangeSum Projective CRingTactic.
+From Quince.Reals Require Import Axioms Abs.
 From Quince.Analysis Require Import Continuity.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel MeasurableReal
   SigmaGenerated Integrable.
@@ -79,12 +79,12 @@ Proof.
                (fun k l => ap (fun b : Bool => if b then g k else 0)
                              (sel_drop_ne _ i k (fun q => lt_irrefl k
                                 (transport (fun w => (k < w)%nat) q^ l))))). }
-    rewrite e. ring_paths.
+    rewrite e. cring_paths.
   - assert (l : (i < n)%nat).
     { destruct (leq_succ_dichotomy lt) as [p | l]; [| exact l].
       destruct (ne (ap nat_pred p)). }
     rewrite (IH l). change (all_but i n) with (sel_drop (fun _ => true) i n).
-    rewrite (sel_drop_ne _ i n (fun q => ne q^)). ring_paths.
+    rewrite (sel_drop_ne _ i n (fun q => ne q^)). cring_paths.
 Qed.
 
 Section LeaveOut.

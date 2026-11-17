@@ -34,8 +34,8 @@
     docs/sources/licenses/FormalML.md. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice OrderedSquares.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle MinMax.
+From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice OrderedSquares CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import InfiniteProduct.
 From Quince.Measure Require Import ExtendedArith SigmaAlgebra MeasurableMap Borel
@@ -88,7 +88,7 @@ Section Moment.
       (integral_nonneg_eq _ _ (fun x => Rle_0_sqr (b x))).
     assert (e : forall x, of_real (w x * b x * (w x * b x))
                           = of_real (w x * w x) * of_real (b x * b x)).
-    { intros x. rewrite (of_real_mult_nonneg _ _ (Rle_0_sqr (w x))). apply ap. ring_paths. }
+    { intros x. rewrite (of_real_mult_nonneg _ _ (Rle_0_sqr (w x))). apply ap. cring_paths. }
     rewrite (lintegral_ext _ _ _ e).
     pose proof (@measurable_of_real _ _ X G sG (fun x => b x * b x)
                   (measurable_real_mult (H1 := G) b b)) as mh.

@@ -38,8 +38,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Projective.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
+From Quince.Hierarchy Require Import Operations Notations Projective CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Continuity Derivatives ChainRule MeanValue Exp ExpDerivative
   TrigSeries TrigDerivative TrigBounds ImproperLine.
@@ -71,15 +71,15 @@ Section GaussianODE.
                        (derivable_pt_lim_id s))) as q.
       pose proof (derivable_pt_lim_mult _ _ s _ _ (hd s) (derivable_pt_lim_exp_comp _ s _ q)) as m.
       refine (transport (derivable_pt_lim k s) _ m). cbv beta.
-      field_paths. apply Rlt_Req_neq'; exact Rlt_0_2. }
+      cfield_paths. apply Rlt_neq; exact Rlt_0_2. }
     pose proof (deriv_zero_const k hk t) as c. unfold k in c.
-    assert (z : / 2 * ((0 : R) * 0) = 0) by ring_paths. rewrite z, exp_0 in c.
+    assert (z : / 2 * ((0 : R) * 0) = 0) by cring_paths. rewrite z, exp_0 in c.
     assert (p : exp (/ 2 * (t * t)) * exp (- (t * t / 2)) = 1).
-    { refine ((exp_plus _ _)^ @ ap exp _ @ exp_0). field_paths.
-      apply Rlt_Req_neq'; exact Rlt_0_2. }
+    { refine ((exp_plus _ _)^ @ ap exp _ @ exp_0). cfield_paths.
+      apply Rlt_neq; exact Rlt_0_2. }
     transitivity (y t * exp (/ 2 * (t * t)) * exp (- (t * t / 2))).
-    { refine (_ @ ap (fun r => y t * r) p^ @ _); ring_paths. }
-    rewrite c. ring_paths.
+    { refine (_ @ ap (fun r => y t * r) p^ @ _); cring_paths. }
+    rewrite c. cring_paths.
   Qed.
 
 End GaussianODE.
@@ -102,7 +102,7 @@ Section NormalTrig.
                   (fun x => continuity_pt_mult _ _ x (continuity_pt_id x) (continuity_pt_id x))).
     refine (integrable_dprob _ (fun x => x * x) (fun x => Rle_0_sqr x) (1 * 1) _).
     assert (e : (fun x : R => (x - 0) * (x - 0)) = (fun x => x * x)).
-    { apply path_forall. intro x. ring_paths. }
+    { apply path_forall. intro x. cring_paths. }
     rewrite <- e. exact (snd (normal_variance 0 1 Rlt_0_1)).
   Qed.
 
@@ -120,7 +120,7 @@ Section NormalTrig.
     assert (e : (Rabs x - 1) * (Rabs x - 1) = x * x - 2 * Rabs x + 1).
     { assert (sq : Rabs x * Rabs x = x * x).
       { rewrite <- (Rabs_mult x x). exact (Rabs_pos_eq _ (Rle_0_sqr x)). }
-      rewrite <- sq. ring_paths. }
+      rewrite <- sq. cring_paths. }
     rewrite e in b. linarith.
   Qed.
 
@@ -162,13 +162,13 @@ Section NormalTrig.
     { intro x.
       refine (transport (derivable_pt_lim _ x) _
                 (derivable_pt_lim_mult _ _ x _ _ (hd x) (derivable_std_normal x))).
-      unfold w. ring_paths. }
+      unfold w. cring_paths. }
     pose proof (bounded_times_normal u 1 hu) as [l1 l2].
     pose proof (improper_of_limits _ _ cw dw 0 0 l1 l2) as hi.
     assert (gi : IsIntegrable (pmeasure N) w) by (unfold w; exact _).
     pose proof (expectation_density (normal_density 0 1 Rlt_0_1) w (gi := gi) (0 - 0) hi) as e.
     unfold w in e. rewrite (expectation_plus N u' (fun x => - (x * u x))), expectation_opp in e.
-    assert (z : (0 : R) - 0 = 0) by ring_paths. rewrite z in e.
+    assert (z : (0 : R) - 0 = 0) by cring_paths. rewrite z in e.
     linarith.
   Qed.
 
@@ -183,7 +183,7 @@ Section NormalTrig.
                          (derivable_pt_lim_comp (fun y => t * y) sin x _ _
                             (derivable_pt_lim_scal t _ x _ (derivable_pt_lim_id x))
                             (derivable_pt_lim_sin (t * x)))).
-      ring_paths.
+      cring_paths.
     - intro x. exact (continuity_pt_mult _ _ x (continuity_pt_const t x)
                         (continuity_pt_scale cos continuity_pt_cos t x)).
     - intro x. exact (sin_abs_le _).
@@ -203,7 +203,7 @@ Section NormalTrig.
                          (derivable_pt_lim_comp (fun y => t * y) cos x _ _
                             (derivable_pt_lim_scal t _ x _ (derivable_pt_lim_id x))
                             (derivable_pt_lim_cos (t * x)))).
-      ring_paths.
+      cring_paths.
     - intro x. exact (continuity_pt_opp _ x (continuity_pt_mult _ _ x (continuity_pt_const t x)
                         (continuity_pt_scale sin continuity_pt_sin t x))).
     - intro x. exact (cos_abs_le _).
@@ -230,7 +230,7 @@ Section NormalTrig.
                  (derivable_pt_lim_mult (fun u => u) (fun _ => x) s _ _ (derivable_pt_lim_id s)
                     (derivable_pt_lim_const x s))
                  (hg (s * x)))).
-    ring_paths.
+    cring_paths.
   Qed.
 
   (** [ψ'(t) = - t ψ(t)] for [ψ(t) = E cos (t Z)]. *)
@@ -252,7 +252,7 @@ Section NormalTrig.
     refine (transport (derivable_pt_lim _ t) _ d).
     change (expectation N (fun x => - sin (t * x) * x)
             = - (t * expectation N (fun x => cos (t * x)))).
-    rewrite <- stein_sin, <- expectation_opp. apply ap. apply path_forall. intro x. ring_paths.
+    rewrite <- stein_sin, <- expectation_opp. apply ap. apply path_forall. intro x. cring_paths.
   Qed.
 
   (** [χ'(t) = - t χ(t)] for [χ(t) = E sin (t Z)]. *)
@@ -273,7 +273,7 @@ Section NormalTrig.
     refine (transport (derivable_pt_lim _ t) _ d).
     change (expectation N (fun x => cos (t * x) * x)
             = - (t * expectation N (fun x => sin (t * x)))).
-    rewrite <- stein_cos. apply ap. apply path_forall. intro x. ring_paths.
+    rewrite <- stein_cos. apply ap. apply path_forall. intro x. cring_paths.
   Qed.
 
   (** * 5. The two expectations *)
@@ -281,7 +281,7 @@ Section NormalTrig.
   Local Lemma normal_expect_at_0 (g : R -> R) : expectation N (fun x => g (0 * x)) = g 0.
   Proof.
     assert (e : (fun x : R => g (0 * x)) = (fun _ => g 0)).
-    { apply path_forall; intro x. assert (z : 0 * x = 0) by ring_paths. rewrite z. reflexivity. }
+    { apply path_forall; intro x. assert (z : 0 * x = 0) by cring_paths. rewrite z. reflexivity. }
     rewrite e. exact (expectation_const N (g 0)).
   Qed.
 
@@ -290,14 +290,14 @@ Section NormalTrig.
   Proof.
     refine (gaussian_ode (fun s => expectation N (fun x => cos (s * x))) normal_cos_derivative t
             @ _).
-    cbv beta. rewrite (normal_expect_at_0 cos), cos_0. ring_paths.
+    cbv beta. rewrite (normal_expect_at_0 cos), cos_0. cring_paths.
   Qed.
 
   Theorem normal_expect_sin (t : R) : expectation N (fun x => sin (t * x)) = 0.
   Proof.
     refine (gaussian_ode (fun s => expectation N (fun x => sin (s * x))) normal_sin_derivative t
             @ _).
-    cbv beta. rewrite (normal_expect_at_0 sin), sin_0. ring_paths.
+    cbv beta. rewrite (normal_expect_at_0 sin), sin_0. cring_paths.
   Qed.
 
   (** * 6. Examples *)

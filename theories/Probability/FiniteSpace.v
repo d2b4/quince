@@ -24,10 +24,10 @@
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets Operations Notations Orders
-  Monoid Ring.
+  Monoid Ring CRingTactic CFieldTactic.
 From Quince.Combinatorics Require Import FiniteTypes ListSum FinSumPermute
   FiniteSum FiniteSumRing.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
+From Quince.Reals Require Import Axioms Derived Order Inequalities.
 Local Open Scope hierarchy_scope.
 
 (** * 1. Sums of reals over a finite type *)
@@ -106,7 +106,7 @@ Section Events.
   Theorem prob_or_and (E F : event) : prob (ev_or E F) + prob (ev_and E F) = prob E + prob F.
   Proof.
     unfold prob. refine ((fsum_plus _ _)^ @ fsum_ext _ _ (fun w => _) @ fsum_plus _ _).
-    unfold ev_or, ev_and. destruct (E w), (F w); cbn; ring_paths.
+    unfold ev_or, ev_and. destruct (E w), (F w); cbn; cring_paths.
   Qed.
 
   Corollary prob_disjoint (E F : event) (h : forall w, andb (E w) (F w) = false)
@@ -121,8 +121,8 @@ Section Events.
   Proof.
     assert (e : prob (ev_not E) + prob E = 1).
     { unfold prob. refine ((fsum_plus _ _)^ @ fsum_ext _ _ (fun w => _) @ fp_mass_sum P).
-      unfold ev_not. destruct (E w); cbn; ring_paths. }
-    refine (_ @ ap (fun w => w - prob E) e). ring_paths.
+      unfold ev_not. destruct (E w); cbn; cring_paths. }
+    refine (_ @ ap (fun w => w - prob E) e). cring_paths.
   Qed.
 
 End Events.
@@ -135,8 +135,8 @@ Proof.
             (Build_IsFinProbMass _ _ _
                (fun _ => Rlt_le_incl _ _ (Rinv_pos _ (INR_S_pos n))) _)).
   refine (fsum_const _ @ ap (fun w => w * _) (INR_of_nat _)^ @ _).
-  change (INR n.+1 / INR n.+1 = 1). pose proof (INR_S_pos n) as p. field_paths.
-  exact (Rlt_Req_neq' _ p).
+  change (INR n.+1 / INR n.+1 = 1). pose proof (INR_S_pos n) as p. cfield_paths.
+  exact (Rlt_neq _ p).
 Defined. (* data: its value is computed with *)
 
 Example uniform_space_mass (n : nat) (k : Fin (S n)) : fp_mass (uniform_space n) k = / INR (S n)
