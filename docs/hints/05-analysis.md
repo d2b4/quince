@@ -566,10 +566,10 @@ Forms here. Families and degree parts are row (c)'s.
 - `Complex/CPsIdentity.C_ps_identity` and `C_ps_unique`: the identity
   theorem and uniqueness of coefficients for complex power series in
   one variable, the model for `ps_identity`. `Analysis/` may not
-  import `Complex/`, and no real version exists.
+  import `Complex/`; the real version is `Analysis/PsIdentity`
+  (landed with (d2), 2026-11-17).
 
-Absent: every declaration of this row; the real one-variable
-identity theorem; substitution of power series in any number of
+Absent: substitution of power series in any number of
 variables.
 
 **Obstacles.**
@@ -732,7 +732,10 @@ of Lemma 4.
 4. `ps_identity_seq`: if `Σ_n d_n tⁿ = F (t)` for `|t| < s`, and
    `F (t_k) = 0` at points `t_k ≠ 0` with `t_k → 0`, then `d_n = 0`
    for all `n` (the real `C_ps_identity`; `ps_identity` is a
-   corollary). `analytic_identity_interval`: step 3 for `φ`.
+   corollary). Landed 2026-11-17 with (d2) as
+   `Analysis/PsIdentity.ps_identity_seq` (zeros `u m` with
+   `|u m| < s`), with `ps_identity` and `ps_unique`.
+   `analytic_identity_interval`: step 3 for `φ`.
    `analytic_identity_convex`: H4.
 
 **Already in Quince.**
