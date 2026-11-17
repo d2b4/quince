@@ -2692,6 +2692,1175 @@ from `compact_c_interval`, and the least radius by `PicardUnique.fin_common_radi
 chapter title from Wikipedia's contents list; the statements typechecked
 at `05b6a89`.
 
+## Picard–Lindelöf (g2a)
+
+This section and the next five, to (g3b5), are six absent rows of the
+Picard–Lindelöf and dependence family. Each continues the hint "Picard–Lindelöf in `C [a, b]`" in `docs/hints/23-calculus.md`, whose
+landing notes for (g1)–(g3b2a) these sections build on and do not repeat. The
+statements sit in sections over `` `{Funext} `{ExcludedMiddle} {n : nat} ``,
+`V := fvec (R := R) n`, `nV := inner_norm dot`, as `Differential/PicardMap`'s
+files do.
+
+Works read for the six:
+
+- G. Teschl, *Ordinary Differential Equations and Dynamical Systems*, the
+  author's preliminary version of the AMS book, the copy the Picard files cite (preface
+  dated April 2012). Cited as "Teschl" by printed page. Printed page =
+  PDF page − 11, confirmed on PDF pp. 47–59 (PDF p. 49 is printed p. 38, PDF
+  p. 59 is printed p. 48).
+- C.-L. Wang, *Banach Calculus*, NTU lecture notes (2012). Printed page = PDF
+  page, confirmed on PDF p. 13. Used only for the reduction to autonomous
+  fields (4.3) and the `Cᵖ` induction (4.4).
+
+Every formula attributed to Teschl was read on the rendered page. A block
+headed "in a section over ..." states its lemmas inside that section, so
+the section variables are hypotheses of each lemma.
+
+Three facts shape all six hints.
+
+- **The factor `n`.** Quince's Picard files integrate coordinatewise and bound
+  the Euclidean norm by the sum of the coordinates
+  (`Hilbert.norm_le_sum_coord`), so their estimates carry a factor `n` that
+  Teschl's lack. (g2a)'s first sub-node proves the sharp bound
+  `‖∫ g‖ ≤ |∫ ‖g‖|` (`integral_vec_norm_le`), by Cauchy–Schwarz. Teschl's
+  `T₀ = min {T, δ / M}` needs it; the other rows may use it or keep `n L`.
+- **Global existence is missing.** (g2) is local, with
+  `T₀ = picard_time`. Teschl removes the condition `T₀ < 1/L` with
+  Weissinger's theorem (section 2.3), and the same argument gives his
+  Corollary 2.6, existence on the whole interval for a field Lipschitz in `x`
+  on all of `[t₀, T] × Rⁿ`. (g2a)'s first sub-node proves it, and (g3b3) needs
+  it for the linear variational equation.
+- **`Cᵏ` on `Rⁿ` is present.** `Differential/CkOn`'s `IsCkMapOn`, with
+  `Tensor/IteratedPartialsOpen`'s families of iterated partials, states
+  Teschl's Theorem 2.10 on `Rⁿ⁺¹` and `Rⁿ⁺²` without the Banach
+  higher-derivatives row.
+
+Order of work: (g2a) and (g3a1) and (g3a2) have every prerequisite in Quince;
+(g3b3) needs only (g2a)'s first sub-node (g2a1); (g3b4) is blocked and (g3b5)
+is blocked behind it. No row here has a complete proof in its source that a
+session could simply follow: Teschl leaves (2.36) and (2.38) as exercises
+(Problems 2.11 and 2.12, p. 48) and the uniqueness in Theorem 2.2 to a later
+theorem, so every row gets a full hint (short for the two blocked rows).
+
+Continues "Picard–Lindelöf in `C [a, b]`". Ready: its prerequisite (g2) is
+present.
+
+**Statements.** Teschl, section 2.2. The IVP is (2.10), p. 36:
+`ẋ = f(t, x)`, `x(t₀) = x₀`, `f ∈ C(U, Rⁿ)`, `U` open in `Rⁿ⁺¹`,
+`(t₀, x₀) ∈ U`. "Locally Lipschitz continuous in the second argument,
+uniformly with respect to the first" is defined on p. 37: for every compact
+`V₀ ⊂ U` the number (2.18), `L = sup_{(t,x) ≠ (t,y) ∈ V₀} |f(t,x) - f(t,y)| / |x - y|`,
+is finite.
+
+- F1. Theorem 2.2 (Picard–Lindelöf), first paragraph, p. 38: for `f` as above,
+  locally Lipschitz in `x` uniformly in `t`, there is a unique local solution
+  `x̄ ∈ C¹(I)` of (2.10), `I` some interval around `t₀`.
+- F2. Theorem 2.2, second paragraph, p. 38: if
+  `V = [t₀, t₀ + T] × B̄_δ(x₀) ⊂ U` and `M` is the maximum of `|f|` on `V`,
+  the solution exists at least on `[t₀, t₀ + T₀]` and stays in `B̄_δ(x₀)`,
+  with `T₀ = min{T, δ/M}`; the analogous result holds on `[t₀ - T, t₀]`. (On
+  p. 37, `δ/M` is read as `∞` when `M = 0`.)
+- F3. Corollary 2.6, p. 41: if `[t₀, T] × Rⁿ ⊂ U` and `∫_{t₀}^T L(t) dt < ∞`
+  with `L(t) = sup_{x ≠ y ∈ Rⁿ} |f(t,x) - f(t,y)| / |x - y|` (2.32), then `x̄`
+  is defined on all of `[t₀, T]`. Proved on p. 41 from Theorem 2.5, p. 40,
+  whose estimate (2.29) is
+  `|Kᵐ(x)(t) - Kᵐ(y)(t)| ≤ L₁(t)ᵐ/m! sup_{0≤s≤t} |x(s) - y(s)|` with
+  `L₁(t) = ∫₀ᵗ L(s) ds` (defined at the top of p. 41), through Weissinger's
+  Theorem 2.4, p. 39, or Problem 2.10, p. 42 (if `Kⁿ` is a contraction, its
+  fixed point is one of `K`).
+
+The proof on p. 38 says the contraction argument of p. 37 needs `T₀ < L⁻¹` and
+that "That this condition is indeed superfluous will be shown in the next
+section." So Teschl's proof of F2 is section 2.3's.
+
+The Quince forms depart from Teschl's on purpose:
+
+- `U` is a predicate `R -> V -> Type` and `f` is total; continuity is asked at
+  the points of `U` (`IsContinuousFieldAt`), which for a total `f` on an open
+  `U` is continuity of `f` restricted to `U`.
+- The Lipschitz hypothesis is `IsLocallyLipschitzField U f`: `f` is Lipschitz
+  in `x` on every closed box `[c, d] × B̄_ρ(z)` inside `U`. Boxes are compact,
+  so every `f` satisfying Teschl's hypothesis satisfies this one.
+- `M` is any bound of `|f|` on the box, not its maximum, and `T₀` enters as
+  `M (d - t₀) ≤ δ` and `M (t₀ - c) ≤ δ`. With `c = t₀`, `d = t₀ + T₀`, this
+  is Teschl's `T₀ ≤ δ/M`, including `M = 0`; `picard_lindelof_teschl` takes
+  `T₀ = min{T, δ/M}` itself, for `M > 0`.
+- Forward and backward are one box `[c, d]` with `c ≤ t₀ ≤ d`.
+- "`x̄ ∈ C¹(I)`" is kept as `solves_ivp_on`: a two-sided derivative at every
+  point of `[c, d]`. Continuity of the derivative `t ↦ f(t, x̄ t)` is not
+  stated; it follows from continuity of `f` on `U`.
+
+**Route.**
+
+1. Problem 2.10 in `Topology/`: if the iterate `Kᵐ` is a contraction of a
+   complete metric space, its fixed point `x` is fixed by `K`, since `K x` is
+   another fixed point of `Kᵐ`. A fixed point of `K` is one of `Kᵐ`, so it is
+   unique, and the type of fixed points is a proposition, as
+   `ishprop_fixed_point` shows for `K` itself.
+2. `cᵐ/m! < 1` for some `m`: by `exp_term_S`, once `m + 1 ≥ 2c` each further
+   factor `c/(m+1)` is at most `1/2`. The Archimedean axiom gives such an `m`
+   merely, which is enough: step 6 lands in a proposition.
+3. The sharp bound `‖∫ₐᵗ g‖ ≤ |∫ₐᵗ ‖g‖|`, coordinatewise integrals: with
+   `v = ∫ₐᵗ g`, `‖v‖² = Σᵢ vᵢ ∫ₐᵗ gᵢ = ∫ₐᵗ ⟨v, g(s)⟩ ≤ ‖v‖ |∫ₐᵗ ‖g‖|`
+   (`inner_abs_le_norm`), then divide by `‖v‖` (or compare squares).
+4. The Picard map from an inner time `t₀ ∈ [a, b]`:
+   `K x t = x₀ + (P x t - P x t₀)`, with `PicardMap.picard_int` as `P`. A
+   fixed point solves the IVP on `[a, b]` two-sided, as in
+   `picard_fixed_solves`.
+5. For `f` `L`-Lipschitz in `x` on `[a, b] × Rⁿ`: induction on `m` with step 3
+   and `∫_{t₀}^t |s - t₀|ᵐ ds = ± |t - t₀|ᵐ⁺¹/(m+1)` gives
+   `‖Kᵐ x t - Kᵐ y t‖ ≤ (L |t - t₀|)ᵐ/m! ‖x - y‖`, Teschl's (2.29) with
+   `L₁(t) = L |t - t₀|`. So `Kᵐ` contracts with constant `(L (b - a))ᵐ/m!`.
+6. Global existence (F3, two-sided, constant `L`): eliminate step 2's `merely`
+   into the proposition of step 1 and apply step 4.
+7. The box: the radial retraction
+   `ρ y = x₀ + (δ / max(δ, ‖y - x₀‖)) (y - x₀)` maps `Rⁿ` onto `B̄_δ(x₀)`, fixes
+   the ball and is `2`-Lipschitz (case split on `‖y - x₀‖ ≤ δ`). The field
+   `f̃(t, y) = f(clamp c d t, ρ y)` is jointly continuous everywhere,
+   bounded by `M` and `2L`-Lipschitz in `y`, and equals `f` on the box.
+8. F2: step 6 for `f̃` gives `X`; `‖X t - x₀‖ ≤ M |t - t₀| ≤ δ` by step 3, so
+   `X` stays in the box, where `f̃ = f`.
+9. Uniqueness near one point: from `(t₁, y₁) ∈ U` take a box inside `U`
+   (`IsOpenRegion`) and its Lipschitz constant (`IsLocallyLipschitzField`);
+   by continuity both solutions stay in the half box for a time `h`, where they
+   solve the box field, and `ivp_unique_lipschitz` makes them equal there.
+10. Uniqueness forward on `[t₀, d]`: continuous induction on the set of `t`
+    up to which `X = Y`, with `Reals/Completeness.completeness` and
+    `Rle_lt_dec`, as in `Analysis/IncrementBound`'s `increment_ge_eps`; step 9
+    at the least upper bound. Backward: reflect time about `t₀`.
+11. F1: `IsOpenRegion` gives a box of radius `r` in `U`; continuity at
+    `(t₀, x₀)` with `ε = 1` gives a radius on whose box
+    `|f| ≤ |f(t₀, x₀)| + 1 =: M`, with no extreme value theorem; take the
+    closed box of half that radius, `L` from `IsLocallyLipschitzField`, and
+    `T₀` with `M T₀ ≤ δ`; then step 8, and steps 9–10 for uniqueness.
+
+**Lemmas in build order.**
+
+Sub-node (g2a1).
+
+L1–L3. Problem 2.10: a map with a contracting iterate has a unique fixed point.
+
+```coq
+Section IterContraction.
+  Context `{Funext} {X : Type} (d : X -> X -> R) `{!IsMetric d} `{!IsComplete d}
+    (f : X -> X) (m : nat) (k : R) (hc : IsContraction d k (fun x => nat_iter m f x)).
+  Theorem banach_fixed_point_iter (h : merely X) : {x : X & f x = x}.
+  Lemma fixed_point_unique_iter (x y : X) (hx : f x = x) (hy : f y = y) : x = y.
+  Global Instance ishprop_fixed_point_iter : IsHProp {x : X & f x = x}.
+End IterContraction.
+```
+
+L4. For `c ≥ 0`, some `m` has `cᵐ/m! < 1`.
+
+```coq
+Lemma exp_term_small (c : R) (c0 : 0 ≤ c) : merely {m : nat & pow c m / Rfact m < 1}.
+(** At [m = 2] the quotient is [c (c 1) / 2!]: [pow] unfolds as expected. *)
+Example exp_term_small_two (c : R) : pow c 2 / Rfact 2 = c * (c * 1) / Rfact 2 := idpath.
+```
+
+L5. A solution through `(t₀, x₀)` on `[a, b]`, two-sided; at `t₀ = a` it is
+`solves_ivp`.
+
+```coq
+Definition solves_ivp_on `{Funext} {n : nat} (f : R -> fvec (R := R) n -> fvec (R := R) n)
+  (a b t0 : R) (x0 : fvec (R := R) n) (X : R -> fvec (R := R) n) : Type
+  := (X t0 = x0)
+     * (forall (t : R) (i : Fin n), a ≤ t -> t ≤ b -> derivable_pt_lim (fun s => X s i) t (f t (X t) i)).
+Example solves_ivp_on_left `{Funext} {n : nat} (f : R -> fvec (R := R) n -> fvec (R := R) n)
+  (a b : R) (x0 : fvec (R := R) n) (X : R -> fvec (R := R) n)
+  : solves_ivp_on f a b a x0 X = solves_ivp f a b x0 X
+  := idpath.
+```
+
+L6. `‖∫ₐᵗ g‖ ≤ |∫ₐᵗ ‖g‖|`, the integral taken coordinatewise.
+
+```coq
+(* in a section over `{Funext} `{ExcludedMiddle} {n : nat} *)
+Theorem integral_vec_norm_le (g : R -> V) (cg : forall i x, continuity_pt (fun s => g s i) x)
+  (cn : forall x, continuity_pt (fun s => nV (g s)) x) (a t : R)
+  : nV (fun i => primitive (fun s => g s i) (cg i) a t)
+    ≤ Rabs (primitive (fun s => nV (g s)) cn a t).
+```
+
+L7–L14. The Picard map from `t₀`, its bound without `n`, Teschl's (2.29) with
+constant `L`, and Corollary 2.6.
+
+```coq
+(* in a section over `{Funext} `{ExcludedMiddle} {n : nat} (a b : R) (hab : a ≤ b),
+   I := {s : R & closed_interval a b s}, dI := sub_dist Rdist (closed_interval a b),
+   C := CMap dI nV, nC := sup_norm Rabs dI nV (compact_c_interval a b),
+   with PicardLindelof's local instances isnormed_V, iscomplete_V, isbanach_C,
+   and (f : R -> V -> V) (cf : IsContinuousField f) (t0 : I) (x0 : V),
+   P := picard_int a b hab f cf *)
+Definition picard_from_fun (x : C) (t : I) : V := x0 + (P x t.1 - P x t0.1).
+Lemma continuous_picard_from_fun (x : C)
+  : @IsContinuous I V (open_metric dI) (open_metric (norm_dist nV)) (picard_from_fun x).
+Definition picard_from (x : C) : C
+  := Build_ContinuousMap I V _ _ (picard_from_fun x) (continuous_picard_from_fun x).
+Lemma picard_from_start (x : C) : picard_from x t0 = x0.
+Proof.
+  change (x0 + (P x t0.1 - P x t0.1) = x0).
+  rewrite (group_inv_r (op := plus)). exact (monoid_unit_r (op := plus) x0).
+Qed.
+Lemma picard_from_bound (M : R) (hM : forall t y, a ≤ t -> t ≤ b -> nV (f t y) ≤ M)
+  (x : C) (t : I) : nV (picard_from x t - x0) ≤ M * Rabs (t.1 - t0.1).
+(* with (L : R) (L0 : 0 ≤ L)
+   (hL : forall t y z, a ≤ t -> t ≤ b -> nV (f t y - f t z) ≤ L * nV (y - z)) *)
+Lemma picard_from_iter_le (m : nat) (x y : C) (t : I)
+  : nV (nat_iter m picard_from x t - nat_iter m picard_from y t)
+    ≤ pow (L * Rabs (t.1 - t0.1)) m / Rfact m * nC (x - y).
+Lemma picard_from_iter_contraction (m : nat) (hm : pow (L * (b - a)) m / Rfact m < 1)
+  : IsContraction (norm_dist nC) (pow (L * (b - a)) m / Rfact m) (fun x => nat_iter m picard_from x).
+Theorem picard_from_fixed_point : {x : C & picard_from x = x}.
+Definition picard_from_sol (x : C) (s : R) : V := x0 + (P x s - P x t0.1).
+Theorem picard_from_fixed_solves (x : C) (hx : picard_from x = x)
+  : solves_ivp_on f a b t0.1 x0 (picard_from_sol x).
+(** Teschl's Corollary 2.6, two-sided, with a constant [L]. *)
+Theorem picard_global : {X : R -> V & solves_ivp_on f a b t0.1 x0 X}.
+```
+
+Sub-node (g2a2).
+
+L15. Joint continuity at one point; `IsContinuousField` is it at every point.
+
+```coq
+Definition IsContinuousFieldAt `{Funext} {n : nat} (f : R -> fvec (R := R) n -> fvec (R := R) n)
+  (t : R) (y : fvec (R := R) n) : Type
+  := forall e : R, 0 < e
+     -> merely {r : R & (0 < r) * (forall (s : R) (z : fvec (R := R) n), Rdist t s < r
+                                     -> inner_norm dot (y - z) < r
+                                     -> inner_norm dot (f t y - f s z) < e)}%type.
+Example iscontinuousfield_at `{Funext} {n : nat} (f : R -> fvec (R := R) n -> fvec (R := R) n)
+  : IsContinuousField f = forall t y, IsContinuousFieldAt f t y
+  := idpath.
+```
+
+L16–L19. The radial retraction onto `B̄_δ(x₀)`.
+
+```coq
+(* in a section over `{Funext} {n : nat} *)
+Definition ball_retract (x0 : V) (delta : R) (y : V) : V
+  := x0 + scalar (delta / Rmax delta (nV (y - x0))) (y - x0).
+(* with (x0 : V) (delta : R) (delta0 : 0 < delta) *)
+Example ball_retract_center : ball_retract x0 delta x0 = x0.
+Proof.
+  unfold ball_retract. rewrite (group_inv_r (op := plus) x0), (scalar_zero_r (R := R)).
+  exact (monoid_unit_r (op := plus) x0).
+Qed.
+Lemma ball_retract_in (y : V) : nV (ball_retract x0 delta y - x0) ≤ delta.
+Lemma ball_retract_id (y : V) (hy : nV (y - x0) ≤ delta) : ball_retract x0 delta y = y.
+Lemma ball_retract_lipschitz (y z : V)
+  : nV (ball_retract x0 delta y - ball_retract x0 delta z) ≤ 2 * nV (y - z).
+```
+
+L20–L24. The field read on the box `[c, d] × B̄_δ(x₀)`.
+
+```coq
+Definition box_field (f : R -> V -> V) (c d : R) (t : R) (y : V) : V
+  := f (clamp c d t) (ball_retract x0 delta y).
+(* with (f : R -> V -> V) (c d : R) (hcd : c ≤ d) *)
+Lemma box_field_eq (t : R) (y : V) (t1 : c ≤ t) (t2 : t ≤ d) (hy : nV (y - x0) ≤ delta)
+  : box_field f c d t y = f t y.
+Lemma box_field_continuous
+  (cf : forall t y, c ≤ t -> t ≤ d -> nV (y - x0) ≤ delta -> IsContinuousFieldAt f t y)
+  : IsContinuousField (box_field f c d).
+Lemma box_field_bound (M : R)
+  (hM : forall t y, c ≤ t -> t ≤ d -> nV (y - x0) ≤ delta -> nV (f t y) ≤ M)
+  (t : R) (y : V) : nV (box_field f c d t y) ≤ M.
+Lemma box_field_lipschitz (L : R) (L0 : 0 ≤ L)
+  (hL : forall t y z, c ≤ t -> t ≤ d -> nV (y - x0) ≤ delta -> nV (z - x0) ≤ delta
+        -> nV (f t y - f t z) ≤ L * nV (y - z))
+  (t : R) (y z : V) : nV (box_field f c d t y - box_field f c d t z) ≤ 2 * L * nV (y - z).
+```
+
+L25–L27. F2, two-sided; Teschl's `T₀` (the time lemma is proved).
+
+```coq
+Theorem picard_lindelof_box `{Funext} `{ExcludedMiddle} {n : nat}
+  (f : R -> fvec (R := R) n -> fvec (R := R) n) (c d t0 : R) (x0 : fvec (R := R) n)
+  (delta M L : R) (ct : c ≤ t0) (td : t0 ≤ d) (delta0 : 0 < delta) (M0 : 0 ≤ M) (L0 : 0 ≤ L)
+  (cf : forall t y, c ≤ t -> t ≤ d -> inner_norm dot (y - x0) ≤ delta -> IsContinuousFieldAt f t y)
+  (hM : forall t y, c ≤ t -> t ≤ d -> inner_norm dot (y - x0) ≤ delta
+        -> inner_norm dot (f t y) ≤ M)
+  (hL : forall t y z, c ≤ t -> t ≤ d -> inner_norm dot (y - x0) ≤ delta
+        -> inner_norm dot (z - x0) ≤ delta
+        -> inner_norm dot (f t y - f t z) ≤ L * inner_norm dot (y - z))
+  (hd : M * (d - t0) ≤ delta) (hc : M * (t0 - c) ≤ delta)
+  : {X : R -> fvec (R := R) n
+     & solves_ivp_on f c d t0 x0 X * (forall t, c ≤ t -> t ≤ d -> inner_norm dot (X t - x0) ≤ delta)}%type.
+Lemma teschl_time_ball (T delta M : R) (M0 : 0 < M) : M * Rmin T (delta / M) ≤ delta.
+Proof.
+  refine (Rle_trans _ _ _ (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ M0) (Rmin_r T (delta / M))) _).
+  assert (e : M * (delta / M) = delta) by (field_paths; exact (Rlt_Req_neq' _ M0)).
+  rewrite e. exact (Rle_refl _).
+Qed.
+Corollary picard_lindelof_teschl `{Funext} `{ExcludedMiddle} {n : nat}
+  (f : R -> fvec (R := R) n -> fvec (R := R) n) (t0 : R) (x0 : fvec (R := R) n)
+  (T delta M L : R) (T0 : 0 < T) (delta0 : 0 < delta) (M0 : 0 < M) (L0 : 0 ≤ L)
+  (cf : forall t y, t0 ≤ t -> t ≤ t0 + T -> inner_norm dot (y - x0) ≤ delta
+        -> IsContinuousFieldAt f t y)
+  (hM : forall t y, t0 ≤ t -> t ≤ t0 + T -> inner_norm dot (y - x0) ≤ delta
+        -> inner_norm dot (f t y) ≤ M)
+  (hL : forall t y z, t0 ≤ t -> t ≤ t0 + T -> inner_norm dot (y - x0) ≤ delta
+        -> inner_norm dot (z - x0) ≤ delta
+        -> inner_norm dot (f t y - f t z) ≤ L * inner_norm dot (y - z))
+  : {X : R -> fvec (R := R) n
+     & solves_ivp_on f t0 (t0 + Rmin T (delta / M)) t0 x0 X
+       * (forall t, t0 ≤ t -> t ≤ t0 + Rmin T (delta / M) -> inner_norm dot (X t - x0) ≤ delta)}%type.
+```
+
+Sub-node (g2a3).
+
+L28–L29. Open regions of `R × Rⁿ` and Teschl's local Lipschitz condition, on
+boxes.
+
+```coq
+(* in a section over `{Funext} {n : nat} *)
+Definition IsOpenRegion (U : R -> V -> Type) : Type
+  := forall t y, U t y
+     -> merely {r : R & (0 < r)
+                        * (forall s z, Rabs (s - t) ≤ r -> nV (z - y) ≤ r -> U s z)}%type.
+Definition IsLocallyLipschitzField (U : R -> V -> Type) (f : R -> V -> V) : Type
+  := forall (c d : R) (z : V) (rho : R),
+     (forall t y, c ≤ t -> t ≤ d -> nV (y - z) ≤ rho -> U t y)
+     -> merely {L : R & (0 ≤ L)
+          * (forall t y w, c ≤ t -> t ≤ d -> nV (y - z) ≤ rho -> nV (w - z) ≤ rho
+             -> nV (f t y - f t w) ≤ L * nV (y - w))}%type.
+Example isopenregion_full `{Funext} {n : nat}
+  : IsOpenRegion (n := n) (fun _ _ => Unit).
+Proof. intros t y _. exact (tr (1; (Rlt_0_1, fun _ _ _ _ => tt))). Qed.
+```
+
+L30–L33. Time reflection about `t₀`, `s ↦ t₀ + t₀ - s` (written without the
+numeral `2`), and the hypotheses it preserves.
+
+```coq
+Lemma solves_ivp_on_reflect (f : R -> V -> V) (c d t0 : R) (x0 : V) (X : R -> V)
+  (hX : solves_ivp_on f c d t0 x0 X)
+  : solves_ivp_on (fun s y => - f (t0 + t0 - s) y) (t0 + t0 - d) (t0 + t0 - c) t0 x0
+      (fun s => X (t0 + t0 - s)).
+Lemma isopenregion_reflect (U : R -> V -> Type) (oU : IsOpenRegion U) (t0 : R)
+  : IsOpenRegion (fun s y => U (t0 + t0 - s) y).
+Lemma islocallylipschitzfield_reflect (U : R -> V -> Type) (f : R -> V -> V)
+  (lf : IsLocallyLipschitzField U f) (t0 : R)
+  : IsLocallyLipschitzField (fun s y => U (t0 + t0 - s) y) (fun s y => - f (t0 + t0 - s) y).
+Lemma iscontinuousfieldat_reflect (f : R -> V -> V) (t0 s : R) (y : V)
+  (cf : IsContinuousFieldAt f (t0 + t0 - s) y)
+  : IsContinuousFieldAt (fun s y => - f (t0 + t0 - s) y) s y.
+```
+
+L34–L37. Uniqueness among all solutions with graphs in `U` (F1's "unique"),
+and F1's local existence.
+
+```coq
+(* with `{ExcludedMiddle} (U : R -> V -> Type) (oU : IsOpenRegion U) (f : R -> V -> V)
+   (cf : forall t y, U t y -> IsContinuousFieldAt f t y) (lf : IsLocallyLipschitzField U f) *)
+Lemma ivp_unique_near (t1 d : R) (t1d : t1 < d) (y1 : V) (u1 : U t1 y1) (X Y : R -> V)
+  (hX : forall t i, t1 ≤ t -> t ≤ d -> derivable_pt_lim (fun s => X s i) t (f t (X t) i))
+  (hY : forall t i, t1 ≤ t -> t ≤ d -> derivable_pt_lim (fun s => Y s i) t (f t (Y t) i))
+  (e1 : X t1 = y1) (e2 : Y t1 = y1)
+  : merely {h : R & (0 < h) * (t1 + h ≤ d) * (forall t, t1 ≤ t -> t ≤ t1 + h -> X t = Y t)}%type.
+Lemma ivp_unique_forward (t0 d : R) (x0 : V) (X Y : R -> V)
+  (hX : solves_ivp_on f t0 d t0 x0 X) (hY : solves_ivp_on f t0 d t0 x0 Y)
+  (gX : forall t, t0 ≤ t -> t ≤ d -> U t (X t)) (gY : forall t, t0 ≤ t -> t ≤ d -> U t (Y t))
+  (t : R) (t1 : t0 ≤ t) (t2 : t ≤ d)
+  : X t = Y t.
+Theorem ivp_unique_local (c d t0 : R) (x0 : V) (X Y : R -> V)
+  (hX : solves_ivp_on f c d t0 x0 X) (hY : solves_ivp_on f c d t0 x0 Y)
+  (gX : forall t, c ≤ t -> t ≤ d -> U t (X t)) (gY : forall t, c ≤ t -> t ≤ d -> U t (Y t))
+  (ct : c ≤ t0) (td : t0 ≤ d) (t : R) (t1 : c ≤ t) (t2 : t ≤ d)
+  : X t = Y t.
+Theorem picard_lindelof_local (t0 : R) (x0 : V) (u0 : U t0 x0)
+  : merely {T0 : R & {X : R -> V & (0 < T0) * solves_ivp_on f (t0 - T0) (t0 + T0) t0 x0 X
+                                 * (forall t, t0 - T0 ≤ t -> t ≤ t0 + T0 -> U t (X t))}}%type.
+```
+
+Tests, by hand in exact arithmetic. (a) Problem 2.9, p. 42: `ẋ = x²`,
+`x(0) = x₀ = 1`, `δ = 1`, `T = 1`: `M = (x₀ + δ)² = 4`, `T₀ = min{1, 1/4} = 1/4`;
+the solution `x(t) = 1/(1 - t)` gives `x(1/4) - x₀ = 1/3 ≤ δ`, and blows up only
+at `t = 1 > T₀`. With (g2)'s `picard_time` at `n = 1` (`L = 2(x₀ + δ) = 4`) the
+time is `min{1, 1/5, 1/5} = 1/5`, so F2's `T₀` is the larger. (b) L13 is sharp: for
+`f(t, x) = L x` on `R` and `x - y` constant `c`, `Kᵐ x - Kᵐ y = c (L t)ᵐ/m!`
+from `t₀ = 0`. (c) L19: in `R` with `x₀ = 0`, `δ = 1`, `y = 2`, `z = 1/2`:
+`|ρ y - ρ z| = 1/2 ≤ 2 · 3/2`. (d) L4: `c = 3` needs `m = 7`
+(`3⁷/7! = 2187/5040 < 1`; `3⁶/6! = 729/720 > 1`).
+
+**Already in Quince.**
+
+- `Differential/PicardMap`: `IsContinuousField`, `ext`, `integrand`,
+  `picard_int` (the coordinatewise primitive from `a`), `picard_int_norm_le`
+  (the bound with `n`), `continuous_picard_fun` (the model for L8).
+  `Differential/PicardBounds`: `solves_ivp`, `picard_int_riemann`,
+  `picard_sol`, `picard_fixed_solves` (the model for L13), `InBall`.
+- `Differential/PicardLindelof`: `picard_lindelof_ball`, `picard_lindelof`,
+  `picard_time`; its section shows the local instances of the Banach space
+  `C` (`isbanachmodule_cmap`, `compact_c_interval`).
+- `Differential/PicardUnique`: `sol_cmap`, `sol_fixed`, `coords_continuous`,
+  `fin_common_radius`. `Differential/PicardDependence`:
+  `ivp_unique_lipschitz` (step 9's local uniqueness, on the box field).
+- `Topology/Contraction`: `IsContraction`, `banach_fixed_point`,
+  `fixed_point_unique`, `ishprop_fixed_point` (the model for L3), and Coq-HoTT's
+  `nat_iter`.
+- `Analysis/ExpSeries.exp_term_S`, `Analysis/TaylorPoly` (`Rfact`, `Rfact_S`)
+  for L4; `Topology/InnerNorm.inner_abs_le_norm` for L6;
+  `Analysis/Primitive` (`primitive`, `primitive_increment`,
+  `derivable_pt_lim_primitive`); `Reals/MinMax` (`Rmax`, `Rmin`, `clamp`,
+  `clamp_id`); `Analysis/Continuity.continuity_pt_clamp`;
+  `Analysis/ChainRule.derivable_pt_lim_comp` for L30;
+  `Reals/Completeness.completeness` and `Analysis/IncrementBound`'s
+  continuous induction (`increment_ge_eps`) for L35.
+
+Missing: everything in the lemma list. Nothing in `theories/` states global
+existence, Weissinger's theorem or Problem 2.10, and no other section's map
+file has a Picard row.
+
+**Obstacles.**
+
+- `ExcludedMiddle` enters through section 5's `primitive` and through the case
+  splits `Rle_lt_dec` (the retraction's `Rmax`, the continuous induction). No
+  choice is used: `picard_lindelof_box` and `picard_global` return data, since
+  `M`, `L` are given and L3 makes the fixed points a proposition, so step 2's
+  `merely m` can be eliminated into it. `picard_lindelof_local` is `merely`,
+  since the radii come from `merely` hypotheses.
+- `banach_fixed_point_iter`, `picard_from_fixed_point`, `picard_global` are data
+  and end in `Defined` with a comment (standards/proofs.md).
+- Writing `` `{!IsContraction d k (nat_iter m f)} `` fails with "Abbreviation is
+  not applied enough", and with the argument η-expanded inside the backtick
+  binder with "Unbound and ungeneralizable variable m0": `nat_iter` is a
+  notation. Write `(hc : IsContraction d k (fun x => nat_iter m f x))`. Not in
+  `docs/process/pitfalls/` (searched "Abbreviation" and "ungeneralizable").
+- `*` inside `{X & ... * ...}` needs `%type`
+  (`docs/process/pitfalls/notations.md`, "Scopes and numerals"). The reflection uses `t0 + t0 - s`, not `2 * t0 - s`.
+- Keep `Topology/RealMetric` among the imports of every file over
+  `PicardBounds`: without it the distance on `R` resolves to another instance
+  and `PicardLindelof` stops compiling
+  (`docs/process/pitfalls/instances-missing.md`).
+- `ball_retract_lipschitz` with constant `1` is true for the Euclidean norm
+  (the retraction is the metric projection onto a convex set) but needs more;
+  `2` holds for any norm by a three-case split and costs only a constant in
+  `box_field_lipschitz`, which never reaches F2's `T₀`.
+
+**Split.**
+
+- (g2a1) L1–L14: Problem 2.10, the sharp integral bound, the Picard map from an
+  inner time, (2.29) with constant `L`, Corollary 2.6 two-sided. Teschl
+  Theorem 2.4 p. 39, Theorem 2.5 and (2.29) p. 40, `L₁` and Corollary 2.6
+  p. 41, Problem 2.10 p. 42. About three files (`Topology/ContractionIter`,
+  one for L6, `Differential/PicardGlobal`).
+- (g2a2) L15–L27: the retraction, the box field, F2 and Teschl's `T₀`.
+  Theorem 2.2 p. 38; (2.14)–(2.16) p. 37. Two files.
+- (g2a3) L28–L37: reflection, uniqueness among all solutions, F1. Theorem 2.2
+  p. 38; (2.18) p. 37. Two files.
+
+**Faults in the source.**
+
+- (2.31), p. 41: `T₀ = min(T, M/δ)` should read `T₀ = min(T, δ/M)`. With `M`
+  the bound (2.30), (2.23) gives `M(t₀ + t) ≤ t M`, which is at most `δ` exactly
+  when `t ≤ δ/M`; Theorem 2.2, p. 38, has `δ/M`. Read on the rendered PDF
+  p. 52.
+- Theorem 2.2's proof (pp. 37–38) shows uniqueness only within the closed ball
+  `C`, which is uniqueness among solutions that stay in `B̄_δ(x₀)`; the theorem
+  claims a unique local solution. Teschl does not close the gap. Theorem 2.8,
+  p. 43, with `g = f`, `y₀ = x₀` and `V` the union of the two graphs over a
+  compact interval (compact, inside `U`, so `L` is finite by (2.18)) closes it;
+  L34–L36 close it in Quince without compact sets. Read on the rendered PDF
+  pp. 48–49.
+
+**Checked against.** Teschl pp. 36–42 (PDF 47–53, rendered); the statements
+typechecked at `f34319d0`.
+
+**Checked against.** Teschl, *Ordinary Differential Equations and Dynamical
+Systems*, pp. 36–43 (rendered pages). The Quince declarations named were
+found by `git grep` at `a2c0a23c`; the statements typecheck at `f34319d0`,
+with their proofs `Admitted` unless a proof is shown, in a scratch file
+outside the repository.
+
+## Dependence on initial data (g3a1)
+
+Continues "Picard–Lindelöf in `C [a, b]`" (its "Landed (g3a)" note). Ready:
+`Analysis/Gronwall` is present.
+
+**Statements.** Teschl, Lemma 2.7 (Generalized Gronwall's inequality), p. 42:
+
+- F1. If `ψ(t) ≤ α(t) + ∫₀ᵗ β(s) ψ(s) ds` for `t ∈ [0, T]` (2.34), with
+  `α(t) ∈ R` and `β(t) ≥ 0`, then
+  `ψ(t) ≤ α(t) + ∫₀ᵗ α(s) β(s) exp(∫ₛᵗ β(r) dr) ds` on `[0, T]` (2.35).
+- F2. If moreover `α(s) ≤ α(t)` for `s ≤ t`, then
+  `ψ(t) ≤ α(t) exp(∫₀ᵗ β(s) ds)` on `[0, T]` (2.36).
+
+The proof of F1 is on p. 43; F2 is left as Problem 2.11, p. 48.
+
+The Quince forms depart on purpose: the interval is `[a, b]`; `α`, `β`, `ψ` are
+continuous on all of `R`, since section 5's `primitive` asks for that
+(Teschl states no regularity; see Faults); `β ≥ 0` is asked on `[a, b]` only;
+and `exp(∫ₛᵗ β)` is written `exp(B t - B s)` with `B = primitive β cb a`,
+which is the same number by `primitive_increment`.
+
+**Route.**
+
+1. Let `B (t) = ∫ₐᵗ β`. The function
+   `G (t) = e^{-B t} ∫ₐᵗ β ψ - ∫ₐᵗ α β e^{-B}` has derivative
+   `e^{-B t} β (t) (ψ (t) - ∫ₐᵗ β ψ - α (t))`, which is at most `0` on `[a, b]`
+   by (2.34) and `β ≥ 0`, and `G (a) = 0`. So `G ≤ 0`
+   (`MeanValue.increasing_of_deriv_on` applied to `-G`), which is L5. This is
+   Teschl's computation with `φ = e^{-B}`, as `Analysis/Gronwall`'s
+   `gronwall_weighted` does it with `exp_decay`.
+2. Multiply by `e^{B t}` and move the constant inside the integral:
+   `∫ₐᵗ β ψ ≤ ∫ₐᵗ α (s) β (s) e^{B t - B s} ds`. Add `α (t)` and use (2.34):
+   F1.
+3. F2: for `s ≤ t`, the kernel is at most `α (t) β (s) e^{B t - B s}`, and
+   `s ↦ -e^{B t - B s}` has derivative `β (s) e^{B t - B s}`, so its integral
+   over `[a, t]` is `e^{B t} - 1` (`B a = 0`). Hence
+   `ψ (t) ≤ α (t) + α (t) (e^{B t} - 1) = α (t) e^{B t}`.
+
+**Lemmas in build order.**
+
+```coq
+(* in a section over `{ExcludedMiddle} (beta : R -> R) (cb : forall x, continuity_pt beta x) (a : R),
+   B := primitive beta cb a *)
+```
+
+L1–L3. The kernel `α (s) β (s) e^{B t - B s}` of (2.35); at `s = t` it is
+`α (t) β (t)` (proved).
+
+```coq
+Definition gronwall_kernel (alpha : R -> R) (t s : R) : R
+  := alpha s * beta s * exp (B t - B s).
+Example gronwall_kernel_diag (alpha : R -> R) (t : R)
+  : gronwall_kernel alpha t t = alpha t * beta t.
+Proof.
+  unfold gronwall_kernel. assert (e : B t - B t = 0) by cring_paths.
+  rewrite e, exp_0. cring_paths.
+Qed.
+Lemma gronwall_kernel_continuous (alpha : R -> R) (ca : forall x, continuity_pt alpha x)
+  (t : R) : forall s, continuity_pt (gronwall_kernel alpha t) s.
+```
+
+L4–L5. The weighted inequality of step 1.
+
+```coq
+(* with (alpha psi : R -> R) (ca : forall x, continuity_pt alpha x)
+   (cpsi : forall x, continuity_pt psi x) (b : R)
+   (beta0 : forall s, a ≤ s -> s ≤ b -> 0 ≤ beta s)
+   (h : forall t, a ≤ t -> t ≤ b
+        -> psi t ≤ alpha t + primitive (fun s => beta s * psi s)
+                               (fun x => continuity_pt_mult _ _ x (cb x) (cpsi x)) a t) *)
+Definition gronwall_weight (s : R) : R := alpha s * beta s * exp (- B s).
+Lemma gronwall_weight_continuous : forall s, continuity_pt gronwall_weight s.
+Lemma gronwall_general_weighted (t : R) (t1 : a ≤ t) (t2 : t ≤ b)
+  : exp (- B t) * primitive (fun s => beta s * psi s)
+                    (fun x => continuity_pt_mult _ _ x (cb x) (cpsi x)) a t
+    ≤ primitive gronwall_weight gronwall_weight_continuous a t.
+```
+
+L6. F1, Teschl's (2.35).
+
+```coq
+Theorem gronwall_general (t : R) (t1 : a ≤ t) (t2 : t ≤ b)
+  : psi t ≤ alpha t + primitive (gronwall_kernel alpha t) (gronwall_kernel_continuous alpha ca t) a t.
+```
+
+L7. F2, Teschl's (2.36).
+
+```coq
+Corollary gronwall_monotone (mono : forall s u, a ≤ s -> s ≤ u -> u ≤ b -> alpha s ≤ alpha u)
+  (t : R) (t1 : a ≤ t) (t2 : t ≤ b)
+  : psi t ≤ alpha t * exp (B t).
+```
+
+Tests, by hand in exact arithmetic, on `[0, T]`. (a) `α = 1`, `β = 1`,
+`ψ (t) = eᵗ` meets (2.34) with equality, and (2.35) gives
+`1 + ∫₀ᵗ e^{t-s} ds = eᵗ`: equality. (b) `α (t) = t`, `β = 1`: the extremal
+`ψ = eᵗ - 1` meets (2.34) with equality, (2.35) gives
+`t + ∫₀ᵗ s e^{t-s} ds = eᵗ - 1` (equality), and (2.36) gives `t eᵗ ≥ eᵗ - 1`.
+(c) F2 needs `α` nondecreasing: `α (t) = 1 - t`, `β = 1`, `ψ = 1` meets
+(2.34) with equality and (2.35) gives exactly `1`, but (2.36) would give
+`1 ≤ (1 - t) eᵗ`, false at `t = 1`.
+
+**Already in Quince.**
+
+- `Analysis/Gronwall`: `gronwall` (the case `α`, `β` constant, `ψ ≤ α + β ∫ₐᵗ ψ`)
+  and `gronwall_weighted`, the proof to follow step by step.
+- `Analysis/Primitive` (`primitive`, `primitive_a`, `primitive_increment`,
+  `derivable_pt_lim_primitive`); `Analysis/Continuity.continuity_pt_mult`;
+  `Analysis/MeanValue.increasing_of_deriv_on`; `Analysis/Exp`
+  (`exp_plus`, `exp_le`); `Analysis/IntegralLinear` (`RiemannInt_scal`,
+  `RiemannInt_le`) for steps 2 and 3.
+
+Missing: L1–L7.
+
+**Obstacles.**
+
+- `ExcludedMiddle` through `primitive`, as in `Gronwall`; no choice.
+- The statement's continuity argument `continuity_pt_mult _ _ x (cb x) (cpsi x)`
+  is built in the hypothesis itself, so no redundant continuity hypothesis on
+  `β ψ` is needed.
+- `linarith` in a section takes every order hypothesis (`beta0`, `mono`) as an
+  argument; `clear` the ones a lemma does not need (standards/proofs.md).
+
+**Split.** None: one session, one file (`Analysis/GronwallGeneral`).
+
+**Faults in the source.**
+
+- Lemma 2.7, p. 42, states no regularity of `α`, `β`, `ψ`, but its proof, p. 43,
+  differentiates `t ↦ ∫₀ᵗ β ψ` and integrates `α β φ`, so it needs at least
+  `β ψ` continuous (or the derivative read almost everywhere) and `α β`
+  integrable. Quince assumes all three continuous. Read on the rendered PDF
+  pp. 53–54.
+
+**Checked against.** Teschl pp. 42–43 and 48 (PDF 53, 54, 59, rendered); the
+statements typechecked at `f34319d0`.
+
+**Checked against.** Teschl, *Ordinary Differential Equations and Dynamical
+Systems*, pp. 42–43, 48 (rendered pages). The Quince declarations named were
+found by `git grep` at `a2c0a23c`; the statements typecheck at `f34319d0`,
+with their proofs `Admitted` unless a proof is shown, in a scratch file
+outside the repository.
+
+## Dependence on initial data (g3a2)
+
+Continues "Picard–Lindelöf in `C [a, b]`" (its "Landed (g3a)" note). Ready:
+the row says "by (g3a1)", but it needs only (2.38), which follows from the
+present `Analysis/Gronwall.gronwall` by Teschl's substitution of Problem 2.12.
+
+**Statements.** Teschl, section 2.4:
+
+- F1. (2.37)–(2.38), p. 43: if `ψ(t) ≤ α + ∫₀ᵗ (β ψ(s) + γ) ds` on `[0, T]`, for
+  constants `α ∈ R`, `β ≥ 0`, `γ ∈ R`, then
+  `ψ(t) ≤ α exp(βt) + (γ/β)(exp(βt) - 1)` on `[0, T]`; for `β = 0` the right
+  side is replaced by its limit `α + γ t`. Problem 2.12, p. 48, gives the
+  hint `ψ̃(t) = ψ(t) + γ/β`.
+- F2. Theorem 2.8, p. 43: for `f, g ∈ C(U, Rⁿ)`, `f` locally Lipschitz in `x`
+  uniformly in `t`, and solutions `x`, `y` of `ẋ = f(t, x)`, `x(t₀) = x₀` and
+  `ẏ = g(t, y)`, `y(t₀) = y₀` (2.39):
+  `|x(t) - y(t)| ≤ |x₀ - y₀| e^{L|t - t₀|} + (M/L)(e^{L|t - t₀|} - 1)` (2.40),
+  where `L = sup_{(t,x) ≠ (t,y) ∈ V} |f(t,x) - f(t,y)| / |x - y|` and
+  `M = sup_{(t,x) ∈ V} |f(t,x) - g(t,x)|` (2.41), `V ⊂ U` a set containing
+  both graphs. The case `f = g` is (2.43), p. 44, which Quince has.
+
+The Quince form departs on purpose: forward on `[a, b]` from `t₀ = a` (the
+backward half follows by (g2a)'s reflection, L30); the Lipschitz and `M`
+hypotheses are asked only along the graphs, `‖f (t, X t) - f (t, Y t)‖ ≤ L ‖X t - Y t‖`
+and `‖f (t, Y t) - g (t, Y t)‖ ≤ M`, which is all the proof uses, so any
+Teschl `V` gives them; the exponent is `n L` (the factor `n`, see the
+preamble; with (g2a1)'s L6 it is `L`, as in Teschl); and `0 < L`, since (2.40)
+divides by `L`.
+
+**Route.**
+
+1. F1 for `β > 0`: `ψ̃ = ψ + γ/β` satisfies
+   `ψ̃ (t) ≤ (α + γ/β) + β ∫ₐᵗ ψ̃`, since `β ∫ₐᵗ (γ/β) = γ (t - a)`; `gronwall`
+   gives `ψ̃ (t) ≤ (α + γ/β) e^{β (t - a)}`, which is F1.
+2. As `PicardDependence.sol_dist_le`: by `sol_fixed`,
+   `X t - Y t = (x₀ - y₀) + ∫ₐᵗ (f (s, X s) - g (s, Y s))` coordinatewise; split
+   the integrand as `(f (s, X s) - f (s, Y s)) + (f (s, Y s) - g (s, Y s))`, so
+   each coordinate is at most `L ∫ₐᵗ ‖X - Y‖ + M (t - a)`, and the norm at most
+   `n` times that (L1).
+3. F1 with `α = ‖x₀ - y₀‖`, `β = n L`, `γ = n M`; for `n > 0`, `n M / (n L) = M / L`.
+   For `n = 0` both sides reduce directly: the left side is `0` and the right
+   side is non-negative.
+
+**Lemmas in build order.**
+
+L0. F1, Teschl's (2.38) for `β > 0`; with `γ = 0`
+it is `gronwall`'s bound (proved from L0).
+
+```coq
+Theorem gronwall_affine `{ExcludedMiddle} (psi : R -> R) (cpsi : forall x, continuity_pt psi x)
+  (a b alpha beta gamma : R) (beta0 : 0 < beta)
+  (h : forall t, a ≤ t -> t ≤ b -> psi t ≤ alpha + beta * primitive psi cpsi a t + gamma * (t - a))
+  (t : R) (t1 : a ≤ t) (t2 : t ≤ b)
+  : psi t ≤ alpha * exp (beta * (t - a)) + gamma / beta * (exp (beta * (t - a)) - 1).
+Example gronwall_affine_zero `{ExcludedMiddle} (psi : R -> R) (cpsi : forall x, continuity_pt psi x)
+  (a b alpha beta : R) (beta0 : 0 < beta)
+  (h : forall t, a ≤ t -> t ≤ b -> psi t ≤ alpha + beta * primitive psi cpsi a t + 0 * (t - a))
+  (t : R) (t1 : a ≤ t) (t2 : t ≤ b)
+  : psi t ≤ alpha * exp (beta * (t - a)).
+Proof.
+  pose proof (gronwall_affine psi cpsi a b alpha beta 0 beta0 h t t1 t2) as k.
+  assert (e : 0 / beta * (exp (beta * (t - a)) - 1) = 0)
+    by (field_paths; exact (Rlt_Req_neq' _ beta0)).
+  rewrite e in k. linarith.
+Qed.
+```
+
+L1–L2. The integral inequality and F2; with
+`g = f`, `M = 0` it gives `lipschitz_dependence`'s bound (proved from L2).
+
+```coq
+(* in a section over `{Funext} `{ExcludedMiddle} {n : nat} (a b : R) (hab : a ≤ b),
+   with PicardDependence's local instance isnormed_V, and
+   (f g : R -> V -> V) (cf : IsContinuousField f) (cg : IsContinuousField g)
+   (x0 y0 : V) (X Y : R -> V) (hX : solves_ivp f a b x0 X) (hY : solves_ivp g a b y0 Y)
+   (L M : R) (L0 : 0 < L) (M0 : 0 ≤ M)
+   (hL : forall t, a ≤ t -> t ≤ b -> nV (f t (X t) - f t (Y t)) ≤ L * nV (X t - Y t))
+   (hM : forall t, a ≤ t -> t ≤ b -> nV (f t (Y t) - g t (Y t)) ≤ M),
+   xX := sol_cmap a b hab f x0 X hX, xY := sol_cmap a b hab g y0 Y hY *)
+Lemma sol_dist_perturb_le (t : R) (t1 : a ≤ t) (t2 : t ≤ b)
+  : ext_dist a b hab xX xY t
+    ≤ nV (x0 - y0)
+      + of_nat n * L * primitive (ext_dist a b hab xX xY) (ext_dist_continuous a b hab xX xY) a t
+      + of_nat n * M * (t - a).
+Theorem perturbation_dependence (t : R) (t1 : a ≤ t) (t2 : t ≤ b)
+  : nV (X t - Y t)
+    ≤ nV (x0 - y0) * exp (of_nat n * L * (t - a))
+      + M / L * (exp (of_nat n * L * (t - a)) - 1).
+Example perturbation_dependence_same `{Funext} `{ExcludedMiddle} {n : nat} (a b : R) (hab : a ≤ b)
+  (f : R -> fvec (R := R) n -> fvec (R := R) n) (cf : IsContinuousField f)
+  (x0 y0 : fvec (R := R) n) (X Y : R -> fvec (R := R) n) (hX : solves_ivp f a b x0 X)
+  (hY : solves_ivp f a b y0 Y) (L : R) (L0 : 0 < L)
+  (hL : forall t, a ≤ t -> t ≤ b -> inner_norm dot (f t (X t) - f t (Y t)) ≤ L * inner_norm dot (X t - Y t))
+  (t : R) (t1 : a ≤ t) (t2 : t ≤ b)
+  : inner_norm dot (X t - Y t) ≤ inner_norm dot (x0 - y0) * exp (of_nat n * L * (t - a)).
+Proof.
+  pose proof (perturbation_dependence a b hab f f cf cf x0 y0 X Y hX hY L 0 L0 (Rle_refl 0) hL
+                (fun s _ _ => Rle_rewrite_r (inner_norm_zero dot)
+                                (Rle_rewrite_l (ap (inner_norm dot) (group_inv_r (op := plus) _))^
+                                   (Rle_refl _))) t t1 t2) as k.
+  assert (e : 0 / L * (exp (of_nat n * L * (t - a)) - 1) = 0)
+    by (field_paths; exact (Rlt_Req_neq' _ L0)).
+  rewrite e in k. linarith.
+Qed.
+```
+
+Tests, by hand in exact arithmetic. (a) Problem 2.13's equality case, `n = 1`:
+`f (x) = x`, `g (x) = x - 1` (so `L = 1`, `M = 1`), `x₀ = 1`, `y₀ = 0`. Then
+`x - y` solves `u' = u + 1`, `u (0) = 1`, so `x (1) - y (1) = 2e - 1`, and (2.40)
+gives `e + (e - 1) = 2e - 1`: equality. (b) F1 with `γ < 0`: `α = 1`,
+`β = 1`, `γ = -1`, the extremal `ψ = 1` (`ψ' = ψ - 1`), and F1 gives
+`eᵗ - (eᵗ - 1) = 1`: equality. So the formula holds for `γ` of either sign,
+which (2.36) alone would not give (`α + γ t` decreases when `γ < 0`); I checked
+this through (2.35) by hand.
+
+**Already in Quince.**
+
+- `Analysis/Gronwall.gronwall`; `Differential/PicardDependence`
+  (`ext_dist`, `ext_dist_continuous`, `picard_int_diff_le`, `sol_dist_le`,
+  `lipschitz_dependence`, the models for L1 and L2);
+  `Differential/PicardUnique` (`sol_cmap`, `sol_fixed`);
+  `Differential/PicardBounds.picard_int_riemann`;
+  `Analysis/ParamContinuity.RiemannInt_abs_bound`.
+
+Missing: L0–L2.
+
+**Obstacles.**
+
+- `ExcludedMiddle` through `primitive`; no choice.
+- `n = 0` needs its own two lines (step 3), since L0 asks `β > 0`.
+- `linarith` reads `/ (n L)` as one atom, not `/ n * / L`
+  (`docs/process/pitfalls/linarith.md`, the entry on inverses), so prove
+  `n M / (n L) = M / L` first with `cfield_paths` (`field_paths` in a file not
+  yet migrated).
+
+**Split.** None: one session, two files (L0 in `Analysis/`, L1–L2 in
+`Differential/PicardPerturb`).
+
+**Faults in the source.**
+
+- (2.40), p. 43, divides by `L` and so is undefined when `L = 0`; the remark after
+  (2.38) (the limit `α + γ t`) applies, giving `|x₀ - y₀| + M |t - t₀|`. Quince
+  asks `0 < L`, which loses nothing, since a Lipschitz constant may be
+  enlarged. Read on the rendered PDF p. 54.
+
+**Checked against.** Teschl pp. 43–44 and 48 (PDF 54, 55, 59, rendered); the
+statements typechecked at `f34319d0`.
+
+**Checked against.** Teschl, *Ordinary Differential Equations and Dynamical
+Systems*, pp. 43–44, 48 (rendered pages). The Quince declarations named were
+found by `git grep` at `a2c0a23c`; the statements typecheck at `f34319d0`,
+with their proofs `Admitted` unless a proof is shown, in a scratch file
+outside the repository.
+
+## Dependence on initial data (g3b3)
+
+Continues "Picard–Lindelöf in `C [a, b]`" (its "Landed (g3b1)" note). Blocked
+only on (g2a1): the row says "over (g2)", but (g2) is local, and the matrix
+must exist on all of `[a, b]`. (g2a1)'s `picard_global` is Teschl's Corollary
+2.6, which is how Teschl gets it (p. 41: "Note that this corollary applies for
+example if the differential equation is linear"). A session that takes this
+row first carries L1–L14 of (g2a) itself, forward from `a` only.
+
+**Statements.** Teschl, section 2.4:
+
+- F1. (2.49), p. 46: the first variational equation `ẏ = A(t, x) y`,
+  `A(t, x) = ∂f/∂x (t, φ(t, t₀, x))`. (2.50), p. 46: its integral equation
+  for the matrix, `y(t) = I + ∫_{t₀}^t A(s, x) y(s) ds`, using
+  `∂φ/∂x (t₀, t₀, x) = I`. Teschl calls the equation linear and says
+  "Applying similar fixed point techniques as before" one finds a solution,
+  without details.
+- F2. Corollary 2.6, p. 41 (as in (g2a) F3), with the remark after it on linear
+  equations `f (t, x) = A(t) x + b(t)`, `A`, `b` with continuous entries.
+
+The Quince form, as in `Differential/VariationalEquation`: `A : R -> V -> V`
+is any field of linear maps (`IsModuleHom`), jointly continuous, bounded by
+`K` on `[a, b]`, of which Teschl's `∂f/∂x (t, φ)` is one; `t₀ = a`, forward
+(two-sided is `picard_global` with an inner `t₀`); the matrix is Quince's
+`matrix n n` with entries `Ψ t i j`, column `j` the solution from `fbasis n j`.
+
+**Route.**
+
+1. `linfield_lipschitz` makes `A` `K`-Lipschitz on `[a, b] × Rⁿ`, so (g2a1)'s
+   `picard_global` at `t₀ = a` gives a solution from every `v`
+   (`solves_ivp_on_left` converts).
+2. `variational_matrix t i j` is the `i`-th coordinate of the solution from
+   `fbasis n j`; at `a` it is `kronecker n i j`, the identity matrix.
+3. `variational_hom` (with `ivp_unique_lipschitz`) makes `v ↦ Ψ v t` linear,
+   so `matrix_apply (Ψ t) v` is the solution from `v`
+   (`matrix_of_hom_apply`).
+4. Column `j` has derivative `A t (Ψ t e_j)`, whose `i`-th coordinate is
+   `(matrix_of_hom (A t) · Ψ t) i j` (`matrix_of_hom_apply`, `matrix_mult`):
+   (2.49) entrywise. (2.50) entrywise by `FTC_Riemann`.
+5. Uniqueness column by column with `ivp_unique_lipschitz`.
+
+**Lemmas in build order.**
+
+```coq
+(* in a section over `{Funext} `{ExcludedMiddle} {n : nat} (a b : R) (hab : a ≤ b),
+   (A : R -> V -> V) (hA : forall t, IsModuleHom (A t)) (cA : IsContinuousField A)
+   (K : R) (K0 : 0 ≤ K) (hK : forall t v, a ≤ t -> t ≤ b -> nV (A t v) ≤ K * nV v) *)
+```
+
+L1. Corollary 2.6 for `A`: a solution from every `v` on all of `[a, b]`.
+
+```coq
+Theorem linear_solution (v : V) : {Y : R -> V & solves_ivp A a b v Y}.
+```
+
+L2–L4. The matrix, its start, and its action.
+
+```coq
+Definition variational_matrix (t : R) : matrix (R := R) n n
+  := fun i j => (linear_solution (fbasis n j)).1 t i.
+Lemma variational_matrix_start : variational_matrix a = identity_matrix n.
+Lemma variational_matrix_apply (v : V) (t : R) (t1 : a ≤ t) (t2 : t ≤ b)
+  : matrix_apply (variational_matrix t) v = (linear_solution v).1 t.
+```
+
+L5–L8. (2.49) and (2.50) entrywise, and uniqueness.
+
+```coq
+Theorem variational_matrix_deriv (t : R) (i j : Fin n) (t1 : a ≤ t) (t2 : t ≤ b)
+  : derivable_pt_lim (fun s => variational_matrix s i j) t
+      (matrix_mult (matrix_of_hom (A t)) (variational_matrix t) i j).
+Lemma variational_integrand_continuous (i j : Fin n)
+  : forall s, continuity_pt (fun s => matrix_mult (matrix_of_hom (A s)) (variational_matrix s) i j) s.
+Theorem variational_matrix_integral (t : R) (i j : Fin n) (t1 : a ≤ t) (t2 : t ≤ b)
+  : variational_matrix t i j
+    = identity_matrix n i j
+      + primitive (fun s => matrix_mult (matrix_of_hom (A s)) (variational_matrix s) i j)
+          (variational_integrand_continuous i j) a t.
+Theorem variational_matrix_unique (Phi : R -> matrix (R := R) n n) (h0 : Phi a = identity_matrix n)
+  (hd : forall t i j, a ≤ t -> t ≤ b
+        -> derivable_pt_lim (fun s => Phi s i j) t (matrix_mult (matrix_of_hom (A t)) (Phi t) i j))
+  (t : R) (t1 : a ≤ t) (t2 : t ≤ b)
+  : Phi t = variational_matrix t.
+```
+
+Tests, by hand. (a) `A = 0`: every solution is constant
+(`variational_zero_const`), so `Ψ t = I`. (b) `n = 1`, `A t y = α (t) y`:
+`Ψ t = exp (∫ₐᵗ α)`, which is Problem 2.15, p. 48, for `α = ∂f/∂x (s, φ)`;
+it meets `Ψ' = α Ψ`, `Ψ a = 1`.
+
+**Already in Quince.**
+
+- `Differential/VariationalEquation`: `linfield_lipschitz`, `variational_hom`,
+  `variational_bound`, `variational_zero_const`.
+- `Differential/PicardDependence.ivp_unique_lipschitz`.
+- `Algebra/Matrix` (`matrix`, `matrix_mult`, `identity_matrix`),
+  `Algebra/MatrixRing` (`matrix_apply`, `matrix_of_hom`, `matrix_of_hom_apply`,
+  `matrix_apply_identity`), `Algebra/FreeModule.fbasis`.
+- `Analysis/FTC.FTC_Riemann`, `Analysis/Primitive`.
+
+Missing: L1–L8 and, from (g2a1), `picard_global`.
+
+**Obstacles.**
+
+- `linear_solution` and `variational_matrix` are data: `linear_solution` ends
+  in `Defined` with a comment, or `variational_matrix` will not unfold.
+- `ExcludedMiddle` through `primitive`; no choice (the fixed point is data,
+  see (g2a)'s obstacles).
+- Import `Hierarchy/FinSets` for `Fin` (a scratch file failed without it).
+
+**Split.** None: one session, one file (`Differential/VariationalMatrix`),
+after (g2a1).
+
+**Checked against.** Teschl pp. 41, 46 and 48 (PDF 52, 57, 59, rendered); the
+statements typechecked at `f34319d0`.
+
+**Checked against.** Teschl, *Ordinary Differential Equations and Dynamical
+Systems*, pp. 41, 46, 48 (rendered pages). The Quince declarations named
+were found by `git grep` at `a2c0a23c`; the statements typecheck at
+`f34319d0`, with their proofs `Admitted` unless a proof is shown, in a
+scratch file outside the repository.
+
+## Dependence on initial data (g3b4)
+
+Continues "Picard–Lindelöf in `C [a, b]`" (its "Landed (g3b2a)" note).
+Blocked on (g2a), (g3b2b) and (g3b3), as the row says, and also on (g3a2) and
+on Teschl's Theorem 2.9, which no row holds: the row's "needs" clause misses
+both. The split below carries Theorem 2.9 as the sub-node (g3b4a).
+
+**Statements.**
+
+- F1. Teschl, Theorem 2.10 for `k = 1`, p. 46: for `f ∈ C¹(U, Rⁿ)`, around each
+  `(t₀, x₀) ∈ U` there is an open `I × B ⊆ U` with
+  `φ(t, s, x) ∈ C¹(I × I × B, Rⁿ)`; and `∂φ/∂x` solves the first variational
+  equation (2.49), p. 46 (derived as (2.46)–(2.48), p. 45). Proof pp. 46–47,
+  using (2.52), p. 47.
+- F2. Teschl, Theorem 2.9, p. 44: for `f` locally Lipschitz in `x` uniformly
+  in `t`, around each `(t₀, x₀) ∈ U` a compact `I × B ⊂ U` with
+  `φ(t, s, x) ∈ C(I × I × B, Rⁿ)`, and (2.44):
+  `|φ(t, t₀, x₀) - φ(s, s₀, y₀)| ≤ |x₀ - y₀| e^{L|t - t₀|} + (|t - s| + |t₀ - s₀| e^{L|t - s₀|}) M`,
+  with `L` and `M = max |f|` (2.45) over a compact `V ⊂ U` containing
+  `I × φ(I × I × B)`. Proof pp. 44–45.
+- F3. Teschl, Problem 2.5, pp. 38–39: `f ∈ C¹` is locally Lipschitz in `x`.
+- F4. Wang, 4.3, pp. 13–14 (text; p. 13 rendered): the reduction of a
+  time-dependent field to the autonomous field `f̄(s, x) = (1, f(s, x))`,
+  whose flow is `(t + s, γ (t, (s, x)))`. Teschl's proof opens with the same
+  reduction: "By adding t to the dependent variables it is no restriction to
+  assume that our equation is autonomous".
+
+The Quince form: `f` as the map `field_map f` of `Rⁿ⁺¹` (time last), `C¹` as
+`IsCkMapOn U 1` on an open `U` (`IsOpenVec`), the flow as the map `flow_map φ`
+of `Rⁿ⁺²` (`x`, then `s`, then `t`), and `I × I × B` as `flow_box`, open as in
+Teschl. F2 is stated on closed `I`, `B`, with `I` a quarter of Teschl's (see
+Faults), and with Teschl's constants (no `n`, through (g2a1)'s L6).
+
+**Route** (blocked row: the plan, not its steps).
+
+1. (g3b4a) F2 from (g2a)'s `picard_lindelof_box` at every `(s, x)` near
+   `(t₀, x₀)` with one box, as Teschl's proof does, and (2.44) by (2.43) and
+   Gronwall, as on p. 45.
+2. (g3b4b) From `IsCkMapOn U 1 (field_map f)`: continuity at points of `U`
+   (`CkOnCompose.isckmapon_continuous`), `IsLocallyLipschitzField` by F3
+   (`C1On.deriv_of_isckmapon` and `MeanValueIneq.lipschitz_near`), and
+   `D_x f` jointly continuous (the rows of the derivative's matrix).
+3. (g3b4c) The derivative in `x` at each point of `I × I × B`: globalize the
+   local flow with (g2a2)'s `box_field`, so that
+   `LinearizeAlong.differentiable_dependence_deriv` applies, with (g3b2b) for
+   its uniform hypothesis, the bound and continuity of `D_x f (t, φ)`, and
+   (g3b3) for `Ψ`; for `t < s` reflect time ((g2a3)'s L30).
+4. (g3b4d) `∂φ/∂x` jointly continuous: Teschl says only that it is `C⁰` "as
+   the solution of the first variational equation"; (g3a2)'s
+   `perturbation_dependence`, applied to the variational equations at `x` and
+   `x'` (coefficients close by step 2 and F2), gives it.
+5. (g3b4e) Assemble: by F4, `φ(t, s, x)` is a coordinate of the autonomous
+   flow at `(t - s, (x, s))`, so its partials in `s` come from those in the
+   initial point, `∂ₜφ = f(t, φ)` is continuous, and
+   `CkOnCompose.isckmapon_compose` with the affine map `(t, s, x) ↦ (t - s, x, s)`
+   gives `IsCkMapOn (flow_box ...) 1 (flow_map φ)`.
+
+**Lemmas in build order** (statements of the sub-nodes' end points).
+
+L1–L4. The maps of `Rⁿ⁺¹` and `Rⁿ⁺²`, and the open box (two unfoldings proved).
+
+```coq
+(* in a section over `{Funext} {n : nat} *)
+Definition field_map (f : R -> V -> V) (w : fvec (R := R) n.+1) : V
+  := f (w (inr tt)) (fun i => w (inl i)).
+Definition time_point (t : R) (y : V) : fvec (R := R) n.+1
+  := fun j => match j with inl i => y i | inr _ => t end.
+Example field_map_time_point (f : R -> V -> V) (t : R) (y : V)
+  : field_map f (time_point t y) = f t y
+  := idpath.
+Definition flow_map (phi : R -> R -> V -> V) (w : fvec (R := R) n.+2) : V
+  := phi (w (inr tt)) (w (inl (inr tt))) (fun i => w (inl (inl i))).
+Definition flow_box (t0 eps : R) (x0 : V) (rho : R) (w : fvec (R := R) n.+2) : HProp
+  := Build_HProp ((Rabs (w (inr tt) - t0) < eps) * (Rabs (w (inl (inr tt)) - t0) < eps)
+                  * (nV ((fun i => w (inl (inl i))) - x0) < rho))%type.
+```
+
+L5–L6. (g3b4a): (g2a)'s open regions from `IsOpenVec`, and F2 with the
+corrected `I` (here `[t₀ - ε, t₀ + ε]`, every `s, t ∈ I`).
+
+```coq
+Lemma isopenregion_of_isopenvec (U : fvec (R := R) n.+1 -> HProp) (oU : IsOpenVec U)
+  : IsOpenRegion (fun t y => U (time_point t y)).
+(* with `{ExcludedMiddle} (U : R -> V -> Type) (oU : IsOpenRegion U) (f : R -> V -> V)
+   (cf : forall t y, U t y -> IsContinuousFieldAt f t y) (lf : IsLocallyLipschitzField U f)
+   (t0 : R) (x0 : V) (u0 : U t0 x0) *)
+Theorem flow_local
+  : merely {eps : R & {rho : R & {L : R & {M : R & {phi : R -> R -> V -> V
+      & (0 < eps) * (0 < rho) * (0 ≤ L) * (0 ≤ M)
+        * (forall s x, Rabs (s - t0) ≤ eps -> nV (x - x0) ≤ rho
+           -> solves_ivp_on f (t0 - eps) (t0 + eps) s x (fun t => phi t s x)
+              * (forall t, t0 - eps ≤ t -> t ≤ t0 + eps -> U t (phi t s x)))
+        * (forall t s x t' s' y, Rabs (t - t0) ≤ eps -> Rabs (s - t0) ≤ eps
+           -> Rabs (t' - t0) ≤ eps -> Rabs (s' - t0) ≤ eps
+           -> nV (x - x0) ≤ rho -> nV (y - x0) ≤ rho
+           -> nV (phi t s x - phi t' s' y)
+              ≤ nV (x - y) * exp (L * Rabs (t - s))
+                + (Rabs (t - t') + Rabs (s - s') * exp (L * Rabs (t - s'))) * M)}}}}}%type.
+```
+
+L7. F1, the end point of (g3b4e).
+
+```coq
+(* with `{ExcludedMiddle} (U : fvec (R := R) n.+1 -> HProp) (oU : IsOpenVec U)
+   (f : R -> V -> V) (t0 : R) (x0 : V) (u0 : U (time_point t0 x0)) *)
+Theorem flow_c1 (hf : IsCkMapOn U 1 (field_map f))
+  : merely {eps : R & {rho : R & {phi : R -> R -> V -> V
+      & (0 < eps) * (0 < rho)
+        * (forall s x, Rabs (s - t0) < eps -> nV (x - x0) < rho
+           -> solves_ivp_on f (t0 - eps) (t0 + eps) s x (fun t => phi t s x)
+              * (forall t, t0 - eps ≤ t -> t ≤ t0 + eps -> U (time_point t (phi t s x))))
+        * IsCkMapOn (flow_box t0 eps x0 rho) 1 (flow_map phi)}}}%type.
+```
+
+Test of (2.44), by hand: on `R`, `f (x) = x` (`L = 1`), `φ (t, s, x) = x e^{t - s}`;
+`x = y = 1`, `t = t' = 1`, `s = 0`, `s' = 1/10`: the left side is
+`e - e^{9/10} ≈ 0.259`, the right side `(1/10) e^{9/10} M` with `M ≥ e`
+(`M` bounds `|f|` on the graphs), at least `0.668`.
+
+**Already in Quince.**
+
+- `Differential/LinearizeAlong` (`uniform_deriv_along`, `linearized_of_deriv`,
+  `differentiable_dependence_deriv`), `Differential/DifferentiableDependence`
+  (`differentiable_dependence`), `Differential/DependenceRemainder`
+  (`uniformly_linearized`, `dep_remainder_le`): Teschl's proof of the
+  derivative in `x`, at one point, for a global field with all solutions
+  assumed.
+- `Differential/CkOn.IsCkMapOn`, `Differential/CkOnCompose.isckmapon_compose`,
+  `Differential/C1On` (`deriv_of_isckmapon`, `isckmapon_of_deriv`),
+  `Analysis/OpenVec.IsOpenVec`, `Differential/MeanValueIneq.lipschitz_near`,
+  `Differential/FDerivEuclid.fderiv_iff_deriv`.
+
+Missing: (g2a), (g3a2), (g3b2b), (g3b3), and all of L1–L7.
+
+**Obstacles.**
+
+- Two forms of an open set meet here: (g2a)'s `IsOpenRegion` on `R × Rⁿ` and
+  `IsOpenVec` on `Rⁿ⁺¹`; L5 bridges them.
+- `Fin n.+2` is `(Fin n + Unit) + Unit`, so time is `inr tt` and the initial
+  time `inl (inr tt)`; Teschl's `Rⁿ⁺¹` puts time first.
+- The existing dependence files take one global Lipschitz constant on
+  `[a, b] × Rⁿ` and solutions from every initial value; the local flow has
+  neither, so step 3 goes through `box_field`.
+- `ExcludedMiddle` throughout; `merely` radii; the flow is data only after
+  choosing them.
+
+**Split.**
+
+- (g3b4a) L5–L6: Teschl's Theorem 2.9 and (2.44), pp. 44–45. Needs (g2a).
+- (g3b4b) `C¹` gives the hypotheses of (g2a) and of `LinearizeAlong`:
+  Problem 2.5, pp. 38–39; (2.52), p. 47.
+- (g3b4c) The derivative in `x` of the local flow, two-sided: proof of
+  Theorem 2.10, pp. 46–47. Needs (g3b2b), (g3b3).
+- (g3b4d) Joint continuity of `∂φ/∂x` and of `∂ₜφ`. Needs (g3a2).
+- (g3b4e) L1–L4, L7: the autonomous reduction (Wang 4.3, pp. 13–14; Teschl,
+  p. 46) and F1.
+
+**Faults in the source.**
+
+- Theorem 2.9's proof, p. 44, chooses `I = [t₀ - ε/2, t₀ + ε/2]` after showing
+  that `φ(t, t₁, x₁)` exists for `|t - t₁| ≤ ε/2` whenever `|t₁ - t₀| ≤ ε/2`;
+  but `s, t ∈ I` can be `ε` apart, so `φ` is not shown to exist on
+  `I × I × B`. `I = [t₀ - ε/4, t₀ + ε/4]` works, with `B = B̄_{δ/2}(x₀)`
+  unchanged. Checked by reading the rendered PDF p. 55: the box
+  `V₁ = [t₁ - ε/2, t₁ + ε/2] × B̄_{δ/2}(x₁)` lies in `V`, so its bound is at
+  most `M`, and Theorem 2.2 gives existence for `|t - t₁| ≤ min{ε/2, δ/(2M)} = ε/2`
+  (Teschl's choice of `ε` makes `ε ≤ δ/M`), not more.
+- Theorem 2.10's proof, p. 47, asserts that `∂φ/∂x` is `C⁰` "as the solution of
+  the first variational equation" without argument. Continuity in `x` needs
+  dependence of a linear equation on its coefficients; Theorem 2.11, p. 47,
+  comes later and is derived from 2.10. Theorem 2.8 with `g ≠ f` gives it
+  (step 4). An unproved step, not an error. Read on the rendered PDF p. 58.
+
+**Checked against.** Teschl pp. 38–39, 44–47 (PDF 49, 50, 55–58, rendered);
+Wang pp. 13–14 (p. 13 rendered, p. 14 text); the statements typechecked at
+`f34319d0`.
+
+**Checked against.** Teschl, *Ordinary Differential Equations and Dynamical
+Systems*, pp. 44–47 (rendered pages); Wang, *Banach Calculus*, p. 13
+(rendered pages), p. 14 (page text). The Quince declarations named were
+found by `git grep` at `a2c0a23c`; the statements typecheck at `f34319d0`,
+with their proofs `Admitted` unless a proof is shown, in a scratch file
+outside the repository.
+
+## Dependence on initial data (g3b5)
+
+Continues "Picard–Lindelöf in `C [a, b]`". Blocked on (g3b4). The row also
+names "the higher-derivatives row", but on `Rⁿ` the statement needs only
+`Differential/CkOn` and `Tensor/IteratedPartialsOpen`, which are present; the
+Banach row would be needed only for Wang's Banach-space form.
+
+**Statements.**
+
+- F1. Teschl, Theorem 2.10, p. 46, for `k ≥ 1`: `φ ∈ Cᵏ(I × I × B, Rⁿ)`,
+  `∂ₜφ ∈ Cᵏ(I × I × B, Rⁿ)`, and for a partial derivative `Dₖ` of order `k`,
+  (2.51): `∂ₜ Dₖφ(t, s, x) = Dₖ ∂ₜφ(t, s, x) = Dₖ f(t, φ(t, s, x))`, the higher
+  order variational equation, linear in `Dₖφ`. Proof by induction, p. 47.
+- F2. Teschl, Lemma 2.3, p. 38: `f ∈ Cᵏ` makes the solution `Cᵏ⁺¹` in `t`.
+- F3. Wang, 4.4, p. 16 (text only): the same induction for a `Cᵖ` field in a
+  Banach space, through the linear equation for `D₂α`.
+
+The Quince form states F1 at `K = k + 1` (CkOn's predicates say nothing at
+`K = 0`), and (2.51) through families: for each coordinate `i`, families `P`
+of `flow_map φ` and `Q` of `∂ₜφ = f(t, φ)` with `∂ₜ (P w) = Q w` for every word
+`w` of length at most `K`, read as in `Tensor/IteratedPartialsOpen` (time is
+`inr tt`). The commuting of the partials is that file's
+`partials_swap`, not restated.
+
+**Route** (blocked row). Teschl's induction: for `f ∈ Cᵏ⁺¹`, the pair
+`(φ, ∂ₓφ v)` solves the system `(x, y)' = (f(t, x), ∂ₓf(t, x) y)`, whose field
+is `Cᵏ` (`isckmapon_compose`); the case `k` for that system makes `∂ₓφ` of
+class `Cᵏ`, `∂ₜφ = f(t, φ)` is `Cᵏ`, and the autonomous reduction of (g3b4e)
+handles `s`. Then `φ ∈ Cᵏ⁺¹`, and (2.51) follows by exchanging partials.
+
+**Lemmas in build order.** In (g3b4)'s section.
+
+```coq
+Definition flow_time_deriv (phi : R -> R -> V -> V) (w : fvec (R := R) n.+2) : V
+  := f (w (inr tt)) (flow_map phi w).
+Theorem flow_ck (k : nat) (hf : IsCkMapOn U k.+1 (field_map f))
+  : merely {eps : R & {rho : R & {phi : R -> R -> V -> V
+      & (0 < eps) * (0 < rho)
+        * (forall s x, Rabs (s - t0) < eps -> nV (x - x0) < rho
+           -> solves_ivp_on f (t0 - eps) (t0 + eps) s x (fun t => phi t s x)
+              * (forall t, t0 - eps ≤ t -> t ≤ t0 + eps -> U (time_point t (phi t s x))))
+        * IsCkMapOn (flow_box t0 eps x0 rho) k.+1 (flow_map phi)
+        * IsCkMapOn (flow_box t0 eps x0 rho) k.+1 (flow_time_deriv phi)
+        * (forall i : Fin n, merely {P : list (Fin n.+2) -> fvec (R := R) n.+2 -> R
+             & {Q : list (Fin n.+2) -> fvec (R := R) n.+2 -> R
+             & IsIteratedPartialsOn (flow_box t0 eps x0 rho) k.+1 (fun w => flow_map phi w i) P
+               * IsIteratedPartialsOn (flow_box t0 eps x0 rho) k.+1
+                   (fun w => flow_time_deriv phi w i) Q
+               * (forall (w : list (Fin n.+2)) y, (length w <= k.+1)%nat
+                  -> flow_box t0 eps x0 rho y -> rpartial (P w) y (inr tt) (Q w y))}})}}}%type.
+```
+
+**Already in Quince.** `Differential/CkOn.IsCkMapOn`,
+`Differential/CkOnCompose.isckmapon_compose`,
+`Tensor/IteratedPartialsOpen` (`IsIteratedPartialsOn`,
+`PartialsContinuousOn`), `Analysis/PartialIncrement.rpartial`. Missing:
+(g3b4) and `flow_ck`.
+
+**Obstacles.**
+
+- The system for `(φ, ∂ₓφ v)` lives on `R²ⁿ`, so a session splits
+  `Fin (n + n)`; in a `Context`, `Fin (n + n)` fails with "`Plus nat`": write
+  `Fin (Core.nat_add n n)` there (`docs/process/pitfalls/notations.md`,
+  "Scopes and numerals").
+- `(length w <= k.+1)%nat` needs the `%nat`, as written.
+
+**Split.**
+
+- (g3b5a) The variational system's field and its `Cᵏ` from `f ∈ Cᵏ⁺¹`
+  (Theorem 2.10's proof, p. 47).
+- (g3b5b) The induction: `flow_ck` without the families (p. 47; Lemma 2.3,
+  p. 38).
+- (g3b5c) (2.51) for the families, by `partials_swap` (p. 46).
+
+**Checked against.** Teschl pp. 38, 46–47 (PDF 49, 57, 58, rendered); Wang
+p. 16 (text); the statements typechecked at `f34319d0`.
+
+**Checked against.** Teschl, *Ordinary Differential Equations and Dynamical
+Systems*, pp. 38, 46–47 (rendered pages); Wang, *Banach Calculus*, p. 16
+(page text). The Quince declarations named were found by `git grep` at
+`a2c0a23c`; the statements typecheck at `f34319d0`, with their proofs
+`Admitted` unless a proof is shown, in a scratch file outside the
+repository.
+
 ## Infinite-dimensional geometry
 
 **Statements.** A far target; statements only, no lemma chain.
