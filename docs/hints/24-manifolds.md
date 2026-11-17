@@ -297,6 +297,116 @@ gluing held as proposed; the values need no continuity, only
 partials and their continuity come from a family of order `K` through
 `rpartial_local` and `continuous_at_vec_local` on a ball inside `U`.
 
+## Calculus on open subsets of `R`ⁿ (a1)
+
+Continues "Calculus on open subsets of `R`ⁿ". Short section:
+Lebl's proof can be followed, and Quince already has its hard direction.
+
+**Statements.** Lebl, version 6.3:
+
+- F1. Definition 8.4.5, p. 48: for `U ⊂ Rⁿ` open, `f : U → Rᵐ` is
+  continuously differentiable, `C¹(U)`, "if `f` is differentiable and
+  `f′ : U → L(Rⁿ, Rᵐ)` is continuous". The topology on `L(Rⁿ, Rᵐ)` is the
+  operator norm's, Definition 8.2.3, p. 21:
+  `‖A‖ := sup{‖Ax‖ : x ∈ X with ‖x‖ = 1}`.
+- F2. Proposition 8.4.6, p. 48: `f` is continuously differentiable if and
+  only if the partials `∂fₖ/∂xⱼ` exist for all `k` and `j` and are
+  continuous.
+- F3. p. 26, the computation before Proposition 8.2.7: for an `m × n`
+  matrix `A`, `‖A‖ ≤ sqrt(Σᵢ Σⱼ aᵢⱼ²)` and
+  `Σᵢ Σⱼ aᵢⱼ² = Σⱼ ‖Aeⱼ‖² ≤ n ‖A‖²`. Proposition 8.2.7, p. 26: the
+  operator norm and the euclidean metric of `R^{nm}` give the same
+  topology on `L(Rⁿ, Rᵐ)`.
+
+**The source's proof.** Lebl's proof of 8.4.6 runs from p. 48 to p. 49.
+Its "only if" half reads the partials as the entries of `f′(x)` and takes
+their continuity from that of `f′`, which is F3 used without a citation.
+Its "if" half is an induction on `n` whose base case is left as Exercise
+8.4.9 (p. 50, text). Quince already has both halves with `f′` continuous
+row by row (`continuous_at_vec` of each row, a squared dot product), so
+what remains is F3: the operator norm against the entries.
+
+**Route.**
+
+1. L1–L2 (F3): `‖A‖² ≤ Σᵢ |Aᵢ|²` by `matrix_apply_bound` and
+   `op_norm_least` with `c = sqrt (matrix_bound A)`; and
+   `Σᵢ |Aᵢ|² = Σⱼ |A eⱼ|² ≤ n ‖A‖²` by `sum_fin_swap`,
+   `matrix_apply_fbasis` and `op_norm_le` at each `eⱼ`.
+2. L3, "only if": from `‖D y − D x‖ < δ`, each row has
+   `|D y i − D x i|² ≤ matrix_bound (D y − D x) ≤ n ‖D y − D x‖²`, so
+   `isckmapon_of_deriv` applies.
+3. L3, "if": `deriv_of_isckmapon` (with `K = 0`) gives the derivative
+   with continuous rows; for `ε`, take a `δ` for each of the `m` rows at
+   `ε² / m` and the least of them; L2 then bounds `‖D y − D x‖²` by
+   `ε²`.
+
+**Lemmas in build order.** `IsC1On` is taken (`Complex/CPath`, a
+predicate on paths into `C`), so the predicate is `IsContDiffOn`.
+
+L1. The operator norm of a matrix, for the euclidean norms.
+L2. `Σᵢ Σⱼ aᵢⱼ² ≤ n ‖A‖²` and `‖A‖² ≤ Σᵢ Σⱼ aᵢⱼ²`, squared forms of
+F3. The second is the square of Lebl's bound.
+L3. F1–F2: `f` is `C¹` in Lebl's sense on open `U` exactly when it is
+`IsCkMapOn U 1`.
+
+```coq
+(* in a section over `{Funext}, with #[local] Existing Instance isinnerproduct_dot *)
+Definition mat_op_norm {m n : nat} (A : matrix (R := R) m n) : R
+  := op_norm (inner_norm dot) (inner_norm dot) (matrix_apply A)
+       (IsBoundedLinear0 := isboundedlinear_hom (matrix_apply A)).
+Definition IsContDiffOn {n m : nat} (U : fvec (R := R) n -> HProp)
+  (f : fvec (R := R) n -> fvec (R := R) m) : Type
+  := merely {D : fvec (R := R) n -> matrix (R := R) m n
+      & prod (forall x, U x -> HasDerivativeAt f x (matrix_apply (D x)))
+             (forall x, U x -> forall eps : R, 0 < eps
+                -> merely {d : R & prod (0 < d) (forall y, U y -> dot (y - x) (y - x) < d
+                     -> mat_op_norm (fun i j => D y i j - D x i j) < eps)})}.
+Lemma matrix_bound_le_op_norm {m n : nat} (A : matrix (R := R) m n)
+  : matrix_bound A ≤ INR n * (mat_op_norm A * mat_op_norm A).
+Lemma op_norm_le_matrix_bound {m n : nat} (A : matrix (R := R) m n)
+  : mat_op_norm A * mat_op_norm A ≤ matrix_bound A.
+Theorem iscontdiffon_iff_isckmapon `{ExcludedMiddle} {n m : nat}
+  (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U) (f : fvec (R := R) n -> fvec (R := R) m)
+  : IsContDiffOn U f <-> IsCkMapOn U 1 f.
+```
+
+`IsContDiffOn` measures the distance of `y` from `x` squared, as
+`continuous_at_vec` does. Tested by hand on L2: the `2 × 2` identity has
+`matrix_bound = 2` and operator norm `1` (`2 ≤ 2 · 1`, `1 ≤ 2`); the row
+`[1 1]` has `matrix_bound = 2`, operator norm `√2` (`2 ≤ 2 · 2`,
+`2 ≤ 2`), so the second inequality is attained.
+
+**Already in Quince.** `Differential/C1On`: `isckmapon_of_deriv` (a
+derivative `Dg` with each row `continuous_at_vec` gives `IsCkMapOn U 1`)
+and `deriv_of_isckmapon` (`IsCkMapOn U (S K)` gives merely such a `Dg`;
+section over `ExcludedMiddle`); `Functional/OperatorNorm`: `op_norm`
+(the supremum by `completeness`, no choice), `op_norm_least`,
+`op_norm_le`, `op_norm_unit`; `Differential/FDerivEuclid`:
+`isboundedlinear_hom`, `dot_norm_square`, `fderiv_iff_deriv`;
+`Analysis/VectorBounds`: `matrix_bound` (`Σᵢ dot (A i) (A i)`),
+`matrix_apply_bound`, `coord_sq_le`; `LinearAlgebra/Dual`:
+`matrix_apply_fbasis`; `Combinatorics/FiniteSum`: `sum_fin_swap`;
+`Combinatorics/FiniteDecidable`: `finite_choice`. Quince lacks only
+L1–L3.
+
+**Obstacles.** `ExcludedMiddle` enters through `deriv_of_isckmapon`. The
+least `δ` over `m` rows needs the `m` witnesses out of `merely`; the goal
+is a mere proposition, so `finite_choice` (as in `deriv_of_isckmapon`)
+or an induction on `m` suffices. Keep L2 squared: the square roots in
+Lebl's form add nothing here. `op_norm`'s instance argument is named
+`IsBoundedLinear0`.
+
+**Split.** One session: (a1) itself, L1–L3, one new file (for example
+`Differential/ContDiffOn`), locators F1–F3.
+
+**Checked against.** Lebl, *Basic Analysis II*, pp. 21, 26, 48–49 (rendered
+pages), p. 50 (page text). Pages are printed pages: Lebl's equal the PDF's,
+Sjamaar's (revised edition, 2017) are PDF − 6, Michor's (2008, author's PDF)
+are PDF − 10. The Quince declarations named were found by `git grep` at
+`a2c0a23c`; the statements typecheck at `f34319d0`, with their proofs
+`Admitted` unless a proof is shown, in a scratch file outside the
+repository.
+
 ## Integration on `R`ⁿ (b)
 
 **Statements.** Sjamaar, revised 2017 edition, Theorem B.9, p. 151,
@@ -1186,6 +1296,168 @@ only on `[0, 1]`) and `stokes_unit_cube_on`. `Differential/StokesCubeOn`:
 citation sweep, 2026-11-07); arXiv 2605.01028v1, section 2 (LaTeX
 source); Spivak not read; the statements typechecked at `05b6a89`.
 
+## Stokes's theorem for chains (b1)
+
+Continues "Stokes's theorem for chains"; (a2) there has
+`divergence_unit_cube` and `green_unit_square`.
+
+**Statements.** Sjamaar, revised 2017 edition, Exercise 5.6, p. 72: all
+functions, vector fields and chains are smooth and defined in an open
+`U ⊆ Rⁿ`.
+
+- F1. (ii) Green's formula: `∫_c (∂g/∂x − ∂f/∂y) dx dy = ∫_∂c (f dx + g dy)`
+  for any functions `f`, `g` and any 2-chain `c`, with `n = 2`.
+- F2. (iii) Gauss' formula: `∫_c div(F) dx₁ dx₂ ⋯ dxₙ = ∫_∂c F · ∗dx`
+  for any vector field `F` and any `n`-chain `c`.
+- F3. The notation, section 2.5: `∗dxᵢ = (−1)^{i+1} dx₁ ⋯ dx̂ᵢ ⋯ dxₙ`
+  for `1 ≤ i ≤ n` (p. 25); `F · ∗dx = Σᵢ Fᵢ ∗dxᵢ` and
+  `d(F · ∗dx) = (Σᵢ ∂Fᵢ/∂xᵢ) dx₁ dx₂ ⋯ dxₙ` (p. 26);
+  `div(F) = Σᵢ ∂Fᵢ/∂xᵢ`, so `d ∗α = div(F) dx₁ ⋯ dxₙ` (p. 27).
+
+Places count from `0` here, so `∗dx_l` carries `(−1)^l`, which is
+Sjamaar's `(−1)^{i+1}` with `i = l + 1`. Green is Gauss at `n = 2` with
+`F = (g, −f)`, since `∗dx₁ = dy` and `∗dx₂ = −dx` (F3).
+
+**Route.**
+
+1. Define `∗dx_l` (L1) as `(−1)^l det` of the vectors' coordinates other
+   than `l`, read through `fskip`; the flux form (L2); and the top form
+   `h dx₁ ⋯ dxₙ` (L3) as `h x · det v`.
+2. L4–L8: these are forms, `∗dx_l (e ∘ fskip i) = (−1)^i [l = i]`, and
+   the flux form has the partials family `flux_partials PF` when each
+   `F_l` has `PF l`.
+3. L9 (F3, p. 26): both sides are alternating multilinear in `v`, so
+   `alternating_det` reduces them to the basis `e`. There
+   `ext_deriv_basis` gives `Σᵢ (−1)ⁱ (flux PF [i]) (e ∘ fskip i)`, and L5
+   leaves `Σᵢ PF i [i]`; the right side at `e` is `h x · det e = h x`.
+4. L13 (F2): `stokes_chain_on` with `w = flux_form F`, `Pw =
+   flux_partials PF`, then L9 under `path_forall` rewrites the left side.
+5. L12, L14 (F1): L12 writes `f dx + g dy` as the flux form of
+   `(g, −f)`; L10–L11 give `−f` its partials; L13 at `k = 1`, then
+   `Pg [x] + (−Pf [y]) = Pg [x] − Pf [y]` under `vol_form`.
+
+**Lemmas in build order.**
+
+L1–L3. `∗dx_l`, `F · ∗dx` and `h dx₁ ⋯ dxₙ`.
+L4. `∗dx_l` is a form on any `U`.
+L5. `∗dx_l (e_{fskip i 0}, …) = (−1)ⁱ δ_{li}`.
+L6. `F · ∗dx` is a form.
+L7–L8. Its partials family, and `IsFormPartialsOn` for it.
+L9. `d(F · ∗dx) = (Σᵢ ∂ᵢFᵢ) dx₁ ⋯ dxₙ`, pointwise, for any family `PF`.
+L10–L11. Partials of `−f`.
+L12. `f dx + g dy = F · ∗dx` for `F = (g, −f)`.
+L13. Gauss's formula for a chain (F2).
+L14. Green's formula for a chain (F1).
+
+```coq
+(* in a section over `{Funext} *)
+Definition star_dx (k : nat) (l : Fin k.+1) : form k.+1 k
+  := fun _ u => pow (- 1) (fin_to_nat l) * det (fun q r => u q (fskip k l r)).
+Definition flux_form {k : nat} (F : Fin k.+1 -> fvec (R := R) k.+1 -> R) : form k.+1 k
+  := fun x u => sum_fin k.+1 (fun l => F l x * star_dx k l x u).
+Definition vol_form {n : nat} (h : fvec (R := R) n -> R) : form n n
+  := fun x v => h x * det v.
+Lemma isformon_star_dx (k : nat) (l : Fin k.+1) (U : fvec (R := R) k.+1 -> HProp)
+  : IsFormOn U (star_dx k l).
+Lemma star_dx_basis (k : nat) (l i : Fin k.+1) (x : fvec (R := R) k.+1)
+  : star_dx k l x (fun q => fbasis k.+1 (fskip k i q))
+    = pow (- 1) (fin_to_nat i) * kronecker k.+1 l i.
+Lemma isformon_flux_form {k : nat} (U : fvec (R := R) k.+1 -> HProp)
+  (F : Fin k.+1 -> fvec (R := R) k.+1 -> R) : IsFormOn U (flux_form F).
+Definition flux_partials {k : nat} (PF : Fin k.+1 -> list (Fin k.+1) -> fvec (R := R) k.+1 -> R)
+  : list (Fin k.+1) -> form k.+1 k
+  := fun w => flux_form (fun l => PF l w).
+Lemma isformpartialson_flux_form {k : nat} (U : fvec (R := R) k.+1 -> HProp) (K : nat)
+  (F : Fin k.+1 -> fvec (R := R) k.+1 -> R)
+  (PF : Fin k.+1 -> list (Fin k.+1) -> fvec (R := R) k.+1 -> R)
+  (hF : forall l, prod (IsIteratedPartialsOn U K (F l) (PF l)) (PartialsContinuousOn U K (PF l)))
+  : IsFormPartialsOn U K (flux_form F) (flux_partials PF).
+Theorem ext_deriv_flux_form {k : nat}
+  (PF : Fin k.+1 -> list (Fin k.+1) -> fvec (R := R) k.+1 -> R)
+  (x : fvec (R := R) k.+1) (v : Fin k.+1 -> fvec (R := R) k.+1)
+  : ext_deriv (fun j => flux_partials PF [j]) x v
+    = vol_form (fun y => sum_fin k.+1 (fun i => PF i [i] y)) x v.
+Lemma isiteratedpartialson_neg {n : nat} (U : fvec (R := R) n -> HProp) (K : nat)
+  (f : fvec (R := R) n -> R) (P : list (Fin n) -> fvec (R := R) n -> R)
+  (hf : IsIteratedPartialsOn U K f P)
+  : IsIteratedPartialsOn U K (fun y => - f y) (fun w y => - P w y).
+Lemma partialscontinuouson_neg {n : nat} (U : fvec (R := R) n -> HProp) (K : nat)
+  (P : list (Fin n) -> fvec (R := R) n -> R) (hP : PartialsContinuousOn U K P)
+  : PartialsContinuousOn U K (fun w y => - P w y).
+Lemma green_flux (f g : fvec (R := R) 2 -> R)
+  : (fun x u => f x * dx (n := 2) (inl (inr tt)) x u + g x * dx (n := 2) (inr tt) x u)
+    = flux_form (k := 1) (fun l x => match l with inl _ => g x | inr _ => - f x end).
+
+(* in a section over `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} *)
+Theorem gauss_chain {k : nat} (U : fvec (R := R) k.+1 -> HProp) (oU : IsOpenVec U)
+  (F : Fin k.+1 -> fvec (R := R) k.+1 -> R)
+  (PF : Fin k.+1 -> list (Fin k.+1) -> fvec (R := R) k.+1 -> R)
+  (hF : forall l, prod (IsIteratedPartialsOn U 1 (F l) (PF l)) (PartialsContinuousOn U 1 (PF l)))
+  (s : cube_chain k.+1 k.+1) (hs : for_all (fun a => IsStokesCubeOn U (snd a)) s)
+  : chain_integral s (vol_form (fun y => sum_fin k.+1 (fun i => PF i [i] y)))
+    = chain_integral (chain_boundary s) (flux_form F).
+Theorem green_chain (U : fvec (R := R) 2 -> HProp) (oU : IsOpenVec U)
+  (f g : fvec (R := R) 2 -> R) (Pf Pg : list (Fin 2) -> fvec (R := R) 2 -> R)
+  (hf : prod (IsIteratedPartialsOn U 1 f Pf) (PartialsContinuousOn U 1 Pf))
+  (hg : prod (IsIteratedPartialsOn U 1 g Pg) (PartialsContinuousOn U 1 Pg))
+  (s : cube_chain 2 2) (hs : for_all (fun a => IsStokesCubeOn U (snd a)) s)
+  : chain_integral s (vol_form (fun y => Pg [inl (inr tt)] y - Pf [inr tt] y))
+    = chain_integral (chain_boundary s)
+        (fun x u => f x * dx (n := 2) (inl (inr tt)) x u + g x * dx (n := 2) (inr tt) x u).
+```
+
+In `Fin 2`, `inl (inr tt)` is place `0` (`x`) and `inr tt` place `1`
+(`y`), as in `green_unit_square`. Tested: a script in exact rational
+arithmetic evaluated `ext_deriv_expand`'s formula for `d(F · ∗dx)`, with
+random integers for the partials `∂ⱼF_l` at a point and for `v`, for
+`n = 1, …, 4`, five cases each, against `(Σᵢ ∂ᵢFᵢ) det v`, and checked
+L5's values; all agreed. The script models `fskip` as the
+order-preserving map that skips place `l`, places from `0`. By hand at
+`k = 1`: `∗dx` at place `0` is `u ↦ u_y` and at place `1` is
+`u ↦ −u_x`, so the flux form of `(g, −f)` is `g dy + f dx` (L12).
+
+**Already in Quince.** `Differential/StokesCubeOn`: `stokes_chain_on`
+(any `w` with `IsFormOn U w` and `IsFormPartialsOn U 1 w Pw`, any chain
+whose cubes satisfy `IsStokesCubeOn U`; left side
+`chain_integral s (ext_deriv (fun l => Pw [l]))`), `IsStokesCubeOn`;
+`Differential/StokesChain`: `singular_cube`, `cube_chain`,
+`chain_integral`, `chain_boundary`; `Differential/ExtDerivExpand`:
+`ext_deriv_expand`, `ext_deriv_basis`; `Tensor/AlternatingDet`:
+`alternating_det` (`f v = scalar (det v) (f e)`); `Tensor/Alternating`:
+`ismultilinear_det`, `isalternating_det`; `LinearAlgebra/Determinant`:
+`det`, `det_identity`, `det_zero_row`; `Tensor/WedgeOne`: `fskip`;
+`Differential/VecInsert`: `fskip_neq`, `fskip_cases`, `fpick_skip`;
+`Differential/Forms`: `form`, `IsFormOn`, `IsFormPartialsOn`, `dx`;
+`Differential/ExtDeriv`: `ext_deriv`, `isformon_ext_deriv`;
+`Tensor/IteratedPartialsOpen`: `IsIteratedPartialsOn`,
+`PartialsContinuousOn`; `Analysis/LineDerivative`:
+`derivable_pt_lim_sum_fin`; `Differential/FormPartials`:
+`continuous_at_vec_fsum` (for L8). Quince lacks the Hodge-type forms
+(L1–L3), every lemma about them, and linearity lemmas for
+`IsIteratedPartialsOn` (L10–L11; `isckon_plus` is at the `IsCkOn` level).
+
+**Obstacles.** No classical step beyond `stokes_chain_on`'s hypotheses
+(`Univalence`, `ExcludedMiddle`, `HasTrChoice 0 nat`, for the integral).
+For L5, the case `l = i` is `det_identity` after
+`kronecker (fskip i q) (fskip i r) = kronecker q r` (`fskip` is
+injective); for `l ≠ i`, the row `q` with `fskip i q = l`
+(`fskip_cases`) is zero, so `det_zero_row`. `dx` on `Fin 2` literals
+needs `(n := 2)`. Pitfalls: "Scopes and numerals" in `notations.md`
+(`- 1` against `R`).
+
+**Split.**
+
+- (b1)(x1): L1–L9, the forms and `d(F · ∗dx)`; locators F3 (pp. 25–27).
+- (b1)(x2): L10–L14, Gauss and Green for chains; locators F1–F2 (p. 72).
+
+**Checked against.** Sjamaar, *Manifolds and Differential Forms*, pp. 25–27,
+72 (rendered pages). Pages are printed pages: Lebl's equal the PDF's,
+Sjamaar's (revised edition, 2017) are PDF − 6, Michor's (2008, author's PDF)
+are PDF − 10. The Quince declarations named were found by `git grep` at
+`a2c0a23c`; the statements typecheck at `f34319d0`, with their proofs
+`Admitted` unless a proof is shown, in a scratch file outside the
+repository.
+
 ## The Poincaré lemma on star-shaped open sets
 
 **Statements.** Sjamaar, revised 2017 edition, chapter 10, read in the
@@ -1646,6 +1918,110 @@ author's PDF, pp. 1, 3–4, 6, 21–22 (text); the AFP entry's theory
 sources `Chart`, `Differentiable_Manifold`, `Tangent_Space`,
 `Partition_Of_Unity` (read on the AFP site); Lee not read; the
 statements typechecked at `05b6a89`.
+
+## Smooth manifolds (a3)
+
+Continues "Smooth manifolds", whose obstacles already note that
+Hausdorff with a countable base stands in for Michor's separable
+metrizable, through Urysohn's metrization theorem. Blocked: Quince has
+no metrization theorem, and no row of any section has one.
+
+**Statements.** Michor, 2008, author's PDF:
+
+- F1. 1.1, p. 1: "A topological manifold is a separable metrizable space
+  `M` which is locally homeomorphic to `Rⁿ`."
+- F2. p. 2: for a Hausdorff `C∞`-manifold in a more general sense, (1)
+  paracompact, (2) metrizable, (3) admits a Riemann metric, (4) each
+  connected component separable, are equivalent; and Michor's manifolds
+  are "Hausdorff, separable, finite-dimensional". 1.3 (p. 3) and 1.4
+  (p. 4), which the row also cites, define smooth maps and functions;
+  they say nothing on metrizability (text).
+- F3. Urysohn's metrization theorem: a regular space with a countable base
+  is metrizable. No stored work states it. From memory: Munkres,
+  *Topology*, 2nd ed., section 34; not stored, locator unchecked.
+
+**Route.** (Far from Quince; short.)
+
+1. A space with a smooth atlas and `IsHausdorff` is regular: for `p` in
+   an open `O`, a chart ball `chart_ball i c r` around `p` inside `O` is
+   closed (`chart_ball_closed`) and contains an open neighbourhood of `p`.
+2. Regular with a countable base gives normal (Munkres, from memory; the
+   countable choices go through `HasTrChoice 0 nat`).
+3. With `urysohn`, a function `f_{j,k}` for each pair of base sets with
+   `cl B_j ⊆ B_k`; the metric `Σ 2^{−m} |f_m x − f_m y|` over an
+   enumeration by `diag_pair`; its topology is `M`'s (`ExcludedMiddle`).
+4. Separable: a point in each inhabited base set (`ExcludedMiddle` decides
+   inhabited, `HasTrChoice 0 nat` picks), as a sequence
+   `nat -> option M`, as `lindelof_seq` does.
+5. The converse (L4–L5) needs none of this: balls of radius `1/(j+1)`
+   about the dense points form a countable base, and a metric topology is
+   Hausdorff (`ishausdorff_metric`).
+
+**Lemmas in build order.**
+
+L1. A metric whose topology is `M`'s.
+L2. Separable metrizable (F1); the sequence `nat -> option M` allows an
+empty `M`.
+L3. A Hausdorff space with a countable base and a smooth atlas is
+separable metrizable (the row; blocked on F3).
+L4–L5. A separable metrizable space has a countable base and is
+Hausdorff.
+
+```coq
+Definition IsMetricFor {M : Type} `{Open M} (d : M -> M -> R) : Type
+  := prod (IsMetric d) (forall U : M -> HProp, @is_open M _ U <-> @is_open M (open_metric d) U).
+Definition IsSeparableMetrizable (M : Type) `{Open M} : Type
+  := merely {d : M -> M -> R & prod (IsMetricFor d) (merely {e : nat -> option M
+       & IsDense d (fun y => Build_HProp (merely {k : nat & e k = Some y}))})}.
+
+(* in a section over `{ExcludedMiddle} `{PropResizing} `{Univalence} `{HasTrChoice 0 nat},
+   M with `{IsTopology M} and `{!IsSmoothAtlas Uc phi psi Vc} *)
+Theorem isseparablemetrizable_atlas `{!IsHausdorff M} `{!IsSecondCountable M}
+  : IsSeparableMetrizable M.
+Theorem issecondcountable_separable_metrizable (h : IsSeparableMetrizable M)
+  : IsSecondCountable M.
+Theorem ishausdorff_separable_metrizable (h : IsSeparableMetrizable M) : IsHausdorff M.
+```
+
+Not typechecked (not attempted, since Quince has no regular spaces and
+the topology row would fix their form): regularity of an atlas space
+(step 1) and regular plus countable base gives normal (step 2).
+
+**Already in Quince.** `Differential/Atlas`: `IsSmoothAtlas`,
+`IsSecondCountable` (merely `B : nat -> M -> HProp`, all open, every open
+set open in `open_base B`); `Differential/ChartBump`: `chart_ball`,
+`chart_ball_closed`, `chart_image_compact`; `Topology/Hausdorff`:
+`compact_closed_hausdorff`; `Topology/Urysohn`: `urysohn` (closed
+disjoint `A`, `B` of a normal space, under
+`HasDependentChoice (nat * dyadic_stage X)`, give merely a continuous
+`f` into `[0, 1]`, `0` on `A`, `1` on `B`); `Topology/Normal`:
+`IsNormal`; `Topology/Metric`: `IsMetric`, `open_metric`,
+`ishausdorff_metric`; `Topology/Dense`: `IsDense`;
+`Topology/Lindelof`: `lindelof_seq`; `Hierarchy/DiagonalSum`:
+`diag_pair`, `diag_index`. Quince lacks regular spaces, regular plus
+second countable gives normal, and the metrization theorem.
+
+**Obstacles.** `ExcludedMiddle` for the topology comparison and to decide
+which base sets are inhabited; `HasTrChoice 0 nat` and the dependent
+choice that `urysohn` asks. Products of types under `hierarchy_scope`:
+write `prod`, not `*`, in `IsMetricFor` (a scratch file hit this;
+pitfall "Scopes and numerals" in `notations.md`).
+
+**Split.**
+
+- (a3)(x1): L1, L2, L4, L5, now; locator F1.
+- (a3)(x2): Urysohn's metrization theorem (steps 1–3) in `Topology/`;
+  needs a stored source for F3 first. This is the block.
+- (a3)(x3): L3, after (x2); locators F1–F2.
+
+**Checked against.** Michor, *Topics in Differential Geometry*, pp. 1–2
+(rendered pages), pp. 3–4 (page text). Not read: Munkres, *Topology*,
+section 34 (Urysohn metrization theorem). Pages are printed pages: Lebl's
+equal the PDF's, Sjamaar's (revised edition, 2017) are PDF − 6, Michor's
+(2008, author's PDF) are PDF − 10. The Quince declarations named were found
+by `git grep` at `a2c0a23c`; the statements typecheck at `f34319d0`, with
+their proofs `Admitted` unless a proof is shown, in a scratch file outside
+the repository.
 
 ## Forms on manifolds
 
@@ -2293,3 +2669,459 @@ theorem far.
 **Checked against.** Michor, author's PDF, pp. 131–132, 137–138 (text);
 Sjamaar, revised 2017 edition, p. 129 (text); Bott and Tu not read; the
 de Rham theorem from memory; the statements typechecked at `05b6a89`.
+
+## De Rham cohomology on open subsets of `R`ⁿ (a1)
+
+Continues "De Rham cohomology"; (a) there has `derham U k` as a set
+quotient, `derham_pullback` and `derham_const_inj`.
+
+**Statements.**
+
+- F1. Michor 11.1, p. 131: the closed forms `Z(M)` are a graded
+  subalgebra and the exact forms `B(M)` a graded ideal in it,
+  `B(M) ∧ Z(M) ⊂ B(M)`, "directly from the derivation property
+  `d(φ ∧ ψ) = dφ ∧ ψ + (−1)^{deg φ} φ ∧ dψ`"; `H*(M) := Z(M)/B(M)` is a
+  graded algebra, `H*(M) = ⊕ₖ Hᵏ(M)`; a smooth `f : M → N` gives an
+  algebra homomorphism `f* : H*(N) → H*(M)`.
+- F2. Michor 11.2, p. 131: `H⁰(M) = {f ∈ C∞(M) : df = 0}`, the space of
+  locally constant functions on `M`, `= R^{b₀(M)}`.
+- F3. Sjamaar, section 10.3, Example 10.24 and the definition after it,
+  p. 135: `E/F` is a vector space with `[x] + [y] = [x + y]` and
+  `c[x] = [cx]`; `H^k_DR(M) = E/F`, closed `k`-forms modulo exact ones.
+- F4. Sjamaar, Proposition 2.5 (ii), p. 21:
+  `d(αβ) = (dα)β + (−1)ᵏ α dβ` for all `k`-forms `α` and `l`-forms `β`.
+
+The row does not ask for `R^{b₀(M)}` (path components are not in Quince);
+F2 is taken up to "locally constant".
+
+**Route.**
+
+1. (F3) Pointwise `+`, `−`, scalar on `closed_form U k`; closed by
+   `ext_deriv_plus`, `ext_deriv_sub` and `ext_deriv_unique`; equality of
+   closed forms is equality of the forms (`ishprop_isclosedon`, and
+   `IsSmoothFormOn` is a mere proposition). Exact forms are a submodule
+   (`isexacton_sub`, `isexacton_zero`); `derham U k` is the quotient
+   module through Coq-HoTT's `equiv_quotient_functor`
+   (`Colimits/Quotient`), the two relations being
+   `IsExactOn (a − b)` and the coset relation.
+2. (F4) The Leibniz rule: by `isformderivon_wedge` the partials of
+   `a ∧ b` are `Da_j ∧ b + a ∧ Db_j` (product rule in each coefficient);
+   then `ext_deriv = Σⱼ dxⱼ ∧ D j` with `wedge_assoc` and `wedge_comm`
+   moves `dxⱼ` past `a` with sign `(−1)ᵏ`. The degrees `l + k.+1` and
+   `(l + k).+1` differ, hence the `transport Fin (nat_add_succ_r l k)`.
+3. (F1) Closed ∧ closed is closed; exact ∧ closed is exact
+   (`d(η ∧ b) = dη ∧ b` when `db = 0`) and closed ∧ exact likewise; so the
+   wedge descends to `derham` (Coq-HoTT's `Quotient_rec2`),
+   associative up to `nat_add_assoc`, with unit `[1]`; `f*` is
+   multiplicative by `pullback_wedge` and linear by step 1.
+4. (F2) A closed `0`-form is constant on every ball in `U`
+   (`open_ball_inside`, `isstarshaped_open_ball`, `star_closed_const` on
+   the ball, with closedness restricted to it, L20). Conversely a locally
+   constant `f` on `U` extends by `0` off `U` (`ExcludedMiddle`) to a
+   smooth closed `0`-form (`issmoothon_local`). Injectivity is
+   `path_derham` in degree `0`.
+
+**Lemmas in build order.**
+
+L1. Sum, negative and scalar multiple of closed forms.
+L2. `closed_form U k` is a real vector space.
+L3. Exact forms are a submodule.
+L4. `derham U k` is the quotient module (equivalence).
+L5. The equivalence on classes.
+L6. Linearity of `f*` on the quotient modules.
+L7. Sum of forms.
+L8. The wedge of smooth forms is smooth.
+L9. Partials of a wedge (product rule).
+L10. Leibniz rule (F4).
+L11. Closed ∧ closed is closed.
+L12–L13. Exact ∧ closed and closed ∧ exact are exact (F1).
+L14. The wedge of closed forms.
+L15. The wedge on `derham`, and its value on classes.
+L16. Associativity.
+L17. Unit.
+L18. `f*` multiplicative (F1).
+L19. Locally constant on `U`.
+L20. Closed on `U` gives closed on an open `B ⊆ U`.
+L21. A closed `0`-form is locally constant.
+L22. `H⁰(U)` is the locally constant functions (F2).
+
+```coq
+(* section over `{ExcludedMiddle} `{Funext} {n} (U : fvec n -> HProp) (oU : IsOpenVec U) (k : nat) *)
+Definition closed_plus (a b : closed_form U k) : closed_form U k.
+Definition closed_neg (a : closed_form U k) : closed_form U k.
+Definition closed_scale (c : R) (a : closed_form U k) : closed_form U k.
+Global Instance plus_closed_form : Plus (closed_form U k) := closed_plus.
+Global Instance zero_closed_form : Zero (closed_form U k) := closed_zero U oU k.
+Global Instance neg_closed_form : Neg (closed_form U k) := closed_neg.
+Global Instance scalar_closed_form : Scalar R (closed_form U k) := closed_scale.
+Global Instance isleftmodule_closed_form : IsLeftModule R (closed_form U k).
+Global Instance issubmodule_exact
+  : IsSubmodule (R := R) (fun a : closed_form U k => IsExactOn U a.1).
+Definition derham_qm : Type := qm_carrier (fun a : closed_form U k => IsExactOn U a.1).
+Definition derham_equiv_qm : derham U k <~> derham_qm.
+Lemma derham_equiv_qm_class (a : closed_form U k)
+  : derham_equiv_qm (class_of _ a) = qm_class (fun a : closed_form U k => IsExactOn U a.1) a.
+
+(* section over `{ExcludedMiddle} `{Univalence}, U oU V oV, phi hphi sphi J hJ as in DeRhamPullback *)
+Global Instance ismodulehom_derham_pullback (k : nat)
+  : IsModuleHom (R := R) (fun a : derham_qm V oV k =>
+      derham_equiv_qm U oU k
+        (derham_pullback U oU V oV phi hphi sphi J hJ k ((derham_equiv_qm V oV k)^-1 a))).
+
+(* section over `{ExcludedMiddle} `{Funext} {n} U oU *)
+Definition form_plus {k : nat} (a b : form n k) : form n k := fun x v => a x v + b x v.
+Lemma issmoothformon_wedge {k l : nat} (a : form n k) (b : form n l)
+  (ha : IsSmoothFormOn U a) (hb : IsSmoothFormOn U b) : IsSmoothFormOn U (wedge a b).
+Lemma isformderivon_wedge {k l : nat} (a : form n k) (b : form n l)
+  (Da : Fin n -> form n k) (Db : Fin n -> form n l)
+  (ha : IsFormDerivOn U a Da) (hb : IsFormDerivOn U b Db)
+  : IsFormDerivOn U (wedge a b) (fun j => form_plus (wedge (Da j) b) (wedge a (Db j))).
+Theorem ext_deriv_wedge {k l : nat} (a : form n k) (b : form n l)
+  (Da : Fin n -> form n k) (Db : Fin n -> form n l)
+  (hDa : forall j, IsFormOn U (Da j)) (hDb : forall j, IsFormOn U (Db j))
+  (ha : IsFormOn U a) (hb : IsFormOn U b)
+  (x : fvec (R := R) n) (ux : U x) (v : Fin (l + k).+1 -> fvec (R := R) n)
+  : ext_deriv (fun j => form_plus (wedge (Da j) b) (wedge a (Db j))) x v
+    = wedge (ext_deriv Da) b x (fun i => v (transport Fin (nat_add_succ_r l k) i))
+      + pow (- 1) k * wedge a (ext_deriv Db) x v.
+Theorem isclosedon_wedge {k l : nat} (a : form n k) (b : form n l)
+  (ha : IsSmoothFormOn U a) (hb : IsSmoothFormOn U b) (ca : IsClosedOn U a) (cb : IsClosedOn U b)
+  : IsClosedOn U (wedge a b).
+Theorem isexacton_wedge_l {k l : nat} (a : form n k) (b : form n l)
+  (ea : IsExactOn U a) (hb : IsSmoothFormOn U b) (cb : IsClosedOn U b)
+  : IsExactOn U (wedge a b).
+Theorem isexacton_wedge_r {k l : nat} (a : form n k) (b : form n l)
+  (ha : IsSmoothFormOn U a) (ca : IsClosedOn U a) (eb : IsExactOn U b)
+  : IsExactOn U (wedge a b).
+Definition closed_wedge {k l : nat} (a : closed_form U k) (b : closed_form U l)
+  : closed_form U (l + k)
+  := (wedge a.1 b.1; (issmoothformon_wedge a.1 b.1 (fst a.2) (fst b.2),
+                      isclosedon_wedge a.1 b.1 (fst a.2) (fst b.2) (snd a.2) (snd b.2))).
+Definition derham_wedge {k l : nat} : derham U k -> derham U l -> derham U (l + k).
+Lemma derham_wedge_class {k l : nat} (a : closed_form U k) (b : closed_form U l)
+  : derham_wedge (class_of _ a) (class_of _ b) = class_of _ (closed_wedge a b).
+Theorem derham_wedge_assoc {k l m : nat} (a : derham U k) (b : derham U l) (c : derham U m)
+  : transport (derham U) (nat_add_assoc m l k) (derham_wedge (derham_wedge a b) c)
+    = derham_wedge a (derham_wedge b c).
+Theorem derham_wedge_unit_l {k : nat} (b : derham U k)
+  : derham_wedge (class_of _ (closed_const U oU 1)) b = transport (derham U) (nat_add_zero_r k)^ b.
+
+(* section over `{ExcludedMiddle} `{Funext}, U oU V oV, phi hphi sphi J hJ as in DeRhamPullback *)
+Theorem derham_pullback_wedge {k l : nat} (a : derham V k) (b : derham V l)
+  : derham_pullback U oU V oV phi hphi sphi J hJ (l + k) (derham_wedge V oV a b)
+    = derham_wedge U oU (derham_pullback U oU V oV phi hphi sphi J hJ k a)
+        (derham_pullback U oU V oV phi hphi sphi J hJ l b).
+
+(* section over `{ExcludedMiddle} `{Univalence} {n} U oU *)
+Definition IsLocallyConstantOn (f : {x : fvec (R := R) n & U x} -> R) : Type
+  := forall p : {x : fvec (R := R) n & U x},
+     merely {r : R & prod (0 < r) (forall q : {x : fvec (R := R) n & U x},
+       dot (q.1 - p.1) (q.1 - p.1) < r -> f q = f p)}.
+Lemma isclosedon_subset {k : nat} (B : fvec (R := R) n -> HProp) (oB : IsOpenVec B)
+  (sBU : subset B U) (w : form n k) (cw : IsClosedOn U w) : IsClosedOn B w.
+Theorem closed_zero_locally_constant (w : form n 0) (hw : IsSmoothFormOn U w)
+  (cw : IsClosedOn U w)
+  : IsLocallyConstantOn (fun p => w p.1 (fun i : Fin 0 => Empty_rec i)).
+Theorem derham_degree_zero
+  : derham U 0 <~> {f : {x : fvec (R := R) n & U x} -> R & IsLocallyConstantOn f}.
+```
+
+The four operation instances are global in a scratch file so that
+`derham_qm`'s module operations resolve outside its section; a session
+may prefer local instances and a module structure named once. Not
+tested: L10's sign; it follows from `wedge_assoc` and `wedge_comm` in
+Quince's conventions, by the argument of step 2, and was not evaluated
+on a case. Graded commutativity (`[a][b] = (−1)^{kl} [b][a]`) is not in
+the row or in Michor 11.1's words; it is left out (not typechecked: it
+needs `transport (derham U) (nat_add_comm k l)`).
+
+**Already in Quince.** `Differential/DeRham`: `closed_form`,
+`cohomologous` (`IsExactOn U (form_sub a.1 b.1)`), `derham`
+(`Quotient`), `closed_zero`, `closed_const`, `path_derham` (under
+`Univalence`), `derham_const_inj`; `Differential/DeRhamPullback`:
+`derham_pullback`; `Differential/DeRhamStar`: `star_closed_const`,
+`derham_star_degree_zero`; `Differential/ClosedForms`:
+`IsSmoothFormOn`, `IsFormDerivOn`, `IsClosedOn` (for every family of
+first partials), `IsExactOn` (`0` in degree `0`), `form_sub`,
+`ishprop_isclosedon`, `ext_deriv_unique`, `isexacton_ext`,
+`isexacton_zero`, `isexacton_sub`, `exact_closed`,
+`issmoothformon_zero`, `issmoothformon_sub`, `isformderivon_form_family`;
+`Differential/FormSums`: `ext_deriv_plus`, `ext_deriv_sub`;
+`Differential/Forms`: `wedge`, `isformon_wedge`, `wedge_assoc`,
+`wedge_comm`; `Differential/Pullback`: `pullback_wedge`;
+`Differential/SmoothForm`: `issmoothform_wedge` (the manifold case of L8,
+a pattern for it); `Differential/ClosedBall`: `open_ball_inside`,
+`isstarshaped_open_ball`; `Differential/SmoothLocal`: `issmoothon_local`;
+`Algebra/QuotientModule`: `qm_carrier`, `qm_class`, `isleftmodule_qm`;
+`Algebra/Submodule`: `IsSubmodule`. Quince lacks the Leibniz rule, the
+module structure on closed forms, and everything after them.
+
+**Obstacles.** `ExcludedMiddle` as in (a), and to extend a locally
+constant function by `0` (L22). `closed_form` holds forms on all of `Rⁿ`,
+so two closed forms equal on `U` are distinct but cohomologous; L22 is
+an equivalence with functions on `{x & U x}`, not with closed forms.
+Degree arithmetic: pitfall "ring_paths" in `ring-paths.md` (a hidden
+`Fin (nat_add l k)` against `Fin (l + k)`), as `wedge_assoc` met.
+
+**Split.**
+
+- (a1)(x1): L1–L6, the vector spaces and linear `f*`; locator F3, F1.
+- (a1)(x2): L7–L13, the Leibniz rule and the ideal; locators F4, F1.
+- (a1)(x3): L14–L18, the graded algebra and multiplicative `f*`; F1.
+- (a1)(x4): L19–L22, `H⁰`; F2. Independent of (x2)–(x3).
+
+**Checked against.** Michor, *Topics in Differential Geometry*, p. 131
+(rendered pages); Sjamaar, *Manifolds and Differential Forms*, pp. 21, 135
+(rendered pages). Pages are printed pages: Lebl's equal the PDF's, Sjamaar's
+(revised edition, 2017) are PDF − 6, Michor's (2008, author's PDF) are PDF −
+10. The Quince declarations named were found by `git grep` at `a2c0a23c`;
+the statements typecheck at `f34319d0`, with their proofs `Admitted` unless
+a proof is shown, in a scratch file outside the repository.
+
+## De Rham cohomology on open subsets of `R`ⁿ (b1)
+
+Continues "De Rham cohomology"; its "Landed (b)" note says the closed
+case needed only `d κ η = ι₁* η − ι₀* η`. Short section:
+Sjamaar's proof can be followed.
+
+**Statement.** F1. Sjamaar, revised 2017 edition, Lemma 10.7, p. 128:
+"Let `M` be a manifold. Then `ι₁*(α) − ι₀*(α) = κ(dα) + dκ(α)` for all
+`k`-forms `α` on `M × [0, 1]`". The cylinder operator is defined on the
+same page, for `M` open in `Rⁿ` and
+`α = Σ_I f_I(x, t) dx_I + Σ_J g_J(x, t) dt dx_J`, by
+`κ(α) = Σ_J (∫₀¹ g_J(x, t) dt) dx_J`.
+
+**The source's proof.** p. 129, written for `M` open in `Rⁿ`: two cases,
+`α = f dx_I` (FTC in `t`) and `α = g dt dx_J` (differentiation under the
+integral). It is complete for open sets; no fault found. Quince's forms
+are not sums `f dx_I`, so a session follows `cylinder_op_deriv`'s proof
+instead, which is the same computation without the case split:
+
+1. Generalise `cyl_closed_identity` to any `η`: by `ext_deriv_prepend`,
+   `∂ₜ η(z)(J v) = (dη)(z)(cyl_slot v) + Σᵢ (−1)ⁱ Σ_q vᵢ_q ∂_q η(z)(cyl_slot (v without i))`.
+2. Integrate over `t ∈ [0, 1]`: the left side is `ι₁* η − ι₀* η`
+   (`cyl_ftc`), the first term is `κ(dη)` (the hypothesis `hkd`), and the
+   sum is `d κ η` by `cyl_op_partial_value` and `ext_deriv_expand`.
+3. Degree `0`: `κ η` is absent, and the identity is `cyl_ftc` alone.
+
+Departure from the row and the source: Quince's cylinder is `U × R`
+(`cyl_over U`, `cyl_point x t`), not `M × [0, 1]`; forms on `U × R`
+restrict to it, and endpoint derivatives need no boundary.
+
+**Typechecked statements.**
+
+```coq
+(* section over `{ExcludedMiddle} `{Funext} {n} U oU *)
+Theorem cylinder_formula {k : nat} (eta : form n.+1 k.+1)
+  (he : IsSmoothFormOn (cyl_over U) eta)
+  (De : Fin n.+1 -> form n.+1 k.+1) (hDe : IsFormDerivOn (cyl_over U) eta De)
+  (kd : form n k.+1) (hkd : IsCylinderOp U (ext_deriv De) kd)
+  (kap : form n k) (hk : IsCylinderOp U eta kap)
+  (Dk : Fin n -> form n k) (hD : IsFormDerivOn U kap Dk)
+  (x : fvec (R := R) n) (ux : U x)
+  : form_sub (pullback (fun x => cyl_point x 1) (fun _ => cyl_jacobian) eta)
+      (pullback (fun x => cyl_point x 0) (fun _ => cyl_jacobian) eta) x
+    = fun v => kd x v + ext_deriv Dk x v.
+Theorem cylinder_formula_zero (eta : form n.+1 0) (he : IsSmoothFormOn (cyl_over U) eta)
+  (De : Fin n.+1 -> form n.+1 0) (hDe : IsFormDerivOn (cyl_over U) eta De)
+  (kd : form n 0) (hkd : IsCylinderOp U (ext_deriv De) kd)
+  (x : fvec (R := R) n) (ux : U x)
+  : form_sub (pullback (fun x => cyl_point x 1) (fun _ => cyl_jacobian) eta)
+      (pullback (fun x => cyl_point x 0) (fun _ => cyl_jacobian) eta) x
+    = kd x.
+Lemma issmoothformon_ext_deriv {m k : nat} (V : fvec (R := R) m -> HProp) (oV : IsOpenVec V)
+  (w : form m k) (hw : IsSmoothFormOn V w)
+  : IsSmoothFormOn V (ext_deriv (fun j => form_family V oV w (snd hw) (j :: nil))).
+```
+
+`issmoothformon_ext_deriv` lets `cyl_op_exists` produce `kd` for the
+glued family; it combines `isformon_ext_deriv` (with
+`isformon_partials`) and `ChartExtDeriv.issmoothon_ext_deriv`.
+
+**Starts from.** `Differential/CylinderExact`: `cyl_ftc`,
+`cyl_closed_identity`, `cylinder_op_deriv`, `cylinder_exact`;
+`Differential/CylinderOp`: `IsCylinderOp`, `cyl_slot`, `cyl_op_exists`,
+`issmoothformon_cyl_op`, `cyl_op_partial_value`;
+`Differential/Poincare`: `ext_deriv_prepend`; `Differential/ExtDerivExpand`:
+`ext_deriv_expand`; `Differential/ChartExtDeriv`: `form_family`,
+`issmoothon_ext_deriv`; `Differential/ClosedForms`: `form_sub`,
+`ext_deriv_unique`, `isformderivon_form_family`.
+
+**Split.** One session: (b1) itself, in `Differential/CylinderExact` or a
+new `CylinderFormula`; locator F1 (pp. 128–129).
+
+**Checked against.** Sjamaar, *Manifolds and Differential Forms*, pp.
+128–129 (rendered pages). Pages are printed pages: Lebl's equal the PDF's,
+Sjamaar's (revised edition, 2017) are PDF − 6, Michor's (2008, author's PDF)
+are PDF − 10. The Quince declarations named were found by `git grep` at
+`a2c0a23c`; the statements typecheck at `f34319d0`, with their proofs
+`Admitted` unless a proof is shown, in a scratch file outside the
+repository.
+
+## Smooth manifolds (e1)
+
+Continues "Smooth manifolds" and the "Landed, the cylinder" note under
+"De Rham cohomology" (`Differential/CylinderAtlas`, `M × R`), which is
+the template: each lemma below has an `mcyl` counterpart.
+
+**Statements.** Michor, 2008, author's PDF, 1.14, p. 11:
+
+- F1. For smooth atlases `(U_α, u_α)_{α∈A}` of `M` and `(V_β, v_β)_{β∈B}`
+  of `N`, the family
+  `(U_α × V_β, u_α × v_β : U_α × V_β → Rᵐ × Rⁿ)_{(α,β)∈A×B}` is a smooth
+  atlas for `M × N`.
+- F2. The projections `pr₁ : M × N → M` and `pr₂ : M × N → N` are smooth.
+- F3. For smooth `f : P → M` and `g : P → N`, `(f, g)(x) = (f(x), g(x))`
+  is the unique smooth map with `pr₁ ∘ (f, g) = f` and
+  `pr₂ ∘ (f, g) = g`.
+
+The row adds what Quince's manifolds need: `M × N` Hausdorff and second
+countable. F3 is not named in the row; L10 states its smoothness half
+(uniqueness is by function extensionality) and may be dropped.
+
+**Route.**
+
+1. Chart: `(Uc i × Uc' j, fin_app m n (φᵢ p) (φ'ⱼ q))`, inverse
+   `z ↦ (ψᵢ (z ∘ fin_l), ψ'ⱼ (z ∘ fin_r))`, codomain `Vc i × Vc' j` read in
+   blocks. `fin_app m n f g` puts `f` on the places of `fin_l`, which for
+   `m = n = 1` is the last place (L1's examples).
+2. L2: an open set of each block gives an open set of `R^{m+n}`: for
+   balls of radius `r` and `s`, the ball of radius `min r s` (by
+   `dot_split`, each block's squared length is at most the whole's).
+3. L4, field by field as `ischart_mcyl`: open domain `open_prod_subset`;
+   open codomain L2; left inverse `path_prod'`; right inverse
+   `fin_app_eta`; open image through a rectangle `P × Q ⊆ O` and
+   `chart_open_image` in each factor; open preimage as
+   `mcyl_preimage_open`, with two balls of radius `r/2`
+   (`|a|² + |b|² < r²/2`, by `dot_app`).
+4. L5: transitions are `fin_app` of the two factors' transitions after
+   `z ↦ z ∘ fin_l` and `z ↦ z ∘ fin_r` (L3); split coordinates with
+   `fin_split_ind`, rewrite by `fin_app_l`, `fin_app_r` under
+   `issmoothon_ext`, then `issmoothon_compose`.
+5. L6: as `ishausdorff_mcyl`: `ExcludedMiddle` decides whether the first
+   coordinates are merely equal; separate in that factor.
+6. L7: base `k ↦ B a × B' b` with `(a, b) = diag_pair k`; a point of an
+   open set lies in a rectangle inside it (`open_prod` is
+   `open_base rectangle`), then in `B a × B' b` inside that; the index is
+   `diag_index (a, b)`, and `diag_pair_surjective` returns `(a, b)`.
+   `issecondcountable_sub` is a model of the bookkeeping.
+7. L8–L10: `continuous_fst`, `continuous_snd`, `continuous_pair`; the
+   transitions by L3 and `issmoothon_compose`, as
+   `issmoothmap_mcyl_fst`.
+
+**Lemmas in build order.**
+
+L1. The product chart's four parts.
+L2. A product of open sets read in blocks is open.
+L3. The two block projections are smooth (proved).
+L4. Each product chart is a chart.
+L5. The product atlas (F1).
+L6. `M × N` is Hausdorff.
+L7. `M × N` is second countable.
+L8–L9. The projections are smooth (F2).
+L10. `(f, g)` is smooth (F3).
+
+```coq
+Definition mprod_Uc {M N : Type} {I J : Type} (Uc : I -> M -> HProp) (Uc' : J -> N -> HProp)
+  : I * J -> M * N -> HProp
+  := fun ij => prod_subset (Uc (fst ij)) (Uc' (snd ij)).
+Definition mprod_phi {M N : Type} {m n : nat} {I J : Type}
+  (phi : I -> M -> fvec (R := R) m) (phi' : J -> N -> fvec (R := R) n)
+  : I * J -> M * N -> fvec (R := R) (m + n)
+  := fun ij q => fin_app m n (phi (fst ij) (fst q)) (phi' (snd ij) (snd q)).
+Definition mprod_psi {M N : Type} {m n : nat} {I J : Type}
+  (psi : I -> fvec (R := R) m -> M) (psi' : J -> fvec (R := R) n -> N)
+  : I * J -> fvec (R := R) (m + n) -> M * N
+  := fun ij z => (psi (fst ij) (fun a => z (fin_l m n a)), psi' (snd ij) (fun b => z (fin_r m n b))).
+Definition mprod_Vc {m n : nat} {I J : Type}
+  (Vc : I -> fvec (R := R) m -> HProp) (Vc' : J -> fvec (R := R) n -> HProp)
+  : I * J -> fvec (R := R) (m + n) -> HProp
+  := fun ij z => prod_subset (Vc (fst ij)) (Vc' (snd ij))
+                   (fun a => z (fin_l m n a), fun b => z (fin_r m n b)).
+Example mprod_phi_last {M N : Type} {I J : Type}
+  (phi : I -> M -> fvec (R := R) 1) (phi' : J -> N -> fvec (R := R) 1) (ij : I * J) (q : M * N)
+  : mprod_phi phi phi' ij q (inr tt) = phi (fst ij) (fst q) (inr tt)
+  := idpath.
+Example mprod_phi_first {M N : Type} {I J : Type}
+  (phi : I -> M -> fvec (R := R) 1) (phi' : J -> N -> fvec (R := R) 1) (ij : I * J) (q : M * N)
+  : mprod_phi phi phi' ij q (inl (inr tt)) = phi' (snd ij) (snd q) (inr tt)
+  := idpath.
+
+(* section over `{ExcludedMiddle} `{Funext} {m n : nat} *)
+Lemma isopenvec_blocks (V : fvec (R := R) m -> HProp) (W : fvec (R := R) n -> HProp)
+  (oV : IsOpenVec V) (oW : IsOpenVec W)
+  : IsOpenVec (fun z : fvec (R := R) (m + n) =>
+      prod_subset V W (fun a => z (fin_l m n a), fun b => z (fin_r m n b))).
+Lemma issmoothmapon_block_l (U : fvec (R := R) (m + n) -> HProp) (oU : IsOpenVec U)
+  : IsSmoothMapOn U (fun z : fvec (R := R) (m + n) => (fun a => z (fin_l m n a)) : fvec (R := R) m).
+Proof. intro a. exact (issmoothon_coord _ oU (fin_l m n a)). Qed.
+Lemma issmoothmapon_block_r (U : fvec (R := R) (m + n) -> HProp) (oU : IsOpenVec U)
+  : IsSmoothMapOn U (fun z : fvec (R := R) (m + n) => (fun b => z (fin_r m n b)) : fvec (R := R) n).
+Proof. intro b. exact (issmoothon_coord _ oU (fin_r m n b)). Qed.
+
+(* section over `{ExcludedMiddle} `{PropResizing} `{Univalence}, `{IsTopology M} `{IsTopology N},
+   `{A : !IsSmoothAtlas Uc phi psi Vc} on M (dimension m, index I),
+   `{A' : !IsSmoothAtlas Uc' phi' psi' Vc'} on N (dimension n, index J),
+   #[local] Hint Extern 0 (Open (M * N)) => exact open_prod : typeclass_instances,
+   and istopology_mprod := istopology_prod as a local instance *)
+Lemma ischart_mprod (ij : I * J)
+  : IsChart (mprod_Uc Uc Uc' ij) (mprod_phi phi phi' ij) (mprod_psi psi psi' ij)
+      (mprod_Vc Vc Vc' ij).
+Definition issmoothatlas_mprod
+  : IsSmoothAtlas (mprod_Uc Uc Uc') (mprod_phi phi phi') (mprod_psi psi psi') (mprod_Vc Vc Vc').
+Lemma ishausdorff_mprod `{!IsHausdorff M} `{!IsHausdorff N} : IsHausdorff (M * N).
+Lemma issecondcountable_mprod `{!IsSecondCountable M} `{!IsSecondCountable N}
+  : IsSecondCountable (M * N).
+Theorem issmoothmap_mprod_fst
+  : IsSmoothMap (mprod_psi psi psi') (mprod_Vc Vc Vc') Uc phi (fst : M * N -> M).
+Theorem issmoothmap_mprod_snd
+  : IsSmoothMap (mprod_psi psi psi') (mprod_Vc Vc Vc') Uc' phi' (snd : M * N -> N).
+Theorem issmoothmap_mprod_pair {P : Type} `{IsTopology P} {p : nat} {K : Type}
+  (Uc'' : K -> P -> HProp) (phi'' : K -> P -> fvec (R := R) p)
+  (psi'' : K -> fvec (R := R) p -> P) (Vc'' : K -> fvec (R := R) p -> HProp)
+  `{!IsSmoothAtlas Uc'' phi'' psi'' Vc''}
+  (f : P -> M) (g : P -> N)
+  (hf : IsSmoothMap psi'' Vc'' Uc phi f) (hg : IsSmoothMap psi'' Vc'' Uc' phi' g)
+  : IsSmoothMap psi'' Vc'' (mprod_Uc Uc Uc') (mprod_phi phi phi') (fun x => (f x, g x)).
+```
+
+**Already in Quince.** `Differential/CylinderAtlas`: `ischart_mcyl`,
+`issmoothatlas_mcyl`, `ishausdorff_mcyl`, `issmoothmap_mcyl_fst`,
+`issmoothfunction_mcyl_snd` (the templates); `Differential/Chart`:
+`IsChart` (eight fields), `chart_transition_open`; `Differential/Atlas`:
+`IsSmoothAtlas`, `IsSecondCountable`, `atlas_open_cod`;
+`Differential/SmoothMap`: `IsSmoothMap` (continuous, and smooth through
+every pair of charts); `Differential/BoundaryAtlas`:
+`issecondcountable_sub`; `Topology/ProductTopology`: `prod_subset`,
+`open_prod`, `istopology_prod`, `open_prod_subset`, `continuous_fst`,
+`continuous_snd`, `continuous_pair` (under `PropResizing`,
+`Univalence`); `Topology/FilterLimit`: `IsHausdorff`;
+`Hierarchy/FinBlocks`: `fin_app`, `fin_l`, `fin_r`, `fin_app_l`,
+`fin_app_r`, `fin_app_eta`, `fin_split_ind`; `LinearAlgebra/BlockVector`:
+`dot_split`, `dot_app`; `Hierarchy/DiagonalSum`: `diag_pair`,
+`diag_index`, `diag_pair_surjective`; `Differential/SmoothOn`:
+`issmoothon_coord`, `issmoothon_compose`; `Differential/SmoothLocal`:
+`issmoothon_ext`; `Analysis/OpenSubsets`: `isopenvec_meet`. Quince lacks
+L2 and L4–L10.
+
+**Obstacles.** `ExcludedMiddle` for L6, as in `ishausdorff_mcyl`.
+`Open (M * N)` must not be an instance: pitfall in
+`instances-looping.md` (`Open (?M * R)` loops); a scratch file uses the
+local `Hint Extern` of `CylinderAtlas`. `fin_app_l` is a path, not a
+computation, for a variable `m`, so coordinates of a transition are
+rewritten under `issmoothon_ext`. The cylinder of (e) is not the case
+`N = R` of this row on the nose: `cyl_point` uses `Fin n.+1`, and
+`Fin (n + 1)` is not definitionally `Fin n.+1`.
+
+**Split.**
+
+- (e1)(x1): L1–L5, the product atlas; locator F1.
+- (e1)(x2): L6–L10, Hausdorff, second countable, projections and pairs;
+  locators F2–F3.
+
+**Checked against.** Michor, *Topics in Differential Geometry*, p. 11
+(rendered pages). Pages are printed pages: Lebl's equal the PDF's, Sjamaar's
+(revised edition, 2017) are PDF − 6, Michor's (2008, author's PDF) are PDF −
+10. The Quince declarations named were found by `git grep` at `a2c0a23c`;
+the statements typecheck at `f34319d0`, with their proofs `Admitted` unless
+a proof is shown, in a scratch file outside the repository.
