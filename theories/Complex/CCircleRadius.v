@@ -23,7 +23,7 @@
 
 From HoTT Require Import Basics ExcludedMiddle.
 From Quince.Hierarchy Require Import List Notations Field DecField CRingTactic.
-From Quince.Reals Require Import Axioms Derived Ring Inequalities MinMax Dist.
+From Quince.Reals Require Import Axioms Derived Inequalities MinMax Dist.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Derivatives MeanValue Integral IntegralContinuous
   ParamContinuity ParamDerivative JointContinuityVec IntegralRel TrigSeries Pi Complex.
@@ -201,7 +201,7 @@ Section Radius.
           refine (RiemannInt_unique _ 0 (2 * pi) _ a
                     (is_integral_ext_on _ _ 0 (2 * pi) _ b a (fun t _ _ => _)
                        (RiemannInt_is_integral _ _ _ b))).
-          cbn. ring_paths. }
+          cbn. cring_paths. }
         exact ((rot r1 q1 (snd p))^ @ key _ _ hN q1 q2 @ rot r2 q2 (snd q)). }
     rewrite e. exact hJ.
   Qed.
@@ -228,7 +228,7 @@ Section Radius.
                     (C_derivable_pt_lim_const c z)) as D.
       pose proof (C_derivable_pt_lim_mult _ _ _ _ _ D (hf z hz)) as M.
       refine (transport (C_derivable_pt_lim G z) _ M). cring_paths. }
-    assert (ni : - Ci * Ci = (1 : C)) by (apply path_C; cbn; ring_paths).
+    assert (ni : - Ci * Ci = (1 : C)) by (apply path_C; cbn; cring_paths).
     pose proof (C_has_integral_scal (- Ci) _ _ _ _ hI) as Y.
     assert (Y' : C_has_integral (fun t => G (Ccircle c r1 t)) 0 (2 * pi) (- Ci * I)).
     { refine (C_has_integral_ext _ _ 0 (2 * pi) _ (fun t => _) Y).

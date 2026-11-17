@@ -20,11 +20,10 @@
 From HoTT Require Import Basics Types Spaces.Nat.Core Truncations.Core.
 From Quince.Hierarchy Require Import Operations Notations Monoid Ring
   CRingTactic.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
+From Quince.Reals Require Import Axioms Derived Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences LimitAlgebra Complex ComplexModulus ComplexCauchy
   ComplexSeries.
-From Stdlib Require Import Setoid Morphisms Ring Field.
 Local Open Scope hierarchy_scope.
 
 (** * 1. Sums, opposites, constant factors *)

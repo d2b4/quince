@@ -20,7 +20,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Notations RangeSum CRingTactic.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Pow Dist.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Pow Dist.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import Polynomial PolyEval PolyDegree
   PolyTranslate.
@@ -39,7 +39,7 @@ Proof.
   pose proof (Cmod_pos _ ne) as he.
   assert (h0 : 0 < Cmod (f L) / 2) by linarith.
   assert (hs : Cmod (f L) / 2 / c * c = Cmod (f L) / 2).
-  { assert (e : Cmod (f L) / 2 / c * c = Cmod (f L) / 2 * (c / c)) by ring_paths.
+  { assert (e : Cmod (f L) / 2 / c * c = Cmod (f L) / 2 * (c / c)) by cring_paths.
     rewrite e, (Rinv_l _ (Rlt_neq _ hc)), Rmult_1_r. reflexivity. }
   pose proof (Rdiv_pos _ _ h0 hc) as hd.
   pose proof (hf _ h0) as A. pose proof (ha _ hd) as B.
@@ -53,7 +53,7 @@ Proof.
   set (n := (N1 + N2)%nat) in *.
   pose proof (Rle_abs (a n)) as B2.
   assert (B3 : a n < Cmod (f L) / 2 / c).
-  { assert (e : a n - 0 = a n) by ring_paths.
+  { assert (e : a n - 0 = a n) by cring_paths.
     unfold Rdist in B1. rewrite e in B1. linarith. }
   pose proof (Rmult_lt_compat_r _ _ _ hc B3) as B4.
   rewrite hs in B4.
@@ -79,7 +79,7 @@ Proof.
   assert (E : pow (pow r i) (S n) = pow q i).
   { rewrite <- er, <- !pow_mult, nat_mul_comm. reflexivity. }
   rewrite E in K.
-  assert (e : c * pow q i = pow q i * c) by ring_paths.
+  assert (e : c * pow q i = pow q i * c) by cring_paths.
   rewrite e in K. linarith.
 Qed.
 
@@ -116,7 +116,7 @@ Section Seq.
     rewrite eval_ptranslate in h2.
     assert (h3 : Cmod (eval P (y + w)) < pow q (S i) * c).
     { assert (e : pow q (S i) * c = q * (pow q i * c)).
-      { rewrite pow_S. ring_paths. }
+      { rewrite pow_S. cring_paths. }
       rewrite e. exact h2. }
     refine ((y + w; h3); _).
     assert (e : y + w + - w = y) by cring_paths.

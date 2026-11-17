@@ -14,8 +14,8 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Truncations.Core Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Notations CRingTactic.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
+From Quince.Hierarchy Require Import Notations CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences LimitAlgebra LimitOrder Complex ComplexModulus
   ComplexCauchy.
@@ -31,7 +31,7 @@ Example ball_side_center (c0 : C) (rho : R) (h : 0 ≤ rho) : ball_side c0 c0 rh
 Proof.
   split.
   - rewrite Cmod_sub_self. exact h.
-  - apply Rle_of_eq. ring_paths.
+  - apply Rle_of_eq. cring_paths.
 Qed.
 
 Lemma ball_side_convex (c0 p : C) (rho al ga ka : R) (a b : C) (t : R)
@@ -45,8 +45,8 @@ Proof.
   assert (e : al * Re (Csegment a b t - p) + ga * Im (Csegment a b t - p)
               = (1 - t) * (al * Re (a - p) + ga * Im (a - p))
                 + t * (al * Re (b - p) + ga * Im (b - p))).
-  { cbn. ring_paths. }
-  assert (e1 : ka = (1 - t) * ka + t * ka) by ring_paths.
+  { cbn. cring_paths. }
+  assert (e1 : ka = (1 - t) * ka + t * ka) by cring_paths.
   rewrite e. rewrite e1. linarith.
 Qed.
 
@@ -74,14 +74,14 @@ Lemma collinear_param (bx by_ cx cy n : R) (pn : 0 < n) (en : n = bx * bx + by_ 
   : prod ((bx * cx + by_ * cy) / n * bx = cx) ((bx * cx + by_ * cy) / n * by_ = cy).
 Proof.
   assert (e1 : (bx * cx + by_ * cy) * bx = cx * n).
-  { transitivity (cx * (bx * bx + by_ * by_) + by_ * (bx * cy - by_ * cx)); [ring_paths |].
-    rewrite cross, en. ring_paths. }
+  { transitivity (cx * (bx * bx + by_ * by_) + by_ * (bx * cy - by_ * cx)); [cring_paths |].
+    rewrite cross, en. cring_paths. }
   assert (e2 : (bx * cx + by_ * cy) * by_ = cy * n).
-  { transitivity (cy * (bx * bx + by_ * by_) - bx * (bx * cy - by_ * cx)); [ring_paths |].
-    rewrite cross, en. ring_paths. }
+  { transitivity (cy * (bx * bx + by_ * by_) - bx * (bx * cy - by_ * cx)); [cring_paths |].
+    rewrite cross, en. cring_paths. }
   split.
-  - transitivity ((bx * cx + by_ * cy) * bx / n); [ring_paths | rewrite e1; field_lra].
-  - transitivity ((bx * cx + by_ * cy) * by_ / n); [ring_paths | rewrite e2; field_lra].
+  - transitivity ((bx * cx + by_ * cy) * bx / n); [cring_paths | rewrite e1; cfield_lra].
+  - transitivity ((bx * cx + by_ * cy) * by_ / n); [cring_paths | rewrite e2; cfield_lra].
 Qed.
 
 (** The line [al x + ga y = 1] through two independent points. *)
@@ -90,8 +90,8 @@ Lemma line_coeffs (bx by_ cx cy k : R) (ek : k = bx * cy - by_ * cx) (nk : k <> 
       ((cy - by_) / k * cx + (bx - cx) / k * cy = 1).
 Proof.
   split.
-  - transitivity ((bx * cy - by_ * cx) * / k); [ring_paths |].
+  - transitivity ((bx * cy - by_ * cx) * / k); [cring_paths |].
     rewrite <- ek. exact (Rinv_l k nk).
-  - transitivity ((bx * cy - by_ * cx) * / k); [ring_paths |].
+  - transitivity ((bx * cy - by_ * cx) * / k); [cring_paths |].
     rewrite <- ek. exact (Rinv_l k nk).
 Qed.

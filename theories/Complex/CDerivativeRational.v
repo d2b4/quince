@@ -18,7 +18,7 @@
 From HoTT Require Import Basics Types Truncations.Core Colimits.Quotient.
 From Quince.Hierarchy Require Import List Notations Field DecField Power
   CRingTactic.
-From Quince.Reals Require Import Axioms Ring Inequalities.
+From Quince.Reals Require Import Axioms Inequalities.
 From Quince.Algebra Require Import Polynomial PolyEval.
 From Quince.Analysis Require Import Sequences Complex ComplexModulus.
 From Quince.Complex Require Import CLimit CLimitAlgebra CDerivative.
@@ -78,7 +78,7 @@ Lemma C_of_R_INR_S (n : nat) : C_of_R (INR (S n)) = 1 + C_of_R (INR n).
 Proof.
   apply path_C; cbn.
   - reflexivity.
-  - ring_paths.
+  - cring_paths.
 Qed.
 
 Theorem C_derivable_pt_lim_npow (n : nat) (z : C)
@@ -88,7 +88,7 @@ Proof.
   - refine (C_derivable_pt_lim_ext (fun w => w) _ _ _ _ _).
     { intro w. cbn. cring_paths. }
     refine (C_limit_value _ _ _ _ _ (C_derivable_pt_lim_id z)).
-    rewrite C_of_R_INR_S. cbn. apply path_C; cbn; ring_paths.
+    rewrite C_of_R_INR_S. cbn. apply path_C; cbn; cring_paths.
   - refine (C_limit_value _ _ _ _ _
               (C_derivable_pt_lim_mult (fun w => w) _ _ _ _ (C_derivable_pt_lim_id z) IH)).
     rewrite (C_of_R_INR_S (S n)). cbn [npow]. cring_paths.

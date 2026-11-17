@@ -28,7 +28,7 @@
 
 From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import List Notations Field CRingTactic.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
+From Quince.Reals Require Import Axioms Derived Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Pi Complex ComplexModulus ComplexCauchy IntegralPositive.
 From Quince.Complex Require Import CLimit CLimitAlgebra CDerivative CIntegral CPath CPathIntegral
@@ -40,7 +40,7 @@ Local Open Scope hierarchy_scope.
 Lemma max_mod_identity (a w : C)
   : Re (a * Cconj a + - Cconj a * w) + Re (a * Cconj a + - Cconj a * w)
     = C_norm_sq (w - a) + (C_norm_sq a - C_norm_sq w).
-Proof. unfold C_norm_sq. cbn. ring_paths. Qed.
+Proof. unfold C_norm_sq. cbn. cring_paths. Qed.
 
 Lemma max_mod_sq (a w : C) (h : Cmod w ≤ Cmod a) : C_norm_sq w ≤ C_norm_sq a.
 Proof.
@@ -76,7 +76,7 @@ Qed.
 (** * 2. The mean value *)
 
 Lemma Ccircle'_eq (c : C) (r t : R) : Ccircle' r t = Ci * (Ccircle c r t - c).
-Proof. unfold Ccircle, Ccircle'. apply path_C; cbn; ring_paths. Qed.
+Proof. unfold Ccircle, Ccircle'. apply path_C; cbn; cring_paths. Qed.
 
 Section MaxModulus.
   Context `{ExcludedMiddle}.
@@ -91,7 +91,7 @@ Section MaxModulus.
     unfold has_path_integral in K.
     pose proof (C_has_integral_scal (- Ci) _ _ _ _ K) as S.
     assert (e : - Ci * (C_of_R (2 * pi) * Ci * f c) = C_of_R (2 * pi) * f c)
-      by (apply path_C; cbn; ring_paths).
+      by (apply path_C; cbn; cring_paths).
     rewrite e in S.
     refine (C_has_integral_ext _ _ 0 (2 * pi) _ (fun t => _) S).
     rewrite (Ccircle'_eq c r t).
@@ -99,7 +99,7 @@ Section MaxModulus.
     pose proof (Cdiv_mult_cancel (f (Ccircle c r t)) _ n) as D.
     transitivity (- Ci * Ci * (f (Ccircle c r t) / (Ccircle c r t - c) * (Ccircle c r t - c)));
       [cring_paths |].
-    rewrite D. apply path_C; cbn; ring_paths.
+    rewrite D. apply path_C; cbn; cring_paths.
   Qed.
 
   (** * 3. Constant on a circle *)
@@ -119,7 +119,7 @@ Section MaxModulus.
                   (mean_value_circle f f' c R0 r hr hrR hf)) as I.
     assert (e : (f c * Cconj (f c)) * C_of_R (2 * pi - 0)
                 + - Cconj (f c) * (C_of_R (2 * pi) * f c) = 0).
-    { assert (e0 : (2 * pi - 0 : R) = 2 * pi) by ring_paths. rewrite e0. cring_paths. }
+    { assert (e0 : (2 * pi - 0 : R) = 2 * pi) by cring_paths. rewrite e0. cring_paths. }
     rewrite e in I.
     destruct I as [pr hI].
     assert (Hc : forall s, 0 ≤ s -> s ≤ 2 * pi

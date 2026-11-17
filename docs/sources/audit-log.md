@@ -7,10 +7,10 @@ batch after every five qualifying commits, counted from `4c197fbb`
 
 The count (first used 2026-11-07): every tracked `.v` file under
 `theories/` (`git ls-files 'theories/*.v'`) but `Smoke.v`, sorted with
-`LC_ALL=C sort`; every section with files has a `Review:` commit but
-section 30, whose files (`theories/AnalyticCombinatorics/`) were left
-out at `8380fb6a`, before its first review; sections 28 and 29 have no
-`.v` files yet. Should the chosen file cite no work,
+`LC_ALL=C sort`; every section with files has a `Review:` commit (section 30's
+files, `theories/AnalyticCombinatorics/`, were left out at `8380fb6a`,
+before its first review, and are counted from `f20a3852` on); sections
+28 and 29 have no `.v` files yet. Should the chosen file cite no work,
 take the next one in that order. The parent hash is read as its first
 eight hexadecimal digits, as every audit from `ed9b6e0b` (2026-11-16) on
 did; the audits before it read the full forty-digit hash.
@@ -85,3 +85,4 @@ did; the audits before it read the full forty-digit hash.
 | 2026-11-16 | `b71bfd07`, 3237 | `theories/TypeTheory/CpshMapJoin.v` | Angiuli, Brunerie, Coquand, Harper, Hou and Licata, "Syntax and models of Cartesian cubical type theory", MSCS 31(4) (2021), published version, section 2.12, p. 450, rendered | no error: the header says the join of maps on `φ ∨ ψ` from maps agreeing on `φ ∧ ψ` is used on that page without being stated, and it is: the composite in the universe is `Glue [α ↦ (T⟨r'/z⟩, λx.coe^{z:r'→r}_T(x)), r = r' ↦ (B, λx.x)] (B)`, whose two maps must agree under `α ∧ r = r'` ("which agrees with e' under r = r' as required"); `cpshmap_join` joins a map on `y c, S` and one on `y c, S'` that agree where both sieves hold (`MapsAgree`), with `elv_join_l`, `elv_join_r` its values and `join_natural` its naturality, as the docstring says; ledger note 272 and the map row (17, d5d2) claim no more | yes |
 | 2026-11-17 | `f6e9f51c`, 3249 | `theories/Complex/CPowerRemainder.v` | Beck, Marchesi, Pixton and Sabalka, *A First Course in Complex Analysis*, edition 1.6 (August 2025), authors' PDF: Theorem 8.1.2 and its proof, p. 121, rendered | no error: the header cites Theorem 8.1.2 only for the theorem the file serves (`CPowerDerivative`), and says the remainder's recursion and bound are the file's own, as they are, since Beck's proof goes through Cauchy's integral formula; `C_pow_rem` is `(w + h)ⁿ⁺¹ - wⁿ⁺¹ - (n + 1) h wⁿ`, `C_pow_rem_0` its vanishing at `0`, `C_pow_rem_S` the one-step recursion and `C_pow_rem_bound` the bound `(n + 1)² \|h\|² ρⁿ` at index `n + 1`, as the docstring says | yes |
 | 2026-11-17 | `8380fb6a`, 3260 | `theories/LinearAlgebra/RankSum.v` | Gentle, *Theory of Statistics*, author's PDF (©2000–2025, as downloaded 2026-11-17), Theorems 5.11–5.12 and the remark after 5.12, printed p. 432 (PDF page 450), rendered | no error: `idempotent_of_rank` (`C + A = I`, `rank C + rank A ≤ n` give `A A = A`) is, as the header says, a step of the partial converse at `A = I`, whose proof Gentle defers to his *Matrix Algebra* (2007), pp. 283–285; it needs no symmetry, as the page's Theorem 5.11 assumes; `rank_sum_le` is the file's own, cited to no result | yes |
+| 2026-11-17 | `f20a3852`, 3270 | `theories/Logic/DioLogic.v` | Larchey-Wendling and Forster, "Hilbert's tenth problem in Coq (extended version)", arXiv 2003.04604v5 (LMCS 18:1), section 2.2, the syntax and semantics of Diophantine logic and Definition 2.1, p. 35:6, and Proposition 2.2, p. 35:7, rendered | no error: `dform`'s seven constructors, `df_sem` with `n·ν` as `vcons`, `Drel` as the Σ-type over `∀ν, ⟦A⟧ν ↔ R ν`, and maps 1-5 (`drel_and`, `drel_or`, `drel_ex`, `drel_equiv`, `drel_ren`) are the page's, map 4 with the equivalence in the page's direction; relations `Type`-valued and `∨`, `∃` truncated, as the header says | yes |

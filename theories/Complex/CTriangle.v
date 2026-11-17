@@ -16,8 +16,8 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics ExcludedMiddle.
-From Quince.Hierarchy Require Import Notations CRingTactic.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs.
+From Quince.Hierarchy Require Import Notations CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences Complex ComplexModulus.
 From Quince.Complex Require Import CLimit CSegment CSegmentSplit.
@@ -34,7 +34,7 @@ Definition has_triangle_integral (f : C -> C) (a b c I : C) : Type
 Definition Cmid (a b : C) : C := Csegment a b (1 / 2).
 
 Example Cmid_self (a : C) : Cmid a a = a.
-Proof. apply path_C; cbn; ring_paths. Qed.
+Proof. apply path_C; cbn; cring_paths. Qed.
 
 (** All three sides at most [e]. *)
 Definition sides_le (a b c : C) (e : R) : Type
@@ -50,7 +50,7 @@ Lemma half_mod (x y z : C) (e : R) (p : z = C_of_R (1 / 2) * (x - y)) (h : Cmod 
   : Cmod z ≤ e / 2.
 Proof.
   rewrite p, Cmod_mult, Cmod_C_of_R, Rabs_pos_eq.
-  - assert (e1 : e / 2 = 1 / 2 * e) by ring_paths.
+  - assert (e1 : e / 2 = 1 / 2 * e) by cring_paths.
     rewrite e1. refine (Rmult_le_compat_l _ _ _ _ h).
     exact (Rlt_le_incl _ _ (Rdiv_pos _ _ Rlt_0_1 Rlt_0_2)).
   - exact (Rlt_le_incl _ _ (Rdiv_pos _ _ Rlt_0_1 Rlt_0_2)).
@@ -161,22 +161,22 @@ Section Step.
                 => half_mod x y z e p h).
     assert (s1 : sides_le a (Cmid a b) (Cmid c a) (e / 2)).
     { refine (mp _ _ _ sab _, mp _ _ _ sbc _, mp _ _ _ sca _);
-        apply path_C; unfold Cmid, Csegment; cbn; field_lra. }
+        apply path_C; unfold Cmid, Csegment; cbn; cfield_lra. }
     assert (s2 : sides_le (Cmid a b) b (Cmid b c) (e / 2)).
     { refine (mp _ _ _ sab _, mp _ _ _ sbc _, mp _ _ _ sca _);
-        apply path_C; unfold Cmid, Csegment; cbn; field_lra. }
+        apply path_C; unfold Cmid, Csegment; cbn; cfield_lra. }
     assert (s3 : sides_le (Cmid c a) (Cmid b c) c (e / 2)).
     { refine (mp _ _ _ sab _, mp _ _ _ sbc _, mp _ _ _ sca _);
-        apply path_C; unfold Cmid, Csegment; cbn; field_lra. }
+        apply path_C; unfold Cmid, Csegment; cbn; cfield_lra. }
     assert (s4 : sides_le (Cmid a b) (Cmid b c) (Cmid c a) (e / 2)).
     { refine (mp _ _ _ sac _, mp _ _ _ sba _, mp _ _ _ scb _);
-        apply path_C; unfold Cmid, Csegment; cbn; field_lra. }
+        apply path_C; unfold Cmid, Csegment; cbn; cfield_lra. }
     assert (d2 : Cmod (Cmid a b - a) ≤ e).
     { refine (Rle_trans _ _ _ (mp _ _ _ sba _) Hhe).
-      apply path_C; unfold Cmid, Csegment; cbn; field_lra. }
+      apply path_C; unfold Cmid, Csegment; cbn; cfield_lra. }
     assert (d3 : Cmod (Cmid c a - a) ≤ e).
     { refine (Rle_trans _ _ _ (mp _ _ _ sca _) Hhe).
-      apply path_C; unfold Cmid, Csegment; cbn; field_lra. }
+      apply path_C; unfold Cmid, Csegment; cbn; cfield_lra. }
     assert (d1 : Cmod (a - a) ≤ e) by (rewrite Cmod_sub_self; exact He).
     destruct (Rle_lt_dec (Cmod I) (4 * Cmod T1)) as [c1 | c1].
     { exact (Build_GState _ a _ _ T1 Sa Sab Sca h1 s1; (d1, c1)). }

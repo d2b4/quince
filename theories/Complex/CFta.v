@@ -19,8 +19,8 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import List Notations Monoid Ring Field Power
-  CRingTactic.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Pow Archimedean.
+  CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Pow Archimedean.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import Polynomial PolyEval PolyDegree.
 From Quince.Analysis Require Import Pi Complex ComplexModulus ComplexSeries.
@@ -50,11 +50,11 @@ Section Fta.
     assert (A0 : 0 < A) by linarith.
     pose proof (Rmult_lt_0_compat _ _ hK A0) as Q2.
     pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ Q) hrA) as M.
-    assert (e : K * v * A = v * (K * A)) by ring_paths.
+    assert (e : K * v * A = v * (K * A)) by cring_paths.
     rewrite e in M.
     pose proof (Rmult_lt_compat_l _ _ _ (Rinv_pos _ Q2) (Rlt_le_trans _ _ _ L M)) as F.
     rewrite Rmult_1_r in F.
-    assert (e2 : / (K * A) * (v * (K * A)) = v * ((K * A) / (K * A))) by ring_paths.
+    assert (e2 : / (K * A) * (v * (K * A)) = v * ((K * A) / (K * A))) by cring_paths.
     rewrite e2, (Rinv_l _ (Rlt_neq _ Q2)), Rmult_1_r in F. exact F.
   Qed.
 
@@ -108,7 +108,7 @@ Section Fta.
     pose proof (cauchy_estimate f 0 r _ hr 0 (f 0) ha hM) as E.
     assert (p0 : / (K * pow r (S n)) / pow r 0 = / (K * pow r (S n))).
     { assert (u : forall a : R, a / 1 = a)
-        by (intro a; field_paths; exact (Rlt_Req_neq' _ Rlt_0_1)).
+        by (intro a; cfield_paths; exact (Rlt_neq _ Rlt_0_1)).
       exact (u _). }
     rewrite p0 in E.
     pose proof (inv_small K v r _ hK hv ri hrA) as S.

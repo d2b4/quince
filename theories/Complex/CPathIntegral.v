@@ -22,10 +22,9 @@
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import List Operations Notations Monoid Ring
   Field CRingTactic.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
+From Quince.Reals Require Import Axioms Derived Order Inequalities.
 From Quince.Analysis Require Import Sequences Continuity Integral IntegralAdditive Complex.
 From Quince.Complex Require Import CLimit CIntegral CPath.
-From Stdlib Require Import Setoid Morphisms Ring Field.
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
@@ -39,7 +38,7 @@ Example has_path_integral_one
   : has_path_integral (fun _ => 1) C_of_R (fun _ => 1) 0 1 1.
 Proof.
   pose proof (C_has_integral_const 1 0 1 (Rlt_le_incl _ _ Rlt_0_1)) as H.
-  assert (e : 1 * C_of_R (1 - 0) = 1) by (apply path_C; cbn; ring_paths).
+  assert (e : 1 * C_of_R (1 - 0) = 1) by (apply path_C; cbn; cring_paths).
   rewrite e in H.
   refine (C_has_integral_ext _ _ 0 1 1 (fun t => _) H). cring_paths.
 Qed.

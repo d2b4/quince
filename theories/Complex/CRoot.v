@@ -25,8 +25,8 @@
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Hierarchy Require Import List Operations Notations Monoid Ring
-  Field DecField OrderedRing OrderedField Power CRingTactic.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Pow.
+  Field DecField OrderedRing OrderedField Power CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle Pow.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import RingHom PolyCongruence PolyList PolyEval
   PolyDegree.
@@ -43,9 +43,9 @@ Local Open Scope hierarchy_scope.
 Lemma Rmult_cancel_zero (c x : R) (hc : c <> 0) (e : c * x = 0) : x = 0.
 Proof.
   pose proof (Rinv_l c hc) as I.
-  assert (A : x = c / c * x) by (rewrite I; ring_paths).
-  assert (B : c / c * x = / c * (c * x)) by ring_paths.
-  rewrite A, B, e. ring_paths.
+  assert (A : x = c / c * x) by (rewrite I; cring_paths).
+  assert (B : c / c * x = / c * (c * x)) by cring_paths.
+  rewrite A, B, e. cring_paths.
 Qed.
 
 (** * 1. Odd powers of [i] and of a negation *)
@@ -109,10 +109,10 @@ Proof.
   - split.
     + refine (polyfun_ext _ _ (fun t => _)
                 (polyfun_minus _ _ hr (polyfun_mult _ _ polyfun_id hi))).
-      rewrite npow_succ. cbn. ring_paths.
+      rewrite npow_succ. cbn. cring_paths.
     + refine (polyfun_ext _ _ (fun t => _)
                 (polyfun_plus _ _ hi (polyfun_mult _ _ polyfun_id hr))).
-      rewrite npow_succ. cbn. ring_paths.
+      rewrite npow_succ. cbn. cring_paths.
 Qed.
 
 (** * 3. The sign change *)
@@ -123,7 +123,7 @@ Proof.
   pose proof (Rabs_pos_lt _ hc) as ha.
   pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ ha) he) as K.
   rewrite <- Rabs_mult in K.
-  assert (s : Rabs c * (Rabs c / 2 * A) = (Rabs c * Rabs c * A) / 2) by ring_paths.
+  assert (s : Rabs c * (Rabs c / 2 * A) = (Rabs c * Rabs c * A) / 2) by cring_paths.
   rewrite s, <- Rabs_mult in K.
   pose proof (Rle_0_sqr c) as Sq.
   assert (ec : Rabs (c * c) = c * c) by exact (Rabs_right _ Sq).
@@ -138,14 +138,14 @@ Proof.
   pose proof (Rmult_lt_0_compat _ _ Pc hA) as Ps.
   pose proof (Rdiv_pos _ 2 Ps Rlt_0_2) as Ph.
   assert (d : c * c * A = c * c * A / 2 + c * c * A / 2).
-  { field_paths. exact (Rlt_Req_neq' _ Rlt_0_2). }
-  assert (e1 : c * (c * A + e) = c * c * A + c * e) by ring_paths.
-  assert (e2 : c * (c * (- A) + e) = - (c * c * A) + c * e) by ring_paths.
+  { cfield_paths. exact (Rlt_neq _ Rlt_0_2). }
+  assert (e1 : c * (c * A + e) = c * c * A + c * e) by cring_paths.
+  assert (e2 : c * (c * (- A) + e) = - (c * c * A) + c * e) by cring_paths.
   rewrite e1, e2. split; linarith.
 Qed.
 
 Lemma Im_sub_mult_real (u a : C) (x : R) : Im (u - a * C_of_R x) = Im u - Im a * x.
-Proof. cbn. ring_paths. Qed.
+Proof. cbn. cring_paths. Qed.
 
 Lemma lin_im_root `{Funext} (j : nat) (w : C) (hw : Re w <> 0)
   : {t : R & Im (Cconj w * npow (1 + Ci * C_of_R t) (S (j + j))) = 0}.
@@ -156,10 +156,10 @@ Proof.
   set (G := fun t => Im (Cconj w * npow (1 + Ci * C_of_R t) n)).
   assert (hc : c <> 0).
   { unfold c, a, n. destruct (Ci_npow_odd j) as [e | e]; rewrite e; cbn; intro z; apply hw.
-    - refine (_ @ z). ring_paths.
-    - assert (y : - Re w = 0) by (refine (_ @ z); ring_paths).
-      assert (Y : Re w = - (- Re w)) by ring_paths.
-      rewrite Y, y. ring_paths. }
+    - refine (_ @ z). cring_paths.
+    - assert (y : - Re w = 0) by (refine (_ @ z); cring_paths).
+      assert (Y : Re w = - (- Re w)) by cring_paths.
+      rewrite Y, y. cring_paths. }
   destruct (lin_pow_list n) as [q [[e1 e2] e3]].
   set (p := pscale (Cconj w) q).
   assert (ep1 : forall z, leval idmap z p = Cconj w * npow (1 + Ci * z) n).
@@ -191,11 +191,11 @@ Proof.
   rewrite nA in K2.
   assert (s2 : 0 < c * G M).
   { pose proof (fst (sign_arith c _ A hc hA K1)) as S.
-    assert (E : c * (c * A + (G M - c * A)) = c * G M) by ring_paths.
+    assert (E : c * (c * A + (G M - c * A)) = c * G M) by cring_paths.
     rewrite E in S. exact S. }
   assert (s1 : c * G (- M) < 0).
   { pose proof (snd (sign_arith c _ A hc hA K2)) as S.
-    assert (E : c * (c * (- A) + (G (- M) - c * (- A))) = c * G (- M)) by ring_paths.
+    assert (E : c * (c * (- A) + (G (- M) - c * (- A))) = c * G (- M)) by cring_paths.
     rewrite E in S. exact S. }
   assert (hG : IsPolyFun G).
   { destruct (polyfun_lin_pow n) as [hr hi].
@@ -211,11 +211,11 @@ Qed.
 (** * 4. Odd roots *)
 
 Lemma Cconj_mult_self (w : C) : Cconj w * w = C_of_R (C_norm_sq w).
-Proof. apply path_C; cbn; unfold C_norm_sq; ring_paths. Qed.
+Proof. apply path_C; cbn; unfold C_norm_sq; cring_paths. Qed.
 
 Lemma Cconj_neq_0 (w : C) (hw : w <> 0) : Cconj w <> 0.
 Proof.
-  intro e. apply hw. rewrite <- (Cconj_involutive w), e. apply path_C; cbn; ring_paths.
+  intro e. apply hw. rewrite <- (Cconj_involutive w), e. apply path_C; cbn; cring_paths.
 Qed.
 
 Theorem C_odd_root `{Funext} (j : nat) (w : C) : {z : C & npow z (S (j + j)) = w}.
@@ -226,20 +226,20 @@ Proof.
     refine (C_of_R y * e; _).
     rewrite npow_mult_distrib, npow_C_of_R, hy, he.
     apply path_C; cbn.
-    + rewrite r. ring_paths.
-    + ring_paths.
+    + rewrite r. cring_paths.
+    + cring_paths.
   - destruct (lin_im_root j w r) as [t ht].
     set (g := npow (1 + Ci * C_of_R t) (S (j + j))) in *.
     assert (hw : w <> 0) by (intro z; apply r; rewrite z; reflexivity).
     pose proof (Cconj_neq_0 w hw) as hv.
     assert (hl : (1 + Ci * C_of_R t : C) <> 0).
-    { intro z. apply R1_neq_R0. refine (_ @ ap Re z). cbn. ring_paths. }
+    { intro z. apply R1_neq_R0. refine (_ @ ap Re z). cbn. cring_paths. }
     pose proof (Cnpow_neq_0 _ hl (S (j + j))) as hg.
     set (s := Re (Cconj w * g)).
     assert (es : Cconj w * g = C_of_R s) by (apply path_C; [reflexivity | exact ht]).
     assert (hs : s <> 0).
     { intro z. apply hg. refine (@intdom_mult_cancel_l C _ _ _ _ _ isintegraldomain_isdecfield (Cconj w) _ _ hv _).
-      rewrite es, z. apply path_C; cbn; ring_paths. }
+      rewrite es, z. apply path_C; cbn; cring_paths. }
     destruct (R_odd_root j (C_norm_sq w / s)) as [y hy].
     refine (C_of_R y * (1 + Ci * C_of_R t); _).
     rewrite npow_mult_distrib, npow_C_of_R, hy.
@@ -249,7 +249,7 @@ Proof.
     rewrite E, es, Cconj_mult_self, <- C_of_R_mult.
     apply ap.
     pose proof (Rinv_l s hs) as I.
-    refine (_ @ ap (fun u => C_norm_sq w * u) I @ _); ring_paths.
+    refine (_ @ ap (fun u => C_norm_sq w * u) I @ _); cring_paths.
 Qed.
 
 (** * 5. Every order *)

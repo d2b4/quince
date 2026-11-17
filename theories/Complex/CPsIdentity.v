@@ -23,8 +23,8 @@
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
 From Quince.Hierarchy Require Import List Notations Field DecField Power
-  CRingTactic.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Pow Dist MinMax.
+  CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Pow Dist MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences PowLimit Radius Complex ComplexModulus ComplexCauchy
   ComplexSeries ComplexPowerSeries.
@@ -64,10 +64,10 @@ Proof.
   refine (Trunc_functor (-1) _ hb). intros [M HM].
   exists (M / r). intro k.
   refine (Rmult_le_reg_l _ _ _ hr _).
-  assert (e : r * (M / r) = M) by field_lra.
+  assert (e : r * (M / r) = M) by cfield_lra.
   rewrite e.
   refine (Rle_rewrite_l _ (HM (S k))).
-  change (pow r (S k)) with (r * pow r k). ring_paths.
+  change (pow r (S k)) with (r * pow r k). cring_paths.
 Qed.
 
 (** * 2. The first coefficient *)
@@ -160,7 +160,7 @@ Proof.
   - intro n. exact (Rmult_lt_0_compat _ _ hr (P (S n))).
   - intro n.
     pose proof (Rmult_lt_compat_l _ _ _ hr (L n)) as K.
-    refine (Rlt_rewrite_r _ K). ring_paths.
+    refine (Rlt_rewrite_r _ K). cring_paths.
   - intros eps he.
     refine (Trunc_functor (-1) _ (pow_lt_1_zero_pos _ x0 x1 (eps / r) (Rdiv_pos _ _ he hr))).
     intros [N HN]. exists N. intros n Hn.
@@ -172,7 +172,7 @@ Proof.
     rewrite e1, Cmod_C_of_R, (Rabs_right _ (Rlt_le_incl _ _ Q0)).
     assert (K' : pow (1 / 2) (S n) < eps / r) by linarith.
     pose proof (Rmult_lt_compat_l _ _ _ hr K') as K2.
-    refine (Rlt_rewrite_r _ K2). field_lra.
+    refine (Rlt_rewrite_r _ K2). cfield_lra.
 Qed.
 
 Lemma Cmod_radial (c : C) (s : R) (hs : 0 < s) : Cmod (c + C_of_R s - c) = s.

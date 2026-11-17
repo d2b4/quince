@@ -20,8 +20,8 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import List Notations Field Power CRingTactic.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Pow.
+From Quince.Hierarchy Require Import List Notations Field Power CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Pow.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences RatioTest Radius Pi Complex ComplexModulus ComplexSeries
   ComplexPowerSeries.
@@ -82,7 +82,7 @@ Section Deriv.
     pose proof (cauchy_estimate f c r M hr k _ (ha k) HM) as E.
     pose proof (pow_lt _ k hr) as Pk.
     pose proof (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ Pk) E) as Q.
-    refine (Rle_rewrite_r _ Q). field_lra.
+    refine (Rle_rewrite_r _ Q). cfield_lra.
   Qed.
 
   Lemma holomorphic_deriv_at (f f' : C -> C) (c : C) (R0 : R)

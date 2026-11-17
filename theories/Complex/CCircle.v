@@ -27,12 +27,11 @@
 From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import List Operations Notations Monoid Ring
   Field DecField CRingTactic.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences Continuity Derivatives Integral IntegralLinear Sqrt
   TrigSeries TrigDerivative TrigIdentities Pi Tan Complex ComplexModulus.
 From Quince.Complex Require Import CLimit CDerivative CDerivativeRational CIntegral CPath CPathIntegral CPathPrimitive.
-From Stdlib Require Import Setoid Morphisms Ring Field.
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
@@ -44,12 +43,12 @@ Definition Ccircle' (r : R) (t : R) : C := C_of_R r * Build_C (- sin t) (cos t).
 
 Example Ccircle_at_0 (c : C) (r : R) : Ccircle c r 0 = c + C_of_R r.
 Proof.
-  unfold Ccircle. rewrite cos_0, sin_0. apply ap. apply path_C; cbn; ring_paths.
+  unfold Ccircle. rewrite cos_0, sin_0. apply ap. apply path_C; cbn; cring_paths.
 Qed.
 
 Example Ccircle'_at_0 (r : R) : Ccircle' r 0 = C_of_R r * Ci.
 Proof.
-  unfold Ccircle'. rewrite cos_0, sin_0. apply ap. apply path_C; cbn; ring_paths.
+  unfold Ccircle'. rewrite cos_0, sin_0. apply ap. apply path_C; cbn; cring_paths.
 Qed.
 
 Section Circle.
@@ -60,18 +59,18 @@ Section Circle.
   Lemma Ccircle_deriv (c : C) (r t : R) : path_deriv (Ccircle c r) t (Ccircle' r t).
   Proof.
     split.
-    - assert (ev : Re (Ccircle' r t) = 0 + r * - sin t) by (cbn; ring_paths).
+    - assert (ev : Re (Ccircle' r t) = 0 + r * - sin t) by (cbn; cring_paths).
       rewrite ev.
       refine (derivable_pt_lim_ext _ _ t _ (fun s => _)
                 (derivable_pt_lim_plus _ _ t _ _ (derivable_pt_lim_const (Re c) t)
                    (derivable_pt_lim_scal r _ t _ (derivable_pt_lim_cos t)))).
-      cbn. ring_paths.
-    - assert (ev : Im (Ccircle' r t) = 0 + r * cos t) by (cbn; ring_paths).
+      cbn. cring_paths.
+    - assert (ev : Im (Ccircle' r t) = 0 + r * cos t) by (cbn; cring_paths).
       rewrite ev.
       refine (derivable_pt_lim_ext _ _ t _ (fun s => _)
                 (derivable_pt_lim_plus _ _ t _ _ (derivable_pt_lim_const (Im c) t)
                    (derivable_pt_lim_scal r _ t _ (derivable_pt_lim_sin t)))).
-      cbn. ring_paths.
+      cbn. cring_paths.
   Qed.
 
   Lemma Ccircle_C1 (c : C) (r : R) : IsC1On (Ccircle c r) (Ccircle' r) 0 (2 * pi).
@@ -97,12 +96,12 @@ Section Circle.
 
   Lemma Ccircle_closed (c : C) (r : R) : Ccircle c r (2 * pi) = Ccircle c r 0.
   Proof.
-    assert (e2 : 2 * pi = pi + pi) by ring_paths.
+    assert (e2 : 2 * pi = pi + pi) by cring_paths.
     destruct (sin_cos_plus pi pi) as [es ec].
     assert (s2 : sin (2 * pi) = 0).
-    { rewrite e2, es, sin_pi. ring_paths. }
+    { rewrite e2, es, sin_pi. cring_paths. }
     assert (c2 : cos (2 * pi) = 1).
-    { rewrite e2, ec, sin_pi, cos_pi. ring_paths. }
+    { rewrite e2, ec, sin_pi, cos_pi. cring_paths. }
     unfold Ccircle. rewrite s2, c2, cos_0, sin_0. reflexivity.
   Qed.
 
@@ -112,8 +111,8 @@ Section Circle.
   Proof.
     unfold Ccircle'. rewrite Cmod_mult, Cmod_C_of_R, (Rabs_right r hr).
     assert (e : - sin t * - sin t + cos t * cos t = 1).
-    { refine (_ @ sin2_cos2 t). ring_paths. }
-    rewrite (Cmod_unit _ _ e). ring_paths.
+    { refine (_ @ sin2_cos2 t). cring_paths. }
+    rewrite (Cmod_unit _ _ e). cring_paths.
   Qed.
 
   Lemma Ccircle_length (r : R) (hr : 0 ≤ r) : path_length (Ccircle' r) 0 (2 * pi) (r * (2 * pi)).
@@ -124,7 +123,7 @@ Section Circle.
     - exact (squeeze_integrable _ 0 (2 * pi) _
                (squeezed_ext _ _ 0 (2 * pi) _ e (integrable_squeezed _ 0 (2 * pi) p))).
     - refine ((RiemannInt_ext _ _ 0 (2 * pi) p _ e)^ @ _).
-      refine (RiemannInt_const r 0 (2 * pi) p @ _). ring_paths.
+      refine (RiemannInt_const r 0 (2 * pi) p @ _). cring_paths.
   Qed.
 
   Theorem Ccircle_integral_bound (f : C -> C) (c : C) (r M : R) (hr : 0 ≤ r) (I : C)
@@ -143,7 +142,7 @@ Section Circle.
     pose proof (ap Re e) as er. pose proof (ap Im e) as ei. cbn in er, ei.
     rewrite er, ei in S.
     apply (Rlt_irrefl (0 : R)). refine (Rlt_le_trans _ _ _ Rlt_0_1 _).
-    right. rewrite <- S. ring_paths.
+    right. rewrite <- S. cring_paths.
   Qed.
 
   Lemma Ccircle_sub (c : C) (r t : R) : Ccircle c r t - c = C_of_R r * Build_C (cos t) (sin t).
@@ -162,7 +161,7 @@ Section Circle.
     pose proof (Ccircle_scale_neq_0 r t hr) as nw.
     pose proof (Ccircle_sub c r t) as e1.
     assert (e2 : Ccircle' r t = C_of_R r * Build_C (cos t) (sin t) * Ci)
-      by (apply path_C; cbn; ring_paths).
+      by (apply path_C; cbn; cring_paths).
     rewrite e1, e2. pose proof (decfield_mult_inv _ nw) as ew.
     set (w := C_of_R r * Build_C (cos t) (sin t)) in *.
     transitivity ((w * / w) * Ci); [cring_paths | rewrite ew; cring_paths].
@@ -174,7 +173,7 @@ Section Circle.
   Proof.
     pose proof (C_has_integral_const Ci 0 (2 * pi) two_pi_nonneg) as H0.
     assert (e : Ci * C_of_R (2 * pi - 0) = C_of_R (2 * pi) * Ci)
-      by (apply path_C; cbn; ring_paths).
+      by (apply path_C; cbn; cring_paths).
     rewrite e in H0.
     exact (C_has_integral_ext _ _ 0 (2 * pi) _ (fun t => (Ccircle_integrand c r t hr)^) H0).
   Qed.
@@ -200,7 +199,7 @@ Section Circle.
     pose proof (path_integral_primitive_closed F (fun z => / (z - c)) _ _ 0 (2 * pi) nil
                   (Ccircle_piecewise c r) (Ccircle_closed c r) hF hf) as P.
     pose proof (ap Im (C_has_integral_unique _ _ _ _ _ P (Ccircle_integral_inv c r hr))) as e.
-    assert (e' : (0 : R) = 2 * pi) by (refine (e @ _); cbn; ring_paths).
+    assert (e' : (0 : R) = 2 * pi) by (refine (e @ _); cbn; cring_paths).
     pose proof pi_pos. pose proof Rlt_0_1.
     assert (p2 : 0 < 2 * pi) by linarith.
     rewrite <- e' in p2. exact (Rlt_irrefl _ p2).

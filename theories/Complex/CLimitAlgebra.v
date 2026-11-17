@@ -17,8 +17,8 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics.
-From Quince.Hierarchy Require Import Notations Field CRingTactic.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Archimedean.
+From Quince.Hierarchy Require Import Notations Field CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Archimedean.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences LimitAlgebra Complex ComplexModulus.
 From Quince.Complex Require Import CLimit.
@@ -97,11 +97,11 @@ Proof.
   assert (Pgm : 0 < Cmod (g z) * Cmod m) by exact (Rmult_lt_0_compat _ _ Pg Pm).
   assert (Hk : Cmod m / 2 * Cmod m < Cmod (g z) * Cmod m) by exact (Rmult_lt_compat_r _ _ _ Pm Ha).
   assert (e1 : Cmod (g z - m) * (/ Cmod (g z) * / Cmod m) = Cmod (g z - m) / (Cmod (g z) * Cmod m)).
-  { field_lra. }
+  { cfield_lra. }
   rewrite e1.
   refine (Rle_lt_trans _ (Cmod (g z - m) / (Cmod m / 2 * Cmod m)) _ _ _).
   - apply Rmult_le_compat_l; [exact (Cmod_nonneg _) |].
     apply Rlt_le_incl. apply Rinv_lt_contravar; [exact Pk | exact Hk].
-  - assert (e2 : forall k : R, 0 < k -> k * eps / k = eps) by (intros k pk; field_lra).
+  - assert (e2 : forall k : R, 0 < k -> k * eps / k = eps) by (intros k pk; cfield_lra).
     exact (Rlt_rewrite_r (e2 _ Pk) (Rmult_lt_compat_r _ _ _ (Rinv_pos _ Pk) Hb)).
 Qed.

@@ -23,11 +23,10 @@
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import Operations Notations Monoid Ring Power
   CRingTactic.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Pow.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Pow.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Complex ComplexModulus ComplexSeries.
 From Quince.Complex Require Import CDerivative CDerivativeRational.
-From Stdlib Require Import Setoid Morphisms Ring Field.
 Local Open Scope hierarchy_scope.
 
 (** * 1. The remainder *)
@@ -36,7 +35,7 @@ Definition C_pow_rem (w h : C) (n : nat) : C
   := npow (w + h) (S n) - npow w (S n) - C_of_R (INR (S n)) * h * npow w n.
 
 Lemma C_of_R_INR_1 : C_of_R (INR 1) = 1.
-Proof. apply path_C; cbn; ring_paths. Qed.
+Proof. apply path_C; cbn; cring_paths. Qed.
 
 Example C_pow_rem_0 (w h : C) : C_pow_rem w h 0 = 0.
 Proof. unfold C_pow_rem. rewrite C_of_R_INR_1. cbn [npow]. cring_paths. Qed.
@@ -68,7 +67,7 @@ Proof.
   induction n as [| n IH].
   - assert (e : C_pow_rem w h 1 = h * h).
     { rewrite C_pow_rem_S, C_pow_rem_0, C_of_R_INR_1. cbn [npow]. cring_paths. }
-    rewrite e, Cmod_mult. right. cbn [pow npow INR]. ring_paths.
+    rewrite e, Cmod_mult. right. cbn [pow npow INR]. cring_paths.
   - rewrite (C_pow_rem_S w h (S n)).
     pose proof (Rlt_le_incl _ _ (INR_S_pos n)) as m0.
     pose proof (pow_le rho n rho0) as P0.
@@ -90,6 +89,6 @@ Proof.
                 = rho * (INR (S n) * INR (S n) * (Cmod h * Cmod h) * pow rho n)
                   + (1 + INR (S n)) * (Cmod h * Cmod h) * (rho * pow rho n)
                   + INR (S n) * ((Cmod h * Cmod h) * (rho * pow rho n))).
-    { rewrite pow_S. ring_paths. }
+    { rewrite pow_S. cring_paths. }
     rewrite e. linarith.
 Qed.

@@ -20,12 +20,11 @@
 From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import List Operations Notations Monoid Ring
   Field CRingTactic.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Dist.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle Dist.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences FunctionLimits Continuity Derivatives ExtremeValue
   Complex ComplexModulus.
 From Quince.Complex Require Import CLimit CDerivative CIntegral.
-From Stdlib Require Import Setoid Morphisms Ring Field.
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
@@ -114,12 +113,12 @@ Proof.
     unfold derivable_pt_lim. rewrite ev.
     refine (limit_ext _ _ 0 _ (fun h => _)
               (limit_minus _ _ 0 _ _ (limit_mult _ _ 0 _ _ Sr hr) (limit_mult _ _ 0 _ _ Si hi))).
-    cbn beta. rewrite (er (g (t + h))). ring_paths.
+    cbn beta. rewrite (er (g (t + h))). cring_paths.
   - assert (ev : Im (l * m) = Re l * Im m + Im l * Re m) by reflexivity.
     unfold derivable_pt_lim. rewrite ev.
     refine (limit_ext _ _ 0 _ (fun h => _)
               (limit_plus _ _ 0 _ _ (limit_mult _ _ 0 _ _ Sr hi) (limit_mult _ _ 0 _ _ Si hr))).
-    cbn beta. rewrite (ei (g (t + h))). ring_paths.
+    cbn beta. rewrite (ei (g (t + h))). cring_paths.
 Qed.
 
 (** * 3. C¹ and piecewise C¹ paths *)

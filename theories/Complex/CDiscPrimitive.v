@@ -22,8 +22,8 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import List Notations Field CRingTactic.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities MinMax.
+From Quince.Hierarchy Require Import List Notations Field CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences Complex ComplexModulus.
 From Quince.Complex Require Import CLimit CDerivative CPath CPathIntegral CPathPrimitive CSegment
@@ -120,7 +120,7 @@ Section Primitive.
     rewrite eq, Cmod_mult, (Cmod_inv _ nh).
     pose proof (Cmod_pos _ nh) as Ph.
     pose proof (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ (Rinv_pos _ Ph)) B) as A.
-    assert (e2 : eps / 2 * Cmod h * / Cmod h = eps / 2) by (pose proof Rlt_0_2; field_lra).
+    assert (e2 : eps / 2 * Cmod h * / Cmod h = eps / 2) by (pose proof Rlt_0_2; cfield_lra).
     rewrite e2 in A. linarith.
   Qed.
 

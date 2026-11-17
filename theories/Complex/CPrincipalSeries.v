@@ -21,7 +21,7 @@
 From HoTT Require Import Basics Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import List Notations Field DecField Power
   CRingTactic.
-From Quince.Reals Require Import Axioms Derived Ring Inequalities Abs Pow.
+From Quince.Reals Require Import Axioms Derived Inequalities Abs Pow.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Radius Pi Complex ComplexModulus
   ComplexCauchy ComplexSeries ComplexPowerSeries.
@@ -41,7 +41,7 @@ Example ps_entire_zero : ps_entire (fun _ => 0).
 Proof.
   intros r _. apply tr. exists 0. intro n.
   rewrite Cmod_0, Rabs_pos_eq by exact (Rle_refl _).
-  assert (e : 0 * pow r n = 0) by ring_paths. rewrite e. exact (Rle_refl _).
+  assert (e : 0 * pow r n = 0) by cring_paths. rewrite e. exact (Rle_refl _).
 Qed.
 
 Lemma ps_bounded_le (a : nat -> R) (r s : R) (h0 : 0 ≤ s) (hs : s ≤ r)

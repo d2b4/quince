@@ -23,8 +23,8 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import List Notations Field Power CRingTactic.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Pow MinMax.
+From Quince.Hierarchy Require Import List Notations Field Power CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Pow MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences Pi Complex ComplexModulus ComplexCauchy ComplexSeries
   ComplexPowerSeries.
@@ -39,14 +39,14 @@ Lemma Csegment_dist (p z c : C) (m s : R) (hp : Cmod (p - c) ≤ m) (hz : Cmod (
   : Cmod (Csegment p z s - c) ≤ m.
 Proof.
   assert (e : Csegment p z s - c = C_of_R (1 - s) * (p - c) + C_of_R s * (z - c)).
-  { unfold Csegment. apply path_C; cbn; ring_paths. }
+  { unfold Csegment. apply path_C; cbn; cring_paths. }
   assert (s2 : 0 ≤ 1 - s) by linarith.
   rewrite e.
   refine (Rle_trans _ _ _ (Cmod_triangle _ _) _).
   rewrite !Cmod_mult, !Cmod_C_of_R, (Rabs_right _ s0), (Rabs_right _ s2).
   pose proof (Rmult_le_compat_l _ _ _ s2 hp) as A.
   pose proof (Rmult_le_compat_l _ _ _ s0 hz) as B.
-  assert (e2 : (1 - s) * m + s * m = m) by ring_paths.
+  assert (e2 : (1 - s) * m + s * m = m) by cring_paths.
   linarith.
 Qed.
 
@@ -54,7 +54,7 @@ Lemma Csegment_step (p z : C) (s t : R) (h : 0 ≤ s - t)
   : Cmod (Csegment p z s - Csegment p z t) = (s - t) * Cmod (z - p).
 Proof.
   assert (e : Csegment p z s - Csegment p z t = C_of_R (s - t) * (z - p)).
-  { unfold Csegment. apply path_C; cbn; ring_paths. }
+  { unfold Csegment. apply path_C; cbn; cring_paths. }
   rewrite e, Cmod_mult, Cmod_C_of_R, (Rabs_right _ h). reflexivity.
 Qed.
 
@@ -122,9 +122,9 @@ Section IdentityDisc.
     induction k as [| k IH]; intros s s0 s1 sk w hw.
     - assert (e : s = 0).
       { refine (Rle_antisym _ _ _ s0). refine (Rle_trans _ _ _ sk (Rle_of_eq _ _ _)).
-        change (INR 0) with (0 : R). ring_paths. }
+        change (INR 0) with (0 : R). cring_paths. }
       apply B. rewrite e in hw.
-      assert (e0 : Csegment p z 0 = p) by (unfold Csegment; apply path_C; cbn; ring_paths).
+      assert (e0 : Csegment p z 0 = p) by (unfold Csegment; apply path_C; cbn; cring_paths).
       rewrite e0 in hw. exact hw.
     - pose proof Rlt_0_1 as P1.
       pose proof (Rmax_l 0 (s - eta)) as M1. pose proof (Rmax_r 0 (s - eta)) as M2.
@@ -132,7 +132,7 @@ Section IdentityDisc.
       pose proof (Rmult_le_pos _ _ Nk (Rlt_le_incl _ _ he)) as Nk'.
       assert (t1 : Rmax 0 (s - eta) ≤ 1) by (apply Rmax_lub; linarith).
       assert (e : INR (S k) * eta = eta + INR k * eta).
-      { change (INR (S k)) with (1 + INR k). ring_paths. }
+      { change (INR (S k)) with (1 + INR k). cring_paths. }
       rewrite e in sk.
       assert (t2 : Rmax 0 (s - eta) ≤ INR k * eta) by (apply Rmax_lub; linarith).
       assert (t3 : Rmax 0 (s - eta) ≤ s) by (apply Rmax_lub; linarith).
@@ -170,20 +170,20 @@ Section IdentityDisc.
     assert (hs' : d / (Cmod (z - p) + 1) * Cmod (z - p) < d).
     { refine (Rmult_lt_reg_l _ _ _ Pz _).
       assert (e : (Cmod (z - p) + 1) * (d / (Cmod (z - p) + 1) * Cmod (z - p)) = d * Cmod (z - p))
-        by field_lra.
-      assert (e' : (Cmod (z - p) + 1) * d = d * Cmod (z - p) + d) by ring_paths.
+        by cfield_lra.
+      assert (e' : (Cmod (z - p) + 1) * d = d * Cmod (z - p) + d) by cring_paths.
       rewrite e, e'. linarith. }
     assert (B : forall w, Cmod (w - p) < d -> f w = 0).
     { intros w hw. refine (identity_local f f' c R0 hf p d hd _ u hu hne hz w hw). linarith. }
     refine (Trunc_rec _ (archimedes (1 / (d / (Cmod (z - p) + 1))))). intros [n Hn].
     pose proof (Rmult_lt_compat_r _ _ _ he Hn) as K.
-    assert (e : 1 / (d / (Cmod (z - p) + 1)) * (d / (Cmod (z - p) + 1)) = 1) by field_lra.
+    assert (e : 1 / (d / (Cmod (z - p) + 1)) * (d / (Cmod (z - p) + 1)) = 1) by cfield_lra.
     rewrite e in K.
     refine (identity_chain f f' c R0 hf p z m d _ M1 M2 hd hm he hs' B n 1 _ _ _ z _).
     - exact (Rlt_le_incl _ _ P1).
     - exact (Rle_refl 1).
     - exact (Rlt_le_incl _ _ K).
-    - assert (e1 : Csegment p z 1 = z) by (unfold Csegment; apply path_C; cbn; ring_paths).
+    - assert (e1 : Csegment p z 1 = z) by (unfold Csegment; apply path_C; cbn; cring_paths).
       rewrite e1, Cmod_sub_self. exact hd.
   Qed.
 End IdentityDisc.

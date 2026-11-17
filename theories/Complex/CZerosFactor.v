@@ -21,7 +21,7 @@
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import List ListLength Notations Field DecField
   Power CRingTactic.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities MinMax.
+From Quince.Reals Require Import Axioms Derived Order Inequalities MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences RatioTest Pi Complex ComplexModulus.
 From Quince.Complex Require Import CLimit CDerivative CDerivativeRational CIntegral CPathIntegral

@@ -14,8 +14,8 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types ExcludedMiddle.
-From Quince.Hierarchy Require Import List Notations Field DecField CRingTactic.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
+From Quince.Hierarchy Require Import List Notations Field DecField CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Pi Complex ComplexModulus.
 From Quince.Complex Require Import CLimit CDerivative CDerivativeRational CIntegral CPathIntegral
@@ -78,7 +78,7 @@ Section Rouche.
     rewrite e, Cmod_mult, (Cmod_inv u nu).
     pose proof (Cmod_pos u nu) as pu.
     pose proof (Rmult_lt_compat_r _ _ _ (Rinv_pos _ pu) hlt) as Q.
-    refine (Rlt_rewrite_r _ Q). field_lra.
+    refine (Rlt_rewrite_r _ Q). cfield_lra.
   Qed.
 
   Lemma rouche_nonzero (u v : C) (hlt : Cmod v < Cmod u) : (u <> 0) * (u + v <> 0).

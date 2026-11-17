@@ -17,8 +17,8 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Notations RangeSum.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Pow Archimedean.
+From Quince.Hierarchy Require Import Notations RangeSum CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Pow Archimedean.
 From Quince.Numbers Require Import Linarith.
 From Quince.Combinatorics Require Import NatNormalize.
 From Quince.Complex Require Import KneserTop.
@@ -28,13 +28,13 @@ Local Open Scope hierarchy_scope.
 
 Lemma div_pow3_S (A : R) (p : nat) : A / pow 3 (S p) = (A / 3) / pow 3 p.
 Proof.
-  rewrite pow_S. field_paths.
-  exact (Logic.conj (Rlt_Req_neq' _ (pow3_pos p)) (Rlt_Req_neq' _ Rlt_0_3)).
+  rewrite pow_S. cfield_paths.
+  exact (Rlt_neq _ Rlt_0_3, Rlt_neq _ (pow3_pos p)).
 Qed.
 
 Lemma div_pow3_0 (A : R) : A / pow 3 0 = A.
 Proof.
-  rewrite pow_0. field_paths. exact (Rlt_Req_neq' _ Rlt_0_1).
+  rewrite pow_0. cfield_paths.
 Qed.
 
 (** The indices below [k], each at least one step from it. *)
@@ -52,7 +52,7 @@ Proof.
       pose proof (h i (S d) (nat_add_succ_r _ _ @ ap S e)) as K.
       rewrite pow_S in K.
       assert (e3 : 3 * (pow 3 (S d) * g i) ≤ A).
-      { refine (Rle_rewrite_l _ K). ring_paths. }
+      { refine (Rle_rewrite_l _ K). cring_paths. }
       linarith. }
     pose proof (IH g (A / 3) hrec) as K.
     rewrite div_pow3_S.
@@ -70,12 +70,12 @@ Proof.
   - pose proof (IH g A (fun i l => h i (leq_succ_r l))) as K.
     pose proof (h q (leq_refl _)) as T.
     assert (E : A / pow 3 q = 3 * (A / pow 3 (S q))).
-    { rewrite pow_S. field_paths.
-      exact (Logic.conj (Rlt_Req_neq' _ (pow3_pos q)) (Rlt_Req_neq' _ Rlt_0_3)). }
+    { rewrite pow_S. cfield_paths.
+      exact (Rlt_neq _ (pow3_pos q), Rlt_neq _ Rlt_0_3). }
     assert (hg : g q ≤ A / pow 3 (S q)).
     { refine (Rmult_le_reg_l _ _ _ (pow3_pos (S q)) _).
-      refine (Rle_rewrite_r _ T). field_paths.
-      exact (Rlt_Req_neq' _ (pow3_pos (S q))). }
+      refine (Rle_rewrite_r _ T). cfield_paths.
+      exact (Rlt_neq _ (pow3_pos (S q))). }
     rewrite E in K.
     change (2 * (sum_range g q + g q) + A / pow 3 (S q) ≤ A).
     linarith.
@@ -108,7 +108,7 @@ Proof.
                 (leq_succ_l (leq_add_r (S k) q))) as M1.
   pose proof (div_pow3_le' A hA q (S k + q)%nat (leq_add_l _ _)) as M2.
   assert (E : (1 - / pow 3 (S k + q)%nat) * A = A - A / pow 3 (S k + q)%nat).
-  { ring_paths. }
+  { cring_paths. }
   rewrite E.
   change (sum_range (fun i => T (S i)) k + T (S k)
           + sum_range (fun i => T (S (S k + i)%nat)) q - A
@@ -159,10 +159,10 @@ Proof.
       rewrite e. exact (leq_refl _). }
     refine (Rle_trans _ _ _ (div_pow3_le' b (Rlt_le_incl _ _ hb) _ _ hE) _).
     assert (er : r0 = pow 3 (2 + J)%nat * u).
-    { rewrite <- eJ, pow_plus, pow_S, pow_1. ring_paths. }
+    { rewrite <- eJ, pow_plus, pow_S, pow_1. cring_paths. }
     assert (ek : b / pow 3 (k0 * (2 + J))%nat = a k0 * pow u k0).
-    { rewrite <- e0, er, pow_mult_distrib, pow_mult. field_paths.
-      rewrite <- pow_mult. exact (Rlt_Req_neq' _ (pow3_pos _)). }
+    { rewrite <- e0, er, pow_mult_distrib, pow_mult. cfield_paths.
+      rewrite <- pow_mult. exact (Rlt_neq _ (pow3_pos _)). }
     rewrite ek.
     refine (Rle_trans _ _ _ (M1 k0 h1 h2) _).
     refine (Rmult_le_compat_l _ _ _ (hpos k) (pow_incr _ _ _ (Rlt_le_incl _ _ hu) _)).
@@ -202,10 +202,10 @@ Proof.
   - pose proof (pow3_pos (2 * (S n * S n))%nat) as P.
     pose proof (one_le_pow3 (2 * (S n * S n))%nat) as P1.
     set (p := pow 3 (2 * (S n * S n))%nat) in *.
-    assert (E : (a O - eps) / p = a O / p - eps / p) by ring_paths.
+    assert (E : (a O - eps) / p = a O / p - eps / p) by cring_paths.
     assert (L : eps / p ≤ eps).
     { pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ (Rdiv_pos _ _ he P)) P1) as K.
-      assert (e : eps / p * p = eps) by (field_paths; exact (Rlt_Req_neq' _ P)).
+      assert (e : eps / p * p = eps) by (cfield_paths; exact (Rlt_neq _ P)).
       rewrite e, Rmult_1_r in K. exact K. }
     rewrite E in h4. linarith.
   - linarith.

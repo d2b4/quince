@@ -18,8 +18,8 @@
 
 From HoTT Require Import Basics Types Truncations.Core Colimits.Quotient Spaces.Nat.Core.
 From Quince.Hierarchy Require Import List Notations Monoid Ring Field Power
-  CRingTactic.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Pow.
+  CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Pow.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import RingHom Polynomial PolyCongruence PolyList
   PolyEval PolyDegree.
@@ -34,11 +34,11 @@ Proof.
   pose proof (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ he) hx) as K.
   assert (E : m / e * e = m).
   { pose proof (Rinv_l e (Rlt_neq e he)) as I.
-    refine (_ @ ap (fun u => m * u) I @ _); ring_paths. }
+    refine (_ @ ap (fun u => m * u) I @ _); cring_paths. }
   rewrite E in K.
   pose proof (Rmult_le_compat_l _ _ _ (Rmult_le_pos _ _ hx0 (Rlt_le_incl _ _ he)) hA) as L.
   rewrite Rmult_1_r in L.
-  assert (e1 : (e + e) * (x * A) = x * e * A + x * (e * A)) by ring_paths.
+  assert (e1 : (e + e) * (x * A) = x * e * A + x * (e * A)) by cring_paths.
   rewrite e1. linarith.
 Qed.
 
@@ -84,7 +84,7 @@ Proof.
   refine (Rle_trans _ _ _ (Rplus_le_compat_l _ _ _ K) _).
   pose proof (dominant_arith (Cmod a) (Cmod z) (pow (Cmod z) n) (eps / 2) he2 xa
                 (pow_R1_Rle _ _ x1) (Cmod_nonneg z)) as A.
-  assert (e2 : eps / 2 + eps / 2 = eps) by (field_paths; exact (Rlt_Req_neq' _ Rlt_0_2)).
+  assert (e2 : eps / 2 + eps / 2 = eps) by (cfield_paths; exact (Rlt_neq _ Rlt_0_2)).
   rewrite e2 in A. rewrite pow_S. exact A.
 Qed.
 
@@ -124,11 +124,11 @@ Proof.
   rewrite <- e1 in T1. rewrite <- e2, Cmod_neg in T2. rewrite M in T1, T2.
   assert (e3 : Cmod (pcoeff P n) * pow (Cmod z) n
                = Cmod (pcoeff P n) / 2 * pow (Cmod z) n + Cmod (pcoeff P n) / 2 * pow (Cmod z) n).
-  { field_paths. exact (Rlt_Req_neq' _ Rlt_0_2). }
+  { cfield_paths. exact (Rlt_neq _ Rlt_0_2). }
   assert (e4 : 2 * Cmod (pcoeff P n) * pow (Cmod z) n
                = Cmod (pcoeff P n) * pow (Cmod z) n + Cmod (pcoeff P n) / 2 * pow (Cmod z) n
                  + Cmod (pcoeff P n) / 2 * pow (Cmod z) n).
-  { field_paths. exact (Rlt_Req_neq' _ Rlt_0_2). }
+  { cfield_paths. exact (Rlt_neq _ Rlt_0_2). }
   pose proof (Rmult_le_pos _ _ (Rlt_le_incl _ _ hm2) Nz) as Q.
   split.
   - linarith.

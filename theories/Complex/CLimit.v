@@ -29,7 +29,7 @@
 
 From HoTT Require Import Basics Truncations.Core.
 From Quince.Hierarchy Require Import Notations CRingTactic.
-From Quince.Reals Require Import Axioms Derived Ring Inequalities Abs MinMax.
+From Quince.Reals Require Import Axioms Derived Inequalities Abs MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences Complex ComplexModulus.
 Local Open Scope hierarchy_scope.
@@ -79,7 +79,7 @@ Proof.
   apply tr. exists (z0 + C_of_R (d / 2)). refine (H _ _ _).
   - intro p. rewrite p in e.
     assert (k : Re (z0 - z0) = d / 2) by exact (ap Re e).
-    cbn in k. assert (k0 : Re z0 + - Re z0 = 0) by ring_paths.
+    cbn in k. assert (k0 : Re z0 + - Re z0 = 0) by cring_paths.
     rewrite k0 in k. rewrite <- k in Hd2. exact (Rlt_irrefl 0 Hd2).
   - rewrite e, Cmod_C_of_R, (Rabs_pos_eq _ (Rlt_le_incl _ _ Hd2)).
     pose proof (Rhalf_sum d). linarith.

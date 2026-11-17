@@ -21,8 +21,8 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Notations Ring.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Pow.
+From Quince.Hierarchy Require Import Notations Ring CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Pow.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Complex ComplexModulus ComplexSeries.
 From Quince.Complex Require Import CRoot.
@@ -98,7 +98,7 @@ Section Scale.
     rewrite !pow_3_mult, pow_plus in h.
     refine (Rmult_le_reg_l _ _ _ (pow3_pos k) _).
     refine (Rle_rewrite_l _ (Rle_rewrite_r _ h)).
-    all: ring_paths.
+    all: cring_paths.
   Qed.
 
   (** From the top at [u] to an index below [k], at [3 * u]. *)
@@ -109,7 +109,7 @@ Section Scale.
     pose proof (Rmult_le_compat_l _ _ _
       (Rlt_le_incl _ _ (Rmult_lt_0_compat _ _ (pow3_pos i) (pow3_pos d))) h) as K.
     refine (Rle_rewrite_l _ (Rle_rewrite_r _ K)).
-    all: ring_paths.
+    all: cring_paths.
   Qed.
 
   (** The top at [3 * u] gives a top at [u] with no larger index. *)
@@ -138,7 +138,7 @@ End Scale.
 Lemma Rdiv_3_mult (s : R) : 3 * (s / 3) = s.
 Proof.
   transitivity (3 * / 3 * s).
-  { ring_paths. }
+  { cring_paths. }
   rewrite (Rinv_l _ (Rlt_neq _ Rlt_0_3)). exact (Rmult_1_l _).
 Qed.
 
@@ -184,7 +184,7 @@ Proof.
     + change (S (S J) <= S (m + S m))%nat. rewrite nat_add_succ_r.
       exact (leq_succ (leq_succ hJ)).
     + rewrite pow_plus, <- eu, <- eJ.
-      rewrite pow_S, pow_1. ring_paths.
+      rewrite pow_S, pow_1. cring_paths.
 Qed.
 
 (** * 3. Choosing the first radius *)
@@ -246,7 +246,7 @@ Proof.
       { destruct (not_lt_zero_r _ h1). }
       destruct (R_pos_root e' (b / a (S e')) (Rdiv_pos _ _ hb ha)) as [r' [hr' er']].
       assert (Ee : a (S e') * pow r' (S e') = b).
-      { rewrite er'. field_paths. exact (Rlt_Req_neq' _ ha). }
+      { rewrite er'. cfield_paths. exact (Rlt_neq _ ha). }
       assert (lr : r' ≤ r).
       { destruct (Rlt_trichotomy r r') as [[x | x] | x].
         - pose proof (pow_lt_base r r' e' (Rlt_le_incl _ _ hr) x) as K.

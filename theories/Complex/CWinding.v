@@ -20,8 +20,8 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import List Notations Field CRingTactic.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Archimedean.
+From Quince.Hierarchy Require Import List Notations Field CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Archimedean.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences TrigSeries TrigIdentities Pi Complex ComplexModulus.
 From Quince.Complex Require Import CLimit CLimitAlgebra CDerivative CDerivativeRational CIntegral CPath
@@ -38,8 +38,8 @@ Section Winding.
   Proof.
     rewrite Ccircle_sub, Cmod_mult, Cmod_C_of_R, (Rabs_right r hr).
     assert (e : cos t * cos t + sin t * sin t = 1).
-    { refine (_ @ sin2_cos2 t). ring_paths. }
-    rewrite (Cmod_unit _ _ e). ring_paths.
+    { refine (_ @ sin2_cos2 t). cring_paths. }
+    rewrite (Cmod_unit _ _ e). cring_paths.
   Qed.
 
   (** The circle misses a point at another distance from its centre; the centre,
@@ -166,7 +166,7 @@ Section Winding.
     pose proof (Ccircle_integral_bound _ c r _ hr _ L B) as K.
     assert (e : I1 + -1 * I2 + - (w1 - w2) * 0 = I1 - I2) by cring_paths.
     rewrite e in K.
-    refine (Rle_rewrite_r _ K). ring_paths.
+    refine (Rle_rewrite_r _ K). cring_paths.
   Qed.
 
   (** * 4. Halving the constant, and the winding number *)
@@ -187,7 +187,7 @@ Section Winding.
     pose proof Rlt_0_2 as P2.
     assert (Ph : 0 ≤ / 2) by exact (Rlt_le_incl _ _ (Rinv_pos _ P2)).
     assert (eh : C_of_R (/ 2) + C_of_R (/ 2) = 1).
-    { apply path_C; cbn; [field_lra | ring_paths]. }
+    { apply path_C; cbn; [cfield_lra | cring_paths]. }
     assert (Mh : forall z, Cmod (C_of_R (/ 2) * z) = / 2 * Cmod z).
     { intro z. rewrite Cmod_mult, Cmod_C_of_R, (Rabs_right _ Ph). reflexivity. }
     pose (h := C_of_R (/ 2)). pose (m := h * (w1 + w2)).
@@ -198,7 +198,7 @@ Section Winding.
     { rewrite em. unfold h. rewrite Mh.
       pose proof (Cmod_triangle (w1 - c) (w2 - c)) as T.
       assert (T2 : Cmod ((w1 - c) + (w2 - c)) ≤ 2 * rho) by linarith.
-      refine (Rle_rewrite_r _ (Rmult_le_compat_l _ _ _ Ph T2)). field_lra. }
+      refine (Rle_rewrite_r _ (Rmult_le_compat_l _ _ _ Ph T2)). cfield_lra. }
     assert (e1 : w1 - m = h * (w1 - w2)).
     { transitivity (1 * w1 - h * (w1 + w2)); [unfold m; cring_paths |].
       unfold h in *. rewrite <- eh. cring_paths. }
@@ -215,7 +215,7 @@ Section Winding.
     rewrite e in T.
     refine (Rle_trans _ _ _ T _).
     refine (Rle_rewrite_r _ (Rplus_le_compat _ _ _ _ A B)).
-    cbn [halve]. field_lra.
+    cbn [halve]. cfield_lra.
   Qed.
 
   Theorem winding_circle (c w : C) (r : R) (hw : Cmod (w - c) < r)
@@ -247,7 +247,7 @@ Section Winding.
       pose proof (halve_pos _ pK M) as PH.
       pose proof (Rmult_lt_compat_l _ _ _ PA HM) as L.
       assert (e : (Cmod (w - c) * Cmod (w - c) + 1) * (eps / (Cmod (w - c) * Cmod (w - c) + 1)) = eps)
-        by field_lra.
+        by cfield_lra.
       rewrite e in L.
       assert (W : Cmod (w - c) * Cmod (w - c) ≤ Cmod (w - c) * Cmod (w - c) + 1)
         by (pose proof Rlt_0_1; linarith).

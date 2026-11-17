@@ -10,7 +10,7 @@
 
 From HoTT Require Import Basics Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Notations CRingTactic.
-From Quince.Reals Require Import Axioms Derived Ring MinMax Abs Dist.
+From Quince.Reals Require Import Axioms Derived MinMax Abs Dist.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences Derivatives ParamContinuity JointContinuity
   TrigSeries TrigDerivative Complex ComplexModulus.
@@ -23,7 +23,7 @@ Proof. exact (path_deriv_line c _ s). Qed.
 
 Lemma Ccircle'_unit (r t : R)
   : Ccircle' r t = C_of_R r * Ci * Build_C (cos t) (sin t).
-Proof. apply path_C; cbn; ring_paths. Qed.
+Proof. apply path_C; cbn; cring_paths. Qed.
 
 (** A map continuous at the value of a jointly continuous [k] is jointly
     continuous after it. *)

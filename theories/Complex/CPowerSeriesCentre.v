@@ -43,7 +43,6 @@ From Quince.Reals Require Import Axioms Derived Inequalities Abs Dist Pow Sum.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Series AbsoluteSeries Radius Complex ComplexModulus
   ComplexSeries ComplexPowerSeries ComplexExp.
-From Stdlib Require Import Field.
 Local Open Scope hierarchy_scope.
 
 (** * 1. Power series at a centre *)

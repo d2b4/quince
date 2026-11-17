@@ -21,8 +21,8 @@
 
 From HoTT Require Import Basics Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Notations Ring RangeSum DecField Power
-  CRingTactic.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Pow.
+  CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Pow.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import Polynomial PolyEval PolyDegree.
 From Quince.Analysis Require Import Complex ComplexModulus ComplexSeries ComplexExp.
@@ -66,9 +66,9 @@ Lemma kneser_arith (a0 A s w v c : R) (hw : 0 < w) (hL : a0 * v ≤ A) (hs : s -
 Proof.
   pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ hw) hL) as K1.
   pose proof (Rmult_lt_compat_l _ _ _ hq hc) as K2.
-  assert (E1 : w * (a0 * v) = a0 * (v * w)) by ring_paths.
-  assert (E2 : (1 - w) * A = A - w * A) by ring_paths.
-  assert (E3 : (1 - v * w) * a0 = a0 - a0 * (v * w)) by ring_paths.
+  assert (E1 : w * (a0 * v) = a0 * (v * w)) by cring_paths.
+  assert (E2 : (1 - w) * A = A - w * A) by cring_paths.
+  assert (E3 : (1 - v * w) * a0 = a0 - a0 * (v * w)) by cring_paths.
   rewrite E1 in K1. rewrite E2 in hs. rewrite E3 in K2. linarith.
 Qed.
 
@@ -76,7 +76,7 @@ Lemma inv_le_1 (x : R) (h : 1 ≤ x) : / x ≤ 1.
 Proof.
   assert (hx : 0 < x) by (pose proof Rlt_0_1; linarith).
   pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ (Rinv_pos _ hx)) h) as K.
-  assert (e : / x * x = 1) by (field_paths; exact (Rlt_Req_neq' _ hx)).
+  assert (e : / x * x = 1) by (cfield_paths; exact (Rlt_neq _ hx)).
   rewrite e, Rmult_1_r in K. exact K.
 Qed.
 
@@ -84,7 +84,7 @@ Lemma inv_lt_1 (x : R) (h : 1 < x) : / x < 1.
 Proof.
   assert (hx : 0 < x) by (pose proof Rlt_0_1; linarith).
   pose proof (Rmult_lt_compat_l _ _ _ (Rinv_pos _ hx) h) as K.
-  assert (e : / x * x = 1) by (field_paths; exact (Rlt_Req_neq' _ hx)).
+  assert (e : / x * x = 1) by (cfield_paths; exact (Rlt_neq _ hx)).
   rewrite e, Rmult_1_r in K. exact K.
 Qed.
 

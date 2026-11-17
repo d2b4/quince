@@ -20,8 +20,8 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics ExcludedMiddle.
-From Quince.Hierarchy Require Import List Notations Field Power CRingTactic.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Pow.
+From Quince.Hierarchy Require Import List Notations Field Power CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Pow.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences Pi Complex ComplexModulus ComplexSeries.
 From Quince.Complex Require Import CLimit CLimitAlgebra CDerivative CDerivativeRational CIntegral
@@ -49,7 +49,7 @@ Section Coefficient.
     intro e. pose proof (ap Im e) as K. cbn in K.
     pose proof pi_pos as Pp. pose proof Rlt_0_2 as P2.
     pose proof (Rmult_lt_0_compat _ _ P2 Pp) as Q.
-    assert (k : (2 * pi : R) = 0) by (refine (_ @ K); ring_paths).
+    assert (k : (2 * pi : R) = 0) by (refine (_ @ K); cring_paths).
     rewrite k in Q. exact (Rlt_irrefl _ Q).
   Qed.
 
@@ -91,8 +91,8 @@ Section Coefficient.
     rewrite !Cmod_mult, Cmod_C_of_R, (Rabs_right _ (Rlt_le_incl _ _ Q)), Cmod_Ci in K.
     refine (Rmult_le_reg_l _ _ _ Q _).
     refine (Rle_rewrite_l _ (Rle_rewrite_r _ K)).
-    - ring_paths.
-    - change (pow r (S k)) with (r * pow r k). field_lra.
+    - cring_paths.
+    - change (pow r (S k)) with (r * pow r k). cfield_lra.
   Qed.
 End Coefficient.
 

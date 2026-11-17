@@ -20,8 +20,8 @@
 
 From HoTT Require Import Basics Types Truncations.Core Colimits.Quotient Spaces.Nat.Core.
 From Quince.Hierarchy Require Import List Notations Monoid Ring Field
-  OrderedRing OrderedField Power CRingTactic.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Pow
+  OrderedRing OrderedField Power CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle Pow
   Archimedean.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import RingHom Polynomial PolyCongruence PolyList
@@ -50,8 +50,8 @@ Proof.
   assert (E : forall y : R, pow y (j + j) = pow (y * y) j).
   { intro y. rewrite pow_plus, pow_mult_distrib. reflexivity. }
   rewrite !pow_S, !E.
-  assert (e : (- x) * (- x) = x * x) by ring_paths.
-  rewrite e. ring_paths.
+  assert (e : (- x) * (- x) = x * x) by cring_paths.
+  rewrite e. cring_paths.
 Qed.
 
 Lemma pow_self_le (x : R) (n : nat) (h : 1 ≤ x) : x ≤ pow x (S n).
@@ -86,7 +86,7 @@ Lemma leval_map_C (x : R) (p : list R)
   : leval idmap (C_of_R x) (list_map C_of_R p) = C_of_R (leval idmap x p).
 Proof.
   induction p as [| a p IH]; [reflexivity |].
-  cbn [leval list_map]. rewrite IH. cbn. apply path_C; cbn; ring_paths.
+  cbn [leval list_map]. rewrite IH. cbn. apply path_C; cbn; cring_paths.
 Qed.
 
 Lemma coeff_map_C (p : list R) (k : nat)
@@ -141,11 +141,11 @@ Proof.
   pose proof (Rabs_le_bounds _ _ (B2 R0M)) as [d1 d2].
   assert (hA : 0 < 1 / 2 * pow M (S (j + j))) by exact (Rmult_lt_0_compat _ _ hh AP).
   assert (e : pow M (S (j + j)) = 1 / 2 * pow M (S (j + j)) + 1 / 2 * pow M (S (j + j))).
-  { field_paths. exact (Rlt_Req_neq' _ Rlt_0_2). }
+  { cfield_paths. exact (Rlt_neq _ Rlt_0_2). }
   refine (M0, _, _).
-  - assert (g : (1 : R) * pow M (S (j + j)) = pow M (S (j + j))) by ring_paths.
+  - assert (g : (1 : R) * pow M (S (j + j)) = pow M (S (j + j))) by cring_paths.
     rewrite g in c1. linarith.
-  - assert (g : (1 : R) * - pow M (S (j + j)) = - pow M (S (j + j))) by ring_paths.
+  - assert (g : (1 : R) * - pow M (S (j + j)) = - pow M (S (j + j))) by cring_paths.
     rewrite g in d2. linarith.
 Qed.
 

@@ -24,11 +24,10 @@
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import List Operations Notations Monoid Ring
   Field CRingTactic.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs.
 From Quince.Analysis Require Import Sequences Integral IntegralLinear IntegralAdditive FTC Complex
   ComplexModulus.
 From Quince.Complex Require Import CLimit CDerivative CIntegral CPath CPathIntegral.
-From Stdlib Require Import Setoid Morphisms Ring Field.
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
@@ -120,7 +119,7 @@ Proof.
   { pose proof (Cmod_C_of_R 1) as E. refine (E @ Rabs_right _ _). apply Rlt_le_incl, Rlt_0_1. }
   unshelve eexists.
   - exact (Riemann_integrable_const _ a b hab).
-  - refine (RiemannInt_const _ a b _ @ _). rewrite e. ring_paths.
+  - refine (RiemannInt_const _ a b _ @ _). rewrite e. cring_paths.
 Qed.
 
 Theorem path_integral_bound (f : C -> C) (g g' : R -> C) (a b M L : R) (I : C) (hab : a ≤ b)

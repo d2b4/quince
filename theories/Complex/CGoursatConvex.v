@@ -16,8 +16,8 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Notations CRingTactic.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
+From Quince.Hierarchy Require Import Notations CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Complex ComplexModulus ComplexCauchy.
 From Quince.Complex Require Import CLimit CDerivative CPathIntegral CSegment CSegmentSplit
@@ -39,7 +39,7 @@ Proof.
     assert (e0 : z - z = 0) by cring_paths.
     assert (e1 : f z - (f z + l * (z - z)) = 0).
     { rewrite e0. cring_paths. }
-    rewrite e1, e0, Cmod_0. assert (k : eps * Cmod 0 = 0) by (rewrite Cmod_0; ring_paths).
+    rewrite e1, e0, Cmod_0. assert (k : eps * Cmod 0 = 0) by (rewrite Cmod_0; cring_paths).
     rewrite Cmod_0 in k. rewrite k. exact (Rle_refl 0).
   - assert (nh : z - z0 <> 0).
     { intro e. apply n. transitivity (z - z0 + z0); [cring_paths | rewrite e; cring_paths]. }
@@ -59,7 +59,7 @@ Definition linear_primitive (c l z0 z : C) : C
   := c * z + l * (C_of_R (1 / 2) * ((z - z0) * (z - z0))).
 
 Example linear_primitive_at (c l z0 : C) : linear_primitive c l z0 z0 = c * z0.
-Proof. apply path_C; cbn; ring_paths. Qed.
+Proof. apply path_C; cbn; cring_paths. Qed.
 
 Lemma linear_primitive_derivable (c l z0 z : C)
   : C_derivable_pt_lim (linear_primitive c l z0) z (c + l * (z - z0)).
@@ -72,7 +72,7 @@ Proof.
                    (C_derivable_pt_lim_mult _ _ z _ _ L L)))) as Q.
   refine (C_limit_value _ _ _ _ _ Q).
   pose proof Rlt_0_2 as P2.
-  apply path_C; cbn; field_lra.
+  apply path_C; cbn; cfield_lra.
 Qed.
 
 Lemma linear_part_continuous (c l z0 z : C)
@@ -132,8 +132,8 @@ Section Near.
     pose proof (Cmod_triangle ((I1 - (A b - A a)) + (I2 - (A c - A b))) (I3 - (A a - A c))) as T1.
     pose proof (Cmod_triangle (I1 - (A b - A a)) (I2 - (A c - A b))) as T2.
     assert (e9 : eps * (9 * (e * e)) = eps * (3 * e) * e + eps * (3 * e) * e + eps * (3 * e) * e).
-    { assert (e3 : (3 : R) = 1 + 1 + 1) by ring_paths.
-      ring_paths. }
+    { assert (e3 : (3 : R) = 1 + 1 + 1) by cring_paths.
+      cring_paths. }
     rewrite e9. linarith.
   Qed.
 End Near.
@@ -175,7 +175,7 @@ Section Main.
         pose proof (Rmult_lt_compat_l _ _ _ P33 HN) as K.
         assert (e3 : 3 * (r / 3) = r).
         { assert (Pq : 0 < 1 + (1 + 1)) by (pose proof Rlt_0_2; linarith).
-          pose proof Rlt_0_2 as P2. field_lra. }
+          pose proof Rlt_0_2 as P2. cfield_lra. }
         rewrite e3 in K. exact K. }
       destruct (vertices_near f X conv hc' d Pd s0 N) as [[va vb] vc].
       pose proof (triangle_near f z0 l eps (halve d N) r heps he Hr _ _ _ _ va vb vc
@@ -187,13 +187,13 @@ Section Main.
       refine (Rmult_le_reg_r _ _ _ Pee _).
       refine (Rle_trans _ _ _ Sc _).
       refine (Rle_rewrite_r _ (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ Pdd) Near)).
-      ring_paths. }
+      cring_paths. }
     apply Rle_of_le_plus. intros eps heps.
     assert (Pn : 0 < 9 * (d * d)).
     { refine (Rmult_lt_0_compat _ _ _ (Rmult_lt_0_compat _ _ Pd Pd)).
       pose proof Rlt_0_2. linarith. }
     pose proof (key (eps / (9 * (d * d))) (Rdiv_pos _ _ heps Pn)) as K.
-    assert (e : forall k : R, 0 < k -> eps / k * k = eps) by (intros k pk; field_lra).
+    assert (e : forall k : R, 0 < k -> eps / k * k = eps) by (intros k pk; cfield_lra).
     rewrite (e _ Pn) in K. linarith.
   Qed.
 End Main.

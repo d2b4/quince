@@ -37,13 +37,12 @@
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Monoid Ring Power
-  RangeSum CRingTactic.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Pow Sum.
+  RangeSum CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Pow Sum.
 From Quince.Analysis Require Import Series AbsoluteSeries CauchyProduct TaylorPoly
   ExpSeries ExpBinomial TrigSeries Complex ComplexModulus ComplexSeries
   ComplexPowerSeries ComplexExp.
 From Quince.Complex Require Import CSeriesAlgebra.
-From Stdlib Require Import Field.
 Local Open Scope hierarchy_scope.
 
 #[local] Instance C_issemiring : IsSemiRing C := issemiring_isring.
@@ -107,7 +106,7 @@ Qed.
 Lemma Cexp_term_0 (z : C) : Cexp_term z 0 = 1.
 Proof.
   unfold Cexp_term, C_ps_term, Cexp_coef, exp_coef. rewrite Rfact_O.
-  apply path_C; cbn; field_paths; exact (Rlt_Req_neq' _ Rlt_0_1).
+  apply path_C; cbn; cfield_paths; exact (Rlt_neq _ Rlt_0_1).
 Qed.
 
 (** [(k + 1) zᵏ⁺¹/(k + 1)! = z zᵏ/k!]. *)
@@ -119,7 +118,7 @@ Proof.
   assert (e : INR (S k) * exp_coef (S k) = exp_coef k).
   { unfold exp_coef. rewrite Rfact_S.
     pose proof (INR_S_pos k) as q. pose proof (Rfact_pos k) as q'.
-    field_paths. split; [exact (Rlt_Req_neq' _ q') | exact (Rlt_Req_neq' _ q)]. }
+    cfield_paths. split; [exact (Rlt_neq _ q) | exact (Rlt_neq _ q')]. }
   refine (_ @ ap (fun t => z * (C_of_R t * npow z k)) e).
   rewrite C_of_R_mult. cring_paths.
 Qed.
@@ -129,7 +128,7 @@ Lemma C_of_R_cancel (r : R) (hr : 0 < r) (u v : C)
   (h : C_of_R r * u = C_of_R r * v) : u = v.
 Proof.
   assert (e : C_of_R (/ r) * C_of_R r = 1).
-  { rewrite <- C_of_R_mult. apply path_C; cbn; field_paths; exact (Rlt_Req_neq' _ hr). }
+  { rewrite <- C_of_R_mult. apply path_C; cbn; cfield_paths; exact (Rlt_neq _ hr). }
   refine ((_ : u = C_of_R (/ r) * (C_of_R r * u)) @ ap _ h @ _).
   - refine (_ @ ap (fun t => t * u) e^ @ _); cring_paths.
   - refine (_ @ ap (fun t => t * v) e @ _); cring_paths.
@@ -217,7 +216,7 @@ Qed.
 Corollary Cexp_mult_neg (z : C) : Cexp z * Cexp (- z) = 1.
 Proof.
   refine ((Cexp_add z (- z))^ @ ap Cexp (_ : z + - z = 0) @ Cexp_0).
-  apply path_C; cbn; ring_paths.
+  apply path_C; cbn; cring_paths.
 Qed.
 
 (** Beck et al.'s Definition 3.4.1: [exp (x + iy) = eˣ (cos y + i sin y)]. *)
@@ -247,7 +246,7 @@ Proof.
 Qed.
 
 Lemma Cconj_C_of_R (x : R) : Cconj (C_of_R x) = C_of_R x.
-Proof. apply path_C; cbn; ring_paths. Qed.
+Proof. apply path_C; cbn; cring_paths. Qed.
 
 Lemma Cconj_npow (z : C) (n : nat) : Cconj (npow z n) = npow (Cconj z) n.
 Proof.
@@ -268,5 +267,5 @@ Qed.
 (** Beck et al., Proposition 1.3.3 (i): [conj (e^{iφ}) = e^{-iφ}]. *)
 Theorem Cconj_Cexp_Ci (phi : R) : Cconj (Cexp (Ci * C_of_R phi)) = Cexp (- (Ci * C_of_R phi)).
 Proof.
-  rewrite <- Cexp_conj. apply ap. apply path_C; cbn; ring_paths.
+  rewrite <- Cexp_conj. apply ap. apply path_C; cbn; cring_paths.
 Qed.

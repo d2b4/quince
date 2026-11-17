@@ -25,13 +25,12 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Monoid Ring Field
-  CRingTactic.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Dist MinMax.
+  CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle Dist MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences FunctionLimits Continuity Derivatives ExtremeValue
   MeanValue ParamContinuity Complex ComplexModulus.
 From Quince.Complex Require Import CLimit CDerivative CPath.
-From Stdlib Require Import Setoid Morphisms Ring Field.
 Local Open Scope hierarchy_scope.
 
 (** * 1. Cauchy–Riemann *)
@@ -51,10 +50,10 @@ Proof.
   rewrite <- ez in h.
   destruct (path_deriv_comp f l _ _ _ hx h) as [a b].
   destruct (path_deriv_comp f l _ _ _ hy h) as [c d].
-  assert (e1 : Re (l * 1) = Re l) by (cbn; ring_paths).
-  assert (e2 : Im (l * 1) = Im l) by (cbn; ring_paths).
-  assert (e3 : Re (l * Ci) = - Im l) by (cbn; ring_paths).
-  assert (e4 : Im (l * Ci) = Re l) by (cbn; ring_paths).
+  assert (e1 : Re (l * 1) = Re l) by (cbn; cring_paths).
+  assert (e2 : Im (l * 1) = Im l) by (cbn; cring_paths).
+  assert (e3 : Re (l * Ci) = - Im l) by (cbn; cring_paths).
+  assert (e4 : Im (l * Ci) = Re l) by (cbn; cring_paths).
   rewrite e1 in a. rewrite e2 in b. rewrite e3 in c. rewrite e4 in d.
   exact (a, b, c, d).
 Qed.
@@ -84,13 +83,13 @@ Section Converse.
       assert (b := bd c (Rlt_le_incl _ _ h1) (Rlt_le_incl _ _ h2)).
       refine (b, _).
       rewrite (uniqueness_limite g c _ _ (der c b) hd).
-      assert (ex : x - (x + a) = - a) by ring_paths.
-      rewrite ex. field_paths. apply Rlt_Req_neq'. linarith.
+      assert (ex : x - (x + a) = - a) by cring_paths.
+      rewrite ex. cfield_paths. exact nz.
     - apply tr. exists x. refine (_, _).
-      + assert (ex : x - x = 0) by ring_paths.
+      + assert (ex : x - x = 0) by cring_paths.
         rewrite ex, e0. exact (Rle_refl _).
-      + assert (ex : x + a = x) by (rewrite e0; ring_paths).
-        rewrite ex, e0. ring_paths.
+      + assert (ex : x + a = x) by (rewrite e0; cring_paths).
+        rewrite ex, e0. cring_paths.
     - rewrite (Rabs_pos_eq _ (Rlt_le_incl _ _ pa)) in *.
       assert (nz : a <> 0) by (intro p; rewrite p in pa; exact (Rlt_irrefl _ pa)).
       assert (lt : x < x + a) by linarith.
@@ -102,8 +101,8 @@ Section Converse.
       assert (b := bd c (Rlt_le_incl _ _ h1) (Rlt_le_incl _ _ h2)).
       refine (b, _).
       rewrite (uniqueness_limite g c _ _ (der c b) hd).
-      assert (ex : x + a - x = a) by ring_paths.
-      rewrite ex. field_paths. exact (neq_not_Req _ _ nz).
+      assert (ex : x + a - x = a) by cring_paths.
+      rewrite ex. cfield_paths. exact (nz).
   Qed.
 
   (** * 3. The first-order expansion of a function of two variables *)
@@ -141,14 +140,14 @@ Section Converse.
     assert (e : u (x0 + a) (y0 + b) - u x0 y0 - a * ux x0 y0 - b * uy x0 y0
                 = a * (ux c1 (y0 + b) - ux x0 y0) + b * (uy x0 c2 - uy x0 y0)).
     { transitivity ((u (x0 + a) (y0 + b) - u x0 (y0 + b)) + (u x0 (y0 + b) - u x0 y0)
-                    - a * ux x0 y0 - b * uy x0 y0); [ring_paths | rewrite e1, e2; ring_paths]. }
+                    - a * ux x0 y0 - b * uy x0 y0); [cring_paths | rewrite e1, e2; cring_paths]. }
     rewrite e.
     refine (Rle_trans _ _ _ (Rabs_triang _ _) _).
     rewrite !Rabs_mult.
     pose proof (Rmult_le_compat_l _ _ _ (Rabs_pos a) (Rlt_le_incl _ _ A)) as P1.
     pose proof (Rmult_le_compat_l _ _ _ (Rabs_pos b) (Rlt_le_incl _ _ B)) as P2.
     unfold Rdist in P1, P2.
-    assert (e4 : eps * (Rabs a + Rabs b) = Rabs a * eps + Rabs b * eps) by ring_paths.
+    assert (e4 : eps * (Rabs a + Rabs b) = Rabs a * eps + Rabs b * eps) by cring_paths.
     rewrite e4. linarith.
   Qed.
 
@@ -192,9 +191,9 @@ Section Converse.
     set (l := Build_C (ux (Re z) (Im z)) (vx (Re z) (Im z))).
     set (w := f (z + h) - f z - l * h).
     assert (hRe : Rabs (Re w) ≤ eps / 2 / 2 / 2 * (Rabs (Re h) + Rabs (Im h))).
-    { refine (Rle_rewrite_l (ap Rabs _) E1). unfold w, l. cbn. ring_paths. }
+    { refine (Rle_rewrite_l (ap Rabs _) E1). unfold w, l. cbn. cring_paths. }
     assert (hIm : Rabs (Im w) ≤ eps / 2 / 2 / 2 * (Rabs (Re h) + Rabs (Im h))).
-    { refine (Rle_rewrite_l (ap Rabs _) E2). unfold w, l. cbn. ring_paths. }
+    { refine (Rle_rewrite_l (ap Rabs _) E2). unfold w, l. cbn. cring_paths. }
     pose proof (Cmod_pos h n) as Pm.
     assert (hab : eps / 2 / 2 / 2 * (Rabs (Re h) + Rabs (Im h))
                   ≤ eps / 2 / 2 / 2 * (Cmod h + Cmod h))
@@ -205,7 +204,7 @@ Section Converse.
                                       + eps / 2 / 2 / 2 * (Cmod h + Cmod h)).
       { transitivity ((eps / 2 / 2 + eps / 2 / 2) * Cmod h); [rewrite s2; reflexivity |].
         transitivity (((eps / 2 / 2 / 2 + eps / 2 / 2 / 2) + (eps / 2 / 2 / 2 + eps / 2 / 2 / 2)) * Cmod h);
-          [rewrite s3; reflexivity | ring_paths]. }
+          [rewrite s3; reflexivity | cring_paths]. }
       rewrite ee. linarith. }
     assert (eq : (f (z + h) - f z) / h - l = w / h).
     { unfold w. transitivity ((f (z + h) - f z) / h - l * (h / h)).
@@ -213,7 +212,7 @@ Section Converse.
       - cring_paths. }
     rewrite eq, Cmod_mult, (Cmod_inv h n).
     refine (Rle_lt_trans _ (eps / 2) _ _ _).
-    - assert (e3 : forall k m : R, 0 < m -> k * m * / m = k) by (intros k m pm; field_lra).
+    - assert (e3 : forall k m : R, 0 < m -> k * m * / m = k) by (intros k m pm; cfield_lra).
       refine (Rle_rewrite_r (e3 _ _ Pm) _).
       exact (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ (Rinv_pos _ Pm)) bound).
     - linarith.

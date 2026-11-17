@@ -16,8 +16,8 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Notations CRingTactic.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Archimedean.
+From Quince.Hierarchy Require Import Notations CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Archimedean.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences Complex ComplexModulus ComplexCauchy.
 From Quince.Complex Require Import CLimit CSegment CTriangle.
@@ -42,15 +42,15 @@ Qed.
 Lemma halve_mult_INR (d : R) (hd : 0 < d) (n : nat) : halve d n * INR (S n) ≤ d.
 Proof.
   induction n as [| n IH].
-  - assert (e : d * (1 + 0) = d) by ring_paths.
+  - assert (e : d * (1 + 0) = d) by cring_paths.
     exact (Rle_of_eq _ _ e).
   - pose proof (Rlt_le_incl _ _ (halve_pos d hd n)) as P.
     pose proof (Rmult_le_pos _ _ P (INR_nonneg n)) as Q.
     pose proof Rlt_0_2 as P2.
     assert (e1 : halve d (S n) * INR (S (S n)) = halve d n + halve d n * INR n / 2).
-    { cbn [halve INR]. field_lra. }
+    { cbn [halve INR]. cfield_lra. }
     assert (e2 : halve d n * INR (S n) = halve d n + halve d n * INR n).
-    { cbn [INR]. ring_paths. }
+    { cbn [INR]. cring_paths. }
     assert (Q2 : 0 ≤ halve d n * INR n / 2)
       by exact (Rmult_le_pos _ _ Q (Rlt_le_incl _ _ (Rinv_pos _ Rlt_0_2))).
     rewrite e1. rewrite e2 in IH. linarith.
@@ -63,10 +63,10 @@ Proof.
   intros [N HN]. apply tr. exists N.
   pose proof (INR_S_pos N) as P.
   pose proof (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ (Rinv_pos _ P)) (halve_mult_INR d hd N)) as A.
-  assert (e : halve d N * INR (S N) * / INR (S N) = halve d N) by field_lra.
+  assert (e : halve d N * INR (S N) * / INR (S N) = halve d N) by cfield_lra.
   rewrite e in A.
   pose proof (Rmult_lt_compat_l _ _ _ hd HN) as B.
-  assert (e2 : d * (eps / d) = eps) by field_lra.
+  assert (e2 : d * (eps / d) = eps) by cfield_lra.
   rewrite e2 in B. exact (Rle_lt_trans _ _ _ A B).
 Qed.
 
@@ -97,7 +97,7 @@ Section Nested.
   Proof.
     induction hn as [| m hm IH].
     - rewrite Cmod_sub_self.
-      assert (e : 2 * (halve d N - halve d N) = 0) by ring_paths.
+      assert (e : 2 * (halve d N - halve d N) = 0) by cring_paths.
       rewrite e. exact (Rle_refl 0).
     - assert (e : guide (S m) - guide N
                   = (guide (S m) - guide m) + (guide m - guide N)) by cring_paths.
@@ -106,7 +106,7 @@ Section Nested.
       pose proof Rlt_0_2 as P2.
       assert (e2 : 2 * (halve d N - halve d (S m))
                    = halve d m + 2 * (halve d N - halve d m)).
-      { cbn [halve]. field_lra. }
+      { cbn [halve]. cfield_lra. }
       rewrite e2. linarith.
   Qed.
 
@@ -122,7 +122,7 @@ Section Nested.
     rewrite e. refine (Rle_lt_trans _ _ _ (Cmod_triangle _ _) _).
     rewrite Cmod_neg.
     pose proof (Rmult_lt_0_compat _ _ Rlt_0_2 Rlt_0_2) as P22.
-    assert (e4 : eps / 4 * 4 = eps) by field_lra.
+    assert (e4 : eps / 4 * 4 = eps) by cfield_lra.
     rewrite <- e4. linarith.
   Qed.
 
@@ -154,7 +154,7 @@ Section Nested.
     pose proof (guide_limit_dist N) as L. unfold guide in L.
     destruct (gsides (gseq N)) as [[sab _] sca].
     rewrite Cmod_swap in L. pose proof (halve_pos d hd N) as P.
-    assert (e3 : 3 * halve d N = 2 * halve d N + halve d N) by ring_paths.
+    assert (e3 : 3 * halve d N = 2 * halve d N + halve d N) by cring_paths.
     rewrite e3.
     refine (_, _, _).
     - linarith.
@@ -179,9 +179,9 @@ Section Nested.
       assert (P4 : 0 < 4) by (pose proof Rlt_0_1; linarith).
       assert (e : Cmod (gI s0) * (halve d (S N) * halve d (S N))
                   = Cmod (gI s0) * (halve d N * halve d N) / 4).
-      { cbn [halve]. field_lra. }
+      { cbn [halve]. cfield_lra. }
       assert (e2 : 4 * Cmod (gI (gseq (S N))) * (d * d) / 4
-                   = Cmod (gI (gseq (S N))) * (d * d)) by field_lra.
+                   = Cmod (gI (gseq (S N))) * (d * d)) by cfield_lra.
       rewrite e, <- e2.
       refine (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ (Rinv_pos _ P4)) _).
       exact (Rle_trans _ _ _ IH A).

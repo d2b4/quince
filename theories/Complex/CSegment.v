@@ -19,8 +19,8 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics ExcludedMiddle.
-From Quince.Hierarchy Require Import Notations.
-From Quince.Reals Require Import Axioms Derived Ring Inequalities Abs MinMax.
+From Quince.Hierarchy Require Import Notations CRingTactic.
+From Quince.Reals Require Import Axioms Derived Inequalities Abs MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Continuity Derivatives ChainRule Primitive Complex
   ComplexModulus.
@@ -38,10 +38,10 @@ Definition has_segment_integral (f : C -> C) (z w I : C) : Type
   := has_path_integral f (Csegment z w) (Csegment' z w) 0 1 I.
 
 Lemma Csegment_0 (z w : C) : Csegment z w 0 = z.
-Proof. apply path_C; cbn; ring_paths. Qed.
+Proof. apply path_C; cbn; cring_paths. Qed.
 
 Lemma Csegment_1 (z w : C) : Csegment z w 1 = w.
-Proof. apply path_C; cbn; ring_paths. Qed.
+Proof. apply path_C; cbn; cring_paths. Qed.
 
 Example Csegment'_value (z w : C) : Csegment' z w 0 = w - z := idpath.
 
@@ -51,7 +51,7 @@ Proof.
                 (derivable_pt_lim_const p t)
                 (derivable_pt_lim_mult (fun s => s) (fun _ => q) t 1 0
                    (derivable_pt_lim_id t) (derivable_pt_lim_const q t))) as H.
-  assert (e : 0 + (1 * q + t * 0) = q) by ring_paths.
+  assert (e : 0 + (1 * q + t * 0) = q) by cring_paths.
   rewrite e in H. exact H.
 Qed.
 
@@ -60,10 +60,10 @@ Proof.
   split.
   - refine (derivable_pt_lim_ext (fun s => Re a + s * Re d) _ t _ (fun s => _)
               (derivable_real_line _ _ t)).
-    cbn. ring_paths.
+    cbn. cring_paths.
   - refine (derivable_pt_lim_ext (fun s => Im a + s * Im d) _ t _ (fun s => _)
               (derivable_real_line _ _ t)).
-    cbn. ring_paths.
+    cbn. cring_paths.
 Qed.
 
 Lemma IsC1On_line (a d : C) (lo hi : R)
@@ -81,7 +81,7 @@ Lemma Csegment_mod (a b c : C) (t : R) (t0 : 0 ≤ t) (t1 : t ≤ 1)
   : Cmod (Csegment a b t - c) ≤ (1 - t) * Cmod (a - c) + t * Cmod (b - c).
 Proof.
   assert (e : Csegment a b t - c = C_of_R (1 - t) * (a - c) + C_of_R t * (b - c)).
-  { apply path_C; cbn; ring_paths. }
+  { apply path_C; cbn; cring_paths. }
   rewrite e.
   refine (Rle_trans _ _ _ (Cmod_triangle _ _) _).
   rewrite !Cmod_mult, !Cmod_C_of_R, (Rabs_pos_eq t t0), (Rabs_pos_eq (1 - t) ltac:(linarith)).
@@ -94,7 +94,7 @@ Proof.
   refine (Rle_trans _ _ _ (Csegment_mod a b c t t0 t1) _).
   pose proof (Rmult_le_compat_l _ _ _ (ltac:(linarith) : 0 ≤ 1 - t) ha).
   pose proof (Rmult_le_compat_l _ _ _ t0 hb).
-  assert (e : (1 - t) * M + t * M = M) by ring_paths.
+  assert (e : (1 - t) * M + t * M = M) by cring_paths.
   linarith.
 Qed.
 
@@ -118,9 +118,9 @@ Section Line.
     pose proof (Rmult_le_compat_l _ _ _ s0 v1) as B.
     pose proof (Rmult_le_compat_l _ _ _ (ltac:(linarith) : 0 ≤ 1 - s) u0) as C0.
     pose proof (Rmult_le_compat_l _ _ _ (ltac:(linarith) : 0 ≤ 1 - s) u1) as D.
-    assert (e1 : s * lo + (1 - s) * lo = lo) by ring_paths.
-    assert (e2 : s * hi + (1 - s) * hi = hi) by ring_paths.
-    assert (e3 : u + s * (v - u) = s * v + (1 - s) * u) by ring_paths.
+    assert (e1 : s * lo + (1 - s) * lo = lo) by cring_paths.
+    assert (e2 : s * hi + (1 - s) * hi = hi) by cring_paths.
+    assert (e3 : u + s * (v - u) = s * v + (1 - s) * u) by cring_paths.
     rewrite e3. split; linarith.
   Qed.
 
@@ -163,16 +163,16 @@ Section Line.
                       derivable_pt_lim_comp w (primitive pi hi' lo) s _ _ (derivable_real_line u (v - u) s)
                         (derivable_pt_lim_primitive pi hi' lo (w s))))) as I.
     cbn beta in I.
-    assert (w0 : w 0 = u) by (unfold w; ring_paths).
-    assert (w1 : w 1 = v) by (unfold w; ring_paths).
+    assert (w0 : w 0 = u) by (unfold w; cring_paths).
+    assert (w1 : w 1 = v) by (unfold w; cring_paths).
     rewrite w0, w1 in I.
     refine (C_has_integral_agree_open _ _ 0 1 _ (Rlt_le_incl _ _ Rlt_0_1) (fun s s0 s1 => _) I).
     destruct (between_affine lo hi u v s u0 u1 v0 v1 (Rlt_le_incl _ _ s0) (Rlt_le_incl _ _ s1))
       as [b0 b1].
     assert (ec : clamp lo hi (w s) = w s) by exact (clamp_id _ _ _ b0 b1).
     assert (ep : Csegment (a + C_of_R u * d) (a + C_of_R v * d) s = a + C_of_R (w s) * d).
-    { apply path_C; unfold w; cbn; ring_paths. }
+    { apply path_C; unfold w; cbn; cring_paths. }
     unfold K', pr, pi. rewrite ec, ep. unfold Csegment'.
-    apply path_C; cbn; ring_paths.
+    apply path_C; cbn; cring_paths.
   Qed.
 End Line.

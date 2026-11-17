@@ -16,8 +16,8 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics ExcludedMiddle.
-From Quince.Hierarchy Require Import List Notations CRingTactic.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities MinMax.
+From Quince.Hierarchy Require Import List Notations CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Integral Complex ComplexModulus.
 From Quince.Complex Require Import CLimit CDerivative CIntegral CPathIntegral CPathPrimitive
@@ -40,10 +40,10 @@ Section Split.
   Proof. exact (C_has_integral_unique _ 0 1 I J hI hJ). Qed.
 
   Lemma line_0 (a b : C) : a + C_of_R 0 * (b - a) = a.
-  Proof. apply path_C; cbn; ring_paths. Qed.
+  Proof. apply path_C; cbn; cring_paths. Qed.
 
   Lemma line_1 (a b : C) : a + C_of_R 1 * (b - a) = b.
-  Proof. apply path_C; cbn; ring_paths. Qed.
+  Proof. apply path_C; cbn; cring_paths. Qed.
 
   Section Convex.
     Context (f : C -> C) (D : C -> Type)
@@ -105,7 +105,7 @@ Section Split.
       : I + J + K = 0.
     Proof.
       pose (l := fun t => a + C_of_R t * d).
-      assert (e0 : l 0 = a) by (apply path_C; unfold l; cbn; ring_paths).
+      assert (e0 : l 0 = a) by (apply path_C; unfold l; cbn; cring_paths).
       assert (h0 : D (l 0)) by (rewrite e0; exact ha).
       pose (lo := Rmin 0 (Rmin t1 t2)). pose (hi := Rmax 0 (Rmax t1 t2)).
       assert (Dlo : D (l lo)).
@@ -127,12 +127,12 @@ Section Split.
           rewrite et. exact Dlo.
         - assert (P : 0 < hi - lo) by linarith.
           pose (s := (t - lo) / (hi - lo)).
-          assert (et : lo + s * (hi - lo) = t) by (unfold s; field_lra).
+          assert (et : lo + s * (hi - lo) = t) by (unfold s; cfield_lra).
           assert (es : l (lo + s * (hi - lo)) = Csegment (l lo) (l hi) s).
-          { apply path_C; unfold l, Csegment; cbn; ring_paths. }
+          { apply path_C; unfold l, Csegment; cbn; cring_paths. }
           rewrite et in es. rewrite es. refine (conv _ _ _ Dlo Dhi _ _).
           + exact (Rmult_le_pos _ _ (ltac:(linarith) : 0 ≤ t - lo) (Rlt_le_incl _ _ (Rinv_pos _ P))).
-          + assert (e1 : 1 - s = (hi - t) / (hi - lo)) by (unfold s; field_lra).
+          + assert (e1 : 1 - s = (hi - t) / (hi - lo)) by (unfold s; cfield_lra).
             assert (n1 : 0 ≤ (hi - t) / (hi - lo))
               by exact (Rmult_le_pos _ _ (ltac:(linarith) : 0 ≤ hi - t)
                           (Rlt_le_incl _ _ (Rinv_pos _ P))).
@@ -169,7 +169,7 @@ Section Split.
     assert (L : path_length (Csegment' z w) 0 1 (Cmod (w - z))).
     { unshelve eexists.
       - exact (Riemann_integrable_const (Cmod (w - z)) 0 1 P).
-      - refine (RiemannInt_const (Cmod (w - z)) 0 1 _ @ _). ring_paths. }
+      - refine (RiemannInt_const (Cmod (w - z)) 0 1 _ @ _). cring_paths. }
     exact (path_integral_bound f _ _ 0 1 M _ I P h L hM).
   Qed.
 

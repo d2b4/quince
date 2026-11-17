@@ -30,8 +30,8 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import List Notations Field DecField Power
-  CRingTactic.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Pow Dist Archimedean.
+  CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Pow Dist Archimedean.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences Continuity ExtremeValue PowLimit Pi Complex
   ComplexModulus ComplexCauchy ComplexSeries ComplexPowerSeries.
@@ -61,7 +61,7 @@ Section Analytic.
       rewrite Cmod_mult, (Ccircle'_Cmod r t hr0) in P.
       assert (S : Cmod (f (Ccircle c r t)) * r ≤ B1 + B2) by linarith.
       pose proof (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ (Rinv_pos _ hr)) S) as T.
-      refine (Rle_rewrite_l _ T). field_lra. }
+      refine (Rle_rewrite_l _ T). cfield_lra. }
     apply tr. exists ((B1 + B2) / r). split; [| exact K].
     exact (Rle_trans _ _ _ (Cmod_nonneg _) (K 0 (Rle_refl 0) two_pi_nonneg)).
   Qed.
@@ -191,7 +191,7 @@ Section Analytic.
     rewrite e, Cmod_neg.
     refine (Rle_lt_trans _ _ _ (hb n) _).
     pose proof (Rmult_lt_compat_l _ _ _ PA Hq') as L.
-    assert (ee : forall k : R, 0 < k -> k * (eps / k) = eps) by (intros k pk; field_lra).
+    assert (ee : forall k : R, 0 < k -> k * (eps / k) = eps) by (intros k pk; cfield_lra).
     rewrite (ee _ PA) in L.
     assert (W : K ≤ K + 1) by (pose proof Rlt_0_1; linarith).
     exact (Rle_lt_trans _ _ _ (Rmult_le_compat_r _ _ _ Pq W) L).
@@ -222,7 +222,7 @@ Section Analytic.
       by exact (Rmult_le_pos _ _ Nu (Rlt_le_incl _ _ (Rinv_pos _ hr))).
     assert (Lrho : Cmod (z - c) / r < 1).
     { pose proof (Rmult_lt_compat_r _ _ _ (Rinv_pos _ hr) hz) as Q.
-      refine (Rlt_rewrite_r _ Q). field_lra. }
+      refine (Rlt_rewrite_r _ Q). cfield_lra. }
     refine (C_infinite_sum_of_bound _ X _ _ Ka Prho Lrho (fun n => _) eps he).
     pose proof (analytic_remainder f c z r hr hz a ha X hI n) as Rm.
     pose proof (Ccircle_integral_bound _ c r _ hr0 _ Rm
@@ -231,7 +231,7 @@ Section Analytic.
     pose proof (Rmult_lt_0_compat _ _ P2 Pp) as Q.
     rewrite !Cmod_mult, Cmod_C_of_R, (Rabs_right _ (Rlt_le_incl _ _ Q)), Cmod_Ci in Bd.
     refine (Rmult_le_reg_l _ _ _ Q _).
-    refine (Rle_rewrite_l _ (Rle_rewrite_r _ Bd)); ring_paths.
+    refine (Rle_rewrite_l _ (Rle_rewrite_r _ Bd)); cring_paths.
   Qed.
 
   Theorem holomorphic_analytic (f f' : C -> C) (c : C) (R0 r : R) (hr : 0 < r) (hrR : r < R0)

@@ -30,13 +30,12 @@
 
 From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import Operations Notations Monoid Ring Field
-  Power RangeSum CRingTactic.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Pow MinMax.
+  Power RangeSum CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle Pow MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences Series AbsoluteSeries Radius PowerSeriesTerms ExpSeries
   TrigDerivative Complex ComplexModulus ComplexCauchy ComplexSeries ComplexPowerSeries ComplexExp.
 From Quince.Complex Require Import CLimit CDerivative CSeriesAlgebra CPowerRemainder.
-From Stdlib Require Import Setoid Morphisms Ring Field.
 Local Open Scope hierarchy_scope.
 
 (** * 1. The derived coefficients; bounded at a smaller radius *)
@@ -59,7 +58,7 @@ Proof.
   assert (r0 : 0 < r) by linarith.
   assert (q0 : 0 < rho / r) by exact (Rdiv_pos _ _ h0 r0).
   assert (q1 : rho / r < 1).
-  { assert (e : r / r = 1) by field_lra.
+  { assert (e : r / r = 1) by cfield_lra.
     refine (Rlt_rewrite_r e (Rmult_lt_compat_r _ _ _ (Rinv_pos _ r0) hr)). }
   destruct (sum_n_geometric _ q0 q1) as [s hs].
   refine (Trunc_rec _ (ps_cv_bounded (fun k => INR (S k)) _ s hs)). intros [B hB].
@@ -98,11 +97,11 @@ Proof.
     - rewrite (decfield_mult_inv h n). cring_paths.
     - cring_paths. }
   rewrite eq, Cmod_mult, (Cmod_inv h n).
-  assert (e1 : forall k m : R, 0 < m -> k * (m * m) * / m = k * m) by (intros k m pm; field_lra).
+  assert (e1 : forall k m : R, 0 < m -> k * (m * m) * / m = k * m) by (intros k m pm; cfield_lra).
   refine (Rle_lt_trans _ (K * Cmod h) _ _ _).
   - refine (Rle_rewrite_r (e1 _ _ Pm) _).
     exact (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ (Rinv_pos _ Pm)) B).
-  - assert (e2 : forall k e : R, 0 < k -> k * (e / k) = e) by (intros k e' pk; field_lra).
+  - assert (e2 : forall k e : R, 0 < k -> k * (e / k) = e) by (intros k e' pk; cfield_lra).
     assert (lt : Cmod h < eps / K) by linarith.
     exact (Rlt_rewrite_r (e2 _ _ hK) (Rmult_lt_compat_l _ _ _ hK lt)).
 Qed.
@@ -136,7 +135,7 @@ Proof.
   induction N as [| N IH].
   - rewrite Csum_0, C_pow_rem_0.
     assert (e : 0 + a 1%nat * 0 = (0 : C)) by cring_paths.
-    rewrite e, Cmod_0. right. cbn [sum_range fold_range]. ring_paths.
+    rewrite e, Cmod_0. right. cbn [sum_range fold_range]. cring_paths.
   - rewrite Csum_S. cbn beta.
     refine (Rle_trans _ _ _ (Cmod_triangle _ _) _).
     rewrite Cmod_mult.
@@ -158,7 +157,7 @@ Proof.
                 = Cmod h * Cmod h * sum_range G N
                   + Cmod (a (S (S N))) * (INR (S N) * INR (S N) * (Cmod h * Cmod h) * pow rho N)
                   + INR (S N) * (Cmod (a (S (S N))) * ((Cmod h * Cmod h) * pow rho N)))
-      by ring_paths.
+      by cring_paths.
     rewrite e. linarith.
 Qed.
 
@@ -212,7 +211,7 @@ Proof.
   { pose proof (sum_range_le_lim _ (fun k => Cmod_nonneg _) s hs N). pose proof Rlt_0_1. linarith. }
   pose proof (Rmult_le_compat_l _ _ _ hh2 es) as Q.
   refine (Rle_trans _ _ _ Q (Rle_rewrite_l _ (Rle_refl _))).
-  ring_paths.
+  cring_paths.
 Qed.
 
 Theorem C_ps_derivable (a : nat -> C) (r : R) (hb : ps_bounded (fun k => Cmod (a k)) r)

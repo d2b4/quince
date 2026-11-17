@@ -26,12 +26,11 @@
 From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Monoid Ring Field
   CRingTactic.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences FunctionLimits Continuity ExtremeValue Integral
   IntegralLinear IntegralAdditive IntegralPiecewise IntegralContinuous Complex ComplexModulus.
 From Quince.Complex Require Import CLimit.
-From Stdlib Require Import Setoid Morphisms Ring Field.
 Local Open Scope hierarchy_scope.
 
 (** * 1. The integral *)
@@ -73,7 +72,7 @@ Lemma C_has_integral_const (c : C) (a b : R) (hab : a ≤ b)
 Proof.
   unshelve eexists.
   - exact (Riemann_integrable_const _ a b hab, Riemann_integrable_const _ a b hab).
-  - apply path_C; cbn; rewrite RiemannInt_const; ring_paths.
+  - apply path_C; cbn; rewrite RiemannInt_const; cring_paths.
 Qed.
 
 Example C_has_integral_Ci : C_has_integral (fun _ => Ci) 0 1 (Ci * C_of_R (1 - 0)).
@@ -131,18 +130,18 @@ Lemma C_has_integral_scal (k : C) (g : R -> C) (a b : R) (I : C)
 Proof.
   destruct (C_has_integral_squeezed _ a b I hg) as [r i].
   apply C_has_integral_of_squeezed.
-  - assert (e : Re (k * I) = Re k * Re I + - Im k * Im I) by (cbn; ring_paths).
+  - assert (e : Re (k * I) = Re k * Re I + - Im k * Im I) by (cbn; cring_paths).
     rewrite e.
     refine (squeezed_ext _ _ a b _ (fun t => _)
               (squeezed_plus _ _ a b _ _ (squeezed_scal (Re k) _ a b _ r)
                  (squeezed_scal (- Im k) _ a b _ i))).
-    cbn. ring_paths.
-  - assert (e : Im (k * I) = Re k * Im I + Im k * Re I) by (cbn; ring_paths).
+    cbn. cring_paths.
+  - assert (e : Im (k * I) = Re k * Im I + Im k * Re I) by (cbn; cring_paths).
     rewrite e.
     refine (squeezed_ext _ _ a b _ (fun t => _)
               (squeezed_plus _ _ a b _ _ (squeezed_scal (Re k) _ a b _ i)
                  (squeezed_scal (Im k) _ a b _ r))).
-    cbn. ring_paths.
+    cbn. cring_paths.
 Qed.
 
 Lemma C_has_integral_linear (g h : R -> C) (k : C) (a b : R) (I J : C)
@@ -208,7 +207,7 @@ Proof.
   - rewrite e, Cmod_0.
     pose proof (Riemann_integrable_const 0 a b hab) as p0.
     assert (e0 : RiemannInt (fun _ => 0) a b p0 = 0).
-    { refine (RiemannInt_const 0 a b p0 @ _). ring_paths. }
+    { refine (RiemannInt_const 0 a b p0 @ _). cring_paths. }
     refine (Rle_rewrite_l e0 (RiemannInt_le _ _ a b p0 pw (fun t h1 h2 => _))).
     exact (Rle_trans _ _ _ (Cmod_nonneg _) (hw t h1 h2)).
   - destruct (C_rotate I n) as [u [mu eu]].
@@ -217,7 +216,7 @@ Proof.
     { transitivity (Re (u * I)); [rewrite eu; reflexivity | rewrite <- E; reflexivity]. }
     rewrite eI. refine (RiemannInt_le _ _ a b p pw (fun t h1 h2 => _)).
     refine (Rle_trans _ _ _ (Rle_abs _) (Rle_trans _ _ _ (Rabs_Re_le _) _)).
-    rewrite Cmod_mult, mu. refine (Rle_rewrite_l _ (hw t h1 h2)). ring_paths.
+    rewrite Cmod_mult, mu. refine (Rle_rewrite_l _ (hw t h1 h2)). cring_paths.
 Qed.
 
 Theorem C_has_integral_bound (g : R -> C) (a b M : R) (hab : a ≤ b) (I : C)

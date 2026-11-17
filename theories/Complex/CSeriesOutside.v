@@ -20,8 +20,8 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Notations Power CRingTactic.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Pow Archimedean.
+From Quince.Hierarchy Require Import Notations Power CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Pow Archimedean.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Pi Complex ComplexModulus ComplexSeries ComplexPowerSeries.
 From Quince.Complex Require Import CLimit CDerivative CIntegral CPathIntegral CCircle CWinding
@@ -169,7 +169,7 @@ Section Outside.
       by exact (Rmult_le_pos _ _ hr0 (Rlt_le_incl _ _ (Rinv_pos _ Pv))).
     assert (Lrho : r * / Cmod (z - c) < 1).
     { pose proof (Rmult_lt_compat_r _ _ _ (Rinv_pos _ Pv) hz) as Q.
-      refine (Rlt_rewrite_r _ Q). field_lra. }
+      refine (Rlt_rewrite_r _ Q). cfield_lra. }
     refine (C_infinite_sum_of_bound _ _ _ _ Ka Prho Lrho (fun n => _) eps he).
     pose proof (outside_remainder f c z r hr0 hz b hb Y hI n) as Rm.
     pose proof (Ccircle_integral_bound _ c r _ hr0 _ Rm
@@ -180,7 +180,7 @@ Section Outside.
     set (A := Y + / (z - c) * Csum (C_ps_term b (/ (z - c))) n) in *.
     assert (Bd' : Cmod A ≤ M * (r * / (Cmod (z - c) - r)) * pow (r * / Cmod (z - c)) (S n)).
     { refine (Rmult_le_reg_l _ _ _ Q _).
-      refine (Rle_rewrite_l _ (Rle_rewrite_r _ Bd)); ring_paths. }
+      refine (Rle_rewrite_l _ (Rle_rewrite_r _ Bd)); cring_paths. }
     assert (e1 : / (z - c) * (z - c) = 1).
     { pose proof (Cdiv_mult_cancel 1 _ nv) as B. refine (_ @ B). cring_paths. }
     assert (e : - ((z - c) * Y) - Csum (C_ps_term b (/ (z - c))) n = - ((z - c) * A)).
@@ -188,7 +188,7 @@ Section Outside.
       transitivity (- ((z - c) * Y) - (/ (z - c) * (z - c)) * Csum (C_ps_term b (/ (z - c))) n);
         [rewrite e1; cring_paths | cring_paths]. }
     rewrite e, Cmod_neg, Cmod_mult.
-    refine (Rle_rewrite_r _ (Rmult_le_compat_l _ _ _ Pv0 Bd')). ring_paths.
+    refine (Rle_rewrite_r _ (Rmult_le_compat_l _ _ _ Pv0 Bd')). cring_paths.
   Qed.
 End Outside.
 

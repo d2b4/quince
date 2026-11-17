@@ -12,7 +12,7 @@
 
 From HoTT Require Import Basics ExcludedMiddle.
 From Quince.Hierarchy Require Import Notations CRingTactic.
-From Quince.Reals Require Import Axioms Derived Ring Order MinMax.
+From Quince.Reals Require Import Axioms Derived Order MinMax.
 From Quince.Analysis Require Import Complex ComplexModulus.
 From Quince.Complex Require Import CLimit CDerivative CSegment CSegmentSplit CHalfBall
   CGoursatVertex.
@@ -36,7 +36,7 @@ Section Disc.
     - pose (rho := Rmax (Cmod (a - c)) (Rmax (Cmod (b - c)) (Cmod (e - c)))).
       assert (hrho : rho < r) by exact (Rmax_lub_lt _ _ _ da (Rmax_lub_lt _ _ _ db de)).
       assert (z0 : forall z, 0 ≤ 0 * Re (z - p) + 0 * Im (z - p)).
-      { intro z. apply Rle_of_eq. ring_paths. }
+      { intro z. apply Rle_of_eq. cring_paths. }
       assert (sep : forall z, ball_side c p rho 0 0 0 z -> z <> p).
       { intros z [hz _] q. rewrite q in hz.
         exact (Rlt_irrefl _ (Rlt_le_trans _ _ _ (Rle_lt_trans _ _ _ hz hrho) out)). }

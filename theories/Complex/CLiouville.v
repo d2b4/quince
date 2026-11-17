@@ -18,8 +18,8 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types ExcludedMiddle.
-From Quince.Hierarchy Require Import List Notations Field Power CRingTactic.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Pow.
+From Quince.Hierarchy Require Import List Notations Field Power CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Pow.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Pi Complex ComplexModulus ComplexSeries ComplexPowerSeries.
 From Quince.Complex Require Import CDerivative CSeriesAlgebra CPathIntegral CCircle CPath
@@ -68,13 +68,13 @@ Section Liouville.
     pose proof (cauchy_estimate f 0 r M r0 (S k) _ (hb (S k)) (fun t _ _ => hM _)) as E.
     pose proof (pow_lt r (S k) r0) as Pk.
     pose proof (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ Pk) E) as Q.
-    assert (e2 : M / pow r (S k) * pow r (S k) = M) by field_lra.
+    assert (e2 : M / pow r (S k) * pow r (S k) = M) by cfield_lra.
     rewrite e2, <- e in Q.
     refine (Rle_trans _ _ _ _ Q).
     refine (Rmult_le_compat_l _ _ _ (Cmod_nonneg _) _).
     change (pow r (S k)) with (r * pow r k).
     pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ r0) (pow_R1_Rle r k r11)) as W.
-    refine (Rle_rewrite_l _ W). ring_paths.
+    refine (Rle_rewrite_l _ W). cring_paths.
   Qed.
 
   Lemma entire_coef_zero (f f' : C -> C) (hf : forall z, C_derivable_pt_lim f z (f' z)) (M : R)
@@ -92,8 +92,8 @@ Section Liouville.
     pose proof (entire_coef_bound f f' hf M hM r1 hr1 a ha k _ Hr) as B.
     assert (r0 : 0 < r1 + M / eps) by linarith.
     refine (Rmult_lt_reg_l _ _ _ r0 _).
-    assert (e : (r1 + M / eps) * eps = eps * r1 + M) by field_lra.
-    assert (e' : (r1 + M / eps) * Cmod (a (S k)) = Cmod (a (S k)) * (r1 + M / eps)) by ring_paths.
+    assert (e : (r1 + M / eps) * eps = eps * r1 + M) by cfield_lra.
+    assert (e' : (r1 + M / eps) * Cmod (a (S k)) = Cmod (a (S k)) * (r1 + M / eps)) by cring_paths.
     rewrite e, e'. pose proof (Rmult_lt_0_compat _ _ he r10). linarith.
   Qed.
 

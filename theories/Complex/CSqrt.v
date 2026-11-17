@@ -14,8 +14,8 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import List Notations Monoid Ring Field.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
+From Quince.Hierarchy Require Import List Notations Monoid Ring Field CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sqrt Complex ComplexModulus.
 Local Open Scope hierarchy_scope.
@@ -32,8 +32,8 @@ Proof.
   pose proof (Rmult_le_pos _ _ hb (Rlt_le_incl _ _ h)) as p3.
   rewrite <- (sqrt_mult_nonneg _ _ p1 p2).
   assert (X : (r + a) / 2 * ((r - a) / 2) = b / 2 * (b / 2)).
-  { assert (Y : (r + a) / 2 * ((r - a) / 2) = (r * r - a * a) / 2 / 2) by ring_paths.
-    rewrite Y, e. ring_paths. }
+  { assert (Y : (r + a) / 2 * ((r - a) / 2) = (r * r - a * a) / 2 / 2) by cring_paths.
+    rewrite Y, e. cring_paths. }
   rewrite X. exact (sqrt_square _ p3).
 Qed.
 
@@ -43,7 +43,7 @@ Proof.
   pose proof (Rinv_pos _ Rlt_0_2) as h.
   rewrite (sqrt_sqrt _ (Rmult_le_pos _ _ h1 (Rlt_le_incl _ _ h))),
     (sqrt_sqrt _ (Rmult_le_pos _ _ h2 (Rlt_le_incl _ _ h))).
-  field_paths. exact (Rlt_Req_neq' _ Rlt_0_2).
+  cfield_paths. exact (Rlt_neq _ Rlt_0_2).
 Qed.
 
 Lemma sq_build (u v a b : R) (D : u * u - v * v = a) (M : u * v = b / 2)
@@ -51,8 +51,8 @@ Lemma sq_build (u v a b : R) (D : u * u - v * v = a) (M : u * v = b / 2)
 Proof.
   apply path_C; cbn.
   - exact D.
-  - assert (E : u * v + v * u = u * v + u * v) by ring_paths.
-    rewrite E, M. field_paths. exact (Rlt_Req_neq' _ Rlt_0_2).
+  - assert (E : u * v + v * u = u * v + u * v) by cring_paths.
+    rewrite E, M. cfield_paths. exact (Rlt_neq _ Rlt_0_2).
 Qed.
 
 (** * 2. The square root *)
@@ -72,14 +72,14 @@ Proof.
     exact (_; sq_build _ _ _ _ D M @ ew). }
   destruct (Rlt_trichotomy (Im w) 0) as [[n | z] | p].
   - assert (m : 0 ≤ - Im w) by linarith.
-    assert (e' : Cmod w * Cmod w = Re w * Re w + (- Im w) * (- Im w)) by (rewrite e; ring_paths).
+    assert (e' : Cmod w * Cmod w = Re w * Re w + (- Im w) * (- Im w)) by (rewrite e; cring_paths).
     pose proof (sqrt_parts_mult _ _ _ e' h1 h2 m) as M.
     set (u := sqrt ((Cmod w + Re w) / 2)) in *.
     set (v := sqrt ((Cmod w - Re w) / 2)) in *.
-    assert (D' : u * u - (- v) * (- v) = Re w) by (rewrite <- D; ring_paths).
+    assert (D' : u * u - (- v) * (- v) = Re w) by (rewrite <- D; cring_paths).
     assert (M' : u * (- v) = Im w / 2).
-    { assert (F : u * (- v) = - (u * v)) by ring_paths.
-      rewrite F, M. ring_paths. }
+    { assert (F : u * (- v) = - (u * v)) by cring_paths.
+      rewrite F, M. cring_paths. }
     exact (_; sq_build _ _ _ _ D' M' @ ew).
   - exact (pos (inr z^)).
   - exact (pos (inl p)).

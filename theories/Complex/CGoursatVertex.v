@@ -19,8 +19,8 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Notations CRingTactic.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs MinMax.
+From Quince.Hierarchy Require Import Notations CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences Complex ComplexModulus.
 From Quince.Complex Require Import CLimit CDerivative CSegment CSegmentSplit CTriangle
@@ -80,10 +80,10 @@ Section Exceptional.
       refine (segment_collinear_at f D conv hcD p v w (v - p) 1 t _ _ _ dp dv dw (line_1 p v)^ _
                 h1 h2 h3).
       apply path_C.
-      + transitivity (Re p + Re (w - p)); [cbn; ring_paths |].
-        transitivity (Re p + t * Re (v - p)); [rewrite ex; reflexivity | cbn; ring_paths].
-      + transitivity (Im p + Im (w - p)); [cbn; ring_paths |].
-        transitivity (Im p + t * Im (v - p)); [rewrite ey; reflexivity | cbn; ring_paths].
+      + transitivity (Re p + Re (w - p)); [cbn; cring_paths |].
+        transitivity (Re p + t * Re (v - p)); [rewrite ex; reflexivity | cbn; cring_paths].
+      + transitivity (Im p + Im (w - p)); [cbn; cring_paths |].
+        transitivity (Im p + t * Im (v - p)); [rewrite ey; reflexivity | cbn; cring_paths].
   Qed.
 
   (** * 3. Cutting off a small triangle *)
@@ -124,12 +124,12 @@ Section Exceptional.
     assert (s2 : s * Q ≤ del / 2).
     { pose proof (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ PQ)
                     (Rle_trans _ _ _ (Rmin_r _ _) (Rmin_l _ _) : s ≤ del / 2 / Q)) as A.
-      assert (e : del / 2 / Q * Q = del / 2) by field_lra.
+      assert (e : del / 2 / Q * Q = del / 2) by cfield_lra.
       rewrite e in A. exact A. }
     assert (s3 : s * K ≤ eps).
     { pose proof (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ PK)
                     (Rle_trans _ _ _ (Rmin_r _ _) (Rmin_r _ _) : s ≤ eps / K)) as A.
-      assert (e : eps / K * K = eps) by field_lra.
+      assert (e : eps / K * K = eps) by cfield_lra.
       rewrite e in A. exact A. }
     (* the small triangle's corners *)
     pose (x := Csegment p v s). pose (y := Csegment w p (1 - s)).
@@ -138,11 +138,11 @@ Section Exceptional.
     assert (dx : D x) by exact (conv _ _ _ dp dv s0 s1).
     assert (dy : D y) by exact (conv _ _ _ dw dp t0 t1).
     assert (ex : x - p = C_of_R s * B).
-    { apply path_C; unfold x, B; cbn; ring_paths. }
+    { apply path_C; unfold x, B; cbn; cring_paths. }
     assert (ey : y - p = C_of_R s * W).
-    { apply path_C; unfold y, W; cbn; ring_paths. }
+    { apply path_C; unfold y, W; cbn; cring_paths. }
     assert (exy : y - x = C_of_R s * (W - B)).
-    { apply path_C; unfold x, y, W, B; cbn; ring_paths. }
+    { apply path_C; unfold x, y, W, B; cbn; cring_paths. }
     assert (ms : forall z, Cmod (C_of_R s * z) = s * Cmod z).
     { intro z. rewrite Cmod_mult, Cmod_C_of_R, (Rabs_pos_eq _ s0). reflexivity. }
     (* the half ball *)
@@ -157,7 +157,7 @@ Section Exceptional.
     pose (X := ball_side c p rho al ga s).
     assert (scale : forall z, al * Re (C_of_R s * z) + ga * Im (C_of_R s * z)
                               = s * (al * Re z + ga * Im z)).
-    { intro z. cbn. ring_paths. }
+    { intro z. cbn. cring_paths. }
     assert (Xv : X v).
     { refine (rv, _). rewrite lB. exact s1. }
     assert (Xw : X w).
@@ -165,14 +165,14 @@ Section Exceptional.
     assert (Xx : X x).
     { refine (Csegment_mod_le _ _ _ _ _ s0 s1 rp rv, _).
       rewrite ex, scale. change (s ≤ s * (al * Re (v - p) + ga * Im (v - p))). rewrite lB.
-      apply Rle_of_eq. ring_paths. }
+      apply Rle_of_eq. cring_paths. }
     assert (Xy : X y).
     { refine (Csegment_mod_le _ _ _ _ _ t0 t1 rw rp, _).
       rewrite ey, scale. change (s ≤ s * (al * Re (w - p) + ga * Im (w - p))). rewrite lW.
-      apply Rle_of_eq. ring_paths. }
+      apply Rle_of_eq. cring_paths. }
     assert (sep : forall z, X z -> z <> p).
     { intros z [_ hz] q. rewrite q in hz.
-      assert (e0 : al * Re (p - p) + ga * Im (p - p) = 0) by (cbn; ring_paths).
+      assert (e0 : al * Re (p - p) + ga * Im (p - p) = 0) by (cbn; cring_paths).
       rewrite e0 in hz. exact (Rlt_irrefl 0 (Rlt_le_trans _ _ _ Ps hz)). }
     (* the integrals *)
     pose (ex' := convex_segment_exists f D conv hcD).
@@ -215,7 +215,7 @@ Section Exceptional.
     pose proof (Cmod_triangle (Jpx + Jxy) Jyp) as T3.
     pose proof (Cmod_triangle Jpx Jxy) as T4.
     assert (eK : M * (s * Cmod B) + M * (s * Cmod (W - B)) + M * (s * Cmod W) + s = s * K).
-    { unfold K, L. ring_paths. }
+    { unfold K, L. cring_paths. }
     linarith.
   Qed.
 
