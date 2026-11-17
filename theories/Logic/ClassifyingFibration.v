@@ -29,7 +29,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core.
+From HoTT Require Import Basics Truncations.Core.
 From Quince.Hierarchy Require Import FinSets Operations Notations Orders.
 From Quince.TypeTheory Require Import Binding Substitution TermSet.
 From Quince.Categories Require Import Category Functor Fibration.
