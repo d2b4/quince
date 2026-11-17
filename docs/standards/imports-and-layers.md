@@ -84,7 +84,7 @@ except `StatsBook/`.
 | `PDE/` | HoTT, Stdlib allow-list, `Hierarchy/`, `Combinatorics/`, `Reals/`, `Analysis/`, `Algebra/`, `LinearAlgebra/`, `Topology/`, `Measure/`, `Probability/`, `Complex/`, `Functional/`, `Differential/`, `Fourier/`, `PDE/` |
 | `Synthetic/` | HoTT, `Hierarchy/`, `Combinatorics/`, `Numbers/`, `Algebra/`, `Categories/`, `Synthetic/` |
 | `SyntheticHomotopy/` | HoTT, `Hierarchy/`, `Combinatorics/`, `Numbers/`, `Algebra/`, `Categories/`, `SyntheticHomotopy/` |
-| `AnalyticCombinatorics/` | HoTT, Stdlib allow-list, `Hierarchy/`, `Combinatorics/`, `Numbers/`, `Algebra/`, `NumberTheory/`, `Reals/`, `Analysis/`, `LinearAlgebra/`, `Topology/`, `Probability/`, `Complex/`, `AnalyticCombinatorics/` |
+| `AnalyticCombinatorics/` | HoTT, Stdlib allow-list, `Hierarchy/`, `Combinatorics/`, `Numbers/`, `Algebra/`, `NumberTheory/`, `Reals/`, `Analysis/`, `LinearAlgebra/`, `Topology/`, `Measure/`, `Probability/`, `Complex/`, `Statistics/`, `AnalyticCombinatorics/` |
 | `Complexity/` | HoTT, `Hierarchy/`, `Combinatorics/`, `Numbers/`, `Reals/`, `Analysis/`, `Algebra/`, `Topology/`, `Categories/`, `TypeTheory/`, `Complexity/` |
 | `Logic/` | HoTT, `Hierarchy/`, `Combinatorics/`, `OrderTheory/`, `Categories/`, `TypeTheory/`, `Logic/` |
 | `Experiments/` | anything; nothing imports `Experiments/` |
@@ -201,6 +201,13 @@ a Kock-Lawvere line.
 sits above `Learning/` and `Tensor/`, for networks over section 16's
 arrays and section 20's generalisation bounds; neither imports it, so
 it makes no cycle.
+
+`AnalyticCombinatorics/` may import `Measure/` and `Statistics/`
+(since 2026-11-17, at the owner's request) for section 30's limit
+laws: the quasi-powers theorem reaches convergence in distribution by
+Lévy's continuity theorem, `Statistics/LevyContinuity`, whose
+statements use `Measure/`'s measurable maps. No layer imports
+`AnalyticCombinatorics/`, so this makes no cycle.
 
 `Analysis/`, and every layer that may import `Analysis/` (`Topology/`,
 `Measure/`, `Probability/`, `Statistics/`, `Optimization/`, `MDP/`,

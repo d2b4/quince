@@ -71,12 +71,11 @@ Three more facts shape the last four hints.
   `x = 0`. The hints therefore state growth by two-sided bounds.
 - **Layer.** `docs/standards/imports-and-layers.md` lets
   `AnalyticCombinatorics/` import `Analysis/`, `Complex/`, `Topology/`,
-  `Probability/`, `Combinatorics/` and the algebra layers, but not
-  `Measure/`, `Statistics/` or `Complexity/`. So
+  `Probability/`, `Combinatorics/`, the algebra layers, and (since
+  2026-11-17) `Measure/` and `Statistics/`, but not `Complexity/`. So
   `Complexity/Asymptotic.big_o` cannot be used here
-  (`Topology/FilterConstructions.eventually` can), and the fourth row
-  cannot import `Statistics/LevyContinuity` without a change to that
-  table. `theories/AnalyticCombinatorics/` holds only a README.
+  (`Topology/FilterConstructions.eventually` can), and the limit-law
+  row may import `Statistics/LevyContinuity`. `theories/AnalyticCombinatorics/` holds only a README.
 
 ## Formal power series
 
@@ -2204,8 +2203,8 @@ Present:
 - Lévy's continuity theorem, section 22 "Characteristic functions
   (c4)": `Statistics/LevyContinuity.levy_continuity`, with
   `Statistics/CharacteristicFunction.char_fn` and
-  `Statistics/CharFnNormal.char_fn_normal`. These are in `Statistics/`,
-  which `AnalyticCombinatorics/` may not import.
+  `Statistics/CharFnNormal.char_fn_normal`. `AnalyticCombinatorics/`
+  may import `Statistics/` since 2026-11-17.
 - The previous rows: the saddle-point bound (first row above) and the
   coefficient formula on circles (second row, lemma 7).
 

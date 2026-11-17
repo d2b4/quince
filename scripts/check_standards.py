@@ -60,7 +60,7 @@ LAYER_IMPORTS = {
     "PDE": "Combinatorics Reals Analysis Algebra LinearAlgebra Topology Measure Probability Complex Functional Differential Fourier",
     "Synthetic": "Combinatorics Numbers Algebra Categories",
     "SyntheticHomotopy": "Combinatorics Numbers Algebra Categories",
-    "AnalyticCombinatorics": "Combinatorics Numbers Algebra NumberTheory Reals Analysis LinearAlgebra Topology Probability Complex",
+    "AnalyticCombinatorics": "Combinatorics Numbers Algebra NumberTheory Reals Analysis LinearAlgebra Topology Measure Probability Complex Statistics",
     "Complexity": "Combinatorics Numbers Reals Analysis Algebra Topology Categories TypeTheory",
     "Logic": "Combinatorics OrderTheory Categories TypeTheory",
 }
