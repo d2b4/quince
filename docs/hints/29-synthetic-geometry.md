@@ -638,15 +638,140 @@ Sub-node (b3), the line:
 
 Sub-node (b4), microlinearity, after section 9's row "Weil algebras":
 
-- `IsWeilPresentation ξ` is that row's (Myers 4.1.1, in the standard
-  form of Lemma 4.1.3). An infinitesimal variety is a pointed type
-  merely equivalent to `rpres_sol ξ idmap` for a Weil presentation `ξ`,
-  pointed at the origin (Myers 4.2.1). `IsMicrolinear R M` (Myers
-  4.2.10 to 4.2.12); `isinflinear_microlinear` (Myers Lemma 4.2.15 and
-  Remark 4.2.17, p. 35–36), which needs the Kock–Lawvere axiom for
-  `weil_pres (weil_zero_consts R n)`, the Weil algebra of `D(n)`.
-  Whether the proof of Lemma 4.2.15 needs more of row (e) than these
-  definitions was not checked.
+- **The definition.** Myers's Definition 4.2.11 (p. 35) asks for a
+  *crisp* square, which Quince cannot state. Take the squares' data from
+  a coefficient ring `k` with a ring map `φ : k → R`, and fix `k` to be
+  the integers. A `WeilSquare` over `k` holds four Weil presentations
+  over `k` (section 9's `IsWeilPresentation`), four homomorphisms
+  between them that preserve the augmentations, and the fact that the
+  two composites agree on generators. `weil_spec_square φ w` is its
+  square of spectra in `R`, the solutions through `φ`. `IsXPushout X s`
+  is Definition 4.2.10 (p. 34): the gap map from `X^{V₄}` to the
+  pullback of `X^{V₂}` and `X^{V₃}` over `X^{V₁}` is an equivalence. The
+  pullback is stated with a pointwise homotopy, so the map needs no
+  `Funext`. `IsMicrolinearOver φ X`: `X` sees as a pushout every Weil
+  square over `k` that `R` sees as a pushout. `IsMicrolinear R X` is
+  that at `k := int_cring` and `φ := of_int`.
+- **Why the integers.** Kock's Weil algebras have structure constants in
+  a ring `k` given from outside the theory (pp. 61–62), and his suitable
+  cocones are `Spec_R` of diagrams of such algebras (p. 217). "Crisp"
+  plays that part in Myers's type theory. In Rocq, a presentation over
+  the integers is such data: its coefficients are numerals. Dropping
+  "crisp" gives the condition over `R` itself (`k := R`, `φ := idmap`).
+  That condition asks more of `X` and implies the integer one
+  (`ismicrolinear_int_of_line`). Nothing in this row or section 29
+  needs it.
+- **What the integer form keeps.** `R` is microlinear, because the
+  definition asks nothing of it (`ismicrolinear_line`, proved). The
+  class is closed under products, function types and dependent
+  products, as Kock says of inverse limits and exponentials (p. 218).
+  The square of Lemma 4.2.15 has integer data: `dpres n` is
+  `weil_pres (weil_zero_consts int_cring n)`, whose points are `D(n)`
+  (`weil_zero_spec_iff`), and `cross_square n m` is the square of
+  `*`, `D(n)`, `D(m)` and `D(n + m)`. So Remark 4.2.17 holds
+  (`isinflinear_microlinear`, proved from Lemma 4.2.15 as a
+  hypothesis). Lemma 4.2.15's proof uses only the Kock–Lawvere axiom
+  for `D(n)`, `D(m)` and `D(n + m)` (p. 35), which is (b3)'s
+  `IsKockLawvereCross`; it needs nothing of row (e).
+- **What it loses.** Squares whose constants are crisp reals that are not
+  integers, such as Weil algebras with irrational structure constants.
+  Myers also uses crispness for his descent theorems: crisp
+  infinitesimal varieties are `ℑ`-connected (Lemma 4.3.4, p. 37), which
+  Lemma 4.3.11 and Theorem 4.3.13 (pp. 39–40) use. Those need the
+  modality `ℑ` and his Axiom 4, which Quince does not have.
+- **When `R` contains `Q`.** A square of Weil algebras over `Q` is
+  isomorphic over `R` to one over the integers (argued here; no work
+  read says it). Multiply each algebra's generators by a whole number
+  that clears the denominators: first the corner `V₁`, then `V₂` and
+  `V₃`, then `V₄`, so that each map's images become integral. So for
+  squares the integer form is Kock's Appendix D at `k = Q`, with
+  Myers's clause that `R` sees the square as a pushout. Myers states
+  the definition for squares only; Kock takes all finite limit
+  diagrams.
+
+```coq
+Record Square := {
+  sq_V1 : Type ; sq_V2 : Type ; sq_V3 : Type ; sq_V4 : Type ;
+  sq_f12 : sq_V1 -> sq_V2 ; sq_f13 : sq_V1 -> sq_V3 ;
+  sq_g24 : sq_V2 -> sq_V4 ; sq_g34 : sq_V3 -> sq_V4 ;
+  sq_comm : forall v, sq_g24 (sq_f12 v) = sq_g34 (sq_f13 v) }.
+Definition sq_gap (s : Square) (X : Type)
+  : (sq_V4 s -> X)
+    -> {a : sq_V2 s -> X & {b : sq_V3 s -> X & forall v, a (sq_f12 s v) = b (sq_f13 s v)}}
+  := fun h => (h o sq_g24 s; (h o sq_g34 s; fun v => ap h (sq_comm s v))).
+Definition IsXPushout (X : Type) (s : Square) : Type := IsEquiv (sq_gap s X).
+
+Section WeilSquares.
+  Context {k R : CommutativeRing} (phi : k -> R) `{!IsRingHom phi}.
+  (* A homomorphism eta -> xi, as a solution of eta in xi's ring, maps
+     the points of xi in R to points of eta; defined, no axiom. *)
+  Definition weil_spec_map {xi eta : RingPresentation k}
+    (b : rpres_sol eta (rpres_const xi)) : rpres_sol xi phi -> rpres_sol eta phi.
+  Record WeilSquare := {
+    ws1 : RingPresentation k ; ws2 : RingPresentation k ;
+    ws3 : RingPresentation k ; ws4 : RingPresentation k ;
+    ws_weil1 : IsWeilPresentation ws1 ; ws_weil2 : IsWeilPresentation ws2 ;
+    ws_weil3 : IsWeilPresentation ws3 ; ws_weil4 : IsWeilPresentation ws4 ;
+    ws_h21 : rpres_sol ws2 (rpres_const ws1) ; ws_h31 : rpres_sol ws3 (rpres_const ws1) ;
+    ws_h42 : rpres_sol ws4 (rpres_const ws2) ; ws_h43 : rpres_sol ws4 (rpres_const ws3) ;
+    ws_pt21 : forall i, @rpres_aug k ws1 ws_weil1 (ws_h21.1 i) = 0 ;
+    ws_pt31 : forall i, @rpres_aug k ws1 ws_weil1 (ws_h31.1 i) = 0 ;
+    ws_pt42 : forall i, @rpres_aug k ws2 ws_weil2 (ws_h42.1 i) = 0 ;
+    ws_pt43 : forall i, @rpres_aug k ws3 ws_weil3 (ws_h43.1 i) = 0 ;
+    ws_comm : forall i, rpres_rec ws2 (rpres_const ws1) ws_h21 (ws_h42.1 i)
+                        = rpres_rec ws3 (rpres_const ws1) ws_h31 (ws_h43.1 i) }.
+  Lemma weil_spec_comm `{Funext} (w : WeilSquare) (c : rpres_sol (ws1 w) phi)
+    : weil_spec_map (ws_h42 w) (weil_spec_map (ws_h21 w) c)
+      = weil_spec_map (ws_h43 w) (weil_spec_map (ws_h31 w) c).
+  Definition weil_spec_square `{Funext} (w : WeilSquare) : Square
+    := {| sq_V1 := rpres_sol (ws1 w) phi ; sq_V2 := rpres_sol (ws2 w) phi ;
+          sq_V3 := rpres_sol (ws3 w) phi ; sq_V4 := rpres_sol (ws4 w) phi ;
+          sq_f12 := weil_spec_map (ws_h21 w) ; sq_f13 := weil_spec_map (ws_h31 w) ;
+          sq_g24 := weil_spec_map (ws_h42 w) ; sq_g34 := weil_spec_map (ws_h43 w) ;
+          sq_comm := weil_spec_comm w |}.
+  Definition IsMicrolinearOver `{Funext} (X : Type) : Type
+    := forall w : WeilSquare,
+         IsXPushout R (weil_spec_square w) -> IsXPushout X (weil_spec_square w).
+  Theorem ismicrolinear_line `{Funext} : IsMicrolinearOver R.
+  Proof. intros w h. exact h. Qed.
+  Theorem ismicrolinear_arrow `{Funext} (A X : Type)
+    : IsMicrolinearOver X -> IsMicrolinearOver (A -> X).
+  Theorem ismicrolinear_prod `{Funext} (X Y : Type)
+    : IsMicrolinearOver X -> IsMicrolinearOver Y -> IsMicrolinearOver (X * Y).
+  Theorem ismicrolinear_forall `{Funext} (A : Type) (X : A -> Type)
+    : (forall a, IsMicrolinearOver (X a)) -> IsMicrolinearOver (forall a, X a).
+  Definition dpres (n : nat) : RingPresentation k := weil_pres (weil_zero_consts k n).
+  (* D(n + m) -> D(n) on algebras: the first n generators to the
+     generators, the rest to 0, through equiv_fin_add n m. *)
+  Definition dpres_proj_l (n m : nat) : rpres_sol (dpres (n + m)) (rpres_const (dpres n)).
+  Definition dpres_proj_r (n m : nat) : rpres_sol (dpres (n + m)) (rpres_const (dpres m)).
+  Definition cross_square `{Funext} (n m : nat) : WeilSquare.
+  Definition IsInfLinearSq `{Funext} (X : Type) : Type
+    := forall n m, IsXPushout X (weil_spec_square (cross_square n m)).
+  Theorem isinflinear_microlinear `{Funext} (X : Type)
+    (hR : forall n m, IsXPushout R (weil_spec_square (cross_square n m)))
+    : IsMicrolinearOver X -> IsInfLinearSq X.
+  Proof. intros hX n m. exact (hX _ (hR n m)). Qed.
+End WeilSquares.
+
+Definition weil_square_base `{Funext} {k k' : CommutativeRing} (psi : k -> k') `{!IsRingHom psi}
+  : @WeilSquare k -> @WeilSquare k'.
+Theorem ixpushout_weil_square_base `{Funext} {k k' R : CommutativeRing} (psi : k -> k')
+  `{!IsRingHom psi} (phi : k' -> R) `{!IsRingHom phi} (X : Type) (w : @WeilSquare k)
+  : IsXPushout X (@weil_spec_square k R (phi o psi) (isringhom_compose psi phi) _ w)
+    <-> IsXPushout X (weil_spec_square phi (weil_square_base psi w)).
+Theorem ismicrolinear_int_of_line `{Funext} (R : CommutativeRing) (X : Type)
+  : IsMicrolinearOver (R := R) idmap X
+    -> IsMicrolinearOver (k := int_cring) (R := R) (of_int (A := R)) X.
+Definition IsMicrolinear `{Funext} (R : CommutativeRing) (X : Type) : Type
+  := IsMicrolinearOver (k := int_cring) (R := R) (of_int (A := R)) X.
+```
+
+`weil_square_base` sends each presentation to section 9's
+`rpres_base ψ ξ`; `rpres_base_sol` gives the equivalence of spectra
+behind `ixpushout_weil_square_base`. That `IsInfLinearSq X` agrees with
+(b2)'s `IsInfLinear` for a set `X` should follow by induction on `n`; it
+was not proved here.
 
 **Already in Quince.**
 
@@ -679,9 +804,8 @@ Sub-node (b4), microlinearity, after section 9's row "Weil algebras":
   `Dⁿ`, and `D(n)` is a proper subobject of `Dⁿ`. Hence the separate
   hypothesis `IsKockLawvereCross`.
 - Myers's Definition 4.2.11 asks for a crisp square, a notion of
-  cohesive type theory that Quince cannot state. Dropping "crisp"
-  quantifies over all squares in any context, which is a different
-  condition. Dan should decide the definition before (b4) starts.
+  cohesive type theory that Quince cannot state. Sub-node (b4) takes
+  the squares' data from the integers instead, and says why.
 - No file takes `ExcludedMiddle`.
 
 **Split.** (b1), (b2), (b3), (b4) as above, in that order. (b1) and (b2)
@@ -704,11 +828,19 @@ Locators: (b1) Kock pp. 18–19, 24, 28; (b2) Kock pp. 20, 23, 25–26,
   `R`-algebras; the theorem and the introduction (p. 7) say
   `R`-modules. Read on the rendered p. 36; the corrected word is
   "modules".
+- Myers, proof of Lemma 4.2.14, p. 35: "If `x ∈ 𝔻(n)`, we will show
+  that `f(x) ∈ ℝᵐ`"; the corrected claim is `f(x) ∈ 𝔻(m)`, which the
+  next lines prove. The lemma's statement prints `fgFreeMod)ℝ` with a
+  stray parenthesis. Read on the rendered p. 35.
 
 **Checked against.** Kock, pp. 18–20, 24–25, 28–30, 216–217 (rendered
 pages), pp. 12, 21, 23, 26, 93, 218 (page text); Myers, pp. 31–32, 34–36
-(rendered pages), p. 7 (page text). The Quince declarations named were found
-by `git grep` at `1fdfd005`; nothing was typechecked.
+(rendered pages), pp. 7, 24, 33, 37, 39–40 (page text); for sub-node (b4),
+also Kock, pp. 61–62 (page text). The Quince declarations named were found
+by `git grep` at `1fdfd005`. Sub-node (b4)'s statements typecheck, with
+their proofs `Admitted` unless shown, against `2c4ebfcd` and section 9's
+proposed declarations, in a scratch file outside the repository; nothing
+else was typechecked.
 
 ## SDG (c)
 
