@@ -487,8 +487,8 @@ session should know, both read on the rendered pages:
 ## SDG (b)
 
 Ready after (a1) for tangent vectors, infinitesimal linearity and vector
-fields. Microlinearity proper is blocked on Weil algebras, which need the
-presentations of rows (c) and (e).
+fields. Microlinearity needs section 9's row "Weil algebras" for its
+definitions.
 
 **Statements.** Kock, 2nd ed., part I:
 
@@ -636,12 +636,17 @@ Sub-node (b3), the line:
   (Proposition 6.4).
 - `sdg_tangent_line_equiv`: `T_x R ≃ R`, `t ↦` its coefficient, linear.
 
-Sub-node (b4), microlinearity, after (e1):
+Sub-node (b4), microlinearity, after section 9's row "Weil algebras":
 
-- `IsWeilAlgebra`, infinitesimal varieties, `IsMicrolinear R M`
-  (Myers 4.1.1, 4.2.1, 4.2.10 to 4.2.12); `isinflinear_microlinear`
-  (Myers Lemma 4.2.15 and Remark 4.2.17, p. 35–36), which needs the
-  Kock–Lawvere axiom for the Weil algebra of `D(n)`.
+- `IsWeilPresentation ξ` is that row's (Myers 4.1.1, in the standard
+  form of Lemma 4.1.3). An infinitesimal variety is a pointed type
+  merely equivalent to `rpres_sol ξ idmap` for a Weil presentation `ξ`,
+  pointed at the origin (Myers 4.2.1). `IsMicrolinear R M` (Myers
+  4.2.10 to 4.2.12); `isinflinear_microlinear` (Myers Lemma 4.2.15 and
+  Remark 4.2.17, p. 35–36), which needs the Kock–Lawvere axiom for
+  `weil_pres (weil_zero_consts R n)`, the Weil algebra of `D(n)`.
+  Whether the proof of Lemma 4.2.15 needs more of row (e) than these
+  definitions was not checked.
 
 **Already in Quince.**
 
@@ -653,9 +658,9 @@ Sub-node (b4), microlinearity, after (e1):
 - `Differential/Tangent.v`: `tangent_space` is the classical tangent
   space of a manifold with an atlas. The name is taken and the notion
   is different; the proposals above use `sdg_tangent`.
-- Missing: everything in this row. Weil algebras and finitely presented
-  algebras do not exist in `theories/` (`git grep` for `Weil`,
-  `finitely presented` and `mpoly` finds no declaration).
+- Missing: everything in this row. Weil algebras and presented rings
+  are section 9's rows "Weil algebras" and "Presented commutative
+  rings".
 
 **Obstacles.**
 
@@ -680,7 +685,8 @@ Sub-node (b4), microlinearity, after (e1):
 - No file takes `ExcludedMiddle`.
 
 **Split.** (b1), (b2), (b3), (b4) as above, in that order. (b1) and (b2)
-need only (a1)'s `nilsq`; (b3) needs (a1)'s class; (b4) needs (e1).
+need only (a1)'s `nilsq`; (b3) needs (a1)'s class; (b4) needs section
+9's row "Weil algebras".
 Locators: (b1) Kock pp. 18–19, 24, 28; (b2) Kock pp. 20, 23, 25–26,
 29–30; (b3) Kock pp. 20–21; (b4) Kock pp. 216–218, Myers pp. 31–36.
 
@@ -706,10 +712,11 @@ by `git grep` at `1fdfd005`; nothing was typechecked.
 
 ## SDG (c)
 
-Blocked on algebra that Quince lacks: multivariate polynomial rings and
-presented rings. The categorical side (presheaves, exponentials, the
-Yoneda lemma) is present, and a first model over all commutative rings
-of a universe needs only (a1)'s dual numbers.
+Blocked on section 9's rows "Presented commutative rings", "Finitely
+presented algebras" and "Weil algebras". The categorical side
+(presheaves, exponentials, the Yoneda lemma) is present, and a first
+model over all commutative rings of a universe needs only (a1)'s dual
+numbers.
 
 **Statements.** The row's own statement: in presheaves on the opposite
 of finitely presented commutative rings, with `R` the forgetful presheaf
@@ -778,15 +785,19 @@ have a unique `i(f, s) : L_ξ → M` with `i(f, s) s_ξ = s` and
    isomorphism of presheaves `R × R ≅ R^D`.
 6. First instance, with no new algebra: `X` all commutative rings of a
    universe and `j` the identity.
-7. The row's instance: `X` the type of presentations. Build
-   multivariate polynomials over a commutative ring, presented rings
-   with their universal property, and the presentation with one more
-   generator `ε` and one more relation `ε²`; match universal properties
-   with `dualnum` to get step 2. `D` is then the representable of the
-   presentation `(1, X²)`.
-8. Every Weil algebra: coproducts of presentations, Kock's (1.5) as a
-   general lemma about exponentials by representables, and
-   `A ⊗ W ≅ (Aⁿ, μ_A)` for `W` given by structure constants.
+7. The row's instance: `X` is `RingPresentation int_cring`, and `j`
+   sends `ξ` to `rpres_cring ξ` (section 9's row "Presented commutative
+   rings"). The presentation with one more generator `ε` and the
+   relation `ε²` is `rpres_sum ξ (rpres_trunc int_cring 1)`; its ring is
+   `dualnum` of `rpres_cring ξ`, by `weil_sum_equiv` at
+   `weil_zero_consts _ 1` and the isomorphism of `dualnum` with that
+   Weil algebra. That gives step 2. `D` is the representable of
+   `rpres_trunc int_cring 1`.
+8. Every Weil algebra: `rpres_sum` is the coproduct
+   (`rpres_sum_hom_equiv`), Kock's (1.5) is a general lemma about
+   exponentials by representables, and `weil_sum_equiv` gives
+   `A ⊗ W ≅ (Aⁿ, μ_A)`. Here `A ⊗ W` is `rpres_sum`, not a tensor
+   product from `Tensor/`, which `Synthetic/` may not import.
 
 **Lemmas in build order** (proposed names).
 
@@ -805,33 +816,27 @@ Sub-node (c1), the model over a stable family:
   precategory.
 - `isdualstable_cring`: the family of all commutative rings is stable.
 
-Sub-node (c2), multivariate polynomials over a commutative ring `k`:
-
-- `mpoly k n`: by recursion, `mpoly k 0 = k` and
-  `mpoly k (S n) = poly (mpoly k n)`, as bundled commutative rings.
-- `mpoly_const`, `mpoly_var i`.
-- `mpoly_eval f b`: for a ring homomorphism `f : k → B` into a
-  commutative ring and `b : Fin n → B`, a ring homomorphism
-  `mpoly k n → B` extending `f` and sending `mpoly_var i` to `b i`;
-  `mpoly_eval_unique`. By induction from `peval` and `peval_unique`.
-- For `k = Int`: every ring homomorphism from `Int` is `of_int`
-  (`ringhom_int_unique`), so ring homomorphisms `mpoly Int n → B` are
-  the families `Fin n → B`.
+Sub-node (c2), multivariate polynomials over a commutative ring `k`, is
+section 9's row "Polynomials over a commutative ring (c)". Its hint has
+the statements: `mpoly k n`, `mpoly_const`, `mpoly_var`, `mpoly_eval`
+with `mpoly_eval_unique`, and `mpoly_int_hom_ext` for `k = Int`.
 
 Sub-node (c3), presentations and the row's first statement:
 
-- `RingPresentation`: `(n, m, q)` with `q : Fin m → mpoly Int n`.
-- `presented_cring ξ`: the quotient of `mpoly Int n` by the ideal
-  generated by the `q i`.
-- `ring_pres_rec`: for `b : Fin n → B` with every `q i` evaluating to
-  `0` at `b`, a ring homomorphism out of the presented ring;
-  `ring_pres_rec_unique`. So homomorphisms `presented_cring ξ → B` are
-  the solutions of `q` in `B`.
-- `ring_pres_dual ξ`: the presentation with one more variable `ε`, the
-  relations of `ξ` and the relation `ε * ε`.
+- From section 9's row "Presented commutative rings", at
+  `k := int_cring`: `RingPresentation`, `rpres_cring ξ`,
+  `rpres_rec ξ f b` with `rpres_rec_unique`, and `rpres_hom_equiv`. So
+  homomorphisms `rpres_cring ξ → B` are the solutions of the relations
+  in `B`.
+- `ring_pres_dual ξ := rpres_sum ξ (rpres_trunc int_cring 1)`: the
+  presentation with one more variable `ε`, the relations of `ξ` and the
+  relation `ε * ε`.
   `ring_pres_dual_iso`: its ring is isomorphic to
-  `dualnum (presented_cring ξ)`, by the two universal properties.
-- `fp_ring_site`: the induced precategory on `RingPresentation`.
+  `dualnum (rpres_cring ξ)`, by the two universal properties.
+- `fp_ring_site`: the induced precategory on
+  `RingPresentation int_cring`. Under `Funext`,
+  `induced_precategory cring_precategory (fun ξ : RingPresentation int_cring => cring_object (rpres_cring ξ))`
+  typechecks.
   `isdualstable_ring_pres`. The row's statement is then
   `sdg_psh_kock_lawvere` at this family.
 - `nilsq_psh_representable`: `nilsq_psh` is represented by the
@@ -839,23 +844,24 @@ Sub-node (c3), presentations and the row's first statement:
 
 Sub-node (c4), all finitely presented algebras:
 
-- `ring_pres_coprod ξ η`: disjoint generators and relations, with the
-  universal property of a coproduct of rings.
+- `rpres_sum ξ η`, section 9's, with `rpres_inl`, `rpres_inr`,
+  `rpres_copair` and `rpres_sum_hom_equiv`: the coproduct of rings.
 - `exp_representable_equiv`: in presheaves on a precategory where the
   product `c × b` exists, `(F^{y b})(c) ≃ F(c × b)` (Kock's (1.5), in
   `Categories/`).
-- `spec_psh ξ`: `B ↦` solutions of `ξ` in `B`, represented by `ξ`.
-- `sqc_psh`: `(R^{spec_psh ξ})(A) ≃ A ⊗ presented_cring ξ`, naturally
-  (Kock Theorem 1.2 at `C = R` and Corollary 1.3;
+- `spec_psh ξ`: `B ↦ rpres_sol ξ f`, the solutions of `ξ` in `B`,
+  represented by `ξ`.
+- `sqc_psh`: `(R^{spec_psh ξ})(A) ≃ A ⊗ rpres_cring ξ`, naturally, where
+  `A ⊗ rpres_cring ξ` is `rpres_cring (rpres_sum η ξ)` for
+  `A = rpres_cring η` (Kock Theorem 1.2 at `C = R` and Corollary 1.3;
   Cherubini–Coquand–Hutzler 8.1.2).
 
-Sub-node (c5), Weil algebras:
+Sub-node (c5), Weil algebras, after section 9's row "Weil algebras":
 
-- `IsWeilStructure γ`: structure constants on `kⁿ` as on Kock's p. 61.
-- `weil_pres γ`: generators `X₁, …, Xₙ`, relations
-  `X_j X_k − Σ_i γ_ijk X_i` and `X₁ − 1` (the second relation is
-  missing in Kock; see Faults).
-- `weil_pres_free`: `A ⊗ W ≅ (Aⁿ, μ_A)`.
+- `IsWeilStructure γ`, `weil_pres γ` and `weil_sum_equiv`
+  (`A ⊗ W ≅ (Aⁿ, μ_A)`) are that row's. Its `γ` is Kock's on the
+  indices `2, …, n`, so `weil_pres γ` has `n − 1` generators and no
+  relation `X₁ − 1` (see Faults).
 - The model satisfies Axiom 1^W: `R ⊗ W ≅ R^{Spec_R W}`.
 
 **Already in Quince.**
@@ -894,20 +900,19 @@ Sub-node (c5), Weil algebras:
   route above does not use it.
 - `Algebra/IntInitial.v`: `isringhom_of_int`, `ringhom_int_unique`.
   `Numbers/OfInt.v`: `of_int`.
-- Missing, and needed: polynomial rings in several variables;
-  presentations and presented rings; dual numbers; coproducts or tensor
-  products of commutative rings; Weil algebras. `git grep` finds no
-  declaration for any of them, and no map row lists them. The row's
-  "needs" clause names section 9's polynomials and quotient rings; the
-  one-variable `poly` and `quotient_ring` are present but are not
-  enough.
+- Missing, and needed: polynomial rings in several variables, presented
+  rings, their sums and Weil algebras, which are section 9's rows
+  "Polynomials over a commutative ring (c)", "Presented commutative
+  rings", "Finitely presented algebras" and "Weil algebras"; and dual
+  numbers, which are (a1)'s.
 
 What a category of presentations needs, in one list: `mpoly` with its
-universal property; the type `RingPresentation`; `presented_cring` with
-`ring_pres_rec` and its uniqueness; `induced_precategory` on it. The
-objects then form a set, so the site is small and no resizing or
-univalence is needed; it is a precategory, not a univalent category,
-because one ring has many presentations.
+universal property; the type `RingPresentation`; `rpres_cring` with
+`rpres_rec` and its uniqueness; `induced_precategory` on it. The
+objects then form a set (`RingPresentation int_cring : Set`
+typechecks), so the site is small and no resizing or univalence is
+needed; it is a precategory, not a univalent category, because one ring
+has many presentations.
 
 **Obstacles.**
 
@@ -922,24 +927,20 @@ because one ring has many presentations.
   that this elaborates.
 - Universes. The instance over all commutative rings of a universe is a
   large site, and `exp_presheaf_set` quantifies over its objects.
-  `mpoly Int n` should stay in `Set`, but that was not checked. Pitfall
-  `universes-diagnosis.md`: `IsRing` is not cumulative with `Int`'s in
-  `Set`.
-- `mpoly` by recursion needs its ring structure by the same recursion;
-  bundle it as a `CommutativeRing` so instance search is not asked to
-  find a ring structure on a type defined by `match`. Pitfall
-  `instances-missing.md`: `srapply Quotient_ind_hprop` on a polynomial
-  needs `IsHSet R` through `Hierarchy/Monoid`.
+  `mpoly int_cring n : Set` and `RingPresentation int_cring : Set`
+  typecheck at `2c4ebfcd`.
 - `ring_pres_dual_iso` should go through universal properties; a normal
   form for elements of a presented ring is not available.
 - No file takes `ExcludedMiddle`; `Funext` is needed throughout, as in
   `Categories/Presheaf.v`.
 
 **Split.** (c1) to (c5) as above. (c1) needs `Algebra/DualNumbers.v`
-from (a1) and nothing else; Kock pp. 2–4 and 129–131. (c2) is pure
-algebra. (c3) is the row's first statement; Kock Corollary 1.3, p. 133.
-(c4): Kock pp. 131–133; Cherubini–Coquand–Hutzler p. 31. (c5): Kock
-pp. 61–64. Each is at most a handful of files.
+from (a1) and nothing else; Kock pp. 2–4 and 129–131. (c2) is section
+9's row "Polynomials over a commutative ring (c)". (c3) is the row's
+first statement, after section 9's "Presented commutative rings"; Kock
+Corollary 1.3, p. 133. (c4), after "Finitely presented algebras": Kock
+pp. 131–133; Cherubini–Coquand–Hutzler p. 31. (c5), after "Weil
+algebras": Kock pp. 61–64. Each is at most a handful of files.
 
 **Faults in the source.**
 
@@ -953,7 +954,9 @@ pp. 61–64. Each is at most a handful of files.
   generator vanishes at `X = 0` and `X₁ − 1` does not. Check: for
   `n = 1`, `W = k`, the stated presentation is `k[X]/(X² − X)`, which
   is `k × k`, and the stated set is the idempotents of `C`. Corrected
-  form: add the condition `c₁ = 1`, and the generator `X₁ − 1`. Read on
+  form: section 9's row "Weil algebras" leaves out the index `1`, which
+  is equivalent to adding the condition `c₁ = 1` and the generator
+  `X₁ − 1`. Read on
   the rendered p. 63.
 
 **Checked against.** Kock, pp. 129–131 (page text), pp. 3, 61–64, 131, 133
@@ -963,128 +966,733 @@ nothing was typechecked.
 
 ## SDG (d)
 
-A far target. The row's source, Moerdijk and Reyes, was not available;
-the statements below are what Kock's part III gives for the same models.
+A far target. Three first pieces can be stated in Quince today; the
+models themselves wait for Weil algebras, sheaves and row (c).
 
-**Statements.** Kock, 2nd ed., part III:
+Works read, each cited by printed page:
 
-- III.3, p. 142: the data of a well-adapted model are a cartesian closed
-  category `E` with finite inverse limits and a functor `i : Mf → E` on
-  smooth manifolds. Axiom A: `i` preserves transversal pullbacks. Then
-  `R := i(ℝ)` is an `ℝ`-algebra object. Axiom B (= Axiom 1^W_ℝ),
-  pp. 142–143: for any Weil algebra `W` over `ℝ`, the `R`-algebra
-  homomorphism `α : R ⊗ W → R^{Spec_R(W)}` is an isomorphism.
-- Theorem 3.2, p. 143: for a smooth `f : ℝ → ℝ`, `(i(f))′ = i(f′)`. The
-  proof uses Hadamard's lemma as (3.1):
-  `f(x + t) = f(x) + t·f′(x) + t²·g(t, x)` for a smooth `g`.
-- III.4, p. 147 (page text): Axiom C: `E` is a topos and `i` takes open
-  coverings to coverings. Theorem 4.1: `i(TM) ≅ (iM)^D`, naturally in
-  the manifold `M`. P. 151 (page text): Axiom D: `Spec_R(W)` is an atom
-  for any Weil algebra `W` over `ℝ`. Proposition 4.4: Axioms A and C
-  imply that `R` is a local ring object.
-- III.5, p. 153 (page text): Proposition 5.1: `C^∞(ℝⁿ)` is the free
-  `T_∞`-algebra in `n` generators. Proposition 5.2 with (5.1), p. 154:
-  for a smooth `φ : ℝⁿ → ℝ` and an integer `k ≥ 0` there exist unique
-  `φ_α ∈ T_∞(n, 1)` and there exist `ψ_β ∈ T_∞(2n, 1)` with
-  `φ(x + y) = Σ_{|α|≤k} φ_α(x)·y^α + Σ_{|β|=k+1} ψ_β(x, y)·y^β`.
-  Theorem 5.3, p. 154: for a Weil algebra `W` over `ℝ` and a
-  `T_∞`-algebra `B`, there is a unique `T_∞`-algebra structure on
-  `B ⊗_ℝ W` extending its `ℝ`-algebra structure and making
-  `B → B ⊗_ℝ W` a `T_∞`-homomorphism; `B ⊗_ℝ W` is the coproduct of `B`
-  and `W` in `T_∞`-algebras.
-- III.6, p. 163, and III.8, p. 175 (page text): `𝔹` is the full subcategory of
-  finitely generated `T_∞`-algebras that are germ-determined; `E` is
-  the category of sheaves on `𝔹^op` for the open-cover topology, and
-  `i` is `C^∞(−)` followed by the Yoneda embedding (8.3); `i(ℝ)` is the
-  forgetful functor `𝔹 → Set`.
-- Theorem 8.4, p. 176: this model is fully well-adapted: `i` is full
-  and faithful, and Axioms A, B, C and D hold. Proposition 8.5 and
-  Lemma 8.6, p. 176: `B ∈ 𝔹` stable under `⊗_∞` gives the isomorphism
-  `ν_{B,C}`, and every Weil algebra over `ℝ` is stable.
-- P. 189, remark after Exercise 9.4: in the Smooth Topos of III.9 the
-  object `R_ded` of Dedekind reals is represented from the outside by
-  `C⁰(ℝ)`, and the inclusion `C^∞(ℝ) ⊆ C⁰(ℝ)` gives a comparison map
-  `R → R_ded`.
-- Exercise 9.9 (Dubuc), p. 189: over the category `𝒲` of Weil algebras
-  over `ℝ`, `i(M)(W) = hom_{T_∞-Alg}(C^∞(M), W)` is a well-adapted model
-  `Mf → Set^𝒲` that is faithful, not full, and satisfies Axioms A, B, C
-  and D. The exercise also says the open-cover topology on `𝒲` is
-  trivial, so this model needs no sheaves.
+- Dubuc, "Sur les modèles de la géométrie différentielle synthétique",
+  Cahiers de topologie et géométrie différentielle catégoriques 20, no. 3
+  (1979), 231–279, the Numdam scan, cited as "Dubuc". In French; every
+  statement below is a paraphrase. PDF page = printed page − 229.
+- Bunge and Dubuc, "Archimedian local C^∞-rings and models of synthetic
+  differential geometry", Cahiers 27, no. 3 (1986), 3–22, the Numdam
+  scan, cited as "Bunge–Dubuc". PDF page = printed page − 1.
+- Joyce, "Algebraic Geometry over C^∞-rings", arXiv 1001.0023v7, cited as
+  "Joyce". PDF page = printed page.
+- Kock, *Synthetic Differential Geometry*, 2nd ed., the author's PDF
+  (2006), part III, cited as "Kock". PDF page = printed page + 12. Kock
+  writes `T_∞`-algebra for C^∞-ring and `Mf` for the category of
+  manifolds.
 
-From memory, not checked: Moerdijk and Reyes build these models from
-`C^∞`-rings and their duals (loci) in chapters I to III; chapter V is
-on microlinear spaces (Kock's note 8, p. 93, cites "[142] V.1" for
-microlinearity, which agrees); chapter VI is on models with invertible
-infinitesimals. The row cites chapter VI and says the line contains the
-Dedekind reals; both need the book.
+Not read: Moerdijk and Reyes, *Models for Smooth Infinitesimal Analysis*
+(1991), and their paper "Smooth spaces versus continuous spaces in models
+for synthetic differential geometry", J. Pure Appl. Algebra 32 (1984).
+Neither was stored. Anything said of them is marked "from memory" or is
+a citation that an open work makes of them.
 
-**Missing prerequisites.**
+Notation: `ℝ` is the classical real line of the sources; in Rocq it is
+Quince's `R` of `Reals/Axioms`. `R` in a mathematical statement is the
+line of a model, a ring object. `R_E` is the object of Dedekind reals of
+a topos `E`. `W` is a Weil algebra over `ℝ`, and `𝒲` their category.
 
-- `C^∞`-rings (`T_∞`-algebras): a carrier with an operation for every
-  smooth map `ℝⁿ → ℝ`, compatible with composition. Quince has no
-  Lawvere theories or algebras for them (`git grep` finds none in
-  `theories/` or the map).
-- A precategory of smooth manifolds and smooth maps, with transversal
-  pullbacks. `Differential/Atlas.v` has `smooth_function` (real-valued
-  smooth functions on a manifold with an atlas); no precategory of
-  manifolds was found.
-- Hadamard's lemma is present: `Differential/Hadamard.v`, `hadamard`,
-  on a star-shaped open set, as a mere existence, under
-  `ExcludedMiddle` and `Funext`. The remainder forms (3.1) and (5.1)
-  are not.
-- Grothendieck topologies and sheaf categories: none found.
-  `Logic/ElementaryTopos.v` has `Topos` and the topos of sets only.
-- Row (c)'s argument, with `T_∞`-algebras in place of rings, for
-  Axiom B.
-- An object of Dedekind reals in a presheaf or sheaf category: none.
+**Statements.**
+
+C^∞-rings.
+
+- Joyce, Definition 2.1, p. 6: a C^∞-ring is a set `C` with an operation
+  `Φ_f : Cⁿ → C` for every `n ≥ 0` and every smooth `f : ℝⁿ → ℝ`, such
+  that `Φ_h(c) = Φ_g(Φ_{f₁}(c), …, Φ_{f_m}(c))` whenever
+  `h = g ∘ (f₁, …, f_m)`, and `Φ_{π_j}(c₁, …, cₙ) = c_j` for the
+  projections. A morphism is a map `φ` with
+  `Ψ_f(φ(c₁), …, φ(cₙ)) = φ(Φ_f(c₁, …, cₙ))`.
+- Dubuc, section 1, p. 241; Bunge–Dubuc, p. 4; Kock, III.5, pp. 152–153:
+  the same notion as an algebra for the Lawvere theory with
+  `T(n, k) = C^∞(ℝⁿ, ℝᵏ)`. Joyce, Definition 2.4, p. 7: the same as a
+  product-preserving functor from Euclidean spaces to sets.
+- Joyce, Examples 2.2 and 2.3, p. 6; Dubuc, Exemple 1.1, p. 241:
+  `C^∞(X)` for a manifold `X`, with `Φ_f(c₁, …, cₙ)(x) = f(c₁(x), …,
+  cₙ(x))`; `ℝ` itself, the initial C^∞-ring.
+- Kock, Proposition 5.1, p. 153; Dubuc, Exemple 1.1, p. 241: `C^∞(ℝⁿ)`
+  is the free C^∞-ring on `n` generators, the projections.
+- Joyce, Definition 2.6, p. 8: the commutative `ℝ`-algebra under a
+  C^∞-ring: `c + c′ = Φ_{(x,y) ↦ x+y}(c, c′)`, `c · c′ = Φ_{(x,y) ↦
+  xy}(c, c′)`, `λc = Φ_{x ↦ λx}(c)`, and `0`, `1` from the constant maps
+  `ℝ⁰ → ℝ`.
+
+Hadamard's lemma, in the forms the theory uses.
+
+- Joyce, Definition 2.7, p. 8: for smooth `f : ℝⁿ → ℝ` there are smooth
+  `g_i : ℝ²ⁿ → ℝ` with `f(y) − f(x) = Σ_{i=1}^{n} (y_i − x_i) g_i(x, y)`.
+  Bunge–Dubuc, (L.H.L.), p. 6: the same on a product `U` of open
+  intervals, with `g_i : U × U → ℝ`.
+- Dubuc, Proposition 0.9, p. 240: for a manifold `M` and smooth
+  `h : M × ℝ → ℝ` there is a unique smooth `g : M × ℝ × ℝ → ℝ` with
+  `h(p, x + y) = h(p, x) + g(p, x, y) y`; then `h′(p, x) = g(p, x, 0)`.
+- Kock, (3.1), p. 143: for smooth `f : ℝ → ℝ`,
+  `f(x + t) = f(x) + t · f′(x) + t² · g(t, x)` for a uniquely determined
+  smooth `g : ℝ × ℝ → ℝ`.
+- Kock, Proposition 5.2 with (5.1), p. 154: for smooth `φ : ℝⁿ → ℝ` and
+  an integer `k ≥ 0` there exist unique `φ_α ∈ T_∞(n, 1)` and there
+  exist `ψ_β ∈ T_∞(2n, 1)` with
+  `φ(x + y) = Σ_{|α|≤k} φ_α(x) · y^α + Σ_{|β|=k+1} ψ_β(x, y) · y^β`;
+  `φ₀ = φ`. Dubuc, Corollaire of 0.9, p. 240, is the same statement with
+  `m` for `k`; see Faults for its uniqueness clause.
+
+Ideals, quotients and finiteness.
+
+- Joyce, Definition 2.7, p. 8; Kock, Proposition 5.4, p. 155; Dubuc,
+  Remarque 1.3, p. 242: for an ideal `I` of the underlying ring, `C/I`
+  is a C^∞-ring with `Φ_f(c₁ + I, …, cₙ + I) = Φ_f(c₁, …, cₙ) + I`. The
+  two-point form of Hadamard's lemma shows it is well defined.
+- Joyce, Definition 2.8, pp. 8–9: `C` is finitely generated if
+  `C ≅ C^∞(ℝⁿ)/I`, and finitely presented if moreover `I` is a finitely
+  generated ideal. `C^∞(ℝⁿ)` is not noetherian, so the two differ.
+- Joyce, Proposition 2.5 and the paragraph after it, p. 7: all limits
+  and all small colimits of C^∞-rings exist; the coproduct is written
+  `⊗_∞`, and
+  `C^∞(ℝᵐ) ⊗_∞ C^∞(ℝⁿ) ≅ C^∞(ℝ^{m+n})`. Example 2.23, p. 15:
+  `(C^∞(ℝᵐ)/J) ⊗_∞ (C^∞(ℝⁿ)/K) ≅ C^∞(ℝ^{m+n})/(J, K)`. Dubuc, p. 241:
+  `C^∞(ℝ) ⨿ C^∞(ℝ) = C^∞(ℝ²) ≠ C^∞(ℝ) ⊗ C^∞(ℝ)`.
+- Joyce, Definition 2.10, p. 9: a C^∞-ring is local if its `ℝ`-algebra
+  has a unique maximal ideal with residue field `ℝ`. Remark 2.11, p. 9:
+  Moerdijk and Reyes use "local" without the residue field condition;
+  Joyce's notion is "pointed local" in their book and "Archimedean
+  local" in Moerdijk, van Quê and Reyes (1987). Proposition
+  2.14, p. 10: for an `ℝ`-point `x : C → ℝ` the localization `C_x` is
+  `C/I` with `I = {c : ∃d, x(d) ≠ 0 and c · d = 0}`. Example 2.15,
+  p. 11: the germs `C^∞_p(ℝⁿ)`.
+- Kock, Definitions 6.1 and 6.2, p. 162, and p. 163: the germ-radical of
+  an ideal `I ⊆ B` is `{f : f_p ∈ I_p for all points p of B}`; `I` is
+  germ-determined (of local character) if it equals its germ-radical;
+  `𝔹` is the full subcategory of finitely generated, germ-determined
+  C^∞-rings. Joyce, Definition 2.16, p. 12: the same for ideals of
+  `C^∞(ℝⁿ)`, under the name "fair"; every finitely generated ideal is
+  fair, so finitely presented implies fair. Joyce, Definition 2.20,
+  p. 13: `C ↦ C/I_C` reflects finitely generated C^∞-rings onto fair
+  ones.
+- Kock, Theorem 5.7 and Corollary 5.8, p. 158 (page text): every
+  `ℝ`-algebra map `C^∞(M) → ℝ` is evaluation at a point, and
+  `C^∞(−) : Mf → (T_∞-Alg)^op` is full and faithful. Dubuc, Proposition
+  0.7, p. 238, is the first statement, for paracompact `M`. Joyce,
+  Corollary 3.4, p. 19, is the second.
+- Kock, Theorem 6.6, p. 167; Joyce, Proposition 3.1 (a), p. 18:
+  `C^∞(M)` is finitely presented. Kock, Theorem 8.1, p. 173; Joyce,
+  Theorem 3.5, p. 19; Bunge–Dubuc, Theorem 1.4, p. 10 (for open subsets
+  of the `ℝⁿ`): `C^∞(−)` preserves transversal pullbacks, as a functor
+  into the opposite of `𝔹` (Kock), of all C^∞-rings (Joyce), or of the
+  finitely presented ones (Bunge–Dubuc).
+
+Weil algebras as C^∞-rings.
+
+- Dubuc, Définition 1.4, p. 243: a Weil algebra is a unital `ℝ`-algebra
+  `X` that is local with maximal ideal `I` and `X/I ≅ ℝ`, of finite
+  dimension, with `I^{m+1} = 0` for some `m`; the least such `m` is its
+  height. Then `X = ℝ ⊕ I` and `π₀ : X → ℝ`. Joyce, Example 2.9, p. 9,
+  is the same definition. (Kock's definition by structure constants,
+  p. 61, is in the hint of row (c).)
+- Dubuc, Proposition 1.5, pp. 243–244: a Weil algebra has a unique
+  C^∞-ring structure for which every `ℝ`-algebra map to or from a
+  C^∞-ring is a C^∞-morphism. The structure evaluates `h` at
+  `x₀ + x₁` by the Taylor polynomial of `h` at `x₀` of degree `≤ m`,
+  applied to the nilpotent parts. For the dual numbers:
+  `h(a + bε) = h(a) + h′(a) b ε` (p. 244).
+- Kock, Theorem 5.3, p. 154: for a C^∞-ring `B` there is a unique
+  C^∞-ring structure on `B ⊗_ℝ W` extending its `ℝ`-algebra structure
+  and making `B → B ⊗_ℝ W` a C^∞-morphism; `B ⊗_ℝ W` is the coproduct
+  of `B` and `W` among C^∞-rings; and
+  `hom_{ℝ-Alg}(W, C) = hom_{T_∞-Alg}(W, C)` for every C^∞-ring `C`. Its
+  formula (5.2), p. 155:
+  `φ(j(x) + y) = Σ_{|α|≤k} j(φ_α(x)) · y^α`. Dubuc, Observation 1.9,
+  p. 246, is the case `B = C^∞(M)`: `C^∞(M) ⊗ X ≅ C^∞(M, X)`.
+- Dubuc, Proposition 1.6, p. 244: `ℝ[ε]` is the coequalizer, among
+  C^∞-rings, of the two maps `C^∞(ℝ) → C^∞(ℝ)`, `f ↦ f(x²)` and
+  `f ↦ f(0)`, by `f ↦ f(0) + f′(0)ε`. Kock, Proposition 5.11, p. 159: a
+  Weil algebra presented by polynomials `f₁, …, f_k` in `n` variables
+  is `C^∞(ℝⁿ)/(f₁, …, f_k)`, so it is finitely presented as a C^∞-ring.
+- Dubuc, Proposition 1.8, p. 245: a quotient of a Weil algebra is one;
+  the tensor product of Weil algebras of heights `m` and `n` is a Weil
+  algebra of height `m + n`. Proposition 1.11, p. 247: every morphism
+  `φ : C^∞(M) → X`, for `M` paracompact, has a unique point `p` with
+  `φ(f) = f(p) + φ₁(f)`, and `φ(f)` depends only on the germ of `f` at
+  `p`.
+
+The axioms of a model.
+
+- Dubuc, Définition 0, pp. 231–232: a category with finite limits and a
+  ring object `A` is a model of synthetic differential geometry if `D`
+  is exponentiable, `α : A × A → A^D`, `α(x, y)(d) = x + y d`, is an
+  isomorphism, and exponentiation by `D` preserves colimits.
+- Dubuc, Définition I, pp. 232–233: the model is "pleinement bien
+  adaptée" (fully well adapted) if (1) there is a full and faithful
+  finite-limit-preserving `𝒲^op → E` taking `ℝ[ε]` to `D`, with every
+  Weil algebra exponentiable and small; (2) there is a full and
+  faithful `𝔐 → E` from paracompact manifolds taking `ℝ` to `A`, taking
+  open submanifolds to `w`-étale subobjects, open covers to universal
+  effective epimorphic families, and preserving transversal pullbacks;
+  (3) the prolongation `ˣM` is the exponential `M^X̄`. It is "bien
+  adapté" (well adapted) if `𝔐 → E` is only faithful and the points
+  `1 → M` in `E` are the points of `M`. Every well-adapted category is
+  a model in the sense of Définition 0 (p. 233).
+- Kock, III.3, pp. 142–143, and III.4, pp. 147 and 151: a cartesian
+  closed `E` with finite limits and `i : Mf → E`. Axiom A: `i`
+  preserves transversal pullbacks; then `R := i(ℝ)` is an `ℝ`-algebra
+  object. Axiom B: `α : R ⊗ W → R^{Spec_R(W)}` is an isomorphism for
+  every Weil algebra `W` over `ℝ`. Axiom C: `E` is a topos and `i`
+  takes open coverings to coverings. Axiom D: `Spec_R(W)` is an atom.
+- Kock, Theorem 3.2, p. 143: `(i(f))′ = i(f′)` for smooth
+  `f : ℝ → ℝ`. Proposition 4.2, p. 149: `α : R[ε] → R^D` is a morphism
+  of C^∞-rings. Proposition 4.4, p. 151: Axioms A and C make `R` a
+  local ring object.
+- Bunge–Dubuc, Theorem 1.6, p. 11: for `E` with finite limits, the
+  C^∞-rings in `E` are the functors `C → E` that preserve transversal
+  pullbacks and `1`, where `C` is the category of open subsets of the
+  `ℝⁿ` and smooth maps. Theorem 3.1, p. 19: for a Grothendieck topos
+  `E`, the functors `Mf → E` that preserve transversal pullbacks, `1`
+  and open coverings are the Archimedean local C^∞-rings in `E`.
+
+Three toposes and their lines.
+
+- The Weil topos. Dubuc, section 2, p. 248: `Set^𝒲`, presheaves on the
+  dual of the category of Weil algebras, with the forgetful functor
+  `𝒲 → Set` as ring object `A`; a manifold `M` goes to
+  `X ↦ hom(C^∞(M), X)`. Observation 2.1, p. 248: the image of `ℝ` is
+  `A`, as C^∞-ring objects, and `D` is represented by `ℝ[ε]`, while `A`
+  is not representable. Observation 2.3, p. 249: `F^X̄(Y) = F(X ⊗ Y)`.
+  Proposition 2.4, p. 249: `TM = M^D`. Propositions 2.2, 2.5 and 2.7,
+  Théorème 2.16 (pp. 248–258) and Théorème 3.2 (p. 262): the Weil
+  topos is well adapted. It is not fully so: Proposition 2.18, p. 259,
+  `Set^𝒲(A, A) ≅ ℝ^ℝ[[X]]`, power series whose coefficients are
+  arbitrary functions `ℝ → ℝ`. Kock, Exercise 9.9, p. 189: the same
+  model satisfies Axioms A, B, C and D, is faithful and not full, needs
+  no sheaves, and satisfies `∀x ∈ R : (x invertible) ∨ (x nilpotent)`.
+- The Cahiers topos. Dubuc, 4.1, p. 267, and Théorème 4.10, p. 276: let
+  `𝔞` be the dual of the category of C^∞-rings `C^∞(M) ⊗ X`, for `M` a
+  paracompact manifold and `X` a Weil algebra; the sheaves on `𝔞` for
+  the topology of open covers of `M` form a fully well-adapted model,
+  and a topos (pp. 277–278). Kock, III.9, p. 179, Example 2, names it
+  the Cahiers topos; Theorem 9.4, p. 183: it satisfies Axioms A to D
+  with `i` full and faithful, and `i(ℝ)` is the forgetful functor.
+- The Dubuc topos. Kock, III.8, p. 175, with (8.3): the sheaves on
+  `𝔹^op` for the open-cover topology of III.7; `i` is `C^∞(−)` followed
+  by the Yoneda embedding, and `i(ℝ)` is the forgetful functor
+  `𝔹 → Set`. Theorem 8.4, p. 176: `i` is full and faithful and Axioms A
+  to D hold. Proposition 8.5 and Lemma 8.6, p. 176: Axiom B holds
+  because `B ⊗_∞ W` is germ-determined when `B` is. Kock's note 6,
+  p. 203, gives the name.
+- For contrast, the Smooth Topos. Kock, Exercise 8.1, p. 178, and
+  III.9, p. 179, Example 1: sheaves on `Mf` for open covers. It
+  satisfies Axioms A, C and D, and Axiom B fails: `Spec_R(W) = 1`, so
+  its line has no nilpotents.
+
+**The line and the Dedekind reals.** What the open works prove:
+
+1. A map goes from the line to the Dedekind reals. Bunge–Dubuc,
+   Theorem 2.8, p. 18: in a Grothendieck topos `E`, an Archimedean
+   local C^∞-ring `A` is the same as a C^∞-ring `A` with a morphism of
+   C^∞-rings `π : A → R_E` that is local as a map of rings,
+   `∀x ∈ A [x ∈ A* ⇔ π(x) ∈ R_E*]` (Proposition 2.5 (c), p. 17).
+   `R_E` is itself an Archimedean local C^∞-ring (p. 16). With Theorem
+   3.1, p. 19, the line `R = i(ℝ)` of every model that satisfies Kock's
+   Axioms A and C in a Grothendieck topos has such a `π`. That covers
+   the Weil topos, the Cahiers topos, the Dubuc topos and the Smooth
+   Topos. Bunge–Dubuc call `π` a "standard map" and cite Moerdijk and
+   Reyes (1984) for the notion (p. 16).
+2. What "archimedian" and "local" mean there. Bunge–Dubuc, pp. 13–14:
+   positivity is the subobject `A_{>0} = A(ℝ_{>0}) ↪ A`; `A` is local
+   if `∀x ∈ A [x ∈ A* ∨ (1 − x) ∈ A*]`, and Archimedean if every `x`
+   lies between `−n` and `n` for some `n` in the natural numbers
+   object (see Faults for the printed formula). Proposition 2.1,
+   pp. 14–15: `A` is Archimedean local iff, as a functor, it preserves
+   the two coverings `ℝ = ℝ* ∪ (1 − ℝ*)` and `ℝ = ⋃_{n∈ℕ} (−n, n)`.
+   Proposition 2.2, p. 15: these two generate every open covering.
+   Kock, Exercise 4.1, p. 152, has the one-sided form
+   `∀x ∈ R : (x < 0) ∨ (x < 1) ∨ (x < 2) ∨ …`, from Axioms A and C.
+   This internal notion is not the "Archimedean local" of Joyce's
+   Remark 2.11, which is about a C^∞-ring in sets.
+3. In the Smooth Topos the map is an inclusion. Kock, p. 189, remark
+   after Exercise 9.4: `R_ded` is there "represented from the outside"
+   by `C⁰(ℝ)`, the ring of continuous functions on `ℝ`, and the
+   inclusion `C^∞(ℝ) ⊆ C⁰(ℝ)` gives a comparison map `R → R_ded`,
+   which Kock says Reyes and Veit studied; he gives no reference. See
+   Faults for how to read the phrase. This topos fails Axiom B.
+
+What no stored work states: that `π` is injective or surjective; its
+kernel; any map `R_E → R`; anything about Cauchy reals (the word does
+not occur in Dubuc or Bunge–Dubuc); that Kock's comparison map is
+Bunge–Dubuc's `π`.
+
+What this hint argues itself, from the statements above. None of it is
+in a stored work, and each step should be read as a claim to check:
+
+- Under Axiom B, `π` is not injective. A ring map sends a nilsquare `d`
+  to a nilsquare of `R_E`, which is `0` by row (0)'s statement 1, read
+  in the internal logic; Axiom B gives Axiom 1, so not every `d ∈ D` is
+  `0` (row (0), statement 4). That the Dedekind reals of a topos are a
+  field with tight apartness in row (0)'s sense is from memory.
+- In the Weil topos the line does contain the Dedekind reals. In a
+  presheaf topos `∃` and `∨` are forced stagewise, so a Dedekind cut at
+  any stage is a classical cut and `R_E` is the constant presheaf `Δℝ`.
+  Then `π` is `π₀ : X → ℝ`, and the scalars `ℝ → X` give a ring
+  monomorphism `Δℝ → R` that splits it. Kock's Exercise 9.9 agrees:
+  each element is invertible or nilpotent.
+- In the Smooth Topos no ring map goes from `R_ded` to `R`. Such a map
+  would give ring maps `σ_M : C⁰(M) → C^∞(M)`, natural in smooth maps.
+  At a point `σ` is a ring endomorphism of `ℝ`, the identity; by
+  naturality `σ_M(f) = f` pointwise; so every continuous `f` would be
+  smooth. The same argument applies to the Cahiers and Dubuc toposes
+  if `R_E(M) = C⁰(M)` at the manifold stages there, which is from
+  memory.
+
+So the row's clause "whose line contains the Dedekind reals" is
+supported by no open work. In the two full models the map goes the
+other way and has a kernel. The clause holds, in the sense of the
+second item, only in the Weil topos.
+
+**Route.** Short, as for a far target.
+
+1. C^∞-rings as a class over an explicit carrier, with the operation
+   indexed by Quince's smooth maps on all of `ℝⁿ` (`IsSmoothOn` on the
+   full set). `R` and `C^∞(ℝᵐ)` are instances; `C^∞(ℝᵐ)` is free.
+2. The dual numbers as a C^∞-ring by Dubuc's formula. The composition
+   axiom is the chain rule for first partials; no Hadamard lemma is
+   needed.
+3. Hadamard's lemma with the centre as a variable (the two-point form
+   and the second-order form). Quince's `hadamard` fixes the centre,
+   and its `g_j` are smooth in `x` only, so these do not follow from it
+   as stated; they need the same integral with the centre as a
+   parameter (see Obstacles).
+4. From step 3: quotients by ideals; `f(c + d) = f(c) + Σ_j ∂_jf(c) d_j`
+   for nilsquare `d` in any C^∞-ring; the universal property of `ℝ[ε]`;
+   then Weil algebras in general by Kock's (5.2).
+5. The Weil topos by row (c)'s Yoneda argument with C^∞-rings in place
+   of rings (Dubuc's Observation 2.3): `R^D(X) = R(X ⊗ ℝ[ε])`.
+6. Germ-determined rings, the open-cover topology and sheaves; then
+   Axioms A to D for the Dubuc or Cahiers topos.
+7. The Dedekind reals of the model and Bunge–Dubuc's `π`.
+
+**Lemmas in build order.**
+
+Piece (d1), C^∞-rings. A C^∞-ring is a carrier with an operation for
+every smooth `f : ℝⁿ → ℝ`, compatible with projections and composition
+(Joyce's Definition 2.1). The operation takes the proof of smoothness
+as an argument and the two laws hold for every proof, so the class
+itself needs neither `ExcludedMiddle` nor `Funext`.
+
+```coq
+(* proposed shapes; every proof compiled in a scratch file *)
+Definition full_vec (n : nat) : fvec (R := R) n -> HProp := fun _ => Build_HProp Unit.
+Definition IsSmoothFun {n : nat} (f : fvec (R := R) n -> R) : Type := IsSmoothOn (full_vec n) f.
+
+Class CInfOp (C : Type)
+  := cinf_op : forall {n : nat} (f : fvec (R := R) n -> R), IsSmoothFun f -> (Fin n -> C) -> C.
+
+Class IsCInfRing (C : Type) `{CInfOp C} := {
+  cinf_set :: IsHSet C ;
+  cinf_proj : forall {n : nat} (i : Fin n) (h : IsSmoothFun (fun y : fvec (R := R) n => y i))
+                (c : Fin n -> C), cinf_op _ h c = c i ;
+  cinf_comp : forall {n m : nat} (g : fvec (R := R) m -> R) (hg : IsSmoothFun g)
+                (f : Fin m -> fvec (R := R) n -> R) (hf : forall i, IsSmoothFun (f i))
+                (h : IsSmoothFun (fun y => g (fun i => f i y))) (c : Fin n -> C),
+                cinf_op _ h c = cinf_op g hg (fun i => cinf_op (f i) (hf i) c) }.
+
+Class IsCInfHom {C D : Type} `{CInfOp C} `{CInfOp D} (phi : C -> D)
+  := cinfhom_op : forall {n : nat} (f : fvec (R := R) n -> R) (hf : IsSmoothFun f) (c : Fin n -> C),
+       phi (cinf_op f hf c) = cinf_op f hf (fun i => phi (c i)).
+
+Lemma cinf_op_irrel {C : Type} `{CInfOp C} {n : nat} (f : fvec (R := R) n -> R)
+  (h h' : IsSmoothFun f) (c : Fin n -> C) : cinf_op f h c = cinf_op f h' c.
+Lemma iscinfhom_idmap {C : Type} `{CInfOp C} : IsCInfHom (fun x : C => x).
+Lemma iscinfhom_compose {C D E : Type} `{CInfOp C} `{CInfOp D} `{CInfOp E}
+  (phi : C -> D) (psi : D -> E) `{!IsCInfHom phi} `{!IsCInfHom psi}
+  : IsCInfHom (fun x => psi (phi x)).
+
+(* Joyce's Example 2.3; no hypothesis, both laws by reflexivity *)
+Global Instance cinfop_R : CInfOp R := fun n f _ c => f c.
+Global Instance iscinfring_R : IsCInfRing R.
+
+(* Joyce's Example 2.2 at X = R^m *)
+Definition SmoothFun (m : nat) : Type := {f : fvec (R := R) m -> R & IsSmoothFun f}.
+
+(* in a section over ExcludedMiddle and Funext *)
+Global Instance cinfop_smoothfun (m : nat) : CInfOp (SmoothFun m)
+  := fun n f hf c
+     => (fun y => f (fun i => (c i).1 y);
+         issmoothon_compose (full_vec m) isopenvec_full (full_vec n) isopenvec_full
+           (fun y i => (c i).1 y) f (fun _ _ => tt) (fun i => (c i).2) hf).
+Global Instance iscinfring_smoothfun (m : nat) : IsCInfRing (SmoothFun m).
+Definition smooth_coord (m : nat) (i : Fin m) : SmoothFun m
+  := (fun y => y i; issmoothon_coord (full_vec m) isopenvec_full i).
+Lemma iscinfhom_smooth_at (m : nat) (p : fvec (R := R) m)
+  : IsCInfHom (fun f : SmoothFun m => f.1 p).
+
+(* then over a C^∞-ring: Context {C : Type} `{IsCInfRing C}. *)
+Definition cinf_eval {m : nat} (c : Fin m -> C) : SmoothFun m -> C
+  := fun f => cinf_op f.1 f.2 c.
+Lemma cinf_eval_coord {m : nat} (c : Fin m -> C) (i : Fin m)
+  : cinf_eval c (smooth_coord m i) = c i.
+Global Instance iscinfhom_cinf_eval {m : nat} (c : Fin m -> C) : IsCInfHom (cinf_eval c).
+(* Kock's Proposition 5.1 *)
+Theorem cinf_eval_unique {m : nat} (c : Fin m -> C) (phi : SmoothFun m -> C)
+  `{!IsCInfHom phi} (h : forall i, phi (smooth_coord m i) = c i)
+  : forall f, phi f = cinf_eval c f.
+```
+
+The ring under a C^∞-ring (Joyce's Definition 2.6). The operations are
+definitions, not instances, so that they do not compete with the ring
+instances a carrier already has.
+
+```coq
+(* proposed shapes; proofs Admitted; in a section
+   over ExcludedMiddle and Funext *)
+Definition vec2 {V : Type} (a b : V) : Fin 2 -> V
+  := fun i => match i with
+              | inl (inl e) => Empty_rec e
+              | inl (inr _) => a
+              | inr _ => b
+              end.
+Definition issmoothfun_const (n : nat) (r : R) : IsSmoothFun (fun _ : fvec (R := R) n => r)
+  := issmoothon_const (full_vec n) isopenvec_full r.
+Definition issmoothfun_plus2 : IsSmoothFun (fun y : fvec (R := R) 2 => y fin_zero + y fin_last)
+  := issmoothon_plus (full_vec 2) isopenvec_full _ _
+       (issmoothon_coord (full_vec 2) isopenvec_full fin_zero)
+       (issmoothon_coord (full_vec 2) isopenvec_full fin_last).
+Definition issmoothfun_mult2 : IsSmoothFun (fun y : fvec (R := R) 2 => y fin_zero * y fin_last)
+  := issmoothon_mult (full_vec 2) isopenvec_full _ _
+       (issmoothon_coord (full_vec 2) isopenvec_full fin_zero)
+       (issmoothon_coord (full_vec 2) isopenvec_full fin_last).
+Definition issmoothfun_neg1 : IsSmoothFun (fun y : fvec (R := R) 1 => (- (1 : R)) * y fin_last)
+  := issmoothon_mult (full_vec 1) isopenvec_full _ _ (issmoothfun_const 1 (- (1 : R)))
+       (issmoothon_coord (full_vec 1) isopenvec_full fin_last).
+
+(* over Context (C : Type) `{IsCInfRing C}. *)
+Definition cinf_const (r : R) : C
+  := cinf_op (n := 0) (fun _ => r) (issmoothfun_const 0 r) (fun e => Empty_rec e).
+Definition cinf_plus : Plus C := fun a b => cinf_op _ issmoothfun_plus2 (vec2 a b).
+Definition cinf_mult : Mult C := fun a b => cinf_op _ issmoothfun_mult2 (vec2 a b).
+Definition cinf_zero : Zero C := cinf_const 0.
+Definition cinf_one : One C := cinf_const 1.
+Definition cinf_neg : Neg C := fun a => cinf_op _ issmoothfun_neg1 (fun _ => a).
+Theorem iscommutativering_cinf
+  : @IsCommutativeRing C cinf_plus cinf_mult cinf_zero cinf_one cinf_neg.
+Theorem isringhom_cinf_const
+  : @IsRingHom R C _ _ _ cinf_plus cinf_mult cinf_one cinf_const.
+
+(* after it, C explicit *)
+Theorem isringhom_cinfhom {C D : Type} `{IsCInfRing C} `{IsCInfRing D} (phi : C -> D)
+  `{!IsCInfHom phi}
+  : @IsRingHom C D (cinf_plus C) (cinf_mult C) (cinf_one C)
+      (cinf_plus D) (cinf_mult D) (cinf_one D) phi.
+Example cinf_plus_R (a b : R) : cinf_plus R a b = a + b := idpath.
+Example cinf_mult_R (a b : R) : cinf_mult R a b = a * b := idpath.
+Example cinf_const_R (r : R) : cinf_const R r = r := idpath.
+```
+
+Piece (d3), the dual numbers. `(a, b)` stands for `a + bε`, and a
+smooth `f` acts by `f(a + bε) = f(a) + (Σ_j ∂_jf(a) b_j) ε` (Dubuc,
+p. 244, in several variables).
+
+```coq
+(* proposed shapes; proofs Admitted; same section *)
+Definition smooth_partial {n : nat} (f : fvec (R := R) n -> R) (hf : IsSmoothFun f) (j : Fin n)
+  : fvec (R := R) n -> R
+  := smooth_family (full_vec n) isopenvec_full f (issmoothon_isckon (full_vec n) f hf) [j].
+Lemma smooth_partial_spec {n : nat} (f : fvec (R := R) n -> R) (hf : IsSmoothFun f) (j : Fin n)
+  (y : fvec (R := R) n) : rpartial f y j (smooth_partial f hf j y).
+Lemma issmoothfun_partial {n : nat} (f : fvec (R := R) n -> R) (hf : IsSmoothFun f)
+  (j : Fin n) : IsSmoothFun (smooth_partial f hf j).
+
+Record DualR := mkdual { du_re : R ; du_eps : R }.
+Global Instance cinfop_dual : CInfOp DualR
+  := fun n f hf c
+     => mkdual (f (fun i => du_re (c i)))
+          (sum_fin n (fun j => smooth_partial f hf j (fun i => du_re (c i)) * du_eps (c j))).
+Global Instance iscinfring_dual : IsCInfRing DualR.
+Lemma dual_op_one (h h' : R -> R) (hh : IsSmoothFun (fun y : fvec (R := R) 1 => h (y fin_last)))
+  (hd : forall a, derivable_pt_lim h a (h' a)) (a b : R)
+  : cinf_op _ hh (fun _ => mkdual a b) = mkdual (h a) (h' a * b).
+Lemma dual_mult (a b a' b' : R)
+  : cinf_mult DualR (mkdual a b) (mkdual a' b') = mkdual (a * a') (a * b' + a' * b).
+Lemma dual_plus (a b a' b' : R)
+  : cinf_plus DualR (mkdual a b) (mkdual a' b') = mkdual (a + a') (b + b').
+Lemma dual_const (r : R) : cinf_const DualR r = mkdual r 0.
+Global Instance iscinfhom_du_re : IsCInfHom du_re.
+Global Instance iscinfhom_dual_iota : IsCInfHom (fun r : R => mkdual r 0).
+```
+
+`issmoothfun_partial` is proved in a scratch file from
+`issmoothon_partial`, and `iscinfhom_du_re` by reflexivity. The others
+are `Admitted`.
+
+Piece (d2), Hadamard's lemma with the centre as a variable, and what
+rests on it.
+
+```coq
+(* proposed statements; proofs Admitted; same section *)
+(* Joyce, Definition 2.7; Bunge–Dubuc's (L.H.L.) on all of Rⁿ *)
+Theorem hadamard_two_point {n : nat} (f : fvec (R := R) n -> R) (hf : IsSmoothFun f)
+  : merely {g : Fin n -> fvec (R := R) (n + n) -> R
+            & prod (forall j, IsSmoothFun (g j))
+                (forall x y : fvec (R := R) n,
+                   f y - f x = sum_fin n (fun j => (y j - x j) * g j (vec_append (x, y))))}.
+(* Kock's (3.1) *)
+Theorem hadamard_order_two_line (f f' : R -> R)
+  (hf : IsSmoothFun (fun y : fvec (R := R) 1 => f (y fin_last)))
+  (hd : forall x, derivable_pt_lim f x (f' x))
+  : merely {g : fvec (R := R) 2 -> R
+            & prod (IsSmoothFun g)
+                (forall x t : R, f (x + t) = f x + t * f' x + t * t * g (vec2 t x))}.
+(* Kock's (5.1) at k = 1 *)
+Theorem hadamard_order_two {n : nat} (f : fvec (R := R) n -> R) (hf : IsSmoothFun f)
+  : merely {g : Fin n -> Fin n -> fvec (R := R) (n + n) -> R
+            & prod (forall i j, IsSmoothFun (g i j))
+                (forall x y : fvec (R := R) n,
+                   f (x + y) = f x + sum_fin n (fun j => smooth_partial f hf j x * y j)
+                     + sum_fin n (fun i => sum_fin n (fun j =>
+                         y i * y j * g i j (vec_append (x, y)))))}.
+
+(* Kock's (5.2) at k = 1, in any C^∞-ring *)
+Theorem cinf_taylor_nilsq {C : Type} `{IsCInfRing C} {n : nat} (f : fvec (R := R) n -> R)
+  (hf : IsSmoothFun f) (c d : Fin n -> C)
+  (hd : forall i j, cinf_mult C (d i) (d j) = cinf_zero C)
+  : cinf_op f hf (fun i => cinf_plus C (c i) (d i))
+    = cinf_plus C (cinf_op f hf c)
+        (@sum_fin C (cinf_plus C) (cinf_zero C) n
+           (fun j => cinf_mult C (cinf_op _ (issmoothfun_partial f hf j) c) (d j))).
+(* Dubuc's Proposition 1.6; Kock's Theorem 5.3 at B = R, W = R[ε] *)
+Theorem iscinfhom_dual_rec {C : Type} `{IsCInfRing C} (d : C)
+  (hd : cinf_mult C d d = cinf_zero C)
+  : IsCInfHom (fun x : DualR => cinf_plus C (cinf_const C (du_re x))
+                                (cinf_mult C (cinf_const C (du_eps x)) d)).
+Theorem dual_rec_unique {C : Type} `{IsCInfRing C} (phi : DualR -> C) `{!IsCInfHom phi}
+  (x : DualR)
+  : phi x = cinf_plus C (cinf_const C (du_re x))
+              (cinf_mult C (cinf_const C (du_eps x)) (phi (mkdual 0 1))).
+```
+
+Departures from the sources, all in notation. `hadamard_two_point`
+states Joyce's formula with `g_j` on `ℝ^{n+n}` read through
+`vec_append (x, y)`. `hadamard_order_two` sums over ordered pairs
+`(i, j)` where Kock's (5.1) sums over multi-indices `β` of weight 2;
+the two forms give each other. `hadamard_order_two_line` takes `f′` as
+a second function with `derivable_pt_lim`, since Quince has no
+derivative operator on `R → R`.
+
+Tests by hand. `hadamard_two_point` at `n = 1`, `f = x²`:
+`y² − x² = (y − x)(x + y)`, `g = x + y`. `hadamard_order_two_line` at
+`f = x³`: `(x + t)³ = x³ + 3x²t + t²(3x + t)`, `g(t, x) = 3x + t`.
+`hadamard_order_two` at `n = 1`, `f = x²`: `g = 1`. `dual_mult`: the
+partials of `xy` at `(a, a′)` are `a′` and `a`, so the `ε`-part is
+`a′b + ab′`, Kock's (1.2). `cinf_taylor_nilsq` in `DualR` at `n = 1`,
+`c = (a, 0)`, `d = (0, b)`: both sides are `(f(a), f′(a)b)`. The
+three `Example`s on `R` hold by `idpath`.
+
+What can be stated and proved now:
+
+- (d1): all of it. The class, the homomorphisms, `R` and `C^∞(ℝᵐ)` with
+  its freeness are proved in a scratch file. The ring under a
+  C^∞-ring needs only `cinf_comp` and smoothness of `+` and `×`.
+- (d3), existence: `iscinfring_dual`, `dual_op_one`, `dual_mult`,
+  `dual_plus`, `dual_const` and the two homomorphisms need the chain
+  rule for partials, which Quince has (`rpartial_compose_value`), and
+  uniqueness of partials. They need no Hadamard lemma.
+- (d2): the statements typecheck, but the proofs wait for Hadamard's
+  lemma with the centre as a variable, which Quince lacks.
+  `cinf_taylor_nilsq`, `iscinfhom_dual_rec` and `dual_rec_unique` (the
+  uniqueness half of Dubuc's Proposition 1.5 for `ℝ[ε]`), quotients by
+  ideals and general Weil algebras wait with it.
+
+**Already in Quince.**
+
+- `Differential/CkOn.v`: `IsSmoothOn U f`, for `U : fvec n → HProp` and
+  `f : fvec n → R`: merely a family `P : list (Fin n) → fvec n → R` of
+  iterated partials, continuous on `U`, good for every order;
+  `IsSmoothMapOn` coordinatewise; `issmoothon_isckon`. `fvec n` is
+  `Fin n → R` (`Algebra/FreeModule.v`), and `R` is the axiomatic
+  Archimedean ordered field of `Reals/Axioms.v`, a set by `R_ishset`.
+  This is what "smooth map `ℝⁿ → ℝ`" can mean in Quince today.
+- `Analysis/OpenVec.v`: `IsOpenVec`, and `isopenvec_full`, the full
+  subset `fun _ => Build_HProp Unit` is open. `Analysis/OpenSubsets.v`:
+  `MapsInto`, and `rpartial_compose_on`, the chain rule for partials.
+- `Differential/SmoothOn.v`, under `ExcludedMiddle` and `Funext`:
+  `smooth_family`, one family of partials chosen without choice;
+  `smooth_family_spec`; `issmoothon_of_isckon`; closure under
+  `issmoothon_const`, `issmoothon_coord`, `issmoothon_plus`,
+  `issmoothon_mult`, `issmoothon_compose`, `issmoothmapon_compose`.
+  `Differential/SmoothSum.v`: `issmoothon_sum_fin`,
+  `issmoothon_partial`. `Differential/ClosedForms.v`: `issmoothon_sub`.
+- `Differential/ChartJacobian.v`: `rpartial_compose_value`, the chain
+  rule for smooth maps with any values of the partials.
+  `Analysis/PartialIncrement.v`: `rpartial f y j l`, the relation "the
+  `j`th partial of `f` at `y` is `l`".
+- `Differential/Hadamard.v`, under `ExcludedMiddle` and `Funext`:
+  `hadamard`, for `U` open and star-shaped about `c` and `f` smooth on
+  `U`: merely `g : Fin n → fvec n → R`, each `g j` smooth on `U`, with
+  `f x = f c + Σ_j (x j − c j) * g j x` on `U` and `g j c` the `j`th
+  partial at `c`. Its parts: `hadamard_family`,
+  `hadamard_decomposition`, `hadamard_center`. The centre `c` is fixed.
+- `Analysis/RadialIntegral.v`: `radial_point`, `IsStarShaped`,
+  `radial_partial` (differentiation under a radial integral);
+  `Analysis/RadialContinuity.v`: `radial_integral_continuous`;
+  `Analysis/ParamDerivative.v`: `param_derivative`, Leibniz's rule with
+  a real parameter. These are the tools for step 3 of the route.
+- `Measure/VecAppend.v`: `vec_append`, `vec_left`, `vec_right` for
+  `Fin (n + m) → R`. `Hierarchy/Fin.v`: `fin_zero`, `fin_last`.
+  `Combinatorics/ListSum.v`: `sum_fin`.
+- `Hierarchy/Ring.v`: `IsCommutativeRing`. `Algebra/RingHom.v`:
+  `IsRingHom`.
+- `Differential/Atlas.v`: `IsSmoothAtlas`, `IsSmoothFunction`,
+  `smooth_function` (smooth real functions on a manifold with an
+  atlas); `Differential/SmoothMap.v`: `IsSmoothMap`,
+  `issmoothmap_compose`. These give `C^∞(M)` as a later instance.
+  `Differential/Tangent.v` has a `smooth_const`; the name is taken.
+- `Categories/Presheaf.v`: `presheaf_precategory`.
+  `Categories/PresheafExponential.v`: `exp_presheaf`.
+  `Categories/Yoneda.v`: `yoneda_lemma`. `Categories/Category.v`:
+  `induced_precategory`. `Logic/ElementaryTopos.v`: `Topos`.
+  `Numbers/Cuts.v`: `Cut`.
+- Missing, by `git grep` at `2c4ebfcd`: C^∞-rings or any Lawvere
+  theory; dual numbers (row (a1) has not landed) and Weil algebras;
+  Hadamard's lemma with the centre as a variable; a precategory of
+  manifolds; transversal pullbacks; Grothendieck topologies and
+  sheaves (the only sieves are `TypeTheory/`'s on cubes); Dedekind
+  reals in a presheaf or sheaf category. No other section's map file
+  has a row for any of these.
+- The row's "needs (c)" is right for the models (steps 5 to 7) and
+  wrong for pieces (d1) to (d3), which need only `Differential/`.
 
 **Obstacles.**
 
-- Quince's smooth functions are over the classical reals and
-  `hadamard` takes `ExcludedMiddle`. The section's preamble says no
-  file in `Synthetic/` takes it, and the layer rule keeps `Reals/` and
-  `Analysis/` out of `Synthetic/`. So the model belongs in
-  `Differential/`, as the preamble says of instances, and is a
-  statement about a presheaf category built in a classical setting, as
-  row (c)'s is; the axiom holds in the model, not for a type.
-- The row's clause "whose line contains the Dedekind reals" is not
-  supported by the stored source. Kock's remark gives a map
-  `R → R_ded`. By row (0),
-  statement 5, argued inside the model, such a map sends every
-  nilsquare to `0` and is not injective. That row (0)'s argument holds
-  for the Dedekind reals of a topos is from memory. What the book
-  proves about `R_ded` could not be checked.
+- Classical ground. Quince's smooth maps are over the classical `R`,
+  and `SmoothOn.v` and `Hadamard.v` take `ExcludedMiddle` and
+  `Funext`. The preamble of this file keeps `ExcludedMiddle` out of
+  `Synthetic/`, and `Synthetic/` may not import `Reals/`, `Analysis/`
+  or `Differential/`. So C^∞-rings and the smooth models belong in
+  `Differential/`, which may import `Categories/` and `Measure/`. As
+  in row (c), the axiom then holds in a model built in a classical
+  setting, not for a type.
+- The class without `ExcludedMiddle`. `IsSmoothOn` is a truncation, so
+  `cinf_op` cannot depend on the proof (`cinf_op_irrel`), and the laws
+  quantify over every proof. The instance on `R` then needs no
+  hypothesis. The instances that must produce a proof of smoothness
+  (`SmoothFun m`, the ring operations, `DualR`) sit under
+  `ExcludedMiddle` and `Funext`, because `issmoothon_compose` does.
+- Hadamard with the centre as a variable does not follow from
+  `hadamard` used as a black box: its `g j` is smooth in `x` for one
+  fixed `c`, and the forms above need joint smoothness in `(x, y)`.
+  Applying `hadamard` on `ℝ^{2n}` at the origin to `f(y) − f(x)` leaves
+  terms `x_j (a_j(y) − a_j(x))` of the same kind. The direct route is
+  `g_j(x, y) = ∫₀¹ ∂_jf(x + t(y − x)) dt`, with a lemma that
+  `z ↦ ∫₀¹ F(z, t) dt` is smooth for `F` smooth on `ℝ^{N+1}`. Quince
+  has that lemma only for radial integrands (`radial_partial`,
+  `radial_integral_continuous`).
+- `DualR` is a record of its own in a scratch file. Row (a1) plans
+  `dualnum A` in `Algebra/DualNumbers.v`; when it lands, put the
+  C^∞-structure on `dualnum R` and drop `DualR`. Do not put instances
+  on `R * R`: `Algebra/ProductRing.v` has the componentwise product
+  there.
+- Finitely generated C^∞-rings need quotient types of `SmoothFun n` by
+  ideals, hence set quotients and (d2). "Germ-determined" quantifies
+  over the points `C → R` of a ring, a predicate; the category `𝔹` is
+  then a large induced precategory, and sheaves on it raise the
+  universe questions of row (c)'s first instance.
+- Excluded middle in the model's logic. The Kock–Lawvere axiom fails
+  for types under `ExcludedMiddle`, and holds for the ring object of
+  the presheaf category; state Axiom B as an isomorphism of
+  presheaves, as `sdg_psh_kock_lawvere` of row (c) does.
+- Pitfalls that may apply: `universes-diagnosis.md` (a class
+  hypothesis in a section `Context` fixes universes);
+  `instances-missing.md` (the derived ring operations are definitions,
+  so pass them with `@` as the statements above do).
 
-**Split.**
+**Split.** (d1) to (d3) are the first pieces; the rest have locators
+only.
 
-- (d1) `T_∞`-algebras, their homomorphisms and precategory; `C^∞(ℝⁿ)`
-  free on `n` generators. Kock Proposition 5.1, p. 153.
-- (d2) Hadamard with remainder: (3.1), p. 143, and Proposition 5.2,
-  p. 154, from `hadamard`.
-- (d3) Weil algebras over `ℝ` as `T_∞`-algebras and `B ⊗_ℝ W` as a
-  coproduct; first `W = ℝ[ε]`. Kock Theorem 5.3, p. 154.
-- (d4) The model over Weil algebras alone, with Axiom B. Kock
-  Exercise 9.9, p. 189; Proposition 8.5 and Lemma 8.6, p. 176.
-- (d5) Manifolds into the model and `(i(f))′ = i(f′)`. Kock Theorem
-  3.2, p. 143. This is the first statement that ties row (a)'s
-  derivative to `Differential/`.
-- (d6) Germ-determined algebras, the open-cover topology, sheaves, and
-  Theorem 8.4, p. 176.
-- (d7) The Dedekind reals of the model and the comparison map, p. 189.
+- (d1) C^∞-rings, homomorphisms, `R`, `C^∞(ℝᵐ)` free, the ring under a
+  C^∞-ring. Joyce, Definitions 2.1 and 2.6, Examples 2.2 and 2.3,
+  pp. 6–8; Kock, Proposition 5.1, p. 153. One or two files in
+  `Differential/`. Ready.
+- (d3) The dual numbers as a C^∞-ring, existence. Dubuc, Proposition
+  1.5 and the formula after it, pp. 243–244. One file. Ready after
+  (d1); shares a file with row (a1) if that has landed.
+- (d2) Hadamard with the centre as a variable, then
+  `cinf_taylor_nilsq` and the universal property of `ℝ[ε]`. Joyce,
+  Definition 2.7, p. 8; Kock, (3.1), p. 143, and Proposition 5.2,
+  p. 154; Dubuc, Proposition 0.9, p. 240, and Proposition 1.6, p. 244.
+  Blocked on the parameter integral.
+- (d4) Quotients `C/I`; finitely generated and finitely presented
+  C^∞-rings; coproducts. Joyce, Definitions 2.7 and 2.8, pp. 8–9,
+  Example 2.23, p. 15; Kock, Proposition 5.4, p. 155.
+- (d5) Weil algebras over `ℝ` as C^∞-rings and `B ⊗_ℝ W` as a
+  coproduct. Dubuc, Définition 1.4 and Proposition 1.5, pp. 243–244,
+  Proposition 1.8, p. 245; Kock, Theorem 5.3, p. 154, Proposition 5.11,
+  p. 159. Needs row (c5)'s Weil algebras.
+- (d6) The Weil topos and Axiom B in it. Dubuc, pp. 248–249
+  (Observations 2.1 and 2.3, Proposition 2.2); Kock, Exercise 9.9,
+  p. 189. Needs row (c1)'s argument.
+- (d7) Manifolds into the Weil topos: points, open covers, transversal
+  pullbacks, `TM = M^D`, `(i(f))′ = i(f′)`. Dubuc, Proposition 0.7,
+  p. 238, Propositions 1.10 and 1.11, pp. 246–247, Propositions 2.4 to
+  2.15 and Théorème 2.16, pp. 249–258; Kock, Theorem 3.2, p. 143.
+- (d8) Local and germ-determined C^∞-rings; `C^∞(M)` finitely
+  presented. Joyce, Definitions 2.10, 2.16 and 2.20, Proposition 2.14,
+  pp. 9–13, Proposition 3.1, p. 18; Kock, Definitions 6.1 and 6.2,
+  pp. 162–163, Theorem 6.6, p. 167.
+- (d9) The open-cover topology, sheaves, and the Dubuc or Cahiers
+  topos with Axioms A to D. Kock, III.7 and Theorem 8.4, p. 176,
+  Theorem 9.4, p. 183; Dubuc, Théorème 4.10, p. 276.
+- (d10) The Dedekind reals of a Grothendieck topos, Archimedean local
+  C^∞-rings and the local map `π`. Bunge–Dubuc, Proposition 2.1,
+  pp. 14–15, Theorems 2.3 and 2.8, pp. 16–18, Theorem 3.1, p. 19.
 
-**Faults in the source.** None checked in Kock for this row. See
-Obstacles for the row's Dedekind-reals clause.
+**Faults in the source.**
 
-**Checked against.** Kock, pp. 142–143, 154, 176, 189 (rendered pages), pp.
-147, 151, 153, 163, 175, 203 (page text). Not read: Moerdijk and Reyes,
-chapter VI; line and Dedekind reals. The Quince declarations named were
-found by `git grep` at `1fdfd005`; nothing was typechecked.
+- Dubuc, Corollaire of Proposition 0.9, p. 240, says the functions
+  `f_k` and `l_k` are unique. The remainder coefficients `l_k` are not
+  unique when `n ≥ 2`. Check: `n = 2`, `m = 0`, `h = 0`, `q = (x, y)`;
+  `l_{(1,0)} = y`, `l_{(0,1)} = −x` satisfy
+  `0 = l_{(1,0)} x + l_{(0,1)} y`, and so does the zero pair. Corrected
+  form: the `f_k` are unique and the `l_k` exist, as Kock's
+  Proposition 5.2 says; Kock's note 4, p. 203, records the same error
+  in his 1981 edition. Read on the rendered p. 240.
+- Bunge–Dubuc, (L.H.L.), p. 6, says "(unique)" of the `g_i`. They are
+  not unique for `n ≥ 2`: add `x₂ − y₂` to `g₁` and `−(x₁ − y₁)` to
+  `g₂`. Their proof of Theorem 1.1 (pp. 4–8) uses only existence. Read
+  on the rendered p. 6.
+- Bunge–Dubuc, p. 14, the definition of "archimedian" is printed
+  `∀x ∈ A [⋁_{n∈ℕ} (−n < x ∨ x < n)]`. It should read
+  `−n < x ∧ x < n`: Proposition 2.1 (b), pp. 14–15, pairs it with the
+  covering `ℝ = ⋃_{n∈ℕ} (−n, n)`. With `∨` the formula would follow
+  from locality at `n = 1`, since `(−1, ∞)` and `(−∞, 1)` are a finite
+  cover of `ℝ`; that remark is this hint's. Read on the rendered p. 14
+  at four times scale.
+- Joyce, Definition 2.7, p. 8: the displayed consequence writes
+  `Φ_{g_i}(c′₁, …, c′ₙ, c₁, …, cₙ)`; by the formula above it, with
+  `y = c′` and `x = c`, the arguments are `(c₁, …, cₙ, c′₁, …, c′ₙ)`.
+  Harmless for the conclusion. Read on the rendered p. 8.
+- Kock, p. 189: the remark says `R_ded` is "represented from the
+  outside" by `C⁰(ℝ)`. By his definition of that phrase, (9.2),
+  p. 179, the inclusion `C^∞(ℝ) ⊆ C⁰(ℝ)` would induce a map
+  `R_ded → R`, not the stated `R → R_ded`. Read the remark as
+  `R_ded(M) = C⁰(M)`, which gives the stated direction. This reading
+  is this hint's, not checked in another source.
+
+**Checked against.** Dubuc, pp. 232, 240, 241, 243, 244, 248, 249, 259,
+276 (rendered pages), pp. 231, 233, 238, 242, 245–247, 250–258, 262,
+267, 277–278 (page text, which is OCR). Bunge–Dubuc, pp. 6, 11, 13–19
+(rendered pages), pp. 4, 10 (page text). Joyce, pp. 6–8, 10, 15
+(rendered pages), pp. 5, 9, 11–13, 18–19 (page text). Kock, pp. 142,
+143, 152, 154, 155, 189 (rendered pages), pp. 93, 147, 149, 151, 153,
+158–159, 162–163, 167–168, 173, 175–176, 178–179, 183, 203 (page
+text). The Quince
+declarations named were found by `git grep` at `2c4ebfcd`, and the
+statements typecheck there.
 
 ## SDG (e)
 
-Blocked on row (a)'s class (sub-node (a1)) and on finitely presented
-algebras over a ring, which need the multivariate polynomials of
-sub-node (c2).
+Blocked on row (a)'s class (sub-node (a1)) and on section 9's row
+"Presented commutative rings"; Postulate J for Weil algebras also on
+its row "Weil algebras".
 
 **Statements.** Cherubini, Coquand and Hutzler, v2:
 
@@ -1137,9 +1745,11 @@ algebra. The three axioms themselves are hypotheses, as the row says.
 
 **Route.**
 
-1. Presentations over `R`: `(n, m, q)` with `q : Fin m → mpoly R n`;
-   the presented `R`-algebra; its spectrum as the solution set of `q`
-   in `Rⁿ` (Myers's Remark 4.1.6); the evaluation map.
+1. Presentations over `R`, bundled as a `CommutativeRing`: section 9's
+   `RingPresentation R`, `rpres_cring ξ`, and `rpres_sol ξ idmap` for
+   the spectrum (Myers's Remark 4.1.6; `rpres_hom_equiv ξ idmap` is the
+   equivalence with homomorphisms). The evaluation map is
+   `fun x c => rpres_rec ξ idmap c x`.
 2. State (SQC) over presentations: for every presentation the
    evaluation map is an equivalence. This departs from the paper, which
    quantifies over all finitely presented algebras; the two agree
@@ -1151,10 +1761,11 @@ algebra. The three axioms themselves are hypotheses, as the row says.
    universal properties; the evaluation map is row (a)'s `α`. So (SQC)
    makes `α` an equivalence, which is the axiom
    (`iskocklawvere_isequiv_alpha`).
-4. `R[X]/(X^{k+1})`: its spectrum is `D_k`; it is free on
-   `1, X, …, X^k` by division with remainder by the monic `X^{k+1}`;
-   the evaluation map sends `Σ a_i X^i` to `d ↦ Σ a_i d^i`. So (SQC)
-   gives Axiom 1′.
+4. `R[X]/(X^{k+1})` is `rpres_trunc R k`: its spectrum is `D_k`
+   (`rpres_trunc_sol_iff`), and it is the Weil algebra on
+   `weil_trunc_consts` by `rpres_trunc_equiv`, proved by universal
+   properties with no division; the evaluation map sends `Σ a_i X^i`
+   to `d ↦ Σ a_i d^i`. So (SQC) gives Axiom 1′.
 5. Weil algebras: define them as Myers does; Postulate J is then an
    instance of step 2.
 
@@ -1164,24 +1775,29 @@ Sub-node (e1), the hypotheses:
 
 - `IsLocalRing R`: `1 ≠ 0`, and `ring_unit (x + y)` gives merely
   `ring_unit x` or `ring_unit y`.
-- `rpres_ring R ξ`, `rpres_spec R ξ` (the solutions of `ξ` in `R`),
-  `rpres_eval : rpres_ring R ξ → (rpres_spec R ξ → R)`, which preserves
-  the ring operations pointwise.
-- `rpres_spec_equiv_hom`: `rpres_spec R ξ` is equivalent to the
-  `R`-algebra homomorphisms `rpres_ring R ξ → R` (Definition 1.3.9).
-- `IsSQC R`: every `rpres_eval` is an equivalence.
+- `rpres_eval ξ x c := rpres_rec ξ idmap c x`, from section 9's
+  `rpres_cring ξ` to functions on `rpres_sol ξ idmap` (the solutions of
+  `ξ` in `R`); it preserves the ring operations pointwise, because each
+  `rpres_rec` is a ring homomorphism.
+- `rpres_spec_equiv_hom` is section 9's `rpres_hom_equiv ξ idmap`:
+  `rpres_sol ξ idmap` is equivalent to the `R`-algebra homomorphisms
+  `rpres_cring ξ → R` (Definition 1.3.9).
+- `IsSQC R`: every `rpres_eval ξ` is an equivalence.
 - `unimodular`, the subtype `D(f)`, and `IsZariskiChoice R`, stated as
   on p. 7. Nothing in this row uses it.
 
 Sub-node (e2), the Kock–Lawvere axiom:
 
-- `rpres_dual_iso`: `R[X]/(X²)` is `dualnum R`, and its spectrum is
-  `nilsq R`.
+- `rpres_dual_iso`: `R[X]/(X²)`, which is `rpres_trunc R 1`, is
+  `dualnum R`, and its spectrum is `nilsq R`.
 - `sqc_kock_lawvere`: `IsSQC R → IsKockLawvere R`.
 - `sqc_kock_lawvere_all`: `IsSQC R → IsKockLawvereAll R`.
 - `sqc_kock_lawvere_cross` (optional, for row (b3)):
-  `IsSQC R → IsKockLawvereCross R`, from `R[X₁, …, Xₙ]/(X_i X_j)`.
-- `IsWeilAlgebra` and `sqc_weil`: Postulate J for a Weil algebra.
+  `IsSQC R → IsKockLawvereCross R`, from `R[X₁, …, Xₙ]/(X_i X_j)`,
+  which is `weil_pres (weil_zero_consts R n)`, with its points given by
+  `weil_zero_spec_iff`.
+- `sqc_weil`: Postulate J for a Weil algebra, that is, `IsSQC` at a
+  presentation with section 9's `IsWeilPresentation`.
 
 Sub-node (e3), optional: Propositions 2.2.1 to 2.2.3, p. 8. With
 (Loc), `1 ≠ 0`, so row (a)'s `sdg_not_excluded_middle` applies.
@@ -1201,11 +1817,11 @@ Sub-node (e3), optional: Propositions 2.2.1 to 2.2.3, p. 8. With
   quotient of `poly`.
 - Localization files exist (`Algebra/Localization.v`,
   `LocalizationRing.v`, `LocalizationRec.v`); they were not read.
-- From rows (a) and (c), proposed: `dualnum`, `IsKockLawvere`,
-  `IsKockLawvereAll`, `mpoly`.
-- Missing: a local ring class (no `IsLocalRing`), finitely presented
-  algebras, `Spec`, unimodular sequences. The row's "needs" clause
-  (row (a) and section 9's rings) omits them.
+- From row (a), proposed: `dualnum`, `IsKockLawvere`,
+  `IsKockLawvereAll`. From section 9's rows, proposed: `mpoly`,
+  `RingPresentation`, `rpres_cring`, `rpres_sol`, `rpres_rec`,
+  `IsWeilPresentation`.
+- Missing: a local ring class (no `IsLocalRing`), unimodular sequences.
 
 **Obstacles.**
 
@@ -1213,9 +1829,10 @@ Sub-node (e3), optional: Propositions 2.2.1 to 2.2.3, p. 8. With
   quantifies over every presentation in the context, which is more than
   the external ones; this is the paper's axiom, not a strengthening.
 - The cases `R[X]/(X²)` and `R[X]/(X^{k+1})` need only one-variable
-  `poly`. `IsSQC` itself needs `mpoly`. If (c2) is late, a restricted
-  class over one-variable presentations would let (e2) start, but it
-  would not be the paper's axiom; say so in the file if that is done.
+  `poly`. `IsSQC` itself needs section 9's row "Presented commutative
+  rings". If that row is late, a restricted class over one-variable
+  presentations would let (e2) start, but it would not be the paper's
+  axiom; say so in the file if that is done.
 - The disjunction in (Loc) is truncated (the paper's section 1.1).
 - (SQC) with (Loc) refutes excluded middle, through row (a). No file
   takes `ExcludedMiddle`.
@@ -1224,7 +1841,8 @@ Sub-node (e3), optional: Propositions 2.2.1 to 2.2.3, p. 8. With
 - The published MSCS version was not available; cite the arXiv
   numbering and the version.
 
-**Split.** (e1), after (c2): Definitions 1.3.1 to 1.3.13 and the axioms,
+**Split.** (e1), after section 9's row "Presented commutative
+rings": Definitions 1.3.1 to 1.3.13 and the axioms,
 pp. 5–7. (e2), after (a1), and after (a4) for `sqc_kock_lawvere_all`:
 the remark on p. 3; Myers p. 31. (e3), optional: p. 8.
 
