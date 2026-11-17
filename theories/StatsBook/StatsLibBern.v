@@ -11,8 +11,8 @@
     docs/sources/licenses/StatProofBook.md. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Ring Order Pow.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic.
+From Quince.Reals Require Import Axioms Order Pow.
 From Quince.Analysis Require Import Exp Ln.
 Local Open Scope hierarchy_scope.
 
@@ -39,7 +39,7 @@ Example H_bern_unfold (p : R)
   := idpath.
 
 Lemma bern_pmf_0 (p : R) : bern_pmf p 0%nat = 1 - p.
-Proof. unfold bern_pmf. rewrite pow_0, pow_1. ring_paths. Qed.
+Proof. unfold bern_pmf. rewrite pow_0, pow_1. cring_paths. Qed.
 
 Lemma bern_pmf_1 (p : R) : bern_pmf p 1%nat = p.
-Proof. unfold bern_pmf. rewrite pow_1, pow_0. ring_paths. Qed.
+Proof. unfold bern_pmf. rewrite pow_1, pow_0. cring_paths. Qed.

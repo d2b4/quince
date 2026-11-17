@@ -15,7 +15,7 @@
 
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Ring.
+From Quince.Reals Require Import Axioms.
 From Quince.StatsBook Require Import StatsLibCov MomcentSecond.
 Local Open Scope hierarchy_scope.
 

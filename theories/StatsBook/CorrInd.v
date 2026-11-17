@@ -14,8 +14,8 @@
     docs/sources/licenses/StatProofBook.md. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Ring Order.
+From Quince.Hierarchy Require Import Operations Notations CFieldTactic.
+From Quince.Reals Require Import Axioms Order.
 From Quince.StatsBook Require Import StatsLibCov.
 Local Open Scope hierarchy_scope.
 
@@ -28,5 +28,5 @@ Proof.
   intros E_XY E_X E_Y sigma_X sigma_Y H Hx Hy.
   unfold correlation, cov.
   rewrite H.
-  field_lra.
+  cfield_lra.
 Qed.

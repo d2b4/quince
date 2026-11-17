@@ -13,10 +13,10 @@
     docs/sources/licenses/StatProofBook.md. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Ring Order.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic.
+From Quince.Reals Require Import Axioms Order.
 From Quince.StatsBook Require Import StatsLibBern.
 Local Open Scope hierarchy_scope.
 
 Theorem bern_pmf_sum (p : R) : bern_pmf p 0%nat + bern_pmf p 1%nat = 1.
-Proof. rewrite bern_pmf_0, bern_pmf_1. ring_paths. Qed.
+Proof. rewrite bern_pmf_0, bern_pmf_1. cring_paths. Qed.

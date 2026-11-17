@@ -16,8 +16,8 @@
     docs/sources/licenses/StatProofBook.md. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Ring Order Inequalities.
+From Quince.Hierarchy Require Import Operations Notations CFieldTactic.
+From Quince.Reals Require Import Axioms Order Inequalities.
 From Quince.Analysis Require Import Exp Ln.
 Local Open Scope hierarchy_scope.
 
@@ -30,5 +30,5 @@ Proof.
   pose proof (Rinv_pos _ Hel) as Hinv.
   pose proof (Rplus_lt_0_compat _ _ Rlt_0_1 Hinv) as Hd1.
   pose proof (Rplus_lt_0_compat _ _ Rlt_0_1 Hel) as Hd2.
-  rewrite (exp_Ropp l). field_lra.
+  rewrite (exp_Ropp l). cfield_lra.
 Qed.

@@ -30,8 +30,8 @@
     docs/sources/licenses/StatProofBook.md. *)
 
 From HoTT Require Import Basics Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Notations RangeSum.
-From Quince.Reals Require Import Axioms Ring Order Inequalities.
+From Quince.Hierarchy Require Import Notations RangeSum CFieldTactic.
+From Quince.Reals Require Import Axioms Order Inequalities.
 From Quince.Analysis Require Import Exp Ln Rpower.
 Local Open Scope hierarchy_scope.
 
@@ -77,8 +77,9 @@ Proof.
   (* [b] to the log-odds in base [b] is the odds. *)
   assert (e : Rpower b (log_odds_base b (p i)) = q).
   { rewrite Rpower_unfold. unfold log_odds_base. fold q.
-    assert (e2 : ln q / ln b * ln b = ln q) by (field_paths; exact (neq_not_Req _ _ hl)).
+    assert (e2 : ln q / ln b * ln b = ln q) by (cfield_paths; exact hl).
     rewrite e2. exact (exp_ln q hq). }
-  rewrite Rpower_neg, e. unfold q. field_lra.
-  apply Rlt_Req_neq'. exact (Rplus_lt_0_compat _ _ h0 h1p).
+  rewrite Rpower_neg, e. unfold q.
+  assert (e3 : 1 + / (p i / (1 - p i)) = 1 / p i) by cfield_lra.
+  rewrite e3. cfield_lra.
 Qed.

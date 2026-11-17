@@ -21,7 +21,7 @@
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations RangeSum.
-From Quince.Reals Require Import Axioms Ring Order.
+From Quince.Reals Require Import Axioms Order.
 From Quince.StatsBook Require Import StatsLibRange Anova2Means Anova2Pss.
 Local Open Scope hierarchy_scope.
 

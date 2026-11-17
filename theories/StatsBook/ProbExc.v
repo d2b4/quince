@@ -15,8 +15,8 @@
     docs/sources/licenses/StatProofBook.md. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Ring Order.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic.
+From Quince.Reals Require Import Axioms Order.
 Local Open Scope hierarchy_scope.
 
 Theorem prob_exc : forall P_A P_B P_AorB P_AB : R,
@@ -34,5 +34,5 @@ Proof.
   - exact H1.
   - transitivity (P_A + P_B - 0).
     + exact (ap (fun w => P_A + P_B - w) H2).
-    + ring_paths.
+    + cring_paths.
 Qed.

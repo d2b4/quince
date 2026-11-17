@@ -18,8 +18,8 @@
     docs/sources/licenses/StatProofBook.md. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Ring Order.
+From Quince.Hierarchy Require Import Operations Notations CFieldTactic.
+From Quince.Reals Require Import Axioms Order.
 Local Open Scope hierarchy_scope.
 
 Theorem pmp_bf : forall py_1 py_2 pm_1 pm_2 py_0 pm_0 : R,
@@ -29,5 +29,8 @@ Theorem pmp_bf : forall py_1 py_2 pm_1 pm_2 py_0 pm_0 : R,
     (py_1 / py_0) * (pm_1 / pm_0) /
     ((py_1 / py_0) * (pm_1 / pm_0) + (py_2 / py_0) * (pm_2 / pm_0)).
 Proof.
-  intros. field_lra.
+  intros.
+  assert (e : py_1 / py_0 * (pm_1 / pm_0) + py_2 / py_0 * (pm_2 / pm_0)
+              = (py_1 * pm_1 + py_2 * pm_2) / (py_0 * pm_0)) by cfield_lra.
+  rewrite e. cfield_lra.
 Qed.

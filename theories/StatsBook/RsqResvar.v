@@ -14,8 +14,8 @@
     docs/sources/licenses/StatProofBook.md. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Ring Order.
+From Quince.Hierarchy Require Import Operations Notations CFieldTactic.
+From Quince.Reals Require Import Axioms Order.
 From Quince.StatsBook Require Import StatsLibRatios.
 Local Open Scope hierarchy_scope.
 
@@ -29,5 +29,5 @@ Theorem rsq_resvar_eq : forall TSS RSS n p sigma2_hat s2 : R,
   s2 = TSS / (n - 1) ->
   rsq_resvar n p sigma2_hat s2 = rsq TSS RSS.
 Proof.
-  intros. unfold rsq_resvar, rsq. rewrite X3, X4. field_lra.
+  intros. unfold rsq_resvar, rsq. rewrite X3, X4. cfield_lra.
 Qed.

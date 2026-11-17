@@ -14,13 +14,13 @@
     docs/sources/licenses/StatProofBook.md. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Ring.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic.
+From Quince.Reals Require Import Axioms.
 From Quince.StatsBook Require Import StatsLibCov.
 Local Open Scope hierarchy_scope.
 
 Theorem var_scal : forall E_X2 E_X a : R,
   variance (a * a * E_X2) (a * E_X) = a * a * variance E_X2 E_X.
 Proof.
-  intros. unfold variance. ring_paths.
+  intros. unfold variance. cring_paths.
 Qed.

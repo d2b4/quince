@@ -14,13 +14,13 @@
     docs/sources/licenses/StatProofBook.md. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Ring Order.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic.
+From Quince.Reals Require Import Axioms Order.
 From Quince.StatsBook Require Import StatsLibCov.
 Local Open Scope hierarchy_scope.
 
 Theorem var_inv : forall E_X2 E_X a : R,
   variance (E_X2 + 2 * a * E_X + a * a) (E_X + a) = variance E_X2 E_X.
 Proof.
-  intros ? ? ?. unfold variance. ring_paths.
+  intros ? ? ?. unfold variance. cring_paths.
 Qed.

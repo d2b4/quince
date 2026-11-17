@@ -11,8 +11,8 @@
     docs/sources/licenses/StatProofBook.md. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Operations Notations OrderedRing OrderedSquares.
-From Quince.Reals Require Import Axioms Ring Order Inequalities.
+From Quince.Hierarchy Require Import Operations Notations OrderedRing OrderedSquares CFieldTactic.
+From Quince.Reals Require Import Axioms Order Inequalities.
 From Quince.StatsBook Require Import StatsLibBern BernVar.
 Local Open Scope hierarchy_scope.
 
@@ -26,10 +26,11 @@ Proof.
     apply (ordered_ring_mult_nonneg p (1 - p) Hge0 (sub_nonneg_of_le p 1 Hle1)).
   - (* p * (1 - p) ≤ 1/4 *)
     assert (H : p * (1 - p) = 1/4 - (p - 1/2) * (p - 1/2)).
-    { field_paths.
-      split.
-      - apply (Rlt_Req_neq' 2 Rlt_0_2).
-      - apply (Rlt_Req_neq' (2 * 2) (Rmult_lt_0_compat 2 2 Rlt_0_2 Rlt_0_2)). }
+    { cfield_paths.
+      repeat split; apply Rlt_neq;
+        first [exact Rlt_0_2
+              | exact (Rplus_lt_0_compat _ _ Rlt_0_1
+                         (Rplus_lt_0_compat _ _ Rlt_0_1 Rlt_0_2))]. }
     refine (transport (fun w => w ≤ 1/4) H^ _).
     apply (Rminus_le_self (1/4) ((p - 1/2) * (p - 1/2)) (Rle_0_sqr (p - 1/2))).
 Qed.

@@ -18,8 +18,8 @@
     docs/sources/licenses/StatProofBook.md. *)
 
 From HoTT Require Import Basics Spaces.Nat.Core.
-From Quince.Hierarchy Require Import List ListTheory Notations.
-From Quince.Reals Require Import Axioms Derived Ring Order.
+From Quince.Hierarchy Require Import List ListTheory Notations CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order.
 From Quince.StatsBook Require Import StatsLibList MeanMinimizesSse Anova1Ols.
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
@@ -45,13 +45,13 @@ Proof.
     assert (Hs : (sse mu g - sse (mean g) g)
                  + (rss gs mus - rss gs (optimal_mus gs)) = 0).
     { refine (_ @ ap (fun s => s - (sse (mean g) g + rss gs (optimal_mus gs))) Heq @ _);
-        ring_paths. }
+        cring_paths. }
     pose proof (OrderedSquares.nonneg_plus_zero_l _ _ D1 D2 Hs) as E1.
     pose proof (OrderedSquares.nonneg_plus_zero_r _ _ D1 D2 Hs) as E2.
     assert (F1 : sse mu g = sse (mean g) g).
-    { refine ((_ @ ap (fun s => s + sse (mean g) g) E1) @ _); ring_paths. }
+    { refine ((_ @ ap (fun s => s + sse (mean g) g) E1) @ _); cring_paths. }
     assert (F2 : rss gs mus = rss gs (optimal_mus gs)).
-    { refine ((_ @ ap (fun s => s + rss gs (optimal_mus gs)) E2) @ _); ring_paths. }
+    { refine ((_ @ ap (fun s => s + rss gs (optimal_mus gs)) E2) @ _); cring_paths. }
     change (mu :: mus = mean g :: optimal_mus gs).
     rewrite (sse_eq_mean g mu (Hpos g (inl idpath)) F1).
     rewrite (IH mus (path_nat_succ _ _ Hlen) (fun g' i => Hpos g' (inr i)) F2).

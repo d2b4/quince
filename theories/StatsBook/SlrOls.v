@@ -46,8 +46,8 @@
     docs/sources/licenses/StatProofBook.md. *)
 
 From HoTT Require Import Basics Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Notations RangeSum.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Derived.
+From Quince.Hierarchy Require Import Notations RangeSum CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Order Inequalities Derived.
 From Quince.Analysis Require Import Sqrt.
 From Quince.StatsBook Require Import StatsLibRange CorrSampZ.
 Local Open Scope hierarchy_scope.
@@ -86,7 +86,7 @@ Lemma slr_slope_hat_dev (x y : nat -> R) (n : nat)
   : (1 < n)%nat -> 0 < dev_ss x n -> slr_slope_hat x y n = dev_sp x y n / dev_ss x n.
 Proof.
   intros h hx. pose proof (INR_pred_pos n h) as hp.
-  unfold slr_slope_hat, scov, svar_unb. field_lra.
+  unfold slr_slope_hat, scov, svar_unb. cfield_lra.
 Qed.
 
 (** * 2. The decomposition of the residual sum of squares *)
@@ -102,8 +102,8 @@ Lemma slr_rss_expand (b0 b1 mx my : R) (x y : nat -> R) (n : nat)
       + INR n * (my - b0 - b1 * mx) * (my - b0 - b1 * mx).
 Proof.
   unfold slr_rss. induction n as [| n IH].
-  - cbn. ring_paths.
-  - rewrite !sum_range_succ, IH, StatsLibList.INR_S. ring_paths.
+  - cbn. cring_paths.
+  - rewrite !sum_range_succ, IH, StatsLibList.INR_S. cring_paths.
 Qed.
 
 (** The same about the sample means, where the centred sums vanish. *)
@@ -115,7 +115,7 @@ Lemma slr_rss_means (b0 b1 : R) (x y : nat -> R) (n : nat)
 Proof.
   intro h. rewrite (slr_rss_expand b0 b1 (smean x n) (smean y n)), !dev_ss_sum.
   unfold dev_sp. rewrite (range_centered_zero x n h), (range_centered_zero y n h).
-  ring_paths.
+  cring_paths.
 Qed.
 
 Theorem slr_rss_decomp (b0 b1 : R) (x y : nat -> R) (n : nat)
@@ -127,7 +127,7 @@ Theorem slr_rss_decomp (b0 b1 : R) (x y : nat -> R) (n : nat)
 Proof.
   intros h hx. assert (h0 : (0 < n)%nat) by exact (leq_trans _ h).
   rewrite !(slr_rss_means _ _ x y n h0), (slr_slope_hat_dev x y n h hx).
-  unfold slr_icpt_hat. rewrite (slr_slope_hat_dev x y n h hx). field_lra.
+  unfold slr_icpt_hat. rewrite (slr_slope_hat_dev x y n h hx). cfield_lra.
 Qed.
 
 (** * 3. The estimates the unique minimiser *)
@@ -160,20 +160,20 @@ Proof.
   { rewrite <- Rmult_assoc. exact (Rmult_le_pos _ _ (Rlt_le_incl _ _ hn) (Rle_0_sqr _)). }
   assert (hs : dev_ss x n * d * d + INR n * c * c = 0).
   { refine (_ @ ap (fun s => s - slr_rss (slr_icpt_hat x y n) (slr_slope_hat x y n) x y n)
-                   (e^ @ Rle_antisym _ _ hle hge) @ _); ring_paths. }
+                   (e^ @ Rle_antisym _ _ hle hge) @ _); cring_paths. }
   pose proof (OrderedSquares.nonneg_plus_zero_l _ _ DA DB hs) as EA.
   pose proof (OrderedSquares.nonneg_plus_zero_r _ _ DA DB hs) as EB.
   assert (hd : d = 0).
   { apply OrderedSquares.square_zero.
-    refine (_ @ ap (fun s => / dev_ss x n * s) EA @ _); field_lra. }
+    refine (_ @ ap (fun s => / dev_ss x n * s) EA @ _); cfield_lra. }
   assert (hc : c = 0).
   { apply OrderedSquares.square_zero.
-    refine (_ @ ap (fun s => / INR n * s) EB @ _); field_lra. }
+    refine (_ @ ap (fun s => / INR n * s) EB @ _); cfield_lra. }
   assert (hb1 : b1 = slr_slope_hat x y n).
-  { refine (_ @ ap (fun s => s + slr_slope_hat x y n) hd @ _); unfold d; ring_paths. }
+  { refine (_ @ ap (fun s => s + slr_slope_hat x y n) hd @ _); unfold d; cring_paths. }
   split.
   - unfold slr_icpt_hat. rewrite <- hb1.
-    refine (_ @ ap (fun s => smean y n - b1 * smean x n - s) hc @ _); unfold c; ring_paths.
+    refine (_ @ ap (fun s => smean y n - b1 * smean x n - s) hc @ _); unfold c; cring_paths.
   - exact hb1.
 Qed.
 
@@ -183,7 +183,7 @@ Qed.
 Theorem slr_comp_data (x y : nat -> R) (n : nat)
   : slr_icpt_hat x y n + slr_slope_hat x y n * smean x n = smean y n.
 Proof.
-  unfold slr_icpt_hat. ring_paths.
+  unfold slr_icpt_hat. cring_paths.
 Qed.
 
 (** P279: [r_xy = (s_x / s_y) β̂₁]. *)
@@ -202,6 +202,6 @@ Proof.
   unfold ssd, svar_unb in *.
   set (r := sqrt (INR n - 1)) in *. set (u := sqrt (dev_ss x n / (INR n - 1))) in *.
   set (v := sqrt (dev_ss y n / (INR n - 1))) in *.
-  assert (ed : dev_ss x n = r * r * (u * u)) by (rewrite ex, en; field_lra).
-  rewrite ed. field_lra.
+  assert (ed : dev_ss x n = r * r * (u * u)) by (rewrite ex, en; cfield_lra).
+  rewrite ed. cfield_lra.
 Qed.

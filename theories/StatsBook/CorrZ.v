@@ -16,8 +16,8 @@
     docs/sources/licenses/StatProofBook.md. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Ring Order Inequalities.
+From Quince.Hierarchy Require Import Operations Notations CFieldTactic.
+From Quince.Reals Require Import Axioms Order Inequalities.
 From Quince.StatsBook Require Import StatsLibCov.
 Local Open Scope hierarchy_scope.
 
@@ -34,5 +34,5 @@ Theorem corr_z : forall E_XY E_X E_Y sigma_X sigma_Y : R,
   E_zXzY E_XY E_X E_Y sigma_X sigma_Y =
     correlation (cov E_XY E_X E_Y) sigma_X sigma_Y.
 Proof.
-  intros. unfold E_zXzY, correlation, cov. field_lra.
+  intros. unfold E_zXzY, correlation, cov. cfield_lra.
 Qed.

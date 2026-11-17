@@ -16,12 +16,12 @@
     docs/sources/licenses/StatProofBook.md. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Ring Order.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Order.
 Local Open Scope hierarchy_scope.
 
 Lemma add_sub : forall a b : R, a + b - a = b.
-Proof. intros. ring_paths. Qed.
+Proof. intros. cring_paths. Qed.
 
 Theorem snr_from_rsq : forall ESS RSS TSS : R,
   TSS = ESS + RSS ->
@@ -30,11 +30,8 @@ Theorem snr_from_rsq : forall ESS RSS TSS : R,
 Proof.
   intros ESS RSS TSS H Hpos Hrss.
   rewrite H. rewrite H in Hpos.
-  field_paths.
-  repeat split.
-  - apply Rlt_Req_neq'; exact Hpos.
-  - apply Rlt_Req_neq'.
-    exact (transport (fun w => 0 < w) (add_sub ESS RSS)^ Hrss).
+  assert (e : 1 - ESS / (ESS + RSS) = RSS / (ESS + RSS)) by cfield_lra.
+  rewrite e. cfield_lra.
 Qed.
 
 Theorem rsq_from_snr : forall ESS RSS TSS : R,
@@ -44,9 +41,6 @@ Theorem rsq_from_snr : forall ESS RSS TSS : R,
 Proof.
   intros ESS RSS TSS H Hpos Hrss.
   rewrite H. rewrite H in Hpos.
-  field_paths.
-  repeat split.
-  - apply Rlt_Req_neq'; exact Hrss.
-  - apply Rlt_Req_neq'.
-    exact (transport (fun w => 0 < w) (Rplus_comm ESS RSS) Hpos).
+  assert (e : 1 + ESS / RSS = (ESS + RSS) / RSS) by cfield_lra.
+  rewrite e. cfield_lra.
 Qed.

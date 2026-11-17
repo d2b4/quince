@@ -14,8 +14,8 @@
     docs/sources/licenses/StatProofBook.md. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Ring Order Inequalities.
+From Quince.Hierarchy Require Import Operations Notations CFieldTactic.
+From Quince.Reals Require Import Axioms Order Inequalities.
 Local Open Scope hierarchy_scope.
 
 Definition wald_mean (gamma alpha : R) : R := alpha / gamma.
@@ -35,13 +35,13 @@ Section Wald.
   Theorem wald_mome_gamma_sq
     : wald_mean gamma alpha / wald_var gamma alpha = gamma * gamma.
   Proof.
-    unfold wald_mean, wald_var in *. field_lra.
+    unfold wald_mean, wald_var in *. cfield_lra.
   Qed.
 
   Theorem wald_mome_alpha_sq
     : wald_mean gamma alpha * wald_mean gamma alpha * wald_mean gamma alpha /
       wald_var gamma alpha = alpha * alpha.
   Proof.
-    unfold wald_mean, wald_var in *. field_lra.
+    unfold wald_mean, wald_var in *. cfield_lra.
   Qed.
 End Wald.

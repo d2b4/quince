@@ -19,9 +19,9 @@
     docs/sources/licenses/StatProofBook.md. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
-From Quince.Hierarchy Require Import List ListTheory Operations Notations.
+From Quince.Hierarchy Require Import List ListTheory Operations Notations CRingTactic CFieldTactic.
 From Quince.Combinatorics Require Import ListSum ListSumMap ListMap2.
-From Quince.Reals Require Import Axioms Ring Order Inequalities.
+From Quince.Reals Require Import Axioms Order Inequalities.
 From Quince.StatsBook Require Import StatsLibList.
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
@@ -48,16 +48,15 @@ Section OLSVariance.
   Context (x : list R) (Hlen : (0 < length x)%nat) (Hsxx : sse (mean x) x <> 0).
 
   Let Hn : 0 < INR (length x) := INR_length_pos x Hlen.
-  Let Hs : Logic.not (Req (sse (mean x) x) 0) := fun h => Empty_False (Hsxx (Req_paths _ _ h)).
 
   (** The slope weights sum to zero. *)
   Lemma ols_slope_weights_sum : list_sum (ols_slope_weights x) = 0.
   Proof.
     unfold ols_slope_weights.
     refine (list_sum_map_ext _ (fun xi => / sse (mean x) x * (xi - mean x)) x
-              (fun xi _ => _) @ _); [ring_paths |].
+              (fun xi _ => _) @ _); [cring_paths |].
     refine (list_sum_map_mult_l _ _ x @ _).
-    rewrite (list_sum_centered_zero x Hlen). ring_paths.
+    rewrite (list_sum_centered_zero x Hlen). cring_paths.
   Qed.
 
   (** The squared slope weights sum to 1 / s_xx. *)
@@ -67,17 +66,17 @@ Section OLSVariance.
     unfold ols_slope_weights. rewrite <- list_map_compose.
     refine (list_sum_map_ext _
               (fun xi => (/ sse (mean x) x * / sse (mean x) x) * ((xi - mean x) * (xi - mean x)))
-              x (fun xi _ => _) @ _); [ring_paths |].
+              x (fun xi _ => _) @ _); [cring_paths |].
     refine (list_sum_map_mult_l _ _ x @ _).
     change (list_sum (list_map (fun xi => (xi - mean x) * (xi - mean x)) x))
       with (sse (mean x) x).
-    field_paths. exact Hs.
+    cfield_paths. exact Hsxx.
   Qed.
 
   Theorem var_beta1 (sigma2 : R)
     : variance_of_linear_comb (ols_slope_weights x) sigma2 = sigma2 / sse (mean x) x.
   Proof.
-    unfold variance_of_linear_comb. rewrite ols_slope_weights_sum_sq. field_paths. exact Hs.
+    unfold variance_of_linear_comb. rewrite ols_slope_weights_sum_sq. cfield_paths. exact Hsxx.
   Qed.
 
   (** The sum of the squared regressors in terms of s_xx and the mean. *)
@@ -86,7 +85,7 @@ Section OLSVariance.
       = sse (mean x) x + INR (length x) * (0 - mean x) * (0 - mean x).
   Proof.
     refine (_ @ sse_decomp_mean x 0 Hlen). unfold sse.
-    refine (list_sum_map_ext _ _ x (fun xi _ => _)). ring_paths.
+    refine (list_sum_map_ext _ _ x (fun xi _ => _)). cring_paths.
   Qed.
 
   Theorem var_beta0 (sigma2 : R)
@@ -101,13 +100,13 @@ Section OLSVariance.
                  (fun ci => one / INR (length x) * (one / INR (length x))
                             + ((- (one + one) * (one / INR (length x)) * mean x) * ci
                                + (mean x * mean x) * (ci * ci)))
-                 _ (fun ci _ => _)) @ _); [ring_paths |].
+                 _ (fun ci _ => _)) @ _); [cring_paths |].
     rewrite list_sum_map_plus, list_sum_map_plus, list_sum_map_const,
       list_sum_map_mult_l, list_sum_map_mult_l, length_list_map,
       (list_map_id idmap _ (fun _ _ => idpath)).
     fold (ols_slope_weights x).
     rewrite ols_slope_weights_sum, ols_slope_weights_sum_sq, <- INR_of_nat,
       sum_sq_regressors.
-    field_lra.
+    cfield_lra.
   Qed.
 End OLSVariance.

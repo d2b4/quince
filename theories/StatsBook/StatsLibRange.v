@@ -15,7 +15,7 @@ From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Hierarchy Require Import List ListTheory Operations Notations
   Monoid Ring OrderedRing RangeSum.
 From Quince.Combinatorics Require Import ListSum.
-From Quince.Reals Require Import Axioms Ring Order Inequalities.
+From Quince.Reals Require Import Axioms Order Inequalities.
 From Quince.StatsBook Require Import StatsLibList.
 Local Open Scope hierarchy_scope.
 

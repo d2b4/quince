@@ -34,9 +34,8 @@
     docs/sources/licenses/StatProofBook.md. *)
 
 From HoTT Require Import Basics Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Notations RangeSum.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Derived
-  Archimedean.
+From Quince.Hierarchy Require Import Notations RangeSum CFieldTactic.
+From Quince.Reals Require Import Axioms Order Inequalities Derived Archimedean.
 From Quince.Analysis Require Import Sqrt.
 From Quince.StatsBook Require Import StatsLibRange.
 Local Open Scope hierarchy_scope.
@@ -101,7 +100,7 @@ Lemma INR_pred_pos (n : nat) : (1 < n)%nat -> 0 < INR n - 1.
 Proof.
   intro h. apply Rlt_minus_pos.
   refine (transport (fun a => a < INR n) _ (INR_lt 1 n h)).
-  simpl. field_paths.
+  simpl. cfield_paths.
 Qed.
 
 (** P299's first step: [√(Σᵢ (xᵢ - x̄)²) = √(n - 1) s]. *)
@@ -109,7 +108,7 @@ Lemma sqrt_dev_ss (x : nat -> R) (n : nat)
   : (1 < n)%nat -> 0 < dev_ss x n -> sqrt (dev_ss x n) = sqrt (INR n - 1) * ssd x n.
 Proof.
   intros h hd. pose proof (INR_pred_pos n h) as hp. unfold ssd, svar_unb.
-  rewrite <- (sqrt_mult _ _ hp (Rdiv_pos _ _ hd hp)). apply ap. field_lra.
+  rewrite <- (sqrt_mult _ _ hp (Rdiv_pos _ _ hd hp)). apply ap. cfield_lra.
 Qed.
 
 (** P299: [r_xy = (1/(n - 1)) Σᵢ zᵢ⁽ˣ⁾ zᵢ⁽ʸ⁾]. *)
@@ -126,12 +125,12 @@ Proof.
   unfold zscore.
   rewrite (sum_range_ext _ (fun i => ((x i - smean x n) * (y i - smean y n))
                                      * / (ssd x n * ssd y n)) n).
-  2: { intros i _. unfold ssd, svar_unb in *. field_lra. }
+  2: { intros i _. unfold ssd, svar_unb in *. cfield_lra. }
   rewrite <- (sum_range_mult_r (/ (ssd x n * ssd y n))
                 (fun i => (x i - smean x n) * (y i - smean y n)) n).
   change (sum_range (fun i => (x i - smean x n) * (y i - smean y n)) n)
     with (dev_sp x y n).
   pose proof (sqrt_sqrt _ (Rlt_le_incl _ _ hp)) as e.
   set (r := sqrt (INR n - 1)) in *. rewrite <- e.
-  unfold ssd, svar_unb in *. field_lra.
+  unfold ssd, svar_unb in *. cfield_lra.
 Qed.

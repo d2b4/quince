@@ -18,7 +18,7 @@
 
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Ring Order.
+From Quince.Reals Require Import Axioms Order.
 Local Open Scope hierarchy_scope.
 
 Theorem pmp_der : forall py_1 py_2 pm_1 pm_2 py : R,

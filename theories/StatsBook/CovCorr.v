@@ -12,8 +12,8 @@
     docs/sources/licenses/StatProofBook.md. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Ring Order.
+From Quince.Hierarchy Require Import Operations Notations CFieldTactic.
+From Quince.Reals Require Import Axioms Order.
 From Quince.StatsBook Require Import StatsLibCov.
 Local Open Scope hierarchy_scope.
 
@@ -22,5 +22,5 @@ Theorem cov_corr : forall Cov_XY sigma_X sigma_Y : R,
   Cov_XY = correlation Cov_XY sigma_X sigma_Y * sigma_X * sigma_Y.
 Proof.
   intros Cov_XY sigma_X sigma_Y Hx Hy.
-  unfold correlation. field_lra.
+  unfold correlation. cfield_lra.
 Qed.

@@ -133,7 +133,11 @@ so those three have no user outside their own files; `Analysis/` calls
 `cring_paths`, `cfield_paths` and `cfield_lra` only (2026-11-17: 180
 files had called `ring_paths`, 117 `field_paths` or `field_lra`), imports
 no Stdlib module, and keeps `Reals/Ring` in 9 files for
-`R_decidable_paths`, `Rinv_l_left` and `Rmult_plus_distr_r`; the layers
+`R_decidable_paths`, `Rinv_l_left` and `Rmult_plus_distr_r`; `StatsBook/`
+likewise (2026-11-17: 80 files had called `ring_paths`, `field_paths` or
+`field_lra`, two `lra_ring` or Stdlib's `ring`), keeping `Reals/Ring` in
+2 files for `R_decidable_paths` and `Rinv_l_left`, and
+`LinearAlgebra/SymmetricIdempotent` calls `cring_paths`; the other layers
 above `Analysis/` remain);
 (4) delete the
 `Prop` parts of `Reals/Ring`, `Reals/Order`, `Numbers/RationalsTactic`,

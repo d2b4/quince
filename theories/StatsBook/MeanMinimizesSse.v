@@ -14,7 +14,7 @@
     docs/sources/licenses/StatProofBook.md. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
-From Quince.Hierarchy Require Import List ListTheory Operations Notations.
+From Quince.Hierarchy Require Import List ListTheory Operations Notations CRingTactic.
 From Quince.Combinatorics Require Import ListSum.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
 From Quince.StatsBook Require Import StatsLibList.
@@ -27,7 +27,7 @@ Proof.
   intro H. refine (Rle_rewrite_r (sse_decomp_mean l c H)^ _).
   refine (Rle_rewrite_l _ (Rplus_le_compat_l (sse (mean l) l) 0 _
             (Rle_rewrite_r _ (Rmult_le_pos _ _ (INR_nonneg (length l))
-                                (Rle_0_sqr (c - mean l)))))); ring_paths.
+                                (Rle_0_sqr (c - mean l)))))); cring_paths.
 Qed.
 
 (** One group: a parameter with the same sum of squared errors as the
@@ -38,12 +38,12 @@ Proof.
   intros Hpos Heq. rewrite (sse_decomp_mean g mu Hpos) in Heq.
   pose proof (INR_length_pos g Hpos) as Hn.
   assert (H0 : INR (length g) * ((mu - mean g) * (mu - mean g)) = 0).
-  { refine (_ @ ap (fun s => s - sse (mean g) g) Heq @ _); ring_paths. }
+  { refine (_ @ ap (fun s => s - sse (mean g) g) Heq @ _); cring_paths. }
   assert (Hsq : (mu - mean g) * (mu - mean g) = 0).
   { pose (q := (mu - mean g) * (mu - mean g)). change (q = 0).
     refine (_ @ (ap (fun t => t * q) (Rinv_l_left _ (Rlt_neq _ Hn)))^ @ _
             @ ap (fun s => / INR (length g) * s) H0 @ _).
-    all: subst q; ring_paths. }
+    all: subst q; cring_paths. }
   pose proof (OrderedSquares.square_zero _ Hsq) as Hz.
-  refine ((_ @ ap (fun s => s + mean g) Hz) @ _); ring_paths.
+  refine ((_ @ ap (fun s => s + mean g) Hz) @ _); cring_paths.
 Qed.

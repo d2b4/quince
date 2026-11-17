@@ -16,8 +16,8 @@
     docs/sources/licenses/StatProofBook.md. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Ring Order.
+From Quince.Hierarchy Require Import Operations Notations CFieldTactic.
+From Quince.Reals Require Import Axioms Order.
 From Quince.StatsBook Require Import StatsLibRatios.
 Local Open Scope hierarchy_scope.
 
@@ -26,8 +26,8 @@ Theorem prob_ind_A : forall P_A P_B P_AB : R,
   P_B <> 0 ->
   cond_prob P_AB P_B = P_A.
 Proof.
-  intros ? ? ? H H0. unfold cond_prob. rewrite H. field_paths.
-  intro Heq. apply (Empty_False). apply H0. exact (Req_paths _ _ Heq).
+  intros ? ? ? H H0. unfold cond_prob. rewrite H. cfield_paths.
+  exact H0.
 Qed.
 
 Theorem prob_ind_B : forall P_A P_B P_AB : R,
@@ -35,6 +35,6 @@ Theorem prob_ind_B : forall P_A P_B P_AB : R,
   P_A <> 0 ->
   cond_prob P_AB P_A = P_B.
 Proof.
-  intros ? ? ? H H0. unfold cond_prob. rewrite H. field_paths.
-  intro Heq. apply (Empty_False). apply H0. exact (Req_paths _ _ Heq).
+  intros ? ? ? H H0. unfold cond_prob. rewrite H. cfield_paths.
+  exact H0.
 Qed.

@@ -17,8 +17,8 @@
     docs/sources/licenses/StatProofBook.md. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Ring Order.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic.
+From Quince.Reals Require Import Axioms Order.
 Local Open Scope hierarchy_scope.
 
 (** Part 2: Counterexample with dependent Bernoulli RVs.
@@ -53,21 +53,21 @@ Proof.
     - transitivity (x * x * 2).  (* x*2 = x*x*2 by ap (_*2) H2^ *)
       + exact (ap (fun w => w * 2) H2).
       + transitivity (x * (x * 2)).  (* x*x*2 = x*(x*2) by ring *)
-        * ring_paths.
+        * cring_paths.
         * transitivity (x * 1).  (* x*(x*2) = x*1 by ap (x*_) H1 *)
           { exact (ap (fun w => x * w) H1). }
-          { ring_paths. }  (* x*1 = x *) }
+          { cring_paths. }  (* x*1 = x *) }
   (* Step 2: 2 = 1 *)
   assert (H2eq1 : (2 : R) = 1).
   { transitivity (x * 2).
     - transitivity (1 * 2).
-      + ring_paths.
+      + cring_paths.
       + exact (ap (fun w => w * 2) H1x).
     - exact H1. }
   (* Step 3: 1 = 0 from 2 = 1 *)
   transitivity (2 + neg (1 : R)).
-  - ring_paths.
+  - cring_paths.
   - transitivity (1 + neg (1 : R)).
     + exact (ap (fun w => w + neg (1 : R)) H2eq1).
-    + ring_paths.
+    + cring_paths.
 Qed.

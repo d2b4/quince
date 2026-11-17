@@ -14,8 +14,8 @@
     docs/sources/licenses/StatProofBook.md. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Ring Order.
+From Quince.Hierarchy Require Import Operations Notations CFieldTactic.
+From Quince.Reals Require Import Axioms Order.
 From Quince.StatsBook Require Import StatsLibRatios.
 Local Open Scope hierarchy_scope.
 
@@ -25,5 +25,5 @@ Theorem bayes_rule : forall (P_AB P_A P_B : R),
   cond_prob P_AB P_B = cond_prob P_AB P_A * P_A / P_B.
 Proof.
   intros P_AB P_A P_B HA HB.
-  unfold cond_prob. field_lra.
+  unfold cond_prob. cfield_lra.
 Qed.

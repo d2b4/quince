@@ -14,9 +14,9 @@
     docs/sources/licenses/StatProofBook.md. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
-From Quince.Hierarchy Require Import List ListTheory Operations Notations.
+From Quince.Hierarchy Require Import List ListTheory Operations Notations CRingTactic.
 From Quince.Combinatorics Require Import ListSum ListSumMap ListConcat.
-From Quince.Reals Require Import Axioms Ring Order.
+From Quince.Reals Require Import Axioms Order.
 From Quince.StatsBook Require Import StatsLibList Anova1Ols.
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
@@ -55,5 +55,5 @@ Proof.
                        / (within_ss groups
                           / (INR (length (list_concat groups)) - INR (length groups))))
             (list_sum_map_ext _ _ groups (fun g _ => _))).
-  ring_paths.
+  cring_paths.
 Qed.

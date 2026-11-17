@@ -15,8 +15,8 @@
     docs/sources/licenses/StatProofBook.md. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations RangeSum.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Archimedean.
+From Quince.Hierarchy Require Import Operations Notations RangeSum CFieldTactic.
+From Quince.Reals Require Import Axioms Order Inequalities Archimedean.
 From Quince.StatsBook Require Import StatsLibRange.
 Local Open Scope hierarchy_scope.
 
@@ -60,7 +60,7 @@ Section TwoWayMeanIdentities.
     refine (fold_range_ext _ _ _ (fun j => cell_total n y i j / INR n) b
               (fun _ _ => range_mean_sum _ _) @ _).
     unfold row_mean, row_total, cell_total.
-    refine ((sum_range_mult_r (/ INR n) (fun j => sum_range (y i j) n) b)^ @ _). field_lra.
+    refine ((sum_range_mult_r (/ INR n) (fun j => sum_range (y i j) n) b)^ @ _). cfield_lra.
   Qed.
 
   Lemma sum_cell_means_col (j : nat)
@@ -69,7 +69,7 @@ Section TwoWayMeanIdentities.
     refine (fold_range_ext _ _ _ (fun i => cell_total n y i j / INR n) a
               (fun _ _ => range_mean_sum _ _) @ _).
     unfold col_mean, col_total, cell_total.
-    refine ((sum_range_mult_r (/ INR n) (fun i => sum_range (y i j) n) a)^ @ _). field_lra.
+    refine ((sum_range_mult_r (/ INR n) (fun i => sum_range (y i j) n) a)^ @ _). cfield_lra.
   Qed.
 
   Lemma sum_row_means
@@ -77,7 +77,7 @@ Section TwoWayMeanIdentities.
   Proof.
     unfold row_mean, grand_mean, grand_total.
     refine ((sum_range_mult_r (/ (INR b * INR n)) (fun i => row_total b n y i) a)^ @ _).
-    field_lra.
+    cfield_lra.
   Qed.
 
   Lemma sum_col_means
@@ -88,7 +88,7 @@ Section TwoWayMeanIdentities.
                (fun j => sum_range (fun i => cell_total n y i j) a) b)^ @ _).
     refine (ap (fun w => w * / (INR a * INR n))
               (fold_range_swap (fun i j => cell_total n y i j) a b)^ @ _).
-    unfold sum_range. field_lra.
+    unfold sum_range. cfield_lra.
   Qed.
 
 End TwoWayMeanIdentities.

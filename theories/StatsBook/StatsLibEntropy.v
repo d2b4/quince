@@ -16,8 +16,8 @@
     docs/sources/licenses/StatProofBook.md. *)
 
 From HoTT Require Import Basics Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Notations.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Sum.
+From Quince.Hierarchy Require Import Notations CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Sum.
 From Quince.Analysis Require Import Ln.
 Local Open Scope hierarchy_scope.
 
@@ -42,7 +42,7 @@ Lemma sum_f_R0_nonpos (f : nat -> R) (n : nat)
   : (forall i, (i <= n)%nat -> f i ≤ 0) -> sum_f_R0 f n ≤ 0.
 Proof.
   intro h. refine (Rle_rewrite_r _ (sum_Rle f (fun _ => 0) n h)).
-  rewrite sum_cte. ring_paths.
+  rewrite sum_cte. cring_paths.
 Qed.
 
 (** Each term of the divergence is at least p(i) - q(i). *)
@@ -53,5 +53,5 @@ Proof.
   rewrite (ln_div _ _ Hq Hp) in Hln.
   pose proof (Ropp_le_contravar _ _ (Rmult_le_compat_l p _ _ (Rlt_le_incl _ _ Hp) Hln)) as H.
   rewrite (ln_div _ _ Hp Hq).
-  refine (Rle_rewrite_r _ (Rle_rewrite_l _ H)); [ring_paths | field_lra].
+  refine (Rle_rewrite_r _ (Rle_rewrite_l _ H)); [cring_paths | cfield_lra].
 Qed.

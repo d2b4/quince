@@ -16,8 +16,8 @@
     docs/sources/licenses/StatProofBook.md. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Ring Order.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic.
+From Quince.Reals Require Import Axioms Order.
 Local Open Scope hierarchy_scope.
 
 Theorem cmi_jcde : forall MI h_X h_Y h_XgY h_YgX h_XY : R,
@@ -29,9 +29,9 @@ Proof.
   intros MI h_X h_Y h_XgY h_YgX h_XY H1 H2 H3.
   rewrite H1.
   assert (HX : h_X = h_XY - h_YgX).
-  { rewrite H2. ring_paths. }
+  { rewrite H2. cring_paths. }
   assert (HY : h_Y = h_XY - h_XgY).
-  { rewrite H3. ring_paths. }
+  { rewrite H3. cring_paths. }
   rewrite HX, HY.
-  ring_paths.
+  cring_paths.
 Qed.

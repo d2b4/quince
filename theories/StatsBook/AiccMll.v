@@ -12,8 +12,8 @@
     docs/sources/licenses/StatProofBook.md. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Ring Order.
+From Quince.Hierarchy Require Import Operations Notations CFieldTactic.
+From Quince.Reals Require Import Axioms Order.
 Local Open Scope hierarchy_scope.
 
 Definition aic (mll : R) (k : R) : R :=
@@ -29,7 +29,6 @@ Theorem aicc_mll :
 Proof.
   intros mll n k Hdenom.
   unfold aicc, aic.
-  field_paths.
-  intro Hreq.
-  exact (Empty_False (Hdenom (Req_paths _ _ Hreq))).
+  cfield_paths.
+  exact Hdenom.
 Qed.

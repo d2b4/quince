@@ -16,8 +16,8 @@
     docs/sources/licenses/StatProofBook.md. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations RangeSum.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Archimedean.
+From Quince.Hierarchy Require Import Operations Notations RangeSum CRingTactic.
+From Quince.Reals Require Import Axioms Order Inequalities Archimedean.
 From Quince.StatsBook Require Import StatsLibRange Anova2Means.
 Local Open Scope hierarchy_scope.
 
@@ -68,7 +68,7 @@ Section TwoWayPartition.
       = range_sse (cell_mean n y i j) (y i j) n
         + INR n * ((cell_mean n y i j - gm) * (cell_mean n y i j - gm)).
   Proof.
-    refine (range_sse_decomp_mean (y i j) n gm Hn @ _). unfold cell_mean. ring_paths.
+    refine (range_sse_decomp_mean (y i j) n gm Hn @ _). unfold cell_mean. cring_paths.
   Qed.
 
   Lemma ss_tot_decomp
@@ -87,35 +87,35 @@ Section TwoWayPartition.
   Lemma sum_dev_a : sum_range (fun i => P i) a = 0.
   Proof.
     unfold dev_a. refine (sum_range_minus_const (fun i => row_mean b n y i) gm a @ _).
-    rewrite (sum_row_means a b n y Ha Hb Hn), <- INR_of_nat. ring_paths.
+    rewrite (sum_row_means a b n y Ha Hb Hn), <- INR_of_nat. cring_paths.
   Qed.
 
   Lemma sum_dev_b : sum_range (fun j => Q j) b = 0.
   Proof.
     unfold dev_b. refine (sum_range_minus_const (fun j => col_mean a n y j) gm b @ _).
-    rewrite (sum_col_means a b n y Ha Hb Hn), <- INR_of_nat. ring_paths.
+    rewrite (sum_col_means a b n y Ha Hb Hn), <- INR_of_nat. cring_paths.
   Qed.
 
   Lemma sum_dev_ab_row (i : nat) : sum_range (fun j => S i j) b = 0.
   Proof.
     refine (fold_range_ext _ _ _
               (fun j => (cell_mean n y i j - col_mean a n y j) + (gm - row_mean b n y i)) b
-              (fun j _ => _) @ _); [unfold dev_ab; ring_paths |].
+              (fun j _ => _) @ _); [unfold dev_ab; cring_paths |].
     refine (fold_range_op _ _ b @ ap011 plus (sum_range_minus _ _ b) (sum_range_const _ b) @ _).
     rewrite (sum_cell_means_row b n y Hb Hn i), (sum_col_means a b n y Ha Hb Hn),
       <- INR_of_nat.
-    ring_paths.
+    cring_paths.
   Qed.
 
   Lemma sum_dev_ab_col (j : nat) : sum_range (fun i => S i j) a = 0.
   Proof.
     refine (fold_range_ext _ _ _
               (fun i => (cell_mean n y i j - row_mean b n y i) + (gm - col_mean a n y j)) a
-              (fun i _ => _) @ _); [unfold dev_ab; ring_paths |].
+              (fun i _ => _) @ _); [unfold dev_ab; cring_paths |].
     refine (fold_range_op _ _ a @ ap011 plus (sum_range_minus _ _ a) (sum_range_const _ a) @ _).
     rewrite (sum_cell_means_col a n y Ha Hn j), (sum_row_means a b n y Ha Hb Hn),
       <- INR_of_nat.
-    ring_paths.
+    cring_paths.
   Qed.
 
   (** The squared deviations and the cross terms. *)
@@ -130,22 +130,22 @@ Section TwoWayPartition.
   Qed.
 
   Lemma sum_PQ : sum_range (fun i => sum_range (fun j => P i * Q j) b) a = 0.
-  Proof. refine (sum_range2_factor _ _ a b @ _). rewrite sum_dev_a. ring_paths. Qed.
+  Proof. refine (sum_range2_factor _ _ a b @ _). rewrite sum_dev_a. cring_paths. Qed.
 
   Lemma sum_PS : sum_range (fun i => sum_range (fun j => P i * S i j) b) a = 0.
   Proof.
     refine (fold_range_ext _ _ _ (fun _ => 0) a (fun i _ => _) @ _).
     - refine ((sum_range_mult_l (P i) (fun j => S i j) b)^ @ _).
-      rewrite sum_dev_ab_row. ring_paths.
-    - refine (sum_range_const 0 a @ _). ring_paths.
+      rewrite sum_dev_ab_row. cring_paths.
+    - refine (sum_range_const 0 a @ _). cring_paths.
   Qed.
 
   Lemma sum_QS : sum_range (fun i => sum_range (fun j => Q j * S i j) b) a = 0.
   Proof.
     refine (fold_range_swap _ a b @ fold_range_ext _ _ _ (fun _ => 0) b (fun j _ => _) @ _).
     - refine ((sum_range_mult_l (Q j) (fun i => S i j) a)^ @ _).
-      rewrite sum_dev_ab_col. ring_paths.
-    - refine (sum_range_const 0 b @ _). ring_paths.
+      rewrite sum_dev_ab_col. cring_paths.
+    - refine (sum_range_const 0 b @ _). cring_paths.
   Qed.
 
   (** The deviation of a cell mean splits into the three deviations. *)
@@ -153,7 +153,7 @@ Section TwoWayPartition.
     : (cell_mean n y i j - gm) * (cell_mean n y i j - gm)
       = P i * P i + Q j * Q j + S i j * S i j
         + 2 * (P i * Q j) + 2 * (P i * S i j) + 2 * (Q j * S i j).
-  Proof. unfold dev_a, dev_b, dev_ab. ring_paths. Qed.
+  Proof. unfold dev_a, dev_b, dev_ab. cring_paths. Qed.
 
   Theorem anova2_sum_of_squares
     : ss_tot a b n y = ss_a a b n y + ss_b a b n y + ss_ab a b n y + ss_res a b n y.
@@ -163,7 +163,7 @@ Section TwoWayPartition.
     rewrite sum_range2_plus, sum_range2_plus, sum_range2_plus, sum_range2_plus,
       sum_range2_plus, sum_range2_mult_l, sum_range2_mult_l, sum_range2_mult_l,
       sum_PP, sum_QQ, sum_PQ, sum_PS, sum_QS.
-    unfold ss_a, ss_b, ss_ab. ring_paths.
+    unfold ss_a, ss_b, ss_ab. cring_paths.
   Qed.
 
 End TwoWayPartition.

@@ -16,8 +16,8 @@
     docs/sources/licenses/StatProofBook.md. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Derived Ring Order.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order.
 Local Open Scope hierarchy_scope.
 
 Theorem mean_mono : forall E_X E_Y E_YmX : R,
@@ -30,5 +30,5 @@ Proof.
   pose proof (Rplus_le_compat_l E_X 0 (E_Y + (- E_X)) H0) as H1.
   refine (transport (fun w => w ≤ _) (Rplus_0_r E_X) _).
   refine (transport (fun w => _ ≤ w) _ H1).
-  ring_paths.
+  cring_paths.
 Qed.

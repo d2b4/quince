@@ -15,12 +15,12 @@
     docs/sources/licenses/StatProofBook.md. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Ring Order.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic.
+From Quince.Reals Require Import Axioms Order.
 Local Open Scope hierarchy_scope.
 
 Theorem momcent_1st : forall E_X : R,
   E_X - E_X = 0.
 Proof.
-  intros ?. ring_paths.
+  intros ?. cring_paths.
 Qed.

@@ -12,8 +12,8 @@
     docs/sources/licenses/StatProofBook.md. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Ring Order Inequalities.
+From Quince.Hierarchy Require Import Operations Notations CFieldTactic.
+From Quince.Reals Require Import Axioms Order Inequalities.
 Local Open Scope hierarchy_scope.
 
 (** The population moments of Gamma(k, theta). *)
@@ -39,11 +39,11 @@ Section Gamma.
       equal the population moments. *)
   Theorem gamma_mome_theta : theta_mom (gamma_mean k theta) (gamma_var k theta) = theta.
   Proof.
-    unfold theta_mom, gamma_mean, gamma_var in *. field_lra.
+    unfold theta_mom, gamma_mean, gamma_var in *. cfield_lra.
   Qed.
 
   Theorem gamma_mome_k : k_mom (gamma_mean k theta) (gamma_var k theta) = k.
   Proof.
-    unfold k_mom, gamma_mean, gamma_var in *. field_lra.
+    unfold k_mom, gamma_mean, gamma_var in *. cfield_lra.
   Qed.
 End Gamma.

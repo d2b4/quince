@@ -15,8 +15,8 @@
     docs/sources/licenses/StatProofBook.md. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Ring Order.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic.
+From Quince.Reals Require Import Axioms Order.
 Local Open Scope hierarchy_scope.
 
 (** Centered skewness after expanding (X-mu)^3 and applying linearity:
@@ -33,5 +33,5 @@ Theorem skew_mean : forall E_X3 E_X sigma : R,
   skew_centered E_X3 E_X sigma = skew_partition E_X3 E_X sigma.
 Proof.
   intros. unfold skew_centered, skew_partition.
-  apply (ap (fun x => x / (sigma * sigma * sigma))). ring_paths.
+  apply (ap (fun x => x / (sigma * sigma * sigma))). cring_paths.
 Qed.

@@ -14,7 +14,7 @@
 
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Ring Order Inequalities.
+From Quince.Reals Require Import Axioms Order Inequalities.
 Local Open Scope hierarchy_scope.
 
 Theorem bool_ineq : forall P_A P_B P_AB P_AuB : R,

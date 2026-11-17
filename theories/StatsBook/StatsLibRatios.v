@@ -14,7 +14,7 @@
 
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Ring.
+From Quince.Reals Require Import Axioms.
 Local Open Scope hierarchy_scope.
 
 (** Conditional probability: P(A|B) = P(A ∩ B) / P(B). *)

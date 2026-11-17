@@ -24,8 +24,8 @@
     docs/sources/licenses/StatProofBook.md. *)
 
 From HoTT Require Import Basics.
-From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Ring Order Inequalities.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Order Inequalities.
 From Quince.Analysis Require Import Exp Ln Rpower Pi.
 Local Open Scope hierarchy_scope.
 
@@ -44,7 +44,7 @@ Lemma dmll_scaled (n a b : R) : 0 < n -> 0 < a -> 0 < b ->
 Proof.
   intros hn ha hb. unfold mll_rss.
   rewrite (ln_div a n ha hn), (ln_div b n hb hn).
-  pose proof Rlt_0_2 as h2. field_lra.
+  pose proof Rlt_0_2 as h2. cfield_lra.
 Qed.
 
 (** [exp(ΔMLL)^(2/n) = RSS₀/RSS₁], for [ΔMLL = MLL(m₁) - MLL(m₀)]. *)
@@ -61,7 +61,7 @@ Lemma rpower_exp_dmll_neg (n a b : R) : 0 < n -> 0 < a -> 0 < b ->
 Proof.
   intros hn ha hb. unfold Rpower. rewrite ln_exp.
   assert (e : - (2 / n) * (mll_rss n a - mll_rss n b)
-              = 2 / n * (mll_rss n b - mll_rss n a)) by ring_paths.
+              = 2 / n * (mll_rss n b - mll_rss n a)) by cring_paths.
   rewrite e, (dmll_scaled n b a hn hb ha), <- (ln_div a b ha hb).
   exact (exp_ln _ (Rdiv_pos a b ha hb)).
 Qed.

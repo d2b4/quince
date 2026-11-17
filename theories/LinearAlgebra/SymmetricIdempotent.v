@@ -21,8 +21,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics.
-From Quince.Hierarchy Require Import FinSets Notations OrderedSquares.
-From Quince.Reals Require Import Axioms Ring.
+From Quince.Hierarchy Require Import FinSets Notations OrderedSquares CRingTactic.
+From Quince.Reals Require Import Axioms.
 From Quince.Algebra Require Import FreeModule Matrix MatrixRing.
 From Quince.LinearAlgebra Require Import Symmetric DotProduct EuclideanNorm.
 
@@ -77,7 +77,7 @@ Section SymmetricIdempotent.
     pose proof (dot_self_nonneg (v + - matrix_apply A v)) as p.
     rewrite dot_plus_l, !dot_plus_r, !dot_neg_l, !dot_neg_r, (dot_comm (matrix_apply A v) v),
       quad_form_idempotent in p.
-    apply (le_of_sub_nonneg _). refine (transport (fun w => 0 ≤ w) _ p). ring_paths.
+    apply (le_of_sub_nonneg _). refine (transport (fun w => 0 ≤ w) _ p). cring_paths.
   Qed.
 
 End SymmetricIdempotent.
@@ -104,11 +104,11 @@ Section Cube.
       by exact (dot_apply_symmetric P hs x z @ ap (dot x) e3 @ (dot_apply_symmetric P hs x y)^).
     assert (q : dot (z + - y) (z + - y) = 0).
     { rewrite dot_plus_l, !dot_plus_r, !dot_neg_l, !dot_neg_r, a, (dot_comm z y), b.
-      ring_paths. }
+      cring_paths. }
     pose proof (dot_self_zero _ q) as w.
     apply path_forall. intro i. pose proof (ap10 w i) as wi.
     change (z i + - y i = 0) in wi.
-    refine (_ @ ap (fun t => t + y i) wi @ _); ring_paths.
+    refine (_ @ ap (fun t => t + y i) wi @ _); cring_paths.
   Qed.
 
 End Cube.

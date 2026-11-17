@@ -15,8 +15,8 @@
     docs/sources/licenses/StatProofBook.md. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Ring Order Inequalities.
+From Quince.Hierarchy Require Import Operations Notations CFieldTactic.
+From Quince.Reals Require Import Axioms Order Inequalities.
 From Quince.Analysis Require Import Exp Ln.
 Local Open Scope hierarchy_scope.
 
@@ -27,5 +27,5 @@ Theorem bma_lme : forall p1 p2 LME_1 LME_2 pm_1 pm_2 : R,
     (p1 * exp LME_1 * pm_1 + p2 * exp LME_2 * pm_2) /
     (exp LME_1 * pm_1 + exp LME_2 * pm_2).
 Proof.
-  intros. field_lra.
+  intros. cfield_lra.
 Qed.

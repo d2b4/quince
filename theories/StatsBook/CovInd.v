@@ -13,8 +13,8 @@
     docs/sources/licenses/StatProofBook.md. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Ring Order.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic.
+From Quince.Reals Require Import Axioms Order.
 From Quince.StatsBook Require Import StatsLibCov.
 Local Open Scope hierarchy_scope.
 
@@ -26,5 +26,5 @@ Proof.
   (* H: E_XY = E_X * E_Y, Goal: E_XY - E_X * E_Y = 0 *)
   transitivity (E_X * E_Y - E_X * E_Y).
   - exact (ap (fun w => w - E_X * E_Y) H).
-  - ring_paths.
+  - cring_paths.
 Qed.

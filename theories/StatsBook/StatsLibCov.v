@@ -9,7 +9,7 @@
 
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Ring.
+From Quince.Reals Require Import Axioms.
 Local Open Scope hierarchy_scope.
 
 (** Covariance via partition: Cov(X,Y) = E[XY] - E[X]*E[Y]. *)

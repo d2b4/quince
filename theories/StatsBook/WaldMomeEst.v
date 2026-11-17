@@ -32,8 +32,8 @@
     docs/sources/licenses/StatProofBook.md. *)
 
 From HoTT Require Import Basics.
-From Quince.Hierarchy Require Import Notations.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Derived.
+From Quince.Hierarchy Require Import Notations CFieldTactic.
+From Quince.Reals Require Import Axioms Order Inequalities Derived.
 From Quince.Analysis Require Import Sqrt.
 From Quince.StatsBook Require Import WaldMome CorrSampZ.
 Local Open Scope hierarchy_scope.
@@ -63,7 +63,7 @@ Proof.
   refine (ap (fun a => a * sqrt (m / v))
              (sqrt_square m (Rlt_le_incl _ _ hm))^ @ _).
   rewrite <- (sqrt_mult _ _ (Rmult_lt_0_compat _ _ hm hm) (Rdiv_pos _ _ hm hv)).
-  apply ap. field_lra.
+  apply ap. cfield_lra.
 Qed.
 
 (** * 2. Matching the moments *)
@@ -92,7 +92,7 @@ Proof.
   { rewrite ev. apply (Rdiv_pos _ _ ha).
     exact (Rmult_lt_0_compat _ _ (Rmult_lt_0_compat _ _ hg hg) hg). }
   assert (e : alpha = smean y n * gamma).
-  { rewrite em. unfold wald_mean. field_lra. }
+  { rewrite em. unfold wald_mean. cfield_lra. }
   rewrite e, (wald_mome_gamma y n gamma alpha hg ha em ev).
   exact (sqrt_mean_cube _ _ hm hv).
 Qed.
@@ -110,8 +110,8 @@ Proof.
   pose proof (sqrt_sqrt _ (Rlt_le_incl _ _ (Rdiv_pos _ _ hm hv))) as e.
   set (g := sqrt (smean y n / svar_unb y n)) in *. unfold wald_mean, wald_var.
   split.
-  - field_lra.
+  - cfield_lra.
   - assert (e2 : smean y n * g / (g * g * g) = smean y n / (g * g))
-      by field_lra.
-    rewrite e2, e. field_lra.
+      by cfield_lra.
+    rewrite e2, e. cfield_lra.
 Qed.

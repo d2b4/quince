@@ -12,8 +12,8 @@
     docs/sources/licenses/StatProofBook.md. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Ring Order Inequalities.
+From Quince.Hierarchy Require Import Operations Notations CFieldTactic.
+From Quince.Reals Require Import Axioms Order Inequalities.
 Local Open Scope hierarchy_scope.
 
 (** The population moments of Beta(alpha, beta). *)
@@ -47,11 +47,11 @@ Section Beta.
       equal the population moments. *)
   Theorem beta_mome_alpha : alpha_mom (beta_mean alpha beta) (beta_var alpha beta) = alpha.
   Proof.
-    unfold alpha_mom, beta_mean, beta_var in *. field_lra.
+    unfold alpha_mom, beta_mean, beta_var in *. cfield_lra.
   Qed.
 
   Theorem beta_mome_beta : beta_mom (beta_mean alpha beta) (beta_var alpha beta) = beta.
   Proof.
-    unfold beta_mom, beta_mean, beta_var in *. field_lra.
+    unfold beta_mom, beta_mean, beta_var in *. cfield_lra.
   Qed.
 End Beta.

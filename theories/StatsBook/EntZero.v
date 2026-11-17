@@ -44,8 +44,8 @@
     docs/sources/licenses/StatProofBook.md. *)
 
 From HoTT Require Import Basics Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Notations.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Sum.
+From Quince.Hierarchy Require Import Notations CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Sum.
 From Quince.Analysis Require Import Exp Ln Series.
 From Quince.StatsBook Require Import StatsLibEntropy DuniPmf DuniEnt.
 Local Open Scope hierarchy_scope.
@@ -61,7 +61,7 @@ Proof.
   { refine (Rle_rewrite_r (y := (x + 1) * / 2) _
               (Rlt_le_incl _ _ (Rmult_lt_0_compat _ _ (Rplus_lt_0_compat _ _ Hx Rlt_0_1)
                                   (Rinv_pos _ Rlt_0_2)))).
-    field_lra. exact (Rlt_Req_neq' _ Rlt_0_2). }
+    cfield_lra. exact (Rlt_neq _ Rlt_0_2). }
   pose proof (exp_ineq1_le ((x - 1) / 2)) as Hz.
   pose proof (Rmult_le_compat_l _ _ _ Ha Hz) as H1.
   pose proof (Rmult_le_compat_r _ _ _ (Rle_trans _ _ _ Ha Hz) Hz) as H2.
@@ -70,12 +70,12 @@ Proof.
   rewrite <- exp_half, Ee in H3.
   pose proof (Rplus_le_compat_r _ _ (- x) H3) as H4.
   assert (H5 : ((x - 1) / 2) * ((x - 1) / 2) ≤ 0).
-  { refine (Rle_rewrite_l _ (Rle_rewrite_r _ H4)); [ | ring_paths].
-    field_lra. exact (Rlt_Req_neq' _ Rlt_0_2). }
+  { refine (Rle_rewrite_l _ (Rle_rewrite_r _ H4)); [ | cring_paths].
+    cfield_lra. exact (Rlt_neq _ Rlt_0_2). }
   destruct (R_decpaths ((x - 1) / 2) 0) as [e | ne].
   - assert (Ex : x = 2 * ((x - 1) / 2) + 1).
-    { field_lra. exact (Rlt_Req_neq' _ Rlt_0_2). }
-    rewrite Ex, e. ring_paths.
+    { cfield_lra. exact (Rlt_neq _ Rlt_0_2). }
+    rewrite Ex, e. cring_paths.
   - destruct (Rlt_irrefl _ (Rle_lt_trans _ _ _ H5 (Rsqr_pos _ ne))).
 Qed.
 
@@ -87,8 +87,8 @@ Proof.
   intros [Hlt | Heq] H1.
   - refine (Rle_rewrite_r _ (Rmult_le_compat_l a (ln a) 0
                                (Rlt_le_incl _ _ Hlt) (ln_le_0 _ Hlt H1))).
-    ring_paths.
-  - rewrite <- Heq. apply Rle_of_eq. ring_paths.
+    cring_paths.
+  - rewrite <- Heq. apply Rle_of_eq. cring_paths.
 Qed.
 
 (** A term of the divergence: [p - q ≤ p ln (p / q)], also at [p = 0]. *)
@@ -98,7 +98,7 @@ Proof.
   intros [Hlt | Heq] Hq Hpq.
   - exact (KL_term_lower _ _ Hlt (Hpq Hlt)).
   - rewrite <- Heq.
-    refine (Rle_rewrite_l _ (Rle_rewrite_r _ (Ropp_le_contravar _ _ Hq))); ring_paths.
+    refine (Rle_rewrite_l _ (Rle_rewrite_r _ (Ropp_le_contravar _ _ Hq))); cring_paths.
 Qed.
 
 (** Equality in [kl_term_lower0] only at [p = q]. *)
@@ -111,12 +111,12 @@ Proof.
     assert (Ht : ln (q / p) = q / p - 1).
     { rewrite (ln_div _ _ Hq' Hlt).
       refine (_ @ ap (fun w => - w / p) He @ _);
-        (field_lra; exact (Rlt_Req_neq' _ Hlt)). }
+        (cfield_lra; exact (Rlt_neq _ Hlt)). }
     pose proof (ln_eq_sub1 _ (Rdiv_pos _ _ Hq' Hlt) Ht) as H1.
-    refine (_ @ ap (fun w => w * p) H1^ @ _); [ring_paths | ].
-    field_lra.
+    refine (_ @ ap (fun w => w * p) H1^ @ _); [cring_paths | ].
+    cfield_lra.
   - rewrite <- Heq in He |- *.
-    refine (_ @ ap (fun w => - w) He @ _); ring_paths.
+    refine (_ @ ap (fun w => - w) He @ _); cring_paths.
 Qed.
 
 (** * 3. Entropy *)
@@ -149,10 +149,10 @@ Theorem kl_ent0 (p q : nat -> R) (n : nat)
 Proof.
   intros Hp Hpq. unfold KL_disc, H_cross_disc, H_disc.
   rewrite (sum_eq _ (fun i => p i * ln (p i) - p i * ln (q i)) n).
-  - rewrite minus_sum. ring_paths.
+  - rewrite minus_sum. cring_paths.
   - intros i Hi. destruct (Hp i Hi) as [Hlt | Heq].
-    + rewrite (ln_div _ _ Hlt (Hpq i Hi Hlt)). ring_paths.
-    + rewrite <- Heq. ring_paths.
+    + rewrite (ln_div _ _ Hlt (Hpq i Hi Hlt)). cring_paths.
+    + rewrite <- Heq. cring_paths.
 Qed.
 
 (** P117, first part: Gibbs' inequality. *)
@@ -164,7 +164,7 @@ Proof.
   intros Hp Hq Hpq Hsp Hsq. unfold KL_disc.
   refine (Rle_rewrite_l _ (sum_Rle (fun i => p i - q i) _ n
                              (fun i Hi => kl_term_lower0 _ _ (Hp i Hi) (Hq i Hi) (Hpq i Hi)))).
-  rewrite minus_sum, Hsp, Hsq. ring_paths.
+  rewrite minus_sum, Hsp, Hsq. cring_paths.
 Qed.
 
 (** P117, second part: [KL[P ‖ Q] = 0] iff [P = Q] on {0, ..., n}. *)
@@ -182,20 +182,20 @@ Proof.
     { intros i Hi. unfold d.
       refine (Rle_rewrite_l _ (Rplus_le_compat_r _ _ (- (p i - q i))
                                  (kl_term_lower0 _ _ (Hp i Hi) (Hq i Hi) (Hpq i Hi)))).
-      ring_paths. }
+      cring_paths. }
     assert (Hs : sum_f_R0 d n = 0).
     { unfold d. rewrite minus_sum, minus_sum, Hsp, Hsq.
-      unfold KL_disc in HK. rewrite HK. ring_paths. }
+      unfold KL_disc in HK. rewrite HK. cring_paths. }
     intros i Hi.
     apply (kl_term_eq _ _ (Hp i Hi) (Hq i Hi) (Hpq i Hi)).
     pose proof (sum_nonneg_zero_le d n Hd Hs i Hi) as H0. unfold d in H0.
-    refine (_ @ ap (fun w => w + (p i - q i)) H0 @ _); ring_paths.
+    refine (_ @ ap (fun w => w + (p i - q i)) H0 @ _); cring_paths.
   - intros He. unfold KL_disc.
     rewrite (sum_eq _ (fun _ => 0) n).
-    + rewrite sum_cte. ring_paths.
+    + rewrite sum_cte. cring_paths.
     + intros i Hi. destruct (Hp i Hi) as [Hlt | Heq].
-      * rewrite <- (He i Hi), (Rinv_l _ (Rlt_neq _ Hlt)), ln_1. ring_paths.
-      * rewrite <- Heq. ring_paths.
+      * rewrite <- (He i Hi), (Rinv_l _ (Rlt_neq _ Hlt)), ln_1. cring_paths.
+      * rewrite <- Heq. cring_paths.
 Qed.
 
 (** * 5. The uniform distribution *)
@@ -212,5 +212,5 @@ Proof.
   rewrite (kl_ent0 f (duni_pmf n) n H0 (fun i Hi _ => Hu i Hi)), (H_cross_duni f n Hs) in HKL.
   refine (Rle_rewrite_l _ (Rle_rewrite_r _
             (Rplus_le_compat (H_disc f n) (H_disc f n) 0 (ln (INR (S n)) - H_disc f n)
-               (Rle_refl _) HKL))); ring_paths.
+               (Rle_refl _) HKL))); cring_paths.
 Qed.

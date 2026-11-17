@@ -15,8 +15,8 @@
     docs/sources/licenses/StatProofBook.md. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Ring Order.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic.
+From Quince.Reals Require Import Axioms Order.
 Local Open Scope hierarchy_scope.
 
 Theorem slr_comp : forall y_bar x_bar beta0_hat beta1_hat : R,
@@ -24,5 +24,5 @@ Theorem slr_comp : forall y_bar x_bar beta0_hat beta1_hat : R,
   y_bar = beta0_hat + beta1_hat * x_bar.
 Proof.
   intros y_bar x_bar beta0_hat beta1_hat H.
-  rewrite H. ring_paths.
+  rewrite H. cring_paths.
 Qed.

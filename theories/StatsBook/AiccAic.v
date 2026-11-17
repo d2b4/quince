@@ -12,9 +12,9 @@
     docs/sources/licenses/StatProofBook.md. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Operations Notations.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic.
 From HoTT Require Import Spaces.Nat.Core.
-From Quince.Reals Require Import Axioms Ring Order Inequalities.
+From Quince.Reals Require Import Axioms Order Inequalities.
 From Quince.Analysis Require Import Sequences LimitAlgebra LimitOrder.
 Local Open Scope hierarchy_scope.
 
@@ -48,5 +48,5 @@ Theorem aicc_converges_to_aic (aic : R) (k : nat) : Un_cv (aicc_seq aic k) aic.
 Proof.
   pose proof (CV_plus _ _ _ _ (Un_cv_const aic)
                (CV_scal (aicc_correction k) _ _ (Un_cv_inv_INR_offset k))) as H.
-  refine (transport (Un_cv (aicc_seq aic k)) _ H). ring_paths.
+  refine (transport (Un_cv (aicc_seq aic k)) _ H). cring_paths.
 Qed.

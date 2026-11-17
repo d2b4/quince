@@ -11,8 +11,8 @@
     docs/sources/licenses/StatProofBook.md. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Ring Order.
+From Quince.Hierarchy Require Import Operations Notations CFieldTactic.
+From Quince.Reals Require Import Axioms Order.
 From Quince.StatsBook Require Import StatsLibRatios.
 Local Open Scope hierarchy_scope.
 
@@ -22,5 +22,5 @@ Theorem bf_trans : forall (py_m1 py_m2 py_m3 : R),
   bayes_factor py_m1 py_m3.
 Proof.
   intros py_m1 py_m2 py_m3 H2 H3.
-  unfold bayes_factor. field_lra.
+  unfold bayes_factor. cfield_lra.
 Qed.

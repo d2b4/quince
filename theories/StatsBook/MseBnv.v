@@ -19,8 +19,8 @@
     docs/sources/licenses/StatProofBook.md. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Ring Order.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic.
+From Quince.Reals Require Import Axioms Order.
 From Quince.StatsBook Require Import StatsLibCov.
 Local Open Scope hierarchy_scope.
 
@@ -34,5 +34,5 @@ Definition mse (E_th2 E_th theta : R) : R :=
 Theorem mse_bnv : forall E_th2 E_th theta : R,
   mse E_th2 E_th theta = variance E_th2 E_th + bias E_th theta * bias E_th theta.
 Proof.
-  intros. unfold mse, variance, bias. ring_paths.
+  intros. unfold mse, variance, bias. cring_paths.
 Qed.

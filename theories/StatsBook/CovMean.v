@@ -16,8 +16,8 @@
     docs/sources/licenses/StatProofBook.md. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Ring Order.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic.
+From Quince.Reals Require Import Axioms Order.
 From Quince.StatsBook Require Import StatsLibCov.
 Local Open Scope hierarchy_scope.
 
@@ -30,5 +30,5 @@ Definition cov_centered (E_XY E_X E_Y : R) : R :=
 Theorem cov_mean : forall E_XY E_X E_Y : R,
   cov_centered E_XY E_X E_Y = cov E_XY E_X E_Y.
 Proof.
-  intros ? ? ?. unfold cov_centered, cov. ring_paths.
+  intros ? ? ?. unfold cov_centered, cov. cring_paths.
 Qed.

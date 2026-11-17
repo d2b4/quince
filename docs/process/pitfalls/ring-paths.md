@@ -75,7 +75,10 @@ is written and when to add one.
   Rlt_0_2) : 0 < 4` serves where `linarith` is not imported. A factor `1` in a
   product is dropped, so an `exact (Rlt_neq _ Rlt_0_1)` left after it fails
   with "0 goals are focused"; a composite factor such as `1 + (1 - g) / (2 *
-  g)` appears where `field` simplified it away (2026-11-17).
+  g)` appears where `field` simplified it away (2026-11-17). For such a
+  factor, rewrite it to one quotient before the call, `assert (e : 1 + a /
+  b = (b + a) / b) by cfield_lra. rewrite e. cfield_lra.`, so that the
+  side goals are the factors of `a` and `b` (2026-11-17).
 - `field_lra` leaves a goal, or `assert ... by field_lra` says "Proof is not
   complete", when the nonzero facts it needs are not hypotheses as it wants
   them: `solve_nonzero` leaves `R1`, `1 + G x0`, `Rmax 1 y`; on `eps / 2 * m

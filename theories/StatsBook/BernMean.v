@@ -12,10 +12,10 @@
     docs/sources/licenses/StatProofBook.md. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Ring Order.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic.
+From Quince.Reals Require Import Axioms Order.
 From Quince.StatsBook Require Import StatsLibBern.
 Local Open Scope hierarchy_scope.
 
 Theorem bern_mean (p : R) : E_bern p = p.
-Proof. unfold E_bern. ring_paths. Qed.
+Proof. unfold E_bern. cring_paths. Qed.

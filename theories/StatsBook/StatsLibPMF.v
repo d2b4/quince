@@ -15,8 +15,8 @@
     docs/sources/licenses/StatProofBook.md. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations RangeSum.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Sum.
+From Quince.Hierarchy Require Import Operations Notations RangeSum CRingTactic.
+From Quince.Reals Require Import Axioms Order Inequalities Sum.
 Local Open Scope hierarchy_scope.
 
 (** * 1. Expectation and variance *)
@@ -48,7 +48,7 @@ Lemma E_disc_add (pmf : nat -> R) (n : nat) (f g : nat -> R)
 Proof.
   unfold E_disc.
   refine (sum_eq _ (fun i => f i * pmf i + g i * pmf i) n (fun i _ => _) @ plus_sum _ _ n).
-  ring_paths.
+  cring_paths.
 Qed.
 
 Lemma E_disc_scal (pmf : nat -> R) (n : nat) (c : R) (f : nat -> R)
@@ -56,7 +56,7 @@ Lemma E_disc_scal (pmf : nat -> R) (n : nat) (c : R) (f : nat -> R)
 Proof.
   unfold E_disc.
   refine (sum_eq _ (fun i => c * (f i * pmf i)) n (fun i _ => _) @ sum_f_R0_scal _ n c).
-  ring_paths.
+  cring_paths.
 Qed.
 
 Lemma E_disc_linear (pmf : nat -> R) (n : nat) (f g : nat -> R) (a b : R)
@@ -72,7 +72,7 @@ Proof. exact (sum_f_R0_scal pmf n c). Qed.
 
 Lemma E_disc_const (pmf : nat -> R) (n : nat) (c : R)
   : sum_f_R0 pmf n = 1 -> E_disc pmf n (fun _ => c) = c.
-Proof. intro h. rewrite E_disc_const_gen, h. ring_paths. Qed.
+Proof. intro h. rewrite E_disc_const_gen, h. cring_paths. Qed.
 
 Lemma E_disc_nonneg (pmf : nat -> R) (n : nat) (g : nat -> R)
   : (forall i, (i <= n)%nat -> 0 ≤ pmf i)
@@ -97,11 +97,11 @@ Proof.
             (fun i => INR i * INR i
                       + ((- (2 * E_disc pmf n (fun i => INR i))) * INR i
                          + E_disc pmf n (fun i => INR i) * E_disc pmf n (fun i => INR i)))
-            (fun i _ => _) @ _); [ring_paths |].
+            (fun i _ => _) @ _); [cring_paths |].
   refine (E_disc_add _ _ _ _
           @ ap (plus _) (E_disc_add _ _ _ _
                          @ ap011 plus (E_disc_scal _ _ _ _) (E_disc_const _ _ _ Hs)) @ _).
-  change (E_disc pmf n INR) with (E_disc pmf n (fun i => INR i)). ring_paths.
+  change (E_disc pmf n INR) with (E_disc pmf n (fun i => INR i)). cring_paths.
 Qed.
 
 Lemma Var_disc_nonneg (pmf : nat -> R) (n : nat)

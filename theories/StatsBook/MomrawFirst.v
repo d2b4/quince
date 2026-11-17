@@ -15,8 +15,8 @@
     docs/sources/licenses/StatProofBook.md. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Ring Order.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic.
+From Quince.Reals Require Import Axioms Order.
 Local Open Scope hierarchy_scope.
 
 (** The first raw moment E[(X-0)^1] simplifies to E[X].
@@ -26,5 +26,5 @@ Definition momraw1 (E_X : R) : R := E_X - 0.
 Theorem momraw_1st : forall E_X : R,
   momraw1 E_X = E_X.
 Proof.
-  intros ?. unfold momraw1. ring_paths.
+  intros ?. unfold momraw1. cring_paths.
 Qed.

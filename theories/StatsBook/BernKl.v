@@ -14,7 +14,7 @@
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Ring.
+From Quince.Reals Require Import Axioms.
 From Quince.Analysis Require Import Exp Ln.
 From Quince.StatsBook Require Import StatsLibBern.
 Local Open Scope hierarchy_scope.

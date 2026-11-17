@@ -15,8 +15,8 @@
     docs/sources/licenses/StatProofBook.md. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Ring Order.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic.
+From Quince.Reals Require Import Axioms Order.
 From Quince.StatsBook Require Import StatsLibCov.
 Local Open Scope hierarchy_scope.
 
@@ -33,5 +33,5 @@ Theorem cov_tot : forall E_XY E_X E_Y E_CovXYZ E_EXYZ_EYZZ E_EXZ E_EYZ : R,
   E_XY = E_CovXYZ + E_EXYZ_EYZZ ->
   cov E_XY E_X E_Y = E_CovXYZ + cov E_EXYZ_EYZZ E_EXZ E_EYZ.
 Proof.
-  intros. unfold cov. rewrite X, X0, X1. ring_paths.
+  intros. unfold cov. rewrite X, X0, X1. cring_paths.
 Qed.

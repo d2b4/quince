@@ -15,9 +15,9 @@
     docs/sources/licenses/StatProofBook.md. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
-From Quince.Hierarchy Require Import List ListTheory Operations Notations.
+From Quince.Hierarchy Require Import List ListTheory Operations Notations CFieldTactic.
 From Quince.Combinatorics Require Import ListSum ListSumMap ListMap2.
-From Quince.Reals Require Import Axioms Ring Order.
+From Quince.Reals Require Import Axioms Order.
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
@@ -57,5 +57,5 @@ Proof.
   refine (ap list_sum (list_map2_map mult (fun w => w / evidence likelihoods priors) _ _) @ _).
   refine (list_sum_map_mult_r (/ evidence likelihoods priors) idmap _ @ _).
   rewrite (list_map_id idmap _ (fun _ _ => idpath)).
-  unfold evidence, joints in *. field_lra.
+  unfold evidence, joints in *. cfield_lra.
 Qed.

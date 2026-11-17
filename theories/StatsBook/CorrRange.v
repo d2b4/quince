@@ -15,8 +15,8 @@
     docs/sources/licenses/StatProofBook.md. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities.
 Local Open Scope hierarchy_scope.
 
 Theorem corr_range : forall rho : R,
@@ -32,10 +32,10 @@ Proof.
     + (* rho < neg 1 *)
       pose proof (Rmult_lt_compat_l 2 rho (neg 1) Rlt_0_2 Hneg) as Hm.
       assert (Hm' : 2 * rho < neg 2).
-      { assert (p : 2 * neg 1 = neg 2) by ring_paths. rewrite <- p. exact Hm. }
+      { assert (p : 2 * neg 1 = neg 2) by cring_paths. rewrite <- p. exact Hm. }
       pose proof (Rplus_lt_compat_l 2 (2 * rho) (neg 2) Hm') as Ha.
       assert (Ha' : 2 + 2 * rho < 0).
-      { assert (p : 2 + neg 2 = 0) by ring_paths. rewrite <- p. exact Ha. }
+      { assert (p : 2 + neg 2 = 0) by cring_paths. rewrite <- p. exact Ha. }
       exact (Empty_rec (Rlt_not_le (2 + 2 * rho) 0 Ha' H1)).
   - (* rho ≤ 1 *)
     destruct (Rle_lt_dec rho 1) as [H | Hneg].
@@ -43,12 +43,12 @@ Proof.
     + (* 1 < rho *)
       pose proof (Rmult_lt_compat_l 2 1 rho Rlt_0_2 Hneg) as Hm.
       assert (Hm' : 2 < 2 * rho).
-      { assert (p : 2 * 1 = 2) by ring_paths.
+      { assert (p : 2 * 1 = 2) by cring_paths.
         exact (transport (fun w => w < 2 * rho) p Hm). }
       pose proof (Rplus_lt_compat_l (neg (2 * rho)) 2 (2 * rho) Hm') as Ha.
       assert (Ha' : 2 - 2 * rho < 0).
-      { assert (pA : neg (2 * rho) + 2 = 2 - 2 * rho) by ring_paths.
-        assert (pB : neg (2 * rho) + 2 * rho = 0) by ring_paths.
+      { assert (pA : neg (2 * rho) + 2 = 2 - 2 * rho) by cring_paths.
+        assert (pB : neg (2 * rho) + 2 * rho = 0) by cring_paths.
         rewrite <- pA. rewrite <- pB. exact Ha. }
       exact (Empty_rec (Rlt_not_le (2 - 2 * rho) 0 Ha' H2)).
 Qed.

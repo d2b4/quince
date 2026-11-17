@@ -12,8 +12,8 @@
     docs/sources/licenses/StatProofBook.md. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Derived Ring Order.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order.
 Local Open Scope hierarchy_scope.
 
 Theorem bonf_ineq : forall P_A P_B P_AB P_AuB : R,
@@ -26,8 +26,8 @@ Proof.
   (* H2 : P_A + P_B - P_AB ≤ 1 *)
   assert (H3 : (P_A + P_B - P_AB) + (P_AB - 1) ≤ 1 + (P_AB - 1)).
   { apply (Rplus_le_compat_r (P_A + P_B - P_AB) 1 (P_AB - 1) H2). }
-  assert (Hl : (P_A + P_B - P_AB) + (P_AB - 1) = P_A + P_B - 1) by ring_paths.
-  assert (Hr : 1 + (P_AB - 1) = P_AB) by ring_paths.
+  assert (Hl : (P_A + P_B - P_AB) + (P_AB - 1) = P_A + P_B - 1) by cring_paths.
+  assert (Hr : 1 + (P_AB - 1) = P_AB) by cring_paths.
   exact (transport (fun y => P_A + P_B - 1 ≤ y) Hr
            (transport (fun x => x ≤ 1 + (P_AB - 1)) Hl H3)).
 Qed.

@@ -22,8 +22,8 @@
     docs/sources/licenses/StatProofBook.md. *)
 
 From HoTT Require Import Basics.
-From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Ring Order Inequalities.
+From Quince.Hierarchy Require Import Operations Notations CFieldTactic.
+From Quince.Reals Require Import Axioms Order Inequalities.
 From Quince.Analysis Require Import Exp Rpower.
 From Quince.StatsBook Require Import RsqMll.
 Local Open Scope hierarchy_scope.
@@ -32,5 +32,5 @@ Theorem snr_mll (n ESS RSS TSS : R) :
   TSS = ESS + RSS -> 0 < n -> 0 < RSS -> 0 < TSS ->
   ESS / RSS = Rpower (exp (mll_rss n RSS - mll_rss n TSS)) (2 / n) - 1.
 Proof.
-  intros HT hn hR hT. rewrite (rpower_exp_dmll n RSS TSS hn hR hT). destruct HT^. field_lra.
+  intros HT hn hR hT. rewrite (rpower_exp_dmll n RSS TSS hn hR hT). destruct HT^. cfield_lra.
 Qed.

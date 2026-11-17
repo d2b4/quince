@@ -11,8 +11,8 @@
     docs/sources/licenses/StatProofBook.md. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Ring Order Inequalities.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Order Inequalities.
 From Quince.Analysis Require Import Exp Ln.
 Local Open Scope hierarchy_scope.
 
@@ -32,8 +32,8 @@ Proof.
             @ _
             @ ap (fun w => BF * (w + P_m2)) Hodds^
             @ ap (fun w => BF * w) Hsum
-            @ _); ring_paths. }
-  refine (_ @ ap (fun w => w / (BF + one)) Hmul). field_lra.
+            @ _); cring_paths. }
+  refine (_ @ ap (fun w => w / (BF + one)) Hmul). cfield_lra.
 Qed.
 
 (** In terms of the log Bayes factor: BF = exp LBF. *)

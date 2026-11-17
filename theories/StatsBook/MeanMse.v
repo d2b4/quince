@@ -15,8 +15,8 @@
     docs/sources/licenses/StatProofBook.md. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities.
 From Quince.StatsBook Require Import StatsLibCov.
 Local Open Scope hierarchy_scope.
 
@@ -28,7 +28,7 @@ Example mse_at_unfold (a b c : R) : mse_at a b c = a - 2 * c * b + c * c := idpa
 Theorem mean_mse_decomp : forall E_X2 E_X c : R,
   mse_at E_X2 E_X c = variance E_X2 E_X + (c - E_X) * (c - E_X).
 Proof.
-  intros. unfold mse_at, variance. ring_paths.
+  intros. unfold mse_at, variance. cring_paths.
 Qed.
 
 Theorem mean_mse_minimizer : forall E_X2 E_X c : R,
@@ -39,5 +39,5 @@ Proof.
             (Rle_rewrite_r (mean_mse_decomp E_X2 E_X c)^ _)).
   refine (Rle_rewrite_l _
             (Rplus_le_compat_l (variance E_X2 E_X) 0 _ (Rle_0_sqr (c - E_X)))).
-  ring_paths.
+  cring_paths.
 Qed.

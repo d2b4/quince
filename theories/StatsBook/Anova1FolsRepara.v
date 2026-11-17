@@ -16,9 +16,9 @@
     docs/sources/licenses/StatProofBook.md. *)
 
 From HoTT Require Import Basics.
-From Quince.Hierarchy Require Import List Notations.
+From Quince.Hierarchy Require Import List Notations CRingTactic.
 From Quince.Combinatorics Require Import ListSum ListSumMap ListConcat.
-From Quince.Reals Require Import Axioms Ring.
+From Quince.Reals Require Import Axioms.
 From Quince.StatsBook Require Import StatsLibList Anova1Fols.
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
@@ -38,7 +38,7 @@ Example delta_hat_nil (g : list R) : delta_hat nil g = mean g - 0 / 0 := idpath.
     estimate. *)
 Lemma mu_hat_plus_delta_hat (groups : list (list R)) (g : list R)
   : mu_hat groups + delta_hat groups g = mean g.
-Proof. unfold mu_hat, delta_hat. ring_paths. Qed.
+Proof. unfold mu_hat, delta_hat. cring_paths. Qed.
 
 (** The residual sum of squares of the reparametrized fit,
     `Σᵢ Σⱼ (yᵢⱼ - μ̂ - δ̂ᵢ)²`. *)
@@ -66,7 +66,7 @@ Proof.
   unfold rss_repara, within_ss.
   refine (list_sum_map_ext _ _ groups (fun g _ => _)).
   unfold sse. refine (list_sum_map_ext _ _ g (fun y _ => _)).
-  unfold mu_hat, delta_hat. ring_paths.
+  unfold mu_hat, delta_hat. cring_paths.
 Qed.
 
 (** P377, part 2: F in the reparametrized estimates is F from the
@@ -79,7 +79,7 @@ Proof.
                        / (within_ss groups
                           / (INR (length (list_concat groups)) - INR (length groups))))
             (list_sum_map_ext _ _ groups (fun g _ => _))).
-  unfold delta_hat. ring_paths.
+  unfold delta_hat. cring_paths.
 Qed.
 
 (** With part 1, the two OLS forms of F agree. *)

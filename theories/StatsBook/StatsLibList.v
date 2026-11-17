@@ -12,9 +12,9 @@
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Hierarchy Require Import List ListTheory Operations Notations
-  Monoid Ring OrderedRing.
+  Monoid Ring OrderedRing CRingTactic CFieldTactic.
 From Quince.Combinatorics Require Import ListSum ListSumMap ListConcat.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Archimedean.
+From Quince.Reals Require Import Axioms Order Inequalities Archimedean.
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
@@ -43,15 +43,15 @@ Proof. exact (INR_lt O (length l)). Qed.
 Lemma list_sum_map_sub_const (l : list R) (m : R)
   : list_sum (list_map (fun x => x - m) l) = list_sum l - INR (length l) * m.
 Proof.
-  induction l as [| x l IH]; [change (0 = 0 - 0 * m); ring_paths |].
-  cbn [list_map length]. rewrite !list_sum_cons, IH, INR_S. ring_paths.
+  induction l as [| x l IH]; [change (0 = 0 - 0 * m); cring_paths |].
+  cbn [list_map length]. rewrite !list_sum_cons, IH, INR_S. cring_paths.
 Qed.
 
 Lemma list_sum_centered_zero (l : list R)
   : (0 < length l)%nat -> list_sum (list_map (fun x => x - mean l) l) = 0.
 Proof.
   intro H. pose proof (INR_length_pos l H) as Hn.
-  rewrite list_sum_map_sub_const. unfold mean. field_lra.
+  rewrite list_sum_map_sub_const. unfold mean. cfield_lra.
 Qed.
 
 (** * 3. Sums of squared errors *)
@@ -71,8 +71,8 @@ Lemma sse_shift (l : list R) (c m : R)
               - 2 * (c - m) * list_sum (list_map (fun x => x - m) l).
 Proof.
   induction l as [| x l IH];
-    [change (0 = 0 + 0 * (c - m) * (c - m) - 2 * (c - m) * 0); ring_paths |].
-  cbn [list_map length]. rewrite !sse_cons, !list_sum_cons, IH, INR_S. ring_paths.
+    [change (0 = 0 + 0 * (c - m) * (c - m) - 2 * (c - m) * 0); cring_paths |].
+  cbn [list_map length]. rewrite !sse_cons, !list_sum_cons, IH, INR_S. cring_paths.
 Qed.
 
 Lemma sse_decomp_mean (l : list R) (c : R)
@@ -80,7 +80,7 @@ Lemma sse_decomp_mean (l : list R) (c : R)
     -> sse c l = sse (mean l) l + INR (length l) * (c - mean l) * (c - mean l).
 Proof.
   intro H.
-  rewrite (sse_shift l c (mean l)), list_sum_centered_zero; [ring_paths | exact H].
+  rewrite (sse_shift l c (mean l)), list_sum_centered_zero; [cring_paths | exact H].
 Qed.
 
 (** * 4. One-way ANOVA sums of squares *)

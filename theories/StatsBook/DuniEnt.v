@@ -12,8 +12,8 @@
     docs/sources/licenses/StatProofBook.md. *)
 
 From HoTT Require Import Basics.
-From Quince.Hierarchy Require Import Notations.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Sum.
+From Quince.Hierarchy Require Import Notations CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Order Inequalities Sum.
 From Quince.Analysis Require Import Ln.
 From Quince.StatsBook Require Import StatsLibEntropy DuniPmf.
 Local Open Scope hierarchy_scope.
@@ -21,7 +21,7 @@ Local Open Scope hierarchy_scope.
 (** ln (1 / (n + 1)) = - ln (n + 1). *)
 Lemma ln_duni_pmf (n k : nat) : ln (duni_pmf n k) = - ln (INR (S n)).
 Proof.
-  unfold duni_pmf. rewrite (ln_div _ _ Rlt_0_1 (INR_S_pos n)), ln_1. ring_paths.
+  unfold duni_pmf. rewrite (ln_div _ _ Rlt_0_1 (INR_S_pos n)), ln_1. cring_paths.
 Qed.
 
 (** The cross-entropy of any distribution against the uniform one. *)
@@ -31,7 +31,7 @@ Proof.
   intro Hs. unfold H_cross_disc.
   rewrite (sum_eq _ (fun i => - ln (INR (S n)) * f i) n
              (fun i _ => ap (fun w => f i * w) (ln_duni_pmf n i) @ Rmult_comm _ _)).
-  rewrite sum_f_R0_scal, Hs. ring_paths.
+  rewrite sum_f_R0_scal, Hs. cring_paths.
 Qed.
 
 Theorem duni_ent (n : nat) : H_disc (duni_pmf n) n = ln (INR (S n)).
@@ -39,5 +39,5 @@ Proof.
   pose proof (INR_S_pos n) as Hn. unfold H_disc.
   rewrite (sum_eq _ (fun _ => duni_pmf n O * - ln (INR (S n))) n
              (fun i _ => ap (fun w => duni_pmf n i * w) (ln_duni_pmf n i))).
-  rewrite sum_cte. unfold duni_pmf. field_lra.
+  rewrite sum_cte. unfold duni_pmf. cfield_lra.
 Qed.

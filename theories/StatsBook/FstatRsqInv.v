@@ -40,8 +40,8 @@
     docs/sources/licenses/StatProofBook.md. *)
 
 From HoTT Require Import Basics Spaces.Nat.Core.
-From Quince.Hierarchy Require Import List Notations.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Derived.
+From Quince.Hierarchy Require Import List Notations CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Order Inequalities Derived.
 From Quince.StatsBook Require Import StatsLibList StatsLibRatios FstatRsq
   MeanMinimizesSse.
 Local Open Scope hierarchy_scope.
@@ -67,8 +67,8 @@ Example tss_nil : tss nil = 0 := idpath.
 (** The data [1, 3] have mean [2] and total sum of squares [2]. *)
 Example tss_one_three : tss (1 :: (1 + 1 + 1) :: nil) = 1 + 1.
 Proof.
-  unfold tss, sse, mean. cbn. field_paths.
-  apply Rlt_Req_neq'. exact Rlt_0_2.
+  unfold tss, sse, mean. cbn. cfield_paths.
+  apply Rlt_neq. rewrite Rplus_0_r. exact Rlt_0_2.
 Qed.
 
 (** * 2. The constant-only model *)
@@ -96,13 +96,11 @@ Theorem rsq_fstat (R2 n p : R)
   : R2 < 1 -> 0 < n - p -> 0 < p - 1
     -> R2 = 1 - 1 / (fstat_from_rsq R2 n p * ((p - 1) / (n - p)) + 1).
 Proof.
-  intros h1 hnp hp. unfold fstat_from_rsq. field_paths.
-  pose proof (Rlt_minus_pos _ _ h1) as h2. repeat split.
-  - apply Rlt_Req_neq'; exact hnp.
-  - apply Rlt_Req_neq'; exact h2.
-  - apply Rlt_Req_neq'; exact hp.
-  - assert (e : R2 + (1 - R2) = 1) by ring_paths. rewrite e.
-    apply Rlt_Req_neq'. exact Rlt_0_1.
+  intros h1 hnp hp. unfold fstat_from_rsq.
+  pose proof (Rlt_minus_pos _ _ h1) as h2.
+  assert (e : R2 / (p - 1) / ((1 - R2) / (n - p)) * ((p - 1) / (n - p)) + 1
+              = 1 / (1 - R2)) by cfield_lra.
+  rewrite e. cfield_lra.
 Qed.
 
 (** P442, part 2, for [F] and [R²] through [TSS] and [RSS]. *)

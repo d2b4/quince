@@ -15,8 +15,8 @@
     docs/sources/licenses/StatProofBook.md. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Ring Order.
+From Quince.Hierarchy Require Import Operations Notations CFieldTactic.
+From Quince.Reals Require Import Axioms Order.
 Local Open Scope hierarchy_scope.
 
 Theorem slr_corr : forall (r_xy s_x s_y s_xy beta1_hat : R),
@@ -26,5 +26,5 @@ Theorem slr_corr : forall (r_xy s_x s_y s_xy beta1_hat : R),
   r_xy = (s_x / s_y) * beta1_hat.
 Proof.
   intros r_xy s_x s_y s_xy beta1_hat Hsx Hsy Hbeta Hsxy.
-  rewrite Hbeta, Hsxy. field_lra.
+  rewrite Hbeta, Hsxy. cfield_lra.
 Qed.
