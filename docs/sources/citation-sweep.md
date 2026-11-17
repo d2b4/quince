@@ -341,15 +341,12 @@ or a trivial restatement of a present result, which its mark names.
 
 ### Proposed rows, for the owner
 
-- Section 31, after Homotopy groups (d3d): the Hopf invariant of a map
-  `S²ⁿ⁻¹ → Sⁿ`, through cup products on cohomology, and for even `n` the
-  Whitehead square `[ιₙ, ιₙ]` of Hopf invariant 2, so not zero, which
-  (d3d) needs to rule out H-space structures on even spheres. Brunerie,
-  *On the homotopy groups of spheres in homotopy type theory*, thesis,
-  arXiv 1606.05916v1, Section 5.4, Proposition 5.4.4, p. 115 (proposed
-  2026-11-16, while adding the rows named below).
+None. The last proposal, the Hopf invariant of a map `S²ⁿ⁻¹ → Sⁿ` and the
+Whitehead square `[ιₙ, ιₙ]` of Hopf invariant 2 for even `n` (Brunerie,
+arXiv 1606.05916v1, Proposition 5.4.4, p. 115), was approved by the owner on
+2026-11-16 and is now the map row Homotopy groups (d3e) (section 31).
 
-The five proposals listed here before it were approved by the owner on
+The five proposals listed here before that one were approved by the owner on
 2026-11-16. They are now the map rows Integration on `R`ⁿ (a3c)
 (section 13), Kan fibrations of cubical sets (g) (section 17), Liouville
 (b2c) (section 25), Homotopy groups (d3d) (section 31) and H-spaces (b4)
