@@ -5075,6 +5075,19 @@ work, so check them before use.
 `NatDouble`'s `nat_split`, so the halving laws hold by unfolding and
 no division is needed; odd is `nat_cong 2 x 1`, one equation.
 
+**Landed** (2026-11-17): (e4d1a), as `Combinatorics/Lucas`
+(`nat_choose_absorb`, `nat_choose_prime_divides`, `nat_choose_shift`,
+`nat_choose_lucas_digit`, `nat_choose_lucas_divmod`, `lucas_prod`,
+`nat_choose_lucas`). As in (e4d1), no factorials: `p ∣ C(p, j)` for `0
+< j < p` from `(j + 1)·C(n + 1, j + 1) = (n + 1)·C(n, j)` and
+`NatCoprime`'s `nat_coprime_divides_mul`, then `C(N + p, K) ≡ C(N, K)`
+for `K < p` and `C(N + p, K + p) ≡ C(N, K + p) + C(N, K)` together by
+induction on `N`, and Lemma B.1 by induction on `m`. HoTT's `nat_mul`
+recurses on its first argument, so `S m * p` reduces to `p + m * p`
+and Lemma B.1 is stated as the source writes it, `m * p + m0`.
+Theorem B.2 at p. 35:38 omits `v₀ < p` from its hypothesis; it is
+needed.
+
 **Landed** (2026-10-31): (e4d2), as `Logic/DioBinomial`
 (`binom_low`, `binom_low_succ`, `binom_expand`, `nat_choose_le_pow`,
 `nat_choose_lt_pow`, `digit_bound`, `digit_unique`, `binom_digit`,
