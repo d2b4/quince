@@ -67,6 +67,17 @@ used by existence and move to (b2). `cring_paths` fails over `poly K` on
 a goal with one atom, such as `f = f * 1 + 0` (pitfalls, ring-paths);
 the empty shape closes with `monoid_unit_r`.
 
+**(b2) landed** on 2026-11-17 as `Algebra/PartialFractionsUnique`. Names
+as proposed for lemmas 4, 6, 12, 13 and 14 (`pfrac_unique_consts`), with
+`pfrac_degs l As` for "`deg Aⱼ < mⱼ` and `As` of the length of `l`",
+`pfrac_degs_nums` from `pfrac_fits`, and `pfrac_exists_unique`: any
+decomposition is the one `pfrac_exists` computes. Lemma 7
+(`ismonicdeg_mult` and the rest) is not needed: `(x − λ)ᵐ` cancels one
+factor at a time through `monic_mult_vanish`. It moves to (b3), whose
+lemma 17 uses it. Lemmas 4, 6 and `pfrac_num_inj` are stated over a
+commutative ring; 12 divides by `P(λ)`, so it and 13 are over a
+decidable field.
+
 Ready: its one prerequisite, section 10's
 "Elementary number theory II (a)", is present (`Algebra/PolyRoots`).
 
