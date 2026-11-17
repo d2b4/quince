@@ -23,11 +23,11 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core Universes.TruncType Universes.HProp
-  Universes.HSet Colimits.Quotient Spaces.Nat.Core.
+From HoTT Require Import Basics Types Truncations.Core Universes.HSet Colimits.Quotient
+  Spaces.Nat.Core.
 From Quince.Categories Require Import Category Functor Iso FullyFaithful.
 From Quince.Logic Require Import Syntax RegularSyntax RegularCalculus RegularFunctional
-  RegularCompose RegularSynCat RegularClasses.
+  RegularSynCat RegularClasses.
 
 (** * 1. The precategory of classes *)
 

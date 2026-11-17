@@ -37,7 +37,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import Operations Notations FinSets List.
-From Quince.TypeTheory Require Import Binding Substitution.
+From Quince.TypeTheory Require Import Binding.
 From Quince.Logic Require Import Syntax Fragments SequentG3 CutAdmissible
   KripkeModel KripkeSound UniversalModel KripkeComplete StandardComplete.
 Local Open Scope hierarchy_scope.

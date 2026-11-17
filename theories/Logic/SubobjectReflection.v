@@ -44,7 +44,6 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Notations.
 From Quince.Categories Require Import Category Functor NaturalTransformation Adjunction Comma
   Equalizer Terminal CartesianMorphism CodomainFibration.
 From Quince.Logic Require Import Subobject SubobjectPullback SubobjectImage SubobjectStable

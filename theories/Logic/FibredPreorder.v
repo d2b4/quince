@@ -35,8 +35,7 @@
 
 From HoTT Require Import Basics Truncations.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders.
-From Quince.Categories Require Import Category Functor CartesianMorphism Fibration
-  FunctorUnitors.
+From Quince.Categories Require Import Category Functor CartesianMorphism Fibration.
 From Quince.Logic Require Import Hyperdoctrine.
 
 Local Open Scope hierarchy_scope.

@@ -35,14 +35,12 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core Colimits.Quotient Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinBlocks.
-From Quince.TypeTheory Require Import Binding.
-From Quince.Categories Require Import Category Functor FullyFaithful Terminal Equalizer
-  MonicEpi FullyFaithfulPullbacks.
+From Quince.Categories Require Import Category Functor Equalizer MonicEpi
+  FullyFaithfulPullbacks.
 From Quince.Logic Require Import Syntax RegularSyntax RegularCalculus RegularBlock
-  RegularFunctional RegularCompose RegularSynCat RegularProduct RegularPullback RegularMonic RegularCoverEpi
-  Subobject RegularEpi RegularImage RegularMere RegularCategory RegularSynRegular
-  RegularMereTransfer RegularClasses RegularClassCat RegularClassLimits.
+  RegularCompose RegularSynCat RegularProduct RegularPullback RegularMonic
+  RegularCoverEpi Subobject RegularEpi RegularImage RegularMere RegularCategory
+  RegularSynRegular RegularMereTransfer RegularClasses RegularClassCat RegularClassLimits.
 
 Local Notation F T := (rt_cls_functor T).
 

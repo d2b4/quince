@@ -150,6 +150,11 @@ is written and when to add one.
   append the file's original import lines before `Set Printing All. Print All.` in
   both copies: otherwise a name from a module no longer imported prints qualified
   (`Iso.Iso` for `Iso`) and every such file shows a difference that is only printing.
+  `Print All` gives types only: append `Print` of each name it lists to see bodies.
+  In section 19 two imports compiled alone and together but changed a body: without
+  HoTT's `Types`, `RegularMereTransfer` again found `istrunc_forall`; without
+  `Hierarchy.Orders`, `SubobjectFibres` found `istrunc_paths` where it had found the
+  class field `equivrel_mere`, though its `.glob` names nothing of `Orders` (2026-11-17).
 - "Could not find an instance for DecidablePaths (X + Unit)" with
   `DecidablePaths X` in context, for `X : Type`: the kernel's `decidablepaths_sum` is
   stated at `Type0`, so search finds nothing for a sum over a type in a higher universe,

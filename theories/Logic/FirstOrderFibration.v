@@ -50,9 +50,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Truncations.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders.
-From Quince.Categories Require Import Category Functor BinProduct Terminal CartesianMorphism
-  Fibration.
+From Quince.Hierarchy Require Import Operations Notations.
+From Quince.Categories Require Import Category Functor BinProduct Terminal Fibration.
 From Quince.Logic Require Import HeytingPreorder Hyperdoctrine HyperdoctrineLaws FibredPreorder.
 
 Local Open Scope hierarchy_scope.

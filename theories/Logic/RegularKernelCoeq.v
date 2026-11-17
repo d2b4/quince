@@ -30,10 +30,10 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core Colimits.Quotient.
-From Quince.Categories Require Import Category MonicEpi Equalizer Coequalizer Terminal.
-From Quince.Logic Require Import Syntax RegularCalculus RegularSynCat RegularTerminal RegularPullback
-  RegularMonic RegularCoverEpi RegularSynRegular Subobject RegularEpi RegularImage RegularCategory
-  RegularMere KernelPairImage.
+From Quince.Categories Require Import Category MonicEpi Equalizer Coequalizer.
+From Quince.Logic Require Import Syntax RegularCalculus RegularSynCat RegularTerminal
+  RegularPullback RegularMonic RegularCoverEpi RegularSynRegular Subobject RegularImage
+  RegularCategory RegularMere KernelPairImage.
 
 (** * 1. Kernel pairs of a composite with a monic *)
 

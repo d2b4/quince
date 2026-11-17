@@ -38,10 +38,10 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import FinSets FinSnoc FinBlocks List.
+From Quince.Hierarchy Require Import FinSets FinBlocks List.
 From Quince.TypeTheory Require Import Binding Substitution.
-From Quince.Logic Require Import Syntax NaturalDeduction TarskiModel
-  TarskiSound TarskiFull Robinson RobinsonModel RobinsonChurch SigmaCompleteness.
+From Quince.Logic Require Import Syntax NaturalDeduction TarskiSound TarskiFull Robinson
+  RobinsonModel RobinsonChurch SigmaCompleteness.
 
 Local Open Scope nat_scope.
 Local Open Scope list_scope.

@@ -39,12 +39,12 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Operations Notations Orders.
-From Quince.Categories Require Import Category Functor Terminal BinProduct Fibration.
-From Quince.Logic Require Import Subobject SubobjectPullback SubobjectImage SubobjectExists
-  SubobjectFibration RegularCategory RegularCoproducts RegularSimple ExtensionSquare
-  Hyperdoctrine FibredPreorder FirstOrderFibration SubobjectFibres.
+From HoTT Require Import Basics.
+From Quince.Hierarchy Require Import Notations Orders.
+From Quince.Categories Require Import Category Terminal.
+From Quince.Logic Require Import Subobject SubobjectExists SubobjectFibration
+  RegularCategory RegularCoproducts RegularSimple ExtensionSquare Hyperdoctrine
+  FibredPreorder FirstOrderFibration SubobjectFibres.
 
 Local Open Scope hierarchy_scope.
 

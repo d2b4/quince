@@ -35,7 +35,7 @@
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import Notations.
 From Quince.Categories Require Import Category MonicEpi Terminal BinProduct Equalizer LimitMonic.
-From Quince.Logic Require Import Subobject SubobjectPullback SubobjectExists SubobjectStable
+From Quince.Logic Require Import Subobject SubobjectPullback SubobjectExists
   RegularCategory SubobjectMonic RegularCoproducts.
 Local Open Scope hierarchy_scope.
 

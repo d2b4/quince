@@ -25,13 +25,13 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import FinSets Operations Notations Orders.
-From Quince.TypeTheory Require Import Binding Substitution.
+From HoTT Require Import Basics Truncations.Core.
+From Quince.Hierarchy Require Import Operations Notations Orders.
+From Quince.TypeTheory Require Import Binding.
 From Quince.Categories Require Import Category Terminal.
-From Quince.Logic Require Import Syntax FirstOrderSyntax FirstOrderCalculus
-  Subobject FinitePowers ExtensionSquare TermInterp HeytingPreorder Hyperdoctrine HyperdoctrineLaws
-  HyperdoctrineSemantics HyperdoctrineSoundness ClassifyingFibration FibredModel.
+From Quince.Logic Require Import Syntax FirstOrderSyntax FirstOrderCalculus Subobject
+  FinitePowers ExtensionSquare HeytingPreorder Hyperdoctrine HyperdoctrineLaws
+  HyperdoctrineSemantics HyperdoctrineSoundness FibredModel.
 
 Local Open Scope hierarchy_scope.
 

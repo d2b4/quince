@@ -41,8 +41,8 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import FinSets List ListLength ListPairs.
+From HoTT Require Import Basics.
+From Quince.Hierarchy Require Import FinSets List ListLength.
 From Quince.Logic Require Import SortedRegularSyntax.
 Local Open Scope list_scope.
 

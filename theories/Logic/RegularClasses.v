@@ -22,9 +22,9 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core Universes.TruncType Universes.HProp
+From HoTT Require Import Basics Types Truncations.Core Universes.TruncType
   Colimits.Quotient Spaces.Nat.Core.
-From Quince.Logic Require Import Syntax RegularSyntax RegularCalculus RegularBlock RegularFunctional
+From Quince.Logic Require Import Syntax RegularSyntax RegularCalculus RegularFunctional
   RegularCompose RegularLaws.
 
 (** * 1. Formulas up to provable equivalence *)

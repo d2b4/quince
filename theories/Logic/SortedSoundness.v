@@ -39,9 +39,9 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets List ListPairs Notations.
-From Quince.Categories Require Import Category Terminal.
+From HoTT Require Import Basics Types.
+From Quince.Hierarchy Require Import FinSets List Notations.
+From Quince.Categories Require Import Category.
 From Quince.Logic Require Import Subobject SubobjectPullback SubobjectImage SubobjectExists
   SubobjectStable RegularCategory FinitePowers ExtensionSquare SortedRegularSyntax
   SortedRegularCalculus SortedSemantics SortedSubstitution.

@@ -35,9 +35,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders.
-From Quince.Categories Require Import Category Functor MonicEpi BinProduct Equalizer
-  CartesianMorphism Fibration.
+From Quince.Hierarchy Require Import Notations Orders.
+From Quince.Categories Require Import Category MonicEpi BinProduct Equalizer.
 From Quince.Logic Require Import Subobject SubobjectPullback SubobjectExists SubobjectMonic
   SubobjectFibration RegularCoproducts Hyperdoctrine FibredPreorder.
 

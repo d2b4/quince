@@ -27,9 +27,9 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Operations Notations Orders.
+From Quince.Hierarchy Require Import Operations.
 From Quince.Categories Require Import Category BinProduct Exponential CartesianClosed.
-From Quince.Logic Require Import HeytingPreorder Hyperdoctrine Tripos GenericPredicate
+From Quince.Logic Require Import Hyperdoctrine Tripos GenericPredicate
   PowersetHyperdoctrine SetPullback SetIndexedTripos.
 
 Local Open Scope hierarchy_scope.

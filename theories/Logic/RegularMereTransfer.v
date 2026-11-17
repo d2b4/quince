@@ -26,8 +26,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Categories Require Import Category Functor FullyFaithful Terminal Equalizer
-  Coequalizer MonicEpi FullyFaithfulPullbacks.
+From Quince.Categories Require Import Category Functor FullyFaithful
+  FullyFaithfulPullbacks.
 From Quince.Logic Require Import Subobject RegularEpi RegularImage RegularMere.
 
 Section Transfer.

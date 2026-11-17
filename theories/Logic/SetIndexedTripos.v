@@ -33,8 +33,8 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Operations Notations Orders.
+From HoTT Require Import Basics.
+From Quince.Hierarchy Require Import Operations Notations.
 From Quince.Categories Require Import Category.
 From Quince.Logic Require Import HeytingPreorder Hyperdoctrine GenericPredicate SetPullback.
 

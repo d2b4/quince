@@ -29,12 +29,12 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets List Notations.
-From Quince.Categories Require Import Category Terminal.
-From Quince.Logic Require Import Subobject SubobjectPullback SubobjectImage SubobjectExists
-  SubobjectStable RegularCategory FinitePowers ExtensionSquare SortedRegularSyntax
-  SortedRegularCalculus SortedSemantics.
+From HoTT Require Import Basics.
+From Quince.Hierarchy Require Import List Notations.
+From Quince.Categories Require Import Category.
+From Quince.Logic Require Import Subobject SubobjectPullback SubobjectExists
+  RegularCategory FinitePowers ExtensionSquare SortedRegularSyntax SortedRegularCalculus
+  SortedSemantics.
 
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.

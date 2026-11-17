@@ -27,12 +27,10 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Operations Notations Orders LatticeOrder Heyting
-  CompleteLattice.
-From Quince.Categories Require Import Category.
-From Quince.Logic Require Import HeytingPreorder Hyperdoctrine GenericPredicate
-  FamilyHyperdoctrine SetTripos SetPullback SetIndexedTripos SetTriposHyperdoctrine.
+From HoTT Require Import Basics.
+From Quince.Hierarchy Require Import Operations Heyting CompleteLattice.
+From Quince.Logic Require Import HeytingPreorder Hyperdoctrine FamilyHyperdoctrine
+  SetTripos SetPullback SetIndexedTripos SetTriposHyperdoctrine.
 
 Local Open Scope hierarchy_scope.
 

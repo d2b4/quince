@@ -19,10 +19,10 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core.
+From HoTT Require Import Basics.
 From Quince.Hierarchy Require Import Notations.
-From Quince.Categories Require Import Category Functor FullyFaithful MonicEpi
-  FullyFaithfulLimits FullyFaithfulPullbacks.
+From Quince.Categories Require Import Category Functor FullyFaithfulLimits
+  FullyFaithfulPullbacks.
 From Quince.Logic Require Import Subobject SubobjectImage.
 
 Local Open Scope hierarchy_scope.
