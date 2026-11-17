@@ -619,8 +619,19 @@ variables.
 only) and `Analysis/MultiSubst` (`mps_subst`, `mps_subst_trunc`,
 `mps_subst_local`, `mps_subst_le`). The map row (d4) takes the rest of
 lemmas 6 and 7: `mvar`, `mhom_mpower_sum` and `mps_subst_var`, with
-lemma 8. `mps_subst_var` needs `mone` to be a unit for `mconv` and
-`(mvar^β)_γ = [β = γ]`, neither proved yet.
+lemma 8. (d4) landed 2026-11-17 as `Analysis/MultiDelta` (the monomial
+families `mdelta`, with `mone_mdelta`, `mconv_mdelta`, `msum_mdelta`),
+`Analysis/MultiVar` (`mvar`, `mps_mpower_mvar`, `mps_subst_var` under
+`Funext`), `Analysis/MultiPowerSum` (`mps_sum_mone`, `mps_pow_sum`,
+`mhom_mpower_sum`, each with absolute convergence),
+`Analysis/MultiSumExchange` (`msum_msum`, `infinite_sum_tail_theta`),
+`Analysis/MultiSubstSum` (`mps_subst_inner_cv`, `mps_subst_inner_le`,
+`mps_subst_outer_cv`, `mps_subst_partial`, `mps_subst_sum`) and
+`Analysis/MultiSubstBound` (`mps_subst_coef_le`, `mps_subst_bounded`,
+under `Funext`). `mps_subst_sum` takes the inner sums `u_i` as
+hypotheses. `mps_subst_bounded` reads the bound off the sum of `A ∘ G`
+at `(θ s, …, θ s)` with `MultiMajorant.mps_coef_bound`,
+not from `mps_cv_bounded`, which goes the other way.
 
 **Faults in the source.** None in the passages used. Gantumur gives
 (25) without proof and uses substitution without stating it; both are
