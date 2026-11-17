@@ -1106,6 +1106,958 @@ Corollaries 11, 13, 20, 29, Theorem 17 with its proof, and Exercise 47
 124 (rendered); Li and Paulson, p. 3 (text); Ahlfors not read; the
 statements typechecked at `05b6a89`.
 
+## Cauchy's theorem for a disc (a2)
+
+Two of the row's three clauses are worth building. Equal integrals along two
+paths with the same ends is ready now on a disc. The primitive on a convex open
+set is a corollary of (a3) and should wait for it. Rectifiable curves are a far
+target.
+
+**Statements.**
+
+- Tao, Notes 3, Corollary 13 (local Cauchy theorem): for `U` convex and open and
+  `f` holomorphic on `U`, (1) `f` has an antiderivative on `U`; (2) `∫_γ f = 0`
+  for every closed rectifiable curve in `U`; (3) `∫_γ₁ f = ∫_γ₂ f` for two
+  rectifiable curves in `U` with the same initial and the same terminal point.
+  Its proof cites Corollary 11 (closed polygonal paths) and Theorems 28 and 31
+  of Tao's Notes 2, which were not read.
+- Beck, Theorem 4.2.5 (p. 65): `∫_γ f = F(γ(b)) − F(γ(a))` when `F` is an
+  antiderivative of `f`; Corollaries 5.2.4 and 5.2.5 (p. 84): on a
+  simply-connected region a holomorphic function has an antiderivative, and its
+  integral does not depend on the path between two points. Beck's
+  "simply connected" is defined by homotopy (Definition 5.2.2, p. 84).
+
+**Route.**
+
+1. Same ends, with a primitive given. If `F' = f` along two paths with the same
+   ends, both integrals are `F(end) − F(start)` by `path_integral_primitive`,
+   and `C_has_integral_unique` identifies each given value with that. No set
+   appears.
+2. On a disc, `disc_primitive` supplies `F`, with row (a)'s exceptional point
+   kept.
+3. After (a3): a convex set is star-shaped about each of its points
+   (`C_star_shaped_convex`, proved in a scratch file), so the primitive, the
+   closed-path theorem and path independence on a convex open set are (a3)'s
+   theorems at any centre. A closed path supplies its own centre `g a`, so
+   `cauchy_convex` is not truncated. `convex_primitive` is `merely`: a centre
+   must be chosen, and `U` may be empty.
+4. Rectifiable curves: not planned. Nothing in `theories/` or the map defines a
+   rectifiable curve, bounded variation or a Stieltjes integral (searched for
+   "rectifiable", "bounded variation" and "stieltjes" at `2c4ebfcd`; the only
+   hits are this row and the header of `Complex/CDiscPrimitive.v`, which says it
+   has piecewise C¹ paths where Tao has rectifiable curves). Tao's integral
+   along a rectifiable curve is built in his Notes 2. When clauses 1 and 2 land,
+   keep the rectifiable clause as the row's remainder.
+
+**Lemmas in build order.**
+
+1. If `F' = f` along two piecewise C¹ paths with the same ends, the two
+   integrals of `f` are equal.
+
+   ```coq
+   Lemma path_integral_same_ends `{ExcludedMiddle} (F f : C -> C) (g g' k k' : R -> C)
+     (a b a2 b2 : R) (ts ts2 : list R)
+     (hg : IsPiecewiseC1 g g' a ts b) (hk : IsPiecewiseC1 k k' a2 ts2 b2)
+     (hFg : forall t, a ≤ t -> t ≤ b -> C_derivable_pt_lim F (g t) (f (g t)))
+     (hFk : forall t, a2 ≤ t -> t ≤ b2 -> C_derivable_pt_lim F (k t) (f (k t)))
+     (hfg : forall t, a ≤ t -> t ≤ b -> C_continuous_at f (g t))
+     (hfk : forall t, a2 ≤ t -> t ≤ b2 -> C_continuous_at f (k t))
+     (e0 : g a = k a2) (e1 : g b = k b2) (I J : C)
+     (hI : has_path_integral f g g' a b I) (hJ : has_path_integral f k k' a2 b2 J)
+     : I = J.
+   ```
+
+2. Two paths in a disc with the same ends, for `f` differentiable off one point
+   `p` and continuous at `p`.
+
+   ```coq
+   Theorem disc_path_independent `{ExcludedMiddle} (f f' : C -> C) (c p : C) (r : R)
+     (hf : forall z, Cdisc c r z -> z <> p -> C_derivable_pt_lim f z (f' z))
+     (hp : C_continuous_at f p)
+     (g g' k k' : R -> C) (a b a2 b2 : R) (ts ts2 : list R)
+     (hg : IsPiecewiseC1 g g' a ts b) (hk : IsPiecewiseC1 k k' a2 ts2 b2)
+     (hgin : forall t, a ≤ t -> t ≤ b -> Cdisc c r (g t))
+     (hkin : forall t, a2 ≤ t -> t ≤ b2 -> Cdisc c r (k t))
+     (e0 : g a = k a2) (e1 : g b = k b2) (I J : C)
+     (hI : has_path_integral f g g' a b I) (hJ : has_path_integral f k k' a2 b2 J)
+     : I = J.
+   ```
+
+3. After (a3). A convex set, and that it is star-shaped about each of its
+   points (proved in a scratch file; `C_open` and `C_star_shaped` are (a3)'s
+   definitions).
+
+   ```coq
+   Definition C_convex (U : C -> Type) : Type
+     := forall a b t, U a -> U b -> 0 ≤ t -> t ≤ 1 -> U (Csegment a b t).
+
+   Lemma C_star_shaped_convex (U : C -> Type) (hU : C_convex U) (c : C) (hc : U c)
+     : C_star_shaped U c.
+
+   Example C_convex_disc (c : C) (r : R) : C_convex (Cdisc c r)
+     := fun a b t ha hb t0 t1 => Cdisc_convex c a b r t ha hb t0 t1.
+   ```
+
+4. On a convex open set: a primitive exists; a closed path has integral `0`; two
+   paths with the same ends have equal integrals.
+
+   ```coq
+   Corollary convex_primitive `{ExcludedMiddle} (U : C -> Type) (f f' : C -> C)
+     (hopen : C_open U) (hconv : C_convex U) (hf : holomorphic_on U f f')
+     : merely {F : C -> C & holomorphic_on U F f}.
+
+   Corollary cauchy_convex `{ExcludedMiddle} (U : C -> Type) (f f' : C -> C)
+     (hopen : C_open U) (hconv : C_convex U) (hf : holomorphic_on U f f')
+     (g g' : R -> C) (a b : R) (ts : list R) (hg : IsPiecewiseC1 g g' a ts b)
+     (hcl : g b = g a) (hin : forall t, a ≤ t -> t ≤ b -> U (g t))
+     : has_path_integral f g g' a b 0.
+
+   Corollary convex_path_independent `{ExcludedMiddle} (U : C -> Type) (f f' : C -> C)
+     (hopen : C_open U) (hconv : C_convex U) (hf : holomorphic_on U f f')
+     (g g' k k' : R -> C) (a b a2 b2 : R) (ts ts2 : list R)
+     (hg : IsPiecewiseC1 g g' a ts b) (hk : IsPiecewiseC1 k k' a2 ts2 b2)
+     (hgin : forall t, a ≤ t -> t ≤ b -> U (g t)) (hkin : forall t, a2 ≤ t -> t ≤ b2 -> U (k t))
+     (e0 : g a = k a2) (e1 : g b = k b2) (I J : C)
+     (hI : has_path_integral f g g' a b I) (hJ : has_path_integral f k k' a2 b2 J)
+     : I = J.
+   ```
+
+**Already in Quince.**
+
+- `Complex/CPathPrimitive.v`: `path_integral_primitive` (the integral is
+  `F (g b) - F (g a)`), `path_integral_primitive_closed`.
+- `Complex/CIntegral.v`: `C_has_integral_unique`.
+- `Complex/CDiscPrimitive.v`: `disc_primitive` (a primitive on a disc, with the
+  exceptional point), `cauchy_disc` (closed piecewise C¹ paths in the disc).
+- `Complex/CGoursatVertex.v`: `disc_continuous` (`f` is continuous on the disc,
+  from the two hypotheses of lemma 2).
+- `Complex/CSegment.v`: `Cdisc_convex`. `Complex/CPath.v`: `IsPiecewiseC1_le`
+  (`a ≤ b`, so the point `g a` exists).
+
+**Obstacles.**
+
+- `ExcludedMiddle` enters only through `path_integral_primitive` and
+  `disc_primitive`. No `Funext`, no choice.
+- Do not prove the convex case by repeating the disc proof on a convex set. It
+  needs the same tube as (a3), and (a3) then gives it for nothing.
+
+**Split.** One batch now: lemmas 1 and 2, in a new file beside
+`Complex/CPathPrimitive.v`. Lemmas 3 and 4 are a few lines each after (a3) and
+can land with it.
+
+**Checked against.** Tao, Notes 3 (the web page, read 2026-11-17); Beck,
+edition 1.6, p. 65 (page text), p. 84 (rendered pages). The Quince
+declarations named were found by `git grep` at `2c4ebfcd`, and the
+statements typecheck there, with their proofs `Admitted` unless the hint
+says a proof compiled, in a scratch file outside the repository.
+
+## Cauchy's theorem for a disc (a3)
+
+Ready: every step is over row (a). The chain was proved in a scratch file down
+to five easy leaves.
+
+**Statements.**
+
+- Tao, Notes 3, Exercise 16: `U` is star-shaped when there is `z₀ ∈ U` such
+  that for every `z ∈ U` the segment `{(1 − t) z₀ + t z : t ∈ [0, 1]}` lies in
+  `U`; every star-shaped set is simply connected. Theorem 14 (simply connected
+  case): `∫_γ f = 0` for every closed curve in `U`, and `f` has an
+  antiderivative. Tao records Theorem 14 as a special case of his Theorem 4, the
+  homotopy form; this row does not go that way.
+- Tao, Notes 3, Corollary 13 and Theorem 8 (Goursat): the route here is
+  Corollary 13's, Goursat's theorem and then a primitive by integrating along
+  segments, moved from a convex set to a star-shaped one.
+- Beck, Theorem 4.2.9 (p. 66; proof pp. 66–67): if `f` is continuous and its
+  integrals along closed paths vanish, `F(z) := ∫_{γ_z} f` is an antiderivative.
+  Its last step, `(F(z + h) − F(z))/h − f(z) = (1/h) ∫_λ (f(w) − f(z)) dw` along
+  the segment `λ`, is lemma 6 below. Beck has no star-shaped sets (searched the
+  text for "star").
+- The statement proved, worked out here: for `U` open and star-shaped about `c`
+  and `f` holomorphic on `U`, the function `F(z) := ∫_{[c, z]} f` has `F' = f`
+  on `U`, and `∫_γ f = 0` for every closed piecewise C¹ path in `U`. No stored
+  work proves this form. Ash and Novinger's book is said to; its site was
+  unreachable and nothing was read in it.
+
+**Departures.** Paths are piecewise C¹, as in row (a). `U` is any predicate
+`C -> Type`, with openness and star-shapedness as hypotheses; no exceptional
+point, because (b2) does not need one (the slope of a holomorphic function is
+holomorphic, `C_slope_holomorphic`).
+
+**Route.**
+
+1. The tube. Let `U` be open and star-shaped about `c`, and `z ∈ U`. Take balls
+   of radii `e₁` about `c` and `e₂` about `z` in `U`, put
+   `s₀ := (e₁/2)/(|z − c| + 1)` and `d := min(e₁/2, s₀ e₂)`. If
+   `|x − (c + t(z − c))| < d` with `0 ≤ t ≤ 1`, then `x ∈ U`: for `t ≤ s₀`,
+   `|x − c| < d + s₀ |z − c| ≤ e₁`; for `t > s₀`, `x = c + t(y − c)` with
+   `y := z + (x − c − t(z − c))/t`, and `|y − z| < d/t < e₂`. The case split is
+   `Rle_lt_dec`.
+2. The closed tube `Ctube a b ρ`: the points within `ρ + e` of the segment for
+   every `e > 0`. It is convex because `Csegment a b` is affine in `t`, closed
+   under limits of sequences by an `e/2` argument, and inside the open tube of
+   any radius `d > ρ`. No extreme-value theorem is used.
+3. Goursat on the tube: `goursat_convex` with `X := Ctube c z (d/2)`.
+4. The triangle. `c`, `z` and every `w` with `|w − z| < d/2` are in the tube, so
+   `∫_{[c,z]} f + ∫_{[z,w]} f + ∫_{[w,c]} f = 0`; `segment_reverse` on the tube
+   turns the last into `−∫_{[c,w]} f`.
+5. `F z := ∫_{[c,z]} f` for `z ∈ U`, and `0` otherwise; the case is decided by
+   `LEM (merely (U z))`. So `F w − F z = ∫_{[z,w]} f` for `w` near `z`.
+6. The derivative: `F w − F z − f(z)(w − z) = ∫_{[z,w]} (f − f(z))`, at most
+   `ε |w − z|` by continuity of `f` at `z` (`segment_const`, `segment_bound`).
+   The proof of `disc_integral_derivable` does this inline; state it once as
+   `primitive_of_segments` and use it here.
+7. Closed paths by `path_integral_primitive_closed`; same ends by (a2)'s
+   lemma 1.
+
+**Lemmas in build order.**
+
+1. Open sets and star-shaped sets of `C`, as predicates.
+
+   ```coq
+   Definition C_open (U : C -> Type) : Type
+     := forall z, U z -> merely {e : R & ((0 < e) * (forall w, Cmod (w - z) < e -> U w))%type}.
+
+   Definition C_star_shaped (U : C -> Type) (c : C) : Type
+     := forall z t, U z -> 0 ≤ t -> t ≤ 1 -> U (Csegment c z t).
+
+   Example C_open_disc (c : C) (r : R) : C_open (Cdisc c r).
+
+   Example C_star_shaped_disc (c : C) (r : R) : C_star_shaped (Cdisc c r) c.
+   ```
+
+2. The closed tube of radius `ρ` about the segment from `a` to `b`: a point
+   within `ρ` of the segment is in it; it is convex; it is closed under limits;
+   its points are within any `d > ρ` of the segment.
+
+   ```coq
+   Definition Ctube (a b : C) (rho : R) (x : C) : Type
+     := forall e : R, 0 < e
+        -> merely {t : R & ((0 ≤ t) * (t ≤ 1) * (Cmod (x - Csegment a b t) < rho + e))%type}.
+
+   Lemma Ctube_near (a b x : C) (rho t : R) (t0 : 0 ≤ t) (t1 : t ≤ 1)
+     (hx : Cmod (x - Csegment a b t) ≤ rho) : Ctube a b rho x.
+
+   Lemma Ctube_convex (a b : C) (rho : R) (x y : C) (s : R) (hx : Ctube a b rho x)
+     (hy : Ctube a b rho y) (s0 : 0 ≤ s) (s1 : s ≤ 1) : Ctube a b rho (Csegment x y s).
+
+   Lemma Ctube_closed (a b : C) (rho : R) (u : nat -> C) (l : C)
+     (hu : forall n, Ctube a b rho (u n)) (hl : C_cv u l) : Ctube a b rho l.
+
+   Lemma Ctube_inside (a b x : C) (rho d : R) (hd : rho < d) (hx : Ctube a b rho x)
+     : merely {t : R & ((0 ≤ t) * (t ≤ 1) * (Cmod (x - Csegment a b t) < d))%type}.
+   ```
+
+3. An open set star-shaped about `c` holds every point within some `d > 0` of
+   the segment from `c` to `z`, for each `z` in it. Proved in a scratch file,
+   with no `ExcludedMiddle`.
+
+   ```coq
+   Lemma star_tube (U : C -> Type) (c : C) (hopen : C_open U) (hstar : C_star_shaped U c)
+     (z : C) (hz : U z)
+     : merely {d : R & ((0 < d)
+         * (forall t w, 0 ≤ t -> t ≤ 1 -> Cmod (w - Csegment c z t) < d -> U w))%type}.
+   ```
+
+4. If the open tube of radius `d` about a segment is in `U` and `ρ < d`, a
+   triangle with vertices in the closed tube of radius `ρ` has integral `0`.
+   Proved in a scratch file from `goursat_convex` and lemma 2.
+
+   ```coq
+   Lemma goursat_tube `{ExcludedMiddle} (U : C -> Type) (f f' : C -> C)
+     (hf : holomorphic_on U f f') (a b : C) (rho d : R) (hd : rho < d)
+     (htube : forall t w, 0 ≤ t -> t ≤ 1 -> Cmod (w - Csegment a b t) < d -> U w)
+     (x y z I : C) (hx : Ctube a b rho x) (hy : Ctube a b rho y) (hz : Ctube a b rho z)
+     (hI : has_triangle_integral f x y z I) : I = 0.
+   ```
+
+5. If the integral of `f` along each short segment from `z` is `F w − F z`, and
+   `f` is continuous at `z`, then `F' z = f z`.
+
+   ```coq
+   Lemma primitive_of_segments `{ExcludedMiddle} (F f : C -> C) (z : C) (rho : R) (prho : 0 < rho)
+     (hc : C_continuous_at f z)
+     (hseg : forall w, Cmod (w - z) < rho -> has_segment_integral f z w (F w - F z))
+     : C_derivable_pt_lim F z (f z).
+   ```
+
+6. In a section over `U`, `f`, `f'` and the centre `c`: `f` is continuous on
+   `U`; for `w` near `z`,
+   `∫_{[c,z]} f + ∫_{[z,w]} f = ∫_{[c,w]} f`; the integral from the centre; its
+   derivative is `f`; the primitive; closed paths; same ends. All but the last
+   are proved in a scratch file from lemmas 2 to 5.
+
+   ```coq
+   Section Star.
+     Context `{ExcludedMiddle} (U : C -> Type) (f f' : C -> C) (c : C)
+       (hopen : C_open U) (hstar : C_star_shaped U c) (hf : holomorphic_on U f f').
+
+   Lemma star_continuous (z : C) (hz : merely (U z)) : C_continuous_at f z.
+
+   Lemma star_triangle (z : C) (hz : U z)
+     : merely {rho : R & prod (0 < rho)
+         (forall w I1 I2 I3, Cmod (w - z) < rho
+            -> has_segment_integral f c z I1 -> has_segment_integral f z w I2
+            -> has_segment_integral f c w I3 -> I1 + I2 = I3)}.
+
+   Definition star_integral (z : C) : C :=
+     match LEM (merely (U z)) _ with
+     | inl u => (segment_integral_exists f c z (fun t t0 t1 =>
+                   star_continuous _ (Trunc_functor (-1) (fun v => hstar z t v t0 t1) u))).1
+     | inr _ => 0
+     end.
+
+   Lemma star_integral_spec (z : C) (hz : merely (U z))
+     : has_segment_integral f c z (star_integral z).
+
+   Theorem star_integral_derivable (z : C) (hz : U z)
+     : C_derivable_pt_lim star_integral z (f z).
+
+   Corollary star_primitive : {F : C -> C & holomorphic_on U F f}.
+
+   Theorem cauchy_star (g g' : R -> C) (a b : R) (ts : list R) (hg : IsPiecewiseC1 g g' a ts b)
+     (hcl : g b = g a) (hin : forall t, a ≤ t -> t ≤ b -> U (g t))
+     : has_path_integral f g g' a b 0.
+
+   Theorem star_path_independent (g g' k k' : R -> C) (a b a2 b2 : R) (ts ts2 : list R)
+     (hg : IsPiecewiseC1 g g' a ts b) (hk : IsPiecewiseC1 k k' a2 ts2 b2)
+     (hgin : forall t, a ≤ t -> t ≤ b -> U (g t)) (hkin : forall t, a2 ≤ t -> t ≤ b2 -> U (k t))
+     (e0 : g a = k a2) (e1 : g b = k b2) (I J : C)
+     (hI : has_path_integral f g g' a b I) (hJ : has_path_integral f k k' a2 b2 J)
+     : I = J.
+   ```
+
+   Write `prod (0 < rho) (...)` in `star_triangle`: inside `(...)%type` the sum
+   `I1 + I2` is read as a sum of types.
+
+**Already in Quince.**
+
+- `Complex/CGoursatConvex.v`: `goursat_convex` (a triangle in a convex set
+  closed under limits of sequences, `f` differentiable at each of its points).
+- `Complex/CSegment.v`: `Csegment`, `has_segment_integral`, `Csegment_0`,
+  `Csegment_1`, `Cdisc_convex`.
+- `Complex/CSegmentSplit.v`: `segment_integral_exists`, `convex_segment_exists`,
+  `segment_reverse` (both in a section over any convex `D` on which `f` is
+  continuous; take `D := Ctube c z (d/2)`), `segment_bound`, `segment_const`,
+  `has_segment_integral_unique`.
+- `Complex/CTriangle.v`: `has_triangle_integral` (three segment integrals and
+  their sum).
+- `Complex/CDiscPrimitive.v`: `disc_integral`, `disc_integral_diff`,
+  `disc_integral_derivable` (the model for lemmas 5 and 6).
+- `Complex/CPathPrimitive.v`: `path_integral_primitive_closed`.
+- `Complex/CDerivative.v`: `holomorphic_on`, `Cdisc`, `C_derivable_pt_lim`,
+  `C_derivable_continuous`. `Complex/CLimit.v`: `C_continuous_at`.
+- `Analysis/ComplexCauchy.v`: `C_cv`.
+- `Analysis/RadialIntegral.v`: `IsStarShaped`, for `fvec n -> HProp`, and
+  `Analysis/OpenVec.v`: `IsOpenVec`. They serve section 24's Poincaré lemma.
+  This row does not use them; see Obstacles.
+
+**Obstacles.**
+
+- `ExcludedMiddle` enters in three places: the integral along a segment exists
+  (`segment_integral_exists`, as in the disc proof); `goursat_convex`; and
+  `LEM (merely (U z))`, which makes `star_integral` a total function. The disc
+  proof decided `Cmod (z - c) < r` by `Rle_lt_dec` and needed no `LEM` there; a
+  general `U` has no such test. `star_tube` uses none. No `Funext`, no choice.
+- `merely (U z)`, not `U z`, is what `LEM` decides, since `U : C -> Type` need
+  not be a proposition. `star_continuous` and `star_integral_spec` therefore take
+  `merely (U z)`. The goal of a `C_derivable_pt_lim` or `C_continuous_at` is a
+  truncation after `intros eps heps`, so `Trunc_rec` applies there. Strip one
+  hypothesis at a time: `docs/process/pitfalls.md`, "Other tactics: truncations,
+  destruct and induction".
+- Compactness is not needed. A tube about any segment in any open set does need
+  it; a scratch file proves that form from `Topology/CompactInterval.v`'s
+  `compact_interval` (`Csegment_cover`, `segment_tube_test`, with
+  `open_segment_ball` left `Admitted`), and no universe problem arose with a
+  cover indexed by a type that mentions `U`. Use it only if a later row needs a
+  segment that does not start at the centre.
+- The Poincaré lemma of section 24 is another route: it would need `f` C¹, the
+  split into real and imaginary parts, and `C` identified with `fvec 2`. It is
+  heavier than the seven steps above.
+- `C_star_shaped` and `Analysis/RadialIntegral.v`'s `IsStarShaped` are one notion
+  in two shapes (`C -> Type` with `Csegment`; `fvec n -> HProp` with
+  `radial_point`). Say so in the new file's header.
+- `cfield_lra` discharges `m + 1 <> 0` and `2 <> 0` from hypotheses `0 < m + 1`
+  and `0 < 2` in the context; `star_tube`'s proof in a scratch file shows the
+  steps.
+
+**Split.** One batch. Suggested files: `Complex/CStarTube.v` (lemmas 1 to 4) and
+`Complex/CStarPrimitive.v` (lemmas 5 and 6); (a2)'s lemmas 3 and 4 can follow in
+the second file.
+
+**Tests.** `star_tube`, `goursat_tube`, `star_triangle`, `star_integral_spec`,
+`star_integral_derivable`, `star_primitive` and `cauchy_star` are proved in
+a scratch file from five leaves left `Admitted` (`Ctube_near`, `Ctube_convex`,
+`Ctube_closed`, `Ctube_inside`, `primitive_of_segments`), so the
+statements fit together.
+
+**Checked against.** Tao, Notes 3 (the web page, read 2026-11-17); Beck,
+edition 1.6, p. 66 (rendered pages). The Quince declarations named were
+found by `git grep` at `2c4ebfcd`, and the statements typecheck there, with
+their proofs `Admitted` unless the hint says a proof compiled, in a scratch
+file outside the repository.
+
+## Cauchy's theorem for a disc (b2)
+
+The disc instance is ready now; the star-shaped instance and the winding
+criterion wait for (a3).
+
+**Statements.**
+
+- Tao, Notes 3, Definition 40, (6): `W_γ(z₀) := (1/2πi) ∫_γ dz/(z − z₀)` for a
+  closed curve `γ` and `z₀` off it. Theorem 41 (general Cauchy integral
+  formula): for `U` simply connected, `γ` a closed curve in `U`, `f` holomorphic
+  on `U` and `z₀ ∈ U` off `γ`,
+  `(1/2πi) ∫_γ f(z)/(z − z₀) dz = W_γ(z₀) f(z₀)`. Exercise 42:
+  `W_γ(z₀) f⁽ⁿ⁾(z₀) = (n!/2πi) ∫_γ f(z)/(z − z₀)^(n+1) dz`. Corollary 20, (4):
+  `aₙ := (1/2πi) ∫ f(z)/(z − z₀)^(n+1) dz` round a circle about `z₀`.
+- The book, Theorem IV.4 (p. 237): `[zⁿ] f(z) = (1/2iπ) ∫_λ f(z) dz/z^(n+1)`
+  for `f` analytic in a region containing `0` and `λ` a simple loop around `0`
+  in it, positively oriented. The proof of Theorem VI.3 uses it along the
+  contour `γ = γ₁ + γ₂ + γ₃ + γ₄` (p. 390), which lies in the Δ-domain when
+  `1 < r < R` and `φ < θ < π/2` (p. 391).
+- FO, (2.8) (p. 221): `fₙ = (1/2πi) ∫ f(z) dz/z^(n+1)` along "any positively
+  oriented contour in Δ that encloses the origin".
+
+**Departures.**
+
+- In place of "simply connected", the main theorem takes one hypothesis: every
+  function holomorphic on `U` has integral `0` along the path. `cauchy_disc`
+  gives it on a disc and (a3)'s `cauchy_star` on a star-shaped open set.
+- `W` is the integral `∫_γ dz/(z − z₀)` itself, not divided by `2πi`, and the
+  statement has `aₖ`, the coefficient on a small circle about `z₀` in the form
+  `Ccircle_coef` produces, where Exercise 42 has `f⁽ᵏ⁾(z₀)/k!`. So no
+  derivative of order `k` and no factorial appear.
+- `z₀` is any point of `U` off the path with a disc about it in `U`, not only
+  the centre of a star.
+- "Winds once" is not defined. `W = 2πi` is proved for a path that follows a
+  circle about `z₀` and leaves it only inside an open star-shaped set that
+  misses `z₀` (worked out here).
+
+**Route.**
+
+1. `1/(z − z₀)^(k+2)` has integral `0` along a closed path off `z₀`: it has the
+   primitive of `Cinv_npow_primitive` there.
+2. Tao's Theorem 41. The slope `f₁ := C_slope f z₀ (f' z₀)` is holomorphic on
+   `U` (`C_slope_holomorphic`; this replaces Tao's Corollary 24), so its
+   integral is `0`. Off `z₀`, `f(z)/(z − z₀) = f₁(z) + f(z₀)/(z − z₀)`, so the
+   integral is `W f(z₀)`.
+3. One step. Off `z₀`,
+   `f(z)/(z − z₀)^(k+2) = f₁(z)/(z − z₀)^(k+1) + f(z₀)/(z − z₀)^(k+2)`
+   (`C_slope_mult`), and the last term has integral `0` by step 1. The two
+   integrands agree only on the path, so pass through
+   `C_has_integral_agree_open`.
+4. Induction on `k`, for all `f` at once. `k = 0`: step 2, and `a₀ = f(z₀)` by
+   `cauchy_integral_formula_center`, `C_has_integral_unique` and
+   `two_pi_i_neq_0`. `k + 1`: the circle integral of `f₁(z)/(z − z₀)^(k+1)`
+   exists (`path_integral_exists`); by step 3 on the circle it equals the given
+   `2πi aₖ₊₁`; the induction hypothesis for `f₁` gives `W aₖ₊₁` along the path;
+   step 3 along the path finishes. This is Exercise 42's first hint, a partial
+   Taylor expansion, taken one term at a time.
+5. Instances: a disc (`cauchy_disc`, exceptional point `g a`, where `f` is
+   continuous) and a star-shaped open set (`cauchy_star`).
+6. The winding integral along an arc of the circle from angle `u` to `v` is
+   `i (v − u)`: the integrand is the constant `i` (`Ccircle_integrand`).
+7. Arc replacement. In an open star-shaped `V` missing `c`, `1/(z − c)` is
+   holomorphic, so by (a3)'s `star_path_independent` a path in `V` from
+   `Ccircle c r u` to `Ccircle c r v` has the same integral as the arc, if the
+   arc is in `V`.
+8. A path that is the circle on `[θ, 2π − θ]` and then runs in `V` to the
+   circle's point at `2π + θ` has `W = i(2π − 2θ) + i · 2θ = 2πi`
+   (`path_integral_concat`).
+
+**Lemmas in build order.**
+
+1. `∫_γ dz/(z − z₀)^(k+2) = 0` for a closed piecewise C¹ path off `z₀`.
+
+   ```coq
+   Lemma closed_path_inv_npow `{ExcludedMiddle} (g g' : R -> C) (a b : R) (ts : list R)
+     (hg : IsPiecewiseC1 g g' a ts b) (hcl : g b = g a) (z0 : C)
+     (hoff : forall t, a ≤ t -> t ≤ b -> g t <> z0) (k : nat)
+     : has_path_integral (fun z => / npow (z - z0) (S (S k))) g g' a b 0.
+   ```
+
+2. If `∫_γ f₁(z)/(z − z₀)^(k+1) dz = I` for the slope `f₁` of `f` at `z₀`, then
+   `∫_γ f(z)/(z − z₀)^(k+2) dz = I`.
+
+   ```coq
+   Lemma slope_coefficient_step `{ExcludedMiddle} (g g' : R -> C) (a b : R) (ts : list R)
+     (hg : IsPiecewiseC1 g g' a ts b) (hcl : g b = g a) (z0 : C)
+     (hoff : forall t, a ≤ t -> t ≤ b -> g t <> z0) (f : C -> C) (m : C) (k : nat) (I : C)
+     (hI : has_path_integral (fun z => C_slope f z0 m z / npow (z - z0) (S k)) g g' a b I)
+     : has_path_integral (fun z => f z / npow (z - z0) (S (S k))) g g' a b I.
+   ```
+
+3. In a section with a closed path in `U`, the hypothesis `cauchy`, a point `z0`
+   off the path with a disc about it in `U`, and `W`:
+   `∫_γ f(z)/(z − z₀) dz = W f(z₀)`, and `∫_γ f(z)/(z − z₀)^(k+1) dz = W aₖ`.
+
+   ```coq
+   Section Winding.
+     Context `{ExcludedMiddle} (U : C -> Type) (g g' : R -> C) (a b : R) (ts : list R)
+       (hg : IsPiecewiseC1 g g' a ts b) (hcl : g b = g a)
+       (hin : forall t, a ≤ t -> t ≤ b -> U (g t))
+       (cauchy : forall h h' : C -> C, holomorphic_on U h h' -> has_path_integral h g g' a b 0).
+
+     Context (z0 : C) (rho : R) (prho : 0 < rho) (hb : forall w, Cdisc z0 rho w -> U w)
+       (hoff : forall t, a ≤ t -> t ≤ b -> g t <> z0)
+       (W : C) (hW : has_path_integral (fun z => / (z - z0)) g g' a b W).
+
+     Theorem cauchy_formula_winding (f f' : C -> C) (hf : holomorphic_on U f f')
+       : has_path_integral (fun z => f z / (z - z0)) g g' a b (W * f z0).
+
+     Theorem coefficient_winding (k : nat)
+       : forall (f f' : C -> C) (hf : holomorphic_on U f f') (r : R) (hr : 0 < r) (hrr : r < rho)
+           (ak : C)
+           (hak : has_path_integral (fun z => f z / npow (z - z0) (S k)) (Ccircle z0 r)
+                    (Ccircle' r) 0 (2 * pi) (C_of_R (2 * pi) * Ci * ak)),
+         has_path_integral (fun z => f z / npow (z - z0) (S k)) g g' a b (W * ak).
+   End Winding.
+   ```
+
+4. The two instances.
+
+   ```coq
+   Corollary coefficient_winding_disc `{ExcludedMiddle} (c : C) (R0 : R) (f f' : C -> C)
+     (hf : holomorphic_on (Cdisc c R0) f f')
+     (g g' : R -> C) (a b : R) (ts : list R) (hg : IsPiecewiseC1 g g' a ts b) (hcl : g b = g a)
+     (hin : forall t, a ≤ t -> t ≤ b -> Cdisc c R0 (g t))
+     (z0 : C) (rho : R) (prho : 0 < rho) (hb : forall w, Cdisc z0 rho w -> Cdisc c R0 w)
+     (hoff : forall t, a ≤ t -> t ≤ b -> g t <> z0)
+     (W : C) (hW : has_path_integral (fun z => / (z - z0)) g g' a b W)
+     (k : nat) (r : R) (hr : 0 < r) (hrr : r < rho) (ak : C)
+     (hak : has_path_integral (fun z => f z / npow (z - z0) (S k)) (Ccircle z0 r)
+              (Ccircle' r) 0 (2 * pi) (C_of_R (2 * pi) * Ci * ak))
+     : has_path_integral (fun z => f z / npow (z - z0) (S k)) g g' a b (W * ak).
+
+   Corollary coefficient_winding_star `{ExcludedMiddle} (U : C -> Type) (c : C)
+     (hopen : C_open U) (hstar : C_star_shaped U c) (f f' : C -> C) (hf : holomorphic_on U f f')
+     (g g' : R -> C) (a b : R) (ts : list R) (hg : IsPiecewiseC1 g g' a ts b) (hcl : g b = g a)
+     (hin : forall t, a ≤ t -> t ≤ b -> U (g t))
+     (z0 : C) (rho : R) (prho : 0 < rho) (hb : forall w, Cdisc z0 rho w -> U w)
+     (hoff : forall t, a ≤ t -> t ≤ b -> g t <> z0)
+     (W : C) (hW : has_path_integral (fun z => / (z - z0)) g g' a b W)
+     (k : nat) (r : R) (hr : 0 < r) (hrr : r < rho) (ak : C)
+     (hak : has_path_integral (fun z => f z / npow (z - z0) (S k)) (Ccircle z0 r)
+              (Ccircle' r) 0 (2 * pi) (C_of_R (2 * pi) * Ci * ak))
+     : has_path_integral (fun z => f z / npow (z - z0) (S k)) g g' a b (W * ak).
+   ```
+
+5. The circle has period `2π`; an arc of it is a C¹ path; the winding integral
+   along the arc from `u` to `v` is `i (v − u)`.
+
+   ```coq
+   Lemma Ccircle_period (c : C) (r t : R) : Ccircle c r (t + 2 * pi) = Ccircle c r t.
+
+   Lemma Ccircle_arc_piecewise `{ExcludedMiddle} (c : C) (r u v : R) (huv : u ≤ v)
+     : IsPiecewiseC1 (Ccircle c r) (Ccircle' r) u nil v.
+
+   Lemma Ccircle_arc_integral_inv `{ExcludedMiddle} (c : C) (r u v : R) (hr : 0 < r) (huv : u ≤ v)
+     : has_path_integral (fun z => / (z - c)) (Ccircle c r) (Ccircle' r) u v (C_of_R (v - u) * Ci).
+   ```
+
+6. A path in an open star-shaped set `V` missing `c`, from the circle's point at
+   `u` to its point at `v`, with the arc between them in `V`, has winding
+   integral `i (v − u)`.
+
+   ```coq
+   Lemma winding_arc_replace `{ExcludedMiddle} (V : C -> Type) (p : C) (hopen : C_open V)
+     (hstar : C_star_shaped V p) (c : C) (hc : V c -> Empty) (r u v : R) (hr : 0 < r)
+     (huv : u ≤ v) (harc : forall t, u ≤ t -> t ≤ v -> V (Ccircle c r t))
+     (g g' : R -> C) (a b : R) (ts : list R) (hg : IsPiecewiseC1 g g' a ts b)
+     (hin : forall t, a ≤ t -> t ≤ b -> V (g t))
+     (ea : g a = Ccircle c r u) (eb : g b = Ccircle c r v)
+     : has_path_integral (fun z => / (z - c)) g g' a b (C_of_R (v - u) * Ci).
+   ```
+
+7. A path that is the circle on `[θ, 2π − θ]` and then runs inside `V` to the
+   circle's point at `2π + θ` has winding integral `2πi`.
+
+   ```coq
+   Theorem winding_circle_notch `{ExcludedMiddle} (V : C -> Type) (p : C) (hopen : C_open V)
+     (hstar : C_star_shaped V p) (c : C) (hc : V c -> Empty) (r th T : R) (hr : 0 < r)
+     (h0 : 0 ≤ th) (hpi : th ≤ pi)
+     (harc : forall t, 2 * pi - th ≤ t -> t ≤ 2 * pi + th -> V (Ccircle c r t))
+     (g g' : R -> C) (ts : list R)
+     (eg : forall t, th ≤ t -> t ≤ 2 * pi - th -> g t = Ccircle c r t)
+     (eg' : forall t, th < t -> t < 2 * pi - th -> g' t = Ccircle' r t)
+     (hg : IsPiecewiseC1 g g' (2 * pi - th) ts T)
+     (hin : forall t, 2 * pi - th ≤ t -> t ≤ T -> V (g t))
+     (eT : g T = Ccircle c r (2 * pi + th))
+     : has_path_integral (fun z => / (z - c)) g g' th T (C_of_R (2 * pi) * Ci).
+   ```
+
+8. A set to use for `V`: the half-plane to the right of `x0`, which is convex
+   and open and, for `0 ≤ x0`, misses `0`.
+
+   ```coq
+   Definition Chalf_right (x0 : R) (z : C) : Type := x0 < Re z.
+
+   Lemma C_convex_half_right (x0 : R) : C_convex (Chalf_right x0).
+
+   Lemma C_open_half_right (x0 : R) : C_open (Chalf_right x0).
+   ```
+
+**Already in Quince.**
+
+- `Complex/CLaurent.v`: `C_slope_holomorphic` (the slope of a function
+  holomorphic on any `U` holding a disc about the point is holomorphic on `U`).
+- `Complex/CDerivative.v`: `C_slope`, `C_slope_mult`.
+- `Complex/CPrincipalPart.v`: `Cinv_npow_primitive`, `C_derivable_inv_npow_sub`,
+  and `Cinv_npow_closed`, which is lemma 1 on a circle.
+- `Complex/CCoefficient.v`: `Ccircle_coef` (the coefficient `a` exists, in the
+  form `C_of_R (2 * pi) * Ci * a`), `two_pi_i_neq_0`, `Cinv_npow_sub_continuous`.
+- `Complex/CIntegralFormula.v`: `cauchy_integral_formula_center`.
+- `Complex/CDiscPrimitive.v`: `cauchy_disc`; it takes any closed
+  `IsPiecewiseC1` path in the disc.
+- `Complex/CPathIntegral.v`: `path_integral_linear`, `path_integral_concat`,
+  `path_integral_exists`. `Complex/CIntegral.v`: `C_has_integral_agree_open`,
+  `C_has_integral_ext`, `C_has_integral_const`, `C_has_integral_unique`.
+- `Complex/CPathPrimitive.v`: `path_integral_primitive_closed`.
+- `Complex/CCircle.v`: `Ccircle`, `Ccircle'`, `Ccircle_integrand`,
+  `Ccircle_deriv`, `Ccircle_closed`, `Ccircle_integral_inv` (lemma 5's integral
+  at `u = 0`, `v = 2π`), `Cinv_sub_continuous`; `Ccircle_C1` and
+  `Ccircle_piecewise` are stated on `[0, 2π]` only, so lemma 5 restates them on
+  `[u, v]`. `Complex/CPath.v`: `IsC1On_piece`, `IsPiecewiseC1_le`.
+- `Complex/CWinding.v`: `winding_circle` (the winding integral of a circle about
+  a point off its centre); it does not cover a path that leaves the circle.
+- `Fourier/TrigIntegrals.v`: `sin_cos_two_pi`. `Complex/` may not import
+  `Fourier/`, so prove `Ccircle_period` from `Ccircle_closed`'s steps.
+
+**Obstacles.**
+
+- `ExcludedMiddle` enters through existence of path integrals and the
+  fundamental theorem along paths, as in rows (a) to (c), and through (a3). No
+  `Funext`, no choice.
+- State `coefficient_winding` with `forall f` after `k`, as above: the induction
+  hypothesis is used for the slope `f₁`, not for `f`.
+- `npow (z - z0) 1` is not syntactically `z - z0`; rewrite before using
+  `cauchy_formula_winding` in the case `k = 0`. See `docs/process/pitfalls.md`,
+  "Other tactics: cbn, rewrite, change and apply".
+- `C_slope` decides `w = w0` by `C_decpaths`. On the path the second branch
+  holds by `hoff`; at other parameters nothing is known, which is why step 3
+  goes through `C_has_integral_agree_open` and `IsPiecewiseC1_le`.
+- `winding_circle_notch` takes `eg'` on the open interval only, so the path's
+  derivative may jump at the two junctions.
+- Overlap with "Cauchy's theorem for a disc (c2)": `coefficient_winding_disc` is
+  that row's clause on a closed path about the centre, with `W = 2πi` as a
+  hypothesis where (c2) says "positively oriented simple closed path". Whoever
+  lands either row should reword the other.
+
+**Split.** Two batches. First, lemmas 1 to 3 and `coefficient_winding_disc`,
+ready now; suggested file `Complex/CPathFormula.v`. Second, after (a3):
+`coefficient_winding_star` and lemmas 5 to 8; suggested file
+`Complex/CWindingArc.v`.
+
+**Tests.**
+
+- By hand: `coefficient_winding` for `f = zᵐ`, `z₀ = 0` and a circle as the
+  path gives `W aₖ = 2πi [k = m]` on both sides; `Ccircle_arc_integral_inv` at
+  `u = 0`, `v = 2π` is `Ccircle_integral_inv`.
+- By machine (a script with mpmath at 30 digits, kept outside the
+  repository), on the book's contour for `(r, θ, n)` = `(2, 1, 5)`,
+  `(1.2, 1.3, 2)`, `(3, 0.4, 10)`: `∫ dz/z = 2πi`; `∫ f(z)/z^(k+1) dz = 2πi aₖ`
+  for `f = (1 − z)^(−1/2)` and `f = exp`, `k = 0, 1, 4`; the notch and the inner
+  arc have `Re z ≥ 1 − 1/n > 0`.
+
+**Checked against.** Tao, Notes 3 (the web page, read 2026-11-17); Flajolet
+and Sedgewick, pp. 237, 390–391 (rendered pages), p. 234 (page text);
+Flajolet and Odlyzko, p. 221 (rendered pages); Beck, edition 1.6, p. 68
+(page text). The Quince declarations named were found by `git grep` at
+`2c4ebfcd`, and the statements typecheck there, with their proofs `Admitted`
+unless the hint says a proof compiled, in a scratch file outside the
+repository.
+
+## Cauchy's theorem for a disc (c2)
+
+Ready. The row's parts on circles and on the disc need only present
+declarations and two lemmas of Holomorphic functions (b2), which are short
+enough to build here if (b2) has not landed. The part "along any
+positively oriented simple closed path about the centre" is stated with
+the path's integral of `1 / (z − c)` as a hypothesis (see "Obstacles").
+
+**Statements.**
+
+- Beck, Theorem 8.1.8, p. 123: if `f` is holomorphic in `D[z₀, R]`, then
+  `f` is represented by a power series centred at `z₀` with radius of
+  convergence `≥ R`: `f(z) = Σ_{k≥0} c_k (z − z₀)ᵏ` with
+  `c_k = (1/2πi) ∫_γ f(w)/(w − z₀)ᵏ⁺¹ dw`, where `γ` is any positively
+  oriented, simple, closed, piecewise smooth path in `D[z₀, R]` for which
+  `z₀` is inside `γ`.
+- Beck, Corollary 8.1.13, p. 124: if `f` is holomorphic in `D[w, R]` and
+  `|f(z)| ≤ M` for all `z` in `D[w, R]`, then
+  `|f⁽ᵏ⁾(w)| ≤ k! M / Rᵏ`.
+- Beck, Corollary 8.1.5, p. 122, used for the second: if
+  `f(z) = Σ c_k (z − z₀)ᵏ` has a positive radius of convergence, then
+  `c_k = f⁽ᵏ⁾(z₀) / k!`. No map row names it.
+- Beck, Corollary 8.1.12, p. 124, is how Beck gets 8.1.13:
+  `f⁽ᵏ⁾(w) = (k!/2πi) ∫_γ f(z)/(z − w)ᵏ⁺¹ dz`. F3 with F4 gives it on a
+  disc.
+- Beck, p. 73, with Definition 4.4.4: the inside of a simple closed path
+  comes from the Jordan curve theorem, which the book assumes, and the
+  homotopy from `γ` to a circle from the annulus theorem, which it also
+  assumes.
+
+The forms to prove, for `f` with derivative `f'` on the disc of radius
+`R₀` about `c`:
+
+- F1. The coefficient integral `∫ f(z)/(z − c)ᵏ⁺¹ dz` is the same around
+  every circle about `c` of radius in `(0, R₀)`.
+- F2. For `R₀ > 0`, one sequence `a` has `2πi a_k` as the coefficient
+  integral on every such circle, the series `Σ a_k (z − c)ᵏ` sums to
+  `f z` at every point of the disc, and the terms `|a_k| rᵏ` are bounded
+  at every `r < R₀` (Beck's "radius of convergence ≥ R").
+- F3. For a closed piecewise C¹ path in the disc that misses `c`, whose
+  integral of `1 / (z − c)` is `W`: if `Σ a_k (z − c)ᵏ` sums to `f` on the
+  disc, the integral of `f(z)/(z − c)ᵏ⁺¹` along the path is `W a_k`. With
+  `W = 2πi`: coefficients taken along such a path give a series that sums
+  to `f` on the disc.
+- F4. Beck's Corollary 8.1.5: for a tower `F 0 = f`, `F (j+1) = (F j)'`
+  on the disc, `F k c = k! a_k`.
+- F5. If `|f| ≤ M` on the open disc then `|a_k| ≤ M / R₀ᵏ`.
+- F6. Beck's Corollary 8.1.13: `|F k w| ≤ k! M / R₀ᵏ` for a tower on the
+  disc about `w`.
+
+Departures. In F3 Beck's conditions that the path is positively
+oriented and simple with `z₀` inside it are replaced by the hypothesis
+that the integral of `1 / (z − c)` along the path is `2πi`. For Beck's
+paths that is his Theorem 4.4.5 (p. 74), Cauchy's integral formula, at
+`f = 1`.
+F3 allows any value `W`, so it also covers paths that wind several times.
+Higher derivatives are a tower of functions `F : nat -> C -> C`, as
+`Analysis/TaylorPoly` does on the reals; `k!` is `TaylorPoly`'s `Rfact k`.
+F5 and F6 are in the form the proof gives, which is Beck's bound.
+
+**Route.**
+
+1. F1: `f(w)/(w − c)ᵏ⁺¹` is holomorphic on the annulus `0 < |w − c| < R₀`
+   (`Cannulus_div_npow`), and `Ccircle_integral_radius` moves the integral
+   between two circles of it. This is the row's "Laurent series (a)'s
+   radius independence".
+2. F2: take `a_k` from `Ccircle_coef` on the circle of radius `R₀/2`. By
+   F1 it is the coefficient on every circle. For `z` in the disc take
+   `r = (|z − c| + R₀)/2`, Beck's choice, and apply
+   `holomorphic_analytic` at `r`. The bound at `r` is
+   `analytic_coef_bounded`.
+3. Series lemmas, with no integral. (b2)'s L1 and L2: a series that sums
+   on the disc has bounded terms at every smaller radius and is
+   holomorphic there. L5: removing the first coefficient,
+   `f z = a₀ + (z − c) f₁ z` with `f₁` the sum of the shifted series
+   (`Csum_ps_shift`, `C_ps_shift_bounded`, `C_abel`, `C_disc_values`,
+   `C_cv_scal`, `C_cv_plus`, `C_cv_S`).
+4. L6: `1 / (z − c)ʲ⁺²` has the primitive of `Cinv_npow_primitive` off
+   `c`, so its integral round a closed path that misses `c` is `0`
+   (`path_integral_primitive_closed`). `CPrincipalPart`'s
+   `Cinv_npow_closed` is this for circles.
+5. F3 (L7), by induction on `k` for all `a` and `f`. On the path
+   `f(z)/(z − c)ᵏ⁺¹` is `a₀/(z − c)ᵏ⁺¹ + f₁(z)/(z − c)ᵏ`. For `k = 0`
+   the first integral is `a₀ W`, and the second is `∫ f₁ = 0` by
+   `cauchy_disc`, since `f₁` is holomorphic on the disc (step 3). For
+   `k + 1` the first is `0` by L6 and the second is `W a_{k+1}` by the
+   induction hypothesis for the shifted series. Add them with
+   `path_integral_linear`; the integrands agree on the path only, so use
+   `C_has_integral_agree_open`. L8: with F2, `two_pi_i_neq_0` and
+   uniqueness of the integral.
+6. F4 (L10), by induction on `k` for all `a` and `F`. `F 0 c = a₀` by
+   `C_ps_center`. `F 1` sums the derived series (L9: the derivative of
+   (b2)'s L2, by `C_derivable_pt_lim_unique`), so the induction
+   hypothesis for `C_ps_deriv_coef a` and `j ↦ F (j + 1)` gives
+   `F (k+1) c = k! (k + 1) a_{k+1}`; `Rfact_S`.
+7. F5 (L12): on the circle of radius `r < R₀` the coefficient integrals
+   are `2πi a_k` (F2 and `C_ps_unique`), and `cauchy_estimate` gives
+   `|a_k| rᵏ ≤ M`. L11 passes to `r = R₀`. F6: F4 with F5.
+
+**Lemmas in build order.** All in a section with `` `{ExcludedMiddle} ``,
+as the files they rest on are. All are `Admitted` in a scratch file.
+
+L1. F1. L2. F2.
+
+```coq
+Theorem Ccircle_coef_radius (f f' : C -> C) (c : C) (R0 r1 r2 : R)
+  (h1 : 0 < r1) (h1' : r1 < R0) (h2 : 0 < r2) (h2' : r2 < R0)
+  (hf : holomorphic_on (Cdisc c R0) f f') (k : nat) (a : C)
+  (ha : has_path_integral (fun z => f z / npow (z - c) (S k)) (Ccircle c r1) (Ccircle' r1)
+          0 (2 * pi) (C_of_R (2 * pi) * Ci * a))
+  : has_path_integral (fun z => f z / npow (z - c) (S k)) (Ccircle c r2) (Ccircle' r2)
+      0 (2 * pi) (C_of_R (2 * pi) * Ci * a).
+
+Theorem disc_expansion (f f' : C -> C) (c : C) (R0 : R) (hR : 0 < R0)
+  (hf : holomorphic_on (Cdisc c R0) f f')
+  : {a : nat -> C
+     & ((forall r, 0 < r -> r < R0 -> forall k,
+           has_path_integral (fun z => f z / npow (z - c) (S k)) (Ccircle c r) (Ccircle' r)
+             0 (2 * pi) (C_of_R (2 * pi) * Ci * a k))
+        * (forall z, Cmod (z - c) < R0 -> C_infinite_sum (C_ps_term a (z - c)) (f z))
+        * (forall r, 0 < r -> r < R0 -> ps_bounded (fun k => Cmod (a k)) r))%type}.
+```
+
+L3, L4. Holomorphic functions (b2)'s L1 and L2, `C_ps_disc_bounded` and
+`C_ps_disc_holomorphic`; statements there. L5. The shifted series.
+L6. Negative powers round a closed path.
+
+```coq
+Lemma C_ps_disc_shift (a : nat -> C) (c : C) (R0 : R) (f : C -> C)
+  (ha : forall z, Cmod (z - c) < R0 -> C_infinite_sum (C_ps_term a (z - c)) (f z))
+  : {f1 : C -> C
+     & ((forall z, Cmod (z - c) < R0
+         -> C_infinite_sum (C_ps_term (fun j => a (S j)) (z - c)) (f1 z))
+        * (forall z, Cmod (z - c) < R0 -> (f z = a 0%nat + (z - c) * f1 z)%hierarchy))%type}.
+
+Lemma Cinv_npow_path_closed (c : C) (j : nat) (g g' : R -> C) (u v : R) (ts : list R)
+  (hg : IsPiecewiseC1 g g' u ts v) (hcl : g v = g u)
+  (hoff : forall t, u ≤ t -> t ≤ v -> g t <> c)
+  : has_path_integral (fun z => / npow (z - c) (S (S j))) g g' u v 0.
+```
+
+L7, L8. F3.
+
+```coq
+Theorem C_ps_coef_path (c : C) (R0 : R) (g g' : R -> C) (u v : R) (ts : list R)
+  (hg : IsPiecewiseC1 g g' u ts v) (hcl : g v = g u)
+  (hin : forall t, u ≤ t -> t ≤ v -> Cdisc c R0 (g t))
+  (hoff : forall t, u ≤ t -> t ≤ v -> g t <> c)
+  (W : C) (hW : has_path_integral (fun z => / (z - c)) g g' u v W) (k : nat)
+  : forall (a : nat -> C) (f : C -> C),
+    (forall z, Cmod (z - c) < R0 -> C_infinite_sum (C_ps_term a (z - c)) (f z))
+    -> has_path_integral (fun z => f z / npow (z - c) (S k)) g g' u v (W * a k).
+
+Corollary holomorphic_coef_path (f f' : C -> C) (c : C) (R0 : R) (hR : 0 < R0)
+  (hf : holomorphic_on (Cdisc c R0) f f')
+  (g g' : R -> C) (u v : R) (ts : list R)
+  (hg : IsPiecewiseC1 g g' u ts v) (hcl : g v = g u)
+  (hin : forall t, u ≤ t -> t ≤ v -> Cdisc c R0 (g t))
+  (hoff : forall t, u ≤ t -> t ≤ v -> g t <> c)
+  (hW : has_path_integral (fun z => / (z - c)) g g' u v (C_of_R (2 * pi) * Ci))
+  (a : nat -> C)
+  (ha : forall k, has_path_integral (fun z => f z / npow (z - c) (S k)) g g' u v
+                    (C_of_R (2 * pi) * Ci * a k))
+  (z : C) (hz : Cmod (z - c) < R0)
+  : C_infinite_sum (C_ps_term a (z - c)) (f z).
+```
+
+L9, L10. F4.
+
+```coq
+Lemma C_ps_sum_deriv (a : nat -> C) (c : C) (R0 : R) (f f' : C -> C)
+  (ha : forall z, Cmod (z - c) < R0 -> C_infinite_sum (C_ps_term a (z - c)) (f z))
+  (hf : holomorphic_on (Cdisc c R0) f f')
+  (z : C) (hz : Cmod (z - c) < R0)
+  : C_infinite_sum (C_ps_term (C_ps_deriv_coef a) (z - c)) (f' z).
+
+Theorem C_ps_taylor_coef (c : C) (R0 : R) (hR : 0 < R0) (k : nat)
+  : forall (a : nat -> C) (F : nat -> C -> C),
+    (forall j, holomorphic_on (Cdisc c R0) (F j) (F (S j)))
+    -> (forall z, Cmod (z - c) < R0 -> C_infinite_sum (C_ps_term a (z - c)) (F 0%nat z))
+    -> F k c = C_of_R (Rfact k) * a k.
+```
+
+L11 to L13. F5 and F6.
+
+```coq
+Lemma pow_bound_open (A M R0 : R) (k : nat) (A0 : 0 ≤ A) (hR : 0 < R0)
+  (h : forall r, 0 < r -> r < R0 -> A * pow r k ≤ M)
+  : A * pow R0 k ≤ M.
+
+Theorem C_ps_coef_estimate (a : nat -> C) (c : C) (R0 M : R) (hR : 0 < R0) (f : C -> C)
+  (ha : forall z, Cmod (z - c) < R0 -> C_infinite_sum (C_ps_term a (z - c)) (f z))
+  (hM : forall z, Cdisc c R0 z -> Cmod (f z) ≤ M) (k : nat)
+  : Cmod (a k) ≤ M / pow R0 k.
+
+Theorem cauchy_estimate_deriv (F : nat -> C -> C) (w : C) (R0 M : R) (hR : 0 < R0)
+  (hF : forall j, holomorphic_on (Cdisc w R0) (F j) (F (S j)))
+  (hM : forall z, Cdisc w R0 z -> Cmod (F 0%nat z) ≤ M) (k : nat)
+  : Cmod (F k w) ≤ Rfact k * M / pow R0 k.
+```
+
+This example, which compiled, pins the factorial:
+
+```coq
+Example Rfact_2 : Rfact 2 = INR 2 := idpath.
+```
+
+Tested by hand. F6 at `f z = z²` on `D[0, R]`, `M = R²`, `k = 2`:
+`|f''(0)| = 2 = 2! R² / R²`, so the bound is attained. F3 at `f = 1`,
+`a = (1, 0, 0, …)`, `k = 0`: the integral of `1 / (z − c)` is `W · 1`;
+at `k = 1` it is the integral of `1 / (z − c)²`, which is `0 = W · 0`.
+F4 at `f z = z²`, `c = 0`: `F 2 0 = 2 = 2! a₂`.
+
+**Already in Quince.**
+
+- `Complex/CCoefficient.v`: `Ccircle_coef` (the coefficient integral
+  exists for `f` continuous on the circle), `cauchy_estimate`
+  (`|a| ≤ M / rᵏ` with `|f| ≤ M` on the circle), `two_pi_i_neq_0`,
+  `Cinv_npow_sub_continuous`.
+- `Complex/CAnalytic.v`: `holomorphic_analytic` (the series with the
+  coefficients of one circle of radius `r < R₀` sums to `f` inside that
+  circle). `Complex/CAnalyticDeriv.v`: `analytic_coef_bounded`,
+  `C_disc_values`, `C_ps_deriv_sum`.
+- `Complex/CCircleRadius.v`: `Ccircle_integral_radius`.
+  `Complex/CAnnulus.v`: `Cannulus`. `Complex/CLaurent.v`:
+  `Cannulus_div_npow`.
+- `Complex/CDiscPrimitive.v`: `cauchy_disc`. `Complex/CPathPrimitive.v`:
+  `path_integral_primitive_closed`. `Complex/CPathIntegral.v`:
+  `path_integral_linear`. `Complex/CIntegral.v`:
+  `C_has_integral_agree_open`, `C_has_integral_unique`.
+  `Complex/CPath.v`: `IsPiecewiseC1_le`.
+- `Complex/CPrincipalPart.v`: `Cinv_npow_primitive`, `Cinv_npow_closed`.
+- `Complex/CPsIdentity.v`: `C_ps_center`, `C_ps_unique`, `Csum_ps_shift`,
+  `C_ps_shift_bounded`. `Complex/CPowerDerivative.v`: `C_ps_derivable`,
+  `C_ps_deriv_coef`. `Complex/CDerivative.v`:
+  `C_derivable_pt_lim_unique`. `Complex/CSeriesAlgebra.v`: `C_cv_plus`,
+  `C_cv_scal`, `C_cv_S`. `Analysis/ComplexPowerSeries.v`: `C_abel`,
+  `C_ps_cv_bounded`.
+- `Complex/CLiouville.v`: `entire_expansion` has F2's shape for an entire
+  function, at `c = 0` and one radius `r`; `entire_coef_bound` is the
+  bound `|a_{k+1}| r ≤ M` that Liouville's theorem uses. Both stay.
+- `Analysis/TaylorPoly.v`: `Rfact`, `Rfact_S`, and the real tower
+  `derivs_upto` as the model for `F`.
+
+Quince lacks L1 to L13, and has no higher complex derivatives beyond
+`holomorphic_deriv_holomorphic`'s one step.
+
+**Obstacles.**
+
+- A simple closed path, its inside and its orientation are not defined
+  in Quince, and Beck takes them from two theorems of topology that the
+  book assumes (p. 73). The row "Laurent series (b2)" names homotopy of
+  paths as missing. F3 avoids all of it: its route is Cauchy's theorem
+  on the disc for the shifted series, not a homotopy. A consumer must
+  supply the integral of `1 / (z − c)` along its path; for a circle about
+  any point with `c` inside it is `winding_circle`.
+- `ExcludedMiddle`: through `cauchy_disc`, `holomorphic_analytic` and
+  `Ccircle_integral_radius`. Step 3's series lemmas need none.
+- L11 passes to the limit `r → R₀`. `Analysis/GammaNat.v` has
+  `continuity_pt_pow`, the continuity of `y ↦ yᵏ`; decide `A R₀ᵏ ≤ M` by
+  `Rle_lt_dec` and contradict a strict excess at some `r` close to `R₀`.
+- `(... * ...)%type` reads `+` inside it as a sum of types; L5's
+  equation is wrapped in `%hierarchy`, as `CLaurent.laurent`'s is
+  (`pitfalls.md`, Notations, "Scopes and numerals").
+
+**Split.**
+
+- (c2a): the coefficients on every circle and one series on the disc;
+  the estimate for coefficients. L1, L2, L3, L11, L12. Locators: Beck,
+  Theorem 8.1.8 (p. 123), Corollary 8.1.13 (p. 124).
+- (c2b): Taylor's coefficients and Cauchy's estimate for derivatives.
+  L4, L9, L10, L13. Locators: Beck, Corollary 8.1.5 (p. 122), Corollary
+  8.1.13 (p. 124). Needs (c2a).
+- (c2c): the coefficients along a closed path. L5 to L8. Locators: Beck,
+  Theorem 8.1.8 (p. 123), Definition 4.4.4 (p. 73), Corollary 8.1.12
+  (p. 124). Needs (c2a) and L3, L4.
+
+L3 and L4 are Holomorphic functions (b2)'s; whichever row lands first
+states them, and the other imports them.
+
+**Faults in the source.** None found. The last step of Beck's proof of
+Theorem 8.1.8 (p. 123) moves the integral from the circle to `γ` by his
+Theorem 4.3.4 (p. 68), which needs the homotopy the book assumes on
+p. 73; that is an assumption the book states, not an error.
+
+**Checked against.** Beck, edition 1.6, pp. 122–124 (rendered pages), pp.
+68, 73–74 (page text). The Quince declarations named were found by `git
+grep` at `2c4ebfcd`, and the statements typecheck there, with their proofs
+`Admitted` unless the hint says a proof compiled, in a scratch file outside
+the repository.
+
 ## Liouville (b): the identity theorem and the maximum modulus principle on a disc; the mean value (split 2026-11-06)
 
 Liouville (a) landed as `Complex/CPsIdentity` and `CLiouville`: `C_ps_identity`,

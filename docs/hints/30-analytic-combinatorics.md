@@ -1813,9 +1813,10 @@ their declarations were found by `git grep` at `178c0857`.
 
 Three sub-nodes are ready now and need no contour beyond a circle: the
 real scale `[zⁿ] (1 − z)^(−α)`, the Catalan asymptotics, and the transfer
-on a disc. The transfer theorems on Δ-domains are blocked on Cauchy's
-theorem beyond discs; the `∼`-transfer also on complex powers; the
-Hankel formula also on section 5's "The Gamma function (b4b)".
+on a disc. The transfer theorems on Δ-domains come after section 25's
+"Cauchy's theorem for a disc (a3)" and "(b2)", which give the coefficient
+formula along the notched contour; the `∼`-transfer also needs complex
+powers; the Hankel formula also section 5's "The Gamma function (b4b)".
 
 **Statements.**
 
@@ -1955,10 +1956,32 @@ Transfer on a disc (under `ExcludedMiddle`):
     `∫_{1/n}^{π} θ^(−α) dθ ≤ n^(α−1)/(α − 1)`, which is where `α > 1`
     enters.
 
-Far sub-nodes, no detailed route: for the Δ-domain transfer, the book
-(pp. 390–392) and FO (pp. 221–223) integrate over a contour of two
-circular arcs and two segments and bound the four parts; for Theorem
-VI.1 the book rescales a Hankel contour by `z = 1 + t/n`.
+The Δ-domain transfer, Cauchy step (after section 25's (a3) and (b2)).
+The book (pp. 390–392) and FO (pp. 221–223) integrate over a contour of
+two circular arcs and two segments and bound the four parts.
+
+1. `Delta c R` is open and star-shaped about `0` and holds the unit disc
+   (lemma 15).
+2. Write the book's contour (p. 390) as one path `g` on `[th, T]`:
+   `g t = Ccircle 0 r t` for `th ≤ t ≤ 2π − th`, then the lower segment
+   inwards, the circle `|z − 1| = 1/n` clockwise, and the upper segment
+   outwards to `Ccircle 0 r (2π + th)`, which is `g th` by
+   `Ccircle_period`. Here `th` is the polar angle of the outer end
+   `1 + L e^(iθ)` of the upper segment, `|1 + L e^(iθ)| = r`; take it
+   from `Analysis/Arctan.v`'s `arctan`.
+3. `winding_circle_notch` with `V := Chalf_right 0` gives
+   `∫_g dz/z = 2πi`. For `n ≥ 2` the notch has `Re z ≥ 1 − 1/n`, and the
+   arc of `|z| = r` between angles `−th` and `th` has
+   `Re z ≥ r cos th > 0`. At `n = 1` the small circle passes through `0`.
+4. `coefficient_winding_star` with `U := Delta c R`, centre `0`,
+   `z0 := 0` and `rho := 1` gives `∫_g f(z)/z^(n+1) dz = 2πi aₙ`, with
+   `aₙ` the coefficient on a circle of radius less than `1`
+   (`Ccircle_coef`). It needs `g` in `Delta c R` and off `0`:
+   `1 < r < R` and `φ < θ < π/2` (the book, p. 391).
+
+The four bounds have no detailed route. No homotopy is used. Far
+sub-node, no detailed route: for Theorem VI.1 the book rescales a Hankel
+contour by `z = 1 + t/n`.
 
 **Lemmas in build order.**
 
@@ -2000,10 +2023,24 @@ Sub-node C (transfer on a disc):
 
 Sub-node D (definition only):
 
-15. `Delta c R z` as in the departures; `Delta_star`: if `Delta c R z`
-    and `0 ≤ t ≤ 1` then `Delta c R (t z)` (the domain is star-shaped
-    about `0`, because the closed cone `Re w ≥ c |w|` based at `1` is
-    convex and contains the positive reals).
+15. `Delta c R z` as in the departures. `Delta_star`: the domain is
+    star-shaped about `0`, in section 25's form
+    `C_star_shaped (Delta c R) 0` (the closed cone `Re w ≥ c |w|` based
+    at `1` is convex and contains the positive reals). `Delta_open`:
+    `C_open (Delta c R)`. `Delta_unit_disc`: for `0 ≤ c` and `1 ≤ R`,
+    `Cdisc 0 1 w` implies `Delta c R w`.
+
+    ```coq
+    Definition Delta (c R0 : R) (z : C) : Type
+      := ((Cmod z < R0) * (Re (z - 1) < c * Cmod (z - 1)))%type.
+
+    Lemma Delta_star (c R0 : R) (hc0 : 0 ≤ c) (hc1 : c ≤ 1) : C_star_shaped (Delta c R0) 0.
+
+    Lemma Delta_open (c R0 : R) : C_open (Delta c R0).
+
+    Lemma Delta_unit_disc (c R0 : R) (hc0 : 0 ≤ c) (hR : 1 ≤ R0) (w : C) (hw : Cdisc 0 1 w)
+      : Delta c R0 w.
+    ```
 
 **Already in Quince.**
 
@@ -2047,9 +2084,9 @@ declaration, no other map row); `gamma_all α ≠ 0`; a real identity
 `Σ binom_scale α n xⁿ = (1 − x)^(−α)` for real `|x| < 1` (not found; it
 identifies the sequence of sub-node A with coefficients of a function);
 complex powers `(1 − z)^(−α)` and the principal `Log` (section 25,
-"Holomorphic functions (c3)", absent); a primitive on a convex or
-star-shaped open set (section 25, "Cauchy's theorem for a disc (a2)",
-absent, and it asks only for convex sets, which a Δ-domain is not);
+"Holomorphic functions (c3)", absent); a primitive on a star-shaped open set and the coefficient formula along
+a closed path (section 25, "Cauchy's theorem for a disc (a3)" and
+"(b2)", absent, each with a hint);
 `arg`; Hankel's formula, the reciprocal Gamma function and the
 reflection formula (no declaration; a search for `hankel` in
 `theories/` is empty). Section 5's "The Gamma function (b4b)" is
@@ -2060,14 +2097,15 @@ names two routes and leaves the choice to the owner.
 
 **Obstacles.**
 
-- The Δ-domain transfer (statement 6) needs two things Quince lacks.
-  First, a primitive for a holomorphic function on a star-shaped open
-  set, to show the integral of
-  `(f(z) − Σ_{k ≤ n} aₖ zᵏ)/z^(n+1)` around the notched contour is `0`.
-  Second, that the contour winds once around `0`: `∫ dz/z = 2πi` along
-  it. The second reduces to the circle by Cauchy's theorem on a disc
-  inside `Re z > 0` containing the notch, if `Complex/`'s disc theorem
-  covers piecewise paths (not checked). With hypotheses in modulus form
+- The Δ-domain transfer (statement 6) takes its Cauchy step from
+  section 25's "Cauchy's theorem for a disc (a3)" and "(b2)".
+  `coefficient_winding_star` gives
+  `∫ f(z)/z^(n+1) dz = W aₙ` along the notched contour, with
+  `W = ∫ dz/z`; no Taylor polynomial is subtracted. `winding_circle_notch`
+  gives `W = 2πi`, with the notch inside the half-plane `Re z > 0`,
+  which needs `n ≥ 2`. `Complex/CDiscPrimitive.v`'s `cauchy_disc` does
+  take piecewise C¹ paths (checked at `2c4ebfcd`), but the half-plane
+  is simpler than a disc. No homotopy is needed. With hypotheses in modulus form
   (`Cmod (f z) ≤ K |1 − z|^(−α)`), statement 6 with `β = 0` needs no
   complex logarithm or power.
 - FO's proof of Theorem 1 first upgrades the local hypothesis to a
@@ -2105,8 +2143,8 @@ names two routes and leaves the choice to the owner.
 4. D, `AnalyticCombinatorics/DeltaDomain`: lemma 15. Locators:
    Definition VI.1, p. 389; FO, (2.5), p. 220.
 5. Blocked, in order: the big-oh transfer with `β = 0` (Theorem VI.3
-   (i), p. 390; FO, Theorem 1, pp. 220–221), after a primitive on a
-   star-shaped open set; the little-oh transfer (Theorem VI.3 (ii); FO,
+   (i), p. 390; FO, Theorem 1, pp. 220–221), after section 25's
+   "Cauchy's theorem for a disc (a3)" and "(b2)"; the little-oh transfer (Theorem VI.3 (ii); FO,
    Corollary 1, p. 223); the `∼`-transfer and Theorem VI.4 (Corollary
    VI.1, p. 392; p. 393; FO, Corollaries 2–3, pp. 224–225), after the
    principal `Log`; Catalan numbers from
