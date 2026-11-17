@@ -24,15 +24,13 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets FinNat RangeSum Operations Notations HPropLattice
-  Subsets.
+From Quince.Hierarchy Require Import FinSets FinNat Notations.
 From Quince.Combinatorics Require Import FiniteTypes.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
-From Quince.Numbers Require Import Linarith.
+From Quince.Reals Require Import Axioms.
 From Quince.Analysis Require Import Ln Sqrt FiniteArgmax.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel MeasurableReal
   MeasurableSelect.
-From Quince.Learning Require Import ExploreCommit MeasurableArgmax UCB.
+From Quince.Learning Require Import MeasurableArgmax UCB.
 
 Local Open Scope hierarchy_scope.
 

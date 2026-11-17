@@ -26,14 +26,14 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets Operations Notations.
+From Quince.Hierarchy Require Import FinSets Notations.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Archimedean.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Ln Sqrt.
 From Quince.Combinatorics Require Import FiniteSum FiniteSumRing ListSum.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel Integrable IntegralLinear.
 From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation Independence
-  SubGaussian FiniteLebesgue.
+  SubGaussian.
 From Quince.Learning Require Import ExploreCommit UCB UCBCounts UCBRegret.
 
 Local Open Scope hierarchy_scope.

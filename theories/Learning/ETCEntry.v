@@ -26,11 +26,10 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets RangeSum Operations Notations HPropLattice
+From HoTT Require Import Basics Types ExcludedMiddle Spaces.Nat.Core.
+From Quince.Hierarchy Require Import FinSets RangeSum Operations Notations
   Subsets Projective.
-From Quince.Reals Require Import Axioms Derived Ring Order.
-From Quince.Analysis Require Import FiniteArgmax.
+From Quince.Reals Require Import Axioms.
 From Quince.Combinatorics Require Import FiniteType.
 From Quince.Measure Require Import SigmaAlgebra SigmaGenerated MeasurableMap Borel
   MeasurableReal MeasurableSelect.

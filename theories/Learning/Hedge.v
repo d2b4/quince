@@ -27,8 +27,8 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets RangeSum Operations Notations.
+From HoTT Require Import Basics ExcludedMiddle Spaces.Nat.Core.
+From Quince.Hierarchy Require Import FinSets RangeSum Notations.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities
   Archimedean.
 From Quince.Numbers Require Import Linarith.

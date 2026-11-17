@@ -25,13 +25,13 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets Operations Notations.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs
+From HoTT Require Import Basics Types ExcludedMiddle Spaces.Nat.Core.
+From Quince.Hierarchy Require Import FinSets Notations.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities
   Archimedean.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp Ln Sqrt FiniteMax.
-From Quince.Combinatorics Require Import FiniteTypes FiniteClosure FiniteSum
+From Quince.Combinatorics Require Import FiniteTypes FiniteSum
   FiniteSumRing ListSum.
 From Quince.Probability Require Import FiniteSpace Expectation.
 From Quince.Learning Require Import SignAverage.

@@ -28,7 +28,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets RangeSum.
+From Quince.Hierarchy Require Import Notations Subsets RangeSum.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp Ln.

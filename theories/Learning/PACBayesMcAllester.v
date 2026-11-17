@@ -31,7 +31,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations RangeSum OrderedSquares.
+From Quince.Hierarchy Require Import Notations RangeSum OrderedSquares.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs MinMax Archimedean.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp Ln Sqrt.

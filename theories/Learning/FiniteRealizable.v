@@ -32,7 +32,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets RangeSum.
+From Quince.Hierarchy Require Import Notations HPropLattice Subsets RangeSum.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
 From Quince.Analysis Require Import Exp Ln ProductDivergent SquareSums.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap FiniteMeasure.

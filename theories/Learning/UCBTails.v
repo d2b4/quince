@@ -28,7 +28,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets RangeSum Operations Notations HPropLattice
+From Quince.Hierarchy Require Import FinSets RangeSum Operations Notations
   Subsets.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Archimedean Sum Abs.
 From Quince.Numbers Require Import Linarith.
@@ -37,7 +37,7 @@ From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel MeasurableRe
   MeasureMonotone IndicatorReal.
 From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation MarkovIntegral
   Independence SubGaussian Hoeffding UnionBound.
-From Quince.Learning Require Import ExploreCommit UCB UCBCounts.
+From Quince.Learning Require Import UCB UCBCounts.
 
 Local Open Scope hierarchy_scope.
 

@@ -19,7 +19,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets Operations Notations Monoid Ring
+From Quince.Hierarchy Require Import FinSets Notations Ring
   RangeSum Power.
 From Quince.Combinatorics Require Import BinomialCoefficient Binomial PatternCount.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Sum Pow

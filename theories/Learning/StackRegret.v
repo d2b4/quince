@@ -30,12 +30,11 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets RangeSum Operations Notations.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs.
-From Quince.Combinatorics Require Import FiniteSum FiniteSumRing ListSum.
+From Quince.Hierarchy Require Import FinSets RangeSum Notations.
+From Quince.Reals Require Import Axioms Ring.
+From Quince.Combinatorics Require Import FiniteSumRing ListSum.
 From Quince.Measure Require Import SigmaAlgebra Integrable IntegralLinear.
-From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation VarianceSum
-  FiniteLebesgue.
+From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation VarianceSum.
 From Quince.Learning Require Import ExploreCommit UCB StackRun.
 
 Local Open Scope hierarchy_scope.

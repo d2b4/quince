@@ -26,7 +26,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets Operations Notations RangeSum.
+From Quince.Hierarchy Require Import FinSets Operations RangeSum.
 From Quince.Combinatorics Require Import FinSubsets FinSubsetsCard FiniteType
   FiniteSubset BinomialCoefficient PatternCount Shattering.
 

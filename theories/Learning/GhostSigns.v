@@ -30,19 +30,16 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets RangeSum FinSets FinNat
-  Projective.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
+From HoTT Require Import Basics Types ExcludedMiddle Spaces.Nat.Core.
+From Quince.Hierarchy Require Import Notations RangeSum FinSets FinNat.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs.
 From Quince.Numbers Require Import Linarith.
-From Quince.Combinatorics Require Import ListSum FiniteTypes FiniteClosure FiniteSum FiniteSumTypes
-  FiniteSumRing.
-From Quince.Measure Require Import SigmaAlgebra SigmaGenerated MeasurableMap Borel Measure
-  MeasurableReal Integrable IndicatorReal ExtendedSeries IntegralScaling IntegrableFinite ExtendedSup
+From Quince.Combinatorics Require Import ListSum.
+From Quince.Measure Require Import SigmaAlgebra SigmaGenerated MeasurableMap Borel
+  MeasurableReal ExtendedSeries IntegralScaling IntegrableFinite ExtendedSup
   MeasurableExtended SequenceSigma.
-From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation FiniteSpace Expectation
-  Independence IndependentSample SampleSwap.
-From Quince.Learning Require Import FiniteAgnostic SignAverage Symmetrisation.
+From Quince.Probability Require Import SampleSwap.
+From Quince.Learning Require Import SignAverage Symmetrisation.
 
 Local Open Scope hierarchy_scope.
 

@@ -42,18 +42,18 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets RangeSum FinSets FinNat
+From HoTT Require Import Basics Types ExcludedMiddle Spaces.Nat.Core.
+From Quince.Hierarchy Require Import Notations RangeSum FinSets FinNat
   Projective.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp.
-From Quince.Combinatorics Require Import ListSum FiniteTypes FiniteSum FiniteSumTypes.
+From Quince.Combinatorics Require Import FiniteTypes FiniteSum FiniteSumTypes.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel SigmaGenerated MeasurableReal
-  ExtendedReal ExtendedSeries ExtendedSup Integrable IntegralScaling IntegrableFinite MeasurableExtended
+  ExtendedSeries ExtendedSup Integrable IntegralScaling IntegrableFinite MeasurableExtended
   SequenceSigma MeasurableConst Measure MeasureMonotone.
-From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation FiniteSpace Expectation
-  Independence IndependentSample MarkovIntegral DoobProcess McDiarmid SampleSwap.
+From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation FiniteSpace
+  Expectation Independence IndependentSample MarkovIntegral DoobProcess McDiarmid SampleSwap.
 From Quince.Learning Require Import FiniteAgnostic SignAverage RademacherSet RademacherSetOps
   RademacherLinear Symmetrisation GhostSigns GhostSignAverage Representativeness
   RepresentativenessGhost.

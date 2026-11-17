@@ -31,7 +31,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets Operations Notations.
+From Quince.Hierarchy Require Import FinSets Notations.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle
   Archimedean.
 From Quince.Numbers Require Import Linarith.
@@ -39,8 +39,8 @@ From Quince.Algebra Require Import Module FreeModule.
 From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm.
 From Quince.Topology Require Import InnerNorm.
 From Quince.Analysis Require Import Exp Ln Sqrt.
-From Quince.Combinatorics Require Import FiniteSum FiniteSumRing FiniteSumTypes ListSum.
-From Quince.Probability Require Import FiniteSpace Expectation.
+From Quince.Combinatorics Require Import FiniteSumRing FiniteSumTypes ListSum.
+From Quince.Probability Require Import Expectation.
 From Quince.Learning Require Import SignAverage RademacherContract RademacherLinear
   RademacherMassart.
 

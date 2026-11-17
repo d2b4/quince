@@ -33,15 +33,16 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets RangeSum Operations Notations Projective.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs.
+From HoTT Require Import Basics Types ExcludedMiddle Spaces.Nat.Core.
+From Quince.Hierarchy Require Import FinSets RangeSum Notations Projective.
+From Quince.Reals Require Import Axioms Derived Ring Inequalities Abs.
 From Quince.Analysis Require Import Continuity Exp.
 From Quince.Combinatorics Require Import ListSum.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel MeasurableReal Integrable.
 From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation Independence
   IndependentProduct IndependentReindex SubGaussian.
-From Quince.Learning Require Import ExploreCommit ExploreCommitRegret UCB StackRun StackRegret ETCStack ETCEntry.
+From Quince.Learning Require Import ExploreCommit ExploreCommitRegret StackRun StackRegret ETCStack
+  ETCEntry.
 
 Local Open Scope hierarchy_scope.
 

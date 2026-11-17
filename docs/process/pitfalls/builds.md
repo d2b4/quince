@@ -70,7 +70,8 @@ is written and when to add one.
     - every compile fails with "makes inconsistent assumptions", even with nothing
       removed: `dune build` of only the edited file left the files between it and the
       next one built against its old `.vo`. Before testing a file, `dune build` that file
-      itself, which rebuilds what it loads (2026-11-13).
+      itself, which rebuilds what it loads; a script that only builds each file it edits
+      leaves the unedited files between them stale (2026-11-17).
   - A pattern for one-line `From … Require Import … .` commands skips a command continued
     on the next line; test those names by hand (2026-11-15).
   - It is slow. Skip the test for a `Quince` module the file's built

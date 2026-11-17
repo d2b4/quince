@@ -28,14 +28,14 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets RangeSum Operations Notations Projective.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Archimedean Abs.
+From HoTT Require Import Basics Types ExcludedMiddle Spaces.Nat.Core.
+From Quince.Hierarchy Require Import FinSets RangeSum Notations Projective.
+From Quince.Reals Require Import Axioms Derived.
 From Quince.Analysis Require Import Continuity Ln.
-From Quince.Combinatorics Require Import FiniteSum FiniteSumRing ListSum.
+From Quince.Combinatorics Require Import ListSum.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel MeasurableReal Integrable.
 From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation Independence
-  IndependentProduct IndependentReindex VarianceSum FiniteLebesgue SubGaussian.
+  IndependentProduct IndependentReindex SubGaussian.
 From Quince.Learning Require Import ExploreCommit UCB UCBCounts UCBRegret StackRegret
   UCBLocal UCBEntry.
 

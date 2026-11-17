@@ -26,9 +26,9 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets RangeSum Operations Notations.
-From Quince.Reals Require Import Axioms Derived Ring Order Archimedean.
+From HoTT Require Import Basics Spaces.Nat.Core.
+From Quince.Hierarchy Require Import FinSets RangeSum Notations.
+From Quince.Reals Require Import Axioms Archimedean.
 From Quince.Analysis Require Import FiniteArgmax.
 From Quince.Learning Require Import ExploreCommit UCB StackRun.
 

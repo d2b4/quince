@@ -30,11 +30,11 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import FinSets Operations Notations CompleteField.
+From Quince.Hierarchy Require Import FinSets Notations CompleteField.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 From Quince.Combinatorics Require Import FiniteSum FiniteSumRing ListSum.
-From Quince.Probability Require Import FiniteSpace Expectation.
+From Quince.Probability Require Import Expectation.
 From Quince.Learning Require Import SignAverage RademacherSet.
 
 Local Open Scope hierarchy_scope.

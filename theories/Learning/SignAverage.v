@@ -25,11 +25,11 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle.
-From Quince.Hierarchy Require Import FinSets Operations Notations.
+From Quince.Hierarchy Require Import FinSets Notations.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Pow.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp HoeffdingBound.
-From Quince.Combinatorics Require Import FiniteTypes FiniteClosure FiniteSum
+From Quince.Combinatorics Require Import FiniteTypes FiniteSum
   FiniteSumRing FiniteSumTypes ListSum.
 From Quince.Probability Require Import FiniteSpace Expectation.
 
