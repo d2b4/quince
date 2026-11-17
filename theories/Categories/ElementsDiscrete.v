@@ -25,8 +25,7 @@
     docs/sources/licenses/UniMath.md. *)
 
 From HoTT Require Import Basics Types HFiber.
-From Quince.Categories Require Import Category Functor Elements CartesianMorphism Fibration
-  ElementsFibration SplitFibration.
+From Quince.Categories Require Import Category Functor Elements ElementsFibration SplitFibration.
 
 Section ElementsDiscrete.
 

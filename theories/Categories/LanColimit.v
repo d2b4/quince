@@ -31,8 +31,8 @@
 
 From HoTT Require Import Basics.
 From Quince.Combinatorics Require Import Graph.
-From Quince.Categories Require Import Category Functor FunctorCategory Adjunction Reflection
-  KanExtension PointwiseLan Diagram.
+From Quince.Categories Require Import Category Functor Adjunction Reflection KanExtension
+  PointwiseLan Diagram.
 
 (** * 1. The diagram of [J] over [x] and its cocones *)
 

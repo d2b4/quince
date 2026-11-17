@@ -33,7 +33,7 @@
     docs/sources/licenses/UniMath.md. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Categories Require Import Category Functor CartesianMorphism Fibration.
+From Quince.Categories Require Import Category Functor Fibration.
 
 (** * 1. Split cleavings *)
 
