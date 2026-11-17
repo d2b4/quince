@@ -96,16 +96,6 @@ reading lists of sections 22–32, with proof ideas, are under
 
 ## Open foundation gaps, taken after defects and before new nodes
 
-**A `positivity` tactic** (owner, 2026-11-17;
-[decisions.md](process/decisions.md) has the request). `positivity`
-proves `0 < e`, `0 ≤ e` and `e <> 0` over `R`. One batch: copy in
-`Reals/Positivity` and `Analysis/PositivityFunctions` from the files the
-request names (kept outside the repository; the next session's handoff
-names them), check their headers, credit and ledger rows, add the
-paragraph to `docs/standards/proofs.md`, and register hints beside the
-sign lemmas the request lists. Taken before the remaining layers of the
-gap below, whose `t <> 0` side goals it closes; it blocks no node.
-
 **No proof through Rocq Stdlib's `Prop`** (owner, 2026-11-16). No file
 under `theories/` imports `Stdlib`, and no proof goes through a
 `Prop`-valued equality (`Req`, `Qeq`, `Ieq`, `deq`) or Stdlib's `ring` and

@@ -34,6 +34,7 @@ From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel FiniteMeasur
   ExtendedReal ExtendedSeries Measure MeasurableReal Integral IntegralScaling Integrable
   IntegralLinear IndicatorReal ChangeOfVariables.
 From Quince.Probability Require Import ProbabilityMeasure RandomVariable.
+From Quince.Reals Require Import Positivity.
 
 Local Open Scope hierarchy_scope.
 
@@ -148,6 +149,15 @@ Section Expectation.
   Qed.
 
 End Expectation.
+
+(** [apply] leaves the instance [IsProbabilityMeasure P] as a goal. *)
+#[export] Hint Extern 1 (le zero (expectation _ _)) =>
+  apply expectation_nonneg; [exact _ | intro; cbn beta; positivity] : positivity.
+
+Example positivity_expectation `{Univalence} `{ExcludedMiddle} {X : Type} `{IsSigmaAlgebra X}
+  (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P} (f : X -> R)
+  : 0 ≤ expectation P (fun x => f x * f x).
+Proof. positivity. Qed.
 
 (** * 4. The expectation by the law *)
 

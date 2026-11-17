@@ -37,6 +37,7 @@ From Quince.Hierarchy Require Import Fin Operations Notations Orders OrderedRing
   Subsets HPropLattice Projective.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Pow Archimedean.
 From Quince.Numbers Require Import Linarith.
+From Quince.Reals Require Import Positivity.
 From Quince.Algebra Require Import ModuleHom FreeModule Matrix MatrixRing.
 From Quince.LinearAlgebra Require Import Determinant LinearMap PermSum SymmetricIdempotent.
 From Quince.Analysis Require Import FrechetDerivative DirectionalDerivative VecChainRule OpenVec
@@ -161,6 +162,11 @@ Section Grid.
   Qed.
 
 End Grid.
+
+#[export] Hint Resolve grid_mesh_pos : positivity.
+
+Example positivity_grid_mesh `{Univalence} (m : nat) : 0 < grid_mesh m * grid_mesh (S m).
+Proof. positivity. Qed.
 
 Section Diffeo.
 

@@ -28,6 +28,7 @@ From Quince.Reals Require Import Axioms Derived Order Inequalities Archimedean A
 From Quince.Analysis Require Import FunctionLimits Continuity Integral IntegralLinear
   LipschitzIntegrable.
 From Quince.Numbers Require Import Linarith.
+From Quince.Reals Require Import Positivity.
 Local Open Scope hierarchy_scope.
 
 (** * 1. The integrand *)
@@ -120,6 +121,11 @@ Qed.
 
 Corollary pi_pos : 0 < pi.
 Proof. exact (Rlt_le_trans _ _ _ Rlt_0_2 (fst pi_bounds)). Qed.
+
+#[export] Hint Resolve pi_pos : positivity.
+
+Example positivity_pi (x : R) (hx : 0 < x) : 0 < pi * x / (2 * pi).
+Proof. positivity. Qed.
 
 Lemma two_pi_pos : 0 < 2 * pi.
 Proof. pose proof pi_pos. linarith. Qed.

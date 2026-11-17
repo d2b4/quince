@@ -33,10 +33,11 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import List Notations.
+From Quince.Hierarchy Require Import List Operations Notations.
 From Quince.Combinatorics Require Import FiniteTypes ListSum ListSumMap.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
 From Quince.Numbers Require Import Linarith.
+From Quince.Reals Require Import Positivity.
 From Quince.Analysis Require Import Exp Ln Derivatives ExpDerivative
   LnDerivative LimitFiniteSum.
 From Quince.MDP Require Import Pmf BellmanResidual StochasticPolicy
@@ -142,6 +143,17 @@ Section Softmax.
   Qed.
 
 End Softmax.
+
+(** Each needs the context's proof that no list of actions is empty. *)
+#[export] Hint Extern 1 (lt zero (softmax_Z _ _ _)) =>
+  solve [simple apply softmax_Z_pos; assumption] : positivity.
+#[export] Hint Extern 1 (le zero (softmax_weight _ _ _ _)) =>
+  solve [simple apply softmax_nonneg; assumption] : positivity.
+
+Example positivity_softmax {X : Type} {A : X -> Type} (acts : forall s, list (A s))
+  (ne : forall s, acts s <> nil) (θ : forall s, A s -> R) (s : X) (a : A s)
+  : 0 ≤ softmax_weight acts θ s a / softmax_Z acts θ s.
+Proof. positivity. Qed.
 
 (** * 3. The softmax policy gradient *)
 

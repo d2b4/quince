@@ -27,6 +27,7 @@ From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import List Operations Notations Orders Subsets CRingTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs.
 From Quince.Numbers Require Import Linarith.
+From Quince.Reals Require Import Positivity.
 From Quince.Measure Require Import ExtendedArith SigmaAlgebra MeasurableMap Borel
   ExtendedReal ExtendedSeries Measure MeasurableReal MeasurableExtended
   SimpleFunction SimpleIntegral SimpleRep Integral IntegralAdditive IntegralScaling
@@ -206,6 +207,12 @@ Section Indicator.
   Qed.
 
 End Indicator.
+
+#[export] Hint Resolve rind_nonneg : positivity.
+
+Example positivity_rind `{Univalence} `{ExcludedMiddle} {X : Type} (A : X -> HProp) (x : X)
+  : 0 ≤ rind A x * rind A x + rind A x.
+Proof. positivity. Qed.
 
 (** * 4. Bounded functions on a finite measure
 

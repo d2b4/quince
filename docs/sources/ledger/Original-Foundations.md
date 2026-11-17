@@ -108,6 +108,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Reals/Completeness.v` | original [51] |
 | `theories/Reals/Archimedean.v` | original (the terms `/ INR (S n)` eventually below any positive `eps`; Stdlib `RIneq`, `Rlimit` names; `INR_le_inv`, `INR_mul_nat` and `INR_nat_pow` moved in by the fix of S18-3, 2026-10-30; `INR_lt_inv` moved in from `Analysis/NatRound` by the fix of S5-20, 2026-10-31) |
 | `theories/Reals/Ring.v` | original (axiom-free since 2026-10-17: `Req` by decidable cases) |
+| `theories/Reals/Positivity.v` | original; the tactic `positivity`, after Mathlib's (owner request 2026-11-17, `docs/process/decisions.md`) |
 | `theories/Numbers/IntAbs.v` | original (`int_abs : Int -> nat` and its laws; statement list from Stdlib `Z.abs_nat`, `Zabs2Nat`) |
 | `theories/NumberTheory/IntDivides.v` | original [52] |
 | `theories/NumberTheory/IntGcd.v` | original (the gcd as the kernel's `nat_gcd` of absolute values; statement list from Stdlib `Zis_gcd`, `Z.gcd_*`) |

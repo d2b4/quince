@@ -27,6 +27,7 @@ From Quince.Reals Require Import Axioms Derived Order Inequalities.
 From Quince.Analysis Require Import Exp ExpDerivative Sqrt Pi GaussianDerivative Gaussian
   GaussianTail Continuity Derivatives ImproperLine ImproperAlgebra ImproperSubstitution.
 From Quince.Probability Require Import Density.
+From Quince.Reals Require Import Positivity.
 Local Open Scope hierarchy_scope.
 
 Section Normal.
@@ -217,3 +218,8 @@ Section Standard.
   Example std_normal_at (x : R) : std_normal x = normal 0 1 x := idpath.
 
 End Standard.
+
+#[export] Hint Resolve std_normal_pos : positivity.
+
+Example positivity_std_normal `{ExcludedMiddle} (x : R) : std_normal x * std_normal (- x) <> 0.
+Proof. positivity. Qed.

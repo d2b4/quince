@@ -39,6 +39,20 @@ may not import `Numbers/`, so `Reals/Inequalities` keeps its proofs
 (owner decision, 2026-10-21). Its pitfalls are in
 [pitfalls.md](../process/pitfalls.md).
 
+**Sign goals** `0 < e`, `0 ≤ e` and `e <> 0` over `R` are proved by
+`positivity` (`Reals/Positivity`; import `Analysis/PositivityFunctions`
+wherever `linarith` can be imported, for `exp`, `sqrt`, `Rpower`, the
+finite sums and `linarith` as its last resort), not written by hand as
+chains of `Rmult_lt_0_compat`, `Rinv_pos` and `Rmult_le_pos`; replace a
+hand-built sign fact when you rewrite the proof that holds it. A
+function whose sign lemma `positivity` does not find gets a hint beside
+that lemma, in the lemma's file: `#[export] Hint Resolve exp_pos :
+positivity.` for a lemma without premises, a `Hint Extern` that applies
+the lemma and calls `positivity` again for one with sign premises. It
+fails on a goal with an unresolved term (`assert` the fact first), and
+unfolds a `set` variable but no other definition (owner request,
+2026-11-17, [decisions.md](../process/decisions.md)).
+
 **Write no new generic `Add Ring` section.** A section that registers a
 ring or field theory must be monomorphic, and its fixed universe
 reaches every type its lemmas are used at; prove a generic identity by
