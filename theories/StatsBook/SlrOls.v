@@ -49,7 +49,7 @@ From HoTT Require Import Basics Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Notations RangeSum.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Derived.
 From Quince.Analysis Require Import Sqrt.
-From Quince.StatsBook Require Import StatsLibList StatsLibRange CorrSampZ.
+From Quince.StatsBook Require Import StatsLibRange CorrSampZ.
 Local Open Scope hierarchy_scope.
 
 (** * 1. The residual sum of squares and the estimates *)

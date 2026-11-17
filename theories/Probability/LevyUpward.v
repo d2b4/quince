@@ -36,12 +36,11 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs.
-From Quince.Numbers Require Import Linarith.
+From Quince.Hierarchy Require Import Notations.
+From Quince.Reals Require Import Axioms Abs.
 From Quince.Analysis Require Import Sequences.
 From Quince.Measure Require Import SigmaAlgebra SigmaGenerated MeasurableMap Borel ExtendedReal
-  Measure MeasurableReal Integrable IntegralLinear IntegralAE AlmostEverywhere IndicatorReal
+  Measure MeasurableReal Integrable IntegralAE AlmostEverywhere IndicatorReal
   IntegrableSets PiLambda SubSigma SetIntegralAgree.
 From Quince.Probability Require Import Filtration Martingale UniformIntegrable UniformIntegrableL1.
 

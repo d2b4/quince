@@ -15,10 +15,10 @@
     the stated theorem); see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)
 
-From HoTT Require Import Basics Types Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations.
+From HoTT Require Import Basics Spaces.Nat.Core.
+From Quince.Hierarchy Require Import Notations.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Sum.
-From Quince.Analysis Require Import Exp Ln.
+From Quince.Analysis Require Import Ln.
 Local Open Scope hierarchy_scope.
 
 (** * 1. Entropy, divergence, cross-entropy *)
