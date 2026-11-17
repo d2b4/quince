@@ -33,7 +33,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Notations.
+From Quince.Hierarchy Require Import Notations OrderedSquares.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist
   MinMax.
 From Quince.Numbers Require Import Linarith.
@@ -53,14 +53,6 @@ Example isvariation_zero (a b : R) : IsVariation a b (fun _ => 0) (fun _ => 0)
   := ((fun x => derivable_pt_lim_const 0 x, continuous_on_const 0 a b), (idpath, idpath)).
 
 (** * 2. Flat maps and clamped extensions *)
-
-Lemma sq_eq_zero (x : R) (h : x * x = 0) : x = 0.
-Proof.
-  apply Rabs_eq_0. destruct (Rle_lt_dec (Rabs x) 0) as [n | p].
-  { exact (Rle_antisym _ _ n (Rabs_pos x)). }
-  assert (nx : x <> 0) by (intro e; rewrite e, Rabs_R0 in p; exact (Rlt_irrefl 0 p)).
-  pose proof (Rsqr_pos x nx) as q. rewrite h in q. exact (Empty_rec (Rlt_irrefl 0 q)).
-Qed.
 
 (** A map constant on [[u, v]], with [u < v], has derivative zero at each point of it. *)
 Lemma deriv_flat (F : R -> R) (u v x l : R) (uv : u < v) (ux : u ≤ x) (xv : x ≤ v)
@@ -158,9 +150,9 @@ Section Variations.
       rewrite (RiemannInt_scal C _ a b (cint _ hm)), I0.
       rewrite (h0 _ _ hv). ring_paths. }
     intros x x1 x2.
-    pose proof (sq_eq_zero _ (RiemannInt_nonneg_zero _ a b hab hsq (fun t _ _ => Rle_0_sqr _)
+    pose proof (square_zero _ (RiemannInt_nonneg_zero _ a b hab hsq (fun t _ _ => Rle_0_sqr _)
                                 _ I1 x x1 x2)) as ex.
-    pose proof (sq_eq_zero _ (RiemannInt_nonneg_zero _ a b hab hsq (fun t _ _ => Rle_0_sqr _)
+    pose proof (square_zero _ (RiemannInt_nonneg_zero _ a b hab hsq (fun t _ _ => Rle_0_sqr _)
                                 _ I1 a (Rle_refl a) ab)) as ea.
     linarith.
   Qed.

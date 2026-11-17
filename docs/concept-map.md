@@ -99,11 +99,3 @@ reading lists of sections 22–32, with proof ideas, are under
 ## Known defects, in the order the process takes them
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
-
-**S23-9.** `Differential/FundamentalLemma`'s `sq_eq_zero`, `x * x = 0 -> x = 0` on
-`R`, is `Hierarchy/OrderedSquares`'s `square_zero` at `R`, an ordered field
-(`Reals/Axioms`'s `R_ordered_field`); it is proved again from `Rabs` and `Rsqr_pos`.
-It is used twice, in the same file (`du_bois_reymond`). What fixing it gains: one
-proof of the fact, which fifteen other files already take from `square_zero`.
-Nothing outside the file builds on it. Fix, in one batch: replace both uses with
-`square_zero` and delete `sq_eq_zero`.
