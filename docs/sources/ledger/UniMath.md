@@ -235,7 +235,7 @@ Notes:
 23. (partial: presheaves as functors from the opposite into `hset_precategory`; the lemma as an equivalence by `equiv_adjointify`; from it, the Yoneda embedding's action on morphisms an equivalence on each hom-set; the functor `yoneda` itself not built)
 24. (partial: universal properties as the kernel's `Contr` on hom-types; uniqueness up to isomorphism; the unit and empty sets)
 25. (partial: universal properties as `Contr` of the factorisations; pairing, uniqueness, precomposition with pairing (`precompWithBinProductArrow`, 2026-11-01), products unique up to isomorphism; sets through the kernel's `isequiv_prod_coind` and `isequiv_sum_ind`)
-26. (partial: the hom action an `IsEquiv`; the inverse's laws by rewriting through `fmor`, not injectivity; reflection as an `Iso`)
+26. (partial: the hom action an `IsEquiv`; the inverse's laws by rewriting through `fmor`, not injectivity; reflection as an `Iso`; `weq_from_fully_faithful` as `fmor_equiv`, moved here from `FullyFaithfulLimits` on 2026-11-17 for S19-9)
 27. (partial: a record `AdjEquivalence` of a right adjoint with unit and counit isomorphisms; the two inverse laws by the triangle identity and naturality)
 28. (partial: preimages a proposition by `path_sigma` along `isotoid` and a transport lemma; the inverse functor, unit and counit as records)
 29. (partial: a record `Catiso`; an isomorphism an adjoint equivalence through `rad`; the equivalence on objects of an adjoint equivalence by `isotoid` of unit and counit, not univalence of functor categories)

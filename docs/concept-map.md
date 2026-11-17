@@ -211,18 +211,3 @@ docs/standards/imports-and-layers.md asks. What builds on it: `SplitFibration` i
 imported by `TypeTheory/SplitComprehension`. Fix: with S17-13,
 the same class, or alone in one small batch: remove the four imports, compare the
 printed statements, and add the import to any file further up that then fails.
-
-**S19-9.** One statement twice in two files on fully faithful functors.
-`Categories/FullyFaithfulPullbacks.ff_comp_equiv'` (`u ; p = h` in `C` is
-`F u ; F p = F h` in `D`) is `FullyFaithfulLimits.ff_comp_equiv` at `f := F h`,
-after `ff_inv_fmor`; and `ff_comp_reflect` and `ff_ismonic_reflect` write out
-`equiv_inv (isequiv_ap ...)`, the inverse of `FullyFaithfulLimits.fmor_equiv`.
-The first file imports the second. Found by the review of section 7 on 2026-11-17.
-
-What fixing it gains: one form of the triangle lemma and of the inverse on homs.
-What builds on it: `ff_ispullback`, `ff_ispullback_reflect`, `ff_iscoequalizer`
-and their reflections, imported by eight files of `Logic/` (`RegularMereTransfer`,
-`RegularCompleteness` and the `RegularGeneric` files among them). Fix, in one batch:
-derive `ff_comp_equiv'` from `ff_comp_equiv` (or state the latter for any `f`
-and specialise), write the reflections through `fmor_equiv`, and keep every
-statement.

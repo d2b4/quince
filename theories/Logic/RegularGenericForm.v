@@ -89,8 +89,7 @@ Section Embedding.
     pose (p := fun u => fmor_comp F h (rt_tuple T (fun _ : Fin 1 => u))).
     split; intro e.
     - exact ((p s)^ @ ap (fmor F) e @ p t).
-    - exact (@equiv_inv _ _ _ (@isequiv_ap _ _ (@fmor _ _ F _ _) (ffo_ff E _ _) _ _)
-               (p s @ e @ (p t)^)).
+    - exact (ff_comp_reflect F (ffo_ff E) _ _ _ _ e).
   Qed.
 
 End Embedding.

@@ -39,18 +39,11 @@ Section Induction.
     (h : forall f : hom a b, P (fmor F f)) (g : hom (F a) (F b)) : P g
     := transport P (fmor_ff_inv FF g) (h (ff_inv FF g)).
 
-  (** [u ; p = h] in [C] is [F u ; F p = F h] in [D]. *)
-  Definition ff_comp_equiv' {c p a : C} (u : hom c p) (p1 : hom p a) (h : hom c a)
-    : (cat_comp u p1 = h) <~> (cat_comp (fmor F u) (fmor F p1) = fmor F h)
-    := equiv_concat_l (fmor_comp F u p1)^ (fmor F h)
-         oE @equiv_ap _ _ (@fmor C D F c a) (FF c a) _ _.
-
   (** An equation of images comes from one in [C]. *)
   Definition ff_comp_reflect {c p p' a : C} (u : hom c p) (f : hom p a) (v : hom c p')
     (g : hom p' a) (e : cat_comp (fmor F u) (fmor F f) = cat_comp (fmor F v) (fmor F g))
     : cat_comp u f = cat_comp v g
-    := @equiv_inv _ _ _ (@isequiv_ap _ _ (@fmor C D F c a) (FF c a) _ _)
-         (fmor_comp F u f @ e @ (fmor_comp F v g)^).
+    := (equiv_ap (fmor_equiv F FF c a) _ _)^-1 (fmor_comp F u f @ e @ (fmor_comp F v g)^).
 
 End Induction.
 
@@ -164,8 +157,7 @@ Section Monics.
   Theorem ff_ismonic_reflect {a b : C} {m : hom a b} (Hm : IsMonic (fmor F m)) : IsMonic m.
   Proof.
     intros z g h e.
-    exact (@equiv_inv _ _ _ (@isequiv_ap _ _ (@fmor C D F z a) (FF z a) _ _)
-             (Hm (F z) (fmor F g) (fmor F h) (ff_square F e))).
+    exact ((equiv_ap (fmor_equiv F FF z a) g h)^-1 (Hm (F z) (fmor F g) (fmor F h) (ff_square F e))).
   Qed.
 
   Theorem ff_isterminal (S : forall x : D, merely {c : C & F c = x}) {t : C}
@@ -209,11 +201,6 @@ Definition ffo_identity (C : PreCategory) : FFOnto C C
 Example ff_hom_ind_apply {C D : PreCategory} (F : Functor C D) (FF : fully_faithful F) {a b : C}
   (P : hom (F a) (F b) -> Type) (h : forall f : hom a b, P (fmor F f)) (g : hom (F a) (F b))
   : ff_hom_ind F FF P h g = transport P (fmor_ff_inv FF g) (h (ff_inv FF g))
-  := idpath.
-
-Example ff_comp_equiv'_apply {C D : PreCategory} (F : Functor C D) (FF : fully_faithful F)
-  {c p a : C} (u : hom c p) (p1 : hom p a) (h : hom c a) (e : cat_comp u p1 = h)
-  : ff_comp_equiv' F FF u p1 h e = (fmor_comp F u p1)^ @ ap (fmor F) e
   := idpath.
 
 Example ff_square_apply {C D : PreCategory} (F : Functor C D) {a b c P : C}

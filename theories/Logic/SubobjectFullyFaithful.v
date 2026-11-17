@@ -22,7 +22,7 @@
 From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import Notations.
 From Quince.Categories Require Import Category Functor FullyFaithful MonicEpi
-  FullyFaithfulPullbacks.
+  FullyFaithfulLimits FullyFaithfulPullbacks.
 From Quince.Logic Require Import Subobject SubobjectImage.
 
 Local Open Scope hierarchy_scope.

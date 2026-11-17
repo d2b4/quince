@@ -54,7 +54,7 @@ Definition catiso_ob_equiv {C D : PreCategory} (F : Catiso C D) : C <~> D
 
 Definition catiso_hom_equiv {C D : PreCategory} (F : Catiso C D) (a b : C)
   : hom a b <~> hom (F a) (F b)
-  := Build_Equiv _ _ (@fmor C D F a b) (catiso_ff F a b).
+  := fmor_equiv F (catiso_ff F) a b.
 
 (** * 2. Isomorphisms are adjoint equivalences *)
 

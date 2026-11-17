@@ -9,7 +9,8 @@
 
     Translated from UniMath CategoryTheory.Core.Functors
     ([functor_on_z_iso], [fully_faithful], [isaprop_fully_faithful],
-    [identity_functor_is_fully_faithful], [fully_faithful_inv_hom],
+    [identity_functor_is_fully_faithful], [weq_from_fully_faithful],
+    [fully_faithful_inv_hom],
     [fully_faithful_inv_identity], [fully_faithful_inv_comp],
     [iso_from_fully_faithful_reflection], [essentially_surjective],
     [split_essentially_surjective]; Benedikt Ahrens, Chris Kapulkin,
@@ -59,6 +60,16 @@ Proof. unfold fully_faithful. exact _. Qed.
 
 Lemma identity_fully_faithful (C : PreCategory) : fully_faithful (functor_identity C).
 Proof. intros a b. exact (isequiv_idmap _). Defined. (* data: the inverse on morphisms, which catiso_id_adj_equivalence_ob (CategoryIso) reduces *)
+
+(** The action on [hom c a], as an equivalence. *)
+Definition fmor_equiv {C D : PreCategory} (F : Functor C D) (FF : fully_faithful F) (c a : C)
+  : hom c a <~> hom (F c) (F a)
+  := Build_Equiv _ _ (@fmor C D F c a) (FF c a).
+
+(** On the identity functor the equivalence is the identity. *)
+Example fmor_equiv_identity {C : PreCategory} (c a : C) (f : hom c a)
+  : fmor_equiv (functor_identity C) (identity_fully_faithful C) c a f = f
+  := idpath.
 
 Section Inverse.
 
