@@ -10,8 +10,8 @@ is written and when to add one.
   Universes`; merge the two statements' levels position by position, one pair at a time, over the
   printed constraints, until a strict cycle appears. The pair that closes it names the instance to
   leave abstract (2026-11-06).
-- A lemma's level clashes on terms under `a.1` for `a` in a `Σ` type: those terms carry the levels
-  of that type. Destruct `a` first (2026-11-06).
+- "The term X has type T while it is expected to have type T" on terms under `a.1` for `a` in a
+  `Σ` type: those terms carry the levels of that type. Destruct `a` first (2026-11-06).
 
 ## Integrals and choice on `R`
 
@@ -95,12 +95,13 @@ is written and when to add one.
 
 ## Generated σ-algebras
 
-- `IsSigmaAlgebra` is not cumulative. A σ-algebra eliminated into from a generated one has its
+- "Could not find an instance for IsMeasure", equal printed terms, or "Cannot enforce u = v
+  because v <= ... < u" on one σ-algebra used at two levels: `IsSigmaAlgebra` is not cumulative. A
+  σ-algebra eliminated into from a generated one has its
   values in exactly the universe that one quantifies over, and a measurable map into a generated
   σ-algebra forces its source below it. So one σ-algebra cannot be the target of both
-  `vec_generated` and the Borel sets of `R` ("Could not find an instance for IsMeasure", or equal
-  printed terms), and an induction on `n` through the product with `R` fails ("Cannot enforce u =
-  v because v <= ... < u"). Resize the target with `DistSet.resize_hprop` under `ExcludedMiddle`
+  `vec_generated` and the Borel sets of `R`, and an induction on `n` through the product with `R`
+  fails. Resize the target with `DistSet.resize_hprop` under `ExcludedMiddle`
   and read it at two instances, as `measurable_vec` and `VecBoxUnique.generated_vec_box` do
   (2026-10-24).
 - `measurable_real_const` or `independent_product`, "universe inconsistency", on measurability for
@@ -139,13 +140,6 @@ is written and when to add one.
 
 ## Vectors and `lebesgue_vec`
 
-- A lemma over the completion of `lebesgue_vec n` (`Measure/Completion`) applied with its
-  hypotheses given inline as `fun F mF => lebesgue_vec_linear n A B inv F mF`, "Could not find an
-  instance for IsMeasure (lebesgue_vec n)", and `rewrite` with `completion_measure_eq` on a
-  destructed completed set, "mF has type is_measurable@{..} F while it is expected ...@{..}".
-  `refine` the lemma with `_` for those hypotheses, prove them as goals, and pass each `mF`
-  through `measurable_vec_change`; state the result outside a section, as
-  `Measure/LinearLebesgue` does with `completion_preimage` (2026-11-14).
 - The σ-algebra on `fvec n` at two levels: two `integral (lebesgue_vec n)` that print alike,
   "Unable to unify" (from `integral_diffeo` and `integral_lebesgue_vec_permute`), or
   `IsMeasurableMap` on `fvec n` rejected for "the same" instance, "Could not find an instance",
@@ -158,7 +152,12 @@ is written and when to add one.
   prints like the goal: state that step as a lemma of its own, and apply
   `SigmaFiniteUnique.restrict_unique` to the two measures first in the proof, composing the rest as
   one path; its `hgen` must come through closed boxes, `VecOpenSigma.generated_isopenvec`, since
-  through Borel cylinders the π-λ step forbids it ("Cannot enforce u <= v") (2026-11-05).
+  through Borel cylinders the π-λ step forbids it ("Cannot enforce u <= v"). Over the completion
+  of `lebesgue_vec n` (`Measure/Completion`), "Could not find an instance for IsMeasure
+  (lebesgue_vec n)" from hypotheses given inline, or "mF has type is_measurable@{..} F while it is
+  expected ...@{..}" at `rewrite` with `completion_measure_eq`: `refine` the lemma with `_` for
+  those hypotheses, prove them as goals passing each `mF` through `measurable_vec_change`, and
+  state the result outside a section, as `completion_preimage` (2026-11-14).
 - Induction on `n` with `lebesgue_vec n` in its hypothesis, through `lintegral_lebesgue_vec_S` or a
   lemma relating `n.+1` and `n`, "The term X has type T while it is expected to have type T": their
   `lebesgue_vec n` sits at instances the hypothesis cannot meet. Unfold `λⁿ⁺¹` as
