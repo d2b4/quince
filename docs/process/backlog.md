@@ -651,3 +651,9 @@ maintain status columns. Pitfalls met while proving are in
   cuts' operations and the structure is carried along them, as `Rlt`
   already is, so that they stop computing. The second is close to the
   sealing the owner rejected for `R`; `R` itself would stay `Cut`.
+- 2026-11-17: `Combinatorics/SparseCipher`'s `cipher_mul_digits` builds, inside its
+  proof, the digit family that `Combinatorics/CipherCross` defines as `cipher_cross`, and
+  repeats the induction of `cipher_mul_cross`. It could follow from `cipher_mul_cross`,
+  `cipher_cross_lt` and `cipher_cross_diag`, but `CipherCross` imports `CipherMask`
+  (for `vec_one` and `digit_cross_lt`), which uses `cipher_mul_digits`; moving it means
+  reordering those imports.

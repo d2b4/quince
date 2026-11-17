@@ -5171,6 +5171,19 @@ for `r = 2^(4q)`. In a statement under `Local Open Scope nat_scope`,
 types with `%type` and the equations inside with `%nat`. For (e4d3d),
 `u` is `cipher r vec_one n` and `u′` is `cipher r vec_one' (S n)`.
 
+**Landed** (2026-11-17): (e4d3c1), as `Combinatorics/CipherCross`
+(`cipher_cross`, `cipher_cross_above`, `cipher_cross_low`,
+`cipher_cross_high`, `cipher_mul_cross`, `nat_pow_two_add_le`,
+`cipher_cross_pair`, `cipher_cross_diag`, `cipher_cross_other`,
+`cipher_cross_ones_pair`, `cipher_cross_lt`, `cipher_cross_pow_lt`,
+`cipher_cross_ones_pow_lt`). The digit family that `cipher_mul_digits`
+builds inside its proof is a `Fixpoint` here, so the product identity
+needs no bound and the digits are read off by induction on `n`: below
+`2ⁿ⁺¹` the step adds nothing (`cipher_cross_low`), above it the digit at
+`2ⁿ⁺¹ + s` is `c_{n+1}·sparse b n s + b_{n+1}·sparse c (n+1) s`
+(`cipher_cross_high`). No sums library and no uniqueness of two-bit
+binary numbers is needed.
+
 **Split again** (2026-10-31): (e4d3d) into (e4d3d), `u` and `u′`
 satisfy the system; (e4d3e), the system has no other solutions;
 (e4d3f), `u` and `u′` as `Drel`. Matiyasevich (1997) is still unread.
