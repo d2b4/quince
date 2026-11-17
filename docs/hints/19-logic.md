@@ -1736,6 +1736,14 @@ For (e4c4): `matiyasevic` also needs the Chinese remainder theorem for
 coprime `u` and `4y` to choose `b`, and `pell_solution_iff` for the
 converse; `Logic/PellSquare`'s `pell_dvd_of_ysq_dvd` gives `y_i ∣ n`.
 
+**Landed** (2026-11-17): (e4c3a), as `pell_x_y_cong` in
+`Logic/PellCongruence`: `x_n + y_n·y ≡ y_n·a + yⁿ` modulo `t`, given
+`2ay = t + (y² + 1)` or `y² + 1 = t + 2ay`. `Logic/` cannot import
+`Numbers/Int`, which holds ℤ's ring instance, so ℤ's divisibility by
+`d` is read as congruence modulo `|d|`. Both sides satisfy
+`u_{k+2} + u_k ≡ 2a·u_{k+1}`, the right one because `y² + 1 ≡ 2ay`
+in either case, and agree at `0` and `1`.
+
 **Split** (2026-10-31): (e4c4) into (e4c4a), the characterisation as an
 equivalence over ℕ, and (e4c4b), the relation as a `Drel`.
 **Landed** (2026-10-31): (e4c4a), as `Logic/Matiyasevic` (`mat_witness`,

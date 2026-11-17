@@ -7,7 +7,9 @@
     [x_n] and [y_n] ([pell_cong_of_cong]), and for [y + c = a] and
     [2ay = t + y² + 1], [x_n ≡ y_n·c + yⁿ (mod t)]
     ([pell_x_sub_y_cong]): Mathlib's [x_sub_y_dvd_pow] with [a − y]
-    named [c] and the modulus [2ay − y² − 1] named [t].
+    named [c] and the modulus [2ay − y² − 1] named [t]. For every [y],
+    [x_n + y_n·y ≡ y_n·a + yⁿ] modulo the distance between [2ay] and
+    [y² + 1] ([pell_x_y_cong]), which is Mathlib's statement over ℤ.
 
     Original, following the statements of Mathlib's
     [xn_modEq_x2n_add], [xn_modEq_x2n_sub], [xn_modEq_x4n_add],
@@ -18,7 +20,10 @@
     [x_{2n−j}]), and the reflection rests on the identity
     [pell_x_add_sub], which Mathlib does not state. So
     [pell_x_sub_y_cong] needs [y ≤ a] and [y² + 1 ≤ 2ay], which
-    Mathlib's statement over ℤ does not.
+    Mathlib's statement over ℤ does not; [pell_x_y_cong] needs neither,
+    its modulus being [|2ay − y² − 1|] and [y_n·y] moved to the left,
+    since ℤ divisibility by [d] is congruence modulo [|d|]. It assumes
+    [0 < a] where Mathlib assumes [1 < a].
 
     Contents:
     1. Sums of [x] at reflected indices
@@ -188,3 +193,57 @@ Proof.
     refine (nat_cong_trans (nat_cong_add_mul _ _ _) _).
     exact (nat_cong_add (nat_cong_refl _ _) (nat_cong_sym IH0)).
 Qed.
+
+(** Mathlib's [x_sub_y_dvd_pow] for every [y]: over ℤ, [2ay − y² − 1]
+    divides [y_n·(a − y) + yⁿ − x_n]; in ℕ, with each subtraction moved
+    across, [x_n + y_n·y ≡ y_n·a + yⁿ] modulo the distance [t] between
+    [2ay] and [y² + 1], whichever is larger. *)
+Theorem pell_x_y_cong (a y t n : nat) (ha : 0 < a)
+    (ht : sum (2 * a * y = t + (y * y + 1)) (y * y + 1 = t + 2 * a * y))
+  : nat_cong t (pell_x a n + pell_y a n * y) (pell_y a n * a + nat_pow y n).
+Proof.
+  (* Both sides satisfy [u_{k+2} + u_k ≡ 2a·u_{k+1}], the right since
+     [y² + 1 ≡ 2ay] modulo [t]. *)
+  assert (RA : forall k, (pell_x a (S (S k)) + pell_y a (S (S k)) * y)
+      + (pell_x a k + pell_y a k * y) = 2 * a * (pell_x a (S k) + pell_y a (S k) * y)).
+  { intro k.
+    refine ((_ : _ = (pell_x a (S (S k)) + pell_x a k)
+      + (pell_y a (S (S k)) + pell_y a k) * y) @ _); [nat_norm |].
+    rewrite (pell_x_rec a k ha), (pell_y_rec a k ha). nat_norm. }
+  assert (RB : forall k, nat_cong t
+      ((pell_y a (S (S k)) * a + nat_pow y (S (S k))) + (pell_y a k * a + nat_pow y k))
+      (2 * a * (pell_y a (S k) * a + nat_pow y (S k)))).
+  { intro k. change (nat_pow y (S (S k))) with (y * (y * nat_pow y k)).
+    change (nat_pow y (S k)) with (y * nat_pow y k).
+    assert (E1 : (pell_y a (S (S k)) * a + y * (y * nat_pow y k)) + (pell_y a k * a + nat_pow y k)
+      = (pell_y a (S (S k)) + pell_y a k) * a + (y * y + 1) * nat_pow y k) by nat_norm.
+    assert (E2 : 2 * a * (pell_y a (S k) * a + y * nat_pow y k)
+      = (2 * a * pell_y a (S k)) * a + (2 * a * y) * nat_pow y k) by nat_norm.
+    rewrite E1, E2, (pell_y_rec a k ha). destruct ht as [h | h]; rewrite h.
+    - apply nat_cong_sym.
+      refine (transport (fun z => nat_cong t z _) _ (nat_cong_add_mul t _ (nat_pow y k))).
+      nat_norm.
+    - refine (transport (fun z => nat_cong t z _) _ (nat_cong_add_mul t _ (nat_pow y k))).
+      nat_norm. }
+  enough (H : prod (nat_cong t (pell_x a n + pell_y a n * y) (pell_y a n * a + nat_pow y n))
+      (nat_cong t (pell_x a (S n) + pell_y a (S n) * y) (pell_y a (S n) * a + nat_pow y (S n))))
+    by exact (fst H).
+  induction n as [|n [IH0 IH1]].
+  - split.
+    + change (nat_cong t (1 + 0 * y) (0 * a + 1)). exact (nat_cong_refl _ _).
+    + assert (E : pell_x a 1 + pell_y a 1 * y = pell_y a 1 * a + nat_pow y 1).
+      { change (1 * a + pell_d a * 0 + (1 + 0 * a) * y = (1 + 0 * a) * a + y * 1). nat_norm. }
+      rewrite E. exact (nat_cong_refl _ _).
+  - refine (IH1, _).
+    apply (nat_cong_add_cancel (w := pell_x a n + pell_y a n * y)).
+    rewrite RA.
+    refine (nat_cong_trans (nat_cong_mul (nat_cong_refl _ (2 * a)) IH1) _).
+    refine (nat_cong_trans (nat_cong_sym (RB n)) _).
+    exact (nat_cong_add (nat_cong_refl _ _) (nat_cong_sym IH0)).
+Qed.
+
+(** [a = 2], [y = 5], beyond (e4c3)'s [y ≤ a]: [y² + 1 = 26] exceeds
+    [2ay = 20] by [t = 6], and [x_2 + 5y_2 = 27 ≡ 33 = 2y_2 + 5²]. *)
+Example pell_x_y_cong_two_five
+  : nat_cong 6 (pell_x 2 2 + pell_y 2 2 * 5) (pell_y 2 2 * 2 + nat_pow 5 2)
+  := pell_x_y_cong 2 5 6 2 (leq_succ (leq_zero_l 1)) (inr idpath).
