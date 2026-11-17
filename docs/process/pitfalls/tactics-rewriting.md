@@ -141,4 +141,7 @@ is written and when to add one.
   see through; `cbv beta` first. In an `Ltac` definition, a hypothesis
   named inside a `rewrite` term (`rewrite ?(lemma f)`) is resolved when
   the tactic is defined, not where it runs; write `rewrite ?lemma` and
-  let unification find the argument (2026-11-16).
+  let unification find the argument. Likewise `revert c h` in an `Ltac`
+  body fails with "Hypothesis c was not found in the current
+  environment" at the definition; take the names as arguments,
+  `Local Ltac reduce c h := revert c h; …` (2026-11-16).

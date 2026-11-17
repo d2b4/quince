@@ -33,13 +33,13 @@
 From HoTT Require Import Basics Types Colimits.Quotient.
 From Quince.Hierarchy Require Import FinSets FinBlocks Notations.
 From Quince.TypeTheory Require Import Binding Substitution.
-From Quince.Categories Require Import Category.
+From Quince.Categories Require Import Category Functor FullyFaithfulPullbacks.
 From Quince.Logic Require Import Syntax RegularSyntax RegularCalculus RegularBlock
   RegularFunctional RegularCompose RegularLaws RegularProduct RegularPullback
   RegularCoverEpi RegularEpi Subobject SubobjectImage SubobjectExists SubobjectStable
   RegularCategory RegularImage FinitePowers RegularSemantics RegularSynCat
   RegularTerminal RegularMonic RegularTuples RegularGenericPower RegularGeneric RegularInclFactor
-  RegularGenericForm.
+  RegularGenericForm RegularMereTransfer.
 
 Local Open Scope hierarchy_scope.
 
@@ -83,8 +83,10 @@ End Cover.
 
 Section Image.
 
-  Context {Sg : FolSig} (T : RegTheory Sg) `{Univalence} (R : IsRegular (rt_cat T)).
+  Context {Sg : FolSig} (T : RegTheory Sg) `{Univalence} {D : PreCategory} (R : IsRegular D)
+    (E : FFOnto (rt_cat T) D).
 
+  Local Notation F := (ffo_functor E).
   Local Notation tz := (reg_isterminal R).
   Local Notation PB := (reg_pullbacks R).
   Local Notation IM := (reg_images R).
@@ -114,19 +116,22 @@ Section Image.
 
   (** [{x̄, y | φ} ↠ {x̄ | ∃y φ} ↣ X^n]. *)
   Definition rex_factorisation
-    : @RegEpiMonoFactorisation (rt_cat T) _ _ (cat_comp (sub_mor (rt_sub T R φ)) (pbpr1 tz PB)).
+    : @RegEpiMonoFactorisation D _ _ (cat_comp (sub_mor (rt_sub T R E φ)) (pbpr1 tz PB)).
   Proof.
-    refine (Build_RegEpiMonoFactorisation (C := rt_cat T) ((n; rex φ) : rt_ob)
-              (class_of _ rfun_rex_proj) (sub_mor (rt_sub T R (rex φ))) isregularepi_rex_proj
-              (sub_monic (rt_sub T R (rex φ))) _).
-    refine (assoc _ _ _ @ ap (fun w => cat_comp w _) rt_incl_wk^ @ assoc' _ _ _ @ _ @ assoc _ _ _).
-    exact (ap (cat_comp _) (rt_cmp_succ_pr1 T R n)^).
+    refine (Build_RegEpiMonoFactorisation (C := D) (F ((n; rex φ) : rt_ob))
+              (fmor F (class_of _ rfun_rex_proj)) (sub_mor (rt_sub T R E (rex φ)))
+              (ff_isregularepi F (ffo_ff E) (ffo_surj E) isregularepi_rex_proj)
+              (sub_monic (rt_sub T R E (rex φ))) _).
+    refine (assoc _ _ _ @ ap (fun w => cat_comp w _)
+              ((fmor_comp F _ _)^ @ ap (fmor F) rt_incl_wk^ @ fmor_comp F _ _)
+            @ assoc' _ _ _ @ _ @ assoc _ _ _).
+    exact (ap (cat_comp _) (rt_cmp_succ_pr1 T R E n)^).
   Defined. (* data: the factorisation, whose image is used *)
 
   (** [{x̄ | ∃y φ}] is the image of [{x̄, y | φ}] under the projection. *)
   Theorem rt_sub_rex
-    : (sub_exists IM (pbpr1 tz PB) (rt_sub T R φ) ≤ rt_sub T R (rex φ))
-      * (rt_sub T R (rex φ) ≤ sub_exists IM (pbpr1 tz PB) (rt_sub T R φ)).
+    : (sub_exists IM (pbpr1 tz PB) (rt_sub T R E φ) ≤ rt_sub T R E (rex φ))
+      * (rt_sub T R E (rex φ) ≤ sub_exists IM (pbpr1 tz PB) (rt_sub T R E φ)).
   Proof. exact (image_unique _ (image_of_factorisation rex_factorisation)). Qed.
 
 End Image.
@@ -135,43 +140,43 @@ End Image.
 
 Section Formula.
 
-  Context {Sg : FolSig} (T : RegTheory Sg) `{Univalence} (R : IsRegular (rt_cat T)).
+  Context {Sg : FolSig} (T : RegTheory Sg) `{Univalence} {D : PreCategory} (R : IsRegular D)
+    (E : FFOnto (rt_cat T) D).
 
   Local Notation tz := (reg_isterminal R).
   Local Notation PB := (reg_pullbacks R).
   Local Notation IM := (reg_images R).
-  Local Notation X := (rt_pow (Sg := Sg) 1).
+  Local Notation X := (ffo_functor E (rt_pow (Sg := Sg) 1)).
   Local Notation pw := (fpow tz PB X).
-  Local Notation U := (rt_generic T R).
-  Local Notation FT := (FactorsThrough (C := rt_cat T)).
+  Local Notation U := (rt_generic T R E).
+  Local Notation FT := (FactorsThrough (C := D)).
 
   (** Butz: [{z̄ | φ}^(U) = {z̄ | φ}], as factoring the same arrows. *)
-  Theorem factors_rinterp_generic {n : nat} (φ : rform Sg n) {c : rt_ob (Sg := Sg)}
-    (g : hom (A := rt_cat T) c (pw n))
-    : FT g (rinterp U φ) <-> FT g (rt_sub T R φ).
+  Theorem factors_rinterp_generic {n : nat} (φ : rform Sg n) {c : D} (g : hom c (pw n))
+    : FT g (rinterp U φ) <-> FT g (rt_sub T R E φ).
   Proof.
     revert c g. induction φ as [n | n s t | n P ts | n φ IHφ ψ IHψ | n φ IH]; intros c g.
-    - exact (fun _ => factors_rt_sub_top T R g, fun _ => factors_top g).
-    - exact (iff_inverse (factors_rt_sub_req T R g s t)).
-    - exact (iff_inverse (factors_rt_sub_atom T R g P ts)).
-    - refine (iff_compose _ (iff_inverse (factors_rt_sub_and T R g φ ψ))).
+    - exact (fun _ => factors_rt_sub_top T R E g, fun _ => factors_top g).
+    - exact (iff_inverse (factors_rt_sub_req T R E g s t)).
+    - exact (iff_inverse (factors_rt_sub_atom T R E g P ts)).
+    - refine (iff_compose _ (iff_inverse (factors_rt_sub_and T R E g φ ψ))).
       split.
       + intro f. exact (fst (IHφ _ g) (factors_le f (sub_meet_l PB _ _)),
                         fst (IHψ _ g) (factors_le f (sub_meet_r PB _ _))).
       + intros [f1 f2]. exact (factors_meet PB (snd (IHφ _ g) f1) (snd (IHψ _ g) f2)).
     - pose (le1 := fst (IH _ (sub_mor (rinterp U φ))) (sub_le_refl _)).
-      pose (le2 := snd (IH _ (sub_mor (rt_sub T R φ))) (sub_le_refl _)).
-      destruct (rt_sub_rex T R φ) as [a b].
+      pose (le2 := snd (IH _ (sub_mor (rt_sub T R E φ))) (sub_le_refl _)).
+      destruct (rt_sub_rex T R E φ) as [a b].
       split.
       + intro f. exact (factors_le f (sub_le_trans (sub_exists_mono IM _ le1) a)).
       + intro f. exact (factors_le f (sub_le_trans b (sub_exists_mono IM _ le2))).
   Qed.
 
   Corollary rinterp_generic {n : nat} (φ : rform Sg n)
-    : (rinterp U φ ≤ rt_sub T R φ) * (rt_sub T R φ ≤ rinterp U φ).
+    : (rinterp U φ ≤ rt_sub T R E φ) * (rt_sub T R E φ ≤ rinterp U φ).
   Proof.
     exact (fst (factors_rinterp_generic φ (sub_mor (rinterp U φ))) (sub_le_refl _),
-           snd (factors_rinterp_generic φ (sub_mor (rt_sub T R φ))) (sub_le_refl _)).
+           snd (factors_rinterp_generic φ (sub_mor (rt_sub T R E φ))) (sub_le_refl _)).
   Qed.
 
 End Formula.
@@ -188,6 +193,6 @@ Example rfun_rex_proj_form {Sg : FolSig} (T : RegTheory Sg) `{Univalence} {n : n
   : (rfun_rex_proj T φ).1 = rgraph φ (fun i : Fin n => tvar (inl i : Fin (S n))) := idpath.
 
 (** The factorisation's monic is that of [{x̄ | ∃y φ}]. *)
-Example rex_factorisation_sub {Sg : FolSig} (T : RegTheory Sg) `{Univalence}
-  (R : IsRegular (rt_cat T)) {n : nat} (φ : rform Sg (S n))
-  : fac_mono (rex_factorisation T R φ) = sub_mor (rt_sub T R (rex φ)) := idpath.
+Example rex_factorisation_sub {Sg : FolSig} (T : RegTheory Sg) `{Univalence} {D : PreCategory}
+  (R : IsRegular D) (E : FFOnto (rt_cat T) D) {n : nat} (φ : rform Sg (S n))
+  : fac_mono (rex_factorisation T R E φ) = sub_mor (rt_sub T R E (rex φ)) := idpath.

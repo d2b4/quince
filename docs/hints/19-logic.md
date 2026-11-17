@@ -1081,6 +1081,17 @@ generic chain (`RegularGenericPower` to `RegularCompleteness`) takes
 `rt_cat` onto objects merely, test objects `F c`, then instantiate at
 `rtc_regular`.
 
+**Landed** (2026-11-16): (d5e2). The chain `RegularGenericPower` to
+`RegularCompleteness` now takes a regular `D` and `E : FFOnto (rt_cat T)
+D` (`Categories/FullyFaithfulPullbacks`); `X` is `F {x | ⊤}`, `rt_sub φ`
+the image of `{x̄ | φ}`'s inclusion followed by the comparison. Test
+objects stay arbitrary in `D` (the ∃ case uses the domain of `⟦φ⟧`); only
+`factors_ff_incl_*` reduce them to images, with `ff_surj_ind` and
+`ff_hom_ind`, then `factors_ff_iff` of `Logic/SubobjectFullyFaithful`.
+An `Ltac` that reverts hypotheses must take their names as arguments.
+`reg_completeness` uses `rtc_regular`; `reg_completeness_rt` is the
+identity instance.
+
 ## Incompleteness and ordinal analysis
 
 **Statements.** Kirst and Peters, "Gödel's theorem without tears:

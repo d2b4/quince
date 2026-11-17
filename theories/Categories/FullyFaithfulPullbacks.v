@@ -1,6 +1,7 @@
 (** A fully faithful functor [F : C -> D] whose every object of [D] is
-    merely an [F c] preserves and reflects pullbacks, coequalisers,
-    monics and terminal objects. The hom-sets out of and into [F c] are
+    merely an [F c] preserves and reflects pullbacks, coequalisers and
+    monics, and preserves terminal objects and binary products
+    ([FFOnto] bundles the hypotheses). The hom-sets out of and into [F c] are
     those of [c] ([fmor_equiv]), and the equations of a universal
     property are carried across by [fmor_comp]; each universal property
     is a proposition, so a test object of [D] may be taken to be an
@@ -15,16 +16,17 @@
     1. Induction on objects and morphisms of the image
     2. Pullbacks
     3. Coequalisers
-    4. Monics and terminal objects
-    5. Examples
+    4. Monics, terminal objects and products
+    5. Fully faithful functors onto objects merely, bundled
+    6. Examples
 
     Layer: Categories.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Categories Require Import Category Functor FullyFaithful Terminal Equalizer
-  Coequalizer MonicEpi FullyFaithfulLimits.
+From Quince.Categories Require Import Category Functor FullyFaithful Terminal BinProduct
+  Equalizer Coequalizer MonicEpi FullyFaithfulLimits.
 
 (** * 1. Induction on objects and morphisms of the image *)
 
@@ -170,9 +172,38 @@ Section Monics.
     (Ht : IsTerminal t) : IsTerminal (F t).
   Proof. refine (ff_surj_ind F S _ _). exact (ff_terminal_at F FF Ht). Qed.
 
+  Theorem ff_isbinproduct (S : forall x : D, merely {c : C & F c = x}) {a b p : C}
+    {p1 : hom p a} {p2 : hom p b} (Hp : IsBinProduct p1 p2)
+    : IsBinProduct (fmor F p1) (fmor F p2).
+  Proof. refine (ff_surj_ind F S _ _). exact (ff_isbinproduct_at F FF Hp). Qed.
+
+  Definition ff_binproduct (S : forall x : D, merely {c : C & F c = x}) {a b : C}
+    (P : BinProduct a b) : BinProduct (F a) (F b)
+    := Build_BinProduct D (F a) (F b) (F (bp_ob P)) (fmor F (bp_pr1 P)) (fmor F (bp_pr2 P))
+         (ff_isbinproduct S (bp_is P)).
+
 End Monics.
 
-(** * 5. Examples *)
+(** * 5. Fully faithful functors onto objects merely, bundled *)
+
+(** A fully faithful functor with every object of [D] merely an image:
+    the hypotheses under which the sections above carry every universal
+    property, bundled for the files that take them together. *)
+Record FFOnto (C D : PreCategory) := {
+  ffo_functor : Functor C D ;
+  ffo_ff : fully_faithful ffo_functor ;
+  ffo_surj : forall d : D, merely {c : C & ffo_functor c = d} }.
+
+Arguments Build_FFOnto {C D} ffo_functor ffo_ff ffo_surj.
+Arguments ffo_functor {C D} _.
+Arguments ffo_ff {C D} _.
+Arguments ffo_surj {C D} _.
+
+(** The identity functor. *)
+Definition ffo_identity (C : PreCategory) : FFOnto C C
+  := Build_FFOnto (functor_identity C) (identity_fully_faithful C) (fun d => tr (d; idpath)).
+
+(** * 6. Examples *)
 
 (** [ff_hom_ind] applies [h] at the preimage and transports back. *)
 Example ff_hom_ind_apply {C D : PreCategory} (F : Functor C D) (FF : fully_faithful F) {a b : C}
@@ -195,4 +226,11 @@ Example ff_square_apply {C D : PreCategory} (F : Functor C D) {a b c P : C}
 Example ff_surj_ind_identity {C : PreCategory} (P : C -> Type) `{forall d, IsHProp (P d)}
   (h : forall c : C, P c) (c : C)
   : ff_surj_ind (functor_identity C) (fun d => tr (d; idpath)) P h c = h c
+  := idpath.
+
+Example ffo_identity_functor (C : PreCategory) : ffo_functor (ffo_identity C) = functor_identity C
+  := idpath.
+
+Example ff_binproduct_ob `{Funext} {C D : PreCategory} (F : Functor C D) (FF : fully_faithful F)
+  S {a b : C} (P : BinProduct a b) : bp_ob (ff_binproduct F FF S P) = F (bp_ob P)
   := idpath.
