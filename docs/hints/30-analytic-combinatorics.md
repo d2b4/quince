@@ -246,8 +246,11 @@ is stated over a field of characteristic zero.
   statement that evaluation respects the product where its convergence
   hypotheses hold. Evaluation of a formal series inside its radius belongs
   to the "Real asymptotics" row.
-- Missing. A convolution formula for `pcoeff (P * Q) n` (so the inclusion
-  `poly R -> fps R` being a ring map is new work, and optional); a
+- Missing. A convolution formula for `pcoeff (P * Q) n`. The inclusion
+  `poly R -> fps R` does not need it: `peval fps_const fps_var` is a
+  ring map by `Algebra/PolyEval.isringhom_peval` once `fps` is a
+  commutative ring (lemma 20 of "Meromorphic asymptotics"). Also
+  missing: a
   geometric-sum identity `(Σ_{k≤n} h^k)(1 − h) = 1 − h^(n+1)` (not
   searched for by name; prove it locally if absent).
 
@@ -290,8 +293,9 @@ is stated over a field of characteristic zero.
   characteristic zero: lemmas 20–22. S6.
 - (f6, later, only when row (c) or an asymptotics row asks) Summable
   families and infinite products as coefficientwise eventual stability
-  (S3's convergence); the inclusion of `poly R`; the comparison with
-  `cauchy_coef`.
+  (S3's convergence); the inclusion of `poly R`, which sub-node E of
+  "Meromorphic asymptotics" needs and states as its lemma 20; the
+  comparison with `cauchy_coef`.
 
 **(f1) landed** on 2026-11-17 as `AnalyticCombinatorics/FormalPowerSeries`
 and `FpsRing`; the map has rows (f1)–(f5) now. A series is the record
@@ -1394,7 +1398,11 @@ pages). The Quince declarations named were found by `git grep` at
 
 Ready in part. The prerequisite, section 25's residue row ("Laurent
 series (b)"), is present: `Complex/CResidue`, `CResidueTheorem`. The
-general theorem for rational functions is blocked on partial fractions.
+general theorem for rational functions waits for three absent rows:
+section 9's "Polynomials over a commutative ring (b)" (partial
+fractions over a field), section 25's "The fundamental theorem of
+algebra (a3)" (the decomposition of every `f/q` over `C`), and this
+section's first row.
 
 **Statements.**
 
@@ -1492,9 +1500,10 @@ Rational and elementary (no complex analysis):
 3. Newton's expansion. In the formal power series ring over a field,
    `(1 − c z)^(−r)` has coefficients `C(n + r − 1, r − 1) cⁿ`, by induction
    on `r`. Theorem IV.9 for a function *given* as
-   `Q + Σ c_{α,r} / (z − α)^r` follows by linearity for `n > deg Q`. For
-   distinct simple poles the decomposition exists by Lagrange
-   interpolation (`Algebra/PolyRoots.roots_in_length` gives uniqueness).
+   `Q + Σ c_{α,r} / (z − α)^r` follows by linearity for `n > deg Q`.
+   The expansion exists for every `N/D` with `D(0) ≠ 0`: section 25's
+   row (a3) gives it over `C`, and section 9's `pfrac_ringhom` carries
+   it to power series (sub-node E).
 
 Meromorphic (under `ExcludedMiddle`, as all of `Complex/` beyond
 derivatives is):
@@ -1607,6 +1616,60 @@ Sub-node D (Pringsheim):
 19. `pringsheim`: with `is_radius a ρ` in addition, the hypotheses of 18
     are contradictory.
 
+Sub-node E (Theorem IV.9 in general; waits for section 9's partial
+fractions row, section 25's (a3) and this section's first row):
+
+20. `fps_of_poly := peval fps_const fps_var`, the inclusion of
+    polynomials in power series. It is a ring map by
+    `Algebra/PolyEval.isringhom_peval` as soon as `fps` is a commutative
+    ring and `fps_const` a ring map (the first row's lemma 6), so the
+    convolution formula for `pcoeff (P * Q) n` that the first row's hint
+    lists as missing is not needed. `fps_of_poly_coef`:
+    `[zⁿ] (fps_of_poly P) = pcoeff P n`, by induction on a coefficient
+    list with `fps_var_mult`. The first row's split puts the inclusion
+    in its last sub-node (f6); E needs it.
+21. `fps_linear_inv`: for `α ≠ 0` the series `u_α` with
+    `[zⁿ] u_α = − α^(−n−1)` satisfies `u_α · fps_of_poly (x − α) = 1`;
+    and `[zⁿ] u_αᵏ = (−1)ᵏ α^(−k−n) C(n + k − 1, k − 1)`, from lemma 4,
+    since `u_α = − α⁻¹ (1 − z/α)⁻¹`. This is the book's coefficient of
+    `1/(z − α)^r`, p. 256.
+22. `rational_coef` (Theorem IV.9, formula (28)). Let `N`, `D` be
+    polynomials over `C` with `D(0) ≠ 0`, and `F` a series with
+    `fps_of_poly D · F = fps_of_poly N`. Let `a`, `l` be (a3)'s leading
+    coefficient and shape of `D`, and `Q`, `c_{j,k}` section 9's
+    decomposition of `const (/ a) · N` for `l`. Then for every `n`,
+    `[zⁿ] F = pcoeff Q n + Σⱼ Σ_{k=1}^{mⱼ} c_{j,k} (−1)ᵏ λⱼ^(−k−n) C(n + k − 1, k − 1)`,
+    and `pcoeff Q n = 0` for `n > deg N − deg D`. Proof: every `λⱼ ≠ 0`
+    because `D(0) ≠ 0`; apply section 9's `pfrac_ringhom` with
+    `φ = fps_of_poly` and `u = u_λ`; inverses in a commutative ring are
+    unique. The bound on `deg Q` is `Algebra/PolyRoots.deg_lt_mult_monic`
+    applied to `Q · den = const (/ a) · N − sum`.
+23. `rational_coef_poly`: for each `k ≥ 1` the polynomial
+    `B_k = (x + 1)(x + 2) ⋯ (x + k − 1)/(k − 1)!` over `C` has degree
+    `k − 1` and `B_k(n) = C(n + k − 1, k − 1)`. So
+    `Πⱼ := Σ_k c_{j,k} (−1)ᵏ λⱼ^(−k) B_k` has degree below `mⱼ`, and its
+    coefficient at `mⱼ − 1` is nonzero exactly when `N(λⱼ) ≠ 0`
+    (section 9's `pfrac_top_const`).
+
+Departures E must record. The book's rational function that is analytic
+at zero becomes a pair `N`, `D` with `D(0) ≠ 0`; cancelling a common
+power of `z` to reach that form is not formalised. The book's order of
+the pole of `f` at `αⱼ` becomes the exponent `mⱼ` of `D` when
+`N(λⱼ) ≠ 0`; where `N(λⱼ) = 0` the degree of `Πⱼ` is only below
+`mⱼ − 1`. The book's `n₀ = deg(N) − deg(D)` is kept. `fₙ` is the formal
+coefficient; that it is the Taylor coefficient of the function
+`z ↦ N(z)/D(z)` needs evaluation of a formal series inside its radius,
+which the "Real asymptotics" row owns. The dominant-pole statement
+`fₙ ∼ α₁⁻ⁿ Π₁(n)` for poles of any order is lemma 6 generalised, and
+stays later.
+
+Tested in exact arithmetic, by a script kept outside this repository:
+the coefficient of `1/(z − α)^r` for three `α` and `r ≤ 4`; lemma 22 on
+random `N`, `D` with `D(0) ≠ 0`, including `deg N ≥ deg D`, against
+coefficients computed from the recurrence `D · F = N`, with the control
+that the formula without `pcoeff Q n` fails at `n = deg Q`;
+`deg Q = deg N − deg D`; and `B_k`.
+
 **Already in Quince.**
 
 - `Complex/CDerivative.v`: `C_derivable_pt_lim`, `Cdisc c r z`
@@ -1665,21 +1728,25 @@ Sub-node D (Pringsheim):
   polynomial, as a value).
 
 Missing, found by search at `e7e53031`: Fibonacci numbers, derangement
-numbers, partial fractions, polynomial gcd or Bézout, a field of
-rational functions, any notion of analytic continuation or singularity,
+numbers, any notion of analytic continuation or singularity,
 "meromorphic" beyond `IsPole`, periodicity of `cos` and `sin`, `3 < π`.
-Section 25's "The fundamental theorem of algebra (a2)" (factoring into
-linear terms) is absent, as is section 5's "Complex numbers (b4)"
-(`exp z ≠ 0`, the period `2πi`, `Cmod (exp z) = exp (Re z)`), which
-overlaps lemmas 12–13.
+Partial fractions are two absent rows: section 9's "Polynomials over a
+commutative ring (b)" and section 25's "The fundamental theorem of
+algebra (a3)", which rests on that section's (a2) (factoring into
+linear terms), also absent. Their route uses the factor theorem alone,
+so the missing polynomial gcd, Bézout identity and field of rational
+functions are not needed. Section 5's "Complex numbers (b4)"
+(`exp z ≠ 0`, the period `2πi`, `Cmod (exp z) = exp (Re z)`) is absent;
+it overlaps lemmas 12–13.
 
 **Obstacles.**
 
-- Theorem IV.9 in general is blocked: its proof starts from a partial
-  fraction expansion, which needs the denominator factored (section 25,
-  (a2), absent) and Bézout for coprime polynomials (absent). Lemma 5
-  takes the expansion as given; that is honest and covers every example
-  in this row.
+- Theorem IV.9 in general waits for rows, not for a missing idea: its
+  proof starts from a partial fraction expansion, which section 25's
+  row (a3) gives for every `N/D` over `C`, over section 9's partial
+  fractions row and (a2). No Bézout identity is needed. Lemma 5 takes
+  the expansion as given; that is honest and covers every example in
+  this row. Sub-node E states what the general theorem adds.
 - Higher-order poles in Theorem IV.10 need the Laurent coefficients of
   the principal part as data; `Complex/CPrincipalPart.IsPrincipalPart`
   is abstract and exposes only the residue. Keep to simple poles first.
@@ -1708,12 +1775,15 @@ overlaps lemmas 12–13.
    Example IV.1, p. 242; Example IV.7, pp. 259–260.
 4. D, `AnalyticCombinatorics/Pringsheim`: lemmas 15–19. Locators:
    Theorem IV.6, p. 240; Note IV.13, pp. 240–242.
-5. Later: Theorem IV.5, p. 240, in general (needs a finite subcover of
+5. E, `AnalyticCombinatorics/RationalCoefGeneral`: lemmas 20–23,
+   Theorem IV.9 in general. Locator: Theorem IV.9, p. 256. Waits for
+   section 9's partial fractions row, section 25's (a3) and this
+   section's first row (its sub-nodes (f1) and (f2)).
+6. Later: Theorem IV.5, p. 240, in general (needs a finite subcover of
    the circle and gluing local continuations by `identity_disc`);
-   Theorem IV.7, p. 244, from it and the previous row; Theorem IV.9 in
-   general (after partial fractions); higher-order poles; Example IV.9,
-   p. 261, for `k ≥ 2` (needs `Cexp` of a polynomial as a holomorphic
-   function); Theorem V.1, p. 294.
+   Theorem IV.7, p. 244, from it and the previous row; higher-order
+   poles; Example IV.9, p. 261, for `k ≥ 2` (needs `Cexp` of a
+   polynomial as a holomorphic function); Theorem V.1, p. 294.
 
 **Faults in the source.**
 
@@ -1735,7 +1805,10 @@ overlaps lemmas 12–13.
 
 **Checked against.** F&S, pp. 225, 230, 233–234, 237, 240–242, 244, 256,
 258–261, 294 (rendered pages). The Quince declarations named were found by
-`git grep` at `1fdfd005`; nothing was typechecked.
+`git grep` at `1fdfd005`; nothing was typechecked. The passages on
+partial fractions and sub-node E were revised on 2026-11-16, when
+section 9's partial fractions row and section 25's (a3) were proposed;
+their declarations were found by `git grep` at `178c0857`.
 
 ## Singularity analysis
 

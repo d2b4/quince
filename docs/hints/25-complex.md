@@ -301,6 +301,331 @@ Theorem max_modulus_disc (f f' : C -> C) (c : C) (R0 : R) (hf : holomorphic_on (
 125, 126 (rendered), 127; Tao, Notes 3, Theorem 30, Corollaries 25, 26
 (page text); the statements typechecked at `05b6a89`.
 
+## The fundamental theorem of algebra (a2)
+
+Unlike the hints above, this one was not typechecked. No built tree was
+available when it was written (2026-11-16), so every lemma is a
+mathematical statement with a proposed name; the first batch on the node
+turns its lemmas into Rocq. Notation: `x − a` is the polynomial
+`linear_factor a`, `F(a)` is `eval F a`, and `deg F < d` is
+`deg_lt F d`. "Tested" means checked on small cases in exact arithmetic
+by a script kept outside this repository. "Beck" is Beck et al.,
+edition 1.6, cited by printed page.
+
+Ready: (b3) is present, and the route needs nothing else.
+
+**Statements.**
+
+1. Beck, Theorem 5.3.2, p. 85: every nonconstant polynomial has a root
+   in `C`.
+2. Beck, p. 86, the paragraph after the proof: Theorem 5.3.2 implies
+   that any polynomial `p` factors into linear terms `z − a`, `a` a
+   root of `p`; apply it again, after getting a root `a`, to
+   `p(z)/(z − a)`, which is a polynomial by the division algorithm, and
+   so on. The paragraph points to Exercise 5.4.11.
+3. Beck, Theorem 1.1.4, p. 4: every nonconstant polynomial of degree
+   `d` has `d` roots in `C`, counting multiplicity.
+
+The forms to prove:
+
+- F1. For `P` over `C` and `n` with `deg P < n + 1` and
+  `pcoeff P n ≠ 0`: a list `a₁, …, aₙ` of complex numbers, as a value,
+  with `P = const (pcoeff P n) · (x − a₁) ⋯ (x − aₙ)`.
+- F2. For `P ≠ 0`: the `n` of F1 exists as a value, so F1 applies.
+- F3. In F1, `P(z) = 0` exactly when `z` is in the list; and the list
+  has length `n`, which is Theorem 1.1.4.
+
+Departure. Beck's paragraph has no statement with a number; F1–F3 are
+this hint's. F1 takes the degree as data and returns a list as a value,
+with no `ExcludedMiddle`; the leading coefficient is `pcoeff P n`. The
+constant polynomials, `n = 0`, are included.
+
+**Route.**
+
+1. The product of linear factors of a list, as a polynomial. It is monic
+   of degree the list's length, and its value at `z` is
+   `Π (z − aᵢ)`, which `Complex/CArgument.zero_poly_fun` already names
+   as a function.
+2. Induction on `n` with `P` universally quantified. For `n = 0`,
+   `P` is the constant `pcoeff P 0`. For `n + 1`, `fta` gives a root
+   `a` as a value; the factor theorem gives `P = P₁ (x − a)`; `P₁` has
+   degree below `n + 1` and the same top coefficient; apply the
+   induction hypothesis to `P₁`. Following Beck's paragraph. The step
+   uses only that a root is given, so state it over any commutative
+   ring with a hypothesis that supplies roots, and apply it to `C` with
+   `fta`.
+3. For F2, search down from a mere degree bound for the top nonzero
+   coefficient. The index found is unique, so the mere bound gives a
+   value. `Complex/KneserFta.top_index_search` does this for
+   coefficients past the constant; the lemma wanted allows index `0`.
+4. F3: a member of the list is a root by evaluation; a root is a member
+   because otherwise every factor `z − aᵢ` is nonzero, and so is the
+   product (`zero_poly_neq`), and membership in a list of complex
+   numbers is decidable.
+
+**Lemmas in build order.** All names proposed.
+
+1. `linear_prod l` := the product of `linear_factor a` over the list
+   `l` (`list_prod` of the mapped list). `eval_linear_prod`:
+   `(linear_prod (a :: l))(z) = (z − a) · (linear_prod l)(z)`.
+   `ismonicdeg_linear_prod`: monic of degree `length l`.
+2. `quotient_top`: over a commutative ring, if `deg P < n + 2` and
+   `P = P₁ · (x − a)`, then `deg P₁ < n + 1` and
+   `pcoeff P₁ n = pcoeff P (n + 1)`.
+3. `linear_factorization`: over a commutative ring `R`, given a function
+   that returns a root of every `P` with `deg P < n + 2` and
+   `pcoeff P (n + 1) ≠ 0`: for every `n` and `P` with `deg P < n + 1`
+   and `pcoeff P n ≠ 0`, a list `l` with `length l = n` and
+   `P = const (pcoeff P n) · linear_prod l`. A value.
+4. `poly_top`: over a commutative ring with decidable paths, for
+   `P ≠ 0`, the type of `n` with `pcoeff P n ≠ 0` and `deg P < n + 1` is
+   a proposition and is inhabited.
+5. `C_linear_factorization` (F1): lemma 3 at `C` with `fta`.
+   `C_linear_factorization_nonzero` (F2).
+6. `eval_linear_prod_zero_poly`:
+   `(linear_prod l)(z) = zero_poly_fun l z` over `C`.
+   `C_factorization_roots` (F3): if `a ≠ 0` and
+   `P = const a · linear_prod l`, then `P(z) = 0` exactly when
+   `InList z l`.
+
+Tested: the recursion of lemma 3 with roots taken in random order, and
+lemma 2's claim on the top coefficient.
+
+**Already in Quince.**
+
+- `Complex/KneserFta.v`, with `Funext` and no `ExcludedMiddle`: `fta`
+  (for `deg_lt P (S (S n))` and `pcoeff P (S n) <> 0`, a root as a
+  value, `{z : C & eval P z = 0}`), `fta_monic`, `fta_nonconstant`
+  (the same from one nonzero coefficient past the constant),
+  `top_index_search` (the search of step 3).
+- `Complex/CFta.v`: `fta_estimate`, row (a)'s theorem, gives a root only
+  merely, under `ExcludedMiddle`.
+- `Algebra/PolyRoots.v`: `factor_theorem`, `deg_lt_mult_monic` (with
+  `d = 1` it is the degree half of lemma 2, as `roots_in_length`'s own
+  proof uses it), `deg_lt_one_const` (degree below `1` is a constant;
+  the case `n = 0`), `roots_in`, `roots_in_length`.
+  `Algebra/PolyDegree.v`: `pcoeff_mult_monic` (the other half of
+  lemma 2), `deg_bound`.
+- `Analysis/Complex.v`: `C_decpaths`, an exported instance of
+  `DecidablePaths C` with no hypothesis, by cases on
+  `Reals/Order.R_decpaths` for the two parts; `R_decpaths` is the
+  decision of the axiomatic reals' ordered field and is deliberately not
+  an instance. `C_decfield` is `IsDecField C`.
+- `Complex/CArgument.v`: `zero_poly_fun zs z`, the product of `z − a`
+  over the list `zs`, and `zero_poly_neq` (nonzero when `z` is not in
+  the list). `Combinatorics/ListNoDup.v`: `inlist_dec`.
+  `Combinatorics/ListSum.v`: `list_prod`.
+- `LinearAlgebra/LinearFactors.v`: `ismonicdeg_prod_linear_factor`, for
+  the product over `Fin n`. `Hierarchy/ListPairs.v`: `fin_list` turns a
+  family over `Fin n` into a list.
+
+Quince lacks: the product of linear factors over a list; the degree of
+a nonzero polynomial as a value (`KneserFta`'s `top_index` is a local
+definition that skips index `0`); a class for "every nonconstant
+polynomial has a root".
+
+**Obstacles.**
+
+- Use (b3), not (a). The row says "by (a) or (b3)". With (a)'s
+  `fta_estimate` the roots exist only merely and under
+  `ExcludedMiddle`, and a list of roots is not a proposition, so F1
+  would come out truncated. With `fta` it is a value with no
+  `ExcludedMiddle`.
+- The list is whatever `fta` returns at each step, in that order.
+  `fta` is opaque, so the list does not compute, and two runs of F1 on
+  equal polynomials give equal lists only because F1 is a function.
+  That two factorizations of one polynomial are permutations of each
+  other is not proved here; row (a3)'s last lemma states what the later
+  rows need of it.
+- Two shapes of one product. `LinearFactors` has the product over
+  `Fin n`; this row and the rows after it want lists (`InList`,
+  `list_nodup`, `roots_in` and `zero_poly_fun` are over lists).
+  `docs/standards/hierarchy.md` ("One definition per concept across
+  sources") asks for a lemma showing that two definitions of one notion
+  agree. Here that lemma is
+  `prod_fin n (fun i => linear_factor (a i)) = linear_prod (fin_list n a)`,
+  which holds in whatever order `fin_list` lists the factors, since the
+  ring is commutative. `Complex/` can state it, since it may import both
+  layers. Prove it when a consumer needs it.
+- `pitfalls.md`, "Instance search: missing or wrong instances":
+  `pcoeff P n` at `P : poly (R := C)` needs `Hierarchy.Ring` imported,
+  not only `Field`.
+
+**Split.** One sub-node, one session: `Algebra/PolyLinearProduct`
+(lemmas 1–4) and `Complex/CFactor` (lemmas 5–6). Locators: Beck,
+Theorem 5.3.2 (p. 85), p. 86, Theorem 1.1.4 (p. 4).
+
+**Faults in the source.** None found on these pages.
+
+**Checked against.** Beck, pp. 4, 86, 89 (rendered pages), p. 85 (page
+text). The Quince declarations named were read and found by `git grep`
+at `178c0857`; nothing was typechecked.
+
+## The fundamental theorem of algebra (a3)
+
+Not typechecked, with the notation and the meaning of "tested" of the
+hint for (a2) above. "de Oliveira" is arXiv 1803.11250v1, as in
+[09-algebra.md](09-algebra.md), which also holds the hint for section
+9's row; "F&S" is Flajolet and Sedgewick, *Analytic Combinatorics*, in
+the copy that [30-analytic-combinatorics.md](30-analytic-combinatorics.md)
+names.
+
+Blocked on two absent rows: (a2) and
+section 9's "Polynomials over a commutative ring (b)". Nothing else is
+missing.
+
+**Statements.**
+
+1. Beck, Exercise 5.4.11, p. 89: for a polynomial `p` of degree
+   `n > 0` there are complex numbers `c, z₁, …, z_k` and positive
+   integers `j₁, …, j_k` with
+   `p(z) = c (z − z₁)^{j₁} (z − z₂)^{j₂} ⋯ (z − z_k)^{j_k}` and
+   `j₁ + ⋯ + j_k = n`.
+2. Beck, section 8.2, p. 125, the paragraph before Theorem 8.2.1: a
+   polynomial `p` of degree `d > 0` with a zero at `a` factors as
+   `p(z) = (z − a)ᵐ g(z)` with `m` a positive integer `≤ d` and `g` a
+   polynomial with no zero at `a`; `m` is the multiplicity of the zero.
+3. de Oliveira, Theorem 1, p. 6, as statement 1 of the hint for section
+   9's row.
+4. F&S, proof of Theorem IV.9, p. 256: a rational `f = N/D` has an
+   expansion `f(z) = Q(z) + Σ_{(α, r)} c_{α,r} / (z − α)^r`, with `Q` a
+   polynomial of degree `n₀ := deg(N) − deg(D)`, `α` ranging over the
+   poles of `f` and `r` bounded by the multiplicity of `α` as a pole.
+
+The forms to prove:
+
+- G1. For `q ≠ 0` over `C`: a shape `l = [(λ₁, m₁), …, (λₛ, mₛ)]` as a
+  value, with the `λⱼ` distinct, every `mⱼ ≥ 1`, `Σ mⱼ` the degree, and
+  `q = const a · Π (x − λⱼ)^{mⱼ}`, `a` the leading coefficient. The
+  `λⱼ` are exactly the roots of `q`.
+- G2. For every `f` and every `q ≠ 0`, with `l` and `a` from G1: a
+  polynomial `Q` and constants `c_{j,k}` with
+  `f(z)/q(z) = Q(z) + Σⱼ Σ_{k=1}^{mⱼ} c_{j,k}/(z − λⱼ)ᵏ` at every `z`
+  with `q(z) ≠ 0`. They are the data of section 9's P1 for the
+  polynomial `const (/ a) · f` and the shape `l`.
+- G3. `Q` and the `c_{j,k}` of G2 are the only ones: if `Q′`, `c′`
+  satisfy the same identity at every `z` with `q(z) ≠ 0`, then
+  `Q′ = Q` and `c′ = c`.
+- G4 (later). The shape of G1 is determined by `q` up to order: if
+  `Π (x − λⱼ)^{mⱼ} = Π (x − μᵢ)^{nᵢ}` with distinct roots and positive
+  exponents on both sides, each `λⱼ` is a `μᵢ` with `mⱼ = nᵢ`.
+
+Departure. Beck's Exercise 5.4.11 does not ask the `zᵢ` to be distinct;
+G1 does, since without it the exponents mean nothing. G1 takes `q ≠ 0`
+where Beck takes degree `n > 0`, so nonzero constants are included with
+the empty shape. G2 is de Oliveira's theorem for a polynomial `f`, with
+any `q ≠ 0` in place of a monic `p` of positive degree, and with the
+hypothesis `q(z) ≠ 0` in place of `z ∉ {λ₁, …, λₘ}`. F&S's expansion
+differs from G2 in indexing by poles: where `N` and `D` share a root,
+some top constants of G2 are `0`.
+
+**Route.**
+
+1. Regroup a list of roots into a shape, with a decision of equality:
+   insert a root into a shape by raising the exponent of its entry if
+   there is one and appending `(a, 1)` if not. The denominator of the
+   result is `(x − a)` times the old denominator; distinct first
+   components and positive exponents are kept. Worked out here.
+2. G1: (a2) gives the list of roots; regroup it.
+3. G2: section 9's `pfrac_exists` applied to `const (/ a) · f` and `l`,
+   then `pfrac_eval`, with `q(z) = a · (pfrac_den l)(z)`. The
+   hypothesis `q(z) ≠ 0` gives `z ≠ λⱼ` for every `j`, since each `λⱼ`
+   is a root.
+4. G3. Multiply both function forms by `(pfrac_den l)(z)`: the two
+   polynomials `F = Q · den + sum` and `F′` agree wherever
+   `den(z) ≠ 0`. So `(F − F′) · den` vanishes at every complex number.
+   A polynomial that vanishes everywhere on `C` is `0`: it vanishes on
+   `0, 1, …, d`, more distinct points than a degree bound allows.
+   Cancel the monic `den`, and apply section 9's uniqueness. Worked out
+   here.
+5. G4, when a row asks: by `pfrac_num_zero`'s argument, `(x − λ)ᵐ g =
+   (x − λ)ⁿ g′` with `g(λ) ≠ 0` and `g′(λ) ≠ 0` forces `m = n`.
+
+**Lemmas in build order.** All names proposed.
+
+1. `insert_root a l` and `group_roots rs`, over a type with decidable
+   paths: `insert_root a nil = [(a, 1)]`;
+   `insert_root a ((b, m) :: l)` is `(b, m + 1) :: l` if `a = b` and
+   `(b, m) :: insert_root a l` otherwise;
+   `group_roots (a :: rs) = insert_root a (group_roots rs)`.
+2. `pfrac_den_insert_root`:
+   `pfrac_den (insert_root a l) = (x − a) · pfrac_den l`.
+   `pfrac_den_group_roots`: `pfrac_den (group_roots rs) = linear_prod rs`.
+3. `nodup_group_roots`: the first components of `group_roots rs` are
+   distinct. `group_roots_pos`: every exponent is at least `1`.
+   `group_roots_total`: the exponents sum to `length rs`.
+   `inlist_group_roots`: `a` is a first component of `group_roots rs`
+   exactly when `InList a rs`.
+4. `C_factor_powers` (G1): for `q ≠ 0`, the shape `l`, as a value, with
+   the four properties of G1 and `q(z) = 0` exactly when `z` is a first
+   component of `l`.
+5. `C_pfrac` (G2).
+6. `poly_zero_of_eval_zero`: over a decidable field with decidable
+   paths and an injective map `nat → K`, a polynomial with
+   `F(z) = 0` for every `z` is `0`. `C_poly_zero_of_eval_zero`: its
+   case `K = C`, with the map `n ↦ C_of_R (INR n)`.
+7. `C_pfrac_unique` (G3).
+8. (later) `root_exponent_unique` (G4).
+
+Tested: lemmas 1–3 on random lists; G2 for a non-monic `q` over
+`Q(i)`, with a control that omits the factor `1/a`.
+
+**Already in Quince.**
+
+- Everything listed under (a2) above, and the lemmas of section 9's
+  row "Polynomials over a commutative ring (b)".
+- `Analysis/Complex.v`: `C_decpaths` (for lemma 1 and for the case
+  split `den(z) = 0` or not in step 4), `C_decfield`, `C_of_R`.
+  `Reals/Archimedean.v`: `INR_inj`, for the injective map of lemma 6.
+- `Algebra/PolyRoots.v`: `roots_in_length_decfield` (a duplicate-free
+  list of roots of a nonzero polynomial of degree below `n + 1` has
+  length at most `n`). `Combinatorics/PermutationFin.v`:
+  `nodup_fin_list` (the list of an injective family over `Fin m` is
+  duplicate-free), with `Hierarchy/ListPairs.fin_list`.
+- `Algebra/PolyDivision.v`: `monic_mult_vanish`, to cancel `den`.
+- `Complex/CDerivativeRational.v` has the complex derivative of a
+  quotient (`C_derivable_pt_lim_div`) and of a polynomial function
+  (`C_derivable_eval`, the derivative's value only, with no polynomial
+  for it). Nothing in this row uses them.
+
+**Obstacles.**
+
+- No `ExcludedMiddle`. Paths in `C` are decidable outright, so the
+  regrouping and the case split of step 4 are functions.
+- Lemma 6 and stability. `roots_in_length` concludes a bound from
+  `F <> 0`, so more roots than the bound give only `~~ (F = 0)`. Paths
+  in `poly C` have no decision in Quince. Close the gap through the
+  coefficients: `F = 0` follows from `pcoeff F k = 0` for every `k`
+  (`poly_path`), and each of those is a decidable, hence stable,
+  proposition. The degree bound is a mere `deg_bound`, which is enough
+  because the goal is a proposition.
+- G3 is relative to the shape of G1. Until G4 is proved, "the"
+  decomposition of `f/q` means the one for the shape that
+  `C_factor_powers` returns.
+- The hypothesis of G2 is `q(z) ≠ 0`. At a root the identity is false
+  under `/ 0 = 0`; see the obstacle in section 9's hint.
+- Do not connect to residues here. `c_{j,1}` is the residue of `f/q` at
+  `λⱼ`, but `Complex/CResidue` is under `ExcludedMiddle` and this row
+  is not; a later row can state it.
+
+**Split.** One sub-node, one session: `Algebra/PolyRootGroup` (lemmas
+1–3 and the general half of lemma 6) and `Complex/CPartialFractions`
+(lemmas 4, 5, 7 and the complex half of lemma 6). Locators: Beck,
+Exercise 5.4.11 (p. 89), section 8.2 (p. 125); de Oliveira, Theorem 1
+(p. 6); F&S, p. 256. Lemma 8 waits for a row that needs it.
+
+**Faults in the source.** None that makes a statement false. Beck's
+Exercise 5.4.11, p. 89, does not say that the `zᵢ` are distinct; as
+printed it is true, and also holds with every `jᵢ = 1`, so it is weaker
+than the factorization that section 8.2's multiplicity needs (see
+"Departure"). Read on the rendered page. The faults of de Oliveira's
+pp. 6–7 are listed in section 9's hint.
+
+**Checked against.** Beck, pp. 89, 125 (rendered pages); de Oliveira,
+p. 6 (rendered page); F&S, p. 256 (rendered page). The Quince
+declarations named were read and found by `git grep` at `178c0857`;
+nothing was typechecked.
+
 ## Laurent series (c) and (d): the argument principle and Rouché's theorem; essential singularities
 
 Laurent series (a) landed on 2026-11-06 (`Complex/CCircleRadius`,
