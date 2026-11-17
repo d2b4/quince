@@ -1570,6 +1570,1422 @@ grep` at `2c4ebfcd`, and the statements typecheck there, with their proofs
 `Admitted` unless the hint says a proof compiled, in a scratch file outside
 the repository.
 
+## The Gamma function (b4a)
+
+Ready, in two sessions, (b4a1) and (b4a2). This row is the fact that
+(b4b), (c2c) and the last three parts of (d3) wait on: `Γ` is holomorphic
+on `Re s > 0`, with `Γ' (s) = ∫₀^∞ tˢ⁻¹ ln t · e⁻ᵗ dt`. Flajolet and
+Sedgewick's appendix B.3 (p. 744) continues `Γ` from that half-plane and
+does not state it.
+
+The statement (F1), the two routes to it, route steps 1 to 6, lemmas 1
+to 20 and the split into (b4a1) and (b4a2) are in the next section,
+"The Gamma function (b4b)", which was written as one hint for both rows.
+
+Works read, each cited by printed page:
+
+- E. Artin, *The Gamma Function*, translated by M. Butler (Holt, Rinehart
+  and Winston, copyright 1964), cited as "Artin". The stored PDF is a scan
+  with two printed pages on each PDF page and no text layer, so every
+  line was read on the rendered page: printed pages `2N − 8` and `2N − 7`
+  are on PDF page `N`. Read: the title and copyright pages, pp. 1–9 and
+  15–17.
+- P. Flajolet and R. Sedgewick, *Analytic Combinatorics* (Cambridge
+  University Press, 2009; the stored PDF's page headers are dated
+  2008/10/3), cited as "FS". PDF page = printed page + 14. Read:
+  appendix B.3, pp. 743–747; pp. 744, 746 and 747 on the rendered page.
+- Gubner, "The Gamma Function and Stirling's Formula", was not read; no
+  row here needed it.
+
+Three things hold for this hint and the six Gamma function hints after it.
+
+- **Order.** (c1e) comes before (c1d): Artin proves Theorem 1.5 from
+  (1.8), which is (c1e)'s statement. (c2c), the last part of (d3) and
+  (b4b) all wait on one absent fact, `Γ` holomorphic on `Re s > 0`, which
+  (b4b)'s hint builds first as sub-nodes (b4a1) and (b4a2). (c2d) and
+  the first part of (d3) wait on nothing.
+- **Layers.** `Analysis/` may not import `Complex/`, `Optimization/` or
+  `Fourier/` (`docs/standards/imports-and-layers.md`). The complex
+  derivative `C_derivable_pt_lim` is in `Complex/`, so every file that
+  states holomorphy lands in `theories/Complex/`, as Heine–Borel's files
+  landed in section 12's directory. The rows stay in section 5.
+- **Excluded middle.** Every present Gamma file takes `ExcludedMiddle`
+  as a section hypothesis, and `Complex/CResidue`'s `IsResidue` and
+  `IsPole` are declared under it. The complex statements below take it
+  too. (c1d) and (c1e) need none.
+
+**Checked against.** See "The Gamma function (b4b)".
+
+## The Gamma function (b4b)
+
+Blocked, as `docs/process/backlog.md` (2026-11-12) records: the
+continuation needs `Γ` holomorphic on `Re s > 0`, and no row holds that.
+This hint gives the missing fact, which is the row "The Gamma function
+(b4a)", as two sub-nodes (b4a1) and (b4a2), and then this row as (b4b1)
+and (b4b2).
+
+**Statements.** FS, appendix B.3, p. 744, "Basic properties":
+
+- S1, (10): `Γ (s) = ∫₀^∞ e⁻ᵗ tˢ⁻¹ dt`, the integral converging for
+  `Re s > 0`.
+- S2, (11): `Γ (s + 1) = s Γ (s)`, derived "Through integration by
+  parts".
+- S3, the paragraph after (12): from (11), `Γ` can be "analytically
+  continued" to all of `C` except for poles at `0, −1, −2, …`; "the
+  functional equation used backwards" gives
+  `Γ (s) ∼ ((−1)ᵐ / m!) · 1 / (s + m)` as `s → −m`, so the residue of
+  `Γ` at `s = −m` is `(−1)ᵐ / m!`.
+
+FS proves none of this; p. 743 sends the reader to Henrici and to
+Whittaker and Watson, which are not stored. S1 and S2 are present
+(`Analysis/GammaComplex`, `GammaComplexRecurrence`). S3 is the row.
+
+Forms here.
+
+- F1 (the missing fact; S3 presupposes it). `Γ` is holomorphic on
+  `Re s > 0`, with `Γ' (s) = ∫₀^∞ tˢ⁻¹ ln t · e⁻ᵗ dt`. FS does not state
+  it.
+- F2 (the continuation). A function `gamma_C_all : C → C` with
+  `gamma_C_all s = Γ (s + m) / (s (s + 1) ⋯ (s + m − 1))` for every `m`
+  with `Re s + m > 0`, at every `s` that is not `0, −1, −2, …`. It is
+  `Γ` on `Re s > 0`, satisfies `Γ (s + 1) = s Γ (s)` off the poles, and
+  at a real `s` is `Analysis/GammaNegative`'s `gamma_all`.
+- F3. `gamma_C_all` has a complex derivative at every `s` that is not
+  `0, −1, −2, …`.
+- F4 (the poles are simple). On the punctured disc
+  `0 < |s + m| < 1`, `gamma_C_all s = g (s) / (s + m)` with
+  `g (s) = Γ (s + m + 1) / (s (s + 1) ⋯ (s + m − 1))` holomorphic on the
+  whole disc and `g (−m) = (−1)ᵐ / m!`. This is `Complex/CResidue`'s
+  `IsPole` with order `1`.
+- F5. The residue of `gamma_C_all` at `−m` is `(−1)ᵐ / m!`, as
+  `Complex/CResidue`'s `IsResidue`.
+- F6 (S3's `∼`). `(s + m) · gamma_C_all s → (−1)ᵐ / m!` as `s → −m`.
+
+Departures from the source. FS's "poles" is here F4 with F5: the
+residue is not zero, so the pole is not removable. Quince has no notion
+of a meromorphic function and none is proposed. That the continuation
+is the only one is not stated: it needs the identity theorem on the
+connected set `C` less the poles, and Quince's `identity_disc` is on a
+disc only.
+
+**The two routes to F1.** The backlog entry names them. Both end at
+`C_derivable_pt_lim gamma_C_ext s (gamma_C_deriv s)`, where
+`gamma_C_ext : C → C` is `gamma_C` made total (the shape of
+`Analysis/BohrMollerup`'s `gamma_ext`).
+
+- Route A, the dominated difference quotient. Write `tʰ` as
+  `Cexp (h ln t)`. Then
+  `Γ (s + h) − Γ (s) − h D = ∫₀^∞ tˢ⁻¹ e⁻ᵗ (tʰ − 1 − h ln t) dt`, where
+  `D` is the integral of F1, and `|eʷ − 1 − w| ≤ |w|² e^|w|` bounds the
+  integrand by `|h|²` times a function integrable on both halves. It
+  needs: `Rpower_C t s = Cexp (s ln t)` (from `Cexp_Re_Im`); the
+  exponential's remainder bound (from the series, or from the real
+  bounds on the two parts); `|ln t| ≤ t^(−ε) / ε` on `(0, 1]` and
+  `|ln t| ≤ t` on `[1, ∞)`; complex improper integrals taken by parts,
+  with the bound `|∫ f| ≤ 2 ∫ |f|`; and one theorem that turns a
+  dominated second-order remainder into a complex derivative
+  (lemma 11). It needs no partial derivative, no joint continuity and
+  no mean value theorem. 20 lemmas, blocks 1 and 2 below.
+- Route B, the converse of the Cauchy–Riemann equations
+  (`Complex/CauchyRiemann`'s `cauchy_riemann_converse`). It asks for
+  the four partial derivatives of `Re Γ` and `Im Γ` on a square about
+  `s`, each continuous at `s` as a function of two variables
+  (`cont2_at`), and the two equations. `Analysis/ParamDerivative`'s
+  `param_derivative` gives a partial derivative of a proper integral
+  only, so the route needs the real-parameter twin of lemma 11 for
+  each half of the integral, used four times; the same log-moment
+  integrals and dominating functions as route A, once for the
+  parameter `Re s` and once for `Im s`; and then the joint continuity
+  of the two parts of `D` in `(Re s, Im s)`, a second domination
+  argument that route A does not have. Its statements typecheck too
+  (block "route B" below, with `cauchy_riemann_converse` applied to
+  them up to its hypotheses).
+
+Recommended: route A. Both routes pay for the same integrals and
+bounds. Route B then proves four partial derivatives and two joint
+continuity statements where route A proves one limit, and route A's
+lemma 11 is what (d3) needs for `B (p, q)` as well.
+
+**Route.**
+
+1. `Rpower_C t s = Cexp (s · ln t)`, by `Cexp_Re_Im`, since
+   `Rpower t a` is `exp (a · ln t)` by definition. So
+   `Rpower_C t (s + h) = Rpower_C t s · Rpower_C t h`,
+   `|Rpower_C t s| = Rpower t (Re s)`, and `s ↦ Rpower_C t s` has the
+   complex derivative `ln t · Rpower_C t s` by the chain rule from
+   `C_derivable_pt_lim_Cexp`.
+2. The remainder: `|Cexp w − 1 − w| ≤ |w|² exp |w|`. From the series,
+   the real and the imaginary part of `Σ_{k ≥ 2} wᵏ / k!` are each at
+   most `exp |w| − 1 − |w|` in modulus, and
+   `2 (exp x − 1 − x) ≤ x² exp x` for `x ≥ 0`, so the bound survives
+   `Cmod_le_parts`. At `w = h ln t` it gives
+   `|tʰ − 1 − h ln t| ≤ |h|² (ln t)² (t^|h| + t^(−|h|))`.
+3. Complex improper integrals by parts: `is_improper_left_C f a b l`
+   is the pair of `is_improper_left` for `Re ∘ f` and `Im ∘ f`. If
+   `|f t| ≤ g t` and `g` has the improper integral `L`, then
+   `|l| ≤ L + L`, by `improper_left_abs_le` on each part and
+   `Cmod_le_parts`. The same on `[a, ∞)`.
+4. The derivative theorem (lemma 11). If `F (s + h)` is the improper
+   integral of `f (s + h)` for `|h| < d`, `D` that of `f' s`, and
+   `|f (s + h) t − f s t − h · f' s t| ≤ |h|² g t` with `g` integrable,
+   then by linearity of the parts
+   `|F (s + h) − F (s) − h D| ≤ 2 L |h|²`, so the difference quotient
+   is within `2 L |h|` of `D`.
+5. The integrand `euler_C s t = tˢ⁻¹ e⁻ᵗ` has modulus
+   `euler_integrand (Re s) t`, and
+   `euler_C (s + h) t = euler_C s t · Rpower_C t h`. With step 2,
+   `|euler_C (s + h) t − euler_C s t − h ln t · euler_C s t|` is at most
+   `|h|²` times `t^(a−1) e⁻ᵗ (ln t)² (t^|h| + t^(−|h|))`, `a = Re s`.
+6. Domination, for `|h| ≤ a / 4` and `|h| ≤ 1`. On `(0, 1]`, with
+   `(ln t)² ≤ t^(−a/4) / (a/8)²` and `t^|h| + t^(−|h|) ≤ 2 t^(−a/4)`,
+   the bound is `(2 / (a/8)²) · euler_integrand (a / 2) t`. On
+   `[1, ∞)`, with `(ln t)² ≤ t²` and `t^|h| + t^(−|h|) ≤ 2 t`, it is
+   `2 · euler_integrand (a + 3) t`. Both are integrable by
+   `euler_head` and `euler_tail`. The integrals of `ln t · euler_C s t`
+   exist the same way (`improper_left_abs`, `improper_from_abs`).
+   Step 4 on each half, and `C_derivable_pt_lim_plus`, give F1.
+7. The continuation, as `Analysis/GammaNegative` does on `R`:
+   `Crising s m = s (s + 1) ⋯ (s + m − 1)`,
+   `gamma_C_shift s m = gamma_C_ext (s + m) / Crising s m`, which does
+   not depend on `m` once `Re s + m > 0` (by `gamma_C_succ`), and
+   `gamma_C_all s = gamma_C_shift s (gamma_index (Re s))`. F2 follows
+   as `gamma_all_eq`, `gamma_all_pos` and `gamma_all_succ` do.
+8. F3: a regular `s` has a ball of regular points
+   (`gamma_C_regular_ball`); on it `gamma_C_all` is `gamma_C_shift`
+   at one fixed `m`, a quotient of holomorphic maps with non-zero
+   denominator; `C_derivable_pt_lim_ball` moves the derivative over.
+9. F4: on the disc of radius `1` about `−m`, `Re (s + m + 1) > 0` and
+   `Crising s m ≠ 0` (its zeros `0, …, −(m − 1)` are at distance at
+   least `1` from `−m`), so `g` is holomorphic there, and
+   `g (−m) = Γ (1) / ((−m) (−m + 1) ⋯ (−1)) = (−1)ᵐ / m!`.
+10. F5 and F6: a map `g (z) / (z − p)` with `g` holomorphic on a disc
+    about `p` is `g (p) / (z − p)` plus the slope of `g` at `p`, which
+    is holomorphic (`C_slope_holomorphic`); `g (p) / (z − p)` is a
+    principal part with coefficient `g (p)` (`isprincipalpart_power`,
+    `isprincipalpart_linear`), so `split_residue` gives the residue
+    `g (p)`. F6 is the continuity of `g` at `−m`.
+
+**Lemmas in build order.**
+
+Block 1, sub-node (b4a1). Lemma 1 lands in `Complex/` (it needs
+`CExpAdd`); lemmas 2, 3 and 7–10 need only `Analysis/`.
+
+1. `tˢ = exp (s ln t)`; 2. `t^(s+h) = tˢ tʰ`; 3. `|tˢ| = t^(Re s)`;
+4. `d/ds tˢ = ln t · tˢ`; 5. the exponential's remainder; 6. the same
+at `w = h ln t`; 7, 8. the logarithm against powers; 9. complex improper
+integrals; 10. their modulus bounds; 11. differentiation under the
+integral.
+
+```coq
+(* 1 *)
+Lemma Rpower_C_Cexp (t : R) (s : C) : Rpower_C t s = Cexp (s * C_of_R (ln t)).
+(* 2 *)
+Lemma Rpower_C_plus (t : R) (s h : C) : Rpower_C t (s + h) = Rpower_C t s * Rpower_C t h.
+Example Rpower_C_zero (t : R) : Rpower_C t 0 = 1.
+Proof.
+  apply path_C; cbn.
+  - assert (e : 0 * ln t = 0) by cring_paths. rewrite e, cos_0. unfold Rpower. rewrite e, exp_0.
+    cring_paths.
+  - assert (e : 0 * ln t = 0) by cring_paths. rewrite e, sin_0. cring_paths.
+Qed.
+(* 3 *)
+Lemma Cmod_Rpower_C (t : R) (s : C) : Cmod (Rpower_C t s) = Rpower t (Re s).
+(* 4 *)
+Lemma C_derivable_pt_lim_Rpower_C (t : R) (s : C)
+  : C_derivable_pt_lim (fun w => Rpower_C t w) s (C_of_R (ln t) * Rpower_C t s).
+(* 5 *)
+Lemma Cexp_remainder_le (w : C) : Cmod (Cexp w - 1 - w) ≤ Cmod w * Cmod w * exp (Cmod w).
+(* 6 *)
+Lemma Rpower_C_increment_le (t : R) (ht : 0 < t) (h : C)
+  : Cmod (Rpower_C t h - 1 - h * C_of_R (ln t))
+    ≤ Cmod h * Cmod h * (ln t * ln t * (Rpower t (Cmod h) + Rpower t (- Cmod h))).
+(* 7 *)
+Lemma ln_abs_le_Rpower (t e : R) (ht : 0 < t) (t1 : t ≤ 1) (he : 0 < e)
+  : Rabs (ln t) ≤ / e * Rpower t (- e).
+(* 8 *)
+Lemma ln_abs_le_self (t : R) (t1 : 1 ≤ t) : Rabs (ln t) ≤ t.
+(* 9 *)
+Definition is_improper_left_C (f : R -> C) (a b : R) (l : C) : Type
+  := is_improper_left (fun t => Re (f t)) a b (Re l)
+     * is_improper_left (fun t => Im (f t)) a b (Im l).
+Definition is_improper_from_C (f : R -> C) (a : R) (l : C) : Type
+  := is_improper_from (fun t => Re (f t)) a (Re l) * is_improper_from (fun t => Im (f t)) a (Im l).
+(* 10, in a section with ExcludedMiddle, as all below *)
+Lemma improper_left_C_Cmod_le (f : R -> C) (g : R -> R) (a b L : R) (l : C) (ab : a < b)
+  (hfg : forall t, a < t -> t ≤ b -> Cmod (f t) ≤ g t)
+  (hg : is_improper_left g a b L) (hl : is_improper_left_C f a b l)
+  : Cmod l ≤ L + L.
+Lemma improper_from_C_Cmod_le (f : R -> C) (g : R -> R) (a L : R) (l : C)
+  (hfg : forall t, a ≤ t -> Cmod (f t) ≤ g t)
+  (hg : is_improper_from g a L) (hl : is_improper_from_C f a l)
+  : Cmod l ≤ L + L.
+(* 11 *)
+Theorem C_derivable_improper_left (f f' : C -> R -> C) (F : C -> C) (D : C) (s : C)
+  (a b d L : R) (ab : a < b) (pd : 0 < d) (g : R -> R)
+  (hF : forall h, Cmod h < d -> is_improper_left_C (f (s + h)) a b (F (s + h)))
+  (hD : is_improper_left_C (f' s) a b D)
+  (hg : is_improper_left g a b L)
+  (hb : forall h t, Cmod h < d -> a < t -> t ≤ b
+        -> Cmod (f (s + h) t - f s t - h * f' s t) ≤ Cmod h * Cmod h * g t)
+  : C_derivable_pt_lim F s D.
+Theorem C_derivable_improper_from (f f' : C -> R -> C) (F : C -> C) (D : C) (s : C)
+  (a d L : R) (pd : 0 < d) (g : R -> R)
+  (hF : forall h, Cmod h < d -> is_improper_from_C (f (s + h)) a (F (s + h)))
+  (hD : is_improper_from_C (f' s) a D)
+  (hg : is_improper_from g a L)
+  (hb : forall h t, Cmod h < d -> a ≤ t
+        -> Cmod (f (s + h) t - f s t - h * f' s t) ≤ Cmod h * Cmod h * g t)
+  : C_derivable_pt_lim F s D.
+```
+
+Block 2, sub-node (b4a2), in `Complex/`.
+
+12. the integrand `tˢ⁻¹ e⁻ᵗ` and `ln t · tˢ⁻¹ e⁻ᵗ` as maps to `C`;
+13. `euler_C (s + h) = euler_C s · tʰ` and the modulus; 14. the
+second-order increment; 15. `Γ`'s halves as complex improper integrals
+(proved: they are `GammaComplex`'s pairs); 16. the halves of `Γ'`;
+17. the dominating functions of step 6; 18. `Γ` and `Γ'` as total
+maps; 19. F1; 20. the functional equation for the total map.
+
+```coq
+(* 12 *)
+Definition euler_C (s : C) (t : R) : C := Build_C (euler_re s t) (euler_im s t).
+Definition euler_log_C (s : C) (t : R) : C := C_of_R (ln t) * euler_C s t.
+(* 13 *)
+Lemma euler_C_plus (s h : C) (t : R) : euler_C (s + h) t = euler_C s t * Rpower_C t h.
+Lemma Cmod_euler_C (s : C) (t : R) : Cmod (euler_C s t) = euler_integrand (Re s) t.
+(* 14 *)
+Lemma euler_C_increment_le (s h : C) (t : R) (ht : 0 < t)
+  : Cmod (euler_C (s + h) t - euler_C s t - h * euler_log_C s t)
+    ≤ Cmod h * Cmod h
+      * (euler_integrand (Re s) t * (ln t * ln t * (Rpower t (Cmod h) + Rpower t (- Cmod h)))).
+(* 15 *)
+Lemma euler_head_C (s : C) (hs : 0 < Re s)
+  : is_improper_left_C (euler_C s) 0 1
+      (Build_C (euler_re_head s hs).1 (euler_im_head s hs).1).
+Proof. exact ((euler_re_head s hs).2, (euler_im_head s hs).2). Qed.
+Lemma euler_tail_C (s : C)
+  : is_improper_from_C (euler_C s) 1 (Build_C (euler_re_tail s).1 (euler_im_tail s).1).
+Proof. exact ((euler_re_tail s).2, (euler_im_tail s).2). Qed.
+(* 16 *)
+Definition euler_log_head (s : C) (hs : 0 < Re s)
+  : {l : C & is_improper_left_C (euler_log_C s) 0 1 l}.
+Definition euler_log_tail (s : C) : {l : C & is_improper_from_C (euler_log_C s) 1 l}.
+(* 17 *)
+Lemma euler_head_dominated (a d t : R) (ha : 0 < a) (hd : 0 ≤ d) (d4 : d ≤ a / 4)
+  (ht : 0 < t) (t1 : t ≤ 1)
+  : euler_integrand a t * (ln t * ln t * (Rpower t d + Rpower t (- d)))
+    ≤ (2 * (/ (a / 8) * / (a / 8))) * euler_integrand (a / 2) t.
+Lemma euler_tail_dominated (a d t : R) (hd : 0 ≤ d) (d1 : d ≤ 1) (t1 : 1 ≤ t)
+  : euler_integrand a t * (ln t * ln t * (Rpower t d + Rpower t (- d)))
+    ≤ 2 * euler_integrand (a + 3) t.
+(* 18 *)
+Definition gamma_C_ext (s : C) : C
+  := match Rle_lt_dec (Re s) 0 with inl _ => 1 | inr h => gamma_C s h end.
+Lemma gamma_C_ext_eq (s : C) (hs : 0 < Re s) : gamma_C_ext s = gamma_C s hs.
+Definition gamma_C_deriv (s : C) : C
+  := match Rle_lt_dec (Re s) 0 with
+     | inl _ => 0
+     | inr h => (euler_log_head s h).1 + (euler_log_tail s).1
+     end.
+(* 19 *)
+Theorem gamma_C_derivable (s : C) (hs : 0 < Re s)
+  : C_derivable_pt_lim gamma_C_ext s (gamma_C_deriv s).
+Theorem gamma_C_holomorphic : holomorphic_on (fun s => 0 < Re s) gamma_C_ext gamma_C_deriv.
+Proof. exact (fun s hs => gamma_C_derivable s hs). Qed.
+(* 20 *)
+Lemma gamma_C_ext_succ (s : C) (hs : 0 < Re s) : gamma_C_ext (s + 1) = s * gamma_C_ext s.
+```
+
+Block 3, sub-node (b4b1), in `Complex/`.
+
+21. the rising product in `C` and the regular points; 22. their small
+facts; 23. the shifted quotient and `gamma_C_all`; 24. F2; 25. F3.
+
+```coq
+(* 21 *)
+Fixpoint Crising (s : C) (m : nat) : C :=
+  match m with
+  | O => 1
+  | S k => Crising s k * (s + C_of_R (INR k))
+  end.
+Example Crising_two (s : C) : Crising s 2 = 1 * (s + C_of_R 0) * (s + C_of_R (1 + 0)) := idpath.
+Definition gamma_C_regular (s : C) : Type := forall k : nat, s <> - C_of_R (INR k).
+(* 22 *)
+Lemma Crising_neq (s : C) (h : gamma_C_regular s) (m : nat) : Crising s m <> 0.
+Lemma gamma_C_regular_ball (s : C) (h : gamma_C_regular s)
+  : {rho : R & ((0 < rho) * (forall w, Cmod (w - s) < rho -> gamma_C_regular w))%type}.
+Lemma gamma_C_regular_pos (s : C) (hs : 0 < Re s) : gamma_C_regular s.
+Lemma Crising_derivable (m : nat) (s : C) : {l : C & C_derivable_pt_lim (fun w => Crising w m) s l}.
+Lemma Crising_real (x : R) (m : nat) : Crising (C_of_R x) m = C_of_R (rising x m).
+Lemma Crising_at_pole (m : nat)
+  : Crising (- C_of_R (INR m)) m = C_of_R (pow (- 1) m * Rfact m).
+(* 23, in a section with ExcludedMiddle *)
+Definition gamma_C_shift (s : C) (m : nat) : C
+  := gamma_C_ext (s + C_of_R (INR m)) / Crising s m.
+Lemma gamma_C_shift_indep (s : C) (h : gamma_C_regular s) (m m' : nat)
+  (hm : 0 < Re s + INR m) (hm' : 0 < Re s + INR m')
+  : gamma_C_shift s m = gamma_C_shift s m'.
+Definition gamma_C_all (s : C) : C := gamma_C_shift s (gamma_index (Re s)).
+(* 24 *)
+Theorem gamma_C_all_eq (s : C) (h : gamma_C_regular s) (m : nat) (hm : 0 < Re s + INR m)
+  : gamma_C_all s = gamma_C_ext (s + C_of_R (INR m)) / Crising s m.
+Theorem gamma_C_all_pos (s : C) (hs : 0 < Re s) : gamma_C_all s = gamma_C s hs.
+Theorem gamma_C_all_succ (s : C) (h : gamma_C_regular s)
+  : gamma_C_all (s + 1) = s * gamma_C_all s.
+Theorem gamma_C_all_real (x : R) (h : gamma_regular x)
+  : gamma_C_all (C_of_R x) = C_of_R (gamma_all x).
+(* 25 *)
+Theorem gamma_C_all_derivable (s : C) (h : gamma_C_regular s)
+  : {l : C & C_derivable_pt_lim gamma_C_all s l}.
+```
+
+Block 4, sub-node (b4b2), in `Complex/`.
+
+26. the numerator `g` of F4; 27. the residue of a simple pole (for any
+map, beside `isresidue_inv`); 28. F4, F5, F6.
+
+```coq
+(* 26 *)
+Definition gamma_C_numer (m : nat) (s : C) : C
+  := gamma_C_ext (s + C_of_R (INR (S m))) / Crising s m.
+Lemma gamma_C_numer_derivable (m : nat) (s : C) (hs : Cdisc (- C_of_R (INR m)) 1 s)
+  : {l : C & C_derivable_pt_lim (gamma_C_numer m) s l}.
+Lemma gamma_C_numer_at (m : nat)
+  : gamma_C_numer m (- C_of_R (INR m)) = C_of_R (pow (- 1) m / Rfact m).
+Lemma gamma_C_all_near_pole (m : nat) (s : C) (hs : Cdisc (- C_of_R (INR m)) 1 s)
+  (n : s <> - C_of_R (INR m))
+  : gamma_C_all s = gamma_C_numer m s / npow (s - - C_of_R (INR m)) 1.
+(* 27 *)
+Lemma isresidue_simple_pole (f g g' : C -> C) (p : C) (rho : R) (prho : 0 < rho)
+  (hg : holomorphic_on (Cdisc p rho) g g')
+  (he : forall z, Cdisc p rho z -> z <> p -> f z = g z / (z - p))
+  : IsResidue f p (g p).
+(* 28 *)
+Theorem gamma_C_all_pole (m : nat) : IsPole gamma_C_all (- C_of_R (INR m)).
+Theorem gamma_C_all_residue (m : nat)
+  : IsResidue gamma_C_all (- C_of_R (INR m)) (C_of_R (pow (- 1) m / Rfact m)).
+Theorem gamma_C_all_pole_limit (m : nat)
+  : C_limit (fun s => (s + C_of_R (INR m)) * gamma_C_all s) (- C_of_R (INR m))
+      (C_of_R (pow (- 1) m / Rfact m)).
+```
+
+Route B, not recommended, for comparison: the real-parameter twins of
+lemma 11, the four partial derivatives and the two joint continuities
+(`gamma_dre` and `gamma_dim` are the parts of `gamma_C_deriv`).
+`cauchy_riemann_converse gamma_C_ext s (Re s) hs gamma_dre
+(fun x y => - gamma_dim x y) gamma_dim gamma_dre` typechecks against
+them, with `idpath` for its first equation.
+
+```coq
+Theorem derivable_improper_left (f f' : R -> R -> R) (F : R -> R) (D x a b d L : R)
+  (ab : a < b) (pd : 0 < d) (g : R -> R)
+  (hF : forall h, Rabs h < d -> is_improper_left (f (x + h)) a b (F (x + h)))
+  (hD : is_improper_left (f' x) a b D)
+  (hg : is_improper_left g a b L)
+  (hb : forall h t, Rabs h < d -> a < t -> t ≤ b
+        -> Rabs (f (x + h) t - f x t - h * f' x t) ≤ h * h * g t)
+  : derivable_pt_lim F x D.
+Theorem derivable_improper_from (f f' : R -> R -> R) (F : R -> R) (D x a d L : R)
+  (pd : 0 < d) (g : R -> R)
+  (hF : forall h, Rabs h < d -> is_improper_from (f (x + h)) a (F (x + h)))
+  (hD : is_improper_from (f' x) a D)
+  (hg : is_improper_from g a L)
+  (hb : forall h t, Rabs h < d -> a ≤ t
+        -> Rabs (f (x + h) t - f x t - h * f' x t) ≤ h * h * g t)
+  : derivable_pt_lim F x D.
+Definition gamma_re (x y : R) : R := Re (gamma_C_ext (Build_C x y)).
+Definition gamma_im (x y : R) : R := Im (gamma_C_ext (Build_C x y)).
+Definition gamma_dre (x y : R) : R := Re (gamma_C_deriv (Build_C x y)).
+Definition gamma_dim (x y : R) : R := Im (gamma_C_deriv (Build_C x y)).
+Lemma gamma_re_dx (x y : R) (hx : 0 < x)
+  : derivable_pt_lim (fun u => gamma_re u y) x (gamma_dre x y).
+Lemma gamma_re_dy (x y : R) (hx : 0 < x)
+  : derivable_pt_lim (fun v => gamma_re x v) y (- gamma_dim x y).
+Lemma gamma_im_dx (x y : R) (hx : 0 < x)
+  : derivable_pt_lim (fun u => gamma_im u y) x (gamma_dim x y).
+Lemma gamma_im_dy (x y : R) (hx : 0 < x)
+  : derivable_pt_lim (fun v => gamma_im x v) y (gamma_dre x y).
+Lemma gamma_dre_cont2 (x y : R) (hx : 0 < x) : cont2_at gamma_dre x y.
+Lemma gamma_dim_cont2 (x y : R) (hx : 0 < x) : cont2_at gamma_dim x y.
+```
+
+Tests. `Rpower_C_zero` and `Crising_two` above are proved. In exact
+arithmetic, `(−m) (−m + 1) ⋯ (−1) = (−1)ᵐ m!` for `m = 0, …, 4`
+(lemma 22's `Crising_at_pole`). Numerically (mpmath, 30 digits):
+`ε Γ (−m + ε)` at `ε = 10⁻¹²` is `1, −1, 1/2, −1/6` for `m = 0, …, 3`
+(F5); `|eʷ − 1 − w| ≤ |w|² e^|w|` at 20000 random `w` with parts in
+`[−6, 6]` (lemma 5); lemma 17's two inequalities at
+`a ∈ {0.3, 1, 2.5}` on a grid of `d` and `t`; lemma 7 on a grid.
+
+**Already in Quince.**
+
+- `Analysis/GammaComplex`: `Rpower_C` (the complex power of a real, by
+  its parts, defined for every real base), `Rpower_C_real`, `euler_re`,
+  `euler_im`, `euler_parts`, `euler_re_abs_le`, `euler_im_abs_le`,
+  `continuity_euler_re`, `continuity_euler_im`, `euler_re_integrable`,
+  `euler_im_integrable`, `euler_re_head`, `euler_im_head`,
+  `euler_re_tail`, `euler_im_tail`, `gamma_C` (which takes a proof of
+  `0 < Re s`), `gamma_C_eq`, `gamma_C_Re_le`, `gamma_C_real`.
+  `Analysis/GammaComplexRecurrence`: `gamma_C_succ`.
+- `Analysis/GammaReal`: `euler_integrand`, `euler_head`, `euler_tail`,
+  `gamma`. `Analysis/BohrMollerup`: `gamma_ext`, `gamma_ext_eq`, the
+  model for `gamma_C_ext`.
+- `Analysis/ImproperAbsolute`: `improper_left_abs`,
+  `improper_left_abs_le`, `improper_from_abs`, `improper_from_abs_le`.
+  `Analysis/ImproperLeft`: `is_improper_left`, `improper_left_plus`,
+  `improper_left_scal`, `improper_left_unique`. `Analysis/Improper`:
+  `is_improper_from`, `improper_from_plus`, `improper_from_scal`,
+  `improper_from_unique`.
+- `Analysis/ComplexExp`: `Cexp`, `Cexp_sum`. `Complex/CExpAdd`:
+  `Cexp_add`, `Cexp_Re_Im`. `Complex/CPowerDerivative`:
+  `C_derivable_pt_lim_Cexp`. `Analysis/ExpBounds`:
+  `exp_minus_one_bound`, the real first-order twin of lemma 5.
+  `Analysis/Exp`: `exp_ineq1_le`. `Analysis/Ln`: `ln_le`, `ln_exp`.
+- `Analysis/ComplexModulus`: `Cmod_le_parts`, `Rabs_Re_le`,
+  `Rabs_Im_le`, `Cmod_mult`, `Cmod_triangle`.
+- `Complex/CDerivative`: `C_derivable_pt_lim`, `holomorphic_on`,
+  `Cdisc`, `C_derivable_pt_lim_ball`, `C_derivable_pt_lim_plus`,
+  `C_derivable_pt_lim_comp`. `Complex/CDerivativeRational`:
+  `C_derivable_pt_lim_div`.
+- `Analysis/RisingProduct`: `rising`, `gamma_regular`, `rising_neq`.
+  `Analysis/GammaNegative`: `gamma_index`, `gamma_index_pos`,
+  `gamma_shift_indep`, `gamma_all`, `gamma_all_eq`, the real models of
+  block 3. `Analysis/TaylorPoly`: `Rfact`.
+- `Complex/CResidue`: `IsResidue`, `IsPole`, `isresidue_inv`.
+  `Complex/CPrincipalPart`: `IsPrincipalPart`, `isprincipalpart_power`,
+  `isprincipalpart_linear`, `pole_split` (its coefficient is hidden
+  behind `Qed`, so lemma 27 builds the split of a simple pole itself).
+  `Complex/CLaurent`: `C_slope_holomorphic`. `Complex/CIsolatedSplit`:
+  `split_residue`. `Complex/CIntegral`: `C_has_integral_mod_le`, the
+  sharp modulus bound for a proper complex integral, by a rotation.
+- For route B only: `Complex/CauchyRiemann`: `cauchy_riemann_converse`;
+  `Analysis/ParamDerivative`: `param_derivative`;
+  `Analysis/ParamContinuity`: `cont2_at`.
+
+Quince lacks: any derivative of `gamma_C`; `Rpower_C` as an
+exponential; complex improper integrals as one notion; `Γ` at complex
+`s` with `Re s ≤ 0`. `git grep` finds no `gamma_C` outside
+`GammaComplex` and `GammaComplexRecurrence`.
+
+**Obstacles.**
+
+- `gamma_C s hs` takes a proof, and `holomorphic_on` wants a map
+  `C → C`. `gamma_C_ext` decides `Re s ≤ 0` by `Rle_lt_dec` and is `1`
+  there; `gamma_C_ext_eq` moves between the two, by `path_ishprop` on
+  the proof, as `gamma_ext_eq` does.
+- Lemma 10's bound is `L + L`, the form the proof by parts gives. The
+  sharp bound `L` holds (rotate the integral to the real axis, as
+  `C_has_integral_mod_le` does) and is not needed.
+- Lemma 11 asks for the integral of `f (s + h)` at `F (s + h)` for
+  `|h| < d`, so at `h = 0` it reads `s + 0`; transport along
+  `s + 0 = s` before using it.
+- In `Crising`, `INR (S k)` unfolds to `1 + INR k`, not `INR k + 1`
+  (`pitfalls.md`, Other tactics: cbn, rewrite, change and apply).
+  `Crising_two` shows the unfolded shape.
+- A pole at `−m` is written `- C_of_R (INR m)`; `IsPole` then reads
+  `npow (z - - C_of_R (INR m)) 1`. `gamma_C_all_near_pole` is stated
+  in that shape so that `gamma_C_all_pole` is a `refine`.
+- `ExcludedMiddle` enters through `gamma_C` itself and through
+  `IsResidue`. Nothing here adds a use of it: lemmas 1–9 and 21–22
+  need none. No `Funext`, no choice.
+
+**Split.** (b4a1) and (b4a2) are the row (b4a); (b4b1) and (b4b2)
+are this row.
+
+- (b4a1): lemmas 1–11; statements F1's tools. No source: written here.
+  Lands `Analysis/ImproperComplex` (lemmas 9, 10), `Complex/CGammaPower`
+  (1–8), `Complex/CImproperDerivative` (11).
+- (b4a2): lemmas 12–20; F1. FS (10), p. 744, for the integral.
+  Lands `Complex/CGammaDerivative`.
+- (b4b1): lemmas 21–25; F2, F3. FS p. 744, S3, first half.
+  Lands `Complex/CGammaAll`.
+- (b4b2): lemmas 26–28; F4, F5, F6. FS p. 744, S3, second half.
+  Lands `Complex/CGammaPoles`.
+
+(b4b)'s Sources cell says "over (b4) and section 25's Laurent series
+(b)". It is also over (b4a), over (c3) for `gamma_index` and the real
+model, and over Laurent series (d), whose `split_residue` gives F5.
+
+**Checked against.** FS, p. 743 (page text), p. 744 (rendered pages). The
+Quince declarations named were found by `git grep` at `2c4ebfcd`, and the
+statements typecheck there, with their proofs `Admitted` unless a proof is
+shown, in a scratch file outside the repository.
+
+## The Gamma function (c1d)
+
+Short: Artin proves the three theorems, and a session
+can follow him, with the three departures below. Take (c1e) first.
+
+**Statements.** Artin works on an open interval `a < x < b` (p. 1).
+
+- S1, Theorem 1.5, p. 6: a function is convex if and only if it is
+  continuous and weakly convex. "Weakly convex" is (1.7), p. 4, on the
+  whole interval (the definition is on p. 5). Proof, p. 6.
+- S2, Theorem 1.7, p. 7: a twice differentiable `f` with `f (x) > 0`
+  and `f (x) f'' (x) − (f' (x))² ≥ 0` is log-convex. Proof: the two
+  lines after the statement, from the Corollary to Theorem 1.4, p. 4.
+- S3, Theorem 1.8, p. 8: on a common interval, the sum of two weakly
+  log-convex functions is weakly log-convex, and the sum of two
+  log-convex functions is log-convex. Proof, pp. 8–9; p. 9 has a second
+  proof by an identity.
+
+**Where to depart from Artin.**
+
+1. Convexity. Artin's convexity is `Ψ (x₁, x₂, x₃) ≥ 0`, (1.3), p. 1.
+   Quince's `IsConvexOn` is his inequality (1.10), p. 6. So of his proof
+   of Theorem 1.5, step (2) up to (1.10) is the whole "if" direction,
+   and the paragraph after (1.10) is not needed.
+2. Continuity of a convex function. Artin's step (1) says a convex
+   function is continuous "since it has one-sided derivatives" (p. 6,
+   from p. 2). Quince has neither one-sided derivatives nor the
+   continuity of a convex function (`git grep` over `theories/`).
+   Prove it directly (written here): for `a < x < b` and `a < y < b`
+   in a convex `C`, the slope from `x` to `y` lies between the slope
+   from `a` to `x` and the slope from `x` to `b`, so `f` is Lipschitz
+   near `x`; `continuity_pt_of_near_lipschitz` finishes.
+3. Theorem 1.7 rests on "`f'' ≥ 0` gives convex", which Quince lacks.
+   Prove it without the mean value theorem (written here): by
+   `increment_ge_const` with `m = 0`, `f'` does not decrease on `C`;
+   by `increment_ge_const` and `increment_le_const` again,
+   `f x + f' x · (y − x) ≤ f y` on both sides of `x`; then
+   `convex_of_supported`. For `ln ∘ f`: its derivative is `f' / f`
+   (`derivable_pt_lim_comp`, `derivable_pt_lim_ln`) and that of
+   `f' / f` is `(f f'' − f'²) / f²` (`derivable_pt_lim_div`).
+
+Theorem 1.8 follows Artin as written: weak log-convexity of a positive
+`f` is `f ((x + y) / 2)² ≤ f x · f y`, and the quadratic-form lemma
+gives the sum. Its second statement is S1 applied to `ln (f + g)`, "with
+the addition of continuity": `f = exp (ln f)` is continuous because the
+convex `ln f` is. That step needs departure 2, so the second statement
+is on an open interval, where every point is interior.
+
+**The statements, typechecked.** 1. (1.9); 2. the "if" of S1, on any
+convex set; 3, 4. departure 2; 5. S1 on an open interval; 6. departure
+3; 7. S2; 8–10. S3.
+
+```coq
+(* 1 *)
+Lemma midpoint_convex_rational (C : R -> HProp) (hC : IsConvex R C) (f : R -> R)
+  (hf : IsMidpointConvexOn C f) (x y : R) (hx : C x) (hy : C y) (p n : nat) (hp : (p <= S n)%nat)
+  : f (INR p / INR (S n) * x + (1 - INR p / INR (S n)) * y)
+    ≤ INR p / INR (S n) * f x + (1 - INR p / INR (S n)) * f y.
+(* 2 *)
+Theorem convex_of_midpoint_continuous (C : R -> HProp) (hC : IsConvex R C) (f : R -> R)
+  (hf : IsMidpointConvexOn C f) (hc : forall x, C x -> continuity_pt f x)
+  : IsConvexOn C f.
+(* 3 *)
+Lemma convex_chord_bounds (C : R -> HProp) (hC : IsConvex R C) (f : R -> R)
+  (hf : IsConvexOn C f) (a x b y : R)
+  (ha : C a) (hb : C b) (ax : a < x) (xb : x < b) (ay : a < y) (yb : y < b)
+  : Rabs (f y - f x)
+    ≤ Rmax (Rabs ((f x - f a) / (x - a))) (Rabs ((f b - f x) / (b - x))) * Rabs (y - x).
+(* 4 *)
+Theorem continuity_pt_of_convex (C : R -> HProp) (hC : IsConvex R C) (f : R -> R)
+  (hf : IsConvexOn C f) (a x b : R)
+  (ha : C a) (hb : C b) (ax : a < x) (xb : x < b)
+  : continuity_pt f x.
+(* 5 *)
+Theorem convex_iff_midpoint_continuous (a b : R) (f : R -> R)
+  : IsConvexOn (fun x => Build_HProp ((a < x) * (x < b))) f
+    <-> IsMidpointConvexOn (fun x => Build_HProp ((a < x) * (x < b))) f
+        * (forall x, a < x -> x < b -> continuity_pt f x).
+(* 6 *)
+Theorem convex_of_second_deriv_nonneg (C : R -> HProp) (hC : IsConvex R C) (f g h : R -> R)
+  (hf : forall x, C x -> derivable_pt_lim f x (g x))
+  (hg : forall x, C x -> derivable_pt_lim g x (h x))
+  (hh : forall x, C x -> 0 ≤ h x)
+  : IsConvexOn C f.
+(* 7 *)
+Theorem log_convex_of_second_deriv (C : R -> HProp) (hC : IsConvex R C) (f g h : R -> R)
+  (fpos : forall x, C x -> 0 < f x)
+  (hf : forall x, C x -> derivable_pt_lim f x (g x))
+  (hg : forall x, C x -> derivable_pt_lim g x (h x))
+  (hh : forall x, C x -> 0 ≤ f x * h x - g x * g x)
+  : IsLogConvexOn C f.
+(* 8 *)
+Lemma quadratic_sum_discriminant (a1 b1 c1 a2 b2 c2 : R) (ha1 : 0 < a1) (ha2 : 0 < a2)
+  (h1 : 0 ≤ a1 * c1 - b1 * b1) (h2 : 0 ≤ a2 * c2 - b2 * b2)
+  : 0 ≤ (a1 + a2) * (c1 + c2) - (b1 + b2) * (b1 + b2).
+Example quadratic_sum_discriminant_test
+  : (0 : R) ≤ (1 + 1) * (1 + 1) - (1 + 1) * (1 + 1).
+Proof. right. cring_paths. Qed.
+(* 9 *)
+Lemma weakly_log_convex_sq (C : R -> HProp) (hC : IsConvex R C) (f : R -> R)
+  (fpos : forall x, C x -> 0 < f x)
+  : IsWeaklyLogConvexOn C f
+    <-> (forall x y, C x -> C y -> f ((x + y) / 2) * f ((x + y) / 2) ≤ f x * f y).
+Theorem weakly_log_convex_plus (C : R -> HProp) (hC : IsConvex R C) (f g : R -> R)
+  (hf : IsWeaklyLogConvexOn C f) (hg : IsWeaklyLogConvexOn C g)
+  : IsWeaklyLogConvexOn C (fun x => f x + g x).
+(* 10 *)
+Theorem log_convex_plus (a b : R) (f g : R -> R)
+  (hf : IsLogConvexOn (fun x => Build_HProp ((a < x) * (x < b))) f)
+  (hg : IsLogConvexOn (fun x => Build_HProp ((a < x) * (x < b))) g)
+  : IsLogConvexOn (fun x => Build_HProp ((a < x) * (x < b))) (fun x => f x + g x).
+```
+
+Lemma 1 is (1.8) of (c1e) with `p` points at `x` and `n + 1 − p` at
+`y`. Lemma 2 takes `t` in `[0, 1]`, the rationals
+`floor_nat (t (n + 1)) / (n + 1)`, lemma 1 at each, and the limit by
+`continuity_seq` and `Un_cv_le`. Tests: `quadratic_sum_discriminant` at
+all six numbers `1` gives `0 ≤ 0` (the proved example); lemma 3 without
+`hC` is false (take `C = {a, b}`), so it has it.
+
+**Already in Quince.** `Analysis/ConvexFunction`: `IsConvexOn`,
+`convex_on_intro`, `convex_on_at`, `convex_plus`. `Analysis/ConvexSet`:
+`convex_real`, `convex_combination`. `Analysis/ConvexTangent`:
+`IsSupportedOn`, `convex_of_supported`. `Analysis/LogConvex`:
+`IsLogConvexOn`, `convex_on_ext`, `log_convex_mult`.
+`Analysis/LogConvexWeak`: `IsMidpointConvexOn`,
+`midpoint_convex_of_convex`, `midpoint_convex_plus`, `convex_mid`,
+`IsWeaklyLogConvexOn`, `weakly_log_convex_of_log_convex`,
+`weakly_log_convex_mult`. `Analysis/IncrementBound`:
+`increment_ge_const`, `increment_le_const` (no `ExcludedMiddle`).
+`Analysis/Continuity`: `continuity_pt`, `continuity_seq`,
+`continuity_pt_of_near_lipschitz`, `continuity_pt_comp`.
+`Analysis/NatRound`: `floor_nat`, `floor_nat_le`, `floor_nat_lt`.
+`Analysis/Reciprocal`: `derivable_pt_lim_div`. `Analysis/ChainRule`:
+`derivable_pt_lim_comp`. `Analysis/LnDerivative`:
+`derivable_pt_lim_ln`, `continuity_ln`. `Analysis/ExpDerivative`:
+`continuity_exp`. `Analysis/LimitOrder`: `Un_cv_le`.
+
+**Obstacles.** None classical: no `ExcludedMiddle` is needed, since
+`increment_ge_const` replaces the mean value theorem and the order on
+`R` is decidable. A derivative at a point of `C` is two-sided
+(`derivable_pt_lim`), so on a closed `C` the hypotheses of lemmas 6 and
+7 ask for it at the end points too.
+
+**Split.** One session after (c1e): (c1d1), lemmas 1–5, Artin Theorem
+1.5, p. 6; (c1d2), lemmas 6–10, Artin Theorems 1.7 and 1.8, pp. 7–9.
+Two sessions if the first runs long. Lands `Analysis/ConvexContinuous`
+(1–5), `Analysis/LogConvexSum` (6–10).
+
+The row's Sources cell says "over (c1b), (c1c)". It is also over (c1e).
+
+**Checked against.** Artin, pp. 1–2, 4–9 (rendered pages). The Quince
+declarations named were found by `git grep` at `2c4ebfcd`, and the
+statements typecheck there, with their proofs `Admitted` unless a proof is
+shown, in a scratch file outside the repository.
+
+## The Gamma function (c1e)
+
+Short: Artin proves (1.8) in full, pp. 5–6, by an
+induction a session can follow.
+
+**Statements.**
+
+- S1, (1.8), p. 5, for a weakly convex `f` on an interval:
+  `f ((x₁ + x₂ + ⋯ + xₙ) / n) ≤ (1/n) (f (x₁) + f (x₂) + ⋯ + f (xₙ))`.
+  Proof, pp. 5–6, in three steps: (1) from `n` to `2n`; (2) from
+  `n + 1` to `n`, by adding the mean as one more point; (3) so for
+  every `n`.
+- S2, p. 7: at `f (x) = −log x` on `x > 0`, (1.8) gives the inequality
+  of the arithmetic and geometric means,
+  `ⁿ√(x₁ x₂ ⋯ xₙ) ≤ (x₁ + ⋯ + xₙ) / n`. Artin gets the convexity of
+  `−log` from `f'' (x) = 1 / x²`.
+
+**The statements, typechecked.** Points are `x 0, …, x n`, so there are
+`n + 1` of them and no division by zero. 1. (1.8) at one `n`; 2. step
+(1); 3. step (2); 4. S1; 5–7. S2.
+
+```coq
+(* 1 *)
+Definition IsMeanConvexAt (C : R -> HProp) (f : R -> R) (n : nat) : Type
+  := forall x : nat -> R, (forall i, (i < S n)%nat -> C (x i))
+     -> f (sum_range x (S n) / INR (S n)) ≤ sum_range (fun i => f (x i)) (S n) / INR (S n).
+Example mean_convex_at_zero (C : R -> HProp) (f : R -> R) : IsMeanConvexAt C f 0.
+(* 2 *)
+Lemma mean_convex_double (C : R -> HProp) (hC : IsConvex R C) (f : R -> R)
+  (hf : IsMidpointConvexOn C f) (n : nat)
+  : IsMeanConvexAt C f n -> IsMeanConvexAt C f (S (n + n)).
+(* 3 *)
+Lemma mean_convex_pred (C : R -> HProp) (hC : IsConvex R C) (f : R -> R) (n : nat)
+  : IsMeanConvexAt C f (S n) -> IsMeanConvexAt C f n.
+(* 4 *)
+Theorem midpoint_convex_mean (C : R -> HProp) (hC : IsConvex R C) (f : R -> R)
+  (hf : IsMidpointConvexOn C f) (n : nat) (x : nat -> R)
+  (hx : forall i, (i < S n)%nat -> C (x i))
+  : f (sum_range x (S n) / INR (S n)) ≤ sum_range (fun i => f (x i)) (S n) / INR (S n).
+Example midpoint_convex_mean_id (n : nat) (x : nat -> R)
+  : (fun y : R => y) (sum_range x (S n) / INR (S n))
+    ≤ sum_range (fun i => (fun y : R => y) (x i)) (S n) / INR (S n).
+Proof. exact (midpoint_convex_mean ⊤ (convex_top R) _ midpoint_convex_id n x (fun _ _ => tt)). Qed.
+(* 5 *)
+Lemma convex_neg_ln : IsConvexOn (fun x => Build_HProp (0 < x)) (fun x => - ln x).
+(* 6 *)
+Theorem ln_mean_ge (n : nat) (x : nat -> R) (hx : forall i, 0 < x i)
+  : sum_range (fun i => ln (x i)) (S n) / INR (S n) ≤ ln (sum_range x (S n) / INR (S n)).
+(* 7 *)
+Theorem geometric_mean_le (n : nat) (x : nat -> R) (hx : forall i, 0 < x i)
+  : Rpower (prod_range x (S n)) (/ INR (S n)) ≤ sum_range x (S n) / INR (S n).
+```
+
+Step (3): from `IsMeanConvexAt C f 0`, lemma 2 reaches `2ᵏ − 1` for
+every `k`, and lemma 3 comes down to any `n ≤ 2ᵏ − 1`. Lemma 3 needs
+the mean of points of `C` in `C`, which is `convex_combination` with
+equal weights. Lemma 5, departing from Artin: no second derivative;
+`convex_exp` at `ln x` and `ln y` gives
+`exp (t ln x + (1 − t) ln y) ≤ t x + (1 − t) y`, and `ln_le` with
+`ln_exp` turns it round. Lemma 7 is `exp` of lemma 6, by
+`ln_prod_range` and `exp_le`. Tests: `midpoint_convex_mean_id` is
+proved from lemma 4 (the identity, with equality); lemma 7 at `n = 1`
+is `√(x₀ x₁) ≤ (x₀ + x₁) / 2`.
+
+**Already in Quince.** `Analysis/LogConvexWeak`: `IsMidpointConvexOn`,
+`midpoint_convex_id`, `convex_mid`, `midpoint_half`.
+`Analysis/ConvexSet`: `convex_combination`. `Analysis/Young`:
+`convex_exp` (no `ExcludedMiddle`), and `power_amgm`, the weighted
+inequality for two numbers. `Analysis/Ln`: `ln_le`, `ln_exp`, `exp_ln`,
+`ln_mult`. `Analysis/InfiniteProduct`: `ln_prod_range`,
+`prod_range_pos`. `Hierarchy/RangeSum`: `sum_range`, `prod_range`.
+`Analysis/Rpower`: `Rpower`. `Optimization/Jensen`: `jensen`, the
+weighted form for a convex `f`; `Analysis/` may not import
+`Optimization/`, and a midpoint convex `f` is not known convex, so it
+does not give S1. `git grep` finds no inequality of means for `n`
+numbers.
+
+**Obstacles.** None classical; no `ExcludedMiddle`. The induction is on
+the number of points, not on a list: keep `x : nat → R` and split
+`sum_range x (S (S (n + n)))` into two halves by `sum_range` lemmas
+(`pitfalls.md`, Other tactics: cbn, rewrite, change and apply, on
+`sum_range f (S n)` staying folded).
+
+**Split.** One session: (c1e1), lemmas 1–4, Artin (1.8), pp. 5–6;
+(c1e2), lemmas 5–7, Artin p. 7. Lands `Analysis/MidpointMean`.
+
+**Faults in the source.** Artin, p. 7, the two displays after "hence":
+the geometric mean is printed with a sum under the root,
+`ⁿ√(x₁ + ⋯ + xₙ)`, both times. It should be the product,
+`ⁿ√(x₁ x₂ ⋯ xₙ)`: the display before has
+`−(1/n) (log x₁ + log x₂ + ⋯ + log xₙ)`, which is minus the logarithm
+of the root of the product, and as printed the inequality fails at
+`n = 2`, `x₁ = x₂ = 1` (`√2 ≤ 1`). Read on the
+rendered page at two scales.
+
+**Checked against.** Artin, pp. 5–7 (rendered pages). The Quince
+declarations named were found by `git grep` at `2c4ebfcd`, and the
+statements typecheck there, with their proofs `Admitted` unless a proof is
+shown, in a scratch file outside the repository.
+
+## The Gamma function (c2c)
+
+Blocked on (b4b)'s sub-nodes (b4a1) and (b4a2). One session after
+them.
+
+**Statements.**
+
+- S1, FS, Note B.9, p. 747: `2^(2s−1) Γ (s) Γ (s + 1/2) = π^(1/2) Γ (2s)`.
+  FS gives no proof and no domain; the note stands beside the complex
+  `Γ` of (10).
+- F1, here: S1 for complex `s` with `Re s > 0`, where `2^(2s−1)` is
+  `Rpower_C 2 (2s − 1)`.
+
+**Route.** Written here.
+
+1. Both sides are holomorphic on `Re s > 0`: `gamma_C_ext` by (b4a2),
+   `s ↦ Rpower_C 2 (2s − 1)` by (b4a1)'s lemma 4 and the chain rule,
+   `s ↦ gamma_C_ext (2s)` and `s ↦ gamma_C_ext (s + 1/2)` by the chain
+   rule.
+2. The identity theorem on the half-plane, from the reals: a point `s`
+   with `Re s > 0` lies in the disc of centre `r` and radius `r` once
+   `r > |s|² / (2 Re s)`, and that disc lies in the half-plane; the
+   reals `r + r / (n + 2)` are in it, differ from `r` and tend to `r`;
+   `identity_disc` finishes.
+3. The difference of the two sides vanishes at every real `x > 0`, by
+   `gamma_duplication`, `gamma_C_real` and `Rpower_C_real`.
+
+**Lemmas in build order.** In a section with `ExcludedMiddle`.
+
+1. the disc; 2. the identity theorem on the half-plane; 3. F1, with
+its real case, which is proved.
+
+```coq
+(* 1 *)
+Lemma half_plane_disc (s : C) (hs : 0 < Re s)
+  : {r : R & ((0 < r) * Cdisc (C_of_R r) r s)%type}.
+(* 2 *)
+Theorem identity_half_plane (f f' : C -> C)
+  (hf : holomorphic_on (fun s => 0 < Re s) f f')
+  (hz : forall x : R, 0 < x -> f (C_of_R x) = 0) (s : C) (hs : 0 < Re s)
+  : f s = 0.
+(* 3 *)
+Theorem gamma_C_duplication (s : C) (hs : 0 < Re s) (hs' : 0 < Re (s + C_of_R (/ 2)))
+  (h2s : 0 < Re (C_of_R 2 * s))
+  : Rpower_C 2 (C_of_R 2 * s - 1) * gamma_C s hs * gamma_C (s + C_of_R (/ 2)) hs'
+    = C_of_R (sqrt pi) * gamma_C (C_of_R 2 * s) h2s.
+Example gamma_C_duplication_real (x : R) (hx : 0 < x) (hx' : 0 < x + / 2) (h2x : 0 < 2 * x)
+  : C_of_R (Rpower 2 (2 * x - 1) * gamma x hx * gamma (x + / 2) hx')
+    = C_of_R (sqrt pi * gamma (2 * x) h2x).
+Proof. exact (ap C_of_R (gamma_duplication x hx hx' h2x)). Qed.
+```
+
+Test: at `s = 0.7 + 1.3 i` both sides are
+`0.0715345… + 0.1640588… i` (mpmath, 30 digits).
+
+**Already in Quince.** `Analysis/GammaDuplication`: `gamma_duplication`,
+the real case. `Analysis/GammaComplex`: `gamma_C_real`,
+`Rpower_C_real`. `Complex/CIdentityDisc`: `identity_disc` (on a disc;
+it takes a sequence of zeros `u n ≠ p` with `C_cv u p`).
+`Complex/CDerivative`: `C_derivable_pt_lim_comp`,
+`C_derivable_pt_lim_mult`, `C_derivable_pt_lim_minus`,
+`C_derivable_pt_lim_scal`. `Analysis/ComplexCauchy`: `C_cv`.
+Quince lacks an identity theorem on any set but a disc; lemma 2 is
+that, for the half-plane.
+
+**Obstacles.** The real proof (`GammaDuplication`) is through
+Bohr–Mollerup, which has no complex form, so the complex statement
+comes only by continuation. State the identity theorem's `f` with
+`gamma_C_ext`, not `gamma_C`, and pass to `gamma_C` at the end by
+`gamma_C_ext_eq`. Under `ExcludedMiddle`, as `identity_disc` is.
+
+**Split.** One sub-node, (c2c): lemmas 1–3, FS Note B.9, p. 747. Lands
+`Complex/CIdentityHalfPlane` (1, 2) and `Complex/CGammaDuplication`
+(3). The row's Sources cell says "over (c2b), (b4)"; it is also over
+(b4a) and over section 25's Liouville (b), for `identity_disc`.
+
+**Checked against.** FS, p. 747 (rendered pages). The Quince declarations
+named were found by `git grep` at `2c4ebfcd`, and the statements typecheck
+there, with their proofs `Admitted` unless a proof is shown, in a scratch
+file outside the repository.
+
+## The Gamma function (c2d)
+
+Not blocked, and more than the row's "needs" clause says. The clause
+names `Γ` twice differentiable and `γ`. The `s²` coefficient also
+needs the sum `Σ 1/n² = π²/6`, which Quince does not have (`git grep`
+finds `inverse_squares_summable`, the convergence, and no value). The
+hint proves the expansion with `3 ζ(2) / 2` where FS has `π² / 4`, and
+leaves FS's form as a last sub-node, blocked.
+
+**Statements.**
+
+- S1, FS, Note B.9, p. 747: the duplication formula "provides the
+  expansion of Γ near 1/2":
+  `Γ (s + 1/2) = π^(1/2) − (γ + 2 log 2) π^(1/2) s
+  + (π^(5/2) / 4 + (γ + 2 log 2)² π^(1/2) / 2) s² + O (s³)`.
+  No proof.
+- S2, FS, p. 746: Euler's constant
+  `γ = lim_{n→∞} (Hₙ − log n) ≡ Σ_{n ≥ 1} [1/n − log (1 + 1/n)]`
+  (FS writes `≡` between the two; `Hₙ` is the harmonic number).
+- S3, Artin, pp. 15–16: the limit
+  `C = lim (1/1 + 1/2 + ⋯ + 1/n − log n)` exists (footnote, p. 16, by a
+  decreasing sequence bounded below).
+- S4, Artin (2.10), p. 17:
+  `d/dx log Γ (x) = Γ' (x) / Γ (x) = −C − 1/x + Σ_{i ≥ 1} (1/i − 1/(x + i))`
+  for `x > 0`. Proof, pp. 16–17: differentiate (2.9), p. 16, term by
+  term; the differentiated series converges uniformly on `0 < x ≤ r`.
+- S5, Artin (2.11), p. 17, at `k = 2`:
+  `d/dx (Γ' (x) / Γ (x)) = Σ_{i ≥ 0} 1 / (x + i)²`.
+
+Forms here, for real `s`. `ψ` is `digamma`, `ψ'` is `trigamma`, and
+`Z = Σ_{k ≥ 0} 1 / (k + 1)²`.
+
+- F1. `γ` exists, as the sum of S2's series; `0 ≤ γ ≤ 1`; S3's limit.
+- F2 (S4, S5). `ln Γ` has derivative `ψ` on `(0, ∞)`, and `ψ` has
+  derivative `ψ'`. So `Γ' = Γ ψ` and `Γ'' = Γ (ψ² + ψ')`.
+- F3. `ψ (1) = −γ`; `2 ln 2 + ψ (x) + ψ (x + 1/2) = 2 ψ (2x)`;
+  `ψ' (x) + ψ' (x + 1/2) = 4 ψ' (2x)`. So `ψ (1/2) = −γ − 2 ln 2` and
+  `ψ' (1/2) = 3 ψ' (1) = 3 Z`.
+- F4. `Γ' (1/2) = −(γ + 2 ln 2) √π` and
+  `Γ'' (1/2) = √π ((γ + 2 ln 2)² + 3 Z)`.
+- F5 (S1, with `3 Z / 2` for `π² / 4`). For `|s| ≤ 1/4`,
+  `|Γ (1/2 + s) − (√π − (γ + 2 ln 2) √π s
+  + (3 Z / 2 · √π + (γ + 2 ln 2)² √π / 2) s²)| ≤ K |s|³` for some `K`.
+- F6 (S1 as printed). F5 with `π² √π / 4`, given `Z = π² / 6`.
+
+Departures: FS's `O (s³)` is F5's explicit bound on `|s| ≤ 1/4`; `s`
+is real (the complex case would follow from (b4b)'s (b4a2) and a
+second complex derivative, and is not in the row).
+
+**Route.** Steps 2–4 follow Artin, pp. 16–17, from Gauss's formula
+(2.7) in place of his product (2.8); the rest is written here.
+
+1. `γ`. The terms `1/n − ln (1 + 1/n)` lie between `0` and
+   `1/n − 1/(n + 1)` (`ln_succ_lower`), so `sum_cv_compare` against
+   `telescope_infinite_sum` gives the sum, with no `ExcludedMiddle`.
+   The partial sums are `H_{n+1} − ln (n + 2)`, which gives S3's
+   limit.
+2. `ln Γ` as a limit of differentiable functions. By `gauss_formula`
+   and the continuity of `ln`, `ln Γ (x) = lim ln_gauss n x` with
+   `ln_gauss n x = x ln (n + 1) + ln (n + 1)! − Σ_{k=0}^{n+1} ln (x + k)`.
+   Its derivative is `ln (n + 1) − Σ_{k=0}^{n+1} 1 / (x + k)`, which
+   is `−(H_{n+1} − ln (n + 1)) − 1/x + Σ_{i=1}^{n+1} (1/i − 1/(x + i))`.
+3. Uniform convergence of the derivatives on `[lo, hi]`, `0 < lo`:
+   the first bracket does not depend on `x`, and
+   `|1/i − 1/(x + i)| ≤ hi / i²`, so `weierstrass_m` applies with
+   `inverse_squares_summable`. `derivable_pt_lim_cvu` gives S4.
+4. S5 the same way: the partial sums of `ψ`'s series have derivatives
+   `Σ_{k=0}^{n+1} 1 / (x + k)²`, which converge uniformly on
+   `[lo, ∞)` since `1 / (x + k)² ≤ 1 / k²`.
+5. `Γ = exp ∘ ln Γ` near `x > 0`, so the chain and product rules give
+   F2's last sentence.
+6. F3. `ψ (1)`: the series telescopes to `1`. The duplication
+   relation: take `ln` of `gamma_duplication`, differentiate both sides
+   with step 3 and the chain rule, and use `uniqueness_limite`;
+   differentiate once more for `ψ'`. At `x = 1/2` they give `ψ (1/2)`
+   and `ψ' (1/2) = 3 ψ' (1)`.
+7. F4 from F2, F3 and `gamma_half`.
+8. F5. `ψ'` is Lipschitz on `[lo, ∞)`: term by term,
+   `|1 / (x + k)² − 1 / (y + k)²| ≤ |x − y| · 2 / (lo + k)³`. Since
+   `0 < ψ' ≤ ψ' (lo)` there, `ψ`, then `ln Γ`, then `Γ` are Lipschitz
+   and bounded on `[lo, hi]`. So `Γ'' = Γ (ψ² + ψ')` is Lipschitz on
+   `[1/8, 7/8]`, with some constant `M`. The remainder `R (s)` of F5
+   has `R (0) = R' (0) = 0` and `|R'' (t)| ≤ M |t|`. For
+   `0 < |s| ≤ 1/4`, `taylor_local` with `delta = (3/2) |s|`, which
+   keeps `1/2 + t` in `[1/8, 7/8]`, gives `|R (s)| ≤ (3/2) M |s|³`.
+
+**Lemmas in build order.**
+
+Block 1, sub-node (c2d1): `γ`. No `ExcludedMiddle`.
+
+1. the terms and their bounds; 2. `γ`; 3. its partial sums, S3's limit
+and the bounds.
+
+```coq
+(* 1 *)
+Definition euler_const_term (k : nat) : R := / INR (S k) - ln (1 + / INR (S k)).
+Example euler_const_term_unfold (k : nat)
+  : euler_const_term k = / INR (S k) - ln (1 + / INR (S k)) := idpath.
+Lemma euler_const_term_nonneg (k : nat) : 0 ≤ euler_const_term k.
+Lemma euler_const_term_le (k : nat) : euler_const_term k ≤ / INR (S k) - / INR (S (S k)).
+(* 2 *)
+Definition euler_const_spec : {g : R & infinite_sum euler_const_term g}.
+Definition euler_const : R := euler_const_spec.1.
+(* 3 *)
+Lemma euler_const_partial (n : nat)
+  : sum_f_R0 euler_const_term n = sum_range (fun k => / INR (S k)) (S n) - ln (INR (S (S n))).
+Theorem euler_const_limit
+  : Un_cv (fun n => sum_range (fun k => / INR (S k)) (S n) - ln (INR (S n))) euler_const.
+Lemma euler_const_bounds : (0 ≤ euler_const) * (euler_const ≤ 1).
+```
+
+Block 2, sub-node (c2d2): `ψ`, `ψ'` and the derivatives of `Γ`.
+
+4. the terms of the two series and their bounds; 5. the sums, and `ψ`
+and `ψ'` as total maps; 6. step 2; 7. step 3; 8. S4; 9. S5; 10. `ψ'`
+Lipschitz; 11. `Γ'` and `Γ''`.
+
+```coq
+(* 4 *)
+Definition digamma_term (x : R) (k : nat) : R := / INR (S k) - / (x + INR (S k)).
+Definition trigamma_term (x : R) (k : nat) : R := / ((x + INR k) * (x + INR k)).
+Example trigamma_term_zero (x : R) : trigamma_term x 0 = / ((x + 0) * (x + 0)) := idpath.
+Lemma digamma_term_le (x hi : R) (hx : 0 < x) (xh : x ≤ hi) (k : nat)
+  : Rabs (digamma_term x k) ≤ hi * / (INR (S k) * INR (S k)).
+Lemma trigamma_term_le (x lo : R) (hlo : 0 < lo) (hx : lo ≤ x) (k : nat)
+  : Rabs (trigamma_term x (S k)) ≤ / (INR (S k) * INR (S k)).
+(* 5 *)
+Definition digamma_spec (x : R) (hx : 0 < x) : {s : R & infinite_sum (digamma_term x) s}.
+Definition trigamma_spec (x : R) (hx : 0 < x) : {s : R & infinite_sum (trigamma_term x) s}.
+Definition digamma (x : R) : R
+  := match Rle_lt_dec x 0 with
+     | inl _ => 0
+     | inr h => - euler_const - / x + (digamma_spec x h).1
+     end.
+Definition trigamma (x : R) : R
+  := match Rle_lt_dec x 0 with inl _ => 0 | inr h => (trigamma_spec x h).1 end.
+(* 6, in a section with ExcludedMiddle and Funext, as all below *)
+Definition ln_gauss (n : nat) (x : R) : R := ln (gauss_seq x (S n)).
+Definition ln_gauss_deriv (n : nat) (x : R) : R
+  := ln (INR (S n)) - sum_range (fun k => / (x + INR k)) (S (S n)).
+Lemma ln_gauss_eq (n : nat) (x : R) (hx : 0 < x)
+  : ln_gauss n x
+    = x * ln (INR (S n)) + ln (Rfact (S n)) - sum_range (fun k => ln (x + INR k)) (S (S n)).
+Lemma derivable_pt_lim_ln_gauss (n : nat) (x : R) (hx : 0 < x)
+  : derivable_pt_lim (ln_gauss n) x (ln_gauss_deriv n x).
+Lemma ln_gauss_cv (x : R) (hx : 0 < x) : Un_cv (fun n => ln_gauss n x) (ln (gamma_ext x)).
+(* 7 *)
+Lemma ln_gauss_deriv_split (n : nat) (x : R) (hx : 0 < x)
+  : ln_gauss_deriv n x
+    = - (sum_range (fun k => / INR (S k)) (S n) - ln (INR (S n))) - / x
+      + sum_f_R0 (digamma_term x) n.
+Lemma ln_gauss_deriv_cvu (lo hi : R) (hlo : 0 < lo) : cvu ln_gauss_deriv digamma lo hi.
+(* 8 *)
+Theorem derivable_pt_lim_ln_gamma (x : R) (hx : 0 < x)
+  : derivable_pt_lim (fun y => ln (gamma_ext y)) x (digamma x).
+(* 9 *)
+Theorem derivable_pt_lim_digamma (x : R) (hx : 0 < x)
+  : derivable_pt_lim digamma x (trigamma x).
+(* 10 *)
+Lemma trigamma_lipschitz (lo : R) (hlo : 0 < lo)
+  : merely {K : R & forall x y, lo ≤ x -> lo ≤ y
+                    -> Rabs (trigamma x - trigamma y) ≤ K * Rabs (x - y)}.
+(* 11 *)
+Theorem derivable_pt_lim_gamma (x : R) (hx : 0 < x)
+  : derivable_pt_lim gamma_ext x (gamma_ext x * digamma x).
+Theorem derivable_pt_lim_gamma_deriv (x : R) (hx : 0 < x)
+  : derivable_pt_lim (fun y => gamma_ext y * digamma y) x
+      (gamma_ext x * (digamma x * digamma x + trigamma x)).
+```
+
+Block 3, sub-node (c2d3): the values and the expansion.
+
+12. F3; 13. F4; 14. F5.
+
+```coq
+(* 12 *)
+Lemma digamma_one : digamma 1 = - euler_const.
+Lemma trigamma_one : infinite_sum (fun k => / (INR (S k) * INR (S k))) (trigamma 1).
+Lemma digamma_duplication (x : R) (hx : 0 < x)
+  : 2 * ln 2 + digamma x + digamma (x + / 2) = 2 * digamma (2 * x).
+Lemma trigamma_duplication (x : R) (hx : 0 < x)
+  : trigamma x + trigamma (x + / 2) = 4 * trigamma (2 * x).
+Theorem digamma_half : digamma (/ 2) = - euler_const - 2 * ln 2.
+Theorem trigamma_half : trigamma (/ 2) = 3 * trigamma 1.
+(* 13 *)
+Theorem gamma_deriv_half
+  : derivable_pt_lim gamma_ext (/ 2) (- (euler_const + 2 * ln 2) * sqrt pi).
+Theorem gamma_deriv2_half
+  : derivable_pt_lim (fun y => gamma_ext y * digamma y) (/ 2)
+      (sqrt pi * ((euler_const + 2 * ln 2) * (euler_const + 2 * ln 2) + 3 * trigamma 1)).
+(* 14 *)
+Theorem gamma_half_expansion
+  : merely {K : R & forall s : R, Rabs s ≤ / 4
+      -> Rabs (gamma_ext (/ 2 + s)
+               - (sqrt pi - (euler_const + 2 * ln 2) * sqrt pi * s
+                  + (3 * trigamma 1 / 2 * sqrt pi
+                     + (euler_const + 2 * ln 2) * (euler_const + 2 * ln 2) * sqrt pi / 2)
+                    * (s * s)))
+         ≤ K * (Rabs s * Rabs s * Rabs s)}.
+```
+
+Block 4, sub-node (c2d4), blocked: F6, stated with the Basel sum as a
+hypothesis.
+
+```coq
+Corollary gamma_half_expansion_pi (basel : trigamma 1 = pi * pi / 6)
+  : merely {K : R & forall s : R, Rabs s ≤ / 4
+      -> Rabs (gamma_ext (/ 2 + s)
+               - (sqrt pi - (euler_const + 2 * ln 2) * sqrt pi * s
+                  + (pi * pi * sqrt pi / 4
+                     + (euler_const + 2 * ln 2) * (euler_const + 2 * ln 2) * sqrt pi / 2)
+                    * (s * s)))
+         ≤ K * (Rabs s * Rabs s * Rabs s)}.
+```
+
+Tests (mpmath, 30 digits). `ψ (1/2) = −γ − 2 ln 2 = −1.96351002…` and
+`ψ' (1/2) = π² / 2 = 3 ζ(2) = 4.93480220…`.
+`Γ (1/2) (ψ (1/2)² + ψ' (1/2)) / 2 = 7.79008872…`, which is S1's `s²`
+coefficient. `(Γ (s + 1/2) − T (s)) / s³`, with `T` S1's polynomial, is
+`−15.48`, `−16.12` and `−15.76` at `s = 0.01`, `−0.01` and `0.001`, so
+the remainder is of order `s³`. S4's series at `x = 1/2, 1, 3`, summed
+to `2 · 10⁵` terms, agrees with `ψ` to `5` places.
+`euler_const_partial` at `n = 0` reads `1 − ln 2 = 1 − ln 2`.
+
+**Already in Quince.**
+
+- `Analysis/GaussFormula`: `gauss_seq`, `gauss_formula` (under
+  `Funext` as well as `ExcludedMiddle`). `Analysis/RisingProduct`:
+  `rising`, `rising_pos`. `Analysis/TaylorPoly`: `Rfact`.
+- `Analysis/UniformConvergence`: `cvu`, `weierstrass_m`.
+  `Analysis/UniformDerivative`: `derivable_pt_lim_cvu` (the limit
+  function's derivative at interior points of `[lo, hi]`).
+- `Analysis/InverseSquares`: `inverse_squares_summable`,
+  `telescope_infinite_sum`, `inverse_square_le`.
+  `Analysis/AbsoluteSeries`: `sum_cv_compare` (no `ExcludedMiddle`).
+  `Analysis/HarmonicSeries`: `ln_succ_lower`, `ln_succ_step`,
+  `harmonic_ln`, with the harmonic sum written
+  `sum_range (fun k => / INR (S k)) n`.
+- `Analysis/GammaDuplication`: `gamma_duplication`, `ln_dup`.
+  `Analysis/GammaHalf`: `gamma_half`. `Analysis/BohrMollerup`:
+  `gamma_ext`, `gamma_ext_eq`, `gamma_ext_pos`.
+- `Analysis/TaylorLocal`: `taylor_local`. `Analysis/Taylor`:
+  `taylor_lagrange`, the other way to F5, through a third derivative.
+- `Analysis/LnDerivative`: `derivable_pt_lim_ln`, `continuity_ln`.
+  `Analysis/ExpDerivative`: `derivable_pt_lim_exp`.
+  `Analysis/ChainRule`: `derivable_pt_lim_comp`.
+  `Analysis/Derivatives`: `uniqueness_limite`,
+  `derivable_pt_lim_mult`. `Analysis/Continuity`: `continuity_seq`.
+
+Quince lacks: Euler's constant; any derivative of the real `Γ`; `ψ`;
+the value of `Σ 1/n²` (`git grep -i` for `basel`, `zeta` and `π² / 6`
+over `theories/` and `docs/concept-map/` finds nothing).
+
+**Obstacles.**
+
+- `gauss_formula` takes `Funext`, so block 2 and block 3 do.
+- `gauss_seq x 0` is `Rpower 0 x · …`, a junk value; `ln_gauss n`
+  starts at `gauss_seq x (S n)`.
+- `derivable_pt_lim_cvu` wants the limit function `g` given, so `ψ`
+  must be defined before step 3: lemma 5 defines it from its series.
+  `digamma` and `trigamma` are `0` at `x ≤ 0`, a junk value, by
+  `Rle_lt_dec`.
+- `INR (S k)` is `1 + INR k` by computation, so `trigamma_term 1 k`
+  is `/ ((1 + INR k) * (1 + INR k))` and `trigamma_one` needs no
+  rewrite (`pitfalls.md`, Other tactics: cbn, rewrite, change and
+  apply).
+- F6 needs `Σ 1/n² = π²/6`. `Fourier/Parseval`'s `trig_parseval`
+  could give it (at `f (x) = x`; unchecked), but `Analysis/` may not
+  import `Fourier/`, so F6 would land above `Analysis/`. No row holds
+  the sum; this is for the owner.
+
+**Split.**
+
+- (c2d1): lemmas 1–3; F1. FS p. 746; Artin pp. 15–16. Lands
+  `Analysis/EulerConstant`.
+- (c2d2): lemmas 4–11; F2. Artin (2.7), p. 15, (2.10) and (2.11),
+  p. 17. Lands `Analysis/Digamma`, `Analysis/GammaDerivative`.
+- (c2d3): lemmas 12–14; F3, F4, F5. FS Note B.9, p. 747. Lands
+  `Analysis/GammaHalfExpansion`.
+- (c2d4): F6. Blocked on the Basel sum.
+
+The row's Sources cell says "over (c2b)". It is also over (c3), for
+Gauss's formula, and its needs clause should name the Basel sum.
+
+**Faults in the source.** Artin (2.11), p. 17, prints the numerator as
+`(−1)ᵏ (k − 1)`. It should be `(−1)ᵏ (k − 1)!`. The two agree at
+`k = 2` and `k = 3`, the cases used here. Checked by differentiating
+`Σ 1 / (x + i)²` twice, and numerically at `k = 4`, `x = 1.3`: the
+third derivative of `ψ` is `2.40102…`, the printed formula gives
+`1.20051…`, the corrected one `2.40102…`. Read on the rendered page at
+two scales; a faint "!" lost in the scan cannot be ruled out.
+
+**Checked against.** FS, pp. 746–747 (rendered pages); Artin, pp. 15–17
+(rendered pages). The Quince declarations named were found by `git grep` at
+`2c4ebfcd`, and the statements typecheck there, with their proofs `Admitted`
+unless a proof is shown, in a scratch file outside the repository.
+
+## The Gamma function (d3)
+
+In four sub-nodes. The first, the complex `B` with its three integrals
+equal, is not blocked. The product with `Γ` is blocked on (b4b)'s
+(b4a1) and (b4a2) and on (c2c)'s identity theorem.
+
+**Statements.** FS, Note B.10, p. 747, "The Eulerian Beta function",
+for `Re p, Re q > 0`:
+
+- S1: `B (p, q) := ∫₀¹ x^(p−1) (1 − x)^(q−1) dx
+  = ∫₀^∞ y^(p−1) / (1 + y)^(p+q) dy
+  = 2 ∫₀^(π/2) cos^(2p−1) θ sin^(2q−1) θ dθ`, defined "by any of the
+  following integrals"; the last is called a Wallis integral.
+- S2: `B (p, q) = Γ (p) Γ (q) / Γ (p + q)`.
+
+FS gives no proof; the note points to Whittaker and Watson, p. 254,
+which is not stored.
+
+Forms here. Powers of a positive real with a complex exponent are
+`Rpower_C`; integrals are improper at both ends, by parts
+(`is_improper_left_C` of (b4b)'s lemma 9).
+
+- F1. `B (p, q)` for `Re p, Re q > 0`, as two heads over `(0, 1/2]`,
+  the shape of `Analysis/BetaReal`'s `beta`; symmetric; the real `beta`
+  at real arguments; `|B (p, q)| ≤ 2 B (Re p, Re q)`.
+- F2 (S1's second integral). `B (p, q)` is the sum of the improper
+  integrals of `y^(p−1) (1 + y)^(−(p+q))` over `(0, 1]` and `[1, ∞)`.
+- F3 (S1's third). `B (p, q)` is twice the sum of the improper
+  integrals of `cos^(2p−1) θ sin^(2q−1) θ` over `(0, π/4]` and
+  `[π/4, π/2)`.
+- F4 (S2 as a product). `B (p, q) · Γ (p + q) = Γ (p) · Γ (q)`.
+- F5. `Γ (s) ≠ 0` for `Re s > 0`.
+- F6 (S2). `B (p, q) = Γ (p) Γ (q) / Γ (p + q)`.
+
+Departure: S2 divides by `Γ (p + q)`. Quince has no proof that the
+complex `Γ` has no zero (FS, p. 746, says so without proof), so F4 is
+proved first and F6 after F5.
+
+**Route.** Written here.
+
+1. F1. `|x^(p−1) (1 − x)^(q−1)|` is the real integrand at `Re p`,
+   `Re q` (`Cmod_Rpower_C`), so each part is dominated by it and
+   `improper_left_abs` against `beta_head` gives the heads. Symmetry
+   and the real case as in `BetaReal`.
+2. F2 and F3 by the substitutions of `Analysis/BetaHalfLine` and
+   `BetaWallis`. Those files prove them for `beta_integrand`; state
+   them once for any `f` continuous on `(0, 1)` (lemma 5) and apply
+   them to the real and the imaginary part. The identities between
+   integrands (lemma 3) hold for complex exponents because
+   `Rpower_C (x y) s = Rpower_C x s · Rpower_C y s` for positive `x`,
+   `y`.
+3. `B` is holomorphic in `p` for fixed `q`, by (b4b)'s lemma 11 on
+   each head: on the head of `(p, q)` the increment is
+   `tʰ − 1 − h ln t`, as for `Γ`, with the factor `(1 − t)^(q−1)`
+   bounded on `(0, 1/2]`; on the head of `(q, p)` it is
+   `(1 − t)ʰ − 1 − h ln (1 − t)`, with `|ln (1 − t)| ≤ ln 2`.
+4. F4 by the identity theorem, twice. For real `y > 0`, both sides
+   are holomorphic in `p` and agree at real `p` (`beta_gamma`), so
+   they agree for `Re p > 0` (`identity_half_plane`). For that `p`,
+   both sides are holomorphic in `q` (step 3 and `beta_C_sym`) and
+   agree at real `q`, so they agree for `Re q > 0`.
+5. F5 (worked out here). If `Γ (s₀) = 0` with `Re s₀ > 0`, F4 at
+   `p = x`, `q = s₀ − x` for real `0 < x < Re s₀` gives
+   `Γ (x) Γ (s₀ − x) = 0`, and `Γ (x) > 0`, so `Γ` vanishes on the
+   segment `s₀ − x`. Those zeros accumulate inside the half-plane, so
+   by `identity_disc` on a disc that also holds `1`, `Γ (1) = 0`,
+   against `Γ (1) = 1`.
+6. F6 from F4 and F5.
+
+**Lemmas in build order.**
+
+Block 1, sub-node (d3a), not blocked. Lemmas 1–3 and 5 need only
+`Analysis/`.
+
+1. improper integrals to the right, by parts; 2. the integrand, its
+modulus, real case and flip; 3. the other two integrands and the
+identities that link them to the first; 4. F1; 5. the substitutions
+for any integrand; 6. F2 and F3.
+
+```coq
+(* 1 *)
+Definition is_improper_right_C (f : R -> C) (a b : R) (l : C) : Type
+  := is_improper_right (fun t => Re (f t)) a b (Re l)
+     * is_improper_right (fun t => Im (f t)) a b (Im l).
+(* 2 *)
+Definition beta_C_integrand (p q : C) (t : R) : C
+  := Rpower_C t (p - 1) * Rpower_C (1 - t) (q - 1).
+Lemma Cmod_beta_C_integrand (p q : C) (t : R)
+  : Cmod (beta_C_integrand p q t) = beta_integrand (Re p) (Re q) t.
+Lemma beta_C_integrand_real (x y t : R)
+  : beta_C_integrand (C_of_R x) (C_of_R y) t = C_of_R (beta_integrand x y t).
+Lemma beta_C_integrand_flip (p q : C) (t : R)
+  : beta_C_integrand q p (1 - t) = beta_C_integrand p q t.
+(* 3 *)
+Definition beta_C_line (p q : C) (y : R) : C := Rpower_C y (p - 1) * Rpower_C (1 + y) (- (p + q)).
+Definition wallis_C (p q : C) (t : R) : C
+  := Rpower_C (cos t) (C_of_R 2 * p - 1) * Rpower_C (sin t) (C_of_R 2 * q - 1).
+Lemma Rpower_C_mult_base (x y : R) (hx : 0 < x) (hy : 0 < y) (s : C)
+  : Rpower_C (x * y) s = Rpower_C x s * Rpower_C y s.
+Lemma beta_C_line_frac (p q : C) (y : R) (hy : 0 < y)
+  : beta_C_line p q y = beta_C_integrand p q (y / (1 + y)) * C_of_R (frac_deriv y).
+Lemma wallis_C_sin_sq (p q : C) (t : R) (h0 : 0 < t) (h1 : t < pi / 2)
+  : wallis_C p q t
+    = C_of_R (/ 2) * beta_C_integrand q p (sin t * sin t)
+      * C_of_R (cos t * sin t + sin t * cos t).
+(* 4, in a section with ExcludedMiddle, as all below *)
+Definition beta_C_head (p q : C) (hp : 0 < Re p)
+  : {l : C & is_improper_left_C (beta_C_integrand p q) 0 (/ 2) l}.
+Definition beta_C (p q : C) (hp : 0 < Re p) (hq : 0 < Re q) : C
+  := (beta_C_head p q hp).1 + (beta_C_head q p hq).1.
+Theorem beta_C_eq (p q : C) (hp : 0 < Re p) (hq : 0 < Re q) (l m : C)
+  (hl : is_improper_left_C (beta_C_integrand p q) 0 (/ 2) l)
+  (hm : is_improper_left_C (beta_C_integrand q p) 0 (/ 2) m)
+  : beta_C p q hp hq = l + m.
+Theorem beta_C_sym (p q : C) (hp : 0 < Re p) (hq : 0 < Re q)
+  : beta_C p q hp hq = beta_C q p hq hp.
+Theorem beta_C_real (x y : R) (hx : 0 < x) (hy : 0 < y)
+  : beta_C (C_of_R x) (C_of_R y) hx hy = C_of_R (beta x y hx hy).
+Theorem beta_C_Cmod_le (p q : C) (hp : 0 < Re p) (hq : 0 < Re q)
+  : Cmod (beta_C p q hp hq) ≤ beta (Re p) (Re q) hp hq + beta (Re p) (Re q) hp hq.
+(* 5 *)
+Lemma improper_left_frac (f : R -> R) (l : R)
+  (hc : forall t, 0 < t -> t < 1 -> continuity_pt f t)
+  (hl : is_improper_left f 0 (/ 2) l)
+  : is_improper_left (fun y => f (y / (1 + y)) * frac_deriv y) 0 1 l.
+Lemma improper_from_frac (f : R -> R) (m : R)
+  (hc : forall t, 0 < t -> t < 1 -> continuity_pt f t)
+  (hm : is_improper_left (fun t => f (1 - t)) 0 (/ 2) m)
+  : is_improper_from (fun y => f (y / (1 + y)) * frac_deriv y) 1 m.
+Lemma improper_left_sin_sq (f : R -> R) (l : R)
+  (hc : forall t, 0 < t -> t < 1 -> continuity_pt f t)
+  (hl : is_improper_left f 0 (/ 2) l)
+  : is_improper_left (fun t => f (sin t * sin t) * (cos t * sin t + sin t * cos t)) 0 (pi / 4) l.
+Lemma improper_right_cos_sq (f : R -> R) (l : R)
+  (hc : forall t, 0 < t -> t < 1 -> continuity_pt f t)
+  (hl : is_improper_left f 0 (/ 2) l)
+  : is_improper_right (fun t => f (cos t * cos t) * (cos t * sin t + sin t * cos t))
+      (pi / 4) (pi / 2) l.
+(* 6 *)
+Theorem beta_C_half_line (p q : C) (hp : 0 < Re p) (hq : 0 < Re q) (l m : C)
+  (hl : is_improper_left_C (beta_C_line p q) 0 1 l)
+  (hm : is_improper_from_C (beta_C_line p q) 1 m)
+  : beta_C p q hp hq = l + m.
+Theorem beta_C_wallis (p q : C) (hp : 0 < Re p) (hq : 0 < Re q) (l m : C)
+  (hl : is_improper_left_C (wallis_C p q) 0 (pi / 4) l)
+  (hm : is_improper_right_C (wallis_C p q) (pi / 4) (pi / 2) m)
+  : beta_C p q hp hq = C_of_R 2 * (l + m).
+```
+
+Block 2, sub-nodes (d3b), (d3c), (d3d), in `Complex/`.
+
+7. `B` as a total map and its derivative in `p`; 8. F4; 9. F5; 10. F6,
+with its real case, which is proved.
+
+```coq
+(* 7 *)
+Definition beta_C_ext (p q : C) : C
+  := match Rle_lt_dec (Re p) 0, Rle_lt_dec (Re q) 0 with
+     | inr hp, inr hq => beta_C p q hp hq
+     | _, _ => 1
+     end.
+Theorem beta_C_derivable_l (p q : C) (hp : 0 < Re p) (hq : 0 < Re q)
+  : {l : C & C_derivable_pt_lim (fun w => beta_C_ext w q) p l}.
+(* 8 *)
+Theorem beta_C_gamma_mult (p q : C) (hp : 0 < Re p) (hq : 0 < Re q) (hpq : 0 < Re (p + q))
+  : beta_C p q hp hq * gamma_C (p + q) hpq = gamma_C p hp * gamma_C q hq.
+(* 9 *)
+Theorem gamma_C_neq_0 (s : C) (hs : 0 < Re s) : gamma_C s hs <> 0.
+(* 10 *)
+Theorem beta_C_gamma (p q : C) (hp : 0 < Re p) (hq : 0 < Re q) (hpq : 0 < Re (p + q))
+  : beta_C p q hp hq = gamma_C p hp * gamma_C q hq / gamma_C (p + q) hpq.
+Example beta_C_gamma_real (x y : R) (hx : 0 < x) (hy : 0 < y) (hxy : 0 < x + y)
+  : C_of_R (beta x y hx hy) = C_of_R (gamma x hx * gamma y hy / gamma (x + y) hxy).
+Proof. exact (ap C_of_R (beta_gamma x y hx hy hxy)). Qed.
+```
+
+Test (mpmath, 30 digits), at `p = 0.8 + 0.6 i`, `q = 1.4 − 0.9 i`:
+the three integrals of S1 and `Γ (p) Γ (q) / Γ (p + q)` all equal
+`0.43888444347… − 0.15327187862… i`.
+
+**Already in Quince.**
+
+- `Analysis/BetaReal`: `beta_integrand`, `beta_integrand_flip`,
+  `beta_head`, `beta`, `beta_eq`, `beta_sym`,
+  `continuity_beta_integrand`, `beta_integrand_le_Rpower`,
+  `Rpower_one_minus_bounds`. `Analysis/BetaGamma`: `beta_gamma`.
+- `Analysis/BetaHalfLine`: `beta_line`, `frac_deriv`,
+  `beta_line_frac`, `beta_line_subst_left`, `beta_line_left`,
+  `beta_line_right`, `beta_half_line`. `Analysis/BetaWallis`:
+  `wallis`, `wallis_sin_sq`, `wallis_cos_sq`, `wallis_left`,
+  `wallis_right`, `beta_wallis`. `Analysis/SubstitutionOn`:
+  `RiemannInt_subst_on`, `RiemannInt_subst_on_rev`.
+- `Analysis/ImproperRight`: `is_improper_right`,
+  `improper_right_plus`, `improper_right_scal`,
+  `improper_right_unique`. `Analysis/ImproperAbsolute`:
+  `improper_left_abs`, `improper_left_abs_le`.
+- `Analysis/GammaComplex`: `Rpower_C`, `Rpower_C_real`, `gamma_C`,
+  `gamma_C_real`. `Analysis/GammaConvex`: `gamma_pos`.
+- `Complex/CIdentityDisc`: `identity_disc`.
+
+Quince lacks a complex `B`, and `improper_right_abs` (there is no
+comparison lemma at a right end; `beta` avoids one by using two left
+heads, and so does `beta_C`).
+
+**Obstacles.**
+
+- The real proof (`BetaGamma`) is through Bohr–Mollerup, which has no
+  complex form. The proof by a double integral needs
+  `Measure/ComplexFubini`, and neither `Analysis/` nor `Complex/` may
+  import `Measure/`. Continuation (steps 3, 4) is the route inside the
+  layer table.
+- `beta_C_ext` is `1` unless both real parts are positive; the two
+  uses of the identity theorem are on `fun w => beta_C_ext w q` and
+  `fun w => beta_C_ext p w`.
+- F2 and F3 take the improper integrals `l` and `m` as hypotheses, as
+  `beta_half_line` and `beta_wallis` do, and conclude an equation; the
+  proof also shows they exist.
+- Under `ExcludedMiddle` throughout, as `beta` is.
+
+**Split.**
+
+- (d3a): lemmas 1–6; F1, F2, F3. FS Note B.10, p. 747, S1. Not
+  blocked. Lands `Analysis/BetaComplex` (1, 2, 4),
+  `Analysis/SubstitutionImproper` (5), `Analysis/BetaComplexForms`
+  (3, 6).
+- (d3b): lemma 7. Written here. After (b4a1). Lands
+  `Complex/CBetaDerivative`.
+- (d3c): lemma 8; F4. FS Note B.10, S2. After (b4a2), (d3b) and
+  (c2c). Lands `Complex/CBetaGamma`.
+- (d3d): lemmas 9, 10; F5, F6. FS Note B.10, S2, and p. 746 for "no
+  zeros". After (d3c).
+
+The row's Sources cell says "over (d2), (d2b1), (d2b2), (b4)". Its
+last three sub-nodes are also over (b4a) and (c2c).
+
+**Checked against.** FS, pp. 746–747 (rendered pages). The Quince
+declarations named were found by `git grep` at `2c4ebfcd`, and the
+statements typecheck there, with their proofs `Admitted` unless a proof is
+shown, in a scratch file outside the repository.
+
 ## Complex numbers (a2)
 
 A full hint: the source leaves the proof to its Exercise 7.5.11 (Beck,
