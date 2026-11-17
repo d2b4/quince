@@ -5,22 +5,26 @@ is written and when to add one.
 
 - `Section Theorem.`, "[identref] expected after 'Section'": `Theorem` is a
   keyword; give the section another name (2026-11-05).
-- "Lexer: Unterminated comment" at the end of a new file: a title in
-  italics right after a parenthesis in the header, `(*Title*`, opens a
-  nested comment. Put the title outside parentheses (2026-11-05).
-- A planned file name already taken by an unrelated file, which then gets
-  overwritten: before creating a file, run `git ls-files theories | grep
-  <Name>`, and before writing a lemma the hint does not list, `Search` its
-  statement with the rocq-search skill (2026-11-04).
-- A header's line range, theorem number or author credit that the work
-  does not bear out, because it was copied from memory, from upstream's own
-  comment or from a neighbouring file's header (ranges off by two to five
-  lines at the pinned commit; a proposition number and authors that
-  upstream's comment gives wrongly; an author from a sibling file): take each from
-  the work. Print a range's first and last lines from the pinned checkout
-  (`awk 'NR==a||NR==b'`), read a paper upstream cites before repeating the
-  citation, and take an upstream credit from the file or from `git log
-  --follow --format='%an %ad'` on it (2026-11-11).
+- Comment delimiters in a header. "Lexer: Unterminated comment" at the
+  end of a new file: a title in italics right after a parenthesis,
+  `(*Title*`, opens a nested comment; put the title outside parentheses.
+  "Syntax error: illegal begin of vernac" at a header line: a `*)` inside
+  it, as `[(ρ, *)]`, ends the comment there; write the point some other
+  way (2026-11-05).
+- A new file or lemma that already exists. `git ls-files theories | grep
+  <Name>` before creating a file, since a name taken by an unrelated file
+  gets overwritten; and before writing a lemma the hint does not list,
+  `Search` its statement with the rocq-search skill (2026-11-04).
+- A header's citation (line range, theorem number or author credit) that
+  the work does not bear out, because it was copied from memory, from
+  upstream's own comment or from a neighbouring file's header (ranges off
+  by two to five lines at the pinned commit; a proposition number and
+  authors that upstream's comment gives wrongly; an author from a sibling
+  file): take each from the work. Print a range's first and last lines
+  from the pinned checkout (`awk 'NR==a||NR==b'`), read a paper upstream
+  cites before repeating the citation, and take an upstream credit from
+  the file or from `git log --follow --format='%an %ad'` on it
+  (2026-11-11).
 - A cited work not in the daily library, or whose author's page no
   longer serves it (the link returns HTML), left marked "not read": look
   for it before giving up. Course notes are on the course's own page (MIT

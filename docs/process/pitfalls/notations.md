@@ -83,9 +83,6 @@ is written and when to add one.
   Borel's lemmas about the generated σ-algebra: write
   `SigmaAlgebra.measurable_join _ _ mU mV` and `@SigmaAlgebra.measurable_bot
   R _ _` (2026-10-24).
-- `*)` in a header, as `[(ρ, *)]`, "Syntax error: illegal begin of vernac"
-  at that line: it ends the comment wherever it appears. Write the point
-  some other way (2026-10-29).
 
 ## Local Notation
 
