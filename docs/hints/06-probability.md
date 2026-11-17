@@ -861,3 +861,1263 @@ Locators: Example 2.4.6 and Theorem 2.4.7, p. 78; proof pp. 78–79.
 declarations named were found by `git grep` at `ff165b0d`; the statements
 typecheck at `2c4ebfcd`, with their proofs `Admitted` unless a proof is
 shown, in a scratch file outside the repository.
+
+## `Lᵖ` spaces of random variables (a3b)
+
+The works read for this hint and the next seven, to Concentration
+(d3), with the offset between printed and PDF pages:
+
+- Axler, *Measure, Integration & Real Analysis*, Springer GTM 282
+  (2020), author's PDF of 2026-06-12: PDF page = printed page + 15.
+- Durrett, *Probability: Theory and Examples*, 5th edition, version of
+  January 11, 2019: PDF page = printed page + 8.
+- Vershynin, *High-Dimensional Probability*, first edition, author's
+  PDF of 2024-05-20: PDF page = printed page + 8.
+- van Handel, *Probability in High Dimension*, APC 550 lecture notes,
+  version of 2016-12-21: PDF page = printed page + 6.
+- FormalML at `8ee433dc`, `rocq/ProbTheory/RandomVariableLinf.v`, read
+  as plain source for statement shapes only.
+
+Each statement was read on the rendered page unless the locators table
+says `text`. Quince's real-valued functions stand in for the sources'
+`F`-valued ones throughout; each hint says where else it departs.
+
+**Statements.**
+
+- F1. Axler, Exercise 7A.16, p. 200: if `(X, S, μ)` is a finite measure
+  space, then `lim_{p→∞} ‖f‖_p = ‖f‖_∞` for every `S`-measurable
+  `f : X → F`. The norms are Axler's Definition 7.1, p. 194:
+  `‖f‖_p = (∫ |f|^p dμ)^{1/p}` for `0 < p < ∞`, and
+  `‖f‖_∞ = inf {t > 0 : μ({x ∈ X : |f(x)| > t}) = 0}`.
+- F2. The case `‖f‖_∞ = ∞` of F1, in the form Quince can state: if
+  `μ{|f| > t} > 0`, then `‖f‖_p > t − ε` for all large `p`.
+- F3. FormalML `Linfty_norm_const` (`RandomVariableLinf.v`, line 568):
+  `‖c‖_∞ = |c|` for a constant on a probability space; `IsLinfty_const`
+  (line 604) puts constants in `L∞`.
+
+Departures, on purpose. Quince's `lp_norm` and `linf_norm` are real
+numbers, so neither norm can be `∞`. F1 is stated for `f ∈ L∞`, where
+every `‖f‖_p` is finite on a finite measure (L3). F2 covers an
+essentially unbounded `f`, and it assumes `f ∈ Lᵖ` for every `p > 0`;
+when some `‖f‖_p = ∞`, Axler's statement has no Quince counterpart. F3
+is stated on any measure with `μ(X) ≠ 0`, of which a probability space
+is a case. "Finite measure" is `hfin : forall U, mu U <> infty`, as in
+`Probability/MartingaleConvergence`.
+
+**Route.**
+
+1. L1, `c^{1/p} → 1` as `p → ∞` for `c > 0`: `power c (/ p)` is
+   `Rpower c (/ p) = exp (/ p * ln c)` (`power_pos_base`, `Rpower`), and
+   `exp` is continuous at `0` (`continuity_exp`).
+2. L2, a constant is in `Lᵖ` on a finite measure: `integrable_rind` at
+   `⊤`, scaled.
+3. L3, `L∞ ⊆ Lᵖ` on a finite measure: `|f|^p ≤ ‖f‖_∞^p` off a null set
+   (`linf_ae`). Replace `|f|^p` by its minimum with `‖f‖_∞^p`, which is
+   equal almost everywhere and bounded, and transfer integrability with
+   `integrable_ae_eq`.
+4. L4, the upper bound: `∫ |f|^p ≤ ‖f‖_∞^p μ(X)` by `integral_mono_ae`
+   and `integral_rind`; take `1/p`-th powers (`power_le_base`,
+   `power_mult_distr`, `power_inv_cancel`).
+5. L5, the lower bound: pointwise `t^p · 1_A ≤ |f|^p` with
+   `A = above f t`, so `t^p μ(A) ≤ ∫ |f|^p` (`integral_mono`,
+   `integral_rind`); take `1/p`-th powers.
+6. L6: for `0 ≤ t < ‖f‖_∞`, the set `above f t` has positive measure.
+   Otherwise `t` is an essential bound and `linf_norm_le` gives
+   `‖f‖_∞ ≤ t`.
+7. F1. If `μ(X) = 0`, both sides are `0`. Otherwise, given `ε > 0`, L4
+   and L1 at `c = μ(X)` give `‖f‖_p < ‖f‖_∞ + ε` for large `p`. If
+   `‖f‖_∞ > 0`, take `t = max(0, ‖f‖_∞ − ε/2)`; L6, L5 and L1 at
+   `c = μ(above f t)` give `‖f‖_p > ‖f‖_∞ − ε` for large `p`.
+8. F2: L5 and L1, as in step 7.
+9. F3: `islinf_const` by `islinf_of_bound` at `t = |c|`. Then
+   `linf_norm_le_of_ae` gives `≤ |c|`, and `le_linf_norm` gives `≥`: an
+   essential bound `t < |c|` would make `above (fun _ => c) t`, which is `⊤`, a null
+   set, against `μ(X) ≠ 0`.
+
+**Lemmas in build order.** In a section with
+`` `{Univalence} `{ExcludedMiddle} {X : Type} `{Measurable X} `{!IsSigmaAlgebra X} (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu} ``,
+as `Measure/EssentialSup` has; L1 comes before the section. The
+imports add `Hierarchy/Subsets` (for `⊤` on `X -> HProp`),
+`Analysis/LimitAtInfinity` and `Measure/IntegralScaling` (for
+`to_real`).
+
+L1. `c^{1/p} → 1` as `p → ∞`, for `c > 0`. Test: at `c = 1` every term
+is `1`.
+
+```coq
+Lemma limit_top_power_inv (c : R) (hc : 0 < c) : limit_top (fun p => power c (/ p)) 1.
+
+Example power_base_one_inv (p : R) : power 1 (/ p) = 1 := power_base_one (/ p).
+```
+
+L2 is folded into L3's proof. L3. On a finite measure, `L∞ ⊆ Lᵖ` for
+`p > 0`.
+
+```coq
+Lemma islp_of_islinf (hfin : forall U, mu U <> infty) (p : R) (hp : 0 < p)
+  (f : X -> R) `{!IsLinf mu f}
+  : IsLp mu p f.
+```
+
+L4. `‖f‖_p ≤ ‖f‖_∞ μ(X)^{1/p}`.
+
+```coq
+Lemma lp_norm_le_linf (hfin : forall U, mu U <> infty) (p : R) (hp : 0 < p)
+  (f : X -> R) `{!IsLinf mu f}
+  : lp_norm mu p f ≤ linf_norm mu f * power (to_real (mu ⊤)) (/ p).
+```
+
+L5. `t μ{|f| > t}^{1/p} ≤ ‖f‖_p` for `t ≥ 0`.
+
+```coq
+Lemma lp_norm_ge_level (hfin : forall U, mu U <> infty) (p : R) (hp : 0 < p)
+  (f : X -> R) `{!IsLp mu p f} (t : R) (ht : 0 ≤ t)
+  : t * power (to_real (mu (above f t))) (/ p) ≤ lp_norm mu p f.
+```
+
+L6. Below the essential supremum the level set has positive measure.
+
+```coq
+Lemma above_pos_of_lt_linf (hfin : forall U, mu U <> infty) (f : X -> R) `{!IsLinf mu f}
+  (t : R) (ht : 0 ≤ t) (h : t < linf_norm mu f)
+  : 0 < to_real (mu (above f t)).
+```
+
+F1, F2 and F3 (with its instance).
+
+```coq
+Theorem limit_top_lp_norm (hfin : forall U, mu U <> infty) (f : X -> R) `{!IsLinf mu f}
+  : limit_top (fun p => lp_norm mu p f) (linf_norm mu f).
+
+Theorem lp_norm_eventually_ge (hfin : forall U, mu U <> infty) (f : X -> R)
+  (hlp : forall p, 0 < p -> IsLp mu p f) (t : R) (ht : 0 ≤ t)
+  (hpos : 0 < to_real (mu (above f t))) (eps : R) (heps : 0 < eps)
+  : merely {B : R & forall p (hp : 0 < p), B ≤ p -> t - eps < lp_norm mu p f}.
+
+Global Instance islinf_const (c : R) : IsLinf mu (fun _ : X => c).
+
+Theorem linf_norm_const (hX : mu ⊤ <> 0) (c : R) : linf_norm mu (fun _ : X => c) = Rabs c.
+```
+
+Tested by hand: on `[0, 1]` with Lebesgue measure and `f(x) = x`,
+`‖f‖_p = (1/(p + 1))^{1/p}`, which is `0.79`, `0.95` and `0.993` at
+`p = 10, 100, 1000` and tends to `1 = ‖f‖_∞` (computed in floating
+point).
+
+**Already in Quince.** `Measure/EssentialSup`: `IsLinf`, `linf_norm`,
+`above` (a set, `t < |f x|`; it takes no `mu`), `ess_bound`,
+`linf_norm_le`, `le_linf_norm`, `linf_norm_le_of_ae`,
+`linf_norm_ess_bound`, `linf_ae`. `Measure/LinfIntegrable`:
+`islinf_of_bound`. `Measure/LpIntegrable`: `IsLp`, `lp_integral`,
+`lp_norm`, `lp_norm_power`. `Measure/IndicatorReal`: `integrable_rind`,
+`integral_rind`. `Measure/IntegralLinear`: `integral_mono`.
+`Measure/HolderLinf`: `integral_mono_ae`. `Measure/IntegralAE`:
+`integrable_ae_eq`. `Measure/Integrable`: `integrable_dominated`.
+`Analysis/RealPower`: `power_pos_base`, `power_base_one`,
+`power_le_base`, `power_mult_distr`, `power_inv_cancel`.
+`Analysis/Rpower`: `Rpower`. `Analysis/ExpDerivative`: `continuity_exp`.
+`Analysis/LimitAtInfinity`: `limit_top`. `Measure/IntegralScaling`:
+`to_real`. Quince has no limit of `‖f‖_p` and no constant in `L∞`
+beyond `islinf_zero`.
+
+**Obstacles.**
+
+- `to_real` sends `∞` to `0`, so L5 and L6 need `hfin`; without it,
+  `0 < to_real (mu A)` fails for a set of infinite measure.
+- `lp_norm` is defined for every function, and for a function outside
+  `Lᵖ` it is the root of a junk integral. So F2 assumes `IsLp` for every
+  `p > 0` and does not claim Axler's `‖f‖_p = ∞`.
+- The case splits (`μ(X) = 0` or not; `‖f‖_∞ = 0` or not) use
+  `ExcludedMiddle` through `Rle_lt_dec`; no choice enters, since
+  `limit_top` asks only for a merely existing bound.
+- Row (a2b) also lists `IsLinfty_const`; `islinf_const` here is that
+  instance, and the row landed second should cite the first.
+
+**Split.** One session.
+
+- (a3b): L1 to L6, F1 to F3, in a new file `Measure/LinfLimit.v`.
+  Axler, Exercise 7A.16, p. 200, and Definition 7.1, p. 194; FormalML
+  `Linfty_norm_const`, line 568, and `IsLinfty_const`, line 604.
+
+**Faults in the source.** None found.
+
+**Checked against.** Axler, p. 200 (rendered pages), p. 194 (page text);
+FormalML's `rocq/ProbTheory/RandomVariableLinf.v` at `8ee433dc`. The Quince
+declarations named were found by `git grep` at `ff165b0d`; the statements
+typecheck at `2c4ebfcd`, with their proofs `Admitted` unless a proof is
+shown, in a scratch file outside the repository.
+
+## `Lᵖ` spaces of random variables (a4c)
+
+**Statements.**
+
+- F1. Axler 7.23, p. 205, extended by Exercise 7B.10, p. 208 ("Prove
+  that 7.23 also holds for p ∈ (0, 1)."): let `(X, S, μ)` be a measure
+  space and `0 < p < ∞`. If `f ∈ ℒᵖ(μ)` and `f_1, f_2, …` in `ℒᵖ(μ)`
+  satisfy `lim_{k→∞} ‖f_k − f‖_p = 0`, then a subsequence
+  `f_{k_1}, f_{k_2}, …` has `lim_{m→∞} f_{k_m}(x) = f(x)` for almost every
+  `x ∈ X`.
+- F2. Exercise 7B.9, p. 208 ("Prove that 7.20 also holds for
+  p ∈ (0, 1)."), with 7.20, p. 204: for `0 < p < 1` and `f_1, f_2, …` in
+  `ℒᵖ(μ)` such that for every `ε > 0` some `n` has `‖f_j − f_k‖_p < ε`
+  for all `j, k ≥ n`, there is `f ∈ ℒᵖ(μ)` with
+  `lim_{k→∞} ‖f_k − f‖_p = 0`.
+- The tool for F2 is Exercise 7B.6, p. 208: for `0 < p < 1`,
+  `‖f + g‖_p^p ≤ ‖f‖_p^p + ‖g‖_p^p` (L3).
+
+Departures, on purpose. F1 assumes that the differences `f_k − f` are in
+`ℒᵖ`, not `f_k` and `f` separately. For `p ≥ 1` Quince's `islp_minus`
+supplies that (the corollary below), and for `p < 1` it avoids (a2b)'s
+closure under sums. F1 covers every real `0 < p < ∞` at once. The case
+`p = ∞` stays with Fourier transform (a1b).
+
+**What this row adds to Fourier transform (a1b), and how to reconcile
+them.** The hint for section 26's Fourier transform (a1b) proves 7.23
+for `1 ≤ p ≤ ∞`: its L1 (`islp_abs_sum`) and L2 (`ae_subseq_of_lp_cv`)
+by generalising `Measure/L1Subsequence`'s proof, and its L3 and L4 at
+`p = ∞`. This row adds three things:
+
+- 7.23 for `0 < p < 1` (Exercise 7B.10).
+- 7.20 for `0 < p < 1` (Exercise 7B.9).
+- A shorter proof of 7.23 for every `0 < p < ∞`. It applies
+  `ae_subseq_of_l1_cv` to `h_n = |f_n − f|^p`, whose integrals tend to
+  `0`, and takes `1/p`-th powers along the subsequence. It needs neither
+  `islp_abs_sum` nor Minkowski's inequality, and it compiled with `Qed`.
+
+The two rows should land 7.23 once, in one file
+`Measure/LpSubsequence.v` (the file name the (a1b) hint proposes). That
+file should hold F1 below, the corollary `ae_subseq_of_lp_cv` (the same
+name and statement as (a1b)'s L2, now three lines long), and (a1b)'s L3
+and L4 for `p = ∞`; (a1b)'s L1 is then not needed. Whichever row a
+session takes first lands that file as sub-node (a4c1), and the other
+row's map entry then cites it. What remains of (a4c) is (a4c2), 7.20 for
+`0 < p < 1`.
+
+**Route.**
+
+1. F1, as compiled below. Set `h n x = |F n x − G x|^p`. The integrals
+   `∫ |h n − 0|` equal `lp_norm^p`, which tends to `0` by continuity of
+   `y ↦ y^p` at `0` (`continuity_power`, `continuity_seq`,
+   `lp_norm_power`). So `ae_subseq_of_l1_cv`, with limit `0`, gives a
+   subsequence along which `h (φ k) x → 0` almost everywhere. At each
+   such `x`, continuity of `y ↦ y^{1/p}` at `0` and `power_inv_cancel`
+   give `|F (φ k) x − G x| → 0`.
+2. L1, `(a + b)^p ≤ a^p + b^p` for `a, b ≥ 0` and `0 < p ≤ 1`. If
+   `a + b = 0` it is trivial. Otherwise `s = a/(a + b)` satisfies
+   `s ≤ s^p`, by `power_le_exp_anti` with exponents `p ≤ 1`, and so does
+   `1 − s`; add them and multiply by `(a + b)^p` (`power_mult_distr`).
+3. L2, `Lᵖ` closed under sums for `0 < p ≤ 1`: `|f + g|^p ≤ |f|^p + |g|^p`
+   by L1, then `integrable_dominated`, as `islp_plus` does for
+   `1 ≤ p`. This is row (a2b)'s lemma; if (a2b) has landed, use its
+   version.
+4. L3, Axler's 7B.6: integrate the same pointwise bound.
+5. L4, `∫ (Σ_{j<K} |d_j|)^p ≤ Σ_{j<K} ∫ |d_j|^p`, by induction as
+   `LpSums.abs_sum_lintegral`, with L1 in place of Minkowski's
+   inequality. Carry measurability and the bound in `[0, ∞]` through the
+   recursion, not `IsLp` (see Obstacles).
+6. L5, `LpTelescope` for `0 < p ≤ 1`. Measure the gaps `F_{k+1} − F_k`
+   by `lp_integral` instead of `lp_norm`, and let the tails `B_k` bound
+   `Σ_{j≥k} e_j`. The same steps then go through: `∫ sup_K T_{k,K}^p ≤ B_k`
+   by `lintegral_sup_seq`, Cauchy almost everywhere, the limit by
+   `ae_lim`, and `∫ |G − F_k|^p ≤ B_k`.
+7. F2, as `LpComplete.lp_cauchy_limit`: Cauchy indices by bounded search
+   at `‖F_m − F_n‖_p < (2^{-k})^{1/p}`, so `lp_integral < 2^{-k}`. Then
+   apply L5 with the tails of `geometric_tail`, and reach the whole
+   sequence by L3:
+   `∫ |G − F_n|^p ≤ ∫ |G − F_{M k}|^p + ∫ |F_{M k} − F_n|^p`. Convert
+   between `lp_norm` and `lp_integral` with `lp_norm_power`.
+
+**Lemmas in build order.** L1 comes before the section; the rest are in a
+section with
+`` `{Univalence} `{ExcludedMiddle} {X : Type} `{Measurable X} `{!IsSigmaAlgebra X} (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu} ``,
+importing `Measure/L1Subsequence` and what it imports, plus
+`Analysis/Continuity`, `RealPower`, `PowerContinuity`.
+
+F1, with the proof that compiled, and its corollary, Fourier transform
+(a1b)'s L2. Test: at `p = 1` the hypothesis is `ae_subseq_of_l1_cv`'s.
+
+```coq
+Theorem ae_subseq_of_lp_cv_pos (p : R) (hp : 0 < p) (F : nat -> X -> R) (G : X -> R)
+  (hD : forall n, IsLp mu p (fun x => F n x - G x))
+  (hc : Un_cv (fun n => lp_norm mu p (fun x => F n x - G x)) 0)
+  : {phi : nat -> nat & prod (increasing_index phi)
+      (ae mu (fun x => Un_cv (fun k => F (phi k) x) (G x)))}.
+Proof.
+  pose (h := fun n x => power (Rabs (F n x - G x)) p).
+  assert (hI : forall n, IsIntegrable mu (h n)).
+  { intros n. pose proof (hD n). unfold h. exact _. }
+  assert (hc' : Un_cv (fun n => integral mu (fun x => Rabs (h n x - 0))) 0).
+  { pose proof (continuity_seq (fun y => power y p) _ 0 (continuity_power p hp 0) hc) as c.
+    change (Un_cv (fun n => power (lp_norm mu p (fun x => F n x - G x)) p) (power 0 p)) in c.
+    rewrite (power_nonpos_base 0 p (Rle_refl 0)) in c.
+    refine (Un_cv_ext _ _ 0 _ c). intros n.
+    rewrite (lp_norm_power mu p hp (fun x => F n x - G x)).
+    unfold lp_integral. apply ap. apply path_forall. intros x.
+    assert (e : h n x - 0 = h n x) by cring_paths.
+    rewrite e. exact (Rabs_pos_eq _ (power_nonneg _ _))^. }
+  destruct (ae_subseq_of_l1_cv mu h (fun _ => 0) hc') as [phi [inc a]].
+  refine (phi; (inc, ae_mono mu _ _ _ a)).
+  intros x cx.
+  pose proof (continuity_seq (fun y => power y (/ p)) _ 0
+                (continuity_power (/ p) (Rinv_pos p hp) 0) cx) as c.
+  change (Un_cv (fun k => power (h (phi k) x) (/ p)) (power 0 (/ p))) in c.
+  rewrite (power_nonpos_base 0 (/ p) (Rle_refl 0)) in c.
+  intros eps heps.
+  refine (Trunc_functor _ _ (c eps heps)). intros [N hN].
+  exists N. intros k hk. pose proof (hN k hk) as q.
+  unfold h in q. rewrite (power_inv_cancel _ p (Rabs_pos _) hp) in q.
+  rewrite Rdist_0_r, (Rabs_pos_eq _ (Rabs_pos _)) in q.
+  exact q.
+Qed.
+
+Example lp_norm_one_minus (F G : X -> R)
+  : lp_norm mu 1 (fun x => F x - G x) = integral mu (fun x => Rabs (F x - G x))
+  := lp_norm_one mu (fun x => F x - G x).
+
+Corollary ae_subseq_of_lp_cv (p : R) (hp : 1 ≤ p) (F : nat -> X -> R)
+  `{hF : forall n, IsLp mu p (F n)} (G : X -> R) `{!IsLp mu p G}
+  (hc : Un_cv (fun n => lp_norm mu p (fun x => F n x - G x)) 0)
+  : {phi : nat -> nat & prod (increasing_index phi)
+      (ae mu (fun x => Un_cv (fun k => F (phi k) x) (G x)))}.
+Proof.
+  assert (hp0 : 0 < p) by (pose proof Rlt_0_1; linarith).
+  exact (ae_subseq_of_lp_cv_pos p hp0 F G (fun n => islp_minus mu p hp (F n) G) hc).
+Qed.
+```
+
+L1. `(a + b)^p ≤ a^p + b^p` for `a, b ≥ 0`, `0 < p ≤ 1` (before the
+section). Tested in floating point at `p = 0.1, 0.5, 0.9, 1` on a grid of
+`a, b ∈ [0, 2.9]`, with no violation.
+
+```coq
+Lemma power_plus_le_one (a b p : R) (ha : 0 ≤ a) (hb : 0 ≤ b) (hp0 : 0 < p) (hp1 : p ≤ 1)
+  : power (a + b) p ≤ power a p + power b p.
+```
+
+L2, L3 and L4.
+
+```coq
+Lemma islp_plus_le_one (p : R) (hp0 : 0 < p) (hp1 : p ≤ 1) (f g : X -> R)
+  `{!IsLp mu p f} `{!IsLp mu p g}
+  : IsLp mu p (fun x => f x + g x).
+
+Lemma lp_integral_plus_le_one (p : R) (hp0 : 0 < p) (hp1 : p ≤ 1) (f g : X -> R)
+  `{!IsLp mu p f} `{!IsLp mu p g}
+  : lp_integral mu p (fun x => f x + g x) ≤ lp_integral mu p f + lp_integral mu p g.
+
+Lemma abs_sum_lintegral_le_one (p : R) (hp0 : 0 < p) (hp1 : p ≤ 1) (d : nat -> X -> R)
+  (hd : forall j, IsLp mu p (d j)) (K : nat)
+  : IsMeasurableMap (abs_sum d K)
+    * (lintegral mu (fun x => of_real (power (Rabs (abs_sum d K x)) p))
+       ≤ of_real (sum_range (fun j => lp_integral mu p (d j)) K)).
+```
+
+L5 and F2.
+
+```coq
+Theorem lp_telescope_limit_le_one (p : R) (hp0 : 0 < p) (hp1 : p ≤ 1) (F : nat -> X -> R)
+  `{hF : forall n, IsLp mu p (F n)} (e B : nat -> R)
+  (he : forall k, lp_integral mu p (gap F k) ≤ e k)
+  (hB : forall k K, sum_range (fun j => e (j + k)%nat) K ≤ B k)
+  : {G : X -> R & {_ : IsLp mu p G & forall k, lp_integral mu p (fun x => G x - F k x) ≤ B k}}.
+
+Theorem lp_cauchy_limit_lt_one (p : R) (hp0 : 0 < p) (hp1 : p < 1) (F : nat -> X -> R)
+  `{hF : forall n, IsLp mu p (F n)}
+  (c : forall eps, 0 < eps
+       -> merely {N : nat & forall m n, (N <= m)%nat -> (N <= n)%nat
+                                     -> lp_norm mu p (fun x => F m x - F n x) < eps})
+  : {G : X -> R & {_ : IsLp mu p G & forall eps, 0 < eps
+      -> merely {N : nat & forall n, (N <= n)%nat
+                           -> lp_norm mu p (fun x => G x - F n x) < eps}}}.
+```
+
+**Already in Quince.** `Measure/L1Subsequence`: `ae_subseq_of_l1_cv`,
+`null_index`. `Measure/LpIntegrable`: `IsLp`, `lp_integral`, `lp_norm`,
+`lp_norm_power`, `lp_norm_one`, `islp_plus`, `islp_minus`.
+`Measure/LpSums`: `abs_sum`, `abs_sum_lintegral` (the model for L4).
+`Measure/LpTelescope`: `gap`, `lp_telescope_limit` (the model for L5).
+`Measure/LpComplete`: `geometric_tail`, `lp_cauchy_limit` (the model for
+F2). `Measure/Integral`: `lintegral_sup_seq`. `Measure/AELimit`:
+`ae_lim`. `Measure/AlmostEverywhere`: `ae_mono`.
+`Analysis/Continuity`: `continuity_seq`. `Analysis/PowerContinuity`:
+`continuity_power`. `Analysis/RealPower`: `power_nonpos_base`,
+`power_inv_cancel`, `power_le_exp_anti`, `power_mult_distr`.
+`Analysis/Sequences`: `Un_cv`, `Un_cv_ext`. `Analysis/MonotoneSubsequence`:
+`increasing_index`. Quince lacks F1 for `p ≠ 1`, p-subadditivity of
+powers, and everything of 7.20 below `p = 1`.
+
+**Obstacles.**
+
+- The universe trap that `Measure/LpSums` and `LpComplete` describe in
+  their headers: `IsLp`'s closure lemmas return `IsLp` at a higher
+  universe, so L4 must not recurse through `IsLp`
+  (`pitfalls.md`, Universes: measures and σ-algebras, "`integral`, `IsLp`
+  and `IsMeasurableMap` have the level of sets at position 4").
+- The indices come from bounded search under `ExcludedMiddle`
+  (`null_index`, `minimal_n`), so no choice principle enters, as at
+  `p = 1`.
+- For `0 < p < 1`, `‖·‖_p` is not a norm (Axler's Exercise 7B.1, p. 208,
+  shows it on `Fⁿ`), so F2
+  cannot reuse `LpSpace`'s metric; it works with `lp_integral`, which is
+  the metric `d(f, g) = ∫ |f − g|^p`.
+
+**Split.** Sessions adopt this as written.
+
+- (a4c1): F1, its corollary and Fourier transform (a1b)'s L3 and L4, in
+  `Measure/LpSubsequence.v`. Axler 7.23, p. 205, and Exercise 7B.10,
+  p. 208. This closes the 7.23 part of this row and all of Fourier
+  transform (a1b).
+- (a4c2): L1 to L5 and F2, L1 in a new `Analysis/PowerSubadditive.v`
+  and the rest in `Measure/LpSmallComplete.v`. Axler 7.20, p. 204, and
+  Exercises 7B.6 and 7B.9, p. 208. L2 is row (a2b)'s; take it from there
+  if (a2b) has landed.
+
+**Faults in the source.** None in Axler. The map row's locator is wrong:
+it cites "Exercises 7A.9–10, p. 206", but the exercises it describes are
+7B.9 and 7B.10 on p. 208. Exercise 7A.9 (p. 200) is 7.12 at `p = ∞`, and
+7A.10 is `ℓᵖ ⊆ ℓ^q`. Checked on the rendered pp. 200 and 208. The row's text "Exercises 7A.9 and 7A.10" and
+its Sources cell should both read 7B, p. 208.
+
+**Checked against.** Axler, pp. 204–205, 208 (page text), pp. 200, 208
+(rendered pages). The Quince declarations named were found by `git grep` at
+`ff165b0d`; the statements typecheck at `2c4ebfcd`, with their proofs
+`Admitted` unless a proof is shown, in a scratch file outside the
+repository.
+
+## Martingales (b2c)
+
+**Statements.**
+
+- F1. Durrett, Theorem 4.2.12, p. 222: "If Xn ≥ 0 is a supermartingale
+  then as n → ∞, Xn → X a.s. and EX ≤ EX0."
+- F2. Durrett, Example 4.2.13, p. 222. `S_n` is a symmetric simple random
+  walk with `S_0 = 1`, `S_n = S_{n−1} + ξ_n`, where `ξ_1, ξ_2, …` are
+  i.i.d. with `P(ξ_i = 1) = P(ξ_i = −1) = 1/2`. With
+  `N = inf{n : S_n = 0}` and `X_n = S_{N∧n}`: `X_n` is a non-negative
+  martingale (by Theorem 4.2.9, p. 220), `X_n → X_∞ ≡ 0` a.s., and
+  `EX_n = EX_0 = 1`, so `X_n` does not converge in `L¹`.
+
+Departures, on purpose.
+
+- F1 is stated on a measure with every set of finite measure, as
+  `Probability/MartingaleConvergence` is. Its limit `L` is real-valued
+  and integrable, and non-negative almost everywhere.
+- F2 drives the walk by coins `b k : X → Bool`. It assumes only what the
+  proof uses: `b k` is `F (k+1)`-measurable, and fair given `F k`
+  (`μ(A ∩ {b k}) = μ(A ∩ {¬ b k})` for `A ∈ F k`). That is weaker than
+  i.i.d.
+- The stopped walk is defined by recursion in `nat`
+  (`stopped_walk`), not as `S_{N∧n}`. `N` can be infinite, and Quince's
+  stopping times are `nat`-valued (`Probability/Filtration`); the two
+  definitions agree.
+
+**Route.** F1 follows Durrett's two-line proof; the walk needs more.
+
+1. L1, a supermartingale's integrals decrease: `issubmartingale_neg`
+   and `submartingale_integral_le`, then `integral_opp`.
+2. L2: `|−Y n| = Y n`, so `∫ |−Y n| ≤ ∫ Y 0`, the bound that
+   `martingale_convergence` asks of the submartingale `−Y`.
+3. F1: `martingale_convergence` on `−Y` gives `L'`; set `L = −L'`. Then
+   `L ≥ 0` almost everywhere as a limit of non-negative values, and
+   `∫ L ≤ ∫ Y 0` by `fatou` on `of_real (Y n x)`, with
+   `lintegral_integral` turning both sides into real integrals.
+4. L3, `{W n = m} ∈ F n`, by induction on `n`: `{W (n+1) = m}` is a
+   Boolean combination of the sets `{W n = m'}`, which lie in
+   `F n ⊆ F (n+1)` (`filtration_succ`), and `{b n = true}`, which lies in
+   `F (n+1)`.
+5. L4, the martingale property. `W n ≤ n + 1`, so `W n` is integrable
+   when `μ(X) = 1`, and adapted by L3. For `A ∈ F n`, the increment on
+   `A` is `1_{A' ∩ {b n}} − 1_{A' ∩ {¬ b n}}`, with
+   `A' = A ∩ {W n ≠ 0} ∈ F n`; `hfair` at `A'` makes its integral `0`.
+6. L5, pointwise: if `W_n(x) → l`, the integers `W_n(x)` are eventually
+   within `1/2` of each other, hence eventually constant. A non-zero value
+   moves at the next step, so the constant is `0` and `l = 0`.
+7. F2a: `martingale_convergence` (or F1) and L5.
+8. F2b: `martingale_integral` gives `∫ W n = ∫ W 0 = to_real (μ ⊤) = 1`.
+9. F2c: if `∫ |W n − 0| → 0`, then `∫ W n → 0`, against F2b.
+
+**Lemmas in build order.** `stopped_walk`, its tests and L5 come before
+any section. L1, L2 and F1 are in a section over
+`` (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu} (hfin : forall U, mu U <> infty) (F : nat -> (X -> HProp) -> Type) `{!IsFiltration F} ``,
+as `Probability/MartingaleConvergence` has. The walk's section adds
+`hone`, `b`, `hb` and `hfair`, shown below.
+
+The definition and its tests.
+
+```coq
+Fixpoint stopped_walk {X : Type} (b : nat -> X -> Bool) (n : nat) (x : X) : nat
+  := match n with
+     | O => 1%nat
+     | S n => match stopped_walk b n x with
+              | O => O
+              | S m => if b n x then S (S m) else m
+              end
+     end.
+
+Example stopped_walk_down {X : Type} (x : X) : stopped_walk (fun _ _ => false) 5 x = 0%nat
+  := idpath.
+
+Example stopped_walk_up {X : Type} (x : X) : stopped_walk (fun _ _ => true) 3 x = 4%nat
+  := idpath.
+
+Example stopped_walk_return {X : Type} (x : X)
+  : stopped_walk (fun k _ => match k with O => true | _ => false end) 4 x = 0%nat
+  := idpath.
+```
+
+L1, L2 and F1, with `Y` and `hY : forall n x, 0 ≤ Y n x` in the context
+for L2 and F1.
+
+```coq
+Lemma supermartingale_integral_le (Y : nat -> X -> R) `{!IsSuperMartingale mu F Y} (n : nat)
+  : integral mu (Y n) ≤ integral mu (Y 0%nat).
+
+Lemma nonneg_super_abs_le (n : nat)
+  : integral mu (fun x => Rabs (- Y n x)) ≤ integral mu (Y 0%nat).
+
+Theorem nonneg_supermartingale_convergence
+  : {L : X -> R & IsIntegrable mu L
+      * ae mu (fun x => Un_cv (fun n => Y n x) (L x))
+      * ae mu (fun x => 0 ≤ L x)
+      * (integral mu L ≤ integral mu (Y 0%nat))}%type.
+```
+
+The walk's context, then L3 to L5 and F2.
+
+```coq
+Context `{Univalence} `{ExcludedMiddle} {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
+  (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu} (hone : mu ⊤ = 1)
+  (F : nat -> (X -> HProp) -> Type) `{!IsFiltration F}
+  (b : nat -> X -> Bool)
+  (hb : forall k, F (S k) (fun x => Build_HProp (b k x = true)))
+  (hfair : forall k A, F k A
+     -> mu (fun x => Build_HProp (A x * (b k x = true))%type)
+        = mu (fun x => Build_HProp (A x * (b k x = false))%type)).
+
+Lemma stopped_walk_event (n m : nat) : F n (fun x => Build_HProp (stopped_walk b n x = m)).
+
+Theorem ismartingale_stopped_walk
+  : IsMartingale mu F (fun n => fun x => INR (stopped_walk b n x)).
+
+(* before the sections *)
+Lemma stopped_walk_limit {X : Type} (b : nat -> X -> Bool) (x : X) (l : R)
+  (h : Un_cv (fun n => INR (stopped_walk b n x)) l)
+  : l = 0.
+
+Theorem stopped_walk_ae_zero (hfin : forall U, mu U <> infty)
+  : ae mu (fun x => Un_cv (fun n => INR (stopped_walk b n x)) 0).
+
+Theorem stopped_walk_integral (n : nat) : integral mu (fun x => INR (stopped_walk b n x)) = 1.
+
+Theorem stopped_walk_not_l1
+  : ~ Un_cv (fun n => integral mu (fun x => Rabs (INR (stopped_walk b n x) - 0))) 0.
+```
+
+(When typechecked, `ismartingale_stopped_walk` and
+`stopped_walk_integral` were written with a local notation
+`W n := fun x => INR (stopped_walk b n x)`; the forms above unfold it.)
+
+**Already in Quince.** `Probability/Martingale`: `IsSuperMartingale`,
+`IsSubMartingale`, `IsMartingale`, `issubmartingale_neg`,
+`submartingale_integral_le`, `martingale_integral`.
+`Probability/MartingaleConvergence`: `martingale_convergence`.
+`Probability/Filtration`: `IsFiltration`. `Measure/IntegralAdditive`:
+`fatou`. `Measure/Integrable`: `lintegral_integral`.
+`Measure/IntegralLinear`: `integral_opp`. `Measure/IndicatorReal`:
+`integral_rind`, `integrable_rind`. `Measure/AlmostEverywhere`: `ae`,
+`ae_mono`. Quince has no non-negative supermartingale theorem, and no
+random walk. Both prerequisites the row names are present: (b2) is
+`MartingaleConvergence`, and the infinite products are
+`Probability/InfiniteProduct` (`seq_infinite_prod`,
+`seq_infinite_prod_reads_below`). F2 as stated needs the products only
+for (b2c3) below.
+
+**Obstacles.**
+
+- `hfin` and `hone` are both hypotheses. `martingale_convergence` asks
+  `mu U <> infty` for every predicate `U`, measurable or not, and
+  `mu ⊤ = 1` does not give that for non-measurable `U`.
+- `W n x = 0` is decidable, since `stopped_walk` is `nat`-valued; no
+  real-number decision enters the walk.
+- Durrett calls `X_n` a martingale "by Theorem 4.2.9", which is stated
+  for supermartingales; the martingale case applies it to `X` and `−X`
+  (the remark after Theorem 4.2.8, p. 220). L4 proves the property
+  directly instead.
+
+**Split.**
+
+- (b2c1): L1, L2, F1 in `Probability/NonnegSupermartingale.v`.
+  Durrett, Theorem 4.2.12, p. 222.
+- (b2c2): `stopped_walk`, L3 to L5, F2 in `Probability/StoppedWalk.v`.
+  Durrett, Example 4.2.13, p. 222, and Theorem 4.2.9, p. 220.
+- (b2c3), optional: fair coins exist. Take `seq_infinite_prod` over
+  `A := R` with every coordinate measure `pmeasure` of
+  `(dirac 1 + dirac (−1))/2`, `b k ω` true when `0 < ω k`, decided by `Rle_lt_dec`, and
+  `F k` the sets reading coordinates below `k`. `hfair` then follows from
+  `seq_infinite_prod_reads_below` and the product of the first `k + 1`
+  measures. Not typechecked: not attempted, because it needs a finite
+  measure built from two `dirac`s and a filtration of cylinder sets,
+  neither of which Quince has in this shape.
+
+**Faults in the source.** None found.
+
+**Checked against.** Durrett, pp. 220, 222 (rendered pages). The Quince
+declarations named were found by `git grep` at `ff165b0d`; the statements
+typecheck at `2c4ebfcd`, with their proofs `Admitted` unless a proof is
+shown, in a scratch file outside the repository.
+
+## Concentration (a2)
+
+**Statements.**
+
+- F1. Vershynin, Exercise 2.2.8, p. 17. An algorithm returns the correct
+  answer with probability `1/2 + δ`, `δ > 0`; run it `N` times and take
+  the majority vote. For any `ε ∈ (0, 1)`, the answer is correct with
+  probability at least `1 − ε` as long as `N ≥ (1/(2δ²)) ln(1/ε)`.
+- F2. Vershynin, Theorem 2.2.5, p. 17: for independent symmetric
+  Bernoulli `X_1, …, X_N`, `a ∈ R^N` and any `t > 0`,
+  `P{|Σ_{i=1}^N a_i X_i| ≥ t} ≤ 2 exp(−t²/(2‖a‖₂²))`.
+
+Departures, on purpose.
+
+- F1's votes are the indicators `f k ∈ [0, 1]` of wrong answers, in an
+  independent sequence, with `E f k ≤ 1/2 − δ` (Vershynin: correct with
+  probability exactly `1/2 + δ`). Ties count as errors, so the bound is
+  on `P(Σ_{k<N} f k ≥ N/2)`.
+- F2 takes `t ≥ 0` and asks `‖a‖₂ > 0` (the bound is undefined at
+  `a = 0`). It allows `a_i = 0`, which the row's reading through
+  `hoeffding_abs` does not: `hoeffding_abs` needs `a k < b k` for every
+  `k`, so `a_i ≠ 0` for every index of the sequence.
+
+**Route.**
+
+1. L1: `2Nδ² ≥ ln(1/ε)` from the hypothesis on `N`, so
+   `exp(−2Nδ²) ≤ exp(−ln(1/ε)) = ε` (`exp_ln`, `ln_exp`, monotonicity of
+   `exp`).
+2. L2: if `Σ_{k<N} f k ≥ N/2` and `E f k ≤ 1/2 − δ`, then
+   `centred_sum P f N ≥ Nδ`; this is algebra over `sum_range`.
+3. F1: `measure_mono` (with `measurable_ge_event`) and L2 move to the
+   centred event; `hoeffding` with `a k = 0`, `b k = 1` has width `N`, and
+   at `t = Nδ` gives `exp(−2(Nδ)²/N) = exp(−2Nδ²)`; then L1.
+4. F2 by sub-Gaussian sums rather than `hoeffding_abs`, so `a_i = 0` is
+   allowed. `hoeffding_lemma` on `[−1, 1]` gives each `r k` proxy `1`.
+   `subgaussian_scal` gives `a k · r k` proxy `a_k²`.
+   `independent_seq_compose` with `h k y = a k * y` keeps independence.
+   `subgaussian_sum` gives proxy `Σ a_k²`, and `subgaussian_tail_abs`
+   gives the bound.
+
+**Lemmas in build order.** In a section with
+`` `{Univalence} `{ExcludedMiddle} {X : Type} `{IsSigmaAlgebra X} (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P} ``,
+as `Probability/Hoeffding` has, importing it and `Analysis/Ln`.
+
+```coq
+Lemma boosting_exp_le (eps delta N : R) (he : 0 < eps) (hd : 0 < delta)
+  (hN : ln (1 / eps) / (2 * (delta * delta)) ≤ N)
+  : exp (- (2 * (N * (delta * delta)))) ≤ eps.
+
+Lemma majority_centred (f : nat -> X -> R) (delta : R)
+  (he : forall k, expectation P (f k) ≤ 1 / 2 - delta) (N : nat) (x : X)
+  (h : INR N / 2 ≤ sum_range (fun k => f k x) N)
+  : INR N * delta ≤ centred_sum P f N x.
+
+Theorem boosting (f : nat -> X -> R) (hm : forall k, IsMeasurableMap (f k))
+  (hi : IndependentRVSeq P f) (hf : forall k x, (0 ≤ f k x) * (f k x ≤ 1))
+  (delta : R) (hd : 0 < delta) (he : forall k, expectation P (f k) ≤ 1 / 2 - delta)
+  (eps : R) (he0 : 0 < eps) (he1 : eps < 1)
+  (N : nat) (hN : ln (1 / eps) / (2 * (delta * delta)) ≤ INR N)
+  : P (ge_event (fun x => sum_range (fun k => f k x) N) (INR N / 2)) ≤ eps.
+
+Theorem hoeffding_rademacher (r : nat -> X -> R) (hm : forall k, IsMeasurableMap (r k))
+  (hi : IndependentRVSeq P r) (hr : forall k x, (r k x = 1) + (r k x = - 1))
+  (h0 : forall k, expectation P (r k) = 0)
+  (a : nat -> R) (n : nat) (ha : 0 < sum_range (fun k => a k * a k) n) (t : R) (ht : 0 ≤ t)
+  : P (abs_ge_event (fun x => sum_range (fun k => a k * r k x) n) t)
+    ≤ 2 * exp (- (t * t) / (2 * sum_range (fun k => a k * a k) n)).
+```
+
+Tested in floating point: at `δ = 0.1`, `ε = 0.05` the least admissible
+`N` is `150`, and `exp(−2 · 150 · 0.01) = 0.0498 ≤ 0.05`.
+
+**Already in Quince.** `Probability/Hoeffding`: `hoeffding`,
+`hoeffding_abs`, `centred_sum`, `hoeffding_width`, `subgaussian_sum`.
+`Probability/SubGaussian`: `SubGaussian`, `hoeffding_lemma`,
+`subgaussian_scal`, `subgaussian_tail_abs`, `abs_ge_event`.
+`Probability/MarkovIntegral`: `ge_event`, `measurable_ge_event`.
+`Probability/Independence`: `IndependentRVSeq`,
+`independent_seq_compose`. `Measure/MeasureMonotone`: `measure_mono`.
+`Analysis/Ln`: `exp_ln`, `ln_exp`. Quince lacks only F1, F2 and their
+two lemmas.
+
+**Obstacles.** None beyond bookkeeping. `hoeffding`'s width is
+`sum_range (fun k => (1 - 0) * (1 - 0)) N`, which needs rewriting to
+`INR N`.
+
+**Split.** One session.
+
+- (a2): L1, L2, F1, F2 in `Probability/Boosting.v`. Vershynin,
+  Exercise 2.2.8 and Theorem 2.2.5, p. 17.
+
+**Faults in the source.** None found.
+
+**Checked against.** Vershynin, p. 17 (rendered pages). The Quince
+declarations named were found by `git grep` at `ff165b0d`; the statements
+typecheck at `2c4ebfcd`, with their proofs `Admitted` unless a proof is
+shown, in a scratch file outside the repository.
+
+## Concentration (b1b)
+
+**Statements.** van Handel, section 3.2, p. 51; his `{F_k}_{k≤n}` is any
+filtration.
+
+- F1. Lemma 3.7 (Azuma). Suppose that for `k = 1, …, n`: (1) `Δ_k` is
+  `F_k`-measurable and `E[Δ_k | F_{k−1}] = 0`; (2)
+  `E[e^{λΔ_k} | F_{k−1}] ≤ e^{λ²σ_k²/2}` a.s. Then `Σ_{k=1}^n Δ_k` is
+  subgaussian with variance proxy `Σ_{k=1}^n σ_k²`.
+- F2. Corollary 3.9 (Azuma-Hoeffding). Suppose (1) as above, and (2)
+  `A_k, B_k` are `F_{k−1}`-measurable with `A_k ≤ Δ_k ≤ B_k` a.s. Then
+  `Σ Δ_k` is subgaussian with variance proxy
+  `(1/4) Σ_{k=1}^n ‖B_k − A_k‖_∞²`, and for every `t ≥ 0`,
+  `P[Σ_{k=1}^n Δ_k ≥ t] ≤ exp(−2t²/Σ_{k=1}^n ‖B_k − A_k‖_∞²)`.
+- F3. Remark 3.8: `E[e^{λΔ_k} | F_{k−1}] ≤ e^{λ²σ_k²/2}` can hold only if
+  `E[Δ_k | F_{k−1}] = 0`.
+- Definitions: Definition 3.5, p. 48 (`σ²`-subgaussian: `ψ(λ) ≤ λ²σ²/2`
+  for all `λ ∈ R`), with `ψ(λ) := log E[e^{λ(X−EX)}]` from p. 46, and
+  Lemma 3.6 (Hoeffding), p. 48.
+
+Departures, on purpose.
+
+- Quince's index starts at `0`: `D k` is `F (k+1)`-measurable and
+  conditioned on `F k`.
+- The conditional statements are integrals against bounded non-negative
+  `F k`-measurable weights `W`, the form `Probability/MartingaleDifference`'s
+  `cond_hoeffding` uses: `E[W e^{λD}] ≤ e^{λ²s2/2} E[W]`
+  (`CondSubGaussian`). For integrable `e^{λD}` this is equivalent to the
+  a.s. conditional inequality.
+- Quince's `SubGaussian` is uncentred, so it implies mean zero; under
+  (1) that is van Handel's notion.
+- F2 bounds `B_k − A_k ≤ L_k` everywhere, with `L_k` standing for
+  `‖B_k − A_k‖_∞`. It also assumes `A_k`, `B_k` bounded, by `M_k`; van
+  Handel does not, and the route needs it for the orthogonality step.
+
+**Route.**
+
+1. F3. From `e^u ≥ 1 + u`, for `λ > 0`:
+   `λ E[W D] ≤ E[W e^{λD}] − E W ≤ (e^{λ²s2/2} − 1) E W`, with
+   `W = rind A`. Divide by `λ` and let `λ ↓ 0`; since
+   `(e^{λ²s2/2} − 1)/λ → 0`, this gives `E[D 1_A] ≤ 0`. For `λ < 0` the
+   division reverses the inequality and gives `≥ 0`. `D 1_A` is
+   integrable since `|y| ≤ e^y + e^{−y}`, with the hypothesis at
+   `λ = ±1`, `W = 1`. No dominated convergence is needed.
+2. F1, by induction on `n`, as `Azuma.azuma_mgf`:
+   `E e^{λ S_{k+1}} ≤ e^{λ²σ_k²/2} E e^{λ S_k}`. The weight
+   `e^{λ S_k}` is `F k`-measurable but unbounded. Apply `CondSubGaussian`
+   to `W_m = min(e^{λ S_k}, m)` and let `m → ∞` by monotone convergence
+   (`lintegral_sup_seq`), which also gives integrability of
+   `e^{λ S_{k+1}}`.
+3. L1, the conditional Hoeffding lemma with predictable bounds, as
+   `cond_hoeffding` with the chord between `A k x` and `B k x`
+   (`exp_chord`): `e^{λD} ≤ c0 + c1 D`, with `c0`, `c1` bounded
+   `F k`-measurable functions of `A`, `B`. Then `E[W c1 D] = 0` by the
+   step of `orthogonal_of_sets`. `c0 ≤ e^{λ²(B−A)²/8} ≤ e^{λ²L²/8}` by
+   `hoeffding_chord`, which needs `A ≤ 0 ≤ B`: this holds almost
+   everywhere, since on `U = {A > 0} ∈ F k`, `∫ D 1_U = 0` with `D > 0`
+   forces `μ(U) = 0`. Handle `A = B` by shifting `B` to `B + η` and
+   letting `η → 0`, as in (d2)'s L1.
+4. F2: F1 with L1's proxies `L_k²/4`, then `subgaussian_tail`, as
+   `Azuma.azuma_hoeffding`.
+
+**Lemmas in build order.** In a section with
+`` `{Univalence} `{ExcludedMiddle} {X : Type} `{IsSigmaAlgebra X} (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P} (F : nat -> (X -> HProp) -> Type) `{!IsFiltration F} ``,
+as `Probability/Azuma` has; the definition comes first.
+
+```coq
+Definition CondSubGaussian `{Univalence} `{ExcludedMiddle} {X : Type} `{Measurable X}
+  (P : (X -> HProp) -> R) (G : (X -> HProp) -> Type) (D : X -> R) (s2 : R) : Type
+  := forall (lam : R) (W : X -> R), @IsMeasurableMap X R G _ W
+     -> forall c : R, (forall x, (0 ≤ W x) * (W x ≤ c))
+     -> IsIntegrable (pmeasure P) (fun x => W x * exp (lam * D x))
+        * (expectation P (fun x => W x * exp (lam * D x))
+           ≤ exp (lam * lam * s2 / 2) * expectation P W).
+
+Theorem cond_mean_zero (G : (X -> HProp) -> Type) (sG : @IsSigmaAlgebra X G)
+  (sub : forall U, G U -> is_measurable U) (D : X -> R) `{!IsMeasurableMap D} (s2 : R)
+  (h : CondSubGaussian P G D s2) (A : X -> HProp) (gA : G A)
+  : expectation P (fun x => D x * rind A x) = 0.
+
+(* with (D : nat -> X -> R) (mD : forall k, @IsMeasurableMap X R (F (S k)) _ (D k)) *)
+Theorem subgaussian_diff_sum (s2 : nat -> R) (hs : forall k, CondSubGaussian P (F k) (D k) (s2 k))
+  (n : nat)
+  : SubGaussian P (fun x => sum_range (fun k => D k x) n) (sum_range s2 n).
+```
+
+L1 and F2, in a subsection with
+`(A B : nat -> X -> R) (mA : forall k, @IsMeasurableMap X R (F k) _ (A k)) (mB : forall k, @IsMeasurableMap X R (F k) _ (B k)) (hAB : forall k x, (A k x ≤ D k x) * (D k x ≤ B k x)) (L : nat -> R) (hL : forall k x, B k x - A k x ≤ L k) (M : nat -> R) (hM : forall k x, (Rabs (A k x) ≤ M k) * (Rabs (B k x) ≤ M k)) (h0 : forall k U, F k U -> expectation P (fun x => D k x * rind U x) = 0)`.
+
+```coq
+Lemma cond_hoeffding_predictable (k : nat)
+  : CondSubGaussian P (F k) (D k) (L k * L k / 4).
+
+Theorem azuma_predictable_subgaussian (n : nat)
+  : SubGaussian P (fun x => sum_range (fun k => D k x) n) (sum_range (fun k => L k * L k) n / 4).
+
+Theorem azuma_predictable (n : nat) (hw : 0 < sum_range (fun k => L k * L k) n)
+  (t : R) (ht : 0 ≤ t)
+  : P (ge_event (fun x => sum_range (fun k => D k x) n) t)
+    ≤ exp (- (2 * (t * t)) / sum_range (fun k => L k * L k) n).
+```
+
+Test, by hand: constant bounds `A k = a k`, `B k = b k` with
+`L k = b k − a k` make F2 `Azuma.azuma_hoeffding` for the increments of
+a martingale.
+
+**Already in Quince.** `Probability/MartingaleDifference`:
+`cond_hoeffding` (constant bounds), `orthogonal_of_sets`.
+`Probability/Azuma`: `azuma_mgf` (the model for step 2),
+`azuma_subgaussian`, `azuma_hoeffding`. `Probability/McDiarmidIncrement`:
+`mgf_step`, the same step for the Doob martingale only; its header says
+Lemma 3.7 and Corollary 3.9 are "neither ... proved in general here".
+`Analysis/HoeffdingBound`: `exp_chord`, `hoeffding_chord`.
+`Probability/SubGaussian`: `SubGaussian`, `subgaussian_tail`.
+`Measure/Integral`: `lintegral_sup_seq`. Quince lacks the conditional
+sub-Gaussian notion and all three statements.
+
+**Obstacles.**
+
+- A second σ-algebra beside the context's. Bind `G` as
+  `(G : (X -> HProp) -> Type)` with `(sG : @IsSigmaAlgebra X G)`, as
+  `MartingaleDifference` does, so that instance search does not take it
+  for every implicit `is_measurable` (`pitfalls.md`, Instance search:
+  missing or wrong instances).
+- `orthogonal_of_sets` takes `IsLp mu 2 D`; bounded `D` (from `hM`)
+  supplies it.
+- van Handel's Corollary 3.9 applies Lemma 3.6 "conditionally on
+  `F_{k−1}`", which assumes a conditional law. Quince has none, so L1 goes
+  through the chord bound pointwise instead.
+
+**Split.**
+
+- (b1b1): `CondSubGaussian`, F3, F1 in `Probability/AzumaLemma.v`.
+  van Handel, Lemma 3.7 and Remark 3.8, p. 51; Definition 3.5, p. 48.
+- (b1b2): L1, F2 in `Probability/AzumaPredictable.v`. Corollary 3.9,
+  p. 51; Lemma 3.6, p. 48.
+
+**Faults in the source.** A gap in Remark 3.8 (p. 51): it says to
+"consider (E[e^{λΔk} |Fk−1]−1)/λ as λ ↓ 0". That limit gives only
+`E[Δ_k | F_{k−1}] ≤ 0`; equality also needs `λ ↑ 0`, which the hypothesis
+for all `λ ∈ R` supplies. Checked on the rendered p. 51.
+
+**Checked against.** Van Handel, p. 51 (rendered pages), p. 48 (page text).
+The Quince declarations named were found by `git grep` at `ff165b0d`; the
+statements typecheck at `2c4ebfcd`, with their proofs `Admitted` unless a
+proof is shown, in a scratch file outside the repository.
+
+## Concentration (c2)
+
+**Statements.**
+
+- Definitions, Vershynin, Proposition 2.7.1, p. 32: (d) "The MGF of |X|
+  is bounded at some point, namely E exp(|X|/K4) ≤ 2"; (e), when
+  `E X = 0`, `E exp(λX) ≤ exp(K₅²λ²)` for all `|λ| ≤ 1/K₅`. Definition
+  2.7.5, p. 33: `‖X‖_ψ₁ = inf{t > 0 : E exp(|X|/t) ≤ 2}` (2.21).
+- F1. Theorem 2.8.1, p. 36: for `X_1, …, X_N` independent, mean zero and
+  sub-exponential, and every `t ≥ 0`,
+  `P{|Σ_{i=1}^N X_i| ≥ t} ≤ 2 exp[−c min(t²/Σ‖X_i‖_ψ₁², t/max_i ‖X_i‖_ψ₁)]`,
+  with `c > 0` an absolute constant.
+- F2. Theorem 2.8.2, p. 37: with `a ∈ R^N` and `K = max_i ‖X_i‖_ψ₁`,
+  `P{|Σ a_i X_i| ≥ t} ≤ 2 exp[−c min(t²/(K²‖a‖₂²), t/(K‖a‖_∞))]`.
+- F3. Corollary 2.8.3, p. 37:
+  `P{|(1/N) Σ X_i| ≥ t} ≤ 2 exp[−c min(t²/K², t/K) N]`.
+
+Departures, on purpose.
+
+- The constant is explicit, `c = 1/4`; the route proves
+  `exp(−min(t²/(4σ²), t/(2M)))` for each tail.
+- `‖X_i‖_ψ₁` is replaced by any `K_i > 0` with `E exp(|X_i|/K_i) ≤ 2`
+  (`SubExponential`). The bounds increase with each `K_i`, and the
+  infimum (2.21) is attained when it is positive: `exp(|X|/t_n)`
+  increases to `exp(|X|/t*)` as `t_n ↓ t*`, so monotone convergence keeps
+  the bound `2`. Hence the statements at `K_i = ‖X_i‖_ψ₁` are cases; this
+  is the hint's reasoning, not Vershynin's. Quince defines no ψ₁ norm,
+  and the rows need none.
+- F1 asks `σ² = Σ K_i² > 0` and some `M > 0` with `K_i ≤ M` (the
+  `max`), and it is stated over an independent sequence and its first
+  `n` terms.
+- F3 states the average as `(Σ_{k<N} f k)/N`.
+
+**Route.**
+
+1. L1, a numeric inequality: for `0 ≤ s ≤ 1` and `|y| ≤ s u`,
+   `e^y − 1 − y ≤ s²(e^u − 1 − u)`. Proof: `e^y − 1 − y ≤ e^{|y|} − 1 − |y|`,
+   since `sinh a ≥ a`. That function increases in `|y|`, and
+   `φ(s u) ≤ s² φ(u)` for `φ(v) = e^v − 1 − v` holds termwise in the
+   exponential series (`exp_term`, as `Analysis/ExpBernsteinBound` uses
+   it).
+2. L2, (d) ⇒ (e) with `K₅ = K₄ = K`. With `u = |f|/K` and `s = |λ|K ≤ 1`,
+   `e^{λf} ≤ 1 + λf + λ²K²(e^{|f|/K} − 1)`. Take expectations:
+   `≤ 1 + λ²K² ≤ exp(λ²K²)` (`exps_ineq1_le`, as `bernstein_mgf` does).
+   `e^{λf}` is integrable, dominated by `e^{|f|/K}`. Vershynin proves
+   (b) ⇔ (e) only and leaves (d) ⇒ (e) to the equivalences.
+3. L3, scaling: `SubExpMgf f K` gives `SubExpMgf (a f) (|a| K)`, by
+   substituting `λ a` for `λ`.
+4. L4, the sum: `expectation_block_prod` multiplies the bounds, as in
+   `BernsteinInequality.bernstein_mgf_sum`, for `|λ| M ≤ 1`.
+5. F1: `chernoff` at `λ = min(t/(2σ²), 1/M)`. If `λ = t/(2σ²)`, the
+   exponent `−λt + λ²σ²` is `−t²/(4σ²)`. Otherwise `λ = 1/M` and
+   `σ²/M < t/2`, so the exponent is at most `−t/(2M)`. The lower tail
+   follows from `−f`, and the two tails join by `prob_join_le`, as in
+   `subgaussian_tail_abs`.
+6. F2: L2, then L3 with `K_k = |a k| K`, `M = K A`, `σ² = K² Σ a_k²`.
+7. F3: F2 at `a k = 1/N`, `A = 1/N`.
+
+**Lemmas in build order.** L1 and the two definitions come before the
+section; the rest are in a section with
+`` `{Univalence} `{ExcludedMiddle} {X : Type} `{IsSigmaAlgebra X} (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P} ``.
+
+```coq
+Lemma exp_remainder_scale (y u s : R) (hs0 : 0 ≤ s) (hs1 : s ≤ 1) (hy : Rabs y ≤ s * u)
+  : exp y - 1 - y ≤ s * s * (exp u - 1 - u).
+
+Definition SubExponential `{Univalence} `{ExcludedMiddle} {X : Type} `{Measurable X}
+  (P : (X -> HProp) -> R) (f : X -> R) (K : R) : Type
+  := IsIntegrable (pmeasure P) (fun x => exp (Rabs (f x) / K))
+     * (expectation P (fun x => exp (Rabs (f x) / K)) ≤ 2).
+
+Definition SubExpMgf `{Univalence} `{ExcludedMiddle} {X : Type} `{Measurable X}
+  (P : (X -> HProp) -> R) (f : X -> R) (K : R) : Type
+  := forall lam : R, Rabs lam * K ≤ 1
+     -> IsIntegrable (pmeasure P) (fun x => exp (lam * f x))
+        * (expectation P (fun x => exp (lam * f x)) ≤ exp (lam * lam * (K * K))).
+
+Theorem subexp_mgf_of_subexponential (f : X -> R) `{!IsMeasurableMap f} (K : R) (hK : 0 < K)
+  (h : SubExponential P f K) (h0 : expectation P f = 0)
+  : SubExpMgf P f K.
+
+Lemma subexp_mgf_scal (f : X -> R) (K a : R) (h : SubExpMgf P f K)
+  : SubExpMgf P (fun x => a * f x) (Rabs a * K).
+```
+
+L4 and F1's one-sided tail, in a subsection with
+`(f : nat -> X -> R) (hm : forall k, IsMeasurableMap (f k)) (hi : IndependentRVSeq P f) (K : nat -> R) (hK : forall k, 0 ≤ K k) (hf : forall k, SubExpMgf P (f k) (K k))`;
+`sum_range (fun k => K k * K k) n` is `σ²`.
+
+```coq
+Lemma subexp_mgf_sum (n : nat) (M : R) (hM : forall k, (k < n)%nat -> K k ≤ M)
+  (lam : R) (hl : Rabs lam * M ≤ 1)
+  : IsIntegrable (pmeasure P) (fun x => exp (lam * sum_range (fun k => f k x) n))
+    * (expectation P (fun x => exp (lam * sum_range (fun k => f k x) n))
+       ≤ exp (lam * lam * sum_range (fun k => K k * K k) n)).
+
+Theorem bernstein_subexp_tail (n : nat) (hs : 0 < sum_range (fun k => K k * K k) n)
+  (M : R) (hM0 : 0 < M) (hM : forall k, (k < n)%nat -> K k ≤ M) (t : R) (ht : 0 ≤ t)
+  : P (ge_event (fun x => sum_range (fun k => f k x) n) t)
+    ≤ exp (- Rmin (t * t / (4 * sum_range (fun k => K k * K k) n)) (t / (2 * M))).
+```
+
+F1 (both tails), F2 and F3.
+
+```coq
+Theorem bernstein_subexp (f : nat -> X -> R) (hm : forall k, IsMeasurableMap (f k))
+  (hi : IndependentRVSeq P f) (K : nat -> R) (hK : forall k, 0 ≤ K k)
+  (hf : forall k, SubExpMgf P (f k) (K k)) (n : nat)
+  (hs : 0 < sum_range (fun k => K k * K k) n) (M : R) (hM0 : 0 < M)
+  (hM : forall k, (k < n)%nat -> K k ≤ M) (t : R) (ht : 0 ≤ t)
+  : P (abs_ge_event (fun x => sum_range (fun k => f k x) n) t)
+    ≤ 2 * exp (- Rmin (t * t / (4 * sum_range (fun k => K k * K k) n)) (t / (2 * M))).
+
+Theorem bernstein_subexp_weighted (f : nat -> X -> R) (hm : forall k, IsMeasurableMap (f k))
+  (hi : IndependentRVSeq P f) (K : R) (hK : 0 < K) (hf : forall k, SubExponential P (f k) K)
+  (h0 : forall k, expectation P (f k) = 0) (a : nat -> R) (n : nat)
+  (ha : 0 < sum_range (fun k => a k * a k) n) (A : R) (hA0 : 0 < A)
+  (hA : forall k, (k < n)%nat -> Rabs (a k) ≤ A) (t : R) (ht : 0 ≤ t)
+  : P (abs_ge_event (fun x => sum_range (fun k => a k * f k x) n) t)
+    ≤ 2 * exp (- Rmin (t * t / (4 * (K * K) * sum_range (fun k => a k * a k) n))
+                      (t / (2 * K * A))).
+
+Corollary bernstein_subexp_average (f : nat -> X -> R) (hm : forall k, IsMeasurableMap (f k))
+  (hi : IndependentRVSeq P f) (K : R) (hK : 0 < K) (hf : forall k, SubExponential P (f k) K)
+  (h0 : forall k, expectation P (f k) = 0) (N : nat) (hN : (0 < N)%nat) (t : R) (ht : 0 ≤ t)
+  : P (abs_ge_event (fun x => sum_range (fun k => f k x) N / INR N) t)
+    ≤ 2 * exp (- (Rmin (t * t / (4 * (K * K))) (t / (2 * K)) * INR N)).
+```
+
+Tested in floating point:
+
+- L1 on a grid of `s ∈ [0, 1]`, `u ∈ [0, 10)` and `y = ±su`, with no
+  violation.
+- L2 on `X = E − 1`, `E ~ Exp(1)`. Here `E exp(|X|/K) = 2` at
+  `K ≈ 1.531`, and the ratio `E e^{λX}/exp(λ²K²)`, with
+  `E e^{λX} = e^{−λ}/(1 − λ)`, is at most `1` on `|λ| ≤ 1/K` (maximum `1`
+  at `λ = 0`).
+- F3 against F2: at `a k = 1/N` the minimum is
+  `N · min(t²/(4K²), t/(2K))`.
+
+**Already in Quince.** `Probability/BernsteinInequality`:
+`bernstein_mgf_sum` (the model for L4), `bernstein_mgf`.
+`Probability/IndependentBlock`: `expectation_block_prod`, `block_prod`.
+`Probability/SubGaussian`: `chernoff`, `measurable_exp_scal`,
+`abs_ge_event`, `subgaussian_tail_abs` (the model for joining tails).
+`Probability/ProbabilityMeasure`: `prob_join_le`.
+`Probability/LebesgueExpectation`: `expectation`, `expectation_mono`,
+`expectation_const`. `Analysis/ExpSeries`: `exp_term`.
+`Analysis/ExpModel`: `exps_ineq1_le`. `Reals/MinMax`: `Rmin`.
+
+What Quince lacks: Quince has no sub-exponential variables and no `ψ₁`
+norm. A search at `2c4ebfcd` for "sub-exponential", "subexponential",
+"psi_1", "ψ₁" and "orlicz" in `theories/` finds nothing relevant. Row
+(c), `Probability/BernsteinInequality`, is the bounded case: it bounds
+`|X| ≤ K` and uses `E X²`, and it supplies the proof pattern but no
+definition this row can reuse. The definitions are therefore part of
+this row, sub-node (c2a). With them the row is not blocked.
+
+**Obstacles.**
+
+- `/ K` at `K = 0` is junk in Quince's field, so `SubExponential` is
+  used only with `0 < K`. `SubExpMgf` is written `Rabs lam * K ≤ 1` so
+  that `K = 0` (the scaled variable `0 · f`) is allowed.
+- Defining `‖X‖_ψ₁` itself would need the completeness axiom and the
+  attainment argument above; nothing here needs it.
+
+**Split.**
+
+- (c2a): L1, `SubExponential`, `SubExpMgf`, L2, L3 in
+  `Probability/SubExponential.v` (L1 may go to `Analysis/` as
+  `ExpRemainder.v`). Vershynin, Proposition 2.7.1, p. 32, and
+  Definition 2.7.5, p. 33.
+- (c2b): L4, F1 to F3 in `Probability/BernsteinSubExp.v`. Vershynin,
+  Theorems 2.8.1, p. 36, and 2.8.2 and Corollary 2.8.3, p. 37.
+
+**Faults in the source.**
+
+- Definition 2.7.5, p. 33, defines `‖X‖_ψ₁` as "the smallest K3 in
+  property 3". The properties are labelled a–e, and (2.21) is property
+  (d)'s `K₄`, not (c)'s `K₃`. Read "the smallest `K₄` in property (d)".
+  Checked on the rendered p. 33.
+- In the proof of b ⇒ e, p. 32, the step
+  `E exp(λX) ≤ 1 + Σ_{p≥2} (λp)^p/(p/e)^p` bounds `λ^p E[X^p]` by
+  `(λp)^p`. For `λ < 0` and odd `p` that fails: the left side can be
+  positive while the right side is negative. Replace `λ` by `|λ|`
+  (`|λ^p E[X^p]| ≤ |λ|^p E|X|^p ≤ (|λ|p)^p`); the conclusion stands for
+  `|eλ| ≤ 1/2`. Checked on the rendered p. 32. The route above does not
+  use this proof.
+
+**Checked against.** Vershynin, pp. 31–33, 36–37 (rendered pages). The
+Quince declarations named were found by `git grep` at `ff165b0d`; the
+statements typecheck at `2c4ebfcd`, with their proofs `Admitted` unless a
+proof is shown, in a scratch file outside the repository.
+
+## Concentration (d2)
+
+**Statements.** van Handel, Theorem 3.11 (McDiarmid), p. 52: for
+`X_1, …, X_n` independent, `f(X_1, …, X_n)` is subgaussian with variance
+proxy `(1/4) Σ_{k=1}^n ‖D_k f‖_∞²`, and
+`P[f(X_1, …, X_n) − Ef(X_1, …, X_n) ≥ t] ≤ e^{−2t²/Σ_{k=1}^n ‖D_k f‖_∞²}`.
+`D_i f` is the discrete derivative, defined on the same page.
+
+- F1. The sub-Gaussian form with bounded differences `c_i ≥ 0`, any of
+  which may be `0`.
+- F2. Its tail, for `Σ_{i<n} c_i² > 0` and `t ≥ 0`.
+- F3. The degenerate case `Σ_{i<n} c_i² = 0`: the deviation is `0`
+  everywhere. van Handel's tail reads `e^{−2t²/0}` there, so F3 is this
+  hint's reading of it.
+
+Departures, on purpose. The statements use `Probability/McDiarmidSharp`'s
+setting: an independent sequence in a measurable space `Z`, and `g`
+reading coordinates below `n` with bounded differences `c i` in place of
+`‖D_i f‖_∞`. `c i ≥ 0` need not be assumed, since `gc` at `y = y'`
+gives it (L2).
+
+**Route.** The present files stay untouched; the row takes a limit.
+
+1. L1: if `a ≤ φ(η)` for every `η > 0` and `φ` is continuous at `0`,
+   then `a ≤ φ(0)` (by `Rle_of_le_plus` and continuity).
+2. L2, compiled: `0 ≤ c i`.
+3. F1. For `η > 0`, `c + η` satisfies `gc` and `hc`, so
+   `mcdiarmid_subgaussian` gives proxy `Σ (c_k + η)²/4`. Take `z0` from
+   `probability_merely`, as `mcdiarmid` does, since `SubGaussian` is a
+   proposition. For each `λ`, integrability comes from any `η`, and the
+   bound from L1 with
+   `φ(η) = exp(λ² (Σ_{k<n} (c_k + η)²/4)/2)`, continuous by
+   `continuity_exp` and `continuity_pt_comp`.
+4. F2: F1 and `subgaussian_tail`, as `mcdiarmid_at`.
+5. F3: every `c_k` with `k < n` is `0`, so `bounded_diff` makes `g`
+   constant on sequences; the deviation is `g − E g = 0`
+   (`expectation_const`).
+6. An alternative, not taken: generalise `hoeffding_lemma` to `a ≤ b`
+   and remove `hc` from the sections of `McDiarmidIncrement` and
+   `McDiarmidSharp`. That edits two present files and their callers.
+
+**Lemmas in build order.** L1 comes before the section; the section has
+`McDiarmidSharp`'s context without `hc`:
+`` `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X} (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P} {Z : Type} `{IsSigmaAlgebra Z} (f : nat -> X -> Z) (hm : forall k, IsMeasurableMap (f k)) (hi : IndependentSeq P f) (n : nat) (c : nat -> R) (g : (nat -> Z) -> R) (mg : IsMeasurableMap g) (gn : ...) (gc : ...) ``,
+with the same local instances (`measurable_seq` and the rest).
+
+```coq
+Lemma le_of_forall_shift (a : R) (phi : R -> R) (hc : continuity_pt phi 0)
+  (h : forall eta, 0 < eta -> a ≤ phi eta)
+  : a ≤ phi 0.
+
+Lemma bounded_diff_nonneg (z0 : Z) (i : nat) : 0 ≤ c i.
+Proof.
+  pose proof (gc i (fun _ => z0) (fun _ => z0) (fun _ _ => idpath)) as q.
+  assert (e : g (fun _ => z0) - g (fun _ => z0) = 0) by cring_paths.
+  rewrite e, Rabs_R0 in q. exact q.
+Qed.
+
+Theorem mcdiarmid_subgaussian_nonneg
+  : SubGaussian P (deviation P f g) (sum_range (fun k => c k * c k) n / 4).
+
+Theorem mcdiarmid_nonneg (hw : 0 < sum_range (fun k => c k * c k) n) (t : R) (ht : 0 ≤ t)
+  : P (ge_event (deviation P f g) t) ≤ exp (- (2 * (t * t)) / sum_range (fun k => c k * c k) n).
+
+Theorem deviation_zero_of_width (hw : sum_range (fun k => c k * c k) n = 0) (x : X)
+  : deviation P f g x = 0.
+```
+
+**Already in Quince.** `Probability/McDiarmidSharp`:
+`mcdiarmid_subgaussian` (it takes `hc : forall k, 0 < c k` and a point
+`z0`), `mcdiarmid`, `mcdiarmid_at`. `Probability/McDiarmid`: `deviation`
+(another `deviation` exists in `MDP/SampleComplexity` and
+`Probability/EtemadiBounds`; import the right one).
+`Analysis/BoundedDifferences`: `bounded_diff`.
+`Probability/ProbabilityMeasure`: `probability_merely`.
+`Probability/SubGaussian`: `subgaussian_tail`. `Reals/Inequalities`:
+`Rle_of_le_plus`. `Analysis/ExpDerivative`: `continuity_exp`.
+`Probability/LebesgueExpectation`: `expectation_const`. Where the
+positivity enters: `McDiarmidIncrement`'s `increment_subgaussian` calls
+`hoeffding_lemma`, which takes `a < b`, on the interval
+`[a, a + c k]` that `BoundedOscillation.oscillation_interval` returns
+(and that one needs no positivity).
+
+**Obstacles.** None beyond L1's continuity argument. Name the new file
+so that `deviation` resolves to `McDiarmid`'s.
+
+**Split.** One session.
+
+- (d2): L1, L2, F1 to F3 in `Probability/McDiarmidNonneg.v`. van Handel,
+  Theorem 3.11, p. 52.
+
+**Faults in the source.** None found.
+
+**Checked against.** Van Handel, p. 52 (rendered pages). The Quince
+declarations named were found by `git grep` at `ff165b0d`; the statements
+typecheck at `2c4ebfcd`, with their proofs `Admitted` unless a proof is
+shown, in a scratch file outside the repository.
+
+## Concentration (d3)
+
+**Statements.**
+
+- F1. van Handel, Problem 3.6, p. 53: for the bin packing Problem 2.3,
+  `P[|B_n − EB_n| ≥ t] ≤ 2e^{−2t²/n}`.
+- Problem 2.3, p. 20, defines `B_n`: `X_1, …, X_n` are i.i.d. with values
+  in `[0, 1]`, item sizes in bins of size `1`, and `B_n = f(X_1, …, X_n)`
+  is the minimal number of bins needed to store the packages.
+
+Departures, on purpose. The sizes form an independent sequence; F1 does
+not use identical distribution. Each size is clamped into `[0, 1]`
+before packing (`clamp01`), so `bins_needed` is defined on every real
+sequence, and it agrees with `B_n` on sizes in `[0, 1]`. F1 asks
+`n ≥ 1` and `t ≥ 0`.
+
+**Route.** Prove the combinatorics first, then McDiarmid with `c_i = 1`.
+
+1. `fits_in n x k` says some assignment `σ` puts items `i < n` into bins
+   `σ i < k` with every load at most `1`. It is a proposition (`merely`),
+   decidable by `ExcludedMiddle`, and true at `k = n` (L1: one item to a
+   bin, clamped sizes `≤ 1`). `bins_needed n x` is the least such `k`, by
+   `minimal_n`, with `minimal_n_is_minimal` for its minimality.
+2. L2: `bins_needed` reads only the first `n` sizes.
+3. L3: changing size `i` raises the count by at most one. Take an
+   optimal packing for `y'` with `k'` bins and move item `i` into the new
+   bin `k'`. The other loads only drop, since clamped sizes are
+   non-negative, so `y` fits in `k' + 1` bins. If `i ≥ n`, L2 gives
+   equality.
+4. L4: L3 both ways gives `|B(y) − B(y')| ≤ 1`.
+5. L5, measurability, the main work. Since `fits_in` is monotone in `k`
+   and `bins_needed ≤ n`, `bins_needed n y = Σ_{k<n} 1[¬ fits_in n y k]`.
+   Each `{y : fits_in n y k}` is a finite union over the assignments
+   `{0, …, n−1} → {0, …, k−1}` of finite intersections of the sets
+   `{y : Σ_{i∈S} clamp01 (y i) ≤ 1}`, each measurable through the
+   coordinate maps of `measurable_seq`. To make the union visibly finite,
+   restate `fits_in` over assignments coded by `c < k^n`, or over
+   `Fin n → Fin k`, and prove it equivalent to the `σ` form.
+6. F1: `mcdiarmid_subgaussian` with `c i = 1` (width `Σ_{k<n} 1 = n`),
+   then `subgaussian_tail_abs` with proxy `n/4`:
+   `2 exp(−t²/(2 · n/4)) = 2 exp(−2t²/n)`. (d2) is not needed, since
+   every `c i = 1 > 0`.
+
+**Lemmas in build order.** The definitions and L1 to L4 need only
+`ExcludedMiddle`; L5 and F1 are in a section with `McDiarmidSharp`'s
+context and local instances.
+
+```coq
+Definition clamp01 (y : R) : R := Rmax 0 (Rmin 1 y).
+
+Definition bin_load (n : nat) (sigma : nat -> nat) (x : nat -> R) (j : nat) : R
+  := sum_range (fun i => match dec (sigma i = j) with inl _ => clamp01 (x i) | inr _ => 0 end) n.
+
+Example bin_load_empty (sigma : nat -> nat) (x : nat -> R) (j : nat) : bin_load 0 sigma x j = 0
+  := idpath.
+
+Definition fits_in (n : nat) (x : nat -> R) (k : nat) : Type
+  := merely {sigma : nat -> nat & ((forall i, (i < n)%nat -> (sigma i < k)%nat)
+                                   * (forall j, bin_load n sigma x j ≤ 1))%type}.
+
+Lemma fits_in_self (n : nat) (x : nat -> R) : fits_in n x n.
+
+Definition bins_needed `{ExcludedMiddle} (n : nat) (x : nat -> R) : nat
+  := (minimal_n (fits_in n x) (fun k => LEM _ _) (tr (n; fits_in_self n x))).1.
+
+Lemma bins_needed_reads_below (n : nat) (y y' : nat -> R)
+  (h : forall j, (j < n)%nat -> y j = y' j)
+  : bins_needed n y = bins_needed n y'.
+
+Lemma bins_needed_change (n i : nat) (y y' : nat -> R) (h : forall j, j <> i -> y j = y' j)
+  : (bins_needed n y <= S (bins_needed n y'))%nat.
+
+Lemma bins_needed_diff (n i : nat) (y y' : nat -> R) (h : forall j, j <> i -> y j = y' j)
+  : Rabs (INR (bins_needed n y) - INR (bins_needed n y')) ≤ 1.
+
+Lemma measurable_bins_needed (n : nat) : IsMeasurableMap (fun y : nat -> R => INR (bins_needed n y)).
+
+Theorem bin_packing_concentration (f : nat -> X -> R) (hm : forall k, IsMeasurableMap (f k))
+  (hi : IndependentSeq P f) (n : nat) (hn : (0 < n)%nat) (t : R) (ht : 0 ≤ t)
+  : P (abs_ge_event (deviation P f (fun y => INR (bins_needed n y))) t)
+    ≤ 2 * exp (- (2 * (t * t)) / INR n).
+```
+
+Test: `bins_needed` uses `ExcludedMiddle` and does not compute; the test
+is `bin_load_empty` above, by `idpath`.
+
+**Already in Quince.** `Probability/McDiarmidSharp`:
+`mcdiarmid_subgaussian`. `Probability/McDiarmid`: `deviation`.
+`Probability/SubGaussian`: `subgaussian_tail_abs`, `abs_ge_event`.
+`Combinatorics/BoundedSearch`: `minimal_n`, `minimal_n_is_minimal`.
+`Reals/MinMax`: `Rmin`, `Rmax`. `Measure/SequenceSigma`: the
+`measurable_seq` instance used as a local instance in `McDiarmidSharp`.
+`Hierarchy/RangeSum`: `sum_range`. Quince has no bin packing.
+
+**Obstacles.**
+
+- L5 is the hard step. A union over `σ : nat -> nat` is not finitely
+  indexed, so the restatement over coded assignments in step 5 comes
+  first.
+- `fits_in` needs `%type` around its product inside `{ & }`. Under
+  `hierarchy_scope`, `*` is `Mult` and the definition fails with "Cannot
+  infer the implicit parameter Mult" (met while typechecking).
+- `bins_needed` is not computable; examples about it must be proved, not
+  computed.
+
+**Split.**
+
+- (d3a): `clamp01`, `bin_load`, `fits_in`, `bins_needed`, L1 to L4 in
+  `Probability/BinPacking.v`. van Handel, Problem 2.3, p. 20.
+- (d3b): the coded restatement, L5 and F1 in
+  `Probability/BinPackingConcentration.v`. Problem 3.6, p. 53.
+
+**Faults in the source.** None found.
+
+**Checked against.** Van Handel, pp. 20, 53 (rendered pages). The Quince
+declarations named were found by `git grep` at `ff165b0d`; the statements
+typecheck at `2c4ebfcd`, with their proofs `Admitted` unless a proof is
+shown, in a scratch file outside the repository.
