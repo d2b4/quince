@@ -23,6 +23,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import FinSets Operations Notations Subsets Projective List.
+From Quince.Combinatorics Require Import ListSum.
 From Quince.Reals Require Import Axioms Ring.
 From Quince.Algebra Require Import FreeModule.
 From Quince.Topology Require Import Space FilterLimit Compact.
@@ -58,7 +59,7 @@ Section HalfIntegral.
 
   Lemma ishalfpartitionof_on (K : M -> HProp) (t : list (I * (M -> R)))
     (hb : forall e, InList e t -> IsHalfBumpIn psi Vc (Uc (fst e)) (snd e))
-    (h1 : forall p, K p -> sum_list (fun e => snd e p) t = 1)
+    (h1 : forall p, K p -> list_sum (list_map (fun e => snd e p) t) = 1)
     (w : hform) (hw : IsSupp w K)
     : IsPart w t.
   Proof.

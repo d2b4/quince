@@ -24,6 +24,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Universes.TruncType.
 From Quince.Hierarchy Require Import FinSets Operations Notations Subsets List.
+From Quince.Combinatorics Require Import ListSum.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import FreeModule.
@@ -51,12 +52,12 @@ Section Sweep.
   Example half_sweep_nil (h : M -> R) : half_sweep h nil = nil := idpath.
 
   Lemma half_sweep_zero (h : M -> R) (l : list J) (z : M) (hz : h z = 0)
-    : sum_list (fun e => snd e z) (half_sweep h l) = 0.
+    : list_sum (list_map (fun e => snd e z) (half_sweep h l)) = 0.
   Proof.
     induction l as [| j m IH] in h, hz |- *.
     - reflexivity.
-    - change (h z * g j z + sum_list (fun e => snd e z)
-                (half_sweep (fun z => h z * (1 - g j z)) m) = 0).
+    - change (h z * g j z + list_sum (list_map (fun e => snd e z)
+                (half_sweep (fun z => h z * (1 - g j z)) m)) = 0).
       rewrite (IH (fun z => h z * (1 - g j z))).
       + rewrite hz. ring_paths.
       + cbn beta. rewrite hz. ring_paths.
@@ -65,12 +66,12 @@ Section Sweep.
   (** Where one [g] of the list is [1], the sum is all of [h]. *)
   Theorem half_sweep_sum (h : M -> R) (l : list J) (z : M) (j : J) (ij : InList j l)
     (h1 : g j z = 1)
-    : sum_list (fun e => snd e z) (half_sweep h l) = h z.
+    : list_sum (list_map (fun e => snd e z) (half_sweep h l)) = h z.
   Proof.
     induction l as [| k m IH] in h, ij |- *.
     - destruct ij.
-    - change (h z * g k z + sum_list (fun e => snd e z)
-                (half_sweep (fun z => h z * (1 - g k z)) m) = h z).
+    - change (h z * g k z + list_sum (list_map (fun e => snd e z)
+                (half_sweep (fun z => h z * (1 - g k z)) m)) = h z).
       destruct ij as [p | ij].
       + destruct p. rewrite h1, (half_sweep_zero (fun z => h z * (1 - g k z)) m z).
         * ring_paths.
@@ -142,7 +143,7 @@ Section Partition.
         & prod (forall e, InList e t -> prod (Bump (Uc (fst e)) (snd e))
                   (merely {c : vec & {r : R & prod (prod (0 < r) (subset (half_ball c r) (Vc (fst e))))
                      (prod (Sel (fst e) c r) (forall z, ~ image (fst e) c r z -> snd e z = 0))}}))
-            (forall p, K p -> sum_list (fun e => snd e p) t = 1)}.
+            (forall p, K p -> list_sum (list_map (fun e => snd e p) t) = 1)}.
   Proof.
     assert (oS : forall d : half_selection Sel, is_open (sel_set d)).
     { intro d. exact (hchart_open_preimage (IsHalfChart := hatlas_chart d.1) _ (near_open _ _)). }
@@ -190,7 +191,7 @@ Section Partition.
   Theorem half_partition_exists (K : M -> HProp) (cK : IsCompact K)
     : merely {t : list (I * (M -> R))
         & prod (forall e, InList e t -> Bump (Uc (fst e)) (snd e))
-            (forall p, K p -> sum_list (fun e => snd e p) t = 1)}.
+            (forall p, K p -> list_sum (list_map (fun e => snd e p) t) = 1)}.
   Proof.
     refine (Trunc_functor (-1) (fun c => (c.1; (fun e ie => fst (fst c.2 e ie), snd c.2)))
               (half_partition_on K cK (fun _ _ _ => Unit) _)).

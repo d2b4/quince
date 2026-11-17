@@ -1,14 +1,12 @@
-(** Finite sums of multiples of a top form, in one chart. Two helpers over lists,
-    [sum_list_ext_in] and [sum_list_swap]; the multiple by a function, with its support and
-    its reading; and [chart_integral_sum], the integral of a sum of multiples as the sum of their
+(** Finite sums of multiples of a top form, in one chart: the multiple by a function, with
+    its support and its reading; and [chart_integral_sum], the integral of a sum of multiples as the sum of their
     integrals, Michor's step exchanging [∫] and [Σ_β].
 
     Original, over [Differential/ChartIntegral]. Michor, *Topics in Differential Geometry*
     (2008), author's PDF, 10.3 (p. 125).
 
     Contents:
-    1. Sums over a list
-    2. Multiples of a form
+    1. Multiples of a form
 
     Layer: Differential.
 
@@ -17,6 +15,7 @@
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Universes.TruncType
   Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets Operations Notations Subsets Projective List.
+From Quince.Combinatorics Require Import ListSum.
 From Quince.Reals Require Import Axioms Derived Ring Order.
 From Quince.Algebra Require Import FreeModule.
 From Quince.Topology Require Import Space.
@@ -29,26 +28,7 @@ Local Open Scope hierarchy_scope.
 
 #[local] Existing Instance measurable_R.
 
-(** * 1. Sums over a list *)
-
-Lemma sum_list_ext_in {J : Type} (c d : J -> R) (l : list J)
-  (h : forall j, InList j l -> c j = d j) : sum_list c l = sum_list d l.
-Proof.
-  induction l as [| j l IH].
-  - reflexivity.
-  - change (c j + sum_list c l = d j + sum_list d l).
-    rewrite (h j (inl idpath)), (IH (fun a ia => h a (inr ia))). reflexivity.
-Qed.
-
-Lemma sum_list_swap {J K : Type} (c : J -> K -> R) (l : list J) (m : list K)
-  : sum_list (fun j => sum_list (c j) m) l = sum_list (fun k => sum_list (fun j => c j k) l) m.
-Proof.
-  induction l as [| j l IH].
-  - exact (sum_list_zero m)^.
-  - change (sum_list (c j) m + sum_list (fun j => sum_list (c j) m) l
-            = sum_list (fun k => c j k + sum_list (fun j => c j k) l) m).
-    rewrite IH. exact (sum_list_plus _ _ m)^.
-Qed.
+(** * 1. Multiples of a form *)
 
 Section ChartSum.
 
@@ -110,9 +90,9 @@ Section ChartSum.
     (hi : forall j, InList j l
           -> IsIntegrable (lebesgue_vec n) (fun y => rind (Vc i) y * top (mult (s j) a) i y))
     : IsIntegrable (lebesgue_vec n)
-        (fun y => rind (Vc i) y * top (mult (fun p => sum_list (fun j => s j p) l) a) i y)
-      * (cint (mult (fun p => sum_list (fun j => s j p) l) a) i
-         = sum_list (fun j => cint (mult (s j) a) i) l).
+        (fun y => rind (Vc i) y * top (mult (fun p => list_sum (list_map (fun j => s j p) l)) a) i y)
+      * (cint (mult (fun p => list_sum (list_map (fun j => s j p) l)) a) i
+         = list_sum (list_map (fun j => cint (mult (s j) a) i) l)).
   Proof.
     induction l as [| j l IH].
     - assert (e : (fun y => rind (Vc i) y * top (mult (fun _ => 0) a) i y) = fun _ => 0)
@@ -127,17 +107,17 @@ Section ChartSum.
     - destruct (IH (fun b ib => hi b (inr ib))) as [il el].
       pose proof (hi j (inl idpath)) as ij.
       assert (e : (fun y => rind (Vc i) y
-                     * top (mult (fun p => s j p + sum_list (fun b => s b p) l) a) i y)
+                     * top (mult (fun p => s j p + list_sum (list_map (fun b => s b p) l)) a) i y)
                   = fun y => rind (Vc i) y * top (mult (s j) a) i y
-                     + rind (Vc i) y * top (mult (fun p => sum_list (fun b => s b p) l) a) i y)
+                     + rind (Vc i) y * top (mult (fun p => list_sum (list_map (fun b => s b p) l)) a) i y)
         by exact (path_forall _ _ (integrand_plus _ _ a i)).
       split.
       + change (IsIntegrable (lebesgue_vec n) (fun y => rind (Vc i) y
-                     * top (mult (fun p => s j p + sum_list (fun b => s b p) l) a) i y)).
+                     * top (mult (fun p => s j p + list_sum (list_map (fun b => s b p) l)) a) i y)).
         rewrite e. exact (integrable_plus _ _ _).
       + change (integral (lebesgue_vec n) (fun y => rind (Vc i) y
-                     * top (mult (fun p => s j p + sum_list (fun b => s b p) l) a) i y)
-                = cint (mult (s j) a) i + sum_list (fun b => cint (mult (s b) a) i) l).
+                     * top (mult (fun p => s j p + list_sum (list_map (fun b => s b p) l)) a) i y)
+                = cint (mult (s j) a) i + list_sum (list_map (fun b => cint (mult (s b) a) i) l)).
         rewrite e, <- el. exact (integral_plus _ _ _).
   Qed.
 

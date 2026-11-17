@@ -100,25 +100,6 @@ reading lists of sections 22–32, with proof ideas, are under
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-**S24-9.** `Differential/LabelSum` defines `sum_list c l`, the sum of `c` over a
-list of reals, as `fold_right (fun j acc => c j + acc) 0 l`, beside
-`Combinatorics/ListSum`'s `list_sum`, whose `list_sum (list_map c l)` is the same sum
-(equal by induction on `l`). Its laws restate `Combinatorics/ListSumMap`'s at `R`:
-`sum_list_zero`, `sum_list_plus` and `sum_list_mult_r` (LabelSum) are
-`list_sum_map_zero`, `list_sum_map_plus` and `list_sum_map_mult_r`, and
-`sum_list_ext_in` (`Differential/ChartSum`) is `list_sum_map_ext`; only
-`sum_list_swap` (ChartSum), the exchange of two sums, has no general form. Twelve
-`Differential/` files use `sum_list`: ChartSum, DiffeoManifoldIntegral, HalfIntegral,
-HalfPartition, HalfPartitionIntegral, LabelSum, PartitionCover, PartitionExists,
-PartitionIntegral, PartitionValue, StokesHalfReading and StokesManifold. What fixing
-it gains: one sum over a list, so the partition-of-unity integrals of section 24 can
-use every `ListSumMap` law, and a new law is proved once. What builds on it: the
-integrals of compactly supported forms on manifolds, with and without boundary, and
-Stokes's theorem on manifolds. Fix, in one batch: prove the exchange of two sums as
-`list_sum_map_swap` in `Combinatorics/ListSumMap`, over any commutative semiring;
-replace `sum_list c l` by `list_sum (list_map c l)` in the twelve files, and its five
-lemmas by `ListSumMap`'s; delete them and `sum_list` from LabelSum and ChartSum.
-
 **S23-9.** `Differential/FundamentalLemma`'s `sq_eq_zero`, `x * x = 0 -> x = 0` on
 `R`, is `Hierarchy/OrderedSquares`'s `square_zero` at `R`, an ordered field
 (`Reals/Axioms`'s `R_ordered_field`); it is proved again from `Rabs` and `Rsqr_pos`.

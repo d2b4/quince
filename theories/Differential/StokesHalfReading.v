@@ -24,6 +24,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import FinSets Operations Notations Subsets List Projective.
+From Quince.Combinatorics Require Import ListSum.
 From Quince.Reals Require Import Axioms Ring Derived Order Inequalities MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import FreeModule.
@@ -444,7 +445,7 @@ Section StokesReading.
     pose (lab := fun _ : vec * R => tt).
     pose (T := half_sweep lab (ball_g a) (fun _ => 1) l).
     (* The sum over a part of [T], as a multiple of [a]. *)
-    pose (S := fun (T' : list (Unit * (vec -> R))) (y : vec) => sum_list (fun e => snd e y) T').
+    pose (S := fun (T' : list (Unit * (vec -> R))) (y : vec) => list_sum (list_map (fun e => snd e y) T')).
     assert (key : forall T' : list (Unit * (vec -> R)), (forall e, InList e T' -> InList e T)
               -> prod (IsSmoothOn full (S T')) (Multiple a (S T'))).
     { induction T' as [| e T' IH]; intro sub.

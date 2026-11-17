@@ -22,6 +22,7 @@
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Universes.TruncType
   Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets Operations Notations Subsets Projective List.
+From Quince.Combinatorics Require Import ListSum ListSumMap.
 From Quince.Reals Require Import Axioms Derived Ring Order.
 From Quince.Algebra Require Import FreeModule.
 From Quince.Topology Require Import Space Compact.
@@ -50,10 +51,10 @@ Section PartitionIntegral.
   (** A chart with a bump inside it, each; on [w], their sum acts as [1]. *)
   Definition IsPartitionOf (w : manifold_form psi Vc n) (t : list (I * (M -> R))) : Type
     := (forall e, InList e t -> IsBumpIn psi Vc (Uc (fst e)) (snd e))
-       * (forall p v, sum_list (fun e => snd e p) t * w p v = w p v).
+       * (forall p v, list_sum (list_map (fun e => snd e p) t) * w p v = w p v).
 
   Definition partition_integral (w : manifold_form psi Vc n) (t : list (I * (M -> R))) : R
-    := sum_list (fun e => cint (mult (snd e) w) (fst e)) t.
+    := list_sum (list_map (fun e => cint (mult (snd e) w) (fst e)) t).
 
   (** [w] vanishes off a compact set. *)
   Definition IsCompactlySupported (w : manifold_form psi Vc n) : Type
@@ -97,12 +98,12 @@ Section PartitionIntegral.
     (hs : IsSmoothForm Uc phi psi Vc w) (hc : IsCompactlySupported w) (f : M -> R) (i : I)
     (hb : IsBumpIn psi Vc (Uc i) f) {K : Type} (s : K -> M -> R) (l : list K)
     (hf : forall b, InList b l -> IsSmoothFunction psi Vc (s b))
-    (h1 : forall p v, sum_list (fun b => s b p) l * w p v = w p v)
-    : cint (mult f w) i = sum_list (fun b => cint (mult (s b) (mult f w)) i) l.
+    (h1 : forall p v, list_sum (list_map (fun b => s b p) l) * w p v = w p v)
+    : cint (mult f w) i = list_sum (list_map (fun b => cint (mult (s b) (mult f w)) i) l).
   Proof.
-    assert (e : mult (fun p => sum_list (fun b => s b p) l) (mult f w) = mult f w).
+    assert (e : mult (fun p => list_sum (list_map (fun b => s b p) l)) (mult f w) = mult f w).
     { apply path_forall; intro p. apply path_forall; intro v.
-      change (sum_list (fun b => s b p) l * (f p * w p v) = f p * w p v).
+      change (list_sum (list_map (fun b => s b p) l) * (f p * w p v) = f p * w p v).
       refine (_ @ ap (fun r => f p * r) (h1 p v)). ring_paths. }
     refine ((ap (fun u => cint u i) e)^ @ snd (chart_integral_sum Uc phi psi Vc s (mult f w) i l (fun b ib => _))).
     rewrite (mform_mult_comm psi Vc (s b) f w).
@@ -115,7 +116,7 @@ Section PartitionIntegral.
   Lemma chart_integral_split (w : manifold_form psi Vc n) (hs : IsSmoothForm Uc phi psi Vc w)
     (hc : IsCompactlySupported w) (f : M -> R) (i : I) (hb : IsBumpIn psi Vc (Uc i) f)
     (t : list (I * (M -> R))) (ht : IsPartitionOf w t)
-    : cint (mult f w) i = sum_list (fun e => cint (mult (snd e) (mult f w)) i) t.
+    : cint (mult f w) i = list_sum (list_map (fun e => cint (mult (snd e) (mult f w)) i) t).
   Proof.
     exact (chart_integral_split_family w hs hc f i hb snd t
              (fun b ib => fst (fst (fst ht b ib))) (snd ht)).
@@ -162,11 +163,11 @@ Section PartitionIntegral.
     (t : list (I * (M -> R))) (ht : IsPartitionOf w t)
     : partition_integral w t = cint w i.
   Proof.
-    assert (e : mult (fun p => sum_list (fun e => snd e p) t) w = w).
+    assert (e : mult (fun p => list_sum (list_map (fun e => snd e p) t)) w = w).
     { apply path_forall; intro p. apply path_forall; intro v. exact (snd ht p v). }
     refine (_ @ ap (fun u => cint u i) e).
     refine (_ @ (snd (chart_integral_sum Uc phi psi Vc snd w i t (fun b ib => _)))^).
-    - refine (sum_list_ext_in _ _ t (fun b ib => _)).
+    - refine (list_sum_map_ext _ _ t (fun b ib => _)).
       refine (chart_integral_transition Uc phi psi Vc _ (ismanifoldform_mult psi Vc _ w hw) _ i _ ho
                 (issmoothform_mult Uc phi psi Vc _ (fst (fst (fst ht b ib))) w hs)).
       pose proof (snd (fst ht b ib)) as bb. strip_truncations. destruct bb as [C [[_ sC] hC]].

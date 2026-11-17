@@ -21,6 +21,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Universes.TruncType.
 From Quince.Hierarchy Require Import FinSets Operations Notations Subsets Projective List.
+From Quince.Combinatorics Require Import ListSum ListSumMap.
 From Quince.Reals Require Import Axioms Derived Ring Order.
 From Quince.Algebra Require Import FreeModule.
 From Quince.Topology Require Import Space FilterLimit Compact.
@@ -89,28 +90,28 @@ Section TwoPartitions.
     (ho : IsOrientationPreserving Uc phi psi Vc Uc' phi' psi' Vc' F hF)
     (t : list (I * (M -> R))) (u : list (J * (N -> R)))
     (ht : forall e, InList e t -> IsBumpIn psi Vc (Uc (fst e)) (snd e))
-    (ht1 : forall q v, sum_list (fun e => snd e (G q)) t * w q v = w q v)
+    (ht1 : forall q v, list_sum (list_map (fun e => snd e (G q)) t) * w q v = w q v)
     (hu : IsPartitionOf Uc' psi' Vc' w u)
     : partition_integral Uc phi psi Vc (pb w) t = partition_integral Uc' phi' psi' Vc' w u.
   Proof.
     pose proof (issmoothform_pullback Uc phi psi Vc Uc' phi' psi' Vc' F hF w hw hs) as hsp.
     unfold partition_integral.
-    rewrite (sum_list_ext_in _ (fun e => sum_list (fun b =>
-               cint (mult (fun p => snd b (F p)) (mult (snd e) (pb w))) (fst e)) u) t
+    rewrite (list_sum_map_ext _ (fun e => list_sum (list_map (fun b =>
+               cint (mult (fun p => snd b (F p)) (mult (snd e) (pb w))) (fst e)) u)) t
                (fun e ie => chart_integral_split_family Uc phi psi Vc (pb w) hsp hcp (snd e) (fst e)
                               (ht e ie) (fun b p => snd b (F p)) u
                               (fun b ib => issmoothfunction_compose Uc phi psi Vc Uc' phi' psi' Vc' F hF
                                              (snd b) (fst (fst (fst hu b ib))))
                               (fun p v => snd hu (F p) _))).
-    rewrite (sum_list_ext_in _ (fun b => sum_list (fun e =>
-               cint' (mult' (fun q => snd e (G q)) (mult' (snd b) w)) (fst b)) t) u
+    rewrite (list_sum_map_ext _ (fun b => list_sum (list_map (fun e =>
+               cint' (mult' (fun q => snd e (G q)) (mult' (snd b) w)) (fst b)) t)) u
                (fun b ib => chart_integral_split_family Uc' phi' psi' Vc' w hs hc (snd b) (fst b)
                               (fst hu b ib) (fun e q => snd e (G q)) t
                               (fun e ie => issmoothfunction_compose Uc' phi' psi' Vc' Uc phi psi Vc G hG
                                              (snd e) (fst (fst (ht e ie))))
                               ht1)).
-    refine (sum_list_swap _ t u @ _).
-    refine (sum_list_ext_in _ _ u (fun b ib => sum_list_ext_in _ _ t (fun e ie => _))).
+    refine (list_sum_map_swap _ t u @ _).
+    refine (list_sum_map_ext _ _ u (fun b ib => list_sum_map_ext _ _ t (fun e ie => _))).
     rewrite (mform_mult_comm psi' Vc' (fun q => snd e (G q)) (snd b) w).
     exact (chart_integral_product w hw hs ho _ _ _ _ (ht e ie) (fst hu b ib)).
   Qed.

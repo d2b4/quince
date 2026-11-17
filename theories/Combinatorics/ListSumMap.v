@@ -1,16 +1,17 @@
 (** Sums of mapped lists: extensionality under membership, and under a
     semiring the sum of a pointwise sum, of a scalar multiple and of a
-    constant map, under a ring the sum of a negation and of a
-    pointwise difference, and under an ordered ring the order laws:
-    a sum is monotone in the terms on the list, non-negative when they
-    are, at least each listed term when they are non-negative, and at
-    most the length times a bound of the terms.
+    constant map, and the exchange of two sums; under a ring the sum of
+    a negation and of a pointwise difference; and under an ordered ring
+    the order laws: a sum is monotone in the terms on the list,
+    non-negative when they are, at least each listed term when they are
+    non-negative, and at most the length times a bound of the terms.
 
     Original. The statement shapes are Mathlib's [List.sum_map_add],
     [List.sum_map_mul_left], [List.sum_replicate] (with
-    [List.map_const']), [List.sum_le_sum], [List.sum_nonneg],
-    [List.single_le_sum] and [List.sum_le_length_nsmul];
-    the ring statements are their analogues for negation and difference.
+    [List.map_const']), [Finset.sum_comm], [List.sum_le_sum],
+    [List.sum_nonneg], [List.single_le_sum] and
+    [List.sum_le_length_nsmul]; the ring statements are their analogues
+    for negation and difference.
 
     Contents:
     1. Extensionality
@@ -82,6 +83,17 @@ Section SemiRing.
   Qed.
 
 End SemiRing.
+
+(** Two sums over lists exchanged, Mathlib's [Finset.sum_comm] for lists. *)
+Lemma list_sum_map_swap {A : Type} `{IsSemiRing A} {X Y : Type}
+  (c : X -> Y -> A) (l : list X) (m : list Y)
+  : list_sum (list_map (fun x => list_sum (list_map (c x) m)) l)
+    = list_sum (list_map (fun y => list_sum (list_map (fun x => c x y) l)) m).
+Proof.
+  induction l as [| x l IH].
+  - exact (list_sum_map_zero m)^.
+  - exact (ap (plus _) IH @ (list_sum_map_plus (c x) _ m)^).
+Qed.
 
 (** * 3. Sums under a ring *)
 

@@ -1556,7 +1556,8 @@ place of Michor's `fₖ(x)/2`, bound `N₀ + k + 1`) and
 `smooth_partition_of_unity`: `f k` is the bump of `bump_cover` at
 `Some`, `0` at `None`; each `ρₖ` is `0` or `IsBumpIn (W j)`, and
 `IsLocallySumOne ρ`). (c2c3) landed the same day:
-`Differential/LabelSum` (`sum_list` over Hierarchy/List; `label_mask α j
+`Differential/LabelSum` (a sum over a list, since S24-9's fix
+`Combinatorics/ListSum`'s `list_sum` of a `list_map`; `label_mask α j
 k`, `1` when `α k = Some j`, equality on `J` by `LEM`; `label_list α N`,
 the labels below `N` each once, kept by testing `label_count l i = 0`;
 `label_sum`, `Σ_{j ∈ l} Σ_{k < N} [α k = j] c k = Σ_{k < N} c k`, by
@@ -1567,7 +1568,7 @@ induction on `N`, so no exchange of sums) and
 needed; the closed set is the complement of `Topology/Interior.interior`
 of `{φ_j = 0}`, since one built from `neighborhood` lands a universe too
 high; `smooth_partition_of_unity_cover` with `IsLocallySumOneOn`, the
-hint's statement above with `sum_list` for `fold_right`). (d) was split
+hint's statement above with a sum over a list for `fold_right`). (d) was split
 the same day into (d1) derivations and chart derivations, (d2) Hadamard's
 lemma and locality, (d3) `tangent_space_chart`, (d4) cotangent spaces and
 vector fields, and (d1) landed: `Differential/Tangent` (`IsDerivationAt`

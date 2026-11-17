@@ -27,6 +27,7 @@ From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Universes.
   Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets Operations Notations Orders Subsets RangeSum
   Projective List.
+From Quince.Combinatorics Require Import ListSum.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
 From Quince.Algebra Require Import FreeModule.
 From Quince.Topology Require Import Space FilterLimit Base Compact Interior.
@@ -48,7 +49,7 @@ Section Cover.
   Definition IsLocallySumOneOn {J : Type} (rho : J -> M -> R) : Type
     := forall x, merely {O : M -> HProp & {l : list J & (is_open O * O x
          * (forall j y, O y -> ~ InList j l -> rho j y = 0)
-         * (forall y, O y -> sum_list (fun j => rho j y) l = 1))%type}}.
+         * (forall y, O y -> list_sum (list_map (fun j => rho j y) l) = 1))%type}}.
 
   Example islocallysumoneon_unit : IsLocallySumOneOn (fun (_ : Unit) (_ : M) => 1).
   Proof.
@@ -166,7 +167,7 @@ Section Cover.
       + destruct p. destruct (R1_neq_R0 (c^ @ label_count_not_in _ i nl)).
       + rewrite (label_delta_neq i j np). ring_paths.
     - refine (_ @ h1 y oy).
-      refine (ap (fun g => sum_list g (label_list a N))
+      refine (ap (fun g => list_sum (list_map g (label_list a N)))
                 (path_forall _ _ (fun j => cover_fun_eq j O N hz y oy)) @ _).
       apply label_sum. intros k hk. pose proof (hl k hk) as c. pose proof (ha k) as b. revert c b.
       destruct (a k) as [i |]; intros c b; [exact c | exact (b y)].

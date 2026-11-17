@@ -1,20 +1,16 @@
-(** Sums over a list of reals, and labels: for [α : nat -> option J]
-    with equality on the set [J] decided by [ExcludedMiddle],
-    [label_mask α j k] is [1] when [α k = Some j] and [0] otherwise,
-    and [label_list α N] lists the labels of [0, ..., N - 1], each once
-    ([label_list_spec]). Summing [Σ_{k < N, α k = j} c k] over that list
-    gives [Σ_{k < N} c k] ([label_sum]). Michor's re-indexing of a
-    partition of unity by its cover (Differential/PartitionCover) rests
-    on it. Examples: sums over a list compute, and the labels [0, 0]
-    give the list [0].
+(** Labels: for [α : nat -> option J] with equality on the set [J]
+    decided by [ExcludedMiddle], [label_mask α j k] is [1] when
+    [α k = Some j] and [0] otherwise, and [label_list α N] lists the
+    labels of [0, ..., N - 1], each once ([label_list_spec]). Summing
+    [Σ_{k < N, α k = j} c k] over that list, as [Combinatorics/ListSum]'s
+    [list_sum] of a [list_map], gives [Σ_{k < N} c k] ([label_sum]).
+    Michor's re-indexing of a partition of unity by its cover
+    (Differential/PartitionCover) rests on it. Example: the labels
+    [0, 0] give the list [0].
 
     Original, for Michor, *Topics in Differential Geometry* (AMS
     Graduate Studies in Mathematics 93, 2008), author's PDF, the end of
     the proof of Theorem 1.5 (p. 5).
-
-    Contents:
-    1. Sums over a list
-    2. Labels and the list of labels below [N]
 
     Layer: Differential.
 
@@ -22,42 +18,12 @@
 
 From HoTT Require Import Basics Types ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders RangeSum List.
+From Quince.Combinatorics Require Import ListSum ListSumMap.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
 
 Local Open Scope hierarchy_scope.
 
-(** * 1. Sums over a list *)
-
-Definition sum_list {J : Type} (c : J -> R) (l : list J) : R
-  := fold_right (fun j acc => c j + acc) 0 l.
-
-Example sum_list_two : sum_list (fun k : nat => 1) (cons 0%nat (cons 1%nat nil)) = 1 + (1 + 0)
-  := idpath.
-
-Lemma sum_list_zero {J : Type} (l : list J) : sum_list (fun _ => 0) l = 0.
-Proof.
-  induction l as [| j l IH]; [reflexivity |].
-  change (0 + sum_list (fun _ => 0) l = 0). rewrite IH. ring_paths.
-Qed.
-
-Lemma sum_list_plus {J : Type} (c d : J -> R) (l : list J)
-  : sum_list (fun j => c j + d j) l = sum_list c l + sum_list d l.
-Proof.
-  induction l as [| j l IH]; [change (0 = 0 + 0); ring_paths |].
-  change (c j + d j + sum_list (fun j => c j + d j) l
-          = (c j + sum_list c l) + (d j + sum_list d l)).
-  rewrite IH. ring_paths.
-Qed.
-
-Lemma sum_list_mult_r {J : Type} (c : J -> R) (r : R) (l : list J)
-  : sum_list (fun j => c j * r) l = sum_list c l * r.
-Proof.
-  induction l as [| j l IH]; [change (0 = 0 * r); ring_paths |].
-  change (c j * r + sum_list (fun j => c j * r) l = (c j + sum_list c l) * r).
-  rewrite IH. ring_paths.
-Qed.
-
-(** * 2. Labels and the list of labels below [N] *)
+(** * The list of labels below [N] *)
 
 Section Labels.
 
@@ -88,7 +54,7 @@ Section Labels.
   Qed.
 
   (** How often [i] occurs in [l]. *)
-  Definition label_count (l : list J) (i : J) : R := sum_list (label_delta i) l.
+  Definition label_count (l : list J) (i : J) : R := list_sum (list_map (label_delta i) l).
 
   Lemma label_count_not_in (l : list J) (i : J) (n : ~ InList i l) : label_count l i = 0.
   Proof.
@@ -150,17 +116,17 @@ Section Labels.
   Lemma label_sum (a : nat -> option J) (c : nat -> R) (l : list J) (N : nat)
     (hc : forall k, (k < N)%nat
             -> match a k with Some i => label_count l i = 1 | None => c k = 0 end)
-    : sum_list (fun j => sum_range (fun k => label_mask a j k * c k) N) l = sum_range c N.
+    : list_sum (list_map (fun j => sum_range (fun k => label_mask a j k * c k) N) l) = sum_range c N.
   Proof.
-    induction N as [| N IH]; [exact (sum_list_zero l) |].
-    change (sum_list (fun j => sum_range (fun k => label_mask a j k * c k) N
-                               + label_mask a j N * c N) l = sum_range c N + c N).
-    rewrite sum_list_plus, (IH (fun k hk => hc k (leq_succ_r hk))), sum_list_mult_r.
+    induction N as [| N IH]; [exact (list_sum_map_zero l) |].
+    change (list_sum (list_map (fun j => sum_range (fun k => label_mask a j k * c k) N
+                               + label_mask a j N * c N) l) = sum_range c N + c N).
+    rewrite list_sum_map_plus, (IH (fun k hk => hc k (leq_succ_r hk))), list_sum_map_mult_r.
     pose proof (hc N (leq_refl _)) as h. unfold label_mask. revert h.
     destruct (a N) as [i |]; intro h.
     - change (sum_range c N + label_count l i * c N = sum_range c N + c N).
       rewrite h. ring_paths.
-    - rewrite h, sum_list_zero. ring_paths.
+    - rewrite h, list_sum_map_zero. ring_paths.
   Qed.
 
 End Labels.

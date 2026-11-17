@@ -20,6 +20,7 @@
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Universes.TruncType
   Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets Operations Notations Subsets Projective RangeSum List.
+From Quince.Combinatorics Require Import ListSum.
 From Quince.Reals Require Import Axioms Derived Ring Order.
 From Quince.Algebra Require Import FreeModule.
 From Quince.Topology Require Import Space FilterLimit Compact Interior.
@@ -103,17 +104,17 @@ Section Exists.
 
   Lemma bump_list_sum (rho : nat -> M -> R)
     (hb : forall k, (forall z, rho k z = 0) + {j : I & IsBumpIn psi Vc (Uc j) (rho k)}) (N : nat)
-    (p : M) : sum_list (fun e => snd e p) (bump_list rho hb N) = sum_range (fun m => rho m p) N.
+    (p : M) : list_sum (list_map (fun e => snd e p) (bump_list rho hb N)) = sum_range (fun m => rho m p) N.
   Proof.
     induction N as [| N IH].
     - reflexivity.
-    - change (sum_list (fun e => snd e p) (match hb N with
+    - change (list_sum (list_map (fun e => snd e p) (match hb N with
                         | inl _ => bump_list rho hb N
                         | inr b => cons (b.1, rho N) (bump_list rho hb N)
-                        end) = sum_range (fun m => rho m p) N + rho N p).
+                        end)) = sum_range (fun m => rho m p) N + rho N p).
       destruct (hb N) as [z | b].
       + rewrite IH, (z p). ring_paths.
-      + change (rho N p + sum_list (fun e => snd e p) (bump_list rho hb N)
+      + change (rho N p + list_sum (list_map (fun e => snd e p) (bump_list rho hb N))
                 = sum_range (fun m => rho m p) N + rho N p).
         rewrite IH. ring_paths.
   Qed.
@@ -122,7 +123,7 @@ Section Exists.
   Theorem exists_partition_on (K : M -> HProp) (cK : IsCompact K)
     : merely {t : list (I * (M -> R))
         & ((forall e, InList e t -> IsBumpIn psi Vc (Uc (fst e)) (snd e))
-           * (forall p, K p -> sum_list (fun e => snd e p) t = 1))%type}.
+           * (forall p, K p -> list_sum (list_map (fun e => snd e p) t) = 1))%type}.
   Proof.
     pose proof (smooth_partition_of_unity Uc phi psi Vc Uc
                   (fun i => chart_open_dom (IsChart := atlas_chart i)) atlas_cover) as c.
@@ -145,7 +146,7 @@ Section Exists.
 
   Lemma ispartitionof_on (K : M -> HProp) (t : list (I * (M -> R)))
     (hb : forall e, InList e t -> IsBumpIn psi Vc (Uc (fst e)) (snd e))
-    (h1 : forall p, K p -> sum_list (fun e => snd e p) t = 1)
+    (h1 : forall p, K p -> list_sum (list_map (fun e => snd e p) t) = 1)
     (w : manifold_form psi Vc n) (hw : IsSupportedIn psi Vc w K)
     : IsPart w t.
   Proof.

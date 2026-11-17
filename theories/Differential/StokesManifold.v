@@ -28,6 +28,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import FinSets Operations Notations Subsets Projective List RangeSum.
+From Quince.Combinatorics Require Import ListSum ListSumMap.
 From Quince.Reals Require Import Axioms Ring Inequalities.
 From Quince.Algebra Require Import FreeModule.
 From Quince.Tensor Require Import WedgeOne.
@@ -107,7 +108,7 @@ Section StokesManifold.
     rewrite (half_integral_eq Uc phi psi Vc a ha sa ca ho t ht'),
       (half_integral_eq Uc phi psi Vc b hb sb cb ho t ht).
     unfold half_partition_integral.
-    exact (sum_list_ext_in _ _ t (fun x _ => half_chart_integral_mult_ext a b _ e _)).
+    exact (list_sum_map_ext _ _ t (fun x _ => half_chart_integral_mult_ext a b _ e _)).
   Qed.
 
   Lemma manifold_integral_congr (a b : manifold_form theta cod n) (e : a = b)
@@ -286,12 +287,12 @@ Section StokesManifold.
     := idpath.
 
   Lemma partial_sum_value (w : hform) (L : list (I * (M -> R))) (i : I) (y : vec) (v : Fin n -> vec)
-    : partial_sum w L i y v = sum_list (fun e => snd e (psi i y)) L * w i y v.
+    : partial_sum w L i y v = list_sum (list_map (fun e => snd e (psi i y)) L) * w i y v.
   Proof.
     induction L as [|e L' IH].
     - change (0 = 0 * w i y v :> R). ring_paths.
     - change (snd e (psi i y) * w i y v + partial_sum w L' i y v
-              = (snd e (psi i y) + sum_list (fun e => snd e (psi i y)) L') * w i y v).
+              = (snd e (psi i y) + list_sum (list_map (fun e => snd e (psi i y)) L')) * w i y v).
       rewrite IH. ring_paths.
   Qed.
 

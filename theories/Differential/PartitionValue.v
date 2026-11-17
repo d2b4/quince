@@ -23,6 +23,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import Operations Notations List.
+From Quince.Combinatorics Require Import ListSum ListSumMap.
 From Quince.Reals Require Import Axioms.
 From Quince.Differential Require Import LabelSum ChartSum.
 
@@ -35,25 +36,25 @@ Section PartitionValue.
   (** * 1. The double sum *)
 
   Definition partition_value (w : F) (t : list (I * B)) : R
-    := sum_list (fun e => cint (mult (snd e) w) (fst e)) t.
+    := list_sum (list_map (fun e => cint (mult (snd e) w) (fst e)) t).
 
   (** Michor's double sum: every multiple of [w] by a bump splits over a partition [P] of
       [w], and the integral of a product of two bumps has one value through both charts. *)
   Theorem partition_value_unique (Bump : I -> B -> Type) (w : F) (P : list (I * B) -> Type)
     (bump : forall s, P s -> forall e, InList e s -> Bump (fst e) (snd e))
     (split : forall f i, Bump i f -> forall s, P s
-             -> cint (mult f w) i = sum_list (fun e => cint (mult (snd e) (mult f w)) i) s)
+             -> cint (mult f w) i = list_sum (list_map (fun e => cint (mult (snd e) (mult f w)) i) s))
     (swap : forall f g i j, Bump i f -> Bump j g
             -> cint (mult g (mult f w)) i = cint (mult f (mult g w)) j)
     (t u : list (I * B)) (ht : P t) (hu : P u)
     : partition_value w t = partition_value w u.
   Proof.
     unfold partition_value.
-    rewrite (sum_list_ext_in _ _ t (fun e ie => split _ _ (bump t ht e ie) u hu)).
-    rewrite (sum_list_ext_in _ (fun b => sum_list (fun e => cint (mult (snd e) (mult (snd b) w)) (fst b)) t) u
+    rewrite (list_sum_map_ext _ _ t (fun e ie => split _ _ (bump t ht e ie) u hu)).
+    rewrite (list_sum_map_ext _ (fun b => list_sum (list_map (fun e => cint (mult (snd e) (mult (snd b) w)) (fst b)) t)) u
                (fun b ib => split _ _ (bump u hu b ib) t ht)).
-    refine (sum_list_swap _ t u @ _).
-    refine (sum_list_ext_in _ _ u (fun b ib => sum_list_ext_in _ _ t (fun e ie => _))).
+    refine (list_sum_map_swap _ t u @ _).
+    refine (list_sum_map_ext _ _ u (fun b ib => list_sum_map_ext _ _ t (fun e ie => _))).
     exact (swap _ _ _ _ (bump t ht e ie) (bump u hu b ib)).
   Qed.
 
@@ -66,7 +67,7 @@ Section PartitionValue.
          -> cint (mult (snd e) c) (fst e) = cint (mult (snd e) a) (fst e) + cint (mult (snd e) b) (fst e))
     : partition_value c t = partition_value a t + partition_value b t.
   Proof.
-    unfold partition_value. rewrite <- sum_list_plus. exact (sum_list_ext_in _ _ t h).
+    unfold partition_value. rewrite <- list_sum_map_plus. exact (list_sum_map_ext _ _ t h).
   Qed.
 
   (** * 2. The value every partition gives *)

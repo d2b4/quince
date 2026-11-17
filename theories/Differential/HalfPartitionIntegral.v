@@ -27,6 +27,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import FinSets Operations Notations Subsets Projective List.
+From Quince.Combinatorics Require Import ListSum ListSumMap.
 From Quince.Reals Require Import Axioms Ring.
 From Quince.Algebra Require Import FreeModule.
 From Quince.Topology Require Import Space Compact.
@@ -123,9 +124,9 @@ Section HalfPartitionIntegral.
   (** In one chart, the integral of a sum of multiples is the sum of their integrals. *)
   Lemma half_chart_integral_sum {J : Type} (s : J -> M -> R) (a : hform) (i : I) (l : list J)
     (hi : forall j, InList j l -> Int (mult (s j) a) i)
-    : Int (mult (fun p => sum_list (fun j => s j p) l) a) i
-      * (cint (mult (fun p => sum_list (fun j => s j p) l) a) i
-         = sum_list (fun j => cint (mult (s j) a) i) l).
+    : Int (mult (fun p => list_sum (list_map (fun j => s j p) l)) a) i
+      * (cint (mult (fun p => list_sum (list_map (fun j => s j p) l)) a) i
+         = list_sum (list_map (fun j => cint (mult (s j) a) i) l)).
   Proof.
     induction l as [| j l IH].
     - assert (e : (fun y => rind (half_interior (Vc i)) y * top (mult (fun _ => 0) a) i y)
@@ -142,24 +143,24 @@ Section HalfPartitionIntegral.
     - destruct (IH (fun b ib => hi b (inr ib))) as [il el].
       pose proof (hi j (inl idpath)) as ij.
       assert (e : (fun y => rind (half_interior (Vc i)) y
-                     * top (mult (fun p => s j p + sum_list (fun b => s b p) l) a) i y)
+                     * top (mult (fun p => s j p + list_sum (list_map (fun b => s b p) l)) a) i y)
                   = fun y => rind (half_interior (Vc i)) y * top (mult (s j) a) i y
                      + rind (half_interior (Vc i)) y
-                       * top (mult (fun p => sum_list (fun b => s b p) l) a) i y).
+                       * top (mult (fun p => list_sum (list_map (fun b => s b p) l)) a) i y).
       { apply path_forall; intro y.
         change (rind (half_interior (Vc i)) y
-                  * ((s j (psi i y) + sum_list (fun b => s b (psi i y)) l) * top a i y)
+                  * ((s j (psi i y) + list_sum (list_map (fun b => s b (psi i y)) l)) * top a i y)
                 = rind (half_interior (Vc i)) y * (s j (psi i y) * top a i y)
                   + rind (half_interior (Vc i)) y
-                    * (sum_list (fun b => s b (psi i y)) l * top a i y)).
+                    * (list_sum (list_map (fun b => s b (psi i y)) l) * top a i y)).
         ring_paths. }
       split.
       + change (IsIntegrable (lebesgue_vec n.+1) (fun y => rind (half_interior (Vc i)) y
-                     * top (mult (fun p => s j p + sum_list (fun b => s b p) l) a) i y)).
+                     * top (mult (fun p => s j p + list_sum (list_map (fun b => s b p) l)) a) i y)).
         rewrite e. exact (integrable_plus _ _ _).
       + change (integral (lebesgue_vec n.+1) (fun y => rind (half_interior (Vc i)) y
-                     * top (mult (fun p => s j p + sum_list (fun b => s b p) l) a) i y)
-                = cint (mult (s j) a) i + sum_list (fun b => cint (mult (s b) a) i) l).
+                     * top (mult (fun p => s j p + list_sum (list_map (fun b => s b p) l)) a) i y)
+                = cint (mult (s j) a) i + list_sum (list_map (fun b => cint (mult (s b) a) i) l)).
         rewrite e, <- el. exact (integral_plus _ _ _).
   Qed.
 
@@ -167,10 +168,10 @@ Section HalfPartitionIntegral.
 
   Definition IsHalfPartitionOf (w : hform) (t : list (I * (M -> R))) : Type
     := prod (forall e, InList e t -> Bump (Uc (fst e)) (snd e))
-         (forall i y v, Vc i y -> sum_list (fun e => snd e (psi i y)) t * w i y v = w i y v).
+         (forall i y v, Vc i y -> list_sum (list_map (fun e => snd e (psi i y)) t) * w i y v = w i y v).
 
   Definition half_partition_integral (w : hform) (t : list (I * (M -> R))) : R
-    := sum_list (fun e => cint (mult (snd e) w) (fst e)) t.
+    := list_sum (list_map (fun e => cint (mult (snd e) w) (fst e)) t).
 
   Example ishalfpartitionof_nil : IsHalfPartitionOf (fun _ _ _ => 0) nil.
   Proof.
@@ -183,15 +184,15 @@ Section HalfPartitionIntegral.
   (** A sum of multiples that fixes [w] on the chart's image splits a multiple of it. *)
   Lemma half_chart_integral_split (w : hform) (hs : IsSHF w) (hc : IsCS w) (f : M -> R) (i : I)
     (hb : Bump (Uc i) f) (t : list (I * (M -> R))) (ht : IsHalfPartitionOf w t)
-    : cint (mult f w) i = sum_list (fun e => cint (mult (snd e) (mult f w)) i) t.
+    : cint (mult f w) i = list_sum (list_map (fun e => cint (mult (snd e) (mult f w)) i) t).
   Proof.
     refine (_ @ snd (half_chart_integral_sum snd (mult f w) i t (fun b ib => _))).
     - apply half_chart_integral_ext. intros y vy.
       change (f (psi i y) * top w i y
-              = sum_list (fun e => snd e (psi i y)) t * (f (psi i y) * top w i y)).
+              = list_sum (list_map (fun e => snd e (psi i y)) t) * (f (psi i y) * top w i y)).
       refine ((ap (fun r => f (psi i y) * r) (snd ht i y _ vy))^ @ _).
-      change (f (psi i y) * (sum_list (fun e => snd e (psi i y)) t * top w i y)
-              = sum_list (fun e => snd e (psi i y)) t * (f (psi i y) * top w i y)).
+      change (f (psi i y) * (list_sum (list_map (fun e => snd e (psi i y)) t) * top w i y)
+              = list_sum (list_map (fun e => snd e (psi i y)) t) * (f (psi i y) * top w i y)).
       ring_paths.
     - rewrite (hform_mult_comm (snd b) f w).
       refine (integrable_half_bump f _ i
@@ -241,10 +242,10 @@ Section HalfPartitionIntegral.
     (ht : IsHalfPartitionOf w t)
     : half_partition_integral w t = cint w i.
   Proof.
-    refine (_ @ half_chart_integral_ext (mult (fun p => sum_list (fun e => snd e p) t) w) w i
+    refine (_ @ half_chart_integral_ext (mult (fun p => list_sum (list_map (fun e => snd e p) t)) w) w i
                   (fun y vy => snd ht i y _ vy)).
     refine (_ @ (snd (half_chart_integral_sum snd w i t (fun b ib => _)))^).
-    - refine (sum_list_ext_in _ _ t (fun b ib => _)).
+    - refine (list_sum_map_ext _ _ t (fun b ib => _)).
       refine (half_chart_integral_transition Uc phi psi Vc _
                 (ishalfform_mult Uc phi psi Vc _ w hw)
                 (issmoothhalfform_mult psi Vc _ (fst (fst (fst ht b ib))) w hs) _ i _ ho).
