@@ -33,7 +33,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Fin Operations Notations Orders Subsets.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import FreeModule.
 From Quince.Analysis Require Import OpenVec OpenSubsets VectorBounds Sqrt.

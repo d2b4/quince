@@ -34,7 +34,7 @@
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice
  CompleteLattice Subsets.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Archimedean
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Archimedean
   Completeness.
 From Quince.Numbers Require Import Linarith.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal ExtendedSeries

@@ -33,14 +33,13 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets
-  Projective.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
+  Projective CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Measure Require Import ExtendedArith SigmaAlgebra MeasurableMap Borel
   ExtendedReal ExtendedSeries ExtendedToReal Measure SigmaFinite MeasurableReal
   MeasurableExtended Integral IndicatorReal WithDensity SigmaFiniteWeight
   LebesgueDecompositionFinite.
-From Stdlib Require Import Setoid Morphisms Ring.
 
 Local Open Scope hierarchy_scope.
 
@@ -76,7 +75,7 @@ Section RadonNikodym.
     pose proof (fun U => sf_weight_nonneg mu em U) as w0.
     rewrite (lintegral_with_density mu (sf_weight mu em) w0 (fun x => of_real (h x * rind U x))).
     unfold with_density. apply (ap (lintegral mu)). apply path_forall. intros x.
-    rewrite (of_real_mult_nonneg _ _ (w0 x)). apply ap. ring_paths.
+    rewrite (of_real_mult_nonneg _ _ (w0 x)). apply ap. cring_paths.
   Qed.
 
   Theorem lebesgue_decomposition `{HasTrChoice 0 nat}

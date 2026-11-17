@@ -33,13 +33,12 @@
     docs/sources/licenses/FormalML.md. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Orders.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
+From Quince.Hierarchy Require Import Operations Notations Orders CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Continuity RealPower PowerContinuity Young.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal Measure MeasurableReal
   IntegralScaling Integrable IntegralLinear.
-From Stdlib Require Import Setoid Morphisms Ring Field.
 
 Local Open Scope hierarchy_scope.
 
@@ -209,7 +208,7 @@ Section Lp.
 
   Theorem lp_norm_one (f : X -> R) : lp_norm 1 f = integral mu (fun x => Rabs (f x)).
   Proof.
-    unfold lp_norm. pose proof Rlt_0_1. assert (q : / 1 = (1 : R)) by field_lra.
+    unfold lp_norm. pose proof Rlt_0_1. assert (q : / 1 = (1 : R)) by cfield_lra.
     rewrite q, (power_one _ (lp_integral_nonneg 1 f)). exact (lp_integral_one f).
   Qed.
 

@@ -25,8 +25,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle.
-From Quince.Hierarchy Require Import Fin Operations Notations Projective.
-From Quince.Reals Require Import Axioms Derived Ring Inequalities.
+From Quince.Hierarchy Require Import Fin Operations Notations Projective CRingTactic.
+From Quince.Reals Require Import Axioms Derived Inequalities.
 From Quince.LinearAlgebra Require Import PermSum.
 From Quince.Topology Require Import CompactBox.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ProductSigma ExtendedReal
@@ -87,6 +87,6 @@ Example lebesgue_vec_unit_square `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0
 Proof.
   rewrite (lebesgue_vec_box 2 _ _ (fun _ => Rlt_le_incl _ _ Rlt_0_1)).
   refine (ap of_real (_ : prod_fin 2 (fun _ => 1 - 0) = (1 : R)) @ _).
-  - change ((1 * (1 - 0)) * (1 - 0) = (1 : R)). ring_paths.
+  - change ((1 * (1 - 0)) * (1 - 0) = (1 : R)). cring_paths.
   - rewrite (of_real_fin _ (Rlt_le_incl _ _ Rlt_0_1)). apply path_fin. reflexivity.
 Qed.

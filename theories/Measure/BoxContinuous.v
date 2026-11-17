@@ -31,9 +31,9 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Fin Operations Notations Orders Subsets Projective.
+From Quince.Hierarchy Require Import Fin Operations Notations Orders Subsets Projective CRingTactic.
 From Quince.Combinatorics Require Import FiniteTypes.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Dist.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Continuity Integral IntegralContinuous.
 From Quince.Topology Require Import Space Metric MetricLimit RealMetric SupMetric Compact MetricCompact
@@ -85,7 +85,7 @@ Section BoxContinuous.
     strip_truncations. destruct h as [M hM]. refine (tr (M; fun x bx => _)).
     pose proof (hM (f x) (tr (x; (bx, idpath)))) as d.
     change (Rdist 0 (f x) < M) in d. rewrite Rdist_sym in d. unfold Rdist in d.
-    refine (Rlt_le_incl _ _ (transport (fun z => Rabs z < M) _ d)). ring_paths.
+    refine (Rlt_le_incl _ _ (transport (fun z => Rabs z < M) _ d)). cring_paths.
   Qed.
 
   Lemma integrable_box_continuous (n : nat) (f : (Fin n -> R) -> R) `{!IsContinuous f}
@@ -112,13 +112,13 @@ Section BoxContinuous.
   Proof.
     destruct (LEM (vec_box (vec_init a) (vec_init b) y) _) as [p | p];
       destruct (LEM (closed_interval (a (inr tt)) (b (inr tt)) t) _) as [q | q].
-    - rewrite (rind_in _ _ p), (rind_in _ _ q), (rind_in (vec_box a b)); [ring_paths |].
+    - rewrite (rind_in _ _ p), (rind_in _ _ q), (rind_in (vec_box a b)); [cring_paths |].
       intros [i | []]; [exact (p i) | exact q].
-    - rewrite (rind_out _ _ q), (rind_out (vec_box a b)); [ring_paths |].
+    - rewrite (rind_out _ _ q), (rind_out (vec_box a b)); [cring_paths |].
       intro h. exact (q (h (inr tt))).
-    - rewrite (rind_out _ _ p), (rind_out (vec_box a b)); [ring_paths |].
+    - rewrite (rind_out _ _ p), (rind_out (vec_box a b)); [cring_paths |].
       intro h. exact (p (fun i => h (inl i))).
-    - rewrite (rind_out _ _ p), (rind_out (vec_box a b)); [ring_paths |].
+    - rewrite (rind_out _ _ p), (rind_out (vec_box a b)); [cring_paths |].
       intro h. exact (p (fun i => h (inl i))).
   Qed.
 
@@ -144,7 +144,7 @@ Section BoxContinuous.
     pose proof (measurable_rind (closed_interval (a (inr tt)) (b (inr tt)))
                   (borel_closed_interval _ _)).
     rewrite <- integral_scal; [| exact _ | exact _].
-    apply LebesgueRiemann.integral_ext. intros t. rewrite rind_box_snoc. ring_paths.
+    apply LebesgueRiemann.integral_ext. intros t. rewrite rind_box_snoc. cring_paths.
   Qed.
 
 End BoxContinuous.
@@ -155,5 +155,5 @@ Example rind_box_snoc_zero `{Univalence} `{ExcludedMiddle} (a b : Fin 1 -> R) (y
   (t : R)
   : rind (vec_box a b) (vec_snoc (y, t)) = rind (closed_interval (a (inr tt)) (b (inr tt))) t.
 Proof.
-  rewrite rind_box_snoc, (rind_in _ y (fun i => Empty_rec i)). ring_paths.
+  rewrite rind_box_snoc, (rind_in _ y (fun i => Empty_rec i)). cring_paths.
 Qed.

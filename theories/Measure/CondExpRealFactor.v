@@ -20,8 +20,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Orders.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs.
+From Quince.Hierarchy Require Import Operations Notations Orders CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs.
 From Quince.Numbers Require Import Linarith.
 From Quince.Measure Require Import ExtendedArith SigmaAlgebra MeasurableMap Borel
   MeasurableReal ExtendedReal ExtendedSeries Measure MeasurableExtended SimpleIntegral
@@ -43,25 +43,25 @@ Proof.
   - rewrite (of_real_nonpos (- a)) by linarith.
     rewrite ennreal_mult_zero_l, ennreal_plus_zero_r. exact (of_real_mult_nonneg a b ha)^.
   - pose proof (Rmult_le_pos a (- b) ha ltac:(linarith)) as p.
-    assert (e : a * - b = - (a * b)) by ring_paths. rewrite e in p.
+    assert (e : a * - b = - (a * b)) by cring_paths. rewrite e in p.
     rewrite (of_real_nonpos (a * b)), (of_real_nonpos b), (of_real_nonpos (- a)) by linarith.
     rewrite ennreal_mult_zero_r, ennreal_mult_zero_l. exact (ennreal_plus_zero_r 0)^.
   - pose proof (Rmult_le_pos (- a) b ltac:(linarith) hb) as p.
-    assert (e : - a * b = - (a * b)) by ring_paths. rewrite e in p.
+    assert (e : - a * b = - (a * b)) by cring_paths. rewrite e in p.
     rewrite (of_real_nonpos (a * b)), (of_real_nonpos a), (of_real_nonpos (- b)) by linarith.
     rewrite ennreal_mult_zero_r, ennreal_mult_zero_l. exact (ennreal_plus_zero_r 0)^.
   - rewrite (of_real_nonpos a) by linarith.
     rewrite ennreal_mult_zero_l, ennreal_plus_zero_l.
     rewrite (of_real_mult_nonneg (- a) (- b) ltac:(linarith)).
-    apply ap. ring_paths.
+    apply ap. cring_paths.
 Qed.
 
 (** The negative part of a product. *)
 Lemma of_real_opp_mult_parts (a b : R)
   : of_real (- (a * b)) = of_real a * of_real (- b) + of_real (- a) * of_real b.
 Proof.
-  assert (e : - (a * b) = a * - b) by ring_paths. rewrite e, (of_real_mult_parts a (- b)).
-  assert (e' : - - b = b) by ring_paths. rewrite e'. reflexivity.
+  assert (e : - (a * b) = a * - b) by cring_paths. rewrite e, (of_real_mult_parts a (- b)).
+  assert (e' : - - b = b) by cring_paths. rewrite e'. reflexivity.
 Qed.
 
 Example of_real_square_parts (a : R)
@@ -88,7 +88,7 @@ Section Factor.
     pose proof (sub A gA) as mA.
     pose proof (integrable_mult_rind mu D A mA) as iA.
     assert (en : forall x, Dn D x * indicator A x = of_real (- (D x * rind A x))).
-    { intros x. refine (of_real_mult_indicator _ A x @ _). apply ap. ring_paths. }
+    { intros x. refine (of_real_mult_indicator _ A x @ _). apply ap. cring_paths. }
     rewrite (lintegral_ext mu _ _ en), (lintegral_ext mu _ _ (fun x => of_real_mult_indicator (D x) A x)).
     pose proof (integrable_pos mu _ (IsIntegrable0 := iA)) as fp.
     pose proof (integrable_neg mu _ (IsIntegrable0 := iA)) as fn.
@@ -96,7 +96,7 @@ Section Factor.
     refine ((of_real_to_real _ fn)^ @ ap of_real _ @ of_real_to_real _ fp).
     revert h. generalize (to_real (lintegral mu (fun x => of_real (D x * rind A x)))) as a.
     generalize (to_real (lintegral mu (fun x => of_real (- (D x * rind A x))))) as b.
-    intros b a h. assert (e : a = a - b + b) by ring_paths. rewrite e, h. ring_paths.
+    intros b a h. assert (e : a = a - b + b) by cring_paths. rewrite e, h. cring_paths.
   Qed.
 
   Theorem integral_factor_of_sets (D : X -> R) `{!IsIntegrable mu D}
@@ -117,7 +117,7 @@ Section Factor.
     rewrite (lintegral_plus mu (fun x => Dp D x * of_real (W x))),
       (lintegral_plus mu (fun x => Dp D x * of_real (- W x))).
     2-5: exact (measurable_ennreal_mult _ _).
-    rewrite <- ep, en, ennreal_plus_comm. ring_paths.
+    rewrite <- ep, en, ennreal_plus_comm. cring_paths.
   Qed.
 
 End Factor.

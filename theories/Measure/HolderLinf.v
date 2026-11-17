@@ -18,12 +18,11 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Orders.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
+From Quince.Hierarchy Require Import Operations Notations Orders CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal ExtendedSeries Measure MeasurableReal Integral IntegralScaling Integrable IntegralLinear LpIntegrable
   AlmostEverywhere EssentialSup LinfIntegrable.
-From Stdlib Require Import Setoid Morphisms Ring Field.
 
 Local Open Scope hierarchy_scope.
 
@@ -73,7 +72,7 @@ Section HolderLinf.
   Proof.
     refine (ae_mono mu _ _ _ (linf_ae mu g)). intros x l.
     rewrite Rabs_mult.
-    refine (Rle_rewrite_r _ (Rmult_le_compat_l _ _ _ (Rabs_pos (f x)) l)). ring_paths.
+    refine (Rle_rewrite_r _ (Rmult_le_compat_l _ _ _ (Rabs_pos (f x)) l)). cring_paths.
   Qed.
 
   Theorem integrable_mult_linf : IsIntegrable mu (fun x => f x * g x).
@@ -93,7 +92,7 @@ Section HolderLinf.
     rewrite (lp_norm_one mu f).
     refine (Rle_rewrite_r _ (integral_mono_ae _ (fun x => linf_norm mu g * Rabs (f x))
                                holder_one_inf_pointwise)).
-    rewrite (integral_scal mu _ _). ring_paths.
+    rewrite (integral_scal mu _ _). cring_paths.
   Qed.
 
 End HolderLinf.

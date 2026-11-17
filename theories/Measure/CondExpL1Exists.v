@@ -27,8 +27,8 @@
     docs/sources/licenses/FormalML.md. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders Projective.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist.
+From Quince.Hierarchy Require Import Operations Notations Orders Projective CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Dist.
 From Quince.Analysis Require Import Sequences.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import Module.
@@ -72,7 +72,7 @@ Section CondExpL1Exists.
     pose proof (cond_exp_l1 mu hfin G sG sub D D' hD) as l.
     assert (e : forall a b : X -> R,
                (fun x => Rabs (a x + - (1 : R) * b x)) = fun x => Rabs (a x - b x)).
-    { intros a b. apply path_forall. intros x. apply ap. ring_paths. }
+    { intros a b. apply path_forall. intros x. apply ap. cring_paths. }
     change (integral mu (fun x => Rabs (g x + - (1 : R) * g' x))
             ≤ integral mu (fun x => Rabs (f x + - (1 : R) * f' x))) in l.
     rewrite !e in l. exact l.
@@ -126,7 +126,7 @@ Section CondExpL1Exists.
       refine (tr (N; fun n hn => _)). pose proof (hN n hn) as q. rewrite (nD _ _ mg (mF n)) in q.
       rewrite (path_forall _ _ (fun x => Rabs_minus_sym (g x) (F n x))) in q. unfold Rdist.
       assert (z : integral mu (fun x => Rabs (F n x - g x)) - 0
-                  = integral mu (fun x => Rabs (F n x - g x))) by ring_paths.
+                  = integral mu (fun x => Rabs (F n x - g x))) by cring_paths.
       rewrite z, (Rabs_pos_eq _ (integral_nonneg mu _ (fun x => Rabs_pos _))). exact q. }
     pose proof (set_integral_cv mu F g cvF A (sub A gA)) as c1.
     pose proof (set_integral_cv mu (trunc f) f (trunc_cv mu f) A (sub A gA)) as c2.

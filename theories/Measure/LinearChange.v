@@ -25,8 +25,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle.
-From Quince.Hierarchy Require Import Fin Operations Notations Subsets Projective Field DecField.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
+From Quince.Hierarchy Require Import Fin Operations Notations Subsets Projective Field DecField CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle.
 From Quince.Combinatorics Require Import ListSum.
 From Quince.Algebra Require Import FreeModule Matrix MatrixRing.
 From Quince.LinearAlgebra Require Import PermSum.
@@ -35,7 +35,6 @@ From Quince.Measure Require Import SigmaAlgebra SigmaGenerated MeasurableMap Bor
   ExtendedSeries Measure MeasurableExtended MeasurableReal MeasurableConst Integral IntegralScaling ChangeOfVariables LebesgueBorel
   ProductSigma SequenceSigma ProductMeasure ProductSigmaFinite ProductSigmaUnique SigmaFinite
   Tonelli IntegralDilate VecSigma LebesgueVec IteratedVec LebesgueVecInvariant.
-From Stdlib Require Import Setoid Morphisms Ring Field.
 
 Local Open Scope hierarchy_scope.
 
@@ -110,7 +109,7 @@ Lemma Rabs_inv_mult (a b : R) (ha : a <> 0) (hb : b <> 0)
   : Rabs (/ (a * b)) = Rabs (/ a) * Rabs (/ b).
 Proof.
   refine (ap Rabs (_ : / (a * b) = / a * / b) @ Rabs_mult _ _).
-  field_paths. exact (Logic.conj (neq_not_Req _ _ hb) (neq_not_Req _ _ ha)).
+  cfield_paths. exact (ha, hb).
 Qed.
 
 (** * 3. Scaling the integral *)

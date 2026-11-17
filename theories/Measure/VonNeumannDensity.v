@@ -21,15 +21,14 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Orders Subsets.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Pow Sum.
+From Quince.Hierarchy Require Import Operations Notations Orders Subsets CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Pow Sum.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences Series LimitAlgebra PowLimit GeometricSeries.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal ExtendedSup
   ExtendedSeries Measure MeasurableReal IndicatorReal IntegralScaling Integral
   IntegralAdditive Integrable IntegralLinear LpIntegrable L2Inner ExtendedIncreasing
   MeasurePlus VonNeumann MeasurableExtended VonNeumannNull.
-From Stdlib Require Import Setoid Morphisms Ring.
 
 Local Open Scope hierarchy_scope.
 
@@ -77,19 +76,19 @@ Section Decomposition.
       rewrite (Rabs_pos_eq _ (sum_pow_nonneg _ n g0)).
       exact (sum_pow_le _ n g0 (Rlt_le_incl _ _ g1)).
     - rewrite (rind_out W x w).
-      assert (q : sum_f_R0 (fun i => pow (g x) i) n * 0 = 0) by ring_paths.
+      assert (q : sum_f_R0 (fun i => pow (g x) i) n * 0 = 0) by cring_paths.
       rewrite q, (Rabs_pos_eq 0 (Rle_refl 0)). exact p1.
   Qed.
 
   Lemma vn_test_left (n : nat) (x : X) : vn_test n x * (1 - g x) = vn_left n x.
   Proof.
     unfold vn_test, vn_left. pose proof (GP_finite (g x) n) as e.
-    transitivity (- (sum_f_R0 (fun i => pow (g x) i) n * (g x - 1)) * rind W x); [ring_paths |].
-    rewrite e. ring_paths.
+    transitivity (- (sum_f_R0 (fun i => pow (g x) i) n * (g x - 1)) * rind W x); [cring_paths |].
+    rewrite e. cring_paths.
   Qed.
 
   Lemma vn_test_right (n : nat) (x : X) : vn_test n x * g x = vn_right n x.
-  Proof. unfold vn_test, vn_right. ring_paths. Qed.
+  Proof. unfold vn_test, vn_right. cring_paths. Qed.
 
   Lemma integrable_vn_left (n : nat) : IsIntegrable nu (vn_left n).
   Proof.
@@ -143,14 +142,14 @@ Section Decomposition.
     - rewrite (rind_in W x w). destruct (hW x w) as [g0 g1].
       assert (a : Rabs (g x) < 1) by (rewrite (Rabs_pos_eq _ g0); exact g1).
       refine (Un_cv_ext (fun n => 1 - pow (g x) (S n)) (fun n => (1 - pow (g x) (S n)) * 1) _
-                (fun n => ltac:(ring_paths)) _).
+                (fun n => ltac:(cbv beta; cring_paths)) _).
       refine (transport (fun w => Un_cv _ w) _
                 (CV_minus (fun _ => 1) _ 1 0 (Un_cv_const 1)
                    (Un_cv_shift_S _ 0 (pow_lt_1_zero (g x) a)))).
-      ring_paths.
+      cring_paths.
     - rewrite (rind_out W x w).
       exact (Un_cv_ext (fun _ => 0) (fun n => (1 - pow (g x) (S n)) * 0) _
-               (fun n => ltac:(ring_paths)) (Un_cv_const 0)).
+               (fun n => ltac:(cbv beta; cring_paths)) (Un_cv_const 0)).
   Qed.
 
   Lemma vn_right_cv (x : X) : Un_cv (fun n => vn_right n x) (vn_ratio x * rind W x).
@@ -160,13 +159,13 @@ Section Decomposition.
       assert (a : Rabs (g x) < 1) by (rewrite (Rabs_pos_eq _ g0); exact g1).
       refine (Un_cv_ext (fun n => g x * sum_f_R0 (fun i => pow (g x) i) n)
                 (fun n => g x * sum_f_R0 (fun i => pow (g x) i) n * 1) _
-                (fun n => ltac:(ring_paths)) _).
+                (fun n => ltac:(cbv beta; cring_paths)) _).
       refine (transport (fun w => Un_cv _ w) _ (CV_scal (g x) _ _ (GP_infinite (g x) a))).
-      ring_paths.
+      cring_paths.
     - rewrite (rind_out W x w).
       refine (Un_cv_ext (fun _ => 0) (fun n => g x * sum_f_R0 (fun i => pow (g x) i) n * 0) _
-                (fun n => ltac:(ring_paths)) _).
-      refine (transport (fun w => Un_cv _ w) _ (Un_cv_const 0)). ring_paths.
+                (fun n => ltac:(cbv beta; cring_paths)) _).
+      refine (transport (fun w => Un_cv _ w) _ (Un_cv_const 0)). cring_paths.
   Qed.
 
   Lemma vn_left_right (n : nat)
@@ -210,8 +209,8 @@ End Decomposition.
 
 Example vn_ratio_zero `{Univalence} `{ExcludedMiddle} {X : Type} (x : X)
   : vn_ratio (fun _ : X => 0) x = 0.
-Proof. unfold vn_ratio. ring_paths. Qed.
+Proof. unfold vn_ratio. cring_paths. Qed.
 
 Example vn_left_zero `{Univalence} `{ExcludedMiddle} {X : Type} (W : X -> HProp) (n : nat) (x : X)
   : vn_left (fun _ : X => 0) W n x = rind W x.
-Proof. unfold vn_left. rewrite pow_S. ring_paths. Qed.
+Proof. unfold vn_left. rewrite pow_S. cring_paths. Qed.

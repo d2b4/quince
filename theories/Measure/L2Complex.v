@@ -19,8 +19,8 @@
 
 From HoTT Require Import Basics Types ExcludedMiddle Truncations.Core Colimits.Quotient.
 From HoTT Require Import Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Monoid Projective OrderedSquares.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist.
+From Quince.Hierarchy Require Import Operations Notations Monoid Projective OrderedSquares CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Dist.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences Sqrt Complex.
 From Quince.Algebra Require Import Module ProductRing ProductModule.
@@ -74,10 +74,10 @@ Section L2Complex.
       rewrite (inner_sym (l2_qinner mu) (fst u)), (inner_sym (l2_qinner mu) (snd u)). reflexivity.
     - intros u v w. unfold l2c_inner. cbn.
       rewrite (inner_plus_l (l2_qinner mu) (fst u)), (inner_plus_l (l2_qinner mu) (snd u)).
-      ring_paths.
+      cring_paths.
     - intros r u v. unfold l2c_inner. cbn.
       rewrite (inner_scalar_l (l2_qinner mu) r (fst u)), (inner_scalar_l (l2_qinner mu) r (snd u)).
-      ring_paths.
+      cring_paths.
     - intros u.
       pose proof (inner_self_nonneg (l2_qinner mu) (fst u)) as a.
       pose proof (inner_self_nonneg (l2_qinner mu) (snd u)) as b.
@@ -142,7 +142,7 @@ Section L2Complex.
                   + inner_norm (l2_qinner mu) (snd u - snd v)
                     * inner_norm (l2_qinner mu) (snd u - snd v)
                   + 2 * (inner_norm (l2_qinner mu) (fst u - fst v)
-                         * inner_norm (l2_qinner mu) (snd u - snd v))) by ring_paths.
+                         * inner_norm (l2_qinner mu) (snd u - snd v))) by cring_paths.
     rewrite e. linarith.
   Qed.
 

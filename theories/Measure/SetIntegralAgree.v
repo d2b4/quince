@@ -23,8 +23,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Subsets.
-From Quince.Reals Require Import Axioms Ring Abs Dist.
+From Quince.Hierarchy Require Import Operations Notations Subsets CRingTactic.
+From Quince.Reals Require Import Axioms Abs Dist.
 From Quince.Analysis Require Import Sequences.
 From Quince.Measure Require Import SigmaAlgebra SigmaGenerated Borel ExtendedReal
   Measure FiniteMeasure MeasurableReal Integrable IntegralLinear IndicatorReal DominatedConvergence
@@ -60,8 +60,8 @@ Section SetIntegralAgree.
     pose proof (integrable_mult_rind mu k U mU).
     rewrite <- (integral_minus mu _ _). apply ap. apply path_forall. intros x.
     destruct (LEM (U x) _) as [u | nu].
-    - rewrite (rind_in U x u), (rind_out V x (fun v => fst (c x) v u)). ring_paths.
-    - rewrite (rind_out U x nu), (rind_in V x (snd (c x) nu)). ring_paths.
+    - rewrite (rind_in U x u), (rind_out V x (fun v => fst (c x) v u)). cring_paths.
+    - rewrite (rind_out U x nu), (rind_in V x (snd (c x) nu)). cring_paths.
   Qed.
 
   (** The integral over a finite union of disjoint sets, in the limit. *)
@@ -78,10 +78,10 @@ Section SetIntegralAgree.
     - strip_truncations. destruct w as [N u].
       refine (tr (N; fun n hn => _)). unfold Rdist.
       rewrite (rind_in (sup U) x (tr (N; u))), (rind_in _ x (union_upto_mono U N n hn x (subset_union_upto_in U N x u))).
-      assert (e : k x * 1 - k x * 1 = 0) by ring_paths. rewrite e, Rabs_R0. exact he.
+      assert (e : k x * 1 - k x * 1 = 0) by cring_paths. rewrite e, Rabs_R0. exact he.
     - refine (tr (O; fun n _ => _)). unfold Rdist.
       rewrite (rind_out _ x nw), (rind_out _ x (fun v => nw (subset_union_upto_sup U n x v))).
-      assert (e : k x * 0 - k x * 0 = 0) by ring_paths. rewrite e, Rabs_R0. exact he.
+      assert (e : k x * 0 - k x * 0 = 0) by cring_paths. rewrite e, Rabs_R0. exact he.
   Qed.
 
   Lemma set_int_agree_disjoint_sup (U : nat -> X -> HProp) (aU : forall n, set_int_agree (U n))
@@ -106,7 +106,7 @@ Section SetIntegralAgree.
         rewrite <- (integral_plus mu _ _). apply ap. apply path_forall. intros x.
         change (union_upto U (S n)) with (union_upto U n ⊔ U (S n)).
         rewrite (rind_join _ _ x), (rind_out (_ ⊓ _) x (fun w => dj x (fst w) (snd w))).
-        ring_paths. }
+        cring_paths. }
       rewrite (split f _), (split g _), eW, eV. reflexivity. }
     refine (measurable_sup U mU, _).
     refine (UL_sequence _ _ _ (set_int_union_upto_cv f U mU) _).
@@ -120,7 +120,7 @@ Section SetIntegralAgree.
     - intros U. exact _.
     - refine (measurable_top, _).
       assert (e : forall k : X -> R, (fun x => k x * rind ⊤ x) = k).
-      { intros k. apply path_forall. intros x. rewrite (rind_in ⊤ x tt). ring_paths. }
+      { intros k. apply path_forall. intros x. rewrite (rind_in ⊤ x tt). cring_paths. }
       rewrite (e f), (e g). exact htop.
     - intros U V [mU eU] c. refine (measurable_complement_of U V mU c, _).
       rewrite (set_int_complement f U V mU c), (set_int_complement g U V mU c), eU, htop.

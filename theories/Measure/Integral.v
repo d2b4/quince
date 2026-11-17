@@ -24,8 +24,8 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import List Operations Notations Orders
-  HPropLattice CompleteLattice Subsets.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Archimedean.
+  HPropLattice CompleteLattice Subsets CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Archimedean.
 From Quince.Numbers Require Import Linarith.
 From Quince.Measure Require Import ExtendedArith SigmaAlgebra MeasurableMap ExtendedReal ExtendedSup
   ExtendedSeries ExtendedSupSet ExtendedScaling Measure MeasureLimits MeasurableExtended
@@ -150,7 +150,7 @@ Section Integral.
   Lemma frac_mul_not_ge (m : nat) (v : R) (vp : 0 < v) (vv : v ≤ (frac m).1 * v) : Empty.
   Proof.
     rewrite frac_eq in vv. pose proof (Rmult_lt_0_compat _ _ (Rinv_pos _ (INR_S_pos m)) vp) as pwv.
-    assert (d : (1 - / INR (S m)) * v = v - / INR (S m) * v) by ring_paths.
+    assert (d : (1 - / INR (S m)) * v = v - / INR (S m) * v) by cring_paths.
     rewrite d in vv. linarith.
   Qed.
 
@@ -171,7 +171,7 @@ Section Integral.
     apply ny. refine (tr (0%nat; _)). rewrite srep_value_scale, ev.
     refine (transitivity _ (zero_le (u 0%nat x))). change ((frac m).1 * v.1 ≤ 0).
     rewrite (Rle_antisym _ _ v0 v.2).
-    assert (z : (frac m).1 * 0 = 0) by ring_paths. rewrite z. exact (Rle_refl 0).
+    assert (z : (frac m).1 * 0 = 0) by cring_paths. rewrite z. exact (Rle_refl 0).
   Qed.
 
   Lemma srep_value_restrict_le (l : srep X) (f : X -> ennreal) (E : X -> HProp)

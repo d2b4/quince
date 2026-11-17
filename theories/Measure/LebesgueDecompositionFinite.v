@@ -26,14 +26,13 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Orders Subsets Projective.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
+From Quince.Hierarchy Require Import Operations Notations Orders Subsets Projective CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal Measure
   MeasurableReal IndicatorReal Integral Integrable LpIntegrable MeasurableLimit WithDensity
   MeasurePlus VonNeumann MeasurableExtended VonNeumannNull VonNeumannDensity.
-From Stdlib Require Import Ring.
 
 Local Open Scope hierarchy_scope.
 
@@ -122,13 +121,13 @@ Section Decomposition.
     change (nu W = with_density mu vn_h U).
     rewrite (vn_density_on W mW hW). unfold with_density.
     apply (ap (lintegral mu)). apply path_forall. intros x. apply ap.
-    unfold vn_h. transitivity (vn_ratio x * (rind vn_set x * rind U x)); [| ring_paths].
+    unfold vn_h. transitivity (vn_ratio x * (rind vn_set x * rind U x)); [| cring_paths].
     apply ap. destruct (LEM (U x) _) as [u | u].
     - rewrite (rind_in U x u). destruct (LEM (vn_set x) _) as [w | w].
-      + rewrite (rind_in vn_set x w), (rind_in W x ((u, fst w), snd w)). ring_paths.
+      + rewrite (rind_in vn_set x w), (rind_in W x ((u, fst w), snd w)). cring_paths.
       + rewrite (rind_out vn_set x w), (rind_out W x (fun p => w (snd (fst p), snd p))).
-        ring_paths.
-    - rewrite (rind_out U x u), (rind_out W x (fun p => u (fst (fst p)))). ring_paths.
+        cring_paths.
+    - rewrite (rind_out U x u), (rind_out W x (fun p => u (fst (fst p)))). cring_paths.
   Qed.
 
   End Density.
@@ -150,4 +149,4 @@ End Decomposition.
 
 Example vn_h_zero `{Univalence} `{ExcludedMiddle} {X : Type} (x : X)
   : vn_h (fun _ : X => 0) x = 0.
-Proof. unfold vn_h, vn_ratio. ring_paths. Qed.
+Proof. unfold vn_h, vn_ratio. cring_paths. Qed.

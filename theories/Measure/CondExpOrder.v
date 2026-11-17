@@ -27,8 +27,8 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle
   Colimits.Quotient.
-From Quince.Hierarchy Require Import Operations Notations Orders Projective.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs MinMax Parts.
+From Quince.Hierarchy Require Import Operations Notations Orders Projective CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs MinMax Parts.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import RealPower.
 From Quince.Algebra Require Import Module.
@@ -92,8 +92,8 @@ Section CondExpOrder.
       exact (Rmult_le_pos _ _ q (neg_part_nonneg (g x))). }
     assert (e : (fun x => g x * neg_part (g x)) = fun x => - (neg_part (g x) * neg_part (g x))).
     { apply path_forall. intros x. unfold neg_part, pos_part. destruct (Rle_lt_dec 0 (g x)) as [l | l].
-      - assert (l' : - g x ≤ 0) by linarith. rewrite (Rmax_right _ _ l'). ring_paths.
-      - assert (l' : 0 ≤ - g x) by linarith. rewrite (Rmax_left _ _ l'). ring_paths. }
+      - assert (l' : - g x ≤ 0) by linarith. rewrite (Rmax_right _ _ l'). cring_paths.
+      - assert (l' : 0 ≤ - g x) by linarith. rewrite (Rmax_left _ _ l'). cring_paths. }
     unfold l2_inner in ci, L. rewrite ci, e, integral_opp in L.
     assert (z : lp_integral mu 2 (fun x => neg_part (g x)) = 0).
     { unfold lp_integral. rewrite (path_forall _ _ (fun x => power_abs_two (neg_part (g x)))).

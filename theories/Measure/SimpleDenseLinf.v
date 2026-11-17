@@ -27,8 +27,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Notations.
-From Quince.Reals Require Import Axioms Derived Ring Inequalities Abs Archimedean.
+From Quince.Hierarchy Require Import Notations CRingTactic.
+From Quince.Reals Require Import Axioms Derived Inequalities Abs Archimedean.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import NatRound.
 From Quince.Measure Require Import SigmaAlgebra Borel ExtendedReal ExtendedSeries Measure
@@ -83,23 +83,23 @@ Section Uniform.
     assert (hjK : (j < K)%nat).
     { apply INR_lt_inv. refine (Rle_lt_trans _ _ _ hj1 _).
       pose proof (Rmult_lt_compat_r _ _ _ hc hyK) as q.
-      assert (e : INR K / c * c = INR K * (c / c)) by ring_paths. rewrite e, hcc in q.
-      assert (e' : INR K * 1 = INR K) by ring_paths. rewrite e' in q. exact q. }
+      assert (e : INR K / c * c = INR K * (c / c)) by cring_paths. rewrite e, hcc in q.
+      assert (e' : INR K * 1 = INR K) by cring_paths. rewrite e' in q. exact q. }
     pose (i := grid_index j 0 n0).
     assert (hl : grid_level i = INR j / c).
     { unfold grid_level, i. rewrite grid_point_index. unfold grid_point3.
       change ((MinMax.Rmax 0 ((INR j - 0) / c)) = INR j / c).
-      assert (e : (INR j - 0) / c = INR j / c) by ring_paths.
+      assert (e : (INR j - 0) / c = INR j / c) by cring_paths.
       rewrite e. apply MinMax.Rmax_right.
       exact (Rmult_le_pos _ _ (INR_nonneg j) (Rlt_le_incl _ _ hci)). }
     assert (hjy : INR j / c ≤ y).
     { pose proof (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ hci) hj1) as q.
-      assert (e : y * c * / c = y * (c / c)) by ring_paths. rewrite e, hcc in q.
-      assert (e' : y * 1 = y) by ring_paths. rewrite e' in q. exact q. }
+      assert (e : y * c * / c = y * (c / c)) by cring_paths. rewrite e, hcc in q.
+      assert (e' : y * 1 = y) by cring_paths. rewrite e' in q. exact q. }
     assert (hyj : y - / c ≤ INR j / c).
     { pose proof (Rmult_lt_compat_r _ _ _ hci hj2) as q.
-      assert (e : y * c * / c = y * (c / c)) by ring_paths. rewrite e, hcc in q.
-      apply Rlt_le_incl. assert (e' : (1 + INR j) * / c = / c + INR j / c) by ring_paths.
+      assert (e : y * c * / c = y * (c / c)) by cring_paths. rewrite e, hcc in q.
+      apply Rlt_le_incl. assert (e' : (1 + INR j) * / c = / c + INR j / c) by cring_paths.
       rewrite e' in q. linarith. }
     refine (Rle_trans _ _ _ hyj (Rle_trans _ _ _ _ (approx_mono _ _ _ (hN j hjK)))).
     rewrite <- hl. refine (Rle_trans _ _ _ _ (step_le_approx _ i)).
@@ -147,9 +147,9 @@ Section DenseLinf.
     pose proof (archimedes (M * c)) as e2. strip_truncations. destruct e2 as [K hK].
     assert (hMK : M < INR K / c).
     { pose proof (Rmult_lt_compat_r _ _ _ (Rinv_pos _ hc) hK) as q.
-      assert (e : M * c * / c = M * (c / c)) by ring_paths.
+      assert (e : M * c * / c = M * (c / c)) by cring_paths.
       rewrite e, (Rinv_INR_S_mult n0) in q.
-      assert (e' : M * 1 = M) by ring_paths. rewrite e' in q. exact q. }
+      assert (e' : M * 1 = M) by cring_paths. rewrite e' in q. exact q. }
     destruct (approx_real_uniform n0 K) as [N hN].
     apply tr. exists (fun x => approx (of_real (f x)) N), (fun x => approx (of_real (- f x)) N).
     refine (_, _, _, _, _).

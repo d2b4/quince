@@ -26,8 +26,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist.
+From Quince.Hierarchy Require Import Operations Notations Orders CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Dist.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences LimitAlgebra Continuity RealPower PowerContinuity.
 From Quince.Measure Require Import ExtendedArith SigmaAlgebra MeasurableMap Borel
@@ -80,13 +80,13 @@ Section Approximants.
 
   Lemma approx_real_pos (y : R) (hy : 0 ≤ y) (n : nat) : approx_real y n = approx (of_real y) n.
   Proof.
-    unfold approx_real. rewrite (approx_real_nonpos (- y) ltac:(linarith) n). ring_paths.
+    unfold approx_real. rewrite (approx_real_nonpos (- y) ltac:(linarith) n). cring_paths.
   Qed.
 
   Lemma approx_real_neg (y : R) (hy : y ≤ 0) (n : nat)
     : approx_real y n = - approx (of_real (- y)) n.
   Proof.
-    unfold approx_real. rewrite (approx_real_nonpos y hy n). ring_paths.
+    unfold approx_real. rewrite (approx_real_nonpos y hy n). cring_paths.
   Qed.
 
   Lemma approx_real_abs (y : R) (n : nat) : Rabs (approx_real y n) ≤ Rabs y.
@@ -117,7 +117,7 @@ Section Approximants.
     - exact (Un_cv_ext _ _ _ (fun n => (approx_real_pos y hy n)^) (approx_real_cv y hy)).
     - refine (Un_cv_ext _ _ _ (fun n => (approx_real_neg y (Rlt_le_incl _ _ hy) n)^) _).
       pose proof (CV_opp _ _ (approx_real_cv (- y) ltac:(linarith))) as c.
-      assert (e : - - y = y) by ring_paths. rewrite e in c. exact c.
+      assert (e : - - y = y) by cring_paths. rewrite e in c. exact c.
   Qed.
 
 End Approximants.

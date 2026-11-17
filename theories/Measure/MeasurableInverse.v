@@ -19,8 +19,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations OrderedSquares.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
+From Quince.Hierarchy Require Import Operations Notations OrderedSquares CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities.
 From Quince.Analysis Require Import Sequences Continuity LimitAlgebra LimitOrder Reciprocal.
 From Quince.Numbers Require Import Linarith.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel MeasurableReal MeasurableLimit.
@@ -48,7 +48,7 @@ Lemma inv_approx_cv `{ExcludedMiddle} (y : R)
   : Un_cv (fun k => inv_approx (/ INR (S k)) y) (/ y).
 Proof.
   unfold inv_approx. destruct (dec (y = 0)) as [z | z].
-  - rewrite z, Rinv_0. refine (Un_cv_ext (fun _ => 0) _ _ _ (Un_cv_const 0)). intro k. ring_paths.
+  - rewrite z, Rinv_0. refine (Un_cv_ext (fun _ => 0) _ _ _ (Un_cv_const 0)). intro k. cring_paths.
   - assert (cd : Un_cv (fun k => y * y + / INR (S k)) (y * y)).
     { pose proof (CV_plus _ _ _ _ (Un_cv_const (y * y)) Un_cv_inv_INR) as c.
       rewrite Rplus_0_r in c. exact c. }
@@ -57,9 +57,9 @@ Proof.
       as ci.
     pose proof (CV_mult _ _ _ _ (Un_cv_const y) ci) as cm. cbv beta in cm.
     assert (e : y * / (y * y) = / y).
-    { assert (e1 : y * / (y * y) = (y / y) * (y * / (y * y))) by (rewrite (Rinv_l y z); ring_paths).
-      assert (e2 : (y / y) * (y * / (y * y)) = / y * ((y * y) / (y * y))) by ring_paths.
-      rewrite e1, e2, (Rinv_l _ nz). ring_paths. }
+    { assert (e1 : y * / (y * y) = (y / y) * (y * / (y * y))) by (rewrite (Rinv_l y z); cring_paths).
+      assert (e2 : (y / y) * (y * / (y * y)) = / y * ((y * y) / (y * y))) by cring_paths.
+      rewrite e1, e2, (Rinv_l _ nz). cring_paths. }
     rewrite e in cm. exact cm.
 Qed.
 
@@ -85,4 +85,4 @@ End Reciprocal.
 
 (** At [0] every approximant is [0]. *)
 Example inv_approx_zero (c : R) : inv_approx c 0 = 0.
-Proof. unfold inv_approx. ring_paths. Qed.
+Proof. unfold inv_approx. cring_paths. Qed.

@@ -36,8 +36,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs.
+From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs.
 From Quince.Numbers Require Import Linarith.
 From Quince.Measure Require Import ExtendedArith SigmaAlgebra MeasurableMap Borel
   ExtendedReal IntegralScaling SimpleFunction Measure MeasurableReal Integral Integrable
@@ -61,15 +61,15 @@ Section RadonNikodymUnique.
     unfold with_density.
     refine (lintegral_ae_eq mu _ (fun _ => 0) (Build_ae mu V mV z (fun x nx => _))
             @ lintegral_zero mu).
-    rewrite (rind_out V x nx), <- of_real_zero. apply ap. ring_paths.
+    rewrite (rind_out V x nx), <- of_real_zero. apply ap. cring_paths.
   Qed.
 
   Lemma integral_density_set (h : X -> R) (h0 : forall x, 0 ≤ h x) (A : X -> HProp)
     : integral mu (fun x => h x * rind A x) = to_real (with_density mu h A).
   Proof.
     refine (integral_nonneg_eq mu _ (fun x => _)). destruct (LEM (A x) _) as [a | n].
-    - rewrite (rind_in A x a). assert (e : h x * 1 = h x) by ring_paths. rewrite e. exact (h0 x).
-    - rewrite (rind_out A x n). assert (e : h x * 0 = 0) by ring_paths. rewrite e.
+    - rewrite (rind_in A x a). assert (e : h x * 1 = h x) by cring_paths. rewrite e. exact (h0 x).
+    - rewrite (rind_out A x n). assert (e : h x * 0 = 0) by cring_paths. rewrite e.
       exact (Rle_refl 0).
   Qed.
 
@@ -80,7 +80,7 @@ Section RadonNikodymUnique.
     split; [exact _ |].
     refine (transport (fun t => t <> infty) _ fin). unfold with_density.
     apply (ap (lintegral mu)). apply path_forall. intros x.
-    rewrite (rind_in ⊤ x tt), (Rabs_pos_eq _ (h0 x)). apply ap. ring_paths.
+    rewrite (rind_in ⊤ x tt), (Rabs_pos_eq _ (h0 x)). apply ap. cring_paths.
   Qed.
 
   (** * 2. Uniqueness of the density *)
@@ -164,7 +164,7 @@ Section RadonNikodymUnique.
     assert (z0 : forall U, with_density mu (fun _ => 0) U = 0).
     { intros U. unfold with_density.
       refine (ap (lintegral mu) (path_forall _ _ (fun x => _)) @ lintegral_zero mu).
-      cbn beta. rewrite <- of_real_zero. apply ap. ring_paths. }
+      cbn beta. rewrite <- of_real_zero. apply ap. cring_paths. }
     refine (radon_nikodym_unique h (fun _ => 0) h0 (fun _ => Rle_refl 0)
               (fun U mU => z U mU @ (z0 U)^) _).
     rewrite (z ⊤ measurable_top). exact (fun e => inl_ne_inr _ _ e).

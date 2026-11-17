@@ -28,7 +28,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders Subsets.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Completeness.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Completeness.
 From Quince.Numbers Require Import Linarith.
 From Quince.Measure Require Import OuterMeasure ExtendedReal.
 

@@ -23,8 +23,8 @@
 From HoTT Require Import Basics Types Truncations.Core Universes.TruncType
   ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import List ListTheory Operations Notations
-  Subsets.
-From Quince.Reals Require Import Axioms Derived Ring Inequalities Dist Sum.
+  Subsets CRingTactic.
+From Quince.Reals Require Import Axioms Derived Inequalities Dist Sum.
 From Quince.Analysis Require Import Sequences.
 From Quince.Topology Require Import Space Metric RealMetric RealContinuous Compact MetricCompact
   CompactInterval.
@@ -74,11 +74,11 @@ Section Restrict.
   Proof.
     induction N as [| N IH].
     - change ((snd (I 0%nat) - fst (I 0%nat)) + 0 = 0 + (snd (I 0%nat) - fst (I 0%nat))).
-      ring_paths.
+      cring_paths.
     - rewrite list_restrict_succ, length_sum_app, IH. refine (_ @ (tech5 _ N)^).
       change (sum_f_R0 (interval_length I) N + ((snd (I (S N)) - fst (I (S N))) + 0)
               = sum_f_R0 (interval_length I) N + (snd (I (S N)) - fst (I (S N)))).
-      ring_paths.
+      cring_paths.
   Qed.
 
 End Restrict.
@@ -97,9 +97,9 @@ Lemma sum_wide_cover (a b e : R) (N : nat)
   : sum_f_R0 (interval_length (wide_cover a b e)) N = (b - a) + (e + e).
 Proof.
   induction N as [| N IH].
-  - change (0 + ((b + e) - (a - e)) = (b - a) + (e + e)). ring_paths.
+  - change (0 + ((b + e) - (a - e)) = (b - a) + (e + e)). cring_paths.
   - refine (tech5 _ N @ ap (fun w => w + _) IH @ _).
-    change ((b - a) + (e + e) + (a - a) = (b - a) + (e + e)). ring_paths.
+    change ((b - a) + (e + e) + (a - a) = (b - a) + (e + e)). cring_paths.
 Qed.
 
 Theorem outer_measure_interval `{ExcludedMiddle} `{Funext} (a b : R) (p : a ≤ b)
@@ -120,7 +120,7 @@ Proof.
   - intros eps pe. pose (e := eps / 2). pose proof (Rhalf_pos eps pe) as pe2.
     assert (lo : a - e < a).
     { refine (Rlt_rewrite_l _ (Rlt_rewrite_r _ (Rplus_lt_compat_r _ _ (- e)
-                (Rlt_plus_pos a e pe2)))); ring_paths. }
+                (Rlt_plus_pos a e pe2)))); cring_paths. }
     assert (hi : b < b + e) by exact (Rlt_plus_pos b e pe2).
     refine (tr (wide_cover a b e; ((_, _), _))).
     + intros [| n]; cbn.

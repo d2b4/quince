@@ -28,7 +28,7 @@ From HoTT Require Import Basics Types Truncations.Core Universes.TruncType Exclu
   Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders Ring Monoid RangeSum
  DiagonalSum HPropLattice CompleteLattice Subsets OrderedSquares Projective.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Sum.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Sum.
 From Quince.Analysis Require Import Sequences HalfPow.
 From Quince.Numbers Require Import Linarith.
 From Quince.Measure Require Import IntervalLength OuterMeasure ExtendedReal ExtendedSup

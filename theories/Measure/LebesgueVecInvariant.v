@@ -30,8 +30,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Fin Operations Notations Subsets Projective.
-From Quince.Reals Require Import Axioms Derived Ring.
+From Quince.Hierarchy Require Import Fin Operations Notations Subsets Projective CRingTactic.
+From Quince.Reals Require Import Axioms Derived.
 From Quince.Numbers Require Import Linarith.
 From Quince.LinearAlgebra Require Import PermSum.
 From Quince.Topology Require Import CompactBox.
@@ -61,9 +61,9 @@ Section LebesgueVecInvariant.
   Corollary lebesgue_reflect (A : R -> HProp) : lebesgue (fun x => A (- x)) = lebesgue A.
   Proof.
     refine (ap lebesgue _ @ lebesgue_outer_reflect A). apply path_subset; intros x w.
-    - refine (tr (- x; (w, _))). ring_paths.
+    - refine (tr (- x; (w, _))). cring_paths.
     - strip_truncations. destruct w as [a [h p]].
-      assert (q : - x = a) by (rewrite p; ring_paths).
+      assert (q : - x = a) by (rewrite p; cring_paths).
       exact (transport (fun y => A y) q^ h).
   Qed.
 
@@ -101,7 +101,7 @@ Proof.
   intros a b hab. unfold epushforward. rewrite vec_shift_box.
   assert (hab' : forall i, a i + v i ≤ b i + v i) by (intros i; pose proof (hab i); linarith).
   rewrite (lebesgue_vec_box n _ _ hab'), (lebesgue_vec_box n _ _ hab).
-  apply ap, ap, path_forall. intros i. ring_paths.
+  apply ap, ap, path_forall. intros i. cring_paths.
 Qed.
 
 Section TranslateIntegral.

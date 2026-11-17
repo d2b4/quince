@@ -24,8 +24,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle.
-From Quince.Hierarchy Require Import Notations.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs.
+From Quince.Hierarchy Require Import Notations CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs.
 From Quince.Analysis Require Import RealPower Complex ComplexModulus.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal Measure
   Integrable IntegralLinear LpIntegrable LpIndicatorBound ComplexIntegral.
@@ -181,7 +181,7 @@ Section ComplexLp.
     rewrite (power_mult_distr eps (/ 2) p (Rlt_le_incl _ _ he) (Rlt_le_incl _ _ hi2)).
     rewrite (power_inv_base 2 p h2).
     pose proof (power_pos 2 p h2) as hq.
-    field_paths. exact (Logic.conj (Rlt_Req_neq' _ h2) (Rlt_Req_neq' _ hq)).
+    cfield_paths. exact (Rlt_neq _ hq, Rlt_neq _ h2).
   Qed.
 
   Theorem clp_norm_lt_of_parts (p : R) (hp : 0 < p) (eps : R) (he : 0 < eps) (g : X -> C)

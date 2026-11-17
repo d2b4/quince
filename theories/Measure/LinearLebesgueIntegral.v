@@ -40,8 +40,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle Truncations.Core.
-From Quince.Hierarchy Require Import Fin Notations Orders Projective.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
+From Quince.Hierarchy Require Import Fin Notations Orders Projective CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle.
 From Quince.Algebra Require Import Matrix MatrixRing.
 From Quince.LinearAlgebra Require Import Determinant LinearMap.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap ExtendedReal ExtendedSeries ExtendedArith Measure
@@ -62,10 +62,10 @@ Lemma srep_completion_inner `{Univalence} `{ExcludedMiddle} {X : Type} `{IsSigma
                            * (srep_integral mu l' = srep_integral (completion_measure mu) l))%type}.
 Proof.
   unfold srep_integral. induction l as [| [c E] l IH].
-  - refine (tr (List.nil; ((tt, fun x => _), idpath))). ennreal_solve.
+  - refine (tr (Hierarchy.List.nil; ((tt, fun x => _), idpath))). ennreal_solve.
   - destruct ml as [mE ml]. pose proof (IH ml) as r. clear IH. strip_truncations.
     destruct mE as [F [mF a]]. destruct r as [l' [[ml' hl'] el']].
-    refine (tr (List.cons (c, inner_rep mu E F a) l';
+    refine (tr (Hierarchy.List.cons (c, inner_rep mu E F a) l';
                 (((measurable_inner_rep mu E F mF a, ml'), _), _))).
     + intros x. cbn [srep_value]. apply ennreal_plus_le_compat; [| exact (hl' x)].
       apply ennreal_mult_le_compat_l.
@@ -174,6 +174,6 @@ Proof.
   { rewrite <- Rabs_mult, (det_inverse_mult A B inv). exact Rabs_R1. }
   apply (ap (fun r => of_real r * _)).
   transitivity (/ Rabs (det B) * (Rabs (det A) * Rabs (det B))).
-  - rewrite p. ring_paths.
-  - field_paths. apply neq_not_Req. intros q. rewrite q in hB. exact (Rlt_irrefl _ hB).
+  - rewrite p. cring_paths.
+  - cfield_paths. intros q. rewrite q in hB. exact (Rlt_irrefl _ hB).
 Qed.

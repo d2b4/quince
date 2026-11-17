@@ -26,8 +26,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Orders OrderedSquares Projective.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs MinMax.
+From Quince.Hierarchy Require Import Operations Notations Orders OrderedSquares Projective CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import DarbouxSums Integral.
 From Quince.Topology Require Import CompactInterval.
@@ -105,15 +105,15 @@ Section LebesgueRiemann.
     : integral lebesgue (piece a b) = integral lebesgue (piece a c) + integral lebesgue (piece c b).
   Proof.
     rewrite <- (integral_plus lebesgue (piece a c) (piece c b)). apply integral_ext. intros x.
-    unfold piece. rewrite (rind_ico_split a c b x p q). ring_paths.
+    unfold piece. rewrite (rind_ico_split a c b x p q). cring_paths.
   Qed.
 
   Lemma integral_piece_degenerate (a : R) : integral lebesgue (piece a a) = 0.
   Proof.
     pose proof (measurable_rind (ico a a) (measurable_ico a a)).
     rewrite (integral_ext _ (fun x => 0 * rind (ico a a) x)).
-    - rewrite (integral_scal lebesgue 0 (rind (ico a a))). ring_paths.
-    - intros x. unfold piece. rewrite rind_out; [ring_paths |].
+    - rewrite (integral_scal lebesgue 0 (rind (ico a a))). cring_paths.
+    - intros x. unfold piece. rewrite rind_out; [cring_paths |].
       intros [l u]. exact (Rlt_not_le _ _ u l).
   Qed.
 
@@ -145,7 +145,7 @@ Section LebesgueRiemann.
         destruct (LEM (ico a c x) _) as [[lx ux] | n].
         - rewrite (rind_in (ico a c) x (lx, ux)).
           pose proof (hm x lx (Rlt_le_incl _ _ ux)). linarith.
-        - rewrite (rind_out _ x n). assert (e : m * 0 = 0 * f x) by ring_paths.
+        - rewrite (rind_out _ x n). assert (e : m * 0 = 0 * f x) by cring_paths.
           rewrite e. exact (Rle_refl _). }
       linarith.
   Qed.
@@ -166,7 +166,7 @@ Section LebesgueRiemann.
         destruct (LEM (ico a c x) _) as [[lx ux] | n].
         - rewrite (rind_in (ico a c) x (lx, ux)).
           pose proof (hM x lx (Rlt_le_incl _ _ ux)). linarith.
-        - rewrite (rind_out _ x n). assert (e : 0 * f x = M * 0) by ring_paths.
+        - rewrite (rind_out _ x n). assert (e : 0 * f x = M * 0) by cring_paths.
           rewrite e. exact (Rle_refl _). }
       linarith.
   Qed.
@@ -193,7 +193,7 @@ Section LebesgueRiemann.
     - rewrite (integral_plus lebesgue (piece a b) (fun x => f b * rind (point b) x)),
         (integral_scal lebesgue (f b) (rind (point b))),
         (integral_rind lebesgue (point b) (measurable_point b)), z, to_real_zero.
-      ring_paths.
+      cring_paths.
     - intros x. unfold piece.
       destruct (Rle_lt_dec b x) as [bx | xb].
       + destruct (Rle_lt_dec x b) as [xb' | bx'].
@@ -201,19 +201,19 @@ Section LebesgueRiemann.
           rewrite (rind_in (closed_interval a x) x (hab, Rle_refl x)),
             (rind_out (ico a x) x (fun r => Rlt_irrefl _ (snd r))),
             (rind_in (point x) x idpath).
-          ring_paths.
+          cring_paths.
         * rewrite (rind_out (closed_interval a b) x (fun r => Rlt_not_le _ _ bx' (snd r))),
             (rind_out (ico a b) x (fun r => Rlt_not_le _ _ (snd r) bx)),
             (rind_out (point b) x (fun r => Rlt_irrefl b (transport (fun t => b < t) r bx'))).
-          ring_paths.
+          cring_paths.
       + rewrite (rind_out (point b) x (fun r => Rlt_irrefl b (transport (fun t => t < b) r xb))).
         destruct (Rle_lt_dec a x) as [ax | xa].
         * rewrite (rind_in (closed_interval a b) x (ax, Rlt_le_incl _ _ xb)),
             (rind_in (ico a b) x (ax, xb)).
-          ring_paths.
+          cring_paths.
         * rewrite (rind_out (closed_interval a b) x (fun r => Rlt_not_le _ _ xa (fst r))),
             (rind_out (ico a b) x (fun r => Rlt_not_le _ _ xa (fst r))).
-          ring_paths.
+          cring_paths.
   Qed.
 
 End LebesgueRiemann.

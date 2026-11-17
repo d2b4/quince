@@ -24,8 +24,8 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders RangeSum
- HPropLattice CompleteLattice Subsets.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Archimedean Dist MinMax.
+ HPropLattice CompleteLattice Subsets CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Archimedean Dist MinMax.
 From Quince.Analysis Require Import Sequences Continuity.
 From Quince.Numbers Require Import Linarith.
 From Quince.Topology Require Import Space RealMetric.
@@ -226,8 +226,8 @@ Section Real.
     assert (e : h = fun x => f x * g x).
     { apply path_forall. intros x. unfold h.
       refine (ap (fun s => / INR 4 * s) (_ : _ = INR 4 * (f x * g x)) @ _).
-      - change (INR 4) with (1 + (1 + (1 + (1 + 0)))). ring_paths.
-      - refine (Rmult_assoc _ _ _ @ _). rewrite Rinv_four_mult. ring_paths. }
+      - change (INR 4) with (1 + (1 + (1 + (1 + 0)))). cring_paths.
+      - refine (Rmult_assoc _ _ _ @ _). rewrite Rinv_four_mult. cring_paths. }
     rewrite <- e. unfold h. exact _.
   Qed.
 

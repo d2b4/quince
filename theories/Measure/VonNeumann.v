@@ -25,8 +25,8 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Colimits.Quotient.
 From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets
-  Projective.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
+  Projective CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sqrt.
 From Quince.LinearAlgebra Require Import InnerProductNorm.
@@ -35,7 +35,6 @@ From Quince.Topology Require Import InnerNorm Hilbert LinearFunctional Riesz.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal Measure
   AlmostEverywhere IndicatorReal Integrable IntegralLinear IntegralAE LpIntegrable LpSpace
   L2Inner L2Hilbert MeasurePlus.
-From Stdlib Require Import Setoid Morphisms Ring.
 
 Local Open Scope hierarchy_scope.
 
@@ -58,7 +57,7 @@ Section VonNeumann.
   Proof.
     pose proof islp_rind_top.
     refine (integrable_ext rho (fun x => f x * rind ⊤ x) f (fun x => _)).
-    rewrite (rind_in ⊤ x tt). ring_paths.
+    rewrite (rind_in ⊤ x tt). cring_paths.
   Qed.
 
   Lemma integrable_nu_of_l2 (f : X -> R) `{!IsLp rho 2 f} : IsIntegrable nu f.
@@ -70,7 +69,7 @@ Section VonNeumann.
     pose proof (integrable_of_l2 f).
     assert (e : l2_inner rho (fun x => Rabs (f x)) (rind ⊤) = integral rho (fun x => Rabs (f x))).
     { unfold l2_inner. apply ap. apply path_forall. intros x.
-      rewrite (rind_in ⊤ x tt). ring_paths. }
+      rewrite (rind_in ⊤ x tt). cring_paths. }
     rewrite e, (integral_measure_plus mu nu (fun x => Rabs (f x))).
     pose proof (integral_nonneg mu (fun x => Rabs (f x)) (fun x => Rabs_pos (f x))).
     linarith.
@@ -142,9 +141,9 @@ Section VonNeumann.
     pose proof (integrable_plus_r mu nu (fun x => f x * g x)).
     pose proof (hg f _) as e. rewrite (integral_measure_plus mu nu _) in e.
     assert (q : (fun x => f x * (1 - g x)) = (fun x => f x + - (f x * g x)))
-      by (apply path_forall; intros x; ring_paths).
+      by (apply path_forall; intros x; cring_paths).
     rewrite q.
-    rewrite (integral_plus nu f (fun x => - (f x * g x))), (integral_opp nu), e. ring_paths.
+    rewrite (integral_plus nu f (fun x => - (f x * g x))), (integral_opp nu), e. cring_paths.
   Qed.
 
 End VonNeumann.

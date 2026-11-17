@@ -29,14 +29,13 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle.
-From Quince.Hierarchy Require Import Fin Operations Notations Subsets Projective.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
+From Quince.Hierarchy Require Import Fin Operations Notations Subsets Projective CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle.
 From Quince.Algebra Require Import Matrix MatrixRing.
 From Quince.LinearAlgebra Require Import Determinant DetMult LinearMap.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap ExtendedReal ExtendedSeries Measure
   MeasurableExtended Integral IntegralScaling ChangeOfVariables VecSigma LebesgueVec LinearChange LinearElementary
   MeasureAgree.
-From Stdlib Require Import Setoid Morphisms Ring Field.
 
 Local Open Scope hierarchy_scope.
 
@@ -52,7 +51,7 @@ Lemma abs_det_invertible_pos `{Funext} {n : nat} (A B : matrix (R := R) n n)
   (inv : matrix_inverse A B) : 0 < Rabs (det A).
 Proof.
   apply Rabs_pos_lt. intros q. pose proof (det_inverse_mult A B inv) as p. rewrite q in p.
-  apply R1_neq_R0. refine (p^ @ _). ring_paths.
+  apply R1_neq_R0. refine (p^ @ _). cring_paths.
 Qed.
 
 (** * 2. The change of variables *)
@@ -92,6 +91,6 @@ Proof.
   { rewrite <- Rabs_mult, (det_inverse_mult A B inv). exact Rabs_R1. }
   apply (ap (fun r => of_real r * _)).
   transitivity (/ Rabs (det B) * (Rabs (det A) * Rabs (det B))).
-  - rewrite p. ring_paths.
-  - field_paths. apply neq_not_Req. intros q. rewrite q in hB. exact (Rlt_irrefl _ hB).
+  - rewrite p. cring_paths.
+  - cfield_paths. intros q. rewrite q in hB. exact (Rlt_irrefl _ hB).
 Qed.

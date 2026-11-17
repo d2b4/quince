@@ -24,13 +24,12 @@
     docs/sources/licenses/FormalML.md. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Orders.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
+From Quince.Hierarchy Require Import Operations Notations Orders CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import RealPower Young.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal Measure
   MeasurableReal Integrable IntegralLinear LpIntegrable.
-From Stdlib Require Import Setoid Morphisms Ring Field.
 
 Local Open Scope hierarchy_scope.
 
@@ -72,16 +71,16 @@ Section Minkowski.
       refine (Rle_rewrite_r _ (Rle_trans _ _ _
                 (power_le_base _ _ p (Rlt_le_incl _ _ hp0) (Rabs_triang (f x) (g x)))
                 (power_minkowski _ _ a b p (Rabs_pos _) (Rabs_pos _) ha0 hb0 hp))).
-      unfold c1, c2. field_lra. }
+      unfold c1, c2. cfield_lra. }
     rewrite <- (lp_norm_power mu p hp0 f), <- (lp_norm_power mu p hp0 g) in K1.
     pose proof (Rmult_le_compat_l c1 _ _ hc1
                   (power_le_base _ _ p (Rlt_le_incl _ _ hp0) (Rlt_le_incl _ _ ha))) as K2.
     pose proof (Rmult_le_compat_l c2 _ _ hc2
                   (power_le_base _ _ p (Rlt_le_incl _ _ hp0) (Rlt_le_incl _ _ hb))) as K3.
-    assert (E1 : c1 * power a p = power (a + b) (p - 1) * a) by (unfold c1; field_lra).
-    assert (E2 : c2 * power b p = power (a + b) (p - 1) * b) by (unfold c2; field_lra).
+    assert (E1 : c1 * power a p = power (a + b) (p - 1) * a) by (unfold c1; cfield_lra).
+    assert (E2 : c2 * power b p = power (a + b) (p - 1) * b) by (unfold c2; cfield_lra).
     assert (E3 : power (a + b) p = power (a + b) (p - 1) * a + power (a + b) (p - 1) * b).
-    { rewrite (power_pred (a + b) p hs). ring_paths. }
+    { rewrite (power_pred (a + b) p hs). cring_paths. }
     rewrite E1 in K2. rewrite E2 in K3. rewrite E3. linarith.
   Qed.
 

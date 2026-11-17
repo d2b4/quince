@@ -21,7 +21,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders Subsets Projective List.
+From Quince.Hierarchy Require Import Operations Notations Orders Subsets Projective List CRingTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Dist
   MinMax.
 From Quince.Numbers Require Import Linarith.
@@ -116,7 +116,7 @@ Section Simple.
     - refine (tr (nil; (⊥; ((@SigmaAlgebra.measurable_bot R _ _, _), fun x => _)))).
       + rewrite (emeasure_bot (mu := lebesgue)). exact (zero_le _).
       + cbn [srep_rvalue step_fun srep_mass].
-        assert (z : (0 : R) - 0 = 0) by ring_paths. assert (z' : 0 * rind ⊥ x = 0) by ring_paths.
+        assert (z : (0 : R) - 0 = 0) by cring_paths. assert (z' : 0 * rind ⊥ x = 0) by cring_paths.
         rewrite z, z', Rabs_R0. exact (Rle_refl 0).
     - destruct ml as [mA ml], fl as [fA fl]. cbn [srep_rvalue srep_mass].
       pose (d2 := d / 2). assert (pd2 : 0 < d2) by exact (Rhalf_pos d hd).
@@ -127,8 +127,8 @@ Section Simple.
         assert (e : c.1 = 0) by exact (Rle_antisym _ _ c0 c.2).
         refine (tr (g; (D; ((mD, _), fun x => _)))).
         * refine (transitivity lD (of_real_le _ _ _)). exact (Rlt_le_incl _ _ (Rhalf_lt_self d hd)).
-        * rewrite e. assert (z : forall y : R, 0 * y = 0) by (intro; ring_paths). rewrite !z.
-          assert (z' : forall y : R, 0 + y = y) by (intro; ring_paths). rewrite !z'.
+        * rewrite e. assert (z : forall y : R, 0 * y = 0) by (intro; cring_paths). rewrite !z.
+          assert (z' : forall y : R, 0 + y = y) by (intro; cring_paths). rewrite !z'.
           exact (bD x).
       + (** [A] is within [d/2] of a finite union [E] of open intervals,
             whose indicator is a step function. *)
@@ -152,7 +152,7 @@ Section Simple.
         * rewrite step_fun_app, step_fun_scale, <- eE.
           assert (e : c.1 * rind A x + srep_rvalue l x - (c.1 * rind E x + step_fun g x)
                       = c.1 * (rind A x - rind E x) + (srep_rvalue l x - step_fun g x))
-            by ring_paths.
+            by cring_paths.
           rewrite e. refine (Rle_trans _ _ _ (Rabs_triang _ _) _).
           rewrite Rabs_mult, (Rabs_pos_eq _ c.2).
           pose proof (Rmult_le_compat_l _ _ _ c.2 (Rle_trans _ _ _ (rind_sym_diff A E x)

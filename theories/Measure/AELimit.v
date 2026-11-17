@@ -25,7 +25,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice
- Subsets.
+ Subsets CRingTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences CauchyComplete LimitAlgebra.
@@ -93,8 +93,8 @@ Section AELimit.
           pose proof (bound ((c + 1) / m; ht)) as b. change ((c + 1) / m * m ≤ c) in b.
           assert (q : (c + 1) / m * m = c + 1).
           { assert (ne : m <> 0). { intros e. rewrite e in l. exact (Rlt_irrefl 0 l). }
-            transitivity ((c + 1) * (/ m * m)); [ring_paths |].
-            rewrite (Rinv_l_left m ne). ring_paths. }
+            transitivity ((c + 1) * (/ m * m)); [cring_paths |].
+            rewrite (Rinv_l_left m ne). cring_paths. }
           clear bound h. rewrite q in b. pose proof Rlt_0_1. linarith.
       + apply Empty_rec. pose proof (bound (nat_level 1)) as b. revert b.
         change (scale_infty (nat_level 1) ≤ inl (c; hc) -> Empty). unfold scale_infty.
@@ -142,9 +142,9 @@ Section AELimit.
       - assert (e : ae_lim x = 0).
         { unfold ae_lim. destruct (LEM (ae_null a x) _) as [w' | w']; [reflexivity | destruct (w' w)]. }
         rewrite e. refine (Un_cv_ext (fun _ => 0) _ _ _ (Un_cv_const 0)). intros k.
-        rewrite (rind_out (complement (ae_null a)) x (fun c => (c : ~ ae_null a x) w)). ring_paths.
+        rewrite (rind_out (complement (ae_null a)) x (fun c => (c : ~ ae_null a x) w)). cring_paths.
       - refine (Un_cv_ext (fun k => u k x) _ _ _ (ae_lim_cv x w)). intros k.
-        rewrite (rind_in _ x w). ring_paths.
+        rewrite (rind_in _ x w). cring_paths.
     Qed.
 
     Global Instance measurable_ae_lim : IsMeasurableMap ae_lim.

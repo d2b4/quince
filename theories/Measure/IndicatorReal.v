@@ -24,8 +24,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import List Operations Notations Orders Subsets.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs.
+From Quince.Hierarchy Require Import List Operations Notations Orders Subsets CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs.
 From Quince.Numbers Require Import Linarith.
 From Quince.Measure Require Import ExtendedArith SigmaAlgebra MeasurableMap Borel
   ExtendedReal ExtendedSeries Measure MeasurableReal MeasurableExtended
@@ -72,17 +72,17 @@ Section Indicator.
   Lemma rind_square (A : X -> HProp) (x : X) : rind A x * rind A x = rind A x.
   Proof.
     destruct (LEM (A x) _) as [a | na].
-    - rewrite (rind_in A x a). ring_paths.
-    - rewrite (rind_out A x na). ring_paths.
+    - rewrite (rind_in A x a). cring_paths.
+    - rewrite (rind_out A x na). cring_paths.
   Qed.
 
   Lemma rind_meet (A B : X -> HProp) (x : X) : rind A x * rind B x = rind (A ⊓ B) x.
   Proof.
     destruct (LEM (A x) _) as [a | na].
     - destruct (LEM (B x) _) as [b | nb].
-      + rewrite (rind_in A x a), (rind_in B x b), (rind_in (A ⊓ B) x (a, b)). ring_paths.
-      + rewrite (rind_in A x a), (rind_out B x nb), (rind_out (A ⊓ B) x (fun ab => nb (snd ab))). ring_paths.
-    - rewrite (rind_out A x na), (rind_out (A ⊓ B) x (fun ab => na (fst ab))). ring_paths.
+      + rewrite (rind_in A x a), (rind_in B x b), (rind_in (A ⊓ B) x (a, b)). cring_paths.
+      + rewrite (rind_in A x a), (rind_out B x nb), (rind_out (A ⊓ B) x (fun ab => nb (snd ab))). cring_paths.
+    - rewrite (rind_out A x na), (rind_out (A ⊓ B) x (fun ab => na (fst ab))). cring_paths.
   Qed.
 
   (** [χ] of a union is the sum less [χ] of the meet. *)
@@ -92,16 +92,16 @@ Section Indicator.
     destruct (LEM (U x) _) as [u | u], (LEM (V x) _) as [v | v].
     - rewrite (rind_in _ x (tr (inl u))), (rind_in U x u), (rind_in V x v),
         (rind_in (U ⊓ V) x (u, v)).
-      ring_paths.
+      cring_paths.
     - rewrite (rind_in _ x (tr (inl u))), (rind_in U x u), (rind_out V x v),
         (rind_out (U ⊓ V) x (fun w => v (snd w))).
-      ring_paths.
+      cring_paths.
     - rewrite (rind_in _ x (tr (inr v))), (rind_out U x u), (rind_in V x v),
         (rind_out (U ⊓ V) x (fun w => u (fst w))).
-      ring_paths.
+      cring_paths.
     - rewrite (rind_out (U ⊔ V) x), (rind_out U x u), (rind_out V x v),
         (rind_out (U ⊓ V) x (fun w => u (fst w))).
-      1: ring_paths.
+      1: cring_paths.
       intro w. strip_truncations. destruct w as [w | w]; [exact (u w) | exact (v w)].
   Qed.
 
@@ -126,15 +126,15 @@ Section Indicator.
   Proof.
     destruct (LEM (A x) _) as [a | a], (LEM (E x) _) as [e | e].
     - rewrite (rind_in A x a), (rind_in E x e).
-      assert (z : (1 : R) - 1 = 0) by ring_paths. rewrite z, Rabs_R0. exact (rind_nonneg _ x).
+      assert (z : (1 : R) - 1 = 0) by cring_paths. rewrite z, Rabs_R0. exact (rind_nonneg _ x).
     - rewrite (rind_in A x a), (rind_out E x e), (rind_in _ x (tr (inl (a, e)))).
-      assert (z : (1 : R) - 0 = 1) by ring_paths.
+      assert (z : (1 : R) - 0 = 1) by cring_paths.
       rewrite z, (Rabs_pos_eq 1 (Rlt_le_incl _ _ Rlt_0_1)). exact (Rle_refl 1).
     - rewrite (rind_out A x a), (rind_in E x e), (rind_in _ x (tr (inr (e, a)))).
-      assert (z : (0 : R) - 1 = - 1) by ring_paths. rewrite z, Rabs_Ropp.
+      assert (z : (0 : R) - 1 = - 1) by cring_paths. rewrite z, Rabs_Ropp.
       rewrite (Rabs_pos_eq 1 (Rlt_le_incl _ _ Rlt_0_1)). exact (Rle_refl 1).
     - rewrite (rind_out A x a), (rind_out E x e).
-      assert (z : (0 : R) - 0 = 0) by ring_paths. rewrite z, Rabs_R0. exact (rind_nonneg _ x).
+      assert (z : (0 : R) - 0 = 0) by cring_paths. rewrite z, Rabs_R0. exact (rind_nonneg _ x).
   Qed.
 
 
@@ -199,9 +199,9 @@ Section Indicator.
     refine (integrable_dominated mu _ (fun x => B * rind A x) _). intros x.
     destruct (LEM (A x) _) as [a | n].
     - rewrite (rind_in A x a). refine (Rle_trans _ _ _ _ (Rle_abs _)).
-      assert (e : 1 * f x = f x) by ring_paths. assert (e' : B * 1 = B) by ring_paths.
+      assert (e : 1 * f x = f x) by cring_paths. assert (e' : B * 1 = B) by cring_paths.
       rewrite e, e'. exact (hB x a).
-    - rewrite (rind_out A x n). assert (e : 0 * f x = 0) by ring_paths. rewrite e, Rabs_R0.
+    - rewrite (rind_out A x n). assert (e : 0 * f x = 0) by cring_paths. rewrite e, Rabs_R0.
       exact (Rabs_pos _).
   Qed.
 
@@ -220,5 +220,5 @@ Lemma integrable_bounded_finite `{Univalence} `{ExcludedMiddle} {Y : Type} `{IsS
 Proof.
   pose proof (integrable_rind_mult lam ⊤ measurable_top hl F B (fun y _ => hB y)) as i.
   refine (transport (IsIntegrable lam) _ i). apply path_forall. intros y.
-  rewrite (rind_in ⊤ y tt). ring_paths.
+  rewrite (rind_in ⊤ y tt). cring_paths.
 Qed.

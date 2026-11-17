@@ -32,8 +32,8 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Fin Operations Notations Orders HPropLattice Subsets
-  OrderedSquares Projective.
-From Quince.Reals Require Import Axioms Derived Ring Inequalities Archimedean.
+  OrderedSquares Projective CRingTactic.
+From Quince.Reals Require Import Axioms Derived Inequalities Archimedean.
 From Quince.Numbers Require Import Linarith.
 From Quince.LinearAlgebra Require Import PermSum.
 From Quince.Topology Require Import CompactInterval CompactBox.
@@ -89,7 +89,7 @@ Section LebesgueVec.
       refine (_ @ ap lebesgue (path_subset _ _ (fun t h => (e, h)) (fun t h => snd h))).
       rewrite (lebesgue_closed_interval 0 1 (Rlt_le_incl _ _ Rlt_0_1)).
       rewrite (of_real_fin _ (sub_nonneg_of_le _ _ (Rlt_le_incl _ _ Rlt_0_1))).
-      apply path_fin. ring_paths.
+      apply path_fin. cring_paths.
     - rewrite (vec_point_mass_out E ne).
       refine ((@emeasure_bot _ _ lebesgue _)^ @ ap lebesgue _).
       apply path_subset; [intros t [] | intros t h; exact (ne (fst h))].

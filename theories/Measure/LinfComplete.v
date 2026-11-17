@@ -25,8 +25,8 @@
     docs/sources/licenses/FormalML.md. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Dist.
+From Quince.Hierarchy Require Import Operations Notations Orders CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle Dist.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences CauchyComplete LimitAlgebra LimitOrder.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal Measure
@@ -111,7 +111,7 @@ Section LinfComplete.
         refine (1 + linf_norm mu (F N); ess_bound_of_ae mu _ _ _ _); [linarith |].
         refine (ae_mono mu _ _ _ (ae_and mu _ _ (hN N (leq_refl N)) (linf_ae mu (F N)))).
         intros x [a b].
-        assert (e : linf_lim x = (linf_lim x - F N x) + F N x) by ring_paths.
+        assert (e : linf_lim x = (linf_lim x - F N x) + F N x) by cring_paths.
         rewrite e. refine (Rle_trans _ _ _ (Rabs_triang _ _) _). linarith. }
       refine (linf_lim; (iG; fun eps heps => _)).
       refine (Trunc_functor (-1) _ (linf_lim_bound eps heps)). intros [N hN].

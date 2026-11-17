@@ -22,8 +22,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets RangeSum.
-From Quince.Reals Require Import Axioms Ring Sum.
+From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets RangeSum CRingTactic.
+From Quince.Reals Require Import Axioms Sum.
 From Quince.Analysis Require Import Sequences.
 From Quince.Measure Require Import SigmaAlgebra SigmaGenerated MeasurableMap Borel FiniteMeasure
   MeasureMonotone MeasurableReal MeasurableLimit PiLambda Dynkin ProductSigma.
@@ -43,7 +43,7 @@ Proof.
   assert (t : U ⊔ V = ⊤).
   { apply path_subset; [intros y _; exact tt |]. intros y _.
     destruct (LEM (U y) _) as [u | nu']; [exact (tr (inl u)) | exact (tr (inr (snd (c y) nu')))]. }
-  rewrite <- t, (measure_join nu U V mU mV d). ring_paths.
+  rewrite <- t, (measure_join nu U V mU mV d). cring_paths.
 Qed.
 
 (** * 1. Slices along a map *)

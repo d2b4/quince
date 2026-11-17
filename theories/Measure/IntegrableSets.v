@@ -26,8 +26,8 @@
     docs/sources/licenses/FormalML.md. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Orders.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Dist.
+From Quince.Hierarchy Require Import Operations Notations Orders CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle Dist.
 From Quince.Analysis Require Import Sequences.
 From Quince.Numbers Require Import Linarith.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal Measure
@@ -48,9 +48,9 @@ Section IntegrableSets.
   Lemma abs_mult_rind_le (y : R) (A : X -> HProp) (x : X) : Rabs (y * rind A x) ≤ Rabs y.
   Proof.
     rewrite Rabs_mult, (Rabs_pos_eq _ (rind_nonneg A x)). destruct (LEM (A x) _) as [a | n].
-    - rewrite (rind_in A x a). assert (e : Rabs y * 1 = Rabs y) by ring_paths. rewrite e.
+    - rewrite (rind_in A x a). assert (e : Rabs y * 1 = Rabs y) by cring_paths. rewrite e.
       exact (Rle_refl _).
-    - rewrite (rind_out A x n). assert (e : Rabs y * 0 = 0) by ring_paths. rewrite e.
+    - rewrite (rind_out A x n). assert (e : Rabs y * 0 = 0) by cring_paths. rewrite e.
       exact (Rabs_pos _).
   Qed.
 
@@ -70,7 +70,7 @@ Section IntegrableSets.
     rewrite <- (integral_minus mu (fun x => f x * rind A x) (fun x => g x * rind A x)).
     refine (Rle_trans _ _ _ (integral_abs_le mu _) _).
     apply integral_mono; [exact _ | exact _ | exact _ |]. intros x.
-    assert (e : f x * rind A x - g x * rind A x = (f x - g x) * rind A x) by ring_paths.
+    assert (e : f x * rind A x - g x * rind A x = (f x - g x) * rind A x) by cring_paths.
     rewrite e. exact (abs_mult_rind_le _ A x).
   Qed.
 
@@ -99,9 +99,9 @@ Section IntegrableSets.
     pose (k := fun x => - (h x * rind A x)).
     assert (nn : forall x, 0 ≤ k x).
     { intros x. unfold k. destruct (LEM (A x) _) as [a | n].
-      - rewrite (rind_in A x a). assert (e : - (h x * 1) = - h x) by ring_paths. rewrite e.
+      - rewrite (rind_in A x a). assert (e : - (h x * 1) = - h x) by cring_paths. rewrite e.
         change (h x < 0) in a. linarith.
-      - rewrite (rind_out A x n). assert (e : - (h x * 0) = 0) by ring_paths. rewrite e.
+      - rewrite (rind_out A x n). assert (e : - (h x * 0) = 0) by cring_paths. rewrite e.
         exact (Rle_refl 0). }
     assert (z : lp_integral mu 1 k = 0).
     { rewrite lp_integral_one, (path_forall _ _ (fun x => Rabs_pos_eq _ (nn x))).
@@ -110,7 +110,7 @@ Section IntegrableSets.
     refine (ae_mono mu _ _ _ (ae_zero_of_lp_integral mu 1 Rlt_0_1 k z)). intros x e.
     destruct (Rle_lt_dec 0 (h x)) as [l | l]; [exact l |].
     unfold k in e. rewrite (rind_in A x l) in e.
-    assert (e1 : - (h x * 1) = - h x) by ring_paths. rewrite e1 in e.
+    assert (e1 : - (h x * 1) = - h x) by cring_paths. rewrite e1 in e.
     assert (r : - h x ≤ 0) by (rewrite e; exact (Rle_refl 0)). linarith.
   Qed.
 
@@ -130,7 +130,7 @@ Section IntegrableSets.
                    (IsMeasurableMap1 := measurable_real_opp (H1 := G) b)) _).
       intros A gA. pose proof (integrable_mult_rind a A (sub A gA)).
       pose proof (integrable_mult_rind b A (sub A gA)).
-      rewrite (path_forall _ _ (fun x => (ltac:(ring_paths)
+      rewrite (path_forall _ _ (fun x => (ltac:(cring_paths)
                  : (a x - b x) * rind A x = a x * rind A x - b x * rind A x))).
       rewrite (integral_minus mu (fun x => a x * rind A x) (fun x => b x * rind A x)), (q A gA).
       rewrite (Rplus_opp_r _). exact (Rle_refl 0). }

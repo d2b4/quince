@@ -25,7 +25,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Orders Subsets Projective List.
+From Quince.Hierarchy Require Import Operations Notations Orders Subsets Projective List CRingTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Continuity RealPower.
@@ -53,7 +53,7 @@ Section Clip.
     : step_fun (step_clip u v l) x = rind (open_interval u v) x * step_fun l x.
   Proof.
     induction l as [| [c [a b]] l IH]; cbn.
-    - ring_paths.
+    - cring_paths.
     - change (c * rind (open_interval (Rmax a u) (Rmin b v)) x + step_fun (step_clip u v l) x
               = rind (open_interval u v) x * (c * rind (open_interval a b) x + step_fun l x)).
       rewrite IH.
@@ -65,7 +65,7 @@ Section Clip.
           refine ((_, _), (_, _)); linarith.
         - intros [[h1 h2] [h3 h4]].
           exact (Rmax_lub_lt _ _ _ h3 h1, Rmin_glb_lt _ _ _ h4 h2). }
-      rewrite e. ring_paths.
+      rewrite e. cring_paths.
   Qed.
 
   (** Off [(u, v)], [x] is off every interval of the clipped list. *)
@@ -136,19 +136,19 @@ Section Dense.
     assert (ew : (step_count l + 1) * (1 + 1) * w = d).
     { unfold w.
       transitivity (d * (/ ((step_count l + 1) * (1 + 1)) * ((step_count l + 1) * (1 + 1)))).
-      1: ring_paths.
+      1: cring_paths.
       rewrite (Rinv_l_left _ (fun z => Rlt_irrefl 0 (transport (fun r => 0 < r) z pn))).
-      ring_paths. }
+      cring_paths. }
     assert (lD : lebesgue (tent_gap w l) ≤ of_real d).
     { refine (transitivity (lebesgue_tent_gap w pw l) (of_real_le _ _ _)).
       assert (q : (step_count l + 1) * (1 + 1) * w = step_count l * (w + w) + (w + w))
-        by ring_paths.
+        by cring_paths.
       rewrite q in ew. linarith. }
     assert (bd : forall x, Rabs (f x - tent_step w l x)
                            ≤ Rabs (f x - step_fun l x) + step_mass l * rind (tent_gap w l) x).
     { intro x.
       assert (e : f x - tent_step w l x
-                  = (f x - step_fun l x) + (step_fun l x - tent_step w l x)) by ring_paths.
+                  = (f x - step_fun l x) + (step_fun l x - tent_step w l x)) by cring_paths.
       rewrite e. refine (Rle_trans _ _ _ (Rabs_triang _ _) _).
       pose proof (tent_step_err w pw l x). linarith. }
     destruct (kd _ (fun x => f x - tent_step w l x) _ _ il Ll (measurable_tent_gap w l) lD bd)
@@ -200,7 +200,7 @@ Section Dense.
                              | inl h => Rlt_irrefl _ (Rlt_le_trans _ _ _ (fst i) h)
                              | inr h => Rlt_irrefl _ (Rle_lt_trans _ _ _ h (snd i))
                              end)).
-        assert (z : 0 - 0 * step_fun l x = 0) by ring_paths. rewrite z, Rabs_R0.
+        assert (z : 0 - 0 * step_fun l x = 0) by cring_paths. rewrite z, Rabs_R0.
         exact (Rabs_pos _). }
       destruct (Rle_lt_dec x u) as [h1 | h1]; [exact (off (inl h1)) |].
       destruct (Rle_lt_dec v x) as [h2 | h2]; [exact (off (inr h2)) |].

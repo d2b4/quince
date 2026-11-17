@@ -12,8 +12,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle.
-From Quince.Hierarchy Require Import Notations Projective.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
+From Quince.Hierarchy Require Import Notations Projective CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Continuity.
 From Quince.Measure Require Import MeasurableMap Borel MeasurableReal IndicatorReal.
@@ -40,7 +40,7 @@ Section RealSign.
     unfold real_sign, real_pos_part, real_neg_part.
     rewrite (rind_in (level_gt (fun v => v) 0) u h),
       (rind_out (level_lt (fun v => v) 0) u (fun l => Rlt_irrefl _ (Rlt_trans _ _ _ l h))).
-    ring_paths.
+    cring_paths.
   Qed.
 
   Lemma real_sign_neg (u : R) (h : u < 0) : real_sign u = -1.
@@ -48,7 +48,7 @@ Section RealSign.
     unfold real_sign, real_pos_part, real_neg_part.
     rewrite (rind_out (level_gt (fun v => v) 0) u (fun l => Rlt_irrefl _ (Rlt_trans _ _ _ l h))),
       (rind_in (level_lt (fun v => v) 0) u h).
-    ring_paths.
+    cring_paths.
   Qed.
 
   Lemma real_sign_zero : real_sign 0 = 0.
@@ -56,7 +56,7 @@ Section RealSign.
     unfold real_sign, real_pos_part, real_neg_part.
     rewrite (rind_out (level_gt (fun v => v) 0) 0 (Rlt_irrefl _)),
       (rind_out (level_lt (fun v => v) 0) 0 (Rlt_irrefl _)).
-    ring_paths.
+    cring_paths.
   Qed.
 
   (** The three cases of the order, for a sign. *)
@@ -70,10 +70,10 @@ Section RealSign.
   Lemma real_sign_opp (u : R) : real_sign (- u) = - real_sign u.
   Proof.
     refine (real_sign_cases (fun v => real_sign (- v) = - real_sign v) u _ _ _); intros h.
-    - rewrite (real_sign_pos u h), (real_sign_neg (- u) ltac:(linarith)). ring_paths.
-    - rewrite (real_sign_neg u h), (real_sign_pos (- u) ltac:(linarith)). ring_paths.
-    - assert (e : - u = 0) by (rewrite h; ring_paths).
-      rewrite e, h, real_sign_zero. ring_paths.
+    - rewrite (real_sign_pos u h), (real_sign_neg (- u) ltac:(linarith)). cring_paths.
+    - rewrite (real_sign_neg u h), (real_sign_pos (- u) ltac:(linarith)). cring_paths.
+    - assert (e : - u = 0) by (rewrite h; cring_paths).
+      rewrite e, h, real_sign_zero. cring_paths.
   Qed.
 
   Lemma real_sign_abs (u : R) : Rabs (real_sign u) ≤ 1.

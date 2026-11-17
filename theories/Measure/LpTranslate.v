@@ -17,8 +17,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Projective.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs.
+From Quince.Hierarchy Require Import Operations Notations Projective CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import RealPower.
 From Quince.Measure Require Import ExtendedReal SigmaAlgebra MeasurableMap Borel MeasurableReal
@@ -65,7 +65,7 @@ Section LpTranslate.
     pose (k := fun y => f y - f (y - (t - s))).
     assert (e : (fun x => f (x - s) - f (x - t)) = (fun x => k (x - s))).
     { apply path_forall. intro x. unfold k.
-      apply (ap (fun y => f (x - s) - f y)). ring_paths. }
+      apply (ap (fun y => f (x - s) - f y)). cring_paths. }
     rewrite e. pose proof (measurable_compose (fun y => y - (t - s)) f).
     assert (IsMeasurableMap k) by (unfold k; exact _).
     exact (lp_norm_translate p hp s k).

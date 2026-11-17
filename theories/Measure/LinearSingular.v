@@ -30,8 +30,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle Truncations.Core.
-From Quince.Hierarchy Require Import Fin Notations Subsets Projective Ring Field.
-From Quince.Reals Require Import Axioms Ring Order.
+From Quince.Hierarchy Require Import Fin Notations Subsets Projective Ring Field CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Order.
 From Quince.Combinatorics Require Import ListSum.
 From Quince.Algebra Require Import FreeModule Matrix MatrixRing MatrixTranspose.
 From Quince.LinearAlgebra Require Import Determinant LinearMap KernelNonzero DotProduct.
@@ -108,8 +108,8 @@ Section Hyperplanes.
     pose (t0 := (c - dot (fun k => a (inl k)) y) / a (inr tt)).
     assert (p : (fun t => affine_hyperplane n.+1 a c (vec_snoc (y, t))) = point t0).
     { apply path_subset; intros t; cbn; unfold t0, dot.
-      - intros e. destruct e. field_paths. exact (neq_not_Req _ _ h).
-      - intros e. destruct e^. field_paths. exact (neq_not_Req _ _ h). }
+      - intros e. destruct e. cfield_paths. exact (h).
+      - intros e. destruct e^. cfield_paths. exact (h). }
     change (lintegral lebesgue
               (indicator (fun t => affine_hyperplane n.+1 a c (vec_snoc (y, t)))) = 0).
     rewrite p, (lintegral_indicator_one _ _ (measurable_point t0)).
@@ -126,8 +126,8 @@ Section Hyperplanes.
     assert (p : forall t, (fun y => affine_hyperplane n.+1 a c (vec_snoc (y, t)))
                           = affine_hyperplane n (fun k => a (inl k)) c).
     { intros t. apply path_subset; intros y; cbn; unfold dot; rewrite h.
-      - intros e. refine (_ @ e). ring_paths.
-      - intros e. refine (_ @ e). ring_paths. }
+      - intros e. refine (_ @ e). cring_paths.
+      - intros e. refine (_ @ e). cring_paths. }
     transitivity (lintegral lebesgue (fun _ : R => 0)).
     - apply ap, path_forall. intros t. rewrite p. exact hn.
     - exact (lintegral_zero _).

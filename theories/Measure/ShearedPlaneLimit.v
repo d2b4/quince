@@ -22,8 +22,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Notations Projective.
-From Quince.Reals Require Import Axioms Derived Ring Inequalities Abs AbsTriangle Dist.
+From Quince.Hierarchy Require Import Notations Projective CRingTactic.
+From Quince.Reals Require Import Axioms Derived Inequalities Abs AbsTriangle Dist.
 From Quince.Analysis Require Import Sequences LimitAlgebra LimitOrder.
 From Quince.Measure Require Import MeasurableMap Borel ExtendedReal ExtendedArith ExtendedSeries
   MeasurableExtended Measure Integral IntegralAdditive IntegralScaling MeasurableReal Integrable
@@ -109,7 +109,7 @@ Section ShearedPlaneLimit.
       pose proof (integrable_measurable lebesgue (f := fun x => Rabs (h x))) as mA.
       rewrite (integral_translate v (fun x => Rabs (h x))).
       generalize (integral lebesgue (fun x => Rabs (h x))); intro q.
-      assert (e : q + q = 2 * q) by ring_paths.
+      assert (e : q + q = 2 * q) by cring_paths.
       rewrite e. exact (Rle_refl _).
   Qed.
 
@@ -129,7 +129,7 @@ Section ShearedPlaneLimit.
     unfold translate_mod.
     rewrite <- (integral_scal lebesgue (g u) (fun x => Rabs (h (x - e * u) - h x))).
     apply ap, path_forall. intros x.
-    assert (q : h (x - e * u) * g u - h x * g u = g u * (h (x - e * u) - h x)) by ring_paths.
+    assert (q : h (x - e * u) * g u - h x * g u = g u * (h (x - e * u) - h x)) by cring_paths.
     rewrite q, Rabs_mult, (Rabs_pos_eq _ (ng u)). reflexivity.
   Qed.
 
@@ -141,7 +141,7 @@ Section ShearedPlaneLimit.
     pose proof (Un_cv_inv_INR_mult u d pd) as t. strip_truncations. destruct t as [N t].
     refine (tr (N; fun n p => _)).
     pose proof (t n p) as tn. unfold Rdist in *.
-    assert (q : forall a : R, a - 0 = a) by (intros a; ring_paths).
+    assert (q : forall a : R, a - 0 = a) by (intros a; cring_paths).
     rewrite q in *.
     rewrite (Rabs_pos_eq (translate_mod h _) (integral_nonneg lebesgue _ (fun x => Rabs_pos _))).
     exact (kd _ tn).
@@ -153,7 +153,7 @@ Section ShearedPlaneLimit.
                (fun x => Rabs (h (x - en n * u) * g u - h x * g u))) 0.
   Proof.
     pose proof (CV_mult _ _ _ _ (Un_cv_const (g u)) (translate_mod_cv h u)) as c.
-    assert (e0 : g u * 0 = 0) by ring_paths.
+    assert (e0 : g u * 0 = 0) by cring_paths.
     rewrite e0 in c.
     exact (transport (fun w => Un_cv w 0)
              (path_forall _ _ (fun n => (plane_section_x h g ng (en n) u)^)) c).
@@ -182,7 +182,7 @@ Section ShearedPlaneLimit.
     pose proof (measurable_real_plus (fun x => g u * h (x - e * u)) (fun x => - (g u * h x))) as m5.
     pose proof (measurable_real_abs (fun x => g u * h (x - e * u) + - (g u * h x))) as m6.
     refine (transport IsMeasurableMap (path_forall _ _ (fun x => _)) m6).
-    apply ap. ring_paths.
+    apply ap. cring_paths.
   Qed.
 
   (** The iterated integral, [x] first, tends to [0]. *)

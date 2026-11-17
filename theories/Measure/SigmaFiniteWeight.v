@@ -26,15 +26,14 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets RangeSum.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Pow.
+From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets RangeSum CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Pow.
 From Quince.Analysis Require Import HalfPow.
 From Quince.Numbers Require Import Linarith.
 From Quince.Measure Require Import ExtendedArith SigmaAlgebra MeasurableMap Borel
   ExtendedReal ExtendedSup ExtendedSeries ExtendedToReal Measure FiniteMeasure SigmaFinite
   DisjointDifferences IndicatorReal Integral IntegralScaling IntegralAE WithDensity
   MeasurableExtended.
-From Stdlib Require Import Setoid Morphisms Ring Field.
 
 Local Open Scope hierarchy_scope.
 
@@ -79,7 +78,7 @@ Proof.
     - rewrite (Rinv_l _ (Rlt_neq _ p)). exact (Rle_refl 1). }
   pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ h0) r) as q.
   rewrite Rmult_1_r in q.
-  assert (e1 : h * / (1 + m) * m = h * (m * / (1 + m))) by ring_paths.
+  assert (e1 : h * / (1 + m) * m = h * (m * / (1 + m))) by cring_paths.
   rewrite e1. exact q.
 Qed.
 
@@ -167,7 +166,7 @@ Section Weight.
     refine (_ @ of_real_scale (sf_const k; Rlt_le_incl _ _ (sf_const_pos k)) _). apply ap.
     destruct (LEM (sf_piece k x) _) as [d | d].
     - rewrite (sf_weight_at k x d). reflexivity.
-    - rewrite (rind_out _ x d). ring_paths.
+    - rewrite (rind_out _ x d). cring_paths.
   Qed.
 
   Lemma sf_weight_piece_le (k : nat)

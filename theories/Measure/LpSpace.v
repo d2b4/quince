@@ -31,14 +31,13 @@
     docs/sources/licenses/FormalML.md. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Colimits.Quotient.
-From Quince.Hierarchy Require Import Operations Notations Orders.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs.
+From Quince.Hierarchy Require Import Operations Notations Orders CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import RealPower.
 From Quince.Topology Require Import Metric.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal Measure
   MeasurableReal Integrable LpIntegrable Minkowski AlmostEverywhere IntegralAE.
-From Stdlib Require Import Setoid Morphisms Ring Field.
 
 Local Open Scope hierarchy_scope.
 
@@ -144,20 +143,20 @@ Section LpSpace.
   Proof.
     split.
     - srapply Quotient_ind_hprop. intros f.
-      refine (lp_norm_of_ae_zero mu p _ (ae_of_all mu _ _)). intros x. cbn. ring_paths.
+      refine (lp_norm_of_ae_zero mu p _ (ae_of_all mu _ _)). intros x. cbn. cring_paths.
     - srapply Quotient_ind2_hprop. intros f g z.
       refine (@qglue _ lp_rel f g (ae_mono mu _ _ _ (ae_zero_of_lp_norm mu p hp0 (lpf_minus f g) z))).
-      intros x e. cbn in e. refine (_ @ ap (fun t => t + g x) e @ _); ring_paths.
+      intros x e. cbn in e. refine (_ @ ap (fun t => t + g x) e @ _); cring_paths.
     - srapply Quotient_ind2_hprop. intros f g.
       change (lp_norm mu p (fun x => f x - g x) = lp_norm mu p (fun x => g x - f x)).
       rewrite <- (lp_norm_opp mu p (fun x => g x - f x)).
-      refine (ap (lp_norm mu p) (path_forall _ _ _)). intros x. ring_paths.
+      refine (ap (lp_norm mu p) (path_forall _ _ _)). intros x. cring_paths.
     - srapply Quotient_ind3_hprop. intros f g h.
       change (lp_norm mu p (fun x => f x - h x)
               ≤ lp_norm mu p (fun x => f x - g x) + lp_norm mu p (fun x => g x - h x)).
       pose proof (minkowski mu p hp (lpf_minus f g) (lpf_minus g h)) as M. cbn in M.
       refine (Rle_rewrite_l _ M). refine (ap (lp_norm mu p) (path_forall _ _ _)).
-      intros x. ring_paths.
+      intros x. cring_paths.
   Qed.
 
   (** Two classes are equal only when their representatives agree almost everywhere: the
@@ -165,9 +164,9 @@ Section LpSpace.
   Theorem ae_eq_of_lp_class (f g : LpFun) (e : lp_class f = lp_class g) : ae_eq mu f g.
   Proof.
     assert (z : lp_dist (lp_class f) (lp_class g) = 0).
-    { rewrite e. refine (lp_norm_of_ae_zero mu p _ (ae_of_all mu _ _)). intros x. cbn. ring_paths. }
+    { rewrite e. refine (lp_norm_of_ae_zero mu p _ (ae_of_all mu _ _)). intros x. cbn. cring_paths. }
     refine (ae_mono mu _ _ _ (ae_zero_of_lp_norm mu p hp0 (lpf_minus f g) z)).
-    intros x q. cbn in q. refine (_ @ ap (fun t => t + g x) q @ _); ring_paths.
+    intros x q. cbn in q. refine (_ @ ap (fun t => t + g x) q @ _); cring_paths.
   Qed.
 
 End LpSpace.

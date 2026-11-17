@@ -17,8 +17,8 @@
 
 From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice
- Subsets Projective.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities MinMax.
+ Subsets Projective CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities MinMax.
 From Quince.Topology Require Import RealMetric CompactInterval.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel IntervalLength ExtendedReal ExtendedSeries
   Caratheodory LebesgueOuter LebesgueBorel MeasurableReal IndicatorReal.
@@ -70,20 +70,20 @@ Section Intervals.
     : rind (ico a b) x = rind (ico a c) x + rind (ico c b) x.
   Proof.
     destruct (Rle_lt_dec a x) as [ax | xa].
-    2: { rewrite !rind_out; [ring_paths | ..]; intros [l _]; exact (Rlt_not_le _ _ xa l)
+    2: { rewrite !rind_out; [cring_paths | ..]; intros [l _]; exact (Rlt_not_le _ _ xa l)
          || exact (Rlt_not_le _ _ (Rlt_le_trans _ _ _ xa p) l). }
     destruct (Rle_lt_dec c x) as [cx | xc].
     - destruct (Rle_lt_dec b x) as [bx | xb].
-      + rewrite !rind_out; [ring_paths | ..]; intros [_ u].
+      + rewrite !rind_out; [cring_paths | ..]; intros [_ u].
         * exact (Rlt_not_le _ _ u bx).
         * exact (Rlt_not_le _ _ u cx).
         * exact (Rlt_not_le _ _ u bx).
       + rewrite (rind_in (ico a b) x (ax, xb)), (rind_out (ico a c) x (fun r => Rlt_not_le _ _ (snd r) cx)),
           (rind_in (ico c b) x (cx, xb)).
-        ring_paths.
+        cring_paths.
     - rewrite (rind_in (ico a b) x (ax, Rlt_le_trans _ _ _ xc q)), (rind_in (ico a c) x (ax, xc)),
         (rind_out (ico c b) x (fun r => Rlt_not_le _ _ xc (fst r))).
-      ring_paths.
+      cring_paths.
   Qed.
 
 

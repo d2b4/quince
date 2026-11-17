@@ -32,8 +32,8 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle
   Colimits.Quotient.
-From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets Projective.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs.
+From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets Projective CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs.
 From Quince.Numbers Require Import Linarith.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal Measure
   MeasurableReal AlmostEverywhere Integrable IntegralLinear IntegralAE HolderLinf LpIntegrable
@@ -64,7 +64,7 @@ Section CondExpL1Laws.
     pose proof (integrable_of_islp_one mu f). pose proof (integrable_of_islp_one mu g).
     pose proof (integrable_mult_rind mu f A mA). pose proof (integrable_mult_rind mu g A mA).
     rewrite <- (integral_plus mu (fun x => f x * rind A x) (fun x => g x * rind A x)).
-    apply ap. apply path_forall. intros x. ring_paths.
+    apply ap. apply path_forall. intros x. cring_paths.
   Qed.
 
   Lemma set_int_scal (A : X -> HProp) (mA : is_measurable A) (c : R) (u : Lp mu 1)
@@ -74,7 +74,7 @@ Section CondExpL1Laws.
     change (integral mu (fun x => c * f x * rind A x) = c * integral mu (fun x => f x * rind A x)).
     pose proof (integrable_of_islp_one mu f). pose proof (integrable_mult_rind mu f A mA).
     rewrite <- (integral_scal mu c (fun x => f x * rind A x)).
-    apply ap. apply path_forall. intros x. ring_paths.
+    apply ap. apply path_forall. intros x. cring_paths.
   Qed.
 
   Lemma set_int_neg (A : X -> HProp) (u : Lp mu 1) : set_int mu A (lp_neg mu 1 u) = - set_int mu A u.
@@ -82,7 +82,7 @@ Section CondExpL1Laws.
     revert u. srapply Quotient_ind_hprop. intros f.
     change (integral mu (fun x => - f x * rind A x) = - integral mu (fun x => f x * rind A x)).
     rewrite <- (integral_opp mu (fun x => f x * rind A x)).
-    apply ap. apply path_forall. intros x. ring_paths.
+    apply ap. apply path_forall. intros x. cring_paths.
   Qed.
 
   Lemma l1_sub_plus (u v : Lp mu 1) (hu : l1_sub mu G u) (hv : l1_sub mu G v)
@@ -163,7 +163,7 @@ Section CondExpL1Laws.
     pose proof (pu ⊤ (@measurable_top X G sG)) as q. rewrite <- hg in q.
     change (integral mu (fun x => g x * rind ⊤ x) = integral mu (fun x => f x * rind ⊤ x)) in q.
     assert (et : forall h : X -> R, (fun x => h x * rind ⊤ x) = h).
-    { intros h. apply path_forall. intros x. rewrite rind_top. ring_paths. }
+    { intros h. apply path_forall. intros x. rewrite rind_top. cring_paths. }
     rewrite !et in q. exact q.
   Qed.
 
@@ -183,22 +183,22 @@ Section CondExpL1Laws.
         (integral_scal mu 2 (fun x => h x * rind A x)). reflexivity. }
     assert (ek1 : (fun x => Rabs (k x)) = (fun x => k x - 2 * (k x * rind A x))).
     { apply path_forall. intros x. destruct (LEM (A x) _) as [a | n].
-      - change (k x < 0) in a. rewrite (rind_in A x a), (Rabs_left _ a). ring_paths.
+      - change (k x < 0) in a. rewrite (rind_in A x a), (Rabs_left _ a). cring_paths.
       - assert (l : 0 ≤ k x)
           by (destruct (Rle_lt_dec 0 (k x)) as [l | l]; [exact l | destruct (n l)]).
-        rewrite (rind_out A x n), (Rabs_pos_eq _ l). ring_paths. }
+        rewrite (rind_out A x n), (Rabs_pos_eq _ l). cring_paths. }
     assert (fl : integral mu (fun x => f x - 2 * (f x * rind A x)) ≤ integral mu (fun x => Rabs (f x))).
     { apply integral_mono; [exact _ | exact _ | exact _ |]. intros x. destruct (LEM (A x) _) as [a | n].
       - rewrite (rind_in A x a). pose proof (Rle_abs (- f x)) as r. rewrite Rabs_Ropp in r.
-        assert (e : f x - 2 * (f x * 1) = - f x) by ring_paths. rewrite e. exact r.
-      - rewrite (rind_out A x n). assert (e : f x - 2 * (f x * 0) = f x) by ring_paths. rewrite e.
+        assert (e : f x - 2 * (f x * 1) = - f x) by cring_paths. rewrite e. exact r.
+      - rewrite (rind_out A x n). assert (e : f x - 2 * (f x * 0) = f x) by cring_paths. rewrite e.
         exact (Rle_abs _). }
     rewrite ek1, (lin k _ _). rewrite (lin f _ _) in fl.
     pose proof (pu A gA) as qA. pose proof (pu ⊤ (@measurable_top X G sG)) as qT. rewrite <- ek in qA, qT.
     change (integral mu (fun x => k x * rind A x) = integral mu (fun x => f x * rind A x)) in qA.
     change (integral mu (fun x => k x * rind ⊤ x) = integral mu (fun x => f x * rind ⊤ x)) in qT.
     assert (et : forall h : X -> R, (fun x => h x * rind ⊤ x) = h).
-    { intros h. apply path_forall. intros x. rewrite rind_top. ring_paths. }
+    { intros h. apply path_forall. intros x. rewrite rind_top. cring_paths. }
     rewrite !et in qT. rewrite qT, qA. exact fl.
   Qed.
 

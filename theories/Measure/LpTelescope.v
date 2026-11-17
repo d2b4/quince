@@ -28,8 +28,8 @@
     docs/sources/licenses/FormalML.md. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders RangeSum.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Dist
+From Quince.Hierarchy Require Import Operations Notations Orders RangeSum CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle Dist
   Completeness.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import RealPower Sequences CauchyComplete LimitAlgebra LimitOrder
@@ -69,20 +69,20 @@ Section LpTelescope.
     Lemma tail_bound (k K : nat) (x : X) : Rabs (F (K + k)%nat x - F k x) ≤ tail k K x.
     Proof.
       induction K as [| K IH].
-      - assert (e : F k x - F k x = 0) by ring_paths. rewrite e, Rabs_R0. exact (Rle_refl 0).
+      - assert (e : F k x - F k x = 0) by cring_paths. rewrite e, Rabs_R0. exact (Rle_refl 0).
       - change (Rabs (F (S (K + k)) x - F k x) ≤ tail k K x + Rabs (gap (K + k) x)).
         assert (e : F (S (K + k)) x - F k x = gap (K + k) x + (F (K + k)%nat x - F k x)).
-        { unfold gap. ring_paths. }
+        { unfold gap. cring_paths. }
         rewrite e. refine (Rle_trans _ _ _ (Rabs_triang _ _) _). linarith.
     Qed.
 
     Lemma tail_split (n K : nat) (x : X) : tail 0 (K + n) x = tail 0 n x + tail n K x.
     Proof.
       induction K as [| K IH].
-      - change (tail 0 n x = tail 0 n x + 0). ring_paths.
+      - change (tail 0 n x = tail 0 n x + 0). cring_paths.
       - change (tail 0 (K + n) x + Rabs (gap (K + n + 0) x)
                 = tail 0 n x + (tail n K x + Rabs (gap (K + n) x))).
-        rewrite IH, (nat_add_zero_r (K + n)). ring_paths.
+        rewrite IH, (nat_add_zero_r (K + n)). cring_paths.
     Qed.
 
     Lemma tail_dist (n m : nat) (x : X) : Rdist (F n x) (F m x) ≤ Rdist (tail 0 n x) (tail 0 m x).
@@ -91,7 +91,7 @@ Section LpTelescope.
                                  ≤ Rdist (tail 0 n x) (tail 0 (K + n)%nat x)).
       { intros n' K. unfold Rdist.
         rewrite (Rabs_minus_sym (F n' x)), (Rabs_minus_sym (tail 0 n' x)), tail_split.
-        assert (e : tail 0 n' x + tail n' K x - tail 0 n' x = tail n' K x) by ring_paths.
+        assert (e : tail 0 n' x + tail n' K x - tail 0 n' x = tail n' K x) by cring_paths.
         rewrite e, (Rabs_pos_eq _ (abs_sum_nonneg _ _ _)). exact (tail_bound n' K x). }
       destruct (leq_dichotomy n m) as [l | l].
       - rewrite <- (nat_add_sub_l_cancel l). exact (side n (m - n)%nat).
@@ -228,7 +228,7 @@ Section LpTelescope.
       refine (tlim; (_; fun k => (tlim_minus k).2)).
       pose proof (tlim_minus 0).1.
       pose proof (islp_plus mu p hp (fun x => tlim x - F 0%nat x) (F 0%nat)) as i.
-      refine (islp_ext mu p _ _ _ (IsLp0 := i)). intros x. ring_paths.
+      refine (islp_ext mu p _ _ _ (IsLp0 := i)). intros x. cring_paths.
     Qed.
 
   End Limit.

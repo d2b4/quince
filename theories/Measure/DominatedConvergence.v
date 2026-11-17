@@ -20,8 +20,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Dist.
+From Quince.Hierarchy Require Import Operations Notations Orders CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle Dist.
 From Quince.Analysis Require Import Sequences.
 From Quince.Numbers Require Import Linarith.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal ExtendedSeries
@@ -48,7 +48,7 @@ Section Dominated.
 
   Example integral_minus_self (f : X -> R) `{!IsIntegrable mu f}
     : integral mu (fun x => f x - f x) = 0.
-  Proof. rewrite (integral_minus f f). ring_paths. Qed.
+  Proof. rewrite (integral_minus f f). cring_paths. Qed.
 
   (** * 2. The limit is integrable *)
 
@@ -64,7 +64,7 @@ Section Dominated.
       pose proof (cN N (leq_refl N)) as d. unfold Rdist in d.
       pose proof (Rabs_triang (u N x) (f x - u N x)) as t.
       pose proof (hb N x).
-      assert (e : u N x + (f x - u N x) = f x) by ring_paths. rewrite e in t.
+      assert (e : u N x + (f x - u N x) = f x) by cring_paths. rewrite e in t.
       rewrite Rabs_minus_sym in d. linarith. }
     linarith.
   Qed.
@@ -127,7 +127,7 @@ Section Dominated.
     intros eps pe. pose proof (c x eps pe) as cN. strip_truncations. destruct cN as [N cN].
     refine (tr (N; fun n p => _)). unfold Rdist.
     assert (e : below_double n x - (g x + g x) = - dist_limit n x)
-      by (unfold below_double; ring_paths).
+      by (unfold below_double; cring_paths).
     rewrite e, Rabs_Ropp. unfold dist_limit. rewrite Rabs_Rabsolu. exact (cN n p).
   Qed.
 
@@ -158,7 +158,7 @@ Section Dominated.
     refine (tr (N; fun n p => _)). unfold Rdist.
     pose proof (t (n - N)%nat) as tn. rewrite (nat_add_sub_l_cancel p), iv in tn.
     pose proof (integral_nonneg mu _ (dist_limit_nonneg n)) as q.
-    assert (e : integral mu (dist_limit n) - 0 = integral mu (dist_limit n)) by ring_paths.
+    assert (e : integral mu (dist_limit n) - 0 = integral mu (dist_limit n)) by cring_paths.
     rewrite e, (Rabs_pos_eq _ q). linarith.
   Qed.
 
@@ -168,7 +168,7 @@ Section Dominated.
     strip_truncations. destruct t as [N t].
     refine (tr (N; fun n p => _)). pose proof (t n p) as tn. unfold Rdist in *.
     pose proof (integral_nonneg mu _ (dist_limit_nonneg n)) as q.
-    assert (e : integral mu (dist_limit n) - 0 = integral mu (dist_limit n)) by ring_paths.
+    assert (e : integral mu (dist_limit n) - 0 = integral mu (dist_limit n)) by cring_paths.
     rewrite e, (Rabs_pos_eq _ q) in tn.
     rewrite <- (integral_minus (u n) f).
     exact (Rle_lt_trans _ _ _ (integral_abs_le mu _) tn).

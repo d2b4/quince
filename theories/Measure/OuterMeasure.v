@@ -26,8 +26,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core Universes.TruncType ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Subsets OrderedSquares.
-From Quince.Reals Require Import Axioms Derived Ring Inequalities Sum Completeness.
+From Quince.Hierarchy Require Import Operations Notations Subsets OrderedSquares CRingTactic.
+From Quince.Reals Require Import Axioms Derived Inequalities Sum Completeness.
 From Quince.Analysis Require Import Sequences.
 From Quince.Measure Require Import IntervalLength.
 
@@ -139,10 +139,10 @@ Section Relation.
       apply Empty_rec.
       refine (Rlt_not_le (m - eps) m _ (mleast (m - eps) _)).
       + refine (Rlt_rewrite_l _ (Rlt_rewrite_r _ (Rplus_lt_compat_l m _ _ (Ropp_lt_contravar _ _ pe))));
-          ring_paths.
+          cring_paths.
       + intros x ex. destruct (Rle_lt_dec x (m - eps)) as [le | lt]; [exact le |].
         apply Empty_rec, n. refine (outer_bound_le A _ _ (Rlt_le_incl _ _ _) ex).
-        refine (Rlt_rewrite_l _ (Rlt_rewrite_r _ (Ropp_lt_contravar _ _ lt))); ring_paths.
+        refine (Rlt_rewrite_l _ (Rlt_rewrite_r _ (Ropp_lt_contravar _ _ lt))); cring_paths.
   Qed.
 
 End Relation.
@@ -158,9 +158,9 @@ Lemma sum_point_cover (x e : R) (N : nat)
   : sum_f_R0 (interval_length (point_cover x e)) N = e + e.
 Proof.
   induction N as [| N IH].
-  - change (0 + ((x + e) - (x - e)) = e + e). ring_paths.
+  - change (0 + ((x + e) - (x - e)) = e + e). cring_paths.
   - refine (tech5 _ N @ ap (fun w => w + _) IH @ _).
-    change (e + e + (x - x) = e + e). ring_paths.
+    change (e + e + (x - x) = e + e). cring_paths.
 Qed.
 
 Theorem outer_measure_point (x : R) : is_outer_measure (fun y => Build_HProp (y = x)) 0.
@@ -170,7 +170,7 @@ Proof.
   - intros eps pe. pose (e := eps / 2). pose proof (Rhalf_pos eps pe) as pe2.
     assert (hi : x < x + e) by exact (Rlt_plus_pos x e pe2).
     assert (lo : x - e < x).
-    { refine (Rlt_rewrite_l _ (Rlt_rewrite_r _ (Rplus_lt_compat_r _ _ (- e) hi))); ring_paths. }
+    { refine (Rlt_rewrite_l _ (Rlt_rewrite_r _ (Rplus_lt_compat_r _ _ (- e) hi))); cring_paths. }
     refine (tr (point_cover x e; ((_, _), _))).
     + intros [| n]; cbn.
       * exact (Rlt_le_incl _ _ (Rlt_trans _ x _ lo hi)).

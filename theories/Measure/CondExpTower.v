@@ -26,8 +26,8 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle
   Colimits.Quotient.
-From Quince.Hierarchy Require Import Operations Notations Orders Projective.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
+From Quince.Hierarchy Require Import Operations Notations Orders Projective CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import Module.
 From Quince.LinearAlgebra Require Import InnerProduct.
@@ -93,7 +93,7 @@ Section Factor.
     apply islp_two_of_square; [exact _ |].
     refine (integrable_dominated mu _ (fun x => c * c * (f x * f x)) _). intros x.
     pose proof (Rle_trans _ _ _ (Rabs_pos _) (hphi x)) as hc.
-    assert (e : phi x * f x * (phi x * f x) = phi x * phi x * (f x * f x)) by ring_paths.
+    assert (e : phi x * f x * (phi x * f x) = phi x * phi x * (f x * f x)) by cring_paths.
     rewrite e, (Rabs_pos_eq _ (Rmult_le_pos _ _ (Rle_0_sqr _) (Rle_0_sqr _))),
       (Rabs_pos_eq _ (Rmult_le_pos _ _ (Rmult_le_pos _ _ hc hc) (Rle_0_sqr _))).
     apply (Rmult_le_compat_r _ _ _ (Rle_0_sqr _)).
@@ -123,7 +123,7 @@ Section Factor.
   Proof.
     revert u w. srapply Quotient_ind2_hprop. intros f g.
     change (integral mu (fun x => phi x * f x * g x) = integral mu (fun x => f x * (phi x * g x))).
-    apply ap. apply path_forall. intros x. ring_paths.
+    apply ap. apply path_forall. intros x. cring_paths.
   Qed.
 
   Theorem cond_exp_factor (u : Lp mu 2) : E (l2_factor u) = l2_factor (E u).

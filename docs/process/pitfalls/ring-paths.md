@@ -137,3 +137,18 @@ is written and when to add one.
   (Qeq_paths _ _ h) with end)`, and `Q_two_neq` replaces `Q_two_Qneq`. Several
   conditions come as one product: `split; apply Q_pos_ne_zero; assumption`
   (2026-11-16).
+- `ltac:(cring_paths)` passed as a term under a binder, as in `Un_cv_ext u v
+  (fun n => ltac:(cring_paths))` or `path_forall f g (fun x =>
+  ltac:(cring_paths))`, failing with "The term "1" has type `cons (true, cons
+  0%nat nil) nil = ...` while it is expected to have type `... cons 1%nat ...`":
+  the goal it sees is `f x = g x` with `f` and `g` still lambdas, so the two
+  sides' beta-redexes reify to different atoms. Write `ltac:(cbv beta;
+  cring_paths)`, or cast the call to the reduced equation, `(ltac:(cring_paths)
+  : c * f x = - c * - f x)` (2026-11-17).
+- `cring_paths` failing with "No matching clauses for match" on a set
+  membership such as `Build_HProp (0 * a = 0)`, which `ring_paths` closed:
+  `cbn` first (2026-11-17).
+- A file that wrote `List.nil` or `List.cons` for the hierarchy's lists
+  failing with "The term `tr (Datatypes.nil; ...)`" after importing
+  `CRingTactic`: the short name now finds Rocq's own list. Write
+  `Hierarchy.List.nil` (2026-11-17).

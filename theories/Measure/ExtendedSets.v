@@ -27,8 +27,8 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import List Operations Notations Orders
-  HPropLattice CompleteLattice Subsets.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities MinMax Archimedean.
+  HPropLattice CompleteLattice Subsets CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities MinMax Archimedean.
 From Quince.Numbers Require Import Linarith.
 From Quince.Measure Require Import ExtendedArith SigmaAlgebra MeasurableMap ExtendedReal
   ExtendedSeries Measure MeasureLimits RealDense MeasurableExtended SimpleFunction
@@ -139,7 +139,7 @@ Section ExtendedSets.
       change ((grid_level i + / INR (S j)) * b.1 ≤ grid_level i * b.1) in le.
       change (/ INR (S j) * b.1 ≤ 0).
       assert (e : (grid_level i + / INR (S j)) * b.1 = grid_level i * b.1 + / INR (S j) * b.1)
-        by ring_paths.
+        by cring_paths.
       rewrite e in le. linarith.
     - intros _ fB. destruct (fB idpath).
   Qed.

@@ -29,13 +29,12 @@
     docs/sources/licenses/FormalML.md. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Orders.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
+From Quince.Hierarchy Require Import Operations Notations Orders CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import RealPower.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal Measure MeasurableReal
   AlmostEverywhere Integrable IntegralLinear IntegralAE LpIntegrable IndicatorReal.
-From Stdlib Require Import Setoid Morphisms Ring Field.
 
 Local Open Scope hierarchy_scope.
 
@@ -46,9 +45,9 @@ Local Open Scope hierarchy_scope.
 Lemma power_two (b : R) (hb : 0 ≤ b) : power b 2 = b * b.
 Proof.
   destruct hb as [l | e].
-  - rewrite (power_pred b 2 l). assert (e : 2 - 1 = 1) by ring_paths.
+  - rewrite (power_pred b 2 l). assert (e : 2 - 1 = 1) by cring_paths.
     rewrite e, (power_one b (Rlt_le_incl _ _ l)). reflexivity.
-  - destruct e. rewrite (power_nonpos_base 0 2 (Rle_refl 0)). ring_paths.
+  - destruct e. rewrite (power_nonpos_base 0 2 (Rle_refl 0)). cring_paths.
 Qed.
 
 Lemma power_abs_two (y : R) : power (Rabs y) 2 = y * y.
@@ -108,14 +107,14 @@ Section L2.
     : l2_inner (fun x => f x + g x) h = l2_inner f h + l2_inner g h.
   Proof.
     unfold l2_inner. rewrite <- (integral_plus mu (fun x => f x * h x) (fun x => g x * h x)).
-    apply ap, path_forall. intros x. ring_paths.
+    apply ap, path_forall. intros x. cring_paths.
   Qed.
 
   Lemma l2_inner_scal_l (c : R) (f g : X -> R) `{!IsLp mu 2 f} `{!IsLp mu 2 g}
     : l2_inner (fun x => c * f x) g = c * l2_inner f g.
   Proof.
     unfold l2_inner. rewrite <- (integral_scal mu c (fun x => f x * g x)).
-    apply ap, path_forall. intros x. ring_paths.
+    apply ap, path_forall. intros x. cring_paths.
   Qed.
 
   Lemma l2_inner_self (f : X -> R) : l2_inner f f = lp_integral mu 2 f.

@@ -15,8 +15,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Notations Projective.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist Archimedean.
+From Quince.Hierarchy Require Import Notations Projective CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Dist Archimedean.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences Sqrt.
 From Quince.LinearAlgebra Require Import InnerProduct.
@@ -67,10 +67,10 @@ Section L2Truncate.
     pose proof (rind_square (cut_set n) x) as r2.
     pose proof (Rle_0_sqr (h x)) as s.
     assert (e : cutoff h n x * cutoff h n x = h x * h x * rind (cut_set n) x).
-    { refine (_ @ ap (fun t => h x * h x * t) r2). unfold cutoff. ring_paths. }
+    { refine (_ @ ap (fun t => h x * h x * t) r2). unfold cutoff. cring_paths. }
     rewrite e, (Rabs_pos_eq _ (Rmult_le_pos _ _ s r0)).
     pose proof (Rmult_le_compat_l _ _ _ s r1) as l.
-    assert (q : h x * h x * 1 = h x * h x) by ring_paths.
+    assert (q : h x * h x * 1 = h x * h x) by cring_paths.
     rewrite q in l. exact l.
   Qed.
 
@@ -106,7 +106,7 @@ Section L2Truncate.
     assert (a : cut_set n x)
       by (refine (_, _); [pose proof (Ropp_le_contravar _ _ l) as o'; linarith | linarith]).
     assert (e : (h x - cutoff h n x) * (h x - cutoff h n x) = 0).
-    { unfold cutoff. rewrite (rind_in _ _ a). ring_paths. }
+    { unfold cutoff. rewrite (rind_in _ _ a). cring_paths. }
     rewrite e, Rdist_eq. exact pe.
   Qed.
 
@@ -134,13 +134,13 @@ Section L2Truncate.
       { assert (e1 : (h x - cutoff h n x) * (h x - cutoff h n x)
                      = h x * h x * (1 - rind (cut_set n) x - rind (cut_set n) x
                                     + rind (cut_set n) x * rind (cut_set n) x)).
-        { unfold cutoff. ring_paths. }
-        rewrite e1, r2. ring_paths. }
+        { unfold cutoff. cring_paths. }
+        rewrite e1, r2. cring_paths. }
       assert (r3 : 0 ≤ 1 - rind (cut_set n) x) by linarith.
       rewrite e, (Rabs_pos_eq _ (Rmult_le_pos _ _ s r3)).
       assert (r4 : 1 - rind (cut_set n) x ≤ 1) by linarith.
       pose proof (Rmult_le_compat_l _ _ _ s r4) as l.
-      assert (q : h x * h x * 1 = h x * h x) by ring_paths.
+      assert (q : h x * h x * 1 = h x * h x) by cring_paths.
       rewrite q in l. exact l. }
     pose proof (dominated_convergence lebesgue _ mm (fun _ => 0) (cutoff_eventually h)
                   (fun x => h x * h x) hb) as c.

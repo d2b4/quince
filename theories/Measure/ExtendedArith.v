@@ -25,12 +25,11 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Operations Notations Orders RangeSum.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
+From Quince.Hierarchy Require Import Operations Notations Orders RangeSum CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities.
 From Quince.Analysis Require Import Sequences.
 From Quince.Numbers Require Import Linarith.
 From Quince.Measure Require Import ExtendedReal ExtendedSeries.
-From Stdlib Require Import Setoid Morphisms Ring Field.
 
 Local Open Scope hierarchy_scope.
 
@@ -173,7 +172,7 @@ Lemma of_real_scale (c : nonneg_real) (y : R) : of_real (c.1 * y) = inl c * of_r
 Proof.
   destruct c as [c hc]. destruct (Rle_lt_dec y 0) as [l | l].
   - rewrite (of_real_nonpos y l), ennreal_mult_zero_r.
-    apply of_real_nonpos. cbn. assert (e : c * 0 = 0) by ring_paths.
+    apply of_real_nonpos. cbn. assert (e : c * 0 = 0) by cring_paths.
     rewrite <- e. exact (Rmult_le_compat_l _ _ _ hc l).
   - rewrite (of_real_fin y (Rlt_le_incl _ _ l)).
     exact (of_real_fin _ (Rmult_le_pos _ _ hc (Rlt_le_incl _ _ l))).
@@ -186,7 +185,7 @@ Lemma of_real_inv_cancel (k : R) (hk : 0 < k) (x : ennreal)
   : of_real (/ k) * (of_real k * x) = x.
 Proof.
   rewrite ennreal_mult_assoc, (of_real_mult_nonneg _ _ (Rlt_le_incl _ _ (Rinv_pos _ hk))).
-  assert (p : / k * k = 1) by (field_paths; exact (neq_not_Req _ _ (Rlt_neq _ hk))).
+  assert (p : / k * k = 1) by (cfield_paths; exact ((Rlt_neq _ hk))).
   rewrite p, of_real_one. exact (ennreal_mult_one_l x).
 Qed.
 
@@ -205,7 +204,7 @@ Proof.
     rewrite (of_real_fin _ (pos _ (Rhalf_pos _ pe))) in hl.
     change (y ≤ a + eps / 2 + eps / 2) in hl.
     refine (transport (fun w => y ≤ w) _ hl).
-    refine (_ @ ap (plus a) (Rhalf_sum eps)). ring_paths.
+    refine (_ @ ap (plus a) (Rhalf_sum eps)). cring_paths.
   - pose proof (h 1 Rlt_0_1) as hl. rewrite (of_real_fin _ (pos _ Rlt_0_1)) in hl. destruct hl.
 Qed.
 

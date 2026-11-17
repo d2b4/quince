@@ -30,8 +30,8 @@
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle
   Colimits.Quotient.
 From Quince.Hierarchy Require Import Operations Notations Orders Monoid OrderedRing HPropLattice
-  Subsets Group Projective.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs.
+  Subsets Group Projective CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import Subgroup Module Submodule.
 From Quince.LinearAlgebra Require Import InnerProduct.
@@ -68,14 +68,14 @@ Section CondExpSets.
   Global Instance integrable_l2 (f : X -> R) `{!IsLp mu 2 f} : IsIntegrable mu f.
   Proof.
     pose proof (islp_rind mu ⊤ measurable_top (hfin ⊤)).
-    refine (integrable_ext mu (fun x => f x * rind ⊤ x) f _). intros x. rewrite rind_top. ring_paths.
+    refine (integrable_ext mu (fun x => f x * rind ⊤ x) f _). intros x. rewrite rind_top. cring_paths.
   Qed.
 
   Global Instance islp_const (c : R) : IsLp mu 2 (fun _ : X => c).
   Proof.
     pose proof (islp_rind mu ⊤ measurable_top (hfin ⊤)).
     apply islp_two_of_square; [exact _ |].
-    refine (integrable_ext mu (fun x => c * c * rind ⊤ x) _ _). intros x. rewrite rind_top. ring_paths.
+    refine (integrable_ext mu (fun x => c * c * rind ⊤ x) _ _). intros x. rewrite rind_top. cring_paths.
   Qed.
 
   Definition lpf_const (c : R) : LpFun mu 2 := Build_LpFun mu 2 (fun _ => c) _.
@@ -106,16 +106,16 @@ Section CondExpSets.
     pose proof (islp_rind mu A (sub A gA) (hfin A)).
     assert (nn : forall x, 0 ≤ h x * rind A x).
     { intros x. destruct (LEM (A x) _) as [a | n].
-      - rewrite (rind_in A x a). assert (e : h x * 1 = h x) by ring_paths. rewrite e.
+      - rewrite (rind_in A x a). assert (e : h x * 1 = h x) by cring_paths. rewrite e.
         exact (Rlt_le_incl _ _ a).
-      - rewrite (rind_out A x n). assert (e : h x * 0 = 0) by ring_paths. rewrite e.
+      - rewrite (rind_out A x n). assert (e : h x * 0 = 0) by cring_paths. rewrite e.
         exact (Rle_refl 0). }
     assert (z : lp_integral mu 1 (fun x => h x * rind A x) = 0).
     { rewrite lp_integral_one, <- q. apply ap. apply path_forall. intros x.
       exact (Rabs_pos_eq _ (nn x)). }
     refine (ae_mono mu _ _ _ (ae_zero_of_lp_integral mu 1 Rlt_0_1 _ z)). intros x e.
     destruct (Rle_lt_dec (h x) 0) as [l | l]; [exact l |].
-    rewrite (rind_in A x l) in e. assert (e1 : h x * 1 = h x) by ring_paths. rewrite e1 in e.
+    rewrite (rind_in A x l) in e. assert (e1 : h x * 1 = h x) by cring_paths. rewrite e1 in e.
     rewrite e in l. destruct (Rlt_irrefl _ l).
   Qed.
 
@@ -128,7 +128,7 @@ Section CondExpSets.
     assert (p1 : forall A (gA : G A),
                l2_qinner mu (lp_class mu 2 (lpf_neg mu 2 h)) (lp_class mu 2 (lpf_rind A (sub A gA))) = 0).
     { intros A gA. change (l2_qinner mu (- lp_class mu 2 h) (lp_class mu 2 (lpf_rind A (sub A gA))) = 0).
-      rewrite (inner_neg_l (l2_qinner mu)), p. ring_paths. }
+      rewrite (inner_neg_l (l2_qinner mu)), p. cring_paths. }
     assert (mn : @IsMeasurableMap X R G _ (lpf_neg mu 2 h)) by exact (measurable_real_opp (H1 := G) h).
     pose proof (ae_nonpos_of_sets _ mn p1) as b.
     refine (lp_class_eq mu 2 h (lpf_zero mu 2) (ae_mono mu _ _ _ (ae_and mu _ _ a b))).
@@ -161,7 +161,7 @@ Section CondExpSets.
     pose proof (cond_exp_set (lp_class mu 2 f) ⊤ gT) as q. rewrite <- hg in q.
     change (integral mu (fun x => g x * rind ⊤ x) = integral mu (fun x => f x * rind ⊤ x)) in q.
     assert (e : forall k : X -> R, (fun x => k x * rind ⊤ x) = k).
-    { intros k. apply path_forall. intros x. rewrite rind_top. ring_paths. }
+    { intros k. apply path_forall. intros x. rewrite rind_top. cring_paths. }
     rewrite !e in q. exact q.
   Qed.
 

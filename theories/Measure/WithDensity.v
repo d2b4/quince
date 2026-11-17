@@ -25,8 +25,8 @@
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle
   Spaces.Nat.Core.
 From Quince.Hierarchy Require Import List Operations Notations Orders RangeSum
-  HPropLattice CompleteLattice Subsets.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
+  HPropLattice CompleteLattice Subsets CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle.
 From Quince.Analysis Require Import Sequences.
 From Quince.Numbers Require Import Linarith.
 From Quince.Measure Require Import ExtendedArith SigmaAlgebra MeasurableMap Borel
@@ -96,7 +96,7 @@ Section WithDensity.
         (of_real (d x * rind (sup U) x)).
   Proof.
     assert (z : of_real (d x * 0) = 0).
-    { refine (ap of_real _ @ of_real_fin 0 (Rle_refl 0)). ring_paths. }
+    { refine (ap of_real _ @ of_real_fin 0 (Rle_refl 0)). cring_paths. }
     destruct (LEM ((sup U) x) _) as [w | nw].
     - rewrite (rind_in (sup U) x w). strip_truncations. destruct w as [k uk].
       assert (off : forall n, n <> k -> of_real (d x * rind (U n) x) = 0).
@@ -119,7 +119,7 @@ Section WithDensity.
     - unfold with_density.
       refine (ap (lintegral mu) (path_forall _ (fun _ => 0) (fun x => _)) @ lintegral_zero mu).
       rewrite (rind_out ⊥ x (fun e => e)). refine (ap of_real _ @ of_real_fin 0 (Rle_refl 0)).
-      ring_paths.
+      cring_paths.
     - intros U mU dU.
       pose (u := fun N x => sum_range (fun n => of_real (d x * rind (U n) x)) N).
       assert (hu : forall N, IsMeasurableMap (u N)).
@@ -141,7 +141,7 @@ Section WithDensity.
   Proof.
     induction l as [| [c A] l IH].
     - refine ((lintegral_zero mu)^ @ ap (lintegral mu) (path_forall _ _ (fun x => _))).
-      refine ((of_real_fin 0 (Rle_refl 0))^ @ ap of_real _). cbn. ring_paths.
+      refine ((of_real_fin 0 (Rle_refl 0))^ @ ap of_real _). cbn. cring_paths.
     - pose proof (measurable_rind A (fst ml)). pose proof (measurable_srep_rvalue l (snd ml)).
       unfold srep_integral. cbn [srep_integral_on srep_rvalue].
       change (srep_integral_on (with_density mu d) ⊤ l) with (srep_integral (with_density mu d) l).
@@ -163,7 +163,7 @@ Section WithDensity.
       + apply (ap (lintegral mu)). apply path_forall. intros x.
         rewrite <- (of_real_plus _ _ (Rmult_le_pos _ _ c.2 (Rmult_le_pos _ _ (hd x) (rind_nonneg A x)))
                      (Rmult_le_pos _ _ (hd x) (srep_rvalue_nonneg l x))).
-        apply (ap of_real). ring_paths.
+        apply (ap of_real). cring_paths.
   Qed.
 
   Theorem lintegral_with_density (g : X -> ennreal) `{!IsMeasurableMap g}
@@ -196,8 +196,8 @@ Section WithDensity.
     rewrite (lintegral_ext mu _ (fun x => of_real (g x * d x))),
       (lintegral_ext mu (fun x => of_real (d x) * of_real (- g x)) (fun x => of_real (- (g x * d x)))).
     - reflexivity.
-    - intros x. rewrite (of_real_mult_nonneg _ _ (hd x)). apply ap. ring_paths.
-    - intros x. rewrite (of_real_mult_nonneg _ _ (hd x)). apply ap. ring_paths.
+    - intros x. rewrite (of_real_mult_nonneg _ _ (hd x)). apply ap. cring_paths.
+    - intros x. rewrite (of_real_mult_nonneg _ _ (hd x)). apply ap. cring_paths.
   Qed.
 
   Lemma lintegral_abs_with_density (g : X -> R) `{!IsMeasurableMap g}
@@ -207,7 +207,7 @@ Section WithDensity.
     rewrite (lintegral_with_density (fun x => of_real (Rabs (g x)))).
     apply (ap (lintegral mu)). apply path_forall. intros x.
     rewrite (of_real_mult_nonneg _ _ (hd x)), Rabs_mult, (Rabs_pos_eq (d x) (hd x)).
-    apply ap. ring_paths.
+    apply ap. cring_paths.
   Qed.
 
   Lemma integrable_with_density (g : X -> R) `{!IsMeasurableMap g}

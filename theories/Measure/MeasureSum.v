@@ -27,7 +27,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import List Operations Notations Orders RangeSum HPropLattice Subsets.
-From Quince.Reals Require Import Axioms Derived Ring Abs.
+From Quince.Reals Require Import Axioms Derived Abs.
 From Quince.Numbers Require Import Linarith.
 From Quince.Measure Require Import ExtendedArith SigmaAlgebra MeasurableMap ExtendedReal ExtendedSup
   ExtendedSeries ExtendedScaling Measure SimpleFunction SimpleIntegral SimpleStandard Integral

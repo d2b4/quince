@@ -23,8 +23,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle.
-From Quince.Hierarchy Require Import FinSets Operations Notations Orders.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs MinMax Parts.
+From Quince.Hierarchy Require Import FinSets Operations Notations Orders CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs MinMax Parts.
 From Quince.Numbers Require Import Linarith.
 From Quince.Combinatorics Require Import ListSum.
 From Quince.Measure Require Import ExtendedArith SigmaAlgebra MeasurableMap Borel
@@ -66,18 +66,18 @@ Proof.
   assert (q : Rmax a 0 - Rmax (- a) 0 = Rmax b 0 - Rmax (- b) 0 + (Rmax c 0 - Rmax (- c) 0))
     by (rewrite !pos_part_minus_neg_part; exact e).
   refine (_ @ ap (fun t => t + (Rmax (- a) 0 + (Rmax (- b) 0 + Rmax (- c) 0))) q @ _);
-    ring_paths.
+    cring_paths.
 Qed.
 
 (** Read back the identity of the parts as one of differences. *)
 Lemma parts_shuffle (p q r s t u : R) (e : p + (q + r) = s + (t + u)) : p - s = (t - q) + (u - r).
-Proof. refine (_ @ ap (fun z => z - (q + r) - s) e @ _); ring_paths. Qed.
+Proof. refine (_ @ ap (fun z => z - (q + r) - s) e @ _); cring_paths. Qed.
 
 
 Example parts_one
   : of_real (1 : R) + (of_real (- (1 : R)) + of_real (- (0 : R)))
     = of_real (- (1 : R)) + (of_real (1 : R) + of_real (0 : R)).
-Proof. exact (of_real_parts_plus 1 1 0 ltac:(ring_paths)). Qed.
+Proof. exact (of_real_parts_plus 1 1 0 ltac:(cring_paths)). Qed.
 
 Section Linear.
 
@@ -90,7 +90,7 @@ Section Linear.
   Proof.
     unfold integral.
     rewrite (lintegral_ext mu (fun x => of_real (- - f x)) (fun x => of_real (f x))).
-    - ring_paths.
+    - cring_paths.
     - intros x. rewrite Ropp_involutive. reflexivity.
   Qed.
 
@@ -104,8 +104,8 @@ Section Linear.
                (fun x => inl a * of_real (- f x))).
     - rewrite (lintegral_scale mu a (fun x => of_real (f x))),
         (lintegral_scale mu a (fun x => of_real (- f x))), !to_real_scale.
-      cbn. ring_paths.
-    - intros x. rewrite <- (of_real_scale a). apply ap. cbn. ring_paths.
+      cbn. cring_paths.
+    - intros x. rewrite <- (of_real_scale a). apply ap. cbn. cring_paths.
   Qed.
 
   Theorem integral_scal (c : R) (f : X -> R) `{!IsMeasurableMap f}
@@ -114,8 +114,8 @@ Section Linear.
     destruct (Rle_lt_dec 0 c) as [l | l]; [exact (integral_scal_nonneg c l f) |].
     assert (l' : 0 ≤ - c) by linarith.
     rewrite (ap (integral mu) (path_forall (fun x => c * f x) (fun x => - c * - f x)
-                            (fun x => ltac:(ring_paths)))).
-    rewrite (integral_scal_nonneg (- c) l' (fun x => - f x)), integral_opp. ring_paths.
+                            (fun x => (ltac:(cring_paths) : c * f x = - c * - f x)))).
+    rewrite (integral_scal_nonneg (- c) l' (fun x => - f x)), integral_opp. cring_paths.
   Qed.
 
   Theorem integral_plus (f g : X -> R) `{!IsIntegrable mu f} `{!IsIntegrable mu g}
@@ -138,7 +138,7 @@ Section Linear.
     pose proof (integrable_pos mu (fun x => f x + g x)) as hp.
     pose proof (integrable_neg mu (fun x => f x + g x)) as hn.
     rewrite !to_real_plus in e'; try assumption; try (apply finite_plus; assumption).
-    unfold integral. rewrite (parts_shuffle _ _ _ _ _ _ e'). ring_paths.
+    unfold integral. rewrite (parts_shuffle _ _ _ _ _ _ e'). cring_paths.
   Qed.
 
   Theorem integral_mono (f g : X -> R) `{!IsIntegrable mu f} `{!IsIntegrable mu g}

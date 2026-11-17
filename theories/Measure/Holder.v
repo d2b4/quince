@@ -20,13 +20,12 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Orders.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
+From Quince.Hierarchy Require Import Operations Notations Orders CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import RealPower Young.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal Measure
   MeasurableReal Integrable IntegralLinear LpIntegrable.
-From Stdlib Require Import Setoid Morphisms Ring Field.
 
 Local Open Scope hierarchy_scope.
 
@@ -41,8 +40,8 @@ Proof.
   assert (hK1 : 0 < K + 1) by (pose proof Rlt_0_1; linarith).
   pose proof (h _ (Rdiv_pos I (K + 1) l hK1)) as H.
   pose proof (Rmult_le_compat_r (K + 1) _ _ (Rlt_le_incl _ _ hK1) H) as H'.
-  assert (q1 : I / (K + 1) * K * (K + 1) = I * K) by field_lra.
-  assert (q2 : I * (K + 1) = I * K + I) by ring_paths.
+  assert (q1 : I / (K + 1) * K * (K + 1) = I * K) by cfield_lra.
+  assert (q2 : I * (K + 1) = I * K + I) by cring_paths.
   rewrite q1, q2 in H'. linarith.
 Qed.
 
@@ -60,7 +59,7 @@ Proof.
     (power_inv_base s p hs), (power_inv_base t q ht) in Y.
   pose proof (Rmult_le_compat_l (s * t) _ _ (Rlt_le_incl _ _ (Rmult_lt_0_compat s t hs ht)) Y)
     as Y'.
-  refine (Rle_rewrite_l _ (Rle_rewrite_r _ Y')); field_lra.
+  refine (Rle_rewrite_l _ (Rle_rewrite_r _ Y')); cfield_lra.
 Qed.
 
 Example holder_pointwise_one (p q : R) (hp : 0 < p) (hq : 0 < q) (hpq : / p + / q = 1)
@@ -87,7 +86,7 @@ Section Holder.
     pose proof (Rmult_le_pos (/ p) _ (Rlt_le_incl _ _ hp') (power_nonneg (Rabs (f x)) p)).
     pose proof (Rmult_le_pos (/ q) _ (Rlt_le_incl _ _ hq') (power_nonneg (Rabs (g x)) q)).
     rewrite (Rabs_pos_eq (/ p * _ + _)) by linarith. rewrite Rabs_mult.
-    refine (Rle_rewrite_r _ (young p q _ _ hp hq hpq (Rabs_pos _) (Rabs_pos _))). ring_paths.
+    refine (Rle_rewrite_r _ (young p q _ _ hp hq hpq (Rabs_pos _) (Rabs_pos _))). cring_paths.
   Qed.
 
   Local Existing Instance integrable_mult_holder.
@@ -118,28 +117,28 @@ Section Holder.
     destruct (Rle_lt_dec (lp_norm mu p f) 0) as [la | la].
     - assert (a0 : lp_norm mu p f = 0) by exact (Rle_antisym _ _ la ha).
       rewrite a0, (power_nonpos_base 0 p (Rle_refl 0)) in Ea. rewrite a0.
-      assert (z : 0 * lp_norm mu q g = 0) by ring_paths. rewrite z.
+      assert (z : 0 * lp_norm mu q g = 0) by cring_paths. rewrite z.
       refine (le_zero_of_le_mult _ (lp_integral mu q g / q)
                 (Rmult_le_pos _ _ hB (Rlt_le_incl _ _ hq')) _).
       intros eps heps. refine (Rle_trans _ _ _ (holder_bound eps 1 heps Rlt_0_1) _).
       rewrite <- Ea, power_base_one. pose proof (power_pos eps p heps).
-      refine (Rle_rewrite_l (x := eps * (lp_integral mu q g / q)) _ (Rle_refl _)). field_lra.
+      refine (Rle_rewrite_l (x := eps * (lp_integral mu q g / q)) _ (Rle_refl _)). cfield_lra.
     - destruct (Rle_lt_dec (lp_norm mu q g) 0) as [lb | lb].
       + assert (b0 : lp_norm mu q g = 0) by exact (Rle_antisym _ _ lb hb).
         rewrite b0, (power_nonpos_base 0 q (Rle_refl 0)) in Eb. rewrite b0.
-        assert (z : lp_norm mu p f * 0 = 0) by ring_paths. rewrite z.
+        assert (z : lp_norm mu p f * 0 = 0) by cring_paths. rewrite z.
         refine (le_zero_of_le_mult _ (lp_integral mu p f / p)
                   (Rmult_le_pos _ _ hA (Rlt_le_incl _ _ hp')) _).
         intros eps heps. refine (Rle_trans _ _ _ (holder_bound 1 eps Rlt_0_1 heps) _).
         rewrite <- Eb, power_base_one. pose proof (power_pos eps q heps).
-        refine (Rle_rewrite_l (x := eps * (lp_integral mu p f / p)) _ (Rle_refl _)). field_lra.
+        refine (Rle_rewrite_l (x := eps * (lp_integral mu p f / p)) _ (Rle_refl _)). cfield_lra.
       + refine (Rle_trans _ _ _ (holder_bound _ _ la lb) _).
         rewrite <- Ea, <- Eb.
         pose proof (power_pos _ p la). pose proof (power_pos _ q lb).
         refine (Rle_rewrite_l (x := lp_norm mu p f * lp_norm mu q g) _ (Rle_refl _)).
         assert (e : lp_norm mu p f * lp_norm mu q g
-                    = lp_norm mu p f * lp_norm mu q g * (/ p + / q)) by (rewrite hpq; ring_paths).
-        refine (e @ _). field_lra.
+                    = lp_norm mu p f * lp_norm mu q g * (/ p + / q)) by (rewrite hpq; cring_paths).
+        refine (e @ _). cfield_lra.
   Qed.
 
 End Holder.

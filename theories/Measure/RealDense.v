@@ -16,8 +16,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders DiagonalSum.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Archimedean.
+From Quince.Hierarchy Require Import Operations Notations Orders DiagonalSum CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Archimedean.
 From Quince.Numbers Require Import Linarith.
 From Quince.Measure Require Import RealGrid.
 
@@ -49,15 +49,15 @@ Proof.
   pose proof (int_floor (y * s)) as fl. strip_truncations.
   destruct fl as [[k N] [lk uk]]. cbn in lk, uk.
   pose (a := INR k - INR N).
-  assert (yw : y * s * w = y) by (refine (_ @ ap (fun t => y * t) sw @ _); ring_paths).
+  assert (yw : y * s * w = y) by (refine (_ @ ap (fun t => y * t) sw @ _); cring_paths).
   assert (lu : a * w ≤ y).
   { rewrite <- yw. unfold a. exact (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ pw) lk). }
   assert (uu : y < a * w + w).
-  { rewrite <- yw. refine (Rlt_rewrite_r _ (Rmult_lt_compat_r _ _ _ pw uk)). unfold a. ring_paths. }
+  { rewrite <- yw. refine (Rlt_rewrite_r _ (Rmult_lt_compat_r _ _ _ pw uk)). unfold a. cring_paths. }
   assert (wx : w < x - y) by exact hn.
   assert (eg : grid_point (grid_index (S k) N n) = a * w + w).
   { rewrite grid_point_index. unfold grid_point3, a, w, s. change (INR (S k)) with (1 + INR k).
-    ring_paths. }
+    cring_paths. }
   refine (tr (grid_index (S k) N n; _)). rewrite eg. split; linarith.
 Qed.
 

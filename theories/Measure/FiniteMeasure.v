@@ -25,8 +25,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core Universes.TruncType ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations BoundedLattice HPropLattice CompleteLattice Subsets.
-From Quince.Reals Require Import Axioms Derived Ring Inequalities Sum.
+From Quince.Hierarchy Require Import Operations Notations BoundedLattice HPropLattice CompleteLattice Subsets CRingTactic.
+From Quince.Reals Require Import Axioms Derived Inequalities Sum.
 From Quince.Analysis Require Import Sequences LimitAlgebra.
 From Quince.Measure Require Import SigmaAlgebra.
 
@@ -88,7 +88,7 @@ Section Examples.
     - intros. exact (Rle_refl 0).
     - reflexivity.
     - intros U _ _. refine (Un_cv_ext (fun _ => 0) _ _ _ (Un_cv_const 0)).
-      intro n. refine (_ @ (sum_cte 0 n)^). ring_paths.
+      intro n. refine (_ @ (sum_cte 0 n)^). cring_paths.
   Qed.
 
   Definition isfinitemeasure_plus (mu nu : (X -> HProp) -> R) `{!IsFiniteMeasure mu}
@@ -97,7 +97,7 @@ Section Examples.
   Proof.
     snapply Build_IsFiniteMeasure.
     - intros U mU. exact (Rplus_le_0_compat _ _ (measure_nonneg U mU) (measure_nonneg U mU)).
-    - refine (ap011 plus measure_bot measure_bot @ _). ring_paths.
+    - refine (ap011 plus measure_bot measure_bot @ _). cring_paths.
     - intros U mU dU. refine (Un_cv_ext _ _ _ (fun n => (plus_sum _ _ n)^) _).
       exact (CV_plus _ _ _ _ (measure_sigma_additive U mU dU) (measure_sigma_additive U mU dU)).
   Qed.
@@ -108,7 +108,7 @@ Section Examples.
   Proof.
     snapply Build_IsFiniteMeasure.
     - intros U mU. exact (Rmult_le_pos _ _ pc (measure_nonneg U mU)).
-    - refine (ap (mult c) measure_bot @ _). ring_paths.
+    - refine (ap (mult c) measure_bot @ _). cring_paths.
     - intros U mU dU. refine (Un_cv_ext _ _ _ (fun n => (sum_f_R0_scal _ n c)^) _).
       exact (CV_scal c _ _ (measure_sigma_additive U mU dU)).
   Qed.

@@ -24,7 +24,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders Subsets Projective List.
+From Quince.Hierarchy Require Import Operations Notations Orders Subsets Projective List CRingTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Dist
   MinMax.
 From Quince.Numbers Require Import Linarith.
@@ -73,8 +73,8 @@ Section Dense.
       { intro z. pose proof (Rmult_lt_0_compat _ _ pP2 two) as q.
         rewrite z in q. exact (Rlt_irrefl 0 q). }
       transitivity (te * (/ (P2 * (1 + 1)) * (P2 * (1 + 1)))).
-      1: ring_paths.
-      rewrite (Rinv_l_left _ nz). ring_paths. }
+      1: cring_paths.
+      rewrite (Rinv_l_left _ nz). cring_paths. }
     refine (a; (pa, fun B hB => _)).
     pose proof (power_nonneg B p) as hPB.
     assert (pB1 : 0 < power B p + 1) by (pose proof Rlt_0_1; linarith).
@@ -82,9 +82,9 @@ Section Dense.
     assert (pd : 0 < d) by exact (Rmult_lt_0_compat _ _ pa (Rinv_pos _ pB1)).
     assert (e1 : (power B p + 1) * d = a).
     { unfold d. transitivity (a * (/ (power B p + 1) * (power B p + 1))).
-      1: ring_paths.
+      1: cring_paths.
       rewrite (Rinv_l_left _ (fun z => Rlt_irrefl 0 (transport (fun r => 0 < r) z pB1))).
-      ring_paths. }
+      cring_paths. }
     refine (d; (pd, fun u v D mv iu Lu mD lD pw => _)).
     assert (fD : lebesgue D <> infty) by exact (finite_le _ _ lD (of_real_ne_infty _)).
     pose (F := fun x => P2 * (power (Rabs (u x)) p + power B p * rind D x)).
@@ -118,11 +118,11 @@ Section Dense.
       exact (to_real_mono _ _ lD (of_real_ne_infty _)). }
     assert (k : power B p * to_real (lebesgue D) ≤ a).
     { refine (Rle_trans _ _ _ (Rmult_le_compat_l _ _ _ hPB td) _).
-      rewrite <- e1. assert (q : (power B p + 1) * d = power B p * d + d) by ring_paths.
+      rewrite <- e1. assert (q : (power B p + 1) * d = power B p * d + d) by cring_paths.
       rewrite q. linarith. }
     assert (lt' : lp_integral lebesgue p v < te).
     { refine (Rle_lt_trans _ _ _ Lv _). rewrite IF, <- e2.
-      assert (q : P2 * (1 + 1) * a = P2 * (a + a)) by ring_paths. rewrite q.
+      assert (q : P2 * (1 + 1) * a = P2 * (a + a)) by cring_paths. rewrite q.
       apply Rmult_lt_compat_l; [exact pP2 | linarith]. }
     unfold lp_norm. rewrite <- (power_inv_cancel eps p (Rlt_le_incl _ _ he) hp).
     exact (power_lt_base _ _ _ (integral_nonneg lebesgue _ (fun x => power_nonneg _ _)) lt'
@@ -191,7 +191,7 @@ Section Dense.
     { intro x. unfold g. rewrite step_fun_app, step_fun_scale.
       assert (e : f x - (step_fun gs x + -1 * step_fun gt x)
                   = h x + (srep_rvalue ls x - step_fun gs x) - (srep_rvalue lt x - step_fun gt x)).
-      { rewrite <- els, <- elt. unfold h, simple_approx, approx_real, s, t. ring_paths. }
+      { rewrite <- els, <- elt. unfold h, simple_approx, approx_real, s, t. cring_paths. }
       rewrite e. refine (Rle_trans _ _ _ (Rabs_triang _ _) _). rewrite Rabs_Ropp.
       pose proof (Rabs_triang (h x) (srep_rvalue ls x - step_fun gs x)).
       pose proof (bDs x). pose proof (bDt x).

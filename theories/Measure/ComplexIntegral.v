@@ -16,8 +16,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle.
-From Quince.Hierarchy Require Import Notations.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
+From Quince.Hierarchy Require Import Notations CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sqrt Complex ComplexModulus.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal Measure
@@ -57,7 +57,7 @@ Section ComplexIntegral.
     split.
     - refine (transport (IsIntegrable mu) (path_forall _ _ _) (integrable_plus mu _ _
                 (IsIntegrable0 := a) (IsIntegrable1 := d))).
-      intros x. cbn. ring_paths.
+      intros x. cbn. cring_paths.
     - exact (integrable_plus mu _ _ (IsIntegrable0 := b) (IsIntegrable1 := e)).
   Qed.
 
@@ -98,11 +98,11 @@ Section ComplexIntegral.
     apply path_C; cbn.
     - assert (r : (fun x => Re c * Re (g x) - Im c * Im (g x))
                   = fun x => Re c * Re (g x) + - Im c * Im (g x)).
-      { apply path_forall. intros x. ring_paths. }
+      { apply path_forall. intros x. cring_paths. }
       rewrite r, (integral_plus mu _ _ (IsIntegrable0 := a) (IsIntegrable1 := d)),
         (integral_scal mu (Re c) (fun x => Re (g x))),
         (integral_scal mu (- Im c) (fun x => Im (g x))).
-      ring_paths.
+      cring_paths.
     - rewrite (integral_plus mu _ _ (IsIntegrable0 := b) (IsIntegrable1 := e)),
         (integral_scal mu (Re c) (fun x => Im (g x))),
         (integral_scal mu (Im c) (fun x => Re (g x))).
@@ -198,7 +198,7 @@ Section ComplexIntegral.
       assert (c : Cmod (Cconj I) = Cmod I).
       { unfold Cmod. rewrite C_norm_sq_conj. reflexivity. }
       assert (e : Re (Cconj I * g x) = Re I * Re (g x) + Im I * Im (g x)).
-      { cbn. ring_paths. }
+      { cbn. cring_paths. }
       rewrite Cmod_mult, c, e in r.
       exact (Rle_trans _ _ _ (Rle_abs _) r). }
     pose proof (integrable_scal mu (Re I) (fun x => Re (g x))) as a.

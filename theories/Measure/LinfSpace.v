@@ -28,13 +28,12 @@
     docs/sources/licenses/FormalML.md. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Colimits.Quotient.
-From Quince.Hierarchy Require Import Operations Notations Orders.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs.
+From Quince.Hierarchy Require Import Operations Notations Orders CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs.
 From Quince.Numbers Require Import Linarith.
 From Quince.Topology Require Import Metric.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal Measure
   MeasurableReal Integrable AlmostEverywhere EssentialSup LinfIntegrable.
-From Stdlib Require Import Setoid Morphisms Ring Field.
 
 Local Open Scope hierarchy_scope.
 
@@ -128,20 +127,20 @@ Section LinfSpace.
   Proof.
     split.
     - srapply Quotient_ind_hprop. intros f.
-      refine (linf_norm_of_ae_zero mu _ (ae_of_all mu _ _)). intros x. cbn. ring_paths.
+      refine (linf_norm_of_ae_zero mu _ (ae_of_all mu _ _)). intros x. cbn. cring_paths.
     - srapply Quotient_ind2_hprop. intros f g z.
       refine (@qglue _ linf_rel f g
                 (ae_mono mu _ _ _ (ae_zero_of_linf_norm mu (linff_minus f g) z))).
-      intros x e. cbn in e. refine (_ @ ap (fun t => t + g x) e @ _); ring_paths.
+      intros x e. cbn in e. refine (_ @ ap (fun t => t + g x) e @ _); cring_paths.
     - srapply Quotient_ind2_hprop. intros f g.
       change (linf_norm mu (fun x => f x - g x) = linf_norm mu (fun x => g x - f x)).
       rewrite <- (linf_norm_opp mu (fun x => g x - f x)).
-      refine (linf_norm_ae_eq mu _ _ (ae_of_all mu _ _)). intros x. ring_paths.
+      refine (linf_norm_ae_eq mu _ _ (ae_of_all mu _ _)). intros x. cring_paths.
     - srapply Quotient_ind3_hprop. intros f g h.
       change (linf_norm mu (fun x => f x - h x)
               ≤ linf_norm mu (fun x => f x - g x) + linf_norm mu (fun x => g x - h x)).
       refine (Rle_rewrite_l _ (linf_norm_plus mu (fun x => f x - g x) (fun x => g x - h x))).
-      refine (linf_norm_ae_eq mu _ _ (ae_of_all mu _ _)). intros x. ring_paths.
+      refine (linf_norm_ae_eq mu _ _ (ae_of_all mu _ _)). intros x. cring_paths.
   Qed.
 
 End LinfSpace.

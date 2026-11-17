@@ -20,7 +20,7 @@
 From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets Fin.
 From Quince.Combinatorics Require Import ListSum.
-From Quince.Reals Require Import Axioms Derived Ring.
+From Quince.Reals Require Import Axioms Derived.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel MeasurableReal.
 
 Local Open Scope hierarchy_scope.

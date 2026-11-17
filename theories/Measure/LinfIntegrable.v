@@ -27,12 +27,11 @@
     docs/sources/licenses/FormalML.md. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Orders.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
+From Quince.Hierarchy Require Import Operations Notations Orders CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal Measure
   MeasurableReal Integrable AlmostEverywhere EssentialSup.
-From Stdlib Require Import Setoid Morphisms Ring Field.
 
 Local Open Scope hierarchy_scope.
 
@@ -144,18 +143,18 @@ Section LinfIntegrable.
     - pose proof (linf_norm_nonneg mu (fun x => c * f x)) as hcf.
       destruct (Rle_lt_dec (Rabs c) 0) as [l | l].
       + assert (z : Rabs c = 0) by exact (Rle_antisym _ _ l hc). rewrite z.
-        assert (q : 0 * linf_norm mu f = 0) by ring_paths. rewrite q. exact hcf.
+        assert (q : 0 * linf_norm mu f = 0) by cring_paths. rewrite q. exact hcf.
       + pose proof (Rinv_pos _ l) as hi.
         assert (K : linf_norm mu f ≤ / Rabs c * linf_norm mu (fun x => c * f x)).
         { refine (linf_norm_le_of_ae mu _ _ (Rmult_le_pos _ _ (Rlt_le_incl _ _ hi) hcf)
                     (ae_mono mu _ _ _ (linf_ae mu (fun x => c * f x)))).
           intros x lx. rewrite Rabs_mult in lx.
           pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ hi) lx) as K.
-          assert (q : / Rabs c * (Rabs c * Rabs (f x)) = Rabs (f x)) by field_lra.
+          assert (q : / Rabs c * (Rabs c * Rabs (f x)) = Rabs (f x)) by cfield_lra.
           rewrite q in K. exact K. }
         pose proof (Rmult_le_compat_l _ _ _ hc K) as K'.
         assert (q : Rabs c * (/ Rabs c * linf_norm mu (fun x => c * f x))
-                    = linf_norm mu (fun x => c * f x)) by field_lra.
+                    = linf_norm mu (fun x => c * f x)) by cfield_lra.
         rewrite q in K'. exact K'.
   Qed.
 

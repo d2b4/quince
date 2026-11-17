@@ -18,8 +18,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Orders.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Archimedean.
+From Quince.Hierarchy Require Import Operations Notations Orders CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Archimedean.
 From Quince.Numbers Require Import Linarith.
 From Quince.Measure Require Import ExtendedArith ExtendedReal ExtendedSup RealGrid.
 
@@ -34,7 +34,7 @@ Section Scaling.
   Lemma Rinv_mult_cancel (c y : R) (pc : 0 < c) : c * y * / c = y.
   Proof.
     pose proof (Rinv_l c (fun e => Rlt_irrefl 0 (transport (fun w => 0 < w) e pc))) as e.
-    refine (_ @ ap (fun t => y * t) e @ _); ring_paths.
+    refine (_ @ ap (fun t => y * t) e @ _); cring_paths.
   Qed.
 
   Lemma sup_seq_mult_l (c : nonneg_real) (u : nat -> ennreal)
@@ -59,7 +59,7 @@ Section Scaling.
         destruct (sup_seq u) as [z | []]; [| destruct s].
         change (z.1 ≤ t.1 * / c) in s. change (c * z.1 ≤ t.1).
         rewrite <- (Rinv_mult_cancel c t.1 cp).
-        assert (e : c * t.1 * / c = c * (t.1 * / c)) by ring_paths. rewrite e.
+        assert (e : c * t.1 * / c = c * (t.1 * / c)) by cring_paths. rewrite e.
         exact (Rmult_le_compat_l _ _ _ hc s).
   Qed.
 
@@ -78,9 +78,9 @@ Section Scaling.
     change ((frac m).1) with (INR m * / INR (S m)).
     pose (w := / INR (S m)). change (INR m * w = 1 - w). change (INR (S m) * w = 1) in e.
     change (INR (S m)) with (1 + INR m) in e.
-    assert (d : (1 + INR m) * w = w + INR m * w) by ring_paths.
+    assert (d : (1 + INR m) * w = w + INR m * w) by cring_paths.
     rewrite d in e. pose (p := INR m * w). change (w + p = 1) in e. change (p = 1 - w).
-    rewrite <- e. ring_paths.
+    rewrite <- e. cring_paths.
   Qed.
 
   (** What [frac m] times [a] stays below, [a] does. *)
@@ -97,9 +97,9 @@ Section Scaling.
       pose proof (h m) as hs. change ((frac m).1 * i.1 ≤ s.1) in hs. rewrite frac_eq in hs.
       pose proof (Rmult_lt_compat_r _ _ _ pi hm) as w.
       assert (e : (i.1 - s.1) * / i.1 * i.1 = i.1 - s.1).
-      { refine (_ @ Rinv_mult_cancel i.1 (i.1 - s.1) pi). ring_paths. }
+      { refine (_ @ Rinv_mult_cancel i.1 (i.1 - s.1) pi). cring_paths. }
       rewrite e in w.
-      assert (d : (1 - / INR (S m)) * i.1 = i.1 - / INR (S m) * i.1) by ring_paths.
+      assert (d : (1 - / INR (S m)) * i.1 = i.1 - / INR (S m) * i.1) by cring_paths.
       rewrite d in hs. clear e d pe hm h.
       generalize dependent (/ INR m.+1 * i.1). intros p w hs. linarith.
     - pose proof (h 1%nat) as hs. change (scale_infty (frac 1) ≤ inl s) in hs.

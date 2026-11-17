@@ -26,7 +26,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders Subsets Projective List.
+From Quince.Hierarchy Require Import Operations Notations Orders Subsets Projective List CRingTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Dist
   MinMax.
 From Quince.Numbers Require Import Linarith.
@@ -60,8 +60,8 @@ Section Step.
     : step_fun (app l l') x = step_fun l x + step_fun l' x.
   Proof.
     induction l as [| [c [a b]] l IH]; cbn.
-    - ring_paths.
-    - rewrite IH. ring_paths.
+    - cring_paths.
+    - rewrite IH. cring_paths.
   Qed.
 
   (** Every coefficient multiplied by [k]. *)
@@ -72,10 +72,10 @@ Section Step.
     : step_fun (step_scale k l) x = k * step_fun l x.
   Proof.
     induction l as [| [c [a b]] l IH]; cbn.
-    - ring_paths.
+    - cring_paths.
     - change (k * c * rind (open_interval a b) x + step_fun (step_scale k l) x
               = k * (c * rind (open_interval a b) x + step_fun l x)).
-      rewrite IH. ring_paths.
+      rewrite IH. cring_paths.
   Qed.
 
   Lemma measurable_open_interval (a b : R) : is_measurable (open_interval a b).
@@ -100,7 +100,7 @@ Section Step.
     - refine ([(1, I 0%nat)]; fun x => _).
       change (rind (open_interval (fst (I 0%nat)) (snd (I 0%nat))) x
               = 1 * rind (open_interval (fst (I 0%nat)) (snd (I 0%nat))) x + 0).
-      ring_paths.
+      cring_paths.
     - destruct (IH I) as [lA eA].
       pose (J := fun n => (Rmax (fst (I n)) (fst (I (S N))), Rmin (snd (I n)) (snd (I (S N))))).
       destruct (IH J) as [lB eB].
@@ -112,7 +112,7 @@ Section Step.
       rewrite step_fun_scale, <- eA, <- eB, rind_join.
       rewrite (rind_ext (interval_union I N ⊓ open_interval (fst (I (S N))) (snd (I (S N))))
                  (interval_union J N) x).
-      1: ring_paths.
+      1: cring_paths.
       + intros [u [w1 w2]]. pose proof (union_upto_member _ N x u) as m. strip_truncations.
         destruct m as [n [l [v1 v2]]].
         refine (union_upto_mono _ n N l x (subset_union_upto_in _ n x _)).
@@ -176,7 +176,7 @@ Section Bounds.
     : Rabs (step_fun l x) ≤ step_mass l * rind (step_support l) x.
   Proof.
     induction l as [| [c [a b]] l IH]; cbn.
-    - assert (e : 0 * rind ⊥ x = 0) by ring_paths. rewrite Rabs_R0, e. exact (Rle_refl 0).
+    - assert (e : 0 * rind ⊥ x = 0) by cring_paths. rewrite Rabs_R0, e. exact (Rle_refl 0).
     - pose proof (rind_mono (open_interval a b) (ico a b ⊔ step_support l) x
                     (fun w => tr (n := -1) (inl ((Rlt_le_incl _ _ (fst w), snd w) : ico a b x))))
         as r1.

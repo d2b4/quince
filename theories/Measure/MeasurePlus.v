@@ -23,12 +23,11 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import List Operations Notations RangeSum HPropLattice Subsets.
-From Quince.Reals Require Import Axioms Derived Ring Abs.
+From Quince.Hierarchy Require Import List Operations Notations RangeSum HPropLattice Subsets CRingTactic.
+From Quince.Reals Require Import Axioms Derived Abs.
 From Quince.Measure Require Import ExtendedArith SigmaAlgebra MeasurableMap ExtendedReal ExtendedSup
   ExtendedSeries Measure SimpleFunction SimpleIntegral SimpleStandard Integral
   IntegralAdditive IntegralScaling Integrable AlmostEverywhere MeasurableExtended Borel.
-From Stdlib Require Import Setoid Morphisms Ring.
 
 Local Open Scope hierarchy_scope.
 
@@ -118,7 +117,7 @@ Section MeasurePlus.
       (lintegral_measure_plus (fun x => of_real (- f x))),
       (to_real_plus _ _ (integrable_pos mu f) (integrable_pos nu f)),
       (to_real_plus _ _ (integrable_neg mu f) (integrable_neg nu f)).
-    ring_paths.
+    cring_paths.
   Qed.
 
   Lemma ae_plus_l (P : X -> Type) (a : ae (measure_plus mu nu) P) : ae mu P.

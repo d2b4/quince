@@ -24,8 +24,8 @@
 
 From HoTT Require Import Basics Types Truncations.Core Universes.TruncType ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders RangeSum
- HPropLattice CompleteLattice Subsets OrderedSquares Projective.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities MinMax Sum.
+ HPropLattice CompleteLattice Subsets OrderedSquares Projective CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities MinMax Sum.
 From Quince.Analysis Require Import Sequences.
 From Quince.Numbers Require Import Linarith.
 From Quince.Measure Require Import ExtendedArith IntervalLength OuterMeasure ExtendedReal
@@ -40,7 +40,7 @@ Proof.
   destruct (Rle_lt_dec x y) as [p | p].
   - rewrite (Rmin_left _ _ p), (Rmax_right _ _ p). reflexivity.
   - pose proof (Rlt_le_incl _ _ p) as q.
-    rewrite (Rmin_right _ _ q), (Rmax_left _ _ q). ring_paths.
+    rewrite (Rmin_right _ _ q), (Rmax_left _ _ q). cring_paths.
 Qed.
 
 Section HalfLine.
@@ -55,8 +55,8 @@ Section HalfLine.
     pose (I := fun n : nat => match n with O => (c, d) | S _ => (c, c) end).
     assert (sI : forall N, sum_f_R0 (interval_length I) N = d - c).
     { intro N. induction N as [| N IH].
-      - change (0 + (d - c) = d - c). ring_paths.
-      - refine (tech5 _ N @ _). rewrite IH. change (d - c + (c - c) = d - c). ring_paths. }
+      - change (0 + (d - c) = d - c). cring_paths.
+      - refine (tech5 _ N @ _). rewrite IH. change (d - c + (c - c) = d - c). cring_paths. }
     refine (tr (I; ((fun n => _, fun x w => tr (0%nat; w)), fun N => _))).
     - destruct n; [exact p | exact (Rle_refl c)].
     - rewrite sI. exact (Rle_plus_nonneg _ _ (Rlt_le_incl _ _ pe)).
@@ -96,7 +96,7 @@ Section HalfLine.
     unfold interval_length, cut_below, cut_above. cbn.
     pose proof (Rmin_plus_Rmax (fst (I n)) t) as e1.
     pose proof (Rmin_plus_Rmax (snd (I n)) t) as e2.
-    refine (_ @ ap011 (fun u v => u - v) e2 e1 @ _); ring_paths.
+    refine (_ @ ap011 (fun u v => u - v) e2 e1 @ _); cring_paths.
   Qed.
 
   (** * 3. Half-lines measurable *)
@@ -134,7 +134,7 @@ Section HalfLine.
     - refine (ennreal_plus_le_compat _ _ _ _ _ _).
       + refine (transitivity (lebesgue_outer_interval _ _ _) (of_real_le _ _ _)).
         * pose proof (Rhalf_pos _ pe). linarith.
-        * refine (Rle_rewrite_r _ (Rle_refl _)). refine (_ @ Rhalf_sum eps). ring_paths.
+        * refine (Rle_rewrite_r _ (Rle_refl _)). refine (_ @ Rhalf_sum eps). cring_paths.
       + exact (transitivity (lebesgue_outer_mono _ _ (fun x w => w))
                  (lebesgue_outer_le_esum _ (cut_below t I) (fun n => Rmin_mono _ _ _ _ (fst cI n) (Rle_refl t))
                     (fun x w => w))).
@@ -165,7 +165,7 @@ Section HalfLine.
                             (esum_lengths_le I (fst cI) _ bs)) _).
     pose proof (Rlt_le_incl _ _ pe) as h2.
     rewrite <- (of_real_plus _ _ h2 (Rplus_le_0_compat _ _ ha h2)). apply of_real_le.
-    refine (Rle_rewrite_r _ (Rle_refl _)). ring_paths.
+    refine (Rle_rewrite_r _ (Rle_refl _)). cring_paths.
   Qed.
 
   Definition half_line_le (t : R) : R -> HProp := fun x => Build_HProp (x ≤ t).

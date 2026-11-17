@@ -18,8 +18,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle.
-From Quince.Hierarchy Require Import Notations.
-From Quince.Reals Require Import Axioms Derived Ring Abs.
+From Quince.Hierarchy Require Import Notations CRingTactic.
+From Quince.Reals Require Import Axioms Derived Abs.
 From Quince.Analysis Require Import RealPower Complex ComplexModulus.
 From Quince.Measure Require Import SigmaAlgebra Borel ExtendedReal Measure
   MeasurableReal Integrable IntegralLinear LpIntegrable LpIndicatorBound ComplexIntegral LpComplex.
@@ -131,7 +131,7 @@ Section Examples.
     : clp_norm mu p (fun x => Ci * C_of_R (f x)) = lp_norm mu p f.
   Proof.
     rewrite (clp_norm_scal mu p hp Ci (fun x => C_of_R (f x))), clp_norm_of_real.
-    unfold Ci. rewrite (Cmod_unit 0 1); [exact (Rmult_1_l _) | ring_paths].
+    unfold Ci. rewrite (Cmod_unit 0 1); [exact (Rmult_1_l _) | cring_paths].
   Qed.
 
 End Examples.

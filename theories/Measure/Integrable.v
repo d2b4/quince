@@ -23,8 +23,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Orders.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle MinMax.
+From Quince.Hierarchy Require Import Operations Notations Orders CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Measure Require Import ExtendedArith SigmaAlgebra MeasurableMap Borel
   ExtendedReal ExtendedSeries Measure MeasurableReal MeasurableExtended
@@ -172,7 +172,7 @@ Section Integrable.
     : integral f = to_real (lintegral mu (fun x => of_real (f x))).
   Proof.
     unfold integral. rewrite (lintegral_ext mu (fun x => of_real (- f x)) (fun _ => 0)).
-    - rewrite (lintegral_zero mu), to_real_zero. ring_paths.
+    - rewrite (lintegral_zero mu), to_real_zero. cring_paths.
     - intros x. apply of_real_nonpos. pose proof (h x). linarith.
   Qed.
 
@@ -215,7 +215,7 @@ Section MeasureScale.
     unfold integral.
     rewrite (lintegral_measure_scale mu c (fun x => of_real (g x))),
       (lintegral_measure_scale mu c (fun x => of_real (- g x))), !to_real_scale.
-    ring_paths.
+    cring_paths.
   Qed.
 
 End MeasureScale.

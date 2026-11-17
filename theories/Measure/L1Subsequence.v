@@ -16,9 +16,9 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders RangeSum.
+From Quince.Hierarchy Require Import Operations Notations Orders RangeSum CRingTactic.
 From Quince.Combinatorics Require Import BoundedSearch.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist Pow.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Dist Pow.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences CauchyComplete PowLimit MonotoneSubsequence.
 From Quince.Measure Require Import SigmaAlgebra ExtendedReal Measure Integrable IntegralLinear
@@ -43,7 +43,7 @@ Section L1Subsequence.
     refine (tr (nat_max N m; (leq_nat_max_r _ _, _))).
     pose proof (hN (nat_max N m) (leq_nat_max_l _ _)) as q.
     unfold Rdist in q.
-    assert (e : u (nat_max N m) - 0 = u (nat_max N m)) by ring_paths.
+    assert (e : u (nat_max N m) - 0 = u (nat_max N m)) by cring_paths.
     rewrite e in q.
     exact (Rle_lt_trans _ _ _ (Rle_abs _) q).
   Defined. (* data: the index found by the search *)
@@ -77,7 +77,7 @@ Section L1Subsequence.
       - exact (integrable_plus mu (P n) (fun x => Rabs (d n x))). }
     assert (hF : forall n, IsLp mu 1 (P n)) by (intros n; exact _).
     assert (rg : forall k x, gap P k x = Rabs (d k x)).
-    { intros k x. unfold gap. change (P (S k) x) with (P k x + Rabs (d k x)). ring_paths. }
+    { intros k x. unfold gap. change (P (S k) x) with (P k x + Rabs (d k x)). cring_paths. }
     assert (he : forall k, lp_norm mu 1 (gap P k) ≤ pow (1 / 2) k).
     { intros k. rewrite (lp_norm_one mu (gap P k)).
       assert (r : (fun x => Rabs (gap P k x)) = fun x => Rabs (d k x)).

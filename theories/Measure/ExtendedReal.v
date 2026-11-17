@@ -32,8 +32,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Operations Notations Orders.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
+From Quince.Hierarchy Require Import Operations Notations Orders CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 
 Local Open Scope hierarchy_scope.
@@ -116,13 +116,13 @@ Ltac ennreal_cases :=
          end; cbn.
 
 Lemma ennreal_plus_comm (a b : ennreal) : a + b = b + a.
-Proof. ennreal_cases; try reflexivity. apply path_fin. ring_paths. Qed.
+Proof. ennreal_cases; try reflexivity. apply path_fin. cring_paths. Qed.
 
 Lemma ennreal_plus_assoc (a b c : ennreal) : a + (b + c) = (a + b) + c.
-Proof. ennreal_cases; try reflexivity. apply path_fin. ring_paths. Qed.
+Proof. ennreal_cases; try reflexivity. apply path_fin. cring_paths. Qed.
 
 Lemma ennreal_plus_zero_l (a : ennreal) : 0 + a = a.
-Proof. ennreal_cases; try reflexivity. apply path_fin. ring_paths. Qed.
+Proof. ennreal_cases; try reflexivity. apply path_fin. cring_paths. Qed.
 
 Lemma ennreal_plus_le_compat_r (a b c : ennreal) (p : a ≤ b) : a + c ≤ b + c.
 Proof.
@@ -178,7 +178,7 @@ Ltac ennreal_contra :=
 Ltac ennreal_solve :=
   ennreal_cases; cbn in *; repeat (unfold scale_infty; cbn; ennreal_decide; ennreal_zeros);
   try reflexivity; try exact tt; try contradiction;
-  try (apply path_fin; ring_paths); try ennreal_contra; try linarith.
+  try (apply path_fin; cring_paths); try ennreal_contra; try linarith.
 
 Example mult_infty_zero : (0 : ennreal) * infty = 0.
 Proof. ennreal_solve. Qed.

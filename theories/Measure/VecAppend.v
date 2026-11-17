@@ -31,8 +31,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle.
-From Quince.Hierarchy Require Import Fin Notations Subsets Projective.
-From Quince.Reals Require Import Axioms Ring.
+From Quince.Hierarchy Require Import Fin Notations Subsets Projective CRingTactic.
+From Quince.Reals Require Import Axioms.
 From Quince.Numbers Require Import Linarith.
 From Quince.Combinatorics Require Import FinArith.
 From Quince.LinearAlgebra Require Import PermSum.
@@ -157,14 +157,14 @@ Section Boxes.
         * prod_fin m (fun j => f (equiv_fin_add n m (inr j))).
   Proof.
     induction n as [| n IH].
-    - cbn. change (prod_fin m f = 1 * prod_fin m f). ring_paths.
+    - cbn. change (prod_fin m f = 1 * prod_fin m f). cring_paths.
     - refine (@idpath _ (prod_fin _ (fun k => f (inl k)) * f (inr tt)) @ _).
       rewrite (IH (fun k => f (inl k))).
       change ((prod_fin n (fun i => f (inl (equiv_fin_add n m (inl i))))
                * prod_fin m (fun j => f (inl (equiv_fin_add n m (inr j))))) * f (inr tt)
               = (prod_fin n (fun i => f (inl (equiv_fin_add n m (inl i)))) * f (inr tt))
                 * prod_fin m (fun j => f (inl (equiv_fin_add n m (inr j))))).
-      ring_paths.
+      cring_paths.
   Qed.
 
 End Boxes.

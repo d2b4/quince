@@ -23,8 +23,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Notations Projective.
-From Quince.Reals Require Import Axioms Derived Ring Inequalities Abs AbsTriangle Dist.
+From Quince.Hierarchy Require Import Notations Projective CRingTactic.
+From Quince.Reals Require Import Axioms Derived Inequalities Abs AbsTriangle Dist.
 From Quince.Analysis Require Import Sequences LimitAlgebra LimitOrder.
 From Quince.Measure Require Import MeasurableMap Borel ExtendedReal ExtendedArith ExtendedSeries
   MeasurableExtended Measure Integral IntegralAdditive IntegralScaling MeasurableReal Integrable
@@ -149,7 +149,7 @@ Section ShearedPlane.
       exact (Rlt_irrefl _ o1). }
     pose proof (integrable_dilate (- 1) n1 h) as j1.
     pose proof (integrable_dilate (- 1) n1 (fun x => h (- 1 * x))) as j2.
-    assert (q : forall x, h (- 1 * (- 1 * x)) = h x) by (intros x; apply ap; ring_paths).
+    assert (q : forall x, h (- 1 * (- 1 * x)) = h x) by (intros x; apply ap; cring_paths).
     exact (integrable_ext lebesgue _ _ q).
   Qed.
 
@@ -189,7 +189,7 @@ Section ShearedPlane.
     : integral lebesgue f = integral lebesgue f.
   Proof.
     refine (_ @ integral_translate 0 f).
-    apply ap, path_forall. intros x. apply ap. ring_paths.
+    apply ap, path_forall. intros x. apply ap. cring_paths.
   Qed.
 
 End ShearedPlane.

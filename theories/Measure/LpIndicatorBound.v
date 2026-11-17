@@ -18,8 +18,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Orders Subsets Projective.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs.
+From Quince.Hierarchy Require Import Operations Notations Orders Subsets Projective CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import RealPower.
 From Quince.Measure Require Import ExtendedReal SigmaAlgebra MeasurableMap Borel Measure
@@ -42,7 +42,7 @@ Section Bounds.
     destruct (LEM (D x) _) as [d | d].
     - rewrite (rind_in D x d), !Rmult_1_r. reflexivity.
     - rewrite (rind_out D x d).
-      assert (e1 : B * 0 = 0) by ring_paths. assert (e2 : power B p * 0 = 0) by ring_paths.
+      assert (e1 : B * 0 = 0) by cring_paths. assert (e2 : power B p * 0 = 0) by cring_paths.
       rewrite e1, e2. exact (power_nonpos_base 0 p (Rle_refl 0)).
   Qed.
 
@@ -55,11 +55,11 @@ Section Bounds.
     assert (two : (0 : R) ≤ 1 + 1) by (pose proof Rlt_0_1; linarith).
     destruct (Rle_lt_dec a b) as [l | l].
     - refine (Rle_trans _ _ _ (power_le_base (a + b) ((1 + 1) * b) p (Rlt_le_incl _ _ hp) _) _).
-      1: assert (e : (1 + 1) * b = b + b) by ring_paths; rewrite e; linarith.
+      1: assert (e : (1 + 1) * b = b + b) by cring_paths; rewrite e; linarith.
       rewrite (power_mult_distr _ _ _ two hb).
       apply Rmult_le_compat_l; [assumption | linarith].
     - refine (Rle_trans _ _ _ (power_le_base (a + b) ((1 + 1) * a) p (Rlt_le_incl _ _ hp) _) _).
-      1: assert (e : (1 + 1) * a = a + a) by ring_paths; rewrite e; linarith.
+      1: assert (e : (1 + 1) * a = a + a) by cring_paths; rewrite e; linarith.
       rewrite (power_mult_distr _ _ _ two ha).
       apply Rmult_le_compat_l; [assumption | linarith].
   Qed.

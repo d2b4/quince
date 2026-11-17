@@ -24,8 +24,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core Universes.TruncType ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Lattice HPropLattice Subsets.
-From Quince.Reals Require Import Axioms Derived Ring Inequalities.
+From Quince.Hierarchy Require Import Operations Notations Lattice HPropLattice Subsets CRingTactic.
+From Quince.Reals Require Import Axioms Derived Inequalities.
 From Quince.Measure Require Import ExtendedArith SigmaAlgebra FiniteMeasure ExtendedSeries
   Measure.
 
@@ -76,7 +76,7 @@ Section Monotone.
   Lemma measure_diff_sub (U V : X -> HProp) (mU : is_measurable U) (mV : is_measurable V)
     (p : subset U V)
     : mu (V ⊓ complement U) = mu V - mu U.
-  Proof. rewrite (measure_diff U V mU mV p). ring_paths. Qed.
+  Proof. rewrite (measure_diff U V mU mV p). cring_paths. Qed.
 
   Theorem measure_mono (U V : X -> HProp) (mU : is_measurable U) (mV : is_measurable V)
     (p : subset U V)
@@ -107,7 +107,7 @@ Section Monotone.
       - intros x u [_ nu]. exact (nu u). }
     assert (m : mu (U ⊓ V) = mu (V ⊓ U)).
     { exact (ap mu (meet_comm U V)). }
-    rewrite j, m, (measure_split U V mU mV). ring_paths.
+    rewrite j, m, (measure_split U V mU mV). cring_paths.
   Qed.
 
   Corollary measure_join_le (U V : X -> HProp) (mU : is_measurable U) (mV : is_measurable V)

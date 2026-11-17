@@ -26,8 +26,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders OrderedRing RangeSum.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Archimedean.
+From Quince.Hierarchy Require Import Operations Notations Orders OrderedRing RangeSum CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Archimedean.
 From Quince.Numbers Require Import Linarith.
 From Quince.Combinatorics Require Import NatDouble.
 From Quince.Analysis Require Import HalfPow.
@@ -96,12 +96,12 @@ Qed.
 Lemma step_sum_le_dyadic (m : nat) (a : R) (N : nat) : step_sum m a N ≤ dyadic N m.
 Proof.
   induction N as [| N IH].
-  - change (0 ≤ INR 0 * half_pow m). assert (e : INR 0 * half_pow m = 0) by (cbn; ring_paths).
+  - change (0 ≤ INR 0 * half_pow m). assert (e : INR 0 * half_pow m = 0) by (cbn; cring_paths).
     rewrite e. exact (Rle_refl 0).
   - change (step_sum m a N + half_pow m * level_step (dyadic (S N) m) a ≤ dyadic (S N) m).
     pose proof (dyadic_S N m) as d. pose proof (level_step_le_one (dyadic (S N) m) a) as l1.
     pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ (half_pow_pos m)) l1) as l2.
-    assert (e : half_pow m * 1 = half_pow m) by ring_paths. rewrite e in l2. linarith.
+    assert (e : half_pow m * 1 = half_pow m) by cring_paths. rewrite e in l2. linarith.
 Qed.
 
 Lemma step_sum_le (m : nat) (a : R) (N : nat) (ha : 0 ≤ a) : step_sum m a N ≤ a.
@@ -109,10 +109,10 @@ Proof.
   induction N as [| N IH]; [exact ha |].
   change (step_sum m a N + half_pow m * level_step (dyadic (S N) m) a ≤ a).
   destruct (Rle_lt_dec a (dyadic (S N) m)) as [l | l].
-  - rewrite (level_step_out _ _ l). assert (e : half_pow m * 0 = 0) by ring_paths.
+  - rewrite (level_step_out _ _ l). assert (e : half_pow m * 0 = 0) by cring_paths.
     rewrite e. linarith.
   - rewrite (level_step_in _ _ l). pose proof (step_sum_le_dyadic m a N).
-    pose proof (dyadic_S N m). assert (e : half_pow m * 1 = half_pow m) by ring_paths.
+    pose proof (dyadic_S N m). assert (e : half_pow m * 1 = half_pow m) by cring_paths.
     rewrite e. linarith.
 Qed.
 
@@ -129,14 +129,14 @@ Lemma step_sum_lower (m : nat) (a : R) (N : nat)
 Proof.
   induction N as [| N IH].
   - left. change (INR 0 * half_pow m ≤ 0).
-    assert (e : INR 0 * half_pow m = 0) by (cbn; ring_paths). rewrite e. exact (Rle_refl 0).
+    assert (e : INR 0 * half_pow m = 0) by (cbn; cring_paths). rewrite e. exact (Rle_refl 0).
   - change ((dyadic (S N) m ≤ step_sum m a N + half_pow m * level_step (dyadic (S N) m) a)
             + (a - half_pow m ≤ step_sum m a N + half_pow m * level_step (dyadic (S N) m) a)).
     pose proof (dyadic_S N m) as d.
     destruct (Rle_lt_dec a (dyadic (S N) m)) as [l | l].
-    + rewrite (level_step_out _ _ l). assert (e : half_pow m * 0 = 0) by ring_paths.
+    + rewrite (level_step_out _ _ l). assert (e : half_pow m * 0 = 0) by cring_paths.
       rewrite e. right. destruct IH as [i | i]; linarith.
-    + rewrite (level_step_in _ _ l). assert (e : half_pow m * 1 = half_pow m) by ring_paths.
+    + rewrite (level_step_in _ _ l). assert (e : half_pow m * 1 = half_pow m) by cring_paths.
       rewrite e. pose proof (half_pow_pos m). destruct IH as [i | i]; [left | right]; linarith.
 Qed.
 
@@ -149,7 +149,7 @@ Proof.
   change (sum_range f (nat_double N) + f (nat_double N) + f (S (nat_double N))
           = sum_range (fun k => f (nat_double k) + f (S (nat_double k))) N
             + (f (nat_double N) + f (S (nat_double N)))).
-  rewrite IH. ring_paths.
+  rewrite IH. cring_paths.
 Qed.
 
 (** Level [k] of stage [m] is level [2k + 1] of stage [m + 1], and level
@@ -176,7 +176,7 @@ Proof.
   assert (r : half_pow m * level_step (dyadic (S k) m) a
               = half_pow (S m) * level_step (dyadic (S k) m) a
                 + half_pow (S m) * level_step (dyadic (S k) m) a).
-  { rewrite <- hh. ring_paths. }
+  { rewrite <- hh. cring_paths. }
   rewrite r. linarith.
 Qed.
 
@@ -186,7 +186,7 @@ Qed.
 Lemma dyadic_count_top (m : nat) : 1 + INR m ≤ dyadic (dyadic_count m) m.
 Proof.
   induction m as [| m IH].
-  - unfold dyadic. cbn. assert (e : (1 + 0) * 1 = 1 + (0 : R)) by ring_paths.
+  - unfold dyadic. cbn. assert (e : (1 + 0) * 1 = 1 + (0 : R)) by cring_paths.
     rewrite e. exact (Rle_refl _).
   - change (dyadic (nat_double (nat_double (dyadic_count m))) (S m)) with
       (dyadic (nat_double (nat_double (dyadic_count m))) (S m)).
@@ -194,7 +194,7 @@ Proof.
     change (1 + (1 + INR m) ≤ 2 * INR (dyadic_count m) * half_pow m).
     pose proof (INR_nonneg m).
     assert (e : 2 * INR (dyadic_count m) * half_pow m = 2 * (INR (dyadic_count m) * half_pow m))
-      by ring_paths.
+      by cring_paths.
     rewrite e. change (2 : R) with (1 + 1 : R). linarith.
 Qed.
 
@@ -226,12 +226,12 @@ Proof.
   rewrite <- of_real_fin, (of_real_mult_nonneg _ _ (frac k).2).
   destruct (Rle_lt_dec a 0) as [l | l].
   - refine (transitivity (of_real_le _ _ _) (le_sup_seq _ 0%nat)).
-    rewrite (Rle_antisym _ _ l ha). assert (e : (frac k).1 * 0 = 0) by ring_paths.
+    rewrite (Rle_antisym _ _ l ha). assert (e : (frac k).1 * 0 = 0) by cring_paths.
     rewrite e. exact (dyadic_step_nonneg 0 0).
   - pose proof (Rmult_lt_0_compat _ _ l (Rinv_pos _ (INR_S_pos k))) as pe.
     pose proof (dyadic_step_approx a ha _ pe) as s. strip_truncations. destruct s as [m s].
     refine (transitivity (of_real_le _ _ _) (le_sup_seq _ m)).
-    assert (e : (frac k).1 * a = a - a * / INR (S k)) by (rewrite frac_eq; ring_paths).
+    assert (e : (frac k).1 * a = a - a * / INR (S k)) by (rewrite frac_eq; cring_paths).
     rewrite e. exact s.
 Qed.
 

@@ -22,12 +22,11 @@
     docs/sources/licenses/FormalML.md. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle Colimits.Quotient.
-From Quince.Hierarchy Require Import Operations Notations Monoid Orders.
-From Quince.Reals Require Import Axioms Ring.
+From Quince.Hierarchy Require Import Operations Notations Monoid Orders CRingTactic.
+From Quince.Reals Require Import Axioms.
 From Quince.Algebra Require Import Module.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal Measure
   AlmostEverywhere LpIntegrable LpSpace.
-From Stdlib Require Import Setoid Morphisms Ring.
 
 Local Open Scope hierarchy_scope.
 
@@ -57,7 +56,7 @@ Section LpModule.
 
   (** * 2. The module laws *)
 
-  Local Ltac pointwise := apply lp_class_eq, (ae_of_all mu); intros x; cbn; ring_paths.
+  Local Ltac pointwise := apply lp_class_eq, (ae_of_all mu); intros x; cbn; cring_paths.
 
   Theorem isleftmodule_lp : IsLeftModule R (Lp mu p).
   Proof.

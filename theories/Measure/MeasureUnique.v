@@ -33,8 +33,8 @@
     docs/sources/licenses/FormalML.md. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets Projective.
-From Quince.Reals Require Import Axioms Ring.
+From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets Projective CRingTactic.
+From Quince.Reals Require Import Axioms.
 From Quince.Analysis Require Import Sequences.
 From Quince.Measure Require Import SigmaAlgebra SigmaGenerated FiniteMeasure MeasureMonotone
   PiLambda Dynkin SigmaTree.
@@ -66,8 +66,8 @@ Section Unique.
         [exact (tr (inl u)) | exact (tr (inr (snd (c x) nu')))]. }
     pose proof ((measure_join mu U V mU mV d)^ @ ap mu t) as jm.
     pose proof ((measure_join nu U V mU mV d)^ @ ap nu t) as jn.
-    refine (mV, _). transitivity ((mu U + mu V) - mu U); [ring_paths |].
-    rewrite jm, htop, e, <- jn. ring_paths.
+    refine (mV, _). transitivity ((mu U + mu V) - mu U); [cring_paths |].
+    rewrite jm, htop, e, <- jn. cring_paths.
   Qed.
 
   Lemma measure_agree_disjoint_sup (U : nat -> X -> HProp) (aU : forall n, measure_agree (U n))

@@ -30,8 +30,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders Projective.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Dist MinMax
+From Quince.Hierarchy Require Import Operations Notations Orders Projective CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle Dist MinMax
   Archimedean.
 From Quince.Analysis Require Import Sequences FunctionLimits Continuity Derivatives
   DerivativeBound.
@@ -123,7 +123,7 @@ Section Integral.
     { intros h x h0 hh. unfold q.
       assert (z : Rabs (th - th) < delta).
       { change (Rdist th th < delta). rewrite Rdist_eq. exact hdelta. }
-      assert (e : th + h - th = h) by ring_paths.
+      assert (e : th + h - th = h) by cring_paths.
       assert (z' : Rabs (th + h - th) < delta) by (rewrite e; exact hh).
       pose proof (abs_increment_le_near (fun s => f s x) (fun s => f' s x) (fun s => hd s x) th delta
                     (g x) (fun s hs => hdom s x hs) th (th + h) z z') as a.
@@ -131,12 +131,12 @@ Section Integral.
       rewrite Rabs_mult, (Rabs_inv _ h0).
       assert (ph : 0 < Rabs h) by exact (Rabs_pos_lt _ h0).
       refine (Rle_trans _ _ _ (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ (Rinv_pos _ ph)) a) _).
-      assert (e2 : / Rabs h * (g x * Rabs h) = g x) by (field_paths; exact (Rlt_Req_neq' _ ph)).
+      assert (e2 : / Rabs h * (g x * Rabs h) = g x) by (cfield_paths; exact (Rlt_neq _ ph)).
       rewrite e2. apply Rle_refl. }
     assert (qconv : forall u : nat -> R, (forall n, u n <> 0) -> Un_cv u 0 ->
                     forall x, Un_cv (fun n => q (u n) x) (f' th x)).
     { intros u hu cu x. refine (Un_cv_ext _ _ _ (fun n => _) (limit_pt_seq _ 0 _ (hd th x) u hu cu)).
-      unfold q. cbv beta. ring_paths. }
+      unfold q. cbv beta. cring_paths. }
     (* dominated convergence along one sequence *)
     assert (step : forall u : nat -> R, (forall n, u n <> 0) -> (forall n, Rdist (u n) 0 < delta) ->
               Un_cv u 0 ->
@@ -151,7 +151,7 @@ Section Integral.
       pose proof (integrable_measurable mu (f := f th)).
       rewrite (integral_scal mu (/ h) (fun x => f (th + h) x - f th x)),
         (integral_minus mu (f (th + h)) (f th)).
-      ring_paths. }
+      cring_paths. }
     (* one sequence, [min (delta / 2) (1 / (n + 1))], for integrability *)
     set (u0 := fun n : nat => Rmin (delta / 2) (/ INR n.+1)).
     assert (pu0 : forall n, 0 < u0 n).
@@ -172,7 +172,7 @@ Section Integral.
     (* every sequence, for the derivative *)
     apply (limit_pt_of_seq _ 0 _ delta hdelta). intros u hu du cu.
     refine (Un_cv_ext _ _ _ (fun n => _) (snd (step u hu du cu))).
-    rewrite qint. cbv beta. ring_paths.
+    rewrite qint. cbv beta. cring_paths.
   Qed.
 
 End Integral.

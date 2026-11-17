@@ -30,8 +30,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core Universes.TruncType ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Sum.
+From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Sum.
 From Quince.Numbers Require Import Linarith.
 From Quince.Measure Require Import ExtendedArith IntervalLength OuterMeasure ExtendedReal
   ExtendedSup LebesgueOuter.
@@ -83,7 +83,7 @@ Section Translate.
       refine (tr (n; (_, _))); cbn; linarith.
     - intro N. refine (transport (fun y => y ≤ s) _ (bs N)).
       apply (ap (fun f => sum_f_R0 f N)), path_forall. intro n.
-      unfold interval_length. cbn. ring_paths.
+      unfold interval_length. cbn. cring_paths.
   Qed.
 
   Lemma lebesgue_outer_ext (A B : R -> HProp) (p : subset A B) (q : subset B A)
@@ -105,7 +105,7 @@ Section Translate.
     - exact (lebesgue_outer_le_bounds A _ (outer_bound_translate t A)).
     - refine (transitivity (lebesgue_outer_mono A (translate (- t) (translate t A)) _)
                 (lebesgue_outer_le_bounds _ _ (outer_bound_translate (- t) _))).
-      intros x u. unfold translate. refine (transport A _ u). ring_paths.
+      intros x u. unfold translate. refine (transport A _ u). cring_paths.
   Qed.
 
   Lemma outer_bound_reflect (A : R -> HProp) (s : R) (b : outer_bound A s)
@@ -116,11 +116,11 @@ Section Translate.
     - intro n. cbn. pose proof (le n). linarith.
     - intros x u. strip_truncations. destruct u as [a [u e]].
       pose proof (cv _ u) as w. strip_truncations. destruct w as [n [w1 w2]].
-      assert (e' : x = - a) by (rewrite e; ring_paths).
+      assert (e' : x = - a) by (rewrite e; cring_paths).
       refine (tr (n; (_, _))); cbn; rewrite e'; linarith.
     - intro N. refine (transport (fun y => y ≤ s) _ (bs N)).
       apply (ap (fun f => sum_f_R0 f N)), path_forall. intro n.
-      unfold interval_length. cbn. ring_paths.
+      unfold interval_length. cbn. cring_paths.
   Qed.
 
   Lemma lebesgue_outer_reflect (A : R -> HProp)
@@ -130,7 +130,7 @@ Section Translate.
     - exact (lebesgue_outer_le_bounds A _ (outer_bound_reflect A)).
     - refine (transitivity (lebesgue_outer_mono A (dilate (-1) (dilate (-1) A)) _)
                 (lebesgue_outer_le_bounds _ _ (outer_bound_reflect _))).
-      intros a u. refine (tr (-1 * a; (tr (a; (u, idpath)), _))). ring_paths.
+      intros a u. refine (tr (-1 * a; (tr (a; (u, idpath)), _))). cring_paths.
   Qed.
 
   Lemma outer_bound_dilate_pos (c : R) (pc : 0 < c) (A : R -> HProp) (s : R)
@@ -150,7 +150,7 @@ Section Translate.
                 (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ pc) (bs N))).
       refine ((sum_f_R0_scal _ N c)^ @ _).
       apply (ap (fun f => sum_f_R0 f N)), path_forall. intro n.
-      unfold interval_length. cbn. ring_paths.
+      unfold interval_length. cbn. cring_paths.
   Qed.
 
   Lemma lebesgue_outer_dilate_pos (c : R) (pc : 0 < c) (A : R -> HProp)
@@ -184,15 +184,15 @@ Section Translate.
     - destruct (Rle_antisym _ _ nc zc)^.
       rewrite (path_fin (Rabs 0) 0 _ (Rle_refl 0) Rabs_R0), ennreal_mult_zero_l.
       apply le_zero_eq. rewrite <- (lebesgue_outer_point 0). apply lebesgue_outer_mono.
-      intros x u. strip_truncations. destruct u as [a [_ e]]. rewrite e. ring_paths.
+      intros x u. strip_truncations. destruct u as [a [_ e]]. rewrite e. cbn. cring_paths.
     - assert (pc : 0 < - c) by linarith.
       rewrite (lebesgue_outer_ext (dilate c A) (dilate (-1) (dilate (- c) A))).
       + rewrite lebesgue_outer_reflect, (lebesgue_outer_dilate_pos (- c) pc A).
         exact (ap (fun z => z * _) (path_fin _ _ _ _ (Rabs_left c mc)^)).
       + intros x u. strip_truncations. destruct u as [a [u e]].
-        refine (tr (- c * a; (tr (a; (u, idpath)), _))). rewrite e. ring_paths.
+        refine (tr (- c * a; (tr (a; (u, idpath)), _))). rewrite e. cring_paths.
       + intros x u. strip_truncations. destruct u as [y [v e]]. strip_truncations.
-        destruct v as [a [u f]]. refine (tr (a; (u, _))). rewrite e, f. ring_paths.
+        destruct v as [a [u f]]. refine (tr (a; (u, _))). rewrite e, f. cring_paths.
   Qed.
 
 End Translate.

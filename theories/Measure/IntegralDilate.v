@@ -29,7 +29,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Subsets HPropLattice Projective.
+From Quince.Hierarchy Require Import Operations Notations Subsets HPropLattice Projective CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Abs AbsTriangle.
 From Quince.Analysis Require Import Continuity.
 From Quince.Topology Require Import CompactInterval.
@@ -58,10 +58,10 @@ Section Dilate.
   Proof.
     apply path_subset.
     - intros x v. apply tr. exists (c * x). split; [exact v |].
-      refine (_ @ ap (fun t => t * x) (Rinv_l_left c hc)^ @ _); ring_paths.
+      refine (_ @ ap (fun t => t * x) (Rinv_l_left c hc)^ @ _); cring_paths.
     - intros x d. strip_truncations. destruct d as [a [v e]].
       change (V (c * x)). rewrite e.
-      refine (transport V (_ @ ap (fun t => t * a) (Rinv_l c hc) @ _)^ v); ring_paths.
+      refine (transport V (_ @ ap (fun t => t * a) (Rinv_l c hc) @ _)^ v); cring_paths.
   Qed.
 
   Lemma dilate_preimage (c : R) (hc : c <> 0) (B : R -> HProp)
@@ -70,9 +70,9 @@ Section Dilate.
     apply path_subset.
     - intros x d. strip_truncations. destruct d as [a [v e]].
       change (B (/ c * x)). rewrite e.
-      refine (transport B (_ @ ap (fun t => t * a) (Rinv_l_left c hc) @ _)^ v); ring_paths.
+      refine (transport B (_ @ ap (fun t => t * a) (Rinv_l_left c hc) @ _)^ v); cring_paths.
     - intros x v. apply tr. exists (/ c * x). split; [exact v |].
-      refine (_ @ ap (fun t => t * x) (Rinv_l c hc)^ @ _); ring_paths.
+      refine (_ @ ap (fun t => t * x) (Rinv_l c hc)^ @ _); cring_paths.
   Qed.
 
   (** Axler's Exercise 2B.8: a dilate of a Borel subset is Borel. *)
@@ -86,10 +86,10 @@ Section Dilate.
     - assert (p : dilate 0 B = closed_interval 0 0).
       { apply path_subset.
         - intros x d. strip_truncations. destruct d as [a [v q]].
-          assert (z : x = 0) by (rewrite q; ring_paths). rewrite z. exact (Rle_refl 0, Rle_refl 0).
+          assert (z : x = 0) by (rewrite q; cring_paths). rewrite z. exact (Rle_refl 0, Rle_refl 0).
         - intros x [l u]. strip_truncations. destruct i as [a v].
           apply tr. exists a. split; [exact v |].
-          refine (Rle_antisym _ _ u l @ _). ring_paths. }
+          refine (Rle_antisym _ _ u l @ _). cring_paths. }
       rewrite p. exact (borel_closed_interval 0 0).
     - assert (p : dilate 0 B = ⊥).
       { apply path_subset.
@@ -140,7 +140,7 @@ Section DilateIntegral.
       with (fun V => fin (Rabs c) (Rabs_pos c) * lebesgue V).
     rewrite <- e, (lintegral_pushforward (fun x => / c * x) lebesgue (fun x => g (c * x))).
     apply ap. apply path_forall. intros x. apply ap.
-    field_paths. exact (neq_not_Req _ _ hc).
+    cfield_paths. exact (hc).
   Qed.
 
   Lemma integrable_dilate (c : R) (hc : c <> 0) (g : R -> R) `{!IsIntegrable lebesgue g}
@@ -156,12 +156,12 @@ Section DilateIntegral.
     : integral lebesgue (fun x => g (- x)) = integral lebesgue g.
   Proof.
     assert (n : (-1 : R) <> 0).
-    { intro e. apply R1_neq_R0. refine (_ @ ap (fun t => - t) e @ _); ring_paths. }
+    { intro e. apply R1_neq_R0. refine (_ @ ap (fun t => - t) e @ _); cring_paths. }
     assert (e : (fun x => g (- x)) = (fun x => g (-1 * x))).
-    { apply path_forall. intro x. apply ap. ring_paths. }
+    { apply path_forall. intro x. apply ap. cring_paths. }
     rewrite e, (integral_dilate (-1) n g), Rabs_Ropp, Rabs_R1.
     pose proof (Rinv_l 1 R1_neq_R0) as i.
-    refine (ap (fun t => t * _) (_ @ i) @ _); ring_paths.
+    refine (ap (fun t => t * _) (_ @ i) @ _); cring_paths.
   Qed.
 
 End DilateIntegral.

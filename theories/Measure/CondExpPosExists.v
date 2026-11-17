@@ -30,8 +30,8 @@
     docs/sources/licenses/FormalML.md. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Orders Projective.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle MinMax.
+From Quince.Hierarchy Require Import Operations Notations Orders Projective CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Measure Require Import ExtendedArith SigmaAlgebra MeasurableMap Borel
   ExtendedReal ExtendedSup ExtendedSeries Measure MeasurableReal MeasurableExtended
@@ -61,7 +61,7 @@ Section CondExpPosExists.
       by (intros x l; apply of_real_nonpos; linarith).
     unfold integral. rewrite (lintegral_ae_eq mu (fun x => of_real (- f x)) (fun _ => 0) (ae_mono mu _ _ z h)).
     rewrite (lintegral_zero mu), to_real_zero.
-    assert (e : forall a : R, a - 0 = a) by (intros a; ring_paths). rewrite e.
+    assert (e : forall a : R, a - 0 = a) by (intros a; cring_paths). rewrite e.
     refine (of_real_to_real _ _)^. intros q.
     pose proof (lintegral_mono mu (fun x => of_real (f x)) (fun x => of_real (Rabs (f x)))
                   (fun x => of_real_le _ _ (Rle_abs _))) as l.
@@ -73,7 +73,7 @@ Section CondExpPosExists.
     : of_real y * indicator A x = of_real (y * rind A x).
   Proof.
     rewrite <- of_real_rind, ennreal_mult_comm, (of_real_mult_nonneg _ _ (rind_nonneg A x)).
-    apply ap. ring_paths.
+    apply ap. cring_paths.
   Qed.
 
   (** A [G]-measurable conditional expectation [g] of a non-negative integrable [f] has the
@@ -191,7 +191,7 @@ Section CondExpPosExists.
       - intros x l. cbn in l. linarith.
       - intros A gA. pose proof (integrable_mult_rind mu (g n) A (sub A gA)).
         pose proof (integrable_mult_rind mu (g (S n)) A (sub A gA)).
-        rewrite (path_forall _ _ (fun x => (ltac:(ring_paths)
+        rewrite (path_forall _ _ (fun x => (ltac:(cring_paths)
                    : (g (S n) x - g n x) * rind A x = g (S n) x * rind A x - g n x * rind A x))).
         rewrite (integral_minus mu (fun x => g (S n) x * rind A x) (fun x => g n x * rind A x)).
         rewrite (pg (S n) A gA), (pg n A gA).

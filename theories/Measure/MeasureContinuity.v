@@ -19,8 +19,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core Universes.TruncType ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations HPropLattice CompleteLattice Subsets.
-From Quince.Reals Require Import Axioms Ring.
+From Quince.Hierarchy Require Import Operations Notations HPropLattice CompleteLattice Subsets CRingTactic.
+From Quince.Reals Require Import Axioms.
 From Quince.Analysis Require Import Sequences LimitAlgebra.
 From Quince.Measure Require Import SigmaAlgebra FiniteMeasure MeasureMonotone ExtendedSeries
   ExtendedIncreasing Measure MeasureLimits.
@@ -72,11 +72,11 @@ Section Continuity.
           destruct (LEM (U n x) _) as [v | nv]; [exact v | destruct (ns (tr (n; nv)))]. }
     rewrite e in c.
     refine (Un_cv_ext (fun n => mu (U 0%nat) - (mu (U 0%nat) - mu (U n))) _ _ _ _).
-    - intro n. ring_paths.
+    - intro n. cring_paths.
     - refine (transport (Un_cv _) _ (CV_minus _ _ _ _ (Un_cv_const (mu (U 0%nat)))
                 (Un_cv_ext _ _ _ (fun n => measure_diff_sub mu (U n) (U 0%nat) (mU n) (mU 0%nat)
                    (le0 n)) c))).
-      ring_paths.
+      cring_paths.
   Qed.
 
 End Continuity.

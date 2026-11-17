@@ -23,8 +23,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Orders.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
+From Quince.Hierarchy Require Import Operations Notations Orders CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Measure Require Import ExtendedArith SigmaAlgebra MeasurableMap ExtendedReal ExtendedSup
   ExtendedSeries ExtendedScaling Measure MeasurableReal MeasurableExtended SimpleFunction
@@ -136,7 +136,7 @@ Lemma to_real_scale (c : nonneg_real) (a : ennreal) : to_real (inl c * a) = c.1 
 Proof.
   destruct a as [x | []]; [reflexivity |].
   change (to_real (scale_infty c) = c.1 * 0). unfold scale_infty.
-  destruct (Rle_lt_dec c.1 0); cbn; ring_paths.
+  destruct (Rle_lt_dec c.1 0); cbn; cring_paths.
 Qed.
 
 Lemma to_real_mono (a b : ennreal) (p : a ≤ b) (hb : b <> infty) : to_real a ≤ to_real b.

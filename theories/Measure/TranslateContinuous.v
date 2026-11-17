@@ -21,7 +21,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Projective.
+From Quince.Hierarchy Require Import Operations Notations Projective CRingTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Continuity UniformContinuity RealPower.
@@ -56,9 +56,9 @@ Section Continuous.
     { apply Rmult_lt_0_compat; [exact (power_pos eps p he) | apply Rinv_pos; linarith]. }
     assert (eq1 : q * (L + L + 1) = power eps p).
     { unfold q. assert (p1 : 0 < L + L + 1) by linarith.
-      transitivity (power eps p * (/ (L + L + 1) * (L + L + 1))). 1: ring_paths.
+      transitivity (power eps p * (/ (L + L + 1) * (L + L + 1))). 1: cring_paths.
       rewrite (Rinv_l_left _ (fun z => Rlt_irrefl 0 (transport (fun r => 0 < r) z p1))).
-      ring_paths. }
+      cring_paths. }
     pose (eta := power q (/ p)).
     assert (peta : 0 < eta) by exact (power_pos _ _ pq).
     assert (eeta : power eta p = q) by exact (power_cancel_inv q p (Rlt_le_incl _ _ pq) hp).
@@ -76,13 +76,13 @@ Section Continuous.
         pose proof (Rle_abs (- (x - h))) as a4. rewrite Rabs_Ropp in a4.
         assert (g1 : g x = 0) by (apply hM; destruct ho; unfold L in *; linarith).
         assert (g2 : g (x - h) = 0) by (apply hM; destruct ho; unfold L in *; linarith).
-        rewrite g1, g2. assert (z : (0 : R) - 0 = 0) by ring_paths. rewrite z, Rabs_R0.
+        rewrite g1, g2. assert (z : (0 : R) - 0 = 0) by cring_paths. rewrite z, Rabs_R0.
         exact (Rmult_le_pos _ _ (Rlt_le_incl _ _ peta) (rind_nonneg K x)). }
       destruct (Rle_lt_dec (- L) x) as [x1 | x1]; [| exact (out (inl x1))].
       destruct (Rle_lt_dec L x) as [x2 | x2]; [exact (out (inr x2)) |].
       rewrite (rind_in K x (x1, x2)), Rmult_1_r.
       refine (Rlt_le_incl _ _ (md x (x - h) _ _ _ _ _)); try linarith.
-      unfold Rdist. assert (e : x - (x - h) = h) by ring_paths. rewrite e. linarith. }
+      unfold Rdist. assert (e : x - (x - h) = h) by cring_paths. rewrite e. linarith. }
     assert (IsMeasurableMap (fun x => g (x - h))) by exact (measurable_compose (fun x => x - h) g).
     assert (mu : IsMeasurableMap (fun x => g x - g (x - h))) by exact _.
     pose proof (measurable_ico (- L) L) as mK.
@@ -102,7 +102,7 @@ Section Continuous.
     rewrite (lebesgue_ico (- L) L ltac:(linarith)), to_real_of_real in le1 by linarith.
     rewrite eeta in le1.
     assert (lt1 : lp_integral lebesgue p (fun x => g x - g (x - h)) < power eps p).
-    { refine (Rle_lt_trans _ _ _ le1 _). assert (e : L - - L = L + L) by ring_paths.
+    { refine (Rle_lt_trans _ _ _ le1 _). assert (e : L - - L = L + L) by cring_paths.
       rewrite e. linarith. }
     unfold lp_norm. rewrite <- (power_inv_cancel eps p (Rlt_le_incl _ _ he) hp).
     exact (power_lt_base _ _ _ (lp_integral_nonneg lebesgue _ _) lt1 (Rinv_pos p hp)).
@@ -131,7 +131,7 @@ Section Translate.
     pose proof (@lp_measurable _ _ _ _ lebesgue p f _).
     pose proof (@lp_measurable _ _ _ _ lebesgue p _ igl).
     assert (mg : IsMeasurableMap g).
-    { assert (e : (fun x => f x - (f x - g x)) = g) by (apply path_forall; intro x; ring_paths).
+    { assert (e : (fun x => f x - (f x - g x)) = g) by (apply path_forall; intro x; cring_paths).
       exact (transport IsMeasurableMap e _). }
     pose proof (translate_small_continuous p hp0 g cg M hM e3 pe3) as k.
     strip_truncations. destruct k as [d [pd kd]].
@@ -142,7 +142,7 @@ Section Translate.
     pose proof (islp_minus lebesgue p hp u (fun x => u (x - h))) as iw.
     assert (e : (fun x => f x - f (x - h))
                 = (fun x => (u x - u (x - h)) + (g x - g (x - h)))).
-    { apply path_forall. intro x. unfold u. ring_paths. }
+    { apply path_forall. intro x. unfold u. cring_paths. }
     rewrite e. refine (Rle_lt_trans _ _ _ (minkowski lebesgue p hp _ _) _).
     pose proof (minkowski_minus lebesgue p hp u (fun x => u (x - h))) as m.
     rewrite (lp_norm_translate p hp0 h u) in m.
@@ -175,7 +175,7 @@ Section Translate.
       pose proof (islp_minus lebesgue p hp (fun x => f (x - t)) (fun x => f (x - s))).
       assert (e : (fun x => f x - f (x - s))
                   = (fun x => (f x - f (x - t)) + (f (x - t) - f (x - s)))).
-      { apply path_forall. intro x. ring_paths. }
+      { apply path_forall. intro x. cring_paths. }
       rewrite e. refine (Rle_lt_trans _ _ _ (minkowski lebesgue p hp _ _) _).
       rewrite (lp_norm_translate_diff p hp0 t s f).
       pose proof (kd (s - t) hst). linarith. }

@@ -29,8 +29,8 @@
     docs/sources/licenses/FormalML.md. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets RangeSum.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist Archimedean.
+From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets RangeSum CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Dist Archimedean.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences.
 From Quince.Measure Require Import SigmaAlgebra ExtendedReal Measure AlmostEverywhere AELimit.
@@ -80,7 +80,7 @@ Section UniformAE.
     destruct v as [v1 v2]. set (s := sum_range (fun k => a k x * a k x)) in *.
     pose proof (Rdist_tri (s (S n)) (s n) (L x)) as t. pose proof (Rdist_sym (L x) (s n)) as r.
     assert (e : Rdist (s (S n)) (s n) = Rdist (a n x * a n x) 0).
-    { unfold Rdist. apply ap. change (s n + a n x * a n x - s n = a n x * a n x - 0). ring_paths. }
+    { unfold Rdist. apply ap. change (s n + a n x * a n x - s n = a n x * a n x - 0). cring_paths. }
     cbn beta in v1, v2 |- *. rewrite r, e in t. linarith.
   Qed.
 
@@ -94,7 +94,7 @@ Section UniformAE.
     destruct v as [p q]. cbn in p, q. rewrite Rdist_0_r, (Rabs_pos_eq _ (Rle_0_sqr _)) in q.
     destruct (Rle_lt_dec (a n x) 1) as [l | l]; [exact l |].
     pose proof (Rmult_le_pos (a n x - 1) (a n x) ltac:(linarith) p) as m.
-    assert (e : (a n x - 1) * a n x = a n x * a n x - a n x) by ring_paths.
+    assert (e : (a n x - 1) * a n x = a n x * a n x - a n x) by cring_paths.
     rewrite e in m. linarith.
   Qed.
 

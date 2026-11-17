@@ -22,8 +22,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders Subsets DiagonalSum.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Archimedean Dist.
+From Quince.Hierarchy Require Import Operations Notations Orders Subsets DiagonalSum CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Archimedean Dist.
 From Quince.Analysis Require Import Sequences NatRound.
 From Quince.Numbers Require Import Linarith.
 From Quince.Topology Require Import Space Metric RealMetric.
@@ -79,15 +79,15 @@ Proof.
   pose proof (int_floor (x * s)) as fl. strip_truncations.
   destruct fl as [[k N] [lk uk]]. cbn in lk, uk.
   pose (a := INR k - INR N).
-  assert (xw : x * s * w = x) by (refine (_ @ ap (fun t => x * t) sw @ _); ring_paths).
+  assert (xw : x * s * w = x) by (refine (_ @ ap (fun t => x * t) sw @ _); cring_paths).
   assert (lu : a * w ≤ x).
   { rewrite <- xw. unfold a. exact (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ pw) lk). }
   assert (uu : x < a * w + w).
-  { rewrite <- xw. refine (Rlt_rewrite_r _ (Rmult_lt_compat_r _ _ _ pw uk)). unfold a. ring_paths. }
+  { rewrite <- xw. refine (Rlt_rewrite_r _ (Rmult_lt_compat_r _ _ _ pw uk)). unfold a. cring_paths. }
   assert (w2 : w + w < eps).
   { assert (h : w < eps / 2) by exact hn. pose proof (Rhalf_sum eps). linarith. }
   assert (eg : grid (grid_index k N n) = (a * w - w, a * w + w)).
-  { rewrite grid_grid_index. unfold grid3. unfold a, w, s; apply path_prod; cbn; ring_paths. }
+  { rewrite grid_grid_index. unfold grid3. unfold a, w, s; apply path_prod; cbn; cring_paths. }
   refine (tr (grid_index k N n; (_, _))); unfold grid_interval; rewrite eg; cbn.
   - split; linarith.
   - intros z [lz uz]. apply Rdist_lt_of_bounds; linarith.

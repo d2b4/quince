@@ -23,8 +23,8 @@
 From HoTT Require Import Basics Types Truncations.Core Universes.TruncType
   Spaces.Nat.Core.
 From Quince.Hierarchy Require Import List ListTheory Operations Notations
-  OrderedSquares.
-From Quince.Reals Require Import Axioms Derived Ring Inequalities.
+  OrderedSquares CRingTactic.
+From Quince.Reals Require Import Axioms Derived Inequalities.
 From Quince.Numbers Require Import Linarith.
 
 Local Open Scope hierarchy_scope.
@@ -48,7 +48,7 @@ Proof.
   - exact (Rplus_0_l _)^.
   - change ((snd p - fst p) + length_sum (l ++ l')
             = ((snd p - fst p) + length_sum l) + length_sum l').
-    rewrite IH. ring_paths.
+    rewrite IH. cring_paths.
 Qed.
 
 Lemma length_sum_nonneg (l : list (R * R)) (h : forall p, InList p l -> fst p ≤ snd p)
@@ -102,7 +102,7 @@ End Middle.
 (** * 3. The length of a finite cover *)
 
 Lemma Rminus_neg (a b : R) (p : b < a) : b - a < 0.
-Proof. refine (Rlt_rewrite_l _ (Rlt_rewrite_r _ (Rplus_lt_compat_r _ _ (- a) p))); ring_paths. Qed.
+Proof. refine (Rlt_rewrite_l _ (Rlt_rewrite_r _ (Rplus_lt_compat_r _ _ (- a) p))); cring_paths. Qed.
 
 Definition covers_interval (l : list (R * R)) (a b : R) : Type
   := forall x, a ≤ x -> x ≤ b

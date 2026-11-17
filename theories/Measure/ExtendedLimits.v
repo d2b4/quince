@@ -21,8 +21,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist.
+From Quince.Hierarchy Require Import Operations Notations Orders CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Dist.
 From Quince.Analysis Require Import Sequences LimitOrder.
 From Quince.Numbers Require Import Linarith.
 From Quince.Measure Require Import ExtendedArith ExtendedReal ExtendedSup ExtendedSeries
@@ -64,7 +64,7 @@ Section Limits.
     apply le_of_frac. intros m.
     pose (eps := L * / INR (S m)).
     assert (pe : 0 < eps) by exact (Rmult_lt_0_compat _ _ l (Rinv_pos _ (INR_S_pos m))).
-    assert (e : (frac m).1 * L = L - eps) by (unfold eps; rewrite frac_eq; ring_paths).
+    assert (e : (frac m).1 * L = L - eps) by (unfold eps; rewrite frac_eq; cring_paths).
     rewrite <- of_real_scale, e.
     pose proof (h eps pe) as hN. strip_truncations. destruct hN as [N hN].
     refine (transitivity _ (le_sup_seq _ N)).

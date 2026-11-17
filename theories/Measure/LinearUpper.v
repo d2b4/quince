@@ -32,8 +32,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle.
-From Quince.Hierarchy Require Import Fin FinSnoc Operations Notations Subsets Projective List.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
+From Quince.Hierarchy Require Import Fin FinSnoc Operations Notations Subsets Projective List CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 From Quince.Combinatorics Require Import ListSum.
 From Quince.Algebra Require Import FreeModule Matrix MatrixRing.
@@ -43,7 +43,6 @@ From Quince.Measure Require Import ExtendedArith SigmaAlgebra MeasurableMap Bore
   ExtendedReal ExtendedSeries ExtendedToReal Measure SimpleIntegral Integral
   ChangeOfVariables LebesgueBorel IntegralDilate MeasurableExtended VecSigma ProductSigma
   LebesgueVec VecBoxUnique MeasureScale LinearChange.
-From Stdlib Require Import Setoid Morphisms Ring Field.
 
 Local Open Scope hierarchy_scope.
 
@@ -148,7 +147,7 @@ Proof.
     with (prod_fin n (fun i => b (inl i) - a (inl i)) * (b (inr tt) - a (inr tt))).
   unfold C. rewrite (det_upper_snoc n U u), Rabs_mult, (Rabs_inv _ hdl).
   pose proof (Rabs_pos_lt _ hU'). pose proof (Rabs_pos_lt _ hdl).
-  field_paths. exact (Logic.conj (neq_not_Req _ _ (Rlt_neq _ (Rabs_pos_lt _ hdl))) (neq_not_Req _ _ (Rlt_neq _ (Rabs_pos_lt _ hU')))).
+  cfield_paths. exact (Rlt_neq _ (Rabs_pos_lt _ hU'), Rlt_neq _ (Rabs_pos_lt _ hdl)).
 Qed.
 
 (** * 3. The theorem *)

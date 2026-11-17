@@ -20,7 +20,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core Universes.TruncType ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Subsets.
-From Quince.Reals Require Import Axioms Derived Ring Inequalities Dist.
+From Quince.Reals Require Import Axioms Derived Inequalities Dist.
 From Quince.Topology Require Import Space Metric Compact RealMetric CompactInterval
   RealContinuous MetricClosed.
 From Quince.Measure Require Import SigmaAlgebra SigmaGenerated MeasurableMap.

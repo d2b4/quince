@@ -32,9 +32,9 @@
     docs/sources/licenses/FormalML.md. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders RangeSum.
+From Quince.Hierarchy Require Import Operations Notations Orders RangeSum CRingTactic.
 From Quince.Combinatorics Require Import BoundedSearch.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist Pow.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Dist Pow.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import RealPower Sequences PowLimit.
 From Quince.Measure Require Import SigmaAlgebra ExtendedReal Measure LpIntegrable Minkowski
@@ -45,7 +45,7 @@ Local Open Scope hierarchy_scope.
 (** * 1. Geometric gaps *)
 
 Lemma half_double : 2 * (1 / 2) = 1.
-Proof. pose proof (Rhalf_sum 1) as q. refine (_ @ q). ring_paths. Qed.
+Proof. pose proof (Rhalf_sum 1) as q. refine (_ @ q). cring_paths. Qed.
 
 Lemma half_nonneg : 0 ≤ 1 / 2.
 Proof. exact (Rlt_le_incl _ _ (Rhalf_pos 1 Rlt_0_1)). Qed.
@@ -62,13 +62,13 @@ Proof.
   assert (eq : forall K, sum_range (fun j => pow (1 / 2) (j + k)%nat) K + 2 * pow (1 / 2) (K + k)%nat
                          = 2 * pow (1 / 2) k).
   { intros K'. induction K' as [| K' IH].
-    - change (0 + 2 * pow (1 / 2) k = 2 * pow (1 / 2) k). ring_paths.
+    - change (0 + 2 * pow (1 / 2) k = 2 * pow (1 / 2) k). cring_paths.
     - change (sum_range (fun j => pow (1 / 2) (j + k)%nat) K' + pow (1 / 2) (K' + k)%nat
               + 2 * (1 / 2 * pow (1 / 2) (K' + k)%nat) = 2 * pow (1 / 2) k).
       rewrite <- IH.
       transitivity (sum_range (fun j => pow (1 / 2) (j + k)%nat) K' + pow (1 / 2) (K' + k)%nat
-                    + 2 * (1 / 2) * pow (1 / 2) (K' + k)%nat); [ring_paths |].
-      rewrite half_double. ring_paths. }
+                    + 2 * (1 / 2) * pow (1 / 2) (K' + k)%nat); [cring_paths |].
+      rewrite half_double. cring_paths. }
   pose proof (eq K) as q. clear eq. pose proof (pow_le (1 / 2) (K + k)%nat half_nonneg) as w.
   generalize dependent (pow (1 / 2) (K + k)%nat). generalize (pow (1 / 2) k).
   generalize (sum_range (fun j => pow (1 / 2) (j + k)%nat) K). intros r r0 r1 q w. rewrite <- q.
@@ -126,14 +126,14 @@ Section Cauchy.
     pose proof (pow_lt_1_zero (1 / 2) half_abs_lt _ h4) as cv.
     strip_truncations. destruct cv as [k hk].
     pose proof (hk k (leq_refl k)) as pk. unfold Rdist in pk.
-    assert (e0 : pow (1 / 2) k - 0 = pow (1 / 2) k) by ring_paths.
+    assert (e0 : pow (1 / 2) k - 0 = pow (1 / 2) k) by cring_paths.
     rewrite e0, (Rabs_pos_eq _ (pow_le _ k half_nonneg)) in pk.
     refine (tr ((idx k).1; fun n hn => _)).
     pose proof (bG k) as b1. pose proof ((idx k).2 (M k) n (hM k) hn) as b2.
     pose proof (islp_minus mu p hp G (F (M k))). pose proof (islp_minus mu p hp (F (M k)) (F n)).
     pose proof (minkowski mu p hp (fun x => G x - F (M k) x) (fun x => F (M k) x - F n x)) as mk.
     assert (q : (fun x => G x - F (M k) x + (F (M k) x - F n x)) = (fun x => G x - F n x)).
-    { apply path_forall. intros x. ring_paths. }
+    { apply path_forall. intros x. cring_paths. }
     rewrite q in mk. clear q e0 hk.
     pose proof (pow_le (1 / 2) k half_nonneg). linarith.
   Qed.

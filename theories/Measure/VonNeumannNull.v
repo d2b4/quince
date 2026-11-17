@@ -27,14 +27,13 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Pow
+From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle Pow
   Sum.
 From Quince.Numbers Require Import Linarith.
 From Quince.Measure Require Import ExtendedArith SigmaAlgebra MeasurableMap Borel
   ExtendedReal Measure MeasurableReal IndicatorReal IntegralScaling Integrable
   IntegralLinear LpIntegrable L2Inner MeasurePlus VonNeumann SimpleFunction.
-From Stdlib Require Import Setoid Morphisms Ring.
 
 Local Open Scope hierarchy_scope.
 
@@ -138,7 +137,7 @@ Section Decomposition.
     pose proof (integrable_mult_l2 rho f g (IsLp1 := lg)) as i1.
     pose proof (integrable_of_l2 mu nu hmu hnu f) as i2.
     pose proof (integrable_plus rho f (fun x => - (f x * g x))) as i3.
-    assert (e : forall x, f x + - (f x * g x) = f x * (1 - g x)) by (intros x; ring_paths).
+    assert (e : forall x, f x + - (f x * g x) = f x * (1 - g x)) by (intros x; cring_paths).
     pose proof (integrable_ext rho _ _ e (IsIntegrable0 := i3)) as i4.
     exact (integrable_plus_r mu nu _ (IsIntegrable0 := i4)).
   Qed.
@@ -222,7 +221,7 @@ End Decomposition.
 (** * 4. Examples *)
 
 Example sum_pow_at_zero : sum_f_R0 (fun i => pow 0 i) 0 = 1.
-Proof. change (0 + pow 0 0 = 1). rewrite pow_0. ring_paths. Qed.
+Proof. change (0 + pow 0 0 = 1). rewrite pow_0. cring_paths. Qed.
 
 Example test_bound_at_zero (n : nat)
   : sum_f_R0 (fun i => pow 0 i) n ≤ sum_f_R0 (fun i => pow 1 i) n

@@ -23,8 +23,8 @@
     docs/sources/licenses/FormalML.md. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders Subsets.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Dist
+From Quince.Hierarchy Require Import Operations Notations Orders Subsets CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle Dist
   Archimedean.
 From Quince.Analysis Require Import Sequences.
 From Quince.Numbers Require Import Linarith.
@@ -65,8 +65,8 @@ Section Truncation.
   Proof.
     unfold trunc. rewrite Rabs_mult, (Rabs_pos_eq _ (rind_nonneg _ x)).
     destruct (LEM (trunc_set n x) _) as [a | b].
-    - rewrite (rind_in _ x a). assert (e : Rabs (f x) * 1 = Rabs (f x)) by ring_paths. rewrite e. exact a.
-    - rewrite (rind_out _ x b). assert (e : Rabs (f x) * 0 = 0) by ring_paths. rewrite e.
+    - rewrite (rind_in _ x a). assert (e : Rabs (f x) * 1 = Rabs (f x)) by cring_paths. rewrite e. exact a.
+    - rewrite (rind_out _ x b). assert (e : Rabs (f x) * 0 = 0) by cring_paths. rewrite e.
       exact (INR_nonneg n).
   Qed.
 
@@ -94,7 +94,7 @@ Section Truncation.
   Theorem trunc_cv : Un_cv (fun n => integral mu (fun x => Rabs (trunc n x - f x))) 0.
   Proof.
     assert (ev : forall x n, Rabs (f x) ≤ INR n -> trunc n x = f x).
-    { intros x n l. unfold trunc. rewrite (rind_in _ x l). ring_paths. }
+    { intros x n l. unfold trunc. rewrite (rind_in _ x l). cring_paths. }
     assert (cv : forall x, Un_cv (fun n => Rabs (trunc n x - f x)) 0).
     { intros x eps he. pose proof (archimedes (Rabs (f x))) as a. strip_truncations.
       destruct a as [N hN]. refine (tr (N; fun n hn => _)).
@@ -102,12 +102,12 @@ Section Truncation.
       unfold Rdist. rewrite Rplus_opp_r, Rabs_R0. exact he. }
     assert (hb : forall n x, Rabs (Rabs (trunc n x - f x)) ≤ Rabs (f x)).
     { intros n x. rewrite Rabs_Rabsolu. unfold trunc.
-      assert (e : f x * rind (trunc_set n) x - f x = - (f x * (1 - rind (trunc_set n) x))) by ring_paths.
+      assert (e : f x * rind (trunc_set n) x - f x = - (f x * (1 - rind (trunc_set n) x))) by cring_paths.
       rewrite e, Rabs_Ropp, Rabs_mult. destruct (LEM (trunc_set n x) _) as [a | b].
       - rewrite (rind_in _ x a), Rplus_opp_r, Rabs_R0.
-        assert (e1 : Rabs (f x) * 0 = 0) by ring_paths. rewrite e1. exact (Rabs_pos _).
-      - rewrite (rind_out _ x b). assert (e1 : (1 : R) - 0 = 1) by ring_paths. rewrite e1, Rabs_R1.
-        assert (e2 : Rabs (f x) * 1 = Rabs (f x)) by ring_paths. rewrite e2. exact (Rle_refl _). }
+        assert (e1 : Rabs (f x) * 0 = 0) by cring_paths. rewrite e1. exact (Rabs_pos _).
+      - rewrite (rind_out _ x b). assert (e1 : (1 : R) - 0 = 1) by cring_paths. rewrite e1, Rabs_R1.
+        assert (e2 : Rabs (f x) * 1 = Rabs (f x)) by cring_paths. rewrite e2. exact (Rle_refl _). }
     pose proof (integrable_abs mu f).
     assert (mu1 : forall n, IsMeasurableMap (fun x => Rabs (trunc n x - f x))) by (intros n; exact _).
     pose proof (dominated_convergence mu (fun n x => Rabs (trunc n x - f x)) mu1 (fun _ => 0) cv
@@ -127,7 +127,7 @@ Section Truncation.
                  ≤ integral mu (fun x => Rabs (trunc m x - f x) + Rabs (trunc n x - f x))).
     { apply integral_mono; [exact _ | exact _ | exact _ |]. intros x.
       rewrite (Rabs_minus_sym (trunc n x)).
-      assert (e : trunc m x - trunc n x = (trunc m x - f x) + (f x - trunc n x)) by ring_paths.
+      assert (e : trunc m x - trunc n x = (trunc m x - f x) + (f x - trunc n x)) by cring_paths.
       rewrite e. exact (Rabs_triang _ _). }
     rewrite (integral_plus mu) in le; [| exact _ | exact _].
     pose proof (Rle_abs (integral mu (fun x => Rabs (trunc m x - f x)) - 0)).

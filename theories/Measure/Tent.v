@@ -21,7 +21,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Orders Subsets Projective List.
+From Quince.Hierarchy Require Import Operations Notations Orders Subsets Projective List CRingTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Continuity.
@@ -69,7 +69,7 @@ Section Tent.
   Local Lemma scaled_nonpos (y : R) (h : y ≤ 0) : / w * y ≤ 0.
   Proof.
     pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ (Rinv_pos w hw)) h) as q.
-    assert (z : / w * 0 = 0) by ring_paths. rewrite z in q. exact q.
+    assert (z : / w * 0 = 0) by cring_paths. rewrite z in q. exact q.
   Qed.
 
   Local Lemma scaled_ge_one (y : R) (h : w ≤ y) : 1 ≤ / w * y.
@@ -83,8 +83,8 @@ Section Tent.
   Lemma tent_out (x : R) (h : (x ≤ a) + (b ≤ x)) : tent a b w x = 0.
   Proof.
     unfold tent. destruct h as [h | h].
-    - rewrite (clamp_below 0 1 _ (scaled_nonpos (x - a) ltac:(linarith))). ring_paths.
-    - rewrite (clamp_below 0 1 (/ w * (b - x)) (scaled_nonpos (b - x) ltac:(linarith))). ring_paths.
+    - rewrite (clamp_below 0 1 _ (scaled_nonpos (x - a) ltac:(linarith))). cring_paths.
+    - rewrite (clamp_below 0 1 (/ w * (b - x)) (scaled_nonpos (b - x) ltac:(linarith))). cring_paths.
   Qed.
 
   (** One on [[a + w, b - w]]. *)
@@ -104,7 +104,7 @@ Section Tent.
   Proof.
     pose proof (tent_nonneg a b w x). pose proof (tent_le_one a b w x).
     pose proof (rind_nonneg (open_interval a (a + w) ⊔ open_interval (b - w) b) x) as r0.
-    assert (z : (0 : R) - 0 = 0) by ring_paths.
+    assert (z : (0 : R) - 0 = 0) by cring_paths.
     destruct (Rle_lt_dec x a) as [xa | ax].
     { rewrite (rind_out (open_interval a b) x (fun i => Rlt_irrefl _ (Rlt_le_trans _ _ _ (fst i) xa))).
       rewrite (tent_out x (inl xa)), z, Rabs_R0. exact r0. }
@@ -118,7 +118,7 @@ Section Tent.
     { intro g. rewrite (rind_in _ x (tr g)). apply Rabs_le; linarith. }
     destruct (Rle_lt_dec (a + w) x) as [h1 | h1]; [| exact (gap (inl (ax, h1)))].
     destruct (Rle_lt_dec x (b - w)) as [h2 | h2]; [| exact (gap (inr (h2, xb)))].
-    rewrite (tent_in x h1 h2). assert (e1 : (1 : R) - 1 = 0) by ring_paths.
+    rewrite (tent_in x h1 h2). assert (e1 : (1 : R) - 1 = 0) by cring_paths.
     rewrite e1, Rabs_R0. exact r0.
   Qed.
 
@@ -176,19 +176,19 @@ Section TentStep.
     : tent_step w l x = 0.
   Proof.
     induction l as [| [c [a b]] l IH]; cbn; [reflexivity |].
-    destruct h as [h1 h2]. rewrite (tent_out a b w hw x h1), (IH h2). ring_paths.
+    destruct h as [h1 h2]. rewrite (tent_out a b w hw x h1), (IH h2). cring_paths.
   Qed.
 
   Lemma tent_step_err (w : R) (hw : 0 < w) (l : list (R * (R * R))) (x : R)
     : Rabs (step_fun l x - tent_step w l x) ≤ step_mass l * rind (tent_gap w l) x.
   Proof.
     induction l as [| [c [a b]] l IH]; cbn.
-    - assert (e : (0 : R) - 0 = 0) by ring_paths. rewrite e, Rabs_R0.
+    - assert (e : (0 : R) - 0 = 0) by cring_paths. rewrite e, Rabs_R0.
       exact (Rmult_le_pos _ _ (Rle_refl 0) (rind_nonneg _ x)).
     - pose (E := open_interval a (a + w) ⊔ open_interval (b - w) b).
       assert (e : c * rind (open_interval a b) x + step_fun l x - (c * tent a b w x + tent_step w l x)
                   = c * (rind (open_interval a b) x - tent a b w x)
-                    + (step_fun l x - tent_step w l x)) by ring_paths.
+                    + (step_fun l x - tent_step w l x)) by cring_paths.
       rewrite e. refine (Rle_trans _ _ _ (Rabs_triang _ _) _). rewrite Rabs_mult.
       pose proof (rind_mono E (E ⊔ tent_gap w l) x (fun i => tr (n := -1) (inl i))) as r1.
       pose proof (rind_mono (tent_gap w l) (E ⊔ tent_gap w l) x (fun i => tr (n := -1) (inr i)))
@@ -211,17 +211,17 @@ Section TentStep.
   Proof.
     pose proof (Rlt_le_incl _ _ hw) as hw'.
     induction l as [| [c [a b]] l IH]; cbn.
-    - rewrite (emeasure_bot (mu := lebesgue)). assert (e : 0 * (w + w) = 0) by ring_paths.
+    - rewrite (emeasure_bot (mu := lebesgue)). assert (e : 0 * (w + w) = 0) by cring_paths.
       rewrite e. exact (zero_le _).
     - pose proof (measurable_open_interval a (a + w)) as m1.
       pose proof (measurable_open_interval (b - w) b) as m2.
       assert (l1 : lebesgue (open_interval a (a + w)) = of_real w).
-      { rewrite (lebesgue_open_interval a (a + w) ltac:(linarith)). apply ap. ring_paths. }
+      { rewrite (lebesgue_open_interval a (a + w) ltac:(linarith)). apply ap. cring_paths. }
       assert (l2 : lebesgue (open_interval (b - w) b) = of_real w).
-      { rewrite (lebesgue_open_interval (b - w) b ltac:(linarith)). apply ap. ring_paths. }
+      { rewrite (lebesgue_open_interval (b - w) b ltac:(linarith)). apply ap. cring_paths. }
       pose proof (step_count_nonneg l) as hn.
       assert (e : (1 + step_count l) * (w + w) = w + (w + step_count l * (w + w)))
-        by ring_paths.
+        by cring_paths.
       assert (hww : 0 ≤ w + w) by linarith.
       pose proof (Rmult_le_pos _ _ hn hww) as hm.
       rewrite e, (of_real_plus w (w + step_count l * (w + w)) hw' ltac:(linarith)),

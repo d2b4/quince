@@ -32,8 +32,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Fin FinNat Operations Notations Subsets Projective List.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
+From Quince.Hierarchy Require Import Fin FinNat Operations Notations Subsets Projective List CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle.
 From Quince.Algebra Require Import SymmetricGroup FreeModule Matrix MatrixRing.
 From Quince.LinearAlgebra Require Import PermSum Determinant BackSubstitution RowSwitch ClearColumn
   ElementaryDet ElementaryFactor DetMult LinearMap.
@@ -41,7 +41,6 @@ From Quince.Topology Require Import CompactBox.
 From Quince.Measure Require Import ExtendedArith SigmaAlgebra MeasurableMap ExtendedReal
   ExtendedSeries Measure ChangeOfVariables VecSigma LebesgueVec VecBoxUnique
   LebesgueVecInvariant MeasureScale LinearChange LinearUpper.
-From Stdlib Require Import Setoid Morphisms Ring Field.
 
 Local Open Scope hierarchy_scope.
 
@@ -87,12 +86,12 @@ Proof.
     assert (lj : fin_last <> j).
     { intros p; destruct p. rewrite path_nat_fin_last in q.
       exact (lt_irrefl _ (leq_trans q (leq_pred' (is_bounded_fin_to_nat i)))). }
-    rewrite (kronecker_neq _ _ _ ij), (kronecker_neq _ _ _ lj). ring_paths.
+    rewrite (kronecker_neq _ _ _ ij), (kronecker_neq _ _ _ lj). cring_paths.
   - intros i. change (kronecker n.+1 i i - c i * kronecker n.+1 fin_last i <> 0).
     rewrite kronecker_refl.
     destruct (dec_paths fin_last i) as [p | p].
-    + destruct p. rewrite h. intros e. apply R1_neq_R0. refine (_ @ e). ring_paths.
-    + rewrite (kronecker_neq _ _ _ p). intros e. apply R1_neq_R0. refine (_ @ e). ring_paths.
+    + destruct p. rewrite h. intros e. apply R1_neq_R0. refine (_ @ e). cring_paths.
+    + rewrite (kronecker_neq _ _ _ p). intros e. apply R1_neq_R0. refine (_ @ e). cring_paths.
 Qed.
 
 Theorem lebesgue_vec_clear `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} (n : nat)
@@ -116,7 +115,7 @@ Proof.
   refine (lebesgue_vec_permute n.+1 t _ m2 @ _).
   refine (lebesgue_vec_upper n.+1 _ uC dC _ m1 @ _).
   rewrite (det_clear_matrix _ _ hc), (Rabs_pos_eq 1 (Rlt_le_incl _ _ Rlt_0_1)).
-  assert (e1 : @paths R (/ 1) 1) by (field_paths; exact (neq_not_Req _ _ R1_neq_R0)).
+  assert (e1 : @paths R (/ 1) 1) by (cfield_paths; exact (R1_neq_R0)).
   rewrite e1, of_real_one, ennreal_mult_one_l.
   exact (lebesgue_vec_permute n.+1 t E mE).
 Qed.
@@ -139,7 +138,7 @@ Proof.
   induction l as [|M l IH].
   - rewrite det_identity. exact Rabs_R1.
   - destruct al as [aM al]. change (Rabs (det (matrix_mult M (matrix_product l))) = 1).
-    rewrite det_mult, Rabs_mult, (abs_det_switch_or_clear n M aM), (IH al). ring_paths.
+    rewrite det_mult, Rabs_mult, (abs_det_switch_or_clear n M aM), (IH al). cring_paths.
 Qed.
 
 Theorem lebesgue_vec_product `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} (n : nat)
@@ -197,9 +196,9 @@ Proof.
   assert (p : Rabs (det A) * Rabs (det B) = 1).
   { rewrite <- Rabs_mult, <- det_mult, (fst inv), det_identity. exact Rabs_R1. }
   assert (hB : Rabs (det B) <> 0).
-  { intros q. rewrite q in p. apply R1_neq_R0. refine (p^ @ _). ring_paths. }
+  { intros q. rewrite q in p. apply R1_neq_R0. refine (p^ @ _). cring_paths. }
   apply (ap (fun r => of_real r * _)).
   transitivity (/ Rabs (det B) * (Rabs (det A) * Rabs (det B))).
-  - rewrite p. ring_paths.
-  - field_paths. exact (neq_not_Req _ _ hB).
+  - rewrite p. cring_paths.
+  - cfield_paths. exact (hB).
 Qed.
