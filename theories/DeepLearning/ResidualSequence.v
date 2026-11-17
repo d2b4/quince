@@ -30,8 +30,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Notations RangeSum.
-From Quince.Reals Require Import Axioms Derived Ring Inequalities Archimedean.
+From Quince.Hierarchy Require Import Notations RangeSum CRingTactic.
+From Quince.Reals Require Import Axioms Derived Inequalities Archimedean.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import FreeModule.
 From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm.
@@ -53,9 +53,9 @@ Section Residual.
     : dot b b = dot (b - a) (b - a) + 2 * dot (b - a) a + dot a a.
   Proof.
     assert (k : forall u, dot (u + a) (u + a) = dot u u + 2 * dot u a + dot a a)
-      by (intro u; rewrite dot_plus_l, !dot_plus_r, (dot_comm a u); ring_paths).
+      by (intro u; rewrite dot_plus_l, !dot_plus_r, (dot_comm a u); cring_paths).
     assert (e : b = (b - a) + a)
-      by (apply path_forall; intro j; change (b j = b j - a j + a j); ring_paths).
+      by (apply path_forall; intro j; change (b j = b j - a j + a j); cring_paths).
     rewrite <- k, <- e. reflexivity.
   Qed.
 
@@ -66,9 +66,9 @@ Section Residual.
         + 2 * sum_range (fun t => dot (r (S t) - r t) (r t)) T.
   Proof.
     induction T as [|T IH].
-    - change (dot (r 0%nat) (r 0%nat) = dot (r 0%nat) (r 0%nat) + 0 + 2 * 0). ring_paths.
+    - change (dot (r 0%nat) (r 0%nat) = dot (r 0%nat) (r 0%nat) + 0 + 2 * 0). cring_paths.
     - rewrite !sum_range_succ, (dot_sq_step (r T) (r (S T))), IH.
-      ring_paths.
+      cring_paths.
   Qed.
 
   (** If the squared increments sum to at most [C₀] and
@@ -94,7 +94,7 @@ Section Residual.
     pose proof (inner_norm_nonneg dot v) as x0.
     set (x := inner_norm dot v) in *.
     pose proof (Rle_0_sqr (x - 1)) as q.
-    assert (e : (x - 1) * (x - 1) = x * x - 2 * x + 1) by ring_paths.
+    assert (e : (x - 1) * (x - 1) = x * x - 2 * x + 1) by cring_paths.
     rewrite e in q. linarith.
   Qed.
 
@@ -125,7 +125,7 @@ Section Residual.
                            ≤ (k0 t + 2 * k2 t) + 2 * k1 t * phi t + phi t * phi t).
     { intro t. rewrite !sq. pose proof (dot_sq_step (r t) (r (S t))) as e.
       pose proof (hin t) as i. change (norm sqrt (r t)) with (phi t) in i.
-      unfold k0. assert (e2 : 2 * k1 t * phi t = 2 * (k1 t * phi t)) by ring_paths.
+      unfold k0. assert (e2 : 2 * k1 t * phi t = 2 * (k1 t * phi t)) by cring_paths.
       rewrite e2. linarith. }
     assert (s1 : forall n, sum_range (fun t => 2 * k1 t) n ≤ 2 * C1).
     { intro n. rewrite <- (sum_range_mult_l 2 k1 n). pose proof (hs1 n). linarith. }

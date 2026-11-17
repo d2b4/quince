@@ -53,8 +53,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle.
-From Quince.Hierarchy Require Import List Operations Notations Projective.
-From Quince.Reals Require Import Axioms Ring Abs.
+From Quince.Hierarchy Require Import List Operations Notations Projective CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Abs.
 From Quince.Analysis Require Import Derivatives.
 From Quince.Measure Require Import SigmaAlgebra ExtendedReal Measure Integrable
   IntegralLinear DerivableIntegral.
@@ -149,7 +149,7 @@ Section StochasticGraphDensity.
           - graph_score (p θ) (p' θ) h * density_expect p θ k h (c θ).
     Proof.
       revert h; induction k as [| k IH]; intro h.
-      - cbn. unfold graph_estimator. ring_paths.
+      - cbn. unfold graph_estimator. cring_paths.
       - cbn [density_expect_deriv density_expect].
         pose proof (hint_e k h) as ie. pose proof (hint_c k h) as ic.
         pose proof (integrable_measurable mu
@@ -158,8 +158,8 @@ Section StochasticGraphDensity.
           <- (integral_plus mu).
         2-4: exact _.
         apply (ap (integral mu)), path_forall; intro x.
-        rewrite IH. cbn [graph_score]. field_paths.
-        intro e. destruct (hp0 h x (Req_paths _ _ e)).
+        rewrite IH. cbn [graph_score]. cfield_paths.
+        intro e. destruct (hp0 h x e).
     Qed.
 
     (** Schulman et al.'s Theorem 1 in the form of their (9), with
@@ -175,7 +175,7 @@ Section StochasticGraphDensity.
     Proof.
       refine (transport (derivable_pt_lim _ θ) _
                 (density_expect_derivable p p' c c' hp hc hint hdiff k θ nil)).
-      rewrite density_expect_deriv_from. cbn. ring_paths.
+      rewrite density_expect_deriv_from. cbn. cring_paths.
     Qed.
 
   End Estimator.

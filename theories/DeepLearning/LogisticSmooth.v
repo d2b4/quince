@@ -28,8 +28,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics ExcludedMiddle.
-From Quince.Hierarchy Require Import FinSets Notations.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
+From Quince.Hierarchy Require Import FinSets Notations CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities Abs AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import FreeModule.
 From Quince.Combinatorics Require Import ListSum FiniteSum FiniteSumRing.
@@ -49,9 +49,9 @@ Proof.
   pose proof (exp_pos (- z)) as he.
   assert (hid : derivable_pt_lim (fun y => - y) z (- 1)).
   { apply derivable_pt_lim_opp.
-    refine (derivable_pt_lim_ext (fun t => 0 + t * 1) _ z _ (fun y => _) _); [ring_paths|].
+    refine (derivable_pt_lim_ext (fun t => 0 + t * 1) _ z _ (fun y => _) _); [cring_paths|].
     pose proof (derivable_pt_lim_affine_id 0 1 z) as h.
-    assert (e : 1 * 1 = (1 : R)) by ring_paths. rewrite e in h. exact h. }
+    assert (e : 1 * 1 = (1 : R)) by cring_paths. rewrite e in h. exact h. }
   pose proof (derivable_pt_lim_plus _ _ z _ _ (derivable_pt_lim_const 1 z)
                 (derivable_pt_lim_exp_comp _ z _ hid)) as hd.
   cbv beta in hd.
@@ -60,7 +60,7 @@ Proof.
   cbv beta in h.
   assert (e : - (0 + exp (- z) * - 1) / ((1 + exp (- z)) * (1 + exp (- z)))
               = logistic z * (1 - logistic z)).
-  { unfold logistic. field_paths. exact (Rlt_Req_neq' _ hpos). }
+  { unfold logistic. cfield_paths. repeat split; positivity. }
   rewrite e in h. exact h.
 Qed.
 
@@ -70,9 +70,8 @@ Proof.
   pose proof (logistic_pos z). pose proof (logistic_lt_1 z).
   rewrite Rabs_pos_eq by (apply Rmult_le_pos; linarith).
   assert (e : / 4 - logistic z * (1 - logistic z) = (logistic z - / 2) * (logistic z - / 2)).
-  { field_paths.
-    assert (h2 : (0 : R) < 1 + 1) by (pose proof Rlt_0_1; linarith).
-    split; [exact (Rlt_Req_neq' _ h2) | exact (Rlt_Req_neq' _ (Rmult_lt_0_compat _ _ h2 h2))]. }
+  { cfield_paths.
+    repeat split; positivity. }
   pose proof (Rle_0_sqr (logistic z - / 2)). linarith.
 Qed.
 
@@ -90,7 +89,7 @@ Section Lipschitz.
     pose proof (logistic_lipschitz a b) as h.
     pose proof (Rabs_mult_le _ _ _ _ h h) as k.
     assert (e : / 4 * Rabs (a - b) * (/ 4 * Rabs (a - b)) = / 4 * / 4 * Rabs ((a - b) * (a - b))).
-    { rewrite Rabs_mult. ring_paths. }
+    { rewrite Rabs_mult. cring_paths. }
     rewrite e, (Rabs_pos_eq ((a - b) * (a - b)) (Rle_0_sqr _)) in k.
     exact (Rle_trans _ _ _ (Rle_abs _) k).
   Qed.
@@ -134,7 +133,7 @@ Section Smoothness.
     apply path_forall. intro j.
     change (emp_grad X w j - emp_grad X v j
             = sum_fin N (fun i => (logistic (- dot (X i) v) - logistic (- dot (X i) w)) * X i j)).
-    unfold emp_grad. rewrite sum_fin_minus. apply sum_fin_ext. intro i. ring_paths.
+    unfold emp_grad. rewrite sum_fin_minus. apply sum_fin_ext. intro i. cring_paths.
   Qed.
 
   Context `{ExcludedMiddle}.
@@ -150,18 +149,18 @@ Section Smoothness.
                            ≤ / 4 * / 4 * D * dot (X i) (X i)).
     { intro i. refine (Rle_trans _ _ _ (logistic_lipschitz_sq _ _) _).
       assert (e : - dot (X i) v - - dot (X i) w = dot (X i) (w - v)).
-      { rewrite dot_plus_r, dot_neg_r. ring_paths. }
+      { rewrite dot_plus_r, dot_neg_r. cring_paths. }
       rewrite e. pose proof (cauchy_schwarz (X i) (w - v)) as k.
       assert (h16 : 0 ≤ / 4 * / 4) by (apply Rle_0_sqr).
       pose proof (Rmult_le_compat_l _ _ _ h16 k) as k'.
       assert (e' : / 4 * / 4 * (dot (X i) (X i) * D) = / 4 * / 4 * D * dot (X i) (X i))
-        by ring_paths.
+        by cring_paths.
       rewrite e' in k'. exact k'. }
     pose proof (sum_fin_le N _ _ hc) as hs. rewrite <- sum_fin_mult_l in hs.
     refine (Rle_trans _ _ _ (Rmult_le_compat_r _ _ _ data_sq_nonneg hs) _).
     change (sum_fin N (fun k : Fin N => dot (X k) (X k))) with data_sq.
     assert (e : / 4 * / 4 * D * data_sq * data_sq = data_sq / 4 * (data_sq / 4) * D)
-      by ring_paths.
+      by cring_paths.
     rewrite e. apply Rle_refl.
   Qed.
 

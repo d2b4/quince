@@ -25,8 +25,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics.
-From Quince.Hierarchy Require Import List ListLength Operations Notations OrderedSquares.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Parts.
+From Quince.Hierarchy Require Import List ListLength Operations Notations OrderedSquares CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Parts.
 From Quince.Numbers Require Import Linarith.
 From Quince.DeepLearning Require Import Feedforward PiecewiseLinear.
 
@@ -95,8 +95,8 @@ Lemma chord_zero_mul (f : R -> R) (s t x : R) (hD : f t - f s <> 0)
 Proof.
   unfold chord_zero.
   transitivity ((f t - f s) * (s - x) - f s * (t - s) * ((f t - f s) * inv (f t - f s))).
-  { ring_paths. }
-  rewrite (Rinv_l _ hD). ring_paths.
+  { cring_paths. }
+  rewrite (Rinv_l _ hD). cring_paths.
 Qed.
 
 (** If [f] is affine on [[s, t]] and changes sign between [x < y] inside
@@ -108,20 +108,20 @@ Lemma pwl_cross (f : R -> R) (s x y t : R) (hsx : s ≤ x) (hxy : x < y) (hyt : 
   : (x < chord_zero f s t) * (chord_zero f s t < y).
 Proof.
   assert (e1 : (y - x) * (f t - f s) = (t - s) * (f y - f x)).
-  { transitivity ((t - s) * f y - (t - s) * f x). { rewrite ex, ey. ring_paths. } ring_paths. }
+  { transitivity ((t - s) * f y - (t - s) * f x). { rewrite ex, ey. cring_paths. } cring_paths. }
   assert (hts : 0 < t - s) by linarith.
   assert (hyx : 0 < y - x) by linarith.
   assert (ex' : forall hD : f t - f s <> 0,
             (f t - f s) * (chord_zero f s t - x) = (t - s) * (- f x)).
   { intro hD. rewrite (chord_zero_mul f s t x hD).
-    transitivity (- ((t - x) * f s + (x - s) * f t)). { ring_paths. }
-    rewrite <- ex. ring_paths. }
+    transitivity (- ((t - x) * f s + (x - s) * f t)). { cring_paths. }
+    rewrite <- ex. cring_paths. }
   assert (ey' : forall hD : f t - f s <> 0,
             (f t - f s) * (y - chord_zero f s t) = (t - s) * f y).
-  { intro hD. transitivity (- ((f t - f s) * (chord_zero f s t - y))). { ring_paths. }
+  { intro hD. transitivity (- ((f t - f s) * (chord_zero f s t - y))). { cring_paths. }
     rewrite (chord_zero_mul f s t y hD).
-    transitivity ((t - y) * f s + (y - s) * f t). { ring_paths. }
-    rewrite <- ey. ring_paths. }
+    transitivity ((t - y) * f s + (y - s) * f t). { cring_paths. }
+    rewrite <- ey. cring_paths. }
   destruct hc as [[h1 h2] | [h1 h2]].
   - assert (hD : 0 < f t - f s).
     { apply (pos_of_mult_pos_l (y - x)); [exact hyx|]. rewrite e1.
@@ -135,23 +135,23 @@ Proof.
       pose proof (pos_of_mult_pos_l _ _ hD hp). linarith.
   - assert (hD : f t - f s < 0).
     { assert (hn : (y - x) * (f t - f s) < 0).
-      { rewrite e1. assert (e : (t - s) * (f y - f x) = - ((t - s) * (f x - f y))) by ring_paths.
+      { rewrite e1. assert (e : (t - s) * (f y - f x) = - ((t - s) * (f x - f y))) by cring_paths.
         rewrite e.
         assert (0 < (t - s) * (f x - f y)) by (apply Rmult_lt_0_compat; [exact hts | linarith]).
         linarith. }
-      assert (e : (y - x) * (f t - f s) = - ((y - x) * (- (f t - f s)))) by ring_paths.
+      assert (e : (y - x) * (f t - f s) = - ((y - x) * (- (f t - f s)))) by cring_paths.
       rewrite e in hn. assert (0 < - (f t - f s)).
       { apply (pos_of_mult_pos_l (y - x)); [exact hyx | linarith]. }
       linarith. }
     assert (hD0 : f t - f s <> 0) by exact (fun e => Rlt_not_le _ _ hD (Rle_of_eq _ _ e^)).
     split.
     + assert (hp : (f t - f s) * (chord_zero f s t - x) < 0).
-      { rewrite (ex' hD0). assert (e : (t - s) * - f x = - ((t - s) * f x)) by ring_paths.
+      { rewrite (ex' hD0). assert (e : (t - s) * - f x = - ((t - s) * f x)) by cring_paths.
         rewrite e. assert (0 < (t - s) * f x) by exact (Rmult_lt_0_compat _ _ hts h2).
         linarith. }
       pose proof (pos_of_mult_neg_l _ _ hD hp). linarith.
     + assert (hp : (f t - f s) * (y - chord_zero f s t) < 0).
-      { rewrite (ey' hD0). assert (e : (t - s) * f y = - ((t - s) * (- f y))) by ring_paths.
+      { rewrite (ey' hD0). assert (e : (t - s) * f y = - ((t - s) * (- f y))) by cring_paths.
         rewrite e.
         assert (0 < (t - s) * (- f y)) by (apply Rmult_lt_0_compat; [exact hts | linarith]).
         linarith. }
@@ -171,7 +171,7 @@ Proof.
   destruct (Rle_lt_dec y x) as [hyx | hxy].
   { assert (e1 : x = y) by exact (Rle_antisym _ _ (Rle_trans _ _ _ hxz hzy) hyx).
     assert (e2 : z = y) by exact (Rle_antisym _ _ hzy (Rle_trans _ _ _ hyx hxz)).
-    destruct e1, e2. ring_paths. }
+    destruct e1, e2. cring_paths. }
   assert (hyx : 0 < y - x) by linarith.
   (* A sign change between [x] and [y] puts a chord zero in [(x, y)]. *)
   assert (cross : ((f x < 0) * (0 < f y) + (f y < 0) * (0 < f x))%type -> Empty).
@@ -213,13 +213,13 @@ Proof.
     assert (hz : f z ≤ 0).
     { assert (h : 0 ≤ (y - x) * (- f z)).
       { assert (e : (y - x) * (- f z) = (y - z) * (- f x) + (z - x) * (- f y)).
-        { transitivity (- ((y - x) * f z)). { ring_paths. } rewrite ez. ring_paths. }
+        { transitivity (- ((y - x) * f z)). { cring_paths. } rewrite ez. cring_paths. }
         rewrite e. assert (0 ≤ (y - z) * (- f x)) by (apply Rmult_le_pos; linarith).
         assert (0 ≤ (z - x) * (- f y)) by (apply Rmult_le_pos; linarith). linarith. }
       pose proof (nonneg_of_mult_pos_l _ _ hyx h). linarith. }
     unfold relu.
     rewrite (pos_part_of_nonpos _ h1), (pos_part_of_nonpos _ h2), (pos_part_of_nonpos _ hz).
-    ring_paths. }
+    cring_paths. }
   destruct (Rle_lt_dec 0 (f x)) as [h0x | hx0]; destruct (Rle_lt_dec 0 (f y)) as [h0y | hy0].
   - assert (hz : 0 ≤ f z).
     { apply (nonneg_of_mult_pos_l (y - x)); [exact hyx|]. rewrite ez.

@@ -28,8 +28,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Truncations.Core Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Notations.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle
+From Quince.Hierarchy Require Import Notations CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Positivity Abs AbsTriangle
   Archimedean.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import Module FreeModule.
@@ -63,10 +63,9 @@ Proof.
   assert (L0 : 0 < L) by (pose proof Rlt_0_1; linarith).
   assert (e4 : a * (L / k) ≤ c / 2 * L).
   { assert (ck : c / 2 * k = a + c / 2)
-      by (unfold k; field_paths;
-          split; [exact (Rlt_Req_neq' _ Rlt_0_2) | exact (Rlt_Req_neq' _ hc)]).
+      by (unfold k; cfield_paths; repeat split; positivity).
     assert (cl : c / 2 * L = c / 2 * k * (L / k))
-      by (field_paths; split; [exact (Rlt_Req_neq' _ k0) | exact (Rlt_Req_neq' _ Rlt_0_2)]).
+      by (cfield_paths; repeat split; positivity).
     rewrite cl. apply Rmult_le_compat_r.
     - exact (Rlt_le_incl _ _ (Rmult_lt_0_compat _ _ L0 (Rinv_pos _ k0))).
     - rewrite ck. pose proof (Rmult_lt_0_compat _ _ hc (Rinv_pos _ Rlt_0_2)). linarith. }
@@ -77,14 +76,14 @@ Proof.
   rewrite (ln_div _ _ L0 k0) in e2.
   pose proof (Rmult_le_compat_l _ _ _ a0 e2) as e3.
   assert (e5 : c / 2 * (2 * Rabs D / c + 1) = Rabs D + c / 2)
-    by (field_paths; split; [exact (Rlt_Req_neq' _ Rlt_0_2) | exact (Rlt_Req_neq' _ hc)]).
+    by (cfield_paths; repeat split; positivity).
   pose proof (Rmult_le_compat_l _ _ _
                 (Rlt_le_incl _ _ (Rmult_lt_0_compat _ _ hc (Rinv_pos _ Rlt_0_2))) hL) as e6.
   rewrite e5 in e6. pose proof (Rle_abs D) as e7.
-  assert (e8 : a * (ln L - ln k) = a * ln L - a * ln k) by ring_paths.
-  assert (e9 : a * (L / k - 1) = a * (L / k) - a) by ring_paths.
-  assert (e10 : c / 2 * L + c / 2 * L = c * L) by (field_paths; exact (Rlt_Req_neq' _ Rlt_0_2)).
-  assert (e11 : D = a * ln k - a + C) by (unfold D; ring_paths).
+  assert (e8 : a * (ln L - ln k) = a * ln L - a * ln k) by cring_paths.
+  assert (e9 : a * (L / k - 1) = a * (L / k) - a) by cring_paths.
+  assert (e10 : c / 2 * L + c / 2 * L = c * L) by (cfield_paths; repeat split; positivity).
+  assert (e11 : D = a * ln k - a + C) by (unfold D; cring_paths).
   rewrite e8, e9 in e3. pose proof (Rmult_lt_0_compat _ _ hc (Rinv_pos _ Rlt_0_2)). linarith.
 Qed.
 
@@ -100,9 +99,9 @@ Section Unit.
   Lemma norm_sub_abs_le (x y : fvec (R := R) d) : Rabs (nrm x - nrm y) ≤ nrm (x - y).
   Proof.
     assert (e1 : x = (x - y) + y)
-      by (apply path_forall; intro j; change (x j = x j - y j + y j); ring_paths).
+      by (apply path_forall; intro j; change (x j = x j - y j + y j); cring_paths).
     assert (e2 : y = - (x - y) + x)
-      by (apply path_forall; intro j; change (y j = - (x j - y j) + x j); ring_paths).
+      by (apply path_forall; intro j; change (y j = - (x j - y j) + x j); cring_paths).
     pose proof (inner_norm_triangle dot (x - y) y) as t1.
     pose proof (inner_norm_triangle dot (- (x - y)) x) as t2.
     rewrite <- e1 in t1. rewrite <- e2, inner_norm_neg in t2; [|exact isinnerproduct_dot].
@@ -118,7 +117,7 @@ Section Unit.
                 = scalar (/ a) (x - y) + scalar ((b - a) * (/ a * / b)) y).
     { apply path_forall; intro j.
       change (/ a * x j - / b * y j = / a * (x j - y j) + (b - a) * (/ a * / b) * y j).
-      field_paths. split; [exact (Rlt_Req_neq' _ hy) | exact (Rlt_Req_neq' _ hx)]. }
+      cfield_paths. repeat split; positivity. }
     rewrite e.
     pose proof (inner_norm_triangle dot (scalar (/ a) (x - y))
                   (scalar ((b - a) * (/ a * / b)) y)) as t.
@@ -131,7 +130,7 @@ Section Unit.
     set (D := nrm (x - y)) in *.
     pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ hx) t) as t2.
     assert (e2 : a * (/ a * D + Rabs (b - a) * (/ a * / b) * b) = D + Rabs (b - a))
-      by (field_paths; split; [exact (Rlt_Req_neq' _ hy) | exact (Rlt_Req_neq' _ hx)]).
+      by (cfield_paths; repeat split; positivity).
     rewrite e2 in t2. rewrite Rabs_minus_sym in k. linarith.
   Qed.
 
@@ -142,7 +141,7 @@ Section Unit.
     rewrite (inner_norm_scalar dot a y), (Rabs_pos_eq a (Rlt_le_incl _ _ ha)).
     set (b := nrm y) in *. apply path_forall; intro j.
     change (/ (a * b) * (a * y j) = / b * y j).
-    field_paths. split; [exact (Rlt_Req_neq' _ hy) | exact (Rlt_Req_neq' _ ha)].
+    cfield_paths. repeat split; positivity.
   Qed.
 
   (** If [‖w(t) - ŵ ln t‖ ≤ A ln ln t + C] for [t > T] and [ŵ ≠ 0],
@@ -179,25 +178,24 @@ Section Unit.
     set (P := L * n) in *. set (nx := nrm x).
     pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ e20) (Rle_trans _ _ _ hr hr2)) as rc.
     assert (e3 : 2 * ((2 + eps) * (c * L)) = eps * P)
-      by (unfold c, P; field_paths;
-          split; [exact (Rlt_Req_neq' _ e20) | exact (Rlt_Req_neq' _ Rlt_0_2)]).
-    assert (e4 : (2 + eps) * r = 2 * r + eps * r) by ring_paths.
+      by (unfold c, P; cfield_paths; repeat split; positivity).
+    assert (e4 : (2 + eps) * r = 2 * r + eps * r) by cring_paths.
     change (- r ≤ nx - P) in lo.
     assert (lo' : P - r ≤ nx) by linarith.
     pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ he) lo') as ex.
-    assert (e5 : eps * (P - r) = eps * P - eps * r) by ring_paths.
+    assert (e5 : eps * (P - r) = eps * P - eps * r) by cring_paths.
     pose proof (Rmult_lt_0_compat _ _ he (Rmult_lt_0_compat _ _ L1 hwh)) as eP. fold P in eP.
     pose proof (Rmult_le_pos _ _ (Rlt_le_incl _ _ he) r0) as er.
     assert (k : 2 * r < eps * nx) by linarith.
     assert (x0 : 0 < nx).
     { apply (Rmult_lt_reg_l eps); [exact he|].
-      assert (z : eps * 0 = 0) by ring_paths. linarith. }
+      assert (z : eps * 0 = 0) by cring_paths. linarith. }
     assert (y0 : 0 < nrm y) by (rewrite ny; exact (Rmult_lt_0_compat _ _ L1 hwh)).
     pose proof (unit_sub_le x y x0 y0) as u. unfold y in u at 2 3.
     rewrite (unit_scalar L L1 wh hwh) in u. fold n in u.
     change (nx * nrm (scalar (/ nx) x - scalar (/ n) wh) ≤ 2 * r) in u.
     apply (Rmult_lt_reg_l nx); [exact x0|].
-    assert (sym : nx * eps = eps * nx) by ring_paths. linarith.
+    assert (sym : nx * eps = eps * nx) by cring_paths. linarith.
   Qed.
 
   (** If [‖w(t) - ŵ ln t‖ ≤ C] for [t ≥ 1] and [ŵ ≠ 0], then
@@ -211,7 +209,7 @@ Section Unit.
   Proof.
     refine (direction_of_loglog_residual w wh hwh 0 C 0 _ eps he).
     intros t ht.
-    assert (e : 0 * ln (ln (INR t)) + C = C) by ring_paths.
+    assert (e : 0 * ln (ln (INR t)) + C = C) by cring_paths.
     rewrite e. exact (hC t ht).
   Qed.
 

@@ -37,8 +37,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics.
-From Quince.Hierarchy Require Import FinSets Operations Notations.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
+From Quince.Hierarchy Require Import FinSets Operations Notations CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import Subgroup Submodule FreeModule FreeModuleRec.
 From Quince.Combinatorics Require Import ListSum FiniteSum FiniteSumRing.
@@ -87,7 +87,7 @@ Section ExpSystem.
         by (apply Rmult_le_compat_l; linarith).
       rewrite Ring.ring_mult_0_r in m.
       assert (p : (exp (- a) - exp (- b)) * (a - b) = - ((exp (- b) - exp (- a)) * (a - b)))
-        by ring_paths.
+        by cring_paths.
       rewrite p. linarith.
   Qed.
 
@@ -106,7 +106,7 @@ Section ExpSystem.
         by (apply Rmult_lt_compat_l; linarith).
       rewrite Ring.ring_mult_0_r in m.
       assert (p : (exp (- b) - exp (- a)) * (a - b) = - ((exp (- a) - exp (- b)) * (a - b)))
-        by ring_paths.
+        by cring_paths.
       rewrite p, h in m. linarith.
   Qed.
 
@@ -123,8 +123,8 @@ Section ExpSystem.
     { assert (p : dot v (exp_comb beta w1) - dot v (exp_comb beta w2) = sum_fin N t).
       { unfold exp_comb. rewrite !(dot_comm v), !dot_fvec_rec_l, <- sum_fin_neg, <- sum_fin_plus.
         apply sum_fin_ext. intro i. unfold t, v.
-        rewrite dot_plus_r, dot_neg_r. ring_paths. }
-      rewrite <- p, e. ring_paths. }
+        rewrite dot_plus_r, dot_neg_r. cring_paths. }
+      rewrite <- p, e. cring_paths. }
     assert (nt : forall i, 0 ≤ - t i).
     { intro i. unfold t. pose proof (exp_gap_nonpos (dot (X i) w1) (dot (X i) w2)) as g.
       assert (m : beta i * ((exp (- dot (X i) w1) - exp (- dot (X i) w2))
@@ -133,7 +133,7 @@ Section ExpSystem.
       rewrite Ring.ring_mult_0_r in m. linarith. }
     assert (z : forall i, - t i = 0).
     { apply (sum_fin_nonneg_zero N (fun i => - t i) nt).
-      rewrite sum_fin_neg, st. ring_paths. }
+      rewrite sum_fin_neg, st. cring_paths. }
     assert (ho : forall i, dot (X i) v = 0).
     { intro i. pose proof (z i) as zi. unfold t in zi.
       assert (g : (exp (- dot (X i) w1) - exp (- dot (X i) w2))
@@ -143,10 +143,10 @@ Section ExpSystem.
                     * (dot (X i) w1 - dot (X i) w2)) in *.
         assert (bg : beta i * G = 0) by linarith.
         assert (p : G = / beta i * (beta i * G))
-          by (field_paths; exact (Rlt_Req_neq' _ bi)).
-        rewrite p, bg. ring_paths. }
+          by (cfield_paths; repeat split; positivity).
+        rewrite p, bg. cring_paths. }
       pose proof (exp_gap_zero _ _ g) as q. unfold v.
-      rewrite dot_plus_r, dot_neg_r, q. ring_paths. }
+      rewrite dot_plus_r, dot_neg_r, q. cring_paths. }
     pose proof (span_orth_zero X v hv ho) as v0.
     apply path_forall; intro j. pose proof (ap10 v0 j) as vj.
     change (w1 j + - w2 j = 0) in vj. linarith.

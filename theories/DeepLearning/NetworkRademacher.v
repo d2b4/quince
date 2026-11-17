@@ -38,8 +38,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets Notations.
-From Quince.Reals Require Import Axioms Derived Ring Inequalities Abs AbsTriangle Pow
+From Quince.Hierarchy Require Import FinSets Notations CRingTactic.
+From Quince.Reals Require Import Axioms Derived Inequalities Abs AbsTriangle Pow
   Archimedean.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Ln Sqrt FiniteMax AbsoluteSeries.
@@ -86,10 +86,10 @@ Section NetworkRademacher.
     refine (Rle_trans _ _ _ (Rabs_sum_fin_le _ _) _).
     refine (Rle_trans _ (sum_fin m (fun j => M * Rabs (w j))) _ (sum_fin_le _ _ _ _) _).
     - intro j. rewrite Rabs_mult.
-      assert (e : M * Rabs (w j) = Rabs (w j) * M) by ring_paths. rewrite e.
+      assert (e : M * Rabs (w j) = Rabs (w j) * M) by cring_paths. rewrite e.
       exact (Rmult_le_compat_l _ _ _ (Rabs_pos _) (hV _ (hus j) i)).
     - rewrite <- sum_fin_mult_l.
-      assert (e : B * M = M * B) by ring_paths. rewrite e.
+      assert (e : B * M = M * B) by cring_paths. rewrite e.
       exact (Rmult_le_compat_l _ _ _ hM hw).
   Qed.
 
@@ -142,8 +142,8 @@ Section NetworkRademacher.
   Lemma sigma_abs_le (y : R) : Rabs (sigma y) ≤ rho * Rabs y.
   Proof.
     pose proof (hs y 0) as h. rewrite hs0 in h.
-    assert (e : y - 0 = y) by ring_paths. rewrite e in h.
-    assert (e' : sigma y - 0 = sigma y) by ring_paths. rewrite e' in h. exact h.
+    assert (e : y - 0 = y) by cring_paths. rewrite e in h.
+    assert (e' : sigma y - 0 = sigma y) by cring_paths. rewrite e' in h. exact h.
   Qed.
 
   Lemma layer_bounded (k : nat)
@@ -176,7 +176,7 @@ Section NetworkRademacher.
   Proof.
     revert q hq. induction k as [| k IH]; intros q hq.
     - rewrite (urad_unique _ q _ hq (urad_layer_zero sigma B)), pow_0.
-      assert (e : r * 1 = r) by ring_paths. rewrite e.
+      assert (e : r * 1 = r) by cring_paths. rewrite e.
       apply bound_of_lam; [| exact hr0 |].
       + rewrite <- ln_1. apply ln_increasing; [exact Rlt_0_1 |].
         pose proof (INR_lt 0 _ hd) as h. cbn in h. linarith.
@@ -200,7 +200,7 @@ Section NetworkRademacher.
         rewrite pow_S.
         set (P := r * pow (2 * rho * B) k * sqrt (2 * ln (INR d + 1))) in *.
         assert (e : r * (2 * rho * B * pow (2 * rho * B) k) * sqrt (2 * ln (INR d + 1))
-                    = rho * (2 * B * P)) by (unfold P; ring_paths).
+                    = rho * (2 * B * P)) by (unfold P; cring_paths).
         rewrite e.
         refine (Rle_trans _ _ _ a1 (Rle_trans _ _ _ a2 (Rmult_le_compat_l _ _ _ hrho _))).
         refine (Rle_trans _ _ _ a3 (Rmult_le_compat_l _ _ _ _ a4)). linarith.

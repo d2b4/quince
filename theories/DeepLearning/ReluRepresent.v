@@ -32,8 +32,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
-From Quince.Hierarchy Require Import List ListLength FinBlocks Notations.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Parts.
+From Quince.Hierarchy Require Import List ListLength FinBlocks Notations CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities Parts.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import FreeModule Matrix.
 From Quince.DeepLearning Require Import Feedforward PiecewiseLinear ReluPiecewiseLinear
@@ -71,10 +71,10 @@ Proof.
     set (t' := fin_app 1 (length ns) (fun _ => t0) t).
     exists u', w', t'. intros c x.
     transitivity (shallow relu u' w' t' (0 + c) (fun _ => x)).
-    { apply (ap (fun c' => shallow relu u' w' t' c' (fun _ => x))). ring_paths. }
+    { apply (ap (fun c' => shallow relu u' w' t' c' (fun _ => x))). cring_paths. }
     unfold u', w', t'.
     rewrite shallow_plus, e. unfold shallow. cbn.
-    assert (z : 0 + w0 * x + t0 = w0 * x + t0) by ring_paths. rewrite z. ring_paths.
+    assert (z : 0 + w0 * x + t0 = w0 * x + t0) by cring_paths. rewrite z. cring_paths.
 Qed.
 
 Lemma pwl_ext (f g : R -> R) (a b : R) (l : list R) (e : forall x, f x = g x)
@@ -98,9 +98,9 @@ Lemma pwl_relu_shift (t a b : R) : IsPwlOn (fun x => relu (x - t)) a b (t :: nil
 Proof.
   intros x z y h1 h2 h3 h4 k. unfold relu.
   destruct (Rle_lt_dec y t) as [hyt | hty].
-  - rewrite !pos_part_of_nonpos by linarith. ring_paths.
+  - rewrite !pos_part_of_nonpos by linarith. cring_paths.
   - destruct (Rle_lt_dec t x) as [htx | hxt].
-    + rewrite !pos_part_of_nonneg by linarith. ring_paths.
+    + rewrite !pos_part_of_nonneg by linarith. cring_paths.
     + destruct (k t (inl idpath) hxt hty).
 Qed.
 
@@ -123,8 +123,8 @@ Lemma chord_solve (p q w fp fq fw : R) (h : p < q)
 Proof.
   assert (hn : 0 < q - p) by linarith.
   transitivity (/ (q - p) * ((q - p) * fw)).
-  { field_paths. exact (Rlt_Req_neq' _ hn). }
-  rewrite e. field_paths. exact (Rlt_Req_neq' _ hn).
+  { cfield_paths. repeat split; positivity. }
+  rewrite e. cfield_paths. repeat split; positivity.
 Qed.
 
 Lemma chord_solve_l (p q w fp fq fw : R) (h : p < q)
@@ -133,8 +133,8 @@ Lemma chord_solve_l (p q w fp fq fw : R) (h : p < q)
 Proof.
   assert (hn : 0 < q - p) by linarith.
   transitivity (/ (q - p) * ((q - p) * fw)).
-  { field_paths. exact (Rlt_Req_neq' _ hn). }
-  rewrite e. field_paths. exact (Rlt_Req_neq' _ hn).
+  { cfield_paths. repeat split; positivity. }
+  rewrite e. cfield_paths. repeat split; positivity.
 Qed.
 
 Theorem pwl_remove_knot (f : R -> R) (a b t : R) (l : list R) (ha : a < t) (hb : t < b)
@@ -171,14 +171,14 @@ Proof.
   assert (gaff : forall w, s ≤ w -> w ≤ u
                  -> f w - (m2 - m1) * relu (w - t) = f t + m1 * (w - t)).
   { intros w h1 h2. unfold relu. destruct (Rle_lt_dec w t) as [hwt | htw].
-    - rewrite (left w h1 hwt), (pos_part_of_nonpos (w - t)) by linarith. ring_paths.
+    - rewrite (left w h1 hwt), (pos_part_of_nonpos (w - t)) by linarith. cring_paths.
     - rewrite (right w (Rlt_le_incl _ _ htw) h2), (pos_part_of_nonneg (w - t)) by linarith.
-      ring_paths. }
+      cring_paths. }
   assert (G : IsPwlOn (fun x => f x - (m2 - m1) * relu (x - t)) a b
                 ((t :: l) ++ (t :: nil))).
   { refine (pwl_ext _ _ a b _ _ (pwl_plus_app _ _ a b _ _ hf
       (pwl_scal (- (m2 - m1)) _ a b _ (pwl_relu_shift t a b)))).
-    intro x. ring_paths. }
+    intro x. cring_paths. }
   intros x z y h1 h2 h3 h4 k.
   assert (side : ((y ≤ t) + (t ≤ x))%type -> knot_free ((t :: l) ++ (t :: nil)) x y).
   { intros ht k' hk' k1 k2.
@@ -203,7 +203,7 @@ Proof.
       destruct (k u hu ltac:(linarith) h). }
   rewrite (gaff x hsx ltac:(linarith)), (gaff z ltac:(linarith) ltac:(linarith)),
     (gaff y ltac:(linarith) hyu).
-  ring_paths.
+  cring_paths.
 Qed.
 
 (** * 3. Representation *)
@@ -215,7 +215,7 @@ Proof.
   intros x h1 h2.
   rewrite (chord_solve a b x (f a) (f b) (f x) hab
              (hf a x b (Rle_refl a) h1 h2 (Rle_refl b) (knot_free_nil a b))).
-  ring_paths.
+  cring_paths.
 Qed.
 
 Theorem pwl_relu_represent (f : R -> R) (a b : R) (hab : a < b) (l : list R)
@@ -227,7 +227,7 @@ Proof.
   - destruct (pwl_nil_affine f a b hab hf) as [c [d e]].
     exists (((c, 1), - a) :: nil), (c * a + d). split; [exact _|].
     intros x h1 h2. rewrite (e x h1 h2). cbn. unfold relu.
-    rewrite (pos_part_of_nonneg (1 * x + - a)) by linarith. ring_paths.
+    rewrite (pos_part_of_nonneg (1 * x + - a)) by linarith. cring_paths.
   - assert (drop : ((t ≤ a) + (b ≤ t))%type -> {ns : list (R * R * R) & {d : R &
         prod (length ns <= S (length (t :: l)))%nat
         (forall x, a ≤ x -> x ≤ b -> f x = relu_sum ns x + d)}}).
@@ -239,9 +239,9 @@ Proof.
     destruct (IH _ hg) as [ns [d [hl e]]].
     exists (((c, 1), - t) :: ns), d. split; [exact (leq_succ hl)|].
     intros x h1 h2. cbn.
-    assert (q : 1 * x - t = x - t) by ring_paths. rewrite q.
-    transitivity (c * relu (x - t) + (f x - c * relu (x - t))). { ring_paths. }
-    rewrite (e x h1 h2). ring_paths.
+    assert (q : 1 * x - t = x - t) by cring_paths. rewrite q.
+    transitivity (c * relu (x - t) + (f x - c * relu (x - t))). { cring_paths. }
+    rewrite (e x h1 h2). cring_paths.
 Qed.
 
 (** A one-variable ReLU network of any depth equals a shallow one on

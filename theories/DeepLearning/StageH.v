@@ -50,8 +50,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Spaces.Nat.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import FinSets Notations DecField RangeSum Projective.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Archimedean.
+From Quince.Hierarchy Require Import FinSets Notations DecField RangeSum Projective CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle Archimedean.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import Module FreeModule.
 From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm.
@@ -180,9 +180,9 @@ Section HComb.
   Proof.
     induction n as [|n IH].
     - assert (e : h_sum m 0 w (t + 1) - h_sum m 0 w t = 0)
-        by (apply path_forall; intro k; change (0 + - 0 = (0 : R)); ring_paths).
+        by (apply path_forall; intro k; change (0 + - 0 = (0 : R)); cring_paths).
       rewrite e, (inner_norm_zero dot). change (0 ≤ 0 * / (iter_ln_prod (S m) t * iter_ln m t)).
-      apply Rle_of_eq. ring_paths.
+      apply Rle_of_eq. cring_paths.
     - pose proof (IH (leq_succ_l hn)) as i.
       set (a := h_coef m n (t + 1)). set (b := h_coef m n t).
       assert (e : h_sum m (S n) w (t + 1) - h_sum m (S n) w t
@@ -190,7 +190,7 @@ Section HComb.
       { apply path_forall; intro k.
         change (h_sum m n w (t + 1) k + a * w n k + - (h_sum m n w t k + b * w n k)
                 = h_sum m n w (t + 1) k + - h_sum m n w t k + (a + - b) * w n k).
-        ring_paths. }
+        cring_paths. }
       rewrite e.
       pose proof (inner_norm_triangle dot (h_sum m n w (t + 1) - h_sum m n w t)
                     (scalar (a - b) (w n))) as tr.
@@ -201,7 +201,7 @@ Section HComb.
       set (D := / (iter_ln_prod (S m) t * iter_ln m t)) in *.
       set (S0 := sum_range (fun j => INR (m - j) * nrm (w j)) n) in *.
       assert (e2 : (S0 + INR (m - n) * nrm (w n)) * D = S0 * D + INR (m - n) * D * nrm (w n))
-        by ring_paths.
+        by cring_paths.
       change (nrm (h_sum m n w (t + 1) - h_sum m n w t + scalar (a - b) (w n))
               ≤ (S0 + INR (m - n) * nrm (w n)) * D).
       rewrite e2. linarith.
@@ -221,7 +221,7 @@ Section HComb.
     { apply path_forall; intro k.
       change (w0 k + h_sum m m w (t + 1) k + - (w0 k + h_sum m m w t k)
               = h_sum m m w (t + 1) k + - h_sum m m w t k).
-      ring_paths. }
+      cring_paths. }
     rewrite e. exact (h_sum_diff m w t hx m (leq_refl _)).
   Qed.
 

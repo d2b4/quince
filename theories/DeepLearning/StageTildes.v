@@ -43,8 +43,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Spaces.Nat.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import FinSets Notations Projective.
-From Quince.Reals Require Import Axioms Ring Order Inequalities.
+From Quince.Hierarchy Require Import FinSets Notations Projective CRingTactic.
+From Quince.Reals Require Import Axioms Order Inequalities.
 From Quince.Algebra Require Import Subgroup Submodule FreeModule FreeModuleRec.
 From Quince.LinearAlgebra Require Import DotProduct VectorSpace.
 From Quince.Analysis Require Import Exp.
@@ -81,8 +81,8 @@ Section Tildes.
   Proof.
     apply path_forall; intro k. unfold stage_weights. rewrite dot_plus_r.
     set (u := dot (X (st_idx X s k)) a). set (v := dot (X (st_idx X s k)) w).
-    assert (e : - (u + v) = - u + - v) by ring_paths.
-    rewrite e, exp_plus. ring_paths.
+    assert (e : - (u + v) = - u + - v) by cring_paths.
+    rewrite e, exp_plus. cring_paths.
   Qed.
 
   (** * 2. The recursion *)
@@ -196,7 +196,7 @@ Section Tildes.
       + rewrite p. reflexivity.
       + change (tilde_acc m + w_tilde m = tilde_acc M). unfold w_tilde.
         rewrite (tilde_step_empty _ _ (stage_K_after M m l e)), (IH l).
-        apply path_forall; intro j. change (tilde_acc M j + 0 = tilde_acc M j). ring_paths.
+        apply path_forall; intro j. change (tilde_acc M j + 0 = tilde_acc M j). cring_paths.
   Qed.
 
   (** [w̃] is the sum up to the stopping stage. *)

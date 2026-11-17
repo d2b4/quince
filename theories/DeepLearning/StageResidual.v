@@ -46,8 +46,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Spaces.Nat.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import FinSets Notations RangeSum Projective.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Archimedean.
+From Quince.Hierarchy Require Import FinSets Notations RangeSum Projective CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities Abs Archimedean.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import Module FreeModule.
 From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm.
@@ -152,7 +152,7 @@ Section Frame.
             = sum_range (fun m => scalar (iter_ln (S m) (t + 1) - iter_ln (S m) t
                                           - / iter_ln_prod (S m) t) (wh m)) Ms j).
     unfold q_stage, q_lin, h_inc. rewrite !vec_sum_range_at.
-    induction Ms as [|n IH]; [change (0 + - 0 + - (0 + 0) = (0 : R)); ring_paths|].
+    induction Ms as [|n IH]; [change (0 + - 0 + - (0 + 0) = (0 : R)); cring_paths|].
     change (sum_range (fun m => (scalar (iter_ln (S m) (t + 1)) (wh m) + hs m (t + 1)) j) n
               + (iter_ln (S n) (t + 1) * wh n j + hs n (t + 1) j)
             + - (sum_range (fun m => (scalar (iter_ln (S m) t) (wh m) + hs m t) j) n
@@ -164,7 +164,7 @@ Section Frame.
             = sum_range (fun m => scalar (iter_ln (S m) (t + 1) - iter_ln (S m) t
                                           - / iter_ln_prod (S m) t) (wh m) j) n
               + (iter_ln (S n) (t + 1) + - iter_ln (S n) t + - / iter_ln_prod (S n) t) * wh n j).
-    rewrite <- IH. ring_paths.
+    rewrite <- IH. cring_paths.
   Qed.
 
   (** Eq. 82: [‖q(τ+1) - q(τ) - q̇(τ)‖ ≤ C_q/τ²] once the levels
@@ -181,7 +181,7 @@ Section Frame.
     pose proof (inner_norm_nonneg dot (wh m)) as n0.
     pose proof (Rmult_le_compat_r _ _ _ n0 e) as e2.
     assert (e3 : step_const (S m) / (t * t) * nrm (wh m)
-                 = step_const (S m) * nrm (wh m) / (t * t)) by ring_paths.
+                 = step_const (S m) * nrm (wh m) / (t * t)) by cring_paths.
     rewrite <- e3. exact e2.
   Qed.
 
@@ -193,7 +193,7 @@ Section Frame.
       = (scalar (- / L) (loss_grad X dl (w t)) - q_lin (INR t)) - h_inc (INR t)
         - (q_stage (INR t + 1) - q_stage (INR t) - (q_lin (INR t) + h_inc (INR t))).
   Proof.
-    assert (e : INR (S t) = INR t + 1) by (change (1 + INR t = INR t + 1); ring_paths).
+    assert (e : INR (S t) = INR t + 1) by (change (1 + INR t = INR t + 1); cring_paths).
     unfold stage_res. rewrite e.
     apply path_forall; intro j.
     change (w t j + - (/ L * loss_grad X dl (w t) j) + - q_stage (INR t + 1) j
@@ -201,7 +201,7 @@ Section Frame.
             = - / L * loss_grad X dl (w t) j + - q_lin (INR t) j + - h_inc (INR t) j
               + - (q_stage (INR t + 1) j + - q_stage (INR t) j
                    + - (q_lin (INR t) j + h_inc (INR t) j))).
-    ring_paths.
+    cring_paths.
   Qed.
 
   (** The rest of eq. 87, bounded by its second and third terms. *)
@@ -236,7 +236,7 @@ Section Frame.
     unfold grad_part, kappa1. fold r g.
     set (S1 := sum_range (fun m => nrm (hs m (INR t + 1) - hs m (INR t))) Ms) in *.
     set (S2 := q_const / (INR t * INR t)) in *.
-    assert (e2 : (S2 + S1) * nrm r = S2 * nrm r + S1 * nrm r) by ring_paths.
+    assert (e2 : (S2 + S1) * nrm r = S2 * nrm r + S1 * nrm r) by cring_paths.
     rewrite e2.
     change (dot g r - dot hi r - dot E r ≤ dot g r + (S2 * nrm r + S1 * nrm r)). linarith.
   Qed.
@@ -248,15 +248,15 @@ Section Frame.
     : sum_range (fun t => / ((a + INR (S t)) * (a + INR (S t)))) T ≤ / a - / (a + INR T).
   Proof.
     induction T as [|T IH].
-    - change (0 ≤ / a - / (a + 0)). rewrite Rplus_0_r. apply Rle_of_eq. ring_paths.
+    - change (0 ≤ / a - / (a + 0)). rewrite Rplus_0_r. apply Rle_of_eq. cring_paths.
     - change (sum_range (fun t => / ((a + INR (S t)) * (a + INR (S t)))) T
                 + / ((a + (1 + INR T)) * (a + (1 + INR T)))
               ≤ / a - / (a + (1 + INR T))).
       set (b := a + INR T) in *. pose proof (INR_nonneg T).
-      assert (e1 : a + (1 + INR T) = b + 1) by (unfold b; ring_paths). rewrite e1.
+      assert (e1 : a + (1 + INR T) = b + 1) by (unfold b; cring_paths). rewrite e1.
       assert (b0 : 0 < b) by linarith. assert (b1 : 0 < b + 1) by linarith.
       assert (e2 : / b - / (b + 1) = / (b * (b + 1))).
-      { field_paths. split; apply Rlt_Req_neq'; [change (0 < b + 1) | ]; linarith. }
+      { cfield_paths. repeat split; positivity. }
       assert (le : b * (b + 1) ≤ (b + 1) * (b + 1)) by (apply Rmult_le_compat_r; linarith).
       pose proof (Rinv_le_contravar _ _ (Rmult_lt_0_compat _ _ b0 b1) le) as q.
       linarith.

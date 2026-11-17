@@ -24,8 +24,8 @@
 
 From HoTT Require Import Basics Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import FinSets Notations
-  OrderedSquares Projective.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
+  OrderedSquares Projective CFieldTactic.
+From Quince.Reals Require Import Axioms Positivity Derived Ring Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import Module FreeModule Convex.
 From Quince.Combinatorics Require Import ListSum FiniteSumRing.
@@ -75,7 +75,7 @@ Section MaxMargin.
     assert (hc : / dot (X i) ws ≤ c)
       by exact (sum_fin_term_le N _ (fun k => Rlt_le_incl _ _ (Rinv_pos _ (hs k))) i).
     pose proof (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ g) hc) as k.
-    assert (e : / dot (X i) ws * dot (X i) ws = 1) by (field_paths; exact (Rlt_Req_neq' _ g)).
+    assert (e : / dot (X i) ws * dot (X i) ws = 1) by (cfield_paths; repeat split; positivity).
     rewrite e in k. exact k.
   Qed.
 
@@ -152,13 +152,13 @@ Section MaxMargin.
     assert (hm : margin_set (scalar (/ g) w)).
     { intro i. cbn. rewrite dot_scalar_r.
       pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ gi) (hw i)) as k.
-      assert (e : / g * g = 1) by (field_paths; exact (Rlt_Req_neq' _ hg)).
+      assert (e : / g * g = 1) by (cfield_paths; repeat split; positivity).
       rewrite e in k. exact k. }
     pose proof (snd hwh _ hm) as k. rewrite dot_scalar_l, dot_scalar_r in k.
     assert (gg : 0 ≤ g * g) by exact (Rlt_le_incl _ _ (Rmult_lt_0_compat _ _ hg hg)).
     pose proof (Rmult_le_compat_l _ _ _ gg k) as k2.
     assert (e : g * g * (/ g * (/ g * dot w w)) = dot w w)
-      by (field_paths; exact (Rlt_Req_neq' _ hg)).
+      by (cfield_paths; repeat split; positivity).
     rewrite e in k2. exact k2.
   Qed.
 

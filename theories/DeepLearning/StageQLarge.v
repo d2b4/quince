@@ -37,8 +37,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import FinSets Notations DecField RangeSum Projective.
-From Quince.Reals Require Import Axioms Derived Ring Inequalities Abs AbsTriangle Archimedean.
+From Quince.Hierarchy Require Import FinSets Notations DecField RangeSum Projective CRingTactic.
+From Quince.Reals Require Import Axioms Derived Inequalities Abs AbsTriangle Archimedean.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import FreeModule.
 From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm.
@@ -130,7 +130,7 @@ Section Large.
         { pose proof (Rinv_le_contravar _ _ Rlt_0_1 p) as k.
           rewrite decfield_inv_one in k. exact k. }
         pose proof (Rmult_le_compat_l _ _ _ C0 p1) as k.
-        assert (r : C * 1 = C) by ring_paths. rewrite r in k. exact k. }
+        assert (r : C * 1 = C) by cring_paths. rewrite r in k. exact k. }
     pose proof (Rle_abs (- psi_exponent m (fun j => (Ms - S j)%nat)
                           (fun j q => dot (X i) (wc (S j + q)%nat j)) t)) as hE'.
     rewrite Rabs_Ropp in hE'.
@@ -148,7 +148,7 @@ Section Large.
       rewrite Rabs_mult, (Rabs_pos_eq _ (Rlt_le_incl _ _ g0)).
       pose proof (Rmult_le_compat_l _ _ _ (Rabs_pos (dot (X i) (wc (S m + q0)%nat m))) g2) as k.
       assert (r : Rabs (dot (X i) (wc (S m + q0)%nat m)) * 1
-                  = Rabs (dot (X i) (wc (S m + q0)%nat m))) by ring_paths.
+                  = Rabs (dot (X i) (wc (S m + q0)%nat m))) by cring_paths.
       rewrite r in k. exact k. }
     pose proof (Rle_abs (- s_point X sep eta heta Ms m i t)) as hs'. rewrite Rabs_Ropp in hs'.
     assert (eB : supp_shift m i
@@ -199,7 +199,7 @@ Section Large.
       assert (k : 0 ≤ (dot (X i) (wh m) - 1) * iter_ln (S m) t)
         by (apply Rmult_le_pos; linarith).
       assert (r : (dot (X i) (wh m) - 1) * iter_ln (S m) t
-                  = dot (X i) (wh m) * iter_ln (S m) t - iter_ln (S m) t) by ring_paths.
+                  = dot (X i) (wh m) * iter_ln (S m) t - iter_ln (S m) t) by cring_paths.
       rewrite r in k. linarith. }
     set (u := iter_ln (S (S m)) t).
     assert (h3 : Rabs (sum_range (fun q => iter_ln (S (S m + q)) t * dot (X i) (wh (S m + q)%nat))
@@ -217,7 +217,7 @@ Section Large.
       pose proof (hx (S (S m + q0)) (leq_succ_r hn)) as p.
       rewrite Rabs_mult, (Rabs_pos_eq (iter_ln (S (S m + q0)) t) ltac:(linarith)).
       assert (r : Rabs (dot (X i) (wh (S m + q0)%nat)) * u
-                  = u * Rabs (dot (X i) (wh (S m + q0)%nat))) by ring_paths.
+                  = u * Rabs (dot (X i) (wh (S m + q0)%nat))) by cring_paths.
       rewrite r. apply Rmult_le_compat_r; [exact (Rabs_pos _) | exact lv]. }
     assert (h4 : Rabs (sum_range (fun l => dot (X i) (hs l t)) Ms) ≤ plus_shift i).
     { refine (Rle_trans _ _ _ (Rabs_sum_range_le _ _) _).
@@ -269,10 +269,10 @@ Section Large.
     assert (b : h * (2 * (Cw + Rabs A + Ch)) ≤ h * h)
       by (apply Rmult_le_compat_l; [exact h0 | linarith]).
     assert (r : h * (2 * (Cw + Rabs A + Ch)) = Cw * u + (Rabs A + Ch) * u)
-      by (rewrite <- hh; ring_paths).
+      by (rewrite <- hh; cring_paths).
     assert (r2 : (Rabs A + Ch) * 1 ≤ (Rabs A + Ch) * u)
       by (apply Rmult_le_compat_l; linarith).
-    assert (r3 : (Rabs A + Ch) * 1 = Rabs A + Ch) by ring_paths.
+    assert (r3 : (Rabs A + Ch) * 1 = Rabs A + Ch) by cring_paths.
     linarith.
   Qed.
 

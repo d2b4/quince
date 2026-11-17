@@ -25,8 +25,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Truncations.Core.
-From Quince.Hierarchy Require Import Notations OrderedSquares.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist.
+From Quince.Hierarchy Require Import Notations OrderedSquares CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities Abs Dist.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import LimitAtInfinity Exp.
 
@@ -55,7 +55,7 @@ Proof.
   pose proof (Rabs_pos B1). pose proof (Rabs_pos B0).
   set (w := (Rabs B1 + Rabs B0 + 1) / h).
   assert (hw : w * h = Rabs B1 + Rabs B0 + 1).
-  { unfold w. field_paths. exact (Rlt_Req_neq' _ hh). }
+  { unfold w. cfield_paths. repeat split; positivity. }
   assert (hw0 : 0 < w) by (unfold w; apply Rdiv_pos; linarith).
   apply tr. refine (w; (hw0, (_, _))).
   - intros z hz.
@@ -63,10 +63,10 @@ Proof.
     exact (k1 (w * z) ltac:(linarith)).
   - intros z hz.
     assert (w * z ≤ w * (- h)) by (apply Rmult_le_compat_l; linarith).
-    assert (q : w * (- h) = - (w * h)) by ring_paths.
+    assert (q : w * (- h) = - (w * h)) by cring_paths.
     pose proof (k0 (- (w * z)) ltac:(linarith)) as k. cbn in k.
-    assert (q1 : - - (w * z) = w * z) by ring_paths.
-    assert (q2 : sigma (w * z) - 0 = sigma (w * z)) by ring_paths.
+    assert (q1 : - - (w * z) = w * z) by cring_paths.
+    assert (q2 : sigma (w * z) - 0 = sigma (w * z)) by cring_paths.
     unfold Rdist in k. rewrite q1, q2 in k. exact k.
 Qed.
 
@@ -75,12 +75,12 @@ Qed.
 Definition logistic (z : R) : R := / (1 + exp (- z)).
 
 Example logistic_zero : logistic 0 = / (1 + 1).
-Proof. unfold logistic. rewrite <- exp_0. apply (ap (fun t => / (1 + exp t))). ring_paths. Qed.
+Proof. unfold logistic. rewrite <- exp_0. apply (ap (fun t => / (1 + exp t))). cring_paths. Qed.
 
 Lemma logistic_mult (z : R) : (1 + exp (- z)) * logistic z = 1.
 Proof.
-  pose proof (exp_pos (- z)). unfold logistic. field_paths.
-  apply Rlt_Req_neq'. change R1 with (1 : R). linarith.
+  pose proof (exp_pos (- z)). unfold logistic. cfield_paths.
+  apply Rlt_neq. change R1 with (1 : R). linarith.
 Qed.
 
 Lemma logistic_pos (z : R) : 0 < logistic z.
@@ -95,8 +95,8 @@ Proof.
   assert (0 < 1 - logistic z); [|linarith].
   apply (pos_of_mult_pos_l (1 + exp (- z))); [linarith|].
   assert (q : (1 + exp (- z)) * (1 - logistic z) = exp (- z)).
-  { transitivity (1 + exp (- z) - (1 + exp (- z)) * logistic z). { ring_paths. }
-    rewrite logistic_mult. ring_paths. }
+  { transitivity (1 + exp (- z) - (1 + exp (- z)) * logistic z). { cring_paths. }
+    rewrite logistic_mult. cring_paths. }
   rewrite q. exact (exp_pos _).
 Qed.
 
@@ -114,8 +114,7 @@ Proof.
   assert (0 < eps - l); [|linarith].
   apply (pos_of_mult_pos_l u); [exact hu0|].
   assert (q : u * (eps - l) = eps * (u - / eps)).
-  { transitivity (u * eps - u * l). { ring_paths. } rewrite e. field_paths.
-    exact (Rlt_Req_neq' _ he). }
+  { transitivity (u * eps - u * l). { cring_paths. } rewrite e. cfield_paths. repeat split; positivity. }
   rewrite q. apply Rmult_lt_0_compat; linarith.
 Qed.
 
@@ -126,7 +125,7 @@ Proof.
     pose proof (Rinv_pos _ he).
   (* At [-∞]: [logistic (-y) = 1 / (1 + e^y)]. *)
   - pose proof (logistic_pos (- y)).
-    assert (q : - - y = y) by ring_paths.
+    assert (q : - - y = y) by cring_paths.
     pose proof (logistic_mult (- y)) as e. rewrite q in e.
     pose proof (lt_of_mult_eq_1 (1 + exp y) _ eps he ltac:(linarith) e).
     unfold Rdist. rewrite Rabs_right; linarith.
@@ -137,12 +136,12 @@ Proof.
     pose proof (lt_of_mult_eq_1 (exp y) _ eps he ltac:(linarith) e1).
     assert (e2 : 1 - logistic y = exp (- y) * logistic y).
     { transitivity ((1 + exp (- y)) * logistic y - logistic y).
-      { rewrite logistic_mult. ring_paths. } ring_paths. }
+      { rewrite logistic_mult. cring_paths. } cring_paths. }
     assert (exp (- y) * logistic y ≤ exp (- y)).
     { pose proof (Rmult_le_compat_l (exp (- y)) _ _ ltac:(linarith) (Rlt_le_incl _ _ X3)).
-      assert (q : exp (- y) * 1 = exp (- y)) by ring_paths. linarith. }
+      assert (q : exp (- y) * 1 = exp (- y)) by cring_paths. linarith. }
     unfold Rdist. rewrite Rabs_left1; [|linarith].
-    assert (q : - (logistic y - 1) = 1 - logistic y) by ring_paths. rewrite q. linarith.
+    assert (q : - (logistic y - 1) = 1 - logistic y) by cring_paths. rewrite q. linarith.
 Qed.
 
 Example issigmoidal_logistic : IsSigmoidal logistic := logistic_sigmoidal.

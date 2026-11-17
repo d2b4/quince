@@ -68,7 +68,10 @@ is written and when to add one.
   converts by `Reciprocal.neq_not_Req`. `cfield_paths` gives paths `x <> 0`,
   differing from `field_paths`' in three ways when a call moves. The factors
   come in another order: swap the pair, or write `repeat split; first [exact
-  (Rlt_neq _ h1) | exact (Rlt_neq _ h2)]`. Numerals stay as written, so `4` is
+  (Rlt_neq _ h1) | exact (Rlt_neq _ h2)]`; in a file importing `Reals/Positivity`,
+  `repeat split; positivity` closes the product whatever its order and
+  numerals, from hypotheses `0 < t` (70 calls in `DeepLearning/`,
+  2026-11-17), and `Rlt_neq_neg` gives `x <> 0` from `x < 0`. Numerals stay as written, so `4` is
   `1 + (1 + (1 + 1))` and `0 < 2 * 2` does not prove it; `pose proof Rlt_0_1.
   repeat split; apply Rlt_neq; linarith.` covers numerals and sums such as `1
   + 0`, and `Rplus_lt_0_compat _ _ Rlt_0_1 (Rplus_lt_0_compat _ _ Rlt_0_1

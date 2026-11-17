@@ -21,8 +21,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics.
-From Quince.Hierarchy Require Import List ListLength FinSets Notations.
-From Quince.Reals Require Import Axioms Derived Ring.
+From Quince.Hierarchy Require Import List ListLength FinSets Notations CRingTactic.
+From Quince.Reals Require Import Axioms Derived.
 From Quince.Combinatorics Require Import ListSum.
 
 Local Open Scope hierarchy_scope.
@@ -49,13 +49,13 @@ Example ispwlon_unfold (f : R -> R) (a b : R) (l : list R)
 (** * 2. Closure under affine maps, sums and scalars *)
 
 Lemma pwl_affine (c d a b : R) (l : list R) : IsPwlOn (fun x => c * x + d) a b l.
-Proof. intros x z y _ _ _ _ _. ring_paths. Qed.
+Proof. intros x z y _ _ _ _ _. cring_paths. Qed.
 
 Lemma pwl_id (a b : R) (l : list R) : IsPwlOn (fun x => x) a b l.
-Proof. intros x z y _ _ _ _ _. ring_paths. Qed.
+Proof. intros x z y _ _ _ _ _. cring_paths. Qed.
 
 Lemma pwl_const (c a b : R) (l : list R) : IsPwlOn (fun _ => c) a b l.
-Proof. intros x z y _ _ _ _ _. ring_paths. Qed.
+Proof. intros x z y _ _ _ _ _. cring_paths. Qed.
 
 Lemma pwl_weaken (f : R -> R) (a b : R) (l l' : list R)
   (h : forall t, InList t l -> InList t l') (hf : IsPwlOn f a b l)
@@ -67,8 +67,8 @@ Lemma pwl_plus (f g : R -> R) (a b : R) (l : list R)
   : IsPwlOn (fun x => f x + g x) a b l.
 Proof.
   intros x z y h1 h2 h3 h4 k.
-  transitivity ((y - x) * f z + (y - x) * g z). { ring_paths. }
-  rewrite (hf x z y h1 h2 h3 h4 k), (hg x z y h1 h2 h3 h4 k). ring_paths.
+  transitivity ((y - x) * f z + (y - x) * g z). { cring_paths. }
+  rewrite (hf x z y h1 h2 h3 h4 k), (hg x z y h1 h2 h3 h4 k). cring_paths.
 Qed.
 
 (** With two knot lists, the sum has their concatenation. *)
@@ -85,8 +85,8 @@ Lemma pwl_scal (c : R) (f : R -> R) (a b : R) (l : list R) (hf : IsPwlOn f a b l
   : IsPwlOn (fun x => c * f x) a b l.
 Proof.
   intros x z y h1 h2 h3 h4 k.
-  transitivity (c * ((y - x) * f z)). { ring_paths. }
-  rewrite (hf x z y h1 h2 h3 h4 k). ring_paths.
+  transitivity (c * ((y - x) * f z)). { cring_paths. }
+  rewrite (hf x z y h1 h2 h3 h4 k). cring_paths.
 Qed.
 
 Lemma pwl_sum_fin (k : nat) (f : Fin k -> R -> R) (a b : R) (l : list R)
@@ -94,7 +94,7 @@ Lemma pwl_sum_fin (k : nat) (f : Fin k -> R -> R) (a b : R) (l : list R)
   : IsPwlOn (fun x => sum_fin k (fun i => f i x)) a b l.
 Proof.
   induction k as [|k IH].
-  - intros x z y _ _ _ _ _. cbn. ring_paths.
+  - intros x z y _ _ _ _ _. cbn. cring_paths.
   - exact (pwl_plus _ _ a b l (IH (fun i => f (inl i)) (fun i => hf (inl i))) (hf (inr tt))).
 Qed.
 

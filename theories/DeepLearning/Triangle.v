@@ -31,8 +31,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets Notations.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Parts Pow Archimedean.
+From Quince.Hierarchy Require Import FinSets Notations CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities Parts Pow Archimedean.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import FreeModule.
 From Quince.DeepLearning Require Import Feedforward NetworkPiecewiseLinear.
@@ -52,7 +52,7 @@ Proof.
   unfold tri_map, relu.
   rewrite (pos_part_of_nonneg x h0), (pos_part_of_nonpos (x - / 2) ltac:(linarith)),
     (pos_part_of_nonpos (x - 1) ltac:(linarith)).
-  ring_paths.
+  cring_paths.
 Qed.
 
 Lemma tri_right (x : R) (h0 : / 2 ≤ x) (h1 : x ≤ 1) : tri_map x = 2 - 2 * x.
@@ -60,7 +60,7 @@ Proof.
   unfold tri_map, relu.
   rewrite (pos_part_of_nonneg x ltac:(linarith)), (pos_part_of_nonneg (x - / 2) ltac:(linarith)),
     (pos_part_of_nonpos (x - 1) ltac:(linarith)).
-  field_paths. exact (Rlt_Req_neq' _ Rlt_0_2).
+  cfield_paths. repeat split; positivity.
 Qed.
 
 Lemma tri_unit (x : R) (h0 : 0 ≤ x) (h1 : x ≤ 1) : ((0 ≤ tri_map x) * (tri_map x ≤ 1))%type.
@@ -99,21 +99,21 @@ Lemma tri_grid (k : nat)
 Proof.
   induction k as [|k [IHe IHo]].
   - change (pow 2 0) with (1 : R). split; intros j x hj hx; cbn [tri_iter].
-    + assert (e : x * 1 = x) by ring_paths. rewrite e in hx.
+    + assert (e : x * 1 = x) by cring_paths. rewrite e in hx.
       destruct j as [|j].
-      * rewrite hx. change (2 * (0 : R) = 0). ring_paths.
+      * rewrite hx. change (2 * (0 : R) = 0). cring_paths.
       * change (INR (S j)) with (1 + INR j) in hj. pose proof (INR_nonneg j).
         assert (c : Empty) by (apply (Rlt_not_le _ _ (Rlt_0_1)); linarith). destruct c.
-    + assert (e : x * 1 = x) by ring_paths. rewrite e in hx.
+    + assert (e : x * 1 = x) by cring_paths. rewrite e in hx.
       pose proof (INR_nonneg j). apply Rle_antisym; linarith.
   - pose proof (pow_lt 2 k Rlt_0_2) as hp.
     set (p := pow 2 k) in *.
     assert (ep : pow 2 (S k) = 2 * p) by exact (pow_S 2 k).
     assert (eN : INR (nat_pow 2 k) = p).
-    { rewrite INR_nat_pow. apply (ap (fun y => pow y k)). cbn. ring_paths. }
+    { rewrite INR_nat_pow. apply (ap (fun y => pow y k)). cbn. cring_paths. }
     assert (h2p : 0 < 2 * p) by linarith.
     assert (ehalf : / 2 * (2 * p) = p).
-    { field_paths. exact (Rlt_Req_neq' _ Rlt_0_2). }
+    { cfield_paths. repeat split; positivity. }
     split; intros j x hj hx; rewrite ep in hj, hx; rewrite tri_iter_succ;
       pose proof (INR_nonneg j) as hj0.
     + assert (h0 : 0 ≤ x)
@@ -122,7 +122,7 @@ Proof.
       * rewrite (tri_left x h0 hx2).
         pose proof (Rmult_le_compat_r (2 * p) x (/ 2) (Rlt_le_incl _ _ h2p) hx2) as k1.
         apply (IHe j); [linarith|].
-        transitivity (x * (2 * p)); [ring_paths | exact hx].
+        transitivity (x * (2 * p)); [cring_paths | exact hx].
       * assert (h1 : x ≤ 1)
           by (apply (le_of_mult_le_r x 1 (2 * p) h2p); rewrite hx; linarith).
         rewrite (tri_right x (Rlt_le_incl _ _ hx2) h1).
@@ -132,7 +132,7 @@ Proof.
         destruct (equiv_leq_add j (nat_pow 2 k) hjN) as [j' ej].
         pose proof (ap INR ej) as ej'. rewrite INR_add, eN in ej'.
         apply (IHe j'); [linarith|].
-        transitivity (2 * p - x * (2 * p)); [ring_paths|].
+        transitivity (2 * p - x * (2 * p)); [cring_paths|].
         rewrite hx. apply Rle_antisym; linarith.
     + assert (h0 : 0 ≤ x)
         by (apply (le_of_mult_le_r 0 x (2 * p) h2p); rewrite hx; linarith).
@@ -140,7 +140,7 @@ Proof.
       * rewrite (tri_left x h0 hx2).
         pose proof (Rmult_le_compat_r (2 * p) x (/ 2) (Rlt_le_incl _ _ h2p) hx2) as k1.
         apply (IHo j); [linarith|].
-        transitivity (x * (2 * p)); [ring_paths | exact hx].
+        transitivity (x * (2 * p)); [cring_paths | exact hx].
       * assert (h1 : x ≤ 1)
           by (apply (le_of_mult_le_r x 1 (2 * p) h2p); rewrite hx; linarith).
         rewrite (tri_right x (Rlt_le_incl _ _ hx2) h1).
@@ -153,7 +153,7 @@ Proof.
         pose proof (ap INR ej) as ej'. rewrite INR_add, eN in ej'.
         change (INR (S j)) with (1 + INR j) in ej'.
         apply (IHo j'); [linarith|].
-        transitivity (2 * p - x * (2 * p)); [ring_paths|].
+        transitivity (2 * p - x * (2 * p)); [cring_paths|].
         rewrite hx. apply Rle_antisym; linarith.
 Qed.
 
@@ -167,18 +167,18 @@ Lemma tri_cell (k : nat)
 Proof.
   induction k as [|k [IHe IHo]].
   - change (pow 2 0) with (1 : R). split; intros j s x hs0 hs1 hj hx; cbn [tri_iter].
-    + assert (e : x * 1 = x) by ring_paths. rewrite e in hx.
+    + assert (e : x * 1 = x) by cring_paths. rewrite e in hx.
       destruct j as [|j].
-      * rewrite hx. change (2 * (0 : R) + s = s). ring_paths.
+      * rewrite hx. change (2 * (0 : R) + s = s). cring_paths.
       * change (INR (S j)) with (1 + INR j) in hj. pose proof (INR_nonneg j).
         assert (c : Empty) by (apply (Rlt_not_le _ _ (Rlt_0_1)); linarith). destruct c.
-    + assert (e : x * 1 = x) by ring_paths. rewrite e in hx.
+    + assert (e : x * 1 = x) by cring_paths. rewrite e in hx.
       pose proof (INR_nonneg j). apply Rle_antisym; linarith.
   - pose proof (pow_lt 2 k Rlt_0_2) as hp.
     set (p := pow 2 k) in *.
     assert (ep : pow 2 (S k) = 2 * p) by exact (pow_S 2 k).
     assert (eN : INR (nat_pow 2 k) = p).
-    { rewrite INR_nat_pow. apply (ap (fun y => pow y k)). cbn. ring_paths. }
+    { rewrite INR_nat_pow. apply (ap (fun y => pow y k)). cbn. cring_paths. }
     assert (h2p : 0 < 2 * p) by linarith.
     split; intros j s x hs0 hs1 hj hx; rewrite ep in hj, hx; rewrite tri_iter_succ;
       pose proof (INR_nonneg j) as hj0.
@@ -190,7 +190,7 @@ Proof.
       * rewrite (tri_left x h0 hx2).
         pose proof (Rmult_le_compat_r (2 * p) x (/ 2) (Rlt_le_incl _ _ h2p) hx2) as k1.
         apply (IHe j); [exact hs0 | exact hs1 | linarith |].
-        transitivity (x * (2 * p)); [ring_paths | exact hx].
+        transitivity (x * (2 * p)); [cring_paths | exact hx].
       * rewrite (tri_right x (Rlt_le_incl _ _ hx2) h1).
         pose proof (Rmult_le_compat_r (2 * p) (/ 2) x (Rlt_le_incl _ _ h2p)
                       (Rlt_le_incl _ _ hx2)) as k1.
@@ -199,14 +199,14 @@ Proof.
           pose proof (INR_le _ _ hNj) as c. rewrite eN in c.
           assert (es : s = 0) by (apply Rle_antisym; linarith).
           rewrite es. apply (IHe 0%nat 0); [exact (Rle_refl 0) | linarith | cbn [INR]; linarith |].
-          cbn [INR]. transitivity (2 * p - x * (2 * p)); [ring_paths|].
+          cbn [INR]. transitivity (2 * p - x * (2 * p)); [cring_paths|].
           rewrite hx. apply Rle_antisym; linarith. }
         destruct (equiv_leq_add (S j) (nat_pow 2 k) hjN) as [j' ej].
         pose proof (ap INR ej) as ej'. rewrite INR_add, eN in ej'.
         change (INR (S j)) with (1 + INR j) in ej'.
-        assert (es : s = 1 - (1 - s)) by ring_paths. rewrite es.
+        assert (es : s = 1 - (1 - s)) by cring_paths. rewrite es.
         apply (IHo j' (1 - s)); [linarith | linarith | linarith |].
-        transitivity (2 * p - x * (2 * p)); [ring_paths|].
+        transitivity (2 * p - x * (2 * p)); [cring_paths|].
         rewrite hx. apply Rle_antisym; linarith.
     + assert (h0 : 0 ≤ x)
         by (apply (le_of_mult_le_r 0 x (2 * p) h2p); rewrite hx; linarith).
@@ -216,7 +216,7 @@ Proof.
       * rewrite (tri_left x h0 hx2).
         pose proof (Rmult_le_compat_r (2 * p) x (/ 2) (Rlt_le_incl _ _ h2p) hx2) as k1.
         apply (IHo j); [exact hs0 | exact hs1 | linarith |].
-        transitivity (x * (2 * p)); [ring_paths | exact hx].
+        transitivity (x * (2 * p)); [cring_paths | exact hx].
       * rewrite (tri_right x (Rlt_le_incl _ _ hx2) h1).
         pose proof (Rmult_le_compat_r (2 * p) (/ 2) x (Rlt_le_incl _ _ h2p)
                       (Rlt_le_incl _ _ hx2)) as k1.
@@ -227,22 +227,20 @@ Proof.
         pose proof (ap INR ej) as ej'. rewrite INR_add, eN in ej'.
         change (INR (S j)) with (1 + INR j) in ej'.
         apply (IHe j' (1 - s)); [linarith | linarith | linarith |].
-        transitivity (2 * p - x * (2 * p)); [ring_paths|].
+        transitivity (2 * p - x * (2 * p)); [cring_paths|].
         rewrite hx. apply Rle_antisym; linarith.
 Qed.
 
 Theorem tri_iter_even (k j : nat) (hj : 2 * INR j ≤ pow 2 k)
   : tri_iter k (2 * INR j / pow 2 k) = 0.
 Proof.
-  apply (fst (tri_grid k) j _ hj). field_paths.
-  exact (Rlt_Req_neq' _ (pow_lt 2 k Rlt_0_2)).
+  apply (fst (tri_grid k) j _ hj). cfield_paths. repeat split; positivity.
 Qed.
 
 Theorem tri_iter_odd (k j : nat) (hj : 2 * INR j + 1 ≤ pow 2 k)
   : tri_iter k ((2 * INR j + 1) / pow 2 k) = 1.
 Proof.
-  apply (snd (tri_grid k) j _ hj). field_paths.
-  exact (Rlt_Req_neq' _ (pow_lt 2 k Rlt_0_2)).
+  apply (snd (tri_grid k) j _ hj). cfield_paths. repeat split; positivity.
 Qed.
 
 (** * 3. Its iterates as networks *)
@@ -274,10 +272,10 @@ Proof.
   change (0 + 2 * relu (0 + 1 * v fin_last + 0) + - (2 * 2) * relu (0 + 1 * v fin_last + - / 2)
           + 2 * relu (0 + 1 * v fin_last + - 1) + 0
           = 2 * relu (v fin_last) - 2 * 2 * relu (v fin_last - / 2) + 2 * relu (v fin_last - 1)).
-  assert (e1 : 0 + 1 * v fin_last + 0 = v fin_last) by ring_paths.
-  assert (e2 : 0 + 1 * v fin_last + - / 2 = v fin_last - / 2) by ring_paths.
-  assert (e3 : 0 + 1 * v fin_last + - 1 = v fin_last - 1) by ring_paths.
-  rewrite e1, e2, e3. ring_paths.
+  assert (e1 : 0 + 1 * v fin_last + 0 = v fin_last) by cring_paths.
+  assert (e2 : 0 + 1 * v fin_last + - / 2 = v fin_last - / 2) by cring_paths.
+  assert (e3 : 0 + 1 * v fin_last + - 1 = v fin_last - 1) by cring_paths.
+  rewrite e1, e2, e3. cring_paths.
 Qed.
 
 (** [Δᵏ] is a network of depth [k + 1] with hidden layers of width [3]. *)
@@ -287,7 +285,7 @@ Theorem tri_iter_net `{Funext} (k : nat)
 Proof.
   induction k as [|k [N [[hd hw] he]]].
   - refine (ffnet_affine (fun _ _ => 1) (fun _ => 0); ((idpath, tt), fun x => _)).
-    change (0 + 1 * x + 0 = x). ring_paths.
+    change (0 + 1 * x + 0 = x). cring_paths.
   - refine (ffnet_comp tri_net N; ((_, _), fun x => _)).
     + exact (ap nat_pred (ffnet_comp_depth tri_net N) @ ap S hd).
     + exact (ffnet_comp_width tri_net N 3 (leq_refl 3, tt) hw).

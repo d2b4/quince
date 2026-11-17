@@ -45,8 +45,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Spaces.Nat.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import FinSets Notations RangeSum Projective.
-From Quince.Reals Require Import Axioms Derived Ring Inequalities.
+From Quince.Hierarchy Require Import FinSets Notations RangeSum Projective CRingTactic.
+From Quince.Reals Require Import Axioms Derived Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import Module FreeModule.
 From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm.
@@ -127,7 +127,7 @@ Section Theorem13.
     unfold q_stage. rewrite !vec_sum_range_at.
     change (fun m => (scalar (iter_ln (S m) (INR t)) (wh m) + hs m (INR t)) j)
       with (fun m => scalar (iter_ln (S m) (INR t)) (wh m) j + hs m (INR t) j).
-    unfold sum_range. rewrite fold_range_op. ring_paths.
+    unfold sum_range. rewrite fold_range_op. cring_paths.
   Qed.
 
   (** Eq. 84 summed over the stages, where the levels are at least [1]. *)

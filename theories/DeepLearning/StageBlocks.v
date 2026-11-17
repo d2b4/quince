@@ -39,8 +39,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import FinSets Notations Projective.
-From Quince.Reals Require Import Axioms Ring Order.
+From Quince.Hierarchy Require Import FinSets Notations Projective CRingTactic.
+From Quince.Reals Require Import Axioms Order.
 From Quince.Algebra Require Import FreeModule.
 From Quince.LinearAlgebra Require Import DotProduct OrthogonalProjection.
 From Quince.DeepLearning Require Import LogisticSeparable MaxMarginStep MaxMarginStages
@@ -115,12 +115,12 @@ Section Blocks.
     : blocks_upto m v + cproj X (stT m) v = v.
   Proof.
     induction m as [| m IH].
-    - rewrite cproj_stage0. apply path_forall; intro k. change (0 + v k = v k). ring_paths.
+    - rewrite cproj_stage0. apply path_forall; intro k. change (0 + v k = v k). cring_paths.
     - apply path_forall; intro k. pose proof (ap10 IH k) as e.
       change (blocks_upto m v k + cproj X (stT m) v k = v k) in e.
       change (blocks_upto m v k + (cproj X (stT m) v k + - cproj X (stT m.+1) v k)
               + cproj X (stT m.+1) v k = v k).
-      rewrite <- e. ring_paths.
+      rewrite <- e. cring_paths.
   Qed.
 
   (** [P̄_T] kills the points of [T]. *)
@@ -135,7 +135,7 @@ Section Blocks.
   Proof.
     unfold stage_block, bproj.
     rewrite (cproj_point _ i e), (cproj_point _ i (stage_T_sub_succ j i e)).
-    apply path_forall; intro k. change (0 + - 0 = (0 : R)). ring_paths.
+    apply path_forall; intro k. change (0 + - 0 = (0 : R)). cring_paths.
   Qed.
 
   (** [Q_j xₙ = 0] for [n ∈ S_{l+1}], [l < j]. *)
@@ -151,7 +151,7 @@ Section Blocks.
     rewrite (cproj_nest_r X _ _ (stage_T_mono j m (leq_succ_l h))),
       (cproj_nest_r X _ _ (stage_T_mono j.+1 m h)).
     apply path_forall; intro k. change (cproj X (stT m) u k + - cproj X (stT m) u k = 0).
-    ring_paths.
+    cring_paths.
   Qed.
 
   (** [Q_l Q_j = 0] for [j < l]. *)
@@ -160,7 +160,7 @@ Section Blocks.
   Proof.
     unfold stage_block at 1, bproj.
     rewrite (cproj_stage_block j l h), (cproj_stage_block j l.+1 (leq_succ_r h)).
-    apply path_forall; intro k. change (0 + - 0 = (0 : R)). ring_paths.
+    apply path_forall; intro k. change (0 + - 0 = (0 : R)). cring_paths.
   Qed.
 
   (** [Q_j Q_l = 0] for [j < l]. *)
@@ -177,7 +177,7 @@ Section Blocks.
     apply path_forall; intro k.
     change (cproj X (stT l) u k + - cproj X (stT l.+1) u k
             + - (cproj X (stT l) u k + - cproj X (stT l.+1) u k) = 0).
-    ring_paths.
+    cring_paths.
   Qed.
 
   (** * 3. Lemma 18 for a stage block *)

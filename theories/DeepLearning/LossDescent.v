@@ -29,8 +29,8 @@
 
 From HoTT Require Import Basics ExcludedMiddle Truncations.Core Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets Notations OrderedSquares RangeSum
-  OrderedRing OrderedField.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs.
+  OrderedRing OrderedField CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities Abs.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import FreeModule.
 From Quince.Combinatorics Require Import ListSum FiniteSumRing.
@@ -101,7 +101,7 @@ Section Lemma1.
       rewrite (dot_comm ws (X i)) in k.
       pose proof (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ (Rinv_pos _ (hws i))) k) as k'.
       assert (e : - dl (dot (X i) w) * dot (X i) ws * / dot (X i) ws = - dl (dot (X i) w)).
-      { field_paths. exact (Rlt_Req_neq' _ (hws i)). }
+      { cfield_paths. repeat split; positivity. }
       rewrite e in k'. refine (Rle_trans _ _ _ k' (Rmult_le_compat_l _ _ _ hA _)).
       exact (sum_fin_term_le N (fun k => / dot (X k) ws)
                (fun k => Rlt_le_incl _ _ (Rinv_pos _ (hws k))) i). }
@@ -111,12 +111,12 @@ Section Lemma1.
     pose proof (cauchy_schwarz ws (loss_grad X dl w)) as cs.
     rewrite dot_loss_grad in cs.
     assert (eA : sum_fin N (fun k => dl (dot (X k) w) * dot ws (X k)) = - A).
-    { unfold A. rewrite <- sum_fin_neg. apply sum_fin_ext. intro j. ring_paths. }
+    { unfold A. rewrite <- sum_fin_neg. apply sum_fin_ext. intro j. cring_paths. }
     rewrite eA in cs.
     pose proof (Rmult_le_compat_l _ _ _ (Rle_0_sqr C) cs) as k2.
     assert (e1 : - dl (dot (X i) w) * - dl (dot (X i) w) = dl (dot (X i) w) * dl (dot (X i) w))
-      by ring_paths.
-    assert (e2 : A * C * (A * C) = C * C * (- A * - A)) by ring_paths.
+      by cring_paths.
+    assert (e2 : A * C * (A * C) = C * C * (- A * - A)) by cring_paths.
     rewrite e1, e2 in k. linarith.
   Qed.
 
@@ -140,7 +140,7 @@ Section Lemma1.
     pose proof (Rmult_le_pos _ _ (Rlt_le_incl _ _ (Rmult_lt_0_compat _ _ Rlt_0_2 h0)) hn) as hn'.
     pose proof (Rmult_lt_compat_r _ _ _ he hT) as k.
     assert (e : 2 * L * loss_risk X l w0 / eta * eta = 2 * L * loss_risk X l w0).
-    { field_paths. exact (Rlt_Req_neq' _ he). }
+    { cfield_paths. repeat split; positivity. }
     rewrite e in k.
     change (sum_range G T + 2 * L * loss_risk X l (wt T) ≤ 2 * L * loss_risk X l w0) in hs.
     exfalso. linarith.
@@ -172,7 +172,7 @@ Section Lemma1.
     assert (hG : 0 ≤ G) by apply dot_self_nonneg.
     assert (hKG : K * G < delta * delta).
     { pose proof (Rmult_lt_compat_l _ _ _ hK ht0) as k.
-      assert (e : K * eta = delta * delta) by (unfold eta; field_paths; exact (Rlt_Req_neq' _ hK)).
+      assert (e : K * eta = delta * delta) by (unfold eta; cfield_paths; repeat split; positivity).
       rewrite e in k. exact k. }
     (* Every margin at [t0] is above [M]. *)
     assert (hi : forall i, l (dot (X i) (wt t0)) ≤ l M).
@@ -184,7 +184,7 @@ Section Lemma1.
               ≤ C * C * dot sep.1 sep.1 * G) in k2.
       pose proof (square_le _ _ (Rlt_le_incl _ _ hdel) k1) as k3.
       assert (e : - dl (dot (X i) (wt t0)) * - dl (dot (X i) (wt t0))
-                  = dl (dot (X i) (wt t0)) * dl (dot (X i) (wt t0))) by ring_paths.
+                  = dl (dot (X i) (wt t0)) * dl (dot (X i) (wt t0))) by cring_paths.
       rewrite e in k3. pose proof (Rmult_le_pos _ _ hK0 hG). unfold K in hKG.
       exfalso. linarith. }
     pose proof (sum_fin_le N _ _ hi) as hsum. rewrite sum_fin_const in hsum.
@@ -192,7 +192,7 @@ Section Lemma1.
     refine (Rle_lt_trans _ _ _ hsum _).
     pose proof (Rmult_le_compat_l _ _ _ hN (Rlt_le_incl _ _ hM)) as k.
     assert (e : of_nat N * (eps / (of_nat N + 1)) = eps - eps / (of_nat N + 1)).
-    { field_paths. exact (Rlt_Req_neq' _ hN1). }
+    { cfield_paths. repeat split; positivity. }
     pose proof (Rdiv_pos _ _ he hN1). linarith.
   Qed.
 

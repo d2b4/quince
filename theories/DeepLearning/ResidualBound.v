@@ -41,8 +41,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics ExcludedMiddle Truncations.Core Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets Notations OrderedSquares RangeSum.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
+From Quince.Hierarchy Require Import FinSets Notations OrderedSquares RangeSum CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import Module FreeModule FreeModuleRec.
 From Quince.Combinatorics Require Import ListSum FiniteSum FiniteSumRing.
@@ -89,7 +89,7 @@ Section Loss.
             + - (w (S t) j + - (ln (INR (S t)) * wh j + wt j))
             = - / L * loss_grad X dl (w (S t)) j
               + - (ln (INR (S (S t))) - ln (INR (S t))) * wh j).
-    ring_paths.
+    cring_paths.
   Qed.
 
   (** [⟨ŵ, ∇L(v)⟩ ≤ 0] when [ℓ' ≤ 0] and every margin of [ŵ] is
@@ -104,7 +104,7 @@ Section Loss.
       apply Rmult_le_pos; [pose proof (hdl (dot (X i) v)); linarith | exact (hwh i)]. }
     assert (e : sum_fin N (fun i => dl (dot (X i) v) * dot wh (X i))
                 = - sum_fin N (fun i => - dl (dot (X i) v) * dot wh (X i))).
-    { rewrite <- sum_fin_neg. apply sum_fin_ext. intro i. ring_paths. }
+    { rewrite <- sum_fin_neg. apply sum_fin_ext. intro i. cring_paths. }
     rewrite e. linarith.
   Qed.
 
@@ -125,14 +125,14 @@ Section Loss.
     rewrite !dot_plus_l, !dot_plus_r, !dot_scalar_l, !dot_scalar_r, (dot_comm g wh).
     pose proof (square_le _ _ c0 cu) as csq.
     assert (e : / (INR (S t) * INR (S t)) = / INR (S t) * / INR (S t))
-      by (field_paths; exact (Rlt_Req_neq' _ (INR_S_pos t))).
+      by (cfield_paths; repeat split; positivity).
     rewrite e.
     pose proof (Rmult_le_pos _ _ c0 (Rlt_le_incl _ _ (Rinv_pos _ h0))) as cl0.
     pose proof (Rmult_le_compat_l _ _ _ (dot_self_nonneg wh) csq) as k1.
     assert (k2 : 0 ≤ c * / L * - dot wh g) by (apply Rmult_le_pos; [exact cl0 | linarith]).
     assert (ex : - / L * (- / L * dot g g) + - / L * (- c * dot wh g) +
        (- c * (- / L * dot wh g) + - c * (- c * dot wh wh))
-       = / L * / L * dot g g + dot wh wh * (c * c) - 2 * (c * / L * - dot wh g)) by ring_paths.
+       = / L * / L * dot g g + dot wh wh * (c * c) - 2 * (c * / L * - dot wh g)) by cring_paths.
     rewrite ex. linarith.
   Qed.
 
@@ -168,7 +168,7 @@ Section Loss.
     pose proof (Rinv_pos _ h0) as li.
     pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ (Rmult_lt_0_compat _ _ li li)) k1) as k4.
     assert (e : / L * / L * (2 * L * f w0) = 2 * / L * f w0)
-      by (field_paths; exact (Rlt_Req_neq' _ h0)).
+      by (cfield_paths; repeat split; positivity).
     rewrite e in k4. linarith.
   Qed.
 
@@ -215,7 +215,7 @@ Section Loss.
       assert (e : w t - scalar (ln (INR t)) wh = u + wt).
       { apply path_forall; intro j.
         change (w t j - ln (INR t) * wh j = w t j - (ln (INR t) * wh j + wt j) + wt j).
-        ring_paths. }
+        cring_paths. }
       rewrite e. pose proof (hC t ht) as hc. change (inner_norm dot u ≤ C) in hc.
       pose proof (inner_norm_triangle dot u wt) as k.
       change (inner_norm dot (u + wt) ≤ C + inner_norm dot wt).
@@ -254,7 +254,7 @@ Section Points.
     { apply path_forall; intro j.
       change (w (S t) j
               = w (S t) j - (ln (INR (S t)) * wh j + wt j) + ln (INR (S t)) * wh j + wt j).
-      ring_paths. }
+      cring_paths. }
     rewrite e, !dot_plus_r, dot_scalar_r. reflexivity.
   Qed.
 
@@ -270,7 +270,7 @@ Section Points.
     assert (e : sum_fin N (fun i => - / L * dl (dot (X i) (w (S t))) * dot (X i) (r t))
                 = - / L * sum_fin N (fun i => dl (dot (X i) (w (S t))) * dot (r t) (X i))).
     { rewrite sum_fin_mult_l. apply ap. apply path_forall; intro i.
-      rewrite (dot_comm (r t) (X i)). ring_paths. }
+      rewrite (dot_comm (r t) (X i)). cring_paths. }
     rewrite e. reflexivity.
   Qed.
 

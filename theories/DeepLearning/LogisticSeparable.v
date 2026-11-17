@@ -24,8 +24,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics.
-From Quince.Hierarchy Require Import FinSets Notations.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
+From Quince.Hierarchy Require Import FinSets Notations CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Positivity.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import Module FreeModule.
 From Quince.Combinatorics Require Import ListSum FiniteSumRing.
@@ -70,9 +70,9 @@ Proof.
   pose proof (exp_pos (- u)) as he. pose proof (exp_pos u) as he'.
   assert (hid : derivable_pt_lim (fun y => - y) u (- 1)).
   { apply derivable_pt_lim_opp.
-    refine (derivable_pt_lim_ext (fun t => 0 + t * 1) _ u _ (fun y => _) _); [ring_paths|].
+    refine (derivable_pt_lim_ext (fun t => 0 + t * 1) _ u _ (fun y => _) _); [cring_paths|].
     pose proof (derivable_pt_lim_affine_id 0 1 u) as h.
-    assert (e : 1 * 1 = (1 : R)) by ring_paths. rewrite e in h. exact h. }
+    assert (e : 1 * 1 = (1 : R)) by cring_paths. rewrite e in h. exact h. }
   pose proof (derivable_pt_lim_plus _ _ u _ _ (derivable_pt_lim_const 1 u)
                 (derivable_pt_lim_exp_comp _ u _ hid)) as hd.
   cbv beta in hd.
@@ -82,7 +82,7 @@ Proof.
   assert (e : / (1 + exp (- u)) * (0 + exp (- u) * - 1) = - logistic (- u)).
   { unfold logistic. rewrite Ropp_involutive, exp_Ropp. set (a := exp u) in *.
     assert (ha1 : 0 < 1 + a) by linarith.
-    field_paths. split; [exact (Rlt_Req_neq' _ ha1) | exact (Rlt_Req_neq' _ he')]. }
+    cfield_paths. repeat split; positivity. }
   rewrite e in h. exact h.
 Qed.
 
@@ -145,7 +145,7 @@ Section Risk.
     rewrite <- sum_fin_neg. apply sum_fin_ext. intro i.
     change (fun j => - logistic (- dot (X i) w) * X i j)
       with (scalar (- logistic (- dot (X i) w)) (X i)).
-    rewrite dot_scalar_r. ring_paths.
+    rewrite dot_scalar_r. cring_paths.
   Qed.
 
   (** On separable data with at least one point, [w*] makes an acute

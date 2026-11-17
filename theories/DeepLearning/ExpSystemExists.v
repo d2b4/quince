@@ -44,8 +44,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import FinSets Notations OrderedSquares.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
+From Quince.Hierarchy Require Import FinSets Notations OrderedSquares CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities Abs AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import Subgroup Module Submodule FreeModule FreeModuleRec.
 From Quince.Combinatorics Require Import ListSum FiniteSum FiniteSumRing.
@@ -101,7 +101,7 @@ Section Existence.
   Proof.
     change (inner_norm dot ((fun _ => 0) + - w) < Rabs r + 1).
     assert (e : (fun _ : Fin d => 0) + - w = - w)
-      by (apply path_forall; intro j; change (0 + - w j = - w j); ring_paths).
+      by (apply path_forall; intro j; change (0 + - w j = - w j); cring_paths).
     rewrite e. set (n := inner_norm dot (- w)).
     pose proof (inner_norm_square dot (- w)) as sq. rewrite dot_neg_l, dot_neg_r in sq.
     pose proof (inner_norm_nonneg dot (- w)) as nn. fold n in sq, nn.
@@ -149,28 +149,28 @@ Section Existence.
     pose proof (dot_self_nonneg w) as dn.
     destruct (Rle_lt_dec (dot w w) 0) as [k | k].
     { assert (z : dot w w = 0) by (apply Rle_antisym; assumption). rewrite z.
-      assert (p : c * 0 = 0) by ring_paths. rewrite p. exact (qn w). }
+      assert (p : c * 0 = 0) by cring_paths. rewrite p. exact (qn w). }
     (* Scale [w] onto the sphere. *)
     pose proof (inner_norm_square dot w) as sq. pose proof (inner_norm_nonneg dot w) as nn.
     set (n := inner_norm dot w) in *.
     assert (np : 0 < n).
     { destruct (Rle_lt_dec n 0) as [k2 | k2]; [| exact k2].
       assert (n0 : n = 0) by (apply Rle_antisym; assumption). rewrite n0 in sq.
-      apply Empty_rec. assert (p : 0 * 0 = 0) by ring_paths. rewrite p in sq.
+      apply Empty_rec. assert (p : 0 * 0 = 0) by cring_paths. rewrite p in sq.
       rewrite <- sq in k. exact (Rlt_irrefl _ k). }
-    pose proof (Rlt_Req_neq' _ np) as nz.
+    pose proof (Rlt_neq _ np) as nz.
     set (v := scalar (/ n) w).
     assert (sv : S v).
     { split; [exact (submodule_scalar (span X) _ _ sw) |].
-      unfold v. rewrite dot_scalar_l, dot_scalar_r, <- sq. field_paths. exact nz. }
+      unfold v. rewrite dot_scalar_l, dot_scalar_r, <- sq. cfield_paths. exact nz. }
     pose proof (lc v sv) as cv.
     assert (qv : data_quad X v = / n * / n * data_quad X w).
     { unfold data_quad. rewrite sum_fin_mult_l. apply sum_fin_ext. intro i. unfold v.
-      rewrite dot_scalar_r. ring_paths. }
+      rewrite dot_scalar_r. cring_paths. }
     rewrite qv in cv.
     assert (m : c * (n * n) ≤ / n * / n * data_quad X w * (n * n))
       by (apply Rmult_le_compat_r; [apply Rle_0_sqr | exact cv]).
-    assert (p : / n * / n * data_quad X w * (n * n) = data_quad X w) by (field_paths; exact nz).
+    assert (p : / n * / n * data_quad X w * (n * n) = data_quad X w) by (cfield_paths; exact nz).
     rewrite p, sq in m. exact m.
   Qed.
 
@@ -198,8 +198,8 @@ Section Existence.
       { apply (sum_fin_term_le N (fun i => alpha i * Rabs (dot (X i) w))). intro j.
         exact (Rmult_le_pos _ _ (Rlt_le_incl _ _ (ha j)) (Rabs_pos _)). }
       assert (p : Rabs (dot (X i) w) = / alpha i * (alpha i * Rabs (dot (X i) w)))
-        by (field_paths; exact (Rlt_Req_neq' _ ai)).
-      rewrite p. assert (q : B / alpha i = / alpha i * B) by ring_paths. rewrite q.
+        by (cfield_paths; repeat split; positivity).
+      rewrite p. assert (q : B / alpha i = / alpha i * B) by cring_paths. rewrite q.
       apply Rmult_le_compat_l; [exact (Rlt_le_incl _ _ (Rinv_pos _ ai)) | linarith]. }
     assert (zq : forall i, dot (X i) w * dot (X i) w ≤ B / alpha i * (B / alpha i)).
     { intro i. rewrite <- Rabs_square. pose proof (Rabs_pos (dot (X i) w)) as a0.
@@ -212,7 +212,7 @@ Section Existence.
       linarith. }
     assert (qQ : data_quad X w ≤ Q) by (apply sum_fin_le; exact zq).
     pose proof (lc w sw) as cw.
-    assert (p : dot w w = / c * (c * dot w w)) by (field_paths; exact (Rlt_Req_neq' _ hc)).
+    assert (p : dot w w = / c * (c * dot w w)) by (cfield_paths; repeat split; positivity).
     rewrite p. apply Rmult_le_compat_l; [exact (Rlt_le_incl _ _ (Rinv_pos _ hc)) | linarith].
   Qed.
 
@@ -245,7 +245,7 @@ Section Existence.
     set (g := exp_pot_grad X alpha beta m).
     assert (sg : span X g) by exact (tr (_; idpath)).
     assert (l0 : line_point m g 0 = m)
-      by (apply path_forall; intro j; change (m j + 0 * g j = m j); ring_paths).
+      by (apply path_forall; intro j; change (m j + 0 * g j = m j); cring_paths).
     pose proof (line_deriv (exp_pot X alpha beta) m g _ 0
                   (exp_pot_gradient X alpha beta (line_point m g 0))) as h.
     rewrite l0 in h.

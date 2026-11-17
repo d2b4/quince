@@ -40,8 +40,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle.
-From Quince.Hierarchy Require Import FinSets Notations.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
+From Quince.Hierarchy Require Import FinSets Notations CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities.
 From Quince.Algebra Require Import Subgroup Submodule FreeModule FreeModuleRec.
 From Quince.Combinatorics Require Import ListSum FinSubsets FinSubsetEnum.
 From Quince.LinearAlgebra Require Import DotProduct VectorSpace OrthogonalProjection.
@@ -111,7 +111,7 @@ Section Tilde.
         - rewrite (mask_true X T i t'). pose proof (hz i) as q.
           rewrite (mask_true X T' i) in q; [exact q |]. unfold next_T. rewrite t'. reflexivity.
         - rewrite (mask_false X T i f'). exact (dot_zero_l _). }
-      rewrite a, b. ring_paths.
+      rewrite a, b. cring_paths.
     - rewrite (mask_false Y S k f). exact (dot_zero_l _).
   Qed.
 
@@ -151,7 +151,7 @@ Section Tilde.
     - rewrite (mask_true Y S k t), (dot_stage_pts w hw k). reflexivity.
     - rewrite (mask_false Y S k f). apply path_forall; intro j.
       change (beta k * exp (- dot (X (idx k)) w) * 0 = beta k * exp (- dot 0 w) * 0).
-      ring_paths.
+      cring_paths.
   Qed.
 
   Theorem stage_tilde `{ExcludedMiddle} (beta : Fin K -> R) (hb : forall k, 0 < beta k)
@@ -173,7 +173,7 @@ Section Tilde.
             [exact (Rle_antisym _ _ le (a0 k)) |].
           pose proof (s_supp_of_pos_dual Y wh hwh k (alpha; (((a0, aoff), ha), lt))) as s.
           destruct (false_ne_true (f^ @ s)). }
-        apply path_forall; intro j. change (alpha k * Y k j = 1 * 0). rewrite z. ring_paths. }
+        apply path_forall; intro j. change (alpha k * Y k j = 1 * 0). rewrite z. cring_paths. }
     destruct (lemma17 (mask Y S) a' beta ha' hb wh hwa) as [w [sw ew]].
     exists w. pose proof (tilde_cond_of_span w sw) as c. refine (c, _).
     rewrite (tilde_comb_exp_comb beta w (fst c)). exact ew.

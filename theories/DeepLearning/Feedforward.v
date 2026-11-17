@@ -33,8 +33,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets FinBlocks Notations.
-From Quince.Reals Require Import Axioms Ring MinMax Parts Dist.
+From Quince.Hierarchy Require Import FinSets FinBlocks Notations CRingTactic.
+From Quince.Reals Require Import Axioms MinMax Parts Dist.
 From Quince.Combinatorics Require Import ListSum.
 From Quince.Algebra Require Import FreeModule Matrix MatrixRing.
 From Quince.LinearAlgebra Require Import BlockVector.
@@ -55,7 +55,7 @@ Proof. exact (pos_part_minus_neg_part z). Qed.
 
 Lemma relu_homogeneous (c z : R) (hc : 0 ≤ c) : relu (c * z) = c * relu z.
 Proof.
-  unfold relu, pos_part. refine (_ @ Rmax_mult_l c z 0 hc). apply ap. ring_paths.
+  unfold relu, pos_part. refine (_ @ Rmax_mult_l c z 0 hc). apply ap. cring_paths.
 Qed.
 
 Lemma relu_lipschitz (y z : R) : Rdist (relu y) (relu z) ≤ Rdist y z.
@@ -248,7 +248,7 @@ Proof.
   2:{ intro j. rewrite !fin_app_l. reflexivity. }
   rewrite (sum_fin_ext m2 _ (fun j => a2 j * sigma (sum_fin n (fun i => W2 j i * x i) + b2 j))).
   2:{ intro j. rewrite !fin_app_r. reflexivity. }
-  ring_paths.
+  cring_paths.
 Qed.
 
 (** * 5. The identity through a ReLU layer *)
@@ -284,10 +284,10 @@ Proof.
              (fun k => - relu (- x k) * kronecker n i k)).
   2:{ intro k. unfold relu_id_out, act_vec, relu_id_in. rewrite !fin_app_r.
       rewrite (sum_fin_ext n _ (fun l => - x l * kronecker n k l)).
-      2:{ intro l. change (- kronecker n k l * x l = - x l * kronecker n k l). ring_paths. }
+      2:{ intro l. change (- kronecker n k l * x l = - x l * kronecker n k l). cring_paths. }
       rewrite (sum_kronecker n (fun l => - x l) k).
       change (- kronecker n i k * relu (- x k) = - relu (- x k) * kronecker n i k).
-      ring_paths. }
+      cring_paths. }
   rewrite (sum_kronecker n (fun k => relu (x k)) i), (sum_kronecker n (fun k => - relu (- x k)) i).
   exact (relu_sub_opp (x i)).
 Qed.

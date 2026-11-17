@@ -19,8 +19,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics.
-From Quince.Hierarchy Require Import List Notations.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Dist Parts.
+From Quince.Hierarchy Require Import List Notations CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities Abs AbsTriangle Dist Parts.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Integral IntegralAdditive LipschitzIntegrable.
 From Quince.DeepLearning Require Import Feedforward PiecewiseLinear ReluPiecewiseLinear
@@ -46,8 +46,8 @@ Proof.
   - refine (lipschitz_integrable f a b 0 hab (Rle_refl 0) _).
     intros y z h1 h2 h3 h4.
     assert (e : y = z) by (apply Rle_antisym; linarith). destruct e.
-    unfold Rdist. assert (e : f y - f y = 0) by ring_paths. rewrite e.
-    rewrite (Rabs_pos_eq 0 (Rle_refl 0)). apply Rle_of_eq. ring_paths.
+    unfold Rdist. assert (e : f y - f y = 0) by cring_paths. rewrite e.
+    rewrite (Rabs_pos_eq 0 (Rle_refl 0)). apply Rle_of_eq. cring_paths.
   - set (c := (f b - f a) / (b - a)).
     refine (lipschitz_integrable f a b (Rabs c) hab (Rabs_pos c) _).
     intros y z h1 h2 h3 h4.
@@ -56,8 +56,8 @@ Proof.
     assert (e : f y - f z = c * (y - z)).
     { assert (hpos : 0 < b - a) by linarith.
       transitivity (((b - a) * f y - (b - a) * f z) / (b - a));
-        [field_paths; exact (Rlt_Req_neq' _ hpos)|].
-      rewrite ey, ez. unfold c. field_paths. exact (Rlt_Req_neq' _ hpos). }
+        [cfield_paths; exact (Rlt_neq _ hpos)|].
+      rewrite ey, ez. unfold c. cfield_paths. repeat split; positivity. }
     unfold Rdist. rewrite e, (Rabs_mult c (y - z)). exact (Rle_refl _).
 Qed.
 
@@ -89,7 +89,7 @@ Lemma pwl_relu_sub (f : R -> R) (c a b : R) (l : list R) (hf : IsPwlOn f a b l)
   : {l' : list R & IsPwlOn (fun x => relu (f x - c)) a b l'}.
 Proof.
   refine (_; pwl_relu_comp (fun x => f x - c) a b l _).
-  refine (pwl_ext (fun x => f x + (0 * x + - c)) _ a b l (fun x => _) _); [ring_paths|].
+  refine (pwl_ext (fun x => f x + (0 * x + - c)) _ a b l (fun x => _) _); [cring_paths|].
   exact (pwl_plus _ _ a b l hf (pwl_affine 0 (- c) a b l)).
 Qed.
 
@@ -105,13 +105,13 @@ Proof.
              (pwl_plus_app _ _ a b _ _ (pwl_scal 2 _ a b l1 h1)
                 (pwl_plus_app _ _ a b _ _ (pwl_scal _ _ a b l2 h2) (pwl_scal 2 _ a b l3 h3)))).
   change (tri_iter (S k) x) with (tri_map (tri_iter k x)). unfold tri_map.
-  assert (e : tri_iter k x - 0 = tri_iter k x) by ring_paths. rewrite e. ring_paths.
+  assert (e : tri_iter k x - 0 = tri_iter k x) by cring_paths. rewrite e. cring_paths.
 Qed.
 
 Lemma Rabs_relu (u : R) : Rabs u = 2 * relu u - u.
 Proof.
   change (relu u) with (pos_part u). rewrite pos_part_neg_part, neg_part_half.
-  field_paths. exact (Rlt_Req_neq' _ Rlt_0_2).
+  cfield_paths. repeat split; positivity.
 Qed.
 
 (** [|f| = 2 relu f - f]. *)
@@ -121,5 +121,5 @@ Proof.
   destruct (pwl_relu_sub f 0 a b l hf) as [l1 h1].
   refine (_; pwl_ext (fun x => 2 * relu (f x - 0) + (-1) * f x) _ a b _ (fun x => _)
              (pwl_plus_app _ _ a b _ _ (pwl_scal 2 _ a b l1 h1) (pwl_scal (-1) f a b l hf))).
-  rewrite Rabs_relu. assert (e : f x - 0 = f x) by ring_paths. rewrite e. ring_paths.
+  rewrite Rabs_relu. assert (e : f x - 0 = f x) by cring_paths. rewrite e. cring_paths.
 Qed.

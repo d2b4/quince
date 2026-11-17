@@ -32,8 +32,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics.
-From Quince.Hierarchy Require Import FinSets Notations.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs.
+From Quince.Hierarchy Require Import FinSets Notations CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Positivity Abs.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import Module FreeModule FreeModuleRec.
 From Quince.Combinatorics Require Import ListSum FiniteSum FiniteSumRing.
@@ -67,7 +67,7 @@ Section Potential.
            (derivable_pt_lim_exp_comp _ u _ (derivable_pt_lim_opp _ u _ (derivable_pt_lim_id u))))
         (derivable_pt_lim_scal (alpha i) _ u _ (derivable_pt_lim_id u))) as h.
       assert (e : beta i * (exp (- u) * - 1) + alpha i * 1 = alpha i - beta i * exp (- u))
-        by ring_paths.
+        by cring_paths.
       rewrite e in h. exact h. }
     unfold exp_pot_grad. rewrite (path_forall _ _ (fvec_rec_coord X _)).
     exact (grad_sum_fin N (fun i y => beta i * exp (- dot (X i) y) + alpha i * dot (X i) y) w
@@ -87,7 +87,7 @@ Section Potential.
     { intro u.
       pose proof (derivable_pt_lim_mult _ _ u _ _ (derivable_pt_lim_id u) (derivable_pt_lim_id u))
         as h.
-      assert (e : 1 * u + u * 1 = 2 * u) by ring_paths. rewrite e in h. exact h. }
+      assert (e : 1 * u + u * 1 = 2 * u) by cring_paths. rewrite e in h. exact h. }
     rewrite (path_forall _ _ (fvec_rec_coord X _)).
     exact (grad_sum_fin N (fun i y => dot (X i) y * dot (X i) y) w
              (fun i => scalar (2 * dot (X i) w) (X i))
@@ -103,7 +103,7 @@ Section Potential.
     change (fvec_rec N X (fun i => alpha i - beta i * exp (- dot (X i) w)) j
             = fvec_rec N X alpha j
               + - fvec_rec N X (fun i => beta i * exp (- dot (X i) w)) j).
-    rewrite !fvec_rec_coord, <- sum_fin_neg, <- sum_fin_plus. apply sum_fin_ext. intro i. ring_paths.
+    rewrite !fvec_rec_coord, <- sum_fin_neg, <- sum_fin_plus. apply sum_fin_ext. intro i. cring_paths.
   Qed.
 
 End Potential.
@@ -121,13 +121,13 @@ Proof.
   assert (e0 : exp u0 = 2 * a / b) by exact (exp_ln _ p2).
   assert (tz : exp u0 * (1 + (- z - u0)) ≤ exp (- z)).
   { assert (ez : exp (- z) = exp u0 * exp (- z - u0))
-      by (rewrite <- exp_plus; apply ap; ring_paths).
+      by (rewrite <- exp_plus; apply ap; cring_paths).
     rewrite ez.
     apply Rmult_le_compat_l; [exact (Rlt_le_incl _ _ (exp_pos _)) | exact (exp_ineq1_le _)]. }
   assert (tb : 2 * a * (1 + (- z - u0)) ≤ b * exp (- z)).
-  { assert (q : 2 * a = b * exp u0) by (rewrite e0; field_paths; exact (Rlt_Req_neq' _ hb)).
+  { assert (q : 2 * a = b * exp u0) by (rewrite e0; cfield_paths; repeat split; positivity).
     assert (q2 : 2 * a * (1 + (- z - u0)) = b * (exp u0 * (1 + (- z - u0))))
-      by (rewrite q; ring_paths).
+      by (rewrite q; cring_paths).
     rewrite q2. apply Rmult_le_compat_l; [exact (Rlt_le_incl _ _ hb) | exact tz]. }
   assert (c1 : 2 * a * (1 - u0) ≤ 2 * a * Rabs (1 - u0))
     by (apply Rmult_le_compat_l; [linarith | exact (Rle_abs _)]).
@@ -163,7 +163,7 @@ Example term_const_at (a : R) (ha : 0 < a) : term_const a (2 * a) = 2 * a.
 Proof.
   unfold term_const.
   assert (p : 2 * a / (2 * a) = 1)
-    by (field_paths; split; [exact (Rlt_Req_neq' _ ha) | exact (Rlt_Req_neq' _ Rlt_0_2)]).
-  rewrite p, ln_1. assert (q : 1 - 0 = 1) by ring_paths. rewrite q.
-  pose proof (Rabs_right 1 (Rlt_le_incl _ _ Rlt_0_1)) as r1. rewrite r1. ring_paths.
+    by (cfield_paths; repeat split; positivity).
+  rewrite p, ln_1. assert (q : 1 - 0 = 1) by cring_paths. rewrite q.
+  pose proof (Rabs_right 1 (Rlt_le_incl _ _ Rlt_0_1)) as r1. rewrite r1. cring_paths.
 Qed.

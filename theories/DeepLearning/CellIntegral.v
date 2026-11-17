@@ -25,8 +25,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Spaces.Nat.Core.
-From Quince.Hierarchy Require Import List Notations.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Pow Archimedean.
+From Quince.Hierarchy Require Import List Notations CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Positivity Abs Pow Archimedean.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import DarbouxSums Integral IntegralAdditive.
 From Quince.DeepLearning Require Import PiecewiseLinear DepthSeparation.
@@ -58,7 +58,7 @@ Proof.
     (fun t h1 h2 => h0 t h1 (Rle_trans _ _ _ h2 (Rle_trans _ _ _ hpq hqb)))) as i1.
   pose proof (RiemannInt_lower f p q c pr_pq hc) as i2.
   pose proof (RiemannInt_lower f q b 0 pr_qb (fun t h1 h2 => h0 t (Rle_trans _ _ _ haq h1) h2)) as i3.
-  assert (e1 : 0 * (p - a) = 0) by ring_paths. assert (e3 : 0 * (b - q) = 0) by ring_paths.
+  assert (e1 : 0 * (p - a) = 0) by cring_paths. assert (e3 : 0 * (b - q) = 0) by cring_paths.
   rewrite e1 in i1. rewrite e3 in i3. linarith.
 Qed.
 
@@ -73,8 +73,8 @@ Proof.
   apply (Rmult_le_reg_r _ _ (q - p) hpos).
   pose proof (Rmult_le_compat_l (q - t) _ _ ltac:(linarith) hp).
   pose proof (Rmult_le_compat_l (t - p) _ _ ltac:(linarith) hq).
-  assert (e1 : g t * (q - p) = (q - p) * g t) by ring_paths.
-  assert (e2 : m * (q - p) = (q - t) * m + (t - p) * m) by ring_paths.
+  assert (e1 : g t * (q - p) = (q - p) * g t) by cring_paths.
+  assert (e2 : m * (q - p) = (q - t) * m + (t - p) * m) by cring_paths.
   rewrite e1, e2, hc. linarith.
 Qed.
 
@@ -88,8 +88,8 @@ Proof.
   apply (Rmult_le_reg_r _ _ (q - p) hpos).
   pose proof (Rmult_le_compat_l (q - t) _ _ ltac:(linarith) hp).
   pose proof (Rmult_le_compat_l (t - p) _ _ ltac:(linarith) hq).
-  assert (e1 : g t * (q - p) = (q - p) * g t) by ring_paths.
-  assert (e2 : m * (q - p) = (q - t) * m + (t - p) * m) by ring_paths.
+  assert (e1 : g t * (q - p) = (q - p) * g t) by cring_paths.
+  assert (e2 : m * (q - p) = (q - t) * m + (t - p) * m) by cring_paths.
   rewrite e1, e2, hc. linarith.
 Qed.
 
@@ -111,7 +111,7 @@ Proof.
   set (u := / (2 * 2)) in *.
   assert (h4 : 0 < 2 * 2) by linarith.
   assert (hu : / 2 = u + u)
-    by (unfold u; field_paths; split; [exact (Rlt_Req_neq' _ h4) | exact (Rlt_Req_neq' _ Rlt_0_2)]).
+    by (unfold u; cfield_paths; repeat split; positivity).
   assert (hu0 : 0 < u) by (unfold u; apply Rinv_pos; linarith).
   rewrite hu in hT2.
   pose proof (Rmult_le_pos _ _ (Rlt_le_incl _ _ hd) (Rlt_le_incl _ _ hu0)) as hdu.
@@ -127,13 +127,13 @@ Proof.
   { intros p0 hp1 hp2 hgp.
     destruct (Rle_lt_dec (u + u) (g x)) as [hx | hx].
     - refine (Rle_trans _ _ _ _ (RiemannInt_sub_lower _ x x (x + d) y u (Rle_refl x) _ _ h0 _ pr));
-        [apply Rle_of_eq; ring_paths | unfold y; linarith | unfold y; linarith |].
+        [apply Rle_of_eq; cring_paths | unfold y; linarith | unfold y; linarith |].
       intros t h1 h2. apply hhi; [| exact (hT1 t h1 h2)].
       refine (chord_ge g x t p0 _ h1 _ (hg x t p0 (Rle_refl x) h1 _ _) hx (Rlt_le_incl _ _ hgp));
         unfold y; linarith.
     - destruct (Rle_lt_dec (u + u) (g y)) as [hy | hy].
       + refine (Rle_trans _ _ _ _ (RiemannInt_sub_lower _ x (x + 7 * d) y y u _ _ (Rle_refl y) h0 _ pr));
-          [apply Rle_of_eq; unfold y; ring_paths | linarith | unfold y; linarith |].
+          [apply Rle_of_eq; unfold y; cring_paths | linarith | unfold y; linarith |].
         intros t h1 h2. apply hhi; [| exact (hT3 t h1 h2)].
         refine (chord_ge g p0 t y _ _ h2 (hg p0 t y _ _ h2 (Rle_refl y)) (Rlt_le_incl _ _ hgp) hy);
           unfold y in *; linarith.
@@ -147,7 +147,7 @@ Proof.
     [| apply (hend (x + 5 * d)); [linarith | linarith | exact h2]].
   refine (Rle_trans _ _ _ _ (RiemannInt_sub_lower _ x (x + 3 * d) (x + 5 * d) y u _ _ _ h0 _ pr));
     [| linarith | linarith | unfold y; linarith |].
-  - assert (e : u * (x + 5 * d - (x + 3 * d)) = d * u + d * u) by ring_paths. rewrite e. linarith.
+  - assert (e : u * (x + 5 * d - (x + 3 * d)) = d * u + d * u) by cring_paths. rewrite e. linarith.
   - intros t ht1 ht2. apply hlo; [| exact (hT2 t ht1 ht2)].
     refine (chord_le g (x + 3 * d) t (x + 5 * d) _ ht1 ht2 (hg _ t _ _ ht1 ht2 _) h1 h2);
       unfold y; linarith.
@@ -170,16 +170,16 @@ Proof.
   induction k as [|k IH]; intros c l hcell y ey pr.
   - change (pow 2 0) with (1 : R) in *.
     destruct l as [|t l].
-    + assert (e : (1 - INR (length (nil : list R))) * kap = kap) by (cbn [length INR]; ring_paths).
+    + assert (e : (1 - INR (length (nil : list R))) * kap = kap) by (cbn [length INR]; cring_paths).
       rewrite e. refine (hcell 0%nat c y _ _ _ (knot_free_nil _ _) pr).
-      * cbn [INR]. ring_paths.
-      * rewrite ey. ring_paths.
+      * cbn [INR]. cring_paths.
+      * rewrite ey. cring_paths.
       * cbn [INR]. linarith.
     + pose proof (RiemannInt_lower f c y 0 pr (fun t _ _ => hf0 t)) as h.
       pose proof (Rmult_le_pos _ _ (INR_nonneg (length l)) hkap).
-      assert (e : 0 * (y - c) = 0) by ring_paths. rewrite e in h.
+      assert (e : 0 * (y - c) = 0) by cring_paths. rewrite e in h.
       assert (e' : (1 - INR (length (t :: l))) * kap = - (INR (length l) * kap))
-        by (cbn [length INR]; ring_paths).
+        by (cbn [length INR]; cring_paths).
       rewrite e'. linarith.
   - pose proof (pow_lt 2 k ltac:(linarith)) as hp.
     assert (hS : pow 2 (S k) = 2 * pow 2 k) by exact (pow_S 2 k).
@@ -201,16 +201,16 @@ Proof.
       unfold m in *. rewrite ey', ex in h2. linarith. }
     (* the right half, with the knots at or above [m] *)
     assert (i2 : (P - INR (length lR)) * kap ≤ RiemannInt f m y pr2).
-    { refine (IH m lR _ y ltac:(rewrite ey, hS; unfold m; ring_paths) pr2).
+    { refine (IH m lR _ y ltac:(rewrite ey, hS; unfold m; cring_paths) pr2).
       intros j x y' ex ey' hj kf pr'.
       refine (hcell (nat_add (nat_pow 2 k) j) x y' _ ey' _ _ pr').
-      - rewrite ex, INR_add, (INR_nat_pow 2), INR_2. unfold m. fold P. ring_paths.
+      - rewrite ex, INR_add, (INR_nat_pow 2), INR_2. unfold m. fold P. cring_paths.
       - rewrite INR_add, (INR_nat_pow 2), INR_2, hS. fold P. linarith.
       - intros t ht h1 h2. destruct (hin t ht) as [tL | tR]; [| exact (kf t tR h1 h2)].
         pose proof (hL t tL). pose proof (Rmult_le_pos _ _ (INR_nonneg j) (Rlt_le_incl _ _ hd)).
         rewrite ex in h1. linarith. }
     rewrite hS. rewrite <- e, INR_add in *.
     assert (ee : (2 * P - (INR (length lL) + INR (length lR))) * kap
-                 = (P - INR (length lL)) * kap + (P - INR (length lR)) * kap) by ring_paths.
+                 = (P - INR (length lL)) * kap + (P - INR (length lR)) * kap) by cring_paths.
     rewrite ee. linarith.
 Qed.

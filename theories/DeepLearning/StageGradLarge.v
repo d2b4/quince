@@ -37,8 +37,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import FinSets Notations RangeSum Projective OrderedSquares.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
+From Quince.Hierarchy Require Import FinSets Notations RangeSum Projective OrderedSquares CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import FreeModule.
 From Quince.Combinatorics Require Import ListSum FiniteSumRing.
@@ -70,7 +70,7 @@ Proof.
   pose proof (Rmult_le_compat_l (exp (- y)) 24 (exp y) (Rlt_le_incl _ _ (exp_pos _))
                 ltac:(linarith)) as k.
   assert (r : exp (- y) * exp y = 1).
-  { rewrite <- exp_plus. assert (r0 : - y + y = 0) by ring_paths. rewrite r0. exact exp_0. }
+  { rewrite <- exp_plus. assert (r0 : - y + y = 0) by cring_paths. rewrite r0. exact exp_0. }
   rewrite r in k. exact k.
 Qed.
 
@@ -122,11 +122,11 @@ Section Large.
     pose proof (Rinv_pos _ hmup) as p. pose proof (Rinv_pos _ hmum) as p'.
     destruct hmu as [e | e]; rewrite e.
     - assert (r : mup * (24 * (/ mup + / mum)) = 24 * (mup * / mup) + 24 * (mup * / mum))
-        by ring_paths.
+        by cring_paths.
       rewrite r, (Rinv_l mup (Rlt_neq _ hmup)).
       pose proof (Rmult_le_pos _ _ (Rlt_le_incl _ _ hmup) (Rlt_le_incl _ _ p')). linarith.
     - assert (r : mum * (24 * (/ mup + / mum)) = 24 * (mum * / mum) + 24 * (mum * / mup))
-        by ring_paths.
+        by cring_paths.
       rewrite r, (Rinv_l mum (Rlt_neq _ hmum)).
       pose proof (Rmult_le_pos _ _ (Rlt_le_incl _ _ hmum) (Rlt_le_incl _ _ p)). linarith.
   Qed.
@@ -318,13 +318,13 @@ Section Large.
     assert (ey : y * delta = 3 / 2 * tilde_beta X sep eta heta i).
     { unfold y.
       assert (r : 3 / 2 * tilde_beta X sep eta heta i * / delta * delta
-                  = 3 / 2 * tilde_beta X sep eta heta i * (delta * / delta)) by ring_paths.
-      rewrite r, (Rinv_l delta (Rlt_neq _ hdelta0)). ring_paths. }
+                  = 3 / 2 * tilde_beta X sep eta heta i * (delta * / delta)) by cring_paths.
+      rewrite r, (Rinv_l delta (Rlt_neq _ hdelta0)). cring_paths. }
     assert (r : K m i t * (3 / 2) = y * delta * / P).
-    { rewrite ey. unfold k_point, P. ring_paths. }
+    { rewrite ey. unfold k_point, P. cring_paths. }
     rewrite r. apply div_le_of_le_mult; [exact P0 |].
     pose proof (Rmult_le_compat_l delta y P (Rlt_le_incl _ _ hdelta0) yP) as k.
-    assert (r' : delta * y = y * delta) by ring_paths. rewrite r' in k. exact k.
+    assert (r' : delta * y = y * delta) by cring_paths. rewrite r' in k. exact k.
   Qed.
 
   End Past.

@@ -37,8 +37,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import FinSets Notations Projective.
-From Quince.Reals Require Import Axioms Ring Order.
+From Quince.Hierarchy Require Import FinSets Notations Projective CRingTactic.
+From Quince.Reals Require Import Axioms Order.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp.
 From Quince.Algebra Require Import FreeModule FreeModuleRec.
@@ -81,7 +81,7 @@ Section Checks.
   Proof. rewrite <- (cproj_nest_r X T T' h z), hz. exact (cproj_vzero T'). Qed.
 
   Lemma vzero_plus (u : fvec (R := R) d) : 0 + u = u.
-  Proof. apply path_forall; intro k. change (0 + u k = u k). ring_paths. Qed.
+  Proof. apply path_forall; intro k. change (0 + u k = u k). cring_paths. Qed.
 
   Lemma stage_block_plus (j : nat) (u v : fvec (R := R) d)
     : stage_block X sep j (u + v) = stage_block X sep j u + stage_block X sep j v.
@@ -92,7 +92,7 @@ Section Checks.
             + - (cproj X (stT j.+1) u k + cproj X (stT j.+1) v k)
             = cproj X (stT j) u k + - cproj X (stT j.+1) u k
               + (cproj X (stT j) v k + - cproj X (stT j.+1) v k)).
-    ring_paths.
+    cring_paths.
   Qed.
 
   (** A vector of the span of [T_k] has no [Q_k] part. *)
@@ -101,7 +101,7 @@ Section Checks.
   Proof.
     unfold stage_block, bproj.
     rewrite hz, (cproj_sub_zero _ _ (stage_T_sub_succ X sep k) z hz).
-    apply path_forall; intro i. change (0 + - 0 = (0 : R)). ring_paths.
+    apply path_forall; intro i. change (0 + - 0 = (0 : R)). cring_paths.
   Qed.
 
   (** [Σ_{n ∈ S_{j+1}} βₙ ⟨xₙ, w⟩ xₙ] lies in the span of [T_{j+1}]. *)
@@ -177,7 +177,7 @@ Section Checks.
         destruct (dec (m = m)) as [_ | np]; [| destruct (np idpath)].
         rewrite (check_sum_ext m _ w).
         * rewrite es. apply path_forall; intro k.
-          change (r k + - A m v k + A m v k = r k). ring_paths.
+          change (r k + - A m v k + A m v k = r k). cring_paths.
         * intros j l. destruct (dec (j = m)) as [p | _]; [| reflexivity].
           rewrite p in l. destruct (lt_irrefl _ l).
   Qed.
@@ -219,7 +219,7 @@ Section Checks.
     apply path_forall; intro k.
     change (cproj X (stT m) (fvec_rec N (mask X (stage_supp X sep m)) beta) k
             + - cproj X (stT m) (fvec_rec N (mask X (stage_supp X sep m)) beta) k = 0).
-    ring_paths.
+    cring_paths.
   Qed.
 
 End Checks.
@@ -306,7 +306,7 @@ Section Examples.
     apply path_forall; intro k.
     change (fvec_rec N (mask X (stage_supp X sep 0)) beta k
             + - fvec_rec N (mask X (stage_supp X sep 0)) beta k = 0).
-    ring_paths.
+    cring_paths.
   Qed.
 
 End Examples.

@@ -34,8 +34,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Spaces.Nat.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import FinSets Notations OrderedSquares RangeSum Projective.
-From Quince.Reals Require Import Axioms Derived Ring Inequalities Abs Archimedean.
+From Quince.Hierarchy Require Import FinSets Notations OrderedSquares RangeSum Projective CRingTactic.
+From Quince.Reals Require Import Axioms Derived Inequalities Abs Archimedean.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import FreeModule.
 From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm.
@@ -54,7 +54,7 @@ Lemma sq_sum3_le (a b c : R) : (a + b + c) * (a + b + c) ≤ 3 * (a * a + b * b 
 Proof.
   pose proof (Rle_0_sqr (a - b)). pose proof (Rle_0_sqr (b - c)). pose proof (Rle_0_sqr (a - c)).
   assert (e : 3 * (a * a + b * b + c * c) - (a + b + c) * (a + b + c)
-              = (a - b) * (a - b) + (b - c) * (b - c) + (a - c) * (a - c)) by ring_paths.
+              = (a - b) * (a - b) + (b - c) * (b - c) + (a - c) * (a - c)) by cring_paths.
   linarith.
 Qed.
 
@@ -95,7 +95,7 @@ Section Increment.
     rewrite (Rabs_pos_eq _ (Rlt_le_incl _ _ (Rinv_pos _ pp))).
     pose proof (inner_norm_nonneg dot (wh m)) as n0.
     pose proof (Rmult_le_compat_r _ _ _ n0 q) as q2.
-    assert (e : / t * nrm (wh m) = nrm (wh m) * / t) by ring_paths.
+    assert (e : / t * nrm (wh m) = nrm (wh m) * / t) by cring_paths.
     rewrite <- e. exact q2.
   Qed.
 
@@ -142,7 +142,7 @@ Section Increment.
                      + wh_norms * / INR t * (wh_norms * / INR t) + k1 (INR t) * k1 (INR t))
                 = 3 * (/ L * / L * (nrm (loss_grad X dl (w t)) * nrm (loss_grad X dl (w t)))
                        + wh_norms * wh_norms * (/ INR t * / INR t)
-                       + k1 (INR t) * k1 (INR t))) by ring_paths.
+                       + k1 (INR t) * k1 (INR t))) by cring_paths.
     rewrite e in b3. linarith.
   Qed.
 

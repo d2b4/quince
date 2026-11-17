@@ -37,8 +37,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
-From Quince.Hierarchy Require Import List ListLength FinSets Notations.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Pow Archimedean.
+From Quince.Hierarchy Require Import List ListLength FinSets Notations CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Pow Archimedean.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import FreeModule.
 From Quince.DeepLearning Require Import Feedforward PiecewiseLinear ReluPiecewiseLinear
@@ -81,12 +81,12 @@ Proof.
     set (P := INR (nat_pow (S w) p)) in *. set (L := INR (length l)) in *.
     cbn [INR length]. fold L.
     assert (e : (1 + INR w) * P * (L + (1 + (1 + 0)))
-                = P * ((1 + INR w) * (L + (1 + (1 + 0))))) by ring_paths.
+                = P * ((1 + INR w) * (L + (1 + (1 + 0))))) by cring_paths.
     rewrite e. apply Rmult_le_compat_l; [exact hp|].
     assert (0 ≤ (INR w - INR h) * (L + (1 + (1 + 0)))) by (apply Rmult_le_pos; linarith).
     assert (e' : (1 + INR w) * (L + (1 + (1 + 0)))
                  = L + INR h * (1 + (1 + L)) + (1 + (1 + 0))
-                   + (INR w - INR h) * (L + (1 + (1 + 0)))) by ring_paths.
+                   + (INR w - INR h) * (L + (1 + (1 + 0)))) by cring_paths.
     rewrite e'. linarith.
 Qed.
 
@@ -140,7 +140,7 @@ Proof.
   induction k as [|k IH]; intros c d hd l hl.
   - destruct l as [|t l].
     + refine (0%nat; (_, knot_free_nil _ _)). rewrite pow_0. cbn [INR].
-      apply Rle_of_eq. ring_paths.
+      apply Rle_of_eq. cring_paths.
     + destruct (not_lt_zero_r _ (leq_pred' hl)).
   - set (m := c + pow 2 k * d).
     destruct (list_split_at m l) as [lL [lR [[[e hin] hL] hR]]].
@@ -157,9 +157,9 @@ Proof.
       refine (nat_add (nat_pow 2 k) j; (_, _)).
       * rewrite INR_add, (INR_nat_pow 2), INR_2, pow_S. linarith.
       * rewrite INR_add, (INR_nat_pow 2), INR_2.
-        assert (e1 : c + (pow 2 k + INR j) * d = m + INR j * d) by (unfold m; ring_paths).
+        assert (e1 : c + (pow 2 k + INR j) * d = m + INR j * d) by (unfold m; cring_paths).
         assert (e2 : c + (pow 2 k + INR j + 1) * d = m + (INR j + 1) * d)
-          by (unfold m; ring_paths).
+          by (unfold m; cring_paths).
         rewrite e1, e2. intros t ht h1 h2.
         destruct (hin t ht) as [tL | tR]; [| exact (hkf t tR h1 h2)].
         pose proof (hL t tL). pose proof (Rmult_le_pos _ _ (INR_nonneg j) (Rlt_le_incl _ _ hd)).
@@ -215,18 +215,18 @@ Proof.
   assert (ex : tri_iter (S k) x = 0).
   { apply (fst (tri_grid (S k)) j x).
     - rewrite hS. linarith.
-    - rewrite hS. transitivity (2 * INR j * (pow 2 k * d)); [unfold x; ring_paths|].
-      rewrite hpd. ring_paths. }
+    - rewrite hS. transitivity (2 * INR j * (pow 2 k * d)); [unfold x; cring_paths|].
+      rewrite hpd. cring_paths. }
   assert (ey : tri_iter (S k) y = 0).
   { apply (fst (tri_grid (S k)) (S j) y).
     - rewrite hS. cbn [INR]. linarith.
-    - rewrite hS. transitivity (2 * (1 + INR j) * (pow 2 k * d)); [unfold y; ring_paths|].
-      rewrite hpd. cbn [INR]. ring_paths. }
+    - rewrite hS. transitivity (2 * (1 + INR j) * (pow 2 k * d)); [unfold y; cring_paths|].
+      rewrite hpd. cbn [INR]. cring_paths. }
   assert (ez : tri_iter (S k) z = 1).
   { apply (snd (tri_grid (S k)) j z).
     - rewrite hS. linarith.
-    - rewrite hS. transitivity ((2 * INR j + 2 * / 2) * (pow 2 k * d)); [unfold z; ring_paths|].
-      rewrite h2, hpd. ring_paths. }
+    - rewrite hS. transitivity ((2 * INR j + 2 * / 2) * (pow 2 k * d)); [unfold z; cring_paths|].
+      rewrite h2, hpd. cring_paths. }
   assert (hxz : x ≤ z) by (unfold x, z; apply Rplus_le_compat_l, Rmult_le_compat_r; linarith).
   assert (hzy : z ≤ y) by (unfold y, z; apply Rplus_le_compat_l, Rmult_le_compat_r; linarith).
   assert (hx0 : 0 ≤ x) by (unfold x; pose proof (Rmult_le_pos _ _ hj0 (Rlt_le_incl _ _ hd)); linarith).
@@ -236,21 +236,21 @@ Proof.
   (* The network is affine on the cell, so its midpoint value is the mean. *)
   pose proof (hpwl x z y hx0 hxz hzy hy1 hkf) as hmid.
   assert (em : 2 * net1 N z = net1 N x + net1 N y).
-  { assert (e1 : y - x = d) by (unfold x, y; ring_paths).
-    assert (e2 : y - z = (1 - / 2) * d) by (unfold y, z; ring_paths).
-    assert (e3 : z - x = / 2 * d) by (unfold x, z; ring_paths).
+  { assert (e1 : y - x = d) by (unfold x, y; cring_paths).
+    assert (e2 : y - z = (1 - / 2) * d) by (unfold y, z; cring_paths).
+    assert (e3 : z - x = / 2 * d) by (unfold x, z; cring_paths).
     rewrite e1, e2, e3 in hmid.
     transitivity (2 * pow 2 k * (d * net1 N z)).
-    { transitivity (2 * (pow 2 k * d) * net1 N z); [rewrite hpd; ring_paths | ring_paths]. }
+    { transitivity (2 * (pow 2 k * d) * net1 N z); [rewrite hpd; cring_paths | cring_paths]. }
     rewrite hmid.
     transitivity ((2 - 2 * / 2) * (pow 2 k * d) * net1 N x + (2 * / 2) * (pow 2 k * d) * net1 N y);
-      [ring_paths|].
-    rewrite h2, hpd. ring_paths. }
+      [cring_paths|].
+    rewrite h2, hpd. cring_paths. }
   destruct (affine_misses_peak _ _ _ em) as [[h | h] | h].
   - refine (x; ((hx0, _), _)); [linarith|].
-    rewrite ex. assert (e : net1 N x - 0 = net1 N x) by ring_paths. rewrite e. exact h.
+    rewrite ex. assert (e : net1 N x - 0 = net1 N x) by cring_paths. rewrite e. exact h.
   - refine (y; ((_, hy1), _)); [linarith|].
-    rewrite ey. assert (e : net1 N y - 0 = net1 N y) by ring_paths. rewrite e. exact h.
+    rewrite ey. assert (e : net1 N y - 0 = net1 N y) by cring_paths. rewrite e. exact h.
   - refine (z; ((_, _), _)); [linarith | linarith |].
     rewrite ez. exact h.
 Qed.

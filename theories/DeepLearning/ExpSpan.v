@@ -26,9 +26,9 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import List FinSets Notations.
+From Quince.Hierarchy Require Import List FinSets Notations CRingTactic.
 From Quince.Combinatorics Require Import ListSum FiniteTypes.
-From Quince.Reals Require Import Axioms Ring Dist.
+From Quince.Reals Require Import Axioms Dist.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import FreeModule.
 From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm.
@@ -101,8 +101,8 @@ Section Box.
     : exp_sum (l1 ++ l2) x = exp_sum l1 x + exp_sum l2 x.
   Proof.
     induction l1 as [|[c a] l1 IH]; cbn.
-    - ring_paths.
-    - rewrite IH. ring_paths.
+    - cring_paths.
+    - rewrite IH. cring_paths.
   Qed.
 
   (** Each term of [l] multiplied by [c e^{a · x}]. *)
@@ -128,23 +128,23 @@ Section Box.
     : exp_sum (exp_scale c a l) x = c * exp (dot a x) * exp_sum l x.
   Proof.
     induction l as [|[c' a'] l IH]; cbn.
-    - ring_paths.
-    - rewrite IH, dot_plus_l, exp_plus. ring_paths.
+    - cring_paths.
+    - rewrite IH, dot_plus_l, exp_plus. cring_paths.
   Qed.
 
   Lemma exp_sum_mult (l1 l2 : list (R * fvec (R := R) d)) (x : fvec (R := R) d)
     : exp_sum l1 x * exp_sum l2 x = exp_sum (exp_pairs l1 l2) x.
   Proof.
     induction l1 as [|[c a] l1 IH]; cbn.
-    - ring_paths.
-    - rewrite exp_sum_app, exp_sum_scale, <- IH. ring_paths.
+    - cring_paths.
+    - rewrite exp_sum_app, exp_sum_scale, <- IH. cring_paths.
   Qed.
 
   Global Instance isfunctionalgebra_exp_span : IsFunctionAlgebra exp_span.
   Proof.
     constructor.
     - intro c. apply tr. exists ((c, 0) :: nil). intro x. cbn.
-      rewrite dot_zero_l, exp_0. ring_paths.
+      rewrite dot_zero_l, exp_0. cring_paths.
     - intros f g hf hg. strip_truncations. destruct hf as [l1 e1], hg as [l2 e2].
       apply tr. exists (l1 ++ l2). intro x. rewrite exp_sum_app, e1, e2. reflexivity.
     - intros f g hf hg. strip_truncations. destruct hf as [l1 e1], hg as [l2 e2].
@@ -179,11 +179,11 @@ Section Box.
     intros x y hxy. apply tr.
     set (v := x.1 - y.1).
     exists (fun z : box_space => exp (dot v z.1)). split.
-    - apply tr. exists ((1, v) :: nil). intro z. cbn. ring_paths.
+    - apply tr. exists ((1, v) :: nil). intro z. cbn. cring_paths.
     - intro e. apply hxy. apply path_sigma_hprop.
       pose proof (exp_inv _ _ e) as e1.
       assert (e2 : dot v v = 0).
-      { unfold v at 2. rewrite dot_plus_r, dot_neg_r, e1. ring_paths. }
+      { unfold v at 2. rewrite dot_plus_r, dot_neg_r, e1. cring_paths. }
       pose proof (dot_self_zero v e2) as e3.
       apply path_forall. intro i. pose proof (ap (fun u => u i) e3) as e4. cbn in e4.
       unfold v in e4. change (x.1 i - y.1 i = 0) in e4. linarith.

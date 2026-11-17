@@ -33,8 +33,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle Truncations.Core Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets Notations Projective.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Archimedean.
+From Quince.Hierarchy Require Import FinSets Notations Projective CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities Abs Archimedean.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import Module FreeModule FreeModuleRec.
 From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm.
@@ -57,8 +57,7 @@ Lemma logistic_neg_exp (u : R) : logistic (- u) = exp (- u) * / (1 + exp (- u)).
 Proof.
   unfold logistic. rewrite Ropp_involutive.
   pose proof (exp_pos u) as p.
-  rewrite exp_Ropp. field_paths. split; apply Rlt_Req_neq'; [exact p|].
-  change (0 < exp u + 1). pose proof Rlt_0_1. linarith.
+  rewrite exp_Ropp. cfield_paths. repeat split; positivity.
 Qed.
 
 (** [σ] increases. *)
@@ -80,23 +79,23 @@ Proof.
   pose proof (Rinv_pos _ p1) as y0.
   set (y := / (1 + x)) in *.
   assert (e : y + y * x = 1).
-  { assert (e' : y * (1 + x) = 1) by (unfold y; field_paths; exact (Rlt_Req_neq' _ p1)).
-    assert (e2 : y * (1 + x) = y + y * x) by ring_paths.
+  { assert (e' : y * (1 + x) = 1) by (unfold y; cfield_paths; repeat split; positivity).
+    assert (e2 : y * (1 + x) = y + y * x) by cring_paths.
     rewrite <- e2. exact e'. }
   pose proof (Rmult_lt_0_compat _ _ y0 hx) as yx.
   assert (hy1 : y ≤ 1) by linarith.
   assert (hxy : x * y ≤ x * 1) by exact (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ hx) hy1).
   pose proof (Rmult_lt_0_compat _ _ hx hx) as xx.
   split.
-  - assert (e1 : (1 + x) * x = x * 1 + x * x) by ring_paths.
+  - assert (e1 : (1 + x) * x = x * 1 + x * x) by cring_paths.
     rewrite e1. linarith.
   - assert (hl : 1 - x ≤ y).
     { assert (q : 0 ≤ (1 - y) * x).
       { apply Rmult_le_pos; [linarith | exact (Rlt_le_incl _ _ hx)]. }
-      assert (e3 : (1 - y) * x = x - y * x) by ring_paths.
+      assert (e3 : (1 - y) * x = x - y * x) by cring_paths.
       rewrite e3 in q. linarith. }
     pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ hx) hl) as m.
-    assert (e4 : (1 - x) * x = x * (1 - x)) by ring_paths.
+    assert (e4 : (1 - x) * x = x * (1 - x)) by cring_paths.
     rewrite e4. exact m.
 Qed.
 
@@ -107,7 +106,7 @@ Proof. pose proof (logistic_pos (- u)). cbn beta. linarith. Qed.
 Lemma dlog_upper (u : R) : - dlog u ≤ (1 + exp (- (1 * u))) * exp (- u).
 Proof.
   cbn beta. rewrite Ropp_involutive, logistic_neg_exp.
-  assert (e : 1 * u = u) by ring_paths. rewrite e.
+  assert (e : 1 * u = u) by cring_paths. rewrite e.
   exact (fst (frac_bounds _ (exp_pos (- u)))).
 Qed.
 
@@ -115,7 +114,7 @@ Qed.
 Lemma dlog_lower (u : R) : (1 - exp (- (1 * u))) * exp (- u) ≤ - dlog u.
 Proof.
   cbn beta. rewrite Ropp_involutive, logistic_neg_exp.
-  assert (e : 1 * u = u) by ring_paths. rewrite e.
+  assert (e : 1 * u = u) by cring_paths. rewrite e.
   exact (snd (frac_bounds _ (exp_pos (- u)))).
 Qed.
 
@@ -138,7 +137,7 @@ Proof.
   exists (- ln (eps / 2)).
   pose proof (logistic_loss_tail (- ln (eps / 2))) as k.
   rewrite Ropp_involutive, (exp_ln _ h2) in k.
-  assert (e : eps / 2 + eps / 2 = eps) by (field_paths; exact (Rlt_Req_neq' _ t2)).
+  assert (e : eps / 2 + eps / 2 = eps) by (cfield_paths; repeat split; positivity).
   linarith.
 Qed.
 
@@ -146,8 +145,8 @@ Lemma dlog_lip `{ExcludedMiddle} (u v : R) : Rabs (dlog u - dlog v) ≤ / 4 * Ra
 Proof.
   pose proof (logistic_lipschitz (- u) (- v)) as k. cbn beta.
   assert (e : - logistic (- u) - - logistic (- v) = - (logistic (- u) - logistic (- v)))
-    by ring_paths.
-  assert (e2 : - u - - v = - (u - v)) by ring_paths.
+    by cring_paths.
+  assert (e2 : - u - - v = - (u - v)) by cring_paths.
   rewrite e, Rabs_Ropp. rewrite e2, Rabs_Ropp in k. exact k.
 Qed.
 
@@ -253,7 +252,7 @@ Qed.
 
 Lemma exp_neg_ln_two : exp (- (1 * ln 2)) ≤ / 2.
 Proof.
-  assert (e : 1 * ln 2 = ln 2) by ring_paths.
+  assert (e : 1 * ln 2 = ln 2) by cring_paths.
   rewrite e, exp_Ropp, (exp_ln _ Rlt_0_2). exact (Rle_refl _).
 Qed.
 

@@ -34,8 +34,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics.
-From Quince.Hierarchy Require Import FinSets Notations.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
+From Quince.Hierarchy Require Import FinSets Notations CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import Module FreeModule FreeModuleRec.
 From Quince.Combinatorics Require Import ListSum FiniteSumRing.
@@ -51,7 +51,7 @@ Lemma inv_sum_le (A B : R) (hA : 0 ≤ A) (hB : 0 ≤ B)
 Proof.
   assert (hD : 0 < 1 + A + B) by (pose proof Rlt_0_1; linarith).
   assert (hs : 0 < / (1 + A + B)) by exact (Rinv_pos _ hD).
-  assert (e : / (1 + A + B) * (1 + A + B) = 1) by (field_paths; exact (Rlt_Req_neq' _ hD)).
+  assert (e : / (1 + A + B) * (1 + A + B) = 1) by (cfield_paths; repeat split; positivity).
   refine (hs, (_, _)).
   - pose proof (Rmult_le_compat_l (/ (1 + A + B)) A (1 + A + B) (Rlt_le_incl _ _ hs)
                   ltac:(pose proof Rlt_0_1; linarith)).
@@ -113,7 +113,7 @@ Section KKT.
       pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ g) k) as k2.
       assert (e : (dot (X i) wh - 1) * (s * (- dot (X i) v * / (dot (X i) wh - 1)))
                   = - (s * dot (X i) v))
-        by (field_paths; exact (Rlt_Req_neq' _ g)).
+        by (cfield_paths; repeat split; positivity).
       rewrite e in k2. linarith.
   Qed.
 
@@ -139,15 +139,15 @@ Section KKT.
     assert (sq : s * dot v v ≤ - G).
     { pose proof (Rmult_le_compat_l (- G) _ _ ltac:(linarith) sB) as k.
       assert (e : - G * (s * B) = s * dot v v)
-        by (unfold B; field_paths; exact (Rlt_Req_neq' (- G) ltac:(linarith))).
+        by (unfold B; cfield_paths; exact (Rlt_neq_neg _ g)).
       rewrite e in k. linarith. }
     assert (o2 : 0 ≤ s * (2 * G + s * dot v v)).
-    { assert (e : s * (2 * G + s * dot v v) = s * G + s * G + s * (s * dot v v)) by ring_paths.
+    { assert (e : s * (2 * G + s * dot v v) = s * G + s * G + s * (s * dot v v)) by cring_paths.
       rewrite e. linarith. }
     pose proof (Rmult_le_compat_l s (2 * G + s * dot v v) G (Rlt_le_incl _ _ hs)
                   ltac:(linarith)) as o3.
     pose proof (Rmult_lt_0_compat s (- G) hs ltac:(linarith)) as o4.
-    assert (e : s * (- G) = - (s * G)) by ring_paths. rewrite e in o4.
+    assert (e : s * (- G) = - (s * G)) by cring_paths. rewrite e in o4.
     assert (z : Empty) by linarith. destruct z.
   Qed.
 
@@ -181,7 +181,7 @@ Section KKT.
       + apply path_forall; intro j. refine ((e j)^ @ _). rewrite fvec_rec_coord.
         apply sum_fin_ext. intro i. unfold alpha, support_points.
         destruct (dec (dot (X i) wh = 1)); [reflexivity |].
-        change (a i * 0 = 0 * X i j). ring_paths.
+        change (a i * 0 = 0 * X i j). cring_paths.
     - assert (h : forall i, dot (X i) wh = 1 -> 0 ≤ dot (X i) v).
       { intros i p. pose proof (hv i) as q. unfold support_points in q.
         destruct (dec (dot (X i) wh = 1)) as [_ | n]; [exact q | destruct (n p)]. }

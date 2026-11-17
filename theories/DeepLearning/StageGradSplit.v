@@ -43,8 +43,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import FinSets Notations RangeSum Projective.
-From Quince.Reals Require Import Axioms Ring Order Inequalities.
+From Quince.Hierarchy Require Import FinSets Notations RangeSum Projective CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Order Inequalities.
 From Quince.Algebra Require Import FreeModule FreeModuleRec.
 From Quince.Combinatorics Require Import ListSum FiniteSum FiniteSumRing FinSubsetEnum.
 From Quince.LinearAlgebra Require Import DotProduct.
@@ -76,7 +76,7 @@ Proof.
   rewrite <- (nat_add_sub_r_cancel hk), sum_range_add.
   change (sum_range g k + g k + sum_range (fun i => g (S k + i)%nat) (n - S k) = g k).
   rewrite (sum_range_zeros g k), (sum_range_zeros (fun i => g (S k + i)%nat) (n - S k)).
-  - ring_paths.
+  - cring_paths.
   - intros i hi. apply hg.
     + rewrite <- (nat_add_sub_r_cancel hk). exact (nat_add_l_strictly_monotone _ hi).
     + intro p. apply (lt_irrefl k). pose proof (leq_add_r (S k) i) as q. rewrite p in q.
@@ -111,7 +111,7 @@ Proof.
   assert (hs : 0 < iter_ln_seg (S m) (S q) t).
   { apply iter_ln_seg_pos. intros j hj. apply ht.
     rewrite <- e. exact (nat_add_l_strictly_monotone (S m) hj). }
-  field_paths. split; apply Rlt_Req_neq'; assumption.
+  cfield_paths. split; apply Rlt_neq; assumption.
 Qed.
 
 Section Points.
@@ -135,7 +135,7 @@ Section Points.
     rewrite dot_fvec_rec_l. apply sum_fin_ext. intro i.
     destruct (bool_cases (T i)) as [e | e].
     - rewrite (mask_true X T i e), e. reflexivity.
-    - rewrite (mask_false X T i e), e, dot_zero_l. ring_paths.
+    - rewrite (mask_false X T i e), e, dot_zero_l. cring_paths.
   Qed.
 
   Lemma dot_check_sum (b : Fin N -> R) (w : nat -> fvec (R := R) d) (v : fvec (R := R) d)
@@ -154,7 +154,7 @@ Section Points.
       rewrite dot_plus_l, IH, dot_comm, dot_quad_comb. apply ap. apply sum_fin_ext. intro i.
       destruct (bool_cases (S_ l i)) as [e | e].
       + rewrite (mask_true X _ i e), e. reflexivity.
-      + rewrite (mask_false X _ i e), e, !dot_zero_l. ring_paths.
+      + rewrite (mask_false X _ i e), e, !dot_zero_l. cring_paths.
   Qed.
 
   (** Eq. 67 against [v]. *)
@@ -193,13 +193,13 @@ Section Points.
     { unfold q_lin. rewrite dot_comm, dot_sum_range, <- sum_range_minus, sum_range_mult_l.
       apply fold_range_ext. intros l _.
       rewrite dot_scalar_r, dot_comm, dot_wh, <- (sum_range_mult_l (/ P l)).
-      unfold a, b, z, P. ring_paths. }
+      unfold a, b, z, P. cring_paths. }
     (* Eq. 93's regrouping: the [w̌_{l,j}] terms go to the stage [j] of their point. *)
     rewrite h1, sum_range_tri. apply ap.
     rewrite <- sum_range_minus. apply fold_range_ext. intros m hm.
     assert (hA : / P m * a m = sum_fin N (fun i => if S_ m i then / P m * beta i * z i else 0)).
     { unfold a. rewrite sum_fin_mult_l. apply sum_fin_ext. intro i.
-      destruct (S_ m i); ring_paths. }
+      destruct (S_ m i); cring_paths. }
     assert (hB : sum_range (fun q => / P (S m + q)%nat * b (S m + q)%nat m) (Ms - S m)
                  = sum_fin N (fun i => if S_ m i
                                        then sum_range (fun q => / P (S m + q)%nat * beta i
@@ -212,12 +212,12 @@ Section Points.
                                                                 * z i
                                                            else 0)) (Ms - S m)).
       - apply fold_range_ext. intros q _. unfold b. rewrite sum_fin_mult_l. apply sum_fin_ext.
-        intro i. destruct (S_ m i); ring_paths.
+        intro i. destruct (S_ m i); cring_paths.
       - rewrite sum_range_fin_swap. apply sum_fin_ext. intro i. destruct (S_ m i).
         + reflexivity.
         + apply sum_range_zeros. intros q _. reflexivity. }
     rewrite hA, hB, sum_fin_minus. apply sum_fin_ext. intro i. destruct (S_ m i).
-    2: ring_paths.
+    2: cring_paths.
     transitivity (/ P m * beta i * z i
                   - / P m * beta i * z i
                     * sum_range (fun q => dot (X i) (wc (S m + q)%nat m)
@@ -227,8 +227,8 @@ Section Points.
       { pose proof (nat_add_l_strictly_monotone (S m) hq) as h.
         rewrite (nat_add_sub_r_cancel hm) in h. exact h. }
       unfold P. rewrite (inv_prod_split m q t (fun r hr => ht r (leq_trans hr hx))).
-      ring_paths.
-    - unfold k_point, s_point, P, z. ring_paths.
+      cring_paths.
+    - unfold k_point, s_point, P, z. cring_paths.
   Qed.
 
   (** * 4. Eq. 87's partition *)
@@ -244,17 +244,17 @@ Section Points.
       + change (S_ m0 i = true) in l0. rewrite l0.
         destruct (bool_cases (stage_plus X sep m0 i)) as [p | p]; rewrite p.
         * destruct (false_ne_true (snd (leave_unique X sep m0 m0 i true false l0 p))^).
-        * ring_paths.
+        * cring_paths.
       + change (stage_plus X sep m0 i = true) in l0. rewrite l0.
         destruct (bool_cases (S_ m0 i)) as [p | p]; rewrite p.
         * destruct (false_ne_true (snd (leave_unique X sep m0 m0 i false true l0 p))).
-        * ring_paths.
+        * cring_paths.
     - intros j _ hne.
       destruct (bool_cases (S_ j i)) as [p | p].
       { destruct (hne (fst (leave_unique X sep j m0 i true b0 p l0))). }
       destruct (bool_cases (stage_plus X sep j i)) as [p' | p'].
       { destruct (hne (fst (leave_unique X sep j m0 i false b0 p' l0))). }
-      rewrite p, p'. ring_paths.
+      rewrite p, p'. cring_paths.
   Qed.
 
   (** A sum over the data, split by the stage at which each point leaves. *)
@@ -271,9 +271,9 @@ Section Points.
     rewrite sum_range_fin_swap. apply sum_fin_ext. intro i.
     transitivity (f i * sum_range (fun m => (if S_ m i then 1 else 0)
                                             + (if stage_plus X sep m i then 1 else 0)) M).
-    - rewrite (leave_count M hM i). ring_paths.
+    - rewrite (leave_count M hM i). cring_paths.
     - rewrite sum_range_mult_l. apply fold_range_ext. intros m _.
-      destruct (S_ m i), (stage_plus X sep m i); ring_paths.
+      destruct (S_ m i), (stage_plus X sep m i); cring_paths.
   Qed.
 
   (** * 5. [G(t)] by the points *)
@@ -313,8 +313,8 @@ Section Points.
                                        * dot r (X i))
                    = - sum_fin N g).
       { rewrite <- sum_fin_neg. apply sum_fin_ext. intro i. unfold g, u.
-        rewrite (dot_comm r (X i)). ring_paths. }
-      rewrite hg. ring_paths. }
+        rewrite (dot_comm r (X i)). cring_paths. }
+      rewrite hg. cring_paths. }
     rewrite (sum_partition Ms hM g).
     assert (hS : sum_range (fun m => sum_fin N (fun i => if S_ m i then g i else 0)) Ms
                  - sum_range (fun m => sum_fin N (fun i =>
@@ -330,7 +330,7 @@ Section Points.
                      else 0)) Ms).
     { rewrite <- sum_range_minus. apply fold_range_ext. intros m _.
       rewrite sum_fin_minus. apply sum_fin_ext. intro i. unfold g.
-      destruct (S_ m i); ring_paths. }
+      destruct (S_ m i); cring_paths. }
     transitivity (eta * ((sum_range (fun m => sum_fin N (fun i => if S_ m i then g i else 0)) Ms
                           - sum_range (fun m => sum_fin N (fun i =>
                               if S_ m i
@@ -339,7 +339,7 @@ Section Points.
                               else 0)) Ms)
                          + sum_range (fun m => sum_fin N (fun i =>
                              if stage_plus X sep m i then g i else 0)) Ms)).
-    { ring_paths. }
+    { cring_paths. }
     rewrite hS. reflexivity.
   Qed.
 

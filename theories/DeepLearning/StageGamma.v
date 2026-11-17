@@ -47,8 +47,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Notations RangeSum.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Archimedean.
+From Quince.Hierarchy Require Import Notations RangeSum CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Positivity Abs Archimedean.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp ExpBernsteinBound IteratedLog IteratedLogRecipStep.
 
@@ -68,18 +68,18 @@ Proof.
     assert (D0 : 2 / 3 ≤ D) by (unfold D; linarith).
     assert (iD : / D ≤ / (2 / 3)) by (apply Rinv_le_contravar; linarith).
     assert (e : / (2 / 3) = 3 / 2).
-    { field_paths.
-      split; apply Rlt_Req_neq'; [change (0 < 1 + 1) | change (0 < 1 + (1 + 1))]; linarith. }
+    { cfield_paths.
+      repeat split; positivity. }
     rewrite e in iD.
     pose proof (Rle_0_sqr s) as sq.
-    assert (e2 : ((- s * - s) / 2) / D = (s * s / 2) * / D) by ring_paths.
+    assert (e2 : ((- s * - s) / 2) / D = (s * s / 2) * / D) by cring_paths.
     rewrite e2 in b.
     assert (m : (s * s / 2) * / D ≤ (s * s / 2) * (3 / 2))
       by (apply Rmult_le_compat_l; [|exact iD]; linarith).
     linarith.
   - assert (p : 0 ≤ s * (s - 1)) by (apply Rmult_le_pos; linarith).
     assert (q : exp (- s) ≤ 1) by (rewrite <- exp_0; apply exp_le; linarith).
-    assert (e3 : s * (s - 1) = s * s - s) by ring_paths.
+    assert (e3 : s * (s - 1) = s * s - s) by cring_paths.
     linarith.
 Qed.
 
@@ -92,7 +92,7 @@ Proof.
   assert (m1 : (1 + 2 * c) * (1 - c) ≤ (1 + 2 * c) * exp (- c))
     by (apply Rmult_le_compat_l; linarith).
   assert (m2 : 0 ≤ c * (1 - 2 * c)) by (apply Rmult_le_pos; linarith).
-  assert (e1 : (1 + 2 * c) * (1 - c) = 1 + c * (1 - 2 * c)) by ring_paths.
+  assert (e1 : (1 + 2 * c) * (1 - c) = 1 + c * (1 - 2 * c)) by cring_paths.
   apply (Rmult_le_reg_r _ _ (exp (- c)) p). linarith.
 Qed.
 
@@ -113,13 +113,13 @@ Proof.
   - destruct (Rle_lt_dec (a * exp (- x)) 1) as [u | u].
     + assert (m : (a * exp (- x) - 1) * x ≤ 0 * x)
         by (apply Rmult_le_compat_r; linarith).
-      assert (z : 0 * x = 0) by ring_paths. linarith.
+      assert (z : 0 * x = 0) by cring_paths. linarith.
     + pose proof (hp x0) as a1.
       assert (e1 : exp (- x) ≤ 1) by (rewrite <- exp_0; apply exp_le; linarith).
       assert (ae : a * exp (- x) ≤ a * 1) by (apply Rmult_le_compat_l; linarith).
       assert (ex : exp x * 1 ≤ exp x * (a * exp (- x)))
         by (apply Rmult_le_compat_l; [exact (Rlt_le_incl _ _ (exp_pos x)) | linarith]).
-      assert (ex2 : exp x * (a * exp (- x)) = a * (exp x * exp (- x))) by ring_paths.
+      assert (ex2 : exp x * (a * exp (- x)) = a * (exp x * exp (- x))) by cring_paths.
       rewrite eo in ex2.
       pose proof (exp_ineq1_le x) as l.
       assert (x1 : x ≤ eps) by linarith.
@@ -130,7 +130,7 @@ Proof.
   - destruct (Rle_lt_dec 1 (a * exp (- x))) as [u | u].
     + assert (m : (a * exp (- x) - 1) * x ≤ (a * exp (- x) - 1) * 0)
         by (apply Rmult_le_compat_l; linarith).
-      assert (z : (a * exp (- x) - 1) * 0 = 0) by ring_paths. linarith.
+      assert (z : (a * exp (- x) - 1) * 0 = 0) by cring_paths. linarith.
     + pose proof (exp_ineq1_le (- x)) as l.
       assert (x3 : - 3 ≤ x).
       { destruct (Rle_lt_dec (- 3) x) as [h | h]; [exact h |].
@@ -142,17 +142,17 @@ Proof.
       assert (m1 : (1 - eps) * (1 + - x) ≤ a * (1 + - x))
         by (apply Rmult_le_compat_r; linarith).
       assert (m : a * (1 + - x) ≤ a * exp (- x)) by (apply Rmult_le_compat_l; linarith).
-      assert (e3 : (1 - eps) * (1 + - x) = 1 - x - eps + eps * x) by ring_paths.
+      assert (e3 : (1 - eps) * (1 + - x) = 1 - x - eps + eps * x) by cring_paths.
       assert (m2 : 0 ≤ (- x) * (/ 2 - eps)) by (apply Rmult_le_pos; linarith).
-      assert (e4 : (- x) * (/ 2 - eps) = - x * / 2 + eps * x) by ring_paths.
+      assert (e4 : (- x) * (/ 2 - eps) = - x * / 2 + eps * x) by cring_paths.
       assert (xb : - x ≤ 2 * eps) by linarith.
       assert (e1 : 1 ≤ exp (- x)) by (rewrite <- exp_0; apply exp_le; linarith).
       assert (ae : a * 1 ≤ a * exp (- x)) by (apply Rmult_le_compat_l; linarith).
       assert (m3 : (1 - a * exp (- x)) * (- x) ≤ eps * (- x))
         by (apply Rmult_le_compat_r; linarith).
       assert (m4 : eps * (- x) ≤ eps * (2 * eps)) by (apply Rmult_le_compat_l; linarith).
-      assert (e5 : (a * exp (- x) - 1) * x = (1 - a * exp (- x)) * (- x)) by ring_paths.
-      assert (e6 : eps * (2 * eps) = 2 * (eps * eps)) by ring_paths.
+      assert (e5 : (a * exp (- x) - 1) * x = (1 - a * exp (- x)) * (- x)) by cring_paths.
+      assert (e6 : eps * (2 * eps) = 2 * (eps * eps)) by cring_paths.
       linarith.
 Qed.
 
@@ -169,11 +169,11 @@ Proof.
   split.
   - assert (a1 : (1 - dl) * p ≤ g * p) by (apply Rmult_le_compat_r; linarith).
     assert (a2 : (1 - dl) * (1 - c) ≤ (1 - dl) * p) by (apply Rmult_le_compat_l; linarith).
-    assert (e : (1 - dl) * (1 - c) = 1 - dl - c + dl * c) by ring_paths.
+    assert (e : (1 - dl) * (1 - c) = 1 - dl - c + dl * c) by cring_paths.
     linarith.
   - assert (a1 : g * p ≤ (1 + dl) * p) by (apply Rmult_le_compat_r; linarith).
     assert (a2 : (1 + dl) * p ≤ (1 + dl) * (1 + 2 * c)) by (apply Rmult_le_compat_l; linarith).
-    assert (e : (1 + dl) * (1 + 2 * c) = 1 + dl + 2 * c + 2 * (dl * c)) by ring_paths.
+    assert (e : (1 + dl) * (1 + 2 * c) = 1 + dl + 2 * c + 2 * (dl * c)) by cring_paths.
     linarith.
 Qed.
 
@@ -190,7 +190,7 @@ Proof.
     by (apply Rmult_le_compat_l; assumption).
   assert (m2 : B * (2 * (eps * eps)) ≤ K * (2 * (eps * eps)))
     by (apply Rmult_le_compat_r; [linarith | exact hB]).
-  assert (e : K * (2 * (eps * eps)) = 2 * (K * (eps * eps))) by ring_paths.
+  assert (e : K * (2 * (eps * eps)) = 2 * (K * (eps * eps))) by cring_paths.
   linarith.
 Qed.
 
@@ -206,10 +206,10 @@ Proof.
   pose proof (mul_exp_neg_le_one x) as y1. pose proof (Rle_0_sqr s) as sq.
   destruct (Rle_lt_dec (x * exp (- x)) 0) as [y0 | y0].
   - assert (m1 : g * (x * exp (- x)) ≤ g * 0) by (apply Rmult_le_compat_l; assumption).
-    assert (z : g * 0 = 0) by ring_paths.
+    assert (z : g * 0 = 0) by cring_paths.
     assert (m2 : g * (x * exp (- x)) * (exp (- s) - (1 - s)) ≤ 0 * (exp (- s) - (1 - s)))
       by (apply Rmult_le_compat_r; linarith).
-    assert (z2 : 0 * (exp (- s) - (1 - s)) = 0) by ring_paths.
+    assert (z2 : 0 * (exp (- s) - (1 - s)) = 0) by cring_paths.
     assert (m3 : 0 ≤ G * (s * s)) by (apply Rmult_le_pos; linarith).
     linarith.
   - assert (m1 : g * (x * exp (- x)) ≤ g * 1) by (apply Rmult_le_compat_l; assumption).
@@ -250,20 +250,20 @@ Proof.
   set (L := iter_ln K y) in *. set (P := iter_ln_prod (S K) y) in *.
   assert (L0 : 0 < L) by linarith. assert (P0 : 0 < P) by linarith.
   assert (e : (C / L * (C / L)) / P = (C * C) / (P * L) * / L)
-    by (field_paths; split; apply Rlt_Req_neq'; assumption).
+    by (cfield_paths; split; apply Rlt_neq; assumption).
   rewrite e.
   assert (iL : / L ≤ 1).
   { pose proof (Rinv_pos _ L0) as iL0.
     assert (h : / L * 1 ≤ / L * L) by (apply Rmult_le_compat_l; linarith).
-    assert (h2 : / L * L = 1) by (field_paths; apply Rlt_Req_neq'; exact L0).
-    assert (h3 : / L * 1 = / L) by ring_paths.
+    assert (h2 : / L * L = 1) by (cfield_paths; apply Rlt_neq; exact L0).
+    assert (h3 : / L * 1 = / L) by cring_paths.
     linarith. }
   assert (q : 0 ≤ (C * C) / (P * L))
     by (apply Rmult_le_pos;
         [exact sq | exact (Rlt_le_incl _ _ (Rinv_pos _ (Rmult_lt_0_compat _ _ P0 L0)))]).
   assert (m2 : (C * C) / (P * L) * / L ≤ (C * C) / (P * L) * 1)
     by (apply Rmult_le_compat_l; assumption).
-  assert (e2 : (C * C) / (P * L) * 1 = (C * C) / (P * L)) by ring_paths.
+  assert (e2 : (C * C) / (P * L) * 1 = (C * C) / (P * L)) by cring_paths.
   linarith.
 Qed.
 

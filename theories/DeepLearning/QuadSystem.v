@@ -47,8 +47,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import FinSets Operations Notations OrderedSquares.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
+From Quince.Hierarchy Require Import FinSets Operations Notations OrderedSquares CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import Subgroup Submodule FreeModule FreeModuleRec Matrix MatrixRing
   MatrixTranspose.
@@ -88,8 +88,8 @@ Section QuadSystem.
     assert (st : sum_fin N t = 0).
     { assert (p : dot v (quad_comb beta w1) - dot v (quad_comb beta w2) = sum_fin N t).
       { rewrite !dot_quad_comb, <- sum_fin_neg, <- sum_fin_plus.
-        apply sum_fin_ext. intro i. unfold t, v. rewrite !dot_plus_r, !dot_neg_r. ring_paths. }
-      rewrite <- p, e. ring_paths. }
+        apply sum_fin_ext. intro i. unfold t, v. rewrite !dot_plus_r, !dot_neg_r. cring_paths. }
+      rewrite <- p, e. cring_paths. }
     assert (nt : forall i, 0 ≤ t i).
     { intro i. unfold t. pose proof (square_nonneg (dot (X i) v)) as g.
       assert (m : beta i * 0 ≤ beta i * (dot (X i) v * dot (X i) v))
@@ -100,8 +100,8 @@ Section QuadSystem.
       apply square_zero.
       assert (p : dot (X i) v * dot (X i) v
                   = / beta i * (beta i * (dot (X i) v * dot (X i) v)))
-        by (field_paths; exact (Rlt_Req_neq' _ (hb i))).
-      rewrite p, zi. ring_paths. }
+        by (cfield_paths; repeat split; positivity).
+      rewrite p, zi. cring_paths. }
     pose proof (span_orth_zero X v hv ho) as v0.
     apply path_forall; intro j. pose proof (ap10 v0 j) as vj.
     change (w1 j + - w2 j = 0) in vj. linarith.
@@ -127,16 +127,16 @@ Section QuadSystem.
     pose proof (fst (least_squares_iff_normal Z c x) hx) as ne. unfold normal_equations in ne.
     assert (tr : forall v, matrix_apply (matrix_transpose Z) v = fvec_rec N X (fun i => s i * v i)).
     { intro v. apply path_forall; intro j. rewrite fvec_rec_coord.
-      unfold matrix_apply, matrix_transpose, Z. apply sum_fin_ext. intro i. ring_paths. }
+      unfold matrix_apply, matrix_transpose, Z. apply sum_fin_ext. intro i. cring_paths. }
     assert (az : matrix_apply Z x = fun i => s i * dot (X i) x).
     { apply path_forall; intro i. unfold matrix_apply, Z, dot. rewrite sum_fin_mult_l.
-      apply sum_fin_ext. intro j. ring_paths. }
+      apply sum_fin_ext. intro j. cring_paths. }
     assert (hq : quad_comb beta x = fvec_rec N X alpha).
     { refine (_ @ (tr _)^ @ ap _ az^ @ ne @ tr c @ _).
       - unfold quad_comb. apply ap, path_forall; intro i.
-        rewrite <- (sqrt_sqrt (beta i) (Rlt_le_incl _ _ (hb i))). unfold s. ring_paths.
+        rewrite <- (sqrt_sqrt (beta i) (Rlt_le_incl _ _ (hb i))). unfold s. cring_paths.
       - apply ap, path_forall; intro i. unfold c.
-        field_paths. exact (Rlt_Req_neq' _ (hs i)). }
+        cfield_paths. repeat split; positivity. }
     exists (orth_proj X x). split; [exact (orth_proj_span X x) |].
     refine (_ @ hq). unfold quad_comb. apply ap, path_forall; intro i.
     rewrite dot_orth_proj. reflexivity.
@@ -183,12 +183,12 @@ Section Lemma18.
   Proof.
     set (r := w + - Q w).
     assert (h1 : dot w r = 0).
-    { apply (perp_of_span Y w hw). intro i. unfold r, Y. rewrite dot_plus_r, dot_neg_r, !hQs, hQi. ring_paths. }
+    { apply (perp_of_span Y w hw). intro i. unfold r, Y. rewrite dot_plus_r, dot_neg_r, !hQs, hQi. cring_paths. }
     assert (h2 : dot (Q w) r = 0).
     { unfold r. rewrite dot_plus_r, dot_neg_r, (hQs w (Q w)), hQi, (dot_comm (Q w) w).
-      ring_paths. }
+      cring_paths. }
     assert (e : dot r r = 0).
-    { unfold r at 1. rewrite dot_plus_l, dot_neg_l, h1, h2. ring_paths. }
+    { unfold r at 1. rewrite dot_plus_l, dot_neg_l, h1, h2. cring_paths. }
     pose proof (dot_self_zero _ e) as z. apply path_forall; intro j.
     pose proof (ap10 z j) as zj. change (w j + - Q w j = 0) in zj. linarith.
   Qed.

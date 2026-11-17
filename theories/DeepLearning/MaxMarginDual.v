@@ -34,8 +34,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics.
-From Quince.Hierarchy Require Import FinSets Notations.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
+From Quince.Hierarchy Require Import FinSets Notations CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import FreeModule FreeModuleRec.
 From Quince.Combinatorics Require Import ListSum FiniteSum FiniteSumRing.
@@ -77,7 +77,7 @@ Section Dual.
   Proof.
     destruct (dec (dot (X i) wh = 1)) as [e | n].
     - exact (Rmult_le_pos _ _ (fst (fst ha) i) (hu i e)).
-    - rewrite (snd (fst ha) i n). assert (z : 0 * dot (X i) u = 0) by ring_paths.
+    - rewrite (snd (fst ha) i n). assert (z : 0 * dot (X i) u = 0) by cring_paths.
       rewrite z. exact (Rle_refl 0).
   Qed.
 
@@ -154,14 +154,14 @@ Section Dual.
       { apply sum_fin_ext. intro k. unfold b', supp_others.
         destruct (dec (dot (X k) wh = 1)) as [c1 | c1]; destruct (dec (k = n)) as [c2 | c2].
         all: cbn.
-        all: first [reflexivity | (change (beta (inl k) * 0 = 0 * X k j); ring_paths)]. }
+        all: first [reflexivity | (change (beta (inl k) * 0 = 0 * X k j); cring_paths)]. }
       assert (e2 : sum_fin N (fun k => (if dec (k = n) then 1 else 0) * X k j) = X n j).
       { rewrite (sum_fin_single N _ n).
-        - destruct (dec (n = n)) as [_ | c]; [ring_paths | destruct (c idpath)].
-        - intros k c. destruct (dec (k = n)) as [p | _]; [destruct (c p) | ring_paths]. }
+        - destruct (dec (n = n)) as [_ | c]; [cring_paths | destruct (c idpath)].
+        - intros k c. destruct (dec (k = n)) as [p | _]; [destruct (c p) | cring_paths]. }
       rewrite fvec_rec_coord. unfold g.
       rewrite (sum_fin_ext N _ (fun k => (if dec (k = n) then 1 else 0) * X k j + b' k * X k j)).
-      2: { intro k. ring_paths. }
+      2: { intro k. cring_paths. }
       rewrite sum_fin_plus, e2, <- e1. linarith. }
     assert (hs : 0 ≤ s) by exact (hb (inr tt)).
     assert (hb' : forall i, 0 ≤ b' i).
@@ -175,19 +175,19 @@ Section Dual.
     assert (goff : forall i, ~ (dot (X i) wh = 1) -> g i = 0).
     { intros i c. unfold g, b'.
       destruct (dec (dot (X i) wh = 1)) as [p | _]; [destruct (c p) |].
-      destruct (dec (i = n)) as [p | _]; [destruct p; destruct (c en) | ring_paths]. }
+      destruct (dec (i = n)) as [p | _]; [destruct p; destruct (c en) | cring_paths]. }
     (* [α = (α⁰ + g) / (1 + s)] *)
     assert (h1s : 0 < 1 + s) by linarith.
     pose proof (Rinv_pos _ h1s) as hi.
     refine (fun i => / (1 + s) * (a0 i + g i); (((fun i => _, fun i c => _), _), _)); cbn beta.
     - pose proof (fst (fst ha0) i). pose proof (hg0 i). apply Rmult_le_pos; linarith.
-    - rewrite (snd (fst ha0) i c), (goff i c). ring_paths.
+    - rewrite (snd (fst ha0) i c), (goff i c). cring_paths.
     - apply path_forall. intro j. rewrite fvec_rec_coord.
       rewrite (sum_fin_ext N _ (fun i => / (1 + s) * (a0 i * X i j + g i * X i j))).
-      2: { intro i. ring_paths. }
+      2: { intro i. cring_paths. }
       rewrite <- sum_fin_mult_l, sum_fin_plus, <- (fvec_rec_coord X a0 j),
         <- (fvec_rec_coord X g j).
-      rewrite hg, <- (snd ha0). field_paths. exact (Rlt_Req_neq' _ h1s).
+      rewrite hg, <- (snd ha0). cfield_paths. repeat split; positivity.
     - pose proof (fst (fst ha0) n). apply Rmult_lt_0_compat; [exact hi | linarith].
   Qed.
 

@@ -33,8 +33,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets Operations Notations.
-From Quince.Reals Require Import Axioms Derived Ring Order.
+From Quince.Hierarchy Require Import FinSets Operations Notations CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import Subgroup Submodule FreeModule.
 From Quince.Combinatorics Require Import ListSum FiniteSum FinSubsets FinSubsetEnum.
@@ -147,7 +147,7 @@ Section Step.
         destruct (false_ne_true (f^ @ t)). }
     pose proof (dot_wh_dual Y wh a ha (Y k0)) as e.
     rewrite (sum_fin_ext K _ (fun _ => 0)) in e; [rewrite sum_fin_zero in e |].
-    2: { intro k. rewrite (az k). ring_paths. }
+    2: { intro k. rewrite (az k). cring_paths. }
     pose proof (fst hwh k0 : 1 ≤ dot (Y k0) wh) as h1. rewrite dot_comm in h1.
     assert (z : Empty) by linarith. destruct z.
   Qed.

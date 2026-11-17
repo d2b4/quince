@@ -150,8 +150,12 @@ likewise (2026-11-17: 109 files had called `ring_paths`, `field_paths`
 or `field_lra`, and 2 imported Stdlib modules), keeping `Reals/Ring` in
 3 files for `Rinv_l_left`; `Statistics/` likewise (2026-11-17: 56
 files had called `ring_paths` or `field_paths`, none `field_lra` or a
-Stdlib module), and none of its files imports `Reals/Ring`; the other
-layers above `Analysis/` remain);
+Stdlib module), and none of its files imports `Reals/Ring`;
+`DeepLearning/` likewise (2026-11-17: 60 files had called `ring_paths`
+or `field_paths`, none `field_lra` or a Stdlib module), keeping
+`Reals/Ring` in 1 file for `Rmult_plus_distr_r`, and discharging the
+side goals `t <> 0` with `positivity` in 27 files; the other layers
+above `Analysis/` remain);
 (4) delete the
 `Prop` parts of `Reals/Ring`, `Reals/Order`, `Numbers/RationalsTactic`,
 `Numbers/IntRing` and `Numbers/DecFieldTactic` once nothing uses them;

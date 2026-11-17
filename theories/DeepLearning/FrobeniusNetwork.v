@@ -35,8 +35,8 @@
 
 From HoTT Require Import Basics Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets Notations
-  Subsets.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Pow.
+  Subsets CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Pow.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import FreeModule.
 From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm.
@@ -115,11 +115,11 @@ Section Hidden.
     - cbn in hz. strip_truncations. rewrite hz. cbn.
       refine (Rle_trans _ _ _ (sum_fin_term_le _ (fun i' => inner_norm dot (X i'))
                                  (fun i' => inner_norm_nonneg _ _) i) (Rle_of_eq _ _ _)).
-      ring_paths.
+      cring_paths.
     - cbn in hz.
       refine (Rle_trans _ _ _ (layer_set_bounded sigma hsa (Mf k) (hM k) (hid k) _ IH z hz i)
                 (Rle_of_eq _ _ _)).
-      cbn. ring_paths.
+      cbn. cring_paths.
   Qed.
 
   Lemma hidden_inhabited (k : nat) : merely {z : Fin n -> fvec (R := R) (wd k) & hid k z}.
@@ -139,7 +139,7 @@ End Hidden.
 Lemma convex_exp_scale (a : R) : IsConvexOn ⊤ (fun t => exp (a * t)).
 Proof.
   intros x y t _ _ h0 h1. cbn.
-  assert (e : a * (t * x + (1 - t) * y) = t * (a * x) + (1 - t) * (a * y)) by ring_paths.
+  assert (e : a * (t * x + (1 - t) * y) = t * (a * x) + (1 - t) * (a * y)) by cring_paths.
   rewrite e. exact (convex_exp (a * x) (a * y) t tt tt h0 h1).
 Qed.
 
@@ -156,8 +156,8 @@ Section Peel.
   Lemma sigma_hom_abs_le (y : R) : Rabs (sigma y) ≤ Rabs y.
   Proof.
     pose proof (hlip y 0) as l. rewrite (sigma_zero sigma hhom) in l.
-    rewrite (ap Rabs (ltac:(ring_paths) : sigma y - 0 = sigma y)),
-      (ap Rabs (ltac:(ring_paths) : y - 0 = y)) in l. exact l.
+    rewrite (ap Rabs (ltac:(cring_paths) : sigma y - 0 = sigma y)),
+      (ap Rabs (ltac:(cring_paths) : y - 0 = y)) in l. exact l.
   Qed.
 
   (** [E sup_{z ∈ layer k} exp (a ‖Σ σᵢ zᵢ‖) ≤ 2^k E exp (a ∏_{j < k} M_j ‖Σ σᵢ xᵢ‖)]. *)
@@ -169,7 +169,7 @@ Section Peel.
     - pose proof (gnrad_unique _ _ r _ hr (gnrad_single (fun t => exp (a * t)) X)) as e.
       rewrite e. apply Rle_of_eq.
       refine (_ @ (Rmult_1_l _)^). apply ap, path_forall. intro s. apply ap.
-      change (mprod Mf 0) with (1 : R). ring_paths.
+      change (mprod Mf 0) with (1 : R). cring_paths.
     - change (IsGNRad (d := wd (S k)) (fun t => exp (a * t))
                 (layer_set (d := wd k) sigma (Mf k) (hid k)) r) in hr.
       assert (hmono : forall c, 0 ≤ c -> forall y z, y ≤ z -> exp (c * y) ≤ exp (c * z))
@@ -184,7 +184,7 @@ Section Peel.
                     (hidden_bounded sigma Mf wd X sigma_hom_abs_le hM k)
                     (hidden_inhabited sigma Mf wd X hM k) r r' hr hr') as h1.
       assert (ef : (fun t => exp (a * (Mf k * t))) = (fun t => exp (a * Mf k * t)))
-        by (apply path_forall; intro t; apply ap; ring_paths).
+        by (apply path_forall; intro t; apply ap; cring_paths).
       rewrite ef in hr'.
       pose proof (IH (a * Mf k) (Rmult_le_pos _ _ ha (hM k)) r' hr') as h2.
       assert (eE : expect (sign_space n)
@@ -192,13 +192,13 @@ Section Peel.
                    = expect (sign_space n)
                        (fun s => exp (a * mprod Mf (S k) * inner_norm dot (sp s)))).
       { apply ap, path_forall. intro s. apply ap.
-        change (mprod Mf (S k)) with (Mf k * mprod Mf k). ring_paths. }
+        change (mprod Mf (S k)) with (Mf k * mprod Mf k). cring_paths. }
       rewrite eE in h2.
       change (pow 2 (S k)) with (2 * pow 2 k).
       refine (Rle_trans _ _ _ h1 _).
       refine (Rle_trans _ _ _ (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ Rlt_0_2) h2)
                 (Rle_of_eq _ _ _)).
-      ring_paths.
+      cring_paths.
   Qed.
 
 End Peel.
@@ -237,8 +237,8 @@ Section Main.
     assert (hil : 0 ≤ / lam) by exact (Rlt_le_incl _ _ (Rinv_pos _ hl)).
     pose proof (Rlt_neq _ hl) as hl0.
     assert (eil : forall t, / lam * (lam * t) = t).
-    { intro t. transitivity ((lam * / lam) * t); [ring_paths |].
-      rewrite (Rinv_l _ hl0). ring_paths. }
+    { intro t. transitivity ((lam * / lam) * t); [cring_paths |].
+      rewrite (Rinv_l _ hl0). cring_paths. }
     (* [exp (λ sup_{w, z} w · Σ σᵢ zᵢ) ≤ sup_z exp (λ M_k ‖Σ σᵢ zᵢ‖)]. *)
     assert (key : forall s, exp (lam * Sup s) ≤ T s).
     { intro s.
@@ -257,21 +257,21 @@ Section Main.
         assert (h2 : exp (a * N) ≤ T s) by exact (fst (hT s) _ (tr (z; (hz, idpath)))).
         assert (h3 : lam * dot w (signed_point n (wd k) z s) ≤ ln (T s)).
         { refine (Rle_trans _ _ _ (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ hl) h1) _).
-          refine (Rle_trans _ (a * N) _ (Rle_of_eq _ _ _) _); [unfold a; ring_paths |].
+          refine (Rle_trans _ (a * N) _ (Rle_of_eq _ _ _) _); [unfold a; cring_paths |].
           rewrite <- (ln_exp (a * N)). exact (ln_le _ _ (exp_pos _) h2). }
         rewrite <- (eil (dot w (signed_point n (wd k) z s))).
         exact (Rmult_le_compat_l _ _ _ hil h3). }
       rewrite <- (exp_ln (T s) hTpos). apply exp_le.
       refine (Rle_trans _ _ _ (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ hl) hSle)
                 (Rle_of_eq _ _ _)).
-      transitivity ((lam * / lam) * ln (T s)); [ring_paths |].
-      rewrite (Rinv_l _ hl0). ring_paths. }
+      transitivity ((lam * / lam) * ln (T s)); [cring_paths |].
+      rewrite (Rinv_l _ hl0). cring_paths. }
     set (E := expect (sign_space n)
                 (fun s => exp (lam * (mprod Mf (S k) * inner_norm dot (sp s))))).
     assert (eE : expect (sign_space n) (fun s => exp (a * mprod Mf k * inner_norm dot (sp s)))
                  = E).
     { unfold E. apply ap, path_forall. intro s. apply ap. unfold a.
-      change (mprod Mf (S k)) with (Mf k * mprod Mf k). ring_paths. }
+      change (mprod Mf (S k)) with (Mf k * mprod Mf k). cring_paths. }
     assert (hE : 0 < E) by exact (Rlt_le_trans _ _ _ (exp_pos _) (exp_expect_le _)).
     (* Jensen: [exp (λ E sup) ≤ E exp (λ sup) ≤ 2^k E]. *)
     assert (hexp : exp (lam * r) ≤ pow 2 k * E).
@@ -287,12 +287,12 @@ Section Main.
     { rewrite <- ln_1. apply ln_increasing; [exact Rlt_0_1 | linarith]. }
     change (INR (S k)) with (1 + INR k).
     assert (hk : INR k * ln 2 ≤ (1 + INR k) * ln 2).
-    { assert (e1 : (1 + INR k) * ln 2 = ln 2 + INR k * ln 2) by ring_paths. rewrite e1. linarith. }
+    { assert (e1 : (1 + INR k) * ln 2 = ln 2 + INR k * ln 2) by cring_paths. rewrite e1. linarith. }
     rewrite <- (eil r).
     refine (Rle_trans _ _ _ (Rmult_le_compat_l _ _ _ hil
                                (Rle_trans _ _ _ hlr (Rplus_le_compat_r _ _ _ hk)))
               (Rle_of_eq _ _ _)).
-    ring_paths.
+    cring_paths.
   Qed.
 
 End Main.

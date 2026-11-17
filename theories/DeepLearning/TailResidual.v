@@ -34,8 +34,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle Truncations.Core Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets Notations RangeSum.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Archimedean.
+From Quince.Hierarchy Require Import FinSets Notations RangeSum CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities Abs Archimedean.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import Module FreeModule FreeModuleRec.
 From Quince.Combinatorics Require Import ListSum FiniteSumRing.
@@ -142,14 +142,14 @@ Section Descent.
     destruct (hS i) as [hS1 hS0]. recall (supp i) as b eqn:si. rewrite si. destruct b.
     - rewrite <- (hwt i si). change (kkt_weight X wt i) with a.
       rewrite (hS1 si) in hu.
-      assert (hu' : u = z + ln tau - ln a) by (rewrite hu, la; ring_paths).
+      assert (hu' : u = z + ln tau - ln a) by (rewrite hu, la; cring_paths).
       pose proof (ln_succ_lower t) as cl. pose proof (ln_succ_step t) as cu. fold c in cl, cu.
       assert (cl' : / (tau + 1) ≤ c).
       { assert (e : tau + 1 = INR (S (S t)))
-          by (unfold tau; change (INR (S t) + 1 = 1 + INR (S t)); ring_paths).
+          by (unfold tau; change (INR (S t) + 1 = 1 + INR (S t)); cring_paths).
         rewrite e. exact cl. }
       assert (e : - / L * dl u * z + - c * (/ L * a * z) = / L * ((- dl u - c * a) * z))
-        by ring_paths.
+        by cring_paths.
       rewrite e. apply Rmult_le_compat_l; [exact (Rlt_le_incl _ _ li)|].
       pose proof (Rmult_lt_0_compat _ _ a0 (Rinv_pos _ (Rmult_lt_0_compat _ _ tp tp))) as nA.
       pose proof (Rmult_lt_0_compat _ _ (Rmult_lt_0_compat _ _ a0 (exp_pos (mup * ln a)))
@@ -171,7 +171,7 @@ Section Descent.
           assert (hP : exp (- (mum * u)) ≤ / 2).
           { pose proof (Rmult_lt_compat_l _ _ _ hmum hM) as m.
             assert (e2 : mum * (Rabs um + / mum) = mum * Rabs um + 1)
-              by (field_paths; exact (Rlt_Req_neq' _ hmum)).
+              by (cfield_paths; repeat split; positivity).
             rewrite e2 in m. pose proof (Rmult_le_pos _ _ (Rlt_le_incl _ _ hmum) hum1).
             assert (k : exp (- (mum * u)) ≤ exp (- 1)) by (apply exp_le; linarith).
             rewrite (exp_Ropp 1) in k. refine (Rle_trans _ _ _ k _).
@@ -181,14 +181,14 @@ Section Descent.
                         (htm u hum)).
           linarith.
     - set (m := dot (X i) wh) in *.
-      assert (hu' : u = z + m * ln tau - ln a) by (rewrite hu, la; ring_paths).
-      assert (e : - / L * dl u * z + - c * (0 * z) = / L * (- dl u * z)) by ring_paths.
+      assert (hu' : u = z + m * ln tau - ln a) by (rewrite hu, la; cring_paths).
+      assert (e : - / L * dl u * z + - c * (0 * z) = / L * (- dl u * z)) by cring_paths.
       rewrite e. apply Rmult_le_compat_l; [exact (Rlt_le_incl _ _ li)|].
       assert (G0 : 0 ≤ - dl u) by (pose proof (hneg u); linarith).
       assert (hG : 0 < z -> - dl u ≤ 2 * exp (- u)).
       { intro hz.
         pose proof (Rmult_le_compat_r _ _ _ lt0 (Rlt_le_incl _ _ (hS0 si))) as k.
-        assert (e1 : 1 * ln tau = ln tau) by ring_paths. rewrite e1 in k.
+        assert (e1 : 1 * ln tau = ln tau) by cring_paths. rewrite e1 in k.
         assert (hu1 : up < u) by (rewrite hu'; linarith).
         assert (hu0 : 0 ≤ u) by (rewrite hu'; linarith).
         exact (tail_upper_two mup u (- dl u) hmup hu0 (htp u hu1)). }
@@ -233,7 +233,7 @@ Section Descent.
         apply Rmult_le_compat_l; [exact (Rlt_le_incl _ _ (Rmult_lt_0_compat _ _ Rlt_0_2 a0))|].
         exact (p_series_le _ (hS0 si) T).
     - induction T as [|T IH]; [reflexivity|].
-      rewrite !sum_range_succ, IH. ring_paths.
+      rewrite !sum_range_succ, IH. cring_paths.
     - intros f g. unfold sum_range. apply fold_range_op.
   Qed.
 
@@ -278,7 +278,7 @@ Section Descent.
           by (pose proof (exp_pos (Rabs up + ln (kw i))); linarith).
         pose proof (Rmult_lt_compat_l _ _ _ hd0 k3) as m.
         assert (e : delta * (kw i * / delta) = kw i)
-          by (field_paths; exact (Rlt_Req_neq' _ hd0)).
+          by (cfield_paths; repeat split; positivity).
         rewrite e in m. exact (Rlt_le_incl _ _ m). }
     assert (l0 : forall v, 0 ≤ loss_risk X l v)
       by (intro v; apply sum_fin_nonneg; intro i; apply hpos).

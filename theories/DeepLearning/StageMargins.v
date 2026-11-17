@@ -38,8 +38,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import FinSets Notations Projective.
-From Quince.Reals Require Import Axioms Ring Order Inequalities.
+From Quince.Hierarchy Require Import FinSets Notations Projective CRingTactic.
+From Quince.Reals Require Import Axioms Order Inequalities.
 From Quince.Algebra Require Import FreeModule.
 From Quince.Combinatorics Require Import FiniteSum FinSubsets FinSubsetEnum.
 From Quince.LinearAlgebra Require Import DotProduct.
@@ -73,8 +73,8 @@ Section Margins.
     unfold supp_pts.
     destruct (bool_cases (s_supp _ (wh m) (hw m) k)) as [t | f].
     - rewrite (mask_true _ _ k t). unfold stage_pts.
-      rewrite (dot_comm (cproj _ _ _)), (cproj_orth X (stT m) _ i e). ring_paths.
-    - rewrite (mask_false _ _ k f), dot_zero_l. ring_paths.
+      rewrite (dot_comm (cproj _ _ _)), (cproj_orth X (stT m) _ i e). cring_paths.
+    - rewrite (mask_false _ _ k f), dot_zero_l. cring_paths.
   Qed.
 
   Lemma wh_cproj (m : nat) : cproj X (stT m) (wh m) = wh m.

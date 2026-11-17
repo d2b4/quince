@@ -33,8 +33,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import RangeSum FinBlocks Notations OrderedSquares.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Dist
+From Quince.Hierarchy Require Import RangeSum FinBlocks Notations OrderedSquares CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities Abs AbsTriangle Dist
   Archimedean.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import ExtremeValue UniformContinuity.
@@ -58,7 +58,7 @@ Lemma cs_net_S (sigma f : R -> R) (a h : R) (n : nat) (w x : R)
   : cs_net sigma f a h (S n) w x
     = cs_net sigma f a h n w x
       + (f (unif_grid a h (S n)) - f (unif_grid a h n)) * sigma (w * (x - unif_grid a h (S n))).
-Proof. unfold cs_net. rewrite sum_range_succ. ring_paths. Qed.
+Proof. unfold cs_net. rewrite sum_range_succ. cring_paths. Qed.
 
 Section Error.
 
@@ -90,14 +90,14 @@ Section Error.
     assert (0 ≤ (M + 1) * eta) by (apply Rmult_le_pos; linarith).
     assert (0 ≤ M * eta) by (apply Rmult_le_pos; linarith).
     induction n as [|n IH].
-    - assert (e0 : t 0 = a) by (unfold t, unif_grid; cbn; ring_paths).
-      assert (en : e 0 = Rabs (f a) * eps') by (unfold e; cbn; ring_paths).
+    - assert (e0 : t 0 = a) by (unfold t, unif_grid; cbn; cring_paths).
+      assert (en : e 0 = Rabs (f a) * eps') by (unfold e; cbn; cring_paths).
       rewrite e0, en.
       assert (base : forall x, a ≤ x
                 -> Rabs (cs_net sigma f a h 0 w x - f a) ≤ Rabs (f a) * eps').
       { intros x hx. cbn.
         assert (q : f a * sigma (w * (x - (a - h))) + 0 - f a
-                    = f a * (sigma (w * (x - (a - h))) - 1)) by ring_paths.
+                    = f a * (sigma (w * (x - (a - h))) - 1)) by cring_paths.
         rewrite q. apply Rabs_mult_le; [apply Rle_refl | apply h1; linarith]. }
       refine (_, (_, _)).
       + intros x hx. apply base. linarith.
@@ -106,7 +106,7 @@ Section Error.
     - destruct (IH (fun k hk => hmod k (lt_succ_r hk))) as [I1 [I2 I3]].
       pose proof (hmod n (leq_refl _)) as hn. clear IH hmod.
       assert (e1 : t (S n) = t n + h) by exact (unif_grid_S a h n).
-      assert (en : e (S n) = e n + eta * eps') by (unfold e; cbn; ring_paths).
+      assert (en : e (S n) = e n + eta * eps') by (unfold e; cbn; cring_paths).
       rewrite en.
       assert (hD : Rabs (f (t (S n)) - f (t n)) ≤ eta) by (apply hn; linarith).
       set (D := f (t (S n)) - f (t n)) in *.
@@ -120,7 +120,7 @@ Section Error.
       + intros x hx. rewrite unf.
         assert (q : cs_net sigma f a h n w x + D * s x - f (t (S n))
                     = (cs_net sigma f a h n w x - f (t n)) + D * (s x - 1))
-          by (unfold D; ring_paths).
+          by (unfold D; cring_paths).
         rewrite q. eapply Rle_trans; [apply Rabs_triang|].
         pose proof (I1 x ltac:(linarith)).
         assert (Rabs (D * (s x - 1)) ≤ eta * eps')
@@ -129,15 +129,15 @@ Section Error.
       + intros x hx hx'. rewrite unf.
         assert (q : cs_net sigma f a h n w x + D * s x - f (t (S n))
                     = (cs_net sigma f a h n w x - f (t n)) + D * (s x - 1))
-          by (unfold D; ring_paths).
+          by (unfold D; cring_paths).
         rewrite q. eapply Rle_trans; [apply Rabs_triang|].
         pose proof (I1 x ltac:(linarith)). pose proof (far x ltac:(linarith)).
-        assert (q' : eta * (M + 1) = (M + 1) * eta) by ring_paths. linarith.
+        assert (q' : eta * (M + 1) = (M + 1) * eta) by cring_paths. linarith.
       + intros x hx hx'. rewrite unf.
         destruct (Rle_lt_dec x (t n)) as [hl | hl].
         (* Left of [t_n]: the new term is near [0]. *)
         * assert (q : cs_net sigma f a h n w x + D * s x - f x
-                      = (cs_net sigma f a h n w x - f x) + D * s x) by ring_paths.
+                      = (cs_net sigma f a h n w x - f x) + D * s x) by cring_paths.
           rewrite q. eapply Rle_trans; [apply Rabs_triang|].
           pose proof (I3 x hx hl).
           assert (Rabs (D * s x) ≤ eta * eps')
@@ -146,16 +146,16 @@ Section Error.
         (* Within [h] of [t_n]: the new term is bounded. *)
         * assert (q : cs_net sigma f a h n w x + D * s x - f x
                       = (cs_net sigma f a h n w x - f (t n)) + D * s x + (f (t n) - f x))
-            by ring_paths.
+            by cring_paths.
           rewrite q. eapply Rle_trans; [apply Rabs_triang|].
           eapply Rle_trans; [apply Rplus_le_compat_r, Rabs_triang|].
           pose proof (I2 x ltac:(linarith) ltac:(linarith)).
           assert (Rabs (D * s x) ≤ eta * M) by (apply Rabs_mult_le; [exact hD | apply hM]).
           assert (Rabs (f (t n) - f x) ≤ eta)
             by (rewrite Rabs_minus_sym; apply hn; linarith).
-          assert (q' : eta * M = M * eta) by ring_paths.
-          assert (q'' : (2 * M + 3) * eta = 2 * (M * eta) + 3 * eta) by ring_paths.
-          assert (q''' : (M + 1) * eta = M * eta + eta) by ring_paths.
+          assert (q' : eta * M = M * eta) by cring_paths.
+          assert (q'' : (2 * M + 3) * eta = 2 * (M * eta) + 3 * eta) by cring_paths.
+          assert (q''' : (M + 1) * eta = M * eta + eta) by cring_paths.
           linarith.
   Qed.
 
@@ -174,7 +174,7 @@ Proof.
   set (eta := eps / (2 * (2 * M + 3))).
   assert (heta : 0 < eta) by (unfold eta; apply Rdiv_pos; linarith).
   assert (eeta : (2 * M + 3) * eta = eps / 2).
-  { unfold eta. field_paths. split; apply Rlt_Req_neq';
+  { unfold eta. cfield_paths. split; apply Rlt_neq;
       [exact (ltac:(linarith) : (0 : R) < 2) | exact (ltac:(linarith) : 0 < 2 * M + 3)]. }
   pose proof (Heine_cor2 f a b hc eta heta) as hu. strip_truncations.
   destruct hu as [del [hdel hmod]].
@@ -184,11 +184,10 @@ Proof.
   set (h := (b - a) / INR (S N)).
   assert (hh : 0 < h) by (apply Rdiv_pos; linarith).
   assert (hend : unif_grid a h (S N) = b).
-  { unfold unif_grid, h. field_paths. exact (Rlt_Req_neq' _ hS). }
+  { unfold unif_grid, h. cfield_paths. repeat split; positivity. }
   assert (hlt : h < del).
   { assert (e : INR (S N) * (del - h) = del * INR N + del - del * ((b - a) / del)).
-    { unfold h. change (INR (S N)) with (1 + INR N). field_paths.
-      split; [exact (Rlt_Req_neq' _ hdel)|]. exact (Rlt_Req_neq' _ hS). }
+    { unfold h. change (INR (S N)) with (1 + INR N). cfield_paths. repeat split; positivity. }
     pose proof (Rmult_lt_compat_l del _ _ hdel hN).
     assert (0 < del - h); [|linarith].
     apply (pos_of_mult_pos_l (INR (S N))); [exact hS|]. rewrite e. linarith. }
@@ -208,7 +207,7 @@ Proof.
   set (eps' := eps / (2 * (K + 1))).
   assert (he' : 0 < eps') by (unfold eps'; apply Rdiv_pos; linarith).
   assert (eK : (K + 1) * eps' = eps / 2).
-  { unfold eps'. field_paths. split; apply Rlt_Req_neq';
+  { unfold eps'. cfield_paths. split; apply Rlt_neq;
       [exact (ltac:(linarith) : (0 : R) < 2) | exact (ltac:(linarith) : 0 < K + 1)]. }
   pose proof (sigmoidal_step sigma hs eps' h he' hh) as hw. strip_truncations.
   destruct hw as [w [hw [hw1 hw0]]].
@@ -223,10 +222,10 @@ Proof.
     apply Rlt_le_incl. apply (hmod y (unif_grid a h k)); try linarith.
     apply Rdist_lt_of_bounds; linarith.
   - assert (q : Rabs (f a) * eps' + INR (S N) * (eta * eps') = K * eps')
-      by (unfold K; ring_paths).
+      by (unfold K; cring_paths).
     rewrite q, eeta.
     assert (K * eps' < (K + 1) * eps').
-    { assert (q' : (K + 1) * eps' = K * eps' + eps') by ring_paths. linarith. }
+    { assert (q' : (K + 1) * eps' = K * eps' + eps') by cring_paths. linarith. }
     linarith.
 Qed.
 
@@ -238,8 +237,8 @@ Proof.
   induction n as [|n [u [W [t e]]]].
   - exists (fun _ => f a), (fun _ _ => w), (fun _ => - (w * (a - h))).
     intro x. unfold shallow, cs_net. cbn.
-    assert (z : 0 + w * x + - (w * (a - h)) = w * (x - (a - h))) by ring_paths.
-    rewrite z. ring_paths.
+    assert (z : 0 + w * x + - (w * (a - h)) = w * (x - (a - h))) by cring_paths.
+    rewrite z. cring_paths.
   - set (c0 := f (unif_grid a h (S n)) - f (unif_grid a h n)).
     set (t0 := - (w * unif_grid a h (S n))).
     set (u' := fin_app 1 (S n) (fun _ => c0) u).
@@ -247,11 +246,11 @@ Proof.
     set (t' := fin_app 1 (S n) (fun _ => t0) t).
     exists u', W', t'. intro x.
     transitivity (shallow sigma u' W' t' (0 + 0) (fun _ => x)).
-    { apply (ap (fun c' => shallow sigma u' W' t' c' (fun _ => x))). ring_paths. }
+    { apply (ap (fun c' => shallow sigma u' W' t' c' (fun _ => x))). cring_paths. }
     unfold u', W', t'.
     rewrite shallow_plus, e, cs_net_S. unfold shallow. cbn. fold c0.
-    assert (z : 0 + w * x + t0 = w * (x - unif_grid a h (S n))) by (unfold t0; ring_paths).
-    rewrite z. ring_paths.
+    assert (z : 0 + w * x + t0 = w * (x - unif_grid a h (S n))) by (unfold t0; cring_paths).
+    rewrite z. cring_paths.
 Qed.
 
 Corollary sigmoidal_universal_1d_shallow `{ExcludedMiddle} (sigma : R -> R)

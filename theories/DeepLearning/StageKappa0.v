@@ -33,8 +33,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Spaces.Nat.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import FinSets Notations RangeSum Projective.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Archimedean.
+From Quince.Hierarchy Require Import FinSets Notations RangeSum Projective CFieldTactic.
+From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities Archimedean.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import FreeModule.
 From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm.
@@ -146,7 +146,7 @@ Section Kappa0.
     pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ q3) q2) as q4.
     pose proof (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ (Rinv_pos _ p)) q2) as q5.
     assert (e : / (INR (S t) * INR (S t)) = / INR (S t) * / INR (S t))
-      by (field_paths; exact (Rlt_Req_neq' _ p)).
+      by (cfield_paths; repeat split; positivity).
     rewrite e. linarith.
   Qed.
 
@@ -182,7 +182,7 @@ Section Kappa0.
     pose proof (Rinv_pos _ h0) as li.
     pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ (Rmult_lt_0_compat _ _ li li)) a1) as b1.
     assert (e : / L * / L * (2 * L * f w0) = 2 * / L * f w0)
-      by (field_paths; exact (Rlt_Req_neq' _ h0)).
+      by (cfield_paths; repeat split; positivity).
     rewrite e in b1.
     pose proof (Rmult_le_compat_l _ _ _ (Rle_0_sqr Q) a2) as b2.
     linarith.

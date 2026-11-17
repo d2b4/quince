@@ -27,8 +27,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Spaces.Nat.Core.
-From Quince.Hierarchy Require Import List Notations.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Pow Archimedean.
+From Quince.Hierarchy Require Import List Notations CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities Abs Pow Archimedean.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Integral.
 From Quince.DeepLearning Require Import Feedforward PiecewiseLinear NetworkPiecewiseLinear
@@ -63,13 +63,13 @@ Proof.
   set (u := / (2 * 2)).
   assert (h4 : 0 < 2 * 2) by linarith.
   assert (hu0 : 0 < u) by (unfold u; apply Rinv_pos; linarith).
-  assert (hu1 : u + u + u + u = 1) by (unfold u; field_paths; exact (Rlt_Req_neq' _ h4)).
+  assert (hu1 : u + u + u + u = 1) by (unfold u; cfield_paths; repeat split; positivity).
   set (d := u * / (2 * P)).
   assert (h2P : 0 < 2 * P) by linarith.
   assert (hd : 0 < d) by (unfold d; apply Rmult_lt_0_compat; [exact hu0 | apply Rinv_pos; exact h2P]).
   assert (hdP : 2 * (d * P) = u)
-    by (unfold d; field_paths; repeat split;
-        first [exact (Rlt_Req_neq' _ hp) | exact (Rlt_Req_neq' _ Rlt_0_2)]).
+    by (unfold d; cfield_paths; repeat split;
+        first [exact (Rlt_neq _ hp) | exact (Rlt_neq _ Rlt_0_2)]).
   assert (hS : pow 2 (S k) = 2 * P) by exact (pow_S 2 k).
   set (phi := fun x => Rabs (net1 N x - tri_iter (S k) x)) in *.
   assert (hmain : (P - INR (length l)) * (d * u) ≤ RiemannInt phi 0 1 pr).
@@ -79,70 +79,70 @@ Proof.
     - (* one cell [[x, x + 8d]] free of knots *)
       intros j x y ex ey hj kf pr'. destruct (ey^). fold P in hj.
       assert (hxP : x * P = INR j).
-      { rewrite ex. transitivity (INR j * (4 * (2 * (d * P)))); [ring_paths|].
-        rewrite hdP. transitivity (INR j * (u + u + u + u)); [ring_paths|].
-        rewrite hu1. ring_paths. }
+      { rewrite ex. transitivity (INR j * (4 * (2 * (d * P)))); [cring_paths|].
+        rewrite hdP. transitivity (INR j * (u + u + u + u)); [cring_paths|].
+        rewrite hu1. cring_paths. }
       assert (hx0 : 0 ≤ x).
       { apply (Rmult_le_reg_r _ _ P hp). rewrite hxP.
-        pose proof (INR_nonneg j). assert (e : 0 * P = 0) by ring_paths. rewrite e. linarith. }
+        pose proof (INR_nonneg j). assert (e : 0 * P = 0) by cring_paths. rewrite e. linarith. }
       assert (hy1 : x + 8 * d ≤ 1).
       { apply (Rmult_le_reg_r _ _ P hp).
-        assert (e : (x + 8 * d) * P = x * P + 4 * (2 * (d * P))) by ring_paths.
-        rewrite e, hxP, hdP. assert (e' : 1 * P = P) by ring_paths. rewrite e'. linarith. }
+        assert (e : (x + 8 * d) * P = x * P + 4 * (2 * (d * P))) by cring_paths.
+        rewrite e, hxP, hdP. assert (e' : 1 * P = P) by cring_paths. rewrite e'. linarith. }
       (* the cell, scaled by [2ᵏ⁺¹] *)
       assert (hsc_le : forall t a, t ≤ x + a * d -> t * (2 * P) ≤ 2 * INR j + a * u).
       { intros t a h. pose proof (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ h2P) h) as h'.
-        assert (e : (x + a * d) * (2 * P) = 2 * (x * P) + a * (2 * (d * P))) by ring_paths.
+        assert (e : (x + a * d) * (2 * P) = 2 * (x * P) + a * (2 * (d * P))) by cring_paths.
         rewrite e, hxP, hdP in h'. exact h'. }
       assert (hsc_ge : forall t a, x + a * d ≤ t -> 2 * INR j + a * u ≤ t * (2 * P)).
       { intros t a h. pose proof (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ h2P) h) as h'.
-        assert (e : (x + a * d) * (2 * P) = 2 * (x * P) + a * (2 * (d * P))) by ring_paths.
+        assert (e : (x + a * d) * (2 * P) = 2 * (x * P) + a * (2 * (d * P))) by cring_paths.
         rewrite e, hxP, hdP in h'. exact h'. }
       assert (hle1 : forall t, t ≤ x + 8 * d -> t * (2 * P) ≤ 2 * P).
       { intros t h. pose proof (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ h2P)
                                   (Rle_trans _ _ _ h hy1)) as h'.
-        assert (e : 1 * (2 * P) = 2 * P) by ring_paths. rewrite e in h'. exact h'. }
+        assert (e : 1 * (2 * P) = 2 * P) by cring_paths. rewrite e in h'. exact h'. }
       assert (hrise : forall t, x ≤ t -> t ≤ x + 4 * d
                       -> tri_iter (S k) t = t * (2 * P) - 2 * INR j).
       { intros t h1 h2.
         pose proof (hsc_ge t 0 ltac:(linarith)). pose proof (hsc_le t 4 h2).
         pose proof (hle1 t ltac:(linarith)).
         apply (fst (tri_cell (S k)) j); [linarith | linarith | rewrite hS; linarith |].
-        rewrite hS. ring_paths. }
+        rewrite hS. cring_paths. }
       assert (hfall : forall t, x + 4 * d ≤ t -> t ≤ x + 8 * d
                       -> tri_iter (S k) t = 1 - (t * (2 * P) - 2 * INR j - 1)).
       { intros t h1 h2.
         pose proof (hsc_ge t 4 h1). pose proof (hsc_le t 8 h2). pose proof (hle1 t h2).
         apply (snd (tri_cell (S k)) j); [linarith | linarith | rewrite hS; linarith |].
-        rewrite hS. ring_paths. }
+        rewrite hS. cring_paths. }
       apply (cell_bound (net1 N) (tri_iter (S k)) x d hd).
       + intros p t q h1 h2 h3 h5. refine (hpwl p t q _ h2 h3 _ _); [linarith | linarith |].
         intros s hs hps hsq. exact (kf s hs ltac:(linarith) ltac:(linarith)).
       + intros t h1 h2. rewrite (hrise t h1 ltac:(linarith)).
         pose proof (hsc_le t 1 ltac:(linarith)). linarith.
       + assert (hu2 : / 2 = u + u)
-          by (unfold u; field_paths; split; [exact (Rlt_Req_neq' _ h4) | exact (Rlt_Req_neq' _ Rlt_0_2)]).
+          by (unfold u; cfield_paths; repeat split; positivity).
         rewrite hu2. intros t h1 h2.
         destruct (Rle_lt_dec t (x + 4 * d)) as [ht | ht].
         * rewrite (hrise t ltac:(linarith) ht). pose proof (hsc_ge t 3 h1). linarith.
         * rewrite (hfall t ltac:(linarith) ltac:(linarith)). pose proof (hsc_le t 5 h2). linarith.
       + intros t h1 h2. rewrite (hfall t ltac:(linarith) h2).
         pose proof (hsc_ge t 7 h1). linarith.
-    - fold P. transitivity (4 * (2 * (d * P))); [rewrite hdP; linarith | ring_paths]. }
+    - fold P. transitivity (4 * (2 * (d * P))); [rewrite hdP; linarith | cring_paths]. }
   assert (eP : P * (d * u) = / (2 * 2 * 2 * 2 * 2)).
-  { unfold d, u. field_paths.
+  { unfold d, u. cfield_paths.
     assert (h32 : 0 < 2 * (2 * (2 * (2 * 2)))) by linarith.
-    repeat split; first [exact (Rlt_Req_neq' _ hp) | exact (Rlt_Req_neq' _ Rlt_0_2)
-      | exact (Rlt_Req_neq' _ h4) | exact (Rlt_Req_neq' _ h32)]. }
+    repeat split; first [exact (Rlt_neq _ hp) | exact (Rlt_neq _ Rlt_0_2)
+      | exact (Rlt_neq _ h4) | exact (Rlt_neq _ h32)]. }
   assert (e64 : 2 * / (2 * 2 * 2 * 2 * 2 * 2) = / (2 * 2 * 2 * 2 * 2)).
   { assert (h32 : 0 < 2 * (2 * (2 * (2 * 2)))) by linarith.
     assert (h64 : 0 < 2 * (2 * (2 * (2 * (2 * 2))))) by linarith.
-    field_paths. repeat split; first [exact (Rlt_Req_neq' _ Rlt_0_2) | exact (Rlt_Req_neq' _ h4)
-      | exact (Rlt_Req_neq' _ h32) | exact (Rlt_Req_neq' _ h64)]. }
+    cfield_paths. repeat split; first [exact (Rlt_neq _ Rlt_0_2) | exact (Rlt_neq _ h4)
+      | exact (Rlt_neq _ h32) | exact (Rlt_neq _ h64)]. }
   pose proof (Rmult_le_compat_r (d * u) (2 * INR (length l)) P
                 (Rmult_le_pos _ _ (Rlt_le_incl _ _ hd) (Rlt_le_incl _ _ hu0)) ltac:(linarith)) as hc.
-  assert (e1 : (P - INR (length l)) * (d * u) = P * (d * u) - INR (length l) * (d * u)) by ring_paths.
-  assert (e2 : 2 * INR (length l) * (d * u) = 2 * (INR (length l) * (d * u))) by ring_paths.
+  assert (e1 : (P - INR (length l)) * (d * u) = P * (d * u) - INR (length l) * (d * u)) by cring_paths.
+  assert (e2 : 2 * INR (length l) * (d * u) = 2 * (INR (length l) * (d * u))) by cring_paths.
   rewrite e1 in hmain. rewrite e2 in hc. linarith.
 Qed.
 
@@ -155,7 +155,7 @@ Proof.
   destruct (tri_iter_pwl (S k) 0 1) as [l2 h2].
   pose proof (pwl_plus_app _ _ 0 1 l1 l2 h1 (pwl_scal (-1) _ 0 1 l2 h2)) as h.
   assert (h' : IsPwlOn (fun x => net1 N x - tri_iter (S k) x) 0 1 (l1 ++ l2))
-    by (refine (pwl_ext _ _ 0 1 _ (fun x => _) h); cbv beta; ring_paths).
+    by (refine (pwl_ext _ _ 0 1 _ (fun x => _) h); cbv beta; cring_paths).
   destruct (pwl_abs _ 0 1 _ h') as [l3 h3].
   exact (pwl_integrable _ l3 0 1 (Rlt_le_incl _ _ Rlt_0_1) h3).
 Qed.

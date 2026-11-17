@@ -27,8 +27,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import List Notations OrderedSquares.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Parts Abs Dist
+From Quince.Hierarchy Require Import List Notations OrderedSquares CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Positivity Parts Abs Dist
   Archimedean.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import ExtremeValue UniformContinuity.
@@ -46,7 +46,7 @@ Definition unif_grid (a h : R) (k : nat) : R := a + INR k * h.
 Example unif_grid_zero (a h : R) : unif_grid a h 0 = a + 0 * h := idpath.
 
 Lemma unif_grid_S (a h : R) (k : nat) : unif_grid a h (S k) = unif_grid a h k + h.
-Proof. unfold unif_grid. change (INR (S k)) with (1 + INR k). ring_paths. Qed.
+Proof. unfold unif_grid. change (INR (S k)) with (1 + INR k). cring_paths. Qed.
 
 (** The ramp over the [k]-th cell for each cell below [n]. *)
 Fixpoint interp_net (f : R -> R) (a h : R) (n : nat) : list (R * R * R)
@@ -78,20 +78,20 @@ Proof.
   destruct (Rabs_def2 _ _ e1) as [u1 l1]. destruct (Rabs_def2 _ _ e2) as [u2 l2].
   set (u := fp + (fq - fp) / h * (x - p) - fx).
   assert (e : h * u = (p + h - x) * (fp - fx) + (x - p) * (fq - fx)).
-  { unfold u. field_paths. exact (Rlt_Req_neq' _ hh). }
+  { unfold u. cfield_paths. repeat split; positivity. }
   apply Rabs_def1.
   - assert (k : 0 < eps - u).
     { apply (pos_of_mult_pos_l h); [exact hh|].
       assert (e' : h * (eps - u)
                    = (p + h - x) * (eps - (fp - fx)) + (x - p) * (eps - (fq - fx))).
-      { transitivity (h * eps - h * u). { ring_paths. } rewrite e. ring_paths. }
+      { transitivity (h * eps - h * u). { cring_paths. } rewrite e. cring_paths. }
       rewrite e'. apply comb_pos; linarith. }
     linarith.
   - assert (k : 0 < u - - eps).
     { apply (pos_of_mult_pos_l h); [exact hh|].
       assert (e' : h * (u - - eps)
                    = (p + h - x) * ((fp - fx) - - eps) + (x - p) * ((fq - fx) - - eps)).
-      { transitivity (h * u + h * eps). { ring_paths. } rewrite e. ring_paths. }
+      { transitivity (h * u + h * eps). { cring_paths. } rewrite e. cring_paths. }
       rewrite e'. apply comb_pos; linarith. }
     linarith.
 Qed.
@@ -104,11 +104,11 @@ Theorem interp_net_spec (f : R -> R) (a h eps : R) (hh : 0 < h) (he : 0 < eps) (
        -> Rabs (relu_sum (interp_net f a h n) x + f a - f x) < eps).
 Proof.
   induction n as [|n IH].
-  - assert (e0 : unif_grid a h 0 = a) by (unfold unif_grid; cbn; ring_paths).
+  - assert (e0 : unif_grid a h 0 = a) by (unfold unif_grid; cbn; cring_paths).
     rewrite e0. split.
-    + intros x _. cbn. ring_paths.
+    + intros x _. cbn. cring_paths.
     + intros x h1 h2. rewrite (Rle_antisym _ _ h2 h1). cbn.
-      assert (q : 0 + f a - f a = 0) by ring_paths. rewrite q, Rabs_R0. exact he.
+      assert (q : 0 + f a - f a = 0) by cring_paths. rewrite q, Rabs_R0. exact he.
   - pose proof (unif_grid_S a h n) as e1.
     destruct (IH (fun k hk => hstep k (lt_succ_r hk))) as [IH1 IH2].
     pose proof (hstep n (leq_refl _)) as hn.
@@ -119,21 +119,21 @@ Proof.
                   = m * relu (x - t0) - m * relu (x - t1)
                     + (relu_sum (interp_net f a h n) x + f a)).
     { intro x. cbn. fold t0 t1 m.
-      assert (q0 : 1 * x - t0 = x - t0) by ring_paths.
-      assert (q1 : 1 * x - t1 = x - t1) by ring_paths. rewrite q0, q1. ring_paths. }
+      assert (q0 : 1 * x - t0 = x - t0) by cring_paths.
+      assert (q1 : 1 * x - t1 = x - t1) by cring_paths. rewrite q0, q1. cring_paths. }
     split.
     (* Right of the cell the ramp is the chord's rise. *)
     + intros x hx. rewrite unf, (IH1 x ltac:(linarith)). unfold relu.
       rewrite (pos_part_of_nonneg (x - t0)) by linarith.
       rewrite (pos_part_of_nonneg (x - t1)) by linarith.
-      unfold m. rewrite e1. field_paths. exact (Rlt_Req_neq' _ hh).
+      unfold m. rewrite e1. cfield_paths. repeat split; positivity.
     + intros x h1 h2. rewrite unf.
       destruct (Rle_lt_dec x t0) as [hx0 | hx0].
       (* Left of the cell the ramp is zero. *)
       * unfold relu. rewrite (pos_part_of_nonpos (x - t0)) by linarith.
         rewrite (pos_part_of_nonpos (x - t1)) by linarith.
         assert (q : m * 0 - m * 0 + (relu_sum (interp_net f a h n) x + f a) - f x
-                    = relu_sum (interp_net f a h n) x + f a - f x) by ring_paths.
+                    = relu_sum (interp_net f a h n) x + f a - f x) by cring_paths.
         rewrite q. exact (IH2 x h1 hx0).
       (* On the cell it interpolates. *)
       * rewrite (IH1 x ltac:(linarith)). unfold relu.
@@ -141,7 +141,7 @@ Proof.
         rewrite (pos_part_of_nonpos (x - t1)) by linarith.
         destruct (hn x ltac:(linarith) h2) as [k0 k1].
         assert (q : m * (x - t0) - m * 0 + f t0 - f x
-                    = f t0 + (f t1 - f t0) / h * (x - t0) - f x) by (unfold m; ring_paths).
+                    = f t0 + (f t1 - f t0) / h * (x - t0) - f x) by (unfold m; cring_paths).
         rewrite q. exact (interp_close t0 h x _ _ _ eps hh ltac:(linarith) ltac:(linarith) k0 k1).
 Qed.
 
@@ -161,11 +161,11 @@ Proof.
   set (h := (b - a) / INR (S N)).
   assert (hh : 0 < h) by (apply Rdiv_pos; linarith).
   assert (hend : unif_grid a h (S N) = b).
-  { unfold unif_grid, h. field_paths. exact (Rlt_Req_neq' _ hS). }
+  { unfold unif_grid, h. cfield_paths. repeat split; positivity. }
   assert (hlt : h < del).
   { assert (e : INR (S N) * (del - h) = del * INR N + del - del * ((b - a) / del)).
-    { unfold h. change (INR (S N)) with (1 + INR N). field_paths.
-      split; [exact (Rlt_Req_neq' _ hdel)|]. exact (Rlt_Req_neq' _ hS). }
+    { unfold h. change (INR (S N)) with (1 + INR N). cfield_paths.
+      repeat split; positivity. }
     pose proof (Rmult_lt_compat_l del _ _ hdel hN).
     assert (0 < del - h); [|linarith].
     apply (pos_of_mult_pos_l (INR (S N))); [exact hS|]. rewrite e. linarith. }

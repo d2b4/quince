@@ -41,8 +41,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Spaces.Nat.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import FinSets Notations RangeSum Projective.
-From Quince.Reals Require Import Axioms Derived Ring Inequalities Abs Archimedean.
+From Quince.Hierarchy Require Import FinSets Notations RangeSum Projective CRingTactic.
+From Quince.Reals Require Import Axioms Derived Inequalities Abs Archimedean.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import Module FreeModule.
 From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm.
@@ -114,7 +114,7 @@ Section Theorem3.
             = (w t j + - (ln (INR t) * wh 0%nat j
                           + sum_range (fun i => iter_ln (S (S i)) (INR t) * wh (S i) j) Ms))
               + sum_range (fun i => iter_ln (S (S i)) (INR t) * wh (S i) j) Ms).
-    ring_paths.
+    cring_paths.
   Qed.
 
   (** [‖Σ_{m<Ms} ŵ_{m+1} ln∘ᵐ⁺² t‖ ≤ (Σ_m ‖ŵ_{m+1}‖) ln ln t] where

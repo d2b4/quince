@@ -32,8 +32,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics ExcludedMiddle Truncations.Core.
-From Quince.Hierarchy Require Import FinSets Notations.
-From Quince.Reals Require Import Axioms Derived Ring Inequalities Abs AbsTriangle.
+From Quince.Hierarchy Require Import FinSets Notations CRingTactic.
+From Quince.Reals Require Import Axioms Derived Inequalities Abs AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import Module FreeModule.
 From Quince.Combinatorics Require Import ListSum FiniteSumRing.
@@ -97,7 +97,7 @@ Section Risk.
     pose proof (sum_fin_term_le N _ (fun i => Rlt_le_incl _ _ (hpos i)) i0) as k.
     assert (e : sum_fin N (fun i => dl (dot (X i) w) * dot ws (X i))
                 = - sum_fin N (fun i => - dl (dot (X i) w) * dot ws (X i))).
-    { rewrite <- sum_fin_neg. apply sum_fin_ext. intro i. ring_paths. }
+    { rewrite <- sum_fin_neg. apply sum_fin_ext. intro i. cring_paths. }
     pose proof (hpos i0). rewrite e. linarith.
   Qed.
 
@@ -110,7 +110,7 @@ Section Risk.
     apply path_forall. intro j.
     change (loss_grad dl w j - loss_grad dl v j
             = sum_fin N (fun i => (dl (dot (X i) w) - dl (dot (X i) v)) * X i j)).
-    unfold loss_grad. rewrite sum_fin_minus. apply sum_fin_ext. intro i. ring_paths.
+    unfold loss_grad. rewrite sum_fin_minus. apply sum_fin_ext. intro i. cring_paths.
   Qed.
 
   (** If [ℓ'] is [β]-Lipschitz, [‖∇L(w) - ∇L(v)‖ ≤ β Σᵢ ‖xᵢ‖² ‖w - v‖]. *)
@@ -129,21 +129,21 @@ Section Risk.
       pose proof (Rabs_mult_le _ _ _ _ h h) as k.
       assert (e : beta * Rabs (a - b) * (beta * Rabs (a - b))
                   = beta * beta * Rabs ((a - b) * (a - b))).
-      { rewrite Rabs_mult. ring_paths. }
+      { rewrite Rabs_mult. cring_paths. }
       rewrite e, (Rabs_pos_eq ((a - b) * (a - b)) (Rle_0_sqr _)) in k.
       refine (Rle_trans _ _ _ (Rle_trans _ _ _ (Rle_abs _) k) _).
       assert (e2 : a - b = dot (X i) (w - v)).
-      { unfold a, b. rewrite dot_plus_r, dot_neg_r. ring_paths. }
+      { unfold a, b. rewrite dot_plus_r, dot_neg_r. cring_paths. }
       rewrite e2. pose proof (cauchy_schwarz (X i) (w - v)) as cs.
       pose proof (Rmult_le_compat_l _ _ _ (Rle_0_sqr beta) cs) as k'.
       assert (e3 : beta * beta * (dot (X i) (X i) * D) = beta * beta * D * dot (X i) (X i))
-        by ring_paths.
+        by cring_paths.
       rewrite e3 in k'. exact k'. }
     pose proof (sum_fin_le N _ _ hc) as hs. rewrite <- sum_fin_mult_l in hs.
     refine (Rle_trans _ _ _ (Rmult_le_compat_r _ _ _ (data_sq_nonneg X) hs) _).
     change (sum_fin N (fun k : Fin N => dot (X k) (X k))) with (data_sq X).
     assert (e : beta * beta * D * data_sq X * data_sq X
-                = beta * data_sq X * (beta * data_sq X) * D) by ring_paths.
+                = beta * data_sq X * (beta * data_sq X) * D) by cring_paths.
     rewrite e. apply Rle_refl.
   Qed.
 

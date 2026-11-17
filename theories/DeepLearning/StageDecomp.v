@@ -33,8 +33,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import FinSets Notations Projective.
-From Quince.Reals Require Import Axioms Ring Order.
+From Quince.Hierarchy Require Import FinSets Notations Projective CRingTactic.
+From Quince.Reals Require Import Axioms Order.
 From Quince.Analysis Require Import Exp.
 From Quince.Algebra Require Import Module FreeModule FreeModuleRec.
 From Quince.Combinatorics Require Import ListSum FiniteSum FiniteSumRing FinSubsets FinSubsetEnum.
@@ -131,7 +131,7 @@ Section Decomp.
         rewrite <- (cproj_self_adj X (stT j) (X i)).
         rewrite (cproj_point X (stT j) i
                    (stage_T_mono X sep m.+1 j l' i (stage_supp_T X sep m i e))).
-        rewrite dot_zero_l. ring_paths.
+        rewrite dot_zero_l. cring_paths.
   Qed.
 
   (** On [S_{m+1}], [⟨xₙ, w̃⟩ = Σ_{l ≤ m} ⟨xₙ, w̃_l⟩]. *)
@@ -159,7 +159,7 @@ Section Decomp.
     set (v := fvec_rec N (mask X (stage_supp X sep m)) (tilde_beta X sep eta heta)).
     assert (ev : v - (v - cproj X (stT m) v) = cproj X (stT m) v).
     { apply path_forall; intro k. change (v k + - (v k + - cproj X (stT m) v k)
-                                           = cproj X (stT m) v k). ring_paths. }
+                                           = cproj X (stT m) v k). cring_paths. }
     rewrite ev. apply eq_of_dot_all. intro z.
     rewrite dot_scalar_l, cproj_self_adj. unfold v. rewrite dot_fvec_rec_l.
     rewrite <- (w_tilde_eq63 X sep eta heta m), dot_fvec_rec_l.
@@ -174,13 +174,13 @@ Section Decomp.
                          * dot (X (st_idx X (stage m) k)) (cproj X (stT m) z))).
         rewrite cproj_self_adj,
           (dot_tilde_total m _ (lift_supp_of X _ _ _ (stage m).2.2.2.2 k t)).
-        unfold st_idx. ring_paths.
-      + rewrite (mask_false _ _ k f), f, dot_zero_l. ring_paths.
+        unfold st_idx. cring_paths.
+      + rewrite (mask_false _ _ k f), f, dot_zero_l. cring_paths.
     - apply ap. rewrite (sum_hit _ (stage_idx_inj m) (ss m) g). apply sum_fin_ext. intro i.
       change ((if stage_supp X sep m i then g i else 0)
               = tilde_beta X sep eta heta i
                 * dot (if stage_supp X sep m i then X i else 0) (cproj X (stT m) z)).
-      destruct (stage_supp X sep m i); [reflexivity |]. rewrite dot_zero_l. ring_paths.
+      destruct (stage_supp X sep m i); [reflexivity |]. rewrite dot_zero_l. cring_paths.
   Qed.
 
 End Decomp.

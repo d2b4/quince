@@ -45,8 +45,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import FinSets Notations RangeSum Projective.
-From Quince.Reals Require Import Axioms Ring Order Inequalities.
+From Quince.Hierarchy Require Import FinSets Notations RangeSum Projective CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Order Inequalities.
 From Quince.Algebra Require Import Module FreeModule.
 From Quince.LinearAlgebra Require Import DotProduct.
 From Quince.Analysis Require Import Exp Ln IteratedLog IteratedLogRecip.
@@ -71,7 +71,7 @@ Proof.
     change (sum_range (fun j => sum_range (fun q => f (S j + q)%nat j) (n - S j) + f n j) n
             = sum_range (fun j => sum_range (fun q => f (S j + q)%nat j) (n - j)) n + 0).
     transitivity (sum_range (fun j => sum_range (fun q => f (S j + q)%nat j) (n - j)) n).
-    2: ring_paths.
+    2: cring_paths.
     apply fold_range_ext. intros j hj.
     destruct n as [|n]. 1: destruct (not_lt_zero_r _ hj).
     rewrite (nat_sub_succ_l n j (leq_pred' hj)).
@@ -86,7 +86,7 @@ Lemma exp_neg_levels (n : nat) (t : R) (ht : forall r, (r < n)%nat -> 0 < iter_l
 Proof.
   induction n as [|n IH].
   - change (0 < (1 : R) /\ exp (- 0) = / 1). rewrite Ropp_0, exp_0.
-    split; [exact Rlt_0_1 | field_paths; apply Rlt_Req_neq'; exact Rlt_0_1].
+    split; [exact Rlt_0_1 | cfield_paths; apply Rlt_neq; exact Rlt_0_1].
   - destruct (IH (fun r hr => ht r (leq_succ_r hr))) as [hp he].
     pose proof (ht n (leq_refl _)) as hn.
     change (0 < iter_ln_prod n t * iter_ln n t
@@ -95,9 +95,9 @@ Proof.
     split.
     + exact (Rmult_lt_0_compat _ _ hp hn).
     + assert (q : - (sum_range (fun l => iter_ln (S l) t) n + ln (iter_ln n t))
-                 = - sum_range (fun l => iter_ln (S l) t) n + - ln (iter_ln n t)) by ring_paths.
+                 = - sum_range (fun l => iter_ln (S l) t) n + - ln (iter_ln n t)) by cring_paths.
       rewrite q, exp_plus, he, exp_Ropp, (exp_ln _ hn).
-      field_paths. split; apply Rlt_Req_neq'; assumption.
+      cfield_paths. split; apply Rlt_neq; assumption.
 Qed.
 
 (** [⟨v, Σ_{l<n} f l⟩ = Σ_{l<n} ⟨v, f l⟩]. *)
@@ -210,10 +210,10 @@ Section QPoint.
                    (Ms - S j)
                  = sum_range (fun q0 => dot (X i) (wc (S j + q0)%nat j)
                                         * / iter_ln_seg (S j) (S q0) t) (Ms - S j)).
-      { intro j. apply fold_range_ext. intros q0 _. rewrite hc. ring_paths. }
+      { intro j. apply fold_range_ext. intros q0 _. rewrite hc. cring_paths. }
       rewrite hs. apply (ap (fun z => z + _)). apply fold_range_ext. intros j _. exact (hs j).
     - intros j hj1 hj2. apply sum_range_zeros. intros q0 _.
-      rewrite (check_orth (S j + q0) j m (leq_add_r (S j) q0) hj1 i e). ring_paths.
+      rewrite (check_orth (S j + q0) j m (leq_add_r (S j) q0) hj1 i e). cring_paths.
   Qed.
 
   (** [xₙᵀq(t) = Σ_{l≤m} ln∘ˡ⁺¹ t + xₙᵀw̃ + E_m(t) + sₙ(t)] on [S_m]. *)
@@ -231,7 +231,7 @@ Section QPoint.
                   + sum_range (fun l => sum_range (fun j => h_coef l j t * dot (X i) (wc l j)) l)
                       Ms).
     { rewrite <- !sum_range_plus. apply fold_range_ext. intros l _. rewrite dot_h_stage.
-      ring_paths. }
+      cring_paths. }
     rewrite (supp_check_part m hm i e t), dot_tilde_sum.
     rewrite (dot_tilde_acc_after X sep eta heta m i e Ms hm),
       <- (dot_tilde_total X sep eta heta m i e).
@@ -239,9 +239,9 @@ Section QPoint.
     - assert (hA : sum_range (fun l => iter_ln (S l) t * dot (X i) (wh l)) (S m)
                    = sum_range (fun l => iter_ln (S l) t) (S m)).
       { apply fold_range_ext. intros l hl.
-        rewrite (supp_margin_le X sep m i e l (leq_pred' hl)). ring_paths. }
-      rewrite hA. ring_paths.
-    - intros l hl1 _. rewrite (supp_margin_after X sep m i e l hl1). ring_paths.
+        rewrite (supp_margin_le X sep m i e l (leq_pred' hl)). cring_paths. }
+      rewrite hA. cring_paths.
+    - intros l hl1 _. rewrite (supp_margin_after X sep m i e l hl1). cring_paths.
   Qed.
 
   (** Eq. 90, steps (1)-(3): [e^{-xₙᵀq(t)} = Kₙ(t) ψ_m(t) e^{-sₙ(t)}]. *)
@@ -256,10 +256,10 @@ Section QPoint.
                 (fun j q => dot (X i) (wc (S j + q)%nat j)) t).
     assert (q : - (A + dot (X i) (w_tilde_total X sep eta heta) + E + s_point m i t)
                 = - A + - dot (X i) (w_tilde_total X sep eta heta) + - E + - s_point m i t)
-      by ring_paths.
+      by cring_paths.
     rewrite q, !exp_plus.
     rewrite (snd (exp_neg_levels (S m) t (fun r hr => ht r (leq_pred' hr)))).
-    unfold k_point, tilde_beta, psi_stage, E. ring_paths.
+    unfold k_point, tilde_beta, psi_stage, E. cring_paths.
   Qed.
 
   (** * 5. [S_m⁺]: eq. 88's step (1) *)
@@ -279,14 +279,14 @@ Section QPoint.
       reflexivity. }
     assert (hlow : sum_range a m = sum_range (fun l => iter_ln (S l) t) m).
     { apply fold_range_ext. intros l hl. unfold a.
-      rewrite (fst (plus_margin X sep m i e) l hl). ring_paths. }
+      rewrite (fst (plus_margin X sep m i e) l hl). cring_paths. }
     rewrite hsplit.
     change (sum_range a m + a m + sum_range (fun q => a (S m + q)%nat) (Ms - S m)
             + sum_range (fun l => dot (X i) (hs l t)) Ms
             = sum_range (fun l => iter_ln (S l) t) m + dot (X i) (wh m) * iter_ln (S m) t
               + sum_range (fun q => a (S m + q)%nat) (Ms - S m)
               + sum_range (fun l => dot (X i) (hs l t)) Ms).
-    rewrite hlow. unfold a. ring_paths.
+    rewrite hlow. unfold a. cring_paths.
   Qed.
 
 End QPoint.

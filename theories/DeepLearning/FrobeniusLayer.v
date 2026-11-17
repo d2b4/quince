@@ -23,8 +23,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import FinSets Notations.
-From Quince.Reals Require Import Axioms Derived Ring Inequalities Abs Completeness.
+From Quince.Hierarchy Require Import FinSets Notations CRingTactic.
+From Quince.Reals Require Import Axioms Derived Inequalities Abs Completeness.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import FreeModule Matrix MatrixRing.
 From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm.
@@ -104,7 +104,7 @@ Section VectorRad.
       exact (inner_abs_le_norm _ (sp v s) (v i) (IsInnerProduct0 := isinnerproduct_dot)). }
     assert (hsq : x * x ≤ c * c).
     { assert (h2 : 0 ≤ (x - c) * (x - c)) by exact (Rle_0_sqr _).
-      assert (e : (x - c) * (x - c) = x * x - x * c - x * c + c * c) by ring_paths.
+      assert (e : (x - c) * (x - c) = x * x - x * c - x * c + c * c) by cring_paths.
       rewrite e in h2. linarith. }
     pose proof (abs_le_sqrt x (c * c) hsq) as h.
     rewrite (sqrt_square c hc), (Rabs_pos_eq x hx) in h. exact h.

@@ -35,8 +35,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import FinSets Notations RangeSum Projective.
-From Quince.Reals Require Import Axioms Derived Ring Inequalities Abs AbsTriangle.
+From Quince.Hierarchy Require Import FinSets Notations RangeSum Projective CRingTactic.
+From Quince.Reals Require Import Axioms Derived Inequalities Abs AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import FreeModule.
 From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm.
@@ -130,7 +130,7 @@ Section Plus.
       pose proof (hx (S (S m + q0)) (leq_succ_r hn)) as p.
       rewrite Rabs_mult, (Rabs_pos_eq (iter_ln (S (S m + q0)) t) ltac:(linarith)).
       assert (r : Rabs (dot (X i) (wh (S m + q0)%nat)) * u
-                  = u * Rabs (dot (X i) (wh (S m + q0)%nat))) by ring_paths.
+                  = u * Rabs (dot (X i) (wh (S m + q0)%nat))) by cring_paths.
       rewrite r. apply Rmult_le_compat_r; [exact (Rabs_pos _) | exact lv]. }
     assert (h4 : Rabs (sum_range (fun l => dot (X i) (hs l t)) Ms) ≤ Dh i).
     { refine (Rle_trans _ _ _ (Rabs_sum_range_le _ _) _).
@@ -166,8 +166,8 @@ Section Plus.
     assert (z : sum_range (fun r => - shift_nu m (dot (X i) (wh m)) (Cc m i) r * iter_ln (S r) t) m
                 + sum_range (fun l => iter_ln (S l) t) m = 0).
     { rewrite <- sum_range_plus. apply sum_range_zeros. intros j hj.
-      rewrite (shift_nu_lt m _ _ j hj). ring_paths. }
-    assert (r : - - Cc m i * iter_ln (S (S m)) t = Cc m i * iter_ln (S (S m)) t) by ring_paths.
+      rewrite (shift_nu_lt m _ _ j hj). cring_paths. }
+    assert (r : - - Cc m i * iter_ln (S (S m)) t = Cc m i * iter_ln (S (S m)) t) by cring_paths.
     rewrite r. linarith.
   Qed.
 
@@ -210,7 +210,7 @@ Section Plus.
                                         * Rpower (iter_ln m (a + INR (S t))) (- (1 + eps)))
                   = 2 * (exp (Dh i) * (K * (/ iter_ln_prod m (a + INR (S t))
                                             * Rpower (iter_ln m (a + INR (S t))) (- (1 + eps))))))
-        by ring_paths.
+        by cring_paths.
       rewrite r. apply Rmult_le_compat_l; [exact (Rlt_le_incl _ _ Rlt_0_2) |].
       exact (Rle_trans _ _ _ p p''). }
     refine (Rle_trans _ _ _ (sum_range_le _ _ T (fun t _ => pt t)) _).
@@ -225,7 +225,7 @@ Section Plus.
     pose proof (Rmult_le_compat_l _ _ _ c0 s) as s'.
     unfold plus_series_bound. fold K eps.
     assert (r : 2 * exp (Dh i) * (K * (/ eps * Rpower (iter_ln m a) (- eps)))
-                = 2 * exp (Dh i) * K * (/ eps * Rpower (iter_ln m a) (- eps))) by ring_paths.
+                = 2 * exp (Dh i) * K * (/ eps * Rpower (iter_ln m a) (- eps))) by cring_paths.
     rewrite r. exact s'.
   Qed.
 

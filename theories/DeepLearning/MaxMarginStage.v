@@ -39,8 +39,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import FinSets Notations.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
+From Quince.Hierarchy Require Import FinSets Notations CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import Module FreeModule FreeModuleRec.
 From Quince.Combinatorics Require Import ListSum FiniteSum FiniteSumRing FinSubsetEnum.
@@ -159,19 +159,19 @@ Section Stage.
             (((fun i => _, fun i c => _), _), fun i t => _)); cbn beta.
     - pose proof (fst (fst ha0) i). pose proof (hsum0 i). apply Rmult_le_pos; linarith.
     - rewrite (snd (fst ha0) i c).
-      rewrite (sum_fin_ext N _ (fun _ => 0)); [rewrite sum_fin_zero; ring_paths |].
+      rewrite (sum_fin_ext N _ (fun _ => 0)); [rewrite sum_fin_zero; cring_paths |].
       intro j. exact (snd (fst (fst (pick j).2)) i c).
     - apply path_forall. intro k. rewrite fvec_rec_coord.
       rewrite (sum_fin_ext N _ (fun i => / (1 + M) * (a0 i * X i k
                                                       + sum_fin N (fun j => p j i * X i k)))).
-      2: { intro i. rewrite <- sum_fin_mult_r. ring_paths. }
+      2: { intro i. rewrite <- sum_fin_mult_r. cring_paths. }
       rewrite <- sum_fin_mult_l, sum_fin_plus, (sum_fin_swap N N (fun i j => p j i * X i k)).
       rewrite <- (fvec_rec_coord X a0 k),
         <- (sum_fin_ext N (fun j => fvec_rec N X (p j) k) _ (fun j => fvec_rec_coord X (p j) k)).
       rewrite (sum_fin_ext N _ (fun _ => 1 * wh k)).
-      2: { intro j. rewrite <- (snd (fst (pick j).2)). ring_paths. }
+      2: { intro j. rewrite <- (snd (fst (pick j).2)). cring_paths. }
       rewrite <- sum_fin_mult_r, <- (snd ha0).
-      change (sum_fin N (fun _ : Fin N => 1)) with M. field_paths. exact (Rlt_Req_neq' _ h1M).
+      change (sum_fin N (fun _ : Fin N => 1)) with M. cfield_paths. repeat split; positivity.
     - pose proof (snd (pick i).2 t) as q. pose proof (fst (fst ha0) i).
       pose proof (sum_fin_term_le N _ (fun j => hp0 j i) i) as r.
       change ((pick i).1 i ≤ sum_fin N (fun j : Fin N => p j i)) in r.
@@ -188,8 +188,8 @@ Section Stage.
     destruct (s_supp_pos_dual k t) as [alpha [ha pk]].
     pose proof (dual_term_zero X wh alpha ha u hu ltac:(rewrite e; exact (Rle_refl 0)) k) as z.
     assert (q : dot (X k) u = / alpha k * (alpha k * dot (X k) u))
-      by (field_paths; exact (Rlt_Req_neq' _ pk)).
-    rewrite q, z. ring_paths.
+      by (cfield_paths; repeat split; positivity).
+    rewrite q, z. cring_paths.
   Qed.
 
   Theorem s_bar_separable
@@ -204,9 +204,9 @@ Section Stage.
         pose proof (Rinv_pos _ pu) as ci.
         refine (scalar (/ dot (X i) u) u; ((fun k ek => _, _), fun _ => _)).
         + rewrite dot_scalar_r. exact (Rmult_le_pos _ _ (Rlt_le_incl _ _ ci) (hu k ek)).
-        + rewrite dot_scalar_r, zu. ring_paths.
+        + rewrite dot_scalar_r, zu. cring_paths.
         + rewrite dot_scalar_r. assert (q : / dot (X i) u * dot (X i) u = 1)
-            by (field_paths; exact (Rlt_Req_neq' _ pu)).
+            by (cfield_paths; repeat split; positivity).
           rewrite q. exact (Rle_refl 1).
       - refine (0; ((fun k _ => _, _), fun t => Empty_rec (false_ne_true (f^ @ t)))).
         + rewrite dot_zero_r. exact (Rle_refl 0).
@@ -222,7 +222,7 @@ Section Stage.
       pose proof (fst (fst (pick i).2) k ek). change (0 ≤ 1 * dot (X k) (pick i).1). linarith. }
     assert (zV : dot wh V = 0).
     { rewrite dV, (sum_fin_ext N _ (fun _ => 0)); [exact (sum_fin_zero N) |].
-      intro i. change (1 * dot wh (pick i).1 = 0). rewrite (snd (fst (pick i).2)). ring_paths. }
+      intro i. change (1 * dot wh (pick i).1 = 0). rewrite (snd (fst (pick i).2)). cring_paths. }
     assert (fV : cproj X s_supp V = V).
     { apply cproj_fix. intro i. destruct (bool_cases (s_supp i)) as [t | f].
       - rewrite (mask_true X s_supp i t). exact (zero_dir_orth V hV zV i t).

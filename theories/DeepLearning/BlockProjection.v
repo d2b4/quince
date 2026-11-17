@@ -46,8 +46,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import FinSets Notations.
-From Quince.Reals Require Import Axioms Ring Order.
+From Quince.Hierarchy Require Import FinSets Notations CRingTactic.
+From Quince.Reals Require Import Axioms Order.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import FreeModule.
 From Quince.Combinatorics Require Import FinSubsetEnum.
@@ -115,7 +115,7 @@ Section Complement.
       pose proof (perp_of_span _ _ hs z hz) as h1. rewrite dot_plus_l, dot_neg_l in h1.
       pose proof (perp_of_span (mask T) _ (orth_proj_span (mask T) x) z hz) as h2. linarith. }
     assert (ov : forall i, dot (mask T i) v = 0).
-    { intro i. unfold v. rewrite dot_plus_r, dot_neg_r, mask_cproj, ho. ring_paths. }
+    { intro i. unfold v. rewrite dot_plus_r, dot_neg_r, mask_cproj, ho. cring_paths. }
     pose proof (span_orth_zero (mask T) v sv ov) as v0.
     apply path_forall; intro j. pose proof (ap10 v0 j) as vj.
     change (cproj T x j + - p j = 0) in vj. linarith.
@@ -123,7 +123,7 @@ Section Complement.
 
   Lemma in_span_sub_self (T : Fin N -> Bool) (z : fvec (R := R) d)
     : span (mask T) (z - z).
-  Proof. apply span_of_perp. intros w hw. rewrite dot_plus_l, dot_neg_l. ring_paths. Qed.
+  Proof. apply span_of_perp. intros w hw. rewrite dot_plus_l, dot_neg_l. cring_paths. Qed.
 
   (** [P̄_T] fixes the vectors orthogonal to the points of [T]. *)
   Lemma cproj_fix (T : Fin N -> Bool) (z : fvec (R := R) d)
@@ -138,7 +138,7 @@ Section Complement.
   Proof.
     apply cproj_unique.
     - apply span_of_perp. intros w hw.
-      rewrite dot_plus_l, dot_neg_l, dot_zero_l, (perp_of_span _ _ hs w hw). ring_paths.
+      rewrite dot_plus_l, dot_neg_l, dot_zero_l, (perp_of_span _ _ hs w hw). cring_paths.
     - intro i. exact (dot_zero_r _).
   Qed.
 
@@ -225,7 +225,7 @@ Section Complement.
       - exact (span_in (mask T) i). }
     assert (qT : forall i, dot (mask T i) q = 0).
     { intro i. unfold q. rewrite dot_plus_r, dot_neg_r, (pT i). unfold v. rewrite mask_cproj.
-      ring_paths. }
+      cring_paths. }
     apply cproj_unique.
     - apply span_of_perp. intros z hz.
       assert (zT : forall i, dot (mask T i) z = 0).
@@ -238,7 +238,7 @@ Section Complement.
       pose proof (perp_of_span Y _ (orth_proj_span Y v) z zS) as h1.
       pose proof (perp_of_span (mask T) _ (orth_proj_span (mask T) u) z zT) as h2.
       unfold q, v. rewrite !dot_plus_l, !dot_neg_l, dot_plus_l, dot_neg_l, dot_cproj_l.
-      rewrite h1, h2. ring_paths.
+      rewrite h1, h2. cring_paths.
     - intro i. destruct (bool_cases (T i)) as [e | e].
       + rewrite (mask_true TS i (hT i e)), <- (mask_true T i e). exact (qT i).
       + destruct (bool_cases (S i)) as [f | f].
@@ -273,13 +273,13 @@ Section Complement.
     Lemma cproj'_bproj (u : fvec (R := R) d) : cproj T' (bproj T T' u) = 0.
     Proof.
       unfold bproj. rewrite cproj_minus, cproj_idem, (cproj_nest_r T T' hT).
-      apply path_forall; intro j. change (cproj T' u j + - cproj T' u j = 0). ring_paths.
+      apply path_forall; intro j. change (cproj T' u j + - cproj T' u j = 0). cring_paths.
     Qed.
 
     Lemma bproj_idem (u : fvec (R := R) d) : bproj T T' (bproj T T' u) = bproj T T' u.
     Proof.
       unfold bproj at 1. rewrite cproj_bproj, cproj'_bproj.
-      apply path_forall; intro j. change (bproj T T' u j + - 0 = bproj T T' u j). ring_paths.
+      apply path_forall; intro j. change (bproj T T' u j + - 0 = bproj T T' u j). cring_paths.
     Qed.
 
     (** Eq. 116: the projected points of [D] span the range of [Q]. *)

@@ -32,8 +32,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import FinSets Notations Subsets.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
+From Quince.Hierarchy Require Import FinSets Notations Subsets CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import Module FreeModule Matrix MatrixRing.
 From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm.
@@ -61,7 +61,7 @@ Section Pick.
 
   Lemma sigma_zero : sigma 0 = 0.
   Proof.
-    refine (_ @ (hhom 0 0 (Rle_refl 0)) @ _); apply ap || idtac; ring_paths.
+    refine (_ @ (hhom 0 0 (Rle_refl 0)) @ _); apply ap || idtac; cring_paths.
   Qed.
 
   (** A row of norm [0] contributes [0]. *)
@@ -69,7 +69,7 @@ Section Pick.
   Proof.
     assert (e : u = 0).
     { apply (dot_self_zero _). rewrite <- (inner_norm_square _ u (IsInnerProduct0 := isinnerproduct_dot)).
-      rewrite hu. ring_paths. }
+      rewrite hu. cring_paths. }
     rewrite e. refine (_ @ signed_sum_zero s). apply ap, path_forall. intro i.
     rewrite (dot_zero_l _). exact sigma_zero.
   Qed.
@@ -81,22 +81,22 @@ Section Pick.
     destruct (R_decpaths (nrm w) 0) as [e | ne].
     - exists 0. split.
       + rewrite (inner_norm_zero _ (IsInnerProduct0 := isinnerproduct_dot)). exact hF.
-      + rewrite (row_norm_zero w e), e, Rabs_R0. ring_paths.
+      + rewrite (row_norm_zero w e), e, Rabs_R0. cring_paths.
     - assert (hp : 0 < nrm w).
       { destruct (Rle_lt_dec (nrm w) 0) as [l | l]; [| exact l].
         elim (ne (Rle_antisym _ _ l (inner_norm_nonneg _ _))). }
       set (c := F * / nrm w).
       assert (hc : 0 ≤ c) by exact (Rmult_le_pos _ _ hF (Rlt_le_incl _ _ (Rinv_pos _ hp))).
       assert (ec : nrm w * c = F).
-      { unfold c. transitivity ((nrm w * / nrm w) * F); [ring_paths |].
-        rewrite (Rinv_l _ ne). ring_paths. }
+      { unfold c. transitivity ((nrm w * / nrm w) * F); [cring_paths |].
+        rewrite (Rinv_l _ ne). cring_paths. }
       exists (scalar c w). split.
       + rewrite (inner_norm_scalar _ c w (IsInnerProduct0 := isinnerproduct_dot)), (Rabs_pos_eq c hc).
         rewrite Rmult_comm, ec. exact (Rle_refl _).
       + assert (eb : b (scalar c w) = c * b w).
         { rewrite <- signed_sum_scale. apply ap, path_forall. intro i.
           rewrite (dot_scalar_l _). exact (hhom c _ hc). }
-        rewrite eb, Rabs_mult, (Rabs_pos_eq c hc), <- ec. ring_paths.
+        rewrite eb, Rabs_mult, (Rabs_pos_eq c hc), <- ec. cring_paths.
   Qed.
 
   (** Some row [u] with [‖u‖ ≤ B] has [‖Σ σᵢ σ(W vᵢ)‖ ≤ |Σ σᵢ σ(u · vᵢ)|]. *)
@@ -139,11 +139,11 @@ Section Pick.
       { intro j. apply row_norm_zero.
         assert (hj : nrm (W j) * nrm (W j) ≤ 0).
         { rewrite er. refine (Rle_trans _ _ _ (sum_fin_term_le _ _ (fun j => dot_self_nonneg (W j)) j) _).
-          rewrite <- eF, z. apply Rle_of_eq. ring_paths. }
+          rewrite <- eF, z. apply Rle_of_eq. cring_paths. }
         pose proof (abs_le_sqrt _ _ hj) as ha. rewrite sqrt_0, (Rabs_pos_eq _ (inner_norm_nonneg _ _)) in ha.
         exact (Rle_antisym _ _ ha (inner_norm_nonneg _ _)). }
       refine (Rle_trans _ _ _ (Rle_of_eq _ _ (_ @ sum_fin_zero (S h'))) (Rle_0_sqr K)).
-      apply sum_fin_ext. intro j. rewrite hz. ring_paths.
+      apply sum_fin_ext. intro j. rewrite hz. cring_paths.
     - assert (hp : 0 < F * F).
       { assert (hp1 : 0 < F).
         { destruct (Rle_lt_dec F 0) as [l | l]; [| exact l]. elim (nz (Rle_antisym _ _ l hF)). }
@@ -151,11 +151,11 @@ Section Pick.
       apply (Rmult_le_reg_l (F * F)); [exact hp |].
       rewrite sum_fin_mult_l.
       refine (Rle_trans _ (sum_fin (S h') (fun j => K * K * dot (W j) (W j))) _ _ _).
-      2: { rewrite <- sum_fin_mult_l, <- eF. apply Rle_of_eq. ring_paths. }
+      2: { rewrite <- sum_fin_mult_l, <- eF. apply Rle_of_eq. cring_paths. }
       (* [F² b_j² = (‖w_j‖ |b(u_j)|)² ≤ ‖w_j‖² K²]. *)
       apply sum_fin_le. intro j.
       assert (e1 : F * F * (b (W j) * b (W j)) = (F * Rabs (b (W j))) * (F * Rabs (b (W j)))).
-      { rewrite <- (Rabs_square (b (W j))). ring_paths. }
+      { rewrite <- (Rabs_square (b (W j))). cring_paths. }
       rewrite e1, hu2, <- er.
       assert (h1 : 0 ≤ nrm (W j) * Rabs (b (u j)))
         by exact (Rmult_le_pos _ _ (inner_norm_nonneg _ _) (Rabs_pos _)).
@@ -165,7 +165,7 @@ Section Pick.
                    ≤ (nrm (W j) * K) * (nrm (W j) * K)).
       { refine (Rle_trans _ _ _ (Rmult_le_compat_l _ _ _ h1 h2) _).
         exact (Rmult_le_compat_r _ _ _ (Rle_trans _ _ _ h1 h2) h2). }
-      refine (Rle_trans _ _ _ h3 (Rle_of_eq _ _ _)). ring_paths.
+      refine (Rle_trans _ _ _ h3 (Rle_of_eq _ _ _)). cring_paths.
   Qed.
 
 End Pick.
@@ -208,8 +208,8 @@ Section Peel.
     assert (s0 : sigma 0 = 0) by exact (sigma_zero sigma hhom).
     assert (hsa : forall y, Rabs (sigma y) ≤ Rabs y).
     { intro y. pose proof (hlip y 0) as l. rewrite s0 in l.
-      rewrite (ap Rabs (ltac:(ring_paths) : sigma y - 0 = sigma y)),
-        (ap Rabs (ltac:(ring_paths) : y - 0 = y)) in l. exact l. }
+      rewrite (ap Rabs (ltac:(cring_paths) : sigma y - 0 = sigma y)),
+        (ap Rabs (ltac:(cring_paths) : y - 0 = y)) in l. exact l. }
     assert (hU : forall a, U a -> forall i, Rabs (a i) ≤ B * M).
     { intros a ha i. strip_truncations. destruct ha as [u [v [[hu hv] ea]]]. rewrite ea.
       refine (Rle_trans _ _ _ (inner_abs_le_norm _ u (v i) (IsInnerProduct0 := isinnerproduct_dot)) _).
@@ -287,7 +287,7 @@ Section Peel.
     apply sqrt_le_mono; [exact (dot_self_nonneg _) |].
     assert (e2 : F * nrm x * (F * nrm x)
                  = sum_fin h (fun j => nrm (W j) * nrm (W j) * (nrm x * nrm x))).
-    { transitivity ((F * F) * (nrm x * nrm x)); [ring_paths |]. rewrite eF, sum_fin_mult_r.
+    { transitivity ((F * F) * (nrm x * nrm x)); [cring_paths |]. rewrite eF, sum_fin_mult_r.
       apply sum_fin_ext. intro j.
       rewrite (inner_norm_square _ (W j) (IsInnerProduct0 := isinnerproduct_dot)). reflexivity. }
     (* [σ(w_j · x)² ≤ (w_j · x)² ≤ ‖w_j‖² ‖x‖²]. *)
@@ -300,7 +300,7 @@ Section Peel.
     assert (h0 : 0 ≤ Rabs (sigma (dot (W j) x))) by exact (Rabs_pos _).
     refine (Rle_trans _ _ _ (Rmult_le_compat_l _ _ _ h0 h1) _).
     refine (Rle_trans _ _ _ (Rmult_le_compat_r _ _ _ (Rle_trans _ _ _ h0 h1) h1) _).
-    apply Rle_of_eq. ring_paths.
+    apply Rle_of_eq. cring_paths.
   Qed.
 
 End Peel.

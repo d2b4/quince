@@ -30,9 +30,9 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import List FinSets FinBlocks Notations.
+From Quince.Hierarchy Require Import List FinSets FinBlocks Notations CRingTactic.
 From Quince.Combinatorics Require Import ListSum FiniteSumRing.
-From Quince.Reals Require Import Axioms Derived Ring Inequalities Abs AbsTriangle.
+From Quince.Reals Require Import Axioms Derived Inequalities Abs AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import FreeModule Matrix.
 From Quince.LinearAlgebra Require Import DotProduct.
@@ -92,8 +92,8 @@ Proof.
   cbn. unfold dot. change (fin_last (n := 0)) with (inr tt : Fin 1).
   rewrite (sum_fin_mult_l (w j (inr tt))).
   rewrite (sum_fin_ext d _ (fun i => w j (inr tt) * a i * x i)).
-  2:{ intro i. ring_paths. }
-  apply (ap (fun s => u j * sigma (s + t j))). ring_paths.
+  2:{ intro i. cring_paths. }
+  apply (ap (fun s => u j * sigma (s + t j))). cring_paths.
 Qed.
 
 (** * 2. Networks on the box *)
@@ -142,7 +142,7 @@ Section Box.
     apply tr.
     refine (0%nat; (fun i => Empty_rec i; (fun i => Empty_rec i; (fun i => Empty_rec i;
               (0; fun x => _))))).
-    unfold shallow. cbn. assert (e : (0 : R) + 0 - 0 = 0) by ring_paths. rewrite e, Rabs_R0.
+    unfold shallow. cbn. assert (e : (0 : R) + 0 - 0 = 0) by cring_paths. rewrite e, Rabs_R0.
     exact he.
   Qed.
 
@@ -160,7 +160,7 @@ Section Box.
     pose proof (k1 x). pose proof (k2 x).
     assert (e : shallow sigma u1 W1 t1 c1 x.1 + shallow sigma u2 W2 t2 c2 x.1 - (g1 x + g2 x)
                 = (shallow sigma u1 W1 t1 c1 x.1 - g1 x) + (shallow sigma u2 W2 t2 c2 x.1 - g2 x))
-      by ring_paths.
+      by cring_paths.
     rewrite e. linarith.
   Qed.
 
@@ -210,7 +210,7 @@ Section Box.
     pose proof (Rabs_triang (shallow sigma u W t c x.1 - exp_sum l x.1) (exp_sum l x.1 - f x)).
     assert (e : shallow sigma u W t c x.1 - f x
                 = (shallow sigma u W t c x.1 - exp_sum l x.1) + (exp_sum l x.1 - f x))
-      by ring_paths.
+      by cring_paths.
     rewrite e. pose proof (Rhalf_sum eps). linarith.
   Qed.
 

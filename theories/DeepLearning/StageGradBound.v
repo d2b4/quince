@@ -41,8 +41,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import FinSets Notations RangeSum Projective.
-From Quince.Reals Require Import Axioms Derived Ring Inequalities Abs.
+From Quince.Hierarchy Require Import FinSets Notations RangeSum Projective CRingTactic.
+From Quince.Reals Require Import Axioms Derived Inequalities Abs.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import FreeModule.
 From Quince.Combinatorics Require Import ListSum FiniteSumRing.
@@ -135,7 +135,7 @@ Section Bound.
       pose proof (ht r (leq_trans hr (leq_succ_l hm))). linarith. }
     assert (hexp : exp (- u)
                    = K m i t * psi_stage X sep eta heta Ms m i t * exp (- s m i t) * exp (- z)).
-    { rewrite <- hq, <- exp_plus. apply ap. rewrite hu. ring_paths. }
+    { rewrite <- hq, <- exp_plus. apply ap. rewrite hu. cring_paths. }
     assert (eu : forall a, v - 3 ≤ a -> (exp (- (mup * a)) ≤ dd) * (exp (- (mum * a)) ≤ dd)).
     { intros a ha. pose proof (exp_pos (- (mup * (v - 3)))).
       pose proof (exp_pos (- (mum * (v - 3)))).
@@ -163,7 +163,7 @@ Section Bound.
                   hs0 hs1 d0 he hexp a1 a2 (hdelta u) hKd a3 a4 (hmM u) a5) as k.
     unfold supp_bound. fold c dd.
     assert (r : (- dl u - K m i t * (1 - s m i t)) * z
-                = - dl u * z - K m i t * (1 - s m i t) * z) by ring_paths.
+                = - dl u * z - K m i t * (1 - s m i t) * z) by cring_paths.
     rewrite r. exact k.
   Qed.
 
@@ -200,7 +200,7 @@ Section Bound.
     set (w := gd_iter L (loss_grad X dl) w0 t).
     set (rr := stage_res X sep eta heta dl L w0 Ms t).
     assert (huz : forall i, dot (X i) w = dot (X i) (q (INR t)) + dot (X i) rr).
-    { intro i. unfold rr, stage_res. rewrite dot_plus_r, dot_neg_r. unfold w. ring_paths. }
+    { intro i. unfold rr, stage_res. rewrite dot_plus_r, dot_neg_r. unfold w. cring_paths. }
     unfold kappa2. apply Rmult_le_compat_l; [exact (Rlt_le_incl _ _ heta) |].
     apply Rplus_le_compat.
     - apply sum_range_le. intros m hm. apply sum_fin_le. intro i.

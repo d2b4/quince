@@ -35,8 +35,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import FinSets Notations DecField RangeSum Projective.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle
+From Quince.Hierarchy Require Import FinSets Notations DecField RangeSum Projective CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle
   Archimedean.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import FreeModule.
@@ -54,7 +54,7 @@ Local Open Scope hierarchy_scope.
 Lemma sq_sum_le (x y : R) : (x + y) * (x + y) ≤ 2 * (x * x) + 2 * (y * y).
 Proof.
   pose proof (Rle_0_sqr (x - y)) as k.
-  assert (r : (x - y) * (x - y) = 2 * (x * x) + 2 * (y * y) - (x + y) * (x + y)) by ring_paths.
+  assert (r : (x - y) * (x - y) = 2 * (x * x) + 2 * (y * y) - (x + y) * (x + y)) by cring_paths.
   rewrite r in k. linarith.
 Qed.
 
@@ -136,13 +136,13 @@ Section Series.
     assert (b : 3 * ((3 * (ep + em + c)) * (3 * (ep + em + c)))
                 ≤ 54 * (c * c) + 108 * (ep * ep) + 108 * (em * em)).
     { assert (r : 3 * ((3 * (ep + em + c)) * (3 * (ep + em + c)))
-                  = 27 * ((ep + em + c) * (ep + em + c))) by ring_paths.
+                  = 27 * ((ep + em + c) * (ep + em + c))) by cring_paths.
       rewrite r. linarith. }
     pose proof (Rmult_le_compat_l _ _ _ K0
                   (Rplus_le_compat_l (4 * (sv * sv)) _ _ b)) as k1.
     assert (r : k * (4 * (sv * sv) + (54 * (c * c) + 108 * (ep * ep) + 108 * (em * em)))
                 = 4 * (k * (sv * sv)) + 54 * (k * (c * c)) + 108 * (k * (ep * ep))
-                  + 108 * (k * (em * em))) by ring_paths.
+                  + 108 * (k * (em * em))) by cring_paths.
     rewrite r in k1. exact k1.
   Qed.
 
@@ -157,14 +157,14 @@ Section Series.
     pose proof (hx (S m) hm) as l1.
     assert (l0 : 0 < iter_ln (S m) t) by linarith.
     assert (e : Rpower (iter_ln (S m) t) (- (1 + 1)) = / iter_ln (S m) t * / iter_ln (S m) t).
-    { assert (r : - (1 + 1) = - 1 + - 1) by ring_paths.
+    { assert (r : - (1 + 1) = - 1 + - 1) by cring_paths.
       rewrite r, Rpower_plus, (Rpower_neg_one _ l0). reflexivity. }
     rewrite e.
     pose proof (snd (k_point_nonneg m i t (fun r hr => hx r (leq_trans hr (leq_succ_l hm)))))
       as K0.
     pose proof (Rmult_le_compat_l _ _ _ K0 (sq_le_of_abs_le _ _ hs)) as k.
     refine (Rle_trans _ _ _ k (Rle_of_eq _ _ _)).
-    unfold k_point, s_num. ring_paths.
+    unfold k_point, s_num. cring_paths.
   Qed.
 
   (** [Kₙcₙ² = β̃ₙ (Cₙ/ln∘ᵐ t)² / ∏_{r≤m} ln∘ʳ t]. *)
@@ -172,7 +172,7 @@ Section Series.
     : K m i t * (c_point X sep eta heta Ms m i t * c_point X sep eta heta Ms m i t)
       = bt i * ((c_num m i * / iter_ln m t) * (c_num m i * / iter_ln m t)
                 * / iter_ln_prod (S m) t).
-  Proof. unfold k_point, c_point, c_num. ring_paths. Qed.
+  Proof. unfold k_point, c_point, c_num. cring_paths. Qed.
 
   (** [Kₙe² ≤ β̃ₙ e^{2μ(Bₙ+3)} t^{-1-2μ}] for a tail [e] of [δₙ]. *)
   Lemma ktail_le (mu : R) (hmu : 0 ≤ mu) (m : nat) (hm : (m < Ms)%nat) (i : Fin N)
@@ -188,7 +188,7 @@ Section Series.
     change (iter_ln_prod 0 t) with 1. change (iter_ln 0 t) with t.
     rewrite decfield_inv_one.
     assert (eR : Rpower t (- (1 + 2 * mu)) = / t * exp (- (2 * mu) * ln t)).
-    { assert (r : - (1 + 2 * mu) = - 1 + - (2 * mu)) by ring_paths.
+    { assert (r : - (1 + 2 * mu) = - 1 + - (2 * mu)) by cring_paths.
       rewrite r, Rpower_plus, (Rpower_neg_one _ t0). reflexivity. }
     rewrite eR.
     assert (ee : tail_point mu i t * tail_point mu i t
@@ -206,7 +206,7 @@ Section Series.
     assert (p : 0 ≤ exp (2 * mu * (B + 3)) * exp (- (2 * mu) * ln t))
       by exact (Rlt_le_incl _ _ (Rmult_lt_0_compat _ _ (exp_pos _) (exp_pos _))).
     pose proof (Rmult_le_compat_r _ _ _ p kt) as k2.
-    refine (Rle_trans _ _ _ k1 (Rle_trans _ _ _ k2 (Rle_of_eq _ _ _))). ring_paths.
+    refine (Rle_trans _ _ _ k1 (Rle_trans _ _ _ k2 (Rle_of_eq _ _ _))). cring_paths.
   Qed.
 
   (** * 3. The series *)
