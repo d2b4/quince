@@ -754,6 +754,22 @@ and so do their egf coefficients over `Q`. For (b2): prove a series
 equation through `lab_egf_unique` and `lab_egf_coef`; the relabelling
 has no laws yet, so add them only if the product's count needs them.
 
+**(b2) landed** on 2026-11-17 as `AnalyticCombinatorics/LabClassProd`
+(`finadd_group`, a `finadd` of `φ (p x)` with `p x < m` grouped as
+`Σ_(k<m) fcard {x & p x = k} · φ k`; `fcard_subsets_of_size`,
+`fcard_subset_false`, `subset_size_lt`; `lab_prod G K L := {S : L -> Bool
+& G {l & S l = true} × K {l & S l = false}}`, `lab_part_equiv`,
+`islabclass_prod` under `Funext`; `lab_count_prod`, (7) as a
+`sum_range` over `k ≤ n` of `nat_choose n k * (g_k * h_(n−k))`) and
+`LabClassProdEgf` (`of_nat_choose_factorial`, lemma 6 in the field;
+`fps_mult_binomial_conv`, (2); `lab_egf_prod` and `lab_egf_prod_eq`).
+Counts of products of the one-structure classes compute under an
+abstract `Funext`, and so do their egf coefficients over `Q`. The
+product needed no relabelling laws. For (b3): an equivalence
+`SEQ_(k+1)(G) (Fin n) <~> (G ⋆ SEQ_k(G)) (Fin n)` for each `n` is enough
+for equal counts (`fcard_equiv'`), with no naturality; then
+`lab_egf_prod` gives `G^k` by induction on `k`.
+
 **Faults in the source.** None found in the pages cited.
 
 **Checked against.** F&S, p. 96 (page text), pp. 97–104, 107–109, 120
