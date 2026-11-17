@@ -627,3 +627,10 @@ maintain status columns. Pitfalls met while proving are in
   those prerequisites as rows (a several-batch program: Gäher and Kunze's
   Figure 1 runs through a heap machine, multi-tape and one-tape Turing
   machines and covering cards); until then selection passes over it.
+- 2026-11-17: `cring_paths` (`Hierarchy/CRingTactic`) fails over `poly K`
+  on a goal with a single atom, such as `f = f * 1 + 0`, with "The term
+  "1" has type "?a = ?a" while it is expected to have type
+  "IsCommutativeRing (Core.Trunc.Trunc 0 (GraphQuotient ...))""; with two
+  atoms, or over `K`, it succeeds (pitfalls, ring-paths). Found by thread 2
+  in `Algebra/PartialFractions`, which works around it; the tactic is
+  thread 1's.

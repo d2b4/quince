@@ -152,3 +152,9 @@ is written and when to add one.
   failing with "The term `tr (Datatypes.nil; ...)`" after importing
   `CRingTactic`: the short name now finds Rocq's own list. Write
   `Hierarchy.List.nil` (2026-11-17).
+- `cring_paths` over `poly K` ("The term "1" has type "?a = ?a" while it is
+  expected to have type "IsCommutativeRing (Core.Trunc.Trunc 0
+  (GraphQuotient ...))"") on a goal with a single atom: `f = f * 1 + 0`,
+  `f = f * 1` and `f = f + 0` fail, while `f + f = f * 1 + f`, a goal with
+  two atoms, and `a = 0 + a` over `K` succeed. Close such a goal with
+  `monoid_unit_r` (`Algebra/PartialFractions`, 2026-11-17).

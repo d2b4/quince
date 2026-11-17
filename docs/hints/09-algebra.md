@@ -48,6 +48,25 @@ division.
 
 ## Polynomials over a commutative ring (b)
 
+**(b1) landed** on 2026-11-17 as `Algebra/PartialFractionsDef` and
+`PartialFractions`; the map has rows (b1)–(b3) now, (b2) being part A2 of
+"Split" below and (b3) part A3. Names as proposed, except: lemma 2 is
+`pfrac_num_cons`, an Example, and `pfrac_num_translate` is not proved;
+lemma 3 is `eval_pfrac_num`, the value as `leval idmap (z − λ) cs`
+(Horner's form, no `sum_range`), with `eval_pfrac_num_root` for the
+value at `λ`; lemma 5 is `eval_npow` and `eval_pfrac_den_cons`, the
+value of one factor, with no closed product; lemma 8 is `pfrac_den_ne`,
+with `npow_nonzero`, for `z` not in `list_map fst l`; lemma 9 is
+`pfrac_step` with the constant `pfrac_step_const` and the rest
+`pfrac_step_rest`, the quotient by `x − λ` being `pfrac_quot`, and
+`eval_minus` beside it; lemmas 10 and 11 are `pfrac_peel` and
+`pfrac_exists`, `Defined`, returning `prod` (in `hierarchy_scope` a `*`
+between types reads as `Mult`). Lemmas 4, 6 and 7 (`deg_lt_pfrac_num`,
+the cancellations, `ismonicdeg_mult` and `ismonicdeg_pfrac_den`) are not
+used by existence and move to (b2). `cring_paths` fails over `poly K` on
+a goal with one atom, such as `f = f * 1 + 0` (pitfalls, ring-paths);
+the empty shape closes with `monoid_unit_r`.
+
 Ready: its one prerequisite, section 10's
 "Elementary number theory II (a)", is present (`Algebra/PolyRoots`).
 
