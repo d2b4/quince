@@ -167,39 +167,6 @@ End Choice.
 
 (** * 2. A pre-measure *)
 
-(** [E 0 ⊔ … ⊔ E (n - 1)]. *)
-Fixpoint union_below {X : Type} (E : nat -> X -> HProp) (n : nat) : X -> HProp
-  := match n with
-     | 0%nat => ⊥
-     | S n => union_below E n ⊔ E n
-     end.
-
-Lemma union_below_in `{Funext} {X : Type} (E : nat -> X -> HProp) (n : nat) (x : X)
-  (h : union_below E n x)
-  : merely {k : nat & ((k < n)%nat * E k x)%type}.
-Proof.
-  induction n as [| n IH]; [destruct h |].
-  strip_truncations. destruct h as [h | e].
-  - refine (Trunc_functor (-1) _ (IH h)). intros [k [l ek]]. exact (k; (leq_succ_r l, ek)).
-  - exact (tr (n; (leq_refl _, e))).
-Qed.
-
-Lemma union_below_of `{Funext} {X : Type} (E : nat -> X -> HProp) (n k : nat) (l : (k < n)%nat)
-  (x : X) (e : E k x)
-  : union_below E n x.
-Proof.
-  induction n as [| n IH]; [destruct (not_lt_zero_r _ l) |].
-  destruct (dec_paths k n) as [p | q].
-  - destruct p. exact (tr (inr e)).
-  - apply tr, inl, IH. destruct (fst neq_iff_lt_or_gt q) as [a | b]; [exact a |].
-    destruct (lt_irrefl n (lt_lt_leq_trans b (leq_pred' l))).
-Qed.
-
-Lemma ennreal_finite_of_le_one (a : ennreal) (h : a ≤ 1) : a <> infty.
-Proof.
-  intros e. rewrite e in h. exact (inl_ne_inr _ _ (infty_le _ h)).
-Qed.
-
 Section PreMeasure.
   Context `{Univalence} `{ExcludedMiddle} {A : Type} `{IsSigmaAlgebra A}
     (mu : nat -> (A -> HProp) -> ennreal) (c : nat -> A) (hmu : forall k, IsMassOne (mu k)).
@@ -211,21 +178,19 @@ Section PreMeasure.
     exact (E0 @ emeasure_bot).
   Qed.
 
-  Lemma seq_cylinder_union_below (E : nat -> (nat -> A) -> HProp)
+  Lemma seq_cylinder_union_upto (E : nat -> (nat -> A) -> HProp)
     (cE : forall n, is_seq_cylinder (E n)) (n : nat)
-    : is_seq_cylinder (union_below E n).
-  Proof.
-    induction n as [| n IH]; [exact setalg_bot | exact (setalg_join _ _ IH (cE n))].
-  Qed.
+    : is_seq_cylinder (union_upto E n).
+  Proof. exact (setalg_union_upto _ E cE n). Qed.
 
-  Lemma seq_cyl_mass_union_below (E : nat -> (nat -> A) -> HProp)
+  Lemma seq_cyl_mass_union_upto (E : nat -> (nat -> A) -> HProp)
     (cE : forall n, is_seq_cylinder (E n)) (dE : Disjoint E) (n : nat)
-    : seq_cyl_mass mu c (union_below E n) = sum_range (fun k => seq_cyl_mass mu c (E k)) n.
+    : seq_cyl_mass mu c (union_upto E n) = sum_range (fun k => seq_cyl_mass mu c (E k)) (S n).
   Proof.
-    induction n as [| n IH]; [exact seq_cyl_mass_bot |].
-    refine (seq_cyl_mass_join mu c hmu _ _ (seq_cylinder_union_below E cE n) (cE n) _ @ _).
-    - intros w u e. pose proof (union_below_in E n w u) as k. strip_truncations.
-      destruct k as [k [l ek]]. destruct (dE k n w ek e). exact (lt_irrefl _ l).
+    induction n as [| n IH]; [exact (ennreal_plus_zero_l _)^ |].
+    refine (seq_cyl_mass_join mu c hmu _ _ (seq_cylinder_union_upto E cE n) (cE (S n)) _ @ _).
+    - intros w u e. pose proof (union_upto_member E n w u) as k. strip_truncations.
+      destruct k as [k [l ek]]. destruct (dE k (S n) w ek e)^. exact (lt_irrefl _ l).
     - rewrite IH. reflexivity.
   Qed.
 
@@ -237,18 +202,16 @@ Section PreMeasure.
     snapply Build_IsPreMeasure; [exact seq_cyl_mass_bot |].
     intros E cE dE cU.
     pose (M := seq_cyl_mass mu c).
-    pose (P := union_below E).
-    pose proof (seq_cylinder_union_below E cE) as cP.
-    assert (sP : forall n, subset (P n) (sup E)).
-    { intros n w u. pose proof (union_below_in E n w u) as k. strip_truncations.
-      exact (tr (k.1; snd k.2)). }
+    pose (P := union_upto E).
+    pose proof (seq_cylinder_union_upto E cE) as cP.
+    pose proof (subset_union_upto_sup E) as sP.
     split.
-    - intros n. rewrite <- (seq_cyl_mass_union_below E cE dE n).
+    - intros [| n]; [exact (zero_le _) |]. rewrite <- (seq_cyl_mass_union_upto E cE dE n).
       exact (seq_cyl_mass_mono mu c hmu _ _ (cP n) cU (sP n)).
     - intros t ht. destruct (LEM (M (sup E) ≤ t) _) as [l | nl]; [exact l |].
       apply Empty_rec.
       destruct t as [t' | []]; [| exact (nl (le_infty _))].
-      pose proof (fun U cU' => ennreal_finite_of_le_one _ (seq_cyl_mass_le_one mu c hmu U cU'))
+      pose proof (fun U cU' => finite_le _ 1 (seq_cyl_mass_le_one mu c hmu U cU') (inl_ne_inr _ _))
         as fin1.
       pose (a := to_real (M (sup E))).
       assert (ea : M (sup E) = of_real a) by exact (of_real_to_real _ (fin1 _ cU))^.
@@ -267,7 +230,7 @@ Section PreMeasure.
       assert (hD : forall n, of_real (a - t'.1) ≤ M (D n)).
       { intros n. pose proof (ap to_real (split n)) as s.
         rewrite (to_real_plus _ _ (fin1 _ (cP n)) (fin1 _ (cD n))) in s.
-        pose proof (ht n) as hn. rewrite <- (seq_cyl_mass_union_below E cE dE n) in hn.
+        pose proof (ht (S n)) as hn. rewrite <- (seq_cyl_mass_union_upto E cE dE n) in hn.
         rewrite <- (of_real_to_real _ (fin1 _ (cP n))) in hn.
         pose proof (fst (of_real_le_iff _ t') hn) as pn.
         pose proof (to_real_nonneg (M (D n))) as q0.
@@ -279,7 +242,7 @@ Section PreMeasure.
       assert (pd : 0 < a - t'.1) by linarith.
       pose proof (seq_cyl_inter mu c hmu D cD dD _ pd hD) as w. strip_truncations.
       destruct w as [w hw]. pose proof (fst (hw 0%nat)) as u. strip_truncations.
-      destruct u as [k ek]. exact (snd (hw (S k)) (union_below_of E (S k) k (leq_refl _) w ek)).
+      destruct u as [k ek]. exact (snd (hw k) (subset_union_upto_in E k w ek)).
   Qed.
 End PreMeasure.
 
@@ -291,9 +254,6 @@ Example seq_splice_two {A : Type} (w v : nat -> A)
 Example seq_splice_zero {A : Type} (w v : nat -> A) : seq_splice 0 w v = v := idpath.
 
 Example seq_shift_one {X : Type} (u : nat -> X) : seq_shift 1 u = seq_tail u := idpath.
-
-Example union_below_two {X : Type} (E : nat -> X -> HProp)
-  : union_below E 2 = (⊥ ⊔ E 0%nat) ⊔ E 1%nat := idpath.
 
 Example seq_stage_zero `{Univalence} `{ExcludedMiddle} {A : Type} `{IsSigmaAlgebra A}
   (mu : nat -> (A -> HProp) -> ennreal) (c : nat -> A) (d : R) (E : nat -> (nat -> A) -> HProp)

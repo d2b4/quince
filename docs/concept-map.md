@@ -175,26 +175,6 @@ its line 109. Fix, one batch: state `sum_nonneg_zero_le` once in
 lemmas), derive `ConvexSet`'s `sum_nonneg_zero` from it or replace it,
 and use it in `EntZero`.
 
-S6-39, found by the review of section 6 (2026-11-16):
-`Probability/SequenceContinuity` defines a finite union of a sequence of
-subsets and an `ennreal` lemma that the hierarchy already has.
-`union_below E n` (`E 0 ∪ … ∪ E (n - 1)`, empty at `0`) is
-`Hierarchy/Subsets`' `union_upto E (n - 1)` (`E 0 ∪ … ∪ E (n - 1)`) for
-`0 < n`, defined again with its own membership lemmas
-(`union_below_in`, `union_below_of`), beside `union_upto`'s
-(`subset_union_upto_in`, `union_upto_mono`, the measurability lemma
-`measurable_union_upto` and `Measure/SetIntegralAgree`'s
-`set_int_union_upto_cv`); and `ennreal_finite_of_le_one`
-(`a ≤ 1 -> a <> infty`) is `Measure/ExtendedReal`'s `finite_le a 1`
-applied to `1 <> infty`. One finite union gains `union_upto`'s lemmas
-for the cylinder sets. Built on: `SequenceContinuity`'s
-`seq_cylinder_union_below` and `seq_cyl_mass_union_below`, used in the
-file; `Probability/InfiniteProduct` imports the file. Fix, one batch:
-state the two lemmas with `union_upto E n` and a sum to `S n` (or prove
-`union_below E (S n) = union_upto E n` in `Hierarchy/Subsets` and use
-it), drop `union_below`'s own membership lemmas, and replace
-`ennreal_finite_of_le_one` by `finite_le`.
-
 S6-40, found by the review of section 6 (2026-11-16): five of the ten
 files added to section 6 since its last review import modules they
 compile without (each removed alone from a scratch copy compiled against
