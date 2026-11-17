@@ -1641,6 +1641,19 @@ apply `drel_isdiophantine` (it needs `Funext`); `fin_to_nat` numbers
 is variable `0` (example `isdiophantine_ndivides`). Non-divisibility
 is `~ NatDivides u v`, from `Combinatorics/NatDivides`.
 
+**Landed** (2026-11-17): (e4b3), as `Logic/DioSingleList` (`sum_dbl`,
+`sum_sq`, `pairs_eq`, `nat_sq_list`, `npoly`, `np_eval`, `npoly_size`,
+`nsingle`, `ns_sem`, `dc_pair`, `dcs_single`, `dcs_single_spec`,
+`dcs_single_size`, `drel_nsingle`, `np_ubound`, `np_fin`, `ns_fin`,
+`ns_fin_spec`, `drel_single_elem`). `npoly` has unknowns and
+parameters in ℕ; `np_fin n` sends an unknown not below `n` to `0`, so
+`up_eval (np_fin n p) w ν = np_eval p (vext w) ν` holds with no bound
+(`up_eval_np_fin`). An index below `n` reaches `Fin n` by
+`finnat_to_fin` (`Hierarchy/FinNat`), whose `fin_to_nat` is the index
+by `path_finnat_to_fin_to_finnat` (`vext_below`). HoTT's `Types` is
+needed though the file compiles without it: without it a definition's
+body prints `(fun _ : Unit => 1) u0` for `unit_name 1 u0`.
+
 For (e4c) to (e4e5): `Combinatorics/NatNormalize`'s tactic `nat_norm`
 (landed 2026-10-31) proves any commutative-semiring identity `a = b`
 in `nat`, treating every other subterm (`-`, `/`, `^`, function
