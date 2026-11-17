@@ -36,8 +36,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics.
-From Quince.Hierarchy Require Import List Operations Notations.
-From Quince.Reals Require Import Axioms Ring Order.
+From Quince.Hierarchy Require Import List Operations Notations CRingTactic.
+From Quince.Reals Require Import Axioms Order.
 From Quince.Combinatorics Require Import FiniteTypes.
 From Quince.Analysis Require Import Derivatives Ln LnDerivative.
 From Quince.Tensor Require Import StochasticGraph.
@@ -82,7 +82,7 @@ Section SurrogateLoss.
       - refine (transport (derivable_pt_lim _ θ) _
                   (derivable_pt_lim_plus _ _ θ _ _
                      (derivable_pt_lim_ln_comp _ θ _ (hpos h x) (hp h x)) IH)).
-        cbn. ring_paths.
+        cbn. cring_paths.
     Qed.
 
     (** With the sampled cost [ĉ = c θ h] held fixed, the surrogate's
@@ -96,7 +96,7 @@ Section SurrogateLoss.
                    (derivable_pt_lim_mult _ _ θ _ _ (graph_log_score_deriv h)
                       (derivable_pt_lim_const (c θ h) θ))
                    (hc h))).
-      unfold graph_estimator. ring_paths.
+      unfold graph_estimator. cring_paths.
     Qed.
 
     (** Schulman et al.'s Corollary 1, finitely many values: whatever

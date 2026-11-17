@@ -35,8 +35,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Notations RangeSum Projective.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs MinMax.
+From Quince.Hierarchy Require Import Notations RangeSum Projective CFieldTactic.
+From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities Abs MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel SigmaGenerated MeasurableReal
@@ -180,7 +180,7 @@ Section Concentration.
     pose proof (INR_pos m hm) as pm.
     assert (hc : forall k : nat, 0 < / INR m) by (intros _; exact (Rinv_pos _ pm)).
     assert (w : sum_range (fun k => / INR m * / INR m) m = / INR m).
-    { rewrite sum_range_const, <- INR_of_nat. field_paths. exact (Rlt_Req_neq' _ pm). }
+    { rewrite sum_range_const, <- INR_of_nat. cfield_paths. repeat split; positivity. }
     assert (hw : 0 < sum_range (fun k => / INR m * / INR m) m) by (rewrite w; exact (Rinv_pos _ pm)).
     pose proof (mcdiarmid P z mz hi m (fun _ => / INR m) (rep m)
                   (measurable_rep_of loss mloss (risk P z loss) m)
@@ -190,7 +190,7 @@ Section Concentration.
                   hc hw t ht) as q.
     rewrite w in q.
     assert (e : - (2 * (t * t)) / / INR m = - (2 * (INR m * (t * t)))).
-    { field_paths. split; [exact (Rlt_Req_neq' _ pm) | exact (Rlt_Req_neq' _ Rlt_0_1)]. }
+    { cfield_paths. repeat split; positivity. }
     rewrite e in q. exact q.
   Qed.
 

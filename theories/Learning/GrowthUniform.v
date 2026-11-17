@@ -30,8 +30,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Notations FinSets Projective.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Pow.
+From Quince.Hierarchy Require Import Notations FinSets Projective CFieldTactic.
+From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities Abs AbsTriangle Pow.
 From Quince.Numbers Require Import Linarith.
 From Quince.Combinatorics Require Import FiniteTypes FiniteSumTypes.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel Measure
@@ -123,7 +123,7 @@ Section Deviation.
                     (measurable_ge_event (unif_dev P z (loss01 err) m) eps) eps (fun x h => h)) as hk.
       pose proof (Rle_trans _ _ _ hk (expected_dev_growth T hT)) as h.
       apply (Rmult_le_reg_l eps); [exact he |].
-      refine (Rle_trans _ _ _ h (Rle_rewrite_r _ (Rle_refl _))). field_paths. exact (Rlt_Req_neq' _ he).
+      refine (Rle_trans _ _ _ h (Rle_rewrite_r _ (Rle_refl _))). cfield_paths. repeat split; positivity.
     Qed.
 
     (** * 2. Finite VC dimension and ERM *)

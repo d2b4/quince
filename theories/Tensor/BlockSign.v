@@ -20,8 +20,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets Operations Notations Monoid Power.
-From Quince.Reals Require Import Axioms Ring Pow.
+From Quince.Hierarchy Require Import FinSets Operations Notations Monoid Power CRingTactic.
+From Quince.Reals Require Import Axioms Pow.
 From Quince.Combinatorics Require Import FiniteTypes ListSum FiniteSum FiniteSumTypes FinArith.
 From Quince.Algebra Require Import SymmetricGroup Sign PairSums.
 From Quince.LinearAlgebra Require Import PermSum.
@@ -70,8 +70,8 @@ Section Exchange.
     destruct p.
     change (equiv_conj G t) with (perm_op (perm_op G t) (perm_inv G)).
     rewrite !sign_ring_compose, sign_ring_inv.
-    transitivity ((sign_ring G * sign_ring G) * sign_ring t); [ring_paths |].
-    rewrite sign_ring_sq. ring_paths.
+    transitivity ((sign_ring G * sign_ring G) * sign_ring t); [cring_paths |].
+    rewrite sign_ring_sq. cring_paths.
   Qed.
 
 End Exchange.
@@ -204,7 +204,7 @@ Section Block.
     : (if @npow Bool plus zero b n then - (1 : R) else 1) = pow (if b then - 1 else 1) n.
   Proof.
     induction n as [| n IH]; [reflexivity |].
-    rewrite pow_S, <- IH. cbn. destruct b, (@npow Bool plus zero _ n); cbn; ring_paths.
+    rewrite pow_S, <- IH. cbn. destruct b, (@npow Bool plus zero _ n); cbn; cring_paths.
   Qed.
 
   Lemma sign_ring_fin_add_block (k l : nat)

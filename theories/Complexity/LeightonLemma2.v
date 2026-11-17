@@ -18,10 +18,9 @@
 
     License: MIT (this repository's LICENSE). *)
 
-From Stdlib Require Import Setoid Morphisms Ring Field.
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Notations.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities MinMax.
+From Quince.Hierarchy Require Import Notations CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Rpower Integral IntegralLinear.
 From Quince.Complexity Require Import LeightonLemma.
@@ -55,9 +54,9 @@ Proof.
   pose proof (Rmult_le_pos _ _ hc1 hgx) as hcg.
   assert (hcg2 : 0 ≤ c2 * g x) by linarith.
   assert (w1 : (1 - beta') * x ≤ x - y)
-    by (assert (e : (1 - beta') * x = x - beta' * x) by ring_paths; linarith).
+    by (assert (e : (1 - beta') * x = x - beta' * x) by cring_paths; linarith).
   assert (w2 : x - y ≤ (1 - beta) * x)
-    by (assert (e : (1 - beta) * x = x - beta * x) by ring_paths; linarith).
+    by (assert (e : (1 - beta) * x = x - beta * x) by cring_paths; linarith).
   pose proof (Rmult_lt_0_compat _ _ hX hM) as hXM.
   pose proof (Rmult_lt_0_compat _ _ hX hm) as hXm.
   pose proof (Rmult_le_compat_l _ _ _
@@ -70,6 +69,6 @@ Proof.
   rewrite (Rpower_plus p 1 x), (Rpower_1 x hx0) in lo', hi'.
   unfold leighton_c4.
   split.
-  - refine (Rle_trans _ _ _ (Rle_of_eq _ _ _) lo'). field_lra.
-  - refine (Rle_trans _ _ _ hi' (Rle_of_eq _ _ _)). field_lra.
+  - refine (Rle_trans _ _ _ (Rle_of_eq _ _ _) lo'). cfield_lra.
+  - refine (Rle_trans _ _ _ hi' (Rle_of_eq _ _ _)). cfield_lra.
 Qed.

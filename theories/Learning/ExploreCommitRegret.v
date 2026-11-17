@@ -34,8 +34,8 @@
 
 From HoTT Require Import Basics Types ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets RangeSum Operations Notations
-  Subsets.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Archimedean.
+  Subsets CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities Archimedean.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp FiniteArgmax.
 From Quince.Combinatorics Require Import FiniteSum FiniteSumRing ListSum.
@@ -70,12 +70,12 @@ Section Regret.
     : P (fun x => Build_HProp (c x = i)) ≤ exp (- (INR m * (gap mu best i * gap mu best i)) / 4).
   Proof.
     assert (hM : 0 < INR m) by exact (INR_pos _ hm).
-    pose proof (Rlt_Req_neq' _ hM) as hm0.
+    pose proof (Rlt_neq _ hM) as hm0.
     destruct (dec (i = best)) as [e | hib].
     - (* [Δ_b = 0], and a probability is at most [1]. *)
       rewrite e. unfold gap.
       assert (z : exp (- (INR m * ((mu best - mu best) * (mu best - mu best))) / 4) = 1).
-      { refine (ap exp _ @ exp_0). ring_paths. }
+      { refine (ap exp _ @ exp_0). cring_paths. }
       rewrite z. exact (prob_le_one P _ (mc best)).
     - (* Committing to [i] puts the gap [D] at or above [Δ_i]. *)
       set (D := fun x => (explore_mean k arm f m i x - mu i)
@@ -94,8 +94,8 @@ Section Regret.
         rewrite ex in h. unfold D, gap. linarith. }
       refine (Rle_trans _ _ _ (measure_mono P _ _ (mc i) (measurable_ge_event D _) sub) _).
       refine (Rle_trans _ _ _ ht _).
-      refine (Rle_rewrite_r _ (Rle_refl _)). apply ap. field_paths.
-      split; [exact (Rlt_Req_neq' _ (Rmult_lt_0_compat _ _ Rlt_0_2 Rlt_0_2)) | exact hm0].
+      refine (Rle_rewrite_r _ (Rle_refl _)). apply ap. cfield_paths.
+      split; [exact hm0 | repeat split; positivity].
   Qed.
 
   (** * 2. The expected counts and the pseudo-regret *)
@@ -119,9 +119,9 @@ Section Regret.
       elim (lt_irrefl N (lt_leq_lt_trans (leq_add_r N j) h)). }
     rewrite e1, (hcount i), (fold_range_ext _ _ _ _ d (fun j _ => e2 j)), INR_add.
     assert (sc : forall K e, fold_range plus 0 (fun _ : nat => K) e = INR e * K).
-    { intros K e. induction e as [| e IH]; [change (0 = 0 * K); ring_paths |].
-      rewrite fold_range_succ, IH. change ((INR e) * K + K = (1 + INR e) * K). ring_paths. }
-    rewrite sc. ring_paths.
+    { intros K e. induction e as [| e IH]; [change (0 = 0 * K); cring_paths |].
+      rewrite fold_range_succ, IH. change ((INR e) * K + K = (1 + INR e) * K). cring_paths. }
+    rewrite sc. cring_paths.
   Qed.
 
   Lemma expect_etc_count (n : nat) (hn : (m * S k <= n)%nat) (i : Fin (S k))
@@ -168,11 +168,11 @@ Section Regret.
       fold K. unfold B.
       refine (Rle_rewrite_l (x := INR m * gap mu best i
                                   + gap mu best i * (K * P (fun x => Build_HProp (c x = i))))
-                _ _); [ring_paths |].
+                _ _); [cring_paths |].
       refine (Rle_rewrite_r (y := INR m * gap mu best i
                                   + gap mu best i
                                     * (K * exp (- (INR m * (gap mu best i * gap mu best i)) / 4)))
-                _ _); [ring_paths |].
+                _ _); [cring_paths |].
       exact (Rplus_le_compat_l _ _ _ h2). }
     refine (Rle_trans _ _ _ (sum_fin_le _ _ _ pt) _).
     rewrite sum_fin_plus, <- !sum_fin_mult_l. exact (Rle_refl _).

@@ -31,8 +31,8 @@
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets FinNat Operations Notations Monoid Ring Update
-  FinTranspose FinEquiv.
-From Quince.Reals Require Import Axioms Ring Pow.
+  FinTranspose FinEquiv CRingTactic.
+From Quince.Reals Require Import Axioms Pow.
 From Quince.Combinatorics Require Import FiniteTypes ListSum FiniteSumRing.
 From Quince.Algebra Require Import Module.
 From Quince.LinearAlgebra Require Import PermSum.
@@ -151,9 +151,9 @@ Section Skip.
     { rewrite <- h.
       transitivity ((sign_ring (R := R) (fin_transpose_last_with k i)
                      * sign_ring (fin_transpose_last_with k i)) * b G);
-        [rewrite sign_ring_sq; ring_paths | ring_paths]. }
+        [rewrite sign_ring_sq; cring_paths | cring_paths]. }
     change (fin_to_nat (inl i : Fin k.+2)) with (fin_to_nat i).
-    rewrite (nat_sub_succ_l _ _ (leq_pred' (is_bounded_fin_to_nat i))), pow_S, hG. ring_paths.
+    rewrite (nat_sub_succ_l _ _ (leq_pred' (is_bounded_fin_to_nat i))), pow_S, hG. cring_paths.
   Qed.
 
   (** [(b ∧ a)(v) = Σᵢ (-1)^(k-i) b(v without i) a(vᵢ)]. *)
@@ -165,14 +165,14 @@ Section Skip.
           * (b (fun j => v (fskip k i j)) * a (fun _ => v i))).
   Proof.
     rewrite (wedge_alt_one_last b a v). apply sum_fin_ext. intro i.
-    rewrite Rmult_assoc, (tlw_skip b v i). ring_paths.
+    rewrite Rmult_assoc, (tlw_skip b v i). cring_paths.
   Qed.
 
   Lemma pow_neg_one_sq (n : nat) : pow (- 1 : R) n * pow (- 1) n = 1.
   Proof.
-    induction n as [| n IH]; [cbn; ring_paths |]. rewrite pow_S.
-    transitivity ((- 1 * - 1) * (pow (- 1 : R) n * pow (- 1) n)); [ring_paths |].
-    rewrite IH. ring_paths.
+    induction n as [| n IH]; [cbn; cring_paths |]. rewrite pow_S.
+    transitivity ((- 1 * - 1) * (pow (- 1 : R) n * pow (- 1) n)); [cring_paths |].
+    rewrite IH. cring_paths.
   Qed.
 
   (** [(a ∧ b)(v) = Σᵢ (-1)^i a(vᵢ) b(v without i)], with the places of
@@ -193,8 +193,8 @@ Section Skip.
     rewrite e.
     transitivity (pow (- 1) (fin_to_nat i) * (a (fun _ => v i) * b (fun j => v (fskip k i j)))
                   * (pow (- 1) (k - fin_to_nat i)%nat * pow (- 1) (k - fin_to_nat i)%nat));
-      [ring_paths |].
-    rewrite pow_neg_one_sq. ring_paths.
+      [cring_paths |].
+    rewrite pow_neg_one_sq. cring_paths.
   Qed.
 
 End Skip.

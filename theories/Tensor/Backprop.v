@@ -38,8 +38,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics.
-From Quince.Hierarchy Require Import FinSets Notations.
-From Quince.Reals Require Import Axioms Ring.
+From Quince.Hierarchy Require Import FinSets Notations CRingTactic.
+From Quince.Reals Require Import Axioms.
 From Quince.Algebra Require Import Module FreeModule.
 From Quince.LinearAlgebra Require Import DotProduct.
 From Quince.Analysis Require Import Derivatives FrechetDerivative Gradient GradientProduct
@@ -128,16 +128,16 @@ Theorem sexpr_backward_seed {n : nat} (e : sexpr n) (x : fvec (R := R) n) (a : R
 Proof.
   unfold sexpr_gradient. revert a.
   induction e as [i | c | u IHu v IHv | u IHu v IHv | p u IHu]; intro a; cbn.
-  - change (a * fbasis n i j = a * (1 * fbasis n i j)). ring_paths.
-  - change (0 = a * 0). ring_paths.
+  - change (a * fbasis n i j = a * (1 * fbasis n i j)). cring_paths.
+  - change (0 = a * 0). cring_paths.
   - change (sexpr_backward u x a j + sexpr_backward v x a j
             = a * (sexpr_backward u x 1 j + sexpr_backward v x 1 j)).
-    rewrite (IHu a), (IHu 1), (IHv a), (IHv 1). ring_paths.
+    rewrite (IHu a), (IHu 1), (IHv a), (IHv 1). cring_paths.
   - change (sexpr_backward u x (a * sexpr_eval v x) j + sexpr_backward v x (a * sexpr_eval u x) j
             = a * (sexpr_backward u x (1 * sexpr_eval v x) j
                    + sexpr_backward v x (1 * sexpr_eval u x) j)).
-    rewrite (IHu (a * _)), (IHu (1 * _)), (IHv (a * _)), (IHv (1 * _)). ring_paths.
-  - rewrite (IHu (a * _)), (IHu (1 * _)). ring_paths.
+    rewrite (IHu (a * _)), (IHu (1 * _)), (IHv (a * _)), (IHv (1 * _)). cring_paths.
+  - rewrite (IHu (a * _)), (IHu (1 * _)). cring_paths.
 Qed.
 
 Section Gradient.
@@ -155,7 +155,7 @@ Section Gradient.
   Proof.
     induction e as [i | c | u IHu v IHv | u IHu v IHv | p u IHu].
     - refine (grad_gradient_ext _ x _ _ (fun j => _) (grad_coord i x)).
-      change (fbasis n i j = 1 * fbasis n i j). ring_paths.
+      change (fbasis n i j = 1 * fbasis n i j). cring_paths.
     - exact (grad_const c x).
     - exact (grad_plus _ _ x _ _ IHu IHv).
     - refine (grad_gradient_ext _ x _ _ (fun j => _) (grad_mult _ _ x _ _ IHu IHv)).
@@ -163,12 +163,12 @@ Section Gradient.
               = sexpr_backward u x (1 * sexpr_eval v x) j
                 + sexpr_backward v x (1 * sexpr_eval u x) j).
       rewrite (sexpr_backward_seed u x (1 * _) j), (sexpr_backward_seed v x (1 * _) j).
-      ring_paths.
+      cring_paths.
     - refine (grad_gradient_ext _ x _ _ (fun j => _)
                 (grad_compose (prim_fun p) _ x _ _ IHu (prim_deriv p (sexpr_eval u x)))).
       change (prim_der p (sexpr_eval u x) * sexpr_gradient u x j
               = sexpr_backward u x (1 * prim_der p (sexpr_eval u x)) j).
-      rewrite (sexpr_backward_seed u x (1 * _) j). ring_paths.
+      rewrite (sexpr_backward_seed u x (1 * _) j). cring_paths.
   Qed.
 
   (** Seeded with [a], the backward pass is the gradient of [a e]. *)
@@ -186,17 +186,17 @@ Section Gradient.
     revert a.
     induction e as [i | c | u IHu w IHw | u IHu w IHw | p u IHu]; intro a; cbn.
     - rewrite dot_scalar_l, dot_comm, dot_fbasis_r. reflexivity.
-    - rewrite dot_zero_l. ring_paths.
-    - rewrite dot_plus_l, IHu, IHw. ring_paths.
-    - rewrite dot_plus_l, IHu, IHw. ring_paths.
-    - rewrite IHu. ring_paths.
+    - rewrite dot_zero_l. cring_paths.
+    - rewrite dot_plus_l, IHu, IHw. cring_paths.
+    - rewrite dot_plus_l, IHu, IHw. cring_paths.
+    - rewrite IHu. cring_paths.
   Qed.
 
   (** The tangent is the derivative of the evaluation along [v]. *)
   Corollary sexpr_tangent_gradient {n : nat} (e : sexpr n) (x v : fvec (R := R) n)
     : sexpr_tangent e x v = dot (sexpr_gradient e x) v.
   Proof.
-    unfold sexpr_gradient. rewrite sexpr_backward_tangent. ring_paths.
+    unfold sexpr_gradient. rewrite sexpr_backward_tangent. cring_paths.
   Qed.
 
 End Gradient.

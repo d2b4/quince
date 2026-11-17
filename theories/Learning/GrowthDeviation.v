@@ -26,8 +26,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Notations FinSets FinNat.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Archimedean
+From Quince.Hierarchy Require Import Notations FinSets FinNat CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities Abs AbsTriangle Archimedean
   Pow.
 From Quince.Numbers Require Import Linarith.
 From Quince.Combinatorics Require Import FiniteTypes FiniteSumTypes PatternCount.
@@ -157,9 +157,9 @@ Proof.
   set (q := sqrt (2 * L / a)).
   assert (e : sqrt (2 * a * L) = a * q).
   { apply sqrt_unique; [exact (Rmult_le_pos _ _ (Rlt_le_incl _ _ ha) (sqrt_pos _)) |].
-    transitivity (a * a * (q * q)); [ring_paths |]. unfold q. rewrite (sqrt_sqrt _ hq).
-    field_paths. exact (Rlt_Req_neq' _ ha). }
-  rewrite e. field_paths. exact (Rlt_Req_neq' _ ha).
+    transitivity (a * a * (q * q)); [cring_paths |]. unfold q. rewrite (sqrt_sqrt _ hq).
+    cfield_paths. repeat split; positivity. }
+  rewrite e. cfield_paths. repeat split; positivity.
 Qed.
 
 Section Sample.

@@ -31,8 +31,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Notations RangeSum OrderedSquares.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs MinMax Archimedean.
+From Quince.Hierarchy Require Import Notations RangeSum OrderedSquares CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities Abs MinMax Archimedean.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp Ln Sqrt.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel MeasurableReal Integrable
@@ -45,10 +45,10 @@ Local Open Scope hierarchy_scope.
 
 #[local] Existing Instance measurable_R.
 
-(** The side conditions [field_paths] leaves: numerals and the named
+(** The side conditions [cfield_paths] leaves: numerals and the named
     nonzero hypotheses. *)
 Local Ltac nonzero :=
-  repeat split; try assumption; apply Rlt_Req_neq';
+  repeat split; try assumption; apply Rlt_neq;
   repeat first [apply Rmult_lt_0_compat | apply Rplus_lt_0_compat];
   first [exact Rlt_0_1 | assumption].
 
@@ -68,7 +68,7 @@ Proof.
               = sum_range (fun i => p i * (y i * y i)) N
                 - ((mu + mu) * sum_range (fun i => p i * y i) N - mu * mu * sum_range p N)).
   { clearbody mu. rewrite !sum_range_mult_l, <- sum_range_minus, <- sum_range_minus.
-    apply fold_range_ext. intros i _. ring_paths. }
+    apply fold_range_ext. intros i _. cring_paths. }
   rewrite e, sp in h0. fold mu in h0. clear - h0. linarith.
 Qed.
 
@@ -130,10 +130,10 @@ Section McAllester.
     - (* [e = 0]: the bound is at least [1]. *)
       assert (q1 : e * e ≤ 0).
       { pose proof (Rmult_le_compat_l _ _ _ he l) as q.
-        assert (z0 : e * 0 = 0) by ring_paths. rewrite z0 in q. exact q. }
+        assert (z0 : e * 0 = 0) by cring_paths. rewrite z0 in q. exact q. }
       assert (q2 : M * (e * e) ≤ 0).
       { pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ hM) q1) as q.
-        assert (z0 : M * 0 = 0) by ring_paths. rewrite z0 in q. exact q. }
+        assert (z0 : M * 0 = 0) by cring_paths. rewrite z0 in q. exact q. }
       refine (Rle_trans _ _ _ (prob_le_one P _ (measurable_ge_event _ e)) _).
       assert (q3 : exp 0 ≤ exp (- (2 * (M * (e * e))))) by (apply exp_le; linarith).
       rewrite exp_0 in q3. exact q3.
@@ -162,11 +162,11 @@ Section McAllester.
       assert (e1 : exp (- (lam * (M * e))) * (exp (lam * (M * e)) * P (ge_event f (M * e)))
                    = P (ge_event f (M * e))).
       { transitivity ((exp (lam * (M * e)) * exp (- (lam * (M * e)))) * P (ge_event f (M * e)));
-          [ring_paths |].
-        rewrite exp_mult_opp. ring_paths. }
+          [cring_paths |].
+        rewrite exp_mult_opp. cring_paths. }
       assert (e2 : exp (- (lam * (M * e))) * exp (lam * lam * (M / 4) / 2)
                    = exp (- (2 * (M * (e * e))))).
-      { rewrite <- exp_plus. apply ap. unfold lam. field_paths. nonzero. }
+      { rewrite <- exp_plus. apply ap. unfold lam. cfield_paths. nonzero. }
       rewrite e1, e2 in h'. exact h'.
   Qed.
 
@@ -205,7 +205,7 @@ Section McAllester.
       assert (q1 : Y i x * Y i x ≤ 1)
         by (refine (Rle_trans _ (1 * 1) _ (mult_le_both _ _ _ _ y0 y0 y1 y1) _); linarith).
       pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ ha) q1) as q2.
-      assert (z1 : a * 1 = a) by ring_paths. rewrite z1 in q2. exact q2. }
+      assert (z1 : a * 1 = a) by cring_paths. rewrite z1 in q2. exact q2. }
     assert (hEi : forall i, expectation P (fun x => exp (G i x)) ≤ M).
     { intros i. pose proof (mY i).
       exact (exp_square_tail P (Y i) (fun x => fst (gap_pos_bounds i m hm0 x))
@@ -221,7 +221,7 @@ Section McAllester.
         rewrite (expectation_scal P (q i) (fun x => exp (G i x))).
         exact (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ (hq i hj)) (hEi i)).
       - rewrite <- sum_range_mult_r, sq. refine (Rle_rewrite_l (x := M) _ (Rle_refl _)).
-        ring_paths. }
+        cring_paths. }
     assert (hW0 : forall x, 0 ≤ W x).
     { intros x. apply sum_range_nonneg. intros i hj.
       exact (Rmult_le_pos _ _ (Rlt_le_incl _ _ (hq i hj)) (Rlt_le_incl _ _ (exp_pos _))). }
@@ -234,8 +234,8 @@ Section McAllester.
         by exact (Rlt_le_incl _ _ (Rmult_lt_0_compat _ _ hd (Rinv_pos _ hM))).
       pose proof (Rmult_le_compat_l _ _ _ hdc (Rle_trans _ _ _ hmk hEW)) as h.
       assert (e1 : delta / M * (t * P (ge_event W t)) = P (ge_event W t)).
-      { unfold t. field_paths. split; apply Rlt_Req_neq'; assumption. }
-      assert (e2 : delta / M * M = delta) by (field_paths; exact (Rlt_Req_neq' _ hM)).
+      { unfold t. cfield_paths. split; apply Rlt_neq; assumption. }
+      assert (e2 : delta / M * M = delta) by (cfield_paths; repeat split; positivity).
       rewrite e1, e2 in h. exact h.
     - (* The change of measure with [g_i = 2 (m - 1) Δ₊(i)²], then Jensen. *)
       intros x p hB hpp. pose proof hpp as [hp sp].
@@ -248,7 +248,7 @@ Section McAllester.
               ≤ ln (sum_range (fun i => q i * exp (G i x)) N)) in hdv.
       assert (eG : sum_range (fun i => p i * G i x) N
                    = a * sum_range (fun i => p i * (Y i x * Y i x)) N).
-      { rewrite sum_range_mult_l. apply fold_range_ext. intros i _. unfold G. ring_paths. }
+      { rewrite sum_range_mult_l. apply fold_range_ext. intros i _. unfold G. cring_paths. }
       rewrite eG in hdv.
       pose proof (jensen_pmf N p (fun i => Y i x) hpp) as hj.
       set (mu := sum_range (fun i => p i * Y i x) N) in *.
@@ -259,15 +259,15 @@ Section McAllester.
         linarith. }
       assert (hmu : mu * mu ≤ (K + L) / a).
       { pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ (Rinv_pos _ ha)) hS) as h.
-        assert (e : / a * (a * S2) = S2) by (field_paths; exact (Rlt_Req_neq' _ ha)).
+        assert (e : / a * (a * S2) = S2) by (cfield_paths; repeat split; positivity).
         rewrite e in h. refine (Rle_trans _ _ _ hj (Rle_rewrite_r _ h)).
-        field_paths. exact (Rlt_Req_neq' _ ha). }
+        cfield_paths. repeat split; positivity. }
       pose proof (abs_le_sqrt _ _ hmu) as hsq.
       assert (hd2 : sum_range (fun i => p i * risk P z loss i) N
                     - sum_range (fun i => p i * emp_risk z loss i m x) N ≤ mu).
       { rewrite <- sum_range_minus. apply sum_range_le. intros i hii.
         assert (e : p i * risk P z loss i - p i * emp_risk z loss i m x
-                    = p i * risk_gap P z loss i m x) by (unfold risk_gap; ring_paths).
+                    = p i * risk_gap P z loss i m x) by (unfold risk_gap; cring_paths).
         rewrite e. exact (Rmult_le_compat_l _ _ _ (hp i hii) (Rmax_r _ _)). }
       pose proof (Rle_abs mu) as habs. clear - hsq hd2 habs. linarith.
   Qed.

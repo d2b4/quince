@@ -27,8 +27,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets Notations.
-From Quince.Reals Require Import Axioms Ring Order.
+From Quince.Hierarchy Require Import FinSets Notations CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Order.
 From Quince.Combinatorics Require Import FiniteTypes FiniteSum FiniteSumTypes
   FiniteSumRing FinArith.
 From Quince.Algebra Require Import SymmetricGroup PairSums.
@@ -38,27 +38,27 @@ From Quince.Tensor Require Import Wedge BlockSign PermExtend.
 
 Local Open Scope hierarchy_scope.
 
-(** [ring_paths] compares its atoms syntactically, and the factors here
+(** [cring_paths] compares its atoms syntactically, and the factors here
     differ in hidden [Fin] indices ([nat_add l k] against [l + k]); the
     regroupings are stated once and applied up to conversion. *)
 Lemma mult_regroup_r (S T A B C : R) : S * ((T * (A * B)) * C) = S * T * (A * (B * C)).
-Proof. ring_paths. Qed.
+Proof. cring_paths. Qed.
 
 (** The constants of the two bracketings agree. *)
 Lemma fact_regroup (x y z w X : R) (hx : x <> 0) (hy : y <> 0) (hz : z <> 0) (hw : w <> 0)
   : / (w * z) * (/ (x * y) * (w * X)) = / (x * y * z) * X.
 Proof.
-  field_paths. repeat split; intro e; apply Req_paths in e;
+  cfield_paths. repeat split; intro e;
     first [destruct (hx e) | destruct (hy e) | destruct (hz e) | destruct (hw e)].
 Qed.
 
 Lemma mult_regroup_l (S T A B C : R) : S * (A * (T * (B * C))) = S * T * (A * (B * C)).
-Proof. ring_paths. Qed.
+Proof. cring_paths. Qed.
 
 Lemma fact_regroup_l (x y z w X : R) (hx : x <> 0) (hy : y <> 0) (hz : z <> 0) (hw : w <> 0)
   : / (z * w) * (/ (x * y) * (w * X)) = / (z * x * y) * X.
 Proof.
-  field_paths. repeat split; intro e; apply Req_paths in e;
+  cfield_paths. repeat split; intro e;
     first [destruct (hx e) | destruct (hy e) | destruct (hz e) | destruct (hw e)].
 Qed.
 
@@ -88,7 +88,7 @@ Section Right.
     unfold wedge_alt.
     set (C := c (fun h => v (s (equiv_fin_add m (l + k) (inl h))))).
     match goal with |- _ * ((?d * fsum ?T) * _) = _ =>
-      transitivity (d * (sign_ring s * (fsum T * C))); [ring_paths |] end.
+      transitivity (d * (sign_ring s * (fsum T * C))); [cring_paths |] end.
     rewrite (fsum_mult_r _ C), (fsum_mult_l (sign_ring s)). apply ap. apply fsum_ext. intro t.
     unfold assoc_term_r. rewrite sign_ring_compose, sign_ring_perm_ext_r.
     change (perm_op s (perm_ext_r m (l + k) t) ?x) with (s (perm_ext_r m (l + k) t x)).
@@ -149,7 +149,7 @@ Section Left.
     unfold wedge_alt.
     set (A := a (fun i => w (s (equiv_fin_add (m + l) k (inr i))))).
     match goal with |- _ * (_ * (?d * fsum ?T)) = _ =>
-      transitivity (d * (sign_ring s * (A * fsum T))); [ring_paths |] end.
+      transitivity (d * (sign_ring s * (A * fsum T))); [cring_paths |] end.
     rewrite (fsum_mult_l A), (fsum_mult_l (sign_ring s)). apply ap. apply fsum_ext. intro t.
     unfold assoc_term_l. rewrite sign_ring_compose, sign_ring_perm_ext_l.
     change (perm_op s (perm_ext_l (m + l) k t) ?x) with (s (perm_ext_l (m + l) k t x)).

@@ -39,10 +39,9 @@
 
     License: MIT (this repository's LICENSE). *)
 
-From Stdlib Require Import Setoid Morphisms Ring Field.
 From HoTT Require Import Basics Types Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities MinMax Archimedean Abs
+From Quince.Hierarchy Require Import Operations Notations CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities MinMax Archimedean Abs
   AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp Ln Rpower.
@@ -65,7 +64,7 @@ Lemma ln_one_plus_abs (t : R) (h1 : - (1 / 2) ≤ t) (h2 : t ≤ 1 / 2)
 Proof.
   assert (ht : 0 < 1 + t) by linarith.
   pose proof (Rinv_pos _ ht) as hu.
-  assert (e : / (1 + t) * (1 + t) = 1) by (field_paths; exact (Rlt_Req_neq' _ ht)).
+  assert (e : / (1 + t) * (1 + t) = 1) by (cfield_paths; repeat split; positivity).
   pose proof (ln_le_sub1 _ ht) as up.
   pose proof (ln_le_sub1 _ hu) as lo.
   pose proof (ln_mult _ _ hu ht) as lm. rewrite e, ln_1 in lm.
@@ -73,8 +72,8 @@ Proof.
   assert (key : / (1 + t) ≤ 1 + 2 * Rabs t).
   { destruct (Rle_lt_dec 0 t) as [l | l].
     - pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ hu) l) as k.
-      assert (z : / (1 + t) * 0 = 0) by ring_paths.
-      assert (e2 : / (1 + t) * (1 + t) = / (1 + t) + / (1 + t) * t) by ring_paths.
+      assert (z : / (1 + t) * 0 = 0) by cring_paths.
+      assert (e2 : / (1 + t) * (1 + t) = / (1 + t) + / (1 + t) * t) by cring_paths.
       linarith.
     - rewrite (Rabs_left _ l).
       pose proof (Rmult_le_pos _ _ (ltac:(linarith) : 0 ≤ - t)
@@ -82,8 +81,8 @@ Proof.
       pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ hu)
         (ltac:(linarith) : 1 ≤ (1 + t) * (1 - 2 * t))) as k2.
       assert (e2 : / (1 + t) * ((1 + t) * (1 - 2 * t)) = / (1 + t) * (1 + t) * (1 - 2 * t))
-        by ring_paths.
-      assert (e3 : (1 + t) * (1 - 2 * t) = 1 + - t * (1 + 2 * t)) by ring_paths.
+        by cring_paths.
+      assert (e3 : (1 + t) * (1 - 2 * t) = 1 + - t * (1 + 2 * t)) by cring_paths.
       rewrite Rmult_1_r in k2. rewrite e, Rmult_1_l in e2. linarith. }
   apply Rabs_le; linarith.
 Qed.
@@ -96,7 +95,7 @@ Proof.
   pose proof (ln_one_plus_abs t h1 h2) as hl.
   pose proof (Rmult_le_compat_l _ _ _ (Rabs_pos p) hl) as k.
   rewrite <- Rabs_mult in k.
-  assert (e : Rabs p * (2 * Rabs t) = 2 * Rabs p * Rabs t) by ring_paths.
+  assert (e : Rabs p * (2 * Rabs t) = 2 * Rabs p * Rabs t) by cring_paths.
   pose proof (Rle_abs (p * ln (1 + t))). pose proof (Rabs_opp_le (p * ln (1 + t))).
   rewrite Rpower_unfold. split.
   - pose proof (exp_ineq1_le (p * ln (1 + t))). linarith.
@@ -114,20 +113,20 @@ Lemma phi_gap (a L l delta : R) (ha : 0 ≤ a) (hL : 0 < L) (hl : 0 < l) (hd : 0
   : Rpower L (- a) * (1 + a * delta / L) ≤ Rpower l (- a).
 Proof.
   pose proof (Rinv_pos _ hL) as hu.
-  assert (e1 : L * / L = 1) by (field_paths; exact (Rlt_Req_neq' _ hL)).
+  assert (e1 : L * / L = 1) by (cfield_paths; repeat split; positivity).
   pose proof (ln_mult _ _ hL hu) as m1. rewrite e1, ln_1 in m1.
   pose proof (Rmult_lt_0_compat _ _ hl hu) as hlu.
   pose proof (ln_le_sub1 _ hlu) as s1. rewrite (ln_mult _ _ hl hu) in s1.
   pose proof (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ hu) hlL) as s2.
   assert (e2 : (L - delta) * / L = 1 - delta * / L)
-    by (field_paths; exact (Rlt_Req_neq' _ hL)).
+    by (cfield_paths; repeat split; positivity).
   pose proof (Rmult_le_compat_l _ _ _ ha
     (ltac:(linarith) : delta * / L ≤ ln L - ln l)) as s3.
   rewrite !Rpower_unfold.
   pose proof (exp_tangent (- a * ln L) (- a * ln l)) as tg.
   refine (Rle_trans _ _ _ (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ (exp_pos _)) _) tg).
-  assert (e3 : a * (ln L - ln l) = - a * ln l + - (- a * ln L)) by ring_paths.
-  assert (e4 : a * delta / L = a * (delta * / L)) by ring_paths.
+  assert (e3 : a * (ln L - ln l) = - a * ln l + - (- a * ln L)) by cring_paths.
+  assert (e4 : a * delta / L = a * (delta * / L)) by cring_paths.
   linarith.
 Qed.
 
@@ -155,7 +154,7 @@ Proof.
   assert (hx0 : 0 < x).
   { destruct (Rle_lt_dec x 0) as [l | l]; [| exact l].
     pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ hbeta) l) as k.
-    assert (z : beta * 0 = 0) by ring_paths. linarith. }
+    assert (z : beta * 0 = 0) by cring_paths. linarith. }
   assert (hb : 0 < b) by linarith.
   pose proof (Rpower_pos (ln x) (- (eps / 2))) as hphi0.
   pose proof (Rpower_pos (ln x) (- (1 + eps))) as hsig0.
@@ -163,23 +162,23 @@ Proof.
     (ltac:(linarith) : - (1 + eps) ≤ - (eps / 2))) as hsp.
   assert (ei : Rpower (ln x) (- 1) = / ln x).
   { pose proof (Rpower_plus (- 1) 1 (ln x)) as e1.
-    assert (ez : - 1 + 1 = 0) by ring_paths.
+    assert (ez : - 1 + 1 = 0) by cring_paths.
     rewrite ez, Rpower_O, (Rpower_1 _ hL0) in e1.
     assert (e2 : Rpower (ln x) (- 1) = Rpower (ln x) (- 1) * ln x * / ln x)
-      by (field_paths; exact (Rlt_Req_neq' _ hL0)).
-    rewrite e2, <- e1. ring_paths. }
+      by (cfield_paths; repeat split; positivity).
+    rewrite e2, <- e1. cring_paths. }
   assert (esig : Rpower (ln x) (- (1 + eps))
                  = Rpower (ln x) (- (eps / 2)) * Rpower (ln x) (- (eps / 2)) * / ln x).
   { assert (ex : - (1 + eps) = - (eps / 2) + - (eps / 2) + - 1)
-      by (field_paths; apply Rlt_Req_neq'; exact Rlt_0_2).
+      by (cfield_paths; apply Rlt_neq; exact Rlt_0_2).
     rewrite ex, !Rpower_plus, ei. reflexivity. }
   pose proof (Rle_abs hx) as a1. pose proof (Rabs_opp_le hx) as a2.
   pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ hx0)
     (ltac:(linarith) : Rpower (ln x) (- (1 + eps)) ≤ m)) as k1.
   pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ hx0) hmb) as k2.
   pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ hx0) hmb') as k3.
-  assert (e2 : x * (b - beta) = b * x - beta * x) by ring_paths.
-  assert (e3 : x * (beta' - b) = beta' * x - b * x) by ring_paths.
+  assert (e2 : x * (b - beta) = b * x - beta * x) by cring_paths.
+  assert (e3 : x * (beta' - b) = beta' * x - b * x) by cring_paths.
   assert (w1 : beta * x ≤ b * x + hx) by linarith.
   assert (w2 : b * x + hx ≤ beta' * x) by linarith.
   assert (hy1 : 1 < b * x + hx) by linarith.
@@ -187,10 +186,10 @@ Proof.
   assert (hlny : 0 < ln (b * x + hx)).
   { pose proof (Rinv_pos _ hy0) as hu.
     assert (e4 : (b * x + hx) * / (b * x + hx) = 1)
-      by (field_paths; exact (Rlt_Req_neq' _ hy0)).
+      by (cfield_paths; repeat split; positivity).
     pose proof (Rmult_lt_compat_l _ _ _ hu hy1) as k4.
     assert (e5 : / (b * x + hx) * (b * x + hx) = 1)
-      by (field_paths; exact (Rlt_Req_neq' _ hy0)).
+      by (cfield_paths; repeat split; positivity).
     rewrite Rmult_1_r, e5 in k4.
     pose proof (ln_lt_0 _ hu k4) as k5.
     pose proof (ln_mult _ _ hy0 hu) as k6. rewrite e4, ln_1 in k6. linarith. }
@@ -203,18 +202,18 @@ Proof.
   pose proof (Rinv_pos _ hbx) as hibx.
   pose (t := hx * / (b * x)).
   assert (ey : b * x + hx = b * x * (1 + t))
-    by (unfold t; field_paths; repeat split; apply Rlt_Req_neq'; assumption).
+    by (unfold t; cfield_paths; repeat split; apply Rlt_neq; assumption).
   assert (at1 : Rabs t = Rabs hx * / (b * x))
     by (unfold t; rewrite Rabs_mult, (Rabs_pos_eq _ (Rlt_le_incl _ _ hibx)); reflexivity).
   pose proof (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ hibx) hh) as k8.
   assert (e6 : x * Rpower (ln x) (- (1 + eps)) * / (b * x) = Rpower (ln x) (- (1 + eps)) * / b)
-    by (field_paths; repeat split; apply Rlt_Req_neq'; assumption).
+    by (cfield_paths; repeat split; apply Rlt_neq; assumption).
   pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ hsig0)
     (Rinv_le_contravar _ _ hbeta (ltac:(linarith) : beta ≤ b))) as k9.
   assert (ht1 : Rabs t ≤ Rpower (ln x) (- (1 + eps)) * / beta) by (rewrite at1; linarith).
   pose proof (Rinv_pos _ hbeta) as hib.
   assert (eb : beta / 2 * / beta = 1 / 2)
-    by (field_paths; repeat split; apply Rlt_Req_neq'; assumption).
+    by (cfield_paths; repeat split; apply Rlt_neq; assumption).
   pose proof (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ hib)
     (ltac:(linarith) : Rpower (ln x) (- (1 + eps)) ≤ beta / 2)) as k10.
   pose proof (Rle_abs t). pose proof (Rabs_opp_le t). pose proof (Rabs_pos t).
@@ -231,9 +230,9 @@ Proof.
     pose proof (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ hib) hp4) as k12.
     assert (e7 : 2 * Rabs p * (Rpower (ln x) (- (eps / 2)) * / beta)
                  = 1 / 2 * (4 * Rabs p * Rpower (ln x) (- (eps / 2)) * / beta))
-      by (field_paths; repeat split; apply Rlt_Req_neq'; assumption).
+      by (cfield_paths; repeat split; apply Rlt_neq; assumption).
     assert (e8 : beta * / beta = 1)
-      by (field_paths; repeat split; apply Rlt_Req_neq'; assumption).
+      by (cfield_paths; repeat split; apply Rlt_neq; assumption).
     linarith. }
   assert (hs2 : 3 * (2 * Rabs p * (Rpower (ln x) (- (1 + eps)) * / beta))
                 ≤ Rpower (ln x) (- (eps / 2)) * ((eps / 2 * - ln beta') / ln x)).
@@ -244,10 +243,10 @@ Proof.
     assert (e9 : 3 * (2 * Rabs p * (Rpower (ln x) (- (1 + eps)) * / beta))
                  = 6 * Rabs p * Rpower (ln x) (- (eps / 2))
                    * (Rpower (ln x) (- (eps / 2)) * / (ln x * beta)))
-      by (rewrite esig; field_paths; repeat split; apply Rlt_Req_neq'; assumption).
+      by (rewrite esig; cfield_paths; repeat split; apply Rlt_neq; assumption).
     assert (e10 : eps / 2 * - ln beta' * beta * (Rpower (ln x) (- (eps / 2)) * / (ln x * beta))
                   = Rpower (ln x) (- (eps / 2)) * ((eps / 2 * - ln beta') / ln x))
-      by (field_paths; repeat split; apply Rlt_Req_neq'; assumption).
+      by (cfield_paths; repeat split; apply Rlt_neq; assumption).
     linarith. }
   pose proof (Rpower_pos (ln (b * x + hx)) (- (eps / 2))) as hphiy0.
   pose proof (Rpower_pos (1 + t) p) as hP0.
@@ -262,7 +261,7 @@ Proof.
   set (phi := Rpower (ln x) (- (eps / 2))) in *.
   set (s := 2 * Rabs p * Rabs t) in *.
   clearbody phiy P B Q phi s.
-  assert (e11 : phi * (1 + Q) = phi + phi * Q) by ring_paths.
+  assert (e11 : phi * (1 + Q) = phi + phi * Q) by cring_paths.
   clear - w1 w2 P1 P2 hp1 hs0 hs1 hs2 hs3 gap hphi0 hphiy0 hP0 hB0 e11.
   refine ((w1, w2), (_, _)).
   - pose proof (Rmult_le_compat_r _ _ _ (ltac:(linarith) : 0 ≤ 1 + phiy) P1) as m1.
@@ -272,23 +271,23 @@ Proof.
     pose proof (Rmult_le_compat_r _ _ _ (ltac:(linarith) : 0 ≤ phi * Q)
       (ltac:(linarith) : s ≤ 1 / 2)) as m4.
     assert (e12 : (1 - s) * (1 + phi + phi * Q)
-                  = 1 + phi + phi * Q - s - s * phi - s * (phi * Q)) by ring_paths.
-    assert (e13 : s * (1 / 2) = 1 / 2 * s) by ring_paths.
+                  = 1 + phi + phi * Q - s - s * phi - s * (phi * Q)) by cring_paths.
+    assert (e13 : s * (1 / 2) = 1 / 2 * s) by cring_paths.
     pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ hB0)
       (ltac:(linarith) : 1 + phi ≤ P * (1 + phiy))) as m5.
-    refine (Rle_trans _ _ _ m5 (Rle_of_eq _ _ _)). ring_paths.
+    refine (Rle_trans _ _ _ m5 (Rle_of_eq _ _ _)). cring_paths.
   - pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ hP0)
       (ltac:(linarith) : 1 - phiy ≤ 1 - phi - phi * Q)) as n1.
     pose proof (Rmult_le_pos _ _ hs0 (Rlt_le_incl _ _ hphi0)) as n0.
-    assert (e14 : (1 - s) * (1 - phi) = 1 - phi - s + s * phi) by ring_paths.
+    assert (e14 : (1 - s) * (1 - phi) = 1 - phi - s + s * phi) by cring_paths.
     pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ hP0)
       (ltac:(linarith) : 1 - phi - phi * Q ≤ (1 - s) * (1 - phi))) as n2.
     pose proof (Rmult_le_compat_r _ _ _ (ltac:(linarith) : 0 ≤ 1 - phi) P2) as n3.
-    assert (e15 : P * ((1 - s) * (1 - phi)) = P * (1 - s) * (1 - phi)) by ring_paths.
+    assert (e15 : P * ((1 - s) * (1 - phi)) = P * (1 - s) * (1 - phi)) by cring_paths.
     rewrite Rmult_1_l in n3.
     pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ hB0)
       (ltac:(linarith) : P * (1 - phiy) ≤ 1 - phi)) as n4.
-    refine (Rle_trans _ _ _ (Rle_of_eq _ _ _) n4). ring_paths.
+    refine (Rle_trans _ _ _ (Rle_of_eq _ _ _) n4). cring_paths.
 Qed.
 
 (** * 5. The threshold *)
@@ -301,10 +300,10 @@ Proof.
   pose proof (ln_le _ _ h0 hx) as k. rewrite ln_Rpower in k.
   pose proof (Rmult_le_compat_l _ _ _ (ltac:(linarith) : 0 ≤ eps / 2) k) as k2.
   assert (e : eps / 2 * (- (2 / eps) * ln c) = - ln c)
-    by (field_paths; repeat split; apply Rlt_Req_neq'; first [assumption | exact Rlt_0_2]).
+    by (cfield_paths; repeat split; apply Rlt_neq; first [assumption | exact Rlt_0_2]).
   unfold ab_phi. rewrite Rpower_unfold, <- (exp_ln c hc).
   refine (exp_le _ _ _).
-  assert (e2 : - (eps / 2) * ln (ln x) = - (eps / 2 * ln (ln x))) by ring_paths.
+  assert (e2 : - (eps / 2) * ln (ln x) = - (eps / 2 * ln (ln x))) by cring_paths.
   linarith.
 Qed.
 
@@ -348,10 +347,10 @@ Proof.
   assert (hc4 : 0 < c4) by exact (Rdiv_pos _ _ hbeta h4p).
   assert (hc5 : 0 < c5) by exact (Rdiv_pos _ _ hd' h6p).
   assert (e4 : q4 * c4 = beta)
-    by (unfold c4; field_paths; repeat split; apply Rlt_Req_neq';
+    by (unfold c4; cfield_paths; repeat split; apply Rlt_neq;
         first [assumption | exact Rlt_0_2]).
   assert (e5 : q6 * c5 = eps / 2 * - ln beta' * beta)
-    by (unfold c5; field_paths; repeat split; apply Rlt_Req_neq';
+    by (unfold c5; cfield_paths; repeat split; apply Rlt_neq;
         first [assumption | exact Rlt_0_2]).
   pose (c := Rmin (Rmin (1 / 2) m) (Rmin (beta / 2) (Rmin c4 c5))).
   assert (hc : 0 < c).
@@ -378,7 +377,7 @@ Proof.
   pose proof (ln_le _ _ (exp_pos _) hLs) as hLs'. rewrite ln_exp in hLs'.
   pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ hbeta) h2b) as k1.
   assert (e1 : beta * (2 / beta) = 2)
-    by (field_paths; repeat split; apply Rlt_Req_neq'; first [assumption | exact Rlt_0_2]).
+    by (cfield_paths; repeat split; apply Rlt_neq; first [assumption | exact Rlt_0_2]).
   assert (hy : 1 < beta * x) by linarith.
   pose proof (ab_phi_le eps c x heps hc hLs') as hphi.
   assert (hphi0 : 0 ≤ ab_phi eps x) by exact (Rlt_le_incl _ _ (Rpower_pos _ _)).
@@ -386,13 +385,13 @@ Proof.
   { pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ h4p)
       (Rle_trans _ _ _ hphi hc4')) as k2.
     assert (e2 : q4 * ab_phi eps x = 4 * Rabs p * ab_phi eps x + ab_phi eps x)
-      by (rewrite eq4; ring_paths).
+      by (rewrite eq4; cring_paths).
     linarith. }
   assert (hp5 : 6 * Rabs p * ab_phi eps x ≤ eps / 2 * - ln beta' * beta).
   { pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ h6p)
       (Rle_trans _ _ _ hphi hc5')) as k2.
     assert (e2 : q6 * ab_phi eps x = 6 * Rabs p * ab_phi eps x + ab_phi eps x)
-      by (rewrite eq6; ring_paths).
+      by (rewrite eq6; cring_paths).
     linarith. }
   refine ((hphi0, Rle_trans _ _ _ hphi hc1), fun i hi => _).
   destruct (hmB i hi) as [mi _].

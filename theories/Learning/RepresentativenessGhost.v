@@ -22,8 +22,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Notations Subsets Projective.
-From Quince.Reals Require Import Axioms Derived Ring Inequalities Abs MinMax.
+From Quince.Hierarchy Require Import Notations Subsets Projective CRingTactic.
+From Quince.Reals Require Import Axioms Derived Inequalities Abs MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel SigmaGenerated MeasurableReal
   MeasurableExtended
@@ -125,7 +125,7 @@ Section Symmetrise.
     - assert (e1 : forall x, (C ⊓ preimage h (ray_le 0)) x -> rdev i x = - (1 : R) * (emp i m x - riskl i)).
       { intros x [_ l]. unfold rep_term, seq_risk.
         change (Rmax 0 (riskl i - emp i m x) = - (1 : R) * (emp i m x - riskl i)).
-        unfold h in l. cbn in l. rewrite Rmax_right; [ring_paths | linarith]. }
+        unfold h in l. cbn in l. rewrite Rmax_right; [cring_paths | linarith]. }
       rewrite (ec_congr P _ _ _ e1), (ec_emp_ghost P z mz hi hl loss mloss hloss m hm _ g1 i).
       assert (bd : forall x, Rabs (- (1 : R) * (emp i m x - ghost_risk z loss i m x)) ≤ 1).
       { intros x. destruct (emp_unit z loss hloss m hm i x) as [a0 a1].

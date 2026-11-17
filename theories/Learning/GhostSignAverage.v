@@ -24,8 +24,8 @@
 
 From HoTT Require Import Basics Types ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Notations FinSets
-  Projective.
-From Quince.Reals Require Import Axioms Derived Ring Inequalities Abs AbsTriangle.
+  Projective CRingTactic.
+From Quince.Reals Require Import Axioms Derived Inequalities Abs AbsTriangle.
 From Quince.Combinatorics Require Import FiniteTypes FiniteSum FiniteSumTypes
   FiniteSumRing.
 From Quince.Measure Require Import SigmaAlgebra SigmaGenerated MeasurableMap Borel Measure
@@ -146,7 +146,7 @@ Section Average.
     unfold expect. rewrite (expectation_fsum_sign m (fun t x => signed_dev m t x * sign_mass m) hf).
     transitivity (fsum (fun _ : Fin m -> Bool
                         => expectation P (fun x => seq_gap loss phi m (fun k => z k x)) * sign_mass m)).
-    - rewrite <- fsum_mult_l, sign_mass_sum. ring_paths.
+    - rewrite <- fsum_mult_l, sign_mass_sum. cring_paths.
     - apply fsum_ext. intros t. pose proof (ms t).
       rewrite <- (expectation_signed m hm t).
       transitivity (expectation P (fun x => sign_mass m * signed_dev m t x)).

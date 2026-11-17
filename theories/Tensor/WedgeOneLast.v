@@ -22,8 +22,8 @@
 
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import FinSets FinNat Operations Notations Monoid Ring
-  FinTranspose FinEquiv.
-From Quince.Reals Require Import Axioms Ring.
+  FinTranspose FinEquiv CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Order.
 From Quince.Combinatorics Require Import FiniteTypes ListSum FiniteSum FiniteSumTypes FiniteSumRing.
 From Quince.Algebra Require Import SymmetricGroup Sign Module Transpositions.
 From Quince.LinearAlgebra Require Import PermSum.
@@ -99,11 +99,11 @@ Section Transposition.
       generalize (b (fun j : Fin k => v (fin_transpose_last_with k i (inl j))))
         (a (fun _ : Fin 1 => v i)); intros B A.
       transitivity (sign_ring (fin_transpose_last_with k i) * (B * A)
-                    * (sign_ring t * sign_ring t)); [ring_paths |].
-      rewrite sign_ring_sq. ring_paths. }
+                    * (sign_ring t * sign_ring t)); [cring_paths |].
+      rewrite sign_ring_sq. cring_paths. }
     rewrite <- fsum_mult_l. generalize (fsum T); intro X. pose proof (Rfact_pos k) as hp.
-    assert (h1 : Rfact 1 = 1) by (rewrite Rfact_S, Rfact_O; cbn; ring_paths).
-    rewrite h1. field_paths. exact (Rlt_Req_neq _ _ hp).
+    assert (h1 : Rfact 1 = 1) by (rewrite Rfact_S, Rfact_O; cbn; cring_paths).
+    rewrite h1. cfield_paths. exact (Rlt_neq _ hp).
   Qed.
 
 End Transposition.

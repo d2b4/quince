@@ -44,8 +44,8 @@
 
 From HoTT Require Import Basics Types ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Notations RangeSum FinSets FinNat
-  Projective.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs MinMax.
+  Projective CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities Abs MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp.
 From Quince.Combinatorics Require Import FiniteTypes FiniteSum FiniteSumTypes.
@@ -159,7 +159,7 @@ Section Complexity.
       + refine (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ (Rinv_pos _ pm)) _).
         refine (Rle_trans _ _ _ (expect_le (sign_space m) _ (fun _ => INR m) (fun s => snd (sign_sup_unit m s y))) _).
         rewrite expect_const. exact (Rle_refl _).
-      + assert (e : INR m * / INR m = 1) by (field_paths; exact (Rlt_Req_neq' _ pm)).
+      + assert (e : INR m * / INR m = 1) by (cfield_paths; repeat split; positivity).
         rewrite e. exact (Rle_refl _).
   Qed.
 
@@ -232,11 +232,11 @@ Section Complexity.
     refine (Rle_trans _ (/ INR m * (expect (sign_space m) U + expect (sign_space m) (fun t => V (sign_flip t))))
               _ _ _).
     - rewrite <- (expect_plus (sign_space m) U (fun t => V (sign_flip t))), <- expect_scal.
-      apply Rle_of_eq. apply ap, path_forall. intros t. unfold U, V. ring_paths.
+      apply Rle_of_eq. apply ap, path_forall. intros t. unfold U, V. cring_paths.
     - rewrite (expect_sign_flip V). apply Rle_of_eq. unfold seq_rad, rad_count.
       change (/ INR m * (expect (sign_space m) U + expect (sign_space m) V)
               = expect (sign_space m) U * / INR m + expect (sign_space m) V * / INR m).
-      ring_paths.
+      cring_paths.
   Qed.
 
 End Complexity.
@@ -310,7 +310,7 @@ Section Bound.
     pose proof (integrable_bounded P ghost 1 (fun x => unit_abs _ (seq_rad_unit loss hloss m hm _))).
     refine (Rle_trans _ (expectation P (fun x => emp_rad x + ghost x)) _ (expectation_mono P _ _ _) _).
     - intros x. exact (sign_average_le loss hloss m hm (fun k => z k x)).
-    - rewrite (expectation_plus P emp_rad ghost), expectation_ghost_rad. apply Rle_of_eq. ring_paths.
+    - rewrite (expectation_plus P emp_rad ghost), expectation_ghost_rad. apply Rle_of_eq. cring_paths.
   Qed.
 
   (** Theorem 26.5 for [c = 1], in tail form:

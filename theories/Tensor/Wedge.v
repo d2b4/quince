@@ -26,8 +26,8 @@
 
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import FinSets Operations Notations Monoid Group Ring
-  Update.
-From Quince.Reals Require Import Axioms Ring.
+  Update CRingTactic.
+From Quince.Reals Require Import Axioms.
 From Quince.Numbers Require Import Linarith.
 From Quince.Combinatorics Require Import FiniteTypes FiniteSum FiniteSumTypes
   FiniteSumRing FinArith.
@@ -74,14 +74,14 @@ Section WedgeAlt.
     change (fsum (fun s0 : perm (Fin (l + k)%nat) => sign_ring s0 * _)) with (fsum F).
     rewrite <- (fsum_equiv (equiv_perm_op_l s) F).
     transitivity (/ (Rfact k * Rfact l) * (sign_ring s * fsum (fun t => F (equiv_perm_op_l s t)))).
-    2: ring_paths.
+    2: cring_paths.
     rewrite (fsum_mult_l (sign_ring s)). apply ap. apply fsum_ext. intro t. unfold F. cbn.
     rewrite sign_ring_compose.
     transitivity ((sign_ring s * sign_ring s)
       * (sign_ring t * (a (fun i => v (s (t (equiv_fin_add l k (inr i)))))
                         * b (fun j => v (s (t (equiv_fin_add l k (inl j)))))))).
-    - rewrite sign_ring_sq. ring_paths.
-    - ring_paths.
+    - rewrite sign_ring_sq. cring_paths.
+    - cring_paths.
   Qed.
 
   (** A family with two equal entries is fixed by their transposition,
@@ -155,7 +155,7 @@ Section Multilinearity.
     constructor.
     - intros v x y z. unfold wedge_alt.
       match goal with |- ?c * fsum ?f = ?c * fsum ?g + ?c * fsum ?h =>
-        transitivity (c * (fsum g + fsum h)); [apply ap | ring_paths] end.
+        transitivity (c * (fsum g + fsum h)); [apply ap | cring_paths] end.
       refine (_ @ fsum_plus _ _). apply fsum_ext. intro s.
       assert (hx : s (equiv_fin_add l k ((equiv_fin_add l k)^-1 (s^-1 x))) = x)
         by (rewrite !eisretr; reflexivity).
@@ -165,17 +165,17 @@ Section Multilinearity.
         rewrite !(update_compose (fun j => s (equiv_fin_add l k (inl j))) (wedge_inj_l s) v j0).
         pose proof (@multilinear_plus R l (fun _ => V) _ _ R _ _ b _
                       (fun j => v (s (equiv_fin_add l k (inl j)))) j0 y z) as e.
-        rewrite e. ring_paths.
+        rewrite e. cring_paths.
       + rewrite !(update_compose_out (fun j => s (equiv_fin_add l k (inl j))) v _ _
                     (wedge_block_r s i0)).
         rewrite !(update_compose (fun i => s (equiv_fin_add l k (inr i))) (wedge_inj_r s) v i0).
         pose proof (@multilinear_plus R k (fun _ => V) _ _ R _ _ a _
                       (fun i => v (s (equiv_fin_add l k (inr i)))) i0 y z) as e.
-        rewrite e. ring_paths.
+        rewrite e. cring_paths.
     - intros v x r y. unfold wedge_alt.
       match goal with |- ?c * fsum ?f = scalar ?r (?c * fsum ?g) =>
         transitivity (c * (r * fsum g));
-          [apply ap | change (scalar r ?w) with (r * w); ring_paths] end.
+          [apply ap | change (scalar r ?w) with (r * w); cring_paths] end.
       rewrite (fsum_mult_l r). apply fsum_ext. intro s.
       assert (hx : s (equiv_fin_add l k ((equiv_fin_add l k)^-1 (s^-1 x))) = x)
         by (rewrite !eisretr; reflexivity).
@@ -185,13 +185,13 @@ Section Multilinearity.
         rewrite !(update_compose (fun j => s (equiv_fin_add l k (inl j))) (wedge_inj_l s) v j0).
         pose proof (@multilinear_scalar R l (fun _ => V) _ _ R _ _ b _
                       (fun j => v (s (equiv_fin_add l k (inl j)))) j0 r y) as e.
-        rewrite e. change (scalar r ?w) with (r * w). ring_paths.
+        rewrite e. change (scalar r ?w) with (r * w). cring_paths.
       + rewrite !(update_compose_out (fun j => s (equiv_fin_add l k (inl j))) v _ _
                     (wedge_block_r s i0)).
         rewrite !(update_compose (fun i => s (equiv_fin_add l k (inr i))) (wedge_inj_r s) v i0).
         pose proof (@multilinear_scalar R k (fun _ => V) _ _ R _ _ a _
                       (fun i => v (s (equiv_fin_add l k (inr i)))) i0 r y) as e.
-        rewrite e. change (scalar r ?w) with (r * w). ring_paths.
+        rewrite e. change (scalar r ?w) with (r * w). cring_paths.
   Qed.
 
 End Multilinearity.

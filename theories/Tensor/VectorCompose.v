@@ -24,8 +24,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics.
-From Quince.Hierarchy Require Import Notations.
-From Quince.Reals Require Import Axioms Ring.
+From Quince.Hierarchy Require Import Notations CRingTactic.
+From Quince.Reals Require Import Axioms.
 From Quince.Combinatorics Require Import ListSum FiniteSum.
 From Quince.Algebra Require Import FreeModule Matrix.
 From Quince.LinearAlgebra Require Import DotProduct.
@@ -50,7 +50,7 @@ Section Linearity.
     rewrite !vexpr_backward_comp, <- sum_fin_plus. apply sum_fin_ext; intro i.
     change ((a i + b i) * sexpr_gradient (vexpr_comp e i) x j
             = a i * sexpr_gradient (vexpr_comp e i) x j + b i * sexpr_gradient (vexpr_comp e i) x j).
-    ring_paths.
+    cring_paths.
   Qed.
 
   Theorem vexpr_backward_zero {n m : nat} (e : vexpr n m) (x : fvec (R := R) n)
@@ -58,7 +58,7 @@ Section Linearity.
   Proof.
     apply path_forall; intro j. rewrite vexpr_backward_comp.
     refine (sum_fin_ext m _ (fun _ => 0) (fun i => _) @ sum_fin_zero m).
-    change (0 * sexpr_gradient (vexpr_comp e i) x j = 0). ring_paths.
+    change (0 * sexpr_gradient (vexpr_comp e i) x j = 0). cring_paths.
   Qed.
 
 

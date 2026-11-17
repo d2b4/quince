@@ -40,8 +40,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics.
-From Quince.Hierarchy Require Import FinSets List Operations Notations.
-From Quince.Reals Require Import Axioms Ring Order.
+From Quince.Hierarchy Require Import FinSets List Operations Notations CRingTactic.
+From Quince.Reals Require Import Axioms Order.
 From Quince.Combinatorics Require Import FiniteTypes.
 From Quince.Algebra Require Import FreeModule.
 From Quince.Analysis Require Import Derivatives Ln LnDerivative.
@@ -106,11 +106,11 @@ Section SurrogateBackprop.
         = a * graph_score (p θ) (p' θ) h.
     Proof.
       revert a; induction h as [| x h IH]; intro a.
-      - change (0 = a * 0). ring_paths.
+      - change (0 = a * 0). cring_paths.
       - change (a * (/ p θ h x * p' θ h x) * fbasis 1 (inr tt) surrogate_param
                 + sexpr_backward (score_sexpr h) (fun _ => θ) a surrogate_param
                 = a * (p' θ h x / p θ h x + graph_score (p θ) (p' θ) h)).
-        rewrite IH, fbasis_at. cbn. ring_paths.
+        rewrite IH, fbasis_at. cbn. cring_paths.
     Qed.
 
     Theorem graph_bprop_estimator (θ : R) (h : list X)
@@ -123,7 +123,7 @@ Section SurrogateBackprop.
       rewrite score_sexpr_backward.
       change (1 * c θ h * graph_score (p θ) (p' θ) h + 0 + 1 * c' θ h * 1
               = graph_score (p θ) (p' θ) h * c θ h + c' θ h).
-      ring_paths.
+      cring_paths.
     Qed.
 
     (** Certigrad's [bprop_spec] for the backward pass on the surrogate:
@@ -182,7 +182,7 @@ Section Examples.
     unfold graph_bprop, sexpr_gradient.
     change (0 + 0 + 1 * c' θ nil * fbasis 1 surrogate_param surrogate_param
             = c' θ nil).
-    rewrite fbasis_at. cbn. ring_paths.
+    rewrite fbasis_at. cbn. cring_paths.
   Qed.
 
 End Examples.

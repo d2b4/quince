@@ -30,8 +30,8 @@
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
 From Quince.Combinatorics Require Import NatDivMod NatDivModLaws NatDivModCancel
   DigitCount.
-From Quince.Hierarchy Require Import Notations RangeSum.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle
+From Quince.Hierarchy Require Import Notations RangeSum CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities Abs AbsTriangle
   Archimedean Pow.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp Ln Rpower RealPower ExpPolyDecay.
@@ -49,7 +49,7 @@ Lemma master_unfold (a : R) (b : nat) (hb : (2 <= b)%nat) (g T : nat -> R)
 Proof.
   revert n. refine (nat_ind_strong (fun n => _) _). intros n IH.
   destruct n as [| n].
-  - cbn. ring_paths.
+  - cbn. cring_paths.
   - pose proof (nat_div_lt_self b n.+1 hb _) as l.
     rewrite hT, (IH _ l), (digits_div b hb n), sum_range_shift, pow_S.
     assert (e : sum_range (fun j => pow a j.+1 * g (n.+1 / nat_pow b j.+1)%nat)
@@ -59,7 +59,7 @@ Proof.
     { rewrite sum_range_mult_l.
       refine (fold_range_ext _ _ _ _ _ (fun j _ => _)).
       rewrite (pow_S a j), (nat_div_div_l n.+1 b (nat_pow b j)). exact (Rmult_assoc _ _ _)^. }
-    rewrite e. change (nat_pow b 0) with 1%nat. rewrite nat_div_one_r, pow_0. ring_paths.
+    rewrite e. change (nat_pow b 0) with 1%nat. rewrite nat_div_one_r, pow_0. cring_paths.
 Qed.
 
 (** * 2. The first term *)
@@ -69,7 +69,7 @@ Definition crit_exp (a : R) (b : nat) : R := ln a / ln (INR b).
 
 (** One subproblem of each size gives exponent [0]. *)
 Example crit_exp_one (b : nat) : crit_exp 1 b = 0.
-Proof. unfold crit_exp. rewrite ln_1. ring_paths. Qed.
+Proof. unfold crit_exp. rewrite ln_1. cring_paths. Qed.
 
 (** [a^L = n^e exp (s ln a)] for some [s] in [[0, 1]], for [n ≥ 1]. *)
 Lemma pow_digits_exp (a : R) (ha : 0 < a) (b : nat) (hb : (2 <= b)%nat) (n : nat)
@@ -80,7 +80,7 @@ Proof.
   rewrite (digits_div b hb n) in hi |- *.
   set (L := digits b (n.+1 / b)) in *.
   assert (hb1 : 1 < INR b).
-  { pose proof (INR_le _ _ hb) as h. assert (e2 : INR 2 = 1 + 1) by (cbn; ring_paths).
+  { pose proof (INR_le _ _ hb) as h. assert (e2 : INR 2 = 1 + 1) by (cbn; cring_paths).
     rewrite e2 in h. linarith. }
   assert (hlb : 0 < ln (INR b)) by (rewrite <- ln_1; exact (ln_increasing _ _ Rlt_0_1 hb1)).
   assert (hx : 0 < INR n.+1) by exact (INR_S_pos n).
@@ -92,19 +92,19 @@ Proof.
   (* [t = ln n / ln b] lies in [[L, L + 1]]. *)
   set (t := ln (INR n.+1) / ln (INR b)).
   assert (et : t * ln (INR b) = ln (INR n.+1)).
-  { unfold t. field_paths. exact (Rlt_Req_neq' _ hlb). }
+  { unfold t. cfield_paths. repeat split; positivity. }
   rewrite <- et in h3, h4.
   pose proof (Rmult_le_reg_r _ _ _ hlb h3) as h5.
   pose proof (Rmult_le_reg_r _ _ _ hlb h4) as h6.
   assert (eL : INR L.+1 = INR L + 1).
-  { change (INR (1 + L)%nat = INR L + 1). rewrite INR_add. cbn. ring_paths. }
+  { change (INR (1 + L)%nat = INR L + 1). rewrite INR_add. cbn. cring_paths. }
   refine (INR L.+1 - t; ((_, _), _)).
   - linarith.
   - linarith.
   - rewrite (power_pos_base _ _ hx). unfold Rpower, crit_exp.
     refine ((ap (fun y => pow y L.+1) (exp_ln a ha))^ @ (exp_nat_mult _ _)^
             @ ap exp _ @ exp_plus _ _).
-    rewrite <- et. unfold t. field_paths. exact (Rlt_Req_neq' _ hlb).
+    rewrite <- et. unfold t. cfield_paths. repeat split; positivity.
 Qed.
 
 (** [a^L = Θ(n^e)] for [a > 0], with constant [exp |ln a|] both ways. *)
@@ -133,14 +133,14 @@ Proof.
     pose proof (exp_ineq1_le (Rabs (ln a) + s * ln a)) as h2. rewrite exp_plus in h2.
     assert (h3 : 1 ≤ exp (Rabs (ln a)) * exp (s * ln a)) by (pose proof (snd (hs s h0 h1)); linarith).
     pose proof (Rmult_le_compat_l _ _ _ (power_nonneg (INR m.+1) (crit_exp a b)) h3) as h4.
-    rewrite Rmult_1_r in h4. refine (Rle_trans _ _ _ h4 (Rle_of_eq _ _ _)). ring_paths.
+    rewrite Rmult_1_r in h4. refine (Rle_trans _ _ _ h4 (Rle_of_eq _ _ _)). cring_paths.
 Qed.
 
 (** [ln b > 0] for [b ≥ 2]. *)
 Lemma ln_base_pos (b : nat) (hb : (2 <= b)%nat) : 0 < ln (INR b).
 Proof.
   assert (hb1 : 1 < INR b).
-  { pose proof (INR_le _ _ hb) as h. assert (e2 : INR 2 = 1 + 1) by (cbn; ring_paths).
+  { pose proof (INR_le _ _ hb) as h. assert (e2 : INR 2 = 1 + 1) by (cbn; cring_paths).
     rewrite e2 in h. linarith. }
   rewrite <- ln_1. exact (ln_increasing _ _ Rlt_0_1 hb1).
 Qed.
@@ -156,14 +156,14 @@ Proof.
   set (L := digits b (m.+1 / b)) in *.
   assert (hx : 0 < INR m.+1) by exact (INR_S_pos m).
   assert (hB : 0 < INR b).
-  { pose proof (INR_le _ _ hb) as h. assert (e2 : INR 2 = 1 + 1) by (cbn; ring_paths).
+  { pose proof (INR_le _ _ hb) as h. assert (e2 : INR 2 = 1 + 1) by (cbn; cring_paths).
     rewrite e2 in h. linarith. }
   pose proof (INR_le _ _ lo) as h1. rewrite INR_nat_pow in h1.
   pose proof (INR_lt _ _ hi) as h2. rewrite INR_nat_pow in h2.
   pose proof (ln_le _ _ (pow_lt _ L hB) h1) as h3. rewrite (ln_pow _ _ hB) in h3.
   pose proof (ln_le _ _ hx (Rlt_le_incl _ _ h2)) as h4. rewrite (ln_pow _ _ hB) in h4.
   assert (eL : INR L.+1 = INR L + 1).
-  { change (INR (1 + L)%nat = INR L + 1). rewrite INR_add. cbn. ring_paths. }
+  { change (INR (1 + L)%nat = INR L + 1). rewrite INR_add. cbn. cring_paths. }
   rewrite eL in h4.
   exact (h3, h4).
 Qed.
@@ -197,7 +197,7 @@ Proof.
     pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ (Rinv_pos _ hlb)) h1) as h3.
     assert (e : / ln (INR b) * (INR (digits b (S m / b)%nat) * ln (INR b))
                 = INR (digits b (S m / b)%nat))
-      by (field_paths; exact (Rlt_Req_neq' _ hlb)).
+      by (cfield_paths; repeat split; positivity).
     rewrite e in h3.
     linarith.
 Qed.

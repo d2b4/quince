@@ -29,8 +29,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Notations.
-From Quince.Reals Require Import Axioms Derived Ring Inequalities Abs AbsTriangle MinMax Pow.
+From Quince.Hierarchy Require Import Notations CRingTactic.
+From Quince.Reals Require Import Axioms Derived Inequalities Abs AbsTriangle MinMax Pow.
 From Quince.Numbers Require Import Linarith.
 From Quince.Topology Require Import Filter FilterConstructions.
 
@@ -178,7 +178,7 @@ Proof.
   refine (Rle_trans _ _ _ (Rmult_le_compat_r _ _ _ _ h1) _).
   - exact (Rmult_le_pos _ _ hc2 (Rabs_pos _)).
   - assert (e : c1 * Rabs (g1 n) * (c2 * Rabs (g2 n))
-                = c1 * c2 * (Rabs (g1 n) * Rabs (g2 n))) by ring_paths.
+                = c1 * c2 * (Rabs (g1 n) * Rabs (g2 n))) by cring_paths.
     rewrite e. exact (Rle_refl _).
 Qed.
 

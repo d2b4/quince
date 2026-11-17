@@ -29,8 +29,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets RangeSum Operations Notations.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
+From Quince.Hierarchy Require Import FinSets RangeSum Operations Notations CFieldTactic.
+From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities.
 From Quince.Analysis Require Import Ln Sqrt FiniteArgmax.
 From Quince.Combinatorics Require Import FiniteSum ListSum.
 
@@ -180,8 +180,7 @@ End Run.
 
 Example stack_mean_const : stack_mean (k := 0) (fun _ _ => 2) (inr tt) 1 = 2.
 Proof.
-  unfold stack_mean; cbn. field_paths.
-  apply Rlt_Req_neq'. refine (Rlt_rewrite_r _ Rlt_0_1). reflexivity.
+  unfold stack_mean; cbn. cfield_paths. positivity.
 Qed.
 
 (** With [δ = 1] the bonus vanishes. *)
@@ -189,10 +188,10 @@ Example ucb_index_one : ucb_index (k := 0) 1 (fun _ _ => 2) (inr tt) 1 = 2.
 Proof.
   unfold ucb_index. rewrite stack_mean_const.
   assert (e : / 1 = (1 : R)).
-  { field_paths. apply Rlt_Req_neq'. exact Rlt_0_1. }
+  { cfield_paths. }
   rewrite e, ln_1.
   assert (z : (2 * 0) / INR 1 = (0 : R)).
-  { field_paths. exact (Rlt_Req_neq' _ (INR_S_pos 0)). }
+  { cfield_paths. repeat split; positivity. }
   rewrite z, sqrt_0. exact (Rplus_0_r 2).
 Qed.
 

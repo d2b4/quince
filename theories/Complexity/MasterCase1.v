@@ -31,8 +31,8 @@
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
 From Quince.Combinatorics Require Import NatDivModLaws DigitCount.
-From Quince.Hierarchy Require Import Notations RangeSum.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs MinMax Archimedean Pow.
+From Quince.Hierarchy Require Import Notations RangeSum CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities Abs MinMax Archimedean Pow.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp Ln RealPower.
 From Quince.Complexity Require Import Asymptotic DivideConquer MasterTheorem.
@@ -70,9 +70,9 @@ Proof.
   assert (hD : 0 ≤ D).
   { unfold D.
     exact (Rmult_le_pos _ _ (Rmult_le_pos _ _ hC (Rlt_le_incl _ _ hr)) (Rlt_le_incl _ _ (Rinv_pos _ har))). }
-  assert (eD : D * (a - r) = C * r) by (unfold D; field_paths; exact (Rlt_Req_neq' _ har)).
+  assert (eD : D * (a - r) = C * r) by (unfold D; cfield_paths; repeat split; positivity).
   set (K := T 0%nat + (C + D) * r / a).
-  assert (eK : K * a = a * T 0%nat + (C + D) * r) by (unfold K; field_paths; exact (Rlt_Req_neq' _ ha)).
+  assert (eK : K * a = a * T 0%nat + (C + D) * r) by (unfold K; cfield_paths; repeat split; positivity).
   assert (claim : forall m, T (S m) ≤ K * pow a (digits b (S m)) - D * pow r (digits b (S m))).
   { refine (nat_ind_strong (fun m => _) _). intros m IH.
     pose proof (hg m) as h1.
@@ -91,7 +91,7 @@ Proof.
       pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ ha) h2) as h3.
       assert (e : D * a * pow r (digits b k.+1)
                   = D * r * pow r (digits b k.+1) + C * r * pow r (digits b k.+1))
-        by (rewrite <- eD; ring_paths).
+        by (rewrite <- eD; cring_paths).
       linarith. }
   exists K. intros [| m].
   - change (pow a (digits b 0)) with (pow a 0). cbn.
@@ -132,7 +132,7 @@ Proof.
     - pose proof (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ hp)
                     (fold_range_Rmax_le (fun n => g n / pow r (digits b n)) N _ l)) as h1.
       assert (e : g (S m) / pow r (digits b (S m)) * pow r (digits b (S m)) = g (S m))
-        by (field_paths; exact (Rlt_Req_neq' _ hp)).
+        by (cfield_paths; repeat split; positivity).
       change (g (S m) / pow r (digits b (S m)) * pow r (digits b (S m))
               ≤ M0 * pow r (digits b (S m))) in h1.
       rewrite e in h1. linarith. }
@@ -150,7 +150,7 @@ Proof.
     pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ (Rinv_pos _ hT0))
                   (master_lower a ha' b hb g T hg hT n)) as h1.
     assert (e : / T 0%nat * (pow a (digits b n) * T 0%nat) = pow a (digits b n))
-      by (field_paths; exact (Rlt_Req_neq' _ hT0)).
+      by (cfield_paths; repeat split; positivity).
     rewrite e in h1. exact h1.
 Qed.
 
@@ -165,7 +165,7 @@ Theorem master_case1 (a : R) (ha : 0 < a) (b : nat) (hb : (2 <= b)%nat)
   : big_theta T (fun n => power (INR n) (crit_exp a b)).
 Proof.
   assert (hb1 : 1 < INR b).
-  { pose proof (INR_le _ _ hb) as h. assert (e2 : INR 2 = 1 + 1) by (cbn; ring_paths).
+  { pose proof (INR_le _ _ hb) as h. assert (e2 : INR 2 = 1 + 1) by (cbn; cring_paths).
     rewrite e2 in h. linarith. }
   assert (hlb : 0 < ln (INR b)) by (rewrite <- ln_1; exact (ln_increasing _ _ Rlt_0_1 hb1)).
   set (r := exp (ln a - eps * ln (INR b))).
@@ -173,7 +173,7 @@ Proof.
   { rewrite <- (exp_ln a ha). refine (exp_increasing _ _ _).
     pose proof (Rmult_lt_0_compat _ _ heps hlb). linarith. }
   assert (er : crit_exp r b = crit_exp a b - eps).
-  { unfold crit_exp, r. rewrite ln_exp. field_paths. exact (Rlt_Req_neq' _ hlb). }
+  { unfold crit_exp, r. rewrite ln_exp. cfield_paths. repeat split; positivity. }
   refine (master_case1_digits a ha b hb r (exp_pos _) hra g T hg hT0 hT _).
   refine (big_o_trans _ _ _ hO _).
   rewrite <- er. exact (snd (pow_digits_theta r (exp_pos _) b hb)).

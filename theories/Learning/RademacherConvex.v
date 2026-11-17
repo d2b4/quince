@@ -39,8 +39,8 @@
 
 From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import FinSets Notations
-  Subsets.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle
+  Subsets CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities Abs AbsTriangle
   Completeness.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import ConvexFunction.
@@ -63,14 +63,14 @@ Section TwoPoint.
     : G t ≤ (t - l) / (u - l) * G u + (1 - (t - l) / (u - l)) * G l.
   Proof.
     assert (hd : 0 < u - l) by linarith.
-    assert (hne : Logic.not (Req (u - l) 0)) by exact (Rlt_Req_neq' _ hd).
+    assert (hne : u - l <> 0) by exact (Rlt_neq _ hd).
     set (th := (t - l) / (u - l)).
     assert (h0 : 0 ≤ th)
       by exact (Rmult_le_pos _ _ (ltac:(linarith) : 0 ≤ t - l) (Rlt_le_incl _ _ (Rinv_pos _ hd))).
     assert (h1 : th ≤ 1).
-    { assert (e : 1 = (u - l) / (u - l)) by (field_paths; exact hne).
+    { assert (e : 1 = (u - l) / (u - l)) by (cfield_paths; exact hne).
       rewrite e. apply Rmult_le_compat_r; [exact (Rlt_le_incl _ _ (Rinv_pos _ hd)) | linarith]. }
-    assert (et : t = th * u + (1 - th) * l) by (unfold th; field_paths; exact hne).
+    assert (et : t = th * u + (1 - th) * l) by (unfold th; cfield_paths; exact hne).
     exact (Rle_rewrite_l (ap G et^) (hc u l th tt tt h0 h1)).
   Qed.
 
@@ -91,14 +91,14 @@ Section TwoPoint.
     assert (hd : 0 < u - l) by linarith.
     assert (hab : a + b ≤ 1).
     { assert (e : a + b = (P + Q - 2 * l) / (u - l))
-        by (unfold a, b; field_paths; exact (Rlt_Req_neq' _ hd)).
-      assert (e1 : 1 = (u - l) / (u - l)) by (field_paths; exact (Rlt_Req_neq' _ hd)).
+        by (unfold a, b; cfield_paths; repeat split; positivity).
+      assert (e1 : 1 = (u - l) / (u - l)) by (cfield_paths; repeat split; positivity).
       rewrite e. refine (Rle_rewrite_r e1^ _).
       apply Rmult_le_compat_r; [exact (Rlt_le_incl _ _ (Rinv_pos _ hd)) | linarith]. }
     assert (hg : 0 ≤ (1 - (a + b)) * (G u - G l)).
     { apply Rmult_le_pos; [linarith |]. pose proof (hm _ _ hlu). linarith. }
     assert (e : G u + G l - (a * G u + (1 - a) * G l + (b * G u + (1 - b) * G l))
-                = (1 - (a + b)) * (G u - G l)) by ring_paths.
+                = (1 - (a + b)) * (G u - G l)) by cring_paths.
     linarith.
   Qed.
 
@@ -109,7 +109,7 @@ Section TwoPoint.
   Proof.
     destruct (Rle_lt_dec l u) as [h | h].
     - apply two_point_maj; [exact h | destruct hP; linarith | destruct hQ; linarith | exact hs].
-    - refine (Rle_rewrite_r (y := G l + G u) _ _); [ring_paths |].
+    - refine (Rle_rewrite_r (y := G l + G u) _ _); [cring_paths |].
       apply two_point_maj; [linarith | destruct hP; linarith | destruct hQ; linarith | linarith].
   Qed.
 
@@ -150,7 +150,7 @@ Section TwoPoint.
         [tp_pair (a - x) (b + y) left left | tp_pair (b + y) (b - y) right right].
   Qed.
 
-  Local Ltac fix_arg h := refine (Rle_rewrite_l (ap G _) h); ring_paths.
+  Local Ltac fix_arg h := refine (Rle_rewrite_l (ap G _) h); cring_paths.
 
   (** The same, for the sign [c = ±1] of the coordinate. *)
   Corollary two_point_sign (e : Bool) (a b x y p q U L : R) (hp : Rabs p ≤ Rabs x)
@@ -161,16 +161,16 @@ Section TwoPoint.
   Proof.
     destruct e; cbn in h1, h2, h3, h4 |- *.
     - refine (Rle_rewrite_l (x := G (a + p) + G (b - q)) _ _).
-      { apply ap011; apply ap; ring_paths. }
+      { apply ap011; apply ap; cring_paths. }
       apply (two_point_pairs a b x y p q U L hp hq hpq); [fix_arg h1 | fix_arg h2 | fix_arg h3 | fix_arg h4].
     - refine (Rle_rewrite_l (x := G (a + - p) + G (b - - q)) _ _).
-      { apply ap011; apply ap; ring_paths. }
+      { apply ap011; apply ap; cring_paths. }
       apply (two_point_pairs a b (- x) (- y) (- p) (- q) U L);
         [| | | fix_arg h1 | fix_arg h2 | fix_arg h3 | fix_arg h4].
       + rewrite !Rabs_Ropp. exact hp.
       + rewrite !Rabs_Ropp. exact hq.
-      + rewrite (ap Rabs (ltac:(ring_paths) : - p - - q = - (p - q))),
-          (ap Rabs (ltac:(ring_paths) : - x - - y = - (x - y))), !Rabs_Ropp.
+      + rewrite (ap Rabs (ltac:(cring_paths) : - p - - q = - (p - q))),
+          (ap Rabs (ltac:(cring_paths) : - x - - y = - (x - y))), !Rabs_Ropp.
         exact hpq.
   Qed.
 
@@ -340,8 +340,8 @@ Section ConvexRad.
     { intro y. rewrite Rabs_mult, (Rabs_pos_eq rho hrho). reflexivity. }
     assert (hA : forall i y, Rabs (phi i y) ≤ Rabs (rho * y)).
     { intros i y. pose proof (hphi i y 0) as h. rewrite hphi0 in h.
-      rewrite (ap Rabs (ltac:(ring_paths) : phi i y - 0 = phi i y)),
-        (ap Rabs (ltac:(ring_paths) : y - 0 = y)) in h.
+      rewrite (ap Rabs (ltac:(cring_paths) : phi i y - 0 = phi i y)),
+        (ap Rabs (ltac:(cring_paths) : y - 0 = y)) in h.
       rewrite habs. exact h. }
     refine (gurad_compare V _ (fun u i => rho * u i) (rho * M) _ _ h0 _ _ r' r hr' hr).
     - intros u hu i. cbn. refine (Rle_trans _ _ _ (hA i (u i)) _).
@@ -349,7 +349,7 @@ Section ConvexRad.
     - intros u hu i. cbn. rewrite habs. exact (Rmult_le_compat_l _ _ _ hrho (hV u hu i)).
     - intros i u hu. exact (hA i (u i)).
     - intros i u w hu hw. cbn.
-      rewrite (ap Rabs (ltac:(ring_paths) : rho * u i - rho * w i = rho * (u i - w i))), habs.
+      rewrite (ap Rabs (ltac:(cring_paths) : rho * u i - rho * w i = rho * (u i - w i))), habs.
       exact (hphi i (u i) (w i)).
   Qed.
 

@@ -22,8 +22,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets Operations Notations.
-From Quince.Reals Require Import Axioms Ring.
+From Quince.Hierarchy Require Import FinSets Operations Notations CRingTactic.
+From Quince.Reals Require Import Axioms.
 From Quince.Combinatorics Require Import FiniteTypes FiniteSum FiniteSumRing ListSum.
 From Quince.Algebra Require Import Module.
 From Quince.Analysis Require Import TaylorPoly.
@@ -59,8 +59,8 @@ Section WedgeLinear.
   Proof.
     unfold wedge_alt.
     match goal with |- ?c * fsum ?f = ?c * fsum ?g + ?c * fsum ?h =>
-      transitivity (c * (fsum g + fsum h)); [apply ap | ring_paths] end.
-    refine (_ @ fsum_plus _ _). apply fsum_ext. intro s. ring_paths.
+      transitivity (c * (fsum g + fsum h)); [apply ap | cring_paths] end.
+    refine (_ @ fsum_plus _ _). apply fsum_ext. intro s. cring_paths.
   Qed.
 
   Lemma wedge_alt_zero_r {k l : nat} (a : (Fin k -> V) -> R) (v : Fin (l + k)%nat -> V)
@@ -68,8 +68,8 @@ Section WedgeLinear.
   Proof.
     unfold wedge_alt.
     transitivity (/ (Rfact k * Rfact l) * fsum (fun _ : Fin (l + k)%nat <~> Fin (l + k)%nat => 0)).
-    - apply ap. apply fsum_ext. intro s. ring_paths.
-    - rewrite fsum_zero. ring_paths.
+    - apply ap. apply fsum_ext. intro s. cring_paths.
+    - rewrite fsum_zero. cring_paths.
   Qed.
 
   (** Finite sums in the right factor. *)
@@ -89,8 +89,8 @@ Section WedgeLinear.
   Proof.
     unfold wedge_alt.
     match goal with |- ?c * fsum ?f = - (?c * fsum ?g) =>
-      transitivity (c * - fsum g); [apply ap | ring_paths] end.
-    rewrite <- fsum_neg. apply fsum_ext. intro s. ring_paths.
+      transitivity (c * - fsum g); [apply ap | cring_paths] end.
+    rewrite <- fsum_neg. apply fsum_ext. intro s. cring_paths.
   Qed.
 
   (** Reading the right factor's family through [transport Fin p]. *)
@@ -117,11 +117,11 @@ Section Closure.
     - intros v i x y.
       rewrite (@multilinear_plus R m (fun _ => V) _ _ R _ _ f _ v i x y),
         (@multilinear_plus R m (fun _ => V) _ _ R _ _ g _ v i x y).
-      ring_paths.
+      cring_paths.
     - intros v i r x.
       rewrite (@multilinear_scalar R m (fun _ => V) _ _ R _ _ f _ v i r x),
         (@multilinear_scalar R m (fun _ => V) _ _ R _ _ g _ v i r x).
-      change (scalar r ?w) with (r * w). ring_paths.
+      change (scalar r ?w) with (r * w). cring_paths.
   Qed.
 
   Lemma ismultilinear_sum_fin {m n : nat} (F : Fin n -> (Fin m -> V) -> R)
@@ -129,7 +129,7 @@ Section Closure.
     : IsMultilinear (R := R) (M := fun _ => V) (fun v => sum_fin n (fun j => F j v)).
   Proof.
     induction n as [| n IH].
-    - constructor; intros; cbn; [ring_paths | change (scalar r ?w) with (r * w); ring_paths].
+    - constructor; intros; cbn; [cring_paths | change (scalar r ?w) with (r * w); cring_paths].
     - exact (ismultilinear_fn_plus _ _ (IsMultilinear0 := IH (fun j => F (inl j)) (fun j => hF (inl j)))
                (IsMultilinear1 := hF (inr tt))).
   Qed.
@@ -150,7 +150,7 @@ Section AlternatingClosure.
     : IsAlternating (fun v => f v + g v).
   Proof.
     intros v a b nab e. rewrite (alternating_eq f v a b nab e), (alternating_eq g v a b nab e).
-    ring_paths.
+    cring_paths.
   Qed.
 
   Lemma isalternating_sum_fin {m n : nat} (F : Fin n -> (Fin m -> V) -> R)

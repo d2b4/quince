@@ -46,10 +46,9 @@
 
     License: MIT (this repository's LICENSE). *)
 
-From Stdlib Require Import Setoid Morphisms Ring Field.
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Notations Ring RangeSum.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities MinMax Abs.
+From Quince.Hierarchy Require Import Notations Ring RangeSum CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities MinMax Abs.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Ln Rpower Integral DarbouxSums.
 From Quince.Complexity Require Import Asymptotic AkraBazziExponent LeightonLemma AkraBazzi
@@ -128,7 +127,7 @@ Proof.
   destruct (Rpower_between x Y (p + 1) h1 h2) as [_ hP].
   pose proof (Rpower_pos x (p + 1)) as hX.
   pose proof (Rmax_l 0 M) as m0. pose proof (Rmax_r 0 M) as m1.
-  assert (e : g x = g x / Rpower x (p + 1) * Rpower x (p + 1)) by field_lra.
+  assert (e : g x = g x / Rpower x (p + 1) * Rpower x (p + 1)) by cfield_lra.
   rewrite e.
   refine (Rle_trans _ (Rmax 0 M * Rpower x (p + 1)) _ _ _).
   - exact (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ hX) (Rle_trans _ _ _ hF m1)).
@@ -188,11 +187,11 @@ Section Theorem2.
     assert (hX1 : 1 ≤ X) by linarith.
     assert (hx1b : X ≤ beta * x0').
     { refine (Rle_trans _ (beta * (X / beta)) _ (Rle_of_eq _ _ _) _).
-      - field_lra.
+      - cfield_lra.
       - exact (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ hbeta) (Rmax_l _ _)). }
     assert (hx01 : 1 ≤ (1 - beta') * x0').
     { refine (Rle_trans _ ((1 - beta') * (1 / (1 - beta'))) _ (Rle_of_eq _ _ _) _).
-      - assert (0 < 1 - beta') by linarith. field_lra.
+      - assert (0 < 1 - beta') by linarith. cfield_lra.
       - exact (Rmult_le_compat_l _ _ _ (ltac:(linarith) : 0 ≤ 1 - beta') (Rmax_r _ _)). }
     assert (hXx0' : X ≤ x0').
     { assert (hpos : 0 ≤ x0').

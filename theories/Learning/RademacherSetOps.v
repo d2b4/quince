@@ -30,8 +30,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import FinSets Notations CompleteField.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
+From Quince.Hierarchy Require Import FinSets Notations CompleteField CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities Abs AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 From Quince.Combinatorics Require Import FiniteSum FiniteSumRing ListSum.
 From Quince.Probability Require Import Expectation.
@@ -63,23 +63,23 @@ Section RademacherSetOps.
     : signed_sum s (fun i => - u i) = signed_sum (sign_flip s) u.
   Proof.
     rewrite signed_sum_flip. unfold signed_sum. rewrite <- sum_fin_neg. apply sum_fin_ext.
-    intro i. ring_paths.
+    intro i. cring_paths.
   Qed.
 
   Lemma signed_sum_plus (s : Fin n -> Bool) (u a : Fin n -> R)
     : signed_sum s (fun i => u i + a i) = signed_sum s u + signed_sum s a.
   Proof.
-    unfold signed_sum. rewrite <- sum_fin_plus. apply sum_fin_ext. intro i. ring_paths.
+    unfold signed_sum. rewrite <- sum_fin_plus. apply sum_fin_ext. intro i. cring_paths.
   Qed.
 
   Lemma signed_sum_scale (s : Fin n -> Bool) (c : R) (u : Fin n -> R)
     : signed_sum s (fun i => c * u i) = c * signed_sum s u.
   Proof.
-    unfold signed_sum. rewrite sum_fin_mult_l. apply sum_fin_ext. intro i. ring_paths.
+    unfold signed_sum. rewrite sum_fin_mult_l. apply sum_fin_ext. intro i. cring_paths.
   Qed.
 
   Lemma signed_sum_zero (s : Fin n -> Bool) : signed_sum s (fun _ => 0) = 0.
-  Proof. unfold signed_sum. refine (_ @ sum_fin_zero n). apply sum_fin_ext. intro i. ring_paths. Qed.
+  Proof. unfold signed_sum. refine (_ @ sum_fin_zero n). apply sum_fin_ext. intro i. cring_paths. Qed.
 
   (** * 2. Negation, translation and scaling *)
 
@@ -116,7 +116,7 @@ Section RademacherSetOps.
                                                   @ (signed_sum_plus s u a)^)))).
         linarith. }
       linarith.
-    - rewrite expect_plus, expect_signed_sum, e. ring_paths.
+    - rewrite expect_plus, expect_signed_sum, e. cring_paths.
   Qed.
 
   Theorem urad_scale (V : (Fin n -> R) -> HProp) (c : R) (hc : 0 < c) (r : R)
@@ -125,7 +125,7 @@ Section RademacherSetOps.
   Proof.
     destruct hr as [S [hS e]].
     assert (cb : forall b, c * (/ c * b) = b).
-    { intro b. field_paths. exact (Rlt_Req_neq' _ hc). }
+    { intro b. cfield_paths. repeat split; positivity. }
     refine ((fun s => c * S s); (fun s => (_, _), _)).
     - intros t ht. strip_truncations. destruct ht as [v [hv p]]. strip_truncations.
       destruct hv as [u [hu q]]. rewrite p, q, signed_sum_scale.
@@ -159,7 +159,7 @@ Section RademacherSetOps.
     unfold signed_sum.
     transitivity (sum_fin n (fun i => sum_fin m (fun j => w j * (rsign (s i) * us j i)))).
     { apply sum_fin_ext. intro i. rewrite sum_fin_mult_l. apply sum_fin_ext. intro j.
-      ring_paths. }
+      cring_paths. }
     rewrite sum_fin_swap. apply sum_fin_ext. intro j. rewrite sum_fin_mult_l. reflexivity.
   Qed.
 
@@ -187,7 +187,7 @@ Section RademacherSetOps.
         assert (k : 0 ≤ S s + S (sign_flip s)) by linarith.
         exact (Rmult_le_compat_r _ _ _ k hw).
     - rewrite expect_scal, expect_plus, (expect_sign_flip S), <- e.
-      assert (q : B * (r + r) = 2 * B * r) by ring_paths. rewrite q. exact (Rle_refl _).
+      assert (q : B * (r + r) = 2 * B * r) by cring_paths. rewrite q. exact (Rle_refl _).
   Qed.
 
 End RademacherSetOps.

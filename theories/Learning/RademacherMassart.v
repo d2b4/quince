@@ -26,8 +26,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets Notations.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities
+From Quince.Hierarchy Require Import FinSets Notations CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities
   Archimedean.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp Ln Sqrt FiniteMax.
@@ -52,20 +52,19 @@ Proof.
   assert (e1 : forall t : Fin 0 -> Bool,
      fmax (fun _ : Fin 1 => signed_sum (sign_ext t true) (fun _ => 1)) = 1).
   { intro t. refine (_ @ fmax_const 1 (Rlt_le_incl _ _ Rlt_0_1)).
-    apply fmax_ext; intro i. cbn. ring_paths. }
+    apply fmax_ext; intro i. cbn. cring_paths. }
   assert (e2 : forall t : Fin 0 -> Bool,
      fmax (fun _ : Fin 1 => signed_sum (sign_ext t false) (fun _ => 1)) = 0).
   { intro t. apply Rle_antisym; [| exact (fmax_nonneg _)].
     apply fmax_le; [exact (Rle_refl _) |]. intro i. cbn.
-    refine (Rle_rewrite_l (x := - 1) _ _); [ring_paths |].
+    refine (Rle_rewrite_l (x := - 1) _ _); [cring_paths |].
     pose proof Rlt_0_1. linarith. }
   assert (e : (fun t : fp_outcome (sign_space 0) =>
      (fmax (fun _ : Fin 1 => signed_sum (sign_ext t true) (fun _ : Fin 1 => 1)) +
       fmax (fun _ : Fin 1 => signed_sum (sign_ext t false) (fun _ : Fin 1 => 1))) / 2)
      = fun _ => / 2).
-  { apply path_forall; intro t. rewrite (e1 t), (e2 t). ring_paths. }
-  rewrite e, expect_const. cbn. field_paths.
-  split; apply Rlt_Req_neq'; [exact Rlt_0_2 | exact Rlt_0_1].
+  { apply path_forall; intro t. rewrite (e1 t), (e2 t). cring_paths. }
+  rewrite e, expect_const. cbn. cfield_paths. repeat split; positivity.
 Qed.
 
 (** * 2. A bound for every [λ], optimised *)
@@ -80,15 +79,15 @@ Proof.
   destruct (Rle_lt_dec r 0) as [hr1 | hr1].
   - (* [r = 0]: [E ≤ L / λ] for every [λ > 0]. *)
     assert (er : r = 0) by exact (Rle_antisym _ _ hr1 hr0).
-    rewrite er. refine (Rle_rewrite_r (y := 0) _ _); [ring_paths |].
+    rewrite er. refine (Rle_rewrite_r (y := 0) _ _); [cring_paths |].
     destruct (Rle_lt_dec E 0) as [h0 | he]; [exact h0 |].
     assert (hL1 : 0 < L + 1) by linarith.
     assert (hlam : 0 < (L + 1) / E) by exact (Rmult_lt_0_compat _ _ hL1 (Rinv_pos _ he)).
     pose proof (hb _ hlam) as h.
     assert (e : (L + (L + 1) / E * ((L + 1) / E) * (r * r) / 2) / ((L + 1) / E)
                 = E - E / (L + 1)).
-    { rewrite er. field_paths.
-      repeat split; apply Rlt_Req_neq'; first [assumption | exact Rlt_0_2]. }
+    { rewrite er. cfield_paths.
+      repeat split; apply Rlt_neq; first [assumption | exact Rlt_0_2]. }
     rewrite e in h. pose proof (Rmult_lt_0_compat _ _ he (Rinv_pos _ hL1)).
     elim (Rlt_irrefl E). linarith.
   - (* [r > 0]: [λ = √(2 L) / r]. *)
@@ -96,11 +95,11 @@ Proof.
     assert (hq : 0 < q) by (apply sqrt_lt_pos; linarith).
     assert (eq : L = q * q / 2).
     { unfold q. rewrite sqrt_sqrt; [| linarith].
-      field_paths. exact (Rlt_Req_neq' _ Rlt_0_2). }
+      cfield_paths. repeat split; positivity. }
     assert (hlam : 0 < q / r) by exact (Rmult_lt_0_compat _ _ hq (Rinv_pos _ hr1)).
     refine (Rle_rewrite_r _ (hb _ hlam)).
-    rewrite eq. field_paths.
-    repeat split; apply Rlt_Req_neq'; first [assumption | exact Rlt_0_2].
+    rewrite eq. cfield_paths.
+    repeat split; apply Rlt_neq; first [assumption | exact Rlt_0_2].
 Qed.
 
 (** * 3. Massart's lemma *)
@@ -126,7 +125,7 @@ Section Massart.
     assert (hS : forall s, 1 ≤ S s).
     { intro s. unfold S.
       pose proof (fsum_nonneg (fun i => exp (lam * x s i)) (fun i => Rlt_le_incl _ _ (exp_pos _))).
-      refine (Rle_rewrite_l _ (Rplus_le_compat_l 1 0 _ X)); ring_paths. }
+      refine (Rle_rewrite_l _ (Rplus_le_compat_l 1 0 _ X)); cring_paths. }
     assert (hSpos : forall s, 0 < S s) by (intro s; pose proof (hS s); linarith).
     assert (hlinv : 0 < / lam) by exact (Rinv_pos _ hl).
     (* The maximum below the log of the sum. *)
@@ -143,9 +142,9 @@ Section Massart.
                      (fun i => Rlt_le_incl _ _ (exp_pos _)) i) as h2. unfold S.
             set (u := fsum (fun i : I => exp (lam * x s i))) in *. linarith. }
           refine (Rle_rewrite_l _ (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ hlinv) h1)).
-          field_paths. exact (Rlt_Req_neq' _ hl). }
+          cfield_paths. repeat split; positivity. }
       refine (Rle_rewrite_r _ (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ hl) hM')).
-      field_paths. exact (Rlt_Req_neq' _ hl). }
+      cfield_paths. repeat split; positivity. }
     (* The average of the sum, by the exponential moment. *)
     set (B := exp (lam * lam * (r * r) / 2)).
     assert (hB : 1 ≤ B).
@@ -163,7 +162,7 @@ Section Massart.
         apply Rmult_le_compat_l; [exact (Rle_0_sqr lam) | exact (hr i)].
       - rewrite fsum_const, <- INR_of_nat. fold N.
         assert (0 ≤ N * B) by (apply Rmult_le_pos; linarith).
-        refine (Rle_rewrite_r (y := N * B + B) _ _); [ring_paths |]. linarith. }
+        refine (Rle_rewrite_r (y := N * B + B) _ _); [cring_paths |]. linarith. }
     assert (hES0 : 0 < expect (sign_space m) S).
     { refine (Rlt_le_trans _ _ _ Rlt_0_1 _).
       refine (Rle_rewrite_l (expect_const (sign_space m) 1) (expect_le _ _ _ _)).
@@ -182,7 +181,7 @@ Section Massart.
       unfold B. assert (hN1 : 0 < N + 1) by linarith.
       rewrite (ln_mult _ _ hN1 (exp_pos _)), ln_exp. reflexivity. }
     refine (Rle_rewrite_l _ (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ hlinv) hL)).
-    field_paths. exact (Rlt_Req_neq' _ hl).
+    cfield_paths. repeat split; positivity.
   Qed.
 
   (** Lemma 26.8 for [A ∪ {0}], uncentred. *)

@@ -27,10 +27,9 @@
 
     License: MIT (this repository's LICENSE). *)
 
-From Stdlib Require Import Setoid Morphisms Ring Field.
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Notations RangeSum.
-From Quince.Reals Require Import Axioms Derived Ring Inequalities MinMax.
+From Quince.Hierarchy Require Import Notations RangeSum CRingTactic.
+From Quince.Reals Require Import Axioms Derived Inequalities MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp Ln Rpower Integral IntegralLinear IntegralAdditive.
 From Quince.Complexity Require Import AkraBazziExponent.
@@ -49,7 +48,7 @@ Example ab_integrand_unfold (g : R -> R) (p u : R)
 Definition ab_bound (p : R) (G : R -> R) (x : R) : R := Rpower x p * (1 + G x).
 
 Example ab_bound_one (p : R) (G : R -> R) : ab_bound p G 1 = 1 + G 1.
-Proof. unfold ab_bound. rewrite Rpower_base_1. ring_paths. Qed.
+Proof. unfold ab_bound. rewrite Rpower_base_1. cring_paths. Qed.
 
 (** For [1 ≤ x ≤ y], [x^q] lies between [min (1, y^q)] and [max (1, y^q)]. *)
 Lemma Rpower_between (x y q : R) (h1 : 1 ≤ x) (h2 : x ≤ y)

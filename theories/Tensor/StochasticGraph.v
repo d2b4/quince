@@ -57,8 +57,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import List Operations Notations Orders.
-From Quince.Reals Require Import Axioms Ring.
+From Quince.Hierarchy Require Import List Operations Notations Orders CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms.
 From Quince.Combinatorics Require Import FiniteTypes FiniteSum FiniteSumRing.
 From Quince.Analysis Require Import Derivatives LineDerivative.
 
@@ -101,8 +101,8 @@ Section StochasticGraph.
   Proof.
     revert h; induction k as [| k IH]; intro h; [reflexivity |].
     rewrite graph_expect_succ. refine (fsum_ext _ (fun x => a * p t h x) (fun x => _) @ _).
-    - rewrite IH. ring_paths.
-    - rewrite <- fsum_mult_l, (snd (hd h)). ring_paths.
+    - rewrite IH. cring_paths.
+    - rewrite <- fsum_mult_l, (snd (hd h)). cring_paths.
   Qed.
 
   Lemma graph_expect_linear (p : R -> list X -> X -> R) (t : R) (k : nat) (h : list X)
@@ -112,7 +112,7 @@ Section StochasticGraph.
   Proof.
     revert h; induction k as [| k IH]; intro h; [reflexivity |].
     rewrite !graph_expect_succ, fsum_mult_l, <- fsum_plus. apply fsum_ext; intro x.
-    rewrite IH. ring_paths.
+    rewrite IH. cring_paths.
   Qed.
 
   (** * 2. The score and the estimator *)
@@ -147,7 +147,7 @@ Section StochasticGraph.
                                            * c θ h' + c' h')).
     Proof.
       revert h; induction k as [| k IH]; intro h.
-      - cbn. refine (transport (derivable_pt_lim _ θ) _ (hc h)). ring_paths.
+      - cbn. refine (transport (derivable_pt_lim _ θ) _ (hc h)). cring_paths.
       - rewrite graph_expect_succ.
         refine (transport (derivable_pt_lim _ θ) _
                        (derivable_pt_lim_fsum _ _ θ (fun x =>
@@ -157,9 +157,9 @@ Section StochasticGraph.
                   (graph_expect_ext _ _ _ _ _
                      (fun h' => ((graph_score (p θ) p' h' - graph_score (p θ) p' (x :: h))
                                  * c θ h' + c' h') + (p' h x / p θ h x) * c θ h') _)^).
-        + rewrite graph_expect_linear. cbn. field_paths.
-          intro e. destruct (hp0 h x (Req_paths _ _ e)).
-        + intro h'. cbn. ring_paths.
+        + rewrite graph_expect_linear. cbn. cfield_paths.
+          intro e. destruct (hp0 h x e).
+        + intro h'. cbn. cring_paths.
     Qed.
 
     (** Schulman et al.'s Theorem 1 in the form of their (9), finitely
@@ -170,7 +170,7 @@ Section StochasticGraph.
           (graph_expect p θ k nil (graph_estimator (p θ) p' (c θ) c')).
     Proof.
       refine (transport (derivable_pt_lim _ θ) _ (graph_expect_deriv_from k nil)).
-      apply graph_expect_ext; intro h'. unfold graph_estimator. cbn. ring_paths.
+      apply graph_expect_ext; intro h'. unfold graph_estimator. cbn. cring_paths.
     Qed.
 
   End Deriv.

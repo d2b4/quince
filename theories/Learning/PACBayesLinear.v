@@ -29,8 +29,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Notations RangeSum.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
+From Quince.Hierarchy Require Import Notations RangeSum CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp Ln.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel Integrable.
@@ -42,10 +42,10 @@ Local Open Scope hierarchy_scope.
 
 #[local] Existing Instance measurable_R.
 
-(** The side conditions [field_paths] leaves: numerals and the named
+(** The side conditions [cfield_paths] leaves: numerals and the named
     nonzero hypotheses. *)
 Local Ltac nonzero :=
-  repeat split; try assumption; apply Rlt_Req_neq';
+  repeat split; try assumption; apply Rlt_neq;
   repeat first [apply Rmult_lt_0_compat | apply Rplus_lt_0_compat];
   first [exact Rlt_0_1 | assumption].
 
@@ -58,7 +58,7 @@ Definition IsPmf (N : nat) (p : nat -> R) : Type
 (** The point mass on the one hypothesis of a class of one. *)
 Example ispmf_one : IsPmf 1 (fun _ => 1).
 Proof.
-  refine (fun i _ => Rlt_le_incl _ _ Rlt_0_1, _). change (0 + 1 = 1). ring_paths.
+  refine (fun i _ => Rlt_le_incl _ _ Rlt_0_1, _). change (0 + 1 = 1). cring_paths.
 Qed.
 
 Section PACBayes.
@@ -84,7 +84,7 @@ Section PACBayes.
     : INR m * risk_gap i m x = - centred_sum P (fun k x => loss i (z k x)) m x.
   Proof.
     rewrite (centred_sum_loss P z mz hl loss mloss). unfold risk_gap, emp_risk.
-    field_paths. exact (Rlt_Req_neq' _ (INR_pos m hm)).
+    cfield_paths. exact (Rlt_neq _ (INR_pos m hm)).
   Qed.
 
   (** Hoeffding's lemma: [m (L_D(h_i) - L_S(h_i))] is sub-Gaussian with
@@ -100,8 +100,8 @@ Section PACBayes.
     assert (w : hoeffding_width (fun _ => 0) (fun _ => 1) m = INR m).
     { unfold hoeffding_width.
       transitivity (sum_range (fun _ : nat => 1) m).
-      - apply ap011; [| reflexivity]. apply path_forall. intros k. ring_paths.
-      - rewrite sum_range_const, <- INR_of_nat. ring_paths. }
+      - apply ap011; [| reflexivity]. apply path_forall. intros k. cring_paths.
+      - rewrite sum_range_const, <- INR_of_nat. cring_paths. }
     pose proof (subgaussian_centred_sum P F mF iF (fun _ => 0) (fun _ => 1) (fun _ => Rlt_0_1)
                   (fun k x => hloss i (z k x)) m) as hs.
     pose proof (subgaussian_opp P _ _ hs) as ho. rewrite w in ho.
@@ -142,7 +142,7 @@ Section PACBayes.
         exact (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ (hq i hj))
                  (snd (gap_subgaussian i m hm lam))).
       - rewrite <- sum_range_mult_r, sq. refine (Rle_rewrite_l (x := c) _ (Rle_refl _)).
-        ring_paths. }
+        cring_paths. }
     assert (hW0 : forall x, 0 ≤ W x).
     { intros x. apply sum_range_nonneg. intros i hj.
       exact (Rmult_le_pos _ _ (Rlt_le_incl _ _ (hq i hj)) (Rlt_le_incl _ _ (exp_pos _))). }
@@ -156,8 +156,8 @@ Section PACBayes.
         by exact (Rlt_le_incl _ _ (Rmult_lt_0_compat _ _ hd (Rinv_pos _ hc))).
       pose proof (Rmult_le_compat_l _ _ _ hdc (Rle_trans _ _ _ hmk hEW)) as h.
       assert (e1 : delta / c * (t * P (ge_event W t)) = P (ge_event W t)).
-      { unfold t. field_paths. split; apply Rlt_Req_neq'; assumption. }
-      assert (e2 : delta / c * c = delta) by (field_paths; exact (Rlt_Req_neq' _ hc)).
+      { unfold t. cfield_paths. split; apply Rlt_neq; assumption. }
+      assert (e2 : delta / c * c = delta) by (cfield_paths; repeat split; positivity).
       rewrite e1, e2 in h. exact h.
     - (* The change of measure with [g_i = λ m Δ_i]. *)
       intros x p hB [hp sp].
@@ -173,7 +173,7 @@ Section PACBayes.
                   = lam * M * (sum_range (fun i => p i * risk P z loss i) N
                                - sum_range (fun i => p i * emp_risk z loss i m x) N)).
       { rewrite <- sum_range_minus, sum_range_mult_l. apply fold_range_ext. intros i _.
-        unfold G, risk_gap. ring_paths. }
+        unfold G, risk_gap. cring_paths. }
       change (sum_range (fun i => p i * G i x) N - kl_fin p q N
               ≤ ln (sum_range (fun i => q i * exp (G i x)) N)) in hdv.
       rewrite e in hdv.
@@ -183,11 +183,11 @@ Section PACBayes.
       assert (hS : lam * M * (A - Bm) ≤ K + L + lam * lam * (M / 4) / 2) by linarith.
       assert (hlm : 0 < lam * M) by exact (Rmult_lt_0_compat _ _ hlam hM).
       pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ (Rinv_pos _ hlm)) hS) as h.
-      pose proof (Rlt_Req_neq' _ hlam) as hl0. pose proof (Rlt_Req_neq' _ hM) as hM0.
+      pose proof (Rlt_neq _ hlam) as hl0. pose proof (Rlt_neq _ hM) as hM0.
       assert (e1 : / (lam * M) * (lam * M * (A - Bm)) = A - Bm)
-        by (field_paths; split; assumption).
+        by (cfield_paths; split; assumption).
       assert (e2 : / (lam * M) * (K + L + lam * lam * (M / 4) / 2)
-                   = (K + L) / (lam * M) + lam / 8) by (field_paths; nonzero).
+                   = (K + L) / (lam * M) + lam / 8) by (cfield_paths; nonzero).
       rewrite e1, e2 in h. linarith.
   Qed.
 

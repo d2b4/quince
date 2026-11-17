@@ -35,10 +35,9 @@
 
     License: MIT (this repository's LICENSE). *)
 
-From Stdlib Require Import Setoid Morphisms Ring Field.
 From HoTT Require Import Basics Types Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Notations RangeSum.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
+From Quince.Hierarchy Require Import Notations RangeSum CFieldTactic.
+From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Rpower Integral.
 From Quince.Complexity Require Import Asymptotic AkraBazziExponent LeightonLemma AkraBazzi
@@ -51,7 +50,7 @@ Local Open Scope hierarchy_scope.
 Lemma inv_le_of_mul (x0 c : R) (hx : 0 < x0) (h : 1 ≤ c * x0) : / x0 ≤ c.
 Proof.
   pose proof (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ (Rinv_pos _ hx)) h) as e.
-  assert (e1 : c * x0 * / x0 = c) by (field_paths; exact (Rlt_Req_neq' _ hx)).
+  assert (e1 : c * x0 * / x0 = c) by (cfield_paths; repeat split; positivity).
   rewrite e1, Rmult_1_l in e. exact e.
 Qed.
 
@@ -98,8 +97,8 @@ Section AkraBazzi.
     assert (hx : 0 < x0) by linarith.
     pose proof (Rinv_pos _ hx) as hi0.
     destruct (theorem1_window 0 theorem1_k) as [w1 w2].
-    assert (e1 : / x0 * x0 = 1) by (field_paths; exact (Rlt_Req_neq' _ hx)).
-    assert (e2 : (1 - (1 - / x0)) * x0 = 1) by (field_paths; exact (Rlt_Req_neq' _ hx)).
+    assert (e1 : / x0 * x0 = 1) by (cfield_paths; repeat split; positivity).
+    assert (e2 : (1 - (1 - / x0)) * x0 = 1) by (cfield_paths; repeat split; positivity).
     rewrite e1, e2. refine ((hi0, _), (_, (Rle_refl 1, Rle_refl 1))); linarith.
   Qed.
 

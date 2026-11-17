@@ -27,8 +27,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets RangeSum Notations.
-From Quince.Reals Require Import Axioms Ring Order Inequalities.
+From Quince.Hierarchy Require Import FinSets RangeSum Notations CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Positivity Order Inequalities.
 From Quince.Analysis Require Import FiniteArgmax.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel MeasurableReal.
 From Quince.Probability Require Import ProbabilityMeasure
@@ -84,13 +84,13 @@ Example explore_mean_one
 Proof.
   change ((0 + ind (inr tt = inr tt :> Fin 1) * 1 + ind (inr tt = inr tt :> Fin 1) * 1)
           / (1 + (1 + 0)) = 1).
-  rewrite (ind_in _ idpath). field_paths. exact (Rlt_Req_neq' _ Rlt_0_2).
+  rewrite (ind_in _ idpath). cfield_paths. repeat split; positivity.
 Qed.
 
 (** One arm, explored once: in the first three rounds it is played three times. *)
 Example etc_count_one
   : etc_count (X := Unit) 0 (fun _ => inr tt) 1 (fun _ => inr tt) 3 (inr tt) tt = 3.
-Proof. unfold etc_count. cbn. unfold ind. cbn. ring_paths. Qed.
+Proof. unfold etc_count. cbn. unfold ind. cbn. cring_paths. Qed.
 
 (** With one arm, [fin_argmax] commits to it. *)
 Example commit_one : commit (X := Unit) 0 (fun _ => inr tt) (fun _ _ => 1) 1 tt = inr tt.
@@ -101,7 +101,7 @@ Example etc_action_explore
 Proof. reflexivity. Qed.
 
 Example gap_best {k : nat} (mu : Fin (S k) -> R) (best : Fin (S k)) : gap mu best best = 0.
-Proof. unfold gap. ring_paths. Qed.
+Proof. unfold gap. cring_paths. Qed.
 
 (** * 3. The explore means and their sub-Gaussian gap *)
 
@@ -130,7 +130,7 @@ Section Regret.
                               - (explore_mean k arm f m best x - mu best)) (2 / INR m).
   Proof.
     assert (hM : 0 < INR m) by exact (INR_pos _ hm).
-    pose proof (Rlt_Req_neq' _ hM) as hm0.
+    pose proof (Rlt_neq _ hM) as hm0.
     (* The gap is [Σ_t c_t (f_t - μ_{arm t})], [c_t = (1{arm t = i} - 1{arm t = b}) / m]. *)
     set (a := fun t => ind (arm t = i)). set (b := fun t => ind (arm t = best)).
     set (c := fun t => (a t - b t) / INR m).
@@ -147,15 +147,15 @@ Section Regret.
     pose proof (subgaussian_sum P g mg ig (fun t => c t * c t * 1)
                   (fun t => subgaussian_scal P _ _ (c t) (hsg t)) (m * S k)%nat) as hg.
     assert (pa : forall t, a t * mu (arm t) = a t * mu i).
-    { intro t. unfold a, ind. destruct (dec (arm t = i)) as [e | _]; [rewrite e |]; ring_paths. }
+    { intro t. unfold a, ind. destruct (dec (arm t = i)) as [e | _]; [rewrite e |]; cring_paths. }
     assert (pb : forall t, b t * mu (arm t) = b t * mu best).
     { intro t. unfold b, ind.
-      destruct (dec (arm t = best)) as [e | _]; [rewrite e |]; ring_paths. }
+      destruct (dec (arm t = best)) as [e | _]; [rewrite e |]; cring_paths. }
     assert (sg : forall n x, sum_range (fun t => g t x) n
        = (sum_range (fun t => a t * f t x) n - sum_range (fun t => b t * f t x) n
           - (mu i * sum_range a n - mu best * sum_range b n)) / INR m).
     { intros n x. induction n as [| n IH].
-      - change (0 = (0 - 0 - (mu i * 0 - mu best * 0)) / INR m). field_paths. exact hm0.
+      - change (0 = (0 - 0 - (mu i * 0 - mu best * 0)) / INR m). cfield_paths. exact hm0.
       - change (sum_range (fun t => g t x) n + g n x
           = (sum_range (fun t => a t * f t x) n + a n * f n x
              - (sum_range (fun t => b t * f t x) n + b n * f n x)
@@ -163,32 +163,32 @@ Section Regret.
         rewrite IH. unfold g, c.
         assert (e : (a n - b n) / INR m * (f n x - mu (arm n))
                     = (a n * f n x - b n * f n x - (a n * mu (arm n) - b n * mu (arm n)))
-                      / INR m) by (field_paths; exact hm0).
-        rewrite e, pa, pb. field_paths. exact hm0. }
+                      / INR m) by (cfield_paths; exact hm0).
+        rewrite e, pa, pb. cfield_paths. exact hm0. }
     (* Since [i ≠ b], [c_t² = (1{arm t = i} + 1{arm t = b}) / m²]. *)
     assert (pc : forall t, c t * c t * 1 = (a t + b t) / (INR m * INR m)).
     { intro t. unfold c, a, b, ind.
       destruct (dec (arm t = i)) as [e1 | n1]; destruct (dec (arm t = best)) as [e2 | n2].
       - elim (hib (e1^ @ e2)).
-      - field_paths. exact hm0.
-      - field_paths. exact hm0.
-      - field_paths. exact hm0. }
+      - cfield_paths. exact hm0.
+      - cfield_paths. exact hm0.
+      - cfield_paths. exact hm0. }
     assert (sc : forall n, sum_range (fun t => c t * c t * 1) n
                            = (sum_range a n + sum_range b n) / (INR m * INR m)).
     { intro n. induction n as [| n IH].
-      - change (0 = (0 + 0) / (INR m * INR m)). field_paths. exact hm0.
+      - change (0 = (0 + 0) / (INR m * INR m)). cfield_paths. exact hm0.
       - change (sum_range (fun t => c t * c t * 1) n + c n * c n * 1
                 = (sum_range a n + a n + (sum_range b n + b n)) / (INR m * INR m)).
-        rewrite IH, pc. field_paths. exact hm0. }
+        rewrite IH, pc. cfield_paths. exact hm0. }
     assert (ha : sum_range a (m * S k)%nat = INR m) by exact (hcount i).
     assert (hb : sum_range b (m * S k)%nat = INR m) by exact (hcount best).
     assert (ef : (fun x => sum_range (fun t => g t x) (m * S k)%nat)
                  = (fun x => (explore_mean k arm f m i x - mu i)
                              - (explore_mean k arm f m best x - mu best))).
     { apply path_forall; intro x. rewrite sg, ha, hb. unfold explore_mean, a, b.
-      field_paths. exact hm0. }
+      cfield_paths. exact hm0. }
     assert (ep : sum_range (fun t => c t * c t * 1) (m * S k)%nat = 2 / INR m).
-    { rewrite sc, ha, hb. field_paths. exact hm0. }
+    { rewrite sc, ha, hb. cfield_paths. exact hm0. }
     rewrite ef, ep in hg. exact hg.
   Qed.
 

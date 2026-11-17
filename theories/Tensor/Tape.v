@@ -34,8 +34,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics.
-From Quince.Hierarchy Require Import FinSets FinSnoc Notations.
-From Quince.Reals Require Import Axioms Ring.
+From Quince.Hierarchy Require Import FinSets FinSnoc Notations CRingTactic.
+From Quince.Reals Require Import Axioms.
 From Quince.Algebra Require Import Module ModuleHom FreeModule.
 From Quince.LinearAlgebra Require Import DotProduct.
 From Quince.Analysis Require Import FrechetDerivative VecChainRule Gradient GradientProduct Exp.
@@ -85,21 +85,21 @@ Section Tape.
     assert (hL : IsModuleHom (R := R) L).
     { constructor.
       - intros u w. apply path_forall; intros [j | []]; cbn.
-        + change (0 = 0 + 0 :> R). ring_paths.
+        + change (0 = 0 + 0 :> R). cring_paths.
         + reflexivity.
       - intros r w. apply path_forall; intros [j | []]; cbn.
-        + change (0 = r * 0 :> R). ring_paths.
+        + change (0 = r * 0 :> R). cring_paths.
         + reflexivity. }
     pose proof (deriv_compose _ L x _ _ hp (deriv_linear L _)) as d2.
     pose proof (deriv_plus _ _ x _ _ (deriv_linear (fun v => fin_snoc v (dot 0 v)) x) d2) as d3.
     assert (hE : HasDerivativeAt (fun y => fin_snoc y (phi y)) x (fun v => fin_snoc v (dot g v))).
     { refine (transport (fun f => HasDerivativeAt f x _) _ (transport (HasDerivativeAt _ x) _ d3)).
       - apply path_forall; intro y; apply path_forall; intros [j | []]; cbn.
-        + change (y j + 0 = y j). ring_paths.
-        + change (dot 0 y + phi y = phi y). rewrite dot_zero_l. ring_paths.
+        + change (y j + 0 = y j). cring_paths.
+        + change (dot 0 y + phi y = phi y). rewrite dot_zero_l. cring_paths.
       - apply path_forall; intro v; apply path_forall; intros [j | []]; cbn.
-        + change (v j + 0 = v j). ring_paths.
-        + change (dot 0 v + dot g v = dot g v). rewrite dot_zero_l. ring_paths. }
+        + change (v j + 0 = v j). cring_paths.
+        + change (dot 0 v + dot g v = dot g v). rewrite dot_zero_l. cring_paths. }
     pose proof (deriv_compose _ (as_vec1 F) x _ _ hE hF) as d.
     refine (transport (HasDerivativeAt _ x) _ d).
     apply path_forall; intro v; apply path_vec1.
@@ -160,13 +160,13 @@ Section Tape.
   Proof.
     unfold tape_gradient. revert x a j.
     induction t as [k i | k s t' IH]; intros x a j.
-    - change (a * fbasis k i j = a * (1 * fbasis k i j)). ring_paths.
+    - change (a * fbasis k i j = a * (1 * fbasis k i j)). cring_paths.
     - set (y := fin_snoc x (sexpr_eval s x)).
       change (tape_backward t' y a (inl j) + sexpr_backward s x (tape_backward t' y a (inr tt)) j
               = a * (tape_backward t' y 1 (inl j)
                      + sexpr_backward s x (tape_backward t' y 1 (inr tt)) j)).
       rewrite (IH y a (inl j)), (IH y a (inr tt)), !sexpr_backward_seed.
-      ring_paths.
+      cring_paths.
   Qed.
 
   Theorem tape_gradient_correct {k : nat} (t : tape k) (x : fvec (R := R) k)
@@ -174,7 +174,7 @@ Section Tape.
   Proof.
     revert x. induction t as [k i | k s t' IH]; intro x.
     - refine (grad_gradient_ext _ x _ _ (fun j => _) (grad_coord i x)).
-      change (fbasis k i j = 1 * fbasis k i j). ring_paths.
+      change (fbasis k i j = 1 * fbasis k i j). cring_paths.
     - refine (grad_gradient_ext _ x _ _ (fun j => _)
                 (grad_fin_snoc_compose _ _ x _ _ (sexpr_gradient_correct s x) (IH _))).
       set (y := fin_snoc x (sexpr_eval s x)).

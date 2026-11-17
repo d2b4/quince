@@ -51,10 +51,9 @@
 
     License: MIT (this repository's LICENSE). *)
 
-From Stdlib Require Import Setoid Morphisms Ring Field.
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Notations RangeSum.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities MinMax Archimedean Abs.
+From Quince.Hierarchy Require Import Notations RangeSum CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities MinMax Archimedean Abs.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Rpower Integral.
 From Quince.Complexity Require Import Asymptotic AkraBazziExponent LeightonLemma LeightonLemma2
@@ -125,13 +124,13 @@ Section Perturbed.
     { pose proof (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ hc4)
         (Rmin_l (/ (2 * c4)) (m0 / (2 * Bmax)))) as e.
       assert (e2 : / (2 * c4) * c4 = 1 / 2).
-      { field_paths. split; apply Rlt_Req_neq'; first [exact Rlt_0_2 | exact hc4]. }
+      { cfield_paths. split; apply Rlt_neq; first [exact Rlt_0_2 | exact hc4]. }
       fold c5 in e. linarith. }
     assert (h63 : 2 ≤ c6 * c3).
     { pose proof (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ hc3)
         (Rmax_l (2 / c3) (2 * M0 / Bmin))) as e.
       assert (e2 : 2 / c3 * c3 = 2).
-      { field_paths. apply Rlt_Req_neq'. exact hc3. }
+      { cfield_paths. apply Rlt_neq. exact hc3. }
       fold c6 in e. linarith. }
     assert (hlow : forall z, x1 ≤ z -> c5 * (1 + phi z) * ab_bound p G z ≤ T z).
     { refine ((steps perturbed_lower_all) c4
@@ -153,8 +152,8 @@ Section Perturbed.
       pose proof (Rmult_le_compat_l _ _ _ hm2
         (ltac:(linarith) : 2 * ab_bound p G z ≤ 2 * Bmax)) as k4.
       assert (e : m0 / (2 * Bmax) * (2 * Bmax) = m0).
-      { field_paths. split; apply Rlt_Req_neq'; first [exact Rlt_0_2 | exact hBu]. }
-      assert (e' : c5 * 2 * ab_bound p G z = c5 * (2 * ab_bound p G z)) by ring_paths.
+      { cfield_paths. split; apply Rlt_neq; first [exact Rlt_0_2 | exact hBu]. }
+      assert (e' : c5 * 2 * ab_bound p G z = c5 * (2 * ab_bound p G z)) by cring_paths.
       linarith. }
     assert (hup : forall z, x1 ≤ z -> T z ≤ c6 * (1 - phi z) * ab_bound p G z).
     { refine ((steps perturbed_upper_all) c3
@@ -175,22 +174,22 @@ Section Perturbed.
       change (2 * M0 / Bmin * ((1 - phi z) * ab_bound p G z)
               ≤ c6 * ((1 - phi z) * ab_bound p G z)) in k3.
       assert (e : 2 * M0 / Bmin * (1 / 2 * Bmin) = M0).
-      { field_paths. repeat split; apply Rlt_Req_neq'; first [exact Rlt_0_2 | exact hBl]. }
+      { cfield_paths. repeat split; apply Rlt_neq; first [exact Rlt_0_2 | exact hBl]. }
       assert (e' : c6 * (1 - phi z) * ab_bound p G z = c6 * ((1 - phi z) * ab_bound p G z))
-        by ring_paths.
+        by cring_paths.
       linarith. }
     exists c5, c6. refine ((h5, h6), fun x hx => (_, _)).
     - destruct (hphi x hx) as [f0 f1].
       pose proof (Rmult_le_pos _ _ (Rlt_le_incl _ _ h5) (hBpos x ltac:(linarith))) as q.
       pose proof (Rmult_le_pos _ _ f0 q) as q'.
       assert (e : c5 * (1 + phi x) * ab_bound p G x
-                  = c5 * ab_bound p G x + phi x * (c5 * ab_bound p G x)) by ring_paths.
+                  = c5 * ab_bound p G x + phi x * (c5 * ab_bound p G x)) by cring_paths.
       pose proof (hlow x hx). linarith.
     - destruct (hphi x hx) as [f0 f1].
       pose proof (Rmult_le_pos _ _ (Rlt_le_incl _ _ h6) (hBpos x ltac:(linarith))) as q.
       pose proof (Rmult_le_pos _ _ f0 q) as q'.
       assert (e : c6 * (1 - phi x) * ab_bound p G x
-                  = c6 * ab_bound p G x - phi x * (c6 * ab_bound p G x)) by ring_paths.
+                  = c6 * ab_bound p G x - phi x * (c6 * ab_bound p G x)) by cring_paths.
       pose proof (hup x hx). linarith.
   Qed.
 
@@ -219,7 +218,7 @@ Section Perturbed.
       destruct (pos n hn) as [hn1 [hb ht]].
       rewrite (Rabs_pos_eq _ (Rlt_le_incl _ _ hb)), (Rabs_pos_eq _ (Rlt_le_incl _ _ ht)).
       refine (Rle_trans _ (/ c5 * (c5 * ab_bound p G (INR n))) _ (Rle_of_eq _ _ _) _).
-      + field_lra.
+      + cfield_lra.
       + exact (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ (Rinv_pos _ h5)) (fst (hB _ hn1))).
   Qed.
 

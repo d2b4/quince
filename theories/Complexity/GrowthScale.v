@@ -27,8 +27,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Notations.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle
+From Quince.Hierarchy Require Import Notations CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Positivity Derived Ring Order Inequalities Abs AbsTriangle
   Archimedean Pow.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Ln Rpower RealPower ExpPolyDecay.
@@ -51,7 +51,7 @@ Proof.
   pose proof (INR_le _ _ hn) as hkn.
   assert (hx : 0 < INR n) by linarith.
   rewrite !(Rabs_pos_eq _ (power_nonneg _ _)).
-  assert (eb : b = a + (b - a)) by ring_paths.
+  assert (eb : b = a + (b - a)) by cring_paths.
   rewrite eb, (power_plus _ _ _ hx).
   (* [n^(b-a) ≥ (ε^(-1/(b-a)))^(b-a) = 1/ε]. *)
   assert (h1 : / eps ≤ power (INR n) (b - a)).
@@ -77,7 +77,7 @@ Lemma ln_big_o_power (eps : R) (he : 0 < eps)
 Proof.
   refine (big_o_intro _ _ (/ eps) 1 (fun n hn => _)).
   pose proof (INR_le _ _ hn) as h1.
-  assert (e1 : INR 1 = 1) by (cbn; ring_paths).
+  assert (e1 : INR 1 = 1) by (cbn; cring_paths).
   rewrite e1 in h1.
   assert (hx : 0 < INR n) by linarith.
   pose proof (ln_le _ _ Rlt_0_1 h1) as hl. rewrite ln_1 in hl.
@@ -98,7 +98,7 @@ Lemma ln_little_o_power (eps : R) (he : 0 < eps)
 Proof.
   assert (h2 : 0 < eps / 2) by exact (Rmult_lt_0_compat _ _ he (Rinv_pos _ Rlt_0_2)).
   assert (h3 : eps / 2 < eps).
-  { assert (e : eps / 2 + eps / 2 = eps) by (field_paths; exact (Rlt_Req_neq' _ Rlt_0_2)).
+  { assert (e : eps / 2 + eps / 2 = eps) by (cfield_paths; repeat split; positivity).
     linarith. }
   exact (big_o_little_o_trans _ _ _ (ln_big_o_power _ h2) (power_little_o _ _ h3)).
 Qed.
@@ -148,11 +148,11 @@ Proof.
   pose proof (exp_ge_pow (INR n * ln a) k
                 (Rmult_le_pos _ _ (INR_nonneg _) (Rlt_le_incl _ _ hL))) as h.
   rewrite exp_nat_mult, (exp_ln _ ha0) in h.
-  assert (e : INR n * ln a / INR (S k) = INR n * (ln a / INR (S k))) by ring_paths.
+  assert (e : INR n * ln a / INR (S k) = INR n * (ln a / INR (S k))) by cring_paths.
   rewrite e, pow_mult_distrib in h.
   pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ (Rinv_pos _ hC)) h) as h2.
   refine (Rle_trans _ _ _ (Rle_of_eq _ _ _) h2).
-  field_paths. exact (Rlt_Req_neq' _ hC).
+  cfield_paths. repeat split; positivity.
 Qed.
 
 (** [n^k = o(aⁿ)] for [a > 1] (Corollary 14.7.4, natural exponents). *)
@@ -170,7 +170,7 @@ Proof.
   refine (big_o_little_o_trans _ _ _ _ (pow_little_o_exp k a ha) eps he).
   refine (big_o_intro _ _ 1 1 (fun n hn => _)).
   pose proof (INR_le _ _ hn) as h1.
-  assert (e1 : INR 1 = 1) by (cbn; ring_paths).
+  assert (e1 : INR 1 = 1) by (cbn; cring_paths).
   rewrite e1 in h1.
   assert (hx : 0 < INR n) by linarith.
   rewrite (Rabs_pos_eq _ (power_nonneg _ _)), (Rabs_pos_eq _ (pow_le _ _ (INR_nonneg _))),

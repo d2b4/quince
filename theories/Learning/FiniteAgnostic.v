@@ -28,8 +28,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Notations Subsets RangeSum.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs.
+From Quince.Hierarchy Require Import Notations Subsets RangeSum CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities Abs.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp Ln.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel Integrable.
@@ -54,7 +54,7 @@ Proof.
             (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ hN)
                (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ h2) he)) _).
   assert (e : N * ((1 + 1) * / ((1 + 1) * N / delta)) = delta)
-    by (field_paths; repeat split; apply Rlt_Req_neq'; assumption).
+    by (cfield_paths; repeat split; apply Rlt_neq; assumption).
   rewrite e. exact (Rle_refl _).
 Qed.
 
@@ -113,8 +113,8 @@ Section Agnostic.
     assert (w : hoeffding_width (fun _ => 0) (fun _ => 1) m = INR m).
     { unfold hoeffding_width.
       transitivity (sum_range (fun _ : nat => 1) m).
-      - apply ap011; [| reflexivity]. apply path_forall. intros k. ring_paths.
-      - rewrite sum_range_const, <- INR_of_nat. ring_paths. }
+      - apply ap011; [| reflexivity]. apply path_forall. intros k. cring_paths.
+      - rewrite sum_range_const, <- INR_of_nat. cring_paths. }
     assert (hw : 0 < hoeffding_width (fun _ => 0) (fun _ => 1) m) by (rewrite w; exact hm0).
     assert (ht : 0 ≤ INR m * eps) by exact (Rmult_le_pos _ _ (Rlt_le_incl _ _ hm0) he).
     pose (U := fun i => abs_ge_event (centred_sum P (F i) m) (INR m * eps)).
@@ -127,7 +127,7 @@ Section Agnostic.
       rewrite w.
       assert (e : - ((1 + 1) * (INR m * eps * (INR m * eps))) / INR m
                   = - ((1 + 1) * (INR m * (eps * eps))))
-        by (field_paths; apply Rlt_Req_neq'; exact hm0).
+        by (cfield_paths; apply Rlt_neq; exact hm0).
       rewrite e. exact (Rle_refl _).
     - intros x i hin nb.
       destruct (Rle_lt_dec (INR m * eps) (Rabs (centred_sum P (F i) m x))) as [hle | hlt].
@@ -136,15 +136,15 @@ Section Agnostic.
       + rewrite (centred_sum_loss i m x) in hlt.
         destruct (Rabs_def2 _ _ hlt) as [h1 h2].
         assert (e : emp_risk i m x - risk i = (emp_sum i m x - INR m * risk i) * / INR m)
-          by (unfold emp_risk; field_paths; apply Rlt_Req_neq'; exact hm0).
+          by (unfold emp_risk; cfield_paths; apply Rlt_neq; exact hm0).
         assert (hinv : 0 < / INR m) by exact (Rinv_pos _ hm0).
         assert (k : INR m * eps * / INR m = eps)
-          by (field_paths; apply Rlt_Req_neq'; exact hm0).
+          by (cfield_paths; apply Rlt_neq; exact hm0).
         rewrite e. apply Rabs_def1.
         * refine (Rlt_le_trans _ _ _ (Rmult_lt_compat_r _ _ _ hinv h1) _).
           rewrite k. exact (Rle_refl _).
         * assert (k' : - eps = - (INR m * eps) * / INR m)
-            by (field_paths; apply Rlt_Req_neq'; exact hm0).
+            by (cfield_paths; apply Rlt_neq; exact hm0).
           rewrite k'. exact (Rmult_lt_compat_r _ _ _ hinv h2).
   Qed.
 
@@ -162,7 +162,7 @@ Section Agnostic.
     destruct (Rabs_def2 _ _ (hrep i hin)) as [hi1 _].
     pose proof (hmin i hin) as hm.
     assert (h2 : eps / (1 + 1) + eps / (1 + 1) = eps)
-      by (field_paths; exact (Rlt_Req_neq' _ Rlt_0_2)).
+      by (cfield_paths; repeat split; positivity).
     linarith.
   Qed.
 
@@ -183,7 +183,7 @@ Section Agnostic.
     exists B. refine (mB, (_, _)).
     - assert (e : (1 + 1) * (INR m * (eps / (1 + 1) * (eps / (1 + 1))))
                   = INR m * (eps * eps) / (1 + 1))
-        by (field_paths; apply Rlt_Req_neq'; exact h2).
+        by (cfield_paths; apply Rlt_neq; exact h2).
       rewrite <- e. exact hB.
     - intros x j hj nb hmin.
       exact (erm_of_representative n (fun i => emp_risk i m x) risk eps
@@ -207,12 +207,12 @@ Section Agnostic.
     assert (hq : 0 < (1 + 1) * (eps * eps))
       by (apply Rmult_lt_0_compat; [exact Rlt_0_2 | exact (Rmult_lt_0_compat _ _ he he)]).
     assert (e : (1 + 1) * (INR m * (eps * eps)) = INR m * ((1 + 1) * (eps * eps)))
-      by ring_paths.
+      by cring_paths.
     rewrite e.
     assert (e2 : ln ((1 + 1) * INR (S n) / delta)
                  = ln ((1 + 1) * INR (S n) / delta) / ((1 + 1) * (eps * eps))
                    * ((1 + 1) * (eps * eps)))
-      by (field_paths; repeat split; apply Rlt_Req_neq'; first [exact he | exact Rlt_0_2]).
+      by (cfield_paths; repeat split; apply Rlt_neq; first [exact he | exact Rlt_0_2]).
     rewrite e2. exact (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ hq) hmc).
   Qed.
 
@@ -232,12 +232,12 @@ Section Agnostic.
     assert (hq : 0 < eps * eps / (1 + 1))
       by (apply Rdiv_pos; [exact (Rmult_lt_0_compat _ _ he he) | exact Rlt_0_2]).
     assert (e : INR m * (eps * eps) / (1 + 1) = INR m * (eps * eps / (1 + 1)))
-      by (field_paths; exact (Rlt_Req_neq' _ Rlt_0_2)).
+      by (cfield_paths; repeat split; positivity).
     rewrite e.
     assert (e2 : ln ((1 + 1) * INR (S n) / delta)
                  = (1 + 1) * ln ((1 + 1) * INR (S n) / delta) / (eps * eps)
                    * (eps * eps / (1 + 1)))
-      by (field_paths; repeat split; apply Rlt_Req_neq'; first [exact he | exact Rlt_0_2]).
+      by (cfield_paths; repeat split; apply Rlt_neq; first [exact he | exact Rlt_0_2]).
     rewrite e2. exact (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ hq) hmc).
   Qed.
 

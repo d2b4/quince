@@ -32,10 +32,9 @@
 
     License: MIT (this repository's LICENSE). *)
 
-From Stdlib Require Import Setoid Morphisms Ring Field.
 From HoTT Require Import Basics Types Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Notations.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities MinMax Archimedean.
+From Quince.Hierarchy Require Import Notations CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities MinMax Archimedean.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp Ln Rpower Integral IntegralLinear.
 
@@ -77,12 +76,12 @@ Proof. rewrite Rplus_opp_l. exact (Rpower_O b). Qed.
 
 Example leighton_c3_neg1 (b c1 : R) : leighton_c3 b (-1) c1 = (1 - b) * c1.
 Proof.
-  unfold leighton_c3. rewrite Rpower_neg1_plus1, (Rmax_left 1 1 (Rle_refl 1)). field_paths. exact Req_1_neq_0.
+  unfold leighton_c3. rewrite Rpower_neg1_plus1, (Rmax_left 1 1 (Rle_refl 1)). cfield_paths.
 Qed.
 
 Example leighton_c4_neg1 (b c2 : R) : leighton_c4 b (-1) c2 = (1 - b) * c2.
 Proof.
-  unfold leighton_c4. rewrite Rpower_neg1_plus1, (Rmin_left 1 1 (Rle_refl 1)). field_paths. exact Req_1_neq_0.
+  unfold leighton_c4. rewrite Rpower_neg1_plus1, (Rmin_left 1 1 (Rle_refl 1)). cfield_paths.
 Qed.
 
 (** * 2. Powers over the window *)
@@ -98,7 +97,7 @@ Proof.
   pose proof (ln_le _ _ hbx hl) as h1. pose proof (ln_le _ _ hu hr) as h2.
   rewrite (ln_mult _ _ hb hx) in h1.
   assert (ex : Rpower x q * Rpower b q = exp (q * (ln b + ln x))).
-  { rewrite !Rpower_unfold, <- exp_plus. apply ap. ring_paths. }
+  { rewrite !Rpower_unfold, <- exp_plus. apply ap. cring_paths. }
   pose proof (Rpower_pos x q) as hxq.
   rewrite (Rpower_unfold u q).
   destruct (Rle_lt_dec 0 q) as [hq | hq].
@@ -174,8 +173,8 @@ Proof.
   rewrite (Rpower_plus p 1 x), (Rpower_1 x hx0) in lo', hi'.
   unfold leighton_c3, leighton_c4.
   split.
-  - refine (Rle_trans _ _ _ (Rle_of_eq _ _ _) lo'). field_lra.
-  - refine (Rle_trans _ _ _ hi' (Rle_of_eq _ _ _)). field_lra.
+  - refine (Rle_trans _ _ _ (Rle_of_eq _ _ _) lo'). cfield_lra.
+  - refine (Rle_trans _ _ _ hi' (Rle_of_eq _ _ _)). cfield_lra.
 Qed.
 
 (** * 4. Uniform constants *)
@@ -236,10 +235,10 @@ Example leighton_tight (b x : R) (hx : 0 < x)
   : Rpower x (-1) * RiemannInt _ _ _ pr = 1 - b.
 Proof.
   assert (e : forall y, 1 / Rpower y (-1 + 1) = 1).
-  { intro y. rewrite Rpower_neg1_plus1. field_paths. exact Req_1_neq_0. }
+  { intro y. rewrite Rpower_neg1_plus1. cfield_paths. }
   rewrite (RiemannInt_ext _ (fun _ => 1) _ _ pr
     (Riemann_integrable_const 1 _ _ (integrable_le _ _ _ pr)) e), RiemannInt_const.
   pose proof (Rpower_pred x 0 hx) as h. rewrite Rpower_O, Rplus_0_l in h.
-  transitivity ((Rpower x (-1) * x) * (1 - b)); [ring_paths |].
-  rewrite <- h. ring_paths.
+  transitivity ((Rpower x (-1) * x) * (1 - b)); [cring_paths |].
+  rewrite <- h. cring_paths.
 Qed.

@@ -28,8 +28,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets RangeSum Notations.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities
+From Quince.Hierarchy Require Import FinSets RangeSum Notations CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities
   Archimedean.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp Ln Sqrt HoeffdingBound.
@@ -52,18 +52,18 @@ Proof.
   { apply sum_fin_nonneg. intro i. exact (Rmult_le_pos _ _ (hp i) (fst (hy i))). }
   assert (hmu1 : mu ≤ 1).
   { rewrite <- hs. apply sum_fin_le. intro i.
-    refine (Rle_rewrite_r (y := p i * 1) _ _); [ring_paths |].
+    refine (Rle_rewrite_r (y := p i * 1) _ _); [cring_paths |].
     exact (Rmult_le_compat_l _ _ _ (hp i) (snd (hy i))). }
   (* The chord on [[0, 1]]: [e^{η y} ≤ 1 + y (e^η - 1)], averaged. *)
   assert (hc : forall i, p i * exp (eta * y i) ≤ p i + (p i * y i) * (exp eta - 1)).
   { intro i. pose proof (exp_chord eta 0 1 (y i) Rlt_0_1 (fst (hy i)) (snd (hy i))) as c.
-    assert (e0 : exp (eta * 0) = 1) by (refine (ap exp _ @ exp_0); ring_paths).
-    assert (e1 : exp (eta * 1) = exp eta) by (apply ap; ring_paths).
+    assert (e0 : exp (eta * 0) = 1) by (refine (ap exp _ @ exp_0); cring_paths).
+    assert (e1 : exp (eta * 1) = exp eta) by (apply ap; cring_paths).
     rewrite e0, e1 in c.
     assert (z : ((1 - y i) * 1 + (y i - 0) * exp eta) / (1 - 0) = 1 + y i * (exp eta - 1)).
-    { field_paths. apply Rlt_Req_neq'. refine (Rlt_rewrite_r _ Rlt_0_1). reflexivity. }
+    { cfield_paths. apply Rlt_neq. refine (Rlt_rewrite_r _ Rlt_0_1). cring_paths. }
     rewrite z in c.
-    refine (Rle_rewrite_r _ (Rmult_le_compat_l _ _ _ (hp i) c)). ring_paths. }
+    refine (Rle_rewrite_r _ (Rmult_le_compat_l _ _ _ (hp i) c)). cring_paths. }
   assert (h1 : sum_fin k (fun i => p i * exp (eta * y i)) ≤ 1 + mu * (exp eta - 1)).
   { refine (Rle_trans _ _ _ (sum_fin_le _ _ _ hc) _).
     rewrite sum_fin_plus, <- sum_fin_mult_r, hs. exact (Rle_refl _). }
@@ -73,19 +73,19 @@ Proof.
   pose proof (hoeffding_chord eta (- mu) (1 - mu) hab ltac:(linarith) ltac:(linarith)) as c.
   assert (zl : ((1 - mu) * exp (eta * - mu) - - mu * exp (eta * (1 - mu))) / (1 - mu - - mu)
                = exp (- (eta * mu)) * (1 + mu * (exp eta - 1))).
-  { assert (ea : exp (eta * - mu) = exp (- (eta * mu))) by (apply ap; ring_paths).
+  { assert (ea : exp (eta * - mu) = exp (- (eta * mu))) by (apply ap; cring_paths).
     assert (eb : exp (eta * (1 - mu)) = exp (- (eta * mu)) * exp eta)
-      by (rewrite <- exp_plus; apply ap; ring_paths).
-    rewrite ea, eb. field_paths. apply Rlt_Req_neq'.
+      by (rewrite <- exp_plus; apply ap; cring_paths).
+    rewrite ea, eb. cfield_paths. apply Rlt_neq.
     change (0 < 1 - mu - - mu); linarith. }
   assert (zr : eta * eta * ((1 - mu - - mu) * (1 - mu - - mu)) / (2 * 4) = eta * eta / (2 * 4))
-    by ring_paths.
+    by cring_paths.
   rewrite zl, zr in c.
   rewrite (exp_plus (eta * mu) (eta * eta / (2 * 4))).
   refine (Rle_rewrite_l _ (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ (exp_pos (eta * mu))) c)).
   pose proof (exp_mult_opp (eta * mu)) as m.
-  transitivity (exp (eta * mu) * exp (- (eta * mu)) * (1 + mu * (exp eta - 1))); [ring_paths |].
-  rewrite m. ring_paths.
+  transitivity (exp (eta * mu) * exp (- (eta * mu)) * (1 + mu * (exp eta - 1))); [cring_paths |].
+  rewrite m. cring_paths.
 Qed.
 
 (** * 2. Hedge: cumulative rewards, the potential, the weights *)
@@ -114,15 +114,15 @@ End Hedge.
 (** One expert who always earns [1]: over two rounds it has earned [2]. *)
 Example cum_ones : cum 1 (fun _ _ => 1) 2 (inr tt) = 2.
 Proof.
-  cbn. ring_paths.
+  cbn. cring_paths.
 Qed.
 
 (** Before any round, the potential of [k] experts is [k]. *)
 Example potential_start (eta : R) : potential 2 (fun _ _ => 1) eta 0 = 2.
 Proof.
   change (0 + exp (eta * 0) + exp (eta * 0) = 2).
-  assert (e : exp (eta * 0) = 1) by (refine (ap exp _ @ exp_0); ring_paths).
-  rewrite e. ring_paths.
+  assert (e : exp (eta * 0) = 1) by (refine (ap exp _ @ exp_0); cring_paths).
+  rewrite e. cring_paths.
 Qed.
 
 (** With one expert, Hedge puts all its weight on it. *)
@@ -131,8 +131,8 @@ Proof.
   unfold hedge_weight.
   assert (e : potential 1 (fun _ _ => 1) eta t = exp (eta * cum 1 (fun _ _ => 1) t (inr tt))).
   { change (0 + exp (eta * cum 1 (fun _ _ => 1) t (inr tt))
-            = exp (eta * cum 1 (fun _ _ => 1) t (inr tt))). ring_paths. }
-  rewrite e. field_paths. exact (Rlt_Req_neq' _ (exp_pos _)).
+            = exp (eta * cum 1 (fun _ _ => 1) t (inr tt))). cring_paths. }
+  rewrite e. cfield_paths. exact (Rlt_neq _ (exp_pos _)).
 Qed.
 
 (** And so earns what it earns: [2] over two rounds. *)
@@ -140,7 +140,7 @@ Example hedge_reward_one (eta : R) : hedge_reward 1 (fun _ _ => 1) eta 2 = 2.
 Proof.
   change (0 + (0 + hedge_weight 1 (fun _ _ => 1) eta 0 (inr tt) * 1)
           + (0 + hedge_weight 1 (fun _ _ => 1) eta 1 (inr tt) * 1) = 2).
-  rewrite !hedge_weight_one. ring_paths.
+  rewrite !hedge_weight_one. cring_paths.
 Qed.
 
 (** * 3. The potential telescopes *)
@@ -169,7 +169,7 @@ Section Regret.
   Proof.
     unfold hedge_weight. rewrite <- sum_fin_mult_r.
     pose proof (potential_pos eta t) as hp. unfold potential in *.
-    field_paths. exact (Rlt_Req_neq' _ hp).
+    cfield_paths. repeat split; positivity.
   Qed.
 
   (** [W_{t+1} = W_t Σ_i P_ti e^{η x_ti}]. *)
@@ -182,8 +182,8 @@ Section Regret.
     unfold hedge_weight.
     assert (e : exp (eta * cum k x t.+1 i) = exp (eta * cum k x t i) * exp (eta * x t i)).
     { rewrite <- exp_plus. apply ap.
-      change (eta * (cum k x t i + x t i) = eta * cum k x t i + eta * x t i). ring_paths. }
-    rewrite e. field_paths. exact (Rlt_Req_neq' _ hp).
+      change (eta * (cum k x t i + x t i) = eta * cum k x t i + eta * x t i). cring_paths. }
+    rewrite e. cfield_paths. repeat split; positivity.
   Qed.
 
   (** [ln W_n ≤ ln k + η Σ_t ⟨P_t, x_t⟩ + n η² / 8]. *)
@@ -197,9 +197,9 @@ Section Regret.
       { unfold potential.
         rewrite INR_of_nat, <- (Rmult_1_r (OrderedRing.of_nat k)), <- sum_fin_const.
         apply sum_fin_ext; intro i. refine (ap exp _ @ exp_0).
-        change (eta * 0 = 0). ring_paths. }
+        change (eta * 0 = 0). cring_paths. }
       rewrite e. change (ln (INR k) ≤ ln (INR k) + eta * 0 + 0 * (eta * eta) / (2 * 4)).
-      refine (Rle_rewrite_r _ (Rle_refl _)). ring_paths.
+      refine (Rle_rewrite_r _ (Rle_refl _)). cring_paths.
     - (* [ln W_{n+1} = ln W_n + ln Z], and Hoeffding's lemma bounds [Z]. *)
       set (P := hedge_weight k x eta n).
       set (Z := sum_fin k (fun i => P i * exp (eta * x n i))).
@@ -208,7 +208,7 @@ Section Regret.
         by exact (potential_step eta n).
       assert (hZ : 0 < Z).
       { assert (e : Z = potential k x eta n.+1 / potential k x eta n).
-        { rewrite es. field_paths. exact (Rlt_Req_neq' _ hW). }
+        { rewrite es. cfield_paths. repeat split; positivity. }
         rewrite e. exact (Rmult_lt_0_compat _ _ hW1 (Rinv_pos _ hW)). }
       assert (hh : Z ≤ exp (eta * sum_fin k (fun i => P i * x n i) + eta * eta / (2 * 4)))
         by exact (hoeffding_weights k P (x n) (hedge_weight_nonneg eta n)
@@ -223,7 +223,7 @@ Section Regret.
       assert (e : ln (INR k) + eta * (hedge_reward k x eta n + sum_fin k (fun i => P i * x n i))
           + (1 + INR n) * (eta * eta) / (2 * 4)
           = (ln (INR k) + eta * hedge_reward k x eta n + INR n * (eta * eta) / (2 * 4))
-            + (eta * sum_fin k (fun i => P i * x n i) + eta * eta / (2 * 4))) by ring_paths.
+            + (eta * sum_fin k (fun i => P i * x n i) + eta * eta / (2 * 4))) by cring_paths.
       rewrite e. exact (Rplus_le_compat _ _ _ _ IH hl).
   Qed.
 
@@ -246,13 +246,12 @@ Section Regret.
     pose proof (ln_potential_le eta n) as b.
     set (S := cum k x n i) in *. set (G := hedge_reward k x eta n) in *.
     assert (c : eta * (S - G) ≤ ln (INR k) + INR n * (eta * eta) / (2 * 4)).
-    { refine (Rle_rewrite_l (x := eta * S - eta * G) _ _); [ring_paths |]. linarith. }
+    { refine (Rle_rewrite_l (x := eta * S - eta * G) _ _); [cring_paths |]. linarith. }
     pose proof (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ (Rinv_pos _ he)) c) as d.
-    assert (e1 : eta * (S - G) * / eta = S - G) by (field_paths; exact (Rlt_Req_neq' _ he)).
+    assert (e1 : eta * (S - G) * / eta = S - G) by (cfield_paths; repeat split; positivity).
     assert (e2 : (ln (INR k) + INR n * (eta * eta) / (2 * 4)) * / eta
                  = ln (INR k) / eta + eta * INR n / (2 * 4)).
-    { field_paths. split; apply Rlt_Req_neq';
-        [exact (Rmult_lt_0_compat _ _ Rlt_0_2 (Rmult_lt_0_compat _ _ Rlt_0_2 Rlt_0_2)) | exact he]. }
+    { cfield_paths. repeat split; first [exact (Rlt_neq _ he) | positivity]. }
     rewrite e1, e2 in d. exact d.
   Qed.
 
@@ -264,13 +263,13 @@ Section Regret.
   Proof.
     assert (h8 : 0 < 2 * 4) by linarith.
     assert (h4 : 0 < 4) by linarith.
-    (* [field_paths] states its side conditions on unfolded numerals. *)
+    (* [cfield_paths] states its side conditions on unfolded numerals. *)
     pose proof (Rmult_lt_0_compat _ _ Rlt_0_2 Rlt_0_2) as h4r.
     pose proof (Rmult_lt_0_compat _ _ Rlt_0_2 h4r) as h8r.
     set (L := ln (INR k)). set (N := INR n).
     assert (hL : 0 < L).
     { unfold L. rewrite <- ln_1. apply ln_increasing; [exact Rlt_0_1 |].
-      refine (Rlt_rewrite_l (x := INR 1) _ (INR_lt _ _ hk2)). change (1 + 0 = 1). ring_paths. }
+      refine (Rlt_rewrite_l (x := INR 1) _ (INR_lt _ _ hk2)). change (1 + 0 = 1). cring_paths. }
     assert (hN : 0 < N) by exact (INR_pos _ hn).
     assert (hq0 : 0 < 2 * 4 * L / N)
       by exact (Rmult_lt_0_compat _ _ (Rmult_lt_0_compat _ _ h8 hL) (Rinv_pos _ hN)).
@@ -279,18 +278,18 @@ Section Regret.
     assert (hqq : q * q = 2 * 4 * L / N) by exact (sqrt_sqrt _ (Rlt_le_incl _ _ hq0)).
     (* [η² = 8 L / N], so [L / η = η N / 8] and the bound is [η N / 4]. *)
     assert (eL : L = q * q * N / (2 * 4)).
-    { rewrite hqq. field_paths. split; apply Rlt_Req_neq'; assumption. }
+    { rewrite hqq. cfield_paths. repeat split; first [positivity | apply Rlt_neq; assumption]. }
     assert (es : sqrt (N * L / 2) = q * N / 4).
     { apply sqrt_unique.
       - exact (Rlt_le_incl _ _
                  (Rmult_lt_0_compat _ _ (Rmult_lt_0_compat _ _ hq hN) (Rinv_pos _ h4))).
-      - rewrite eL. field_paths.
-        repeat split; apply Rlt_Req_neq'; first [assumption | exact Rlt_0_2]. }
+      - rewrite eL. cfield_paths.
+        repeat split; apply Rlt_neq; first [assumption | exact Rlt_0_2]. }
     rewrite es.
     refine (Rle_trans _ _ _ (hedge_regret q hq n i) _).
     refine (Rle_rewrite_l _ (Rle_refl _)).
     change ((q * N) / 4 = L / q + (q * N) / (2 * 4)). rewrite eL.
-    field_paths. repeat split; apply Rlt_Req_neq'; first [assumption | exact Rlt_0_2].
+    cfield_paths. repeat split; apply Rlt_neq; first [assumption | exact Rlt_0_2].
   Qed.
 
 End Regret.

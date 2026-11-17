@@ -158,7 +158,11 @@ side goals `t <> 0` with `positivity` in 27 files; `Fourier/`,
 `Optimization/`, `Functional/` and `Experiments/` likewise (2026-11-17:
 60 files had called `ring_paths`, `field_paths` or `field_lra`, none a
 Stdlib module), keeping `Reals/Ring` in 6 files of `Fourier/` for
-`Rinv_l_left`; the other layers above `Analysis/` remain);
+`Rinv_l_left`; `Learning/`, `Tensor/` and `Complexity/` likewise
+(2026-11-17: 66 files had called `ring_paths`, `field_paths` or
+`field_lra`, and 10 of `Complexity/` imported Stdlib modules), keeping
+`Reals/Ring` in 2 files of `Complexity/` for `Rinv_l_left` and
+`Rmult_plus_distr_r`; `MDP/` and `Differential/` remain);
 (4) delete the
 `Prop` parts of `Reals/Ring`, `Reals/Order`, `Numbers/RationalsTactic`,
 `Numbers/IntRing` and `Numbers/DecFieldTactic` once nothing uses them;

@@ -30,8 +30,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets RangeSum Notations.
-From Quince.Reals Require Import Axioms Ring.
+From Quince.Hierarchy Require Import FinSets RangeSum Notations CRingTactic.
+From Quince.Reals Require Import Axioms.
 From Quince.Combinatorics Require Import FiniteSumRing ListSum.
 From Quince.Measure Require Import SigmaAlgebra Integrable IntegralLinear.
 From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation VarianceSum.
@@ -127,7 +127,7 @@ Section Decomposition.
   Proof.
     rewrite stack_expected_reward, <- expect_run_counts_sum.
     rewrite (sum_fin_mult_r (mu best)), sum_fin_minus.
-    apply sum_fin_ext; intro i. unfold gap. ring_paths.
+    apply sum_fin_ext; intro i. unfold gap. cring_paths.
   Qed.
 
 End Decomposition.
@@ -147,4 +147,4 @@ Qed.
 (** One arm whose [s]-th reward is [1]: the first [n] rounds pay [n]. *)
 Example run_total_ones {X : Type} (ch : X -> nat -> (Fin 1 -> nat) -> Fin 1) (x : X)
   : run_total (fun _ _ => 1) (fun _ s => s) ch 2 x = 1 + 1.
-Proof. unfold run_total, stack_reward. change (0 + 1 + 1 = 1 + 1). ring_paths. Qed.
+Proof. unfold run_total, stack_reward. change (0 + 1 + 1 = 1 + 1). cring_paths. Qed.

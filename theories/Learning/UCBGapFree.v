@@ -26,8 +26,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets Notations.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Archimedean.
+From Quince.Hierarchy Require Import FinSets Notations CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Archimedean.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Ln Sqrt.
 From Quince.Combinatorics Require Import FiniteSum FiniteSumRing ListSum.
@@ -40,10 +40,10 @@ Local Open Scope hierarchy_scope.
 
 #[local] Existing Instance measurable_R.
 
-(** The side conditions [field_paths] leaves: numerals and the named
+(** The side conditions [cfield_paths] leaves: numerals and the named
     nonzero hypotheses. *)
 Local Ltac nonzero :=
-  repeat split; try assumption; apply Rlt_Req_neq';
+  repeat split; try assumption; apply Rlt_neq;
   repeat first [apply Rmult_lt_0_compat | apply Rplus_lt_0_compat];
   first [exact Rlt_0_1 | assumption].
 
@@ -116,7 +116,7 @@ Section GapFree.
     refine (Rle_rewrite_l
               (x := INR n * D + INR (S k) * (4 * 4 * ln (INR n) / D)
                     + 3 * sum_fin (S k) (gap mu best)) _ (Rle_refl _)).
-    ring_paths.
+    cring_paths.
   Qed.
 
   (** * 2. Theorem 7.2, for the pseudo-regret *)
@@ -144,15 +144,15 @@ Section GapFree.
     assert (hD : 0 < D).
     { apply Rmult_lt_0_compat; [apply Rmult_lt_0_compat; assumption | exact (Rinv_pos _ hN0)]. }
     refine (Rle_trans _ _ _ (ucb_regret_threshold n hn D hD) _).
-    pose proof (Rlt_Req_neq' _ hN0) as hN0'. pose proof (Rlt_Req_neq' _ hs0) as hs0'.
-    assert (e1 : N * D = 4 * s) by (unfold D; field_paths; exact hN0').
+    pose proof (Rlt_neq _ hN0) as hN0'. pose proof (Rlt_neq _ hs0) as hs0'.
+    assert (e1 : N * D = 4 * s) by (unfold D; cfield_paths; exact hN0').
     assert (e2 : K * (4 * 4 * L / D) = 4 * s).
     { unfold D. refine (_ @ (_ : 4 * (N * K * L) / s = 4 * s)).
-      - field_paths. nonzero.
-      - rewrite <- hss. field_paths. exact hs0'. }
+      - cfield_paths. nonzero.
+      - rewrite <- hss. cfield_paths. exact hs0'. }
     rewrite e1, e2.
     refine (Rle_rewrite_l (x := 8 * s + 3 * sum_fin (S k) (gap mu best)) _ (Rle_refl _)).
-    ring_paths.
+    cring_paths.
   Qed.
 
 End GapFree.

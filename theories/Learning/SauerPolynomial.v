@@ -20,9 +20,9 @@
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets Notations Ring
-  RangeSum Power.
+  RangeSum Power CRingTactic CFieldTactic.
 From Quince.Combinatorics Require Import BinomialCoefficient Binomial PatternCount.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Sum Pow
+From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities Sum Pow
   Archimedean.
 From Quince.Analysis Require Import Exp ExpPolyDecay.
 From Quince.Learning Require Import VcDimension.
@@ -51,7 +51,7 @@ Proof.
   2: exact iscommutativemonoid_mult_iscommutativering.
   refine (sum_eq _ _ m (fun i _ => _)).
   unfold binom_term, pow. rewrite INR_of_nat.
-  rewrite (pow_1_l (m - i)%nat : npow 1 (m - i) = 1). ring_paths.
+  rewrite (pow_1_l (m - i)%nat : npow 1 (m - i) = 1). cring_paths.
 Qed.
 
 (** Lemma A.5, for [0 < d <= m]. *)
@@ -67,7 +67,7 @@ Proof.
   { refine (Rle_trans _ (INR m / INR m) _ _ _).
     - exact (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ (Rinv_pos _ hm0)) (INR_le d m hm)).
     - refine (Rle_rewrite_r (_ : INR m / INR m = 1) (Rle_refl _)).
-      field_paths. exact (Rlt_Req_neq' _ hm0). }
+      cfield_paths. repeat split; positivity. }
   assert (key : pow x d * INR (@sum_range nat nat_add O (nat_choose m) (S d))
                 ≤ pow (exp 1) d).
   { rewrite INR_sum_nat, sum_range_mult_l.
@@ -86,13 +86,12 @@ Proof.
         * rewrite (Rplus_comm x 1). exact (exp_ineq1_le x).
       + rewrite <- exp_nat_mult, <- (exp_nat_mult d 1).
         refine (Rle_rewrite_r (ap exp (_ : INR m * x = INR d * 1)) (Rle_refl _)).
-        unfold x. field_paths. exact (Rlt_Req_neq' _ hm0). }
+        unfold x. cfield_paths. repeat split; positivity. }
   apply (Rmult_le_reg_r _ _ (pow x d) (pow_lt _ _ hx0)).
   rewrite <- pow_mult_distrib.
   rewrite (Rmult_comm (INR (@sum_range nat nat_add O (nat_choose m) (S d)))).
   refine (Rle_rewrite_r (ap (fun y => pow y d) _) key).
-  unfold x. field_paths.
-  split; [exact (Rlt_Req_neq' _ hm0) | exact (Rlt_Req_neq' _ hd0)].
+  unfold x. cfield_paths. repeat split; positivity.
 Qed.
 
 (** * 2. The growth of a class of finite VC dimension *)

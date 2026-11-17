@@ -33,10 +33,9 @@
 
     License: MIT (this repository's LICENSE). *)
 
-From Stdlib Require Import Setoid Morphisms Ring Field.
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations RangeSum.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Archimedean.
+From Quince.Hierarchy Require Import Operations Notations RangeSum CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Archimedean.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Ln Rpower Integral NatRound.
 From Quince.Complexity Require Import Asymptotic AkraBazziExponent LeightonLemma AkraBazzi
@@ -114,16 +113,16 @@ Section Rounded.
       destruct (hrb i hi) as [r1 _]. destruct (hrc i hi) as [r2 _].
       assert (q1 : 2 < mb * x).
       { refine (Rle_lt_trans _ (mb * (2 / mb)) _ (Rle_of_eq _ _ _) _).
-        - field_lra.
+        - cfield_lra.
         - refine (Rmult_lt_compat_l _ _ _ hmb _). linarith. }
       assert (q2 : 2 < mc * x).
       { refine (Rle_lt_trans _ (mc * (2 / mc)) _ (Rle_of_eq _ _ _) _).
-        - field_lra.
+        - cfield_lra.
         - refine (Rmult_lt_compat_l _ _ _ hmc _). linarith. }
       pose proof (Rmult_le_compat_r _ _ _ (ltac:(linarith) : 0 ≤ x) r1) as q3.
       pose proof (Rmult_le_compat_r _ _ _ (ltac:(linarith) : 0 ≤ x) r2) as q4.
       destruct (hr (b i * x) ltac:(linarith)) as [s1 s2].
-      assert (e : (1 - b i) * x = x - b i * x) by ring_paths.
+      assert (e : (1 - b i) * x = x - b i * x) by cring_paths.
       split; linarith. }
     assert (hN1' : 1 ≤ INR N) by linarith.
     refine (Trunc_rec _ (ab_g_bounded p g (INR N) (hint (INR N) hN1'))).
@@ -139,7 +138,7 @@ Section Rounded.
     pose (Tt := ab_extend N).
     pose (h := fun i x => INR (r (b i * x)) - b i * x).
     assert (hbx : forall i x, b i * x + h i x = INR (r (b i * x)))
-      by (intros; unfold h; ring_paths).
+      by (intros; unfold h; cring_paths).
     assert (hTr : forall x, INR N < x
       -> Tt x = sum_range (fun i => a i * Tt (b i * x + h i x)) k + g x).
     { intros x hx. unfold Tt at 1, ab_extend.

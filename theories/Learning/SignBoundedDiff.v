@@ -31,8 +31,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets Notations.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle
+From Quince.Hierarchy Require Import FinSets Notations CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities Abs AbsTriangle
   Archimedean.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import Module FreeModule.
@@ -114,7 +114,7 @@ Section Mgf.
       { refine (_ @ expect_const (sign_space 0) (Z s0)). apply ap, path_forall; exact eZ. }
       refine (Rle_rewrite_l (x := expect (sign_space 0)
                 (fun _ => exp (lam * lam * sum_fin 0 (fun k : Fin 0 => c k * c k) / 8))) _ _).
-      { apply ap, path_forall; intro s. symmetry. apply ap. rewrite eE, (eZ s). cbn. ring_paths. }
+      { apply ap, path_forall; intro s. symmetry. apply ap. rewrite eE, (eZ s). cbn. cring_paths. }
       rewrite expect_const. exact (Rle_refl _).
     - (* Average over the last sign, then use the bound for [m] signs. *)
       assert (h8 : (0 : R) < 8) by linarith.
@@ -131,22 +131,21 @@ Section Mgf.
         set (d := lam * ((a - b) / 2)).
         assert (ea : exp (lam * (a - mu)) = exp (lam * (Z' t - mu)) * exp d).
         { rewrite <- exp_plus. apply ap. unfold Z', avg_last, d. fold a b.
-          field_paths. exact (Rlt_Req_neq' _ Rlt_0_2). }
+          cfield_paths. repeat split; positivity. }
         assert (eb : exp (lam * (b - mu)) = exp (lam * (Z' t - mu)) * exp (- d)).
         { rewrite <- exp_plus. apply ap. unfold Z', avg_last, d. fold a b.
-          field_paths. exact (Rlt_Req_neq' _ Rlt_0_2). }
+          cfield_paths. repeat split; positivity. }
         rewrite ea, eb.
         assert (hab : (a - b) * (a - b) ≤ cl * cl)
           by exact (sq_le_of_abs_le _ _ (hZ (inr tt) _ _ (agree_off_last t))).
         assert (hd : d * d / 2 ≤ lam * lam * (cl * cl) / 8).
         { assert (e : d * d / 2 = lam * lam * ((a - b) * (a - b)) / 8).
-          { unfold d. field_paths.
-            split; apply Rlt_Req_neq'; [exact (Rmult_lt_0_compat _ _ Rlt_0_2 (Rmult_lt_0_compat _ _ Rlt_0_2 Rlt_0_2)) | exact Rlt_0_2]. }
+          { unfold d. cfield_paths. repeat split; positivity. }
           rewrite e. apply Rmult_le_compat_r; [exact (Rlt_le_incl _ _ (Rinv_pos _ h8)) |].
           apply Rmult_le_compat_l; [exact (Rle_0_sqr lam) | exact hab]. }
         (* [cosh d ≤ e^{d²/2}]. *)
         refine (Rle_rewrite_l (x := exp (lam * (Z' t - mu)) * ((exp d + exp (- d)) / 2)) _ _).
-        { ring_paths. }
+        { cring_paths. }
         rewrite (Rmult_comm K).
         apply Rmult_le_compat_l; [exact (Rlt_le_incl _ _ (exp_pos _)) |].
         exact (Rle_trans _ _ _ (cosh_le_exp d) (exp_le _ _ hd)). }
@@ -159,7 +158,7 @@ Section Mgf.
       unfold K. rewrite <- exp_plus. apply exp_le.
       change (sum_fin (S m) (fun k => c k * c k))
         with (sum_fin m (fun k => c (inl k) * c (inl k)) + cl * cl).
-      refine (Rle_rewrite_r _ (Rle_refl _)). ring_paths.
+      refine (Rle_rewrite_r _ (Rle_refl _)). cring_paths.
   Qed.
 
 End Mgf.
@@ -174,7 +173,7 @@ Proof.
   rewrite (signed_sum_pick k s a), (signed_sum_pick k s' a).
   assert (e : signed_rest k s a = signed_rest k s' a).
   { apply sum_fin_rest_ext. intros i hi. rewrite (h i hi). reflexivity. }
-  rewrite e. ring_paths.
+  rewrite e. cring_paths.
 Qed.
 
 Lemma rsign_sub_abs (b b' : Bool) : Rabs (rsign b - rsign b') ≤ 2.
@@ -203,7 +202,7 @@ Section SignedNorm.
   Proof.
     intros k s s' h.
     assert (e : M * nrm (sp s) - M * nrm (sp s') = M * (nrm (sp s) - nrm (sp s')))
-      by ring_paths.
+      by cring_paths.
     rewrite e, Rabs_mult, (Rabs_pos_eq M hM).
     (* [|‖u‖ - ‖v‖| ≤ ‖u - v‖ = |ε_k - ε'_k| ‖x_k‖ ≤ 2 ‖x_k‖]. *)
     set (u := sp s). set (v := sp s').
@@ -212,14 +211,14 @@ Section SignedNorm.
       rewrite inner_norm_scalar; [| exact isinnerproduct_dot].
       exact (Rmult_le_compat_r _ _ _ (inner_norm_nonneg _ _) (rsign_sub_abs _ _)). }
     assert (e1 : u = (u - v) + v)
-      by (apply path_forall; intro j; change (u j = u j - v j + v j); ring_paths).
+      by (apply path_forall; intro j; change (u j = u j - v j + v j); cring_paths).
     assert (e2 : v = - (u - v) + u)
-      by (apply path_forall; intro j; change (v j = - (u j - v j) + u j); ring_paths).
+      by (apply path_forall; intro j; change (v j = - (u j - v j) + u j); cring_paths).
     pose proof (inner_norm_triangle dot (u - v) v) as t1.
     pose proof (inner_norm_triangle dot (- (u - v)) u) as t2.
     rewrite <- e1 in t1. rewrite <- e2, inner_norm_neg in t2; [| exact isinnerproduct_dot].
     assert (ha : Rabs (nrm u - nrm v) ≤ 2 * nrm (x k)) by (apply Rabs_le; linarith).
-    refine (Rle_rewrite_r _ (Rmult_le_compat_l _ _ _ hM ha)). ring_paths.
+    refine (Rle_rewrite_r _ (Rmult_le_compat_l _ _ _ hM ha)). cring_paths.
   Qed.
 
   (** [E ‖Σ ε_i x_i‖ ≤ √(Σ ‖x_i‖²)], by Jensen's inequality. *)
@@ -254,7 +253,7 @@ Section Tail.
     set (W := expect (sign_space m) (fun s => exp (lam * (Z s - EZ)))).
     assert (e : expect (sign_space m) (fun s => exp (lam * Z s)) = exp (lam * EZ) * W).
     { unfold W. rewrite <- expect_scal. apply ap, path_forall; intro s.
-      rewrite <- exp_plus. apply ap. ring_paths. }
+      rewrite <- exp_plus. apply ap. cring_paths. }
     change (ln (expect (sign_space m) (fun s => exp (lam * Z s)))
             ≤ lam * EZ + lam * lam * (M * M * S2) / 2).
     rewrite e.
@@ -266,11 +265,9 @@ Section Tail.
     { assert (ek : forall k, 2 * M * nrm (x k) * (2 * M * nrm (x k))
                              = 4 * (M * M) * dot (x k) (x k)).
       { intro k. rewrite <- (sqrt_sqrt (dot (x k) (x k)) (dot_self_nonneg _)).
-        rewrite (inner_norm_at dot (x k)). ring_paths. }
+        rewrite (inner_norm_at dot (x k)). cring_paths. }
       rewrite (sum_fin_ext m _ _ ek), <- sum_fin_mult_l.
-      field_paths. split; apply Rlt_Req_neq';
-        first [exact Rlt_0_2
-              | exact (Rmult_lt_0_compat _ _ Rlt_0_2 (Rmult_lt_0_compat _ _ Rlt_0_2 Rlt_0_2))]. }
+      cfield_paths. repeat split; positivity. }
     rewrite es in hb.
     (* [W ≥ e^{E λ (Z - E Z)} = 1 > 0]. *)
     assert (hW : 0 < W).
@@ -308,16 +305,15 @@ Section Tail.
         apply Rmult_le_compat_r; [exact (Rlt_le_incl _ _ (Rinv_pos _ hl)) |].
         apply Rplus_le_compat_l. exact h2. }
       assert (eS : M * sqrt S2 * (M * sqrt S2) = M * M * S2).
-      { refine (_ @ ap (fun t => M * M * t) (sqrt_sqrt S2 hS)). ring_paths. }
+      { refine (_ @ ap (fun t => M * M * t) (sqrt_sqrt S2 hS)). cring_paths. }
       assert (e : (INR D * ln 2 + (lam * EZ + lam * lam * (M * M * S2) / 2)) / lam
                   = EZ + (ln 2 * INR D + lam * lam * (M * sqrt S2 * (M * sqrt S2)) / 2) / lam).
-      { rewrite eS. field_paths.
-        split; apply Rlt_Req_neq'; [exact hl | exact Rlt_0_2]. }
+      { rewrite eS. cfield_paths. repeat split; first [apply Rlt_neq; assumption | positivity]. }
       rewrite e in h3. linarith. }
-    assert (e2 : sqrt (2 * (ln 2 * INR D)) = sqrt (2 * ln 2 * INR D)) by (apply ap; ring_paths).
+    assert (e2 : sqrt (2 * (ln 2 * INR D)) = sqrt (2 * ln 2 * INR D)) by (apply ap; cring_paths).
     rewrite e2 in hb.
     refine (Rle_rewrite_r (y := M * sqrt S2 * sqrt (2 * ln 2 * INR D) + M * sqrt S2) _ _);
-      [ring_paths |].
+      [cring_paths |].
     linarith.
   Qed.
 

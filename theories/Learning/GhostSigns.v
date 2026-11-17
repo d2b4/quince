@@ -31,8 +31,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Notations RangeSum FinSets FinNat.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs.
+From Quince.Hierarchy Require Import Notations RangeSum FinSets FinNat CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities Abs.
 From Quince.Numbers Require Import Linarith.
 From Quince.Combinatorics Require Import ListSum.
 From Quince.Measure Require Import SigmaAlgebra SigmaGenerated MeasurableMap Borel
@@ -91,7 +91,7 @@ Section Signs.
   Lemma seq_risk_nonneg (i m : nat) (y : nat -> Z) : 0 ≤ seq_risk i m y.
   Proof.
     unfold seq_risk. destruct m as [| m].
-    - change ((0 : R) ≤ 0 / INR 0). assert (e : (0 : R) / INR 0 = 0) by ring_paths.
+    - change ((0 : R) ≤ 0 / INR 0). assert (e : (0 : R) / INR 0 = 0) by cring_paths.
       rewrite e. exact (Rle_refl _).
     - exact (Rmult_le_pos _ _ (sum_range_nonneg _ (S m) (fun k _ => fst (hloss i (y k))))
                (Rlt_le_incl _ _ (Rinv_pos _ (INR_pos (S m) (leq_succ (leq_zero_l m)))))).
@@ -113,7 +113,7 @@ Section Signs.
       unfold seq_risk.
       assert (e : (sum_range (fun j => loss i (y j)) m + 1) / INR m
                   = sum_range (fun j => loss i (y j)) m / INR m + / INR m).
-      { field_paths. exact (Rlt_Req_neq' _ pm). }
+      { cfield_paths. repeat split; positivity. }
       rewrite <- e. exact (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ (Rinv_pos _ pm)) s).
     Qed.
 
@@ -205,8 +205,8 @@ Section Signs.
       assert (lk' : (m + k < m + m)%nat) by exact (nat_add_l_strictly_monotone m lk).
       rewrite (swap_halves_hi m s (m + k) nk lk').
       assert (q : (m + k - m)%nat = k) by exact (nat_add_sub_cancel_l k m).
-      rewrite q. unfold d. destruct (s k); cbn; ring_paths. }
-    unfold seq_risk. rewrite <- e. ring_paths.
+      rewrite q. unfold d. destruct (s k); cbn; cring_paths. }
+    unfold seq_risk. rewrite <- e. cring_paths.
   Qed.
 
 End Signs.

@@ -27,10 +27,9 @@
 
     License: MIT (this repository's LICENSE). *)
 
-From Stdlib Require Import Setoid Morphisms Ring Field.
 From HoTT Require Import Basics Types Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Notations RangeSum.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities MinMax.
+From Quince.Hierarchy Require Import Notations RangeSum CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Rpower Integral IntegralAdditive.
 From Quince.Complexity Require Import AkraBazziExponent LeightonLemma LeightonLemma2 AkraBazzi.
@@ -77,7 +76,7 @@ Section Perturbed.
     pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ hbeta) (Rlt_le_incl _ _ hx)).
     assert (h1b : 0 ≤ 1 - beta') by linarith.
     pose proof (Rmult_le_compat_l _ _ _ h1b (Rlt_le_incl _ _ hx)).
-    assert (e : (1 - beta') * x = x - beta' * x) by ring_paths.
+    assert (e : (1 - beta') * x = x - beta' * x) by cring_paths.
     split; linarith.
   Qed.
 
@@ -87,10 +86,10 @@ Section Perturbed.
     assert (h1b : 0 ≤ 1 - beta') by linarith.
     destruct (Rle_lt_dec x0 0) as [l | l].
     - pose proof (Rmult_le_compat_l _ _ _ h1b l) as e.
-      assert (z : (1 - beta') * 0 = 0) by ring_paths. linarith.
+      assert (z : (1 - beta') * 0 = 0) by cring_paths. linarith.
     - pose proof (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ l) hbb).
       pose proof (Rmult_le_pos _ _ (ltac:(linarith) : 0 ≤ beta') (Rlt_le_incl _ _ l)).
-      assert (e : (1 - beta') * x0 = x0 - beta' * x0) by ring_paths.
+      assert (e : (1 - beta') * x0 = x0 - beta' * x0) by cring_paths.
       split; linarith.
   Qed.
 
@@ -102,7 +101,7 @@ Section Perturbed.
     destruct (perturbed_range x hx i hi) as [r1 r2].
     unfold ab_bound.
     rewrite (ab_G_split p g G hint hG x (y i x) ltac:(linarith) ltac:(linarith) pr).
-    ring_paths.
+    cring_paths.
   Qed.
 
   (** Lemma 2 at an argument, with the constants of [leighton_lemma2]. *)
@@ -139,8 +138,8 @@ Section Perturbed.
     assert (hAc : c5 * (1 + phi x) * c4 ≤ 1).
     { pose proof (Rmult_le_compat_l _ _ _ (Rmult_le_pos _ _ h5 h4)
         (ltac:(linarith) : 1 + phi x ≤ 3 / 2)) as n.
-      assert (e : c5 * (1 + phi x) * c4 = c5 * c4 * (1 + phi x)) by ring_paths.
-      assert (e2 : c5 * c4 * (3 / 2) = 3 / 2 * (c5 * c4)) by ring_paths.
+      assert (e : c5 * (1 + phi x) * c4 = c5 * c4 * (1 + phi x)) by cring_paths.
+      assert (e2 : c5 * c4 * (3 / 2) = 3 / 2 * (c5 * c4)) by cring_paths.
       linarith. }
     assert (term : forall i, (i < k)%nat
       -> a i * Rpower (b i) p * (c5 * (1 + phi x) * ab_bound p G x - g x) ≤ a i * T (y i x)).
@@ -149,14 +148,14 @@ Section Perturbed.
         (hint x hx1')) as pr.
       pose proof (Rmult_le_compat_l _ _ _ hA (hL i x hx hi pr)) as n1.
       pose proof (Rmult_le_compat_r _ _ _ hgx hAc) as n2.
-      assert (e1 : c5 * (1 + phi x) * (c4 * g x) = c5 * (1 + phi x) * c4 * g x) by ring_paths.
+      assert (e1 : c5 * (1 + phi x) * (c4 * g x) = c5 * (1 + phi x) * c4 * g x) by cring_paths.
       assert (q : c5 * (1 + phi x) * ab_bound p G x - g x
                   ≤ c5 * (1 + phi x) * (Rpower x p * (1 + G (y i x)))).
       { rewrite (perturbed_shift x hx i hi pr).
         assert (e2 : c5 * (1 + phi x) * (ab_bound p G x - Rpower x p * RiemannInt F (y i x) x pr)
                     = c5 * (1 + phi x) * ab_bound p G x
                       - c5 * (1 + phi x) * (Rpower x p * RiemannInt F (y i x) x pr))
-          by ring_paths.
+          by cring_paths.
         rewrite Rmult_1_l in n2. linarith. }
       pose proof (ab_G_nonneg p g G hg0 hint hG (y i x) ltac:(linarith)) as gy.
       pose proof (Rmult_le_compat_r _ _ _ (ltac:(linarith) : 0 ≤ 1 + G (y i x))
@@ -166,9 +165,9 @@ Section Perturbed.
       pose proof (IH i hi) as ih. unfold ab_bound in ih.
       assert (k4 : Rpower (b i) p * (c5 * (1 + phi x) * ab_bound p G x - g x) ≤ T (y i x)).
       { refine (Rle_trans _ _ _ k3 (Rle_trans _ _ _ (Rle_of_eq _ _ _)
-          (Rle_trans _ _ _ k2 (Rle_trans _ _ _ (Rle_of_eq _ _ _) ih)))); ring_paths. }
+          (Rle_trans _ _ _ k2 (Rle_trans _ _ _ (Rle_of_eq _ _ _) ih)))); cring_paths. }
       pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ (ha i hi)) k4) as k5.
-      refine (Rle_trans _ _ _ (Rle_of_eq _ _ _) k5). ring_paths. }
+      refine (Rle_trans _ _ _ (Rle_of_eq _ _ _) k5). cring_paths. }
     pose proof (sum_range_le _ _ k term) as s. rewrite ab_sum_scale in s; [|exact hp].
     linarith.
   Qed.
@@ -193,8 +192,8 @@ Section Perturbed.
     assert (hAc : 1 ≤ c6 * (1 - phi x) * c3).
     { pose proof (Rmult_le_compat_l _ _ _ (ltac:(linarith) : 0 ≤ c6 * c3)
         (ltac:(linarith) : 1 / 2 ≤ 1 - phi x)) as n.
-      assert (e : c6 * (1 - phi x) * c3 = c6 * c3 * (1 - phi x)) by ring_paths.
-      assert (e2 : c6 * c3 * (1 / 2) = 1 / 2 * (c6 * c3)) by ring_paths.
+      assert (e : c6 * (1 - phi x) * c3 = c6 * c3 * (1 - phi x)) by cring_paths.
+      assert (e2 : c6 * c3 * (1 / 2) = 1 / 2 * (c6 * c3)) by cring_paths.
       linarith. }
     assert (term : forall i, (i < k)%nat
       -> a i * T (y i x) ≤ a i * Rpower (b i) p * (c6 * (1 - phi x) * ab_bound p G x - g x)).
@@ -203,14 +202,14 @@ Section Perturbed.
         (hint x hx1')) as pr.
       pose proof (Rmult_le_compat_l _ _ _ hA (hL i x hx hi pr)) as n1.
       pose proof (Rmult_le_compat_r _ _ _ hgx hAc) as n2.
-      assert (e1 : c6 * (1 - phi x) * (c3 * g x) = c6 * (1 - phi x) * c3 * g x) by ring_paths.
+      assert (e1 : c6 * (1 - phi x) * (c3 * g x) = c6 * (1 - phi x) * c3 * g x) by cring_paths.
       assert (q : c6 * (1 - phi x) * (Rpower x p * (1 + G (y i x)))
                   ≤ c6 * (1 - phi x) * ab_bound p G x - g x).
       { rewrite (perturbed_shift x hx i hi pr).
         assert (e2 : c6 * (1 - phi x) * (ab_bound p G x - Rpower x p * RiemannInt F (y i x) x pr)
                     = c6 * (1 - phi x) * ab_bound p G x
                       - c6 * (1 - phi x) * (Rpower x p * RiemannInt F (y i x) x pr))
-          by ring_paths.
+          by cring_paths.
         rewrite Rmult_1_l in n2. linarith. }
       pose proof (ab_G_nonneg p g G hg0 hint hG (y i x) ltac:(linarith)) as gy.
       pose proof (Rmult_le_compat_r _ _ _ (ltac:(linarith) : 0 ≤ 1 + G (y i x))
@@ -220,9 +219,9 @@ Section Perturbed.
       pose proof (IH i hi) as ih. unfold ab_bound in ih.
       assert (k4 : T (y i x) ≤ Rpower (b i) p * (c6 * (1 - phi x) * ab_bound p G x - g x)).
       { refine (Rle_trans _ _ _ ih (Rle_trans _ _ _ (Rle_of_eq _ _ _)
-          (Rle_trans _ _ _ k2 (Rle_trans _ _ _ (Rle_of_eq _ _ _) k3)))); ring_paths. }
+          (Rle_trans _ _ _ k2 (Rle_trans _ _ _ (Rle_of_eq _ _ _) k3)))); cring_paths. }
       pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ (ha i hi)) k4) as k5.
-      refine (Rle_trans _ _ _ k5 (Rle_of_eq _ _ _)). ring_paths. }
+      refine (Rle_trans _ _ _ k5 (Rle_of_eq _ _ _)). cring_paths. }
     pose proof (sum_range_le _ _ k term) as s. rewrite ab_sum_scale in s; [|exact hp].
     linarith.
   Qed.

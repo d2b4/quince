@@ -19,8 +19,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets Notations Ring.
-From Quince.Reals Require Import Axioms Ring Pow.
+From Quince.Hierarchy Require Import FinSets Notations Ring CRingTactic.
+From Quince.Reals Require Import Axioms Pow.
 From Quince.Combinatorics Require Import FiniteTypes FiniteSum FiniteSumTypes FinArith.
 From Quince.Algebra Require Import SymmetricGroup.
 From Quince.LinearAlgebra Require Import PermSum.
@@ -95,6 +95,6 @@ Section Examples.
   (** Two maps on single vectors anticommute. *)
   Example wedge_alt_comm_1_1 {V : Type} (a b : (Fin 1 -> V) -> R) (v : Fin 2 -> V)
     : wedge_alt b a (fun i => v (transport Fin (nat_add_comm 1 1) i)) = - wedge_alt a b v.
-  Proof. rewrite wedge_alt_comm. cbn. ring_paths. Qed.
+  Proof. rewrite wedge_alt_comm. cbn. cring_paths. Qed.
 
 End Examples.

@@ -31,8 +31,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets RangeSum Operations Notations.
-From Quince.Reals Require Import Axioms Derived Ring.
+From Quince.Hierarchy Require Import FinSets RangeSum Operations Notations CRingTactic.
+From Quince.Reals Require Import Axioms Derived.
 From Quince.Combinatorics Require Import FiniteSum ListSum.
 From Quince.Learning Require Import ExploreCommit UCB.
 
@@ -54,7 +54,7 @@ Proof.
     intros s _.
     assert (nl : ~ (c + s < c)%nat).
     { intro l. exact (lt_irrefl c (lt_leq_lt_trans (leq_add_r c s) l)). }
-    rewrite (ind_out _ nl). ring_paths. }
+    rewrite (ind_out _ nl). cring_paths. }
   rewrite e1, e2. symmetry. exact (Rplus_0_r _).
 Qed.
 
@@ -198,7 +198,7 @@ Section Run.
     - destruct (dec (play_arm n = i)) as [q | _]; [elim (np q^) |].
       change (sum_range (y i) (play_counts n i) + 0 * stack_reward y n
               = sum_range (y i) (play_counts n i)).
-      ring_paths.
+      cring_paths.
   Qed.
 
 End Run.

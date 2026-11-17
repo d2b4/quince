@@ -34,8 +34,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets RangeSum Notations Projective.
-From Quince.Reals Require Import Axioms Derived Ring Inequalities Abs.
+From Quince.Hierarchy Require Import FinSets RangeSum Notations Projective CRingTactic.
+From Quince.Reals Require Import Axioms Derived Inequalities Abs.
 From Quince.Analysis Require Import Continuity Exp.
 From Quince.Combinatorics Require Import ListSum.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel MeasurableReal Integrable.
@@ -150,4 +150,4 @@ End Bound.
 Example etc_run_total_ones {X : Type} (x : X)
   : run_total (fun _ _ => 1) (fun _ s => s)
       (fun x => etc_choice (k := 0) (fun _ => inr tt) 1 (fun i s => (1 : R))) 2 x = 1 + 1.
-Proof. unfold run_total, stack_reward. change (0 + 1 + 1 = 1 + 1). ring_paths. Qed.
+Proof. unfold run_total, stack_reward. change (0 + 1 + 1 = 1 + 1). cring_paths. Qed.

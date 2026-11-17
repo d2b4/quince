@@ -25,8 +25,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle.
-From Quince.Hierarchy Require Import FinSets Notations.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Pow.
+From Quince.Hierarchy Require Import FinSets Notations CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities Pow.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp HoeffdingBound.
 From Quince.Combinatorics Require Import FiniteTypes FiniteSum
@@ -97,7 +97,7 @@ Proof.
   induction m as [| m IH].
   - exact (fsum_contr _).
   - refine (fsum_sign_succ m _ @ _ @ IH). apply fsum_ext; intro t.
-    unfold sign_mass; cbn. field_paths. exact (Rlt_Req_neq' _ Rlt_0_2).
+    unfold sign_mass; cbn. cfield_paths. repeat split; positivity.
 Qed.
 
 (** The uniform signs on [m] coordinates. *)
@@ -116,7 +116,7 @@ Lemma expect_sign_succ `{Funext} (m : nat) (g : (Fin (S m) -> Bool) -> R)
     = expect (sign_space m) (fun t => (g (sign_ext t true) + g (sign_ext t false)) / 2).
 Proof.
   unfold expect. refine (fsum_sign_succ m _ @ _). apply fsum_ext; intro t.
-  cbn. unfold sign_mass. field_paths. exact (Rlt_Req_neq' _ Rlt_0_2).
+  cbn. unfold sign_mass. cfield_paths. repeat split; positivity.
 Qed.
 
 (** * 2. The exponential moment of a signed sum *)
@@ -127,13 +127,12 @@ Proof.
   assert (h0 : 0 ≤ / (2 : R)) by exact (Rlt_le_incl _ _ (Rinv_pos _ Rlt_0_2)).
   assert (h1 : / (2 : R) ≤ 1) by linarith.
   pose proof (hoeffding_real (/ 2) h0 h1 (2 * x)) as h.
-  assert (e1 : - (/ 2 * (2 * x)) = - x) by (field_paths; exact (Rlt_Req_neq' _ Rlt_0_2)).
-  assert (e2 : (1 - / 2) * (2 * x) = x) by (field_paths; exact (Rlt_Req_neq' _ Rlt_0_2)).
+  assert (e1 : - (/ 2 * (2 * x)) = - x) by (cfield_paths; repeat split; positivity).
+  assert (e2 : (1 - / 2) * (2 * x) = x) by (cfield_paths; repeat split; positivity).
   assert (e3 : 2 * x * (2 * x) / (2 * 4) = x * x / 2).
-  { field_paths. split; apply Rlt_Req_neq'; [exact Rlt_0_2 |].
-    exact (Rmult_lt_0_compat _ _ Rlt_0_2 (Rmult_lt_0_compat _ _ Rlt_0_2 Rlt_0_2)). }
+  { cfield_paths. repeat split; positivity. }
   rewrite e1, e2, e3 in h.
-  refine (Rle_rewrite_l _ h). field_paths. exact (Rlt_Req_neq' _ Rlt_0_2).
+  refine (Rle_rewrite_l _ h). cfield_paths. repeat split; positivity.
 Qed.
 
 (** [E_σ e^{λ Σ_j σ_j a_j} ≤ e^{λ² Σ_j a_j² / 2}]. *)
@@ -145,9 +144,9 @@ Proof.
   - refine (Rle_rewrite_l _ (Rle_rewrite_r _ (Rle_refl (exp 0)))).
     + refine ((expect_const (sign_space 0) (exp 0))^ @ _).
       apply ap, path_forall; intro s. apply ap.
-      change (signed_sum s a) with (0 : R). ring_paths.
+      change (signed_sum s a) with (0 : R). cring_paths.
     + apply ap. change (sum_fin 0 (fun j => a j * a j)) with (0 : R).
-      field_paths. exact (Rlt_Req_neq' _ Rlt_0_2).
+      cfield_paths. repeat split; positivity.
   - rewrite expect_sign_succ.
     set (a' := fun k => a (inl k)). set (al := a (inr tt)).
     set (E := exp (lam * lam * (al * al) / 2)).
@@ -161,19 +160,19 @@ Proof.
                    + exp (lam * (signed_sum t a' + - (1 : R) * al))) / 2
                   = exp (lam * signed_sum t a') * ((exp (lam * al) + exp (- (lam * al))) / 2)).
       { assert (e1 : lam * (signed_sum t a' + 1 * al) = lam * signed_sum t a' + lam * al)
-          by ring_paths.
+          by cring_paths.
         assert (e2 : lam * (signed_sum t a' + - (1 : R) * al)
-                     = lam * signed_sum t a' + - (lam * al)) by ring_paths.
-        rewrite e1, e2, !exp_plus. field_paths. exact (Rlt_Req_neq' _ Rlt_0_2). }
+                     = lam * signed_sum t a' + - (lam * al)) by cring_paths.
+        rewrite e1, e2, !exp_plus. cfield_paths. repeat split; positivity. }
       rewrite e, (Rmult_comm E).
       apply Rmult_le_compat_l; [exact (Rlt_le_incl _ _ (exp_pos _)) |].
-      refine (Rle_rewrite_r _ (cosh_le_exp (lam * al))). unfold E. apply ap. ring_paths. }
+      refine (Rle_rewrite_r _ (cosh_le_exp (lam * al))). unfold E. apply ap. cring_paths. }
     rewrite expect_scal.
     refine (Rle_trans _ _ _ (Rmult_le_compat_l _ _ _ hE (IH a')) _).
     refine (Rle_rewrite_r _ (Rle_refl _)). unfold E. rewrite <- exp_plus. apply ap.
     change (sum_fin m.+1 (fun j => a j * a j))
       with (sum_fin m (fun j => a' j * a' j) + al * al).
-    field_paths. exact (Rlt_Req_neq' _ Rlt_0_2).
+    cfield_paths. repeat split; positivity.
 Qed.
 
 (** * 3. Jensen's inequality for exp *)
@@ -185,9 +184,9 @@ Proof.
   set (mu := expect P g).
   refine (Rle_trans _ (expect P (fun w => exp mu * (g w + (1 - mu)))) _ _
             (expect_le _ _ _ (fun w => Rle_rewrite_l _ (exp_tangent mu (g w))))).
-  2: ring_paths.
+  2: cring_paths.
   refine (Rle_rewrite_r _ (Rle_refl _)).
-  rewrite expect_scal, expect_plus, expect_const. unfold mu. ring_paths.
+  rewrite expect_scal, expect_plus, expect_const. unfold mu. cring_paths.
 Qed.
 
 (** An expectation of a finite sum is the sum of the expectations. *)

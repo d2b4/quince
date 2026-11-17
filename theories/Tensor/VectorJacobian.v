@@ -28,8 +28,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics.
-From Quince.Hierarchy Require Import List FinSets Notations.
-From Quince.Reals Require Import Axioms Ring.
+From Quince.Hierarchy Require Import List FinSets Notations CRingTactic.
+From Quince.Reals Require Import Axioms.
 From Quince.Combinatorics Require Import ListSum FiniteSum FiniteSumRing.
 From Quince.Algebra Require Import Module FreeModule.
 From Quince.LinearAlgebra Require Import DotProduct.
@@ -51,10 +51,10 @@ Proof.
   induction e as [| m c | m k A u IHu | m u IHu v IHv | m u IHu v IHv | m p u IHu | m u IHu];
     intros a j; cbn.
   - refine ((sum_kronecker n a j)^ @ _). apply sum_fin_ext; intro i.
-    change (a i * kronecker n j i = a i * (1 * kronecker n j i)). ring_paths.
+    change (a i * kronecker n j i = a i * (1 * kronecker n j i)). cring_paths.
   - refine (_ @ sum_fin_ext m (fun _ => 0) _ (fun i => _)).
     + exact (sum_fin_zero m)^.
-    + change (0 = a i * 0). ring_paths.
+    + change (0 = a i * 0). cring_paths.
   - (* [aᵀ A] against the gradients of [u], or [a] against those of [A u] *)
     rewrite IHu.
     transitivity (sum_fin m (fun i => a i * sum_fin k (fun l =>
@@ -64,15 +64,15 @@ Proof.
          change (A i l * sexpr_backward (vexpr_comp u l) x 1 j
                  = 0 + sexpr_backward (vexpr_comp u l) x (1 * A i l) j).
          rewrite (sexpr_backward_seed (vexpr_comp u l) x (1 * A i l) j).
-         unfold sexpr_gradient. ring_paths. }
+         unfold sexpr_gradient. cring_paths. }
     refine (sum_fin_ext k _ _ (fun l => sum_fin_mult_r _ m _) @ _).
     refine (sum_fin_swap k m _ @ _).
     apply sum_fin_ext; intro i. refine (_ @ (sum_fin_mult_l _ k _)^).
-    apply sum_fin_ext; intro l. ring_paths.
+    apply sum_fin_ext; intro l. cring_paths.
   - change (vexpr_backward u x a j + vexpr_backward v x a j
             = sum_fin m (fun i => a i * (sexpr_backward (vexpr_comp u i) x 1 j
                                         + sexpr_backward (vexpr_comp v i) x 1 j))).
-    rewrite IHu, IHv, <- sum_fin_plus. apply sum_fin_ext; intro i. ring_paths.
+    rewrite IHu, IHv, <- sum_fin_plus. apply sum_fin_ext; intro i. cring_paths.
   - change (vexpr_backward u x (fun i => a i * vexpr_eval v x i) j
             + vexpr_backward v x (fun i => a i * vexpr_eval u x i) j
             = sum_fin m (fun i => a i *
@@ -82,12 +82,12 @@ Proof.
     rewrite (sexpr_backward_seed (vexpr_comp u i) x (1 * _)),
       (sexpr_backward_seed (vexpr_comp v i) x (1 * _)), (vexpr_eval_comp u x i),
       (vexpr_eval_comp v x i).
-    unfold sexpr_gradient. ring_paths.
+    unfold sexpr_gradient. cring_paths.
   - rewrite IHu. apply sum_fin_ext; intro i.
     rewrite (sexpr_backward_seed (vexpr_comp u i) x (1 * _)), (vexpr_eval_comp u x i).
-    unfold sexpr_gradient. ring_paths.
+    unfold sexpr_gradient. cring_paths.
   - rewrite IHu, sx_sum_fin_backward, sum_fin_mult_l.
-    set (s := sum_fin m _). ring_paths.
+    set (s := sum_fin m _). cring_paths.
 Qed.
 
 (** The array of the coordinates' gradients at [x]. *)
@@ -149,7 +149,7 @@ Section Jacobian.
     : HasGradientAt (fun y => vexpr_eval e y fin_last) x (vexpr_backward e x (fun _ => 1)).
   Proof.
     refine (grad_ext _ _ x _ (fun y => _) (vexpr_backward_correct e x (fun _ => 1))).
-    rewrite dot_vec1. ring_paths.
+    rewrite dot_vec1. cring_paths.
   Qed.
 
   (** * 6. The forward pass and the transpose *)
@@ -161,7 +161,7 @@ Section Jacobian.
       intro i; cbn.
     - reflexivity.
     - reflexivity.
-    - rewrite sx_sum_fin_tangent. apply sum_fin_ext; intro l. cbn. rewrite IHu. ring_paths.
+    - rewrite sx_sum_fin_tangent. apply sum_fin_ext; intro l. cbn. rewrite IHu. cring_paths.
     - change (vexpr_tangent u x v i + vexpr_tangent w x v i
               = sexpr_tangent (vexpr_comp u i) x v + sexpr_tangent (vexpr_comp w i) x v).
       rewrite IHu, IHw. reflexivity.

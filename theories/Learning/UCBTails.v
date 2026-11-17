@@ -29,8 +29,8 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets RangeSum Operations Notations
-  Subsets.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Archimedean Sum Abs.
+  Subsets CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities Archimedean Sum Abs.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp Ln Sqrt.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel MeasurableReal Integrable
@@ -60,7 +60,7 @@ Section Bounds.
     : SubGaussian P (fun x => stack_mean (table k rw x) j s - mu j) (/ INR s).
   Proof.
     assert (hS : 0 < INR s) by exact (INR_pos _ hs).
-    pose proof (Rlt_Req_neq' _ hS) as hs0.
+    pose proof (Rlt_neq _ hS) as hs0.
     set (g := fun u x => rw j u x - mu j).
     assert (mg : forall u, IsMeasurableMap (g u)).
     { intro u. unfold g. apply measurable_real_plus;
@@ -75,9 +75,9 @@ Section Bounds.
     assert (ef : (fun x => / INR s * sum_range (fun u => g u x) s)
                  = (fun x => stack_mean (table k rw x) j s - mu j)).
     { apply path_forall; intro x. unfold g, stack_mean, table.
-      rewrite sum_range_minus_const, <- INR_of_nat. field_paths. exact hs0. }
+      rewrite sum_range_minus_const, <- INR_of_nat. cfield_paths. exact hs0. }
     assert (ep : / INR s * / INR s * sum_range (fun _ : nat => 1) s = / INR s).
-    { rewrite sum_range_const, <- INR_of_nat. field_paths. exact hs0. }
+    { rewrite sum_range_const, <- INR_of_nat. cfield_paths. exact hs0. }
     rewrite ef, ep in h. exact h.
   Qed.
 
@@ -88,7 +88,7 @@ Section Bounds.
     : P (ge_event (fun x => mu j - ucb_index delta (table k rw x) j s) 0) ≤ delta.
   Proof.
     assert (hS : 0 < INR s) by exact (INR_pos _ hs).
-    pose proof (Rlt_Req_neq' _ hS) as hs0.
+    pose proof (Rlt_neq _ hS) as hs0.
     assert (hl : 0 ≤ ln (/ delta)).
     { rewrite (ln_Rinv _ hd). pose proof (ln_le_0 _ hd hd1). linarith. }
     set (r := sqrt (2 * ln (/ delta) / INR s)).
@@ -113,9 +113,9 @@ Section Bounds.
     refine (Rle_rewrite_r _ ht).
     unfold r. rewrite (sqrt_sqrt _ hq).
     assert (e : - (2 * ln (/ delta) / INR s) / (2 * / INR s) = - ln (/ delta)).
-    { field_paths. split; [exact hs0 | exact (Rlt_Req_neq' _ Rlt_0_2)]. }
+    { cfield_paths. split; [exact hs0 | exact (Rlt_neq _ Rlt_0_2)]. }
     rewrite e, exp_Ropp, (exp_ln _ (Rinv_pos _ hd)).
-    field_paths. split; [exact (Rlt_Req_neq' _ hd) | exact (Rlt_Req_neq' _ Rlt_0_1)].
+    cfield_paths. repeat split; positivity.
   Qed.
 
   (** The tail of arm [i]'s index at count [u], when
@@ -187,7 +187,7 @@ Section Bounds.
               [| exact l].
             elim nf. apply tr. right. unfold B. rewrite ge_event_at. cbn. linarith. }
         pose proof (INR_le _ _ g).
-        assert (z : INR m.+1 * 0 = 0) by ring_paths. rewrite z. linarith. }
+        assert (z : INR m.+1 * 0 = 0) by cring_paths. rewrite z. linarith. }
     pose proof (measurable_count k delta rw mrw m.+1 i : IsMeasurableMap T) as mT.
     assert (iT : IsIntegrable (pmeasure P) T).
     { refine (integrable_bounded P T (INR m.+1) _). intro x. unfold T.

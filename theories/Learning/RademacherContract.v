@@ -33,8 +33,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import List FinSets Notations.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
+From Quince.Hierarchy Require Import List FinSets Notations CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 From Quince.Combinatorics Require Import FiniteSumRing FiniteSumTypes ListSum FinMember.
 From Quince.Probability Require Import FiniteSpace Expectation.
@@ -130,7 +130,7 @@ Section RademacherContract.
                   ≤ S' s + S' (fl s) - signed_rest k s (F' u) - signed_rest k s (F' w)).
       { apply Rabs_le; destruct (s k); cbn in *; linarith. }
       assert (ex : rsign (s k) * F u k + - rsign (s k) * F w k
-                   = rsign (s k) * (F u k - F w k)) by ring_paths.
+                   = rsign (s k) * (F u k - F w k)) by cring_paths.
       linarith. }
     assert (pt : forall s, S s + S (fl s) ≤ S' s + S' (fl s)).
     { intro s. assert (h1 : S s ≤ S' s + S' (fl s) - S (fl s)).
@@ -219,11 +219,11 @@ Section RademacherContract.
       + intros u hu i. cbn.
         pose proof (hphi i (u i) 0) as h1. pose proof (Rabs_triang_inv (phi i (u i)) (phi i 0)).
         pose proof (Rmult_le_compat_l _ _ _ hrho (hV u hu i)).
-        assert (e : u i - 0 = u i) by ring_paths. rewrite e in h1. pose proof (hK i). linarith.
+        assert (e : u i - 0 = u i) by cring_paths. rewrite e in h1. pose proof (hK i). linarith.
       + intros u hu i. cbn. rewrite habs.
         pose proof (Rmult_le_compat_l _ _ _ hrho (hV u hu i)). linarith.
       + intros i u w hu hw. cbn.
-        assert (e : rho * u i - rho * w i = rho * (u i - w i)) by ring_paths.
+        assert (e : rho * u i - rho * w i = rho * (u i - w i)) by cring_paths.
         rewrite e, habs. exact (hphi i (u i) (w i)).
       + destruct hr as [S [hS e]]. rewrite e, <- expect_scal.
         apply (urad_le_of _ q hq). intros s v hv. strip_truncations.

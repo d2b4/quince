@@ -24,8 +24,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets Notations.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs
+From Quince.Hierarchy Require Import FinSets Notations CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities Abs
   Archimedean.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp ExpBounds Ln Sqrt FiniteMax.
@@ -50,7 +50,7 @@ Section Massart.
     : expect (sign_space m) M ≤ (ln (2 * INR (fcard I)) + lam * lam * (r * r) / 2) / lam.
   Proof.
     set (N := INR (fcard I)).
-    assert (hN : 1 ≤ N) by (refine (Rle_rewrite_l _ (INR_le 1 _ hI)); cbn; ring_paths).
+    assert (hN : 1 ≤ N) by (refine (Rle_rewrite_l _ (INR_le 1 _ hI)); cbn; cring_paths).
     set (x := fun s i => signed_sum (m := m) s (a i)).
     (* The sum of [e^{±λ x_i}] over the [2N] vectors [± a_i]. *)
     set (S := fun s : Fin m -> Bool
@@ -58,7 +58,7 @@ Section Massart.
     assert (hS : forall s, 2 * N ≤ S s).
     { intro s. refine (Rle_trans _ (fsum (fun _ : I => 2)) _ _ _).
       - rewrite fsum_const, <- INR_of_nat. refine (Rle_rewrite_r _ (Rle_refl _)).
-        unfold N. ring_paths.
+        unfold N. cring_paths.
       - apply fsum_le; intro i.
         pose proof (exp_ineq1_le (lam * x s i)). pose proof (exp_ineq1_le (- (lam * x s i))).
         linarith. }
@@ -79,9 +79,9 @@ Section Massart.
                      (fun i => Rlt_le_incl _ _ (Rplus_lt_0_compat _ _ (exp_pos _) (exp_pos _)))
                      i). }
           refine (Rle_rewrite_l _ (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ hlinv) h1)).
-          field_paths. exact (Rlt_Req_neq' _ hl). }
+          cfield_paths. repeat split; positivity. }
       refine (Rle_rewrite_r _ (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ hl) hM')).
-      field_paths. exact (Rlt_Req_neq' _ hl). }
+      cfield_paths. repeat split; positivity. }
     (* The average of the sum, by the exponential moment. *)
     set (B := exp (lam * lam * (r * r) / 2)).
     assert (hmgf : forall (l : R) i, l * l = lam * lam ->
@@ -94,10 +94,10 @@ Section Massart.
       refine (Rle_trans _ (fsum (fun _ : I => B + B)) _ (fsum_le _ _ _) _).
       - intro i. rewrite expect_plus. apply Rplus_le_compat.
         + exact (hmgf lam i idpath).
-        + refine (Rle_rewrite_l _ (hmgf (- lam) i _)); [| ring_paths].
-          apply ap, path_forall; intro s. apply ap. ring_paths.
+        + refine (Rle_rewrite_l _ (hmgf (- lam) i _)); [| cring_paths].
+          apply ap, path_forall; intro s. apply ap. cring_paths.
       - rewrite fsum_const, <- INR_of_nat. refine (Rle_rewrite_r _ (Rle_refl _)).
-        unfold N. ring_paths. }
+        unfold N. cring_paths. }
     assert (hES0 : 0 < expect (sign_space m) S).
     { refine (Rlt_le_trans _ _ _ Rlt_0_1 _).
       refine (Rle_rewrite_l (expect_const (sign_space m) 1) (expect_le _ _ _ _)).
@@ -116,7 +116,7 @@ Section Massart.
       unfold B. assert (hN2 : 0 < 2 * N) by linarith.
       rewrite (ln_mult _ _ hN2 (exp_pos _)), ln_exp. reflexivity. }
     refine (Rle_rewrite_l _ (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ hlinv) hL)).
-    field_paths. exact (Rlt_Req_neq' _ hl).
+    cfield_paths. repeat split; positivity.
   Qed.
 
   (** Lemma 26.8 for the vectors [± a_i]. *)
@@ -133,7 +133,7 @@ Section Massart.
     destruct (Rle_lt_dec r 0) as [hr1 | hr1].
     - (* [r = 0]: the bound [L / λ] for every [λ > 0]. *)
       assert (er : r = 0) by exact (Rle_antisym _ _ hr1 hr0).
-      rewrite er. refine (Rle_rewrite_r (y := 0) _ _); [ring_paths |].
+      rewrite er. refine (Rle_rewrite_r (y := 0) _ _); [cring_paths |].
       destruct (Rle_lt_dec (expect (sign_space m) M) 0) as [h0 | he]; [exact h0 |].
       set (eps := expect (sign_space m) M) in he.
       assert (hL1 : 0 < L + 1) by linarith.
@@ -142,8 +142,8 @@ Section Massart.
       change (ln (2 * INR (fcard I))) with L in hb.
       assert (e : (L + (L + 1) / eps * ((L + 1) / eps) * (r * r) / 2) / ((L + 1) / eps)
                   = eps - eps / (L + 1)).
-      { rewrite er. field_paths.
-        repeat split; apply Rlt_Req_neq'; first [assumption | exact Rlt_0_2]. }
+      { rewrite er. cfield_paths.
+        repeat split; apply Rlt_neq; first [assumption | exact Rlt_0_2]. }
       rewrite e in hb. pose proof (Rmult_lt_0_compat _ _ he (Rinv_pos _ hL1)).
       elim (Rlt_irrefl eps). unfold eps at 1. linarith.
     - (* [r > 0]: the book's [λ = √(2 L) / r]. *)
@@ -151,12 +151,12 @@ Section Massart.
       assert (hq : 0 < q) by (apply sqrt_lt_pos; linarith).
       assert (eq : L = q * q / 2).
       { unfold q. rewrite sqrt_sqrt; [| linarith].
-        field_paths. exact (Rlt_Req_neq' _ Rlt_0_2). }
+        cfield_paths. repeat split; positivity. }
       assert (hlam : 0 < q / r) by exact (Rmult_lt_0_compat _ _ hq (Rinv_pos _ hr1)).
       pose proof (massart_abs_lam r _ hlam hr) as hb.
       refine (Rle_rewrite_r _ hb).
-      change (ln (2 * INR (fcard I))) with L. rewrite eq. field_paths.
-      repeat split; apply Rlt_Req_neq'; first [assumption | exact Rlt_0_2].
+      change (ln (2 * INR (fcard I))) with L. rewrite eq. cfield_paths.
+      repeat split; apply Rlt_neq; first [assumption | exact Rlt_0_2].
   Qed.
 
 End Massart.
@@ -178,7 +178,7 @@ Proof.
     { refine (_ @ expect_const (sign_space 0) 0). apply ap, path_forall; intro s.
       exact (fmax_ext _ _ (fun i => Rabs_R0) @ fmax_zero). }
     assert (e2 : c * sqrt (2 * INR 0 * L) = 0).
-    { assert (e3 : 2 * INR 0 * L = 0) by (cbn; ring_paths). rewrite e3, sqrt_0. ring_paths. }
+    { assert (e3 : 2 * INR 0 * L = 0) by (cbn; cring_paths). rewrite e3, sqrt_0. cring_paths. }
     rewrite e1, e2. exact (Rle_refl _).
   - assert (hc0 : 0 ≤ c).
     { pose proof (merely_equiv_fin I) as en. strip_truncations.
@@ -194,7 +194,7 @@ Proof.
       - rewrite (Rabs_right _ h0) in h. exact (hsqr _ h0 h).
       - rewrite (Rabs_left1 _ (Rlt_le_incl _ _ h0)) in h.
         assert (h1 : 0 ≤ - a i j) by linarith.
-        refine (Rle_rewrite_l _ (hsqr _ h1 h)). ring_paths. }
+        refine (Rle_rewrite_l _ (hsqr _ h1 h)). cring_paths. }
     assert (hk : 0 ≤ INR k.+1) by exact (Rlt_le_incl _ _ (INR_S_pos k)).
     set (r := c * sqrt (INR k.+1)).
     assert (hr0 : 0 ≤ r) by exact (Rmult_le_pos _ _ hc0 (sqrt_pos _)).
@@ -204,10 +204,10 @@ Proof.
       rewrite sum_fin_const, <- INR_of_nat. refine (Rle_rewrite_r _ (Rle_refl _)).
       unfold r.
       assert (e : sqrt (INR k.+1) * sqrt (INR k.+1) = INR k.+1) by exact (sqrt_sqrt _ hk).
-      refine (_ @ ap (fun y => c * c * y) e^ @ _); ring_paths. }
+      refine (_ @ ap (fun y => c * c * y) e^ @ _); cring_paths. }
     refine (Rle_trans _ _ _ (massart_abs k.+1 a hI r hr0 hr) (Rle_rewrite_l _ (Rle_refl _))).
     unfold r. change (ln (2 * INR (fcard I))) with L.
-    assert (e : 2 * INR k.+1 * L = INR k.+1 * (2 * L)) by ring_paths.
+    assert (e : 2 * INR k.+1 * L = INR k.+1 * (2 * L)) by cring_paths.
     rewrite e, (sqrt_mult_nonneg _ _ hk (Rmult_le_pos _ _ (Rlt_le_incl _ _ Rlt_0_2) hL)).
-    ring_paths.
+    cring_paths.
 Qed.

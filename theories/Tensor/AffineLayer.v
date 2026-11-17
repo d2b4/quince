@@ -31,8 +31,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics.
-From Quince.Hierarchy Require Import List FinSets Notations.
-From Quince.Reals Require Import Axioms Ring.
+From Quince.Hierarchy Require Import List FinSets Notations CRingTactic.
+From Quince.Reals Require Import Axioms.
 From Quince.Combinatorics Require Import ListSum FiniteSum FiniteSumRing.
 From Quince.Algebra Require Import Module ModuleHom FreeModule Matrix MatrixRing MatrixTranspose.
 From Quince.LinearAlgebra Require Import DotProduct.
@@ -77,7 +77,7 @@ Section Layer.
     apply path_forall; intro i.
     change (matrix_apply W2 (matrix_apply W1 x) i + matrix_apply W2 b1 i + b2 i
             = matrix_apply W2 (matrix_apply W1 x) i + (matrix_apply W2 b1 i + b2 i)).
-    ring_paths.
+    cring_paths.
   Qed.
 
   (** * 2. The gradients in the input and the bias *)
@@ -98,7 +98,7 @@ Section Layer.
     : HasGradientAt (fun c => l (affine W c x)) b delta.
   Proof.
     assert (e : forall c, c + matrix_apply W x = affine W c x).
-    { intro c. apply path_forall; intro i. change (c i + matrix_apply W x i = matrix_apply W x i + c i). ring_paths. }
+    { intro c. apply path_forall; intro i. change (c i + matrix_apply W x i = matrix_apply W x i + c i). cring_paths. }
     pose proof (grad_compose_affine idmap (matrix_apply W x) l b delta
                   (transport (fun z => HasGradientAt l z delta) (e b)^ hl)) as h.
     refine (grad_ext _ _ b _ (fun c => ap l (e c)) (grad_gradient_ext _ b _ _ (fun k => _) h)).
@@ -115,12 +115,12 @@ Section Layer.
       refine (_ @ sum_fin_plus n _ _). apply sum_fin_ext; intro j.
       change ((t (equiv_idx_fin (m :: n :: nil) (i, (j, tt))) + t' (equiv_idx_fin (m :: n :: nil) (i, (j, tt)))) * x j
               = t (equiv_idx_fin (m :: n :: nil) (i, (j, tt))) * x j + t' (equiv_idx_fin (m :: n :: nil) (i, (j, tt))) * x j).
-      ring_paths.
+      cring_paths.
     - intros r t. apply path_forall; intro i.
       refine (_ @ (sum_fin_mult_l r n _)^). apply sum_fin_ext; intro j.
       change ((r * t (equiv_idx_fin (m :: n :: nil) (i, (j, tt)))) * x j
               = r * (t (equiv_idx_fin (m :: n :: nil) (i, (j, tt))) * x j)).
-      ring_paths.
+      cring_paths.
   Qed.
 
   (** [M eₖ] for the entry [k = (i₀, j₀)]: only the row [i₀] and the
@@ -137,16 +137,16 @@ Section Layer.
                                           @ sum_fin_zero n) @ _).
       + change (kronecker _ (e (i, (j, tt))) (e (i0, (j0, tt))) * x j = 0).
         rewrite (kronecker_neq _ _ _ (fun p : e (i, (j, tt)) = e (i0, (j0, tt)) =>
-                                        q (ap fst (equiv_inj e p)))). ring_paths.
-      + ring_paths.
+                                        q (ap fst (equiv_inj e p)))). cring_paths.
+      + cring_paths.
     - refine (ap (fun r => delta i0 * r) (sum_fin_single n _ j0 (fun j q => _)) @ _).
       + change (kronecker _ (e (i0, (j, tt))) (e (i0, (j0, tt))) * x j = 0).
         rewrite (kronecker_neq _ _ _ (fun p : e (i0, (j, tt)) = e (i0, (j0, tt)) =>
                                         q (ap (fun z => fst (snd z)) (equiv_inj e p)))).
-        ring_paths.
+        cring_paths.
       + change (delta i0 * (kronecker _ (e (i0, (j0, tt))) (e (i0, (j0, tt))) * x j0)
                 = delta i0 * x j0).
-        rewrite kronecker_refl. ring_paths.
+        rewrite kronecker_refl. cring_paths.
   Qed.
 
   (** In the weights the gradient is the outer product [δ xᵀ]. *)

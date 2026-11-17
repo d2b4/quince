@@ -32,8 +32,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Notations RangeSum Projective.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
+From Quince.Hierarchy Require Import Notations RangeSum Projective CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import SquareSums.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel Measure
@@ -89,7 +89,7 @@ Proof.
   split.
   - exact (Rmult_le_pos _ _ s0 (Rlt_le_incl _ _ ip)).
   - refine (Rle_trans _ (INR m * 1 * / INR m) _ (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ ip) s1) _).
-    assert (e : INR m * 1 * / INR m = 1) by (field_paths; apply Rlt_Req_neq'; exact pm).
+    assert (e : INR m * 1 * / INR m = 1) by (cfield_paths; apply Rlt_neq; exact pm).
     rewrite e. exact (Rle_refl _).
 Qed.
 

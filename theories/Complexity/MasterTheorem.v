@@ -29,8 +29,8 @@
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
 From Quince.Combinatorics Require Import NatDivModLaws.
-From Quince.Hierarchy Require Import Notations RangeSum.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs MinMax.
+From Quince.Hierarchy Require Import Notations RangeSum CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities Abs MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import RealPower.
 From Quince.Topology Require Import FilterConstructions.
@@ -81,7 +81,7 @@ Proof.
   pose proof (Rinv_pos _ h1c) as hic.
   assert (hM : 0 ≤ a * M) by exact (Rmult_le_pos _ _ ha (fold_range_Rmax_nonneg _ _)).
   assert (hK : 0 ≤ a * M * S0) by exact (Rmult_le_pos _ _ hM (fold_range_Rmax_nonneg _ _)).
-  assert (eic : / (1 - c) * (1 - c) = 1) by (field_paths; exact (Rlt_Req_neq' _ h1c)).
+  assert (eic : / (1 - c) * (1 - c) = 1) by (cfield_paths; repeat split; positivity).
   exists (1 + / (1 - c) + a * M * S0).
   refine (nat_ind_strong (fun n => _) _). intros n IH hn.
   destruct n as [| m]; [contradiction (not_lt_zero_r _ (lt_lt_leq_trans hN1 hn)) |].
@@ -97,12 +97,12 @@ Proof.
     pose proof (Rmult_le_pos _ _ (Rlt_le_incl _ _ hgp) (Rmult_le_pos _ _ h1K (Rlt_le_incl _ _ h1c))) as h5.
     assert (e : (1 + / (1 - c) + a * M * S0) * g (S m) - (1 + / (1 - c) + a * M * S0) * (c * g (S m)) - g (S m)
                 = g (S m) * ((1 + a * M * S0) * (1 - c)) + g (S m) * (/ (1 - c) * (1 - c) - 1))
-      by ring_paths.
+      by cring_paths.
     rewrite eic in e.
     assert (e2 : a * ((1 + / (1 - c) + a * M * S0) * g (S m / b)%nat)
-                 = (1 + / (1 - c) + a * M * S0) * (a * g (S m / b)%nat)) by ring_paths.
+                 = (1 + / (1 - c) + a * M * S0) * (a * g (S m / b)%nat)) by cring_paths.
     rewrite e2 in h2.
-    assert (e3 : g (S m) * (1 - 1) = 0) by ring_paths.
+    assert (e3 : g (S m) * (1 - 1) = 0) by cring_paths.
     rewrite e3 in e.
     linarith.
   - (* Below [N]: [T (n / b) ≤ M], and [1 ≤ g n S0] as [n < b N]. *)
@@ -113,11 +113,11 @@ Proof.
       rewrite nat_add_comm. exact l. }
     pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ hgp)
                   (fold_range_Rmax_le (fun n => / g n) _ _ hnb)) as h2.
-    assert (e : g (S m) * / g (S m) = 1) by (field_paths; exact (Rlt_Req_neq' _ hgp)).
+    assert (e : g (S m) * / g (S m) = 1) by (cfield_paths; repeat split; positivity).
     rewrite e in h2.
     pose proof (Rmult_le_compat_l _ _ _ hM h2) as h3.
     pose proof (Rmult_le_pos _ _ (Rlt_le_incl _ _ hic) (Rlt_le_incl _ _ hgp)) as h4.
-    assert (e4 : a * M * (g (S m) * S0) = a * M * S0 * g (S m)) by ring_paths.
+    assert (e4 : a * M * (g (S m) * S0) = a * M * S0 * g (S m)) by cring_paths.
     rewrite e4 in h3.
     linarith.
 Qed.
@@ -166,7 +166,7 @@ Proof.
   rewrite (Rabs_pos_eq _ (hg _)), (Rabs_pos_eq _ (Rlt_le_incl _ _ h2)) in h1.
   destruct (Rlt_trichotomy 0 (g (S m))) as [[l | q] | l].
   - exact l.
-  - rewrite <- q in h1. assert (e0 : C * 0 = 0) by ring_paths. rewrite e0 in h1.
+  - rewrite <- q in h1. assert (e0 : C * 0 = 0) by cring_paths. rewrite e0 in h1.
     contradiction (Rlt_irrefl _ (Rlt_le_trans _ _ _ h2 h1)).
   - pose proof (hg (S m)). linarith.
 Qed.

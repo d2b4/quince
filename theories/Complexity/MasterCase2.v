@@ -31,8 +31,8 @@
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
 From Quince.Combinatorics Require Import NatDivModLaws DigitCount.
-From Quince.Hierarchy Require Import Notations RangeSum.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs MinMax Archimedean Pow.
+From Quince.Hierarchy Require Import Notations RangeSum CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities Abs MinMax Archimedean Pow.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Ln RealPower.
 From Quince.Complexity Require Import Asymptotic DivideConquer MasterTheorem.
@@ -78,7 +78,7 @@ Proof.
     rewrite INR_add in h1 |- *.
     change (pow (INR 1 + INR L) (S k)) with ((INR 1 + INR L) * pow (INR 1 + INR L) k).
     change (pow (INR L) (S k)) with (INR L * pow (INR L) k) in h2.
-    assert (e1 : INR 1 = 1) by (cbn; ring_paths). rewrite e1 in h1 |- *.
+    assert (e1 : INR 1 = 1) by (cbn; cring_paths). rewrite e1 in h1 |- *.
     pose proof (INR_le 0 L (leq_zero_l L)) as hx. change (INR 0) with 0 in hx.
     assert (hK : 0 ≤ T 0%nat + C) by linarith.
     pose proof (Rmult_le_pos _ _ (Rlt_le_incl _ _ ha) (pow_le a L (Rlt_le_incl _ _ ha))) as hA.
@@ -96,7 +96,7 @@ Qed.
 Lemma pow_succ_step (x : R) (hx : 0 ≤ x) (k : nat)
   : pow (x + 1) (S k) ≤ pow x (S k) + INR (S k) * pow (x + 1) k.
 Proof.
-  assert (e1 : INR 1 = 1) by (cbn; ring_paths).
+  assert (e1 : INR 1 = 1) by (cbn; cring_paths).
   induction k as [| k IH].
   - cbn. linarith.
   - change (pow (x + 1) (S (S k))) with ((x + 1) * pow (x + 1) (S k)).
@@ -124,7 +124,7 @@ Lemma case2_digits_lower (a : R) (ha : 0 < a) (b : nat) (hb : (2 <= b)%nat) (k :
   : pow a (digits b n) * pow (INR (digits b n) - INR (digits b N)) (S k) ≤ INR (S k) * M * T n.
 Proof.
   pose proof (Rlt_le_incl _ _ ha) as ha'.
-  assert (e1 : INR 1 = 1) by (cbn; ring_paths).
+  assert (e1 : INR 1 = 1) by (cbn; cring_paths).
   revert n hn. refine (nat_ind_strong (fun n => _) _). intros n IH hn.
   pose proof (INR_le 0 k (leq_zero_l k)) as hk. change (INR 0) with 0 in hk.
   assert (hk1 : 0 ≤ INR (S k)).
@@ -142,7 +142,7 @@ Proof.
     assert (hy : 0 ≤ INR L - INR L0) by linarith.
     assert (eS : INR (S L) = 1 + INR L).
     { change (INR (S L)) with (INR (1 + L)%nat). rewrite INR_add, e1. reflexivity. }
-    assert (ey : INR (S L) - INR L0 = (INR L - INR L0) + 1) by (rewrite eS; ring_paths).
+    assert (ey : INR (S L) - INR L0 = (INR L - INR L0) + 1) by (rewrite eS; cring_paths).
     rewrite ey.
     change (pow a (S L)) with (a * pow a L) in h1 |- *.
     pose proof (Rmult_le_pos _ _ ha' (pow_le a L ha')) as hA.
@@ -156,9 +156,9 @@ Proof.
   - (* [L = L0]: the left side is [0]. *)
     assert (e : digits b n = digits b N) by exact (leq_antisym (leq_pred' l) hn).
     rewrite e.
-    assert (e0 : INR (digits b N) - INR (digits b N) = 0) by ring_paths.
+    assert (e0 : INR (digits b N) - INR (digits b N) = 0) by cring_paths.
     rewrite e0. change (pow 0 (S k)) with (0 * pow 0 k).
-    assert (ez : pow a (digits b N) * (0 * pow 0 k) = 0) by ring_paths.
+    assert (ez : pow a (digits b N) * (0 * pow 0 k) = 0) by cring_paths.
     rewrite ez.
     exact (Rmult_le_pos _ _ (Rmult_le_pos _ _ hk1 hM) (master_nonneg a ha' b hb g T hg hT0 hT n)).
 Qed.
@@ -201,7 +201,7 @@ Proof.
     - pose proof (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ hp)
                     (fold_range_Rmax_le (fun n => g n / hk n) N _ l)) as h1.
       assert (e : g (S m) / hk (S m) * hk (S m) = g (S m))
-        by (field_paths; exact (Rlt_Req_neq' _ hp)).
+        by (cfield_paths; repeat split; positivity).
       change (g (S m) / hk (S m) * hk (S m) ≤ M0 * hk (S m)) in h1.
       rewrite e in h1. linarith. }
   assert (hCM : 0 ≤ Rabs C + M0) by (pose proof (Rabs_pos C); linarith).

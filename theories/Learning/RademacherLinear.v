@@ -27,8 +27,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets Notations.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs
+From Quince.Hierarchy Require Import FinSets Notations CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities Abs
   Archimedean.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sqrt VectorBounds.
@@ -66,21 +66,20 @@ Proof.
   assert (e1 : forall t : Fin 0 -> Bool,
      to_real (sup_seq (fun _ : nat => of_real (signed_sum (sign_ext t true) (fun _ => 1)))) = 1).
   { intro t. rewrite sup_seq_const.
-    assert (h1 : signed_sum (sign_ext t true) (fun _ : Fin 1 => 1) = (1 : R)) by (cbn; ring_paths).
+    assert (h1 : signed_sum (sign_ext t true) (fun _ : Fin 1 => 1) = (1 : R)) by (cbn; cring_paths).
     rewrite h1. exact (to_real_of_real 1 (Rlt_le_incl _ _ Rlt_0_1)). }
   assert (e2 : forall t : Fin 0 -> Bool,
      to_real (sup_seq (fun _ : nat => of_real (signed_sum (sign_ext t false) (fun _ => 1)))) = 0).
   { intro t. apply Rle_antisym; [| exact (to_real_nonneg _)].
     apply to_real_sup_le_of; [exact (Rle_refl _) |]. intro i. cbn.
-    refine (Rle_rewrite_l (x := - 1) _ _); [ring_paths |].
+    refine (Rle_rewrite_l (x := - 1) _ _); [cring_paths |].
     pose proof Rlt_0_1. linarith. }
   assert (e : (fun t : fp_outcome (sign_space 0) =>
      (to_real (sup_seq (fun _ : nat => of_real (signed_sum (sign_ext t true) (fun _ => 1))))
       + to_real (sup_seq (fun _ : nat => of_real (signed_sum (sign_ext t false) (fun _ => 1))))) / 2)
      = fun _ => / 2).
-  { apply path_forall; intro t. rewrite (e1 t), (e2 t). ring_paths. }
-  rewrite e, expect_const. cbn. field_paths.
-  split; apply Rlt_Req_neq'; [exact Rlt_0_2 | exact Rlt_0_1].
+  { apply path_forall; intro t. rewrite (e1 t), (e2 t). cring_paths. }
+  rewrite e, expect_const. cbn. cfield_paths. repeat split; positivity.
 Qed.
 
 (** * 2. Averages over the signs *)
@@ -103,7 +102,7 @@ Lemma sign_square `{Funext} (m : nat) (y : Fin m -> R)
 Proof.
   induction m as [| m IH].
   - refine (_ @ expect_const (sign_space 0) 0). apply ap, path_forall; intro s.
-    change (0 * 0 = (0 : R)). ring_paths.
+    change (0 * 0 = (0 : R)). cring_paths.
   - (* Average over the last sign: [((A + c)² + (A - c)²) / 2 = A² + c²]. *)
     rewrite expect_sign_succ.
     set (y' := fun j : Fin m => y (inl j)).
@@ -114,8 +113,7 @@ Proof.
        (signed_sum (sign_ext t true) y * signed_sum (sign_ext t true) y
         + signed_sum (sign_ext t false) y * signed_sum (sign_ext t false) y) / 2)
        = fun t => signed_sum t y' * signed_sum t y' + y (inr tt) * y (inr tt)).
-    { apply path_forall; intro t. rewrite !e. cbn. field_paths.
-      exact (Rlt_Req_neq' _ Rlt_0_2). }
+    { apply path_forall; intro t. rewrite !e. cbn. cfield_paths. repeat split; positivity. }
     rewrite e2, expect_plus, expect_const, IH. reflexivity.
 Qed.
 
@@ -130,7 +128,7 @@ Proof.
   assert (hv : 0 ≤ expect P (fun w => g w + (- (2 * mu) * h w + mu * mu))).
   { refine (expect_nonneg P _ _); intro w.
     assert (hh : h w * h w = g w) by exact (sqrt_sqrt _ (hg w)).
-    rewrite <- hh. refine (Rle_rewrite_r _ (Rle_0_sqr (h w - mu))). ring_paths. }
+    rewrite <- hh. refine (Rle_rewrite_r _ (Rle_0_sqr (h w - mu))). cring_paths. }
   rewrite expect_plus, expect_plus, expect_scal, expect_const in hv.
   change (expect P h) with mu in hv.
   assert (hsq : mu * mu ≤ expect P g) by linarith.
@@ -171,7 +169,7 @@ Section Linear.
     { apply ap, path_forall; intro j. rewrite dot_at. exact (sum_fin_mult_l _ d _). }
     refine (sum_fin_swap m d _ @ _).
     apply ap, path_forall; intro k. refine (_ @ (sum_fin_mult_l (w k) m _)^).
-    apply ap, path_forall; intro j. ring_paths.
+    apply ap, path_forall; intro j. cring_paths.
   Qed.
 
   (** Lemma 26.10 for a sequence of predictors in the unit ball. *)
@@ -191,7 +189,7 @@ Section Linear.
       { refine (Rle_trans _ _ _ _ (Rle_trans _ (1 * n s) _ _ (Rle_rewrite_l _ (Rle_refl _)))).
         - unfold n. rewrite !dot_at. exact (sum_fin_cauchy_schwarz d (w i) (v s)).
         - apply Rmult_le_compat_r; [exact (hn s) | exact (hw i)].
-        - ring_paths. }
+        - cring_paths. }
       exact (Rle_trans _ _ _ (Rle_abs _) (abs_le_sqrt _ _ hcs)). }
     assert (hsum : sum_fin m (fun j => dot (x j) (x j)) ≤ INR m * (c * c)).
     { refine (Rle_trans _ (sum_fin m (fun _ => c * c)) _ (sum_fin_le _ _ _ hx) _).
@@ -219,7 +217,7 @@ Section Linear.
     assert (eq : INR m = sqrt (INR m) * sqrt (INR m))
       by exact (sqrt_sqrt _ (Rlt_le_incl _ _ hmpos))^.
     set (q := sqrt (INR m)) in *. rewrite eq.
-    field_paths. exact (Rlt_Req_neq' _ hsm).
+    cfield_paths. repeat split; positivity.
   Qed.
 
 End Linear.

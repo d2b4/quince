@@ -71,7 +71,12 @@ is written and when to add one.
   (Rlt_neq _ h1) | exact (Rlt_neq _ h2)]`; in a file importing `Reals/Positivity`,
   `repeat split; positivity` closes the product whatever its order and
   numerals, from hypotheses `0 < t` (70 calls in `DeepLearning/`,
-  2026-11-17), and `Rlt_neq_neg` gives `x <> 0` from `x < 0`. Numerals stay as written, so `4` is
+  2026-11-17), and `Rlt_neq_neg` gives `x <> 0` from `x < 0`. It does not
+  close `1 - 0 <> 0` (`apply Rlt_neq; refine (Rlt_rewrite_r _ Rlt_0_1);
+  cring_paths` does), does not read `(0 < m)%nat` for `INR m`, and knows `exp`
+  only where `Analysis/PositivityFunctions` is imported: keep `Rlt_neq _
+  (INR_pos m hm)` and `Rlt_neq _ (exp_pos _)` there (`Learning/`, 2026-11-17).
+  Numerals stay as written, so `4` is
   `1 + (1 + (1 + 1))` and `0 < 2 * 2` does not prove it; `pose proof Rlt_0_1.
   repeat split; apply Rlt_neq; linarith.` covers numerals and sums such as `1
   + 0`, and `Rplus_lt_0_compat _ _ Rlt_0_1 (Rplus_lt_0_compat _ _ Rlt_0_1

@@ -32,8 +32,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics.
-From Quince.Hierarchy Require Import FinSets Notations.
-From Quince.Reals Require Import Axioms Ring.
+From Quince.Hierarchy Require Import FinSets Notations CRingTactic.
+From Quince.Reals Require Import Axioms.
 From Quince.Algebra Require Import Module ModuleHom FreeModule.
 From Quince.LinearAlgebra Require Import DotProduct.
 From Quince.Analysis Require Import FrechetDerivative Gradient GradientProduct.
@@ -122,7 +122,7 @@ Section Flat.
     { refine (transport (HasDerivativeAt _ theta) _
                 (deriv_plus _ _ theta _ _ (deriv_linear M theta) (deriv_const c theta))).
       apply path_forall; intro v; apply path_forall; intro i.
-      change (M v i + 0 = M v i). ring_paths. }
+      change (M v i + 0 = M v i). cring_paths. }
     exact (grad_compose_vjp _ l theta M delta hM hl).
   Qed.
 

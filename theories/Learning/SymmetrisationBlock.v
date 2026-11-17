@@ -25,8 +25,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Notations Subsets RangeSum Projective.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs.
+From Quince.Hierarchy Require Import Notations Subsets RangeSum Projective CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel SigmaGenerated
   MeasurableReal Integrable IndicatorReal
   MeasurableExtended.
@@ -113,7 +113,7 @@ Section Block.
   Proof.
     apply ap, path_forall. intros x. destruct (LEM (C x) _) as [c | c].
     - rewrite (e x c). reflexivity.
-    - rewrite (rind_out C x c). ring_paths.
+    - rewrite (rind_out C x c). cring_paths.
   Qed.
 
   Lemma ec_le (C : X -> HProp) (mC : is_measurable C) (F F' : X -> R) `{!IsMeasurableMap F}
@@ -124,7 +124,7 @@ Section Block.
     pose proof (integrable_cut C mC F hF). pose proof (integrable_cut C mC F' hF').
     refine (expectation_mono P _ _ _). intros x. destruct (LEM (C x) _) as [c | c].
     - rewrite (rind_in C x c), !Rmult_1_l. exact (h x c).
-    - rewrite (rind_out C x c). assert (q : forall t : R, 0 * t = 0) by (intros t; ring_paths).
+    - rewrite (rind_out C x c). assert (q : forall t : R, 0 * t = 0) by (intros t; cring_paths).
       rewrite !q. exact (Rle_refl _).
   Qed.
 
@@ -135,9 +135,9 @@ Section Block.
     rewrite <- !rind_meet.
     destruct (Rle_lt_dec (h x) 0) as [l | l].
     - rewrite (rind_in (preimage h (ray_le 0)) x l).
-      rewrite (rind_out (level_gt h 0) x (fun q => Rlt_not_le _ _ q l)). ring_paths.
+      rewrite (rind_out (level_gt h 0) x (fun q => Rlt_not_le _ _ q l)). cring_paths.
     - rewrite (rind_out (preimage h (ray_le 0)) x (fun q => Rlt_not_le _ _ l q)).
-      rewrite (rind_in (level_gt h 0) x l). ring_paths.
+      rewrite (rind_in (level_gt h 0) x l). cring_paths.
   Qed.
 
   Lemma ec_split (C : X -> HProp) (mC : is_measurable C) (h : X -> R) `{!IsMeasurableMap h}
@@ -148,7 +148,7 @@ Section Block.
     pose proof (integrable_cut _ (measurable_meet _ _ mC (measurable_real_gt h 0)) F hF).
     rewrite <- (expectation_plus P (fun x => rind (C ⊓ preimage h (ray_le 0)) x * F x)
                  (fun x => rind (C ⊓ level_gt h 0) x * F x)).
-    apply ap, path_forall. intros x. rewrite (rind_split C h x). ring_paths.
+    apply ap, path_forall. intros x. rewrite (rind_split C h x). cring_paths.
   Qed.
 
   Lemma block_cut_le (C : X -> HProp) (gC : G C) (h : X -> R) (mh : @IsMeasurableMap X R G _ h)
@@ -223,7 +223,7 @@ Section Block.
     transitivity (expectation P (fun x => sum_range (fun k => / INR m * (rind C x * loss i (z (m + k)%nat x))) m)).
     - apply ap, path_forall. intros x. unfold Symmetrisation.ghost_risk.
       rewrite <- (sum_range_mult_l (/ INR m) (fun k => rind C x * loss i (z (m + k)%nat x)) m).
-      rewrite <- (sum_range_mult_l (rind C x) (fun k => loss i (z (m + k)%nat x)) m). ring_paths.
+      rewrite <- (sum_range_mult_l (rind C x) (fun k => loss i (z (m + k)%nat x)) m). cring_paths.
     - assert (ib : forall k, IsIntegrable mu (fun x => / INR m * (rind C x * loss i (z (m + k)%nat x)))).
       { intros k. pose proof (integrable_cut C mC _ (fun x => bl (z (m + k)%nat x))). exact _. }
       rewrite (expectation_sum_range P _ ib m).
@@ -233,7 +233,7 @@ Section Block.
         rewrite (expectation_scal P (/ INR m) (fun x => rind C x * loss i (z (m + k)%nat x))).
         rewrite (ec_point C gC (loss i) (IsMeasurableMap0 := mloss i) bl (m + k) (leq_add_r m k)).
         rewrite (risk_at P z mz hl loss mloss i (m + k)). reflexivity.
-      + rewrite sum_range_const, <- INR_of_nat. field_paths. apply Rlt_Req_neq'. exact (INR_pos m hm).
+      + rewrite sum_range_const, <- INR_of_nat. cfield_paths. apply Rlt_neq. exact (INR_pos m hm).
   Qed.
 
   (** On a set of the block, [L_D(h_i)] may be replaced by [L_{S'}(h_i)]. *)
@@ -243,7 +243,7 @@ Section Block.
     pose proof (measurable_of_block C gC) as mC. pose proof (measurable_rind C mC).
     assert (e : forall F : X -> R, (fun x => rind C x * (c * (emp i m x - F x)))
                 = (fun x => c * (rind C x * emp i m x) + - (c * (rind C x * F x)))).
-    { intros F. apply path_forall. intros x. ring_paths. }
+    { intros F. apply path_forall. intros x. cring_paths. }
     rewrite !e.
     assert (b : forall x, Rabs (emp i m x) ≤ 1) by (intros x; exact (unit_abs _ (emp_unit z loss hloss m hm i x))).
     assert (bg : forall x, Rabs (ghost_risk i m x) ≤ 1) by (intros x; exact (unit_abs _ (ghost_risk_unit z loss hloss m hm i x))).

@@ -29,8 +29,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import FinSets Notations CompleteField.
-From Quince.Reals Require Import Axioms Derived Ring Abs AbsTriangle
+From Quince.Hierarchy Require Import FinSets Notations CompleteField CRingTactic.
+From Quince.Reals Require Import Axioms Derived Abs AbsTriangle
   Completeness.
 From Quince.Numbers Require Import Linarith.
 From Quince.Combinatorics Require Import FiniteSumRing FiniteSumTypes ListSum.
@@ -48,13 +48,13 @@ Section RademacherSet.
   Definition sign_flip (s : Fin n -> Bool) : Fin n -> Bool := fun i => negb (s i).
 
   Lemma rsign_negb (b : Bool) : rsign (negb b) = - rsign b.
-  Proof. destruct b; cbn; ring_paths. Qed.
+  Proof. destruct b; cbn; cring_paths. Qed.
 
   Lemma signed_sum_flip (s : Fin n -> Bool) (u : Fin n -> R)
     : signed_sum (sign_flip s) u = - signed_sum s u.
   Proof.
     unfold signed_sum. rewrite <- sum_fin_neg. apply sum_fin_ext. intro i.
-    unfold sign_flip. rewrite rsign_negb. ring_paths.
+    unfold sign_flip. rewrite rsign_negb. cring_paths.
   Qed.
 
   Definition equiv_sign_flip : (Fin n -> Bool) <~> (Fin n -> Bool)
@@ -73,8 +73,8 @@ Section RademacherSet.
     assert (e2 : expect (sign_space n) (fun s => signed_sum (sign_flip s) u)
                  = - expect (sign_space n) (fun s => signed_sum s u)).
     { refine (_ @ expect_scal (sign_space n) (- 1) (fun s => signed_sum s u) @ _);
-        [| ring_paths].
-      apply ap. apply path_forall. intro s. cbn beta. rewrite signed_sum_flip. ring_paths. }
+        [| cring_paths].
+      apply ap. apply path_forall. intro s. cbn beta. rewrite signed_sum_flip. cring_paths. }
     rewrite e2 in e.
     set (x := expect (sign_space n) (fun s : fp_outcome (sign_space n) => signed_sum s u)) in *.
     change (- x = x) in e. apply Rle_antisym; linarith.
@@ -84,7 +84,7 @@ Section RademacherSet.
   Proof.
     destruct b; cbn.
     - rewrite Rmult_1_l. exact (Rle_abs x).
-    - pose proof (Rabs_opp_le x). assert (e : - (1 : R) * x = - x) by ring_paths.
+    - pose proof (Rabs_opp_le x). assert (e : - (1 : R) * x = - x) by cring_paths.
       rewrite e. linarith.
   Qed.
 

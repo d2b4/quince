@@ -32,8 +32,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Notations HPropLattice Subsets RangeSum.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
+From Quince.Hierarchy Require Import Notations HPropLattice Subsets RangeSum CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities.
 From Quince.Analysis Require Import Exp Ln ProductDivergent SquareSums.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap FiniteMeasure.
 From Quince.Probability Require Import ProbabilityMeasure FiniteSelection UnionBound
@@ -103,7 +103,7 @@ Section Realizable.
     rewrite prob_consistent, h0.
     induction m as [| m IH].
     - reflexivity.
-    - change (prod_range (fun _ => 1 - 0) m * (1 - 0) = 1). rewrite IH. ring_paths.
+    - change (prod_range (fun _ => 1 - 0) m * (1 - 0) = 1). rewrite IH. cring_paths.
   Qed.
 
   (** * 2. Misleading samples *)
@@ -177,13 +177,13 @@ Section Realizable.
     assert (hc0 : 0 < N / delta) by exact (Rdiv_pos _ _ hN hd).
     assert (h1 : ln (N / delta) ≤ INR m * eps).
     { assert (e : ln (N / delta) = ln (N / delta) / eps * eps)
-        by (field_paths; exact (Rlt_Req_neq' _ he)).
+        by (cfield_paths; repeat split; positivity).
       rewrite e. exact (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ he) hm). }
     assert (h2 : exp (- (INR m * eps)) ≤ / (N / delta)).
     { rewrite <- (exp_ln _ hc0), <- exp_Ropp. exact (exp_le _ _ (Ropp_le_contravar _ _ h1)). }
     refine (Rle_trans _ _ _ (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ hN) h2) _).
     assert (e : N * / (N / delta) = delta)
-      by (field_paths; split; apply Rlt_Req_neq'; assumption).
+      by (cfield_paths; split; apply Rlt_neq; assumption).
     rewrite e. exact (Rle_refl _).
   Qed.
 
@@ -210,7 +210,7 @@ Section Realizable.
     - refine (Rle_trans _ _ _ (prob_join_le P _ _ mB mC) _).
       rewrite (prob_compl P _ (measurable_consistent istar m)),
         (prob_consistent_realizable istar h0 m).
-      assert (e : P B + (1 - 1) = P B) by ring_paths. rewrite e. exact hB.
+      assert (e : P B + (1 - 1) = P B) by cring_paths. rewrite e. exact hB.
     - intros x nb.
       destruct (LEM (consistent istar m x) _) as [hs | hs].
       + exact (hc x (erm x) (herm_le x) (fun b => nb (tr (inl b)))

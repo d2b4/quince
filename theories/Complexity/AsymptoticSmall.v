@@ -28,8 +28,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Notations.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Dist
+From Quince.Hierarchy Require Import Notations CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Positivity Derived Ring Order Inequalities Abs AbsTriangle Dist
   Archimedean.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences.
@@ -59,10 +59,10 @@ Proof.
   assert (hd : 0 < / (d + d)) by (apply Rinv_pos; linarith).
   assert (ed : d * / (d + d) = / (1 + 1)).
   { assert (hdd : 0 < d + d) by linarith.
-    field_paths. exact (Logic.conj (Rlt_Req_neq' _ Rlt_0_2) (Rlt_Req_neq' _ hdd)). }
+    cfield_paths. exact (Rlt_neq _ hdd, Rlt_neq _ Rlt_0_2). }
   assert (h2 : 0 < / (1 + 1)) by exact (Rinv_pos _ Rlt_0_2).
   assert (h2' : / (1 + 1) + / (1 + 1) = (1 : R)).
-  { field_paths. exact (Rlt_Req_neq' _ Rlt_0_2). }
+  { cfield_paths. repeat split; positivity. }
   pose proof (eventually_map2 _ _ _ (fun n p q => (p, q)) (tr hg)
                (eventually_map2 _ _ _ (fun n p q => (p, q)) e (l _ hd))) as all.
   strip_truncations. destruct all as [N all].
@@ -75,7 +75,7 @@ Proof.
   rewrite Rmult_assoc, ed in h4.
   assert (h5 : 0 < / (1 + 1) * Rabs (g N)) by exact (Rmult_lt_0_compat _ _ h2 h0).
   assert (h6 : / (1 + 1) * Rabs (g N) + / (1 + 1) * Rabs (g N) = Rabs (g N)).
-  { rewrite <- Rmult_plus_distr_r, h2'. ring_paths. }
+  { rewrite <- Rmult_plus_distr_r, h2'. cring_paths. }
   linarith.
 Qed.
 
@@ -119,16 +119,16 @@ Proof.
   { intros n p. pose proof (hg n) as h. rewrite p, Rabs_R0 in h. exact (Rlt_irrefl _ h). }
   assert (ev : forall n, Rdist (f n * / g n) 0 * Rabs (g n) = Rabs (f n)).
   { intro n. rewrite Rdist_0_r, Rabs_mult, (Rabs_inv _ (ng n)), <- Rmult_assoc, Rinv_l_left.
-    - ring_paths.
+    - cring_paths.
     - intro p. pose proof (hg n) as h. rewrite p in h. exact (Rlt_irrefl _ h). }
   split.
   - intros l eps he.
     assert (h2 : 0 < eps * / (1 + 1)) by exact (Rmult_lt_0_compat _ _ he (Rinv_pos _ Rlt_0_2)).
     assert (h3 : eps * / (1 + 1) < eps).
     { assert (h2' : / (1 + 1) + / (1 + 1) = (1 : R)).
-      { field_paths. exact (Rlt_Req_neq' _ Rlt_0_2). }
+      { cfield_paths. repeat split; positivity. }
       assert (e1 : eps * / (1 + 1) + eps * / (1 + 1) = eps).
-      { rewrite <- Rmult_plus_distr_l, h2'. ring_paths. }
+      { rewrite <- Rmult_plus_distr_l, h2'. cring_paths. }
       linarith. }
     pose proof (l _ h2) as e. strip_truncations. destruct e as [N e].
     refine (tr (N; fun n hn => _)).
@@ -152,7 +152,7 @@ Proof.
   assert (hd : 0 < c + 1) by linarith.
   assert (hed : 0 < eps * / (c + 1)) by exact (Rmult_lt_0_compat _ _ he (Rinv_pos _ hd)).
   assert (r : (c + 1) * (eps * / (c + 1)) = eps).
-  { field_paths. exact (Rlt_Req_neq' _ hd). }
+  { cfield_paths. repeat split; positivity. }
   refine (eventually_map2 _ _ _ (fun n h1 h2 => _) e (l _ hed)); cbn in h1, h2 |- *.
   refine (Rle_trans _ _ _ h1 _).
   refine (Rle_trans _ _ _ (Rmult_le_compat_r _ _ _ (Rabs_pos _) (_ : c ≤ c + 1)) _); [linarith |].
@@ -168,7 +168,7 @@ Proof.
   assert (hd : 0 < c + 1) by linarith.
   assert (hed : 0 < eps * / (c + 1)) by exact (Rmult_lt_0_compat _ _ he (Rinv_pos _ hd)).
   assert (r : eps * / (c + 1) * (c + 1) = eps).
-  { field_paths. exact (Rlt_Req_neq' _ hd). }
+  { cfield_paths. repeat split; positivity. }
   refine (eventually_map2 _ _ _ (fun n h1 h2 => _) (l _ hed) e); cbn in h1, h2 |- *.
   refine (Rle_trans _ _ _ h1 _).
   refine (Rle_trans _ _ _ (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ hed) h2) _).
