@@ -2120,6 +2120,242 @@ as `TransitionDiffeo`, `ChartIntegral`, and (c2a) and (c2b) as above.
 Michor p. 117 was rendered and read on 2026-11-05, after the (a1) and (a2a)
 commits that claimed it; 9.4 and 9.5 are on that page as cited.
 
+## Forms on manifolds (c3)
+
+Continues "Forms on manifolds", after (c2b).
+
+**Statements.** Michor (2008):
+
+- F1. 10.2, p. 124 (rendered): the volume bundle `Vol(M)` is the line
+  bundle with cocycle `ψ_αβ(x) = |det d(u_β ∘ u_α⁻¹)(u_α(x))|`, in the
+  convention of 8.3, p. 102 (text), `ψ_α ∘ ψ_β⁻¹(x, v) = (x, ψ_αβ(x) v)`.
+  Densities are its sections; the definition is on p. 125 (rendered).
+- F2. 10.3, p. 125 (rendered): for a compactly supported density `μ`,
+  an atlas and a partition of unity `f_α` with `supp f_α ⊂ U_α`,
+  `∫_M μ = Σ_α ∫_{u_α(U_α)} f_α(u_α⁻¹ y) ψ_α(μ(u_α⁻¹ y)) dy`.
+- F3. The Lemma of 10.3, p. 125 (rendered): `∫_M μ` does not depend on
+  the atlas or the partition. The proof, on the same page, is one change
+  of variables through `u_α ∘ v_β⁻¹` with `|det|`.
+- F4. 10.7, pp. 127–128 (text): on an oriented manifold a top form is a
+  density, and its integral is that density's integral.
+
+**Route.**
+
+1. Take a density as its family of readings, `mdensity := I → Rⁿ → R`,
+   with Michor's cocycle as the transformation law (`IsMDensity`).
+   Following `ChartIntegral`, a reading counts only on `Vc i`, through
+   `rind (Vc i)`.
+2. Prove L2 by the proof of `ChartIntegral.chart_integral_transition`,
+   with `D = |det (jac i j y)|` in its local lemma `integrand_i`.
+   `D` is positive by `Reals/Abs.Rabs_pos_lt` and
+   `TransitionJacobian.det_transition_nonzero`. No orientation is needed,
+   because the absolute value is already in the law; this is the point of
+   densities.
+3. Prove L3 by the proof of `PartitionIntegral.partition_integral_unique`,
+   through `chart_integral_split` and `chart_integral_swap`, with
+   `mdensity_mult` in place of the multiple of a form. `PartitionValue`
+   is generic over the chart integral and the multiple, so
+   `partition_value_unique` applies unchanged.
+4. Define L4 as `ManifoldIntegral.manifold_integral_value` is defined:
+   `partition_value_of` with a partition from
+   `PartitionExists.exists_partition_on` on the compact support, and L3.
+5. Prove L5 (two atlases) by the proof of
+   `DiffeoManifoldIntegral.manifold_integral_atlas`, through
+   `CrossChart.chart_integral_pullback`, again with `|det|` for `det`.
+   `IsMDensityRelated` says that `μ` and `μ'` read one section of
+   `Vol(M)`.
+6. L6: on an oriented atlas, `chart_top w` satisfies the law, by
+   `Orientation.chart_form_top_transition`
+   (`wᵢ(y) = det(jac i j y) · wⱼ(τ y)`) and `det_transition_pos`, so that
+   `det = |det|`.
+7. L7: the two integrals agree, because the chart integrals and the
+   multiples are the same terms; compare `manifold_integral_eq` with L4.
+
+**Lemmas in build order.**
+
+L1. Densities, the law `μᵢ(y) = |det J_{ij}(y)| μⱼ(τᵢⱼ y)`, and the
+pieces of the integral.
+
+```coq
+  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} {M : Type} `{Open M} {n : nat}
+    {I : Type} (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n)
+    (psi : I -> fvec (R := R) n -> M) (Vc : I -> fvec (R := R) n -> HProp)
+    `{A : !IsSmoothAtlas Uc phi psi Vc}.
+
+  Local Notation dom := (transition_dom Uc psi Vc).
+  Local Notation tau := (transition_map phi psi).
+  Local Notation jac := (transition_jacobian Uc phi psi Vc).
+
+  Definition mdensity : Type := I -> fvec (R := R) n -> R.
+
+  Definition IsMDensity (mu : mdensity) : Type
+    := forall i j y, dom i j y -> mu i y = Rabs (det (jac i j y)) * mu j (tau i j y).
+
+  Definition IsSmoothMDensity (mu : mdensity) : Type := forall i, IsSmoothOn (Vc i) (mu i).
+
+  Definition mdensity_mult (f : M -> R) (mu : mdensity) : mdensity
+    := fun i y => f (psi i y) * mu i y.
+
+  Definition IsMDensitySupportedIn (mu : mdensity) (K : M -> HProp) : Type
+    := forall i y, Vc i y -> ~ K (psi i y) -> mu i y = 0.
+
+  Definition IsCompactlySupportedMDensity (mu : mdensity) : Type
+    := merely {K : M -> HProp & (IsCompact K * IsMDensitySupportedIn mu K)%type}.
+
+  Definition mdensity_chart_integral (mu : mdensity) (i : I) : R
+    := integral (lebesgue_vec n) (fun y => rind (Vc i) y * mu i y).
+
+  Definition IsMDensityPartitionOf (mu : mdensity) (t : list (I * (M -> R))) : Type
+    := (forall e, InList e t -> IsBumpIn psi Vc (Uc (fst e)) (snd e))
+       * (forall i y, Vc i y -> list_sum (list_map (fun e => snd e (psi i y)) t) * mu i y = mu i y).
+
+  Example mdensity_mult_one (mu : mdensity) (i : I) (y : fvec (R := R) n)
+    : mdensity_mult (fun _ => 1) mu i y = 1 * mu i y
+    := idpath.
+```
+
+L2. Two charts that contain the support give one value.
+
+```coq
+  Theorem mdensity_chart_integral_transition (mu : mdensity) (hd : IsMDensity mu)
+    (hs : IsSmoothMDensity mu) (i j : I) (hO : IsMDensitySupportedIn mu (Uc i ⊓ Uc j))
+    : mdensity_chart_integral mu i = mdensity_chart_integral mu j.
+```
+
+L3. Two partitions give one value.
+
+```coq
+  Theorem mdensity_partition_unique (mu : mdensity) (hd : IsMDensity mu) (hs : IsSmoothMDensity mu)
+    (hc : IsCompactlySupportedMDensity mu) (t u : list (I * (M -> R)))
+    (ht : IsMDensityPartitionOf mu t) (hu : IsMDensityPartitionOf mu u)
+    : partition_value mdensity_chart_integral mdensity_mult mu t
+      = partition_value mdensity_chart_integral mdensity_mult mu u.
+```
+
+L4. The integral `∫_M μ` (F2), under the hypotheses of `PartitionExists`.
+
+```coq
+  Context `{ExcludedMiddle} `{PropResizing} `{Univalence} `{HasTrChoice 0 nat} {M : Type}
+    `{IsTopology M} `{!IsHausdorff M} `{!IsSecondCountable M} {n : nat} {I : Type} `{IsHSet I}
+    (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
+    (Vc : I -> fvec (R := R) n -> HProp) `{A : !IsSmoothAtlas Uc phi psi Vc}.
+
+  Definition mdensity_integral (mu : mdensity (I := I) (n := n)) (hd : IsMDensity Uc phi psi Vc mu)
+    (hs : IsSmoothMDensity Vc mu) (hc : IsCompactlySupportedMDensity psi Vc mu)
+    : PartitionValue (mdensity_chart_integral Vc) (mdensity_mult psi)
+        (IsMDensityPartitionOf Uc psi Vc) mu.
+```
+
+L5. F3: two atlases of one smooth structure, `μ` and `μ'` one density.
+The section has the context of `manifold_integral_atlas`: two `IsHSet`
+index types, `IsTopology`, `IsHausdorff`, `IsSecondCountable`, and `hF`,
+`hG` saying that `idmap` is smooth both ways.
+
+```coq
+  Definition IsMDensityRelated (mu : mdensity (I := I) (n := n)) (mu' : mdensity (I := J) (n := n))
+    : Type
+    := forall i j y, read_dom psi Vc Uc' idmap i j y
+       -> mu i y = Rabs (det (read_jacobian Uc phi psi Vc Uc' phi' psi' Vc' idmap hF i j y))
+                   * mu' j (read_map psi phi' idmap i j y).
+
+  Theorem mdensity_integral_atlas (mu : mdensity (I := I) (n := n)) (mu' : mdensity (I := J) (n := n))
+    (hd : IsMDensity Uc phi psi Vc mu) (hs : IsSmoothMDensity Vc mu)
+    (hc : IsCompactlySupportedMDensity psi Vc mu)
+    (hd' : IsMDensity Uc' phi' psi' Vc' mu') (hs' : IsSmoothMDensity Vc' mu')
+    (hc' : IsCompactlySupportedMDensity psi' Vc' mu')
+    (hr : IsMDensityRelated mu mu')
+    : (mdensity_integral Uc phi psi Vc mu hd hs hc).1
+      = (mdensity_integral Uc' phi' psi' Vc' mu' hd' hs' hc').1.
+```
+
+L6. F4, first half: on an oriented atlas a top form's readings are a
+density.
+
+```coq
+  Lemma ismdensity_chart_top (ho : IsOrientedAtlas Uc phi psi Vc) (w : manifold_form psi Vc n)
+    (hw : IsManifoldForm psi Vc w) : IsMDensity (chart_top Uc phi psi Vc w).
+```
+
+L7. F4, second half: the density has the form's integral.
+
+```coq
+  Theorem mdensity_integral_top (ho : IsOrientedAtlas Uc phi psi Vc) (w : manifold_form psi Vc n)
+    (hw : IsManifoldForm psi Vc w) (hs : IsSmoothForm Uc phi psi Vc w)
+    (hc : IsCompactlySupported psi Vc w)
+    (hsd : IsSmoothMDensity Vc (chart_top Uc phi psi Vc w))
+    (hcd : IsCompactlySupportedMDensity psi Vc (chart_top Uc phi psi Vc w))
+    : (mdensity_integral Uc phi psi Vc (chart_top Uc phi psi Vc w)
+         (ismdensity_chart_top Uc phi psi Vc ho w hw) hsd hcd).1
+      = manifold_integral Uc phi psi Vc w hw hs hc ho.
+```
+
+I checked the direction of the law by hand on `R`, with the charts
+`u₁ = id` and `u₂(x) = 2x`. The law gives `μ₂(z) = g(z/2)/2` for
+`μ₁ = g`, and then `∫ μ₂ = ∫ g`. The reversed law would give a factor of 4.
+
+**Already in Quince.**
+
+- Single-chart and partition pieces:
+  - `Differential/ChartIntegral.v`: `chart_top`, `chart_integral`,
+    `chart_integral_transition`, and the local lemma `integrand_i`.
+  - `Differential/PartitionValue.v`: `PartitionValue`, `partition_value`,
+    `partition_value_of`, `partition_value_unique`.
+  - `Differential/PartitionIntegral.v`: `IsPartitionOf`,
+    `chart_integral_split`, `chart_integral_swap`,
+    `partition_integral_unique`, `IsCompactlySupported`.
+  - `Differential/PartitionExists.v`: `exists_partition_on`.
+  - `Differential/CompactIntegrable.v`: `integrable_rind_compact`, for the
+    integrability side conditions.
+- Transitions and orientation:
+  - `Differential/TransitionJacobian.v`: `transition_jacobian`,
+    `det_transition_nonzero`, `det_transition_pos`.
+  - `Reals/Abs.v`: `Rabs_pos_lt`.
+  - `Differential/Orientation.v`: `IsOrientedAtlas`,
+    `chart_form_top_transition`.
+  - `Differential/DiffeoIntegral.v`: `integral_diffeo`.
+- Integrals of top forms and the two-atlas case:
+  - `Differential/ManifoldIntegral.v`: `manifold_integral`,
+    `manifold_integral_eq`.
+  - `Differential/CrossChart.v`: `chart_integral_pullback`.
+  - `Differential/DiffeoManifoldIntegral.v`: `manifold_integral_atlas`.
+  - `Differential/ChartJacobian.v`: `read_dom`, `read_map`,
+    `read_jacobian`.
+
+Quince lacks densities: the type, the law and the integral. Michor's
+`Vol(M)` as a line bundle is also absent. The readings stand in for it,
+as they stand in for forms in `Orientation`.
+
+**Obstacles.**
+
+- Constructive and classical steps: no new ones. The partition needs
+  `ExcludedMiddle`, `PropResizing`, `HasTrChoice 0 nat` and
+  `IsHSet I`, as in `PartitionExists`.
+- Pitfalls ("Universes: measures and σ-algebras"): copy the
+  `integral_diffeo` step of `chart_integral_transition` with its
+  measurability arguments named. Do not rebuild it.
+- Pitfalls ("Instance search: searches that do not end"): the
+  `exact _` for `IsMeasurableMap` in a product `Rabs (det ...) * mu j ...`
+  may loop. Name `measurable_real_mult` and the factors.
+- Michor's partition of unity is countable when the support is not
+  compact. The row asks for compact support only.
+
+**Split.**
+
+- (c3a): L1–L4, `Differential/Density` (one new file), following
+  Michor 10.2–10.3, pp. 124–125.
+- (c3b): L5–L7, `Differential/DensityAtlas`, following the Lemma of 10.3,
+  p. 125, and 10.7, pp. 127–128.
+
+**Faults in the source.** None found.
+
+**Checked against.** Michor, *Topics in Differential Geometry*, pp. 102,
+127–128 (page text), pp. 124–125 (rendered pages). Pages are printed pages:
+Lebl's equal the PDF's, Sjamaar's (revised edition, 2017) are PDF − 6,
+Michor's (2008, author's PDF) are PDF − 10. The Quince declarations named
+were found by `git grep` at `a2c0a23c`; the statements typecheck at
+`f34319d0`, with their proofs `Admitted` unless a proof is shown, in a
+scratch file outside the repository.
+
 ## Manifolds with boundary
 
 **Statements.** Michor, *Topics in Differential Geometry* (2008), author's
@@ -2160,6 +2396,194 @@ positive Jacobians, since the two ends need opposite signs, and the boundary
 points of a `1`-manifold carry no recorded sign. For `n.+1 ≥ 2` a chart can be
 reflected in another coordinate. So Stokes in dimension `1` covers only
 manifolds with such an atlas, not `[0, 1]`.
+
+## Manifolds with boundary (c1)
+
+Continues "Manifolds with boundary", after (c).
+
+**Statements.** Michor (2008):
+
+- 10.8, p. 128 (text): a manifold with boundary is an equivalence class
+  of atlases with charts into the half-space, and its boundary does not
+  depend on the chart.
+- F1. Lemma 10.10, p. 129 (rendered): an oriented manifold with boundary
+  has a canonical induced orientation on `∂M`. The proof shows that the
+  restriction of one oriented atlas is oriented, with `λ > 0`.
+  "Canonical" is read here as: two oriented atlases with boundary of one
+  smooth structure and one orientation induce one orientation of `∂M`.
+- F2. The boundary of two compatible atlases is one set.
+- F3. A corollary: the integral over `∂M` does not depend on the oriented
+  atlas with boundary.
+
+**Route.**
+
+1. Put the two atlases side by side as one atlas indexed by `I + J`
+   (L1). The cross transitions are smooth in both directions
+   (`IsHalfCompatible`), so the sum is an atlas with boundary (L2). With
+   co-orientation, it is oriented (L3).
+2. F2 (L4): `HalfBoundary.boundary_point_chart`, applied to the sum
+   atlas, says that whether a point is a boundary point does not depend
+   on the chart. Each atlas's charts are charts of the sum.
+3. Define `boundary_compare` as the identity on points (L5).
+4. L6 and L7 need no new analysis. Read the charts of each atlas as
+   charts of the sum. A boundary transition between an `inl` chart and
+   an `inr` chart is then a transition of the boundary atlas of the sum:
+   - it is smooth by `BoundaryAtlas.issmoothatlas_boundary` on the sum;
+   - its Jacobian has positive determinant by
+     `BoundaryOrientation.isorientedatlas_boundary` on the sum, given L3.
+
+   Transport along the equivalence of `boundary_space`s from L4.
+5. F3: apply `DiffeoManifoldIntegral.manifold_integral_pullback` with
+   `F = boundary_compare`, `G` the comparison back, and L6–L7. The
+   boundary has the topology `Topology/Subspace.istopology_sub` and the
+   instances `ishausdorff_boundary` and `issecondcountable_boundary`, set
+   up as `StokesManifold` sets them up. F3 is not typechecked; it is that
+   theorem's statement at these arguments.
+
+**Lemmas in build order.**
+
+L1. The sum of two atlases with boundary, and their compatibility.
+
+```coq
+  Context `{ExcludedMiddle} `{Funext} {M : Type} `{Open M} {n : nat} {I J : Type}
+    (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n.+1)
+    (psi : I -> fvec (R := R) n.+1 -> M) (Vc : I -> fvec (R := R) n.+1 -> HProp)
+    (Uc' : J -> M -> HProp) (phi' : J -> M -> fvec (R := R) n.+1)
+    (psi' : J -> fvec (R := R) n.+1 -> M) (Vc' : J -> fvec (R := R) n.+1 -> HProp).
+
+  Definition sum_Uc : I + J -> M -> HProp := fun k => match k with inl i => Uc i | inr j => Uc' j end.
+  Definition sum_phi : I + J -> M -> fvec (R := R) n.+1
+    := fun k => match k with inl i => phi i | inr j => phi' j end.
+  Definition sum_psi : I + J -> fvec (R := R) n.+1 -> M
+    := fun k => match k with inl i => psi i | inr j => psi' j end.
+  Definition sum_Vc : I + J -> fvec (R := R) n.+1 -> HProp
+    := fun k => match k with inl i => Vc i | inr j => Vc' j end.
+
+  Example sum_phi_inr (j : J) (x : M) : sum_phi (inr j) x = phi' j x := idpath.
+
+  Definition IsHalfCompatible : Type
+    := prod (forall i j, IsSmoothHalf (Vc i ⊓ preimage (psi i) (Uc' j)) (fun y => phi' j (psi i y)))
+            (forall j i, IsSmoothHalf (Vc' j ⊓ preimage (psi' j) (Uc i)) (fun y => phi i (psi' j y))).
+
+  Definition IsHalfCoOriented : Type
+    := prod (forall i j y, (Vc i ⊓ preimage (psi i) (Uc' j)) y
+               -> forall D, HasHalfJacobian (Vc i ⊓ preimage (psi i) (Uc' j))
+                              (fun z => phi' j (psi i z)) y D -> 0 < det D)
+            (forall j i y, (Vc' j ⊓ preimage (psi' j) (Uc i)) y
+               -> forall D, HasHalfJacobian (Vc' j ⊓ preimage (psi' j) (Uc i))
+                              (fun z => phi i (psi' j z)) y D -> 0 < det D).
+```
+
+L2. The sum is an atlas with boundary. Then
+`Context `{!IsHalfAtlas Uc phi psi Vc} `{!IsHalfAtlas Uc' phi' psi' Vc'}`.
+
+```coq
+  Lemma ishalfatlas_sum (hc : IsHalfCompatible) : IsHalfAtlas sum_Uc sum_phi sum_psi sum_Vc.
+```
+
+L3. With co-orientation, the sum is oriented.
+
+```coq
+  Lemma isorientedhalfatlas_sum (hc : IsHalfCompatible)
+    (ho : IsOrientedHalfAtlas Uc phi psi Vc) (ho' : IsOrientedHalfAtlas Uc' phi' psi' Vc')
+    (hx : IsHalfCoOriented)
+    : IsOrientedHalfAtlas sum_Uc sum_phi sum_psi sum_Vc.
+```
+
+L4. F2: one boundary.
+
+```coq
+  Theorem boundary_point_compatible (hc : IsHalfCompatible) (x : M)
+    : boundary_point Uc phi x <-> boundary_point Uc' phi' x.
+```
+
+L5. The comparison of the two boundaries. Context: `ExcludedMiddle`,
+`Univalence`, `Open M`, both atlases with boundary, and
+`hc : IsHalfCompatible Uc phi psi Vc Uc' phi' psi' Vc'`.
+
+```coq
+  Definition boundary_compare : boundary_space Uc phi -> boundary_space Uc' phi'
+    := fun p => (p.1; fst (boundary_point_compatible Uc phi psi Vc Uc' phi' psi' Vc' hc p.1) p.2).
+
+  Example boundary_compare_at (p : boundary_space Uc phi) : (boundary_compare p).1 = p.1
+    := idpath.
+```
+
+L6. It is smooth between the two boundary atlases.
+
+```coq
+  Theorem issmoothmap_boundary_compare
+    : IsSmoothMap (boundary_psi Uc phi psi Vc) (boundary_cod Uc phi Vc)
+        (boundary_dom Uc' phi') (boundary_phi Uc' phi') boundary_compare.
+```
+
+L7. F1: it preserves the induced orientations.
+
+```coq
+  Theorem isorientationpreserving_boundary_compare
+    (ho : IsOrientedHalfAtlas Uc phi psi Vc) (ho' : IsOrientedHalfAtlas Uc' phi' psi' Vc')
+    (hx : IsHalfCoOriented Uc phi psi Vc Uc' phi' psi' Vc')
+    : IsOrientationPreserving (boundary_dom Uc phi) (boundary_phi Uc phi)
+        (boundary_psi Uc phi psi Vc) (boundary_cod Uc phi Vc)
+        (boundary_dom Uc' phi') (boundary_phi Uc' phi')
+        (boundary_psi Uc' phi' psi' Vc') (boundary_cod Uc' phi' Vc')
+        boundary_compare issmoothmap_boundary_compare.
+```
+
+**Already in Quince.**
+
+- Half-space charts and atlases:
+  - `Differential/HalfAtlas.v`: `IsHalfAtlas`.
+  - `Differential/HalfSpace.v`: `IsSmoothHalf`.
+  - `Differential/HalfJacobian.v`: `HasHalfJacobian`,
+    `hashalfjacobian_unique`.
+  - `Differential/HalfOrientation.v`: `IsOrientedHalfAtlas`.
+- The boundary as a manifold:
+  - `Differential/HalfBoundary.v`: `boundary_point`, `boundary_point_chart`,
+    and `half_inverse_boundary`, which is generic.
+  - `Differential/BoundaryChart.v`: `boundary_space`, `boundary_index`,
+    `boundary_dom`, `boundary_phi`, `boundary_psi`, `boundary_cod`.
+  - `Differential/BoundaryAtlas.v`: `issmoothatlas_boundary`,
+    `ishausdorff_boundary`, `issecondcountable_boundary`.
+  - `Differential/BoundaryOrientation.v`: `isorientedatlas_boundary`,
+    `boundary_jacobian_rest`.
+- Maps and integrals:
+  - `Differential/CrossChart.v`: `IsOrientationPreserving`.
+  - `Differential/DiffeoManifoldIntegral.v`: `manifold_integral_pullback`.
+
+Quince lacks two things: any statement relating two atlases with
+boundary, and the comparison map.
+
+**Obstacles.**
+
+- `boundary_space` of the sum atlas is a different type from that of
+  each atlas. L4 gives an equivalence, and L6–L7 need a transport across
+  it.
+- Pitfalls ("Instance search: searches that do not end", the entry of
+  2026-11-05): `unfold IsOrientationPreserving. exact _.` does not return.
+  Prove L7 by giving the positivity proof directly.
+- In dimension 1 (`n = 0`) the hypotheses of L3 and L7 cannot all hold
+  for `[0, 1]`; see the fault under Stokes (c5). The lemmas are true
+  there but say nothing about `[0, 1]`.
+- Constructive steps: none beyond those of `HalfBoundary` and
+  `BoundaryOrientation`.
+
+**Split.**
+
+- (c1a): L1–L4, the sum atlas and the boundary of a smooth structure,
+  following Michor 10.8, p. 128.
+- (c1b): L5–L7 and F3, following Lemma 10.10, p. 129.
+
+**Faults in the source.** None in 10.10 for `m ≥ 2`. For `m = 1`, see
+Stokes (c5).
+
+**Checked against.** Michor, *Topics in Differential Geometry*, p. 128 (page
+text), p. 129 (rendered pages). Pages are printed pages: Lebl's equal the
+PDF's, Sjamaar's (revised edition, 2017) are PDF − 6, Michor's (2008,
+author's PDF) are PDF − 10. The Quince declarations named were found by `git
+grep` at `a2c0a23c`; the statements typecheck at `f34319d0`, with their
+proofs `Admitted` unless a proof is shown, in a scratch file outside the
+repository.
 
 ## Stokes's theorem on compact oriented manifolds with boundary
 
@@ -2317,6 +2741,429 @@ or a unit normal.
 **Checked against.** Sjamaar, revised 2017 edition, pp. 113, 119, 120–121
 (text; pp. 119 and 120 rendered); Michor, author's PDF, p. 129 (text and rendered
 page); Lee not read; the statements typechecked at `05b6a89`.
+
+## Stokes's theorem on manifolds with boundary (c5)
+
+Continues "Stokes's theorem on compact oriented manifolds with boundary",
+after (c4).
+
+**Statements.**
+
+- F1. Michor (2008), 10.11, pp. 129–130 (p. 129 rendered, p. 130 text),
+  on his manifolds of 10.8, p. 128 (text): second countable, metrizable,
+  with an equivalence class of atlases. For a compactly supported
+  `(m − 1)`-form, `∫_M dω = ∫_{∂M} i*ω = ∫_{∂M} ω`. On the class, this
+  says that both sides do not depend on the oriented atlas with
+  boundary, and that `stokes_manifold` holds on any one of them.
+- F2. Dimension 1. For an oriented 1-manifold `M` with boundary and a
+  compactly supported function `f`, `∫_M df = Σ_{p ∈ ∂M} ε(p) f(p)`,
+  with `ε(p) = ±1` the induced orientation. This follows Sjamaar (2017):
+  - section 8.2, p. 104 (text): "An orientation of a point is a sign";
+  - p. 116 (text): the induced orientation of the boundary, outward normal
+    first; Example 9.6, p. 117 (text), applies it to the half-space;
+  - Theorem 9.9, p. 119 (text): Stokes for every `n`.
+
+**Route (F1).**
+
+1. L1: the integral on an atlas with boundary does not depend on the
+   atlas in one co-oriented class. Run the proof of
+   `DiffeoManifoldIntegral.manifold_integral_atlas` on half atlases,
+   through the sum atlas of MwB (c1) L2–L3. Read both partitions as
+   partitions of the sum, and compare by `HalfIntegral.half_integral_eq`
+   on the sum.
+2. L2: related forms have related `half_d`. By
+   `HalfAtlasExtDeriv.half_d_transition` on the sum atlas, the cross
+   transition is one of its transitions.
+3. L3: related forms have one boundary form, through
+   `boundary_compare`. Compare readings with
+   `BoundaryForm.chart_form_boundary_form` in a boundary chart of the sum.
+4. F1 is `StokesManifold.stokes_manifold` on any one atlas, with the left
+   side moved by L1–L2 and the right side by L3 and MwB (c1) F3.
+
+**Route (F2).** This needs a definition first: an orientation of a
+0-manifold as a sign at each point, and the boundary orientation of a
+1-manifold, `ε(p) = +1` where the chart's `x₀ ≤ 0` side is inside `M`
+and the chart preserves orientation, and `−1` otherwise. Quince's
+`IsOrientedHalfAtlas` cannot express this, because no chart at `0` of
+`[0, 1]` into `x₀ ≤ 0` preserves orientation. The statement could be
+about an oriented atlas without boundary on the interior together with
+half charts that may reverse orientation. The proof is the
+one-dimensional case of `StokesHalf.stokes_halfspace`, with signs, by a
+partition.
+
+**Lemmas in build order.** Context for L1–L3: `ExcludedMiddle`,
+`PropResizing`, `Univalence`, `HasTrChoice 0 nat`, `IsTopology M`,
+`IsHausdorff M`, two atlases with boundary, and
+`hc : IsHalfCompatible Uc phi psi Vc Uc' phi' psi' Vc'` from MwB (c1).
+
+L0. Two half forms read one form in the two atlases.
+
+```coq
+  Definition IsHalfFormRelated {k : nat} (w : half_form (I := I) (n := n) k)
+    (w' : half_form (I := J) (n := n) k) : Type
+    := forall i j y, (Vc i ⊓ preimage (psi i) (Uc' j)) y
+       -> forall D, HasHalfJacobian (Vc i ⊓ preimage (psi i) (Uc' j)) (fun z => phi' j (psi i z)) y D
+       -> forall v : Fin k -> fvec (R := R) n.+1,
+          w i y v = w' j (phi' j (psi i y)) (fun a => matrix_apply D (v a)).
+```
+
+L1. One integral on a co-oriented class.
+
+```coq
+  Theorem half_integral_atlas (w : half_form (I := I) (n := n) n.+1)
+    (w' : half_form (I := J) (n := n) n.+1) (hr : IsHalfFormRelated w w')
+    (hw : IsHalfForm Uc phi psi Vc w) (hs : IsSmoothHalfForm Vc w)
+    (hcs : IsCompactlySupportedHalf psi Vc w) (ho : IsOrientedHalfAtlas Uc phi psi Vc)
+    (hw' : IsHalfForm Uc' phi' psi' Vc' w') (hs' : IsSmoothHalfForm Vc' w')
+    (hcs' : IsCompactlySupportedHalf psi' Vc' w') (ho' : IsOrientedHalfAtlas Uc' phi' psi' Vc')
+    (hx : IsHalfCoOriented Uc phi psi Vc Uc' phi' psi' Vc')
+    : half_integral Uc phi psi Vc w hw hs hcs ho = half_integral Uc' phi' psi' Vc' w' hw' hs' hcs' ho'.
+```
+
+L2. `d` commutes with the change of atlas.
+
+```coq
+  Theorem half_d_related {k : nat} (w : half_form (I := I) (n := n) k)
+    (w' : half_form (I := J) (n := n) k) (hr : IsHalfFormRelated w w')
+    (hs : IsSmoothHalfForm Vc w) (hs' : IsSmoothHalfForm Vc' w')
+    : IsHalfFormRelated (half_d Uc phi psi Vc w hs) (half_d Uc' phi' psi' Vc' w' hs').
+```
+
+L3. One boundary form.
+
+```coq
+  Theorem boundary_form_related {k : nat} (w : half_form (I := I) (n := n) k)
+    (w' : half_form (I := J) (n := n) k) (hr : IsHalfFormRelated w w')
+    (hw : IsHalfForm Uc phi psi Vc w) (hw' : IsHalfForm Uc' phi' psi' Vc' w')
+    (p : boundary_space Uc phi) (X : Fin k -> tangent_space (boundary_psi Uc phi psi Vc)
+                                                (boundary_cod Uc phi Vc) p)
+    : mform_pullback (boundary_dom Uc phi) (boundary_phi Uc phi) (boundary_psi Uc phi psi Vc)
+        (boundary_cod Uc phi Vc) (boundary_dom Uc' phi') (boundary_phi Uc' phi')
+        (boundary_psi Uc' phi' psi' Vc') (boundary_cod Uc' phi' Vc')
+        (boundary_compare Uc phi psi Vc Uc' phi' psi' Vc' hc)
+        (issmoothmap_boundary_compare Uc phi psi Vc Uc' phi' psi' Vc' hc)
+        (boundary_form Uc' phi' psi' Vc' w' hw') p X
+      = boundary_form Uc phi psi Vc w hw p X.
+```
+
+L4. F2, as mathematics, not typechecked. For `M` a Hausdorff space with
+an atlas of charts into `x₀ ≤ 0` of dimension 1, an orientation `o` of
+the interior, the induced sign `ε` on `∂M`, and `f` smooth with compact
+support: `∫_M df = Σ_{p ∈ ∂M ∩ supp f} ε(p) f(p)`. Quince has no
+definition yet of an orientation of a 1-manifold with boundary that
+admits `[0, 1]`, or of a signed sum over a 0-manifold, to state it
+against.
+
+**Already in Quince.**
+
+- `Differential/StokesManifold.v`: `stokes_manifold`, `StokesFor`,
+  `stokes_one_chart`, `stokes_partial_sum`.
+- `Differential/HalfIntegral.v`: `half_integral`, `half_integral_eq`.
+- `Differential/HalfForm.v`: `half_form`, `IsHalfForm`,
+  `IsSmoothHalfForm`, `IsCompactlySupportedHalf`.
+- `Differential/HalfAtlasExtDeriv.v`: `half_d`, `half_d_transition`.
+- `Differential/BoundaryForm.v`: `boundary_form`,
+  `chart_form_boundary_form`.
+- `Differential/HalfPartition.v`: `half_partition_on`.
+- `Differential/BoundaryOrientation.v`: `isorientedatlas_dim_zero`.
+- `Differential/StokesHalf.v`: `stokes_halfspace`.
+
+Quince lacks three things:
+
+- everything relating two atlases with boundary (MwB (c1), then L1–L3);
+- for F1 as Michor states it, Urysohn's metrization theorem (Smooth
+  manifolds (a3));
+- for F2, a signed boundary orientation.
+
+**Obstacles.**
+
+- Metrizability. Quince's manifolds are Hausdorff with a countable base.
+  Michor's "second countable metrizable" is the same class only through
+  Urysohn's metrization theorem (Smooth manifolds (a3), absent). F1 can
+  be stated and proved now on Hausdorff second countable spaces. The
+  block on (a3) affects only the identification with Michor's
+  hypothesis.
+- `IsOrientedHalfAtlas` quantifies over every half Jacobian, so in
+  dimension 1 it rules out `[0, 1]`. F2 needs a separate definition. Do
+  not weaken `IsOrientedHalfAtlas`, which (c)–(c4) use.
+- Pitfalls: "Instance search: searches that do not end" (orientation
+  preservation; `Open` on boundary spaces), and "Universes: measures and
+  σ-algebras" for L1's integrals.
+
+**Split.**
+
+- (c5a): L0–L1, following Michor 10.3 and 10.7 through 10.8, pp. 125–128;
+  needs MwB (c1a).
+- (c5b): L2–L3 and F1, following 10.11, pp. 129–130; needs MwB (c1b).
+- (c5c): L4, the signed orientation and F2, following Sjamaar 8.2,
+  p. 104, pp. 116–117, and 9.9, p. 119.
+
+**Faults in the source.** Michor's Lemma 10.10, p. 129 (rendered), and
+so his 10.11 proof, fail for `m = 1`. The proof starts from "an oriented
+atlas" with charts into `x₀ ≤ 0`, and `[0, 1]` has none:
+
+- a chart at `0` must reverse orientation (`x ↦ −x`);
+- a chart at `1` must preserve it (`x ↦ x − 1`);
+- their transition then has derivative `−1` on the overlap.
+
+I checked this by hand. Since the interior is connected, no choice of
+charts avoids such a transition. The boundary signs of F2 are then not
+produced. Quince's (c) row already says "empty in dimension 1". The row
+text of (c5) states the fault correctly.
+
+**Checked against.** Michor, *Topics in Differential Geometry*, pp. 129–130
+(rendered pages), p. 128 (page text); Sjamaar, *Manifolds and Differential
+Forms*, pp. 104, 116–117, 119 (page text). Pages are printed pages: Lebl's
+equal the PDF's, Sjamaar's (revised edition, 2017) are PDF − 6, Michor's
+(2008, author's PDF) are PDF − 10. The Quince declarations named were found
+by `git grep` at `a2c0a23c`; the statements typecheck at `f34319d0`, with
+their proofs `Admitted` unless a proof is shown, in a scratch file outside
+the repository.
+
+## Vector fields on manifolds
+
+New material. It sits beside "The Frobenius theorem" and uses Smooth
+manifolds (d4) (`VectorField`).
+
+**Statements.** Michor (2008):
+
+- 3.3, p. 22 (text): vector fields are the derivations of `C^∞(M)`.
+  Quince's `vector_field` is defined that way.
+- F1. 3.4, pp. 22–23. The bracket `[X, Y] = X ∘ Y − Y ∘ X` is defined on
+  p. 22 (text). The Theorem, p. 23 (rendered), gives:
+  - `[X, Y] = −[Y, X]`;
+  - `[X, [Y, Z]] = [[X, Y], Z] + [Y, [X, Z]]`;
+  - `[fX, Y] = f[X, Y] − (Yf)X`;
+  - `[X, fY] = f[X, Y] + (Xf)Y`.
+- F2. 3.5, p. 23 (rendered): an integral curve is `c'(t) = X(c(t))` for
+  all `t ∈ J`.
+- F3. Lemma 3.6, p. 23 (rendered): for each `x` there is an open
+  interval `Jₓ ∋ 0` and an integral curve with `cₓ(0) = x`, unique if
+  `Jₓ` is maximal.
+- F4. 3.7, pp. 24–25 (text): the maximal flow `Fl^X` is smooth on an
+  open domain `D(X) ⊃ 0 × M`. `Fl(t + s, x) = Fl(t, Fl(s, x))` holds in
+  this sense: if the right side exists, the left side exists and they are
+  equal. L11 is that clause.
+- F5. 3.12, p. 27 (text): `L_X f = d/dt|₀ (Fl^X_t)* f = X f`. 3.13,
+  p. 27, with its proof continuing on p. 28 (text): `L_X Y = [X, Y]`.
+
+**Route.**
+
+1. (a) The bracket: `f ↦ X(Yf) − Y(Xf)` is smooth and a derivation. The
+   second-order terms cancel pointwise from the derivation law of `X`
+   and `Y` on `Yf`, `Xf` and `fg`. The four laws are equalities of
+   derivations, so prove them by `VectorField.path_vector_field` and
+   `ring_paths`.
+2. (b) Integral curves. Read `X` in a chart through
+   `VectorField.vector_field_chart`, which gives a smooth field on
+   `Vc i`.
+   - Forward existence: `PicardLindelof.picard_lindelof`, with the
+     Lipschitz bound from `MeanValueIneq.lipschitz_near` on a closed ball
+     inside `Vc i`.
+   - Backward time: solve for `−X` forward and reverse. At `0` both
+     one-sided derivatives equal `X(p)`, so the glued curve is derivable.
+     This avoids section 23's backward row (g2a).
+   - Uniqueness on an interval: the set where two curves agree is closed
+     (Hausdorff) and open (`PicardUnique.ivp_unique` in a chart), and an
+     interval is connected.
+3. (c) Flows. Section 23's (g4) has the flow on `R`ⁿ and its group law.
+   On `M`, glue the chart flows by uniqueness, as in Michor's proof of
+   3.7, pp. 24–25. Smoothness of `Fl` in `(t, x)` needs section 23's
+   (g3b4) and its higher-order versions; the group law (L11) does not.
+4. (d) Lie derivative. `L_X f = X f` (3.12) follows from the definition
+   of an integral curve; L12 is the `t = 0` case. `L_X Y = [X, Y]` (3.13)
+   needs `Fl` smooth in `x` and the tangent map of `Fl_t`, so it comes
+   after (c).
+
+**Lemmas in build order.** Context: `ExcludedMiddle`, `Funext`,
+`Open M`, a smooth atlas; `VF := vector_field psi Vc`,
+`SF := smooth_function psi Vc`.
+
+L1. A difference of smooth functions is smooth.
+
+```coq
+  Lemma issmoothfunction_sub (f g : M -> R) (hf : IsSmoothFunction psi Vc f)
+    (hg : IsSmoothFunction psi Vc g) : IsSmoothFunction psi Vc (fun x => f x - g x).
+```
+
+L2. The bracket, `[X, Y] f = X(Yf) − Y(Xf)`.
+
+```coq
+  Definition vector_field_bracket_fun (X Y : VF) (f : SF) : SF
+    := (fun x => (X.1 (Y.1 f)).1 x - (Y.1 (X.1 f)).1 x;
+        issmoothfunction_sub _ _ (X.1 (Y.1 f)).2 (Y.1 (X.1 f)).2).
+
+  Lemma isvectorfield_vector_field_bracket (X Y : VF) : IsVectorField psi Vc (vector_field_bracket_fun X Y).
+
+  Definition vector_field_bracket (X Y : VF) : VF := (vector_field_bracket_fun X Y; isvectorfield_vector_field_bracket X Y).
+
+  Example vector_field_bracket_apply (X Y : VF) (f : SF) (x : M)
+    : ((vector_field_bracket X Y).1 f).1 x = (X.1 (Y.1 f)).1 x - (Y.1 (X.1 f)).1 x
+    := idpath.
+
+  Example vector_field_bracket_zero_r (X : VF) (f : SF) (x : M)
+    : ((vector_field_bracket X (vector_field_zero Uc phi psi Vc)).1 f).1 x = 0.
+  Proof.
+    change ((X.1 (smooth_const Uc phi psi Vc 0)).1 x - 0 = 0).
+    rewrite (vector_field_const Uc phi psi Vc X 0 x). ring_paths.
+  Qed.
+```
+
+L3. `[X, Y] = −[Y, X]`.
+
+```coq
+  Theorem vector_field_bracket_antisym (X Y : VF)
+    : vector_field_bracket X Y = vector_field_neg Uc phi psi Vc (vector_field_bracket Y X).
+```
+
+L4. Jacobi, in Michor's form `[X, [Y, Z]] = [[X, Y], Z] + [Y, [X, Z]]`.
+
+```coq
+  Theorem vector_field_bracket_jacobi (X Y Z : VF)
+    : vector_field_bracket X (vector_field_bracket Y Z)
+      = vector_field_plus Uc phi psi Vc (vector_field_bracket (vector_field_bracket X Y) Z) (vector_field_bracket Y (vector_field_bracket X Z)).
+```
+
+L5. `[hX, Y] = h[X, Y] − (Yh)X`.
+
+```coq
+  Theorem vector_field_bracket_mult_l (h : SF) (X Y : VF)
+    : vector_field_bracket (vector_field_mult Uc phi psi Vc h X) Y
+      = vector_field_plus Uc phi psi Vc (vector_field_mult Uc phi psi Vc h (vector_field_bracket X Y))
+          (vector_field_neg Uc phi psi Vc (vector_field_mult Uc phi psi Vc (Y.1 h) X)).
+```
+
+L6. `[X, hY] = h[X, Y] + (Xh)Y`.
+
+```coq
+  Theorem vector_field_bracket_mult_r (h : SF) (X Y : VF)
+    : vector_field_bracket X (vector_field_mult Uc phi psi Vc h Y)
+      = vector_field_plus Uc phi psi Vc (vector_field_mult Uc phi psi Vc h (vector_field_bracket X Y))
+          (vector_field_mult Uc phi psi Vc (X.1 h) Y).
+```
+
+L7. Integral curves (F2), through the derivation: for every smooth `f`,
+`(f ∘ c)'(t) = (Xf)(c t)`.
+
+```coq
+  Definition IsIntegralCurve (X : VF) (a b : R) (c : R -> M) : Type
+    := forall t, a < t -> t < b -> forall f : SF,
+       derivable_pt_lim (fun s => f.1 (c s)) t ((X.1 f).1 (c t)).
+```
+
+L8. Uniqueness (F3), on a Hausdorff `M`.
+
+```coq
+  Theorem integral_curve_unique `{!IsHausdorff M} (X : VF) (a b t0 : R) (c d : R -> M)
+    (hc : IsIntegralCurve X a b c) (hd : IsIntegralCurve X a b d)
+    (h0 : a < t0) (h1 : t0 < b) (e : c t0 = d t0)
+    : forall t, a < t -> t < b -> c t = d t.
+```
+
+L9. Existence (F3).
+
+```coq
+  Theorem integral_curve_exists (X : VF) (p : M)
+    : merely {eps : R & {c : R -> M & prod (0 < eps) (prod (c 0 = p) (IsIntegralCurve X (- eps) eps c))}}.
+```
+
+L10. The maximal flow (F4, first half).
+
+```coq
+  Definition IsMaximalFlow (X : VF) (alpha omega : M -> R) (Fl : R -> M -> M) : Type
+    := forall p, prod (prod (alpha p < 0) (0 < omega p))
+         (prod (Fl 0 p = p)
+           (prod (IsIntegralCurve X (alpha p) (omega p) (fun t => Fl t p))
+              (forall a b (c : R -> M), a < 0 -> 0 < b -> c 0 = p -> IsIntegralCurve X a b c
+                 -> prod (prod (alpha p ≤ a) (b ≤ omega p))
+                      (forall t, a < t -> t < b -> c t = Fl t p)))).
+```
+
+L11. The group law (F4).
+
+```coq
+  Theorem mflow_add `{!IsHausdorff M} (X : VF) (alpha omega : M -> R) (Fl : R -> M -> M)
+    (hF : IsMaximalFlow X alpha omega Fl) (p : M) (s t : R)
+    (hs : prod (alpha p < s) (s < omega p))
+    (ht : prod (alpha (Fl s p) < t) (t < omega (Fl s p)))
+    : prod (prod (alpha p < s + t) (s + t < omega p)) (Fl (s + t) p = Fl t (Fl s p)).
+```
+
+L12. A test: 3.12 at `t = 0`, `(f ∘ c)'(0) = (Xf)(c 0)`.
+
+```coq
+  Example lie_derivative_function (X : VF) (eps : R) (c : R -> M) (pe : 0 < eps)
+    (hc : IsIntegralCurve X (- eps) eps c) (f : SF)
+    : derivable_pt_lim (fun s => f.1 (c s)) 0 ((X.1 f).1 (c 0)).
+  Proof. refine (hc 0 _ pe f). linarith. Qed.
+```
+
+L13. Existence of the maximal flow, and its smoothness and `L_X Y = [X, Y]`
+(F4, F5): not typechecked. Smoothness of `Fl` on its open domain needs a
+statement of smoothness on `R × M` with a variable domain, which
+`CylinderAtlas`'s `M × R` atlas can carry only once it is shown second
+countable (Smooth manifolds (e1)) and section 23's (g3b4) gives `C¹`
+dependence. Write these after (c).
+
+**Already in Quince.**
+
+- `Differential/VectorField.v`: `vector_field`, `IsVectorField`,
+  `vector_field_plus`, `vector_field_mult`, `vector_field_neg`,
+  `vector_field_scale`, `vector_field_zero`, `vector_field_const`,
+  `vector_field_chart`, `path_vector_field`, `IsSmoothSection`,
+  `equiv_vector_field_section`.
+- `Differential/Atlas.v`: `IsSmoothFunction`, `smooth_function`,
+  `issmoothfunction_plus`, `issmoothfunction_mult`,
+  `issmoothfunction_const`.
+- `Differential/Tangent.v`: `smooth_const`, `path_smooth_function`.
+- `Differential/PicardBounds.v`: `solves_ivp`.
+- `Differential/PicardLindelof.v`: `picard_lindelof`.
+- `Differential/PicardUnique.v`: `ivp_unique`.
+- `Differential/PicardDependence.v`: `ivp_unique_lipschitz`.
+- `Differential/MeanValueIneq.v`: `lipschitz_near`.
+
+Quince lacks the following:
+
+- the bracket and integral curves on a manifold;
+- section 23's (g4), flows on `R`ⁿ, absent;
+- section 23's (g3b4), `C¹` dependence, absent;
+- for L13, Smooth manifolds (e1), absent.
+
+**Obstacles.**
+
+- L7 does not ask that `c` be continuous. On a Hausdorff manifold
+  continuity should follow from L7 applied to chart bumps
+  (`ChartBump.chart_bump`) and chart coordinates. This is an inference
+  that I did not check. If the uniqueness proof needs continuity
+  explicitly, add it to `IsIntegralCurve`.
+- The uniqueness argument (closed and open in an interval) uses
+  `ExcludedMiddle`, through a supremum.
+- `integral_curve_exists` is stated with `merely`: the chart and the
+  `ε` are chosen, and `picard_time` then gives a value.
+- Names:
+  - `lie_bracket` is not used, because the Frobenius hint proposes it
+    for fields on `R`ⁿ;
+  - `flow_add` is not used, because section 23's hint proposes it;
+  - `mflow_add` is the manifold version.
+
+**Split.**
+
+- (a): L1–L6, following 3.4, pp. 22–23. Ready now.
+- (b): L7–L9 and L12, following 3.5–3.6, p. 23.
+- (c): L10–L11, following 3.7, pp. 24–25. Needs section 23's (g4); the
+  backward half of a flow uses (b)'s reversal.
+- (d): L13, following 3.7, pp. 24–25, and 3.12–3.13, pp. 27–28. Needs
+  (c), section 23's (g3b4) and Smooth manifolds (e1).
+
+**Faults in the source.** None found.
+
+**Checked against.** Michor, *Topics in Differential Geometry*, pp. 22,
+24–25, 27–28 (page text), p. 23 (rendered pages). Pages are printed pages:
+Lebl's equal the PDF's, Sjamaar's (revised edition, 2017) are PDF − 6,
+Michor's (2008, author's PDF) are PDF − 10. The Quince declarations named
+were found by `git grep` at `a2c0a23c`; the statements typecheck at
+`f34319d0`, with their proofs `Admitted` unless a proof is shown, in a
+scratch file outside the repository.
 
 ## The Frobenius theorem
 
@@ -2958,6 +3805,272 @@ are PDF − 10. The Quince declarations named were found by `git grep` at
 `Admitted` unless a proof is shown, in a scratch file outside the
 repository.
 
+## De Rham cohomology on manifolds (a1)
+
+Continues "De Rham cohomology", after (a).
+
+**Statements.** Michor (2008), 11.1, p. 131 (rendered):
+
+- F1. `Z(M)` is a graded subalgebra of `Ω(M)`: closed forms are closed
+  under the wedge.
+- F2. `B(M)` is a graded ideal in `Z(M)`, `B(M) ∧ Z(M) ⊂ B(M)`, "from
+  the derivation property `d(φ ∧ ψ) = dφ ∧ ψ + (−1)^{deg φ} φ ∧ dψ`".
+- F3. `H*(M) = Z(M)/B(M)` is an algebra, graded by
+  `Hᵏ(M) = ker d / im d`. Each `Hᵏ(M)` is a real vector space.
+- F4. For smooth `f : M → N`, `f*` induces an algebra homomorphism
+  `H*(N) → H*(M)`, by 9.5 and 9.9.
+
+The row adds "for `M` second countable, metrizable and possibly with
+boundary". 11.1 opens with "a smooth manifold which may have boundary".
+
+**Route.**
+
+1. On an open set (L1–L3): the partials of `a ∧ b` follow the product
+   rule (L1), from `IsFormDerivOn` and the bilinearity of `wedge`
+   (`Tensor/WedgeLinear.wedge_alt_plus_r`). Leibniz for `ext_deriv`
+   follows by summing over `j`, through `FormSums.ext_deriv_plus`.
+   Then:
+   - L2 is two zero terms;
+   - L3: `b ∧ dβ = (−1)^l d(b ∧ β)` for closed `b` of degree `l`.
+
+   The closed factor is written first, so that the degree
+   `(k + 1) + l` reduces to `(k + l).+1`.
+2. On a manifold, read every form in a chart. Use
+   `SmoothForm.chart_form_wedge`, `ManifoldExtDeriv.chart_form_mform_d`
+   and `FormChart.mform_path_chart`, and apply L1–L3 to the readings.
+   This gives L4–L7.
+3. Cup product: `mclosed_wedge` on representatives, and L7 for
+   well-definedness on `Quotient`. Write `mderham_cup` by
+   `Quotient_rec` twice, with `qglue` and `ManifoldClosedForms.mform_d_sub`
+   for the bilinearity of the difference. The unit is `mclosed_const 1`.
+4. `Hᵏ(M)` is a module: `mclosed_form` is a subspace, `mcohomologous`
+   is congruence modulo the exact forms, and the operations pass to the
+   quotient. `Algebra/QuotientModule.qm_carrier` is a model for a
+   quotient module, but `mderham` is a `Quotient` of a relation, so prove
+   the module laws by `Quotient_ind_hprop`.
+5. `f*` is multiplicative on forms (`mform_pullback_wedge`), and
+   `mderham_pullback` is defined on representatives.
+
+**Lemmas in build order.** Context for L1–L3: `ExcludedMiddle`,
+`Funext`, `U` open in `R`ⁿ (`oU : IsOpenVec U`).
+
+L1. The product rule for partials,
+`∂ⱼ(a ∧ b) = ∂ⱼa ∧ b + a ∧ ∂ⱼb`.
+
+```coq
+  Lemma isformderivon_wedge {k l : nat} (a : form n k) (b : form n l)
+    (Da : Fin n -> form n k) (Db : Fin n -> form n l)
+    (fa : IsFormOn U a) (fb : IsFormOn U b)
+    (ha : IsFormDerivOn U a Da) (hb : IsFormDerivOn U b Db)
+    : IsFormDerivOn U (wedge a b) (fun j y u => wedge (Da j) b y u + wedge a (Db j) y u).
+```
+
+L2. On `U`, closed forms are closed under the wedge.
+
+```coq
+  Theorem isclosedon_wedge {k l : nat} (a : form n k) (b : form n l)
+    (ha : IsSmoothFormOn U a) (hb : IsSmoothFormOn U b)
+    (ca : IsClosedOn U a) (cb : IsClosedOn U b)
+    : IsClosedOn U (wedge a b).
+```
+
+L3. On `U`, a closed form wedge an exact form is exact.
+
+```coq
+  Theorem isexacton_wedge {k l : nat} (b : form n l) (a : form n k.+1)
+    (hb : IsSmoothFormOn U b) (cb : IsClosedOn U b) (he : IsExactOn U a)
+    : IsExactOn U (wedge b a).
+
+  Example wedge_degree_succ {k l : nat} (b : form n l) (a : form n k.+1)
+    : form n (k + l).+1
+    := wedge b a.
+```
+
+Context for L4–L12: `ExcludedMiddle`, `PropResizing`, `Univalence`,
+`IsTopology M`, `IsHausdorff M`, a smooth atlas;
+`SM`, `CL` and `EX` are `IsSmoothMForm`, `IsMClosed` and `IsMExact`.
+
+L4. A wedge of smooth forms is smooth.
+
+```coq
+  Lemma issmoothmform_wedge {k l : nat} (a : manifold_form psi Vc k) (b : manifold_form psi Vc l)
+    (ha : SM a) (hb : SM b) : SM (mform_wedge psi Vc a b).
+```
+
+L5. Michor's derivation property on `M`.
+
+```coq
+  Theorem mform_d_wedge {k l : nat} (a : manifold_form psi Vc k) (b : manifold_form psi Vc l)
+    (ha : SM a) (hb : SM b) (p : M) (X : Fin (l + k).+1 -> tangent_space psi Vc p)
+    : mform_d Uc phi psi Vc (mform_wedge psi Vc a b) (fst (issmoothmform_wedge a b ha hb))
+        (snd (issmoothmform_wedge a b ha hb)) p X
+      = transport (fun d => manifold_form psi Vc d) (nat_add_succ_r l k)
+          (mform_wedge psi Vc (mform_d Uc phi psi Vc a (fst ha) (snd ha)) b) p X
+        + pow (- 1) k * mform_wedge psi Vc a (mform_d Uc phi psi Vc b (fst hb) (snd hb)) p X.
+```
+
+The sign `(−1)^k` assumes that `wedge a b` puts `a`'s slots first, as
+`ext_deriv`'s `wedge (dx j) (D j)` reads `dxⱼ ∧ Dⱼ`. This is an
+inference. Check it on `k = 0` before proving.
+
+L6. F1.
+
+```coq
+  Theorem ismclosed_wedge {k l : nat} (a : manifold_form psi Vc k) (b : manifold_form psi Vc l)
+    (ha : SM a) (hb : SM b) (ca : CL a) (cb : CL b) : CL (mform_wedge psi Vc a b).
+```
+
+L7. F2.
+
+```coq
+  Theorem ismexact_wedge {k l : nat} (b : manifold_form psi Vc l) (a : manifold_form psi Vc k.+1)
+    (hb : SM b) (cb : CL b) (he : EX a) : EX (mform_wedge psi Vc b a).
+```
+
+L8. The cup product (F3).
+
+```coq
+  Definition mclosed_wedge {k l : nat} (a : mclosed_form Uc phi psi Vc k)
+    (b : mclosed_form Uc phi psi Vc l) : mclosed_form Uc phi psi Vc (l + k)
+    := (mform_wedge psi Vc a.1 b.1;
+        (issmoothmform_wedge a.1 b.1 (fst a.2) (fst b.2),
+         ismclosed_wedge a.1 b.1 (fst a.2) (fst b.2) (snd a.2) (snd b.2))).
+
+  Definition mderham_cup {k l : nat} : mderham Uc phi psi Vc k -> mderham Uc phi psi Vc l
+    -> mderham Uc phi psi Vc (l + k).
+
+  Lemma mderham_cup_class {k l : nat} (a : mclosed_form Uc phi psi Vc k)
+    (b : mclosed_form Uc phi psi Vc l)
+    : mderham_cup (class_of _ a) (class_of _ b) = class_of _ (mclosed_wedge a b).
+```
+
+L9. `Hᵏ(M)` is a real vector space (F3).
+
+```coq
+  Definition mderham_plus {k : nat} : mderham Uc phi psi Vc k -> mderham Uc phi psi Vc k
+    -> mderham Uc phi psi Vc k.
+
+  Definition mderham_scale {k : nat} : R -> mderham Uc phi psi Vc k -> mderham Uc phi psi Vc k.
+
+  Definition mderham_neg {k : nat} (c : mderham Uc phi psi Vc k) : mderham Uc phi psi Vc k
+    := mderham_scale (- 1) c.
+
+  #[local] Instance plus_mderham {k : nat} : Plus (mderham Uc phi psi Vc k) := mderham_plus.
+  #[local] Instance zero_mderham {k : nat} : Zero (mderham Uc phi psi Vc k)
+    := mderham_zero Uc phi psi Vc k.
+  #[local] Instance neg_mderham {k : nat} : Neg (mderham Uc phi psi Vc k) := mderham_neg.
+  #[local] Instance scalar_mderham {k : nat} : Scalar R (mderham Uc phi psi Vc k) := mderham_scale.
+
+  Theorem isleftmodule_mderham (k : nat) : IsLeftModule R (mderham Uc phi psi Vc k).
+```
+
+L10. The unit: on the right the degree `0 + k` is `k` by computation.
+
+```coq
+  Theorem mderham_cup_one {k : nat} (c : mderham Uc phi psi Vc k)
+    : mderham_cup (l := 0) c (class_of _ (mclosed_const Uc phi psi Vc 1)) = c.
+```
+
+L11. Associativity, with the degrees matched as in `Forms.wedge_assoc`.
+
+```coq
+  Theorem mderham_cup_assoc {k l m : nat} (a : mderham Uc phi psi Vc k)
+    (b : mderham Uc phi psi Vc l) (c : mderham Uc phi psi Vc m)
+    : mderham_cup (mderham_cup a b) c
+      = transport (mderham Uc phi psi Vc) (nat_add_assoc m l k)^ (mderham_cup a (mderham_cup b c)).
+```
+
+L12. F4. Context: two Hausdorff manifolds, `F : M → N` with
+`hF : IsSmoothMap psi Vc Uc' phi' F`.
+
+```coq
+  Theorem mderham_pullback_cup {k l : nat} (c : mderham Uc' phi' psi' Vc' k)
+    (d : mderham Uc' phi' psi' Vc' l)
+    : mderham_pullback Uc phi psi Vc Uc' phi' psi' Vc' F hF (l + k) (mderham_cup Uc' phi' psi' Vc' c d)
+      = mderham_cup Uc phi psi Vc (mderham_pullback Uc phi psi Vc Uc' phi' psi' Vc' F hF k c)
+          (mderham_pullback Uc phi psi Vc Uc' phi' psi' Vc' F hF l d).
+```
+
+L13. The same on an atlas with boundary: not typechecked. Quince has
+`half_d` but no closed forms, exact forms or `mderham` on a half atlas
+to state it against. It needs the analogue of `ManifoldClosedForms` and
+`ManifoldDeRham` for `half_form`.
+
+**Already in Quince.**
+
+- Forms on open sets:
+  - `Differential/Forms.v`: `wedge`, `isformon_wedge`, `wedge_comm`,
+    `wedge_assoc`, `IsFormOn`.
+  - `Differential/ExtDeriv.v`: `ext_deriv`.
+  - `Differential/FormSums.v`: `ext_deriv_plus`.
+  - `Differential/ClosedForms.v`: `IsFormDerivOn`, `IsClosedOn`,
+    `IsExactOn`, `IsSmoothFormOn`, `exact_closed`, `ext_deriv_unique`.
+  - `Tensor/WedgeLinear.v`: `wedge_alt_plus_r`.
+- Forms on manifolds:
+  - `Differential/ManifoldForm.v`: `mform_wedge`, `ismanifoldform_wedge`.
+  - `Differential/SmoothForm.v`: `issmoothform_wedge`, `chart_form_wedge`.
+  - `Differential/ManifoldExtDeriv.v`: `mform_d`, `chart_form_mform_d`.
+  - `Differential/FormChart.v`: `chart_form`, `mform_path_chart`.
+  - `Differential/ManifoldFormPullback.v`: `mform_pullback_wedge`.
+- Cohomology:
+  - `Differential/ManifoldClosedForms.v`: `IsMClosed`, `IsMExact`,
+    `IsSmoothMForm`, `mform_sub`, `mform_d_sub`, `mexact_closed`.
+  - `Differential/ManifoldDeRham.v`: `mderham`, `mclosed_form`,
+    `mcohomologous`, `mderham_zero`, `mclosed_const`, `path_mderham`,
+    `mderham_const_inj`.
+  - `Differential/ManifoldDeRhamPullback.v`: `mderham_pullback`.
+  - `Algebra/QuotientModule.v`: `qm_carrier`.
+
+Quince lacks the following:
+
+- the Leibniz rule for `d`, on `R`ⁿ and on manifolds;
+- the product rule L1;
+- every algebraic structure on `mderham`;
+- de Rham cohomology on atlases with boundary.
+
+**Obstacles.**
+
+- Degrees. `nat_add` recurses on its first argument:
+  - `k.+1 + l` and `0 + k` reduce;
+  - `l + k.+1` does not.
+
+  So a closed factor goes first (L3, L7). The `dα ∧ β` term of L5 needs
+  `transport` along `nat_add_succ_r`, and associativity along
+  `nat_add_assoc`, as in `Forms.wedge_assoc`. Graded commutativity, if
+  wanted, is `Forms.wedge_comm` with `nat_add_comm`. 11.1 does not claim
+  it.
+- `IsExactOn` is a match on the degree. Degree `0` exact means zero, so
+  L3 and L7 are stated for an exact factor of degree `k.+1`.
+- Classical steps: `ExcludedMiddle` and `PropResizing`, through
+  `mform_d`.
+- Pitfalls: "Other tactics: truncations, destruct and induction", for
+  `Quotient_ind_hprop` on two classes; "Instance search: searches that
+  do not end", for the local `Plus`/`Scalar` instances on `mderham`.
+  Keep them local.
+
+**Split.**
+
+- (a1a): L1–L3 on open sets, following 11.1, p. 131. These are shared
+  with the open-subsets (a1) row: land them once, in `ClosedForms` or a
+  new `WedgeDeriv`.
+- (a1b): L4–L7, following 11.1, p. 131.
+- (a1c): L8–L12, following 11.1, p. 131.
+- (a1d): L13, with boundary; needs half-atlas closed forms first.
+  The row's metrizable clause waits on Smooth manifolds (a3) and adds no
+  mathematics here.
+
+**Faults in the source.** None found. Two notes on the row: its "needs"
+clause names (a) and Smooth manifolds (a3) but not the product rule,
+which the open-subsets (a1) row would hold, and (a3) blocks only the
+hypothesis wording.
+
+**Checked against.** Michor, *Topics in Differential Geometry*, p. 131
+(rendered pages). Pages are printed pages: Lebl's equal the PDF's, Sjamaar's
+(revised edition, 2017) are PDF − 6, Michor's (2008, author's PDF) are PDF −
+10. The Quince declarations named were found by `git grep` at `a2c0a23c`;
+the statements typecheck at `f34319d0`, with their proofs `Admitted` unless
+a proof is shown, in a scratch file outside the repository.
+
 ## Smooth manifolds (e1)
 
 Continues "Smooth manifolds" and the "Landed, the cylinder" note under
@@ -3120,6 +4233,314 @@ rewritten under `issmoothon_ext`. The cylinder of (e) is not the case
   locators F2–F3.
 
 **Checked against.** Michor, *Topics in Differential Geometry*, p. 11
+(rendered pages). Pages are printed pages: Lebl's equal the PDF's, Sjamaar's
+(revised edition, 2017) are PDF − 6, Michor's (2008, author's PDF) are PDF −
+10. The Quince declarations named were found by `git grep` at `a2c0a23c`;
+the statements typecheck at `f34319d0`, with their proofs `Admitted` unless
+a proof is shown, in a scratch file outside the repository.
+
+## De Rham cohomology on manifolds (b1)
+
+Continues "De Rham cohomology", after (b).
+
+**Statements.**
+
+- F1. Michor (2008), 11.4. The Lemma is stated on p. 132 (text), with a
+  remark there; the proof is on p. 133 (rendered). The proof uses
+  `T = ∂/∂t`, a smooth vector field on `R × M`, the insertion `i_T`, and
+  `I₀¹ = ∫₀¹ dt`. With `h̄ := I₀¹ ∘ i_T ∘ h*`, it shows
+  `(d ∘ I₀¹ ∘ i_T + I₀¹ ∘ i_T ∘ d) ∘ h* = h₁* − h₀*`, for every form.
+- Sjamaar (2017), Lemma 10.7, p. 128 (text), the same identity for the
+  cylinder operator `κ` on `M × [0, 1]`, with the homotopy formula
+  Theorem 10.8, p. 129 (text).
+
+In Quince's orientation `M × R`, the formula is: for every smooth `θ` on
+the cylinder, `ins₁* θ − ins₀* θ = d(κθ) + κ(dθ)`.
+
+**Route.**
+
+1. L1: `mcyl_field` is a smooth section. In a cylinder chart
+   `φᵢ × id` it is the chart vector of the last basis vector,
+   `fbasis n.+1 last` (`CylinderField.mcyl_field_chart`). Its components
+   are constant, so they are smooth.
+2. L2: `d` of a smooth form is smooth: `ManifoldExtDeriv.issmoothform_mform_d`
+   and `ismanifoldform_mform_d`, paired.
+3. L3, in a chart. Read `θ` in the chart `φᵢ × id`, and use
+   `ManifoldCylinderOp.iscylinderop_chart` to read `κθ` as the open-set
+   cylinder operator of the reading. The open-set formula for every form
+   is the open-subsets (b1) row (Sjamaar 10.7 on `U × R`). Prove it by
+   splitting `θ = dt ∧ α + β` in the reading, or by the computation in
+   `CylinderExact.cylinder_op_deriv`, keeping the `κ(dθ)` term.
+4. Glue: both sides are manifold forms, so compare readings with
+   `FormChart.mform_path_chart`, as `mcylinder_exact` does.
+5. L4 is the degree-0 case, where `d(κθ)` is absent.
+
+**Lemmas in build order.** Context as in `ManifoldDeRhamHomotopy`:
+`ExcludedMiddle`, `PropResizing`, `Univalence`, `IsTopology M`,
+`IsHausdorff M`, a smooth atlas, and the four cylinder hints:
+
+```coq
+  #[local] Hint Extern 0 (Open (M * R)) => exact open_mcyl : typeclass_instances.
+  #[local] Hint Extern 0 (IsTopology (M * R)) => exact istopology_mcyl : typeclass_instances.
+  #[local] Hint Extern 0 (IsHausdorff (M * R)) => exact ishausdorff_mcyl : typeclass_instances.
+  #[local] Hint Extern 0 (IsSmoothAtlas (mcyl_Uc Uc) (mcyl_phi phi) (mcyl_psi psi) (mcyl_Vc Vc))
+    => exact (issmoothatlas_mcyl Uc phi psi Vc) : typeclass_instances.
+```
+
+with `UcX`, `phiX`, `psiX` and `VcX` the cylinder atlas and
+`pb e w` the pullback along `mcyl_ins e`.
+
+L1. `T = ∂/∂t` is a smooth vector field on the cylinder.
+
+```coq
+  Theorem issmoothsection_mcyl_field
+    : IsSmoothSection psiX VcX (fun q => mcyl_field Uc phi psi Vc (fst q) (snd q)).
+```
+
+L2. `d` keeps smoothness, as one pair.
+
+```coq
+  Lemma issmoothmform_mform_d {N : Type} `{IsTopology N} `{!IsHausdorff N} {m : nat} {J : Type}
+    (Uc' : J -> N -> HProp) (phi' : J -> N -> fvec (R := R) m) (psi' : J -> fvec (R := R) m -> N)
+    (Vc' : J -> fvec (R := R) m -> HProp) `{!IsSmoothAtlas Uc' phi' psi' Vc'} {k : nat}
+    (w : manifold_form psi' Vc' k) (hw : IsSmoothMForm Uc' phi' psi' Vc' w)
+    : IsSmoothMForm Uc' phi' psi' Vc' (mform_d Uc' phi' psi' Vc' w (fst hw) (snd hw)).
+```
+
+L3. F1, the homotopy formula for every form.
+
+```coq
+  Theorem mcylinder_formula {k : nat} (th : manifold_form psiX VcX k.+1)
+    (hth : IsSmoothMForm UcX phiX psiX VcX th) (p : M) (X : Fin k.+1 -> tangent_space psi Vc p)
+    : mform_sub psi Vc (pb 1 th) (pb 0 th) p X
+      = mform_d Uc phi psi Vc (mcyl_op Uc phi psi Vc th hth)
+          (fst (issmoothmform_mcyl_op Uc phi psi Vc th hth))
+          (snd (issmoothmform_mcyl_op Uc phi psi Vc th hth)) p X
+        + mcyl_op Uc phi psi Vc (mform_d UcX phiX psiX VcX th (fst hth) (snd hth))
+            (issmoothmform_mform_d UcX phiX psiX VcX th hth) p X.
+```
+
+L4. Degree 0: `ins₁* f − ins₀* f = κ(df)`.
+
+```coq
+  Theorem mcylinder_formula_zero (th : manifold_form psiX VcX 0)
+    (hth : IsSmoothMForm UcX phiX psiX VcX th) (p : M) (X : Fin 0 -> tangent_space psi Vc p)
+    : mform_sub psi Vc (pb 1 th) (pb 0 th) p X
+      = mcyl_op Uc phi psi Vc (mform_d UcX phiX psiX VcX th (fst hth) (snd hth))
+          (issmoothmform_mform_d UcX phiX psiX VcX th hth) p X.
+```
+
+I checked the sign of L3 by hand on `M = R`, for `θ = g dx` and
+`θ = h dt`.
+
+**Already in Quince.**
+
+- The cylinder atlas: `Differential/CylinderAtlas.v`: `open_mcyl`,
+  `istopology_mcyl`, `ishausdorff_mcyl`, `issmoothatlas_mcyl`, `mcyl_Uc`,
+  `mcyl_ins`, `issmoothmap_mcyl_ins`, `issmoothmap_mcyl_fst`.
+- The field `T`: `Differential/CylinderField.v`: `mcyl_field`,
+  `mcyl_field_deriv`, `mcyl_field_chart`.
+- The operator `κ`: `Differential/ManifoldCylinderOp.v`: `mcyl_op`,
+  `mcyl_value`, `issmoothmform_mcyl_op`, `iscylinderop_chart`.
+- The closed-form case:
+  - `Differential/ManifoldDeRhamHomotopy.v`: `mcylinder_exact`,
+    `chart_form_ins`.
+  - `Differential/CylinderExact.v`: `cylinder_op_deriv`,
+    `cylinder_exact`; both are for closed forms only.
+  - `Differential/CylinderOp.v`: `IsCylinderOp`.
+- Smoothness of `d`, sections and readings:
+  - `Differential/ManifoldExtDeriv.v`: `ismanifoldform_mform_d`,
+    `issmoothform_mform_d`.
+  - `Differential/VectorField.v`: `IsSmoothSection`.
+  - `Differential/FormChart.v`: `mform_path_chart`.
+
+Quince lacks two things:
+
+- the open-set formula for every form, the open-subsets (b1) row
+  (absent);
+- the smoothness of `mcyl_field` as a section.
+
+**Obstacles.**
+
+- Pitfalls ("Instance search: searches that do not end", the entry of
+  2026-11-07): `Open (M * R)` must come from the `Hint Extern` lines
+  above, never from `#[local] Existing Instance open_mcyl`.
+- Michor's `R × M` is Quince's `M × R`: time is the last chart
+  coordinate, as `mcyl_field_chart` shows. Keep that order.
+- Classical steps: `ExcludedMiddle` and `PropResizing`, as in
+  `ManifoldDeRhamHomotopy`.
+
+**Split.**
+
+- (b1a): L1–L2, following 11.4, p. 133.
+- (b1b): L3–L4, following 11.4, pp. 132–133, and Sjamaar 10.7, p. 128.
+  Needs the open-subsets (b1) row.
+
+**Faults in the source.** Michor 11.4, p. 133 (rendered), the first
+displayed line of the proof:
+
+- It prints `(d ∘ I₀¹ ∘ i_T + I₀¹ ∘ i_T ∘ d) ∘ h* = d ∘ h̄ − h̄ ∘ d`.
+  The right side should be `d ∘ h̄ + h̄ ∘ d`, since `h* ∘ d = d ∘ h*`
+  (9.9). The next line of the proof uses `+`.
+- I checked this by that algebra and by a hand computation on
+  `M = R`.
+- On the same page, "for `ω ∈ Ωᵏ(M)` with `dω = 0`" should read
+  `Ωᵏ(N)`, since `ω` is pulled back by `f, g : M → N`.
+
+Two notes on the row:
+
+- Its "over (b) and Smooth manifolds (e1)" overstates one dependency
+  and misses another. L1–L4 typecheck on Quince's Hausdorff cylinder
+  atlas without second countability, so (e1) is not needed for them.
+- The open-subsets (b1) row, which the row does not name, is needed.
+
+**Checked against.** Michor, *Topics in Differential Geometry*, p. 132 (page
+text), p. 133 (rendered pages); Sjamaar, *Manifolds and Differential Forms*,
+pp. 128–129 (page text). Pages are printed pages: Lebl's equal the PDF's,
+Sjamaar's (revised edition, 2017) are PDF − 6, Michor's (2008, author's PDF)
+are PDF − 10. The Quince declarations named were found by `git grep` at
+`a2c0a23c`; the statements typecheck at `f34319d0`, with their proofs
+`Admitted` unless a proof is shown, in a scratch file outside the
+repository.
+
+## De Rham cohomology on manifolds (b2)
+
+Continues "De Rham cohomology", after (b). A short hint: the sources
+give a complete proof that a session can follow.
+
+**Statements and proof.**
+
+- Sjamaar (2017):
+  - Example 10.5, p. 127 (rendered): the definition of contractible.
+  - Theorem 10.17, p. 131 (rendered), the Poincaré lemma, with its
+    complete proof on the same page: `dβ = α` for `β = κφ*(α)`.
+  - Theorem 10.25, p. 135 (rendered): `H^k_DR(M) = R` for `k = 0` and
+    `0` for `k ≥ 1`.
+- Michor (2008), 11.12, p. 138 (rendered): the same, through
+  `H*(c) = H*(Id_M)` by 11.4.
+
+**Proof to follow.**
+
+- Degree `k + 1`: apply `ManifoldDeRhamHomotopy.mderham_homotopy` to the
+  contraction, with `F₁ = id` and `F₀` the constant map. Then:
+  - `mderham_pullback_idmap` handles `F₁`;
+  - L1–L3 below show that the pullback along a constant map kills
+    degree `k + 1`.
+- Degree 0: `ismexact_homotopy` makes `f − f(p₀)` exact in degree 0,
+  that is zero. So the closed 0-forms are the constants without any
+  connectivity argument. Then `mderham_const_inj` and `mclosed_const`
+  give the equivalence with `R`, as `DeRhamStar.derham_star_degree_zero`
+  does on a star-shaped set.
+
+**Gaps.**
+
+- Sjamaar's contraction is on `M × [0, 1]`; Quince's homotopies are on
+  `M × R`. Take the contraction on `M × R`, as stated below. A
+  contraction on `M × [0, 1]` gives one after a smooth step `R → [0, 1]`
+  (`SmoothStep`). This is my own remark, not the source's.
+- Michor's "since `M` is connected" is not needed, by the degree-0 step
+  above.
+- The pullback along a constant map (L1–L3) is not in Quince.
+
+**Typechecked statements.** Section `Const`:
+`ExcludedMiddle`, `Univalence`, `M` and `N` with `IsTopology` and smooth
+atlases.
+
+L1. A constant map is smooth.
+
+```coq
+  Lemma issmoothmap_const (q : N) : IsSmoothMap psi Vc Uc' phi' (fun _ : M => q).
+```
+
+L2. Its tangent map is zero.
+
+```coq
+  Lemma tangent_map_const (q : N) (p : M) (X : tangent_space psi Vc p)
+    (g : smooth_function psi' Vc')
+    : (tangent_map Uc phi psi Vc Uc' phi' psi' Vc' (fun _ => q) (issmoothmap_const q) p X).1 g = 0.
+```
+
+L3. It pulls back forms of positive degree to zero; in degree 0 it gives
+the value at `q`.
+
+```coq
+  Lemma mform_pullback_const {k : nat} (q : N) (w : manifold_form psi' Vc' k.+1)
+    (hw : IsManifoldForm psi' Vc' w) (p : M) (v : Fin k.+1 -> tangent_space psi Vc p)
+    : mform_pullback Uc phi psi Vc Uc' phi' psi' Vc' (fun _ => q) (issmoothmap_const q) w p v = 0.
+
+  Example mform_pullback_const_degree_zero (q : N) (w : manifold_form psi' Vc' 0) (p : M)
+    (v : Fin 0 -> tangent_space psi Vc p)
+    : mform_pullback Uc phi psi Vc Uc' phi' psi' Vc' (fun _ => q) (issmoothmap_const q) w p v
+      = w q (fun a => Empty_rec a).
+  Proof. unfold mform_pullback. apply ap. apply path_forall. intros []. Defined.
+```
+
+Section `Contraction`: the context of `ManifoldDeRhamHomotopy` and its
+four cylinder hints.
+
+L4. The contraction (Sjamaar 10.5).
+
+```coq
+  Definition IsSmoothContraction (Hm : M * R -> M) (p0 : M) : Type
+    := prod (IsSmoothMap (mcyl_psi psi) (mcyl_Vc Vc) Uc phi Hm)
+         (prod (forall p, Hm (p, 0) = p0) (forall p, Hm (p, 1) = p)).
+
+  Context (Hm : M * R -> M) (p0 : M) (hc : IsSmoothContraction Hm p0).
+```
+
+L5. Sjamaar 10.17.
+
+```coq
+  Theorem contraction_exact {k : nat} (w : manifold_form psi Vc k.+1)
+    (hw : IsSmoothMForm Uc phi psi Vc w) (cw : IsMClosed Uc phi psi Vc w)
+    : IsMExact Uc phi psi Vc w.
+```
+
+L6. Closed 0-forms are constant.
+
+```coq
+  Theorem contraction_closed_const (w : manifold_form psi Vc 0)
+    (hw : IsSmoothMForm Uc phi psi Vc w) (cw : IsMClosed Uc phi psi Vc w)
+    (p : M) (v : Fin 0 -> tangent_space psi Vc p)
+    : w p v = w p0 (fun a => Empty_rec a).
+```
+
+L7. Sjamaar 10.25, both degrees.
+
+```coq
+  Theorem mderham_contraction_zero (k : nat) (c : mderham Uc phi psi Vc k.+1)
+    : c = mderham_zero Uc phi psi Vc k.+1.
+
+  Theorem mderham_contraction_degree_zero : mderham Uc phi psi Vc 0 <~> R.
+```
+
+**Starts from.**
+
+- `Differential/ManifoldDeRhamHomotopy.v`: `mderham_homotopy`,
+  `ismexact_homotopy`.
+- `Differential/ManifoldDeRhamPullback.v`: `mderham_pullback`,
+  `mderham_pullback_idmap`.
+- `Differential/ManifoldDeRham.v`: `mderham_const_inj`, `mclosed_const`,
+  `mderham_zero`, `path_mderham`.
+- `Differential/ManifoldFormPullback.v`: `mform_pullback`.
+- `Differential/TangentMap.v`: `tangent_map`.
+- `Differential/Tangent.v`: `derivation_const`, `smooth_const`.
+- `Tensor/Multilinear.v`: `multilinear_zero`.
+- `Differential/SmoothMap.v`: `issmoothmap_idmap`.
+- `Topology/Space.v`: `continuous_const`.
+- `Differential/SmoothOn.v`: `issmoothon_const`.
+- `Differential/DeRhamStar.v`: `derham_star_degree_zero`, as a model.
+
+**Split.**
+
+- (b2a): L1–L3, the constant map.
+- (b2b): L4–L7, following Sjamaar 10.17, p. 131, and 10.25, p. 135.
+
+**Faults in the source.** None in Sjamaar 10.17 or 10.25. For 11.4,
+which Michor's 11.12 uses, see (b1).
+
+**Checked against.** Sjamaar, *Manifolds and Differential Forms*, pp. 127,
+131, 135 (rendered pages); Michor, *Topics in Differential Geometry*, p. 138
 (rendered pages). Pages are printed pages: Lebl's equal the PDF's, Sjamaar's
 (revised edition, 2017) are PDF − 6, Michor's (2008, author's PDF) are PDF −
 10. The Quince declarations named were found by `git grep` at `a2c0a23c`;
