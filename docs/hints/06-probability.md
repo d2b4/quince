@@ -2121,3 +2121,1134 @@ is `bin_load_empty` above, by `idpath`.
 declarations named were found by `git grep` at `ff165b0d`; the statements
 typecheck at `2c4ebfcd`, with their proofs `Admitted` unless a proof is
 shown, in a scratch file outside the repository.
+
+## Convergence in distribution (b3)
+
+The works read for this hint and the next six, to The central limit
+theorem (c3): Ross, *Fundamentals of Stein's method*, Probability Surveys
+8 (2011), arXiv 1109.1880v1; printed page = PDF page (offset 0).
+Avigad, Hölzl and Serafin (AHS), *A formally verified proof of the
+Central Limit Theorem*, arXiv 1405.7012v3; printed page = PDF page
+(offset 0). Durrett, *Probability: Theory and Examples*, 5th edition,
+version of January 11, 2019; PDF page = printed page + 8 (printed p. 69
+is PDF p. 77, p. 120 is PDF p. 128). Not stored, and needed: Chen,
+Goldstein and Shao, *Normal Approximation by Stein's Method* (Springer,
+2011), Lemma 2.4, where Ross (p. 9) sends the reader for the proof of
+his Lemma 2.5; Goldstein and Reinert's zero-bias paper, Ross's
+reference [30], which his section 3.5.2 follows. Anything said of them
+here is from memory and marked so.
+
+Quince at `2c4ebfcd` defines neither zero bias nor the Wasserstein
+distance. Its weak convergence files are `Probability/WeakConvergence`,
+`WeakDistribution`, `WeakConverse`, `StepApprox` and `CentralLimitWeak`.
+
+**Statements.** Durrett, 5th edition (2019-01-11), Theorem 2.3.4,
+p. 69:
+
+- F1. If `f` is continuous and `Xₙ → X` in probability, then
+  `f(Xₙ) → f(X)` in probability.
+- F2. If, in addition, `f` is bounded, then `E f(Xₙ) → E f(X)`.
+
+Durrett proves both through Theorem 2.3.2 (convergence in probability
+holds exactly when every subsequence has a further subsequence
+converging almost surely, p. 68) and Theorem 2.3.3 (the same
+subsequence test for convergence in a topological space, p. 68).
+Quince has neither, so his proof is not followed.
+Exercise 2.3.2, p. 69, asks for a direct proof of F1; the route below
+is one.
+
+**Route.**
+
+1. `f0` alone is tight: given `ε > 0`, merely some `M > 0` has
+   `P(|f0| > M) < ε`. Apply `tight_of_converges_in_distribution` to the
+   constant sequence `f0`, which converges in distribution to itself by
+   `converges_in_distribution_self`.
+2. `g` is uniformly continuous on `[-(M+1), M+1]` (`Heine_cor2`). For
+   `η > 0` take its modulus `d`, cut to `d ≤ 1`.
+3. Off the two events `|f0| > M` and `|fₙ − f0| > d/2`, both `f0` and
+   `fₙ` lie in `[-(M+1), M+1]` and within `d` of each other, so
+   `|g(fₙ) − g(f0)| ≤ η`. So `P(|g(fₙ) − g(f0)| > η)` is at most the sum
+   of the two probabilities (`prob_join_le` and monotonicity).
+4. The first is `< ε/2` by step 1, the second `< ε/2` for large `n` by
+   the hypothesis. This is F1.
+5. F2: Quince's `converges_in_distribution_of_probability` gives weak
+   convergence of the laws; `expectation_law` on both sides turns it
+   into expectations on `X`. Use `expectation_law` as the pitfall below
+   says, not `continuous_mapping`.
+
+**Lemmas in build order.**
+
+1. L1. `∀ ε > 0, merely ∃ M > 0, P(|f0| > M) < ε`.
+
+```coq
+Lemma tight_single (f0 : X -> R) `{!IsMeasurableMap f0} (eps : R) (he : 0 < eps)
+  : merely {M : R & prod (0 < M) (P (level_gt (fun x => Rabs (f0 x)) M) < eps)}.
+```
+
+2. L2. If `d ≤ 1` is a modulus of `g` for `η` on `[-(M+1), M+1]`, then
+   `P(|g(a) − g(f0)| > η) ≤ P(|f0| > M) + P(|a − f0| > d/2)`.
+
+```coq
+Lemma prob_far_continuous_le (g : R -> R) (a f0 : X -> R)
+  `{!IsMeasurableMap a} `{!IsMeasurableMap f0} (cg : forall x, continuity_pt g x)
+  (M eta d : R) (hd0 : 0 < d) (hd1 : d ≤ 1)
+  (hm : modulus_upto g (- (M + 1)) (M + 1) eta d)
+  : P (level_gt (fun x => Rdist (g (a x)) (g (f0 x))) eta)
+    ≤ P (level_gt (fun x => Rabs (f0 x)) M) + P (level_gt (fun x => Rdist (a x) (f0 x)) (d / 2)).
+```
+
+3. F1.
+
+```coq
+Theorem converges_in_probability_continuous (f : nat -> X -> R)
+  `{forall n, IsMeasurableMap (f n)} (f0 : X -> R) `{!IsMeasurableMap f0}
+  (g : R -> R) (cg : forall x, continuity_pt g x)
+  (c : converges_in_probability P f f0)
+  : converges_in_probability P (fun n x => g (f n x)) (fun x => g (f0 x)).
+```
+
+4. F2, as expectations on `X`.
+
+```coq
+Corollary converges_expectation_of_probability (f : nat -> X -> R)
+  `{forall n, IsMeasurableMap (f n)} (f0 : X -> R) `{!IsMeasurableMap f0}
+  (g : R -> R) (cg : forall x, continuity_pt g x) (b : R) (hb : forall x, Rabs (g x) ≤ b)
+  (c : converges_in_probability P f f0)
+  : Un_cv (fun n => expectation P (fun x => g (f n x))) (expectation P (fun x => g (f0 x))).
+```
+
+All four sit in a section with `` `{Univalence} `{ExcludedMiddle} {X : Type}
+`{IsSigmaAlgebra X} (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P} ``,
+as `Probability/ConvergenceInProbability` has. No cheap `Example` was
+found; `ConvergenceInProbability`'s `close_in_probability_at` is the
+model for one.
+
+**Already in Quince.**
+
+- `Probability/ConvergenceInProbability`: `close_in_probability`,
+  `converges_in_probability`, `converges_in_distribution_of_probability`
+  (F2 in law form).
+- `Probability/Slutsky`: `tight_of_converges_in_distribution`.
+- `Probability/WeakConvergence`: `converges_in_distribution_self`
+  (an `Example`), `continuous_mapping_rv`.
+- `Analysis/UniformContinuity`: `modulus_upto`, `Heine_cor2` (under
+  `ExcludedMiddle`); `Analysis/ExtremeValue`: `continuous_on`.
+- `Probability/ProbabilityMeasure`: `prob_join_le`;
+  `Measure/MeasurableReal`: `level_gt`; `Probability/LebesgueExpectation`:
+  `expectation_law`; `Probability/RandomVariable`: `law`.
+
+The row adds F1 only; F2 is present as convergence in distribution, and
+L4 is its two-line restatement on `X`.
+
+**Obstacles.** `Heine_cor2` uses `ExcludedMiddle`, which the section has
+anyway. Pitfalls, "Universes: measures and σ-algebras", section
+"Measurable maps on `R`": `continuous_mapping` on a sequence of laws can
+fail with "The term w has type T while it is expected to have type T";
+prove such steps by `expectation_law`. Measurability of `g ∘ fₙ` should
+be built where it is used (same section).
+
+**Split.** One session: (b3), L1 to L4.
+
+**Faults in the source.** None found.
+
+**Checked against.** Durrett, p. 69 (rendered pages), p. 68 (page text). The
+Quince declarations named were found by `git grep` at `ff165b0d`; the
+statements typecheck at `2c4ebfcd`, with their proofs `Admitted` unless a
+proof is shown, in a scratch file outside the repository.
+
+## Convergence in distribution (c)
+
+**Statements.** AHS, arXiv 1405.7012v3, section 4.1, the Portmanteau
+Theorem, p. 25: for probability measures `μₙ`, `μ` on `R` these are
+equivalent:
+
+- item 1, `μₙ ⇒ μ` (distribution functions converge at continuity
+  points of the limit's);
+- item 2, `∫ f dμₙ → ∫ f dμ` for every bounded `f` continuous almost
+  everywhere;
+- item 3, the same for every bounded continuous `f`;
+- item 4, `μₙ(A) → μ(A)` for every Borel `A` with `μ(∂A) = 0`.
+
+AHS give a sketch only (p. 26): 2 ⇒ 3 immediate, 3 ⇒ 1 by step
+functions, 4 ⇒ 1 by `(-∞, x]`, 2 ⇒ 4 by the indicator being continuous
+off the boundary, and 1 ⇒ 2 through Skorohod's theorem, all without
+proofs. Durrett gives full proofs: Theorem 3.2.10, p. 120 (its second
+part: `g` measurable, bounded, `P(X∞ ∈ D_g) = 0` give
+`E g(Xₙ) → E g(X∞)`), and Theorem 3.2.11, pp. 120–121, part (iv) (Borel
+`A` with `P(X∞ ∈ ∂A) = 0`). Both go through Skorokhod's representation,
+Theorem 3.2.8, pp. 118–119, which is section 22's Characteristic
+functions (c2b), absent.
+
+The forms to prove, departing from the source as said:
+
+- F1 (item 4). `μ(∂A) = 0` is stated as "almost every point is off the
+  boundary": `ae (pmeasure Q0) (off_boundary A)`, where `off_boundary A x`
+  says some ball about `x` lies in `A` or in its complement. Under
+  `ExcludedMiddle` `∂A` is closed, hence Borel (`borel_closed`), and the
+  two forms agree; the `ae` form needs no boundary set.
+- F2 (item 2).
+- F3. Items 1 to 4 equivalent, as one statement.
+
+**Route.** The route avoids Skorokhod, using continuous approximants of
+an indicator, so that the row is not blocked on section 22.
+
+1. L1: a continuity point `t` of `distribution_function Q` is not an atom:
+   `Q{t} = F(t) − lim F(t − 1/k) = 0`.
+2. L2, L3: every `x ≠ t` is off the boundary of `(-∞, t]`; for `g`
+   continuous at `x` with `g(x) ≠ t₁, t₂`, `x` is off the boundary of
+   `{t₁ < g ≤ t₂}`.
+3. L4: for nonempty `A`, `set_upper A k x = max 0 (1 − (k+1) d(x, A))` is
+   continuous (`continuous_dist_set`), lies between `1_A` and `1`, and
+   tends to `1_A(x)` at each `x ∈ A` and each `x` exterior to `A`
+   (`dist_set_pos`). For empty `A`, `Q A = 0` for every `Q`.
+4. L5: given `ε`, choose `k` with `E_{Q0} set_upper_k < Q0(A) + ε/2`
+   (dominated convergence almost everywhere, the dominating function
+   `1`), then `n` large by weak convergence for this one continuous
+   bounded function: `Qₙ(A) ≤ E_{Qₙ} set_upper_k < Q0(A) + ε`.
+5. F1: L5 for `A` and for its complement (off-boundary is symmetric in
+   `A` and its complement) squeeze `Qₙ(A)`.
+6. F2: take levels `t₀ < … < t_m` spanning `[-b, b]` with mesh `< ε`, at
+   continuity points of the distribution function of the law of `g` under
+   `Q0` (`monotone_continuity_point`, as `WeakConverse`'s grid does).
+   L1 makes each `{g = t_j}` `Q0`-null, so almost every `x` is off the
+   boundary of each cell `{t_j < g ≤ t_{j+1}}` (L3). The step function
+   `Σ t_j 1(cell_j)` is within `ε` of `g`; F1 on each cell gives the
+   step function's convergence (`StepApprox`'s `expectation_step_fn_close`
+   pattern).
+7. F3: item 1 ⇔ item 3 is `weak_conv_iff_distribution`; item 3 ⇒ item 2
+   is F2; item 2 ⇒ item 3 is immediate; item 3 ⇒ item 4 is F1; item 4 ⇒
+   item 1 is L2 and L1 with `A = ray_le t`.
+
+**Lemmas in build order.** In a section with `` `{Univalence}
+`{ExcludedMiddle} ``; from L5 on, also
+`` (Q : nat -> (R -> HProp) -> R) `{forall n, IsProbabilityMeasure (Q n)}
+(Q0 : (R -> HProp) -> R) `{!IsProbabilityMeasure Q0} (w : weak_conv Q Q0) ``.
+
+0. D1 (proposed definition). `x` is off the boundary of `A`.
+
+```coq
+Definition off_boundary (A : R -> HProp) (x : R) : Type
+  := merely {d : R & prod (0 < d)
+       ((forall y, Rdist y x < d -> A y) + (forall y, Rdist y x < d -> ~ A y))}.
+```
+
+1. L1. `F` continuous at `t` ⇒ `Q{t} = 0`.
+
+```coq
+Lemma atom_zero_of_continuity (Q : (R -> HProp) -> R) `{!IsProbabilityMeasure Q} (t : R)
+  (ct : continuity_pt (distribution_function Q) t)
+  : Q (fun x => Build_HProp (x = t)) = 0.
+```
+
+2. L2. `x ≠ t` ⇒ `x` off the boundary of `(-∞, t]`.
+
+```coq
+Lemma off_boundary_ray (t x : R) (n : x <> t) : off_boundary (ray_le t) x.
+```
+
+3. L3. The level cell of a function continuous at `x`.
+
+```coq
+Lemma off_boundary_level (g : R -> R) (t1 t2 x : R) (cg : continuity_pt g x)
+  (n1 : g x <> t1) (n2 : g x <> t2)
+  : off_boundary (fun y => Build_HProp (prod (t1 < g y) (g y ≤ t2))) x.
+```
+
+4. L4 (proposed definition and four facts). `max 0 (1 − (k+1) d(x, A))`.
+
+```coq
+Definition set_upper (A : R -> HProp) (ne : merely {a : R & A a}) (k : nat) (x : R) : R
+  := Rmax 0 (1 - INR (S k) * dist_set Rdist A ne x).
+Lemma continuity_set_upper (A : R -> HProp) (ne : merely {a : R & A a}) (k : nat) (x : R)
+  : continuity_pt (set_upper A ne k) x.
+Lemma rind_le_set_upper (A : R -> HProp) (ne : merely {a : R & A a}) (k : nat) (x : R)
+  : rind A x ≤ set_upper A ne k x.
+Lemma set_upper_le_one (A : R -> HProp) (ne : merely {a : R & A a}) (k : nat) (x : R)
+  : set_upper A ne k x ≤ 1.
+Lemma set_upper_cv (A : R -> HProp) (ne : merely {a : R & A a}) (x : R)
+  (hx : A x + merely {d : R & prod (0 < d) (forall y, Rdist y x < d -> ~ A y)})
+  : Un_cv (fun k => set_upper A ne k x) (rind A x).
+```
+
+5. L5. The upper half of F1.
+
+```coq
+Lemma weak_conv_set_upper (A : R -> HProp) (mA : is_measurable A)
+  (hA : ae (pmeasure Q0) (off_boundary A)) (eps : R) (he : 0 < eps)
+  : merely {N : nat & forall n, (N <= n)%nat -> Q n A < Q0 A + eps}.
+```
+
+6. F1 (AHS item 4; Durrett Theorem 3.2.11 (iv)).
+
+```coq
+Theorem weak_conv_set (A : R -> HProp) (mA : is_measurable A)
+  (hA : ae (pmeasure Q0) (off_boundary A))
+  : Un_cv (fun n => Q n A) (Q0 A).
+```
+
+7. F2 (AHS item 2; Durrett Theorem 3.2.10, second part).
+
+```coq
+Theorem weak_conv_ae_continuous (g : R -> R) `{!IsMeasurableMap g} (b : R)
+  (hb : forall x, Rabs (g x) ≤ b) (hc : ae (pmeasure Q0) (fun x => continuity_pt g x))
+  : Un_cv (fun n => expectation (Q n) g) (expectation Q0 g).
+```
+
+8. F3, outside the section.
+
+```coq
+Theorem portmanteau `{Univalence} `{ExcludedMiddle} (Q : nat -> (R -> HProp) -> R)
+  `{forall n, IsProbabilityMeasure (Q n)} (Q0 : (R -> HProp) -> R) `{!IsProbabilityMeasure Q0}
+  : prod (prod
+      ((forall t, continuity_pt (distribution_function Q0) t
+         -> Un_cv (fun n => distribution_function (Q n) t) (distribution_function Q0 t))
+       <-> weak_conv Q Q0)
+      (weak_conv Q Q0
+       <-> (forall g : R -> R, IsMeasurableMap g -> forall b, (forall x, Rabs (g x) ≤ b)
+            -> ae (pmeasure Q0) (fun x => continuity_pt g x)
+            -> Un_cv (fun n => expectation (Q n) g) (expectation Q0 g))))
+      (weak_conv Q Q0
+       <-> (forall A : R -> HProp, is_measurable A -> ae (pmeasure Q0) (off_boundary A)
+            -> Un_cv (fun n => Q n A) (Q0 A))).
+```
+
+Test, with a proof that compiled:
+
+```coq
+Example off_boundary_ray_inside : off_boundary (ray_le 1) 0.
+Proof.
+  apply tr. exists 1. refine (Rlt_0_1, inl (fun y hy => _)).
+  destruct (Rdist_lt_bounds _ _ _ hy) as [_ h]. change (y ≤ 1). linarith.
+Qed.
+```
+
+**Already in Quince.**
+
+- `Probability/WeakConvergence`: `weak_conv`, `converges_in_distribution`.
+- `Probability/WeakConverse`: `weak_conv_iff_distribution` (item 1 ⇔
+  item 3, the type checked by `Check`).
+- `Probability/DistributionFunction`: `distribution_function`,
+  `distribution_mono`, `distribution_right_continuous`.
+- `Analysis/MonotoneContinuity`: `monotone_continuity_point`.
+- `Probability/StepApprox`: `step_fn`, `step_fn_close`,
+  `expectation_step_fn_close`.
+- `Topology/DistSet`: `dist_set`, `dist_set_lipschitz`,
+  `continuous_dist_set`, `dist_set_pos`, `dist_set_zero_iff`;
+  `Topology/RealMetric`: the instance `ismetric_Rdist` (import it, or
+  `dist_set Rdist` fails to find `IsMetric Rdist`).
+- `Measure/Borel`: `ray_le`, `borel_closed`; `Measure/IndicatorReal`:
+  `rind`.
+- `Measure/AlmostEverywhere`: `ae`, `ae_of_all`; `Measure/AELimit`:
+  `ae_cut`, `ae_countable`; `Measure/IntegralAE`: `integral_ae_eq`;
+  `Measure/DominatedConvergence`: `dominated_convergence` (pointwise
+  everywhere).
+
+Quince lacks a dominated convergence theorem with almost-everywhere
+convergence. Step 4 needs one for bounded functions and a probability
+measure; build it from `dominated_convergence` by changing the
+functions on the null set (`ae_cut`, `integral_ae_eq`), or prove the
+bounded case directly.
+
+**Obstacles.** Every step uses `ExcludedMiddle` (the distance to a set,
+`borel_closed`, the case split on `A` empty). `Topology/Interior` takes
+`PropResizing`; avoid it by working with `off_boundary` as stated.
+Pitfalls, "Universes: measures and σ-algebras", section "Measurable maps
+on `R`": the measurability of `set_upper` and of the cells of `g` should
+be built where used. The step-function argument of step 6 needs the law
+of `g` under `Q0`; `Probability/RandomVariable`'s `law` is the one to
+use, with `expectation_law`.
+
+**Split.**
+
+- (x1) D1, L1 to L5 and F1: the set form. AHS p. 25 item 4; Durrett
+  Theorem 3.2.11 (iv), p. 120.
+- (x2) F2 and F3. AHS p. 25 items 1 to 3; Durrett Theorem 3.2.10,
+  p. 120.
+
+**Faults in the source.** None. AHS leave the proofs out (p. 26, sketch
+only); Durrett's proofs are complete.
+
+**Checked against.** Avigad, Hölzl and Serafin, pp. 25–26 (rendered pages);
+Durrett, p. 120 (rendered pages), p. 118 (page text). The Quince
+declarations named were found by `git grep` at `ff165b0d`; the statements
+typecheck at `2c4ebfcd`, with their proofs `Admitted` unless a proof is
+shown, in a scratch file outside the repository.
+
+## Convergence in distribution (c2)
+
+**Statements.**
+
+- F1. `n` distinct points each of mass at least `δ` have
+  `n δ ≤ μ(R)`. Not stated by AHS; the counting step of the usual proof.
+- F2. AHS, arXiv 1405.7012v3, section 4.1, p. 26, the Isabelle lemma
+  `countable_atoms`: the set of `x` with `μ{x} > 0` is countable. AHS
+  give the statement and no proof. Durrett, Exercise 1.2.3, p. 14, asks
+  to show that a distribution function has at most countably many
+  discontinuities; an exercise, without proof. His section 3.2, p. 116,
+  uses it.
+- F3. AHS, p. 26, in prose: every open interval holds a point of
+  measure zero, which they use to choose continuity points; for a
+  probability measure.
+
+**Route.**
+
+1. F1 by finite additivity: the points are disjoint measurable
+   singletons (`measurable_point`), their union has measure at most
+   `μ(R)` (monotonicity).
+2. For each `k`, `S_k = {x : μ{x} > μ(R)/(k+1)}` has at most `k` points
+   by F1. Every atom lies in some `S_k`.
+3. Under `ExcludedMiddle` the order on `R` is decidable, so a finite
+   `S_k` has exactly one strictly increasing list of its points. That
+   list is unique, so the mere existence of a list gives the list itself
+   (unique choice), with no countable choice. Build the list by repeated
+   use of excluded middle on "some point of `S_k` is not yet listed",
+   at most `k + 1` times.
+4. The lists over all `k` give a surjection `nat → maybe {x & 0 < μ{x}}`
+   (pair `k` with a position, `countable_prod`, `countable_nat`). This
+   is F2.
+5. F3: `distribution_function Q` is monotone, so
+   `monotone_continuity_point` gives a continuity point `x ∈ (a, b)`;
+   (c)'s L1, `atom_zero_of_continuity`, gives `Q{x} = 0`. F2 is not
+   needed for F3.
+
+**Lemmas in build order.** In a section with `` `{Univalence}
+`{ExcludedMiddle} (mu : (R -> HProp) -> R) `{!IsFiniteMeasure mu} ``.
+
+1. F1.
+
+```coq
+Theorem atoms_finite (n : nat) (x : Fin n -> R) (inj : forall i j, x i = x j -> i = j)
+  (delta : R) (hd : forall i, delta ≤ mu (point (x i)))
+  : INR n * delta ≤ mu ⊤.
+```
+
+2. F2.
+
+```coq
+Theorem countable_atoms : IsCountable {x : R & 0 < mu (point x)}.
+```
+
+3. F3, outside the section.
+
+```coq
+Corollary exists_non_atom `{Univalence} `{ExcludedMiddle} (Q : (R -> HProp) -> R)
+  `{!IsProbabilityMeasure Q} (a b : R) (hab : a < b)
+  : {x : R & prod (prod (a < x) (x < b)) (Q (point x) = 0)}.
+```
+
+No `Example` was cheap; the case tested by hand is `n = 1`, `δ = 1`,
+the point mass at `0`, where F1 reads `1 ≤ 1`.
+
+**Already in Quince.**
+
+- `Combinatorics/Countable`: `IsCountable` (merely a surjection
+  `nat → maybe X`), `countable_surjection`, `countable_image`,
+  `countable_nat`, `countable_prod`, `countable_sum`,
+  `countable_decidable_subtype`. `Combinatorics/CountableEmbed` and
+  `Uncountable` (`IsUncountable`), `Analysis/RealsUncountable`
+  (`real_outside_sequence`, `uncountable_R`).
+- `Measure/LebesgueIntervals`: `point`, `measurable_point`.
+- `Measure/FiniteMeasure`: `IsFiniteMeasure` (`measure_sigma_additive`);
+  `Probability/ProbabilityMeasure`: `IsProbabilityMeasure`.
+- `Analysis/MonotoneContinuity`: `monotone_continuity_point`, which
+  already gives what F3 needs; its header says AHS used the count of
+  atoms there, and Quince avoided it by nested intervals.
+
+**Obstacles.** Use `IsCountable` as defined, a mere surjection; do not
+introduce a second countability notion. The only choice point is step 3:
+do not assume `HasTrChoice 0 nat` to pick a list for each `k`; the
+sorted list is unique, so unique choice suffices. `⊤` on `R -> HProp`
+needs HoTT `Universes.TruncType` and Quince `Hierarchy.CompleteLattice`
+and `Subsets` imported.
+
+**Split.** One session: (c2), F1 to F3. The map puts (c2) over (c); F3
+needs only (c)'s L1, `atom_zero_of_continuity`, which (c2) may prove
+first if it lands before (c).
+
+**Faults in the source.** None. AHS state the lemma without proof;
+Durrett leaves it as an exercise.
+
+**Checked against.** Avigad, Hölzl and Serafin, p. 26 (rendered pages);
+Durrett, p. 14 (rendered pages), p. 116 (page text). The Quince declarations
+named were found by `git grep` at `ff165b0d`; the statements typecheck at
+`2c4ebfcd`, with their proofs `Admitted` unless a proof is shown, in a
+scratch file outside the repository.
+
+## The central limit theorem (a2)
+
+**Statements.** Ross, arXiv 1109.1880v1, Lemma 2.5, p. 9. `f_h` is the
+bounded solution of `f'(w) − w f(w) = h(w) − Φ(h)` (2.6), `Φ(h) = E h(Z)`:
+
+- F1. `h` bounded: `‖f_h‖ ≤ √(π/2) ‖h − Φ(h)‖`.
+- F2. `h` bounded: `‖f_h'‖ ≤ 2 ‖h − Φ(h)‖`.
+- F3. `h` absolutely continuous: `‖f_h‖ ≤ 2 ‖h'‖`.
+- F4. `‖f_h'‖ ≤ √(2/π) ‖h'‖`.
+- F5. `‖f_h''‖ ≤ 2 ‖h'‖`.
+
+Ross gives no proof; he refers to his [24], Lemma 2.4 (Chen, Goldstein
+and Shao), not stored. Quince's equation is the same with `c = Φ(h)`:
+`stein_d1 h c f w = w f(w) + (h w − c)` is `f'`.
+
+The proofs below give F3 in the sharper form `‖f_h‖ ≤ ‖h'‖`, and the
+other four constants as Ross has them. Each constant was checked
+numerically (mpmath, 30 to 40 digits, scripts `stein_constants.py`,
+`stein_kernel_check.py`, `kernel_forms.py`): none of Ross's fails.
+F1's `√(π/2)` is attained, by `h = 1(w ≤ 0)` at `w = 0` (ratio
+`1.253314`). F2's `2` is a supremum, approached as `w → ∞`, not
+attained. For `‖h'‖ ≤ 1`, the kernel bound of `|f_h(w)|` is exactly `1`
+for every `w`, attained by `h(x) = x` (`f_h = −1`); F4's `√(2/π)` is
+attained at `w = 0` by `h = |x|` (`f_h'(0) = −0.79788`); F5's `2` is the
+supremum of the kernel bound at every `w`. Direct tests: `h = |x|` gives
+`sup |f| = 0.870`, `sup |f'| = 0.798`; `h = sin` gives `0.725`, `0.350`,
+and `sup |f''| = 0.275`.
+
+The row adds all five: Quince's `SteinBounded` has `2 M` for `|g|` and
+`|w g|` and `3 M` for `|g'|` (`M` bounding `|h − c|`), and
+`SteinSolution`'s `stein_solution` has `|f| ≤ 2 (Hb + |c|)`,
+`|f'| ≤ 3 (Hb + |c|)`, `|f''| ≤ 3 (2 (Hb + |c|) + H₁)`, which depend on
+`Hb`, a bound of `|h|`; F3 to F5 depend on `‖h'‖` alone.
+
+**Route.**
+
+1. Item 1, in `NormalTail`'s setting (`Φ' = k φ`, `|k| ≤ M`, `Φ → I` at
+   both ends). For `x > 0`, `Φ(x) + M φ(x)/x` decreases and
+   `Φ(x) − M φ(x)/x` increases (derivatives `(k − M) φ − M φ/x²` and
+   `(k + M) φ + M φ/x²`), and both tend to `I`; so
+   `|I − Φ(x)| |x| ≤ M φ(x)`. Reflect for `x < 0` (`derivable_reflect`).
+   This is L1, the sharp form of `stein_tail`.
+2. With `T(x) = ∫_x^∞ φ`, `Φ ± M T` is monotone on `x > 0`, so
+   `|I − Φ(x)| ≤ M T(x)`; and `T/φ` decreases on `x ≥ 0` (its derivative
+   is `(x T − φ)/φ ≤ 0` by the Mills bound), so `T(x)/φ(x) ≤ T(0)/φ(0)
+   = √(π/2)`. This is L3.
+3. F1, F2: in `SteinBounded`'s setting `g = (Φ − I)/φ` up to sign, so L3
+   gives `|g| ≤ √(π/2) M`, L1 gives `|w g| ≤ M`, and
+   `|g'| = |w g + k| ≤ 2 M`.
+4. Item 2. Let `Φ` be the standard normal distribution function (L4).
+   Integrate by parts: `h(w) − c = A − B` with
+   `A = ∫_{-∞}^w h' Φ`, `B = ∫_w^∞ h' (1 − Φ)` (L7). The bounded
+   solution is `f(w) φ(w) = −((1 − Φ(w)) A + Φ(w) B)` (L8; uniqueness of
+   the bounded solution is `bounded_solution` with `k = 0`).
+5. F3 sharp: `|f(w)| φ(w) ≤ ‖h'‖ ((1 − Φ) ∫_{-∞}^w Φ + Φ ∫_w^∞ (1 − Φ))`,
+   and by L6 the bracket is exactly `φ(w)`. So `‖f‖ ≤ ‖h'‖`.
+6. F4: `f' = w f + h − c` is again a kernel integral against `h'`; its
+   kernel's total mass at `w ≥ 0` is `2 D (w + D)/φ` with
+   `D = φ − w (1 − Φ)`, and L9 bounds it by `2 φ(0) = √(2/π)`. The case
+   `w < 0` follows by reflection.
+7. F5: `f'' = f + w f' + h'` (`stein_d2`); `f'' − h'` is a kernel integral
+   against `h'` whose kernel has total absolute mass exactly `1` at every
+   `w` (by L6's identities; checked numerically in
+   `stein_kernel_check.py`), so `‖f''‖ ≤ 2 ‖h'‖`.
+
+**Lemmas in build order.** Under `` `{ExcludedMiddle} ``. Item 1 in the
+contexts of `NormalTail`'s `stein_tail` and of `SteinBounded`'s section
+`Bounded`; item 2 in a section with
+`(Phi : R -> R) (dPhi : forall x, derivable_pt_lim Phi x (std_normal x))
+(lb : limit_bot Phi 0) (lt : limit_top Phi 1)` and, from L7, `h h'` with
+`h'` continuous and bounded by `H1`, `|h| ≤ Hb`, and `c` with
+`is_expectation (normal_density 0 1 Rlt_0_1) h c`.
+
+1. L1. `|I − Φ(x)| |x| ≤ M φ(x)`.
+
+```coq
+Lemma stein_tail_mult (x : R) : Rdist I (Phi x) * Rabs x ≤ M * std_normal x.
+```
+
+2. L2. The normal tail `T`, `T' = −φ`, `T → 0` at `∞`, `T(0) = 1/2`.
+
+```coq
+Lemma std_normal_tail
+  : {T : R -> R & prod (prod (forall x, derivable_pt_lim T x (- std_normal x)) (limit_top T 0))
+                       (T 0 = / 2)}.
+```
+
+3. L3. `|I − Φ(x)| ≤ √(π/2) M φ(x)`.
+
+```coq
+Lemma stein_tail_sqrt (x : R) : Rdist I (Phi x) ≤ sqrt (pi / 2) * M * std_normal x.
+```
+
+4. F1, F2, and `|w g| ≤ M`, in `SteinBounded`'s context
+   `(g k : R -> R) (M G : R) (hk : forall x, Rabs (k x) ≤ M)
+   (hg : forall w, derivable_pt_lim g w (w * g w + k w)) (hG : forall w, Rabs (g w) ≤ G)`.
+
+```coq
+Corollary solution_bound_sharp (w : R) : Rabs (g w) ≤ sqrt (pi / 2) * M.
+Corollary solution_mult_bound_sharp (w : R) : Rabs (w * g w) ≤ M.
+Corollary solution_deriv_bound_sharp (w : R) : Rabs (w * g w + k w) ≤ 2 * M.
+```
+
+5. L4. The standard normal distribution function exists.
+
+```coq
+Lemma std_normal_cdf
+  : {Phi : R -> R & prod (prod (forall x, derivable_pt_lim Phi x (std_normal x)) (limit_bot Phi 0))
+                         (limit_top Phi 1)}.
+```
+
+6. L5. The Mills bounds, for `w ≥ 0`: `w (1 − Φ(w)) ≤ φ(w)` and
+   `w φ(w) ≤ (1 + w²)(1 − Φ(w))`.
+
+```coq
+Lemma mills_upper (w : R) (hw : 0 ≤ w) : w * (1 - Phi w) ≤ std_normal w.
+Lemma mills_lower (w : R) (hw : 0 ≤ w) : w * std_normal w ≤ (1 + w * w) * (1 - Phi w).
+```
+
+7. L6. `∫_{-∞}^w Φ = w Φ(w) + φ(w)` and `∫_w^∞ (1 − Φ) = φ(w) − w (1 − Φ(w))`.
+
+```coq
+Lemma cdf_integral_left (w : R) : is_improper_to Phi w (w * Phi w + std_normal w).
+Lemma cdf_integral_right (w : R)
+  : is_improper_from (fun z => 1 - Phi z) w (std_normal w - w * (1 - Phi w)).
+```
+
+8. L7. Integration by parts: `h(w) − c = A − B`.
+
+```coq
+Lemma stein_ibp (w A B : R) (hA : is_improper_to (fun z => h' z * Phi z) w A)
+  (hB : is_improper_from (fun z => h' z * (1 - Phi z)) w B)
+  : h w - c = A - B.
+```
+
+9. L8. The kernel form of the bounded solution.
+
+```coq
+Lemma stein_kernel (f : R -> R) (df : forall w, derivable_pt_lim f w (stein_d1 h c f w))
+  (G : R) (bf : forall w, Rabs (f w) ≤ G) (w A B : R)
+  (hA : is_improper_to (fun z => h' z * Phi z) w A)
+  (hB : is_improper_from (fun z => h' z * (1 - Phi z)) w B)
+  : f w * std_normal w = - ((1 - Phi w) * A + Phi w * B).
+```
+
+10. L9. `D (w + D) ≤ φ(0) φ(w)`, `D = φ(w) − w (1 − Φ(w))`.
+
+```coq
+Lemma kernel_d1_le (w : R)
+  : (std_normal w - w * (1 - Phi w)) * (w + std_normal w - w * (1 - Phi w))
+    ≤ / sqrt (2 * pi) * std_normal w.
+```
+
+11. F1 to F5 together, F3 in the sharper form.
+
+```coq
+Theorem stein_solution_sharp (M0 : R) (hM0 : forall x, Rabs (h x - c) ≤ M0)
+  : {f : R -> R & prod
+      (prod (forall w, derivable_pt_lim f w (stein_d1 h c f w))
+            (forall w, derivable_pt_lim (stein_d1 h c f) w (stein_d2 h c h' f w)))
+      (prod (prod (forall w, Rabs (f w) ≤ sqrt (pi / 2) * M0)
+                  (forall w, Rabs (stein_d1 h c f w) ≤ 2 * M0))
+            (prod (prod (forall w, Rabs (f w) ≤ H1)
+                        (forall w, Rabs (stein_d1 h c f w) ≤ sqrt (2 / pi) * H1))
+                  (forall w, Rabs (stein_d2 h c h' f w) ≤ 2 * H1)))}.
+```
+
+Test, with a proof that compiled (L1 at `x = 0`):
+
+```coq
+Example stein_tail_mult_at_zero (I Px M : R) : Rdist I Px * Rabs 0 = 0.
+Proof. rewrite Rabs_R0. cring_paths. Qed.
+```
+
+L5 and L9 were checked on the grid `[-12, 12]` (step `0.005`, 40
+digits, `kernel_forms.py`): the least slack is `≥ 0`, and L9 holds with
+equality at `w = 0`. L6 was checked by differentiating: the derivative
+of `w Φ(w) + φ(w)` is `Φ(w)`, and both sides vanish at `−∞`.
+No proof of L9 was found in a stored source. From memory, not checked:
+the Ornstein–Uhlenbeck (Mehler) representation
+`f_h'(w) = −∫₀¹ (2√(1−t))⁻¹ E[Z h'(√t w + √(1−t) Z)] dt` gives F4 in one
+line; a session may prefer it to L9.
+
+**Already in Quince.**
+
+- `Probability/NormalTail`: `stein_tail`
+  (`Rdist I (Phi x) * (1 + Rabs x) ≤ 2 * M * std_normal x`), `mills`,
+  `mills_le`, `mills_one_side`, `right_limit`, `derivable_reflect`.
+- `Probability/SteinBounded`: `bounded_solution`, `solution_bound`,
+  `solution_mult_bound`, `solution_deriv_bound`,
+  `derivable_solution_normal`.
+- `Probability/SteinSolution`: `stein_d1`, `stein_d2`, `stein_first`,
+  `stein_solution`, `normal_expectation_exists`, `primitive_limits`,
+  `improper_of_limits`.
+- `Probability/NormalDensity`: `std_normal`, `std_normal_pos`,
+  `std_normal_opp`, `std_normal_vanishes`, `normal_density`,
+  `normal_total`; `Probability/Density`: `is_cdf`, `cdf_unique`,
+  `is_expectation`.
+- `Analysis/ImproperLine`: `is_improper_to`; `Analysis/Improper`:
+  `is_improper_from`; `Analysis/LimitAtInfinity`: `limit_top`,
+  `limit_bot`.
+
+Quince has no standard normal distribution function as a function
+(only `is_cdf`), no normal tail and no Mills bound in the forms L5.
+
+**Obstacles.** Ross's item 2 is for absolutely continuous `h`; the
+statement here takes `h` derivable with a continuous bounded `h'`,
+narrower, because integration by parts in Quince goes through the
+fundamental theorem for continuous integrands. That is all (c) needs.
+`SteinSolution`'s `stein_solution` takes `h'` bounded but not
+continuous; keep it, do not replace it. All the analysis here is
+first-year calculus; no choice is used.
+
+**Split.**
+
+- (x1) Item 1: L1, L2, L3, F1, F2 (lemma 4). Ross Lemma 2.5 item 1, p. 9.
+- (x2) Item 2, F3: L4 to L8 and the bound `‖f‖ ≤ ‖h'‖`. Ross Lemma 2.5
+  item 2, p. 9.
+- (x3) F4 and F5: L9 and `stein_solution_sharp`. Ross Lemma 2.5 item 2,
+  p. 9. L9 is the one step without a source proof.
+
+**Faults in the source.** Not a fault in a result: Ross calls the lemma
+"Proposition 2.5" when he uses it on pp. 9–10 (checked on the rendered
+pages); it is Lemma 2.5. F3's constant `2` is valid but not sharp: the
+kernel proof gives `1` (numerical check above).
+
+**Checked against.** Ross, pp. 9–10 (rendered pages). The Quince
+declarations named were found by `git grep` at `ff165b0d`; the statements
+typecheck at `2c4ebfcd`, with their proofs `Admitted` unless a proof is
+shown, in a scratch file outside the repository.
+
+## The central limit theorem (c)
+
+**Statements.** Ross, arXiv 1109.1880v1:
+
+- F1. Theorem 3.1, p. 10: for `W` and `Z ~ N(0, 1)`, with
+  `𝓕 = {f : ‖f‖, ‖f''‖ ≤ 2, ‖f'‖ ≤ √(2/π)}`,
+  `d_W(W, Z) ≤ sup_{f ∈ 𝓕} |E[f'(W) − W f(W)]|` (3.1). The Wasserstein
+  distance `d_W` is defined through (1.1) with the 1-Lipschitz `h`, p. 5.
+- F2. Theorem 3.2, p. 10: `X₁, …, Xₙ` independent, `E|Xᵢ|⁴ < ∞`,
+  `E Xᵢ = 0`, `E Xᵢ² = 1`, `W = (Σ Xᵢ)/√n`:
+  `d_W(W, Z) ≤ n^{-3/2} Σ E|Xᵢ|³ + (√2/(√π n)) √(Σ E Xᵢ⁴)`. Through
+  Lemma 3.3, (3.2) to (3.4), pp. 10–11, and Lemma 3.4, (3.5), p. 11:
+  `|E[f'(W) − W f(W)]| ≤ (‖f''‖/(2 n^{3/2})) Σ E|Xᵢ|³ + (‖f'‖/n) √(Σ E Xᵢ⁴)`.
+- F3. Definition 3.10, p. 28: for `E W = 0`, `Var W = σ² < ∞`, `W^z` has
+  the zero-bias distribution when `E[W f(W)] = σ² E[f'(W^z)]` for all
+  absolutely continuous `f` with `E|W f(W)| < ∞`. Proposition 3.19,
+  p. 28 (proof p. 29): it exists, is unique, and has density
+  `p^z(w) = σ^{-2} E[W 1(W > w)] = −σ^{-2} E[W 1(W ≤ w)]` (3.32).
+- F4. Theorem 3.22, p. 31 (proof pp. 31–32): for the triangular array of
+  p. 30 with `Var(Wₙ) = 1`, `Iₙ` independent with `P(Iₙ = i) = σ²_{i,n}`
+  and `X^z_{i,n}` zero-bias versions independent of all else, the
+  Lindeberg condition (3.34), p. 30, holds exactly when
+  `X^z_{Iₙ,n} → 0` in probability (3.35).
+
+Quince has no `d_W`. The forms below state each bound over the test
+functions directly: "for every bounded 1-Lipschitz `h` with normal
+expectation `c`, `|E h(W) − c| ≤ K`". The supremum of the left side over
+those `h` is `d_W` for bounded `h`; boundedness is kept because
+`normal_expectation_exists` needs it. F4 is stated in law form, with
+zero-bias laws `Qz` in place of variables on one space.
+
+**Route.**
+
+1. (x1) For bounded 1-Lipschitz `h`, smooth by the window average
+   `h_ε(x) = ε⁻¹ ∫_x^{x+ε} h` (D2). It is `C¹` with
+   `h_ε' = (h(x+ε) − h(x))/ε`, so `|h_ε'| ≤ 1` and `h_ε'` is continuous,
+   and `|h_ε − h| ≤ ε/2`.
+2. (x1) Apply (a2)'s `stein_solution_sharp` to `h_ε`: its `f` has
+   `‖f‖ ≤ 1 ≤ 2`, `‖f'‖ ≤ √(2/π)`, `‖f''‖ ≤ 2`, and
+   `E f'(W) − E W f(W) = E h_ε(W) − c_ε` (L11, the step inside
+   `SteinTransfer`'s proof). So `|E h_ε(W) − c_ε| ≤ K`.
+3. (x1) `|E h(W) − E h_ε(W)| ≤ ε/2` and `|c − c_ε| ≤ ε/2`; for all
+   `ε > 0`, `|E h(W) − c| ≤ K + ε`. This is F1.
+4. (x2) The first step of Ross's Lemma 3.3, in other words:
+   `E[W f(W)] = n^{-1/2} Σ E[Xᵢ (f(W) − f(Wᵢ))]`, with `Wᵢ` the
+   normalised leave-out sum, since `E[Xᵢ f(Wᵢ)] = 0` (independence of `Xᵢ` and the leave-out sum,
+   `expectation_leave_out_product`). Taylor's bound gives the first term
+   of (3.5). The second is `E[f'(W) (1 − n^{-1} Σ Xᵢ²)]`, bounded by
+   `‖f'‖ n^{-1} E|Σ (1 − Xᵢ²)|`.
+5. (x2) L13: `E|Σ (1 − Xᵢ²)| ≤ √(E (Σ (1 − Xᵢ²))²) = √(Σ (E Xᵢ⁴ − 1))
+   ≤ √(Σ E Xᵢ⁴)` (Cauchy–Schwarz, then `variance_sum` for the centred
+   independent `Xᵢ² − 1`).
+6. (x2) F2: L14 with `B₁ = √(2/π)`, `B₂ = 2` gives
+   `n^{-3/2} Σ E|Xᵢ|³ + (√(2/π)/n) √(Σ E Xᵢ⁴)`, and
+   `√(2/π) = √2/√π`; then F1.
+7. (x3) Define zero bias over `C¹` test functions with a continuous
+   bounded derivative (D3). From the identity alone, with `g'` running
+   through ramps that decrease to `1((-∞, t])`, the distribution function
+   is `Qz(-∞, t] = σ^{-2} E[W (W − t) 1(W ≤ t)]` (L16); the identity
+   with `E W = 0` handles the constant of integration. So a zero-bias law
+   is unique, and the narrower test class loses nothing.
+8. (x3) L17: the tail `σ² Qz(|u| > ε) = E[(W² − ε|W|) 1(|W| > ε)]`, from
+   L16 at `t = ε` and at `−ε` (both tails).
+9. (x4) The pointwise sandwich (L18) and L17 summed over the row give
+   `½ Σ E[X² 1(|X| > 2ε)] ≤ Σ σ² Qz(|u| > ε) ≤ Σ E[X² 1(|X| > ε)]`; so
+   (3.34) for all `ε` is equivalent to `Σ σ² Qz(|u| > ε) → 0` for all
+   `ε`, which is (3.35) in law.
+10. (x5) Existence: build `Qz` with density `p^z` against Lebesgue
+    measure (`with_density`); total mass `1` and the identity by Tonelli
+    over `(w, x)`.
+
+**Lemmas in build order.** In a section with `` `{Univalence}
+`{ExcludedMiddle} {X : Type} `{IsSigmaAlgebra X} (P : (X -> HProp) -> R)
+`{!IsProbabilityMeasure P} ``; for x2 add `` `{HasTrChoice 0 nat} `` and
+`SteinStep`'s hypotheses on `f`, plus fourth moments.
+
+1. D1 (proposed definition). 1-Lipschitz.
+
+```coq
+Definition lipschitz_one (h : R -> R) : Type := forall x y, Rabs (h x - h y) ≤ Rdist x y.
+```
+
+2. L10. A 1-Lipschitz function is continuous.
+
+```coq
+Lemma continuity_of_lipschitz_one (h : R -> R) (hl : lipschitz_one h) (x : R)
+  : continuity_pt h x.
+```
+
+3. D2 (proposed definition) and its two facts: `h_ε' = (h(x+ε) − h(x))/ε`,
+   `|h_ε − h| ≤ ε/2`.
+
+```coq
+Definition average_window (h : R -> R) (ch : forall x, continuity_pt h x) (eps : R)
+  (he : 0 < eps) (x : R) : R
+  := / eps * RiemannInt h x (x + eps)
+       (continuity_implies_RiemannInt h x (x + eps) (Rlt_le_incl _ _ (Rlt_plus_pos x eps he))
+          (fun t _ _ => ch t)).
+Lemma derivable_average_window (h : R -> R) (ch : forall x, continuity_pt h x) (eps : R)
+  (he : 0 < eps) (x : R)
+  : derivable_pt_lim (average_window h ch eps he) x ((h (x + eps) - h x) / eps).
+Lemma average_window_close (h : R -> R) (hl : lipschitz_one h) (eps : R) (he : 0 < eps) (x : R)
+  : Rabs (average_window h (continuity_of_lipschitz_one h hl) eps he x - h x) ≤ eps / 2.
+```
+
+4. L11. `E f'(W) = E W f(W) + (E h(W) − c)` for a bounded continuous
+   solution; split out of `SteinTransfer`'s proof.
+
+```coq
+Lemma expectation_stein_d1 (W : X -> R) `{!IsMeasurableMap W} `{!IsIntegrable (pmeasure P) W}
+  (h : R -> R) (ch : forall x, continuity_pt h x) (Hb : R) (hb : forall x, Rabs (h x) ≤ Hb)
+  (c : R) (f : R -> R) (cf : forall x, continuity_pt f x) (G : R) (bf : forall x, Rabs (f x) ≤ G)
+  : expectation P (fun x => stein_d1 h c f (W x))
+    = expectation P (fun x => W x * f (W x)) + (expectation P (fun x => h (W x)) - c).
+```
+
+5. L12, F1 (Theorem 3.1), with Ross's class `𝓕`. The proof gives it
+   with `|g| ≤ 1` in place of `|g| ≤ 2` (sharper, from (a2)'s F3 sharp
+   form); a session may state that.
+
+```coq
+Theorem wasserstein_stein (W : X -> R) `{!IsMeasurableMap W} `{!IsIntegrable (pmeasure P) W}
+  (K : R)
+  (st : forall g g1 g2 : R -> R,
+        (forall w, derivable_pt_lim g w (g1 w)) -> (forall w, derivable_pt_lim g1 w (g2 w)) ->
+        (forall w, Rabs (g w) ≤ 2) -> (forall w, Rabs (g1 w) ≤ sqrt (2 / pi)) ->
+        (forall w, Rabs (g2 w) ≤ 2) ->
+        Rabs (expectation P (fun x => g1 (W x)) - expectation P (fun x => W x * g (W x))) ≤ K)
+  (h : R -> R) (hl : lipschitz_one h) (B : R) (hb : forall x, Rabs (h x) ≤ B)
+  (c : R) (hN : is_expectation (normal_density 0 1 Rlt_0_1) h c)
+  : Rabs (expectation P (fun x => h (W x)) - c) ≤ K.
+```
+
+6. L13 (x2, section `Rate`: `SteinStep`'s context without `beta`, plus
+   `hint4` for `Xᵢ⁴`). `E|Σ (1 − Xᵢ²)| ≤ √(Σ E Xᵢ⁴)`.
+
+```coq
+Lemma abs_sum_one_minus_sq (n : nat)
+  : expectation P (fun x => Rabs (sum_range (fun k => 1 - f k x * f k x) n))
+    ≤ sqrt (sum_range (fun k => expectation P (fun x => (f k x * f k x) * (f k x * f k x))) n).
+```
+
+7. L14. Ross's Lemma 3.4, (3.5).
+
+```coq
+Theorem stein_step_fourth (g g1 g2 : R -> R) (B0 B1 B2 : R)
+  (hd0 : forall w, derivable_pt_lim g w (g1 w)) (hd1 : forall w, derivable_pt_lim g1 w (g2 w))
+  (b0 : forall w, Rabs (g w) ≤ B0) (b1 : forall w, Rabs (g1 w) ≤ B1)
+  (b2 : forall w, Rabs (g2 w) ≤ B2) (n : nat) (hn : (0 < n)%nat)
+  : Rabs (expectation P (fun x => g1 (normalized_sum f n x))
+          - expectation P (fun x => normalized_sum f n x * g (normalized_sum f n x)))
+    ≤ B2 / (2 * (INR n * sqrt (INR n)))
+        * sum_range (fun k => expectation P (fun x => Rabs (f k x) * (f k x * f k x))) n
+      + B1 / INR n
+        * sqrt (sum_range (fun k => expectation P (fun x => (f k x * f k x) * (f k x * f k x))) n).
+```
+
+8. L15, F2 (Theorem 3.2).
+
+```coq
+Theorem wasserstein_clt (h : R -> R) (hl : lipschitz_one h) (B : R) (hb : forall x, Rabs (h x) ≤ B)
+  (c : R) (hN : is_expectation (normal_density 0 1 Rlt_0_1) h c) (n : nat) (hn : (0 < n)%nat)
+  : Rabs (expectation P (fun x => h (normalized_sum f n x)) - c)
+    ≤ / (INR n * sqrt (INR n))
+        * sum_range (fun k => expectation P (fun x => Rabs (f k x) * (f k x * f k x))) n
+      + sqrt 2 / (sqrt pi * INR n)
+        * sqrt (sum_range (fun k => expectation P (fun x => (f k x * f k x) * (f k x * f k x))) n).
+```
+
+9. D3 (proposed definition, x3). `Qz` is a zero-bias law of `f` with
+   variance `s2`, over test functions `g` with a continuous bounded
+   derivative; Ross's Definition 3.10 takes all absolutely continuous `g`.
+
+```coq
+Definition is_zero_bias `{Univalence} `{ExcludedMiddle} {X : Type} `{Measurable X}
+  (P : (X -> HProp) -> R) (f : X -> R) (s2 : R) (Qz : (R -> HProp) -> R) : Type
+  := forall g g' : R -> R, (forall x, derivable_pt_lim g x (g' x)) -> (forall x, continuity_pt g' x)
+     -> forall B, (forall x, Rabs (g' x) ≤ B)
+     -> expectation P (fun x => f x * g (f x)) = s2 * expectation Qz g'.
+```
+
+10. L16, L17 (x3), in a section with `(f : X -> R)` measurable, `f` and
+    `f²` integrable, `hmean : expectation P f = 0`,
+    `hs2 : s2 = expectation P (fun x => f x * f x)`, `0 < s2`. The
+    distribution function is (3.32) integrated; checked by hand on
+    `W = ±1` with probability `½` each, whose zero-bias law is uniform on
+    `[-1, 1]` (values `0`, `½`, `1` at `t = −1, 0, 1`).
+
+```coq
+Lemma zero_bias_ray (Qz : (R -> HProp) -> R) `{!IsProbabilityMeasure Qz}
+  (z : is_zero_bias P f s2 Qz) (t : R)
+  : Qz (ray_le t)
+    = expectation P (fun x => f x * (f x - t) * rind (fun y => ray_le t (f y)) x) / s2.
+Lemma zero_bias_tail (Qz : (R -> HProp) -> R) `{!IsProbabilityMeasure Qz}
+  (z : is_zero_bias P f s2 Qz) (eps : R) (he : 0 < eps)
+  : s2 * Qz (abs_exceeds (fun u => u) eps)
+    = expectation P (fun x => (f x * f x - eps * Rabs (f x)) * rind (abs_exceeds f eps) x).
+```
+
+11. L18 (x4). The sandwich of Ross's proof of Theorem 3.22, p. 31, with
+    strict `|x| > ε`, as Quince's `lindeberg_sum` has.
+
+```coq
+Lemma tail_sandwich (y eps : R) (he : 0 < eps)
+  : prod (y * y / 2 * rind (abs_exceeds (fun u => u) (2 * eps)) y
+          ≤ (y * y - eps * Rabs y) * rind (abs_exceeds (fun u => u) eps) y)
+         ((y * y - eps * Rabs y) * rind (abs_exceeds (fun u => u) eps) y
+          ≤ y * y * rind (abs_exceeds (fun u => u) eps) y).
+```
+
+Test, with a real proof (the sandwich at `y = 3`, `ε = 1`):
+
+```coq
+Example tail_sandwich_three : prod ((3 : R) * 3 / 2 ≤ 3 * 3 - 1 * 3) (3 * 3 - 1 * 3 ≤ (3 : R) * 3).
+Proof. split; linarith. Qed.
+```
+
+12. L19, F4 (Theorem 3.22 in law form). It needs neither independence
+    nor `Var Wₙ = 1`, which Ross assumes; it is stronger than his
+    statement in that respect.
+
+```coq
+Theorem lindeberg_iff_zero_bias `{HasTrChoice 0 nat}
+  (F : nat -> nat -> X -> R) (len : nat -> nat)
+  (hm : forall m k, IsMeasurableMap (F m k))
+  (hint1 : forall m k, IsIntegrable (pmeasure P) (F m k))
+  (hint2 : forall m k, IsIntegrable (pmeasure P) (fun x => F m k x * F m k x))
+  (hmean : forall m k, expectation P (F m k) = 0)
+  (Qz : nat -> nat -> (R -> HProp) -> R) `{forall m k, IsProbabilityMeasure (Qz m k)}
+  (hz : forall m k, is_zero_bias P (F m k) (expectation P (fun x => F m k x * F m k x)) (Qz m k))
+  : (forall eps, 0 < eps -> Un_cv (fun m => lindeberg_sum P (F m) (len m) eps) 0)
+    <-> (forall eps, 0 < eps -> Un_cv (fun m => sum_range (fun k =>
+           expectation P (fun x => F m k x * F m k x) * Qz m k (abs_exceeds (fun u => u) eps))
+           (len m)) 0).
+```
+
+13. L20, F3 existence (x5, far target), in L16's section.
+
+```coq
+Theorem zero_bias_exists
+  : {Qz : (R -> HProp) -> R & prod (prod (IsProbabilityMeasure Qz) (is_zero_bias P f s2 Qz))
+      (forall t, Qz (ray_le t)
+                 = expectation P (fun x => f x * (f x - t) * rind (fun y => ray_le t (f y)) x) / s2)}.
+```
+
+Test, with a real proof (the identity is a test function of D1):
+
+```coq
+Example lipschitz_one_id : lipschitz_one (fun x => x).
+Proof. intros x y. exact (Rle_refl _). Qed.
+```
+
+**Already in Quince.**
+
+- `Probability/SteinTransfer`: `stein_transfer` (F1's pattern, with
+  `SteinSolution`'s cruder class and `h` derivable).
+- `Probability/SteinStep`: `normalized_sum`, `abs_moment_le`,
+  `stein_step` (bound `B₂ (1 + β/2)/√n`, third moments only; its header
+  says the second term replaces (3.5)'s `‖f'‖ √(Σ E Xᵢ⁴)/n`).
+- `Probability/SteinRow`: `row_sum`, `stein_row_term`, `stein_row_sum`;
+  `Probability/IndependentLeaveOut`: `leave_out_sum`,
+  `leave_out_sum_independent`, `expectation_leave_out_product`.
+- `Probability/VarianceSum`: `variance_sum`, `expectation_sum_range`;
+  `Measure/Holder`: `holder`; `Probability/LpRandom`:
+  `expectation_abs_le_lp_norm`.
+- `Probability/Lindeberg`: `lindeberg_clt`; `Probability/LindebergBound`:
+  `lindeberg_sum` (strict `|Xₖ| > ε`); `Probability/TailSplit`:
+  `abs_exceeds`.
+- `Analysis/IntegralContinuous`: `continuity_implies_RiemannInt`;
+  `Analysis/LipschitzIntegrable`: `lipschitz_on` (on an interval only;
+  no global Lipschitz notion exists, hence D1).
+- `Measure/WithDensity`: `with_density`, `integral_with_density`;
+  `Measure/Tonelli`: `tonelli` (under `HasTrChoice 0 nat`).
+- `Probability/Ramp`: `ramp`, `continuity_pt_ramp`, for L16's
+  approximants.
+
+**Obstacles.** x1 needs (a2) x2 and x3 (`stein_solution_sharp` with a
+continuous `h'`); with Quince's present `stein_solution` the class would
+be the cruder one depending on `B`. L16 approximates an indicator by
+continuous `g'`: monotone or dominated convergence on both sides, and
+`E[f · const] = 0`. x4 and x5 use `HasTrChoice 0 nat` (through Tonelli
+and `lindeberg_sum`'s files); pitfalls, "Universes: measures and
+σ-algebras", section "Integrals and choice on `R`", entry on
+`HasTrChoice 0 nat` at the wrong level: give each lemma its own binder,
+not the section. `lindeberg_clt` refusing `forall m k, IsMeasurableMap
+(F m k)` built by `exact _` is an entry of section "Measurable maps on
+`R`"; build it by `measurable_compose`. x5's density `w ↦ E[W 1(W > w)]`
+must be shown measurable in `w` (it is right-continuous and of bounded
+variation); expect universe trouble in `with_density` (same pitfalls
+file, entries on `lintegral_undilate` and `quotient_density`).
+
+**Split.**
+
+- (x1) D1, L10, D2, L11, L12 (F1). Ross Theorem 3.1, p. 10. After (a2).
+- (x2) L13, L14, L15 (F2). Ross Theorem 3.2, Lemmas 3.3 and 3.4,
+  pp. 10–11. After x1.
+- (x3) D3, L16, L17. Ross Definition 3.10, p. 28; (3.32), p. 28.
+- (x4) L18, L19 (F4). Ross Theorem 3.22 and its proof, pp. 31–32;
+  (3.34), p. 30. After x3.
+- (x5) L20, existence. Ross Proposition 3.19, p. 28, proof p. 29. Far
+  target: a new law by density, Tonelli and the universe pitfalls above.
+
+**Faults in the source.**
+
+- Theorem 3.22, p. 31, and the array of p. 30: no hypothesis
+  `E X_{i,n} = 0`, but the zero-bias variables the theorem takes need it
+  (Definition 3.10, p. 28). The mean-zero hypothesis is implicit;
+  Quince's `lindeberg_clt` states it, and L19 takes `hmean`. Checked on
+  the rendered pages 28, 30 and 31.
+- Proof of Theorem 3.22, p. 31: it uses `1(|x| ≥ ε)` while (3.34) has
+  `1(|X| > ε)`. Harmless: `(x² − ε|x|)` vanishes at `|x| = ε`, and the
+  sandwich holds with strict inequalities (L18). Checked on the rendered
+  page.
+- p. 30, after (3.34): "the condition is not sufficient as we could take
+  `X_{1,n}` to be standard normal and the rest of the terms zero". That
+  example satisfies the CLT and fails (3.34), so it shows the condition
+  is not necessary. Found by the working session on the rendered page.
+
+**Checked against.** Ross, pp. 10–11, 28, 30–32 (rendered pages), pp. 5, 29
+(page text). The Quince declarations named were found by `git grep` at
+`ff165b0d`; the statements typecheck at `2c4ebfcd`, with their proofs
+`Admitted` unless a proof is shown, in a scratch file outside the
+repository.
+
+## The central limit theorem (c2)
+
+A short hint: Ross's proof, p. 30, is complete apart from the misprint
+below, and a session can follow it.
+
+**Statement.** Ross, arXiv 1109.1880v1, Proposition 3.21, p. 30, with
+the recipe of items 1 to 3 on p. 30 and the setting at the foot of p. 29:
+`X₁, …, Xₙ` independent, `E Xᵢ = 0`, `Var Xᵢ = σᵢ²`, `Σ σᵢ² = 1`,
+`W = Σ Xᵢ`; `X_i^z` zero-bias for `Xᵢ`, independent of the rest; `I` with
+`P(I = i) = σᵢ²`; then `W^z = Σ_{j≠I} Xⱼ + X_I^z` has the zero-bias
+distribution of `W`.
+
+The Quince form integrates `I` and `X_I^z` out: for `g` with a
+continuous bounded derivative,
+`E[W g(W)] = Σᵢ σᵢ² E_x[E_{Qzᵢ} g'(leave_out_sum f n i x + u)]`, the
+right side being `E g'(W^z)`. It uses D3, `is_zero_bias`, of (c) x3.
+
+```coq
+Theorem zero_bias_sum `{HasTrChoice 0 nat} (f : nat -> X -> R)
+  (hm : forall k, IsMeasurableMap (f k)) (hi : IndependentRVSeq P f)
+  (hint1 : forall k, IsIntegrable (pmeasure P) (f k))
+  (hint2 : forall k, IsIntegrable (pmeasure P) (fun x => f k x * f k x))
+  (hmean : forall k, expectation P (f k) = 0) (n : nat)
+  (hvar : sum_range (fun k => expectation P (fun x => f k x * f k x)) n = 1)
+  (Qz : nat -> (R -> HProp) -> R) `{forall k, IsProbabilityMeasure (Qz k)}
+  (hz : forall k, is_zero_bias P (f k) (expectation P (fun x => f k x * f k x)) (Qz k))
+  (g g' : R -> R) (hd : forall x, derivable_pt_lim g x (g' x)) (hc : forall x, continuity_pt g' x)
+  (B : R) (hb : forall x, Rabs (g' x) ≤ B)
+  : expectation P (fun x => row_sum f n x * g (row_sum f n x))
+    = sum_range (fun i => expectation P (fun x => f i x * f i x)
+        * expectation P (fun x => expectation (Qz i) (fun u => g' (leave_out_sum f n i x + u)))) n.
+```
+
+**Route in brief.** Expand `E[W g(W)] = Σ E[Xᵢ g(Lᵢ + Xᵢ)]` with
+`Lᵢ = leave_out_sum f n i`. Freeze `Lᵢ` (`Probability/Freezing`'s
+`freeze_expectation`, with `φ(l, y) = y g(l + y)`), apply `is_zero_bias`
+to `y ↦ g(l + y)` for each frozen `l`, and integrate back. Integrability:
+`|g(y)| ≤ |g(0)| + B |y|`, so second moments suffice.
+
+**Quince declarations to start from.** `Probability/IndependentLeaveOut`:
+`leave_out_sum`, `leave_out_sum_independent`; `Probability/Freezing`:
+`freeze_expectation`; `Probability/SteinRow`: `row_sum`;
+`Probability/Independence`: `IndependentRVSeq`.
+
+**Block.** Needs (c) x3's D3 only, not the existence x5. The map puts
+(c2) over (c); within (c), only x3.
+
+**Faults in the source.** Proof of Proposition 3.21, p. 30, the
+displayed chain: the first two lines lack the expectation and the second
+lacks the derivative. As printed they read
+`E[W f(W)] = Σ Xᵢ f(W − Xᵢ + Xᵢ) = Σ σᵢ² f(W − Xᵢ + X_i^z)`; they should
+read `Σ E[Xᵢ f(W)] = Σ σᵢ² E[f'(W − Xᵢ + X_i^z)]`. The last line,
+`E[f'(W − X_I + X_I^z)]`, is right. Checked on the rendered page.
+
+**Checked against.** Ross, p. 30 (rendered pages), p. 29 (page text). The
+Quince declarations named were found by `git grep` at `ff165b0d`; the
+statements typecheck at `2c4ebfcd`, with their proofs `Admitted` unless a
+proof is shown, in a scratch file outside the repository.
+
+## The central limit theorem (c3)
+
+A short hint: Ross's proof of Proposition 1.2 item 2, p. 6, is complete
+apart from the two gaps below.
+
+**Statement.** Ross, arXiv 1109.1880v1, Proposition 1.2 item 2, p. 5:
+if `Z` has Lebesgue density bounded by `C`, then for any `W`,
+`d_K(W, Z) ≤ √(2 C d_W(W, Z))`. With `C = 1/√(2π)` for `N(0, 1)`, p. 9:
+`d_K(W, Z) ≤ (2/π)^{1/4} √(d_W(W, Z))`; `2C = √(2/π)`, so the two agree
+(checked by hand). `d_K`, `d_W` are defined through (1.1) on p. 5.
+
+The Quince form takes the Wasserstein bound as a hypothesis over bounded
+1-Lipschitz `h` (D1 of (c)), so it does not need (c)'s theorems:
+
+```coq
+Theorem kolmogorov_of_wasserstein (W : X -> R) `{!IsMeasurableMap W}
+  (F : R -> R) (hF : is_cdf (normal_density 0 1 Rlt_0_1) F) (delta : R)
+  (hW : forall h : R -> R, lipschitz_one h -> forall B, (forall x, Rabs (h x) ≤ B)
+        -> forall c, is_expectation (normal_density 0 1 Rlt_0_1) h c
+        -> Rabs (expectation P (fun x => h (W x)) - c) ≤ delta)
+  (t : R)
+  : Rabs (distribution_function (law P W) t - F t) ≤ sqrt (sqrt (2 / pi)) * sqrt delta.
+```
+
+Helper lemmas (typechecked):
+
+```coq
+Lemma ramp_lipschitz `{ExcludedMiddle} (a b x y : R) (hab : a < b)
+  : Rabs (ramp a b x - ramp a b y) ≤ Rdist x y / (b - a).
+Lemma std_normal_max `{ExcludedMiddle} (x : R) : std_normal x ≤ / sqrt (2 * pi).
+```
+
+**Route in brief.** Ross's: for `ε > 0`, `ε · ramp t (t + ε)` is bounded
+and 1-Lipschitz (`ramp_lipschitz`), `1((-∞, t]) ≤ ramp t (t + ε)`
+(`rind_le_ramp`), and its normal expectation exceeds `F(t)` by at most
+`C ε/2` (`std_normal_max`); so `P(W ≤ t) − F(t) ≤ δ/ε + C ε/2`. The
+other side uses `ramp (t − ε) t` (`ramp_le_rind`). Take
+`ε = √(2δ/C)`.
+
+**Quince declarations to start from.** `Probability/Ramp`: `ramp`,
+`ramp_left`, `ramp_right`, `rind_le_ramp`, `ramp_le_rind`,
+`continuity_pt_ramp`; `Probability/SteinSolution`:
+`normal_expectation_exists`; `Probability/Density`: `is_cdf`,
+`cdf_unique`; `Probability/DistributionFunction`:
+`distribution_function`; `Probability/RandomVariable`: `law`.
+
+**Block.** None; the map's "over (c)" is not needed for this form, which
+can land now. D1 `lipschitz_one` is shared with (c) x1; whichever lands
+first defines it.
+
+Numerical check of the bound (`c3_check.py`): for `W = Z + a`
+(`d_W = a`, `d_K = 2Φ(a/2) − 1`) at `a = 0.01, 0.1, 1, 3`, and for
+`W = 0` (`d_W = √(2/π)`, `d_K = ½`), `d_K` is below the bound
+(`0.383 ≤ 0.893` at `a = 1`; `0.5 ≤ 0.798` at `W = 0`).
+
+**Gaps in the source.** Proof, p. 6: `ε = √(2 d_W/C)` is `0` when
+`d_W = 0`, where the smoothing fails; take every `ε > 0` instead and let
+it tend to `0`. The second half is "a similar argument"; it uses the
+ramp below the indicator. Checked on the rendered page.
+
+**Checked against.** Ross, pp. 5–6, 9 (rendered pages). The Quince
+declarations named were found by `git grep` at `ff165b0d`; the statements
+typecheck at `2c4ebfcd`, with their proofs `Admitted` unless a proof is
+shown, in a scratch file outside the repository.
