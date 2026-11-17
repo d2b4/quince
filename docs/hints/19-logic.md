@@ -6224,3 +6224,891 @@ and Hermes' page 23:N are PDF page N. The Quince declarations named were
 found by `git grep` at `a2c0a23c`; the statements typecheck at `f34319d0`,
 with their proofs `Admitted` unless a proof is shown, in a scratch file
 outside the repository.
+
+## Incompleteness and ordinal analysis (e4d3a2)
+
+Continues the **Landed** paragraphs of (e4d3a) and (e4d3b).
+
+**Statements.** Larchey-Wendling and Forster, arXiv 2003.04604v5,
+Appendix C, p. 35:39, paragraph beginning "We first remark". The source
+gives no definitions and no proofs here. It says that "& commutes with
+the digit by digit OR operator", and that "OR and + coincide whenever
+the binary digits of the added numbers do not overlap".
+
+- F1. The digit-wise OR `a | b` on ℕ. The source names it but does not
+  define it. This hint defines it as `a | b := a + b − (a & b)`, which
+  is a departure: the source's OR is digit by digit.
+- F1′. `(a | b) + (a & b) = a + b`. With the parity equations of L4,
+  it shows that the definition acts digit by digit.
+- F2. `(x | y) & m = (x & m) | (y & m)`. The source says only
+  "commutes"; reading it as distributivity is this hint's interpretation.
+  The source uses it to move a mask across a sum written as an OR.
+- F3. If `x & y = 0` then `x | y = x + y`.
+
+The base-`r` identity that follows on pp. 35:39-35:40 is already
+`base_val_meet` (row (e4d3b)) and is not part of this row.
+
+**Route.**
+
+1. Define `nat_join` by subtraction. `nat_meet_le_l` gives
+   `a & b ≤ a`, so the subtraction never truncates, and F1′,
+   `(a | b) + (a & b) = a + b` (L5), follows.
+2. Prove the four parity equations (L4) from those of `nat_meet` and
+   `nat_double_add_*`. For example `(2a + 1) | (2b + 1) = 2(a + b) + 2 −
+   (2(a & b) + 1)`, which is `2(a | b) + 1` by L2 and `a & b ≤ a`.
+3. Prove F2 by `nat_ind_strong` on `x`, with `nat_parity` on `x`, `y`
+   and `m` (eight cases), rewriting both sides with the parity equations,
+   as `nat_meet_orth_add` does. Treat `x = 0` first with L3 and
+   `nat_meet_zero_l`.
+4. F3 is immediate from the definition (proved below).
+
+**Lemmas in build order.**
+
+L1. The digit-wise OR, with a test: `1100 | 1010 = 1110`, `101 | 10 = 111`, `7 | 0 = 7`.
+
+```coq
+Definition nat_join (a b : nat) : nat := a + b - nat_meet a b.
+
+Example nat_join_example : (nat_join 12 10, nat_join 5 2, nat_join 7 0) = (14, 7, 7)
+  := idpath.
+```
+
+L2. Doubling commutes with truncated subtraction: `2a − 2c = 2(a − c)`.
+
+```coq
+Lemma nat_double_sub (a c : nat) : nat_double a - nat_double c = nat_double (a - c).
+```
+
+L3. `0 | b = b`.
+
+```coq
+Lemma nat_join_zero_l (b : nat) : nat_join 0 b = b.
+Proof. exact (nat_sub_zero_r b). Qed.
+```
+
+L4. The parity equations: `2a | 2b = 2(a | b)`, and the result is odd
+when either argument is.
+
+```coq
+Lemma nat_join_even_even (a b : nat)
+  : nat_join (nat_double a) (nat_double b) = nat_double (nat_join a b).
+Lemma nat_join_even_odd (a b : nat)
+  : nat_join (nat_double a) (S (nat_double b)) = S (nat_double (nat_join a b)).
+Lemma nat_join_odd_even (a b : nat)
+  : nat_join (S (nat_double a)) (nat_double b) = S (nat_double (nat_join a b)).
+Lemma nat_join_odd_odd (a b : nat)
+  : nat_join (S (nat_double a)) (S (nat_double b)) = S (nat_double (nat_join a b)).
+```
+
+L5 (F1′). `(a | b) + (a & b) = a + b`.
+
+```coq
+Lemma nat_join_add_meet (a b : nat) : nat_join a b + nat_meet a b = a + b.
+```
+
+L6 (F2). `&` distributes over `|`. Test: `(12 | 10) & 6 = 6 = (12 & 6) | (10 & 6)`.
+
+```coq
+Theorem nat_meet_join_distr (x y m : nat)
+  : nat_meet (nat_join x y) m = nat_join (nat_meet x m) (nat_meet y m).
+
+Example nat_meet_join_distr_example
+  : (nat_meet (nat_join 12 10) 6, nat_join (nat_meet 12 6) (nat_meet 10 6)) = (6, 6)
+  := idpath.
+```
+
+L7 (F3). OR is `+` on orthogonal numbers.
+
+```coq
+Theorem nat_join_orth (x y : nat) (h : nat_meet x y = 0) : nat_join x y = x + y.
+Proof. unfold nat_join. rewrite h. exact (nat_sub_zero_r _). Qed.
+
+Example nat_join_orth_example : nat_join 10 5 = 10 + 5 := idpath.
+```
+
+Tested beyond the Examples, in exact integer arithmetic in Python:
+`a + b − (a & b)` equals the bitwise OR for all `a, b < 256`, F2 holds
+for all `x, y, m < 64`, and F3 holds for all `x, y < 256`.
+
+**Already in Quince.** `Combinatorics/BinaryMeet`: `nat_meet`,
+`nat_meet_zero_l`, the parity equations `nat_meet_even_even`,
+`nat_meet_even_odd`, `nat_meet_odd_even`, `nat_meet_odd_odd`,
+`nat_meet_orth_add` (the model for the eight-case induction).
+`Combinatorics/BaseDigits`: `nat_meet_le_l`, and `base_val_meet` for the
+base-`r` identity. `Combinatorics/CipherCode`: `nat_meet_le_r`.
+`Combinatorics/NatDouble`: `nat_double`, `nat_parity`,
+`nat_double_add_ee`, `nat_double_add_eo`, `nat_double_add_oe`,
+`nat_double_add_oo`, `nat_double_inj`. `nat_ind_strong` and
+`nat_sub_zero_r` are Coq-HoTT's. Quince has no OR and no lemma
+`nat_double_sub` (checked by `git grep` at `f34319d0`). No row elsewhere
+in the map states OR. Nothing downstream needs this row: (e4d3b)
+landed without OR.
+
+**Obstacles.** None classical; everything is computation on ℕ. With
+`-noinit`, `destruct ... eqn:` is unavailable (`pitfalls.md`, Other
+tactics: truncations, destruct and induction); use `nat_parity` as
+`BinaryMeet` does. The file belongs in `Combinatorics/`, beside
+`BinaryMeet`.
+
+**Split.** None: one file, one session.
+
+**Checked against.** Larchey-Wendling and Forster, "Hilbert's tenth problem
+in Coq", pp. 35, 39–40 (rendered pages). Larchey-Wendling and Forster's page
+35:N is PDF page N; Bryce and Goré's printed pages equal the PDF's. The
+Quince declarations named were found by `git grep` at `a2c0a23c`; the
+statements typecheck at `f34319d0`, with their proofs `Admitted` unless a
+proof is shown, in a scratch file outside the repository.
+
+## Incompleteness and ordinal analysis (e4d3c2)
+
+Continues the **Landed** paragraph of (e4d3c).
+
+**Statements.** Larchey-Wendling and Forster, arXiv 2003.04604v5,
+Appendix C.
+
+- Context, p. 35:38: Matiyasevich's base is `r := 2^(2q)`, with
+  `q ≥ 1` and digits `D_q := {0, …, 2^q − 1}`. The source then says
+  that any power of 2 greater than `2^(2q+1)` would work as well (p.
+  35:38, exponent read on the rendered page). Equations (C.1), (C.2)
+  and the test (C.3), `au & (r − 1)u′ = bc & (r − 1)u′`, are on p.
+  35:39.
+- F1. The product test of (e4d3c), `au & (r − 1)u′ = bc & (r − 1)u′ ↔
+  ∀ i ∈ [1, n], aᵢ = bᵢcᵢ`, for `r = 2^k` with `2q + 1 ≤ k` and all
+  components below `2^q`. The proof gives `k ≥ 2q + 1`, which is
+  sharper by one power of 2 than the source's bound, strictly greater
+  than `2^(2q+1)`. It also allows `q = 0`.
+- F2. p. 35:40: when `bᵢ = cⱼ = bⱼ = cᵢ = 2^q − 1`, `bᵢcⱼ + bⱼcᵢ =
+  2^(2q+1) − 2^(q+2) + 2`. With truncated subtraction this needs
+  `q ≥ 1`. For `q = 0` the left side is `0` and the right side is `2`.
+- F3. p. 35:40: this is `≥ r + 2` for `r = 2^(2q)` "as soon as q > 1".
+  The difference is `2^q(2^q − 4)`, so equality holds at `q = 2`.
+- F4. So the hypothesis `hbc` of `cipher_mask_iff` fails at `k = 2q` for
+  `q ≥ 2`. Only the hypothesis fails; the test may still hold (see the
+  test below).
+
+**Route.**
+
+1. L1: `xy + zw ≤ 2(2^q − 1)² < 2^(2q+1)` for digits below `2^q`. Bound
+   each product by `(2^q − 1)²`, as `digit_cross_lt` does, and use
+   `2^(q+2) > 2`. L2: `x + y < 2^(q+1) ≤ 2^(2q+1)`.
+2. F1 is `cipher_mask_iff` at `k`, with L1 and L2 raised by
+   `nat_pow_le_exp`. This proof is closed below.
+3. F2 by expanding `(2^q − 1)²` with `nat_pow_two_succ`. Write
+   `2^q = s + 1` first so that the subtraction is exact; `nat_norm`
+   closes the polynomial identity.
+4. F3 from F2: `2^(2q+1) − 2^(q+2) − 2^(2q) = 2^q(2^q − 4) ≥ 0` for
+   `q ≥ 2`. F4 instantiates F3 at `i = j = 0`.
+
+**Lemmas in build order.**
+
+L1. Two products of digits below `2^q` sum to less than `2^(2q+1)`, for every `q`.
+
+```coq
+Lemma digit_cross_lt_sharp (q x y z w : nat) (hx : x < nat_pow 2 q)
+  (hy : y < nat_pow 2 q) (hz : z < nat_pow 2 q) (hw : w < nat_pow 2 q)
+  : x * y + z * w < nat_pow 2 (2 * q + 1).
+```
+
+L2. Two digits below `2^q` sum to less than `2^(2q+1)`.
+
+```coq
+Lemma digit_sum_lt_sharp (q x y : nat) (hx : x < nat_pow 2 q) (hy : y < nat_pow 2 q)
+  : x + y < nat_pow 2 (2 * q + 1).
+```
+
+L3 (F1). The product test in any base `2^k` with `2q + 1 ≤ k`. The
+proof is closed.
+
+```coq
+Theorem cipher_mask_iff_exp (q k n : nat) (hk : 2 * q + 1 <= k) (a b c : nat -> nat)
+  (ha : forall i, a i < nat_pow 2 q) (hb : forall i, b i < nat_pow 2 q)
+  (hc : forall i, c i < nat_pow 2 q)
+  : nat_meet (cipher (nat_pow 2 k) a n * cipher (nat_pow 2 k) vec_one n)
+      ((nat_pow 2 k - 1) * cipher (nat_pow 2 k) vec_one' (S n))
+    = nat_meet (cipher (nat_pow 2 k) b n * cipher (nat_pow 2 k) c n)
+        ((nat_pow 2 k - 1) * cipher (nat_pow 2 k) vec_one' (S n))
+    <-> (forall i, 0 < i -> i <= n -> a i = b i * c i).
+Proof.
+  refine (cipher_mask_iff k n a b c _ _).
+  - intros i j. exact (leq_trans (digit_sum_lt_sharp q _ _ (ha i) (ha j))
+                         (nat_pow_le_exp 2 _ _ ltac:(exact _) hk)).
+  - intros i j. exact (leq_trans (digit_cross_lt_sharp q _ _ _ _ (hb i) (hc j) (hb j) (hc i))
+                         (nat_pow_le_exp 2 _ _ ltac:(exact _) hk)).
+Qed.
+```
+
+L4 (F2). The cross digit at four maximal digits, for `q ≥ 1`.
+
+```coq
+Lemma digit_cross_max (q : nat) (hq : 0 < q)
+  : (nat_pow 2 q - 1) * (nat_pow 2 q - 1) + (nat_pow 2 q - 1) * (nat_pow 2 q - 1)
+    = nat_pow 2 (2 * q + 1) - nat_pow 2 (q + 2) + 2.
+```
+
+L5 (F3). With `r = 2^(2q)` the digit overflows for `q ≥ 2`.
+
+```coq
+Lemma digit_cross_overflow (q : nat) (hq : 2 <= q)
+  : nat_pow 2 (2 * q) + 2
+    <= (nat_pow 2 q - 1) * (nat_pow 2 q - 1) + (nat_pow 2 q - 1) * (nat_pow 2 q - 1).
+```
+
+L6 (F4). The hypothesis of `cipher_mask_iff` fails at `k = 2q`.
+
+```coq
+Lemma cipher_mask_cross_fails (q : nat) (hq : 2 <= q)
+  : (forall i j : nat, (fun _ => nat_pow 2 q - 1) i * (fun _ => nat_pow 2 q - 1) j
+       + (fun _ => nat_pow 2 q - 1) j * (fun _ => nat_pow 2 q - 1) i < nat_pow 2 (2 * q))
+    -> Empty.
+```
+
+Tests. `q = 2`: `3·3 + 3·3 = 18 = 32 − 16 + 2 = 16 + 2`. `q = 1`:
+`1·1 + 1·1 = 2 < 4`, so no overflow. `q = 3`: `98 = 128 − 32 + 2`.
+
+```coq
+Example digit_cross_q2
+  : ((nat_pow 2 2 - 1) * (nat_pow 2 2 - 1) + (nat_pow 2 2 - 1) * (nat_pow 2 2 - 1),
+     nat_pow 2 5 - nat_pow 2 4 + 2, nat_pow 2 4 + 2) = (18, 18, 18)
+  := idpath.
+Example digit_cross_q1
+  : ((nat_pow 2 1 - 1) * (nat_pow 2 1 - 1) + (nat_pow 2 1 - 1) * (nat_pow 2 1 - 1), nat_pow 2 2)
+    = (2, 4)
+  := idpath.
+Example digit_cross_q3
+  : ((nat_pow 2 3 - 1) * (nat_pow 2 3 - 1) + (nat_pow 2 3 - 1) * (nat_pow 2 3 - 1),
+     nat_pow 2 7 - nat_pow 2 5 + 2) = (98, 98)
+  := idpath.
+```
+
+The test (C.3) itself was checked by exhaustive search in exact integer
+arithmetic (Python, ciphers built as on p. 35:38, `u′` with `n + 1`
+places). At Matiyasevich's `r = 2^(2q)` it agreed with `aᵢ = bᵢcᵢ` in
+every case for `q = 2` with `n = 2` and `n = 3`, and for `q = 3` with
+`n = 2`. It also agreed at `r = 2^(2q+1)`. At `r = 2^(2q−1)`, `q = 2`,
+`n = 2`, it failed in 25 of 4096 cases. So the overflow breaks
+`cipher_mask_iff`'s hypothesis, not, in these cases, the test. This is
+consistent with the source's remark that it believes the masked test
+still holds at `2^(2q)`. Proving that is not part of this row.
+
+**Already in Quince.** `Combinatorics/CipherMask`: `cipher_mask_iff` (any
+`r = 2^k`, with hypotheses `a i + a j < 2^k` and `b i * c j + b j * c i
+< 2^k` for all `i`, `j`), `cipher_mask_iff_pow` (`r = 2^(4q)`, `0 < q`),
+`digit_cross_lt` (the bound below `2^(4q)`, needing `0 < q`),
+`vec_one`, `vec_one'`. `Combinatorics/SparseCipher`: `cipher`.
+`Combinatorics/NatPow`: `nat_pow_le_exp`, `nat_pow_two_pos`,
+`nat_pow_two_lt`. `Combinatorics/NatDouble`: `nat_pow_two_succ`.
+`Combinatorics/NatNormalize`: the tactic `nat_norm`. The row needs only
+L1, L2, L4 and L5. L3 and L6 are short corollaries.
+
+**Obstacles.** None classical. Truncated subtraction: state F2 only for
+`q ≥ 1`, and rewrite `2^q = s + 1` before `nat_norm`. Under
+`Local Open Scope nat_scope`, `*` between types is multiplication
+(`pitfalls.md`, Notations); L6 needs no product of types.
+
+**Split.** None: one file in `Combinatorics/`, beside `CipherMask`,
+one session.
+
+**Faults in the source.** None found. Two notes. First, the bound on p.
+35:38, a power of 2 greater than `2^(2q+1)`, is not sharp, since
+`2^(2q+1)` itself works (L1, L3). Second, the identity and the inequality on p. 35:40 are correct;
+both were checked by hand, by the Examples, and in Python for
+`q = 1, …, 6`.
+
+**Checked against.** Larchey-Wendling and Forster, "Hilbert's tenth problem
+in Coq", pp. 35, 38–40 (rendered pages). Larchey-Wendling and Forster's page
+35:N is PDF page N; Bryce and Goré's printed pages equal the PDF's. The
+Quince declarations named were found by `git grep` at `a2c0a23c`; the
+statements typecheck at `f34319d0`, with their proofs `Admitted` unless a
+proof is shown, in a scratch file outside the repository.
+
+## Incompleteness and ordinal analysis (e4e6)
+
+Continues the **Landed** paragraphs of (e4e5) and (e4f7).
+
+**Blocked as worded.** The row's chain begins `Halt ⪯ PCP ⪯ MM`. Halt is
+halting of single-tape Turing machines. Quince has no Turing machines,
+no PCP and no binary stack machines, and no row of the map provides
+them (`git grep` over `docs/concept-map` at `f34319d0`: section 18
+mentions Turing machines only in two absent rows, (b3) and Cook-Levin,
+each of which needs a Turing machine model that no row defines). The
+source does not prove these two links. It cites Forster, Heiter and
+Smolka [FHS18] for Halt to PCP and Forster and Larchey-Wendling [FL19]
+for PCP to MM (p. 35:2, p. 35:16), and neither work is stored. The rest
+of the row can be built now with a different seed problem, in the way
+Kirst and Peters seed their undecidability results in Quince:
+self-halting of µ-recursive codes, undecidable under `EPF_mu`. That is a
+departure, and the split below records it.
+
+**Statements.** Larchey-Wendling and Forster, arXiv 2003.04604v5:
+
+- Figure 1, p. 35:3: the problems. MM asks whether `(1, P)` terminates
+  from `(1, v⃗)`. FRACTRAN asks whether a regular program terminates.
+  DIO_FORM is the satisfaction of a Diophantine-logic formula at a
+  valuation. DIO_ELEM is the simultaneous satisfiability of a list of
+  elementary constraints. DIO_SINGLE is the solvability of one equation
+  with parameters. H10 is one equation over `Dsingle(Fₙ, F₀)`, unknowns
+  but no parameters, solvable in ℕ.
+- Section 6.1, p. 35:17: `MM(n, P, v⃗) := (1, P) //_M (1, v⃗) ↓`, and
+  `MM₀(n, P, v⃗) := (1, P) //_M (1, v⃗) ⇝ (0, 0⃗)`, which the source
+  states "is more specific than the problem MM", both "proved undecidable
+  in our library" (no proof in the paper).
+- F1. Theorem 7.4, p. 35:20: `Halt ⪯ PCP ⪯ MM ⪯ FRACTRAN ⪯ DIO_FORM ⪯
+  DIO_ELEM ⪯ DIO_SINGLE ⪯ H10`, so H10 is undecidable. The proof combines
+  Theorems 6.3 and 7.3 and Corollary 4.4. Quince form: `MM ⪯ H10`
+  (`mm_h10`), through FRACTRAN, DIO_FORM and DIO_SINGLE. The form departs
+  from the source: DIO_ELEM is skipped, because `DioSingle` goes from
+  formulas to one equation directly.
+- F2. Corollary 6.4, p. 35:19: `Halt ⪯ FRACTRAN`. Quince form:
+  `mu_self_halt ⪯ MM` and `⪯ FRACTRAN`, unconditionally. Here
+  `mu_self_halt x` is Quince's `self_halt mu_Theta x`: code `x` halts on
+  input `x`. The departure is the seed problem: µ-recursive
+  self-halting in place of Turing-machine halting. The link `µ-rec ⪯ MM`
+  is the source's Corollary 10.6, p. 35:26 (Theorem 10.5 there; text),
+  which is Quince's `mu_recognisable`.
+- F3. H10 undecidable, in Quince's synthetic form: under the hypothesis
+  `EPF_mu`, no `d : h10_inst → Bool` decides `h10`.
+- F4. MM₀ undecidable, in the same form. The source gives no proof.
+  The route below is this hint's: the compiled machine of (e4f7)
+  followed by clearing code.
+
+**Route.**
+
+1. Problems as types over data (L1). An MM instance is a program and a
+   list of register values, read by `list_val`. A FRACTRAN instance is a
+   program and a start. A DIO_FORM instance is `dform * (nat → nat)`.
+   A DIO_SINGLE instance is `dsingle * (nat → nat)`. An H10 instance is
+   `{m & dpoly m * dpoly m}`, solvable when `merely` some `w : Fin m →
+   nat` solves it. `IsDiophantine` at `n = 0` has `dpoly (m + 0)`, which
+   is not convertible to `dpoly m`, hence a new `h10`.
+2. The links, each a `{r & reduction P Q r}` (L3):
+   - MM to FRACTRAN: `mm_fractran` at `mm_bound P` registers, as
+     `drel_mm_recognisable` does with `mm_regs_bound`.
+   - FRACTRAN to DIO_FORM: the formula `(drel_fr_halts Q (dfun_var 0)).1`
+     at `fun _ => s`.
+   - DIO_FORM to DIO_SINGLE: `df_single_spec` (closed below).
+   - DIO_SINGLE to H10: parameters replaced by their values (`up_close`,
+     L2, closed below).
+
+   Compose them with `reduction` for F1.
+3. F2: send `x` to `mu_machine g` at input `[x]`, where `g` is `f` when
+   `muenum 1 x = inl f` and `mu_loop` otherwise.
+   - `mu_recognisable` at `k = 1` gives `hexists y. mu_rel g (fun _ => x)
+     y ↔ mm_halts 1 (mu_machine g) (1, vpad 1 (fun _ => x))`.
+   - `mu_theta_returns` turns `mu_rel` into `pf_returns (mu_theta g)`,
+     and `mu_loop_returns` handles the `inr` case, where `mu_Theta x`
+     returns nothing and `mu_loop` never returns.
+   - `vpad 1 (fun _ => x)` and `list_val [x]` agree pointwise; move
+     between them with `path_forall` (`Funext`).
+   - Compose with MM to FRACTRAN for the FRACTRAN half.
+4. F3: compose F2 with F1. A decider `d` of `h10` gives the decider
+   `fun x => d (r x)` of `self_halt mu_Theta` (`decider_reduction`).
+   `self_halt_not_decidable` under `epf_of_epf_mu h` refutes it.
+5. F4: send `x` to `mu_machine g ++ C` at input `[x]`. `C` clears
+   register `0` (the argument) and register `1` (the result) through the
+   spare zero register `2`, then jumps to `0`: `mm_clear` twice, then
+   `mm_jump 2 0`.
+   - Forward: `mu_code_compiles` (`mu_compiled` at `i = 1`, `p = 0`,
+     `r = 1`, `m = 2`) runs the machine to `(length P + 1, update ρ 1 y)`
+     with the spares still `0`. Join the runs with `mm_app_run`,
+     `mm_clear_run` and `mm_jump_run`. The final valuation is
+     `fun _ => 0` by `path_forall`.
+   - Backward: a run to `(0, 0⃗)` halts the whole program, since label
+     `0` is outside a program started at `1`. `mm_sub_halts` then halts
+     the compiled piece, and `mu_compiled`'s second half gives the
+     value.
+
+**Lemmas in build order.**
+
+L1. The problems of Figure 1, as Quince types, with tests.
+
+```coq
+Definition list_val (l : list nat) (i : nat) : nat
+  := match nth l i with Some x => x | None => 0 end.
+
+Example list_val_example : (list_val (3 :: 5 :: nil) 1, list_val (3 :: 5 :: nil) 7) = (5, 0)
+  := idpath.
+
+Definition mm_inst : Type := list mm_instr * list nat.
+Definition mm_problem (I : mm_inst) : Type := mm_halts 1 (fst I) (1, list_val (snd I)).
+
+Definition fr_inst : Type := list (nat * nat) * nat.
+Definition fr_problem (I : fr_inst) : Type := fr_halts (fst I) (snd I).
+
+Definition dioform_inst : Type := dform * (nat -> nat).
+Definition dioform_problem (I : dioform_inst) : Type := df_sem (fst I) (snd I).
+
+Definition diosingle_problem (I : dsingle * (nat -> nat)) : Type := ds_sem (fst I) (snd I).
+
+Definition h10_inst : Type := {m : nat & (dpoly m * dpoly m)%type}.
+Definition h10 (E : h10_inst) : Type
+  := merely {w : Fin E.1 -> nat & dp_eval (fst E.2) w = dp_eval (snd E.2) w}.
+
+Example h10_double
+  : h10 (1; (dp_mul (dp_var (inr tt : Fin 1)) (dp_cst 2), dp_cst 6))
+  := tr ((fun _ => 3); idpath).
+```
+
+L2. Parameters replaced by their values (proof closed).
+
+```coq
+Fixpoint up_close {m : nat} (p : upoly m) (ν : nat -> nat) : dpoly m
+  := match p with
+     | up_cst k => dp_cst k
+     | up_unk i => dp_var i
+     | up_par j => dp_cst (ν j)
+     | up_add p q => dp_add (up_close p ν) (up_close q ν)
+     | up_mul p q => dp_mul (up_close p ν) (up_close q ν)
+     end.
+
+Lemma dp_eval_up_close {m : nat} (p : upoly m) (ν : nat -> nat) (w : Fin m -> nat)
+  : dp_eval (up_close p ν) w = up_eval p w ν.
+Proof.
+  induction p as [k | i | j | p IHp q IHq | p IHp q IHq]; cbn;
+    [reflexivity | reflexivity | reflexivity | exact (ap011 nat_add IHp IHq)
+    | exact (ap011 nat_mul IHp IHq)].
+Qed.
+```
+
+L3. The four links. The third is closed.
+
+```coq
+Lemma mm_fractran_red `{Funext} : {r : mm_inst -> fr_inst & reduction mm_problem fr_problem r}.
+Lemma fractran_dioform_red `{Funext}
+  : {r : fr_inst -> dioform_inst & reduction fr_problem dioform_problem r}.
+Lemma dioform_diosingle_red
+  : {r : dioform_inst -> dsingle * (nat -> nat) & reduction dioform_problem diosingle_problem r}.
+Proof.
+  exists (fun I => (df_single (fst I), snd I)). intro I. exact (df_single_spec (fst I) (snd I)).
+Defined.
+Lemma diosingle_h10_red : {r : dsingle * (nat -> nat) -> h10_inst & reduction diosingle_problem h10 r}.
+```
+
+L4 (F1). Theorem 7.4 from MM on.
+
+```coq
+Theorem mm_h10 `{Funext} : {r : mm_inst -> h10_inst & reduction mm_problem h10 r}.
+```
+
+L5 (F2). Corollary 6.4 with µ-recursive self-halting as the seed.
+
+```coq
+Definition mu_self_halt (x : nat) : HProp := self_halt mu_Theta x.
+
+Theorem self_halt_mm `{Funext} : {r : nat -> mm_inst & reduction mu_self_halt mm_problem r}.
+Theorem self_halt_fractran `{Funext} : {r : nat -> fr_inst & reduction mu_self_halt fr_problem r}.
+```
+
+L6 (F3). H10 undecidable under `EPF_mu`.
+
+```coq
+Theorem h10_undecidable `{Funext} (h : EPF_mu) (d : h10_inst -> Bool) (hd : decider h10 d)
+  : Empty.
+```
+
+L7 (F4). MM₀: a run from `(1, v⃗)` to `(0, 0⃗)`.
+
+```coq
+Definition mm0_problem (I : mm_inst) : Type
+  := merely (gpaths (mm_step 1 (fst I)) (1, list_val (snd I)) (0, fun _ => 0)).
+
+Theorem self_halt_mm0 `{Funext} : {r : nat -> mm_inst & reduction mu_self_halt mm0_problem r}.
+
+Theorem mm0_undecidable `{Funext} (h : EPF_mu) (d : mm_inst -> Bool) (hd : decider mm0_problem d)
+  : Empty.
+```
+
+**Already in Quince.**
+
+- `Logic/Minsky`: `mm_instr`, `mm_step`, `mm_halts`, `mm_out`,
+  `mm_recognisable`, `vpad`.
+- `Logic/MinskyFractranHalt`: `mm_fractran` (Theorem 6.3, needing
+  `mm_regs n 1 P`).
+- `Logic/DioMinsky`: `mm_bound`, `mm_regs_bound`,
+  `drel_mm_recognisable` (the model for the bound).
+- `Logic/Fractran`: `fr_halts`. `Logic/DioFractran`: `drel_fr_halts`.
+- `Logic/DioFun`: `dfun_var`.
+- `Logic/DioLogic`: `dform`, `df_sem`, `Drel`.
+- `Logic/DioSingle`: `upoly`, `up_eval`, `dsingle`, `ds_sem`,
+  `df_single`, `df_single_spec`, `drel_single`.
+- `Logic/Diophantine`: `dpoly`, `dp_eval`, `IsDiophantine`.
+- `Logic/DioElemNormal`: `df_elem` (DIO_FORM to DIO_ELEM, for the
+  source's chain). `Logic/DioElem`: `dcs_sem`.
+- `Logic/SyntheticComputability`: `reduction`, `decider`,
+  `decider_reduction`.
+- `Logic/Undecidability`: `self_halt`, `self_halt_not_decidable`, `EPF`.
+- `Logic/MuRecursiveEnum`: `muenum`, `mu_Theta`, `mu_loop`,
+  `mu_loop_returns`, `epf_of_epf_mu`.
+- `Logic/MuRecursiveEval`: `EPF_mu`, `mu_theta_returns`.
+- `Logic/MuCompiler`: `mu_machine`, `mu_code_compiles`,
+  `mu_recognisable`. `Logic/MuCompile`: `mu_compiled`.
+- `Logic/MinskyGadgets`: `mm_clear`, `mm_clear_run`, `mm_jump`,
+  `mm_jump_run`, `mm_app_run`.
+- `Logic/MinskySubcode`: `mm_sub`, `mm_sub_halts`.
+- `Combinatorics/GraphPaths`: `gpaths`. `Hierarchy/List`: `nth`.
+
+Missing: everything in L1-L7 except `up_close` and the third link. Also
+missing, for the source's literal chain, are Turing machines, PCP and the
+link DIO_ELEM ⪯ DIO_SINGLE. That last link is Theorem 4.3 over lists of
+constraints, which is the absent row (e4b3).
+
+**Obstacles.**
+
+- No classical step. Undecidability is synthetic. `EPF_mu` is a
+  hypothesis, as in (e5c). The reductions themselves (F1, F2) need no
+  hypothesis beyond `Funext`.
+- `drel_fr_halts` ends in `Qed`, so the reduction functions of L3 are
+  well-typed but do not compute. An `Example` running a reduction will
+  not reduce; test the parts instead.
+- `mm_halts` takes valuations `nat → nat`. Instances carry lists, so
+  equal valuations are joined by `path_forall`. MM₀'s target
+  `fun _ => 0` also needs `Funext`.
+- `mm_fractran` needs `mm_regs n 1 P`; use `mm_regs_bound` and
+  `mm_bound P` registers.
+
+**Split.**
+
+- (x1) L1-L4: the problems and `MM ⪯ H10` (F1), one file
+  `Logic/H10Chain`. Locators: Figure 1, p. 35:3; Theorem 7.4, p. 35:20.
+  Needs nothing absent.
+- (x2) L5-L6: `mu_self_halt ⪯ MM ⪯ FRACTRAN` and H10 undecidable under
+  `EPF_mu` (F2, F3). Locators: Corollary 6.4, p. 35:19; Corollary 10.6,
+  p. 35:26. Over (x1).
+- (x3) L7: MM₀ and its undecidability (F4). Locator: section 6.1,
+  p. 35:17. Over (x2).
+- (x4) Far target, blocked: `Halt ⪯ PCP ⪯ MM` as in the source. Needs
+  Turing machines, PCP and the works FHS18 and FL19 (not stored). The
+  route through DIO_ELEM additionally needs (e4b3).
+
+**Faults in the source.** Figure 1, p. 35:3 (checked on the rendered
+page): the FRACTRAN entry introduces "an input state s" and then asks
+whether `Q` terminates "from input state x". The variable should be `s`
+in both places.
+
+**Checked against.** Larchey-Wendling and Forster, "Hilbert's tenth problem
+in Coq", pp. 3, 17, 19–20, 35 (rendered pages), pp. 2, 16, 26, 35 (page
+text). Larchey-Wendling and Forster's page 35:N is PDF page N; Bryce and
+Goré's printed pages equal the PDF's. The Quince declarations named were
+found by `git grep` at `a2c0a23c`; the statements typecheck at `f34319d0`,
+with their proofs `Admitted` unless a proof is shown, in a scratch file
+outside the repository.
+
+## Incompleteness and ordinal analysis (f1b)
+
+Continues the **Landed** paragraph of (f1).
+
+**Statements.** Bryce and Goré, arXiv 2603.00487v1, section 2.2, p. 10.
+They list "successor, predecessor, addition, multiplication,
+exponentiation and maximum" as the necessary functions, and say "the
+details of the implementation and closure of the operations will be
+omitted for brevity". They define neither predecessor nor
+multiplication. Their notations are Definition 8, p. 8 (`cons alpha n
+beta` is `ω^α × (n + 1) + β`), and normal form is Definition 10, p. 9.
+Quince's `cnf` is the same type. The definitions below are therefore
+this hint's own, following ordinal arithmetic on Cantor normal forms.
+The product formula is standard and stated from memory, then tested
+by the Examples. Castéran's *Hydras & Co.*, which Quince's `cnf` follows,
+was not read for this hint.
+
+- F1. Predecessor. `pred(α + 1) = α`, and `pred` leaves `0` and limits
+  unchanged. On normal forms, `cnf_pred` keeps normal form.
+- F2. `pred(succ x) = x` for `x` in normal form. This fails without
+  normal form (Example below).
+- F3. `pred x ≤ x` on all terms.
+- F4. Multiplication. For `x = ω^a·(n+1) + b` and
+  `y = ω^{a′}·(m+1) + b′`:
+  - when `a′ ≠ 0`, `x·y = ω^{a+a′}·(m+1) + x·b′`;
+  - when `a′ = 0`, `x·y = ω^a·((n+1)(m+1)) + b`.
+
+  On normal forms, `cnf_mul` keeps normal form.
+- Also `x·1 = x` on all terms, and `1·x = x` on normal forms.
+
+**Route.**
+
+1. Define `cnf_pred` by recursion on the tail, and prove F1 by
+   induction with `cnf_nf_cons_inv`. Prove F2 by cases through
+   `cnf_add_cons_gt`, `cnf_add_cons_eq` and `cnf_add_zero_r`, since
+   `cnf_succ x = cnf_add x (cnf_fin 0)`. Prove F3 by induction, with
+   `cnf_lt_cons_coeff` and `cnf_lt_cons_tail`.
+2. Define `cnf_mul` by recursion on `y`, then prove the computation
+   rules L3.
+3. L5 bounds the leading exponent of a product. If `y` is below
+   `ω^c`, `c > 0` and `x = ω^a·(m+1) + b`, then `x·y` is below
+   `ω^{a+c}`. There are three cases:
+   - `y = 0`: immediate.
+   - `y` finite: the exponent is `a < a + c` (`cnf_lt_self_add`).
+   - otherwise: the exponent is `a + a″ < a + c` (`cnf_lt_add_r`).
+4. F4 by induction on `y`. The head exponent `a + a′` is normal by
+   `cnf_nf_add`, and the tail is normal and below by the induction
+   hypothesis and L5.
+
+**Lemmas in build order.**
+
+L1. Predecessor, with tests: `pred 3 = 2`, `pred 1 = 0`, `pred (ω + 1) = ω`, `pred ω = ω`.
+
+```coq
+Fixpoint cnf_pred (x : cnf) : cnf
+  := match x with
+     | cnf_zero => cnf_zero
+     | cnf_cons cnf_zero O _ => cnf_zero
+     | cnf_cons cnf_zero (S n) _ => cnf_cons cnf_zero n cnf_zero
+     | cnf_cons a n b => cnf_cons a n (cnf_pred b)
+     end.
+
+Example cnf_pred_example
+  : (cnf_pred (cnf_fin 2), cnf_pred (cnf_fin 0), cnf_pred (cnf_succ cnf_omega), cnf_pred cnf_omega)
+    = (cnf_fin 1, cnf_zero, cnf_omega, cnf_omega)
+  := idpath.
+```
+
+L2 (F1-F3). `pred` keeps normal form, inverts `succ` on normal forms, and
+does not increase. Without normal form, F2 fails: `1 + ω` is the
+non-normal `cnf_cons cnf_zero 0 cnf_omega`, and `pred (succ (1 + ω)) = 1`.
+
+```coq
+Lemma cnf_nf_pred {x : cnf} : cnf_nf x = true -> cnf_nf (cnf_pred x) = true.
+Lemma cnf_pred_succ {x : cnf} : cnf_nf x = true -> cnf_pred (cnf_succ x) = x.
+Lemma cnf_pred_le (x : cnf) : cnf_le (cnf_pred x) x.
+
+Example cnf_pred_succ_not_nf
+  : cnf_pred (cnf_succ (cnf_cons cnf_zero 0 cnf_omega)) = cnf_fin 0
+  := idpath.
+```
+
+L3. Multiplication and its two computation rules. Tests: `ω·2`,
+`2·ω = ω`, `(ω+1)·2 = ω·2 + 1`, `(ω+1)·ω = ω²`, `ω·(ω+1) = ω² + ω`,
+`2·3 = 6`. The coefficient `n·m + n + m` is `(n+1)(m+1) − 1`.
+
+```coq
+Fixpoint cnf_mul (x y : cnf) {struct y} : cnf
+  := match x, y with
+     | cnf_zero, _ => cnf_zero
+     | _, cnf_zero => cnf_zero
+     | cnf_cons a n b, cnf_cons cnf_zero m _ => cnf_cons a (n * m + n + m) b
+     | cnf_cons a n b, cnf_cons a' m b' => cnf_cons (cnf_add a a') m (cnf_mul x b')
+     end.
+
+Example cnf_mul_example
+  : (cnf_mul cnf_omega (cnf_fin 1), cnf_mul (cnf_fin 1) cnf_omega,
+     cnf_mul (cnf_succ cnf_omega) (cnf_fin 1), cnf_mul (cnf_succ cnf_omega) cnf_omega,
+     cnf_mul cnf_omega (cnf_succ cnf_omega), cnf_mul (cnf_fin 1) (cnf_fin 2))
+    = (cnf_cons (cnf_fin 0) 1 cnf_zero, cnf_omega,
+       cnf_cons (cnf_fin 0) 1 (cnf_fin 0), cnf_cons (cnf_fin 1) 0 cnf_zero,
+       cnf_cons (cnf_fin 1) 0 cnf_omega, cnf_fin 5)
+  := idpath.
+
+Lemma cnf_mul_cons_zero {a n b m b'}
+  : cnf_mul (cnf_cons a n b) (cnf_cons cnf_zero m b') = cnf_cons a (n * m + n + m) b.
+Proof. reflexivity. Qed.
+
+Lemma cnf_mul_cons_pos {a n b a' m b'} (h : cnf_lt cnf_zero a')
+  : cnf_mul (cnf_cons a n b) (cnf_cons a' m b')
+    = cnf_cons (cnf_add a a') m (cnf_mul (cnf_cons a n b) b').
+```
+
+L4. The units.
+
+```coq
+Lemma cnf_mul_one_r (x : cnf) : cnf_mul x (cnf_fin 0) = x.
+Lemma cnf_mul_one_l {x : cnf} : cnf_nf x = true -> cnf_mul (cnf_fin 0) x = x.
+```
+
+L5. A product stays below `ω^(a + c)`.
+
+```coq
+Lemma cnf_below_mul {a b y c : cnf} (m : nat)
+  : cnf_nf (cnf_cons a m b) = true -> cnf_nf y = true -> cnf_lt cnf_zero c
+    -> cnf_below y c = true -> cnf_below (cnf_mul (cnf_cons a m b) y) (cnf_add a c) = true.
+```
+
+L6 (F4). Products keep normal form. Test: `(ω + 1)·(ω·3 + 4)` is normal.
+
+```coq
+Lemma cnf_nf_mul {x y : cnf}
+  : cnf_nf x = true -> cnf_nf y = true -> cnf_nf (cnf_mul x y) = true.
+
+Example cnf_nf_mul_example
+  : cnf_nf (cnf_mul (cnf_succ cnf_omega) (cnf_cons (cnf_fin 0) 2 (cnf_fin 3))) = true
+  := idpath.
+```
+
+**Already in Quince.**
+
+- `Logic/CantorNormalForm`: `cnf`, `cnf_fin`, `cnf_omega`, `cnf_ltb`,
+  `cnf_lt`, `cnf_below`, `cnf_nf`.
+- `Logic/CantorWellFounded`: `cnf_nf_cons_inv`.
+- `Logic/CantorArith`: `cnf_add`, `cnf_succ`, `cnf_le`,
+  `cnf_add_zero_r`, `cnf_add_cons_lt`, `cnf_add_cons_eq`,
+  `cnf_add_cons_gt`, `cnf_nf_add`, `cnf_lt_add_r`, `cnf_trichotomy`.
+- `Logic/PAOmegaReduce`: `cnf_lt_self_add` (`β′ < β → α < α + β`).
+  It sits above `PAOmega`. A file of ordinal arithmetic should not import
+  it, so move it into `CantorArith` rather than proving a copy ("one
+  name, one statement").
+
+No `cnf_pred` or `cnf_mul` exists (`git grep` at `f34319d0`). Nothing
+downstream uses them yet. The absent row (f4b) needs `2^α`, not
+multiplication.
+
+**Obstacles.** None classical. Associativity of `cnf_add` is not in
+Quince (the (f1) paragraph says so). The route above avoids it.
+Distributivity `x(y + z) = xy + xz` would need it, so leave it out. The
+nested patterns of `cnf_pred` and `cnf_mul` compute by `idpath`, as the
+Examples show. A proof by cases on them goes through `cnf_trichotomy`
+against `cnf_zero` or a `destruct` of the exponent.
+
+**Split.** None: one file `Logic/CantorMul`, one session.
+
+**Checked against.** Bryce and Goré, arXiv 2603.00487v1, pp. 8, 10 (rendered
+pages), p. 9 (page text). Larchey-Wendling and Forster's page 35:N is PDF
+page N; Bryce and Goré's printed pages equal the PDF's. The Quince
+declarations named were found by `git grep` at `a2c0a23c`; the statements
+typecheck at `f34319d0`, with their proofs `Admitted` unless a proof is
+shown, in a scratch file outside the repository.
+
+## Incompleteness and ordinal analysis (f2b)
+
+Continues the **Landed** paragraphs of (f2) and (f3).
+
+**Statements.** Bryce and Goré, arXiv 2603.00487v1:
+
+- F1. Lemma 5, p. 14: "A formula ((C ∨ A) ∨ B) is a theorem of PAω if
+  and only if (C ∨ (A ∨ B)) is a theorem of PAω". The Coq statements
+  there, `associativity1` and `associativity2`, keep the degree `d` and
+  the height `alpha`. No proof is printed. Their rules are Definition 12,
+  p. 12, where Exchange and Contraction are "short" rules that keep
+  height and degree. Their Coq form is Definition 14, p. 13.
+- Quince's `pw` is different (see the (f2) paragraph). A sequent is a
+  list, `∨` is a logical rule with one premise (`pw_orl`, `pw_orr`), and
+  a height is a bound. Lemma 5 at the same height is false there, in
+  both directions:
+  - `[ℓ ∨ (A ∨ B)]` has a cut-free derivation at height `1` for a true
+    literal `ℓ`, but `[(ℓ ∨ A) ∨ B]` has none at height `1` when `B` is
+    not a literal. A height-0 derivation is only an axiom, and the
+    premises `(ℓ ∨ A) :: Γ` and `B :: Γ` hold no literal.
+  - Symmetrically, `[(C ∨ A) ∨ ℓ]` is derivable at height `1` and
+    `[C ∨ (A ∨ ℓ)]` is not, for `C`, `A` non-literals.
+- The Quince form, a departure: F2, inversion `A ∨ B :: Γ ⇒ A :: B :: Γ`
+  at the same height; F3, each direction of Lemma 5 with the height
+  raised by four successors; F4, the row's "derivable iff" with the
+  height existential.
+
+**Route.**
+
+1. L1: ∨-inversion. Copy the shape of `pw_inv_and_gen`: induction on the
+   derivation over any `Δ` within `Γ` up to occurrences of `nor A B`
+   (`seq_within`). A `pw_orl` or `pw_orr` whose main formula is the
+   inverted one is replaced by its premise. That premise gives
+   `A :: B :: A :: Γ` (or `… B :: Γ`), contracted with `seq_incl_dup`
+   and permuted with `seq_incl_swap`, then raised with `pw_raise`. Every
+   other rule is kept. Tell the inverted formula apart from other
+   occurrences by `ap nform_left`, `ap nform_right` and an `is_nor`,
+   as `is_nand` is used.
+2. L2: from `A :: B :: Γ` at `α`, weaken to `B :: A :: (A ∨ B) :: Γ`,
+   then apply `pw_orr` and `pw_orl` with main formula `A ∨ B`, at `α + 1`
+   and `α + 2`.
+3. F3: invert twice to `C :: A :: B :: Γ`, then apply L2 to `A`, `B` and
+   L2 again to `C`, `A ∨ B`. Four steps are needed, one each to bring in
+   `C`, `A ∨ B`, `A` and `B`, so `α + 4` is what this proof gives. The
+   other direction is symmetric.
+4. F4 from F3 (proof closed below).
+
+**Lemmas in build order.**
+
+L1 (F2). ∨-inversion at the same height and cut bound.
+
+```coq
+Lemma pw_inv_or_gen {ρ : nat} {α : cnf} {Δ : list (nform 0)} (d : pw ρ α Δ) {A B : nform 0}
+  : forall Γ, seq_within (fun D => D = nor A B) Δ Γ -> pw ρ α (A :: B :: Γ).
+
+Lemma pw_inv_or {ρ : nat} {α : cnf} {Γ : list (nform 0)} {A B : nform 0}
+  : pw ρ α (nor A B :: Γ) -> pw ρ α (A :: B :: Γ).
+Proof. intros d; exact (pw_inv_or_gen d Γ (seq_within_head Γ idpath)). Qed.
+```
+
+L2. Both disjuncts give the disjunction two heights up.
+
+```coq
+Lemma pw_or_intro {ρ : nat} {α : cnf} {Γ : list (nform 0)} {A B : nform 0}
+  : pw ρ α (A :: B :: Γ) -> pw ρ (cnf_succ (cnf_succ α)) (nor A B :: Γ).
+```
+
+L3 (F3). Lemma 5, each direction, four heights up.
+
+```coq
+Lemma pw_or_assoc_l {ρ : nat} {α : cnf} {Γ : list (nform 0)} {C A B : nform 0}
+  : pw ρ α (nor (nor C A) B :: Γ)
+    -> pw ρ (cnf_succ (cnf_succ (cnf_succ (cnf_succ α)))) (nor C (nor A B) :: Γ).
+
+Lemma pw_or_assoc_r {ρ : nat} {α : cnf} {Γ : list (nform 0)} {C A B : nform 0}
+  : pw ρ α (nor C (nor A B) :: Γ)
+    -> pw ρ (cnf_succ (cnf_succ (cnf_succ (cnf_succ α)))) (nor (nor C A) B :: Γ).
+```
+
+L4 (F4). The row's statement (proof closed).
+
+```coq
+Theorem pw_or_assoc {ρ : nat} {Γ : list (nform 0)} {C A B : nform 0}
+  : {α : cnf & pw ρ α (nor (nor C A) B :: Γ)} <-> {α : cnf & pw ρ α (nor C (nor A B) :: Γ)}.
+Proof.
+  split; intros [α d]; [exact (_; pw_or_assoc_l d) | exact (_; pw_or_assoc_r d)].
+Qed.
+```
+
+L5. Tests: the two nestings at their least heights, and the failure at
+equal height. The Examples are constructor terms. The last lemma's hand
+proof is the argument under Statements.
+
+```coq
+Definition lit_t : nform 0 := nlit true tzero tzero.
+
+Example pw_or_right_nested (X Y : nform 0)
+  : pw 0 (cnf_fin 0) (nor lit_t (nor X Y) :: nil)
+  := pw_orl (α := cnf_fin 0) lit_t (nor X Y) cnf_zero (inlist_here _ _) idpath
+       (pw_lit true tzero tzero (inlist_here _ _) idpath).
+
+Example pw_or_left_nested (X Y : nform 0)
+  : pw 0 (cnf_fin 1) (nor (nor lit_t X) Y :: nil)
+  := pw_orl (α := cnf_fin 1) (nor lit_t X) Y (cnf_fin 0) (inlist_here _ _) idpath
+       (pw_orl (α := cnf_fin 0) lit_t X cnf_zero (inlist_here _ _) idpath
+          (pw_lit true tzero tzero (inlist_here _ _) idpath)).
+
+Lemma pw_or_assoc_same_height_fails
+  : pw 0 (cnf_fin 0) (nor (nor lit_t (nand lit_t lit_t)) (nand lit_t lit_t) :: nil) -> Empty.
+```
+
+**Already in Quince.**
+
+- `Logic/PAOmega`: `pw` with `pw_lit`, `pw_orl`, `pw_orr`;
+  `pw_weaken`, `pw_raise`, `seq_incl`, `seq_incl_cons`, `seq_incl_tl`.
+- `Logic/PAOmegaInversion`: `seq_within`, `seq_within_cons`,
+  `seq_within_head`, `seq_incl_dup`, `seq_incl_swap`, `nform_left`,
+  `nform_right`, `is_nand`, and `pw_inv_and_gen` (the model for L1).
+- `Logic/CantorArith`: `cnf_succ`, `cnf_lt_succ`.
+- `Logic/PAOmegaRules`: `seq_incl_absorb`.
+- `Logic/ArithNnf`: `nform`, `nor`, `nlit_true`.
+- `Logic/NaturalDeduction`: `inlist_here`.
+
+Missing: ∨-inversion and an `is_nor`. No downstream row needs Lemma 5:
+Quince's cut elimination (f4) landed without it, since sequents are
+lists.
+
+**Obstacles.** None classical. In the Examples, give each rule its
+height (`(α := cnf_fin 0)`), as `pw_all_refl` does, or the `idpath`
+for `cnf_lt` does not unify. In `pw_inv_or_gen`'s cut and ω cases, the
+induction hypothesis's sequent needs its shape given, as the (f5b2)
+paragraph records. For L5's last lemma, a `destruct` on `pw 0 α Γ`
+forgets the index: generalize the sequent first, as `pw_cutfree_empty`
+does (the (f4) paragraph).
+
+**Split.** None: one file `Logic/PAOmegaAssoc`, one session.
+
+**Faults in the source.** None in Lemma 5. A small inconsistency, checked
+on the rendered pp. 11-12: p. 11 sorts the rules into short rules, tall
+rules and cut, but the second bullet under Definition 12, p. 12, speaks
+of a "strong rule", which is evidently a tall rule.
+
+**Checked against.** Bryce and Goré, arXiv 2603.00487v1, pp. 11–14 (rendered
+pages). Larchey-Wendling and Forster's page 35:N is PDF page N; Bryce and
+Goré's printed pages equal the PDF's. The Quince declarations named were
+found by `git grep` at `a2c0a23c`; the statements typecheck at `f34319d0`,
+with their proofs `Admitted` unless a proof is shown, in a scratch file
+outside the repository.
