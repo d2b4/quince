@@ -20,20 +20,23 @@ is written and when to add one.
   `(N' + n)%nat`. In a file importing only HoTT's `Basics` and `Types`,
   `+` is the sum type even under `%nat`, as in `Tm Sg (sig_bind c i + n)`:
   import `Spaces.Nat.Core`. (`Fin (k + m)` parses all the same, through
-  `Fin`'s argument scope.) (2026-11-06).
+  `Fin`'s argument scope.) In a file that opens `pointed_scope`, `A * B`
+  is the pointed product: write `(A * B)%type` for the product of types
+  (2026-11-17).
 - A numeral or operator at type `nat` or `Int` under `hierarchy_scope`:
   "Cannot infer the implicit parameter One of one whose type is `One nat`",
   "Could not find an instance ... `Plus nat`" or "`Inv nat`", "cannot unify
   trunc_index and nat", "has type trunc_index", or a numeral argument that does
   not reduce a `match` on `nat`. A numeral is the operation unless the argument
   carries `nat_scope`, `n / b` is the field's division, and with
-  `Truncations.Core` imported a bare `0` or `n.+1` can read as a `trunc_index`.
+  `Truncations.Core` imported, or inside `change (...)` and in the argument of a
+  hypothesis such as `IH m.+1`, a bare `0` or `n.+1` can read as a `trunc_index`.
   Write `1%nat`, `0%nat` or `O`, `(7%nat; isprime_7) : Prime`, `p <> 2%nat`,
   `legendre p 2%int`, `(n.+1 / b)%nat`, and `S n` in a hypothesis. In a
   `Context`, as `Context (f : (Fin (n + m) -> R) -> ennreal)`, `Fin (n + m)`
   fails with "`Plus nat`" even where the same file's `Lemma` statements parse
   it, and `(n + m)%nat` fails the same way: write `Fin (Core.nat_add n m)`
-  there; the statements that use `f` may keep `n + m` (2026-11-14).
+  there; the statements that use `f` may keep `n + m` (2026-11-17).
 - A numeral alone on a side of `=`: it reads as `idpath` ("a term of type
   `?a = ?a`" expected to be `R`), or, with `Analysis/Complex` imported, an
   equation between numerals alone such as `assert (z : 2 * 1 = 2) by
@@ -44,9 +47,11 @@ is written and when to add one.
   variable carrier, reads as `idpath`. Write `x = (1 : R)`, `(x =
   1)%hierarchy` or `(2 : R) * 1 = 2`. `fun _ => 1` where the body's type is
   open (`fsum_ext`, `fprod_ext`) does the same: write `(fun _ : X => (1 :
-  R))`. Numerals read in `hierarchy_scope` are terms `1 + (1 + ... 1)`, and
+  R))`; so does a numeral argument outside `hierarchy_scope`'s reach, as
+  `fps_const_mult 1 f n` ("The term "1" has type "?a = ?a" while it is
+  expected to have type "R""): write `one` or `(1 : R)`. Numerals read in `hierarchy_scope` are terms `1 + (1 + ... 1)`, and
   `- n` is `neg n`, so `6` is not `2 * 3` up to syntax; relate them with
-  `ring_paths` (2026-11-01).
+  `ring_paths` (2026-11-17).
 - `[j]` or `[l, j]`, "Unknown interpretation for notation "[ _ ]"": the list
   notations are in `list_scope`. Add `Local Open Scope list_scope.`
   (2026-11-05).
@@ -61,8 +66,6 @@ is written and when to add one.
   Notation`, not from `Numbers/Pos`, and without it the numeral is read in the
   open `binint_scope`. Import `PosNumerals`; only `1` (`xH`) and the digit
   notations `p~0`, `p~1` are in `Pos` itself (2026-10-23).
-- `A * B` in a file that opens `pointed_scope` is the pointed product, not the
-  product of types: write `(A * B)%type` for the latter (2026-10-23).
 
 ## Names that clash
 
@@ -73,13 +76,16 @@ is written and when to add one.
   tokens of HoTT's composition notations. `oR` and others come from
   `Reserved Infix` in `HoTT/Basics/Notations.v`, so `Locate "oR"` finds
   nothing. An unexplained syntax error at a short name is this: rename it,
-  as `odom`, `oDk` (2026-11-16).
+  as `odom`, `oDk`. Likewise `π` is a notation once HoTT's `Basics` is
+  imported ("Unknown interpretation for notation"), and `φ⁺` is not an
+  identifier ("Lexer: Undefined token"): name them `pe` and `φp`
+  (2026-11-16).
 - A section variable or binder named `S`, "Illegal application", "The term t
   has type nat while it is expected to have type Fin N", or a type error
   about the family: it hides the constructor `S` of `nat`, in `ap S e`, `tr
   (S n; u)` and `cube (S n)`. In a `match` pattern, "Unknown constructor:
   Datatypes.S": HoTT's `nat` is not Stdlib's, so that path does not name
-  it. Name the variable otherwise, or write `n.+1` (2026-11-16).
+  it. Name the variable otherwise, or write `n.+1` (2026-11-17).
 - `measurable_bot` or `measurable_join` with `Measure/Borel` imported are
   Borel's lemmas about the generated σ-algebra: write
   `SigmaAlgebra.measurable_join _ _ mU mV` and `@SigmaAlgebra.measurable_bot
@@ -114,10 +120,3 @@ is written and when to add one.
   (Core.Tr 0) nat`, so a grep of their output for `HasTrChoice` calls the
   hypothesis unused: look for `HasOChoice`, and confirm by compiling a scratch
   copy without it (2026-11-06).
-- `π` is a notation once HoTT's `Basics` is imported ("Unknown interpretation
-  for notation"), and `φ⁺` is not an identifier ("Lexer: Undefined token");
-  name a variable `pe` and a local notation `φp` (`CwFGluePb`, 2026-11-15).
-- In a term argument outside `hierarchy_scope`'s reach, such as
-  `fps_const_mult 1 f n`, `1` is read as HoTT's identity path ("The term "1"
-  has type "?a = ?a" while it is expected to have type "R""); write `one`
-  or `(1 : R)` (`AnalyticCombinatorics/FpsRing`, 2026-11-17).

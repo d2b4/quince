@@ -176,3 +176,45 @@ says so.
 ## Known defects, in the order the process takes them
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
+
+**S17-12.** Generic lemmas on paths of types sit in a Π-evaluation file, and some are
+proved twice. `TypeTheory/CwFMorPiEval` has 548 lines, over twice the guideline, and its
+section 1 (`Section Generic`, about 130 lines) holds lemmas about paths of types and
+weakenings in any cwf, none about cwf-morphisms: `weaken_comp_tymor`, `tymor_concat`,
+`weaken_id_tymor`, `tymor_any`, `tymor_inv_r`, `weaken_along`, `weaken_sect`,
+`ty_subst_hom_inj` and others. Six files import the whole file only for them:
+`CwFTySubstLaws` (`weaken_comp_tymor`, `weaken_id_tymor`), `CwFPiMapsWk`,
+`CwFPseudoTransComp` (both `tymor_concat`, `weaken_comp_tymor`), `CwFPseudoGenericTm`
+(`tymor_concat`), `CwFGluePiMap` and `CwFPseudoPiIso` (`weaken_comp_tymor`); so a file
+of laws of type substitution depends on the Π-evaluation development. The same
+statements are proved again elsewhere: `CwFPseudoTrans.tymor_weaken_id` is
+`weaken_id_tymor`; `CwFPseudoTransPi.tymor_subst_along_weaken` is `weaken_along` with
+the path reversed; `tymor_concat` and `tymor_any` are the first components of
+`CwFTySubstLaws.tymor_pp` and `tymor_hset`. Found by the review of 2026-11-17.
+
+What fixing it gains: one statement per fact, `CwFMorPiEval` near the guideline, and
+imports that say what a file uses. What builds on it: the eight files above and those
+importing them; no statement changes. Fix, in one batch: move the lemmas of `Section
+Generic` that do not mention Π (all but `pi_unlam_total` and `pi_swap_tm`) into a new
+file `TypeTheory/CwFTyPaths` over `CwFTypeCat` and `CwFTySubst`, together with
+`CwFTySubstLaws`' `tymor_pp` and `tymor_hset`, keeping one lemma for each statement
+(rewrite the uses of `tymor_weaken_id`, `tymor_subst_along_weaken`, `tymor_concat` and
+`tymor_any` to it); import the new file where those files need only these lemmas,
+and drop their import of `CwFMorPiEval`.
+
+**S17-13.** Unused imports in the most imported new files of section 17. Removed
+together from scratch copies compiled against the built tree, these files still
+compile: `TypeTheory/CwFTypeCat` without `NaturalModelCwF` and `CwFWeaken`;
+`CwFPseudoMor` without HoTT's `Types`, `NaturalModelCwF` and `CwFWeaken`; `CwFTySubst`
+without `Types`; `CwFPseudoPreserves` without `Types` and `Categories/Terminal`
+(each import of the six most imported files added since the 2026-11-13 review was
+removed alone; `CwFGlueTy` and `CwFTySubstLaws` use all of theirs). Found by the review
+of 2026-11-17.
+
+What fixing it gains: imports that say what each file uses, as
+docs/standards/imports-and-layers.md asks; 51 files import `CwFTypeCat` and 50
+`CwFPseudoMor`. What builds on it: their importers, which may rely on what these
+re-export. Fix, in one batch: remove them, compare the printed statements of each
+file (pitfalls, "Instance search: missing or wrong instances"), add the import to each
+file further up that then fails, and run the same check over the other files of
+`TypeTheory/` added since 2026-11-13.
