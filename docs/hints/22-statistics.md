@@ -3426,6 +3426,1238 @@ gives `Z/√(V/ν)` the density `t_dens`, Table A.3's
 and 841 rendered); step 4's route is this hint's; Casella and Berger
 not read; the statements typechecked at `05b6a89`.
 
+## The normal family (c3)
+
+This section and the next six, to (d4e), are seven absent rows of the
+normal family. They continue the section "The normal family" of
+`docs/hints/22-statistics.md`, whose "Landed" paragraphs hold the
+routes of (a1)–(d4c); they build on the files those paragraphs name
+and do not repeat them.
+
+Works read for the seven:
+
+- Gentle, *Theory of Statistics*, the author's PDF (© 2000–2025, 925 PDF
+  pages). Printed page = PDF page − 18 throughout the pages used here
+  (p. 57 is PDF 75, p. 186 is PDF 204, p. 431 is PDF 449, p. 841 is
+  PDF 859, p. 865 is PDF 883).
+- Durrett, *Probability: Theory and Examples*, 5th edition, version of
+  January 11, 2019. Printed page = PDF page − 8 (p. 47 is PDF 55,
+  p. 51 is PDF 59).
+
+Every formula below that is attributed to a source was read on the
+rendered page. The densities of Tables 1.1, A.1, A.3 and A.5 that these
+rows use were checked by numerical integration (mpmath, 25 digits), and
+the Kronecker identities of (d2b4) in floating point.
+
+Order of work, by prerequisites: (d3b3), (d3d2c),
+(d4a3a) and (d2b1b) need only present declarations; (c3)'s discrete
+part likewise; (c3)'s continuous part needs Durrett's Theorem 2.1.16,
+which is also section 6's absent row Independence (e); (d2b4) needs new
+linear algebra; (d4e) is partly blocked and partly a far target.
+
+**Statements.** Gentle, Table 1.1, p. 59: for independent `Xᵢ`,
+`i = 1, …, k`, the sum `Σ Xᵢ` has the law in the right column:
+
+- F1. `Poisson(θᵢ)` → `Poisson(Σ θᵢ)`.
+- F2. `Bernoulli(π)` → `binomial(k, π)`; `binomial(nᵢ, π)` → `binomial(Σ nᵢ, π)`.
+- F3. `geometric(π)` → `negative binomial(k, π)`; `negative binomial(nᵢ, π)`
+  → `negative binomial(Σ nᵢ, π)`.
+- F4. `exponential(β)` → `gamma(k, β)`; `gamma(αᵢ, β)` → `gamma(Σ αᵢ, β)`.
+- F5. The text below the table, p. 59: independent `χ²_{ν₁}, …, χ²_{ν_k}`
+  sum to `χ²_{Σ νᵢ}`.
+- F6. p. 59: independent `Xᵢ ~ inverse Gaussian(μ₀αᵢ, λ₀αᵢ²)` sum to
+  `inverse Gaussian(μ₀ Σ αᵢ, λ₀ (Σ αᵢ)²)`.
+
+The masses and densities, read on the rendered pages: Table A.1, p. 838:
+geometric `π(1 − π)ʸ`, `y = 0, 1, 2, …`; negative binomial
+`C(y + n − 1, n − 1) πⁿ (1 − π)ʸ`, `n = 1, 2, …`; binomial
+`C(n, y) πʸ (1 − π)ⁿ⁻ʸ`. Table A.1, p. 839: Poisson `θʸ e^{−θ}/y!`.
+Table A.6, p. 844: gamma `y^{α−1} e^{−y/β} / (Γ(α) β^α)` on `y > 0`,
+exponential `θ⁻¹ e^{−y/θ}`; Gentle's `β` and `θ` are scales. Table A.5,
+p. 842: inverse Gaussian `√(λ/(2πy³)) e^{−λ(y−μ)²/(2μ²y)}` on `y > 0`.
+Gentle's Example 1.14, p. 58, proves F1 for two variables by the
+convolution of mass functions; his (1.127), p. 58, is the convolution
+of densities. Durrett, Theorem 2.1.16, p. 50: for independent `X` with
+density `f` and `Y` with distribution function `G`, `X + Y` has the
+density `h(x) = ∫ f(x − y) dG(y)`; when `Y` has density `g`, this is
+`h(x) = ∫ f(x − y) g(y) dy`, the case used here. Durrett, Theorem 2.1.18 with Example
+2.1.17, p. 51: for independent `gamma(α, λ)` and `gamma(β, λ)` in rate
+`λ`, the sum is `gamma(α + β, λ)`, and a sum of `n` independent
+`exponential(λ)` is `gamma(n, λ)`.
+
+Departures. Quince's `gamma_dens a b` has rate `b`; Table 1.1 keeps the
+scale `β` fixed across summands, so its gamma rows read the same in rate
+`b = 1/β`. The negative binomial mass is written `C(y + n − 1, y)`, equal
+to Gentle's `C(y + n − 1, n − 1)` for `n ≥ 1` and the point mass at `0`
+for `n = 0`. A discrete variable is a map `N : Ω → nat` whose events
+`{N = j}` are measurable; "`N` has mass `p`" is `P{N = j} = p j`.
+
+**Route.**
+
+1. Discrete convolution: `(p ⋆ q)(u) = Σ_{v ≤ u} p(u − v) q(v)`, its
+   symmetry and associativity (L1–L2b).
+2. The mass identities: Poisson by the binomial theorem (L3); binomial
+   by `binp`'s own recursion, which is convolution with one trial (L4),
+   then induction on `n` (L5); negative binomial with one geometric by
+   the hockey-stick sum `Σ_{v≤u} C(v+n−1, v) = C(u+n, u)` (L7–L8), then
+   induction (L9).
+3. Two variables: `{N₁ + N₂ = u}` is the disjoint union over `v ≤ u` of
+   `{N₁ = u − v} ∩ {N₂ = v}`; finite additivity and independence give
+   `P{N₁ + N₂ = u} = (p₁ ⋆ p₂)(u)` (L10).
+4. `n` variables: `N₀ + ⋯ + N_{n−1}` is a function of the first `n`
+   coordinates, so it is independent of `N_n`
+   (`IndependentGroup.independent_group_map`, the grouping (d3d2)
+   built); step 3 and induction on `n` give F1–F3 (L11–L15).
+5. Densities: Durrett's Theorem 2.1.16 (L16–L17), by the route of
+   `QuotientDensity.quotient_law` with a translation in place of the
+   dilation: the pair `(Y, X)` has the product law (`Freezing.law_prod`,
+   through `quot_pair_law`'s pattern), the `X`-measure of the section
+   `{x : x + v ∈ B}` is `∫ f_X(u − v) 1_B(u) du`
+   (`IntegralTranslate.lintegral_translate`), and Tonelli integrates
+   over `v` first. As in `swap_quotient`, `(v, u) ↦ f_X(u − v)`
+   measurable on `R × R` is a hypothesis of its own.
+6. Gamma (L18–L20b): Durrett's proof of Theorem 2.1.18 is complete and
+   a session can follow it: on `0 < y < u` the convolution integrand is
+   `b^{a₁+a₂} e^{−bu} (u−y)^{a₁−1} y^{a₂−1} / (Γ(a₁)Γ(a₂))`, the
+   substitution `y = ut` (his (2.1.1), `IntegralDilate`) leaves
+   `u^{a₁+a₂−1} B(a₁, a₂)`, and `BetaGamma.beta_gamma` gives
+   `B = Γ(a₁)Γ(a₂)/Γ(a₁+a₂)`. χ² is `Γ(k/2, 1/2)` by definition
+   (`ChiSquared.chi2_dens`), so L20 is L19 with `INR (k₁+k₂)/2 =
+   INR k₁/2 + INR k₂/2`. The exponential (L21) is `Γ(1, b)` off the point
+   `0`. `n` variables by step 4's grouping (L20b).
+7. The inverse Gaussian (F6, L22) is a far target: the convolution has
+   no elementary evaluation along this route; the usual proof is by the
+   Laplace transform `E e^{−sX} = e^{(λ/μ)(1 − √(1 + 2μ²s/λ))}` (from
+   memory), and Quince has no uniqueness theorem for Laplace transforms.
+
+**Lemmas in build order.**
+
+L1–L9. The convolution of mass functions on `nat`:
+
+```coq
+Definition mass_conv (p q : nat -> R) (u : nat) : R
+  := sum_f_R0 (fun v => p (u - v)%nat * q v) u.
+Example mass_conv_one (p q : nat -> R)
+  : mass_conv p q 1 = 0 + p 1%nat * q 0%nat + p 0%nat * q 1%nat := idpath.
+Lemma mass_conv_comm (p q : nat -> R) (u : nat) : mass_conv p q u = mass_conv q p u.
+Lemma mass_conv_assoc (p q r : nat -> R) (u : nat)
+  : mass_conv (mass_conv p q) r u = mass_conv p (mass_conv q r) u.
+Lemma mass_conv_ext (p p' q q' : nat -> R) (ep : forall j, p j = p' j) (eq : forall j, q j = q' j)
+  (u : nat) : mass_conv p q u = mass_conv p' q' u.
+```
+
+L3, F1 for two masses: `Poisson(a) ⋆ Poisson(b) = Poisson(a + b)`.
+
+```coq
+Theorem poisson_mass_conv (a b : R) (u : nat)
+  : mass_conv (poisson_mass a) (poisson_mass b) u = poisson_mass (a + b) u.
+```
+
+L4–L5, F2 for masses: one more trial, then any two binomials.
+
+```coq
+Theorem binp_conv_one (p : R) (n u : nat)
+  : mass_conv (binp p n) (binp p 1) u = binp p (S n) u.
+Theorem binp_conv (p : R) (m n u : nat)
+  : mass_conv (binp p m) (binp p n) u = binp p (m + n) u.
+Example binp_conv_test (p : R) : mass_conv (binp p 1) (binp p 1) 1 = binp p 2 1.
+Proof. cbn. ring_paths. Qed.
+```
+
+L6–L9, F3 for masses. Geometric and negative binomial masses (proposed),
+the hockey-stick sum, and the two convolutions.
+
+```coq
+Definition geom_mass (p : R) (y : nat) : R := p * pow (1 - p) y.
+Definition negbin_mass (p : R) (n y : nat) : R
+  := INR (nat_choose (y + n - 1) y) * pow p n * pow (1 - p) y.
+Example negbin_mass_zero_one (p : R) : negbin_mass p 0 1 = INR 0 * 1 * ((1 - p) * 1) := idpath.
+Example negbin_mass_two_one (p : R) : negbin_mass p 2 1 = INR 2 * (p * (p * 1)) * ((1 - p) * 1)
+  := idpath.
+Lemma negbin_mass_one (p : R) (y : nat) : negbin_mass p 1 y = geom_mass p y.
+Lemma nat_choose_hockey (n u : nat)
+  : sum_f_R0 (fun v => INR (nat_choose (v + n - 1) v)) u = INR (nat_choose (u + n) u).
+Example nat_choose_hockey_test
+  : (nat_choose (0 + 2 - 1) 0 + nat_choose (1 + 2 - 1) 1 + nat_choose (2 + 2 - 1) 2
+     = nat_choose (2 + 2) 2)%nat
+  := idpath.
+Theorem negbin_conv_geom (p : R) (n u : nat)
+  : mass_conv (negbin_mass p n) (geom_mass p) u = negbin_mass p (S n) u.
+Theorem negbin_conv (p : R) (m n u : nat)
+  : mass_conv (negbin_mass p m) (negbin_mass p n) u = negbin_mass p (m + n) u.
+```
+
+L10–L15, the variables (`Section MassAdd`, over `` `{Univalence}
+`{ExcludedMiddle} ``, a probability space `P`, and from L11 on
+`` `{HasTrChoice 0 nat} `` and `N : nat -> Ω -> nat` with
+`hm : forall k, IsMeasurableMap (fun w => INR (N k w))` and
+`hi : IndependentRVSeq P (fun k w => INR (N k w))`).
+
+```coq
+Definition nat_event {Ω : Type} (N : Ω -> nat) (j : nat) : Ω -> HProp
+  := fun w => Build_HProp (N w = j).
+Theorem mass_add (N1 N2 : Ω -> nat)
+  (m1 : forall j, is_measurable (nat_event N1 j)) (m2 : forall j, is_measurable (nat_event N2 j))
+  (hi : forall i j, P (nat_event N1 i ⊓ nat_event N2 j) = P (nat_event N1 i) * P (nat_event N2 j))
+  (u : nat)
+  : P (nat_event (fun w => (N1 w + N2 w)%nat) u)
+    = mass_conv (fun j => P (nat_event N1 j)) (fun j => P (nat_event N2 j)) u.
+Lemma measurable_nat_event (k j : nat) : is_measurable (nat_event (N k) j).
+Theorem mass_sum_succ (n u : nat)
+  : P (nat_event (fun w => sample_total (S n) (fun k => N k w)) u)
+    = mass_conv (fun j => P (nat_event (fun w => sample_total n (fun k => N k w)) j))
+        (fun j => P (nat_event (N n) j)) u.
+Theorem poisson_sum (th : nat -> R) (hN : forall k j, P (nat_event (N k) j) = poisson_mass (th k) j)
+  (n u : nat)
+  : P (nat_event (fun w => sample_total n (fun k => N k w)) u)
+    = poisson_mass (sum_range th n) u.
+Theorem binomial_sum (p : R) (r : nat -> nat) (hN : forall k j, P (nat_event (N k) j) = binp p (r k) j)
+  (n u : nat)
+  : P (nat_event (fun w => sample_total n (fun k => N k w)) u)
+    = binp p (sample_total n r) u.
+Theorem negbin_sum (p : R) (r : nat -> nat)
+  (hN : forall k j, P (nat_event (N k) j) = negbin_mass p (r k) j) (n u : nat)
+  : P (nat_event (fun w => sample_total n (fun k => N k w)) u)
+    = negbin_mass p (sample_total n r) u.
+```
+
+Bernoulli is `r k = 1` in `binomial_sum`, geometric is `r k = 1` in
+`negbin_sum` (L6). At `n = 0` the three sums are the point mass at `0`,
+which each right side is (`pow 0 0 = 1`, `binp p 0`, `negbin_mass p 0`).
+
+L16–L17, Durrett's Theorem 2.1.16, in a section
+over `` `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} ``, a
+probability space `P`, measurable `X Y` with `hi : IndependentRV P X Y`,
+measurable `fX fY` with `mXp : IsMeasurableMap (fun p : R * R => fX
+(snd p - fst p))`, `hfX`, `hfY` non-negative and `lX`, `lY` the laws
+`with_density lebesgue fX`, `fY`:
+
+```coq
+Definition rv_plus_dens_e (u : R) : ennreal
+  := lintegral lebesgue (fun v => of_real (fX (u - v) * fY v)).
+Theorem rv_plus_law (B : R -> HProp) (mB : is_measurable B)
+  : pmeasure P (preimage (fun x => X x + Y x) B)
+    = lintegral lebesgue (fun u => of_real (rind B u) * rv_plus_dens_e u).
+Corollary rv_plus_density (q : R -> R) (hq : forall u, rv_plus_dens_e u = of_real (q u))
+  (B : R -> HProp) (mB : is_measurable B)
+  : pmeasure P (preimage (fun x => X x + Y x) B) = with_density lebesgue q B.
+```
+
+L18–L21, F4 and F5 (over `` `{Univalence} `{ExcludedMiddle}
+`{HasTrChoice 0 nat} `` and a probability space `P`). L18 is the
+convolution; L19 two variables; L20 χ²; L20b `n + 1` variables; L21 the
+exponential as `Γ(1, b)`.
+
+```coq
+Theorem gamma_dens_conv (a1 a2 b : R) (h1 : 0 < a1) (h2 : 0 < a2) (h12 : 0 < a1 + a2)
+  (hb : 0 < b) (u : R)
+  : rv_plus_dens_e (gamma_dens a1 b h1) (gamma_dens a2 b h2) u
+    = of_real (gamma_dens (a1 + a2) b h12 u).
+Theorem gamma_plus_law (a1 a2 b : R) (h1 : 0 < a1) (h2 : 0 < a2) (h12 : 0 < a1 + a2)
+  (hb : 0 < b) (X Y : Ω -> R) `{!IsMeasurableMap X} `{!IsMeasurableMap Y}
+  (hi : IndependentRV P X Y)
+  (lX : forall E, is_measurable E
+        -> pmeasure P (preimage X E) = with_density lebesgue (gamma_dens a1 b h1) E)
+  (lY : forall E, is_measurable E
+        -> pmeasure P (preimage Y E) = with_density lebesgue (gamma_dens a2 b h2) E)
+  (B : R -> HProp) (mB : is_measurable B)
+  : pmeasure P (preimage (fun x => X x + Y x) B)
+    = with_density lebesgue (gamma_dens (a1 + a2) b h12) B.
+Theorem chi2_plus_law (k1 k2 : nat) (h1 : 0 < INR k1 / 2) (h2 : 0 < INR k2 / 2)
+  (h12 : 0 < INR (nat_add k1 k2) / 2) (X Y : Ω -> R) `{!IsMeasurableMap X} `{!IsMeasurableMap Y}
+  (hi : IndependentRV P X Y)
+  (lX : forall E, is_measurable E
+        -> pmeasure P (preimage X E) = with_density lebesgue (chi2_dens k1 h1) E)
+  (lY : forall E, is_measurable E
+        -> pmeasure P (preimage Y E) = with_density lebesgue (chi2_dens k2 h2) E)
+  (B : R -> HProp) (mB : is_measurable B)
+  : pmeasure P (preimage (fun x => X x + Y x) B)
+    = with_density lebesgue (chi2_dens (nat_add k1 k2) h12) B.
+Theorem gamma_sum (a : nat -> R) (ha : forall k, 0 < a k) (b : R) (hb : 0 < b)
+  (X : nat -> Ω -> R) (hm : forall k, IsMeasurableMap (X k)) (hi : IndependentRVSeq P X)
+  (lX : forall k E, is_measurable E
+        -> pmeasure P (preimage (X k) E) = with_density lebesgue (gamma_dens (a k) b (ha k)) E)
+  (n : nat) (hn : 0 < sum_range a (S n)) (B : R -> HProp) (mB : is_measurable B)
+  : pmeasure P (preimage (fun x => sum_range (fun k => X k x) (S n)) B)
+    = with_density lebesgue (gamma_dens (sum_range a (S n)) b hn) B.
+Lemma expo_gamma_law (b : R) (hb : 0 < b) (E : R -> HProp) (mE : is_measurable E)
+  : with_density lebesgue (expo b) E = with_density lebesgue (gamma_dens 1 b Rlt_0_1) E.
+```
+
+L22, F6 (far target), not to be built now:
+
+```coq
+Definition ig_dens `{ExcludedMiddle} (mu lam y : R) : R
+  := if Rle_lt_dec y 0 then 0
+     else sqrt (lam / (2 * pi * (y * y * y))) * exp (- (lam * ((y - mu) * (y - mu))) / (2 * (mu * mu) * y)).
+Theorem ig_dens_conv `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat}
+  (mu0 lam0 a1 a2 : R) (hm : 0 < mu0) (hl : 0 < lam0) (h1 : 0 < a1) (h2 : 0 < a2) (u : R)
+  : rv_plus_dens_e (ig_dens (mu0 * a1) (lam0 * (a1 * a1))) (ig_dens (mu0 * a2) (lam0 * (a2 * a2))) u
+    = of_real (ig_dens (mu0 * (a1 + a2)) (lam0 * ((a1 + a2) * (a1 + a2))) u).
+```
+
+Tests. `binp_conv_test` and `nat_choose_hockey_test` above have real
+proofs. Numerically (`logs/numcheck.out`): Poisson `1.5 ⋆ 0.7` at `3`,
+negative binomial `2 ⋆ 3` at `4` with `π = 1/3`, geometric = negative
+binomial with `n = 1`, the gamma convolution `Γ(3/2) ⋆ Γ(5/4)` (scale 2)
+at `3`, and the inverse Gaussian sum (`μ₀ = 1`, `λ₀ = 2`, `α = 1, 3/2`)
+at `u = 1, 5/2, 4`: each side agrees to 25 digits; the inverse Gaussian
+density has mass 1 and mean `μ`.
+
+**Already in Quince.** `Statistics/GammaPoisson` (`poisson_mass`,
+`sample_total`); `Probability/BinomialMoments` (`binp`, the mass by its
+recursion in the number of trials); `Combinatorics/BinomialCoefficient`
+(`nat_choose`); `Hierarchy/RangeSum` (`sum_range`); `Statistics/GammaLaw`
+(`gamma_dens`, rate `b`; `gamma_dens_formula`, `gamma_dens_nonpos`,
+`integral_gamma_dens`); `Statistics/ChiSquared` (`chi2_dens k hk =
+gamma_dens (INR k / 2) (/ 2) hk`); `Probability/ExponentialDensity`
+(`expo`, rate `lam`, value `lam` at `0`); `Analysis/BetaGamma`
+(`beta_gamma`); `Analysis/BetaReal` (`beta`); `Probability/Independence`
+(`IndependentRV`, `IndependentRVSeq`); `Probability/IndependentGroup`
+(`independent_group_map`); `Probability/QuotientDensity` (`quot_pair_law`,
+`quotient_law`, the model for L16); `Probability/Freezing` (`law_prod`);
+`Measure/IntegralTranslate` (`lintegral_translate`);
+`Measure/IntegralDilate` (`lintegral_undilate`). Quince lacks the
+geometric and negative binomial masses, any convolution, and Durrett's
+Theorem 2.1.16. The row's "over (c)" names the normal row of the same
+table, proved by characteristic functions; the route here does not use
+it, and needs the convolution instead.
+
+**Obstacles.**
+
+- L16 is Durrett's Theorem 2.1.16, the second half of section 6's absent
+  row Independence (e) ("the density of `X + Y` the convolution of
+  theirs", Durrett pp. 49–50). Build it once, in `Probability/`, under
+  whichever row is taken first, and have the other row cite it
+  ("One name, one statement", `docs/standards/naming.md`).
+- `(v, u) ↦ f_X(u − v)` on `R × R` must be a hypothesis of its own, for
+  the universe reason `QuotientDensity`'s header gives for `mXp`
+  (`pitfalls.md`, Universes: measures and σ-algebras, "Integrals and
+  choice on `R`" and "Measurable maps on `R`").
+- `+` on `nat` under `hierarchy_scope` finds no `Plus nat` instance:
+  write `nat_add k1 k2` or `(k1 + k2)%nat`, as L20 does
+  (`pitfalls.md`, Notations).
+- Excluded middle enters only through the measure theory
+  (`with_density`, `IndependentRV`); the mass identities L1–L9 need no
+  axiom.
+- Real `ν` in F5 needs (a1b), the χ² law for real `ν`; with
+  `chi2_dens k` the degrees of freedom are natural.
+
+**Split.**
+
+- (c3a) L1–L9, the mass convolutions, one file (`Statistics/MassConvolution`);
+  Gentle Table 1.1, p. 59, Table A.1, pp. 838–839, Example 1.14, p. 58.
+- (c3b) L10–L15, the variables, after (c3a); one file; same locators.
+- (c3c) L16–L17, Durrett Theorem 2.1.16, p. 50, in `Probability/`;
+  shared with Independence (e).
+- (c3d) L18–L21 with L20b, after (c3c); Durrett Theorem 2.1.18, p. 51,
+  whose proof a session can follow; Gentle Table 1.1 and the
+  text below it, p. 59.
+- (c3e) L22, far target; Gentle p. 59 and Table A.5, p. 842; needs a
+  uniqueness theorem for Laplace transforms or a direct evaluation of the
+  convolution.
+
+**Faults in the source.** Gentle, Example 1.14, p. 58, prints `e^{θ₁}`
+and `e^{θ₂}` in the Poisson masses and `e^{θ₁+θ₂}` in their
+convolution; Table A.1, p. 839, has `e^{−θ}`, and the printed masses
+do not sum to 1 (at `θ = 1` they sum to `e² ≈ 7.389`, numerical check).
+The corrected forms carry `e^{−θ}`.
+
+**Checked against.** Gentle, pp. 58–59, 838–839, 842, 844 (rendered pages);
+Durrett, pp. 50–51 (rendered pages), pp. 49–50 (page text). The Quince
+declarations named were found by `git grep` at `ff165b0d`; the statements
+typecheck at `2c4ebfcd`, with their proofs `Admitted` unless a proof is
+shown, in a scratch file outside the repository.
+
+## The normal family (d2b1b)
+
+**Statements.** Gentle, (1.125), p. 57: if `X` has density `p_X` and
+`Y = h(X)` for a full-rank transformation `h` with inverse `h⁻¹`, then
+`p_Y(y) = p_X(h⁻¹(y)) |J_{h⁻¹}(y)|`, where `J_{h⁻¹}` is the Jacobian of
+the inverse transformation (F1). The paragraph after it, same page: for
+an `n`-vector `X` with PDF `f_X` and a constant full-rank `n × n` matrix
+`A`, the PDF of `Y = AX` is `f_X|det(A⁻¹)|`, printed without the
+argument, which is `A⁻¹y` (F2). (d2b1)'s
+`gaussian_vector_density` is F2 at `f_X = φ_d`, with a shift.
+
+Departures. F1 is stated for a C¹ diffeomorphism `g : U → V` between
+open sets of `Rⁿ` with inverse `h`, the hypotheses of Quince's
+`IsC1DiffeoOn` (Sjamaar, Theorem B.9, as `Differential/DiffeoIntegral`
+cites it); Gentle states no differentiability. Gentle's `h`, `h⁻¹` and
+`J_{h⁻¹}` are `g`, `h` and `Dh` here, and `|·|` is the absolute value of
+the determinant (see Faults). F2 adds the shift `μ`, as (d2b1) does.
+
+**Route.**
+
+1. F2 (L3): the proof of `GaussianVector.gaussian_vector_density`
+   with `joint_density` replaced by the hypothesis that `W` has density
+   `f`; nothing else in that proof uses normality. A session can copy it
+   with `std_normal_vec d` replaced by `f` (the template is in
+   Quince, not in the source).
+2. L4, a check: `gaussian_vector_density` follows from L3 and
+   `joint_density` in a few lines (proved when typechecked).
+3. F1 (L1): `lintegral_diffeo` with the roles of `U` and `V` swapped
+   (through `isc1diffeoon_inverse`), applied to `x ↦ p(x) 1_E(g x)`;
+   on `V`, `p(h y) 1_E(g (h y)) = p(h y) 1_E(y)`.
+4. F1 for a random vector (L2): the law of `W` is `with_density (1_U p)`,
+   so the law of `g(W)` at `E` is that measure at the preimage of `E`
+   under `g` extended by `0` off `U` (`diffeo_ext`), and L1 rewrites it.
+   Proved from L1 when typechecked.
+
+**Lemmas in build order.**
+
+L1–L2, in `Differential/`, a section over
+`` `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} ``,
+`U V : fvec n -> HProp`, `g h`, `Dg Dh` with
+`` `{!IsC1DiffeoOn U V g h Dg Dh} ``, and measurable `p` with
+`hp : forall x, 0 ≤ p x`. The density of `g(W)` is
+`1_V(y) p(h y) |det Dh(y)|`:
+
+```coq
+Definition diffeo_density (y : fvec (R := R) n) : R
+  := rind V y * (p (h y) * Rabs (det (Dh y))).
+Lemma diffeo_density_nonneg (y : fvec (R := R) n) : 0 ≤ diffeo_density y.
+Theorem diffeo_image_density (E : fvec (R := R) n -> HProp) (mE : is_measurable E)
+  : with_density (lebesgue_vec n) (fun x => rind U x * p x) (preimage (diffeo_ext U g) E)
+    = with_density (lebesgue_vec n) diffeo_density E.
+Corollary diffeo_law_density {Ω : Type} (m : (Ω -> HProp) -> ennreal) (W : Ω -> fvec (R := R) n)
+  (lW : forall E, is_measurable E
+        -> m (preimage W E) = with_density (lebesgue_vec n) (fun x => rind U x * p x) E)
+  (E : fvec (R := R) n -> HProp) (mE : is_measurable E)
+  : m (preimage (fun w => diffeo_ext U g (W w)) E)
+    = with_density (lebesgue_vec n) diffeo_density E.
+Proof.
+  refine (lW (preimage (diffeo_ext U g) E) _ @ diffeo_image_density E mE).
+  exact (measurable_diffeo_ext V U h g Dh Dg (IsC1DiffeoOn0 := isc1diffeoon_inverse U V g h Dg Dh)
+           E mE).
+Qed.
+```
+
+L3–L4, in `Statistics/`, over
+`` `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} ``. With
+`B = A⁻¹`, `A W + μ` has the density `|det B| f(B(y − μ))`:
+
+```coq
+Definition affine_image_density `{Funext} {d : nat} (f : (Fin d -> R) -> R)
+  (B : matrix (R := R) d d) (mu : Fin d -> R) (y : Fin d -> R) : R
+  := Rabs (det B) * f (matrix_apply B (vec_shift mu y)).
+Example affine_density_image `{Funext} {d : nat} (B : matrix (R := R) d d) (mu y : Fin d -> R)
+  : affine_density B mu y = affine_image_density (std_normal_vec d) B mu y
+  := idpath.
+Theorem affine_image_law {X : Type} `{IsSigmaAlgebra X} (P : (X -> HProp) -> R)
+  `{!IsProbabilityMeasure P} (d : nat) (W : X -> Fin d -> R)
+  (f : (Fin d -> R) -> R) (mf : IsMeasurableMap f)
+  (lW : forall E : (Fin d -> R) -> HProp, is_measurable E
+        -> pmeasure P (preimage W E) = with_density (lebesgue_vec d) f E)
+  (A B : matrix (R := R) d d) (inv : matrix_inverse A B) (mu : Fin d -> R)
+  (E : (Fin d -> R) -> HProp) (mE : is_measurable E)
+  : pmeasure P (preimage (fun x => vec_affine A mu (W x)) E)
+    = with_density (lebesgue_vec d) (affine_image_density f B mu) E.
+Example gaussian_vector_density_again {X : Type} `{IsSigmaAlgebra X} (P : (X -> HProp) -> R)
+  `{!IsProbabilityMeasure P} (Z : nat -> X -> R) (hm : forall k, IsMeasurableMap (Z k))
+  (hi : IndependentRVSeq P Z) (hZ : forall k, law P (Z k) = dprob (normal_density 0 1 Rlt_0_1))
+  (d : nat) (A B : matrix (R := R) d d) (inv : matrix_inverse A B) (mu : Fin d -> R)
+  (E : (Fin d -> R) -> HProp) (mE : is_measurable E)
+  : pmeasure P (preimage (gauss_affine A mu Z) E)
+    = with_density (lebesgue_vec d) (affine_density B mu) E.
+Proof.
+  pose (dd := fun _ : nat => normal_density 0 1 Rlt_0_1).
+  assert (hd : forall k, IsMeasurableMap (dens (dd k)))
+    by (intros k; exact (measurable_normal_density 0 1 Rlt_0_1)).
+  exact (affine_image_law P d (rv_vec Z d) (std_normal_vec d)
+           (measurable_vec_density (fun _ => normal 0 1)
+              (fun _ => measurable_normal_density 0 1 Rlt_0_1) d)
+           (fun E mE => joint_density P Z hm hi dd hd hZ d E mE) A B inv mu E mE).
+Qed.
+```
+
+L4 is a test of L3's shape: it builds with L3 admitted, with no
+universe clash between `joint_density` and L3.
+
+**Already in Quince.** `Differential/DiffeoIntegral` (`lintegral_diffeo`:
+`∫_V f = ∫_U f(g x) |det Dg x| dx` for measurable `f` into `[0, ∞]`;
+`integral_diffeo`, the real form; `pushforward_det_measure`);
+`Differential/C1Diffeo` (`IsC1DiffeoOn`); `Differential/DiffeoOpenEq`
+(`isc1diffeoon_inverse`); `Differential/DiffeoMeasurable` (`diffeo_ext`,
+`measurable_diffeo_ext`); `Measure/LinearIntegral` (`lintegral_linear`);
+`Measure/LebesgueVecInvariant` (`lintegral_lebesgue_vec_translate`,
+`vec_shift`); `Statistics/GaussianVector` (`vec_affine`, `gauss_affine`,
+`affine_density`, `std_normal_vec`, `measurable_vec_affine`,
+`gaussian_vector_density`, the template for L3);
+`Statistics/JointDensity` (`joint_density`, `rv_vec`);
+`Statistics/ProductDensity` (`measurable_vec_density`). The row is ready:
+the Jacobian change of variables is present, and so is the linear one.
+
+**Obstacles.**
+
+- Layers (`docs/standards/imports-and-layers.md`): `Statistics/` may not
+  import `Differential/`, and `Differential/` may not import
+  `Probability/`. L1–L2 are therefore stated for any set function
+  `m : (Ω → HProp) → ennreal`, which `Differential/` can state; a
+  probability law is the case `m = pmeasure P`. A `Statistics/` file
+  that wants to apply L2 needs a change to the layer table, a
+  decision outside this row; this row does not need it.
+- Every map on `fvec n` and every agreement of measures through
+  `lintegral_diffeo` meets the two-level σ-algebra on `fvec n`
+  (`pitfalls.md`, Universes: measures and σ-algebras, "Vectors and
+  `lebesgue_vec`"): pass measurabilities through `measurable_vec_change`.
+- F1 needs `U`, `V` open and `g` a C¹ diffeomorphism; Gentle's
+  decomposition of `𝒳` into pieces on which `h` is one-to-one (p. 57)
+  is not covered and is not part of the row.
+
+**Split.** (d2b1b1) L3–L4, one file in `Statistics/`, Gentle (1.125)'s
+second paragraph, p. 57; (d2b1b2) L1–L2, one file in `Differential/`,
+Gentle (1.125), p. 57. Independent of each other.
+
+**Faults in the source.** Gentle, p. 57, after (1.125): "| · | is the
+determinant". The formula needs the absolute value of the determinant:
+for `X` uniform on `(0, 1)` and `h(x) = −x`, `J_{h⁻¹} = −1`, and the
+determinant itself would give the density `−1` on `(−1, 0)`. Gentle's
+own linear case on the same page writes `|det(A⁻¹)|`. The hypothesis of
+differentiability is also missing; the hint takes Sjamaar's.
+
+**Checked against.** Gentle, p. 57 (rendered pages). Not read: Sjamaar,
+*Manifolds and Differential Forms*, Theorem B.9. The Quince declarations
+named were found by `git grep` at `ff165b0d`; the statements typecheck at
+`2c4ebfcd`, with their proofs `Admitted` unless a proof is shown, in a
+scratch file outside the repository.
+
+## The normal family (d2b4)
+
+**Statements.** Gentle, section 2.9.1, p. 186. F1: an `n × m` random
+matrix `X` has the matrix normal distribution `MN_{n×m}(M, Ψ, Σ)`, for
+`M ∈ R^{n×m}`, `Ψ ≻ 0 ∈ R^{m×m}` and `Σ ≻ 0 ∈ R^{n×n}`, when its PDF is
+
+`(2π)^{−nm/2} |Ψ|^{−n/2} |Σ|^{−m/2} e^{−tr(Ψ⁻¹(X−M)ᵀΣ⁻¹(X−M))/2}`.
+
+F2: `V(X) = V(vec(X)) = Ψ ⊗ Σ`; the variance-covariance matrix of each
+row of `X` is `Ψ` and of each column `Σ`. F3: `vec(X)` has the
+`nm`-variate normal PDF with mean `vec(M)` and variance `Ψ ⊗ Σ` (Gentle
+prints its constant with `|Ψ ⊗ Σ|^{nm/2}`; see Faults).
+
+Departures. Quince's `N_d(μ, Σ)` is the law of `A Z + μ` with
+`Σ = A Aᵀ` (`gaussian_vector_mvn`); "every `Σ ≻ 0` is `A Aᵀ`" is (d2b3),
+absent. So F1 is stated for `X = M + A Z Bᵀ`, `Σ = A Aᵀ`, `Ψ = B Bᵀ`, `A`,
+`B` invertible, and `Z` an `n × m` array of independent standard
+normals; Gentle's form for every `Ψ, Σ ≻ 0` follows once (d2b3) lands.
+The density is that of `vec X` against `λ^{nm}` on `Fin (m n) → R`;
+Quince has no Lebesgue measure on matrices. `vec` stacks the columns,
+as Gentle's does: entry `(i, j)` sits at index `j n + i`
+(`vec_index_order`, below, computes this).
+
+**Route.**
+
+1. `vec` and `⊗` (proposed): `mat_vec`, `vec_mat` through
+   `Combinatorics/FinArith.equiv_fin_mul`, and `kron A B` with entry
+   `A a c · B b d` at `((a, b), (c, d))`.
+2. Kronecker algebra: the mixed product `(A ⊗ B)(C ⊗ D) = AC ⊗ BD`
+   (L1), transpose (L2), identity (L3), inverse (L4), and
+   `gauss_cov (B ⊗ A) = BBᵀ ⊗ AAᵀ` (L5). Each is a `sum_fin` over
+   `Fin (q s)` moved to a double sum over `Fin q × Fin s` along
+   `equiv_fin_mul`; one lemma `sum_fin_mul` (proposed: `Σ_{k : Fin (q s)}
+   F k = Σ_c Σ_d F(equiv_fin_mul (c, d))`) carries all of them.
+3. `vec(A Z Bᵀ) = (B ⊗ A) vec Z` (L6).
+4. Determinants (L7–L8). `I_m ⊗ A` is block diagonal; expand along the
+   rows of the last block (`Adjugate.det_cofactor_row`) or prove
+   `det(diag(A, C)) = det A det C` once and induct on `m`. For `B ⊗ I_n`,
+   conjugate by the permutation matrix `Π` of `(j, i) ↦ (i, j)`:
+   `B ⊗ I_n = Πᵀ (I_n ⊗ B) Π`, `ΠᵀΠ = I`, and `DetMult.det_mult` gives
+   `det(B ⊗ I_n) = (det B)ⁿ`. Then L1 splits `B ⊗ A = (B ⊗ I_n)(I_m ⊗ A)`.
+5. The trace form (L9): `vec(Y)ᵀ (Π ⊗ S) vec(Y) = tr(Π Yᵀ S Y)` for
+   symmetric `Π`. Symmetry is needed: for a general `Π` the right side
+   has `Πᵀ` (floating-point check, `logs/kroncheck.out`).
+6. F1, F3 (L10–L11): put `vec Z = (Z₀, …, Z_{mn−1})`, so
+   `vec X = gauss_affine (B ⊗ A) (vec M) Z`; `gaussian_vector_mvn` gives
+   the density `mvn_density (Ψ ⊗ Σ) S' (vec M)` with `S'` any inverse;
+   L4 gives `S' = Ψ⁻¹ ⊗ Σ⁻¹`, L8 gives
+   `det(Ψ ⊗ Σ) = (det Ψ)ⁿ (det Σ)ᵐ`, and L9 the trace.
+7. F2 (L12–L13): the covariance of `A Z + μ` is `A Aᵀ`, by
+   `E Zₖ Zₗ = δₖₗ` (`NoncentralMean.normal_expectation_sq`;
+   `IndependentProduct.independent_product` with
+   `normal_expectation_id` for `k ≠ l`) and linearity
+   (`NoncentralMean.expectation_sum_fin`); at `B ⊗ A`, L5 gives
+   `Σᵢₖ Ψⱼₗ`.
+
+**Lemmas in build order**.
+
+The proposed `vec` and `⊗`, with tests that compute (`equiv_fin_mul`
+uses no axiom):
+
+```coq
+Definition mat_vec {n m : nat} (X : matrix (R := R) n m) : Fin (m * n)%nat -> R
+  := fun k => X (snd ((equiv_fin_mul m n)^-1 k)) (fst ((equiv_fin_mul m n)^-1 k)).
+Definition vec_mat {n m : nat} (x : Fin (m * n)%nat -> R) : matrix (R := R) n m
+  := fun i j => x (equiv_fin_mul m n (j, i)).
+Example vec_index_order
+  : fin_to_nat (equiv_fin_mul 2 3 (inr tt, inl (inl (inr tt)))) = 3%nat := idpath.
+Example mat_vec_at (X : matrix (R := R) 3 2)
+  : mat_vec X (equiv_fin_mul 2 3 (inr tt, inl (inr tt))) = X (inl (inr tt)) (inr tt)
+  := idpath.
+Definition kron {p q r s : nat} (A : matrix (R := R) p q) (B : matrix (R := R) r s)
+  : matrix (R := R) (p * r)%nat (q * s)%nat
+  := fun k l => A (fst ((equiv_fin_mul p r)^-1 k)) (fst ((equiv_fin_mul q s)^-1 l))
+                * B (snd ((equiv_fin_mul p r)^-1 k)) (snd ((equiv_fin_mul q s)^-1 l)).
+```
+
+L1–L9, over `` `{Funext} ``: the Kronecker algebra, `vec(A Z Bᵀ)`, the
+determinants and the trace form.
+
+```coq
+Lemma kron_mult {p q r s t u : nat} (A : matrix (R := R) p q) (B : matrix (R := R) r s)
+  (C : matrix (R := R) q t) (D : matrix (R := R) s u)
+  : matrix_mult (kron A B) (kron C D) = kron (matrix_mult A C) (matrix_mult B D).
+Lemma kron_transpose {p q r s : nat} (A : matrix (R := R) p q) (B : matrix (R := R) r s)
+  : matrix_transpose (kron A B) = kron (matrix_transpose A) (matrix_transpose B).
+Lemma kron_identity (m n : nat)
+  : kron (identity_matrix (R := R) m) (identity_matrix (R := R) n)
+    = identity_matrix (R := R) (m * n)%nat.
+Lemma kron_inverse {m n : nat} (B B' : matrix (R := R) m m) (A A' : matrix (R := R) n n)
+  (iB : matrix_inverse B B') (iA : matrix_inverse A A')
+  : matrix_inverse (kron B A) (kron B' A').
+Lemma gauss_cov_kron {m n : nat} (B : matrix (R := R) m m) (A : matrix (R := R) n n)
+  : gauss_cov (kron B A) = kron (gauss_cov B) (gauss_cov A).
+Lemma mat_vec_mult {m n : nat} (A : matrix (R := R) n n) (Z : matrix (R := R) n m)
+  (B : matrix (R := R) m m)
+  : mat_vec (matrix_mult (matrix_mult A Z) (matrix_transpose B))
+    = matrix_apply (kron B A) (mat_vec Z).
+Lemma det_kron_identity_l (m : nat) {n : nat} (A : matrix (R := R) n n)
+  : det (kron (identity_matrix (R := R) m) A) = pow (det A) m.
+Lemma det_kron {m n : nat} (B : matrix (R := R) m m) (A : matrix (R := R) n n)
+  : det (kron B A) = pow (det B) n * pow (det A) m.
+Lemma quad_form_kron {m n : nat} (Pi : matrix (R := R) m m) (S : matrix (R := R) n n)
+  (hP : matrix_symmetric Pi) (Y : matrix (R := R) n m)
+  : quad_form (kron Pi S) (mat_vec Y)
+    = matrix_trace (matrix_mult (matrix_mult Pi (matrix_transpose Y)) (matrix_mult S Y)).
+```
+
+L10, F3 ⇔ F1 pointwise: Gentle's trace form (proposed `mn_density`, with
+`Pi`, `S` standing for `Ψ⁻¹`, `Σ⁻¹`) is `mvn_density` at `Ψ ⊗ Σ`.
+
+```coq
+Definition mn_density `{Funext} {n m : nat} (Psi Pi : matrix (R := R) m m)
+  (Sigma S : matrix (R := R) n n) (M : matrix (R := R) n m) (x : Fin (m * n)%nat -> R) : R
+  := / sqrt (pow (2 * pi) (m * n)%nat * (pow (det Psi) n * pow (det Sigma) m))
+     * exp (- matrix_trace (matrix_mult (matrix_mult Pi (matrix_transpose (fun i j => vec_mat x i j - M i j)))
+                                        (matrix_mult S (fun i j => vec_mat x i j - M i j))) / 2).
+Lemma mn_density_mvn {n m : nat} (Psi Pi : matrix (R := R) m m) (Sigma S : matrix (R := R) n n)
+  (hP : matrix_symmetric Pi) (M : matrix (R := R) n m) (x : Fin (m * n)%nat -> R)
+  : mn_density Psi Pi Sigma S M x = mvn_density (kron Psi Sigma) (kron Pi S) (mat_vec M) x.
+```
+
+L11–L13, over `` `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} ``
+and the hypotheses of `gaussian_vector_mvn` (`Z`, `hm`, `hi`, `hZ`). F1:
+`vec X = (B ⊗ A) vec Z + vec M` has Gentle's density. F2: the
+covariance. L13: the covariance of `A Z + μ`.
+
+```coq
+Theorem matrix_normal_density {X : Type} `{IsSigmaAlgebra X} (P : (X -> HProp) -> R)
+  `{!IsProbabilityMeasure P} (Z : nat -> X -> R) (hm : forall k, IsMeasurableMap (Z k))
+  (hi : IndependentRVSeq P Z) (hZ : forall k, law P (Z k) = dprob (normal_density 0 1 Rlt_0_1))
+  {n m : nat} (A A' S : matrix (R := R) n n) (B B' Pi : matrix (R := R) m m)
+  (iA : matrix_inverse A A') (iB : matrix_inverse B B')
+  (iS : matrix_inverse (gauss_cov A) S) (iP : matrix_inverse (gauss_cov B) Pi)
+  (M : matrix (R := R) n m) (E : (Fin (m * n)%nat -> R) -> HProp) (mE : is_measurable E)
+  : pmeasure P (preimage (gauss_affine (kron B A) (mat_vec M) Z) E)
+    = with_density (lebesgue_vec (m * n)%nat) (mn_density (gauss_cov B) Pi (gauss_cov A) S M) E.
+Theorem matrix_normal_cov {X : Type} `{IsSigmaAlgebra X} (P : (X -> HProp) -> R)
+  `{!IsProbabilityMeasure P} (Z : nat -> X -> R) (hm : forall k, IsMeasurableMap (Z k))
+  (hi : IndependentRVSeq P Z) (hZ : forall k, law P (Z k) = dprob (normal_density 0 1 Rlt_0_1))
+  {n m : nat} (A : matrix (R := R) n n) (B : matrix (R := R) m m) (M : matrix (R := R) n m)
+  (i k : Fin n) (j l : Fin m)
+  : expectation P (fun x => (vec_mat (gauss_affine (kron B A) (mat_vec M) Z x) i j - M i j)
+                            * (vec_mat (gauss_affine (kron B A) (mat_vec M) Z x) k l - M k l))
+    = gauss_cov A i k * gauss_cov B j l.
+Theorem gauss_affine_cov {X : Type} `{IsSigmaAlgebra X} (P : (X -> HProp) -> R)
+  `{!IsProbabilityMeasure P} (Z : nat -> X -> R) (hm : forall k, IsMeasurableMap (Z k))
+  (hi : IndependentRVSeq P Z) (hZ : forall k, law P (Z k) = dprob (normal_density 0 1 Rlt_0_1))
+  {d : nat} (A : matrix (R := R) d d) (mu : Fin d -> R) (p q : Fin d)
+  : expectation P (fun x => (gauss_affine A mu Z x p - mu p) * (gauss_affine A mu Z x q - mu q))
+    = gauss_cov A p q.
+```
+
+Tests. `vec_index_order` and `mat_vec_at` compute (the index of
+`(j, i) = (1, 0)` in `Fin 2 × Fin 3` is `3 = 1 · 3 + 0`). In floating
+point with `n = 3`, `m = 2` and integer `A`, `B`
+(`logs/kroncheck.out`): L6, L5 and L8 hold, and L9 holds for symmetric
+`Π, S` and fails for a non-symmetric `Π`. A Monte Carlo estimate of
+`Cov(X₀₁, X₂₀)` for `X = A Z Bᵀ` gave `−66.5` against
+`Σ₀₂ Ψ₁₀ = −65.0`, which confirms the orientation in L12.
+
+**Already in Quince.** `Statistics/MultivariateNormal` (`gauss_cov`,
+`mvn_density`, `gaussian_vector_mvn`, `affine_density_mvn`,
+`det_gauss_cov`, `matrix_inverse_unique`); `Statistics/GaussianVector`
+(`gauss_affine`); `Combinatorics/FinArith` (`equiv_fin_mul`, which
+computes); `Algebra/MatrixTranspose` (`matrix_transpose`,
+`matrix_trace`); `LinearAlgebra/Semidefinite` (`quad_form`);
+`LinearAlgebra/LinearMap` (`matrix_inverse`); `LinearAlgebra/DetMult`
+(`det_mult`); `LinearAlgebra/Determinant` (`det_transpose`,
+`det_identity`); `LinearAlgebra/Adjugate` (`det_cofactor_row`);
+`LinearAlgebra/Symmetric` (`matrix_symmetric`);
+`Statistics/NoncentralMean` (`normal_expectation_id`,
+`normal_expectation_sq`, `expectation_sum_fin`);
+`Probability/IndependentProduct` (`independent_product`). Quince lacks
+`vec`, the Kronecker product of matrices, the determinant of a block
+diagonal matrix, and the covariance of a random vector.
+
+**Obstacles.**
+
+- `*` on `nat` under `hierarchy_scope` is not `nat` multiplication:
+  write `(m * n)%nat` in every `Fin (m * n)` (`pitfalls.md`, Notations).
+- `lebesgue_vec (m * n)` and the measurability of `mat_vec`: the
+  pitfalls of `pitfalls.md`, Universes: measures and σ-algebras,
+  "Vectors and `lebesgue_vec`", apply.
+- Gentle's F1 for all `Ψ, Σ ≻ 0` waits on (d2b3) (Cholesky or the
+  spectral theorem); the form above does not.
+- `expectation` of a product needs integrability of `Zₖ Zₗ`; for
+  `k ≠ l` it comes with `independent_product`, for `k = l` from
+  `normal_expectation_sq`'s integrability.
+
+**Split.**
+
+- (d2b4a) Route steps 1–3, L1–L6, `LinearAlgebra/Kronecker` (proposed);
+  Gentle p. 186.
+- (d2b4b) Step 4, L7–L8, block diagonal and Kronecker determinants, in
+  `LinearAlgebra/`; after (d2b4a).
+- (d2b4c) Steps 5–6, L9–L11, `Statistics/MatrixNormal`; Gentle p. 186;
+  after (d2b4b).
+- (d2b4d) Step 7, L12–L13; Gentle p. 186; after (d2b4a), independent of
+  (d2b4b).
+
+**Faults in the source.** Gentle, p. 186, the PDF of `vec(X)`: the
+constant is printed `(2π)^{nm/2} |Ψ ⊗ Σ|^{nm/2}`; it should be
+`(2π)^{nm/2} |Ψ ⊗ Σ|^{1/2}`, which equals `(2π)^{nm/2} |Ψ|^{n/2} |Σ|^{m/2}`,
+the constant of the trace form on the same page, since
+`|Ψ ⊗ Σ| = |Ψ|ⁿ |Σ|ᵐ`. Checked in floating point with `n = 3`, `m = 2`:
+`|Ψ ⊗ Σ|^{1/2} = |Ψ|^{n/2}|Σ|^{m/2} ≈ 4.53 · 10⁷`, while
+`|Ψ ⊗ Σ|^{nm/2} ≈ 8.7 · 10⁴⁵`.
+
+**Checked against.** Gentle, p. 186 (rendered pages). The Quince
+declarations named were found by `git grep` at `ff165b0d`; the statements
+typecheck at `2c4ebfcd`, with their proofs `Admitted` unless a proof is
+shown, in a scratch file outside the repository.
+
+## The normal family (d3b3)
+
+The row is not built. `LinearAlgebra/RankSum.v`, from (d3b), proves `rank_sum_le`
+(`rank(Σ Mᵢ) ≤ Σ rank Mᵢ`) and `idempotent_of_rank`, and cites only
+"the remark after Theorem 5.12". Theorem 5.12 needs the reverse
+inequality, which no file at `2c4ebfcd` proves.
+
+**Statements.** Gentle, Theorem 5.11 (Cochran's theorem II), p. 431:
+for `n × n` symmetric `A₁, …, A_k` and `A = A₁ + ⋯ + A_k`, any two of
+(a) `A` idempotent, (b) each `Aᵢ` idempotent, (c) `AᵢAⱼ = 0` for all
+`i ≠ j`, imply the third. Theorem 5.12 (Cochran's theorem IIa), p. 432:
+any two of (a)–(c) also imply (d) `rank(A) = rank(A₁) + ⋯ + rank(A_k)`.
+F1: (b), (c) ⇒ (d); F2: (a), (b) ⇒ (d); F3: (a), (c) ⇒ (d).
+
+**Route.**
+
+1. Gentle reduces to (a), (b) by Theorem 5.11 and uses
+   `rank = trace` for idempotent matrices, which Quince lacks. This route
+   avoids traces and symmetry: from (b) and (c), over any decidable
+   field, `B Mᵢ = Mᵢ` (L1), so each image lies in the image of `B`.
+2. Vectors `vᵢ = Mᵢxᵢ` with `Σ vᵢ = 0` all vanish: apply `Mⱼ` (L2). So
+   bases of the images, put end to end (`RankSum.fam_concat`), are
+   independent (L3), and Steinitz (`Dimension.lin_indep_le_span`) gives
+   `Σ rank Mᵢ ≤ rank B` (L4).
+3. With `rank_sum_le`, equality (L5).
+4. F1 is L5 (L6). F2 and F3 take the missing property from
+   `Cochran.cochran_orthogonal` and `cochran_idempotent_terms` (L7, L8);
+   L6b gives the symmetry of `A` that `cochran_orthogonal` asks for.
+
+**Lemmas in build order**.
+
+L1–L5, for `LinearAlgebra/RankSum`, over `` `{Funext} `` and a decidable
+field `F` with `DecidablePaths F`, with `Plus nat`/`Zero nat` local
+instances as in `RankSum`; no symmetry:
+
+```coq
+Lemma sum_mult_term {n k : nat} (B : matrix (R := F) n n) (M : Fin k -> matrix n n)
+  (h : forall u v, sum_fin k (fun i => M i u v) = B u v)
+  (hi : forall i, matrix_mult (M i) (M i) = M i)
+  (hc : forall i j, i <> j -> forall u v, matrix_mult (M i) (M j) u v = 0)
+  (i : Fin k)
+  : matrix_mult B (M i) = M i.
+Lemma orthogonal_images_zero {n k : nat} (M : Fin k -> matrix (R := F) n n)
+  (hi : forall i, matrix_mult (M i) (M i) = M i)
+  (hc : forall i j, i <> j -> forall u v, matrix_mult (M i) (M j) u v = 0)
+  (x : Fin k -> fvec (R := F) n)
+  (e : sum_fin k (fun i => matrix_apply (M i) (x i)) = 0) (j : Fin k)
+  : matrix_apply (M j) (x j) = 0.
+Lemma lin_indep_concat {n k : nat} (r : Fin k -> nat)
+  (bs : forall i, Fin (r i) -> fvec (R := F) n)
+  (hb : forall i, lin_indep (R := F) (bs i))
+  (hz : forall v : Fin k -> fvec (R := F) n, (forall i, span (R := F) (bs i) (v i))
+        -> sum_fin k v = 0 -> forall i, v i = 0)
+  : lin_indep (R := F) (fam_concat k r bs).
+Theorem rank_sum_ge {n k : nat} (B : matrix (R := F) n n) (M : Fin k -> matrix n n)
+  (h : forall u v, sum_fin k (fun i => M i u v) = B u v)
+  (hi : forall i, matrix_mult (M i) (M i) = M i)
+  (hc : forall i j, i <> j -> forall u v, matrix_mult (M i) (M j) u v = 0)
+  : (sum_fin k (fun i => matrix_rank (M i)) <= matrix_rank B)%nat.
+Theorem rank_sum_orthogonal {n k : nat} (B : matrix (R := F) n n) (M : Fin k -> matrix n n)
+  (h : forall u v, sum_fin k (fun i => M i u v) = B u v)
+  (hi : forall i, matrix_mult (M i) (M i) = M i)
+  (hc : forall i j, i <> j -> forall u v, matrix_mult (M i) (M j) u v = 0)
+  : matrix_rank B = sum_fin k (fun i => matrix_rank (M i)).
+Proof. exact (leq_antisym (rank_sum_le B M h) (rank_sum_ge B M h hi hc)). Qed.
+```
+
+L6–L8, F1–F3, for `Statistics/CochranRank`, over `` `{Funext} `` with
+`R_decpaths` a local instance, `A : Fin k -> matrix n n`, `M` with
+`hsum : forall u v, sum_fin k (fun i => A i u v) = M u v` and
+`hs : forall i, matrix_symmetric (A i)`:
+
+```coq
+Theorem cochran_rank_sum (hi : forall i, idempotent (A i))
+  (hc : forall i j, i <> j -> forall u v, matrix_mult (A i) (A j) u v = 0)
+  : matrix_rank M = sum_fin k (fun i => matrix_rank (A i)).
+Proof. exact (rank_sum_orthogonal M A hsum hi hc). Qed.
+Lemma symmetric_sum_fin : matrix_symmetric M.
+Theorem cochran_rank_sum_idempotent (hMi : idempotent M) (hi : forall i, idempotent (A i))
+  : matrix_rank M = sum_fin k (fun i => matrix_rank (A i)).
+Proof. exact (cochran_rank_sum hi (cochran_orthogonal A M hsum hs hi symmetric_sum_fin hMi)). Qed.
+Theorem cochran_rank_sum_orthogonal (hMi : idempotent M)
+  (hc : forall i j, i <> j -> forall u v, matrix_mult (A i) (A j) u v = 0)
+  : matrix_rank M = sum_fin k (fun i => matrix_rank (A i)).
+Proof. exact (cochran_rank_sum (cochran_idempotent_terms A M hsum hs hMi hc) hc). Qed.
+```
+
+Tests. One typechecked test is `rank_sum_orthogonal_empty` (the empty
+family, `rank 0 = 0`), a weak test. `matrix_rank` over `R` does not
+compute (`R_decpaths` uses excluded middle), so the real test was by
+hand: `I₂ = E₁₁ + E₂₂`, with `E₁₁`, `E₂₂` idempotent and `E₁₁E₂₂ = 0`,
+gives `rank I₂ = 2 = 1 + 1`; and `(b)` alone does not suffice:
+`E₁₁ + E₁₁` has rank 1, not 2.
+
+**Already in Quince.** `LinearAlgebra/RankSum` (`rank_sum_le`,
+`fam_concat`, `matrix_apply_sum`, `idempotent_of_rank`);
+`LinearAlgebra/RankNullity` (`matrix_rank`); `LinearAlgebra/Dimension`
+(`lin_indep_le_span`); `LinearAlgebra/VectorSpace` (`lin_indep`, `span`);
+`Statistics/Cochran` (`cochran_orthogonal`, `cochran_idempotent_sum`,
+`cochran_idempotent_terms`); `Statistics/CochranRank` (`cochran_rank`);
+`LinearAlgebra/SymmetricIdempotent` (`idempotent`). Nothing is
+blocked.
+
+**Obstacles.** None classical: the argument is linear algebra over a
+decidable field. Rank sums are `nat` `sum_fin`s under local `Plus nat`
+and `Zero nat` instances (as in `RankSum`; `pitfalls.md`, Notations).
+
+**Split.** One session: L1–L5 added to `LinearAlgebra/RankSum`, L6–L8 to
+`Statistics/CochranRank`. Gentle, Theorems 5.11–5.12, pp. 431–432.
+
+**Checked against.** Gentle, pp. 431–432 (rendered pages). The Quince
+declarations named were found by `git grep` at `ff165b0d`; the statements
+typecheck at `2c4ebfcd`, with their proofs `Admitted` unless a proof is
+shown, in a scratch file outside the repository.
+
+## The normal family (d3d2c)
+
+A short hint: Durrett's proof of Theorem 2.1.8 (p. 47) is complete and
+three lines long, and its two ingredients are present or one lemma
+away: Theorem 2.1.7 is `IndependentGenerated.mutual_generated`, and
+Exercise 1.3.1 (p. 17) is L3 below, proved when typechecked.
+
+**Statements.** Durrett, Theorem 2.1.8, p. 47: `X₁, …, X_n` are
+independent if `P(X₁ ≤ x₁, …, X_n ≤ x_n) = Π P(Xᵢ ≤ xᵢ)` for all
+`x₁, …, x_n ∈ (−∞, ∞]`. Quince's independence is of sequences, over
+every finite selection (`MutuallyIndependent`); Durrett's `xᵢ = ∞` is an
+index left out of the selection. F1 (L4): the factorisation over every
+selection and real levels gives `IndependentRVSeq`. F2 (L6): for the
+first `n` variables, the full products at real levels suffice, a
+stronger form than Durrett's, by letting `xᵢ → ∞`
+(`MeasureContinuity.measure_continuous_below`). L7 is F2 for every `n`.
+
+**Lemmas in build order** (section over
+`` `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} ``, a probability
+space `P`, `f : nat -> X -> R` with `hm`).
+
+```coq
+Definition ray_event {X : Type} (f : X -> R) (U : X -> HProp) : Type
+  := (U = ⊤) + {t : R & U = preimage f (ray_le t)}.
+Global Instance ispisystem_ray_event (k : nat) : IsPiSystem (ray_event (f k)).
+Lemma measurable_ray_event (k : nat) (U : X -> HProp) (c : ray_event (f k) U) : is_measurable U.
+Lemma generated_ray_preimage (k : nat) (A : R -> HProp) (mA : is_measurable A)
+  : measurable_generated (ray_event (f k)) (preimage (f k) A).
+Proof.
+  pose proof (@measurable_real_of_le _ _ X (measurable_generated (ray_event (f k)))
+                (issigmaalgebra_generated _) (f k)
+                (fun t => generated_base _ _ (inr (t; idpath)))) as m.
+  exact (m A mA).
+Qed.
+Theorem independent_of_rays
+  (h : forall t : nat -> R, MutuallyIndependent P (fun k => preimage (f k) (ray_le (t k))))
+  : IndependentRVSeq P f.
+Lemma rays_selection_of_prefix (n : nat)
+  (h : forall t : nat -> R,
+      P (sel_inter (fun k => preimage (f k) (ray_le (t k))) (fun _ => true) n)
+      = sel_prod (fun k => P (preimage (f k) (ray_le (t k)))) (fun _ => true) n)
+  (t : nat -> R) (s : nat -> Bool)
+  : P (sel_inter (fun k => preimage (f k) (ray_le (t k))) s n)
+    = sel_prod (fun k => P (preimage (f k) (ray_le (t k)))) s n.
+Theorem independent_prefix_of_cdf (n : nat)
+  (h : forall t : nat -> R,
+      P (sel_inter (fun k => preimage (f k) (ray_le (t k))) (fun _ => true) n)
+      = sel_prod (fun k => P (preimage (f k) (ray_le (t k)))) (fun _ => true) n)
+  (A : nat -> R -> HProp) (mA : forall k, is_measurable (A k)) (s : nat -> Bool)
+  : P (sel_inter (fun k => preimage (f k) (A k)) s n)
+    = sel_prod (fun k => P (preimage (f k) (A k))) s n.
+Theorem independent_of_cdf
+  (h : forall (t : nat -> R) (n : nat),
+      P (sel_inter (fun k => preimage (f k) (ray_le (t k))) (fun _ => true) n)
+      = sel_prod (fun k => P (preimage (f k) (ray_le (t k)))) (fun _ => true) n)
+  : IndependentRVSeq P f.
+Proof. intros A mA s n. exact (independent_prefix_of_cdf n (fun t => h t n) A mA s). Qed.
+```
+
+L1 is `{f ≤ s} ∩ {f ≤ t} = {f ≤ min s t}` and `⊤ ∩ U = U`; L2 is
+`borel_ray_le` through `hm`; L4 applies `mutual_generated` with
+`C k = ray_event (f k)` and, for a family drawn from the `C k`, moves
+each `⊤` out of the selection; L5 takes `t k → ∞` at the unselected
+`k < n` one at a time, by continuity from below; L6 applies
+`mutual_generated` to `C k = ray_event (f k)` for `k < n` and to
+`(= ⊤)` beyond. The converse, a test that builds:
+
+```coq
+Example rays_of_independent `{Univalence} `{ExcludedMiddle} {X : Type} `{IsSigmaAlgebra X}
+  (P : (X -> HProp) -> R) (f : nat -> X -> R) (h : IndependentRVSeq P f) (t : nat -> R)
+  : MutuallyIndependent P (fun k => preimage (f k) (ray_le (t k)))
+  := h (fun k => ray_le (t k)) (fun k => borel_ray_le (t k)).
+```
+
+**Already in Quince.** `Probability/IndependentGenerated`
+(`mutual_generated`: π-systems holding `⊤`, Durrett's Theorem 2.1.7);
+`Probability/Independence` (`MutuallyIndependent`, `IndependentRVSeq`);
+`Probability/FiniteSelection` (`sel_inter`, `sel_prod`); `Measure/Borel`
+(`ray_le`, `borel_ray_le`); `Measure/MeasurableReal`
+(`measurable_real_of_le`); `Measure/MeasureContinuity`
+(`measure_continuous_below`).
+
+**Relation to section 6's Independence (d).** That row states Durrett's
+Theorems 2.1.8 and 2.1.11; its first half is this row's statement. Build
+Theorem 2.1.8 once, in `Probability/` (for example
+`Probability/IndependentRays`), and have the other row cite it. This row
+should go first: its prerequisite is present, its statements typecheck
+here, and it is one session; Independence (d)'s other half, Theorem
+2.1.11 (the joint law is `μ₁ × ⋯ × μ_n` on `Rⁿ`), uses Durrett's π-λ
+argument directly (p. 48) and does not need Theorem 2.1.8. Once this
+row lands, Independence (d) shrinks to Theorem 2.1.11.
+
+**Obstacles.** `ExcludedMiddle` and `HasTrChoice 0 nat` are those of
+`mutual_generated`. The generated σ-algebra of L3 is at the universe of
+`mutual_generated`'s `measurable_generated`; the entry "Generated
+σ-algebras" of `pitfalls.md`, Universes: measures and σ-algebras,
+applies if L3 is stated inside a proof instead of as its own lemma.
+
+**Split.** One session, `Probability/IndependentRays`; Durrett, Theorem
+2.1.8, p. 47, Exercise 1.3.1, p. 17, and Theorem 2.1.7, p. 46.
+
+**Checked against.** Durrett, p. 47 (rendered pages), pp. 17, 46, 48 (page
+text). The Quince declarations named were found by `git grep` at `ff165b0d`;
+the statements typecheck at `2c4ebfcd`, with their proofs `Admitted` unless
+a proof is shown, in a scratch file outside the repository.
+
+## The normal family (d4a3)
+
+**Statements.** Gentle, (1.129), p. 59: for independent `X`, `Y` with
+PDFs `f_X`, `f_Y`, the product `U = XY` has the PDF
+`f_U(u) = ∫_{−∞}^{∞} f_X(u/v) f_Y(v) v⁻¹ dv`. F1: for `f_Y = 0` on
+`(−∞, 0]`, as printed. F2: for `Y` of either sign, with `|v|⁻¹` in place
+of `v⁻¹` (see Faults).
+
+**Route.**
+
+1. F1 (L1–L2): `XY = X / (1/Y)` everywhere, since `/0 = 0` makes
+   `/ / y = y` for every `y` (L0). So F1 is
+   `QuotientMap.quotient_map_law` at `g v = 1/v`, which is positive on
+   `(0, ∞)`, and its density `∫ f_X(u · (1/v)) f_Y(v) (1/v) dv` is
+   Gentle's, by `idpath` (`rv_mult_dens_e_quot`). L1 was proved from
+   L0 in four lines. A session can follow it (the template
+   is Quince's, not Gentle's).
+2. F2 (L3): the route of (d4a2), (1.130) for `Y` of either sign: the
+   section `{x : x v ∈ B}` dilates by `v ≠ 0` with factor `|v|`
+   (`IntegralDilate.lintegral_undilate`), and `{Y = 0}` has measure 0.
+   Prove F2 with (d4a2), in the same file: one signed lemma for
+   `X / g(Y)` gives both at `g v = v` and `g v = 1/v`.
+
+**Lemmas in build order**.
+
+L0: `/ / y = y` for every real `y`.
+
+```coq
+Lemma Rinv_involutive `{ExcludedMiddle} (y : R) : / / y = y.
+```
+
+L1–L2, F1, in a section over `` `{Univalence} `{ExcludedMiddle}
+`{HasTrChoice 0 nat} ``, a probability space `P`, measurable `X Y` with
+`hi : IndependentRV P X Y`, measurable `fX fY`,
+`mip : IsMeasurableMap (fun p : R * R => / fst p)`,
+`mXp : IsMeasurableMap (fun p : R * R => fX (/ fst p * snd p))`, `hfX`,
+`hfY` non-negative, `hY0 : forall v, v ≤ 0 -> fY v = 0`, and the laws
+`lX`, `lY`:
+
+```coq
+Definition rv_mult_dens_e (u : R) : ennreal
+  := lintegral lebesgue (fun v => of_real (fX (u / v) * fY v * / v)).
+Example rv_mult_dens_e_quot (u : R) : rv_mult_dens_e u = quot_map_dens_e Rinv fX fY u
+  := idpath.
+Theorem rv_mult_law (B : R -> HProp) (mB : is_measurable B)
+  : pmeasure P (preimage (fun x => X x * Y x) B)
+    = lintegral lebesgue (fun u => of_real (rind B u) * rv_mult_dens_e u).
+Proof.
+  assert (mi : IsMeasurableMap Rinv) by exact (measurable_real_inv (fun v : R => v)).
+  refine (_ @ quotient_map_law P X Y hi Rinv (fun v hv => Rinv_pos v hv) mip fX fY mXp hfX hfY hY0
+                lX lY B mB).
+  apply (ap (pmeasure P)). apply path_forall; intros x. unfold preimage. apply (ap B).
+  exact (ap (fun t => X x * t) (Rinv_involutive (Y x))^).
+Qed.
+Corollary rv_mult_density (q : R -> R) (hq : forall u, rv_mult_dens_e u = of_real (q u))
+  (B : R -> HProp) (mB : is_measurable B)
+  : pmeasure P (preimage (fun x => X x * Y x) B) = with_density lebesgue q B.
+```
+
+L3, F2, the same section without `hY0` and `mip`:
+
+```coq
+Definition rv_mult_dens_abs_e (u : R) : ennreal
+  := lintegral lebesgue (fun v => of_real (fX (u / v) * fY v * / Rabs v)).
+Theorem rv_mult_law_abs (B : R -> HProp) (mB : is_measurable B)
+  : pmeasure P (preimage (fun x => X x * Y x) B)
+    = lintegral lebesgue (fun u => of_real (rind B u) * rv_mult_dens_abs_e u).
+```
+
+Tests. `rv_mult_dens_e_quot` is `idpath`. Numerically
+(`logs/numcheck.out`): for independent `Exp(1)` variables,
+`∫_0^1 f_U = P(XY ≤ 1) = 0.72026823…` both by F1's density and by
+`∫ (1 − e^{−1/y}) e^{−y} dy`.
+
+**Already in Quince.** `Probability/QuotientMap` (`quotient_map_law`,
+`quotient_map_density`, `quot_map_dens_e`); `Probability/QuotientDensity`
+(`quotient_law`, `section_quotient`); `Measure/MeasurableInverse`
+(`measurable_real_inv`); `Reals/Axioms` (`Rinv_0`); `Reals/Archimedean`
+(`Rinv_involutive_pos`, the positive case of L0);
+`Measure/IntegralDilate` (`lintegral_undilate`).
+
+**Obstacles.** L0 needs the case split `y = 0` or not, so
+`ExcludedMiddle` (or `R_decpaths`). `mXp` is a hypothesis of its own, as
+in `QuotientMap` (`pitfalls.md`, Universes: measures and σ-algebras,
+"Integrals and choice on `R`"). F2 is blocked on, or built with, (d4a2).
+
+**Split.** (d4a3a) L0–L2, one small file in `Probability/`; Gentle
+(1.129), p. 59. (d4a3b) L3, with (d4a2); Gentle (1.129), p. 59, and
+(1.130), p. 60.
+
+**Faults in the source.** Gentle's (1.129), p. 59, has `v⁻¹`, which is
+negative for `v < 0`; for `Y` of either sign the factor is `|v|⁻¹`.
+Numerical check: `X` uniform on `(0, 1)`, `Y` uniform on `(−1, 0)`,
+`u = −1/2`: the printed integral is `−ln 2`, the one with `|v|⁻¹` is
+`ln 2`, the true density `−ln|u|`. The same holds for (1.130) with `v`,
+which `QuotientDensity`'s header already records.
+
+**Checked against.** Gentle, pp. 59–60 (rendered pages). The Quince
+declarations named were found by `git grep` at `ff165b0d`; the statements
+typecheck at `2c4ebfcd`, with their proofs `Admitted` unless a proof is
+shown, in a scratch file outside the repository.
+
+## The normal family (d4e)
+
+**Statements.** Gentle, Table A.3, p. 841, read on the rendered page:
+
+- F1, noncentral t, `ν ∈ R₊`, `λ ∈ R`: PDF
+  `ν^{ν/2} e^{−λ²/2} / (Γ(ν/2) π^{1/2}) (ν + y²)^{−(ν+1)/2}
+  Σ_{k≥0} Γ((ν+k+1)/2) ((λy)ᵏ/k!) (2/(ν + y²))^{k/2}`; mean
+  `λ (ν/2)^{1/2} Γ((ν−1)/2)/Γ(ν/2)` for `ν > 1`; variance
+  `ν/(ν−2) (1 + λ²) − (ν/2) λ² (Γ((ν−1)/2)/Γ(ν/2))²` for `ν > 2`.
+- F2, noncentral F, `ν₁, ν₂, λ ∈ R₊`: PDF
+  `(ν₁/ν₂)^{ν₁/2} e^{−λ/2} y^{ν₁/2−1} (ν₂/(ν₂ + ν₁y))^{ν₁/2+ν₂/2}
+  Σ_{k≥0} ((λ/2)ᵏ Γ(ν₂ + ν₁ + k) / (Γ(ν₂) Γ(ν₁ + k) k!)) (ν₁/ν₂)ᵏ yᵏ
+  (ν₂/(ν₂ + ν₁y))ᵏ` on `y > 0`, as printed (see Faults); mean
+  `ν₂(ν₁ + λ)/(ν₁(ν₂ − 2))` for `ν₂ > 2`; variance
+  `2 (ν₂/ν₁)² ((ν₁ + λ)² + (ν₁ + 2λ)(ν₂ − 2)) / ((ν₂ − 2)² (ν₂ − 4))` for
+  `ν₂ > 4`.
+- F3, Wishart, `d = 1, 2, …`, `ν > d − 1`, `Σ ≻ 0`: PDF
+  `|W|^{(ν−d−1)/2} / (2^{νd/2} |Σ|^{ν/2} Γ_d(ν/2)) exp(−trace(Σ⁻¹W))` on
+  `W ≻ 0`, as printed (see Faults); mean `νΣ`; covariance
+  `Cov(W_{ij}, W_{kl}) = ν(σ_{ik}σ_{jl} + σ_{il}σ_{jk})`.
+
+Table A.3 defines none of the three as a law of normal variables. The
+hint uses the usual constructions (from memory): the noncentral t is the
+law of `(Z + λ)/√(V/ν)`, the noncentral F that of `(Y₁/ν₁)/(Y₂/ν₂)` for
+independent `Y₁ ~ χ²_{ν₁}(λ)` and `Y₂ ~ χ²_{ν₂}`, the Wishart that of
+`Σ_{i<ν} XᵢXᵢᵀ` for independent `Xᵢ ~ N_d(0, Σ)` and natural `ν`. The
+numerical checks below confirm the first against the printed density.
+Gentle names `Γ_d` the multivariate gamma function on p. 865 ("where α is
+a d-vector") and gives no formula; Table A.3 uses it at the scalar
+`ν/2`. The usual formula is `Γ_d(a) = π^{d(d−1)/4} Π_{j=1}^{d} Γ(a + (1−j)/2)`
+(from memory). The row's "t and F moments are (d4d), the noncentral χ²
+variance (d3a2)" is right; the noncentral moments above are this row's.
+
+**Route.**
+
+1. Noncentral t (F1). `Z + λ` has the density `φ(x − λ)`
+   (`NormalAffine.normal_affine_at`, or `lintegral_translate`). Then
+   `QuotientMap.quotient_map_density` at `g v = √(v/ν)` gives the density
+   `w ↦ ∫ φ(w√(v/ν) − λ) f_{χ²_ν}(v) √(v/ν) dv` (L5), exactly as
+   `TDensity.t_law` does at `λ = 0`.
+2. The series (L2–L3): `φ(ws − λ) = φ(ws) e^{−λ²/2} e^{λws}`; expand
+   `e^{λws}`; the `k`-th term integrates against
+   `v^{(ν+1)/2−1} e^{−v(1+w²/ν)/2}` to a Gamma integral
+   (`GammaLaw.integral_gamma_dens` at shape `(ν+k+1)/2` and
+   `TDensity.t_rate`), which gives `Γ((ν+k+1)/2) (2/(1 + w²/ν))^{(ν+k+1)/2}`
+   and Gentle's form after collecting powers of `ν`. The terms change
+   sign when `λw < 0`, so the exchange of sum and integral needs
+   `Σ |terms|` integrable: bound it by the same computation at `|λw|`
+   (monotone convergence for the non-negative series,
+   `WithDensity.lintegral_sum_range` and a supremum), then dominated
+   convergence.
+3. Moments of F1 (L7, not typechecked): `E T = λ √ν E V^{−1/2}`,
+   `E T² = ν (1 + λ²) E V⁻¹`, with `E V^{−1/2}`, `E V⁻¹` Gamma integrals.
+4. Noncentral F (F2): blocked. It needs the density of `χ²_ν(λ)`, which
+   is (d3a2), absent; Quince's `nc_chi2` is a measure with no density.
+   After (d3a2): `FDensity.gamma_ratio_law` term by term, as the
+   noncentral χ² density is a Poisson mixture of χ² densities.
+5. Wishart (F3): far target. It needs a density on the cone of positive
+   definite matrices (`d(d+1)/2` coordinates), the Jacobian of
+   `T ↦ T Tᵀ` on lower triangular `T` (the Bartlett decomposition, from
+   memory), or `Γ_d`; none is in Quince. Its mean and covariance need
+   only (d2b4)'s L13 and fourth moments of normals.
+
+**Lemmas in build order**.
+
+L1–L4, in a section over `` `{Univalence} `{ExcludedMiddle} ``,
+`nu : nat`, `hnu : 0 < INR nu / 2`. The series' term and prefactor
+(proposed), QuotientMap's density at `X = Z + λ`, summability, and the
+series:
+
+```coq
+Lemma nct_shape_pos (k : nat) : 0 < (INR nu + INR k + 1) / 2.
+Definition nct_term (lam y : R) (k : nat) : R
+  := gamma ((INR nu + INR k + 1) / 2) (nct_shape_pos k) * pow (lam * y) k / Rfact k
+     * Rpower (2 / (INR nu + y * y)) (INR k / 2).
+Definition nct_pre (lam y : R) : R
+  := Rpower (INR nu) (INR nu / 2) * exp (- (lam * lam) / 2) / (gamma (INR nu / 2) hnu * sqrt pi)
+     * Rpower (INR nu + y * y) (- ((INR nu + 1) / 2)).
+Definition nct_dens_e (lam w : R) : ennreal
+  := quot_map_dens_e (fun v => sqrt (v / INR nu)) (fun x => std_normal (x - lam))
+       (chi2_dens nu hnu) w.
+Example nct_dens_e_zero (w : R)
+  : nct_dens_e 0 w
+    = lintegral lebesgue (fun v => of_real (std_normal (w * sqrt (v / INR nu) - 0)
+                                            * chi2_dens nu hnu v * sqrt (v / INR nu)))
+  := idpath.
+Lemma nct_term_summable (lam y : R) : {s : R & infinite_sum (nct_term lam y) s}.
+Theorem nct_dens_series (lam w s : R) (hs : infinite_sum (nct_term lam w) s)
+  : nct_dens_e lam w = of_real (nct_pre lam w * s).
+Lemma nct_pre_zero (w : R) : nct_pre 0 w * nct_term 0 w 0 = t_dens nu hnu w.
+```
+
+L4 checks the prefactor against `TDensity.t_dens` at `λ = 0`, where only
+the term `k = 0` is left. L1 with `Admitted` makes the section's `hnu` an
+argument of `nct_term`; proved with `Qed` it does not, and later
+statements lose that argument.
+
+L5–L6, F1 (outside a section, as `t_law` is): the law as an integral,
+then with the series.
+
+```coq
+Theorem nct_law `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} {Ω : Type} `{IsSigmaAlgebra Ω}
+  (P : (Ω -> HProp) -> R) `{!IsProbabilityMeasure P} (nu : nat) (hnu : 0 < INR nu / 2)
+  (Z V : Ω -> R) `{!IsMeasurableMap Z} `{!IsMeasurableMap V} (hi : IndependentRV P Z V)
+  (lZ : forall E, is_measurable E -> pmeasure P (preimage Z E) = with_density lebesgue std_normal E)
+  (lV : forall E, is_measurable E -> pmeasure P (preimage V E) = with_density lebesgue (chi2_dens nu hnu) E)
+  (lam : R) (B : R -> HProp) (mB : is_measurable B)
+  : pmeasure P (preimage (fun x => (Z x + lam) / sqrt (V x / INR nu)) B)
+    = lintegral lebesgue (fun w => of_real (rind B w) * nct_dens_e nu hnu lam w).
+Corollary nct_law_density `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} {Ω : Type}
+  `{IsSigmaAlgebra Ω} (P : (Ω -> HProp) -> R) `{!IsProbabilityMeasure P} (nu : nat)
+  (hnu : 0 < INR nu / 2) (Z V : Ω -> R) `{!IsMeasurableMap Z} `{!IsMeasurableMap V}
+  (hi : IndependentRV P Z V)
+  (lZ : forall E, is_measurable E -> pmeasure P (preimage Z E) = with_density lebesgue std_normal E)
+  (lV : forall E, is_measurable E -> pmeasure P (preimage V E) = with_density lebesgue (chi2_dens nu hnu) E)
+  (lam : R) (q : R -> R) (hq : forall w, infinite_sum (nct_term nu hnu lam w) (q w))
+  (B : R -> HProp) (mB : is_measurable B)
+  : pmeasure P (preimage (fun x => (Z x + lam) / sqrt (V x / INR nu)) B)
+    = with_density lebesgue (fun w => nct_pre nu hnu lam w * q w) B.
+```
+
+L7, F1's moments, not typechecked (no proposed statement shape for an
+expectation of `T` was written; the mean is `expectation P T` with `T`
+integrable for `ν > 1`): `E T = λ (ν/2)^{1/2} Γ((ν−1)/2)/Γ(ν/2)` and
+`Var T = ν/(ν−2)(1 + λ²) − (ν/2)λ²(Γ((ν−1)/2)/Γ(ν/2))²`.
+
+F2 and F3: mathematical statements only, above; not typechecked,
+blocked as the route says.
+
+Tests (`logs/numcheck.out`). The printed noncentral t density, at
+`(ν, λ) = (5, 1)` and `(7/2, −3/2)`: mass 1, mean and variance equal to
+the table's to 25 digits, and `P(T ≤ 1/2)` by the density equals
+`∫ Φ(√(v/ν)/2 − λ) f_{χ²_ν}(v) dv`, the law of `(Z + λ)/√(V/ν)`. The
+corrected noncentral F density (Faults) at `(ν₁, ν₂, λ) = (3, 6, 2)`
+and `(4, 5, 0)`: mass 1 and the table's mean; at `(3, 7, 2)` the
+table's variance. The corrected Wishart density at `d = 1`,
+`(ν, σ²) = (3, 2)` and `(5/2, 1)`: mass 1.
+
+**Already in Quince.** `Probability/QuotientMap` (`quotient_map_density`,
+`quot_map_dens_e`); `Statistics/TDensity` (`t_dens`, `t_law`,
+`t_integrand`, `t_rate`); `Statistics/ChiSquared` (`chi2_dens`);
+`Statistics/GammaLaw` (`gamma_dens`, `integral_gamma_dens`);
+`Probability/NormalDensity` (`std_normal`); `Probability/NormalAffine`
+(`normal_affine_at`); `Analysis/Series` (`infinite_sum`);
+`Analysis/TaylorPoly` (`Rfact`); `Measure/WithDensity`
+(`lintegral_sum_range`); `Statistics/FDensity` (`gamma_ratio_law`,
+`gamma_law_div`, `f_dens`); `Statistics/NoncentralChiSquared`
+(`nc_chi2`, a measure without a density). Lacking: a dominated
+convergence step for series of integrals in this shape, the noncentral
+χ² density (d3a2), densities on matrices, and `Γ_d`.
+
+**Obstacles.**
+
+- Real `ν` in F1 needs (a1b) (χ² for real `ν`); with `chi2_dens` the
+  hint states natural `ν`, as `t_law` does.
+- F2's ratio: rescale only the numerator, as `FDensity` does; feeding
+  `gamma_law_div`'s output into the `Y` slot of `gamma_ratio_law` is a
+  universe inconsistency (`pitfalls.md`, Universes: measures and
+  σ-algebras, "Integrals and choice on `R`").
+- The term-by-term integration in step 2 is the one analytic step with
+  no template in Quince; it is classical only through the measure
+  theory's `ExcludedMiddle`.
+
+**Split.**
+
+- (d4e1) L1–L6, the noncentral t density; Gentle Table A.3, p. 841; over
+  `TDensity` and `QuotientMap`; one or two sessions (the series exchange
+  may need its own file).
+- (d4e2) L7, the noncentral t moments; Table A.3, p. 841; after (d4e1).
+- (d4e3) F2, the noncentral F density and moments; blocked on (d3a2);
+  Table A.3, p. 841.
+- (d4e4) F3, the Wishart; far target; Table A.3, p. 841, and p. 186 (the
+  matrix normal, (d2b4)); needs densities on positive definite matrices
+  and `Γ_d`, which Gentle names on p. 865 without a formula.
+
+**Faults in the source.** All in Table A.3, p. 841, checked by numerical
+integration (`logs/numcheck.out`):
+
+- Wishart: `exp(−trace(Σ⁻¹W))` should be `exp(−trace(Σ⁻¹W)/2)`. At
+  `d = 1` the printed density has mass `2^{−ν/2}` (`0.35355…` at
+  `ν = 3`, `σ² = 2`); with `/2` the mass is 1.
+- Noncentral F: the coefficient `Γ(ν₂ + ν₁ + k)/(Γ(ν₂) Γ(ν₁ + k))` should
+  be `Γ(ν₂/2 + ν₁/2 + k)/(Γ(ν₂/2) Γ(ν₁/2 + k))`. As printed the mass is
+  `27.12…` at `(3, 6, 2)` and `32` at `(4, 5, 0)`; corrected it is 1, with
+  the table's mean and variance. This is the same misprint as the central
+  F row's `Γ(ν₁ + ν₂)` (printed mass 840 at `(3, 5)`), which `FDensity`
+  already records.
+- The noncentral t row is right as printed.
+
+Elsewhere, not in these rows: Gentle p. 865 prints
+`Γ(j + 1/2) = 1 · 2 ⋯ (2j − 1) √π / 2ʲ`; the product is of the odd
+numbers, `1 · 3 ⋯ (2j − 1)` (at `j = 2`, `Γ(5/2) = 3√π/4`, while the
+printed form gives `6√π/4`).
+
+**Checked against.** Gentle, pp. 841, 865 (rendered pages). The Quince
+declarations named were found by `git grep` at `ff165b0d`; the statements
+typecheck at `2c4ebfcd`, with their proofs `Admitted` unless a proof is
+shown, in a scratch file outside the repository.
+
 ## Large deviations
 
 **Statements.** Poisat, *Introduction to Large Deviations* (lecture
