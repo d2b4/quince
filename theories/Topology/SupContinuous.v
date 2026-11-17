@@ -19,9 +19,9 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import FinSets Notations.
+From Quince.Hierarchy Require Import FinSets Notations CRingTactic.
 From Quince.Combinatorics Require Import FiniteTypes.
-From Quince.Reals Require Import Axioms Derived Ring Inequalities Abs AbsTriangle Dist.
+From Quince.Reals Require Import Axioms Derived Inequalities Abs AbsTriangle Dist.
 From Quince.Algebra Require Import FreeModule.
 From Quince.LinearAlgebra Require Import DotProduct.
 From Quince.Analysis Require Import FrechetDerivative ContinuityVec PartialIncrement
@@ -56,7 +56,7 @@ Section Continuity.
     rewrite dot_fin1 in h1.
     change (Rabs (f x - f (x + k)) < e).
     refine (lt_of_sqr_lt _ _ pe _).
-    rewrite Rabs_square. refine (transport (fun r => r < e * e) _ h1). ring_paths.
+    rewrite Rabs_square. refine (transport (fun r => r < e * e) _ h1). cring_paths.
   Qed.
 
   Lemma continuous_vec_permute {n : nat} (e : Fin n <~> Fin n)

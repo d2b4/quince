@@ -32,8 +32,8 @@
     docs/sources/licenses/FormalML.md. *)
 
 From HoTT Require Import Basics Truncations.Core.
-From Quince.Hierarchy Require Import FinSets Operations Notations.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist.
+From Quince.Hierarchy Require Import FinSets Operations Notations CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Dist.
 From Quince.Combinatorics Require Import ListSum FiniteSumRing.
 From Quince.Algebra Require Import Module FreeModule.
 From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm InnerProduct.
@@ -69,7 +69,7 @@ Section Rn.
     refine (Rle_rewrite_l (ap Rabs (dot_fbasis_r v i))
               (Rle_trans _ _ _ (inner_abs_le_norm dot v (fbasis n i)) _)).
     refine (Rle_rewrite_l (ap (mult _) (norm_fbasis_dot i))^ (Rle_rewrite_r _ (Rle_refl _))).
-    ring_paths.
+    cring_paths.
   Qed.
 
   Lemma norm_le_sum_coord (v : fvec n) : inner_norm dot v ≤ sum_fin n (fun i => Rabs (v i)).
@@ -77,7 +77,7 @@ Section Rn.
     refine (Rle_rewrite_l (ap (inner_norm dot) (fvec_decompose n v))^
               (Rle_trans _ _ _ (inner_norm_sum_fin dot n _) (Rle_rewrite_r _ (Rle_refl _)))).
     refine (sum_fin_ext n _ _ (fun i => inner_norm_scalar dot (v i) (fbasis n i) @ _)).
-    refine (ap (mult _) (norm_fbasis_dot i) @ _). ring_paths.
+    refine (ap (mult _) (norm_fbasis_dot i) @ _). cring_paths.
   Qed.
 
   (** * 4. [R]ⁿ is complete *)
@@ -107,10 +107,10 @@ Section Rn.
     refine (Rlt_rewrite_l (sum_fin_const e' n @ ap (fun w => w * e') (INR_of_nat n)^)^ _).
     assert (q : INR n * e' = e - e').
     { unfold e'. pose proof (INR_S_pos n) as s. change (INR (S n)) with (1 + INR n) in *.
-      field_lra. }
+      cfield_lra. }
     refine (Rlt_rewrite_l q^ (Rlt_rewrite_r (_ : e - e' + e' = e)
               (Rlt_rewrite_l (Rplus_0_r _) (Rplus_lt_compat_l _ _ _ pe')))).
-    ring_paths.
+    cring_paths.
   Qed.
 
   Global Instance ishilbert_dot : IsHilbert (fvec (R := R) n) dot := {}.

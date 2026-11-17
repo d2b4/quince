@@ -23,8 +23,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics.
-From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities.
 From Quince.Algebra Require Import Module Convex.
 From Quince.Analysis Require Import Sequences.
 From Quince.Numbers Require Import Linarith.
@@ -50,12 +50,28 @@ Section Midpoint.
     pose proof (cC y z (1 / 2) hy hz (Rlt_le_incl _ _ (Rhalf_pos 1 Rlt_0_1))
                 (ltac:(linarith) : 1 / 2 ≤ 1)) as h.
     refine (transport (fun t => C (scalar (1 / 2) y + scalar t z)) _ h).
-    field_paths. exact (Rlt_Req_neq' _ Rlt_0_2).
+    cfield_paths. exact (Rlt_neq _ Rlt_0_2).
   Qed.
 
 End Midpoint.
 
 (** * 2. The parallelogram law *)
+
+(** [midpoint_identity] over its six inner products, with [h] for
+    [1 / 2]: a ring identity once [2 * h = 1], proved without
+    [cfield_paths], which does not finish on the expanded goal. *)
+Local Lemma midpoint_identity_scalars (h a b c d e f : R) (hh : 2 * h = 1)
+  : d - e + (- e - - f)
+    + 2 * 2 * (a - (h * b + h * c)
+               + (- (h * b + h * c)
+                  - - (h * (h * d) + h * (h * e) + (h * (h * e) + h * (h * f)))))
+    = 2 * (a - b + (- b - - d)) + 2 * (a - c + (- c - - f)).
+Proof.
+  transitivity (2 * (a - b + (- b - - d)) + 2 * (a - c + (- c - - f))
+                + (2 * h - 1) * (- (2 * 2) * b - 2 * 2 * c + (2 * h + 1) * (d + 2 * e + f))).
+  - cring_paths.
+  - rewrite hh. cring_paths.
+Qed.
 
 Section Parallelogram.
 
@@ -64,11 +80,11 @@ Section Parallelogram.
 
   Lemma inner_minus_self (u v : V)
     : ip (u - v) (u - v) = ip u u - 2 * ip u v + ip v v.
-  Proof. inner_expand ip. rewrite (inner_sym ip v u). ring_paths. Qed.
+  Proof. inner_expand ip. rewrite (inner_sym ip v u). cring_paths. Qed.
 
   Theorem parallelogram (u v : V)
     : ip (u + v) (u + v) + ip (u - v) (u - v) = 2 * ip u u + 2 * ip v v.
-  Proof. inner_expand ip. rewrite (inner_sym ip v u). ring_paths. Qed.
+  Proof. inner_expand ip. rewrite (inner_sym ip v u). cring_paths. Qed.
 
   Lemma midpoint_identity (x y z : V)
     : ip (y - z) (y - z) + 2 * 2 * ip (x - midpoint y z) (x - midpoint y z)
@@ -76,7 +92,8 @@ Section Parallelogram.
   Proof.
     unfold midpoint. inner_expand ip. inner_expand ip.
     rewrite (inner_sym ip y x), (inner_sym ip z x), (inner_sym ip z y).
-    field_paths. exact (Rlt_Req_neq' _ Rlt_0_2).
+    refine (midpoint_identity_scalars (1 / 2) _ _ _ _ _ _ _).
+    cfield_paths. exact (Rlt_neq _ Rlt_0_2).
   Qed.
 
 End Parallelogram.
@@ -89,5 +106,5 @@ End Parallelogram.
 Example midpoint_R : midpoint (V := R) 0 2 = 1.
 Proof.
   unfold midpoint. change (1 / 2 * 0 + 1 / 2 * 2 = (1 : R)).
-  field_paths. exact (Rlt_Req_neq' _ Rlt_0_2).
+  cfield_paths. exact (Rlt_neq _ Rlt_0_2).
 Qed.

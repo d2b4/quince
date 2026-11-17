@@ -35,8 +35,8 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle
   Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Notations DependentChoice.
-From Quince.Reals Require Import Axioms Derived Ring Abs AbsTriangle Dist Pow.
+From Quince.Hierarchy Require Import Notations DependentChoice CRingTactic.
+From Quince.Reals Require Import Axioms Derived Abs AbsTriangle Dist Pow.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import PowLimit CauchyComplete.
 From Quince.Topology Require Import Space Compact ContinuousMap RealMetric Normal
@@ -48,12 +48,12 @@ Local Open Scope hierarchy_scope.
 
 Lemma Rabs_sym (a b : R) : Rabs (a - b) = Rabs (b - a).
 Proof.
-  assert (e : a - b = - (b - a)) by ring_paths. rewrite e. exact (Rabs_Ropp _).
+  assert (e : a - b = - (b - a)) by cring_paths. rewrite e. exact (Rabs_Ropp _).
 Qed.
 
 Lemma Rabs_sub_triang (a b c : R) : Rabs (a - b) ≤ Rabs (a - c) + Rabs (c - b).
 Proof.
-  assert (e : a - b = (a - c) + (c - b)) by ring_paths. rewrite e. exact (Rabs_triang _ _).
+  assert (e : a - b = (a - c) + (c - b)) by cring_paths. rewrite e. exact (Rabs_triang _ _).
 Qed.
 
 (** The bound [(2/3)^n] *)
@@ -88,7 +88,7 @@ Section TietzeLimit.
     : Rabs (u m x - u n x) ≤ tietze_bound n - tietze_bound m.
   Proof.
     induction l as [| m l IH].
-    - assert (e : u n x - u n x = 0) by ring_paths. rewrite e, Rabs_R0. linarith.
+    - assert (e : u n x - u n x = 0) by cring_paths. rewrite e, Rabs_R0. linarith.
     - pose proof (Rabs_sub_triang (u (S m) x) (u n x) (u m x)). pose proof (step m x).
       change (tietze_bound (S m)) with (2 / 3 * tietze_bound m). linarith.
   Qed.
@@ -157,7 +157,7 @@ Section Tietze.
     : tietze_inv 0 (fun _ => 0).
   Proof.
     refine ((continuous_space_const 0, fun p => _), fun x => _); cbn.
-    - assert (e : f p - 0 = f p) by ring_paths. rewrite e. exact (hf p).
+    - assert (e : f p - 0 = f p) by cring_paths. rewrite e. exact (hf p).
     - rewrite Rabs_R0. unfold tietze_bound. cbn. linarith.
   Qed.
 
@@ -176,11 +176,11 @@ Section Tietze.
     refine (tr (s1; fun _ => ((continuous_space_plus s h cs ch, fun p => _), fun x => _,
                               fun x => _))); unfold s1.
     - change (tietze_bound (S n)) with (2 / 3 * tietze_bound n).
-      assert (e : f p - (s p.1 + h p.1) = f p - s p.1 - h p.1) by ring_paths. rewrite e.
+      assert (e : f p - (s p.1 + h p.1) = f p - s p.1 - h p.1) by cring_paths. rewrite e.
       pose proof (gh p) as l. cbn in l. linarith.
     - change (tietze_bound (S n)) with (2 / 3 * tietze_bound n).
       pose proof (Rabs_triang (s x) (h x)). pose proof (bs x). pose proof (bh x). linarith.
-    - assert (e : s x + h x - s x = h x) by ring_paths. rewrite e. exact (bh x).
+    - assert (e : s x + h x - s x = h x) by cring_paths. rewrite e. exact (bh x).
   Qed.
 
   (** The limit of the partial sums is [f] on [A]: they are within [(2/3)^n] of both. *)
@@ -222,7 +222,7 @@ Section Tietze.
     refine (tr (tietze_lim u step; ((continuous_tietze_lim u step (fun n => fst (fst (iu n))),
                                     fun x => _), fun p => _))).
     - pose proof (tietze_lim_near u step 0 x) as l. rewrite u0 in l.
-      assert (e : tietze_lim u step x - 0 = tietze_lim u step x) by ring_paths.
+      assert (e : tietze_lim u step x - 0 = tietze_lim u step x) by cring_paths.
       rewrite e in l. exact l.
     - exact (tietze_lim_eq u step iu p).
   Qed.

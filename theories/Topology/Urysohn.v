@@ -27,8 +27,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Notations DependentChoice.
-From Quince.Reals Require Import Axioms Derived Ring.
+From Quince.Hierarchy Require Import Notations DependentChoice CRingTactic.
+From Quince.Reals Require Import Axioms Derived.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import HalfPow.
 From Quince.Topology Require Import Space Compact RealMetric DistSet Normal Dyadic UrysohnStages
@@ -174,7 +174,7 @@ Section DyadicInf.
   Lemma dyadic_inf_zero (x : X) (v : fst (u 0%nat) 0%nat x) : dyadic_inf x = 0.
   Proof.
     pose proof (dyadic_inf_le x 0 0 v) as l.
-    assert (z : dyadic 0 0 = 0) by (unfold dyadic; cbn; ring_paths). rewrite z in l.
+    assert (z : dyadic 0 0 = 0) by (unfold dyadic; cbn; cring_paths). rewrite z in l.
     exact (Rle_antisym _ _ l (dyadic_inf_nonneg x)).
   Qed.
 

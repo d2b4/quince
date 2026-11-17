@@ -31,8 +31,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Notations.
-From Quince.Reals Require Import Axioms Derived Ring Inequalities Abs Dist Pow.
+From Quince.Hierarchy Require Import Notations CRingTactic.
+From Quince.Reals Require Import Axioms Derived Inequalities Abs Dist Pow.
 From Quince.Analysis Require Import Sequences LimitAlgebra PowLimit.
 From Quince.Topology Require Import Space FilterConstructions FilterLimit Metric MetricLimit
   RealMetric CompleteMetric.
@@ -73,10 +73,10 @@ Section Contraction.
     : d (nat_iter n f x) (nat_iter (S n) f x) ≤ pow k n * d x (f x).
   Proof.
     induction n as [| n IH].
-    - refine (Rle_rewrite_r _ (Rle_refl _)). rewrite pow_0. ring_paths.
+    - refine (Rle_rewrite_r _ (Rle_refl _)). rewrite pow_0. cring_paths.
     - refine (Rle_trans _ _ _ (contraction_dist _ _) _).
       refine (Rle_rewrite_r _ (Rmult_le_compat_l _ _ _ contraction_nonneg IH)).
-      rewrite pow_S. ring_paths.
+      rewrite pow_S. cring_paths.
   Qed.
 
   Definition one_minus_k_nonneg : 0 ≤ 1 - k
@@ -88,8 +88,8 @@ Section Contraction.
   Proof.
     induction p as [| p IH].
     - refine (Rle_rewrite_l (x := 0) _ (Rle_rewrite_r (y := 0) _ (Rle_refl 0))).
-      + cbn. rewrite dist_self. ring_paths.
-      + rewrite pow_0. ring_paths.
+      + cbn. rewrite dist_self. cring_paths.
+      + rewrite pow_0. cring_paths.
     - change ((1 - k) * d (nat_iter m f x) (nat_iter (S (p + m))%nat f x)
               ≤ pow k m * (1 - pow k (S p)) * d x (f x)).
       refine (Rle_trans _ _ _ (Rmult_le_compat_l _ _ _ one_minus_k_nonneg
@@ -98,11 +98,11 @@ Section Contraction.
                 (x := (1 - k) * d (nat_iter m f x) (nat_iter (p + m)%nat f x)
                       + (1 - k) * d (nat_iter (p + m)%nat f x) (nat_iter (S (p + m))%nat f x))
                 _ _).
-      { ring_paths. }
+      { cring_paths. }
       refine (Rle_rewrite_r _ (Rplus_le_compat _ _ _ _ IH
                                  (Rmult_le_compat_l _ _ _ one_minus_k_nonneg
                                     (iter_step x (p + m)%nat)))).
-      rewrite pow_plus, pow_S. ring_paths.
+      rewrite pow_plus, pow_S. cring_paths.
   Qed.
 
   Lemma iter_tail_le (x : X) (m p : nat)
@@ -122,7 +122,7 @@ Section Contraction.
     pose proof (Rlt_minus_pos _ _ contraction_lt_1) as k1.
     assert (conv : Un_cv (fun n => d x (f x) * pow k n) 0).
     { refine (transport (Un_cv _) _ (CV_scal (d x (f x)) _ 0 (pow_lt_1_zero k _))).
-      - ring_paths.
+      - cring_paths.
       - exact (Rlt_rewrite_l (Rabs_pos_eq k contraction_nonneg)^ contraction_lt_1). }
     refine (Trunc_functor (-1) _ (conv _ (Rmult_lt_0_compat _ _ p k1))). intros [N h].
     assert (tail : forall a b, (N <= a)%nat -> (a <= b)%nat
@@ -147,7 +147,7 @@ Section Contraction.
     destruct (dist_nonneg d x y) as [l | q].
     - refine (Empty_rec (Rlt_not_le _ _ (Rmult_lt_0_compat _ _ (Rlt_minus_pos _ _ contraction_lt_1) l) _)).
       refine (Rle_rewrite_l _ (Rle_rewrite_r _ (Rplus_le_compat_r _ _ (- (k * d x y)) h)));
-        ring_paths.
+        cring_paths.
     - exact q^.
   Qed.
 
@@ -157,11 +157,11 @@ Section Contraction.
     : d (nat_iter n f x) y ≤ pow k n * d x y.
   Proof.
     induction n as [| n IH].
-    - refine (Rle_rewrite_r _ (Rle_refl _)). rewrite pow_0. ring_paths.
+    - refine (Rle_rewrite_r _ (Rle_refl _)). rewrite pow_0. cring_paths.
     - change (d (f (nat_iter n f x)) y ≤ pow k (S n) * d x y).
       refine (Rle_trans _ _ _ (transport (fun z => d _ z ≤ _) fy (contraction_dist _ y)) _).
       refine (Rle_rewrite_r _ (Rmult_le_compat_l _ _ _ contraction_nonneg IH)).
-      rewrite pow_S. ring_paths.
+      rewrite pow_S. cring_paths.
   Qed.
 
   Global Instance ishprop_fixed_point : IsHProp {x : X & f x = x}.
@@ -218,9 +218,9 @@ Proof.
   - intros x y. unfold half_plus_one.
     refine (Rle_trans _ _ _ (Rdist_plus _ _ _ _) _).
     refine (Rle_rewrite_l (x := Rdist (x / 2) (y / 2)) _ (Rle_rewrite_r _ (Rle_refl _))).
-    + rewrite Rdist_eq. ring_paths.
+    + rewrite Rdist_eq. cring_paths.
     + refine (ap011 Rdist (Rmult_comm _ _) (Rmult_comm _ _) @ Rdist_mult_l _ _ _ @ _).
-      rewrite (Rabs_pos_eq (/ 2) (Rlt_le_incl _ _ (Rinv_pos 2 Rlt_0_2))). ring_paths.
+      rewrite (Rabs_pos_eq (/ 2) (Rlt_le_incl _ _ (Rinv_pos 2 Rlt_0_2))). cring_paths.
 Qed.
 
 Example banach_half_plus_one `{Funext}
@@ -229,5 +229,5 @@ Proof.
   apply (fixed_point_unique Rdist (1 / 2) half_plus_one).
   - exact (banach_fixed_point Rdist (1 / 2) half_plus_one (tr 0)).2.
   - unfold half_plus_one. pose proof (Rhalf_sum 1) as h.
-    refine (concat _ (concat (ap (fun t => t + 1) h) _)); ring_paths.
+    refine (concat _ (concat (ap (fun t => t + 1) h) _)); cring_paths.
 Qed.

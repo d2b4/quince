@@ -29,8 +29,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Truncations.Core.
-From Quince.Hierarchy Require Import Notations Subsets.
-From Quince.Reals Require Import Axioms Derived Ring Inequalities MinMax.
+From Quince.Hierarchy Require Import Notations Subsets CRingTactic.
+From Quince.Reals Require Import Axioms Derived Inequalities MinMax.
 From Quince.Analysis Require Import Sequences.
 From Quince.Topology Require Import Space Base FilterLimit.
 
@@ -98,7 +98,7 @@ Section Metric.
     intros z c.
     refine (Rle_lt_trans _ _ _ (dist_tri x y z)
               (Rlt_rewrite_l (Rplus_comm _ _) (Rlt_rewrite_r _ (Rplus_lt_compat_r _ _ (d x y) c)))).
-    ring_paths.
+    cring_paths.
   Qed.
 
   Definition ball_sub (x : X) (e e' : R) (p : e ≤ e') : subset (ball d x e) (ball d x e')

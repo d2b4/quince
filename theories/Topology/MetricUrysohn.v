@@ -23,8 +23,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Notations.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Dist.
+From Quince.Hierarchy Require Import Notations CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Dist.
 From Quince.Numbers Require Import Linarith.
 From Quince.Topology Require Import Space Compact Metric RealMetric RealContinuous
   RealContinuousMult DistSet.
@@ -95,9 +95,6 @@ Section MetricUrysohn.
     Local Lemma denom_ne (x : X) : dA x + dB x <> 0.
     Proof. exact (Rlt_neq _ (urysohn_denom_pos x)). Qed.
 
-    Local Lemma denom_req (x : X) : Logic.not (Req (dA x + dB x) 0).
-    Proof. exact (Rlt_Req_neq' _ (urysohn_denom_pos x)). Qed.
-
     Lemma continuous_urysohn_fun : IsContinuous (urysohn_fun A B).
     Proof.
       apply (continuous_real_div d).
@@ -108,10 +105,10 @@ Section MetricUrysohn.
 
     (** [f x (dA x + dB x) = dA x], and [(1 - f x) (dA x + dB x) = dB x]. *)
     Local Lemma urysohn_mult (x : X) : urysohn_fun A B x * (dA x + dB x) = dA x.
-    Proof. unfold urysohn_fun. field_paths. exact (denom_req x). Qed.
+    Proof. unfold urysohn_fun. cfield_paths. exact (denom_ne x). Qed.
 
     Local Lemma urysohn_one_minus (x : X) : (1 - urysohn_fun A B x) * (dA x + dB x) = dB x.
-    Proof. unfold urysohn_fun. field_paths. exact (denom_req x). Qed.
+    Proof. unfold urysohn_fun. cfield_paths. exact (denom_ne x). Qed.
 
     Lemma urysohn_fun_bounds (x : X) : (0 ≤ urysohn_fun A B x) * (urysohn_fun A B x ≤ 1).
     Proof.
@@ -128,17 +125,17 @@ Section MetricUrysohn.
     Lemma urysohn_fun_zero_iff (x : X) : urysohn_fun A B x = 0 <-> A x.
     Proof.
       refine (iff_compose _ (dist_or_one_zero_iff A cA x)). split.
-      - intro z. rewrite <- (urysohn_mult x), z. ring_paths.
-      - intro z. unfold urysohn_fun. rewrite z. ring_paths.
+      - intro z. rewrite <- (urysohn_mult x), z. cring_paths.
+      - intro z. unfold urysohn_fun. rewrite z. cring_paths.
     Qed.
 
     Lemma urysohn_fun_one_iff (x : X) : urysohn_fun A B x = 1 <-> B x.
     Proof.
       refine (iff_compose _ (dist_or_one_zero_iff B cB x)). split.
-      - intro z. rewrite <- (urysohn_one_minus x), z. ring_paths.
+      - intro z. rewrite <- (urysohn_one_minus x), z. cring_paths.
       - intro z. unfold urysohn_fun. rewrite z.
         pose proof (urysohn_denom_pos x) as p. rewrite z in p. rewrite Rplus_0_r in *.
-        field_paths. exact (Rlt_Req_neq' _ p).
+        cfield_paths. exact (Rlt_neq _ p).
     Qed.
 
   End Disjoint.

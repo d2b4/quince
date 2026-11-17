@@ -40,8 +40,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Monoid Group OrderedSquares Projective.
-From Quince.Reals Require Import Axioms Derived Ring Order.
+From Quince.Hierarchy Require Import Operations Notations Monoid Group OrderedSquares Projective CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order.
 From Quince.Algebra Require Import Subgroup Module Submodule Convex.
 From Quince.Numbers Require Import Linarith.
 From Quince.LinearAlgebra Require Import InnerProduct.
@@ -69,8 +69,8 @@ Section Complement.
   Proof.
     refine (issubmodule_criterion (R := R) _ _ _ _).
     - intros z _. exact (inner_zero_l ip z).
-    - intros u v hu hv z mz. rewrite (inner_plus_l ip), (hu z mz), (hv z mz). ring_paths.
-    - intros r v hv z mz. rewrite (inner_scalar_l ip), (hv z mz). ring_paths.
+    - intros u v hu hv z mz. rewrite (inner_plus_l ip), (hu z mz), (hv z mz). cring_paths.
+    - intros r v hv z mz. rewrite (inner_scalar_l ip), (hv z mz). cring_paths.
   Qed.
 
   Context (M : V -> HProp) `{!IsSubmodule (R := R) M}.
@@ -89,8 +89,8 @@ Section Complement.
                     (subgroup_op M _ _ (fst h) hw)) as h1.
       pose proof (inner_of_nearest ip M (submodule_convex R M) x y h (y - w)
                     (subgroup_op_inv M _ _ (fst h) hw)) as h2.
-      assert (e1 : ip (x - y) ((y + w) - y) = ip (x - y) w) by (inner_expand ip; ring_paths).
-      assert (e2 : ip (x - y) ((y - w) - y) = - ip (x - y) w) by (inner_expand ip; ring_paths).
+      assert (e1 : ip (x - y) ((y + w) - y) = ip (x - y) w) by (inner_expand ip; cring_paths).
+      assert (e2 : ip (x - y) ((y - w) - y) = - ip (x - y) w) by (inner_expand ip; cring_paths).
       rewrite e1 in h1. rewrite e2 in h2.
       apply Rle_antisym; [exact h1 | linarith].
     - intros [my p]. refine (nearest_of_inner ip M x y my (fun z mz => _)).
@@ -184,8 +184,8 @@ Section Projection.
     pose proof (ortho_proj_perp x z mz) as e.
     inner_expand ip. rewrite (inner_plus_l ip), (inner_neg_l ip) in e.
     refine ((_ : _ = c * (ip x z - ip (ortho_proj x) z)) @ _).
-    - ring_paths.
-    - rewrite e. ring_paths.
+    - cring_paths.
+    - rewrite e. cring_paths.
   Qed.
 
   (** * 6. Pythagoras *)

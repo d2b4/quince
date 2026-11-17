@@ -22,8 +22,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Truncations.Core.
-From Quince.Hierarchy Require Import Operations Notations Monoid Group OrderedSquares.
-From Quince.Reals Require Import Axioms Derived Ring Inequalities Abs.
+From Quince.Hierarchy Require Import Operations Notations Monoid Group OrderedSquares CRingTactic.
+From Quince.Reals Require Import Axioms Derived Inequalities Abs.
 From Quince.Algebra Require Import Module Bilinear.
 From Quince.Numbers Require Import Linarith.
 From Quince.LinearAlgebra Require Import InnerProduct.
@@ -43,7 +43,7 @@ Section Bilinear.
   Proof.
     rewrite (bilinear_plus_l a).
     rewrite <- (scalar_neg_l (R := R) one v @ ap neg (scalar_one v)).
-    rewrite (bilinear_scalar_l a). unfold scalar, scalar_self. ring_paths.
+    rewrite (bilinear_scalar_l a). unfold scalar, scalar_self. cring_paths.
   Qed.
 
 End Bilinear.
@@ -71,12 +71,12 @@ Section Forms.
   Proof.
     refine (Rlt_le_incl _ _ Rlt_0_1, fun u v => _).
     refine (Rle_rewrite_r (_ : inner_norm ip u * inner_norm ip v = _) (inner_abs_le_norm ip u v)).
-    ring_paths.
+    cring_paths.
   Qed.
 
   Example iscoercive_inner : IsCoercive ip 1.
   Proof.
-    refine (Rlt_0_1, fun v => Rle_rewrite_l (_ : ip v v = _) (Rle_refl _)). ring_paths.
+    refine (Rlt_0_1, fun v => Rle_rewrite_l (_ : ip v v = _) (Rle_refl _)). cring_paths.
   Qed.
 
   Context (a : V -> V -> R) `{!IsBilinear (R := R) a}.
@@ -97,8 +97,8 @@ Section Forms.
     pose proof (inner_self_nonneg ip (u - u')) as q.
     apply Rle_antisym; [| exact q].
     apply le_of_sub_nonneg. refine (nonneg_of_mult_pos_l al _ (fst ca) _).
-    refine (Rle_rewrite_r (_ : - (al * ip (u - u') (u - u')) = _) _); [ring_paths |].
-    assert (e : f (u - u') - f (u - u') = 0) by ring_paths. rewrite e in c. linarith.
+    refine (Rle_rewrite_r (_ : - (al * ip (u - u') (u - u')) = _) _); [cring_paths |].
+    assert (e : f (u - u') - f (u - u') = 0) by cring_paths. rewrite e in c. linarith.
   Qed.
 
 End Forms.

@@ -28,8 +28,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Notations.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Abs AbsTriangle.
+From Quince.Hierarchy Require Import Notations CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Order Inequalities Abs AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import PolyFun.
 
@@ -54,7 +54,7 @@ Section FunctionAlgebra.
 
   Lemma falg_opp (f : X -> R) : A f -> A (fun x => - f x).
   Proof.
-    intros hf. refine (falg_ext _ _ _ (falg_scal (- (1 : R)) f hf)). intros x. ring_paths.
+    intros hf. refine (falg_ext _ _ _ (falg_scal (- (1 : R)) f hf)). intros x. cring_paths.
   Qed.
 
   Lemma falg_minus (f g : X -> R) : A f -> A g -> A (fun x => f x - g x).
@@ -84,7 +84,7 @@ Section FunctionAlgebra.
   Lemma uniform_closure_member (f : X -> R) : A f -> uniform_closure f.
   Proof.
     intros hf e p. refine (tr (f; (hf, fun x => _))).
-    assert (e1 : f x - f x = 0) by ring_paths. rewrite e1, Rabs_R0. exact p.
+    assert (e1 : f x - f x = 0) by cring_paths. rewrite e1, Rabs_R0. exact p.
   Qed.
 
   Lemma uniform_closure_plus (f g : X -> R) (hf : uniform_closure f) (hg : uniform_closure g)
@@ -95,7 +95,7 @@ Section FunctionAlgebra.
     destruct a as [a [ha ea]], b as [b [hb eb]].
     refine (tr (fun x => a x + b x; (falg_plus _ _ ha hb, fun x => _))).
     pose proof (ea x). pose proof (eb x). pose proof (Rabs_triang (a x - f x) (b x - g x)).
-    assert (e1 : a x + b x - (f x + g x) = a x - f x + (b x - g x)) by ring_paths.
+    assert (e1 : a x + b x - (f x + g x) = a x - f x + (b x - g x)) by cring_paths.
     rewrite e1. linarith.
   Qed.
 
@@ -106,10 +106,10 @@ Section FunctionAlgebra.
     pose proof (hf _ (Rdiv_pos _ _ p k)) as a. strip_truncations. destruct a as [a [ha ea]].
     refine (tr (fun x => c * a x; (falg_scal c a ha, fun x => _))).
     pose proof (Rmult_lt_compat_l _ _ _ k (ea x)) as h1.
-    assert (e1 : (Rabs c + 1) * (e / (Rabs c + 1)) = e) by (field_paths; exact (Rlt_Req_neq' _ k)).
+    assert (e1 : (Rabs c + 1) * (e / (Rabs c + 1)) = e) by (cfield_paths; exact (Rlt_neq _ k)).
     assert (e2 : (Rabs c + 1) * Rabs (a x - f x) = Rabs c * Rabs (a x - f x) + Rabs (a x - f x))
-      by ring_paths.
-    assert (e3 : c * a x - c * f x = c * (a x - f x)) by ring_paths.
+      by cring_paths.
+    assert (e3 : c * a x - c * f x = c * (a x - f x)) by cring_paths.
     rewrite e1, e2 in h1. rewrite e3, Rabs_mult. pose proof (Rabs_pos (a x - f x)). linarith.
   Qed.
 
@@ -123,7 +123,7 @@ Section FunctionAlgebra.
     pose proof (hg _ p2) as b. strip_truncations. destruct b as [b [hb eb]].
     refine (tr (b; (hb, fun x => _))).
     pose proof (eg x). pose proof (eb x). pose proof (Rabs_triang (b x - g x) (g x - f x)).
-    assert (e1 : b x - f x = b x - g x + (g x - f x)) by ring_paths.
+    assert (e1 : b x - f x = b x - g x + (g x - f x)) by cring_paths.
     rewrite e1. linarith.
   Qed.
 
@@ -135,14 +135,14 @@ Section FunctionAlgebra.
   Lemma falg_interpolate_ne (f : X -> R) (x y : X) (g : X -> R) (hg : A g) (ne : g x <> g y)
     : {h : X -> R & (A h * (h x = f x) * (h y = f y))%type}.
   Proof.
-    assert (nz : Logic.not (Req (g y - g x) 0)).
-    { intros r. refine (Empty_rec (ne _)). pose proof (Req_paths _ _ r) as r'.
-      assert (e1 : g y = g y - g x + g x) by ring_paths. rewrite r' in e1.
-      refine (e1 @ _)^. ring_paths. }
+    assert (nz : g y - g x <> 0).
+    { intros r'. refine (Empty_rec (ne _)).
+      assert (e1 : g y = g y - g x + g x) by cring_paths. rewrite r' in e1.
+      refine (e1 @ _)^. cring_paths. }
     exists (fun t => f x + (f y - f x) / (g y - g x) * (g t - g x)). refine (_, _, _).
     - exact (falg_plus _ _ (falg_const _) (falg_scal _ _ (falg_minus _ _ hg (falg_const _)))).
-    - ring_paths.
-    - field_paths. exact nz.
+    - cring_paths.
+    - cfield_paths. exact nz.
   Qed.
 
   Theorem falg_interpolate `{ExcludedMiddle} (sep : separates_points) (f : X -> R) (x y : X)

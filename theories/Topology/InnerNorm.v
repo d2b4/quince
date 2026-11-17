@@ -32,8 +32,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics.
-From Quince.Hierarchy Require Import FinSets Operations Notations Monoid Group OrderedSquares.
-From Quince.Reals Require Import Axioms Ring Inequalities Abs AbsTriangle Dist.
+From Quince.Hierarchy Require Import FinSets Operations Notations Monoid Group OrderedSquares CRingTactic.
+From Quince.Reals Require Import Axioms Inequalities Abs AbsTriangle Dist.
 From Quince.Combinatorics Require Import ListSum.
 From Quince.Algebra Require Import Module.
 From Quince.Analysis Require Import Sqrt.
@@ -77,7 +77,7 @@ Section Norm.
     apply inner_norm_unique; [exact (Rmult_le_pos _ _ (Rabs_pos c) (inner_norm_nonneg v)) |].
     rewrite (inner_scalar_l ip), (inner_scalar_r ip), <- (inner_norm_square v).
     refine (_ @ ap (fun t => t * (inner_norm v * inner_norm v)) (Rabs_square c) @ _);
-      ring_paths.
+      cring_paths.
   Qed.
 
   Lemma inner_norm_neg (v : V) : inner_norm (- v) = inner_norm v.
@@ -88,7 +88,7 @@ Section Norm.
     apply le_of_square_le;
       [exact (Rmult_le_pos _ _ (inner_norm_nonneg u) (inner_norm_nonneg v)) |].
     refine (Rle_rewrite_l (Rabs_square _)^ (Rle_rewrite_r _ (inner_cauchy_schwarz ip u v))).
-    rewrite <- (inner_norm_square u), <- (inner_norm_square v). ring_paths.
+    rewrite <- (inner_norm_square u), <- (inner_norm_square v). cring_paths.
   Qed.
 
   Corollary inner_le_norm (u v : V) : ip u v ≤ inner_norm u * inner_norm v.

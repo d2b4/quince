@@ -23,8 +23,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Notations DependentChoice.
-From Quince.Reals Require Import Axioms Derived Ring Inequalities Abs AbsTriangle.
+From Quince.Hierarchy Require Import Notations DependentChoice CRingTactic.
+From Quince.Reals Require Import Axioms Derived Inequalities Abs AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 From Quince.Topology Require Import Space Compact RealMetric Normal UrysohnStages Urysohn
   RealSpace Subspace.
@@ -37,7 +37,7 @@ Lemma mult_unit_bounds (c t : R) (hc : 0 ≤ c) (t0 : 0 ≤ t) (t1 : t ≤ 1)
 Proof.
   split; [exact (Rmult_le_pos _ _ hc t0) |].
   pose proof (Rmult_le_compat_l _ _ _ hc t1) as l.
-  assert (e : c * 1 = c) by ring_paths. rewrite e in l. exact l.
+  assert (e : c * 1 = c) by cring_paths. rewrite e in l. exact l.
 Qed.
 
 Section TietzeStep.
@@ -96,10 +96,10 @@ Section TietzeStep.
       apply Rabs_le; linarith.
     - destruct p as [x a]. cbn. destruct (Rabs_le_bounds _ _ (hg (x; a))) as [g0 g1].
       destruct (Rle_lt_dec (g (x; a)) (- (c / 3))) as [l | l].
-      + rewrite (phi0 x (tr (a; l))). assert (e : c / 3 * 0 = 0) by ring_paths. rewrite e.
+      + rewrite (phi0 x (tr (a; l))). assert (e : c / 3 * 0 = 0) by cring_paths. rewrite e.
         apply Rabs_le; linarith.
       + destruct (Rle_lt_dec (c / 3) (g (x; a))) as [l' | l'].
-        * rewrite (phi1 x (tr (a; l'))). assert (e : c / 3 * 1 = c / 3) by ring_paths.
+        * rewrite (phi1 x (tr (a; l'))). assert (e : c / 3 * 1 = c / 3) by cring_paths.
           rewrite e. apply Rabs_le; linarith.
         * destruct (mult_unit_bounds _ _ hc3 (fst (bphi x)) (snd (bphi x))) as [t0 t1].
           apply Rabs_le; linarith.

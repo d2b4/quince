@@ -25,8 +25,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Operations Notations Monoid Group OrderedSquares.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
+From Quince.Hierarchy Require Import Operations Notations Monoid Group OrderedSquares CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities.
 From Quince.Algebra Require Import Module Convex.
 From Quince.Analysis Require Import Sequences.
 From Quince.Numbers Require Import Linarith.
@@ -92,7 +92,7 @@ Section Nearest.
     assert (e : ip (x - z) (x - z)
                 = ip (x - y) (x - y) - 2 * ip (x - y) (z - y) + ip (z - y) (z - y)).
     { inner_expand ip. rewrite ?(inner_sym ip y x), ?(inner_sym ip z x), ?(inner_sym ip z y).
-      ring_paths. }
+      cring_paths. }
     pose proof (Rle_of_eq _ _ e^). clear -hz q X. linarith.
   Qed.
 
@@ -107,10 +107,10 @@ Section Nearest.
     assert (hD : 0 < D) by (unfold D; linarith).
     pose proof (Rdiv_pos _ _ he hD) as ht.
     pose proof (Rdiv_pos _ _ (Rmult_lt_0_compat eps (eps + 1) he ltac:(linarith)) hD) as h1.
-    pose proof (Rle_of_eq _ _ (ltac:(unfold D; field_paths; exact (Rlt_Req_neq' _ hD))
+    pose proof (Rle_of_eq _ _ (ltac:(unfold D; cfield_paths; exact (Rlt_neq _ hD))
                                 : eps * (eps + 1) / D = eps - eps / D * q)) as e1.
     pose proof (Rdiv_pos _ _ (ltac:(linarith) : 0 < q + 1) hD) as h2.
-    pose proof (Rle_of_eq _ _ (ltac:(unfold D; field_paths; exact (Rlt_Req_neq' _ hD))
+    pose proof (Rle_of_eq _ _ (ltac:(unfold D; cfield_paths; exact (Rlt_neq _ hD))
                                 : (q + 1) / D = 1 - eps / D)) as e2.
     pose proof (h (eps / D) ht ltac:(linarith)) as k.
     clear -k h1 e1. linarith.
@@ -122,7 +122,7 @@ Section Nearest.
       = ip (x - y) (x - y) - t * (2 * ip (x - y) (z - y)) + t * (t * ip (z - y) (z - y)).
   Proof.
     inner_expand ip. inner_expand ip.
-    rewrite ?(inner_sym ip y x), ?(inner_sym ip z x), ?(inner_sym ip z y). ring_paths.
+    rewrite ?(inner_sym ip y x), ?(inner_sym ip z x), ?(inner_sym ip z y). cring_paths.
   Qed.
 
   (** The variational inequality at each [t] in [(0, 1]]: [y] is no
@@ -136,7 +136,7 @@ Section Nearest.
                   (ly _ (cC z y t cz cy (Rlt_le_incl _ _ ht) ht1))) as hs.
     unfold inner_dist in hs. rewrite !(inner_norm_square ip), inner_segment_expand in hs.
     apply le_of_sub_nonneg. refine (nonneg_of_mult_pos_l t _ ht _).
-    refine (Rle_rewrite_r (ltac:(ring_paths)
+    refine (Rle_rewrite_r (ltac:(cring_paths)
               : t * (t * ip (z - y) (z - y)) - t * (2 * ip (x - y) (z - y))
                 = t * (t * ip (z - y) (z - y) - 2 * ip (x - y) (z - y))) _).
     clear -hs. linarith.

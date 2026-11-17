@@ -35,8 +35,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import FinSets Notations OrderedRing OrderedField DecField Subsets.
-From Quince.Reals Require Import Axioms Derived Ring Inequalities AbsTriangle MinMax Dist.
+From Quince.Hierarchy Require Import FinSets Notations OrderedRing OrderedField DecField Subsets CRingTactic.
+From Quince.Reals Require Import Axioms Derived Inequalities AbsTriangle MinMax Dist.
 From Quince.Numbers Require Import Linarith.
 From Quince.Combinatorics Require Import FiniteTypes FiniteSumRing.
 From Quince.Algebra Require Import FreeModule.
@@ -85,7 +85,7 @@ Section Compare.
     { apply (decfield_div_cancel _). intro p.
       assert (q : 0 < of_nat n + (1 : R)) by linarith.
       rewrite p in q. exact (Rlt_irrefl _ q). }
-    assert (hs2 : of_nat n * s + s = r) by (rewrite <- hs; ring_paths).
+    assert (hs2 : of_nat n * s + s = r) by (rewrite <- hs; cring_paths).
     pose proof (Rmult_le_compat_l _ _ _ hn (Rlt_le_incl _ _ h)).
     rewrite <- hs2. linarith.
   Qed.
@@ -119,7 +119,7 @@ Section Compare.
       exists (Rmin 1 r). refine (Rmin_pos _ _ Rlt_0_1 pr, _).
       intros y b. cbn in b.
       assert (e : x + (y - x) = y).
-      { apply path_forall; intro i. change (x i + (y i - x i) = y i). ring_paths. }
+      { apply path_forall; intro i. change (x i + (y i - x i) = y i). cring_paths. }
       refine (transport (fun z => U z) e (h (y - x) _)).
       assert (eN : inner_norm dot (y - x) = inner_dist dot x y).
       { unfold inner_dist. rewrite <- (minus_sym dot y x). exact (inner_norm_neg dot (x - y)). }
@@ -136,7 +136,7 @@ Section Compare.
       intros [e [pe se]]. exists (e * e). refine (Rmult_lt_0_compat _ _ pe pe, _).
       intros k hk. apply se. cbn.
       assert (ek : x - (x + k) = - k).
-      { apply path_forall; intro i. change (x i - (x i + k i) = - k i). ring_paths. }
+      { apply path_forall; intro i. change (x i - (x i + k i) = - k i). cring_paths. }
       unfold inner_dist. rewrite ek, (inner_norm_neg dot k).
       refine (lt_of_sqr_lt _ _ pe _).
       rewrite (inner_norm_square dot k). exact hk.

@@ -137,7 +137,9 @@ no Stdlib module, and keeps `Reals/Ring` in 9 files for
 likewise (2026-11-17: 80 files had called `ring_paths`, `field_paths` or
 `field_lra`, two `lra_ring` or Stdlib's `ring`), keeping `Reals/Ring` in
 2 files for `R_decidable_paths` and `Rinv_l_left`, and
-`LinearAlgebra/SymmetricIdempotent` calls `cring_paths`; the other layers
+`LinearAlgebra/SymmetricIdempotent` calls `cring_paths`; `Topology/`
+likewise (2026-11-17: 27 files had called `ring_paths`, `field_paths` or
+`field_lra`), and none of its files imports `Reals/Ring`; the other layers
 above `Analysis/` remain);
 (4) delete the
 `Prop` parts of `Reals/Ring`, `Reals/Order`, `Numbers/RationalsTactic`,

@@ -31,8 +31,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import List Notations.
-From Quince.Reals Require Import Axioms Derived Ring Inequalities Abs AbsTriangle MinMax.
+From Quince.Hierarchy Require Import List Notations CRingTactic.
+From Quince.Reals Require Import Axioms Derived Inequalities Abs AbsTriangle MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import FreeModule.
 From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm.
@@ -124,10 +124,10 @@ Proof.
   refine (tr (Rmin 1 dl; (hr, fun y b => _))).
   set (h := - (x + - y)).
   assert (xy : x + h = y)
-    by (apply path_forall; intro j; change (x j + - (x j + - y j) = y j); ring_paths).
+    by (apply path_forall; intro j; change (x j + - (x j + - y j) = y j); cring_paths).
   pose proof (c h) as ch. rewrite xy in ch.
   assert (hh : dot h h = dot (x + - y) (x + - y))
-    by (unfold h; rewrite dot_neg_l, dot_neg_r; ring_paths).
+    by (unfold h; rewrite dot_neg_l, dot_neg_r; cring_paths).
   change (inner_norm dot (x + - y) < Rmin 1 dl) in b.
   pose proof (inner_norm_nonneg dot (x + - y)) as nn.
   pose proof (inner_norm_square dot (x + - y)) as sq.

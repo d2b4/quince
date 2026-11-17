@@ -31,8 +31,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations OrderedSquares Projective.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs.
+From Quince.Hierarchy Require Import Operations Notations OrderedSquares Projective CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs.
 From Quince.Algebra Require Import Module ModuleHom Bilinear.
 From Quince.Analysis Require Import Sqrt.
 From Quince.Numbers Require Import Linarith.
@@ -71,14 +71,14 @@ Section Operator.
       destruct (inner_norm_nonneg ip (form_op w)) as [l | e].
       - apply le_of_sub_nonneg. refine (nonneg_of_mult_pos_l n _ l _).
         refine (Rle_rewrite_r (_ : m * s * n - n * n = _) (sub_nonneg_of_le _ _ _));
-          [ring_paths |].
-        refine (Rle_rewrite_r (_ : m * s * n = _) h). ring_paths.
+          [cring_paths |].
+        refine (Rle_rewrite_r (_ : m * s * n = _) h). cring_paths.
       - exact (transport (fun t => t ≤ m * s) e
                  (Rmult_le_pos _ _ (fst bm) (inner_norm_nonneg ip w))). }
     rewrite <- (inner_norm_square ip (form_op w)), <- (inner_norm_square ip w). fold n s.
     refine (Rle_rewrite_r (_ : (m * s) * (m * s) = _)
               (square_le _ _ (inner_norm_nonneg ip _) hn)).
-    unfold s. ring_paths.
+    unfold s. cring_paths.
   Qed.
 
 End Operator.
@@ -89,7 +89,7 @@ Lemma sqrt_lt_1 (x : R) (h0 : 0 ≤ x) (h1 : x < 1) : sqrt x < 1.
 Proof.
   destruct (Rle_lt_dec 1 (sqrt x)) as [l | l]; [| exact l].
   pose proof (square_le 1 (sqrt x) (Rlt_le_incl _ _ Rlt_0_1) l) as h.
-  rewrite (sqrt_sqrt x h0) in h. assert (e : (1 : R) * 1 = 1) by ring_paths. rewrite e in h.
+  rewrite (sqrt_sqrt x h0) in h. assert (e : (1 : R) * 1 = 1) by cring_paths. rewrite e in h.
   apply Empty_rec. refine (Rlt_irrefl x _). linarith.
 Qed.
 
@@ -104,7 +104,7 @@ Proof.
   pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ (Rmult_lt_0_compat _ _ hrho hrho))
                 (square_le m M hm hmM)) as h.
   assert (e : 1 - 2 * rho * al + rho * rho * (M * M) = 1 - al * al / (M * M)).
-  { unfold rho. field_paths. exact (Rlt_Req_neq' _ hM). }
+  { unfold rho. cfield_paths. exact (Rlt_neq _ hM). }
   pose proof (Rle_of_eq _ _ e). linarith.
 Qed.
 
@@ -114,7 +114,7 @@ Proof.
   apply le_of_sub_nonneg. refine (nonneg_of_mult_pos_l (M * M) _ (Rmult_lt_0_compat _ _ hM hM) _).
   pose proof (square_le al M (Rlt_le_incl _ _ hal) haM) as sq.
   refine (Rle_rewrite_r (_ : M * M - al * al = _) _).
-  - field_paths. exact (Rlt_Req_neq' _ hM).
+  - cfield_paths. exact (Rlt_neq _ hM).
   - linarith.
 Qed.
 
@@ -158,10 +158,10 @@ Section LaxMilgram.
                  = ip w w - 2 * (rho * a w w) + rho * (rho * ip (A w) (A w))).
     { rewrite (inner_minus_self ip), (inner_scalar_r ip), (inner_scalar_l ip), (inner_scalar_r ip),
         (inner_sym ip w (A w)).
-      unfold A. rewrite <- (form_op_spec ip a m bm w w). ring_paths. }
+      unfold A. rewrite <- (form_op_spec ip a m bm w w). cring_paths. }
     rewrite eL.
     refine (Rle_rewrite_r (_ : ip w w - 2 * (rho * (al * ip w w))
-                               + rho * (rho * (m * m * ip w w)) = _) _); [ring_paths |].
+                               + rho * (rho * (m * m * ip w w)) = _) _); [cring_paths |].
     unfold A in *. linarith.
   Qed.
 
@@ -173,12 +173,12 @@ Section LaxMilgram.
     assert (eT : forall u v, (u - scalar rho (A u - z)) - (v - scalar rho (A v - z))
                              = (u - v) - scalar rho (A (u - v))).
     { intros u v. apply (inner_ext ip). intro y. unfold A. rewrite (form_op_minus ip a m bm).
-      inner_expand ip. inner_expand ip. unfold A in *. inner_expand ip. ring_paths. }
+      inner_expand ip. inner_expand ip. unfold A in *. inner_expand ip. cring_paths. }
     refine (Build_IsContraction _ _ _ _ hk hk1 (fun u v => _)).
     apply le_of_square_le; [exact (Rmult_le_pos _ _ hk (dist_nonneg _ u v)) |].
     unfold inner_dist. cbv beta. rewrite eT, !(inner_norm_square ip).
     refine (Rle_rewrite_r (_ : k * k * ip (u - v) (u - v) = _) _).
-    { rewrite <- (inner_norm_square ip (u - v)). ring_paths. }
+    { rewrite <- (inner_norm_square ip (u - v)). cring_paths. }
     refine (Rle_trans _ _ _ (contraction_estimate rho (Rlt_le_incl _ _ hrho) (u - v)) _).
     exact (Rmult_le_compat_r _ _ _ (inner_self_nonneg ip _) hc).
   Qed.
@@ -195,8 +195,8 @@ Section LaxMilgram.
     { pose proof (Rle_of_eq _ _ e). pose proof (Rle_of_eq _ _ e^).
       apply Rle_antisym; linarith. }
     assert (e4 : ip (A u) v = ip z v + / rho * (rho * (ip (A u) v + - ip z v))).
-    { field_paths. exact (Rlt_Req_neq' _ hrho). }
-    rewrite e3 in e4. refine (e4 @ _). ring_paths.
+    { cfield_paths. exact (Rlt_neq _ hrho). }
+    rewrite e3 in e4. refine (e4 @ _). cring_paths.
   Qed.
 
   Theorem lax_milgram (f : V -> R) `{!IsModuleHom (R := R) f} (bf : IsBounded ip f)

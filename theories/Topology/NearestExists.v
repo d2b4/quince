@@ -36,8 +36,8 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle
   Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations OrderedSquares Projective.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Archimedean.
+From Quince.Hierarchy Require Import Operations Notations OrderedSquares Projective CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Archimedean.
 From Quince.Algebra Require Import Module Convex.
 From Quince.Numbers Require Import Linarith.
 From Quince.LinearAlgebra Require Import InnerProduct.
@@ -68,12 +68,12 @@ Section Approx.
     pose proof (Rmult_le_compat_l _ _ _ ha ha1) as ha2.
     pose proof (Rmult_le_compat_l _ _ _ hb hb1) as hb2.
     pose proof (Rle_of_eq _ _ m) as ma. pose proof (Rle_of_eq _ _ m^) as mb.
-    pose proof (Rle_of_eq _ _ (ltac:(ring_paths) : (rho + a) * (rho + a) = rho * rho + 2 * (rho * a) + a * a))
+    pose proof (Rle_of_eq _ _ (ltac:(cring_paths) : (rho + a) * (rho + a) = rho * rho + 2 * (rho * a) + a * a))
       as ea.
-    pose proof (Rle_of_eq _ _ (ltac:(ring_paths) : (rho + b) * (rho + b) = rho * rho + 2 * (rho * b) + b * b))
+    pose proof (Rle_of_eq _ _ (ltac:(cring_paths) : (rho + b) * (rho + b) = rho * rho + 2 * (rho * b) + b * b))
       as eb.
     refine (Rle_rewrite_r (_ : 2 * 2 * (rho * a) + 2 * 2 * (rho * b) + 2 * a + 2 * b = _) _).
-    - ring_paths.
+    - cring_paths.
     - clear -ma mb hm hz hz' ha2 hb2 ea eb. linarith.
   Qed.
 
@@ -91,7 +91,7 @@ Section Approx.
     refine (Rlt_rewrite_r (_ : (2 * 2 * rho + 2) * (2 * (e * e / (2 * (2 * 2 * rho + 2))))
                                  = e * e)
               (Rmult_lt_compat_l _ _ _ hK _)).
-    - field_paths. split; [exact (Rlt_Req_neq' _ hK) | exact (Rlt_Req_neq' _ Rlt_0_2)].
+    - cfield_paths. repeat split; first [exact (Rlt_neq _ hK) | exact (Rlt_neq _ Rlt_0_2)].
     - pose proof (hN m hm). pose proof (hN n hn). linarith.
   Qed.
 

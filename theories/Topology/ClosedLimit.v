@@ -26,8 +26,8 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle
   Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Notations Subsets Projective.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Archimedean.
+From Quince.Hierarchy Require Import Notations Subsets Projective CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Archimedean.
 From Quince.Analysis Require Import Sequences.
 From Quince.Numbers Require Import Linarith.
 From Quince.Topology Require Import Space FilterConstructions FilterLimit Metric MetricLimit
@@ -44,7 +44,7 @@ Lemma Rinv_INR_S_le_1 (n : nat) : / INR (S n) ≤ 1.
 Proof.
   pose proof (INR_le 0 n (leq_zero_l n)) as h. change (0 ≤ INR n) in h.
   refine (Rle_rewrite_r (_ : / 1 = 1) (Rinv_le_contravar 1 (INR (S n)) Rlt_0_1 _)).
-  - field_paths. exact (Rlt_Req_neq' _ Rlt_0_1).
+  - cfield_paths.
   - change (1 ≤ 1 + INR n). linarith.
 Qed.
 

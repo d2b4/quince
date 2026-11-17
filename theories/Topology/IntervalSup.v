@@ -18,8 +18,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Notations.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Completeness.
+From Quince.Hierarchy Require Import Notations CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle Completeness.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import ExtremeValue.
 Local Open Scope hierarchy_scope.
@@ -102,15 +102,15 @@ Section IntervalSup.
       exact (Rmult_le_compat_l _ _ _ (Rabs_pos c) (sup_abs_ge f a b hab hf x x1 x2)).
     - destruct (Rle_lt_dec (Rabs c) 0) as [l | p].
       + assert (e : Rabs c = 0) by exact (Rle_antisym _ _ l (Rabs_pos c)).
-        rewrite e. refine (Rle_rewrite_l _ (sup_abs_nonneg _ a b hab hcf)). ring_paths.
+        rewrite e. refine (Rle_rewrite_l _ (sup_abs_nonneg _ a b hab hcf)). cring_paths.
       + set (S := sup_abs (fun x => c * f x) a b hab hcf).
-        assert (eS : S / Rabs c * Rabs c = S) by (field_paths; exact (Rlt_Req_neq' _ p)).
+        assert (eS : S / Rabs c * Rabs c = S) by (cfield_paths; exact (Rlt_neq _ p)).
         assert (B : sup_abs f a b hab hf ≤ S / Rabs c).
         { apply sup_abs_le. intros x x1 x2. apply (Rmult_le_reg_r _ _ _ p).
           rewrite eS. refine (Rle_rewrite_l _ (sup_abs_ge _ a b hab hcf x x1 x2)).
-          cbn beta. rewrite Rabs_mult. ring_paths. }
+          cbn beta. rewrite Rabs_mult. cring_paths. }
         refine (Rle_rewrite_l _ (Rle_rewrite_r eS (Rmult_le_compat_r _ _ _ (Rabs_pos c) B))).
-        ring_paths.
+        cring_paths.
   Qed.
 
 End IntervalSup.

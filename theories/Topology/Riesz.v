@@ -36,8 +36,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations OrderedRing Projective.
-From Quince.Reals Require Import Axioms Derived Ring Order Abs.
+From Quince.Hierarchy Require Import Operations Notations OrderedRing Projective CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Abs.
 From Quince.Algebra Require Import Module ModuleHom.
 From Quince.Numbers Require Import Linarith.
 From Quince.LinearAlgebra Require Import InnerProduct.
@@ -96,8 +96,8 @@ Section Representer.
   Proof.
     pose (t := f x / f w).
     assert (kv : f (x - scalar t w) = 0).
-    { rewrite (modulehom_minus f), (modulehom_scalar f). unfold t, scalar, scalar_self. field_paths.
-      exact (fun r => match nw (Req_paths _ _ r) with end). }
+    { rewrite (modulehom_minus f), (modulehom_scalar f). unfold t, scalar, scalar_self. cfield_paths.
+      exact nw. }
     pose proof (pw _ kv) as e.
     rewrite (inner_plus_r ip), (inner_neg_r ip), (inner_scalar_r ip) in e.
     pose proof (Rle_of_eq _ _ e). pose proof (Rle_of_eq _ _ e^).
@@ -109,9 +109,8 @@ Section Representer.
     (nw : f w <> 0)
     : forall x : V, f x = ip (scalar (f w / ip w w) w) x.
   Proof.
-    intro x. rewrite (inner_scalar_l ip), (inner_perp_kernel w pw nw x). field_paths.
-    split; [exact (fun r => match nw (Req_paths _ _ r) with end) |].
-    exact (Rlt_Req_neq' _ (inner_self_pos_of_value w nw)).
+    intro x. rewrite (inner_scalar_l ip), (inner_perp_kernel w pw nw x). cfield_paths.
+    repeat split; first [exact nw | exact (Rlt_neq _ (inner_self_pos_of_value w nw))].
   Qed.
 
 End Representer.
@@ -132,7 +131,7 @@ Section Riesz.
     split.
     - rewrite (modulehom_minus f).
       rewrite (ortho_proj_mem ip (kernel_hprop f) (closed_kernel ip f bf) x0 : f _ = 0).
-      ring_paths.
+      cring_paths.
     - exact (ortho_proj_perp ip (kernel_hprop f) (closed_kernel ip f bf) x0).
   Qed.
 

@@ -22,8 +22,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics.
-From Quince.Hierarchy Require Import Notations.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Dist.
+From Quince.Hierarchy Require Import Notations CFieldTactic.
+From Quince.Reals Require Import Axioms Order Inequalities Dist.
 From Quince.Analysis Require Import Continuity Reciprocal.
 From Quince.Topology Require Import Space FilterLimit Metric MetricLimit RealMetric RealContinuous.
 
@@ -61,7 +61,7 @@ Section RealContinuousMult.
   Proof.
     assert (e : (fun x => / 2 * ((f x + g x) * (f x + g x) - f x * f x - g x * g x))
                 = (fun x => f x * g x)).
-    { apply path_forall. intro x. field_paths. exact (Rlt_Req_neq' _ Rlt_0_2). }
+    { apply path_forall. intro x. cfield_paths. exact (Rlt_neq _ Rlt_0_2). }
     rewrite <- e. apply (continuous_real_scal d).
     repeat apply (continuous_real_minus d); apply continuous_real_sq; try assumption.
     exact (continuous_real_plus d f g cf cg).

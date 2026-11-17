@@ -97,7 +97,13 @@ is written and when to add one.
   * t`). Rewrite products of denominators into one form first, or prove the
   identity in steps, each `cfield_paths` over few denominators, joined by
   `cring_paths`. Find the call with truncated copies under `timeout`, not by
-  rebuilding the file (2026-11-17).
+  rebuilding the file (2026-11-17). Many copies of one denominator also do
+  it: an expanded inner product with twelve `1 / 2` factors
+  (`Topology/Parallelogram`'s `midpoint_identity`) ran past 50 s even with
+  its atoms generalized. State it over a variable `h` with `2 * h = 1`,
+  prove `LHS = RHS + (2 * h - 1) * Q` by `cring_paths`, then `rewrite` the
+  hypothesis and `cring_paths` again; apply that at `h := 1 / 2`
+  (2026-11-17).
 - A tactic that reifies a goal whose operation instances are still evars, as
   in a cast `(ltac:(cring_paths) : T)`, failing with "Unable to unify `R_inv
   n`" or leaving a `rewrite` with "Found no subterm matching": since an

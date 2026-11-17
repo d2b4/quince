@@ -31,8 +31,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Truncations.Core.
-From Quince.Hierarchy Require Import Notations Subsets.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Dist MinMax.
+From Quince.Hierarchy Require Import Notations Subsets CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle Dist MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Topology Require Import Space Metric MetricLimit RealMetric Compact MetricCompact.
 
@@ -84,7 +84,7 @@ Section RealContinuous.
   Lemma continuous_real_const (c : R) : IsContinuous (fun _ : X => c).
   Proof.
     apply (snd (continuous_real_iff _)). intros x e p. refine (tr (1; (Rlt_0_1, fun y _ => _))).
-    assert (e1 : c - c = 0) by ring_paths. rewrite e1, Rabs_R0. exact p.
+    assert (e1 : c - c = 0) by cring_paths. rewrite e1, Rabs_R0. exact p.
   Qed.
 
   Lemma continuous_real_plus (f g : X -> R) (cf : IsContinuous f) (cg : IsContinuous g)
@@ -97,7 +97,7 @@ Section RealContinuous.
     strip_truncations. destruct h as [r [q h]]. refine (tr (r; (q, fun y b => _))).
     destruct (h y b) as [h1 h2].
     pose proof (Rabs_triang (f y - f x) (g y - g x)) as t.
-    assert (e1 : f y + g y - (f x + g x) = f y - f x + (g y - g x)) by ring_paths.
+    assert (e1 : f y + g y - (f x + g x) = f y - f x + (g y - g x)) by cring_paths.
     rewrite e1. linarith.
   Qed.
 
@@ -106,7 +106,7 @@ Section RealContinuous.
     apply (snd (continuous_real_iff _)). intros x e p.
     pose proof (fst (continuous_real_iff f) cf x e p) as h. strip_truncations.
     destruct h as [r [q h]]. refine (tr (r; (q, fun y b => _))).
-    assert (e1 : - f y - - f x = - (f y - f x)) by ring_paths.
+    assert (e1 : - f y - - f x = - (f y - f x)) by cring_paths.
     rewrite e1, Rabs_Ropp. exact (h y b).
   Qed.
 
@@ -122,10 +122,10 @@ Section RealContinuous.
     pose proof (fst (continuous_real_iff f) cf x (e / (Rabs c + 1)) (Rdiv_pos _ _ p k)) as h.
     strip_truncations. destruct h as [r [q h]]. refine (tr (r; (q, fun y b => _))).
     pose proof (Rmult_lt_compat_l _ _ _ k (h y b)) as h1.
-    assert (e1 : (Rabs c + 1) * (e / (Rabs c + 1)) = e) by (field_paths; exact (Rlt_Req_neq' _ k)).
+    assert (e1 : (Rabs c + 1) * (e / (Rabs c + 1)) = e) by (cfield_paths; exact (Rlt_neq _ k)).
     assert (e2 : (Rabs c + 1) * Rabs (f y - f x) = Rabs c * Rabs (f y - f x) + Rabs (f y - f x))
-      by ring_paths.
-    assert (e3 : c * f y - c * f x = c * (f y - f x)) by ring_paths.
+      by cring_paths.
+    assert (e3 : c * f y - c * f x = c * (f y - f x)) by cring_paths.
     rewrite e1, e2 in h1. rewrite e3, Rabs_mult. pose proof (Rabs_pos (f y - f x)). linarith.
   Qed.
 

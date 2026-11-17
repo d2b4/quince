@@ -30,8 +30,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Truncations.Core.
-From Quince.Hierarchy Require Import Operations Notations Monoid Group OrderedRing.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Dist.
+From Quince.Hierarchy Require Import Operations Notations Monoid Group OrderedRing CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle Dist.
 From Quince.Algebra Require Import KernelImage Module ModuleHom Submodule.
 From Quince.Numbers Require Import Linarith.
 From Quince.LinearAlgebra Require Import InnerProduct.
@@ -40,9 +40,9 @@ From Quince.Topology Require Import Space FilterLimit Metric MetricLimit RealMet
 
 Local Open Scope hierarchy_scope.
 
-(** Side conditions of [field_paths] from positivity hypotheses. *)
+(** Side conditions of [cfield_paths] from positivity hypotheses. *)
 Ltac nonzero :=
-  repeat split; first [apply Rlt_Req_neq'; assumption | exact (Rlt_Req_neq' _ Rlt_0_2)].
+  repeat split; first [apply Rlt_neq; assumption | exact (Rlt_neq _ Rlt_0_2)].
 
 (** A small bound used twice below. *)
 Lemma mult_lt_of_lt_div (c a d : R) (hc : 0 ≤ c) (ha : 0 < a) (hd : d < a / (c + 1))
@@ -52,7 +52,7 @@ Proof.
   pose proof (Rmult_le_compat_l _ _ _ hc (Rlt_le_incl _ _ hd)) as h.
   pose proof (Rdiv_pos _ _ ha h1) as h2.
   assert (e : c * (a / (c + 1)) = a - a / (c + 1))
-    by (field_paths; exact (Rlt_Req_neq' _ h1)).
+    by (cfield_paths; exact (Rlt_neq _ h1)).
   rewrite e in h. linarith.
 Qed.
 
@@ -122,21 +122,21 @@ Section Functional.
         rewrite (monoid_unit_l (op := plus) (- scalar t v)).
         rewrite (inner_norm_neg ip), (inner_norm_scalar ip), (Rabs_pos_eq t (Rlt_le_incl _ _ ht)).
         assert (e0 : t * inner_norm ip v = r / 2)
-          by (unfold t; field_paths; nonzero).
+          by (unfold t; cfield_paths; nonzero).
         rewrite e0.
         pose proof (Rdiv_pos _ _ hr Rlt_0_2). linarith. }
       pose proof (h (scalar t v) hy) as hv.
       unfold Rdist in hv. rewrite (modulehom_zero f), (modulehom_scalar f) in hv. unfold scalar, scalar_self in hv.
-      assert (e1 : 0 - t * f v = - (t * f v)) by ring_paths. rewrite e1 in hv.
+      assert (e1 : 0 - t * f v = - (t * f v)) by cring_paths. rewrite e1 in hv.
       rewrite Rabs_Ropp, Rabs_mult, (Rabs_pos_eq t (Rlt_le_incl _ _ ht)) in hv.
       refine (Rle_rewrite_l (_ : 2 * inner_norm ip v / r * (t * Rabs (f v)) = _)
                 (Rle_rewrite_r (_ : 2 * inner_norm ip v / r * 1 = _)
                    (Rmult_le_compat_l _ _ _ _ (Rlt_le_incl _ _ hv)))).
-      + unfold t. field_paths. nonzero.
-      + field_paths. nonzero.
+      + unfold t. cfield_paths. nonzero.
+      + cfield_paths. nonzero.
       + exact (Rlt_le_incl _ _ (Rdiv_pos _ _ (Rmult_lt_0_compat _ _ Rlt_0_2 l) hr)).
     - rewrite (inner_norm_zero_eq ip v e^), (modulehom_zero f), Rabs_R0.
-      refine (Rle_rewrite_r (_ : 0 = _) (Rle_refl 0)). rewrite (inner_norm_zero ip). ring_paths.
+      refine (Rle_rewrite_r (_ : 0 = _) (Rle_refl 0)). rewrite (inner_norm_zero ip). cring_paths.
     - elim (Rlt_not_le _ _ g (inner_norm_nonneg ip v)).
   Qed.
 
@@ -163,7 +163,7 @@ Section Inner.
   Lemma inner_ext (u v : V) (h : forall y, ip u y = ip v y) : u = v.
   Proof.
     apply (group_eq_of_op_inv (op := plus)). apply (inner_self_zero ip).
-    rewrite (inner_plus_l ip), (inner_neg_l ip), (h (u - v)). ring_paths.
+    rewrite (inner_plus_l ip), (inner_neg_l ip), (h (u - v)). cring_paths.
   Qed.
 
 End Inner.

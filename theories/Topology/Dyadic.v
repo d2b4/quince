@@ -22,9 +22,9 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Notations.
+From Quince.Hierarchy Require Import Notations CRingTactic CFieldTactic.
 From Quince.Combinatorics Require Import NatDouble.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Archimedean.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Archimedean.
 From Quince.Analysis Require Import HalfPow.
 From Quince.Numbers Require Import Linarith.
 
@@ -45,13 +45,13 @@ Example dyadic_three_quarters : dyadic 3 2 = INR 3 * (1 / 2 / 2) := idpath.
 Lemma INR_double (k : nat) : INR (nat_double k) = 2 * INR k.
 Proof.
   induction k as [| k IH].
-  - cbn. ring_paths.
-  - change (1 + (1 + INR (nat_double k)) = 2 * (1 + INR k)). rewrite IH. ring_paths.
+  - cbn. cring_paths.
+  - change (1 + (1 + INR (nat_double k)) = 2 * (1 + INR k)). rewrite IH. cring_paths.
 Qed.
 
 Lemma dyadic_double (k n : nat) : dyadic (nat_double k) (S n) = dyadic k n.
 Proof.
-  unfold dyadic. cbn. rewrite INR_double. field_paths. exact (Rlt_Req_neq' _ Rlt_0_2).
+  unfold dyadic. cbn. rewrite INR_double. cfield_paths. exact (Rlt_neq _ Rlt_0_2).
 Qed.
 
 Lemma dyadic_iter (j k n : nat) : dyadic (double_iter j k) (j + n) = dyadic k n.
@@ -62,12 +62,12 @@ Qed.
 Lemma dyadic_pow2 (n : nat) : dyadic (nat_pow 2 n) n = 1.
 Proof.
   induction n as [| n IH].
-  - unfold dyadic. cbn. ring_paths.
+  - unfold dyadic. cbn. cring_paths.
   - exact (ap (fun k => dyadic k (S n)) (nat_pow_two_succ n) @ dyadic_double _ _ @ IH).
 Qed.
 
 Lemma dyadic_S (k n : nat) : dyadic (S k) n = dyadic k n + half_pow n.
-Proof. unfold dyadic. cbn. ring_paths. Qed.
+Proof. unfold dyadic. cbn. cring_paths. Qed.
 
 Lemma dyadic_nonneg (k n : nat) : 0 ≤ dyadic k n.
 Proof. exact (Rmult_le_pos _ _ (INR_nonneg k) (Rlt_le_incl _ _ (half_pow_pos n))). Qed.
@@ -85,7 +85,7 @@ Lemma dyadic_search (a : R) (ha : 0 ≤ a) (n M : nat) (hM : a < dyadic M n)
   : {k : nat & (dyadic k n ≤ a) * (a < dyadic (S k) n)}%type.
 Proof.
   induction M as [| M IH].
-  - assert (z : dyadic 0 n = 0) by (unfold dyadic; cbn; ring_paths). rewrite z in hM.
+  - assert (z : dyadic 0 n = 0) by (unfold dyadic; cbn; cring_paths). rewrite z in hM.
     elim (Rlt_not_le _ _ hM ha).
   - destruct (Rle_lt_dec (dyadic M n) a) as [le | lt]; [exact (M; (le, hM)) | exact (IH lt)].
 Qed.
@@ -98,7 +98,7 @@ Proof.
   assert (hM' : a < dyadic M n).
   { pose proof (Rmult_lt_compat_r _ _ _ (half_pow_pos n) hM) as c.
     assert (r : a * INR (nat_pow 2 n) * half_pow n = a * dyadic (nat_pow 2 n) n)
-      by (unfold dyadic; ring_paths).
+      by (unfold dyadic; cring_paths).
     rewrite r, dyadic_pow2 in c. unfold dyadic. linarith. }
   destruct (dyadic_search a ha n M hM') as [k [le lt]].
   refine (tr (S k; (lt, _))). rewrite dyadic_S. linarith.

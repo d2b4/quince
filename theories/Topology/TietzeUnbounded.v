@@ -28,8 +28,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Notations DependentChoice.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Dist.
+From Quince.Hierarchy Require Import Notations DependentChoice CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle Dist.
 From Quince.Numbers Require Import Linarith.
 From Quince.Topology Require Import Space Compact Metric RealMetric Normal UrysohnStages Urysohn
   RealSpace RealSpaceMult Subspace Tietze.
@@ -54,7 +54,7 @@ Lemma squash_compl (t : R) : 1 - Rabs (squash t) = / (1 + Rabs t).
 Proof.
   pose proof (squash_denom_pos t) as d.
   unfold squash. rewrite Rabs_mult, (Rabs_pos_eq (/ _) (Rlt_le_incl _ _ (Rinv_pos _ d))).
-  field_paths. exact (Rlt_Req_neq' _ d).
+  cfield_paths. exact (Rlt_neq _ d).
 Qed.
 
 Lemma squash_lt_one (t : R) : Rabs (squash t) < 1.
@@ -66,7 +66,7 @@ Lemma unsquash_squash (t : R) : unsquash (squash t) = t.
 Proof.
   pose proof (squash_denom_pos t) as d.
   unfold unsquash. rewrite squash_compl. unfold squash.
-  field_paths. split; [exact (Rlt_Req_neq' _ d) | exact (Rlt_Req_neq' _ Rlt_0_1)].
+  cfield_paths. exact (Rlt_neq _ d).
 Qed.
 
 Section Squash.
@@ -121,11 +121,11 @@ Section TietzeUnbounded.
     assert (bd : forall x, Rabs (k x * g1 x) < 1).
     { intros x. rewrite Rabs_mult, (Rabs_pos_eq (k x) (fst (bk x))).
       destruct (Rle_lt_dec 1 (Rabs (g1 x))) as [l | l].
-      - rewrite (k0 x l). assert (z : 0 * Rabs (g1 x) = 0) by ring_paths. rewrite z. linarith.
+      - rewrite (k0 x l). assert (z : 0 * Rabs (g1 x) = 0) by cring_paths. rewrite z. linarith.
       - pose proof (Rmult_le_compat_r _ _ _ (Rabs_pos (g1 x)) (snd (bk x))) as m.
-        assert (e1x : 1 * Rabs (g1 x) = Rabs (g1 x)) by ring_paths. rewrite e1x in m. linarith. }
+        assert (e1x : 1 * Rabs (g1 x) = Rabs (g1 x)) by cring_paths. rewrite e1x in m. linarith. }
     assert (eq : forall p, k p.1 * g1 p.1 = g p).
-    { intros p. rewrite (k1 p.1 p.2), (e1 p). ring_paths. }
+    { intros p. rewrite (k1 p.1 p.2), (e1 p). cring_paths. }
     exact (tr ((fun x => k x * g1 x); ((continuous_space_mult k g1 ck c1, bd), eq))).
   Qed.
 
