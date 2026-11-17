@@ -105,6 +105,7 @@ arguments are given (2026-10-30):
   (lemma ...)^)` through a restricted tube: split with `refine (_ @ _)`
   and give the restricted problem, `genel_restrict (cube_lift h) x`,
   `tube_restrict h t` (2026-10-29).
-- A line equal to `genel_restrict h x` only pointwise needs no congruence
-  lemmas: state the lemma at any `x'` with a pointwise path, then
-  `path_forall` twice and `destruct` (2026-10-29).
+- `genel_restrict h x` equal to a line only pointwise, with congruence
+  lemmas seeming needed to rewrite under it: none is; state the lemma at
+  any `x'` with a pointwise path, then `path_forall` twice and `destruct`
+  (2026-10-29).
