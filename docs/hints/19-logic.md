@@ -1491,6 +1491,19 @@ must also be `Δ₁`, which for an equation of closed terms needs Q to
 evaluate closed terms to numerals and refute distinct numerals; that
 is not yet in the library (only `q_refl` and `q_succ_neq_zero`).
 
+**Landed** (2026-11-17): (e3a2), as `Logic/SigmaCompletenessFull`
+(`iprv`, `nsat_q_axiom`, `robinson_sound_intu`, `delta1i`, `sigma1i`,
+`delta1_of_delta1i`, `sigma1i_complete`, `sigma1i_complete_closed`,
+`sigma1_complete_delta1i`, `nat_stable_lem`, `sigma1_complete_lem`).
+Definition 23 is read per flavour: with `⊢` intuitionistic, Q's
+derivations hold in ℕ untranslated, and the paper's proof goes through
+with no hypothesis. With `⊢` classical, Fact 33 is proved for every
+closed `sigma1` formula under `ExcludedMiddle`, through `tsat_ggn`. Not
+attempted: the classical flavour with no hypothesis at all; it asks
+truth in ℕ to give truth of `ggn ψ` for the matrix, which for a matrix
+with `→` or `∀` is a double-negation shift. Pages 30:10 and 30:12
+rendered.
+
 **Split again** (2026-10-31): (e3b) into (e3b1), Q on open formulas
 and closed equations `Δ₁`, and (e3b2), Lemma 32 itself.
 

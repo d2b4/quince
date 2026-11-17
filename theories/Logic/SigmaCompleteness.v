@@ -10,7 +10,8 @@
     through [ggn] ([robinson_sound_ggn]), and constructively [ψ] need
     not imply [ggn ψ] in ℕ; that is the stability hypothesis. The
     witnesses are taken one quantifier at a time, so Lemma 32 is not
-    used.
+    used. Fact 33 for every closed [Σ₁] formula, intuitionistically and
+    classically under excluded middle, is in [Logic/SigmaCompletenessFull].
 
     Original, following Kirst and Peters, "Gödel's theorem without
     tears: essential incompleteness in synthetic computability", CSL
