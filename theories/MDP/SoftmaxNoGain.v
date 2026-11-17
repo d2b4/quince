@@ -30,10 +30,10 @@
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core
   ExcludedMiddle.
-From Quince.Hierarchy Require Import List Notations.
+From Quince.Hierarchy Require Import List Notations CRingTactic.
 From Quince.Combinatorics Require Import FiniteTypes ListSum ListSumMap
   FiniteSum.
-From Quince.Reals Require Import Axioms Derived Ring Inequalities.
+From Quince.Reals Require Import Axioms Derived Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import MonotoneConvergence.
 From Quince.MDP Require Import Pmf StochasticPolicy SoftmaxPolicy
@@ -78,11 +78,11 @@ Section NoGain.
                  = list_sum (list_map (fun b => w b * th k x b) (acts x))
                    + η * list_sum (list_map (fun b => w b * g k x b) (acts x))).
     { rewrite <- list_sum_map_mult_l, <- list_sum_map_plus. apply list_sum_map_ext. intros b _.
-      rewrite (iter_succ t reward acts ne γ hγ0 hγ1 μ η θ1 k x b). ring_paths. }
+      rewrite (iter_succ t reward acts ne γ hγ0 hγ1 μ η θ1 k x b). cring_paths. }
     assert (e2 : list_sum (list_map (fun b => w b * g k x b) (acts x)) = 0 - d k x * Sr).
     { rewrite <- (grad_sum_zero t reward acts ne γ hγ0 hγ1 μ η θ1 k x).
       unfold Sr. rewrite <- list_sum_map_mult_l, <- list_sum_map_minus.
-      apply list_sum_map_ext. intros b _. unfold SoftmaxGradient.softmax_grad. ring_paths. }
+      apply list_sum_map_ext. intros b _. unfold SoftmaxGradient.softmax_grad. cring_paths. }
     rewrite e1, e2.
     pose proof (Rmult_le_pos _ _ (fst (visits_bounds t acts ne γ hγ0 hγ1 μ hμ0 hμ1 (th k) x))
                   (hK k hk)) as h1.

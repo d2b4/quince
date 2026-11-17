@@ -28,8 +28,8 @@
     docs/sources/licenses/FormalML.md. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Notations.
-From Quince.Reals Require Import Axioms Derived Ring Inequalities MinMax.
+From Quince.Hierarchy Require Import Notations CRingTactic.
+From Quince.Reals Require Import Axioms Derived Inequalities MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel
   MeasurableReal IndicatorReal.
@@ -71,8 +71,8 @@ Section Scale.
     destruct (Rle_lt_dec (Rmax (runmax t) (m (S t))) ((1 + eps) * scale t)) as [l | l];
       [exact IH |].
     pose proof (Rmult_le_compat_l eps _ _ heps (Rle_trans _ _ _ hG0 IH)).
-    assert (e : eps * 0 = 0) by ring_paths. rewrite e in X.
-    assert (e2 : (1 + eps) * scale t = scale t + eps * scale t) by ring_paths. rewrite e2 in l.
+    assert (e : eps * 0 = 0) by cring_paths. rewrite e in X.
+    assert (e2 : (1 + eps) * scale t = scale t + eps * scale t) by cring_paths. rewrite e2 in l.
     linarith.
   Qed.
 
@@ -81,16 +81,16 @@ Section Scale.
     simpl. destruct (Rle_lt_dec (Rmax (runmax t) (m (S t))) ((1 + eps) * scale t)) as [l | l];
       [exact (Rle_refl _) |].
     pose proof (Rmult_le_compat_l eps _ _ heps (Rle_trans _ _ _ hG0 (scale_ge t))).
-    assert (e : eps * 0 = 0) by ring_paths. rewrite e in X.
-    assert (e2 : (1 + eps) * scale t = scale t + eps * scale t) by ring_paths. rewrite e2 in l.
+    assert (e : eps * 0 = 0) by cring_paths. rewrite e in X.
+    assert (e2 : (1 + eps) * scale t = scale t + eps * scale t) by cring_paths. rewrite e2 in l.
     linarith.
   Qed.
 
   Lemma runmax_le_scale (t : nat) : runmax t ≤ (1 + eps) * scale t.
   Proof.
     pose proof (Rmult_le_compat_l eps _ _ heps (Rle_trans _ _ _ hG0 (scale_ge t))).
-    assert (e : eps * 0 = 0) by ring_paths. rewrite e in X.
-    assert (e2 : (1 + eps) * scale t = scale t + eps * scale t) by ring_paths. rewrite e2.
+    assert (e : eps * 0 = 0) by cring_paths. rewrite e in X.
+    assert (e2 : (1 + eps) * scale t = scale t + eps * scale t) by cring_paths. rewrite e2.
     destruct t as [| t].
     - pose proof (Rmax_l (runmax 0%nat) G0) as h0. change (runmax 0%nat ≤ scale 0%nat) in h0.
       linarith.
@@ -154,15 +154,15 @@ Section Adapted.
         change (0 < runmax (fun s => m s x) (S t) - (1 + eps) * scale (fun s => m s x) G0 eps t) in r.
         exact (Rlt_not_le _ _ (ltac:(linarith) : (1 + eps) * G t x < M (S t) x) l). }
       rewrite (rind_out _ x n).
-      assert (e : 0 * M (S t) x = 0) by ring_paths. rewrite e.
+      assert (e : 0 * M (S t) x = 0) by cring_paths. rewrite e.
       symmetry. apply Rmax_left. linarith.
     - assert (a : scale_rise t x).
       { change (0 < runmax (fun s => m s x) (S t) - (1 + eps) * scale (fun s => m s x) G0 eps t).
         linarith. }
       rewrite (rind_in _ x a).
-      assert (e : 1 * M (S t) x = M (S t) x) by ring_paths. rewrite e.
+      assert (e : 1 * M (S t) x = M (S t) x) by cring_paths. rewrite e.
       pose proof (Rmult_le_pos _ _ heps (Rle_trans _ _ _ hG0 hS)).
-      assert (e2 : (1 + eps) * G t x = G t x + eps * G t x) by ring_paths. rewrite e2 in l.
+      assert (e2 : (1 + eps) * G t x = G t x + eps * G t x) by cring_paths. rewrite e2 in l.
       symmetry. apply Rmax_right. linarith.
   Qed.
 
@@ -206,5 +206,5 @@ Proof.
   - exact (Rmax_right _ _ hc).
   - rewrite (scale_fix _ _ _ t), IH; [reflexivity |]. rewrite runmax_const, IH.
     pose proof (Rmult_le_pos _ _ heps hG0).
-    assert (e : (1 + eps) * G0 = G0 + eps * G0) by ring_paths. rewrite e. linarith.
+    assert (e : (1 + eps) * G0 = G0 + eps * G0) by cring_paths. rewrite e. linarith.
 Qed.

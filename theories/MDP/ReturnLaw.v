@@ -25,8 +25,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics.
-From Quince.Hierarchy Require Import Operations Notations RangeSum.
-From Quince.Reals Require Import Axioms Ring Pow.
+From Quince.Hierarchy Require Import Operations Notations RangeSum CRingTactic.
+From Quince.Reals Require Import Axioms Pow.
 From Quince.MDP Require Import Pmf PmfFunctor PmfExpectation PmfSeries PmfVariance Mdp.
 
 Local Open Scope hierarchy_scope.
@@ -84,7 +84,7 @@ Section ReturnLaw.
     rewrite (pmf_expect_ext _ _ (fun y => γ * γ * return_var n y)).
     2:{ intro y. rewrite pmf_variance_map.
         rewrite (pmf_variance_ext _ (fun g => reward s (σ s) y + γ * g)
-                   (fun g => γ * g + reward s (σ s) y) (fun g => ltac:(ring_paths))).
+                   (fun g => γ * g + reward s (σ s) y) (fun g => ltac:(cbv beta; cring_paths))).
         rewrite pmf_variance_shift, pmf_variance_scal. reflexivity. }
     rewrite pmf_expect_scal, (pmf_variance_ext _ _ _ (return_mean_step n s)).
     exact (Rplus_comm _ _).
@@ -105,9 +105,9 @@ Proof.
     rewrite pmf_expect_plus, pmf_expect_scal, pmf_expect_sum_range, sum_range_shift.
     rewrite sum_range_mult_l, expt_reward_0, pow_0.
     refine (ap011 plus _ _).
-    + unfold step_reward. ring_paths.
+    + unfold step_reward. cring_paths.
     + unfold sum_range. apply fold_range_ext. intros k _.
-      rewrite pmf_expect_scal, <- expt_reward_succ, pow_S. ring_paths.
+      rewrite pmf_expect_scal, <- expt_reward_succ, pow_S. cring_paths.
 Qed.
 
 (** * 2. Examples *)

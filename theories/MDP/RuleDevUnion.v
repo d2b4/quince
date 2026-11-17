@@ -38,8 +38,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Subsets.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Dist.
+From Quince.Hierarchy Require Import Operations Notations Subsets CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Ring Derived Order Inequalities Abs AbsTriangle Dist.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp Sqrt.
 From Quince.Combinatorics Require Import FiniteTypes FiniteSum FiniteSumRing.
@@ -134,8 +134,7 @@ Section RuleDevUnion.
     assert (e : - (2 * (N * (τ * rule_scale σ * (τ * rule_scale σ))))
                   / ((rule_scale σ - - rule_scale σ) * (rule_scale σ - - rule_scale σ))
                 = - (N * (τ * τ)) / 2).
-    { field_paths. split; apply Rlt_Req_neq'; [exact Rlt_0_2 |].
-      change (0 < rule_scale σ - - rule_scale σ). linarith. }
+    { cfield_paths. repeat split; apply Rlt_neq; first [assumption | linarith]. }
     rewrite e. exact (Rle_refl _).
   Qed.
 
@@ -149,7 +148,7 @@ Section RuleDevUnion.
     { apply Rmult_le_pos; [linarith | exact (Rlt_le_incl _ _ (Rinv_pos _ hN))]. }
     refine (Rle_trans _ _ _ (prob_rules_bad_event _ (sqrt_pos _)) _).
     rewrite (sqrt_sqrt _ h2L).
-    rewrite (ltac:(field_paths; split; apply Rlt_Req_neq'; [exact Rlt_0_2 | exact hN]) : - (N * (2 * L / N)) / 2 = - L).
+    rewrite (ltac:(cfield_paths; repeat split; apply Rlt_neq; first [assumption | linarith]) : - (N * (2 * L / N)) / 2 = - L).
     exact (Rle_refl _).
   Qed.
 
@@ -171,7 +170,7 @@ Section RuleDevUnion.
           apply Rabs_eq_0. apply Rle_antisym; [| exact (Rabs_pos _)].
           rewrite e in h. exact h. }
         unfold pair_mean_dev. rewrite !(pmf_expect_ext _ _ (fun _ => 0) hW), !pmf_expect_const.
-        rewrite e, (ltac:(ring_paths) : (0 : R) - 0 = 0), Rabs_R0, (ltac:(ring_paths) : τ * 0 = 0).
+        rewrite e, (ltac:(cring_paths) : (0 : R) - 0 = 0), Rabs_R0, (ltac:(cring_paths) : τ * 0 = 0).
         exact (Rle_refl _).
       + exact (Rlt_le_incl _ _ l).
   Qed.

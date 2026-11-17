@@ -32,8 +32,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Subsets.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
+From Quince.Hierarchy Require Import Operations Notations Subsets CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp Sqrt.
 From Quince.Combinatorics Require Import FiniteTypes FiniteSum FiniteSumRing.
@@ -141,7 +141,7 @@ Section OptimalSampleComplexity.
           pose proof (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ hB) h). linarith. }
         refine (Rle_trans _ _ _ (prob_abs_ge_pair_mean_dev P t n Y hYm hYi hYe (sq x a) 0 (B * B)
                                    (Rmult_lt_0_compat _ _ hB hB) hsq x a τ1 hτ1) _).
-        unfold sq_exponent. rewrite (ltac:(ring_paths) : B * B - 0 = B * B). exact (Rle_refl _).
+        unfold sq_exponent. rewrite (ltac:(cring_paths) : B * B - 0 = B * B). exact (Rle_refl _).
       + refine (Rle_trans _ _ _ (prob_sup_finite_le P _ (fun p => mpd _ p _)) _).
         apply fsum_le. intros [x a].
         assert (hb : forall y, (- B ≤ opt_target x a y) * (opt_target x a y ≤ B)).
@@ -154,9 +154,7 @@ Section OptimalSampleComplexity.
         unfold hoeffding_exponent.
         assert (e : - (2 * (N * (τ * τ))) / ((B - - B) * (B - - B))
                     = - (N * (τ * τ)) / (2 * (B * B))).
-        { field_paths. repeat split; apply Rlt_Req_neq'.
-          all: first [exact hρ0 | exact Rlt_0_2 | change (0 < 1 - γ); linarith
-                     | change (0 < ρ - - ρ); linarith]. }
+        { cfield_paths. repeat split; apply Rlt_neq; first [assumption | linarith]. }
         rewrite e. exact (Rle_refl _).
   Qed.
 
@@ -218,7 +216,7 @@ Section OptimalSampleComplexity.
                                             (bound_pos γ hγ0 hγ1 ρ hρ0))) hd) as h2.
       set (v := opt_var x a) in *.
       set (v' := pmf_variance (u x a) (opt_target x a)) in *.
-      rewrite (ltac:(ring_paths) : v + η - v' = (v - v') + η).
+      rewrite (ltac:(cring_paths) : v + η - v' = (v - v') + η).
       refine (Rle_trans _ _ _ (Rabs_triang _ _) _). rewrite (Rabs_pos_eq _ hη).
       linarith.
     Qed.

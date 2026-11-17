@@ -31,9 +31,9 @@
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core
   ExcludedMiddle.
-From Quince.Hierarchy Require Import List Notations.
+From Quince.Hierarchy Require Import List Notations CRingTactic.
 From Quince.Combinatorics Require Import FiniteTypes FiniteSum.
-From Quince.Reals Require Import Axioms Derived Ring Inequalities Dist.
+From Quince.Reals Require Import Axioms Derived Inequalities Dist.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences.
 From Quince.MDP Require Import Pmf StochasticPolicy SoftmaxPolicy
@@ -45,7 +45,7 @@ Local Open Scope hierarchy_scope.
 Lemma mult_nonneg_nonpos (u v : R) (hu : 0 ≤ u) (hv : v ≤ 0) : u * v ≤ 0.
 Proof.
   pose proof (Rmult_le_compat_l _ _ _ hu hv) as h.
-  refine (Rle_rewrite_r _ h). ring_paths.
+  refine (Rle_rewrite_r _ h). cring_paths.
 Qed.
 
 Section Order.

@@ -25,8 +25,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import Notations.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
+From Quince.Hierarchy Require Import Notations CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 From Quince.Combinatorics Require Import FiniteTypes.
 From Quince.MDP Require Import Pmf PmfExpectation PmfVariance
@@ -54,7 +54,7 @@ Section OptimalTarget.
       = pmf_expect (u x a) (opt_target x a) - pmf_expect (t x a) (opt_target x a).
   Proof.
     unfold pair_dev, act_value, opt_target.
-    rewrite !pmf_expect_plus, !pmf_expect_scal. ring_paths.
+    rewrite !pmf_expect_plus, !pmf_expect_scal. cring_paths.
   Qed.
 
   Context (ρ : R) (hρ : forall s a y, Rabs (reward s a y) ≤ ρ).
@@ -71,7 +71,7 @@ Section OptimalTarget.
     pose proof (hρ x a y) as l0.
     pose proof (Rmult_le_compat_l _ _ _ hγ0 (ltv_abs_bound t reward γ hγ0 hγ1 σt ρ hρ y)) as l1.
     assert (q : ρ * / (1 - γ) = ρ + γ * (ρ * / (1 - γ))).
-    { set (u := / (1 - γ)) in *. refine (_ @ ap (fun z => ρ * z + γ * (ρ * u)) e @ _); ring_paths. }
+    { set (u := / (1 - γ)) in *. refine (_ @ ap (fun z => ρ * z + γ * (ρ * u)) e @ _); cring_paths. }
     rewrite q. exact (Rplus_le_compat _ _ _ _ l0 l1).
   Qed.
 
@@ -86,6 +86,6 @@ Section OptimalTarget.
 
   (** With the true model as the second, the pair deviation is zero. *)
   Example pair_dev_target_self (x : X) (a : A x) : pair_dev t t reward γ Vt x a = 0.
-  Proof. rewrite pair_dev_target. ring_paths. Qed.
+  Proof. rewrite pair_dev_target. cring_paths. Qed.
 
 End OptimalTarget.

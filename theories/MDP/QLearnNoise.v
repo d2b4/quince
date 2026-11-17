@@ -31,8 +31,8 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle
   Colimits.Quotient Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Notations Orders Subsets Projective.
-From Quince.Reals Require Import Axioms Derived Ring Abs.
+From Quince.Hierarchy Require Import Notations Orders Subsets Projective CRingTactic.
+From Quince.Reals Require Import Axioms Derived Abs.
 From Quince.Numbers Require Import Linarith.
 From Quince.Combinatorics Require Import FiniteTypes ListSum.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel
@@ -167,14 +167,14 @@ Section Noise.
     pose (Ek := cond_exp (pmeasure P) (F k) (filtration_sigma k) (filtration_sub k)).
     transitivity (Ek (a + lp_scal (pmeasure P) 2 (- (1 : R)) b)).
     { apply ap. refine (lp_class_eq _ 2 _ _ (ae_of_all _ _ (fun z => _))). cbn. unfold qnoise.
-      rewrite pt, pb. ring_paths. }
+      rewrite pt, pb. cring_paths. }
     refine (cond_exp_plus (pmeasure P) (F k) _ _ a _ @ _).
     pose proof (cond_exp_scalar (pmeasure P) (F k) (filtration_sigma k) (filtration_sub k) (- (1 : R)) b) as cs.
     refine (ap (fun v => Ek a + v) cs @ _).
     unfold Ek. rewrite hs.
     rewrite (cond_exp_of_mem (pmeasure P) (F k) _ _ b
                (snd (l2_sub_iff (pmeasure P) (F k) _) (tr (Build_LpFun (pmeasure P) 2 _ lb; (mb, idpath))))).
-    refine (lp_class_eq _ 2 _ _ (ae_of_all _ _ (fun z => _))). cbn. ring_paths.
+    refine (lp_class_eq _ 2 _ _ (ae_of_all _ _ (fun z => _))). cbn. cring_paths.
   Qed.
 
 End Noise.

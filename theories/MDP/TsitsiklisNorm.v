@@ -21,9 +21,9 @@
     docs/sources/licenses/FormalML.md. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import FinSets Notations.
+From Quince.Hierarchy Require Import FinSets Notations CRingTactic.
 From Quince.Combinatorics Require Import FiniteTypes.
-From Quince.Reals Require Import Axioms Derived Ring Inequalities Abs
+From Quince.Reals Require Import Axioms Derived Inequalities Abs
   AbsTriangle MinMax.
 From Quince.Topology Require Import Space RealMetric.
 From Quince.Numbers Require Import Linarith.
@@ -68,7 +68,7 @@ Qed.
 Lemma vmax_abs_scale (n : nat) (a : R) (v : Fin n -> R)
   : vmax_abs n (fun i => a * v i) = Rabs a * vmax_abs n v.
 Proof.
-  induction n as [| n IH]; [simpl; ring_paths |].
+  induction n as [| n IH]; [simpl; cring_paths |].
   simpl. rewrite (IH (fun i => v (inl i))), Rabs_mult.
   exact (Rmax_mult_l _ _ _ (Rabs_pos a)).
 Qed.

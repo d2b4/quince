@@ -42,10 +42,10 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import List Notations Orders OrderedRing.
+From Quince.Hierarchy Require Import List Notations Orders OrderedRing CRingTactic.
 From Quince.Combinatorics Require Import FiniteTypes ListSum ListSumMap
   FiniteSum FiniteSumRing.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Archimedean.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle Archimedean.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp.
 From Quince.MDP Require Import Pmf Mdp BellmanResidual StochasticPolicy
@@ -98,7 +98,7 @@ Section Domination.
     assert (hl : p x (σ x) ≤ listed x).
     { refine (transport (fun z => z ≤ _) _ (list_sum_map_inlist_le (fun a => p x a * (if dec_paths (σ x) a then 1 else 0))
                                                (acts x) _ (σ x) (hσ x))).
-      - cbn beta. destruct (dec_paths (σ x) (σ x)) as [q | q]; [ring_paths | destruct (q idpath)].
+      - cbn beta. destruct (dec_paths (σ x) (σ x)) as [q | q]; [cring_paths | destruct (q idpath)].
       - intros a _. apply Rmult_le_pos; [exact (softmax_nonneg acts ne θ x a) |].
         destruct (dec_paths (σ x) a); linarith. }
     assert (hv : μ x ≤ visits x).
@@ -124,11 +124,11 @@ Section Domination.
     { pose proof (Rmult_le_compat_r (p x (σ x)) _ _ (Rlt_le_incl _ _ hp) hv) as h1.
       pose proof (Rmult_le_compat_l Vis _ _ ltac:(pose proof (hμ x); linarith) hl) as h2.
       assert (h3 : μ x * p x (σ x) ≤ Vis * L) by linarith.
-      refine (transport (fun z => _ ≤ z) _ (Rmult_le_compat_r a _ _ ha h3)). ring_paths. }
+      refine (transport (fun z => _ ≤ z) _ (Rmult_le_compat_r a _ _ ha h3)). cring_paths. }
     refine (transport (fun z => z ≤ _) _
               (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ (Rinv_pos _ hmp)) k)).
-    transitivity (a * ((μ x * p x (σ x)) * / (μ x * p x (σ x)))); [ring_paths |].
-    rewrite (Rinv_l _ (Rlt_neq _ hmp)). ring_paths.
+    transitivity (a * ((μ x * p x (σ x)) * / (μ x * p x (σ x)))); [cring_paths |].
+    rewrite (Rinv_l _ (Rlt_neq _ hmp)). cring_paths.
   Qed.
 
   Theorem softmax_gradient_domination
@@ -148,7 +148,7 @@ Section Domination.
     assert (hB : B ≤ fsum (fun x => Rabs (g x) / (μ x * p x (σ x))))
       by exact (fsum_le _ _ advantage_le_score_grad).
     refine (transport (fun z => z ≤ _) _ (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ hi) hB)).
-    ring_paths.
+    cring_paths.
   Qed.
 
   Corollary softmax_gradient_domination_uniform (m c : R) (hm : 0 < m) (hc : 0 < c)
@@ -168,7 +168,7 @@ Section Domination.
       pose proof (Rmult_le_compat_l (μ x) _ _ ltac:(pose proof (hμ x); linarith) (hpc x)) as h2.
       linarith.
     - rewrite <- fsum_mult_r. set (G := fsum (fun x : X => Rabs (g x))).
-      refine (transport (fun z => _ ≤ z) _ (Rle_refl _)). ring_paths.
+      refine (transport (fun z => _ ≤ z) _ (Rle_refl _)). cring_paths.
   Qed.
 
 End Domination.

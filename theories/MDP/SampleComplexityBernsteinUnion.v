@@ -36,8 +36,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Subsets.
-From Quince.Reals Require Import Axioms Derived Ring Inequalities Abs
+From Quince.Hierarchy Require Import Operations Notations Subsets CRingTactic.
+From Quince.Reals Require Import Axioms Derived Inequalities Abs
   AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp Sqrt.
@@ -139,7 +139,7 @@ Section SampleComplexityBernsteinUnion.
         pose proof (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ hB) h). linarith. }
       refine (Rle_trans _ _ _ (prob_abs_ge_mean_dev P t σ n Y hYm hYi hYe sq 0 (B * B) (Rmult_lt_0_compat _ _ hB hB)
                                  hsq s τ1 hτ1) _).
-      unfold sq_exponent. rewrite (ltac:(ring_paths) : B * B - 0 = B * B). exact (Rle_refl _).
+      unfold sq_exponent. rewrite (ltac:(cring_paths) : B * B - 0 = B * B). exact (Rle_refl _).
   Qed.
 
   (** * 2. The plug-in value off the union *)
@@ -179,7 +179,7 @@ Section SampleComplexityBernsteinUnion.
                                             (bound_pos γ hγ0 hγ1 ρ hρ0))) (hd2 x)) as h2.
       set (u := pmf_variance (t x (σ x)) (tg x)) in *.
       set (u' := pmf_variance (plugin n Y ω x (σ x)) (tg x)) in *.
-      rewrite (ltac:(ring_paths) : u + η - u' = (u - u') + η).
+      rewrite (ltac:(cring_paths) : u + η - u' = (u - u') + η).
       refine (Rle_trans _ _ _ (Rabs_triang _ _) _). rewrite (Rabs_pos_eq _ hη).
       pose proof (hsq x). linarith. }
     exact (plugin_value_variance_bound_at t reward γ hγ0 hγ1 σ n Y ρ hρ0 hρ (fun x => sv x + η)
@@ -202,7 +202,7 @@ Section SampleComplexityBernsteinUnion.
 
   (** At accuracy 0 the exponent is 0, and the bound [2 |X|] says nothing. *)
   Example sq_exponent_zero : sq_exponent 0 = 0.
-  Proof. unfold sq_exponent. ring_paths. Qed.
+  Proof. unfold sq_exponent. cring_paths. Qed.
 
   Example bern_event_at (η L : R) (ω : Ω) (s : X) (h : rad (sv s + η) L ≤ Rabs (dev s ω))
     : union_event η L 0 0 ω.

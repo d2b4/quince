@@ -42,9 +42,9 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Notations.
+From Quince.Hierarchy Require Import Notations CRingTactic.
 From Quince.Combinatorics Require Import FiniteTypes.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 From Quince.MDP Require Import Pmf PmfExpectation Mdp BellmanPolicy QValues BellmanResidual.
 Local Open Scope hierarchy_scope.
@@ -63,7 +63,7 @@ Section PerformanceDifference.
     := qvalue t reward γ hγ0 hγ1 σ s a - V σ s.
 
   Lemma advantage_self (σ : DecRule) (s : X) : advantage σ s (σ s) = 0.
-  Proof. unfold advantage. rewrite <- ltv_qvalue. ring_paths. Qed.
+  Proof. unfold advantage. rewrite <- ltv_qvalue. cring_paths. Qed.
 
   (** The advantage of [σ' s] is the residual of [σ]'s value under the
       Bellman operator of [σ']. *)
@@ -95,7 +95,7 @@ Section PerformanceDifference.
   Proof.
     pose proof (disc_expect_le t γ hγ0 hγ1 σ' s (fun _ => 0) _ h) as l.
     rewrite disc_expect_const, <- performance_difference in l.
-    assert (e : 0 * / (1 - γ) = 0) by ring_paths. rewrite e in l. linarith.
+    assert (e : 0 * / (1 - γ) = 0) by cring_paths. rewrite e in l. linarith.
   Qed.
 
 End PerformanceDifference.
@@ -149,7 +149,7 @@ Section Simulation.
     pose proof (hρ s (σ s) y) as l0.
     pose proof (Rmult_le_compat_l _ _ _ hγ0 (ltv_abs_bound y)) as l1.
     assert (q : ρ * / (1 - γ) = ρ + γ * (ρ * / (1 - γ))).
-    { set (u := / (1 - γ)) in *. refine (_ @ ap (fun z => ρ * z + γ * (ρ * u)) e @ _); ring_paths. }
+    { set (u := / (1 - γ)) in *. refine (_ @ ap (fun z => ρ * z + γ * (ρ * u)) e @ _); cring_paths. }
     rewrite q. exact (Rplus_le_compat _ _ _ _ l0 l1).
   Qed.
 
@@ -168,7 +168,7 @@ Example performance_difference_self {X : Type} `{Finite X} {A : X -> Type}
   (hγ1 : γ < 1) (σ : DecRule (A := A)) (s : X)
   : disc_expect t γ hγ0 hγ1 σ s (fun x => advantage t reward γ hγ0 hγ1 σ x (σ x)) = 0.
 Proof.
-  refine ((performance_difference t reward γ hγ0 hγ1 σ σ s)^ @ _). ring_paths.
+  refine ((performance_difference t reward γ hγ0 hγ1 σ σ s)^ @ _). cring_paths.
 Qed.
 
 (** One model against itself: the simulation gap is 0. *)
@@ -177,4 +177,4 @@ Example simulation_self {X : Type} `{Finite X} {A : X -> Type}
   (hγ1 : γ < 1) (σ : DecRule (A := A)) (s : X)
   : disc_expect t γ hγ0 hγ1 σ s (fun x => backup t reward γ hγ0 hγ1 σ t x
                                           - backup t reward γ hγ0 hγ1 σ t x) = 0.
-Proof. refine ((simulation t t reward γ hγ0 hγ1 σ s)^ @ _). ring_paths. Qed.
+Proof. refine ((simulation t t reward γ hγ0 hγ1 σ s)^ @ _). cring_paths. Qed.

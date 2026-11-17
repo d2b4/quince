@@ -24,8 +24,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics.
-From Quince.Hierarchy Require Import Notations OrderedSquares.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Archimedean.
+From Quince.Hierarchy Require Import Notations OrderedSquares CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities Archimedean.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp Ln Sqrt.
 From Quince.Combinatorics Require Import FiniteTypes FiniteSum FiniteSumRing.
@@ -60,9 +60,8 @@ Section Radii.
     assert (er : r * r = L / (2 * N)).
     { apply sqrt_sqrt. apply Rmult_le_pos; [exact hL |]. apply Rlt_le_incl, Rinv_pos.
       exact (Rmult_lt_0_compat _ _ Rlt_0_2 hN). }
-    rewrite (ltac:(ring_paths) : B * B * r * (B * B * r) = r * r * (B * B * (B * B))), er.
-    field_paths. repeat split; apply Rlt_Req_neq'; first [exact hρ | exact h1γ | exact hN
-                                                          | exact Rlt_0_2].
+    rewrite (ltac:(cring_paths) : B * B * r * (B * B * r) = r * r * (B * B * (B * B))), er.
+    cfield_paths. repeat split; apply Rlt_neq; first [assumption | linarith].
   Qed.
 
   Lemma hoeffding_exponent_radius (L : R) (hL : 0 ≤ L)
@@ -74,9 +73,8 @@ Section Radii.
     assert (er : r * r = 2 * L / N).
     { apply sqrt_sqrt. apply Rmult_le_pos; [| exact (Rlt_le_incl _ _ (Rinv_pos _ hN))].
       pose proof Rlt_0_2. apply Rmult_le_pos; linarith. }
-    rewrite (ltac:(ring_paths) : B * r * (B * r) = r * r * (B * B)), er.
-    field_paths. repeat split; apply Rlt_Req_neq'; first [exact hρ | exact h1γ | exact hN
-                                                          | exact Rlt_0_2].
+    rewrite (ltac:(cring_paths) : B * r * (B * r) = r * r * (B * B)), er.
+    cfield_paths. repeat split; apply Rlt_neq; first [assumption | linarith].
   Qed.
 
   Lemma radii_nonneg (L : R) (hL : 0 ≤ L)
@@ -111,27 +109,27 @@ Proof.
   pose proof (Rinv_pos _ h1γ) as hb. pose proof (INR_S_pos n) as hn.
   set (β := / (1 - γ)) in *. set (N := INR (S n)) in *.
   assert (hβ1 : 1 ≤ β).
-  { assert (e : 1 = β - γ * β) by (unfold β; field_paths; exact (Rlt_Req_neq' _ h1γ)).
+  { assert (e : 1 = β - γ * β) by (unfold β; cfield_paths; repeat split; positivity).
     pose proof (Rmult_le_pos _ _ hγ0 (Rlt_le_incl _ _ hb)). linarith. }
   assert (hLN : 0 ≤ 2 * L / N).
   { apply Rmult_le_pos; [linarith | exact (Rlt_le_incl _ _ (Rinv_pos _ hn))]. }
   pose proof (sqrt_pos (2 * L / N)).
   assert (hB : 0 ≤ ρ * β) by exact (Rmult_le_pos _ _ hρ0 (Rlt_le_incl _ _ hb)).
   apply le_of_square_le; [linarith |].
-  rewrite (ltac:(ring_paths) : ρ * β * sqrt (2 * L / N) * (ρ * β * sqrt (2 * L / N))
+  rewrite (ltac:(cring_paths) : ρ * β * sqrt (2 * L / N) * (ρ * β * sqrt (2 * L / N))
                                = (ρ * ρ) * (β * β) * (sqrt (2 * L / N) * sqrt (2 * L / N))).
   rewrite (sqrt_sqrt _ hLN).
   (** [ρ² β² · 2L/N ≤ 2 ε²/(100 β) ≤ ε²]. *)
   pose proof (Rmult_le_compat_r (/ N) _ _ (Rlt_le_incl _ _ (Rinv_pos _ hn)) hNε) as h.
-  rewrite (ltac:(field_paths; exact (Rlt_Req_neq' _ hn)) : ε * ε * N * / N = ε * ε) in h.
+  rewrite (ltac:(cfield_paths; repeat split; positivity) : ε * ε * N * / N = ε * ε) in h.
   assert (hρL : 0 ≤ ρ * ρ * (β * β) * (L * / N)).
   { repeat apply Rmult_le_pos; try assumption; try exact (Rlt_le_incl _ _ hb);
       exact (Rlt_le_incl _ _ (Rinv_pos _ hn)). }
   assert (hβ : ρ * ρ * (β * β) * (L * / N) ≤ ρ * ρ * (β * β) * (L * / N) * β).
   { pose proof (Rmult_le_compat_l _ _ _ hρL hβ1) as h'. rewrite Rmult_1_r in h'. exact h'. }
-  rewrite (ltac:(ring_paths) : 100 * (ρ * ρ) * (β * β * β) * L * / N
+  rewrite (ltac:(cring_paths) : 100 * (ρ * ρ) * (β * β * β) * L * / N
                                = 100 * (ρ * ρ * (β * β) * (L * / N) * β)) in h.
-  rewrite (ltac:(ring_paths) : ρ * ρ * (β * β) * (2 * L / N)
+  rewrite (ltac:(cring_paths) : ρ * ρ * (β * β) * (2 * L / N)
                                = 2 * (ρ * ρ * (β * β) * (L * / N))).
   pose proof (Rmult_le_pos _ _ (Rlt_le_incl _ _ hε) (Rlt_le_incl _ _ hε)). linarith.
 Qed.
@@ -156,15 +154,15 @@ Section Level.
     unfold budget_level. rewrite <- ln_1. apply ln_increasing; [exact Rlt_0_1 |].
     assert (h1 : 1 ≤ / δ).
     { pose proof (Rinv_le_contravar δ 1 hδ0 (Rlt_le_incl _ _ hδ1)) as h.
-      rewrite (ltac:(field_paths; exact (Rlt_Req_neq' _ Rlt_0_1)) : / 1 = 1) in h. exact h. }
+      rewrite (ltac:(cfield_paths; repeat split; positivity) : / 1 = 1) in h. exact h. }
     assert (h6 : 6 ≤ 6 * M).
     { revert hM. generalize (fcard {x : X & A x}) as m. intros [|m] hm.
       - change (0 < (0 : R)) in hm. linarith.
       - change (6 ≤ 6 * (1 + INR m)). pose proof (INR_nonneg m).
-        rewrite (ltac:(ring_paths) : 6 * (1 + INR m) = 6 + 6 * INR m).
+        rewrite (ltac:(cring_paths) : 6 * (1 + INR m) = 6 + 6 * INR m).
         pose proof (Rmult_le_pos 6 (INR m) ltac:(linarith) X0). linarith. }
     pose proof (Rmult_le_compat_l (6 * M) 1 (/ δ) ltac:(linarith) h1) as h.
-    rewrite (ltac:(ring_paths) : 6 * M * 1 = 6 * M) in h. linarith.
+    rewrite (ltac:(cring_paths) : 6 * M * 1 = 6 * M) in h. linarith.
   Qed.
 
   Lemma fsum_level (δ : R) (hδ0 : 0 < δ)
@@ -174,8 +172,8 @@ Section Level.
     { apply Rdiv_pos; [| exact hδ0]. apply Rmult_lt_0_compat; [change (0 < 6); linarith | exact hM]. }
     rewrite fsum_const, <- INR_of_nat. unfold budget_level.
     rewrite exp_Ropp, (exp_ln _ hx).
-    field_paths. repeat split; apply Rlt_Req_neq';
-      first [exact hδ0 | exact hM | change (0 < 3); linarith | change (0 < 2 * 3); linarith].
+    cfield_paths. repeat split; apply Rlt_neq;
+      first [assumption | linarith].
   Qed.
 
 End Level.
@@ -184,18 +182,18 @@ End Level.
 
 Example sq_radius_zero (γ ρ : R) (n : nat) : sq_radius γ n ρ 0 = 0.
 Proof.
-  unfold sq_radius. rewrite (ltac:(ring_paths) : 0 / (2 * INR (S n)) = 0), sqrt_0.
-  ring_paths.
+  unfold sq_radius. rewrite (ltac:(cring_paths) : 0 / (2 * INR (S n)) = 0), sqrt_0.
+  cring_paths.
 Qed.
 
 Example dev_radius_zero (γ ρ : R) (n : nat) : dev_radius γ n ρ 0 = 0.
 Proof.
-  unfold dev_radius. rewrite (ltac:(ring_paths) : 2 * 0 / INR (S n) = 0), sqrt_0. ring_paths.
+  unfold dev_radius. rewrite (ltac:(cring_paths) : 2 * 0 / INR (S n) = 0), sqrt_0. cring_paths.
 Qed.
 
 Example var_slack_zero (γ ρ : R) (n : nat) : var_slack γ n ρ 0 = 0.
 Proof.
-  unfold var_slack. rewrite (ltac:(ring_paths) : 0 / INR (S n) = 0), sqrt_0. ring_paths.
+  unfold var_slack. rewrite (ltac:(cring_paths) : 0 / INR (S n) = 0), sqrt_0. cring_paths.
 Qed.
 
 (** At [δ = 6M] the level is [ln 1 = 0]. *)
@@ -204,8 +202,8 @@ Example budget_level_at {X : Type} `{Finite X} {A : X -> Type} `{forall s, Finit
   : budget_level (A := A) (6 * INR (fcard {x : X & A x})) = 0.
 Proof.
   unfold budget_level.
-  rewrite (ltac:(field_paths; split; apply Rlt_Req_neq';
-                 first [exact hM | change (0 < 2 * 3); linarith])
+  rewrite (ltac:(cfield_paths; split; apply Rlt_neq;
+                 first [assumption | linarith])
             : 6 * INR (fcard {x : X & A x}) / (6 * INR (fcard {x : X & A x})) = 1).
   exact ln_1.
 Qed.

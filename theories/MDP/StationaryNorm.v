@@ -28,8 +28,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics.
-From Quince.Hierarchy Require Import Notations.
-From Quince.Reals Require Import Axioms Ring Inequalities.
+From Quince.Hierarchy Require Import Notations CRingTactic.
+From Quince.Reals Require Import Axioms Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.MDP Require Import Pmf PmfExpectation PmfVariance.
 
@@ -88,7 +88,7 @@ Section Stationary.
       pose proof (Rle_0_sqr (u s - chain_expect t u s)) as q.
       assert (e : (u s - chain_expect t u s) * (u s - chain_expect t u s)
                   = u s * u s + chain_expect t u s * chain_expect t u s
-                    - 2 * (u s * chain_expect t u s)) by ring_paths.
+                    - 2 * (u s * chain_expect t u s)) by cring_paths.
       rewrite e in q. linarith. }
     rewrite pmf_expect_scal, pmf_expect_plus in h2. unfold wnorm2 in *. linarith.
   Qed.

@@ -31,8 +31,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Notations.
-From Quince.Reals Require Import Axioms Derived Ring Inequalities Abs
+From Quince.Hierarchy Require Import Notations CRingTactic.
+From Quince.Reals Require Import Axioms Derived Inequalities Abs
   AbsTriangle Dist Pow.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import FiniteArgmax Ln.
@@ -195,7 +195,7 @@ Section PluginPolicyIteration.
                   (σ ω) (hσ ω) k s a) as h1.
     pose proof (Rmult_le_compat_l _ _ _ hγ0 hk) as h3.
     pose proof (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ hε) (Rlt_le_incl _ _ hγ1)).
-    rewrite (ltac:(ring_paths)
+    rewrite (ltac:(cring_paths)
               : qvalue u reward γ hγ0 hγ1 (σ ω k) s a - Qt (s; a)
                 = (qvalue u reward γ hγ0 hγ1 (σ ω k) s a - opt_q inh u reward γ hγ0 hγ1 (s; a))
                   + (opt_q inh u reward γ hγ0 hγ1 (s; a) - Qt (s; a))).
@@ -215,7 +215,7 @@ Section PluginPolicyIteration.
   Proof.
     refine (policy_iteration_budget δ ε hδ0 hδ1 hε s0 hN hNε k _).
     pose proof (iterate_count_le γ (2 * ρ) ε hγ hγ1 ltac:(linarith) hε k hk) as h.
-    rewrite (ltac:(ring_paths) : 2 * ρ * / (1 - γ) = 2 * B) in h. exact h.
+    rewrite (ltac:(cring_paths) : 2 * ρ * / (1 - γ) = 2 * B) in h. exact h.
   Qed.
 
 End PluginPolicyIteration.
@@ -233,4 +233,4 @@ Proof. exact (fun _ => g). Qed.
 (** At [k = 0] the bound of [policy_iteration_dist] is the distance of
     the first rule. *)
 Example policy_iteration_dist_zero (γ d : R) : pow γ 0 * d = d.
-Proof. change (pow γ 0) with 1. ring_paths. Qed.
+Proof. change (pow γ 0) with 1. cring_paths. Qed.

@@ -30,10 +30,10 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import List Notations OrderedRing RangeSum.
+From Quince.Hierarchy Require Import List Notations OrderedRing RangeSum CRingTactic.
 From Quince.Combinatorics Require Import FiniteTypes ListSum ListSumMap
   FiniteSum FiniteSumRing.
-From Quince.Reals Require Import Axioms Ring Inequalities.
+From Quince.Reals Require Import Axioms Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Series AbsoluteSeries FunctionLimits Derivatives
   LimitFiniteSum.
@@ -55,7 +55,7 @@ Proof.
   pose proof (infinite_sum_tail _ _ (disc_expect_spec t γ hγ0 hγ1 σ s f) 1) as h.
   refine (_ (infinite_sum_nonneg _ _ _ h)).
   - intros q. assert (e : sum_range (disc_term t γ σ s f) 1 = f s).
-    { unfold disc_term. cbn. ring_paths. }
+    { unfold disc_term. cbn. cring_paths. }
     rewrite e in q. linarith.
   - intros n. unfold disc_term.
     apply Rmult_le_pos; [exact (Pow.pow_le γ _ hγ0) | exact (pmf_expect_nonneg _ _ hf)].
@@ -95,7 +95,7 @@ Section Partials.
     : derivable_pt_lim (fun v => softmax_value_from (line θ (score_coord x) v)) 0 (score_grad x).
   Proof.
     assert (e0 : line θ (score_coord x) 0 = θ).
-    { apply path_forall. intros s. apply path_forall. intros a. unfold line. ring_paths. }
+    { apply path_forall. intros s. apply path_forall. intros a. unfold line. cring_paths. }
     set (W := fun v s => pol_value t reward acts (softmax acts ne (line θ (score_coord x) v))
                            γ hγ0 hγ1 s).
     assert (g : forall s, derivable_pt_lim (fun v => W v s) 0 (Dθ s (fun y => list_sum (list_map
@@ -108,7 +108,7 @@ Section Partials.
               (limit_fsum (fun s h => μ s * ((W (0 + h) s - W 0 s) / h)) _ 0
                  (fun s => limit_mult _ _ 0 _ _ (limit_const (μ s) 0) (g s)))).
     cbn beta. rewrite <- (fsum_neg (fun s => μ s * W 0 s)), <- fsum_plus, fsum_mult_r.
-    apply fsum_ext. intros s. unfold W. ring_paths.
+    apply fsum_ext. intros s. unfold W. cring_paths.
   Qed.
 
   (** The discounted visits to [x] from [μ]. *)
@@ -123,7 +123,7 @@ Section Partials.
   Proof.
     set (c := listed x * (Q x (σ x) - Vθ x)). unfold score_grad.
     transitivity (fsum (fun s => c * (μ s * Dθ s (fun y => if dec_paths x y then 1 else 0)))).
-    2: { rewrite fsum_mult_l. ring_paths. }
+    2: { rewrite fsum_mult_l. cring_paths. }
     apply fsum_ext. intros s.
     assert (e : Dθ s (fun y => list_sum (list_map
                   (fun a => p y a * score_coord x y a * (Q y a - Vθ y)) (acts y)))
@@ -133,12 +133,12 @@ Section Partials.
         transitivity (list_sum (list_map (fun a => (Q x (σ x) - Vθ x)
                         * (p x a * (if dec_paths (σ x) a then 1 else 0))) (acts x))).
         + apply list_sum_map_ext. intros a _.
-          destruct (dec_paths (σ x) a) as [r | r]; [destruct r |]; ring_paths.
-        + rewrite list_sum_map_mult_l. unfold c. ring_paths.
+          destruct (dec_paths (σ x) a) as [r | r]; [destruct r |]; cring_paths.
+        + rewrite list_sum_map_mult_l. unfold c. cring_paths.
       - transitivity (list_sum (list_map (fun a => 0 * p y a) (acts y))).
-        + apply list_sum_map_ext. intros a _. ring_paths.
-        + rewrite list_sum_map_mult_l. ring_paths. }
-    rewrite e, disc_expect_scal. ring_paths.
+        + apply list_sum_map_ext. intros a _. cring_paths.
+        + rewrite list_sum_map_mult_l. cring_paths. }
+    rewrite e, disc_expect_scal. cring_paths.
   Qed.
 
 End Partials.
@@ -167,12 +167,12 @@ Section Examples.
     : softmax_value_from t reward acts ne γ hγ0 hγ1 (fun _ => 0) θ = 0.
   Proof.
     unfold softmax_value_from. refine (fsum_ext _ (fun _ => 0) (fun s => _) @ fsum_zero).
-    ring_paths.
+    cring_paths.
   Qed.
 
   Example score_grad_zero (x : X) : score_grad t reward acts ne γ hγ0 hγ1 θ σ (fun _ => 0) x = 0.
   Proof.
-    unfold score_grad. refine (fsum_ext _ (fun _ => 0) (fun s => _) @ fsum_zero). ring_paths.
+    unfold score_grad. refine (fsum_ext _ (fun _ => 0) (fun s => _) @ fsum_zero). cring_paths.
   Qed.
 
 End Examples.

@@ -31,10 +31,10 @@
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core
   ExcludedMiddle.
-From Quince.Hierarchy Require Import List Notations.
+From Quince.Hierarchy Require Import List Notations CRingTactic.
 From Quince.Combinatorics Require Import FiniteTypes ListSum ListSumMap
   FiniteSum.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Dist.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences LimitAlgebra LimitFiniteSum.
 From Quince.MDP Require Import Pmf SoftmaxPolicy SoftmaxStep SoftmaxRate SoftmaxLimits
@@ -88,7 +88,7 @@ Section Lead.
     : Un_cv (fun k => (1 - lead_ind a) * p k x a) 0.
   Proof.
     destruct (lead_ind_cases a) as [[e _] | [e hn]]; rewrite e.
-    { refine (Un_cv_ext _ _ _ _ (Un_cv_const 0)). intros k. ring_paths. }
+    { refine (Un_cv_ext _ _ _ _ (Un_cv_const 0)). intros k. cring_paths. }
     destruct (Rle_lt_dec (Al x a) 0) as [ha | ha].
     - (** Below [ap]'s weight, which tends to 0. *)
       intros eps heps.
@@ -103,13 +103,13 @@ Section Lead.
       pose proof (hK k (leq_trans (leq_nat_max_l K N) hk)) as b2.
       rewrite Rdist_0_r in b |- *.
       rewrite (Rabs_pos_eq _ (softmax_nonneg acts ne (th k) x ap)) in b.
-      assert (e1 : (1 - 0) * p k x a = p k x a) by ring_paths. rewrite e1.
+      assert (e1 : (1 - 0) * p k x a = p k x a) by cring_paths. rewrite e1.
       rewrite (Rabs_pos_eq _ (softmax_nonneg acts ne (th k) x a)).
       exact (Rle_lt_trans _ _ _ b2 b).
     - refine (Un_cv_ext _ _ _ _ (weight_vanish t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 η
         hη0 hη1 θ1
                                    x hμ a i (Rlt_neq _ ha))).
-      intros k. ring_paths.
+      intros k. cring_paths.
   Qed.
 
   Theorem lead_share_lim
@@ -117,14 +117,14 @@ Section Lead.
   Proof.
     pose proof (CV_list_sum (acts x) _ (fun _ => 0) rest_vanish) as hs.
     rewrite list_sum_map_const, <- INR_of_nat in hs.
-    assert (e0 : INR (length (acts x)) * 0 = 0) by ring_paths. rewrite e0 in hs.
+    assert (e0 : INR (length (acts x)) * 0 = 0) by cring_paths. rewrite e0 in hs.
     pose proof (CV_minus _ _ _ _ (Un_cv_const 1) hs) as hm.
-    assert (e1 : 1 - 0 = 1) by ring_paths. rewrite e1 in hm.
+    assert (e1 : 1 - 0 = 1) by cring_paths. rewrite e1 in hm.
     refine (Un_cv_ext _ _ _ _ hm). intros k. cbn beta.
     transitivity (list_sum (list_map (p k x) (acts x))
                   - list_sum (list_map (fun b => (1 - lead_ind b) * p k x b) (acts x))).
     { rewrite (softmax_sum acts ne (th k) x). reflexivity. }
-    rewrite <- list_sum_map_minus. apply list_sum_map_ext. intros a _. ring_paths.
+    rewrite <- list_sum_map_minus. apply list_sum_map_ext. intros a _. cring_paths.
   Qed.
 
   (** * 3. The summed score of the marked actions is unbounded (lemma C.12) *)
@@ -150,15 +150,15 @@ Section Lead.
     assert (hn : forall c, InList c (acts x) -> 0 ≤ lead_ind c * (th k x c - L)).
     { intros c _. destruct (lead_ind_cases c) as [[e h] | [e _]]; rewrite e.
       - pose proof (h k k3). pose proof (hL k k2). apply Rmult_le_pos; linarith.
-      - assert (e0 : 0 * (th k x c - L) = 0) by ring_paths. rewrite e0. exact (Rle_refl 0). }
+      - assert (e0 : 0 * (th k x c - L) = 0) by cring_paths. rewrite e0. exact (Rle_refl 0). }
     pose proof (list_sum_map_inlist_le _ (acts x) hn b i) as hs. cbn beta in hs.
     assert (e : list_sum (list_map (fun c => lead_ind c * (th k x c - L)) (acts x))
                 = list_sum (list_map (fun c => lead_ind c * th k x c) (acts x)) - L * S).
     { unfold S. rewrite <- list_sum_map_mult_l, <- list_sum_map_minus.
-      apply list_sum_map_ext. intros c _. ring_paths. }
+      apply list_sum_map_ext. intros c _. cring_paths. }
     rewrite e in hs.
     destruct (lead_ind_cases b) as [[e1 _] | [e1 _]]; rewrite e1 in hs, hb0.
-    - assert (e2 : 1 * (th k x b - L) = th k x b - L) by ring_paths. rewrite e2 in hs.
+    - assert (e2 : 1 * (th k x b - L) = th k x b - L) by cring_paths. rewrite e2 in hs.
       linarith.
     - destruct (Rlt_irrefl _ hb0).
   Qed.

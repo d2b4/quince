@@ -33,9 +33,9 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import List Notations OrderedRing.
+From Quince.Hierarchy Require Import List Notations OrderedRing CRingTactic CFieldTactic.
 From Quince.Combinatorics Require Import FiniteTypes FiniteSum FiniteSumRing.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Archimedean.
+From Quince.Reals Require Import Axioms Ring Positivity Derived Order Inequalities Archimedean.
 From Quince.Numbers Require Import Linarith.
 From Quince.MDP Require Import Pmf Mdp BellmanOptimal SoftmaxPolicy
   BanditAscent SoftmaxGradient SoftmaxStep SoftmaxGap SoftmaxLojasiewicz.
@@ -122,7 +122,7 @@ Section PseudoRate.
     pose proof (Rinv_pos _ hn) as hin.
     assert (hin1 : / n ≤ 1).
     { pose proof (Rinv_le_contravar _ _ Rlt_0_1 hn1) as q. refine (Rle_rewrite_r _ q).
-      field_paths. exact (Rlt_Req_neq' _ Rlt_0_1). }
+      cfield_paths. }
     set (r := 1 - γ) in *.
     assert (le1 : forall x y, 0 ≤ x -> x ≤ 1 -> 0 ≤ y -> y ≤ 1 -> 0 ≤ x * y /\ x * y ≤ 1).
     { intros x y x0 x1 y0 y1. split; [exact (Rmult_le_pos _ _ x0 y0) |].
@@ -151,8 +151,7 @@ Section PseudoRate.
       pose proof (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ h4) (snd hr3)) as k.
       clear - k. linarith. }
     assert (e2a : 2 * a = η * (m * c * (m * c) * r * / n)).
-    { rewrite ea. field_paths.
-      split; [exact (Rlt_Req_neq' _ hn) | exact (Rlt_Req_neq' _ Rlt_0_2)]. }
+    { rewrite ea. cfield_paths. repeat split; positivity. }
     assert (ha0 : 0 ≤ a).
     { pose proof (Rmult_le_pos _ _ (fst hη) (fst hw)) as k. rewrite <- e2a in k.
       clear - k. linarith. }
@@ -184,24 +183,24 @@ Section PseudoRate.
       assert (s3 : D * / n ≤ GG).
       { pose proof (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ hin) s2) as q.
         refine (Rle_trans _ _ _ q (Rle_rewrite_r _ (Rle_refl _))).
-        field_paths. exact (Rlt_Req_neq' _ hn). }
+        cfield_paths. repeat split; positivity. }
       assert (hrη : 0 ≤ r * (η / 2)).
       { apply Rmult_le_pos; [exact (Rlt_le_incl _ _ hg) |].
         exact (Rmult_le_pos _ _ (fst hη) (Rlt_le_incl _ _ (Rinv_pos _ Rlt_0_2))). }
       pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ hg) s1) as q1.
       pose proof (Rmult_le_compat_l _ _ _ hrη s3) as q2.
       assert (e1 : r * (g0 - η / 2 * GG) ≤ r * g0 - r * (η / 2) * GG)
-        by (refine (Rle_rewrite_r _ (Rle_refl _)); ring_paths).
+        by (refine (Rle_rewrite_r _ (Rle_refl _)); cring_paths).
       assert (e2 : r * g0 - r * (η / 2) * (D / n) ≤ r * g0 - a * (r * g0 * (r * g0))).
-      { refine (Rle_rewrite_r _ (Rle_refl _)). rewrite ea. unfold D. ring_paths. }
+      { refine (Rle_rewrite_r _ (Rle_refl _)). rewrite ea. unfold D. cring_paths. }
       clearbody g0 g1 GG D. clear - q1 q2 e1 e2. linarith. }
     pose proof (quadratic_recurrence_rate a ha0 ha1 δ hδ h0 T hs) as k.
     unfold δ in k.
     pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ hi) k) as k'.
     refine (Rle_rewrite_l _ (Rle_rewrite_r _ k')).
-    - transitivity ((/ r * r) * (gap (softmax_iter θ1 T) * (1 + a * INR T))); [ring_paths |].
-      rewrite (Rinv_l_left r (Rlt_neq _ hg)). ring_paths.
-    - ring_paths.
+    - transitivity ((/ r * r) * (gap (softmax_iter θ1 T) * (1 + a * INR T))); [cring_paths |].
+      rewrite (Rinv_l_left r (Rlt_neq _ hg)). cring_paths.
+    - cring_paths.
   Qed.
 
   (** Mei et al.'s theorem 4, given the lower bound [c] on the optimal
@@ -243,6 +242,6 @@ Section Examples.
 
   (** With no start weight bound the coefficient is 0. *)
   Example rate_coef_zero (c : R) : rate_coef (X := X) γ 0 c = 0.
-  Proof. unfold rate_coef. ring_paths. Qed.
+  Proof. unfold rate_coef. cring_paths. Qed.
 
 End Examples.

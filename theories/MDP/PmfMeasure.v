@@ -30,9 +30,9 @@
     docs/sources/licenses/FormalML.md. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle.
-From Quince.Hierarchy Require Import Notations.
+From Quince.Hierarchy Require Import Notations CRingTactic.
 From Quince.Combinatorics Require Import FiniteSum.
-From Quince.Reals Require Import Axioms Ring.
+From Quince.Reals Require Import Axioms.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel
   Pushforward Integrable ChangeOfVariables.
 From Quince.Probability Require Import ProbabilityMeasure FiniteSpace
@@ -89,7 +89,7 @@ Section PmfMeasure.
   Theorem pmf_measure_ret (a : A) (U : A -> HProp) : pmf_measure (pmf_ret a) U = dirac a U.
   Proof.
     unfold pmf_measure, pushforward, fin_prob. refine (fsum_fin _ _ @ _).
-    change (0 + 1 * dirac a U = dirac a U). ring_paths.
+    change (0 + 1 * dirac a U = dirac a U). cring_paths.
   Qed.
 
   (** * 3. The integral is the expectation *)

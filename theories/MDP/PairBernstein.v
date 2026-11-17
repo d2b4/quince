@@ -27,8 +27,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle.
-From Quince.Hierarchy Require Import Notations RangeSum.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
+From Quince.Hierarchy Require Import Notations RangeSum CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp Sqrt.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel.
@@ -80,7 +80,7 @@ Section PairBernstein.
       rewrite Rabs_Ropp. pose proof (hg (Y x a k ω)). linarith. }
     assert (h0 : forall k, expectation P (f k) = 0).
     { intro k. unfold f. rewrite (hYe x a h k). unfold h.
-      rewrite pmf_expect_minus, pmf_expect_const. change (c - c = 0). ring_paths. }
+      rewrite pmf_expect_minus, pmf_expect_const. change (c - c = 0). cring_paths. }
     (** Each draw has variance at most [v]. *)
     assert (hs : bernstein_variance P f (S n) ≤ N * v).
     { unfold bernstein_variance.
@@ -100,8 +100,8 @@ Section PairBernstein.
       { apply Rmult_le_pos; [| exact (Rlt_le_incl _ _ (Rinv_pos _ hN))].
         apply Rmult_le_pos; [| exact hL]. apply Rmult_le_pos; [linarith | linarith]. }
       assert (hq : q * q = 2 * v * L / N) by exact (sqrt_sqrt _ hx).
-      transitivity (N * N * (q * q)); [ring_paths |]. rewrite hq.
-      field_paths. apply Rlt_Req_neq'. exact hN. }
+      transitivity (N * N * (q * q)); [cring_paths |]. rewrite hq.
+      cfield_paths. apply Rlt_neq. exact hN. }
     set (cc := 4 * K * L / 3).
     assert (h3 : (0 : R) < 3) by linarith.
     assert (h2 : (0 : R) < 2) by linarith.
@@ -109,8 +109,8 @@ Section PairBernstein.
     { unfold cc. apply Rmult_le_pos; [| exact (Rlt_le_incl _ _ (Rinv_pos _ h3))].
       apply Rmult_le_pos; [| exact hL]. apply Rmult_le_pos; linarith. }
     assert (eT : N * (sqrt (2 * v * L / N) + 4 * K * L / (3 * N)) = a' + cc).
-    { unfold a', cc. field_paths.
-      repeat split; apply Rlt_Req_neq'; first [exact h3 | exact hN]. }
+    { unfold a', cc. cfield_paths.
+      repeat split; apply Rlt_neq; first [assumption | linarith]. }
     rewrite eT.
     refine (Rle_trans _ _ _ (bernstein_inequality_abs P f (fun k => hYm x a h k)
               (hYi x a h) (K + K) ltac:(linarith) hf h0 (S n) (N * v) hNv hs (a' + cc)
@@ -125,21 +125,21 @@ Section PairBernstein.
         apply Rmult_le_pos; unfold T; linarith. }
       linarith. }
     assert (e2 : L * (N * v) = a' * a' / 2).
-    { rewrite ha2. field_paths. apply Rlt_Req_neq'. exact h2. }
+    { rewrite ha2. cfield_paths. apply Rlt_neq. exact h2. }
     assert (eD : L * D = a' * a' / 2 + L * ((K + K) * T) / 3).
-    { unfold D. rewrite <- e2. ring_paths. }
+    { unfold D. rewrite <- e2. cring_paths. }
     assert (key : T * T / 2 - L * D = a' * cc / 2).
-    { rewrite eD. unfold T, cc. field_paths.
-      repeat split; apply Rlt_Req_neq'; first [exact h3 | exact h2]. }
+    { rewrite eD. unfold T, cc. cfield_paths.
+      repeat split; apply Rlt_neq; first [assumption | linarith]. }
     assert (hac : 0 ≤ a' * cc / 2).
     { apply Rmult_le_pos;
         [exact (Rmult_le_pos _ _ ha0 hcc) | exact (Rlt_le_incl _ _ (Rinv_pos _ h2))]. }
     assert (hLD : L ≤ T * T / 2 / D).
-    { assert (u : L = L * D * / D) by (field_paths; apply Rlt_Req_neq'; exact hD).
+    { assert (u : L = L * D * / D) by (cfield_paths; apply Rlt_neq; exact hD).
       rewrite u. apply Rmult_le_compat_r; [exact (Rlt_le_incl _ _ (Rinv_pos _ hD)) | linarith]. }
     apply Rmult_le_compat_l; [linarith |]. apply exp_le.
     change (- (T * T / 2) / D) with (- (T * T / 2) * / D).
-    rewrite (ltac:(ring_paths) : - (T * T / 2) * / D = - (T * T / 2 / D)). linarith.
+    rewrite (ltac:(cring_paths) : - (T * T / 2) * / D = - (T * T / 2 / D)). linarith.
   Qed.
 
 End PairBernstein.
@@ -150,5 +150,5 @@ End PairBernstein.
 Example pair_bernstein_radius_zero (n : nat) (v K : R)
   : sqrt (2 * v * 0 / INR (S n)) + 4 * K * 0 / (3 * INR (S n)) = 0.
 Proof.
-  rewrite (ltac:(ring_paths) : 2 * v * 0 / INR (S n) = 0), sqrt_0. ring_paths.
+  rewrite (ltac:(cring_paths) : 2 * v * 0 / INR (S n) = 0), sqrt_0. cring_paths.
 Qed.

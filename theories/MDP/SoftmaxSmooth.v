@@ -42,9 +42,9 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle.
-From Quince.Hierarchy Require Import List Notations.
+From Quince.Hierarchy Require Import List Notations CRingTactic CFieldTactic.
 From Quince.Combinatorics Require Import FiniteTypes ListSum ListSumMap.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
+From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities Abs AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 From Quince.MDP Require Import Pmf PmfExpectation Mdp BellmanResidual
   PerformanceDifference StochasticPolicy PolicyGradient SoftmaxPolicy
@@ -104,14 +104,14 @@ Section Ascent.
       refine (simulation K K' rg γ hγ0 hγ1 pol_rule s @ _).
       apply disc_expect_ext. intros x. unfold backup.
       rewrite !pol_kernel_expect, <- list_sum_map_minus.
-      apply list_sum_map_ext. intros a _. unfold Hq, W, rg. cbn. ring_paths. }
+      apply list_sum_map_ext. intros a _. unfold Hq, W, rg. cbn. cring_paths. }
     assert (hW : forall y, Rabs (W y) ≤ m * ι * ι).
     { intros y. unfold W. rewrite lv. exact (disc_expect_abs_bound _ _ _ _ _ _ _ _ softmax_dir_abs). }
     assert (hH : forall x a, Rabs (Hq x a - softmax_dir x) ≤ γ * (m * ι * ι)).
     { intros x a. unfold Hq.
       rewrite pmf_expect_plus, pmf_expect_const, pmf_expect_scal.
       assert (e1 : softmax_dir x + γ * pmf_expect (t x a) W - softmax_dir x
-                   = γ * pmf_expect (t x a) W) by ring_paths.
+                   = γ * pmf_expect (t x a) W) by cring_paths.
       rewrite e1, Rabs_mult, (Rabs_pos_eq γ hγ0).
       exact (Rmult_le_compat_l _ _ _ hγ0 (pmf_expect_abs_bound _ _ _ hW)). }
     assert (hG : forall x, Rabs (G x) ≤ 2 * m * (γ * (m * ι * ι))).
@@ -121,11 +121,11 @@ Section Ascent.
       refine (transport (fun z => Rabs z ≤ _) _ h).
       unfold G, bandit_mean. rewrite <- list_sum_map_minus.
       apply list_sum_map_ext. intros a _. change (bandit_pi (acts x) (θ x) a) with (p x a).
-      change (bandit_pi (acts x) (fun b => θ x b + u x b) a) with (p' x a). ring_paths. }
+      change (bandit_pi (acts x) (fun b => θ x b + u x b) a) with (p' x a). cring_paths. }
     rewrite e.
     pose proof (disc_expect_abs_bound K' γ hγ0 hγ1 pol_rule s G _ hG) as k.
     pose proof (Rabs_opp_le (D' s G)) as k1.
-    assert (e2 : 2 * m * (γ * (m * ι * ι)) * ι = 2 * γ * (m * m) * (ι * ι * ι)) by ring_paths.
+    assert (e2 : 2 * m * (γ * (m * ι * ι)) * ι = 2 * γ * (m * m) * (ι * ι * ι)) by cring_paths.
     rewrite e2 in k. linarith.
   Qed.
 
@@ -137,9 +137,9 @@ Section Ascent.
     assert (hB0 : 0 ≤ B) by (pose proof (Rle_0_sqr m); linarith).
     (* The value difference along the line [θ + v u], from [v = 0] to [v = 1]. *)
     assert (e0 : line θ u 0 = θ).
-    { apply path_forall. intros x. apply path_forall. intros a. unfold line. ring_paths. }
+    { apply path_forall. intros x. apply path_forall. intros a. unfold line. cring_paths. }
     assert (e1 : line θ u 1 = θ').
-    { apply path_forall. intros x. apply path_forall. intros a. unfold line. ring_paths. }
+    { apply path_forall. intros x. apply path_forall. intros a. unfold line. cring_paths. }
     pose proof (value_difference t reward acts γ hγ0 hγ1 (fun v => softmax acts ne (line θ u v)) 0 1 s)
       as hv.
     cbn beta in hv. rewrite e0, e1 in hv.
@@ -162,18 +162,17 @@ Section Ascent.
       pose proof (Rmult_le_compat_r (ι * ι * ι) _ _
                     (Rmult_le_pos _ _ (Rmult_le_pos _ _ (Rlt_le_incl _ _ hi) (Rlt_le_incl _ _ hi))
                        (Rlt_le_incl _ _ hi)) q) as q'.
-      assert (e : 2 * γ * (m * m) * (ι * ι * ι) = 2 * (γ * (m * m) * (ι * ι * ι))) by ring_paths.
-      assert (e' : γ * B * (ι * ι * ι) = γ * (B * (ι * ι * ι))) by ring_paths.
+      assert (e : 2 * γ * (m * m) * (ι * ι * ι) = 2 * (γ * (m * m) * (ι * ι * ι))) by cring_paths.
+      assert (e' : γ * B * (ι * ι * ι) = γ * (B * (ι * ι * ι))) by cring_paths.
       rewrite e. rewrite e' in q'. linarith. }
     assert (k2 : γ * T ≤ T).
     { pose proof (Rmult_le_compat_r _ _ _ hT (Rlt_le_incl _ _ hγ1)) as q.
       rewrite Rmult_1_l in q. exact q. }
     assert (k3 : - (ι * B / 2) * ι = (γ * T - T) / 2).
-    { unfold T. field_paths.
-      split; [exact (Rlt_Req_neq' _ Rlt_0_2) | exact (Rlt_Req_neq' _ hg)]. }
+    { unfold T. cfield_paths. repeat split; positivity. }
     rewrite k3 in h1.
-    assert (eT : 2 * B * (ι * ι * ι) = 2 * T) by (unfold T; ring_paths). rewrite eT.
-    assert (hv' : V' s = V s + D' s Δ) by (rewrite <- hv; ring_paths). rewrite hv'.
+    assert (eT : 2 * B * (ι * ι * ι) = 2 * T) by (unfold T; cring_paths). rewrite eT.
+    assert (hv' : V' s = V s + D' s Δ) by (rewrite <- hv; cring_paths). rewrite hv'.
     set (M := 2 * γ * (m * m) * (ι * ι * ι)) in *.
     set (a1 := V s) in *. set (a2 := D' s Δ) in *.
     set (a3 := D' s softmax_dir) in *. set (a4 := Dθ s softmax_dir) in *.

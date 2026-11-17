@@ -38,8 +38,8 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle
   Colimits.Quotient Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets Notations RangeSum Projective.
-From Quince.Reals Require Import Axioms Derived Ring Inequalities Abs
+From Quince.Hierarchy Require Import FinSets Notations RangeSum Projective CRingTactic.
+From Quince.Reals Require Import Axioms Derived Inequalities Abs
   AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences ProductDivergent.
@@ -137,7 +137,7 @@ Section Fixed.
 
   Local Lemma hrec_ab (t : nat) (i : Fin n) (z : X)
     : x (S t) i z = (1 - alpha t i z) * x t i z + alpha t i z * (Fd t i z + w t i z).
-  Proof. rewrite hrec. ring_paths. Qed.
+  Proof. rewrite hrec. cring_paths. Qed.
 
   (** The drift is below [ρ ‖xₜ‖ + (1 + ρ) ‖x*‖], so theorem 1 bounds the iterates. *)
   Lemma fixed_bounded : ae (pmeasure P) (fun z => merely {c : R & forall t i, Rabs (x t i z) ≤ c}).
@@ -153,13 +153,13 @@ Section Fixed.
     { refine (ae_mono _ _ _ _ hF). intros z hz t i.
       pose proof (hz t i) as h1.
       pose proof (Rabs_triang (Fd t i z - xs i) (xs i)) as tr.
-      assert (e : Fd t i z - xs i + xs i = Fd t i z) by ring_paths. rewrite e in tr.
+      assert (e : Fd t i z - xs i + xs i = Fd t i z) by cring_paths. rewrite e in tr.
       pose proof (vmax_abs_ge n xs i).
       pose proof (Rmult_le_compat_l _ _ _ hr0 (vmax_abs_sub_le n (fun j => x t j z) xs)) as h2. cbn beta in h2.
       assert (e2 : rho * (vmax_abs n (fun j => x t j z) + vmax_abs n xs)
-                   = rho * vmax_abs n (fun j => x t j z) + rho * vmax_abs n xs) by ring_paths.
+                   = rho * vmax_abs n (fun j => x t j z) + rho * vmax_abs n xs) by cring_paths.
       rewrite e2 in h2.
-      assert (e3 : (1 + rho) * vmax_abs n xs = vmax_abs n xs + rho * vmax_abs n xs) by ring_paths. rewrite e3.
+      assert (e3 : (1 + rho) * vmax_abs n xs = vmax_abs n xs + rho * vmax_abs n xs) by cring_paths. rewrite e3.
       linarith. }
     exact (tsitsiklis_theorem1_beta P F x alpha alpha w Fd rho ((1 + rho) * vmax_abs n xs) A B hr0 hr1 hD
               hA hB mx0 ma ma mF mw ha01 hb0 hba ha hce hv hF' hrec_ab C hC).

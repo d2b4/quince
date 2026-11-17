@@ -36,8 +36,8 @@
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle
   Colimits.Quotient Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets Notations Orders RangeSum
-  OrderedSquares Projective.
-From Quince.Reals Require Import Axioms Derived Ring Inequalities Abs.
+  OrderedSquares Projective CRingTactic.
+From Quince.Reals Require Import Axioms Derived Inequalities Abs.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences ProductDivergent HarmonicSeries.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel
@@ -181,7 +181,7 @@ Section FixedEventually.
     : ae (pmeasure P) (fun z => forall i, Un_cv (fun t => x t i z) (xs i)).
   Proof.
     assert (hrec_ab : forall t i z, x (S t) i z = (1 - alpha t i z) * x t i z + alpha t i z * (Fd t i z + w t i z)).
-    { intros t i z. rewrite hrec. ring_paths. }
+    { intros t i z. rewrite hrec. cring_paths. }
     pose proof (x_adapted_beta F x alpha alpha w Fd mx0 ma ma mF mw hrec_ab) as mx.
     assert (ha01 : ae (pmeasure P) (fun z => forall t i, (0 ≤ alpha (t + N)%nat i z)
                                                         * (alpha (t + N)%nat i z ≤ 1))).

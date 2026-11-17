@@ -27,10 +27,10 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import List FinSets Notations.
+From Quince.Hierarchy Require Import List FinSets Notations CRingTactic.
 From Quince.Combinatorics Require Import FiniteTypes ListSum ListSumMap
   FiniteSum FiniteSumRing.
-From Quince.Reals Require Import Axioms Derived Ring Inequalities.
+From Quince.Reals Require Import Axioms Derived Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.MDP Require Import Pmf Mdp BellmanResidual StochasticPolicy
   SoftmaxPolicy SoftmaxPartial SoftmaxDirection.
@@ -48,8 +48,8 @@ Section Visits.
 
   Lemma disc_expect_zero (s : X) : D s (fun _ => 0) = 0.
   Proof.
-    transitivity (D s (fun _ => 0 * 0)); [apply disc_expect_ext; intros x; ring_paths |].
-    rewrite (disc_expect_scal t γ hγ0 hγ1 σ s 0 (fun _ => 0)). ring_paths.
+    transitivity (D s (fun _ => 0 * 0)); [apply disc_expect_ext; intros x; cring_paths |].
+    rewrite (disc_expect_scal t γ hγ0 hγ1 σ s 0 (fun _ => 0)). cring_paths.
   Qed.
 
   Lemma disc_expect_sum_fin (n : nat) (F : Fin n -> X -> R) (s : X)
@@ -74,8 +74,8 @@ Section Visits.
     { apply disc_expect_ext. intros y. symmetry.
       transitivity (f y * (if dec_paths y y then 1 else 0)).
       - refine (fsum_single (fun x => f x * (if dec_paths x y then 1 else 0)) y (fun x nx => _)).
-        destruct (dec_paths x y) as [q | _]; [destruct (nx q) | ring_paths].
-      - destruct (dec_paths y y) as [_ | q]; [ring_paths | destruct (q idpath)]. }
+        destruct (dec_paths x y) as [q | _]; [destruct (nx q) | cring_paths].
+      - destruct (dec_paths y y) as [_ | q]; [cring_paths | destruct (q idpath)]. }
     rewrite (disc_expect_fsum (fun x y => f x * (if dec_paths x y then 1 else 0)) s).
     apply fsum_ext. intros x. exact (disc_expect_scal t γ hγ0 hγ1 σ s (f x) _).
   Qed.
@@ -120,7 +120,7 @@ Section Gradient.
                                                  (Rle_trans _ _ _ (hf s) (hD s))) x)).
     refine (Rle_trans _ _ _ _ (Rmult_le_compat_l _ _ _ (hμ0 x) (hD x))).
     unfold f. destruct (dec_paths x x) as [_ | n]; [| destruct (n idpath)].
-    refine (Rle_rewrite_r _ (Rle_refl _)). ring_paths.
+    refine (Rle_rewrite_r _ (Rle_refl _)). cring_paths.
   Qed.
 
   Definition softmax_grad (x : X) (a : A x) : R := softmax_visits x * (p x a * (Q x a - V x)).
@@ -140,11 +140,11 @@ Section Gradient.
     { apply fsum_ext. intros s. rewrite disc_expect_visits. exact (fsum_mult_l (μ s) _). }
     rewrite fsum_swap. apply fsum_ext. intros x.
     transitivity (dir x * softmax_visits x).
-    { unfold softmax_visits. rewrite fsum_mult_l. apply fsum_ext. intros s. ring_paths. }
+    { unfold softmax_visits. rewrite fsum_mult_l. apply fsum_ext. intros s. cring_paths. }
     unfold dir, softmax_dir, softmax_grad.
     transitivity (softmax_visits x * list_sum (list_map (fun a => p x a * u x a * (Q x a - V x))
-                                                 (acts x))); [ring_paths |].
-    rewrite <- list_sum_map_mult_l. apply list_sum_map_ext. intros a _. ring_paths.
+                                                 (acts x))); [cring_paths |].
+    rewrite <- list_sum_map_mult_l. apply list_sum_map_ext. intros a _. cring_paths.
   Qed.
 
   Lemma grad_sq_nonneg : 0 ≤ grad_sq.
@@ -185,7 +185,7 @@ Section Examples.
     cbn [list_map list_sum lp_weight softmax].
     rewrite !(softmax_one a0 (fun s _ => θ s) x).
     match goal with |- context [list_sum [?y]] => change (list_sum [y]) with (y + 0) end.
-    ring_paths.
+    cring_paths.
   Qed.
 
   Context (acts : forall s, list (A s)) (ne : forall s, acts s <> nil)
@@ -196,14 +196,14 @@ Section Examples.
     : softmax_objective t reward acts ne γ hγ0 hγ1 (fun _ => 0) φ = 0.
   Proof.
     unfold softmax_objective.
-    refine (fsum_ext _ _ (fun s => _) @ fsum_zero). ring_paths.
+    refine (fsum_ext _ _ (fun s => _) @ fsum_zero). cring_paths.
   Qed.
 
   Example softmax_visits_zero_weight (x : X)
     : softmax_visits t acts ne γ hγ0 hγ1 (fun _ => 0) φ x = 0.
   Proof.
     unfold softmax_visits.
-    refine (fsum_ext _ _ (fun s => _) @ fsum_zero). ring_paths.
+    refine (fsum_ext _ _ (fun s => _) @ fsum_zero). cring_paths.
   Qed.
 
   (** So the gradient is 0. *)
@@ -214,8 +214,8 @@ Section Examples.
     refine (fsum_ext _ _ (fun x => _) @ fsum_zero).
     transitivity (0 * list_sum (list_map (fun _ => 0) (acts x))).
     - rewrite <- list_sum_map_mult_l. apply list_sum_map_ext. intros a _.
-      rewrite softmax_visits_zero_weight. ring_paths.
-    - ring_paths.
+      rewrite softmax_visits_zero_weight. cring_paths.
+    - cring_paths.
   Qed.
 
 End Examples.

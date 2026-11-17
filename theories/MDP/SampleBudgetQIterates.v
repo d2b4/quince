@@ -31,8 +31,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Notations Subsets.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Dist
+From Quince.Hierarchy Require Import Notations Subsets CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities Abs AbsTriangle Dist
   Pow.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Ln.
@@ -74,7 +74,7 @@ Section QIterates.
     rewrite Rabs_mult, (Rabs_pos_eq _ hγ0).
     pose proof (Rmult_le_compat_l _ _ _ hγ0 h2) as h3.
     assert (h1γ : 0 < 1 - γ) by (change (0 < 1 - γ); linarith).
-    assert (e : B = ρ + γ * B) by (field_paths; exact (Rlt_Req_neq' _ h1γ)).
+    assert (e : B = ρ + γ * B) by (cfield_paths; repeat split; positivity).
     linarith.
   Qed.
 
@@ -89,7 +89,7 @@ Section QIterates.
     { apply Rmult_le_pos; [exact hρ0 |]. apply Rlt_le_incl, Rinv_pos.
       change (0 < 1 - γ); linarith. }
     apply (sup_dist_le _ _ _ hB). intros sa. unfold Rdist.
-    rewrite (ltac:(ring_paths) : 0 - Q sa = - Q sa), Rabs_Ropp.
+    rewrite (ltac:(cring_paths) : 0 - Q sa = - Q sa), Rabs_Ropp.
     exact (opt_q_abs_bound sa).
   Qed.
 
@@ -185,7 +185,7 @@ Section PluginQIterates.
                   (q_iterate_dist inh u reward γ hγ0 hγ1 ρ (Rlt_le_incl _ _ hρ0) hρ k))
       as h1.
     unfold Rdist in h1.
-    rewrite (ltac:(ring_paths)
+    rewrite (ltac:(cring_paths)
               : q_iterate inh u reward γ k (s; a) - Qt (s; a)
                 = (q_iterate inh u reward γ k (s; a) - opt_q inh u reward γ hγ0 hγ1 (s; a))
                   + (opt_q inh u reward γ hγ0 hγ1 (s; a) - Qt (s; a))).

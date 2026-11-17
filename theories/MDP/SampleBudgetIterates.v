@@ -26,8 +26,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Notations.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Dist
+From Quince.Hierarchy Require Import Notations CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities Abs AbsTriangle Dist
   Pow.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp Ln.
@@ -76,7 +76,7 @@ Section Iterates.
     { apply Rmult_le_pos; [exact hρ0 |]. apply Rlt_le_incl, Rinv_pos.
       change (0 < 1 - γ); linarith. }
     apply (sup_dist_le _ _ _ hB). intros s. unfold Rdist.
-    rewrite (ltac:(ring_paths) : 0 - V s = - V s), Rabs_Ropp.
+    rewrite (ltac:(cring_paths) : 0 - V s = - V s), Rabs_Ropp.
     exact (opt_value_abs_bound s).
   Qed.
 
@@ -91,15 +91,15 @@ Lemma pow_le_of_count (γ c : R) (hγ0 : 0 < γ) (hγ1 : γ < 1) (hc : 0 < c) (k
 Proof.
   assert (hl : 0 < ln (/ γ)).
   { rewrite <- ln_1. apply (ln_increasing _ _ Rlt_0_1).
-    rewrite (ltac:(field_paths; exact (Rlt_Req_neq' _ hγ0)) : / γ = 1 + (1 - γ) / γ).
+    rewrite (ltac:(cfield_paths; repeat split; positivity) : / γ = 1 + (1 - γ) / γ).
     pose proof (Rdiv_pos (1 - γ) γ ltac:(linarith) hγ0). linarith. }
   pose proof (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ hl) hk) as h.
-  rewrite (ltac:(field_paths; exact (Rlt_Req_neq' _ hl))
+  rewrite (ltac:(cfield_paths; repeat split; positivity)
             : ln (/ c) * / ln (/ γ) * ln (/ γ) = ln (/ c)) in h.
   rewrite (ln_Rinv _ hc), (ln_Rinv _ hγ0) in h.
   rewrite <- (exp_ln _ (pow_lt γ k hγ0)), <- (exp_ln _ hc).
   apply exp_le. rewrite (ln_pow _ k hγ0).
-  rewrite (ltac:(ring_paths) : INR k * - ln γ = - (INR k * ln γ)) in h. linarith.
+  rewrite (ltac:(cring_paths) : INR k * - ln γ = - (INR k * ln γ)) in h. linarith.
 Qed.
 
 (** [k ≥ ln(B/ε)/ln(1/γ)] gives [γᵏ B ≤ ε] for [B = ρ/(1 - γ)]. *)
@@ -111,13 +111,13 @@ Proof.
   set (B := ρ * / (1 - γ)) in *.
   assert (hB : 0 < B) by exact (Rmult_lt_0_compat _ _ hρ0 (Rinv_pos _ h1γ)).
   assert (hc : 0 < ε / B) by exact (Rdiv_pos _ _ hε hB).
-  rewrite (ltac:(unfold B; field_paths; repeat split; apply Rlt_Req_neq';
-                 first [exact hε | exact hρ0 | exact h1γ])
+  rewrite (ltac:(unfold B; cfield_paths; repeat split; apply Rlt_neq;
+                 first [assumption | linarith])
             : B / ε = / (ε / B)) in hk.
   pose proof (pow_le_of_count γ (ε / B) hγ hγ1 hc k hk) as h.
   pose proof (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ hB) h) as h'.
-  rewrite (ltac:(unfold B; field_paths; repeat split; apply Rlt_Req_neq';
-                 first [exact hρ0 | exact h1γ]) : ε / B * B = ε) in h'.
+  rewrite (ltac:(unfold B; cfield_paths; repeat split; apply Rlt_neq;
+                 first [assumption | linarith]) : ε / B * B = ε) in h'.
   exact h'.
 Qed.
 
@@ -169,7 +169,7 @@ Section PluginIterates.
                   (value_iterate_dist inh u reward γ hγ0 hγ1 ρ (Rlt_le_incl _ _ hρ0) hρ k))
       as h1.
     unfold Rdist in h1.
-    rewrite (ltac:(ring_paths)
+    rewrite (ltac:(cring_paths)
               : value_iterate inh u reward γ k s - Vt s
                 = (value_iterate inh u reward γ k s - opt_value inh u reward γ hγ0 hγ1 s)
                   + (opt_value inh u reward γ hγ0 hγ1 s - Vt s)).

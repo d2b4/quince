@@ -38,8 +38,8 @@
     docs/sources/licenses/FormalML.md. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Notations RangeSum.
-From Quince.Reals Require Import Axioms Derived Ring Inequalities Abs
+From Quince.Hierarchy Require Import Notations RangeSum CRingTactic.
+From Quince.Reals Require Import Axioms Derived Inequalities Abs
   AbsTriangle Dist.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences InfiniteProduct.
@@ -61,11 +61,11 @@ Section Restart.
     : W (t + t0)%nat 0%nat = prod_range (fun k => 1 - alpha (k + t0)%nat) t * W t0 0%nat + W t t0.
   Proof.
     induction t as [| t IH].
-    - rewrite h0. change (W t0 0%nat = 1 * W t0 0%nat + 0). ring_paths.
+    - rewrite h0. change (W t0 0%nat = 1 * W t0 0%nat + 0). cring_paths.
     - change (W (S (t + t0)) 0%nat
               = prod_range (fun k => 1 - alpha (k + t0)%nat) t * (1 - alpha (t + t0)%nat) * W t0 0%nat
                 + W (S t) t0).
-      rewrite (hrec 0%nat), (hrec t0), nat_add_zero_r, IH. ring_paths.
+      rewrite (hrec 0%nat), (hrec t0), nat_add_zero_r, IH. cring_paths.
   Qed.
 
   Lemma restart_abs_le (ha0 : forall t, 0 ≤ alpha t) (ha1 : forall t, alpha t ≤ 1) (t0 t : nat)
@@ -78,7 +78,7 @@ Section Restart.
     { apply prod_range_le_1; intros k; [pose proof (ha1 (k + t0)%nat) | pose proof (ha0 (k + t0)%nat)];
         linarith. }
     assert (e : W t t0 = W (t + t0)%nat 0%nat + - (p * W t0 0%nat)).
-    { rewrite (restart_split t0 t). unfold p. ring_paths. }
+    { rewrite (restart_split t0 t). unfold p. cring_paths. }
     rewrite e. refine (Rle_trans _ _ _ (Rabs_triang _ _) _).
     rewrite Rabs_Ropp, Rabs_mult, (Rabs_pos_eq p p0).
     pose proof (Rabs_pos (W t0 0%nat)).
@@ -134,7 +134,7 @@ Example restart_alpha_one (W : nat -> nat -> R) (beta w : nat -> R)
   (t0 t : nat)
   : W (S t + t0)%nat 0%nat = W (S t) t0.
 Proof.
-  rewrite (restart_split W (fun _ => 1) beta w h0 hrec t0 (S t)), prod_range_S. ring_paths.
+  rewrite (restart_split W (fun _ => 1) beta w h0 hrec t0 (S t)), prod_range_S. cring_paths.
 Qed.
 
 (** * 3. Almost surely *)

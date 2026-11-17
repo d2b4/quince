@@ -35,9 +35,9 @@
 
 
 From HoTT Require Import Basics.
-From Quince.Hierarchy Require Import Notations OrderedSquares.
+From Quince.Hierarchy Require Import Notations OrderedSquares CRingTactic CFieldTactic.
 From Quince.Combinatorics Require Import FiniteTypes.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
+From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities Abs AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sqrt.
 From Quince.MDP Require Import Pmf PmfExpectation PmfVariance Mdp BellmanResidual
@@ -74,7 +74,7 @@ Section TotalVariance.
     assert (e : pmf_expect (t s (σ s)) (fun y => reward s (σ s) y + γ * V y) = V s).
     { rewrite pmf_expect_plus, pmf_expect_scal, (ltv_corec t reward σ γ hγ0 hγ1 s).
       reflexivity. }
-    rewrite e. ring_paths.
+    rewrite e. cring_paths.
   Qed.
 
   (** The discounted sum, at discount [γ²], of the one-step variances. *)
@@ -119,8 +119,8 @@ Section TotalVariance.
     rewrite (pmf_expect_ext _ _ (fun y => (reward x (σ x) y * reward x (σ x) y
                                            + 2 * γ * (reward x (σ x) y * V y))
                                           + γ * γ * (V y * V y)))
-      by (intros y; ring_paths).
-    rewrite pmf_expect_plus, pmf_expect_scal. ring_paths.
+      by (intros y; cring_paths).
+    rewrite pmf_expect_plus, pmf_expect_scal. cring_paths.
   Qed.
 
   (** * 2. The bounds *)
@@ -161,9 +161,9 @@ Section TotalVariance.
                   _ _ hle) as h.
     rewrite disc_expect_const in h.
     assert (e : (ρ * ρ + 2 * γ * (ρ * B)) * / (1 - γ * γ) = B * B).
-    { field_paths. split; [exact (Rlt_Req_neq' _ hp) |].
+    { cfield_paths. split; [exact (Rlt_neq _ hp) |].
       assert (hs : 0 < 1 - γ * γ) by (pose proof (disc_sq_lt_1 γ hγ0 hγ1); linarith).
-      exact (Rlt_Req_neq' _ hs). }
+      exact (Rlt_neq _ hs). }
     linarith.
   Qed.
 
@@ -176,7 +176,7 @@ Section TotalVariance.
     rewrite (disc_expect_ext _ _ _ _ _ s step_var
                (fun x => (total_var x - γ * pmf_expect (t x (σ x)) total_var)
                          + γ * (1 - γ) * pmf_expect (t x (σ x)) total_var)).
-    2:{ intros x. rewrite (total_var_bellman x). ring_paths. }
+    2:{ intros x. rewrite (total_var_bellman x). cring_paths. }
     rewrite disc_expect_plus, disc_expect_telescope, disc_expect_scal.
     assert (hP : D s (fun x => pmf_expect (t x (σ x)) total_var) ≤ B * B * / (1 - γ)).
     { rewrite <- (disc_expect_const t γ hγ0 hγ1 σ s (B * B)). apply disc_expect_le. intros x.
@@ -184,7 +184,7 @@ Section TotalVariance.
                 (Rle_of_eq _ _ (pmf_expect_const _ _))). }
     pose proof (Rmult_le_compat_l _ _ _ (Rmult_le_pos _ _ hγ0 (Rlt_le_incl _ _ hp)) hP) as h.
     assert (e : γ * (1 - γ) * (B * B * / (1 - γ)) = γ * (B * B)).
-    { field_paths. exact (Rlt_Req_neq' _ hp). }
+    { cfield_paths. repeat split; positivity. }
     pose proof (hΣ s). linarith.
   Qed.
 
@@ -206,7 +206,7 @@ Section TotalVariance.
                (Rlt_le_incl _ _ (Rinv_pos _ hp))).
     - refine (Rle_trans _ _ _ (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ (Rinv_pos _ hp))
                                  (disc_step_var_bound s)) (Rle_of_eq _ _ _)).
-      ring_paths.
+      cring_paths.
   Qed.
 
 End TotalVariance.
@@ -228,5 +228,5 @@ Example total_var_ret {X : Type} `{Finite X} {A : X -> Type} (next : X -> X)
 Proof.
   rewrite total_var_disc, (disc_expect_ext _ _ _ _ _ s _ (fun _ => 0)
                               (step_var_ret next reward γ hγ0 hγ1 σ)).
-  rewrite disc_expect_const. ring_paths.
+  rewrite disc_expect_const. cring_paths.
 Qed.

@@ -23,8 +23,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Notations Subsets RangeSum.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
+From Quince.Hierarchy Require Import Notations Subsets RangeSum CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Ring Derived Order Inequalities Abs AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel
@@ -69,7 +69,7 @@ Section PluginMean.
     pose proof (Rinv_l_left _ (Rlt_neq _ (INR_S_pos n))) as u.
     set (c := pmf_expect (t x a) g).
     set (m := sum_range _ (S n)).
-    refine (_ @ ap (fun z => / N * m - z * c) u^ @ _); ring_paths.
+    refine (_ @ ap (fun z => / N * m - z * c) u^ @ _); cring_paths.
   Qed.
 
   Lemma abs_ge_pair_mean_dev (g : X -> R) (x : X) (a : A x) (τ : R)
@@ -80,14 +80,14 @@ Section PluginMean.
     set (cs := centred_sum P (fun k ω => g (Y x a k ω)) (S n)).
     assert (e : forall ω, Rabs (cs ω) = N * Rabs (pair_mean_dev g x a ω)).
     { intros ω. rewrite pair_mean_dev_centred, Rabs_mult, (Rabs_pos_eq (/ N)).
-      - set (c := Rabs _). refine (_ @ ap (fun z => z * c) u^ @ _); ring_paths.
+      - set (c := Rabs _). refine (_ @ ap (fun z => z * c) u^ @ _); cring_paths.
       - exact (Rlt_le_incl _ _ (Rinv_pos _ hN)). }
     apply path_subset; intros ω; cbn; rewrite e.
     - intros h. exact (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ hN) h).
     - intros h. pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ (Rinv_pos _ hN)) h) as h'.
       change (/ N * (N * τ) ≤ / N * (N * Rabs (pair_mean_dev g x a ω))) in h'.
       assert (k : forall z, / N * (N * z) = z).
-      { intros z. refine (_ @ ap (fun w => w * z) u @ _); ring_paths. }
+      { intros z. refine (_ @ ap (fun w => w * z) u @ _); cring_paths. }
       rewrite !k in h'. exact h'.
   Qed.
 
@@ -139,7 +139,7 @@ Section PluginMean.
     rewrite w.
     set (d := hi - lo) in *. clearbody d. set (m := N) in *. clearbody m.
     assert (e : - (2 * (m * τ * (m * τ))) / (m * (d * d)) = - (2 * (m * (τ * τ))) / (d * d)).
-    { field_paths. repeat split; apply Rlt_Req_neq'; assumption. }
+    { cfield_paths. repeat split; apply Rlt_neq; assumption. }
     rewrite e. exact (Rle_refl _).
   Qed.
 
@@ -153,6 +153,6 @@ Section PluginMean.
 
   (** A constant has no plug-in error. *)
   Example mean_dev_const (c : R) (s : X) (ω : Ω) : mean_dev (fun _ _ => c) s ω = 0.
-  Proof. unfold mean_dev, pair_mean_dev. rewrite !pmf_expect_const. ring_paths. Qed.
+  Proof. unfold mean_dev, pair_mean_dev. rewrite !pmf_expect_const. cring_paths. Qed.
 
 End PluginMean.

@@ -31,8 +31,8 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle
   Colimits.Quotient Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets Notations RangeSum Projective.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Archimedean Abs.
+From Quince.Hierarchy Require Import FinSets Notations RangeSum Projective CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Archimedean Abs.
 From Quince.Analysis Require Import Sequences ProductDivergent.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel
   ExtendedReal ExtendedSeries MeasurableReal AlmostEverywhere LpIntegrable
@@ -65,8 +65,7 @@ End Runs.
 
 Example ts_runs_one {X : Type} (w : nat -> Fin 1 -> X -> R) (z : X)
   : ts_runs (fun _ _ _ => 1) (fun _ _ _ => 1) w (fun _ _ => 1) (inr tt) 1 0 z = w 0%nat (inr tt) z.
-Proof. change ((1 - 1) * 0 + 1 * (/ 1 * w 0%nat (inr tt) z) = w 0%nat (inr tt) z). field_paths.
-  exact (Rlt_Req_neq' _ Rlt_0_1).
+Proof. change ((1 - 1) * 0 + 1 * (/ 1 * w 0%nat (inr tt) z) = w 0%nat (inr tt) z). cfield_paths.
 Qed.
 
 (** * 2. The restarted runs from 0 converge almost surely *)
@@ -100,8 +99,7 @@ Section Converge.
   Proof.
     pose proof (Rlt_le_trans _ _ _ Rlt_0_1 (hG1 t z)) as p.
     rewrite (Rabs_pos_eq _ (Rlt_le_incl _ _ (Rinv_pos _ p))).
-    refine (Rle_rewrite_r _ (Rinv_le_contravar _ _ Rlt_0_1 (hG1 t z))). field_paths.
-    exact (Rlt_Req_neq' _ Rlt_0_1).
+    refine (Rle_rewrite_r _ (Rinv_le_contravar _ _ Rlt_0_1 (hG1 t z))). cfield_paths.
   Qed.
 
   #[local] Instance islp_ww (t : nat) (i : Fin n) : IsLp (pmeasure P) 2 (ts_ww w G t i)
@@ -142,7 +140,7 @@ Section Converge.
     change ((1 - alpha (t + 0)%nat i z) * ts_runs alpha beta w G i t 0 z
             + beta (t + 0)%nat i z * ts_ww w G (t + 0)%nat i z
             = (1 - alpha t i z) * ts_runs alpha beta w G i t 0 z + ts_ww w G t i z * beta t i z).
-    rewrite nat_add_zero_r. ring_paths.
+    rewrite nat_add_zero_r. cring_paths.
   Qed.
 
   (** For each [i], the run from 0 tends to 0 when [Σ βₜ²] is bounded, by lemma 1. *)

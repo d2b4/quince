@@ -43,8 +43,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Notations OrderedSquares.
-From Quince.Reals Require Import Axioms Derived Ring Inequalities Abs
+From Quince.Hierarchy Require Import Notations OrderedSquares CRingTactic.
+From Quince.Reals Require Import Axioms Derived Inequalities Abs
   AbsTriangle Dist.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sqrt.
@@ -92,7 +92,7 @@ Section RuleLoss.
     assert (he2 : forall y, Rabs (Lu σ y - Vt y) ≤ g + τ * / (1 - γ)).
     { intro y. pose proof (coord_le_sup_dist (Lu σ) Vu y) as h1. unfold Rdist in h1.
       pose proof (opt_value_close inh t u reward γ hγ0 hγ1 τ hτ y) as h2.
-      rewrite (ltac:(ring_paths) : Lu σ y - Vt y = (Lu σ y - Vu y) + (Vu y - Vt y)).
+      rewrite (ltac:(cring_paths) : Lu σ y - Vt y = (Lu σ y - Vu y) + (Vu y - Vt y)).
       refine (Rle_trans _ _ _ (Rabs_triang _ _) _). linarith. }
     pose proof (rule_dev_variance_bound t u reward γ hγ0 hγ1 n ρ hρ0 hρ σ Vt
                   (fun x => w x (σ x)) (fun x => hw x _) L e1 _ hL
@@ -114,7 +114,7 @@ Section RuleLoss.
     clear hρ hρ0.
     assert (q : 0 < 1 - κ) by linarith.
     assert (h1 : (1 - κ) * d ≤ a).
-    { rewrite (ltac:(ring_paths) : (1 - κ) * d = d - κ * d). linarith. }
+    { rewrite (ltac:(cring_paths) : (1 - κ) * d = d - κ * d). linarith. }
     exact (le_div_of_mult d a (1 - κ) q h1).
   Qed.
 
@@ -147,7 +147,7 @@ Section RuleLoss.
     set (d := sup_dist (Lt σ) Vt) in *.
     assert (hd0 : 0 ≤ d) by exact (sup_dist_nonneg _ _).
     assert (q : 0 < 1 - γ) by linarith.
-    assert (eκ : γ * (k * d * / (1 - γ)) = γ * k * / (1 - γ) * d) by ring_paths.
+    assert (eκ : γ * (k * d * / (1 - γ)) = γ * k * / (1 - γ) * d) by cring_paths.
     rewrite eκ in hsim.
     assert (hκ0 : 0 ≤ γ * k * / (1 - γ)).
     { apply Rmult_le_pos; [exact (Rmult_le_pos _ _ hγ0 hk0) |].
@@ -160,7 +160,7 @@ Section RuleLoss.
       pose proof (hsim s) as h1. pose proof (hmain s) as h2. pose proof (he s) as h3.
       pose proof (coord_le_sup_dist (Lu σ) Vu s) as h4. unfold Rdist in h4.
       change (Du σ s (fun x => pd Vt x (σ x))) with M in h1, h2.
-      rewrite (ltac:(ring_paths)
+      rewrite (ltac:(cring_paths)
                 : Lt σ s - Vt s
                   = (- (Lu σ s - Lt σ s - M) + - M) + ((Lu σ s - Vu s) + (Vu s - Vt s))).
       refine (Rle_trans _ _ _ (Rabs_triang _ _) _).
@@ -177,6 +177,6 @@ End RuleLoss.
 Example var_dev_bound_zero (γ : R) (n : nat) (ρ e1 e2 : R) : var_dev_bound γ n ρ 0 e1 e2 = 0.
 Proof.
   unfold var_dev_bound.
-  rewrite (ltac:(ring_paths) : 2 * 0 / INR (S n) = 0), sqrt_0.
-  ring_paths.
+  rewrite (ltac:(cring_paths) : 2 * 0 / INR (S n) = 0), sqrt_0.
+  cring_paths.
 Qed.

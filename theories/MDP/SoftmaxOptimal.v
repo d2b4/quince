@@ -30,9 +30,9 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle.
-From Quince.Hierarchy Require Import List Notations.
+From Quince.Hierarchy Require Import List Notations CRingTactic CFieldTactic.
 From Quince.Combinatorics Require Import FiniteTypes FiniteSum.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
+From Quince.Reals Require Import Axioms Derived Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences LimitAlgebra LimitOrder.
 From Quince.MDP Require Import Pmf PmfSeries Mdp BellmanPolicy BellmanOptimal BellmanResidual
@@ -56,7 +56,7 @@ Section Rules.
         (act_value t reward γ W x (σ x)). linarith. }
     pose proof (disc_expect_le t γ hγ0 hγ1 σ s _ (fun _ => 0) hr) as h.
     rewrite disc_expect_const, <- (bellman_residual t reward γ hγ0 hγ1 σ s W) in h.
-    assert (z : 0 / (1 - γ) = 0) by ring_paths. rewrite z in h.
+    assert (z : 0 / (1 - γ) = 0) by cring_paths. rewrite z in h.
     set (a1 := ltv t reward σ γ hγ0 hγ1 s) in *. set (a2 := W s) in *. clearbody a1 a2. linarith.
   Qed.
 
@@ -144,8 +144,7 @@ Proof.
   pose proof (Rlt_le_incl _ _ (Rmult_lt_0_compat _ _ (Rmult_lt_0_compat _ _ hg hg) hg)) as h3.
   set (c := (1 - γ) * (1 - γ) * (1 - γ)) in *. clearbody c.
   assert (e : c / 4 - c / 8 = c / 8).
-  { field_paths. pose proof Rlt_0_2 as h2. pose proof (Rmult_lt_0_compat _ _ h2 h2) as h4.
-    split; [exact (Rlt_Req_neq' _ (Rmult_lt_0_compat _ _ h2 h4)) | exact (Rlt_Req_neq' _ h4)]. }
+  { cfield_paths. repeat split; apply Rlt_neq; linarith. }
   assert (h8 : 0 < (8 : R)) by linarith.
   pose proof (Rmult_le_pos _ _ h3 (Rlt_le_incl _ _ (Rinv_pos _ h8))).
   linarith.

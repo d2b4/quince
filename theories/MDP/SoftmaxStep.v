@@ -23,10 +23,10 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle.
-From Quince.Hierarchy Require Import List Notations Orders OrderedRing.
+From Quince.Hierarchy Require Import List Notations Orders OrderedRing CRingTactic CFieldTactic.
 From Quince.Combinatorics Require Import FiniteTypes ListSum ListSumMap
   FiniteSum FiniteSumRing.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sqrt.
 From Quince.MDP Require Import Pmf BellmanResidual StochasticPolicy
@@ -66,13 +66,13 @@ Section Step.
     { intros x. unfold u.
       transitivity (η * η * list_sum (list_map (fun a => g θ x a * g θ x a) (acts x))).
       - rewrite <- list_sum_map_mult_l. refine (Rle_rewrite_r _ (Rle_refl _)).
-        apply list_sum_map_ext. intros a _. ring_paths.
+        apply list_sum_map_ext. intros a _. cring_paths.
       - apply Rmult_le_compat_l; [exact (Rmult_le_pos _ _ hη hη) |].
         exact (fsum_term_le (fun y => list_sum (list_map (fun a => g θ y a * g θ y a) (acts y)))
                  (fun y => list_sum_map_nonneg _ _ (fun b _ => Rle_0_sqr _)) x). }
     assert (hmB : η * sqrt (G θ) * (η * sqrt (G θ)) ≤ η * η * G θ).
     { refine (Rle_rewrite_r _ (Rle_refl _)).
-      transitivity (η * η * (sqrt (G θ) * sqrt (G θ))); [ring_paths |].
+      transitivity (η * η * (sqrt (G θ) * sqrt (G θ))); [cring_paths |].
       rewrite (sqrt_sqrt _ hG). reflexivity. }
     pose proof (fun s => softmax_ascent t reward hr0 hr1 acts ne γ hγ0 hγ1 θ u
                   (η * sqrt (G θ)) (η * η * G θ) hu hB hmB s) as h.
@@ -86,13 +86,13 @@ Section Step.
                            (softmax_dir t reward acts ne γ hγ0 hγ1 θ u)).
     assert (e : fsum (fun s => μ s * (Vf s + Df s - c))
                 = fsum (fun s => μ s * Vf s) + fsum (fun s => μ s * Df s) + (- c) * fsum μ).
-    { rewrite fsum_mult_l, <- !fsum_plus. apply fsum_ext. intros s. ring_paths. }
+    { rewrite fsum_mult_l, <- !fsum_plus. apply fsum_ext. intros s. cring_paths. }
     assert (eD : fsum (fun s => μ s * Df s) = η * G θ).
     { unfold Df. rewrite (grad_pairing t reward acts ne γ hγ0 hγ1 μ θ u).
       unfold grad_sq. rewrite fsum_mult_l. apply fsum_ext. intros x.
-      rewrite <- list_sum_map_mult_l. apply list_sum_map_ext. intros a _. unfold u. ring_paths. }
+      rewrite <- list_sum_map_mult_l. apply list_sum_map_ext. intros a _. unfold u. cring_paths. }
     change (fsum (fun s => μ s * Vf s) + η * G θ - c ≤ fsum (fun s => μ s * (Vf s + Df s - c))).
-    rewrite e, eD, hμ1. refine (Rle_rewrite_r _ (Rle_refl _)). ring_paths.
+    rewrite e, eD, hμ1. refine (Rle_rewrite_r _ (Rle_refl _)). cring_paths.
   Qed.
 
   (** The step size [(1 - γ)³ / 4]. *)
@@ -115,16 +115,15 @@ Section Step.
     pose proof (grad_sq_nonneg t reward acts ne γ hγ0 hγ1 μ θ) as hG.
     refine (Rle_trans _ _ _ _ (softmax_update_ascent η hη0 θ)).
     assert (hk : step_size * (ι * ι * ι) = / 4).
-    { unfold step_size. field_paths. pose proof Rlt_0_2 as h2.
-      split; [exact (Rlt_Req_neq' _ (Rmult_lt_0_compat _ _ h2 h2)) | exact (Rlt_Req_neq' _ hg)]. }
+    { unfold step_size. cfield_paths. repeat split; apply Rlt_neq; first [assumption | linarith]. }
     assert (hk0 : 0 ≤ ι * ι * ι).
     { pose proof (Rlt_le_incl _ _ (Rinv_pos _ hg)) as hi.
       exact (Rmult_le_pos _ _ (Rmult_le_pos _ _ hi hi) hi). }
     pose proof (Rmult_le_compat_r _ _ _ hk0 hη1) as h1. rewrite hk in h1.
     pose proof (Rmult_le_compat_l _ _ _ (Rmult_le_pos _ _ hη0 hG) h1) as h2.
     assert (e : 2 * (η * η * G θ) * (ι * ι * ι) = 2 * (η * G θ * (η * (ι * ι * ι))))
-      by ring_paths.
-    assert (e2 : η / 2 * G θ = η * G θ / 2) by ring_paths. rewrite e, e2.
+      by cring_paths.
+    assert (e2 : η / 2 * G θ = η * G θ / 2) by cring_paths. rewrite e, e2.
     set (P := η * G θ * _) in *. set (Q := η * G θ) in *. clearbody P Q. linarith.
   Qed.
 
@@ -151,10 +150,10 @@ Section Examples.
     : softmax_update t reward acts ne γ hγ0 hγ1 (fun _ => 0) 0 φ = φ.
   Proof.
     apply path_forall. intros s. apply path_forall. intros a.
-    unfold softmax_update. ring_paths.
+    unfold softmax_update. cring_paths.
   Qed.
 
   Example step_size_zero : step_size 0 = / 4.
-  Proof. unfold step_size. ring_paths. Qed.
+  Proof. unfold step_size. cring_paths. Qed.
 
 End Examples.

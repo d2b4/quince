@@ -32,8 +32,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import Notations.
-From Quince.Reals Require Import Axioms Derived Ring Inequalities Abs
+From Quince.Hierarchy Require Import Notations CRingTactic.
+From Quince.Reals Require Import Axioms Derived Inequalities Abs
   AbsTriangle Dist.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import FiniteArgmax.
@@ -123,7 +123,7 @@ Section OptimalSimulation.
       ≤ γ * e + τ.
   Proof.
     rewrite !opt_q_act_value.
-    rewrite (ltac:(ring_paths)
+    rewrite (ltac:(cring_paths)
               : act_value u reward γ Vu s a - act_value t reward γ Vt s a
                 = (act_value u reward γ Vu s a - act_value u reward γ Vt s a)
                   + (act_value u reward γ Vt s a - act_value t reward γ Vt s a)).
@@ -143,4 +143,4 @@ End OptimalSimulation.
 Example pair_dev_self {X : Type} {A : X -> Type} (t : forall s, A s -> Pmf X)
   (reward : forall s, A s -> X -> R) (γ : R) (W : X -> R) (s : X) (a : A s)
   : pair_dev t t reward γ W s a = 0.
-Proof. unfold pair_dev. ring_paths. Qed.
+Proof. unfold pair_dev. cring_paths. Qed.

@@ -46,9 +46,9 @@
     docs/sources/licenses/FormalML.md. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Notations.
+From Quince.Hierarchy Require Import Notations CRingTactic.
 From Quince.Combinatorics Require Import FiniteTypes.
-From Quince.Reals Require Import Axioms Ring Inequalities Abs AbsTriangle Pow
+From Quince.Reals Require Import Axioms Inequalities Abs AbsTriangle Pow
   Sum.
 From Quince.Analysis Require Import Sequences Series AbsoluteSeries
   GeometricSeries FiniteMax.
@@ -159,11 +159,11 @@ Section MDP.
                   (pmf_expect_series (t init (σ init)) (fun n s => pow γ n * expt_reward s n)
                      ltv ltv_spec))).
         intros N. apply sum_eq. intros n _. cbn beta.
-        rewrite expt_reward_succ, pmf_expect_scal, pow_S. ring_paths. }
+        rewrite expt_reward_succ, pmf_expect_scal, pow_S. cring_paths. }
       pose proof (infinite_sum_unique _ _ _ tail shifted) as e.
       change (ltv init - (0 + pow γ 0 * expt_reward init 0) = γ * pmf_expect (t init (σ init)) ltv) in e.
       rewrite pow_0, expt_reward_0 in e.
-      refine (_ @ ap (fun w => step_reward init + w) e). ring_paths.
+      refine (_ @ ap (fun w => step_reward init + w) e). cring_paths.
     Qed.
 
   End Value.
@@ -189,5 +189,5 @@ Proof.
   rewrite pmf_expect_ret in e. unfold step_reward in e. rewrite pmf_expect_ret in e.
   set (v := ltv _ _ _ _ _ _ _) in *.
   clearbody v. pose proof (ap (fun w => w - γ * v) e) as q. cbn beta in q.
-  refine (_ @ q @ _); ring_paths.
+  refine (_ @ q @ _); cring_paths.
 Qed.

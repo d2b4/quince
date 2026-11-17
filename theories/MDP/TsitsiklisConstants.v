@@ -27,8 +27,8 @@
     docs/sources/licenses/FormalML.md. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Notations OrderedSquares.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities MinMax.
+From Quince.Hierarchy Require Import Notations OrderedSquares CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.MDP Require Import TsitsiklisScale.
 
@@ -64,8 +64,8 @@ Section Constants.
   Proof.
     unfold ts_G0. pose proof (Rinv_l _ (Rlt_neq _ ts_eps_pos)) as e.
     assert (e2 : ts_eps beta * ((D + 1) / ts_eps beta + 1)
-                 = (D + 1) * (ts_eps beta / ts_eps beta) + ts_eps beta) by ring_paths.
-    rewrite e2, e. ring_paths.
+                 = (D + 1) * (ts_eps beta / ts_eps beta) + ts_eps beta) by cring_paths.
+    rewrite e2, e. cring_paths.
   Qed.
 
   Lemma ts_gamma_eps : ts_gamma beta * (1 + ts_eps beta) ≤ 1.
@@ -73,7 +73,7 @@ Section Constants.
     assert (eg : ts_gamma beta = 1 - ts_eps beta)
       by (unfold ts_gamma, ts_eps; apply Rle_antisym; linarith).
     rewrite eg.
-    assert (e : (1 - ts_eps beta) * (1 + ts_eps beta) = 1 - ts_eps beta * ts_eps beta) by ring_paths.
+    assert (e : (1 - ts_eps beta) * (1 + ts_eps beta) = 1 - ts_eps beta * ts_eps beta) by cring_paths.
     rewrite e. pose proof (Rle_0_sqr (ts_eps beta)). linarith.
   Qed.
 
@@ -87,11 +87,11 @@ Section Constants.
     - rewrite (Rmax_right _ _ l).
       pose proof (Rmult_le_compat_l beta _ _ hb0 l).
       assert (e : (beta + ts_eps beta) * ts_G0 beta D = beta * ts_G0 beta D + ts_eps beta * ts_G0 beta D)
-        by ring_paths.
+        by cring_paths.
       rewrite e, e0. linarith.
     - rewrite (Rmax_left _ _ (Rlt_le_incl _ _ l)).
       pose proof (Rmult_le_compat_l (ts_eps beta) _ _ (Rlt_le_incl _ _ ts_eps_pos) (Rlt_le_incl _ _ l)).
-      assert (e : (beta + ts_eps beta) * y = beta * y + ts_eps beta * y) by ring_paths.
+      assert (e : (beta + ts_eps beta) * y = beta * y + ts_eps beta * y) by cring_paths.
       rewrite e0 in X0. rewrite e. linarith.
   Qed.
 
@@ -107,7 +107,7 @@ Section Constants.
       as hM.
     set (S := scale m (ts_G0 beta D) (ts_eps beta) t) in *. clearbody S.
     assert (hS1 : S ≤ (1 + ts_eps beta) * S).
-    { assert (e : (1 + ts_eps beta) * S = S + ts_eps beta * S) by ring_paths. rewrite e.
+    { assert (e : (1 + ts_eps beta) * S = S + ts_eps beta * S) by cring_paths. rewrite e.
       pose proof (Rmult_le_pos _ _ (Rlt_le_incl _ _ ts_eps_pos) (ltac:(linarith) : 0 ≤ S)). linarith. }
     assert (hmax : Rmax y (ts_G0 beta D) ≤ (1 + ts_eps beta) * S)
       by (apply Rmax_lub; linarith).
@@ -115,8 +115,8 @@ Section Constants.
     pose proof (Rmult_le_compat_l _ _ _ hg hmax) as h1.
     pose proof (Rmult_le_compat_r _ _ _ (ltac:(linarith) : 0 ≤ S) ts_gamma_eps) as h2.
     assert (e : ts_gamma beta * ((1 + ts_eps beta) * S) = ts_gamma beta * (1 + ts_eps beta) * S)
-      by ring_paths.
-    assert (e1 : 1 * S = S) by ring_paths. rewrite e1 in h2. rewrite e in h1.
+      by cring_paths.
+    assert (e1 : 1 * S = S) by cring_paths. rewrite e1 in h2. rewrite e in h1.
     pose proof (ts_drift y hy0). linarith.
   Qed.
 End Constants.
@@ -139,16 +139,16 @@ Proof.
   set (u := / S) in *. clearbody u. change (S * u = 1) in Su.
   assert (u1 : u ≤ 1).
   { pose proof (Rmult_le_compat_r u _ _ (Rlt_le_incl _ _ pu) (Rle_trans _ _ _ hG0 hS)) as h.
-    rewrite Su in h. assert (e : 1 * u = u) by ring_paths. rewrite e in h. exact h. }
+    rewrite Su in h. assert (e : 1 * u = u) by cring_paths. rewrite e in h. exact h. }
   assert (Mu : M * u ≤ 1 + eps).
   { pose proof (Rmult_le_compat_r u _ _ (Rlt_le_incl _ _ pu) hM) as h.
-    assert (e : (1 + eps) * S * u = (1 + eps) * (S * u)) by ring_paths. rewrite e, Su in h.
-    assert (e1 : (1 + eps) * 1 = 1 + eps) by ring_paths. rewrite e1 in h. exact h. }
+    assert (e : (1 + eps) * S * u = (1 + eps) * (S * u)) by cring_paths. rewrite e, Su in h.
+    assert (e1 : (1 + eps) * 1 = 1 + eps) by cring_paths. rewrite e1 in h. exact h. }
   assert (Mu0 : 0 ≤ M * u) by (apply Rmult_le_pos; linarith).
   pose proof (mult_le_both _ _ _ _ Mu0 Mu0 Mu Mu) as hMu.
   pose proof (mult_le_both _ _ _ _ (Rlt_le_incl _ _ pu) (Rlt_le_incl _ _ pu) u1 u1) as huu.
   pose proof (Rmult_le_compat_l _ _ _ hA huu) as h1.
   pose proof (Rmult_le_compat_l _ _ _ hB hMu) as h2.
-  assert (e : (A + B * (M * M)) * (u * u) = A * (u * u) + B * (M * u * (M * u))) by ring_paths.
-  assert (e1 : A * (1 * 1) = A) by ring_paths. rewrite e1 in h1. rewrite e. linarith.
+  assert (e : (A + B * (M * M)) * (u * u) = A * (u * u) + B * (M * u * (M * u))) by cring_paths.
+  assert (e1 : A * (1 * 1) = A) by cring_paths. rewrite e1 in h1. rewrite e. linarith.
 Qed.

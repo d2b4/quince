@@ -29,9 +29,9 @@
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle
   Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Notations Orders Subsets RangeSum
-  Projective.
+  Projective CRingTactic.
 From Quince.Combinatorics Require Import FiniteTypes.
-From Quince.Reals Require Import Axioms Derived Ring Abs.
+From Quince.Reals Require Import Axioms Derived Abs.
 From Quince.Analysis Require Import Sequences ProductDivergent FiniteArgmax.
 From Quince.Measure Require Import SigmaAlgebra AlmostEverywhere UniformAE.
 From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation Filtration.
@@ -183,7 +183,7 @@ Section Examples.
   Proof.
     revert s. induction k as [|k IH]; intro s.
     - reflexivity.
-    - cbn. rewrite IH. ring_paths.
+    - cbn. rewrite IH. cring_paths.
   Qed.
 
 End Examples.

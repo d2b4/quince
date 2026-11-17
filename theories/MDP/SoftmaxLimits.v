@@ -31,9 +31,9 @@
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core
   ExcludedMiddle.
-From Quince.Hierarchy Require Import List Notations.
+From Quince.Hierarchy Require Import List Notations CFieldTactic.
 From Quince.Combinatorics Require Import FiniteTypes FiniteSum.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Dist.
+From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities Dist.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences LimitAlgebra LimitOrder MonotoneConvergence.
 From Quince.MDP Require Import Pmf StochasticPolicy SoftmaxPolicy
@@ -120,7 +120,7 @@ Section Limits.
     refine (Trunc_functor (-1) _ (adv_lim_spec x a _ (Rhalf_pos _ h))). intros [T hT].
     exists T. intros k hk. pose proof (fst (Rdist_lt_bounds _ _ _ (hT k hk))) as b.
     assert (e : adv_lim x a - adv_lim x a / 2 = adv_lim x a / 2).
-    { field_paths. exact (Rlt_Req_neq' _ Rlt_0_2). }
+    { cfield_paths. repeat split; positivity. }
     rewrite e in b. exact b.
   Qed.
 
@@ -132,7 +132,7 @@ Section Limits.
     refine (Trunc_functor (-1) _ (adv_lim_spec x a _ (Rhalf_pos _ h'))). intros [T hT].
     exists T. intros k hk. pose proof (snd (Rdist_lt_bounds _ _ _ (hT k hk))) as b.
     assert (e : adv_lim x a + - adv_lim x a / 2 = adv_lim x a / 2).
-    { field_paths. exact (Rlt_Req_neq' _ Rlt_0_2). }
+    { cfield_paths. repeat split; positivity. }
     rewrite e in b. exact b.
   Qed.
 

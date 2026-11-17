@@ -37,10 +37,10 @@
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core
   ExcludedMiddle.
 From Quince.Hierarchy Require Import List Operations Notations Monoid Ring
-  OrderedRing Group.
+  OrderedRing Group CRingTactic CFieldTactic.
 From Quince.Combinatorics Require Import FiniteTypes ListSumMap FiniteSum
   FiniteSumRing.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Archimedean MinMax Dist.
+From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities Archimedean MinMax Dist.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences.
 From Quince.MDP Require Import Pmf Mdp BellmanOptimal SoftmaxPolicy
@@ -58,12 +58,12 @@ Proof.
   assert (h1 : 0 < 1 + S) by (pose proof Rlt_0_1; linarith).
   exists (/ (1 + S)). refine ((Rinv_pos _ h1, _), _).
   - pose proof (Rinv_le_contravar _ _ Rlt_0_1 (ltac:(linarith) : 1 ≤ 1 + S)) as q.
-    refine (Rle_rewrite_r _ q). field_paths. exact (Rlt_Req_neq' _ Rlt_0_1).
+    refine (Rle_rewrite_r _ q). cfield_paths.
   - intros x. pose proof (fsum_term_le (fun x => / c x)
                             (fun x => Rlt_le_incl _ _ (Rinv_pos _ (h x))) x) as q.
     assert (q' : / c x ≤ 1 + S) by (unfold S; cbn beta in q; linarith).
     refine (Rle_rewrite_r _ (Rinv_le_contravar _ _ (Rinv_pos _ (h x)) q')).
-    field_paths. split; [exact (Rlt_Req_neq' _ (h x)) | exact (Rlt_Req_neq' _ Rlt_0_1)].
+    cfield_paths. repeat split; positivity.
 Qed.
 
 Section RuleWeight.
@@ -121,8 +121,8 @@ Section RuleWeight.
     { intros a i. destruct (adv_zero_cases t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 η hη0
         hη1 θ1 x a)
         as [[e z] | [e _]]; rewrite e.
-      - destruct (adv_zero_rule x a i z). refine (Rle_rewrite_l _ (Rle_refl _)). ring_paths.
-      - assert (e0 : 0 * p k x a = 0) by ring_paths. rewrite e0.
+      - destruct (adv_zero_rule x a i z). refine (Rle_rewrite_l _ (Rle_refl _)). cring_paths.
+      - assert (e0 : 0 * p k x a = 0) by cring_paths. rewrite e0.
         exact (softmax_nonneg acts ne (th k) x (σ x)). }
     pose proof (list_sum_map_le_const _ _ (acts x) hl) as hs. rewrite <- INR_of_nat in hs.
     assert (hn0 : 0 < 2 * INR (length (acts x))) by linarith.
@@ -130,9 +130,9 @@ Section RuleWeight.
     pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ (Rinv_pos _ hn0)) h1) as h3.
     refine (Rle_trans _ _ _ (Rle_rewrite_l _ (Rle_refl _))
               (Rle_trans _ _ _ h3 (Rle_rewrite_l _ (Rle_refl _)))).
-    - ring_paths.
-    - field_paths. assert (hn1 : 0 < INR (length (acts x))) by linarith.
-      split; [exact (Rlt_Req_neq' _ hn1) | exact (Rlt_Req_neq' _ Rlt_0_2)].
+    - cring_paths.
+    - cfield_paths. assert (hn1 : 0 < INR (length (acts x))) by linarith.
+      repeat split; apply Rlt_neq; first [assumption | linarith].
   Qed.
 
   (** * 3. A lower bound at all times and states (lemma 9) *)

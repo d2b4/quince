@@ -41,9 +41,9 @@
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle
   Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets Notations Orders Subsets RangeSum
-  Projective.
+  Projective CRingTactic.
 From Quince.Combinatorics Require Import FiniteTypes Counting.
-From Quince.Reals Require Import Axioms Derived Ring Inequalities Abs
+From Quince.Reals Require Import Axioms Derived Inequalities Abs
   AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences LimitAlgebra ProductDivergent.
@@ -63,7 +63,7 @@ Local Open Scope hierarchy_scope.
 (** The square in the moment bound is at least 1. *)
 Lemma one_le_square (v : R) (hv : 0 ≤ v) : 1 ≤ (1 + v) * (1 + v).
 Proof.
-  assert (q : (1 + v) * (1 + v) = 1 + (v + v) + v * v) by ring_paths.
+  assert (q : (1 + v) * (1 + v) = 1 + (v + v) + v * v) by cring_paths.
   rewrite q. pose proof (Rle_0_sqr v). linarith.
 Qed.
 
@@ -100,7 +100,7 @@ Section Converge.
 
   Lemma qerr_rec (k : nat) (i : Fin n) (z : Ω)
     : xq (S k) i z = (1 - aq k i z) * xq k i z + aq k i z * (Fq k i z + wq k i z).
-  Proof. cbn beta. unfold qnoise. simpl qlearn. ring_paths. Qed.
+  Proof. cbn beta. unfold qnoise. simpl qlearn. cring_paths. Qed.
 
   (** The distance of [Qₖ] from [Q*] is the maximum norm of the error. *)
   Lemma sup_dist_vmax (k : nat) (z : Ω) : sup_dist (Q k z) Qs = vmax_abs n (fun j => xq k j z).
@@ -161,7 +161,7 @@ Section Converge.
     refine (ae_mono _ _ _ (fun z hz sa => _) h).
     pose proof (hz (e sa)) as c. cbn beta in c. rewrite (eissect e sa) in c.
     refine (transport (Un_cv _) (Rplus_0_l (Qs sa)) (Un_cv_ext _ _ _ (fun k => _) (CV_plus _ _ _ _ c (Un_cv_const (Qs sa))))).
-    ring_paths.
+    cring_paths.
   Qed.
 
   Lemma factor_pos : 0 < (1 + γ) / 2.
@@ -236,7 +236,7 @@ End Converge.
 
 (** For [γ = 0] the drift is bounded by half the error, the factor [(1 + γ)/2] being [1/2]. *)
 Example factor_at_zero : (1 + 0) / 2 = / 2 :> R.
-Proof. ring_paths. Qed.
+Proof. cring_paths. Qed.
 
 (** The square [(1 + v)²] of the moment bound is at least 1, here at [v = 0]. *)
 Example one_le_square_zero : (1 : R) ≤ (1 + 0) * (1 + 0)

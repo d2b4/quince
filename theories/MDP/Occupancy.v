@@ -25,9 +25,9 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Notations.
+From Quince.Hierarchy Require Import Notations CRingTactic CFieldTactic.
 From Quince.Combinatorics Require Import FiniteTypes FiniteSum FiniteSumRing.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
+From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import FiniteMax.
 From Quince.MDP Require Import Pmf Mdp BellmanResidual SoftmaxPartial SoftmaxGradient.
@@ -61,7 +61,7 @@ Section Occupancy.
     { apply fsum_ext. intros s. rewrite disc_expect_visits. exact (fsum_mult_l (ρ s) _). }
     rewrite fsum_swap, fsum_mult_l. apply fsum_ext. intros x.
     unfold occupancy, occ_expect. rewrite !fsum_mult_l. apply fsum_ext. intros s.
-    field_paths. exact (Rlt_Req_neq' _ hg).
+    cfield_paths. repeat split; positivity.
   Qed.
 
   Lemma occupancy_nonneg (hρ : forall s, 0 ≤ ρ s) (x : X) : 0 ≤ occupancy σ ρ x.
@@ -79,14 +79,14 @@ Section Occupancy.
     pose proof (Rlt_minus_pos _ _ hγ1) as hg.
     pose proof (occupancy_expect (fun _ => 1)) as e. cbv beta in e.
     assert (e1 : fsum (fun s => ρ s * D s (fun _ => 1)) = / (1 - γ) * fsum ρ).
-    { rewrite fsum_mult_l. apply fsum_ext. intros s. rewrite disc_expect_const. ring_paths. }
+    { rewrite fsum_mult_l. apply fsum_ext. intros s. rewrite disc_expect_const. cring_paths. }
     rewrite e1 in e.
     assert (e2 : fsum (fun x => 1 * occupancy σ ρ x) = fsum (occupancy σ ρ))
-      by (apply fsum_ext; intros; ring_paths).
+      by (apply fsum_ext; intros; cring_paths).
     rewrite e2 in e.
     transitivity ((1 - γ) * (/ (1 - γ) * fsum (occupancy σ ρ))).
-    - field_paths. exact (Rlt_Req_neq' _ hg).
-    - rewrite <- e. field_paths. exact (Rlt_Req_neq' _ hg).
+    - cfield_paths. repeat split; positivity.
+    - rewrite <- e. cfield_paths. repeat split; positivity.
   Qed.
 
 End Occupancy.
@@ -101,14 +101,14 @@ Section Examples.
   (** From the start weights 0 nothing is occupied. *)
   Example occupancy_zero (x : X) : occupancy t γ hγ0 hγ1 σ (fun _ => 0) x = 0.
   Proof.
-    unfold occupancy. refine (fsum_ext _ (fun _ => 0) (fun s => _) @ fsum_zero). ring_paths.
+    unfold occupancy. refine (fsum_ext _ (fun _ => 0) (fun s => _) @ fsum_zero). cring_paths.
   Qed.
 
   (** Against any [d'], the mismatch coefficient of [0] is 0. *)
   Example mismatch_coeff_zero (d' : X -> R) : mismatch_coeff (fun _ => 0) d' = 0.
   Proof.
     unfold mismatch_coeff. refine (fmax_ext _ (fun _ => 0) (fun x => _) @ fmax_zero).
-    ring_paths.
+    cring_paths.
   Qed.
 
 End Examples.

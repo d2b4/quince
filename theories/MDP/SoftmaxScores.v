@@ -30,10 +30,10 @@
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core
   ExcludedMiddle.
-From Quince.Hierarchy Require Import List Notations.
+From Quince.Hierarchy Require Import List Notations CRingTactic.
 From Quince.Combinatorics Require Import FiniteTypes ListSum ListSumMap
   FiniteSum.
-From Quince.Reals Require Import Axioms Derived Ring Inequalities.
+From Quince.Reals Require Import Axioms Derived Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences MonotoneConvergence Exp.
 From Quince.MDP Require Import Pmf StochasticPolicy SoftmaxPolicy
@@ -44,7 +44,7 @@ Local Open Scope hierarchy_scope.
 Lemma mult_pos_neg' (u q : R) (hu : 0 < u) (hq : q < 0) : u * q < 0.
 Proof.
   pose proof (Rmult_lt_0_compat _ _ hu (Ropp_lt_0 _ hq)) as b.
-  assert (e : u * - q = - (u * q)) by ring_paths. rewrite e in b. linarith.
+  assert (e : u * - q = - (u * q)) by cring_paths. rewrite e in b. linarith.
 Qed.
 
 Lemma mult_pos_neg (u v q : R) (hu : 0 < u) (hv : 0 < v) (hq : q < 0) : u * (v * q) < 0.
@@ -88,11 +88,11 @@ Section Scores.
     { transitivity (list_sum (list_map (fun a => p k x a * Q k x a) (acts x))
                     - V k x * list_sum (list_map (p k x) (acts x))).
       - rewrite <- list_sum_map_mult_l, <- list_sum_map_minus.
-        apply list_sum_map_ext. intros a _. ring_paths.
+        apply list_sum_map_ext. intros a _. cring_paths.
       - rewrite (softmax_sum acts ne (th k) x).
         rewrite <- (pol_value_bellman t reward acts (softmax acts ne (th k)) γ hγ0 hγ1 x).
-        ring_paths. }
-    rewrite e. ring_paths.
+        cring_paths. }
+    rewrite e. cring_paths.
   Qed.
 
   Theorem score_sum_const (k : nat) (x : X)
@@ -102,7 +102,7 @@ Section Scores.
     transitivity (list_sum (list_map (th k x) (acts x))
                   + η * list_sum (list_map (g k x) (acts x))).
     - rewrite <- list_sum_map_mult_l, <- list_sum_map_plus. reflexivity.
-    - rewrite grad_sum_zero, IH. ring_paths.
+    - rewrite grad_sum_zero, IH. cring_paths.
   Qed.
 
   (** * 3. The scores move with the sign of the limit advantage *)

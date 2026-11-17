@@ -28,9 +28,9 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle.
-From Quince.Hierarchy Require Import List Notations.
+From Quince.Hierarchy Require Import List Notations CRingTactic CFieldTactic.
 From Quince.Combinatorics Require Import FiniteTypes ListSum ListSumMap.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs.
+From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities Abs.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Derivatives.
 From Quince.MDP Require Import Pmf PmfExpectation Mdp BellmanOptimal
@@ -69,8 +69,8 @@ Section Bounds.
     pose proof (disc_expect_le (pol_kernel t acts pol) γ hγ0 hγ1 pol_rule x _ (fun _ => 1)
                   (fun y => snd (hS y))) as h1.
     rewrite !disc_expect_const in h0, h1.
-    assert (z0 : 0 / (1 - γ) = 0) by ring_paths.
-    assert (z1 : 1 / (1 - γ) = / (1 - γ)) by ring_paths.
+    assert (z0 : 0 / (1 - γ) = 0) by cring_paths.
+    assert (z1 : 1 / (1 - γ) = / (1 - γ)) by cring_paths.
     rewrite z0 in h0. rewrite z1 in h1. split; assumption.
   Qed.
 
@@ -78,7 +78,7 @@ Section Bounds.
   Proof.
     assert (hg : 0 < 1 - γ) by linarith.
     assert (e : γ * / (1 - γ) = / (1 - γ) - 1).
-    { field_paths. exact (Rlt_Req_neq' _ hg). }
+    { cfield_paths. repeat split; positivity. }
     assert (r0 : 0 ≤ pmf_expect (t x a) (reward x a)) by exact (pmf_expect_nonneg _ _ (hr0 x a)).
     assert (r1 : pmf_expect (t x a) (reward x a) ≤ 1) by exact (pmf_expect_upper _ _ _ (hr1 x a)).
     assert (v0 : 0 ≤ pmf_expect (t x a) V)
@@ -129,7 +129,7 @@ Section Direction.
         0 (Dθ s softmax_dir).
   Proof.
     assert (e0 : line θ u 0 = θ).
-    { apply path_forall. intros x. apply path_forall. intros a. unfold line. ring_paths. }
+    { apply path_forall. intros x. apply path_forall. intros a. unfold line. cring_paths. }
     pose proof (softmax_policy_gradient t reward acts ne γ hγ0 hγ1 θ u 0 s) as g.
     unfold softmax_advantage in g. rewrite e0 in g. exact g.
   Qed.
@@ -152,13 +152,12 @@ Section Direction.
       transitivity (list_sum (list_map (fun b => p x b * (u x b * Q x b)) (acts x))
                     - V x * list_sum (list_map (fun b => p x b * u x b) (acts x))).
       - rewrite <- list_sum_map_mult_l, <- list_sum_map_minus. apply list_sum_map_ext. intros a _.
-        ring_paths.
-      - change (bandit_pi (acts x) (θ x)) with (p x). ring_paths. }
+        cring_paths.
+      - change (bandit_pi (acts x) (θ x)) with (p x). cring_paths. }
     rewrite e.
     refine (Rle_rewrite_r _ (bandit_cov_abs (acts x) (ne x) (θ x) (u x) (Q x) m (ι / 2) (ι / 2)
               (hu x) (fun a _ => _))).
-    - pose proof (Rlt_minus_pos _ _ hγ1) as hg. field_paths.
-      split; [exact (Rlt_Req_neq' _ hg) | exact (Rlt_Req_neq' _ Rlt_0_2)].
+    - pose proof (Rlt_minus_pos _ _ hγ1) as hg. cfield_paths. repeat split; positivity.
     - destruct (pol_q_bounds t reward hr0 hr1 acts γ hγ0 hγ1 pol x a) as [q0 q1].
       apply Rabs_le; linarith.
   Qed.
@@ -179,12 +178,12 @@ Section Direction.
                  = softmax_dir x).
     { unfold bandit_grad, bandit_value. rewrite softmax_value_mean.
       apply list_sum_map_ext. intros a _. change (bandit_pi (acts x) (θ x) a) with (p x a).
-      unfold softmax_dir. ring_paths. }
+      unfold softmax_dir. cring_paths. }
     assert (ed : list_sum (list_map (fun a => (p' x a - p x a) * Q x a) (acts x))
                  = bandit_mean (acts x) (fun a => θ x a + u x a) (Q x) - V x).
     { rewrite <- softmax_value_mean. unfold bandit_mean. rewrite <- list_sum_map_minus.
       apply list_sum_map_ext. intros a _. change (bandit_pi (acts x) (θ x) a) with (p x a).
-      change (bandit_pi (acts x) (fun b => θ x b + u x b) a) with (p' x a). ring_paths. }
+      change (bandit_pi (acts x) (fun b => θ x b + u x b) a) with (p' x a). cring_paths. }
     rewrite eg in h. rewrite ed.
     pose proof (Rmult_le_compat_l ι _ _ (Rlt_le_incl _ _ (Rinv_pos _ hg)) (hB x)) as k.
     linarith.
@@ -225,8 +224,8 @@ Section ExamplesDir.
     transitivity (0 * list_sum (list_map (fun a => softmax_weight acts θ x a
       * (pol_q t reward acts (softmax acts ne θ) γ hγ0 hγ1 x a
          - pol_value t reward acts (softmax acts ne θ) γ hγ0 hγ1 x)) (acts x))).
-    - rewrite <- list_sum_map_mult_l. apply list_sum_map_ext. intros a _. ring_paths.
-    - ring_paths.
+    - rewrite <- list_sum_map_mult_l. apply list_sum_map_ext. intros a _. cring_paths.
+    - cring_paths.
   Qed.
 
 End ExamplesDir.

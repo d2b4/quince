@@ -36,10 +36,10 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import List Operations Notations.
+From Quince.Hierarchy Require Import List Operations Notations CRingTactic.
 From Quince.Combinatorics Require Import FiniteTypes ListSum ListSumMap
   FiniteSum FiniteSumRing.
-From Quince.Reals Require Import Axioms Ring Abs.
+From Quince.Reals Require Import Axioms Abs.
 From Quince.Analysis Require Import FunctionLimits Derivatives LimitFiniteSum.
 From Quince.MDP Require Import Pmf PmfExpectation Mdp BellmanResidual
   PerformanceDifference StochasticPolicy.
@@ -68,7 +68,7 @@ Section PolicyGradient.
     apply disc_expect_ext. intros x.
     refine (ap (fun z => z - _) (pol_bellman_expand t reward acts (pol v) γ (V u) x) @ _).
     rewrite (pol_value_bellman t reward acts (pol u) γ hγ0 hγ1 x), <- list_sum_map_minus.
-    apply list_sum_map_ext. intros a _. unfold pol_q. ring_paths.
+    apply list_sum_map_ext. intros a _. unfold pol_q. cring_paths.
   Qed.
 
   (** * 2. Discounted expectations along a moving policy *)
@@ -84,7 +84,7 @@ Section PolicyGradient.
               (fun h => _) _).
     - apply disc_expect_abs_bound. intros x.
       exact (fsum_term_le (fun y => Rabs (F h y)) (fun y => Rabs_pos _) x).
-    - refine (limit_value _ _ (0 * / (1 - γ)) _ _ _); [ring_paths |].
+    - refine (limit_value _ _ (0 * / (1 - γ)) _ _ _); [cring_paths |].
       refine (limit_mult _ _ 0 _ _ _ (limit_const _ 0)).
       refine (limit_value _ _ (fsum (fun _ : X => 0)) _ fsum_zero _).
       exact (limit_fsum _ _ 0 (fun x => limit_abs_zero _ 0 (hF x))).
@@ -108,20 +108,20 @@ Section PolicyGradient.
     { intros h. rewrite <- (lv (u + h) s), <- (lv u s).
       pose proof (simulation (K u) (K (u + h)) rg γ hγ0 hγ1 pol_rule s) as sim.
       set (a1 := ltv (K (u + h)) _ _ _ _ _ s) in *. set (a0 := ltv (K u) _ _ _ _ _ s) in *.
-      transitivity ((a1 - a0) + a0); [ring_paths |]. apply (ap (fun z => z + a0)).
+      transitivity ((a1 - a0) + a0); [cring_paths |]. apply (ap (fun z => z + a0)).
       refine (sim @ _). apply disc_expect_ext. intros x. unfold backup.
       rewrite !pol_kernel_expect, <- list_sum_map_minus.
-      apply list_sum_map_ext. intros a _. unfold W, rg. cbn. ring_paths. }
+      apply list_sum_map_ext. intros a _. unfold W, rg. cbn. cring_paths. }
     refine (limit_ext _ _ _ _ (fun h => (e h)^) _).
-    refine (limit_value _ _ (0 + D u s g) _ _ _); [ring_paths |].
+    refine (limit_value _ _ (0 + D u s g) _ _ _); [cring_paths |].
     refine (limit_plus _ _ 0 _ _ (disc_expect_small G _ s) (limit_const _ 0)).
     intros x. unfold G.
     refine (limit_value _ _ (list_sum (list_map (fun _ => 0) (acts x))) _ _ _).
     - clear. induction (acts x) as [| a l IH]; [reflexivity |].
-      refine (ap (plus 0) IH @ _). ring_paths.
+      refine (ap (plus 0) IH @ _). cring_paths.
     - refine (limit_list_sum _ _ _ 0 (fun a => _)).
       refine (limit_value _ _ ((w u x a - w u x a) * pmf_expect (t x a) (fun y => g x + γ * W y)) _ _ _);
-        [ring_paths |].
+        [cring_paths |].
       refine (limit_mult _ _ 0 _ _ (limit_minus _ _ 0 _ _ _ (limit_const _ 0)) (limit_const _ 0)).
       exact (derivable_limit_shift _ u _ (hd x a)).
   Qed.
@@ -140,9 +140,9 @@ Section PolicyGradient.
   Proof.
     rewrite value_difference.
     match goal with |- disc_expect ?k ?g ?a ?b ?r ?s ?f / ?h = _ =>
-      transitivity (/ h * disc_expect k g a b r s f); [ring_paths | rewrite <- disc_expect_scal] end.
+      transitivity (/ h * disc_expect k g a b r s f); [cring_paths | rewrite <- disc_expect_scal] end.
     apply disc_expect_ext. intros x. unfold quotient_integrand.
-    rewrite <- list_sum_map_mult_l. apply list_sum_map_ext. intros a _. ring_paths.
+    rewrite <- list_sum_map_mult_l. apply list_sum_map_ext. intros a _. cring_paths.
   Qed.
 
   Lemma quotient_limit (x : X)
@@ -160,11 +160,11 @@ Section PolicyGradient.
     assert (e : forall h, D (u + h) s (quotient_integrand h)
                           = D (u + h) s (fun x => quotient_integrand h x - pg_integrand x)
                             + D (u + h) s pg_integrand).
-    { intros h. rewrite disc_expect_minus. ring_paths. }
+    { intros h. rewrite disc_expect_minus. cring_paths. }
     refine (limit_ext _ _ _ _ (fun h => (e h)^) _).
-    refine (limit_value _ _ (0 + D u s pg_integrand) _ _ _); [ring_paths |].
+    refine (limit_value _ _ (0 + D u s pg_integrand) _ _ _); [cring_paths |].
     refine (limit_plus _ _ 0 _ _ (disc_expect_small _ _ s) (disc_expect_continuous _ s)).
-    intros x. refine (limit_value _ _ (pg_integrand x - pg_integrand x) _ _ _); [ring_paths |].
+    intros x. refine (limit_value _ _ (pg_integrand x - pg_integrand x) _ _ _); [cring_paths |].
     exact (limit_minus _ _ 0 _ _ (quotient_limit x) (limit_const _ 0)).
   Qed.
 
@@ -183,6 +183,6 @@ Proof.
                 (fun _ _ => derivable_pt_lim_const _ u) s) as g.
   refine (transport (derivable_pt_lim _ u) _ g).
   transitivity (disc_expect (pol_kernel t acts q) γ hγ0 hγ1 pol_rule s (fun _ => 0)).
-  - apply disc_expect_ext. intros x. unfold pg_integrand. rewrite list_sum_map_mult_l. ring_paths.
-  - rewrite disc_expect_const. ring_paths.
+  - apply disc_expect_ext. intros x. unfold pg_integrand. rewrite list_sum_map_mult_l. cring_paths.
+  - rewrite disc_expect_const. cring_paths.
 Qed.

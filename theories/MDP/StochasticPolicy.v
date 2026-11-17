@@ -33,9 +33,9 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import List Operations Notations.
+From Quince.Hierarchy Require Import List Operations Notations CRingTactic.
 From Quince.Combinatorics Require Import FiniteTypes ListSum ListSumMap.
-From Quince.Reals Require Import Axioms Derived Ring Inequalities.
+From Quince.Reals Require Import Axioms Derived Inequalities.
 From Quince.MDP Require Import Pmf PmfExpectation Mdp BellmanPolicy BellmanOptimal.
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
@@ -63,7 +63,7 @@ Section ListPmf.
     unfold list_outcomes. induction l as [| b l' IH]; [reflexivity |].
     change (f b * w b + outcome_expect (list_map (fun b => (w b, b)) l') f
             = w b * f b + list_sum (list_map (fun b => w b * f b) l')).
-    rewrite IH. ring_paths.
+    rewrite IH. cring_paths.
   Qed.
 
 End ListPmf.
@@ -133,7 +133,7 @@ Section Policy.
   Proof.
     unfold pol_bellman, bellman_op. rewrite pol_step_reward, pol_kernel_expect.
     unfold pol_reward. rewrite pol_pmf_expect, <- list_sum_map_mult_l, <- list_sum_map_plus.
-    apply list_sum_map_ext. intros a _. unfold act_value. ring_paths.
+    apply list_sum_map_ext. intros a _. unfold act_value. cring_paths.
   Qed.
 
   Theorem pol_value_bellman (x : X)

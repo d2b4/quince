@@ -34,9 +34,9 @@
 
 From HoTT Require Import Basics Types Truncations.Core
   Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Notations RangeSum.
+From Quince.Hierarchy Require Import Notations RangeSum CRingTactic CFieldTactic.
 From Quince.Combinatorics Require Import FiniteTypes Counting.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist MinMax Pow.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Dist MinMax Pow.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences LimitAlgebra PowLimit
   ProductDivergent HarmonicSeries.
@@ -54,7 +54,7 @@ Fixpoint ts_cmp (alpha beta : nat -> R) (b D : R) (t : nat) : R
      end.
 
 Example ts_cmp_one (b D : R) : ts_cmp (fun _ => 1) (fun _ => 1) b D 1 = b * D.
-Proof. change ((1 - 1) * D + 1 * (b * D) = b * D). ring_paths. Qed.
+Proof. change ((1 - 1) * D + 1 * (b * D) = b * D). cring_paths. Qed.
 
 (** The margin [ε = (1 - ρ)/(4ρ)], so that [ρ (1 + 2ε) = (1 + ρ)/2]. *)
 Definition ts_margin (rho : R) : R := (1 - rho) / (4 * rho).
@@ -70,9 +70,8 @@ Section Factor.
 
   Lemma ts_margin_factor : rho * (1 + 2 * ts_margin rho) = (1 + rho) / 2.
   Proof.
-    unfold ts_margin. field_paths.
-    repeat split; apply Rlt_Req_neq'; [exact (ltac:(linarith) : 0 < 1 + 1) | exact hr0 |].
-    exact (Rmult_lt_0_compat _ _ (ltac:(linarith) : 0 < 1 + 1) (ltac:(linarith) : 0 < 1 + 1)).
+    unfold ts_margin. cfield_paths.
+    repeat split; apply Rlt_neq; first [assumption | linarith].
   Qed.
 End Factor.
 
@@ -154,18 +153,18 @@ Section Contract.
     assert (hk : forall k, merely {N : nat & forall t i, (N <= t)%nat -> Rabs (x t i) ≤ c0 * pow q k}).
     { intros k. induction k as [| k IH].
       - apply tr. exists 0%nat. intros t j _. change (Rabs (x t j) ≤ c0 * 1).
-        assert (e : c0 * 1 = c0) by ring_paths. rewrite e. exact (Rle_trans _ _ _ (hc0 t j) (Rmax_l _ _)).
+        assert (e : c0 * 1 = c0) by cring_paths. rewrite e. exact (Rle_trans _ _ _ (hc0 t j) (Rmax_l _ _)).
       - assert (p : 0 < c0 * pow q k) by exact (Rmult_lt_0_compat _ _ hc1 (pow_lt _ k hq0)).
         refine (Trunc_functor (-1) _ (bound_shrinks _ p IH)). intros [N hN]. exists N. intros t j ht.
         change (Rabs (x t j) ≤ c0 * (q * pow q k)).
-        assert (e : c0 * (q * pow q k) = rho * (1 + 2 * eps) * (c0 * pow q k)) by (unfold q; ring_paths).
+        assert (e : c0 * (q * pow q k) = rho * (1 + 2 * eps) * (c0 * pow q k)) by (unfold q; cring_paths).
         rewrite e. exact (hN t j ht). }
     pose proof (CV_scal c0 _ _ (pow_lt_1_zero_pos q hq0 hq1) r hr) as hK. strip_truncations.
     destruct hK as [K hK]. pose proof (hK K (leq_refl K)) as hK'.
-    assert (e0 : c0 * 0 = 0) by ring_paths. rewrite e0 in hK'. unfold Rdist in hK'.
-    assert (e1 : c0 * pow q K - 0 = c0 * pow q K) by ring_paths. rewrite e1 in hK'.
+    assert (e0 : c0 * 0 = 0) by cring_paths. rewrite e0 in hK'. unfold Rdist in hK'.
+    assert (e1 : c0 * pow q K - 0 = c0 * pow q K) by cring_paths. rewrite e1 in hK'.
     rewrite (Rabs_pos_eq _ (Rlt_le_incl _ _ (Rmult_lt_0_compat _ _ hc1 (pow_lt _ K hq0)))) in hK'.
     refine (Trunc_functor (-1) _ (hk K)). intros [N hN]. exists N. intros t ht. unfold Rdist.
-    assert (e2 : x t i - 0 = x t i) by ring_paths. rewrite e2. exact (Rle_lt_trans _ _ _ (hN t i ht) hK').
+    assert (e2 : x t i - 0 = x t i) by cring_paths. rewrite e2. exact (Rle_lt_trans _ _ _ (hN t i ht) hK').
   Qed.
 End Contract.

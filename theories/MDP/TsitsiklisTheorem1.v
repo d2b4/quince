@@ -39,9 +39,9 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle
   Colimits.Quotient Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets Notations RangeSum Projective.
+From Quince.Hierarchy Require Import FinSets Notations RangeSum Projective CRingTactic CFieldTactic.
 From Quince.Combinatorics Require Import FiniteTypes.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs MinMax.
+From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities Abs MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import ProductDivergent MonotoneConvergence.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel
@@ -119,7 +119,7 @@ Section Scale.
   Proof.
     pose proof (moment_below_scale (fun s => m s z) _ _ (ts_G0_ge_one beta D hb0 hb1 hD) heps
                   (fun s => vmax_abs_nonneg n _) A B hA hB t) as h.
-    refine (Rle_rewrite_l _ h). ring_paths.
+    refine (Rle_rewrite_l _ h). cring_paths.
   Qed.
 End Scale.
 
@@ -196,7 +196,7 @@ Section Theorem1.
                (Rle_trans _ _ _ (runmax_ge (fun s => m s z) t) (hc0 t))).
     - intros t i z. unfold ts_ww. rewrite hrec.
       pose proof (Rlt_le_trans _ _ _ Rlt_0_1 (hG1 t z)) as p.
-      field_paths. exact (Rlt_Req_neq' _ p).
+      cfield_paths. repeat split; positivity.
     - intros t i z. refine (Rle_trans _ _ _ (hF t i z) _).
       exact (drift_below_scale beta D hb0 hb1 hD (fun s => m s z) t _ (vmax_abs_nonneg n _)
                (runmax_ge (fun s => m s z) t)).

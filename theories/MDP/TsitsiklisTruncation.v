@@ -42,8 +42,8 @@
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Colimits.Quotient
   Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Notations Orders Subsets RangeSum
-  Projective.
-From Quince.Reals Require Import Axioms Derived Ring Inequalities MinMax.
+  Projective CRingTactic.
+From Quince.Reals Require Import Axioms Derived Inequalities MinMax.
 From Quince.Analysis Require Import Sequences ProductDivergent.
 From Quince.Measure Require Import ExtendedArith SigmaAlgebra MeasurableMap
   Borel ExtendedReal ExtendedSeries MeasurableReal MeasurableExtended
@@ -122,7 +122,7 @@ Section Truncation.
                     (rind_abs _) (l2_class (pmeasure P) (w t))).
     { apply lp_class_eq. exact (ae_of_all (pmeasure P) _ (fun x => Rmult_comm _ _)). }
     rewrite e, q, (hce t). apply lp_class_eq.
-    refine (ae_of_all (pmeasure P) _ (fun x => _)). cbn. ring_paths.
+    refine (ae_of_all (pmeasure P) _ (fun x => _)). cbn. cring_paths.
   Qed.
 
   Lemma trunc_moment (k t : nat)
@@ -143,7 +143,7 @@ Section Truncation.
       { intros x. rewrite <- (indicator_meet (E k t) A x), ennreal_mult_assoc.
         apply (ap (fun y => y * indicator A x)).
         rewrite (of_real_mult_indicator (w t x * w t x) (E k t) x). apply ap. unfold trunc_noise.
-        refine (_ @ ap (fun r => w t x * w t x * r) (rind_square (E k t) x)). ring_paths. }
+        refine (_ @ ap (fun r => w t x * w t x * r) (rind_square (E k t) x)). cring_paths. }
       rewrite (path_forall _ _ e1), (path_forall _ _ e2).
       exact (pg _ (@measurable_meet X (F t) _ _ _ _ _ mE gA)).
     - refine (ae_mono (pmeasure P) _ _ (fun x h => _) hg).
@@ -163,7 +163,7 @@ Section Truncation.
     induction n as [| n IH]; [reflexivity |].
     change ((1 - alpha n x) * trunc_process k n x + trunc_noise k n x * beta n x = W (S n) x).
     rewrite IH, (hrec n x). unfold trunc_noise. rewrite (rind_in _ x (below_all B (INR k) x h n)).
-    ring_paths.
+    cring_paths.
   Qed.
 
   Lemma random_bound_lim (lim : forall k, ae (pmeasure P) (fun x => Un_cv (fun n => trunc_process k n x) 0))

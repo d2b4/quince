@@ -33,9 +33,9 @@
     docs/sources/licenses/FormalML.md. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import List FinSets Notations.
+From Quince.Hierarchy Require Import List FinSets Notations CRingTactic.
 From Quince.Combinatorics Require Import ListSum ListSumMap Permutation.
-From Quince.Reals Require Import Axioms Derived Ring Inequalities Abs
+From Quince.Reals Require Import Axioms Derived Inequalities Abs
   AbsTriangle.
 From Quince.MDP Require Import Pmf PmfFunctor.
 Local Open Scope hierarchy_scope.
@@ -64,24 +64,24 @@ Lemma outcome_expect_app {A : Type} (l l' : list (R * A)) (f : A -> R)
   : outcome_expect (l ++ l') f = outcome_expect l f + outcome_expect l' f.
 Proof.
   induction l as [| y l IH]; [exact (Rplus_0_l _)^ |].
-  refine (outcome_expect_cons y (l ++ l') f @ _). rewrite IH, outcome_expect_cons. ring_paths.
+  refine (outcome_expect_cons y (l ++ l') f @ _). rewrite IH, outcome_expect_cons. cring_paths.
 Qed.
 
 Lemma outcome_expect_scale {A : Type} (c : R) (l : list (R * A)) (f : A -> R)
   : outcome_expect (list_map (scale_outcome c) l) f = c * outcome_expect l f.
 Proof.
-  induction l as [| y l IH]; [cbn; ring_paths |].
+  induction l as [| y l IH]; [cbn; cring_paths |].
   change (list_map (scale_outcome c) (y :: l))
     with (scale_outcome c y :: list_map (scale_outcome c) l).
-  rewrite !outcome_expect_cons, IH. cbn. ring_paths.
+  rewrite !outcome_expect_cons, IH. cbn. cring_paths.
 Qed.
 
 Lemma outcome_expect_const {A : Type} (l : list (R * A)) (c : R)
   : outcome_expect l (fun _ => c) = c * weight_sum l.
 Proof.
-  induction l as [| y l IH]; [cbn; ring_paths |].
+  induction l as [| y l IH]; [cbn; cring_paths |].
   rewrite outcome_expect_cons, IH.
-  change (weight_sum (y :: l)) with (fst y + weight_sum l). ring_paths.
+  change (weight_sum (y :: l)) with (fst y + weight_sum l). cring_paths.
 Qed.
 
 Lemma outcome_expect_ext {A : Type} (l : list (R * A)) (f g : A -> R) (e : forall a, f a = g a)
@@ -107,15 +107,15 @@ Section Laws.
   Lemma pmf_expect_plus (f g : A -> R)
     : pmf_expect p (fun a => f a + g a) = pmf_expect p f + pmf_expect p g.
   Proof.
-    unfold pmf_expect. induction (pmf_outcomes p) as [| y l IH]; [cbn; ring_paths |].
-    rewrite !outcome_expect_cons, IH. ring_paths.
+    unfold pmf_expect. induction (pmf_outcomes p) as [| y l IH]; [cbn; cring_paths |].
+    rewrite !outcome_expect_cons, IH. cring_paths.
   Qed.
 
   Lemma pmf_expect_scal (c : R) (f : A -> R)
     : pmf_expect p (fun a => c * f a) = c * pmf_expect p f.
   Proof.
-    unfold pmf_expect. induction (pmf_outcomes p) as [| y l IH]; [cbn; ring_paths |].
-    rewrite !outcome_expect_cons, IH. ring_paths.
+    unfold pmf_expect. induction (pmf_outcomes p) as [| y l IH]; [cbn; cring_paths |].
+    rewrite !outcome_expect_cons, IH. cring_paths.
   Qed.
 
   Lemma pmf_expect_scal_r (c : R) (f : A -> R)
@@ -125,7 +125,7 @@ Section Laws.
   Qed.
 
   Lemma pmf_expect_zero : pmf_expect p (fun _ => 0) = 0.
-  Proof. refine (pmf_expect_ext p _ _ (fun a => _) @ pmf_expect_scal 0 (fun _ => 0) @ _); ring_paths. Qed.
+  Proof. refine (pmf_expect_ext p _ _ (fun a => _) @ pmf_expect_scal 0 (fun _ => 0) @ _); cring_paths. Qed.
 
   (** The expectation of a sum over [Fin n] is the sum of the expectations. *)
   Lemma pmf_expect_sum_fin (n : nat) (f : Fin n -> A -> R)
@@ -134,8 +134,8 @@ Section Laws.
 
   Lemma pmf_expect_opp (f : A -> R) : pmf_expect p (fun a => - f a) = - pmf_expect p f.
   Proof.
-    unfold pmf_expect. induction (pmf_outcomes p) as [| y l IH]; [cbn; ring_paths |].
-    rewrite !outcome_expect_cons, IH. ring_paths.
+    unfold pmf_expect. induction (pmf_outcomes p) as [| y l IH]; [cbn; cring_paths |].
+    rewrite !outcome_expect_cons, IH. cring_paths.
   Qed.
 
   Lemma pmf_expect_minus (f g : A -> R)
@@ -183,14 +183,14 @@ End Laws.
 (** * 4. Return, bind, map and product *)
 
 Theorem pmf_expect_ret {A : Type} (a : A) (f : A -> R) : pmf_expect (pmf_ret a) f = f a.
-Proof. change (f a * 1 + 0 = f a). ring_paths. Qed.
+Proof. change (f a * 1 + 0 = f a). cring_paths. Qed.
 
 Lemma outcome_expect_bind {A B : Type} (g : A -> list (R * B)) (l : list (R * A)) (f : B -> R)
   : outcome_expect (bind_outcomes g l) f = outcome_expect l (fun a => outcome_expect (g a) f).
 Proof.
   induction l as [| y l IH]; [reflexivity |].
   cbn [bind_outcomes]. rewrite outcome_expect_app, outcome_expect_scale, IH, outcome_expect_cons.
-  ring_paths.
+  cring_paths.
 Qed.
 
 Theorem pmf_expect_bind {A B : Type} (p : Pmf A) (g : A -> Pmf B) (f : B -> R)

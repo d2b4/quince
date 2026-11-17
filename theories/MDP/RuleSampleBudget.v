@@ -39,8 +39,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Notations Subsets.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities
+From Quince.Hierarchy Require Import Notations Subsets CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities
   Archimedean Abs Pow.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Ln Sqrt.
@@ -124,7 +124,7 @@ Section RuleSampleBudget.
     pose proof (prob_rules_bad_event_level P inh t reward γ hγ0 hγ1 n Y hYm hYi hYe
                   (rlevel δ) (Rlt_le_incl _ _ hL')) as hr.
     rewrite (fsum_rule_level (rules_pos s0) δ hδ0) in hr.
-    assert (e : δ / 2 + δ / 2 = δ) by (field_paths; apply Rlt_Req_neq'; exact Rlt_0_2).
+    assert (e : δ / 2 + δ / 2 = δ) by (cfield_paths; apply Rlt_neq; exact Rlt_0_2).
     linarith.
   Qed.
 
@@ -153,7 +153,7 @@ Section RuleSampleBudget.
       assert (hκ : γ * sqrt (2 * L' / N) * β ≤ / 2)
         by exact (rule_factor_le γ n hγ0 hγ1 L' (Rlt_le_incl _ _ hL') hNr).
       assert (hκ1 : γ * sqrt (2 * L' / N) * β < 1).
-      { assert (e : / 2 + / 2 = 1) by (field_paths; apply Rlt_Req_neq'; exact Rlt_0_2).
+      { assert (e : / 2 + / 2 = 1) by (cfield_paths; apply Rlt_neq; exact Rlt_0_2).
         pose proof (Rinv_pos _ Rlt_0_2). linarith. }
       (** Passing [hω] to the lemma directly does not finish; [exact] converts it. *)
       assert (hω' : ~ rule_loss_event inh t reward γ hγ0 hγ1 n Y ρ (var_slack γ n ρ L) L
@@ -183,7 +183,7 @@ Section RuleSampleBudget.
                     (Rlt_le_incl _ _ hb)).
       pose proof (half_factor_le (c0 + sqrt (2 * L / N) * γ * g * β + g + c0)
                     (γ * sqrt (2 * L' / N) * / (1 - γ)) ltac:(linarith) hκ) as hf.
-      assert (eg : g = 2 * (pow γ m * ρ * (β * β))) by (unfold g; ring_paths).
+      assert (eg : g = 2 * (pow γ m * ρ * (β * β))) by (unfold g; cring_paths).
       clear hω hω'.
       linarith.
     Qed.
@@ -222,7 +222,7 @@ Section RuleSampleBudget.
       pose proof (sup_dist_nonneg (Lt σ) Vt) as h0.
       pose proof (Rmult_le_compat_r _ _ _ (ltac:(linarith) : 0 ≤ 2 * ε) (Rlt_le_incl _ _ hγ1))
         as h3.
-      rewrite (ltac:(ring_paths) : 1 * (2 * ε) = 2 * ε) in h3.
+      rewrite (ltac:(cring_paths) : 1 * (2 * ε) = 2 * ε) in h3.
       linarith.
   Qed.
 
@@ -248,16 +248,16 @@ Section RuleSampleBudget.
       apply Rmult_lt_0_compat; [change (0 < 12); linarith | exact hρ0]. }
     assert (hq : 0 < ε * / (12 * ρ * (β * β))) by exact (Rmult_lt_0_compat _ _ hε (Rinv_pos _ hc)).
     assert (ei : / (ε * / (12 * ρ * (β * β))) = 12 * ρ * (β * β) / ε).
-    { field_paths. repeat split; apply Rlt_Req_neq';
-        first [exact hε | exact h1γ | exact hρ0 | change (0 < 2 * (2 * 3)); linarith]. }
+    { cfield_paths. repeat split; apply Rlt_neq;
+        first [assumption | linarith]. }
     rewrite <- ei in hm.
     pose proof (pow_le_of_count γ _ hγ hγ1 hq m hm) as hp.
     pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ hc) hp) as h.
     assert (e12 : 12 * ρ * (β * β) * (ε * / (12 * ρ * (β * β))) = ε).
-    { field_paths. repeat split; apply Rlt_Req_neq';
-        first [exact hε | exact h1γ | exact hρ0 | change (0 < 2 * (2 * 3)); linarith]. }
+    { cfield_paths. repeat split; apply Rlt_neq;
+        first [assumption | linarith]. }
     rewrite e12 in h.
-    rewrite (ltac:(ring_paths) : 12 * (pow γ m * ρ * (β * β)) = 12 * ρ * (β * β) * pow γ m).
+    rewrite (ltac:(cring_paths) : 12 * (pow γ m * ρ * (β * β)) = 12 * ρ * (β * β) * pow γ m).
     exact h.
   Qed.
 

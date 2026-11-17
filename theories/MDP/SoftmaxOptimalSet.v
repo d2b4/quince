@@ -30,10 +30,10 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import List Notations OrderedRing.
+From Quince.Hierarchy Require Import List Notations OrderedRing CRingTactic CFieldTactic.
 From Quince.Combinatorics Require Import FiniteTypes ListSum ListSumMap
   FiniteSum FiniteSumRing.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
+From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.MDP Require Import Pmf Mdp BellmanPolicy BellmanOptimal
   SoftmaxPolicy SoftmaxGradient SoftmaxRate SoftmaxGap SoftmaxLojasiewicz
@@ -97,7 +97,7 @@ Section OptimalSet.
                                  (fun a => opt_act_ind x a * softmax_weight acts θ x a) (acts x)
                                  _ (σ x) (hσ x))).
     - cbv beta. destruct (opt_act_ind_cases x (σ x) (hσ x)) as [[e _] | [_ q]].
-      + rewrite e. refine (Rle_rewrite_r _ (Rle_refl _)). ring_paths.
+      + rewrite e. refine (Rle_rewrite_r _ (Rle_refl _)). cring_paths.
       + rewrite (rule_optimal x) in q. destruct (Rlt_not_le _ _ q (Rle_refl _)).
     - intros a _. exact (Rmult_le_pos _ _ (opt_act_ind_nonneg x a) (softmax_nonneg acts ne θ x a)).
   Qed.
@@ -138,9 +138,9 @@ Section OptimalSet.
                                 ≤ softmax_weight acts θ x b).
       { intros a i. destruct (opt_act_ind_cases x a i) as [[e q] | [e _]]; rewrite e.
         - pose proof (mb a i (Rle_rewrite_r q^ (Rle_refl _))) as k. cbv beta in k.
-          assert (e1 : 1 * softmax_weight acts θ x a = softmax_weight acts θ x a) by ring_paths.
+          assert (e1 : 1 * softmax_weight acts θ x a = softmax_weight acts θ x a) by cring_paths.
           rewrite e1. linarith.
-        - assert (e0 : 0 * softmax_weight acts θ x a = 0) by ring_paths. rewrite e0.
+        - assert (e0 : 0 * softmax_weight acts θ x a = 0) by cring_paths. rewrite e0.
           exact (softmax_nonneg acts ne θ x b). }
       pose proof (list_sum_map_le_const _ _ (acts x) hl) as hs. rewrite <- INR_of_nat in hs.
       exact hs.
@@ -188,7 +188,7 @@ Section OptimalSet.
       assert (k3 : c ≤ Kt * softmax_weight acts θ x (σ' x)).
       { pose proof (hpc x). linarith. }
       refine (Rle_rewrite_r _ (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ (Rinv_pos _ hK0)) k3)).
-      field_paths. exact (Rlt_Req_neq' _ hK0). }
+      cfield_paths. repeat split; positivity. }
     pose proof (gap_sq_le t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ hμ1 σ' hσ' hopt' θ
                   m (c / Kt) hm hcK hμm hpc') as q.
     rewrite (softmax_gap_rule σ' ho θ) in q. exact q.

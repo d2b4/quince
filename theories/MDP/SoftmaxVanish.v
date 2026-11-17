@@ -31,10 +31,10 @@
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core
   ExcludedMiddle.
-From Quince.Hierarchy Require Import List Notations.
+From Quince.Hierarchy Require Import List Notations CRingTactic.
 From Quince.Combinatorics Require Import FiniteTypes ListSum ListSumMap
   FiniteSum FiniteSumRing.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Dist.
+From Quince.Reals Require Import Axioms Ring Derived Order Inequalities Abs AbsTriangle Dist.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences LimitAlgebra LimitOrder LimitFiniteSum
   MonotoneConvergence.
@@ -77,7 +77,7 @@ Section Vanish.
     refine (Rle_trans _ (fsum (fun s => μ s * / (1 - γ))) _ _ _).
     - apply fsum_le. intros s. apply Rmult_le_compat_l; [exact (hμ0 s) |].
       exact (snd (pol_value_bounds t reward hr0 hr1 acts γ hγ0 hγ1 _ s)).
-    - rewrite <- fsum_mult_r, hμ1. refine (Rle_rewrite_l _ (Rle_refl _)). ring_paths.
+    - rewrite <- fsum_mult_r, hμ1. refine (Rle_rewrite_l _ (Rle_refl _)). cring_paths.
   Qed.
 
   Theorem grad_sq_vanish : Un_cv (fun k => G k) 0.
@@ -94,13 +94,13 @@ Section Vanish.
     { intros y hy. strip_truncations. destruct hy as [k e]. rewrite e. exact (objective_le k). }
     destruct (growing_cv (fun k => J k) hJ (tr (/ (1 - γ); hb))) as [l hl].
     pose proof (CV_minus _ _ _ _ (Un_cv_shift_S _ _ hl) hl) as hd.
-    assert (e : l - l = 0) by ring_paths. rewrite e in hd.
+    assert (e : l - l = 0) by cring_paths. rewrite e in hd.
     pose proof (CV_scal (/ (η / 2)) _ _
                   (Un_cv_squeeze (fun _ => 0) _ _ 0 (Un_cv_const 0) hd hG hle)) as h2.
-    assert (e0 : / (η / 2) * 0 = 0) by ring_paths. rewrite e0 in h2.
+    assert (e0 : / (η / 2) * 0 = 0) by cring_paths. rewrite e0 in h2.
     refine (Un_cv_ext _ _ _ _ h2). intros k. cbn beta.
-    transitivity ((/ (η / 2) * (η / 2)) * G k); [ring_paths |].
-    rewrite (Rinv_l_left _ (Rlt_neq _ he)). ring_paths.
+    transitivity ((/ (η / 2) * (η / 2)) * G k); [cring_paths |].
+    rewrite (Rinv_l_left _ (Rlt_neq _ he)). cring_paths.
   Qed.
 
   (** Each coordinate of the gradient on a listed action vanishes. *)
@@ -154,10 +154,10 @@ Section Vanish.
     { refine (Rle_trans _ (d k x * (p k x a * c)) _ _ _).
       - refine (Rle_rewrite_l _ (Rmult_le_compat_r _ _ _ (Rmult_le_pos _ _ hp (Rlt_le_incl _ _ hc))
                                    (visits_ge_start t acts ne γ hγ0 hγ1 μ (th k) hμ0 x))).
-                                       ring_paths.
+                                       cring_paths.
       - exact (Rmult_le_compat_l _ _ _ hd (Rmult_le_compat_l _ _ _ hp (Rlt_le_incl _ _ b2))). }
     refine (Rmult_lt_reg_l _ _ _ hmc _).
-    refine (Rle_lt_trans _ _ _ k1 (Rlt_rewrite_r _ b)). ring_paths.
+    refine (Rle_lt_trans _ _ _ k1 (Rlt_rewrite_r _ b)). cring_paths.
   Qed.
 
   (** * 3. The rest carry weight tending to 1 *)
@@ -185,20 +185,20 @@ Section Vanish.
     assert (h0 : forall a, InList a (acts x) -> Un_cv (fun k => (1 - adv_zero_ind x a) * p k x
         a) 0).
     { intros a i. destruct (adv_zero_cases x a) as [[e _] | [e hn]]; rewrite e.
-      - refine (Un_cv_ext _ _ _ _ (Un_cv_const 0)). intros k. ring_paths.
-      - refine (Un_cv_ext _ _ _ _ (weight_vanish x hμ a i hn)). intros k. ring_paths. }
+      - refine (Un_cv_ext _ _ _ _ (Un_cv_const 0)). intros k. cring_paths.
+      - refine (Un_cv_ext _ _ _ _ (weight_vanish x hμ a i hn)). intros k. cring_paths. }
     pose proof (CV_list_sum (acts x) _ (fun _ => 0) h0) as hs.
     assert (e0 : forall l : list (A x), list_sum (list_map (fun _ => 0) l) = 0).
     { intros l. transitivity (list_sum (list_map (fun b => 0 * (fun _ => 0) b) l)).
-      - apply list_sum_map_ext. intros b _. ring_paths.
-      - rewrite list_sum_map_mult_l. ring_paths. }
+      - apply list_sum_map_ext. intros b _. cring_paths.
+      - rewrite list_sum_map_mult_l. cring_paths. }
     rewrite e0 in hs. pose proof (CV_minus _ _ _ _ (Un_cv_const 1) hs) as hm.
-    assert (e1 : 1 - 0 = 1) by ring_paths. rewrite e1 in hm.
+    assert (e1 : 1 - 0 = 1) by cring_paths. rewrite e1 in hm.
     refine (Un_cv_ext _ _ _ _ hm). intros k. cbn beta.
     transitivity (list_sum (list_map (p k x) (acts x))
                   - list_sum (list_map (fun b => (1 - adv_zero_ind x b) * p k x b) (acts x))).
     { rewrite (softmax_sum acts ne (th k) x). reflexivity. }
-    rewrite <- list_sum_map_minus. apply list_sum_map_ext. intros a _. ring_paths.
+    rewrite <- list_sum_map_minus. apply list_sum_map_ext. intros a _. cring_paths.
   Qed.
 
   (** * 4. Examples *)

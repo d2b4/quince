@@ -25,9 +25,9 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
-From Quince.Hierarchy Require Import List Notations OrderedSquares.
+From Quince.Hierarchy Require Import List Notations OrderedSquares CRingTactic.
 From Quince.Combinatorics Require Import FiniteTypes FiniteSum.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities MinMax.
+From Quince.Reals Require Import Axioms Ring Derived Order Inequalities MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import MonotoneConvergence Exp.
 From Quince.MDP Require Import Pmf StochasticPolicy SoftmaxPolicy
@@ -87,7 +87,7 @@ Section Trail.
     pose proof (Rmult_le_compat_l _ _ _ he h1) as h2.
     change (th k x b - fall_coef * p k x b ≤ th k x b + η * g k x b).
     enough (- (fall_coef * p k x b) ≤ η * g k x b) by linarith. unfold softmax_grad, fall_coef.
-    refine (Rle_rewrite_l _ (Rle_rewrite_r _ (Ropp_le_contravar _ _ h2))); ring_paths.
+    refine (Rle_rewrite_l _ (Rle_rewrite_r _ (Ropp_le_contravar _ _ h2))); cring_paths.
   Qed.
 
   Context (a : A x) (c : R) (hc : 0 < c) (T : nat)
@@ -117,7 +117,7 @@ Section Trail.
   Proof.
     change (th k x a - (th k x a + η * g k x a)
             = η * (d k x * (p k x a * - (Q k x a - V k x)))).
-    unfold softmax_grad. ring_paths.
+    unfold softmax_grad. cring_paths.
   Qed.
 
   Lemma score_fall_lower (k : nat) (hk : (T <= k)%nat)
@@ -139,8 +139,8 @@ Section Trail.
   Proof.
     assert (e : pay_coef * (η * (μ x * (p k x a * c))) = fall_coef * p k x a).
     { unfold pay_coef, fall_coef.
-      transitivity (η * (ι * ι) * p k x a * (/ (μ x * c) * (μ x * c))); [ring_paths |].
-      rewrite (Rinv_l_left _ (Rlt_neq _ (Rmult_lt_0_compat _ _ hμ hc))). ring_paths. }
+      transitivity (η * (ι * ι) * p k x a * (/ (μ x * c) * (μ x * c))); [cring_paths |].
+      rewrite (Rinv_l_left _ (Rlt_neq _ (Rmult_lt_0_compat _ _ hμ hc))). cring_paths. }
     rewrite <- e. exact (Rmult_le_compat_l _ _ _ pay_coef_nonneg (score_fall_lower k hk)).
   Qed.
 
@@ -162,7 +162,7 @@ Section Trail.
   Proof.
     induction hk as [| k hk IH].
     - pose proof (Rmin_r L (th T x b)). pose proof fall_coef_nonneg.
-      assert (e : pay_coef * (th T x a - th T x a) = 0) by ring_paths. rewrite e. linarith.
+      assert (e : pay_coef * (th T x a - th T x a) = 0) by cring_paths. rewrite e. linarith.
     - pose proof (score_fall_le k b) as h1.
       destruct (Rle_lt_dec (th k x b) L) as [hb | hb].
       + (** At or below [L], the fall of [b] is paid by that of [a]. *)
@@ -171,12 +171,12 @@ Section Trail.
         pose proof (score_fall_pays k hk) as h3.
         assert (e : pay_coef * (th T x a - th k.+1 x a)
                     = pay_coef * (th T x a - th k x a) + pay_coef * (th k x a - th k.+1 x a))
-          by ring_paths.
+          by cring_paths.
         rewrite e. linarith.
       + (** Above [L], [b] falls by at most [fall_coef] in one step. *)
         pose proof (Rmult_le_compat_l _ _ _ fall_coef_nonneg
                       (weight_le_one t reward acts ne γ hγ0 hγ1 μ η θ1 x k b i)) as h2.
-        assert (e : fall_coef * 1 = fall_coef) by ring_paths. rewrite e in h2.
+        assert (e : fall_coef * 1 = fall_coef) by cring_paths. rewrite e in h2.
         pose proof (shrinking_from (fun k => th k x a) T score_falls (S k) (leq_succ_r hk)) as h5.
         pose proof (Rmult_le_pos _ _ pay_coef_nonneg (sub_nonneg_of_le _ _ h5)) as h6.
         pose proof (Rmin_l L (th T x b)). linarith.

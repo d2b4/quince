@@ -38,9 +38,9 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle
   Colimits.Quotient Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets Notations RangeSum Projective.
+From Quince.Hierarchy Require Import FinSets Notations RangeSum Projective CFieldTactic.
 From Quince.Combinatorics Require Import FiniteTypes.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs MinMax.
+From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities Abs MinMax.
 From Quince.Analysis Require Import Sequences ProductDivergent.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel
   ExtendedReal ExtendedSeries MeasurableReal AlmostEverywhere LpIntegrable
@@ -128,7 +128,7 @@ Section Beta.
                 (fun i t0 => idpath) (fun i t0 t => idpath) hcz _ _ _ _ _ _).
       - intros t i. unfold ts_ww. rewrite hrec.
         pose proof (Rlt_le_trans _ _ _ Rlt_0_1 (hG1 t z)) as p.
-        field_paths. exact (Rlt_Req_neq' _ p).
+        cfield_paths. repeat split; positivity.
       - intros t i. refine (Rle_trans _ _ _ (hFz t i) _).
         exact (drift_below_scale rho D hr0 hr1 hD (fun s => m s z) t _ (vmax_abs_nonneg n _)
                  (runmax_ge (fun s => m s z) t)).

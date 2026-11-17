@@ -29,8 +29,8 @@
     docs/sources/licenses/FormalML.md. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Colimits.Quotient.
-From Quince.Hierarchy Require Import Notations Orders Projective.
-From Quince.Reals Require Import Axioms Ring Inequalities Abs.
+From Quince.Hierarchy Require Import Notations Orders Projective CRingTactic.
+From Quince.Reals Require Import Axioms Inequalities Abs.
 From Quince.Measure Require Import ExtendedArith SigmaAlgebra MeasurableMap
   Borel ExtendedReal ExtendedSeries Measure MeasurableReal MeasurableExtended
   SimpleIntegral Integral AlmostEverywhere ExtendedSets LpIntegrable LpSpace
@@ -59,7 +59,7 @@ Section Noise.
     pose proof (cond_exp_factor mu G sG sub phi mphi c hphi (l2_class mu w)) as e.
     change (cond_exp mu G sG sub (l2_factor mu G sub phi mphi c hphi (l2_class mu w)) = zero_l2 mu).
     rewrite e, hce. unfold zero_l2, LpModule.zero_lp, lp_zero. apply qglue.
-    refine (ae_of_all mu _ (fun x => _)). cbn. ring_paths.
+    refine (ae_of_all mu _ (fun x => _)). cbn. cring_paths.
   Qed.
 
   (** * 2. The conditional second moment *)
@@ -79,7 +79,7 @@ Section Noise.
       refine (_ @ q @ _); apply (ap (lintegral mu)); apply path_forall; intros x.
       + rewrite ennreal_mult_assoc, (ennreal_mult_comm (g x)). reflexivity.
       + rewrite ennreal_mult_assoc, (of_real_mult_nonneg _ _ (Rle_0_sqr (w x))).
-        apply (ap (fun t => of_real t * indicator A x)). ring_paths.
+        apply (ap (fun t => of_real t * indicator A x)). cring_paths.
   Qed.
 
   (** Below [K] almost everywhere when [g ≤ b] and [φ² b ≤ K]. *)

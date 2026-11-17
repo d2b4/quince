@@ -33,9 +33,9 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import List Operations Notations.
+From Quince.Hierarchy Require Import List Operations Notations CRingTactic.
 From Quince.Combinatorics Require Import FiniteTypes ListSum ListSumMap.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
+From Quince.Reals Require Import Axioms Ring Derived Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Reals Require Import Positivity.
 From Quince.Analysis Require Import Exp Ln Derivatives ExpDerivative
@@ -82,7 +82,7 @@ Section Softmax.
   Proof.
     unfold softmax_weight.
     transitivity (list_sum (list_map (fun b => / softmax_Z θ s * exp (θ s b)) (acts s))).
-    - apply list_sum_map_ext. intros b _. ring_paths.
+    - apply list_sum_map_ext. intros b _. cring_paths.
     - rewrite list_sum_map_mult_l.
       exact (Rinv_l_left (softmax_Z θ s) (Rlt_neq _ (softmax_Z_pos θ s))).
   Qed.
@@ -101,11 +101,11 @@ Section Softmax.
     : derivable_pt_lim (fun v => line v s a) u (d s a).
   Proof.
     refine (derivable_pt_lim_ext (fun v => θ s a + d s a * v) _ u _ (fun v => _) _).
-    - unfold line. ring_paths.
+    - unfold line. cring_paths.
     - refine (transport (derivable_pt_lim _ u) _
                 (derivable_pt_lim_plus _ _ u _ _ (derivable_pt_lim_const _ u)
                    (derivable_pt_lim_scal (d s a) _ u _ (derivable_pt_lim_id u)))).
-      ring_paths.
+      cring_paths.
   Qed.
 
   Lemma derivable_softmax_Z (s : X) (u : R)
@@ -138,8 +138,8 @@ Section Softmax.
                             (acts s))
                 = / softmax_Z (line u) s
                   * list_sum (list_map (fun b => exp (line u s b) * d s b) (acts s))).
-    { rewrite <- list_sum_map_mult_l. apply list_sum_map_ext. intros b _. ring_paths. }
-    rewrite e. ring_paths.
+    { rewrite <- list_sum_map_mult_l. apply list_sum_map_ext. intros b _. cring_paths. }
+    rewrite e. cring_paths.
   Qed.
 
 End Softmax.
@@ -183,14 +183,14 @@ Section SoftmaxGradient.
     set (db := list_sum (list_map (fun b : A x => p x b * d x b) (acts x))).
     transitivity (list_sum (list_map (fun a => p x a * d x a * Q x a - db * (p x a * Q x a))
                               (acts x)));
-      [apply list_sum_map_ext; intros a _; ring_paths |].
+      [apply list_sum_map_ext; intros a _; cring_paths |].
     transitivity (list_sum (list_map (fun a => p x a * d x a * Q x a - V u x * (p x a * d x a))
                               (acts x)));
-      [| apply list_sum_map_ext; intros a _; ring_paths].
+      [| apply list_sum_map_ext; intros a _; cring_paths].
     rewrite !list_sum_map_minus, !list_sum_map_mult_l.
     rewrite (pol_value_bellman t reward acts (pol u) γ hγ0 hγ1 x).
     change (lp_weight acts (pol u)) with p.
-    change (list_sum (list_map (fun b : A x => p x b * d x b) (acts x))) with db. ring_paths.
+    change (list_sum (list_map (fun b : A x => p x b * d x b) (acts x))) with db. cring_paths.
   Qed.
 
 End SoftmaxGradient.
@@ -203,10 +203,10 @@ Example softmax_one {X : Type} {A : X -> Type} (a0 : forall s, A s) (θ : forall
   : softmax_weight (fun s => a0 s :: nil) θ s (a0 s) = 1.
 Proof.
   unfold softmax_weight, softmax_Z. change (exp (θ s (a0 s)) * / (exp (θ s (a0 s)) + 0) = 1).
-  assert (e : exp (θ s (a0 s)) + 0 = exp (θ s (a0 s))) by ring_paths. rewrite e.
+  assert (e : exp (θ s (a0 s)) + 0 = exp (θ s (a0 s))) by cring_paths. rewrite e.
   exact (Rinv_l _ (Rlt_neq _ (exp_pos _))).
 Qed.
 
 Example line_at_zero {X : Type} {A : X -> Type} (θ d : forall s, A s -> R) (s : X) (a : A s)
   : line θ d 0 s a = θ s a.
-Proof. unfold line. ring_paths. Qed.
+Proof. unfold line. cring_paths. Qed.

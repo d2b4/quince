@@ -24,8 +24,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Notations OrderedSquares Subsets.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Archimedean Abs.
+From Quince.Hierarchy Require Import Notations OrderedSquares Subsets CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities Archimedean Abs.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sqrt.
 From Quince.Combinatorics Require Import FiniteTypes ClassCount.
@@ -86,7 +86,7 @@ Section OptimalSampleBudget.
                                (Rlt_le_incl _ _ hL) h1 h2) _).
     rewrite (sq_exponent_radius γ n ρ hγ1 hρ0 _ (Rlt_le_incl _ _ hL)),
       (hoeffding_exponent_radius γ n ρ hγ1 hρ0 _ (Rlt_le_incl _ _ hL)), (fsum_level hM δ hδ0).
-    rewrite (ltac:(field_paths; apply Rlt_Req_neq'; change (0 < 3); linarith)
+    rewrite (ltac:(cfield_paths; apply Rlt_neq; change (0 < 3); linarith)
               : δ / 3 + (δ / 3 + δ / 3) = δ).
     exact (Rle_refl _).
   Qed.
@@ -123,14 +123,14 @@ Section OptimalSampleBudget.
     assert (hLN : 0 ≤ L / N) by exact (Rmult_le_pos _ _ hL (Rlt_le_incl _ _ (Rinv_pos _ hn))).
     pose proof (sqrt_pos β). pose proof (sqrt_pos (L / N)).
     apply le_of_square_le; [linarith |].
-    rewrite (ltac:(ring_paths) : 10 * ρ * (β * sqrt β) * sqrt (L / N)
+    rewrite (ltac:(cring_paths) : 10 * ρ * (β * sqrt β) * sqrt (L / N)
                                  * (10 * ρ * (β * sqrt β) * sqrt (L / N))
                                  = 100 * (ρ * ρ) * (β * β) * (sqrt β * sqrt β)
                                    * (sqrt (L / N) * sqrt (L / N))).
     rewrite (sqrt_sqrt _ (Rlt_le_incl _ _ hb)), (sqrt_sqrt _ hLN).
     pose proof (Rmult_le_compat_r (/ N) _ _ (Rlt_le_incl _ _ (Rinv_pos _ hn)) hNε) as h.
-    rewrite (ltac:(field_paths; exact (Rlt_Req_neq' _ hn)) : ε * ε * N * / N = ε * ε) in h.
-    rewrite (ltac:(ring_paths) : 100 * (ρ * ρ) * (β * β) * β * (L / N)
+    rewrite (ltac:(cfield_paths; repeat split; positivity) : ε * ε * N * / N = ε * ε) in h.
+    rewrite (ltac:(cring_paths) : 100 * (ρ * ρ) * (β * β) * β * (L / N)
                                  = 100 * (ρ * ρ) * (β * β * β) * L * / N).
     exact h.
   Qed.

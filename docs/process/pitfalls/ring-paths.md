@@ -81,6 +81,14 @@ is written and when to add one.
   `repeat split; first [positivity | apply Rlt_neq; assumption | apply
   Rlt_neq; linarith]` closes these, and a factor positive by a named lemma
   keeps `exact (Rlt_neq _ (lemma_pos N))` (`MDP/`, 2026-11-17).
+  `repeat split; apply Rlt_neq; first [assumption | linarith]` replaces
+  hand-written lists such as `first [exact h | exact Rlt_0_2 | change (0 <
+  2 * 3); linarith]`, whose order and numerals no longer match. A quotient
+  by `1` or by a factor already proved leaves no side goal, so a discharger
+  after the call fails with "0 goals are focused"; drop it. A
+  `rewrite (ltac:(unfold d; cring_paths) : ...)` for a `set` variable `d`
+  failed to typecheck in `MDP/ReturnVariance`, and `assert (e : ...) by
+  (unfold d; cring_paths). rewrite e.` closes it (2026-11-17).
   Numerals stay as written, so `4` is
   `1 + (1 + (1 + 1))` and `0 < 2 * 2` does not prove it; `pose proof Rlt_0_1.
   repeat split; apply Rlt_neq; linarith.` covers numerals and sums such as `1

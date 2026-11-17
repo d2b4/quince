@@ -165,8 +165,10 @@ Stdlib module), keeping `Reals/Ring` in 6 files of `Fourier/` for
 `Rmult_plus_distr_r`; the 63 files of `MDP/` named A to L likewise
 (2026-11-17: they had called `ring_paths` or `field_paths`, none
 `field_lra` or a Stdlib module), keeping `Reals/Ring` in 5 files for
-`Rinv_l_left`; the rest of `MDP/` (from M) and `Differential/`
-remain);
+`Rinv_l_left`; the other 80 files of `MDP/` likewise (2026-11-17: 552
+calls of `ring_paths` or `field_paths`, none `field_lra` or a Stdlib
+module), keeping `Reals/Ring` in 8 files for `Rinv_l_left` and
+`R_decidable_paths`, so `MDP/` calls neither; `Differential/` remains);
 (4) delete the
 `Prop` parts of `Reals/Ring`, `Reals/Order`, `Numbers/RationalsTactic`,
 `Numbers/IntRing` and `Numbers/DecFieldTactic` once nothing uses them;

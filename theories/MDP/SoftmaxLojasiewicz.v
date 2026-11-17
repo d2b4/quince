@@ -25,10 +25,10 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import List Notations Orders OrderedRing.
+From Quince.Hierarchy Require Import List Notations Orders OrderedRing CRingTactic CFieldTactic.
 From Quince.Combinatorics Require Import FiniteTypes ListSumMap FiniteSum
   FiniteSumRing.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Archimedean.
+From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities Abs AbsTriangle Archimedean.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp.
 From Quince.MDP Require Import Pmf Mdp BellmanOptimal BellmanResidual
@@ -50,14 +50,14 @@ Proof.
   { intros x y. pose proof (Rle_0_sqr (Rabs (a x) - Rabs (a y))) as h.
     assert (e : (Rabs (a x) - Rabs (a y)) * (Rabs (a x) - Rabs (a y))
                 = a x * a x + a y * a y - 2 * (Rabs (a x) * Rabs (a y))).
-    { rewrite <- (sq x), <- (sq y). ring_paths. }
+    { rewrite <- (sq x), <- (sq y). cring_paths. }
     rewrite e in h. clear e.
     set (q := Rabs (a x) * Rabs (a y)) in *. set (u := a x * a x) in *. set (v := a y * a y) in *.
-    assert (e2 : (u + v) / 2 = u / 2 + v / 2) by ring_paths.
+    assert (e2 : (u + v) / 2 = u / 2 + v / 2) by cring_paths.
     assert (e3 : u = 2 * (u / 2)).
-    { field_paths. exact (Rlt_Req_neq' _ Rlt_0_2). }
+    { cfield_paths. repeat split; positivity. }
     assert (e4 : v = 2 * (v / 2)).
-    { field_paths. exact (Rlt_Req_neq' _ Rlt_0_2). }
+    { cfield_paths. repeat split; positivity. }
     rewrite e2. rewrite e3, e4 in h. clearbody q u v. linarith. }
   transitivity (fsum (fun x => fsum (fun y => (a x * a x + a y * a y) / 2))).
   - rewrite fsum_mult_r. apply fsum_le. intros x.
@@ -66,14 +66,14 @@ Proof.
     transitivity (fsum (fun x => fsum (fun _ : X => 1) * (a x * a x / 2) + S / 2)).
     + apply fsum_ext. intros x.
       transitivity (fsum (fun y => a x * a x / 2 * 1 + / 2 * (a y * a y))).
-      * apply fsum_ext. intros y. ring_paths.
-      * rewrite fsum_plus, <- fsum_mult_l, <- fsum_mult_l. unfold S. ring_paths.
+      * apply fsum_ext. intros y. cring_paths.
+      * rewrite fsum_plus, <- fsum_mult_l, <- fsum_mult_l. unfold S. cring_paths.
     + rewrite fsum_plus, <- fsum_mult_l, <- fsum_mult_r.
       transitivity (fsum (fun _ : X => 1) * (/ 2 * S) + fsum (fun _ : X => 1) * (S / 2)).
       * assert (k : fsum (fun _ : X => S / 2) = fsum (fun _ : X => 1) * (S / 2))
-          by (rewrite fsum_mult_r; apply fsum_ext; intros; ring_paths).
-        rewrite k. unfold S. ring_paths.
-      * field_paths. exact (Rlt_Req_neq' _ Rlt_0_2).
+          by (rewrite fsum_mult_r; apply fsum_ext; intros; cring_paths).
+        rewrite k. unfold S. cring_paths.
+      * cfield_paths. repeat split; positivity.
 Qed.
 
 (** * 2. Gradient domination in the gradient's coordinates *)
@@ -124,11 +124,11 @@ Section Lojasiewicz.
     assert (k : μ x * p x (σ x) * a ≤ Vis * (p x (σ x) * a)).
     { pose proof (Rmult_le_compat_r (p x (σ x) * a) _ _
                     (Rmult_le_pos _ _ (Rlt_le_incl _ _ hp) ha) hv) as h1.
-      refine (Rle_rewrite_l _ h1). ring_paths. }
+      refine (Rle_rewrite_l _ h1). cring_paths. }
     refine (transport (fun z => z ≤ _) _
               (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ (Rinv_pos _ hmp)) k)).
-    transitivity (a * ((μ x * p x (σ x)) * / (μ x * p x (σ x)))); [ring_paths |].
-    rewrite (Rinv_l _ (Rlt_neq _ hmp)). ring_paths.
+    transitivity (a * ((μ x * p x (σ x)) * / (μ x * p x (σ x)))); [cring_paths |].
+    rewrite (Rinv_l _ (Rlt_neq _ hmp)). cring_paths.
   Qed.
 
   Context (m c : R) (hm : 0 < m) (hc : 0 < c) (hμm : forall x, m ≤ μ x)
@@ -156,9 +156,9 @@ Section Lojasiewicz.
         pose proof (Rmult_le_compat_l (μ x) _ _ (hμ0 x) (hpc x)) as h2.
         linarith. }
       pose proof (Rmult_le_compat_l _ _ _ (Rabs_pos (g θ x (σ x))) hinv) as k.
-      refine (Rle_rewrite_r _ k). ring_paths. }
+      refine (Rle_rewrite_r _ k). cring_paths. }
     pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ hi) hB) as k.
-    refine (Rle_rewrite_l _ (Rle_rewrite_r _ k)); ring_paths.
+    refine (Rle_rewrite_l _ (Rle_rewrite_r _ k)); cring_paths.
   Qed.
 
   Lemma grad_sigma_sq : fsum (fun x => g θ x (σ x) * g θ x (σ x)) ≤ G θ.
@@ -180,9 +180,7 @@ Section Lojasiewicz.
     set (S1 := fsum (fun x => Rabs (g θ x (σ x)))) in *.
     pose proof (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ hk) h) as h'.
     assert (e : ι * / (m * c) * S1 * ((1 - γ) * (m * c)) = S1).
-    { field_paths.
-      split; [exact (Rlt_Req_neq' _ hc) |].
-      split; [exact (Rlt_Req_neq' _ hm) | exact (Rlt_Req_neq' _ hg)]. }
+    { cfield_paths. repeat split; positivity. }
     rewrite e in h'.
     set (d := gap θ * ((1 - γ) * (m * c))) in *.
     assert (hd : 0 ≤ d)

@@ -37,10 +37,10 @@
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core
   ExcludedMiddle.
-From Quince.Hierarchy Require Import List Notations.
+From Quince.Hierarchy Require Import List Notations CRingTactic CFieldTactic.
 From Quince.Combinatorics Require Import FiniteTypes ListSum ListSumMap
   FiniteSum.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Dist.
+From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities Dist.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences Exp.
 From Quince.MDP Require Import Pmf StochasticPolicy SoftmaxPolicy SoftmaxStep SoftmaxRate
@@ -53,7 +53,7 @@ Lemma term_low (pa pp A e f : R) (hpa : 0 ≤ pa) (hA : - e ≤ A) (h : pa * e �
   : - (pp * f) ≤ pa * A.
 Proof.
   pose proof (Rmult_le_compat_l _ _ _ hpa hA) as h1.
-  assert (e1 : pa * - e = - (pa * e)) by ring_paths. rewrite e1 in h1. linarith.
+  assert (e1 : pa * - e = - (pa * e)) by cring_paths. rewrite e1 in h1. linarith.
 Qed.
 
 Section Terms.
@@ -112,7 +112,7 @@ Section Terms.
     pose proof (Rle_trans _ _ _ b1 (Rle_trans _ _ _ b2 b3)) as b.
     rewrite !(exp_weight t reward acts ne γ hγ0 hγ1 μ η θ1 x k) in b.
     refine (Rmult_le_reg_r _ _ _ (softmax_Z_pos acts ne (th k) x) (Rle_rewrite_r _ b)).
-    ring_paths.
+    cring_paths.
   Qed.
 
   Lemma term_eventually (a : A x) (i : InList a (acts x))
@@ -123,10 +123,10 @@ Section Terms.
     destruct (lead_ind_cases t reward acts ne γ hγ0 hγ1 μ η θ1 x ap T a) as [[e _] | [e hn]].
     { apply tr. exists O. intros k _. rewrite e.
       pose proof (Rmult_le_pos _ _ (softmax_nonneg acts ne (th k) x ap) (Rlt_le_incl _ _ he)).
-      assert (e0 : (1 - 1) * (p k x a * (Q k x a - V k x)) = 0) by ring_paths.
+      assert (e0 : (1 - 1) * (p k x a * (Q k x a - V k x)) = 0) by cring_paths.
       rewrite e0. linarith. }
     rewrite e.
-    assert (e1 : forall y, (1 - 0) * y = y) by (intros y; ring_paths).
+    assert (e1 : forall y, (1 - 0) * y = y) by (intros y; cring_paths).
     destruct (Rle_lt_dec (Al x a) 0) as [ha | ha].
     - destruct (Rle_lt_dec 0 (Al x a)) as [h0 | h0].
       + (** Limit advantage 0: a weight below [ap]'s, an advantage above [-ε]. *)
@@ -154,7 +154,7 @@ Section Terms.
         refine (term_low _ _ _ _ _ (softmax_nonneg acts ne (th k) x a) hA _).
         refine (Rle_rewrite_r _ (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ (Rinv_pos _
                   (Rlt_minus_pos _ _ hγ1))) (hK k hk))).
-        field_paths. exact (Rlt_Req_neq' _ (Rlt_minus_pos _ _ hγ1)).
+        cfield_paths. apply Rlt_neq. linarith.
     - (** Positive limit advantage: eventually a positive advantage. *)
       refine (Trunc_functor (-1) _ (adv_eventually_pos t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0
                                       hμ1 η hη0 hη1 θ1 x a ha)).
@@ -189,12 +189,11 @@ Section Terms.
     pose proof (list_sum_map_inlist_le _ (acts x) hb ap ip) as hs. cbn beta in hs.
     rewrite list_sum_map_plus, list_sum_map_const, <- INR_of_nat in hs.
     assert (e0 : h ap = p k x ap * (Q k x ap - V k x)).
-    { unfold h. rewrite (lead_ind_ap t reward acts ne γ hγ0 hγ1 μ η θ1 x ap T). ring_paths. }
+    { unfold h. rewrite (lead_ind_ap t reward acts ne γ hγ0 hγ1 μ η θ1 x ap T). cring_paths. }
     pose proof (Rmult_le_compat_l _ _ _ (softmax_nonneg acts ne (th k) x ap)
                   (Rlt_le_incl _ _ (hA k (leq_trans (leq_nat_max_r K N) hk)))) as b.
     assert (e1 : n * δ = p k x ap * (Al x ap / 2)).
-    { unfold δ, ε. field_paths. split; [exact (Rlt_Req_neq' _ Rlt_0_2) |].
-      exact (Rlt_Req_neq' _ hn). }
+    { unfold δ, ε. cfield_paths. repeat split; positivity. }
     rewrite e0, e1 in hs. change (list_map (fun b => h b) (acts x)) with (list_map h (acts x))
       in hs.
     linarith.
@@ -226,7 +225,7 @@ Section Examples.
   Proof.
     refine (Trunc_functor (-1) _ (weight_ratio_small t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1
                                     η hη0 hη1 θ1 x hμ ap ip hp a ha 1 Rlt_0_1)).
-    intros [K hK]. exists K. intros k hk. refine (Rle_rewrite_r _ (hK k hk)). ring_paths.
+    intros [K hK]. exists K. intros k hk. refine (Rle_rewrite_r _ (hK k hk)). cring_paths.
   Qed.
 
 End Examples.

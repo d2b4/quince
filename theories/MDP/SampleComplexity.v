@@ -36,8 +36,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Subsets RangeSum.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
+From Quince.Hierarchy Require Import Operations Notations Subsets RangeSum CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Ring Derived Order Inequalities Abs AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp.
 From Quince.Combinatorics Require Import FiniteTypes FiniteSum FiniteSumRing.
@@ -96,7 +96,7 @@ Section SampleComplexity.
     pose proof (Rinv_l_left _ (Rlt_neq _ (INR_S_pos n))) as u.
     set (c := pmf_expect (t s (σ s)) _).
     set (m := sum_range _ (S n)).
-    refine (_ @ ap (fun z => / N * m - z * c) u^ @ _); ring_paths.
+    refine (_ @ ap (fun z => / N * m - z * c) u^ @ _); cring_paths.
   Qed.
 
   (** * 3. The bad event and its probability *)
@@ -128,14 +128,14 @@ Section SampleComplexity.
     pose proof (INR_S_pos n) as hN. pose proof (Rinv_l_left _ (Rlt_neq _ hN)) as u.
     assert (e : forall ω, Rabs (centred_sum P (draw s) (S n) ω) = N * Rabs (deviation s ω)).
     { intros ω. rewrite deviation_centred, Rabs_mult, (Rabs_pos_eq (/ N)).
-      - set (c := Rabs _). refine (_ @ ap (fun z => z * c) u^ @ _); ring_paths.
+      - set (c := Rabs _). refine (_ @ ap (fun z => z * c) u^ @ _); cring_paths.
       - exact (Rlt_le_incl _ _ (Rinv_pos _ hN)). }
     apply path_subset; intros ω; cbn; rewrite e.
     - intros h. exact (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ hN) h).
     - intros h. pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ (Rinv_pos _ hN)) h) as h'.
       change (/ N * (N * τ) ≤ / N * (N * Rabs (deviation s ω))) in h'.
       assert (k : forall x, / N * (N * x) = x).
-      { intros x. refine (_ @ ap (fun z => z * x) u @ _); ring_paths. }
+      { intros x. refine (_ @ ap (fun z => z * x) u @ _); cring_paths. }
       rewrite !k in h'. exact h'.
   Qed.
 
@@ -154,7 +154,7 @@ Section SampleComplexity.
   Proof.
     pose proof (INR_S_pos n) as hN. pose proof bound_pos as hB.
     assert (w : hoeffding_width (fun _ => - B) (fun _ => B) (S n) = N * ((B + B) * (B + B))).
-    { unfold hoeffding_width. rewrite sum_range_const, <- INR_of_nat. ring_paths. }
+    { unfold hoeffding_width. rewrite sum_range_const, <- INR_of_nat. cring_paths. }
     assert (hw : 0 < hoeffding_width (fun _ => - B) (fun _ => B) (S n)).
     { rewrite w. pose proof (Rmult_lt_0_compat _ _ hB hB). apply (Rmult_lt_0_compat _ _ hN).
       apply Rmult_lt_0_compat; linarith. }
@@ -167,7 +167,7 @@ Section SampleComplexity.
     set (b := B) in *. clearbody b. set (m := N) in *. clearbody m.
     assert (e : - (2 * (m * τ * (m * τ))) / (m * ((b + b) * (b + b)))
                 = - (m * (τ * τ)) / (2 * (b * b))).
-    { field_paths. repeat split; apply Rlt_Req_neq'; repeat apply Rmult_lt_0_compat;
+    { cfield_paths. repeat split; apply Rlt_neq; repeat apply Rmult_lt_0_compat;
         first [assumption | exact Rlt_0_2 | linarith]. }
     rewrite e. exact (Rle_refl _).
   Qed.
@@ -220,7 +220,7 @@ Section SampleComplexity.
 
   (** At accuracy 0 the exponent is 0, and the bound [2 |X|] says nothing. *)
   Example hoeffding_exponent_zero : hoeffding_exponent 0 = 0.
-  Proof. unfold hoeffding_exponent. ring_paths. Qed.
+  Proof. unfold hoeffding_exponent. cring_paths. Qed.
 
   Example bad_event_at (τ : R) (ω : Ω) (s : X) (h : τ ≤ Rabs (deviation s ω)) : bad_event τ ω.
   Proof. exact (tr (s; h)). Qed.

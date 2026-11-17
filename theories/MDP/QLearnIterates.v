@@ -34,9 +34,9 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle
   Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Notations Orders.
+From Quince.Hierarchy Require Import Notations Orders CRingTactic.
 From Quince.Combinatorics Require Import FiniteTypes.
-From Quince.Reals Require Import Axioms Derived Ring Inequalities Abs
+From Quince.Reals Require Import Axioms Derived Inequalities Abs
   AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import FiniteArgmax.
@@ -91,7 +91,7 @@ Section Iterates.
     destruct (Rabs_le_bounds _ _ (hR sa.1 sa.2 x)) as [r0 r1].
     pose proof (Rmult_le_compat_l _ _ _ hγ q1) as u1.
     pose proof (Rmult_le_compat_l _ _ _ hγ q0) as u0.
-    assert (e : γ * - B = - (γ * B)) by ring_paths. rewrite e in u0.
+    assert (e : γ * - B = - (γ * B)) by cring_paths. rewrite e in u0.
     unfold qtarget. split; linarith.
   Qed.
 
@@ -106,9 +106,9 @@ Section Iterates.
       assert (b0 : 0 ≤ 1 - alpha k sa z) by linarith.
       pose proof (Rmult_le_compat_l _ _ _ b0 q1) as u1. pose proof (Rmult_le_compat_l _ _ _ b0 q0) as u0.
       pose proof (Rmult_le_compat_l _ _ _ a0 t1) as v1. pose proof (Rmult_le_compat_l _ _ _ a0 t0) as v0.
-      assert (e0 : (1 - alpha k sa z) * - B = - ((1 - alpha k sa z) * B)) by ring_paths.
-      assert (e1 : alpha k sa z * - B = - (alpha k sa z * B)) by ring_paths.
-      assert (e2 : (1 - alpha k sa z) * B + alpha k sa z * B = B) by ring_paths.
+      assert (e0 : (1 - alpha k sa z) * - B = - ((1 - alpha k sa z) * B)) by cring_paths.
+      assert (e1 : alpha k sa z * - B = - (alpha k sa z * B)) by cring_paths.
+      assert (e2 : (1 - alpha k sa z) * B + alpha k sa z * B = B) by cring_paths.
       rewrite e0 in u0. rewrite e1 in v0.
       assert (f1 : (1 - alpha k sa z) * B + alpha k sa z * B ≤ B) by (rewrite e2; exact (Rle_refl _)).
       assert (f2 : B ≤ (1 - alpha k sa z) * B + alpha k sa z * B) by (rewrite e2; exact (Rle_refl _)).
@@ -177,7 +177,7 @@ Section Examples.
   Proof.
     change ((1 - 1) * Q0 sa + 1 * qtarget inh reward γ Q0 sa (ns 0%nat sa z)
             = qtarget inh reward γ Q0 sa (ns 0%nat sa z)).
-    ring_paths.
+    cring_paths.
   Qed.
 
 End Examples.

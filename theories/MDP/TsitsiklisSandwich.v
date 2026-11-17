@@ -43,8 +43,8 @@
     docs/sources/licenses/FormalML.md. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Notations RangeSum.
-From Quince.Reals Require Import Axioms Derived Ring Inequalities Abs
+From Quince.Hierarchy Require Import Notations RangeSum CRingTactic.
+From Quince.Reals Require Import Axioms Derived Inequalities Abs
   AbsTriangle Dist.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences LimitAlgebra InfiniteProduct ProductDivergent.
@@ -71,9 +71,9 @@ Section Comparison.
       assert (h2 : 0 ≤ (alpha t - beta t) * (b * D))
         by (apply Rmult_le_pos; [pose proof (hba t); linarith | exact hbD]).
       assert (e1 : (1 - alpha t) * Y t + beta t * (b * D) - b * D
-                   = (1 - alpha t) * (Y t - b * D) - (alpha t - beta t) * (b * D)) by ring_paths.
+                   = (1 - alpha t) * (Y t - b * D) - (alpha t - beta t) * (b * D)) by cring_paths.
       assert (e2 : forall P, (D - b * D) * (P * (1 - alpha t)) = (1 - alpha t) * ((D - b * D) * P))
-        by (intros P; ring_paths).
+        by (intros P; cring_paths).
       rewrite e1, e2. linarith.
   Qed.
 
@@ -82,15 +82,15 @@ Section Comparison.
     : Y t = (D - b * D) * prod_range (fun k => 1 - alpha k) t + b * D.
   Proof.
     induction t as [| t IH].
-    - rewrite hY0. change (D = (D - b * D) * 1 + b * D). ring_paths.
-    - rewrite hY, prod_range_S, IH, hba. ring_paths.
+    - rewrite hY0. change (D = (D - b * D) * 1 + b * D). cring_paths.
+    - rewrite hY, prod_range_S, IH, hba. cring_paths.
   Qed.
 
   Theorem comparison_lim (hba : forall t, beta t = alpha t) (ha0 : forall t, 0 ≤ alpha t)
     (hdiv : cv_infty (sum_range alpha))
     : Un_cv Y (b * D).
   Proof.
-    assert (e : (D - b * D) * 0 + b * D = b * D) by ring_paths.
+    assert (e : (D - b * D) * 0 + b * D = b * D) by cring_paths.
     refine (transport (Un_cv Y) e _).
     refine (Un_cv_ext _ _ _ (fun t => (comparison_closed hba t)^) _).
     exact (CV_plus _ _ _ _ (CV_scal _ _ _ (prod_one_minus_lim_0 alpha ha0 ha1 hdiv)) (Un_cv_const _)).
@@ -103,7 +103,7 @@ Section Comparison.
   Proof.
     pose proof (CV_scal (D - b * D) _ _ (prod_one_minus_lim_0 alpha ha0 ha1 hdiv) eps he) as c.
     refine (Trunc_functor (-1) _ c). intros [N hN]. exists N. intros t ht.
-    assert (e0 : (D - b * D) * 0 = 0) by ring_paths.
+    assert (e0 : (D - b * D) * 0 = 0) by cring_paths.
     pose proof (hN t ht) as h. rewrite e0, Rdist_0_r in h.
     pose proof (Rle_abs ((D - b * D) * prod_range (fun k => 1 - alpha k) t)).
     pose proof (comparison_le hba hbD t). linarith.
@@ -117,7 +117,7 @@ Example comparison_alpha_one (Y : nat -> R) (b D : R) (hY0 : Y 0%nat = D)
 Proof.
   rewrite (comparison_closed Y (fun _ => 1) (fun _ => 1) b D hY0 hY
              (fun _ => idpath) (S t)), prod_range_S.
-  ring_paths.
+  cring_paths.
 Qed.
 
 Section Sandwich.
@@ -139,7 +139,7 @@ Section Sandwich.
       assert (p : 0 ≤ 1 - alpha t) by (pose proof (ha1 t); linarith).
       pose proof (Rmult_le_compat_l (1 - alpha t) _ _ p IH).
       assert (e : (1 - alpha t) * Y t + beta t * (b * D) + ((1 - alpha t) * W t + beta t * w t)
-                  = (1 - alpha t) * (Y t + W t) + beta t * (b * D + w t)) by ring_paths.
+                  = (1 - alpha t) * (Y t + W t) + beta t * (b * D + w t)) by cring_paths.
       rewrite e. linarith.
   Qed.
 
@@ -153,7 +153,7 @@ Section Sandwich.
       assert (p : 0 ≤ 1 - alpha t) by (pose proof (ha1 t); linarith).
       pose proof (Rmult_le_compat_l (1 - alpha t) _ _ p IH).
       assert (e : - ((1 - alpha t) * Y t + beta t * (b * D)) + ((1 - alpha t) * W t + beta t * w t)
-                  = (1 - alpha t) * (- Y t + W t) + beta t * (- (b * D) + w t)) by ring_paths.
+                  = (1 - alpha t) * (- Y t + W t) + beta t * (- (b * D) + w t)) by cring_paths.
       rewrite e. linarith.
   Qed.
 
@@ -165,7 +165,7 @@ Section Sandwich.
     pose proof (sandwich_upper hup t). pose proof (sandwich_lower hlo t).
     assert (h : Rabs (x t - W t) ≤ Y t) by (apply Rabs_le; linarith).
     pose proof (Rabs_triang (x t - W t) (W t)) as tr.
-    assert (e : x t - W t + W t = x t) by ring_paths. rewrite e in tr. linarith.
+    assert (e : x t - W t + W t = x t) by cring_paths. rewrite e in tr. linarith.
   Qed.
 
   (** * 3. The eventual bound *)
@@ -187,7 +187,7 @@ Section Sandwich.
     pose proof (h1 t (leq_trans (leq_add_r N1 N2) ht)).
     pose proof (h2 t (leq_trans (leq_add_l N2 N1) ht)).
     pose proof (sandwich_abs hup hlo t).
-    assert (e : b * (1 + 2 * eps) * D = b * eps * D + (b * D + b * eps * D)) by ring_paths.
+    assert (e : b * (1 + 2 * eps) * D = b * eps * D + (b * D + b * eps * D)) by cring_paths.
     rewrite e. linarith.
   Qed.
 End Sandwich.

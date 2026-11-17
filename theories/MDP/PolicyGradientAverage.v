@@ -53,10 +53,10 @@
 
 
 From HoTT Require Import Basics Spaces.Nat.Core.
-From Quince.Hierarchy Require Import List Operations Notations.
+From Quince.Hierarchy Require Import List Operations Notations CRingTactic.
 From Quince.Combinatorics Require Import FiniteTypes ListSum ListSumMap FiniteSum
   FiniteSumRing.
-From Quince.Reals Require Import Axioms Ring Abs.
+From Quince.Reals Require Import Axioms Abs.
 From Quince.Analysis Require Import FunctionLimits Derivatives LimitFiniteSum.
 From Quince.MDP Require Import Pmf PmfExpectation StationaryNorm ChainMixing
   ChainPoissonFinite StochasticPolicy AverageReward.
@@ -108,18 +108,18 @@ Section PolicyGradientAverage.
                (fun x => chain_expect (P v) Hg x - Hg x + (g x - pmf_expect (d u) g))).
     2: { intros x. rewrite list_sum_map_ext
            with (g := fun a => w v x a * pmf_expect (t x a) Hg - w u x a * pmf_expect (t x a) Hg).
-         2: { intros a _. ring_paths. }
+         2: { intros a _. cring_paths. }
          rewrite list_sum_map_minus.
          pose proof (poisson_centred_equation (P u) hd hm hδ hδ1 (d u) (hst u) g x) as e.
          fold Hg in e. rewrite <- e. unfold chain_expect, pol_chain.
          change (poisson_centred (P u) hd hm hδ hδ1 (d u) (hst u) g) with Hg in e.
-         unfold chain_expect, pol_chain in *. rewrite !pol_kernel_expect. unfold Hg. ring_paths. }
+         unfold chain_expect, pol_chain in *. rewrite !pol_kernel_expect. unfold Hg. cring_paths. }
     rewrite (pmf_expect_plus (d v) (fun x => chain_expect (P v) Hg x - Hg x)
                (fun x => g x - pmf_expect (d u) g)).
     rewrite (pmf_expect_minus (d v) (chain_expect (P v) Hg) Hg),
       (stationary_expect (d v) (P v) (hst v)).
     rewrite (pmf_expect_minus (d v) g (fun _ => pmf_expect (d u) g)), pmf_expect_const.
-    ring_paths.
+    cring_paths.
   Qed.
 
   (** [Σ_a (π_{u+h}(a | x) - π_u(a | x)) c(a)] tends to 0 with [h]. *)
@@ -131,8 +131,8 @@ Section PolicyGradientAverage.
     refine (limit_value _ _ (list_sum (list_map (fun a => (w u x a - w u x a) * c x a) (acts x)))
               _ _ _).
     - transitivity (list_sum (list_map (fun a => w u x a * c x a - w u x a * c x a) (acts x))).
-      + apply list_sum_map_ext. intros a _. ring_paths.
-      + rewrite list_sum_map_minus. ring_paths.
+      + apply list_sum_map_ext. intros a _. cring_paths.
+      + rewrite list_sum_map_minus. cring_paths.
     - refine (limit_list_sum _ _ _ 0 (fun a => _)).
       exact (limit_mult _ _ 0 _ _ (limit_minus _ _ 0 _ _ (hw x a) (limit_const _ 0))
                (limit_const _ 0)).
@@ -147,9 +147,9 @@ Section PolicyGradientAverage.
     pose proof (stationary_expect_difference g) as e.
     set (Hg := poisson_centred (P u) hd hm hδ hδ1 (d u) (hst u) g) in e.
     assert (e2 : forall h, (pmf_expect (d (u + h)) g - pmf_expect (d u) g) + pmf_expect (d u) g
-                           = pmf_expect (d (u + h)) g) by (intros h; ring_paths).
+                           = pmf_expect (d (u + h)) g) by (intros h; cring_paths).
     refine (limit_ext _ _ _ _ e2 _).
-    refine (limit_value _ _ (0 + pmf_expect (d u) g) _ ltac:(ring_paths) _).
+    refine (limit_value _ _ (0 + pmf_expect (d u) g) _ ltac:(cring_paths) _).
     refine (limit_plus _ _ 0 _ _ _ (limit_const _ 0)).
     refine (limit_ext _ _ _ _ (fun h => (e (u + h))^) _).
     exact (pmf_expect_small _ (weight_change_small hw (fun x a => pmf_expect (t x a) Hg))).
@@ -171,9 +171,9 @@ Section PolicyGradientAverage.
     rewrite (avg_reward_difference t reward acts pol d hst u hd hm hδ hδ1).
     transitivity (pmf_expect (d (u + h)) (fun x => / h * list_sum (list_map
                     (fun a => (w (u + h) x a - w u x a) * Q x a) (acts x)))).
-    - rewrite pmf_expect_scal. ring_paths.
+    - rewrite pmf_expect_scal. cring_paths.
     - apply pmf_expect_ext. intros x. unfold avg_quotient_integrand.
-      rewrite <- list_sum_map_mult_l. apply list_sum_map_ext. intros a _. ring_paths.
+      rewrite <- list_sum_map_mult_l. apply list_sum_map_ext. intros a _. cring_paths.
   Qed.
 
   Lemma avg_quotient_limit (x : X)
@@ -194,14 +194,14 @@ Section PolicyGradientAverage.
                           = pmf_expect (d (u + h))
                               (fun x => avg_quotient_integrand h x - avg_pg_integrand x)
                             + pmf_expect (d (u + h)) avg_pg_integrand).
-    { intros h. rewrite pmf_expect_minus. ring_paths. }
+    { intros h. rewrite pmf_expect_minus. cring_paths. }
     refine (limit_ext _ _ _ _ (fun h => (e h)^) _).
-    refine (limit_value _ _ (0 + pmf_expect (d u) avg_pg_integrand) _ ltac:(ring_paths) _).
+    refine (limit_value _ _ (0 + pmf_expect (d u) avg_pg_integrand) _ ltac:(cring_paths) _).
     refine (limit_plus _ _ 0 _ _ (pmf_expect_small _ _)
               (stationary_expect_continuous
                  (fun x a => derivable_limit_shift _ u _ (hdw x a)) _)).
     intros x.
-    refine (limit_value _ _ (avg_pg_integrand x - avg_pg_integrand x) _ _ _); [ring_paths |].
+    refine (limit_value _ _ (avg_pg_integrand x - avg_pg_integrand x) _ _ _); [cring_paths |].
     exact (limit_minus _ _ 0 _ _ (avg_quotient_limit x) (limit_const _ 0)).
   Qed.
 
@@ -223,5 +223,5 @@ Proof.
   refine (transport (derivable_pt_lim _ u) _ g).
   transitivity (pmf_expect d0 (fun _ => 0)); [| exact (pmf_expect_zero _)].
   apply pmf_expect_ext. intros x. unfold avg_pg_integrand.
-  rewrite list_sum_map_mult_l. ring_paths.
+  rewrite list_sum_map_mult_l. cring_paths.
 Qed.

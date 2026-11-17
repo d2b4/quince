@@ -37,8 +37,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import Notations.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
+From Quince.Hierarchy Require Import Notations CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities Abs AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 From Quince.Combinatorics Require Import FiniteTypes.
 From Quince.MDP Require Import Pmf PmfExpectation Mdp BellmanPolicy BellmanResidual
@@ -59,7 +59,7 @@ Section KernelDev.
   Lemma pair_dev_split (W W' : X -> R) (s : X) (a : A s)
     : pair_dev t u reward γ W s a
       = pair_dev t u reward γ W' s a + γ * kernel_dev (fun y => W y - W' y) s a.
-  Proof. unfold pair_dev, kernel_dev, act_value. rewrite !pmf_expect_minus. ring_paths. Qed.
+  Proof. unfold pair_dev, kernel_dev, act_value. rewrite !pmf_expect_minus. cring_paths. Qed.
 
 End KernelDev.
 
@@ -105,7 +105,7 @@ Section RuleSimulation.
     : Rabs (Lu s - Lt s - Du s (fun x => pd Vt x (σ x))) ≤ γ * (d * / (1 - γ)).
   Proof.
     rewrite ltv_sim_split.
-    rewrite (ltac:(ring_paths)
+    rewrite (ltac:(cring_paths)
               : Du s (fun x => pd Vt x (σ x)) + γ * Du s (fun x => kd x (σ x))
                 - Du s (fun x => pd Vt x (σ x)) = γ * Du s (fun x => kd x (σ x))).
     rewrite Rabs_mult, (Rabs_pos_eq _ hγ0).
@@ -124,15 +124,15 @@ Section RuleSimulation.
         + γ * (kd s a + γ * pmf_expect (u s a) (fun y => Du y (fun x => kd x (σ x)))).
   Proof.
     unfold qvalue, qsim_main.
-    rewrite (ltac:(unfold pair_dev; ring_paths)
+    rewrite (ltac:(unfold pair_dev; cring_paths)
               : act_value u reward γ Lu s a - act_value t reward γ Lt s a
                 = (act_value u reward γ Lu s a - act_value u reward γ Lt s a) + pd Lt s a).
     rewrite (pair_dev_split t u reward γ Lt Vt s a).
     assert (e : act_value u reward γ Lu s a - act_value u reward γ Lt s a
                 = γ * pmf_expect (u s a) (fun y => Lu y - Lt y)).
-    { unfold act_value. rewrite pmf_expect_minus. ring_paths. }
+    { unfold act_value. rewrite pmf_expect_minus. cring_paths. }
     rewrite e, (pmf_expect_ext (u s a) _ _ ltv_sim_split).
-    rewrite pmf_expect_plus, pmf_expect_scal. ring_paths.
+    rewrite pmf_expect_plus, pmf_expect_scal. cring_paths.
   Qed.
 
   (** Lemma 10 in Q-values: within [γd/(1 - γ)] of [qsim_main]. *)
@@ -142,7 +142,7 @@ Section RuleSimulation.
   Proof.
     rewrite qvalue_sim_split.
     set (m := qsim_main s a). set (e := kd s a + _).
-    rewrite (ltac:(ring_paths) : m + γ * e - m = γ * e). unfold e; clear e m.
+    rewrite (ltac:(cring_paths) : m + γ * e - m = γ * e). unfold e; clear e m.
     rewrite Rabs_mult, (Rabs_pos_eq _ hγ0). apply (Rmult_le_compat_l _ _ _ hγ0).
     pose proof (pmf_expect_abs_bound (u s a) _ _ kd_disc_bound) as h1.
     refine (Rle_trans _ _ _ (Rabs_triang _ _) _).
@@ -150,7 +150,7 @@ Section RuleSimulation.
     pose proof (Rmult_le_compat_l _ _ _ hγ0 h1). pose proof (hd s a).
     assert (h1γ : 0 < 1 - γ) by (change (0 < 1 - γ); linarith).
     assert (e : d * / (1 - γ) = d + γ * (d * / (1 - γ)))
-      by (field_paths; exact (Rlt_Req_neq' _ h1γ)).
+      by (cfield_paths; repeat split; positivity).
     linarith.
   Qed.
 
@@ -161,7 +161,7 @@ End RuleSimulation.
 (** A model against itself has no kernel deviation. *)
 Example kernel_dev_self {X : Type} {A : X -> Type} (t : forall s, A s -> Pmf X)
   (W : X -> R) (s : X) (a : A s) : kernel_dev t t W s a = 0.
-Proof. unfold kernel_dev. ring_paths. Qed.
+Proof. unfold kernel_dev. cring_paths. Qed.
 
 (** So is the main term of lemma 10 in Q-values. *)
 Example qsim_main_self `{Funext} {X : Type} `{Finite X} {A : X -> Type}
@@ -172,8 +172,8 @@ Example qsim_main_self `{Funext} {X : Type} `{Finite X} {A : X -> Type}
 Proof.
   unfold qsim_main.
   rewrite (pmf_expect_ext (t s a) _ (fun _ => 0)).
-  - rewrite pmf_expect_const. unfold pair_dev. ring_paths.
+  - rewrite pmf_expect_const. unfold pair_dev. cring_paths.
   - intros y. rewrite (disc_expect_ext t γ hγ0 hγ1 σ y _ (fun _ => 0)).
-    + rewrite disc_expect_const. ring_paths.
-    + intros x. unfold pair_dev. ring_paths.
+    + rewrite disc_expect_const. cring_paths.
+    + intros x. unfold pair_dev. cring_paths.
 Qed.

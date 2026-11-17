@@ -32,9 +32,9 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle
   Colimits.Quotient Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets Notations RangeSum Projective.
+From Quince.Hierarchy Require Import FinSets Notations RangeSum Projective CRingTactic.
 From Quince.Combinatorics Require Import FiniteTypes Counting.
-From Quince.Reals Require Import Axioms Derived Ring Inequalities Abs Dist.
+From Quince.Reals Require Import Axioms Derived Inequalities Abs Dist.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences ProductDivergent.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel
@@ -127,7 +127,7 @@ Section AnyFactor.
   Proof.
     refine (tsitsiklis_theorem3_le 0 (Rle_refl 0) Rlt_0_1 _).
     refine (ae_mono _ _ _ _ hF). intros z hz t i. rewrite (hz t i), (Rabs_pos_eq 0 (Rle_refl 0)).
-    assert (e0 : 0 * vmax_abs n (fun j => x t j z) = 0) by ring_paths. rewrite e0. exact (Rle_refl 0).
+    assert (e0 : 0 * vmax_abs n (fun j => x t j z) = 0) by cring_paths. rewrite e0. exact (Rle_refl 0).
   Qed.
 End AnyFactor.
 
@@ -180,7 +180,7 @@ Section Instances.
     refine (vmax_abs_cv n (fun t i => x t i z - xs i) _). intros i r hr.
     refine (Trunc_functor (-1) _ (hz i r hr)). intros [N hN]. exists N. intros t ht.
     pose proof (hN t ht) as d. unfold Rdist in *.
-    assert (e : x t i z - xs i - 0 = x t i z - xs i) by ring_paths. rewrite e. exact d.
+    assert (e : x t i z - xs i - 0 = x t i z - xs i) by cring_paths. rewrite e. exact d.
   Qed.
 
   (** [ρ = 0]: the drift is the fixed point almost surely. *)
@@ -189,7 +189,7 @@ Section Instances.
   Proof.
     refine (tsitsiklis_theorem3_fixed_le 0 (Rle_refl 0) Rlt_0_1 _).
     refine (ae_mono _ _ _ _ hF). intros z hz t i. rewrite (hz t i).
-    assert (e : xs i - xs i = 0) by ring_paths. rewrite e, (Rabs_pos_eq 0 (Rle_refl 0)).
-    assert (e0 : 0 * vmax_abs n (fun j => x t j z - xs j) = 0) by ring_paths. rewrite e0. exact (Rle_refl 0).
+    assert (e : xs i - xs i = 0) by cring_paths. rewrite e, (Rabs_pos_eq 0 (Rle_refl 0)).
+    assert (e0 : 0 * vmax_abs n (fun j => x t j z - xs j) = 0) by cring_paths. rewrite e0. exact (Rle_refl 0).
   Qed.
 End Instances.

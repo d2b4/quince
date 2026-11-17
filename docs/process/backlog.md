@@ -640,6 +640,3 @@ maintain status columns. Pitfalls met while proving are in
   use (Facts 20, 25, Theorem 34, pp. 11-13), was not read: both its
   publisher and the Saarland repository refused the download behind a bot
   check. Read it, check those numbers and pages, and cite it in the header.
-- 2026-11-17: `MDP/JaakkolaLemma2` imports `Reals/Positivity` and no longer uses it: `822e183c`
-  added the import for a side goal that then needed `exact (Rlt_neq _ (clip_run_factor_pos
-  N))` instead. Drop it in the batch that migrates the rest of `MDP/`.

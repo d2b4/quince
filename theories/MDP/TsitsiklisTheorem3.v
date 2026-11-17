@@ -35,9 +35,9 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle
   Colimits.Quotient Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets Notations RangeSum Projective.
+From Quince.Hierarchy Require Import FinSets Notations RangeSum Projective CRingTactic.
 From Quince.Combinatorics Require Import FiniteTypes.
-From Quince.Reals Require Import Axioms Derived Ring Abs AbsTriangle Dist.
+From Quince.Reals Require Import Axioms Derived Abs AbsTriangle Dist.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences ProductDivergent.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel
@@ -63,7 +63,7 @@ Fixpoint ts_noise_runs {X : Type} {n : nat} (alpha beta w : nat -> Fin n -> X ->
 
 Example ts_noise_runs_one {X : Type} (w : nat -> Fin 1 -> X -> R) (z : X)
   : ts_noise_runs (fun _ _ _ => 1) (fun _ _ _ => 1) w (inr tt) 1 0 z = w 0%nat (inr tt) z.
-Proof. change ((1 - 1) * 0 + 1 * w 0%nat (inr tt) z = w 0%nat (inr tt) z). ring_paths. Qed.
+Proof. change ((1 - 1) * 0 + 1 * w 0%nat (inr tt) z = w 0%nat (inr tt) z). cring_paths. Qed.
 
 (** * 2. Theorem 3 *)
 
@@ -100,7 +100,7 @@ Section Theorem3.
     change ((1 - alpha (t + 0)%nat i z) * ts_noise_runs alpha beta w i t 0 z
             + beta (t + 0)%nat i z * w (t + 0)%nat i z
             = (1 - alpha t i z) * ts_noise_runs alpha beta w i t 0 z + w t i z * beta t i z).
-    rewrite nat_add_zero_r. ring_paths.
+    rewrite nat_add_zero_r. cring_paths.
   Qed.
 
   (** The runs from 0 tend to 0, by lemma 1 with random bounds. *)
@@ -167,7 +167,7 @@ Section Instances.
     assert (hy : forall t i z, x (S t) i z - xs i
                                = (1 - alpha t i z) * (x t i z - xs i)
                                  + alpha t i z * ((Fd t i z - xs i) + w t i z)).
-    { intros t i z. rewrite hrec. ring_paths. }
+    { intros t i z. rewrite hrec. cring_paths. }
     assert (hbd' : ae (pmeasure P) (fun z => merely {c : R & forall t i, Rabs (x t i z - xs i) ≤ c})).
     { refine (ae_mono _ _ _ _ hbd). intros z hz. refine (Trunc_functor (-1) _ hz). intros [c hc].
       exists (c + vmax_abs n xs). intros t i.
@@ -179,6 +179,6 @@ Section Instances.
                   (ae_of_all _ _ (fun z t i => Rle_refl _)) ha hC hce hv hB hF hbd' hy) as h.
     refine (ae_mono _ _ _ _ h). intros z hz i r hr. refine (Trunc_functor (-1) _ (hz i r hr)).
     intros [N hN]. exists N. intros t ht. pose proof (hN t ht) as d. unfold Rdist in *.
-    assert (e : x t i z - xs i - 0 = x t i z - xs i) by ring_paths. rewrite e in d. exact d.
+    assert (e : x t i z - xs i - 0 = x t i z - xs i) by cring_paths. rewrite e in d. exact d.
   Qed.
 End Instances.

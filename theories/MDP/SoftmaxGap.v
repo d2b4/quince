@@ -24,10 +24,10 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import List Notations Orders OrderedRing.
+From Quince.Hierarchy Require Import List Notations Orders OrderedRing CRingTactic.
 From Quince.Combinatorics Require Import FiniteTypes ListSum ListSumMap
   FiniteSum FiniteSumRing.
-From Quince.Reals Require Import Axioms Derived Ring Inequalities.
+From Quince.Reals Require Import Axioms Derived Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.MDP Require Import Pmf PmfExpectation Mdp BellmanPolicy
   BellmanOptimal BellmanResidual StochasticPolicy SoftmaxPolicy
@@ -52,7 +52,7 @@ Section Optimal.
     rewrite ltv_disc_expect.
     pose proof (disc_expect_le t γ hγ0 hγ1 σ s _ (fun _ => 1)
                   (fun y => pmf_expect_upper (t y (σ y)) 1 _ (hr1 y (σ y)))) as h.
-    rewrite disc_expect_const in h. refine (Rle_rewrite_r _ h). ring_paths.
+    rewrite disc_expect_const in h. refine (Rle_rewrite_r _ h). cring_paths.
   Qed.
 
   (** A function [W] that no listed action improves on bounds the value
@@ -67,8 +67,8 @@ Section Optimal.
     { intros x. rewrite pol_bellman_expand.
       assert (hs : list_sum (list_map (fun a => lp_weight acts pol x a * W x) (acts x)) = W x).
       { transitivity (W x * list_sum (list_map (lp_weight acts pol x) (acts x))).
-        - rewrite <- list_sum_map_mult_l. apply list_sum_map_ext. intros a _. ring_paths.
-        - rewrite (lp_sum acts pol x). ring_paths. }
+        - rewrite <- list_sum_map_mult_l. apply list_sum_map_ext. intros a _. cring_paths.
+        - rewrite (lp_sum acts pol x). cring_paths. }
       pose proof (list_sum_map_le (fun a => lp_weight acts pol x a * act_value t reward γ W x a) (fun a => lp_weight acts pol x a * W x) (acts x)
                     (fun a i => Rmult_le_compat_l _ _ _ (lp_nonneg acts pol x a) (hW x a i))) as h.
       rewrite hs in h. linarith. }
@@ -76,7 +76,7 @@ Section Optimal.
     rewrite disc_expect_const in h.
     change (bellman_op (pol_kernel t acts pol) (fun s _ _ => pol_reward t reward acts pol s) γ
               pol_rule W) with (pol_bellman t reward acts pol γ W) in e.
-    rewrite <- e in h. assert (z : 0 * / (1 - γ) = 0) by ring_paths. rewrite z in h.
+    rewrite <- e in h. assert (z : 0 * / (1 - γ) = 0) by cring_paths. rewrite z in h.
     change (pol_value t reward acts pol γ hγ0 hγ1 s - W s ≤ 0) in h.
     set (a1 := pol_value t reward acts pol γ hγ0 hγ1 s) in *. set (a2 := W s) in *.
     clearbody a1 a2. clear e. linarith.
@@ -123,7 +123,7 @@ Section Gap.
     : softmax_gap θ = fsum (fun s => μ s * (Vσ s - V θ s)).
   Proof.
     unfold softmax_gap, softmax_objective.
-    rewrite <- fsum_neg, <- fsum_plus. apply fsum_ext. intros s. ring_paths.
+    rewrite <- fsum_neg, <- fsum_plus. apply fsum_ext. intros s. cring_paths.
   Qed.
 
   Lemma softmax_gap_bounds (θ : forall s, A s -> R) : 0 ≤ softmax_gap θ /\ softmax_gap θ ≤ ι.
@@ -136,9 +136,9 @@ Section Gap.
         pose proof (ltv_le_bound t reward hr1 γ hγ0 hγ1 σ s) as h1.
         pose proof (fst (pol_value_bounds t reward hr0 hr1 acts γ hγ0 hγ1 (softmax acts ne θ) s))
           as h2.
-        refine (Rle_rewrite_r _ (Rmult_le_compat_l _ _ _ (hμ0 s) (_ : _ ≤ ι))); [ring_paths |].
+        refine (Rle_rewrite_r _ (Rmult_le_compat_l _ _ _ (hμ0 s) (_ : _ ≤ ι))); [cring_paths |].
         set (a1 := Vσ s) in *. set (a2 := V θ s) in *. clearbody a1 a2. linarith.
-      + rewrite <- fsum_mult_l, hμ1. refine (Rle_rewrite_r _ (Rle_refl _)). ring_paths.
+      + rewrite <- fsum_mult_l, hμ1. refine (Rle_rewrite_r _ (Rle_refl _)). cring_paths.
   Qed.
 
 End Gap.
@@ -159,6 +159,6 @@ Section Examples.
     : softmax_gap t reward acts ne γ hγ0 hγ1 μ σ θ1
       + softmax_objective t reward acts ne γ hγ0 hγ1 μ θ1
       = fsum (fun s => μ s * ltv t reward σ γ hγ0 hγ1 s).
-  Proof. unfold softmax_gap. ring_paths. Qed.
+  Proof. unfold softmax_gap. cring_paths. Qed.
 
 End Examples.

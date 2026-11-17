@@ -30,10 +30,10 @@
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core
   ExcludedMiddle.
-From Quince.Hierarchy Require Import List Notations.
+From Quince.Hierarchy Require Import List Notations CRingTactic CFieldTactic.
 From Quince.Combinatorics Require Import FiniteTypes ListSum ListSumMap
   FiniteSum.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist MinMax.
+From Quince.Reals Require Import Axioms Ring Positivity Derived Order Inequalities Abs Dist MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences Exp.
 From Quince.MDP Require Import Pmf SoftmaxPolicy SoftmaxStep SoftmaxRate SoftmaxLimits
@@ -68,7 +68,7 @@ Section Unbounded.
   Lemma exp_weight (k : nat) (b : A x) : exp (th k x b) = p k x b * Z k.
   Proof.
     unfold softmax_weight. rewrite <- Rmult_assoc.
-    rewrite (Rinv_l_left _ (Rlt_neq _ (softmax_Z_pos acts ne (th k) x))). ring_paths.
+    rewrite (Rinv_l_left _ (Rlt_neq _ (softmax_Z_pos acts ne (th k) x))). cring_paths.
   Qed.
 
   (** * 2. The normaliser is unbounded *)
@@ -95,8 +95,8 @@ Section Unbounded.
     pose proof (Rmult_lt_compat_r _ _ _ (softmax_Z_pos acts ne (th k) x) b) as b3.
     pose proof (Rmult_lt_compat_r _ _ _ hc (Rle_lt_trans _ _ _ b2 b3)) as b4.
     assert (e4 : exp (th T x ap) / c * Z k * c = exp (th T x ap) * Z k).
-    { transitivity (exp (th T x ap) * Z k * (/ c * c)); [ring_paths |].
-      rewrite (Rinv_l_left _ (Rlt_neq _ hc)). ring_paths. }
+    { transitivity (exp (th T x ap) * Z k * (/ c * c)); [cring_paths |].
+      rewrite (Rinv_l_left _ (Rlt_neq _ hc)). cring_paths. }
     rewrite e4 in b4.
     exact (Rle_lt_trans _ _ _ (Rmax_l M 1) (Rmult_lt_reg_l _ _ _ he b4)).
   Qed.
@@ -124,11 +124,11 @@ Section Unbounded.
     (** The sum [Σ_b w(b) exp θ_k(x, b)] is [Z_k(x)] times the weight. *)
     assert (eS : list_sum (list_map (fun b => w b * exp (th k x b)) (acts x)) = Z k * S).
     { unfold S. rewrite <- list_sum_map_mult_l. apply list_sum_map_ext. intros b _.
-      rewrite exp_weight. ring_paths. }
+      rewrite exp_weight. cring_paths. }
     assert (hlt : n * exp M < list_sum (list_map (fun b => w b * exp (th k x b)) (acts x))).
     { rewrite eS. refine (Rle_lt_trans _ (2 * (n * exp M) * S) _ _ _).
       - refine (Rle_rewrite_l _ (Rmult_le_compat_l _ _ _ hB (Rlt_le_incl _ _ hS))).
-        field_paths. exact (Rlt_Req_neq' _ Rlt_0_2).
+        cfield_paths. repeat split; positivity.
       - exact (Rmult_lt_compat_r _ _ _ (Rlt_trans _ _ _ h2' hS) hZ). }
     destruct (list_find_gt (acts x) (fun b => w b * exp (th k x b)) (exp M))
       as [hl | [b [i hb]]].
@@ -138,11 +138,11 @@ Section Unbounded.
     - destruct (Rle_lt_dec (w b) 0) as [h0 | h0]; [| exact h0].
       assert (e0 : w b = 0) by exact (Rle_antisym _ _ h0 (hw0 b)).
       cbn beta in hb. rewrite e0 in hb.
-      assert (e1 : 0 * exp (th k x b) = 0) by ring_paths. rewrite e1 in hb.
+      assert (e1 : 0 * exp (th k x b) = 0) by cring_paths. rewrite e1 in hb.
       destruct (Rlt_not_le _ _ hE (Rlt_le_incl _ _ hb)).
     - apply exp_lt_inv. refine (Rlt_le_trans _ _ _ hb _). cbn beta.
       refine (Rle_rewrite_r _ (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ (exp_pos _)) (hw1 b))).
-      ring_paths.
+      cring_paths.
   Qed.
 
   (** The actions of limit advantage 0 hold scores beyond any bound. *)

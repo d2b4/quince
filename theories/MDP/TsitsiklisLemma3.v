@@ -35,9 +35,9 @@
 
 From HoTT Require Import Basics Types Truncations.Core
   Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Notations.
+From Quince.Hierarchy Require Import Notations CRingTactic.
 From Quince.Combinatorics Require Import FiniteTypes.
-From Quince.Reals Require Import Axioms Derived Ring Inequalities Abs.
+From Quince.Reals Require Import Axioms Derived Inequalities Abs.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences ProductDivergent.
 From Quince.Measure Require Import SigmaAlgebra ExtendedReal Measure
@@ -76,8 +76,8 @@ Section Lemma3.
     - split; [| reflexivity]. intros i. change (0 + t0)%nat with t0. rewrite hW0.
       pose proof (Rle_abs (x t0 i)). pose proof (Rle_abs (- x t0 i)). rewrite Rabs_Ropp in X0.
       pose proof (hx0 i).
-      assert (e1 : (0 - 1) * G t0 = - G t0) by ring_paths.
-      assert (e2 : (1 + 0) * G t0 = G t0) by ring_paths.
+      assert (e1 : (0 - 1) * G t0 = - G t0) by cring_paths.
+      assert (e2 : (1 + 0) * G t0 = G t0) by cring_paths.
       rewrite e1, e2. split; linarith.
     - change (S t + t0)%nat with (S (t + t0)).
       set (s := (t + t0)%nat) in *.
@@ -96,13 +96,13 @@ Section Lemma3.
           by (apply Rmult_le_pos; [pose proof (hba s i); linarith | exact (hG0 i)]).
         assert (ex : (1 - alpha s i) * x s i + beta s i * (F s i + G t0 * ww s i)
                      = (1 - alpha s i) * x s i + beta s i * F s i + beta s i * (G t0 * ww s i))
-          by ring_paths.
+          by cring_paths.
         assert (eu : (1 + ((1 - alpha s i) * W i t t0 + beta s i * ww s i)) * G t0
                      = (1 - alpha s i) * ((1 + W i t t0) * G t0) + beta s i * G t0
-                       + beta s i * (G t0 * ww s i) + (alpha s i - beta s i) * G t0) by ring_paths.
+                       + beta s i * (G t0 * ww s i) + (alpha s i - beta s i) * G t0) by cring_paths.
         assert (el : ((1 - alpha s i) * W i t t0 + beta s i * ww s i - 1) * G t0
                      = (1 - alpha s i) * ((W i t t0 - 1) * G t0) + beta s i * - G t0
-                       + beta s i * (G t0 * ww s i) - (alpha s i - beta s i) * G t0) by ring_paths.
+                       + beta s i * (G t0 * ww s i) - (alpha s i - beta s i) * G t0) by cring_paths.
         rewrite ex, eu, el. split; linarith. }
       split; [exact hb |].
       rewrite <- IHG. apply hfix. rewrite IHG.
@@ -113,9 +113,9 @@ Section Lemma3.
       assert (d1 : 0 ≤ (eps - W i (S t) t0) * G t0) by (apply Rmult_le_pos; [linarith | exact (hG0 i)]).
       assert (d2 : 0 ≤ (eps + W i (S t) t0) * G t0) by (apply Rmult_le_pos; [linarith | exact (hG0 i)]).
       assert (e1 : (1 + W i (S t) t0) * G t0 = (1 + eps) * G t0 - (eps - W i (S t) t0) * G t0)
-        by ring_paths.
+        by cring_paths.
       assert (e2 : (W i (S t) t0 - 1) * G t0 = - ((1 + eps) * G t0) + (eps + W i (S t) t0) * G t0)
-        by ring_paths.
+        by cring_paths.
       rewrite e1 in up. rewrite e2 in lo. apply Rabs_le; linarith.
   Qed.
 End Lemma3.

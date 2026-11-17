@@ -33,10 +33,10 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle.
-From Quince.Hierarchy Require Import List Notations.
+From Quince.Hierarchy Require Import List Notations CRingTactic CFieldTactic.
 From Quince.Combinatorics Require Import FiniteTypes ListSum ListSumMap
   FiniteSum FiniteSumRing.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
+From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.MDP Require Import Pmf BellmanPolicy BellmanResidual OptimalPolicy
   QValues StochasticPolicy SoftmaxPolicy BanditSoftmax BanditLipschitz
@@ -67,15 +67,15 @@ Section Visits.
     { intros s. split.
       - refine (Rle_trans _ _ _ _ (disc_expect_le _ γ hγ0 hγ1 _ s (fun _ => 0) f
                                      (fun y => fst (hf y)))).
-        rewrite disc_expect_const. refine (Rle_rewrite_r _ (Rle_refl 0)). ring_paths.
+        rewrite disc_expect_const. refine (Rle_rewrite_r _ (Rle_refl 0)). cring_paths.
       - refine (Rle_rewrite_r _ (disc_expect_le _ γ hγ0 hγ1 _ s f (fun _ => 1)
                                    (fun y => snd (hf y)))).
-        rewrite disc_expect_const. ring_paths. }
+        rewrite disc_expect_const. cring_paths. }
     unfold softmax_visits. split.
     - apply fsum_nonneg. intros s. exact (Rmult_le_pos _ _ (hμ0 s) (fst (hD s))).
     - refine (Rle_trans _ (fsum (fun s => μ s * / (1 - γ))) _ _ _).
       + apply fsum_le. intros s. exact (Rmult_le_compat_l _ _ _ (hμ0 s) (snd (hD s))).
-      + rewrite <- fsum_mult_r, hμ1. refine (Rle_rewrite_l _ (Rle_refl _)). ring_paths.
+      + rewrite <- fsum_mult_r, hμ1. refine (Rle_rewrite_l _ (Rle_refl _)). cring_paths.
   Qed.
 
 End Visits.
@@ -125,13 +125,13 @@ Section Improve.
                  = k * S).
     { unfold S. rewrite <- list_sum_map_mult_l. apply list_sum_map_ext. intros a _.
       unfold bandit_grad, bandit_value. rewrite softmax_value_mean.
-      change (bandit_pi (acts x) (θ x) a) with (p x a). unfold softmax_grad, k. ring_paths. }
+      change (bandit_pi (acts x) (θ x) a) with (p x a). unfold softmax_grad, k. cring_paths. }
     assert (e2 : list_sum (list_map (fun b => η * g x b
                                               * (η * g x b))
                              (acts x))
                  = (k * k) * S).
     { unfold S. rewrite <- list_sum_map_mult_l. apply list_sum_map_ext. intros a _.
-      unfold softmax_grad, k. ring_paths. }
+      unfold softmax_grad, k. cring_paths. }
     rewrite e1, e2 in h.
     assert (hS : 0 ≤ S).
     { apply list_sum_map_nonneg. intros a _. apply Rle_0_sqr. }
@@ -142,11 +142,11 @@ Section Improve.
                (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ hι) hη1)). }
     assert (hk1 : ι * k ≤ 2).
     { refine (Rle_rewrite_r _ (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ hι) hk)).
-      field_paths. exact (Rlt_Req_neq' _ hg). }
+      cfield_paths. repeat split; positivity. }
     assert (hm : 0 ≤ k * S * (2 - ι * k)).
     { refine (Rmult_le_pos _ _ (Rmult_le_pos _ _ hk0 hS) _). linarith. }
     assert (e3 : ι * (k * k * S) / 2 = k * S - k * S * (2 - ι * k) / 2).
-    { field_paths. split; [exact (Rlt_Req_neq' _ Rlt_0_2) | exact (Rlt_Req_neq' _ hg)]. }
+    { cfield_paths. repeat split; positivity. }
     rewrite e3 in h.
     assert (hm2 : 0 ≤ k * S * (2 - ι * k) / 2).
     { refine (Rmult_le_pos _ _ hm (Rlt_le_incl _ _ (Rinv_pos _ Rlt_0_2))). }
@@ -180,7 +180,7 @@ Proof.
   - exact (Rlt_le_incl _ _ (step_size_pos γ hγ0 hγ1)).
   - assert (e : 2 * ((1 - γ) * (1 - γ)) - (1 - γ) * (1 - γ) * (1 - γ) / 4
                 = (1 - γ) * (1 - γ) * (2 - (1 - γ) / 4)).
-    { field_paths. exact (Rlt_Req_neq' _ (Rmult_lt_0_compat _ _ Rlt_0_2 Rlt_0_2)). }
+    { cfield_paths. repeat split; positivity. }
     assert (h3 : 0 ≤ (1 - γ) * (1 - γ) * (2 - (1 - γ) / 4)).
     { refine (Rmult_le_pos _ _ h2 _). linarith. }
     rewrite <- e in h3. linarith.

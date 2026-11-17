@@ -34,8 +34,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle.
-From Quince.Hierarchy Require Import Notations.
-From Quince.Reals Require Import Axioms Derived Ring Inequalities Abs
+From Quince.Hierarchy Require Import Notations CRingTactic.
+From Quince.Reals Require Import Axioms Derived Inequalities Abs
   AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp Sqrt.
@@ -57,7 +57,7 @@ Proof.
   rewrite <- (sqrt_square (sqrt b + sqrt e) ltac:(linarith)).
   apply sqrt_le_mono; [exact ha |].
   assert (e1 : (sqrt b + sqrt e) * (sqrt b + sqrt e) = b + e + 2 * (sqrt b * sqrt e)).
-  { transitivity (sqrt b * sqrt b + sqrt e * sqrt e + 2 * (sqrt b * sqrt e)); [ring_paths |].
+  { transitivity (sqrt b * sqrt b + sqrt e * sqrt e + 2 * (sqrt b * sqrt e)); [cring_paths |].
     rewrite (sqrt_sqrt b hb), (sqrt_sqrt e he). reflexivity. }
   rewrite e1. pose proof (Rmult_le_pos _ _ h1 h2). pose proof (Rle_abs (a - b)). linarith.
 Qed.
@@ -135,7 +135,7 @@ Section SampleComplexityBernstein.
       pose proof (hw x) as hv.
       assert (hLN : 0 ≤ 2 * L / N).
       { apply Rmult_le_pos; [linarith | exact (Rlt_le_incl _ _ (Rinv_pos _ hN))]. }
-      rewrite (ltac:(ring_paths) : 2 * w x * L / N = 2 * L / N * w x).
+      rewrite (ltac:(cring_paths) : 2 * w x * L / N = 2 * L / N * w x).
       rewrite (sqrt_mult_nonneg _ _ hLN hv). fold k.
       set (vP := pmf_variance (plugin n Y ω x (σ x)) (tg x)).
       assert (h1 : sqrt (w x) ≤ sqrt vP + sqrt e1)
@@ -143,14 +143,14 @@ Section SampleComplexityBernstein.
       assert (h2 : sqrt vP ≤ sqrt (svh x) + γ * e2).
       { refine (pmf_sd_triangle _ (tg x) _ (γ * e2) (Rmult_le_pos _ _ hγ0 he2_0) _).
         intro y. unfold target.
-        rewrite (ltac:(ring_paths) : reward x (σ x) y + γ * V y - (reward x (σ x) y + γ * Vh y)
+        rewrite (ltac:(cring_paths) : reward x (σ x) y + γ * V y - (reward x (σ x) y + γ * Vh y)
                                      = γ * (- (Vh y - V y))).
         rewrite Rabs_mult, Rabs_Ropp, (Rabs_pos_eq _ hγ0).
         exact (Rmult_le_compat_l _ _ _ hγ0 (he2 y)). }
       assert (h3 : k * sqrt (w x) ≤ k * (sqrt (svh x) + b1))
         by (apply Rmult_le_compat_l; [exact hk | unfold b1; linarith]).
       change (k * sqrt (w x) + c2 ≤ k * sqrt (svh x) + (k * b1 + c2)).
-      rewrite (ltac:(ring_paths) : k * (sqrt (svh x) + b1) = k * sqrt (svh x) + k * b1) in h3.
+      rewrite (ltac:(cring_paths) : k * (sqrt (svh x) + b1) = k * sqrt (svh x) + k * b1) in h3.
       linarith. }
     (** The simulation lemma, and bound (17) for the plug-in model. *)
     rewrite (simulation t (plugin n Y ω) reward γ hγ0 hγ1 σ s).
@@ -172,7 +172,7 @@ Section SampleComplexityBernstein.
       by exact (Rmult_le_compat_l _ _ _ hk h17).
     assert (eR : k * (sqrt ((1 + γ) * / (1 - γ)) * B + b1 * / (1 - γ)) + c2 * / (1 - γ)
                  = k * (sqrt ((1 + γ) * / (1 - γ)) * B) + (k * b1 + c2) * / (1 - γ))
-      by ring_paths.
+      by cring_paths.
     change (Rabs (Dh (fun x => dev x ω))
             ≤ k * (sqrt ((1 + γ) * / (1 - γ)) * B + b1 * / (1 - γ)) + c2 * / (1 - γ)).
     rewrite eR. apply Rabs_le; linarith.

@@ -19,8 +19,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle.
-From Quince.Hierarchy Require Import FinSets Notations.
-From Quince.Reals Require Import Axioms Ring.
+From Quince.Hierarchy Require Import FinSets Notations CRingTactic.
+From Quince.Reals Require Import Axioms.
 From Quince.Combinatorics Require Import ListSum FiniteSum.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel MeasurableReal IndicatorReal.
 From Quince.MDP Require Import Pmf PmfExpectation.
@@ -43,9 +43,9 @@ Section Select.
     symmetry. refine (sum_fin_single m _ (e y) _ @ _).
     - intros k nk. unfold point_ind. destruct (dec (y = e^-1 k)) as [p | np].
       + destruct (nk ((ap e p @ eisretr e k)^)).
-      + ring_paths.
+      + cring_paths.
     - unfold point_ind. rewrite (eissect e y). destruct (dec (y = y)) as [p | np].
-      + ring_paths.
+      + cring_paths.
       + destruct (np idpath).
   Qed.
 

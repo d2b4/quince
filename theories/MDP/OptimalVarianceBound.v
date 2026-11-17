@@ -34,8 +34,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import Notations.
-From Quince.Reals Require Import Axioms Derived Ring Inequalities Abs
+From Quince.Hierarchy Require Import Notations CRingTactic.
+From Quince.Reals Require Import Axioms Derived Inequalities Abs
   AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sqrt.
@@ -92,7 +92,7 @@ Section OptimalVarianceBound.
       pose proof (hw x) as hv.
       assert (hLN : 0 ≤ 2 * L / N).
       { apply Rmult_le_pos; [linarith | exact (Rlt_le_incl _ _ (Rinv_pos _ hN))]. }
-      rewrite (ltac:(ring_paths) : 2 * w x * L / N = 2 * L / N * w x).
+      rewrite (ltac:(cring_paths) : 2 * w x * L / N = 2 * L / N * w x).
       rewrite (sqrt_mult_nonneg _ _ hLN hv). fold k.
       set (vP := pmf_variance (u x (σ x)) (fun y => reward x (σ x) y + γ * W y)).
       assert (h1 : sqrt (w x) ≤ sqrt vP + sqrt e1)
@@ -100,7 +100,7 @@ Section OptimalVarianceBound.
       assert (h2 : sqrt vP ≤ sqrt (svh x) + γ * e2).
       { refine (pmf_sd_triangle _ _ _ (γ * e2) (Rmult_le_pos _ _ hγ0 he2_0) _).
         intro y.
-        rewrite (ltac:(ring_paths) : reward x (σ x) y + γ * W y
+        rewrite (ltac:(cring_paths) : reward x (σ x) y + γ * W y
                                      - (reward x (σ x) y + γ * ltv u reward σ γ hγ0 hγ1 y)
                                      = γ * (- (ltv u reward σ γ hγ0 hγ1 y - W y))).
         rewrite Rabs_mult, Rabs_Ropp, (Rabs_pos_eq _ hγ0).
@@ -108,7 +108,7 @@ Section OptimalVarianceBound.
       assert (h3 : k * sqrt (w x) ≤ k * (sqrt (svh x) + b1))
         by (apply Rmult_le_compat_l; [exact hk | unfold b1; linarith]).
       change (k * sqrt (w x) + c2 ≤ k * sqrt (svh x) + (k * b1 + c2)).
-      rewrite (ltac:(ring_paths) : k * (sqrt (svh x) + b1) = k * sqrt (svh x) + k * b1) in h3.
+      rewrite (ltac:(cring_paths) : k * (sqrt (svh x) + b1) = k * sqrt (svh x) + k * b1) in h3.
       linarith. }
     (** Bound (17) for [u]. *)
     set (g := fun x => k * sqrt (svh x) + (k * b1 + c2)).
@@ -121,7 +121,7 @@ Section OptimalVarianceBound.
     pose proof (Rmult_le_compat_l _ _ _ hk h17) as hk17.
     assert (eR : k * (sqrt ((1 + γ) * / (1 - γ)) * B + b1 * / (1 - γ)) + c2 * / (1 - γ)
                  = k * (sqrt ((1 + γ) * / (1 - γ)) * B) + (k * b1 + c2) * / (1 - γ))
-      by ring_paths.
+      by cring_paths.
     change (Du σ s (fun x => Rabs (pd W x (σ x)))
             ≤ k * (sqrt ((1 + γ) * / (1 - γ)) * B + b1 * / (1 - γ)) + c2 * / (1 - γ)).
     rewrite eR. linarith.

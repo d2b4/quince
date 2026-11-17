@@ -43,9 +43,9 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import List Notations Orders OrderedRing.
+From Quince.Hierarchy Require Import List Notations Orders OrderedRing CRingTactic CFieldTactic.
 From Quince.Combinatorics Require Import FiniteTypes FiniteSum FiniteSumRing.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
+From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities Abs AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sqrt FiniteMax.
 From Quince.MDP Require Import Pmf Mdp BellmanResidual StochasticPolicy
@@ -79,7 +79,7 @@ Section Mismatch.
   Lemma occupancy_softmax (x : X) : dθ x = (1 - γ) * N x.
   Proof.
     unfold occupancy, occ_expect, softmax_visits. rewrite fsum_mult_l.
-    apply fsum_ext. intros s. ring_paths.
+    apply fsum_ext. intros s. cring_paths.
   Qed.
 
   (** [Σ_x |g(x, σ x)| ≤ √S √G]. *)
@@ -123,23 +123,23 @@ Section Mismatch.
       { apply Rmult_le_compat_l; [exact hp |]. apply Rmult_le_compat_l; [exact ha | exact (hC x)]. }
       rewrite occupancy_softmax.
       pose proof (Rmult_le_compat_l _ _ _ (Rmult_le_pos _ _ hC0 (Rlt_le_incl _ _ hg)) hgx) as k.
-      refine (Rle_rewrite_l _ (Rle_rewrite_r _ k)); ring_paths. }
+      refine (Rle_rewrite_l _ (Rle_rewrite_r _ k)); cring_paths. }
     assert (h4 : c * fsum (fun x => Rabs (a x) * dσ x)
                  ≤ C * (1 - γ) * fsum (fun x => Rabs (g x (σ x)))).
     { rewrite !fsum_mult_l. apply fsum_le. intros x.
-      refine (Rle_rewrite_r _ (h3 x)). ring_paths. }
+      refine (Rle_rewrite_r _ (h3 x)). cring_paths. }
     pose proof grad_sigma_abs as h5.
     set (S1 := fsum (fun x => Rabs (a x) * dσ x)) in *.
     set (S2 := fsum (fun x => Rabs (g x (σ x)))) in *.
     transitivity (/ (1 - γ) * (c * S1)).
     { pose proof (Rmult_le_compat_l _ _ _ hc0 h2) as k.
-      refine (Rle_rewrite_r _ k). ring_paths. }
+      refine (Rle_rewrite_r _ k). cring_paths. }
     transitivity (/ (1 - γ) * (C * (1 - γ) * S2)).
     { exact (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ hi) h4). }
     transitivity (C * S2).
-    { refine (Rle_rewrite_l _ (Rle_refl _)). field_paths. exact (Rlt_Req_neq' _ hg). }
+    { refine (Rle_rewrite_l _ (Rle_refl _)). cfield_paths. repeat split; positivity. }
     pose proof (Rmult_le_compat_l _ _ _ hC0 h5) as k.
-    refine (Rle_rewrite_r _ k). ring_paths.
+    refine (Rle_rewrite_r _ k). cring_paths.
   Qed.
 
   Context (hμ : forall x, 0 < μ x).
@@ -157,7 +157,7 @@ Section Mismatch.
     pose proof (occupancy_softmax_pos x) as hd.
     refine (Rle_rewrite_l _ (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ hd)
                                (fmax_ge (fun y => dσ y / dθ y) x))).
-    field_paths. exact (Rlt_Req_neq' _ hd).
+    cfield_paths. repeat split; positivity.
   Qed.
 
   Theorem softmax_lojasiewicz_mismatch (c : R) (hρ : forall s, 0 ≤ ρ s)
@@ -176,7 +176,7 @@ Section Mismatch.
     pose proof (occupancy_sum (pol_kernel t acts (softmax acts ne θ)) γ hγ0 hγ1 pol_rule μ) as e'.
     rewrite hμ1 in e'.
     pose proof (fsum_le _ _ occupancy_le_mismatch) as k.
-    rewrite e, <- fsum_mult_l, e' in k. refine (Rle_rewrite_r _ k). ring_paths.
+    rewrite e, <- fsum_mult_l, e' in k. refine (Rle_rewrite_r _ k). cring_paths.
   Qed.
 
   Lemma state_count_ge_one : 1 ≤ n.
@@ -200,8 +200,8 @@ Section Mismatch.
     pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ (Rinv_pos _ hK)) h) as k.
     set (K := sqrt n * mismatch_coeff dσ dθ) in *. clearbody K.
     refine (Rle_rewrite_l _ (Rle_rewrite_r _ k)).
-    - ring_paths.
-    - field_paths. exact (Rlt_Req_neq' _ hK).
+    - cring_paths.
+    - cfield_paths. repeat split; positivity.
   Qed.
 
 End Mismatch.

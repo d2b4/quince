@@ -37,9 +37,9 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle.
-From Quince.Hierarchy Require Import List Notations.
+From Quince.Hierarchy Require Import List Notations CRingTactic CFieldTactic.
 From Quince.Combinatorics Require Import FiniteTypes ListSum ListSumMap.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs.
+From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities Abs.
 From Quince.Numbers Require Import Linarith.
 From Quince.MDP Require Import Pmf PmfExpectation Mdp BellmanOptimal BellmanResidual
   StochasticPolicy SoftmaxPolicy BanditSoftmax BanditSmooth SoftmaxDirection SoftmaxSmooth.
@@ -59,12 +59,12 @@ Section Bandit.
     unfold bandit_value, bandit_mean.
     transitivity (list_sum (list_map (bandit_pi l θ) l)
                   - list_sum (list_map (fun b => bandit_pi l θ b * r b) l)).
-    - rewrite <- list_sum_map_minus. apply list_sum_map_ext. intros b _. ring_paths.
+    - rewrite <- list_sum_map_minus. apply list_sum_map_ext. intros b _. cring_paths.
     - rewrite (bandit_pi_sum l ne θ). reflexivity.
   Qed.
 
   Lemma bandit_grad_reflect (θ : B -> R) (a : B) : bandit_grad l r' θ a = - bandit_grad l r θ a.
-  Proof. unfold bandit_grad. rewrite bandit_value_reflect. ring_paths. Qed.
+  Proof. unfold bandit_grad. rewrite bandit_value_reflect. cring_paths. Qed.
 
   Context `{Funext} `{ExcludedMiddle}
     (hr0 : forall b, InList b l -> 0 ≤ r b) (hr1 : forall b, InList b l -> r b ≤ 1).
@@ -80,9 +80,9 @@ Section Bandit.
     rewrite !bandit_value_reflect in h.
     assert (e : list_sum (list_map (fun b => bandit_grad l r' θ b * u b) l)
                 = - list_sum (list_map (fun b => bandit_grad l r θ b * u b) l)).
-    { transitivity (-1 * list_sum (list_map (fun b => bandit_grad l r θ b * u b) l)); [| ring_paths].
+    { transitivity (-1 * list_sum (list_map (fun b => bandit_grad l r θ b * u b) l)); [| cring_paths].
       rewrite <- list_sum_map_mult_l.
-      apply list_sum_map_ext. intros b _. rewrite bandit_grad_reflect. ring_paths. }
+      apply list_sum_map_ext. intros b _. rewrite bandit_grad_reflect. cring_paths. }
     rewrite e in h. linarith.
   Qed.
 
@@ -133,7 +133,7 @@ Section Mdp.
                (pol_value_reflect pol)).
     rewrite (pmf_expect_minus (t x a) (fun _ => 1)), (pmf_expect_minus (t x a) (fun _ => ι)),
       !pmf_expect_const.
-    field_paths. exact (Rlt_Req_neq' _ hg).
+    cfield_paths. repeat split; positivity.
   Qed.
 
   Context `{Funext} `{ExcludedMiddle} (ne : forall s, acts s <> nil) (θ u : forall s, A s -> R).
@@ -145,9 +145,9 @@ Section Mdp.
     unfold softmax_dir.
     transitivity (-1 * list_sum (list_map (fun a => softmax_weight acts θ x a * u x a
       * (pol_q t reward acts (softmax acts ne θ) γ hγ0 hγ1 x a
-         - pol_value t reward acts (softmax acts ne θ) γ hγ0 hγ1 x)) (acts x))); [| ring_paths].
+         - pol_value t reward acts (softmax acts ne θ) γ hγ0 hγ1 x)) (acts x))); [| cring_paths].
     rewrite <- list_sum_map_mult_l.
-    apply list_sum_map_ext. intros a _. rewrite pol_q_reflect, pol_value_reflect. ring_paths.
+    apply list_sum_map_ext. intros a _. rewrite pol_q_reflect, pol_value_reflect. cring_paths.
   Qed.
 
   Context (hr0 : forall s a y, 0 ≤ reward s a y) (hr1 : forall s a y, reward s a y ≤ 1)
@@ -167,8 +167,8 @@ Section Mdp.
     rewrite !pol_value_reflect in h.
     assert (e : Dθ s (dir r') = - Dθ s (dir reward)).
     { assert (e0 : forall x, dir r' x = -1 * dir reward x)
-        by (intros x; rewrite softmax_dir_reflect; ring_paths).
-      rewrite (disc_expect_ext _ γ hγ0 hγ1 pol_rule s _ _ e0), disc_expect_scal. ring_paths. }
+        by (intros x; rewrite softmax_dir_reflect; cring_paths).
+      rewrite (disc_expect_ext _ γ hγ0 hγ1 pol_rule s _ _ e0), disc_expect_scal. cring_paths. }
     rewrite e in h. linarith.
   Qed.
 

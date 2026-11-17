@@ -34,9 +34,9 @@
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core
   ExcludedMiddle.
 From Quince.Hierarchy Require Import List Operations Notations Monoid Ring
-  OrderedRing Group.
+  OrderedRing Group CRingTactic CFieldTactic.
 From Quince.Combinatorics Require Import FiniteTypes ListSumMap FiniteSum.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities MinMax
+From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities MinMax
   Dist.
 From Quince.Analysis Require Import Sequences.
 From Quince.MDP Require Import Pmf Mdp BellmanOptimal SoftmaxPolicy
@@ -100,11 +100,11 @@ Section OptimalWeight.
       - destruct (opt_act_ind_cases t reward acts γ hγ0 hγ1 σ hopt x a i) as [[e' _] | [_ q]].
         + rewrite e'. exact (Rle_refl _).
         + rewrite (adv_zero_optimal x a i z) in q. destruct (Rlt_not_le _ _ q (Rle_refl _)).
-      - assert (e0 : 0 * p k x a = 0) by ring_paths. rewrite e0.
+      - assert (e0 : 0 * p k x a = 0) by cring_paths. rewrite e0.
         exact (Rmult_le_pos _ _ (opt_act_ind_nonneg t reward γ hγ0 hγ1 σ x a) w0). }
     pose proof (list_sum_map_le _ _ (acts x) hl) as hs. unfold opt_weight.
     refine (Rle_trans _ _ _ _ hs). refine (Rle_trans _ _ _ _ (Rlt_le_incl _ _ b)).
-    refine (Rle_rewrite_r _ (Rle_refl _)). field_paths. exact (Rlt_Req_neq' _ Rlt_0_2).
+    refine (Rle_rewrite_r _ (Rle_refl _)). cfield_paths. repeat split; positivity.
   Qed.
 
   Lemma opt_weight_state (x : X)
@@ -145,7 +145,7 @@ Section OptimalWeight.
     assert (hcK1 : c / Kt ≤ 1).
     { pose proof (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ (Rinv_pos _ hK0))
                     (Rle_trans _ _ _ hc1 hK)) as q.
-      refine (Rle_rewrite_r _ q). field_paths. exact (Rlt_Req_neq' _ hK0). }
+      refine (Rle_rewrite_r _ q). cfield_paths. repeat split; positivity. }
     exists (c / Kt). split; [exact hcK |]. intros T.
     exact (softmax_pseudo_rate_loj t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ hμ1 σ hopt θ1
              m (c / Kt) hm hcK hm1 hcK1 T (fun k _ => hl (th k) m c hm hc hμm (fun x => hb k x))).

@@ -27,9 +27,9 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Truncations.Core.
-From Quince.Hierarchy Require Import Notations RangeSum.
+From Quince.Hierarchy Require Import Notations RangeSum CRingTactic.
 From Quince.Combinatorics Require Import FiniteTypes.
-From Quince.Reals Require Import Axioms Derived Ring Inequalities Abs
+From Quince.Reals Require Import Axioms Derived Inequalities Abs
   AbsTriangle Dist Pow.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences LimitAlgebra Series GeometricSeries FiniteMax
@@ -80,11 +80,11 @@ Section Limit.
     revert s; induction n as [| n IH]; intro s.
     - rewrite return_mean_0, pow_0, <- Rabs_Ropp, Rmult_1_l.
       refine (transport (fun v => Rabs v ≤ _) _ (fmax_ge (fun s => Rabs (V s)) s)).
-      ring_paths.
+      cring_paths.
     - rewrite return_mean_succ, (ltv_corec t reward σ γ hγ0 hγ1 s).
       unfold step_reward. rewrite pmf_expect_plus, pmf_expect_scal.
       assert (e : forall a b c : R, a + γ * b - (a + γ * c) = γ * (b - c))
-        by (intros; ring_paths).
+        by (intros; cring_paths).
       rewrite e, <- (pmf_expect_minus (t s (σ s)) (m n) V).
       rewrite Rabs_mult, (Rabs_pos_eq _ hγ0), pow_S, <- Rmult_assoc.
       apply (Rmult_le_compat_l _ _ _ hγ0). apply pmf_expect_abs_bound. exact IH.
@@ -96,7 +96,7 @@ Section Limit.
     assert (hp : Un_cv (fun n => pow γ n) 0)
       by (apply pow_lt_1_zero; rewrite (Rabs_pos_eq _ hγ0); exact hγ1).
     pose proof (CV_scal K0 _ _ hp) as h.
-    rewrite (ltac:(ring_paths) : K0 * 0 = 0) in h.
+    rewrite (ltac:(cring_paths) : K0 * 0 = 0) in h.
     exact (Un_cv_ext _ _ _ (fun n => Rmult_comm _ _) h).
   Qed.
 
@@ -124,9 +124,9 @@ Section Limit.
     rewrite (pmf_expect_ext (t s (σ s))
                (fun y => (reward s (σ s) y + γ * W y) * (reward s (σ s) y + γ * W y))
                (fun y => b y * b y + d y * (2 * b y + d y))
-               (fun y => ltac:(unfold b, d; ring_paths))).
+               (fun y => ltac:(unfold b, d; cring_paths))).
     rewrite (pmf_expect_ext (t s (σ s)) (fun y => reward s (σ s) y + γ * W y)
-               (fun y => b y + d y) (fun y => ltac:(unfold b, d; ring_paths))).
+               (fun y => b y + d y) (fun y => ltac:(unfold b, d; cring_paths))).
     rewrite (pmf_expect_plus _ b d), (pmf_expect_plus _ (fun y => b y * b y)).
     change (fun y => reward s (σ s) y + γ * V y) with b.
     change (fun y => (reward s (σ s) y + γ * V y) * (reward s (σ s) y + γ * V y))
@@ -134,7 +134,7 @@ Section Limit.
     set (Eb := pmf_expect (t s (σ s)) b). set (Ed := pmf_expect (t s (σ s)) d).
     set (E2 := pmf_expect (t s (σ s)) (fun y => d y * (2 * b y + d y))).
     set (Ebb := pmf_expect (t s (σ s)) (fun y => b y * b y)).
-    rewrite (ltac:(ring_paths) : Ebb + E2 - (Eb + Ed) * (Eb + Ed) - (Ebb - Eb * Eb)
+    rewrite (ltac:(cring_paths) : Ebb + E2 - (Eb + Ed) * (Eb + Ed) - (Ebb - Eb * Eb)
                                  = E2 + - (Ed * (2 * Eb + Ed))).
     refine (Rle_trans _ _ _ (Rabs_triang _ _) _). rewrite Rabs_Ropp.
     assert (h1 : Rabs E2 ≤ δ * (2 * K1 + δ)).
@@ -163,31 +163,32 @@ Section Limit.
     set (δ := pow γ n * K0).
     assert (hδ0 : 0 ≤ δ).
     { unfold δ. assert (h : 0 * K0 ≤ pow γ n * K0) by (apply Rmult_le_compat_r; assumption).
-      rewrite (ltac:(ring_paths) : 0 * K0 = 0) in h. exact h. }
+      rewrite (ltac:(cring_paths) : 0 * K0 = 0) in h. exact h. }
     assert (hδ1 : δ ≤ K0).
     { unfold δ. assert (pow γ n * K0 ≤ 1 * K0) by (apply Rmult_le_compat_r; assumption).
       linarith. }
     assert (hC : 2 * (δ * (2 * K1 + δ)) ≤ 2 * K0 * (2 * K1 + K0) * pow γ n).
     { assert (δ * (2 * K1 + δ) ≤ δ * (2 * K1 + K0))
         by (apply Rmult_le_compat_l; [exact hδ0 | linarith]).
-      rewrite (ltac:(unfold δ; ring_paths)
-                : 2 * K0 * (2 * K1 + K0) * pow γ n = 2 * (δ * (2 * K1 + K0))).
+      assert (eδ : 2 * K0 * (2 * K1 + K0) * pow γ n = 2 * (δ * (2 * K1 + K0)))
+        by (unfold δ; cring_paths).
+      rewrite eδ.
       linarith. }
     assert (hg : 0 ≤ γ * γ) by exact (Rle_0_sqr γ).
     assert (hge : 0 ≤ γ * γ * return_var_err n).
     { assert (h : 0 * return_var_err n ≤ γ * γ * return_var_err n)
         by (apply Rmult_le_compat_r; assumption).
-      rewrite (ltac:(ring_paths) : 0 * return_var_err n = 0) in h. exact h. }
+      rewrite (ltac:(cring_paths) : 0 * return_var_err n = 0) in h. exact h. }
     assert (h1 : forall s, Rabs (step_var_of t reward γ σ (m n) s - step_var t reward γ hγ0 hγ1 σ s)
                            ≤ 2 * K0 * (2 * K1 + K0) * pow γ n).
     { intro s. exact (Rle_trans _ _ _ (step_var_of_close (m n) δ (return_mean_close n) s) hC). }
     unfold return_var_err at 1. apply fmax_le.
     - assert (h : δ * 0 ≤ δ * (2 * K1 + δ)) by (apply Rmult_le_compat_l; [exact hδ0 | linarith]).
-      rewrite (ltac:(ring_paths) : δ * 0 = 0) in h. linarith.
+      rewrite (ltac:(cring_paths) : δ * 0 = 0) in h. linarith.
     - intro s. rewrite return_var_succ, (total_var_bellman t reward γ hγ0 hγ1 σ s).
       set (a := step_var_of t reward γ σ (m n) s). set (b := step_var t reward γ hγ0 hγ1 σ s).
       assert (e : forall u v : R, a + γ * γ * u - (b + γ * γ * v) = (a - b) + γ * γ * (u - v))
-        by (intros; ring_paths).
+        by (intros; cring_paths).
       rewrite e, <- pmf_expect_minus.
       refine (Rle_trans _ _ _ (Rabs_triang _ _) _).
       rewrite Rabs_mult, (Rabs_pos_eq _ hg).
@@ -216,12 +217,12 @@ Section Limit.
     assert (hC : 0 ≤ C).
     { unfold C. assert (h : 2 * K0 * 0 ≤ 2 * K0 * (2 * K1 + K0))
         by (apply Rmult_le_compat_l; linarith).
-      rewrite (ltac:(ring_paths) : 2 * K0 * 0 = 0) in h. exact h. }
+      rewrite (ltac:(cring_paths) : 2 * K0 * 0 = 0) in h. exact h. }
     refine (recursion_lim_0_le_1 (fun _ => G) (fun n => C * pow γ n) return_var_err
               (C * / (1 - γ)) (fun _ => ltac:(linarith)) (fun _ => ltac:(linarith)) _ _ _ _ _).
     - intro n. pose proof (pow_le γ n hγ0).
       assert (h : C * 0 ≤ C * pow γ n) by (apply Rmult_le_compat_l; assumption).
-      rewrite (ltac:(ring_paths) : C * 0 = 0) in h. exact h.
+      rewrite (ltac:(cring_paths) : C * 0 = 0) in h. exact h.
     - intro n. exact (fmax_nonneg _).
     - intro n. cbn beta. pose proof (return_var_err_succ n) as h.
       pose proof (fmax_nonneg (fun s => Rabs (return_var t reward γ σ n s - Σ s))) as he.
@@ -232,7 +233,7 @@ Section Limit.
       linarith.
     - assert (hp : forall n, prod_range (fun _ => G) n = pow G n).
       { induction n as [| n IH]; [reflexivity |].
-        unfold prod_range in *. rewrite fold_range_succ, IH, pow_S. ring_paths. }
+        unfold prod_range in *. rewrite fold_range_succ, IH, pow_S. cring_paths. }
       refine (Un_cv_ext _ _ _ (fun n => (hp n)^) _).
       apply pow_lt_1_zero_pos; linarith.
     - refine (infinite_sum_scal C _ _ (GP_infinite γ _)).
