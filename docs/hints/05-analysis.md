@@ -802,6 +802,18 @@ sums.
 3. (e3) The identity theorem on a convex open set: lemma 4. S3; Lebl,
    Exercise 3.1.1, p. 105; Gantumur, Theorem 13, p. 7.
 
+(e1) landed 2026-11-17 as `Analysis/TriSeries` (`infinite_sum_sum`,
+`infinite_sum_msum`, `tri_series_col_cv`, `tri_series_row_cv`,
+`tri_series_swap`), `Analysis/MultiBinomial` (`mchoose`, `mbinom`,
+`pow_plus_expand`, `mpow_plus_expand`, `msum_mbinom_high`,
+`mbinom_le`) and `Analysis/MultiRecentre` (`rterm`, `mps_recentre`,
+`rterm_cv`, `mps_recentre_cv`, `mps_recentre_bounded`,
+`mps_recentre_sum`). The bound is stated at any `y ≥ 0` with
+`Σ_i (|c_i| + y_i) < r`; the hint's `(s, …, s)` is a case. The test
+with `n = 1`, `a = (1, 1, …)`, `c = 1/2` was not run. (e2) starts from
+`mps_recentre_cv` and `mps_recentre_sum` (H3), with `mps_bounded` of
+`MultiPowerSeries` for the radius.
+
 **Faults in the source.** None found. Gantumur's Definition 12 asks
 only that the series (24) converge in a neighbourhood of `c`; that it
 converges to `f` there is carried by (24) itself, which is written as
