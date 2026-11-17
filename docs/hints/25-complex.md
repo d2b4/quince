@@ -2160,6 +2160,809 @@ Theorem max_modulus_disc (f f' : C -> C) (c : C) (R0 : R) (hf : holomorphic_on (
 125, 126 (rendered), 127; Tao, Notes 3, Theorem 30, Corollaries 25, 26
 (page text); the statements typechecked at `05b6a89`.
 
+## Liouville (b2)
+
+Each hint from here to "Laurent series (c3)" numbers its own forms (F1, F2, ...), route steps and lemmas (L1, L2, ...); "(b2) L5" names lemma L5 of the hint for the row (b2) of the same family. `C_open` is the same definition, under the same name, as in the hint for "Cauchy's theorem for a disc (a3)"; whichever row lands first declares it, and the other imports it.
+
+Liouville (b) landed as `Complex/CIdentityDisc` and `CMaxModulus`. It has the
+identity theorem on a disc (`identity_disc`), the maximum modulus principle
+for a maximum at the centre of a disc, over the whole disc
+(`max_modulus_disc`), and the mean value of `f` (`mean_value_circle`). This
+row is what Beck's statements have beyond those: regions, a weak relative
+maximum at any point, Beck's hypothesis of distinct points, the variant for
+two functions, and the mean values of the real and imaginary parts.
+
+**Statements.** Beck et al., edition 1.6.
+
+- F1. Theorem 8.2.2 (p. 126): for a region `G`, `f : G → C` holomorphic and
+  `f(aₙ) = 0` at a sequence of distinct numbers that converges in `G`, `f` is
+  the zero function on `G`. A region is a connected open set (Definition
+  1.4.8, p. 13). The proof is on pp. 126–127 and leaves the openness of its
+  two sets to Exercise 8.4.11 (pp. 133–134).
+- F2. Corollary 8.2.3 (p. 126): `f` and `g` holomorphic in a region `G` with
+  `f(aₖ) = g(aₖ)` at a sequence converging to `w ∈ G` with `aₖ ≠ w` for all
+  `k` are equal on `G`.
+- F3. Theorem 8.2.4 (p. 127): for `f` holomorphic and nonconstant in a region
+  `G`, `|f|` does not attain a weak relative maximum in `G`. A weak relative
+  maximum of `u : G → R` is a `w` with a disc `D[w, r] ⊆ G` on which
+  `u(z) ≤ u(w)` (p. 127, and p. 97). The proof is on pp. 127–128.
+- F4. Corollary 4.4.2 (pp. 71–72), its second and third equations: for
+  `f = u + iv` holomorphic in an open set containing the closed disc
+  `D̄[w, R]`, `u(w) = (1/2π) ∫₀^{2π} u(w + R e^{it}) dt`, and the same for
+  `v`.
+
+The Rocq forms state F1–F3 twice. The first form (L6–L9) has no
+connectedness: it reaches `z` from `p` along a chain of discs inside an open
+set `U`. The second (L15, L16) is Beck's, on an open set that is preconnected
+in Quince's sense. F3 is stated as its contrapositive, as `max_modulus_disc`
+is: a weak relative maximum at `a` makes `f` constant.
+
+**Route.**
+
+1. F4 needs no route. `C_has_integral g a b I` is a pair of real integrals
+   with values `Re I` and `Im I`, so `mean_value_circle` already holds both
+   equations, once `Re (C_of_R x * w)` is rewritten as `x * Re w`, and `Im`
+   likewise. This is the last line of Beck's proof on p. 72, and a session
+   can follow it.
+2. Call two points of an open set `U` linked when one disc inside `U` holds
+   both (`Clink`), and chained when a finite sequence of links joins them
+   (`Cchain`). If `f` vanishes on a ball about `p` and `p`, `z` are linked by
+   the disc `D`, then `f` vanishes on `D`: `C_radial_seq` gives zeros
+   converging to `p` inside the ball, and `identity_disc` on `D` does the
+   rest (L4). By induction along a chain, `f` vanishes near its end (L5).
+3. F1 along a chain (L6): zeros accumulating at `p ∈ U` give `f = 0` on a
+   disc about `p` inside `U`, by `identity_disc` with `p` as the centre;
+   step 2 carries this to `z`. F2 is F1 for `f - g` (L7, first statement).
+   Beck's distinct points (L7, second statement): at most one term of an
+   injective sequence is its limit, so a tail avoids the limit.
+4. F3 along a chain (L8): `max_modulus_disc` on `D[a, r]` makes `f - f a`
+   vanish on that disc, and step 2 carries it to `z`. In a disc every two
+   points are linked, so this gives the weak relative maximum at any point of
+   a disc (L9).
+5. Regions (L12–L16). Give `C` the metric `Cdist z w = |w - z|`, whose
+   balls are the discs, and its metric topology. For an open `G`, the points
+   chained to `p` form an open set, and so do the points of `G` not chained
+   to `p`, since a point linked to a chained point is chained. They cover `G`
+   under `ExcludedMiddle` and are disjoint, so `IsPreconnected G` puts every
+   point of `G` in the first (L14). This replaces Beck's sets `X` and `Y` of
+   p. 126, whose openness he leaves to Exercise 8.4.11: the two sets here are
+   open by the definition of a link.
+6. Optional (L11): a segment inside an open set is a chain, so polygonally
+   connected, convex and star-shaped open sets satisfy the chain hypothesis
+   without the topology of step 5.
+
+**Lemmas in build order.**
+
+L1. An open subset of `C`, pointwise: every point has a disc inside.
+
+```coq
+Definition C_open (U : C -> Type) : Type
+  := forall z, U z -> merely {rho : R & ((0 < rho) * (forall w, Cdisc z rho w -> U w))%type}.
+
+Example C_open_disc (c : C) (r : R) : C_open (Cdisc c r).
+```
+
+L2. Two points are linked when a disc inside `U` holds both; a chain is a
+finite sequence of links. In a disc every two points are linked.
+
+```coq
+Definition Clink (U : C -> Type) (p z : C) : Type
+  := {c : C & {r : R & ((forall w, Cdisc c r w -> U w) * Cdisc c r p * Cdisc c r z)%type}}.
+
+Inductive Cchain (U : C -> Type) (p : C) : C -> Type :=
+| Cchain_refl : Cchain U p p
+| Cchain_step (w z : C) : Cchain U p w -> Clink U w z -> Cchain U p z.
+
+Example Clink_Cdisc (c : C) (r : R) (p z : C) (hp : Cdisc c r p) (hz : Cdisc c r z)
+  : Clink (Cdisc c r) p z
+  := (c; (r; (fun _ h => h, hp, hz))).
+
+Example Cchain_Cdisc (c : C) (r : R) (p z : C) (hp : Cdisc c r p) (hz : Cdisc c r z)
+  : Cchain (Cdisc c r) p z
+  := Cchain_step _ p p z (Cchain_refl _ p) (Clink_Cdisc c r p z hp hz).
+
+Definition Clink_symm (U : C -> Type) (p z : C) (l : Clink U p z) : Clink U z p
+  := (l.1; (l.2.1; (fst (fst l.2.2), snd l.2.2, snd (fst l.2.2)))).
+```
+
+L3. Chains compose, reverse, and pass to a larger set.
+
+```coq
+Lemma Cchain_trans (U : C -> Type) (p w z : C) (c1 : Cchain U p w) (c2 : Cchain U w z)
+  : Cchain U p z.
+
+Lemma Cchain_symm (U : C -> Type) (p z : C) (c : Cchain U p z) : Cchain U z p.
+
+Lemma Cchain_mono (U V : C -> Type) (h : forall z, U z -> V z) (p z : C) (c : Cchain U p z)
+  : Cchain V p z.
+```
+
+L4. If `f = 0` on a ball about `p`, then `f = 0` on the disc of a link from
+`p`. In a section with `` `{ExcludedMiddle} ``, as are L5–L11.
+
+```coq
+Lemma Clink_vanish (U : C -> Type) (f f' : C -> C) (hf : holomorphic_on U f f') (p z : C)
+  (l : Clink U p z) (e : R) (he : 0 < e) (B : forall w, Cdisc p e w -> f w = 0)
+  (w : C) (hw : Cdisc l.1 l.2.1 w)
+  : f w = 0.
+```
+
+L5. If `f = 0` on a ball about `p`, then `f = 0` on a ball about the end of
+a chain from `p`.
+
+```coq
+Lemma Cchain_vanish (U : C -> Type) (f f' : C -> C) (hf : holomorphic_on U f f') (p z : C)
+  (ch : Cchain U p z) (e : R) (he : 0 < e) (B : forall w, Cdisc p e w -> f w = 0)
+  : {d : R & ((0 < d) * (forall w, Cdisc z d w -> f w = 0))%type}.
+```
+
+L6. F1 along a chain: zeros `uₙ ≠ p` converging to `p ∈ U` give `f z = 0`
+at every `z` chained to `p`.
+
+```coq
+Theorem identity_cchain (U : C -> Type) (hU : C_open U) (f f' : C -> C)
+  (hf : holomorphic_on U f f') (p : C) (hp : U p) (u : nat -> C) (hu : C_cv u p)
+  (hne : forall n, u n <> p) (hz : forall n, f (u n) = 0) (z : C) (ch : Cchain U p z)
+  : f z = 0.
+```
+
+L7. F2 along a chain, and F1 with Beck's hypothesis of distinct points.
+
+```coq
+Corollary identity_cchain_eq (U : C -> Type) (hU : C_open U) (f f' g g' : C -> C)
+  (hf : holomorphic_on U f f') (hg : holomorphic_on U g g') (p : C) (hp : U p)
+  (u : nat -> C) (hu : C_cv u p) (hne : forall n, u n <> p)
+  (he : forall n, f (u n) = g (u n)) (z : C) (ch : Cchain U p z)
+  : f z = g z.
+
+Corollary identity_cchain_distinct (U : C -> Type) (hU : C_open U) (f f' : C -> C)
+  (hf : holomorphic_on U f f') (p : C) (hp : U p) (u : nat -> C) (hu : C_cv u p)
+  (hd : forall m n, u m = u n -> m = n) (hz : forall n, f (u n) = 0) (z : C)
+  (ch : Cchain U p z)
+  : f z = 0.
+```
+
+L8. F3 along a chain: `|f| ≤ |f a|` on a disc about `a` inside `U` gives
+`f z = f a` at every `z` chained to `a`.
+
+```coq
+Theorem max_modulus_cchain (U : C -> Type) (f f' : C -> C)
+  (hf : holomorphic_on U f f') (a : C) (r : R) (hr : 0 < r)
+  (hD : forall w, Cdisc a r w -> U w)
+  (hmax : forall w, Cdisc a r w -> Cmod (f w) ≤ Cmod (f a)) (z : C) (ch : Cchain U a z)
+  : f z = f a.
+```
+
+L9. F3 in a disc, for a weak relative maximum at any point `a` of it.
+
+```coq
+Corollary max_modulus_disc_weak (f f' : C -> C) (c : C) (R0 : R)
+  (hf : holomorphic_on (Cdisc c R0) f f') (a : C) (r : R) (hr : 0 < r)
+  (hD : forall w, Cdisc a r w -> Cdisc c R0 w)
+  (hmax : forall w, Cdisc a r w -> Cmod (f w) ≤ Cmod (f a)) (z : C) (hz : Cdisc c R0 z)
+  : f z = f a.
+```
+
+L10. F4: `∫₀^{2π} Re f(c + r e^{it}) dt = 2π Re f(c)`, and the same for
+`Im`.
+
+```coq
+Corollary mean_value_circle_re (f f' : C -> C) (c : C) (R0 r : R) (hr : 0 < r) (hrR : r < R0)
+  (hf : holomorphic_on (Cdisc c R0) f f')
+  : {pr : Riemann_integrable (fun t => Re (f (Ccircle c r t))) 0 (2 * pi)
+     & RiemannInt _ 0 (2 * pi) pr = 2 * pi * Re (f c)}.
+
+Corollary mean_value_circle_im (f f' : C -> C) (c : C) (R0 r : R) (hr : 0 < r) (hrR : r < R0)
+  (hf : holomorphic_on (Cdisc c R0) f f')
+  : {pr : Riemann_integrable (fun t => Im (f (Ccircle c r t))) 0 (2 * pi)
+     & RiemannInt _ 0 (2 * pi) pr = 2 * pi * Im (f c)}.
+```
+
+L11. A segment inside an open set is a chain (optional; `star_tube`, in the hint
+for "Cauchy's theorem for a disc (a3)", gives a uniform radius along a
+segment).
+
+```coq
+Lemma Cchain_segment (U : C -> Type) (hU : C_open U) (p z : C)
+  (hs : forall t, 0 ≤ t -> t ≤ 1 -> U (Csegment p z t))
+  : merely (Cchain U p z).
+```
+
+L12. The metric of `C`, with the discs as its balls, and its topology.
+
+```coq
+Definition Cdist (z w : C) : R := Cmod (w - z).
+Example ball_Cdist (c : C) (r : R) (z : C) : ball Cdist c r z = Build_HProp (Cdisc c r z) := idpath.
+Global Instance ismetric_Cdist : IsMetric Cdist.
+(* in a section with `{ExcludedMiddle}, as are L13-L16 *)
+#[local] Instance open_C : Open C := open_metric Cdist.
+```
+
+L13. An open set of that topology is open pointwise.
+
+```coq
+Lemma C_open_of_open (G : C -> HProp) (oG : is_open G) : C_open G.
+```
+
+L14. In a preconnected open set every two points are chained.
+
+```coq
+Lemma preconnected_chain (G : C -> HProp) (oG : is_open G) (cG : IsPreconnected G) (p z : C)
+  (hp : G p) (hz : G z)
+  : merely (Cchain G p z).
+```
+
+L15. F1 as Beck states it, on a region.
+
+```coq
+Theorem identity_region (G : C -> HProp) (oG : is_open G) (cG : IsPreconnected G)
+  (f f' : C -> C) (hf : holomorphic_on G f f') (p : C) (hp : G p) (u : nat -> C)
+  (hu : C_cv u p) (hne : forall n, u n <> p) (hz : forall n, f (u n) = 0) (z : C) (hzG : G z)
+  : f z = 0.
+```
+
+L16. F3 on a region.
+
+```coq
+Theorem max_modulus_region (G : C -> HProp) (oG : is_open G) (cG : IsPreconnected G)
+  (f f' : C -> C) (hf : holomorphic_on G f f') (a : C) (r : R) (hr : 0 < r)
+  (hD : forall w, Cdisc a r w -> G w)
+  (hmax : forall w, Cdisc a r w -> Cmod (f w) ≤ Cmod (f a)) (z : C) (hzG : G z)
+  : f z = f a.
+```
+
+Tests done by hand. L6 with `U` a disc is `identity_disc`. L8 fails without
+the chain: on the union of two disjoint discs, `f = 1` on one and `f = z` on
+the other has a weak relative maximum at every point of the first and is not
+constant; no chain joins the two discs, so L8 says nothing there. L16 needs
+`IsPreconnected` for the same reason.
+
+**Already in Quince.**
+
+- `Complex/CIdentityDisc`: `identity_disc` takes the limit `p` anywhere in
+  the disc and does not ask the zeros to lie in the disc. Its lemma
+  `identity_chain` is a chain of balls of one radius along a segment in a
+  disc; the name is taken, so the lemmas here are `..._cchain`.
+- `Complex/CMaxModulus`: `max_modulus_disc`, `mean_value_circle`.
+- `Complex/CPsIdentity`: `C_radial_seq`, `Cmod_radial`, `C_radial_neq`, the
+  zeros near `p` for L4.
+- `Complex/CDerivative`: `Cdisc`, `holomorphic_on`, `Cdisc_center`;
+  `Complex/CZeroOrder`: `Cdisc_ball`; `Complex/CSegment`: `Csegment`,
+  `Cdisc_convex`.
+- `Complex/CIntegral`: `C_has_integral`, `C_RiemannInt`, for L10.
+- `Topology/Connected`: `IsPreconnected`, `IsConnectedSubset`,
+  `preconnected_in`. They are stated for any type with an `Open` instance and
+  for subsets `X -> HProp`. `Topology/IntervalConnected` has
+  `IsPathConnected` and `path_connected_connected`, and
+  `Topology/Components` the connected components.
+- `Topology/Metric`: `IsMetric`, `ball`, `open_metric`, `open_metric_iff`.
+- What Quince lacks: an `Open C` instance. No file under `Complex/`,
+  `Analysis/` or `Topology/` gives `C` a topology. `Complex/CDiscCompact`
+  reads `C` through `R * R` with the max metric, locally, and
+  `Functional/NormedInstances` has `isnormed_C`, in a layer above
+  `Complex/`. So the row's clause "connectedness for subsets of `C`, which no
+  row defines" is half right: the notion exists, for any topological space,
+  and what is missing is the topology of `C` to apply it to (L12).
+
+**Obstacles.**
+
+- `ExcludedMiddle` enters through `identity_disc` and `max_modulus_disc`, and
+  again in L14 to cover `G` by the chained and the unchained points.
+  L1–L3 need none.
+- `Clink` and `Cchain` are data, not propositions: a link carries its disc.
+  Statements that produce a chain give `merely (Cchain U p z)` (L11, L14);
+  statements that use one conclude `f z = 0`, a proposition since `C` is a
+  set (`C_ishset`), so a truncated chain can be opened there.
+- `IsPreconnected` takes `C -> HProp`. L14's two opens are
+  `fun z => Build_HProp (G z * merely (Cchain G p z))` and the same with
+  the chain negated.
+- Beck's "connected" (Definition 1.4.8, p. 13) separates by disjoint open
+  sets; `IsPreconnected` asks only that no point of `S` lies in both. For an
+  open `S` the two agree, since the traces of the two opens on `S` are
+  disjoint open sets. A region may be empty in both; no statement here needs
+  a point of `G` beyond the given `p`.
+- `Cdist z w` is `Cmod (w - z)`, so that `ball Cdist c r z` is
+  `Cdisc c r z` by `idpath`. `CPoleRemoved`'s lemma `Cdist_pos z p` is about
+  `Cmod (z - p)`, the other order.
+- The statements' `%type` products need care with `+` in `C`
+  (`docs/process/pitfalls/notations.md`, the entry on `%type` or `%nat`
+  around a term reaching into its arguments).
+
+**Split.**
+
+- (b2.1) Chains: L1–L7, in a new file. F1 and F2 along a chain.
+  Beck, Theorem 8.2.2 and Corollary 8.2.3 (p. 126). Needs only (b).
+- (b2.2) The maximum and the mean values: L8–L10. Beck, Theorem 8.2.4
+  (p. 127), Corollary 4.4.2 (pp. 71–72). Needs (b2.1).
+- (b2.3) Regions: L12–L16, and L11 if wanted. Beck, Definition 1.4.8
+  (p. 13), Theorems 8.2.2 and 8.2.4 (pp. 126–127). Needs (b2.1), (b2.2).
+
+**Faults in the source.** None in the statements. Two gaps in the proofs:
+the openness of `X` and `Y` is Exercise 8.4.11 (pp. 133–134), and the proof
+of Theorem 8.2.4 (pp. 127–128) uses `Log` and Exercise 8.4.35 (p. 136);
+`max_modulus_disc` already replaced the second.
+
+**Checked against.** Beck, edition 1.6, pp. 72, 126–128 (rendered pages),
+pp. 13, 71–72, 97, 133–134, 136 (page text). The Quince declarations named
+were found by `git grep` at `2c4ebfcd`, and the statements typecheck there,
+with their proofs `Admitted` unless a proof is shown, in a scratch file
+outside the repository.
+
+## Liouville (b2b)
+
+**Statements.** Beck et al., edition 1.6.
+
+- F1. Corollary 8.2.5 (p. 127): for `f` holomorphic in a bounded region `G`
+  and continuous on its closure, `sup_{z∈G} |f(z)| = max_{z∈∂G} |f(z)|`. The
+  boundary and the closure are Definitions 1.4.2 (b) (p. 12) and 1.4.5
+  (p. 13); bounded is Definition 1.4.7 (p. 13). The proof (p. 127) takes a
+  maximum point `z₀` of `|f|` on the closure by the Extreme Value Theorem
+  A.0.1 (p. 157) and excludes `z₀ ∈ G` by Theorem 8.2.4.
+- F2. Corollary 8.2.6 (p. 127), the minimum modulus theorem: for `f`
+  holomorphic and nonconstant in a region `G`, `|f|` does not attain a weak
+  relative minimum at a point `a` of `G` unless `f(a) = 0`. Its proof is
+  Exercise 8.4.12 (p. 134), with no hint.
+
+F1 is given in three Rocq forms: a maximum over the closure is attained on
+the boundary (L5), a bound on the boundary holds inside (L6), and Beck's
+equality of the supremum over `G` with a maximum over `∂G` (L7). They hold
+for every bounded open set: connectedness is not used (steps 2 and 3). L5
+and L7
+take a point of `G`, since an empty `G` has no boundary point to attain
+anything. F2 is stated as its contrapositive, on a disc (L8) and along a
+chain (L9).
+
+**Route.**
+
+1. F2 on a disc (L8). If `f c ≠ 0` and `|f c| ≤ |f z|` on the disc, then
+   `f` has no zero there, `1 / f` is holomorphic on it with `|1 / f|`
+   largest at the centre, and `max_modulus_disc` makes `1 / f`, so `f`,
+   constant. Along a chain (L9): `f - f a` vanishes on the disc about `a`,
+   and (b2) L5 carries that to `z`, as in (b2) L8.
+2. The exit point (L2). For `z₀` in a bounded open `G`, the set of `t ≥ 0`
+   with `z₀ + s ∈ G` for all `s ∈ [0, t]` is inhabited and bounded;
+   `completeness` gives its least upper bound `t*`. The point `z₀ + t*` is a
+   limit of points of `G` and is not in `G`, since a disc about it inside `G`
+   would pass `t*`. So it is a boundary point.
+3. A maximum inside repeats on the boundary (L3). If `|f| ≤ |f z₀|` on `G`,
+   then along the ray of step 2 the set of `t < t*` with `f = f z₀` on
+   `[z₀, z₀ + t]` has least upper bound `t*`: at a smaller bound `τ` the
+   point `z₀ + τ` is in `G`, `f` there is `f z₀` by continuity, so `|f|` is
+   largest there and `max_modulus_disc` on a disc about it passes `τ`.
+   Continuity on the closure at `z₀ + t*` then gives `f (z₀ + t*) = f z₀`.
+   This is the step that Beck does with Theorem 8.2.4 on a region; here it
+   needs only (b).
+4. The maximum exists (L4). The closure of a bounded set lies in a closed
+   disc, which is compact (`Cdisc_cover`). If no point of the closure were a
+   maximum of `|f|`, each `x` in it would have a `y` in it with
+   `|f x| < |f y|` and, by continuity within the closure, a ball about `x`
+   on which `|f| < |f y|` in the closure; each point outside the closure has
+   a ball missing it. A finite subcover and the largest of its finitely many
+   `|f y|` give a contradiction. `Topology/CompactMin`'s
+   `compact_attains_min` is the same argument for a function continuous on
+   the whole space, which `|f|` here is not.
+5. F1 (L5–L7). Take the maximum point `m` of step 4. If `m ∈ G`, step 3
+   gives a boundary point with the same value; otherwise `m` is one. L6 and
+   L7 follow, L7's least upper bound by continuity within the closure at the
+   boundary point.
+
+**Lemmas in build order.**
+
+L1. The closure, the boundary (Beck's Definition 1.4.2 (b): every disc
+about the point meets `G` and its complement), bounded sets, and continuity
+of the restriction of `f` to a set. Two departures from Beck: the closure is
+the set of points every disc about which meets `G`, which under
+`ExcludedMiddle` is his `G ∪ ∂G` (Definition 1.4.5); and a bounded set lies
+in a closed disc `|z| ≤ B`, where his Definition 1.4.7 has an open one.
+
+```coq
+Definition Cclosure (G : C -> Type) (z : C) : Type
+  := forall e, 0 < e -> merely {w : C & (G w * (Cmod (w - z) < e))%type}.
+
+Definition Cboundary (G : C -> Type) (z : C) : Type
+  := (Cclosure G z * Cclosure (fun w => G w -> Empty) z)%type.
+
+Definition Cbounded (G : C -> Type) : Type := merely {B : R & forall z, G z -> Cmod z ≤ B}.
+
+Definition C_continuous_within (K : C -> Type) (f : C -> C) (z : C) : Type
+  := forall e, 0 < e
+     -> merely {d : R & ((0 < d)
+          * (forall w, K w -> Cmod (w - z) < d -> Cmod (f w - f z) < e))%type}.
+
+Example Cclosure_in (G : C -> Type) (z : C) (hz : G z) : Cclosure G z.
+Proof.
+  intros e he. refine (tr (z; (hz, _))).
+  refine (transport (fun x => x < e) _ he).
+  refine (_ @ ap Cmod (_ : 0 = z - z)).
+  - exact Cmod_0^.
+  - symmetry. apply path_C; cbn; apply Rplus_opp_r.
+Qed.
+
+Lemma Cboundary_out (G : C -> Type) (hG : C_open G) (z : C) (b : Cboundary G z) : G z -> Empty.
+
+Lemma Cboundary_of_closure (G : C -> Type) (z : C) (c : Cclosure G z) (n : G z -> Empty)
+  : Cboundary G z.
+```
+
+L2. From a point of a bounded open set, the ray to the right first leaves
+the set at a boundary point. In a section with `` `{ExcludedMiddle} ``, as
+are L3–L9.
+
+```coq
+Lemma Cboundary_ray (G : C -> Type) (hG : C_open G) (hB : Cbounded G) (z0 : C) (h0 : G z0)
+  : merely {t : R & ((0 < t) * Cboundary G (z0 + C_of_R t)%hierarchy
+                     * (forall s, 0 ≤ s -> s < t -> G (z0 + C_of_R s)%hierarchy))%type}.
+```
+
+L3. A maximum of `|f|` over `G` at a point of `G` is repeated at a boundary
+point.
+
+```coq
+Lemma max_modulus_exit (G : C -> Type) (hG : C_open G) (hB : Cbounded G) (f f' : C -> C)
+  (hf : holomorphic_on G f f')
+  (cf : forall z, Cclosure G z -> C_continuous_within (Cclosure G) f z)
+  (z0 : C) (h0 : G z0) (hmax : forall z, G z -> Cmod (f z) ≤ Cmod (f z0))
+  : merely {b : C & (Cboundary G b * (f b = f z0))%type}.
+```
+
+L4. `|f|` attains a maximum on the closure of a bounded set.
+
+```coq
+Lemma Cclosure_attains_max (G : C -> Type) (hB : Cbounded G) (f : C -> C)
+  (cf : forall z, Cclosure G z -> C_continuous_within (Cclosure G) f z)
+  (z0 : C) (h0 : Cclosure G z0)
+  : merely {m : C & (Cclosure G m * (forall z, Cclosure G z -> Cmod (f z) ≤ Cmod (f m)))%type}.
+```
+
+L5. F1: a maximum of `|f|` over the closure is attained on the boundary.
+
+```coq
+Theorem max_modulus_boundary (G : C -> Type) (hG : C_open G) (hB : Cbounded G) (f f' : C -> C)
+  (hf : holomorphic_on G f f')
+  (cf : forall z, Cclosure G z -> C_continuous_within (Cclosure G) f z)
+  (z0 : C) (h0 : G z0)
+  : merely {b : C & (Cboundary G b * (forall z, Cclosure G z -> Cmod (f z) ≤ Cmod (f b)))%type}.
+```
+
+L6. F1 as a bound: `|f| ≤ M` on `∂G` gives `|f| ≤ M` on `G`.
+
+```coq
+Corollary max_modulus_bound (G : C -> Type) (hG : C_open G) (hB : Cbounded G) (f f' : C -> C)
+  (hf : holomorphic_on G f f')
+  (cf : forall z, Cclosure G z -> C_continuous_within (Cclosure G) f z)
+  (M : R) (hM : forall b, Cboundary G b -> Cmod (f b) ≤ M) (z : C) (hz : G z)
+  : Cmod (f z) ≤ M.
+```
+
+L7. F1 as Beck states it: a boundary point where `|f|` is largest on `∂G`
+and is the least upper bound of `|f|` on `G`.
+
+```coq
+Corollary max_modulus_sup (G : C -> Type) (hG : C_open G) (hB : Cbounded G) (f f' : C -> C)
+  (hf : holomorphic_on G f f')
+  (cf : forall z, Cclosure G z -> C_continuous_within (Cclosure G) f z)
+  (z0 : C) (h0 : G z0)
+  : merely {b : C & (Cboundary G b * (forall w, Cboundary G w -> Cmod (f w) ≤ Cmod (f b))
+       * is_lub (fun x => Build_HProp (merely {z : C & (G z * (x = Cmod (f z)))%type}))
+           (Cmod (f b)))%type}.
+```
+
+L8. F2 on a disc: `f c ≠ 0` and `|f c| ≤ |f|` on the disc give `f = f c`.
+
+```coq
+Theorem min_modulus_disc (f f' : C -> C) (c : C) (R0 : R)
+  (hf : holomorphic_on (Cdisc c R0) f f') (h0 : f c <> 0)
+  (hmin : forall z, Cdisc c R0 z -> Cmod (f c) ≤ Cmod (f z)) (z : C) (hz : Cdisc c R0 z)
+  : f z = f c.
+```
+
+L9. F2 along a chain.
+
+```coq
+Theorem min_modulus_cchain (U : C -> Type) (f f' : C -> C)
+  (hf : holomorphic_on U f f') (a : C) (r : R) (hr : 0 < r)
+  (hD : forall w, Cdisc a r w -> U w) (h0 : f a <> 0)
+  (hmin : forall w, Cdisc a r w -> Cmod (f a) ≤ Cmod (f w)) (z : C) (ch : Cchain U a z)
+  : f z = f a.
+```
+
+Tests done by hand. `f z = z` on the unit disc: the supremum of `|f|` is
+`1`, attained at every boundary point; `|f|` has a weak relative minimum at
+`0`, where `f 0 = 0`, so L8's `h0` is needed. Two discs with disjoint
+closures, `f = 1` on one and `f = 2` on the other: L5–L7 hold, with the
+maximum `2` on the second circle, so connectedness is not needed. L5 without
+`h0` is false for the empty set.
+
+**Already in Quince.**
+
+- `Complex/CMaxModulus.max_modulus_disc`; `Complex/CDerivativeRational`:
+  `C_derivable_pt_lim_inv`, for `1 / f` in L8.
+- `Complex/CDiscCompact.Cdisc_cover`: a cover of a closed disc by balls,
+  indexed by any type, has a finite subcover. `Complex/CZerosFactor`'s
+  `zeros_finite` is a model of its use.
+- `Reals/Completeness`: `completeness`, `is_lub`, `bound`, for L2, L3 and
+  L7.
+- `Complex/CDerivative.C_derivable_continuous`; `Complex/CLimit`:
+  `C_continuous_at`.
+- (b2) L1, L2, L5 (`C_open`, `Cchain`, `Cchain_vanish`).
+- What Quince lacks: closures and boundaries of subsets of `C` (L1), and a
+  maximum of a function continuous only on a compact subset (L4).
+  `Topology/Compact` has `closed` for subsets of a topological space, not a
+  closure.
+
+**Obstacles.**
+
+- The row says "over (b2)". F1 does not need (b2): steps 2 and 3 replace the
+  region form of the maximum modulus theorem by the disc form and a ray.
+  Only L9 needs (b2), and only its part (b2.1).
+- `ExcludedMiddle` throughout: `max_modulus_disc`, the case `m ∈ G` or not in
+  step 5, and the contradiction in step 4.
+- L3 and L4 take continuity within the closure at every point of the
+  closure, which is Beck's "continuous on its closure". At points of `G` it
+  follows from `hf`; the hypothesis `cf` is kept for all points so that the
+  statement reads as Beck's.
+- Beck's proof calls the constant case trivial. It still needs a boundary
+  point, which is step 2.
+- `%type` reaches into `z0 + C_of_R t` in L2's statement, where `z0 + ...`
+  is then read as a sum of types; it is written `(z0 + C_of_R t)%hierarchy`
+  (`docs/process/pitfalls/notations.md`, the same entry).
+
+**Split.**
+
+- (b2b.1) The minimum: L8, L9. Beck, Corollary 8.2.6 (p. 127), Exercise
+  8.4.12 (p. 134). L8 needs only (b); L9 needs (b2.1).
+- (b2b.2) Boundary points: L1–L3. Beck, Definitions 1.4.2, 1.4.5, 1.4.7
+  (pp. 12–13). Needs (b) and (b2) L1.
+- (b2b.3) The maximum on the boundary: L4–L7. Beck, Corollary 8.2.5
+  (p. 127). Needs (b2b.2).
+
+**Faults in the source.** None. A gap: the proof of Corollary 8.2.5 says the
+constant case is trivial and uses that `∂G` has a point, which holds for an
+inhabited bounded open set by step 2 and fails for the empty set. Checked by
+reading p. 127 on the rendered page.
+
+**Checked against.** Beck, edition 1.6, pp. 127, 134 (rendered pages), pp.
+12–13, 157 (page text). The Quince declarations named were found by `git
+grep` at `2c4ebfcd`, and the statements typecheck there, with their proofs
+`Admitted` unless a proof is shown, in a scratch file outside the
+repository.
+
+## Liouville (b2c)
+
+**Statements.** Beck et al., edition 1.6.
+
+- F1. Definition 6.1.1 (p. 92): for a region `G ⊆ C`, `u : G → R` is
+  harmonic in `G` if it has continuous second partials in `G` and satisfies
+  `u_xx + u_yy = 0`.
+- F2. Corollary 8.2.7 (p. 127): if `u` is harmonic and nonconstant in a
+  region `G`, it does not have a weak relative maximum or minimum in `G`. Its
+  proof is Exercise 8.4.13 (p. 134), in two parts: (a) on a simply connected
+  `G`, apply Theorem 8.2.4 to `exp(u + iv)` with `v` a harmonic conjugate;
+  (b) otherwise do so on a disc, conclude that `u_x` and `u_y` vanish on `G`,
+  and adapt Theorem 2.4.2 (p. 33).
+- Used on the way: Proposition 6.1.4 (p. 92), the real and imaginary parts
+  of a holomorphic function are harmonic; Theorem 6.1.7 (p. 93), a harmonic
+  function on a simply connected region has a harmonic conjugate, proved
+  through `g = u_x - i u_y` (pp. 93–94); the remark on p. 94 that `g` is
+  holomorphic in `G` whether or not `G` is simply connected.
+
+**Route.**
+
+1. The definition (L1). `u` is a total `R -> R -> R`, and its partials are
+   functions passed in, as in `cauchy_riemann_converse`: `ux`, `uy`, `uxx`,
+   `uxy`, `uyy`. The mixed partial is given once: `uxy` is both `∂_y ux` and
+   `∂_x uy`. Beck's definition has both mixed partials continuous, which
+   makes them equal; taking one function states that equality instead of
+   proving it (see Obstacles).
+2. `g = ux - i uy` is holomorphic on an open `U` with derivative
+   `uxx - i uxy` (L4), by `cauchy_riemann_converse`: its Cauchy–Riemann
+   equations are `uxx = -uyy` and `uxy = uxy`. This is Beck's proof of
+   Theorem 6.1.7, first half.
+3. A function on a disc with both partials zero is constant (L5): from the
+   centre go horizontally, then vertically; both segments stay in the disc,
+   and the mean value theorem applies on each.
+4. A conjugate on a disc (L6): `disc_primitive` gives `h` with `h' = g`;
+   by `cauchy_riemann`, `Re h` has partials `ux` and `uy`, so `u - Re h` is
+   a constant `k` by step 3, and `f = h + k` has `Re f = u`. Beck's second
+   half.
+5. The maximum on a disc (L7), Exercise 8.4.13 (a): `Cexp ∘ f` is
+   holomorphic on the disc with modulus `exp u`, largest at the centre, so
+   `max_modulus_disc` makes it constant; `exp` is injective on `R`. The
+   minimum is the maximum of `-u`.
+6. Along a chain (L8), Exercise 8.4.13 (b), with its missing step: `u` is
+   constant on the disc about `a`, so `g` vanishes there; (b2) L4 makes `g`
+   vanish on the disc of each link in turn, and step 3 makes `u` constant on
+   that disc.
+
+**Lemmas in build order.**
+
+L1. Harmonic at a point, with the partials given, and on a set.
+
+```coq
+Record IsHarmonicAt (u ux uy uxx uxy uyy : R -> R -> R) (x y : R) : Type := {
+  harmonic_dx : derivable_pt_lim (fun s => u s y) x (ux x y) ;
+  harmonic_dy : derivable_pt_lim (fun s => u x s) y (uy x y) ;
+  harmonic_dxx : derivable_pt_lim (fun s => ux s y) x (uxx x y) ;
+  harmonic_dxy : derivable_pt_lim (fun s => ux x s) y (uxy x y) ;
+  harmonic_dyx : derivable_pt_lim (fun s => uy s y) x (uxy x y) ;
+  harmonic_dyy : derivable_pt_lim (fun s => uy x s) y (uyy x y) ;
+  harmonic_cxx : cont2_at uxx x y ;
+  harmonic_cxy : cont2_at uxy x y ;
+  harmonic_cyy : cont2_at uyy x y ;
+  harmonic_laplace : uxx x y + uyy x y = 0 }.
+
+Definition IsHarmonicOn (U : C -> Type) (u ux uy uxx uxy uyy : R -> R -> R) : Type
+  := forall x y, U (Build_C x y) -> IsHarmonicAt u ux uy uxx uxy uyy x y.
+```
+
+L2. Beck's `g = u_x - i u_y`; for `u = x y` it is `y - i x` (Example 6.1.8,
+p. 94).
+
+```coq
+Definition harmonic_grad (ux uy : R -> R -> R) (z : C) : C
+  := Build_C (ux (Re z) (Im z)) (- uy (Re z) (Im z)).
+
+Example harmonic_grad_xy (a b : R)
+  : harmonic_grad (fun _ y => y) (fun x _ => x) (Build_C a b) = Build_C b (- a)
+  := idpath.
+```
+
+L3. `x y` is harmonic (Beck, Example 6.1.2, p. 92).
+
+```coq
+Example isharmonicat_xy (x y : R)
+  : IsHarmonicAt (fun x y => x * y) (fun _ y => y) (fun x _ => x) (fun _ _ => 0) (fun _ _ => 1)
+      (fun _ _ => 0) x y.
+```
+
+L4. `g` is holomorphic on an open set where `u` is harmonic, with
+derivative `u_xx - i u_xy`. In a section with `` `{ExcludedMiddle} ``, as
+are L5–L9.
+
+```coq
+Lemma harmonic_grad_holomorphic (U : C -> Type) (hU : C_open U)
+  (u ux uy uxx uxy uyy : R -> R -> R) (h : IsHarmonicOn U u ux uy uxx uxy uyy)
+  : holomorphic_on U (harmonic_grad ux uy) (harmonic_grad uxx uxy).
+```
+
+L5. Both partials zero on a disc make a function constant there.
+
+```coq
+Lemma zero_gradient_disc (c : C) (R0 : R) (w wx wy : R -> R -> R)
+  (hx : forall x y, Cdisc c R0 (Build_C x y) -> derivable_pt_lim (fun s => w s y) x (wx x y))
+  (hy : forall x y, Cdisc c R0 (Build_C x y) -> derivable_pt_lim (fun s => w x s) y (wy x y))
+  (zx : forall x y, Cdisc c R0 (Build_C x y) -> wx x y = 0)
+  (zy : forall x y, Cdisc c R0 (Build_C x y) -> wy x y = 0)
+  (z : C) (hz : Cdisc c R0 z)
+  : w (Re z) (Im z) = w (Re c) (Im c).
+```
+
+L6. Beck's Theorem 6.1.7 on a disc: `u` is the real part of a holomorphic
+`f` with `f' = g`.
+
+```coq
+Theorem harmonic_conjugate_disc (c : C) (R0 : R) (u ux uy uxx uxy uyy : R -> R -> R)
+  (h : IsHarmonicOn (Cdisc c R0) u ux uy uxx uxy uyy)
+  : {f : C -> C & (holomorphic_on (Cdisc c R0) f (harmonic_grad ux uy)
+       * (forall z, Cdisc c R0 z -> Re (f z) = u (Re z) (Im z)))%type}.
+```
+
+L7. F2 on a disc: `u` largest, or smallest, at the centre is constant.
+
+```coq
+Theorem harmonic_max_disc (c : C) (R0 : R) (u ux uy uxx uxy uyy : R -> R -> R)
+  (h : IsHarmonicOn (Cdisc c R0) u ux uy uxx uxy uyy)
+  (hmax : forall z, Cdisc c R0 z -> u (Re z) (Im z) ≤ u (Re c) (Im c))
+  (z : C) (hz : Cdisc c R0 z)
+  : u (Re z) (Im z) = u (Re c) (Im c).
+
+Theorem harmonic_min_disc (c : C) (R0 : R) (u ux uy uxx uxy uyy : R -> R -> R)
+  (h : IsHarmonicOn (Cdisc c R0) u ux uy uxx uxy uyy)
+  (hmin : forall z, Cdisc c R0 z -> u (Re c) (Im c) ≤ u (Re z) (Im z))
+  (z : C) (hz : Cdisc c R0 z)
+  : u (Re z) (Im z) = u (Re c) (Im c).
+```
+
+L8. F2 along a chain.
+
+```coq
+Theorem harmonic_max_cchain (U : C -> Type) (hU : C_open U) (u ux uy uxx uxy uyy : R -> R -> R)
+  (h : IsHarmonicOn U u ux uy uxx uxy uyy) (a : C) (r : R) (hr : 0 < r)
+  (hD : forall w, Cdisc a r w -> U w)
+  (hmax : forall w, Cdisc a r w -> u (Re w) (Im w) ≤ u (Re a) (Im a))
+  (z : C) (ch : Cchain U a z)
+  : u (Re z) (Im z) = u (Re a) (Im a).
+
+Theorem harmonic_min_cchain (U : C -> Type) (hU : C_open U) (u ux uy uxx uxy uyy : R -> R -> R)
+  (h : IsHarmonicOn U u ux uy uxx uxy uyy) (a : C) (r : R) (hr : 0 < r)
+  (hD : forall w, Cdisc a r w -> U w)
+  (hmin : forall w, Cdisc a r w -> u (Re a) (Im a) ≤ u (Re w) (Im w))
+  (z : C) (ch : Cchain U a z)
+  : u (Re z) (Im z) = u (Re a) (Im a).
+```
+
+L9. Beck's Proposition 6.1.4 for the real part, with the second derivative
+passed in.
+
+```coq
+Lemma harmonic_of_holomorphic (U : C -> Type) (hU : C_open U) (f f' f'' : C -> C)
+  (hf : holomorphic_on U f f') (hf' : holomorphic_on U f' f'')
+  : IsHarmonicOn U (fun x y => Re (f (Build_C x y)))
+      (fun x y => Re (f' (Build_C x y))) (fun x y => - Im (f' (Build_C x y)))
+      (fun x y => Re (f'' (Build_C x y))) (fun x y => - Im (f'' (Build_C x y)))
+      (fun x y => - Re (f'' (Build_C x y))).
+```
+
+Tests. `harmonic_grad_xy` is by `idpath`. By hand, for `u = x y`: `ux = y`,
+`uy = x`, `uxx = uyy = 0`, `uxy = 1`, which is L3's instance. L4 then gives
+`g z = y - i x = -i z` with derivative `-i`, and
+`harmonic_grad (fun _ _ => 0) (fun _ _ => 1) z` is `Build_C 0 (- 1)`, which
+is `-i`. L9 for Beck's `h z = -(i/2) z²` of Example 6.1.8, with `h' = -i z`
+and `h'' = -i`, gives the six functions `x y`, `y`, `x`, `0`, `1`, `0`: L3's
+instance again. L9 for `f z = z²`: `x² - y²`, `2x`, `-2y`, `2`, `0`, `-2`.
+
+**Already in Quince.**
+
+- `Complex/CauchyRiemann`: `cauchy_riemann` (four partials from a complex
+  derivative) and `cauchy_riemann_converse` (partials on an open square,
+  continuous at the point, give a complex derivative; under
+  `ExcludedMiddle`). `Analysis/ParamContinuity.cont2_at`.
+- `Complex/CDiscPrimitive.disc_primitive`; `Complex/CAnalyticDeriv`:
+  `holomorphic_deriv_holomorphic`, for L9's continuity of `f''`.
+- `Analysis/ComplexExp` and `Complex/CExpAdd`: `Cexp`, `Cexp_x_iy`
+  (`exp(x + iy) = exp x (cos y + i sin y)`), `Cexp_add`;
+  `Complex/CPowerDerivative.C_derivable_pt_lim_Cexp`;
+  `Analysis/Exp.exp_le_inv`.
+- `Analysis/MeanValue` and `CauchyRiemann.increment_mvt`, for L5.
+- `Analysis/SecondPartials.hessian_symmetric` (Schwarz's theorem on
+  `fvec n`, under `ExcludedMiddle`).
+- (b2) L1, L2, L4 (`C_open`, `Cchain`, `Clink_vanish`).
+- What Quince lacks: any definition of a harmonic function
+  (`git grep -i harmonic` over `theories/` finds the harmonic series and
+  harmonic sums only), `|Cexp z| = exp (Re z)`, and L5.
+
+**Obstacles.**
+
+- The mixed partial. Beck's definition gives two continuous mixed partials;
+  `IsHarmonicAt` has one function for both. Passing from Beck's form to this
+  one is Schwarz's theorem, which Quince has for `fvec n`
+  (`hessian_symmetric`), not for `R -> R -> R`; the bridge is not part of
+  this row. `Differential/SecondVariation` takes the mixed partial `Lyz` of
+  a Lagrangian once in the same way.
+- The row says "over (b2b)". Nothing here uses (b2b). The row is over (b)
+  for L7, and over (b2.1) for L8.
+- `ExcludedMiddle`: `cauchy_riemann_converse`, `disc_primitive`,
+  `max_modulus_disc`.
+- L4 needs `U` open, since `cauchy_riemann_converse` asks for the partials
+  on a square about the point; a square of half-side `rho / 2` lies in the
+  disc of radius `rho`, by `Cmod_le_parts`.
+- `Cexp_C_of_R` and `Cexp_x_iy` write the real exponential as `exps`, and
+  `exp_le_inv` as `exp`; the two are equal by `idpath`
+  (`Analysis/Exp.exp_is_series`).
+- Beck's equation (6.1) (p. 97), the supremum and infimum of a harmonic
+  function over a bounded region, is not in the row. It follows from L7 as
+  (b2b) L5–L7 follow from `max_modulus_disc`.
+
+**Split.**
+
+- (b2c.1) Harmonic functions and the gradient: L1–L4, L9. Beck, Definition
+  6.1.1 and Proposition 6.1.4 (p. 92), the proof of Theorem 6.1.7 (p. 93)
+  and the remark on p. 94. Needs (b2) L1.
+- (b2c.2) The conjugate on a disc: L5, L6. Beck, Theorem 6.1.7 (p. 93).
+- (b2c.3) The maximum and the minimum: L7, L8. Beck, Corollary 8.2.7
+  (p. 127), Exercise 8.4.13 (p. 134). L8 needs (b2.1).
+
+**Faults in the source.** None in the statements. A gap in Exercise 8.4.13
+(b): from `u` constant on one disc it concludes that `u_x` and `u_y` are
+zero on `G`. That needs the identity theorem for `u_x - i u_y`, which the
+exercise does not name; step 6 supplies it. Checked on the rendered p. 134.
+
+**Checked against.** Beck, edition 1.6, pp. 92, 94, 127, 134 (rendered
+pages), pp. 33, 93–94, 97 (page text). The Quince declarations named were
+found by `git grep` at `2c4ebfcd`, and the statements typecheck there, with
+their proofs `Admitted` unless a proof is shown, in a scratch file outside
+the repository.
+
 ## The fundamental theorem of algebra (a2)
 
 Unlike the hints above, this one was not typechecked. No built tree was
@@ -2485,6 +3288,476 @@ p. 6 (rendered page); F&S, p. 256 (rendered page). The Quince
 declarations named were read and found by `git grep` at `178c0857`;
 nothing was typechecked.
 
+## Laurent series (a2)
+
+Each hint from here to "Laurent series (c3)" numbers its own forms (F1, F2, ...), route steps and lemmas (L1, L2, ...); "(b2) L5" names lemma L5 of the hint for the row (b2) of the same family.
+
+Laurent series (a) landed as `Complex/CLaurent`: `laurent` gives, for `f`
+holomorphic on an annulus, the two power series whose coefficients are the
+integrals of `f w / (w - c)ᵏ⁺¹` and of `f w (w - c)ᵏ` around one circle. The
+series `b` is indexed from `0`, so `b k` is Beck's `c₋ₖ₋₁`. This row is the
+converse: any Laurent series with sum `f` has those integrals as its
+coefficients.
+
+**Statements.** Beck et al., edition 1.6.
+
+- F1. Corollary 8.3.7 (p. 131): if `Σ_{k∈Z} cₖ (z - z₀)ᵏ` and
+  `Σ_{k∈Z} dₖ (z - z₀)ᵏ` are two Laurent series that both converge, for
+  `R₁ < |z - z₀| < R₂`, to the same function, then `cₖ = dₖ` for all `k ∈ Z`.
+  Beck gives no proof; he lists it as a corollary of Theorem 8.3.5
+  (pp. 129–131).
+- F2. Corollary 8.3.9 (p. 131), on a circle: for `f` holomorphic in the
+  annulus with Laurent series `Σ cₖ (z - z₀)ᵏ`, `∫_γ f = 2πi c₋₁`. Beck's
+  `γ` is any simple closed piecewise smooth path in the annulus with `z₀`
+  inside; the circle is the case this row proves and uses, and the general
+  path is Laurent series (b2).
+- F3. The formula of Theorem 8.3.5 (p. 130) read for a given series:
+  `cₖ = (1/2πi) ∫_{C[z₀, r]} f(w) / (w - z₀)ᵏ⁺¹ dw` for `R₁ < r < R₂`.
+
+F1 follows from F3, and F3 from F2 by shifting the series. None of them
+asks that `f` be holomorphic: the hypothesis is only that the two halves
+converge at each point of the annulus and add up to `f`.
+
+**Route.**
+
+1. The shape (L1). `IsLaurentSum a b c z v` says that the series of `a` at
+   `z - c` and of `b` at `1 / (z - c)` converge, to `s1` and `s2`, and that
+   `s2 / (z - c) + s1 = v`. It is the conclusion of `laurent`, word for
+   word (`islaurentsum_laurent`).
+2. Shifts (L2). Multiplying by `z - c` moves `b 0` to the front of `a` and
+   drops it from `b`; dividing moves `a 0` to the front of `b`. Each is one
+   use of `Csum_ps_shift` or `C_ps_first_term`.
+3. Bounds (L4). Convergence at a point of modulus `rho` bounds the terms
+   there (`C_ps_cv_bounded`): `a` is bounded at every `rho < R₂`, and `b` at
+   `1 / sigma` for every `sigma > R₁`.
+4. The outer half is holomorphic on the whole disc of radius `rho` (L3), by
+   `C_ps_sum`, `C_ps_deriv_sum` and `C_ps_derivable`; its integral around
+   the circle is `0` (`Ccircle_integral_disc`).
+5. The inner half past its first term has a primitive outside the circle of
+   radius `sigma` (L5): `-Σ_{j≥1} (b j / j) uʲ` with `u = 1 / (z - c)`,
+   whose coefficients are `ps_antideriv_coef b`. So its integral around the
+   circle is `0` (`path_integral_primitive_closed`). This is
+   `principal_series`' argument with a series bounded at one radius in place
+   of an entire one.
+6. F2 (L6): on the circle `f` is the outer half, plus `b 0 / (z - c)`, plus
+   the derivative of step 5; the middle term integrates to `2πi b 0`
+   (`Ccircle_integral_inv`).
+7. F3 (L7): `f w (w - c)ᵏ` has the Laurent sum shifted up `k` times, whose
+   `b 0` is `b k`; `f w / (w - c)ᵏ⁺¹` has the sum shifted down `k + 1`
+   times, whose `b 0` is `a k`. Apply step 6.
+8. F1 (L8): two series with the same sum have the same integrals;
+   `C_has_integral_unique` and `two_pi_i_neq_0` give equal coefficients.
+
+**Lemmas in build order.**
+
+L1. A Laurent series `(a, b)` about `c` has the sum `v` at `z`. `laurent`
+concludes it.
+
+```coq
+Definition IsLaurentSum (a b : nat -> C) (c z v : C) : Type
+  := {s1 : C & {s2 : C & (C_infinite_sum (C_ps_term a (z - c)) s1
+       * C_infinite_sum (C_ps_term b (/ (z - c))) s2
+       * (/ (z - c) * s2 + s1 = v)%hierarchy)%type}}.
+
+Example islaurentsum_laurent `{ExcludedMiddle} (f f' : C -> C) (c : C) (R1 R2 r : R) (h0 : 0 ≤ R1)
+  (h1 : R1 < r) (h2 : r < R2) (hf : holomorphic_on (Cannulus c R1 R2) f f') (a b : nat -> C)
+  (ha : forall k, has_path_integral (fun w => f w / npow (w - c) (S k)) (Ccircle c r)
+          (Ccircle' r) 0 (2 * pi) (C_of_R (2 * pi) * Ci * a k))
+  (hb : forall k, has_path_integral (fun w => f w * npow (w - c) k) (Ccircle c r)
+          (Ccircle' r) 0 (2 * pi) (C_of_R (2 * pi) * Ci * b k))
+  (z : C) (hz : Cannulus c R1 R2 z)
+  : IsLaurentSum a b c z (f z)
+  := laurent f f' c R1 R2 r h0 h1 h2 hf a b ha hb z hz.
+```
+
+L2. The coefficients of `(z - c) f` and of `f / (z - c)`.
+
+```coq
+Definition laurent_up_a (a b : nat -> C) (k : nat) : C
+  := match k with
+     | O => b 0%nat
+     | S j => a j
+     end.
+
+Definition laurent_up_b (b : nat -> C) (k : nat) : C := b (S k).
+Definition laurent_down_a (a : nat -> C) (k : nat) : C := a (S k).
+
+Definition laurent_down_b (a b : nat -> C) (k : nat) : C
+  := match k with
+     | O => a 0%nat
+     | S j => b j
+     end.
+
+Example laurent_up_a_0 (a b : nat -> C) : laurent_up_a a b 0 = b 0%nat := idpath.
+Example laurent_down_b_0 (a b : nat -> C) : laurent_down_b a b 0 = a 0%nat := idpath.
+
+Example laurent_down_up_a (a b : nat -> C) (k : nat)
+  : laurent_down_a (laurent_up_a a b) k = a k := idpath.
+
+Example laurent_up_down_b (a b : nat -> C) (k : nat)
+  : laurent_up_b (laurent_down_b a b) k = b k := idpath.
+
+Lemma islaurentsum_up (a b : nat -> C) (c z v : C) (n : z - c <> 0) (h : IsLaurentSum a b c z v)
+  : IsLaurentSum (laurent_up_a a b) (laurent_up_b b) c z ((z - c) * v).
+
+Lemma islaurentsum_down (a b : nat -> C) (c z v : C) (n : z - c <> 0)
+  (h : IsLaurentSum a b c z v)
+  : IsLaurentSum (laurent_down_a a) (laurent_down_b a b) c z (v / (z - c)).
+```
+
+L3. A power series bounded at `r` has a sum on the disc of radius `r` that
+is holomorphic there.
+
+```coq
+Lemma C_ps_holomorphic (a : nat -> C) (r : R) (hb : ps_bounded (fun k => Cmod (a k)) r) (c : C)
+  : {S : C -> C & {S' : C -> C & (holomorphic_on (Cdisc c r) S S'
+       * (forall z, Cmod (z - c) < r -> C_infinite_sum (C_ps_term a (z - c)) (S z)))%type}}.
+```
+
+L4. The two halves are bounded: `a` at every `rho < R₂`, `b` at `1 / sigma`
+for every `sigma > R₁`. In a section with `` `{ExcludedMiddle} ``, as are
+L5–L8.
+
+```coq
+Lemma laurent_outer_bounded (a b : nat -> C) (c : C) (R1 R2 rho : R) (h0 : 0 ≤ R1)
+  (h1 : R1 < rho) (h2 : rho < R2) (f : C -> C)
+  (hs : forall z, Cannulus c R1 R2 z -> IsLaurentSum a b c z (f z))
+  : ps_bounded (fun k => Cmod (a k)) rho.
+
+Lemma laurent_inner_bounded (a b : nat -> C) (c : C) (R1 R2 sigma : R) (h0 : 0 ≤ R1)
+  (h1 : R1 < sigma) (h2 : sigma < R2) (f : C -> C)
+  (hs : forall z, Cannulus c R1 R2 z -> IsLaurentSum a b c z (f z))
+  : ps_bounded (fun k => Cmod (b k)) (/ sigma).
+```
+
+L5. Outside the circle of radius `sigma`, the inner half less its first
+term, `s / (z - c) - b 0 / (z - c)`, is a derivative.
+
+```coq
+Lemma laurent_tail_primitive (b : nat -> C) (sigma : R) (hs : 0 < sigma)
+  (hb : ps_bounded (fun k => Cmod (b k)) (/ sigma)) (c : C)
+  : {Q : C -> C & forall z s, sigma < Cmod (z - c)
+      -> C_infinite_sum (C_ps_term b (/ (z - c))) s
+      -> C_derivable_pt_lim Q z (/ (z - c) * s - b 0%nat / (z - c))}.
+```
+
+L6. F2: the integral of the sum around a circle of the annulus is
+`2πi b 0`.
+
+```coq
+Theorem laurent_integral (a b : nat -> C) (c : C) (R1 R2 r : R) (h0 : 0 ≤ R1) (h1 : R1 < r)
+  (h2 : r < R2) (f : C -> C)
+  (hs : forall z, Cannulus c R1 R2 z -> IsLaurentSum a b c z (f z))
+  : has_path_integral f (Ccircle c r) (Ccircle' r) 0 (2 * pi)
+      (C_of_R (2 * pi) * Ci * b 0%nat).
+```
+
+L7. F3: the coefficients are the integrals of Theorem 8.3.5.
+
+```coq
+Theorem laurent_coef_inner (a b : nat -> C) (c : C) (R1 R2 r : R) (h0 : 0 ≤ R1) (h1 : R1 < r)
+  (h2 : r < R2) (f : C -> C)
+  (hs : forall z, Cannulus c R1 R2 z -> IsLaurentSum a b c z (f z)) (k : nat)
+  : has_path_integral (fun w => f w * npow (w - c) k) (Ccircle c r) (Ccircle' r) 0 (2 * pi)
+      (C_of_R (2 * pi) * Ci * b k).
+
+Theorem laurent_coef_outer (a b : nat -> C) (c : C) (R1 R2 r : R) (h0 : 0 ≤ R1) (h1 : R1 < r)
+  (h2 : r < R2) (f : C -> C)
+  (hs : forall z, Cannulus c R1 R2 z -> IsLaurentSum a b c z (f z)) (k : nat)
+  : has_path_integral (fun w => f w / npow (w - c) (S k)) (Ccircle c r) (Ccircle' r)
+      0 (2 * pi) (C_of_R (2 * pi) * Ci * a k).
+```
+
+L8. F1: two Laurent series with the same sum on an annulus have the same
+coefficients.
+
+```coq
+Theorem laurent_unique (a b a2 b2 : nat -> C) (c : C) (R1 R2 : R) (h0 : 0 ≤ R1)
+  (h12 : R1 < R2) (f : C -> C)
+  (hs : forall z, Cannulus c R1 R2 z -> IsLaurentSum a b c z (f z))
+  (hs2 : forall z, Cannulus c R1 R2 z -> IsLaurentSum a2 b2 c z (f z))
+  : ((forall k, a k = a2 k) * (forall k, b k = b2 k))%type.
+```
+
+Tests. The four shift examples are by `idpath`. By hand, for
+`f z = 1 / (z - c)`, with `a = 0` and `b = (1, 0, 0, ...)`: L6 gives `2πi`,
+which is `Ccircle_integral_inv`; L7 gives `∫ (w - c)ᵏ⁻¹ dw = 2πi b k`, which
+is `2πi` for `k = 0` and `0` after, and `∫ (w - c)⁻ᵏ⁻² dw = 0 = 2πi a k`.
+The shift down was checked on the sums: with `x = z - c` and `u = 1 / x`,
+`u (a₀ + u s2) + (s1 - a₀) u = u (u s2 + s1)`.
+
+**Already in Quince.**
+
+- `Complex/CLaurent`: `laurent`, `Cannulus_sub_neq`, `npow_sub_deriv`;
+  `Complex/CAnnulus`: `Cannulus`, `Cannulus_circle`, `Cannulus_ball`.
+- `Analysis/ComplexPowerSeries`: `C_ps_term`, `C_ps_cv_bounded`;
+  `Analysis/ComplexSeries.C_infinite_sum_unique`;
+  `Analysis/ComplexModulus.Cmod_inv`; `Complex/CPsIdentity`: `Csum_ps_shift`,
+  `C_ps_sum`, `Cmod_radial`.
+- `Complex/CAnalyticDeriv.C_ps_deriv_sum` and
+  `Complex/CPowerDerivative.C_ps_derivable`, for L3.
+- `Complex/CPrincipalSeries`: `ps_antideriv_coef`, `ps_antideriv_deriv`,
+  `Cmod_antideriv_le`, `C_ps_first_term`, `C_derivable_inv_comp` (stated for
+  an entire outer map; L5 needs it on a disc), and `principal_series`, the
+  model for L5.
+- `Complex/CResidue.Ccircle_integral_disc`;
+  `Complex/CCircle.Ccircle_integral_inv`;
+  `Complex/CPathPrimitive.path_integral_primitive_closed`;
+  `Complex/CPathIntegral.path_integral_linear`;
+  `Complex/CArgument.Ccircle_integral_ext`;
+  `Complex/CIntegral.C_has_integral_unique`;
+  `Complex/CCoefficient.two_pi_i_neq_0`.
+- What Quince lacks: a name for the sum of a Laurent series (L1), and every
+  statement about a series that is given, not built from integrals.
+
+**Obstacles.**
+
+- The row says "over (a) and Liouville (a)". The route above does not use
+  Liouville; it uses `C_ps_derivable` and `CPrincipalSeries`, which are
+  present. A route through Liouville is possible (for the difference of the
+  two series, glue the outer half and minus the inner half into a bounded
+  entire function), but it needs L3, L4 and the holomorphy of the inner
+  half, and it gives only F1, not F3.
+- `ExcludedMiddle` enters through the integrals along the circle and
+  `Ccircle_integral_disc`. L1–L3 need none.
+- `h0 : 0 ≤ R1` keeps `c` out of the annulus, as in `laurent`.
+- L3 is close to `C_ps_disc_holomorphic` in the hint for "Holomorphic
+  functions (b2)", which takes the sum on the disc
+  as given. L3 builds the sum from the bound, since here the series is known
+  to converge only on the annulus. If that lemma lands first, L3 is its
+  corollary through `C_ps_sum`.
+- `IsLaurentSum` is data: `s1` and `s2` are determined
+  (`C_infinite_sum_unique`), so nothing is chosen.
+
+**Split.**
+
+- (a2.1) Laurent sums and the two halves: L1–L5. Beck, Theorem 8.3.5
+  (pp. 129–130) for the shape.
+- (a2.2) The integral, the coefficients and uniqueness: L6–L8. Beck,
+  Corollaries 8.3.7 and 8.3.9 (p. 131), Theorem 8.3.5 (p. 130).
+
+**Faults in the source.** Corollary 8.3.9 (p. 131) omits "positively
+oriented": for the unit circle traversed clockwise and `f = 1 / z` the
+integral is `-2πi`, not `2πi c₋₁`. Section 9.2 restates the corollary with
+the hypothesis (pp. 143–144). Checked on the rendered p. 131 and in the text
+of pp. 143–144; the counterexample by hand.
+
+**Checked against.** Beck, edition 1.6, pp. 130–131 (rendered pages), pp.
+129–130, 143–144 (page text). The Quince declarations named were found by
+`git grep` at `2c4ebfcd`, and the statements typecheck there, with their
+proofs `Admitted` unless a proof is shown, in a scratch file outside the
+repository.
+
+## Laurent series (b2)
+
+Beck states this row and "Laurent series (c3)" along a positively oriented simple closed path that is homotopic to `0` in a region. Quince has no homotopy of paths, no inside of a closed path and no orientation (see Obstacles). Both rows get two forms that need none of them: on a circle, and along any closed piecewise C¹ path in a disc, with the integral of `1 / (z - p)` along the path written into the statement in place of "`p` is inside the positively oriented path".
+
+Blocked in the form the row states; two smaller forms are ready. Laurent
+series (b) and (d) landed as `Complex/CResidueTheorem`:
+`residue_theorem_circle` is the residue theorem on a circle, for a given
+list of distinct singularities inside it and none elsewhere in a larger
+disc.
+
+**Statements.** Beck et al., edition 1.6.
+
+- F1. Theorem 9.2.2 (p. 144): for `f` holomorphic in a region `G` except for
+  isolated singularities, and `γ` a positively oriented, simple, closed,
+  piecewise smooth path that avoids the singularities, with `γ ∼_G 0`, there
+  are only finitely many singularities inside `γ`, and
+  `∫_γ f = 2πi Σₖ Res_{z=zₖ}(f(z))`, the sum over the singularities inside
+  `γ`. The proof (p. 144) gets finiteness from Exercise 9.4.22 (p. 152) and
+  the formula from a subdivision of `γ` shown in Figure 9.2.3.
+- F2. Corollary 8.3.9 (p. 131): for `f` holomorphic in an annulus with
+  Laurent series `Σ cₖ (z - z₀)ᵏ`, and `γ` a simple closed piecewise smooth
+  path in the annulus with `z₀` inside, `∫_γ f = 2πi c₋₁`.
+- The notions these use: `γ₀ ∼_G γ₁`, a continuous `h : [0, 1]² → G` with
+  `h(t, 0) = γ₀(t)`, `h(t, 1) = γ₁(t)`, `h(0, s) = h(1, s)` (Definition
+  4.3.1, p. 67); `γ ∼_G 0` (Definition 4.3.6, p. 70); Cauchy's theorem for
+  homotopic paths (Theorem 4.3.4, p. 68), of which Beck says on p. 69 that
+  the full proof is beyond the book and proves a case with extra smoothness;
+  the inside of a simple closed path, by the Jordan curve theorem, which the
+  book assumes (p. 73); positive orientation (Definition 4.4.4, p. 73).
+
+**What is missing.** Three notions, none in Quince and none in a row:
+
+1. Homotopy of closed paths in a subset of `C`, and Cauchy's theorem for it.
+   `git grep -i homotop` over `theories/Complex`, `Topology` and `Analysis`
+   finds only file headers: six under `Complex/` that say Beck uses homotopic
+   paths and the file does not, and one in `Analysis/RadialIntegral` about
+   the homotopy operator of the Poincaré lemma, which is a different thing.
+   `CCircleRadius` proves the one case used so far, two circles in an
+   annulus, by differentiating under the integral.
+2. The inside of a simple closed path. Beck assumes the Jordan curve theorem.
+3. Positive orientation, which Beck defines by "its inside is on the left".
+
+This hint does not propose homotopy. The forms below avoid all three.
+
+- F3. On a circle, with the singularities a set and not a list: if the
+  singular set has no accumulation point in the disc of radius `R0` and
+  misses the circle of radius `r < R0`, then finitely many of its points are
+  inside the circle and the integral is `2πi` times the sum of their
+  residues. Singularities between the circle and the edge of the disc are
+  allowed. This is F1 for `γ` a circle, finiteness included.
+- F4. Along any closed piecewise C¹ path in a disc that avoids a list of
+  distinct singularities: `∫_γ f = Σ_p res(p) · ∫_γ dz / (z - p)`. For a
+  positively oriented simple closed path, `∫_γ dz / (z - p)` is `2πi` for
+  `p` inside and `0` for `p` outside, which is F1's formula; F4 states the
+  integral instead of assuming those two facts. Singularities the path does
+  not wind around are allowed and contribute `0`.
+- F2 on a circle is Laurent series (a2) L6, `laurent_integral`. With
+  `IsResidue`, which is the integral around small circles, it says the
+  residue at `c` is the coefficient `b 0` of any Laurent series on a
+  punctured disc about `c`.
+
+**Route.**
+
+1. F3 (L1, L2). The points of the set in a closed disc of radius between
+   `r` and `R0` lie in a finite list, by `Cdisc_cover` with one ball about
+   each point of the closed disc that holds at most that point of the set;
+   this is `zeros_finite`'s argument. `radius_gap` gives a radius `r' > r`
+   with no listed point of modulus in `(r, r')`, and the hypothesis `hcirc`
+   excludes the circle itself. Filter the list by membership and modulus
+   (`ExcludedMiddle`), remove repetitions, and apply
+   `residue_theorem_circle` on the disc of radius `r'`.
+2. F4 (L3–L5). `IsPrincipalPart p P a` records the integrals of `P` around
+   circles only. Add what `principal_series` proves on the way and does not
+   export: `P z - a / (z - p)` is a derivative off `p` (L3, L4). Then
+   `∫_γ P = a · ∫_γ dz / (z - p)` for any closed path off `p`, by
+   `path_integral_primitive_closed`. The induction of `residue_aux` goes
+   through with circles replaced by `γ`: take the singularities away one at
+   a time with `pole_removed`, and finish with `cauchy_disc`.
+
+**Lemmas in build order.**
+
+L1. A set with no accumulation point in a disc has finitely many points in
+a smaller closed disc. In a section with `` `{Funext} `` and
+`` `{ExcludedMiddle} ``, as are L2–L5.
+
+```coq
+Definition Cdiscrete_in (c : C) (R0 : R) (S : C -> HProp) : Type
+  := forall z, Cdisc c R0 z
+     -> merely {rho : R & ((0 < rho) * (forall w, S w -> Cmod (w - z) < rho -> w = z))%type}.
+
+Theorem singularities_finite (c : C) (R0 r : R) (hrR : r < R0) (S : C -> HProp)
+  (hS : Cdiscrete_in c R0 S)
+  : merely {L : list C & forall z, Cmod (z - c) ≤ r -> S z -> merely (InList z L)}.
+```
+
+L2. F3.
+
+```coq
+Theorem residue_theorem_circle_isolated (f f' : C -> C) (c : C) (R0 r : R) (hr : 0 < r)
+  (hrR : r < R0) (S : C -> HProp) (hS : Cdiscrete_in c R0 S)
+  (hf : forall z, Cdisc c R0 z -> (S z -> Empty) -> C_derivable_pt_lim f z (f' z))
+  (hcirc : forall z, Cmod (z - c) = r -> S z -> Empty)
+  (res : C -> C) (hres : forall p, S p -> Cmod (p - c) < r -> IsResidue f p (res p))
+  : merely {ps : list C & (list_nodup ps
+       * (forall p, InList p ps -> S p * (Cmod (p - c) < r))
+       * (forall p, S p -> Cmod (p - c) < r -> InList p ps)
+       * has_path_integral f (Ccircle c r) (Ccircle' r) 0 (2 * pi)
+           (C_of_R (2 * pi) * Ci * fold_right (fun p s => res p + s) 0 ps)%hierarchy)%type}.
+```
+
+L3. Past its first term a principal part is a derivative off its point.
+
+```coq
+Definition IsPrincipalPrimitive (p : C) (P : C -> C) (a : C) : Type
+  := {Q : C -> C & forall z, z <> p -> C_derivable_pt_lim Q z (P z - a / (z - p))}.
+
+Example isprincipalprimitive_inv (p : C) : IsPrincipalPrimitive p (fun z => / (z - p)) 1.
+```
+
+L4. `isolated_split` with that added.
+
+```coq
+Theorem isolated_split_primitive (f : C -> C) (p : C) (rho : R) (prho : 0 < rho)
+  (hf : forall z, Cdisc p rho z -> z <> p -> {l : C & C_derivable_pt_lim f z l})
+  : {P : C -> C & {a : C & {h : C -> C & {s : R & ((0 < s)
+      * IsPrincipalPart p P a * IsPrincipalPrimitive p P a
+      * (forall z, Cdisc p s z -> {l : C & C_derivable_pt_lim h z l})
+      * (forall z, Cdisc p s z -> z <> p -> (f z = P z + h z)%hierarchy))%type}}}}.
+```
+
+L5. F4.
+
+```coq
+Theorem residue_theorem_path (f f' : C -> C) (c : C) (R0 : R) (ps : list C) (res wind : C -> C)
+  (hd : list_nodup ps) (hin : forall p, InList p ps -> Cdisc c R0 p)
+  (hf : forall z, Cdisc c R0 z -> (forall p, InList p ps -> z <> p)
+        -> C_derivable_pt_lim f z (f' z))
+  (hres : forall p, InList p ps -> IsResidue f p (res p))
+  (g g' : R -> C) (a b : R) (ts : list R) (hg : IsPiecewiseC1 g g' a ts b) (hcl : g b = g a)
+  (hgin : forall t, a ≤ t -> t ≤ b -> Cdisc c R0 (g t))
+  (hoff : forall t p, a ≤ t -> t ≤ b -> InList p ps -> g t <> p)
+  (hw : forall p, InList p ps -> has_path_integral (fun z => / (z - p)) g g' a b (wind p))
+  : has_path_integral f g g' a b (fold_right (fun p s => res p * wind p + s) 0 ps).
+```
+
+Tests done by hand. L5 with `γ` the circle `Ccircle c r` and every `p`
+inside: `wind p = 2πi` by `winding_circle`, and the value is
+`residue_theorem_circle`'s with the factor moved inside the sum. With a `p`
+outside the circle, `Ccircle_inv_outside` gives `wind p = 0`. L3's example:
+`P z = 1 / (z - p)` and `a = 1` leave `0`, with primitive the zero map.
+`residue_theorem_circle` needs distinct singularities, since a repeated one
+counts twice; L2 and L5 keep `list_nodup`.
+
+**Already in Quince.**
+
+- `Complex/CResidueTheorem`: `residue_theorem_circle`, `residue_aux`,
+  `list_isolated`.
+- `Complex/CResidue`: `IsResidue`, `IsPole`, `residue_coefficient`,
+  `Ccircle_integral_disc`.
+- `Complex/CPrincipalPart`: `IsPrincipalPart`, `isprincipalpart_power`,
+  `Cinv_npow_primitive`, `pole_split`; `Complex/CPrincipalSeries`:
+  `principal_series`; `Complex/CIsolatedSplit`: `isolated_split`,
+  `split_residue`, `isolated_has_residue`; `Complex/CPoleRemoved`:
+  `pole_removed`, `pole_removed_at_deriv`, `pole_removed_off_deriv`,
+  `pole_removed_residue`.
+- `Complex/CDiscPrimitive.cauchy_disc`: the integral round every closed
+  piecewise C¹ path in a disc is zero.
+  `Complex/CPathPrimitive.path_integral_primitive_closed`.
+- `Complex/CDiscCompact.Cdisc_cover`; `Complex/CZerosFactor`: `radius_gap`,
+  `zeros_finite`; `Complex/CWinding`: `winding_circle`;
+  `Complex/CLaurent.Ccircle_inv_outside`.
+- `Complex/CPath.IsPiecewiseC1`; `Combinatorics/ListNoDup.list_nodup`.
+
+**Obstacles.**
+
+- The path form of F1 and F2 is blocked on homotopy of paths, the Jordan
+  curve theorem and orientation. The first could be a row of section 25
+  (Beck's own proof of Theorem 4.3.4 is partial); the second is a far
+  target of topology. Neither is proposed here.
+- F4 is on a disc because `cauchy_disc` is. When the star-shaped rows land,
+  the same proof gives F4 on a star-shaped open set, from `cauchy_star` of
+  the hint for "Cauchy's theorem for a disc (a3)".
+- L2's set is `C -> HProp`, so that `ExcludedMiddle` decides membership when
+  the list is filtered.
+- `residue_theorem_circle`'s proof uses `IsPrincipalPart`'s two circle
+  clauses; L4 keeps both and adds the primitive, so no present proof changes.
+- `Funext` is in the section because `CDiscCompact`'s section, which holds
+  `Cdisc_cover`, has it.
+
+**Split.**
+
+- (b2.1) F3: L1, L2. Beck, Theorem 9.2.2 (p. 144), Exercise 9.4.22
+  (p. 152). Ready.
+- (b2.2) F4: L3–L5. Beck, Theorem 9.2.2 (p. 144). Ready.
+- (b2.3) F1 and F2 along a simple closed path homotopic to `0`. Beck,
+  Definitions 4.3.1 (p. 67), 4.3.6 (p. 70), 4.4.4 (p. 73), Theorem 4.3.4
+  (p. 68), Corollary 8.3.9 (p. 131), Theorem 9.2.2 (p. 144). Blocked: far
+  target.
+
+**Faults in the source.** Corollary 8.3.9 omits "positively oriented"; see
+Laurent series (a2). A gap, not a fault: the proof of Theorem 9.2.2
+describes Figure 9.2.3 and does not construct the subdivision of `γ` or the
+homotopies to the small circles. Read on the rendered p. 144.
+
+**Checked against.** Beck, edition 1.6, pp. 131, 144 (rendered pages), pp.
+67–70, 73, 152 (page text). The Quince declarations named were found by `git
+grep` at `2c4ebfcd`, and the statements typecheck there, with their proofs
+`Admitted` unless a proof is shown, in a scratch file outside the
+repository.
+
 ## Laurent series (c) and (d): the argument principle and Rouché's theorem; essential singularities
 
 Laurent series (a) landed on 2026-11-06 (`Complex/CCircleRadius`,
@@ -2595,3 +3868,240 @@ Theorem rouche_integral (f f' g g' : C -> C) (c : C) (R0 r : R) (hr : 0 < r) (hr
 **Checked against.** Beck et al., edition 1.6, p. 144 (rendered on 2026-11-06), pp. 148–149
 (rendered); Li and Paulson, ITP 2016, pp. 2–5, 9–10, 14 (text); the
 statements typechecked at `05b6a89`.
+
+## Laurent series (c3)
+
+Laurent series (c1) and (c2) landed as `Complex/CArgument`, `CRouche` and
+`CZerosFactor`: the argument principle on a circle for a function with no
+poles (`argument_principle_circle`, `zero_count_integral`), and Rouché's
+theorem on a circle (`rouche_integral`, `rouche_circle`). This row is the
+poles, and paths other than circles.
+
+**Statements.** Beck et al., edition 1.6.
+
+- F1. Theorem 9.3.2 (p. 148): for `f` meromorphic in a region `G`
+  (holomorphic except for poles, Definition 9.3.1, p. 148) and `γ` a
+  positively oriented, simple, closed, piecewise smooth path that does not
+  pass through any zero or pole of `f`, with `γ ∼_G 0`,
+  `(1/2πi) ∫_γ f'/f = Z(f, γ) - P(f, γ)`: the zeros inside `γ` counted
+  according to multiplicity, less the poles inside `γ` counted according to
+  order. The proof (p. 148) writes
+  `f'/f = Σ nⱼ/(z - zⱼ) - Σ mₖ/(z - pₖ) + g'/g` by (9.1) and (9.2) (p. 147),
+  with `g` holomorphic and never zero; (9.2) is Exercise 9.4.18 (p. 152).
+- F2. Theorem 9.3.3 (p. 149), Rouché: for `f` and `g` holomorphic in a
+  region `G` and `γ` as above with `|f(z)| > |g(z)|` for all `z ∈ γ`,
+  `Z(f + g, γ) = Z(f, γ)`.
+
+The path forms are blocked as Laurent series (b2) is, on homotopy, the
+inside of a path and orientation. What is ready:
+
+- F1 on a circle, with poles (L3–L5).
+- F3. Rouché's equality of integrals along any closed piecewise C¹ path:
+  `|g| < |f|` on the path gives `∫_γ (f + g)'/(f + g) = ∫_γ f'/f` (L6). No
+  disc, no region and no homotopy enter.
+- F4. The argument principle along a closed piecewise C¹ path in a disc:
+  `∫_γ f'/f = Σ_{zeros} ∫_γ dz/(z - a) - Σ_{poles} ∫_γ dz/(z - p)`, zeros and
+  poles listed with repetition (L7). For a positively oriented simple closed
+  path each integral is `2πi` or `0`, which is F1.
+
+**Route.**
+
+1. F1 for a given factorization (L3). Beck's proof is complete for this
+   step and a session can follow it: with `f = (Π (z - aⱼ)) / (Π (z - pₖ)) g`
+   off the poles, `f'/f` on the circle is
+   `zero_poly_deriv zs / zero_poly_fun zs - zero_poly_deriv ps /
+   zero_poly_fun ps + g'/g`, by `log_deriv_mult` twice; `zero_poly_log`
+   integrates the first two and `Ccircle_integral_disc` the third. It is
+   `argument_principle_circle`'s proof with one more term.
+2. The factorization exists (L4). Multiply `f` by `Π (z - p)^{ord p}` and
+   fill in the values at the poles, as `pole_removed` fills in one value:
+   the product `F` is holomorphic on the disc, and not zero at the poles,
+   since each pole has exact order (L1). `zeros_factor` factors `F`, and
+   its zeros are not poles. `zero_poly_npow` turns the powers into a list
+   with repetition.
+3. F3 (L6). `rouche_integral`'s proof integrates the derivative of
+   `L (1 + g/f)` along the circle, with `L` the primitive of `1 / w` on the
+   disc about `1` (`log_primitive`, `rouche_point`). It uses the circle only
+   as a closed piecewise C¹ path, so the same proof runs along any such
+   path, by `path_integral_primitive_closed`.
+4. F4 (L7): step 1 with the circle replaced by `γ`; `cauchy_disc`
+   integrates `g'/g`, and the integrals of `1 / (z - a)` are the
+   hypotheses.
+
+**Lemmas in build order.**
+
+L1. A pole of exact order `m`: `IsPole` with `g p ≠ 0`.
+
+```coq
+Definition IsPoleOrder (f : C -> C) (p : C) (m : nat) : Type
+  := {g : C -> C & {g' : C -> C & {rho : R & ((0 < rho) * holomorphic_on (Cdisc p rho) g g'
+       * (g p <> 0)
+       * (forall z, Cdisc p rho z -> z <> p -> f z = g z / npow (z - p) m))%type}}}.
+```
+
+L2. `f` has `n` zeros and `m` poles inside the circle, counted by
+repetition, and no zero that is a pole.
+
+```coq
+Definition IsZeroPoleCount (f : C -> C) (c : C) (r : R) (n m : nat) : Type
+  := merely {zs : list C & {ps : list C & {r' : R & {g : C -> C & {g' : C -> C &
+       ((r < r') * (length zs = n) * (length ps = m)
+        * (forall a, InList a zs -> Cmod (a - c) < r)
+        * (forall p, InList p ps -> Cmod (p - c) < r)
+        * (forall a, InList a zs -> InList a ps -> Empty)
+        * holomorphic_on (Cdisc c r') g g' * (forall z, Cdisc c r' z -> g z <> 0)
+        * (forall z, Cdisc c r' z -> (forall p, InList p ps -> z <> p)
+           -> f z = (zero_poly_fun zs z / zero_poly_fun ps z * g z)%hierarchy))%type}}}}}.
+```
+
+L3. F1 on a circle for a given factorization. In a section with
+`` `{Funext} `` and `` `{ExcludedMiddle} ``, as are L4–L7.
+
+```coq
+Theorem argument_principle_poles (g g' : C -> C) (c : C) (R0 r : R) (hr : 0 < r) (hrR : r < R0)
+  (hg : holomorphic_on (Cdisc c R0) g g') (hg0 : forall z, Cdisc c R0 z -> g z <> 0)
+  (zs ps : list C) (hzs : forall a, InList a zs -> Cmod (a - c) < r)
+  (hps : forall p, InList p ps -> Cmod (p - c) < r) (f f' : C -> C)
+  (hf : forall z, Cdisc c R0 z -> (forall p, InList p ps -> z <> p)
+        -> f z = zero_poly_fun zs z / zero_poly_fun ps z * g z)
+  (hf' : forall z, Cdisc c R0 z -> (forall p, InList p ps -> z <> p)
+         -> C_derivable_pt_lim f z (f' z))
+  : has_path_integral (fun z => f' z / f z) (Ccircle c r) (Ccircle' r) 0 (2 * pi)
+      (C_of_R (2 * pi) * Ci * (C_of_R (INR (length zs)) - C_of_R (INR (length ps)))).
+```
+
+L4. The factorization exists for a function with a list of poles of given
+orders inside the circle and no zero on it.
+
+```coq
+Theorem zeros_poles_factor (f f' : C -> C) (c : C) (R0 r : R) (hr : 0 < r) (hrR : r < R0)
+  (ps : list C) (ord : C -> nat) (hd : list_nodup ps)
+  (hin : forall p, InList p ps -> Cmod (p - c) < r)
+  (hf : forall z, Cdisc c R0 z -> (forall p, InList p ps -> z <> p)
+        -> C_derivable_pt_lim f z (f' z))
+  (hpole : forall p, InList p ps -> IsPoleOrder f p (ord p))
+  (hcirc : forall z, Cmod (z - c) = r -> f z <> 0)
+  : merely {n : nat
+      & IsZeroPoleCount f c r n (fold_right (fun p s => nat_add (ord p) s) 0%nat ps)}.
+```
+
+L5. F1 on a circle: the integral of `f'/f` is `2πi (n - m)`.
+
+```coq
+Theorem zero_pole_count_integral (f f' : C -> C) (c : C) (R0 r : R) (hr : 0 < r)
+  (hrR : r < R0) (ps : list C) (hps : forall p, InList p ps -> Cmod (p - c) < r)
+  (hf : forall z, Cdisc c R0 z -> (forall p, InList p ps -> z <> p)
+        -> C_derivable_pt_lim f z (f' z))
+  (n m : nat) (hn : IsZeroPoleCount f c r n m)
+  : merely (has_path_integral (fun z => f' z / f z) (Ccircle c r) (Ccircle' r) 0 (2 * pi)
+              (C_of_R (2 * pi) * Ci * (C_of_R (INR n) - C_of_R (INR m)))).
+```
+
+L6. F3.
+
+```coq
+Theorem rouche_integral_path (f f' g g' : C -> C) (ga ga' : R -> C) (a b : R) (ts : list R)
+  (hga : IsPiecewiseC1 ga ga' a ts b) (hcl : ga b = ga a)
+  (hf : forall t, a ≤ t -> t ≤ b -> C_derivable_pt_lim f (ga t) (f' (ga t)))
+  (hg : forall t, a ≤ t -> t ≤ b -> C_derivable_pt_lim g (ga t) (g' (ga t)))
+  (cf : forall t, a ≤ t -> t ≤ b -> C_continuous_at f' (ga t))
+  (cg : forall t, a ≤ t -> t ≤ b -> C_continuous_at g' (ga t))
+  (hlt : forall t, a ≤ t -> t ≤ b -> Cmod (g (ga t)) < Cmod (f (ga t))) (I : C)
+  (hI : has_path_integral (fun z => f' z / f z) ga ga' a b I)
+  : has_path_integral (fun z => (f' z + g' z) / (f z + g z)) ga ga' a b I.
+```
+
+L7. F4.
+
+```coq
+Theorem argument_principle_path (g g' : C -> C) (c : C) (R0 : R)
+  (hg : holomorphic_on (Cdisc c R0) g g') (hg0 : forall z, Cdisc c R0 z -> g z <> 0)
+  (zs ps : list C) (f f' : C -> C)
+  (hf : forall z, Cdisc c R0 z -> (forall p, InList p ps -> z <> p)
+        -> f z = zero_poly_fun zs z / zero_poly_fun ps z * g z)
+  (hf' : forall z, Cdisc c R0 z -> (forall p, InList p ps -> z <> p)
+         -> C_derivable_pt_lim f z (f' z))
+  (ga ga' : R -> C) (a b : R) (ts : list R) (hga : IsPiecewiseC1 ga ga' a ts b)
+  (hcl : ga b = ga a) (hin : forall t, a ≤ t -> t ≤ b -> Cdisc c R0 (ga t))
+  (hoffz : forall t q, a ≤ t -> t ≤ b -> InList q zs -> ga t <> q)
+  (hoffp : forall t q, a ≤ t -> t ≤ b -> InList q ps -> ga t <> q)
+  (wind : C -> C)
+  (hwz : forall q, InList q zs -> has_path_integral (fun z => / (z - q)) ga ga' a b (wind q))
+  (hwp : forall q, InList q ps -> has_path_integral (fun z => / (z - q)) ga ga' a b (wind q))
+  : has_path_integral (fun z => f' z / f z) ga ga' a b
+      (fold_right (fun q s => wind q + s) 0 zs - fold_right (fun q s => wind q + s) 0 ps).
+```
+
+L8. `1 / (z - c)` has no zero and one pole inside the unit circle about
+`c`.
+
+```coq
+Example zero_pole_count_inv (c : C) : IsZeroPoleCount (fun z => / (z - c)) c 1 0 1.
+```
+
+Tests done by hand. L3 for `f = 1 / (z - c)`, with `zs = nil`,
+`ps = c :: nil`, `g = 1`: `f'/f = -1 / (z - c)`, whose integral is `-2πi`,
+which is `2πi (0 - 1)`. L8 is the same factorization with `r' = 2`. L7 with
+`γ` a circle and all points inside gives L3's value. L6 with `γ` a circle is
+`rouche_integral`.
+
+**Already in Quince.**
+
+- `Complex/CArgument`: `zero_poly_fun`, `zero_poly_deriv`,
+  `zero_poly_derivable`, `zero_poly_neq`, `log_deriv_mult`, `zero_poly_log`,
+  `argument_principle_circle`, `winding_count_inj`, `Ccircle_integral_ext`.
+- `Complex/CRouche`: `log_primitive`, `rouche_ratio`, `rouche_nonzero`,
+  `rouche_point`, `rouche_algebra`, `rouche_integral`.
+- `Complex/CZerosFactor`: `IsZeroCount`, `zeros_factor`, `zero_poly_npow`,
+  `zero_count_integral`, `rouche_circle`; `Complex/CZeroOrder.zero_order`.
+- `Complex/CResidue`: `IsPole` (no condition `g p ≠ 0`, so no order),
+  `Ccircle_integral_disc`; `Complex/CPoleRemoved.pole_removed`.
+- `Complex/CDiscPrimitive.cauchy_disc`;
+  `Complex/CPathPrimitive.path_integral_primitive_closed`;
+  `Complex/CAnalyticDeriv.holomorphic_deriv_holomorphic`.
+
+**Obstacles.**
+
+- The row says "over (c1), (c2), (b2)". L1–L7 do not use (b2): the argument
+  principle integrates `1 / (z - a)` and `g'/g` directly, with no residue.
+  Only the blocked path form shares (b2)'s missing notions.
+- `Z - P` is a difference of naturals, written
+  `C_of_R (INR n) - C_of_R (INR m)`. `IsZeroPoleCount` asks that no zero be
+  a pole, so that `n` and `m` are Beck's counts and not only their
+  difference; L5 determines the difference, as `zero_count_unique`
+  determines `n` when there are no poles. That `n` and `m` are each
+  determined is not stated here.
+- Beck's Rouché is for holomorphic `f` and `g`. L6 asks only derivatives at
+  the path's points and continuity of `f'` and `g'` there, which
+  `holomorphic_deriv_holomorphic` gives on an open set.
+- L4's sum of orders is written with `nat_add`: under `hierarchy_scope`,
+  `(ord p + s)%nat` failed here with `Could not find an instance for
+  "Operations.Plus nat"` (`docs/process/pitfalls/notations.md`, the entry on
+  `Plus nat`).
+- L5 asks that the list `ps`, off which `f'` is the derivative of `f`, lie
+  inside the circle (`hps`), so that `f'` is the derivative at every point
+  of the circle.
+- `ExcludedMiddle` throughout; `Funext` because `CZerosFactor`'s section,
+  which holds `zeros_factor`, has it.
+
+**Split.**
+
+- (c3.1) Poles on a circle for a given factorization: L1–L3, L5, L8. Beck,
+  Definition 9.3.1 and Theorem 9.3.2 (p. 148), equations (9.1), (9.2)
+  (p. 147). Ready.
+- (c3.2) The factorization: L4. Beck, the proof of Theorem 9.3.2 (p. 148),
+  Exercise 9.4.18 (p. 152). Ready.
+- (c3.3) Closed paths: L6, L7. Beck, Theorems 9.3.2 and 9.3.3
+  (pp. 148–149). Ready.
+- (c3.4) Both theorems along a simple closed path homotopic to `0`, with
+  counts of the zeros inside. Blocked with Laurent series (b2.3): far
+  target.
+
+**Faults in the source.** None found. The proof of Theorem 9.3.2 leaves the
+finiteness of the zeros and poles inside `γ` to the reader (p. 148), as
+`CZerosFactor`'s header already records.
+
+**Checked against.** Beck, edition 1.6, pp. 147–149 (rendered pages), p. 152
+(page text). The Quince declarations named were found by `git grep` at
+`2c4ebfcd`, and the statements typecheck there, with their proofs `Admitted`
+unless a proof is shown, in a scratch file outside the repository.
