@@ -553,6 +553,582 @@ is from memory; Dieudonné's chapter titles (VIII "Differential
 calculus", X "Existence theorems") from Wikipedia's contents list, its
 sections not checked; the statements typechecked at `05b6a89`.
 
+## The mean value inequality (b1a)
+
+This section and the next three, to (b4a), continue "The mean value
+inequality"; the direct method's (e1a), (e2a) and (e2b) and Operators (b)
+follow later in this file. Works read for all eight: Wang, *Banach
+Calculus*, NTU lecture notes dated April 26, 2012, printed page = PDF
+page; Lebl, *Basic Analysis II*, version 6.3, printed page = PDF page;
+Schmidt, *Calculus of Variations*, Hamburg, version of March 9, 2020,
+and Garguichevich, Gariboldi, Marangunic and Pallara, *Direct Methods in
+the Calculus of Variations*, MAT Serie A 13 (2006), both printed page =
+PDF page − 2. "p." is the printed page. A statement shown inside a
+section takes that section's `Context` as hypotheses; a proof must use
+them all (`Admitted` statements drop unused section variables, so do
+not read the hypotheses off `About`).
+
+(b1) landed a bound form; this row asks for Wang's point form.
+
+**Statements.**
+
+- (F1) Wang (2012-04-26), 2.2.3, p. 7: for `f : U → F` with the segment
+  `xy` inside `U` and `f' (c)` existing at every `c` of the segment,
+  `|f (x) − f (y)| ≤ |f' (c)| |x − y|` for some `c` of the segment.
+  Wang's `|f' (c)|` is the operator norm, defined on p. 2. Wang gives two
+  proofs on p. 7: one through the integral of `f'`, for `f ∈ C¹ (U, F)`,
+  and one through a Hahn–Banach functional and the scalar mean value
+  theorem.
+- Form to prove (this hint's): `f : E → F` total, as in (b1)'s
+  `mean_value_ineq`, with a derivative `L z` at every point
+  `z = x + t (y − x)`, `t ∈ [0, 1]`. Then there is a `t ∈ [0, 1]`, given
+  as data, with `‖f y − f x‖ ≤ ‖L (x + t (y − x)) (y − x)‖` (F2). This is
+  sharper than Wang's, which follows by `op_norm_le` (F3). The order of
+  `x` and `y` is swapped against Wang's; the norms are equal.
+
+**Route.**
+
+1. (R1) The curve `g s = f (x + s (y − x))` has derivative
+   `s ↦ L (…) (s (y − x))` by `fderiv_segment`, so the theorem reduces to
+   curves `g : R → F` with derivatives `D t` on `[0, 1]`.
+2. (R2) Bisection. Let `K = ‖g 1 − g 0‖`. Halve `[u, v]` at `m` and keep
+   `[u, m]` if `K (m − u) ≤ ‖g m − g u‖`, else `[m, v]`. The triangle
+   inequality shows the kept half again satisfies
+   `K (length) ≤ ‖g (right) − g (left)‖`. `Rle_lt_dec` decides the
+   choice, so the intervals are data and no `ExcludedMiddle` enters. The
+   step follows `Analysis/MonotoneContinuity`'s `halve_step` and
+   `nested`.
+3. (R3) The `k`-th interval `[a k, b k]` has length `half_pow k`. Its
+   left ends rise and its right ends fall, so the least upper bound `c`
+   of the left ends (`completeness`, as in `MonotoneContinuity`) lies in
+   every interval.
+4. (R4) At `c`, take `ε` and the `δ` of `g`'s derivative, and `k` with
+   `half_pow k < δ` (`half_pow_small`). With `r = fremainder g c (D c)`,
+   `g (b k) − g (a k) = r (b k − c) − r (a k − c) + (b k − a k) D c 1`,
+   so `K (b k − a k) ≤ (ε + ‖D c 1‖) (b k − a k)`. Divide by the length;
+   since `ε` is arbitrary, `K ≤ ‖D c 1‖`.
+5. (R5) Back on the segment, `D c 1 = L (x + c (y − x)) (y − x)` by
+   `scalar_one`; F3 by `op_norm_le`.
+
+Tested by hand: `g t = t²` on `R`, so `K = 1`. At `m = 1/2`,
+`‖g m − g 0‖ = 1/4 < 1/2`, so `[1/2, 1]` is kept, and every later `c`
+satisfies `|g' (c)| = 2c ≥ 1 = K`.
+
+**Lemmas in build order.**
+
+(L1) the halving step and its interval sequence; (L2) the kept half
+keeps the increment bound and halves the length; (L3) the `k`-th length
+is `half_pow k`.
+
+```coq
+(* over a normed F *)
+Definition mvt_halve (g : R -> F) (K : R) (I : R * R) : R * R
+  := let u := fst I in let v := snd I in let m := (u + v) / 2 in
+     match Rle_lt_dec (K * (m - u)) (nF (g m - g u)) with
+     | inl _ => (u, m)
+     | inr _ => (m, v)
+     end.
+Definition mvt_nested (g : R -> F) (K : R) (k : nat) : R * R
+  := nat_iter k (mvt_halve g K) (0, 1).
+Example mvt_nested_zero (g : R -> F) (K : R) : mvt_nested g K 0 = (0, 1) := idpath.
+Lemma mvt_halve_spec (g : R -> F) (K : R) (I : R * R) (hI : fst I < snd I)
+  (hK : K * (snd I - fst I) ≤ nF (g (snd I) - g (fst I)))
+  : prod (prod (fst I ≤ fst (mvt_halve g K I)) (snd (mvt_halve g K I) ≤ snd I))
+      (prod (snd (mvt_halve g K I) - fst (mvt_halve g K I) = (snd I - fst I) / 2)
+         (K * (snd (mvt_halve g K I) - fst (mvt_halve g K I))
+            ≤ nF (g (snd (mvt_halve g K I)) - g (fst (mvt_halve g K I))))).
+Lemma mvt_nested_length (g : R -> F) (K : R) (k : nat)
+  : snd (mvt_nested g K k) - fst (mvt_nested g K k) = half_pow k.
+```
+
+(L4) the point form for curves: some `c ∈ [0, 1]` with
+`‖g 1 − g 0‖ ≤ ‖D c 1‖`.
+
+```coq
+Theorem mvt_curve_point (g : R -> F) (D : R -> R -> F)
+  (hd : forall t, 0 ≤ t -> t ≤ 1 -> HasFDerivAt Rabs nF g t (D t))
+  : {c : R & prod (prod (0 ≤ c) (c ≤ 1)) (nF (g 1 - g 0) ≤ nF (D c 1))}.
+```
+
+(L5) F2 on a segment of `E`, and (L6) F3, Wang's form with the operator
+norm.
+
+```coq
+(* over normed E, F *)
+Theorem mean_value_point (f : E -> F) (L : E -> E -> F) (x y : E)
+  (hd : forall t, 0 ≤ t -> t ≤ 1
+        -> HasFDerivAt nE nF f (x + scalar t (y - x)) (L (x + scalar t (y - x))))
+  : {t : R & prod (prod (0 ≤ t) (t ≤ 1))
+      (nF (f y - f x) ≤ nF (L (x + scalar t (y - x)) (y - x)))}.
+Corollary mean_value_op_norm (f : E -> F) (L : E -> E -> F)
+  `{hL : forall z, IsBoundedLinear (K := R) nE nF (L z)} (x y : E)
+  (hd : forall t, 0 ≤ t -> t ≤ 1
+        -> HasFDerivAt nE nF f (x + scalar t (y - x)) (L (x + scalar t (y - x))))
+  : {t : R & prod (prod (0 ≤ t) (t ≤ 1))
+      (nF (f y - f x) ≤ op_norm (K := R) nE nF (L (x + scalar t (y - x))) * nE (y - x))}.
+```
+
+**Already in Quince.**
+
+- `Differential/MeanValueCurve.v`: `mvi_curve` (the bound form, by
+  continuous induction); `Differential/MeanValueIneq.v`:
+  `fderiv_segment`, `mean_value_ineq`.
+- `Differential/FDeriv.v`: `HasFDerivAt`, `fremainder`.
+- `Analysis/MonotoneContinuity.v`: `halve_step`, `nested`,
+  `nested_lo_le_hi`, the model for R2–R3.
+- `Analysis/HalfPow.v`: `half_pow`, `half_pow_small`;
+  `Reals/Derived.v`: `Rle_lt_dec`; `Reals/Completeness.v`:
+  `completeness`.
+- `Functional/OperatorNorm.v`: `op_norm`, `op_norm_le`.
+
+Quince lacks only the point form. No statement of it exists in the
+theories or in another section's map.
+
+**Obstacles.**
+
+- No `ExcludedMiddle` and no choice: the bisection decides by
+  `Rle_lt_dec`, and `c` is data. The proof is constructive relative to
+  `R`'s decidable order, which `standards/proofs.md` says is of LPO
+  strength.
+- Wang's `f` is on an open `U`; Quince's maps are total (row (a4) is
+  absent), and the derivative at the ends of the segment is two-sided,
+  as in (b1).
+
+**Split.** One sub-node, (b1a x1): L1–L6 in one file, for instance
+`Differential/MeanValuePoint`. Locators: Wang 2.2.3, p. 7.
+
+**Faults in the source.** None found in 2.2.3 (rendered p. 7).
+
+**Checked against.** Wang, *Banach Calculus*, pp. 2, 7 (rendered pages). The
+Quince declarations named were found by `git grep` at `a2c0a23c`; the
+statements typecheck at `f34319d0`, with their proofs `Admitted` unless a
+proof is shown, in a scratch file outside the repository.
+
+## The inverse function theorem (b2a)
+
+Continues "The mean value inequality", whose route steps 5–6 and
+"Landed (b2)" note describe (b2).
+
+**Statements.**
+
+- (F1) Wang 3.2, p. 10: for `f : (U ⊂ E) → F` of class `Cᵖ` (`p ≥ 1`)
+  between Banach spaces with `f' (x₀) : E → F` an isomorphism, `f` is
+  locally `Cᵖ` invertible at `x₀`. On p. 11, after normalising `x₀ = 0`,
+  `f (0) = 0`, `F = E`, `f' (0) = I_E`: `f` restricted to `V` is a
+  homeomorphism onto `B_{r/2} (0)`, `(f⁻¹)' (b) = f' (f⁻¹ (b))⁻¹`, and
+  `f⁻¹ ∈ Cᵖ (B_{r/2} (0), E)`. `C¹` is defined on p. 5 (`f'` continuous
+  into `L (E, F)`), `Cᵖ` in 2.3.2, p. 8 (text only).
+- (F2) Lebl, Theorem 8.5.1, p. 51: for `U ⊂ Rⁿ` open, `f : U → Rⁿ`
+  continuously differentiable, `p ∈ U` with `f' (p)` invertible, there
+  are open `V`, `W` with `p ∈ V ⊂ U`, `f (V) = W`, `f|_V` one-to-one;
+  its inverse `g : W → V` is continuously differentiable with
+  `g' (y) = (f' (x))⁻¹` for `x ∈ V`, `y = f (x)`.
+- Forms to prove (this hint's departures): maps are total; `W` is the
+  open ball `‖y − f x₀‖ < s` and `V` the open set
+  `‖x − x₀‖ < r ∧ ‖f x − f x₀‖ < s`. (F3) `inverse_function_open`: `g`
+  inverts `f` between them and is differentiable at every `y ∈ W` with
+  the inverse of `L (g y)`. (F4) `inverse_function_c1`: for `L`
+  continuous near `x₀`, `y ↦ g' (y)` is continuous on `W`, stated
+  pointwise (`‖Dg y' w − Dg y w‖ ≤ ε ‖w‖`), which is continuity for the
+  operator norm by `bl_norm_least`. (F5) Wang's `Cᵖ`: blocked.
+
+**Route.**
+
+1. (R1) From (b2): `strict_of_deriv` and `lipschitz_near` give the
+   closed ball of radius `r` on which `f − A` is
+   `1 / (2 (K_B + 1))`-Lipschitz (`A = L x₀`), and `ift_inverse` the
+   inverse `g`, unique in that ball, for `‖y − f x₀‖ ≤ ift_radius K_B r`.
+2. (R2) Take `s = ift_radius K_B r`. By `inverse_function_lipschitz`,
+   `‖g y − x₀‖ ≤ 2 K_B ‖y − f x₀‖ < 2 K_B s < r`, so `g` maps `W` into
+   the open ball, and uniqueness gives `g (f x) = x` on `V`.
+3. (R3) At `x = g y`, `‖L x v − A v‖ ≤ c ‖v‖` with
+   `c = 1 / (2 (K_B + 1))`, and `c K_B ≤ 1/2 < 1`, so
+   `invertible_open` inverts `L x` (`perturb_inv`), with
+   `‖Dg y w‖ ≤ 2 K_B ‖w‖`.
+4. (R4) L1 (`fderiv_right_inverse`, new): if `f ∘ g = id` near `y`, `g`
+   is Lipschitz at `y` and `f` has derivative `C` at `g y` with inverse
+   `B'`, then `g (y') − g (y) − B' (y' − y) = − B' (r_f (h))` with
+   `h = g (y') − g (y)` and `‖h‖ ≤ K ‖y' − y‖`, so `B'` is `g`'s
+   derivative. This generalizes `inverse_function_deriv`'s argument
+   (Lebl, p. 53) from `f x₀` to every `y`.
+5. (R5) L2 (`inverse_op_continuous`): `inverse_continuous` of
+   `Differential/InverseDeriv`, centred at `L x` with inverse `Dg x`,
+   bounds `‖Dg z w − Dg x w‖` by a constant times
+   `sup ‖L z − L x‖` (as `c`). Compose with `g`'s Lipschitz bound for F4.
+6. (R6) `Cᵖ` (F5) needs `p`-th derivatives (the higher-derivatives row):
+   `g' = inv ∘ L ∘ g`, with inversion smooth on the invertibles, by
+   induction on `p`, as Wang's last paragraph of 3.2 (p. 11) does.
+
+Tested by hand: `f x = x³` on `R` at `x₀ = 1`: `L z v = 3 z² v`,
+`g y = y^(1/3)`, and `g' (y) = 1 / (3 g (y)²)`, the inverse of
+`L (g y)`, as F3 says.
+
+**Lemmas in build order.**
+
+(L1) a Lipschitz local right inverse is differentiable with the inverse
+derivative; (L2) inverses of a continuous family of operators vary
+continuously.
+
+```coq
+(* over normed E, F *)
+Lemma fderiv_right_inverse (f : E -> F) (g : F -> E) (y : F) (C : E -> F) (B' : F -> E)
+  (hC : IsInverseOp nE nF C B') (hf : HasFDerivAt nE nF f (g y) C)
+  (K d : R) (pd : 0 < d)
+  (hK : forall y', nF (y' - y) < d -> nE (g y' - g y) ≤ K * nF (y' - y))
+  (hfg : forall y', nF (y' - y) < d -> f (g y') = y')
+  : HasFDerivAt nF nE g y B'.
+Lemma inverse_op_continuous (L : E -> E -> F) (Dg : E -> F -> E) (x0 x : E) (r0 : R)
+  (hinv : forall z, nE (z - x0) < r0 -> IsInverseOp nE nF (L z) (Dg z))
+  (hx : nE (x - x0) < r0)
+  (hL : forall eps, 0 < eps -> merely {d : R & prod (0 < d)
+         (forall z v, nE (z - x) < d -> nF (L z v - L x v) ≤ eps * nE v)})
+  : forall eps, 0 < eps -> merely {d : R & prod (0 < d)
+      (forall z w, nE (z - x0) < r0 -> nE (z - x) < d -> nE (Dg z w - Dg x w) ≤ eps * nF w)}.
+```
+
+(L3) F3 and (L4) F4, over this context:
+
+```coq
+Context `{Funext} {E F : Type} `{Plus E, Zero E, Neg E, Scalar R E}
+  `{Plus F, Zero F, Neg F, Scalar R F} (nE : E -> R) (nF : F -> R) `{!IsBanach E nE}
+  `{!IsNormed F nF} (f : E -> F) (L : E -> E -> F) (x0 : E) (r0 : R) (pr0 : 0 < r0)
+  (hd : forall z, nE (z - x0) < r0 -> HasFDerivAt nE nF f z (L z))
+  (B : F -> E) `{!IsBoundedLinear (K := R) nF nE B}
+  (hBA : forall v, B (L x0 v) = v) (hAB : forall w, L x0 (B w) = w)
+  (KB : R) (hK0 : 0 ≤ KB) (hK : forall w, nE (B w) ≤ KB * nF w)
+  (hc : forall eps, 0 < eps -> merely {d : R & prod (0 < d)
+         (forall z v, nE (z - x0) < d -> nF (L z v - L x0 v) ≤ eps * nE v)}).
+Theorem inverse_function_open
+  : merely {r : R & {s : R & {g : F -> E & {Dg : F -> F -> E &
+      prod (prod (0 < r) (0 < s))
+      (prod (prod
+        (forall y, nF (y - f x0) < s
+           -> prod (prod (nE (g y - x0) < r) (f (g y) = y))
+                (forall x, nE (x - x0) ≤ r -> f x = y -> x = g y))
+        (forall x, nE (x - x0) < r -> nF (f x - f x0) < s -> g (f x) = x))
+        (forall y, nF (y - f x0) < s
+           -> prod (IsInverseOp nE nF (L (g y)) (Dg y)) (HasFDerivAt nF nE g y (Dg y))))}}}}.
+Theorem inverse_function_c1
+  (hL : forall x, nE (x - x0) < r0 -> forall eps, 0 < eps -> merely {d : R & prod (0 < d)
+         (forall z v, nE (z - x) < d -> nF (L z v - L x v) ≤ eps * nE v)})
+  : merely {r : R & {s : R & {g : F -> E & {Dg : F -> F -> E &
+      prod (prod (0 < r) (0 < s))
+      (prod (forall y, nF (y - f x0) < s
+              -> prod (prod (nE (g y - x0) < r) (f (g y) = y))
+                   (prod (IsInverseOp nE nF (L (g y)) (Dg y)) (HasFDerivAt nF nE g y (Dg y))))
+        (forall y, nF (y - f x0) < s -> forall eps, 0 < eps -> merely {d : R & prod (0 < d)
+           (forall y' w, nF (y' - f x0) < s -> nF (y' - y) < d
+            -> nE (Dg y' w - Dg y w) ≤ eps * nF w)}))}}}}.
+```
+
+**Already in Quince.**
+
+- `Differential/StrictDeriv.v`: `IsStrictAt`, `strict_of_deriv`;
+  `Differential/MeanValueIneq.v`: `lipschitz_near`.
+- `Differential/InverseFunction.v`: `ift_inverse`, `ift_inverse_spec`,
+  `ift_radius`, `inverse_function`; `Differential/InverseFunctionDeriv.v`:
+  `inverse_function_lipschitz`, `inverse_function_deriv`,
+  `inverse_function_fderiv` (the derivative at `f x₀` only).
+- `Differential/OperatorInverse.v`: `IsInverseOp`, `invertible_open`,
+  `perturb_inv`, `inverse_bound`; `Differential/InverseDeriv.v`:
+  `inverse_continuous`.
+- `Differential/FDerivChain.v`: `fderiv_continuous`, for the openness of
+  `V`; `Functional/BoundedLinearSpace.v`: `bl_norm_least`.
+
+Quince lacks the derivative away from `f x₀`, the open sets, the
+continuity of the derivative, and every `Cᵖ` statement.
+
+**Obstacles.**
+
+- No `ExcludedMiddle`, no choice; `Funext` and completeness of `E`
+  through (b2)'s closed ball.
+- With `hC : IsInverseOp nE nF C B'` in context, instance search for
+  `IsModuleHom C` can run to the memory cap; `pose proof (fst (fst hC))`
+  first (`pitfalls.md`, Instance search: searches that do not end, entry
+  of 2026-11-07).
+- `InverseFunction`'s lemmas take section variables in an order that
+  depends on which they use; check with `About` (the "Landed (b2)" note).
+- F5 (`Cᵖ`) is blocked on the higher-derivatives row, which needs
+  section 27's normed spaces (b); both are absent.
+
+**Split.**
+
+- (b2a x1): L1, L3. Wang 3.2, pp. 10–11; Lebl 8.5.1, p. 51, and its
+  proof, pp. 51–53.
+- (b2a x2): L2, L4. Lebl, proof of 8.5.1, pp. 53–54; Lebl,
+  Proposition 8.2.6, pp. 23–24.
+- (b2a x3), blocked: Wang's `Cᵖ`, p. 11, after the higher-derivatives
+  row.
+
+**Faults in the source.** Wang, p. 11 (rendered), in the proof of 3.2:
+
+- `|x₁ − x₂| = |y₁ − y₂ + g (x₁) − g (x₂)| < |y₁ − y₂| + ½ |x₁ − x₂|`
+  is false when `x₁ = x₂` (it reads `0 < 0`); the correct inequality is
+  `≤`, giving `|x₁ − x₂| ≤ 2 |y₁ − y₂|`. The same holds for `|x₁| < 2 |y₁|`
+  at `x₁ = 0`. Checked by substituting `x₁ = x₂`.
+- The display `f(a)⁻¹ (y − b) − (f⁻¹ (y) − f⁻¹ (b)) = f(a)⁻¹ o(x − a)`
+  should read `f' (a)⁻¹`: the inverse of the derivative, not of the
+  value. Checked against the line above it, `f (x) − f (a) − f' (a) (x − a) = o (x − a)`.
+- The limit bound ends `≤ 0 · ½ = 0`; the factor
+  `|x − a| / |y − b|` is at most `2` by the first estimate, so it should
+  read `0 · 2`. The conclusion is unaffected.
+
+**Checked against.** Wang, *Banach Calculus*, pp. 5, 10–11 (rendered pages),
+p. 8 (page text); Lebl, *Basic Analysis II*, p. 51 (rendered pages), pp. 23,
+51 (page text). The Quince declarations named were found by `git grep` at
+`a2c0a23c`; the statements typecheck at `f34319d0`, with their proofs
+`Admitted` unless a proof is shown, in a scratch file outside the
+repository.
+
+## The implicit function theorem (b3a)
+
+Continues "The mean value inequality", whose route step 7 and
+"Landed (b3)" note describe (b3).
+
+**Statements.**
+
+- (F1) Wang 3.3, p. 11: for `U ⊂ E`, `V ⊂ F` open in Banach spaces,
+  `f : U × V → G` of class `Cᵖ` and `D₂ f (a, b) ∈ L (F, G)` an
+  isomorphism, there is a unique continuous `g : U₀ → V` on a possibly
+  smaller open `U₀ ∋ a` with `g (a) = b` and `f (x, g (x)) = f (a, b)`,
+  and `g` is `Cᵖ`. Uniqueness is left as Exercise 13, p. 11.
+- (F2) Lebl, Theorem 8.5.6, p. 55: for `U ⊂ Rⁿ⁺ᵐ` open, `f : U → Rᵐ` in
+  `C¹ (U)`, `f (p, q) = 0` and `∂ (f₁, …, fₘ) / ∂ (y₁, …, yₘ) (p, q) ≠ 0`,
+  there are open `W ∋ p`, `W' ∋ q` with `W × W' ⊂ U` and `g ∈ C¹ (W)`,
+  `g : W → W'`, `g (p) = q`, such that for every `x ∈ W`, `g (x)` is the
+  unique point of `W'` with `f (x, g (x)) = 0`; and
+  `g' (p) = − (A_y)⁻¹ A_x` for `[A_x A_y] = f' (p, q)`.
+- Forms to prove (this hint's): (F3) `implicit_function_lipschitz`,
+  (b3)'s conclusion with `g` Lipschitz on its ball; (F4)
+  `implicit_unique_continuous`, Wang's uniqueness: a continuous `h` with
+  `h (a) = b` solving the equation on the ball equals `g`; (F5)
+  `implicit_function_c1`: Lebl's theorem in Banach spaces, with
+  uniqueness in the open ball `‖y − b‖ < r` and the derivative at every
+  `x` of the ball, `g' (x) u = − C_x (L (x, g x) (u, 0))`. Lebl states the
+  derivative at `p` only; F5's form at every `x` is the same theorem
+  applied at `(x, g x)`, so it is sharper as stated. (F6) Wang's `Cᵖ`:
+  blocked.
+
+**Route.**
+
+1. (R1) F3: the lift's local inverse from (b3)
+   (`implicit_lift`, `lift_inverse`) is Lipschitz by
+   `inverse_function_lipschitz`; `g x` is its second component at
+   `(x, f (a, b))`, so `g` is Lipschitz.
+2. (R2) F4 by continuous induction along the segment from `a` to `x`,
+   in the style of `MeanValueCurve`: shrink `s` so that
+   `‖g − b‖ ≤ r/2` on the ball (F3). Let `c` be the least upper bound of
+   the `t ∈ [0, 1]` up to which `h = g` on the segment. Continuity of
+   `h` at `c` puts `h` within `r/2 + ε ≤ r` of `b` near `c`, where
+   uniqueness in the `r`-ball gives `h = g`, at `c` and a little past
+   it; `Rle_lt_dec` refutes `c < 1`. The proposition `h = g` is a path
+   in `F`; truncate it, as `mvi_curve`'s set is `merely (…)`.
+3. (R3) F5: the lift `(x, y) ↦ (x, f (x, y))` has derivative
+   `(u, v) ↦ (u, L (x, y) (u, v))`, inverted by
+   `(u, z) ↦ (u, C_x (z − L (x, y) (u, 0)))` (`lift_inverse`'s formula at
+   `(x, y)`). (b2a x1)'s `inverse_function_open` on `E × F` gives the
+   inverse's derivative at every point of its ball, and the chain rule
+   through `x ↦ (x, f (a, b))` (`fderiv_pair_const`) gives
+   `g' (x) u = − C_x (L (x, g x) (u, 0))`. Continuity from (b2a x2).
+4. (R4) F6 (`Cᵖ`): after the higher-derivatives row, from (b2a x3).
+
+Tested by hand: `f (x, y) = x² + y² − 1` at `(a, b) = (0, 1)`, with
+`g x = √(1 − x²)`. The continuous `h = −√(1 − x²)` is excluded by
+`h (0) = b`, and a jump to the lower branch is excluded by continuity,
+as F4 says.
+
+**Lemmas in build order.**
+
+(L1) F3, over (b3)'s hypotheses:
+
+```coq
+Context `{Funext} {E F G : Type} `{Plus E, Zero E, Neg E, Scalar R E}
+  `{Plus F, Zero F, Neg F, Scalar R F} `{Plus G, Zero G, Neg G, Scalar R G} (nE : E -> R)
+  (nF : F -> R) (nG : G -> R) `{!IsBanach E nE} `{!IsBanach F nF} `{!IsNormed G nG}
+  (f : E * F -> G) (D : E * F -> G) (C : G -> F)
+  `{!IsBoundedLinear (K := R) (prod_norm nE nF) nG D} `{!IsBoundedLinear (K := R) nG nF C}
+  (hCD : forall w, C (D (0, w)) = w) (hDC : forall z, D (0, C z) = z) (a : E) (b : F)
+  (hs : IsStrictAt (prod_norm nE nF) nG f D (a, b)).
+Theorem implicit_function_lipschitz
+  : merely {r : R & {s : R & {K : R & {g : E -> F &
+      prod (prod (prod (0 < r) (0 < s)) (g a = b))
+      (prod (forall x, nE (x - a) < s
+               -> prod (prod (nF (g x - b) ≤ r) (f (x, g x) = f (a, b)))
+                    (forall y, nF (y - b) ≤ r -> f (x, y) = f (a, b) -> y = g x))
+        (forall x x', nE (x - a) < s -> nE (x' - a) < s
+           -> nF (g x - g x') ≤ K * nE (x - x')))}}}}.
+```
+
+(L2) F4, Wang's uniqueness among continuous solutions:
+
+```coq
+(* over normed E, F, G, f : E * F -> G, a : E, b : F *)
+Theorem implicit_unique_continuous (g h : E -> F) (r s : R) (pr : 0 < r)
+  (hg : forall x, nE (x - a) < s
+        -> prod (prod (nF (g x - b) ≤ r / 2) (f (x, g x) = f (a, b)))
+             (forall y, nF (y - b) ≤ r -> f (x, y) = f (a, b) -> y = g x))
+  (hha : h a = b) (hh : forall x, nE (x - a) < s -> f (x, h x) = f (a, b))
+  (hcont : forall x, nE (x - a) < s -> forall eps, 0 < eps
+           -> merely {d : R & prod (0 < d)
+                (forall x', nE (x' - x) < d -> nF (h x' - h x) < eps)})
+  : forall x, nE (x - a) < s -> h x = g x.
+```
+
+(L3) F5, Lebl's theorem with `g` `C¹` on the ball:
+
+```coq
+Context `{Funext} {E F G : Type} `{Plus E, Zero E, Neg E, Scalar R E}
+  `{Plus F, Zero F, Neg F, Scalar R F} `{Plus G, Zero G, Neg G, Scalar R G} (nE : E -> R)
+  (nF : F -> R) (nG : G -> R) `{!IsBanach E nE} `{!IsBanach F nF} `{!IsNormed G nG}
+  (f : E * F -> G) (L : E * F -> E * F -> G) (C : G -> F)
+  `{!IsBoundedLinear (K := R) nG nF C} (a : E) (b : F)
+  (hCD : forall w, C (L (a, b) (0, w)) = w) (hDC : forall z, L (a, b) (0, C z) = z)
+  (r0 : R) (pr0 : 0 < r0)
+  (hd : forall z, prod_norm nE nF (z - (a, b)) < r0
+        -> HasFDerivAt (prod_norm nE nF) nG f z (L z))
+  (hL : forall z, prod_norm nE nF (z - (a, b)) < r0 -> forall eps, 0 < eps
+        -> merely {d : R & prod (0 < d)
+             (forall z' v, prod_norm nE nF (z' - z) < d
+              -> nG (L z' v - L z v) ≤ eps * prod_norm nE nF v)}).
+Theorem implicit_function_c1
+  : merely {r : R & {s : R & {K : R & {g : E -> F & {Cx : E -> G -> F &
+      prod (prod (prod (0 < r) (0 < s)) (g a = b))
+      (prod (forall x, nE (x - a) < s
+               -> prod (prod (nF (g x - b) < r) (f (x, g x) = f (a, b)))
+                    (forall y, nF (y - b) < r -> f (x, y) = f (a, b) -> y = g x))
+        (prod (forall x x', nE (x - a) < s -> nE (x' - a) < s
+                -> nF (g x - g x') ≤ K * nE (x - x'))
+          (forall x, nE (x - a) < s
+             -> prod (prod (forall w, Cx x (L (x, g x) (0, w)) = w)
+                           (forall z, L (x, g x) (0, Cx x z) = z))
+                  (prod (HasFDerivAt nE nF g x (fun u => - Cx x (L (x, g x) (u, 0))))
+                     (forall eps, 0 < eps -> merely {d : R & prod (0 < d)
+                        (forall x' u, nE (x' - a) < s -> nE (x' - x) < d
+                         -> nF (Cx x' (L (x', g x') (u, 0)) - Cx x (L (x, g x) (u, 0)))
+                            ≤ eps * nE u)})))))}}}}}.
+```
+
+**Already in Quince.**
+
+- `Differential/ImplicitFunction.v`: `implicit_function`,
+  `implicit_function_of_deriv`; `Differential/ImplicitLift.v`:
+  `implicit_lift`, `strict_implicit_lift`, `fderiv_pair_const`,
+  `lift_inverse`.
+- `Differential/InverseFunctionDeriv.v`: `inverse_function_lipschitz`.
+- `Differential/MeanValueCurve.v`: `mvi_curve`, the model for the
+  continuous induction of R2.
+
+Quince lacks every part: `implicit_function` proves no continuity of `g`
+(its header says so) and the derivative at `a` only.
+
+**Obstacles.**
+
+- No `ExcludedMiddle`, no choice. R2's case split is on order
+  (`Rle_lt_dec`), not on `h x = g x`.
+- On `E × F`, `IsMetric (norm_dist (prod_norm nE nF))` by search can run
+  without end; give it as a local instance (`pitfalls.md`, Instance
+  search: searches that do not end, entry of 2026-11-07).
+- F6 is blocked on the higher-derivatives row.
+
+**Split.**
+
+- (b3a x1), ready over (b3) and (b2): L1, L2. Wang 3.3 and Exercise 13,
+  p. 11.
+- (b3a x2), after (b2a x1) and (b2a x2): L3. Lebl 8.5.6, p. 55, and its
+  proof, pp. 55–57.
+- (b3a x3), blocked: Wang's `Cᵖ`, p. 11, after the higher-derivatives
+  row and (b2a x3).
+
+**Faults in the source.** None found in 3.3's statement (rendered
+p. 11). Its proof says only that `g` is `Cᵖ` because `h` is, and leaves
+uniqueness to Exercise 13; R2 supplies the uniqueness.
+
+**Checked against.** Wang, *Banach Calculus*, p. 11 (rendered pages); Lebl,
+*Basic Analysis II*, p. 55 (rendered pages), p. 55 (page text). The Quince
+declarations named were found by `git grep` at `a2c0a23c`; the statements
+typecheck at `f34319d0`, with their proofs `Admitted` unless a proof is
+shown, in a scratch file outside the repository.
+
+## The inverse and implicit function theorems on `R`ⁿ (b4a)
+
+Continues "The mean value inequality", whose "Landed (b4)" note
+describes (b4). Blocked on (b2a x1–x2) and (b3a x2), of which it is the
+case; so this hint gives statements and a split.
+
+**Statements.**
+
+- (F1) Lebl, Theorem 8.5.1, p. 51, as in (b2a)'s F2.
+- (F2) Lebl, Theorem 8.5.6, p. 55, as in (b3a)'s F2.
+- Forms to prove (this hint's): F1 concludes `IsC1DiffeoOn V W f g Df Dg`
+  of `Differential/C1Diffeo`, the shape the change of variables uses.
+  F2 is on `fvec n * fvec m` under `prod_norm` of Euclidean norms,
+  since no concatenation `fvec n * fvec m ≃ fvec (n + m)` exists (the
+  "Landed (b4)" note); Lebl's `f (p, q) = 0` becomes
+  `f (x, g x) = f (a, b)`. Lebl's determinant condition becomes an
+  inverse (`Ainv`, or `C`), because over `R` the library has no inverse
+  from `det A ≠ 0`.
+
+**Lemmas in build order.**
+
+(L1) F1, (L2) F2:
+
+```coq
+(* in a section with `{Funext} and #[local] Existing Instance isinnerproduct_dot *)
+Theorem inverse_function_rn_diffeo {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
+  (f : fvec (R := R) n -> fvec n) (Df : fvec (R := R) n -> matrix (R := R) n n)
+  (hd : forall x, U x -> HasDerivativeAt f x (matrix_apply (Df x)))
+  (hc : forall x, U x -> forall i, continuous_at_vec (fun z => Df z i) x)
+  (p : fvec n) (up : U p) (Ainv : matrix (R := R) n n)
+  (hl : matrix_mult Ainv (Df p) = identity_matrix n)
+  (hr : matrix_mult (Df p) Ainv = identity_matrix n)
+  : merely {V : fvec n -> HProp & {W : fvec n -> HProp & {g : fvec n -> fvec n &
+      {Dg : fvec n -> matrix (R := R) n n &
+      prod (prod (V p) (forall x, V x -> U x)) (IsC1DiffeoOn V W f g Df Dg)}}}}.
+Theorem implicit_function_rn_c1 {n m : nat}
+  (f : fvec (R := R) n * fvec (R := R) m -> fvec (R := R) m)
+  (L : fvec (R := R) n * fvec (R := R) m -> fvec (R := R) n * fvec (R := R) m -> fvec (R := R) m)
+  (C : fvec (R := R) m -> fvec (R := R) m)
+  `{!IsModuleHom (R := R) C} (a : fvec (R := R) n) (b : fvec (R := R) m)
+  (hCD : forall w, C (L (a, b) (0, w)) = w) (hDC : forall z, L (a, b) (0, C z) = z)
+  (r0 : R) (pr0 : 0 < r0)
+  (hd : forall z, prod_norm (inner_norm dot) (inner_norm dot) (z - (a, b)) < r0
+        -> HasFDerivAt (prod_norm (inner_norm dot) (inner_norm dot)) (inner_norm dot) f z (L z))
+  (hL : forall z, prod_norm (inner_norm dot) (inner_norm dot) (z - (a, b)) < r0
+        -> forall eps, 0 < eps -> merely {d : R & prod (0 < d)
+             (forall z' v, prod_norm (inner_norm dot) (inner_norm dot) (z' - z) < d
+              -> inner_norm dot (L z' v - L z v)
+                 ≤ eps * prod_norm (inner_norm dot) (inner_norm dot) v)})
+  : merely {W : fvec n -> HProp & {W' : fvec m -> HProp & {g : fvec n -> fvec m &
+      {Dg : fvec n -> matrix (R := R) m n &
+      prod (prod (prod (IsOpenVec W) (IsOpenVec W')) (prod (prod (W a) (W' b)) (g a = b)))
+      (prod (forall x, W x -> prod (prod (W' (g x)) (f (x, g x) = f (a, b)))
+                               (forall y, W' y -> f (x, y) = f (a, b) -> y = g x))
+        (prod (forall x, W x -> HasDerivativeAt g x (matrix_apply (Dg x)))
+          (prod (forall x, W x -> forall i, continuous_at_vec (fun z => Dg z i) x)
+            (forall u, matrix_apply (Dg a) u = - C (L (a, b) (u, 0))))))}}}}.
+```
+
+**Already in Quince.** `Differential/InverseFunctionRn.v`:
+`inverse_function_rn`, `dot_lt_of_norm_lt`, `norm_lt_of_dot_lt`;
+`Differential/ImplicitFunctionRn.v`: `implicit_function_rn`;
+`Differential/FDerivEuclid.v`: `fderiv_iff_deriv`;
+`Differential/C1Diffeo.v`: `IsC1DiffeoOn`; `Algebra/MatrixRing.v`:
+`matrix_of_hom`; `Analysis/FrechetDerivative.v`: `continuous_at_vec`;
+`Analysis/OpenVec.v`: `IsOpenVec`.
+
+**Obstacles.** `isinnerproduct_dot` is not a global instance; declare it
+`#[local] Existing Instance` (`pitfalls.md`, Instance search: missing or
+wrong instances). Continuity of the rows of `Dg` comes from the operator
+continuity of (b2a x2) through `dot_lt_of_norm_lt`.
+
+**Split.** (b4a x1): L1, after (b2a x2); Lebl 8.5.1, p. 51. (b4a x2):
+L2, after (b3a x2); Lebl 8.5.6, p. 55.
+
+**Checked against.** Lebl, *Basic Analysis II*, pp. 51, 55 (rendered pages).
+The Quince declarations named were found by `git grep` at `a2c0a23c`; the
+statements typecheck at `f34319d0`, with their proofs `Admitted` unless a
+proof is shown, in a scratch file outside the repository.
+
 ## Higher derivatives as bounded multilinear maps
 
 **Statements.** Wang (2012), 2.3, pp. 7–8, read in the PDF:
@@ -1382,6 +1958,295 @@ outside the sublevel set from some `N` on. Continuity is taken as
 `continuous_real_at (inner_dist ip) J` at every point, which
 `closed_sublevel` uses through `continuous_real_iff`.
 
+## The direct method (e1a)
+
+Continues "The direct method"; (e1) landed `weak_compact` for a
+separable Hilbert space. Pages of Schmidt and of Garguichevich et al. are
+printed pages, PDF page − 2.
+
+**Statements.**
+
+- (F1) Schmidt, version of 2020-03-09, section 2.3, p. 30, "Theorem
+  (sequential weak compactness)", weak version: every bounded sequence
+  in a reflexive Banach space has a weakly convergent subsequence. It is
+  stated without proof; the paragraph after it says the sequential
+  statements can be based on a countable dense subset and a diagonal
+  sequence. Footnote 11, p. 30, says that sequential weak compactness
+  does "not require any separability assumption".
+- Form to prove (this hint's): a Hilbert space, the reflexive case that
+  Quince's `weak_lim` covers, with no dense sequence:
+  `weak_compact_hilbert`.
+
+**Route.**
+
+1. (R1) Run (e1)'s diagonal with the sequence itself as the dense
+   sequence: `weak_index ip u u M hb`. `weak_index` does not take `he`
+   (checked with `About`), so `weak_index_cv` gives a limit of
+   `⟨u k, u (φ j)⟩` for every `k`.
+2. (R2) For a finite combination `y = Σ_{i<n} c i · u i` (`sum_range`),
+   `⟨y, u (φ j)⟩` converges, by `CV_plus` and `CV_scal` and induction on
+   `n`.
+3. (R3) Let `M` be the closed linear span, `span_closure`: the points
+   approximated by such combinations. It is a submodule (pad the shorter
+   coefficient sequence with zeros) and closed (`closed_of_lim`). For
+   `z ∈ M`, `⟨z, u (φ j)⟩` is Cauchy by L4, which is `weak_cauchy`'s
+   three-term estimate with any approximants along which the inner
+   products are Cauchy.
+4. (R4) For any `z`, `z − ortho_proj z` is orthogonal to `M`, which
+   holds every `u n`, so `⟨z, u n⟩ = ⟨ortho_proj z, u n⟩` (L6); hence
+   every `⟨z, u (φ j)⟩` is Cauchy.
+5. (R5) The limit functional is linear and bounded by `M ‖z‖`; `riesz`
+   represents it. Generalize `WeakCompact`'s sections 3–4 to take the
+   index `φ` and a proof that every `⟨z, u (φ j)⟩` is Cauchy, so that
+   `weak_compact` and `weak_compact_hilbert` share them.
+
+Tested by hand: for `u n = v` constant, `M` is the line through `v`,
+`⟨z, v⟩ = ⟨ortho_proj z, v⟩`, and the limit is `v`; for an orthonormal
+`u n`, `M` is their closed span and the limit is `0`.
+
+**Lemmas in build order.**
+
+(L1) the closed span, (L2) it holds every term, is a submodule and is
+closed:
+
+```coq
+(* over `{Funext}, an inner product space V, u : nat -> V *)
+Definition span_closure (z : V) : HProp
+  := Build_HProp (forall eps : R, 0 < eps
+       -> merely {n : nat & {c : nat -> R &
+            inner_norm ip (z - sum_range (fun i => scalar (c i) (u i)) n) < eps}}).
+Lemma span_closure_term (k : nat) : span_closure (u k).
+Global Instance issubmodule_span_closure : IsSubmodule (R := R) span_closure.
+#[local] Instance open_V : Open V := open_metric (inner_dist ip).
+Lemma closed_span_closure : closed span_closure.
+```
+
+(L3) Cauchy from Cauchy approximants; (L4) Cauchy on the closed span;
+(L5) the inner products with the terms see only the projection; (L6)
+F1:
+
+```coq
+(* over `{Funext} `{ExcludedMiddle} `{HasTrChoice 0 nat}, a Hilbert space V,
+   u : nat -> V, M : R, hb : forall n, inner_norm ip (u n) ≤ M *)
+Lemma weak_cauchy_approx (φ : nat -> nat) (z : V)
+  (happ : forall eps, 0 < eps -> merely {y : V & prod (inner_norm ip (z - y) < eps)
+            (Cauchy_crit (fun j => ip y (u (φ j))))})
+  : Cauchy_crit (fun j => ip z (u (φ j))).
+Lemma weak_cauchy_span (z : V) (hz : span_closure ip u z)
+  : Cauchy_crit (fun j => ip z (u (weak_index ip u u M hb j))).
+Lemma inner_ortho_proj_seq (z : V) (n : nat)
+  : ip z (u n) = ip (ortho_proj ip (span_closure ip u) (closed_span_closure ip u) z) (u n).
+Theorem weak_compact_hilbert
+  : {φ : nat -> nat & prod (increasing_index φ) {x : V & weak_lim ip (fun j => u (φ j)) x}}.
+```
+
+**Already in Quince.**
+
+- `Differential/WeakLimit.v`: `weak_lim`, `weak_lim_subseq`,
+  `weak_lim_norm_le`; `Differential/WeakCompact.v`: `weak_index`,
+  `weak_index_cv`, `weak_cauchy`, `weak_value`, `isbounded_weak_value`,
+  `weak_compact`.
+- `Topology/OrthoProjection.v`: `orthogonal_complement`, `ortho_proj`,
+  `ortho_proj_mem`, `ortho_proj_perp`.
+- `Topology/ClosedLimit.v`: `closed_of_lim`; `Topology/Riesz.v`:
+  `riesz`; `Hierarchy/RangeSum.v`: `sum_range`;
+  `Analysis/CauchyComplete.v`: `Cauchy_crit`, `R_complete`.
+
+Quince lacks the closed span and the non-separable statement.
+
+**Obstacles.**
+
+- `ExcludedMiddle` and `HasTrChoice 0 nat`, as in (e1): through
+  `riesz`, `ortho_proj` (`nearest_point`) and `closed_of_lim`. The
+  result is data, as `weak_compact`'s is.
+- Do not name the closedness lemma `closed_span`:
+  `DeepLearning/ExpSystemExists.v` declares a `Lemma closed_span`, and a
+  name is declared in one file only (`standards/naming.md`).
+- Real coefficients suffice; no rational span is needed, so the
+  `Numbers/` layer problem of (e1)'s hint does not arise.
+
+**Split.** One sub-node, (e1a x1): L1–L6 and the generalization of
+`WeakCompact`'s sections 3–4. Locators: Schmidt, section 2.3, p. 30, and
+footnote 11. Once it lands, `direct_method` and `convex_direct_method`
+could drop their dense sequence; that change touches (e2)'s files and is
+optional.
+
+**Faults in the source.** None found.
+
+**Checked against.** Schmidt, *Calculus of Variations*, p. 30 (rendered
+pages). The Quince declarations named were found by `git grep` at
+`a2c0a23c`; the statements typecheck at `f34319d0`, with their proofs
+`Admitted` unless a proof is shown, in a scratch file outside the
+repository.
+
+## The direct method (e2a)
+
+Continues "The direct method". A short hint: the sources' proofs are
+complete and (e2)'s `Differential/DirectMethod` already follows them for
+real `J`, so this section gives the locators, the encoding of
+`]−∞, +∞]`, a gap in one proof and the typechecked statements.
+
+**Statements.**
+
+- (F1) Schmidt, section 2.1, p. 15, the abstract existence theorem for
+  `F : A → R̄` on a nonempty Hausdorff space `A`; statement (II),
+  p. 16, sequential; its proof, p. 17, by a minimising sequence. The
+  proof of (I) just before it treats `F ≡ ∞` first (every competitor is
+  then a minimiser), and the proof of (II) assumes the same.
+- (F2) Garguichevich et al., Definition 1.3 (sequential l.s.c.) and
+  Definition 1.5 (coercive), p. 6, for `F : X → R̄`; Theorem 1.6
+  (Weierstrass–Fréchet), p. 6: `F : X → ]−∞, +∞]` sequentially l.s.c.
+  and sequentially coercive attains `inf_X F`. Proof on p. 6.
+- Form to prove: in a Hilbert space with the weak topology, as (e2);
+  `]−∞, +∞]` encoded as `xreal := maybe R` (`Combinatorics/Maybe`), with
+  `nothing` for `+∞`. `Measure/ExtendedReal`'s `ennreal` is `[0, ∞]`
+  only, so it does not serve.
+
+**Route notes.** Decide by `ExcludedMiddle` whether some `F z` is
+finite (Schmidt's `F ≡ ∞` case). If so, run `DirectMethod`'s proof on
+the finite part: the infimum by `fun_inf` on `{x : V & F x finite}`, the
+minimising sequence by countable choice, the limit by `weak_compact` (or
+`weak_compact_hilbert` after (e1a)). `real_lt_xreal t a` is decidable by
+cases and `Rle_lt_dec`, so the lower semicontinuity can be applied
+without excluded middle. L1 ties the definitions to (e2)'s.
+
+**Typechecked statements.**
+
+```coq
+Definition xreal : Type := maybe R.
+Definition xreal_le_real (a : xreal) (t : R) : HProp
+  := match a with inl x => Build_HProp (x ≤ t) | inr _ => Build_HProp Empty end.
+Definition real_lt_xreal (t : R) (a : xreal) : Type
+  := match a with inl x => t < x | inr _ => Unit end.
+Definition xreal_le (a b : xreal) : Type
+  := match a, b with
+     | _, inr _ => Unit
+     | inl x, inl y => x ≤ y
+     | inr _, inl _ => Empty
+     end.
+Example xreal_le_infty (a : xreal) : xreal_le a nothing := match a with inl _ => tt | inr _ => tt end.
+Example real_lt_infty (t : R) : real_lt_xreal t nothing := tt.
+Example xreal_le_real_just (x t : R) : xreal_le_real (just x) t = Build_HProp (x ≤ t) := idpath.
+
+(* over an inner product space V, F : V -> xreal *)
+Definition IsWeaklyLSCX : Type
+  := forall (u : nat -> V) (x : V), weak_lim ip u x
+     -> forall t : R, real_lt_xreal t (F x)
+     -> merely {N : nat & forall n, (N <= n)%nat -> real_lt_xreal t (F (u n))}.
+Definition IsCoerciveX : Type
+  := forall M : R, merely {r : R & forall x, xreal_le_real (F x) M -> inner_norm ip x ≤ r}.
+(* L1 *)
+Lemma isweaklylscx_just (J : V -> R)
+  : iff (IsWeaklyLSCX ip (fun x => just (J x))) (IsWeaklyLSC ip J).
+Lemma iscoercivex_just (J : V -> R)
+  : iff (IsCoerciveX ip (fun x => just (J x))) (IsCoerciveFunctional ip J).
+(* L2, F2, over `{Funext} `{ExcludedMiddle} `{HasTrChoice 0 nat}, a Hilbert space V,
+   e, he : IsDenseSeq (inner_dist ip) e, hl : IsWeaklyLSCX ip F, hc : IsCoerciveX ip F *)
+Theorem direct_method_x (x0 : V) : merely {x : V & forall z, xreal_le (F x) (F z)}.
+```
+
+**Already in Quince.** `Differential/DirectMethod.v`: `IsWeaklyLSC`,
+`IsCoerciveFunctional`, `sublevel_cluster`, `coercive_bounded_below`,
+`direct_method`; `Topology/DistSet.v`: `fun_inf`;
+`Combinatorics/Maybe.v`: `maybe`.
+
+**Gap in the source.** Garguichevich, proof of Theorem 1.6, p. 6
+(rendered): it bounds a minimising sequence in a sublevel set, which
+fails when `F ≡ +∞` (no `t` bounds `F (x_n)`); that case is trivial
+(every point attains `inf_X F = +∞`), and Schmidt's proof of (I) on p. 17
+treats it first. Also on p. 6, `lim inf_{k→∞} F (x_k)` should read
+`F (x_{n_k})`, the subsequence. Both checked on the rendered page.
+
+**Split.** One sub-node, (e2a x1): the definitions, L1 and
+`direct_method_x`. Locators as above.
+
+**Checked against.** Schmidt, *Calculus of Variations*, p. 15 (rendered
+pages), pp. 16–17 (page text); Garguichevich et al., p. 6 (rendered pages).
+The Quince declarations named were found by `git grep` at `a2c0a23c`; the
+statements typecheck at `f34319d0`, with their proofs `Admitted` unless a
+proof is shown, in a scratch file outside the repository.
+
+## The direct method (e2b)
+
+Continues "The direct method"; uses (e2a)'s `xreal` definitions.
+
+**Statements.**
+
+- (F1) Garguichevich et al., Theorem 1.7 (i), p. 7: for a Banach space
+  `X` and a convex `F : X → ]−∞, +∞]`, `F` is l.s.c. exactly when it is
+  w-l.s.c. Their l.s.c. is Definition 1.1, p. 5 (closed sublevel sets
+  `{F ≤ t}`); the prefix `w` refers to the weak topology (p. 7). Their
+  proof: sublevel sets of a convex `F` are convex, and by Hahn–Banach a
+  convex set is closed exactly when it is weakly closed.
+- Forms to prove (this hint's departures): a Hilbert space, so that a
+  nearest point replaces Hahn–Banach (section 27's Hahn–Banach rows are
+  absent); weak lower semicontinuity in the sequential sense
+  (`IsWeaklyLSCX`), where theirs is topological; convexity through the
+  epigraph (`IsConvexX`), to avoid arithmetic with `+∞`. (F2)
+  `weakly_lscx_lscx`, without convexity; (F3) `convex_lscx_weakly_lscx`;
+  (F4) `convex_lscx_iff`.
+
+**Route.**
+
+1. (R1) F2: norm convergence gives weak convergence
+   (`inner_abs_le_norm`). For `u n → y` in norm inside `{F ≤ t}`, if
+   `t < F y` the hypothesis puts `t < F (u n)` eventually, against
+   `F (u n) ≤ t`; so `F y ≤ t` (cases on `F y` and `Rle_lt_dec`). The
+   sublevel set holds its limits, so `closed_of_lim` closes it.
+2. (R2) F3: `convex_continuous_weakly_lsc`'s proof, with `{F ≤ t}` for
+   `{J ≤ J x − ε}` and the hypothesis in place of `closed_sublevel`. For
+   `u n ⇀ x` and `t < F x`, `x` lies outside the convex closed set `C`;
+   if `C` is empty there is nothing to show; otherwise `nearest_point`
+   gives `y`, and `⟨x − y, u n⟩ → ⟨x − y, x⟩ > ⟨x − y, y⟩` puts `u n`
+   outside `C` from some `N` on, that is `t < F (u n)`. `C` is convex by
+   `IsConvexX` with `a = b = t`.
+3. (R3) F4 from F2 and F3.
+
+Tested by hand on `V = R`: the indicator of `[0, 1]` (`0` on it, `+∞`
+off it) satisfies `IsConvexX` and both semicontinuities; the indicator
+of `(0, 1]` fails both, at `u n = 1/(n+1) → 0`, where `F 0 = +∞` and
+`F (u n) = 0`.
+
+**Lemmas in build order.**
+
+```coq
+(* over an inner product space V, F : V -> xreal *)
+Definition IsConvexX : Type
+  := forall (x y : V) (a b t : R), xreal_le_real (F x) a -> xreal_le_real (F y) b
+     -> 0 ≤ t -> t ≤ 1
+     -> xreal_le_real (F (scalar t x + scalar (1 - t) y)) (t * a + (1 - t) * b).
+(* over `{Funext} `{ExcludedMiddle} `{HasTrChoice 0 nat}, a Hilbert space V, F : V -> xreal,
+   #[local] Instance open_V : Open V := open_metric (inner_dist ip) *)
+Definition IsLSCX : Type := forall t : R, closed (fun x => xreal_le_real (F x) t).
+Theorem weakly_lscx_lscx (hw : IsWeaklyLSCX ip F) : IsLSCX.
+Theorem convex_lscx_weakly_lscx (hconv : IsConvexX F) (hl : IsLSCX) : IsWeaklyLSCX ip F.
+Theorem convex_lscx_iff (hconv : IsConvexX F) : iff IsLSCX (IsWeaklyLSCX ip F).
+```
+
+**Already in Quince.** `Differential/ConvexWeakLSC.v`:
+`convex_continuous_weakly_lsc`, `convex_sublevel`;
+`Topology/NearestExists.v`: `nearest_point`; `Topology/NearestPoint.v`:
+`inner_of_nearest`; `Topology/ClosedLimit.v`: `closed_of_lim`,
+`closed_lim`; `Topology/MetricClosed.v`: `closed_sublevel` (the step R2
+replaces); `Algebra/Convex.v`: `IsConvex`.
+
+**Obstacles.** `ExcludedMiddle` and `HasTrChoice 0 nat`, through
+`nearest_point` and `closed_of_lim`, as in (e2). The emptiness of `C` is
+decided by `LEM`, as `convex_continuous_weakly_lsc` does.
+
+**Split.** One sub-node, (e2b x1), after (e2a x1): `IsConvexX`,
+`IsLSCX`, F2–F4. Locators: Garguichevich, Definition 1.1, p. 5, and
+Theorem 1.7 (i), p. 7.
+
+**Faults in the source.** None in the statement. The proof's step
+"by the Hahn–Banach theorem, a convex set is closed if and only if is
+w-closed" is cited, not proved; R2 replaces it in a Hilbert space.
+
+**Checked against.** Garguichevich et al., pp. 5, 7 (rendered pages). The
+Quince declarations named were found by `git grep` at `a2c0a23c`; the
+statements typecheck at `f34319d0`, with their proofs `Admitted` unless a
+proof is shown, in a scratch file outside the repository.
+
 ## Operators
 
 **Statements.** Wang (2012), read in the PDF:
@@ -1496,6 +2361,106 @@ not only the Neumann one. The operator-norm form takes `c = ‖C - A‖` in
 **Checked against.** Wang, pp. 2 and 5 (text, and p. 5 rendered); Lebl,
 version 6.3, pp. 23–24 (text); Lang from memory, not read; step 1 is
 this hint's; the statements typechecked at `05b6a89`.
+
+## Operators (b)
+
+Continues "Operators". Blocked: Quince has no Banach algebra class.
+Section 27's Banach algebras row (absent) proposes `IsBanachAlgebra` in
+its hint, and that hint's split (1), step 2, also proves F1 and F2
+below. The two rows overlap; whichever lands first should hold the class
+and F1–F2, and the other should cite them (`standards/naming.md`, one
+name, one statement).
+
+**Statements.**
+
+- Wang, p. 2: a Banach algebra is a Banach space that is an algebra with
+  `|ab| ≤ |a| |b|`; Wang does not require `|1| = 1`. Section 27's
+  proposed class adds `balg_norm_one`; F1–F3 do not use it.
+- (F1) Wang, Exercise 3, p. 2: in a Banach algebra `B` with identity,
+  `1 + a` is invertible for `|a| < 1`.
+- (F2) Same exercise: the invertible elements `B^×` form an open set.
+- (F3) Wang 2.1.3, p. 5: `I (x) = x⁻¹` is differentiable at every
+  `x ∈ B^×` with `I' (x) h = − x⁻¹ h x⁻¹`.
+- Forms to prove (this hint's): over `R`, since `HasFDerivAt` is a real
+  derivative; a complex algebra would need its real restriction. F3 for
+  a total map `inv` that inverts every `z` near `x`, since the
+  derivative on an open subset needs row (a4).
+
+**Route.**
+
+1. (R1) Left and right multiplication by `a` are bounded module maps
+   (`algebra_scalar_mult_l`, `_r`, `balg_submult`).
+2. (R2) F1 from `Functional/Neumann`: `neumann_inv` for `A = mult_left (− a)`
+   and `k = ‖a‖` at `y = 1` gives `b` with `(1 + a) b = 1`
+   (`neumann_inv_left`); for `mult_right (− a)`, `b'` with
+   `b' (1 + a) = 1`; then `b' = b' (1 + a) b = b`. No `ExcludedMiddle`.
+3. (R3) F2: `z = x (1 + x⁻¹ (z − x))`, and
+   `‖x⁻¹ (z − x)‖ ≤ ‖x⁻¹‖ ‖z − x‖ < 1` for `‖z − x‖ < 1 / (‖x⁻¹‖ + 1)`.
+4. (R4) F3: `z⁻¹ − x⁻¹ + x⁻¹ h x⁻¹ = x⁻¹ h x⁻¹ h z⁻¹` for `z = x + h`, and
+   `‖z⁻¹‖ ≤ 2 ‖x⁻¹‖` for `‖h‖ ≤ 1 / (2 ‖x⁻¹‖ + 1)` by
+   `one_plus_inverse_bound`; the remainder is at most
+   `2 ‖x⁻¹‖³ ‖h‖²`. This is Wang's series expansion of p. 5 with the
+   series summed by R2.
+
+Tested on `B = R` with `Rabs`: `(1 + a)⁻¹ = 1 / (1 + a)` for `|a| < 1`,
+and the derivative of `1/z` at `x` is `h ↦ − h / x²`.
+
+**Lemmas in build order.**
+
+```coq
+(* section 27's proposed shape, unchanged *)
+Class IsBanachAlgebra {K : Type} (A : Type) `{Plus K, Mult K, Zero K, One K, Neg K}
+  `{Plus A, Mult A, Zero A, One A, Neg A, Scalar K A} (abs : K -> R) `{!IsRing K}
+  `{!IsAbsValue abs} (nrm : A -> R) := {
+  balg_algebra :: IsAlgebra K A ;
+  balg_banach :: IsBanachModule A abs nrm ;
+  balg_submult : forall a b : A, nrm (a * b) ≤ nrm a * nrm b ;
+  balg_norm_one : nrm 1 = 1 }.
+Definition balg_invertible {A : Type} `{Mult A, One A} (a : A) : Type
+  := {b : A & prod (a * b = 1) (b * a = 1)}.
+(* over `{Funext}, IsBanachAlgebra (K := R) A Rabs nrm *)
+Definition mult_left (a : A) (v : A) : A := a * v.
+Definition mult_right (a : A) (v : A) : A := v * a.
+Global Instance ismodulehom_mult_left (a : A) : IsModuleHom (R := R) (mult_left a).
+Global Instance ismodulehom_mult_right (a : A) : IsModuleHom (R := R) (mult_right a).
+Theorem one_plus_invertible (a : A) (ha : nrm a < 1) : balg_invertible (1 + a).
+Lemma one_plus_inverse_bound (a : A) (ha : nrm a < 1)
+  : (1 - nrm a) * nrm (one_plus_invertible a ha).1 ≤ nrm 1.
+Theorem balg_units_open (x : A) (hx : balg_invertible x)
+  : merely {r : R & prod (0 < r) (forall z, nrm (z - x) < r -> balg_invertible z)}.
+Theorem balg_inv_fderiv (x : A) (inv : A -> A) (r : R) (pr : 0 < r)
+  (hinv : forall z, nrm (z - x) < r -> prod (z * inv z = 1) (inv z * z = 1))
+  : HasFDerivAt nrm nrm inv x (fun h => - (inv x * h * inv x)).
+Example balg_invertible_R (a : R) (b : R) (e : (1 + a) * b = 1) (e' : b * (1 + a) = 1)
+  : balg_invertible (1 + a) := (b; (e, e')).
+```
+
+The name `invertible_open` is taken by `Differential/OperatorInverse`;
+hence `balg_units_open`.
+
+**Already in Quince.** `Functional/Neumann.v`: `neumann_inv`,
+`neumann_inv_left`, `neumann_inv_right`, `neumann_inv_bound`;
+`Algebra/AlgebraOver.v`: `IsAlgebra`; `Functional/Normed.v`:
+`IsBanachModule`, `IsAbsValue`; `Differential/FDeriv.v`: `HasFDerivAt`.
+
+**Obstacles.** No `ExcludedMiddle`, no choice. `balg_invertible` is a
+proposition (inverses are unique), as section 27's hint says; the
+inverse is data from `neumann_inv`. Section 27's class is over any `K`
+with an absolute value; F3 needs `K = R`.
+
+**Split.**
+
+- (b x1), after the Banach algebra class exists: R1–R3, `mult_left`,
+  `mult_right`, F1, `one_plus_inverse_bound`, F2. Wang, Exercise 3, p. 2.
+- (b x2): F3. Wang 2.1.3, p. 5.
+
+**Faults in the source.** None found in Exercise 3 or 2.1.3 (rendered
+pp. 2 and 5).
+
+**Checked against.** Wang, *Banach Calculus*, pp. 2, 5 (rendered pages). The
+Quince declarations named were found by `git grep` at `a2c0a23c`; the
+statements typecheck at `f34319d0`, with their proofs `Admitted` unless a
+proof is shown, in a scratch file outside the repository.
 
 ## Picard–Lindelöf in `C [a, b]`
 
