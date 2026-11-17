@@ -13,9 +13,9 @@
     theorem without tears: essential incompleteness in synthetic
     computability", CSL 2023, LIPIcs 252, p. 30:5 (the deductive
     closure of an enumerable axiomatisation is enumerable). Those
-    results state enumerability; here it is semi-decidability, and no
-    enumerator of sequents is built, Fact 2 of Kirst and Peters being
-    proved only on [nat] ([Logic/SyntheticComputability]).
+    results state enumerability; here it is semi-decidability. The
+    enumerator of derivable sequents, through Fact 2 of Kirst and Peters
+    on data types, is [enumerator_nd] of [Logic/NdSequentEnum].
 
     Contents:
     1. Completeness
