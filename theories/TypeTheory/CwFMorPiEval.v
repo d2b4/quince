@@ -25,7 +25,7 @@
     [CwFPseudoTransEval]. Composites are in diagrammatic order.
 
     Contents:
-    1. Paths of types and weakenings
+    1. Two lemmas on Π-terms
     2. Both sides read by their terms
     3. The image of the evaluation map
     4. Lemma 4.23 for [F(Π(A, B))]
@@ -38,9 +38,9 @@ From HoTT Require Import Basics Types.
 From Quince.Categories Require Import Category Functor Iso.
 From Quince.TypeTheory Require Import CwF NaturalModelCwF CwFWeaken CwFTransport CwFTypeCat CwFTySubst CwFPi CwFPiEval CwFMorphism
   CwFMorPi CwFMorSigma CwFPseudoMor CwFMorPseudo CwFPseudoPreserves CwFPseudoSigmaTm CwFPseudoWeaken
-  CwFPseudoTransTheta.
+  CwFPseudoTransTheta CwFTyPaths.
 
-(** * 1. Paths of types and weakenings *)
+(** * 1. Two lemmas on Π-terms *)
 
 Section Generic.
 
@@ -64,111 +64,12 @@ Section Generic.
     destruct k. reflexivity.
   Qed.
 
-  (** A term moved along a path of contexts, pulled back along its morphism. *)
-  Lemma total_transportD_idtomor {Y Z : D} (e : Y = Z) (T : Ty Y) (t : Tm (Y; T))
-    : ((T; t) : total_tm_ob N Y)
-      = total_tm_fmor N (idtomor e)
-          (transport (fun W : D => Ty W) e T;
-           transportD (fun W : D => Ty W) (fun W T' => Tm (W; T')) e T t).
-  Proof. destruct e. exact (total_tm_fmor_id N _ _)^. Qed.
-
-  (** The morphism of a path of types leaves the term of a substitution unchanged. *)
-  Lemma cwf_ext_tm_tymor {Γ Δ : D} {Y Y' : Ty Γ} (f : hom Δ (cwf_ext N Γ Y)) (e : Y = Y')
-    : cwf_ext_tm N (cat_comp f (tymor Γ e).1) = cwf_ext_tm N f.
-  Proof. destruct e. exact (ap (cwf_ext_tm N) (id_right f)). Qed.
-
-  Lemma tymor_ext {Γ : D} {Y Y' : Ty Γ} (e : Y = Y')
-    : (tymor Γ e).1 = idtomor (ap (cwf_ext N Γ) e).
-  Proof. destruct e. reflexivity. Qed.
-
-  Lemma tymor_concat {Γ : D} {Y1 Y2 Y3 : Ty Γ} (a : Y1 = Y2) (b : Y2 = Y3)
-    : (tymor Γ (a @ b)).1 = cat_comp (tymor Γ a).1 (tymor Γ b).1.
-  Proof. destruct b, a. exact (id_left _)^. Qed.
-
-  Lemma tymor_total_el {Γ : D} {Y Y' : Ty Γ} (e : Y = Y')
-    : total_tm_fmor N (tymor Γ e).1 (cwf_total_el N Γ Y') = cwf_total_el N Γ Y.
-  Proof. destruct e. exact (total_tm_fmor_id N _ _). Qed.
-
-  (** [e · u⁺ · v⁺ = w⁺] for [u · v = w], [e] the morphism of [X[w] = X[v][u]]. *)
-  Lemma weaken_comp_tymor {Θ Ξ Ω : D} (u : hom Θ Ξ) (v : hom Ξ Ω) (w : hom Θ Ω) (Y : Ty Ω)
-    (r : cat_comp u v = w) (e : ty_subst Ty w Y = ty_subst Ty u (ty_subst Ty v Y))
-    : cat_comp (tymor Θ e).1 (cat_comp (cwf_weaken N u (ty_subst Ty v Y)) (cwf_weaken N v Y))
-      = cwf_weaken N w Y.
-  Proof.
-    destruct r. apply (path_cwf_ext N).
-    - rewrite !(assoc' (A := D)), (cwf_p_weaken N v Y), (assoc (A := D) (cwf_weaken N u _)).
-      rewrite (cwf_p_weaken N u), (cwf_p_weaken N), !(assoc (A := D)).
-      do 2 apply (ap (fun x => cat_comp x _)). exact (tymor Θ e).2.
-    - rewrite (assoc (A := D)), (cwf_ext_tm_weaken_comp N), (cwf_ext_tm_comp N).
-      rewrite !(cwf_ext_tm_weaken N). exact (tymor_total_el e).
-  Qed.
-
   (** The term of the swap [⟨p⁺, q[p]⟩] is [q[p]]. *)
   Lemma pi_swap_tm (Q : PiStr N) {Γ : D} (A : Ty Γ) (B : Ty (cwf_ext N Γ A))
     : cwf_ext_tm N (pi_swap N Q A B)
       = total_tm_fmor N (cwf_p N (cwf_ext N Γ A) (ty_subst Ty (cwf_p N Γ A) (pi_ty Q A B)))
           (cwf_total_el N Γ A).
   Proof. unfold pi_swap. rewrite (cwf_ext_tm_pair N). exact (total_transport_fwd N _ _). Qed.
-
-  (** A weakening commutes with the morphism of a path of types. *)
-  Lemma weaken_tymor {Γ Δ : D} (u : hom Δ Γ) {Y Y' : Ty Γ} (k : Y = Y')
-    : cat_comp (cwf_weaken N u Y) (tymor Γ k).1
-      = cat_comp (tymor Δ (ap (ty_subst Ty u) k)).1 (cwf_weaken N u Y').
-  Proof. destruct k. exact (id_right _ @ (id_left _)^). Qed.
-
-
-
-  (** Two paths of types give the same morphism. *)
-  Lemma tymor_any {Γ : D} {Y Y' : Ty Γ} (e e' : Y = Y') : (tymor Γ e).1 = (tymor Γ e').1.
-  Proof. exact (ap (fun x => (tymor Γ x).1) (path_ishprop e e')). Qed.
-
-  Lemma tymor_inv_r {Γ : D} {Y Y' : Ty Γ} (e : Y = Y')
-    : cat_comp (tymor Γ e).1 (tymor Γ e^).1 = cat_id (cwf_ext N Γ Y).
-  Proof. destruct e. exact (id_left _). Qed.
-
-  (** Weakenings along equal morphisms. *)
-  Lemma weaken_along {Γ Δ : D} {w w' : hom Δ Γ} (r : w = w') (Y : Ty Γ)
-    : cat_comp (tymor Δ (ap (fun x => ty_subst Ty x Y) r^)).1 (cwf_weaken N w Y)
-      = cwf_weaken N w' Y.
-  Proof. destruct r. exact (id_left _). Qed.
-
-  (** [e · id⁺ = id]. *)
-  Lemma weaken_id_tymor {Γ : D} (Y : Ty Γ) (e : Y = ty_subst Ty (cat_id Γ) Y)
-    : cat_comp (tymor Γ e).1 (cwf_weaken N (cat_id Γ) Y) = cat_id (cwf_ext N Γ Y).
-  Proof.
-    apply (path_cwf_ext N).
-    - rewrite (assoc' (A := D)), (cwf_p_weaken N), (assoc (A := D)), (tymor Γ e).2.
-      exact (id_right _ @ (id_left _)^).
-    - rewrite (cwf_ext_tm_weaken_comp N), (cwf_ext_tm_subst N), (tymor_total_el e).
-      rewrite (cwf_ext_tm_subst N). exact (total_tm_fmor_id N _ _)^.
-  Qed.
-
-  (** A weakening along a split epimorphism is a split epimorphism. *)
-  Lemma weaken_sect {X Z : D} (r : hom X Z) (r' : hom Z X) (hr : cat_comp r' r = cat_id Z)
-    (Y : Ty Z) (e : Y = ty_subst Ty r' (ty_subst Ty r Y))
-    : cat_comp (cat_comp (tymor Z e).1 (cwf_weaken N r' (ty_subst Ty r Y))) (cwf_weaken N r Y)
-      = cat_id (cwf_ext N Z Y).
-  Proof.
-    pose (e0 := (ty_subst_comp Ty r' r Y)).
-    pose (a := (ty_subst_id Ty Y)^ @ ap (fun x => ty_subst Ty x Y) hr^).
-    rewrite (assoc' (A := D)).
-    rewrite (tymor_any e (a @ e0)), (tymor_concat a e0), (assoc' (A := D)).
-    rewrite (weaken_comp_tymor r' r _ Y idpath e0).
-    rewrite <- (weaken_along hr^ Y), (assoc (A := D)), <- (tymor_concat a _).
-    exact (weaken_id_tymor Y _).
-  Qed.
-
-  (** Substitution along a split epimorphism is injective on morphisms of types. *)
-  Lemma ty_subst_hom_inj {X Z : D} (r : hom X Z) (r' : hom Z X) (hr : cat_comp r' r = cat_id Z)
-    {Y Y' : Ty Z} (f1 f2 : ty_hom N Z Y Y') (k : ty_subst_hom N r f1 = ty_subst_hom N r f2)
-    : f1 = f2.
-  Proof.
-    apply path_ext_over.
-    pose (e := (ty_subst_id Ty Y)^ @ ap (fun x => ty_subst Ty x Y) hr^ @ ty_subst_comp Ty r' r Y).
-    refine ((id_left _)^ @ _ @ id_left _).
-    rewrite <- (weaken_sect r r' hr Y e), !(assoc' (A := D)).
-    rewrite <- !(ty_subst_hom_weaken N r), k. reflexivity.
-  Qed.
 
 End Generic.
 
@@ -297,7 +198,7 @@ Section Eval.
       = cat_comp (pm_rho_inv P ΓP A') (fmor F (cwf_weaken M pP A)).
   Proof.
     unfold pm_rho_inv. rewrite (cm_pseudo_weaken_inv G pP A). apply (ap (fun x => cat_comp x _)).
-    unfold pi_sub_path. rewrite (tymor_concat N), (tymor_ext N (cm_ty_subst G pP A)).
+    unfold pi_sub_path. rewrite <- (tymor_pp N), (ty_comp_mor N), (tymor_ext N (cm_ty_subst G pP A)).
     rewrite !(assoc' (A := D)). apply ap.
     refine (_ @ weaken_comp_tymor N pi_sub _ _ FA pi_sub_p pi_sub_path_s).
     reflexivity.
@@ -444,9 +345,9 @@ Section Eval.
         (cwf_weaken N (cwf_p N (F Γ) FA) ΠN)
       = cat_comp (cwf_weaken N (fmor F pA) (cm_ty G Π)) (tymor (F Γ) pi_path).1.
   Proof.
-    unfold pi_ev_path1. rewrite !(tymor_concat N), !(assoc' (A := D)).
-    rewrite (weaken_comp_tymor N ρ _ _ ΠN idpath), (weaken_along N (pm_rho_p P Γ A) ΠN).
-    rewrite <- (tymor_concat N (pres_pi_ty h Γ A B)).
+    unfold pi_ev_path1. rewrite <- !(tymor_pp N), !(ty_comp_mor N), !(assoc' (A := D)).
+    rewrite (weaken_comp_tymor N ρ _ _ ΠN idpath), (weaken_along N (pm_rho_p P Γ A)^ ΠN).
+    rewrite <- (ty_comp_mor N), (tymor_pp N (pres_pi_ty h Γ A B)).
     exact (weaken_tymor N (fmor F pA) pi_path)^.
   Qed.
 
@@ -459,7 +360,7 @@ Section Eval.
     refine ((id_right _)^ @ _).
     rewrite <- (tymor_inv_r N pi_path), !(assoc (A := D)).
     rewrite (assoc' (A := D) (tymor X pi_ev_path1^).1), <- pi_ev_path1_weaken.
-    rewrite !(assoc (A := D)), <- (tymor_concat N), concat_Vp.
+    rewrite !(assoc (A := D)), <- (ty_comp_mor N X (tymor X pi_ev_path1^)), (tymor_pp N), concat_Vp.
     exact (ap (fun x => cat_comp (cat_comp x _) _) (id_left _)).
   Qed.
 

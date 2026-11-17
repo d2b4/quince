@@ -49,7 +49,7 @@ From Quince.Categories Require Import Category Functor Iso FullyFaithful Comma.
 From Quince.TypeTheory Require Import CwF NaturalModelCwF CwFWeaken CwFTypeCat CwFTySubst
   CwFTySubstLaws CwFTyHomTm CwFPseudoMor CwFPi CwFPiMaps CwFPiMapsWk CwFPiIsoTy CwFPseudoPreserves
   CwFPseudoWeaken CwFPseudoPiStable CwFPseudoPiCmp CwFPseudoPiIso CwFPseudoPiSubst
-  CwFPseudoGenericTm CwFPseudoSigmaTm CwFMorPiEval CwFGlueTy CwFGlueLift CwFGlueExt CwFGlue
+  CwFPseudoGenericTm CwFPseudoSigmaTm CwFTyPaths CwFGlueTy CwFGlueLift CwFGlueExt CwFGlue
   CwFGluePb CwFGlueSigmaSubst CwFGluePiTy CwFGluePiMap.
 
 Section GluePiSubstMap.

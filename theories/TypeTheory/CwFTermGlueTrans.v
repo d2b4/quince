@@ -39,7 +39,7 @@ From Quince.Categories Require Import Category Functor Iso.
 From Quince.TypeTheory Require Import CwF CwFTypeCat CwFTySubst CwFTySubstLaws CwFUnit CwFIdentity
   CwFPi CwFSigma CwFMorphism CwFMorUnitId CwFPseudoMor CwFMorPseudo CwFPseudoPreserves
   CwFPseudoTrans CwFPseudoPiStable CwFGlueTy CwFGlueExt CwFGlue CwFGlueUnit CwFGluePiMap
-  CwFGlueSectTrans CwFTermModel CwFTermMorUnitId CwFTermPseudo CwFPseudoTransTerm CwFTermGlue.
+  CwFGlueSectTrans CwFTermModel CwFTermMorUnitId CwFTermPseudo CwFPseudoTransTerm CwFTermGlue CwFTyPaths.
 
 (** * 1. The base condition moved along a path of strict morphisms *)
 

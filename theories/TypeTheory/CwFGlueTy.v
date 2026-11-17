@@ -38,7 +38,7 @@
 
 From HoTT Require Import Basics Types.
 From Quince.Categories Require Import Category Functor Iso Comma FullyFaithful.
-From Quince.TypeTheory Require Import CwF CwFTypeCat CwFTySubst CwFPseudoMor CwFTySubstLaws.
+From Quince.TypeTheory Require Import CwF CwFTypeCat CwFTySubst CwFPseudoMor CwFTySubstLaws CwFTyPaths.
 
 Section Glue.
 

@@ -32,7 +32,7 @@ From HoTT Require Import Basics Types.
 From Quince.Categories Require Import Category Functor Iso FullyFaithful.
 From Quince.TypeTheory Require Import CwF NaturalModelCwF CwFWeaken CwFTypeCat CwFTySubst
   CwFTySubstLaws CwFPseudoMor CwFPi CwFPiMaps CwFPiIsoTy CwFPseudoPreserves
-  CwFPseudoWeaken CwFPseudoPiStable CwFPseudoSigmaTm CwFMorPiEval CwFGlueLift CwFGlueSigmaSubst.
+  CwFPseudoWeaken CwFPseudoPiStable CwFPseudoSigmaTm CwFTyPaths CwFGlueLift CwFGlueSigmaSubst.
 
 (** * 1. Maps of terms along a path of the base *)
 
@@ -212,7 +212,7 @@ Section ThetaComp.
       with (pm_ty_hom P (tymorM Δ' (ty_subst_comp TyM u v A)^)).1.
     rewrite pm_ty_hom_tymor, !(ext_along_tymor N).
     refine (assoc' _ _ _ @ _).
-    rewrite (assoc (tymorN _ _).1 (tymorN _ _).1), <- (tymor_concat N).
+    rewrite (assoc (tymorN _ _).1 (tymorN _ _).1), <- (ty_comp_mor N), (tymor_pp N).
     rewrite (path_ishprop ((ty_subst_comp TyN (fmor F u) (fmor F v) (pm_ty P A))^
                            @ (ap (fun w => ty_subst TyN w (pm_ty P A)) (fmor_comp F u v)^^)^)
                (pm_theta_comp_src P u v A)).

@@ -42,7 +42,7 @@ From HoTT Require Import Basics.
 From Quince.Categories Require Import Category Functor NaturalTransformation Iso.
 From Quince.TypeTheory Require Import CwF CwFWeaken CwFTypeCat CwFTySubst CwFPi CwFPiEval CwFMorphism
   CwFMorPi CwFPseudoMor CwFMorPseudo CwFPseudoTrans CwFPseudoTransEval
-  CwFMorPiEval.
+  CwFMorPiEval CwFTyPaths.
 
 (** * 1. Paths of substitutions *)
 
@@ -60,10 +60,6 @@ Section Along.
 
   Example subst_along_idpath {Θ Ξ : D} (w : hom Θ Ξ) (Y : cwf_ty N Ξ)
     : subst_along (idpath w) Y = idpath := idpath.
-
-  Lemma tymor_subst_along_weaken {Θ Ξ : D} {w w' : hom Θ Ξ} (r : w = w') (Y : cwf_ty N Ξ)
-    : cat_comp (tymor Θ (subst_along r Y)).1 (cwf_weaken N w' Y) = cwf_weaken N w Y.
-  Proof. destruct r. exact (id_left _). Qed.
 
 End Along.
 
@@ -90,7 +86,7 @@ Section Agree.
                         (tymor (F Γ) (subst_along eΓ (pm_ty Q X))).1)
               (cwf_weaken N (pt_phi t Γ) (pm_ty Q X))
             = (nat_ext_over P Q (pt_phi t) Γ X).1).
-    rewrite assoc', tymor_subst_along_weaken.
+    rewrite assoc', (weaken_along N).
     rewrite (pt_psi_of_nat P Q s), psi_of_nat_weaken, eX. reflexivity.
   Qed.
 
@@ -101,7 +97,7 @@ Section Agree.
     : pt_phi s (cwf_ext M Γ X) = pt_phi t (cwf_ext M Γ X).
   Proof.
     rewrite (pt_coh s Γ X), (pt_coh t Γ X), <- eψ, !assoc'.
-    do 2 apply ap. symmetry. rewrite assoc, tymor_subst_along_weaken. reflexivity.
+    do 2 apply ap. symmetry. rewrite assoc, (weaken_along N). reflexivity.
   Qed.
 
 End Agree.

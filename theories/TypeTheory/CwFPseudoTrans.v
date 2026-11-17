@@ -39,7 +39,7 @@
 From HoTT Require Import Basics Types.
 From Quince.Categories Require Import Category Functor NaturalTransformation Iso.
 From Quince.TypeTheory Require Import CwF CwFWeaken CwFTypeCat CwFTySubst CwFPseudoMor
-  CwFPseudoPreserves.
+  CwFPseudoPreserves CwFTyPaths.
 
 (** * 1. Pseudo cwf-transformations *)
 
@@ -298,19 +298,6 @@ Section BaseId.
   Context `{Funext} {C D : PreCategory} {M : CwF C} {N : CwF D} (P : PseudoCwFData M N)
     (ob : cwf_ty M (cwf_empty M)) (ob' : cwf_ty N (cwf_empty N)).
 
-  (** A path [X = X[id]] of types, followed by [id⁺], is the identity of [Γ · X]. *)
-  Lemma tymor_weaken_id {Γ : D} (X : cwf_ty N Γ) (e : X = ty_subst (cwf_ty N) (cat_id Γ) X)
-    : cat_comp (iso_mor (idtoiso (C := ty_precategory N Γ) e)).1 (cwf_weaken N (cat_id Γ) X)
-      = cat_id _.
-  Proof.
-    apply (path_cwf_ext N).
-    - rewrite assoc', (cwf_p_weaken N), assoc, (iso_mor (idtoiso (C := ty_precategory N Γ) e)).2,
-        id_right, id_left.
-      reflexivity.
-    - rewrite (cwf_ext_tm_weaken_comp N).
-      generalize dependent (ty_subst (cwf_ty N) (cat_id Γ) X). intros Y e. destruct e. reflexivity.
-  Qed.
-
   (** The identity 2-cell is one of cwfs with a base type. *)
   Lemma pseudo_trans_id_base (hP : PseudoPreservesBase P ob ob')
     : PseudoTransBase ob ob' hP hP (pseudo_trans_id P).
@@ -327,7 +314,7 @@ Section BaseId.
                   (cwf_weaken N (pt_phi t (cwf_empty M))
                      (ty_subst (cwf_ty N) (pm_bang_inv P) ob'))).
       rewrite !assoc'. rewrite (ty_subst_hom_weaken N).
-      rewrite tymor_weaken_id, id_right.
+      rewrite (weaken_id_tymor N), id_right.
       rewrite assoc.
       change (iso_mor (pt_psi t (cwf_empty M) ob)).1
         with (psi_of_nat P P (nattrans_id (pm_fun P)) (cwf_empty M) ob).1.

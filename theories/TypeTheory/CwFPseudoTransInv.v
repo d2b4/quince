@@ -30,7 +30,7 @@
 From HoTT Require Import Basics Types.
 From Quince.Categories Require Import Category Functor NaturalTransformation Iso FullyFaithful.
 From Quince.TypeTheory Require Import CwF CwFTypeCat CwFTySubst CwFTySubstLaws CwFPseudoMor
-  CwFPseudoPreserves CwFPseudoTrans CwFPseudoTransComp.
+  CwFPseudoPreserves CwFPseudoTrans CwFPseudoTransComp CwFTyPaths.
 
 (** * 1. Inverse natural transformations *)
 

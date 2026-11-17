@@ -28,7 +28,7 @@
 From HoTT Require Import Basics Types.
 From Quince.Categories Require Import Category Functor Iso.
 From Quince.TypeTheory Require Import CwF NaturalModelCwF CwFWeaken CwFTypeCat CwFTySubst
-  CwFTySubstLaws CwFPi CwFPiMaps CwFPseudoSigmaTm CwFMorPiEval.
+  CwFTySubstLaws CwFPi CwFPiMaps CwFPseudoSigmaTm CwFTyPaths.
 
 (** * 1. Weakenings along paths of types *)
 
@@ -61,7 +61,7 @@ Section Generic.
     assert (k : e = (ty_subst_comp Ty u v Y)^ @ (ap (fun x => ty_subst Ty x Y) r
                                                    @ ty_subst_comp Ty u' v' Y))
       by apply path_ishprop.
-    rewrite k, (tymor_concat M), assoc', wb, <- wa, assoc, <- (tymor_concat M), concat_Vp.
+    rewrite k, <- (tymor_pp M), (ty_comp_mor M), assoc', wb, <- wa, assoc, <- (ty_comp_mor M), (tymor_pp M), concat_Vp.
     exact (id_left _).
   Qed.
 

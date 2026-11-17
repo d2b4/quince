@@ -21,10 +21,9 @@
     [ψ] along composites.
 
     Contents:
-    1. Paths of types
-    2. Along a path of substitutions
-    3. Along the identity and a composite
-    4. Composites of morphisms and paths
+    1. Along a path of substitutions
+    2. Along the identity and a composite
+    3. Composites of morphisms and paths
 
     Layer: TypeTheory.
 
@@ -32,7 +31,7 @@
 
 From HoTT Require Import Basics.
 From Quince.Categories Require Import Category Functor Iso.
-From Quince.TypeTheory Require Import CwF CwFWeaken CwFTypeCat CwFTySubst CwFMorPiEval.
+From Quince.TypeTheory Require Import CwF CwFWeaken CwFTypeCat CwFTySubst CwFTyPaths.
 
 Section Laws.
 
@@ -41,20 +40,7 @@ Section Laws.
   Local Notation Ty := (cwf_ty M).
   Local Notation tymor Γ e := (iso_mor (idtoiso (C := ty_precategory M Γ) e)).
 
-  (** * 1. Paths of types *)
-
-  (** [e · e'] as one path. *)
-  Lemma tymor_pp {Γ : C} {A B D : Ty Γ} (e : A = B) (e' : B = D)
-    : ty_comp M Γ (tymor Γ e) (tymor Γ e') = tymor Γ (e @ e').
-  Proof. destruct e, e'. exact (id_left _). Qed.
-
-  (** Types form a set, so two paths of types have one morphism. *)
-  Lemma tymor_hset {Γ : C} {A B : Ty Γ} (e e' : A = B) : tymor Γ e = tymor Γ e'.
-  Proof. exact (ap (fun x => tymor Γ x) (path_ishprop e e')). Qed.
-
-  Example tymor_idpath {Γ : C} (A : Ty Γ) : tymor Γ (idpath A) = ty_id M Γ A := idpath.
-
-  (** * 2. Along a path of substitutions *)
+  (** * 1. Along a path of substitutions *)
 
   (** [f[w] = e · f[w'] · e'] for [w = w']. *)
   Lemma ty_subst_hom_along {Γ Δ : C} {w w' : hom Δ Γ} (r : w = w') {A B : Ty Γ}
@@ -66,7 +52,7 @@ Section Laws.
     destruct r. apply path_ext_over. cbn. exact ((id_right _)^ @ (id_left _)^).
   Qed.
 
-  (** * 3. Along the identity and a composite *)
+  (** * 2. Along the identity and a composite *)
 
   (** [id⁺] is the morphism of [A[id] = A]. *)
   Lemma cwf_weaken_cat_id {Γ : C} (A : Ty Γ)
@@ -74,7 +60,7 @@ Section Laws.
   Proof.
     refine ((id_left _)^ @ _).
     refine (ap (fun g => cat_comp g.1 (cwf_weaken M (cat_id Γ) A))
-              (tymor_pp (ty_subst_id Ty A) (ty_subst_id Ty A)^
+              (tymor_pp M (ty_subst_id Ty A) (ty_subst_id Ty A)^
                @ ap (fun e => tymor Γ e) (concat_pV _))^ @ _).
     refine (assoc' _ _ _ @ _).
     refine (ap (cat_comp _) (weaken_id_tymor M A (ty_subst_id Ty A)^) @ _).
@@ -116,7 +102,7 @@ Section Laws.
     rewrite (assoc (A := C) (tymor Θ _).1 (tymor Θ _).1).
     change (cat_comp (tymor Θ (ty_subst_comp Ty u s B)^).1 (tymor Θ (ty_subst_comp Ty u s B)).1)
       with (ty_comp M Θ (tymor Θ (ty_subst_comp Ty u s B)^) (tymor Θ (ty_subst_comp Ty u s B))).1.
-    rewrite (tymor_pp _ _), concat_Vp.
+    rewrite (tymor_pp M _ _), concat_Vp.
     refine (ap (cat_comp g.1) (id_left _) @ _).
     (* [f[s][u] · u⁺ · s⁺ = u⁺ · f[s] · s⁺ = u⁺ · s⁺ · f]. *)
     refine (assoc _ _ _ @ _).
@@ -125,7 +111,7 @@ Section Laws.
     exact (ty_subst_hom_weaken M s f).
   Qed.
 
-  (** * 4. Composites of morphisms and paths *)
+  (** * 3. Composites of morphisms and paths *)
 
   Lemma ty_assoc {Γ : C} {A B E G : Ty Γ} (f : ty_hom M Γ A B) (g : ty_hom M Γ B E)
     (h : ty_hom M Γ E G)
@@ -171,7 +157,7 @@ Section Laws.
           (ty_comp M Θ (ty_subst_hom M (cat_comp u s) f) (tymor Θ (ty_subst_comp Ty u s B))).
   Proof.
     rewrite (ty_subst_hom_cat_comp u s f), !ty_assoc, tymor_pp_l, concat_Vp, tymor_1_l.
-    rewrite tymor_pp, concat_Vp. exact (tymor_1_r _)^.
+    rewrite (tymor_pp M), concat_Vp. exact (tymor_1_r _)^.
   Qed.
 
   (** [e · f · e' · g · e''] depends only on the ends of the paths. *)

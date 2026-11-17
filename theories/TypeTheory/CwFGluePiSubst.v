@@ -36,7 +36,7 @@ From HoTT Require Import Basics Types.
 From Quince.Categories Require Import Category Functor Iso FullyFaithful Comma.
 From Quince.TypeTheory Require Import CwF CwFWeaken CwFTypeCat CwFTySubst CwFTySubstLaws
   CwFPseudoMor CwFPi CwFPseudoPreserves CwFPseudoPiStable CwFPseudoPiIso CwFPseudoPiSubst
-  CwFGlueTy CwFGlueExt CwFGlue CwFGlueSigmaSubst CwFGluePiTy CwFGluePiSubstMap.
+  CwFGlueTy CwFGlueExt CwFGlue CwFGlueSigmaSubst CwFGluePiTy CwFGluePiSubstMap CwFTyPaths.
 
 (** * 1. Morphisms of types across the square of a glued morphism *)
 

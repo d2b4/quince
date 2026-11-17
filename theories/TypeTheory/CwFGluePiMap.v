@@ -13,7 +13,7 @@
     [j : A₂ ≅ QB₂[κ][ψ]] ([CwFGluePiTy.glue_pi_j]), [φ_w : Γ.QB[φ] ->
     FX.QB] the weakening of [φ], [κ = φ_w · ρ⁻¹] and [e] the map of the
     path [QB₂[κ] = QB₂[ρ⁻¹][φ_w]], by the composition law of weakenings
-    ([CwFMorPiEval.weaken_comp_tymor]); moving a term of [Π(A, B)]
+    ([CwFTyPaths.weaken_comp_tymor]); moving a term of [Π(A, B)]
     along a path of codomains [B = B'] composes its map with that path
     ([pi_tm_map_cod]); section 1 also has small lemmas on the maps of
     paths of types that [CwFGluePiSubstMap] uses.
@@ -39,7 +39,7 @@ From HoTT Require Import Basics Types.
 From Quince.Categories Require Import Category Functor Iso FullyFaithful.
 From Quince.TypeTheory Require Import CwF CwFWeaken CwFTypeCat CwFTySubst CwFTySubstLaws
   CwFPseudoMor CwFPi CwFPiMaps CwFPiMapsWk CwFPiIsoTy CwFPseudoPreserves CwFPseudoPiStable
-  CwFMorPiEval CwFGlueTy CwFGlueLift CwFGlueExt CwFGluePb CwFGluePiTy.
+  CwFTyPaths CwFGlueTy CwFGlueLift CwFGlueExt CwFGluePb CwFGluePiTy.
 
 (** * 1. Tools: a path of codomains on maps of terms, paths of types *)
 

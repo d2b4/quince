@@ -28,7 +28,7 @@
 From HoTT Require Import Basics Types.
 From Quince.Categories Require Import Category Functor NaturalTransformation Iso FullyFaithful.
 From Quince.TypeTheory Require Import CwF CwFTypeCat CwFTySubst CwFTySubstLaws CwFPseudoMor
-  CwFPseudoPreserves CwFPseudoTrans CwFMorPiEval.
+  CwFPseudoPreserves CwFPseudoTrans CwFTyPaths.
 
 (** * 1. The composite *)
 
@@ -75,7 +75,8 @@ Section Comp.
     rewrite !assoc.
     set (e := ty_subst_comp (cwf_ty N) (φs Γ) (φt Γ) (pm_ty R A)).
     rewrite (assoc' _ (iso_mor (idtoiso (C := ty_precategory N _) e^)).1).
-    rewrite <- tymor_concat, concat_Vp. cbn [idtoiso iso_mor idtomor proj1]. rewrite id_right.
+    rewrite <- (ty_comp_mor N _ (iso_mor (idtoiso (C := ty_precategory N _) e^))), (tymor_pp N), concat_Vp.
+    cbn [idtoiso iso_mor idtomor proj1]. rewrite id_right.
     rewrite (assoc' (iso_mor (pt_psi s Γ A)).1).
     rewrite <- (ty_subst_hom_weaken N (φs Γ) (iso_mor (pt_psi t Γ A))).
     rewrite !assoc. reflexivity.

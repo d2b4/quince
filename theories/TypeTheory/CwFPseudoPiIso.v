@@ -33,7 +33,7 @@ From HoTT Require Import Basics Types.
 From Quince.Categories Require Import Category Functor Iso FullyFaithful.
 From Quince.TypeTheory Require Import CwF CwFWeaken CwFTypeCat CwFTySubst CwFPseudoMor CwFPi
   CwFPiMaps CwFPiMapsWk CwFPiIsoTy CwFPseudoPreserves CwFPseudoWeaken CwFPseudoPiStable
-  CwFMorPiEval CwFPseudoPiCmp.
+  CwFTyPaths CwFPseudoPiCmp.
 
 Section PiJ.
 
