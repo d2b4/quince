@@ -1861,6 +1861,422 @@ and dominated by `λ`, so `density_of_sufficient` applies to it as is.
 not read; Halmos–Savage from memory; the statements typechecked at
 `05b6a89`.
 
+## Sufficiency (b4b)
+
+The work read for this hint and the next: Gentle, *Theory of Statistics*
+(the author's PDF, © 2000–2025): printed page `p` is PDF page `p + 18`;
+cited by printed page.
+
+Burkholder (1961) was not available; what is said of it is from memory
+and marked so.
+
+Continues "Sufficiency (b)". This row does not need (b4): the route
+below proves sufficiency of the permutation-invariant σ-algebra
+directly from the definition `IsSufficientSigma`, without the
+factorisation and without the Doob–Dynkin lemma. It is therefore not
+blocked, although its map row says "over (b4)".
+
+**Statements.**
+
+- F1. Gentle, Corollary 3.1.1 (p. 222): "The order statistics of a
+  random sample from a distribution dominated by a σ-finite measure are
+  sufficient."
+- F2. Gentle, the remark after it (p. 222): "Actually, the requirement
+  that the distribution be dominated by a σ-finite measure is not
+  necessary. The proof is a simple exercise in permutations."
+- Gentle's justification of F1 (p. 222) cites the joint density of the
+  order statistics, (1.141) (p. 64),
+  `n! ∏_{i=1}^n f(x_(i)) I_{x_(1) ≤ ⋯ ≤ x_(n)}`, and Exercise 1.46
+  (p. 150); see "Faults in the source".
+- Sufficiency is Gentle's Definition 3.3 (p. 222), in Quince
+  `DominatedSufficiency.IsSufficientSigma`: one function is a version
+  of every member's `P_θ(B | G)`.
+
+This hint states F1 and F2 for the σ-algebra `G_sym` of
+permutation-invariant Borel sets of `Rⁿ`, then identifies `G_sym` with
+the σ-algebra the order statistics generate (step 7). The general
+theorem behind both:
+
+- F3 (this hint's form). Let `I` be a finite, inhabited set of
+  measurable maps `s_i : X → X` closed under composition
+  (`s_i ∘ s_j = s_{r(i,j)}`, with `i ↦ r(i, j)` a bijection for each
+  `j`), and let every member of the family satisfy
+  `P_θ(s_i⁻¹ U) = P_θ(U)` for measurable `U`. Then the σ-algebra of
+  measurable sets `U` with `s_i⁻¹ U = U` for all `i` is sufficient, and
+  the common version of `P_θ(B | G)` is the orbit average
+  `k_B(x) = (1/|I|) Σ_i 1_B(s_i x)`.
+
+F1 for densities over Lebesgue measure on `R` is F3 with `X = Rⁿ` and
+`I` the permutations of `Fin n`; F2 is F3 with the `n`-fold product of
+any law.
+
+**Route.**
+
+1. `G_sym` (the invariant sets) is a σ-algebra: preimages commute with
+   complements and countable unions.
+2. The orbit average is invariant: `k_B(s_j x) = k_B(x)`, by
+   reindexing the sum along `i ↦ r(i, j)`.
+3. So `k_B` is `G_sym`-measurable: it is a finite sum of measurable
+   functions, and its preimages are invariant by step 2.
+4. `k_B` is a version of `P_θ(B | G_sym)` under every member: for
+   invariant measurable `A`, `A ∩ s_i⁻¹ B = s_i⁻¹ (A ∩ B)`, so
+   `∫ 1_B(s_i x) 1_A(x) dP_θ = P_θ(A ∩ B)` by the invariance of
+   `P_θ`, and averaging over `i` gives `∫ k_B 1_A dP_θ = ∫ 1_B 1_A dP_θ`.
+   `k_B` does not depend on `θ`, so this is sufficiency (F3).
+5. F1 over Lebesgue measure: the product density `∏ p_θ(x_i)` is
+   symmetric (`prod_fin_equiv`), and Lebesgue measure on `Rⁿ` is
+   invariant under permutations (`lebesgue_vec_permute`), so each
+   `p_θ^{⊗n} · λⁿ` is invariant on measurable sets, by the change of
+   variables along the permutation and `MeasureAgree`.
+6. F2: the `n`-fold product `Q^{⊗n}` of a probability measure `Q` on
+   `R` is invariant under permutations, since both sides agree on boxes
+   and boxes form a generating π-system (`Measure/VecBoxUnique`'s
+   `is_vec_box`, with `Measure/SigmaFiniteUnique`). Quince has
+   Lebesgue measure on `Rⁿ` (`lebesgue_vec`, built by recursion through
+   `prod_measure` and `vec_snoc`), but no `n`-fold product of a general
+   law on `Fin n → R`; building it the same way is the first piece of
+   (x3).
+7. Order statistics: any measurable `srt : Rⁿ → Rⁿ` with
+   `srt x` a permutation of `x` and `srt (x ∘ e) = srt x` generates
+   exactly `G_sym`. A set `srt⁻¹ V` is invariant; conversely an
+   invariant measurable `U` equals `srt⁻¹ U`, because `srt x` is a
+   permutation of `x`. Such a map exists (the sort): its `k`-th
+   coordinate is `x_(k) = max_{|S| = n−k+1} min_{i ∈ S} x_i`, a finite
+   max–min of coordinates, hence continuous and Borel.
+
+**Lemmas in build order.**
+
+L1–L7 (F3, steps 1–4):
+
+```coq
+(* over `{Univalence} `{ExcludedMiddle} {X Th : Type} `{Measurable X} `{!IsSigmaAlgebra X}
+   {I : Type} `{Finite I} (s : I -> X -> X) `{ms : forall i, IsMeasurableMap (s i)}
+   (r : I -> I -> I) (hr : forall j, IsEquiv (fun i => r i j))
+   (hs : forall i j x, s i (s j x) = s (r i j) x)
+   (mu : Th -> (X -> HProp) -> ennreal) `{forall th, IsMeasure (mu th)}
+   (hfin : forall th U, mu th U <> infty)
+   (hinv : forall th i U, is_measurable U -> mu th (preimage (s i) U) = mu th U) *)
+(* L1, proposed *)
+Definition invariant_sigma (U : X -> HProp) : Type
+  := (is_measurable U * (forall i, preimage (s i) U = U))%type.
+(* L2 *)
+Lemma issigmaalgebra_invariant : @IsSigmaAlgebra X invariant_sigma.
+(* L3, proposed *)
+Definition orbit_average (B : X -> HProp) (x : X) : R
+  := fsum (fun i => rind B (s i x)) / INR (fcard I).
+(* L4 *)
+Lemma orbit_average_invariant (B : X -> HProp) (j : I) (x : X)
+  : orbit_average B (s j x) = orbit_average B x.
+(* L5 *)
+Lemma measurable_orbit_average (B : X -> HProp) (mB : is_measurable B)
+  : @IsMeasurableMap X R invariant_sigma _ (orbit_average B).
+(* L6 *)
+Theorem cond_exp_orbit_average (inh : I) (th : Th) (B : X -> HProp) (mB : is_measurable B)
+  : IsCondExpOf (mu th) invariant_sigma (rind B) (orbit_average B).
+(* L7: F3 *)
+Theorem sufficient_invariant (inh : I) : IsSufficientSigma invariant_sigma mu.
+
+(* test, with its proof: a one-element family averages to the indicator *)
+Example orbit_average_unit `{Univalence} `{ExcludedMiddle} {X : Type} (B : X -> HProp) (x : X)
+  : orbit_average (I := Unit) (fun _ y => y) B x = rind B x / INR 1.
+Proof. unfold orbit_average. rewrite (fsum_contr (fun _ : Unit => rind B x)). reflexivity. Qed.
+```
+
+L8–L12 (F1 over Lebesgue measure, step 5): the permutations of
+`Fin n` act by `x ↦ x ∘ e`, composition reverses order
+(`r e e' = e' ∘ e`), and the identity makes the family inhabited.
+
+```coq
+(* over `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} *)
+(* L8, proposed *)
+Definition vec_permute {n : nat} (e : Fin n <~> Fin n) (x : Fin n -> R) : Fin n -> R
+  := fun i => x (e i).
+(* L9, with its proof *)
+Lemma vec_permute_compose {n : nat} (e e' : Fin n <~> Fin n) (x : Fin n -> R)
+  : vec_permute e (vec_permute e' x) = vec_permute (e' oE e) x.
+Proof. reflexivity. Qed.
+(* L10 *)
+Lemma vec_density_permute (p : R -> R) (n : nat) (e : Fin n <~> Fin n) (x : Fin n -> R)
+  : vec_density (fun _ => p) n (vec_permute e x) = vec_density (fun _ => p) n x.
+(* L11 *)
+Lemma sample_law_permute (p : R -> R) `{!IsMeasurableMap p} (p0 : forall t, 0 ≤ p t)
+  (n : nat) (e : Fin n <~> Fin n) (U : (Fin n -> R) -> HProp) (mU : is_measurable U)
+  : with_density (lebesgue_vec n) (vec_density (fun _ => p) n) (preimage (vec_permute e) U)
+    = with_density (lebesgue_vec n) (vec_density (fun _ => p) n) U.
+(* L12: F1 over Lebesgue measure, for the invariant σ-algebra *)
+Theorem sufficient_symmetric {Th : Type} (p : Th -> R -> R)
+  `{forall th, IsMeasurableMap (p th)} (p0 : forall th t, 0 ≤ p th t) (n : nat)
+  (hfin : forall th U, with_density (lebesgue_vec n) (vec_density (fun _ => p th) n) U <> infty)
+  : IsSufficientSigma (invariant_sigma (I := Fin n <~> Fin n) vec_permute)
+      (fun th => with_density (lebesgue_vec n) (vec_density (fun _ => p th) n)).
+```
+
+L13–L15 (step 7). `sigma_of_map S` is the σ-algebra a map generates,
+proposed in this file's (b4c) hint as `sigma_of_map`; build it here if
+(b4c) (x2) has not landed.
+
+```coq
+(* over `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} (n : nat) *)
+(* L13, proposed *)
+Definition IsSortMap (srt : (Fin n -> R) -> (Fin n -> R)) : Type
+  := ((forall x, merely {e : Fin n <~> Fin n & srt x = vec_permute e x})
+      * (forall (e : Fin n <~> Fin n) x, srt (vec_permute e x) = srt x))%type.
+(* L14 *)
+Theorem sigma_of_sort_invariant (srt : (Fin n -> R) -> (Fin n -> R)) `{!IsMeasurableMap srt}
+  (hs : IsSortMap srt) (U : (Fin n -> R) -> HProp)
+  : sigma_of_map srt U <-> invariant_sigma (I := Fin n <~> Fin n) vec_permute U.
+(* L15 *)
+Lemma sort_map_exists : merely {srt : (Fin n -> R) -> (Fin n -> R)
+                                & (IsMeasurableMap srt * IsSortMap srt)%type}.
+```
+
+L16 (F2, step 6), not typechecked because the measure it needs is
+absent: for a probability measure `Q` on `R` and its proposed `n`-fold
+product `Q^{⊗n}` on `Fin n → R` (`vec_prod_measure Q n`, built as
+`lebesgue_vec` is), `Q^{⊗n}(x ∘ e ∈ U) = Q^{⊗n}(U)` for measurable `U`;
+then `sufficient_invariant` gives F2 for any family `{Q_θ^{⊗n}}`.
+
+**Already in Quince.**
+
+- `Statistics/RaoBlackwell`: `IsCondExpOf` (a version: `G`-measurable,
+  integrable, the set integrals over `G`); `IsSufficientFor`.
+- `Statistics/DominatedSufficiency`: `IsSufficientSigma` (the goal's
+  shape), `sufficient_sigma_full` (the full σ-algebra is sufficient).
+- `Combinatorics/FiniteSum.fsum`, `FiniteSumTypes.fsum_contr`;
+  `LinearAlgebra/PermSum.prod_fin_equiv` (a product over `Fin n`
+  reindexed by a permutation), for L10.
+- `Measure/LebesgueVecInvariant.lebesgue_vec_permute` (Lebesgue measure
+  on `Rⁿ` is invariant under `x ↦ x ∘ e` on measurable sets), for L11,
+  with `Measure/ChangeOfVariables.integral_pushforward` and
+  `Measure/MeasureAgree.lintegral_agree`.
+- `Statistics/ProductDensity.vec_density`; `Measure/LebesgueVec`
+  (`lebesgue_vec`), `Measure/VecSigma` (`measurable_vec`),
+  `Measure/VecBoxUnique` (boxes, a generating π-system) for L16.
+- `Measure/IndicatorReal` (`rind`, `measurable_rind`).
+
+Quince lacks: the invariant σ-algebra, a σ-algebra generated by a map,
+a sort map, and an `n`-fold product of a general law on `Fin n → R`.
+
+**Obstacles.**
+
+- `fsum` needs `Finite I`. For `Fin n <~> Fin n` instance search finds
+  `Combinatorics/FiniteClosure.finite_aut`, which needs `Funext`
+  (typechecked; `Univalence` supplies it). If it is not
+  found, see `pitfalls.md`, "Instance search: missing or wrong
+  instances".
+- The `merely` in L13: a permutation sorting `x` is found by comparing
+  coordinates, which needs decidable order; under `ExcludedMiddle` it
+  exists merely, which is enough for L14 (its goal is a proposition).
+- L15's max–min formula needs no case split once `Rmax` and `Rmin`
+  are used; its measurability goes coordinate by coordinate, each
+  coordinate a finite max–min of measurable coordinates. The
+  σ-algebra on `Fin n → R` is resized and read at two universe
+  instances (`Measure/VecSigma.measurable_vec_change` moves between
+  them), so read `pitfalls.md`, "Universes: measures and σ-algebras",
+  before L15 and L16.
+- L7's `inh : I` keeps the average a division by a positive count; for
+  the permutations take `equiv_idmap`.
+
+**Split.**
+
+- (b4b x1) L1–L7, F3. One file, `Statistics/InvariantSufficiency`.
+  Locators: Gentle p. 222 (Definition 3.3; the remark F2).
+- (b4b x2) L8–L12, F1 over Lebesgue measure. One file,
+  `Statistics/OrderSufficiency`. Locators: Gentle Corollary 3.1.1,
+  p. 222; (1.141), p. 64.
+- (b4b x3) L16, F2: the `n`-fold product of a law on `Fin n → R`, its
+  boxes and its permutation invariance, then `sufficient_invariant`.
+  Two or three files (`Probability/VecProduct`). Locator: Gentle p. 222
+  (the remark).
+- (b4b x4) L13–L15, the order statistics generate the invariant
+  σ-algebra; after (b4c) (x2) or with `sigma_of_map` built here.
+  Locator: Gentle p. 222.
+
+**Faults in the source.**
+
+- Gentle p. 222 and Exercise 1.46 (p. 150) say the joint PDF of the
+  order statistics, (1.141), "is equal to" (Exercise 1.46) or "is the
+  same as" (p. 222) the joint PDF of the unordered variables,
+  `∏ f(xᵢ)`. They are different functions: (1.141) carries the factor
+  `n!` and the indicator of `x_(1) ≤ ⋯ ≤ x_(n)`; at `n = 2` it is
+  `2 f(y₁) f(y₂) 1{y₁ ≤ y₂}` against `f(x₁) f(x₂)` (checked by hand).
+  What the corollary needs is that `∏ f(xᵢ) = ∏ f(x_(i))`, so the
+  joint density is a function of the order statistics, with `h = 1` in
+  the factorisation (3.23). The route above does not use either form.
+
+**Checked against.** Gentle, pp. 64, 150, 222 (rendered pages). The Quince
+declarations named were found by `git grep` at `ff165b0d`; the statements
+typecheck at `2c4ebfcd`, with their proofs `Admitted` unless a proof is
+shown, in a scratch file outside the repository.
+
+## Sufficiency (b4c)
+
+Continues "Sufficiency (b)". The row is not blocked: the route uses
+(b2) and (b3b), which are present, and not (b4).
+
+**Statements.**
+
+- F1. Gentle, p. 222 (in the discussion after Definition 3.3): "a
+  function of a sufficient statistic may not be sufficient, but if a
+  sufficient statistic can be defined as a measurable function of
+  another statistic, then that other statistic is necessarily
+  sufficient (exercise)."
+- What the source asks: Gentle states F1 with no hypothesis beyond
+  Definition 3.3's setting (a sample `X` from `P ∈ 𝒫`); he names no
+  dominating measure there. Domination appears only in Theorem 3.1 on
+  the same page, "Let 𝒫 be a family of distributions dominated by a
+  σ-finite measure ν". The row's "(a dominated family)" is therefore
+  this hint's hypothesis, not Gentle's, and it is needed: from memory,
+  Burkholder (1961, *Ann. Math. Statist.*, "Sufficiency in the
+  undominated case") gives an undominated family and σ-algebras
+  `G ⊆ G'` with `G` sufficient and `G'` not, and taking `S` the
+  identity into `(X, G')` and `T` the identity into `(X, G)` turns it
+  into a counterexample to F1 for statistics. That paper was not read;
+  a session should state F1 with domination and cite Gentle's
+  Theorem 3.1 for the hypothesis.
+
+This hint's forms:
+
+- F2 (σ-algebras). Let `𝒫 = {P_θ}` be finite measures dominated by a
+  σ-finite `ν`, and `G ⊆ G'` sub-σ-algebras of the measurable sets. If
+  `G` is sufficient, so is `G'`.
+- F3 (statistics, Gentle's F1 under domination). If `T = g ∘ S` with
+  `g` measurable and `σ(T)` sufficient, then `σ(S)` is sufficient,
+  since `σ(T) ⊆ σ(S)`.
+
+**Route.**
+
+1. If the family is empty, any `k` is a common version; otherwise
+   (`ExcludedMiddle` on `merely Th`) the Halmos–Savage lemma
+   (`halmos_savage`) gives members `θᵢ` with the family's null sets,
+   and `DominatedFactor.hs_measure` is a finite `λ` dominating the
+   family.
+2. For measurable `B`, take a version `k` of `E_λ(1_B | G')`
+   (`CondExpL1Exists.cond_exp_l1_exists`, `λ` finite), clamped to
+   `[0, 1]` if convenient (`cond_exp_clamp`). It does not depend on `θ`.
+3. For each `θ`, `density_of_sufficient_hs` gives, merely, a
+   `G`-measurable `f_θ ≥ 0` with `P_θ = f_θ · λ` on measurable sets.
+   `f_θ` is `G'`-measurable because `G ⊆ G'`, and integrable under `λ`
+   because `P_θ` is finite (L2); so is `1_B f_θ`.
+4. `DensityVersion.cond_exp_of_density` (with `ν := λ`, `G := G'`,
+   `g := f_θ`) makes `k` a version under `f_θ · λ`, and
+   `DensityVersion.cond_exp_of_agree` carries it to `P_θ`, which agrees
+   with `f_θ · λ` on measurable sets.
+5. `IsCondExpOf` is a proposition (L1), so the merely given `f_θ` of
+   step 3 is eliminated inside each `θ`; no choice over `Th` is needed.
+6. F3: `σ(g ∘ S) ⊆ σ(S)` (L6), then F2 (L7).
+
+**Lemmas in build order.**
+
+```coq
+(* over `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} {X Th : Type} `{Measurable X}
+   `{!IsSigmaAlgebra X} (mu : Th -> (X -> HProp) -> ennreal) `{forall th, IsMeasure (mu th)}
+   (hfin : forall th U, mu th U <> infty)
+   (G G' : (X -> HProp) -> Type) (sG : @IsSigmaAlgebra X G) (sG' : @IsSigmaAlgebra X G')
+   (hGG' : forall U, G U -> G' U) (sub' : forall U, G' U -> is_measurable U) *)
+(* L1: being a version is a proposition; no such instance exists at 2c4ebfcd *)
+Lemma ishprop_iscondexpof (m : (X -> HProp) -> ennreal) `{!IsMeasure m} (T0 k : X -> R)
+  : IsHProp (IsCondExpOf m G' T0 k).
+(* L2: a density of a finite measure is integrable *)
+Lemma integrable_density_of_agree (nu : (X -> HProp) -> ennreal) `{!IsMeasure nu}
+  (th : Th) (f : X -> R) `{!IsMeasurableMap f} (f0 : forall x, 0 ≤ f x)
+  (e : mu th ⊤ = with_density nu f ⊤)
+  : IsIntegrable nu f.
+(* L3: F2 *)
+Theorem sufficient_sigma_mono `{IsHSet Th} (nu : (X -> HProp) -> ennreal) `{!IsMeasure nu}
+  (em : Exhaustion nu) (dom : forall th, abs_cont (mu th) nu)
+  (suff : IsSufficientSigma G mu)
+  : IsSufficientSigma G' mu.
+
+(* L4, proposed: the σ-algebra a map generates, and that it is one *)
+Definition sigma_of_map {X Y : Type} `{Measurable Y} (S : X -> Y) (U : X -> HProp) : Type
+  := merely {V : Y -> HProp & (is_measurable V * (U = preimage S V))%type}.
+Lemma issigmaalgebra_sigma_of_map `{Univalence} `{HasTrChoice 0 nat} {X Y : Type}
+  `{IsSigmaAlgebra Y} (S : X -> Y)
+  : @IsSigmaAlgebra X (sigma_of_map S).
+(* L5, with its proof *)
+Lemma sigma_of_map_measurable {X Y : Type} `{IsSigmaAlgebra X} `{Measurable Y} (S : X -> Y)
+  `{!IsMeasurableMap S} (U : X -> HProp)
+  : sigma_of_map S U -> is_measurable U.
+Proof.
+  refine (Trunc_rec _). intros [V [mV e]].
+  exact (transport is_measurable e^ (IsMeasurableMap0 V mV)).
+Qed.
+(* L6, with its proof *)
+Lemma sigma_of_map_compose {X Y Z : Type} `{Measurable Y} `{Measurable Z} (S : X -> Y)
+  (g : Y -> Z) `{!IsMeasurableMap g} (U : X -> HProp)
+  : sigma_of_map (fun x => g (S x)) U -> sigma_of_map S U.
+Proof.
+  intro h. strip_truncations. destruct h as [V [mV e]].
+  exact (tr (preimage g V; (IsMeasurableMap0 V mV, e))).
+Qed.
+(* L7: F3, Gentle's exercise with domination *)
+Theorem sufficient_of_function `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat}
+  {X Y Z Th : Type} `{Measurable X} `{!IsSigmaAlgebra X} `{Measurable Y} `{!IsSigmaAlgebra Y}
+  `{Measurable Z} `{!IsSigmaAlgebra Z} `{IsHSet Th}
+  (mu : Th -> (X -> HProp) -> ennreal) `{forall th, IsMeasure (mu th)}
+  (hfin : forall th U, mu th U <> infty)
+  (nu : (X -> HProp) -> ennreal) `{!IsMeasure nu} (em : Exhaustion nu)
+  (dom : forall th, abs_cont (mu th) nu)
+  (S : X -> Y) `{!IsMeasurableMap S} (g : Y -> Z) `{!IsMeasurableMap g}
+  (suff : IsSufficientSigma (sigma_of_map (fun x => g (S x))) mu)
+  : IsSufficientSigma (sigma_of_map S) mu.
+```
+
+L5 and L6 were proved when typechecked. L3's `IsHSet Th` is
+`halmos_savage`'s hypothesis. L1 follows from
+`Measure/MeasurableMap.ishprop_ismeasurablemap`,
+`Measure/Integrable.ishprop_isintegrable` and `R` being a set.
+
+**Already in Quince.**
+
+- `Statistics/HalmosSavage.halmos_savage` (members `θᵢ` with the
+  family's null sets; takes `IsHSet Th`, `Exhaustion ν` and
+  `merely Th`).
+- `Statistics/DominatedFactor`: `hs_measure` (the finite measure
+  `λ = Σ cᵢ P_θᵢ`), `hs_measure_finite`, `density_of_sufficient_hs`
+  (a sufficient `G` gives each member, merely, a `G`-measurable density
+  with respect to `λ`), `cond_exp_clamp`; `factor_of_sufficient` is the
+  same machinery with `ν`.
+- `Statistics/DensityVersion.cond_exp_of_density` (a version under `ν`
+  is a version under `g · ν` for `G`-measurable `g ≥ 0` with `T₀ g`
+  integrable) and `cond_exp_of_agree` (measures equal on the measurable
+  sets have the same versions).
+- `Measure/CondExpL1Exists.cond_exp_l1_exists` (a version of
+  `E_μ(f | G)` exists, merely, for finite `μ`).
+- `Measure/WithDensity.with_density` is `lintegral ν (of_real (f · 1_U))`,
+  so L2 unfolds it at `U = ⊤`, with `f ≥ 0`.
+- `Measure/MeasurableMap.ishprop_ismeasurablemap`,
+  `Measure/Integrable.ishprop_isintegrable`, for L1.
+- `Statistics/DominatedSufficiency.IsSufficientSigma`;
+  `sufficient_of_density` is the same proof with a single family of
+  densities given as data, which step 3 does not have.
+
+Quince lacks a σ-algebra generated by a map (L4); (b4) needs one too.
+
+**Obstacles.**
+
+- Step 3 gives each density merely, per `θ`; collecting them into
+  `g : Th → X → R` for `sufficient_of_density` would need choice over
+  `Th`. Step 5 avoids it.
+- `ExcludedMiddle` decides whether the family is inhabited (step 1).
+- `sigma_of_map` uses an equality of predicates `U = preimage S V`,
+  which needs `Univalence` (as `Subsets` does), and countable unions
+  in L4 need `HasTrChoice 0 nat` to choose the `Vₙ`.
+
+**Split.**
+
+- (b4c x1) L1–L3, F2. One file, `Statistics/SufficientMono`. Locators:
+  Gentle p. 222 (the exercise; Theorem 3.1 for the domination).
+- (b4c x2) L4–L7, F3. One file, `Measure/SigmaOfMap` for L4–L6 and
+  L7 in `Statistics/SufficientMono`. Locator: Gentle p. 222.
+
+**Checked against.** Gentle, p. 222 (rendered pages). Not read: Burkholder
+(1961), counterexample. The Quince declarations named were found by `git
+grep` at `ff165b0d`; the statements typecheck at `2c4ebfcd`, with their
+proofs `Admitted` unless a proof is shown, in a scratch file outside the
+repository.
+
 ## Fisher information and the Cramér–Rao bound
 
 **Statements.** Gentle, (1.83) (p. 43): the Fisher information
@@ -2154,6 +2570,189 @@ property and `ae_eventually_list`, `sample_expectation`, `sample_integrable`,
   `dist_self` replaces (a1)'s `hself`.
 
 The finite subcover is on p. 3 of the handout (text, read 2026-11-02).
+
+## Maximum likelihood (a4)
+
+The work read: Wellner, Statistics 581, "Revision of Section 4.4:
+Consistency of Maximum Likelihood Estimates" (handout dated 11/30/2001,
+6 pages); printed page = PDF page.
+
+Continues "Maximum likelihood (a)", which already follows this
+handout's Theorems 2 and 3 for the log-likelihood ratio. Wellner's
+handout proves Theorems 1 and 2 and Lemma 1 completely (pp. 2–4), so
+this row gets the short treatment: a session follows the handout. The
+row is not blocked.
+
+**Statements.** Wellner, Statistics 581 handout (11/30/2001), setting
+A–B (p. 1): `X, X₁, …, Xₙ` i.i.d. `P` on `(𝒳, 𝒜)`, `f(·, θ)` measurable
+and in `L¹(P)`, `g(θ) = P f(·, θ)`, `ℙₙ f = (1/n) Σ f(Xᵢ)`.
+
+- F1. Theorem 1 (Le Cam; p. 2): (a) `Θ` compact, (b) `f(x, ·)`
+  continuous for all `x`, (c) `|f(x, θ)| ≤ F(x)` with `E F(X) < ∞`; then
+  `sup_θ |ℙₙ f(·, θ) − P f(·, θ)| → 0` almost surely.
+- F2. Theorem 2 (p. 2): (a) as above, (b) `f(x, ·)` upper
+  semicontinuous, (c) `f(x, θ) ≤ F(x)` with `E F(X) < ∞`, (d) for all
+  `θ` and small `ρ > 0`, `sup_{|θ' − θ| < ρ} f(x, θ')` measurable; then
+  `limsup_n sup_θ ℙₙ f(·, θ) ≤ sup_θ g(θ)` almost surely.
+- F3. Lemma 1 (p. 4): under F2's conditions `g` is upper
+  semicontinuous.
+
+**Proofs.** Theorem 2, pp. 2–3 (monotone convergence for the ball
+suprema `ψ(x, θ, ρ)`, a finite subcover, the strong law on each ball);
+Theorem 1, pp. 3–4 (condition (d) from a countable dense subset, `g`
+continuous by dominated convergence, Theorem 2 for `f − g` and
+`g − f`); Lemma 1, p. 4 (Fatou).
+
+**Gaps a session must fill.**
+
+1. Suprema as data. As in `WaldLocal`, condition (d) is a hypothesis
+   giving measurable `ψ θ n` that are least upper bounds over the ball
+   of radius `1/(n+1)` (`IsBallSup` below; `WaldLocal.IsLocalSup` is
+   its instance at `llr`, by `idpath`). Wellner's condition for all
+   sufficiently small `ρ > 0` becomes one for every `ρ = 1/(n+1)`.
+2. `sup_θ g(θ)` need not be computed: F2 is stated for any upper bound
+   `G` of `g`, which is equivalent.
+3. The finite subcover is indexed by a Σ-type of pairs `(θ, n)` whose
+   ball supremum has mean below `g(θ) + ε`, as `WaldConsistency`'s
+   `WaldBall` is, so no choice over `Θ` is made.
+4. Lemma 1 by the ball suprema instead of Fatou: `g(θ') ≤ P ψ(·, θ, ρ)`
+   for `θ'` in the ball, and `P ψ(·, θ, 1/(n+1)) → g(θ)`; this uses
+   (d), which Lemma 1 assumes, and gives the ε–δ form directly.
+5. Theorem 1's countable dense subset of a ball: `Θ` is a compact
+   metric space, so it has finite `1/(m+1)`-nets, chosen for all `m` by
+   `HasTrChoice 0 nat`; the net points in the open ball are dense in
+   it. With continuity this gives the measurable ball suprema of `f`
+   and `−f` (L11).
+6. The sample is `WaldSample`'s: maps `Y k : Ω → X`, pairwise
+   independent (`PairwiseIndependentObs`), identically distributed; the
+   strong law for one function (L4) is `WaldSample.sample_average_cv`
+   without its density `q`: `etemadi` applied to `h ∘ Y k`.
+
+**Typechecked statements:**
+
+```coq
+(* L1, proposed *)
+Definition IsBallSup {X Th : Type} (dTh : Th -> Th -> R) (f : Th -> X -> R) (th : Th) (rho : R)
+  (s : X -> R) : Type
+  := prod (forall x th', dTh th th' < rho -> f th' x ≤ s x)
+          (forall x b, (forall th', dTh th th' < rho -> f th' x ≤ b) -> s x ≤ b).
+(* test, with its proof *)
+Example islocalsup_ballsup `{Univalence} `{ExcludedMiddle} {X Th : Type} (dTh : Th -> Th -> R)
+  (p : Th -> X -> R) (th0 th : Th) (rho : R) (s : X -> R)
+  : IsLocalSup dTh p th0 th rho s = IsBallSup dTh (llr p th0) th rho s
+  := idpath.
+
+(* over `{Univalence} `{ExcludedMiddle} {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
+   {Om : Type} `{Measurable Om} `{!IsSigmaAlgebra Om}
+   (P : (Om -> HProp) -> R) `{!IsProbabilityMeasure P}
+   (Y : nat -> Om -> X) `{hY : forall k, IsMeasurableMap (Y k)}
+   (hind : PairwiseIndependentObs P Y)
+   (hident : forall k, pushforward (Y k) P = pushforward (Y O) P)
+   {Th : Type} (dTh : Th -> Th -> R) `{!IsMetric dTh}
+   (f : Th -> X -> R) `{hf : forall th, IsMeasurableMap (f th)}
+   `{hint : forall th, IsIntegrable (pmeasure P) (fun w => f th (Y O w))}
+   (F : X -> R) `{!IsMeasurableMap F} `{!IsIntegrable (pmeasure P) (fun w => F (Y O w))} *)
+(* L2, L3, proposed: Wellner's ℙₙ h (over n + 1 observations) and P h *)
+Definition sample_mean (h : X -> R) (n : nat) (w : Om) : R
+  := sum_range (fun k => h (Y k w)) (S n) * / INR (S n).
+Definition pop_mean (h : X -> R) : R := expectation P (fun w => h (Y O w)).
+Example sample_mean_single (h : X -> R) (w : Om)
+  : sample_mean h 0 w = (0 + h (Y O w)) * / INR 1
+  := idpath.
+(* L4 *)
+Lemma sample_mean_cv (h : X -> R) `{!IsMeasurableMap h}
+  `{!IsIntegrable (pmeasure P) (fun w => h (Y O w))}
+  : ae (pmeasure P) (fun w => Un_cv (fun n => sample_mean h n w) (pop_mean h)).
+
+(* further over (b), (c), (d) of Theorem 2:
+   (husc : forall th x eps, 0 < eps -> merely {delta : R & prod (0 < delta)
+              (forall th', dTh th th' < delta -> f th' x < f th x + eps)})
+   (hF : forall th x, f th x ≤ F x)
+   (psi : Th -> nat -> X -> R)
+   (hsup : forall th n, IsBallSup dTh f th (/ INR (S n)) (psi th n))
+   `{hpsi : forall th n, IsMeasurableMap (psi th n)} *)
+(* L5 *)
+Lemma ball_sup_cv (th : Th) (x : X) : Un_cv (fun n => psi th n x) (f th x).
+(* L6 *)
+Lemma ball_sup_integrable (th : Th) (n : nat)
+  : IsIntegrable (pmeasure P) (fun w => psi th n (Y O w)).
+(* L7 *)
+Lemma ball_sup_mean_cv (th : Th) : Un_cv (fun n => pop_mean (psi th n)) (pop_mean (f th)).
+(* L8: F3, Lemma 1 *)
+Theorem pop_mean_usc (th : Th) (eps : R) (he : 0 < eps)
+  : merely {delta : R & prod (0 < delta)
+      (forall th', dTh th th' < delta -> pop_mean (f th') < pop_mean (f th) + eps)}.
+(* L9: F2 at one ε *)
+Theorem lecam_upper (cTh : @IsCompact Th (open_metric dTh) ⊤) (G : R)
+  (hG : forall th, pop_mean (f th) ≤ G) (eps : R) (he : 0 < eps)
+  : merely (ae (pmeasure P) (fun w => merely {M : nat & forall n, (M <= n)%nat
+               -> forall th, sample_mean (f th) n w ≤ G + eps})).
+(* L10: F2 *)
+Theorem lecam_upper_ae `{HasTrChoice 0 nat} (cTh : @IsCompact Th (open_metric dTh) ⊤) (G : R)
+  (hG : forall th, pop_mean (f th) ≤ G)
+  : merely (ae (pmeasure P) (fun w => forall eps, 0 < eps
+       -> merely {M : nat & forall n, (M <= n)%nat
+            -> forall th, sample_mean (f th) n w ≤ G + eps})).
+
+(* back in the outer context *)
+(* L11: Theorem 1's condition (d) from continuity *)
+Lemma ball_sup_of_continuous `{HasTrChoice 0 nat} (cTh : @IsCompact Th (open_metric dTh) ⊤)
+  (hcont : forall th x eps, 0 < eps -> merely {delta : R & prod (0 < delta)
+             (forall th', dTh th th' < delta -> Rabs (f th' x - f th x) < eps)})
+  (hF : forall th x, Rabs (f th x) ≤ F x) (th : Th) (rho : R) (hr : 0 < rho)
+  : merely {s : X -> R & prod (IsMeasurableMap s) (IsBallSup dTh f th rho s)}.
+(* L12 *)
+Lemma pop_mean_continuous
+  (hcont : forall th x eps, 0 < eps -> merely {delta : R & prod (0 < delta)
+             (forall th', dTh th th' < delta -> Rabs (f th' x - f th x) < eps)})
+  (hF : forall th x, Rabs (f th x) ≤ F x) (th : Th) (eps : R) (he : 0 < eps)
+  : merely {delta : R & prod (0 < delta)
+      (forall th', dTh th th' < delta -> Rabs (pop_mean (f th') - pop_mean (f th)) < eps)}.
+(* L13: F1, Theorem 1 *)
+Theorem lecam_uniform `{HasTrChoice 0 nat} (cTh : @IsCompact Th (open_metric dTh) ⊤)
+  (hcont : forall th x eps, 0 < eps -> merely {delta : R & prod (0 < delta)
+             (forall th', dTh th th' < delta -> Rabs (f th' x - f th x) < eps)})
+  (hF : forall th x, Rabs (f th x) ≤ F x)
+  : merely (ae (pmeasure P) (fun w => forall eps, 0 < eps
+       -> merely {M : nat & forall n, (M <= n)%nat
+            -> forall th, Rabs (sample_mean (f th) n w - pop_mean (f th)) ≤ eps})).
+```
+
+Departures, stated next to the statements: `ℙₙ` averages the `n + 1`
+observations `Y 0, …, Y n`; F2 has an upper bound `G` in place of
+`sup g`; (d) holds at every radius `1/(n+1)`; the conclusions are
+`merely` because the finite subcover is given merely, as in
+`WaldConsistency.wald_separation`.
+
+**Already in Quince.** `Statistics/WaldSample` (`PairwiseIndependentObs`,
+`sample_average_cv`, `ae_eventually_list`), `Statistics/WaldLocal`
+(`IsLocalSup`, `local_sup_cv`, the model for L5), `Statistics/WaldConsistency`
+(`WaldBall`, `wald_cover`, `wald_separation`: L9's proof for `llr`),
+`Probability/Etemadi.etemadi`, `Topology/Compact.IsCompact`,
+`Topology/Metric.open_metric`, `Measure/DominatedConvergence.dominated_convergence`
+(L7, L12). A session may restate `WaldConsistency`'s separation step
+through L9 and record it in the file header; it should not reprove it.
+
+**Faults in the source.** Two misprints, checked on the rendered pages:
+p. 2 reads "conditions on f and P under which (2) holds", where the
+display is labelled (0.2); and Theorem 2 (b) reads "upper 1 in θ" in
+both the text and the rendered glyphs, where Theorem 3 (b) (p. 5) and
+the proof (p. 2, "by (b)") need upper semicontinuity. The second is
+already noted in "Maximum likelihood (a)".
+
+**Split.**
+
+- (a4 x1) L1–L10, F2 and F3. One file, `Statistics/LeCamUpper`.
+  Locators: Wellner Theorem 2 (p. 2) and its proof (pp. 2–3), Lemma 1
+  (p. 4).
+- (a4 x2) L11–L13, F1. One file, `Statistics/LeCamUniform`. Locators:
+  Wellner Theorem 1 (p. 2) and its proof (pp. 3–4).
+
+**Checked against.** Wellner, pp. 1–5 (page text), pp. 2, 4 (rendered
+pages). The Quince declarations named were found by `git grep` at
+`ff165b0d`; the statements typecheck at `2c4ebfcd`, with their proofs
+`Admitted` unless a proof is shown, in a scratch file outside the
+repository.
 
 ## Maximum likelihood (b)
 
@@ -2964,6 +3563,414 @@ with `ln` and limits is not written.
 4's Chebyshev window is this hint's route; Dembo and Zeitouni not read;
 the statements typechecked at `05b6a89`.
 
+## Large deviations (a2)
+
+The work read for this hint and the next two: Poisat, *Introduction to
+Large Deviations* (lecture notes, Université Paris-Dauphine PSL, dated
+December 19, 2025, 21 pages); printed page = PDF page.
+
+Continues "Large deviations". The row is not blocked: (a) is present
+(`Statistics/CramerUpper`).
+
+**Statements.** Poisat, *Introduction to Large Deviations* (notes dated
+December 19, 2025), with `M(λ) = E e^{λX₁}` and the condition (1.3)
+`M(λ) < ∞` for every `λ ∈ R` (p. 3), and `I(a) = sup_λ (aλ - log M(λ))`
+(1.5) (p. 3):
+
+- F1. Exercise 2 (p. 3): (1.3) implies `E|X₁|ᵏ < ∞` for every `k ∈ ℕ`.
+- F2. Exercise 6 (1) (p. 4): `M` and `log M` are smooth (infinitely
+  differentiable).
+- F3. Exercise 6 (2) (p. 4): `log M` is convex. Poisat also asks when it
+  is strictly convex; the row does not include that.
+- F4. Exercise 6 (3) (p. 4) asks whether `I` is always finite, and
+  whether it is smooth and convex where finite. The row takes the
+  convexity: for `t ∈ [0, 1]` and `I(a₁)`, `I(a₂)` finite,
+  `I(t a₁ + (1 - t) a₂) ≤ t I(a₁) + (1 - t) I(a₂)`. That `I` can be
+  infinite is (b3)'s F4.
+
+**Route.**
+
+1. F1: `|t|ᵏ ≤ k! (eᵗ + e⁻ᵗ)` (A1; one term of the exponential series
+   of `e^{|t|}`), so `E|X|ᵏ ≤ k! (M(1) + M(-1))`. `Analysis/ExpPolyDecay.exp_ge_pow`
+   gives the same with the constant `kᵏ` in place of `k!`, which is
+   enough.
+2. The `k`-th derivative: `M⁽ᵏ⁾(λ) = E[Xᵏ e^{λX}]` (A5, A9), by
+   `derivable_integral` with `δ = 1`: for `|μ - λ| < 1`,
+   `|x|^{k+1} e^{μx} ≤ (k+1)! (eˣ + e⁻ˣ)(e^{(λ+1)x} + e^{(λ-1)x})`,
+   a sum of four exponentials integrable by (1.3).
+3. Smoothness (F2): a function with a tower of derivatives `D k`,
+   `D(k)' = D(k+1)`, is `Cᵏ` for every `k` (A3); `log M` is smooth
+   because `M > 0` (A4: smooth functions are closed under products and
+   `1/f` for `f > 0`, by induction on `k`, the Leibniz rule).
+4. F3 by Hölder (A11): with exponents `1/t` and `1/(1 - t)`,
+   `M(tλ + (1-t)μ) ≤ M(λ)ᵗ M(μ)^{1-t}`; take logarithms (A12); the
+   end points `t = 0, 1` are equalities. A second route is
+   `convex_of_second_nonneg` with (b2b)'s B1–B3.
+5. F4: each point `aλ - log M(λ)` of the rate set is affine in `a`, so
+   a point of `rate_set (t a₁ + (1 - t) a₂)` is at most
+   `t I(a₁) + (1 - t) I(a₂)` (A13); the least upper bound follows.
+
+**Lemmas in build order.**
+
+```coq
+(* A1 *)
+Lemma abs_pow_le_exp (k : nat) (t : R) : pow (Rabs t) k ≤ Rfact k * (exp t + exp (- t)).
+(* A2, proposed: Cᵏ and smooth functions on the line, as a tower of derivatives *)
+Fixpoint IsCkLine (k : nat) (f : R -> R) : Type
+  := match k with
+     | O => forall x, continuity_pt f x
+     | S k' => merely {f' : R -> R & prod (forall x, derivable_pt_lim f x (f' x)) (IsCkLine k' f')}
+     end.
+Definition IsSmoothLine (f : R -> R) : Type := forall k, IsCkLine k f.
+(* test, with its proof *)
+Example isckline_one (f : R -> R)
+  : IsCkLine 1 f = merely {f' : R -> R & prod (forall x, derivable_pt_lim f x (f' x))
+                                              (forall x, continuity_pt f' x)}
+  := idpath.
+(* A3 *)
+Lemma smooth_line_tower (D : nat -> R -> R)
+  (hD : forall k x, derivable_pt_lim (D k) x (D (S k) x))
+  : IsSmoothLine (D 0%nat).
+(* A4 *)
+Lemma smooth_line_ln (f : R -> R) (hpos : forall x, 0 < f x) (hf : IsSmoothLine f)
+  : IsSmoothLine (fun x => ln (f x)).
+(* A5, proposed: the k-th derivative of the moment generating function *)
+Definition mgf_deriv `{Univalence} `{ExcludedMiddle} {X : Type} `{Measurable X}
+  (P : (X -> HProp) -> R) (g : X -> R) (k : nat) (lam : R) : R
+  := expectation P (fun x => pow (g x) k * exp (lam * g x)).
+
+(* over `{Univalence} `{ExcludedMiddle} {X : Type} `{IsSigmaAlgebra X}
+   (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P} (g : X -> R) `{!IsMeasurableMap g}
+   (hexp : forall lam, IsIntegrable (pmeasure P) (fun x => exp (lam * g x))) *)
+(* test, with its proof *)
+Example mgf_deriv_zeroth (lam : R)
+  : mgf_deriv P g 0 lam = expectation P (fun x => 1 * exp (lam * g x))
+  := idpath.
+(* A6: F1 *)
+Theorem integrable_abs_pow (k : nat) : IsIntegrable (pmeasure P) (fun x => pow (Rabs (g x)) k).
+(* A7 *)
+Lemma integrable_pow_exp (k : nat) (lam : R)
+  : IsIntegrable (pmeasure P) (fun x => pow (g x) k * exp (lam * g x)).
+(* A8 *)
+Lemma mgf_deriv_zeroth_mgf (lam : R) : mgf_deriv P g 0 lam = mgf P g lam.
+(* A9 *)
+Theorem mgf_deriv_derivable `{HasTrChoice 0 nat} (k : nat) (lam : R)
+  : derivable_pt_lim (mgf_deriv P g k) lam (mgf_deriv P g (S k) lam).
+(* A10: F2 *)
+Theorem mgf_smooth `{HasTrChoice 0 nat} : IsSmoothLine (mgf P g).
+Theorem ln_mgf_smooth `{HasTrChoice 0 nat} : IsSmoothLine (fun lam => ln (mgf P g lam)).
+(* A11 *)
+Lemma mgf_holder (lam mu t : R) (h0 : 0 ≤ t) (h1 : t ≤ 1)
+  : mgf P g (t * lam + (1 - t) * mu) ≤ exp (t * ln (mgf P g lam) + (1 - t) * ln (mgf P g mu)).
+(* A12: F3 *)
+Theorem ln_mgf_convex : IsConvexOn ⊤ (fun lam => ln (mgf P g lam)).
+(* A13: F4 *)
+Lemma rate_set_convex_bound (a1 a2 t I1 I2 : R) (h0 : 0 ≤ t) (h1 : t ≤ 1)
+  (b1 : forall s, rate_set P g a1 s -> s ≤ I1) (b2 : forall s, rate_set P g a2 s -> s ≤ I2)
+  : forall s, rate_set P g (t * a1 + (1 - t) * a2) s -> s ≤ t * I1 + (1 - t) * I2.
+Theorem rate_convex (a1 a2 t I1 I2 I : R) (h0 : 0 ≤ t) (h1 : t ≤ 1)
+  (hI1 : is_lub (rate_set P g a1) I1) (hI2 : is_lub (rate_set P g a2) I2)
+  (hI : is_lub (rate_set P g (t * a1 + (1 - t) * a2)) I)
+  : I ≤ t * I1 + (1 - t) * I2.
+```
+
+A1 was tested at `k = 0` (`1 ≤ 2`) by hand. The finite case of F4 is
+the hypothesis `hI` (a least upper bound exists); A13 shows it exists
+whenever `I1` and `I2` do, by completeness.
+
+**Already in Quince.** `Statistics/CramerUpper` (`mgf`, `rate_set`,
+`mgf_zero`, `mgf_pos`, `integrable_of_exp`);
+`Statistics/TiltedMean.integrable_mul_exp` (A7 at `k = 1`);
+`Analysis/Exp.abs_le_exp_plus_exp_neg` (A1 at `k = 1`),
+`Analysis/ExpBounds.square_le_exp` (`t² ≤ 4(eᵗ + e⁻ᵗ)`),
+`Analysis/ExpPolyDecay.exp_ge_pow`;
+`Measure/DerivableIntegral.derivable_integral` (derivative under the
+integral, with a dominating integrable `g` on `|s - θ| < δ`);
+`Measure/Holder.holder` (in `lp_norm` form, `power` exponents);
+`Analysis/LnDerivative.derivable_pt_lim_ln_comp`;
+`Optimization/SecondDerivative.convex_of_second_nonneg`;
+`Analysis/ConvexFunction.IsConvexOn`; `Reals/Completeness.is_lub`.
+Quince has no notion of a `Cᵏ` or smooth function on the line (no
+match for a `Cᵏ` predicate at `2c4ebfcd`), so A2–A4 are new.
+
+**Obstacles.**
+
+- `derivable_integral` takes `HasTrChoice 0 nat`; A9 and A10 inherit
+  it.
+- A2's `merely`: derivatives are unique, so the truncation could be
+  dropped by unique choice; keep it if the session prefers not to
+  prove uniqueness of `derivable_pt_lim` limits first.
+- `ln` stays on positive arguments through `mgf_pos`.
+- Hölder in Quince is stated with `lp_norm` and `power`; A11 states
+  the bound with `exp (t ln M)`, equal to `power M t` for `M > 0`
+  (`Analysis/RealPower`).
+
+**Split.**
+
+- (a2 x1) A1, A6, A7, A11–A13: F1, F3, F4. One or two files
+  (`Statistics/MgfMoments`, `Statistics/RateConvex`). Locators: Poisat
+  Exercise 2, p. 3; Exercise 6 (2), (3), p. 4; (1.3), (1.5), p. 3.
+- (a2 x2) A2–A5, A8–A10: F2. Two files (`Analysis/SmoothLine` for
+  A2–A4, `Statistics/MgfSmooth` for A5, A8–A10). Locator: Exercise 6
+  (1), p. 4.
+
+**Checked against.** Poisat, pp. 3–4 (rendered pages). The Quince
+declarations named were found by `git grep` at `ff165b0d`; the statements
+typecheck at `2c4ebfcd`, with their proofs `Admitted` unless a proof is
+shown, in a scratch file outside the repository.
+
+## Large deviations (b2b)
+
+Continues "Large deviations". The row is not blocked: (b2) is present
+(`Statistics/TiltedMean`, `CramerRate`). Its first part uses A9 of
+"Large deviations (a2)" at `k = 0, 1`.
+
+**Statements.** Poisat (notes dated December 19, 2025):
+
+- F1. Proof of Theorem 1.1, lower bound, step (1) (p. 3): `M` and
+  `log M` are twice differentiable on `R`, and for every `λ`,
+  `E_λ(X₁) = (log M)'(λ)` and `V_λ(X₁) = (log M)''(λ)`, where `P_λ` is
+  the tilted law (1.6) (p. 3), `P_λ(X₁ ∈ A) = E(e^{λX₁} 1_{X₁ ∈ A}) / M(λ)`.
+  Quince has no tilted measure: `E_λ X₁` is `tilted_mean P g λ` and
+  `V_λ(X₁)` is `tilted_spread P g λ (tilted_mean P g λ)`, both
+  expectations under `P` divided by `M(λ)`.
+- F2. Exercise 7 (1), (1.8) (p. 4): for non-increasing `f, g : R → R`
+  and a real random variable `Z`, `E(f(Z)g(Z)) ≥ E(f(Z))E(g(Z))`,
+  "provided that the three expectations are well-defined". This hint
+  writes `u`, `v` for Poisat's `f`, `g` and reads "well-defined" as
+  integrable.
+- F3. Exercise 7 (2) (p. 4): for every `λ > 0` and `x ∈ R`,
+  `P_λ(X₁ ≤ x) ≤ P(X₁ ≤ x)`. This hint states it multiplied by `M(λ)`,
+  for `λ ≥ 0` (at `λ = 0` it is an equality).
+- F4. Poisat's question "What if λ < 0?" (p. 4): the inequality
+  reverses. This answer is this hint's.
+
+**Route.**
+
+1. B1: `(log M)' = M'/M` (`derivable_pt_lim_ln_comp`, `mgf_pos`), and
+   `M'(λ) = E[X e^{λX}]` (A9 at `k = 0`), so `(log M)'` is
+   `tilted_mean`.
+2. B2: the quotient rule with A9 at `k = 1` gives
+   `(M'/M)' = M''/M - (M'/M)²`, and expanding the square,
+   `E[e^{λX}(X - m)²] = M'' - 2m M' + m² M` with `m = M'/M`, equals
+   `M(λ)` times `tilted_spread λ m`.
+3. B3: `tilted_spread ≥ 0` (non-negative integrand, `M > 0`). Steps
+   1–3 give F1.
+4. F2 by Poisat's replica hint: on `P ⊗ P` (`prod_measure`), with
+   `Z₁`, `Z₂` the two coordinates, `0 ≤ (u(Z₁) - u(Z₂))(v(Z₁) - v(Z₂))`
+   pointwise (B5); integrating gives `2E[uv] - 2E[u]E[v] ≥ 0`, where the
+   cross term `E[u(Z₁)v(Z₂)] = E[u]E[v]` is Fubini (`fubini_l`).
+5. F3 without F2: with `p = P(X ≤ t)` and `λ ≥ 0`,
+   `E[e^{λX}1{X ≤ t}] ≤ e^{λt} p` and `E[e^{λX}1{X > t}] ≥ e^{λt}(1 - p)`;
+   so `(1 - p) E[e^{λX}1{X ≤ t}] ≤ p E[e^{λX}1{X > t}]`, and adding
+   `p E[e^{λX}1{X ≤ t}]` to both sides gives B6. The same with the
+   inequalities reversed gives B7 for `λ ≤ 0`. (Or F2 with
+   `u = 1_{(-∞, t]}` and `v = -e^{λ·}`.)
+
+**Lemmas in build order.**
+
+```coq
+(* over the (a2) context, with g the observation *)
+(* B1 *)
+Theorem ln_mgf_derivable `{HasTrChoice 0 nat} (lam : R)
+  : derivable_pt_lim (fun l => ln (mgf P g l)) lam (tilted_mean P g lam).
+(* B2 *)
+Theorem tilted_mean_derivable `{HasTrChoice 0 nat} (lam : R)
+  : derivable_pt_lim (tilted_mean P g) lam (tilted_spread P g lam (tilted_mean P g lam)).
+(* B3 *)
+Lemma tilted_spread_nonneg (lam b : R) : 0 ≤ tilted_spread P g lam b.
+(* B6: F3, multiplied by M(λ) *)
+Theorem tilted_cdf_le (lam t : R) (hl : 0 ≤ lam)
+  : expectation P (fun x => exp (lam * g x) * rind (ray_le t) (g x))
+    ≤ mgf P g lam * distribution_function (law P g) t.
+(* B7: F4 *)
+Theorem tilted_cdf_ge (lam t : R) (hl : lam ≤ 0)
+  : mgf P g lam * distribution_function (law P g) t
+    ≤ expectation P (fun x => exp (lam * g x) * rind (ray_le t) (g x)).
+
+(* B5: the pointwise step *)
+Lemma antitone_cross (u v : R -> R)
+  (hu : forall a b, a ≤ b -> u b ≤ u a) (hv : forall a b, a ≤ b -> v b ≤ v a) (y z : R)
+  : 0 ≤ (u y - u z) * (v y - v z).
+(* B4: F2, Poisat's (1.8) *)
+Theorem antitone_correlation `{Univalence} `{ExcludedMiddle} {X : Type} `{IsSigmaAlgebra X}
+  (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P} (Z : X -> R) (u v : R -> R)
+  (hu : forall a b, a ≤ b -> u b ≤ u a) (hv : forall a b, a ≤ b -> v b ≤ v a)
+  `{!IsIntegrable (pmeasure P) (fun x => u (Z x))} `{!IsIntegrable (pmeasure P) (fun x => v (Z x))}
+  `{!IsIntegrable (pmeasure P) (fun x => u (Z x) * v (Z x))}
+  : expectation P (fun x => u (Z x)) * expectation P (fun x => v (Z x))
+    ≤ expectation P (fun x => u (Z x) * v (Z x)).
+```
+
+B6 was tested by hand on a Bernoulli(`q`) variable at `t = 0`:
+`(1 - q) ≤ ((1 - q) + q e^λ)(1 - q)` for `λ ≥ 0`.
+
+**Already in Quince.** `Statistics/TiltedMean` (`tilted_mean`,
+`integrable_mul_exp`, `mgf_continuous`, `tilted_mean_continuous`);
+`Statistics/CramerTilt` (`tilted_spread`, `integrable_exp_square`);
+`Statistics/CramerUpper` (`mgf`, `mgf_pos`);
+`Analysis/LnDerivative.derivable_pt_lim_ln_comp`;
+`Measure/ProductMeasure.prod_measure`; `Measure/Fubini.fubini_l`;
+`Probability/DistributionFunction.distribution_function`;
+`Measure/Borel.ray_le`. Quince lacks the derivative of `M` (A9) and
+the correlation inequality.
+
+**Obstacles.**
+
+- B4's product step needs `u(Z₁) v(Z₂)` integrable on `P ⊗ P`; it is a
+  product of integrable functions of separate coordinates, so Tonelli
+  (`lintegral` form of Fubini) gives it. Check `fubini_l`'s hypotheses
+  before relying on it; the route of step 5 avoids the product measure
+  for F3 and F4.
+- The tilted law is not a measure in Quince; B6 and B7 are stated as
+  expectations under `P`, as `CramerTilt` does.
+- B1 and B2 need A9 (derivative under the integral), so they take
+  `HasTrChoice 0 nat`.
+
+**Split.**
+
+- (b2b x1) B1–B3: F1. One file, `Statistics/TiltedDerivative`, after
+  (a2) (x2)'s A5 and A9, or with A9 for `k ≤ 1` proved here. Locator:
+  Poisat p. 3, lower bound step (1), and (1.6).
+- (b2b x2) B4–B7: F2–F4. One file, `Probability/MonotoneCorrelation`
+  for B4–B5 and B6–B7 in `Statistics/TiltedDominance`. Locators:
+  Exercise 7 (1), (1.8), and (2), p. 4.
+
+**Faults in the source.** None in these statements.
+
+**Checked against.** Poisat, pp. 3–4 (rendered pages). The Quince
+declarations named were found by `git grep` at `ff165b0d`; the statements
+typecheck at `2c4ebfcd`, with their proofs `Admitted` unless a proof is
+shown, in a scratch file outside the repository.
+
+## Large deviations (b3)
+
+Continues "Large deviations". The row is not blocked: (a) and (b2) are
+present (`cramer_upper_rate`, `cramer_lower_rate`).
+
+**Statements.** Poisat, Theorem 1.1 (p. 3): under (1.3), for all
+`a > E(X₁)`, (1.4) `lim_n (1/n) log P(Σ_{1≤i≤n} Xᵢ ≥ an) = -I(a)`,
+with (1.5) `I(a) = sup_{λ ∈ R} {aλ - log M(λ)} ∈ [0, ∞]`. Step (3) of
+the proof (p. 4) notes that the lower bound may need `a` strictly
+below the top of the support of `X₁`'s law. Quince has the two bounds
+without logarithms. The row asks for the rest. This hint's forms, with
+`p = P(X₁ ≥ a)` and "top" meaning `P(X₁ ≥ c) = 0` for every `c > a`:
+
+- F1. `I(a) ≥ 0` (C0).
+- F2. Below the top (some `c > a` with `P(X₁ ≥ c) > 0`) and `E X₁ ≤ a`:
+  `(1/n) log P(Sₙ ≥ na) → -I(a)` (C2). `E X₁ ≤ a` is
+  `cramer_lower_rate`'s hypothesis, weaker than Poisat's `a > E X₁`.
+- F3. At the top with `p > 0`: `P(Sₙ ≥ na) = pⁿ` (C3),
+  `I(a) = -log p` (C5), and `(1/n) log P(Sₙ ≥ na) = log p` for every
+  `n ≥ 1` (C7).
+- F4. At the top with `p = 0`: `I(a) = ∞`, stated as the rate set
+  having no upper bound (C6), and `P(Sₙ ≥ na) = 0` for `n ≥ 1` (C3 with
+  `p = 0`); Poisat's (1.4) then reads `-∞ = -∞`.
+
+By `ExcludedMiddle` every `a` falls in F2, F3 or F4 (given
+`E X₁ ≤ a`); F3 and F4 need no hypothesis on `E X₁`.
+
+**Route.**
+
+1. C0: `λ = 0` gives the point `-ln M(0) = 0` (`mgf_zero`).
+2. C1: `P(Sₙ ≥ na) ≥ P(Xₖ ≥ c for all k < n) = P(X₁ ≥ c)ⁿ > 0`, by
+   independence (`expectation_block_prod` with indicators).
+3. C2: the upper bound `cramer_upper_rate` and C1 give
+   `(1/n) ln P ≤ -I`; `cramer_lower_rate` gives `≥ -I - ε` eventually.
+4. C3: at the top `X₁ ≤ a` almost surely, so `Sₙ ≥ na` holds exactly
+   when every `Xₖ = a`, that is every `Xₖ ≥ a`, up to a null event;
+   independence gives `pⁿ`.
+5. C4: `e^{-na} M(n) = E e^{n(X₁ - a)}` decreases to `P(X₁ = a) = p`
+   (dominated convergence, bounded by `1` almost surely).
+6. C5: for every `λ`, `M(λ) ≥ E[e^{λX₁} 1{X₁ ≥ a}] = p e^{λa}`, so
+   `aλ - ln M(λ) ≤ -ln p`; and C4 makes the points at `λ = n` tend to
+   `-ln p`.
+7. C6: if `p = 0`, `X₁ < a` almost surely, `E e^{λ(X₁ - a)} → 0` as
+   `λ → ∞`, so `aλ - ln M(λ)` is unbounded.
+8. C7 from C3 and `ln(p^{n+1}) = (n+1) ln p`.
+
+**Lemmas in build order.**
+
+```coq
+(* over `{Univalence} `{ExcludedMiddle} {X : Type} `{IsSigmaAlgebra X}
+   (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
+   (f : nat -> X -> R) (hm : forall k, IsMeasurableMap (f k))
+   (hi : IndependentRVSeq P f) (hlaw : forall k, law P (f k) = law P (f 0%nat))
+   (hexp : forall lam, IsIntegrable (pmeasure P) (fun x => exp (lam * f 0%nat x))),
+   Local Notation S_ n := (fun x => sum_range (fun k => f k x) n) *)
+(* C0: F1 *)
+Lemma cramer_rate_nonneg (a I : R) (hI : is_lub (rate_set P (f 0%nat) a) I) : 0 ≤ I.
+(* C1 *)
+Lemma cramer_prob_pos (a c : R) (hac : a ≤ c) (hp : 0 < P (ge_event (f 0%nat) c)) (n : nat)
+  : 0 < P (ge_event (S_ n) (INR n * a)).
+(* C2: F2 *)
+Theorem cramer_limit (a I : R) (hI : is_lub (rate_set P (f 0%nat) a) I)
+  (ha : expectation P (f 0%nat) ≤ a) (c : R) (hac : a < c)
+  (hp : 0 < P (ge_event (f 0%nat) c))
+  : Un_cv (fun n => ln (P (ge_event (S_ (S n)) (INR (S n) * a))) / INR (S n)) (- I).
+(* C3 *)
+Theorem cramer_top_prob (a : R) (htop : forall c, a < c -> P (ge_event (f 0%nat) c) = 0)
+  (n : nat)
+  : P (ge_event (S_ n) (INR n * a)) = pow (P (ge_event (f 0%nat) a)) n.
+(* C4 *)
+Lemma mgf_top_cv (a : R) (htop : forall c, a < c -> P (ge_event (f 0%nat) c) = 0)
+  : Un_cv (fun n => exp (- (INR n * a)) * mgf P (f 0%nat) (INR n)) (P (ge_event (f 0%nat) a)).
+(* C5: F3 *)
+Theorem cramer_top_rate (a : R) (htop : forall c, a < c -> P (ge_event (f 0%nat) c) = 0)
+  (hp : 0 < P (ge_event (f 0%nat) a))
+  : is_lub (rate_set P (f 0%nat) a) (- ln (P (ge_event (f 0%nat) a))).
+(* C6: F4 *)
+Theorem cramer_top_unbounded (a : R) (htop : forall c, a < c -> P (ge_event (f 0%nat) c) = 0)
+  (hp : P (ge_event (f 0%nat) a) = 0) (K : R)
+  : merely {lam : R & K < a * lam - ln (mgf P (f 0%nat) lam)}.
+(* C7: F3, the limit *)
+Corollary cramer_top_limit (a : R) (htop : forall c, a < c -> P (ge_event (f 0%nat) c) = 0)
+  (hp : 0 < P (ge_event (f 0%nat) a)) (n : nat)
+  : ln (P (ge_event (S_ (S n)) (INR (S n) * a))) / INR (S n)
+    = ln (P (ge_event (f 0%nat) a)).
+```
+
+C5 was tested by hand on Bernoulli(`q`) at `a = 1`: `M(λ) = 1 - q + q e^λ`,
+`λ - ln M(λ) = -ln((1 - q)e^{-λ} + q)` increases to `-ln q`.
+
+**Already in Quince.** `Statistics/CramerUpper` (`mgf`, `rate_set`,
+`mgf_zero`, `mgf_pos`, `mgf_sum`, `cramer_upper`, `cramer_upper_rate`);
+`Statistics/CramerRate.cramer_lower_rate` (`E X ≤ a`, `c` explicit,
+eventually `e^{-n(I+ε)} ≤ P(Sₙ ≥ na)`, under `merely`);
+`Probability/MarkovIntegral.ge_event`;
+`Probability/IndependentBlock.expectation_block_prod`;
+`Measure/DominatedConvergence.dominated_convergence`;
+`Probability/Independence.IndependentRVSeq`.
+
+**Obstacles.**
+
+- Quince's reals have no `∞`. F4 is the unboundedness of the rate set
+  and the vanishing of the probability; `ln 0` is not meaningful and
+  is not used. A session could instead define `I` in `ennreal` as a
+  supremum; the statements above avoid it.
+- `ExcludedMiddle` splits the three cases; each theorem takes its case
+  as a hypothesis.
+- C2's limit uses `merely {N & …}` from `cramer_lower_rate`; `Un_cv`
+  is itself stated with `merely`, so it composes.
+
+**Split.**
+
+- (b3 x1) C0–C2: F1, F2. One file, `Statistics/CramerLimit`. Locator:
+  Poisat Theorem 1.1, (1.4), (1.5), p. 3.
+- (b3 x2) C3–C7: F3, F4. One file, `Statistics/CramerTop`. Locators:
+  Theorem 1.1, p. 3; proof step (3), p. 4.
+
+**Faults in the source.** Poisat p. 3, upper bound step (1), and p. 4,
+(1.7): "l.h.s. (1.4)" is used for the probability
+`P(Σ Xᵢ ≥ an)`, whereas the left side of (1.4) is the limit of
+`(1/n) log` of it; the bounds `e^{-λan}M(λ)ⁿ` and (1.7) are bounds on
+the probability. Checked on the rendered p. 3 and the text of p. 4.
+
+**Checked against.** Poisat, pp. 3–4 (rendered pages), p. 4 (page text). The
+Quince declarations named were found by `git grep` at `ff165b0d`; the
+statements typecheck at `2c4ebfcd`, with their proofs `Admitted` unless a
+proof is shown, in a scratch file outside the repository.
+
 ## The Glivenko–Cantelli theorem
 
 **Statements.** Gentle, Theorem 1.71 (p. 136): for i.i.d. `X₁, …, Xₙ`
@@ -3060,6 +4067,260 @@ directions by inductions over `j`. Compositions with `rind B` keep
 pairwise independence and equal laws directly, as in
 `Statistics/WaldSample`; no pairwise form of `independent_seq_compose`
 was added.
+
+## The Glivenko–Cantelli theorem (b)
+
+The works read for this hint and the next: Gentle, *Theory of
+Statistics* (the author's PDF, © 2000–2025): printed page `p` is PDF
+page `p + 18`; cited by printed page. Durrett, *Probability: Theory and
+Examples*, 5th edition, version of January 11, 2019, was searched for
+the Dvoretzky–Kiefer–Wolfowitz inequality; it does not have it. Massart
+(1990) was not available; what is said of it is from memory and marked
+so.
+
+A far target. It continues "The Glivenko–Cantelli theorem", whose row
+is present (`Statistics/GlivenkoCantelli`), but the stored works do not
+prove its statement.
+
+**Statements.**
+
+- F1. Gentle, (1.290) (p. 136): for i.i.d. observations with CDF `F`
+  and ECDF `Fₙ` (defined at (1.34), p. 26), and "for any positive z",
+  `Pr(sup_x (√n |Fₙ(x, ω) - F(x)|) > z) ≤ 2e^{-2z²}`. Gentle calls it
+  the Dvoretzky/Kiefer/Wolfowitz/Massart inequality, attributes a form
+  of it to Dvoretzky et al. (1956), and gives no proof: "For a proof of
+  the inequality itself, see Massart (1990)."
+
+This hint's typechecked form (D1) uses Quince's `ecdf f n`, the ECDF of
+the `n + 1` observations `f 0, …, f n`, so `√n` becomes `√(n + 1)`;
+the event `sup_t … > z` is written `∃ t, z < …`, which is the same
+event.
+
+**Missing prerequisites.**
+
+- Massart, P. (1990), "The tight constant in the Dvoretzky–Kiefer–
+  Wolfowitz inequality", *Annals of Probability* 18 (from memory), is
+  not stored. From memory, it proves the bound for continuous `F`, and
+  for `e^{-2z²} ≤ 1/2`; when `e^{-2z²} > 1/2` the right side exceeds
+  `1` and the bound is trivial. The reduction of a general `F` to the
+  uniform case by the quantile transform is standard (from memory).
+  Neither point was checked.
+- Dvoretzky, Kiefer and Wolfowitz (1956), which gives the bound with
+  an unspecified constant, is not stored either; Durrett's 5th edition
+  has neither inequality (searched).
+- The event in F1 must be measurable. Both `Fₙ` and `F` are
+  right-continuous, so the supremum is attained along rationals and
+  left limits; a session proves this before F1.
+
+**Reachable now (optional).** A weaker bound follows from
+`grid_sandwich` and Hoeffding: at the `m` quantile levels `j/(m+1)`,
+`|Fₙ - F| ≤ 1/(m+1) + D` with `D` the largest of the `2m` grid errors
+(left and right limits); each error is two-sided Hoeffding for `n + 1`
+indicators, so `P(δ + 1/(m+1) < sup |Fₙ - F|) ≤ 4m e^{-2(n+1)δ²}` (D2).
+This is not the row; it does not give the constant.
+
+```coq
+(* over `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X}
+   (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
+   (f : nat -> X -> R) (hm : forall k, IsMeasurableMap (f k))
+   (hlaw : forall k, law P (f k) = law P (f 0%nat)),
+   Local Notation F := (distribution_function (law P (f 0%nat))) *)
+(* D1: F1 *)
+Theorem dkw_massart (hi : IndependentRVSeq P f) (n : nat) (z : R) (hz : 0 < z)
+  : P (fun x => merely {t : R & z < sqrt (INR (S n)) * Rabs (ecdf f n t x - F t)})
+    ≤ 2 * exp (- (2 * (z * z))).
+(* D2: this hint's weaker bound *)
+Theorem dkw_grid (hi : IndependentRVSeq P f) (n m : nat) (delta : R) (hd : 0 ≤ delta)
+  : P (fun x => merely {t : R & delta + / INR (S m) < Rabs (ecdf f n t x - F t)})
+    ≤ 4 * INR m * exp (- (2 * INR (S n) * (delta * delta))).
+```
+
+D2 was tested at `m = 0`: the event `δ + 1 < |Fₙ - F|` is empty, and
+the bound is `0`.
+
+**Already in Quince.** `Statistics/EmpiricalCDF.ecdf`;
+`Statistics/GlivenkoCantelli.grid_sandwich`;
+`Probability/DistributionQuantile.quantile_total`;
+`Probability/Hoeffding.hoeffding` (one-sided,
+`exp(-2t²/hoeffding_width n)`). `Learning/GrowthUniform` has a uniform
+bound for VC classes, but `Statistics/` does not import `Learning/`.
+
+**Split.**
+
+- (b x1) D2, optional: one file, `Statistics/DkwGrid`. Locator: none in
+  the source; this hint's bound.
+- (b x2) D1, after Massart (1990) is stored and read: the measurability
+  of the event, the quantile reduction to uniform observations, then
+  Massart's argument. Locator: Gentle (1.290), p. 136; the proof's
+  locators are to be taken from Massart.
+
+**Checked against.** Gentle, p. 136 (rendered pages), p. 26 (page text);
+Durrett, searched. Not read: Massart (1990), DKW inequality with constant 2.
+The Quince declarations named were found by `git grep` at `ff165b0d`; the
+statements typecheck at `2c4ebfcd`, with their proofs `Admitted` unless a
+proof is shown, in a scratch file outside the repository.
+
+## The Glivenko–Cantelli theorem (c)
+
+Continues "The Glivenko–Cantelli theorem". The row is not blocked:
+`glivenko_cantelli` is present.
+
+**Statements.**
+
+- F1. Gentle, Theorem 1.72 (p. 138): for i.i.d. `X₁, …, Xₙ` with CDF
+  `F ∈ L¹` and ECDF `Fₙ` ((1.34), p. 26), `‖Fₙ(x, ω) - F(x)‖_p → 0`
+  with probability one. The norm is Definition 0.1.46, (0.1.78)
+  (p. 744), for `p ≥ 1`.
+- The proof on p. 138 is a placeholder (checked on the rendered page):
+  two lines of asterisks with the notes "use relationship between Lp
+  norms" and "add stuff Donsker’s theorem".
+
+This hint's forms (see "Faults in the source" for the hypothesis):
+
+- F2. If `E|X₁| < ∞`, then almost surely `∫ |Fₙ - F| dt → 0`.
+- F3. If `E|X₁| < ∞` and `p ≥ 1`, then almost surely
+  `‖Fₙ - F‖_p → 0` (Lebesgue measure on `R`).
+
+At `p = 1` the hypothesis is needed: if `E X₁⁺ = ∞`, then
+`∫ |Fₙ - F| ≥ ∫_{t ≥ max Xᵢ} (1 - F(t)) dt = ∞` for every `n` (this
+hint's reasoning, not Gentle's).
+
+**Route.** What a proof needs: the uniform convergence of
+`glivenko_cantelli` on a bounded interval, and control of the tails by
+the first moment.
+
+1. `Fₙ(·, x)` and `F` are nondecreasing, so Borel (E1, E2).
+2. Tails: `∫_{t ≥ M} (1 - F) ≤ E(X - M + 1)⁺` and
+   `∫_{t < -M} F ≤ E(-M - X + 1)⁺`, and the same for `Fₙ` with sample
+   averages (E3–E5), by a discrete layer cake: on `[M + j, M + j + 1)`,
+   `1 - F(t) ≤ P(X > M + j)`, and `Σ_j 1{X > M + j} ≤ (X - M + 1)⁺`.
+   This needs no product measure.
+3. On `[-M, M)`, `|Fₙ - F| ≤ sup |Fₙ - F|`; on the tails,
+   `|Fₙ - F| ≤ (1 - Fₙ) + (1 - F)` and `≤ Fₙ + F`. So
+   `∫ |Fₙ - F| ≤ 2M sup |Fₙ - F| + four tail terms` (E6), and
+   `Fₙ - F` is integrable (E6b).
+4. The population tail terms tend to `0` as `M → ∞` through `ℕ` (E7,
+   dominated convergence).
+5. Off one null event: `glivenko_cantelli`, and the strong law
+   (`etemadi`) for each of the countably many functions
+   `(f k - M + 1)⁺` and `(-M - f k + 1)⁺`, `M ∈ ℕ`. Given `ε`, fix `M`
+   with population tails below `ε`, then `n` large (E8).
+6. F3: `|Fₙ - F| ≤ 1`, so `|Fₙ - F|^p ≤ |Fₙ - F|` for `p ≥ 1` (E9), and
+   `‖·‖_p = (∫ |·|^p)^{1/p} → 0` (E10).
+
+**Lemmas in build order.**
+
+```coq
+(* over the (b) context, with (hind : forall i j, i <> j -> IndependentRV P (f i) (f j))
+   where stated *)
+(* E1 *)
+Lemma measurable_of_monotone (h : R -> R) (hh : forall a b, a ≤ b -> h a ≤ h b)
+  : IsMeasurableMap h.
+(* E2 *)
+Lemma measurable_ecdf_level (n : nat) (x : X) : IsMeasurableMap (fun t => ecdf f n t x).
+(* E3: the upper tail of F, by a discrete layer cake *)
+Lemma upper_tail_le (g : X -> R) `{!IsMeasurableMap g} `{!IsIntegrable (pmeasure P) g} (M : R)
+  : lintegral lebesgue (fun t => of_real (rind (fun s => Build_HProp (M ≤ s)) t
+                                          * (1 - distribution_function (law P g) t)))
+    ≤ of_real (expectation P (fun x => Rmax 0 (g x - M + 1))).
+(* E4: and the lower tail *)
+Lemma lower_tail_le (g : X -> R) `{!IsMeasurableMap g} `{!IsIntegrable (pmeasure P) g} (M : R)
+  : lintegral lebesgue (fun t => of_real (rind (ray_lt (- M)) t
+                                          * distribution_function (law P g) t))
+    ≤ of_real (expectation P (fun x => Rmax 0 (- M - g x + 1))).
+(* E5: the same for the sample, at each outcome *)
+Lemma ecdf_upper_tail_le (n : nat) (x : X) (M : R)
+  : lintegral lebesgue (fun t => of_real (rind (fun s => Build_HProp (M ≤ s)) t
+                                          * (1 - ecdf f n t x)))
+    ≤ of_real (sum_range (fun k => Rmax 0 (f k x - M + 1)) (S n) * / INR (S n)).
+Lemma ecdf_lower_tail_le (n : nat) (x : X) (M : R)
+  : lintegral lebesgue (fun t => of_real (rind (ray_lt (- M)) t * ecdf f n t x))
+    ≤ of_real (sum_range (fun k => Rmax 0 (- M - f k x + 1)) (S n) * / INR (S n)).
+(* E6: the three-part bound *)
+Lemma ecdf_l1_bound `{!IsIntegrable (pmeasure P) (f 0%nat)} (n : nat) (x : X) (M D : R)
+  (hM : 0 ≤ M) (hD : forall t, Rabs (ecdf f n t x - F t) ≤ D)
+  : lintegral lebesgue (fun t => of_real (Rabs (ecdf f n t x - F t)))
+    ≤ of_real (2 * M * D
+        + sum_range (fun k => Rmax 0 (f k x - M + 1)) (S n) * / INR (S n)
+        + expectation P (fun y => Rmax 0 (f 0%nat y - M + 1))
+        + sum_range (fun k => Rmax 0 (- M - f k x + 1)) (S n) * / INR (S n)
+        + expectation P (fun y => Rmax 0 (- M - f 0%nat y + 1))).
+(* E6b *)
+Lemma integrable_ecdf_minus `{!IsIntegrable (pmeasure P) (f 0%nat)} (n : nat) (x : X)
+  : IsIntegrable lebesgue (fun t => ecdf f n t x - F t).
+(* E7 *)
+Lemma tail_mean_cv (g : X -> R) `{!IsMeasurableMap g} `{!IsIntegrable (pmeasure P) g}
+  : Un_cv (fun M : nat => expectation P (fun x => Rmax 0 (g x - INR M))) 0.
+(* E8: F2, Gentle's Theorem 1.72 at p = 1 *)
+Theorem ecdf_l1_cv (hind : forall i j, i <> j -> IndependentRV P (f i) (f j))
+  `{!IsIntegrable (pmeasure P) (f 0%nat)}
+  : ae (pmeasure P)
+      (fun x => Un_cv (fun n => integral lebesgue (fun t => Rabs (ecdf f n t x - F t))) 0).
+(* E9 *)
+Lemma lp_norm_le_of_bounded (h : R -> R) `{!IsMeasurableMap h} (hb : forall t, Rabs (h t) ≤ 1)
+  `{!IsIntegrable lebesgue h} (p : R) (hp : 1 ≤ p)
+  : lp_integral lebesgue p h ≤ integral lebesgue (fun t => Rabs (h t)).
+(* E10: F3, Gentle's Theorem 1.72 *)
+Theorem ecdf_lp_cv (hind : forall i j, i <> j -> IndependentRV P (f i) (f j))
+  `{!IsIntegrable (pmeasure P) (f 0%nat)} (p : R) (hp : 1 ≤ p)
+  : ae (pmeasure P)
+      (fun x => Un_cv (fun n => lp_norm lebesgue p (fun t => ecdf f n t x - F t)) 0).
+```
+
+Departures, next to the statements: the observations are pairwise
+independent and identically distributed (as `glivenko_cantelli`), not
+i.i.d.; `ecdf f n` averages `n + 1` observations; E3–E6 are in
+`lintegral` (`ennreal`) form so that no `integral` of a function not
+yet known integrable appears; E8 uses `integral` only after E6b. The
+`+ 1` in the tails is the cost of the discrete layer cake (step 2);
+the exact tails are `E(X - M)⁺` and `E(-M - X)⁺`.
+
+**Already in Quince.** `Statistics/EmpiricalCDF` (`ecdf`, `ecdf_left`,
+`sample_freq_cv`); `Statistics/GlivenkoCantelli.glivenko_cantelli`
+(pairwise independent, `ae (pmeasure P)`, `merely {M & …}` form);
+`Probability/Etemadi.etemadi`; `Probability/ExpSquareTail` (a discrete
+layer cake, the model for E3); `Measure/LpIntegrable` (`lp_integral
+p f = ∫ power |f| p`, `lp_norm p f = power (lp_integral p f) (/ p)`);
+`Measure/DominatedConvergence.dominated_convergence`;
+`Probability/DistributionFunction.distribution_function`;
+`Probability/DistributionQuantile.ray_lt`. Quince has no lemma that a
+monotone function on `R` is Borel (E1).
+
+**Obstacles.**
+
+- E1 under `ExcludedMiddle`: the preimage of `(-∞, c]` under a
+  nondecreasing `h` is a ray (open or closed); deciding which needs
+  the supremum of `{t | h t ≤ c}` and a case split.
+- Step 5 joins countably many null events; `etemadi` returns each as
+  data, as in `glivenko_cantelli`, so no choice is needed beyond what
+  that proof uses.
+- `power b e` is `0` for `b ≤ 0` (`Analysis/RealPower`); at
+  `lp_integral = 0` that is the right value, so E10 needs no case
+  split, but check continuity of `power · (1/p)` at `0` from the right.
+
+**Split.**
+
+- (c x1) E1–E6b: the bound at each outcome. One file,
+  `Statistics/EcdfL1Bound`, with E1 in `Measure/MonotoneMeasurable`.
+  Locators: Gentle (1.34), p. 26; Theorem 1.72, p. 138.
+- (c x2) E7–E10: F2, F3. One file, `Statistics/EcdfLp`. Locators:
+  Theorem 1.72, p. 138; Definition 0.1.46, (0.1.78), p. 744.
+
+**Faults in the source.** Gentle, Theorem 1.72 (p. 138), checked on the
+rendered page:
+
+1. The hypothesis `F ∈ L¹` cannot hold for a CDF read literally: `F(x) → 1` as
+   `x → ∞`, so `F` is not Lebesgue integrable. The intended hypothesis
+   is that `X₁` is integrable, `E|X₁| < ∞` (Gentle defines "integrable
+   (or L1 integrable)" for random variables on p. 26).
+2. `p` is not stated; Definition 0.1.46 (p. 744) defines the norm for
+   `p ≥ 1`.
+3. The proof is a placeholder (above).
+
+**Checked against.** Gentle, pp. 138, 744 (rendered pages), p. 26 (page
+text). The Quince declarations named were found by `git grep` at `ff165b0d`;
+the statements typecheck at `2c4ebfcd`, with their proofs `Admitted` unless
+a proof is shown, in a scratch file outside the repository.
 
 ## Bayesian inference
 
@@ -3177,3 +4438,249 @@ the null events of the finitely many alternatives join under `merely`
 LaTeX source pp. 3–7 with page numbers from its PDF; step 2's route is
 this hint's; van der Vaart not read; the statements typechecked at
 `05b6a89`.
+
+## Bayesian inference (a2)
+
+The work read: Gentle, *Theory of Statistics* (the author's PDF, ©
+2000–2025): printed page `p` is PDF page `p + 18`; cited by printed
+page.
+
+Continues "Bayesian inference". The row is not blocked: (a) is present
+(`Statistics/Posterior`, `BetaBinomial`, `GammaPoisson`).
+
+**Statements.** Gentle, *Theory of Statistics*:
+
+- F1. (4.22)–(4.23) (p. 337): for the exponential-class likelihood
+  `f_{X|θ}(x) = exp((η(θ))ᵀT(x) - ξ(θ)) h(x)` (4.22), the prior
+  `f_Θ(θ) = c(μ, Σ) exp(|Σ|(η(θ))ᵀμ - |Σ|ξ(θ))` (4.23) is conjugate.
+  Exercise 4.2 (p. 382) asks for the proof. This hint writes the
+  hyperparameters as `(a, b) = (|Σ|μ, |Σ|)`, so the prior kernel is
+  `exp(η(θ)ᵀa - bξ(θ))`, and one observation `x` updates `(a, b)` to
+  `(a + T(x), b + 1)`.
+- Table 4.1 (p. 338), with Gentle's `t = Σ xᵢ` (p. 337) and the
+  densities of Tables A.1–A.6 (pp. 838–844):
+  - F2. Geometric(`π`) with a beta(`α`, `β`) prior; Gentle prints the
+    posterior beta(`α + n`, `β - n + t`). With Table A.1's mass
+    `π(1 - π)^y`, `y = 0, 1, 2, …` (p. 838), it is beta(`α + n`, `β + t`)
+    (fault 1).
+  - F3. Normal(`μ`, `σ₀²`) with a normal(`ν`, `τ²`) prior: posterior
+    normal(`(νσ₀² + τ²t)/(σ₀² + nτ²)`, `τ²σ₀²/(σ₀² + nτ²)`), as printed.
+  - F4. Normal(`μ₀`, `1/θ`) with an inverted gamma(`α`, `β`) prior;
+    Gentle prints inverted gamma(`α + n/2`, `(1/β + ½Σ(xᵢ - μ₀)²)⁻¹`),
+    which holds when `θ` is the variance, normal(`μ₀`, `θ`) (fault 2).
+    The inverted gamma density is Table A.4 (p. 842):
+    `(1/(Γ(α)β^α))(1/y)^{α+1} e^{-1/(βy)}`.
+  - F5. Uniform(`θ₀`, `θ`) with a Pareto(`α`, `γ`) prior; Gentle prints
+    Pareto(`α + n`, `max(γ, x₁, …, xₙ)`), which holds for `θ₀ = 0`
+    (fault 3). Pareto density, Table A.6 (p. 843): `αγ^α/y^{α+1}` on
+    `[γ, ∞[`.
+  - F6. Exponential(`θ`) (density `θ⁻¹e^{-y/θ}`, p. 844) with an
+    inverted gamma(`α`, `β`) prior: posterior inverted
+    gamma(`α + n`, `(1/β + t)⁻¹`), as printed.
+
+The Bernoulli–beta and Poisson–gamma rows of Table 4.1 are in Quince
+(`BetaBinomial`, `GammaPoisson`).
+
+**Route.**
+
+1. Each case is `Posterior.posterior_of_kernel`: write
+   `prior(θ) · lik(θ) = c · q(θ)` with `q` the target density, show
+   `∫ q = 1` and `c ≠ 0`; `marginal_of_kernel` gives `c` as the
+   marginal, so `c ≠ 0` follows from a positive marginal.
+2. F1: the kernel identity H4 (`exp` of a sum, `sum_fin` linearity);
+   `q` is the normalised kernel at `(a + T(x), b + 1)`, and
+   `c = h(x) Z(a + T(x), b + 1)/Z(a, b)` with `Z` the kernel's integral.
+   H5 needs `Z(a + T(x), b + 1) > 0`; H6 states conjugacy on the
+   hyperparameters with integrable kernel and positive `Z`, assuming
+   that set is closed under the update.
+3. The normalising integrals: beta (`integral_beta_dens`); normal
+   (`NormalDensity.normal_density`, a `Density` built from
+   `normal_total`, and `DensityMeasure.dmeasure_top`, which makes its
+   `lintegral` equal to `1`);
+   inverted gamma by the substitution `u = 1/θ` into the gamma integral
+   (`integral_gamma_dens`; `Analysis/SubstitutionOn`, with
+   `Analysis/BetaHalfLine` as the model); Pareto by the primitive
+   `-(γ/θ)^α`.
+4. The likelihoods in closed form, by induction over `prod_range`
+   (J2 and the like).
+5. F3 by completing the square in `θ`:
+   `Σ(xᵢ - θ)²/σ₀² + (θ - ν)²/τ² = (θ - m)²/s² + const`.
+
+**Lemmas in build order.**
+
+```coq
+(* over `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} {Obs : Type} {d : nat}
+   (Theta : R -> HProp) (eta : Fin d -> R -> R) (xi : R -> R) (T : Obs -> Fin d -> R)
+   (h : Obs -> R) *)
+(* H1, proposed: (4.22) *)
+Definition exp_class_lik (x : Obs) (th : R) : R
+  := exp (sum_fin d (fun i => eta i th * T x i) - xi th) * h x.
+(* H2, proposed: (4.23)'s kernel, with (a, b) = (|Σ|μ, |Σ|) *)
+Definition exp_class_kernel (a : Fin d -> R) (b : R) (th : R) : R
+  := rind Theta th * exp (sum_fin d (fun i => eta i th * a i) - b * xi th).
+(* H3, proposed *)
+Definition exp_class_prior (a : Fin d -> R) (b : R) (th : R) : R
+  := exp_class_kernel a b th / integral lebesgue (exp_class_kernel a b).
+(* H4 *)
+Lemma exp_class_kernel_lik (a : Fin d -> R) (b : R) (x : Obs) (th : R)
+  : exp_class_kernel a b th * exp_class_lik x th
+    = h x * exp_class_kernel (fun i => a i + T x i) (b + 1) th.
+(* H5 *)
+Theorem posterior_exp_class (mT : is_measurable Theta) (me : forall i, IsMeasurableMap (eta i))
+  (mx : IsMeasurableMap xi) (a : Fin d -> R) (b : R) (x : Obs)
+  (hz : 0 < integral lebesgue (exp_class_kernel (fun i => a i + T x i) (b + 1)))
+  (hm : 0 < marginal (exp_class_prior a b) (exp_class_lik x))
+  : posterior (exp_class_prior a b) (exp_class_lik x)
+    = exp_class_prior (fun i => a i + T x i) (b + 1).
+(* H6a, proposed: hyperparameters whose kernel has a finite, positive integral *)
+Definition exp_class_param_set (p : (Fin d -> R) * R) : Type
+  := (IsIntegrable lebesgue (exp_class_kernel (fst p) (snd p))
+      * (0 < integral lebesgue (exp_class_kernel (fst p) (snd p))))%type.
+(* H6: F1 *)
+Theorem exp_class_conjugate (mT : is_measurable Theta) (me : forall i, IsMeasurableMap (eta i))
+  (mx : IsMeasurableMap xi)
+  (hclosed : forall p x, exp_class_param_set p
+               -> exp_class_param_set (fun i => fst p i + T x i, snd p + 1))
+  : is_conjugate (fun p : {p : (Fin d -> R) * R & exp_class_param_set p}
+                    => exp_class_prior (fst p.1) (snd p.1)) exp_class_lik.
+
+(* test, with its proof: one observation, d = 1, T x = x, h = 1 *)
+Example exp_class_lik_one `{Univalence} `{ExcludedMiddle} (eta xi : R -> R) (t th : R)
+  : exp_class_lik (Obs := R) (d := 1) (fun _ => eta) xi (fun x _ => x) (fun _ => 1) t th
+    = exp (0 + eta th * t - xi th) * 1
+  := idpath.
+
+(* J1, proposed: the geometric likelihood, mass π (1 - π)^y at y = 0, 1, 2, ... *)
+Definition geometric_lik (n : nat) (x : nat -> nat) (th : R) : R
+  := prod_range (fun i => th * pow (1 - th) (x i)) n.
+Example geometric_lik_one (x : nat -> nat) (th : R)
+  : geometric_lik 1 x th = 1 * (th * pow (1 - th) (x 0%nat)) := idpath.
+(* J2 *)
+Lemma geometric_lik_closed (n : nat) (x : nat -> nat) (th : R)
+  : geometric_lik n x th = pow th n * pow (1 - th) (sample_total n x).
+(* K1, K3, M1, N1, proposed: the other likelihoods (normal in the mean, normal in the
+   variance, exponential with mean θ, uniform on [0, θ]) *)
+Definition normal_mean_lik (s0 : R) (n : nat) (x : nat -> R) (th : R) : R
+  := prod_range (fun i => normal th s0 (x i)) n.
+Definition normal_var_lik (m0 : R) (n : nat) (x : nat -> R) (th : R) : R
+  := prod_range (fun i => normal m0 (sqrt th) (x i)) n.
+Definition exponential_lik (n : nat) (x : nat -> R) (th : R) : R
+  := prod_range (fun i => / th * exp (- (x i / th))) n.
+Definition uniform_lik `{ExcludedMiddle} (n : nat) (x : nat -> R) (th : R) : R
+  := prod_range (fun i => rind (fun t => Build_HProp ((0 ≤ x i) * (x i ≤ t))) th * / th) n.
+
+(* over `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} *)
+(* L1, proposed: the inverted gamma density, shape a and b = 1/β *)
+Definition inv_gamma_dens (a b : R) (ha : 0 < a) (th : R) : R
+  := Rpower b a / gamma a ha
+     * (rind (fun t => Build_HProp (0 < t)) th * (Rpower th (- (a + 1)) * exp (- (b / th)))).
+(* L2 *)
+Lemma measurable_inv_gamma_dens (a b : R) (ha : 0 < a) : IsMeasurableMap (inv_gamma_dens a b ha).
+(* L3 *)
+Theorem integral_inv_gamma_dens (a b : R) (ha : 0 < a) (hb : 0 < b)
+  : integral lebesgue (inv_gamma_dens a b ha) = 1.
+(* N2, proposed: the Pareto density *)
+Definition pareto_dens (al ga th : R) : R
+  := rind (fun t => Build_HProp (ga ≤ t)) th * (al * Rpower ga al * Rpower th (- (al + 1))).
+(* N3 *)
+Theorem integral_pareto_dens (al ga : R) (hal : 0 < al) (hga : 0 < ga)
+  : integral lebesgue (pareto_dens al ga) = 1.
+(* J3: F2, corrected *)
+Theorem posterior_beta_geometric (a b : R) (ha : 0 < a) (hb : 0 < b) (n : nat) (x : nat -> nat)
+  (ha' : 0 < a + INR n) (hb' : 0 < b + INR (sample_total n x))
+  : posterior (beta_dens a b ha hb) (geometric_lik n x)
+    = beta_dens (a + INR n) (b + INR (sample_total n x)) ha' hb'.
+(* K2: F3, with standard deviations, as Quince's normal takes them *)
+Theorem posterior_normal_normal (nu tau s0 : R) (ht : 0 < tau) (hs : 0 < s0) (n : nat)
+  (x : nat -> R)
+  : posterior (normal nu tau) (normal_mean_lik s0 n x)
+    = normal ((nu * (s0 * s0) + tau * tau * sum_range x n) / (s0 * s0 + INR n * (tau * tau)))
+             (tau * s0 / sqrt (s0 * s0 + INR n * (tau * tau))).
+(* K4: F4, θ the variance *)
+Theorem posterior_inv_gamma_normal (m0 a b : R) (ha : 0 < a) (hb : 0 < b) (n : nat)
+  (x : nat -> R) (ha' : 0 < a + INR n / 2)
+  : posterior (inv_gamma_dens a b ha) (normal_var_lik m0 n x)
+    = inv_gamma_dens (a + INR n / 2)
+        (b + sum_range (fun i => (x i - m0) * (x i - m0)) n / 2) ha'.
+(* M2: F6 *)
+Theorem posterior_inv_gamma_exponential (a b : R) (ha : 0 < a) (hb : 0 < b) (n : nat)
+  (x : nat -> R) (hx : forall i, 0 ≤ x i) (ha' : 0 < a + INR n)
+  : posterior (inv_gamma_dens a b ha) (exponential_lik n x)
+    = inv_gamma_dens (a + INR n) (b + sum_range x n) ha'.
+(* N4: F5 at θ₀ = 0 *)
+Theorem posterior_pareto_uniform (al ga : R) (hal : 0 < al) (hga : 0 < ga) (n : nat)
+  (x : nat -> R) (hx : forall i, 0 ≤ x i)
+  : posterior (pareto_dens al ga) (uniform_lik n x)
+    = pareto_dens (al + INR n) (fold_range Rmax ga x n).
+(* test, with its proof *)
+Example fold_range_max_two (ga : R) (x : nat -> R)
+  : fold_range Rmax ga x 2 = Rmax (Rmax ga (x 0%nat)) (x 1%nat) := idpath.
+```
+
+Departures, next to the statements: the inverted gamma density is
+written with `b = 1/β` (a rate), so Gentle's `(1/β + t)⁻¹` becomes
+`b + t`; Quince's `normal μ σ` takes the standard deviation, so F3's
+variance `τ²σ₀²/(σ₀² + nτ²)` becomes `τσ₀/√(σ₀² + nτ²)`; the
+likelihoods take `n` observations `x 0, …, x (n-1)`. Tests by hand: K2
+at `n = 1`, `ν = 0`, `τ = σ₀ = 1`, `x₀ = 2` gives mean `1` and standard
+deviation `1/√2` (product of the two densities, completed square); M2
+and K4 by multiplying the kernels; J3 likewise.
+
+**Already in Quince.** `Statistics/Posterior` (`marginal`, `posterior`,
+`marginal_of_kernel`, `posterior_of_kernel`, `is_conjugate`);
+`Statistics/BetaLaw` (`beta_dens`, `integral_beta_dens`);
+`Statistics/GammaLaw` (`gamma_dens` with shape and rate,
+`integral_gamma_dens`); `Statistics/GammaPoisson` (`sample_total`,
+`posterior_gamma_poisson`, the model for J3 and M2);
+`Statistics/BetaBinomial.posterior_beta_binomial`;
+`Probability/NormalDensity` (`normal`, `normal_total`, `normal_density`);
+`Probability/DensityMeasure.dmeasure_top`; `Analysis/GammaReal.gamma`;
+`Hierarchy/RangeSum` (`fold_range`, `prod_range`);
+`Measure/IntegralLinear.integral_scal` (no integrability hypothesis,
+which `marginal_of_kernel` uses). Quince lacks the inverted gamma and
+Pareto laws and the geometric likelihood.
+
+**Obstacles.**
+
+- `exp_class_prior` divides by an `integral` that is meaningful only
+  when the kernel is integrable; H5 and H6 therefore carry `hz` and
+  `exp_class_param_set` explicitly instead of relying on the values
+  Quince gives `integral` and `Rinv 0`.
+- `Theta` must be measurable and `η`, `ξ` measurable for the kernel to
+  be measurable (`posterior_of_kernel` needs `IsMeasurableMap q`).
+- The substitution `u = 1/θ` is on `(0, ∞)`; follow `BetaHalfLine`,
+  which does a substitution on a half line.
+
+**Split.**
+
+- (a2 x1) H1–H6: F1. One file, `Statistics/ExpClassConjugate`.
+  Locators: Gentle (4.22)–(4.23), p. 337; Exercise 4.2, p. 382.
+- (a2 x2) J1–J3, N1–N4 with N2–N3: F2, F5. One file each for the laws
+  (`Statistics/ParetoLaw`) and the posteriors
+  (`Statistics/BetaGeometric`, `ParetoUniform`). Locators: Table 4.1,
+  p. 338; Table A.1, p. 838; Table A.6, p. 843.
+- (a2 x3) L1–L3, K3, K4, M1, M2: F4, F6. `Statistics/InvGammaLaw` and
+  `Statistics/InvGammaPosterior`. Locators: Table 4.1, p. 338; Table
+  A.4, p. 842; exponential, p. 844.
+- (a2 x4) K1, K2: F3. `Statistics/NormalNormal`. Locators: Table 4.1,
+  p. 338; Table A.2, p. 840.
+
+**Faults in the source.** Gentle, Table 4.1 (p. 338), each checked on
+the rendered page and by multiplying the kernels by hand:
+
+1. Geometric row: the posterior is beta(`α + n`, `β + t`) for Table
+   A.1's mass `π(1 - π)^y`, `y ≥ 0`; the printed `β - n + t` fits the
+   count of trials `y ≥ 1`, mass `π(1 - π)^{y-1}`.
+2. Normal(`μ₀`, `1/θ`) row: with variance `1/θ` the posterior kernel is
+   `θ^{n/2 - α - 1} e^{-1/(βθ) - θS/2}`, `S = Σ(xᵢ - μ₀)²`, not an
+   inverted gamma. The printed posterior is right for normal(`μ₀`, `θ`).
+3. Uniform(`θ₀`, `θ`) row: the posterior is Pareto only for `θ₀ = 0`;
+   otherwise the factor `(θ - θ₀)⁻ⁿ` remains (at `n = 1`, `θ₀ = 1`, the
+   ratio of the posterior to the Pareto kernel is `θ/(θ - 1)`, not
+   constant).
+
+**Checked against.** Gentle, pp. 337–338, 838, 842–844 (rendered pages), pp.
+382, 840 (page text). The Quince declarations named were found by `git grep`
+at `ff165b0d`; the statements typecheck at `2c4ebfcd`, with their proofs
+`Admitted` unless a proof is shown, in a scratch file outside the
+repository.
