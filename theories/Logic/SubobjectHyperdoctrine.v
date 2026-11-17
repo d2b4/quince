@@ -23,8 +23,8 @@
     Jacobs's base has finite products and the fibration is over all
     of it; here the hyperdoctrine is over the chosen binary products
     of the Heyting category's pullbacks and terminal object. This is
-    the first half of the proof; the theorem's converse is not proved
-    here.
+    the first half of the proof; the theorem's converse is
+    [Logic/LogosConverse].
 
     Contents:
     1. Subobjects as a Heyting preorder

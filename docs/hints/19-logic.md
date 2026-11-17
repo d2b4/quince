@@ -1039,6 +1039,17 @@ it. For (e3g): add `⊃` and `∀` to `scform` in a new file, as (e3c) did
 over (e2a), and reuse `scderiv`'s rules; a soundness theorem would read
 the context as (c3b) does, at a variable's first occurrence.
 
+**Landed** (2026-11-16): (e3f), as `Logic/LogosConverse`, over any chosen
+binary products `BP`, with the hyperdoctrine on `Subobject` a hypothesis
+whose order, meets, top and reindexing are fixed to the subobjects' and
+whose joins, bottoms, implication and quantifiers are variables. Its `∃`
+is `SimpleCoproducts` as it stands, and `hd_ex_bc` is `SimpleCoproductsBC`
+by conversion (`hd_times BP a w` is `prod_map_l BP w a`). `∀_u` uses the
+graph subobject, not `eq`; the counit and the universal property are
+proved through `sub_le_pull` and `sub_pull_factor` on morphisms, not by
+order algebra. `join` and `bot` must be written `@join _ (jn c)`, since a
+section variable is not an instance.
+
 **Landed** (2026-11-16): (c3b), as `Logic/SortedSemantics`,
 `SortedSubstitution` and `SortedSoundness`. A context is read as nested `pbprod_ob`s, the head
 last; `ctx_proj` reads a variable at its first occurrence, and every
