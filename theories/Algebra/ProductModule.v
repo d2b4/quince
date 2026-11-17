@@ -15,7 +15,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Operations Notations Monoid.
+From Quince.Hierarchy Require Import Operations.
 From Quince.Algebra Require Import Biproduct Module ModuleHom ProductRing.
 
 Local Open Scope hierarchy_scope.

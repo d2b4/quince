@@ -17,9 +17,9 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Monoid Group Ring.
-From Quince.Reals Require Import Axioms Derived Ring Order MinMax Abs.
+From HoTT Require Import Basics Truncations.Core Spaces.Nat.Core.
+From Quince.Hierarchy Require Import Operations Notations.
+From Quince.Reals Require Import Axioms Derived MinMax Abs.
 From Quince.Algebra Require Import Module ProductRing ProductModule.
 From Quince.Topology Require Import Metric MetricLimit CompleteMetric.
 From Quince.Functional Require Import Normed NormedInstances ProductNorm.

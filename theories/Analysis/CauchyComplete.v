@@ -17,9 +17,9 @@
 
     License: MIT (this repository's LICENSE). *)
 
-From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Dist Completeness.
+From HoTT Require Import Basics Truncations.Core Spaces.Nat.Core.
+From Quince.Hierarchy Require Import Notations.
+From Quince.Reals Require Import Axioms Derived Ring Inequalities Dist Completeness.
 From Quince.Analysis Require Import Sequences.
 Local Open Scope hierarchy_scope.
 

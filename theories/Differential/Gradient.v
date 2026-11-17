@@ -29,12 +29,12 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
+From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import FinSets Operations Notations Projective.
-From Quince.Reals Require Import Axioms Derived Ring Abs.
-From Quince.Algebra Require Import Module ModuleHom FreeModule.
-From Quince.LinearAlgebra Require Import InnerProduct DotProduct EuclideanNorm Dual.
-From Quince.Topology Require Import InnerNorm Hilbert LinearFunctional Riesz.
+From Quince.Reals Require Import Axioms Abs.
+From Quince.Algebra Require Import Module FreeModule.
+From Quince.LinearAlgebra Require Import DotProduct Dual.
+From Quince.Topology Require Import InnerNorm Hilbert Riesz.
 From Quince.Measure Require Import SigmaAlgebra ExtendedReal Measure LpSpace L2Hilbert.
 From Quince.Functional Require Import BoundedLinear.
 From Quince.Differential Require Import FDeriv.

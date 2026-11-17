@@ -79,7 +79,9 @@ Start from cheap signals, then read only what they point at:
 - a map row over about 500 characters;
 - an import of a section's file that the file compiles without: remove it
   from a scratch copy and compile that against the built tree, starting
-  with the files many others load.
+  with the files many others load. Compiling is not enough: an import
+  can supply an instance the statements elaborate with, so compare their
+  printed form too (pitfalls, "Instance search: missing or wrong instances").
 
 List a module's statements instead of reading it, as for any batch.
 

@@ -21,10 +21,9 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Truncations.Core.
-From Quince.Hierarchy Require Import Operations Notations OrderedSquares.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
-From Quince.Numbers Require Import Linarith.
-From Quince.Algebra Require Import Module ModuleHom FreeModule MatrixRing.
+From Quince.Hierarchy Require Import Notations OrderedSquares.
+From Quince.Reals Require Import Axioms Derived Ring Inequalities Abs AbsTriangle.
+From Quince.Algebra Require Import ModuleHom FreeModule MatrixRing.
 From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm.
 From Quince.Analysis Require Import Sqrt VectorBounds FrechetDerivative.
 From Quince.Topology Require Import InnerNorm.

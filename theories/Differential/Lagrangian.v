@@ -24,13 +24,13 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import Operations Notations Field.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Dist
-  MinMax.
+From HoTT Require Import Basics Truncations.Core.
+From Quince.Hierarchy Require Import Notations.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle
+  Dist.
 From Quince.Numbers Require Import Linarith.
-From Quince.Analysis Require Import Sequences FunctionLimits Continuity Derivatives Integral
-  ParamContinuity JointContinuity.
+From Quince.Analysis Require Import Continuity Derivatives Integral ParamContinuity
+  JointContinuity.
 Local Open Scope hierarchy_scope.
 
 (** * 1. Lagrangians and actions *)

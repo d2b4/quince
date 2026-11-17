@@ -30,12 +30,11 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import Operations Notations.
+From Quince.Hierarchy Require Import Notations.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle
   MinMax.
 From Quince.Numbers Require Import Linarith.
-From Quince.Analysis Require Import Sequences FunctionLimits Continuity ExtremeValue
-  IntermediateValue.
+From Quince.Analysis Require Import Continuity ExtremeValue IntermediateValue.
 From Quince.Differential Require Import Lagrangian.
 Local Open Scope hierarchy_scope.
 

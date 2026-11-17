@@ -22,9 +22,9 @@
 
 From HoTT Require Import Basics Truncations.Core.
 From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Derived Order Inequalities MinMax Abs.
-From Quince.Algebra Require Import Module ModuleHom.
-From Quince.Functional Require Import Normed NormedInstances BoundedLinear.
+From Quince.Reals Require Import Axioms Derived MinMax Abs.
+From Quince.Algebra Require Import Module.
+From Quince.Functional Require Import Normed BoundedLinear.
 From Quince.Differential Require Import FDeriv MeanValueIneq.
 
 Local Open Scope hierarchy_scope.

@@ -35,13 +35,13 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Monoid Group Ring.
+From HoTT Require Import Basics Truncations.Core ExcludedMiddle.
+From Quince.Hierarchy Require Import Operations Notations Monoid Group.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import Module ModuleHom.
-From Quince.Analysis Require Import Sequences FunctionLimits Continuity Derivatives ChainRule.
-From Quince.Functional Require Import Normed NormedInstances BoundedLinear.
+From Quince.Analysis Require Import Sequences Continuity Derivatives ChainRule.
+From Quince.Functional Require Import Normed BoundedLinear.
 From Quince.Differential Require Import FDeriv Gateaux Lagrangian MultiplierPlane C1Interval
   ActionDerivative.
 

@@ -29,9 +29,10 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import Operations Notations Monoid Group Ring CompleteField.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities MinMax Abs Completeness.
+From HoTT Require Import Basics Truncations.Core.
+From Quince.Hierarchy Require Import Operations Notations Monoid CompleteField.
+From Quince.Reals Require Import Axioms Derived Ring Inequalities MinMax Abs
+  Completeness.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import Module ModuleHom.
 From Quince.Analysis Require Import Sequences.

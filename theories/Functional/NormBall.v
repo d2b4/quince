@@ -23,11 +23,11 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
+From HoTT Require Import Basics Truncations.Core.
 From Quince.Hierarchy Require Import Operations Notations.
 From Quince.Reals Require Import Axioms Derived Abs.
 From Quince.Algebra Require Import Module.
-From Quince.Topology Require Import Space Filter FilterConstructions FilterLimit Metric
+From Quince.Topology Require Import Space FilterConstructions FilterLimit Metric
   MetricLimit CompleteMetric ClosedLimit CompactSubspace.
 From Quince.Functional Require Import Normed NormedInstances.
 

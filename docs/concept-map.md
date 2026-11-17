@@ -99,23 +99,3 @@ reading lists of sections 22–32, with proof ideas, are under
 ## Known defects, in the order the process takes them
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
-
-**S23-8.** 301 imports in 51 of the 54 files that section 23's present rows name
-(the 43 under `theories/Differential/` and `Algebra/ProductModule`,
-`Analysis/CauchyComplete`, `DiagonalSubsequence`, `Gronwall`, `Functional/Neumann`,
-`NormBall`, `ProductBanach`, `ProductNorm`, `Topology/DistSet`, `IntervalSup` and
-`Riesz`) are not used: each file compiles against the built tree with any one of them
-removed (checked 2026-11-16 by removing one module from a `Require Import` line of a
-scratch copy at a time). S23-6's fix (`b3f759fc`) removed only imports whose names a
-file never mentions, so it kept these. Most are HoTT's `Types`, `Hierarchy`'s and
-`Reals`' `Ring`, `Hierarchy`'s `Operations`, `Group` and `Orders`, `Reals`' `Order` and
-`Analysis/FunctionLimits`; a few are files of the section's own line, such as
-`FDerivEuclid` in `LinearizeAlong` and `WeakLimit` in `ConvexWeakLSC`. The review's
-commit message (`Review: section 23`, 2026-11-16) lists them file by file; where both
-`Hierarchy`'s and `Reals`' `Ring` are listed, each was removable alone. What fixing it
-gains: each file imports what it uses (`docs/standards/imports-and-layers.md`), and dune
-rebuilds fewer files after an edit to `Hierarchy/` or `Reals/`. Nothing builds on the
-extra imports, since `Require Import` does not pass them on. Fix, in one batch: drop
-each file's listed imports together, rebuild it, and restore any one the build then
-asks for (two can each supply the same name, so a pair removable one at a time may not
-be removable together); then build the whole tree.

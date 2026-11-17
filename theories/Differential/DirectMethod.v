@@ -37,12 +37,11 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations OrderedRing Projective.
+From Quince.Hierarchy Require Import Operations Notations Projective.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Archimedean.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import Module.
 From Quince.Analysis Require Import MonotoneSubsequence.
-From Quince.LinearAlgebra Require Import InnerProduct.
 From Quince.Topology Require Import InnerNorm Hilbert CompleteMetric ClosedLimit DistSet
   Dense.
 From Quince.Differential Require Import WeakLimit WeakCompact.

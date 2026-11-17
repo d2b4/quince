@@ -29,18 +29,18 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import FinSets Operations Notations Orders Subsets Monoid Group Ring
+From HoTT Require Import Basics ExcludedMiddle.
+From Quince.Hierarchy Require Import FinSets Operations Notations Monoid Group
   OrderedRing OrderedField.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist.
+From Quince.Reals Require Import Axioms Derived Ring Inequalities Abs Dist.
 From Quince.Numbers Require Import Linarith.
-From Quince.Combinatorics Require Import ListSum FiniteSumRing.
+From Quince.Combinatorics Require Import FiniteSumRing.
 From Quince.Algebra Require Import Module FreeModule.
-From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm InnerProduct.
-From Quince.Analysis Require Import Continuity Derivatives Integral IntegralLinear ParamContinuity
+From Quince.LinearAlgebra Require Import DotProduct.
+From Quince.Analysis Require Import Derivatives Integral IntegralLinear ParamContinuity
   Primitive.
-From Quince.Topology Require Import Metric RealMetric CompactInterval CompactSubspace ContinuousMap
-  InnerNorm Hilbert.
+From Quince.Topology Require Import RealMetric CompactInterval CompactSubspace
+  ContinuousMap InnerNorm Hilbert.
 From Quince.Functional Require Import Normed NormedInstances ContinuousMaps ContinuousMapsComplete.
 From Quince.Differential Require Import PicardMap.
 

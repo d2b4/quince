@@ -29,7 +29,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
+From HoTT Require Import Basics Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Projective.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs
   AbsTriangle Dist.

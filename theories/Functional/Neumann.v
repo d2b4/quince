@@ -28,13 +28,12 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
+From HoTT Require Import Basics Truncations.Core Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Monoid Group.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import Module ModuleHom.
-From Quince.Topology Require Import Space Filter FilterConstructions FilterLimit Metric
-  CompleteMetric Contraction.
+From Quince.Topology Require Import FilterConstructions FilterLimit Metric Contraction.
 From Quince.Functional Require Import Normed NormedInstances BoundedLinear.
 Local Open Scope hierarchy_scope.
 

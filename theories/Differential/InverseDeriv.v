@@ -31,12 +31,12 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import Operations Notations Monoid Group.
+From HoTT Require Import Basics Truncations.Core.
+From Quince.Hierarchy Require Import Operations Notations Group.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import Module ModuleHom.
-From Quince.Functional Require Import Normed NormedInstances BoundedLinear OperatorNorm
+From Quince.Functional Require Import Normed NormedInstances BoundedLinear
   BoundedLinearSpace BoundedLinearComplete.
 From Quince.Differential Require Import OperatorInverse.
 Local Open Scope hierarchy_scope.

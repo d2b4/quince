@@ -27,16 +27,15 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import FinSets Operations Notations Orders Subsets Monoid Group Ring
+From Quince.Hierarchy Require Import FinSets Operations Notations Monoid Group
   OrderedRing OrderedField.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist MinMax.
 From Quince.Numbers Require Import Linarith.
-From Quince.Combinatorics Require Import ListSum FiniteSumRing.
+From Quince.Combinatorics Require Import FiniteSumRing.
 From Quince.Algebra Require Import Module FreeModule.
-From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm InnerProduct.
-From Quince.Analysis Require Import FunctionLimits Continuity Integral ExtremeValue
-  ParamContinuity Primitive.
-From Quince.Topology Require Import Space Metric RealMetric CompactInterval CompactSubspace
+From Quince.LinearAlgebra Require Import DotProduct.
+From Quince.Analysis Require Import Continuity ExtremeValue ParamContinuity Primitive.
+From Quince.Topology Require Import Space Metric CompactInterval CompactSubspace
   ContinuousMap InnerNorm Hilbert.
 From Quince.Functional Require Import Normed NormedInstances ContinuousNormed ContinuousMaps.
 

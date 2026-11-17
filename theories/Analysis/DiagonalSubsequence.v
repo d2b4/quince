@@ -23,10 +23,9 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core
-  ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Derived Order Abs.
+From HoTT Require Import Basics Truncations.Core Spaces.Nat.Core ExcludedMiddle.
+From Quince.Hierarchy Require Import Notations.
+From Quince.Reals Require Import Axioms Abs.
 From Quince.Analysis Require Import Sequences MonotoneSubsequence BolzanoWeierstrass.
 
 Local Open Scope hierarchy_scope.

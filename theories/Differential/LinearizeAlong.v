@@ -29,17 +29,16 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import FinSets Operations Notations Orders Subsets Monoid Group Ring
-  OrderedRing OrderedField.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs.
+From HoTT Require Import Basics Truncations.Core ExcludedMiddle.
+From Quince.Hierarchy Require Import Operations Notations Monoid.
+From Quince.Reals Require Import Axioms Derived Ring Inequalities Abs.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import Module FreeModule ModuleHom GroupHom.
-From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm InnerProduct.
+From Quince.LinearAlgebra Require Import DotProduct.
 From Quince.Analysis Require Import FrechetDerivative.
 From Quince.Topology Require Import InnerNorm Hilbert.
 From Quince.Functional Require Import Normed NormedInstances BoundedLinear.
-From Quince.Differential Require Import FDeriv FDerivEuclid MeanValueIneq PicardMap PicardBounds
+From Quince.Differential Require Import FDeriv MeanValueIneq PicardMap PicardBounds
   DependenceRemainder DifferentiableDependence.
 
 Local Open Scope hierarchy_scope.

@@ -28,13 +28,13 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations.
+From HoTT Require Import Basics ExcludedMiddle.
+From Quince.Hierarchy Require Import Notations.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs.
 From Quince.Numbers Require Import Linarith.
-From Quince.Analysis Require Import Sequences FunctionLimits Continuity Derivatives ChainRule
-  ExtremeValue Integral IntegralLinear IntegralAdditive IntegralContinuous IntegralPositive
-  ImproperShift Primitive FTC.
+From Quince.Analysis Require Import Sequences Continuity Derivatives ChainRule Integral
+  IntegralLinear IntegralAdditive IntegralContinuous IntegralPositive ImproperShift
+  Primitive FTC.
 From Quince.Measure Require Import Tent.
 From Quince.Differential Require Import FundamentalLemma.
 Local Open Scope hierarchy_scope.

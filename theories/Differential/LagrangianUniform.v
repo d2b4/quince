@@ -24,14 +24,13 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import List Operations Notations.
+From HoTT Require Import Basics Truncations.Core ExcludedMiddle.
+From Quince.Hierarchy Require Import Notations.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Dist
   MinMax.
 From Quince.Numbers Require Import Linarith.
-From Quince.Analysis Require Import Sequences FunctionLimits Continuity Derivatives MeanValue.
-From Quince.Topology Require Import Space Base Metric RealMetric Compact MetricCompact
-  CompactInterval.
+From Quince.Analysis Require Import Sequences Continuity Derivatives MeanValue.
+From Quince.Topology Require Import Metric RealMetric MetricCompact CompactInterval.
 From Quince.Differential Require Import Lagrangian.
 Local Open Scope hierarchy_scope.
 

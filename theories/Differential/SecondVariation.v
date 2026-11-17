@@ -41,12 +41,12 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations.
+From Quince.Hierarchy Require Import Notations.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist MinMax.
 From Quince.Numbers Require Import Linarith.
-From Quince.Analysis Require Import Sequences FunctionLimits Continuity Derivatives ExtremeValue
-  Integral IntegralLinear IntegralContinuous Rolle MeanValue ParamContinuity JointContinuity
-  ParamDerivative.
+From Quince.Analysis Require Import Sequences Continuity Derivatives ExtremeValue
+  Integral IntegralLinear IntegralContinuous Rolle MeanValue ParamContinuity
+  JointContinuity ParamDerivative.
 From Quince.Differential Require Import FundamentalLemma Lagrangian.
 Local Open Scope hierarchy_scope.
 

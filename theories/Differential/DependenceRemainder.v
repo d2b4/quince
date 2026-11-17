@@ -31,19 +31,18 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import FinSets Operations Notations Orders Subsets Monoid Group Ring
-  OrderedRing OrderedField.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
+From HoTT Require Import Basics Truncations.Core ExcludedMiddle.
+From Quince.Hierarchy Require Import FinSets Notations OrderedRing OrderedField.
+From Quince.Reals Require Import Axioms Derived Ring Inequalities Abs AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 From Quince.Combinatorics Require Import ListSum FiniteSumRing.
-From Quince.Algebra Require Import Module FreeModule ModuleHom.
-From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm InnerProduct.
-From Quince.Analysis Require Import Exp Continuity Integral IntegralLinear ParamContinuity Primitive
-  Gronwall FrechetDerivative.
-From Quince.Topology Require Import Metric RealMetric CompactInterval CompactSubspace ContinuousMap
-  InnerNorm Hilbert.
-From Quince.Functional Require Import Normed NormedInstances ContinuousMaps.
+From Quince.Algebra Require Import FreeModule ModuleHom.
+From Quince.LinearAlgebra Require Import DotProduct.
+From Quince.Analysis Require Import Exp Continuity Integral IntegralLinear
+  ParamContinuity Primitive Gronwall.
+From Quince.Topology Require Import RealMetric CompactSubspace ContinuousMap InnerNorm
+  Hilbert.
+From Quince.Functional Require Import NormedInstances ContinuousMaps.
 From Quince.Differential Require Import PicardMap PicardBounds PicardUnique PicardDependence
   VariationalEquation.
 

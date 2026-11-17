@@ -139,7 +139,12 @@ is written and when to add one.
   instances that search found, so an unchanged `.glob` proves nothing here. Compare
   instead the output of `Set Printing All. Print All.`, plus `Print` of each transparent
   definition, appended to copies of the file before and after, each compiled against a
-  tree whose dependencies already carry their own change (2026-11-12).
+  tree whose dependencies already carry their own change. `Search _ inside M.` under
+  `Set Printing All`, run in `rocq repl` beside the built tree with `Print M.d` for
+  each defined `d`, does the same without copying the file. In section 23, 7 of 301
+  imports each removable alone changed a statement this way: without `RealMetric`,
+  the distance on `R` in `PicardBounds` became `Normed.ismetric_norm_dist`, and
+  `PicardLindelof` above it no longer compiled (2026-11-16).
 - "Could not find an instance for DecidablePaths (X + Unit)" with
   `DecidablePaths X` in context, for `X : Type`: the kernel's `decidablepaths_sum` is
   stated at `Type0`, so search finds nothing for a sum over a type in a higher universe,

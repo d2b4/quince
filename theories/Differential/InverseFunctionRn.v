@@ -31,15 +31,14 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import Operations Notations Monoid Group Ring OrderedSquares.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
-From Quince.Numbers Require Import Linarith.
+From HoTT Require Import Basics Truncations.Core.
+From Quince.Hierarchy Require Import Notations Monoid OrderedSquares.
+From Quince.Reals Require Import Axioms Derived Ring Inequalities Abs AbsTriangle.
 From Quince.Algebra Require Import Module ModuleHom FreeModule.
 From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm.
 From Quince.Analysis Require Import Sqrt FrechetDerivative.
 From Quince.Topology Require Import InnerNorm Hilbert.
-From Quince.Functional Require Import Normed NormedInstances BoundedLinear.
+From Quince.Functional Require Import NormedInstances BoundedLinear.
 From Quince.Differential Require Import FDeriv StrictDeriv FDerivEuclid InverseFunctionDeriv.
 
 Local Open Scope hierarchy_scope.
