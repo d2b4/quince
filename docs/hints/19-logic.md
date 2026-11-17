@@ -1050,6 +1050,18 @@ proved through `sub_le_pull` and `sub_pull_factor` on morphisms, not by
 order algebra. `join` and `bot` must be written `@join _ (jn c)`, since a
 section variable is not an instance.
 
+**Landed** (2026-11-16): (e3g), as `Logic/SortedFirstOrderSyntax`,
+`SortedFirstOrderCalculus` and `SortedFirstOrderDerived`. `sfoform` is
+`scform` with `sfoimp` and `sfoall`, a new inductive, not a wrapper, and
+`sfoderiv` repeats `scderiv`'s rules; `sfoderiv_of_scderiv` maps a coherent
+derivation over the axioms `sfo_of_coh A`. `∀` introduction asks `x ∉ Γ`
+and `Θ` well formed in `Γ`, as `∃` elimination does. The mates take `∀`
+elimination or `∃` introduction at the variable itself, with
+`fosubstitutable_self` and `sfosubst_self` (Funext). In an Example, give a
+rule's contexts (`Γ := ...`, `Θ := nil`): `fun x e => inl e` and `tt` do
+not fix them. For Hyperdoctrines (b2) and a soundness theorem: read the
+context as (c3b) does, at a variable's first occurrence.
+
 **Landed** (2026-11-16): (c3b), as `Logic/SortedSemantics`,
 `SortedSubstitution` and `SortedSoundness`. A context is read as nested `pbprod_ob`s, the head
 last; `ctx_proj` reads a variable at its first occurrence, and every
