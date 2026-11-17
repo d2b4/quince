@@ -24,7 +24,9 @@ is written and when to add one.
 - `linarith`, "no certificate", on an inverse: `/ (x * y)` is not `/ x * /
   y`, and `x * / x` is not `1`, since an inverse of a term with atoms is one
   atom. Products are distributed over sums. Give such facts as hypotheses,
-  `field_paths` equations proved first (2026-10-22).
+  equations proved first by `cfield_paths` (`field_paths` in a file not yet
+  migrated), or by `cfield_lra` when each nonzero condition is a hypothesis
+  `t <> 0` or `0 < t` (2026-10-22).
 - `linarith`, or any `ltac:(tac)` in a term, "no certificate", "Not
   convertible", "No matching clauses for match", on a goal that still holds
   evars. `ltac:` runs before the term around it is unified, so its goal has

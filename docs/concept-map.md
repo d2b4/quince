@@ -160,3 +160,81 @@ says so.
 ## Known defects, in the order the process takes them
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
+
+S6-37, found by the review of section 6 (2026-11-16): StatProofBook
+P57, P113, P117 and P411 are each proved twice, once for positive
+masses and once for masses that may vanish. `StatsBook/StatsLibEntropy`'s
+`H_disc_nonneg`, `KL_eq_Hcross_minus_H` and `KL_disc_nonneg`, restated
+by `EntNonneg`'s `ent_nonneg`, `KlEnt`'s `kl_ent` and `KlNonneg`'s
+`kl_nonneg`, and `DuniMaxent`'s `duni_maxent`, ask `0 < p i` (and
+`0 < q i`); `EntZero`'s `ent_nonneg0`, `kl_ent0`, `kl_nonneg0` and
+`duni_maxent0`, added by batch 211 (`8638774d`), ask `0 ≤ p i` and
+`q` positive where `p` is, and each positive-mass statement is an
+instance of them. Stating each page once gains one lemma per page, the
+general one, for a later file to find. Built on: `EntZero`, which
+imports `DuniMaxent` for `H_cross_duni`; nothing else in `theories/`
+uses the positive-mass lemmas but the four page files and `DuniMaxent`.
+Fix, one batch: move the general proofs (with `ent_term_nonpos`,
+`kl_term_lower0` and `ln_eq_sub1`) into `StatsLibEntropy`, or move
+`H_cross_duni` into `DuniPmf` so that `EntZero` no longer imports
+`DuniMaxent`; then prove `ent_nonneg`, `kl_ent`, `kl_nonneg` and
+`duni_maxent` in one line each from the general statements, and drop
+the positive-mass proofs in `StatsLibEntropy` (or keep them as such
+one-line instances); no statement of a page file changes.
+
+S6-38, found by the review of section 6 (2026-11-16): a sum of
+non-negative terms that is zero has every term zero, stated twice for
+`sum_f_R0`. `StatsBook/EntZero`'s `sum_nonneg_zero_le` (non-negative for
+`i ≤ n` only) is `Analysis/ConvexSet`'s `sum_nonneg_zero` (non-negative
+for every `i`) with a weaker hypothesis; `Combinatorics/FiniteSumRing`'s
+`fsum_nonneg_zero` is the same fact for a sum over a finite type. One
+statement, the weaker-hypothesis one, in the module that defines
+`sum_f_R0`'s order lemmas gains one lemma for `Search` to find. Built on:
+`EntZero`'s `kl_zero_iff`; `ConvexSet`'s convex-combination lemma at
+its line 109. Fix, one batch: state `sum_nonneg_zero_le` once in
+`Reals/Sum` (or the `Reals/` file that holds `sum_f_R0`'s order
+lemmas), derive `ConvexSet`'s `sum_nonneg_zero` from it or replace it,
+and use it in `EntZero`.
+
+S6-39, found by the review of section 6 (2026-11-16):
+`Probability/SequenceContinuity` defines a finite union of a sequence of
+subsets and an `ennreal` lemma that the hierarchy already has.
+`union_below E n` (`E 0 ∪ … ∪ E (n - 1)`, empty at `0`) is
+`Hierarchy/Subsets`' `union_upto E (n - 1)` (`E 0 ∪ … ∪ E (n - 1)`) for
+`0 < n`, defined again with its own membership lemmas
+(`union_below_in`, `union_below_of`), beside `union_upto`'s
+(`subset_union_upto_in`, `union_upto_mono`, the measurability lemma
+`measurable_union_upto` and `Measure/SetIntegralAgree`'s
+`set_int_union_upto_cv`); and `ennreal_finite_of_le_one`
+(`a ≤ 1 -> a <> infty`) is `Measure/ExtendedReal`'s `finite_le a 1`
+applied to `1 <> infty`. One finite union gains `union_upto`'s lemmas
+for the cylinder sets. Built on: `SequenceContinuity`'s
+`seq_cylinder_union_below` and `seq_cyl_mass_union_below`, used in the
+file; `Probability/InfiniteProduct` imports the file. Fix, one batch:
+state the two lemmas with `union_upto E n` and a sum to `S n` (or prove
+`union_below E (S n) = union_upto E n` in `Hierarchy/Subsets` and use
+it), drop `union_below`'s own membership lemmas, and replace
+`ennreal_finite_of_le_one` by `finite_le`.
+
+S6-40, found by the review of section 6 (2026-11-16): five of the ten
+files added to section 6 since its last review import modules they
+compile without (each removed alone from a scratch copy compiled against
+the built tree, then all of a file's together): `Probability/LevyUpward`
+`Hierarchy.Operations`, `Orders`, `HPropLattice`, `Subsets`,
+`Reals.Derived`, `Ring`, `Order`, `Inequalities`, `Numbers.Linarith`
+and `Measure.IntegralLinear`; `Probability/UniformIntegrableL1` HoTT's
+`Spaces.Nat.Core`, `Hierarchy.Operations`, `HPropLattice` and
+`Measure.Integral`; `Probability/UniformIntegrable`
+`Hierarchy.Operations` and `Orders`; `StatsBook/EntZero` HoTT's `Types`
+and `Hierarchy.Operations`; `StatsBook/SlrOls`
+`StatsBook.StatsLibList`. The other five (`Measure/SetIntegralAgree`,
+`Probability/InfiniteProductMeasurable`, `SequenceCylinder`,
+`SequenceProduct`, `SequenceContinuity`) need every import. Removing them
+gains a dependency graph that says what each file uses, and drops
+`Reals/Ring`, which step (4) of the foundation gap "No proof through Rocq
+Stdlib's `Prop`" deletes, from `LevyUpward`. Built on: nothing imports
+`LevyUpward`, `EntZero` or `SlrOls`; `UniformIntegrable` and
+`UniformIntegrableL1` are imported by `LevyUpward`, so the fix rebuilds
+it after theirs. Fix, one batch: remove them, and compare the main
+statements' printed form before and after (an import can supply an
+instance the statements elaborate with).
