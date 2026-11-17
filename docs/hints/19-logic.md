@@ -1027,6 +1027,18 @@ and may repeat a variable (rules 1.3 and 2.3's first half cons without
 a check), so the interpretation of a context should read a variable at
 its first occurrence; 2.3's second half has `y ∉ F`.
 
+**Landed** (2026-11-16): (e2d), as `Logic/SortedCoherentSyntax`,
+`SortedCoherentCalculus` and `SortedCoherentDerived`, over (c1b)'s terms
+and `SVar`. A proposition context is a list whose head is Jacobs's
+rightmost entry, so his `Θ, φ` is `φ :: Θ` and cut ends in `Θ' ++ Θ`;
+`scd_shift` moves a proposition by exchanges, with `app_assoc` rewritten
+in the derivation's type. Every rule whose conclusion does not inherit
+well-formedness carries it (`CFvIn`, `CtxFvIn`, `TFvIn`), and
+`scfree_scfsubst_keep` lets `∃` introduction and replacement go without
+it. For (e3g): add `⊃` and `∀` to `scform` in a new file, as (e3c) did
+over (e2a), and reuse `scderiv`'s rules; a soundness theorem would read
+the context as (c3b) does, at a variable's first occurrence.
+
 **Landed** (2026-11-16): (c3b), as `Logic/SortedSemantics`,
 `SortedSubstitution` and `SortedSoundness`. A context is read as nested `pbprod_ob`s, the head
 last; `ctx_proj` reads a variable at its first occurrence, and every
