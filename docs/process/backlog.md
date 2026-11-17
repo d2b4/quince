@@ -634,3 +634,9 @@ maintain status columns. Pitfalls met while proving are in
   atoms, or over `K`, it succeeds (pitfalls, ring-paths). Found by thread 2
   in `Algebra/PartialFractions`, which works around it; the tactic is
   thread 1's.
+- 2026-11-17: `Logic/RobinsonQPrime` and `QPrimeH10` cite Kirst and Hermes's ITP 2021
+  paper (LIPIcs 193, section 4); the journal version (J. Autom. Reason.
+  67:13, 2023), whose numbering the concept map's rows (e4a2a) and (e4a2b)
+  use (Facts 20, 25, Theorem 34, pp. 11-13), was not read: both its
+  publisher and the Saarland repository refused the download behind a bot
+  check. Read it, check those numbers and pages, and cite it in the header.

@@ -1581,6 +1581,29 @@ keeps `fpositive`. For (e4b): `IsDiophantine` takes one equation of
 formula into one equation), so (e4b) may define its own formulas and
 reach `IsDiophantine` at the end.
 
+**Split and landed** (2026-11-17): (e4a2) into (e4a2a) and (e4a2b);
+(e4a2a) as `Logic/RobinsonQPrime` (`qp_ax`, `qprime`, `qpctx`,
+`qpd_inst`, `qpd_refl` to `qpd_mult_succ`, `qpd_num_plus`,
+`qpd_num_mult`, `qpd_teval`, `iprv_of_qpd`) and `QPrimeH10`
+(`qprime_dio_iprv`,
+`qprime_dio_tprv`, `qprime_dio_model`, `FriedmanSound`, `h10`,
+`h10_form`, `theory_sound_friedman`, `theory_sound_positive`,
+`theory_consistent`, `h10_theory_iff`, `h10_reduction`,
+`complete_decides_h10`). `Q′` keeps Q's equality axioms; derivations
+are `nd intu qpctx` at scope 0, which suffices since every term is
+closed once the numerals are substituted, and `iprv_tprv` gives the
+classical flavour. `RobinsonFriedman`'s argument runs for any theory
+whose axioms hold translated in `nat_fmodel A` for every `A`; with
+`A := Empty` it gives consistency, so `isformalsystem_theory` needs
+only the semi-decider. For (e4a2b): compose `complete_decides_h10`
+with (e4e6)'s reduction of the halting problem to `h10` through
+`decider_reduction`; (e4e6) may state `H10` over `dpoly` with
+parameters, and `h10` is the instance with none. Read: the ITP 2021
+version, pp. 23:7-23:9; the journal version could not be downloaded
+(backlog). The row cites the ITP version's pages; its Facts 19, 24
+and Theorems 25, 26 are the journal version's Facts 20, 25 and
+Theorem 34 by the row as split.
+
 **Split again** (2026-10-31): (e4b) into (e4b1), Diophantine logic
 with Propositions 2.2, 2.4 and 2.5, and (e4b2), the reduction to one
 equation (sections 3 and 4) and Proposition 2.6.

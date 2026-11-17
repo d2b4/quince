@@ -17,8 +17,8 @@
     here [⊥] is read as [A] in the model ([tsat]'s second argument).
     Theorem 34 takes any axiomatisation extending [Q'] whose
     translation holds in ℕ; here Q alone, and only the step from a
-    classical derivation to truth in ℕ, not the reduction from [H10]
-    or the consequence for completeness.
+    classical derivation to truth in ℕ; the reduction from [H10] and
+    the consequence for completeness are in [Logic/QPrimeH10].
 
     Contents:
     1. ℕ with equations up to [A]
