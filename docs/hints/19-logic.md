@@ -1135,6 +1135,17 @@ An `Ltac` that reverts hypotheses must take their names as arguments.
 `reg_completeness` uses `rtc_regular`; `reg_completeness_rt` is the
 identity instance.
 
+**Landed** (2026-11-16): Hyperdoctrines (b2), as
+`Logic/ProductClosedPowerset` and `SetModelFibration`. The general file
+takes any `j : X -> HSet` with `pr` and equivalences
+`pe : j (pr a b) <~> j a * j b`; `pcp_isbinproduct` is `Defined` so that
+`hd_times` and `hd_diag` compute to `pcp_pair`, and the proofs go through
+`pcp_pr1_pair`, `pcp_pr2_pair` and `pcp_pair_eta`. `sm_app_equiv` is
+built with `equiv_adjointify` from `sm_split` to `sm_join`, so its
+inverse, the pairing, computes on concrete sequences. A soundness theorem
+for the sorted first-order calculus in this fibration would read a
+context as (c3b) does; no row asks for it yet.
+
 ## Incompleteness and ordinal analysis
 
 **Statements.** Kirst and Peters, "Gödel's theorem without tears:

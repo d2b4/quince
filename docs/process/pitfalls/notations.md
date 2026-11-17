@@ -73,12 +73,13 @@ is written and when to add one.
   tokens of HoTT's composition notations. `oR` and others come from
   `Reserved Infix` in `HoTT/Basics/Notations.v`, so `Locate "oR"` finds
   nothing. An unexplained syntax error at a short name is this: rename it,
-  as `odom`, `oDk` (2026-11-13).
+  as `odom`, `oDk` (2026-11-16).
 - A section variable or binder named `S`, "Illegal application", "The term t
   has type nat while it is expected to have type Fin N", or a type error
   about the family: it hides the constructor `S` of `nat`, in `ap S e`, `tr
-  (S n; u)` and `cube (S n)`. Name it otherwise, or write `n.+1`
-  (2026-11-01).
+  (S n; u)` and `cube (S n)`. In a `match` pattern, "Unknown constructor:
+  Datatypes.S": HoTT's `nat` is not Stdlib's, so that path does not name
+  it. Name the variable otherwise, or write `n.+1` (2026-11-16).
 - `measurable_bot` or `measurable_join` with `Measure/Borel` imported are
   Borel's lemmas about the generated σ-algebra: write
   `SigmaAlgebra.measurable_join _ _ mU mV` and `@SigmaAlgebra.measurable_bot
