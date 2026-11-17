@@ -1013,19 +1013,16 @@ Plans for the rest:
   fibred adjunction was defined. A cartesian arrow morphism is not a
   chosen pullback, so stability is used with `im (pb_pr1) ≤ im f`
   from the comparison map.
-- (b2a2b4): Hyperdoctrines (a2) landed (2026-11-16) as
-  `Logic/FibredPreorder`, `FirstOrderFibration` and `IndexedFibration`.
-  Simple coproducts there are the `ex`, `regf_ex_adj`, `regf_ex_bc` and
-  `regf_ex_frob` fields of `IsRegularFibration`, over the fibres
-  `FibreOver p` of a cloven functor, reindexed by `fpo_rx`. For the
-  subobject fibration take `Logic/SubobjectFibration`'s `sub_proj` and
-  `sub_cleaving`; `fpo_rx_adj` turns `x ≤ u^* y` into a morphism over
-  `u`, and `sub_vertical_iff` reads a morphism over the identity as the
-  subobject order. `sub_proj`'s total category is a sigma over the base,
-  so its fibres are `IndexedFibration`'s shape: compare with `ipf_le_iff`.
-  The whole of `IsRegularFibration` also asks for equality, meets and a
-  terminal object, so state the theorem with the `ex` fields alone, or
-  take equality from the diagonal's image.
+- (b2a2b4) landed (2026-11-16) as `Logic/SubobjectFibres` and
+  `RegularFibration`. The fibres of `sub_proj` are read as subobjects by
+  `sub_fib_val` (a transport along the object's path) and
+  `sub_fib_le_iff`; reindexing by `sub_cleaving` is `sub_pull` along
+  `u ∘ id`, compared with `sub_pull_path_le`. Equality is
+  `sub_postcomp` along `δ`, monic as a section of `π₁`; its
+  Beck-Chevalley needs the square of `δ` over `s × 1` to be a pullback
+  (`hd_diag_ispullback`). The base products are `pbprod_binproduct`, so
+  that `fext_beck_chevalley` and `fext h = hd_times BP b h` apply by
+  conversion.
 
 **Landed** (2026-11-16): (c1b), as `Logic/SortedRegularSyntax` and
 `SortedRegularCalculus`. Variables are `(sort, name)` pairs, decided by
