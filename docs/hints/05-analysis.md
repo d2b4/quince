@@ -814,6 +814,17 @@ with `n = 1`, `a = (1, 1, …)`, `c = 1/2` was not run. (e2) starts from
 `mps_recentre_cv` and `mps_recentre_sum` (H3), with `mps_bounded` of
 `MultiPowerSeries` for the radius.
 
+(e2) landed 2026-11-17 as `Analysis/RealAnalytic`: `expansion_at f p a r`
+(the data of H2: `0 < r`, `mps_bounded a r`, and the sums on the
+diamond of radius `r`), `real_analytic_at` (its mere existence),
+`real_analytic_on`, `diamond`; `expansion_at_recentre` (H3 with the
+data, radius `(r − κ) / (n + 1)`), `real_analytic_at_sum`,
+`real_analytic_on_diamond`; `expansion_at_const`,
+`real_analytic_at_const`, `expansion_at_plus`, `real_analytic_at_plus`;
+`expansion_at_line` (for `|t| Σ_i |x_i| < r`,
+`Σ_d (mhom a d x) t^d = f (p + t x)`) and `real_analytic_at_line`.
+(e3) starts from `expansion_at_line` and `PsIdentity.ps_identity_seq`.
+
 **Faults in the source.** None found. Gantumur's Definition 12 asks
 only that the series (24) converge in a neighbourhood of `c`; that it
 converges to `f` there is carried by (24) itself, which is written as
