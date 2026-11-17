@@ -26,8 +26,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core Universes.TruncType.
-From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets OrderedSquares CRingTactic.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist MinMax.
+From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets OrderedSquares CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Dist MinMax.
 From Quince.Algebra Require Import Module Convex.
 From Quince.Analysis Require Import Sequences FunctionLimits Derivatives ChainRule.
 From Quince.Analysis Require Import ConvexSet ConvexFunction.
@@ -99,7 +99,7 @@ Proof.
             (Rplus_le_compat_r _ _ (- f x) (convex_on_at hf y x t cy cx (Rlt_le_incl _ _ pt) t1))))).
   - assert (e1 : x + (0 + t) * (y - x) = t * y + (1 - t) * x) by cring_paths.
     assert (e0 : x + 0 * (y - x) = x) by cring_paths.
-    rewrite e1, e0. field_paths. exact (Rlt_Req_neq' _ pt).
+    rewrite e1, e0. cfield_paths. exact (Rlt_neq _ pt).
   - cring_paths.
 Qed.
 

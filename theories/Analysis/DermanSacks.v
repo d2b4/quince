@@ -28,14 +28,13 @@
     docs/sources/licenses/FormalML.md. *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Ring RangeSum OrderedSquares CRingTactic.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist MinMax Sum
+From Quince.Hierarchy Require Import Operations Notations Ring RangeSum OrderedSquares CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Dist MinMax Sum
   Archimedean.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp Sequences LimitAlgebra LimitOrder Series CauchyComplete
   AbsoluteSeries InfiniteProduct ProductDivergent HarmonicSeries ProductBounds AbelSummation
   DermanSacksCore.
-From Stdlib Require Import Setoid Morphisms Ring Field.
 Local Open Scope hierarchy_scope.
 
 (** * 1. Dividing by the products *)
@@ -77,7 +76,7 @@ Section Divide.
   Lemma weight_le_1 (n : nat) : w n ≤ 1.
   Proof.
     refine (Rle_rewrite_r _ (Rinv_le_contravar _ _ Rlt_0_1 (prod_ge_1 (S n)))).
-    field_paths. exact (Rlt_Req_neq' _ Rlt_0_1).
+    cfield_paths.
   Qed.
 
   Lemma weight_ge (n : nat) : / exp lb ≤ w n.
@@ -90,7 +89,7 @@ Section Divide.
     rewrite <- (Rmax_mult_r _ _ _ (weight_nonneg n)). refine (Rle_rewrite_r _ (Rle_refl _)).
     assert (q : 0 < 1 + b n) by (pose proof (hb0 n); linarith).
     change (P (S n)) with (P n * (1 + b n)).
-    apply ap. field_paths. split; refine (Rlt_Req_neq' _ _); [exact q | exact (prod_pos n)].
+    apply ap. cfield_paths. split; refine (Rlt_neq _ _); [exact (prod_pos n) | exact q].
   Qed.
 
   Theorem divided_lim_0 : Un_cv (fun n => zeta n / P n) 0.
@@ -117,7 +116,7 @@ Section Divide.
               (transport (Un_cv _) e (CV_scal _ _ _ divided_lim_0)) hz0 (fun n => _)).
     pose proof (Rmult_le_pos _ _ (hz0 n) (Rlt_le_incl _ _ (Rinv_pos _ (prod_pos n)))) as q.
     refine (Rle_rewrite_l _ (Rmult_le_compat_r _ _ _ q (prod_one_plus_bounded b hb0 lb hb n))).
-    field_paths. exact (Rlt_Req_neq' _ (prod_pos n)).
+    cfield_paths. exact (Rlt_neq _ (prod_pos n)).
   Qed.
 End Divide.
 

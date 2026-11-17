@@ -17,8 +17,8 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations CRingTactic.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Pow Sum.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle Pow Sum.
 From Quince.Analysis Require Import Sequences LimitAlgebra LimitOrder Series AbsoluteSeries
   RatioTest Radius TaylorPoly.
 Local Open Scope hierarchy_scope.
@@ -38,7 +38,7 @@ Lemma exp_term_S (x : R) (k : nat) : exp_term x (S k) = exp_term x k * (x / INR 
 Proof.
   unfold exp_term, exp_coef. rewrite Rfact_S, pow_S.
   pose proof (Rfact_pos k) as p. pose proof (INR_S_pos k) as q.
-  field_paths; repeat split; apply Rlt_Req_neq'; assumption.
+  cfield_paths; repeat split; apply Rlt_neq; assumption.
 Qed.
 
 (** * 2. Bounded terms at every radius *)
@@ -51,7 +51,7 @@ Proof.
   pose proof (exp_coef_pos k) as c0. pose proof (pow_lt r k r0) as pk.
   rewrite exp_term_S, Rabs_mult, (Rabs_pos_eq _ (Rlt_le_incl _ _ p)).
   rewrite (Rabs_pos_eq _ (Rlt_le_incl _ _ (Rdiv_pos _ _ r0 q))).
-  field_paths; repeat split; apply Rlt_Req_neq'; assumption.
+  cfield_paths; repeat split; apply Rlt_neq; assumption.
 Qed.
 
 Lemma exp_bounded (r : R) (r0 : 0 < r) : ps_bounded exp_coef r.
@@ -92,7 +92,7 @@ Lemma exp_partial_0 (n : nat) : sum_f_R0 (exp_term 0) n = 1.
 Proof.
   induction n as [| n IH].
   - change (0 + exp_coef O * pow 0 O = 1). unfold exp_coef. rewrite Rfact_O, pow_0.
-    field_paths. exact (Rlt_Req_neq' _ Rlt_0_1).
+    cfield_paths.
   - change (sum_f_R0 (exp_term 0) n + exp_coef (S n) * pow 0 (S n) = 1).
     rewrite IH, pow_S. cring_paths.
 Qed.

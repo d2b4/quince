@@ -23,8 +23,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Orders CRingTactic.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist.
+From Quince.Hierarchy Require Import Operations Notations Orders CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Dist.
 From Quince.Analysis Require Import Exp ExpDerivative Ln LnDerivative Rpower RealPower
   PowerContinuity Continuity Derivatives Integral IntegralContinuous ExtremeValue FTC
   ImproperLeft.
@@ -41,7 +41,7 @@ Proof.
             (derivable_pt_lim_exp_comp _ x _
                (derivable_pt_lim_scal s _ x _ (derivable_pt_lim_ln x hx)))).
   change (Rpower x s * (s * / x) = s * Rpower x (s - 1)).
-  rewrite (Rpower_pred x s hx). field_paths. exact (Rlt_Req_neq' _ hx).
+  rewrite (Rpower_pred x s hx). cfield_paths. exact (Rlt_neq _ hx).
 Qed.
 
 Lemma continuity_Rpower (s x : R) (hx : 0 < x) : continuity_pt (fun t => Rpower t s) x.
@@ -81,8 +81,8 @@ Section Integral.
       refine (transport (derivable_pt_lim _ x) _
                 (derivable_pt_lim_scal (/ s) _ x _
                    (derivable_pt_lim_Rpower s x (Rlt_le_trans _ _ _ hc xc)))).
-      field_paths. exact (Rlt_Req_neq' _ hs). }
-    rewrite (FTC_Riemann _ _ c b pr hF). field_paths. exact (Rlt_Req_neq' _ hs).
+      cfield_paths. exact (Rlt_neq _ hs). }
+    rewrite (FTC_Riemann _ _ c b pr hF). cfield_paths. exact (Rlt_neq _ hs).
   Qed.
 
   (** * 3. The improper integral over [(0, 1]] *)
@@ -96,11 +96,11 @@ Section Integral.
     rewrite (RiemannInt_Rpower s c 1 hs hc pr).
     pose proof (h c hc ltac:(linarith)) as hc'. pose proof (Rpower_pos c s) as hp.
     assert (e : (Rpower 1 s - Rpower c s) / s - / s = - (Rpower c s / s)).
-    { rewrite Rpower_base_1. field_paths. exact (Rlt_Req_neq' _ hs). }
+    { rewrite Rpower_base_1. cfield_paths. exact (Rlt_neq _ hs). }
     unfold Rdist. rewrite e, Rabs_Ropp, (Rabs_pos_eq _ (Rlt_le_incl _ _ (Rdiv_pos _ _ hp hs))).
     refine (Rlt_rewrite_r (_ : eps * s / s = eps)
               (Rmult_lt_compat_r _ _ _ (Rinv_pos _ hs) hc')).
-    field_paths. exact (Rlt_Req_neq' _ hs).
+    cfield_paths. exact (Rlt_neq _ hs).
   Qed.
 
   (** * 4. Primitives at the left end *)
@@ -142,13 +142,13 @@ Section Integral.
     - cring_paths.
     - refine (transport (derivable_pt_lim _ x) _
                 (derivable_pt_lim_scal (/ s) _ x _ (derivable_pt_lim_Rpower s x hx))).
-      field_paths. exact (Rlt_Req_neq' _ hs).
+      cfield_paths. exact (Rlt_neq _ hs).
     - refine (Trunc_functor (-1) _ (Rpower_small s hs (eps * s) (Rmult_lt_0_compat _ _ he hs))).
       intros [d [hd h]]. refine (d; (hd, fun c hc cd => _)).
       pose proof (h c hc ltac:(linarith)) as hc'. pose proof (Rpower_pos c s) as hp.
       rewrite Rdist_0_r, (Rabs_pos_eq _ (Rlt_le_incl _ _ (Rmult_lt_0_compat _ _ (Rinv_pos _ hs) hp))).
       refine (Rlt_rewrite_r (_ : / s * (eps * s) = eps) (Rmult_lt_compat_l _ _ _ (Rinv_pos _ hs) hc')).
-      field_paths. exact (Rlt_Req_neq' _ hs).
+      cfield_paths. exact (Rlt_neq _ hs).
   Qed.
 
 End Integral.

@@ -22,9 +22,9 @@
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Combinatorics Require Import Factorial.
-From Quince.Hierarchy Require Import Operations Notations OrderedRing CRingTactic.
+From Quince.Hierarchy Require Import Operations Notations OrderedRing CRingTactic CFieldTactic.
 From Quince.Hierarchy Require Ring.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Pow Sum.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Pow Sum.
 From Quince.Analysis Require Import FunctionLimits Derivatives ChainRule.
 Local Open Scope hierarchy_scope.
 
@@ -72,7 +72,7 @@ Example taylor_S (D : nat -> R -> R) (n : nat) (t x : R)
 Lemma taylor_term_O (D : nat -> R -> R) (t x : R) : taylor_term D t x O = D O t.
 Proof.
   unfold taylor_term. rewrite pow_0, Rfact_O.
-  field_paths. exact (Rlt_Req_neq' _ Rlt_0_1).
+  cfield_paths.
 Qed.
 
 Lemma taylor_centre (D : nat -> R -> R) (n : nat) (x : R) : taylor D n x x = D O x.
@@ -111,7 +111,7 @@ Proof.
               @ Rplus_0_l _)^) _).
     refine (derivable_pt_lim_value _ _ _ _ _ (hD O (leq_zero_l O))).
     rewrite pow_0, Rfact_O.
-    field_paths. exact (Rlt_Req_neq' _ Rlt_0_1).
+    cfield_paths.
   - pose proof (IH (fun k p => hD k (leq_succ_r p))) as h0.
     pose proof (derivable_pt_lim_mult (D (S n)) (fun s => pow (x - s) (S n) / Rfact (S n))
                   t _ _ (hD (S n) (leq_refl _))
@@ -123,7 +123,7 @@ Proof.
               (derivable_pt_lim_ext _ (fun s => taylor D (S n) s x) t _ _
                  (derivable_pt_lim_plus _ _ t _ _ h0 h1))).
     + rewrite Rfact_S. pose proof (Rfact_pos n) as pn.
-      field_paths; split; [exact (Rlt_Req_neq' _ pn) | exact (Rlt_Req_neq' _ (INR_S_pos n))].
+      cfield_paths; split; [exact (Rlt_neq _ pn) | exact (Rlt_neq _ (INR_S_pos n))].
     + intro s. unfold taylor at 2. rewrite tech5. unfold taylor_term at 2.
       apply ap. cring_paths.
 Qed.

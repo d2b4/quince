@@ -27,8 +27,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import FinSets Operations Notations CRingTactic.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Dist MinMax
+From Quince.Hierarchy Require Import FinSets Operations Notations CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle Dist MinMax
   Pow.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import Module FreeModule.
@@ -136,8 +136,8 @@ Section Radial.
       set (d := eta / (2 * (1 + W))).
       assert (pd : 0 < d) by exact (Rdiv_pos _ _ peta pd2).
       assert (ed : 2 * d + 2 * (d * W) = eta)
-        by (unfold d; field_paths; split; apply Rlt_Req_neq';
-            change (0 < 1 + W) || change (0 < 1 + 1); linarith).
+        by (unfold d; cfield_paths; pose proof Rlt_0_1; repeat split; apply Rlt_neq;
+            linarith).
       assert (near : forall k t, dot k k < d -> 0 ≤ t -> t ≤ 1 -> Rdist t t1 < d
                      -> Rdist (c (radial_point x0 (x + k) t)) (c q) < e / 2).
       { intros k t hk k0 k1 ht. rewrite (radial_point_shift x0 x k t t1).

@@ -14,8 +14,8 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import Operations Notations CRingTactic.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle MinMax
+From Quince.Hierarchy Require Import Operations Notations CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle MinMax
   Archimedean.
 From Quince.Analysis Require Import Exp IntermediateValue GaussianDerivative ImproperSubstitution.
 Local Open Scope hierarchy_scope.
@@ -45,7 +45,7 @@ Proof.
   refine (Rle_rewrite_l (x := Rabs y * gauss y * Rabs y * / Rabs y) _
             (Rle_rewrite_r (Rmult_1_l _)
                (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ (Rinv_pos _ hy)) h))).
-  field_paths. exact (Rlt_Req_neq' _ hy).
+  cfield_paths. exact (Rlt_neq _ hy).
 Qed.
 
 Lemma abs_gauss_tail (eps y : R) (he : 0 < eps) (hy : Rmax 1 (2 / eps) ≤ Rabs y)
@@ -56,7 +56,7 @@ Proof.
   refine (Rle_lt_trans _ _ _ (abs_gauss_bound y y0) _).
   refine (Rle_lt_trans _ _ _ (Rinv_le_contravar _ _ k0 (Rle_trans _ _ _ (Rmax_r _ _) hy)) _).
   refine (Rlt_rewrite_l (x := eps / 2) _ (Rhalf_lt_self _ he)).
-  pose proof Rlt_0_2 as p2. field_paths; repeat split; apply Rlt_Req_neq'; assumption.
+  pose proof Rlt_0_2 as p2. cfield_paths; repeat split; apply Rlt_neq; assumption.
 Qed.
 
 (** * 2. Vanishing at infinity *)

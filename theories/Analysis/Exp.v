@@ -17,10 +17,9 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Operations Notations CRingTactic.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Archimedean Abs.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Archimedean Abs.
 From Quince.Analysis Require Import ExpSeries ExpModel.
-From Stdlib Require Import Setoid Morphisms Ring Field.
 Local Open Scope hierarchy_scope.
 
 (** * The definition and its three laws *)
@@ -60,7 +59,7 @@ Qed.
 Lemma exp_half (x : R) : exp x = exp (x / 2) * exp (x / 2).
 Proof.
   assert (p : x = x / 2 + x / 2).
-  { pose proof Rlt_0_2. field_lra. }
+  { pose proof Rlt_0_2. cfield_lra. }
   exact (ap exp p @ exp_plus _ _).
 Qed.
 
@@ -77,7 +76,7 @@ Example exp_0_pos : 0 < exp 0 := exp_pos 0.
 Lemma exp_Ropp (x : R) : exp (- x) = / exp x.
 Proof.
   pose proof (exp_pos x) as H.
-  assert (p : exp (- x) = / exp x * (exp x * exp (- x))) by field_lra.
+  assert (p : exp (- x) = / exp x * (exp x * exp (- x))) by cfield_lra.
   exact (p @ ap (mult (/ exp x)) (exp_mult_opp x) @ Rmult_1_r _).
 Qed.
 
@@ -157,7 +156,7 @@ Proof.
   pose proof (Rinv_pos x hx) as i0.
   rewrite exp_Ropp.
   refine (Rle_rewrite_r _ (Rinv_le_contravar _ _ i0 (exp_upper (/ x)))).
-  pose proof Rlt_0_1 as one. field_paths; repeat split; apply Rlt_Req_neq'; assumption.
+  pose proof Rlt_0_1 as one. cfield_paths; repeat split; apply Rlt_neq; assumption.
 Qed.
 
 Example exp_lower_1 : exp (- / 1) ≤ 1 := exp_lower 1 Rlt_0_1.

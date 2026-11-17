@@ -20,8 +20,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics ExcludedMiddle.
-From Quince.Hierarchy Require Import Notations CRingTactic.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
+From Quince.Hierarchy Require Import Notations CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities.
 From Quince.Analysis Require Import Exp Ln Rpower TaylorPoly GammaReal LogConvexUnique
   ConvexFunction BohrMollerup RisingProduct.
 From Quince.Numbers Require Import Linarith.
@@ -71,7 +71,7 @@ Section ChordBounds.
       | exact (gamma_ext_pos _ hb) |].
     rewrite (ln_mult _ _ (Rpower_pos _ _) (gamma_ext_pos _ ha)), ln_Rpower.
     set (y := / (1 + x)).
-    assert (ey : (1 + x) * y = 1) by (unfold y; field_paths; exact (Rlt_Req_neq' _ hx1)).
+    assert (ey : (1 + x) * y = 1) by (unfold y; cfield_paths; exact (Rlt_neq _ hx1)).
     assert (hy : 0 < y) by exact (Rinv_pos _ hx1).
     assert (hl0 : 0 ≤ x * y) by exact (Rmult_le_pos x y (Rlt_le_incl _ _ hx) (Rlt_le_incl _ _ hy)).
     assert (hl1 : x * y ≤ 1)

@@ -20,8 +20,8 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations CRingTactic.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Pow Sum
+From Quince.Hierarchy Require Import Operations Notations CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle Pow Sum
   Completeness.
 From Quince.Analysis Require Import Sequences LimitAlgebra CauchyComplete Series GeometricSeries
   IntervalCover AbsoluteSeries.
@@ -51,11 +51,11 @@ Proof.
   { rewrite (Rabs_pos_eq q q0).
     refine (Rlt_rewrite_l _ (Rlt_rewrite_r _ (Rmult_lt_compat_r (/ r) _ _ (Rinv_pos _ r0) hx))).
     - reflexivity.
-    - field_paths. exact (Rlt_Req_neq' _ r0). }
+    - cfield_paths. exact (Rlt_neq _ r0). }
   refine (sum_cauchy_compare _ (fun n => M * pow q n) (fun n => _) _
             (infinite_sum_scal M _ _ (GP_infinite q q1))).
   rewrite Rabs_Rabsolu, Rabs_ps_term.
-  assert (e : Rabs x = r * q) by (unfold q; field_paths; exact (Rlt_Req_neq' _ r0)).
+  assert (e : Rabs x = r * q) by (unfold q; cfield_paths; exact (Rlt_neq _ r0)).
   rewrite e, pow_mult_distrib.
   refine (Rle_rewrite_l _ (Rmult_le_compat_r _ _ _ (pow_le q n q0) (hM n))). cring_paths.
 Qed.

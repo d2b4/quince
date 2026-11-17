@@ -20,8 +20,8 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations CRingTactic.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Dist MinMax.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle Dist MinMax.
 From Quince.Analysis Require Import Sequences LimitAlgebra UniformContinuity Continuity Derivatives
   Integral IntegralContinuous FTC IntegrationRules ImproperLine.
 Local Open Scope hierarchy_scope.
@@ -59,7 +59,7 @@ Proof.
   assert (e : s * K + Rabs m + - Rabs m = s * K) by cring_paths.
   rewrite e in h.
   refine (Rle_rewrite_l (x := s * K * / s) _ (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ is) h)).
-  field_paths. exact (Rlt_Req_neq' _ hs).
+  cfield_paths. exact (Rlt_neq _ hs).
 Qed.
 
 Lemma vanishes_affine (P : R -> R) (m s : R) (hs : 0 < s)
@@ -89,7 +89,7 @@ Section Substitution.
     intro h. pose proof (Rlt_le_incl _ _ (Rinv_pos _ hs)) as is.
     refine (Rle_rewrite_r (y := (y * s + m - m) / s) _
               (Rmult_le_compat_r _ _ _ is (Rplus_le_compat_r _ _ _ h))).
-    field_paths. exact (Rlt_Req_neq' _ hs).
+    cfield_paths. exact (Rlt_neq _ hs).
   Qed.
 
   Lemma affine_ge (m s x y : R) (hs : 0 < s) : y * s + m ≤ x -> y ≤ (x - m) / s.
@@ -97,7 +97,7 @@ Section Substitution.
     intro h. pose proof (Rlt_le_incl _ _ (Rinv_pos _ hs)) as is.
     refine (Rle_rewrite_l (x := (y * s + m - m) / s) _
               (Rmult_le_compat_r _ _ _ is (Rplus_le_compat_r _ _ _ h))).
-    field_paths. exact (Rlt_Req_neq' _ hs).
+    cfield_paths. exact (Rlt_neq _ hs).
   Qed.
 
   Theorem improper_affine (f : R -> R) (hc : forall x, continuity_pt f x) (m s l : R) (hs : 0 < s)
@@ -115,7 +115,7 @@ Section Substitution.
     pose proof (integrable_le _ A B pr) as AB.
     assert (le : phi A ≤ phi B).
     { refine (affine_le m s A (phi B) hs (Rle_rewrite_r _ AB)).
-      unfold phi. field_paths. exact (Rlt_Req_neq' _ hs). }
+      unfold phi. cfield_paths. exact (Rlt_neq _ hs). }
     rewrite (RiemannInt_substitution_le f hc phi (fun _ => / s) A B
                (fun t _ _ => derivable_affine m s t hs) pr le (pf _ _ le)).
     refine (hK _ _ _ (affine_le m s A (- K) hs _) (affine_ge m s B K hs _)).

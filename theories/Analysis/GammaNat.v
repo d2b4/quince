@@ -26,8 +26,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Orders CRingTactic.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Dist Pow.
+From Quince.Hierarchy Require Import Operations Notations Orders CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Dist Pow.
 From Quince.Analysis Require Import Exp ExpDerivative Continuity Derivatives ChainRule Sequences
   Integral IntegralLinear IntegralContinuous IntegrationRules ExtremeValue Improper ImproperExp
   ExpPolyDecay TaylorPoly.
@@ -116,9 +116,9 @@ Section Gamma.
     pose proof (Rmult_lt_compat_l _ _ _ hc lo) as lo'.
     pose proof (Rmult_lt_compat_l _ _ _ hc hi) as hi'.
     assert (x1 : c * (l - e / 2 / c) = c * l - e / 2).
-    { field_paths. split; [exact (Rlt_Req_neq' _ Rlt_0_2) | exact (Rlt_Req_neq' _ hc)]. }
+    { cfield_paths. split; [exact (Rlt_neq _ Rlt_0_2) | exact (Rlt_neq _ hc)]. }
     assert (x2 : c * (l + e / 2 / c) = c * l + e / 2).
-    { field_paths. split; [exact (Rlt_Req_neq' _ Rlt_0_2) | exact (Rlt_Req_neq' _ hc)]. }
+    { cfield_paths. split; [exact (Rlt_neq _ Rlt_0_2) | exact (Rlt_neq _ hc)]. }
     rewrite x1 in lo'. rewrite x2 in hi'.
     apply Rdist_lt_of_bounds; clear -lo' hi' hg hg0; linarith.
   Qed.
@@ -145,7 +145,7 @@ Section Gamma.
     induction n as [| n IH].
     - refine (transport (is_improper_from _ 0) _
                 (improper_from_scal 1 _ 0 _ (improper_exp_decay 1 Rlt_0_1))).
-      rewrite Rfact_O. field_paths. exact (Rlt_Req_neq' _ Rlt_0_1).
+      rewrite Rfact_O. cfield_paths.
     - rewrite Rfact_S. exact (improper_gamma_S n _ IH).
   Qed.
 

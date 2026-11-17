@@ -22,11 +22,10 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Operations Notations CRingTactic.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp Continuity Derivatives ChainRule.
-From Stdlib Require Import Setoid Morphisms Ring Field.
 Local Open Scope hierarchy_scope.
 
 (** * 1. Bounds near zero *)
@@ -35,7 +34,7 @@ Local Open Scope hierarchy_scope.
 Lemma half_le_1_sub (h : R) : Rabs h < / 2 -> / 2 ≤ 1 - h.
 Proof.
   intro H. pose proof Rlt_0_2 as H2. apply Rlt_le_incl.
-  refine (Rlt_rewrite_l (y := 1 - h) (x := 1 - / 2) _ _); [field_lra |].
+  refine (Rlt_rewrite_l (y := 1 - h) (x := 1 - / 2) _ _); [cfield_lra |].
   exact (Rplus_lt_compat_l 1 _ _ (Ropp_lt_contravar _ _ (Rle_lt_trans _ _ _ (Rle_abs h) H))).
 Qed.
 
@@ -44,7 +43,7 @@ Qed.
 Lemma Rle_double_of_half (a c q : R) : 0 ≤ a -> / 2 ≤ c -> c * a ≤ q -> a ≤ 2 * q.
 Proof.
   intros Ha Hc H. pose proof Rlt_0_2 as H2.
-  refine (Rle_rewrite_l (x := 2 * (/ 2 * a)) _ _); [field_lra |].
+  refine (Rle_rewrite_l (x := 2 * (/ 2 * a)) _ _); [cfield_lra |].
   apply (Rmult_le_compat_l 2 _ _ (Rlt_le_incl _ _ H2)).
   exact (Rle_trans _ _ _ (Rmult_le_compat_r a _ _ Ha Hc) H).
 Qed.

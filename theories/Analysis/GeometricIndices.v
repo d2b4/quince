@@ -18,8 +18,8 @@
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Combinatorics Require Import NatDivision.
-From Quince.Hierarchy Require Import Operations Notations Orders RangeSum CRingTactic.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Archimedean.
+From Quince.Hierarchy Require Import Operations Notations Orders RangeSum CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Archimedean.
 From Quince.Numbers Require Import Linarith.
 
 Local Open Scope hierarchy_scope.
@@ -94,9 +94,9 @@ Proof.
   unfold ratio. pose proof (INR_S_pos j) as ps. set (s := INR (S j)) in *.
   pose proof (INR_nonneg r) as r0.
   assert (eqn : (1 + / s) * INR k = INR k + INR q + INR r * / s).
-  { rewrite ek. field_paths. exact (Rlt_Req_neq' _ ps). }
+  { rewrite ek. cfield_paths. exact (Rlt_neq _ ps). }
   assert (b : INR r * / s ≤ 1).
-  { assert (one : s * / s = 1) by (field_paths; exact (Rlt_Req_neq' _ ps)).
+  { assert (one : s * / s = 1) by (cfield_paths; exact (Rlt_neq _ ps)).
     rewrite <- one. refine (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ (Rinv_pos _ ps)) _).
     linarith. }
   rewrite eqn. linarith.
@@ -113,7 +113,7 @@ Proof.
   change (INR (S (k + q))) with (1 + INR (k + q)). rewrite INR_add.
   unfold ratio. pose proof (INR_S_pos j) as ps. set (s := INR (S j)) in *.
   assert (eqn : (1 + / s) * INR k = INR k + INR q + INR r * / s).
-  { rewrite ek. field_paths. exact (Rlt_Req_neq' _ ps). }
+  { rewrite ek. cfield_paths. exact (Rlt_neq _ ps). }
   pose proof (Rmult_le_pos _ _ (INR_nonneg r) (Rlt_le_incl _ _ (Rinv_pos _ ps))).
   rewrite eqn. linarith.
 Qed.
@@ -154,7 +154,7 @@ Proof.
   { pose proof (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ pbe) (Rlt_le_incl _ _ b1)) as t.
     assert (z : 1 * be = be) by cring_paths. rewrite z in t. linarith. }
   pose proof (Rinv_lt_contravar _ _ Rlt_0_1 bb) as t.
-  assert (z : / 1 = 1) by (field_paths; exact (Rlt_Req_neq' _ Rlt_0_1)).
+  assert (z : / 1 = 1) by (cfield_paths; exact (Rlt_neq _ Rlt_0_1)).
   rewrite z in t. exact t.
 Qed.
 
@@ -192,12 +192,12 @@ Proof.
                (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ pk') lo)). }
     pose proof (Rinv_le_contravar _ _ (Rmult_lt_0_compat _ _ pba pba) sq) as inv.
     assert (e1 : / ((be * a) * (be * a)) = / (be * be) * / (a * a)).
-    { field_paths. split; [exact (Rlt_Req_neq' _ pk) | exact (Rlt_Req_neq' _ pbe)]. }
+    { cfield_paths. split; [exact (Rlt_neq _ pbe) | exact (Rlt_neq _ pk)]. }
     rewrite e1 in inv.
     pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ pC) inv) as Cm.
     assert (e2 : C * (1 - / (be * be)) = 1).
     { unfold C, tail_constant. change (ratio j) with be. set (v := / (be * be)) in *.
-      clearbody v. field_paths. exact (Rlt_Req_neq' _ pd). }
+      clearbody v. cfield_paths. exact (Rlt_neq _ pd). }
     set (w := / (a * a)) in *. set (v := / (be * be)) in *.
     assert (e3 : C * w - C * (v * w) = (C * (1 - v)) * w) by cring_paths.
     rewrite e2 in e3.

@@ -17,10 +17,9 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations RangeSum CRingTactic.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Dist MinMax.
+From Quince.Hierarchy Require Import Operations Notations RangeSum CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle Dist MinMax.
 From Quince.Analysis Require Import Sequences.
-From Stdlib Require Import Setoid Morphisms Ring Field.
 Local Open Scope hierarchy_scope.
 
 (** * 1. Sums, opposites, differences, absolute values *)
@@ -65,7 +64,7 @@ Lemma Rmult_bound_lt (M x d e : R) : 0 < M -> x ≤ M -> 0 ≤ d -> d < e / M ->
 Proof.
   intros HM Hx Hd Hde.
   refine (Rle_lt_trans _ (M * d) _ (Rmult_le_compat_r d x M Hd Hx) _).
-  refine (Rlt_rewrite_r _ (Rmult_lt_compat_l M d (e / M) HM Hde)). field_lra.
+  refine (Rlt_rewrite_r _ (Rmult_lt_compat_l M d (e / M) HM Hde)). cfield_lra.
 Qed.
 
 Lemma Rabs_plus_1_pos (c : R) : 0 < Rabs c + 1.

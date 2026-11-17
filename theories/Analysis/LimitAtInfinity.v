@@ -19,7 +19,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Dist MinMax Archimedean.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Dist MinMax Archimedean.
 From Quince.Analysis Require Import Sequences CauchyComplete ImproperComparison.
 From Quince.Numbers Require Import Linarith.
 Local Open Scope hierarchy_scope.

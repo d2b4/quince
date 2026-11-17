@@ -20,8 +20,8 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import Operations Notations CRingTactic.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities MinMax Abs AbsTriangle.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities MinMax Abs AbsTriangle.
 From Quince.Analysis Require Import Sequences IntermediateValue DarbouxSums DarbouxAlgebra Integral
   IntegralLinear.
 Local Open Scope hierarchy_scope.
@@ -85,7 +85,7 @@ Section Vanish.
     { refine (Rle_trans _ (u + (v - u) / 2) _ (Rplus_le_compat_l u _ _ (Rmin_l _ _)) _).
       refine (Rle_rewrite_l (x := v - (v - u) / 2) _
                 (Rplus_le_compat_l v _ _ (Ropp_le_contravar _ _ (Rmin_l _ _)))).
-      field_paths. exact (Rlt_Req_neq' _ p2). }
+      cfield_paths. exact (Rlt_neq _ p2). }
     pose proof (Rlt_plus_pos u d pd) as l1. pose proof (Rminus_lt_self v d pd) as l2.
     (* bounds on the three pieces *)
     assert (b1 : forall y, u ≤ y -> y ≤ u + d -> prod (- K ≤ f y) (f y ≤ K)).
@@ -124,7 +124,7 @@ Section Vanish.
       + exact (Rmult_lt_compat_r _ _ _ pd (Rmult_lt_compat_l _ _ _ p4 (Rlt_plus_pos K 1 Rlt_0_1))).
       + pose proof (Rmult_lt_0_compat _ _ p4 k1) as pk.
         refine (Rle_trans _ _ _ (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ pk) (Rmin_r _ _)) _).
-        right. field_paths; repeat split; apply Rlt_Req_neq'; assumption.
+        right. cfield_paths; repeat split; apply Rlt_neq; assumption.
   Qed.
 
 End Vanish.

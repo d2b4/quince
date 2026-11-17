@@ -20,8 +20,8 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations RangeSum CRingTactic.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities MinMax Abs Dist Sum.
+From Quince.Hierarchy Require Import Operations Notations RangeSum CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities MinMax Abs Dist Sum.
 From Quince.Analysis Require Import Sequences LimitAlgebra LimitOrder Series FunctionLimits
   Continuity Rolle AbsoluteSeries.
 Local Open Scope hierarchy_scope.
@@ -49,7 +49,7 @@ Qed.
 (** * 2. Continuity of uniform limits *)
 
 Lemma Rquarter_sum (eps : R) : eps / 2 / 2 + (eps / 2 + eps / 2 / 2) = eps.
-Proof. field_paths. exact (Rlt_Req_neq' _ Rlt_0_2). Qed.
+Proof. cfield_paths. exact (Rlt_neq _ Rlt_0_2). Qed.
 
 Theorem cvu_continuity (fn : nat -> R -> R) (f : R -> R) (lo hi : R) (h : cvu fn f lo hi)
   (x : R) (hc : forall n, continuity_pt (fn n) x) (lx : lo < x) (xh : x < hi)

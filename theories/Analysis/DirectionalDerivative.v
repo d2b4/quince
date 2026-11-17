@@ -28,8 +28,8 @@
 
 From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import FinSets Operations Notations Orders
-  OrderedSquares CRingTactic.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Dist MinMax.
+  OrderedSquares CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle Dist MinMax.
 From Quince.Algebra Require Import Module ModuleHom FreeModule Matrix MatrixRing.
 From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm.
 From Quince.Analysis Require Import Sequences FunctionLimits Derivatives VectorBounds
@@ -108,7 +108,7 @@ Section Directional.
     { unfold h. rewrite dot_scalar_l, dot_scalar_r. change (t * (t * V) < d).
       pose proof (Rmult_lt_compat_r _ _ _ pV1 tt1) as q.
       assert (q1 : d / (V + 1) * (V + 1) = d).
-      { field_paths. exact (Rlt_Req_neq' _ pV1). }
+      { cfield_paths. exact (Rlt_neq _ pV1). }
       assert (q2 : t * t * (V + 1) = t * (t * V) + t * t) by cring_paths.
       rewrite q1, q2 in q. pose proof (Rle_0_sqr t). linarith. }
     pose proof (hd h hh) as b.
@@ -120,7 +120,7 @@ Section Directional.
       assert (lh : L h i = t * L v i).
       { unfold h. rewrite (modulehom_scalar L). reflexivity. }
       change ((f (x + h) i - f x i) / t - L v i = (f (x + h) i - f x i - L h i) / t).
-      rewrite lh. field_paths. exact (fun q => Empty_False (nt (Req_paths _ _ q))). }
+      rewrite lh. cfield_paths. exact nt. }
     unfold Rdist. rewrite eq.
     (* the square of [r i / t] is at most [(eta / 2)²] *)
     pose proof (coord_sq_le r i) as ci.
@@ -132,12 +132,10 @@ Section Directional.
     assert (sq : (r i / t) * (r i / t) ≤ (eta / 2) * (eta / 2)).
     { refine (Rmult_le_reg_r _ _ (t * t) pt _).
       assert (k1 : r i / t * (r i / t) * (t * t) = r i * r i).
-      { field_paths. exact (fun q => Empty_False (nt (Req_paths _ _ q))). }
+      { cfield_paths. exact nt. }
       assert (k2 : eps * (t * t * V) + eps * (t * t) = eta / 2 * (eta / 2) * (t * t)).
-      { unfold eps. field_paths.
-        split; [exact (Rlt_Req_neq' _ Rlt_0_2) |].
-        split; [exact (Rlt_Req_neq' _ pV1) |].
-        exact (Rlt_Req_neq' _ (Rmult_lt_0_compat _ _ Rlt_0_2 Rlt_0_2)). }
+      { unfold eps. cfield_paths.
+        exact (Rlt_neq 4 ltac:(pose proof Rlt_0_1; linarith), (Rlt_neq _ pV1, Rlt_neq _ Rlt_0_2)). }
       pose proof (Rmult_le_pos _ _ (Rlt_le_incl _ _ pe') (Rlt_le_incl _ _ pt)) as k3.
       rewrite k1, <- k2. linarith. }
     pose proof (abs_le_of_sq_le _ _ (Rlt_le_incl _ _ (Rhalf_pos eta pe)) sq) as fin.

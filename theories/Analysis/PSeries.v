@@ -15,8 +15,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders RangeSum CRingTactic.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
+From Quince.Hierarchy Require Import Operations Notations Orders RangeSum CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp Ln Rpower HarmonicSeries.
 
@@ -46,7 +46,7 @@ Proof.
     assert (m2 : (s - 1) * / INR (S (S n)) ≤ E - 1) by linarith.
     pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ (Rinv_pos _ q0)) m2) as m.
     assert (e : / (s - 1) * ((s - 1) * / INR (S (S n))) = / INR (S (S n)))
-      by (field_paths; split; [exact (Rlt_Req_neq' _ (INR_S_pos _)) | exact (Rlt_Req_neq' _ q0)]).
+      by (cfield_paths; split; [exact (Rlt_neq _ q0) | exact (Rlt_neq _ (INR_S_pos _))]).
     rewrite e in m. exact m. }
   pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ P0) k2) as m.
   assert (e : / (s - 1) * (P * E - P) = P * (/ (s - 1) * (E - 1))) by cring_paths.

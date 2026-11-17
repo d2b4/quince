@@ -21,12 +21,11 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations CRingTactic.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities MinMax Abs Dist.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities MinMax Abs Dist.
 From Quince.Analysis Require Import Sequences FunctionLimits Continuity Derivatives IntervalCover
   ExtremeValue.
 From Quince.Numbers Require Import Linarith.
-From Stdlib Require Import Setoid Morphisms Ring Field.
 Local Open Scope hierarchy_scope.
 
 (** * 1. Points near an interior point *)
@@ -75,9 +74,7 @@ Proof.
       as fm.
     refine (Empty_rec (Rlt_not_le _ _ (Rlt_rewrite_r (_ : l + - l = 0) q) _)); [cring_paths |].
     assert (e : (f (c + - (m / 2)) - f c) / - (m / 2) = (f c - f (c + - (m / 2))) * / (m / 2)).
-    { field_paths. split; [exact (Rlt_Req_neq' _ Rlt_0_2) | split].
-      - exact (Rlt_Req_neq' _ pm).
-      - intro k. apply (Rlt_Req_neq' _ pm). apply paths_Req. exact (Ropp_eq_0 _ (Req_paths _ _ k)). }
+    { cfield_paths. exact (Rlt_neq _ Rlt_0_2, Rlt_neq _ pm). }
     rewrite e. refine (Rmult_le_pos _ _ _ (Rlt_le_incl _ _ (Rinv_pos _ pk))).
     refine (Rle_rewrite_l _ (Rplus_le_compat_r _ _ (- f (c + - (m / 2))) fm)). cring_paths.
 Qed.

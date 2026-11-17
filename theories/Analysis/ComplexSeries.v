@@ -23,11 +23,10 @@
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations RangeSum Power.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Pow Sum.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Pow Sum.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences LimitAlgebra Series AbsoluteSeries
   Complex ComplexModulus ComplexCauchy.
-From Stdlib Require Import Setoid Morphisms Ring Field.
 Local Open Scope hierarchy_scope.
 
 (** * 1. Partial sums and their parts *)

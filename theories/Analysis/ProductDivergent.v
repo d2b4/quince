@@ -32,8 +32,8 @@
     docs/sources/licenses/FormalML.md. *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations RangeSum OrderedSquares CRingTactic.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Dist
+From Quince.Hierarchy Require Import Operations Notations RangeSum OrderedSquares CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle Dist
   Archimedean.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp Sequences Series InfiniteProduct Sqrt.
@@ -51,7 +51,7 @@ Proof.
   intros M. pose proof (h (M / m)) as hN. strip_truncations. destruct hN as [N hN].
   refine (tr (N; fun k hk => _)). rewrite <- (sum_range_mult_r m u k).
   pose proof (Rmult_lt_compat_r _ _ _ hm (hN k hk)) as b.
-  assert (e : M / m * m = M) by (field_paths; exact (Rlt_Req_neq' _ hm)).
+  assert (e : M / m * m = M) by (cfield_paths; exact (Rlt_neq _ hm)).
   rewrite e in b. exact b.
 Qed.
 

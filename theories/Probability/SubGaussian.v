@@ -26,7 +26,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets.
+From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp ExpDerivative Derivatives Continuity HoeffdingBound.
@@ -192,7 +192,7 @@ Section SubGaussian.
     assert (z : c0 + c1 * 0 = c0) by ring_paths. rewrite z.
     assert (z' : lam * lam * ((b - a) * (b - a) / 4) / 2
                  = lam * lam * ((b - a) * (b - a)) / (2 * 4)).
-    { field_paths. hb_nonzero. }
+    { cfield_paths. hb_nonzero. }
     rewrite z'. exact (hoeffding_chord lam a b hab a0 b0).
   Qed.
 

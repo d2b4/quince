@@ -35,12 +35,11 @@
     docs/sources/licenses/FormalML.md. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets CRingTactic.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
+From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import Module Convex.
 From Quince.Analysis Require Import Exp Ln Rpower RealPower ConvexSet ConvexFunction ConvexTangent.
-From Stdlib Require Import Setoid Morphisms Ring Field.
 Local Open Scope hierarchy_scope.
 
 (** * 1. The exponential is convex *)
@@ -103,14 +102,14 @@ Proof.
   assert (ht0 : 0 ≤ / e) by linarith.
   assert (ht1 : / e ≤ 1).
   { pose proof (Rmult_le_compat_l (/ e) 1 e ht0 he) as H.
-    assert (q1 : / e * 1 = / e) by cring_paths. assert (q2 : / e * e = 1) by field_lra.
+    assert (q1 : / e * 1 = / e) by cring_paths. assert (q2 : / e * e = 1) by cfield_lra.
     rewrite q1, q2 in H. exact H. }
   pose proof (power_amgm (power r e) 1 (/ e) (power_nonneg _ _) (Rlt_le_incl _ _ Rlt_0_1)
                 ht0 ht1) as H.
   rewrite (power_inv_cancel r e hr he0), power_base_one in H.
   pose proof (Rmult_le_compat_l e _ _ (Rlt_le_incl _ _ he0) H) as H'.
   assert (q1 : e * (r * 1) = e * r) by cring_paths.
-  assert (q2 : e * (/ e * power r e + (1 - / e) * 1) = power r e + e - 1) by field_lra.
+  assert (q2 : e * (/ e * power r e + (1 - / e) * 1) = power r e + e - 1) by cfield_lra.
   rewrite q1, q2 in H'.
   assert (q3 : 1 + e * (r - 1) = 1 + e * r - e) by cring_paths.
   rewrite q3. linarith.
@@ -129,7 +128,7 @@ Proof.
                 (power_bernoulli (x / m) e hxm he)) as H.
   refine (Rle_rewrite_r _ H).
   rewrite (power_mult_distr x (/ m) e hx (Rlt_le_incl _ _ hm')), (power_inv_base m e hm).
-  pose proof (power_pos m e hm). field_lra.
+  pose proof (power_pos m e hm). cfield_lra.
 Qed.
 
 (** On [[0, ∞)], [x ↦ xᵉ] is supported by the slope [e xᵉ / x], which
@@ -143,7 +142,7 @@ Proof.
     assert (z : 0 + e * 0 / m * (x - m) = 0) by cring_paths.
     rewrite z. exact (power_nonneg x e).
   - refine (Rle_rewrite_l _ (power_tangent m x e l hx he)).
-    pose proof (power_pos m e l). field_lra.
+    pose proof (power_pos m e l). cfield_lra.
 Qed.
 
 Theorem power_convex (x y t e : R) (hx : 0 ≤ x) (hy : 0 ≤ y) (h0 : 0 ≤ t) (h1 : t ≤ 1)
@@ -157,7 +156,7 @@ Lemma power_sum_le (a b e : R) (ha : 0 ≤ a) (hb : 0 ≤ b) (he : 1 ≤ e)
   : power (a + b) e ≤ power 2 e * (power a e + power b e).
 Proof.
   pose proof Rlt_0_2 as two. pose proof (Rinv_pos 2 two).
-  assert (q : a + b = 2 * (/ 2 * a + (1 - / 2) * b)) by field_lra.
+  assert (q : a + b = 2 * (/ 2 * a + (1 - / 2) * b)) by cfield_lra.
   assert (hm : 0 ≤ / 2 * a + (1 - / 2) * b).
   { pose proof (Rmult_le_pos (/ 2) a ltac:(linarith) ha).
     pose proof (Rmult_le_pos (1 - / 2) b ltac:(linarith) hb). linarith. }
@@ -183,11 +182,11 @@ Proof.
   { refine (Rmult_le_pos _ _ hb (Rlt_le_incl _ _ (Rdiv_pos _ _ hs hβ))). }
   assert (ht0 : 0 ≤ α / (α + β)) by exact (Rlt_le_incl _ _ (Rdiv_pos _ _ hα hs)).
   assert (ht1 : α / (α + β) ≤ 1).
-  { pose proof (Rdiv_pos _ _ hβ hs). assert (q : α / (α + β) = 1 - β / (α + β)) by field_lra.
+  { pose proof (Rdiv_pos _ _ hβ hs). assert (q : α / (α + β) = 1 - β / (α + β)) by cfield_lra.
     rewrite q. linarith. }
   pose proof (power_convex _ _ (α / (α + β)) e hx hy ht0 ht1 he) as C.
   assert (qa : α / (α + β) * (a * ((α + β) / α)) + (1 - α / (α + β)) * (b * ((α + β) / β))
-               = a + b) by field_lra.
+               = a + b) by cfield_lra.
   rewrite qa in C.
   rewrite (power_mult_distr a _ e ha (Rlt_le_incl _ _ (Rdiv_pos _ _ hs hα))),
     (power_mult_distr b _ e hb (Rlt_le_incl _ _ (Rdiv_pos _ _ hs hβ))),
@@ -195,5 +194,5 @@ Proof.
     (power_mult_distr (α + β) (/ β) e (Rlt_le_incl _ _ hs) (Rlt_le_incl _ _ hβ')),
     (power_inv_base α e hα), (power_inv_base β e hβ), (power_pred (α + β) e hs) in C.
   refine (Rle_rewrite_r _ C).
-  pose proof (power_pos α e hα). pose proof (power_pos β e hβ). field_lra.
+  pose proof (power_pos α e hα). pose proof (power_pos β e hβ). cfield_lra.
 Qed.

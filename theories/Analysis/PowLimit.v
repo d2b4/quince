@@ -18,10 +18,9 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations OrderedSquares CRingTactic.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist Pow Archimedean.
+From Quince.Hierarchy Require Import Operations Notations OrderedSquares CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Dist Pow Archimedean.
 From Quince.Analysis Require Import Sequences LimitAlgebra LimitOrder.
-From Stdlib Require Import Setoid Morphisms Ring Field.
 Local Open Scope hierarchy_scope.
 
 (** * 1. Bounds from Bernoulli's inequality *)
@@ -43,9 +42,9 @@ Lemma pow_mult_inv (x r : R) (hr : 0 < r) (n : nat)
   : pow x n * / pow r n = pow (x / r) n.
 Proof.
   induction n as [| n IH].
-  - change (1 * / 1 = (1 : R)). pose proof Rlt_0_1. field_lra.
+  - change (1 * / 1 = (1 : R)). pose proof Rlt_0_1. cfield_lra.
   - change (x * pow x n * / (r * pow r n) = x / r * pow (x / r) n). rewrite <- IH.
-    pose proof (pow_lt _ n hr). field_lra.
+    pose proof (pow_lt _ n hr). cfield_lra.
 Qed.
 
 Lemma pow_lt_1_zero_pos (a : R) (Ha : 0 < a) (Ha1 : a < 1) : Un_cv (fun n => pow a n) 0.
@@ -53,7 +52,7 @@ Proof.
   pose proof Rlt_0_1 as H01.
   pose (h := / a - 1).
   assert (Hh : 0 < h).
-  { apply Rlt_minus_pos. refine (Rlt_rewrite_l _ (Rinv_lt_contravar a 1 Ha Ha1)). field_lra. }
+  { apply Rlt_minus_pos. refine (Rlt_rewrite_l _ (Rinv_lt_contravar a 1 Ha Ha1)). cfield_lra. }
   assert (E : a * (1 + h) = 1).
   { unfold h. refine (_ @ Rinv_l a (Rlt_neq a Ha)). cring_paths. }
   apply Un_cv_unshift_S.
@@ -65,7 +64,7 @@ Proof.
               (Rmult_lt_0_compat _ _ Hn Hh)
               (Rle_rewrite_l (Rmult_comm _ _)
                  (pow_mult_bound a h (S n) (Rlt_le_incl _ _ Ha) (Rlt_le_incl _ _ Hh) E)))).
-    field_lra.
+    cfield_lra.
 Qed.
 
 Lemma Un_cv_abs_0 (u : nat -> R) : Un_cv (fun n => Rabs (u n)) 0 -> Un_cv u 0.

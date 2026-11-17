@@ -19,8 +19,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations OrderedSquares CRingTactic.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
+From Quince.Hierarchy Require Import Operations Notations OrderedSquares CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Continuity Derivatives ExtremeValue MeanValue TaylorPoly
   IntermediateValue MonotoneInverse TrigSeries TrigDerivative TrigIdentities.
@@ -55,7 +55,7 @@ Section CosZero.
                  (derivable_pt_lim_const 1 x)
                  (derivable_pt_lim_mult (fun t => t * t) (fun _ => / 2) x _ _
                     (derivable_pt_lim_sqr x) (derivable_pt_lim_const (/ 2) x)))).
-    field_paths. exact (Rlt_Req_neq' _ Rlt_0_2).
+    cfield_paths. exact (Rlt_neq _ Rlt_0_2).
   Qed.
 
   Lemma derivable_pt_lim_sin_lower (x : R)
@@ -68,8 +68,8 @@ Section CosZero.
                     (derivable_pt_lim_mult (fun t => t * t) (fun t => t) x _ _
                        (derivable_pt_lim_sqr x) (derivable_pt_lim_id x))
                     (derivable_pt_lim_const _ x)))).
-    assert (p6 : 0 < (2 : R) * 3) by linarith.
-    field_paths. exact (Logic.conj (Rlt_Req_neq' _ Rlt_0_2) (Rlt_Req_neq' _ p6)).
+    assert (p3 : 0 < (3 : R)) by (pose proof Rlt_0_1; linarith).
+    cfield_paths. exact (Rlt_neq _ Rlt_0_2, Rlt_neq _ p3).
   Qed.
 
   Lemma derivable_pt_lim_cos_upper (x : R)
@@ -85,9 +85,7 @@ Section CosZero.
                           (derivable_pt_lim_sqr x) (derivable_pt_lim_id x))
                        (derivable_pt_lim_id x))
                     (derivable_pt_lim_const _ x)))).
-    assert (p6 : 0 < (2 : R) * 3) by linarith.
-    assert (p24 : 0 < (2 : R) * (2 * (2 * 3))) by linarith.
-    field_paths. exact (Logic.conj (Rlt_Req_neq' _ p6) (Rlt_Req_neq' _ p24)).
+    cfield_paths. pose proof Rlt_0_1. repeat split; apply Rlt_neq; linarith.
   Qed.
 
   Lemma sin_le_id (x : R) : 0 ≤ x -> sin x ≤ x.

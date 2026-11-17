@@ -23,8 +23,8 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations CRingTactic.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Dist.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle Dist.
 From Quince.Analysis Require Import Sequences FunctionLimits Continuity UniformContinuity
   IntermediateValue Integral IntegralLinear ParamCover.
 From Quince.Numbers Require Import Linarith.
@@ -148,7 +148,7 @@ Section Param.
     pose proof (Rlength_pos c d cd) as pk.
     refine (Rlt_rewrite_r _ (Rmult_lt_compat_l _ _ _ (Rdiv_pos _ _ he pk)
                                (Rlt_plus_pos (d - c) 1 Rlt_0_1))).
-    field_paths. exact (Rlt_Req_neq' _ pk).
+    cfield_paths. exact (Rlt_neq _ pk).
   Qed.
 
   Theorem param_continuity (f : R -> R -> R) (c d t0 : R) (cd : c ≤ d)

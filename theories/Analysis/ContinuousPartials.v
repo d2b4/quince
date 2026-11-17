@@ -27,8 +27,8 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import FinSets Operations Notations Orders
-  OrderedSquares CRingTactic.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle MinMax.
+  OrderedSquares CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle MinMax.
 From Quince.Combinatorics Require Import ListSum FiniteSumRing.
 From Quince.Algebra Require Import Module ModuleHom FreeModule Matrix MatrixRing.
 From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm.
@@ -130,7 +130,7 @@ Section ContinuousPartials.
         as k4.
       change (eta * (N + 1) ≤ eps / (N + 1) * (N + 1)) in k4.
       assert (k5 : eps / (N + 1) * (N + 1) = eps).
-      { field_paths. exact (Rlt_Req_neq' _ pN1). }
+      { cfield_paths. exact (Rlt_neq _ pN1). }
       rewrite k5 in k4.
       exact (Rle_trans _ _ _ k2 (Rle_trans _ _ _ k3 k4)). }
     pose proof (Rmult_le_compat_r _ _ _ (dot_self_nonneg h) k) as s5.
@@ -194,7 +194,7 @@ Section ContinuousPartials.
       exact (Rle_rewrite_l (Rplus_0_r M)
                (Rplus_le_compat _ _ _ _ (Rle_refl M) (Rlt_le_incl _ _ Rlt_0_1))). }
     assert (k2 : e' * (M + 1) = eps).
-    { unfold e'. field_paths. exact (Rlt_Req_neq' _ pM1). }
+    { unfold e'. cfield_paths. exact (Rlt_neq _ pM1). }
     rewrite k2 in k1.
     pose proof (Rmult_le_compat_r _ _ _ (dot_self_nonneg h) k1) as k3.
     refine (Rle_rewrite_l _ k3). cring_paths.

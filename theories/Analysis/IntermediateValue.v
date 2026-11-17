@@ -22,7 +22,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import Operations Notations Monoid Group Ring OrderedRing.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities MinMax Dist Completeness.
+From Quince.Reals Require Import Axioms Derived Order Inequalities MinMax Dist Completeness.
 From Quince.Analysis Require Import Sequences FunctionLimits Continuity ExtremeValue.
 From Quince.Numbers Require Import Linarith.
 Local Open Scope hierarchy_scope.

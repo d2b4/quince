@@ -23,7 +23,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities MinMax Dist.
+From Quince.Reals Require Import Axioms Derived Order Inequalities MinMax Dist.
 From Quince.Analysis Require Import Sequences FunctionLimits Continuity ExtremeValue
   IntermediateValue.
 From Quince.Numbers Require Import Linarith.

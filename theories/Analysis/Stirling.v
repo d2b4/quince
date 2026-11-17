@@ -22,12 +22,11 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders Field CRingTactic.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Pow.
+From Quince.Hierarchy Require Import Operations Notations Orders Field CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Pow.
 From Quince.Analysis Require Import Exp Sqrt Pi TaylorPoly Sequences LimitAlgebra LimitOrder
   StirlingSequence GammaHalfInt.
 From Quince.Numbers Require Import Linarith.
-From Stdlib Require Import Setoid Morphisms Ring Field.
 Local Open Scope hierarchy_scope.
 
 (** * 1. The square of the ratio *)
@@ -40,15 +39,15 @@ Lemma stirling_ratio_sq (n : nat)
          * (exp (- INR (S n)) * exp (- INR (S n))) * INR (S n)).
 Proof.
   pose proof (INR_S_pos n) as hm.
-  pose proof (Rlt_Req_neq' _ (pow_lt _ (S n) hm)) as hP.
-  pose proof (Rlt_Req_neq' _ (exp_pos (- INR (S n)))) as hE.
-  pose proof (Rlt_Req_neq' _ (sqrt_lt_pos _ hm)) as hs.
-  pose proof (Rlt_Req_neq' _ hm) as hm'.
+  pose proof (Rlt_neq _ (pow_lt _ (S n) hm)) as hP.
+  pose proof (Rlt_neq _ (exp_pos (- INR (S n)))) as hE.
+  pose proof (Rlt_neq _ (sqrt_lt_pos _ hm)) as hs.
+  pose proof (Rlt_neq _ hm) as hm'.
   unfold stirling_ratio.
   set (m := INR (S n)) in *. set (P := pow m (S n)) in *. set (E := exp (- m)) in *.
   assert (e : m = sqrt m * sqrt m) by exact (sqrt_sqrt m (Rlt_le_incl _ _ hm))^.
   transitivity (Rfact (S n) * Rfact (S n) / (P * P * (E * E) * (sqrt m * sqrt m))).
-  { field_paths. repeat split; assumption. }
+  { cfield_paths. repeat split; assumption. }
   rewrite <- e. reflexivity.
 Qed.
 
@@ -68,11 +67,12 @@ Section Stirling.
     assert (f : Rfact 1 = 1)
       by (rewrite Rfact_S, Rfact_O; change (INR 1) with (1 + 0 : R); cring_paths).
     rewrite f. change (INR 1) with (1 + 0 : R).
-    pose proof (Rlt_Req_neq' _ (Rmult_lt_0_compat _ _ Rlt_0_2 Rlt_0_2)) as h4.
-    pose proof (Rlt_Req_neq' _ Rlt_0_1) as h1. pose proof (Rlt_Req_neq' _ Rlt_0_2) as h2.
+    pose proof (Rlt_neq _ (Rplus_lt_0_compat _ _ Rlt_0_1 (Rplus_lt_0_compat _ _ Rlt_0_1 Rlt_0_2)))
+      as h4.
+    pose proof (Rlt_neq _ Rlt_0_1) as h1. pose proof (Rlt_neq _ Rlt_0_2) as h2.
     transitivity (/ 4 * (sqrt pi * sqrt pi)).
-    { field_paths. repeat split; assumption. }
-    rewrite (sqrt_sqrt pi (Rlt_le_incl _ _ pi_pos)). field_paths. repeat split; assumption.
+    { cfield_paths. repeat split; assumption. }
+    rewrite (sqrt_sqrt pi (Rlt_le_incl _ _ pi_pos)). cfield_paths. repeat split; assumption.
   Qed.
 
   (** [W m s_m⁴ = 2π s_{2m}²], by [Γ (m + 1 / 2) 4ᵐ m! = (2m)! √π]. *)
@@ -95,18 +95,18 @@ Section Stirling.
     assert (eE : exp (- (2 * m)) = exp (- m) * exp (- m))
       by (rewrite <- exp_plus; apply ap; cring_paths).
     rewrite eE.
-    pose proof (Rlt_Req_neq' _ (pow_lt _ (S n) hm)) as hP.
-    pose proof (Rlt_Req_neq' _ (exp_pos (- m))) as hE.
-    pose proof (Rlt_Req_neq' _ hm) as hm'.
-    pose proof (Rlt_Req_neq' _ ha) as ha'.
-    pose proof (Rlt_Req_neq' _ (pow_lt 2 (S n) Rlt_0_2)) as hQ.
+    pose proof (Rlt_neq _ (pow_lt _ (S n) hm)) as hP.
+    pose proof (Rlt_neq _ (exp_pos (- m))) as hE.
+    pose proof (Rlt_neq _ hm) as hm'.
+    pose proof (Rlt_neq _ ha) as ha'.
+    pose proof (Rlt_neq _ (pow_lt 2 (S n) Rlt_0_2)) as hQ.
     set (P := pow m (S n)) in *. set (E := exp (- m)) in *. set (Q := pow 2 (S n)) in *.
     assert (eG : G * G = b * b * (sqrt pi * sqrt pi) / (Q * Q * a * (Q * Q * a))).
     { transitivity ((b * sqrt pi) * (b * sqrt pi) / (Q * Q * a * (Q * Q * a))).
-      2: { field_paths. repeat split; assumption. }
-      rewrite <- c. field_paths. repeat split; assumption. }
+      2: { cfield_paths. repeat split; assumption. }
+      rewrite <- c. cfield_paths. repeat split; assumption. }
     unfold wallis_ratio. fold m a G. rewrite eG, (sqrt_sqrt pi (Rlt_le_incl _ _ pi_pos)).
-    field_paths. repeat split; try assumption. exact (Rlt_Req_neq' _ Rlt_0_2).
+    cfield_paths. repeat split; try assumption. exact (Rlt_neq _ Rlt_0_2).
   Qed.
 
   Lemma wallis_ratio_le_1 (n : nat) : wallis_ratio n ≤ 1.
@@ -117,7 +117,7 @@ Section Stirling.
     set (m := INR (S n)) in *. set (a := Rfact (S n)) in *. set (G := gamma_half_int (S n)) in *.
     assert (hA : 0 < a * a) by exact (Rmult_lt_0_compat _ _ ha ha).
     assert (e : 1 - m * (G * G) / (a * a) = (a * a - m * (G * G)) * / (a * a))
-      by (field_paths; exact (Rlt_Req_neq' _ ha)).
+      by (cfield_paths; exact (Rlt_neq _ ha)).
     assert (d : 0 ≤ (a * a - m * (G * G)) * / (a * a))
       by (apply Rmult_le_pos; [linarith | exact (Rlt_le_incl _ _ (Rinv_pos _ hA))]).
     rewrite <- e in d. linarith.
@@ -135,11 +135,11 @@ Section Stirling.
     assert (hA : 0 < m * (a * a)) by exact (Rmult_lt_0_compat _ _ hm (Rmult_lt_0_compat _ _ ha ha)).
     assert (e : m * (G * G) / (a * a) - (1 - / m)
                 = (m * (m * (G * G)) - (m - 1) * (a * a)) * / (m * (a * a)))
-      by (field_paths; split; [exact (Rlt_Req_neq' _ ha) | exact (Rlt_Req_neq' _ hm)]).
+      by (cfield_paths; split; [exact (Rlt_neq _ ha) | exact (Rlt_neq _ hm)]).
     assert (s : m * (m * (G * G)) - (m - 1) * (a * a)
                 = ((m - 1) * ((m + / 2) * (G * G)) - (m - 1) * (a * a))
                   + / 2 * ((m + 1) * (G * G)))
-      by (field_paths; exact (Rlt_Req_neq' _ Rlt_0_2)).
+      by (cfield_paths; exact (Rlt_neq _ Rlt_0_2)).
     assert (p1 : (m - 1) * (a * a) ≤ (m - 1) * ((m + / 2) * (G * G)))
       by (apply Rmult_le_compat_l; [linarith | exact l]).
     assert (p2 : 0 ≤ / 2 * ((m + 1) * (G * G))).
@@ -173,8 +173,8 @@ Section Stirling.
     pose proof (UL_sequence _ _ _ (Un_cv_ext _ _ _ stirling_wallis lhs) rhs) as e.
     assert (eL : L * L = 2 * pi).
     { transitivity (1 * (L * L * (L * L)) / (L * L)).
-      - field_paths. exact (Rlt_Req_neq' _ hL0).
-      - rewrite e. field_paths. exact (Rlt_Req_neq' _ hL0). }
+      - cfield_paths. exact (Rlt_neq _ hL0).
+      - rewrite e. cfield_paths. exact (Rlt_neq _ hL0). }
     assert (s : sqrt (2 * pi) = L).
     { rewrite <- eL, (sqrt_mult _ _ hL0 hL0). exact (sqrt_sqrt L (Rlt_le_incl _ _ hL0)). }
     rewrite s. exact cv.
@@ -189,14 +189,14 @@ Section Stirling.
     assert (h2p : 0 < 2 * pi) by exact (Rmult_lt_0_compat _ _ Rlt_0_2 pi_pos).
     pose proof (sqrt_lt_pos _ h2p) as hs.
     pose proof (CV_scal (/ sqrt (2 * pi)) _ _ stirling_formula) as c.
-    assert (e : / sqrt (2 * pi) * sqrt (2 * pi) = 1) by (field_paths; exact (Rlt_Req_neq' _ hs)).
+    assert (e : / sqrt (2 * pi) * sqrt (2 * pi) = 1) by (cfield_paths; exact (Rlt_neq _ hs)).
     rewrite e in c. refine (Un_cv_ext _ _ _ _ c). intro n.
     pose proof (INR_S_pos n) as hm.
     unfold stirling_ratio. rewrite (sqrt_mult _ _ h2p hm).
-    pose proof (Rlt_Req_neq' _ (sqrt_lt_pos _ hm)).
-    pose proof (Rlt_Req_neq' _ (exp_pos (- INR (S n)))).
-    pose proof (Rlt_Req_neq' _ (pow_lt _ (S n) hm)). pose proof (Rlt_Req_neq' _ hs).
-    field_paths. repeat split; assumption.
+    pose proof (Rlt_neq _ (sqrt_lt_pos _ hm)).
+    pose proof (Rlt_neq _ (exp_pos (- INR (S n)))).
+    pose proof (Rlt_neq _ (pow_lt _ (S n) hm)). pose proof (Rlt_neq _ hs).
+    cfield_paths. repeat split; assumption.
   Qed.
 
 End Stirling.

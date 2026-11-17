@@ -25,8 +25,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import FinSets FinSnoc Operations Notations CRingTactic.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Dist MinMax.
+From Quince.Hierarchy Require Import FinSets FinSnoc Operations Notations CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle Dist MinMax.
 From Quince.Combinatorics Require Import ListSum.
 From Quince.Algebra Require Import Module FreeModule.
 From Quince.LinearAlgebra Require Import DotProduct.
@@ -100,7 +100,7 @@ Section Increment.
     - pose proof (mvt_bound phi b 0 c eta bn (fun t h0 h1 => hd t (Rle_rewrite_r (Rabs_left b bn)^
         (Rle_rewrite_l (Rabs_left1 t h1)^ (Ropp_le_contravar _ _ h0))))) as bd.
       assert (key : phi b - phi 0 - b * c = b * ((phi 0 - phi b) / (0 - b) - c)).
-      { field_paths. exact (Rlt_Req_neq' _ (Ropp_lt_0 _ bn)). }
+      { cfield_paths. apply Rlt_neq. linarith. }
       rewrite key, Rabs_mult, (Rabs_left b bn).
       exact (Rle_rewrite_r (Rmult_comm _ _)
                (Rmult_le_compat_l _ _ _ (Ropp_0_le _ (Rlt_le_incl _ _ bn)) bd)).
@@ -110,7 +110,7 @@ Section Increment.
       pose proof (mvt_bound phi 0 b c eta bp (fun t h0 h1 => hd t (Rle_rewrite_r
         (Rabs_pos_eq b bp')^ (Rle_rewrite_l (Rabs_pos_eq t h0)^ h1)))) as bd.
       assert (key : phi b - phi 0 - b * c = b * ((phi b - phi 0) / (b - 0) - c)).
-      { field_paths. exact (Rlt_Req_neq' _ bp). }
+      { cfield_paths. apply Rlt_neq. linarith. }
       rewrite key, Rabs_mult, (Rabs_pos_eq b bp').
       exact (Rle_rewrite_r (Rmult_comm _ _) (Rmult_le_compat_l _ _ _ bp' bd)).
   Qed.

@@ -18,11 +18,10 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations CRingTactic.
-From Quince.Reals Require Import Axioms Ring Order Inequalities.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Order Inequalities.
 From Quince.Analysis Require Import Series Radius TaylorPoly ExpSeries PowerSeriesTerms
   PowerSeries Derivatives Continuity TrigSeries.
-From Stdlib Require Import Setoid Morphisms Ring Field.
 
 Local Open Scope hierarchy_scope.
 
@@ -32,7 +31,7 @@ Lemma exp_coef_deriv (k : nat) : INR (S k) * exp_coef (S k) = exp_coef k.
 Proof.
   unfold exp_coef. rewrite Rfact_S.
   pose proof (Rfact_pos k) as p. pose proof (INR_S_pos k) as q.
-  field_paths; repeat split; apply Rlt_Req_neq'; assumption.
+  cfield_paths; repeat split; apply Rlt_neq; assumption.
 Qed.
 
 Lemma cos_ps_deriv (k : nat) : ps_deriv cos_coef k = - sin_coef k.

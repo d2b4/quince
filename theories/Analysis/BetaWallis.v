@@ -31,8 +31,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Notations OrderedSquares CRingTactic.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities MinMax Abs.
+From Quince.Hierarchy Require Import Notations OrderedSquares CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities MinMax Abs.
 From Quince.Analysis Require Import Rpower Continuity Derivatives Integral IntegralContinuous
   IntegralLinear ImproperLeft ImproperRight ImproperPower BetaReal SubstitutionOn TrigSeries
   TrigDerivative TrigIdentities CosZero TrigBounds Pi Tan.
@@ -47,7 +47,7 @@ Definition wallis (p q t : R) : R := Rpower (cos t) (2 * p - 1) * Rpower (sin t)
 (** At [p = q = 1/2] the integrand is [1]. *)
 Example wallis_half_half (t : R) : wallis (/ 2) (/ 2) t = 1.
 Proof.
-  assert (e : 2 * / 2 - 1 = (0 : R)) by (field_paths; exact (Rlt_Req_neq' _ Rlt_0_2)).
+  assert (e : 2 * / 2 - 1 = (0 : R)) by (cfield_paths; exact (Rlt_neq _ Rlt_0_2)).
   unfold wallis. rewrite e, !Rpower_O. exact (Rmult_1_l _).
 Qed.
 
@@ -84,7 +84,7 @@ Proof.
   unfold beta_integrand, wallis. rewrite e1, !Rpower_mult_base by assumption.
   transitivity (Rpower (cos t) (p - 1 + (p - 1) + 1) * Rpower (sin t) (q - 1 + (q - 1) + 1)
                 * (/ 2 * 2)).
-  { assert (e2 : / 2 * 2 = (1 : R)) by (field_paths; exact (Rlt_Req_neq' _ Rlt_0_2)).
+  { assert (e2 : / 2 * 2 = (1 : R)) by (cfield_paths; exact (Rlt_neq _ Rlt_0_2)).
     assert (ea : 2 * p - 1 = p - 1 + (p - 1) + 1) by cring_paths.
     assert (eb : 2 * q - 1 = q - 1 + (q - 1) + 1) by cring_paths.
     rewrite e2, ea, eb. cring_paths. }
@@ -102,7 +102,7 @@ Proof.
   unfold beta_integrand, wallis. rewrite e1, !Rpower_mult_base by assumption.
   transitivity (- (Rpower (cos t) (p - 1 + (p - 1) + 1) * Rpower (sin t) (q - 1 + (q - 1) + 1)
                    * (/ 2 * 2))).
-  { assert (e2 : / 2 * 2 = (1 : R)) by (field_paths; exact (Rlt_Req_neq' _ Rlt_0_2)).
+  { assert (e2 : / 2 * 2 = (1 : R)) by (cfield_paths; exact (Rlt_neq _ Rlt_0_2)).
     assert (ea : 2 * p - 1 = p - 1 + (p - 1) + 1) by cring_paths.
     assert (eb : 2 * q - 1 = q - 1 + (q - 1) + 1) by cring_paths.
     rewrite e2, ea, eb. cring_paths. }
@@ -263,7 +263,7 @@ Proof.
   destruct pi_quarter_bounds as [[a b] _].
   rewrite (improper_left_unique _ 0 (pi / 4) _ _ a hl (wallis_left p q hq)),
     (improper_right_unique _ (pi / 4) (pi / 2) _ _ b hm (wallis_right p q hp)), beta_unfold.
-  field_paths. exact (Rlt_Req_neq' _ Rlt_0_2).
+  cfield_paths. exact (Rlt_neq _ Rlt_0_2).
 Qed.
 
 End Wallis.

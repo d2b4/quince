@@ -15,8 +15,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders CRingTactic.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Archimedean Dist.
+From Quince.Hierarchy Require Import Operations Notations Orders CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Archimedean Dist.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences SquareSums GeometricIndices.
 
@@ -30,7 +30,7 @@ Proof.
   pose proof (index_pos j n) as pk.
   pose proof (Rinv_pos _ (INR_S_pos j)) as pq.
   assert (one : 1 ≤ INR (index j n) * / INR (S j)).
-  { assert (e : INR (S j) * / INR (S j) = 1) by (field_paths; exact (Rlt_Req_neq' _ (INR_S_pos j))).
+  { assert (e : INR (S j) * / INR (S j) = 1) by (cfield_paths; exact (Rlt_neq _ (INR_S_pos j))).
     rewrite <- e. refine (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ pq) (INR_le _ _ _)).
     exact (leq_trans (leq_succ hn) (index_ge j n)). }
   set (k := INR (index j n)) in *. set (q := / INR (S j)) in *.
@@ -62,7 +62,7 @@ Proof.
   assert (pd : 0 < d) by exact (Rmult_lt_0_compat _ _ pe (Rinv_pos _ eight)).
   assert (ed : eps = (4 + 4) * d).
   { unfold d. clear - eight. generalize dependent (4 + 4). intros c pc.
-    field_paths. exact (Rlt_Req_neq' _ pc). }
+    cfield_paths. exact (Rlt_neq _ pc). }
   clearbody d.
   (* [j] with [μ / (j + 1) < d], then [N] past which the ratios along [index j] are [d]-close *)
   pose proof (archimedes_inv _ (Rmult_lt_0_compat _ _ pd (Rinv_pos _ p1))) as w.
@@ -89,9 +89,9 @@ Proof.
   set (a := T (index j n) / INR (index j n)) in *.
   set (b := T (index j (S n)) / INR (index j (S n))) in *.
   assert (ea : T (index j n) = a * INR (index j n))
-    by (unfold a; field_paths; exact (Rlt_Req_neq' _ pK0)).
+    by (unfold a; cfield_paths; exact (Rlt_neq _ pK0)).
   assert (eb : T (index j (S n)) = b * INR (index j (S n)))
-    by (unfold b; field_paths; exact (Rlt_Req_neq' _ pK1)).
+    by (unfold b; cfield_paths; exact (Rlt_neq _ pK1)).
   assert (a0 : 0 ≤ a) by exact (Rmult_le_pos _ _ (T0 _) (Rlt_le_incl _ _ (Rinv_pos _ pK0))).
   assert (b0 : 0 ≤ b) by exact (Rmult_le_pos _ _ (T0 _) (Rlt_le_incl _ _ (Rinv_pos _ pK1))).
   assert (g0 : 0 ≤ 1 + 2 * q) by (pose proof Rlt_0_1; linarith).
@@ -110,25 +110,25 @@ Proof.
   assert (yup : y ≤ b * (1 + 2 * q)).
   { refine (Rle_trans _ _ _ (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ (Rinv_pos _ ps)) up)
               (transport (fun z => _ ≤ z) _ (Rle_refl _))).
-    field_paths. exact (Rlt_Req_neq' _ ps). }
+    cfield_paths. exact (Rlt_neq _ ps). }
   assert (ylow : a ≤ (1 + 2 * q) * y).
   { pose proof (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ (Rinv_pos _ ps)) low) as w.
-    assert (e1 : a * INR (S m) * / INR (S m) = a) by (field_paths; exact (Rlt_Req_neq' _ ps)).
+    assert (e1 : a * INR (S m) * / INR (S m) = a) by (cfield_paths; exact (Rlt_neq _ ps)).
     assert (e2 : (1 + 2 * q) * T (S m) * / INR (S m) = (1 + 2 * q) * y)
-      by (unfold y; field_paths; exact (Rlt_Req_neq' _ ps)).
+      by (unfold y; cfield_paths; exact (Rlt_neq _ ps)).
     rewrite e1, e2 in w. exact w. }
   clearbody y a b. clear up low.
   pose proof (Rabs_def2 _ _ ha) as [ha1 ha2]. pose proof (Rabs_def2 _ _ hb) as [hb1 hb2].
   (* the products with [q = 1/(j + 1)] *)
   assert (q1 : q ≤ 1).
   { pose proof (INR_S_pos j) as pj.
-    assert (e : q * INR (S j) = 1) by (unfold q; field_paths; exact (Rlt_Req_neq' _ pj)).
+    assert (e : q * INR (S j) = 1) by (unfold q; cfield_paths; exact (Rlt_neq _ pj)).
     assert (j1 : 1 ≤ INR (S j)) by (change (1 ≤ 1 + INR j); pose proof (INR_nonneg j); linarith).
     pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ pq) j1) as w. rewrite e in w.
     assert (z : q * 1 = q) by cring_paths. rewrite z in w. exact w. }
   assert (Q3 : q * mu < d).
   { pose proof (Rmult_lt_compat_r _ _ _ p1 hj) as w.
-    assert (z : d / (mu + 1) * (mu + 1) = d) by (field_paths; exact (Rlt_Req_neq' _ p1)).
+    assert (z : d / (mu + 1) * (mu + 1) = d) by (cfield_paths; exact (Rlt_neq _ p1)).
     rewrite z in w. assert (z' : q * (mu + 1) = q * mu + q) by cring_paths. rewrite z' in w.
     linarith. }
   assert (Q1 : q * b ≤ q * mu + q * d).

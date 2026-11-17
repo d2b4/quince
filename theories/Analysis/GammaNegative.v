@@ -26,8 +26,8 @@
 
 From HoTT Require Import Basics ExcludedMiddle.
 From HoTT.Spaces.Nat Require Import Core.
-From Quince.Hierarchy Require Import Notations CRingTactic.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
+From Quince.Hierarchy Require Import Notations CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities.
 From Quince.Analysis Require Import Rpower GammaReal BohrMollerup RisingProduct GammaChordBounds
   NatRound.
 From Quince.Numbers Require Import Linarith.
@@ -49,9 +49,9 @@ Section GammaNegative.
     unfold gamma_shift.
     assert (e : x + INR (S m) = (x + INR m) + 1) by (cbn [INR]; cring_paths).
     rewrite e, (gamma_ext_succ _ hm). cbn [rising].
-    field_paths. split.
-    - exact (neq_not_Req _ _ (rising_neq x h m)).
-    - exact (Rlt_Req_neq' _ hm).
+    cfield_paths. split.
+    - exact (rising_neq x h m).
+    - exact (Rlt_neq _ hm).
   Qed.
 
   Lemma gamma_shift_add (x : R) (h : gamma_regular x) (m d : nat) (hm : 0 < x + INR m)
@@ -91,7 +91,7 @@ Section GammaNegative.
   Proof.
     refine (gamma_all_eq x (gamma_regular_pos x hx) 0 ltac:(cbn [INR]; linarith) @ _).
     cbn [rising INR]. rewrite Rplus_0_r, (gamma_ext_eq x hx).
-    field_paths. exact (Rlt_Req_neq' _ Rlt_0_1).
+    cfield_paths.
   Qed.
 
   (** [Γ (-1/2) = -2 Γ (1/2)]. *)
@@ -101,11 +101,10 @@ Section GammaNegative.
     refine (gamma_all_eq _ gamma_regular_example 1 _ @ _).
     - cbn [INR]. linarith.
     - cbn [rising INR].
-      assert (e : - / 2 + (1 + 0) = / 2) by (field_paths; exact (Rlt_Req_neq' _ Rlt_0_2)).
-      rewrite e, (gamma_ext_eq _ h). field_paths.
-      split; [exact (Rlt_Req_neq' _ Rlt_0_2) |].
-      assert (hn : - 1 < 0) by linarith.
-      exact (neq_not_Req _ _ (fun q => Rlt_irrefl 0 (transport (fun t => t < 0) q hn))).
+      assert (e : - / 2 + (1 + 0) = / 2) by (cfield_paths; exact (Rlt_neq _ Rlt_0_2)).
+      rewrite e, (gamma_ext_eq _ h). cfield_paths.
+      split; [exact (Rlt_neq _ Rlt_0_2) |].
+      apply Rlt_neq_neg. linarith.
   Qed.
 
   (** * 2. The recurrence, and Theorem 2.1 on the whole domain *)
@@ -119,10 +118,10 @@ Section GammaNegative.
     rewrite (gamma_all_eq x h (S m) ltac:(cbn [INR]; linarith)).
     rewrite (rising_shift x m).
     assert (e : x + INR (S m) = x + 1 + INR m) by (cbn [INR]; cring_paths).
-    rewrite e. field_paths. split.
-    - exact (neq_not_Req _ _ (rising_neq (x + 1) (gamma_regular_succ x h) m)).
+    rewrite e. cfield_paths. split.
+    - exact (rising_neq (x + 1) (gamma_regular_succ x h) m).
     - pose proof (gamma_regular_neq x h 0) as hx. cbn [INR] in hx. rewrite Rplus_0_r in hx.
-      exact (neq_not_Req _ _ hx).
+      exact hx.
   Qed.
 
   (** Artin's Theorem 2.1: a function with the recurrence at every
@@ -141,7 +140,7 @@ Section GammaNegative.
     pose proof (recurrence_rising f frec x h m) as r.
     rewrite (bohr_mollerup f fpos fconv (fun y hy => frec y (gamma_regular_pos y hy)) f1 _ hm),
       <- (gamma_ext_eq _ hm) in r.
-    rewrite r. field_paths. exact (neq_not_Req _ _ (rising_neq x h m)).
+    rewrite r. cfield_paths. exact (rising_neq x h m).
   Qed.
 
 End GammaNegative.

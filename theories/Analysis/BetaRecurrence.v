@@ -25,8 +25,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Orders CRingTactic.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist MinMax.
+From Quince.Hierarchy Require Import Operations Notations Orders CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Dist MinMax.
 From Quince.Analysis Require Import Rpower Continuity Derivatives Integral IntegralContinuous
   ImproperLeft ImproperShift ImproperPower BetaReal.
 From Quince.Numbers Require Import Linarith.
@@ -56,7 +56,7 @@ Proof.
 Qed.
 
 Lemma one_minus_half : 1 - / 2 = / 2.
-Proof. field_paths. exact (Rlt_Req_neq' _ Rlt_0_2). Qed.
+Proof. cfield_paths. exact (Rlt_neq _ Rlt_0_2). Qed.
 
 Section Recurrence.
 
@@ -142,7 +142,7 @@ Section Recurrence.
     set (b1 := beta (x + 1) y hx1 hy) in *. set (b2 := beta x (y + 1) hx hy1) in *.
     assert (s : x / (x + y) * (b1 + b2) = (x * b1 + x * b2) / (x + y)) by cring_paths.
     assert (hxy : 0 < x + y) by linarith.
-    rewrite s, e. field_paths. exact (Rlt_Req_neq' _ hxy).
+    rewrite s, e. cfield_paths. exact (Rlt_neq _ hxy).
   Qed.
 
   (** [B (1, y) = 1 / y]: the first head has a primitive continuous at
@@ -162,11 +162,11 @@ Section Recurrence.
                    (derivable_pt_lim_scal (/ y) _ t _
                       (derivable_pt_lim_Rpower_one_minus y t ltac:(linarith))))).
       unfold beta_integrand. assert (e : 1 - 1 = 0) by cring_paths. rewrite e, Rpower_O.
-      field_paths. exact (Rlt_Req_neq' _ hy).
+      cfield_paths. exact (Rlt_neq _ hy).
     - unfold beta_integrand. assert (e : 1 - 1 = 0) by cring_paths. rewrite e, Rpower_O.
       cring_paths.
     - assert (e : 1 - 0 = 1) by cring_paths. rewrite e, Rpower_base_1, one_minus_half.
-      field_paths. exact (Rlt_Req_neq' _ hy).
+      cfield_paths. exact (Rlt_neq _ hy).
   Qed.
 
 End Recurrence.

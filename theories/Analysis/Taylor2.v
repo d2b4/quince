@@ -27,8 +27,8 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import FinSets Operations Notations Orders
-  OrderedSquares CRingTactic.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle MinMax.
+  OrderedSquares CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle MinMax.
 From Quince.Combinatorics Require Import ListSum FiniteSumRing.
 From Quince.Algebra Require Import Module FreeModule Matrix MatrixRing.
 From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm Semidefinite.
@@ -108,7 +108,7 @@ Section Taylor2.
               -> Rabs (psi s - psi 0 * 1 - c / 2 * (1 * s + s * 1) - 0) ≤ eta).
     { intros s hs.
       refine (Rle_trans _ _ _ (Rle_rewrite_l (ap Rabs _) (inner s hs)) _).
-      - field_paths. exact (Rlt_Req_neq' _ Rlt_0_2).
+      - cfield_paths. exact (Rlt_neq _ Rlt_0_2).
       - exact (Rle_rewrite_r (Rmult_1_r eta) (Rmult_le_compat_l _ _ _ pη hs)). }
     pose proof (segment_increment
       (fun s => f (line_point x h s) - psi 0 * s - c / 2 * (s * s)) 1 0 eta
@@ -123,7 +123,7 @@ Section Taylor2.
            db s hs')))) as b.
     rewrite r1, Rmult_1_r in b. cbv beta in b. unfold psi in b. rewrite l0, l1 in b.
     refine (Rle_rewrite_r (Rmult_1_r eta) (Rle_rewrite_l (ap Rabs _) b)).
-    field_paths. exact (Rlt_Req_neq' _ Rlt_0_2).
+    cfield_paths. exact (Rlt_neq _ Rlt_0_2).
   Qed.
 
   (** * 3. Taylor's theorem to second order *)
@@ -169,7 +169,7 @@ Section Taylor2.
       exact (Rle_rewrite_l (Rplus_0_r N)
                (Rplus_le_compat _ _ _ _ (Rle_refl N) (Rlt_le_incl _ _ Rlt_0_1))). }
     assert (k2 : e' * (N + 1) = eps * eps).
-    { unfold e'. field_paths. exact (Rlt_Req_neq' _ pN1). }
+    { unfold e'. cfield_paths. exact (Rlt_neq _ pN1). }
     rewrite k2 in k1.
     refine (taylor2_line f x h D H (quad_form (H x) h) (eps * dot h h)
               (fun t ht => hD _ (nr t ht)) (fun t ht => hH _ (nr t ht)) (fun t ht => _)).

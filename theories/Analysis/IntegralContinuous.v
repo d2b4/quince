@@ -20,11 +20,10 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations CRingTactic.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Dist.
 From Quince.Analysis Require Import Sequences ExtremeValue UniformContinuity DarbouxSums Integral.
 From Quince.Numbers Require Import Linarith.
-From Stdlib Require Import Setoid Morphisms Ring Field.
 Local Open Scope hierarchy_scope.
 
 (** * 1. Equally spaced partitions *)
@@ -82,7 +81,7 @@ Proof.
   { refine (Rlt_le_trans _ _ _ hn _). change (INR (S n)) with (1 + INR n).
     refine (Rle_rewrite_r (Rplus_comm _ _) (Rle_plus_nonneg _ _ (Rlt_le_incl _ _ Rlt_0_1))). }
   pose proof (Rmult_lt_compat_r _ _ _ (Rdiv_pos d (INR (S n)) hd hN) hn') as H.
-  refine (Rlt_rewrite_l _ (Rlt_rewrite_r _ H)); field_lra.
+  refine (Rlt_rewrite_l _ (Rlt_rewrite_r _ H)); cfield_lra.
 Qed.
 
 Lemma two_L_plus_1_pos (L : R) : 0 ≤ L -> 0 < 2 * L + 1.
@@ -95,7 +94,7 @@ Proof.
   pose proof (two_L_plus_1_pos L hL) as hK.
   pose proof (Rdiv_pos _ _ he hK) as he'. refine (he', _).
   refine (Rlt_rewrite_l (x := eps / (2 * L + 1) * (2 * L)) _ _); [cring_paths |].
-  refine (Rlt_rewrite_r (y := eps / (2 * L + 1) * (2 * L + 1)) _ _); [field_lra |].
+  refine (Rlt_rewrite_r (y := eps / (2 * L + 1) * (2 * L + 1)) _ _); [cfield_lra |].
   exact (Rmult_lt_compat_l _ _ _ he' (Rlt_plus_pos _ _ Rlt_0_1)).
 Qed.
 
@@ -116,9 +115,9 @@ Section Continuous.
     pose proof (Rmult_le_pos _ _ hL (Rlt_le_incl _ _ (Rinv_pos _ hN))) as hh.
     destruct (equal_pieces f _ ((b - a) / INR N) a b hh
                 (fun y z h1 h2 h3 h4 h5 => hmod y z h1 h2 h3 h4 (Rle_lt_trans _ _ _ h5 hNd))
-                N a b (Rle_refl a) (Rle_refl b) ltac:(field_lra)) as [s [S [[hs hS] p]]].
+                N a b (Rle_refl a) (Rle_refl b) ltac:(cfield_lra)) as [s [S [[hs hS] p]]].
     apply tr. exists s, S. refine (hs, hS, _).
-    refine (Rlt_rewrite_l (p @ _)^ hlt). field_lra.
+    refine (Rlt_rewrite_l (p @ _)^ hlt). cfield_lra.
   Qed.
 
 End Continuous.

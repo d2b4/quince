@@ -23,10 +23,9 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Operations Notations Ring Field CRingTactic.
-From Quince.Reals Require Import Axioms Ring Order Inequalities.
+From Quince.Hierarchy Require Import Operations Notations Ring Field CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Order Inequalities.
 From Quince.Numbers Require Import Linarith.
-From Stdlib Require Import Setoid Morphisms Ring Field.
 Local Open Scope hierarchy_scope.
 
 (** * 1. The type and its paths *)
@@ -116,8 +115,8 @@ Proof.
   - intro e. exact (R1_neq_R0 (ap Re e)).
   - apply path_C; cbn; cring_paths.
   - intros z ne. pose proof (C_norm_sq_pos z ne) as p. apply path_C; cbn.
-    + unfold C_norm_sq in *. field_lra.
-    + unfold C_norm_sq in *. field_lra.
+    + unfold C_norm_sq in *. cfield_lra.
+    + unfold C_norm_sq in *. cfield_lra.
 Qed.
 
 #[export] Existing Instance C_decfield.

@@ -24,8 +24,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Orders CRingTactic.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Dist MinMax.
+From Quince.Hierarchy Require Import Operations Notations Orders CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Dist MinMax.
 From Quince.Analysis Require Import Exp Ln Rpower Sqrt Continuity Derivatives Integral
   IntegralLinear IntegralContinuous Primitive IntegrationRules Improper ImproperLeft ImproperExp
   ImproperPower ImproperShift Pi GaussianDerivative Gaussian GammaReal.
@@ -38,7 +38,7 @@ Local Open Scope hierarchy_scope.
 Lemma Rpower_half_sq (t : R) (ht : 0 < t) : Rpower t (/ 2) * Rpower t (/ 2) = t.
 Proof.
   rewrite <- Rpower_plus.
-  assert (e : / 2 + / 2 = (1 : R)) by (pose proof Rlt_0_2; field_paths; apply Rlt_Req_neq'; assumption).
+  assert (e : / 2 + / 2 = (1 : R)) by (pose proof Rlt_0_2; cfield_paths; apply Rlt_neq; assumption).
   rewrite e. exact (Rpower_1 t ht).
 Qed.
 
@@ -46,7 +46,7 @@ Lemma Rpower_half_of_sq (M : R) (hM : 0 < M) : Rpower (M * M) (/ 2) = M.
 Proof.
   unfold Rpower. rewrite (ln_mult M M hM hM).
   assert (e : / 2 * (ln M + ln M) = ln M)
-    by (pose proof Rlt_0_2; field_paths; apply Rlt_Req_neq'; assumption).
+    by (pose proof Rlt_0_2; cfield_paths; apply Rlt_neq; assumption).
   rewrite e. exact (exp_ln M hM).
 Qed.
 
@@ -90,7 +90,7 @@ Section GammaHalf.
                (fun t h _ => euler_half_subst t (Rlt_le_trans _ _ _ hc h))) in e1.
     rewrite (RiemannInt_scal _ _ c b pr p2) in e1.
     rewrite <- (primitive_increment gauss continuity_gauss 0 _ _ le) in e1.
-    unfold gauss_G. rewrite <- e1. pose proof Rlt_0_2. field_paths. apply Rlt_Req_neq'. assumption.
+    unfold gauss_G. rewrite <- e1. pose proof Rlt_0_2. cfield_paths. apply Rlt_neq. assumption.
   Qed.
 
   (** * 3. The two halves and [Γ (1 / 2)] *)
@@ -140,7 +140,7 @@ Section GammaHalf.
   Theorem gamma_half (hs : 0 < / 2) : gamma (/ 2) hs = sqrt pi.
   Proof.
     rewrite (gamma_eq _ hs _ _ improper_left_euler_half improper_from_euler_half).
-    unfold gauss_half. pose proof Rlt_0_2. field_paths. apply Rlt_Req_neq'. assumption.
+    unfold gauss_half. pose proof Rlt_0_2. cfield_paths. apply Rlt_neq. assumption.
   Qed.
 
 End GammaHalf.

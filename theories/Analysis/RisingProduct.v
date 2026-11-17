@@ -21,8 +21,8 @@
 
 From HoTT Require Import Basics.
 From HoTT.Spaces.Nat Require Import Core.
-From Quince.Hierarchy Require Import Notations CRingTactic.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
+From Quince.Hierarchy Require Import Notations CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 
 Local Open Scope hierarchy_scope.
@@ -74,7 +74,7 @@ Proof.
   intros k e. pose proof (INR_nonneg k).
   assert (h : 0 < / 2) by exact (Rinv_pos _ Rlt_0_2).
   assert (e' : INR k = / 2) by (refine (_ @ ap (fun t => - t) e^ @ _); cring_paths).
-  assert (e2 : / 2 + / 2 = 1) by (field_paths; exact (Rlt_Req_neq' _ Rlt_0_2)).
+  assert (e2 : / 2 + / 2 = 1) by (cfield_paths; exact (Rlt_neq _ Rlt_0_2)).
   destruct k as [| k].
   - cbn in e'. rewrite <- e' in h. exact (Rlt_irrefl 0 h).
   - cbn [INR] in e'. pose proof (INR_nonneg k).
@@ -97,7 +97,7 @@ Proof.
   - intro e. assert (p : rising x k * (x + INR k) / (x + INR k) = 0)
       by (rewrite e; cring_paths).
     assert (q : rising x k * (x + INR k) / (x + INR k) = rising x k)
-      by (field_paths; exact (neq_not_Req _ _ (gamma_regular_neq x h k))).
+      by (cfield_paths; exact (gamma_regular_neq x h k)).
     exact (IH (q^ @ p)).
 Qed.
 

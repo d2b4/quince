@@ -27,8 +27,8 @@
 
 From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import FinSets Operations Notations Orders
-  OrderedSquares CRingTactic.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities MinMax.
+  OrderedSquares CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities MinMax.
 From Quince.Algebra Require Import Module ModuleHom FreeModule Matrix MatrixRing.
 From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm.
 From Quince.Analysis Require Import VectorBounds.
@@ -186,7 +186,7 @@ Section Derivative.
     pose proof (Rmult_le_pos _ _ (Rlt_le_incl _ _ pe') (dot_self_nonneg h)) as b0.
     set (r := remainder f x L h) in *. set (q := eps / (c * c + 1)) in *.
     assert (k : c * c * (q * dot h h) + q * dot h h = eps * dot h h).
-    { unfold q. field_paths. exact (Rlt_Req_neq' _ pk). }
+    { unfold q. cfield_paths. exact (Rlt_neq _ pk). }
     refine (Rle_rewrite_l _ (_ : c * c * dot r r ≤ eps * dot h h)); [cring_paths |].
     rewrite <- k. linarith.
   Qed.
@@ -220,7 +220,7 @@ Section Derivative.
     pose proof (dot_self_nonneg h) as b0.
     pose proof (Rmult_lt_compat_l _ _ _ pk (Rlt_le_trans _ _ _ hh (Rmin_r _ _))) as b3.
     assert (k : (2 * K + 3) * (eps / (2 * K + 3)) = eps).
-    { field_paths. exact (Rlt_Req_neq' _ pk). }
+    { cfield_paths. exact (Rlt_neq _ pk). }
     assert (k' : (2 * K + 3) * dot h h = 2 * (K * dot h h) + 3 * dot h h) by cring_paths.
     rewrite k, k' in b3. rewrite Rmult_1_l in b1. linarith.
   Qed.

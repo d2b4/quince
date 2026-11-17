@@ -21,8 +21,8 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations CRingTactic.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Pow.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Pow.
 From Quince.Analysis Require Import FunctionLimits Continuity Derivatives ExtremeValue Rolle
   TaylorPoly.
 Local Open Scope hierarchy_scope.
@@ -43,7 +43,7 @@ Section Auxiliary.
   Proof.
     unfold taylor_aux, taylor_K.
     pose proof (pow_lt _ (S n) (Rlt_minus_pos _ _ hax)) as pp.
-    field_paths. split; [exact (Rlt_Req_neq' _ (Rfact_pos _)) | exact (Rlt_Req_neq' _ pp)].
+    cfield_paths. split; [exact (Rlt_neq _ pp) | exact (Rlt_neq _ (Rfact_pos _))].
   Qed.
 
   Lemma taylor_aux_x : taylor_aux x = 0.
@@ -94,13 +94,12 @@ Proof.
   { set (K := taylor_K D n a x) in *.
     assert (e1 : K - D (S n) c = 0).
     { refine (_ @ ap (fun w => w * Rfact n / pow (x - c) n) e0^ @ _).
-      - rewrite Rfact_S. field_paths.
-        split; [exact (Rlt_Req_neq' _ pp) |
-                split; [exact (Rlt_Req_neq' _ pf) | exact (Rlt_Req_neq' _ (INR_S_pos n))]].
-      - field_paths. exact (Rlt_Req_neq' _ pp). }
+      - rewrite Rfact_S. cfield_paths.
+        repeat split; apply Rlt_neq; first [exact pp | exact pf | exact (INR_S_pos n)].
+      - cfield_paths. exact (Rlt_neq _ pp). }
     refine (_ @ ap (fun w => w + D (S n) c) e1 @ _); cring_paths. }
   rewrite <- eK. unfold taylor_K.
-  field_paths. split; [exact (Rlt_Req_neq' _ (Rfact_pos _)) | exact (Rlt_Req_neq' _ pp')].
+  cfield_paths. split; [exact (Rlt_neq _ pp') | exact (Rlt_neq _ (Rfact_pos _))].
 Qed.
 
 (** * 3. Examples *)

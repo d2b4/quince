@@ -24,8 +24,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import List Operations Notations CRingTactic.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Pow MinMax Abs
+From Quince.Hierarchy Require Import List Operations Notations CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Pow MinMax Abs
   AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp ExpPolyDecay Derivatives.
@@ -142,9 +142,9 @@ Proof.
       exact (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ (Rle_lt_trans _ _ _ a0 a2))
                (Rlt_le_incl _ _ x1)). }
     assert (x4 : (Rabs a + 1) * (eps / (2 * (Rabs a + 1))) = eps / 2).
-    { field_paths.
-      split; apply Rlt_Req_neq'; [exact Rlt_0_2 | exact (Rle_lt_trans _ _ _ a0 a2)]. }
+    { cfield_paths.
+      split; apply Rlt_neq; [exact Rlt_0_2 | exact (Rle_lt_trans _ _ _ a0 a2)]. }
     rewrite x4 in x3.
-    assert (x5 : eps / 2 + eps / 2 = eps) by (field_paths; exact (Rlt_Req_neq' _ Rlt_0_2)).
+    assert (x5 : eps / 2 + eps / 2 = eps) by (cfield_paths; exact (Rlt_neq _ Rlt_0_2)).
     linarith.
 Qed.

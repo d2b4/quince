@@ -32,8 +32,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Orders CRingTactic.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist MinMax Pow.
+From Quince.Hierarchy Require Import Operations Notations Orders CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Dist MinMax Pow.
 From Quince.Analysis Require Import Exp Ln LnDerivative Rpower Derivatives ChainRule
   TrigSeries TrigDerivative Integral IntegralLinear Improper ImproperLeft ImproperShift
   ImproperExp ImproperPower ImproperPiecewise ExpPolyDecay GammaReal GammaComplex Complex.
@@ -67,7 +67,7 @@ Section Recurrence.
     pose proof (derivable_pt_lim_mult _ _ x _ _ (derivable_pt_lim_mult _ _ x _ _ d1 d2)
                   (derivable_pt_lim_exp_decay 1 x)) as d.
     cbn beta in d. refine (transport (derivable_pt_lim _ x) _ d).
-    rewrite (Rpower_pred_mult x (Re s) hx). field_paths. exact (Rlt_Req_neq' _ hx).
+    rewrite (Rpower_pred_mult x (Re s) hx). cfield_paths. exact (Rlt_neq _ hx).
   Qed.
 
   Lemma euler_im_succ_deriv (s : C) (x : R) (hx : 0 < x)
@@ -84,7 +84,7 @@ Section Recurrence.
     pose proof (derivable_pt_lim_mult _ _ x _ _ (derivable_pt_lim_mult _ _ x _ _ d1 d2)
                   (derivable_pt_lim_exp_decay 1 x)) as d.
     cbn beta in d. refine (transport (derivable_pt_lim _ x) _ d).
-    rewrite (Rpower_pred_mult x (Re s) hx). field_paths. exact (Rlt_Req_neq' _ hx).
+    rewrite (Rpower_pred_mult x (Re s) hx). cfield_paths. exact (Rlt_neq _ hx).
   Qed.
 
   (** * 2. The parts vanish at both ends *)

@@ -27,8 +27,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Notations CRingTactic.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Archimedean.
+From Quince.Hierarchy Require Import Notations CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Archimedean.
 From Quince.Analysis Require Import Exp Ln Rpower TaylorPoly GammaReal LogConvexUnique
   ConvexFunction BohrMollerup RisingProduct GammaChordBounds Sequences LimitAlgebra LimitOrder.
 From Quince.Numbers Require Import Linarith.
@@ -42,7 +42,7 @@ Definition gauss_seq (x : R) (n : nat) : R := Rpower (INR n) x * Rfact n / risin
 Example gauss_seq_example : gauss_seq 1 1 = / (1 + 1).
 Proof.
   unfold gauss_seq. cbn [rising INR]. rewrite Rplus_0_r, Rpower_base_1.
-  unfold Rfact. cbn. field_paths. exact (Rlt_Req_neq' _ Rlt_0_2).
+  unfold Rfact. cbn. cfield_paths. exact (Rlt_neq _ Rlt_0_2).
 Qed.
 
 (** For [x ≤ 1], [(N / (N + 1)) (N + 1)ˣ ≤ Nˣ]: the logarithms differ
@@ -74,9 +74,9 @@ Section Gauss.
   Proof.
     assert (e : INR (S k) + 1 + x = x + INR (S (S k))) by (cbn [INR]; cring_paths).
     rewrite e, (gamma_ext_rising x hx), gamma_ext_nat_succ. unfold gauss_seq.
-    field_paths. split.
-    - exact (Rlt_Req_neq' _ (gamma_ext_pos x hx)).
-    - exact (Rlt_Req_neq' _ (rising_pos x hx _)).
+    cfield_paths. split.
+    - exact (Rlt_neq _ (rising_pos x hx _)).
+    - exact (Rlt_neq _ (gamma_ext_pos x hx)).
   Qed.
 
   Lemma gauss_seq_le (x : R) (hx : 0 < x) (k : nat) : gauss_seq x (S k) ≤ gamma_ext x.
@@ -93,7 +93,7 @@ Section Gauss.
                  = Rpower (INR (S k)) x * gamma_ext (INR (S k) + 1) * gamma_ext x / B)
       by cring_paths.
     assert (e2 : B * (gamma_ext x / B) = gamma_ext x)
-      by (field_paths; exact (Rlt_Req_neq' _ hB)).
+      by (cfield_paths; exact (Rlt_neq _ hB)).
     rewrite e1, e2 in m. exact m.
   Qed.
 
@@ -117,11 +117,11 @@ Section Gauss.
     pose proof (rpower_ratio N x hN hx1) as r.
     (* [G (1 - 1/(N+1)) = G (N/(N+1)) ≤ G (N/(N+1)) (N+1)ˣ F / B ≤ Nˣ F G / B]. *)
     assert (e0 : G * (1 - / (N + 1)) = G * (N / (N + 1)))
-      by (field_paths; exact (Rlt_Req_neq' _ hN1)).
+      by (cfield_paths; exact (Rlt_neq _ hN1)).
     rewrite e0.
     assert (s1 : 1 ≤ Rpower (N + 1) x * F / B).
     { pose proof (Rmult_le_compat_r (/ B) _ _ (Rlt_le_incl _ _ (Rinv_pos _ hB)) u) as m.
-      assert (e : B * / B = 1) by (field_paths; exact (Rlt_Req_neq' _ hB)).
+      assert (e : B * / B = 1) by (cfield_paths; exact (Rlt_neq _ hB)).
       rewrite e in m. exact m. }
     pose proof (Rmult_le_compat_l (G * (N / (N + 1))) _ _
                   (Rlt_le_incl _ _ (Rmult_lt_0_compat _ _ hG
@@ -162,7 +162,7 @@ Section Gauss.
     rewrite (Rpower_plus x 1), (Rpower_1 _ hN).
     pose proof (rising_pos (x + 1) ltac:(linarith) (S k)) as hr.
     assert (hD : 0 < x + INR (S k) + 1) by linarith.
-    field_paths. repeat split; apply Rlt_Req_neq'; assumption.
+    cfield_paths. repeat split; apply Rlt_neq; first [assumption | linarith].
   Qed.
 
   (** [n / (x + n + 1) → 1]: it lies between [1 - (x + 1) / n] and [1]. *)
@@ -177,7 +177,7 @@ Section Gauss.
     - intro k. pose proof (INR_S_pos k) as hN.
       assert (hD : 0 < x + INR (S k) + 1) by linarith.
       assert (e : INR (S k) / (x + INR (S k) + 1) = 1 - (x + 1) * / (x + INR (S k) + 1))
-        by (field_paths; exact (Rlt_Req_neq' _ hD)).
+        by (cfield_paths; exact (Rlt_neq _ hD)).
       rewrite e.
       pose proof (Rinv_le_contravar (INR (S k)) (x + INR (S k) + 1) hN ltac:(linarith)) as l.
       pose proof (Rmult_le_compat_l (x + 1) _ _ ltac:(linarith) l). linarith.
@@ -186,7 +186,7 @@ Section Gauss.
       pose proof (Rmult_le_compat_r (/ (x + INR (S k) + 1)) (INR (S k)) (x + INR (S k) + 1)
                     (Rlt_le_incl _ _ (Rinv_pos _ hD)) ltac:(linarith)) as m.
       assert (e : (x + INR (S k) + 1) * / (x + INR (S k) + 1) = 1)
-        by (field_paths; exact (Rlt_Req_neq' _ hD)).
+        by (cfield_paths; exact (Rlt_neq _ hD)).
       rewrite e in m. exact m.
   Qed.
 

@@ -30,10 +30,9 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Power.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Pow Completeness.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Pow Completeness.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Series Radius Complex ComplexModulus ComplexSeries.
-From Stdlib Require Import Setoid Morphisms Ring Field.
 Local Open Scope hierarchy_scope.
 
 (** * 1. Terms *)

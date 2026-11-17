@@ -24,8 +24,8 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import FinSets Operations Notations Orders
-  OrderedSquares CRingTactic.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Dist MinMax.
+  OrderedSquares CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle Dist MinMax.
 From Quince.Algebra Require Import Module ModuleHom FreeModule Matrix MatrixRing MatrixTranspose.
 From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm Symmetric.
 From Quince.Analysis Require Import Sequences Derivatives VectorBounds FrechetDerivative
@@ -149,8 +149,7 @@ Section SecondPartials.
     { refine (Rmult_le_reg_r _ _ (rho * rho) (Rmult_lt_0_compat _ _ prho prho) _).
       unfold Rdist.
       assert (k1 : eps / 2 * (rho * rho) = eta * rho * rho + eta * rho * rho).
-      { unfold eta. field_paths.
-        split; apply Rlt_Req_neq'; [exact (Rmult_lt_0_compat _ _ Rlt_0_2 Rlt_0_2) | exact Rlt_0_2]. }
+      { unfold eta. cfield_paths. pose proof Rlt_0_1. repeat split; apply Rlt_neq; linarith. }
       rewrite k1. exact (Rle_trans _ _ _ tr (Rplus_le_compat _ _ _ _ b1 b2)). }
     exact (Rle_lt_trans _ _ _ k (Rhalf_lt_self eps pe)).
   Qed.

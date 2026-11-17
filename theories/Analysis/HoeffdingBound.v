@@ -21,18 +21,17 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations CRingTactic.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp Ln Continuity Derivatives ExpDerivative LnDerivative
   ExtremeValue MeanValue.
-From Stdlib Require Import Setoid Morphisms Ring Field.
 Local Open Scope hierarchy_scope.
 
 (** Positivity of the constants [2] and [4] and their products, as the
-    side conditions of [field_paths] state them. *)
+    side conditions of [cfield_paths] state them. *)
 Ltac hb_nonzero :=
-  repeat split; apply Rlt_Req_neq'; repeat apply Rmult_lt_0_compat; exact Rlt_0_2.
+  pose proof Rlt_0_1; repeat split; apply Rlt_neq; linarith.
 
 (** * 1. The logarithm of the two-point moment generating function *)
 
@@ -82,8 +81,8 @@ Section TwoPoint.
     pose proof (derivable_pt_lim_minus _ _ h _ _ (derivable_pt_lim_plus _ _ h _ _ d1 d2) d3) as d.
     refine (derivable_pt_lim_ext _ hb_g h _ (fun y => _) (transport (derivable_pt_lim _ h) _ d)).
     - unfold hb_g. cring_paths.
-    - unfold hb_g'. rewrite hb_q_val. field_paths.
-      repeat split; first [exact (Rlt_Req_neq' _ (hb_den_pos h)) | hb_nonzero].
+    - unfold hb_g'. rewrite hb_q_val. cfield_paths.
+      repeat split; first [exact (Rlt_neq _ (hb_den_pos h)) | hb_nonzero].
   Qed.
 
   Lemma deriv_hb_q (h : R) : derivable_pt_lim hb_q h (hb_q h * (1 - hb_q h)).
@@ -106,7 +105,7 @@ Section TwoPoint.
                   (deriv_hb_q h)) as d.
     refine (derivable_pt_lim_ext _ hb_g' h _ (fun y => _) (transport (derivable_pt_lim _ h) _ d)).
     - unfold hb_g'. cring_paths.
-    - field_paths. hb_nonzero.
+    - cfield_paths. hb_nonzero.
   Qed.
 
   Lemma hb_den_0 : hb_den 0 = 1.
@@ -180,7 +179,7 @@ Section Inequality.
       rewrite z. exact (Rplus_le_compat _ _ _ _ t1 t2). }
     assert (ba : 0 < b - a) by linarith.
     assert (z : exp (lam * x) = (b - a) * exp (lam * x) * / (b - a))
-      by (field_paths; exact (Rlt_Req_neq' _ ba)).
+      by (cfield_paths; exact (Rlt_neq _ ba)).
     rewrite z. exact (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ (Rinv_pos _ ba)) key).
   Qed.
 
@@ -209,19 +208,19 @@ Section Inequality.
       by exact (Rmult_le_pos _ _ na (Rlt_le_incl _ _ (Rinv_pos _ ba))).
     assert (q0 : 0 ≤ b / (b - a))
       by exact (Rmult_le_pos _ _ b0 (Rlt_le_incl _ _ (Rinv_pos _ ba))).
-    assert (e1 : 1 - - a / (b - a) = b / (b - a)) by (field_paths; exact (Rlt_Req_neq' _ ba)).
+    assert (e1 : 1 - - a / (b - a) = b / (b - a)) by (cfield_paths; exact (Rlt_neq _ ba)).
     rewrite <- e1 in q0. assert (p1 : - a / (b - a) ≤ 1) by linarith.
     pose proof (hoeffding_real _ p0 p1 (lam * (b - a))) as hr.
     assert (e2 : - (- a / (b - a) * (lam * (b - a))) = lam * a)
-      by (field_paths; exact (Rlt_Req_neq' _ ba)).
+      by (cfield_paths; exact (Rlt_neq _ ba)).
     assert (e3 : (1 - - a / (b - a)) * (lam * (b - a)) = lam * b)
-      by (field_paths; exact (Rlt_Req_neq' _ ba)).
+      by (cfield_paths; exact (Rlt_neq _ ba)).
     assert (e4 : lam * (b - a) * (lam * (b - a)) / (2 * 4)
                  = lam * lam * ((b - a) * (b - a)) / (2 * 4)) by cring_paths.
     rewrite e2, e3, e4, e1 in hr.
     assert (z : (b * exp (lam * a) - a * exp (lam * b)) / (b - a)
                 = b / (b - a) * exp (lam * a) + - a / (b - a) * exp (lam * b))
-      by (field_paths; exact (Rlt_Req_neq' _ ba)).
+      by (cfield_paths; exact (Rlt_neq _ ba)).
     rewrite z. exact hr.
   Qed.
 

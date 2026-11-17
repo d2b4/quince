@@ -18,13 +18,12 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations CRingTactic.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Pow Sum
+From Quince.Hierarchy Require Import Operations Notations CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle Pow Sum
   Archimedean.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Series GeometricSeries AbsoluteSeries TaylorPoly
   ExpSeries Exp.
-From Stdlib Require Import Setoid Morphisms Ring Field.
 Local Open Scope hierarchy_scope.
 
 (** * 1. Factorials against powers of [3] *)
@@ -47,11 +46,11 @@ Lemma inv_two_pow3 (i : nat) : / (2 * pow 3 i) = / 2 * pow (/ 3) i.
 Proof.
   assert (p3 : (0 : R) < 3) by linarith.
   induction i as [| i IH].
-  - cbn. field_paths. exact (Rlt_Req_neq' _ Rlt_0_2).
+  - cbn. cfield_paths. exact (Rlt_neq _ Rlt_0_2).
   - rewrite pow_S, pow_S.
     transitivity (/ 3 * / (2 * pow 3 i)); [| rewrite IH; cring_paths].
     assert (q : 0 < pow 3 i) by (apply pow_lt; exact p3).
-    field_paths. repeat split; apply Rlt_Req_neq'; first [exact q | exact Rlt_0_2 | exact p3].
+    cfield_paths. repeat split; apply Rlt_neq; first [exact q | exact Rlt_0_2 | exact p3].
 Qed.
 
 (** * 2. The tail of the series of [exp] *)
@@ -94,8 +93,8 @@ Proof.
   pose proof (infinite_sum_le _ _ _ _ tl t g) as l. cbn in l.
   rewrite exp_is_series.
   assert (e0 : exp_term z 0 = 1).
-  { rewrite exp_term_unfold, Rfact_O. cbn. field_paths. exact (Rlt_Req_neq' _ Rlt_0_1). }
+  { rewrite exp_term_unfold, Rfact_O. cbn. cfield_paths. }
   assert (e1 : exp_term z 1 = z).
-  { rewrite exp_term_unfold, Rfact_S, Rfact_O. cbn. field_paths. exact (Rlt_Req_neq' _ Rlt_0_1). }
+  { rewrite exp_term_unfold, Rfact_S, Rfact_O. cbn. cfield_paths. pose proof Rlt_0_1. repeat split; apply Rlt_neq; linarith. }
   rewrite e0, e1 in l. linarith.
 Qed.

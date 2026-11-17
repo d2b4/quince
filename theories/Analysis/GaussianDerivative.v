@@ -23,8 +23,8 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations CRingTactic.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities.
 From Quince.Analysis Require Import Continuity Derivatives Exp ExpDerivative Integral
   IntegralLinear IntegralContinuous Primitive IntegrationRules ParamContinuity ParamDerivative
   JointContinuity Pi.
@@ -59,7 +59,7 @@ Proof.
                 (derivable_pt_lim_const _ t)) as d3.
   refine (transport (derivable_pt_lim _ t) _ d3).
   unfold gauss_dt, atan_density. pose proof (one_plus_sqr_pos x) as p.
-  field_paths. exact (Rlt_Req_neq' _ p).
+  cfield_paths. exact (Rlt_neq _ p).
 Qed.
 
 Lemma continuity_sqr_affine (k : R) (x0 : R) : continuity_pt (fun x => - (k * (1 + x * x))) x0.

@@ -26,7 +26,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import FinSets Operations Notations Orders
-  OrderedSquares CRingTactic.
+  OrderedSquares CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist MinMax.
 From Quince.Algebra Require Import Module ModuleHom FreeModule Matrix MatrixRing.
 From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm.
@@ -198,7 +198,7 @@ Section Gradient.
       pose proof (abs_le_of_sq_le t (d / 2) (Rlt_le_incl _ _ pd2) (Rlt_le_incl _ _ hh)) as at1.
       assert (dl : d / 2 < d).
       { pose proof (Rplus_lt_compat_l (d / 2) 0 (d / 2) pd2) as q. rewrite Rplus_0_r in q.
-        assert (q1 : d / 2 + d / 2 = d) by (field_paths; exact (Rlt_Req_neq' _ Rlt_0_2)).
+        assert (q1 : d / 2 + d / 2 = d) by (cfield_paths; exact (Rlt_neq _ Rlt_0_2)).
         rewrite q1 in q. exact q. }
       assert (at2 : Rdist t 0 < d).
       { rewrite Rdist_0_r. exact (Rle_lt_trans _ _ _ at1 dl). }
@@ -216,7 +216,7 @@ Section Gradient.
         linarith. }
       assert (eq : (phi (a + t) - phi a - l * t) * (phi (a + t) - phi a - l * t)
                    = (q - l) * (q - l) * (t * t)).
-      { unfold q. field_paths. exact (fun w => Empty_False (nt (Req_paths _ _ w))). }
+      { unfold q. cfield_paths. exact nt. }
       rewrite eq. exact (Rmult_le_compat_r _ _ _ (Rle_0_sqr t) sq). }
     destruct (R_decidable_paths t 0) as [t0 | nt]; [| exact (key nt)].
     rewrite t0, Rplus_0_r.

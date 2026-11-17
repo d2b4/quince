@@ -21,8 +21,8 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations CRingTactic.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities MinMax Abs AbsTriangle Dist.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities MinMax Abs AbsTriangle Dist.
 From Quince.Analysis Require Import Sequences LimitAlgebra LimitOrder FunctionLimits Continuity
   Derivatives ExtremeValue Rolle IntermediateValue UniformConvergence DerivativeBound.
 From Quince.Numbers Require Import Linarith.
@@ -44,7 +44,7 @@ Section UniformDerivative.
     apply (Rmult_le_reg_r _ _ _ ph). unfold Rdist.
     rewrite <- Rabs_mult.
     refine (Rle_rewrite_l (ap Rabs _) b).
-    unfold quotient. field_paths. intro q. exact (Empty_False (hh (Req_paths _ _ q))).
+    unfold quotient. cfield_paths. exact hh.
   Qed.
 
   (** * 2. The theorem *)

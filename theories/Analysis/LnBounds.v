@@ -19,12 +19,11 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Orders Field.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
+From Quince.Hierarchy Require Import Operations Notations Orders Field CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities.
 From Quince.Analysis Require Import Exp Ln Continuity Derivatives ChainRule LnDerivative
   Reciprocal ExtremeValue MeanValue.
 From Quince.Numbers Require Import Linarith.
-From Stdlib Require Import Setoid Morphisms Ring Field.
 Local Open Scope hierarchy_scope.
 
 (** * 1. The derivatives *)
@@ -35,13 +34,14 @@ Definition ln_upper_gap (x : R) : R := x - x * x / 2 + x * x * x / 3 - ln (1 + x
 
 Example ln_lower_gap_0 : ln_lower_gap 0 = 2.
 Proof.
-  unfold ln_lower_gap. rewrite Rplus_0_r, ln_1. field_paths. exact (Rlt_Req_neq' _ Rlt_0_2).
+  unfold ln_lower_gap. rewrite Rplus_0_r, ln_1. cfield_paths.
+  pose proof Rlt_0_1. repeat split; apply Rlt_neq; linarith.
 Qed.
 
 Example ln_upper_gap_0 : ln_upper_gap 0 = 0.
 Proof.
   unfold ln_upper_gap. rewrite Rplus_0_r, ln_1. assert (h3 : (0 : R) < 3) by linarith.
-  field_paths. split; [exact (Rlt_Req_neq' _ h3) | exact (Rlt_Req_neq' _ Rlt_0_2)].
+  cfield_paths. split; [exact (Rlt_neq _ Rlt_0_2) | exact (Rlt_neq _ h3)].
 Qed.
 
 Lemma derivable_ln_lower_gap (x : R) (hx : 0 ≤ x)
@@ -57,7 +57,7 @@ Proof.
     (fun p => Rlt_not_le _ _ h2 (transport (fun w => w ≤ 0) p^ (Rle_refl 0))) (d0 2)) as di.
   pose proof (derivable_pt_lim_plus _ _ x _ _ dl (derivable_pt_lim_scal 4 _ x _ di)) as d.
   refine (transport (derivable_pt_lim ln_lower_gap x) _ d).
-  field_paths. split; [exact (Rlt_Req_neq' _ h2) | exact (Rlt_Req_neq' _ h1)].
+  cfield_paths. split; [exact (Rlt_neq _ h1) | exact (Rlt_neq _ h2)].
 Qed.
 
 Lemma derivable_ln_upper_gap (x : R) (hx : 0 ≤ x)
@@ -75,11 +75,10 @@ Proof.
     (derivable_pt_lim_scal (/ 3) _ x _ d3)) dl) as d.
   refine (transport (derivable_pt_lim ln_upper_gap x) _
     (derivable_pt_lim_ext _ ln_upper_gap x _ (fun y => _) d)).
-  - simpl. field_paths.
-    split; [exact (Rlt_Req_neq' _ h1)
-           | split; [exact (Rlt_Req_neq' _ h3) | exact (Rlt_Req_neq' _ Rlt_0_2)]].
-  - unfold ln_upper_gap. simpl. field_paths.
-    split; [exact (Rlt_Req_neq' _ h3) | exact (Rlt_Req_neq' _ Rlt_0_2)].
+  - simpl. cfield_paths.
+    repeat split; first [exact (Rlt_neq _ h1) | exact (Rlt_neq _ h3) | exact (Rlt_neq _ Rlt_0_2)].
+  - unfold ln_upper_gap. simpl. cfield_paths.
+    repeat split; first [exact (Rlt_neq _ h3) | exact (Rlt_neq _ Rlt_0_2)].
 Qed.
 
 (** * 2. The two bounds *)
@@ -99,7 +98,7 @@ Section Bounds.
     rewrite ln_lower_gap_0 in hg. unfold ln_lower_gap in hg.
     assert (h2 : 0 < 2 + t) by linarith.
     assert (e : 2 * t / (2 + t) = 2 - 4 * / (2 + t)).
-    { field_paths. exact (Rlt_Req_neq' _ h2). }
+    { cfield_paths. exact (Rlt_neq _ h2). }
     rewrite e. linarith.
   Qed.
 

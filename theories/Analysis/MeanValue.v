@@ -25,12 +25,11 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations CRingTactic.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle.
 From Quince.Analysis Require Import FunctionLimits Continuity Derivatives ExtremeValue Rolle
   MonotoneInverse.
 From Quince.Numbers Require Import Linarith.
-From Stdlib Require Import Setoid Morphisms Ring Field.
 Local Open Scope hierarchy_scope.
 
 Section MeanValue.
@@ -58,7 +57,7 @@ Section MeanValue.
     { intros x p q. destruct (pr x p q) as [l Hd].
       exact (l - k * (1 - 0); derivable_pt_lim_minus f _ x l _ Hd (dchord x)). }
     assert (eg : g a = g b).
-    { unfold g, k. field_paths. exact (Rlt_Req_neq' _ pba). }
+    { unfold g, k. cfield_paths. exact (Rlt_neq _ pba). }
     refine (Trunc_functor (-1) _ (Rolle g a b hab hg pg eg)). intros [c [[p q] H0]].
     exists c. refine ((p, q), _). destruct (pr c p q) as [l Hd].
     pose proof (uniqueness_limite g c _ _ (derivable_pt_lim_minus f _ c l _ Hd (dchord c)) H0) as e.
@@ -84,7 +83,7 @@ Section MeanValue.
     pose proof (uniqueness_limite f c _ _ Hd Hk) as e.
     pose proof (Rmult_le_pos _ _ (transport (fun w => 0 ≤ w) e nn) (Rlt_le_incl _ _ pyx)) as h.
     assert (e' : (f y - f x) / (y - x) * (y - x) = f y - f x).
-    { field_paths. exact (Rlt_Req_neq' _ pyx). }
+    { cfield_paths. exact (Rlt_neq _ pyx). }
     refine (Rle_rewrite_l _ (Rle_rewrite_r _ (Rplus_le_compat_r _ _ (f x) (Rle_rewrite_r e' h))));
       cring_paths.
   Qed.
@@ -174,7 +173,7 @@ Section MeanValue.
     rewrite e in pc. pose proof (Rlt_minus_pos _ _ xy) as pyx.
     pose proof (Rmult_lt_0_compat _ _ pc pyx) as k.
     assert (e' : (f y - f x) / (y - x) * (y - x) = f y - f x).
-    { field_paths. exact (Rlt_Req_neq' _ pyx). }
+    { cfield_paths. exact (Rlt_neq _ pyx). }
     rewrite e' in k. linarith.
   Qed.
 

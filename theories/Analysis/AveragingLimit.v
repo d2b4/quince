@@ -26,8 +26,8 @@
     docs/sources/licenses/FormalML.md. *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations RangeSum CRingTactic.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Abs Dist Pow.
+From Quince.Hierarchy Require Import Operations Notations RangeSum CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Order Inequalities Abs Dist Pow.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences LimitAlgebra PowLimit InfiniteProduct ProductDivergent.
 Local Open Scope hierarchy_scope.
@@ -64,7 +64,7 @@ Example averaging_half
     f 2%nat = 1 - / 2 * / 2.
 Proof.
   cbv zeta. change ((1 - / 2) * ((1 - / 2) * 0 + / 2 * 1) + / 2 * 1 = 1 - / 2 * / 2).
-  field_paths. exact (Rlt_Req_neq' _ Rlt_0_2).
+  cfield_paths. exact (Rlt_neq _ Rlt_0_2).
 Qed.
 
 (** * 2. The margin of a factor below 1 *)
@@ -73,8 +73,8 @@ Definition contraction_margin (g : R) : R := (1 - g) / (2 * g).
 
 Example contraction_margin_half : contraction_margin (/ 2) = / 2.
 Proof.
-  unfold contraction_margin. field_paths.
-  exact (Logic.conj (Rlt_Req_neq' _ Rlt_0_2) (Rlt_Req_neq' _ Rlt_0_1)).
+  unfold contraction_margin. cfield_paths.
+  exact (Rlt_neq _ Rlt_0_2).
 Qed.
 
 Section Margin.
@@ -90,8 +90,10 @@ Section Margin.
   Proof.
     assert (p1 : 0 < 1 + g) by linarith.
     assert (e : / (1 + contraction_margin g) = g + g * (1 - g) / (1 + g)).
-    { unfold contraction_margin. field_paths.
-      exact (Logic.conj (Rlt_Req_neq' _ p1) (Logic.conj (Rlt_Req_neq' _ hg0) (Rlt_Req_neq' _ Rlt_0_2))). }
+    { unfold contraction_margin. cfield_paths.
+      repeat split; apply Rlt_neq; first [exact Rlt_0_2 | exact hg0 | exact p1 |
+        (pose proof (Rdiv_pos (1 - g) (2 * g) ltac:(linarith) (Rmult_lt_0_compat _ _ Rlt_0_2 hg0));
+         linarith)]. }
     rewrite e.
     pose proof (Rdiv_pos (g * (1 - g)) (1 + g) (Rmult_lt_0_compat _ _ hg0 (ltac:(linarith) : 0 < 1 - g)) p1).
     linarith.
@@ -112,7 +114,7 @@ Lemma geometric_shrink_cv (C eps : R) (he : 0 < eps) : Un_cv (fun n => C * pow (
 Proof.
   assert (p : 0 < 1 + eps) by linarith.
   assert (hl : / (1 + eps) < 1).
-  { assert (e : / (1 + eps) = 1 - eps / (1 + eps)) by (field_paths; exact (Rlt_Req_neq' _ p)).
+  { assert (e : / (1 + eps) = 1 - eps / (1 + eps)) by (cfield_paths; exact (Rlt_neq _ p)).
     pose proof (Rdiv_pos _ _ he p). rewrite e. linarith. }
   pose proof (CV_scal C _ _ (pow_lt_1_zero_pos _ (Rinv_pos _ p) hl)) as q.
   assert (e : C * 0 = 0) by cring_paths. rewrite e in q. exact q.

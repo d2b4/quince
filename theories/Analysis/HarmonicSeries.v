@@ -42,12 +42,11 @@
     docs/sources/licenses/FormalML.md. *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Ring RangeSum OrderedSquares CRingTactic.
+From Quince.Hierarchy Require Import Operations Notations Ring RangeSum OrderedSquares CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Archimedean Sum.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp Ln Sequences LimitAlgebra LimitOrder Series
   AbsoluteSeries SquareSums InverseSquares InfiniteProduct ProductDivergent.
-From Stdlib Require Import Setoid Morphisms Ring Field.
 Local Open Scope hierarchy_scope.
 
 (** * 1. The harmonic series *)
@@ -58,7 +57,7 @@ Proof.
   rewrite <- (ln_div _ _ q p).
   refine (Rle_rewrite_r _ (ln_le_sub1 _ (Rdiv_pos _ _ q p))).
   change (INR (S (S n))) with (1 + INR (S n)).
-  field_paths. exact (Rlt_Req_neq' _ p).
+  cfield_paths. exact (Rlt_neq _ p).
 Qed.
 
 Lemma harmonic_ln (n : nat) : ln (INR (S n)) ≤ sum_range (fun k => / INR (S k)) n.
@@ -79,7 +78,7 @@ Proof.
   rewrite (ln_div _ _ p q) in h.
   assert (e : INR (S n) / INR (S (S n)) - 1 = - / INR (S (S n))).
   { change (INR (S (S n))) with (1 + INR (S n)) in *.
-    field_paths. exact (Rlt_Req_neq' _ q). }
+    cfield_paths. exact (Rlt_neq _ q). }
   rewrite e in h. linarith.
 Qed.
 
@@ -111,7 +110,7 @@ Lemma cv_infty_scal (c : R) (u : nat -> R) (hc : 0 < c) : cv_infty u -> cv_infty
 Proof.
   intros hu M. refine (Trunc_functor (-1) _ (hu (M / c))). intros [N hN]. exists N. intros n hn.
   refine (transport (fun x => x < _) _ (Rmult_lt_compat_l _ _ _ hc (hN n hn))).
-  field_paths. exact (Rlt_Req_neq' _ hc).
+  cfield_paths. exact (Rlt_neq _ hc).
 Qed.
 
 (** The sums of [f] started at [j] diverge once those of [f] do. *)
@@ -145,7 +144,7 @@ Section General.
     pose proof (Rmult_lt_0_compat _ _ hc p) as r.
     assert (hbc : 0 < b + c) by linarith.
     refine (Rle_rewrite_l _ (Rinv_le_contravar _ ((b + c) * INR (S k)) _ _)).
-    - field_paths. split; refine (Rlt_Req_neq' _ _); assumption.
+    - cfield_paths. split; refine (Rlt_neq _ _); assumption.
     - linarith.
     - rewrite Rmult_plus_distr_r. linarith.
   Qed.
@@ -163,7 +162,7 @@ Section General.
   Proof.
     pose proof (INR_S_pos k) as p. pose proof (Rmult_lt_0_compat _ _ hc p) as r.
     refine (Rle_rewrite_r _ (Rinv_le_contravar _ _ r (_ : c * INR (S k) ≤ _))).
-    - field_paths. split; refine (Rlt_Req_neq' _ _); assumption.
+    - cfield_paths. split; refine (Rlt_neq _ _); assumption.
     - linarith.
   Qed.
 
@@ -181,7 +180,7 @@ Section General.
     rewrite Rabs_pos_eq by exact (Rlt_le_incl _ _ (Rinv_pos _ yy)).
     refine (Rle_rewrite_r _ (Rinv_le_contravar _ _ rr (mult_le_both _ _ _ _
               (Rlt_le_incl _ _ r) (Rlt_le_incl _ _ r) y0 y0))).
-    field_paths. split; refine (Rlt_Req_neq' _ _); assumption.
+    cfield_paths. split; refine (Rlt_neq _ _); assumption.
   Qed.
 
   Theorem genharmonic_sqr_lim_0
@@ -203,7 +202,7 @@ End General.
 Example harmonic_two : sum_range (fun k => / INR (S k)) 2 = 1 + / 2.
 Proof.
   change (0 + / (1 + 0) + / (1 + (1 + 0)) = 1 + / 2).
-  field_paths. split; [exact (Rlt_Req_neq' _ Rlt_0_2) | exact (Rlt_Req_neq' _ Rlt_0_1)].
+  cfield_paths. pose proof Rlt_0_1. repeat split; apply Rlt_neq; linarith.
 Qed.
 
 Example genharmonic_one (b c : R) : sum_range (fun k => / (b + c * INR (S k))) 1 = / (b + c * 1).

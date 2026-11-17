@@ -24,7 +24,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Dist MinMax.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Dist MinMax.
 From Quince.Analysis Require Import Sequences UniformContinuity Continuity Derivatives Integral IntegralAdditive IntegralLinear
   IntegralPiecewise IntegralContinuous FTC Improper ImproperLine.
 Local Open Scope hierarchy_scope.

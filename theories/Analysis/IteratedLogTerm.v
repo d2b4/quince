@@ -21,8 +21,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders RangeSum CRingTactic.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
+From Quince.Hierarchy Require Import Operations Notations Orders RangeSum CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp Ln Rpower IteratedLog IteratedLogSeries.
 
@@ -50,7 +50,7 @@ Proof.
     pose proof (iter_ln_prod_ge_1 m x (fun r hr => hx r (leq_succ_r hr))) as P1.
     assert (g0 : 0 < iter_ln m x) by linarith.
     rewrite (Rpower_neg_one _ g0).
-    field_paths. split; [exact (Rlt_Req_neq' _ g0) | apply Rlt_Req_neq'; linarith].
+    cfield_paths. split; [apply Rlt_neq; linarith | exact (Rlt_neq _ g0)].
 Qed.
 
 (** The factors past [m₀]:
@@ -96,7 +96,7 @@ Proof.
   rewrite ln_Rpower in l.
   assert (k : ln G ≤ / delta * Rpower G delta).
   { pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ (Rinv_pos _ hd)) l) as m.
-    assert (e : / delta * (delta * ln G) = ln G) by (field_paths; exact (Rlt_Req_neq' _ hd)).
+    assert (e : / delta * (delta * ln G) = ln G) by (cfield_paths; exact (Rlt_neq _ hd)).
     rewrite e in m.
     pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ (Rinv_pos _ hd))
       (Rlt_le_incl _ _ Rlt_0_1)) as q.
@@ -129,8 +129,8 @@ Proof.
       | apply Rinv_pos; linarith]. }
   assert (ds : delta * s ≤ eps / 2).
   { assert (e : eps / 2 = delta * (s + 1))
-      by (unfold delta; field_paths; split; apply Rlt_Req_neq';
-          [change (0 < s + 1); linarith | exact Rlt_0_2]).
+      by (unfold delta; cfield_paths; split; apply Rlt_neq;
+          [exact Rlt_0_2 | change (0 < s + 1); linarith]).
     rewrite e. assert (e2 : delta * (s + 1) = delta * s + delta) by cring_paths.
     rewrite e2. linarith. }
   assert (G1 : 1 ≤ iter_ln m0 x) by exact (hx m0 (leq_add_r _ _)).
@@ -169,8 +169,8 @@ Proof.
   pose proof (Rmult_le_compat_l _ _ _ A0 tl) as m.
   assert (e : Rpower (iter_ln m0 x) (- (1 + eps / 2))
               = Rpower (iter_ln m0 x) (- nu m0) * Rpower (iter_ln m0 x) (eps / 2))
-    by (rewrite <- Rpower_plus; apply ap; unfold eps; field_paths;
-        exact (Rlt_Req_neq' _ Rlt_0_2)).
+    by (rewrite <- Rpower_plus; apply ap; unfold eps; cfield_paths;
+        exact (Rlt_neq _ Rlt_0_2)).
   rewrite e.
   assert (e2 : / iter_ln_prod m0 x * Rpower (iter_ln m0 x) (- nu m0)
                  * (Rpower (/ delta) s * Rpower (iter_ln m0 x) (eps / 2))

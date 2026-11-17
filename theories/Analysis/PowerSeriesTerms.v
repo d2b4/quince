@@ -18,8 +18,8 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations CRingTactic.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Dist Pow
+From Quince.Hierarchy Require Import Operations Notations CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle Dist Pow
   Sum.
 From Quince.Analysis Require Import Sequences LimitAlgebra LimitOrder Series FunctionLimits
   Derivatives ChainRule AbsoluteSeries RatioTest.
@@ -75,7 +75,7 @@ Proof.
                                               (pow_lt q (S n) q0)))).
   rewrite (Rabs_pos_eq _ (Rlt_le_incl _ _ (Rmult_lt_0_compat _ _ p1 pq))).
   change (INR (S (S n))) with (1 + INR (S n)). rewrite pow_S.
-  field_paths; repeat split; apply Rlt_Req_neq'; assumption.
+  cfield_paths; repeat split; apply Rlt_neq; assumption.
 Qed.
 
 Theorem sum_n_geometric (q : R) (q0 : 0 < q) (q1 : q < 1)
@@ -95,16 +95,16 @@ Qed.
 Lemma pow_inv (r : R) (r0 : 0 < r) (k : nat) : pow (/ r) k = / pow r k.
 Proof.
   induction k as [| k IH].
-  - rewrite !pow_0. field_paths. exact (Rlt_Req_neq' _ Rlt_0_1).
+  - rewrite !pow_0. cfield_paths.
   - rewrite !pow_S, IH. pose proof (pow_lt r k r0) as pk.
-    field_paths; repeat split; apply Rlt_Req_neq'; assumption.
+    cfield_paths; repeat split; apply Rlt_neq; assumption.
 Qed.
 
 Lemma coef_bound (a : nat -> R) (r M : R) (r0 : 0 < r) (hM : forall n, Rabs (a n) * pow r n ≤ M)
   (k : nat) : Rabs (a k) ≤ M / pow r k.
 Proof.
   pose proof (pow_lt r k r0) as pk. apply (Rmult_le_reg_r _ _ _ pk).
-  refine (Rle_rewrite_r _ (hM k)). field_paths. exact (Rlt_Req_neq' _ pk).
+  refine (Rle_rewrite_r _ (hM k)). cfield_paths. exact (Rlt_neq _ pk).
 Qed.
 
 Lemma term_bound (a : nat -> R) (rho y : R) (hy : Rabs y ≤ rho) (k : nat)
@@ -125,5 +125,5 @@ Proof.
   refine (Rle_trans _ _ _ (Rmult_le_compat_r _ _ _ (pow_le rho k rho0)
             (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ p1) (coef_bound a r M r0 hM (S k)))) _).
   right. rewrite pow_mult_distrib, pow_inv, pow_S by exact r0.
-  field_paths; repeat split; apply Rlt_Req_neq'; assumption.
+  cfield_paths; repeat split; apply Rlt_neq; assumption.
 Qed.

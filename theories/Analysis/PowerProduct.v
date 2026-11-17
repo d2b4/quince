@@ -31,8 +31,8 @@
     docs/sources/licenses/FormalML.md. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Operations Notations RangeSum CRingTactic.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Pow.
+From Quince.Hierarchy Require Import Operations Notations RangeSum CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Pow.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp InfiniteProduct ProductDivergent ProductBounds.
 Local Open Scope hierarchy_scope.
@@ -82,7 +82,7 @@ Section Powers.
     assert (q : 0 < 1 - y) by linarith.
     assert (e : sum_range (fun k => pow y (S k)) n
                 = sum_range (fun k => pow y (S k)) n * (1 - y) * / (1 - y))
-      by (field_paths; exact (Rlt_Req_neq' _ q)).
+      by (cfield_paths; exact (Rlt_neq _ q)).
     rewrite e, sum_pow_succ_closed.
     assert (e2 : (y - pow y (S n)) * / (1 - y) = y / (1 - y) - pow y (S n) * / (1 - y)) by cring_paths.
     rewrite e2.
@@ -108,12 +108,12 @@ Theorem prod_pow_near_one (delta y : R) (hd : 0 < delta) (hy0 : 0 ≤ y) (hy : y
   (n : nat) : 1 - delta ≤ prod_range (fun k => 1 - pow y (S k)) n.
 Proof.
   assert (p : 0 < 1 + delta) by linarith.
-  assert (hq : delta / (1 + delta) = 1 - / (1 + delta)) by (field_paths; exact (Rlt_Req_neq' _ p)).
+  assert (hq : delta / (1 + delta) = 1 - / (1 + delta)) by (cfield_paths; exact (Rlt_neq _ p)).
   pose proof (Rinv_pos _ p) as pi.
   assert (hy1 : y < 1) by (rewrite hq in hy; linarith).
   assert (q : 0 < 1 - y) by linarith.
   assert (e : delta - y / (1 - y) = (1 + delta) * (delta / (1 + delta) - y) * / (1 - y)).
-  { field_paths. exact (Logic.conj (Rlt_Req_neq' _ q) (Rlt_Req_neq' _ p)). }
+  { cfield_paths. exact (Rlt_neq _ q, Rlt_neq _ p). }
   pose proof (Rmult_le_pos _ _ (Rmult_le_pos _ _ (Rlt_le_incl _ _ p) (ltac:(linarith) : 0 ≤ delta / (1 + delta) - y))
                 (Rlt_le_incl _ _ (Rinv_pos _ q))) as r.
   rewrite <- e in r. pose proof (fst (prod_pow_bounds y hy0 hy1 n)). linarith.

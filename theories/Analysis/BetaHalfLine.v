@@ -28,9 +28,9 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Orders CRingTactic.
+From Quince.Hierarchy Require Import Operations Notations Orders CRingTactic CFieldTactic.
 From Quince.Hierarchy Require DecField.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities MinMax Archimedean.
+From Quince.Reals Require Import Axioms Derived Order Inequalities MinMax Archimedean.
 From Quince.Analysis Require Import Exp Ln Rpower Continuity Derivatives Reciprocal
   Integral IntegralContinuous IntegralLinear Improper ImproperLeft ImproperPower BetaReal
   SubstitutionOn.
@@ -71,7 +71,7 @@ Qed.
 Definition frac_deriv (y : R) : R := (1 * (1 + y) - y * (0 + 1)) / ((1 + y) * (1 + y)).
 
 Example frac_deriv_zero : frac_deriv 0 = 1.
-Proof. unfold frac_deriv. field_paths. exact (Rlt_Req_neq' _ Rlt_0_1). Qed.
+Proof. unfold frac_deriv. cfield_paths. apply Rlt_neq; pose proof Rlt_0_1; linarith. Qed.
 
 Lemma derivable_frac (y : R) (hy : 0 ≤ y)
   : derivable_pt_lim (fun z => z / (1 + z)) y (frac_deriv y).
@@ -88,9 +88,9 @@ Lemma beta_line_frac (p q y : R) (hy : 0 < y)
 Proof.
   assert (hu : 0 < 1 + y) by linarith.
   assert (e1 : 1 - y / (1 + y) = / (1 + y)).
-  { field_paths. exact (Rlt_Req_neq' _ hu). }
+  { cfield_paths. exact (Rlt_neq _ hu). }
   assert (e2 : frac_deriv y = / (1 + y) * / (1 + y)).
-  { unfold frac_deriv. field_paths. exact (Rlt_Req_neq' _ hu). }
+  { unfold frac_deriv. cfield_paths. exact (Rlt_neq _ hu). }
   unfold beta_integrand, beta_line. rewrite e1, e2.
   rewrite (Rpower_mult_base y (/ (1 + y)) (p - 1) hy (Rinv_pos _ hu)).
   rewrite !(Rpower_inv_base (1 + y) _ hu), <- !Rpower_neg, <- (Rpower_neg_one (1 + y) hu).
@@ -103,9 +103,9 @@ Lemma beta_line_inv (p q y : R) (hy : 0 < y)
 Proof.
   assert (hu : 0 < 1 + y) by linarith.
   assert (e1 : 1 + / y = (1 + y) * / y).
-  { field_paths. exact (Rlt_Req_neq' _ hy). }
+  { cfield_paths. exact (Rlt_neq _ hy). }
   assert (e2 : - (- 1 / (y * y)) = / y * / y).
-  { field_paths. exact (Rlt_Req_neq' _ hy). }
+  { cfield_paths. exact (Rlt_neq _ hy). }
   unfold beta_line. rewrite e1, (Rpower_mult_base (1 + y) (/ y) _ hu (Rinv_pos _ hy)).
   transitivity (Rpower (/ y) (q - 1) * (Rpower (1 + y) (- (q + p)) * Rpower (/ y) (- (q + p)))
                 * (- (- 1 / (y * y)))); [| cring_paths].
@@ -119,7 +119,7 @@ Lemma frac_mono (c t : R) (hc : 0 ≤ c) (ct : c ≤ t) : c / (1 + c) ≤ t / (1
 Proof.
   assert (h1 : 0 < 1 + c) by linarith. assert (h2 : 0 < 1 + t) by linarith.
   assert (e : t / (1 + t) - c / (1 + c) = (t - c) * (/ (1 + t) * / (1 + c))).
-  { field_paths. split; [exact (Rlt_Req_neq' _ h1) | exact (Rlt_Req_neq' _ h2)]. }
+  { cfield_paths. split; [exact (Rlt_neq _ h2) | exact (Rlt_neq _ h1)]. }
   assert (h : 0 ≤ (t - c) * (/ (1 + t) * / (1 + c))).
   { refine (Rmult_le_pos _ _ _ (Rlt_le_incl _ _ (Rmult_lt_0_compat _ _ (Rinv_pos _ h2)
                                                    (Rinv_pos _ h1)))).
@@ -131,14 +131,14 @@ Lemma frac_lt (c : R) (hc : 0 < c) : c / (1 + c) < c.
 Proof.
   assert (h1 : 0 < 1 + c) by linarith.
   assert (e : c - c / (1 + c) = c * c * / (1 + c)).
-  { field_paths. exact (Rlt_Req_neq' _ h1). }
+  { cfield_paths. exact (Rlt_neq _ h1). }
   assert (h : 0 < c * c * / (1 + c))
     by exact (Rmult_lt_0_compat _ _ (Rmult_lt_0_compat _ _ hc hc) (Rinv_pos _ h1)).
   rewrite <- e in h. linarith.
 Qed.
 
 Lemma frac_at_one : 1 / (1 + 1) = / 2.
-Proof. field_paths. exact (Rlt_Req_neq' _ Rlt_0_2). Qed.
+Proof. cfield_paths. exact (Rlt_neq _ Rlt_0_2). Qed.
 
 (** [∫_c^1 beta_line p q = ∫_{c/(1+c)}^{1/2} beta_integrand p q]. *)
 Lemma beta_line_subst_left (p q c : R) (hc : 0 < c) (c1 : c ≤ 1)

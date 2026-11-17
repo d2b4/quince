@@ -24,8 +24,8 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations CRingTactic.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Pow Sum.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Pow Sum.
 From Quince.Analysis Require Import Sequences LimitOrder Series TaylorPoly RatioTest
   CauchyProduct ExpSeries ExpBinomial.
 Local Open Scope hierarchy_scope.
@@ -44,7 +44,7 @@ Qed.
 
 Lemma exps_square (x : R) : exps x = exps (x / 2) * exps (x / 2).
 Proof.
-  refine (ap exps _ @ exps_plus _ _). field_paths. exact (Rlt_Req_neq' _ Rlt_0_2).
+  refine (ap exps _ @ exps_plus _ _). cfield_paths. exact (Rlt_neq _ Rlt_0_2).
 Qed.
 
 Lemma exps_nonneg (x : R) : 0 ≤ exps x.
@@ -71,7 +71,7 @@ Lemma exp_pair_0 (x : R) : exp_pair x O = 1 + x.
 Proof.
   unfold exp_pair, exp_term, exp_coef. change (O + O)%nat with O.
   rewrite Rfact_S, Rfact_O, pow_S, pow_0. change (INR 1%nat) with (1 + 0 : R).
-  rewrite (Rplus_0_r 1). field_paths. exact (Rlt_Req_neq' _ Rlt_0_1).
+  rewrite (Rplus_0_r 1). cfield_paths.
 Qed.
 
 Lemma exp_pair_nonneg (x : R) (hx : neg 1 ≤ x) (j : nat) : 0 ≤ exp_pair x j.
@@ -86,7 +86,7 @@ Proof.
   { unfold N. change (INR (S (j + j))) with (1 + INR (j + j)).
     exact (Rle_plus_nonneg _ _ (INR_nonneg _)). }
   assert (e : t + t * (x / N) = t * ((N + x) / N)).
-  { field_paths. exact (Rlt_Req_neq' _ N0). }
+  { cfield_paths. exact (Rlt_neq _ N0). }
   rewrite e. refine (Rmult_le_pos _ _ t0 (Rmult_le_pos _ _ _ (Rlt_le_incl _ _ (Rinv_pos _ N0)))).
   refine (Rle_rewrite_l (Rplus_opp_r 1) (Rplus_le_compat _ _ _ _ N1 hx)).
 Qed.

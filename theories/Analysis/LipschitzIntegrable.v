@@ -18,8 +18,8 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import Operations Notations CRingTactic.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Dist.
 From Quince.Analysis Require Import Sequences UniformContinuity DarbouxSums Integral
   IntegralContinuous.
 Local Open Scope hierarchy_scope.
@@ -39,9 +39,9 @@ Proof.
   pose proof (Rmult_le_pos _ _ hL (Rlt_le_incl _ _ (Rinv_pos _ hN))) as hh.
   destruct (equal_pieces f _ ((b - a) / INR N) a b hh
               (fun y z h1 h2 h3 h4 h5 => hmod y z h1 h2 h3 h4 (Rle_lt_trans _ _ _ h5 hNd))
-              N a b (Rle_refl a) (Rle_refl b) ltac:(field_lra)) as [s [S [[hs hS] p]]].
+              N a b (Rle_refl a) (Rle_refl b) ltac:(cfield_lra)) as [s [S [[hs hS] p]]].
   apply tr. exists s, S. refine (hs, hS, _).
-  refine (Rlt_rewrite_l (p @ _)^ hlt). field_lra.
+  refine (Rlt_rewrite_l (p @ _)^ hlt). cfield_lra.
 Qed.
 
 (** * 2. Lipschitz functions *)
@@ -62,7 +62,7 @@ Proof.
   refine (Rle_lt_trans _ _ _ (h y z h1 h2 h3 h4) _).
   refine (Rle_lt_trans _ _ _ (Rmult_le_compat_l _ _ _ hL (Rlt_le_incl _ _ hd)) _).
   refine (Rlt_rewrite_r _ (Rmult_lt_compat_r _ _ _ pd (Rlt_plus_pos L 1 Rlt_0_1))).
-  field_paths. exact (Rlt_Req_neq' _ pk).
+  cfield_paths. exact (Rlt_neq _ pk).
 Qed.
 
 Corollary lipschitz_integrable (f : R -> R) (a b L : R) (hab : a ≤ b) (hL : 0 ≤ L)

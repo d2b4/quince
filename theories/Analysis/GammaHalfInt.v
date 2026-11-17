@@ -19,12 +19,11 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders Field OrderedSquares CRingTactic.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Pow.
+From Quince.Hierarchy Require Import Operations Notations Orders Field OrderedSquares CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Pow.
 From Quince.Analysis Require Import Rpower Sqrt Pi TaylorPoly GammaReal GammaConvex
   GammaRecurrence GammaHalf.
 From Quince.Numbers Require Import Linarith.
-From Stdlib Require Import Setoid Morphisms Ring Field.
 Local Open Scope hierarchy_scope.
 
 Lemma INR_half_pos (n : nat) : 0 < INR n + / 2.
@@ -77,7 +76,7 @@ Section HalfIntegers.
       change (INR (S n)) with (1 + INR n). rewrite pow_S.
       transitivity ((1 + (1 + INR (n + n))) * (1 + INR (n + n))
                     * (gamma_half_int n * (pow 4 n * Rfact n))).
-      { rewrite INR_add. field_paths. exact (Rlt_Req_neq' _ Rlt_0_2). }
+      { rewrite INR_add. cfield_paths. exact (Rlt_neq _ Rlt_0_2). }
       rewrite IH. cring_paths.
   Qed.
 
@@ -90,7 +89,7 @@ Section HalfIntegers.
     pose proof (gamma_log_convex x y (/ 2) hx hy (Rlt_le_incl _ _ (Rinv_pos 2 Rlt_0_2))) as c.
     assert (h1 : / 2 ≤ (1 : R)) by linarith.
     specialize (c h1 hz).
-    assert (e : 1 - / 2 = (/ 2 : R)) by (field_paths; exact (Rlt_Req_neq' _ Rlt_0_2)).
+    assert (e : 1 - / 2 = (/ 2 : R)) by (cfield_paths; exact (Rlt_neq _ Rlt_0_2)).
     rewrite (ap (Rpower (gamma y hy)) e) in c.
     refine (Rle_trans _ _ _ (square_le _ _ (Rlt_le_incl _ _ (gamma_pos _ hz)) c) _).
     apply Rle_of_eq.
@@ -110,7 +109,7 @@ Section HalfIntegers.
     rewrite (gamma_nat_succ n hx), (gamma_nat_succ (S n) hy) in c.
     assert (e : gamma _ hz = gamma_half_int (S n)).
     { unfold gamma_half_int. apply gamma_path. change (INR (S n)) with (1 + INR n).
-      field_paths. exact (Rlt_Req_neq' _ Rlt_0_2). }
+      cfield_paths. exact (Rlt_neq _ Rlt_0_2). }
     rewrite e in c. rewrite (Rfact_S n) in *.
     refine (Rle_trans _ _ _ (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ (INR_S_pos n)) c) _).
     apply Rle_of_eq. cring_paths.
@@ -128,7 +127,7 @@ Section HalfIntegers.
     assert (hs : 0 < INR (S n) + 1) by (pose proof (INR_S_pos n); linarith).
     assert (e : gamma _ hz = Rfact (S n)).
     { refine (gamma_path _ _ _ hs _ @ gamma_nat_succ (S n) hs).
-      change (INR (S (S n))) with (1 + INR (S n)). field_paths. exact (Rlt_Req_neq' _ Rlt_0_2). }
+      change (INR (S (S n))) with (1 + INR (S n)). cfield_paths. exact (Rlt_neq _ Rlt_0_2). }
     rewrite e in c. change (gamma _ (INR_half_pos (S n))) with (gamma_half_int (S n)) in c.
     change (gamma _ (INR_half_pos (S (S n)))) with (gamma_half_int (S (S n))) in c.
     rewrite (gamma_half_int_succ (S n)) in c.

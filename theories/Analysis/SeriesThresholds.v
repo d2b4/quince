@@ -27,12 +27,11 @@
     docs/sources/licenses/FormalML.md. *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Ring RangeSum CRingTactic.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist MinMax Sum
+From Quince.Hierarchy Require Import Operations Notations Ring RangeSum CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Dist MinMax Sum
   Archimedean.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp Sqrt Sequences LimitAlgebra LimitOrder Series HarmonicSeries AbsoluteSeries.
-From Stdlib Require Import Setoid Morphisms Ring Field.
 Local Open Scope hierarchy_scope.
 
 (** * 1. The square root, continuous at zero *)
@@ -115,7 +114,7 @@ Section Thresholds.
     assert (k : p n ≤ (a - b) * (2 * threshold_sq n)).
     { rewrite e. apply Rmult_le_compat_l; [exact d0 | linarith]. }
     pose proof (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ (Rinv_pos _ q)) k) as k2.
-    refine (Rle_rewrite_r _ k2). field_paths. exact (Rlt_Req_neq' _ q).
+    refine (Rle_rewrite_r _ k2). cfield_paths. exact (Rlt_neq _ q).
   Qed.
 
   Theorem threshold_sum_bound (N : nat)
@@ -146,7 +145,7 @@ Example threshold_sq_zero : threshold_sq (fun _ => 0) 0 0 = 1.
 Proof.
   unfold threshold_sq, series_rest. change (sqrt (0 - 0) + / INR 1 = 1).
   assert (e : 0 - 0 = 0) by cring_paths. rewrite e, sqrt_0. change (0 + / (1 + 0) = 1).
-  field_paths. exact (Rlt_Req_neq' _ Rlt_0_1).
+  cfield_paths. apply Rlt_neq; pose proof Rlt_0_1; linarith.
 Qed.
 
 Example threshold_zero : threshold (fun _ => 0) 0 0 = 1.

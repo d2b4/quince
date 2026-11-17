@@ -22,8 +22,8 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations CRingTactic.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities MinMax Abs Dist.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities MinMax Abs Dist.
 From Quince.Analysis Require Import Sequences FunctionLimits Derivatives Rolle IntermediateValue
   Integral IntegralLinear UniformDerivative ParamContinuity DerivativeBound.
 Local Open Scope hierarchy_scope.
@@ -53,7 +53,7 @@ Section Leibniz.
                   l3 l4 (Rlt_le_incl _ _ l1) (Rlt_le_incl _ _ l2)) as b.
     refine (Rle_rewrite_l (ap Rabs _) (quotient_dist_le p (fun s => k * s) t0 h e hh
               (Rle_rewrite_r (ap (fun w => e * Rabs w) _) (Rle_rewrite_l (ap Rabs _) b)))).
-    - unfold quotient. field_paths. exact (neq_not_Req _ _ hh).
+    - unfold quotient. cfield_paths. exact hh.
     - cring_paths.
     - cring_paths.
   Qed.
@@ -105,7 +105,7 @@ Section Leibniz.
                                  (Rlt_rewrite_l (Rdist_eq t0)^ prho)
                                  (Rlt_rewrite_l (Rdist_eq x)^ prho)))
               pm2 hh hdist)).
-    field_paths. exact (neq_not_Req _ _ hh).
+    cfield_paths. exact hh.
   Qed.
 
 End Leibniz.

@@ -21,7 +21,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Universes.TruncType Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets OrderedSquares CRingTactic.
+From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets OrderedSquares CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Sum.
 From Quince.Algebra Require Import Module Convex.
 From Quince.Numbers Require Import Linarith.
@@ -38,7 +38,7 @@ Example isconvex_real (C : R -> HProp)
   := idpath.
 
 (** A convex subset of the reals at a combination, stated with the
-    reals' product, so that [cring_paths] and [field_paths] read it. *)
+    reals' product, so that [cring_paths] and [cfield_paths] read it. *)
 Definition convex_real {C : R -> HProp} (hC : IsConvex R C) (x y t : R)
   : C x -> C y -> 0 ≤ t -> t ≤ 1 -> C (t * x + (1 - t) * y)
   := hC x y t.

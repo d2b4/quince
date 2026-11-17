@@ -25,9 +25,9 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics ExcludedMiddle.
-From Quince.Hierarchy Require Import Notations CRingTactic.
+From Quince.Hierarchy Require Import Notations CRingTactic CFieldTactic.
 From Quince.Hierarchy Require DecField.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
+From Quince.Reals Require Import Axioms Derived Order Inequalities.
 From Quince.Analysis Require Import Ln Derivatives ChainRule LnDerivative Reciprocal TaylorPoly
   MeanValue.
 From Quince.Numbers Require Import Linarith.
@@ -72,7 +72,7 @@ Proof.
                 (derivable_pt_lim_id t)) as d3.
   refine (derivable_pt_lim_value _ _ _ _ _
             (derivable_pt_lim_minus _ _ t _ _ (derivable_pt_lim_minus _ _ t _ _ d1 d2) d3)).
-  field_paths. exact (Logic.conj (Rlt_Req_neq' _ hm) (Rlt_Req_neq' _ hp)).
+  cfield_paths. exact (Rlt_neq _ hp, Rlt_neq _ hm).
 Qed.
 
 Lemma derivable_ln_ratio_upper_gap (t : R) (h0 : - (1 : R) < t) (h1 : t < 1)
@@ -106,8 +106,9 @@ Proof.
   refine (derivable_pt_lim_value _ _ _ _ _
             (derivable_pt_lim_minus _ _ t _ _ (derivable_pt_lim_plus _ _ t _ _ d3 dq)
                (derivable_pt_lim_minus _ _ t _ _ d1 d2))).
-  cbn beta. rewrite !e. field_paths.
-  exact (Logic.conj (Rlt_Req_neq' _ hm) (Logic.conj (Rlt_Req_neq' _ hp) (Rlt_Req_neq' _ h3))).
+  cbn beta. rewrite <- !e. cfield_paths.
+  repeat split; first [exact (Rlt_neq _ h3) | exact (Rlt_neq _ hp) | exact (Rlt_neq _ hm)
+                      | rewrite e; exact (Rlt_neq _ (Rmult_lt_0_compat _ _ hp hm))].
 Qed.
 
 (** * 2. The bounds *)
@@ -173,27 +174,31 @@ Proof.
   set (t := / (2 * s + 1)).
   assert (ht0 : 0 < t) by exact (Rinv_pos _ h2s).
   assert (ht1 : t < 1).
-  { assert (e : 1 - t = 2 * s * t) by (unfold t; field_paths; exact (Rlt_Req_neq' _ h2s)).
+  { assert (e : 1 - t = 2 * s * t) by (unfold t; cfield_paths; exact (Rlt_neq _ h2s)).
     pose proof (Rmult_lt_0_compat _ _ (Rmult_lt_0_compat _ _ Rlt_0_2 hs) ht0). linarith. }
   assert (hp : 0 < 1 + t) by linarith. assert (hm : 0 < 1 - t) by linarith.
   (* [1 + 1/s = (1 + t) / (1 - t)] and [s + 1/2 = 1 / (2t)]. *)
   assert (e1 : ln (1 + / s) = ln (1 + t) - ln (1 - t)).
-  { rewrite <- (ln_div _ _ hp hm). apply ap. unfold t. field_paths.
-    assert (h2 : 0 < 2 * s + 1 - 1) by linarith.
-    exact (Logic.conj (Rlt_Req_neq' _ h2s) (Logic.conj (Rlt_Req_neq' _ h2) (Rlt_Req_neq' _ hs))). }
+  { rewrite <- (ln_div _ _ hp hm). apply ap. unfold t. cfield_paths.
+    exact (Rlt_neq _ hs, (Rlt_neq _ h2s, Rlt_neq _ hm)). }
   assert (hh : 0 < s + / 2) by (pose proof (Rinv_pos _ Rlt_0_2); linarith).
   assert (e2 : (s + / 2) * (2 * t) = 1).
-  { unfold t. field_paths. exact (Logic.conj (Rlt_Req_neq' _ h2s) (Rlt_Req_neq' _ Rlt_0_2)). }
+  { unfold t. cfield_paths. exact (Rlt_neq _ Rlt_0_2, Rlt_neq _ h2s). }
   assert (e3 : (s + / 2) * (2 * t + 2 * (t * t * t) / (3 * (1 - t * t)))
                = 1 + (/ (12 * s) - / (12 * (s + 1)))).
   { assert (eq : 1 - t * t = 4 * (s * (s + 1)) * (t * t))
-      by (unfold t; field_paths; exact (Rlt_Req_neq' _ h2s)).
-    rewrite eq. unfold t. field_paths.
-    repeat split. all: apply Rlt_Req_neq'.
-    all: assert (h3 : (0 : R) < 3) by linarith. all: assert (hs1 : 0 < s + 1) by linarith.
-    all: first [ exact hs1 | exact hs | exact h2s | exact Rlt_0_2 | exact h3
-               | exact (Rmult_lt_0_compat _ _ Rlt_0_2 Rlt_0_2)
-               | exact (Rmult_lt_0_compat _ _ Rlt_0_2 (Rmult_lt_0_compat _ _ Rlt_0_2 h3)) ]. }
+      by (unfold t; cfield_paths; exact (Rlt_neq _ h2s)).
+    rewrite eq.
+    assert (h3 : (0 : R) < 3) by linarith. assert (hs1 : 0 < s + 1) by linarith.
+    assert (k1 : 2 * (t * t * t) / (3 * (4 * (s * (s + 1)) * (t * t)))
+                 = 2 * t / (12 * (s * (s + 1)))).
+    { cfield_paths. pose proof Rlt_0_1.
+      repeat split; apply Rlt_neq; first [assumption | linarith]. }
+    assert (k2 : / (12 * s) - / (12 * (s + 1)) = / (12 * (s * (s + 1)))).
+    { cfield_paths. pose proof Rlt_0_1.
+      repeat split; apply Rlt_neq; first [assumption | linarith]. }
+    rewrite k1, k2.
+    refine (_ @ ap (fun w => w * (1 + / (12 * (s * (s + 1))))) e2 @ _); cring_paths. }
   unfold stirling_step. rewrite e1.
   pose proof (Rmult_lt_compat_l _ _ _ hh (ln_ratio_lower t ht0 ht1)) as k1.
   pose proof (Rmult_lt_compat_l _ _ _ hh (ln_ratio_upper t ht0 ht1)) as k2.

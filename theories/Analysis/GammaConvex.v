@@ -29,8 +29,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Orders CRingTactic.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs.
+From Quince.Hierarchy Require Import Operations Notations Orders CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs.
 From Quince.Analysis Require Import Exp Ln Rpower Young Continuity Integral IntegralLinear
   IntegralContinuous Primitive Improper ImproperLeft ImproperComparison ImproperExp GammaReal.
 From Quince.Numbers Require Import Linarith.
@@ -153,7 +153,7 @@ Section GammaConvex.
                 + C * (a * (euler_tail x).1 + b * (euler_tail y).1) = C * (a * A + b * B))
       by (unfold A, B, gamma; cring_paths).
     assert (e' : C * (a * A + b * B) = C).
-    { unfold a, b. field_paths. split; apply Rlt_Req_neq'; assumption. }
+    { unfold a, b. cfield_paths. split; apply Rlt_neq; assumption. }
     unfold gamma at 1. rewrite <- e', <- e. clearbody A B C a b z. clear e e'.
     linarith.
   Qed.

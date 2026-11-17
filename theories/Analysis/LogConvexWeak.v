@@ -32,8 +32,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets CRingTactic.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
+From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities.
 From Quince.Algebra Require Import Module Convex.
 From Quince.Analysis Require Import Exp ExpDerivative Ln LnDerivative Sequences LimitAlgebra
   LimitOrder Continuity ConvexFunction LogConvex.
@@ -57,13 +57,13 @@ Proof. exact (Rlt_le_incl _ _ (Rinv_pos _ Rlt_0_2)). Qed.
 Lemma inv_two_le_one : / (2 : R) ≤ 1.
 Proof.
   pose proof (Rinv_pos _ Rlt_0_2).
-  assert (e : / (2 : R) + / 2 = 1) by (field_paths; apply Rlt_Req_neq'; exact Rlt_0_2).
+  assert (e : / (2 : R) + / 2 = 1) by (cfield_paths; apply Rlt_neq; exact Rlt_0_2).
   linarith.
 Qed.
 
 (** The midpoint as a convex combination with weight [1 / 2]. *)
 Lemma midpoint_half (x y : R) : (x + y) / 2 = / 2 * x + (1 - / 2) * y.
-Proof. field_paths; apply Rlt_Req_neq'; exact Rlt_0_2. Qed.
+Proof. cfield_paths; apply Rlt_neq; exact Rlt_0_2. Qed.
 
 (** A convex set holds the midpoint of two of its points. *)
 Lemma convex_mid (C : R -> HProp) (hC : IsConvex R C) (x y : R) (hx : C x) (hy : C y)
@@ -77,7 +77,7 @@ Proof.
   intros x y hx hy.
   pose proof (convex_on_at hf x y (/ 2) hx hy inv_two_nonneg inv_two_le_one) as h.
   rewrite <- midpoint_half in h.
-  refine (Rle_rewrite_r _ h). field_paths; apply Rlt_Req_neq'; exact Rlt_0_2.
+  refine (Rle_rewrite_r _ h). cfield_paths; apply Rlt_neq; exact Rlt_0_2.
 Qed.
 
 (** The midpoint convex functions are closed under sums. *)
@@ -87,7 +87,7 @@ Lemma midpoint_convex_plus (C : R -> HProp) (f g : R -> R)
 Proof.
   intros x y hx hy. pose proof (hf x y hx hy). pose proof (hg x y hx hy).
   assert (e : (f x + g x + (f y + g y)) / 2 = (f x + f y) / 2 + (g x + g y) / 2)
-    by (field_paths; apply Rlt_Req_neq'; exact Rlt_0_2).
+    by (cfield_paths; apply Rlt_neq; exact Rlt_0_2).
   rewrite e. linarith.
 Qed.
 
@@ -102,7 +102,7 @@ Proof.
   refine (Un_cv_le (fun n => gs n ((x + y) / 2)) (fun n => (gs n x + gs n y) / 2) _ _
             (hcv _ (hC x y hx hy)) _ (fun n => hgs n x y hx hy)).
   pose proof (CV_scal (/ 2) _ _ (CV_plus _ _ _ _ (hcv x hx) (hcv y hy))) as h.
-  assert (e : forall a b : R, / 2 * (a + b) = (a + b) / 2) by (intros; field_paths; apply Rlt_Req_neq'; exact Rlt_0_2).
+  assert (e : forall a b : R, / 2 * (a + b) = (a + b) / 2) by (intros; cfield_paths; apply Rlt_neq; exact Rlt_0_2).
   rewrite e in h. exact (Un_cv_ext _ _ _ (fun n => e _ _) h).
 Qed.
 

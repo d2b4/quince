@@ -21,8 +21,8 @@
 
 From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import FinSets Operations Notations Orders
-  OrderedSquares CRingTactic.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities MinMax.
+  OrderedSquares CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities MinMax.
 From Quince.Algebra Require Import Module ModuleHom FreeModule MatrixRing.
 From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm.
 From Quince.Analysis Require Import VectorBounds FrechetDerivative.
@@ -68,7 +68,6 @@ Section ChainRule.
     (hu : 0 ≤ u) (hv : 0 ≤ v) (hp : p + u ≤ E / 4) (hq : q + v ≤ E / 4)
     : S ≤ E.
   Proof.
-    pose proof (Rmult_lt_0_compat _ _ Rlt_0_2 Rlt_0_2) as p4.
     assert (hp' : p ≤ E / 4).
     { refine (Rle_trans _ _ _ _ hp).
       exact (Rle_rewrite_l (Rplus_0_r p) (Rplus_le_compat _ _ _ _ (Rle_refl p) hu)). }
@@ -76,7 +75,7 @@ Section ChainRule.
     { refine (Rle_trans _ _ _ _ hq).
       exact (Rle_rewrite_l (Rplus_0_r q) (Rplus_le_compat _ _ _ _ (Rle_refl q) hv)). }
     assert (e : 2 * (E / 4) + 2 * (E / 4) = E).
-    { field_paths. exact (Rlt_Req_neq' _ p4). }
+    { cfield_paths. exact (Rlt_neq 4 ltac:(pose proof Rlt_0_1; linarith)). }
     refine (Rle_trans _ _ _ hS (Rle_rewrite_r e _)).
     pose proof (Rlt_le_incl _ _ Rlt_0_2) as p2.
     exact (Rplus_le_compat _ _ _ _ (Rmult_le_compat_l _ _ _ p2 (Rle_trans _ _ _ hA hp'))
@@ -137,7 +136,7 @@ Section ChainRule.
     assert (kd : dot kk kk < d2).
     { pose proof (Rmult_lt_compat_l _ _ _ pC1 hh2) as q.
       assert (q1 : (C + 1) * (d2 / (C + 1)) = d2).
-      { field_paths. exact (Rlt_Req_neq' _ pC1). }
+      { cfield_paths. exact (Rlt_neq _ pC1). }
       assert (q2 : (C + 1) * dot h h = C * dot h h + dot h h) by cring_paths.
       rewrite q1, q2 in q. linarith. }
     pose proof (Rle_trans _ _ _ (h2 kk kd) (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ pe1) b1))
@@ -145,11 +144,11 @@ Section ChainRule.
     pose proof (Rle_trans _ _ _ (linear_bound M (remainder f x L h))
                   (Rmult_le_compat_l _ _ _ pKM (h3 h hh3))) as b3.
     assert (k1 : e1 * (C * dot h h) + e1 * dot h h ≤ eps * dot h h / 4).
-    { right. unfold e1. field_paths.
-      split; [exact (Rlt_Req_neq' _ p22) | exact (Rlt_Req_neq' _ pC1)]. }
+    { right. unfold e1. cfield_paths.
+      split; [exact (Rlt_neq _ p4) | exact (Rlt_neq _ pC1)]. }
     assert (k2 : KM * (e2 * dot h h) + e2 * dot h h ≤ eps * dot h h / 4).
-    { right. unfold e2. field_paths.
-      split; [exact (Rlt_Req_neq' _ p22) | exact (Rlt_Req_neq' _ pKM1)]. }
+    { right. unfold e2. cfield_paths.
+      split; [exact (Rlt_neq _ p4) | exact (Rlt_neq _ pKM1)]. }
     exact (quarter_bound _ _ _ _ _ _ _ _
              (dot_plus_le (remainder g (f x) M kk) (M (remainder f x L h))) b2 b3
              (Rmult_le_pos _ _ (Rlt_le_incl _ _ pe1) b0)

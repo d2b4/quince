@@ -18,8 +18,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Universes.TruncType.
-From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets OrderedSquares CRingTactic.
-From Quince.Reals Require Import Axioms Derived Ring Inequalities Abs AbsTriangle.
+From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets OrderedSquares CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Inequalities Abs AbsTriangle.
 From Quince.Algebra Require Import Module Convex.
 
 Local Open Scope hierarchy_scope.
@@ -38,7 +38,7 @@ Example isconvexon_at (C : R -> HProp) (f : R -> R)
   := idpath.
 
 (** Convexity introduced from, and used as, the inequality stated with
-    the reals' product, so that [cring_paths] and [field_paths] read
+    the reals' product, so that [cring_paths] and [cfield_paths] read
     it. *)
 Definition convex_on_intro {C : R -> HProp} {f : R -> R}
   (h : forall x y t, C x -> C y -> 0 ≤ t -> t ≤ 1

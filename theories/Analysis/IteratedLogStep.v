@@ -30,8 +30,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders DecField CRingTactic.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Archimedean.
+From Quince.Hierarchy Require Import Operations Notations Orders DecField CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Archimedean.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Ln IteratedLog.
 
@@ -87,7 +87,7 @@ Proof.
   assert (q : 0 < b / a) by (apply Rmult_lt_0_compat; [exact hb | exact (Rinv_pos _ ha)]).
   pose proof (ln_le_sub1 _ q) as k.
   rewrite (ln_div _ _ hb ha) in k.
-  assert (e : (b - a) / a = b / a - 1) by (field_paths; exact (Rlt_Req_neq' _ ha)).
+  assert (e : (b - a) / a = b / a - 1) by (cfield_paths; exact (Rlt_neq _ ha)).
   rewrite e. linarith.
 Qed.
 
@@ -112,7 +112,7 @@ Proof.
     pose proof (ln_sub_upper a b a0 b0) as l.
     change (ln b - ln a ≤ / (P * a)).
     assert (e : / (P * a) = / P / a)
-      by (field_paths; split; [exact (Rlt_Req_neq' _ a0) | exact (Rlt_Req_neq' _ P0)]).
+      by (cfield_paths; split; [exact (Rlt_neq _ P0) | exact (Rlt_neq _ a0)]).
     rewrite e.
     pose proof (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ (Rinv_pos _ a0)) d) as m.
     change ((b - a) * / a ≤ / P * / a) in m. change (ln b - ln a ≤ (b - a) * / a) in l.
@@ -190,10 +190,10 @@ Proof.
       by (apply Rmult_le_compat_l; [exact k0 | linarith]).
     assert (s3 : P * (b - a) ≤ P * / P)
       by (apply Rmult_le_compat_l; [linarith | exact u]).
-    assert (e3 : P * / P = 1) by (field_paths; exact (Rlt_Req_neq' _ P0)).
+    assert (e3 : P * / P = 1) by (cfield_paths; exact (Rlt_neq _ P0)).
     assert (s4 : x * / x ≤ P * a * / x)
       by (apply Rmult_le_compat_r; [exact (Rlt_le_incl _ _ (Rinv_pos _ x0)) | exact Px]).
-    assert (e4 : x * / x = 1) by (field_paths; exact (Rlt_Req_neq' _ x0)).
+    assert (e4 : x * / x = 1) by (cfield_paths; exact (Rlt_neq _ x0)).
     assert (e1 : Q * b - P * a = (Q - P) * b + P * (b - a)) by cring_paths.
     assert (e2 : (2 * c + 1) * (P * a) / x = (c * P / x) * (2 * a) + P * a * / x)
       by cring_paths.

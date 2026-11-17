@@ -24,7 +24,7 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Orders CRingTactic.
+From Quince.Hierarchy Require Import Operations Notations Orders CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
 From Quince.Analysis Require Import FunctionLimits Continuity Derivatives ChainRule MeanValue.
 From Quince.Numbers Require Import Linarith.
@@ -143,7 +143,7 @@ Section DerivativeBound.
                    (derivable_pt_lim_scal (c * B / 2) _ s _
                       (derivable_pt_lim_mult _ _ s _ _ (derivable_pt_lim_id s)
                          (derivable_pt_lim_id s))))).
-      unfold g'. field_paths; apply Rlt_Req_neq'; exact Rlt_0_2.
+      unfold g'. cfield_paths; apply Rlt_neq; exact Rlt_0_2.
     Qed.
 
     Lemma g_zero (c : R) : g c 0 = 0.
@@ -186,9 +186,9 @@ Section DerivativeBound.
         - pose proof (hs s p q). cbv beta. linarith. }
       pose proof (g_zero 1) as z1. pose proof (g_zero (- (1))) as z2.
       assert (e1 : g 1 t = f (x + t) - f x - f' x * t - B * (t * t) / 2).
-      { unfold g. field_paths; apply Rlt_Req_neq'; exact Rlt_0_2. }
+      { unfold g. cfield_paths; apply Rlt_neq; exact Rlt_0_2. }
       assert (e2 : g (- (1)) t = f (x + t) - f x - f' x * t + B * (t * t) / 2).
-      { unfold g. field_paths; apply Rlt_Req_neq'; exact Rlt_0_2. }
+      { unfold g. cfield_paths; apply Rlt_neq; exact Rlt_0_2. }
       destruct (Rle_lt_dec 0 t) as [ht | ht].
       - pose proof (dec 1 0 t (fun s p _ => fst (fst (slope_signs s) (Rlt_le_incl _ _ p))) ht) as u1.
         pose proof (inc (- (1)) 0 t (fun s p _ => snd (fst (slope_signs s) (Rlt_le_incl _ _ p))) ht)

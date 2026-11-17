@@ -32,8 +32,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics ExcludedMiddle.
-From Quince.Hierarchy Require Import Notations CRingTactic.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
+From Quince.Hierarchy Require Import Notations CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities.
 From Quince.Analysis Require Import Exp Ln Rpower Sqrt Continuity LnDerivative Sequences LimitAlgebra LimitOrder GammaReal BohrMollerup RisingProduct GammaChordBounds
   GaussFormula StirlingSequence Stirling LnBounds LnRatioBounds Pi.
 From Quince.Numbers Require Import Linarith.
@@ -59,7 +59,7 @@ Proof.
   pose proof (gamma_ext_pos (x + 1) hx1) as hg.
   unfold stirling_mu, stirling_step.
   rewrite (gamma_ext_succ (x + 1) hx1), (ln_mult _ _ hx1 hg).
-  assert (e : 1 + / x = (x + 1) * / x) by (field_paths; exact (Rlt_Req_neq' _ hx)).
+  assert (e : 1 + / x = (x + 1) * / x) by (cfield_paths; exact (Rlt_neq _ hx)).
   rewrite e, (ln_div _ _ hx1 hx). cring_paths.
 Qed.
 
@@ -108,7 +108,7 @@ Proof.
   all: assert (hsN : 0 < s + N) by linarith.
   all: assert (hu : 0 < s * / N) by exact (Rmult_lt_0_compat _ _ hs (Rinv_pos _ hN)).
   all: assert (e : ln (s + N) - ln N = ln (1 + s * / N)).
-  all: try (rewrite <- (ln_div _ _ hsN hN); apply ap; field_paths; exact (Rlt_Req_neq' _ hN)).
+  all: try (rewrite <- (ln_div _ _ hsN hN); apply ap; cfield_paths; exact (Rlt_neq _ hN)).
   all: rewrite e.
   all: assert (hc : 0 < s + N + / 2) by (pose proof (Rinv_pos _ Rlt_0_2); linarith).
   - (* [ln (1 + u) ≥ 2u / (2 + u)] with [u = s / N]. *)
@@ -116,8 +116,8 @@ Proof.
                   (ln_one_plus_lower _ (Rlt_le_incl _ _ hu))) as k.
     assert (h2N : 0 < 2 * N + s) by linarith.
     assert (e1 : (s + N + / 2) * (2 * (s / N) / (2 + s / N)) - s = s * (s + 1) / (2 * N + s)).
-    { field_paths. repeat split; apply Rlt_Req_neq'.
-      all: first [exact hN | exact h2N | exact Rlt_0_2]. }
+    { cfield_paths. repeat split; apply Rlt_neq.
+      all: first [exact hN | exact h2N | exact Rlt_0_2 | (pose proof Rlt_0_2; linarith)]. }
     assert (hs1 : 0 < s + 1) by linarith.
     pose proof (Rdiv_pos _ _ (Rmult_lt_0_compat _ _ hs hs1) h2N).
     linarith.
@@ -125,7 +125,7 @@ Proof.
     pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ hc)
                   (ln_le_sub1 (1 + s / N) ltac:(linarith))) as k.
     assert (e1 : (s + N + / 2) * (1 + s / N - 1) - s = s * (s + / 2) / N).
-    { field_paths. exact (Logic.conj (Rlt_Req_neq' _ hN) (Rlt_Req_neq' _ Rlt_0_2)). }
+    { cfield_paths. exact (Rlt_neq _ Rlt_0_2, Rlt_neq _ hN). }
     linarith.
 Qed.
 
@@ -223,8 +223,8 @@ Proof.
     rewrite (ln_mult _ _ k2 (exp_pos _)), (ln_mult _ _ k1 hq),
       (ln_mult _ _ (Rpower_pos s s) (exp_pos _)).
     rewrite ln_Rpower, !ln_exp, (ln_sqrt _ h2ps), (ln_mult _ _ h2p hs).
-    unfold d, stirling_mu. rewrite (ln_sqrt _ h2p). field_paths.
-    exact (Rlt_Req_neq' _ Rlt_0_2).
+    unfold d, stirling_mu. rewrite (ln_sqrt _ h2p). cfield_paths.
+    exact (Rlt_neq _ Rlt_0_2).
 Qed.
 
 End StirlingError.

@@ -26,7 +26,7 @@ From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets Operations Notations Orders
   MerelyRecHSet.
 From Quince.Combinatorics Require Import FiniteTypes FinArgmax.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist MinMax.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Dist MinMax.
 From Quince.Numbers Require Import Linarith.
 Local Open Scope hierarchy_scope.
 

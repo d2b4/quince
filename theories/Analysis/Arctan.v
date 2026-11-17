@@ -20,8 +20,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations CRingTactic.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Continuity Derivatives MeanValue Integral Primitive Pi
   IntermediateValue TrigSeries TrigDerivative TrigIdentities CosZero Tan.
@@ -86,7 +86,7 @@ Section Arctan.
     refine (q', r', _). pose proof (cos_pos_pi_half x q' r') as c.
     assert (e' : sin x = y * cos x)
       by (refine (_ @ ap (fun w => w + y * cos x) e @ _); cring_paths).
-    unfold tan. rewrite e'. field_paths. exact (Rlt_Req_neq' _ c).
+    unfold tan. rewrite e'. cfield_paths. exact (Rlt_neq _ c).
   Defined. (* data: the point, which [arctan] reads *)
 
   (** * 2. The arctangent *)

@@ -25,8 +25,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Orders CRingTactic.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Dist MinMax Pow.
+From Quince.Hierarchy Require Import Operations Notations Orders CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Dist MinMax Pow.
 From Quince.Analysis Require Import Exp Rpower Continuity Derivatives Sequences Integral
   IntegralLinear IntegrationRules Improper ImproperLeft ImproperExp ImproperPower ExpPolyDecay
   GammaNat GammaReal.
@@ -51,9 +51,9 @@ Proof.
   pose proof (Rmult_lt_compat_l _ _ _ hs lo) as lo'.
   pose proof (Rmult_lt_compat_l _ _ _ hs hi) as hi'.
   assert (x1 : s * (l - e / 2 / s) = s * l - e / 2).
-  { field_paths. split; [exact (Rlt_Req_neq' _ Rlt_0_2) | exact (Rlt_Req_neq' _ hs)]. }
+  { cfield_paths. split; [exact (Rlt_neq _ Rlt_0_2) | exact (Rlt_neq _ hs)]. }
   assert (x2 : s * (l + e / 2 / s) = s * l + e / 2).
-  { field_paths. split; [exact (Rlt_Req_neq' _ Rlt_0_2) | exact (Rlt_Req_neq' _ hs)]. }
+  { cfield_paths. split; [exact (Rlt_neq _ Rlt_0_2) | exact (Rlt_neq _ hs)]. }
   rewrite x1 in lo'. rewrite x2 in hi'.
   apply Rdist_lt_of_bounds; clear -lo' hi' hg1 hg2; linarith.
 Qed.

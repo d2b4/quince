@@ -25,11 +25,10 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Operations Notations Field CRingTactic.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
+From Quince.Hierarchy Require Import Operations Notations Field CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sqrt Complex.
-From Stdlib Require Import Setoid Morphisms Ring Field.
 Local Open Scope hierarchy_scope.
 
 (** * 1. Conjugation *)
@@ -145,7 +144,7 @@ Proof.
   assert (e : Cmod z * Cmod (/ z) = 1).
   { rewrite <- Cmod_mult, (decfield_mult_inv z ne). exact Cmod_1. }
   transitivity (/ Cmod z * (Cmod z * Cmod (/ z))).
-  - field_lra.
+  - cfield_lra.
   - rewrite e. cring_paths.
 Qed.
 

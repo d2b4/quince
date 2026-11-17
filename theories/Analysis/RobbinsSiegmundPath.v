@@ -22,8 +22,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders RangeSum CRingTactic.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Completeness Sum.
+From Quince.Hierarchy Require Import Operations Notations Orders RangeSum CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Completeness Sum.
 From Quince.Analysis Require Import Sequences Series LimitAlgebra LimitOrder MonotoneConvergence
   ProductDivergent.
 From Quince.Numbers Require Import Linarith.
@@ -102,8 +102,8 @@ Section Path.
     pose proof (low K) as lK. pose proof (hK (K + N)%nat (leq_add_r K N)) as hK'.
     pose proof (Rmult_lt_compat_l _ _ _ hq hK') as hq'.
     assert (e : q * (sum_range a N + (B + 1) * (2 / l)) = q * sum_range a N + (B + 1)).
-    { unfold q. field_paths. assert (two : 0 < 2) by (pose proof Rlt_0_1; linarith).
-      exact (Logic.conj (Rlt_Req_neq' _ two) (Rlt_Req_neq' _ h)). }
+    { unfold q. cfield_paths. assert (two : 0 < 2) by (pose proof Rlt_0_1; linarith).
+      exact (Rlt_neq _ two, Rlt_neq _ h). }
     rewrite e in hq'.
     pose proof (hB (K + N)%nat). linarith.
   Qed.

@@ -18,8 +18,8 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist MinMax.
+From Quince.Hierarchy Require Import Operations Notations CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Dist MinMax.
 From Quince.Analysis Require Import Sequences LimitAlgebra UniformContinuity Integral IntegralLinear
   Improper ImproperLine.
 Local Open Scope hierarchy_scope.
@@ -95,7 +95,7 @@ Proof.
   pose proof (RiemannInt_le f g _ _ (pf _ _ AB) (pg _ _ AB) (fun y _ _ => hfg y)) as hle.
   refine (Rlt_irrefl _ (Rlt_le_trans _ _ _ (Rlt_trans _ _ _ h2' _) hle)).
   refine (Rlt_rewrite_l (x := l - (l - m) / 2) _ h1').
-  pose proof Rlt_0_2 as p2. field_paths. exact (Rlt_Req_neq' _ p2).
+  pose proof Rlt_0_2 as p2. cfield_paths. exact (Rlt_neq _ p2).
 Qed.
 
 Example improper_scal_zero (f : R -> R) (l : R) (h : is_improper f l)

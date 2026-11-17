@@ -23,8 +23,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import Operations Notations RangeSum CRingTactic.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Pow.
+From Quince.Hierarchy Require Import Operations Notations RangeSum CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Pow.
 From Quince.Analysis Require Import Sequences.
 From Quince.Numbers Require Import Linarith.
 
@@ -45,7 +45,7 @@ Proof.
   induction n as [| n [IH1 IH2]].
   - cbn. split; [assert (e : 1 * (1 + 0) = 1) by cring_paths; rewrite e |]; exact (Rle_refl _).
   - assert (e : half_pow (S n) * INR (S (S n)) = (half_pow n + half_pow n * INR (S n)) / 2)
-      by (cbn; field_paths; exact (Rlt_Req_neq' _ Rlt_0_2)).
+      by (cbn; cfield_paths; exact (Rlt_neq _ Rlt_0_2)).
     rewrite e. cbn. split; linarith.
 Qed.
 
@@ -57,7 +57,7 @@ Proof.
     by (apply Rmult_lt_compat_l; [exact p | cbn; linarith]).
   pose proof (Rmult_lt_compat_r _ _ _ he (Rlt_le_trans _ _ _ l b)) as c.
   assert (r : half_pow N * / e * e = half_pow N)
-    by (field_paths; exact (Rlt_Req_neq' _ he)).
+    by (cfield_paths; exact (Rlt_neq _ he)).
   rewrite r in c. linarith.
 Qed.
 
@@ -68,10 +68,10 @@ Proof. exact (Rhalf_sum (half_pow n)). Qed.
 Lemma half_pow_inv (n : nat) : half_pow n = / pow 2 n.
 Proof.
   induction n as [| n IH].
-  - rewrite pow_0. change (1 = / 1). field_paths. exact (Rlt_Req_neq' _ Rlt_0_1).
+  - rewrite pow_0. change (1 = / 1). cfield_paths.
   - change (half_pow n / 2 = / pow 2 (S n)). rewrite IH, pow_S.
     assert (p' : 0 < pow 2 n) by (apply pow_lt; linarith).
-    field_paths. split; [exact (Rlt_Req_neq' _ p') | exact (Rlt_Req_neq' _ Rlt_0_2)].
+    cfield_paths. split; [exact (Rlt_neq _ p') | exact (Rlt_neq _ Rlt_0_2)].
 Qed.
 
 (** * 2. Partial sums *)

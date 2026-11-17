@@ -34,8 +34,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets CRingTactic.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
+From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities.
 From Quince.Algebra Require Import Module Convex.
 From Quince.Analysis Require Import Exp Ln Rpower ConvexFunction Integral IntegralLinear Improper
   ImproperLeft ImproperExp GammaReal GammaConvex LogConvex.
@@ -89,7 +89,7 @@ Section Integrals.
   (** [K (λ / A · A + (1 - λ) / B · B) = K]. *)
   Lemma holder_weights (K A B t : R) (hA : 0 < A) (hB : 0 < B)
     : K * (t * / A * A + (1 - t) * / B * B) = K.
-  Proof. field_paths. split; apply Rlt_Req_neq'; assumption. Qed.
+  Proof. cfield_paths. split; apply Rlt_neq; assumption. Qed.
 
   (** * 3. Over [[a, b]] *)
 

@@ -35,10 +35,9 @@
     docs/sources/licenses/FormalML.md. *)
 
 From HoTT Require Import Basics.
-From Quince.Hierarchy Require Import Operations Notations CRingTactic.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle MinMax.
 From Quince.Numbers Require Import Linarith.
-From Stdlib Require Import Setoid Morphisms Ring Field.
 Local Open Scope hierarchy_scope.
 
 (** * 1. The factor of one step *)
@@ -70,7 +69,7 @@ Section Factor.
     apply Rmax_left.
     pose proof (Rmult_lt_compat_l _ _ _ hAB h) as k.
     assert (e : (A + B) * (2 / (A + B)) = 2).
-    { field_paths. exact (Rlt_Req_neq' _ hAB). }
+    { cfield_paths. exact (Rlt_neq _ hAB). }
     rewrite e, Rmult_plus_distr_r in k. linarith.
   Qed.
 
@@ -97,12 +96,12 @@ Section Optimal.
   (** The derivative [2 (1 - A a) (- A) V² + 2 a σ²] vanishes at [a₀]. *)
   Lemma rm_opt_step_stationary
     : 2 * (1 - A * rm_opt_step) * (- A) * (V * V) + 2 * rm_opt_step * (s * s) = 0.
-  Proof. unfold rm_opt_step. field_paths. exact (Rlt_Req_neq' _ rm_denom_pos). Qed.
+  Proof. unfold rm_opt_step. cfield_paths. exact (Rlt_neq _ rm_denom_pos). Qed.
 
   Lemma rm_cost_square (a : R)
     : rm_cost a = rm_cost rm_opt_step
                   + (s * s + A * A * (V * V)) * ((a - rm_opt_step) * (a - rm_opt_step)).
-  Proof. unfold rm_cost, rm_opt_step. field_paths. exact (Rlt_Req_neq' _ rm_denom_pos). Qed.
+  Proof. unfold rm_cost, rm_opt_step. cfield_paths. exact (Rlt_neq _ rm_denom_pos). Qed.
 
   Theorem rm_cost_min (a : R) : rm_cost rm_opt_step ≤ rm_cost a.
   Proof.
@@ -114,7 +113,7 @@ Section Optimal.
   Theorem rm_cost_opt : rm_cost rm_opt_step = s * s * (V * V) / (s * s + A * V * (A * V)).
   Proof.
     unfold rm_cost, rm_opt_step. assert (e : A * V * (A * V) = A * A * (V * V)) by cring_paths.
-    rewrite e. field_paths. exact (Rlt_Req_neq' _ rm_denom_pos).
+    rewrite e. cfield_paths. exact (Rlt_neq _ rm_denom_pos).
   Qed.
 End Optimal.
 

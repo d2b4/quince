@@ -31,11 +31,10 @@
     docs/sources/licenses/FormalML.md. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Operations Notations Orders CRingTactic.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
+From Quince.Hierarchy Require Import Operations Notations Orders CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp Ln Rpower.
-From Stdlib Require Import Setoid Morphisms Ring Field.
 Local Open Scope hierarchy_scope.
 
 (** * 1. The definition *)
@@ -136,14 +135,14 @@ Proof. intros hb. rewrite !(power_pos_base b _ hb). exact (Rpower_pred b e hb). 
 Lemma power_inv_cancel (b e : R) : 0 ≤ b -> 0 < e -> power (power b e) (/ e) = b.
 Proof.
   intros hb he. rewrite power_mult.
-  assert (q : e * / e = 1) by field_lra.
+  assert (q : e * / e = 1) by cfield_lra.
   rewrite q. exact (power_one b hb).
 Qed.
 
 Lemma power_cancel_inv (b e : R) : 0 ≤ b -> 0 < e -> power (power b (/ e)) e = b.
 Proof.
   intros hb he. rewrite power_mult.
-  assert (q : / e * e = 1) by field_lra.
+  assert (q : / e * e = 1) by cfield_lra.
   rewrite q. exact (power_one b hb).
 Qed.
 

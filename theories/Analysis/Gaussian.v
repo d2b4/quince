@@ -24,8 +24,8 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations OrderedSquares CRingTactic.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities MinMax Abs AbsTriangle Dist.
+From Quince.Hierarchy Require Import Operations Notations OrderedSquares CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities MinMax Abs AbsTriangle Dist.
 From Quince.Analysis Require Import Continuity ExtremeValue Derivatives Exp Sqrt Integral IntegralLinear
   IntegralContinuous Primitive IntegrationRules MeanValue Improper ImproperLine ImproperExp Pi
   GaussianDerivative.
@@ -107,8 +107,8 @@ Section Gaussian.
   Lemma gauss_half_sq : gauss_half * gauss_half = pi / 4.
   Proof.
     refine (_ @ ap (fun w => w / 4) (sqrt_sqrt pi (Rlt_le_incl _ _ pi_pos))).
-    unfold gauss_half. pose proof Rlt_0_2 as p2. pose proof (Rmult_lt_0_compat _ _ p2 p2) as p4.
-    field_paths; repeat split; apply Rlt_Req_neq'; assumption.
+    unfold gauss_half. pose proof Rlt_0_2 as p2. pose proof (Rplus_lt_0_compat _ _ Rlt_0_1 (Rplus_lt_0_compat _ _ Rlt_0_1 p2)) as p4.
+    cfield_paths; repeat split; apply Rlt_neq; assumption.
   Qed.
 
   Lemma dist_sq_bound (g s : R) (hg : 0 ≤ g) (hs : 0 < s)
@@ -128,7 +128,7 @@ Section Gaussian.
     - refine (Rle_rewrite_l (Rmult_comm T 1) (Rmult_le_compat_l _ _ _ _ T1)).
       exact (Rle_trans _ _ _ (Rlt_le_incl _ _ Rlt_0_1) T1).
     - refine (Rle_rewrite_l _ (Rle_trans _ _ _ (Rmax_r _ _) hT)).
-      pose proof Rlt_0_1 as p1. field_paths; repeat split; apply Rlt_Req_neq'; assumption.
+      pose proof Rlt_0_1 as p1. cfield_paths; repeat split; apply Rlt_neq; assumption.
   Qed.
 
   Lemma gauss_G_limit (eps : R) (he : 0 < eps)
@@ -193,7 +193,7 @@ Section Gaussian.
   Proof.
     refine (transport (is_improper gauss) _ (improper_of_halves gauss 0 _ _ improper_gauss_to
                                               improper_gauss_from)).
-    unfold gauss_half. field_paths. exact (Rlt_Req_neq' _ Rlt_0_2).
+    unfold gauss_half. cfield_paths. exact (Rlt_neq _ Rlt_0_2).
   Qed.
 
 End Gaussian.

@@ -18,8 +18,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders RangeSum CRingTactic.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
+From Quince.Hierarchy Require Import Operations Notations Orders RangeSum CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp Ln Rpower IteratedLog.
 
@@ -63,7 +63,7 @@ Proof.
     by (rewrite <- (Rpower_neg_one b b0), <- Rpower_plus; apply ap; cring_paths).
   rewrite e.
   assert (e2 : / (P * b) = / P * / b)
-    by (field_paths; split; [exact (Rlt_Req_neq' _ b0) | exact (Rlt_Req_neq' _ P0)]).
+    by (cfield_paths; split; [exact (Rlt_neq _ P0) | exact (Rlt_neq _ b0)]).
   rewrite e2 in d.
   pose proof (rpower_neg_sub eps a b) as s.
   pose proof (Rpower_pos b (- eps)) as q.
@@ -73,7 +73,7 @@ Proof.
   pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ (Rinv_pos _ he)) s) as m2.
   assert (e5 : / eps * (eps * Rpower b (- eps) * (ln b - ln a))
                = Rpower b (- eps) * (ln b - ln a))
-    by (field_paths; exact (Rlt_Req_neq' _ he)).
+    by (cfield_paths; exact (Rlt_neq _ he)).
   rewrite e5 in m2. linarith.
 Qed.
 

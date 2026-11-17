@@ -12,8 +12,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders RangeSum CRingTactic.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Archimedean
+From Quince.Hierarchy Require Import Operations Notations Orders RangeSum CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle Archimedean
   Dist.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences SquareSums AbsoluteSeries.
@@ -40,7 +40,7 @@ Proof.
   apply tr. exists (N + M)%nat. intros n hn.
   pose proof (INR_S_pos n) as pn.
   assert (eq : average u n - l = sum_range (fun k => u k - l) (S n) * / INR (S n)).
-  { unfold average. rewrite sum_range_minus_const, <- INR_of_nat. field_paths. exact (Rlt_Req_neq' _ pn). }
+  { unfold average. rewrite sum_range_minus_const, <- INR_of_nat. cfield_paths. exact (Rlt_neq _ pn). }
   unfold Rdist. rewrite eq, Rabs_mult, (Rabs_pos_eq _ (Rlt_le_incl _ _ (Rinv_pos _ pn))).
   assert (hNn : (N <= S n)%nat)
     by exact (leq_trans (leq_add_r N M) (leq_trans hn (leq_succ_r (leq_refl n)))).
@@ -64,7 +64,7 @@ Proof.
     by (refine (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ pq) _); linarith).
   assert (eqn : (A + INR d * e') * q = A * q + e' * (INR d * q)) by cring_paths.
   assert (f2 : INR d * q ≤ 1).
-  { assert (one : INR (S n) * q = 1) by (unfold q; field_paths; exact (Rlt_Req_neq' _ pn)).
+  { assert (one : INR (S n) * q = 1) by (unfold q; cfield_paths; exact (Rlt_neq _ pn)).
     rewrite <- one. exact (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ pq) rd). }
   assert (f3 : e' * (INR d * q) ≤ e' * 1)
     by exact (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ e2) f2).
@@ -76,9 +76,9 @@ Proof.
   assert (f4 : A * q ≤ A * (e' * / (A + 1))).
   { refine (Rmult_le_compat_l _ _ _ pA _). exact (Rle_trans _ _ _ qM (Rlt_le_incl _ _ hM)). }
   assert (f5 : A * (e' * / (A + 1)) = e' - e' * / (A + 1))
-    by (field_paths; exact (Rlt_Req_neq' _ pA1)).
+    by (cfield_paths; exact (Rlt_neq _ pA1)).
   assert (f6 : 0 < e' * / (A + 1)) by exact (Rmult_lt_0_compat _ _ e2 (Rinv_pos _ pA1)).
-  assert (ee : eps = e' + e') by (unfold e'; field_paths; exact (Rlt_Req_neq' _ two)).
+  assert (ee : eps = e' + e') by (unfold e'; cfield_paths; exact (Rlt_neq _ two)).
   rewrite eqn in f1. rewrite f5 in f4.
   assert (z : e' * 1 = e') by cring_paths. rewrite z in f3.
   rewrite ee. linarith.

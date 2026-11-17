@@ -19,8 +19,8 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations CRingTactic.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Dist Pow
+From Quince.Hierarchy Require Import Operations Notations CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle Dist Pow
   Sum.
 From Quince.Analysis Require Import Sequences LimitOrder CauchyComplete Series GeometricSeries
   AbsoluteSeries.
@@ -74,7 +74,7 @@ Section Bound.
   Qed.
 
   Lemma ratio_unscale (i : nat) : Rabs (f i) = Rabs (f i) / pow k i * pow k i.
-  Proof. pose proof (pow_lt k i k0) as pk. field_paths. exact (Rlt_Req_neq' _ pk). Qed.
+  Proof. pose proof (pow_lt k i k0) as pk. cfield_paths. exact (Rlt_neq _ pk). Qed.
 
   Lemma ratio_geometric_bound (n : nat) : Rabs (f n) ≤ ratio_const * pow k n.
   Proof.
@@ -90,7 +90,7 @@ Section Bound.
       assert (e : Rabs (f N) * pow k (n - N)%nat = Rabs (f N) / pow k N * pow k n).
       { refine (_ @ ap (fun m => Rabs (f N) / pow k N * pow k m) (nat_add_sub_r_cancel Nn')).
         rewrite pow_plus.
-        field_paths. exact (Rlt_Req_neq' _ (pk N)). }
+        cfield_paths. exact (Rlt_neq _ (pk N)). }
       rewrite e.
       exact (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ (pk n))
                (sum_term_le _ ratio_term_nonneg N N (leq_refl N))).
@@ -129,7 +129,7 @@ Proof.
   pose proof (snd (Rdist_lt_bounds _ _ _ (hN n hn))) as r.
   refine (Rlt_le_incl _ _ (Rlt_rewrite_l _ (Rmult_lt_compat_r _ _ _ (pa n)
             (Rlt_rewrite_r (y := L + (k - L)) _ r)))).
-  - field_paths. exact (Rlt_Req_neq' _ (pa n)).
+  - cfield_paths. exact (Rlt_neq _ (pa n)).
   - cring_paths.
 Qed.
 

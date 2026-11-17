@@ -26,7 +26,7 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations RangeSum.
+From Quince.Hierarchy Require Import Operations Notations RangeSum CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences FunctionLimits.
@@ -141,7 +141,7 @@ Proof.
   pose proof (Rabs_pos (x - x0)) as a0.
   pose proof (Rmult_le_compat_r _ K (K + 1) a0 ltac:(linarith)) as b2.
   pose proof (Rmult_lt_compat_l _ _ _ K1 h2) as b3.
-  assert (q : (K + 1) * (eps / (K + 1)) = eps) by (field_paths; exact (Rlt_Req_neq' _ K1)).
+  assert (q : (K + 1) * (eps / (K + 1)) = eps) by (cfield_paths; exact (Rlt_neq _ K1)).
   rewrite q in b3. linarith.
 Qed.
 

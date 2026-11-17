@@ -26,8 +26,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations OrderedSquares CRingTactic.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
+From Quince.Hierarchy Require Import Operations Notations OrderedSquares CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Continuity Derivatives Integral IntegralLinear Primitive
   IntegrationRules Pi Reciprocal TaylorPoly TrigSeries TrigDerivative TrigIdentities CosZero.
@@ -49,7 +49,7 @@ Section Tan.
   Proof.
     refine (derivable_pt_lim_value _ _ _ _ _ (derivable_pt_lim_div sin cos x _ _ hx
                                                 (derivable_pt_lim_sin x) (derivable_pt_lim_cos x))).
-    unfold tan. field_paths. exact (neq_not_Req _ _ hx).
+    unfold tan. cfield_paths. exact hx.
   Qed.
 
   (** * 2. Substitution by the tangent *)
@@ -62,8 +62,8 @@ Section Tan.
   Proof.
     assert (e1 : forall t, (fun _ => 1) t
                            = (fun t => atan_density (tan t) * (1 + tan t * tan t)) t).
-    { intro t. cbn beta. unfold atan_density. field_paths.
-      exact (Rlt_Req_neq' _ (one_plus_sqr_pos (tan t))). }
+    { intro t. cbn beta. unfold atan_density. cfield_paths.
+      exact (Rlt_neq _ (one_plus_sqr_pos (tan t))). }
     pose proof (integrable_squeezed _ a b (Riemann_integrable_const 1 a b hab)) as sq.
     rewrite RiemannInt_const in sq.
     pose proof (squeezed_ext _ _ a b _ e1 sq) as sq'.
@@ -84,7 +84,7 @@ Section Tan.
     assert (e2 : cos h * cos h = sin h * sin h).
     { refine (_ @ ap (fun w => w + sin h * sin h) e @ _); cring_paths. }
     pose proof (square_inj_nonneg _ _ (Rlt_le_incl _ _ hc) (Rlt_le_incl _ _ hs) e2) as e3.
-    unfold tan. rewrite e3. field_paths. exact (Rlt_Req_neq' _ hs).
+    unfold tan. rewrite e3. cfield_paths. exact (Rlt_neq _ hs).
   Qed.
 
   Theorem pi_half_first_zero : pi / 2 = cos_first_zero.1.
@@ -92,7 +92,7 @@ Section Tan.
     destruct cos_first_zero as [z [[[z0 z2] ez] hpos]]. cbn.
     assert (h0 : 0 < z / 2) by linarith. assert (hz : z / 2 < z) by linarith.
     assert (e : cos (z / 2 + z / 2) = 0).
-    { assert (e' : z / 2 + z / 2 = z) by (field_paths; exact (Rlt_Req_neq' _ Rlt_0_2)).
+    { assert (e' : z / 2 + z / 2 = z) by (cfield_paths; exact (Rlt_neq _ Rlt_0_2)).
       rewrite e'. exact ez. }
     pose proof (tan_half_of_cos_double (z / 2) (hpos _ (Rlt_le_incl _ _ h0) hz)
                   (sin_pos_02 _ h0 ltac:(linarith)) e) as t1.
@@ -103,8 +103,8 @@ Section Tan.
       RiemannInt_atan_density in k.
     pose proof (Rmult_lt_0_compat _ _ Rlt_0_2 Rlt_0_2) as p4.
     transitivity (2 * (pi / 4)).
-    { field_paths. exact (Logic.conj (Rlt_Req_neq' _ p4) (Rlt_Req_neq' _ Rlt_0_2)). }
-    rewrite k. field_paths. exact (Rlt_Req_neq' _ Rlt_0_2).
+    { cfield_paths. pose proof Rlt_0_1. repeat split; apply Rlt_neq; linarith. }
+    rewrite k. cfield_paths. exact (Rlt_neq _ Rlt_0_2).
   Qed.
 
   Theorem cos_pi_half : cos (pi / 2) = 0.
@@ -141,7 +141,7 @@ Section Tan.
   Qed.
 
   Lemma pi_half_double : pi / 2 + pi / 2 = pi.
-  Proof. field_paths. exact (Rlt_Req_neq' _ Rlt_0_2). Qed.
+  Proof. cfield_paths. exact (Rlt_neq _ Rlt_0_2). Qed.
 
   Theorem cos_pi : cos pi = - (1 : R).
   Proof.
@@ -160,9 +160,9 @@ Section Tan.
     destruct pi_half_bounds as [a b].
     pose proof (Rmult_lt_0_compat _ _ Rlt_0_2 Rlt_0_2) as p4.
     assert (e : pi / 4 = pi / 2 / 2).
-    { field_paths. exact (Logic.conj (Rlt_Req_neq' _ Rlt_0_2) (Rlt_Req_neq' _ p4)). }
+    { cfield_paths. pose proof Rlt_0_1. repeat split; apply Rlt_neq; linarith. }
     rewrite e. refine ((_, _), _); [linarith | linarith |].
-    field_paths. exact (Rlt_Req_neq' _ Rlt_0_2).
+    cfield_paths. exact (Rlt_neq _ Rlt_0_2).
   Qed.
 
   Lemma sin_cos_pos (t : R) (h0 : 0 < t) (h1 : t < pi / 2) : (0 < sin t) * (0 < cos t).
@@ -186,15 +186,15 @@ Section Tan.
     destruct pi_quarter_bounds as [[a b] _].
     pose proof tan_pi_quarter as t. unfold tan in t.
     refine (_ @ ap (fun w => w * cos (pi / 4)) t @ Rmult_1_l _).
-    field_paths. exact (Rlt_Req_neq' _ (snd (sin_cos_pos _ a b))).
+    cfield_paths. exact (Rlt_neq _ (snd (sin_cos_pos _ a b))).
   Qed.
 
   Lemma sin_sq_quarter : sin (pi / 4) * sin (pi / 4) = / 2.
   Proof.
     pose proof (sin2_cos2 (pi / 4)) as k. rewrite <- sin_cos_quarter in k.
     transitivity ((sin (pi / 4) * sin (pi / 4) + sin (pi / 4) * sin (pi / 4)) / 2).
-    - field_paths. exact (Rlt_Req_neq' _ Rlt_0_2).
-    - rewrite k. field_paths. exact (Rlt_Req_neq' _ Rlt_0_2).
+    - cfield_paths. exact (Rlt_neq _ Rlt_0_2).
+    - rewrite k. cfield_paths. exact (Rlt_neq _ Rlt_0_2).
   Qed.
 
   Lemma cos_sq_quarter : cos (pi / 4) * cos (pi / 4) = / 2.

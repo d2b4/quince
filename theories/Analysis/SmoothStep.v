@@ -26,7 +26,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import List Operations Notations CRingTactic.
+From Quince.Hierarchy Require Import List Operations Notations CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Archimedean Pow Abs
   Dist.
 From Quince.Numbers Require Import Linarith.
@@ -102,7 +102,7 @@ Proof.
   refine (transport (derivable_pt_lim _ t) _
             (derivable_pt_lim_mult _ _ t _ _ dp de)).
   cbn. rewrite rpoly_eval_add, rpoly_eval_scale.
-  field_paths. exact (fun w => Empty_False (ht (Req_paths _ _ w))).
+  cfield_paths. exact ht.
 Qed.
 
 (** * 3. At zero *)

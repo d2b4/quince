@@ -116,3 +116,21 @@ is written and when to add one.
   `(fun i => …) i = (fun i => …) i`, which Stdlib's `ring` beta-reduced and
   `cring_paths` reads as two atoms. Write `ltac:(cbv beta; cring_paths)`
   (`Analysis/CauchyProduct`, `Taylor`, `IntegralReflect`, 2026-11-17).
+- Moving a `field_paths` call to `cfield_paths`, the side goal differs in three ways
+  (`Analysis/`, 2026-11-17). The factors come in another order: swap the pair, or
+  write `repeat split; first [exact (Rlt_neq _ h1) | exact (Rlt_neq _ h2)]`. Numerals
+  stay as written, so `4` is `1 + (1 + (1 + 1))` and `0 < 2 * 2` does not prove it;
+  `pose proof Rlt_0_1. repeat split; apply Rlt_neq; linarith.` covers numerals and
+  sums such as `1 + 0`, and `Rplus_lt_0_compat _ _ Rlt_0_1 (Rplus_lt_0_compat _ _
+  Rlt_0_1 Rlt_0_2) : 0 < 4` serves where `linarith` is not imported. A factor `1` in
+  a product is dropped, so an `exact (Rlt_neq _ Rlt_0_1)` left after it fails with
+  "0 goals are focused"; a composite factor such as `1 + (1 - g) / (2 * g)` appears
+  where `field` simplified it away.
+- `cfield_paths` running for minutes (no error, the build times out) where `field`
+  took a second: the cross-multiplied normal form grows with every distinct
+  denominator and nested inverse (`Analysis/LnRatioBounds`, a derivative over
+  `3`, `1 + t`, `1 - t` and `(1 + t) * (1 - t)`; an identity in `/ (2 * s + 1)` with
+  `t * t * t` over `t * t`). Rewrite products of denominators into one form first
+  (`rewrite <- !e` there took it to 5 s), or prove the identity in steps, each
+  `cfield_paths` over few denominators, joined by `cring_paths`. Find the call with
+  truncated copies under `timeout`, not by rebuilding the file.

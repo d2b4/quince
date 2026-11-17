@@ -28,8 +28,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Orders CRingTactic.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
+From Quince.Hierarchy Require Import Operations Notations Orders CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities.
 From Quince.Analysis Require Import Ln Rpower Sqrt Pi ConvexSet ConvexFunction GammaReal
   GammaConvex GammaHalf LogConvexUnique BohrMollerup.
 From Quince.Numbers Require Import Linarith.
@@ -102,14 +102,14 @@ Section Duplication.
   (** * 3. The recurrence and the value at one *)
 
   Lemma half_two (x : R) : / 2 * (x + 1 + 1) = / 2 * x + 1.
-  Proof. field_paths. exact (Rlt_Req_neq' _ Rlt_0_2). Qed.
+  Proof. cfield_paths. exact (Rlt_neq _ Rlt_0_2). Qed.
 
   Lemma dup_succ (x : R) (hx : 0 < x) : dup (x + 1) = x * dup x.
   Proof.
     unfold dup.
     assert (e : x + 1 - 1 = (x - 1) + 1) by cring_paths.
     rewrite e, Rpower_plus, (Rpower_1 _ Rlt_0_2), half_two, (gamma_ext_succ _ (half_mul_pos x hx)).
-    field_paths. exact (Logic.conj (Rlt_Req_neq' _ sqrt_pi_pos_dup) (Rlt_Req_neq' _ Rlt_0_2)).
+    cfield_paths. exact (Rlt_neq _ Rlt_0_2, Rlt_neq _ sqrt_pi_pos_dup).
   Qed.
 
   Example dup_one : dup 1 = 1.
@@ -118,10 +118,10 @@ Section Duplication.
     assert (e0 : (1 : R) - 1 = 0) by cring_paths.
     assert (e1 : / 2 * (1 : R) = / 2) by cring_paths.
     assert (e2 : / 2 * ((1 : R) + 1) = 1)
-      by (field_paths; exact (Rlt_Req_neq' _ Rlt_0_2)).
+      by (cfield_paths; exact (Rlt_neq _ Rlt_0_2)).
     pose proof (Rinv_pos _ Rlt_0_2) as hh.
     rewrite e0, Rpower_O, e1, e2, gamma_ext_one, (gamma_ext_eq _ hh), (gamma_half hh).
-    field_paths. exact (Rlt_Req_neq' _ sqrt_pi_pos_dup).
+    cfield_paths. exact (Rlt_neq _ sqrt_pi_pos_dup).
   Qed.
 
   (** * 4. The formula *)
@@ -141,11 +141,11 @@ Section Duplication.
     : Rpower 2 (2 * s - 1) * gamma s hs * gamma (s + / 2) hs' = sqrt pi * gamma (2 * s) h2s.
   Proof.
     pose proof (dup_gamma (2 * s) h2s) as e. unfold dup in e.
-    assert (e1 : / 2 * (2 * s) = s) by (field_paths; exact (Rlt_Req_neq' _ Rlt_0_2)).
+    assert (e1 : / 2 * (2 * s) = s) by (cfield_paths; exact (Rlt_neq _ Rlt_0_2)).
     assert (e2 : / 2 * (2 * s + 1) = s + / 2)
-      by (field_paths; exact (Rlt_Req_neq' _ Rlt_0_2)).
+      by (cfield_paths; exact (Rlt_neq _ Rlt_0_2)).
     rewrite e1, e2, (gamma_ext_eq _ hs), (gamma_ext_eq _ hs') in e.
-    rewrite <- e. field_paths. exact (Rlt_Req_neq' _ sqrt_pi_pos_dup).
+    rewrite <- e. cfield_paths. exact (Rlt_neq _ sqrt_pi_pos_dup).
   Qed.
 
   (** At [s = 1]: [2 Γ (3/2) = √π], since [Γ 1 = Γ 2 = 1]; GammaHalfInt's
@@ -160,7 +160,7 @@ Section Duplication.
       (gamma_ext_succ _ Rlt_0_1), gamma_ext_one in e.
     refine ((_ : gamma (1 + / 2) h = / 2 * (2 * 1 * gamma (1 + / 2) h))
             @ ap (fun u => / 2 * u) e @ _);
-      field_paths; exact (Rlt_Req_neq' _ Rlt_0_2).
+      cfield_paths; exact (Rlt_neq _ Rlt_0_2).
   Qed.
 
 End Duplication.

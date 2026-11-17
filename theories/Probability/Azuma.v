@@ -26,7 +26,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations HPropLattice RangeSum.
+From Quince.Hierarchy Require Import Operations Notations HPropLattice RangeSum CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp HoeffdingBound.
@@ -154,7 +154,7 @@ Section Azuma.
                     = lam * lam * (hoeffding_width a b (S n) / 4) / 2).
         { change (hoeffding_width a b (S n))
             with (hoeffding_width a b n + (b n - a n) * (b n - a n)).
-          field_paths. hb_nonzero. }
+          cfield_paths. hb_nonzero. }
         rewrite z. exact (Rle_refl _).
     Qed.
 
@@ -214,7 +214,7 @@ Section Azuma.
     pose proof (azuma_hoeffding _ _ hab hd' n hw' t ht) as q. rewrite w in q.
     assert (z : - (2 * (t * t)) / (4 * sum_range (fun k => c k * c k) n)
                 = - (t * t) / (2 * sum_range (fun k => c k * c k) n)).
-    { field_paths. repeat split; first [exact (Rlt_Req_neq' _ hw) | exact (Rlt_Req_neq' _ p4)
+    { cfield_paths. repeat split; first [exact (Rlt_neq _ hw) | exact (Rlt_neq _ p4)
         | hb_nonzero]. }
     rewrite z in q. exact q.
   Qed.

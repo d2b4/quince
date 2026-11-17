@@ -21,8 +21,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import FinSets Operations Notations CRingTactic.
-From Quince.Reals Require Import Axioms Ring Order Inequalities.
+From Quince.Hierarchy Require Import FinSets Operations Notations CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Order Inequalities.
 From Quince.Combinatorics Require Import ListSum.
 From Quince.Algebra Require Import Module FreeModule.
 From Quince.LinearAlgebra Require Import DotProduct.
@@ -76,11 +76,11 @@ Section GradientProduct.
     pose proof (grad_scal (neg 1) _ x _ (grad_square f' x g' hf')) as h2.
     pose proof (grad_scal (/ 2) _ x _ (grad_plus _ _ x _ _ hs (grad_plus _ _ x _ _ h1 h2))) as h.
     refine (grad_ext _ _ x _ (fun y => _) (grad_gradient_ext _ x _ _ (fun i => _) h)).
-    - field_paths. exact (Rlt_Req_neq' _ Rlt_0_2).
+    - cfield_paths. exact (Rlt_neq _ Rlt_0_2).
     - change (/ 2 * ((2 * (f x + f' x)) * (g i + g' i)
                      + (neg 1 * ((2 * f x) * g i) + neg 1 * ((2 * f' x) * g' i)))
               = f x * g' i + f' x * g i).
-      field_paths. exact (Rlt_Req_neq' _ Rlt_0_2).
+      cfield_paths. exact (Rlt_neq _ Rlt_0_2).
   Qed.
 
   (** * 3. Finite sums *)

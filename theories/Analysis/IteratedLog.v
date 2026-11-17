@@ -20,8 +20,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders RangeSum CRingTactic.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
+From Quince.Hierarchy Require Import Operations Notations Orders RangeSum CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp Ln.
 
@@ -48,7 +48,7 @@ Proof.
   assert (q : 0 < a / b) by (apply Rmult_lt_0_compat; [exact ha | exact (Rinv_pos _ hb)]).
   pose proof (ln_le_sub1 _ q) as k.
   rewrite (ln_div _ _ ha hb) in k.
-  assert (e : (b - a) / b = 1 - a / b) by (field_paths; exact (Rlt_Req_neq' _ hb)).
+  assert (e : (b - a) / b = 1 - a / b) by (cfield_paths; exact (Rlt_neq _ hb)).
   rewrite e. linarith.
 Qed.
 
@@ -181,7 +181,7 @@ Proof.
     change (/ (P * b) ≤ ln b - ln a).
     assert (P0 : 0 < P) by linarith.
     assert (e : / (P * b) = / P / b)
-      by (field_paths; split; [exact (Rlt_Req_neq' _ b0) | exact (Rlt_Req_neq' _ P0)]).
+      by (cfield_paths; split; [exact (Rlt_neq _ P0) | exact (Rlt_neq _ b0)]).
     rewrite e.
     pose proof (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ (Rinv_pos _ b0)) d) as m.
     change (/ P * / b ≤ ln b - ln a). change ((b - a) * / b ≤ ln b - ln a) in l. linarith.

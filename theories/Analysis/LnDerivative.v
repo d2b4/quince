@@ -21,10 +21,9 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Operations Notations CRingTactic.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle.
 From Quince.Analysis Require Import Exp Ln Continuity Derivatives ChainRule ExpDerivative.
-From Stdlib Require Import Setoid Morphisms Ring Field.
 Local Open Scope hierarchy_scope.
 
 (** * 1. Bounds near one *)
@@ -49,7 +48,7 @@ Lemma ln_ineq_quadratic (t : R) : 0 < 1 + t -> (1 + t) * (t - ln (1 + t)) ≤ t 
 Proof.
   intro Ht.
   pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ Ht) (ln_ineq_lower (1 + t) Ht)) as H.
-  assert (p : (1 + t) * (1 - / (1 + t)) = t) by field_lra.
+  assert (p : (1 + t) * (1 - / (1 + t)) = t) by cfield_lra.
   rewrite p in H.
   refine (Rle_rewrite_l (x := (t + t * t) + - ((1 + t) * ln (1 + t))) _ _); [cring_paths |].
   refine (Rle_rewrite_r (y := (t + t * t) + - t) _ _); [cring_paths |].
@@ -88,7 +87,7 @@ Lemma ln_increment (x k : R) : 0 < x -> 0 < 1 + k / x
   -> ln (x + k) - ln x = ln (1 + k / x).
 Proof.
   intros Hx Ht.
-  assert (p : x + k = x * (1 + k / x)) by field_lra.
+  assert (p : x + k = x * (1 + k / x)) by cfield_lra.
   rewrite p, (ln_mult x _ Hx Ht). cring_paths.
 Qed.
 
@@ -100,7 +99,7 @@ Proof.
             (Rmult_le_pos _ _ (Rlt_le_incl _ _ Rlt_0_2) (Rle_0_sqr _)) (fun k _ Hk => _)).
   assert (Ht : Rabs (k / x) < / 2).
   { refine (Rlt_rewrite_l (Rabs_mult k (/ x) @ ap (mult (Rabs k)) (Rabs_pos_eq _ (Rlt_le_incl _ _ Hix)))^ _).
-    refine (Rlt_rewrite_r (x := Rabs k * / x) (y := x / 2 * / x) _ _); [field_lra |].
+    refine (Rlt_rewrite_r (x := Rabs k * / x) (y := x / 2 * / x) _ _); [cfield_lra |].
     exact (Rmult_lt_compat_r _ _ _ Hix Hk). }
   pose proof (one_plus_pos _ Ht) as Ht1.
   assert (p : ln (x + k) - ln x - / x * k = - (k / x - ln (1 + k / x))).
@@ -112,7 +111,7 @@ Qed.
 Example derivable_pt_lim_ln_1 : derivable_pt_lim ln 1 1.
 Proof.
   refine (transport (derivable_pt_lim ln 1) _ (derivable_pt_lim_ln 1 Rlt_0_1)).
-  field_paths. apply Rlt_Req_neq'. exact Rlt_0_1.
+  cfield_paths.
 Qed.
 
 Lemma continuity_ln (x : R) : 0 < x -> continuity_pt ln x.

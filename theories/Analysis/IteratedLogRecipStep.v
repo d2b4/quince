@@ -30,8 +30,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders DecField RangeSum CRingTactic.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Archimedean.
+From Quince.Hierarchy Require Import Operations Notations Orders DecField RangeSum CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Archimedean.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Ln Rpower IteratedLog IteratedLogSeries
   IteratedLogRecip.
@@ -105,11 +105,11 @@ Proof.
   pose proof (ln_le_sub1 (A / B) (Rmult_lt_0_compat _ _ A0 (Rinv_pos _ B0))) as s.
   rewrite (ln_div _ _ A0 B0) in s.
   assert (e1 : / A - / B = (1 - A / B) * / A)
-    by (field_paths; split; apply Rlt_Req_neq'; assumption).
+    by (cfield_paths; split; apply Rlt_neq; assumption).
   assert (s1 : (1 - A / B) * / A ≤ (N / (P * Lk)) * / A)
     by (apply Rmult_le_compat_r; [exact (Rlt_le_incl _ _ (Rinv_pos _ A0)) | linarith]).
   assert (e2 : (N / (P * Lk)) * / A = N / (P * A * Lk))
-    by (field_paths; repeat split; apply Rlt_Req_neq'; linarith).
+    by (cfield_paths; repeat split; apply Rlt_neq; linarith).
   assert (s2 : / (P * A * Lk) ≤ / (P * A * Ln))
     by (apply Rinv_le_contravar;
         [exact (Rmult_lt_0_compat _ _ (Rmult_lt_0_compat _ _ P0 A0) L0) |
@@ -159,7 +159,7 @@ Proof.
   assert (e2 : - (1 + 1) = - 1 + - 1) by cring_paths.
   rewrite e2, Rpower_plus, (Rpower_neg_one (iter_ln K y) ltac:(linarith)).
   change (iter_ln_prod (S K) y) with (iter_ln_prod K y * iter_ln K y).
-  field_paths. repeat split; apply Rlt_Req_neq'; linarith.
+  cfield_paths. repeat split; apply Rlt_neq; linarith.
 Qed.
 
 (** [Σ_{t<T} (n+1)/(∏_{r<k+n+1} ln∘ʳ y_t · ln∘ᵏ⁺ⁿ y_t) ≤ (n+1)/ln∘ᵏ⁺ⁿ a]

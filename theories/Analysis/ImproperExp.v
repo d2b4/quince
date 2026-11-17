@@ -17,11 +17,10 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations CRingTactic.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist Archimedean.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Dist Archimedean.
 From Quince.Analysis Require Import Exp ExpDerivative Continuity Derivatives ExtremeValue.
 From Quince.Analysis Require Import Integral IntegralContinuous FTC Improper.
-From Stdlib Require Import Setoid Morphisms Ring Field.
 Local Open Scope hierarchy_scope.
 
 (** * 1. The derivative and the integral over [[0, b]] *)
@@ -40,7 +39,7 @@ Lemma derivable_pt_lim_exp_decay_primitive (lam x : R) (hl : 0 < lam)
 Proof.
   refine (transport (derivable_pt_lim _ x) _
             (derivable_pt_lim_scal (- / lam) _ x _ (derivable_pt_lim_exp_decay lam x))).
-  field_lra.
+  cfield_lra.
 Qed.
 
 Example exp_decay_0 (lam : R) : exp_decay lam 0 = 1.
@@ -72,12 +71,12 @@ Section ExpDecay.
     pose proof (Rinv_pos d hd) as hid.
     assert (h1 : / d ≤ lam * b).
     { refine (Rle_rewrite_l (x := lam * (/ d / lam)) _ (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ hl) hb)).
-      field_lra. }
+      cfield_lra. }
     assert (h2 : / d < exp (lam * b)).
     { refine (Rle_lt_trans _ _ _ h1 (Rlt_le_trans _ _ _ _ (exp_ineq1_le (lam * b)))).
       refine (Rlt_rewrite_r (Rplus_comm _ _) (Rlt_plus_pos _ _ Rlt_0_1)). }
     unfold exp_decay. rewrite exp_Ropp.
-    refine (Rlt_rewrite_r _ (Rinv_lt_contravar _ _ hid h2)). field_lra.
+    refine (Rlt_rewrite_r _ (Rinv_lt_contravar _ _ hid h2)). cfield_lra.
   Qed.
 
   (** * 3. The improper integral *)
@@ -97,7 +96,7 @@ Section ExpDecay.
       - cring_paths.
       - exact (Rlt_le_incl _ _ (Rmult_lt_0_compat _ _ hil hpos)). }
     rewrite p.
-    refine (Rlt_rewrite_r (x := / lam * exp_decay lam b) (y := / lam * (eps * lam)) _ _); [field_lra |].
+    refine (Rlt_rewrite_r (x := / lam * exp_decay lam b) (y := / lam * (eps * lam)) _ _); [cfield_lra |].
     exact (Rmult_lt_compat_l _ _ _ hil (exp_decay_small lam _ b hl hd hb)).
   Qed.
 

@@ -16,8 +16,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import FinSets Operations Notations Orders CRingTactic.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities MinMax.
+From Quince.Hierarchy Require Import FinSets Operations Notations Orders CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Combinatorics Require Import ListSum.
 From Quince.Algebra Require Import Module FreeModule.
@@ -144,7 +144,7 @@ Section ContinuityVec.
     pose proof (dot_self_nonneg (V x)) as pdV. change (0 ≤ dV) in pdV.
     pose proof (Rle_0_sqr c) as pc.
     assert (cancel : forall q X : R, 0 < X -> X * (q / X) = q)
-      by (intros q X pX; field_paths; exact (Rlt_Req_neq' _ pX)).
+      by (intros q X pX; cfield_paths; exact (Rlt_neq _ pX)).
     assert (pV : 0 < dV + 1) by linarith. assert (pC : 0 < c * c + 1) by linarith.
     assert (q1 : 0 < eps / 6 / (dV + 1)) by (apply Rdiv_pos; [|exact pV]; linarith).
     assert (q2 : 0 < eps / 12 / (c * c + 1)) by (apply Rdiv_pos; [|exact pC]; linarith).

@@ -26,7 +26,7 @@
 From HoTT Require Import Basics Types Truncations.Core Truncations.Connectedness
   Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Completeness.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Completeness.
 From Quince.Numbers Require Import Linarith.
 From Quince.Combinatorics Require Import KFiniteTypes Countable Uncountable.
 From Quince.Analysis Require Import MonotoneConvergence.

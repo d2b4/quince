@@ -11,8 +11,8 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import Operations Notations CRingTactic.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Dist.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences Integral IntegralLinear ParamContinuity
   UniformConvergence.
@@ -45,7 +45,7 @@ Proof.
   refine (Rle_lt_trans _ _ _ K _).
   assert (Lt : b - a < b - a + 1) by (pose proof Rlt_0_1; linarith).
   pose proof (Rmult_lt_compat_l _ _ _ pe Lt) as Q.
-  assert (e : eps / (b - a + 1) * (b - a + 1) = eps) by field_lra.
+  assert (e : eps / (b - a + 1) * (b - a + 1) = eps) by cfield_lra.
   rewrite e in Q. exact Q.
 Qed.
 

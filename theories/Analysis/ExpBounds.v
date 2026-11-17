@@ -20,8 +20,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Operations Notations CRingTactic.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp ExpPolyDecay.
 
@@ -53,10 +53,10 @@ Proof.
   assert (k : forall y, 0 ≤ y -> y * y ≤ 4 * exp y).
   { intros y hy. pose proof (exp_ge_pow y 1 hy) as e. cbn in e.
     assert (q2 : y / (1 + (1 + 0)) * (y / (1 + (1 + 0)) * 1) = / 4 * (y * y)).
-    { field_paths. split; apply Rlt_Req_neq'; [apply Rmult_lt_0_compat; exact Rlt_0_2 | exact Rlt_0_2]. }
+    { cfield_paths. pose proof Rlt_0_1. repeat split; apply Rlt_neq; linarith. }
     rewrite q2 in e. pose proof (Rmult_le_compat_l 4 _ _ ltac:(linarith) e) as e2.
     assert (q3 : 4 * (/ 4 * (y * y)) = y * y).
-    { field_paths. apply Rlt_Req_neq'. apply Rmult_lt_0_compat; exact Rlt_0_2. }
+    { cfield_paths. pose proof Rlt_0_1. repeat split; apply Rlt_neq; linarith. }
     rewrite q3 in e2. exact e2. }
   pose proof (exp_pos t). pose proof (exp_pos (- t)).
   destruct (Rle_lt_dec 0 t) as [ht | ht].
@@ -169,7 +169,7 @@ Proof.
   pose proof (mul_exp_neg_le_one (- (lam * h))) as w. rewrite Ropp_involutive in w.
   pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ il) w) as w3.
   assert (q : / lam * (- (lam * h) * exp (lam * h)) = - (h * exp (lam * h))).
-  { field_paths. exact (Rlt_Req_neq' _ hl). }
+  { cfield_paths. exact (Rlt_neq _ hl). }
   assert (r : / lam * 1 = / lam) by cring_paths.
   rewrite q, r in w3. linarith.
 Qed.

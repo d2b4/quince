@@ -18,8 +18,8 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations CRingTactic.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Pow Sum.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Pow Sum.
 From Quince.Analysis Require Import TaylorPoly CauchyProduct ExpSeries.
 Local Open Scope hierarchy_scope.
 
@@ -47,7 +47,7 @@ Section Binomial.
     unfold exp_cc, cauchy_coef. rewrite <- sum_f_R0_scal.
     apply sum_eq. intros j _. change (S n - S j)%nat with (n - j)%nat.
     rewrite exp_term_S. pose proof (INR_S_pos j) as q.
-    field_paths. exact (Rlt_Req_neq' _ q).
+    cfield_paths. exact (Rlt_neq _ q).
   Qed.
 
   Lemma exp_cc_part_y (n : nat)
@@ -63,7 +63,7 @@ Section Binomial.
     unfold exp_cc, cauchy_coef. rewrite <- sum_f_R0_scal.
     apply sum_eq. intros k p. rewrite (nat_sub_succ_l n k p).
     rewrite exp_term_S. pose proof (INR_S_pos (n - k)%nat) as q.
-    field_paths. exact (Rlt_Req_neq' _ q).
+    cfield_paths. exact (Rlt_neq _ q).
   Qed.
 
   Lemma exp_cc_rec (n : nat) : INR (S n) * exp_cc (S n) = (x + y) * exp_cc n.
@@ -86,11 +86,11 @@ Section Binomial.
     induction n as [| n IH].
     - change (0 + exp_term x O * exp_term y O = exp_term (x + y) O).
       unfold exp_term, exp_coef. rewrite !Rfact_O, !pow_0.
-      field_paths. exact (Rlt_Req_neq' _ Rlt_0_1).
+      cfield_paths.
     - pose proof (INR_S_pos n) as q.
       pose proof (exp_cc_rec n) as e. rewrite IH in e.
       rewrite exp_term_S.
-      refine (_ @ ap (fun w => w / INR (S n)) e @ _); field_paths; exact (Rlt_Req_neq' _ q).
+      refine (_ @ ap (fun w => w / INR (S n)) e @ _); cfield_paths; exact (Rlt_neq _ q).
   Qed.
 
 End Binomial.

@@ -19,8 +19,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import Operations Notations CRingTactic.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Dist MinMax.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle Dist MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences FunctionLimits Continuity Derivatives.
 Local Open Scope hierarchy_scope.
@@ -30,8 +30,8 @@ Local Open Scope hierarchy_scope.
 Lemma Rdist_inv_mult (u v : R) (hu : u <> 0) (hv : v <> 0)
   : Rdist (/ u) (/ v) * (Rabs u * Rabs v) = Rdist u v.
 Proof.
-  unfold Rdist. rewrite <- !Rabs_mult, (Rabs_minus_sym u v). apply ap. field_paths.
-  exact (Logic.conj (neq_not_Req _ _ hv) (neq_not_Req _ _ hu)).
+  unfold Rdist. rewrite <- !Rabs_mult, (Rabs_minus_sym u v). apply ap. cfield_paths.
+  exact (hu, hv).
 Qed.
 
 (** Near a nonzero limit [l], [g] stays above [|l| / 2] in absolute
@@ -80,7 +80,7 @@ Lemma derivable_pt_lim_inv (g : R -> R) (x m : R) (hx : g x <> 0)
 Proof.
   intro Hg. pose proof (derivable_limit_shift g x m Hg) as Hs.
   refine (limit_value _ _ (- m * (/ g x * / g x)) _ _ _).
-  { field_paths. exact (neq_not_Req _ _ hx). }
+  { cfield_paths. exact hx. }
   refine (limit_near_ext (fun h => - ((g (x + h) - g x) / h) * (/ g (x + h) * / g x)) _ 0 _ _
             (limit_mult _ _ 0 _ _ (limit_opp _ 0 m Hg)
                (limit_mult _ _ 0 _ _ (limit_inv _ 0 _ hx Hs) (limit_const _ 0)))).
@@ -89,8 +89,8 @@ Proof.
   destruct H as [n hb].
   assert (hgh : g (x + h) <> 0)
     by (intro e; rewrite e, Rabs_R0 in hb; pose proof (Rabs_pos_lt _ hx); linarith).
-  field_paths.
-  exact (Logic.conj (neq_not_Req _ _ n) (Logic.conj (neq_not_Req _ _ hx) (neq_not_Req _ _ hgh))).
+  cfield_paths.
+  exact (n, (hgh, hx)).
 Qed.
 
 (** The quotient rule, by the product rule with [/ g]. *)
@@ -101,7 +101,7 @@ Proof.
   intros Hf Hg.
   refine (limit_value _ _ _ _ _ (derivable_pt_lim_mult f (fun y => / g y) x _ _ Hf
                                    (derivable_pt_lim_inv g x m hx Hg))).
-  field_paths. exact (neq_not_Req _ _ hx).
+  cfield_paths. exact hx.
 Qed.
 
 (** The derivative of [/ y] at [2] is [- 1 / 4]. *)

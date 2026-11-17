@@ -30,12 +30,11 @@
     docs/sources/licenses/FormalML.md. *)
 
 From HoTT Require Import Basics Truncations.Core Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations RangeSum CRingTactic.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Dist MinMax.
+From Quince.Hierarchy Require Import Operations Notations RangeSum CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle Dist MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences LimitAlgebra LimitOrder Series ProductDivergent
   DermanSacks PowLimit.
-From Stdlib Require Import Setoid Morphisms Ring Field.
 Local Open Scope hierarchy_scope.
 
 (** * 1. The step *)
@@ -56,7 +55,7 @@ Section Step.
         - rewrite (Rmax_right _ _ d) in ht. exact ht.
         - rewrite (Rmax_left _ _ (Rlt_le_incl _ _ d)) in ht. linarith. }
       refine (Rle_trans _ _ _ _ (Rmax_r _ _)).
-      assert (ia : / a * a = 1) by (field_paths; exact (Rlt_Req_neq' _ ha)).
+      assert (ia : / a * a = 1) by (cfield_paths; exact (Rlt_neq _ ha)).
       pose proof (Rlt_le_incl _ _ (Rinv_pos _ ha)) as ia0.
       destruct (Rle_lt_dec 0 t) as [s | s].
       + rewrite (Rabs_pos_eq _ s) in c, w.
@@ -67,7 +66,7 @@ Section Step.
         assert (e : y * 1 = y) by cring_paths. rewrite e. linarith.
       + rewrite (Rabs_left _ s) in c, w.
         assert (k : / a * t ≤ - (1 : R)).
-        { assert (e : - (1 : R) = / a * - a) by (field_paths; exact (Rlt_Req_neq' _ ha)).
+        { assert (e : - (1 : R) = / a * - a) by (cfield_paths; exact (Rlt_neq _ ha)).
           rewrite e. apply (Rmult_le_compat_l _ _ _ ia0). linarith. }
         rewrite (clamp_below _ _ _ k), (Rabs_left (t + y) ltac:(linarith)).
         assert (e : y * - (1 : R) = - y) by cring_paths. rewrite e. linarith.

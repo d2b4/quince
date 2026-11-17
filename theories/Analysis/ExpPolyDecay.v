@@ -17,8 +17,8 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Operations Notations CRingTactic.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Archimedean Pow MinMax.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Archimedean Pow MinMax.
 From Quince.Analysis Require Import Exp.
 Local Open Scope hierarchy_scope.
 
@@ -37,7 +37,7 @@ Proof.
   pose proof (INR_S_pos k) as p.
   pose proof (Rmult_le_pos _ _ hy (Rlt_le_incl _ _ (Rinv_pos _ p))) as q0.
   assert (e : exp y = pow (exp (y / INR (S k))) (S k)).
-  { refine (ap exp _ @ exp_nat_mult (S k) _). field_paths. exact (Rlt_Req_neq' _ p). }
+  { refine (ap exp _ @ exp_nat_mult (S k) _). cfield_paths. exact (Rlt_neq _ p). }
   rewrite e. refine (pow_incr _ _ _ q0 _).
   exact (Rle_trans _ _ _ (Rle_rewrite_r (Rplus_comm _ _) (Rle_plus_nonneg _ 1
            (Rlt_le_incl _ _ Rlt_0_1))) (exp_ineq1_le _)).
@@ -63,7 +63,7 @@ Section Decay.
     pose proof (pow_lt x k hx) as pk.
     assert (e : pow ((lam * x) / INR (S k)) (S k) = decay_rate * x * pow x k).
     { assert (e0 : lam * x / INR (S k) = lam / INR (S k) * x).
-      { field_paths. exact (Rlt_Req_neq' _ p). }
+      { cfield_paths. exact (Rlt_neq _ p). }
       rewrite e0, pow_mult_distrib, (pow_S x k). unfold decay_rate. cring_paths. }
     pose proof (exp_ge_pow (lam * x) k (Rlt_le_incl _ _ (Rmult_lt_0_compat _ _ hl hx))) as g.
     rewrite e in g.
@@ -71,7 +71,7 @@ Section Decay.
     rewrite exp_Ropp.
     refine (Rle_rewrite_r _ (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ pk)
               (Rinv_le_contravar _ _ dp' g))).
-    field_paths; repeat split; apply Rlt_Req_neq'; assumption.
+    cfield_paths; repeat split; apply Rlt_neq; assumption.
   Qed.
 
   Theorem poly_exp_decay (eps : R) (he : 0 < eps)
@@ -87,7 +87,7 @@ Section Decay.
     pose proof (Rlt_le_trans _ _ _ (Rlt_plus_pos _ 1 Rlt_0_1) hx) as hx'.
     refine (Rlt_rewrite_r _ (Rinv_lt_contravar _ _ (Rmult_lt_0_compat _ _ dp ide)
                                (Rmult_lt_compat_l _ _ _ dp hx'))).
-    pose proof Rlt_0_1 as one. field_paths; repeat split; apply Rlt_Req_neq'; assumption.
+    pose proof Rlt_0_1 as one. cfield_paths; repeat split; apply Rlt_neq; assumption.
   Qed.
 
   Corollary poly_plus_exp_decay (c : R) (hc : 0 ≤ c) (eps : R) (he : 0 < eps)
@@ -104,7 +104,7 @@ Section Decay.
       refine (Rmult_le_compat_r _ _ _ e0 (Rplus_le_compat_l _ _ _ _)).
       exact (Rle_rewrite_l (Rmult_1_r c) (Rmult_le_compat_l _ _ _ hc p1)).
     - refine (Rlt_rewrite_r _ (Rmult_lt_compat_l _ _ _ c1 (hB0 x (Rle_trans _ _ _ (Rmax_l _ _) hx)))).
-      field_paths. exact (Rlt_Req_neq' _ c1).
+      cfield_paths. exact (Rlt_neq _ c1).
   Qed.
 
 End Decay.

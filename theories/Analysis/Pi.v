@@ -22,8 +22,8 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import Operations Notations OrderedSquares CRingTactic.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Archimedean Abs AbsTriangle
+From Quince.Hierarchy Require Import Operations Notations OrderedSquares CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Archimedean Abs AbsTriangle
   Dist.
 From Quince.Analysis Require Import FunctionLimits Continuity Integral IntegralLinear
   LipschitzIntegrable.
@@ -48,14 +48,14 @@ Proof. exact (Rinv_pos _ (one_plus_sqr_pos x)). Qed.
 Lemma atan_density_le_1 (x : R) : atan_density x ≤ 1.
 Proof.
   refine (Rle_rewrite_r _ (Rinv_le_contravar _ _ Rlt_0_1 (one_plus_sqr_ge_1 x))).
-  field_paths. exact (Rlt_Req_neq' _ Rlt_0_1).
+  cfield_paths.
 Qed.
 
 Lemma atan_density_diff (y z : R)
   : atan_density y - atan_density z = (z - y) * (z + y) * (atan_density y * atan_density z).
 Proof.
   unfold atan_density. pose proof (one_plus_sqr_pos y) as py. pose proof (one_plus_sqr_pos z) as pz.
-  field_paths; repeat split; apply Rlt_Req_neq'; assumption.
+  cfield_paths; repeat split; apply Rlt_neq; assumption.
 Qed.
 
 Lemma atan_density_lipschitz : lipschitz_on atan_density 0 1 2.
@@ -93,8 +93,7 @@ Lemma RiemannInt_atan_density (pr : Riemann_integrable atan_density 0 1)
   : RiemannInt atan_density 0 1 pr = pi / 4.
 Proof.
   unfold pi. rewrite (RiemannInt_P_indep _ 0 1 pr atan_density_integrable).
-  pose proof (Rmult_lt_0_compat _ _ Rlt_0_2 Rlt_0_2) as p4.
-  field_paths. exact (Rlt_Req_neq' _ p4).
+  cfield_paths. exact (Rlt_neq _ Rlt_0_4).
 Qed.
 
 (** * 3. Bounds *)
@@ -112,7 +111,7 @@ Proof.
               atan_density_ge_half (fun y _ _ => atan_density_le_1 y)) as [l u].
   unfold pi. split.
   - refine (Rle_rewrite_l _ (Rmult_le_compat_l 4 _ _ _ l)).
-    + field_paths. exact (Rlt_Req_neq' _ Rlt_0_2).
+    + cfield_paths. exact (Rlt_neq _ Rlt_0_2).
     + exact (Rlt_le_incl _ _ Rlt_0_4).
   - refine (Rle_rewrite_r _ (Rmult_le_compat_l 4 _ _ _ u)).
     + cring_paths.
@@ -131,16 +130,14 @@ Lemma inv_dist_le (u v : R) (hu : 1 ≤ u) (hv : 1 ≤ v) : Rdist (/ u) (/ v) �
 Proof.
   pose proof (Rlt_le_trans _ _ _ Rlt_0_1 hu) as pu. pose proof (Rlt_le_trans _ _ _ Rlt_0_1 hv) as pv.
   assert (e : / u - / v = (v - u) * (/ u * / v)).
-  { field_paths; repeat split; apply Rlt_Req_neq'; assumption. }
+  { cfield_paths; repeat split; apply Rlt_neq; assumption. }
   pose proof (Rmult_lt_0_compat _ _ (Rinv_pos _ pu) (Rinv_pos _ pv)) as p.
   unfold Rdist. rewrite e, Rabs_mult, (Rabs_pos_eq _ (Rlt_le_incl _ _ p)), (Rabs_minus_sym v u).
   refine (Rle_rewrite_r (Rmult_1_r _) (Rmult_le_compat_l _ _ _ (Rabs_pos _) _)).
   refine (Rle_rewrite_r (Rmult_1_l 1) (mult_le_both _ _ _ _ (Rlt_le_incl _ _ (Rinv_pos _ pu))
             (Rlt_le_incl _ _ (Rinv_pos _ pv)) _ _)).
-  - refine (Rle_rewrite_r _ (Rinv_le_contravar _ _ Rlt_0_1 hu)). field_paths.
-    exact (Rlt_Req_neq' _ Rlt_0_1).
-  - refine (Rle_rewrite_r _ (Rinv_le_contravar _ _ Rlt_0_1 hv)). field_paths.
-    exact (Rlt_Req_neq' _ Rlt_0_1).
+  - refine (Rle_rewrite_r _ (Rinv_le_contravar _ _ Rlt_0_1 hu)). cfield_paths.
+  - refine (Rle_rewrite_r _ (Rinv_le_contravar _ _ Rlt_0_1 hv)). cfield_paths.
 Qed.
 
 Lemma continuity_atan_density (x0 : R) : continuity_pt atan_density x0.

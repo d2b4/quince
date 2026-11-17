@@ -35,12 +35,11 @@
     docs/sources/licenses/FormalML.md. *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations RangeSum.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist Sum.
+From Quince.Hierarchy Require Import Operations Notations RangeSum CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Dist Sum.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp Ln LnDerivative Sequences LimitAlgebra
   LimitOrder Series AbsoluteSeries SquareSums InfiniteProduct ProductLogSum.
-From Stdlib Require Import Setoid Morphisms Ring Field.
 Local Open Scope hierarchy_scope.
 
 (** * 1. The exponential below [1 - y] *)
@@ -50,7 +49,7 @@ Proof.
   assert (p : 0 < 1 - y) by linarith.
   pose proof (ln_ineq_lower (1 - y) p) as l.
   assert (e : 1 + 2 * y - / (1 - y) = y * (1 - 2 * y) * / (1 - y)).
-  { field_paths. exact (Rlt_Req_neq' _ p). }
+  { cfield_paths. exact (Rlt_neq _ p). }
   assert (q : 0 ≤ 1 - 2 * y) by linarith.
   pose proof (Rmult_le_pos _ _ (Rmult_le_pos _ _ h0 q) (Rlt_le_incl _ _ (Rinv_pos _ p))) as r.
   rewrite <- e in r.

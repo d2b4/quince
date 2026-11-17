@@ -18,8 +18,8 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types ExcludedMiddle.
-From Quince.Hierarchy Require Import List Operations Notations CRingTactic.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
+From Quince.Hierarchy Require Import List Operations Notations CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities.
 From Quince.Analysis Require Import TrigSeries TrigIdentities PolyFun.
 
 Local Open Scope hierarchy_scope.
@@ -66,7 +66,7 @@ Section Products.
     pose proof (snd (sin_cos_plus u v)) as p. pose proof (snd (sin_cos_plus u (- v))) as m.
     rewrite (fst (sin_cos_neg v)), (snd (sin_cos_neg v)) in m.
     change (u - v) with (u + - v). rewrite p, m.
-    field_paths. exact (Rlt_Req_neq' _ Rlt_0_2).
+    cfield_paths. exact (Rlt_neq _ Rlt_0_2).
   Qed.
 
   Lemma cosine_sum_scale (a k : R) (l : list (R * R)) (y : R)

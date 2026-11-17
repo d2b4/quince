@@ -19,10 +19,9 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import Operations Notations CRingTactic.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Pow Sum.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle Pow Sum.
 From Quince.Analysis Require Import Sequences Series Radius TaylorPoly ExpSeries.
-From Stdlib Require Import Setoid Morphisms Ring Field.
 
 Local Open Scope hierarchy_scope.
 
@@ -121,7 +120,7 @@ Qed.
 Theorem cos_0 : cos 0 = 1.
 Proof.
   refine (infinite_sum_unique _ _ _ (cos_sum 0) (ps_sum_at_0 cos_coef) @ _).
-  change (1 * / Rfact 0 = 1). rewrite Rfact_O. field_paths. exact (Rlt_Req_neq' _ Rlt_0_1).
+  change (1 * / Rfact 0 = 1). rewrite Rfact_O. cfield_paths.
 Qed.
 
 Theorem sin_0 : sin 0 = 0.

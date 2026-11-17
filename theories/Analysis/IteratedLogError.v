@@ -25,8 +25,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders DecField CRingTactic.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Archimedean.
+From Quince.Hierarchy Require Import Operations Notations Orders DecField CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Archimedean.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import IteratedLog IteratedLogStep.
 
@@ -63,9 +63,9 @@ Proof.
       by (apply Rmult_le_compat_r;
           [exact (Rlt_le_incl _ _ (Rinv_pos _ (Rmult_lt_0_compat _ _ P0 Q0))) | exact d]).
     assert (e1 : / P - / Q = (Q - P) * / (P * Q))
-      by (field_paths; split; [exact (Rlt_Req_neq' _ Q0) | exact (Rlt_Req_neq' _ P0)]).
+      by (cfield_paths; split; [exact (Rlt_neq _ P0) | exact (Rlt_neq _ Q0)]).
     assert (e2 : (c * P / x) * / (P * Q) = c * / (x * Q))
-      by (field_paths; repeat split; apply Rlt_Req_neq'; assumption).
+      by (cfield_paths; repeat split; apply Rlt_neq; assumption).
     assert (s2 : / (x * Q) ≤ / (x * x))
       by (apply Rinv_le_contravar; [exact (Rmult_lt_0_compat _ _ x0 x0) |
           apply Rmult_le_compat_l; linarith]).

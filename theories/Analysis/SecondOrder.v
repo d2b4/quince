@@ -28,8 +28,8 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import FinSets Operations Notations Orders
-  OrderedSquares CRingTactic.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist MinMax.
+  OrderedSquares CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Dist MinMax.
 From Quince.Combinatorics Require Import ListSum FiniteSumRing.
 From Quince.Algebra Require Import Module FreeModule Matrix MatrixRing.
 From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm Symmetric Semidefinite.
@@ -62,7 +62,7 @@ Proof.
   pose proof (sq_lt_of_abs_lt _ _ pa ht) as q.
   set (t := b / 2) in *.
   pose proof (Rmult_lt_compat_r _ _ _ pV1 q) as q1.
-  assert (e : a * (V + 1) = m) by (unfold a; field_paths; exact (Rlt_Req_neq' _ pV1)).
+  assert (e : a * (V + 1) = m) by (unfold a; cfield_paths; exact (Rlt_neq _ pV1)).
   rewrite e in q1.
   pose proof (Rmult_le_compat_l _ _ _ (Rle_0_sqr t)
                 (Rle_rewrite_l (Rplus_0_r V)
@@ -84,7 +84,7 @@ Proof.
   pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ pe)
                 (Rle_rewrite_l (Rplus_0_r V)
                    (Rplus_le_compat _ _ _ _ (Rle_refl V) (Rlt_le_incl _ _ Rlt_0_1)))) as k.
-  assert (k1 : e * (V + 1) = w) by (unfold e; field_paths; exact (Rlt_Req_neq' _ pV1)).
+  assert (k1 : e * (V + 1) = w) by (unfold e; cfield_paths; exact (Rlt_neq _ pV1)).
   rewrite k1 in k. clear h k1. clearbody e. linarith.
 Qed.
 
@@ -95,7 +95,7 @@ Proof.
   pose proof (Rle_abs (- (a - b - 0 - q / 2))) as k. rewrite Rabs_Ropp in k.
   pose proof (Rle_trans _ _ _ k h1) as k'. clear k h1.
   assert (e : c / 4 * N = (c * N) / 4).
-  { field_paths. apply Rlt_Req_neq'. exact (Rmult_lt_0_compat _ _ Rlt_0_2 Rlt_0_2). }
+  { cfield_paths. pose proof Rlt_0_1. repeat split; apply Rlt_neq; linarith. }
   rewrite e in k' |- *. set (P := c * N) in *. clearbody P. linarith.
 Qed.
 
@@ -107,7 +107,7 @@ Proof.
   pose proof (Rmult_lt_0_compat _ _ pt pt) as pT.
   refine (Rmult_le_reg_r _ _ (t * t) pT _).
   assert (e1 : (q / 2 + e * V) * (t * t) = t * (t * q) / 2 + e * (t * (t * V))).
-  { field_paths. exact (Rlt_Req_neq' _ Rlt_0_2). }
+  { cfield_paths. exact (Rlt_neq _ Rlt_0_2). }
   assert (e0 : 0 * (t * t) = 0) by cring_paths.
   rewrite e1, e0. clear e1 e0 pT pt.
   set (P := t * (t * q) / 2) in *. set (Q := e * (t * (t * V))) in *.

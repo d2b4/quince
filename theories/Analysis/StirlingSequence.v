@@ -24,12 +24,11 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Orders Field CRingTactic.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Pow Completeness.
+From Quince.Hierarchy Require Import Operations Notations Orders Field CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Pow Completeness.
 From Quince.Analysis Require Import Exp Ln Sqrt TaylorPoly Sequences LimitAlgebra LimitOrder
   MonotoneConvergence Continuity ExpDerivative LnRatioBounds.
 From Quince.Numbers Require Import Linarith.
-From Stdlib Require Import Setoid Morphisms Ring Field.
 Local Open Scope hierarchy_scope.
 
 (** * 1. The sequence and its step *)
@@ -54,12 +53,12 @@ Lemma stirling_log_step (n : nat)
 Proof.
   unfold stirling_log. pose proof (INR_S_pos n) as hm.
   assert (e1 : INR (S (S n)) = INR (S n) * (1 + / INR (S n))).
-  { change (INR (S (S n))) with (1 + INR (S n)). field_paths. exact (Rlt_Req_neq' _ hm). }
+  { change (INR (S (S n))) with (1 + INR (S n)). cfield_paths. exact (Rlt_neq _ hm). }
   set (m := INR (S n)) in *.
   assert (h1 : 0 < 1 + / m) by (pose proof (Rinv_pos _ hm); linarith).
   rewrite (Rfact_S (S n)), e1, (ln_mult _ _ (Rmult_lt_0_compat _ _ hm h1) (Rfact_pos (S n))),
     (ln_mult _ _ hm h1).
-  field_paths. split; [exact (Rlt_Req_neq' _ Rlt_0_2) | exact (Rlt_Req_neq' _ hm)].
+  cfield_paths. split; [exact (Rlt_neq _ Rlt_0_2) | exact (Rlt_neq _ hm)].
 Qed.
 
 Lemma stirling_ratio_exp (n : nat) : stirling_ratio n = exp (stirling_log n).
@@ -74,7 +73,7 @@ Proof.
   rewrite (ln_div _ _ hf hd),
     (ln_mult _ _ (Rmult_lt_0_compat _ _ hp (exp_pos _)) (sqrt_lt_pos _ hm)),
     (ln_mult _ _ hp (exp_pos _)), (ln_pow _ _ hm), ln_exp, (ln_sqrt _ hm).
-  unfold stirling_log. field_paths. exact (Rlt_Req_neq' _ Rlt_0_2).
+  unfold stirling_log. cfield_paths. exact (Rlt_neq _ Rlt_0_2).
 Qed.
 
 (** * 2. Monotone and bounded *)
@@ -109,9 +108,8 @@ Section Bounds.
     (* The gap is [5 / (12 m (m + 1))]. *)
     assert (e : / 2 * (/ m - / (1 + m)) - (/ (12 * m) - / (12 * (m + 1)))
                 = 5 * / (12 * m * (m + 1))).
-    { field_paths. assert (h223 : (0 : R) < 2 * (2 * 3)) by linarith.
-      split; [exact (Rlt_Req_neq' _ hm1) | split; [exact (Rlt_Req_neq' _ hm) | split;
-        [exact (Rlt_Req_neq' _ h223) | exact (Rlt_Req_neq' _ Rlt_0_2)]]]. }
+    { cfield_paths. pose proof Rlt_0_1.
+      repeat split; apply Rlt_neq; first [assumption | linarith]. }
     assert (hp : 0 ≤ 5 * / (12 * m * (m + 1))).
     { assert (h5 : (0 : R) ≤ 5) by linarith.
       exact (Rmult_le_pos _ _ h5 (Rlt_le_incl _ _ (Rinv_pos _
@@ -127,7 +125,7 @@ Section Bounds.
     cbv beta in h. rewrite stirling_log_0 in h.
     pose proof (Rinv_pos _ (INR_S_pos n)).
     assert (e : / INR 1 = 1)
-      by (simpl; rewrite Rplus_0_r; field_paths; exact (Rlt_Req_neq' _ Rlt_0_1)).
+      by (simpl; rewrite Rplus_0_r; cfield_paths; exact (Rlt_neq _ Rlt_0_1)).
     rewrite e in h. linarith.
   Qed.
 

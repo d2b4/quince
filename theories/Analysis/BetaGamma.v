@@ -28,8 +28,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Orders CRingTactic.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
+From Quince.Hierarchy Require Import Operations Notations Orders CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities.
 From Quince.Analysis Require Import Exp Ln Rpower Sqrt ImproperLeft GammaReal GammaConvex
   GammaHalf ConvexSet BohrMollerup BetaReal BetaRecurrence Pi.
 From Quince.Numbers Require Import Linarith.
@@ -89,7 +89,7 @@ Section BetaGamma.
                 + C * (a * (beta_head y x1 hy).1 + b * (beta_head y x2 hy).1) = C * (a * A + b * B))
       by (unfold A, B, beta; cring_paths).
     assert (e' : C * (a * A + b * B) = C).
-    { unfold a, b. field_paths. split; apply Rlt_Req_neq'; assumption. }
+    { unfold a, b. cfield_paths. split; apply Rlt_neq; assumption. }
     unfold beta at 1. rewrite <- e', <- e. clearbody A B C a b z. clear e e'.
     linarith.
   Qed.
@@ -136,7 +136,7 @@ Section BetaGamma.
     assert (e : x + 1 + y = (x + y) + 1) by cring_paths.
     rewrite e.
     rewrite (gamma_ext_succ (x + y) ltac:(linarith)).
-    field_paths. split; apply Rlt_Req_neq'; [exact (gamma_pos y hy) | linarith].
+    cfield_paths. split; apply Rlt_neq; [linarith | exact (gamma_pos y hy)].
   Qed.
 
   Lemma beta_gamma_ratio_one (y : R) (hy : 0 < y) : beta_gamma_ratio y hy 1 = 1.
@@ -145,7 +145,7 @@ Section BetaGamma.
     assert (e : 1 + y = y + 1) by cring_paths.
     rewrite e.
     rewrite (gamma_ext_succ y hy), (gamma_ext_eq y hy).
-    field_paths. split; apply Rlt_Req_neq'; [exact (gamma_pos y hy) | exact hy].
+    cfield_paths. split; apply Rlt_neq; [exact hy | exact (gamma_pos y hy)].
   Qed.
 
   Lemma beta_gamma_ratio_log_convex (y : R) (hy : 0 < y) (x1 x2 lam : R) (hx1 : 0 < x1)
@@ -198,7 +198,7 @@ Section BetaGamma.
                   (beta_gamma_ratio_succ y hy) (beta_gamma_ratio_one y hy) x hx) as e.
     rewrite (beta_gamma_ratio_eq y hy x hx), (gamma_ext_eq _ hxy) in e.
     rewrite <- e.
-    field_paths. split; apply Rlt_Req_neq'; [exact (gamma_pos _ hxy) | exact (gamma_pos y hy)].
+    cfield_paths. split; apply Rlt_neq; [exact (gamma_pos y hy) | exact (gamma_pos _ hxy)].
   Qed.
 
   (** [B (1/2, 1/2) = Γ (1/2)² / Γ 1 = π]. *)
@@ -208,7 +208,7 @@ Section BetaGamma.
     rewrite (beta_gamma _ _ h h h1), (gamma_half h).
     assert (e : / 2 + / 2 = (1 : R)) by (pose proof one_minus_half; linarith).
     rewrite <- (gamma_ext_eq _ h1), e, gamma_ext_one, (sqrt_sqrt pi (Rlt_le_incl _ _ pi_pos)).
-    field_paths. apply Rlt_Req_neq'. exact Rlt_0_1.
+    cfield_paths.
   Qed.
 
 End BetaGamma.

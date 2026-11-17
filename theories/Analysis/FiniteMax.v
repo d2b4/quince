@@ -23,7 +23,7 @@
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets Operations Notations Monoid.
 From Quince.Combinatorics Require Import FiniteTypes ListSum FiniteSum.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities MinMax.
+From Quince.Reals Require Import Axioms Derived Order Inequalities MinMax.
 Local Open Scope hierarchy_scope.
 
 (** * 1. The monoid of non-negative reals under the maximum *)

@@ -23,8 +23,8 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Operations Notations CRingTactic.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Archimedean.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Archimedean.
 From Quince.Analysis Require Import Continuity ExtremeValue IntermediateValue Radius PowerSeries
   ExpSeries ExpModel.
 Local Open Scope hierarchy_scope.
@@ -51,7 +51,7 @@ Lemma exps_opp (x : R) : exps (- x) = / exps x.
 Proof.
   pose proof (exps_pos x) as p.
   refine (_ @ ap (mult (/ exps x)) (exps_mult_opp x) @ Rmult_1_r _).
-  field_paths. exact (Rlt_Req_neq' _ p).
+  cfield_paths. exact (Rlt_neq _ p).
 Qed.
 
 Lemma exps_increasing (x y : R) : x < y -> exps x < exps y.
@@ -95,7 +95,7 @@ Proof.
   pose proof (Rinv_pos x hx) as i0.
   rewrite exps_opp.
   refine (Rle_rewrite_r _ (Rinv_le_contravar _ _ i0 (exps_upper (/ x)))).
-  pose proof Rlt_0_1 as one. field_paths; repeat split; apply Rlt_Req_neq'; assumption.
+  pose proof Rlt_0_1 as one. cfield_paths; repeat split; apply Rlt_neq; assumption.
 Qed.
 
 Definition ln_spec (x : R) (hx : 0 < x)

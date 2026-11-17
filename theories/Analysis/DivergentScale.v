@@ -34,11 +34,10 @@
     docs/sources/licenses/FormalML.md. *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Ring RangeSum CRingTactic.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist MinMax Archimedean.
+From Quince.Hierarchy Require Import Operations Notations Ring RangeSum CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Dist MinMax Archimedean.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences LimitAlgebra LimitOrder Series ProductDivergent.
-From Stdlib Require Import Setoid Morphisms Ring Field.
 Local Open Scope hierarchy_scope.
 
 (** * 1. A factor keeping a divergent series divergent *)
@@ -64,7 +63,7 @@ Section Scale.
     assert (c : / eps < 1 + G (S n)) by linarith.
     pose proof (Rinv_lt_contravar _ _ ie c) as d. unfold scale.
     assert (e2 : / / eps = eps)
-      by (field_paths; exact (Logic.conj (Rlt_Req_neq' _ he) (Rlt_Req_neq' _ Rlt_0_1))).
+      by (cfield_paths; exact (Rlt_neq _ he)).
     rewrite e2 in d. exact d.
   Qed.
 
@@ -113,7 +112,7 @@ Section Scale.
         pose proof (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ (Rinv_pos _ qp)) k) as k2.
         assert (two : (0 : R) < 1 + 1) by linarith.
         assert (e : q * / 2 * / q = / 2)
-          by (field_paths; exact (Logic.conj (Rlt_Req_neq' _ two) (Rlt_Req_neq' _ qp))).
+          by (cfield_paths; exact (Rlt_neq _ two, Rlt_neq _ qp)).
         rewrite e in k2. change (INR (S j)) with (1 + INR j). subst H. linarith. }
     intros M. pose proof (archimedes (2 * M)) as w. strip_truncations. destruct w as [j hj].
     pose proof (unb j) as w. strip_truncations. destruct w as [n hn].

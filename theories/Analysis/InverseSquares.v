@@ -11,11 +11,10 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders CRingTactic.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Sum.
+From Quince.Hierarchy Require Import Operations Notations Orders CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Sum.
 From Quince.Analysis Require Import Sequences LimitAlgebra LimitOrder Series AbsoluteSeries.
 From Quince.Numbers Require Import Linarith.
-From Stdlib Require Import Setoid Morphisms Ring Field.
 Local Open Scope hierarchy_scope.
 
 Lemma telescope_sum (n : nat)
@@ -23,8 +22,8 @@ Lemma telescope_sum (n : nat)
 Proof.
   induction n as [| n IH].
   - change (0 + (/ INR 1 - / INR 2) = 1 - / INR 2).
-    assert (e : INR 1 = 1) by (cbn; cring_paths). rewrite e. field_paths.
-    split; [exact (Rlt_Req_neq' _ (INR_S_pos 1)) | exact (Rlt_Req_neq' _ Rlt_0_1)].
+    assert (e : INR 1 = 1) by (cbn; cring_paths). rewrite e. cfield_paths.
+    exact (Rlt_neq _ (INR_S_pos 1)).
   - change (sum_f_R0 (fun k => / INR k.+1 - / INR k.+2) n + (/ INR n.+2 - / INR n.+3)
             = 1 - / INR n.+3).
     rewrite IH. cring_paths.
@@ -38,7 +37,7 @@ Proof.
   assert (a1 : 1 ≤ a) by (unfold a; change (1 ≤ 1 + INR k); pose proof (INR_nonneg k); linarith).
   (* the difference is [(a - 1) / (a² (1 + a))] *)
   assert (e : 2 * (/ a - / (1 + a)) - / (a * a) = (a - 1) * / (a * a * (1 + a))).
-  { field_paths. split; refine (Rlt_Req_neq' _ _); [change (0 < 1 + a); linarith | exact pa]. }
+  { cfield_paths. split; refine (Rlt_neq _ _); [exact pa | change (0 < 1 + a); linarith]. }
   assert (q : 0 ≤ (a - 1) * / (a * a * (1 + a))).
   { refine (Rmult_le_pos _ _ _ (Rlt_le_incl _ _ (Rinv_pos _ _))); [linarith |].
     refine (Rmult_lt_0_compat _ _ (Rmult_lt_0_compat _ _ pa pa) _). linarith. }

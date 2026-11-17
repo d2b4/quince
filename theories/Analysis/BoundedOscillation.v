@@ -17,7 +17,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Derived Ring Order Completeness.
+From Quince.Reals Require Import Axioms Derived Order Completeness.
 From Quince.Numbers Require Import Linarith.
 
 Local Open Scope hierarchy_scope.

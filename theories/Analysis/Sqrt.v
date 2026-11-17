@@ -19,11 +19,10 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Operations Notations CRingTactic.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp Ln.
-From Stdlib Require Import Setoid Morphisms Ring Field.
 Local Open Scope hierarchy_scope.
 
 Definition sqrt (x : R) : R :=
@@ -52,7 +51,7 @@ Lemma sqrt_sqrt (x : R) : 0 ≤ x -> sqrt x * sqrt x = x.
 Proof.
   intro Hx. unfold sqrt. destruct (Rlt_trichotomy 0 x) as [[H | H] | H].
   - refine ((exp_plus _ _)^ @ ap exp _ @ exp_ln x H).
-    pose proof Rlt_0_2. field_lra.
+    pose proof Rlt_0_2. cfield_lra.
   - destruct H. cring_paths.
   - exact (Empty_rec (Rlt_not_le x 0 H Hx)).
 Qed.
@@ -88,7 +87,7 @@ Lemma sqrt_mult (x y : R) : 0 < x -> 0 < y -> sqrt (x * y) = sqrt x * sqrt y.
 Proof.
   intros Hx Hy. rewrite (sqrt_exp_ln _ (Rmult_lt_0_compat _ _ Hx Hy)), (sqrt_exp_ln x Hx),
     (sqrt_exp_ln y Hy), <- exp_plus, (ln_mult x y Hx Hy).
-  apply ap. pose proof Rlt_0_2. field_lra.
+  apply ap. pose proof Rlt_0_2. cfield_lra.
 Qed.
 
 Lemma inv_sqrt_pos (y : R) (hy : 0 < y) : 0 < / sqrt y.
@@ -97,7 +96,7 @@ Proof. exact (Rinv_pos _ (sqrt_lt_pos y hy)). Qed.
 Lemma inv_sqrt_mul (y : R) (hy : 0 < y) : / sqrt y * / sqrt y = / y.
 Proof.
   pose proof (sqrt_lt_pos y hy) as s.
-  refine (_ @ ap (fun u => / u) (sqrt_sqrt y (Rlt_le_incl _ _ hy))). field_lra.
+  refine (_ @ ap (fun u => / u) (sqrt_sqrt y (Rlt_le_incl _ _ hy))). cfield_lra.
 Qed.
 
 (** * The order: monotone, the only non-negative root *)

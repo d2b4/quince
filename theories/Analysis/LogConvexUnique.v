@@ -30,8 +30,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders CRingTactic.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Archimedean.
+From Quince.Hierarchy Require Import Operations Notations Orders CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Archimedean.
 From Quince.Analysis Require Import Exp Ln ConvexFunction.
 From Quince.Numbers Require Import Linarith.
 
@@ -79,7 +79,7 @@ Proof.
   pose proof (ln_le_sub1 ((N + x) / N) (Rdiv_pos _ _ hNx hN)) as d1.
   rewrite (ln_div _ _ hNx hN) in d1.
   assert (e : (N + x) / N - 1 = x * / N).
-  { field_paths. exact (Rlt_Req_neq' _ hN). }
+  { cfield_paths. exact (Rlt_neq _ hN). }
   rewrite e in d1.
   pose proof (Rmult_le_compat_r (/ N) x 1 (Rlt_le_incl _ _ (Rinv_pos N hN)) hx1) as d2.
   pose proof (Rmult_le_pos x (ln (N + x) - ln N) (Rlt_le_incl _ _ hx) ltac:(linarith)) as d3.

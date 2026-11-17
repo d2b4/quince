@@ -18,8 +18,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics ExcludedMiddle.
-From Quince.Hierarchy Require Import Notations CRingTactic.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
+From Quince.Hierarchy Require Import Notations CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities.
 From Quince.Analysis Require Import Rpower GammaReal RisingProduct GaussFormula GammaNegative
   Sequences LimitAlgebra LimitOrder.
 From Quince.Numbers Require Import Linarith.
@@ -46,16 +46,16 @@ Section GaussFormulaAll.
     pose proof (rising_neq (x + 1) (gamma_regular_succ x h) (S k)) as hr.
     pose proof (gamma_regular_neq (x + 1) (gamma_regular_succ x h) (S k)) as hD.
     pose proof (gamma_regular_neq x h 0) as hx. cbn [INR] in hx. rewrite Rplus_0_r in hx.
-    field_paths.
-    repeat split; first [ exact (neq_not_Req _ _ hD) | exact (neq_not_Req _ _ hr)
-                        | exact (Rlt_Req_neq' _ hN) | exact (neq_not_Req _ _ hx) ].
+    cfield_paths.
+    repeat split; first [ exact hD | exact hr
+                        | exact (Rlt_neq _ hN) | exact hx ].
   Qed.
 
   Lemma cv_ratio_inv (x : R)
     : Un_cv (fun k => (x + INR (S k) + 1) / INR (S k)) 1.
   Proof.
     refine (Un_cv_ext (fun k => 1 + (x + 1) * / INR (S k)) _ _ _ _).
-    - intro k. pose proof (INR_S_pos k) as hN. field_paths. exact (Rlt_Req_neq' _ hN).
+    - intro k. pose proof (INR_S_pos k) as hN. cfield_paths. exact (Rlt_neq _ hN).
     - assert (e : (1 : R) = 1 + (x + 1) * 0) by cring_paths.
       refine (transport (Un_cv _) e^ _).
       exact (CV_plus (fun _ => 1) _ 1 _ (Un_cv_const 1) (CV_scal _ _ _ Un_cv_inv_INR)).
@@ -73,7 +73,7 @@ Section GaussFormulaAll.
       refine (Un_cv_ext _ _ _ (fun k => (gauss_seq_pred x h k)^) _).
       pose proof (gamma_regular_neq x h 0) as hx. cbn [INR] in hx. rewrite Rplus_0_r in hx.
       assert (e : gamma_all x = / x * (x * gamma_all x * 1))
-        by (field_paths; exact (neq_not_Req _ _ hx)).
+        by (cfield_paths; exact hx).
       refine (transport (Un_cv _) e^ _).
       exact (CV_scal _ _ _ (CV_mult _ _ _ _ (Un_cv_shift_S _ _ c) (cv_ratio_inv x))).
   Qed.

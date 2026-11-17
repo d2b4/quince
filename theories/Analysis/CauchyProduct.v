@@ -21,8 +21,8 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations RangeSum CRingTactic.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Dist Sum.
+From Quince.Hierarchy Require Import Operations Notations RangeSum CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle Dist Sum.
 From Quince.Analysis Require Import Sequences LimitAlgebra CauchyComplete Series
   AbsoluteSeries.
 From Quince.Numbers Require Import Linarith.
@@ -116,7 +116,7 @@ Section Product.
       + rewrite <- scal_sum.
         refine (Rle_rewrite_r _ (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ (Rdiv_pos _ _ he2 P0))
                                    (Rle_trans _ _ _ (Rle_abs _) (hP M)))).
-        unfold e2. field_paths. split; [exact (Rlt_Req_neq' _ Rlt_0_2) | exact (Rlt_Req_neq' _ P0)].
+        unfold e2. cfield_paths. split; [exact (Rlt_neq _ Rlt_0_2) | exact (Rlt_neq _ P0)].
     - refine (Rle_lt_trans _ _ _ (Rabs_sum_range_le _ (n - M)%nat) _).
       refine (Rle_lt_trans _ _ _ (sum_range_le _ (fun i => Rabs (a (S (M + i))) * (2 * K))
                                     (n - M)%nat (fun i _ => _)) _).
@@ -134,7 +134,7 @@ Section Product.
           refine (Rle_rewrite_r _ (Rle_abs (block_sum (fun i => Rabs (a i)) M (n - M)%nat))).
           apply ap. cring_paths. }
         refine (Rlt_rewrite_r _ (Rmult_lt_compat_r _ _ _ K2 bl)).
-        unfold e2. field_paths. split; [exact (Rlt_Req_neq' _ Rlt_0_2) | exact (Rlt_Req_neq' _ K0)].
+        unfold e2. cfield_paths. split; [exact (Rlt_neq _ Rlt_0_2) | exact (Rlt_neq _ K0)].
   Qed.
 
   Theorem cauchy_product : infinite_sum cauchy_coef (A * B).

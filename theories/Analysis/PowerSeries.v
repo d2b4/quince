@@ -22,8 +22,8 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Pow Sum.
+From Quince.Hierarchy Require Import Operations Notations CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle Pow Sum.
 From Quince.Analysis Require Import Sequences Series FunctionLimits Continuity Derivatives
   CauchyComplete AbsoluteSeries RatioTest Radius UniformConvergence UniformDerivative
   PowerSeriesTerms.
@@ -79,7 +79,7 @@ Section PowerSeries.
     { exact (Rdiv_pos _ _ (Rle_lt_trans _ _ _ (Rabs_pos x) hxr) rpos). }
     assert (q1 : rho / r < 1).
     { refine (Rlt_rewrite_r _ (Rmult_lt_compat_r _ _ _ (Rinv_pos _ rpos) hrr)).
-      field_paths. exact (Rlt_Req_neq' _ rpos). }
+      cfield_paths. exact (Rlt_neq _ rpos). }
     destruct (sum_n_geometric _ q0 q1) as [s hs].
     exact (M / r * s; infinite_sum_scal _ _ _ hs).
   Qed.
