@@ -211,6 +211,138 @@ found by `git grep` at `f34319d0`); the row's third clause is stale.
 `Admitted` unless a proof is shown, in a scratch file outside the
 repository.
 
+## Exponentials and cartesian closed categories (b)
+
+**Statements.** Following Abramsky and Tzevelekos, arXiv 1102.1313v1.
+
+- F1. Exercise 76, p. 55: `C` has exponentials if and only if, for all
+  objects `A`, `B`, there is an object `B^A` and, for every `C`, a bijection
+  `θ_C : C(C × A, B) ≅ C(C, B^A)` natural in `C`.
+- The notion F1 refers to is on the previous page. Definition 74, p. 54: `C`
+  with binary products has exponentials if for all `A`, `B` there are `B^A`
+  and `ev_{A,B} : B^A × A → B` such that every `g : C × A → B` factors as
+  `ev_{A,B} ∘ (Λ(g) × id_A)` for a unique `Λ(g) : C → B^A`. The paragraph after
+  it (p. 54) gives the adjoint form and recovers the evaluation as
+  `ev_{A,B} := Λ^{-1}(id_{B^A})`, which is the evaluation F1 (⇐) uses.
+
+Departures, on purpose. (D1) Composition is diagrammatic, so naturality of
+`θ` in `C` reads: for `g : D → C` and `f : C × A → B`,
+`cat_comp g (θ_C f) = θ_D (cat_comp (g × 1) f)`. (D2) The product is a fixed
+choice `P : BinProducts C`, and `C × A` is `prod_ob P c a`, the `- × A` form of
+`Categories/Exponential`. (D3) F1 is stated as a logical equivalence between
+`Exponentials P` and the type of objects with natural bijections, not as an
+equivalence of types. (D4) The exercise's quantifiers are read with `B^A`
+chosen before `C`; see "Faults in the source".
+
+**Route.**
+
+1. From an exponential `E`, `θ_c` is `exp_lam E`, with inverse
+   `h ↦ (h × 1) · ev`; the two round trips are `exp_eta` and `exp_beta` (L1).
+   Naturality is `exp_lam_natural` (L2). This is F1 (⇒).
+2. Given `e` and a natural `θ`, set `ev := θ_e^{-1}(1_e)`. Naturality at
+   `g := h` and `f := ev`, then `θ_e(ev) = 1_e`, gives
+   `θ_c((h × 1) · ev) = h` for every `h : c → e`.
+3. By step 2, `(h × 1) · ev = f` holds exactly when `θ_c^{-1}(h) = f`, so the
+   type of factorisations of `f` is equivalent to the fibre of the equivalence
+   `θ_c^{-1}` over `f`, and is contractible (L3). The curried map of the
+   resulting exponential is `θ_c` (L4).
+4. L5 packages steps 1 to 3 as F1.
+
+**Lemmas in build order.** In a section with
+`{C : PreCategory} (P : BinProducts C)`.
+
+L1. The currying of an exponential is an equivalence of hom-types (proved in
+a scratch file).
+
+```coq
+Definition exp_hom_equiv {a b : C} (E : Exponential P a b) (c : C)
+  : hom (prod_ob P c a) b <~> hom c (exp_ob E)
+  := equiv_adjointify (exp_lam E) (fun h => cat_comp (bp_map P h (cat_id a)) (exp_eval E))
+       (exp_eta E) (exp_beta E).
+```
+
+L2. Naturality in `c`, as in D1, and that L1 has it (proved in a line).
+
+```coq
+Definition IsCurryNatural {a b e : C}
+  (theta : forall c : C, hom (prod_ob P c a) b <~> hom c e) : Type
+  := forall (c d : C) (g : hom d c) (f : hom (prod_ob P c a) b),
+     cat_comp g (theta c f) = theta d (cat_comp (bp_map P g (cat_id a)) f).
+
+Lemma exp_hom_equiv_natural {a b : C} (E : Exponential P a b)
+  : IsCurryNatural (exp_hom_equiv E).
+Proof. intros c d g f. exact (exp_lam_natural E g f). Qed.
+```
+
+L3. A natural bijection makes `θ_e^{-1}(1_e)` an evaluation; L4, its currying
+is `θ`.
+
+```coq
+Lemma isexponential_hom_equiv {a b e : C}
+  (theta : forall c : C, hom (prod_ob P c a) b <~> hom c e) (nat : IsCurryNatural theta)
+  : IsExponential P (e := e) ((theta e)^-1 (cat_id e)).
+
+Definition exponential_of_hom_equiv {a b e : C}
+  (theta : forall c : C, hom (prod_ob P c a) b <~> hom c e) (nat : IsCurryNatural theta)
+  : Exponential P a b
+  := Build_Exponential P a b e _ (isexponential_hom_equiv theta nat).
+
+Lemma exp_lam_of_hom_equiv {a b e : C}
+  (theta : forall c : C, hom (prod_ob P c a) b <~> hom c e) (nat : IsCurryNatural theta)
+  (c : C) (f : hom (prod_ob P c a) b)
+  : exp_lam (exponential_of_hom_equiv theta nat) f = theta c f.
+```
+
+L5. F1 (proved in a scratch file from L1 to L3).
+
+```coq
+Theorem exponentials_iff_hom_equiv
+  : Exponentials P
+    <-> (forall a b : C, {e : C & {theta : forall c : C, hom (prod_ob P c a) b <~> hom c e
+                                   & IsCurryNatural theta}}).
+```
+
+Test, a computation in a scratch file: over sets, L1 is currying.
+
+```coq
+Example exp_hom_equiv_hset `{Funext} (A B c : HSet) (f : c * A -> B) (x : c) (y : A)
+  : exp_hom_equiv binproducts_hset (exponential_hset A B) c f x y = f (x, y) := idpath.
+```
+
+Tested by hand: over sets with `θ_c f = curry f`, step 2's `θ_e^{-1}(1_e)` is
+`(h, x) ↦ h x`, which is `CartesianClosed`'s `eval_hset`.
+
+**Already in Quince.** `Categories/Exponential`: `BinProducts`, `prod_ob`,
+`bp_map`, `IsExponential` (contractible factorisations
+`cat_comp (bp_map h (cat_id a)) ev = f`), the record `Exponential`, `exp_lam`,
+`exp_beta`, `exp_unique`, `exp_eta`, `exp_lam_natural`.
+`Categories/CartesianClosed`: `Exponentials` (an exponential of every pair),
+`exp_adjunction` and `exponential_of_adjunction` (the adjoint form of the
+paragraph after Definition 74), `exponential_hset`. The row's "one way" is
+there as the row says; what is missing is the equivalence L1, the predicate
+L2, and the converse L3 to L5.
+
+**Obstacles.** None classical. `IsCurryNatural` is a proposition only because
+hom-types are sets; nothing needs that. Keep `P` explicit: `exp_ob` and
+`exp_lam` take it implicitly through `E`.
+
+**Split.** One session.
+
+- (b): L1 to L5 in `Categories/ExponentialHom.v`. Abramsky and Tzevelekos,
+  Definition 74 and the paragraph after it, p. 54; Exercise 76, p. 55.
+
+**Faults in the source.** A loose quantifier, checked on the rendered page.
+Exercise 76, p. 55, quantifies over all three objects `A`, `B`, `C` first and
+then asks for an object `B^A` and a bijection `θ_C`; read literally, `B^A` may
+depend on `C`, while naturality in `C` only makes sense for one `B^A`. The
+corrected form is F1 as stated above: `B^A` chosen for `A` and `B`, then `θ_C`
+for every `C`.
+
+**Checked against.** Abramsky and Tzevelekos, pp. 54–55 (rendered pages).
+The Quince declarations named were found by `git grep` at `a2c0a23c`; the
+statements typecheck at `f34319d0`, with their proofs `Admitted` unless a
+proof is shown, in a scratch file outside the repository.
+
 ## Monoidal categories (b2)
 
 A short section: each statement has a complete UniMath proof by cancelling
@@ -1108,3 +1240,684 @@ builds a left short exact sequence from an equalizer (F6).
 The Quince declarations named were found by `git grep` at `a2c0a23c`; the
 statements typecheck at `f34319d0`, with their proofs `Admitted` unless a
 proof is shown, in a scratch file outside the repository.
+
+## Adjoint functor theorems (a2)
+
+A short section: the proof is the dual of `Categories/Continuity`'s
+`right_adjoint_preserves_limit`, and a full proof of L3 closed in the
+scratch file in eight lines.
+
+**Statements.**
+
+- F1. Leinster, Theorem 6.3.1, p. 158: for an adjunction `F ⊣ G`, `F`
+  preserves colimits (and `G` preserves limits, present). Leinster proves the
+  limit half through representables and gets this half by duality.
+- Preservation is Definition 5.3.1, p. 136, for limits; the same page says
+  the terminology applies to colimits.
+
+Departure: as in `Categories/Continuity`, preservation is over diagrams on
+pregraphs, and colimits are cocones with contractible factorisations.
+
+**Route.** Dual to `right_adjoint_preserves_limit`.
+
+1. A cocone `K'` over `F ∘ D` with apex `y` transposes, leg by leg through
+   `adj_right`, to a cocone over `D` with apex `G y` (L2, by `adj_right_pre`).
+2. For a colimit cocone `K` with apex `c`, the factorisations of `F K`
+   through `K'` correspond, along the inverse of `adj_hom_equiv`, to the
+   factorisations of `K` through the transposed cocone (`adj_left_pre`,
+   `adj_left_right`), and those are contractible (L3).
+
+**Lemmas in build order.** L1 and L2 typecheck; L3 and L4 were proved in the
+scratch file. L1 outside a section; L2 to L4 in a section with
+`` `{Funext} {C D : PreCategory} {F : Functor C D} {G : Functor D C} (A : Adjunction F G) ``.
+
+L1. Preserving colimits, for one diagram and for all (the test, the identity
+functor, proved).
+
+```coq
+Definition PreservesColimit {J : PreGraph} {C D : PreCategory} (F : Functor C D)
+  (Dg : Diagram J C) : Type
+  := forall (c : C) (K : Cocone Dg c), IsColimCocone K -> IsColimCocone (map_cocone F K).
+
+Definition PreservesColimits@{uo uh vo vh +} {C : PreCategory@{uo uh}} {D : PreCategory@{vo vh}}
+  (F : Functor C D) : Type
+  := forall (J : PreGraph@{uh uh}) (Dg : Diagram J C), PreservesColimit F Dg.
+
+Example preservescolimits_identity (C : PreCategory) : PreservesColimits (functor_identity C)
+  := fun J Dg c K h => h.
+```
+
+L2. The transposed cocone, legs `adj_right A (cocone_mor K v)`.
+
+```coq
+Definition adj_right_cocone {J : PreGraph} {Dg : Diagram J C} {y : D}
+  (K : Cocone (map_diagram F Dg) y) : Cocone Dg (G y).
+```
+
+L3. F1 for one diagram; L4, for all.
+
+```coq
+Theorem left_adjoint_preserves_colimit {J : PreGraph} (Dg : Diagram J C)
+  : PreservesColimit F Dg.
+
+Corollary left_adjoint_preservescolimits : PreservesColimits F.
+Proof. intros J Dg. exact (left_adjoint_preserves_colimit Dg). Qed.
+```
+
+**Already in Quince.** `Categories/Continuity`: `map_cone`, `PreservesLimit`,
+`PreservesLimits`, `right_adjoint_preserves_limit`,
+`right_adjoint_preserveslimits` (the model). `Categories/Chain`:
+`map_diagram`, `map_cocone` and `IsOmegaCocontinuous`, colimit preservation
+for chains only. `Categories/Diagram`: `Cocone`, `IsColimCocone`.
+`Categories/AdjunctionMate`: `adj_left_pre`, `adj_right_pre`.
+`Categories/Adjunction`: `adj_hom_equiv`, `adj_left_right`. Quince has no
+general `PreservesColimit`. Going through `AdjunctionCompose`'s
+`adjunction_opposite` instead would need cocones as cones of the opposite,
+which Quince also lacks; the direct route is shorter.
+
+**Obstacles.** None classical. Copy `PreservesLimits`' universe annotations
+for `PreservesColimits` (`pitfalls.md`, Universes: diagnosis and sections).
+
+**Split.** One session.
+
+- (a2): L1 to L4 in `Categories/Cocontinuity.v`. Leinster, Definition 5.3.1,
+  p. 136; Theorem 6.3.1, p. 158.
+
+**Faults in the source.** None found.
+
+**Checked against.** Leinster, *Basic Category Theory*, p. 158 (rendered
+pages), p. 136 (page text). The Quince declarations named were found by `git
+grep` at `a2c0a23c`; the statements typecheck at `f34319d0`, with their
+proofs `Admitted` unless a proof is shown, in a scratch file outside the
+repository.
+
+## Adjoint functor theorems (b2)
+
+**Statements.** Following Leinster.
+
+- F1. Definition 5.3.5, p. 138: `F : A → B` creates limits (of shape `I`) if,
+  for every diagram `D : I → A` and every limit cone `(B → FD(I))_I` on
+  `F ∘ D`, there is a unique cone `(A → D(I))_I` on `D` with `F(A) = B` and
+  `F(p_I) = q_I`, and this cone is a limit cone.
+- F2. Lemma A.2, first statement, p. 172: if `G : B → A` preserves limits,
+  the projection `P_A : (A ⇒ G) → B` of (6.21), p. 161, creates limits, for
+  each `A`. Leinster leaves the proof as Exercise A.5(b), p. 173.
+- F3. Exercise A.5(a), p. 173: a diagram of shape `I` in `(A ⇒ G)` amounts to
+  a diagram `E` in `B` with a cone on `G ∘ E` with vertex `A`. Quince has the
+  direction it needs, `under_structure_cone`; F3 itself is not proposed.
+- F4. Lemma 5.3.6, p. 139: if `B` has and `F` creates limits of shape `I`,
+  then `A` has and `F` preserves them. The existence half is L7.
+
+Departures, on purpose. (D1) In Quince's notation Leinster's `(A ⇒ G)` is
+`under G d` for `G : C → D` and `d : D`, and `P_A` is `under_pr G d`. (D2)
+F1 asks for equality of objects; Leinster's Remark 5.3.7, p. 139, calls this
+the strict notion. L2 states it with a path `e : F a = b` and the legs
+compared through `idtomor e`, and uniqueness as contractibility of the type of
+lifts. Over `under_pr`, a path `under_pr G d a = c` can be contracted, so the
+lifts become L3's `UnderLift`, a structure map `d → G c` with a cone over it.
+(D3) The hypothesis is weakened: F2 assumes `G` preserves all limits; L6
+assumes only `PreservesLimit G` of the one projected diagram, as
+`Under`'s `under_limit` does, so it states more.
+
+**Route.**
+
+1. L1: a path of cones from paths of legs; the commuting field is a
+   proposition because hom-types are sets. The name `path_cone` is taken by
+   `SyntheticHomotopy/Cone`.
+2. L3: the lift type of L2 at `under_pr G d` reassociates to
+   `{(u, c', f) & {e : c' = c & …}}`; contract `(c'; e)` by path induction,
+   and `idtomor idpath` is `cat_id`, removed by `id_left`.
+3. L4, existence: given a limit cone `K` over `P` with apex `c`, build the
+   `Limit` from `K` and apply `under_limit` with `pres`; its apex is
+   `under_ob G f` for the factorisation `f` of `under_structure_cone`
+   through `map_cone G K`, and its legs over `C` are `K`'s
+   (`under_limit_cone_mor`, an `Example` that computes).
+4. L4, uniqueness: for a lift `(f', K'')`, each leg of `K''` is a morphism
+   under `d`, so `f' · G(K_v)` is the structure map of `Dg v` for every `v`;
+   since `map_cone G K` is a limit, `f' = f` (`lim_unique`). The legs of `K''`
+   are then determined by their components in `C` (`path_comma_mor`), and L1
+   finishes.
+5. L5: by L4 any lift equals the one of step 3, which is a limit by
+   `islimcone_under`; transport.
+6. L6: combine L3 to L5 into L2. L7 is the center of L2 at a chosen limit.
+
+**Lemmas in build order.** L1 and L2 outside a section; L4 to L6 in a section
+with
+`` `{Funext} {C D : PreCategory} (G : Functor C D) (d : D) {J : PreGraph} (Dg : Diagram J (under G d)) (pres : PreservesLimit G (map_diagram (under_pr G d) Dg)) ``
+and `Local Notation P := (map_diagram (under_pr G d) Dg)`.
+
+L1. Paths of cones.
+
+```coq
+Lemma path_diagram_cone `{Funext} {J : PreGraph} {C : PreCategory} {Dg : Diagram J C} {c : C}
+  (K K' : Cone Dg c) : (forall v, cone_mor K v = cone_mor K' v) -> K = K'.
+```
+
+L2. Strict creation, F1 with D2.
+
+```coq
+Definition CreatesLimit {J : PreGraph} {A B : PreCategory} (F : Functor A B) (Dg : Diagram J A)
+  : Type
+  := forall (b : B) (K : Cone (map_diagram F Dg) b), IsLimCone K ->
+     {lift : Contr {a : A & {e : F a = b & {K' : Cone Dg a
+               & forall v, fmor F (cone_mor K' v) = cat_comp (idtomor e) (cone_mor K v)}}}
+      & IsLimCone (@center _ lift).2.2.1}.
+```
+
+L3. Lifts along `under_pr`, and the equivalence of step 2.
+
+```coq
+Definition UnderLift {C D : PreCategory} (G : Functor C D) (d : D) {J : PreGraph}
+  (Dg : Diagram J (under G d)) {c : C} (K : Cone (map_diagram (under_pr G d) Dg) c) : Type
+  := {f : hom d (G c) & {K' : Cone Dg (under_ob G f)
+        & forall v, snd (cone_mor K' v).1 = cone_mor K v}}.
+
+Lemma equiv_under_lift {C D : PreCategory} (G : Functor C D) (d : D) {J : PreGraph}
+  (Dg : Diagram J (under G d)) {c : C} (K : Cone (map_diagram (under_pr G d) Dg) c)
+  : {a : under G d & {e : under_pr G d a = c & {K' : Cone Dg a
+       & forall v, fmor (under_pr G d) (cone_mor K' v) = cat_comp (idtomor e) (cone_mor K v)}}}
+    <~> UnderLift G d Dg K.
+```
+
+L4. The lift is unique; L5, every lift is a limit.
+
+```coq
+Lemma contr_under_lift {c : C} (K : Cone P c) (hK : IsLimCone K) : Contr (UnderLift G d Dg K).
+
+Lemma islimcone_under_lift {c : C} (K : Cone P c) (hK : IsLimCone K)
+  (f : hom d (G c)) (K' : Cone Dg (under_ob G f))
+  (e : forall v, snd (cone_mor K' v).1 = cone_mor K v)
+  : IsLimCone K'.
+```
+
+L6. F2.
+
+```coq
+Theorem under_pr_creates_limit : CreatesLimit (under_pr G d) Dg.
+```
+
+L7. F4, the existence half (proved in a line).
+
+```coq
+Definition limit_of_creates_limit {J : PreGraph} {A B : PreCategory} {F : Functor A B}
+  {Dg : Diagram J A} (cr : CreatesLimit F Dg) (L : Limit (map_diagram F Dg)) : Limit Dg
+  := Build_Limit J A Dg _ _ (cr _ _ (lim_is L)).2.
+```
+
+Test: in a scratch file, `under_pr G d (under_ob G x.1) = c` holds by
+`idpath` for `x : UnderLift G d Dg K`, so an `UnderLift` lies over `c` on the
+nose. Tested by hand at `G` the identity functor, where `under G d` is the
+coslice under `d`: the lifts of a product cone `c → c1, c → c2` are the maps
+`d → c` whose composites are the two structure maps, and there is exactly one,
+the pairing, as L4 says.
+
+**Already in Quince.** `Categories/Under`: `under`, `under_ob`, `under_pr`
+(Leinster's `P_A`), `under_mor`, `under_structure_cone`, `under_image_limit`,
+`under_limit_cone`, `islimcone_under`, `under_limit` (a limit under `d` from
+a preserved limit of the projection), `haslimits_under` (Lemma A.2's second
+statement), `isreflection_isinitial`. `Categories/Comma`: `path_comma_mor`,
+`comma_pr2`. `Categories/Diagram`: `Cone`, `IsLimCone`, `Limit`,
+`lim_arrow`, `lim_arrow_comm`, `lim_unique`. `Categories/Continuity`:
+`PreservesLimit`, `map_cone`. `Categories/Chain`: `map_diagram`.
+`Categories/Category`: `idtomor`. Quince has no notion of creating limits
+and no path lemma for cones; it also has no lemma that a cone isomorphic to a
+limit cone is a limit, which F4's preservation half would need, so that half
+is not proposed.
+
+**Obstacles.** None classical. Objects of `under G d` are triples
+`(tt; (c; f))`, so a path of objects is a pair of paths; state lifts as L3
+and avoid transporting along a path of `under G d` objects. Reading a leg's
+component as `snd (cone_mor K' v).1` keeps it definitionally equal to
+`fmor (under_pr G d) (cone_mor K' v)`.
+
+**Split.** One session.
+
+- (b2): L1 and L2 in `Categories/CreatesLimit.v`, with L7; L3 to L6 in
+  `Categories/UnderCreates.v`. Leinster, Definition 5.3.5, p. 138; Lemma
+  5.3.6 and Remark 5.3.7, p. 139; (6.21), p. 161; Lemma A.2, p. 172;
+  Exercise A.5, p. 173.
+
+**Faults in the source.** None found. Lemma A.2's first statement has no
+proof in the book (it is Exercise A.5(b)), so the route above is this hint's.
+
+**Checked against.** Leinster, *Basic Category Theory*, pp. 138, 172
+(rendered pages), pp. 139, 161, 173 (page text). The Quince declarations
+named were found by `git grep` at `a2c0a23c`; the statements typecheck at
+`f34319d0`, with their proofs `Admitted` unless a proof is shown, in a
+scratch file outside the repository.
+
+## Wild categories (h3)
+
+A short section: Coq-HoTT's lines 1035–1095 hold the whole content, and
+every statement below was proved in a scratch file, most in one line.
+
+**Statements.** Following Coq-HoTT at `fd312335`, `theories/Pointed/Core.v`.
+
+- F1. `pointify`, line 1036: `pointify S := [S + Unit, inr tt]`. It is in the
+  kernel and is used by name.
+- F2. `is0functor_pointify`, lines 1038–1045: `pointify` acts on maps by
+  `functor_sum f idmap`, pointed by `idpath`.
+- F3. `equiv_pointify_map`, lines 1048–1067: `(pointify A ->* X) ≃ (A -> X)`,
+  by precomposition with `inl`, under Funext. In the kernel; used by name.
+- F4. `natequiv_pointify_r`, lines 1069–1076: F3 is natural in `X`, as a
+  natural equivalence `opyon (pointify A) ⇒ opyon A ∘ pointed_type`.
+- F5. `pHom`, lines 1081–1082: the hom-type of a pointed wild category,
+  pointed by the zero morphism. `pfmap`, lines 1085–1095: a pointed
+  1-functor between pointed categories with equivalences and morphism
+  extensionality gives a pointed map `pHom a1 a2 ->* pHom (F a1) (F a2)`.
+
+Departures. (D1) The instances are Quince's wild classes, not Coq-HoTT's
+`WildCat` (a re-prove directory, `docs/standards/kernel.md`). (D2) Upstream
+stops at naturality in `X`; the row asks for the adjunction, so L4 adds
+naturality in `A` and L5 builds `WildAdjunction pointify pointed_type`. (D3)
+Upstream's `path_hom` is Quince's `path_mor`.
+
+**Route.**
+
+1. L1 as F2.
+2. L2: each 2-cell, identity and composite law is a pointed homotopy, built
+   with `Build_pHomotopy` by cases on `S + Unit`: `ap inl` (or `reflexivity`)
+   on the left summand, `reflexivity` on the base point and for the base-point
+   coherence.
+3. L3 and L4: both naturality squares commute by `reflexivity`.
+4. L5: `Build_WildAdjunction` from F3, L4 and L3.
+5. L6 and L7 as F5, with `fmap_zero_morphism` for the base point of `pfmap`.
+
+**Lemmas in build order.** All proved in a scratch file, in a file that
+imports `Pointed.Core` and opens `pointed_scope` and `wild_scope`; L3 to L5
+under `` `{Funext} ``.
+
+L1. `pointify` on maps; L2, a 1-functor `Type → pType` (proved in eleven
+lines).
+
+```coq
+Global Instance is0functor_pointify : Is0Functor pointify
+  := fun A B f => Build_pMap (functor_sum f idmap) idpath.
+
+Global Instance is1functor_pointify : Is1Functor (A := Type) (B := pType) pointify.
+```
+
+L3. F4, F3 natural in `X`; L4, F3 natural in `A`; L5, the adjunction
+`pointify ⊣ pointed_type`.
+
+```coq
+Lemma is1natural_pointify_r (A : Type)
+  : Is1Natural (opyon (pointify A)) (opyon A o pointed_type)
+      (fun X => equiv_fun (equiv_pointify_map A X)).
+Proof. snapply Build_Is1Natural. intros X Y g f. reflexivity. Qed.
+
+Lemma is1natural_pointify_l (X : pType)
+  : Is1Natural (A := wild_op Type) (yon X o pointify)
+      (Is0Functor0 := is0functor_yon_compose pointify X)
+      (yon (pointed_type X)) (fun A => equiv_fun (equiv_pointify_map A X)).
+Proof. snapply Build_Is1Natural. intros A A' h f. reflexivity. Qed.
+
+Definition adjunction_pointify : WildAdjunction pointify pointed_type
+  := Build_WildAdjunction _ _ pointify pointed_type _ _ _ _ _ _ _ _ _ _ _ _
+       (fun A X => equiv_pointify_map A X) is1natural_pointify_l is1natural_pointify_r.
+```
+
+L6. F5, the pointed hom-types; L7, F5, `pfmap`.
+
+```coq
+Definition pHom {A : Type} `{IsPointedCat A} (a1 a2 : A) : pType
+  := [hom a1 a2, zero_morphism a1 a2].
+
+Definition pfmap {A B : Type} (F : A -> B)
+  `{IsPointedCat A} `{IsPointedCat B} `{!HasEquivs B} `{!HasMorExt B}
+  `{!Is0Functor F, !Is1Functor F, !IsPointedFunctor F} {a1 a2 : A}
+  : pHom a1 a2 ->* pHom (F a1) (F a2)
+  := Build_pMap (fmap F) (path_mor (fmap_zero_morphism F)).
+```
+
+Tests in a scratch file, all `idpath`:
+`fmap pointify f (inl a) = inl (f a)`,
+`equiv_adjunction adjunction_pointify A X f a = f (inl a)`, and
+`pointed_type (pHom X Y) = (X ->* Y)` for `X Y : pType`.
+
+**Already in Quince.** `Categories/WildPType`: `hom_ptype`, `is1cat_ptype`,
+`ispointedcat_ptype`, `is0functor_pointed_type`, `is1functor_pointed_type`.
+`Categories/WildPTypeEquiv`: `hasequivs_ptype`, `hasmorext_ptype`.
+`Categories/WildUniverse`: `hom_type`, `hasmorext_type`. `Categories/WildAdjoint`:
+`WildAdjunction`, `is0functor_yon_compose`. `Categories/WildYoneda`: `opyon`,
+`yon`. `Categories/WildNatTrans`: `Is1Natural`, `Build_Is1Natural`.
+`Categories/WildPointed`: `IsPointedCat`, `zero_morphism`,
+`IsPointedFunctor`, `fmap_zero_morphism`. `Categories/WildStrong`:
+`HasMorExt`, `path_mor`. `git grep pointify` at `f34319d0` finds no Quince
+declaration; `SyntheticHomotopy/Bouquet` cites `equiv_pointify_map` only.
+
+**Obstacles.** None. Write pointed maps as `X ->* Y` and homotopies with
+`Build_pHomotopy`, not `$->` and `$==` (`pitfalls.md`, Wild categories: the
+`pointed_reduce` entry).
+
+**Split.** One session.
+
+- (h3): L1 to L7 in `Categories/WildPointify.v`. Coq-HoTT `Pointed/Core`,
+  lines 1035–1095.
+
+**Faults in the source.** None found.
+
+**Checked against.** Coq-HoTT at `fd312335`. The Quince declarations named
+were found by `git grep` at `a2c0a23c`; the statements typecheck at
+`f34319d0`, with their proofs `Admitted` unless a proof is shown, in a
+scratch file outside the repository.
+
+## The precategory of precategories and the exponential laws (b)
+
+A short section: the HoTT Book's proof of Lemma 9.9.2 is complete and a
+session can follow it. What follows is the statement, the one definition
+Quince lacks, and the typechecked forms.
+
+**Statements.** Following the HoTT Book, stored build
+`first-edition-82-g578b85c`.
+
+- F1. Lemma 9.9.2, p. 332: if `A`, `B`, `C` are precategories and
+  `H : A → B` is essentially surjective and full, then
+  `(– ∘ H) : C^B → C^A` is fully faithful. Its proof, p. 332–333, shows the
+  type (9.9.3), p. 332,
+  `Σ (g : hom_C(Fb, Gb)), Π (a : A), Π (f : Ha ≅ b), γ_a = G f^{-1} ∘ g ∘ F f`,
+  contractible for each `b`, and builds the preimage `δ` from it.
+- The definitions it uses are on other pages. Definition 9.4.3, p. 318: `F`
+  is full if each `F_{a,b} : hom_A(a, b) → hom_B(Fa, Fb)` is surjective (the
+  book's surjective: each fibre merely inhabited). Definition 9.4.6, p. 319:
+  essentially surjective, for each `b` there merely exists `a` with
+  `Fa ≅ b`.
+- Lemma 9.9.1, p. 332, faithfulness, is Quince's `pre_whisker_faithful`.
+
+Departure: (D1) in diagrammatic order (9.9.3)'s equation is
+`γ_a = cat_comp (F f) (cat_comp g (G f^{-1}))`. (D2) The book's `H` is `K` in
+the Rocq statements, since the section's `` `{Funext} `` is named `H`. The page
+and numbering agree with the row's first-edition citation.
+
+**Route.** The book's, p. 332–333.
+
+1. (9.9.3) is contractible, by truncation elimination on essential
+   surjectivity and then on fullness (L3).
+2. Its centers form a natural transformation `δ` (L4); naturality again
+   eliminates both truncations.
+3. `δ ∘ H = γ` (L5), from the center's equation at `1 : Ha ≅ Ha`.
+4. With Lemma 9.9.1, the action of precomposition on morphisms has
+   contractible fibres (L6, by `isequiv_contr_map`): inhabited by step 3, a
+   proposition by `pre_whisker_faithful` and `ishset_nattrans`.
+
+**Lemmas in build order.** L2 to L5 in a section with
+`` `{Funext} {A B C : PreCategory} (K : Functor A B) (HE : essentially_surjective K) (HF : full K) {F G : Functor B C} (gamma : NatTrans (functor_compose K F) (functor_compose K G)) ``;
+`HE` and `HF` do not occur in L3 to L5's statements, so give them as
+arguments of each lemma or let the proofs use them, or they are dropped at
+`End`. L4 is data and ends in `Defined`.
+
+L1. Full functors (the instance and both tests proved in a scratch file).
+
+```coq
+Definition full {C D : PreCategory} (F : Functor C D) : Type
+  := forall (a b : C) (g : hom (F a) (F b)), merely {f : hom a b & fmor F f = g}.
+
+Global Instance ishprop_full `{Funext} {C D : PreCategory} (F : Functor C D) : IsHProp (full F).
+
+Example identity_full (C : PreCategory) : full (functor_identity C)
+  := fun a b g => tr (g; idpath).
+
+Lemma fully_faithful_full {C D : PreCategory} (F : Functor C D) (FF : fully_faithful F) : full F.
+Proof. intros a b g. exact (tr (ff_inv FF g; fmor_ff_inv FF g)). Qed.
+```
+
+L2 and L3. The type (9.9.3) and its contractibility.
+
+```coq
+Definition precompose_component_type (b : B) : Type
+  := {g : hom (F b) (G b) & forall (a : A) (f : Iso (K a) b),
+        gamma a = cat_comp (fmor F (iso_mor f)) (cat_comp g (fmor G (iso_inv (iso_is_iso f))))}.
+
+Lemma contr_precompose_component (b : B) : Contr (precompose_component_type b).
+```
+
+L4 and L5. The preimage `δ` and `δ ∘ H = γ`.
+
+```coq
+Definition precompose_lift : NatTrans F G.
+
+Lemma pre_whisker_precompose_lift : pre_whisker K precompose_lift = gamma.
+```
+
+L6. F1.
+
+```coq
+Theorem pre_whisker_fully_faithful `{Funext} {A B C : PreCategory} (K : Functor A B)
+  (HE : essentially_surjective K) (HF : full K)
+  : fully_faithful (functor_precompose C K).
+```
+
+Test in a scratch file: `functor_precompose`'s action on a transformation
+`T` has components `T (K a)` by `idpath`, so L6's `fmor` is `pre_whisker`.
+Tested by hand against a non-example: the functor from the discrete
+two-object category onto the one-object category is essentially surjective
+but not full (no morphism between the two objects), and precomposition with
+it, `f ↦ (f, f)`, misses the pairs `(f, f')` with `f ≠ f'`; so fullness is
+needed.
+
+**Already in Quince.** `Categories/FullyFaithful`: `fully_faithful`,
+`essentially_surjective`, `ff_inv`, `fmor_ff_inv`, `functor_on_iso`.
+`Categories/FunctorComposeFunctor`: `pre_whisker_faithful` (Lemma 9.9.1, as
+injectivity of `pre_whisker`). `Categories/FunctorPointwise`:
+`functor_precompose`. `Categories/NaturalTransformation`: `pre_whisker`,
+`path_nattrans`, `ishset_nattrans`. `Categories/Iso`: `Iso`, `IsIso`,
+`iso_inverse`, `iso_comp`. Quince lacks a predicate for full functors; `full`
+occurs at `f34319d0` only as `Local Notation` in four `Differential/` files,
+so the name is free.
+
+**Obstacles.** None classical; the proof is choice-free by design.
+`Contr` is a proposition under Funext, which licenses the truncation
+eliminations of step L3.
+
+**Split.** One session.
+
+- (b): L1 to L6 in `Categories/PrecomposeFull.v`. HoTT Book Definitions 9.4.3
+  (p. 318) and 9.4.6 (p. 319); Lemmas 9.9.1 and 9.9.2 and (9.9.3), p. 332;
+  the proof continues on p. 333.
+
+**Faults in the source.** None found. In the proof, `GHk^{-1}` means the
+inverse of the isomorphism `GHk`; `k` itself need not be invertible.
+
+**Checked against.** The HoTT Book, p. 332 (rendered pages), pp. 318–319,
+333 (page text). The Quince declarations named were found by `git grep` at
+`a2c0a23c`; the statements typecheck at `f34319d0`, with their proofs
+`Admitted` unless a proof is shown, in a scratch file outside the
+repository.
+
+## Adjunctions (b4)
+
+A short section: the row's content is nearly present. `Categories/Reflection`'s
+`reflection_of_adjunction` gives, for every adjunction, `IsReflection` of the
+unit, the contractibility of the factorisations through it, which is stronger
+than the row's "a proposition". What remains is Coq-HoTT's hom-form statement
+and the propositionality of `IsReflection`, all proved in one or two lines.
+
+**Statements.** Following Coq-HoTT at `fd312335`,
+`theories/Categories/Adjoint/HomCoercions.v`.
+
+- F1. `adjunction_unit__of__adjunction_hom_helper`, lines 100–115: for a
+  hom-set adjunction `A`, `c : C`, `d : D` and `f : c → G d`, the type
+  `{g : F c → d & G g ∘ A(c, F c)(1) = f}` is a proposition.
+- F2. `adjunction_unit__of__adjunction_hom`, lines 126–141 (context, not
+  the row): the unit `c ↦ A(c, F c)(1)` with that universal property; Quince
+  has it as `adjunction_of_adjunction_hom` with `reflection_of_adjunction`.
+
+Departure: Coq-HoTT's `AdjunctionHom` is a natural isomorphism into
+`set_cat`; Quince's is `Categories/AdjunctionHom`'s record with elementwise
+naturality.
+
+**Route.**
+
+1. L1 is `reflection_of_adjunction`.
+2. L2: `adjunction_of_adjunction_hom P` has unit
+   `adjhom_equiv P c (F c) (cat_id (F c))` definitionally
+   (`adjunction_of_adjunction_hom_unit`), so L1 at it gives contractibility,
+   and a contractible type is a proposition. This is F1.
+3. L3 by instance search.
+
+**Lemmas in build order.** All proved in a scratch file, in a section with
+`{C D : PreCategory} {F : Functor C D} {G : Functor D C}`. L1: the
+factorisations of `f : c → G d` through the unit are contractible. L2: F1, in
+the hom-set form. L3: `IsReflection` is a proposition.
+
+```coq
+Lemma contr_adjunction_unit_factor (A : Adjunction F G) (c : C) (d : D) (f : hom c (G d))
+  : Contr {g : hom (F c) d & cat_comp (adj_unit A c) (fmor G g) = f}.
+Proof. exact (refl_is (reflection_of_adjunction A c) d f). Qed.
+
+Lemma ishprop_adjunction_hom_unit_factor (P : AdjunctionHom F G) (c : C) (d : D)
+  (f : hom c (G d))
+  : IsHProp {g : hom (F c) d & cat_comp (adjhom_equiv P c (F c) (cat_id (F c))) (fmor G g) = f}.
+Proof.
+  pose proof (contr_adjunction_unit_factor (adjunction_of_adjunction_hom P) c d f). exact _.
+Qed.
+
+Lemma ishprop_isreflection `{Funext} {c : C} {d : D} (eta : hom c (G d))
+  : IsHProp (IsReflection G eta).
+Proof. unfold IsReflection. exact _. Qed.
+```
+
+**Already in Quince.** `Categories/Reflection`: `IsReflection`, `Reflection`,
+`reflection_of_adjunction`, `reflections_adjunction`.
+`Categories/AdjunctionHom`: `AdjunctionHom`, `adjunction_of_adjunction_hom`,
+`adjunction_of_adjunction_hom_unit`, `equiv_adjunction_hom`, `adjhom_pre`,
+`adjhom_post` (Coq-HoTT's `adjunction_naturality'` and
+`adjunction_naturality`). Its header records that Coq-HoTT goes through the
+unit and its universal property and Quince goes straight to the unit-counit
+form, which is why the row looked absent.
+
+**Obstacles.** None.
+
+**Split.** One session, or fold into `Categories/AdjunctionHom.v`.
+
+- (b4): L1 to L3. Coq-HoTT `Categories/Adjoint/HomCoercions.v`, lines
+  100–115.
+
+**Faults in the source.** None found.
+
+**Checked against.** Coq-HoTT at `fd312335`. The Quince declarations named
+were found by `git grep` at `a2c0a23c`; the statements typecheck at
+`f34319d0`, with their proofs `Admitted` unless a proof is shown, in a
+scratch file outside the repository.
+
+## Pseudofunctors (c2)
+
+**Statements.** The row cites no work, and none was read; the statement is
+written here. For a set-valued functor `X : C → Set`:
+
+- F1. The discrete pseudofunctor of `X`: its fibre over `c` is the discrete
+  precategory of the set `X c`, over `f` the functor of the map `X f`, its
+  comparison isomorphisms the paths `X(f ; g) x = X g (X f x)` and
+  `X(1) x = x`.
+- F2. The category of elements of `X` is isomorphic, as a precategory, to the
+  Grothendieck construction of F1; the comparison is the identity on objects
+  `(c, x)` and on morphisms `(f, p : X f x = y)`.
+- F3. Under Univalence the two are equal (from F2 by
+  `CategoryEquality`'s `equiv_catiso_path`).
+
+Coq-HoTT has `Categories.Grothendieck.ToSet`, from memory, which builds the
+category of elements of a set-valued functor directly; it was not fetched and
+does not, as far as recalled, prove F2.
+
+**Route.**
+
+1. L1: a map of sets is a functor of discrete precategories, acting on paths
+   by `ap`.
+2. L2: transformations between functors into a discrete precategory of a set
+   form a proposition: components are paths in a set.
+3. L3: objectwise paths give an isomorphism in the functor precategory, with
+   the inverse paths; every equation is in a proposition by L2.
+4. L4: F1, with every coherence law closed by L2.
+5. L5: the comparison functor. The morphisms of both sides are the same
+   Σ-type: a fibre morphism over `f` in the discrete fibre is a path
+   `X f x = y`. The identity law holds by `reflexivity`; the composition law
+   by `path_sigma'` with `idpath` on the base.
+6. L6: on objects the comparison is `issig_grothob`'s map, on morphisms the
+   identity up to η; both are equivalences with `idpath` round trips. L7 is
+   F3.
+
+**Lemmas in build order.** All proved in a scratch file (about 80 lines);
+L2 to L6 in a section with `` `{Funext} `` and, from L4,
+`{C : PreCategory} (X : Functor C hset_precategory)`.
+
+L1. A map of sets as a functor of discrete precategories.
+
+```coq
+Definition functor_discrete {X Y : Type} `{IsHSet X} `{IsHSet Y} (f : X -> Y)
+  : Functor (discrete_precategory X) (discrete_precategory Y)
+  := Build_Functor (discrete_precategory X) (discrete_precategory Y) f (fun a b p => ap f p)
+       (fun a => idpath) (fun a b c p q => ap_pp f p q).
+```
+
+L2. Transformations into a discrete precategory form a proposition; L3,
+objectwise paths give an isomorphism of functors.
+
+```coq
+Global Instance ishprop_nattrans_discrete {A : PreCategory} {Y : Type} `{IsHSet Y}
+  (F G : Functor A (discrete_precategory Y)) : IsHProp (NatTrans F G).
+
+Definition iso_discrete_functors {A : PreCategory} {Y : Type} `{IsHSet Y}
+  (F G : Functor A (discrete_precategory Y)) (p : forall a, F a = G a)
+  : @Iso (functor_precategory A (discrete_precategory Y)) F G.
+```
+
+L4. F1; L5, the comparison functor; L6, F2.
+
+```coq
+Definition pseudofunctor_discrete : Pseudofunctor C.
+
+Definition elements_to_grothendieck
+  : Functor (elements X) (grothendieck pseudofunctor_discrete).
+
+Theorem catiso_elements_grothendieck
+  : Catiso (elements X) (grothendieck pseudofunctor_discrete).
+```
+
+L7. F3, after the section.
+
+```coq
+Definition path_elements_grothendieck `{Univalence} {C : PreCategory}
+  (X : Functor C hset_precategory)
+  : elements X = grothendieck (pseudofunctor_discrete X)
+  := equiv_catiso_path _ _ (catiso_elements_grothendieck X).
+```
+
+L4's comparison isomorphisms must be given with both functors named,
+`iso_discrete_functors (functor_discrete (fmor X (cat_comp f g))) (functor_compose (functor_discrete (fmor X f)) (functor_discrete (fmor X g))) (fun x => ap10 (fmor_comp X f g) x)`:
+with `_ _ (ap10 (fmor_comp X f g))` the composite in `hset_precategory`
+does not unify (`pitfalls.md`, Wild categories: the `cat_comp` over a
+`PreCategory` entry).
+
+Tests in a scratch file, all `idpath`: `functor_discrete f x = f x`;
+`pf_mor pseudofunctor_discrete f x = fmor X f x`;
+`(fmor elements_to_grothendieck f).1 = f.1`; and
+`gr_x (catiso_elements_grothendieck ((c; x) : elements X)) = x`.
+
+**Already in Quince.** `Categories/Elements`: `Element`, `elements`,
+`path_elem_mor`. `Categories/Pseudofunctor`: `Pseudofunctor`.
+`Categories/Grothendieck`: `GrothOb`, `issig_grothob`, `GrothMor`, `gr_comp`,
+`gr_id`. `Categories/GrothendieckLaws`: `grothendieck`, `grothendieck_pr1`;
+its header says the comparison with `Elements` is not proved, which is the
+row. `Categories/StrictCategory`: `discrete_precategory` (the groupoid
+precategory of a set, `GroupoidCategory`'s `groupoid_precategory`).
+`Categories/CategoryIso`: `Catiso`. `Categories/CategoryEquality`:
+`equiv_catiso_path`. `Categories/PseudofunctorCat`: `pseudofunctor_of_functor`,
+an alternative route through a functor `Set → Cat` that would need a
+precategory of discrete precategories; the direct route is shorter. The name
+`discrete_functor` is taken (`Topology/TopAdjunction`), hence
+`functor_discrete`.
+
+**Obstacles.** None classical. The pseudofunctor needs `Funext` (as every
+`Pseudofunctor` does); F3 needs `Univalence`.
+
+**Split.** One session.
+
+- (c2): L1 to L7 in `Categories/ElementsGrothendieck.v`. No source locator;
+  the statement is written here.
+
+**Faults in the source.** None; the row cites no work.
+
+**Checked against.** The Quince declarations named were found by `git grep`
+at `a2c0a23c`; the statements typecheck at `f34319d0`, with their proofs
+`Admitted` unless a proof is shown, in a scratch file outside the
+repository.
