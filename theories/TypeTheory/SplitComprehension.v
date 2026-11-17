@@ -20,8 +20,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics.
-From Quince.Categories Require Import Category Functor Fibration ElementsFibration SplitFibration
-  ElementsDiscrete.
+From Quince.Categories Require Import Category SplitFibration ElementsDiscrete.
 From Quince.TypeTheory Require Import TypeCategory ComprehensionCat ComprehensionTypeCat
   TypeCatStandalone.
 

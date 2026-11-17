@@ -32,7 +32,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Categories Require Import Category Functor Terminal Elements Presheaf.
+From Quince.Categories Require Import Category Functor Elements Presheaf.
 From Quince.TypeTheory Require Import CwF SimplyTyped CwFMorphism NaturalModelCwF.
 
 Section Constant.

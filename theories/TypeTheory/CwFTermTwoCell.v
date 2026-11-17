@@ -36,9 +36,10 @@
 
 From HoTT Require Import Basics Types.
 From Quince.Categories Require Import Category Functor NaturalTransformation Iso.
-From Quince.TypeTheory Require Import CwF CwFUnit CwFIdentity CwFPi CwFSigma CwFPseudoMor
-  CwFPseudoPreserves CwFPseudoTrans CwFPseudoTransComp CwFPseudoTransInv CwFPseudoPiStable
-  CwFTermCategory CwFTermModel CwFTermPseudo CwFPseudoTransTerm CwFPseudoTransTermIso CwFTermGlueTrans.
+From Quince.TypeTheory Require Import CwF CwFUnit CwFIdentity CwFPi CwFSigma
+  CwFPseudoMor CwFPseudoTrans CwFPseudoTransComp CwFPseudoTransInv CwFPseudoPiStable
+  CwFTermCategory CwFTermModel CwFTermPseudo CwFPseudoTransTerm CwFPseudoTransTermIso
+  CwFTermGlueTrans.
 
 (** * 1. The 2-cell [t_Q⁻¹ · t_Q'] *)
 

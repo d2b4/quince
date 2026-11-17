@@ -31,7 +31,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle.
-From Quince.Categories Require Import Category Functor.
+From Quince.Categories Require Import Functor.
 From Quince.TypeTheory Require Import CwF CwFFamilies CwFPi CwFFamiliesPi CwFCoC.
 
 Section FamiliesCoC.

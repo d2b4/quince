@@ -31,7 +31,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Categories Require Import Category Functor Terminal Iso.
+From Quince.Categories Require Import Category Functor Iso.
 From Quince.TypeTheory Require Import CwF NaturalModelCwF CwFWeaken CwFUnit.
 
 (** * 1. Isomorphisms by a section and right cancellation *)

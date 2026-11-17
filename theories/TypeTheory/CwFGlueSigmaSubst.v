@@ -27,10 +27,10 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types.
-From Quince.Categories Require Import Category Functor Iso FullyFaithful Comma.
+From HoTT Require Import Basics.
+From Quince.Categories Require Import Category Functor Iso.
 From Quince.TypeTheory Require Import CwF CwFWeaken CwFTypeCat CwFTySubst CwFPseudoMor
-  CwFMorPseudo CwFPseudoWeaken CwFSigma CwFSigmaExt CwFSigmaExtSubst CwFGlueTy CwFGlueLift
+  CwFMorPseudo CwFPseudoWeaken CwFSigma CwFSigmaExtSubst CwFGlueTy CwFGlueLift
   CwFGlueExt CwFGlue CwFGluePb CwFGlueSigmaTy.
 
 (** A map with a section on the right cancels. *)

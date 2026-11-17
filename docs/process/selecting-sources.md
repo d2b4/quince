@@ -32,6 +32,9 @@ Take the highest item in this order that is not blocked:
    Since 2026-11-16, by the owner's request of that day, the gap "No
    proof through Rocq Stdlib's `Prop`" is taken here though it blocks
    no node; remove this sentence when it closes.
+   Since 2026-11-17, by the owner's request of that day
+   ([decisions.md](decisions.md)), the gap "A `positivity` tactic" is
+   taken here too, before it; remove this sentence when it closes.
 4. **The next unfilled node of the map in its listed order**, where
    the node's prerequisites are present.
    Since 2026-10-21, by the owner's decision of that day, the absent

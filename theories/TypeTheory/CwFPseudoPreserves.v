@@ -36,11 +36,11 @@
     Layer: TypeTheory.
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types.
-From Quince.Categories Require Import Category Functor Iso Terminal IdtomorSquare.
-From Quince.TypeTheory Require Import CwF NaturalModelCwF CwFWeaken CwFTypeCat CwFTySubst
-  CwFMorphism CwFPseudoMor CwFPseudoMorId CwFMorPseudo CwFUnit CwFIdentity CwFPi
-  CwFMorUnitId CwFMorPi.
+From HoTT Require Import Basics.
+From Quince.Categories Require Import Category Functor Iso IdtomorSquare.
+From Quince.TypeTheory Require Import CwF NaturalModelCwF CwFTypeCat CwFMorphism
+  CwFPseudoMor CwFPseudoMorId CwFMorPseudo CwFUnit CwFIdentity CwFPi CwFMorUnitId
+  CwFMorPi.
 
 (** * 1. Types over a comprehension, and transports of types and terms *)
 

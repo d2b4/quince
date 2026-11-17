@@ -21,6 +21,8 @@ and audit, citation sweep, defect fix), list them. The pitfalls in
 The standards in `docs/standards/` say what the result must look like;
 this directory says how to get there. Neither is a work queue: open
 work lives in `docs/process/backlog.md`, dated, and nowhere else.
+Owner requests that change what is taken next are kept, as made, in
+[decisions.md](decisions.md).
 
 The process is adopted from the experiment that preceded Quince. That
 experiment ported the first files in `theories/` and found that most

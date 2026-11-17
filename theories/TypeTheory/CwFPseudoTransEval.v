@@ -40,7 +40,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types.
+From HoTT Require Import Basics.
 From Quince.Categories Require Import Category Functor NaturalTransformation Iso.
 From Quince.TypeTheory Require Import CwF CwFTypeCat CwFTySubst CwFPi CwFPiEval
   CwFPseudoMor CwFPseudoTrans CwFPseudoTransTheta.

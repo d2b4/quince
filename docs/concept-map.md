@@ -96,6 +96,16 @@ reading lists of sections 22–32, with proof ideas, are under
 
 ## Open foundation gaps, taken after defects and before new nodes
 
+**A `positivity` tactic** (owner, 2026-11-17;
+[decisions.md](process/decisions.md) has the request). `positivity`
+proves `0 < e`, `0 ≤ e` and `e <> 0` over `R`. One batch: copy in
+`Reals/Positivity` and `Analysis/PositivityFunctions` from the files the
+request names (kept outside the repository; the next session's handoff
+names them), check their headers, credit and ledger rows, add the
+paragraph to `docs/standards/proofs.md`, and register hints beside the
+sign lemmas the request lists. Taken before the remaining layers of the
+gap below, whose `t <> 0` side goals it closes; it blocks no node.
+
 **No proof through Rocq Stdlib's `Prop`** (owner, 2026-11-16). No file
 under `theories/` imports `Stdlib`, and no proof goes through a
 `Prop`-valued equality (`Req`, `Qeq`, `Ieq`, `deq`) or Stdlib's `ring` and
@@ -178,20 +188,3 @@ says so.
 ## Known defects, in the order the process takes them
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
-
-**S17-13.** Unused imports in the most imported new files of section 17. Removed
-together from scratch copies compiled against the built tree, these files still
-compile: `TypeTheory/CwFTypeCat` without `NaturalModelCwF` and `CwFWeaken`;
-`CwFPseudoMor` without HoTT's `Types`, `NaturalModelCwF` and `CwFWeaken`; `CwFTySubst`
-without `Types`; `CwFPseudoPreserves` without `Types` and `Categories/Terminal`
-(each import of the six most imported files added since the 2026-11-13 review was
-removed alone; `CwFGlueTy` and `CwFTySubstLaws` use all of theirs). Found by the review
-of 2026-11-17.
-
-What fixing it gains: imports that say what each file uses, as
-docs/standards/imports-and-layers.md asks; 51 files import `CwFTypeCat` and 50
-`CwFPseudoMor`. What builds on it: their importers, which may rely on what these
-re-export. Fix, in one batch: remove them, compare the printed statements of each
-file (pitfalls, "Instance search: missing or wrong instances"), add the import to each
-file further up that then fails, and run the same check over the other files of
-`TypeTheory/` added since 2026-11-13.

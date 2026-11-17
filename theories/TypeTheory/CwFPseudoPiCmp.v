@@ -26,9 +26,9 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types.
+From HoTT Require Import Basics.
 From Quince.Categories Require Import Category Functor Iso.
-From Quince.TypeTheory Require Import CwF CwFWeaken CwFTypeCat CwFTySubst CwFPseudoMor
+From Quince.TypeTheory Require Import CwF CwFWeaken CwFTySubst CwFPseudoMor
   CwFPseudoPreserves CwFPseudoWeaken CwFPseudoPiStable.
 
 (** * 1. The map [V] *)

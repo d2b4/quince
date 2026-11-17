@@ -34,11 +34,11 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types.
+From HoTT Require Import Basics.
 From Quince.Categories Require Import Category Functor Iso.
-From Quince.TypeTheory Require Import CwF NaturalModelCwF CwFWeaken CwFTransport CwFTypeCat CwFTySubst CwFPi CwFPiEval CwFMorphism
-  CwFMorPi CwFMorSigma CwFPseudoMor CwFMorPseudo CwFPseudoPreserves CwFPseudoSigmaTm CwFPseudoWeaken
-  CwFPseudoTransTheta CwFTyPaths.
+From Quince.TypeTheory Require Import CwF NaturalModelCwF CwFWeaken CwFTransport
+  CwFTypeCat CwFTySubst CwFPi CwFPiEval CwFMorphism CwFMorPi CwFMorSigma CwFPseudoMor
+  CwFMorPseudo CwFPseudoPreserves CwFTyPaths.
 
 (** * 1. Two lemmas on Π-terms *)
 

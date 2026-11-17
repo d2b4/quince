@@ -44,13 +44,13 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types.
-From Quince.Categories Require Import Category Functor Iso FullyFaithful Comma.
-From Quince.TypeTheory Require Import CwF NaturalModelCwF CwFWeaken CwFTypeCat CwFTySubst
-  CwFTySubstLaws CwFTyHomTm CwFPseudoMor CwFPi CwFPiMaps CwFPiMapsWk CwFPiIsoTy CwFPseudoPreserves
-  CwFPseudoWeaken CwFPseudoPiStable CwFPseudoPiCmp CwFPseudoPiIso CwFPseudoPiSubst
-  CwFPseudoGenericTm CwFPseudoSigmaTm CwFTyPaths CwFGlueTy CwFGlueLift CwFGlueExt CwFGlue
-  CwFGluePb CwFGlueSigmaSubst CwFGluePiTy CwFGluePiMap.
+From HoTT Require Import Basics.
+From Quince.Categories Require Import Category Functor Iso FullyFaithful.
+From Quince.TypeTheory Require Import CwF NaturalModelCwF CwFWeaken CwFTypeCat
+  CwFTySubst CwFTySubstLaws CwFTyHomTm CwFPseudoMor CwFPi CwFPiMaps CwFPiMapsWk
+  CwFPseudoPreserves CwFPseudoPiStable CwFPseudoPiCmp CwFPseudoPiIso CwFPseudoPiSubst
+  CwFPseudoGenericTm CwFPseudoSigmaTm CwFTyPaths CwFGlueTy CwFGlueLift CwFGlueExt
+  CwFGlue CwFGlueSigmaSubst CwFGluePiTy CwFGluePiMap.
 
 Section GluePiSubstMap.
 

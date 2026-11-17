@@ -34,11 +34,11 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types.
-From Quince.Categories Require Import Category Functor Iso FullyFaithful Comma.
-From Quince.TypeTheory Require Import CwF NaturalModelCwF CwFWeaken CwFTypeCat CwFTySubst
-  CwFTySubstLaws CwFPseudoMor CwFPi CwFPiMaps CwFPiIsoTy CwFPseudoPreserves CwFPseudoPiStable
-  CwFPseudoSigmaTm CwFGlueTy CwFGlueTm CwFGlueLift CwFGlueExt CwFGlue CwFGlueId
+From HoTT Require Import Basics.
+From Quince.Categories Require Import Category Functor Iso FullyFaithful.
+From Quince.TypeTheory Require Import CwF NaturalModelCwF CwFWeaken CwFTypeCat
+  CwFTySubst CwFTySubstLaws CwFPseudoMor CwFPi CwFPiMaps CwFPseudoPreserves
+  CwFPseudoPiStable CwFPseudoSigmaTm CwFGlueTy CwFGlueTm CwFGlueLift CwFGlueExt CwFGlue
   CwFGlueSigmaPair CwFGluePiTy CwFGluePiMap.
 
 (** * 1. Tools: maps of substituted terms and of images of terms, the condition of a glued

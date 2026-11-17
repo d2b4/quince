@@ -31,7 +31,7 @@
 
 From HoTT Require Import Basics Types.
 From Quince.Categories Require Import Category Functor Iso.
-From Quince.TypeTheory Require Import CwF NaturalModelCwF CwFWeaken CwFDemocratic.
+From Quince.TypeTheory Require Import CwF CwFDemocratic.
 
 Section TypeCat.
 

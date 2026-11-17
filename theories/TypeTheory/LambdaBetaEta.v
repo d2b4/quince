@@ -26,10 +26,10 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Spaces.Nat.Core.
+From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import FinSets.
-From Quince.Categories Require Import Category Functor RelativeMonad RelativeMonadMor.
-From Quince.TypeTheory Require Import Binding Substitution TermSet SyntaxMonad SyntaxConversion
+From Quince.Categories Require Import RelativeMonad RelativeMonadMor.
+From Quince.TypeTheory Require Import Binding Substitution SyntaxMonad SyntaxConversion
   SyntaxQuotient.
 
 (** * 1. Application and abstraction under substitution *)

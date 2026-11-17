@@ -145,6 +145,11 @@ is written and when to add one.
   imports each removable alone changed a statement this way: without `RealMetric`,
   the distance on `R` in `PicardBounds` became `Normed.ismetric_norm_dist`, and
   `PicardLindelof` above it no longer compiled (2026-11-16).
+  Without HoTT's `Types`, `SyntaxQuotient` and `UcwfQuotient` (`TypeTheory/`) found
+  `istrunc_forall` where they had found `istrunc_arrow` (2026-11-17). When comparing,
+  append the file's original import lines before `Set Printing All. Print All.` in
+  both copies: otherwise a name from a module no longer imported prints qualified
+  (`Iso.Iso` for `Iso`) and every such file shows a difference that is only printing.
 - "Could not find an instance for DecidablePaths (X + Unit)" with
   `DecidablePaths X` in context, for `X : Type`: the kernel's `decidablepaths_sum` is
   stated at `Type0`, so search finds nothing for a sum over a type in a higher universe,

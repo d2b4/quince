@@ -31,8 +31,8 @@
 
 From HoTT Require Import Basics Types Colimits.Quotient.
 From Quince.Hierarchy Require Import FinSets FinQuotient.
-From Quince.Categories Require Import Category Functor RelativeMonad RelativeMonadMor.
-From Quince.TypeTheory Require Import Binding Substitution TermSet SyntaxMonad SyntaxConversion.
+From Quince.Categories Require Import Category RelativeMonad RelativeMonadMor.
+From Quince.TypeTheory Require Import Binding Substitution SyntaxMonad SyntaxConversion.
 
 (** * 1. Terms up to conversion *)
 

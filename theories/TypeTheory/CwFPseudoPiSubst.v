@@ -30,12 +30,11 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types.
-From Quince.Categories Require Import Category Functor Iso FullyFaithful.
-From Quince.TypeTheory Require Import CwF NaturalModelCwF CwFWeaken CwFTypeCat CwFTySubst
-  CwFTySubstLaws CwFPseudoMor CwFPi CwFPiMaps CwFPiMapsWk CwFPiIsoTy CwFPseudoPreserves
-  CwFPseudoWeaken CwFPseudoPiStable CwFPseudoSigmaTm CwFPseudoPiCmp CwFPseudoPiIso
-  CwFGlueLift CwFGlueSigmaSubst CwFPseudoGenericTm.
+From HoTT Require Import Basics.
+From Quince.Categories Require Import Category Functor Iso.
+From Quince.TypeTheory Require Import CwF NaturalModelCwF CwFWeaken CwFTypeCat
+  CwFTySubst CwFPseudoMor CwFPi CwFPiMaps CwFPiMapsWk CwFPseudoPreserves
+  CwFPseudoPiStable CwFPseudoPiCmp CwFPseudoPiIso CwFGlueSigmaSubst CwFPseudoGenericTm.
 
 (** * 1. The two sides on the generic term *)
 

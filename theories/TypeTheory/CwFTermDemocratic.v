@@ -37,10 +37,10 @@
 
 From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import UniqueChoice.
-From Quince.Categories Require Import Category Functor Iso.
-From Quince.TypeTheory Require Import CwF CwFCalculus CwFCalculusBoundary CwFTermClasses
-  CwFTermCategory CwFTermTypes CwFTermModel CwFUnit CwFSigma CwFTermUnitId CwFTermProj
-  CwFDemocratic CwFSigmaExt.
+From Quince.Categories Require Import Iso.
+From Quince.TypeTheory Require Import CwFCalculus CwFCalculusBoundary CwFTermClasses
+  CwFTermCategory CwFTermTypes CwFTermModel CwFTermUnitId CwFTermProj CwFDemocratic
+  CwFSigmaExt.
 
 Section TermDemocratic.
 

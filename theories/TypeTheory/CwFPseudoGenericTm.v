@@ -28,11 +28,12 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types.
-From Quince.Categories Require Import Category Functor Iso FullyFaithful.
-From Quince.TypeTheory Require Import CwF NaturalModelCwF CwFWeaken CwFTypeCat CwFTySubst
-  CwFTySubstLaws CwFPseudoMor CwFPi CwFPiMaps CwFPiIsoTy CwFPseudoPreserves
-  CwFPseudoWeaken CwFPseudoPiStable CwFPseudoSigmaTm CwFTyPaths CwFGlueLift CwFGlueSigmaSubst.
+From HoTT Require Import Basics.
+From Quince.Categories Require Import Category Functor Iso.
+From Quince.TypeTheory Require Import CwF NaturalModelCwF CwFWeaken CwFTypeCat
+  CwFTySubst CwFTySubstLaws CwFPseudoMor CwFPi CwFPiMaps CwFPseudoPreserves
+  CwFPseudoWeaken CwFPseudoPiStable CwFPseudoSigmaTm CwFTyPaths CwFGlueLift
+  CwFGlueSigmaSubst.
 
 (** * 1. Maps of terms along a path of the base *)
 

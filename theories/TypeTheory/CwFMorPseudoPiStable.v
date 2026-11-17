@@ -33,10 +33,11 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Categories Require Import Category Functor Iso IdtomorSquare FunctorUnitors.
-From Quince.TypeTheory Require Import CwF NaturalModelCwF CwFWeaken CwFTransport CwFTypeCat CwFTySubst CwFTySubstLaws CwFPi CwFPiMaps
-  CwFMorphism CwFMorPi CwFPseudoMor CwFMorPseudo CwFPseudoPreserves CwFPseudoPiStable
-  CwFUnit CwFIdentity CwFSigma CwFTermModel CwFTermMorPi CwFTermPseudo.
+From Quince.Categories Require Import Category Functor Iso IdtomorSquare.
+From Quince.TypeTheory Require Import CwF NaturalModelCwF CwFWeaken CwFTransport
+  CwFTypeCat CwFPi CwFPiMaps CwFMorphism CwFMorPi CwFPseudoMor CwFMorPseudo
+  CwFPseudoPreserves CwFPseudoPiStable CwFUnit CwFIdentity CwFSigma CwFTermMorPi
+  CwFTermPseudo.
 
 (** * 1. Terms of [λ⁻¹] along paths of types *)
 

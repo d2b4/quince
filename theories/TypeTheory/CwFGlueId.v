@@ -37,7 +37,7 @@
 From HoTT Require Import Basics Types HFiber.
 From Quince.Categories Require Import Category Functor Iso FullyFaithful.
 From Quince.TypeTheory Require Import CwF CwFTypeCat CwFTySubst CwFPseudoMor CwFIdentity
-  CwFMorUnitId CwFPseudoPreserves CwFGlueTy CwFGlueTm CwFGlueExt CwFGlue.
+  CwFMorUnitId CwFPseudoPreserves CwFGlueTy CwFGlueTm CwFGlue.
 
 (** * 1. Morphisms into identity types *)
 

@@ -36,10 +36,10 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types.
-From Quince.Categories Require Import Category Functor Iso Comma NaturalTransformation.
-From Quince.TypeTheory Require Import CwF CwFWeaken CwFTypeCat CwFTySubst CwFMorphism CwFPseudoMor
-  CwFMorPseudo CwFPseudoPreserves CwFPseudoTrans CwFGlueTy CwFGlueTm CwFGlueLift CwFGlueExt
+From HoTT Require Import Basics.
+From Quince.Categories Require Import Category Functor Iso NaturalTransformation.
+From Quince.TypeTheory Require Import CwF CwFWeaken CwFTypeCat CwFMorphism CwFPseudoMor
+  CwFMorPseudo CwFPseudoPreserves CwFPseudoTrans CwFGlueTy CwFGlueLift CwFGlueExt
   CwFGlue CwFGluePiTy.
 
 (** * 1. Parts of glued contexts and types moved along paths *)

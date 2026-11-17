@@ -29,10 +29,10 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types.
-From Quince.Categories Require Import Category Functor Iso FullyFaithful.
+From HoTT Require Import Basics.
+From Quince.Categories Require Import Category Functor Iso.
 From Quince.TypeTheory Require Import CwF CwFWeaken CwFTypeCat CwFTySubst CwFPseudoMor
-  CwFPseudoWeaken CwFGlueTy CwFGlueLift.
+  CwFPseudoWeaken CwFGlueLift.
 
 (** * 1. Pullbacks along a functor *)
 

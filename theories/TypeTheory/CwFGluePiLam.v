@@ -25,11 +25,11 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types.
-From Quince.Categories Require Import Category Functor Iso Comma.
-From Quince.TypeTheory Require Import CwF NaturalModelCwF CwFWeaken CwFTypeCat CwFPseudoMor
-  CwFPi CwFPseudoPreserves CwFGlueTy CwFGlueTm CwFGlueLift CwFGlueExt CwFGlue CwFGlueId
-  CwFGluePiTy CwFGluePiCond.
+From HoTT Require Import Basics.
+From Quince.Categories Require Import Category Functor.
+From Quince.TypeTheory Require Import CwF CwFTypeCat CwFPseudoMor CwFPi
+  CwFPseudoPreserves CwFGlueTy CwFGlueLift CwFGlueExt CwFGlue CwFGlueId CwFGluePiTy
+  CwFGluePiCond.
 
 Section GluePiLam.
 

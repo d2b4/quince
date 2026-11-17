@@ -32,8 +32,8 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types.
-From Quince.Categories Require Import Category Functor Iso FullyFaithful Comma.
+From HoTT Require Import Basics.
+From Quince.Categories Require Import Category Functor Iso FullyFaithful.
 From Quince.TypeTheory Require Import CwF CwFWeaken CwFTypeCat CwFTySubst CwFTySubstLaws
   CwFPseudoMor CwFPi CwFPseudoPreserves CwFPseudoPiStable CwFPseudoPiIso CwFPseudoPiSubst
   CwFGlueTy CwFGlueExt CwFGlue CwFGlueSigmaSubst CwFGluePiTy CwFGluePiSubstMap CwFTyPaths.

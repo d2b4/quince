@@ -31,13 +31,13 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Categories Require Import Category Functor Comma.
+From Quince.Categories Require Import Category Functor.
 From Quince.TypeTheory Require Import CwF CwFUnit CwFIdentity CwFPi CwFSigma CwFMorphism
-  CwFMorUnitId CwFMorPi CwFMorSigma CwFMorComposePreserves CwFPseudoMor CwFPseudoPreserves
-  CwFPseudoPiStable CwFGlueTy CwFGlueTm CwFGlueExt CwFGlue CwFGlueUnit CwFGlueId CwFGlueSigmaTy
-  CwFGlueSigma CwFGluePiTy CwFGluePi CwFTermClasses CwFTermCategory CwFTermTypes CwFTermInterp
-  CwFTermModel CwFTermUnitId CwFTermLam CwFTermProj CwFTermMor CwFTermMorUnitId
-  CwFTermMorPi CwFTermMorSigma CwFTermContr CwFTermPseudo.
+  CwFMorUnitId CwFMorPi CwFMorSigma CwFMorComposePreserves CwFPseudoMor
+  CwFPseudoPiStable CwFGlueTy CwFGlueExt CwFGlue CwFGlueUnit CwFGlueId CwFGlueSigmaTy
+  CwFGlueSigma CwFGluePiTy CwFGluePi CwFTermClasses CwFTermCategory CwFTermTypes
+  CwFTermInterp CwFTermModel CwFTermUnitId CwFTermLam CwFTermProj CwFTermMor
+  CwFTermMorUnitId CwFTermMorPi CwFTermMorSigma CwFTermContr CwFTermPseudo.
 
 (** The contexts of the term model form a set. *)
 Global Instance ishset_tctx_ob `{Univalence} (u : Bool) : IsHSet (cat_ob (tctx_precategory_u u))
