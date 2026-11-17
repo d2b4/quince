@@ -18,6 +18,913 @@ the three together. The hints follow section 5's style: functions are total
 (`C -> C`, `R -> C`), hypotheses restrict them to a disc or an interval, and
 a derivative is a function passed in, as `FTC_Riemann` takes `F` and `f`.
 
+## Holomorphic functions (a2)
+
+Ready. Every prerequisite is present in `Complex/`.
+
+**Statements.**
+
+- Beck, Proposition 2.1.6, p. 24: for `f`, `g` with domain `G`, `z₀` an
+  accumulation point of `G` and `c` in `C`, if `lim f` and `lim g` exist
+  at `z₀` then (a) `lim (f + c g) = lim f + c lim g`, (b)
+  `lim (f g) = lim f · lim g`, (c) `lim (f / g) = lim f / lim g`, where
+  (c) also requires `lim g ≠ 0`.
+- Beck, Proposition 2.2.5, p. 27: for `f`, `g` differentiable at `z`, (a)
+  `(f + c g)' = f' + c g'` for any `c` in `C`, and (d)
+  `(zⁿ)' = n zⁿ⁻¹` for any nonzero integer `n`.
+
+The forms to prove, which are the parts row (a) lacks:
+
+- F1. 2.1.6 (a) for every `c`.
+- F2. 2.1.6 (c) for quotients.
+- F3. 2.2.5 (a) for every `c`, as one lemma; `CDerivative` has the sum and
+  the constant factor as two.
+- F4. 2.2.5 (d) for negative `n`: for a natural `n` and `z ≠ 0`,
+  `(1 / zⁿ⁺¹)' = −(n + 1) / zⁿ⁺²`.
+
+Departures. The domain is every point other than `z₀`, as in `CLimit`.
+Quince has no integer power on a field, so the exponent `−(n + 1)` is
+written as the reciprocal of `npow w (S n)`. F4 has the hypothesis
+`z ≠ 0`, which Beck's (d) omits (see "Faults").
+
+**Route.**
+
+1. F1: the constant map has limit `c` (`C_limit_const`), so
+   `C_limit_mult` gives the factor and `C_limit_plus` the sum.
+2. F2: `C_limit_mult` with `C_limit_inv`, since `f z / g z` is
+   `f z * / g z`.
+3. F3: `C_derivable_pt_lim_plus` with `C_derivable_pt_lim_scal`.
+4. F4: `C_derivable_pt_lim_inv` applied to `C_derivable_pt_lim_npow`
+   gives the value `−((n + 1) zⁿ / (zⁿ⁺¹ zⁿ⁺¹))`; transport it to
+   `−((n + 1) / zⁿ⁺²)` by a field identity with `z ≠ 0`.
+
+**Lemmas in build order.** L1 to L4 compiled with the proofs shown.
+
+L1. `lim c f = c lim f`. L2. F1. L3. F2. L4. F3.
+
+```coq
+Lemma C_limit_scal (c : C) (f : C -> C) (z0 l : C)
+  : C_limit f z0 l -> C_limit (fun z => c * f z) z0 (c * l).
+Proof. exact (C_limit_mult _ f z0 c l (C_limit_const c z0)). Qed.
+
+Lemma C_limit_linear (f g : C -> C) (c z0 l m : C)
+  : C_limit f z0 l -> C_limit g z0 m -> C_limit (fun z => f z + c * g z) z0 (l + c * m).
+Proof.
+  intros hf hg. exact (C_limit_plus f _ z0 l _ hf (C_limit_scal c g z0 m hg)).
+Qed.
+
+Lemma C_limit_div (f g : C -> C) (z0 l m : C) (ne : m <> 0)
+  : C_limit f z0 l -> C_limit g z0 m -> C_limit (fun z => f z / g z) z0 (l / m).
+Proof.
+  intros hf hg. exact (C_limit_mult f _ z0 l _ hf (C_limit_inv g z0 m ne hg)).
+Qed.
+
+Lemma C_derivable_pt_lim_linear (f g : C -> C) (c z l m : C)
+  : C_derivable_pt_lim f z l -> C_derivable_pt_lim g z m
+    -> C_derivable_pt_lim (fun w => f w + c * g w) z (l + c * m).
+Proof.
+  intros hf hg.
+  exact (C_derivable_pt_lim_plus f _ z l _ hf (C_derivable_pt_lim_scal c g z m hg)).
+Qed.
+```
+
+L5. F4: `(1 / wⁿ⁺¹)' = −(n + 1) / zⁿ⁺²` at `z ≠ 0`.
+
+```coq
+Theorem C_derivable_pt_lim_inv_npow (n : nat) (z : C) (nz : z <> 0)
+  : C_derivable_pt_lim (fun w => / npow w (S n)) z (- (C_of_R (INR (S n)) * / npow z (S (S n)))).
+```
+
+Tested by hand: at `n = 0` the value is `−1 / z²`, which is
+`C_derivable_pt_lim_inv_id`'s `- (/ w0 * / w0)`; at `n = 1`,
+`(1 / z²)' = −2 / z³`.
+
+**Already in Quince.**
+
+- `Complex/CLimit.v`: `C_limit_const`, `C_limit_plus`, `C_limit_neg`.
+- `Complex/CLimitAlgebra.v`: `C_limit_mult`, `C_limit_inv` (the reciprocal
+  of a map with a nonzero limit).
+- `Complex/CDerivative.v`: `C_derivable_pt_lim_plus`,
+  `C_derivable_pt_lim_scal`.
+- `Complex/CDerivativeRational.v`: `C_derivable_pt_lim_inv`, whose value is
+  `- (l / (f z * f z))`; `C_derivable_pt_lim_inv_id`;
+  `C_derivable_pt_lim_npow`, `(wⁿ⁺¹)' = (n + 1) zⁿ`;
+  `C_derivable_pt_lim_div`.
+- `Analysis/ComplexSeries.v`: `Cnpow_neq_0`.
+- `Complex/CPrincipalPart.v`: `C_derivable_inv_npow_sub` already
+  differentiates `1 / (w − p)ᵏ`, with the value left as
+  `- (npow_sub_deriv p k z / (npow (z - p) k * npow (z - p) k))`, and
+  `inv_npow_algebra` is the field identity it needs. That file is far
+  above `CDerivativeRational` in the import order and is under
+  `ExcludedMiddle`, so prove L5 from `C_derivable_pt_lim_inv`, not from it.
+
+Quince lacks only L1 to L5.
+
+**Obstacles.** None is classical. The headers of `CLimit`, `CLimitAlgebra`
+and `CDerivativeRational` say these parts are "not stated", and row (a)'s
+Sources cell sends them to (a2); the batch that lands them corrects those
+sentences.
+
+**Split.** One sub-node, (a2) itself, one session. L1 to L3 go in
+`Complex/CLimitAlgebra` (L1 needs `C_limit_mult`), L4 in
+`Complex/CDerivative`, L5 in `Complex/CDerivativeRational`. Locators:
+Beck, Propositions 2.1.6 (p. 24) and 2.2.5 (p. 27).
+
+**Faults in the source.** Beck, Proposition 2.2.5 (d), p. 27, states
+`(zⁿ)' = n zⁿ⁻¹` "for any nonzero integer n" at any `z` in `C`. For
+negative `n` the map `zⁿ` is not defined at `z = 0`, so the hypothesis
+`z ≠ 0` is missing there. Checked by reading the statement on the rendered
+page; F4 carries the hypothesis.
+
+**Checked against.** Beck, edition 1.6, pp. 24, 27 (rendered pages). The
+Quince declarations named were found by `git grep` at `2c4ebfcd`, and the
+statements typecheck there, with their proofs `Admitted` unless a proof is
+shown, in a scratch file outside the repository.
+
+## Holomorphic functions (a3)
+
+Ready. Short: Beck proves the statement in full, and
+`CDerivative`'s chain rule already goes through the same slope.
+
+**Statement.** Beck, Proposition 2.2.8, p. 28 (the proof runs on to p. 29;
+"bijection" and "inverse" are Definition 2.2.7, p. 28): for open sets
+`G`, `H` in `C`, a bijection `f : G → H` with inverse `g : H → G`, and
+`w₀` in `H`, if `f` is differentiable at `g(w₀)` with `f'(g(w₀)) ≠ 0` and
+`g` is continuous at `w₀`, then `g` is differentiable at `w₀` with
+`g'(w₀) = 1 / f'(g(w₀))`.
+
+The form to prove:
+
+- F1. If `f (g w) = w` for every `w` within `d > 0` of `w₀`, `g` is
+  continuous at `w₀`, and `f` has derivative `l ≠ 0` at `g w₀`, then `g`
+  has derivative `1 / l` at `w₀`.
+
+Departure. F1 asks only that `g` be a right inverse of `f` near `w₀`.
+Beck's statement follows from it: `H` is open, so it holds a disc about
+`w₀`, and `f (g w) = w` on `H`. Neither `g (f z) = z` nor an open domain
+for `f` is used. Row (c3) needs exactly this local form (see its
+"Faults").
+
+**The proof to follow.** Beck, pp. 28–29. In Quince's terms:
+
+1. For `w` within `d` of `w₀`, `w − w₀` is
+   `C_slope f (g w₀) l (g w) * (g w − g w₀)` (L1 below, from
+   `C_slope_mult`). For `w ≠ w₀` this gives `g w ≠ g w₀` (L2), a step
+   Beck's proof uses without saying so when it divides by
+   `g(w) − g(w₀)`.
+2. So near `w₀`, off `w₀`, the difference quotient of `g` is
+   `/ C_slope f (g w₀) l (g w)`.
+3. `C_limit_comp` with `hg` and `C_slope_continuous` gives the limit `l`
+   of `C_slope f (g w₀) l (g w)` at `w₀`, since `C_slope_at` makes the
+   slope's value at `g w₀` equal to `l`; `C_limit_inv` gives `/ l`.
+4. `C_limit_near_ext` carries the limit to the difference quotient, and
+   `C_limit_shift` puts it in the form `h → 0` that
+   `C_derivable_pt_lim` unfolds to.
+
+**Typechecked statements.** L1 and L2 compiled with the proofs shown; L3
+is F1.
+
+```coq
+Lemma C_inverse_slope (f g : C -> C) (w0 l w : C) (e : f (g w) = w) (e0 : f (g w0) = w0)
+  : w - w0 = C_slope f (g w0) l (g w) * (g w - g w0).
+Proof.
+  pose proof (C_slope_mult f (g w0) l (g w)) as S. rewrite e, e0 in S. exact S.
+Qed.
+
+Lemma C_inverse_neq (f g : C -> C) (w0 w : C) (e : f (g w) = w) (e0 : f (g w0) = w0)
+  (n : w <> w0) : g w <> g w0.
+Proof. intro p. apply n. rewrite <- e, <- e0, p. reflexivity. Qed.
+
+Theorem C_derivable_pt_lim_inverse (f g : C -> C) (w0 l : C) (d : R) (pd : 0 < d)
+  (hfg : forall w, Cmod (w - w0) < d -> f (g w) = w)
+  (hg : C_continuous_at g w0)
+  (hf : C_derivable_pt_lim f (g w0) l) (nl : l <> 0)
+  : C_derivable_pt_lim g w0 (/ l).
+```
+
+The test, which compiled: the identity is its own inverse, with derivative
+`/ 1`.
+
+```coq
+Example C_derivable_pt_lim_inverse_id (w0 : C) : C_derivable_pt_lim (fun w => w) w0 (/ 1).
+Proof.
+  refine (C_derivable_pt_lim_inverse (fun z => z) (fun w => w) w0 1 1 Rlt_0_1 (fun _ _ => idpath)
+            (C_limit_id w0) (C_derivable_pt_lim_id w0) _).
+  refine (decfield_mult_one_nonzero (A := C) 1 1 _). cring_paths.
+Qed.
+```
+
+**Already in Quince.** `Complex/CDerivative.v`: `C_slope`, `C_slope_at`,
+`C_slope_off`, `C_slope_mult`, `C_slope_continuous`, `C_derivable_pt_lim`.
+`Complex/CLimit.v`: `C_limit_comp`, `C_limit_near_ext`, `C_limit_shift`,
+`C_limit_unshift`, `Cnear_ball`, `Cnear_off`, `Cnear_and`,
+`C_continuous_at`. `Complex/CLimitAlgebra.v`: `C_limit_inv`.
+`Hierarchy/DecField.v`: `decfield_mult_one_nonzero`. No `ExcludedMiddle`
+is needed: `C_slope` decides `w = w₀` by `C_decpaths`.
+
+**Split.** One sub-node, (a3) itself, one session, one file (for example
+`Complex/CDerivativeInverse.v`). Locator: Beck, Proposition 2.2.8, pp.
+28–29.
+
+**Faults in the source.** None in Proposition 2.2.8.
+
+**Checked against.** Beck, edition 1.6, pp. 28–29 (rendered pages). The
+Quince declarations named were found by `git grep` at `2c4ebfcd`, and the
+statements typecheck there, with their proofs `Admitted` unless a proof is
+shown, in a scratch file outside the repository.
+
+## Holomorphic functions (a4)
+
+Ready. Short: Beck's proof is complete once the angle
+between two tangent vectors is defined, and its one computation is
+`CPath`'s `path_deriv_comp`.
+
+**Statement.** Beck, Proposition 2.2.6, p. 28: if `f` is holomorphic at
+`a` with `f'(a) ≠ 0`, and `γ₁`, `γ₂` are two smooth paths through `a`
+making an angle of `φ` with each other, then `f` transforms them into
+smooth paths which meet at `f(a)` and make an angle of `φ` with each
+other.
+
+Beck does not define the angle between two paths. His proof takes it
+between the tangent vectors `γ₁'(0)` and `γ₂'(0)`, and concludes because
+`f` multiplies both by the same nonzero number `f'(a)`.
+
+The forms to prove:
+
+- D1. For `u`, `v` in `C` and a real `φ`, "`v` is at the angle `φ` from
+  `u`" means `conj u · v = |u| |v| (cos φ + i sin φ)`. For nonzero `u`,
+  `v` this says `v / |v| = (cos φ + i sin φ) u / |u|`.
+- F1. Multiplying both vectors by one `l` keeps the angle.
+- F2. If `f` has derivative `l ≠ 0` at `a`, the paths `g₁`, `g₂` pass
+  through `a` at `t₁`, `t₂` with nonzero derivatives `u`, `v` there, and
+  `v` is at the angle `φ` from `u`, then `f ∘ g₁` and `f ∘ g₂` have the
+  derivatives `l u` and `l v` at `t₁` and `t₂`, both nonzero, and `l v` is
+  at the angle `φ` from `l u`.
+
+Departures. D1 is this hint's own; it needs no argument function, and it fixes
+`φ` only up to a multiple of `2π`. The angle is oriented, from `u` to `v`,
+which implies Beck's unoriented statement. F2 asks for a derivative of `f`
+at `a` only, not on a disc, and lets each path pass through `a` at its own
+parameter, where Beck takes `γ₁(0) = γ₂(0) = a`. "Smooth" enters as the
+nonzero derivative at the point; `CPath`'s header says its C¹ paths do not
+ask for one.
+
+The row's Sources cell says the row is "over (a) and angles between
+paths, which no row defines". D1 is three lines and belongs in the row's
+own file, so no new row is needed.
+
+**The proof to follow.** Beck, p. 28. Step 1 is `path_deriv_comp`, with
+`e1 : g1 t1 = a` transported into `hf`. Step 2: `l u ≠ 0` by
+`decfield_mult_nonzero`. Step 3 is F1: `conj (l u) (l v)` is
+`(conj l · l) (conj u · v)`, and `|l u| |l v|` is `|l|² |u| |v|`, by
+`Cconj_mult`, `Cmod_mult`, `Cmult_conj` and `Cmod_sq`.
+
+**Typechecked statements.**
+
+```coq
+Definition C_angle (u v : C) (phi : R) : Type
+  := Cconj u * v = C_of_R (Cmod u * Cmod v) * Build_C (cos phi) (sin phi).
+
+Lemma C_angle_mult (l u v : C) (phi : R)
+  : C_angle u v phi -> C_angle (l * u) (l * v) phi.
+
+Theorem conformal_at (f : C -> C) (a l : C) (g1 g2 : R -> C) (t1 t2 : R) (u v : C) (phi : R)
+  (hf : C_derivable_pt_lim f a l) (nl : l <> 0)
+  (e1 : g1 t1 = a) (e2 : g2 t2 = a)
+  (h1 : path_deriv g1 t1 u) (h2 : path_deriv g2 t2 v) (nu : u <> 0) (nv : v <> 0)
+  (ha : C_angle u v phi)
+  : (path_deriv (fun s => f (g1 s)) t1 (l * u)) * (path_deriv (fun s => f (g2 s)) t2 (l * v))
+    * (l * u <> 0) * (l * v <> 0) * C_angle (l * u) (l * v) phi.
+```
+
+The test of D1, which compiled: `i` is at a right angle from `1`.
+
+```coq
+Example C_angle_1_Ci (phi : R) (ec : cos phi = 0) (es : sin phi = 1) : C_angle 1 Ci phi.
+Proof.
+  unfold C_angle. rewrite ec, es, Cmod_1, Cmod_Ci. apply path_C; cbn; cring_paths.
+Qed.
+```
+
+F1 was tested by hand at `u = 1`, `v = i`, `l = 2i`, `φ = π/2`:
+`conj (2i) · (−2) = 4i = |2i| |−2| i`.
+
+**Already in Quince.** `Complex/CPath.v`: `path_deriv`, and
+`path_deriv_comp`, which gives `path_deriv (fun s => F (g s)) t (l * m)`
+from `path_deriv g t m` and `C_derivable_pt_lim F (g t) l`.
+`Analysis/ComplexModulus.v`: `Cconj`, `Cconj_mult`, `Cmult_conj`,
+`Cmod_sq`, `Cmod_mult`, `Cmod_1`, `Cmod_Ci`.
+`Hierarchy/DecField.v`: `decfield_mult_nonzero`. `Analysis/TrigSeries.v`
+has `cos` and `sin` with no `ExcludedMiddle`, so nothing here needs it.
+No definition of an angle was found in `theories/` (searched for
+declarations named `angle`).
+
+**Split.** One sub-node, (a4) itself, one session, one file (for example
+`Complex/CConformal.v`). Locator: Beck, Proposition 2.2.6, p. 28.
+
+**Faults in the source.** None; the angle is left undefined, as said
+above.
+
+**Checked against.** Beck, edition 1.6, p. 28 (rendered pages). The Quince
+declarations named were found by `git grep` at `2c4ebfcd`, and the
+statements typecheck there, with their proofs `Admitted` unless a proof is
+shown, in a scratch file outside the repository.
+
+## Holomorphic functions (b2)
+
+Ready. Half of the row is one step from present: `CAnalyticDeriv`'s
+`C_ps_deriv_sum` already constructs the derived series' sum on a disc.
+
+**Statements.** Beck, Theorem 8.1.2, p. 121: if
+`f(z) = Σ_{k≥0} c_k (z − z₀)ᵏ` has radius of convergence `R > 0`, then
+`f'(z) = Σ_{k≥1} k c_k (z − z₀)ᵏ⁻¹` for any `z` in `D[z₀, R]`, and the
+radius of convergence of this power series is also `R`.
+
+The forms to prove:
+
+- F1. If `Σ a_k (z − c)ᵏ` sums to `f z` at every `z` of the disc of
+  radius `R₀` about `c`, then some `f'` sums the derived series at every
+  point of that disc and is the derivative of `f` on it. No bound on the
+  coefficients is a hypothesis, and no `ExcludedMiddle`.
+- F2. `ρ` is the radius of `Σ |a_k| xᵏ` exactly when it is the radius of
+  the derived series, in `Radius`'s sense (`is_radius`); and the terms of
+  one are bounded at every radius exactly when the other's are (`R = ∞`).
+- F3. Beck's statement for a radius given as a least upper bound, under
+  `ExcludedMiddle`: `f` and `f'` exist on the disc of radius `ρ`, `f'` is
+  the derivative of `f` there, and the derived series has radius `ρ`.
+
+Departures. Quince's radius is the least upper bound of the `r ≥ 0` at
+which `|a_k| rᵏ` is bounded; the header of `Analysis/ComplexPowerSeries`
+says how that differs from Beck's. F1 is stated for any disc on which the
+series sums, which covers the disc of convergence. The derived
+coefficients are `C_ps_deriv_coef a k = (k + 1) a_{k+1}`, so the derived
+series is indexed from `0`.
+
+**Route.**
+
+1. L1: a series that sums at every point of the disc of radius `R₀` has
+   terms bounded at every `r` with `0 ≤ r < R₀`: it sums at `c + r`, and
+   `C_ps_cv_bounded` bounds the terms at `|c + r − c| = r`.
+2. L2 (F1): for `z` in the disc choose `|z − c| < ρ' < r < R₀`. The
+   coefficients are bounded at `r` (L1), so the derived ones are bounded
+   at `ρ'` (`C_ps_deriv_bounded`) and the derived series sums at `z`
+   (`C_abel`). `C_disc_values` makes the sums one function `f'`.
+   `C_ps_derivable` at the radius `r` gives the derivative at `z`.
+   `C_ps_deriv_sum` does the first half of this for a radius with bounded
+   terms.
+3. L3: if `(k + 1) |a_{k+1}| rᵏ ≤ M` for all `k` and `r ≥ 0`, then
+   `|a_{k+1}| rᵏ⁺¹ ≤ M r` and `|a₀| r⁰ = |a₀|`, so `|a₀| + M r` bounds the
+   terms of `a` at `r`. This is Beck's remark that the coefficients of
+   `(z − z₀) f'(z)` are larger than those of `f(z)`.
+4. L4, L5 (F2): with L3 and `C_ps_deriv_bounded`. An upper bound `u` of
+   the derived series' radii bounds every radius `r` of `a`: decide
+   `r ≤ u` by `Rle_lt_dec`; if `u < r` the midpoint is a radius of the
+   derived series above `u`. So no `ExcludedMiddle` enters.
+5. L6: `ps_entire` from L3. L7 (F3): `C_radius_inside_at` and
+   `C_sum_cv_abs` sum the series inside `ρ`, `C_disc_values` gives `f`,
+   then L2 and L4.
+
+**Lemmas in build order.** L1 compiled with the proof shown. L4 compiled
+with a full proof from L3 and `C_ps_deriv_bounded` (twelve lines, by step
+4). The rest are `Admitted`.
+
+L1. Terms bounded at every smaller radius.
+
+```coq
+Lemma C_ps_disc_bounded (a : nat -> C) (c : C) (R0 : R) (f : C -> C)
+  (ha : forall z, Cmod (z - c) < R0 -> C_infinite_sum (C_ps_term a (z - c)) (f z))
+  (r : R) (h0 : 0 ≤ r) (hr : r < R0)
+  : ps_bounded (fun k => Cmod (a k)) r.
+Proof.
+  pose (z := c + C_of_R r).
+  assert (e : z - c = C_of_R r) by (unfold z; cring_paths).
+  assert (m : Cmod (z - c) = r) by (rewrite e, Cmod_C_of_R; exact (Rabs_pos_eq _ h0)).
+  assert (hz : Cmod (z - c) < R0) by (rewrite m; exact hr).
+  pose proof (C_ps_cv_bounded a _ _ (ha z hz)) as B. rewrite m in B. exact B.
+Qed.
+```
+
+L2. F1.
+
+```coq
+Theorem C_ps_disc_holomorphic (a : nat -> C) (c : C) (R0 : R) (f : C -> C)
+  (ha : forall z, Cmod (z - c) < R0 -> C_infinite_sum (C_ps_term a (z - c)) (f z))
+  : {f' : C -> C
+     & ((forall z, Cmod (z - c) < R0
+         -> C_infinite_sum (C_ps_term (C_ps_deriv_coef a) (z - c)) (f' z))
+        * holomorphic_on (Cdisc c R0) f f')%type}.
+```
+
+L3. Bounded derived terms bound the terms. L4, L5. F2. L6. `R = ∞`.
+
+```coq
+Lemma C_ps_bounded_of_deriv (a : nat -> C) (r : R) (h0 : 0 ≤ r)
+  (hb : ps_bounded (fun k => Cmod (C_ps_deriv_coef a k)) r)
+  : ps_bounded (fun k => Cmod (a k)) r.
+
+Theorem C_ps_deriv_radius (a : nat -> C) (rho : R)
+  (h : is_radius (fun k => Cmod (a k)) rho)
+  : is_radius (fun k => Cmod (C_ps_deriv_coef a k)) rho.
+
+Theorem C_ps_deriv_radius_inv (a : nat -> C) (rho : R)
+  (h : is_radius (fun k => Cmod (C_ps_deriv_coef a k)) rho)
+  : is_radius (fun k => Cmod (a k)) rho.
+
+Lemma ps_entire_of_deriv (a : nat -> C) (ha : ps_entire (C_ps_deriv_coef a)) : ps_entire a.
+```
+
+L7. F3, in a section with `` `{ExcludedMiddle} ``.
+
+```coq
+Theorem C_radius_holomorphic (a : nat -> C) (rho : R)
+  (h : is_radius (fun k => Cmod (a k)) rho) (c : C)
+  : {f : C -> C & {f' : C -> C
+     & ((forall z, Cmod (z - c) < rho -> C_infinite_sum (C_ps_term a (z - c)) (f z))
+        * (forall z, Cmod (z - c) < rho
+           -> C_infinite_sum (C_ps_term (C_ps_deriv_coef a) (z - c)) (f' z))
+        * holomorphic_on (Cdisc c rho) f f'
+        * is_radius (fun k => Cmod (C_ps_deriv_coef a k)) rho)%type}}.
+```
+
+This example, which compiled, pins the derived coefficients of the geometric
+series, `a_k = 1`:
+
+```coq
+Example C_ps_deriv_coef_one (k : nat)
+  : C_ps_deriv_coef (fun _ => 1) k = C_of_R (INR (S k)) * 1 := idpath.
+```
+
+Tested by hand on it. The terms `1 · rᵏ` are bounded for `r ≤ 1`, the
+derived terms `(k + 1) rᵏ` for `r < 1` only. So the two sets of radii
+differ at `r = 1` and have the same least upper bound, as L4 says; L3
+holds at `r = 0`, where the only nonzero term is `|a₀|`.
+
+**Already in Quince.**
+
+- `Complex/CPowerDerivative.v`: `C_ps_deriv_coef`, `Cmod_ps_deriv_coef`,
+  `C_ps_deriv_bounded` (bounded at `r` gives the derived series bounded at
+  each `0 < ρ < r`), `C_ps_derivable` (the theorem, with `f'` a
+  hypothesis and the coefficients bounded at `r`).
+- `Complex/CAnalyticDeriv.v`: `C_disc_values` (values given at the points
+  of a disc form one map; the order of `R` is decided, so no choice), and
+  `C_ps_deriv_sum`, which is F1's sum under `ps_bounded` at `r`.
+- `Complex/CPsIdentity.v`: `C_ps_sum`, the same for the series itself.
+- `Analysis/ComplexPowerSeries.v`: `C_ps_term`, `C_abel`,
+  `C_ps_cv_bounded`, `C_radius_inside`.
+  `Complex/CPowerSeriesCentre.v`: `C_radius_inside_at`.
+- `Analysis/Radius.v`: `ps_bounded`, `radius_set`, `radius_set_0`,
+  `is_radius`. `Analysis/ComplexSeries.v`: `C_sum_cv_abs`.
+  `Reals/Derived.v`: `Rle_lt_dec`.
+- `Complex/CPrincipalSeries.v`: `ps_entire`, `ps_entire_deriv` (the
+  converse of L6), `ps_bounded_le`.
+
+Quince lacks L1 to L7.
+
+**Obstacles.**
+
+- Beck's proof does not transfer. It uses Cauchy's integral formula for
+  `f'` (his Theorem 5.1.1, p. 81) and termwise integration (his
+  Corollary 7.4.10, p. 114). `C_ps_derivable` is already proved
+  directly, so F1 is short from it.
+- `ExcludedMiddle` enters F3 only, through `C_radius_inside_at`: a point
+  inside a least upper bound lies below some radius with bounded terms
+  only classically. F1 and F2 have none.
+- `C_ps_disc_holomorphic` cannot live in `CPowerDerivative`, which
+  `CAnalyticDeriv` imports; it needs `C_disc_values` from the latter.
+- The header of `CPowerDerivative` says the derived series' sum "is a
+  hypothesis, not constructed", and row (b)'s Sources cell says the same
+  in other words; the batch corrects both.
+
+**Split.** One sub-node, (b2) itself, one session: a new file after
+`CAnalyticDeriv` (for example `Complex/CPowerRadius.v`) for L1 to L5 and
+L7, and L6 beside `ps_entire_deriv` in `Complex/CPrincipalSeries`.
+Locator: Beck, Theorem 8.1.2, p. 121. Cauchy's theorem for a disc (c2)
+uses L1 and L2.
+
+**Faults in the source.** None found.
+
+**Checked against.** Beck, edition 1.6, p. 121 (rendered pages), pp. 81, 114
+(page text). The Quince declarations named were found by `git grep` at
+`2c4ebfcd`, and the statements typecheck there, with their proofs `Admitted`
+unless a proof is shown, in a scratch file outside the repository.
+
+## Holomorphic functions (c2)
+
+Ready. Short: the chain from Darboux sums to the row's theorem compiled
+with full proofs in a scratch file, about sixty lines, with no
+`ExcludedMiddle`.
+
+**Statement.** Beck, Proposition 4.1.8 (b), p. 63: for a piecewise smooth
+path `γ` parametrized by `γ(t)`, `a ≤ t ≤ b`, and `f` continuous on `γ`,
+define `−γ` by `−γ(t) := γ(a + b − t)`, `a ≤ t ≤ b`; then
+`∫_{−γ} f = − ∫_γ f`.
+
+The forms to prove:
+
+- F1. For a real `h` and `J`: if `J` is the integral of `h` on `[a, b]`
+  then it is the integral of `t ↦ h (a + b − t)` on `[a, b]`.
+- F2. If `I` is the integral of `f` along `(g, g')` on `[a, b]`, then
+  `−I` is the integral of `f` along the reversed path
+  `t ↦ g (a + b − t)`, whose derivative is `t ↦ − g' (a + b − t)`.
+- F3. The reversed path of a piecewise C¹ path is piecewise C¹, with the
+  break points `a + b − t` in the opposite order.
+
+Departures. F2 has no hypothesis on `f` or the path beyond the integral's
+existence: `has_path_integral` is a relation, and the reflection holds for
+every integrable integrand. Beck asks `f` continuous and `γ` piecewise
+smooth, which is F2 with F3.
+
+**Route.** This is not Beck's change of variables (see "Obstacles").
+
+1. Reflect a Darboux sum: a lower sum of `f` on `[a, b]` is a lower sum of
+   `t ↦ f (k − t)` on `[k − b, k − a]`, with the same value. Induction on
+   the sum; the first piece `[a, c]` with constant `m` becomes the last
+   piece `[k − c, k − a]`, appended by `lower_sum_concat` to a
+   `lower_sum_one`. The same for upper sums.
+2. So `squeezed` reflects, and with `k = a + b` the interval is `[a, b]`
+   again (F1). The parts of a complex integral reflect one by one.
+3. F2: the reversed integrand is `−1` times the reflected integrand;
+   `C_has_integral_scal` and `C_has_integral_ext`.
+4. F3: the derivative of `t ↦ g (a + b − t)` by
+   `derivable_pt_lim_affine` on the parts; a C¹ piece on
+   `[a + b − v, a + b − u]` reverses to one on `[u, v]`; pieces append at
+   the right end (L11), which turns the reversed list into an induction.
+
+**Lemmas in build order.** L1 to L7 and L11 compiled with full proofs; L8
+to L10 and L12 are `Admitted`. `path_reverse_start` and
+`path_reverse_end`, each one line, also compiled.
+
+L1, L2. A Darboux sum of the reflected map. L3. `squeezed` reflects.
+
+```coq
+Lemma lower_sum_reflect (f : R -> R) (k a b s : R)
+  : lower_sum f a b s -> lower_sum (fun t => f (k - t)) (k - b) (k - a) s.
+
+Lemma upper_sum_reflect (f : R -> R) (k a b S : R)
+  : upper_sum f a b S -> upper_sum (fun t => f (k - t)) (k - b) (k - a) S.
+
+Lemma squeezed_reflect (f : R -> R) (k a b J : R)
+  : squeezed f a b J -> squeezed (fun t => f (k - t)) (k - b) (k - a) J.
+```
+
+L4, L5. F1, for `squeezed` and for `RiemannInt`. L6. The complex integral.
+
+```coq
+Corollary squeezed_reverse (f : R -> R) (a b J : R)
+  : squeezed f a b J -> squeezed (fun t => f (a + b - t)) a b J.
+
+Theorem RiemannInt_reverse (f : R -> R) (a b : R) (p : Riemann_integrable f a b)
+  (q : Riemann_integrable (fun t => f (a + b - t)) a b)
+  : RiemannInt (fun t => f (a + b - t)) a b q = RiemannInt f a b p.
+
+Lemma C_has_integral_reverse (g : R -> C) (a b : R) (I : C)
+  : C_has_integral g a b I -> C_has_integral (fun t => g (a + b - t)) a b I.
+```
+
+L7. F2, with the reversed path and its derivative as definitions.
+
+```coq
+Definition path_reverse (g : R -> C) (a b : R) (t : R) : C := g (a + b - t).
+Definition path_reverse' (g' : R -> C) (a b : R) (t : R) : C := - g' (a + b - t).
+
+Lemma path_reverse_start (g : R -> C) (a b : R) : path_reverse g a b a = g b.
+Lemma path_reverse_end (g : R -> C) (a b : R) : path_reverse g a b b = g a.
+
+Theorem path_integral_reverse (f : C -> C) (g g' : R -> C) (a b : R) (I : C)
+  : has_path_integral f g g' a b I
+    -> has_path_integral f (path_reverse g a b) (path_reverse' g' a b) a b (- I).
+```
+
+L8 to L12. F3.
+
+```coq
+Lemma path_deriv_reverse (g : R -> C) (a b t : R) (l : C)
+  : path_deriv g (a + b - t) l -> path_deriv (path_reverse g a b) t (- l).
+
+Lemma IsC1On_reverse (g g' : R -> C) (a b u v : R)
+  : IsC1On g g' (a + b - v) (a + b - u) -> IsC1On (path_reverse g a b) (path_reverse' g' a b) u v.
+
+Lemma IsC1Piece_reverse (g g' : R -> C) (a b u v : R)
+  : IsC1Piece g g' (a + b - v) (a + b - u)
+    -> IsC1Piece (path_reverse g a b) (path_reverse' g' a b) u v.
+
+Lemma IsPiecewiseC1_snoc (g g' : R -> C) (ts : list R)
+  : forall a c b, IsPiecewiseC1 g g' a ts c -> IsC1Piece g g' c b
+    -> IsPiecewiseC1 g g' a (ts ++ c :: nil) b.
+
+Theorem IsPiecewiseC1_reverse (g g' : R -> C) (a b : R) (ts : list R)
+  : IsPiecewiseC1 g g' a ts b
+    -> IsPiecewiseC1 (path_reverse g a b) (path_reverse' g' a b) a
+         (reverse (list_map (fun t => a + b - t) ts)) b.
+```
+
+The tests, which compiled: the reversed path starts at `g (a + b − a)`,
+and one break at `c` goes to the break at `a + b − c`.
+
+```coq
+Example path_reverse_at_a (g : R -> C) (a b : R) : path_reverse g a b a = g (a + b - a) := idpath.
+
+Example reverse_break (a b c : R)
+  : reverse (list_map (fun t => a + b - t) (c :: nil)) = (a + b - c) :: nil := idpath.
+```
+
+**Already in Quince.**
+
+- `Analysis/DarbouxSums.v`: `lower_sum`, `upper_sum` (inductive, pieces
+  from the left), `lower_sum_one`, `upper_sum_one`, `lower_sum_eq`.
+  `Analysis/DarbouxAlgebra.v`: `lower_sum_concat`, `upper_sum_concat`.
+- `Analysis/IntegralLinear.v`: `squeezed`, `RiemannInt_squeeze`,
+  `integrable_squeezed`.
+- `Complex/CIntegral.v`: `C_has_integral_squeezed`,
+  `C_has_integral_of_squeezed`, `C_has_integral_scal`,
+  `C_has_integral_ext`.
+- `Complex/CPathIntegral.v`: `has_path_integral`; its header says
+  reversing a path "is not here". `Complex/CPath.v`: `path_deriv`,
+  `IsC1On`, `IsC1Piece`, `IsPiecewiseC1`.
+- `Analysis/ChainRule.v`: `derivable_pt_lim_affine`,
+  `derivable_pt_lim_reflect`. `Hierarchy/List.v`: `reverse`, `list_map`;
+  `Hierarchy/ListReverse.v`: `reverse_cons`.
+- Two special cases are present, both under `ExcludedMiddle` and by
+  primitives: `Analysis/IntegralReflect.v`, `riemann_reflect_continuous`
+  (`t ↦ 1 − t`, `f` continuous everywhere), and
+  `Complex/CSegmentSplit.v`, `segment_reverse` (a segment in a convex set
+  on which `f` is continuous). Leave both; L5 and L7 are the general
+  statements.
+
+Quince lacks L1 to L12; no concatenation lemma for `IsPiecewiseC1` was
+found.
+
+**Obstacles.**
+
+- The row says "by a change of variables in section 5's integral", as
+  Beck's proof does. That route is worse here.
+  `IntegrationRules.RiemannInt_substitution` and
+  `SubstitutionOn.RiemannInt_subst_on_rev` need `ExcludedMiddle` and a
+  continuous integrand, and the integrand of a piecewise C¹ path may jump
+  at a break point. Reflecting Darboux sums has no such limit and needs
+  no `ExcludedMiddle`.
+- `a + b − b` is not `a` by computation, so L4 transports along two
+  `cring_paths` equations.
+
+**Split.** One sub-node, (c2) itself, one session: L1 and L2 in
+`Analysis/DarbouxAlgebra`, L3 to L5 in `Analysis/IntegralReflect`, L6 in
+`Complex/CIntegral`, L7 to L12 in a new `Complex/CPathReverse.v`.
+Locator: Beck, Proposition 4.1.8 (b), p. 63.
+
+**Faults in the source.** None found.
+
+**Checked against.** Beck, edition 1.6, p. 63 (rendered pages). The Quince
+declarations named were found by `git grep` at `2c4ebfcd`, and the
+statements typecheck there, with their proofs `Admitted` unless a proof is
+shown, in a scratch file outside the repository.
+
+## Holomorphic functions (c3)
+
+(c3a) and (c3b) are ready. (c3c), the derivative of `Log`, is blocked on
+Holomorphic functions (a3), which is absent and ready.
+
+**Statements.**
+
+- Beck, Example 4.2.3, p. 65: since
+  `d/dz ((1/2i)(exp(iz) − exp(−iz))) = (1/2)(exp(iz) + exp(−iz))`,
+  `F(z) = sin z` is an antiderivative of `f(z) = cos z` on `C`.
+- Beck, Definition 3.4.4, p. 49: `sin z := (1/2i)(exp(iz) − exp(−iz))`,
+  `cos z := (1/2)(exp(iz) + exp(−iz))`. The same page checks that
+  `sin z` is the real `sin x` at a real `z = x`. Proposition 3.4.5, pp.
+  49–50, lists `cos² z + sin² z = 1`, `d/dz sin z = cos z` and
+  `d/dz cos z = − sin z` (those three on p. 50) without proof.
+- Beck, Example 4.2.4, p. 65: `F(z) = Log(z)` is an antiderivative of
+  `f(z) = 1/z` on `C ∖ R≤0`.
+- Beck, Definition 3.5.2, p. 51: `Arg z` is the unique argument of
+  `z ≠ 0` in `(−π, π]`, and `Log(z) := ln |z| + i Arg(z)` on `C ∖ {0}`.
+  Definition 3.5.1, p. 51: a branch of the logarithm on a region `G` is a
+  continuous `Log : G → C` with `exp(Log z) = z`. Proposition 3.5.4, p.
+  52: a branch of the logarithm on `G` is differentiable on `G` with
+  derivative `1/z`.
+
+The forms to prove:
+
+- F1. `sin` and `cos` on `C`, by Definition 3.4.4.
+- F2. `sin' = cos` and `cos' = − sin` at every point; so `sin` is a
+  primitive of `cos` on `C`.
+- F3. `sin² + cos² = 1`; on the real axis they are the real `sin` and
+  `cos`.
+- F4. On the slit plane `C ∖ R≤0`: `Arg z := 2 arctan (Im z / (|z| + Re
+  z))` lies in `(−π, π)`, and `|z| cos (Arg z) = Re z`,
+  `|z| sin (Arg z) = Im z`.
+- F5. `Log z := ln |z| + i Arg z` has `exp (Log z) = z` on the slit plane.
+- F6. `Log` is continuous on the slit plane.
+- F7. `Log' z = 1 / z` on the slit plane; so `Log` is a primitive of
+  `1 / z` there.
+
+Departures. The slit plane is the predicate `Im z = 0 → 0 < Re z`. F4's
+formula for `Arg` is this hint's own, the half-angle formula; Beck defines
+`Arg` by uniqueness and proves neither existence nor uniqueness. The
+formula is right only on the slit plane: on the negative real axis Beck's
+`Arg` is `π`, and the formula divides by `0`. The row asks for
+`C ∖ R≤0` only, so `Log` is not extended. That an argument in `(−π, π]`
+is unique is not proved here; nothing in the row needs it.
+
+**Route.**
+
+1. F1, F2: `Cexp` is its own derivative (`C_derivable_pt_lim_Cexp`); the
+   chain rule with `w ↦ i w` and `w ↦ −(i w)`, then the sum, the constant
+   factor and a ring identity. Following Beck's Example 4.2.3.
+2. F3: `Cexp_mult_neg` gives `exp(iz) exp(−iz) = 1`, and the identity is
+   algebra. On the reals, `Cexp_Ci` gives `exp(ix) = cos x + i sin x`,
+   and `sin_cos_neg` the value at `−x`; that needs `ExcludedMiddle`, as
+   `TrigIdentities` does.
+3. F4: with `t = Im z / (|z| + Re z)` and `θ = arctan t`,
+   `cos 2θ = (1 − t²)/(1 + t²)` and `sin 2θ = 2t/(1 + t²)`, from
+   `sin_cos_plus`, `tan_arctan`, `sin2_cos2` and `cos θ > 0`
+   (`cos_pos_pi_half` with `arctan_bounds`). On the slit plane
+   `|z| + Re z > 0`, and with `|z|² = (Re z)² + (Im z)²` the two quotients
+   are `Re z / |z|` and `Im z / |z|`. The bounds are `arctan_bounds`
+   doubled.
+4. F5: `Cexp_Re_Im` gives
+   `exp (Log z) = exps (ln |z|) (cos (Arg z) + i sin (Arg z))`;
+   `exp_is_series` and `exp_ln` turn the factor into `|z|`; then F4.
+5. F6: `Re`, `Im` and the modulus are continuous as maps into `C`
+   through `C_of_R`, each being 1-Lipschitz (`Rabs_Re_le`, `Rabs_Im_le`,
+   `Cmod_triang_inv`); a real map continuous at `p z₀` composes with them
+   (L8). `ln` is continuous at `|z| > 0` (`continuity_ln`), `arctan`
+   everywhere (`derivable_pt_lim_arctan` with `derivable_continuous_pt`),
+   and the quotient by `C_limit_div` of (a2), or `C_limit_mult` with
+   `C_limit_inv`. `C_parts` writes `Log z` as
+   `C_of_R (ln |z|) + i C_of_R (Arg z)`.
+6. F7: (a3)'s `C_derivable_pt_lim_inverse` with `f := Cexp`, `g := CLog`
+   and `w₀ := z`. Its hypotheses: `Cexp (CLog w) = w` near `z` by F5 and
+   the ball of L10; continuity by F6; the derivative of `Cexp` at `CLog z`
+   is `Cexp (CLog z) = z`, nonzero by L9. Following Beck's proof of
+   Proposition 3.5.4.
+
+**Lemmas in build order.**
+
+L1. F1. L2, L3. F2. L4. F3.
+
+```coq
+Definition Csin (z : C) : C := (Cexp (Ci * z) - Cexp (- (Ci * z))) / (2 * Ci).
+Definition Ccos (z : C) : C := (Cexp (Ci * z) + Cexp (- (Ci * z))) / 2.
+
+Lemma C_derivable_pt_lim_Csin (z : C) : C_derivable_pt_lim Csin z (Ccos z).
+Lemma C_derivable_pt_lim_Ccos (z : C) : C_derivable_pt_lim Ccos z (- Csin z).
+
+Corollary Csin_entire : holomorphic_on (fun _ => Unit) Csin Ccos.
+Corollary Ccos_entire : holomorphic_on (fun _ => Unit) Ccos (fun z => - Csin z).
+
+Lemma Csin2_Ccos2 (z : C) : Csin z * Csin z + Ccos z * Ccos z = 1.
+
+(* in a section with `{ExcludedMiddle} *)
+Lemma Csin_C_of_R (x : R) : Csin (C_of_R x) = C_of_R (sin x).
+Lemma Ccos_C_of_R (x : R) : Ccos (C_of_R x) = C_of_R (cos x).
+```
+
+L5 to L8. Real-valued maps on `C`, for F6.
+
+```coq
+Lemma C_continuous_Re (z0 : C) : C_continuous_at (fun z => C_of_R (Re z)) z0.
+Lemma C_continuous_Im (z0 : C) : C_continuous_at (fun z => C_of_R (Im z)) z0.
+Lemma C_continuous_Cmod (z0 : C) : C_continuous_at (fun z => C_of_R (Cmod z)) z0.
+
+Lemma C_continuous_real_comp (phi : R -> R) (p : C -> R) (z0 : C)
+  (hp : C_continuous_at (fun z => C_of_R (p z)) z0) (hphi : continuity_pt phi (p z0))
+  : C_continuous_at (fun z => C_of_R (phi (p z))) z0.
+```
+
+L9, L10. The slit plane: positive denominator, no zero, open.
+
+```coq
+Definition Cslit (z : C) : Type := Im z = 0 -> 0 < Re z.
+
+Lemma Cslit_pos (z : C) (hz : Cslit z) : 0 < Cmod z + Re z.
+Lemma Cslit_neq_0 (z : C) (hz : Cslit z) : z <> 0.
+Lemma Cslit_ball (z : C) (hz : Cslit z)
+  : {d : R & ((0 < d) * (forall w, Cmod (w - z) < d -> Cslit w))%type}.
+```
+
+L11 to L14. F4 and F5. L15 to L17. F6 and F7. All in a section with
+`` `{ExcludedMiddle} ``, since `arctan` is defined under it.
+
+```coq
+Definition CArg (z : C) : R := 2 * arctan (Im z / (Cmod z + Re z)).
+Definition CLog (z : C) : C := Build_C (ln (Cmod z)) (CArg z).
+
+Lemma CArg_bounds (z : C) : (- pi < CArg z) * (CArg z < pi).
+Lemma cos_double_arctan (t : R) : cos (2 * arctan t) = (1 - t * t) / (1 + t * t).
+Lemma sin_double_arctan (t : R) : sin (2 * arctan t) = 2 * t / (1 + t * t).
+Lemma CArg_cos_sin (z : C) (hz : Cslit z)
+  : (Cmod z * cos (CArg z) = Re z) * (Cmod z * sin (CArg z) = Im z).
+Theorem Cexp_CLog (z : C) (hz : Cslit z) : Cexp (CLog z) = z.
+
+Theorem CLog_continuous (z : C) (hz : Cslit z) : C_continuous_at CLog z.
+Theorem C_derivable_pt_lim_CLog (z : C) (hz : Cslit z) : C_derivable_pt_lim CLog z (/ z).
+Corollary CLog_holomorphic : holomorphic_on Cslit CLog (fun z => / z).
+
+Lemma CLog_C_of_R (x : R) (hx : 0 < x) : CLog (C_of_R x) = C_of_R (ln x).
+```
+
+The tests, which compiled. `sin 0 = 0`; and `Arg i = π/2`, the value in
+Beck's Example 3.5.3 (p. 51), which checks the half-angle formula.
+
+```coq
+Example Csin_0 : Csin 0 = 0.
+Proof.
+  unfold Csin. assert (e : Ci * 0 = (0 : C)) by cring_paths.
+  assert (e' : - (0 : C) = 0) by cring_paths.
+  rewrite e, e'. cring_paths.
+Qed.
+
+Example CArg_Ci : CArg Ci = pi / 2.
+Proof.
+  unfold CArg. cbn [Im Re Ci]. rewrite Cmod_Ci.
+  pose proof Rlt_0_1 as H1. pose proof Rlt_0_2 as H2. pose proof Rlt_0_4 as H4.
+  assert (e0 : (1 : R) + 0 = 1) by cring_paths.
+  rewrite e0.
+  assert (e : 1 / 1 = (1 : R)) by cfield_lra.
+  rewrite e, arctan_1.
+  assert (e4 : (4 : R) = 2 * 2) by cring_paths.
+  rewrite e4. cfield_lra.
+Qed.
+```
+
+Tested by hand: at `z = 1 − i`, `t = −1/(√2 + 1) = −(√2 − 1) = −tan (π/8)`,
+so `Arg z = −π/4`, as in Example 3.5.3; and F4's algebra,
+`(|z| + x)² − y² = 2x (|z| + x)` and `(|z| + x)² + y² = 2|z| (|z| + x)`
+for `|z|² = x² + y²`.
+
+**Already in Quince.**
+
+- `Analysis/ComplexExp.v`: `Cexp`, `Cexp_0`, `Cexp_Ci`
+  (`Cexp (Ci * C_of_R t) = Build_C (cos t) (sin t)`, no
+  `ExcludedMiddle`). `Complex/CExpAdd.v`: `Cexp_add`, `Cexp_mult_neg`,
+  `Cexp_Re_Im`
+  (`Cexp z = C_of_R (exps (Re z)) * Build_C (cos (Im z)) (sin (Im z))`).
+  `Complex/CPowerDerivative.v`: `C_derivable_pt_lim_Cexp`,
+  `Cexp_entire`.
+- `Complex/CDerivative.v`: `C_derivable_pt_lim_comp`,
+  `C_derivable_pt_lim_scal`, `C_derivable_pt_lim_plus`,
+  `C_derivable_pt_lim_minus`, `C_derivable_pt_lim_neg`.
+- `Analysis/Arctan.v` (under `ExcludedMiddle`): `arctan`,
+  `arctan_bounds`, `tan_arctan`, `arctan_0`, `arctan_1`,
+  `derivable_pt_lim_arctan`. `Analysis/Tan.v`: `tan`, `cos_pos_pi_half`.
+  `Analysis/TrigIdentities.v`: `sin2_cos2`, `sin_cos_neg`,
+  `sin_cos_plus`.
+- `Analysis/Ln.v`: `ln`, `exp_ln`. `Analysis/Exp.v`: `exp_is_series`
+  (`exp = exps`). `Analysis/LnDerivative.v`: `continuity_ln`.
+  `Analysis/Derivatives.v`: `derivable_continuous_pt`.
+- `Analysis/ComplexModulus.v`: `Cmod`, `Cmod_sq`, `Cmod_pos`,
+  `Cmod_C_of_R`, `Cmod_Ci`, `Rabs_Re_le`, `Rabs_Im_le`,
+  `Cmod_triang_inv`. `Analysis/Complex.v`: `C_parts`
+  (`z = C_of_R (Re z) + Ci * C_of_R (Im z)`), `C_of_R`, `Ci`.
+
+Quince lacks: `sin` and `cos` on `C`; any argument or logarithm on `C`
+(searched for `Arg`, `Carg`, `Clog`, `atan2`, `polar`); continuity of
+`Re`, `Im` and the modulus as maps on `C`. `Complex/CArgument.v` uses a
+primitive of `1 / w` on the disc about `1` in place of `Log`, as row
+"Laurent series (c1)" says.
+
+**Obstacles.**
+
+- `ExcludedMiddle`: `arctan` and the identities of `TrigIdentities` are
+  under it, so F4 to F7 and the real-axis half of F3 are. F1, F2 and
+  `sin² + cos² = 1` need none.
+- The row's Sources cell says the row is "over (c) and section 5's
+  Complex numbers (b)". The derivative of `Log` also needs row (a3), and
+  `Cexp_Re_Im` is row (b3)'s.
+- `2 * Ci` and `/ 2` typecheck at type `C`; proving `(2 : C) ≠ 0` and
+  dividing by it is the work (`pitfalls.md`, Notations, "Scopes and
+  numerals"). `C_of_R 2` is an alternative.
+- A quotient `Im w / (|w| + Re w)` is a quotient in `R`; to use
+  `C_limit_div` it must be read as `C_of_R (Im w) / C_of_R (|w| + Re w)`
+  where the denominator is nonzero, that is, near `z` by L10.
+
+**Split.**
+
+- (c3a): `sin` and `cos` on `C`. L1 to L4. Locators: Beck, Definition
+  3.4.4 (p. 49), Proposition 3.4.5 (pp. 49–50), Example 4.2.3 (p. 65).
+  One file, for example `Complex/CTrig.v`.
+- (c3b): the principal argument and logarithm, `exp (Log z) = z`. L9 to
+  L14 and `CLog_C_of_R`. Locators: Beck, Definitions 3.5.1 and 3.5.2
+  (p. 51), Example 3.5.3 (p. 51). One file, for example
+  `Complex/CLog.v`.
+- (c3c): `Log` continuous and a primitive of `1 / z`. L5 to L8, L15 to
+  L17. Locators: Beck, Proposition 3.5.4 (p. 52), Example 4.2.4 (p. 65).
+  Needs (c3b) and Holomorphic functions (a3).
+
+**Faults in the source.** Beck, proof of Proposition 3.5.4, p. 52, applies
+Proposition 2.2.8 with `H := {Log(z) : z ∈ G}`, the image of `Log`.
+Proposition 2.2.8 (p. 28) assumes both sets open, and the proof does not
+show that this image is open. Checked by reading both pages. The gap does
+not reach F7: (a3)'s local form F1 asks for a derivative of `f` only at
+the point `g w₀`, and `exp` has one everywhere. Beck also states, on
+p. 51, that `Log` is a branch on `C ∖ R≤0`, that is, continuous there,
+without proof; F6 supplies it.
+
+**Checked against.** Beck, edition 1.6, pp. 28, 49–52, 65 (rendered pages).
+The Quince declarations named were found by `git grep` at `2c4ebfcd`, and
+the statements typecheck there, with their proofs `Admitted` unless a proof
+is shown, in a scratch file outside the repository.
+
 ## Cauchy's theorem for a disc (Goursat) and the integral formula; holomorphic functions analytic; Cauchy's estimates
 
 **Statements.**
