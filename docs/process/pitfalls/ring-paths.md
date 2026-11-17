@@ -102,3 +102,11 @@ is written and when to add one.
   (Qeq_paths _ _ h) with end)`, and `Q_two_neq` replaces `Q_two_Qneq`. Several
   conditions come as one product: `split; apply Q_pos_ne_zero; assumption`
   (2026-11-16).
+- `cring_paths` reads atoms syntactically: after `set (y' := fun j => y (inl j))`, or
+  when one side was elaborated with `Fin` unfolded to its `fix`, `y (inl j)` on the
+  two sides are different atoms and the call fails with a `Hierarchy.List.cons`
+  mismatch. Prove the identity as a small lemma over plain variables
+  (`plus_mult_zero_r (u t : R) : u + t * 0 = u` in `Analysis/MultiDeriv`) and
+  `apply` it, or close with `exact (Rmult_comm _ _)`; `linarith` has the same
+  trouble with two elaborations of one `sum_fin`, where
+  `refine (Rle_trans _ _ _ X _)` and a `change` to the `set` name help (2026-11-16).

@@ -1590,7 +1590,7 @@ none waits on a source.
    case `m = 1` with `f` independent of `z`. Needs (g). (A session
    that wants a rehearsal may prove it before (g) from the same
    lemmas.)
-10. (h1) The reductions at one point. Needs (g) and Power series (d).
+10. (h1) The reductions at one point. Needs (g) and Power series (d1)–(d3).
     - Warnick's Theorem 1: (40) with
       `f_j = Σ_{i,l} b_i^{jl} (u, z') · p_{il} + c^j (u, z')`, a
       family built by products with coordinate families.
