@@ -18,7 +18,8 @@ UniMath at `5ed6c6b7` and Coq-HoTT at `fd312335`, section 7's modules (batch 40)
   added.
 - Tao (2011), Exercise 1.1.15, p. 12: a translation-invariant finitely
   additive measure on Jordan sets is `c m`; section 13, Integration on
-  `R`ⁿ (a3). Sort: proposed.
+  `R`ⁿ (a3). Sort: proposed; row (Integration on `R`ⁿ (a3c)) added on
+  the owner's approval, 2026-11-16.
 - Tao (2011), Exercise 1.7.21, p. 199: associativity of product
   σ-algebras and product measures; section 13, Integration on `R`ⁿ (a1). Sort:
   row (Integration on `R`ⁿ (a1c)) added.

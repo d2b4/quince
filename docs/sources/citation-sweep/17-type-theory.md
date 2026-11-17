@@ -131,7 +131,8 @@ UniMath at `5ed6c6b7` and Coq-HoTT at `fd312335`, section 7's modules (batch 40)
   fibrations of cubical sets (d3)) added.
 - The same, p. 19, and Appendix C: the singular cubical set of a topological
   space is fibrant; section 17, Kan fibrations of cubical sets. Sort:
-  proposed.
+  proposed; row (Kan fibrations of cubical sets (g)) added on the owner's
+  approval, 2026-11-16.
 - The same, section 6.1, Figure 4, p. 13: the rules
   `glue [1_F ↦ t] (f t) = t` and `b = glue [φ ↦ b] (unglue b)`, and
   `Γ, φ ⊢ b : T` for `b` in Glue; section 17, Glue types and a univalent

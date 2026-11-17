@@ -64,7 +64,8 @@ Beck, Marchesi, Pixton and Sabalka, *A First Course in Complex Analysis*, editio
   Liouville (b). Sort: row (Liouville (b2b)) added.
 - the same, p. 127, Corollary 8.2.7: a nonconstant harmonic map on a
   region has no weak relative maximum or minimum; section 25, Liouville (b).
-  Sort: proposed.
+  Sort: proposed; row (Liouville (b2c)) added on the owner's approval,
+  2026-11-16.
 - the same, p. 86: every polynomial factors into linear terms `z - a`;
   section 25, The fundamental theorem of algebra (a). Sort: row (The
   fundamental theorem of algebra (a2)) added.

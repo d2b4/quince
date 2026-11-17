@@ -341,31 +341,20 @@ or a trivial restatement of a present result, which its mark names.
 
 ### Proposed rows, for the owner
 
-These open topics that no map row holds, so they wait for the owner's
-approval before they enter the map:
+- Section 31, after Homotopy groups (d3d): the Hopf invariant of a map
+  `S²ⁿ⁻¹ → Sⁿ`, through cup products on cohomology, and for even `n` the
+  Whitehead square `[ιₙ, ιₙ]` of Hopf invariant 2, so not zero, which
+  (d3d) needs to rule out H-space structures on even spheres. Brunerie,
+  *On the homotopy groups of spheres in homotopy type theory*, thesis,
+  arXiv 1606.05916v1, Section 5.4, Proposition 5.4.4, p. 115 (proposed
+  2026-11-16, while adding the rows named below).
 
-- Section 13, after Integration on `R`ⁿ (a3b): Jordan measure:
-  elementary sets, Jordan measurable sets and Jordan measure on `R`ᵈ;
-  a translation-invariant finitely additive measure on the Jordan
-  measurable sets is `c m`. Tao, *An Introduction to Measure Theory*
-  (2011), Exercise 1.1.15, p. 12.
-- Section 17, Kan fibrations of cubical sets: the singular cubical set
-  of a topological space is fibrant. Cohen, Coquand, Huber and
-  Mörtberg, arXiv 1611.02108v1, p. 19 and Appendix C.
-- Section 25, after Liouville (b2b): harmonic functions; a nonconstant
-  harmonic map on a region of `C` has no weak relative maximum or
-  minimum. Beck, Marchesi, Pixton and Sabalka, *A First Course in
-  Complex Analysis*, edition 1.6, Corollary 8.2.7, p. 127.
-- Section 31, homotopy groups (d3a): `Sⁿ` merely admits an H-space
-  structure exactly when the Whitehead product `[ιₙ, ιₙ]` vanishes, so
-  not for even `n > 0`, and `π₅ (S³) → π₆ (S⁴)` an isomorphism.
-  Buchholtz, Christensen, Taxerås Flaten and Rijke, arXiv 2301.02636v1,
-  Proposition 2.14 and Corollary 2.16, p. 7.
-- Section 32, H-spaces (b): for `α : πₘ(Sⁿ)`, `m, n ≥ 2`, the evaluation
-  fibration of the component of `α` merely has a section iff `[α, ιₙ]`
-  vanishes. The same, Proposition 2.29, p. 9.
-
-The last two need Whitehead products, which the library lacks.
+The five proposals listed here before it were approved by the owner on
+2026-11-16. They are now the map rows Integration on `R`ⁿ (a3c)
+(section 13), Kan fibrations of cubical sets (g) (section 17), Liouville
+(b2c) (section 25), Homotopy groups (d3d) (section 31) and H-spaces (b4)
+(section 32). Homotopy groups (d3c), Whitehead products, was added as the
+prerequisite of the last two.
 
 ## The second candidates' sort (from 2026-11-13)
 

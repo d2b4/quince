@@ -15,7 +15,7 @@ Coq-HoTT at `fd312335`, Buchholtz, Christensen, Taxerås Flaten and Rijke, arXiv
 - arXiv 2301.02636v1, Proposition 2.29, p. 9: for `α : πₘ(Sⁿ)`, `m, n ≥ 2`,
   the evaluation fibration of the component of `α` merely has a section iff
   the Whitehead product `[α, ιₙ]` vanishes; section 32, H-spaces (b). Sort:
-  proposed.
+  proposed; row (H-spaces (b4)) added on the owner's approval, 2026-11-16.
 - arXiv 2301.02636v1, Lemma 2.30, p. 9: if `HSpace(A)` is contractible, its
   structure is coherently abelian; section 32, H-spaces (b). Sort: row
   (H-spaces (b3)) added.

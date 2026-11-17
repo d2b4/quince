@@ -58,7 +58,8 @@ Coq-HoTT at `fd312335`, agda-unimath at `75518656`, the HoTT Book, Buchholtz, Ch
 - arXiv 2301.02636v1, p. 7, Proposition 2.14: `Sⁿ` merely admits an H-space
   structure exactly when `[ιₙ, ιₙ] = 0`, so not for even `n > 0`; and
   Corollary 2.16, `π₅ (S³) → π₆ (S⁴)` an isomorphism; section 31, homotopy
-  groups (d3a). Sort: proposed.
+  groups (d3a). Sort: proposed; rows (homotopy groups (d3c), (d3d)) added
+  on the owner's approval, 2026-11-16.
 - Licata and Finster, LICS 2014, authors' PDF, p. 6, Theorem 4.3:
   `π₂ (ΣA) = π₁ (A)` for a 0-connected 1-type `A` with an h-structure;
   section 31, homotopy groups (d2). Sort: present, SyntheticHomotopy/Hopf
