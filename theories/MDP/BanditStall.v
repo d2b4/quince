@@ -28,9 +28,9 @@
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core
   ExcludedMiddle.
-From Quince.Hierarchy Require Import List Notations RangeSum.
+From Quince.Hierarchy Require Import List Notations RangeSum CRingTactic CFieldTactic.
 From Quince.Combinatorics Require Import ListSum ListSumMap.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs
+From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities Abs
   AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp.
@@ -107,7 +107,7 @@ Section Absurd.
         exact (Rlt_le_incl _ _ (Rinv_pos _ (Rmult_lt_0_compat _ _ hΔ hΔ))). }
       assert (eC : C * G (k + t0)
                    = / (δ * δ) * G (k + t0) + exp M * exp M * / (Δ * Δ) * G (k + t0))
-        by ring_paths.
+        by cring_paths.
       rewrite eC.
       pose proof (Rmult_le_pos _ _ hδ2 hG) as c1. pose proof (Rmult_le_pos _ _ hΔ2 hG) as c2.
       assert (gsq : forall b, InList b l -> g (k + t0) b * g (k + t0) b ≤ G (k + t0)).
@@ -135,7 +135,7 @@ Section Absurd.
         assert (e4 : exp M * p (k + t0) astar * (exp M * p (k + t0) astar)
                      = (exp M * exp M) / (Δ * Δ)
                        * (p (k + t0) astar * Δ * (p (k + t0) astar * Δ))).
-        { field_paths. exact (Rlt_Req_neq' _ hΔ). }
+        { cfield_paths. repeat split; positivity. }
         rewrite e4 in h3.
         pose proof (Rmult_le_compat_l _ _ _ hΔ2 h2) as h5.
         clear eC e4 ra h1 db. set (P := p (k + t0) a) in *.
@@ -153,7 +153,7 @@ Section Absurd.
             apply (Rmult_le_compat_l _ _ _ pa0). linarith. }
         assert (e4 : p (k + t0) a * p (k + t0) a
                      = / (δ * δ) * (p (k + t0) a * δ * (p (k + t0) a * δ))).
-        { field_paths. exact (Rlt_Req_neq' _ hδ). }
+        { cfield_paths. repeat split; positivity. }
         pose proof (Rmult_le_compat_l _ _ _ hδ2 h2) as h5. rewrite <- e4 in h5.
         clear eC e4. set (P := p (k + t0) a) in *. set (G1 := / (δ * δ) * G (k + t0)) in *.
         set (G2 := (exp M * exp M) / (Δ * Δ) * G (k + t0)) in *.
@@ -171,7 +171,7 @@ Section Absurd.
       rewrite list_sum_map_plus, list_sum_map_const, <- INR_of_nat in sb.
       pose proof (Rmult_le_compat_l _ _ _ (INR_nonneg (length l)) sb) as k1.
       assert (e : K * (pL (k + t0) + K * (C * G (k + t0)))
-                  = K * pL (k + t0) + K * K * C * G (k + t0)) by ring_paths.
+                  = K * pL (k + t0) + K * K * C * G (k + t0)) by cring_paths.
       rewrite e in k1. exact (Rle_trans _ _ _ cs k1).
     Qed.
 
@@ -180,7 +180,7 @@ Section Absurd.
                 + K * K * C * sum_range (fun k => G (k + t0)%nat) N.
     Proof.
       induction N as [| N IH].
-      - change (0 ≤ K * 0 + K * K * C * 0). refine (Rle_rewrite_r _ (Rle_refl 0)). ring_paths.
+      - change (0 ≤ K * 0 + K * K * C * 0). refine (Rle_rewrite_r _ (Rle_refl 0)). cring_paths.
       - change (1 + INR N ≤ K * (sum_range (fun k => pL (k + t0)%nat) N + pL (N + t0)%nat)
                             + K * K * C * (sum_range (fun k => G (k + t0)%nat) N + G (N + t0)%nat)).
         pose proof (one_le N) as h.
@@ -188,7 +188,7 @@ Section Absurd.
         set (S2 := sum_range (fun k => G (k + t0)%nat) N) in *.
         set (P1 := pL (N + t0)%nat) in *. set (G1 := G (N + t0)%nat) in *.
         assert (e : K * (S1 + P1) + K * K * C * (S2 + G1)
-                    = (K * S1 + K * K * C * S2) + (K * P1 + K * K * C * G1)) by ring_paths.
+                    = (K * S1 + K * K * C * S2) + (K * P1 + K * K * C * G1)) by cring_paths.
         rewrite e. clear e.
         set (y1 := K * S1 + K * K * C * S2) in *. set (y2 := K * P1 + K * K * C * G1) in *.
         clearbody y1 y2. clear - IH h. linarith.
@@ -220,13 +220,12 @@ Section Absurd.
       set (S2 := sum_range (fun k => G (k + t0)%nat) N) in *.
       assert (h2' : S1 ≤ K * Ψ t0 / κ).
       { apply (Rmult_le_reg_l κ _ _ hk). refine (Rle_rewrite_r _ h2).
-        field_paths.
+        cfield_paths.
         assert (h3' : (0 : R) < 3) by (pose proof Rlt_0_2; pose proof Rlt_0_1; linarith).
-        split; [exact (Rlt_Req_neq' _ h3') |]. split; [exact (Rlt_Req_neq' _ hΔ) |].
-        split; [exact (Rlt_Req_neq' _ hε) | exact (Rlt_Req_neq' _ hη0)]. }
+        repeat split; first [positivity | apply Rlt_neq; assumption | apply Rlt_neq; linarith]. }
       assert (h3' : S2 ≤ / ascent_coef η).
       { apply (Rmult_le_reg_l (ascent_coef η) _ _ hc). refine (Rle_rewrite_r _ h3).
-        field_paths. exact (Rlt_Req_neq' _ hc). }
+        cfield_paths. repeat split; positivity. }
       pose proof (Rmult_le_compat_l _ _ _ hK h2') as k1.
       pose proof (Rmult_le_compat_l _ _ _ (Rmult_le_pos _ _ (Rmult_le_pos _ _ hK hK) hC) h3') as k2.
       set (x1 := K * (K * Ψ t0 / κ)) in *. set (x2 := K * K * C0 * / ascent_coef η) in *.

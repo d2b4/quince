@@ -29,8 +29,8 @@
     docs/sources/licenses/FormalML.md. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets Notations.
-From Quince.Reals Require Import Axioms Derived Ring Inequalities Abs
+From Quince.Hierarchy Require Import FinSets Notations CRingTactic.
+From Quince.Reals Require Import Axioms Derived Inequalities Abs
   AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 From Quince.MDP Require Import TsitsiklisNorm.
@@ -60,8 +60,8 @@ Section Split.
 
   Lemma split_run (t : nat) (i : Fin n) (z : X) : x t i z = drift_run t i z + noise_run t i z.
   Proof.
-    revert i. induction t as [| t IH]; intros i; [cbn; ring_paths |].
-    rewrite hrec, IH. cbn. ring_paths.
+    revert i. induction t as [| t IH]; intros i; [cbn; cring_paths |].
+    rewrite hrec, IH. cbn. cring_paths.
   Qed.
 
   (** * 2. The step bound of the drift run *)
@@ -90,7 +90,7 @@ Section Split.
     { refine (Rle_trans _ _ _ (hF i) (Rmult_le_compat_l _ _ _ hg _)). linarith. }
     pose proof (Rmult_le_compat_l _ _ _ h2 hF').
     assert (ee : beta t i z * (g * (vmax_abs n (fun j => drift_run t j z) + e))
-                 = g * beta t i z * (vmax_abs n (fun j => drift_run t j z) + e)) by ring_paths.
+                 = g * beta t i z * (vmax_abs n (fun j => drift_run t j z) + e)) by cring_paths.
     rewrite <- ee. linarith.
   Qed.
 End Split.
@@ -103,8 +103,8 @@ Example drift_run_zero {X : Type} (n : nat) (x alpha beta Fd : nat -> Fin n -> X
 (** With step size 1 the drift run jumps to [β₀ F₀]. *)
 Example drift_run_one {X : Type} (n : nat) (x beta Fd : nat -> Fin n -> X -> R) (i : Fin n) (z : X)
   : drift_run n x (fun _ _ _ => 1) beta Fd 1 i z = beta 0%nat i z * Fd 0%nat i z.
-Proof. cbn. ring_paths. Qed.
+Proof. cbn. cring_paths. Qed.
 
 Example noise_run_one {X : Type} (n : nat) (alpha beta w : nat -> Fin n -> X -> R) (i : Fin n) (z : X)
   : noise_run n alpha beta w 1 i z = w 0%nat i z * beta 0%nat i z.
-Proof. cbn. ring_paths. Qed.
+Proof. cbn. cring_paths. Qed.

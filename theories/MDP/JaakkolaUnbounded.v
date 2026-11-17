@@ -33,8 +33,8 @@
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle
   Colimits.Quotient Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets Notations Orders RangeSum
-  OrderedSquares Projective.
-From Quince.Reals Require Import Axioms Derived Ring Inequalities Abs.
+  OrderedSquares Projective CRingTactic.
+From Quince.Reals Require Import Axioms Derived Inequalities Abs.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences ProductDivergent.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel
@@ -55,10 +55,10 @@ Lemma moment_one_plus_le (A y M : R) (hA : 0 ≤ A) (hy : 0 ≤ y) (hyM : y ≤ 
 Proof.
   pose proof (Rle_0_sqr (1 - y)) as s.
   pose proof (mult_le_both _ _ _ _ hy hy hyM hyM) as m.
-  assert (q : (1 + y) * (1 + y) = 2 + 2 * (y * y) - (1 - y) * (1 - y)) by ring_paths.
+  assert (q : (1 + y) * (1 + y) = 2 + 2 * (y * y) - (1 - y) * (1 - y)) by cring_paths.
   assert (k : (1 + y) * (1 + y) ≤ 2 + 2 * (M * M)) by (rewrite q; linarith).
   pose proof (Rmult_le_compat_l _ _ _ hA k) as l.
-  assert (q' : A * (2 + 2 * (M * M)) = 2 * A + 2 * A * (M * M)) by ring_paths.
+  assert (q' : A * (2 + 2 * (M * M)) = 2 * A + 2 * A * (M * M)) by cring_paths.
   rewrite q' in l. exact l.
 Qed.
 

@@ -28,9 +28,9 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import List Notations.
+From Quince.Hierarchy Require Import List Notations CRingTactic.
 From Quince.Combinatorics Require Import ListSum ListSumMap.
-From Quince.Reals Require Import Axioms Ring Inequalities.
+From Quince.Reals Require Import Axioms Inequalities.
 From Quince.Analysis Require Import Derivatives LimitFiniteSum.
 From Quince.MDP Require Import SoftmaxPolicy.
 Local Open Scope hierarchy_scope.
@@ -70,22 +70,22 @@ Section Means.
     : bandit_mean θ (fun b => f b + g b) = bandit_mean θ f + bandit_mean θ g.
   Proof.
     unfold bandit_mean. rewrite <- list_sum_map_plus.
-    apply list_sum_map_ext. intros b _. ring_paths.
+    apply list_sum_map_ext. intros b _. cring_paths.
   Qed.
 
   Lemma bandit_mean_scal (θ : B -> R) (c : R) (f : B -> R)
     : bandit_mean θ (fun b => c * f b) = c * bandit_mean θ f.
   Proof.
     unfold bandit_mean. rewrite <- list_sum_map_mult_l.
-    apply list_sum_map_ext. intros b _. ring_paths.
+    apply list_sum_map_ext. intros b _. cring_paths.
   Qed.
 
   Lemma bandit_mean_const (θ : B -> R) (c : R) : bandit_mean θ (fun _ => c) = c.
   Proof.
     unfold bandit_mean.
     transitivity (c * list_sum (list_map (bandit_pi θ) l)).
-    - rewrite <- list_sum_map_mult_l. apply list_sum_map_ext. intros b _. ring_paths.
-    - rewrite bandit_pi_sum. ring_paths.
+    - rewrite <- list_sum_map_mult_l. apply list_sum_map_ext. intros b _. cring_paths.
+    - rewrite bandit_pi_sum. cring_paths.
   Qed.
 
   Lemma bandit_mean_nonneg (θ f : B -> R) (hf : forall b, InList b l -> 0 ≤ f b)
@@ -102,8 +102,8 @@ Section Means.
   Proof.
     unfold bandit_cov.
     rewrite (bandit_mean_ext θ (fun b => (d b - bandit_mean θ d) * f b)
-               (fun b => d b * f b + (- bandit_mean θ d) * f b) (fun b => ltac:(ring_paths))).
-    rewrite bandit_mean_plus, bandit_mean_scal. ring_paths.
+               (fun b => d b * f b + (- bandit_mean θ d) * f b) (fun b => ltac:(cbv beta; cring_paths))).
+    rewrite bandit_mean_plus, bandit_mean_scal. cring_paths.
   Qed.
 
   (** * 2. Their derivatives along a line of scores *)
@@ -126,7 +126,7 @@ Section Means.
     refine (transport (derivable_pt_lim _ u) _
               (derivable_pt_lim_mult _ _ u _ _ (derivable_bandit_pi b u)
                  (derivable_pt_lim_const (f b) u))).
-    ring_paths.
+    cring_paths.
   Qed.
 
 End Means.
@@ -148,11 +148,11 @@ Section Value.
     rewrite (bandit_cov_centred l).
     transitivity (bandit_mean l θ (fun b => d b * r b) - bandit_value θ * bandit_mean l θ d).
     - rewrite (bandit_mean_ext l θ (fun b => (d b - bandit_mean l θ d) * r b)
-                 (fun b => d b * r b + (- bandit_mean l θ d) * r b) (fun b => ltac:(ring_paths))).
-      rewrite (bandit_mean_plus l), (bandit_mean_scal l). unfold bandit_value. ring_paths.
+                 (fun b => d b * r b + (- bandit_mean l θ d) * r b) (fun b => ltac:(cbv beta; cring_paths))).
+      rewrite (bandit_mean_plus l), (bandit_mean_scal l). unfold bandit_value. cring_paths.
     - unfold bandit_grad, bandit_mean.
       rewrite <- list_sum_map_mult_l, <- list_sum_map_minus.
-      apply list_sum_map_ext. intros b _. ring_paths.
+      apply list_sum_map_ext. intros b _. cring_paths.
   Qed.
 
   Context (θ d : B -> R).
@@ -185,10 +185,10 @@ Section Value.
                 = M (fun b => d b * (d b * r b) + ((- Rr) * (d b * d b)
                       + ((- (2 * D)) * (d b * r b) + ((D * D) * r b
                       + ((2 * D * Rr) * d b + (fun _ => - (D * D * Rr)) b)))))).
-    { apply (bandit_mean_ext l). intros b. ring_paths. }
+    { apply (bandit_mean_ext l). intros b. cring_paths. }
     rewrite e. subst M.
     rewrite !(bandit_mean_plus l), !(bandit_mean_scal l), (bandit_mean_const l ne).
-    fold Rr D. clearbody D Rr. ring_paths.
+    fold Rr D. clearbody D Rr. cring_paths.
   Qed.
 
 End Value.
@@ -200,29 +200,29 @@ Section Examples.
   Context {B : Type} (b : B) (r θ d : B -> R).
 
   Example bandit_line_zero (a : B) : bandit_line θ d 0 a = θ a.
-  Proof. unfold bandit_line. ring_paths. Qed.
+  Proof. unfold bandit_line. cring_paths. Qed.
 
   (** On a one-arm support every mean is the value at the arm. *)
   Example bandit_mean_one (φ f : B -> R) : bandit_mean [b] φ f = f b.
   Proof.
     unfold bandit_mean. change (bandit_pi [b] φ b * f b + 0 = f b).
     pose proof (softmax_one (X := Unit) (fun _ => b) (fun _ => φ) tt) as h.
-    change (bandit_pi [b] φ b = 1) in h. rewrite h. ring_paths.
+    change (bandit_pi [b] φ b = 1) in h. rewrite h. cring_paths.
   Qed.
 
   Example bandit_cov_one (φ f : B -> R) : bandit_cov [b] φ d f = 0.
-  Proof. unfold bandit_cov. rewrite !bandit_mean_one. ring_paths. Qed.
+  Proof. unfold bandit_cov. rewrite !bandit_mean_one. cring_paths. Qed.
 
   Example bandit_value_one : bandit_value [b] r θ = r b.
   Proof. exact (bandit_mean_one θ r). Qed.
 
   Example bandit_grad_one : bandit_grad [b] r θ b = 0.
-  Proof. unfold bandit_grad. rewrite bandit_value_one. ring_paths. Qed.
+  Proof. unfold bandit_grad. rewrite bandit_value_one. cring_paths. Qed.
 
   Example bandit_slope_one (v : R) : bandit_slope [b] r θ d v = 0.
   Proof. exact (bandit_cov_one _ r). Qed.
 
   Example bandit_curvature_one (v : R) : bandit_curvature [b] r θ d v = 0.
-  Proof. unfold bandit_curvature. rewrite !bandit_mean_one. ring_paths. Qed.
+  Proof. unfold bandit_curvature. rewrite !bandit_mean_one. cring_paths. Qed.
 
 End Examples.

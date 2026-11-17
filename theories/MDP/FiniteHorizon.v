@@ -40,9 +40,9 @@
 
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import List Operations Notations Monoid
-  RangeSum.
+  RangeSum CRingTactic.
 From Quince.Combinatorics Require Import FiniteTypes.
-From Quince.Reals Require Import Axioms Ring Pow.
+From Quince.Reals Require Import Axioms Pow.
 From Quince.Analysis Require Import Sequences.
 From Quince.MDP Require Import Pmf PmfExpectation Mdp.
 Local Open Scope hierarchy_scope.
@@ -108,7 +108,7 @@ Section FiniteHorizon.
     rewrite IH. unfold sum_range. rewrite fold_range_shift, pow_0.
     refine (ap011 plus (Rmult_1_l _)^
               (sum_range_mult_l γ _ n @ fold_range_ext _ _ _ _ _ (fun k _ => _))).
-    rewrite pow_S. unfold expt_reward_gen. cbn [prefix kleisli_iter]. ring_paths.
+    rewrite pow_S. unfold expt_reward_gen. cbn [prefix kleisli_iter]. cring_paths.
   Qed.
 
   (** * 4. The stationary case *)
@@ -163,5 +163,5 @@ Example ltv_fin_two (r γ : R)
     = r + γ * r.
 Proof.
   rewrite ltv_fin_ret, ltv_fin_ret. unfold step_reward. rewrite !pmf_expect_ret.
-  cbn [ltv_fin]. ring_paths.
+  cbn [ltv_fin]. cring_paths.
 Qed.

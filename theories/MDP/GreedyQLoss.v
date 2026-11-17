@@ -37,8 +37,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import Notations.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Dist
+From Quince.Hierarchy Require Import Notations CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities Abs AbsTriangle Dist
   Pow.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import FiniteArgmax.
@@ -97,9 +97,9 @@ Section GreedyQLoss.
       rewrite (Rabs_left1 _ (ltac:(linarith) : ltv σ s - V s ≤ 0)). linarith. }
     assert (h1γ : 0 < 1 - γ) by (change (0 < 1 - γ); linarith).
     apply (Rmult_le_reg_r _ _ _ h1γ).
-    rewrite (ltac:(field_paths; exact (Rlt_Req_neq' _ h1γ))
+    rewrite (ltac:(cfield_paths; repeat split; positivity)
               : 2 * sup_dist W Q * / (1 - γ) * (1 - γ) = 2 * sup_dist W Q).
-    rewrite (ltac:(ring_paths)
+    rewrite (ltac:(cring_paths)
               : sup_dist (ltv σ) V * (1 - γ) = sup_dist (ltv σ) V - γ * sup_dist (ltv σ) V).
     linarith.
   Qed.
@@ -154,4 +154,4 @@ Proof. intros s []. destruct (σ s). exact (Rle_refl _). Qed.
 
 (** At [k = 0] the bound of [q_iterate_greedy_value] is [2B/(1 - γ)]. *)
 Example q_iterate_greedy_zero (γ B : R) : 2 * (pow γ 0 * B) * / (1 - γ) = 2 * B * / (1 - γ).
-Proof. change (pow γ 0) with 1. ring_paths. Qed.
+Proof. change (pow γ 0) with 1. cring_paths. Qed.

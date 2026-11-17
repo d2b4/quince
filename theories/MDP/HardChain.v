@@ -28,9 +28,9 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import Notations List.
+From Quince.Hierarchy Require Import Notations List CRingTactic CFieldTactic.
 From Quince.Combinatorics Require Import FiniteTypes.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
+From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import FiniteArgmax.
 From Quince.MDP Require Import Pmf PmfExpectation BellmanOptimal QValues.
@@ -43,12 +43,12 @@ Definition pmf_two {B : Type} (q : R) (hq0 : 0 ≤ q) (hq1 : q ≤ 1) (b c : B) 
 Proof.
   refine (Build_Pmf [(q, b), (1 - q, c)] (hq0, (_, tt)) _).
   - change (0 ≤ 1 - q). linarith.
-  - cbn. ring_paths.
+  - cbn. cring_paths.
 Defined. (* data: its outcomes are computed with *)
 
 Lemma pmf_two_expect {B : Type} (q : R) (hq0 : 0 ≤ q) (hq1 : q ≤ 1) (b c : B) (f : B -> R)
   : pmf_expect (pmf_two q hq0 hq1 b c) f = q * f b + (1 - q) * f c.
-Proof. cbn. ring_paths. Qed.
+Proof. cbn. cring_paths. Qed.
 
 (** * 2. The class of MDPs *)
 
@@ -98,7 +98,7 @@ Section HardChain.
   Lemma hc_stay_draw (z : S * Ac)
     : pmf_expect (hc_trans (hc_stay z) tt)
         (fun x => match x with inl (inr _) => 1 | _ => 0 end) = p z.
-  Proof. cbn. ring_paths. Qed.
+  Proof. cbn. cring_paths. Qed.
 
   (** * 3. The optimal value and Q-function *)
 
@@ -125,11 +125,11 @@ Section HardChain.
   Theorem hc_value_fixed : bellman_max_op hc_inh hc_trans hc_reward γ hc_value = hc_value.
   Proof.
     apply path_forall. intros [[s | z] | z]; unfold bellman_max_op, act_value.
-    - apply amax_ext. intros a. cbn. ring_paths.
+    - apply amax_ext. intros a. cbn. cring_paths.
     - refine (amax_unit _ @ _). cbn.
       pose proof (hc_denom_pos z) as d.
-      field_paths. exact (Rlt_Req_neq' _ d).
-    - refine (amax_unit _ @ _). cbn. ring_paths.
+      cfield_paths. repeat split; positivity.
+    - refine (amax_unit _ @ _). cbn. cring_paths.
   Qed.
 
   Theorem hc_opt_value : V = hc_value.
@@ -139,7 +139,7 @@ Section HardChain.
   Theorem hc_opt_q (s : S) (a : Ac)
     : opt_q hc_inh hc_trans hc_reward γ hγ0 hγ1 (hc_start s; a) = γ / (1 - γ * p (s, a)).
   Proof.
-    rewrite opt_q_act_value, hc_opt_value. unfold act_value. cbn. ring_paths.
+    rewrite opt_q_act_value, hc_opt_value. unfold act_value. cbn. cring_paths.
   Qed.
 
 End HardChain.

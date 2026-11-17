@@ -38,9 +38,9 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle
   Colimits.Quotient Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets Notations RangeSum Projective.
+From Quince.Hierarchy Require Import FinSets Notations RangeSum Projective CRingTactic.
 From Quince.Combinatorics Require Import Counting.
-From Quince.Reals Require Import Axioms Ring Inequalities Abs Dist.
+From Quince.Reals Require Import Axioms Inequalities Abs Dist.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences ProductDivergent HarmonicSeries.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel
@@ -75,7 +75,7 @@ Section UniformTails.
     pose proof (Rle_abs (- (sum_range (fun k => a k x * a k x) N - L x))) as k. rewrite Rabs_Ropp in k.
     set (s1 := sum_range (fun k => a k x * a k x) N) in *.
     set (s2 := sum_range (fun k => a k x * a k x) (M + N)) in *.
-    assert (et : sum_range (fun k => a (k + N)%nat x * a (k + N)%nat x) M = s2 - s1) by (rewrite e; ring_paths).
+    assert (et : sum_range (fun k => a (k + N)%nat x * a (k + N)%nat x) M = s2 - s1) by (rewrite e; cring_paths).
     rewrite et. linarith.
   Qed.
 End UniformTails.

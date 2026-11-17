@@ -21,8 +21,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Notations Subsets.
-From Quince.Reals Require Import Axioms Derived Ring Inequalities Abs
+From Quince.Hierarchy Require Import Notations Subsets CRingTactic.
+From Quince.Reals Require Import Axioms Derived Inequalities Abs
   AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 From Quince.Combinatorics Require Import FiniteTypes FiniteSum FiniteSumRing.
@@ -50,7 +50,7 @@ Section StepNoise.
     apply fsum_ext. intro x.
     rewrite (fsum_select (f x) b). unfold chain_expect. rewrite pmf_expect_fselect.
     rewrite <- fsum_neg, <- fsum_plus, fsum_mult_r. apply fsum_ext. intro y.
-    unfold chain_prob. ring_paths.
+    unfold chain_prob. cring_paths.
   Qed.
 
   Lemma chain_prob_bounds (x y : X) : 0 ≤ chain_prob t x y /\ chain_prob t x y ≤ 1.
@@ -125,13 +125,13 @@ Section StepNoise.
     assert (ef : (fun z => chain_step_ind k x y z * rind A z)
                  = fun z => rind (A ⊓ ev k x ⊓ ev (S k) y) z + (- chain_prob t x y) * rind (A ⊓ ev k x) z).
     { apply path_forall. intro z. unfold chain_step_ind.
-      rewrite <- (rind_meet_point s (A ⊓ ev k x) (S k) y z), <- (rind_meet_point s A k x z). ring_paths. }
+      rewrite <- (rind_meet_point s (A ⊓ ev k x) (S k) y z), <- (rind_meet_point s A k x z). cring_paths. }
     rewrite ef.
     change (expectation P (fun z => rind (A ⊓ ev k x ⊓ ev (S k) y) z
                                     + (- chain_prob t x y) * rind (A ⊓ ev k x) z) = 0).
     rewrite expectation_plus, expectation_scal, (expectation_rind P _ m1), (expectation_rind P _ m2).
     all: try exact _.
-    rewrite (hmk k x y A a). ring_paths.
+    rewrite (hmk k x y A a). cring_paths.
   Qed.
 
 End StepNoise.

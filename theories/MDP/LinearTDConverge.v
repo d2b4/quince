@@ -31,8 +31,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle.
-From Quince.Hierarchy Require Import FinSets Notations Subsets RangeSum.
-From Quince.Reals Require Import Axioms Derived Ring Inequalities.
+From Quince.Hierarchy Require Import FinSets Notations Subsets RangeSum CRingTactic.
+From Quince.Reals Require Import Axioms Derived Inequalities.
 From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm.
 From Quince.Numbers Require Import Linarith.
 From Quince.Combinatorics Require Import FiniteTypes FiniteSum FiniteSumRing.
@@ -95,7 +95,7 @@ Section Converge.
     { unfold point_ind. destruct (dec (smp k z = xy)) as [p | np].
       - exact (rind_in _ z p).
       - exact (rind_out _ z np). }
-    rewrite e. ring_paths.
+    rewrite e. cring_paths.
   Qed.
 
   Lemma td_step_pointwise (k : nat) (z : Ω)
@@ -115,10 +115,10 @@ Section Converge.
     pose proof (Rmult_le_compat_l _ _ _ aa hd) as q1.
     pose proof (Rmult_le_compat_l _ _ _ (Rmult_le_pos _ _ a0 a0) hb) as q2.
     pose proof (Rmult_le_compat_r _ _ _ (Rmult_le_pos _ _ a0 v0) hs) as q3.
-    assert (e1 : (a + a) * (N + D) = (a + a) * N + (a + a) * D) by ring_paths.
-    assert (e2 : (a + a) * - (κ * Vk) = - ((a * κ * Vk) + (a * κ * Vk))) by ring_paths.
-    assert (e3 : a * a * (k0 + k1 * Vk) = a * a * k0 + a * k1 * (a * Vk)) by ring_paths.
-    assert (e4 : κ * (a * Vk) = a * κ * Vk) by ring_paths.
+    assert (e1 : (a + a) * (N + D) = (a + a) * N + (a + a) * D) by cring_paths.
+    assert (e2 : (a + a) * - (κ * Vk) = - ((a * κ * Vk) + (a * κ * Vk))) by cring_paths.
+    assert (e3 : a * a * (k0 + k1 * Vk) = a * a * k0 + a * k1 * (a * Vk)) by cring_paths.
+    assert (e4 : κ * (a * Vk) = a * κ * Vk) by cring_paths.
     rewrite e1. rewrite e2 in q1. rewrite e3 in q2. rewrite e4 in q3. linarith.
   Qed.
 
@@ -144,7 +144,7 @@ Section Converge.
       unfold sint.
       assert (ef : (fun z => (f z + (alpha k + alpha k) * N z) * rind A z)
                    = fun z => f z * rind A z + (alpha k + alpha k) * (N z * rind A z)).
-      { apply path_forall. intro z. ring_paths. }
+      { apply path_forall. intro z. cring_paths. }
       rewrite ef.
       change (expectation P (fun z => f z * rind A z + (alpha k + alpha k) * (N z * rind A z))
               = expectation P (fun z => f z * rind A z)
@@ -156,7 +156,7 @@ Section Converge.
     refine (Rle_trans _ _ _ (integral_mono mu _ _ (fun z => _)) _).
     - exact (Rmult_le_compat_r _ _ _ (rind_nonneg A z) (td_step_pointwise k z)).
     - change (sint mu A (fun z => f z + (alpha k + alpha k) * N z) ≤ sint mu A f).
-      rewrite e, z0. assert (q : sint mu A f + (alpha k + alpha k) * 0 = sint mu A f) by ring_paths.
+      rewrite e, z0. assert (q : sint mu A f + (alpha k + alpha k) * 0 = sint mu A f) by cring_paths.
       rewrite q. exact (Rle_refl _).
   Qed.
 

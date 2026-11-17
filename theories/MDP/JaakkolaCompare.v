@@ -33,8 +33,8 @@
     docs/sources/licenses/FormalML.md. *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets Notations RangeSum.
-From Quince.Reals Require Import Axioms Derived Ring Inequalities Abs
+From Quince.Hierarchy Require Import FinSets Notations RangeSum CRingTactic.
+From Quince.Reals Require Import Axioms Derived Inequalities Abs
   AbsTriangle Dist.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences LimitAlgebra ProductDivergent
@@ -117,4 +117,4 @@ End Compare.
 
 (** With every step size 1 the bounding recursion jumps to [γ c] at once. *)
 Example avg_bound_one (g c : R) (k : nat) (i : Fin 1) : avg_bound 1 g (fun _ _ => 1) k c 1 i = g * c.
-Proof. simpl. ring_paths. Qed.
+Proof. simpl. cring_paths. Qed.

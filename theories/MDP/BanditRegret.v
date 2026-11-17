@@ -33,8 +33,8 @@
 
 From HoTT Require Import Basics Types Spaces.Nat.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import List Operations Notations Monoid
-  RangeSum.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities MinMax.
+  RangeSum CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Ln Sqrt.
 From Quince.MDP Require Import BanditSoftmax BanditAscent BanditRanked BanditRegretWeight.
@@ -70,7 +70,7 @@ Section Regret.
     pose proof (bandit_gap_step_weight l ne r hr0 hr1 η hη0 hη2 astar ia hopt θ1 (/ K) hc s
                   (hpw s)) as h.
     pose proof (Rmult_le_compat_l _ _ _ (Rle_0_sqr K) h) as q.
-    refine (Rle_rewrite_l _ q); field_paths; exact (Rlt_Req_neq' _ hK).
+    refine (Rle_rewrite_l _ q); cfield_paths; repeat split; positivity.
   Qed.
 
   (** Summed and telescoped: [c Σ_{s<T} δ_s² ≤ K²]. *)
@@ -80,7 +80,7 @@ Section Regret.
     pose proof (bandit_gap_sq_sum_weight l ne r hr0 hr1 η hη0 hη2 astar ia hopt θ1 (/ K) hc T
                   (fun s _ => hpw s)) as h.
     pose proof (Rmult_le_compat_l _ _ _ (Rle_0_sqr K) h) as q.
-    refine (Rle_rewrite_l _ (Rle_rewrite_r _ q)); [field_paths; exact (Rlt_Req_neq' _ hK) | ring_paths].
+    refine (Rle_rewrite_l _ (Rle_rewrite_r _ q)); [cfield_paths; exact (Rlt_neq _ hK) | cring_paths].
   Qed.
 
   (** Cauchy–Schwarz: [c (Σ_{s<T} δ_s)² ≤ K² T]. *)
@@ -91,7 +91,7 @@ Section Regret.
     pose proof (bandit_regret_sq_weight l ne r hr0 hr1 η hη0 hη2 astar ia hopt θ1 (/ K) hc T
                   (fun s _ => hpw s)) as h.
     pose proof (Rmult_le_compat_l _ _ _ (Rle_0_sqr K) h) as q.
-    refine (Rle_rewrite_l _ q); field_paths; exact (Rlt_Req_neq' _ hK).
+    refine (Rle_rewrite_l _ q); cfield_paths; repeat split; positivity.
   Qed.
 
 End Regret.
@@ -125,8 +125,8 @@ Section Mei.
     pose proof (bandit_regret_sqrt_weight l ne r hr0 hr1 astar ia hopt θ1 (/ K) hc T
                   (fun s _ => bandit_iter_pi_inv l ne r hr0 hr1 _ hη0 hη2 astar ia hopt θ1 hθ1 s))
       as h.
-    refine (Rle_rewrite_r _ h). field_paths.
-    repeat split; apply Rlt_Req_neq'; first [exact hK | exact Rlt_0_1].
+    refine (Rle_rewrite_r _ h). cfield_paths.
+    repeat split; apply Rlt_neq; first [exact hK | exact Rlt_0_1].
   Qed.
 
   (** [Σ_{s≤T} δ_s ≤ 5K² ln (T + 1) + 1], BanditRegretWeight's bound at
@@ -137,8 +137,8 @@ Section Mei.
     pose proof (bandit_regret_log_weight l ne r hr0 hr1 astar ia hopt θ1 (/ K) hc T
                   (fun s _ => bandit_iter_pi_inv l ne r hr0 hr1 _ hη0 hη2 astar ia hopt θ1 hθ1 s))
       as h.
-    refine (Rle_rewrite_r _ h). field_paths.
-    repeat split; apply Rlt_Req_neq'; first [exact hK | exact Rlt_0_1].
+    refine (Rle_rewrite_r _ h). cfield_paths.
+    repeat split; apply Rlt_neq; first [exact hK | exact Rlt_0_1].
   Qed.
 
   (** Mei et al.'s theorem 3, the bound on the sum of the gaps. *)

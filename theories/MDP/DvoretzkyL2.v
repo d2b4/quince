@@ -43,8 +43,8 @@
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle
   Colimits.Quotient.
 From Quince.Hierarchy Require Import Notations RangeSum OrderedSquares
-  Projective.
-From Quince.Reals Require Import Axioms Derived Ring Inequalities Abs
+  Projective CRingTactic.
+From Quince.Reals Require Import Axioms Derived Inequalities Abs
   AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 From Quince.LinearAlgebra Require Import InnerProduct.
@@ -89,13 +89,13 @@ Section Step.
       rewrite <- (integral_scal mu 2 (fun w => y w * z w)).
       rewrite <- (integral_plus mu (fun w => z w * z w) (fun w => 2 * (y w * z w))).
       rewrite <- (integral_plus mu (fun w => z w * z w + 2 * (y w * z w)) (fun w => y w * y w)).
-      apply ap, path_forall. intros w. ring_paths. }
+      apply ap, path_forall. intros w. cring_paths. }
     assert (m : l2_inner mu z z ≤ F * F * l2_inner mu x x).
     { unfold l2_inner. rewrite <- (integral_scal mu (F * F) (fun w => x w * x w)).
       refine (integral_mono mu _ _ (fun w => _)).
       rewrite <- (Rabs_square (z w)), <- (Rabs_square (x w)).
       refine (Rle_rewrite_r _ (mult_le_both _ _ _ _ (Rabs_pos _) (Rabs_pos _) (hz w) (hz w))).
-      ring_paths. }
+      cring_paths. }
     rewrite e, e0. linarith.
   Qed.
 End Step.
@@ -125,7 +125,7 @@ Section MeanSquare.
     : mse (S n) ≤ F n * F n * mse n + l2_inner mu (Ys n) (Ys n).
   Proof.
     assert (e : (fun w => Xs (S n) w - theta) = (fun w => (T n (Xs n w) - theta) + Ys n w)).
-    { apply path_forall. intros w. rewrite hrec. ring_paths. }
+    { apply path_forall. intros w. rewrite hrec. cring_paths. }
     unfold mse. rewrite e.
     exact (dvoretzky_step mu (G n) (sG n) (sub n) _ _ _ (F n) (fun w => hTF n (Xs n w)) (mT n) (hce n)).
   Qed.
@@ -140,7 +140,7 @@ Section MeanSquare.
               (fun n => Rmult_lt_0_compat _ _ (hF n) (hF n)) (fun n => _)
               (fun n => l2_inner_self_nonneg mu _) mse_nonneg dvoretzky_rel (prod_lim_sqr F hP) hs).
     pose proof (Rlt_le_incl _ _ (hF n)) as h0.
-    refine (Rle_rewrite_r _ (mult_le_both _ _ _ _ h0 h0 (hF1 n) (hF1 n))). ring_paths.
+    refine (Rle_rewrite_r _ (mult_le_both _ _ _ _ h0 h0 (hF1 n) (hF1 n))). cring_paths.
   Qed.
 End MeanSquare.
 
@@ -157,7 +157,7 @@ Section Examples.
   Proof.
     unfold mse, l2_inner.
     assert (e : (fun _ : X => (theta - theta) * (theta - theta)) = (fun _ => 0 * 1))
-      by (apply path_forall; intros w; ring_paths).
-    rewrite e, (integral_scal mu 0 (fun _ => 1)). ring_paths.
+      by (apply path_forall; intros w; cring_paths).
+    rewrite e, (integral_scal mu 0 (fun _ => 1)). cring_paths.
   Qed.
 End Examples.

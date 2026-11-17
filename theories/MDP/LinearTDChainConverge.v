@@ -34,9 +34,9 @@
 From HoTT Require Import Basics Types Truncations.Core
   Truncations.SeparatedTrunc Truncations.Connectedness ExcludedMiddle
   Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets Notations Subsets RangeSum.
+From Quince.Hierarchy Require Import FinSets Notations Subsets RangeSum CRingTactic.
 From Quince.Combinatorics Require Import FiniteTypes.
-From Quince.Reals Require Import Axioms Derived Ring Inequalities Abs Sum.
+From Quince.Reals Require Import Axioms Derived Inequalities Abs Sum.
 From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences LimitAlgebra LimitOrder
@@ -130,7 +130,7 @@ Section ChainConverge.
         assert (ak : 0 ≤ alpha k * κ) by exact (Rmult_le_pos _ _ (ha0 k) (Rlt_le_incl _ _ hκ)).
         pose proof (Rmult_le_compat_l _ _ _ ak ub) as q.
         assert (e : alpha k * κ * (2 * V k z + 4 * KH * alpha k)
-                    = 2 * (alpha k * κ * V k z) + 4 * KH * κ * (alpha k * alpha k)) by ring_paths.
+                    = 2 * (alpha k * κ * V k z) + 4 * KH * κ * (alpha k * alpha k)) by cring_paths.
         rewrite e in q. exact q. }
       assert (fs : sum_range (fun k => 2 * (alpha k * κ * V k z) + 4 * KH * κ * (alpha k * alpha k)) T
                    = 2 * sum_range (fun k => alpha k * κ * V k z) T
@@ -150,7 +150,7 @@ Section ChainConverge.
     rewrite hl0 in hl.
     refine (Un_cv_squeeze (fun _ => 0) _ (fun k => 2 * U k z) 0 (Un_cv_const 0) _
               (fun k => dot_self_nonneg _) (fun k => fst (td_chain_U_bounds k z))).
-    pose proof (CV_scal 2 _ _ hl) as h2. assert (e0 : 2 * 0 = 0) by ring_paths. rewrite e0 in h2.
+    pose proof (CV_scal 2 _ _ hl) as h2. assert (e0 : 2 * 0 = 0) by cring_paths. rewrite e0 in h2.
     exact h2.
   Qed.
 

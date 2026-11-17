@@ -27,9 +27,9 @@
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core
   ExcludedMiddle.
-From Quince.Hierarchy Require Import List Notations.
+From Quince.Hierarchy Require Import List Notations CRingTactic.
 From Quince.Combinatorics Require Import ListSum ListSumMap.
-From Quince.Reals Require Import Axioms Derived Ring Inequalities.
+From Quince.Reals Require Import Axioms Derived Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp.
 From Quince.MDP Require Import BanditSoftmax BanditAscent BanditLists
@@ -81,7 +81,7 @@ Section Potential.
     Qed.
 
     Lemma lo_sq (a : B) : lo a * lo a = lo a.
-    Proof. destruct (lo_cases a) as [[e _] | [e _]]; rewrite e; ring_paths. Qed.
+    Proof. destruct (lo_cases a) as [[e _] | [e _]]; rewrite e; cring_paths. Qed.
 
     Lemma lo_astar : lo astar = 0.
     Proof.
@@ -100,24 +100,24 @@ Section Potential.
       { intros a i. unfold h. pose proof (bandit_pi_nonneg l ne (th t) a) as q.
         pose proof (hr0 a i). pose proof rho_le_one.
         destruct (lo_cases a) as [[e k] | [e k]]; rewrite e.
-        - refine (Rle_rewrite_r _ (Rmult_le_pos _ _ q (_ : 0 ≤ r a - ρ))); [ring_paths |].
+        - refine (Rle_rewrite_r _ (Rmult_le_pos _ _ q (_ : 0 ≤ r a - ρ))); [cring_paths |].
           linarith.
-        - refine (Rle_rewrite_r _ (Rmult_le_pos _ _ q (_ : 0 ≤ 1 - ρ + r a))); [ring_paths |].
+        - refine (Rle_rewrite_r _ (Rmult_le_pos _ _ q (_ : 0 ≤ 1 - ρ + r a))); [cring_paths |].
           linarith. }
       pose proof (list_sum_map_inlist_le h l hn astar ia) as k.
       assert (ea : h astar = p t astar * Δ).
-      { unfold h. rewrite lo_astar. ring_paths. }
+      { unfold h. rewrite lo_astar. cring_paths. }
       assert (es : list_sum (list_map h l) = pL t - (ρ - V t)).
       { unfold h. rewrite list_sum_map_minus.
         assert (e1 : list_sum (list_map (fun a => p t a * (ρ - r a)) l) = ρ - V t).
         { transitivity (list_sum (list_map (fun a => ρ * bandit_pi l (th t) a
                                                     - bandit_pi l (th t) a * r a) l)).
-          { apply list_sum_map_ext. intros a _. ring_paths. }
+          { apply list_sum_map_ext. intros a _. cring_paths. }
           rewrite list_sum_map_minus, list_sum_map_mult_l, (bandit_pi_sum l ne).
-          unfold bandit_value, bandit_mean. ring_paths. }
+          unfold bandit_value, bandit_mean. cring_paths. }
         rewrite e1. reflexivity. }
       rewrite ea, es in k.
-      refine (Rle_rewrite_l _ (_ : p t astar * Δ + (ρ - V t) ≤ pL t)); [ring_paths |].
+      refine (Rle_rewrite_l _ (_ : p t astar * Δ + (ρ - V t) ≤ pL t)); [cring_paths |].
       linarith.
     Qed.
 
@@ -148,7 +148,7 @@ Section Potential.
     Proof.
       set (t := (k + t0)%nat).
       destruct (lo_cases a) as [[e _] | [e q]]; rewrite e;
-        [refine (Rle_rewrite_r _ (Rle_rewrite_l _ (Rle_refl 0))); ring_paths |].
+        [refine (Rle_rewrite_r _ (Rle_rewrite_l _ (Rle_refl 0))); cring_paths |].
       pose proof (hlo a i q) as h0.
       pose proof (value_mono_le t0 t (leq_add_l t0 k)) as h1. clearbody t.
       pose proof (hV t) as h2.
@@ -166,8 +166,8 @@ Section Potential.
       { pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ hε) pa1) as k1.
         pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ hη0) k1) as k2.
         pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ hη0) hε1) as k3.
-        assert (e1 : η * (ε * p t a) = η * ε * p t a) by ring_paths.
-        assert (e2 : η * (ε * 1) = η * ε) by ring_paths.
+        assert (e1 : η * (ε * p t a) = η * ε * p t a) by cring_paths.
+        assert (e2 : η * (ε * 1) = η * ε) by cring_paths.
         rewrite e1, e2 in k2. rewrite Rmult_1_r in k3.
         set (y := η * ε * p t a) in *. set (z := η * ε) in *. clearbody y z. linarith. }
       assert (hd : th (S t) a - th (S t) astar ≤ (th t a - th t astar) + (0 - η * ε * p t a)).
@@ -176,11 +176,11 @@ Section Potential.
         - set (A1 := η * (p t a * (r a - V t))) in *.
           set (A2 := η * (p t astar * (r astar - V t))) in *. clearbody A1 A2.
           clear - d1 d2. linarith.
-        - refine (Rle_rewrite_l _ (Rle_refl _)). ring_paths. }
+        - refine (Rle_rewrite_l _ (Rle_refl _)). cring_paths. }
       pose proof (exp_le _ _ hd) as k1. rewrite (exp_plus (th t a - th t astar)) in k1.
       pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ (exp_pos (th t a - th t astar)))
                     (exp_neg_le _ hx0 hx2)) as k2.
-      refine (Rle_rewrite_l _ (Rle_rewrite_r _ (Rle_trans _ _ _ k1 k2))); ring_paths.
+      refine (Rle_rewrite_l _ (Rle_rewrite_r _ (Rle_trans _ _ _ k1 k2))); cring_paths.
     Qed.
 
     Lemma Ψ_step (k : nat) : Ψ (S (k + t0)) ≤ Ψ (k + t0) - η * ε / 3 * X (k + t0).
@@ -197,14 +197,14 @@ Section Potential.
       { rewrite <- list_sum_map_mult_l. apply list_sum_map_ext. intros a _.
         rewrite (bandit_pi_ratio l (th t) a astar).
         transitivity ((lo a * lo a) * (exp (th t a - th t astar) * p t astar)
-                      * (exp (th t a - th t astar) * p t astar)); [| ring_paths].
-        rewrite lo_sq. ring_paths. }
+                      * (exp (th t a - th t astar) * p t astar)); [| cring_paths].
+        rewrite lo_sq. cring_paths. }
       pose proof (list_sum_sq_le l (fun a => lo a * p t a)) as cs.
       rewrite <- e in cs.
       pose proof (Rmult_le_compat_r _ _ _ (Rle_trans _ _ _ (Rmult_le_pos _ _ (ltac:(linarith) : 0 ≤ Δ)
                     (Rlt_le_incl _ _ ps)) (pL_lower t)) (pL_lower t)) as k.
       refine (Rle_trans _ _ _ (Rle_rewrite_r _ (Rle_rewrite_l _ (Rle_trans _ _ _ k cs))) (Rle_refl _));
-        ring_paths.
+        cring_paths.
     Qed.
 
   End Stall.

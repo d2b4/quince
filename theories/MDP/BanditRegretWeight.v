@@ -37,8 +37,8 @@
 
 From HoTT Require Import Basics Types Spaces.Nat.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import List Operations Notations Monoid
-  RangeSum.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs MinMax.
+  RangeSum CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities Abs MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Ln Sqrt SquareSums AbelSummation HarmonicSeries.
 From Quince.MDP Require Import BanditSoftmax BanditAscent.
@@ -74,7 +74,7 @@ Section Weight.
       pose proof (Rmult_le_compat_r _ _ _ (Rle_trans _ _ _ h1 h2) h2) as k2.
       linarith. }
     pose proof (Rmult_le_compat_l _ _ _ ha q) as k.
-    refine (Rle_trans _ _ _ (Rle_rewrite_l _ k) _); [ring_paths |]. clearbody p d d' a. linarith.
+    refine (Rle_trans _ _ _ (Rle_rewrite_l _ k) _); [cring_paths |]. clearbody p d d' a. linarith.
   Qed.
 
   Context (T : nat) (hT : forall s, (s < T)%nat -> c ≤ pw s).
@@ -100,7 +100,7 @@ Section Weight.
     assert (hac : 0 ≤ ascent_coef η * (c * c)) by exact (Rmult_le_pos _ _ ha (Rle_0_sqr c)).
     pose proof (Rmult_le_compat_l _ _ _ hac (sum_square_le (fun s => δ s) T)) as q1.
     pose proof (Rmult_le_compat_l _ _ _ (INR_nonneg T) bandit_gap_sq_sum_weight) as q2.
-    refine (Rle_trans _ _ _ q1 (Rle_rewrite_l _ (Rle_rewrite_r _ q2))); ring_paths.
+    refine (Rle_trans _ _ _ q1 (Rle_rewrite_l _ (Rle_rewrite_r _ q2))); cring_paths.
   Qed.
 
 End Weight.
@@ -121,8 +121,8 @@ Section Mei.
   Let hη2 : 2 / 5 ≤ 2. Proof. linarith. Qed.
   Let ha : ascent_coef (2 / 5) = 8 / 25.
   Proof.
-    unfold ascent_coef. field_paths.
-    split; [| split]; apply Rlt_Req_neq';
+    unfold ascent_coef. cfield_paths.
+    split; [| split]; apply Rlt_neq;
       repeat first [exact Rlt_0_1 | apply Rplus_lt_0_compat | apply Rmult_lt_0_compat].
   Qed.
 
@@ -135,11 +135,11 @@ Section Mei.
     pose proof (INR_nonneg T) as hT0.
     set (S := sum_range (fun s => δ s) T) in *.
     assert (q : (c * S) * (c * S) ≤ 5 * INR T).
-    { assert (e : 8 / 25 * (c * c) * (S * S) = 8 / 25 * ((c * S) * (c * S))) by ring_paths.
+    { assert (e : 8 / 25 * (c * c) * (S * S) = 8 / 25 * ((c * S) * (c * S))) by cring_paths.
       rewrite e in h. pose proof (Rle_0_sqr (c * S)). clearbody S. linarith. }
     pose proof (Rle_trans _ _ _ (Rle_abs (c * S)) (abs_le_sqrt _ _ q)) as k.
     pose proof (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ (Rinv_pos _ hc)) k) as k'.
-    refine (Rle_rewrite_l _ k'). field_paths. exact (Rlt_Req_neq' _ hc).
+    refine (Rle_rewrite_l _ k'). cfield_paths. repeat split; positivity.
   Qed.
 
   (** [δ_{s+1} ≤ 5 / (c² (s + 2))] where [c ≤ π_j] for [j ≤ s]. *)
@@ -164,17 +164,17 @@ Section Mei.
     assert (hP : 0 ≤ d * q) by exact (Rmult_le_pos _ _ hd (Rlt_le_incl _ _ hcc)).
     assert (hPd : d * q ≤ d) by (pose proof (Rmult_le_compat_l _ _ _ hd hq1); linarith).
     assert (hPn : d * q ≤ d * q * n) by (pose proof (Rmult_le_compat_l _ _ _ hP hn); linarith).
-    assert (e : d * (1 + 8 / 25 * q * n) = d + 8 / 25 * (d * q * n)) by ring_paths.
+    assert (e : d * (1 + 8 / 25 * q * n) = d + 8 / 25 * (d * q * n)) by cring_paths.
     rewrite e in k.
     assert (g : d * (q * (1 + n)) ≤ 5).
-    { assert (e2 : d * (q * (1 + n)) = d * q + d * q * n) by ring_paths. rewrite e2.
+    { assert (e2 : d * (q * (1 + n)) = d * q + d * q * n) by cring_paths. rewrite e2.
       clearbody d q n. set (P := d * q) in *. set (Pn := P * n) in *. linarith. }
     assert (h1n : 0 < 1 + n) by linarith.
     assert (hm : 0 < q * (1 + n)) by exact (Rmult_lt_0_compat _ _ hcc h1n).
     pose proof (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ (Rinv_pos _ hm)) g) as g'.
     refine (Rle_rewrite_l _ (Rle_rewrite_r _ g')).
-    - clearbody d n q. field_paths. split; apply Rlt_Req_neq'; assumption.
-    - clearbody d n q. field_paths. split; apply Rlt_Req_neq'; assumption.
+    - clearbody d n q. cfield_paths. split; apply Rlt_neq; assumption.
+    - clearbody d n q. cfield_paths. split; apply Rlt_neq; assumption.
   Qed.
 
   (** [Σ_{s≤T} δ_s ≤ 5 ln (T + 1) / c² + 1]. *)

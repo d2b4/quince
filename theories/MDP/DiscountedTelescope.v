@@ -20,9 +20,9 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics.
-From Quince.Hierarchy Require Import Notations.
+From Quince.Hierarchy Require Import Notations CRingTactic CFieldTactic.
 From Quince.Combinatorics Require Import FiniteTypes.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs.
+From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities Abs.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sqrt.
 From Quince.MDP Require Import Pmf PmfExpectation Mdp BellmanPolicy BellmanResidual.
@@ -47,7 +47,7 @@ Section Discounted.
   Lemma disc_expect_nonneg (s : X) (f : X -> R) (hf : forall x, 0 ≤ f x) : 0 ≤ D s f.
   Proof.
     refine (transport (fun y => y ≤ _) _ (disc_expect_le _ _ _ _ _ s (fun _ => 0) f hf)).
-    rewrite disc_expect_const. ring_paths.
+    rewrite disc_expect_const. cring_paths.
   Qed.
 
   (** * 2. Telescoping *)
@@ -67,8 +67,8 @@ Section Discounted.
     { refine (disc_expect_ext _ _ _ _ _ s _
                 (fun x => (-1) * (W x - γ * pmf_expect (t x (σ x)) W)) _
               @ disc_expect_scal _ _ _ _ _ s (-1) _ @ _).
-      - intros x. unfold bellman_op. rewrite z. ring_paths.
-      - ring_paths. }
+      - intros x. unfold bellman_op. rewrite z. cring_paths.
+      - cring_paths. }
     rewrite e1, e0 in e. linarith.
   Qed.
 
@@ -88,9 +88,9 @@ Section Discounted.
                 = occ s (fun x => g x * g x) - m * m).
     { unfold occ_expect.
       rewrite (disc_expect_ext _ _ _ _ _ s _
-                 (fun x => (g x * g x - (2 * m) * g x) + m * m)) by (intros x; ring_paths).
+                 (fun x => (g x * g x - (2 * m) * g x) + m * m)) by (intros x; cring_paths).
       rewrite disc_expect_plus, disc_expect_minus, disc_expect_scal, disc_expect_const.
-      unfold m, occ_expect. field_paths. exact (Rlt_Req_neq' _ hp). }
+      unfold m, occ_expect. cfield_paths. repeat split; positivity. }
     rewrite e in h0. linarith.
   Qed.
 
@@ -106,8 +106,8 @@ Section Discounted.
     pose proof (Rinv_pos _ hp) as hi.
     pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ (Rmult_lt_0_compat _ _ hi hi)) h) as h'.
     refine (transport (fun y => y ≤ _) _ (transport (fun y => _ ≤ y) _ h')).
-    - field_paths. exact (Rlt_Req_neq' _ hp).
-    - field_paths. exact (Rlt_Req_neq' _ hp).
+    - cfield_paths. repeat split; positivity.
+    - cfield_paths. repeat split; positivity.
   Qed.
 
 End Discounted.

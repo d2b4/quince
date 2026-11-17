@@ -37,9 +37,9 @@
     docs/sources/licenses/FormalML.md. *)
 
 From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import List Notations.
+From Quince.Hierarchy Require Import List Notations CRingTactic.
 From Quince.Combinatorics Require Import FiniteTypes.
-From Quince.Reals Require Import Axioms Derived Ring Inequalities.
+From Quince.Reals Require Import Axioms Derived Inequalities.
 From Quince.Analysis Require Import FiniteArgmax.
 From Quince.MDP Require Import Pmf PmfExpectation Mdp FiniteHorizon.
 Local Open Scope hierarchy_scope.
@@ -165,7 +165,7 @@ Proof.
                                                reflexivity).
     rewrite e. exact (Rle_refl _). }
   rewrite (amax_at _ _ _ g). unfold first_value. rewrite pmf_expect_ret.
-  unfold step_reward. rewrite pmf_expect_ret. ring_paths.
+  unfold step_reward. rewrite pmf_expect_ret. cring_paths.
 Qed.
 
 Example max_ltv_fin_one `{Funext} (r γ : R) (hγ0 : 0 ≤ γ)

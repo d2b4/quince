@@ -47,8 +47,8 @@
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Colimits.Quotient
   Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Notations RangeSum OrderedSquares
-  Projective.
-From Quince.Reals Require Import Axioms Derived Ring Inequalities Abs
+  Projective CRingTactic.
+From Quince.Reals Require Import Axioms Derived Inequalities Abs
   AbsTriangle MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences Series ProductDivergent
@@ -115,7 +115,7 @@ Section AlmostSure.
   Lemma measurable_noise_succ (n : nat) : @IsMeasurableMap X R (F (S n)) _ (Ys n).
   Proof.
     assert (e : Ys n = fun x => Xs (S n) x + - T n x).
-    { apply path_forall. intros x. rewrite hrec. ring_paths. }
+    { apply path_forall. intros x. rewrite hrec. cring_paths. }
     rewrite e.
     exact (measurable_real_plus (H1 := F (S n)) _ _ (IsMeasurableMap0 := mX (S n))
              (IsMeasurableMap1 := measurable_real_opp (H1 := F (S n)) _
@@ -133,7 +133,7 @@ Section AlmostSure.
   Lemma abs_sign_mult (n : nat) (x : X) (y : R) : Rabs (y * step_sign n x) ≤ Rabs y.
   Proof.
     rewrite Rabs_mult. pose proof (clamp_abs 1 (/ thr n * T n x) (Rlt_le_incl 0 1 Rlt_0_1)) as c.
-    refine (Rle_rewrite_r _ (Rmult_le_compat_l _ _ _ (Rabs_pos y) c)). ring_paths.
+    refine (Rle_rewrite_r _ (Rmult_le_compat_l _ _ _ (Rabs_pos y) c)). cring_paths.
   Qed.
 
   Global Instance islp_signed_noise (n : nat) : IsLp (pmeasure P) 2 (signed_noise n).
@@ -155,7 +155,7 @@ Section AlmostSure.
                   (fun x => Rle_rewrite_l (ap Rabs (Rmult_comm _ _)) (abs_sign_mult n x (g x)))) as lz.
     refine (_ @ l2_inner_cond_exp_zero (pmeasure P) (F n) (filtration_sigma n) (filtration_sub n)
                   (Ys n) (fun x => step_sign n x * g x) mz (hce n)).
-    unfold l2_inner. apply ap, path_forall. intros x. unfold signed_noise. ring_paths.
+    unfold l2_inner. apply ap, path_forall. intros x. unfold signed_noise. cring_paths.
   Qed.
 
   Lemma signed_noise_sum (N : nat)

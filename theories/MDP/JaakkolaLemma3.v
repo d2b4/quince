@@ -39,8 +39,8 @@
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle
   Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets Operations Notations DecField
-  RangeSum Subsets.
-From Quince.Reals Require Import Axioms Derived Ring Inequalities Archimedean
+  RangeSum Subsets CRingTactic.
+From Quince.Reals Require Import Axioms Derived Inequalities Archimedean
   Abs Dist MinMax Pow.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences LimitOrder ProductDivergent
@@ -83,7 +83,7 @@ Proof.
   pose proof (Rinv_le_contravar _ _ Rlt_0_1 (ltac:(linarith) : 1 ≤ 1 + eps)) as q. rewrite decfield_inv_one in q.
   pose proof (Rmult_le_pos _ _ hC (pow_le _ k (Rlt_le_incl _ _ p))) as a.
   pose proof (Rmult_le_compat_r _ _ _ a q) as b.
-  assert (e : C * (/ (1 + eps) * pow (/ (1 + eps)) k) = / (1 + eps) * (C * pow (/ (1 + eps)) k)) by ring_paths.
+  assert (e : C * (/ (1 + eps) * pow (/ (1 + eps)) k) = / (1 + eps) * (C * pow (/ (1 + eps)) k)) by cring_paths.
   rewrite e. rewrite Rmult_1_l in b. exact b.
 Qed.
 
@@ -201,7 +201,7 @@ Section Lemma3.
     pose proof (measurable_sup _ (fun m => measurable_shrink_meet (shrink_eps m))) as mH.
     refine (Build_ae (pmeasure P) (complement shrink_union) (measurable_compl _ mH) _ _).
     - unfold pmeasure. rewrite (prob_compl P shrink_union mH), prob_shrink_union.
-      refine (ap of_real _ @ of_real_zero). ring_paths.
+      refine (ap of_real _ @ of_real_zero). cring_paths.
     - intros z nz. destruct (LEM (shrink_union z) _) as [u | u]; [| destruct (nz u)].
       refine (Trunc_rec _ u). intros [m hm]. exact (shrink_meet_cv _ (fst (fst (fst (shrink_eps_spec m)))) z hm).
   Qed.

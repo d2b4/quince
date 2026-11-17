@@ -27,9 +27,9 @@
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core
   ExcludedMiddle.
-From Quince.Hierarchy Require Import List Notations.
+From Quince.Hierarchy Require Import List Notations CRingTactic.
 From Quince.Combinatorics Require Import ListSum ListSumMap.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle Ring.
 From Quince.Numbers Require Import Linarith.
 From Quince.MDP Require Import BanditSoftmax BanditAscent BanditLists
   BanditMonotone BanditShare.
@@ -76,19 +76,19 @@ Section Lower.
     set (d := bandit_gap l r astar (th t)) in *.
     assert (h1 : pO t * d ≤ list_sum (list_map (fun a => opt a * g t a) l)).
     { assert (e : pO t * d = list_sum (list_map (fun a => d * (opt a * p t a)) l)).
-      { rewrite list_sum_map_mult_l. unfold opt_share. ring_paths. }
+      { rewrite list_sum_map_mult_l. unfold opt_share. cring_paths. }
       rewrite e. apply list_sum_map_le. intros a _.
       unfold d, bandit_gap, bandit_grad. pose proof (bandit_pi_nonneg l ne (th t) a) as pa.
       destruct (opt_cases r astar a) as [[e1 q] | [e1 q]]; rewrite e1.
       - pose proof (Rmult_le_compat_l _ _ _ pa (ltac:(linarith) : r astar - V t ≤ r a - V t)) as k.
-        refine (Rle_rewrite_l _ (Rle_rewrite_r _ k)); ring_paths.
-      - refine (Rle_rewrite_l _ (Rle_rewrite_r _ (Rle_refl 0))); ring_paths. }
+        refine (Rle_rewrite_l _ (Rle_rewrite_r _ k)); cring_paths.
+      - refine (Rle_rewrite_l _ (Rle_rewrite_r _ (Rle_refl 0))); cring_paths. }
     pose proof (list_sum_sq_le l (fun a => opt a * g t a)) as cs.
     assert (h2 : list_sum (list_map (fun a => opt a * g t a * (opt a * g t a)) l) ≤ G t).
     { apply list_sum_map_le. intros a _.
       destruct (opt_cases r astar a) as [[e1 _] | [e1 _]]; rewrite e1.
-      - refine (Rle_rewrite_l _ (Rle_refl _)). ring_paths.
-      - refine (Rle_rewrite_l _ (Rle_0_sqr _)). ring_paths. }
+      - refine (Rle_rewrite_l _ (Rle_refl _)). cring_paths.
+      - refine (Rle_rewrite_l _ (Rle_0_sqr _)). cring_paths. }
     pose proof (Rmult_le_compat_l _ _ _ (INR_nonneg (length l)) h2) as k2.
     refine (Rle_trans _ _ _ _ (Rle_trans _ _ _ cs k2)).
     apply sqr_le_of_abs.
@@ -147,11 +147,11 @@ Section Lower.
     assert (k5 : a * (d * d) ≤ ascent_coef η * G s).
     { unfold a.
       assert (e : ascent_coef η * (c * c) / K * (d * d) = ascent_coef η * / K * (c * d * (c * d)))
-        by ring_paths.
+        by cring_paths.
       rewrite e.
       assert (e' : ascent_coef η * G s = ascent_coef η * / K * (K * G s)).
-      { transitivity (ascent_coef η * (/ K * K) * G s); [| ring_paths].
-        rewrite (Rinv_l_left _ (Rlt_neq _ hK0)). ring_paths. }
+      { transitivity (ascent_coef η * (/ K * K) * G s); [| cring_paths].
+        rewrite (Rinv_l_left _ (Rlt_neq _ hK0)). cring_paths. }
       rewrite e'. apply Rmult_le_compat_l; [| exact k4].
       exact (Rmult_le_pos _ _ (Rlt_le_incl _ _ ha) (Rlt_le_incl _ _ (Rinv_pos _ hK0))). }
     change (bandit_gap l r astar (th (S s))) with (r astar - V (S s)).

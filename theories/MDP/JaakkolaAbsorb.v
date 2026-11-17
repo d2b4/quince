@@ -39,8 +39,8 @@
     docs/sources/licenses/FormalML.md. *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets Notations.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist.
+From Quince.Hierarchy Require Import FinSets Notations CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities Abs Dist.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences.
 From Quince.MDP Require Import TsitsiklisNorm.
@@ -77,9 +77,9 @@ Section Absorb.
       as e2.
     pose proof (Rmult_le_compat_l _ _ _ (Rmult_le_pos _ _ h2 (Rlt_le_incl _ _ he)) hgC) as e3.
     pose proof (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ hCe) h3) as e4.
-    assert (q1 : g * b t i * (C * e + e) = b t i * e * (g * (C + 1))) by ring_paths.
-    assert (q2 : b t i * e * C = b t i * (C * e)) by ring_paths.
-    assert (q3 : (1 - a t i) * (C * e) + a t i * (C * e) = C * e) by ring_paths.
+    assert (q1 : g * b t i * (C * e + e) = b t i * e * (g * (C + 1))) by cring_paths.
+    assert (q2 : b t i * e * C = b t i * (C * e)) by cring_paths.
+    assert (q3 : (1 - a t i) * (C * e) + a t i * (C * e) = C * e) by cring_paths.
     rewrite q1 in e2. rewrite q2 in e3. rewrite <- q3. linarith.
   Qed.
 
@@ -92,18 +92,18 @@ Section Absorb.
     pose proof (Rinv_pos _ hC) as hC'.
     assert (hk : vmax_abs n (d t) + e ≤ (C + 1) / C * vmax_abs n (d t)).
     { pose proof (Rmult_lt_compat_l _ _ _ hC' hgt) as k.
-      assert (q : / C * (C * e) = e) by (field_paths; exact (Rlt_Req_neq' _ hC)). rewrite q in k.
+      assert (q : / C * (C * e) = e) by (cfield_paths; repeat split; positivity). rewrite q in k.
       assert (q' : (C + 1) / C * vmax_abs n (d t) = vmax_abs n (d t) + / C * vmax_abs n (d t)) by
-        (field_paths; exact (Rlt_Req_neq' _ hC)).
+        (cfield_paths; repeat split; positivity).
       rewrite q'. linarith. }
     pose proof (Rmult_le_compat_l _ _ _ (ltac:(linarith) : 0 ≤ 1 - a t i) (hle i)) as e1.
     assert (hk0 : 0 ≤ (C + 1) / C) by exact (Rlt_le_incl _ _ (Rdiv_pos (C + 1) C (ltac:(linarith)) hC)).
     pose proof (Rmult_le_compat_l _ _ _ (Rmult_le_pos _ _ hg h2) hk) as e2.
     pose proof (Rmult_le_compat_l _ _ _ (Rmult_le_pos _ _ (Rmult_le_pos _ _ hg h2) hk0) hm) as e3.
     assert (q1 : g * b t i * ((C + 1) / C * vmax_abs n (d t)) = g * b t i * ((C + 1) / C) * vmax_abs n (d t))
-      by ring_paths.
+      by cring_paths.
     assert (q2 : g * b t i * ((C + 1) / C) * vmax_abs n (y t) = g * ((C + 1) / C) * vmax_abs n (y t) * b t i)
-      by ring_paths.
+      by cring_paths.
     rewrite q1 in e2. rewrite q2 in e3. linarith.
   Qed.
 
@@ -137,7 +137,7 @@ End Absorb.
 Definition jaakkola_margin (g : R) : R := 2 * g / (1 - g).
 
 Example jaakkola_margin_half : jaakkola_margin (/ 2) = 2.
-Proof. unfold jaakkola_margin. field_paths. exact (Logic.conj (Rlt_Req_neq' _ Rlt_0_2) (Rlt_Req_neq' _ Rlt_0_1)). Qed.
+Proof. unfold jaakkola_margin. cfield_paths. repeat split; first [positivity | apply Rlt_neq; assumption | apply Rlt_neq; linarith]. Qed.
 
 Section Margin.
   Context (g : R) (hg0 : 0 < g) (hg1 : g < 1).
@@ -147,15 +147,15 @@ Section Margin.
 
   Lemma margin_factor : g * ((jaakkola_margin g + 1) / jaakkola_margin g) = (1 + g) / 2.
   Proof.
-    unfold jaakkola_margin. field_paths.
-    exact (Logic.conj (Rlt_Req_neq' _ Rlt_0_2) (Logic.conj (Rlt_Req_neq' (1 - g) (ltac:(linarith))) (Rlt_Req_neq' _ hg0))).
+    unfold jaakkola_margin. cfield_paths.
+    repeat split; first [positivity | apply Rlt_neq; assumption | apply Rlt_neq; linarith].
   Qed.
 
   Lemma margin_le : g * (jaakkola_margin g + 1) ≤ jaakkola_margin g.
   Proof.
     pose proof margin_pos as hC.
     assert (q : g * (jaakkola_margin g + 1) = jaakkola_margin g * (g * ((jaakkola_margin g + 1) / jaakkola_margin g)))
-      by (field_paths; exact (Rlt_Req_neq' _ hC)).
+      by (cfield_paths; repeat split; positivity).
     rewrite q, margin_factor.
     pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ hC) (ltac:(linarith) : (1 + g) / 2 ≤ 1)).
     rewrite Rmult_1_r in X. exact X.
@@ -180,7 +180,7 @@ Section Pointwise.
     set (e := eps / (2 * C)).
     assert (he : 0 < e) by exact (Rdiv_pos eps (2 * C) heps (ltac:(linarith))).
     assert (hCe : C * e < eps).
-    { assert (q : C * e = eps / 2) by (unfold e; field_paths; exact (Logic.conj (Rlt_Req_neq' _ Rlt_0_2) (Rlt_Req_neq' _ hC))). rewrite q. linarith. }
+    { assert (q : C * e = eps / 2) by (unfold e; cfield_paths; repeat split; first [positivity | apply Rlt_neq; assumption | apply Rlt_neq; linarith]). rewrite q. linarith. }
     refine (Trunc_rec _ (hr e he)). intros [N hN].
     assert (hs : forall t i, Rabs (d (S (t + N)) i)
                              ≤ (1 - a (t + N)%nat i) * Rabs (d (t + N)%nat i)
@@ -206,4 +206,4 @@ Example lemma3_run_zero (n : nat) (g : R) (a b : nat -> Fin n -> R) (v : Fin n -
 (** With every step size 1 and no growth term, the recursion is 0 after one step. *)
 Example lemma3_run_one (n : nat) (v : Fin n -> R) (i : Fin n)
   : lemma3_run n 0 (fun _ _ => 1) (fun _ _ => 0) v 1 i = 0.
-Proof. cbn. ring_paths. Qed.
+Proof. cbn. cring_paths. Qed.

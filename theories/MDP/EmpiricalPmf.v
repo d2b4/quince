@@ -19,8 +19,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import List Notations RangeSum.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
+From Quince.Hierarchy Require Import List Notations RangeSum CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Ring.
 From Quince.MDP Require Import Pmf PmfExpectation.
 Local Open Scope hierarchy_scope.
 
@@ -34,8 +34,8 @@ Lemma emp_outcomes_weight {A : Type} (c : R) (y : nat -> A) (n : nat)
   : weight_sum (emp_outcomes c y n) = c * INR n.
 Proof.
   induction n as [| n IH].
-  - change (0 = c * 0). ring_paths.
-  - change (c + weight_sum (emp_outcomes c y n) = c * (1 + INR n)). rewrite IH. ring_paths.
+  - change (0 = c * 0). cring_paths.
+  - change (c + weight_sum (emp_outcomes c y n) = c * (1 + INR n)). rewrite IH. cring_paths.
 Qed.
 
 Lemma emp_outcomes_nonneg {A : Type} (c : R) (hc : 0 ≤ c) (y : nat -> A) (n : nat)
@@ -46,10 +46,10 @@ Lemma emp_outcomes_expect {A : Type} (c : R) (y : nat -> A) (n : nat) (f : A -> 
   : outcome_expect (emp_outcomes c y n) f = c * sum_range (fun k => f (y k)) n.
 Proof.
   induction n as [| n IH].
-  - change (0 = c * 0). ring_paths.
+  - change (0 = c * 0). cring_paths.
   - change (f (y n) * c + outcome_expect (emp_outcomes c y n) f
             = c * (sum_range (fun k => f (y k)) n + f (y n))).
-    rewrite IH. ring_paths.
+    rewrite IH. cring_paths.
 Qed.
 
 (** * 2. The empirical mass function and its expectation *)

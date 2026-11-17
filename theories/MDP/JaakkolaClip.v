@@ -27,9 +27,9 @@
     docs/sources/licenses/FormalML.md. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import FinSets Notations DecField.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs
-  Archimedean MinMax.
+From Quince.Hierarchy Require Import FinSets Notations DecField CFieldTactic.
+From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities Abs
+  Archimedean MinMax Ring.
 From Quince.Topology Require Import RealMetric.
 From Quince.Numbers Require Import Linarith.
 From Quince.Measure Require Import SigmaAlgebra Borel MeasurableMap MeasurableReal.
@@ -72,7 +72,7 @@ Section Clip.
     { refine (Rle_trans _ _ _ _ (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ (Rinv_pos _ hC)) (Rlt_le_incl _ _ h))).
       rewrite (Rinv_l_left C (fun e => Rlt_irrefl _ (transport (Rlt 0) e hC))). exact (Rle_refl 1). }
     unfold clip_factor. rewrite (Rmax_left _ _ h1).
-    field_paths. exact (Logic.conj (Rlt_Req_neq' _ hv) (Rlt_Req_neq' _ hC)).
+    cfield_paths. repeat split; first [positivity | apply Rlt_neq; assumption | apply Rlt_neq; linarith].
   Qed.
 
   Lemma vmax_abs_clip (v : Fin n -> R) : vmax_abs n (clip n C v) = clip_factor n C v * vmax_abs n v.
@@ -87,7 +87,7 @@ Section Clip.
     - rewrite (clip_factor_of_le v h). rewrite Rmult_1_l. exact h.
     - rewrite (clip_factor_of_gt v h).
       assert (e : C / vmax_abs n v * vmax_abs n v = C).
-      { field_paths. exact (Rlt_Req_neq' _ (Rlt_trans _ _ _ hC h)). }
+      { cfield_paths. repeat split; first [positivity | apply Rlt_neq; assumption | apply Rlt_neq; linarith]. }
       rewrite e. exact (Rle_refl C).
   Qed.
 
@@ -101,20 +101,19 @@ Section Clip.
   Lemma vmax_abs_clip_of_gt (v : Fin n -> R) (h : C < vmax_abs n v) : vmax_abs n (clip n C v) = C.
   Proof.
     rewrite vmax_abs_clip, (clip_factor_of_gt v h).
-    field_paths. exact (Rlt_Req_neq' _ (Rlt_trans _ _ _ hC h)).
+    cfield_paths. repeat split; first [positivity | apply Rlt_neq; assumption | apply Rlt_neq; linarith].
   Qed.
 End Clip.
 
 Example clip_factor_two : clip_factor 2 1 (fun i => match i with inl _ => 1 | inr _ => - (1 + 1) end) = / (1 + 1).
 Proof.
   rewrite (clip_factor_of_gt 2 1 Rlt_0_1 _ (transport (Rlt 1) vmax_abs_two^ (ltac:(linarith) : (1 : R) < 1 + 1))).
-  rewrite vmax_abs_two. field_paths. exact (Rlt_Req_neq' _ (ltac:(linarith) : (0 : R) < 1 + 1)).
+  rewrite vmax_abs_two. cfield_paths. repeat split; positivity.
 Qed.
 
 Example clip_two : clip 2 1 (fun i => match i with inl _ => 1 | inr _ => - (1 + 1) end) (inr tt) = - (1 : R).
 Proof.
-  unfold clip. rewrite clip_factor_two. field_paths.
-  exact (Rlt_Req_neq' _ (ltac:(linarith) : (0 : R) < 1 + 1)).
+  unfold clip. rewrite clip_factor_two. cfield_paths. repeat split; positivity.
 Qed.
 
 (** * 2. Measurability *)

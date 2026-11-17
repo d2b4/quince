@@ -24,9 +24,9 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
-From Quince.Hierarchy Require Import List Notations.
+From Quince.Hierarchy Require Import List Notations CRingTactic.
 From Quince.Combinatorics Require Import ListSum ListSumMap.
-From Quince.Reals Require Import Axioms Derived Ring Inequalities MinMax.
+From Quince.Reals Require Import Axioms Derived Inequalities MinMax.
 From Quince.Numbers Require Import Linarith.
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
@@ -49,10 +49,10 @@ Section Lists.
     { intros a.
       transitivity (list_sum (list_map (fun b => f a * f a
                                                   + ((0 - 2 * f a) * f b + f b * f b)) l)).
-      { apply list_sum_map_ext. intros b _. ring_paths. }
+      { apply list_sum_map_ext. intros b _. cring_paths. }
       rewrite list_sum_map_plus, list_sum_map_plus, list_sum_map_const, <- INR_of_nat,
         (list_sum_map_mult_l (0 - 2 * f a) f l).
-      unfold S, Q, n. ring_paths. }
+      unfold S, Q, n. cring_paths. }
     assert (h : 0 ≤ list_sum (list_map (fun a => list_sum (list_map
                                           (fun b => (f a - f b) * (f a - f b)) l)) l)).
     { apply list_sum_map_nonneg. intros a _. apply list_sum_map_nonneg. intros b _.
@@ -62,7 +62,7 @@ Section Lists.
       (list_sum_map_mult_l (0 - 2 * S) f l), list_sum_map_const, <- INR_of_nat in h.
     change (list_sum (list_map (fun b => f b * f b) l)) with Q in h.
     change (list_sum (list_map f l)) with S in h. fold n in h.
-    assert (e2 : n * Q + ((0 - 2 * S) * S + n * Q) = 2 * (n * Q - S * S)) by ring_paths.
+    assert (e2 : n * Q + ((0 - 2 * S) * S + n * Q) = 2 * (n * Q - S * S)) by cring_paths.
     rewrite e2 in h. clearbody S Q n.
     pose proof Rlt_0_2. linarith.
   Qed.
@@ -180,6 +180,6 @@ Section Examples.
   Example list_sum_sq_one
     : list_sum (list_map f [b]) * list_sum (list_map f [b])
       = INR (length [b]) * list_sum (list_map (fun b => f b * f b) [b]).
-  Proof. rewrite INR_of_nat. cbn. ring_paths. Qed.
+  Proof. rewrite INR_of_nat. cbn. cring_paths. Qed.
 
 End Examples.

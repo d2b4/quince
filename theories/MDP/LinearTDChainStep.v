@@ -31,8 +31,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets Notations.
-From Quince.Reals Require Import Axioms Ring.
+From Quince.Hierarchy Require Import FinSets Notations CRingTactic.
+From Quince.Reals Require Import Axioms.
 From Quince.Combinatorics Require Import FiniteTypes ListSum FiniteSum
   FiniteSumRing.
 From Quince.LinearAlgebra Require Import DotProduct.
@@ -84,8 +84,8 @@ Section ChainStep.
     unfold chain_expect, td_dir, td_error, td_cond, chain_expect. cbn.
     rewrite (pmf_expect_ext (t x) (fun y => (r x + γ * feat φ θ y - feat φ θ x) * φ x j)
                (fun y => (γ * φ x j) * feat φ θ y + (r x - feat φ θ x) * φ x j)).
-    2:{ intro y. ring_paths. }
-    rewrite pmf_expect_plus, pmf_expect_scal, pmf_expect_const. ring_paths.
+    2:{ intro y. cring_paths. }
+    rewrite pmf_expect_plus, pmf_expect_scal, pmf_expect_const. cring_paths.
   Qed.
 
   Theorem td_M1_mean (θ : Fin n -> R) (x : X) : chain_expect t (td_M1 θ x) x = 0.
@@ -96,16 +96,16 @@ Section ChainStep.
       change (pmf_expect (t x) (fun y => dir θ (x, y) j - td_cond t r γ φ θ x j) = 0).
       rewrite pmf_expect_minus, pmf_expect_const.
       change (chain_expect t (fun y => dir θ (x, y) j) x - td_cond t r γ φ θ x j = 0).
-      rewrite chain_expect_dir. ring_paths.
+      rewrite chain_expect_dir. cring_paths.
     - unfold dot. transitivity (sum_fin n (fun _ : Fin n => 0)); [| exact (sum_fin_zero n)].
-      apply sum_fin_ext. intro j. ring_paths.
+      apply sum_fin_ext. intro j. cring_paths.
   Qed.
 
   Theorem td_M2_mean (θ : Fin n -> R) (x : X) : chain_expect t (td_M2 θ x) x = 0.
   Proof.
     unfold td_M2. change (pmf_expect (t x) (fun y => td_H θ y - chain_expect t (td_H θ) x) = 0).
     rewrite pmf_expect_minus, pmf_expect_const.
-    change (chain_expect t (td_H θ) x - chain_expect t (td_H θ) x = 0). ring_paths.
+    change (chain_expect t (td_H θ) x - chain_expect t (td_H θ) x = 0). cring_paths.
   Qed.
 
   (** * 3. The one-step identity *)
@@ -121,8 +121,8 @@ Section ChainStep.
     pose proof (td_poisson_equation t hd hm hδ hδ1 d hst r γ φ θ x j) as e.
     assert (e' : td_cond t r γ φ θ x j
                  = td_mean d t r γ φ θ j + (G θ x j - chain_expect t (fun y => G θ y j) x))
-      by (rewrite e; ring_paths).
-    rewrite e'. ring_paths.
+      by (rewrite e; cring_paths).
+    rewrite e'. cring_paths.
   Qed.
 
   Theorem td_chain_step (α α' : R) (θ : Fin n -> R) (x y : X)
@@ -132,11 +132,11 @@ Section ChainStep.
         + 2 * (α' * td_H (td_next α θ x y) y - α * td_H θ y).
   Proof.
     assert (e0 : err (td_next α θ x y) = fun i => err θ i + α * dir θ (x, y) i).
-    { apply path_forall. intro i. unfold td_next. ring_paths. }
+    { apply path_forall. intro i. unfold td_next. cring_paths. }
     rewrite e0, dot_step.
     assert (e1 : dot (err θ) (dir θ (x, y)) = td_M1 θ x y + dot (err θ) (td_cond t r γ φ θ x)).
-    { unfold td_M1. rewrite dot_minus_r. ring_paths. }
-    rewrite e1, td_inner_cond. unfold td_M2. ring_paths.
+    { unfold td_M1. rewrite dot_minus_r. cring_paths. }
+    rewrite e1, td_inner_cond. unfold td_M2. cring_paths.
   Qed.
 
 End ChainStep.

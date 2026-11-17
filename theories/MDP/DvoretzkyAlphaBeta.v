@@ -32,8 +32,8 @@
     docs/sources/licenses/FormalML.md. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Colimits.Quotient.
-From Quince.Hierarchy Require Import Operations Notations RangeSum Projective.
-From Quince.Reals Require Import Axioms Derived Ring Inequalities Abs
+From Quince.Hierarchy Require Import Operations Notations RangeSum Projective CRingTactic.
+From Quince.Reals Require Import Axioms Derived Inequalities Abs
   AbsTriangle MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences Series AbsoluteSeries ProductDivergent.
@@ -110,7 +110,7 @@ Section AlphaBeta.
     { apply lp_class_eq.
       exact (ae_mono (pmeasure P) _ _ (fun x e => ap (mult (w n x)) e^ @ Rmult_comm _ _) (clamp_ae n)). }
     rewrite e, q, (hce n). apply lp_class_eq.
-    refine (ae_of_all (pmeasure P) _ (fun x => _)). cbn. unfold phi. ring_paths.
+    refine (ae_of_all (pmeasure P) _ (fun x => _)). cbn. unfold phi. cring_paths.
   Qed.
 
   Lemma noise_moment (n : nat)
@@ -148,7 +148,7 @@ Section AlphaBeta.
     refine (ae_mono (pmeasure P) _ _ (fun x h => _) (ha1 n)). cbn in h.
     assert (h' : 0 ≤ 1 - alpha n x) by linarith.
     rewrite Rabs_mult, (Rabs_pos_eq _ h'). refine (Rle_trans _ _ _ _ (Rmax_r _ _)).
-    refine (Rle_rewrite_r _ (Rle_refl ((1 - alpha n x) * Rabs (W n x)))). ring_paths.
+    refine (Rle_rewrite_r _ (Rle_refl ((1 - alpha n x) * Rabs (W n x)))). cring_paths.
   Qed.
 
   (** With [Σ E βₙ²] convergent. *)

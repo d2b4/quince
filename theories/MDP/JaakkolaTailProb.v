@@ -46,8 +46,8 @@
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle
   Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets Operations Notations RangeSum
-  Subsets.
-From Quince.Reals Require Import Axioms Derived Ring Inequalities Abs Dist
+  Subsets CRingTactic.
+From Quince.Reals Require Import Axioms Derived Inequalities Abs Dist
   Pow.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import ProductDivergent InfiniteProduct.
@@ -156,7 +156,7 @@ Section Tails.
     pose proof (hM k hk). pose proof (hN N (leq_refl N)).
     pose proof (measure_mono P _ _ (measurable_meet _ _ (measurable_T c N) (measurable_T c' k)) (measurable_T c' k)
                   (subset_meet_r _ _)).
-    assert (q : p * (1 - e) = p - p * e) by ring_paths. rewrite q. linarith.
+    assert (q : p * (1 - e) = p - p * e) by cring_paths. rewrite q. linarith.
   Qed.
 
   Lemma norm_le_C (t : nat) (z : X) : vmax_abs n (fun j => x t j z) ≤ C.
@@ -179,7 +179,7 @@ Section Tails.
       pose proof (Rmult_lt_0_compat _ _ hC hk) as hc.
       assert (lt : g * (C * pow (/ (1 + eps)) k) < C * pow (/ (1 + eps)) (S k)).
       { assert (e1 : C * pow (/ (1 + eps)) (S k) = / (1 + eps) * (C * pow (/ (1 + eps)) k))
-          by (rewrite pow_S; ring_paths).
+          by (rewrite pow_S; cring_paths).
         rewrite e1.
         refine (Rlt_le_trans _ ((g + (1 - g) / 2) * (C * pow (/ (1 + eps)) k)) _ _
                   (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ hc) hm)).

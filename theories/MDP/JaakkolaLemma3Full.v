@@ -30,8 +30,8 @@
     docs/sources/licenses/FormalML.md. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import FinSets Notations RangeSum.
-From Quince.Reals Require Import Axioms Ring Inequalities Abs.
+From Quince.Hierarchy Require Import FinSets Notations RangeSum CRingTactic.
+From Quince.Reals Require Import Axioms Inequalities Abs.
 From Quince.Analysis Require Import Sequences ProductDivergent.
 From Quince.Measure Require Import SigmaAlgebra Borel MeasurableMap
   MeasurableReal AlmostEverywhere.
@@ -53,7 +53,7 @@ Section Update.
 
   Lemma lemma3_update_scale (t : nat) (z : X) (b : R) (v : Fin n -> R) (hb : 0 ≤ b) (i : Fin n)
     : lemma3_update t z (fun j => b * v j) i = b * lemma3_update t z v i.
-  Proof. unfold lemma3_update. rewrite vmax_abs_scale, (Rabs_pos_eq b hb). ring_paths. Qed.
+  Proof. unfold lemma3_update. rewrite vmax_abs_scale, (Rabs_pos_eq b hb). cring_paths. Qed.
 
   (** The run clipped to the unit ball. *)
   Fixpoint clipped_run (x0 : Fin n -> X -> R) (t : nat) : Fin n -> X -> R
@@ -65,11 +65,11 @@ End Update.
 
 Example lemma3_update_one (g : R) (v : Fin 1 -> R) (i : Fin 1)
   : lemma3_update 1 g (fun _ _ (_ : Unit) => 1) (fun _ _ _ => 0) 0 tt v i = 0.
-Proof. unfold lemma3_update. ring_paths. Qed.
+Proof. unfold lemma3_update. cring_paths. Qed.
 
 Example clipped_run_zero (g : R) (alpha beta : nat -> Fin 1 -> Unit -> R) (i : Fin 1)
   : clipped_run 1 g alpha beta (fun _ _ => 0) 0 i tt = 0.
-Proof. simpl. unfold clip. ring_paths. Qed.
+Proof. simpl. unfold clip. cring_paths. Qed.
 
 Section Measurable.
   Context `{Univalence} `{ExcludedMiddle} {X : Type} `{IsSigmaAlgebra X} (n : nat) (g : R)

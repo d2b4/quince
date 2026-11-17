@@ -25,9 +25,9 @@
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core
   ExcludedMiddle.
-From Quince.Hierarchy Require Import List Notations RangeSum.
+From Quince.Hierarchy Require Import List Notations RangeSum CRingTactic CFieldTactic.
 From Quince.Combinatorics Require Import ListSum ListSumMap.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp.
 From Quince.MDP Require Import BanditSoftmax BanditAscent BanditLists
@@ -96,8 +96,8 @@ Section Trail.
         apply Rlt_le_incl, Rinv_pos. pose proof Rlt_0_2; pose proof Rlt_0_1; linarith. }
       pose proof (Rmult_le_compat_l _ _ _ c0 h2) as h4.
       assert (e1 : K * (Ψ (k + t0) - η * ε / 3 * X (k + t0))
-                   = K * Ψ (k + t0) - η * ε / 3 * (K * X (k + t0))) by ring_paths.
-      assert (e2 : η * ε / 3 * (Δ * pL (k + t0)) = κ * pL (k + t0)) by ring_paths.
+                   = K * Ψ (k + t0) - η * ε / 3 * (K * X (k + t0))) by cring_paths.
+      assert (e2 : η * ε / 3 * (Δ * pL (k + t0)) = κ * pL (k + t0)) by cring_paths.
       rewrite e1 in h3. rewrite e2 in h4.
       set (a1 := K * Ψ (S (k + t0))) in *. set (a2 := K * Ψ (k + t0)) in *.
       set (a3 := η * ε / 3 * (K * X (k + t0))) in *. set (a4 := κ * pL (k + t0)) in *.
@@ -109,13 +109,13 @@ Section Trail.
     Proof.
       assert (h : K * Ψ (N + t0)%nat + κ * sum_range (fun k => pL (k + t0)%nat) N ≤ K * Ψ t0).
       { induction N as [| N IH].
-        - change (K * Ψ t0 + κ * 0 ≤ K * Ψ t0). refine (Rle_rewrite_l _ (Rle_refl _)). ring_paths.
+        - change (K * Ψ t0 + κ * 0 ≤ K * Ψ t0). refine (Rle_rewrite_l _ (Rle_refl _)). cring_paths.
         - change (K * Ψ (S (N + t0)) + κ * (sum_range (fun k => pL (k + t0)%nat) N + pL (N + t0)%nat)
                   ≤ K * Ψ t0).
           pose proof (Ψ_step_K N) as k.
           assert (e : K * Ψ (S (N + t0)) + κ * (sum_range (fun k => pL (k + t0)%nat) N + pL (N + t0)%nat)
                       = (K * Ψ (S (N + t0)) + κ * pL (N + t0)%nat)
-                        + κ * sum_range (fun k => pL (k + t0)%nat) N) by ring_paths.
+                        + κ * sum_range (fun k => pL (k + t0)%nat) N) by cring_paths.
           rewrite e. clear e.
           set (a1 := K * Ψ (S (N + t0)) + κ * pL (N + t0)%nat) in *.
           set (a2 := K * Ψ (N + t0)%nat) in *. set (a3 := κ * sum_range (fun k => pL (k + t0)%nat) N) in *.
@@ -158,22 +158,22 @@ Section Trail.
                   ≤ th t0 a - th t0 astar + η * sum_range (fun j => pL (j + t0)%nat) k).
       { induction k as [| k IH].
         - change (th t0 a - th t0 astar ≤ th t0 a - th t0 astar + η * 0).
-          refine (Rle_rewrite_r _ (Rle_refl _)). ring_paths.
+          refine (Rle_rewrite_r _ (Rle_refl _)). cring_paths.
         - change (th (S (k + t0)) a - th (S (k + t0)) astar
                   ≤ th t0 a - th t0 astar
                     + η * (sum_range (fun j => pL (j + t0)%nat) k + pL (k + t0)%nat)).
           pose proof (diff_step (k + t0) a i ha) as d.
           assert (e : η * (sum_range (fun j => pL (j + t0)%nat) k + pL (k + t0)%nat)
                       = η * sum_range (fun j => pL (j + t0)%nat) k + η * pL (k + t0)%nat)
-            by ring_paths.
+            by cring_paths.
           rewrite e. linarith. }
       pose proof (pL_sum k) as s. pose proof κ_pos as hk.
       assert (s' : sum_range (fun j => pL (j + t0)%nat) k ≤ K * Ψ t0 / κ).
       { apply (Rmult_le_reg_l κ _ _ hk). refine (Rle_rewrite_r _ s).
-        field_paths.
+        cfield_paths.
         assert (h3 : (0 : R) < 3) by (pose proof Rlt_0_2; pose proof Rlt_0_1; linarith).
-        split; [exact (Rlt_Req_neq' _ h3) |]. split; [apply Rlt_Req_neq'; linarith |].
-        split; [exact (Rlt_Req_neq' _ hε) | exact (Rlt_Req_neq' _ hη0)]. }
+        split; [exact (Rlt_neq _ h3) |]. split; [exact (Rlt_neq _ hη0) |].
+        split; [exact (Rlt_neq _ hε) | apply Rlt_neq; linarith]. }
       pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ hη0) s') as s2.
       pose proof (Rle_trans _ _ _ (Rle_abs (th t0 a - th t0 astar))
                     (list_sum_map_inlist_le (fun b => Rabs (th t0 b - th t0 astar)) l (fun b _ => Rabs_pos _) a i)) as m.

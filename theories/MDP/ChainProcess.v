@@ -32,8 +32,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Notations Orders Subsets.
-From Quince.Reals Require Import Axioms Ring.
+From Quince.Hierarchy Require Import Notations Orders Subsets CRingTactic.
+From Quince.Reals Require Import Axioms.
 From Quince.Combinatorics Require Import FiniteTypes FiniteSum FiniteSumRing.
 From Quince.Measure Require Import SigmaAlgebra Borel Integrable
   IndicatorReal.
@@ -76,10 +76,10 @@ Section Process.
     rewrite <- (rind_point (s k) x z).
     destruct (LEM (A z) _) as [a | na].
     - destruct (LEM (ev k x z) _) as [b | nb].
-      + rewrite (rind_in A z a), (rind_in _ z b), (rind_in (A ⊓ ev k x) z (a, b)). ring_paths.
+      + rewrite (rind_in A z a), (rind_in _ z b), (rind_in (A ⊓ ev k x) z (a, b)). cring_paths.
       + rewrite (rind_in A z a), (rind_out _ z nb), (rind_out (A ⊓ ev k x) z (fun ab => nb (snd ab))).
-        ring_paths.
-    - rewrite (rind_out A z na), (rind_out (A ⊓ ev k x) z (fun ab => na (fst ab))). ring_paths.
+        cring_paths.
+    - rewrite (rind_out A z na), (rind_out (A ⊓ ev k x) z (fun ab => na (fst ab))). cring_paths.
   Qed.
 
   (** A function of [sⱼ] times the indicator of [U] is a sum over the
@@ -88,7 +88,7 @@ Section Process.
     : f (s j z) * rind U z = fsum (fun y => f y * rind (U ⊓ ev j y) z).
   Proof.
     rewrite (fsum_select f (s j z)), fsum_mult_r. apply fsum_ext. intros y.
-    rewrite <- (rind_meet_point U j y z). ring_paths.
+    rewrite <- (rind_meet_point U j y z). cring_paths.
   Qed.
 
   (** The integral of [f(sⱼ)] over a measurable [U]. *)
@@ -137,7 +137,7 @@ Section Process.
   Proof.
     transitivity (fsum (fun y => fsum (fun x => f y * chain_prob t x y * P (U ⊓ ev k x)))).
     { apply fsum_ext. intros y. rewrite (chain_step_sets k y U u), fsum_mult_l.
-      apply fsum_ext. intros x. ring_paths. }
+      apply fsum_ext. intros x. cring_paths. }
     rewrite fsum_swap. apply fsum_ext. intros x.
     rewrite <- fsum_mult_r. apply (ap (fun w => w * _)).
     exact (pmf_expect_fselect (t x) f)^.
@@ -175,7 +175,7 @@ Section Process.
       { intros A. apply path_subset; intros z; [intros [_ a]; exact a | intros a; exact (tt, a)]. }
       rewrite tm, Rmult_1_l in e. refine (e @ _).
       apply fsum_ext. intros x. rewrite tm. exact (Rmult_comm _ _).
-    - intros x nx. unfold point_ind. destruct (dec (x = y)) as [p | _]; [destruct (nx p) | ring_paths].
+    - intros x nx. unfold point_ind. destruct (dec (x = y)) as [p | _]; [destruct (nx p) | cring_paths].
   Qed.
 
 End Process.

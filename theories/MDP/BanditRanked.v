@@ -27,9 +27,9 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import List Notations.
+From Quince.Hierarchy Require Import List Notations CRingTactic CFieldTactic.
 From Quince.Combinatorics Require Import ListSumMap.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
+From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp.
 From Quince.MDP Require Import SoftmaxPolicy BanditSoftmax BanditAscent.
@@ -70,7 +70,7 @@ Section Ranked.
     { assert (e : bandit_pi l θ astar * (r astar - bandit_value l r θ)
                   = bandit_pi l θ b * (r b - bandit_value l r θ)
                     + ((bandit_pi l θ astar - bandit_pi l θ b) * (r astar - bandit_value l r θ)
-                       + bandit_pi l θ b * (r astar - r b))) by ring_paths.
+                       + bandit_pi l θ b * (r astar - r b))) by cring_paths.
       rewrite e. linarith. }
     pose proof (Rmult_le_compat_l _ _ _ hη0 hg). pose proof (hθ b i). linarith.
   Qed.
@@ -100,7 +100,7 @@ Section Ranked.
     pose proof (bandit_iter_pi_lower O) as h0.
     pose proof (Rmult_le_compat_l _ _ _ (INR_nonneg (length l))
                   (bandit_pi_le_one l ne (bandit_iter l r η θ1 O) astar ia)) as h1.
-    change (INR (length l)) with K in h1. assert (e : K * 1 = K) by ring_paths.
+    change (INR (length l)) with K in h1. assert (e : K * 1 = K) by cring_paths.
     rewrite e in h1. clearbody K. linarith.
   Qed.
 
@@ -111,7 +111,7 @@ Section Ranked.
     assert (hKp : 0 < K) by linarith.
     pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ (Rinv_pos _ hKp)) (bandit_iter_pi_lower s))
       as q.
-    refine (Rle_rewrite_l _ (Rle_rewrite_r _ q)); field_paths; exact (Rlt_Req_neq' _ hKp).
+    refine (Rle_rewrite_l _ (Rle_rewrite_r _ q)); cfield_paths; repeat split; positivity.
   Qed.
 
   (** * 2. The rate *)
@@ -124,16 +124,16 @@ Section Ranked.
     pose proof bandit_arms_ge_one as hK.
     assert (hKp : 0 < K) by linarith.
     assert (hm0 : 0 ≤ / K) by exact (Rlt_le_incl _ _ (Rinv_pos _ hKp)).
-    assert (eK : / K * K = 1) by (field_paths; exact (Rlt_Req_neq' _ hKp)).
+    assert (eK : / K * K = 1) by (cfield_paths; repeat split; positivity).
     assert (hm1 : / K ≤ 1).
     { pose proof (Rmult_le_compat_l _ _ _ hm0 hK) as q. rewrite eK in q.
-      assert (e : / K * 1 = / K) by ring_paths. rewrite e in q. exact q. }
+      assert (e : / K * 1 = / K) by cring_paths. rewrite e in q. exact q. }
     pose proof (bandit_pseudo_rate l ne r hr0 hr1 η hη0 hη2 astar ia hopt θ1 (/ K) hm0 hm1 T
                   (fun s _ => bandit_iter_pi_inv s)) as h.
     pose proof (Rmult_le_compat_l _ _ _ (Rle_0_sqr K) h) as q.
     refine (Rle_rewrite_l _ (Rle_rewrite_r _ q)).
-    - field_paths. exact (Rlt_Req_neq' _ hKp).
-    - ring_paths.
+    - cfield_paths. repeat split; positivity.
+    - cring_paths.
   Qed.
 
 End Ranked.
@@ -160,12 +160,12 @@ Proof.
   assert (hKK : K ≤ K * K).
   { pose proof (Rmult_le_compat_l _ _ _ (INR_nonneg (length l)) hK) as q.
     change (INR (length l)) with K in q.
-    assert (e : K * 1 = K) by ring_paths. rewrite e in q. exact q. }
+    assert (e : K * 1 = K) by cring_paths. rewrite e in q. exact q. }
   assert (hc : 0 ≤ g * (K * K - 2 / 5 * (1 - 2 / 5 / 2))).
   { refine (Rmult_le_pos _ _ hg _). clearbody K. linarith. }
   assert (e : g * (K * K + 2 / 5 * (1 - 2 / 5 / 2) * t)
               = 2 / 5 * (1 - 2 / 5 / 2) * (g * (1 + t))
-                + g * (K * K - 2 / 5 * (1 - 2 / 5 / 2))) by ring_paths.
+                + g * (K * K - 2 / 5 * (1 - 2 / 5 / 2))) by cring_paths.
   rewrite e in h. clearbody g K t. linarith.
 Qed.
 
@@ -179,6 +179,6 @@ Section Examples.
   Proof. intros a [e | []]. destruct e. exact (Rle_refl _). Qed.
 
   Example bandit_one_arm : INR (length [b]) = 1.
-  Proof. change (1 + 0 = 1). ring_paths. Qed.
+  Proof. change (1 + 0 = 1). cring_paths. Qed.
 
 End Examples.

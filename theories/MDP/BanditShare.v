@@ -27,9 +27,9 @@
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core
   ExcludedMiddle.
-From Quince.Hierarchy Require Import List Notations.
+From Quince.Hierarchy Require Import List Notations CRingTactic.
 From Quince.Combinatorics Require Import ListSum ListSumMap.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Ring.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp.
 From Quince.MDP Require Import SoftmaxPolicy BanditSoftmax BanditAscent
@@ -88,7 +88,7 @@ Section Lower.
     refine (Rle_trans _ _ _ _ (list_sum_map_inlist_le _ l (fun a _ => Rmult_le_pos _ _
               (fst (opt_ind_bounds r astar a)) (bandit_pi_nonneg l ne (th t) a)) astar ia)).
     unfold opt_ind. destruct (Rle_lt_dec (r astar) (r astar)) as [_ | k].
-    - refine (Rle_rewrite_r _ (Rle_refl _)). ring_paths.
+    - refine (Rle_rewrite_r _ (Rle_refl _)). cring_paths.
     - destruct (Rlt_irrefl _ k).
   Qed.
 
@@ -114,15 +114,15 @@ Section Lower.
     Proof.
       assert (eZ : SO t + SS t = softmax_Z (fun _ : Unit => l) (fun _ => th t) tt).
       { rewrite <- list_sum_map_plus. unfold softmax_Z. apply list_sum_map_ext. intros a _.
-        ring_paths. }
+        cring_paths. }
       assert (eP : pO t = / softmax_Z (fun _ : Unit => l) (fun _ => th t) tt * SO t).
       { rewrite <- list_sum_map_mult_l. unfold opt_share. apply list_sum_map_ext. intros a _.
-        unfold bandit_pi, softmax_weight. ring_paths. }
+        unfold bandit_pi, softmax_weight. cring_paths. }
       rewrite eZ, eP.
       pose proof (softmax_Z_pos _ (fun _ : Unit => ne) (fun _ => th t) tt) as hz.
       transitivity ((/ softmax_Z (fun _ : Unit => l) (fun _ => th t) tt
-                     * softmax_Z (fun _ : Unit => l) (fun _ => th t) tt) * SO t); [ring_paths |].
-      rewrite (Rinv_l_left _ (Rlt_neq _ hz)). ring_paths.
+                     * softmax_Z (fun _ : Unit => l) (fun _ => th t) tt) * SO t); [cring_paths |].
+      rewrite (Rinv_l_left _ (Rlt_neq _ hz)). cring_paths.
     Qed.
 
     Lemma SO_pos (t : nat) : 0 < SO t.
@@ -131,7 +131,7 @@ Section Lower.
       refine (Rle_trans _ _ _ _ (list_sum_map_inlist_le _ l (fun a _ => Rmult_le_pos _ _
                 (fst (opt_ind_bounds r astar a)) (Rlt_le_incl _ _ (exp_pos _))) astar ia)).
       unfold opt_ind. destruct (Rle_lt_dec (r astar) (r astar)) as [_ | k].
-      - refine (Rle_rewrite_r _ (Rle_refl _)). ring_paths.
+      - refine (Rle_rewrite_r _ (Rle_refl _)). cring_paths.
       - destruct (Rlt_irrefl _ k).
     Qed.
 
@@ -146,7 +146,7 @@ Section Lower.
     Proof.
       apply list_sum_map_le. intros a i.
       destruct (opt_cases r astar a) as [[e q] | [e q]]; rewrite e;
-        [| refine (Rle_rewrite_l _ (Rle_rewrite_r _ (Rle_refl 0))); ring_paths].
+        [| refine (Rle_rewrite_l _ (Rle_rewrite_r _ (Rle_refl 0))); cring_paths].
       rewrite !Rmult_1_l. refine (exp_le _ _ _). rewrite iter_succ.
       pose proof (value_le_opt (k + t1)).
       pose proof (Rmult_le_pos _ _ (bandit_pi_nonneg l ne (th (k + t1)) a)
@@ -158,8 +158,8 @@ Section Lower.
     Proof.
       apply list_sum_map_le. intros a i.
       destruct (opt_cases r astar a) as [[e q] | [e q]]; rewrite e;
-        [refine (Rle_rewrite_l _ (Rle_rewrite_r _ (Rle_refl 0))); ring_paths |].
-      assert (e1 : forall z, (1 - 0) * z = z) by (intros z; ring_paths). rewrite !e1.
+        [refine (Rle_rewrite_l _ (Rle_rewrite_r _ (Rle_refl 0))); cring_paths |].
+      assert (e1 : forall z, (1 - 0) * z = z) by (intros z; cring_paths). rewrite !e1.
       refine (exp_le _ _ _). rewrite iter_succ.
       pose proof (h1 a i q). pose proof (value_mono_le l ne r hr0 hr1 η hη0 hη2 θ1 t1 (k + t1)
                                             (leq_add_l t1 k)).
@@ -167,7 +167,7 @@ Section Lower.
                     (ltac:(linarith) : 0 ≤ V (k + t1) - r a)) as h.
       pose proof (Rmult_le_pos _ _ (Rlt_le_incl _ _ hη0) h) as h'.
       assert (e2 : η * (p (k + t1) a * (r a - V (k + t1)))
-                   = 0 - η * (p (k + t1) a * (V (k + t1) - r a))) by ring_paths.
+                   = 0 - η * (p (k + t1) a * (V (k + t1) - r a))) by cring_paths.
       rewrite e2. linarith.
     Qed.
 
@@ -184,14 +184,14 @@ Section Lower.
       apply (Rmult_le_reg_l ((A0 + B0) * (A1 + B1))).
       { apply Rmult_lt_0_compat; linarith. }
       assert (e0 : (A0 + B0) * (A1 + B1) * P0 = A0 * (A1 + B1)).
-      { transitivity (P0 * (A0 + B0) * (A1 + B1)); [ring_paths |]. rewrite s0. reflexivity. }
+      { transitivity (P0 * (A0 + B0) * (A1 + B1)); [cring_paths |]. rewrite s0. reflexivity. }
       assert (e1 : (A0 + B0) * (A1 + B1) * P1 = A1 * (A0 + B0)).
-      { transitivity (P1 * (A1 + B1) * (A0 + B0)); [ring_paths |]. rewrite s1. reflexivity. }
+      { transitivity (P1 * (A1 + B1) * (A0 + B0)); [cring_paths |]. rewrite s1. reflexivity. }
       rewrite e0, e1.
       pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ a0) m2) as k1.
       pose proof (Rmult_le_compat_r _ _ _ b0 m1) as k2.
-      assert (e2 : A0 * (A1 + B1) = A0 * A1 + A0 * B1) by ring_paths.
-      assert (e3 : A1 * (A0 + B0) = A0 * A1 + A1 * B0) by ring_paths.
+      assert (e2 : A0 * (A1 + B1) = A0 * A1 + A0 * B1) by cring_paths.
+      assert (e3 : A1 * (A0 + B0) = A0 * A1 + A1 * B0) by cring_paths.
       rewrite e2, e3. clear - k1 k2.
       set (x1 := A0 * B1) in *. set (x2 := A0 * B0) in *. set (x3 := A1 * B0) in *.
       set (x4 := A0 * A1). clearbody x1 x2 x3 x4. linarith.
@@ -230,7 +230,7 @@ Section Examples.
   Example opt_share_one_arm : opt_share [b] r b θ = 1.
   Proof.
     transitivity (bandit_mean [b] θ (opt_ind r b)).
-    { unfold opt_share, bandit_mean. apply list_sum_map_ext. intros a _. ring_paths. }
+    { unfold opt_share, bandit_mean. apply list_sum_map_ext. intros a _. cring_paths. }
     rewrite bandit_mean_one. unfold opt_ind.
     destruct (Rle_lt_dec (r b) (r b)) as [_ | k]; [reflexivity | destruct (Rlt_irrefl _ k)].
   Qed.

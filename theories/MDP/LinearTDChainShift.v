@@ -26,9 +26,9 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets Notations Subsets.
+From Quince.Hierarchy Require Import FinSets Notations Subsets CRingTactic.
 From Quince.Combinatorics Require Import FiniteTypes.
-From Quince.Reals Require Import Axioms Derived Ring Inequalities Abs.
+From Quince.Reals Require Import Axioms Derived Inequalities Abs.
 From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm.
 From Quince.Numbers Require Import Linarith.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel
@@ -106,12 +106,12 @@ Section ChainShift.
     pose proof (Rmult_le_compat_l _ _ _ a0 lo) as q1.
     pose proof (Rmult_le_compat_l _ _ _ a0 hi) as q2.
     pose proof (Rmult_le_compat_r _ _ _ v0 hk) as q3.
-    assert (e1 : a * - (kh * (1 + v)) = - (a * kh) - a * kh * v) by ring_paths.
-    assert (e2 : a * (kh * (1 + v)) = a * kh + a * kh * v) by ring_paths.
-    assert (e3 : 4 * kh * a * v = 4 * (a * kh * v)) by ring_paths.
-    assert (e4 : 2 * a * h = 2 * (a * h)) by ring_paths.
-    assert (e5 : 2 * kh * a = 2 * (a * kh)) by ring_paths.
-    assert (e6 : 4 * kh * a = 4 * (a * kh)) by ring_paths.
+    assert (e1 : a * - (kh * (1 + v)) = - (a * kh) - a * kh * v) by cring_paths.
+    assert (e2 : a * (kh * (1 + v)) = a * kh + a * kh * v) by cring_paths.
+    assert (e3 : 4 * kh * a * v = 4 * (a * kh * v)) by cring_paths.
+    assert (e4 : 2 * a * h = 2 * (a * h)) by cring_paths.
+    assert (e5 : 2 * kh * a = 2 * (a * kh)) by cring_paths.
+    assert (e6 : 4 * kh * a = 4 * (a * kh)) by cring_paths.
     rewrite e1 in q1. rewrite e2 in q2. rewrite e3 in q3. rewrite e4, e5, e6.
     split; linarith.
   Qed.
@@ -189,10 +189,10 @@ Section ChainShift.
       unfold f, e, td_chain_U.
       set (v := V k z) in *. set (w := W k z). set (κ := (1 - γ) * c) in *.
       set (a0 := alpha k) in *. set (a1 := alpha (S k)) in *. set (kh := KH) in *.
-      assert (r1 : 2 * a0 * κ * v = 2 * (a0 * κ * v)) by ring_paths.
-      assert (r2 : b * (1 + v) = b + b * v) by ring_paths.
-      assert (r3 : 2 * kh * a1 = 2 * (kh * a1)) by ring_paths.
-      assert (r4 : 2 * kh * a0 = 2 * (kh * a0)) by ring_paths.
+      assert (r1 : 2 * a0 * κ * v = 2 * (a0 * κ * v)) by cring_paths.
+      assert (r2 : b * (1 + v) = b + b * v) by cring_paths.
+      assert (r3 : 2 * kh * a1 = 2 * (kh * a1)) by cring_paths.
+      assert (r4 : 2 * kh * a0 = 2 * (kh * a0)) by cring_paths.
       rewrite r1, r2, r3, r4. linarith. }
     rewrite e1. rewrite e2 in m3. exact (Rle_trans _ _ _ (Rplus_le_compat_r _ _ _ h) m3).
   Qed.

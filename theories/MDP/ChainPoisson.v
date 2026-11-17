@@ -27,8 +27,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Notations OrderedRing RangeSum.
-From Quince.Reals Require Import Axioms Derived Ring Inequalities Abs
+From Quince.Hierarchy Require Import Notations OrderedRing RangeSum CRingTactic.
+From Quince.Reals Require Import Axioms Derived Inequalities Abs
   AbsTriangle Pow.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences LimitAlgebra LimitOrder PowLimit
@@ -74,8 +74,8 @@ Section Solution.
   Proof.
     pose proof (poisson_rate 0 s) as h.
     change (Rabs (poisson_sol s - 0) ≤ 1 * (of_nat m * (b - a) / δ)) in h.
-    assert (e1 : poisson_sol s - 0 = poisson_sol s) by ring_paths.
-    assert (e2 : 1 * (of_nat m * (b - a) / δ) = of_nat m * (b - a) / δ) by ring_paths.
+    assert (e1 : poisson_sol s - 0 = poisson_sol s) by cring_paths.
+    assert (e2 : 1 * (of_nat m * (b - a) / δ) = of_nat m * (b - a) / δ) by cring_paths.
     rewrite e1, e2 in h. exact h.
   Qed.
 
@@ -91,11 +91,11 @@ Section Solution.
       unfold poisson_partial. rewrite pmf_expect_sum_range.
       rewrite <- (nat_add_1 N), sum_range_add_tail.
       change (sum_range (fun n => chain_iter t n g s) 1) with (0 + g s).
-      transitivity (sum_range (fun i => chain_iter t (i + 1) g s) N); [ring_paths |].
+      transitivity (sum_range (fun i => chain_iter t (i + 1) g s) N); [cring_paths |].
       apply fold_range_ext. intros i _. rewrite nat_add_1. reflexivity. }
     pose proof (UL_sequence _ _ _ h h') as e.
     change (chain_expect t poisson_sol s) with (pmf_expect (t s) poisson_sol).
-    rewrite e. ring_paths.
+    rewrite e. cring_paths.
   Qed.
 
   (** [E_d h = 0]. *)
@@ -106,7 +106,7 @@ Section Solution.
     refine (UL_sequence _ _ _ h (Un_cv_ext (fun _ => 0) _ _ (fun N => _) (Un_cv_const 0))).
     unfold poisson_partial. rewrite pmf_expect_sum_range.
     transitivity (sum_range (fun _ : nat => (0 : R)) N).
-    - rewrite sum_range_const. ring_paths.
+    - rewrite sum_range_const. cring_paths.
     - apply fold_range_ext. intros n _. exact (stationary_iter t d hst n g @ hg0)^.
   Qed.
 
@@ -134,10 +134,10 @@ Section Uniqueness.
     assert (hq : Rabs (1 - δ) < 1) by (apply Rabs_def1; linarith).
     pose proof (CV_mult _ _ 0 (b - a) (pow_lt_1_zero _ hq) (Un_cv_const (b - a))) as hc.
     pose proof (Un_cv_ge_const _ _ _ hc hk) as h0.
-    assert (e : 0 * (b - a) = 0) by ring_paths. rewrite e in h0.
+    assert (e : 0 * (b - a) = 0) by cring_paths. rewrite e in h0.
     assert (h2 : w s - w s' = 0) by exact (Rabs_eq_0 _ (Rle_antisym _ _ h0 (Rabs_pos _))).
-    transitivity ((w s - w s') + w s'); [ring_paths |].
-    rewrite h2. ring_paths.
+    transitivity ((w s - w s') + w s'); [cring_paths |].
+    rewrite h2. cring_paths.
   Qed.
 
   (** Two bounded solutions of [h - P h = g] differ by a constant, so
@@ -153,9 +153,9 @@ Section Uniqueness.
     set (w := fun x => h1 x - h2 x).
     assert (hw : forall x, chain_expect t w x = w x).
     { intro x. unfold w. rewrite chain_expect_minus.
-      assert (c1 : chain_expect t h1 x = h1 x - g x) by (rewrite <- (he1 x); ring_paths).
-      assert (c2 : chain_expect t h2 x = h2 x - g x) by (rewrite <- (he2 x); ring_paths).
-      rewrite c1, c2. ring_paths. }
+      assert (c1 : chain_expect t h1 x = h1 x - g x) by (rewrite <- (he1 x); cring_paths).
+      assert (c2 : chain_expect t h2 x = h2 x - g x) by (rewrite <- (he2 x); cring_paths).
+      rewrite c1, c2. cring_paths. }
     assert (hlo : forall x, a1 - b2 ≤ w x)
       by (intro x; pose proof (ha1 x); pose proof (hb2 x); unfold w; linarith).
     assert (hhi : forall x, w x ≤ b1 - a2)
@@ -163,11 +163,11 @@ Section Uniqueness.
     assert (hc : forall x, w x = w s)
       by (intro x; exact (doeblin_harmonic_const w _ _ hlo hhi hw x s)).
     assert (hm0 : pmf_expect d w = 0).
-    { unfold w. rewrite pmf_expect_minus, hmean. ring_paths. }
+    { unfold w. rewrite pmf_expect_minus, hmean. cring_paths. }
     rewrite (pmf_expect_ext d _ _ hc), pmf_expect_const in hm0.
     change (h1 s - h2 s = 0) in hm0.
-    transitivity ((h1 s - h2 s) + h2 s); [ring_paths |].
-    rewrite hm0. ring_paths.
+    transitivity ((h1 s - h2 s) + h2 s); [cring_paths |].
+    rewrite hm0. cring_paths.
   Qed.
 
   Context (hm : (1 <= m)%nat) (d : Pmf X) (hst : is_stationary d t) (g : X -> R) (a b : R)
@@ -203,5 +203,5 @@ Example poisson_sol_jump {X : Type} (ν : Pmf X) (g : X -> R) (a b : R)
 Proof.
   symmetry. refine (poisson_unique (fun _ => ν) (doeblin_jump ν) Rlt_0_1 (Rle_refl 1)
                       (leq_refl 1) ν (stationary_jump ν) g a b ha hb hg0 g a b ha hb _ hg0 s).
-  intro x. change (g x - pmf_expect ν g = g x). rewrite hg0. ring_paths.
+  intro x. change (g x - pmf_expect ν g = g x). rewrite hg0. cring_paths.
 Qed.

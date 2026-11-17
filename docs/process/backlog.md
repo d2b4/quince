@@ -640,9 +640,3 @@ maintain status columns. Pitfalls met while proving are in
   use (Facts 20, 25, Theorem 34, pp. 11-13), was not read: both its
   publisher and the Saarland repository refused the download behind a bot
   check. Read it, check those numbers and pages, and cite it in the header.
-- 2026-11-17: `reviewing.md`, "When a review is due" and "The audit", does not
-  say whether docs-only commits count as qualifying, such as the sixteen
-  "Concept map: hints" commits between `675defe0` and `1ea7f5de`. Read by the
-  letter, they qualify, and a review and the audit fall due at once. The session
-  of `a2c0a23c` counted only batch commits (two since `8e6739c9`). Say which
-  reading holds.

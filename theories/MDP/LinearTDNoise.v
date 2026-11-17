@@ -21,9 +21,9 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle.
-From Quince.Hierarchy Require Import FinSets Notations Subsets.
+From Quince.Hierarchy Require Import FinSets Notations Subsets CRingTactic.
 From Quince.Combinatorics Require Import FiniteTypes.
-From Quince.Reals Require Import Axioms Derived Ring Inequalities Abs
+From Quince.Reals Require Import Axioms Derived Inequalities Abs
   AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel
@@ -99,7 +99,7 @@ Section Noise.
     pose proof (Rmult_le_compat_r _ _ _ (Rabs_pos (td_inner r γ φ θs (td_iter k z) xy))
                   (rind_sub_prob_abs k xy z)) as m.
     assert (e : 1 * Rabs (td_inner r γ φ θs (td_iter k z) xy) = Rabs (td_inner r γ φ θs (td_iter k z) xy))
-      by ring_paths.
+      by cring_paths.
     rewrite e in m. exact (Rle_trans _ _ _ m h).
   Qed.
 
@@ -124,15 +124,15 @@ Section Noise.
       pose proof (integrable_prind P A mA). pose proof (integrable_prind P (A ⊓ E) mAE).
       pose proof (measurable_rind A mA).
       assert (ef : (fun z => (rind E z - P E) * rind A z) = (fun z => rind (A ⊓ E) z + (- P E) * rind A z)).
-      { apply path_forall. intro z. rewrite <- (rind_meet A E z). ring_paths. }
+      { apply path_forall. intro z. rewrite <- (rind_meet A E z). cring_paths. }
       rewrite ef.
       change (expectation P (fun z => rind (A ⊓ E) z + (- P E) * rind A z) = 0).
       rewrite expectation_plus, expectation_scal, (expectation_rind P A mA),
         (expectation_rind P (A ⊓ E) mAE).
       all: try exact _.
-      unfold E. rewrite (hind k xy A a). ring_paths. }
+      unfold E. rewrite (hind k xy A a). cring_paths. }
     pose proof (integral_factor_of_sets mu (F k) (filtration_sigma k) (filtration_sub k) _ hD _ mW) as z0.
-    refine (_ @ z0). unfold sint, td_noise. apply ap. apply path_forall. intro z. unfold E. ring_paths.
+    refine (_ @ z0). unfold sint, td_noise. apply ap. apply path_forall. intro z. unfold E. cring_paths.
   Qed.
 
 End Noise.

@@ -25,9 +25,9 @@
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core
   ExcludedMiddle.
-From Quince.Hierarchy Require Import List Notations RangeSum.
+From Quince.Hierarchy Require Import List Notations RangeSum CRingTactic CFieldTactic.
 From Quince.Combinatorics Require Import ListSum ListSumMap.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
+From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp MonotoneConvergence.
 From Quince.MDP Require Import SoftmaxPolicy BanditSoftmax BanditSmooth
@@ -43,17 +43,17 @@ Proof.
   pose proof (exp_ineq1_le x) as k.
   pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ (exp_pos (0 - x))) k) as k1.
   assert (e : exp (0 - x) * exp x = 1).
-  { rewrite <- exp_plus. refine (_ @ exp_0). apply ap. ring_paths. }
+  { rewrite <- exp_plus. refine (_ @ exp_0). apply ap. cring_paths. }
   rewrite e in k1.
   assert (hx : 0 < 1 + x) by linarith.
   assert (h3 : (0 : R) < 3) by (pose proof Rlt_0_2; pose proof Rlt_0_1; linarith).
   apply (Rmult_le_reg_l (1 + x)); [exact hx |].
   assert (e2 : (1 + x) * (1 - x / 3) = 1 + x * (2 - x) / 3).
-  { field_paths. exact (Rlt_Req_neq' _ h3). }
+  { cfield_paths. repeat split; positivity. }
   rewrite e2.
   pose proof (Rmult_le_pos _ _ h0 (ltac:(linarith) : 0 ≤ 2 - x)) as k2.
   pose proof (Rmult_le_pos _ _ k2 (Rlt_le_incl _ _ (Rinv_pos 3 h3))) as k3.
-  assert (e3 : (1 + x) * exp (0 - x) = exp (0 - x) * (1 + x)) by ring_paths.
+  assert (e3 : (1 + x) * exp (0 - x) = exp (0 - x) * (1 + x)) by cring_paths.
   rewrite e3. clear e e2 e3.
   change (x * (2 - x) / 3) with (x * (2 - x) * / 3). linarith.
 Qed.
@@ -74,8 +74,8 @@ Section Ratios.
   Proof.
     unfold bandit_pi, softmax_weight. cbv beta.
     assert (e : exp (θ a) = exp (θ a - θ b) * exp (θ b)).
-    { rewrite <- exp_plus. apply ap. ring_paths. }
-    rewrite e. ring_paths.
+    { rewrite <- exp_plus. apply ap. cring_paths. }
+    rewrite e. cring_paths.
   Qed.
 
 End Ratios.
@@ -104,7 +104,7 @@ Section Monotone.
   Proof.
     unfold ascent_coef. apply Rmult_lt_0_compat; [exact hη0 |].
     assert (e : 1 - η / 2 = (2 - η) * / 2).
-    { field_paths. exact (Rlt_Req_neq' _ Rlt_0_2). }
+    { cfield_paths. repeat split; positivity. }
     rewrite e. exact (Rmult_lt_0_compat _ _ (ltac:(linarith) : 0 < 2 - η) (Rinv_pos _ Rlt_0_2)).
   Qed.
 
@@ -133,13 +133,13 @@ Section Monotone.
     assert (h : ascent_coef η * sum_range (fun k => G (k + t0)%nat) N ≤ V (N + t0)%nat - V t0).
     { induction N as [| N IH].
       - change (ascent_coef η * 0 ≤ V t0 - V t0).
-        refine (Rle_rewrite_l _ (Rle_rewrite_r _ (Rle_refl 0))); ring_paths.
+        refine (Rle_rewrite_l _ (Rle_rewrite_r _ (Rle_refl 0))); cring_paths.
       - change (ascent_coef η * (sum_range (fun k => G (k + t0)%nat) N + G (N + t0)%nat)
                 ≤ V (S (N + t0)) - V t0).
         pose proof (value_step (N + t0)%nat) as k.
         assert (e : ascent_coef η * (sum_range (fun k => G (k + t0)%nat) N + G (N + t0)%nat)
                     = ascent_coef η * sum_range (fun k => G (k + t0)%nat) N
-                      + ascent_coef η * G (N + t0)%nat) by ring_paths.
+                      + ascent_coef η * G (N + t0)%nat) by cring_paths.
         rewrite e. linarith. }
     destruct (value_bounds (N + t0)%nat) as [_ b1]. destruct (value_bounds t0) as [b0 _].
     linarith.
@@ -152,5 +152,5 @@ End Monotone.
 (** At [x = 0] both sides of the exponential bound are 1. *)
 Example exp_neg_le_zero : exp (0 - 0) = 1 - 0 / 3.
 Proof.
-  transitivity (exp 0); [apply ap; ring_paths |]. rewrite exp_0. ring_paths.
+  transitivity (exp 0); [apply ap; cring_paths |]. rewrite exp_0. cring_paths.
 Qed.

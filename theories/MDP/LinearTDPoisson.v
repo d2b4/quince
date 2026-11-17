@@ -27,8 +27,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets Notations OrderedRing.
-From Quince.Reals Require Import Axioms Ring Abs.
+From Quince.Hierarchy Require Import FinSets Notations OrderedRing CRingTactic.
+From Quince.Reals Require Import Axioms Abs.
 From Quince.Combinatorics Require Import FiniteTypes ListSum FiniteSum
   FiniteSumRing.
 From Quince.MDP Require Import Pmf PmfExpectation StationaryNorm ChainMixing ChainPoissonFinite
@@ -62,7 +62,7 @@ Section Affine.
       = sum_fin n (fun i => chain_expect t (fun y => φ y i) x * θ i).
   Proof.
     unfold chain_expect, feat. rewrite pmf_expect_sum_fin. apply sum_fin_ext. intro i.
-    rewrite pmf_expect_scal_r. ring_paths.
+    rewrite pmf_expect_scal_r. cring_paths.
   Qed.
 
   Theorem td_cond_affine (θ : Fin n -> R) (x : X) (j : Fin n)
@@ -74,8 +74,8 @@ Section Affine.
                 = (γ * sum_fin n (fun i => chain_expect t (fun y => φ y i) x * θ i)
                    - sum_fin n (fun i => φ x i * θ i)) * φ x j).
     { rewrite sum_fin_mult_l, sum_fin_minus, sum_fin_mult_r. apply sum_fin_ext. intro i.
-      ring_paths. }
-    rewrite e. ring_paths.
+      cring_paths. }
+    rewrite e. cring_paths.
   Qed.
 
   (** [td_mean θ j = E_d c_j + Σ_i E_d A_ji θ_i]. *)
@@ -87,7 +87,7 @@ Section Affine.
     change (td_mean d t r γ φ θ j) with (pmf_expect d (fun x => td_cond t r γ φ θ x j)).
     rewrite (pmf_expect_ext d _ _ (fun x => td_cond_affine θ x j)), pmf_expect_plus.
     rewrite pmf_expect_sum_fin. apply ap. apply sum_fin_ext. intro i.
-    rewrite pmf_expect_scal_r. ring_paths.
+    rewrite pmf_expect_scal_r. cring_paths.
   Qed.
 
 End Affine.
@@ -112,7 +112,7 @@ Section TDPoisson.
         + sum_fin n (fun i => chain_expect t (pc (td_coef_A t γ φ j i)) x * θ i).
   Proof.
     unfold chain_expect, td_poisson. rewrite pmf_expect_plus, pmf_expect_sum_fin.
-    apply ap. apply sum_fin_ext. intro i. rewrite pmf_expect_scal_r. ring_paths.
+    apply ap. apply sum_fin_ext. intro i. rewrite pmf_expect_scal_r. cring_paths.
   Qed.
 
   (** [Ĝ - P Ĝ] is the Markov noise [td_cond θ - td_mean θ]. *)
@@ -125,16 +125,16 @@ Section TDPoisson.
     transitivity ((pc (td_coef_c r φ j) x - chain_expect t (pc (td_coef_c r φ j)) x)
                   + sum_fin n (fun i => pc (td_coef_A t γ φ j i) x * θ i
                                         - chain_expect t (pc (td_coef_A t γ φ j i)) x * θ i)).
-    { rewrite <- sum_fin_minus. ring_paths. }
+    { rewrite <- sum_fin_minus. cring_paths. }
     rewrite poisson_centred_equation.
     transitivity ((td_coef_c r φ j x - pmf_expect d (td_coef_c r φ j))
                   + sum_fin n (fun i => td_coef_A t γ φ j i x * θ i
                                         - pmf_expect d (td_coef_A t γ φ j i) * θ i)).
     { apply ap. apply sum_fin_ext. intro i.
       transitivity ((pc (td_coef_A t γ φ j i) x - chain_expect t (pc (td_coef_A t γ φ j i)) x)
-                    * θ i); [ring_paths |].
-      rewrite poisson_centred_equation. ring_paths. }
-    rewrite <- sum_fin_minus. ring_paths.
+                    * θ i); [cring_paths |].
+      rewrite poisson_centred_equation. cring_paths. }
+    rewrite <- sum_fin_minus. cring_paths.
   Qed.
 
   Theorem td_poisson_mean (θ : Fin n -> R) (j : Fin n)
@@ -143,8 +143,8 @@ Section TDPoisson.
     unfold td_poisson. rewrite pmf_expect_plus, pmf_expect_sum_fin, poisson_centred_mean.
     transitivity (0 + sum_fin n (fun _ : Fin n => 0)).
     - apply ap. apply sum_fin_ext. intro i.
-      rewrite pmf_expect_scal_r, poisson_centred_mean. ring_paths.
-    - rewrite sum_fin_zero. ring_paths.
+      rewrite pmf_expect_scal_r, poisson_centred_mean. cring_paths.
+    - rewrite sum_fin_zero. cring_paths.
   Qed.
 
   (** The change of [Ĝ] with the parameter is [Â (θ - θ')]. *)
@@ -154,8 +154,8 @@ Section TDPoisson.
   Proof.
     unfold td_poisson.
     transitivity (sum_fin n (fun i => pc (td_coef_A t γ φ j i) x * θ i)
-                  - sum_fin n (fun i => pc (td_coef_A t γ φ j i) x * θ' i)); [ring_paths |].
-    rewrite sum_fin_minus. apply sum_fin_ext. intro i. ring_paths.
+                  - sum_fin n (fun i => pc (td_coef_A t γ φ j i) x * θ' i)); [cring_paths |].
+    rewrite sum_fin_minus. apply sum_fin_ext. intro i. cring_paths.
   Qed.
 
   (** Its coefficients are bounded. *)
@@ -176,7 +176,7 @@ End TDPoisson.
     the update given the state is the constant coefficient. *)
 Example td_coef_c_zero {X : Type} {n : nat} (φ : X -> Fin n -> R) (j : Fin n) (x : X)
   : td_coef_c (fun _ => 0) φ j x = 0.
-Proof. unfold td_coef_c. ring_paths. Qed.
+Proof. unfold td_coef_c. cring_paths. Qed.
 
 Example td_cond_zero {X : Type} (t : X -> Pmf X) (r : X -> R) (γ : R) {n : nat}
   (φ : X -> Fin n -> R) (x : X) (j : Fin n)
@@ -184,6 +184,6 @@ Example td_cond_zero {X : Type} (t : X -> Pmf X) (r : X -> R) (γ : R) {n : nat}
 Proof.
   rewrite td_cond_affine.
   transitivity (td_coef_c r φ j x + sum_fin n (fun _ : Fin n => 0)).
-  - apply ap. apply sum_fin_ext. intro i. ring_paths.
-  - rewrite sum_fin_zero. ring_paths.
+  - apply ap. apply sum_fin_ext. intro i. cring_paths.
+  - rewrite sum_fin_zero. cring_paths.
 Qed.

@@ -31,9 +31,9 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets Notations Subsets RangeSum.
+From Quince.Hierarchy Require Import FinSets Notations Subsets RangeSum CRingTactic.
 From Quince.Combinatorics Require Import FiniteTypes.
-From Quince.Reals Require Import Axioms Derived Ring Inequalities Abs.
+From Quince.Reals Require Import Axioms Derived Inequalities Abs.
 From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm.
 From Quince.Numbers Require Import Linarith.
 From Quince.Measure Require Import SigmaAlgebra Borel Integrable IndicatorReal
@@ -128,11 +128,11 @@ Section ChainSets.
     pose proof (Rmult_le_compat_l _ _ _ (Rmult_le_pos _ _ a0 a0) hb) as c2.
     pose proof (Rmult_le_pos _ _ (Rmult_le_pos _ _ (Rmult_le_pos _ _ a0 a0) k0) v0) as c3.
     pose proof (Rmult_le_pos _ _ (Rmult_le_pos _ _ a0 a0) k1) as c4.
-    assert (e1 : 2 * a * - (κ * Vk) = - (2 * a * κ * Vk)) by ring_paths.
-    assert (e2 : a * a * (q0 + q1 * Vk) = a * a * q0 + a * a * q1 * Vk) by ring_paths.
+    assert (e1 : 2 * a * - (κ * Vk) = - (2 * a * κ * Vk)) by cring_paths.
+    assert (e2 : a * a * (q0 + q1 * Vk) = a * a * q0 + a * a * q1 * Vk) by cring_paths.
     assert (e3 : (a * a * (q0 + q1) + 2 * (a' * a * kr + (a - a') * kh)) * (1 + Vk)
                  = a * a * q0 + a * a * q1 * Vk + (a * a * q0 * Vk + a * a * q1) + 2 * T)
-      by (unfold T; ring_paths).
+      by (unfold T; cring_paths).
     rewrite e3. rewrite e1 in c1. rewrite e2 in c2. linarith.
   Qed.
 
@@ -153,7 +153,7 @@ Section ChainSets.
       unfold sint.
       assert (ef : (fun z => (f z + 2 * alpha k * N k z) * rind A z)
                    = fun z => f z * rind A z + 2 * alpha k * (N k z * rind A z)).
-      { apply path_forall. intro z. ring_paths. }
+      { apply path_forall. intro z. cring_paths. }
       rewrite ef.
       change (expectation P (fun z => f z * rind A z + 2 * alpha k * (N k z * rind A z))
               = expectation P (fun z => f z * rind A z) + 2 * alpha k * expectation P (fun z => N k z * rind A z)).
@@ -164,7 +164,7 @@ Section ChainSets.
     refine (Rle_trans _ _ _ (integral_mono mu _ _ (fun z => _)) _).
     - exact (Rmult_le_compat_r _ _ _ (rind_nonneg A z) (td_chain_pointwise k z)).
     - change (sint mu A (fun z => f z + 2 * alpha k * N k z) ≤ sint mu A f).
-      rewrite e, z0. assert (q : sint mu A f + 2 * alpha k * 0 = sint mu A f) by ring_paths.
+      rewrite e, z0. assert (q : sint mu A f + 2 * alpha k * 0 = sint mu A f) by cring_paths.
       rewrite q. exact (Rle_refl _).
   Qed.
 
@@ -183,7 +183,7 @@ Section ChainSets.
                              ≤ (q0 + q1 + 2 * kr) * sum_range Q T' + 2 * kh * (alpha 0%nat - alpha T')).
     { intro T'. induction T' as [| T' IH].
       - change (0 ≤ (q0 + q1 + 2 * kr) * 0 + 2 * kh * (alpha 0%nat - alpha 0%nat)).
-        assert (e : (q0 + q1 + 2 * kr) * 0 + 2 * kh * (alpha 0%nat - alpha 0%nat) = 0) by ring_paths.
+        assert (e : (q0 + q1 + 2 * kr) * 0 + 2 * kh * (alpha 0%nat - alpha 0%nat) = 0) by cring_paths.
         rewrite e. exact (Rle_refl _).
       - change (sum_range β T' + β T' ≤ (q0 + q1 + 2 * kr) * (sum_range Q T' + Q T')
                                          + 2 * kh * (alpha 0%nat - alpha T'.+1)).
@@ -196,15 +196,15 @@ Section ChainSets.
         set (SB := sum_range β T') in *. set (SQ := sum_range Q T') in *.
         pose proof (Rmult_le_compat_r _ _ _ (Rmult_le_pos _ _ a0 kr0) hm') as h1.
         assert (e1 : (q0 + q1 + 2 * kr) * (SQ + a * a)
-                     = (q0 + q1 + 2 * kr) * SQ + a * a * (q0 + q1) + 2 * (a * (a * kr))) by ring_paths.
-        assert (e2 : 2 * kh * (a00 - a') = 2 * kh * (a00 - a) + 2 * ((a - a') * kh)) by ring_paths.
-        assert (e3 : a' * a * kr = a' * (a * kr)) by ring_paths.
+                     = (q0 + q1 + 2 * kr) * SQ + a * a * (q0 + q1) + 2 * (a * (a * kr))) by cring_paths.
+        assert (e2 : 2 * kh * (a00 - a') = 2 * kh * (a00 - a) + 2 * ((a - a') * kh)) by cring_paths.
+        assert (e3 : a' * a * kr = a' * (a * kr)) by cring_paths.
         rewrite e1, e2, e3. linarith. }
     pose proof (ind T) as h. pose proof (hS2 T) as h2. fold Q in h2. pose proof (ha0 T) as aT.
     assert (c0 : 0 ≤ q0 + q1 + 2 * kr) by linarith.
     pose proof (Rmult_le_compat_l _ _ _ c0 h2) as h3.
     pose proof (Rmult_le_pos _ _ kh0 aT) as h4.
-    assert (e : 2 * kh * (alpha 0%nat - alpha T) = 2 * kh * alpha 0%nat - 2 * (kh * alpha T)) by ring_paths.
+    assert (e : 2 * kh * (alpha 0%nat - alpha T) = 2 * kh * alpha 0%nat - 2 * (kh * alpha T)) by cring_paths.
     rewrite e in h. linarith.
   Qed.
 

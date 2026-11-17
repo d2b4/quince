@@ -31,19 +31,19 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import Notations.
+From Quince.Hierarchy Require Import Notations CRingTactic CFieldTactic.
 From Quince.Combinatorics Require Import FiniteTypes FiniteSum FiniteSumRing.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
+From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp Ln ProductBounds.
 From Quince.Probability Require Import FiniteSpace PairHistory.
 From Quince.MDP Require Import HardChainParams HardChainPairs.
 Local Open Scope hierarchy_scope.
 
-(** The side conditions of [field_paths] here: a small numeral, where
+(** The side conditions of [cfield_paths] here: a small numeral, where
     [4] may read as [2 * 2] and [16] as a product of [2]s, or positive
     by the context. *)
-Local Ltac nonzero := repeat split; apply Rlt_Req_neq';
+Local Ltac nonzero := repeat split; apply Rlt_neq;
   first [ assumption | linarith | change (0 < (2 : R)); linarith
         | change (0 < (4 : R)); linarith | change (0 < (2 : R) * 2); linarith
         | repeat apply Rmult_lt_0_compat; change (0 < (2 : R)); linarith ].
@@ -57,7 +57,7 @@ Lemma exp_count_lower (c ξ x : R) (hc : 0 ≤ c) (hξ : 0 < ξ) (hx : 0 ≤ x)
   : exp (- (c * ξ)) * (1 - x / ξ) ≤ exp (- (c * x)).
 Proof.
   pose proof (exp_pos (- (c * ξ))) as e0. pose proof (exp_pos (- (c * x))) as e1.
-  assert (q : 1 - x / ξ = (ξ - x) * / ξ) by (field_paths; exact (Rlt_Req_neq' _ hξ)).
+  assert (q : 1 - x / ξ = (ξ - x) * / ξ) by (cfield_paths; repeat split; positivity).
   pose proof (Rinv_pos _ hξ) as iξ.
   destruct (Rle_lt_dec x ξ) as [l | l].
   - assert (hq0 : 0 ≤ 1 - x / ξ).
@@ -70,9 +70,9 @@ Proof.
   - assert (hq : 1 - x / ξ ≤ 0).
     { rewrite q. pose proof (Rmult_le_compat_r _ (ξ - x) 0 (Rlt_le_incl _ _ iξ)
                                ltac:(linarith)) as k.
-      assert (z : 0 * / ξ = 0) by ring_paths. rewrite z in k. exact k. }
+      assert (z : 0 * / ξ = 0) by cring_paths. rewrite z in k. exact k. }
     pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ e0) hq) as k.
-    assert (z : exp (- (c * ξ)) * 0 = 0) by ring_paths. rewrite z in k. linarith.
+    assert (z : exp (- (c * ξ)) * 0 = 0) by cring_paths. rewrite z in k. linarith.
 Qed.
 
 (** Summed over the pairs: [Σ_z exp (-c t_z) ≥ exp (-cξ) (N - T/ξ)]. *)
@@ -85,9 +85,9 @@ Proof.
   apply Rle_of_eq.
   assert (e : forall z, exp (- (c * ξ)) * (1 - x z / ξ)
                         = exp (- (c * ξ)) + (- (exp (- (c * ξ)) / ξ)) * x z).
-  { intro z. field_paths. exact (Rlt_Req_neq' _ hξ). }
+  { intro z. cfield_paths. repeat split; positivity. }
   rewrite (fsum_ext _ _ e), fsum_plus, fsum_const, <- fsum_mult_l, <- INR_of_nat.
-  set (s := fsum x). set (a := exp (- (c * ξ))). set (n := INR (fcard Z)). ring_paths.
+  set (s := fsum x). set (a := exp (- (c * ξ))). set (n := INR (fcard Z)). cring_paths.
 Qed.
 
 (** * 2. Theorem 3 for counts fixed in advance *)
@@ -136,7 +136,7 @@ Section HardBound.
       rewrite <- fsum_mult_r in k.
       assert (e : fsum (fun z => exp (- (4 * 4 * 4 * 4 * 4 * INR (t z) * K)))
                   = fsum (fun z => exp (- (c * INR (t z))))).
-      { apply fsum_ext; intro z. apply ap. unfold c. ring_paths. }
+      { apply fsum_ext; intro z. apply ap. unfold c. cring_paths. }
       rewrite e in k. linarith. }
     assert (hT : 0 ≤ T) by (apply fsum_nonneg; intro z; exact (INR_nonneg (t z))).
     destruct (Rle_lt_dec T 0) as [l | l].
@@ -146,23 +146,23 @@ Section HardBound.
       { intro z. exact (fsum_nonneg_zero (fun z => INR (t z)) (fun z => INR_nonneg (t z)) T0 z). }
       assert (e : fsum (fun z => exp (- (c * INR (t z)))) = N).
       { refine (fsum_ext _ (fun _ : S * Ac => (1 : R)) _ @ _).
-        - intro z. rewrite (tz z). refine (_ @ exp_0). apply ap. ring_paths.
-        - rewrite fsum_const, <- INR_of_nat. unfold N. ring_paths. }
+        - intro z. rewrite (tz z). refine (_ @ exp_0). apply ap. cring_paths.
+        - rewrite fsum_const, <- INR_of_nat. unfold N. cring_paths. }
       rewrite e in s8.
       assert (ln0 : ln (N / (4 * 4 * δ)) ≤ 0).
       { apply exp_le_inv. rewrite exp_0, exp_ln.
         - apply (Rmult_le_reg_r _ _ (4 * 4 * δ)); [linarith |].
           assert (w : N / (4 * 4 * δ) * (4 * 4 * δ) = N).
-          { field_paths; nonzero. }
+          { cfield_paths; nonzero. }
           rewrite w. linarith.
         - apply Rdiv_pos; linarith. }
       rewrite T0.
       assert (k : N * ln (N / (4 * 4 * δ)) ≤ 0).
       { pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ hN) ln0) as k.
-        assert (z : N * 0 = 0) by ring_paths. rewrite z in k. exact k. }
+        assert (z : N * 0 = 0) by cring_paths. rewrite z in k. exact k. }
       pose proof (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ (Rinv_pos (2 * c) ltac:(linarith))) k)
         as k'.
-      assert (z : 0 * / (2 * c) = 0) by ring_paths. rewrite z in k'. exact k'.
+      assert (z : 0 * / (2 * c) = 0) by cring_paths. rewrite z in k'. exact k'.
     - (* At [ξ = 2T/N]: [N exp (-cξ)/2 ≤ 8δ], so [ln (N/(16δ)) ≤ cξ]. *)
       set (ξ := 2 * T / N).
       assert (hξ : 0 < ξ) by (apply Rdiv_pos; linarith).
@@ -170,22 +170,22 @@ Section HardBound.
                     (fun z => INR_nonneg (t z))) as lo.
       change (fsum (fun z => INR (t z))) with T in lo.
       assert (eT : T / ξ = N / 2).
-      { unfold ξ. field_paths; nonzero. }
+      { unfold ξ. cfield_paths; nonzero. }
       rewrite eT in lo.
       set (a := exp (- (c * ξ))) in *. set (E := exp (c * ξ)).
       assert (aE : a * E = 1).
-      { unfold a, E. rewrite <- exp_plus. refine (_ @ exp_0). apply ap. ring_paths. }
+      { unfold a, E. rewrite <- exp_plus. refine (_ @ exp_0). apply ap. cring_paths. }
       assert (hE : 0 < E) by exact (exp_pos _).
       assert (h : a * (N / 2) ≤ 4 * 2 * δ).
-      { assert (w : N - N / 2 = N / 2) by (field_paths; nonzero). rewrite w in lo. linarith. }
+      { assert (w : N - N / 2 = N / 2) by (cfield_paths; nonzero). rewrite w in lo. linarith. }
       assert (L : ln (N / (4 * 4 * δ)) ≤ c * ξ).
       { apply exp_le_inv. rewrite exp_ln; [| apply Rdiv_pos; linarith].
         assert (w1 : N / (4 * 4 * δ) = (a * (N / 2)) * (E * / (4 * 2 * δ))).
         { transitivity ((a * E) * (N / (4 * 4 * δ))).
-          - rewrite aE. ring_paths.
-          - field_paths; nonzero. }
+          - rewrite aE. cring_paths.
+          - cfield_paths; nonzero. }
         assert (w2 : (4 * 2 * δ) * (E * / (4 * 2 * δ)) = E).
-        { field_paths; nonzero. }
+        { cfield_paths; nonzero. }
         change (N / (4 * 4 * δ) ≤ E). rewrite w1.
         refine (Rle_trans _ _ _ _ (Rle_of_eq _ _ w2)).
         apply Rmult_le_compat_r; [| exact h].
@@ -194,7 +194,7 @@ Section HardBound.
       pose proof (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ (Rinv_pos (2 * c) ltac:(linarith))) k)
         as k'.
       assert (w : N * (c * ξ) * / (2 * c) = T).
-      { unfold ξ. field_paths; nonzero. }
+      { unfold ξ. cfield_paths; nonzero. }
       rewrite w in k'. exact k'.
   Qed.
 

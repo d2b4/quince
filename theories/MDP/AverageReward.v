@@ -33,9 +33,9 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Spaces.Nat.Core.
-From Quince.Hierarchy Require Import List Operations Notations.
+From Quince.Hierarchy Require Import List Operations Notations CRingTactic.
 From Quince.Combinatorics Require Import FiniteTypes ListSum ListSumMap.
-From Quince.Reals Require Import Axioms Ring.
+From Quince.Reals Require Import Axioms.
 From Quince.MDP Require Import Pmf PmfExpectation StationaryNorm ChainMixing
   ChainPoissonFinite StochasticPolicy.
 
@@ -73,8 +73,8 @@ Section AverageReward.
   Proof.
     transitivity (list_sum (list_map (fun a => @lp_weight _ _ acts q x a * f a
                                                - c * @lp_weight _ _ acts q x a) (acts x))).
-    { apply list_sum_map_ext. intros a _. ring_paths. }
-    rewrite list_sum_map_minus, list_sum_map_mult_l, (lp_sum acts q x). ring_paths.
+    { apply list_sum_map_ext. intros a _. cring_paths. }
+    rewrite list_sum_map_minus, list_sum_map_mult_l, (lp_sum acts q x). cring_paths.
   Qed.
 
   Context (u : R) {m : nat} {δ : R} {ν : Pmf X} (hd : doeblin (P u) m δ ν)
@@ -97,9 +97,9 @@ Section AverageReward.
     unfold pol_reward, pol_chain. rewrite pol_kernel_expect, pol_pmf_expect.
     transitivity (list_sum (list_map (fun a => w v x a * pmf_expect (t x a) (reward x a)) (acts x))
                   + list_sum (list_map (fun a => w v x a * pmf_expect (t x a) diff_value) (acts x))
-                  - ρ u); [| ring_paths].
+                  - ρ u); [| cring_paths].
     apply (ap (fun z => z - _)). rewrite <- list_sum_map_plus.
-    apply list_sum_map_ext. intros a _. rewrite pmf_expect_plus. ring_paths.
+    apply list_sum_map_ext. intros a _. rewrite pmf_expect_plus. cring_paths.
   Qed.
 
   (** The Poisson equation: [Σ_a π_u(a | x) Q_u(x, a) = V_u(x)]. *)
@@ -111,8 +111,8 @@ Section AverageReward.
     change (poisson_centred (P u) hd hm hδ hδ1 (d u) (hst u) (r u)) with diff_value in e.
     unfold chain_expect in e.
     transitivity ((diff_value x - pmf_expect (P u x) diff_value) + pmf_expect (P u x) diff_value).
-    - rewrite e. unfold avg_reward. ring_paths.
-    - ring_paths.
+    - rewrite e. unfold avg_reward. cring_paths.
+    - cring_paths.
   Qed.
 
   Theorem avg_reward_difference (v : R)
@@ -126,13 +126,13 @@ Section AverageReward.
          rewrite list_sum_map_ext
            with (g := fun a => w v x a * diff_q x a - w u x a * diff_q x a).
          - rewrite list_sum_map_minus, diff_q_sum, diff_value_bellman. reflexivity.
-         - intros a _. ring_paths. }
+         - intros a _. cring_paths. }
     rewrite (pmf_expect_minus (d v) (fun x => r v x - ρ u + chain_expect (P v) diff_value x)
                diff_value).
     rewrite (pmf_expect_plus (d v) (fun x => r v x - ρ u) (chain_expect (P v) diff_value)).
     rewrite (pmf_expect_minus (d v) (r v) (fun _ => ρ u)), pmf_expect_const,
       (stationary_expect (d v) (P v) (hst v)).
-    unfold avg_reward at 1. ring_paths.
+    unfold avg_reward at 1. cring_paths.
   Qed.
 
 End AverageReward.

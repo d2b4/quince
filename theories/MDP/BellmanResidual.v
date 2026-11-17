@@ -34,9 +34,9 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Notations RangeSum.
+From Quince.Hierarchy Require Import Notations RangeSum CRingTactic.
 From Quince.Combinatorics Require Import FiniteTypes.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Abs AbsTriangle Pow Sum.
+From Quince.Reals Require Import Axioms Order Inequalities Abs AbsTriangle Pow Sum.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences LimitAlgebra Series AbsoluteSeries
   GeometricSeries FiniteMax AbelSummation.
@@ -100,7 +100,7 @@ Section Discounted.
     apply disc_expect_unique.
     refine (Un_cv_ext _ _ _ _ (infinite_sum_plus _ _ _ _ (disc_expect_spec s f)
                                  (disc_expect_spec s g))).
-    intros N. apply sum_eq. intros n _. unfold disc_term. rewrite pmf_expect_plus. ring_paths.
+    intros N. apply sum_eq. intros n _. unfold disc_term. rewrite pmf_expect_plus. cring_paths.
   Qed.
 
   Lemma disc_expect_scal (s : X) (c : R) (f : X -> R)
@@ -108,7 +108,7 @@ Section Discounted.
   Proof.
     apply disc_expect_unique.
     refine (Un_cv_ext _ _ _ _ (infinite_sum_scal c _ _ (disc_expect_spec s f))).
-    intros N. apply sum_eq. intros n _. unfold disc_term. rewrite pmf_expect_scal. ring_paths.
+    intros N. apply sum_eq. intros n _. unfold disc_term. rewrite pmf_expect_scal. cring_paths.
   Qed.
 
   Lemma disc_expect_minus (s : X) (f g : X -> R)
@@ -117,7 +117,7 @@ Section Discounted.
     apply disc_expect_unique.
     refine (Un_cv_ext _ _ _ _ (infinite_sum_minus _ _ _ _ (disc_expect_spec s f)
                                  (disc_expect_spec s g))).
-    intros N. apply sum_eq. intros n _. unfold disc_term. rewrite pmf_expect_minus. ring_paths.
+    intros N. apply sum_eq. intros n _. unfold disc_term. rewrite pmf_expect_minus. cring_paths.
   Qed.
 
   Lemma disc_expect_ext (s : X) (f g : X -> R) (e : forall x, f x = g x)
@@ -142,7 +142,7 @@ Section Discounted.
     apply disc_expect_unique.
     refine (Un_cv_ext _ _ _ _ (infinite_sum_scal c _ _ (GP_infinite γ _))).
     - intros N. apply sum_eq. intros n _. unfold disc_term. rewrite pmf_expect_const.
-      ring_paths.
+      cring_paths.
     - rewrite (Rabs_pos_eq _ hγ0). exact hγ1.
   Qed.
 
@@ -151,7 +151,7 @@ Section Discounted.
   Proof.
     apply Rabs_le.
     - refine (transport (fun y => y ≤ _) _ (disc_expect_le s (fun _ => - B) f _)).
-      + rewrite disc_expect_const. ring_paths.
+      + rewrite disc_expect_const. cring_paths.
       + intros x. pose proof (Rabs_opp_le (f x)). pose proof (h x). linarith.
     - refine (transport (fun y => _ ≤ y) (disc_expect_const s B) (disc_expect_le s f _ _)).
       intros x. pose proof (Rle_abs (f x)). pose proof (h x). linarith.
@@ -164,7 +164,7 @@ Section Discounted.
   Lemma occ_expect_const (s : X) (c : R) : occ_expect s (fun _ => c) = c.
   Proof.
     unfold occ_expect. rewrite disc_expect_const. assert (hp : 0 < 1 - γ) by linarith.
-    pose proof (Rinv_l _ (Rlt_neq _ hp)) as e. refine (_ @ ap (fun y => c * y) e @ _); ring_paths.
+    pose proof (Rinv_l _ (Rlt_neq _ hp)) as e. refine (_ @ ap (fun y => c * y) e @ _); cring_paths.
   Qed.
 
   (** * 4. The value less a function as the sum of its Bellman residual *)
@@ -179,7 +179,7 @@ Section Discounted.
     unfold disc_term, bellman_op.
     rewrite pmf_expect_minus, pmf_expect_plus, pmf_expect_scal, stoch_iter_succ_r,
       pmf_expect_bind, pow_S.
-    ring_paths.
+    cring_paths.
   Qed.
 
   Theorem bellman_residual (s : X) (W : X -> R)
@@ -193,12 +193,12 @@ Section Discounted.
       - rewrite ltv_disc_expect. exact (disc_expect_spec s _).
       - exact (Un_cv_shift_S _ _ (infinite_sum_cv_0 _ _ (disc_expect_spec s W))). }
     assert (e0 : disc_term s W 0 = W s).
-    { unfold disc_term. rewrite pow_0, (pmf_expect_ret s W). ring_paths. }
+    { unfold disc_term. rewrite pow_0, (pmf_expect_ret s W). cring_paths. }
     refine (Un_cv_ext _ _ _ _ (transport (Un_cv _) _ lim)).
     - intros N. unfold sum_f_R0. rewrite <- sum_range_telescope.
       rewrite <- sum_range_minus. apply fold_range_ext. intros n _.
       exact (residual_term s W n)^.
-    - rewrite e0. ring_paths.
+    - rewrite e0. cring_paths.
   Qed.
 
 End Discounted.
@@ -210,5 +210,5 @@ Example disc_expect_example {X : Type} `{Finite X} {A : X -> Type} (t : forall s
   : disc_expect t γ hγ0 hγ1 σ s (fun _ => 1) * (1 - γ) = 1.
 Proof.
   rewrite disc_expect_const. assert (hp : 0 < 1 - γ) by linarith.
-  pose proof (Rinv_l _ (Rlt_neq _ hp)) as e. refine (_ @ e); ring_paths.
+  pose proof (Rinv_l _ (Rlt_neq _ hp)) as e. refine (_ @ e); cring_paths.
 Qed.

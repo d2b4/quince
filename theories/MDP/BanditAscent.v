@@ -35,9 +35,9 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import List Notations.
+From Quince.Hierarchy Require Import List Notations CRingTactic CFieldTactic.
 From Quince.Combinatorics Require Import ListSum ListSumMap.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
+From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.MDP Require Import BanditSoftmax BanditSmooth.
 Local Open Scope hierarchy_scope.
@@ -51,7 +51,7 @@ Lemma quadratic_recurrence_rate (a : R) (ha0 : 0 ≤ a) (ha1 : 2 * a ≤ 1) (δ 
   : δ T * (1 + a * INR T) ≤ 1.
 Proof.
   induction T as [| T IH].
-  - refine (Rle_rewrite_l _ h0). change (δ O = δ O * (1 + a * 0)). ring_paths.
+  - refine (Rle_rewrite_l _ h0). change (δ O = δ O * (1 + a * 0)). cring_paths.
   - pose proof (IH (fun s p => hs s (leq_succ_r p))) as hT.
     pose proof (hs T (leq_refl _)) as step.
     change (δ (S T) * (1 + a * (1 + INR T)) ≤ 1).
@@ -59,18 +59,18 @@ Proof.
     assert (ht : 0 ≤ a * t) by exact (Rmult_le_pos _ _ ha0 (INR_nonneg T)).
     assert (hb : 0 ≤ b) by exact (hδ T).
     assert (hbt : 0 ≤ b * (a * t)) by exact (Rmult_le_pos _ _ hb ht).
-    assert (e1 : b * (1 + a * t) = b + b * (a * t)) by ring_paths.
+    assert (e1 : b * (1 + a * t) = b + b * (a * t)) by cring_paths.
     rewrite e1 in hT. clear IH e1. clearbody b t e.
     assert (hb1 : b ≤ 1) by linarith.
     assert (hab : a * b ≤ a * 1) by exact (Rmult_le_compat_l _ _ _ ha0 hb1).
     assert (hq : 0 ≤ 1 + a * (1 + t)).
-    { assert (e2 : a * (1 + t) = a + a * t) by ring_paths. rewrite e2. linarith. }
+    { assert (e2 : a * (1 + t) = a + a * t) by cring_paths. rewrite e2. linarith. }
     pose proof (Rmult_le_compat_r _ _ _ hq step) as h1.
     assert (hp : 0 ≤ (1 - (b + b * (a * t))) * (1 - a * b)).
     { refine (Rmult_le_pos _ _ _ _); linarith. }
     pose proof (Rle_0_sqr (a * b)) as hsq.
     assert (e3 : (b - a * (b * b)) * (1 + a * (1 + t))
-                 = 1 - ((1 - (b + b * (a * t))) * (1 - a * b) + a * b * (a * b))) by ring_paths.
+                 = 1 - ((1 - (b + b * (a * t))) * (1 - a * b) + a * b * (a * b))) by cring_paths.
     rewrite e3 in h1. linarith.
 Qed.
 
@@ -96,7 +96,7 @@ Section Update.
     unfold ascent_coef. split.
     - refine (Rmult_le_pos _ _ hη0 _). linarith.
     - assert (e : 2 * (η * (1 - η / 2)) = 1 - (η - 1) * (η - 1)).
-      { field_paths. exact (Rlt_Req_neq' _ Rlt_0_2). }
+      { cfield_paths. repeat split; positivity. }
       rewrite e. pose proof (Rle_0_sqr (η - 1)). linarith.
   Qed.
 
@@ -109,15 +109,15 @@ Section Update.
     cbv beta.
     assert (e1 : list_sum (list_map (fun b => bandit_grad l r θ b * (η * bandit_grad l r θ b)) l)
                  = η * G θ).
-    { refine (_ @ (list_sum_map_mult_l η _ l)). apply list_sum_map_ext. intros b _. ring_paths. }
+    { refine (_ @ (list_sum_map_mult_l η _ l)). apply list_sum_map_ext. intros b _. cring_paths. }
     assert (e2 : list_sum (list_map (fun b => η * bandit_grad l r θ b * (η * bandit_grad l r θ b))
                              l)
                  = (η * η) * G θ).
     { refine (_ @ (list_sum_map_mult_l (η * η) _ l)). apply list_sum_map_ext. intros b _.
-      ring_paths. }
+      cring_paths. }
     rewrite e1, e2. unfold ascent_coef. generalize (G θ). intros S.
     generalize (bandit_value l r θ). intros v. clearbody G.
-    field_paths. exact (Rlt_Req_neq' _ Rlt_0_2).
+    cfield_paths. repeat split; positivity.
   Qed.
 
   Context (astar : B) (ia : InList astar l) (hopt : forall b, InList b l -> r b ≤ r astar).
@@ -171,9 +171,9 @@ Section Update.
     refine (Rle_rewrite_l _ (quadratic_recurrence_rate (ascent_coef * (m * m))
               (Rmult_le_pos _ _ hc0 (Rle_0_sqr m)) _ (fun s => bandit_gap (bandit_iter θ1 s))
               (fun s => fst (bandit_gap_bounds _)) (snd (bandit_gap_bounds _)) T (fun s p => _))).
-    - ring_paths.
+    - cring_paths.
     - pose proof (Rmult_le_compat_r _ _ _ (Rle_0_sqr m) hc1) as h.
-      assert (e : 2 * ascent_coef * (m * m) = 2 * (ascent_coef * (m * m))) by ring_paths.
+      assert (e : 2 * ascent_coef * (m * m) = 2 * (ascent_coef * (m * m))) by cring_paths.
       rewrite e in h. linarith.
     - pose proof (bandit_gap_step (bandit_iter θ1 s)) as h.
       change (bandit_iter θ1 (S s)) with (bandit_update (bandit_iter θ1 s)).
@@ -186,7 +186,7 @@ Section Update.
       pose proof (Rmult_le_compat_r _ _ _ (Rle_trans _ _ _ hmδ hmπ) hmπ) as q2.
       pose proof (Rmult_le_compat_l _ _ _ hc0 (Rle_trans _ _ _ q1 q2)) as q.
       assert (e : ascent_coef * ((m * δ) * (m * δ)) = ascent_coef * (m * m) * (δ * δ))
-        by ring_paths.
+        by cring_paths.
       rewrite e in q. clearbody p1 δ. linarith.
   Qed.
 
@@ -201,19 +201,17 @@ Section Examples.
   (** On a one-arm support the gradient vanishes, so the update leaves
       the scores unchanged and the gap to the arm is 0. *)
   Example bandit_update_one : bandit_update [b] r η θ b = θ b.
-  Proof. unfold bandit_update. rewrite bandit_grad_one. ring_paths. Qed.
+  Proof. unfold bandit_update. rewrite bandit_grad_one. cring_paths. Qed.
 
   Example bandit_iter_zero : bandit_iter [b] r η θ O = θ := idpath.
 
   Example bandit_gap_one : bandit_gap [b] r b θ = 0.
-  Proof. unfold bandit_gap. rewrite bandit_value_one. ring_paths. Qed.
+  Proof. unfold bandit_gap. rewrite bandit_value_one. cring_paths. Qed.
 
   (** At [η = 2/5], [c = 8/25]. *)
   Example ascent_coef_mei : ascent_coef (2 / (4 + 1)) * ((4 + 1) * (4 + 1)) = 4 + 4.
   Proof.
-    unfold ascent_coef. field_paths.
-    split; [exact (Rlt_Req_neq' _ Rlt_0_2) |].
-    apply Rlt_Req_neq'. change (0 < 1 + 2 * 2). linarith.
+    unfold ascent_coef. cfield_paths. repeat split; positivity.
   Qed.
 
 End Examples.

@@ -23,18 +23,18 @@
 
 
 From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import Notations.
+From Quince.Hierarchy Require Import Notations CRingTactic CFieldTactic.
 From Quince.Combinatorics Require Import FiniteTypes.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Archimedean.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Archimedean.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp.
 From Quince.Probability Require Import FiniteSpace BernoulliHistory TwoPointBound.
 From Quince.MDP Require Import QValues HardChain HardChainParams.
 Local Open Scope hierarchy_scope.
 
-(** The side conditions of [field_paths] here: each denominator is a
+(** The side conditions of [cfield_paths] here: each denominator is a
     small numeral or positive by a hypothesis in context. *)
-Local Ltac nonzero := repeat split; apply Rlt_Req_neq';
+Local Ltac nonzero := repeat split; apply Rlt_neq;
   first [ assumption | change (0 < (1 : R)); linarith | change (0 < (2 : R)); linarith
         | change (0 < (3 : R)); linarith
         | change (0 < (4 : R)); linarith | change (0 < (2 : R) * 2); linarith ].
@@ -57,16 +57,16 @@ Section HardRate.
     pose proof (hard_alpha_pos γ ε hγ hγ1 hε hεu) as a.
     pose proof (hard_p0_pos γ ε hγ hγ1 hε hεu) as hp0.
     assert (hiu : 2 ≤ / u).
-    { assert (e : 2 = / / 2) by (field_paths; nonzero).
+    { assert (e : 2 = / / 2) by (cfield_paths; nonzero).
       rewrite e. apply Rinv_le_contravar; [exact hu | exact (hard_u_le γ ε hγ hγ1 hε hεu)]. }
     assert (i0 : / p0 ≤ 3 / 2).
     { assert (e : 3 / 2 = / (2 / 3)) by
-        (field_paths; nonzero).
+        (cfield_paths; nonzero).
       rewrite e. apply Rinv_le_contravar; [| exact (hard_p_ge γ ε hγ hγ1 hε hεu)].
       apply Rmult_lt_0_compat; [linarith | apply Rinv_pos; linarith]. }
     assert (i1 : / (1 - (p0 + α)) ≤ 4 * / u).
     { assert (e : 4 * / u = / (u / 4)) by
-        (field_paths; nonzero).
+        (cfield_paths; nonzero).
       rewrite e. apply Rinv_le_contravar; [| exact (hard_p1_gap γ ε hγ hγ1 hε hεu)].
       apply Rmult_lt_0_compat; [exact hu | apply Rinv_pos; linarith]. }
     set (S := / p0 + / (1 - (p0 + α))).
@@ -83,10 +83,10 @@ Section HardRate.
     assert (k : α * α * S ≤ X * X * ((4 + 1) * / u)).
     { exact (Rle_trans _ _ _ (Rmult_le_compat_r _ _ _ hS0 hX)
                (Rmult_le_compat_l _ _ _ (Rle_trans _ _ _ (Rle_0_sqr α) hX) hS)). }
-    assert (e : two_point_rate p0 (p0 + α) = α * α * S / 8) by (unfold two_point_rate, S; ring_paths).
+    assert (e : two_point_rate p0 (p0 + α) = α * α * S / 8) by (unfold two_point_rate, S; cring_paths).
     assert (eX : X * X * ((4 + 1) * / u)
                  = (4 * 4 + 2) * (4 * 4 + 2) * (4 + 1) * (ε * ε * (u * u * u))).
-    { unfold X. field_paths. nonzero. }
+    { unfold X. cfield_paths. nonzero. }
     rewrite eX in k. rewrite e.
     pose proof (Rmult_le_pos _ _ (Rle_0_sqr ε)
                   (Rmult_le_pos _ _ (Rle_0_sqr u) (Rlt_le_incl _ _ hu))) as hm.
@@ -103,7 +103,7 @@ Section HardRate.
     { apply Rmult_le_compat_r; [exact (Rmult_le_pos _ _ y0 (Rlt_le_incl _ _ hu)) | exact hεu]. }
     assert (k2 : ε * u * u ≤ 1 * u) by (apply Rmult_le_compat_r; [linarith | exact y1]).
     assert (e : 4 * 4 * 4 * 4 * (ε * ε * (u * u * u)) = 4 * 4 * 4 * 4 * (ε * u) * (ε * u * u))
-      by ring_paths.
+      by cring_paths.
     rewrite e. linarith.
   Qed.
 
@@ -136,7 +136,7 @@ Section HardRate.
       pose proof (Rmult_le_compat_l _ _ _
                     (Rmult_le_pos 4 _ ltac:(linarith) (INR_nonneg t)) hard_rate_le) as k.
       assert (e : 4 * INR t * (4 * 4 * 4 * 4 * (ε * ε * (u * u * u)))
-                  = 4 * 4 * 4 * 4 * 4 * INR t * (ε * ε * (u * u * u))) by ring_paths.
+                  = 4 * 4 * 4 * 4 * 4 * INR t * (ε * ε * (u * u * u))) by cring_paths.
       rewrite e in k. linarith. }
     destruct (two_point_one_misses p0 (p0 + α) hq0 hq1 hr0 hr1 t
                 (hard_p0_pos γ ε hγ hγ1 hε hεu) (hard_p0_le γ ε hγ hγ1 hε hεu)

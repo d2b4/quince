@@ -21,8 +21,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets Notations Orders.
-From Quince.Reals Require Import Axioms Derived Ring Inequalities Abs.
+From Quince.Hierarchy Require Import FinSets Notations Orders CRingTactic.
+From Quince.Reals Require Import Axioms Derived Inequalities Abs.
 From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm.
 From Quince.Numbers Require Import Linarith.
 From Quince.Combinatorics Require Import FiniteTypes.
@@ -125,7 +125,7 @@ Section Iterates.
   Proof.
     assert (e : (fun i => td_iter (S k) z i - θs i)
                 = fun i => (td_iter k z i - θs i) + alpha k * td_dir r γ φ (td_iter k z) (smp k z) i).
-    { apply path_forall. intro i. cbn. ring_paths. }
+    { apply path_forall. intro i. cbn. cring_paths. }
     rewrite e. exact (dot_step _ _ _).
   Qed.
 

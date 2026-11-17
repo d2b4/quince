@@ -37,8 +37,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import FinSets Notations OrderedSquares.
-From Quince.Reals Require Import Axioms Derived Ring Inequalities.
+From Quince.Hierarchy Require Import FinSets Notations OrderedSquares CRingTactic.
+From Quince.Reals Require Import Axioms Derived Inequalities.
 From Quince.Combinatorics Require Import ListSum FiniteSum FiniteSumRing.
 From Quince.LinearAlgebra Require Import DotProduct.
 From Quince.Numbers Require Import Linarith.
@@ -75,7 +75,7 @@ Section TDMean.
   Lemma feat_minus (θ θ' : Fin n -> R) (s : X)
     : Φ θ s - Φ θ' s = Φ (fun j => θ j - θ' j) s.
   Proof.
-    unfold feat. rewrite sum_fin_minus. apply sum_fin_ext. intro j. ring_paths.
+    unfold feat. rewrite sum_fin_minus. apply sum_fin_ext. intro j. cring_paths.
   Qed.
 
   Lemma td_mean_minus (θ θ' : Fin n -> R) (j : Fin n)
@@ -88,7 +88,7 @@ Section TDMean.
     assert (e : chain_expect t (Φ (fun i => θ i - θ' i)) s
                 = chain_expect t (Φ θ) s - chain_expect t (Φ θ') s).
     { rewrite <- chain_expect_minus. apply pmf_expect_ext. intro x. exact (feat_minus θ θ' x)^. }
-    rewrite e. ring_paths.
+    rewrite e. cring_paths.
   Qed.
 
   Lemma dot_td_mean (θ θ' : Fin n -> R)
@@ -104,8 +104,8 @@ Section TDMean.
     rewrite <- pmf_expect_sum_fin. unfold wnorm2.
     rewrite <- pmf_expect_scal, <- pmf_expect_minus. apply pmf_expect_ext. intro s.
     rewrite (sum_fin_ext n _ (fun j => G s * (φ s j * u j))).
-    2:{ intro j. ring_paths. }
-    rewrite <- sum_fin_mult_l. unfold G. change (sum_fin n (fun k => φ s k * u k)) with (Φ u s). ring_paths.
+    2:{ intro j. cring_paths. }
+    rewrite <- sum_fin_mult_l. unfold G. change (sum_fin n (fun k => φ s k * u k)) with (Φ u s). cring_paths.
   Qed.
 
   (** * 3. Monotonicity; uniqueness of the fixed point *)
@@ -118,7 +118,7 @@ Section TDMean.
     pose proof (Rmult_le_compat_l _ _ _ hγ (wdot_chain_le d t hst (Φ (fun i => θ i - θ' i)))) as h.
     assert (e : - ((1 - γ) * wnorm2 d (Φ (fun i => θ i - θ' i)))
                 = γ * wnorm2 d (Φ (fun i => θ i - θ' i)) - wnorm2 d (Φ (fun i => θ i - θ' i)))
-      by ring_paths.
+      by cring_paths.
     rewrite e. linarith.
   Qed.
 
@@ -133,7 +133,7 @@ Section TDMean.
     pose proof (Rmult_le_compat_l _ _ _ h1 (hc (fun i => θ i - θ' i))) as h2.
     assert (e : (1 - γ) * c * dot (fun i => θ i - θ' i) (fun i => θ i - θ' i)
                 = (1 - γ) * (c * dot (fun i => θ i - θ' i) (fun i => θ i - θ' i)))
-      by ring_paths.
+      by cring_paths.
     rewrite e. linarith.
   Qed.
 
@@ -149,18 +149,18 @@ Section TDMean.
     assert (z : dot u (fun j => g θ j - g θ' j) = 0).
     { unfold dot. rewrite (sum_fin_ext n _ (fun _ => 0)).
       - exact (sum_fin_zero n).
-      - intro j. rewrite (h j), (h' j). ring_paths. }
+      - intro j. rewrite (h j), (h' j). cring_paths. }
     fold u in m. rewrite z in m.
     assert (hp : 0 < (1 - γ) * c) by (apply Rmult_lt_0_compat; linarith).
     assert (hs : dot u u ≤ 0).
-    { assert (e : - ((1 - γ) * c * dot u u) = ((1 - γ) * c) * (- dot u u)) by ring_paths.
+    { assert (e : - ((1 - γ) * c * dot u u) = ((1 - γ) * c) * (- dot u u)) by cring_paths.
       rewrite e in m. pose proof (nonneg_of_mult_pos_l _ _ hp m). linarith. }
     apply path_forall. intro j.
     pose proof (coord_sq_le u j) as hj. change (u j * u j ≤ dot u u) in hj.
     assert (e : u j = 0).
     { apply square_zero. exact (Rle_antisym _ _ (Rle_trans _ _ _ hj hs) (Rle_0_sqr _)). }
     unfold u in e.
-    refine ((_ : θ j = (θ j - θ' j) + θ' j) @ ap (fun x => x + θ' j) e @ _); ring_paths.
+    refine ((_ : θ j = (θ j - θ' j) + θ' j) @ ap (fun x => x + θ' j) e @ _); cring_paths.
   Qed.
 
 End TDMean.

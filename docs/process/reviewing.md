@@ -11,7 +11,10 @@ A review is due when five qualifying commits have landed on `main`
 since the last commit whose subject begins `Review:`. A commit
 qualifies unless it is a `Review:` commit or a known-defect fix, whose
 subject cites a defect ID (or, before 2026-10-20, the words "known
-defect"). After a review that found nothing, the next one waits for ten
+defect"). A commit that changes no file under `theories/`, such as a
+"Concept map: hints" commit, does not qualify either (settled
+2026-11-17): a review reads landed library files, and such a commit
+lands none. After a review that found nothing, the next one waits for ten
 qualifying commits instead of five. `git log --format=%s` answers it,
 so nothing records the count. A review is not due while the concept
 map's "Known defects" list has three or more open items: those are

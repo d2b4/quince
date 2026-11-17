@@ -36,9 +36,9 @@
     docs/sources/licenses/FormalML.md. *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Notations.
+From Quince.Hierarchy Require Import Notations CRingTactic.
 From Quince.Combinatorics Require Import FiniteTypes.
-From Quince.Reals Require Import Axioms Derived Ring Inequalities Abs
+From Quince.Reals Require Import Axioms Derived Inequalities Abs
   AbsTriangle Dist.
 From Quince.Analysis Require Import FiniteArgmax.
 From Quince.Topology Require Import MetricLimit Contraction SupMetric.
@@ -83,7 +83,7 @@ Section Optimal.
     assert (e : pmf_expect (t s a) (reward s a) + γ * pmf_expect (t s a) W
                 - (pmf_expect (t s a) (reward s a) + γ * pmf_expect (t s a) W')
                 = γ * pmf_expect (t s a) (fun x => W x - W' x)).
-    { rewrite pmf_expect_minus. ring_paths. }
+    { rewrite pmf_expect_minus. cring_paths. }
     unfold Rdist. rewrite e, Rabs_mult, (Rabs_pos_eq _ hγ0).
     exact (Rmult_le_compat_l _ _ _ hγ0
              (pmf_expect_abs_bound _ _ _ (fun x => coord_le_sup_dist W W' x))).

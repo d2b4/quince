@@ -42,8 +42,8 @@
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle
   Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets Notations Orders RangeSum
-  Projective.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs.
+  Projective CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Ring.
 From Quince.Analysis Require Import Sequences LimitAlgebra ProductDivergent.
 From Quince.Measure Require Import ExtendedArith SigmaAlgebra MeasurableMap
   Borel ExtendedReal ExtendedSeries MeasurableReal AlmostEverywhere
@@ -118,7 +118,7 @@ Section Weighted.
     refine (cond_exp_scalar (pmeasure P) (F t) (filtration_sigma t) (filtration_sub t) (W i)
               (l2_class (pmeasure P) (w t i)) @ ap (lp_scal (pmeasure P) 2 (W i)) (hce t i)
               @ lp_class_eq (pmeasure P) 2 _ _ (ae_of_all (pmeasure P) _ (fun z => _))).
-    cbn. ring_paths.
+    cbn. cring_paths.
   Qed.
 
   Lemma weighted_hv (t : nat) (i : Fin n)
@@ -139,7 +139,7 @@ Section Weighted.
     exists (fun z => inl c * h z). split.
     - refine (transport (fun f => is_cond_exp_pos (pmeasure P) (F t) f (fun z => inl c * h z))
                 (path_forall _ _ (fun z => _)) hs).
-      refine ((of_real_scale c _)^ @ ap of_real _). cbn. ring_paths.
+      refine ((of_real_scale c _)^ @ ap of_real _). cbn. cring_paths.
     - refine (ae_mono _ _ _ (fun z hz => _) hb).
       transitivity (inl c * of_real (A * ((1 + wmax_abs n W (fun j => x t j z))
                                           * (1 + wmax_abs n W (fun j => x t j z))))).
@@ -147,20 +147,20 @@ Section Weighted.
       rewrite <- (of_real_scale c _).
       refine (of_real_le _ _ _). cbn.
       refine (Rle_rewrite_r _ (Rmult_le_compat_r _ _ _ (Rmult_le_pos _ _ hA (Rle_0_sqr _)) hWi)).
-      unfold wmax_abs. ring_paths.
+      unfold wmax_abs. cring_paths.
   Qed.
 
   Lemma weighted_hrec (t : nat) (i : Fin n) (z : X)
     : W i * x (S t) i z = (1 - alpha t i z) * (W i * x t i z) + beta t i z * (W i * Fd t i z + W i * w t i z).
   Proof.
-    rewrite (hrec t i z). ring_paths.
+    rewrite (hrec t i z). cring_paths.
   Qed.
 
   Lemma weighted_cv (z : X) (h : forall i, Un_cv (fun t => W i * x t i z) 0) (i : Fin n)
     : Un_cv (fun t => x t i z) 0.
   Proof.
     pose proof (CV_scal (/ W i) _ _ (h i)) as e.
-    refine (Un_cv_ext _ _ _ (fun t => _) (transport (Un_cv _) (ltac:(ring_paths) : / W i * 0 = 0) e)).
+    refine (Un_cv_ext _ _ _ (fun t => _) (transport (Un_cv _) (ltac:(cring_paths) : / W i * 0 = 0) e)).
     exact (Rmult_assoc _ _ _ @ ap (fun r => r * x t i z) (Rinv_l_left _ (Rlt_neq _ (hW i))) @ Rmult_1_l _).
   Qed.
 
@@ -200,7 +200,7 @@ Example wmax_abs_two `{Funext}
       (fun i => match i with inl _ => 1 | inr _ => - (1 : R) end) = 1 + 1.
 Proof.
   refine (ap (vmax_abs 2) (path_forall _ _ (fun i => _)) @ vmax_abs_two).
-  destruct i as [i | []]; cbn; [ring_paths | ring_paths].
+  destruct i as [i | []]; cbn; [cring_paths | cring_paths].
 Qed.
 
 (** Unit weights give the maximum norm. *)

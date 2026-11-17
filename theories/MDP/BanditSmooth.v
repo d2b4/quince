@@ -29,9 +29,9 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle.
-From Quince.Hierarchy Require Import List Notations Subsets.
+From Quince.Hierarchy Require Import List Notations Subsets CRingTactic CFieldTactic.
 From Quince.Combinatorics Require Import ListSum ListSumMap.
-From Quince.Reals Require Import Axioms Ring Order Inequalities.
+From Quince.Reals Require Import Axioms Positivity Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Derivatives.
 From Quince.Analysis Require Import ConvexFunction ConvexTangent.
@@ -51,7 +51,7 @@ Section Bounds.
   Proof.
     apply list_sum_map_le. intros b i.
     refine (Rle_rewrite_r _ (Rmult_le_compat_r _ _ _ (hf b i) (bandit_pi_le_one l ne θ b i))).
-    ring_paths.
+    cring_paths.
   Qed.
 
   Context (r : B -> R) (hr0 : forall b, InList b l -> 0 ≤ r b) (hr1 : forall b, InList b l -> r b ≤ 1).
@@ -77,16 +77,16 @@ Section Bounds.
                                            + (d b - D) * (d b - D))).
     { apply (bandit_mean_nonneg l ne). intros b i.
       refine (Rle_rewrite_r _ (Rmult_le_pos _ _ (Rle_0_sqr (d b - D)) (_ : 0 ≤ r b - V + 1))).
-      - ring_paths.
+      - cring_paths.
       - pose proof (hr0 b i). linarith. }
     rewrite (bandit_mean_plus l) in h1.
     assert (h2 : bandit_mean l L (fun b => (d b - D) * (d b - D))
                  = bandit_mean l L (fun b => d b * d b) - D * D).
     { rewrite (bandit_mean_ext l _ (fun b => (d b - D) * (d b - D))
                  (fun b => d b * d b + ((- (2 * D)) * d b + (fun _ => D * D) b))
-                 (fun b => ltac:(ring_paths))).
+                 (fun b => ltac:(cbv beta; cring_paths))).
       rewrite !(bandit_mean_plus l), (bandit_mean_scal l), (bandit_mean_const l ne).
-      change (bandit_mean l L d) with D. clearbody D. ring_paths. }
+      change (bandit_mean l L d) with D. clearbody D. cring_paths. }
     pose proof (bandit_mean_le_sum L (fun b => d b * d b) (fun b _ => Rle_0_sqr (d b))) as h3.
     pose proof (Rle_0_sqr D).
     clearbody L D V. rewrite h2 in h1. linarith.
@@ -114,7 +114,7 @@ Section Bounds.
                       (derivable_pt_lim_scal (S / 2) _ x _
                          (derivable_pt_lim_mult _ _ x _ _ (derivable_pt_lim_id x)
                             (derivable_pt_lim_id x)))))).
-      unfold g. field_paths. exact (Rlt_Req_neq' _ Rlt_0_2). }
+      unfold g. cfield_paths. repeat split; positivity. }
     assert (dg : forall x, derivable_pt_lim g x (bandit_curvature l r θ u x + S * 1)).
     { intros x.
       refine (transport (derivable_pt_lim g x) _
@@ -122,19 +122,19 @@ Section Bounds.
                    (derivable_pt_lim_minus _ _ x _ _
                       (derivable_pt_lim_scal S _ x _ (derivable_pt_lim_id x))
                       (derivable_pt_lim_const c x)))).
-      ring_paths. }
+      cring_paths. }
     assert (hk : IsConvexOn ⊤ k).
     { refine (snd (convex_iff_second_nonneg k g _ dk dg) (fun x => _)).
       pose proof (bandit_curvature_lower θ u x). fold S in X. linarith. }
     pose proof (tangent_of_convex ⊤ k hk 0 1 (g 0) tt tt (dk 0)) as h.
     assert (e0 : bandit_line θ u 0 = θ).
-    { apply path_forall. intros a. unfold bandit_line. ring_paths. }
+    { apply path_forall. intros a. unfold bandit_line. cring_paths. }
     assert (e1 : bandit_line θ u 1 = fun a => θ a + u a).
-    { apply path_forall. intros a. unfold bandit_line. ring_paths. }
+    { apply path_forall. intros a. unfold bandit_line. cring_paths. }
     assert (ec : c = list_sum (list_map (fun b => bandit_grad l r θ b * u b) l)).
     { unfold c, bandit_slope. rewrite e0. exact (bandit_cov_grad l r θ u). }
     unfold k, g in h. rewrite e0, e1 in h. rewrite <- ec. fold S. fold c in h.
-    assert (e : (c + (S * 0 - c)) * (1 - 0) = 0) by ring_paths. rewrite e in h.
+    assert (e : (c + (S * 0 - c)) * (1 - 0) = 0) by cring_paths. rewrite e in h.
     clearbody S c. linarith.
   Qed.
 
@@ -153,7 +153,7 @@ Section Examples.
       = r b.
   Proof.
     rewrite bandit_value_one. change (r b + (bandit_grad [b] r θ b * u b + 0) = r b).
-    rewrite bandit_grad_one. ring_paths.
+    rewrite bandit_grad_one. cring_paths.
   Qed.
 
 End Examples.

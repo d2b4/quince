@@ -26,9 +26,9 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle.
-From Quince.Hierarchy Require Import List Notations.
+From Quince.Hierarchy Require Import List Notations CRingTactic.
 From Quince.Combinatorics Require Import ListSum ListSumMap.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Derivatives IncrementBound.
 From Quince.MDP Require Import BanditSoftmax BanditSmooth.
@@ -64,10 +64,10 @@ Section Lipschitz.
     { rewrite (bandit_cov_centred l).
       rewrite (bandit_mean_ext l θ (fun b => (d b - D) * (f b - c))
                  (fun b => (d b - D) * f b + (- c) * (d b + (0 - 1) * (fun _ => D) b))
-                 (fun b => ltac:(cbv beta; ring_paths))).
+                 (fun b => ltac:(cbv beta; cring_paths))).
       rewrite (bandit_mean_plus l), (bandit_mean_scal l), (bandit_mean_plus l),
         (bandit_mean_scal l), (bandit_mean_const l ne).
-      unfold D. ring_paths. }
+      unfold D. cring_paths. }
     rewrite e. apply bandit_mean_abs. intros b i.
     rewrite Rabs_mult.
     assert (h1 : Rabs (d b - D) ≤ 2 * m).
@@ -99,9 +99,9 @@ Section Lipschitz.
                   (fun y p q => ltac:(pose proof (bF y p q); pose proof (Rabs_opp_le (F' y));
                                       linarith))) as h2.
     assert (e0 : bandit_line θ u 0 = θ).
-    { apply path_forall. intros a. unfold bandit_line. ring_paths. }
+    { apply path_forall. intros a. unfold bandit_line. cring_paths. }
     assert (e1 : bandit_line θ u 1 = fun a => θ a + u a).
-    { apply path_forall. intros a. unfold bandit_line. ring_paths. }
+    { apply path_forall. intros a. unfold bandit_line. cring_paths. }
     unfold F in h1, h2. rewrite e0, e1 in h1, h2.
     apply Rabs_le; linarith.
   Qed.
@@ -121,25 +121,25 @@ Section Lipschitz.
     assert (hr1' : forall b, InList b l -> r' b ≤ 1).
     { intros b i. unfold r'.
       refine (Rle_rewrite_r _ (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ hi) (hr1 b i))).
-      refine (_ @ Rinv_l _ (Rlt_neq _ hρ)). ring_paths. }
+      refine (_ @ Rinv_l _ (Rlt_neq _ hρ)). cring_paths. }
     pose proof (bandit_ascent l ne r' hr0' hr1' θ u) as h.
     assert (ev : forall θ', bandit_value l r' θ' = / ρ * bandit_value l r θ')
       by (intros θ'; exact (bandit_mean_scal l θ' (/ ρ) r)).
     assert (eg : list_sum (list_map (fun b => bandit_grad l r' θ b * u b) l)
                  = / ρ * list_sum (list_map (fun b => bandit_grad l r θ b * u b) l)).
     { rewrite <- list_sum_map_mult_l. apply list_sum_map_ext. intros b _.
-      unfold bandit_grad. rewrite ev. unfold r'. ring_paths. }
+      unfold bandit_grad. rewrite ev. unfold r'. cring_paths. }
     rewrite !ev, eg in h.
     set (S := list_sum (list_map (fun b => u b * u b) l)) in *.
     set (G := list_sum (list_map (fun b => bandit_grad l r θ b * u b) l)) in *.
     pose proof (Rmult_le_compat_l ρ _ _ (Rlt_le_incl _ _ hρ) h) as k.
     assert (e : forall z, ρ * (/ ρ * z) = z).
-    { intros z. transitivity ((ρ * / ρ) * z); [ring_paths |].
-      rewrite (Rinv_l _ (Rlt_neq _ hρ)). ring_paths. }
+    { intros z. transitivity ((ρ * / ρ) * z); [cring_paths |].
+      rewrite (Rinv_l _ (Rlt_neq _ hρ)). cring_paths. }
     assert (e2 : ρ * (/ ρ * bandit_value l r θ + / ρ * G - S / 2)
                  = bandit_value l r θ + G - ρ * S / 2).
-    { transitivity (ρ * (/ ρ * (bandit_value l r θ + G)) - ρ * S / 2); [ring_paths |].
-      rewrite e. ring_paths. }
+    { transitivity (ρ * (/ ρ * (bandit_value l r θ + G)) - ρ * S / 2); [cring_paths |].
+      rewrite e. cring_paths. }
     rewrite e2, e in k. exact k.
   Qed.
 
@@ -155,6 +155,6 @@ Section Examples.
       difference that the Lipschitz bound controls is 0. *)
   Example bandit_mean_shift_one_arm (u : B -> R)
     : bandit_mean [b] (fun a => θ a + u a) f - bandit_mean [b] θ f = 0.
-  Proof. rewrite !bandit_mean_one. ring_paths. Qed.
+  Proof. rewrite !bandit_mean_one. cring_paths. Qed.
 
 End Examples.

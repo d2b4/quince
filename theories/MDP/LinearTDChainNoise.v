@@ -29,8 +29,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets Notations Subsets.
-From Quince.Reals Require Import Axioms Derived Ring Inequalities Abs
+From Quince.Hierarchy Require Import FinSets Notations Subsets CRingTactic.
+From Quince.Reals Require Import Axioms Derived Inequalities Abs
   AbsTriangle.
 From Quince.LinearAlgebra Require Import DotProduct.
 From Quince.Numbers Require Import Linarith.
@@ -86,14 +86,14 @@ Section ChainNoise.
     set (M1 := td_M1 t r γ φ θs th x). set (M2 := td_M2 t hd hm hδ hδ1 d hst r γ φ θs th x).
     assert (e : td_chain_q th x = fun y' => M1 y' + M2 y' + (c1 + c2)).
     { apply path_forall. intro y'. unfold M1, M2, td_chain_q, td_M2, td_M1, td_inner.
-      rewrite dot_minus_r. unfold c1, c2. ring_paths. }
+      rewrite dot_minus_r. unfold c1, c2. cring_paths. }
     pose proof (td_M1_mean t r γ φ θs th x) as h1.
     pose proof (td_M2_mean t hd hm hδ hδ1 d hst r γ φ θs th x) as h2.
     fold M1 in h1. fold M2 in h2.
     rewrite e. unfold chain_expect in *.
     rewrite (pmf_expect_plus (t x) (fun y' => M1 y' + M2 y') (fun _ => c1 + c2)),
       (pmf_expect_plus (t x) M1 M2), pmf_expect_const, h1, h2.
-    ring_paths.
+    cring_paths.
   Qed.
 
   (** The noise at step [k]. *)
@@ -168,7 +168,7 @@ Section ChainNoise.
     assert (e : (fun z => td_chain_noise k z * rind U z)
                 = fun z => fsum (fun x => fsum (fun y => chain_step_ind k x y z * W x y z))).
     { apply path_forall. intro z. rewrite td_chain_noise_select, fsum_mult_r. apply fsum_ext. intro x.
-      rewrite fsum_mult_r. apply fsum_ext. intro y. unfold W. ring_paths. }
+      rewrite fsum_mult_r. apply fsum_ext. intro y. unfold W. cring_paths. }
     unfold sint. rewrite e.
     rewrite (integral_fsum mu _ (fun x => integrable_fsum mu _ (fun y => iW x y))).
     rewrite <- (fsum_zero (X := X)). apply fsum_ext. intro x.

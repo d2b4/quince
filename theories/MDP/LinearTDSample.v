@@ -24,8 +24,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import FinSets Notations.
-From Quince.Reals Require Import Axioms Ring Inequalities Abs.
+From Quince.Hierarchy Require Import FinSets Notations CRingTactic.
+From Quince.Reals Require Import Axioms Inequalities Abs.
 From Quince.Combinatorics Require Import FiniteTypes ListSum FiniteSum
   FiniteSumRing.
 From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm.
@@ -63,8 +63,8 @@ Section Sample.
     rewrite pmf_expect_map. unfold td_dir, td_error, chain_expect. cbn.
     rewrite (pmf_expect_ext (t x) (fun a => (r x + γ * Φ θ a - Φ θ x) * φ x j)
                (fun a => (γ * φ x j) * Φ θ a + (r x - Φ θ x) * φ x j)).
-    2:{ intro a. ring_paths. }
-    rewrite pmf_expect_plus, pmf_expect_scal, pmf_expect_const. ring_paths.
+    2:{ intro a. cring_paths. }
+    rewrite pmf_expect_plus, pmf_expect_scal, pmf_expect_const. cring_paths.
   Qed.
 
   (** [(θ - θs) · G] at a transition. *)
@@ -90,7 +90,7 @@ Section Sample.
     pose proof (td_mean_strongly_monotone d t r γ φ hst hγ hγ1 c hc θ θs) as h.
     assert (e : dot (fun i => θ i - θs i) (fun j => td_mean d t r γ φ θ j - td_mean d t r γ φ θs j)
                 = dot (fun i => θ i - θs i) (td_mean d t r γ φ θ)).
-    { unfold dot. apply sum_fin_ext. intro j. rewrite (hfix j). ring_paths. }
+    { unfold dot. apply sum_fin_ext. intro j. rewrite (hfix j). cring_paths. }
     rewrite e in h. exact h.
   Qed.
 
@@ -130,9 +130,9 @@ Section Sample.
     change (Φ w y * Φ w y ≤ dot (φ y) (φ y) * dot w w) in cy.
     assert (e1 : dot (td_dir θ (x, y)) (td_dir θ (x, y))
                  = td_error θ (x, y) * td_error θ (x, y) * dot (φ x) (φ x)).
-    { unfold dot, td_dir. cbn. rewrite sum_fin_mult_l. apply sum_fin_ext. intro j. ring_paths. }
+    { unfold dot, td_dir. cbn. rewrite sum_fin_mult_l. apply sum_fin_ext. intro j. cring_paths. }
     assert (e2 : td_error θ (x, y) = td_error θs (x, y) + (γ * Φ w y - Φ w x)).
-    { unfold td_error. cbn. rewrite <- (feat_minus φ θ θs y), <- (feat_minus φ θ θs x). ring_paths. }
+    { unfold td_error. cbn. rewrite <- (feat_minus φ θ θs y), <- (feat_minus φ θ θs x). cring_paths. }
     rewrite e1, e2. clear e1 e2. unfold td_K0, td_K1.
     pose proof (dot_self_nonneg (φ x)) as nx0. pose proof (dot_self_nonneg w) as v0.
     set (es := td_error θs (x, y)) in *. set (a := Φ w y) in *. set (b := Φ w x) in *.
@@ -143,7 +143,7 @@ Section Sample.
     { assert (id : 2 * (es * es) + 4 * (g * g * (a * a)) + 4 * (b * b)
                    - (es + (g * a - b)) * (es + (g * a - b))
                    = (es - (g * a - b)) * (es - (g * a - b)) + 2 * ((g * a + b) * (g * a + b)))
-        by ring_paths.
+        by cring_paths.
       assert (h : 0 ≤ (es - (g * a - b)) * (es - (g * a - b)) + 2 * ((g * a + b) * (g * a + b))).
       { pose proof (Rle_0_sqr (es - (g * a - b))). pose proof (Rle_0_sqr (g * a + b)). linarith. }
       rewrite <- id in h. linarith. }
@@ -156,7 +156,7 @@ Section Sample.
       by (pose proof (Rle_0_sqr (es + (g * a - b))); linarith).
     pose proof (Rmult_le_compat_r _ _ _ nx0 qM) as h1. pose proof (Rmult_le_compat_l _ _ _ m0 bx) as h2.
     assert (e : (2 * Eb + 4 * (g * g * (Fb * V)) + 4 * (Fb * V)) * Fb
-                = 2 * Fb * Eb + 4 * (g * g + 1) * Fb * Fb * V) by ring_paths.
+                = 2 * Fb * Eb + 4 * (g * g + 1) * Fb * Fb * V) by cring_paths.
     rewrite <- e. linarith.
   Qed.
 
@@ -186,7 +186,7 @@ Section Sample.
     pose proof (td_dir_bound θs θ xy). unfold td_inner.
     assert (e : (1 + td_K1) * dot (fun i => θ i - θs i) (fun i => θ i - θs i)
                 = dot (fun i => θ i - θs i) (fun i => θ i - θs i)
-                  + td_K1 * dot (fun i => θ i - θs i) (fun i => θ i - θs i)) by ring_paths.
+                  + td_K1 * dot (fun i => θ i - θs i) (fun i => θ i - θs i)) by cring_paths.
     rewrite e. linarith.
   Qed.
 

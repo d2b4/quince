@@ -46,8 +46,8 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Colimits.Quotient
   Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Notations RangeSum Projective.
-From Quince.Reals Require Import Axioms Derived Ring Abs Dist MinMax.
+From Quince.Hierarchy Require Import Notations RangeSum Projective CRingTactic.
+From Quince.Reals Require Import Axioms Derived Abs Dist MinMax.
 From Quince.Analysis Require Import Sequences Series ProductDivergent SeriesThresholds SignClamp
   DivergentScale.
 From Quince.Measure Require Import SigmaAlgebra Borel MeasurableReal
@@ -66,7 +66,7 @@ Lemma Un_cv_minus_const (u : nat -> R) (theta : R) (h : Un_cv (fun n => u n - th
 Proof.
   intros eps he. pose proof (h eps he) as w. strip_truncations. destruct w as [N hN].
   apply tr. exists N. intros n hn. specialize (hN n hn). unfold Rdist in *.
-  assert (e : u n - theta - 0 = u n - theta) by ring_paths. rewrite e in hN. exact hN.
+  assert (e : u n - theta - 0 = u n - theta) by cring_paths. rewrite e in hN. exact hN.
 Qed.
 
 (** * 2. Random bounds *)
@@ -199,7 +199,7 @@ Section Theta.
               (dvoretzky_extended_ae P F (fun n x => Xs n x - theta) (fun n x => T n x - theta) Ys
                  (adapted_minus Xs mX) (adapted_minus T mT) (fun n x => _) hce l hs alpha beta gamma
                  ha0 hb0 hc0 hT ha hb hc)).
-    rewrite hrec. ring_paths.
+    rewrite hrec. cring_paths.
   Qed.
 
   Corollary dvoretzky_theta (alpha beta gamma : nat -> R)

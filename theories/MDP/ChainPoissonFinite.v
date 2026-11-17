@@ -20,8 +20,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Notations OrderedRing.
-From Quince.Reals Require Import Axioms Derived Ring Abs AbsTriangle.
+From Quince.Hierarchy Require Import Notations OrderedRing CRingTactic.
+From Quince.Reals Require Import Axioms Derived Abs AbsTriangle.
 From Quince.Combinatorics Require Import FiniteTypes FiniteSum FiniteSumRing.
 From Quince.Numbers Require Import Linarith.
 From Quince.Probability Require Import FiniteSpace.
@@ -59,7 +59,7 @@ Section Centred.
   Proof. exact (Rle_trans _ _ _ (Rle_abs _) (centred_abs g x)). Qed.
 
   Lemma centred_mean (g : X -> R) : pmf_expect d (fun x => g x - pmf_expect d g) = 0.
-  Proof. rewrite pmf_expect_minus, pmf_expect_const. ring_paths. Qed.
+  Proof. rewrite pmf_expect_minus, pmf_expect_const. cring_paths. Qed.
 
   (** The Poisson solution of [g - E_d g]. *)
   Definition poisson_centred (g : X -> R) : X -> R
@@ -78,7 +78,7 @@ Section Centred.
   Proof.
     pose proof (poisson_bounded t hd hm hδ hδ1 d hst _ _ _ (centred_lower g) (centred_upper g)
                   (centred_mean g) x) as h.
-    assert (e : centred_bound g - - centred_bound g = 2 * centred_bound g) by ring_paths.
+    assert (e : centred_bound g - - centred_bound g = 2 * centred_bound g) by cring_paths.
     rewrite e in h. exact h.
   Qed.
 
@@ -107,7 +107,7 @@ Example centred_bound_zero {X : Type} `{Finite X}
   : centred_bound (fun _ : X => 0) = 0.
 Proof.
   unfold centred_bound. rewrite (fsum_ext _ (fun _ => 0) (fun _ => Rabs_R0)), fsum_zero.
-  ring_paths.
+  cring_paths.
 Qed.
 
 (** A constant has nothing to centre: its Poisson solution is zero. *)
@@ -119,5 +119,5 @@ Proof.
   symmetry. refine (poisson_centred_unique t hd hm hδ hδ1 d hst _ (fun _ => 0) _
                       (pmf_expect_zero d) x).
   intro y. change (0 - pmf_expect (t y) (fun _ => 0) = c - pmf_expect d (fun _ => c)).
-  rewrite pmf_expect_zero, pmf_expect_const. ring_paths.
+  rewrite pmf_expect_zero, pmf_expect_const. cring_paths.
 Qed.

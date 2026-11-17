@@ -26,8 +26,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets Notations Orders OrderedRing.
-From Quince.Reals Require Import Axioms Derived Ring Inequalities Abs
+From Quince.Hierarchy Require Import FinSets Notations Orders OrderedRing CRingTactic.
+From Quince.Reals Require Import Axioms Derived Inequalities Abs
   AbsTriangle.
 From Quince.Combinatorics Require Import FiniteTypes ListSum FiniteSum
   FiniteSumRing.
@@ -84,8 +84,8 @@ Section Bounds.
   Proof.
     apply path_forall. intro j.
     pose proof (td_poisson_minus t hd hm hδ hδ1 d hst r γ φ θ θs x j) as e.
-    transitivity ((G θ x j - G θs x j) + G θs x j); [ring_paths |].
-    rewrite e. unfold td_Amat. ring_paths.
+    transitivity ((G θ x j - G θs x j) + G θs x j); [cring_paths |].
+    rewrite e. unfold td_Amat. cring_paths.
   Qed.
 
   Theorem td_G_bound (θ : Fin n -> R) (x : X)
@@ -109,7 +109,7 @@ Section Bounds.
     pose proof (Rmult_le_pos _ _ g0 v0) as p0.
     assert (e : td_KH * (1 + V θ) = V θ + 3 * td_KG + 3 * (td_KA * V θ)
                                     + (1 + 3 * td_KA + 3 * (td_KG * V θ)))
-      by (unfold td_KH; ring_paths).
+      by (unfold td_KH; cring_paths).
     rewrite e. linarith.
   Qed.
 
@@ -132,10 +132,10 @@ Section Bounds.
                            = G θ y j + α * sum_fin n (fun i => td_Amat y j i * dir θ (x, y) i)).
     { intro j. pose proof (td_poisson_minus t hd hm hδ hδ1 d hst r γ φ θ' θ y j) as e.
       rewrite sum_fin_mult_l.
-      transitivity (G θ y j + (G θ' y j - G θ y j)); [ring_paths |].
-      rewrite e. apply ap. apply sum_fin_ext. intro i. unfold θ', td_next, td_Amat. ring_paths. }
+      transitivity (G θ y j + (G θ' y j - G θ y j)); [cring_paths |].
+      rewrite e. apply ap. apply sum_fin_ext. intro i. unfold θ', td_next, td_Amat. cring_paths. }
     unfold td_H, dot. rewrite !sum_fin_mult_l, sum_fin_minus, <- sum_fin_plus.
-    apply sum_fin_ext. intro j. rewrite eG. unfold θ', td_next. ring_paths.
+    apply sum_fin_ext. intro j. rewrite eG. unfold θ', td_next. cring_paths.
   Qed.
 
   Theorem td_H_step_bound (α : R) (θ : Fin n -> R) (x y : X) (hα0 : 0 ≤ α) (hα1 : α ≤ 1)
@@ -156,7 +156,7 @@ Section Bounds.
     (* [|θ' - θs|² ≤ 3 V + 3 |d|²] *)
     assert (h5 : dot e' e' ≤ 3 * V θ + 3 * dot dd dd).
     { assert (ee : e' = fun i => err θ i + α * dd i)
-        by (apply path_forall; intro i; unfold e', dd, td_next; ring_paths).
+        by (apply path_forall; intro i; unfold e', dd, td_next; cring_paths).
       rewrite ee, dot_step.
       pose proof (dot_abs_le (err θ) dd) as h6. pose proof (Rle_abs (dot (err θ) dd)) as h7.
       pose proof (Rabs_pos (dot (err θ) dd)) as h8.
@@ -166,16 +166,16 @@ Section Bounds.
       pose proof (Rmult_le_compat_r _ _ _ h8 a2) as h10.
       assert (a3 : α * α ≤ 1).
       { pose proof (Rmult_le_compat_l _ _ _ hα0 hα1) as q.
-        assert (e1 : α * 1 = α) by ring_paths. rewrite e1 in q. linarith. }
+        assert (e1 : α * 1 = α) by cring_paths. rewrite e1 in q. linarith. }
       pose proof (Rmult_le_compat_r _ _ _ d0 a3) as h11.
-      assert (e12 : 1 * dot dd dd = dot dd dd) by ring_paths. rewrite e12 in h11.
+      assert (e12 : 1 * dot dd dd = dot dd dd) by cring_paths. rewrite e12 in h11.
       linarith. }
     refine (Rle_trans _ _ _ (Rabs_triang _ _) _).
     rewrite !Rabs_mult, (Rabs_pos_eq α hα0).
     pose proof (td_K0_nonneg r γ φ θs) as k0. pose proof (td_K1_nonneg γ φ) as k1.
     pose proof td_KA_nonneg as ka. pose proof td_KG_nonneg as kg.
     pose proof (Rmult_le_compat_l _ _ _ ka hD) as h6.
-    assert (e6 : td_KA * (K0 + K1 * V θ) = td_KA * K0 + td_KA * K1 * V θ) by ring_paths.
+    assert (e6 : td_KA * (K0 + K1 * V θ) = td_KA * K0 + td_KA * K1 * V θ) by cring_paths.
     rewrite e6 in h6.
     assert (hS : Rabs (dot dd (G θ y)) + Rabs (dot e' Ad)
                  ≤ 4 * K0 + 4 * (K1 * V θ) + 3 * td_KG + 3 * (td_KA * V θ) + 3 * V θ
@@ -184,14 +184,14 @@ Section Bounds.
                 = (4 * K0 + 4 * (K1 * V θ) + 3 * td_KG + 3 * (td_KA * V θ) + 3 * V θ
                    + td_KA * K0 + td_KA * K1 * V θ)
                   + ((4 * K0 + 3 * td_KG + td_KA * K0) * V θ
-                     + (4 * K1 + 3 * td_KA + 3 + td_KA * K1))) by (unfold td_KR; ring_paths).
+                     + (4 * K1 + 3 * td_KA + 3 + td_KA * K1))) by (unfold td_KR; cring_paths).
     assert (p1 : 0 ≤ (4 * K0 + 3 * td_KG + td_KA * K0) * V θ).
     { apply Rmult_le_pos; [| exact v0]. pose proof (Rmult_le_pos _ _ ka k0). linarith. }
     assert (p2 : 0 ≤ 4 * K1 + 3 * td_KA + 3 + td_KA * K1)
       by (pose proof (Rmult_le_pos _ _ ka k1); linarith).
     assert (hT : Rabs (dot dd (G θ y)) + Rabs (dot e' Ad) ≤ td_KR * (1 + V θ))
       by (rewrite e; linarith).
-    transitivity (α * (Rabs (dot dd (G θ y)) + Rabs (dot e' Ad))); [right; ring_paths |].
+    transitivity (α * (Rabs (dot dd (G θ y)) + Rabs (dot e' Ad))); [right; cring_paths |].
     exact (Rmult_le_compat_l _ _ _ hα0 hT).
   Qed.
 
@@ -202,7 +202,7 @@ Section Bounds.
       ≤ (α' * α * td_KR + (α - α') * td_KH) * (1 + V θ).
   Proof.
     set (H' := HH (td_next r γ φ α θ x y) y). set (H0' := HH θ y).
-    assert (e : α' * H' - α * H0' = α' * (H' - H0') + (α' - α) * H0') by ring_paths.
+    assert (e : α' * H' - α * H0' = α' * (H' - H0') + (α' - α) * H0') by cring_paths.
     rewrite e. refine (Rle_trans _ _ _ (Rabs_triang _ _) _).
     rewrite !Rabs_mult, (Rabs_pos_eq α' h0), (Rabs_minus_sym α' α), (Rabs_pos_eq (α - α'))
       by linarith.
@@ -211,7 +211,7 @@ Section Bounds.
     pose proof (Rmult_le_compat_l _ _ _ hd' (td_H_bound θ y)) as q2.
     assert (e2 : (α' * α * td_KR + (α - α') * td_KH) * (1 + V θ)
                  = α' * (α * (td_KR * (1 + V θ))) + (α - α') * (td_KH * (1 + V θ)))
-      by ring_paths.
+      by cring_paths.
     rewrite e2. unfold H', H0'. linarith.
   Qed.
 
@@ -227,7 +227,7 @@ Example td_H_at_fixed `{Funext} {X : Type} `{Finite X} (t : X -> Pmf X) {m : nat
   : td_H t hd hm hδ hδ1 d hst r γ φ θs θs x = 0.
 Proof.
   unfold td_H, dot. transitivity (sum_fin n (fun _ : Fin n => 0)); [| exact (sum_fin_zero n)].
-  apply sum_fin_ext. intro j. ring_paths.
+  apply sum_fin_ext. intro j. cring_paths.
 Qed.
 
 (** The constant [KH] is at least one. *)

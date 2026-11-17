@@ -19,8 +19,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import FinSets Notations.
-From Quince.Reals Require Import Axioms Ring Inequalities Abs.
+From Quince.Hierarchy Require Import FinSets Notations CRingTactic.
+From Quince.Reals Require Import Axioms Inequalities Abs.
 From Quince.Combinatorics Require Import FiniteTypes ListSum FiniteSum
   FiniteSumRing.
 From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm.
@@ -41,9 +41,9 @@ Section FiniteSelect.
     symmetry. refine (fsum_single _ y _ @ _).
     - intros x nx. unfold point_ind. destruct (dec (y = x)) as [p | _].
       + destruct (nx p^).
-      + ring_paths.
+      + cring_paths.
     - unfold point_ind. destruct (dec (y = y)) as [_ | np].
-      + ring_paths.
+      + cring_paths.
       + destruct (np idpath).
   Qed.
 
@@ -65,16 +65,16 @@ Proof.
   - assert (e : - (dot u u + dot v v) = sum_fin n (fun j => - (u j * u j + v j * v j))).
     { unfold dot. rewrite <- sum_fin_plus.
       assert (e2 : forall j, - (u j * u j + v j * v j) = (0 - 1) * (u j * u j + v j * v j))
-        by (intro; ring_paths).
-      rewrite (sum_fin_ext n _ _ e2), <- sum_fin_mult_l. ring_paths. }
+        by (intro; cring_paths).
+      rewrite (sum_fin_ext n _ _ e2), <- sum_fin_mult_l. cring_paths. }
     rewrite e. apply sum_fin_le. intros j. pose proof (Rle_0_sqr (u j + v j)) as h.
     assert (x : (u j + v j) * (u j + v j) = u j * u j + v j * v j + (u j * v j + u j * v j))
-      by ring_paths.
+      by cring_paths.
     rewrite x in h. pose proof (Rle_0_sqr (u j)). pose proof (Rle_0_sqr (v j)). linarith.
   - unfold dot. rewrite <- sum_fin_plus. apply sum_fin_le. intros j.
     pose proof (Rle_0_sqr (u j - v j)) as h.
     assert (x : (u j - v j) * (u j - v j) = u j * u j + v j * v j - (u j * v j + u j * v j))
-      by ring_paths.
+      by cring_paths.
     rewrite x in h. pose proof (Rle_0_sqr (u j)). pose proof (Rle_0_sqr (v j)). linarith.
 Qed.
 
@@ -83,23 +83,23 @@ Lemma dot_step {n : nat} (w G : Fin n -> R) (a : R)
   : dot (fun i => w i + a * G i) (fun i => w i + a * G i)
     = dot w w + (a + a) * dot w G + a * a * dot G G.
 Proof.
-  unfold dot. rewrite !sum_fin_mult_l, <- !sum_fin_plus. apply sum_fin_ext. intro i. ring_paths.
+  unfold dot. rewrite !sum_fin_mult_l, <- !sum_fin_plus. apply sum_fin_ext. intro i. cring_paths.
 Qed.
 
 Lemma dot_minus_r {n : nat} (u v w : Fin n -> R)
   : dot u (fun j => v j - w j) = dot u v - dot u w.
-Proof. unfold dot. rewrite sum_fin_minus. apply sum_fin_ext. intro j. ring_paths. Qed.
+Proof. unfold dot. rewrite sum_fin_minus. apply sum_fin_ext. intro j. cring_paths. Qed.
 
 Lemma dot_plus_sq_le `{Funext} {n : nat} (u v : Fin n -> R)
   : dot (fun j => u j + v j) (fun j => u j + v j) ≤ 3 * dot u u + 3 * dot v v.
 Proof.
   pose proof (dot_step u v 1) as e.
   assert (e' : (fun i => u i + 1 * v i) = (fun j => u j + v j)).
-  { apply path_forall. intro i. ring_paths. }
+  { apply path_forall. intro i. cring_paths. }
   rewrite e' in e. rewrite e.
   pose proof (dot_abs_le u v) as h. pose proof (Rle_abs (dot u v)).
   pose proof (dot_self_nonneg u). pose proof (dot_self_nonneg v).
   assert (e2 : (1 + 1) * dot u v + 1 * 1 * dot v v = dot u v + dot u v + dot v v)
-    by ring_paths.
+    by cring_paths.
   rewrite <- (Rplus_assoc (dot u u)), e2. linarith.
 Qed.

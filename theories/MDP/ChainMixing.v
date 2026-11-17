@@ -37,8 +37,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Derived Ring Abs Pow.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic.
+From Quince.Reals Require Import Axioms Derived Abs Pow.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences LimitAlgebra LimitOrder PowLimit.
 From Quince.MDP Require Import Pmf PmfExpectation StationaryNorm.
@@ -126,10 +126,10 @@ Section Iterates.
     assert (nu : forall x, 0 ≤ neg 1 * v x + b) by (intro x; pose proof (hb x); linarith).
     pose proof (hd _ nl s) as hl. pose proof (hd _ nu s) as hu.
     rewrite chain_iter_affine, pmf_expect_plus, pmf_expect_scal, pmf_expect_const in hl, hu.
-    assert (e1 : δ * (1 * pmf_expect ν v - a) = δ * pmf_expect ν v - δ * a) by ring_paths.
-    assert (e2 : δ * (neg 1 * pmf_expect ν v + b) = - (δ * pmf_expect ν v) + δ * b) by ring_paths.
-    assert (e3 : (1 - δ) * a = a - δ * a) by ring_paths.
-    assert (e4 : (1 - δ) * b = b - δ * b) by ring_paths.
+    assert (e1 : δ * (1 * pmf_expect ν v - a) = δ * pmf_expect ν v - δ * a) by cring_paths.
+    assert (e2 : δ * (neg 1 * pmf_expect ν v + b) = - (δ * pmf_expect ν v) + δ * b) by cring_paths.
+    assert (e3 : (1 - δ) * a = a - δ * a) by cring_paths.
+    assert (e4 : (1 - δ) * b = b - δ * b) by cring_paths.
     rewrite e1 in hl. rewrite e2 in hu. rewrite e3, e4.
     split; linarith.
   Qed.
@@ -151,7 +151,7 @@ Section Iterates.
                     (fun x => fst (hc x)) (fun x => snd (hc x)) s) as [hl hu].
       assert (e : (1 - δ) * (c + pow (1 - δ) k * (b - a)) + δ * pmf_expect ν w
                   = (1 - δ) * c + δ * pmf_expect ν w + (1 - δ) * pow (1 - δ) k * (b - a))
-        by ring_paths.
+        by cring_paths.
       rewrite e in hu. exact (hl, hu).
   Qed.
 
@@ -189,11 +189,11 @@ Section Iterates.
     assert (hq : Rabs (1 - δ) < 1) by (apply Rabs_def1; linarith).
     pose proof (CV_mult _ _ 0 (b - a) (pow_lt_1_zero _ hq) (Un_cv_const (b - a))) as hc.
     pose proof (Un_cv_ge_const _ _ _ hc hk) as h0.
-    assert (e : 0 * (b - a) = 0) by ring_paths. rewrite e in h0.
+    assert (e : 0 * (b - a) = 0) by cring_paths. rewrite e in h0.
     assert (h2 : pmf_expect d v - pmf_expect d' v = 0)
       by exact (Rabs_eq_0 _ (Rle_antisym _ _ h0 (Rabs_pos _))).
-    transitivity ((pmf_expect d v - pmf_expect d' v) + pmf_expect d' v); [ring_paths |].
-    rewrite h2. ring_paths.
+    transitivity ((pmf_expect d v - pmf_expect d' v) + pmf_expect d' v); [cring_paths |].
+    rewrite h2. cring_paths.
   Qed.
 
 End Iterates.

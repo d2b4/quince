@@ -23,15 +23,15 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics.
-From Quince.Hierarchy Require Import Notations.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Archimedean.
+From Quince.Hierarchy Require Import Notations CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Archimedean.
 From Quince.Numbers Require Import Linarith.
 Local Open Scope hierarchy_scope.
 
 
-(** The side conditions of [field_paths] here: each denominator is a
+(** The side conditions of [cfield_paths] here: each denominator is a
     small numeral or positive by a hypothesis in context. *)
-Local Ltac nonzero := repeat split; apply Rlt_Req_neq';
+Local Ltac nonzero := repeat split; apply Rlt_neq;
   first [ assumption | change (0 < (1 : R)); linarith | change (0 < (2 : R)); linarith
         | change (0 < (3 : R)); linarith
         | change (0 < (4 : R)); linarith | change (0 < (2 : R) * 2); linarith ].
@@ -62,22 +62,22 @@ Section HardParams.
 
   Lemma hard_u_le : u ≤ / 2.
   Proof.
-    assert (e : / 2 = 1 - / 2) by (field_paths; nonzero).
+    assert (e : / 2 = 1 - / 2) by (cfield_paths; nonzero).
     linarith.
   Qed.
 
   Lemma hard_denom : 1 - γ * p0 = 4 * u / 3.
   Proof.
-    pose proof hard_gamma_pos as g. unfold hard_p. field_paths. nonzero.
+    pose proof hard_gamma_pos as g. unfold hard_p. cfield_paths. nonzero.
   Qed.
 
   Lemma hard_p_ge : 2 / 3 ≤ p0.
   Proof.
     pose proof hard_gamma_pos as g.
     assert (e : p0 - 2 / 3 = (2 * γ - 1) * / (3 * γ)).
-    { unfold hard_p. field_paths. nonzero. }
+    { unfold hard_p. cfield_paths. nonzero. }
     assert (h2 : 0 ≤ 2 * γ - 1).
-    { assert (e2 : 2 * / 2 = 1) by (field_paths; nonzero).
+    { assert (e2 : 2 * / 2 = 1) by (cfield_paths; nonzero).
       linarith. }
     pose proof (Rmult_le_pos _ _ h2 (Rlt_le_incl _ _ (Rinv_pos (3 * γ) ltac:(linarith)))).
     linarith.
@@ -87,7 +87,7 @@ Section HardParams.
   Proof.
     pose proof hard_gamma_pos as g.
     assert (e : 1 - p0 = u * / (3 * γ)).
-    { unfold hard_p. field_paths. nonzero. }
+    { unfold hard_p. cfield_paths. nonzero. }
     rewrite e. apply Rmult_le_compat_l; [exact (Rlt_le_incl _ _ hard_u_pos) |].
     apply Rinv_le_contravar; linarith.
   Qed.
@@ -106,7 +106,7 @@ Section HardParams.
   Proof.
     pose proof hard_gamma_pos as g. pose proof hard_u_pos as hu.
     assert (hg : / (γ * γ) ≤ 4).
-    { assert (e : 4 = / (/ 2 * / 2)) by (field_paths; nonzero).
+    { assert (e : 4 = / (/ 2 * / 2)) by (cfield_paths; nonzero).
       rewrite e. pose proof (Rinv_pos 2 ltac:(linarith)) as h2. apply Rinv_le_contravar.
       - exact (Rmult_lt_0_compat _ _ h2 h2).
       - exact (Rle_trans _ _ _ (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ h2) hγ)
@@ -127,7 +127,7 @@ Section HardParams.
       apply Rmult_le_compat_r; [exact (Rlt_le_incl _ _ hε) |].
       apply Rmult_le_compat_l; [linarith | exact hdd]. }
     assert (e : 2 * (3 * u / 2 * (3 * u / 2)) * ε * 4 = (4 * 4 + 2) * (u * u * ε))
-      by (field_paths; nonzero).
+      by (cfield_paths; nonzero).
     rewrite e in k. exact k.
   Qed.
 
@@ -135,9 +135,9 @@ Section HardParams.
   Proof.
     pose proof hard_u_pos as hu. pose proof hard_alpha_le as l.
     pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ hu) hεu) as k.
-    assert (e : u * (4 * 4 * 4 * 4 * (ε * u)) = 4 * 4 * 4 * 4 * (u * u * ε)) by ring_paths.
+    assert (e : u * (4 * 4 * 4 * 4 * (ε * u)) = 4 * 4 * 4 * 4 * (u * u * ε)) by cring_paths.
     rewrite e in k. revert l k. generalize (u * u * ε). intros m l k.
-    assert (e1 : u * 1 = u) by ring_paths. rewrite e1 in k.
+    assert (e1 : u * 1 = u) by cring_paths. rewrite e1 in k.
     linarith.
   Qed.
 
@@ -162,23 +162,23 @@ Section HardParams.
     set (d := 1 - γ * p0).
     assert (hd : 0 < d) by (unfold d; rewrite hard_denom; pose proof hard_u_pos; linarith).
     set (v := 1 - γ * (p0 + α)).
-    assert (ev : v = d - γ * α) by (unfold v, d; ring_paths).
+    assert (ev : v = d - γ * α) by (unfold v, d; cring_paths).
     assert (hv : 0 < v).
     { unfold v. pose proof hard_p1_lt. pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ g)
         (Rlt_le_incl _ _ hard_p1_lt)). linarith. }
     assert (ea : γ * γ * α = 2 * (d * d) * ε).
-    { unfold hard_alpha. fold d. field_paths. nonzero. }
+    { unfold hard_alpha. fold d. cfield_paths. nonzero. }
     (** [γd - (γ + 2εd)v = 2εd·γα > 0], with [v = d - γα] and [γ²α = 2d²ε]. *)
     assert (key : 0 < γ * d - (γ + 2 * ε * d) * v).
     { rewrite ev.
       assert (e : γ * d - (γ + 2 * ε * d) * (d - γ * α)
-                  = (γ * γ * α - 2 * (d * d) * ε) + 2 * ε * d * (γ * α)) by ring_paths.
+                  = (γ * γ * α - 2 * (d * d) * ε) + 2 * ε * d * (γ * α)) by cring_paths.
       rewrite e, ea.
       pose proof (Rmult_lt_0_compat _ _ (Rmult_lt_0_compat _ _ (Rmult_lt_0_compat 2 ε
                     ltac:(linarith) hε) hd) (Rmult_lt_0_compat _ _ g a)).
       linarith. }
     assert (e : γ / v - (γ / d + 2 * ε) = (γ * d - (γ + 2 * ε * d) * v) * / (d * v))
-      by (field_paths; nonzero).
+      by (cfield_paths; nonzero).
     pose proof (Rmult_lt_0_compat _ _ key (Rinv_pos _ (Rmult_lt_0_compat _ _ hd hv))).
     linarith.
   Qed.

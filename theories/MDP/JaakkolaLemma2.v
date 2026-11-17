@@ -33,8 +33,8 @@
 
 From HoTT Require Import Basics Types Truncations.Core
   Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets Notations.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist.
+From Quince.Hierarchy Require Import FinSets Notations CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities Abs Dist.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences LimitAlgebra.
 From Quince.Measure Require Import SigmaAlgebra ExtendedReal Measure AlmostEverywhere.
@@ -70,7 +70,7 @@ Section Lemma2.
     revert i. induction t as [| t IH]; intros i; [exact (hxc0 i) |].
     rewrite hxc. unfold clip. simpl.
     rewrite (path_forall _ _ IH : xc t = fun j => clip_run_factor t * x t j).
-    rewrite (hG t _ (x t) (Rlt_le_incl _ _ (clip_run_factor_pos t)) i), <- hx. ring_paths.
+    rewrite (hG t _ (x t) (Rlt_le_incl _ _ (clip_run_factor_pos t)) i), <- hx. cring_paths.
   Qed.
 
   Lemma clip_run_norm (t : nat) : vmax_abs n (xc t) = clip_run_factor t * vmax_abs n (x t).
@@ -101,8 +101,8 @@ Section Lemma2.
       pose proof (Rle_abs (vmax_abs n (xc (S (k + N))) - 0)). linarith. }
     apply (Un_cv_unshift _ _ N).
     refine (Un_cv_ext (fun k => / clip_run_factor N * vmax_abs n (xc (k + N)%nat)) _ _ _ _).
-    - intros k. rewrite clip_run_norm, hfix. field_paths. exact (Rlt_Req_neq' _ (clip_run_factor_pos N)).
-    - refine (transport (Un_cv _) _ (CV_mult _ _ _ _ (Un_cv_const _) (Un_cv_shift _ _ N h))). ring_paths.
+    - intros k. rewrite clip_run_norm, hfix. cfield_paths. exact (Rlt_neq _ (clip_run_factor_pos N)).
+    - refine (transport (Un_cv _) _ (CV_mult _ _ _ _ (Un_cv_const _) (Un_cv_shift _ _ N h))). cring_paths.
   Qed.
 End Lemma2.
 

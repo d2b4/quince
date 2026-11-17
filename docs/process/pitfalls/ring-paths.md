@@ -76,6 +76,11 @@ is written and when to add one.
   cring_paths` does), does not read `(0 < m)%nat` for `INR m`, and knows `exp`
   only where `Analysis/PositivityFunctions` is imported: keep `Rlt_neq _
   (INR_pos m hm)` and `Rlt_neq _ (exp_pos _)` there (`Learning/`, 2026-11-17).
+  Nor does it close a factor whose sign follows from hypotheses by
+  arithmetic, as `1 - / 2 <> 0` or `x <> 0` from `0 < C` and `C < x`;
+  `repeat split; first [positivity | apply Rlt_neq; assumption | apply
+  Rlt_neq; linarith]` closes these, and a factor positive by a named lemma
+  keeps `exact (Rlt_neq _ (lemma_pos N))` (`MDP/`, 2026-11-17).
   Numerals stay as written, so `4` is
   `1 + (1 + (1 + 1))` and `0 < 2 * 2` does not prove it; `pose proof Rlt_0_1.
   repeat split; apply Rlt_neq; linarith.` covers numerals and sums such as `1

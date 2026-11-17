@@ -27,8 +27,8 @@
 
 From HoTT Require Import Basics Truncations.Core Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Notations OrderedRing OrderedField
-  RangeSum.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist Pow Sum.
+  RangeSum CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities Abs Dist Pow Sum.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences LimitAlgebra PowLimit CauchyComplete GeometricSeries
   AbsoluteSeries.
@@ -73,7 +73,7 @@ Section Bounds.
     pose proof (doeblin_mixing t hd d hst g a b ha hb k r s) as h.
     rewrite hg0 in h.
     assert (e : chain_iter t (k * m + r) g s - 0 = chain_iter t (r + k * m) g s)
-      by (rewrite (nat_add_comm (k * m) r); ring_paths).
+      by (rewrite (nat_add_comm (k * m) r); cring_paths).
     rewrite e in h. exact h.
   Qed.
 
@@ -97,27 +97,27 @@ Section Bounds.
     assert (e : sum_range (fun k => of_nat m * (pow (1 - δ) k * (b - a))) L
                 = of_nat m * (b - a) * sum_range (fun k => pow (1 - δ) k) L).
     { rewrite <- sum_range_mult_l, <- (sum_range_mult_r (b - a) (fun k => pow (1 - δ) k)).
-      ring_paths. }
+      cring_paths. }
     rewrite e in h2.
     assert (hg : δ * sum_range (fun k => pow (1 - δ) k) L = 1 - pow (1 - δ) L).
-    { destruct L as [| n]; [change (δ * 0 = 1 - 1); ring_paths |].
+    { destruct L as [| n]; [change (δ * 0 = 1 - 1); cring_paths |].
       change (δ * sum_f_R0 (fun k => pow (1 - δ) k) n = 1 - pow (1 - δ) (S n)).
-      transitivity (- (sum_f_R0 (fun k => pow (1 - δ) k) n * ((1 - δ) - 1))); [ring_paths |].
-      rewrite GP_finite. ring_paths. }
+      transitivity (- (sum_f_R0 (fun k => pow (1 - δ) k) n * ((1 - δ) - 1))); [cring_paths |].
+      rewrite GP_finite. cring_paths. }
     assert (hq : 0 ≤ pow (1 - δ) L) by (apply pow_le; linarith).
     set (S := sum_range (fun k => pow (1 - δ) k) L) in *.
     set (C := of_nat m * (b - a)) in *.
     assert (hC : 0 ≤ C) by exact (Rmult_le_pos _ _ (of_nat_nonneg _) hab).
     assert (e2 : C / δ - C * S = C * (1 - δ * S) * / δ)
-      by (field_paths; exact (Rlt_Req_neq' _ hδ)).
+      by (cfield_paths; repeat split; positivity).
     assert (h3 : 0 ≤ C * (1 - δ * S) * / δ).
     { assert (h4 : 0 ≤ 1 - δ * S) by (rewrite hg; linarith).
       apply Rmult_le_pos; [exact (Rmult_le_pos _ _ hC h4) |].
       pose proof (inv_pos _ hδ). linarith. }
     refine (Rle_trans _ _ _ h1 (Rle_trans _ _ _ h2 _)).
     pose proof (Rplus_le_compat_l (C * S) _ _ h3) as h5. rewrite <- e2 in h5.
-    assert (e6 : C * S + 0 = C * S) by ring_paths.
-    assert (e7 : C * S + (C / δ - C * S) = C / δ) by ring_paths.
+    assert (e6 : C * S + 0 = C * S) by cring_paths.
+    assert (e7 : C * S + (C / δ - C * S) = C / δ) by cring_paths.
     rewrite e6, e7 in h5. exact h5.
   Qed.
 
@@ -135,14 +135,14 @@ Section Bounds.
     rewrite poisson_partial_split.
     assert (e : poisson_partial t g (k * m) s + poisson_partial t (chain_iter t (k * m) g) L s
                 - poisson_partial t g (k * m) s
-                = poisson_partial t (chain_iter t (k * m) g) L s) by ring_paths.
+                = poisson_partial t (chain_iter t (k * m) g) L s) by cring_paths.
     rewrite e.
     refine (Rle_trans _ _ _ (Rabs_sum_range_le _ L) _).
     refine (Rle_trans _ _ _
               (poisson_abs_bound (chain_iter t (k * m) g) c (c + pow (1 - δ) k * (b - a))
                  (fun x => fst (hc x)) (fun x => snd (hc x))
                  (stationary_iter t d hst _ g @ hg0) L s) _).
-    right. ring_paths.
+    right. cring_paths.
   Qed.
 
   Lemma poisson_cauchy (s : X) : Cauchy_crit (fun N => poisson_partial t g N s).
@@ -157,7 +157,7 @@ Section Bounds.
                   -> Rdist (poisson_partial t g N s) (poisson_partial t g (K * m) s) < eps / 2).
     { intros N hN. pose proof (hK K (leq_refl _)) as hK'.
       unfold Rdist in hK' |- *.
-      assert (e : pow (1 - δ) K * B - 0 * B = pow (1 - δ) K * B) by ring_paths.
+      assert (e : pow (1 - δ) K * B - 0 * B = pow (1 - δ) K * B) by cring_paths.
       rewrite e in hK'.
       pose proof (poisson_tail_bound K (N - K * m) s) as ht.
       rewrite (nat_add_sub_l_cancel hN) in ht.

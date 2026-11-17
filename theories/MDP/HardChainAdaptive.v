@@ -42,9 +42,9 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import Notations.
+From Quince.Hierarchy Require Import Notations CRingTactic CFieldTactic.
 From Quince.Combinatorics Require Import FiniteTypes FiniteSum FiniteSumRing.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Archimedean.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Archimedean.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp Ln.
 From Quince.Probability Require Import FiniteSpace BernoulliHistory TwoPointBound PairHistory
@@ -53,9 +53,9 @@ From Quince.MDP Require Import HardChain HardChainParams HardChainRate
   HardChainPairs.
 Local Open Scope hierarchy_scope.
 
-(** The side conditions of [field_paths] here: positive by the context,
+(** The side conditions of [cfield_paths] here: positive by the context,
     or a product of [2]s. *)
-Local Ltac nonzero := repeat split; apply Rlt_Req_neq';
+Local Ltac nonzero := repeat split; apply Rlt_neq;
   first [ assumption | linarith | repeat apply Rmult_lt_0_compat; exact Rlt_0_2 ].
 
 (** * 1. The two models and their cost *)
@@ -73,9 +73,9 @@ Lemma chi_cost_only_high {Z : Type} `{DecidablePaths Z} (p0 p1 : R) (sel : sampl
     = chi2 p0 p1 * visits sel z t w.
 Proof.
   induction t as [| t IH]; cbn.
-  - ring_paths.
+  - cring_paths.
   - rewrite IH. unfold model_law, all_low, only_high.
-    destruct (dec (sel t (fst w) = z)); [ring_paths |]. rewrite chi2_same. ring_paths.
+    destruct (dec (sel t (fst w) = z)); [cring_paths |]. rewrite chi2_same. cring_paths.
 Qed.
 
 Section HardAdaptive.
@@ -118,13 +118,13 @@ Section HardAdaptive.
     pose proof (hard_rate_le γ ε hγ hγ1 hε hεu) as r.
     assert (hd : 0 < 1 - (p0 + α)) by linarith.
     assert (e : chi2 p0 (p0 + α) = (p0 + α - p0) * (p0 + α - p0) * (/ (p0 + α) + / (1 - (p0 + α)))).
-    { unfold chi2. field_paths; nonzero. }
+    { unfold chi2. cfield_paths; nonzero. }
     assert (k : (p0 + α - p0) * (p0 + α - p0) * (/ (p0 + α) + / (1 - (p0 + α)))
                 ≤ 8 * two_point_rate p0 (p0 + α)).
     { unfold two_point_rate.
       assert (e8 : 8 * ((p0 + α - p0) * (p0 + α - p0) * (/ p0 + / (1 - (p0 + α))) / 8)
                    = (p0 + α - p0) * (p0 + α - p0) * (/ p0 + / (1 - (p0 + α)))).
-      { field_paths; nonzero. }
+      { cfield_paths; nonzero. }
       rewrite e8. apply Rmult_le_compat_l; [exact (Rle_0_sqr _) |].
       pose proof (Rinv_le_contravar _ _ a0 a1). linarith. }
     rewrite e. linarith.
@@ -162,7 +162,7 @@ Section HardAdaptive.
                                 * chi_cost (law all_low) (law (only_high z)) sel T w)
                  = chi2 p0 (p0 + α) * mean_visits (law all_low) sel z T).
     { unfold mean_visits. rewrite fsum_mult_l. apply fsum_ext; intro w.
-      rewrite chi_cost_only_high. ring_paths. }
+      rewrite chi_cost_only_high. cring_paths. }
     rewrite ec in k.
     refine (Rle_trans _ _ _ _ k). apply exp_le, Ropp_le_contravar.
     apply Rmult_le_compat_r; [| exact hard_chi2_le].
@@ -199,22 +199,22 @@ Section HardAdaptive.
       unfold E, c, K. linarith. }
     (* Jensen's inequality at the uniform weights. *)
     assert (hw : fsum (fun _ : S * Ac => / N) = 1).
-    { rewrite fsum_const, <- INR_of_nat. change (N / N = 1). field_paths. nonzero. }
+    { rewrite fsum_const, <- INR_of_nat. change (N / N = 1). cfield_paths. nonzero. }
     pose proof (exp_mean_le (fun _ : S * Ac => / N) (fun z => - (c * E z))
                   (fun _ => Rlt_le_incl _ _ (Rinv_pos _ hN')) hw) as j.
     assert (e1 : fsum (fun z => / N * - (c * E z)) = - (c * INR T / N)).
     { assert (e : fsum (fun z => / N * - (c * E z)) = fsum (fun z => - (c * / N) * E z))
-        by (apply fsum_ext; intro z; ring_paths).
+        by (apply fsum_ext; intro z; cring_paths).
       rewrite e, <- fsum_mult_l.
       assert (eT : fsum E = INR T)
         by exact (mean_visits_sum sel (law all_low) T).
-      rewrite eT. ring_paths. }
+      rewrite eT. cring_paths. }
     assert (e2 : fsum (fun z => / N * exp (- (c * E z))) ≤ 4 * δ).
     { refine (Rle_trans _ _ _
                 (fsum_le _ (fun _ => / N * (4 * δ))
                    (fun z => Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ (Rinv_pos _ hN')) (each z)))
                 _).
-      rewrite <- fsum_mult_r, hw. apply Rle_of_eq. ring_paths. }
+      rewrite <- fsum_mult_r, hw. apply Rle_of_eq. cring_paths. }
     rewrite e1 in j.
     assert (L : ln (/ (4 * δ)) ≤ c * INR T / N).
     { rewrite ln_Rinv by linarith.
@@ -223,7 +223,7 @@ Section HardAdaptive.
       linarith. }
     pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ hN') L) as k.
     pose proof (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ (Rinv_pos c hc)) k) as k'.
-    assert (w : N * (c * INR T / N) * / c = INR T) by (field_paths; nonzero).
+    assert (w : N * (c * INR T / N) * / c = INR T) by (cfield_paths; nonzero).
     rewrite w in k'. exact k'.
   Qed.
 

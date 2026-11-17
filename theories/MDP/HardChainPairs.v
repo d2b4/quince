@@ -31,9 +31,9 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import Notations.
+From Quince.Hierarchy Require Import Notations CRingTactic.
 From Quince.Combinatorics Require Import FiniteTypes FiniteSum FiniteSumRing.
-From Quince.Reals Require Import Axioms Derived Ring Inequalities.
+From Quince.Reals Require Import Axioms Derived Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp.
 From Quince.Probability Require Import FiniteSpace PairHistory PairAverage.
@@ -96,7 +96,7 @@ Section HardPairs.
     pose proof (Rmult_le_compat_l _ _ _ (Rmult_le_pos 4 _ ltac:(linarith) (INR_nonneg (t z)))
                   (hard_rate_le γ ε hγ hγ1 hε hεu)) as k.
     assert (e : 4 * INR (t z) * (4 * 4 * 4 * 4 * (ε * ε * (u * u * u)))
-                = 4 * 4 * 4 * 4 * 4 * INR (t z) * (ε * ε * (u * u * u))) by ring_paths.
+                = 4 * 4 * 4 * 4 * 4 * INR (t z) * (ε * ε * (u * u * u))) by cring_paths.
     rewrite e in k. linarith.
   Qed.
 
