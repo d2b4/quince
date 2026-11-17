@@ -106,55 +106,46 @@ is written and when to add one.
 - A `#[local] Instance : IsTopology space := istopology_sub A` has `open_sub
   A` as its `Open`, so terms mix it with the global one and print alike.
   State it as `@IsTopology space (open_boundary_space Uc phi)` (2026-11-05).
-- `generated_rec`, or a lemma over a group action at `subgroup_act Q act`,
-  leaves `IsGroup ?op ?e ?inv` as goals, or class arguments stay evars:
-  name them, `(op := plus) (e := zero) (inv := neg)`, or `(op := subgroup_mul Q) (e := subgroup_one Q) (inv
-  := subgroup_neg Q)` in a `pose proof`. The same with `refine (rank_sum_le _ (fun j u v
-  => kronecker k (b j) i * …) _)`, then `cring_paths` failing about unequal lists:
-  `kronecker`'s `Zero` and `One` stay evars; `pose` the matrix first, with `kronecker (R
-  := R)` (2026-11-04).
+- Class arguments left as evars or fixed wrongly, because search runs before
+  unification has fixed them: goals `IsGroup ?op ?e ?inv` from `generated_rec` or a lemma
+  over a group action at `subgroup_act Q act`; "Cannot infer the implicit parameter
+  IsSmoothAtlas of atlas_chart" from `chart_open_image (IsChart := atlas_chart j) _ cl`,
+  whose `_` is solved only by unfolding `closed`; a long `Unable to unify` from
+  `filter_meet _ _` or `filter_imply` at a hypothesis `filter_image f F P`, whose image
+  filter is taken as the class's `F`; `cring_paths` failing about unequal lists after
+  `refine (rank_sum_le _ (fun j u v => kronecker k (b j) i * …) _)`, `kronecker`'s `Zero`
+  and `One` left evars. Name the arguments: `(op := plus) (e := zero) (inv := neg)`, or
+  `(op := subgroup_mul Q) (e := subgroup_one Q) (inv := subgroup_neg Q)` in a `pose
+  proof`; `(complement K)` for the `_`; `@filter_meet _ F _ P Q a b`; `pose` the matrix
+  first, with `kronecker (R := R)` (2026-11-05).
 - `ismodulehom_qm_rec` not typing at an algebra's structure: a quotient of
   an algebra by an ideal has two non-convertible module structures,
   `plus_qm`, `scalar_qm` and `plus_qr`, `scalar_qa`. Prove the instance by
   `Quotient_ind_hprop`, or use `ismodulehom_qr_rec` for a ring homomorphism
   (2026-10-21).
-- `filter_meet _ _` or `filter_imply` with a hypothesis of type
-  `filter_image f F P`, a long `Unable to unify`: the image filter is taken
-  as the class's `F`. Write `@filter_meet _ F _ P Q a b` (2026-10-24).
-- `chart_open_image (IsChart := atlas_chart j) _ cl`, "Cannot infer the
-  implicit parameter IsSmoothAtlas of atlas_chart": the `_` is solved only
-  by unfolding `closed`, after search has run. Give `(complement K)`
-  (2026-11-05).
 - `Build_IsGroupHom _ _ _ _ g (fun _ _ => idpath)` or
   `GroupExact.isgrouphom_grp_cxfib` inline in an `AbGroupIso`, "cannot
   satisfy constraint" on `subgroup_mul` or `fst (abgroup_op P a a0).1`, or a
   state out of memory: state an instance proved by `constructor; intros x y;
   reflexivity`, or `apply path_sigma_hprop`, and name it (2026-10-22).
 - `rewrite` or `generalize` breaking in a file two levels up after removing an import a
-  file compiles without: the removal can still change what its statements say. With
-  `Hierarchy/OrderedRing` gone, `fsum` in `score_grad_factor` (`MDP/SoftmaxPartial`)
-  found the group through `R_ring` instead of the `ordered_ring_ring` chain, and with
-  `Probability/FiniteSpace` gone others lost `R_plus_commonoid`. Both are convertible,
-  but `rewrite` and `generalize` match syntactically. The `.glob` file does not record
-  instances that search found, so an unchanged `.glob` proves nothing here. Compare
-  instead the output of `Set Printing All. Print All.`, plus `Print` of each transparent
-  definition, appended to copies of the file before and after, each compiled against a
-  tree whose dependencies already carry their own change. `Search _ inside M.` under
-  `Set Printing All`, run in `rocq repl` beside the built tree with `Print M.d` for
-  each defined `d`, does the same without copying the file. In section 23, 7 of 301
-  imports each removable alone changed a statement this way: without `RealMetric`,
-  the distance on `R` in `PicardBounds` became `Normed.ismetric_norm_dist`, and
-  `PicardLindelof` above it no longer compiled (2026-11-16).
-  Without HoTT's `Types`, `SyntaxQuotient` and `UcwfQuotient` (`TypeTheory/`) found
-  `istrunc_forall` where they had found `istrunc_arrow` (2026-11-17). When comparing,
-  append the file's original import lines before `Set Printing All. Print All.` in
-  both copies: otherwise a name from a module no longer imported prints qualified
-  (`Iso.Iso` for `Iso`) and every such file shows a difference that is only printing.
-  `Print All` gives types only: append `Print` of each name it lists to see bodies.
-  In section 19 two imports compiled alone and together but changed a body: without
-  HoTT's `Types`, `RegularMereTransfer` again found `istrunc_forall`; without
-  `Hierarchy.Orders`, `SubobjectFibres` found `istrunc_paths` where it had found the
-  class field `equivrel_mere`, though its `.glob` names nothing of `Orders` (2026-11-17).
+  file compiles without, or a statement or body silently changed: the removal can change
+  which instance search finds. Without `Hierarchy/OrderedRing`, `fsum` in
+  `score_grad_factor` (`MDP/SoftmaxPartial`) found the group through `R_ring` instead of
+  `ordered_ring_ring`; without `RealMetric` the distance on `R` in `PicardBounds` became
+  `Normed.ismetric_norm_dist`; without HoTT's `Types`, files find `istrunc_forall` where
+  they had found `istrunc_arrow`; without `Hierarchy.Orders`, `istrunc_paths` where they had
+  found the class field `equivrel_mere`. Convertible, but `rewrite` and `generalize` match
+  syntactically. The `.glob` file does not record instances search found, so an unchanged
+  `.glob` proves nothing. Compare instead, before and after, copies of the file with its
+  original import lines and then `Set Printing All. Print All.` appended, plus `Print` of
+  each name it lists (it gives types only), each compiled against a tree whose
+  dependencies already carry their own change; without the original import lines a name
+  from a module no longer imported prints qualified (`Iso.Iso`), a difference only of
+  printing. Or run `Search _ inside M.` under `Set Printing All` in `rocq repl` beside the
+  built tree, with `Print M.d` for each defined `d`; or, for a scratch module, `Print
+  Module` under `Set Printing All` from a second file. In section 23, 7 of 301 imports each
+  removable alone changed a statement this way (2026-11-17).
 - "Could not find an instance for DecidablePaths (X + Unit)" with
   `DecidablePaths X` in context, for `X : Type`: the kernel's `decidablepaths_sum` is
   stated at `Type0`, so search finds nothing for a sum over a type in a higher universe,
@@ -164,7 +155,7 @@ is written and when to add one.
 - `Ring.intdom_zero_product_l` at `R`, "Cannot infer the implicit parameter ... whose type
   is \"Ring.IsIntegralDomain R\" (no type class instance found)": the reals have no
   integral-domain instance. From `n * q = 0` and `0 < n`, multiply by `/ n` with
-  `Rinv_l_left _ (Rlt_neq _ hn)` and close with `ring_paths`; for `d * d = 0` use
+  `Rinv_l_left _ (Rlt_neq _ hn)` and close with `cring_paths`; for `d * d = 0` use
   `OrderedSquares.square_zero` (2026-11-13).
 - A lemma over a decidable field (`KernelNonzero`'s `det_zero_kernel`) applied at `R` to a
   hypothesis `det T = 0` fails with "The term has type `@det ... R_cring ...` while it is expected
