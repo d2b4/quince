@@ -3,18 +3,27 @@
 Part of the [pitfalls](../pitfalls.md), whose index says how an entry
 is written and when to add one.
 
-- `ring_paths` or `cring_paths`, "not a valid ring equation", or
-  `cring_paths` failing at `vm_compute` with two different atom lists, when
-  the two sides agree only up to conversion: a `set` or `pose` name on one
-  side (`B := eps / (Q + 1) * nV h`), which ring takes as one atom and its
-  body as others; a hidden type argument (`inr` at `Fin (nat_add l k)`
-  against `Fin (l + k)`); a term kept after `generalize`; a beta-redex
-  `(fun n => ...) N` left by `rewrite Csum_S` or `Csum_0`. `unfold` the name
-  first (`by (unfold B; ring_paths)`), `cbn beta` a redex, or state the
-  regrouping as a lemma over variables, `assert (q : forall N S : R, N * (L
-  * S * (b - a)) = N * (L * (b - a)) * S) by (intros; ring_paths)`, and
-  close with `rewrite <- q` or `exact (q _ _)`, which unifies up to
-  conversion (2026-11-07).
+- `ring_paths` or `cring_paths`, "not a valid ring equation"; `cring_paths`
+  failing at `vm_compute` with two different atom lists or a
+  `Hierarchy.List.cons` mismatch; or "The term \"1\" has type
+  `Hierarchy.List.cons …` while it is expected to have type …" from
+  `ltac:(cring_paths)`: the two sides agree only up to conversion, and the
+  tactics read atoms syntactically, `cring_paths` more strictly than Stdlib's
+  `ring`. The causes met: a `set` or `pose` name on one side and its body on
+  the other (`B := eps / (Q + 1) * nV h`, `set (y' := fun j => y (inl j))`); a
+  hidden type argument (`inr` at `Fin (nat_add l k)` against `Fin (l + k)`, or
+  `Fin` unfolded to its `fix` on one side); a term kept after `generalize`; a
+  beta-redex `(fun n => ...) N` left by `rewrite Csum_S` or `Csum_0`, or the
+  goal `(fun i => …) i = (fun i => …) i` of a pointwise hypothesis passed to
+  `sum_eq`, `RiemannInt_ext` or `derivable_pt_lim_ext`, which `ring`
+  beta-reduced. `unfold` the name first (`by (unfold B; ring_paths)`); `cbn
+  beta` a redex, and write `ltac:(cbv beta; cring_paths)` for a pointwise
+  hypothesis; or state the identity as a lemma over plain variables, `assert
+  (q : forall N S : R, N * (L * S * (b - a)) = N * (L * (b - a)) * S) by
+  (intros; cring_paths)`, and close with `rewrite <- q` or `exact (q _ _)`,
+  which unify up to conversion. `linarith` has the same trouble with two
+  elaborations of one `sum_fin`; `refine (Rle_trans _ _ _ X _)` and a `change`
+  to the `set` name help there (2026-11-17).
 - `ring_paths`, "not a valid ring equation", on a side that only reduces to
   a ring term: `sum_fin 0 _`, `scalar r x` at `Scalar R R`, a module
   operation on `fvec` as in `(y + scalar t (fbasis 1 i)) j`, the vector sums
@@ -45,18 +54,28 @@ is written and when to add one.
   not match, even with `(A := R)`. Import `Probability/FiniteSpace`, whose
   `R_plus_commonoid` unifies with them, or `refine (transport (fun z => z ≤ _)
   (fsum_zero (A := R) (X := X)) _)` (2026-11-06).
-- `field_paths` leaves side goals `Logic.not (Req x 0)`, with two
-  denominators one goal `Logic.and (Logic.not (Req a 0)) (Logic.not (Req b
-  0))`, nested in an order of its own and in its own normal form: `R1` for
-  `1`, `2` as `Rplus R1 R1`, `3` as `Rplus R1 (Rplus R1 R1)`, `4` as `Rmult
-  (Rplus R1 R1) (Rplus R1 R1)`, `2 * 3 * 4` as `2 * (2 * (2 * 3))`.
-  `linarith` does not read `R1` as `1`, so it cannot close `Logic.not (Req
-  (R1 + y) 0)`. Close each with `Rlt_Req_neq'` and a positivity fact:
-  `exact (Rlt_Req_neq' _ h)` for `h : 0 < 1 + y`, `exact (Rlt_Req_neq' _
-  (ltac:(linarith) : 0 < 1 + G x0))`, `exact (Rlt_Req_neq' _ Rlt_0_2)`,
+- `field_paths` and `cfield_paths` leave the nonzero conditions of the
+  denominators as side goals, each in a form of its own. `field_paths` gives
+  `Logic.not (Req x 0)`, two denominators as one goal `Logic.and (Logic.not
+  (Req a 0)) (Logic.not (Req b 0))`, nested in its own order and normal form:
+  `R1` for `1`, `2` as `Rplus R1 R1`, `3` as `Rplus R1 (Rplus R1 R1)`, `4` as
+  `Rmult (Rplus R1 R1) (Rplus R1 R1)`, `2 * 3 * 4` as `2 * (2 * (2 * 3))`.
+  `linarith` does not read `R1` as `1`, so it cannot close `Logic.not (Req (R1
+  + y) 0)`; close each with `Rlt_Req_neq'` and a positivity fact, `exact
+  (Rlt_Req_neq' _ h)` for `h : 0 < 1 + y`, `exact (Rlt_Req_neq' _ Rlt_0_2)`,
   `Rmult_lt_0_compat _ _ Rlt_0_2 Rlt_0_2` for `4`, `split; first [...]` for
   the conjunction; `R1 ≠ 0` is `Req_1_neq_0`, and a path `h : x <> 0`
-  converts by `Reciprocal.neq_not_Req` (2026-11-12).
+  converts by `Reciprocal.neq_not_Req`. `cfield_paths` gives paths `x <> 0`,
+  differing from `field_paths`' in three ways when a call moves. The factors
+  come in another order: swap the pair, or write `repeat split; first [exact
+  (Rlt_neq _ h1) | exact (Rlt_neq _ h2)]`. Numerals stay as written, so `4` is
+  `1 + (1 + (1 + 1))` and `0 < 2 * 2` does not prove it; `pose proof Rlt_0_1.
+  repeat split; apply Rlt_neq; linarith.` covers numerals and sums such as `1
+  + 0`, and `Rplus_lt_0_compat _ _ Rlt_0_1 (Rplus_lt_0_compat _ _ Rlt_0_1
+  Rlt_0_2) : 0 < 4` serves where `linarith` is not imported. A factor `1` in a
+  product is dropped, so an `exact (Rlt_neq _ Rlt_0_1)` left after it fails
+  with "0 goals are focused"; a composite factor such as `1 + (1 - g) / (2 *
+  g)` appears where `field` simplified it away (2026-11-17).
 - `field_lra` leaves a goal, or `assert ... by field_lra` says "Proof is not
   complete", when the nonzero facts it needs are not hypotheses as it wants
   them: `solve_nonzero` leaves `R1`, `1 + G x0`, `Rmax 1 y`; on `eps / 2 * m
@@ -65,26 +84,33 @@ is written and when to add one.
   State the identity over variables, `forall k m : R, 0 < m -> k * m * / m =
   k`, and apply it; or name the product with `pose (c := ...)`, restate the
   goal over `c` and `clearbody c` first (2026-11-06).
-- `ring_paths` or `field_paths` not finishing within 60 s at numerals such
-  as `1600` and `40`, in a proof that took under a second at `100` and `10`:
-  keep numerals small and scale afterwards (2026-10-24).
-- `cring_paths` inside a cast, `(ltac:(cring_paths) : T)`, failing with
-  "Unable to unify `R_inv n`" or leaving a `rewrite` with "Found no subterm
-  matching": `T`'s operation instances were still evars, and since an
-  operation class is a function type the unifier solved `?i` in
-  `@inv A ?i y` by abstraction. `cring_paths` now solves them by typeclass
-  search first (`cring_resolve`); a tactic that reifies goals with such
-  evars needs the same (2026-11-16).
-- A scratch copy of `MDP/SampleBudgetBound` killed with status 137 under
-  `MemoryMax=2G` after a tactic change: the file needs 2.10 GB unchanged
-  (2.16 GB with `cring_paths`). Measure the original's peak with
-  `/usr/bin/time -f %M` under a 4G cap before calling a change a blowup
+- `ring_paths`, `field_paths` or `cfield_paths` not finishing (no error; the
+  build times out). Large numerals: a proof that took under a second at `100`
+  and `10` ran past 60 s at `1600` and `40`; keep numerals small and scale
+  afterwards. Many denominators under `cfield_paths`, where `field` took a
+  second: its cross-multiplied normal form grows with every distinct
+  denominator and nested inverse (a derivative over `3`, `1 + t`, `1 - t` and
+  `(1 + t) * (1 - t)`; an identity in `/ (2 * s + 1)` with `t * t * t` over `t
+  * t`). Rewrite products of denominators into one form first, or prove the
+  identity in steps, each `cfield_paths` over few denominators, joined by
+  `cring_paths`. Find the call with truncated copies under `timeout`, not by
+  rebuilding the file (2026-11-17).
+- A tactic that reifies a goal whose operation instances are still evars, as
+  in a cast `(ltac:(cring_paths) : T)`, failing with "Unable to unify `R_inv
+  n`" or leaving a `rewrite` with "Found no subterm matching": since an
+  operation class is a function type, the unifier solved `?i` in `@inv A ?i
+  y` by abstraction. Solve the evars by typeclass search first, as
+  `cring_paths` now does (`cring_resolve`) (2026-11-16).
+- A scratch copy killed with status 137 under `MemoryMax=2G` after a tactic
+  change, when the file needs nearly that much unchanged (one `MDP/` file
+  took 2.10 GB, and 2.16 GB with `cring_paths`). Measure the original's peak
+  with `/usr/bin/time -f %M` under a 4G cap before calling a change a blowup
   (2026-11-16).
 - A check `assert_succeeds tac`, or `tryif (tryif tac then fail else idtac)
   then fail else idtac`, keeping the goal closed when `tac` closes every
   goal: `then fail` runs `fail` on no goals, which succeeds. Use `gfail`,
   which fails with no goals (2026-11-16).
-- A continuation passed to a recursive Ltac (`cfield_assert D cfield_main`)
+- A continuation passed to a recursive Ltac (`walk D k`, `k` a tactic name)
   running at once, on the original goal: an argument that names a
   tactic beginning with `match goal` is evaluated when passed. Call it
   by name at the base case instead (2026-11-16).
@@ -96,41 +122,9 @@ is written and when to add one.
   after migrating files below it from `q_ring`, `int_ring` or `field_paths` to
   `cring_paths` and dropping their Stdlib imports: the file had Rocq's own `Logic`
   only through those imports. State the goal with HoTT's `Empty`, or import what it
-  names; do not add a Stdlib import back (`Numbers/LinarithTests`, 2026-11-16).
+  names; do not add a Stdlib import back (2026-11-16).
 - `q_field`'s side goal `Logic.not (Qeq q 0)` becomes `q <> 0` under `cfield_paths`:
   `exact (Q_pos_ne_zero _ hq)` replaces `intro h. exact (match Q_pos_ne_zero _ hq
   (Qeq_paths _ _ h) with end)`, and `Q_two_neq` replaces `Q_two_Qneq`. Several
   conditions come as one product: `split; apply Q_pos_ne_zero; assumption`
   (2026-11-16).
-- `cring_paths` reads atoms syntactically: after `set (y' := fun j => y (inl j))`, or
-  when one side was elaborated with `Fin` unfolded to its `fix`, `y (inl j)` on the
-  two sides are different atoms and the call fails with a `Hierarchy.List.cons`
-  mismatch. Prove the identity as a small lemma over plain variables
-  (`plus_mult_zero_r (u t : R) : u + t * 0 = u` in `Analysis/MultiDeriv`) and
-  `apply` it, or close with `exact (Rmult_comm _ _)`; `linarith` has the same
-  trouble with two elaborations of one `sum_fin`, where
-  `refine (Rle_trans _ _ _ X _)` and a `change` to the `set` name help (2026-11-16).
-- "The term \"1\" has type `Hierarchy.List.cons …` while it is expected to have type …"
-  from `ltac:(cring_paths)` passed as the pointwise hypothesis of a lemma such as
-  `sum_eq`, `RiemannInt_ext` or `derivable_pt_lim_ext`: the goal is
-  `(fun i => …) i = (fun i => …) i`, which Stdlib's `ring` beta-reduced and
-  `cring_paths` reads as two atoms. Write `ltac:(cbv beta; cring_paths)`
-  (`Analysis/CauchyProduct`, `Taylor`, `IntegralReflect`, 2026-11-17).
-- Moving a `field_paths` call to `cfield_paths`, the side goal differs in three ways
-  (`Analysis/`, 2026-11-17). The factors come in another order: swap the pair, or
-  write `repeat split; first [exact (Rlt_neq _ h1) | exact (Rlt_neq _ h2)]`. Numerals
-  stay as written, so `4` is `1 + (1 + (1 + 1))` and `0 < 2 * 2` does not prove it;
-  `pose proof Rlt_0_1. repeat split; apply Rlt_neq; linarith.` covers numerals and
-  sums such as `1 + 0`, and `Rplus_lt_0_compat _ _ Rlt_0_1 (Rplus_lt_0_compat _ _
-  Rlt_0_1 Rlt_0_2) : 0 < 4` serves where `linarith` is not imported. A factor `1` in
-  a product is dropped, so an `exact (Rlt_neq _ Rlt_0_1)` left after it fails with
-  "0 goals are focused"; a composite factor such as `1 + (1 - g) / (2 * g)` appears
-  where `field` simplified it away.
-- `cfield_paths` running for minutes (no error, the build times out) where `field`
-  took a second: the cross-multiplied normal form grows with every distinct
-  denominator and nested inverse (`Analysis/LnRatioBounds`, a derivative over
-  `3`, `1 + t`, `1 - t` and `(1 + t) * (1 - t)`; an identity in `/ (2 * s + 1)` with
-  `t * t * t` over `t * t`). Rewrite products of denominators into one form first
-  (`rewrite <- !e` there took it to 5 s), or prove the identity in steps, each
-  `cfield_paths` over few denominators, joined by `cring_paths`. Find the call with
-  truncated copies under `timeout`, not by rebuilding the file.
