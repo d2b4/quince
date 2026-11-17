@@ -41,6 +41,7 @@ moved here on 2026-10-16 under the `Quince` namespace.
 | `ledger/Original-Algebra.md` | original files of `Algebra/`, `LinearAlgebra/`, `Tensor/` and `Topology/` |
 | `ledger/Original-Optimization.md` | original files of `Optimization/` and `MDP/` |
 | `ledger/Original-Logic.md` | original files of `Logic/` |
+| `ledger/Original-AnalyticCombinatorics.md` | original files of `AnalyticCombinatorics/` |
 
 ## Where a new row goes
 

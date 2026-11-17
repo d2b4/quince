@@ -293,6 +293,21 @@ is stated over a field of characteristic zero.
   (S3's convergence); the inclusion of `poly R`; the comparison with
   `cauchy_coef`.
 
+**(f1) landed** on 2026-11-17 as `AnalyticCombinatorics/FormalPowerSeries`
+and `FpsRing`; the map has rows (f1)–(f5) now. A series is the record
+`fps R` with one field `fps_coef : nat -> R` (`fps_path` under `Funext`,
+`ishset_fps`), so no instance on functions applies. Names as proposed,
+except: the coefficientwise laws end in `_coef` (`fps_mult_comm_coef`,
+`fps_mult_assoc_coef`, `fps_mult_one_l_coef`, `fps_var_mult_coef`),
+`fps_mult_succ_r` puts `f_(n+1) g_0` last, and `fps_scale` and
+`fps_shift` (`z·f`) are defined, with `fps_const_mult`
+(`[zⁿ](c·f) = c·f_n`) and `fps_var_mult` (`z·f = fps_shift f`). For
+(f2): `fps_mult_ext` takes agreement at indices `≤ n`; the files need
+`#[local] Existing Instance issemiring_isring` for `sum_range_shift` and
+`sum_range_zeros`; and in a proof term `1` parses as a path, so write
+`one`. `cring_paths` closes a goal only after `cbn [fps_coef fps_scale]`
+has unfolded coefficients of defined series into atoms it can compare.
+
 **Faults in the source.** None found in A.5.
 
 **Checked against.** F&S, pp. 19, 730–731 (rendered pages). The Quince

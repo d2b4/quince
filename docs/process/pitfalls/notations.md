@@ -117,3 +117,7 @@ is written and when to add one.
 - `π` is a notation once HoTT's `Basics` is imported ("Unknown interpretation
   for notation"), and `φ⁺` is not an identifier ("Lexer: Undefined token");
   name a variable `pe` and a local notation `φp` (`CwFGluePb`, 2026-11-15).
+- In a term argument outside `hierarchy_scope`'s reach, such as
+  `fps_const_mult 1 f n`, `1` is read as HoTT's identity path ("The term "1"
+  has type "?a = ?a" while it is expected to have type "R""); write `one`
+  or `(1 : R)` (`AnalyticCombinatorics/FpsRing`, 2026-11-17).
