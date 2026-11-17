@@ -308,6 +308,18 @@ except: the coefficientwise laws end in `_coef` (`fps_mult_comm_coef`,
 `one`. `cring_paths` closes a goal only after `cbn [fps_coef fps_scale]`
 has unfolded coefficients of defined series into atoms it can compare.
 
+**(f2) landed** on 2026-11-17 as `AnalyticCombinatorics/FpsOrder`
+(`fps_ord_ge`, `fps_ord_ge_mult` with the lowest coefficient,
+`fps_ord_ge_npow`, `fps_eq_below` and its closure lemmas,
+`fps_eq_below_mult_ord`) and `FpsInverse` (`geom_sum_telescope` in any
+commutative ring, `fps_coef_sum_range`, `fps_quasi`, `fps_quasi_agree`,
+`fps_quasi_inv`, `fps_inv_of`, `fps_inv_unit`, `fps_unit_iff`). For (f3):
+composition can follow `fps_quasi`'s pattern, `[zⁿ](f∘g)` as the
+coefficient of the truncation `Σ_(k≤n) f_k g^k` (`fps_coef_sum_range`),
+with `fps_quasi_agree`'s proof (`sum_range_stop` and `fps_ord_ge_npow`)
+giving lemma 13. In `fps_inv_unit`, `cring_paths` needed `set` and an
+`unfold ... at` so that `Q(1 − u f)` stayed one atom.
+
 **Faults in the source.** None found in A.5.
 
 **Checked against.** F&S, pp. 19, 730–731 (rendered pages). The Quince
