@@ -83,47 +83,43 @@ is written and when to add one.
   variables, failing on instances of `cpsh_mor` and `gp_t`: build it by
   `refine (p @ _)`, `refine (ap _ q @ _)`, `exact r^`. Likewise rewrite with
   `psh_pi_restr_value` before `apply elv_inj` (2026-10-29).
-- `top_sup`, "Could not find an instance for \"Sup X\"", from
-  `Hierarchy/CompleteLattice`, though `bot_sup` and `sup` work: `top_sup` is
-  `sup idmap`, indexed by `X` itself, and a `Sup` built from a union of
-  predicates (`Algebra/SubgroupCompleteLattice`'s subgroups) takes only index
+- `top_sup`, "Could not find an instance for \"Sup X\"", though `bot_sup`
+  and `sup` work: `top_sup` is `sup idmap`, indexed by `X` itself, and a
+  `Sup` built from a union of predicates (subgroups, say) takes only index
   types in the predicates' universe, below `X`'s. State the top element
   directly instead (2026-11-14).
 - A constant built as `(fun _ => Unit; _)`, "Cannot enforce Set = …" where
   a constant of a polymorphic type is expected: its predicate is in `Set`,
-  as `Algebra/SubgroupCompleteLattice`'s `subgroups_whole`'s was, so it
-  could not share a `Series` with `subgroups_trivial`. Find the fixed universe with
+  as `subgroups_whole`'s was, so it could not share a `Series` with
+  `subgroups_trivial`. Find the fixed universe with
   `Set Printing Universes. About <name>.` and write `(Unit : Type)` in the
   definition (2026-11-14).
 
 ## Slow sections
 
 - A build that hangs on a `Definition` line, `Check` taking 50 to 120 s or
-  more, or each lemma of a section taking tens of seconds: section variables
+  more, or each lemma of a section taking 20 s or more: section variables
   and `Let`s with many universe parameters are elaborated again for every
   declaration. Over presheaves, sieves, `glue_ty w`, `psh_partial_ty`,
   `line_ty` or `ungl w`, the `Context` variables take 0.02 to 0.5 s as
-  binders of each declaration: make `{Γ} {φ} {T}`, `w`, `K`, `E`, even `{Γ Δ
-  : Psh}` binders of each declaration, or if they must stay, declare `w` and
-  every variable whose type mentions `glue_ty w` in one `Context` command; a
-  statement naming a problem and its restriction can also fail with an
-  inconsistency there. A section `Let` whose body mentions `lintegral` (about
-  forty universe parameters) has the same cost: use a `Local Notation`
-  (2026-10-30).
+  binders of each declaration; a glued term held as a `Context` variable,
+  as `(z₂ : GlueTy P (cwf_ext G x z)) (t : GTm (cwf_ext G x z) z₂)`, made
+  one ascription take 17 s that took 5 ms with every variable bound by
+  `fun`. Make the variables (`{Γ} {φ} {T}`, `w`, `K`, `E`, even `{Γ Δ :
+  Psh}`, `m`, `z`, `z₂`, `t`) binders of each declaration, typed as the
+  definitions they feed use them (`cwf_glue_ext P x z`); a file went from
+  110 s to 2 s. If they must stay, declare `w` and every variable whose
+  type mentions `glue_ty w` in one `Context` command. A statement naming a
+  problem and its restriction can also fail with an inconsistency there. A
+  section `Let` whose body mentions `lintegral` (about forty universe
+  parameters) has the same cost: use a `Local Notation` (2026-11-16).
 - A statement that checks for 20 to 130 s although each of its parts checks
   in milliseconds: it names two lemmas whose universes cannot share one
-  instance of a large transparent constant, so the checker unfolds it. In
-  `TypeTheory/CwFGlueSigma`, `transport _ (glue_sig_subst ...) (tm_subst m
-  (glue_sig_pair ...))` unfolded the glued Σ-type `glue_sig_ty` (38 universe
-  parameters); a path in a section `Context` did the same. Time each piece
-  with `Time Check` in a rocq-mcp state, and `rocq compile -time` on a copy
-  outside the repository to find the sentence. State the lemma for any path
-  of the types (they form a set), as a binder of the lemma, and pass the
+  instance of a large transparent constant, so the checker unfolds it, as
+  `transport _ (glue_sig_subst ...) (tm_subst m (glue_sig_pair ...))`
+  unfolded the glued Σ-type `glue_sig_ty` (38 universe parameters); a path
+  in a section `Context` did the same. Time each piece with `Time Check` in
+  a rocq-mcp state, and `rocq compile -time` on a copy outside the
+  repository to find the sentence. State the lemma for any path of the
+  types (they form a set), as a binder of the lemma, and pass the
   particular path where the lemma is used (2026-11-15).
-- The same 20 to 35 s per statement when the glued term is a section
-  `Context` variable: in `TypeTheory/CwFGluePi`, `Context ... (z₂ : GlueTy
-  P (cwf_ext G x z)) (t : GTm (cwf_ext G x z) z₂)` made `glue_pi_lam ... t`
-  ascribed to its own type take 17 s, though the same check with every
-  variable bound by `fun` took 5 ms. Bind `m`, `z`, `z₂` and `t` in each
-  lemma, typed with `cwf_glue_ext P x z` as the definition used, and the
-  file builds in 2 s instead of 110 s (2026-11-16).

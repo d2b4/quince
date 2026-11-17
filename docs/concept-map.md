@@ -195,3 +195,34 @@ re-export. Fix, in one batch: remove them, compare the printed statements of eac
 file (pitfalls, "Instance search: missing or wrong instances"), add the import to each
 file further up that then fails, and run the same check over the other files of
 `TypeTheory/` added since 2026-11-13.
+
+**S17-14.** Unused imports in three files of section 17's rows that lie under
+`Categories/`: `Categories/ElementsDiscrete` without `CartesianMorphism` and
+`Fibration`, `LanColimit` without `FunctorCategory`, and `SplitFibration` without
+`CartesianMorphism`. Each was found by the file's `.glob`, which references no
+declaration of the module, then removed from a scratch copy compiled against the
+built tree under a 2G cap, and `Print Module` of the copy compared with that of the
+unchanged file: identical (`RelativeSplitting`'s `SectionCategory` supplies an
+`IsHSet` instance and stays). The other twelve files added to `Categories/` since
+2026-11-13 use every import. Found by the review of section 7 on 2026-11-17.
+
+What fixing it gains: imports that say what each file uses, as
+docs/standards/imports-and-layers.md asks. What builds on it: `SplitFibration` is
+imported by `TypeTheory/SplitComprehension`. Fix: with S17-13,
+the same class, or alone in one small batch: remove the four imports, compare the
+printed statements, and add the import to any file further up that then fails.
+
+**S19-9.** One statement twice in two files on fully faithful functors.
+`Categories/FullyFaithfulPullbacks.ff_comp_equiv'` (`u ; p = h` in `C` is
+`F u ; F p = F h` in `D`) is `FullyFaithfulLimits.ff_comp_equiv` at `f := F h`,
+after `ff_inv_fmor`; and `ff_comp_reflect` and `ff_ismonic_reflect` write out
+`equiv_inv (isequiv_ap ...)`, the inverse of `FullyFaithfulLimits.fmor_equiv`.
+The first file imports the second. Found by the review of section 7 on 2026-11-17.
+
+What fixing it gains: one form of the triangle lemma and of the inverse on homs.
+What builds on it: `ff_ispullback`, `ff_ispullback_reflect`, `ff_iscoequalizer`
+and their reflections, imported by eight files of `Logic/` (`RegularMereTransfer`,
+`RegularCompleteness` and the `RegularGeneric` files among them). Fix, in one batch:
+derive `ff_comp_equiv'` from `ff_comp_equiv` (or state the latter for any `f`
+and specialise), write the reflections through `fmor_equiv`, and keep every
+statement.
