@@ -242,6 +242,27 @@ Qed.
 
 (** * 5. Along a line *)
 
+Lemma sum_fin_abs_scal_le (n : nat) (t : R) (x : Fin n -> R)
+  : sum_fin n (fun i => Rabs (t * x i)) ≤ Rabs t * sum_fin n (fun i => Rabs (x i)).
+Proof.
+  rewrite <- sum_fin_scal_R. apply sum_fin_le_R. intro i. rewrite Rabs_mult. apply Rle_refl.
+Qed.
+
+(** For [|t| < r / (S + 1)] with [S ≥ 0], [|t| S < r]: the radius of
+    the series along a line of direction [x], at [S = Σ_i |x_i|]. *)
+Lemma line_radius (r S : R) (hr : 0 < r) (hS : 0 ≤ S)
+  : {s : R & prod (0 < s) (forall t, Rabs t < s -> Rabs t * S < r)}.
+Proof.
+  assert (hS1 : 0 < S + 1) by linarith.
+  set (s := r / (S + 1)).
+  assert (hs : 0 < s) by exact (Rdiv_pos _ _ hr hS1).
+  assert (hse : s * (S + 1) = r) by (unfold s; cfield_paths; exact (Rlt_neq _ hS1)).
+  clearbody s. exists s. refine (hs, _). intros t ht.
+  pose proof (Rmult_lt_compat_r (S + 1) _ _ hS1 ht) as h1.
+  assert (he : Rabs t * (S + 1) = Rabs t * S + Rabs t) by cring_paths.
+  pose proof (Rabs_pos t). linarith.
+Qed.
+
 (** An expansion at [p] gives [f (p + t x)] as a power series in [t]
     with coefficients [mhom a d x], by [mhom_scal_x]. *)
 Theorem expansion_at_line {n : nat} (f : (Fin n -> R) -> R) (p : Fin n -> R)
@@ -251,11 +272,7 @@ Theorem expansion_at_line {n : nat} (f : (Fin n -> R) -> R) (p : Fin n -> R)
 Proof.
   destruct e as [_ hf].
   assert (hh : sum_fin n (fun i => Rabs (t * x i)) < r).
-  { assert (e1 : sum_fin n (fun i => Rabs (t * x i))
-                 ≤ Rabs t * sum_fin n (fun i => Rabs (x i))).
-    { rewrite <- sum_fin_scal_R. apply sum_fin_le_R. intro i. rewrite Rabs_mult.
-      apply Rle_refl. }
-    linarith. }
+  { pose proof (sum_fin_abs_scal_le n t x). linarith. }
   refine (infinite_sum_ext _ _ _ _ (hf _ hh)).
   intro d. rewrite mhom_scal_x. cring_paths.
 Qed.
@@ -268,17 +285,8 @@ Theorem real_analytic_at_line {n : nat} (f : (Fin n -> R) -> R) (p : Fin n -> R)
       (forall t, Rabs t < s -> infinite_sum (fun d => c d * pow t d) (f (fun i => p i + t * x i)))}}.
 Proof.
   strip_truncations. destruct hf as [a [r e]].
-  set (S := sum_fin n (fun i => Rabs (x i))).
-  assert (hS : 0 ≤ S) by exact (sum_fin_nonneg_R n _ (fun i => Rabs_pos (x i))).
-  assert (hr : 0 < r) by exact (fst (fst e)).
-  assert (hS1 : 0 < S + 1) by linarith.
-  set (s := r / (S + 1)).
-  assert (hs : 0 < s) by exact (Rdiv_pos _ _ hr hS1).
-  assert (hse : s * (S + 1) = r) by (unfold s; cfield_paths; exact (Rlt_neq _ hS1)).
-  clearbody s.
+  destruct (line_radius r (sum_fin n (fun i => Rabs (x i))) (fst (fst e))
+              (sum_fin_nonneg_R n _ (fun i => Rabs_pos (x i)))) as [s [hs hst]].
   refine (tr ((fun d => mhom a d x); (s; (hs, _)))).
-  intros t ht. apply (expansion_at_line f p a r e x t).
-  pose proof (Rmult_lt_compat_r (S + 1) _ _ hS1 ht) as h1.
-  assert (he : Rabs t * (S + 1) = Rabs t * S + Rabs t) by cring_paths.
-  pose proof (Rabs_pos t). linarith.
+  intros t ht. exact (expansion_at_line f p a r e x t (hst t ht)).
 Qed.

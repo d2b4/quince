@@ -45,3 +45,7 @@ is written and when to add one.
 - `linarith` builds a term that `Qed` rejects, "Illegal application", after
   `generalize t h`: `h` stays in the context with `t` in its type. `revert
   h. generalize t.` instead (2026-10-22).
+- `linarith`, "no certificate from the order hypotheses", after `left` (or
+  `apply inl`) on a goal `x ≤ y` over `R`: `Rle` is `Rlt x y + (x = y)`,
+  and the goal `left` leaves is not one `linarith` reads. `assert (h : x <
+  y) by linarith` and give `exact (inl h)` (2026-11-17).
