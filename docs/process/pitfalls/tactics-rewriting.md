@@ -135,3 +135,10 @@ is written and when to add one.
 - `nat_cring` failing on an identity of naturals written with the
   hierarchy's `+` on `nat`: it reads `+`, `*`, `S` and numerals only as
   `nat_add`, `nat_mul` (`%nat`) (2026-10-22).
+- `rewrite` failing with "Found no subterm matching" after `refine
+  (ff_hom_ind …)` or `srapply Quotient_ind_hprop; intro f`: the goal is
+  the β-redex `(fun x => P x) (class_of _ f)`, which `rewrite` does not
+  see through; `cbv beta` first. In an `Ltac` definition, a hypothesis
+  named inside a `rewrite` term (`rewrite ?(lemma f)`) is resolved when
+  the tactic is defined, not where it runs; write `rewrite ?lemma` and
+  let unification find the argument (2026-11-16).

@@ -1064,6 +1064,23 @@ of `rt_factorisation` gives `e ; m = {φ}`. Over (d2c2)'s class objects
 the image is a function of the class, so the coequalisers could be
 chosen there, not only merely.
 
+**Landed** (2026-11-16): (d5e1), as `Logic/RegularClassRegular`,
+`RegularMereTransfer` and `Categories/FullyFaithfulPullbacks`. Butz's
+pullback formula `rpb_form φ γ` and the image `∃x̄ φ°` read only the
+morphisms' formulas, so `rcls_lift2` and a one-argument `Quotient_rec`
+give them on classes. Every property (universal property, regular epi,
+monic, an equation of morphisms) is a proposition, so a proof reduces to
+representatives by `ff_surj_ind` (objects, from `rt_cls_surj`),
+`ff_hom_ind` (morphisms, from fully faithfulness) and
+`Quotient_ind_hprop`; after them the goal is a β-redex, so `cbv beta`
+before `rewrite`. In an `Ltac`, name no hypothesis inside a `rewrite`
+term: names are resolved when the tactic is defined. (d5e2) plan: the
+generic chain (`RegularGenericPower` to `RegularCompleteness`) takes
+`R : IsRegular (rt_cat T)` and tests factoring against objects of
+`rt_cat`; redo it over a regular `D` with a fully faithful `F` from
+`rt_cat` onto objects merely, test objects `F c`, then instantiate at
+`rtc_regular`.
+
 ## Incompleteness and ordinal analysis
 
 **Statements.** Kirst and Peters, "Gödel's theorem without tears:
