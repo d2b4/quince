@@ -613,6 +613,15 @@ variables.
 3. (d3) Formal substitution: lemmas 6–7. S4.
 4. (d4) The sum of a composite: lemma 8. S4.
 
+(d3) landed 2026-11-17 as `Analysis/MultiPower` (`mle`, `mone`,
+`mps_pow`, `mps_mpower`; `mconv_low`, `mps_mpower_low`; `mconv_local`,
+`mps_mpower_local`; `mps_mpower_le`, majorants at the indices `δ ≤ γ`
+only) and `Analysis/MultiSubst` (`mps_subst`, `mps_subst_trunc`,
+`mps_subst_local`, `mps_subst_le`). The map row (d4) takes the rest of
+lemmas 6 and 7: `mvar`, `mhom_mpower_sum` and `mps_subst_var`, with
+lemma 8. `mps_subst_var` needs `mone` to be a unit for `mconv` and
+`(mvar^β)_γ = [β = γ]`, neither proved yet.
+
 **Faults in the source.** None in the passages used. Gantumur gives
 (25) without proof and uses substitution without stating it; both are
 gaps this row fills, not errors.
