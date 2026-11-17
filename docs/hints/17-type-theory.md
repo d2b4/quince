@@ -11,6 +11,937 @@ Two nodes are left: dependent canonicity, the last row of gluing, and
 Glue and the universe, the last of the chain cubes, Kan fibrations,
 Glue. The landed rows' files and headers hold the routes of the rest.
 
+## Abstract rewriting (a2)
+
+No existing section; starts "Abstract rewriting". Over the landed (a),
+whose `hindley_rosen` is the two-relation case.
+
+**Statements.**
+
+- F1. Klop, Exercise 1.7 (2), printed p. 6 (PDF 10), credited there to
+  Hindley [64]: for an ARS `⟨A, (→α)α∈I⟩` in which `→α` commutes with
+  `→β` for all `α, β ∈ I`, the union `→ = ∪α∈I →α` is confluent. Klop
+  gives no proof.
+- F2. Definitions, Klop, Definition 1.1, printed p. 2 (PDF 6): (iii)
+  `α` commutes with `β` if `↠α` and `↠β` commute weakly; (vi) `→` is
+  confluent if it is self-commuting.
+
+The hypothesis covers `α = β`, so each `→α` is confluent (F2 (vi)).
+Quince's `Commute` and `IsConfluent` agree with F2: an `R`-reduct and
+an `S`-reduct of one element are joined by an `S`-reduction and an
+`R`-reduction; `IsConfluent R` is definitionally `Commute R R`
+(checked: `Example commute_self_of_confluent ... : Commute R R := h`).
+
+**Route.**
+
+1. Index the union by a type `I`: `union_family R a b := {i & R i a b}`.
+   No decidable equality on `I` is needed.
+2. Generalise `isdiamond_either_reduces`: the relation "reduces in some
+   `R i`" has the diamond property; the reduct is the one `h i j`
+   returns.
+3. Close as `hindley_rosen` does: `confluent_of_same_reduces` with
+   `confluent_of_diamond`, the two inclusions by `reduces_map` and
+   `reduces_flatten`.
+4. The existing `hindley_rosen` is the instance `I := Bool`, with
+   `commute_sym` for the off-diagonal case. Do not add a second
+   declaration of that statement ("One name, one statement",
+   `naming.md`); re-proving `hindley_rosen` from the family version is
+   optional.
+
+**Lemmas in build order** (all proved).
+
+The union of a family of relations.
+
+```coq
+Definition union_family {A I : Type} (R : I -> Relation A) : Relation A
+  := fun a b => {i : I & R i a b}.
+```
+
+If the `R i` commute pairwise, "reduces in some `R i`" has the
+diamond property (a `Local Definition` in the file).
+
+```coq
+Local Definition some_reduces : Relation A := fun a b => {i : I & reduces (R i) a b}.
+
+Lemma isdiamond_some_reduces (h : forall i j, Commute (R i) (R j))
+  : IsDiamond some_reduces.
+Proof.
+  intros a b c [i p] [j q].
+  exact ((h i j a b c p q).1; ((j; fst (h i j a b c p q).2), (i; snd (h i j a b c p q).2))).
+Defined.
+
+Example isdiamond_some_reduces_reduct (h : forall i j, Commute (R i) (R j))
+  (a b c : A) (i j : I) (p : reduces (R i) a b) (q : reduces (R j) a c)
+  : (isdiamond_some_reduces h a b c (i; p) (j; q)).1 = (h i j a b c p q).1
+  := idpath.
+```
+
+F1: pairwise commuting relations have a confluent union.
+
+```coq
+Theorem hindley_rosen_family (h : forall i j, Commute (R i) (R j))
+  : IsConfluent union_family.
+Proof.
+  refine (confluent_of_same_reduces _ _ (confluent_of_diamond (isdiamond_some_reduces h))).
+  - intros a b p. refine (reduces_flatten (reduces_map (fun u v q => _) p)).
+    destruct q as [i q]. exact (reduces_map (fun _ _ r => (i; r)) q).
+  - intros a b p. refine (reduces_map (fun u v s => _) p).
+    destruct s as [i r]. exact (i; reduces_step (R := R i) r).
+Defined.
+```
+
+Commuting is symmetric.
+
+```coq
+Lemma commute_sym {A : Type} {R S : Relation A} (h : Commute R S) : Commute S R.
+Proof.
+  intros a b c p q. destruct (h a c b q p) as [d [pc pb]]. exact (d; (pb, pc)).
+Defined.
+```
+
+**Already in Quince.** `RewritingDiamond`: `Commute`, `union_rel`,
+`IsDiamond`, `isdiamond_either_reduces`, `hindley_rosen`,
+`confluent_of_diamond`, `confluent_of_same_reduces`; `Rewriting`:
+`IsConfluent`, `reduces_map`, `reduces_flatten`, `reduces_step`.
+
+**Obstacles.** `reduces_step r` in `(i; reduces_step r)` fails with
+"has type `{x : _ & reduces ?R ?a x}`": the relation is not inferred
+through the sigma. Give it by name, `reduces_step (R := R i) r`
+(`pitfalls.md`, Other tactics: arguments, names and unification, the
+entry on implicit arguments not inferred through a definition).
+
+**Split.** None; one file of the four lemmas above.
+
+**Faults in the source.** Exercise 1.7 (2) prints "(Hindley [64 )",
+with the closing bracket missing. Harmless.
+
+**Checked against.** Klop, CWI Note CS-N8701, pp. 2, 6 (rendered pages).
+Printed pages equal the PDF's except Klop's (PDF − 4) and Jacobs's (PDF −
+19). CCD is Castellan, Clairambault and Dybjer, arXiv 1904.00827v2; AHS is
+Altenkirch, Hofmann and Streicher, CTCS 1995. The Quince declarations named
+were found by `git grep` at `a2c0a23c`; the statements typecheck at
+`f34319d0`, with their proofs `Admitted` unless a proof is shown, in a
+scratch file outside the repository.
+
+## Syntax with binding (c4)
+
+No existing section; starts "Syntax with binding". Over (c2), and
+(c3d)'s `relmonad_skewmonoid_equiv`.
+
+**Statements.**
+
+- F1. Altenkirch, Chapman and Uustalu, Proposition 2.3 (2), p. 5: a
+  monad morphism `σ` between monads `T`, `T'` on `C` restricts to a
+  relative monad morphism `σ♭` between `T♭`, `T'♭` on `J`, with
+  `σ♭_X = σ_{J X}`.
+- F2. Proposition 2.3 (3), p. 5: `(−)♭` is a functor from `Mon(C)` to
+  `RMon(J)`. The paper adds that the laws "follow immediately" from
+  the monad and monad-morphism laws.
+- F3. Theorem 3.5, pp. 17–18, assuming `Lan_J` exists: (1) a morphism of
+  relative monads is a morphism of the corresponding skew monoids;
+  (2) conversely; (3) the correspondence is an isomorphism of the
+  categories of relative monads on `J` and of skew monoids in
+  `([J, C], J, ·^J, λ, ρ, α)`. Proof on p. 18: (1) by a ten-line
+  calculation; (2) and (3) one sentence each.
+
+**Route.**
+
+1. Monad morphisms are absent from Quince. Define `IsMonadMor` (unit
+   and multiplication laws, diagrammatic composition) and `MonadMor` as
+   a sigma over `NatTrans`, as `RelMonadMor` is.
+2. Derive the Kleisli form `monadmor_bind` from the multiplication law
+   and naturality (`bind T k = fmor T k ; μ`).
+3. `monadmor_restrict` is then definitional: the restricted unit law is
+   the unit law at `J c`, and the restricted Kleisli law is
+   `monadmor_bind`. Checked: the definition below typechecks with no
+   proof obligations.
+4. Identity, composition and `monad_precategory` (Funext, for the
+   path of sigma pairs); then `monad_restrict_functor`, whose laws hold
+   on components by `idpath`.
+5. Theorem 3.5: build `relmonadmor_skewmonoidmor` by F3 (1)'s
+   calculation, using the `Lan_J` laws of `LanSkewMonoidal`; its inverse
+   by F3 (2); the functor; then a `Catiso` whose object part is
+   `relmonad_skewmonoid_equiv` and whose hom part is the bijection of
+   the two morphism maps.
+
+**Lemmas in build order.**
+
+A monad morphism: a natural transformation preserving unit and
+multiplication.
+
+```coq
+Definition IsMonadMor (T T' : Monad C) (σ : NatTrans T T') : Type
+  := (forall c : C, cat_comp (monad_unit T c) (σ c) = monad_unit T' c)
+     * (forall c : C, cat_comp (monad_mult T c) (σ c)
+          = cat_comp (cat_comp (fmor T (σ c)) (σ (T' c))) (monad_mult T' c)).
+
+Definition MonadMor (T T' : Monad C) : Type := {σ : NatTrans T T' & IsMonadMor T T' σ}.
+```
+
+`σ ∘ k* = (σ ∘ k)'* ∘ σ`, in diagrammatic order.
+
+```coq
+Lemma monadmor_bind {T T' : Monad C} (σ : MonadMor T T') {a b : C} (k : hom a (T b))
+  : cat_comp (σ.1 a) (bind T' (cat_comp k (σ.1 b))) = cat_comp (bind T k) (σ.1 b).
+Admitted.
+```
+
+`Mon(C)`.
+
+```coq
+Definition monadmor_id (T : Monad C) : MonadMor T T.
+Admitted.
+
+Definition monadmor_comp {T T' T'' : Monad C} (σ : MonadMor T T') (τ : MonadMor T' T'')
+  : MonadMor T T''.
+Admitted.
+
+Definition monad_precategory `{Funext} : PreCategory.
+Admitted.
+```
+
+F1: `σ♭_c = σ_{J c}`, in section `Context {C D : PreCategory} (J : Functor C D)`.
+
+```coq
+Definition monadmor_restrict {T T' : Monad D} (σ : MonadMor T T')
+  : RelMonadMor (monad_restrict J T) (monad_restrict J T')
+  := (fun c => σ.1 (J c); (fun c => fst σ.2 (J c), fun c d k => monadmor_bind σ k)).
+
+Example monadmor_restrict_component {T T' : Monad D} (σ : MonadMor T T') (c : C)
+  : (monadmor_restrict σ).1 c = σ.1 (J c)
+  := idpath.
+```
+
+F2.
+
+```coq
+Definition monad_restrict_functor `{Funext}
+  : Functor (@monad_precategory D _) (@relmonad_precategory C D J _).
+Admitted.
+```
+
+F3, in section `Context `{fs : Funext} {A C : PreCategory} (J : Functor A C)
+(L : forall F : Functor A C, PointwiseLan J F)`, with
+`Local Notation V := (lan_skewmonoidal J L)`.
+
+```coq
+Definition relmonadmor_skewmonoidmor {T T' : RelMonad J} (α : RelMonadMor T T')
+  : SkewMonoidMor V (relmonad_skewmonoid J L T) (relmonad_skewmonoid J L T').
+Admitted.
+
+Definition skewmonoidmor_relmonadmor {T T' : RelMonad J}
+  (f : SkewMonoidMor V (relmonad_skewmonoid J L T) (relmonad_skewmonoid J L T'))
+  : RelMonadMor T T'.
+Admitted.
+
+Definition relmonad_skewmonoid_functor
+  : Functor (@relmonad_precategory A C J _) (skewmonoid_precategory V).
+Admitted.
+
+Theorem relmonad_skewmonoid_catiso
+  : Catiso (@relmonad_precategory A C J _) (skewmonoid_precategory V).
+Admitted.
+```
+
+**Already in Quince.** `Categories/Monad` (`Monad`), `RelativeMonad`
+(`RelMonad`, `monad_restrict`, Proposition 2.3 (1)),
+`RelativeMonadMor` (`IsRelMonadMor`, `RelMonadMor`,
+`relmonad_precategory`), `SkewMonoid` (`SkewMonoid`, `SkewMonoidMor`,
+`skewmonoid_precategory`), `LanSkewMonoidal` (`lan_skewmonoidal`),
+`PointwiseLan`, `RelativeSkewMonoid` (`relmonad_skewmonoid`,
+`skewmonoid_relmonad`), `RelativeSkewEquiv`
+(`relmonad_skewmonoid_equiv`), `CategoryIso` (`Catiso`). The header of
+`RelativeSkewMonoid` says Theorem 3.5 was not ported.
+
+**Obstacles.** `relmonad_precategory` takes `J` implicitly and a
+`Funext` instance; write `@relmonad_precategory C D J _`. A definition
+closed by `Admitted` must not carry a `:=` body: write the type, then
+`Admitted.`
+
+**Split.**
+
+- (x1) `IsMonadMor`, `MonadMor`, `monadmor_bind`, `monadmor_id`,
+  `monadmor_comp`, `monad_precategory`, `monadmor_restrict`,
+  `monad_restrict_functor`: Proposition 2.3 (2), (3), p. 5.
+- (x2) `relmonadmor_skewmonoidmor`, `skewmonoidmor_relmonadmor`,
+  `relmonad_skewmonoid_functor`, `relmonad_skewmonoid_catiso`: Theorem
+  3.5, pp. 17–18.
+
+**Faults in the source.** Theorem 3.5 (1), p. 17, names the target skew
+monoid "(T, η′, μ′)"; it should be `(T′, η′, μ′)`. Theorem 3.5 (2),
+p. 18, names the target relative monad "(T, η′, (−)*′)"; it should be
+`(T′, η′, (−)*′)`. Both checked on renders.
+
+**Checked against.** Altenkirch, Chapman and Uustalu, arXiv 1412.7148v2, pp.
+5, 17–18 (rendered pages). Printed pages equal the PDF's except Klop's (PDF
+− 4) and Jacobs's (PDF − 19). CCD is Castellan, Clairambault and Dybjer,
+arXiv 1904.00827v2; AHS is Altenkirch, Hofmann and Streicher, CTCS 1995. The
+Quince declarations named were found by `git grep` at `a2c0a23c`; the
+statements typecheck at `f34319d0`, with their proofs `Admitted` unless a
+proof is shown, in a scratch file outside the repository.
+
+## Models of dependent type theory (c5)
+
+No existing section; starts "Models of dependent type theory". Over
+(c3).
+
+**Statements.**
+
+- F1. Jacobs (1999), section 10.4, p. 614 (PDF 633), example (ii): for
+  `B` with Cartesian products, the simple comprehension category
+  `s(B) → B→`, sending `(I, X)` to the projection `I × X → I`.
+  "In this example there is no real type dependency."
+- F2. The same page, example (iii): for `B` with pullbacks, the
+  subobject comprehension category `Sub(B) → B→`, taking a subobject to
+  a representing arrow.
+- F3. Definition of `s(B)`: Jacobs, section 1.3, pp. 40–41; Definition
+  1.3.1, p. 41 (PDF 60). A morphism `(I, X) → (J, Y)` is a pair
+  `(u, f)` with `u : I → J`, `f : I × X → Y`; composite of `(u, f)` and
+  `(v, g)` is `(v ∘ u, g ∘ ⟨u ∘ π, f⟩)`; identity `(id_I, π′)`; the
+  Cartesian lift of `u : I → J` at `(J, Y)` is `(u, π′)`.
+- F4. Comprehension categories: Definition 10.4.2, p. 613 (PDF 632);
+  the examples first appear in section 9.3, Theorem 9.3.4, p. 539, and
+  Example 9.3.6 (i), (iii), pp. 541–542 (text layer only). Section 9.3
+  states (iii) for "B with finite limits", p. 614 for "B with
+  pullbacks".
+
+The p. 614 heading reads "important examples of (full) comprehension
+categories"; both examples are full. Fullness is not part of the row,
+but is cheap and is included below.
+
+**Route.**
+
+1. Simple: objects `B * B`, morphisms as F3, composition in Quince's
+   diagrammatic order. Prove the category laws with the `bp_pair`
+   laws of `BinProduct`.
+2. The projection `fst` is a functor with identity and composition
+   laws by `idpath` (checked).
+3. Cleaving: the lift of `u` at `(J, Y)` is `(u, bp_pr2)`. Its
+   cartesian factorisation of `(w, g)` over `v` with `v ; u = w` is
+   `(v, g)`.
+4. Comprehension: `(I, X) ↦ I × X`, its projection `bp_pr1`; a morphism
+   `(u, f)` goes to `⟨π₁ ; u, f⟩`. For `cm_pullback`, compare an
+   arbitrary cartesian morphism with the chosen lift by
+   `cartesian_lift_iso`; the lift's square `I × Y → J × Y` over
+   `I → J` is a pullback; transport along the isomorphism. Lemmas:
+   `iscartesian_iso`, `iscartesian_comp`.
+5. Fullness: a square `(h, u)` from `I × X → I` to `J × Y → J` is the
+   image of `(u, h ; π₂)`, since `h = ⟨π₁ ; u, h ; π₂⟩`.
+6. Subobject: departure. Quince keeps subobjects as monics (as
+   `Logic/Subobject` does), so the total category is the full
+   subcategory of the arrow category on monics, and the functor is
+   the codomain. Taking isomorphism classes would need a choice of
+   representative for "a representing arrow". The cleaving is by
+   pullback, monic by `ismonic_pullback`; cartesian morphisms are
+   pullbacks by `pullback_iscartesian`, through
+   `full_subcategory_pr1`; the comprehension is the inclusion into
+   `arrow_category`, so it is full.
+
+**Lemmas in build order**, in a section
+`Context {B : PreCategory} (PS : BinProducts B)` with
+`Local Notation prod I X := (bp_ob (PS I X))`.
+
+The hom-sets, identity and composite of `s(B)` (F3).
+
+```coq
+Definition simple_hom (s t : B * B) : Type
+  := hom (fst s) (fst t) * hom (prod (fst s) (snd s)) (snd t).
+
+Definition simple_id (s : B * B) : simple_hom s s
+  := (cat_id (fst s), bp_pr2 (PS (fst s) (snd s))).
+
+Definition simple_comp {s t r : B * B} (m : simple_hom s t) (n : simple_hom t r)
+  : simple_hom s r
+  := (cat_comp (fst m) (fst n),
+      cat_comp (bp_pair (PS (fst t) (snd t)) (cat_comp (bp_pr1 _) (fst m)) (snd m)) (snd n)).
+
+Lemma isprecategory_simple
+  : @IsPreCategory (B * B) simple_hom simple_id (@simple_comp).
+Admitted.
+
+Definition simple_precategory : PreCategory
+  := Build_PreCategory (B * B) simple_hom simple_id (@simple_comp) isprecategory_simple.
+```
+
+The simple fibration `(I, X) ↦ I` and its cleaving.
+
+```coq
+Definition simple_fib : Functor simple_precategory B
+  := Build_Functor simple_precategory B fst (fun s t m => fst m)
+       (fun s => idpath) (fun s t r m n => idpath).
+
+Example simple_fib_fmor {s t : simple_precategory} (m : hom s t) : fmor simple_fib m = fst m
+  := idpath.
+
+Definition simple_cleaving : Cleaving simple_fib.
+Admitted.
+```
+
+F1: comprehension `(I, X) ↦ (π₁ : I × X → I)`.
+
+```coq
+Definition simple_compmor
+  : CompMor simple_fib (fun s => prod (fst s) (snd s)) (fun s => bp_pr1 (PS (fst s) (snd s))).
+Admitted.
+
+Definition simple_comprehension_str : ComprehensionStr simple_fib
+  := @Build_ComprehensionStr _ _ simple_fib _ _ simple_compmor.
+
+Definition simple_comprehension_cat : ComprehensionCat B
+  := Build_ComprehensionCat B simple_precategory simple_fib simple_cleaving
+       simple_comprehension_str.
+
+Example simple_comprehension_ext (I X : B)
+  : cs_ext (cc_str simple_comprehension_cat) ((I, X) : simple_precategory) = prod I X
+  := idpath.
+
+Lemma isfull_simple_comprehension_cat : IsFullComprehension simple_comprehension_cat.
+Admitted.
+```
+
+F2, with monics for subobjects (section `Context {B : PreCategory}`, then
+the pullback hypothesis).
+
+```coq
+Definition mono_precategory : PreCategory
+  := full_subcategory (arrow_category B) (fun e => IsMonic e.2.2).
+
+Definition mono_cod : Functor mono_precategory B
+  := functor_compose (full_subcategory_pr1 (arrow_category B) _) codomain_functor.
+
+Example mono_cod_fobj (e : mono_precategory) : mono_cod e = e.1.2.1 := idpath.
+
+Context (pb : forall (a b c : B) (f : hom a c) (g : hom b c),
+           {P : B & {p₁ : hom P a & {p₂ : hom P b & IsPullback f g p₁ p₂}}}).
+
+Definition mono_cleaving : Cleaving mono_cod.
+Admitted.
+
+Definition mono_compmor : CompMor mono_cod (fun e => e.1.1) (fun e => e.1.2.2).
+Admitted.
+
+Definition mono_comprehension_cat : ComprehensionCat B
+  := Build_ComprehensionCat B mono_precategory mono_cod mono_cleaving
+       (@Build_ComprehensionStr _ _ mono_cod _ _ mono_compmor).
+
+Lemma isfull_mono_comprehension_cat : IsFullComprehension mono_comprehension_cat.
+Admitted.
+```
+
+**Already in Quince.** `TypeTheory/ComprehensionCat` (`CompMor`,
+`ComprehensionStr`, `ComprehensionCat`, `IsFullComprehension`,
+`codomain_comprehension_cat`, `isfull_codomain_comprehension_cat`, the
+model for step 6); `Categories/Fibration` (`Cleaving`,
+`CartesianLift`); `CartesianMorphism` (`IsCartesian`,
+`cartesian_lift_iso`, `iscartesian_comp`, `iscartesian_iso`);
+`CodomainFibration` (`codomain_functor`, `iscartesian_pullback`,
+`pullback_iscartesian`); `Equalizer` (`IsPullback`); `LimitMonic`
+(`ismonic_pullback`); `SigmaCategory` (`full_subcategory`,
+`full_subcategory_pr1`); `Comma` (`arrow_category`); `BinProduct`,
+`Exponential` (`BinProducts`).
+
+**Obstacles.** `Build_ComprehensionStr _ _ simple_fib` misreads its
+arguments; use `@Build_ComprehensionStr _ _ simple_fib _ _ m`.
+`CwFSimple` already uses `simple_tm`, `simple_cwf`; the `simple_*` names
+above do not clash (checked by `git grep -w`), but a file prefix such as
+`sfib_` would keep them apart.
+
+**Split.**
+
+- (x1) the simple comprehension category, F1, F3: `simple_hom` …
+  `isfull_simple_comprehension_cat`, Jacobs pp. 40–41, 614.
+- (x2) the subobject one, F2: `mono_precategory` …
+  `isfull_mono_comprehension_cat`, Jacobs p. 614.
+
+**Faults in the source.** None. (Sections 9.3 and 10.4 state the
+hypothesis of (iii) differently, finite limits and pullbacks; only
+pullbacks are used.)
+
+**Checked against.** Jacobs, *Categorical Logic and Type Theory*, pp. 41,
+614 (rendered pages), pp. 539, 541–542, 613 (page text). Printed pages equal
+the PDF's except Klop's (PDF − 4) and Jacobs's (PDF − 19). CCD is Castellan,
+Clairambault and Dybjer, arXiv 1904.00827v2; AHS is Altenkirch, Hofmann and
+Streicher, CTCS 1995. The Quince declarations named were found by `git grep`
+at `a2c0a23c`; the statements typecheck at `f34319d0`, with their proofs
+`Admitted` unless a proof is shown, in a scratch file outside the
+repository.
+
+## Models of dependent type theory (d1b3)
+
+Continues the "Models of dependent type theory" section begun above.
+A short hint: the source's proof is one sentence a session can follow,
+and the proof below closes it.
+
+- Locator: CCD, p. 36, the paragraph after Definition 26: "It follows by
+  induction on the length of a context that a *contextual* cwf with an
+  ℕ₁-structure and a Σ-structure is democratic." (checked on the render;
+  italics and the subscript as typeset there). Democracy: Definition 3, p. 9.
+- Gap: needs (e3a3)'s `Contextual` and `contextual_ctx_ind`. Blocked on
+  (e3a3) only.
+- Starting declarations: `unit_ctx_rep` (`CwFDemocratic`), `ctx_rep_ext`
+  (`CwFSigmaExt`), `CtxRep`, `Democratic`.
+
+```coq
+Theorem democratic_contextual `{Funext} {C : PreCategory} (M : CwF C) (L : Contextual M)
+  (N : UnitStr M) (S : SigmaStr M)
+  : Democratic M.
+Proof.
+  exact (contextual_ctx_ind M L (CtxRep M) (unit_ctx_rep M N)
+           (fun Δ A r => ctx_rep_ext M S r A)).
+Defined.
+```
+
+Typechecked against the statement of
+`contextual_ctx_ind` given under (e3a3).
+
+**Checked against.** CCD, pp. 9, 36 (rendered pages). Printed pages equal
+the PDF's except Klop's (PDF − 4) and Jacobs's (PDF − 19). CCD is Castellan,
+Clairambault and Dybjer, arXiv 1904.00827v2; AHS is Altenkirch, Hofmann and
+Streicher, CTCS 1995. The Quince declarations named were found by `git grep`
+at `a2c0a23c`; the statements typecheck at `f34319d0`, with their proofs
+`Admitted` unless a proof is shown, in a scratch file outside the
+repository.
+
+## Models of dependent type theory (d7)
+
+Continues the "Models of dependent type theory" section. Over (d5).
+
+**Statements.**
+
+- F1. Hofmann (1997), section 2.1.3, p. 9: rules N-F, N-I-0, N-I-S
+  (formation, `0`, `Suc(M)`), N-E (the recursor
+  `R^N_{[n:N]σ}(H_z, [n:N, x:σ]H_s, M) : σ[M/n]` from
+  `Γ, n:N ⊢ σ type`, `H_z : σ[0/n]`, `Γ, n:N, x:σ ⊢ H_s : σ[Suc(n)/n]`),
+  N-C-0 and N-C-S (its two equations).
+- F2. Section 2.1.6, p. 13, rule U-N: `Γ ⊢ N̂ : U`, with term formers
+  witnessing that `El(N̂)` behaves like `N`, or instead the equality
+  `El(N̂) = N` "if the type theory already contains natural numbers".
+- F3. Exercise E3.25, p. 37: define what it means for a model to
+  support natural numbers; the set-theoretic model does with
+  `N = ω` (text layer).
+- F4. Section 4.2, p. 46, last paragraph: "We remark without proof that
+  K̂ supports natural numbers and other inductive types" (render; the
+  line break in "sup-ports" removed).
+
+**Route.**
+
+1. `NatData`: `N`, `0`, `Suc`, stable under substitution, in the style
+   of `UnitStr` (paths, transports along `nat_ty_subst`).
+2. The substitution `⟨p, Suc(q)⟩ : Γ.N → Γ.N` (`nat_suc_sub`), and the
+   equation `nat_suc_sub_inst` that turns `H_s[⟨⟨id, m⟩, r⟩]` into a
+   term of `σ[Suc(m)/n]`. Prove it from `cwf_pair`'s laws
+   (`cwf_ext_mor_pair`) and `nat_suc_subst`.
+3. `NatElim`: N-E, N-C-0, N-C-S, with `H_s` a term in
+   `Γ.N.σ` of type `σ[p ; ⟨p, Suc(q)⟩]`.
+4. `UnivNat` as `UnivUnit`, taking Hofmann's equality form of U-N.
+   Departure: the alternative with `0̂`, `Ŝuc`, `R̂^N` is not taken.
+5. Presheaf model (F4): over `psh_cwf U El K`, given a code `nc : U` and
+   `El nc ≃ nat`, take `N` the constant presheaf `codepsh_const _ nc`.
+   `0` and `Suc` are pointwise; the recursor at stage `I` and `γ` is
+   recursion on the value of `m` there. Naturality holds because `N`'s
+   restriction maps are identities. Departure: Quince's presheaf model
+   is over codes, so `nat` enters as a code with a hypothesis; Hofmann
+   works with all presheaves of sets.
+
+**Lemmas in build order**, in a section
+`Context `{Funext} {C : PreCategory} (M : CwF C)` with `Ty`, `Tm` the
+local notations of `CwFUnit`.
+
+F1, formation and introduction, stable under substitution.
+
+```coq
+Record NatData := {
+  nat_ty : forall Γ : C, Ty Γ ;
+  nat_ty_subst : forall (Γ Δ : C) (s : hom Δ Γ), ty_subst Ty s (nat_ty Γ) = nat_ty Δ ;
+  nat_zero : forall Γ : C, Tm (Γ; nat_ty Γ) ;
+  nat_suc : forall Γ : C, Tm (Γ; nat_ty Γ) -> Tm (Γ; nat_ty Γ) ;
+  nat_zero_subst : forall (Γ Δ : C) (s : hom Δ Γ),
+    transport (fun B => Tm (Δ; B)) (nat_ty_subst Γ Δ s) (tm_subst Ty Tm s (nat_zero Γ))
+    = nat_zero Δ ;
+  nat_suc_subst : forall (Γ Δ : C) (s : hom Δ Γ) (m : Tm (Γ; nat_ty Γ)),
+    transport (fun B => Tm (Δ; B)) (nat_ty_subst Γ Δ s) (tm_subst Ty Tm s (nat_suc Γ m))
+    = nat_suc Δ (transport (fun B => Tm (Δ; B)) (nat_ty_subst Γ Δ s) (tm_subst Ty Tm s m)) }.
+```
+
+`q : N` in `Γ.N`, and `⟨p, Suc(q)⟩` (with `Context (Nd : NatData)`).
+
+```coq
+Definition nat_var (Γ : C) : Tm (cwf_ext M Γ (nat_ty Nd Γ); nat_ty Nd (cwf_ext M Γ (nat_ty Nd Γ)))
+  := transport (fun B => Tm (_; B)) (nat_ty_subst Nd _ _ (cwf_p M Γ (nat_ty Nd Γ)))
+       (cwf_q M Γ (nat_ty Nd Γ)).
+
+Definition nat_suc_sub (Γ : C) : hom (cwf_ext M Γ (nat_ty Nd Γ)) (cwf_ext M Γ (nat_ty Nd Γ))
+  := cwf_pair M (cwf_p M Γ (nat_ty Nd Γ))
+       (transport (fun B => Tm (_; B)) (nat_ty_subst Nd _ _ (cwf_p M Γ (nat_ty Nd Γ)))^
+          (nat_suc Nd _ (nat_var Γ))).
+```
+
+`⟨⟨id, m⟩, r⟩`, then `p`, then `⟨p, Suc(q)⟩`, is `⟨id, Suc(m)⟩`.
+
+```coq
+Lemma nat_suc_sub_inst {Γ : C} (P : Ty (cwf_ext M Γ (nat_ty Nd Γ))) (m : Tm (Γ; nat_ty Nd Γ))
+  (r : Tm (Γ; ty_subst Ty (cwf_inst M m) P))
+  : cat_comp (cwf_pair M (cwf_inst M m) r) (cat_comp (cwf_p M _ P) (nat_suc_sub Γ))
+    = cwf_inst M (nat_suc Nd Γ m).
+Admitted.
+```
+
+F1, elimination and computation.
+
+```coq
+Record NatElim := {
+  nat_elim : forall (Γ : C) (P : Ty (cwf_ext M Γ (nat_ty Nd Γ)))
+    (z : Tm (Γ; ty_subst Ty (cwf_inst M (nat_zero Nd Γ)) P))
+    (h : Tm (cwf_ext M _ P; ty_subst Ty (cat_comp (cwf_p M _ P) (nat_suc_sub Γ)) P))
+    (m : Tm (Γ; nat_ty Nd Γ)),
+    Tm (Γ; ty_subst Ty (cwf_inst M m) P) ;
+  nat_elim_zero : forall Γ P z h, nat_elim Γ P z h (nat_zero Nd Γ) = z ;
+  nat_elim_suc : forall Γ P z h m,
+    transport (fun B => Tm (Γ; B))
+      ((ty_subst_comp Ty (cwf_pair M (cwf_inst M m) (nat_elim Γ P z h m))
+          (cat_comp (cwf_p M _ P) (nat_suc_sub Γ)) P)^
+       @ ap (fun s => ty_subst Ty s P) (nat_suc_sub_inst P m (nat_elim Γ P z h m)))
+      (tm_subst Ty Tm (cwf_pair M (cwf_inst M m) (nat_elim Γ P z h m)) h)
+    = nat_elim Γ P z h (nat_suc Nd Γ m) }.
+```
+
+F2, the code `N̂` with `El(N̂) = N`.
+
+```coq
+Record UnivNat (V : UnivStr M) := {
+  univ_nat_code : forall Γ : C, Tm (Γ; univ_ty V Γ) ;
+  univ_nat_el : forall Γ : C, univ_el V (univ_nat_code Γ) = nat_ty Nd Γ ;
+  univ_nat_subst : forall (Γ Δ : C) (s : hom Δ Γ),
+    univ_subst V s (univ_nat_code Γ) = univ_nat_code Δ }.
+```
+
+F4, in section `Context `{Funext} (U : HSet) (El : U -> HSet)
+(K : PreCategory) (nc : U) (El_nc : El nc <~> nat)`.
+
+```coq
+Definition psh_nat_data : NatData (psh_cwf U El K).
+Admitted.
+
+Definition psh_nat_elim : NatElim (psh_cwf U El K) psh_nat_data.
+Admitted.
+```
+
+**Already in Quince.** `CwFUnit` (`UnitStr`, the pattern for
+`NatData`), `CwFUniverse` (`UnivStr`, `UnivUnit`, `univ_subst`),
+`CwFWeaken` (`cwf_inst`), `CwF` (`cwf_pair`), `PresheafTypes`
+(`CodePsh`, `codepsh_const`), `PresheafCwF` (`psh_cwf`). No natural
+numbers in a cwf exist at `f34319d0`.
+
+**Obstacles.** The first statement of `nat_suc_sub_inst` composed
+`cwf_inst M r` with `p`; `r` lives over `Γ`, not over `Γ.N.σ`, and the
+build failed with a type mismatch at `cat_comp`. The substitution
+into `Γ.N.σ` is `cwf_pair M (cwf_inst M m) r`. No pitfalls entry
+applies.
+
+**Split.**
+
+- (x1) `NatData`, `nat_var`, `nat_suc_sub`, `nat_suc_sub_inst`,
+  `NatElim`: F1, p. 9, with F3, p. 37.
+- (x2) `UnivNat`: F2, p. 13.
+- (x3) `psh_nat_data`, `psh_nat_elim`: F4, p. 46.
+
+`NatElim` has no law that `nat_elim` commutes with substitution. A model
+of the syntax with `N` needs it; Hofmann's rules leave it implicit. It
+is a gap in this hint, to be added to (x1) as a field `nat_elim_subst`
+over `cwf_weaken` if a later row needs initiality.
+
+**Faults in the source.** p. 9 derives `n̄ + m̄ = m+n` "by m-fold
+application of rule N-C-S followed by N-C-Z"; the rule is named N-C-0
+above it. Harmless.
+
+**Checked against.** Hofmann, "Syntax and semantics of dependent types", pp.
+9, 13, 46 (rendered pages), p. 37 (page text). Printed pages equal the PDF's
+except Klop's (PDF − 4) and Jacobs's (PDF − 19). CCD is Castellan,
+Clairambault and Dybjer, arXiv 1904.00827v2; AHS is Altenkirch, Hofmann and
+Streicher, CTCS 1995. The Quince declarations named were found by `git grep`
+at `a2c0a23c`; the statements typecheck at `f34319d0`, with their proofs
+`Admitted` unless a proof is shown, in a scratch file outside the
+repository.
+
+## Models of dependent type theory (e3a3)
+
+Continues the "Models of dependent type theory" section. Over (e3a).
+
+**Statements.**
+
+- F1. CCD, Definition 2 (Contextuality), p. 8: a cwf is contextual iff
+  there is a length function `l : C₀ → ℕ` with `l(Γ) = 0` iff `Γ = 1`,
+  and `l(Γ) = n+1` iff there are unique `Δ ∈ C₀` and `A ∈ Ty(Δ)` with
+  `Γ = Δ · A`, and `l(Δ) = n`.
+- F2. P. 12, after Construction 2: "This initial ucwf is contextual."
+  No proof.
+- F3. P. 18, after Proposition 4: "Just as for ucwfs, the free scwf
+  over a set B is contextual." No proof.
+
+F1 can be read with "and `l(Δ) = n`" inside or outside the uniqueness.
+This hint reads it outside: the decomposition is unique, and its `Δ`
+has length `n`. Either reading gives the induction principle below.
+Neither gives `l(Δ · A) = l(Δ) + 1` without `1 ≠ Δ · A`.
+
+**Route.**
+
+1. `IsContextual l` as a product of two logical equivalences, with
+   uniqueness as `Contr` of the decompositions; `Contextual` the sigma
+   over `l`. Departure: the length function is structure, not merely
+   existing, so that induction can compute.
+2. `contextual_ctx_ind`: strong induction on `l Γ`; at `S n`, take the
+   centre of the `Contr` and transport along `Γ = Δ · A`.
+3. Renamings: `renaming_cwf` has contexts `nat` and `cwf_ext n A =
+   S n` (Construction 2); length the identity; uniqueness of `(Δ, A)`
+   from injectivity of `S` and the unit type of types.
+4. Free scwf: contexts `list B`, `cwf_ext Γ A = cons A Γ`, length
+   `length`; uniqueness from injectivity of `cons`.
+
+**Lemmas in build order**, in a section
+`Context `{Funext} {C : PreCategory} (M : CwF C)`.
+
+F1.
+
+```coq
+Definition IsContextual (l : C -> nat) : Type
+  := (forall Γ : C, (l Γ = 0%nat) <-> (Γ = cwf_empty M))
+     * (forall (Γ : C) (n : nat),
+          (l Γ = S n)
+          <-> {c : Contr {Δ : C & {A : cwf_ty M Δ & Γ = cwf_ext M Δ A}}
+               & l (@center _ c).1 = n}).
+
+Definition Contextual : Type := {l : C -> nat & IsContextual l}.
+```
+
+Induction on contexts.
+
+```coq
+Definition contextual_ctx_ind (L : Contextual) (P : C -> Type)
+  (p0 : P (cwf_empty M)) (pS : forall (Δ : C) (A : cwf_ty M Δ), P Δ -> P (cwf_ext M Δ A))
+  : forall Γ : C, P Γ.
+Admitted.
+```
+
+F2.
+
+```coq
+Lemma iscontextual_renaming `{Funext} : IsContextual renaming_cwf (fun n : nat => n).
+Admitted.
+
+Definition contextual_renaming `{Funext} : Contextual renaming_cwf
+  := ((fun n : nat => n); iscontextual_renaming).
+
+Example contextual_renaming_length `{Funext} : contextual_renaming.1 3%nat = 3%nat := idpath.
+```
+
+F3 (needs `From Quince.Hierarchy Require Import List` for `length`).
+
+```coq
+Lemma iscontextual_free_scwf `{Funext} (B : HSet)
+  : IsContextual (free_scwf B) (fun Γ : list B => length Γ).
+Admitted.
+
+Example free_scwf_ext_length `{Funext} (B : HSet) (Γ : list B) (A : B)
+  : length (cwf_ext (free_scwf B) Γ A) = S (length Γ)
+  := idpath.
+```
+
+**Already in Quince.** `CwFRenaming` (`renaming_cwf`), `FreeSCwF`
+(`free_scwf`, `fvar`), `CwF`.
+
+**Obstacles.** "The reference list was not found" without
+`From Quince.Hierarchy Require Import List`. No pitfalls entry applies.
+
+**Split.**
+
+- (x1) `IsContextual`, `Contextual`, `contextual_ctx_ind`: Definition
+  2, p. 8.
+- (x2) `iscontextual_renaming`, `contextual_renaming`: p. 12.
+- (x3) `iscontextual_free_scwf`: p. 18.
+
+**Faults in the source.** None; F1's reading is ambiguous, as above.
+
+**Checked against.** CCD, pp. 8, 12, 18 (rendered pages). Printed pages
+equal the PDF's except Klop's (PDF − 4) and Jacobs's (PDF − 19). CCD is
+Castellan, Clairambault and Dybjer, arXiv 1904.00827v2; AHS is Altenkirch,
+Hofmann and Streicher, CTCS 1995. The Quince declarations named were found
+by `git grep` at `a2c0a23c`; the statements typecheck at `f34319d0`, with
+their proofs `Admitted` unless a proof is shown, in a scratch file outside
+the repository.
+
+## Models of dependent type theory (e3b2c)
+
+Continues the "Models of dependent type theory" section. Over (e3b2b1).
+Blocked; the pieces below are the parts that stand alone.
+
+**Statements.**
+
+- F1. CCD, Theorem 5, p. 27: the categories CCCs and
+  `Scwf^{N₁,×,⇒}_ctx` are equivalent. The latter has small contextual
+  scwfs with `N₁`-, `×`- and `⇒`-structures as objects and, as
+  morphisms, strict cwf-morphisms preserving the structure on the nose
+  (p. 27). Proof: "Straightforward extension of Theorem 3".
+- F2. Theorem 3, p. 23: the functors `C` and `L` form an equivalence
+  between cartesian categories and `Scwf^{N₁,×}_ctx` (text layer).
+- F3. Definition 15, p. 22: `L(C)` (text layer). Lemma 1, p. 21: the
+  closed types and terms of an scwf with `N₁` and `×` form a cartesian
+  category.
+- F4. Definitions 21, 22, p. 26, and Remark 8, p. 27: cartesian closed
+  categories with structure, and `⇒`-structures.
+
+**Route.**
+
+1. `C(M)` of an scwf with `N₁`, `×`, `⇒` is cartesian closed: the
+   exponential of `A`, `B` is `A ⇒ B`, by Remark 8's
+   `Tm(− · A, B) ≅ Tm(−, A ⇒ B)` at the empty context.
+2. `L(C)` of a cartesian closed `C` has a `⇒`-structure: `A ⇒ B` the
+   exponential, `λ` its transpose through `Π[Γ] × A`.
+3. `C(L(C)) ≅ C`. Departure: Quince's `ListContexts` sets
+   `Π[A] = 1 × A`, so the source's equality is an isomorphism of
+   precategories here.
+4. Blocked: the categories CCCs and `Scwf^{N₁,×,⇒}_ctx`, the functors on
+   morphisms, `L(C(M)) ≅ M` for contextual `M` (by (e3a3)'s induction),
+   and Theorem 3 itself, which has no row.
+
+**Lemmas in build order.**
+
+Step 1 (Lemma 1 with `⇒`). The hint drops an unneeded `IsSimplyTyped`
+hypothesis.
+
+```coq
+Theorem cartesian_closed_ty_one `{Funext} {C : PreCategory} (M : CwF C) (U : N1Str M)
+  (P : ProdStr M) (E : ArrowStr M)
+  : CartesianClosed (ty_precategory M (cwf_empty M)).
+Admitted.
+```
+
+Step 2.
+
+```coq
+Definition lcwf_arrow `{Funext} {C : PreCategory} `{hC : IsHSet (cat_ob C)} (one : C)
+  (hone : IsTerminal one) (prod : forall a b : C, BinProduct a b) (X : Exponentials prod)
+  : ArrowStr (lcwf one hone prod).
+Admitted.
+```
+
+Step 3.
+
+```coq
+Definition catiso_ty_one_lcwf `{Funext} {C : PreCategory} `{hC : IsHSet (cat_ob C)} (one : C)
+  (hone : IsTerminal one) (prod : forall a b : C, BinProduct a b)
+  : Catiso (ty_precategory (lcwf one hone prod) (cwf_empty (lcwf one hone prod))) C.
+Admitted.
+```
+
+**Already in Quince.** `CwFProductTypes` (`N1Str`, `ProdStr`),
+`CwFArrow` (`ArrowStr`), `CwFTypeCat` (`ty_precategory`), `CwFList`
+(`lcwf`), `ListContexts`, `CartesianClosed` (`Exponentials`,
+`CartesianClosed`), `CategoryIso` (`Catiso`).
+
+**Obstacles.** Blockers, not tactics. (e2) records "category laws not
+proved" for strict cwf-morphisms, so `Scwf^{N₁,×,⇒}_ctx` is not a
+precategory in Quince. There is no category of cartesian closed
+categories, and Theorem 3 (F2) has no row. `L(C(M)) ≅ M` needs (e3a3).
+
+**Split.**
+
+- (x1) `cartesian_closed_ty_one`: Lemma 1, p. 21, Remark 8, p. 27.
+- (x2) `lcwf_arrow`: Definition 15, p. 22, Definition 22, p. 26.
+- (x3) `catiso_ty_one_lcwf`: Theorem 3's `C ∘ L`, p. 23.
+- (x4) the categories CCCs and `Scwf^{N₁,×,⇒}_ctx`, with the category
+  laws of strict morphisms: p. 27.
+- (x5) `L(C(M)) ≅ M` for contextual `M`: Theorem 3's proof, p. 23; needs
+  (e3a3).
+- (x6) the equivalence, F1, p. 27; needs (x1)–(x5).
+
+**Faults in the source.** None found.
+
+**Checked against.** CCD, p. 27 (rendered pages), pp. 21–23, 26–27 (page
+text). Printed pages equal the PDF's except Klop's (PDF − 4) and Jacobs's
+(PDF − 19). CCD is Castellan, Clairambault and Dybjer, arXiv 1904.00827v2;
+AHS is Altenkirch, Hofmann and Streicher, CTCS 1995. The Quince declarations
+named were found by `git grep` at `a2c0a23c`; the statements typecheck at
+`f34319d0`, with their proofs `Admitted` unless a proof is shown, in a
+scratch file outside the repository.
+
+## Models of dependent type theory (e3c3c6)
+
+Continues the "Models of dependent type theory" section. Over
+(e3c3c5). The first part is proved; Theorems 11 and 12 are blocked.
+
+**Statements.**
+
+- F1. CCD, p. 40, after Definition 29 (pseudo cwf-morphisms): "It is
+  sufficient to require preservation of application, preservation of
+  abstraction then follows." (text layer).
+- F2. Theorem 11, p. 43: "The base category of `T^{Iext,N1,Σ,Π,o}` is
+  the bifree lccc on one object." It follows from Theorem 9 (the
+  biequivalence `LCC ≃ Cwf^{2,Iext,Σ,Π}_dem`, p. 43) and Theorem 10
+  (`T^{Iext,N1,Σ,Π,o}` bi-initial, p. 43, "Details appear in [10]").
+- F3. Theorem 12, p. 44: equality is undecidable in the bifree lccc on
+  one base type. The proof is sketched on p. 44 (an encoding of
+  combinatory logic in a context `Γ_CL`) and carried out in [10],
+  Castellan, Clairambault and Dybjer, LMCS 13(4), 2017.
+
+**Route.**
+
+1. F1 in Quince's form: `PseudoPreservesPi` gives an isomorphism
+   `ppi_iso` and preservation of uncurried application `ppi_unlam`.
+   Then `λ` is preserved: apply `pi_lam_equiv`'s section and
+   retraction on both sides. Proved below.
+2. F2 needs 2-categories, lcccs, Theorem 9 and Theorem 10's
+   bi-initiality. None has a row; (e3c3c4) gives strict initiality only.
+3. F3 needs combinatory logic and its undecidability. Quince has
+   synthetic undecidability (`Logic/Undecidability`, under `EPF`) but no
+   combinatory logic.
+
+**Lemmas in build order**, in a section
+`Context `{Funext} {C D : PreCategory} {M : CwF C} {N : CwF D}
+(P : PseudoCwFData M N) {Q : PiStr M} {Q' : PiStr N}
+(h : PseudoPreservesPi P Q Q')`, `Local Notation F := (pm_fun P)`.
+
+F1: `i(F(λ b)) = λ(F b[ρ⁻¹])`.
+
+```coq
+Theorem pseudo_preserves_pi_lam {Γ : C} {A : cwf_ty M Γ} {B : cwf_ty M (cwf_ext M Γ A)}
+  (b : cwf_tm M (cwf_ext M Γ A; B))
+  : ty_iso_tm N (F Γ) (ppi_iso h Γ A B) (pm_tm P (pi_lam Q b))
+    = pi_lam Q' (Γ := F Γ) (A := pm_ty P A) (B := pm_ty_ext P B)
+        (tm_subst (cwf_ty N) (cwf_tm N) (pm_rho_inv P Γ A) (pm_tm P b)).
+Proof.
+  refine ((@eisretr _ _ _ (pi_lam_equiv N Q' _ _ _) _)^ @ _).
+  apply ap. refine ((ppi_unlam h Γ A B (pi_lam Q b))^ @ _).
+  exact (ap (fun t => tm_subst _ _ _ (pm_tm P t)) (@eissect _ _ _ (pi_lam_equiv M Q _ _ _) b)).
+Qed.
+```
+
+**Already in Quince.** `CwFPi` (`PiStr`), `CwFPseudoMor`
+(`PseudoCwFData`), `CwFPseudoPreserves` (`PseudoPreservesPi`,
+`pm_rho_inv`, `pm_ty_ext`), `CwFTypeCat` (`ty_iso_tm`).
+
+**Obstacles.** `pi_lam Q Γ A B b` fails: `Γ`, `A`, `B` are implicit;
+write `pi_lam Q b`, and name them for `Q'`. `pi_lam_equiv` takes the
+cwf first: `pi_lam_equiv N Q' _ _ _` (`pitfalls.md`, Other tactics:
+arguments, names and unification, the entry on positional arguments).
+
+**Split.**
+
+- (x1) `pseudo_preserves_pi_lam`: p. 40. Ready.
+- (x2) Theorem 11, p. 43: blocked on 2-categories, lcccs, Theorem 9 and
+  bi-initiality (Theorem 10), none with a row.
+- (x3) Theorem 12, p. 44: blocked on combinatory logic in Quince and on
+  [10], which is not stored.
+
+**Faults in the source.** None found.
+
+**Checked against.** CCD, pp. 40, 43–44 (page text). Printed pages equal the
+PDF's except Klop's (PDF − 4) and Jacobs's (PDF − 19). CCD is Castellan,
+Clairambault and Dybjer, arXiv 1904.00827v2; AHS is Altenkirch, Hofmann and
+Streicher, CTCS 1995. The Quince declarations named were found by `git grep`
+at `a2c0a23c`; the statements typecheck at `f34319d0`, with their proofs
+`Admitted` unless a proof is shown, in a scratch file outside the
+repository.
+
 ## Gluing and normalisation by evaluation
 
 **Statements.**
@@ -310,6 +1241,226 @@ it to the Π predicate with the hypotheses of `path_red_pi_pred`, so
 does not extract); Coquand, arXiv 1810.09367v1, pp. 5–7 (text, source
 and the rendered p. 6); Kaposi, Huber and Sattler (2019), pp. 25:8–25:14 (text). Step 2's construction is from memory. The statements
 typechecked at `05b6a89`.
+
+## Gluing and normalisation by evaluation (c4)
+
+Continues "Gluing and normalisation by evaluation". Over (c2).
+
+**Statements.**
+
+- F1. Fiore (PPDP 2002), p. 10, the list after Corollary 13: for all
+  context renamings `ρ : Γ → Γ′`, `(nf_{τ,Γ} t)[ρ] = nf_{τ,Γ′}(t[ρ])`.
+  In the paper this is naturality: `nf` is a morphism of
+  `Set^{F↓T̃}`.
+- F2. Corollary 13, p. 10: for every interpretation `s : T → S` of base
+  types in a cartesian closed category, and the universal one
+  `f : T → F[T]`, `s-nf_τ = f-nf_τ : L_τ → N_τ` in `Set^{F↓T̃}`. Its
+  proof rests on (7), p. 10: `s-nf` fixes normal forms; and on
+  Corollary 10, p. 9.
+
+**Route.**
+
+1. F1 by quotient induction, with three existing lemmas: `eval_lren`
+   moves the renaming into the environment; `reify_ren` and
+   `eval_ren_env` move it out of the value; `reflect_ren` matches the
+   two environments pointwise. Proved below.
+2. F2. Departure: Quince's normaliser is the one for the trivial
+   interpretation (Fiore's "Normalisation algorithm" paragraph, p. 10);
+   there is no NbE over an arbitrary cartesian closed category. Fiore's
+   argument for F2 is that any such normaliser fixes normal forms and
+   is invariant under βη. In Quince that is a uniqueness statement: a
+   function on terms up to conversion that fixes normal forms is
+   `normalise`. Proved below from `normalise_sound`.
+
+**Lemmas in build order** (all proved), in a section
+`Context `{Funext} {B : HSet}` with `Local Notation T := (stype_hset B)`.
+
+The renamed identity environment is the renaming environment.
+
+```coq
+Lemma env_ren_env_id {Γ Δ : list T} (ρ : Ren Γ Δ) (A : T) (v : fvar Γ A)
+  : env_ren ρ (env_id Γ) A v = env_var ρ A v.
+Proof. exact (reflect_ren ρ (ne_var v)). Defined.
+```
+
+F1: `nf(t[ρ]) = (nf t)[ρ]`.
+
+```coq
+Theorem normalise_ren {Γ Δ : list T} {A : T} (t : qtm B Γ A) (ρ : Ren Γ Δ)
+  : normalise (qren t ρ) = nf_ren (normalise t) ρ.
+Proof.
+  revert t. srapply Quotient_ind_hprop. intro t.
+  change (reify (seval (lren t ρ) (env_id Δ)) = nf_ren (reify (seval t (env_id Γ))) ρ).
+  refine (ap reify (eval_lren t ρ (env_id Δ)) @ _).
+  refine (_ @ (reify_ren ρ _)^).
+  refine (ap reify (_ @ (eval_ren_env t (env_id Γ) ρ)^)).
+  apply eval_env. intros A0 v. exact (env_ren_env_id ρ A0 v)^.
+Qed.
+```
+
+F2 in Quince's form.
+
+```coq
+Theorem normalise_unique {Γ : list T} {A : T} (n : qtm B Γ A -> nf B Γ A)
+  (hn : forall m : nf B Γ A, n (qcl (nf_emb m)) = m)
+  : forall t : qtm B Γ A, n t = normalise t.
+Proof.
+  intro t. exact (ap n (normalise_sound t)^ @ hn (normalise t)).
+Defined.
+```
+
+**Already in Quince.** `SimpleNbE` (`nbe`, `normalise`, `normalise_nf`,
+`normalise_conv`, `eval_lren`, `eval_ren_env`, `eval_env`, `env_id`,
+`env_var`, `env_ren`), `SimpleNbEModel` (`reify_ren`, `reflect_ren`),
+`SimpleNbESound` (`normalise_sound`, `equiv_qtm_nf`),
+`SimpleLambdaQuot` (`qtm`, `qcl`, `qren`), `SimpleNormal` (`nf_ren`,
+`nf_emb`, `ishset_nf`, which `Quotient_ind_hprop` needs).
+
+**Obstacles.** None met.
+
+**Split.** None; two theorems and a helper, one file.
+
+**Faults in the source.** None found. The row's second half, "the same
+function for every interpretation of the base types", has no direct
+counterpart in Quince, which has one interpretation; `normalise_unique`
+is the substitute (route step 2).
+
+**Checked against.** Fiore, PPDP 2002, p. 10 (rendered pages). Printed pages
+equal the PDF's except Klop's (PDF − 4) and Jacobs's (PDF − 19). CCD is
+Castellan, Clairambault and Dybjer, arXiv 1904.00827v2; AHS is Altenkirch,
+Hofmann and Streicher, CTCS 1995. The Quince declarations named were found
+by `git grep` at `a2c0a23c`; the statements typecheck at `f34319d0`, with
+their proofs `Admitted` unless a proof is shown, in a scratch file outside
+the repository.
+
+## Gluing and normalisation by evaluation (c5)
+
+Continues "Gluing and normalisation by evaluation". Over (c3).
+
+**Statements.**
+
+- F1. AHS, section 1, p. 1: "every closed term M with the type
+  (o → o) → (o → o) is βη-equivalent to a Church numeral of the form
+  λxy.xⁱy for some number i" (render; `xⁱ` is a superscript there).
+  Stated as a corollary of normalisation; no proof.
+
+**Route.**
+
+1. Fix a base type `b0 : B`, `o := tbase b0`. The numeral `λxy.xⁱy` is
+   `church i`, with body `church_body i` in the context
+   `y : o, x : o → o` (the head of the list is the last variable).
+2. The numerals are normal: `church_nf i`, with
+   `nf_emb (church_nf i) = church i`, so
+   `normalise (qcl (church i)) = church_nf i` by `normalise_nf`.
+   Proved below.
+3. Classify the normal forms (`nf_church_body`): a normal form of base
+   type in `y : o, x : o → o` is `nf_ne n`; a neutral at type `o` is
+   `y` or `x` applied to a normal form of `o`. Prove a lemma for every
+   type index at once (neutral terms in this context have type `o` or
+   `o → o`, and at `o → o` are `x`), using `stype_code` to refute the
+   other indices.
+4. A normal form at `(o → o) → (o → o)` in the empty context is
+   `nf_lam (nf_lam m)`, again by `stype_code` (`nf_ne` needs a base
+   index). Then `church_complete`: `t = qcl (nf_emb (normalise t))`
+   by `normalise_sound`, and step 3.
+5. Extra, not in the source: `church_inj`, from step 2 and a count of
+   applications on `church_ne`.
+
+**Lemmas in build order**, in a section `Church` inside
+the section of (c4), with `Context (b0 : B)`,
+`Local Notation ob := (tbase b0 : T)` and
+`Local Notation Γxy := (cons ob (cons (tarr ob ob) nil) : list T)`.
+
+`x` and `xⁱy`; the numeral.
+
+```coq
+Definition church_x : ltm B Γxy (tarr ob ob)
+  := lvar (inl (inr idpath) : fvar Γxy (tarr ob ob)).
+
+Fixpoint church_body (i : nat) : ltm B Γxy ob
+  := match i with
+     | 0%nat => lzero
+     | S k => lapp church_x (church_body k)
+     end.
+
+Definition church (i : nat) : ltm B nil (tarr (tarr ob ob) (tarr ob ob))
+  := llam (llam (church_body i)).
+
+Example church_two
+  : church 2 = llam (llam (lapp church_x (lapp church_x lzero)))
+  := idpath.
+```
+
+The numerals are normal forms (proved).
+
+```coq
+Fixpoint church_ne (i : nat) : ne B Γxy ob
+  := match i with
+     | 0%nat => ne_var (inr idpath : fvar Γxy ob)
+     | S k => ne_app (ne_var (inl (inr idpath) : fvar Γxy (tarr ob ob))) (nf_ne (church_ne k))
+     end.
+
+Definition church_nf (i : nat) : nf B nil (tarr (tarr ob ob) (tarr ob ob))
+  := nf_lam (nf_lam (nf_ne (church_ne i))).
+
+Lemma ne_emb_church_ne (i : nat) : ne_emb (church_ne i) = church_body i.
+Proof. induction i as [|k IH]; [reflexivity | exact (ap (lapp church_x) IH)]. Qed.
+
+Lemma nf_emb_church_nf (i : nat) : nf_emb (church_nf i) = church i.
+Proof. exact (ap (fun t => llam (llam t)) (ne_emb_church_ne i)). Qed.
+
+Lemma normalise_church (i : nat) : normalise (qcl (church i)) = church_nf i.
+Proof. exact (ap (fun t => normalise (qcl t)) (nf_emb_church_nf i)^ @ normalise_nf _). Qed.
+```
+
+Normal forms of `o` in `y : o, x : o → o`; F1; injectivity.
+
+```coq
+Theorem nf_church_body (m : nf B Γxy ob) : {i : nat & nf_emb m = church_body i}.
+Admitted.
+
+Theorem church_complete (t : qtm B nil (tarr (tarr ob ob) (tarr ob ob)))
+  : {i : nat & t = qcl (church i)}.
+Admitted.
+
+Theorem church_inj (i j : nat) (e : qcl (church i) = qcl (church j)) : i = j.
+Admitted.
+```
+
+**Already in Quince.** `SimpleTypes` (`stype`, `stype_code`),
+`SimpleLambda` (`ltm`, `lzero`, `lren`), `FreeSCwF` (`fvar`),
+`SimpleNormal` (`ne`, `nf_emb`), `SimpleNbE` (`normalise`,
+`normalise_nf`), `SimpleNbESound` (`normalise_sound`), `SimpleLambdaQuot`
+(`qcl`).
+
+**Obstacles.**
+
+- `Context (o : B)` fails with "Syntax error: [name] expected after
+  '('": `o` is composition (`pitfalls.md`, Other tactics: arguments,
+  names and unification, first entry). The hint names it `b0`.
+- `lvar (inl (inr idpath))` fails with "has type `?A1 + (?a = ?a) + ?B1`
+  while it is expected to have type `fvar ?Γ0 ?A0`": `fvar` is a
+  `Fixpoint`, so annotate, `(inl (inr idpath) : fvar Γxy (tarr ob ob))`.
+- Steps 3–4 invert indexed inductives at fixed indices; match on the
+  index through `stype_code`, as `SimpleTypes` does, rather than
+  `inversion`.
+
+**Split.**
+
+- (x1) `church_x`, `church_body`, `church`, `church_ne`, `church_nf`,
+  `ne_emb_church_ne`, `nf_emb_church_nf`, `normalise_church`,
+  `nf_church_body`, `church_complete`: AHS p. 1.
+- (x2) `church_inj`: not in the source; optional.
+
+**Faults in the source.** None found.
+
+**Checked against.** AHS, p. 1 (rendered pages). Printed pages equal the
+PDF's except Klop's (PDF − 4) and Jacobs's (PDF − 19). CCD is Castellan,
+Clairambault and Dybjer, arXiv 1904.00827v2; AHS is Altenkirch, Hofmann and
+Streicher, CTCS 1995. The Quince declarations named were found by `git grep`
+at `a2c0a23c`; the statements typecheck at `f34319d0`, with their proofs
+`Admitted` unless a proof is shown, in a scratch file outside the
+repository.
 
 ## Glue types and a univalent universe
 
