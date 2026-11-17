@@ -161,27 +161,6 @@ says so.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-S6-37, found by the review of section 6 (2026-11-16): StatProofBook
-P57, P113, P117 and P411 are each proved twice, once for positive
-masses and once for masses that may vanish. `StatsBook/StatsLibEntropy`'s
-`H_disc_nonneg`, `KL_eq_Hcross_minus_H` and `KL_disc_nonneg`, restated
-by `EntNonneg`'s `ent_nonneg`, `KlEnt`'s `kl_ent` and `KlNonneg`'s
-`kl_nonneg`, and `DuniMaxent`'s `duni_maxent`, ask `0 < p i` (and
-`0 < q i`); `EntZero`'s `ent_nonneg0`, `kl_ent0`, `kl_nonneg0` and
-`duni_maxent0`, added by batch 211 (`8638774d`), ask `0 ≤ p i` and
-`q` positive where `p` is, and each positive-mass statement is an
-instance of them. Stating each page once gains one lemma per page, the
-general one, for a later file to find. Built on: `EntZero`, which
-imports `DuniMaxent` for `H_cross_duni`; nothing else in `theories/`
-uses the positive-mass lemmas but the four page files and `DuniMaxent`.
-Fix, one batch: move the general proofs (with `ent_term_nonpos`,
-`kl_term_lower0` and `ln_eq_sub1`) into `StatsLibEntropy`, or move
-`H_cross_duni` into `DuniPmf` so that `EntZero` no longer imports
-`DuniMaxent`; then prove `ent_nonneg`, `kl_ent`, `kl_nonneg` and
-`duni_maxent` in one line each from the general statements, and drop
-the positive-mass proofs in `StatsLibEntropy` (or keep them as such
-one-line instances); no statement of a page file changes.
-
 S6-38, found by the review of section 6 (2026-11-16): a sum of
 non-negative terms that is zero has every term zero, stated twice for
 `sum_f_R0`. `StatsBook/EntZero`'s `sum_nonneg_zero_le` (non-negative for
@@ -227,13 +206,17 @@ and `Measure.IntegralLinear`; `Probability/UniformIntegrableL1` HoTT's
 `Measure.Integral`; `Probability/UniformIntegrable`
 `Hierarchy.Operations` and `Orders`; `StatsBook/EntZero` HoTT's `Types`
 and `Hierarchy.Operations`; `StatsBook/SlrOls`
-`StatsBook.StatsLibList`. The other five (`Measure/SetIntegralAgree`,
+`StatsBook.StatsLibList`; and, found by the S6-37 fix (2026-11-16),
+`StatsBook/StatsLibEntropy` HoTT's `Types`, `Hierarchy.Operations` and
+`Analysis.Exp`, and `StatsBook/DuniEnt` `Types`, `Spaces.Nat.Core`,
+`Operations` and `Exp`. The other five (`Measure/SetIntegralAgree`,
 `Probability/InfiniteProductMeasurable`, `SequenceCylinder`,
 `SequenceProduct`, `SequenceContinuity`) need every import. Removing them
 gains a dependency graph that says what each file uses, and drops
 `Reals/Ring`, which step (4) of the foundation gap "No proof through Rocq
 Stdlib's `Prop`" deletes, from `LevyUpward`. Built on: nothing imports
-`LevyUpward`, `EntZero` or `SlrOls`; `UniformIntegrable` and
+`LevyUpward`, `EntZero` or `SlrOls`; `StatsLibEntropy` and `DuniEnt`
+are imported by the entropy files of `StatsBook/`; `UniformIntegrable` and
 `UniformIntegrableL1` are imported by `LevyUpward`, so the fix rebuilds
 it after theirs. Fix, one batch: remove them, and compare the main
 statements' printed form before and after (an import can supply an

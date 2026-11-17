@@ -1,8 +1,12 @@
 (** Information measures of distributions on {0, ..., n}: the Shannon
     entropy [H_disc], the Kullback-Leibler divergence [KL_disc] and the
-    cross-entropy [H_cross_disc] in nats; the divergence as
-    cross-entropy minus entropy, the non-negativity of the entropy, and
-    Gibbs' inequality from ln x <= x - 1.
+    cross-entropy [H_cross_disc] in nats, with the two bounds the
+    entropy proofs share: a sum of non-positive terms is non-positive
+    ([sum_f_R0_nonpos]), and each term of the divergence is at least
+    [p - q] for positive [p], [q] ([KL_term_lower], from ln x <= x - 1).
+    The divergence as cross-entropy minus entropy, the non-negativity of
+    the entropy and Gibbs' inequality are StatsBook/EntZero's, for
+    masses that may vanish.
 
     Source: StatProofBook, definitions shared by the entropy proofs in
     this directory (P57, P113, P117, P410, P411); no single page.
@@ -32,36 +36,13 @@ Example H_disc_O (f : nat -> R) : H_disc f O = - (0 + f O * ln (f O)) := idpath.
 Example KL_disc_O (p q : nat -> R) : KL_disc p q O = 0 + p O * ln (p O / q O) := idpath.
 Example H_cross_disc_O (p q : nat -> R) : H_cross_disc p q O = - (0 + p O * ln (q O)) := idpath.
 
-(** * 2. Divergence as cross-entropy minus entropy *)
-
-Lemma KL_eq_Hcross_minus_H (p q : nat -> R) (n : nat)
-  : (forall i, (i <= n)%nat -> 0 < p i) -> (forall i, (i <= n)%nat -> 0 < q i)
-    -> KL_disc p q n = H_cross_disc p q n - H_disc p n.
-Proof.
-  intros Hp Hq. unfold KL_disc, H_cross_disc, H_disc.
-  rewrite (sum_eq _ (fun i => p i * ln (p i) - p i * ln (q i)) n).
-  - rewrite minus_sum. ring_paths.
-  - intros i Hi. rewrite (ln_div _ _ (Hp i Hi) (Hq i Hi)). ring_paths.
-Qed.
-
-(** * 3. Order *)
+(** * 2. Order *)
 
 Lemma sum_f_R0_nonpos (f : nat -> R) (n : nat)
   : (forall i, (i <= n)%nat -> f i ≤ 0) -> sum_f_R0 f n ≤ 0.
 Proof.
   intro h. refine (Rle_rewrite_r _ (sum_Rle f (fun _ => 0) n h)).
   rewrite sum_cte. ring_paths.
-Qed.
-
-Lemma H_disc_nonneg (f : nat -> R) (n : nat)
-  : (forall i, (i <= n)%nat -> 0 < f i) -> (forall i, (i <= n)%nat -> f i ≤ 1)
-    -> 0 ≤ H_disc f n.
-Proof.
-  intros Hpos Hle1. unfold H_disc. apply Ropp_0_le, sum_f_R0_nonpos.
-  intros i Hi.
-  refine (Rle_rewrite_r _ (Rmult_le_compat_l (f i) (ln (f i)) 0
-                             (Rlt_le_incl _ _ (Hpos i Hi)) (ln_le_0 _ (Hpos i Hi) (Hle1 i Hi)))).
-  ring_paths.
 Qed.
 
 (** Each term of the divergence is at least p(i) - q(i). *)
@@ -73,15 +54,4 @@ Proof.
   pose proof (Ropp_le_contravar _ _ (Rmult_le_compat_l p _ _ (Rlt_le_incl _ _ Hp) Hln)) as H.
   rewrite (ln_div _ _ Hp Hq).
   refine (Rle_rewrite_r _ (Rle_rewrite_l _ H)); [ring_paths | field_lra].
-Qed.
-
-(** Gibbs' inequality. *)
-Lemma KL_disc_nonneg (p q : nat -> R) (n : nat)
-  : (forall i, (i <= n)%nat -> 0 < p i) -> (forall i, (i <= n)%nat -> 0 < q i)
-    -> sum_f_R0 p n = 1 -> sum_f_R0 q n = 1 -> 0 ≤ KL_disc p q n.
-Proof.
-  intros Hp Hq Hsp Hsq. unfold KL_disc.
-  refine (Rle_rewrite_l _ (sum_Rle (fun i => p i - q i) _ n
-                             (fun i Hi => KL_term_lower _ _ (Hp i Hi) (Hq i Hi)))).
-  rewrite minus_sum, Hsp, Hsq. ring_paths.
 Qed.

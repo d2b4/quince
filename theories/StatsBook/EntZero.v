@@ -1,8 +1,9 @@
 (** Shannon entropy and Kullback-Leibler divergence for mass functions
-    that may vanish. StatsBook/EntNonneg, KlEnt, KlNonneg and DuniMaxent
-    ask every mass on {0, ..., n} to be positive; this file asks only
-    [0 ≤ p i], and for the divergence that [q] be positive wherever [p]
-    is, so that [KL[P ‖ Q]] is finite. The convention [0 ln 0 = 0] of
+    that may vanish. This file asks only [0 ≤ p i] of the masses on
+    {0, ..., n}, and for the divergence that [q] be positive wherever
+    [p] is, so that [KL[P ‖ Q]] is finite; StatsBook/EntNonneg, KlEnt,
+    KlNonneg and DuniMaxent state the pages for positive masses, as
+    instances of these theorems. The convention [0 ln 0 = 0] of
     P57 needs no definition: [StatsLibEntropy]'s sums have the terms
     [p i * ln (p i)], [p i * ln (q i)] and [p i * ln (p i / q i)], each
     [0] where [p i = 0], whatever [ln 0] is.
@@ -46,7 +47,7 @@ From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Sum.
 From Quince.Analysis Require Import Exp Ln Series.
-From Quince.StatsBook Require Import StatsLibEntropy DuniPmf DuniMaxent.
+From Quince.StatsBook Require Import StatsLibEntropy DuniPmf DuniEnt.
 Local Open Scope hierarchy_scope.
 
 (** * 1. The equality case of ln x ≤ x - 1 *)

@@ -56,9 +56,9 @@
 | P299 (corrsamp-z) | `theories/StatsBook/CorrZ.v` | 26 | mechanical (the population analogue of P299, moments as reals; the sample statement is `CorrSampZ`) |
 | P299 (corrsamp-z), with D/corr-samp, D/var-samp, D/mean-samp | `theories/StatsBook/CorrSampZ.v` | 21 | reproved (2026-11-13: the page's 21 non-blank lines, no Stdlib proof; samples `nat -> R` of size `n` summed by `sum_range`; `s_x` the square root of the unbiased variance, which the page calls the variance; `1 < n` and non-constant samples assumed) |
 | P140 (duni-pmf) | `theories/StatsBook/DuniPmf.v` | 15 | adapted [3] (the formula, at a = 0 and b = n, is the definition `duni_pmf` and is proved a mass function, not P140's theorem about a variable `U(a, b)`) |
-| P410 (duni-ent) | `theories/StatsBook/DuniEnt.v` | 24 | adapted (`ln_duni_pmf` by `ln_div`; the sum by `sum_cte`) |
+| P410 (duni-ent) | `theories/StatsBook/DuniEnt.v` | 24 | adapted (`ln_duni_pmf` by `ln_div`; the sum by `sum_cte`; `H_cross_duni` from `DuniMaxent` since 2026-11-16, fixes S6-37) |
 | P411 (duni-maxent) | `theories/StatsBook/DuniMaxent.v` | 14 | adapted [4] |
-| P57 (ent-nonneg) | `theories/StatsBook/EntNonneg.v` | 14 | mechanical |
+| P57 (ent-nonneg) | `theories/StatsBook/EntNonneg.v` | 14 | mechanical (since 2026-11-16, fixes S6-37, the positive-mass instance of `EntZero`'s `ent_nonneg0`) |
 | P57 (ent-nonneg), P113 (kl-ent), P117 (kl-nonneg), P411 (duni-maxent) | `theories/StatsBook/EntZero.v` | 109 | reproved (2026-11-13: the four pages' 26, 25, 22 and 36 non-blank lines, at `c93146bf`; no Stdlib proof allows a zero mass; masses `≥ 0`, with `q` positive wherever `p` is for the divergence; `0 ln 0 = 0` as `0 * a = 0`; P57 also as a convergent series; P117's equality case term by term through `ln x = x - 1` only at `1`, which the page takes from Gibbs' inequality unproved) |
 | P21 (dmi-jce) | `theories/StatsBook/DmiJce.v` | 17 | adapted (P21's last step as real-number algebra from P20's relation and the chain rules as hypotheses, where P21 uses P19; the algebra is `CmiJcde`'s, proved in one line from it) |
 | P19 (dmi-mce) | `theories/StatsBook/DmiMce.v` | 17 | adapted (P19's identity as real-number algebra from P20's relation and the chain rules as hypotheses, not from the mass function; the algebra is `CmiMcde`'s, proved in one line from it) |
@@ -68,8 +68,8 @@
 | P442 (fstat-rsq), part 2, with D/fstat, D/tss, D/rss | `theories/StatsBook/FstatRsqInv.v` | 23 | reproved (P442's converse `R² = 1 - 1/(F (p-1)/(n-p) + 1)`, by `field` rather than the page's rearrangements; D/fstat's statistic for a null model with `p₀` regressors; the constant-only model's least-squares fit the mean, its unique minimiser, so `RSS₀` is D/tss's `TSS` over a list; the full model's `RSS` a real number, its design matrix and normal noise not modelled; pages at `c93146bf` read 2026-11-13; upstream lines count the Stdlib `fstat_rsq` proof this file extends) |
 | (original, no page) | `theories/StatsBook/GammaMome.v` | 45 | adapted (the Gamma companion of P28; positivity facts as section lets; two theorems for the pair) |
 | P470 (ind-self) | `theories/StatsBook/IndSelf.v` | 23 | adapted (the forward direction only, for a real `P(E)` in `[0, 1]` with self-independence as `P(E)² = P(E)`; no event) |
-| P113 (kl-ent) | `theories/StatsBook/KlEnt.v` | 24 | reproved [5] |
-| P117 (kl-nonneg) | `theories/StatsBook/KlNonneg.v` | 17 | mechanical (non-negativity only, masses positive; P117's equality case `KL = 0` iff `P = Q` not proved) |
+| P113 (kl-ent) | `theories/StatsBook/KlEnt.v` | 24 | reproved [5] (since 2026-11-16, fixes S6-37, the positive-mass instance of `EntZero`'s `kl_ent0`) |
+| P117 (kl-nonneg) | `theories/StatsBook/KlNonneg.v` | 17 | mechanical (non-negativity only, masses positive; P117's equality case `KL = 0` iff `P = Q` is `EntZero`'s `kl_zero_iff`; since 2026-11-16, fixes S6-37, the positive-mass instance of `EntZero`'s `kl_nonneg0`) |
 | P137 (lbf-der) | `theories/StatsBook/LbfDer.v` | 23 | adapted (`ln_div` in place of `ln_mult`, `ln_Rinv` and `ring`; `bayes_factor` is `StatsLibRatios`', the evidence ratio by definition, so P137's derivation from the posterior odds is not proved, only `ln BF = ln p(y\|m₁) - ln p(y\|m₂)`) |
 | P64 (lbf-lme) | `theories/StatsBook/LbfLme.v` | 22 | adapted (`ln_div`) |
 | P65 (lfe-lme) | `theories/StatsBook/LfeLme.v` | 15 | mechanical (`ap011` for `subst`; two models in one family, the family evidence by marginal probability not proved, only the substitution `p(y\|m) = exp LME`) |
@@ -131,13 +131,13 @@ Notes:
 1. (data indexed by `nat -> nat -> nat -> R`; the mean squares and F-statistics defined, the factor sums of squares in their form)
 2. (data indexed by `nat -> nat -> nat -> R`, the page's y_ijk; the partition through the deviations and the double-sum laws, no nested lists or default elements)
 3. (the shared `duni_mean` and the sum of the first naturals moved here from the Stdlib `StatsLibDUni.v`; `Rlt_0_2` before `field_lra`)
-4. (the upstream library's `duni_maxent` moved here over `DuniPmf`, the cross-entropy against the uniform as `H_cross_duni`)
+4. (the upstream library's `duni_maxent` moved here over `DuniPmf`, the cross-entropy against the uniform as `H_cross_duni`; since 2026-11-16 (fixes S6-37) the theorem is `EntZero`'s `duni_maxent0` for positive masses, and `H_cross_duni` is in `DuniEnt`)
 5. (stated of `KL_disc`, `H_cross_disc` and `H_disc` over mass functions, where upstream relates three opaque reals)
 6. (`mean`, `sse`, the centred sum, the shift and mean decompositions, the one-way ANOVA sums of squares; sums are `Combinatorics/ListSum`'s `list_sum`)
 7. (`range_mean`, `range_sse` as `StatsLibList`'s `mean` and `sse` of the range list, the centred sum, the shift and mean decompositions, the double range-sum laws; for the Stdlib `StatsLibSum.v` and the list lemmas of `StatsLib.v`)
 8. (the cell, row, column and grand means of indexed data and the four mean identities; for the Stdlib `StatsLibANOVA.v`)
 9. (`C` is `INR` of the kernel's `nat_choose`, not a quotient of factorials; absorption by Pascal's rule and induction; the sum by `Combinatorics/Binomial`'s `binomial_theorem`; mean, factorial moment and variance in the upstream shape without the bound on p)
-10. (`H_disc`, `KL_disc`, `H_cross_disc`; Gibbs' inequality through a per-term bound `KL_term_lower`; non-negativity of entropy through `sum_f_R0_nonpos` and `ln_le_0`; `duni_maxent` moved to `DuniMaxent`)
+10. (`H_disc`, `KL_disc`, `H_cross_disc`; Gibbs' inequality through a per-term bound `KL_term_lower`; non-negativity of entropy through `sum_f_R0_nonpos` and `ln_le_0`; `duni_maxent` moved to `DuniMaxent`. Since 2026-11-16 (fixes S6-37) the file keeps the definitions, `sum_f_R0_nonpos` and `KL_term_lower`; the positive-mass `KL_eq_Hcross_minus_H`, `H_disc_nonneg` and `KL_disc_nonneg` gave way to `EntZero`'s general theorems)
 
 The port-kind column was set by a text heuristic: a proof body that
 uses order lemmas, `Req` rewriting, `transport`, or case analysis is

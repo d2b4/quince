@@ -1,5 +1,6 @@
 (** Non-negativity of the Shannon entropy: H(P) >= 0 for a mass function
-    with 0 < p(i) <= 1 on {0, ..., n}.
+    with 0 < p(i) <= 1 on {0, ..., n}, the instance of StatsBook/EntZero's
+    [ent_nonneg0], which allows zero masses.
     StatProofBook P57 (ent-nonneg).
 
     Source: StatProofBook P57 (ent-nonneg), "Non-negativity of the Shannon entropy", Joram Soch, 2020-02-19,
@@ -9,13 +10,13 @@
     the stated theorem); see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)
 
-From HoTT Require Import Basics Types Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Order.
-From Quince.StatsBook Require Import StatsLibEntropy.
+From HoTT Require Import Basics Spaces.Nat.Core.
+From Quince.Hierarchy Require Import Notations.
+From Quince.Reals Require Import Axioms Derived.
+From Quince.StatsBook Require Import StatsLibEntropy EntZero.
 Local Open Scope hierarchy_scope.
 
 Theorem ent_nonneg (f : nat -> R) (n : nat)
   : (forall i, (i <= n)%nat -> 0 < f i) -> (forall i, (i <= n)%nat -> f i ≤ 1)
     -> 0 ≤ H_disc f n.
-Proof. exact (H_disc_nonneg f n). Qed.
+Proof. intros Hpos. exact (ent_nonneg0 f n (fun i Hi => Rlt_le_incl _ _ (Hpos i Hi))). Qed.
