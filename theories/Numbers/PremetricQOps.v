@@ -42,11 +42,8 @@
 
 From HoTT Require Import Basics Types Universes.TruncType.
 From Quince.Hierarchy Require Import Operations Notations Orders OrderedRing OrderedField
-  Subsets.
-From Quince.Numbers Require Import Int Rationals RationalsRing RationalsField RationalsOrder
-  RationalsOrderedField RationalsTactic RationalsMinMax Linarith QPos QAbs Premetric
-  PremetricQ PremetricMaps PremetricInterval.
-From Stdlib Require Import Setoid Field.
+  Subsets CRingTactic CFieldTactic.
+From Quince.Numbers Require Import Int Rationals RationalsRing RationalsField RationalsOrder RationalsOrderedField RationalsMinMax Linarith QPos QAbs Premetric PremetricQ PremetricMaps PremetricInterval.
 Local Open Scope hierarchy_scope.
 
 (** * 1. Closeness on [Q] by the absolute value *)
@@ -118,7 +115,7 @@ Qed.
 Global Instance lipschitz_Q_mult (q : Q) : IsLipschitz (fun x : Q => q * x) (qpos_of_Q q).
 Proof.
   intros n x y xi. apply within_Q_iff_abs. apply within_Q_iff_abs in xi.
-  assert (r : q * x - q * y = q * (x - y)) by q_ring. rewrite r, Q_abs_mult.
+  assert (r : q * x - q * y = q * (x - y)) by cring_paths. rewrite r, Q_abs_mult.
   pose proof (Q_mult_le_l (Q_abs q) _ _ (Q_abs_nonneg q) (Q_lt_le _ _ xi)) as h.
   pose proof n.2 as hn. cbn in *. linarith.
 Qed.
@@ -162,9 +159,7 @@ Proof.
   revert ha hb hae hbe xi'. generalize a.1 b.1. clear a b. intros a b ha hb hae hbe xi'.
   set (D := / a - / b).
   assert (hD : D * (a * b) = b - a).
-  { unfold D. q_field. split; intro h.
-    - exact (match Q_pos_ne_zero _ hb (Qeq_paths _ _ h) with end).
-    - exact (match Q_pos_ne_zero _ ha (Qeq_paths _ _ h) with end). }
+  { unfold D. cfield_paths. split; apply Q_pos_ne_zero; assumption. }
   assert (hab : 0 < a * b) by exact (strict_ordered_ring_mult_pos _ _ ha hb).
   assert (hD' : Q_abs D * (a * b) = Q_abs (a - b)).
   { rewrite <- (Q_abs_of_nonneg (a * b)) by exact (Q_lt_le _ _ hab).
@@ -177,8 +172,8 @@ Proof.
   pose proof (Q_inv_pos _ (strict_ordered_ring_mult_pos _ _ he he)) as hi.
   pose proof (Q_mult_lt_r _ _ _ hi h2) as h3.
   assert (r : Q_abs D * (e.1 * e.1) * / (e.1 * e.1) = Q_abs D).
-  { q_field. intro h. exact (match Q_pos_ne_zero _ he (Qeq_paths _ _ h) with end). }
+  { cfield_paths. exact (Q_pos_ne_zero _ he). }
   rewrite r in h3.
-  assert (r' : 1 / (e.1 * e.1) * n.1 = n.1 * / (e.1 * e.1)) by q_ring.
+  assert (r' : 1 / (e.1 * e.1) * n.1 = n.1 * / (e.1 * e.1)) by cring_paths.
   rewrite r'. exact h3.
 Qed.

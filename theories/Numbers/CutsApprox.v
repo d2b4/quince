@@ -21,7 +21,7 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import Operations Notations OrderedRing.
+From Quince.Hierarchy Require Import Operations Notations OrderedRing CRingTactic.
 From Quince.Numbers Require Import Rationals
  RationalsOrderedField RationalsTactic RationalsMinMax RationalsArchimedean Linarith Cuts.
 From Stdlib Require Import Setoid Morphisms Ring Field.
@@ -43,12 +43,12 @@ Lemma cut_step (x : Cut) (d : Q) (pd : 0 < d) (n : nat)
 Proof.
   induction n as [| n IH]; intros a l u.
   - refine (Empty_rec (cut_disjoint x a l _)).
-    refine (transport (upper x) (_ : a + of_nat O * d = a) u). cbn [of_nat]. q_ring.
+    refine (transport (upper x) (_ : a + of_nat O * d = a) u). cbn [of_nat]. cring_paths.
   - assert (h : a + d < a + d + d) by linarith.
     refine (Trunc_rec _ (cut_located x (a + d) (a + d + d) h)).
     intros [l' | u'].
     + refine (IH (a + d) l' (transport (upper x) _ u)).
-      change (a + (1 + of_nat n) * d = a + d + of_nat n * d). q_ring.
+      change (a + (1 + of_nat n) * d = a + d + of_nat n * d). cring_paths.
     + apply tr. exists a. exact (l, u').
 Qed.
 
@@ -62,7 +62,7 @@ Proof.
   refine (Trunc_rec _ (Q_archimedean_scaled (b - a) (e / Q_two) pd)). intros [n H].
   refine (Trunc_functor (-1) (fun c => _) (cut_step x (e / Q_two) pd n a l _)).
   - destruct c as [c [lc uc]]. exists c. refine (lc, transport (upper x) _ uc).
-    refine (ap (plus c) (Q_halves e)^ @ _)^. q_ring.
+    refine (ap (plus c) (Q_halves e)^ @ _)^. cring_paths.
   - refine (upper_up x b _ _ u). linarith.
 Qed.
 

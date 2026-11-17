@@ -30,7 +30,7 @@
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders Apartness Monoid Group Ring
   ApartRing Field ConstructiveField PseudoOrder PseudoOrderedRing LatticeOfOrder
-  ConstructiveOrderedField OrderedRing OrderedField.
+  ConstructiveOrderedField OrderedRing OrderedField CRingTactic.
 From Quince.Combinatorics Require Import BoundedSearch.
 From Quince.Numbers Require Import Int Rationals RationalsField RationalsOrder RationalsOrderedField
   RationalsMinMax RationalsConstructive RationalsTactic RationalsArchimedean QPos
@@ -121,7 +121,7 @@ Section Bounds.
 
     Local Lemma grid_two_steps (k : nat) : grid (S (S k)) = grid k + e.1.
     Proof.
-      unfold grid. refine (_ @ ap (fun w => _ + w) (ap pr1 (qpos_split2 e))^). cbn. q_ring.
+      unfold grid. refine (_ @ ap (fun w => _ + w) (ap pr1 (qpos_split2 e))^). cbn. cring_paths.
     Qed.
 
     Local Lemma grid_one_step : grid (S O) < lower_bound.1 + e.1.

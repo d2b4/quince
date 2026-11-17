@@ -38,11 +38,8 @@
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
 From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders.
-From Quince.Numbers Require Import Int Rationals RationalsRing RationalsField RationalsOrder
-  RationalsOrderedField RationalsTactic RationalsMinMax Linarith QPos Premetric PremetricQ
-  PremetricProd PremetricMaps.
-From Stdlib Require Import Setoid Field.
+From Quince.Hierarchy Require Import Operations Notations Orders CRingTactic.
+From Quince.Numbers Require Import Int Rationals RationalsRing RationalsField RationalsOrder RationalsOrderedField RationalsMinMax Linarith QPos Premetric PremetricQ PremetricProd PremetricMaps.
 Local Open Scope hierarchy_scope.
 
 (** * 1. Uncurrying *)
@@ -58,7 +55,7 @@ Section Uncurry.
   Proof.
     intros e [u1 u2] [v1 v2] [xi1 xi2]. cbn in xi1, xi2 |- *.
     assert (r : qpos_plus (qpos_mult L1 e) (qpos_mult L2 e) = qpos_mult (qpos_plus L1 L2) e)
-      by (apply path_qpos; cbn; q_ring).
+      by (apply path_qpos; cbn; cring_paths).
     rewrite <- r.
     exact (within_triangular _ (f u1 v2) _ _ _
              (lipschitz (f u1) L1 xi2) (lipschitz (fun x => f x v2) L2 xi1)).

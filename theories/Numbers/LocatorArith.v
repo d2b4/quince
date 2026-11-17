@@ -25,7 +25,7 @@
 From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders Apartness Monoid Group Ring
   ApartRing Field ConstructiveField PseudoOrder PseudoOrderedRing LatticeOfOrder
-  ConstructiveOrderedField OrderedRing OrderedField.
+  ConstructiveOrderedField OrderedRing OrderedField CRingTactic CFieldTactic.
 From Quince.Numbers Require Import Int Rationals RationalsField RationalsOrder
   RationalsOrderedField RationalsMinMax RationalsConstructive RationalsTactic QPos
   OfQConstructive ConstructiveReals Linarith Locator LocatorBounds.
@@ -69,12 +69,9 @@ Proof.
   pose proof (Q_lt_trans _ _ _ hq p) as hr.
   pose proof (Q_mult_lt_l (/ q * / r) q r
                 (strict_ordered_ring_mult_pos _ _ (Q_inv_pos q hq) (Q_inv_pos r hr)) p) as h.
-  assert (nq : Logic.not (Qeq q 0)).
-  { intro e. exact (match Q_pos_ne_zero q hq (Qeq_paths _ _ e) with end). }
-  assert (nr : Logic.not (Qeq r 0)).
-  { intro e. exact (match Q_pos_ne_zero r hr (Qeq_paths _ _ e) with end). }
-  assert (e1 : / q * / r * q = / r) by (q_field; split; assumption).
-  assert (e2 : / q * / r * r = / q) by (q_field; split; assumption).
+  pose proof (Q_pos_ne_zero q hq) as nq. pose proof (Q_pos_ne_zero r hr) as nr.
+  assert (e1 : / q * / r * q = / r) by (cfield_paths; split; assumption).
+  assert (e2 : / q * / r * r = / q) by (cfield_paths; split; assumption).
   rewrite e1, e2 in h. exact h.
 Qed.
 
@@ -136,12 +133,12 @@ Section Sums.
     destruct (l _ _ s) as [a | b].
     - left. pose proof (plus_lt_plus _ _ _ _ a uy) as h.
       assert (eq : cof_of_Q (F := F) (q - u) + cof_of_Q u = cof_of_Q q).
-      { refine ((cof_of_Q_plus _ _)^ @ ap cof_of_Q _). q_ring. }
+      { refine ((cof_of_Q_plus _ _)^ @ ap cof_of_Q _). cring_paths. }
       rewrite eq in h. exact h.
     - right. pose proof (plus_lt_plus _ _ _ _ b yu) as h.
       assert (eq : cof_of_Q (F := F) (q - u + e.1) + cof_of_Q (u + e.1) = cof_of_Q r).
       { refine ((cof_of_Q_plus _ _)^ @ ap cof_of_Q _). cbn. unfold Q_two.
-        q_field. exact Q_two_Qneq. }
+        cfield_paths. exact Q_two_neq. }
       rewrite eq in h. exact h.
   Defined. (* data: the choice is computed with *)
 

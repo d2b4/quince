@@ -20,10 +20,8 @@
 
 From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders Apartness Monoid Group Ring
-  ApartRing PseudoOrder PseudoOrderedRing.
-From Quince.Numbers Require Import Rationals RationalsOrderedField RationalsTactic
-  RationalsMinMax Linarith Cuts CutsAdd CutsMult CutsBox CutsOrder CutsOrderAlg CutsRing
-  CutsApart.
+  ApartRing PseudoOrder PseudoOrderedRing CRingTactic.
+From Quince.Numbers Require Import Rationals RationalsOrderedField RationalsMinMax Linarith Cuts CutsAdd CutsMult CutsBox CutsOrder CutsOrderAlg CutsRing CutsApart.
 Local Open Scope hierarchy_scope.
 
 (** * 1. Strong extensionality of addition *)
@@ -92,7 +90,7 @@ Local Lemma Q_pos_of_mult_pos (a c : Q) : 0 < c -> 0 < a * c -> 0 < a.
 Proof.
   intros pc h. destruct (Q_le_lt_dec a 0) as [n | p].
   - apply Empty_rec. refine (Q_lt_not_le _ _ h _).
-    refine (transport (fun w => a * c ≤ w) _ (Q_mult_le_r c a 0 (Q_lt_le _ _ pc) n)). q_ring.
+    refine (transport (fun w => a * c ≤ w) _ (Q_mult_le_r c a 0 (Q_lt_le _ _ pc) n)). cring_paths.
   - exact p.
 Qed.
 
@@ -100,7 +98,7 @@ Local Lemma Q_neg_of_mult_pos (b c : Q) : c ≤ 0 -> 0 < b * c -> b < 0.
 Proof.
   intros nc h. destruct (Q_le_lt_dec 0 b) as [n | p].
   - apply Empty_rec. refine (Q_lt_not_le _ _ h _).
-    refine (transport (fun w => b * c ≤ w) _ (Q_mult_le_r_nonpos c 0 b nc n)). q_ring.
+    refine (transport (fun w => b * c ≤ w) _ (Q_mult_le_r_nonpos c 0 b nc n)). cring_paths.
   - exact p.
 Qed.
 

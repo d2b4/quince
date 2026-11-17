@@ -20,9 +20,8 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Int.
-From Quince.Hierarchy Require Import Operations Notations OrderedRing.
-From Quince.Numbers Require Import Int Rationals RationalsOrderedField RationalsTactic Linarith
-  OfInt QIntervals Cuts CutsAdd CutsBox CutsMult CutsSep CutsOrder CutsRing.
+From Quince.Hierarchy Require Import Operations Notations OrderedRing CRingTactic.
+From Quince.Numbers Require Import Int Rationals RationalsOrderedField Linarith OfInt QIntervals Cuts CutsAdd CutsBox CutsMult CutsSep CutsOrder CutsRing.
 Local Open Scope hierarchy_scope.
 
 (** * 1. Rationals below and above a cut *)
@@ -54,7 +53,7 @@ Proof.
   - intro l. refine (Trunc_rec _ (fst (cut_lower_rounded x (q - e)) l)). intros [r [p lr]].
     refine (transport (sumset (lower x) (lower (Q_cut e))) (_ : r + (q - r) = q)
               (sumset_in _ _ r (q - r) lr _)).
-    + q_ring.
+    + cring_paths.
     + change (q - r < e). linarith.
 Qed.
 
@@ -67,7 +66,7 @@ Proof.
   - intro u. refine (Trunc_rec _ (fst (cut_upper_rounded x (q - e)) u)). intros [r [p ur]].
     refine (transport (sumset (upper x) (upper (Q_cut e))) (_ : r + (q - r) = q)
               (sumset_in _ _ r (q - r) ur _)).
-    + q_ring.
+    + cring_paths.
     + change (e < q - r). linarith.
 Qed.
 

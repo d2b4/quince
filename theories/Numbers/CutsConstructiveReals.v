@@ -30,11 +30,8 @@
 
 From HoTT Require Import Basics Types Truncations.Core Colimits.Quotient Spaces.Int.
 From Quince.Hierarchy Require Import Operations Notations Monoid Ring ConstructiveField
-  ConstructiveOrderedField.
-From Quince.Numbers Require Import Int IntRing Rationals RationalsOrderedField RationalsTactic
-  Linarith OfInt OfQ OfQConstructive QPos Premetric ConstructiveReals Cuts CutsAdd CutsMult
-  CutsOrder CutsApprox CutsRing CutsApart CutsMinMax CutsApartRing CutsConstructiveField
-  CutsRationals.
+  ConstructiveOrderedField CRingTactic.
+From Quince.Numbers Require Import Int Rationals RationalsOrderedField Linarith OfInt OfQ OfQConstructive QPos Premetric ConstructiveReals Cuts CutsAdd CutsMult CutsOrder CutsApprox CutsRing CutsApart CutsMinMax CutsApartRing CutsConstructiveField CutsRationals.
 Local Open Scope hierarchy_scope.
 
 (** * 1. The rationals of the field *)
@@ -42,7 +39,7 @@ Local Open Scope hierarchy_scope.
 Lemma Q_frac_mult_den (n d : Int) (p : int_pos d) : frac n d p * of_int d = of_int n.
 Proof.
   rewrite (Q_of_int_frac n), (Q_of_int_frac d).
-  apply qglue. frac_simpl. int_ring.
+  apply qglue. frac_simpl. cring_paths.
 Qed.
 
 Section ConstructiveReals.

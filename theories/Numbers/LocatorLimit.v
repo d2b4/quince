@@ -17,10 +17,8 @@
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import Operations Notations Orders Apartness Monoid Group Ring
   ApartRing Field ConstructiveField PseudoOrder PseudoOrderedRing LatticeOfOrder
-  ConstructiveOrderedField OrderedRing OrderedField.
-From Quince.Numbers Require Import Int Rationals RationalsField RationalsOrder
-  RationalsOrderedField RationalsMinMax RationalsConstructive RationalsTactic QPos
-  OfQConstructive ConstructiveReals Premetric Linarith Locator LocatorArith.
+  ConstructiveOrderedField OrderedRing OrderedField CRingTactic.
+From Quince.Numbers Require Import Int Rationals RationalsField RationalsOrder RationalsOrderedField RationalsMinMax RationalsConstructive QPos OfQConstructive ConstructiveReals Premetric Linarith Locator LocatorArith.
 Local Open Scope hierarchy_scope.
 
 Section Limits.
@@ -47,7 +45,7 @@ Section Limits.
     - right. refine (transitivity c2 _).
       pose proof (pseudo_plus_lt_r _ _ (cof_of_Q e.1) b) as h.
       rewrite <- cof_of_Q_plus in h.
-      assert (eq : r - e.1 + e.1 = r) by q_ring.
+      assert (eq : r - e.1 + e.1 = r) by cring_paths.
       rewrite eq in h. exact h.
   Defined. (* data: the choice is computed with *)
 

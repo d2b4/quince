@@ -21,9 +21,8 @@
 
 From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders Apartness Monoid Ring
-  PseudoOrder.
-From Quince.Numbers Require Import Rationals RationalsOrderedField RationalsTactic Linarith
-  Cuts CutsAdd CutsAddLaws CutsMult CutsMultLaws CutsOrder CutsOrderAlg CutsRing.
+  PseudoOrder CRingTactic.
+From Quince.Numbers Require Import Rationals RationalsOrderedField Linarith Cuts CutsAdd CutsAddLaws CutsMult CutsMultLaws CutsOrder CutsOrderAlg CutsRing.
 Local Open Scope hierarchy_scope.
 
 (** * 1. Constructive order facts *)
@@ -41,7 +40,7 @@ Proof.
   intro h. refine (Trunc_functor (-1) _ h). intros [q [u l]]. change (q < 0) in l.
   exists (- q). split.
   - change (0 < - q). linarith.
-  - change (upper x (- - q)). refine (transport (upper x) _ u). q_ring.
+  - change (upper x (- - q)). refine (transport (upper x) _ u). cring_paths.
 Qed.
 
 Section Univalent.

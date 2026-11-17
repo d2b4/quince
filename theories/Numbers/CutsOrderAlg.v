@@ -25,11 +25,10 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import Operations Notations OrderedRing.
+From Quince.Hierarchy Require Import Operations Notations OrderedRing CRingTactic.
 From Quince.Numbers Require Import Rationals
  RationalsOrderedField RationalsTactic RationalsMinMax RationalsArchimedean Linarith Cuts
  CutsApprox CutsAdd CutsBox CutsMult CutsSep CutsOrder.
-From Stdlib Require Import Setoid Morphisms Ring.
 Local Open Scope hierarchy_scope.
 
 (** * 1. Addition and the order *)
@@ -48,7 +47,7 @@ Proof.
   refine (Trunc_functor (-1) _ (cut_approx z (b - a) d)). intros [c [lc uc]].
   exists (b + c). split.
   - refine (transport (sumset (upper x) (upper z)) (_ : a + (c + (b - a)) = b + c)
-              (sumset_in _ _ _ _ ua uc)). q_ring.
+              (sumset_in _ _ _ _ ua uc)). cring_paths.
   - exact (sumset_in _ _ _ _ lb lc).
 Qed.
 

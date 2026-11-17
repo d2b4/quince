@@ -26,8 +26,9 @@
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
 From HoTT Require Import Basics Types Truncations.Core Colimits.Quotient Spaces.Int.
-From Quince.Hierarchy Require Import Operations Notations Orders Apartness Ring Field.
-From Quince.Numbers Require Import Int IntRing Rationals RationalsRing.
+From Quince.Hierarchy Require Import Operations Notations Orders Apartness Ring Field
+  CRingTactic.
+From Quince.Numbers Require Import Int Rationals RationalsRing.
 Local Open Scope hierarchy_scope.
 Local Set Universe Minimization ToSet.
 
@@ -143,7 +144,7 @@ Proof.
   unfold frac_inv; cbn [frac_num frac_den].
   destruct (int_sign_cases n) as [[pn | zn] | nn], (int_sign_cases m) as [[pm | zm] | nm];
     frac_simpl.
-  - refine (int_eq_of_diff _ _ _ _ (- (1 : Int)) e _); int_ring.
+  - refine (int_eq_of_diff _ _ _ _ (- (1 : Int)) e _); cring_paths.
   - elim (int_pos_ne_zero _ (int_pos_mul n k pn pk) (e @ ap (fun w => w * d) zm @ int_mul_0_l d)).
   - elim (int_pos_not_neg (n * k) (int_pos_mul n k pn pk)
             (transport int_pos (int_mul_neg_l m d @ ap neg e^) (int_pos_mul (- m) d nm p))).
@@ -155,7 +156,7 @@ Proof.
             (transport int_pos (int_mul_neg_l n k @ ap neg e) (int_pos_mul (- n) k nn pk))).
   - elim (int_neg_pos_ne_zero (n * k) (transport int_pos (int_mul_neg_l n k) (int_pos_mul (- n) k nn pk))
             (e @ ap (fun w => w * d) zm @ int_mul_0_l d)).
-  - refine (int_eq_of_diff _ _ _ _ (- (1 : Int)) e _); int_ring.
+  - refine (int_eq_of_diff _ _ _ _ (- (1 : Int)) e _); cring_paths.
 Qed.
 
 Global Instance inv_Q : Inv Q
@@ -173,9 +174,9 @@ Lemma frac_mult_inv (q : Frac)
 Proof.
   destruct q as [n d p]. unfold frac_inv; cbn [frac_num frac_den].
   destruct (int_sign_cases n) as [[pn | zn] | nn]; frac_simpl.
-  - left. int_ring.
-  - right. refine (ap (fun w => w * one) zn @ _). int_ring.
-  - left. int_ring.
+  - left. cring_paths.
+  - right. refine (ap (fun w => w * one) zn @ _). cring_paths.
+  - left. cring_paths.
 Qed.
 
 Lemma Q_mult_inv_cases : forall x : Q, merely ((x / x = 1) + (x = 0)).

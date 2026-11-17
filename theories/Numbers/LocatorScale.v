@@ -22,10 +22,8 @@
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import Operations Notations Orders Apartness Monoid Group Ring
   ApartRing Field ConstructiveField PseudoOrder PseudoOrderedRing LatticeOfOrder
-  ConstructiveOrderedField OrderedRing OrderedField.
-From Quince.Numbers Require Import Int Rationals RationalsField RationalsOrder
-  RationalsOrderedField RationalsMinMax RationalsConstructive RationalsTactic QPos
-  OfQConstructive ConstructiveReals Linarith Locator LocatorBounds LocatorArith.
+  ConstructiveOrderedField OrderedRing OrderedField CRingTactic CFieldTactic.
+From Quince.Numbers Require Import Int Rationals RationalsField RationalsOrder RationalsOrderedField RationalsMinMax RationalsConstructive QPos OfQConstructive ConstructiveReals Linarith Locator LocatorBounds LocatorArith.
 Local Open Scope hierarchy_scope.
 
 (** * 1. A ring identity and two product bounds *)
@@ -71,7 +69,7 @@ Section Scale.
 
   Lemma Q_mult_div_cancel (c q : Q) (pc : 0 < c) : c * (q / c) = q.
   Proof.
-    q_field. intro h. exact (match Q_pos_ne_zero _ pc (Qeq_paths _ _ h) with end).
+    cfield_paths. exact (Q_pos_ne_zero _ pc).
   Qed.
 
   (** * 2. Rational multiples *)

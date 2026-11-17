@@ -27,10 +27,10 @@
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
 From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders OrderedRing OrderedField.
+From Quince.Hierarchy Require Import Operations Notations Orders OrderedRing OrderedField
+  CRingTactic.
 From Quince.Numbers Require Import Int Rationals RationalsRing RationalsField RationalsOrder
   RationalsOrderedField RationalsTactic RationalsMinMax Linarith QPos Premetric.
-From Stdlib Require Import Setoid Field.
 Local Open Scope hierarchy_scope.
 
 (** * 1. Closeness on [Q] *)
@@ -72,7 +72,7 @@ Proof.
     assert (pd : 0 < (m + e.1) / Q_two) by (unfold Q_two; linarith).
     assert (pd' : 0 < e.1 - (m + e.1) / Q_two) by (unfold Q_two; linarith).
     exists ((m + e.1) / Q_two; pd), (e.1 - (m + e.1) / Q_two; pd'). split.
-    + apply path_qpos. cbn. q_ring.
+    + apply path_qpos. cbn. cring_paths.
     + split; cbn; unfold Q_two; linarith.
   - intro m. strip_truncations. destruct m as [d [d' [p [a b]]]].
     pose proof d'.2 as h. cbn in h, a, b.

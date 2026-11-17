@@ -7,7 +7,7 @@
     (the Frac module's ring laws and the FracField module's F_ring)
     onto the Quince tower over Numbers/Rationals. Difference: upstream
     proves each law by rewriting with the ring laws of the base ring;
-    here every law is one call of [int_ring] after quotient induction
+    here every law is one call of [cring_paths] after quotient induction
     into an hProp, which needs no Funext because [Q] is a set.
 
     Contents:
@@ -21,14 +21,14 @@
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
 From HoTT Require Import Basics Types Truncations.Core Colimits.Quotient Spaces.Int.
-From Quince.Hierarchy Require Import Operations Notations Monoid Ring.
-From Quince.Numbers Require Import Int IntRing Rationals.
+From Quince.Hierarchy Require Import Operations Notations Monoid Ring CRingTactic.
+From Quince.Numbers Require Import Int Rationals.
 Local Open Scope hierarchy_scope.
 Local Set Universe Minimization ToSet.
 
 (** A law on classes is a path between classes, which [qglue] turns
     into a cross-multiplication identity over the integers. *)
-Local Ltac q_law := apply qglue; frac_simpl; int_ring.
+Local Ltac q_law := apply qglue; frac_simpl; cring_paths.
 
 (** * 1. The additive laws *)
 

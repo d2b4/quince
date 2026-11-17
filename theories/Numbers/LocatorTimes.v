@@ -25,11 +25,8 @@
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import Operations Notations Orders Apartness Monoid Group Ring
   ApartRing Field ConstructiveField PseudoOrder PseudoOrderedRing LatticeOfOrder
-  ConstructiveOrderedField OrderedRing OrderedField.
-From Quince.Numbers Require Import Int Rationals RationalsField RationalsOrder
-  RationalsOrderedField RationalsMinMax RationalsConstructive RationalsTactic QPos
-  OfQConstructive ConstructiveReals Linarith Locator LocatorBounds LocatorArith
-  LocatorScale.
+  ConstructiveOrderedField OrderedRing OrderedField CRingTactic CFieldTactic.
+From Quince.Numbers Require Import Int Rationals RationalsField RationalsOrder RationalsOrderedField RationalsMinMax RationalsConstructive QPos OfQConstructive ConstructiveReals Linarith Locator LocatorBounds LocatorArith LocatorScale.
 Local Open Scope hierarchy_scope.
 
 (** * 1. Products of positive elements *)
@@ -45,7 +42,7 @@ Proof.
   pose proof (Q_mult_lt_l d (u + v + d) (Bx + By + 2) hd0 ltac:(linarith)) as h1.
   pose proof (Q_mult_le_r (Bx + By + 2) _ _ (Q_lt_le _ _ pK) hdK) as h2.
   assert (h3 : (r - q) / (Bx + By + 2) * (Bx + By + 2) = r - q).
-  { q_field. intro h. exact (match Q_pos_ne_zero _ pK (Qeq_paths _ _ h) with end). }
+  { cfield_paths. exact (Q_pos_ne_zero _ pK). }
   rewrite h3 in h2. linarith.
 Qed.
 

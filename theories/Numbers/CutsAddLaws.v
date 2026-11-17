@@ -20,10 +20,8 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Numbers Require Import Rationals
- RationalsOrderedField RationalsTactic RationalsMinMax Linarith Cuts CutsApprox CutsAdd.
-From Stdlib Require Import Setoid Morphisms Ring Field.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic.
+From Quince.Numbers Require Import Rationals RationalsOrderedField RationalsMinMax Linarith Cuts CutsApprox CutsAdd.
 Local Open Scope hierarchy_scope.
 
 (** * 1. Sums of predicates commute and associate *)
@@ -32,7 +30,7 @@ Lemma sumset_comm (A B : Q -> HProp) (q : Q) : sumset A B q -> sumset B A q.
 Proof.
   intro h. refine (Trunc_rec _ h). intros [r [s [[a b] e]]].
   refine (transport (sumset B A) (_ : s + r = q) (sumset_in _ _ _ _ b a)).
-  rewrite e. q_ring.
+  rewrite e. cring_paths.
 Qed.
 
 Lemma sumset_assoc_l (A B C : Q -> HProp) (q : Q)
@@ -42,7 +40,7 @@ Proof.
   refine (Trunc_rec _ h'). intros [s [u [[b c] e']]].
   refine (transport (sumset (sumset A B) C) (_ : r + s + u = q)
             (sumset_in _ _ _ _ (sumset_in _ _ _ _ a b) c)).
-  rewrite e, e'. q_ring.
+  rewrite e, e'. cring_paths.
 Qed.
 
 Lemma sumset_assoc_r (A B C : Q -> HProp) (q : Q)
@@ -52,7 +50,7 @@ Proof.
   refine (Trunc_rec _ h'). intros [r [s [[a b] e']]].
   refine (transport (sumset A (sumset B C)) (_ : r + (s + u) = q)
             (sumset_in _ _ _ _ a (sumset_in _ _ _ _ b c))).
-  rewrite e, e'. q_ring.
+  rewrite e, e'. cring_paths.
 Qed.
 
 Section Laws.
@@ -82,7 +80,7 @@ Section Laws.
       rewrite e. linarith.
     - intro l. refine (Trunc_rec _ (fst (cut_lower_rounded x q) l)). intros [r [p l']].
       refine (transport (sumset (lower x) (lower cut_zero)) (_ : r + (q - r) = q)
-                (sumset_in _ _ _ _ l' _)); [q_ring |].
+                (sumset_in _ _ _ _ l' _)); [cring_paths |].
       change (q - r < 0). linarith.
     - intro h. refine (Trunc_rec _ h). intros [a [s [[u p] e]]].
       change (0 < s) in p. refine (upper_up x a q _ u).
@@ -90,7 +88,7 @@ Section Laws.
     - intro u. refine (Trunc_rec _ (fst (cut_upper_rounded x q) u)). intros [a [p u']].
       assert (d : 0 < q - a) by linarith.
       refine (transport (sumset (upper x) (upper cut_zero)) (_ : a + (q - a) = q)
-                (sumset_in _ _ _ _ u' d)). q_ring.
+                (sumset_in _ _ _ _ u' d)). cring_paths.
   Qed.
 
   (** * 4. Inverses *)
@@ -106,7 +104,7 @@ Section Laws.
       refine (Trunc_rec _ (cut_approx x (- q) pe)). intros [c [l u]].
       refine (transport (sumset (lower x) (lower (cut_neg x))) (_ : c + - (c + - q) = q)
                 (sumset_in (lower x) (lower (cut_neg x)) c (- (c + - q)) l
-                   (transport (upper x) (_ : c + - q = - - (c + - q)) u))); q_ring.
+                   (transport (upper x) (_ : c + - q = - - (c + - q)) u))); cring_paths.
     - intro h. refine (Trunc_rec _ h). intros [a [b [[u l] e]]].
       change (0 < q).
       pose proof (lower_lt_upper x _ _ l u). rewrite e. linarith.
@@ -114,7 +112,7 @@ Section Laws.
       refine (Trunc_rec _ (cut_approx x q p)). intros [c [l u]].
       refine (transport (sumset (upper x) (upper (cut_neg x))) (_ : c + q + - c = q)
                 (sumset_in (upper x) (upper (cut_neg x)) (c + q) (- c) u
-                   (transport (lower x) (_ : c = - - c) l))); q_ring.
+                   (transport (lower x) (_ : c = - - c) l))); cring_paths.
   Qed.
 
   Theorem cut_plus_zero_l (x : Cut) : cut_plus cut_zero x = x.

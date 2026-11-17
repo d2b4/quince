@@ -21,9 +21,9 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core Colimits.Quotient Spaces.Int.
-From Quince.Hierarchy Require Import Operations Notations Orders.
+From Quince.Hierarchy Require Import Operations Notations Orders CRingTactic.
 From Quince.Hierarchy Require Import OrderedRing OrderedField.
-From Quince.Numbers Require Import Int IntRing IntSign Rationals.
+From Quince.Numbers Require Import Int IntSign Rationals.
 From Quince.Numbers Require Import RationalsField RationalsOrder RationalsOrderedField.
 From Quince.Numbers Require Import OfInt OfQ.
 Local Open Scope hierarchy_scope.
@@ -108,7 +108,7 @@ Proof.
   change (of_int n / of_int d = frac n d p).
   rewrite (Q_of_int_frac n), (Q_of_int_frac d).
   destruct d as [d | | d]; try exact (Empty_rec p).
-  apply qglue. frac_simpl. unfold frac_inv; cbn [int_sign_cases frac_num frac_den]. int_ring.
+  apply qglue. frac_simpl. unfold frac_inv; cbn [int_sign_cases frac_num frac_den]. cring_paths.
 Qed.
 
 Example of_Q_Q_half : Q_eqb (of_Q (frac 1 2 tt)) (frac 1 2 tt) = true := idpath.

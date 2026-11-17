@@ -18,10 +18,8 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Operations Notations OrderedRing.
-From Quince.Numbers Require Import Rationals RationalsOrder
- RationalsOrderedField RationalsTactic RationalsMinMax Linarith.
-From Stdlib Require Import Setoid Morphisms Ring.
+From Quince.Hierarchy Require Import Operations Notations OrderedRing CRingTactic.
+From Quince.Numbers Require Import Rationals RationalsOrder RationalsOrderedField RationalsMinMax Linarith.
 Local Open Scope hierarchy_scope.
 
 (** * 1. A product lies between corner products *)
@@ -64,10 +62,10 @@ Proof.
   destruct (Q_le_lt_dec 0 u) as [u0 | un], (Q_le_lt_dec 0 t) as [t0 | tn].
   - exact (Q_le_trans _ _ _ (Q_mult_le_l u t M u0 p4) (Q_mult_le_r M u w M0 p2)).
   - pose proof (Q_mult_le_l u t 0 u0 (Q_lt_le _ _ tn)) as h.
-    assert (e : u * 0 = 0) by q_ring. rewrite e in h. linarith.
+    assert (e : u * 0 = 0) by cring_paths. rewrite e in h. linarith.
   - pose proof (Q_mult_le_r t u 0 t0 (Q_lt_le _ _ un)) as h.
-    assert (e : 0 * t = 0) by q_ring. rewrite e in h. linarith.
-  - assert (e : u * t = - u * - t) by q_ring. rewrite e.
+    assert (e : 0 * t = 0) by cring_paths. rewrite e in h. linarith.
+  - assert (e : u * t = - u * - t) by cring_paths. rewrite e.
     exact (Q_le_trans _ _ _ (Q_mult_le_r (- t) (- u) w ltac:(linarith) ltac:(linarith))
              (Q_mult_le_l w (- t) M w0 ltac:(linarith))).
 Qed.
@@ -82,8 +80,8 @@ Lemma diff_bound (a b c d Mx My s s' t t' : Q)
 Proof.
   pose proof (prod_bound (s - s') t (b - a) My ltac:(linarith) ltac:(linarith) my my') as h1.
   pose proof (prod_bound (t - t') s' (d - c) Mx ltac:(linarith) ltac:(linarith) mx mx') as h2.
-  assert (e1 : s * t - s' * t' = (s - s') * t + (t - t') * s') by q_ring.
-  assert (e2 : Mx * (d - c) = (d - c) * Mx) by q_ring.
+  assert (e1 : s * t - s' * t' = (s - s') * t + (t - t') * s') by cring_paths.
+  assert (e2 : Mx * (d - c) = (d - c) * Mx) by cring_paths.
   rewrite e1, e2. linarith.
 Qed.
 

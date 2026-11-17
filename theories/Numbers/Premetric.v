@@ -43,10 +43,9 @@
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
 From HoTT Require Import Basics Types Truncations.Core Universes.HSet.
-From Quince.Hierarchy Require Import Operations Notations Orders.
+From Quince.Hierarchy Require Import Operations Notations Orders CRingTactic CFieldTactic.
 From Quince.Numbers Require Import Rationals RationalsRing RationalsField RationalsOrder
   RationalsTactic RationalsMinMax QPos.
-From Stdlib Require Import Setoid Field.
 Local Open Scope hierarchy_scope.
 
 (** * 1. The classes *)
@@ -157,7 +156,7 @@ Section Limits.
     apply within_separated. intro e.
     set (q := qpos_half (qpos_half e)).
     assert (r : qpos_plus (qpos_plus q q) (qpos_plus q q) = e).
-    { apply path_qpos. cbn. unfold Q_two. q_field. exact Q_two_Qneq. }
+    { apply path_qpos. cbn. unfold Q_two. cfield_paths. exact Q_two_neq. }
     refine (transport (fun t => within t l1 l2) r _).
     exact (within_triangular _ (x q) _ _ _ (premetric_symm _ (E1 q q)) (E2 q q)).
   Qed.
@@ -192,7 +191,7 @@ Section Limits.
     : within e (lim x) (lim y).
   Proof.
     assert (r : qpos_plus (qpos_plus e' d) n = e).
-    { rewrite He. apply path_qpos. cbn. q_ring. }
+    { rewrite He. apply path_qpos. cbn. cring_paths. }
     refine (transport (fun t => within t (lim x) (lim y)) r _).
     apply within_through_approx. apply premetric_symm.
     apply within_through_approx. exact (premetric_symm _ xi).
@@ -206,7 +205,7 @@ Section Limits.
       (qpos_plus e (qpos_third d)) _ (E _ _)).
     pose proof (qpos_split3 d) as s.
     apply path_qpos. apply (ap (fun t : Qpos => t.1)) in s. cbn in s |- *.
-    refine (ap (plus e.1) s @ _). q_ring.
+    refine (ap (plus e.1) s @ _). cring_paths.
   Qed.
 
 End Limits.

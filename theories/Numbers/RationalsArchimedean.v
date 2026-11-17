@@ -2,7 +2,7 @@
     of some natural number, and so every rational lies below some
     natural multiple of any positive rational. The bound is found on a
     representing fraction n / d by cases on the sign of [n], with the
-    integers written through [of_nat] so that [int_ring] closes the
+    integers written through [of_nat] so that [cring_paths] closes the
     arithmetic.
 
     Original; nothing is copied.
@@ -17,9 +17,8 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core Colimits.Quotient Spaces.Int.
-From Quince.Hierarchy Require Import Operations Notations Ring OrderedRing.
-From Quince.Numbers Require Import Int IntRing IntOrder IntSign Rationals
- RationalsOrderedField RationalsTactic.
+From Quince.Hierarchy Require Import Operations Notations Ring OrderedRing CRingTactic.
+From Quince.Numbers Require Import Int IntOrder IntSign Rationals RationalsOrderedField RationalsTactic.
 From Stdlib Require Import Setoid Morphisms Ring Field.
 Local Open Scope hierarchy_scope.
 
@@ -51,17 +50,17 @@ Proof.
   - exists 1%nat.
     change (negS k) with (- posS k). rewrite (posS_of_nat k).
     refine (transport int_pos (_ : 1 + of_nat (j + S k)%nat = _) (int_pos_succ _)).
-    rewrite of_nat_add. cbn [of_nat]. int_ring.
+    rewrite of_nat_add. cbn [of_nat]. cring_paths.
   - exists 1%nat.
     assert (e : 1 + of_nat j = of_nat (A := Int) 1 * (1 + of_nat j) - 0)
-      by (cbn [of_nat]; int_ring).
+      by (cbn [of_nat]; cring_paths).
     exact (transport int_pos e (int_pos_succ j)).
   - exists (S (S k)).
     rewrite (posS_of_nat k).
     refine (transport int_pos (_ : 1 + of_nat j * of_nat (S (S k)) = _)
               (int_pos_succ_nonneg _ (int_nonneg_mul _ _ (int_nonneg_of_nat' j)
                                         (int_nonneg_of_nat' (S (S k)))))).
-    cbn [of_nat]. int_ring.
+    cbn [of_nat]. cring_paths.
 Qed.
 
 (** * 2. Naturals in the rationals *)
@@ -70,7 +69,7 @@ Lemma Q_of_nat_frac (m : nat) : of_nat m = of_frac (Build_Frac (of_nat m) 1 tt).
 Proof.
   induction m as [| m IH]; [reflexivity |].
   change (1 + of_nat m = of_frac (Build_Frac (1 + of_nat m) 1 tt)). rewrite IH.
-  apply qglue. frac_simpl. int_ring.
+  apply qglue. frac_simpl. cring_paths.
 Qed.
 
 (** * 3. The Archimedean property *)
@@ -81,7 +80,7 @@ Proof.
   destruct (int_archimedean n d p) as [m H].
   apply tr. exists m. rewrite Q_of_nat_frac.
   change (int_pos_b (of_nat m * d - n * 1) = true). apply int_pos_to_b.
-  refine (transport int_pos _ H). int_ring.
+  refine (transport int_pos _ H). cring_paths.
 Qed.
 
 Lemma Q_archimedean_scaled (d e : Q) : 0 < e -> merely {m : nat & d < of_nat m * e}.

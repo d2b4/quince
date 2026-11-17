@@ -33,10 +33,9 @@
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
 From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders.
+From Quince.Hierarchy Require Import Operations Notations Orders CRingTactic CFieldTactic.
 From Quince.Numbers Require Import Int Rationals RationalsRing RationalsField RationalsOrder
   RationalsTactic RationalsMinMax QPos Premetric PremetricQ.
-From Stdlib Require Import Setoid Field.
 Local Open Scope hierarchy_scope.
 
 (** * 1. Products *)
@@ -159,7 +158,7 @@ Section Arrow.
       destruct E1 as [d1 [d1' [p1 E1]]], E2 as [d2 [d2' [p2 E2]]].
       refine (tr (qpos_plus d1 d2; (qpos_plus d1' d2'; (_, fun x =>
         within_triangular _ (g x) _ _ _ (E1 x) (E2 x))))).
-      rewrite p1, p2. apply path_qpos. cbn. q_ring.
+      rewrite p1, p2. apply path_qpos. cbn. cring_paths.
     - intros e f g. split.
       + intro E. strip_truncations. destruct E as [d [d' [p E]]].
         refine (tr (qpos_plus d (qpos_half d'); (qpos_half d'; (_,
@@ -190,7 +189,7 @@ Section Arrow.
     intros f e d.
     refine (tr (qpos_plus (qpos_half e) d; (qpos_half e; (_,
       fun x => cauchy_complete (approx_at f x) (qpos_half e) d)))).
-    apply path_qpos. cbn. unfold Q_two. q_field. exact Q_two_Qneq.
+    apply path_qpos. cbn. unfold Q_two. cfield_paths. exact Q_two_neq.
   Qed.
 
 End Arrow.

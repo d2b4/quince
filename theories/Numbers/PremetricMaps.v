@@ -50,10 +50,8 @@
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
 From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders.
-From Quince.Numbers Require Import Int Rationals RationalsRing RationalsField RationalsOrder
-  RationalsTactic RationalsMinMax QPos Premetric PremetricQ PremetricProd.
-From Stdlib Require Import Setoid Field.
+From Quince.Hierarchy Require Import Operations Notations Orders CRingTactic.
+From Quince.Numbers Require Import Int Rationals RationalsRing RationalsField RationalsOrder RationalsMinMax QPos Premetric PremetricQ PremetricProd.
 Local Open Scope hierarchy_scope.
 
 (** * 1. The classes *)
@@ -95,14 +93,14 @@ Section Kinds.
     : IsLipschitz f qpos_one.
   Proof.
     intros e x y xi.
-    assert (r : e = qpos_mult qpos_one e) by (apply path_qpos; cbn; q_ring).
+    assert (r : e = qpos_mult qpos_one e) by (apply path_qpos; cbn; cring_paths).
     exact (transport (fun t => within t (f x) (f y)) r (non_expanding f xi)).
   Qed.
 
   Lemma nonexpanding_lipschitz_one `{!IsLipschitz f qpos_one} : IsNonExpanding f.
   Proof.
     intros e x y xi.
-    assert (r : qpos_mult qpos_one e = e) by (apply path_qpos; cbn; q_ring).
+    assert (r : qpos_mult qpos_one e = e) by (apply path_qpos; cbn; cring_paths).
     exact (transport (fun t => within t (f x) (f y)) r (lipschitz f qpos_one xi)).
   Qed.
 
@@ -155,7 +153,7 @@ Section Compositions.
   Proof.
     intros e x y xi.
     assert (r : qpos_mult Lg (qpos_mult Lf e) = qpos_mult (qpos_mult Lg Lf) e)
-      by (apply path_qpos; cbn; q_ring).
+      by (apply path_qpos; cbn; cring_paths).
     exact (transport (fun t => within t (g (f x)) (g (f y))) r
              (lipschitz g Lg (lipschitz f Lf xi))).
   Qed.
@@ -208,7 +206,7 @@ Section LipschitzLim.
     pose proof (fst (within_rounded _ _ _) xi) as m. strip_truncations.
     destruct m as [d [d' [p xi']]].
     assert (r : qpos_plus (qpos_mult L d) (qpos_mult L d') = qpos_mult L e)
-      by (rewrite p; apply path_qpos; cbn; q_ring).
+      by (rewrite p; apply path_qpos; cbn; cring_paths).
     rewrite <- r.
     apply (lim_same_distance (approx_at s x) (approx_at s y)).
     intros d0 n. apply within_plus. exact (lipschitz (s n) L xi').

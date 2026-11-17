@@ -33,10 +33,9 @@
 
 From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders Monoid Ring OrderedRing
-  OrderedField.
+  OrderedField CRingTactic CFieldTactic.
 From Quince.Numbers Require Import Int Rationals RationalsRing RationalsField RationalsOrder
   RationalsOrderedField RationalsTactic RationalsMinMax RationalsArchimedean Linarith.
-From Stdlib Require Import Setoid Field.
 Local Open Scope hierarchy_scope.
 
 (** * 1. The positive rationals, and paths between them *)
@@ -68,11 +67,11 @@ Example qpos_mult_Q
   := idpath.
 
 Lemma qpos_plus_comm (d e : Qpos) : qpos_plus d e = qpos_plus e d.
-Proof. apply path_qpos. cbn. q_ring. Qed.
+Proof. apply path_qpos. cbn. cring_paths. Qed.
 
 Lemma qpos_plus_assoc (c d e : Qpos)
   : qpos_plus c (qpos_plus d e) = qpos_plus (qpos_plus c d) e.
-Proof. apply path_qpos. cbn. q_ring. Qed.
+Proof. apply path_qpos. cbn. cring_paths. Qed.
 
 (** * 3. Halves, thirds and quotients *)
 
@@ -94,14 +93,14 @@ Example qpos_third_Q
   : Q_eqb (qpos_third (frac 1 2 tt; idpath)).1 (frac 1 6 tt) = true := idpath.
 
 Lemma qpos_split2 (e : Qpos) : e = qpos_plus (qpos_half e) (qpos_half e).
-Proof. apply path_qpos. cbn. unfold Q_two. q_field. exact Q_two_Qneq. Qed.
+Proof. apply path_qpos. cbn. unfold Q_two. cfield_paths. exact Q_two_neq. Qed.
 
 Lemma qpos_split3 (e : Qpos)
   : e = qpos_plus (qpos_plus (qpos_third e) (qpos_third e)) (qpos_third e).
 Proof.
   apply path_qpos. cbn. transitivity (e.1 * (Q_three / Q_three)).
-  { rewrite (Q_mult_inv Q_three (Q_pos_ne_zero _ Q_three_pos)). q_ring. }
-  set (t := / Q_three). unfold Q_three. q_ring.
+  { rewrite (Q_mult_inv Q_three (Q_pos_ne_zero _ Q_three_pos)). cring_paths. }
+  set (t := / Q_three). unfold Q_three. cring_paths.
 Qed.
 
 (** The quotient [e / L], upstream's [e / L] in [Q+], with [L * (e / L) = e]. *)
@@ -114,8 +113,8 @@ Example qpos_div_Q
 
 Lemma qpos_mult_div (L e : Qpos) : qpos_mult L (qpos_div e L) = e.
 Proof.
-  apply path_qpos. cbn. q_field.
-  intro h. exact (match Q_pos_ne_zero _ L.2 (Qeq_paths _ _ h) with end).
+  apply path_qpos. cbn. cfield_paths.
+  exact (Q_pos_ne_zero _ L.2).
 Qed.
 
 (** * 4. Differences, minima, maxima and common parts *)
@@ -123,7 +122,7 @@ Qed.
 Definition qpos_diff (q r : Q) (p : q < r) : Qpos := (r - q; sub_pos_of_lt q r p).
 
 Lemma qpos_diff_pr (q r : Q) (p : q < r) : r = q + (qpos_diff q r p).1.
-Proof. cbn. q_ring. Qed.
+Proof. cbn. cring_paths. Qed.
 
 Example qpos_diff_Q
   : Q_eqb (qpos_diff (frac 1 3 tt) (frac 1 2 tt) idpath).1 (frac 1 6 tt) = true := idpath.

@@ -29,10 +29,8 @@
 
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import Operations Notations Orders OrderedRing OrderedField
-  OrderedSquares Lattice LatticeOfOrder DecidablePseudoOrder.
-From Quince.Numbers Require Import Rationals RationalsRing
- RationalsOrderedField RationalsTactic Linarith.
-From Stdlib Require Import Setoid Morphisms Ring.
+  OrderedSquares Lattice LatticeOfOrder DecidablePseudoOrder CRingTactic.
+From Quince.Numbers Require Import Rationals RationalsRing RationalsOrderedField Linarith.
 Local Open Scope hierarchy_scope.
 
 (** * 1. Mixed transitivity, decision and rewriting *)
@@ -68,7 +66,7 @@ Proof. exact (mult_le_r x y z). Qed.
 Lemma Q_mult_le_l_nonpos (x y z : Q) : x ≤ 0 -> y ≤ z -> x * z ≤ x * y.
 Proof.
   intros px p. pose proof (Q_mult_le_l (- x) y z ltac:(linarith) p) as h.
-  assert (ey : - x * y = - (x * y)) by q_ring. assert (ez : - x * z = - (x * z)) by q_ring.
+  assert (ey : - x * y = - (x * y)) by cring_paths. assert (ez : - x * z = - (x * z)) by cring_paths.
   rewrite ey, ez in h. linarith.
 Qed.
 

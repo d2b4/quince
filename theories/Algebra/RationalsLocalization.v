@@ -30,8 +30,9 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core Colimits.Quotient Spaces.Int.
-From Quince.Hierarchy Require Import Operations Notations Monoid Ring Field OrderedRing.
-From Quince.Numbers Require Import Int IntRing OfInt Rationals RationalsRing OfQ.
+From Quince.Hierarchy Require Import Operations Notations Monoid Ring Field OrderedRing
+  CRingTactic.
+From Quince.Numbers Require Import Int OfInt Rationals RationalsRing OfQ.
 From Quince.Algebra Require Import RingHom IntInitial Localization LocalizationRing LocalizationRec.
 
 Local Open Scope hierarchy_scope.
@@ -65,7 +66,7 @@ Lemma fraction_eq_frac_eq (f g : Fraction int_pos) (e : fraction_eq int_pos f g)
 Proof.
   destruct e as [x [px e]]. unfold frac_eq; cbn.
   apply (intdom_mult_cancel_l x _ _ (int_pos_ne_zero x px)).
-  refine (_ @ e @ _); int_ring.
+  refine (_ @ e @ _); cring_paths.
 Qed.
 
 Definition Q_to_loc : Q -> QL
@@ -114,7 +115,7 @@ Proof.
   assert (hu : forall s ss, of_int (A := B) s * u s ss = 1).
   { intros s ss. unfold u. rewrite <- (ringhom_of_int g s), <- (ringhom_mult g), (Q_of_int_frac s).
     refine (_ @ ringhom_one g). apply ap. apply qglue. unfold frac_eq; cbn.
-    change (s * 1 * 1 = s + 0 + 0). int_ring. }
+    change (s * 1 * 1 = s + 0 + 0). cring_paths. }
   assert (hg : forall a, g (loc_to_Q (loc_in int_pos a)) = of_int a)
     by (intro a; rewrite loc_to_Q_in; exact (ringhom_of_int g a)).
   assert (hh : forall a, h (loc_to_Q (loc_in int_pos a)) = of_int a)

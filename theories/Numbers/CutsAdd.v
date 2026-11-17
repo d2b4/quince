@@ -21,10 +21,9 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import Operations Notations.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic.
 From Quince.Numbers Require Import Rationals
  RationalsOrderedField RationalsTactic RationalsMinMax Linarith Cuts CutsApprox.
-From Stdlib Require Import Setoid Morphisms Ring Field.
 Local Open Scope hierarchy_scope.
 
 (** * 1. Sums of predicates *)
@@ -56,7 +55,7 @@ Proof.
       assert (d : r - (q' - q) < r) by linarith.
       refine (transport (sumset (lower x) (lower y)) (_ : r - (q' - q) + s = q)
                 (sumset_in _ _ _ _ (lower_down x _ r d lr) ls)).
-      rewrite e. q_ring.
+      rewrite e. cring_paths.
   - intro r. split.
     + intro h. refine (Trunc_rec _ h). intros [a [b [[ua ub] e]]].
       refine (Trunc_rec _ (fst (cut_upper_rounded x a) ua)). intros [a' [p ua']].
@@ -67,7 +66,7 @@ Proof.
       assert (d : a < a + (r - q)) by linarith.
       refine (transport (sumset (upper x) (upper y)) (_ : a + (r - q) + b = r)
                 (sumset_in _ _ _ _ (upper_up x a _ d ua) ub)).
-      rewrite e. q_ring.
+      rewrite e. cring_paths.
   - intros q hl hu. refine (Trunc_rec _ hl). intros [r [s [[lr ls] e]]].
     refine (Trunc_rec _ hu). intros [a [b [[ua ub] e']]].
     pose proof (lower_lt_upper x r a lr ua). pose proof (lower_lt_upper y s b ls ub).
@@ -76,21 +75,21 @@ Proof.
     set (e := (r - q) / Q_two).
     assert (pe : 0 < e) by (unfold e, Q_two; linarith).
     assert (Hr : q + e + e = r).
-    { transitivity (q + (e + e)); [q_ring |]. unfold e. rewrite Q_halves. q_ring. }
+    { transitivity (q + (e + e)); [cring_paths |]. unfold e. rewrite Q_halves. cring_paths. }
     refine (Trunc_rec _ (cut_approx x e pe)). intros [c [lc uc]].
     refine (Trunc_rec _ (cut_approx y e pe)). intros [d [ld ud]].
     apply tr. destruct (Q_trichotomy q (c + d)) as [[l | k] | g].
     + left.
       assert (lt : q - d < c) by linarith.
       refine (transport (sumset (lower x) (lower y)) (_ : q - d + d = q)
-                (sumset_in _ _ _ _ (lower_down x _ c lt lc) ld)). q_ring.
+                (sumset_in _ _ _ _ (lower_down x _ c lt lc) ld)). cring_paths.
     + right. refine (transport (sumset (upper x) (upper y)) (_ : c + e + (d + e) = r)
                        (sumset_in _ _ _ _ uc ud)).
-      rewrite <- Hr, k. q_ring.
+      rewrite <- Hr, k. cring_paths.
     + right.
       assert (gt : c + e < r - (d + e)) by (rewrite <- Hr; linarith).
       refine (transport (sumset (upper x) (upper y)) (_ : r - (d + e) + (d + e) = r)
-                (sumset_in _ _ _ _ (upper_up x (c + e) _ gt uc) ud)). q_ring.
+                (sumset_in _ _ _ _ (upper_up x (c + e) _ gt uc) ud)). cring_paths.
 Defined. (* data: its value is computed with *)
 
 Example cut_plus_lower (x y : Cut) (q : Q)
@@ -102,19 +101,19 @@ Definition cut_neg (x : Cut) : Cut.
 Proof.
   srapply (Build_Cut (fun q => upper x (- q)) (fun q => lower x (- q))).
   - refine (Trunc_functor (-1) (fun h => _) (cut_upper_inhabited x)). destruct h as [b u].
-    exists (- b). refine (transport (upper x) (_ : b = - - b) u). q_ring.
+    exists (- b). refine (transport (upper x) (_ : b = - - b) u). cring_paths.
   - refine (Trunc_functor (-1) (fun h => _) (cut_lower_inhabited x)). destruct h as [a l].
-    exists (- a). refine (transport (lower x) (_ : a = - - a) l). q_ring.
+    exists (- a). refine (transport (lower x) (_ : a = - - a) l). cring_paths.
   - intro q. split.
     + intro u. refine (Trunc_functor (-1) (fun h => _) (fst (cut_upper_rounded x (- q)) u)).
       destruct h as [a [p ua]]. exists (- a).
-      refine (_, transport (upper x) _ ua); [linarith | q_ring].
+      refine (_, transport (upper x) _ ua); [linarith | cring_paths].
     + intro h. refine (Trunc_rec _ h). intros [r [p u]].
       exact (upper_up x (- r) (- q) ltac:(linarith) u).
   - intro r. split.
     + intro l. refine (Trunc_functor (-1) (fun h => _) (fst (cut_lower_rounded x (- r)) l)).
       destruct h as [a [p la]]. exists (- a).
-      refine (_, transport (lower x) _ la); [linarith | q_ring].
+      refine (_, transport (lower x) _ la); [linarith | cring_paths].
     + intro h. refine (Trunc_rec _ h). intros [q [p l]].
       exact (lower_down x (- r) (- q) ltac:(linarith) l).
   - intros q u l. exact (cut_disjoint x (- q) l u).

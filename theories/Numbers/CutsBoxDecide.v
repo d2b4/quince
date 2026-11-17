@@ -18,7 +18,7 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import Operations Notations OrderedRing.
+From Quince.Hierarchy Require Import Operations Notations OrderedRing CRingTactic.
 From Quince.Numbers Require Import Rationals RationalsOrder
  RationalsOrderedField RationalsTactic RationalsMinMax Linarith QIntervals Cuts CutsApprox
  CutsBox.
@@ -64,7 +64,7 @@ Proof.
   { assert (eK : e * K = δ).
     { unfold e. apply Qeq_paths. field. intro h.
       exact (match Q_pos_ne_zero K pK (Qeq_paths _ _ h) with end). }
-    assert (eM : e * My + Mx * e = e * (Mx + My)) by q_ring.
+    assert (eM : e * My + Mx * e = e * (Mx + My)) by cring_paths.
     rewrite eM, <- eK. apply (Q_mult_lt_l e _ _ pe). unfold K. linarith. }
   refine (Trunc_rec _ (cut_approx x e pe)). intros [a1 [la1 ua1]].
   refine (Trunc_rec _ (cut_approx y e pe)). intros [c1 [lc1 uc1]].
@@ -95,7 +95,7 @@ Proof.
   assert (finish : forall s' t', a ≤ s' -> s' ≤ b -> c ≤ t' -> t' ≤ d -> s' * t' ≤ q
                    -> corners_lt r a b c d).
   { intros s' t' h1 h2 h3 h4 k.
-    assert (qr : q + δ = r) by (unfold δ; q_ring).
+    assert (qr : q + δ = r) by (unfold δ; cring_paths).
     assert (step : forall s t, a ≤ s -> s ≤ b -> c ≤ t -> t ≤ d -> s * t < r).
     { intros s t g1 g2 g3 g4.
       pose proof (close s s' t t' g1 g2 h1 h2 g3 g4 h3 h4). rewrite <- qr. linarith. }

@@ -92,3 +92,13 @@ is written and when to add one.
   carries a cast `(2 : R)`, and Ltac's patterns compare syntactically.
   Use `refine (fun p => ne_of_lt z t _ p^); assumption`, which compares
   by conversion (2026-11-16).
+- "The reference Logic.False was not found" in a file that imports no Stdlib module,
+  after migrating files below it from `q_ring`, `int_ring` or `field_paths` to
+  `cring_paths` and dropping their Stdlib imports: the file had Rocq's own `Logic`
+  only through those imports. State the goal with HoTT's `Empty`, or import what it
+  names; do not add a Stdlib import back (`Numbers/LinarithTests`, 2026-11-16).
+- `q_field`'s side goal `Logic.not (Qeq q 0)` becomes `q <> 0` under `cfield_paths`:
+  `exact (Q_pos_ne_zero _ hq)` replaces `intro h. exact (match Q_pos_ne_zero _ hq
+  (Qeq_paths _ _ h) with end)`, and `Q_two_neq` replaces `Q_two_Qneq`. Several
+  conditions come as one product: `split; apply Q_pos_ne_zero; assumption`
+  (2026-11-16).

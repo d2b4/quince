@@ -23,9 +23,9 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core Colimits.Quotient Spaces.Int.
-From Quince.Hierarchy Require Import Operations Notations Orders Monoid Group Ring OrderedRing.
-From Quince.Numbers Require Import Int IntOrder IntRing IntSign Rationals RationalsRing
-  RationalsField.
+From Quince.Hierarchy Require Import Operations Notations Orders Monoid Group Ring OrderedRing
+  CRingTactic.
+From Quince.Numbers Require Import Int IntOrder IntSign Rationals RationalsRing RationalsField.
 Local Open Scope hierarchy_scope.
 Local Set Universe Minimization ToSet.
 
@@ -38,10 +38,10 @@ Definition frac_diff (q r : Frac) : Int
 Definition frac_cmp (t : Int -> Bool) (q r : Frac) : Bool := t (frac_diff q r).
 
 Lemma frac_diff_self (q : Frac) : frac_diff q q = 0.
-Proof. unfold frac_diff; int_ring. Qed.
+Proof. unfold frac_diff; cring_paths. Qed.
 
 Lemma frac_diff_sym (q r : Frac) : frac_diff r q = - frac_diff q r.
-Proof. unfold frac_diff; int_ring. Qed.
+Proof. unfold frac_diff; cring_paths. Qed.
 
 Section Descend.
 
@@ -52,7 +52,7 @@ Section Descend.
   Proof.
     unfold frac_cmp.
     refine ((ht (frac_den q') _ (frac_den_pos q'))^ @ ap t _ @ ht (frac_den q) _ (frac_den_pos q)).
-    unfold frac_diff. refine (int_eq_of_diff _ _ _ _ (- frac_den r) e _). int_ring.
+    unfold frac_diff. refine (int_eq_of_diff _ _ _ _ (- frac_den r) e _). cring_paths.
   Qed.
 
   Lemma frac_cmp_respect_r (q r r' : Frac) (e : frac_eq r r')
@@ -60,7 +60,7 @@ Section Descend.
   Proof.
     unfold frac_cmp.
     refine ((ht (frac_den r') _ (frac_den_pos r'))^ @ ap t _ @ ht (frac_den r) _ (frac_den_pos r)).
-    unfold frac_diff. refine (int_eq_of_diff _ _ _ _ (frac_den q) e _). int_ring.
+    unfold frac_diff. refine (int_eq_of_diff _ _ _ _ (frac_den q) e _). cring_paths.
   Qed.
 
   Definition Q_cmp : Q -> Q -> Bool
@@ -122,7 +122,7 @@ Qed.
     the two differences through [r], with positive coefficients. *)
 Lemma frac_diff_trans (q r s : Frac)
   : frac_den r * frac_diff q s = frac_den q * frac_diff r s + frac_den s * frac_diff q r.
-Proof. unfold frac_diff; int_ring. Qed.
+Proof. unfold frac_diff; cring_paths. Qed.
 
 Lemma frac_le_trans (q r s : Frac)
   (p : int_nonneg (frac_diff q r)) (p' : int_nonneg (frac_diff r s))
@@ -187,10 +187,10 @@ Qed.
 
 Lemma frac_diff_plus_l (x y z : Frac)
   : frac_diff (frac_plus x y) (frac_plus x z) = (frac_den x * frac_den x) * frac_diff y z.
-Proof. unfold frac_diff; frac_simpl; int_ring. Qed.
+Proof. unfold frac_diff; frac_simpl; cring_paths. Qed.
 
 Lemma frac_diff_zero_l (q : Frac) : frac_diff frac_zero q = frac_num q.
-Proof. unfold frac_diff; frac_simpl; int_ring. Qed.
+Proof. unfold frac_diff; frac_simpl; cring_paths. Qed.
 
 Lemma Q_plus_le_l : forall x y z : Q, y ≤ z -> x + y ≤ x + z.
 Proof.

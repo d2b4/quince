@@ -8,7 +8,7 @@
     fractions through RationalsOrder's [Q_lift3].
 
     Original. The statement list is Hierarchy/OrderedRing; the fraction
-    identities are closed by [int_ring].
+    identities are closed by [cring_paths].
 
     Contents:
     1. The strict order
@@ -22,9 +22,8 @@
 
 From HoTT Require Import Basics Types Truncations.Core Colimits.Quotient Spaces.Int.
 From Quince.Hierarchy Require Import Operations Notations Orders Apartness Monoid Group Ring Field
-  OrderedRing.
-From Quince.Numbers Require Import Int IntOrder IntRing IntSign Rationals RationalsRing
-  RationalsField RationalsOrder.
+  OrderedRing CRingTactic.
+From Quince.Numbers Require Import Int IntOrder IntSign Rationals RationalsRing RationalsField RationalsOrder.
 Local Open Scope hierarchy_scope.
 Local Set Universe Minimization ToSet.
 
@@ -99,11 +98,11 @@ Definition Q_lt_iff (x y : Q) : (x < y) <-> ((x ≤ y) * (~ (y ≤ x)))
 
 Lemma frac_diff_mult_l (x y z : Frac)
   : frac_diff (frac_mult x y) (frac_mult x z) = (frac_num x * frac_den x) * frac_diff y z.
-Proof. unfold frac_diff; frac_simpl; int_ring. Qed.
+Proof. unfold frac_diff; frac_simpl; cring_paths. Qed.
 
 Lemma frac_diff_mult_r (x y z : Frac)
   : frac_diff (frac_mult y x) (frac_mult z x) = (frac_num x * frac_den x) * frac_diff y z.
-Proof. unfold frac_diff; frac_simpl; int_ring. Qed.
+Proof. unfold frac_diff; frac_simpl; cring_paths. Qed.
 
 Lemma Q_mult_lt_l : forall x y z : Q, 0 < x -> y < z -> x * y < x * z.
 Proof.

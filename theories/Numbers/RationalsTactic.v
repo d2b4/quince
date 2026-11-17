@@ -132,6 +132,9 @@ Proof. reflexivity. Qed.
 Lemma Q_two_Qneq : Logic.not (Qeq Q_two 0).
 Proof. intro H. exact (match Q_lt_irrefl 0 (transport (lt 0) (Qeq_paths _ _ H) Q_two_pos) with end). Qed.
 
+Lemma Q_two_neq : Q_two <> 0.
+Proof. intro e. exact (Q_lt_irrefl 0 (transport (lt 0) e Q_two_pos)). Qed.
+
 Example Q_half_value : / Q_two + / Q_two = 1.
 Proof. unfold Q_two. apply Qeq_paths. field. exact Q_two_Qneq. Qed.
 

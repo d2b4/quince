@@ -32,10 +32,9 @@
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Operations Notations Orders OrderedRing OrderedField.
-From Quince.Numbers Require Import Int Rationals RationalsRing RationalsField RationalsOrder
-  RationalsOrderedField RationalsTactic RationalsMinMax Linarith QPos.
-From Stdlib Require Import Setoid Field.
+From Quince.Hierarchy Require Import Operations Notations Orders OrderedRing OrderedField
+  CRingTactic.
+From Quince.Numbers Require Import Int Rationals RationalsRing RationalsField RationalsOrder RationalsOrderedField RationalsMinMax Linarith QPos.
 Local Open Scope hierarchy_scope.
 
 (** * 1. [Q_abs] and its value on each sign *)
@@ -53,7 +52,7 @@ Proof. intro h. apply Q_max_eq_l. linarith. Qed.
 
 Example Q_abs_example : Q_abs (- frac 1 2 tt) = frac 1 2 tt.
 Proof.
-  refine (Q_abs_of_nonpos _ _ @ _); [| q_ring]. reflexivity.
+  refine (Q_abs_of_nonpos _ _ @ _); [| cring_paths]. reflexivity.
 Qed.
 
 (** * 2. Bounds and characterisations *)
@@ -70,13 +69,13 @@ Proof. pose proof (Q_le_abs q). pose proof (Q_neg_le_abs q). linarith. Qed.
 Lemma Q_abs_neg (q : Q) : Q_abs (- q) = Q_abs q.
 Proof.
   destruct (Q_le_lt_dec 0 q) as [h | h].
-  - rewrite (Q_abs_of_nonneg q h), (Q_abs_of_nonpos (- q)) by linarith. q_ring.
+  - rewrite (Q_abs_of_nonneg q h), (Q_abs_of_nonpos (- q)) by linarith. cring_paths.
   - rewrite (Q_abs_of_nonpos q), (Q_abs_of_nonneg (- q)) by linarith. reflexivity.
 Qed.
 
 Lemma Q_abs_minus_sym (q r : Q) : Q_abs (q - r) = Q_abs (r - q).
 Proof.
-  rewrite <- Q_abs_neg. apply ap. q_ring.
+  rewrite <- Q_abs_neg. apply ap. cring_paths.
 Qed.
 
 Lemma Q_abs_le_iff (q r : Q) : Q_abs q ≤ r <-> prod (- r ≤ q) (q ≤ r).
@@ -118,7 +117,7 @@ Qed.
 Lemma Q_abs_sub_le (q r : Q) : Q_abs q - Q_abs r ≤ Q_abs (q - r).
 Proof.
   pose proof (Q_abs_triangle (q - r) r) as h.
-  assert (e : q - r + r = q) by q_ring. rewrite e in h. linarith.
+  assert (e : q - r + r = q) by cring_paths. rewrite e in h. linarith.
 Qed.
 
 Lemma Q_abs_triangle_alt (q r : Q) : Q_abs (Q_abs q - Q_abs r) ≤ Q_abs (q - r).
@@ -134,13 +133,13 @@ Proof.
   - rewrite (Q_abs_of_nonneg q hq), (Q_abs_of_nonneg r hr).
     apply Q_abs_of_nonneg. pose proof (Q_mult_le_l q 0 r hq hr). linarith.
   - rewrite (Q_abs_of_nonneg q hq), (Q_abs_of_nonpos r) by linarith.
-    rewrite Q_abs_of_nonpos; [q_ring |].
+    rewrite Q_abs_of_nonpos; [cring_paths |].
     pose proof (Q_mult_le_l q r 0 hq ltac:(linarith)). linarith.
   - rewrite (Q_abs_of_nonpos q), (Q_abs_of_nonneg r hr) by linarith.
-    rewrite Q_abs_of_nonpos; [q_ring |].
+    rewrite Q_abs_of_nonpos; [cring_paths |].
     pose proof (Q_mult_le_r r q 0 hr ltac:(linarith)). linarith.
   - rewrite (Q_abs_of_nonpos q), (Q_abs_of_nonpos r) by linarith.
-    rewrite Q_abs_of_nonneg; [q_ring |].
+    rewrite Q_abs_of_nonneg; [cring_paths |].
     pose proof (Q_mult_le_l_nonpos q r 0 ltac:(linarith) ltac:(linarith)). linarith.
 Qed.
 

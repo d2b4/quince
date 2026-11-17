@@ -13,7 +13,7 @@
     that is nonzero; here the ring is the integers and the denominator
     is positive, so the inverse of a fraction has a positive
     denominator by choosing a sign; the respect proofs are ring
-    identities closed by [int_ring] through [int_eq_of_diff], and
+    identities closed by [cring_paths] through [int_eq_of_diff], and
     transitivity takes one cancellation.
 
     Contents:
@@ -28,8 +28,8 @@
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
 From HoTT Require Import Basics Types Truncations.Core Colimits.Quotient Spaces.Int.
-From Quince.Hierarchy Require Import Operations Notations Orders Ring.
-From Quince.Numbers Require Import Int IntRing.
+From Quince.Hierarchy Require Import Operations Notations Orders Ring CRingTactic.
+From Quince.Numbers Require Import Int.
 Local Open Scope hierarchy_scope.
 Local Set Universe Minimization ToSet.
 
@@ -53,12 +53,12 @@ Definition frac_eq (q r : Frac) : Type0
   := frac_num q * frac_den r = frac_num r * frac_den q.
 
 (** Two integers are equal when their difference is a multiple of a
-    difference known to vanish. Used with [int_ring] for the
+    difference known to vanish. Used with [cring_paths] for the
     difference identity. *)
 Lemma int_eq_of_diff (l r a b c : Int) (e : a = b) (h : l - r = c * (a - b)) : l = r.
 Proof.
   destruct e.
-  refine (_ @ ap (fun w => w + r) h @ _); int_ring.
+  refine (_ @ ap (fun w => w + r) h @ _); cring_paths.
 Qed.
 
 Global Instance isequivrel_frac_eq : IsEquivRel frac_eq.
@@ -70,7 +70,7 @@ Proof.
   - intros q r s e e'. unfold frac_eq in *.
     apply (intdom_mult_cancel_l (frac_den r) _ _ (frac_den_ne_zero r)).
     refine (_ @ ap (fun w => w * frac_den s) e @ _
-              @ ap (fun w => frac_den q * w) e' @ _); int_ring.
+              @ ap (fun w => frac_den q * w) e' @ _); cring_paths.
 Qed.
 
 (** * 3. Operations on fractions *)
@@ -98,31 +98,31 @@ Ltac frac_simpl :=
 Lemma frac_plus_respect_l (q q' r : Frac) (e : frac_eq q q')
   : frac_eq (frac_plus q r) (frac_plus q' r).
 Proof.
-  frac_simpl. refine (int_eq_of_diff _ _ _ _ (frac_den r * frac_den r) e _). int_ring.
+  frac_simpl. refine (int_eq_of_diff _ _ _ _ (frac_den r * frac_den r) e _). cring_paths.
 Qed.
 
 Lemma frac_plus_respect_r (q r r' : Frac) (e : frac_eq r r')
   : frac_eq (frac_plus q r) (frac_plus q r').
 Proof.
-  frac_simpl. refine (int_eq_of_diff _ _ _ _ (frac_den q * frac_den q) e _). int_ring.
+  frac_simpl. refine (int_eq_of_diff _ _ _ _ (frac_den q * frac_den q) e _). cring_paths.
 Qed.
 
 Lemma frac_mult_respect_l (q q' r : Frac) (e : frac_eq q q')
   : frac_eq (frac_mult q r) (frac_mult q' r).
 Proof.
-  frac_simpl. refine (int_eq_of_diff _ _ _ _ (frac_num r * frac_den r) e _). int_ring.
+  frac_simpl. refine (int_eq_of_diff _ _ _ _ (frac_num r * frac_den r) e _). cring_paths.
 Qed.
 
 Lemma frac_mult_respect_r (q r r' : Frac) (e : frac_eq r r')
   : frac_eq (frac_mult q r) (frac_mult q r').
 Proof.
-  frac_simpl. refine (int_eq_of_diff _ _ _ _ (frac_num q * frac_den q) e _). int_ring.
+  frac_simpl. refine (int_eq_of_diff _ _ _ _ (frac_num q * frac_den q) e _). cring_paths.
 Qed.
 
 Lemma frac_neg_respect (q q' : Frac) (e : frac_eq q q')
   : frac_eq (frac_neg q) (frac_neg q').
 Proof.
-  frac_simpl. refine (int_eq_of_diff _ _ _ _ (- (1 : Int)) e _). int_ring.
+  frac_simpl. refine (int_eq_of_diff _ _ _ _ (- (1 : Int)) e _). cring_paths.
 Qed.
 
 (** * 4. The rationals *)

@@ -22,9 +22,10 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core Colimits.Quotient Spaces.Int.
-From Quince.Hierarchy Require Import Operations Notations Orders Monoid Ring Field DecField.
+From Quince.Hierarchy Require Import Operations Notations Orders Monoid Ring Field DecField
+  CRingTactic.
 From Quince.Hierarchy Require Import OrderedRing OrderedField.
-From Quince.Numbers Require Import Int IntOrder IntRing Rationals RationalsRing.
+From Quince.Numbers Require Import Int IntOrder Rationals RationalsRing.
 From Quince.Numbers Require Import RationalsField OfInt.
 Local Open Scope hierarchy_scope.
 
@@ -180,9 +181,9 @@ Proof.
   induction z as [| n IH | n IH].
   - reflexivity.
   - refine (of_int_succ _ @ ap (plus one) IH @ _).
-    apply qglue. frac_simpl. rewrite (int_succ_plus n). int_ring.
+    apply qglue. frac_simpl. rewrite (int_succ_plus n). cring_paths.
   - refine (of_int_pred _ @ ap (plus (neg one)) IH @ _).
-    apply qglue. frac_simpl. rewrite (int_pred_plus (int_neg n)). int_ring.
+    apply qglue. frac_simpl. rewrite (int_pred_plus (int_neg n)). cring_paths.
 Qed.
 
 Section Agreement.

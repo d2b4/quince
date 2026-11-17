@@ -155,8 +155,8 @@ Section Tests.
   Example linarith_eq_goal (x y z : F) : x + z ≤ y + z -> y ≤ x -> x = y.
   Proof. intros. linarith. Qed.
 
-  (** [Logic.False], as [exfalso] leaves it, and any other goal. *)
-  Example linarith_false (x : F) : x < 0 -> 0 < x -> Logic.False.
+  (** [Empty], and any other goal. *)
+  Example linarith_false (x : F) : x < 0 -> 0 < x -> Empty.
   Proof. intros. linarith. Qed.
 
   Example linarith_other_goal (P : Type) (x : F) : x + 1 ≤ x -> P.
