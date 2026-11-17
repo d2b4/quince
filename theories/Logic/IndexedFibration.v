@@ -111,6 +111,18 @@ Section Total.
     - intros s k k' e _. exact (path_ipf_hom k k' e).
   Qed.
 
+  (** A morphism [(f, x ≤ f^*y)] with [f^*y ≤ x] is cartesian. *)
+  Lemma ipf_cart_of_le {s d : ipf_ob} (m : ipf_hom s d) (h : rx m.1 d.2 ≤ s.2)
+    : IsCartesian ipf_proj m.
+  Proof.
+    snapply build_iscartesian.
+    - intros w g k q. cbn in q.
+      exists (ipf_mor k (ipf_trans g.2 (ipf_trans (ipf_rx_path q d.2)
+        (ipf_trans (ipo_comp_le HP k m.1 d.2) (ipo_mono HP k h))))).
+      split; [reflexivity | apply path_ipf_hom; exact q^].
+    - intros w k k' e _. exact (path_ipf_hom k k' e).
+  Qed.
+
   Definition ipf_cleaving : Cleaving ipf_proj
     := fun d a f => Build_CartesianLift _ _ ipf_proj d a f (a; rx f d.2) idpath
          (ipf_mor (s := (a; rx f d.2)) f (reflexivity _)) (id_left f)^ (ipf_lift_cart f).
