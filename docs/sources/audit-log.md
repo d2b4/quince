@@ -7,11 +7,11 @@ batch after every five qualifying commits, counted from `4c197fbb`
 
 The count (first used 2026-11-07): every tracked `.v` file under
 `theories/` (`git ls-files 'theories/*.v'`) but `Smoke.v`, sorted with
-`LC_ALL=C sort`; every section with files has a `Review:` commit (section 30's
-files, `theories/AnalyticCombinatorics/`, were left out at `8380fb6a`,
-before its first review, and are counted from `f20a3852` on); sections
-28 and 29 have no `.v` files yet. Should the chosen file cite no work,
-take the next one in that order. The parent hash is read as its first
+`LC_ALL=C sort`; every section with files has a `Review:` commit.
+Section 30's files (`theories/AnalyticCombinatorics/`) were left out at
+`8380fb6a`, before its first review (`b8bc74d6`), and are counted from
+`b2157120` on; sections 28 and 29 have no `.v` files yet. Should the
+chosen file cite no work, take the next one in that order. The parent hash is read as its first
 eight hexadecimal digits, as every audit from `ed9b6e0b` (2026-11-16) on
 did; the audits before it read the full forty-digit hash.
 
@@ -86,3 +86,4 @@ did; the audits before it read the full forty-digit hash.
 | 2026-11-17 | `f6e9f51c`, 3249 | `theories/Complex/CPowerRemainder.v` | Beck, Marchesi, Pixton and Sabalka, *A First Course in Complex Analysis*, edition 1.6 (August 2025), authors' PDF: Theorem 8.1.2 and its proof, p. 121, rendered | no error: the header cites Theorem 8.1.2 only for the theorem the file serves (`CPowerDerivative`), and says the remainder's recursion and bound are the file's own, as they are, since Beck's proof goes through Cauchy's integral formula; `C_pow_rem` is `(w + h)ⁿ⁺¹ - wⁿ⁺¹ - (n + 1) h wⁿ`, `C_pow_rem_0` its vanishing at `0`, `C_pow_rem_S` the one-step recursion and `C_pow_rem_bound` the bound `(n + 1)² \|h\|² ρⁿ` at index `n + 1`, as the docstring says | yes |
 | 2026-11-17 | `8380fb6a`, 3260 | `theories/LinearAlgebra/RankSum.v` | Gentle, *Theory of Statistics*, author's PDF (©2000–2025, as downloaded 2026-11-17), Theorems 5.11–5.12 and the remark after 5.12, printed p. 432 (PDF page 450), rendered | no error: `idempotent_of_rank` (`C + A = I`, `rank C + rank A ≤ n` give `A A = A`) is, as the header says, a step of the partial converse at `A = I`, whose proof Gentle defers to his *Matrix Algebra* (2007), pp. 283–285; it needs no symmetry, as the page's Theorem 5.11 assumes; `rank_sum_le` is the file's own, cited to no result | yes |
 | 2026-11-17 | `f20a3852`, 3270 | `theories/Logic/DioLogic.v` | Larchey-Wendling and Forster, "Hilbert's tenth problem in Coq (extended version)", arXiv 2003.04604v5 (LMCS 18:1), section 2.2, the syntax and semantics of Diophantine logic and Definition 2.1, p. 35:6, and Proposition 2.2, p. 35:7, rendered | no error: `dform`'s seven constructors, `df_sem` with `n·ν` as `vcons`, `Drel` as the Σ-type over `∀ν, ⟦A⟧ν ↔ R ν`, and maps 1-5 (`drel_and`, `drel_or`, `drel_ex`, `drel_equiv`, `drel_ren`) are the page's, map 4 with the equivalence in the page's direction; relations `Type`-valued and `∨`, `∃` truncated, as the header says | yes |
+| 2026-11-17 | `b2157120`, 3270 | `theories/TypeTheory/CwFPseudoPiStable.v` (index 2984) | Castellan, Clairambault and Dybjer, "Undecidability of equality in the free locally cartesian closed category (extended version)", arXiv 1504.03995v3: Definition 4.15, p. 18, rendered | no error: the header gives Definition 4.15 as printed, including its `a ∈ Tm(Γ, A[γ])` (read as `Tm(Δ, A[γ])`, which the header says), and names the difference: `PseudoPreservesPiStable` states `h · R = E · F(g_c)` on the maps of contexts that application is read from, the paper's equation being its composite with the section `⟨id, θ⁻¹(Fa)⟩`; `pm_ext_theta` is `θ · ρ⁻¹`, `pm_pi_unrho` is `(ρ⁻¹)⁺ · ρ⁻¹` and `ppi_tm` is `i[Fγ](θ⁻¹(σc))`, as their docstrings say; `pseudo_id_preserves_pi_stable` proves the identity satisfies it, which is all the map row (17, e3c3c5c2d5b2) claims | no |

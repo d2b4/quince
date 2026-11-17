@@ -393,8 +393,9 @@ typechecked.
   size-preserving bijection.
 - A3. Definition I.4, p. 19: (7) `A(z) = Σ_{n=0}^{∞} Aₙ zⁿ`, and
   equivalently (8) `A(z) = Σ_{α∈A} z^|α|`.
-- A4. p. 28: the neutral class `E` and the atomic class `Z` have
-  `E(z) = 1` and `Z(z) = z`.
+- A4. p. 24 (corrected 2026-11-17 from p. 28, the page rendered): the
+  neutral class `E` and the atomic class `Z` have `E(z) = 1` and
+  `Z(z) = z`.
 - A5 (sum). (15)–(18), p. 23, and p. 25: for the disjoint union
   `A = B + C`, `Aₙ = Bₙ + Cₙ` and `A(z) = B(z) + C(z)`.
 - A6 (product). Definition I.6, p. 23: `A = B × C` with (12)
@@ -520,6 +521,29 @@ Obstacles). A7's quotient `1/(1 − B(z))` is stated as
   A6. Needs (f1).
 - (a3) Sequence: lemmas 8, 9. A7. Needs (f1).
 - (a4) Examples: lemma 10. A8.
+
+**Landed** on 2026-11-17, whole, as `AnalyticCombinatorics/CombClass`
+(`IsCombClass` as a one-field class over the size map, `comb_count`,
+`CombIso`, `comb_iso_fiber`, `comb_count_iso`, `iscombclass_iso`;
+`comb_point k`, one object of size `k`, for `E` and `Z`, with
+`comb_count_point` and `comb_ogf_neutral`, `comb_ogf_atom`;
+`comb_sum_size`, `comb_fiber_sum`, `comb_count_sum`; `comb_prod_size`,
+`comb_prod_split`, `comb_fiber_prod`, indexed by `Fin (S n)` through
+`FinNat`, `comb_count_prod`; `of_nat_sum_range`; `comb_ogf`,
+`comb_ogf_iso`, `comb_ogf_sum`, `comb_ogf_prod` on coefficients and
+`_eq` forms under `Funext`, these last in `CombClassOgf`), `CombClassSeq` (`comb_seq_size` on
+`Hierarchy/List`'s `list`, `comb_seq_iso : SEQ(B) ≅ E + B × SEQ(B)`,
+`iscombclass_seq` taking `hfiber sA 0 -> Empty` for `B₀ = ∅`,
+`comb_count_seq`, `_zero`, `_succ`, `comb_ogf_seq`, `comb_ogf_seq_eq`,
+`comb_ogf_seq_inv`; `comb_tuple`, `comb_tuple_size`, `comb_ogf_tuple`
+for (27) as the iterated product) and `CombClassWords`
+(`comb_count_words`, `comb_count_compositions`, with `S : nat -> nat`
+as the class `I`).
+The class instances are `Defined`, so counts compute: `W₃ = 8` and
+`C₄ = 8` are `idpath`. Lemma 7's `of_nat_sum_range` is in `CombClassOgf`.
+For later rows: build a class's finiteness from `comb_iso_fiber`,
+`comb_fiber_sum` and `comb_fiber_prod` without instances, as
+`iscombclass_seq` does, when the class is defined recursively.
 
 **Faults in the source.** None found.
 
