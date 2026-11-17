@@ -23,8 +23,9 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core Colimits.Quotient.
-From Quince.Hierarchy Require Import List Operations Notations Monoid Ring.
-From Quince.Algebra Require Import CRingNormal CRingTactic RingHom Module PolyList PolyCongruence
+From Quince.Hierarchy Require Import List Operations Notations Monoid Ring
+  CRingNormal CRingTactic.
+From Quince.Algebra Require Import RingHom Module PolyList PolyCongruence
   Polynomial PolyRing.
 
 Local Open Scope list_scope.

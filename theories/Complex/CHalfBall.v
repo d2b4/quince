@@ -14,10 +14,9 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Truncations.Core Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Notations.
+From Quince.Hierarchy Require Import Notations CRingTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
 From Quince.Numbers Require Import Linarith.
-From Quince.Algebra Require Import CRingTactic.
 From Quince.Analysis Require Import Sequences LimitAlgebra LimitOrder Complex ComplexModulus
   ComplexCauchy.
 From Quince.Complex Require Import CSegment.

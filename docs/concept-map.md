@@ -103,7 +103,7 @@ under `theories/` imports `Stdlib`, and no proof goes through a
 theory without `Prop` could recheck Quince's proofs. It comes before
 absent rows though it blocks no node. Steps, each a batch with
 `make verify` passing:
-(1) ring: `cring_paths` (`Algebra/CRingTactic`) covers `ring_paths`,
+(1) ring: `cring_paths` (`Hierarchy/CRingTactic`) covers `ring_paths`,
 `q_ring`, `int_ring` and `lra_ring`, timed against them on sample files
 (done 2026-11-16: with each replaced by `cring_paths`, or `lra_ring` by
 `cring_hyp`, every user of `q_ring` (21 files), `int_ring` (10) and
@@ -114,7 +114,7 @@ after; one call takes 0.97 s against `ring_paths`' 0.94 s);
 (2) field: a path-valued replacement for `field_paths`, `q_field` and
 `field_lra` that leaves nonzero side conditions as disequalities in
 `Type`, timed likewise (done 2026-11-16: `cfield_paths` and `cfield_lra`
-in `Algebra/CFieldTactic`, for any `IsDecField`. Run before each call,
+in `Hierarchy/CFieldTactic`, for any `IsDecField`. Run before each call,
 `cfield_paths` proved the equation at all 109 calls of `field_paths`,
 `q_field` and `field_lra` in 39 sampled files, in 0.82 s in total
 against their 1.03 s, and `cfield_lra` closed all 66 calls of
@@ -122,9 +122,13 @@ against their 1.03 s, and `cfield_lra` closed all 66 calls of
 the distinct factors `t` of inverted subterms, with numerals as written
 (`1 + 1 + 1 + 1 <> 0` where `field` leaves `2 * 2`), so scripts that
 discharge it change in step (3));
-(3) migrate section by section (`Reals/`, `Numbers/` and `StatsBook/`
-may not import `Algebra/`, so `CRingTactic` and `CFieldTactic` move to a
-layer those may import first); (4) delete the
+(3) migrate section by section (begun 2026-11-16: `CRingTactic`,
+`CFieldTactic` and the three modules they need, `CRingNormal`,
+`MonomialSort` and `Monomial`, moved to `Hierarchy/`, which every layer
+may import; the eight files of `Reals/` that called `ring_paths`,
+`field_paths` or `field_lra` call `cring_paths`, `cfield_paths` and
+`cfield_lra`; `Numbers/` and the layers above `Reals/` remain);
+(4) delete the
 `Prop` parts of `Reals/Ring`, `Reals/Order`, `Numbers/RationalsTactic`,
 `Numbers/IntRing` and `Numbers/DecFieldTactic` once nothing uses them;
 (5) a check under `scripts/` fails on any `Stdlib` import under

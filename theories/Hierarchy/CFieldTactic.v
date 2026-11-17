@@ -19,14 +19,13 @@
     2. Soundness
     3. The tactic
 
-    Layer: Algebra.
+    Layer: Hierarchy.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import List Operations Notations Monoid Group
-  Ring Field DecField Orders OrderedRing OrderedField.
-From Quince.Algebra Require Import CRingNormal CRingTactic.
+  Ring Field DecField Orders OrderedRing OrderedField CRingNormal CRingTactic.
 
 Local Open Scope list_scope.
 

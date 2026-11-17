@@ -30,10 +30,11 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics.
-From Quince.Hierarchy Require Import List FinSets Notations Ring.
+From Quince.Hierarchy Require Import List FinSets Notations Ring CRingNormal
+  CRingTactic.
 From Quince.Reals Require Import Axioms.
 From Quince.Combinatorics Require Import ListSum FiniteSum FiniteSumRing.
-From Quince.Algebra Require Import CRingNormal CRingTactic Module ModuleHom FreeModule Matrix
+From Quince.Algebra Require Import Module ModuleHom FreeModule Matrix
   MatrixRing MatrixTranspose.
 From Quince.LinearAlgebra Require Import DotProduct LinearMap.
 From Quince.Analysis Require Import Derivatives FrechetDerivative DirectionalDerivative

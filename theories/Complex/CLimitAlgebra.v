@@ -17,10 +17,9 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics.
-From Quince.Hierarchy Require Import Notations Field.
+From Quince.Hierarchy Require Import Notations Field CRingTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Archimedean.
 From Quince.Numbers Require Import Linarith.
-From Quince.Algebra Require Import CRingTactic.
 From Quince.Analysis Require Import Sequences LimitAlgebra Complex ComplexModulus.
 From Quince.Complex Require Import CLimit.
 Local Open Scope hierarchy_scope.

@@ -24,9 +24,8 @@
 
 From HoTT Require Import Basics Types Spaces.Nat.Core Spaces.Int.
 From Quince.Combinatorics Require Import NatDivision.
-From Quince.Hierarchy Require Import Operations Notations Power.
+From Quince.Hierarchy Require Import Operations Notations Power CRingTactic.
 From Quince.Numbers Require Import Int IntAbs.
-From Quince.Algebra Require Import CRingTactic.
 From Quince.NumberTheory Require Import IntDivides Legendre FloorSum Reciprocity.
 
 Local Open Scope hierarchy_scope.

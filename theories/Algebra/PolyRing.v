@@ -25,9 +25,9 @@
 
 From HoTT Require Import Basics Types Spaces.Nat.Core Colimits.Quotient.
 From Quince.Hierarchy Require Import List Operations Notations Monoid Group
-  Ring AlgebraStructures.
-From Quince.Algebra Require Import AbHom CRingNormal CRingTactic RingHom Module PolyList
-  PolyCongruence Polynomial.
+  Ring AlgebraStructures CRingNormal CRingTactic.
+From Quince.Algebra Require Import AbHom RingHom Module PolyList PolyCongruence
+  Polynomial.
 
 Local Open Scope list_scope.
 Local Open Scope hierarchy_scope.

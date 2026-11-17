@@ -92,7 +92,7 @@ by total degree: `f (x) = Σ_d (Σ_{|α| = d} a_α x^α)`, one
   and points `fvec n = Fin n → R` (`Algebra/FreeModule`). `git grep`
   finds no multi-index, multinomial or several-variable polynomial
   declaration in `theories/Combinatorics/`, `Algebra/` or `Hierarchy/`
-  (the "monomials" of `Algebra/CRingNormal` are lists of variable
+  (the "monomials" of `Hierarchy/CRingNormal` are lists of variable
   numbers inside the ring tactic, not this).
 - Quince has no infinite sum over anything but `nat`: `infinite_sum`
   is over `nat`, and `git grep` finds no double series, no unordered

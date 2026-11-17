@@ -25,10 +25,10 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets FinSnoc FinNat Operations Notations
-  Monoid Ring Field DecField.
+From Quince.Hierarchy Require Import FinSets FinSnoc FinNat Operations
+  Notations Monoid Ring Field DecField CRingTactic.
 From Quince.Combinatorics Require Import FinSearch.
-From Quince.Algebra Require Import PairSums FreeModule Matrix MatrixRing CRingTactic.
+From Quince.Algebra Require Import PairSums FreeModule Matrix MatrixRing.
 From Quince.LinearAlgebra Require Import Echelon Elimination Solutions.
 
 Local Open Scope hierarchy_scope.

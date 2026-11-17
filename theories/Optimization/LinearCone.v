@@ -27,10 +27,10 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import FinSets Operations Notations Orders
-  Monoid Ring Field DecField OrderedRing OrderedField.
+From Quince.Hierarchy Require Import FinSets Operations Notations Orders Monoid
+  Ring Field DecField OrderedRing OrderedField CRingTactic.
 From Quince.Numbers Require Import Linarith.
-From Quince.Algebra Require Import Module FreeModule CRingTactic.
+From Quince.Algebra Require Import Module FreeModule.
 From Quince.LinearAlgebra Require Import DotProduct.
 Local Open Scope hierarchy_scope.
 

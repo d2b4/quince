@@ -30,8 +30,9 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import List ListLength.
-From Quince.Combinatorics Require Import MonomialSort MonomialOrder Permutation NatNormalize.
+From Quince.Hierarchy Require Import List ListLength MonomialSort.
+From Quince.Combinatorics Require Import MonomialOrder Permutation
+  NatNormalize.
 
 Local Open Scope list_scope.
 

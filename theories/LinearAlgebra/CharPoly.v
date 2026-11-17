@@ -32,8 +32,8 @@
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets Operations Notations Monoid Ring
-  Power.
-From Quince.Algebra Require Import RingHom FreeModule Matrix MatrixTranspose CRingTactic
+  Power CRingTactic.
+From Quince.Algebra Require Import RingHom FreeModule Matrix MatrixTranspose
   Polynomial PolyRing PolyEval PolyRoots.
 From Quince.LinearAlgebra Require Import PermSum Determinant DetMap DetInvertible.
 

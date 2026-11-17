@@ -18,10 +18,11 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import List Notations Monoid Ring Field Power.
+From Quince.Hierarchy Require Import List Notations Monoid Ring Field Power
+  CRingTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Pow Archimedean.
 From Quince.Numbers Require Import Linarith.
-From Quince.Algebra Require Import CRingTactic Polynomial PolyEval PolyDegree.
+From Quince.Algebra Require Import Polynomial PolyEval PolyDegree.
 From Quince.Analysis Require Import Pi Complex ComplexModulus ComplexSeries.
 From Quince.Complex Require Import CDerivative CDerivativeRational CPath CPathIntegral CCircle
   CIntegral CCoefficient CWinding CIntegralFormula CPolyBound.

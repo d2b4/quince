@@ -22,10 +22,11 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import FinSets Operations Notations Monoid Ring.
+From Quince.Hierarchy Require Import FinSets Operations Notations Monoid Ring
+  CRingTactic.
 From Quince.Combinatorics Require Import FiniteTypes FiniteSum
   FiniteSumTypes FiniteSumRing FinInjective.
-From Quince.Algebra Require Import SymmetricGroup Matrix CRingTactic.
+From Quince.Algebra Require Import SymmetricGroup Matrix.
 From Quince.LinearAlgebra Require Import PermSum Determinant FunSum.
 
 Local Open Scope hierarchy_scope.

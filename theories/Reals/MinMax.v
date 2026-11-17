@@ -31,8 +31,8 @@
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations RangeSum OrderedRing Lattice
-  LatticeOfOrder DecidablePseudoOrder.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist.
+  LatticeOfOrder DecidablePseudoOrder CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Dist.
 From Stdlib Require Import Setoid Morphisms Ring Field.
 Local Open Scope hierarchy_scope.
 
@@ -230,7 +230,7 @@ Proof.
   - exact (Rle_trans _ _ _ (Rmax_l c z) (Rle_plus_nonneg _ _ (Rdist_pos y z))).
   - refine (Rle_trans _ (z + Rdist y z) _ _ (Rplus_le_compat_r _ _ _ (Rmax_r c z))).
     refine (Rle_rewrite_l (x := z + (y - z)) _ (Rplus_le_compat_l z _ _ (Rle_abs (y - z)))).
-    ring_paths.
+    cring_paths.
 Qed.
 
 Lemma Rmax_dist (c y z : R) : Rdist (Rmax c y) (Rmax c z) ≤ Rdist y z.
@@ -238,7 +238,7 @@ Proof.
   apply Rdist_le_of_bounds; [| exact (Rmax_le_plus_dist c y z)].
   pose proof (Rmax_le_plus_dist c z y) as h. rewrite Rdist_sym in h.
   refine (Rle_rewrite_r (y := Rmax c y + Rdist y z - Rdist y z) _ (Rplus_le_compat_r _ _ _ h)).
-  ring_paths.
+  cring_paths.
 Qed.
 
 (** [Rmin c] is [Rmax (- c)] conjugated by the opposite. *)

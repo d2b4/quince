@@ -20,10 +20,9 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Notations Power.
+From Quince.Hierarchy Require Import Notations Power CRingTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Pow Archimedean.
 From Quince.Numbers Require Import Linarith.
-From Quince.Algebra Require Import CRingTactic.
 From Quince.Analysis Require Import Pi Complex ComplexModulus ComplexSeries ComplexPowerSeries.
 From Quince.Complex Require Import CLimit CDerivative CIntegral CPathIntegral CCircle CWinding
   CSeriesAlgebra CAnalytic.

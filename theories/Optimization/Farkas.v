@@ -28,10 +28,10 @@
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import List ListTheory FinSets FinSnoc Operations
   Notations Orders Monoid Ring Field DecField OrderedRing OrderedField
-  ListPairs.
+  ListPairs CRingTactic.
 From Quince.Numbers Require Import Linarith.
-From Quince.Algebra Require Import Module FreeModule Matrix MatrixRing MatrixTranspose
-  CRingTactic.
+From Quince.Algebra Require Import Module FreeModule Matrix MatrixRing
+  MatrixTranspose.
 From Quince.LinearAlgebra Require Import DotProduct.
 From Quince.Optimization Require Import LinearCone FourierMotzkinStep FourierMotzkinExtend.
 Local Open Scope hierarchy_scope.

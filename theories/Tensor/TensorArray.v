@@ -25,8 +25,8 @@
 
 From HoTT Require Import Basics.
 From Quince.Hierarchy Require Import List FinSets Operations Notations Monoid
-  Ring.
-From Quince.Algebra Require Import CRingNormal CRingTactic Module ModuleHom Bilinear FreeModule Matrix
+  Ring CRingNormal CRingTactic.
+From Quince.Algebra Require Import Module ModuleHom Bilinear FreeModule Matrix
   MatrixTranspose.
 From Quince.Tensor Require Import Shape.
 

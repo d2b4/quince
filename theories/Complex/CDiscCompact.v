@@ -10,10 +10,10 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import List Notations HPropLattice Subsets.
+From Quince.Hierarchy Require Import List Notations HPropLattice Subsets
+  CRingTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle MinMax Dist.
 From Quince.Numbers Require Import Linarith.
-From Quince.Algebra Require Import CRingTactic.
 From Quince.Analysis Require Import Sequences Complex ComplexModulus.
 From Quince.Topology Require Import Space Metric RealMetric Compact CompactInterval
   ProductTopology CompactProduct.

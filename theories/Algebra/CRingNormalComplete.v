@@ -39,9 +39,9 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics.
-From Quince.Hierarchy Require Import ListLength.
+From Quince.Hierarchy Require Import ListLength CRingNormal.
 From Quince.Combinatorics Require Import Permutation.
-From Quince.Algebra Require Import CRingNormal CRingZperm CRingPolyMul.
+From Quince.Algebra Require Import CRingZperm CRingPolyMul.
 
 Local Open Scope list_scope.
 

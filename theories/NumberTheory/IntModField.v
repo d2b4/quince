@@ -21,10 +21,11 @@
 From HoTT Require Import Basics Types Truncations.Core Colimits.Quotient Spaces.Nat.Core
  Spaces.Int.
 From Quince.Combinatorics Require Import NatDivision PrimeDividesPrime.
-From Quince.Hierarchy Require Import Operations Notations Monoid Ring Apartness Field.
+From Quince.Hierarchy Require Import Operations Notations Monoid Ring Apartness
+  Field CRingTactic.
 From Quince.Numbers Require Import Int.
-From Quince.Algebra Require Import QuotientGroup IdealGenerated QuotientRing Divisibility
-  CRingTactic RingUnits.
+From Quince.Algebra Require Import QuotientGroup IdealGenerated QuotientRing
+  Divisibility RingUnits.
 From Quince.NumberTheory Require Import IntDivides IntGcd IntBezout PrimeDivides IntMod
   IntModUnits.
 

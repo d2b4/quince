@@ -19,10 +19,10 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics.
-From Quince.Hierarchy Require Import FinSets Operations Notations Monoid
-  Group Ring.
+From Quince.Hierarchy Require Import FinSets Operations Notations Monoid Group
+  Ring CRingTactic.
 From Quince.Combinatorics Require Import ListSum FinSumPermute FiniteSumTypes.
-From Quince.Algebra Require Import SymmetricGroup Sign CRingTactic.
+From Quince.Algebra Require Import SymmetricGroup Sign.
 
 Local Open Scope hierarchy_scope.
 

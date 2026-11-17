@@ -40,11 +40,11 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets FinNat FinOffset Notations
-  Ring OrderedSquares.
+From Quince.Hierarchy Require Import FinSets FinNat FinOffset Notations Ring
+  OrderedSquares CRingTactic.
 From Quince.Combinatorics Require Import ListSum FiniteSum FiniteSumRing.
-From Quince.Algebra Require Import PairSums FreeModule FreeModuleRec Matrix MatrixRing
-  CRingTactic.
+From Quince.Algebra Require Import PairSums FreeModule FreeModuleRec Matrix
+  MatrixRing.
 From Quince.Reals Require Import Axioms Derived Order.
 From Quince.LinearAlgebra Require Import VectorSpace DotProduct Dimension Semidefinite
   Eigenvalues Householder Invertible SVD SVDNorm EckartYoung.

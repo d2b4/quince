@@ -20,8 +20,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics.
-From Quince.Hierarchy Require Import FinSets Notations Ring Update.
-From Quince.Algebra Require Import SymmetricGroup FreeModule Matrix CRingTactic.
+From Quince.Hierarchy Require Import FinSets Notations Ring Update CRingTactic.
+From Quince.Algebra Require Import SymmetricGroup FreeModule Matrix.
 From Quince.LinearAlgebra Require Import Determinant Adjugate RowSwitch ClearColumn.
 
 Local Open Scope hierarchy_scope.

@@ -21,11 +21,11 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets FinBlocks Operations Notations Orders
-  Monoid Ring Field DecField OrderedRing OrderedField.
+From Quince.Hierarchy Require Import FinSets FinBlocks Operations Notations
+  Orders Monoid Ring Field DecField OrderedRing OrderedField CRingTactic.
 From Quince.Numbers Require Import Linarith.
-From Quince.Algebra Require Import Module FreeModule Matrix MatrixRing MatrixTranspose
-  CRingTactic.
+From Quince.Algebra Require Import Module FreeModule Matrix MatrixRing
+  MatrixTranspose.
 From Quince.LinearAlgebra Require Import DotProduct BlockVector.
 Local Open Scope hierarchy_scope.
 

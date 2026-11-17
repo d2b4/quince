@@ -19,8 +19,8 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities.
 From Stdlib Require Import Setoid Morphisms Ring Field.
 Local Open Scope hierarchy_scope.
 
@@ -83,7 +83,7 @@ Proof.
 Qed.
 
 Lemma Rabs_minus_sym (x y : R) : Rabs (x - y) = Rabs (y - x).
-Proof. refine ((Rabs_Ropp (x - y))^ @ ap Rabs _). ring_paths. Qed.
+Proof. refine ((Rabs_Ropp (x - y))^ @ ap Rabs _). cring_paths. Qed.
 
 (** * 2. Bounds *)
 

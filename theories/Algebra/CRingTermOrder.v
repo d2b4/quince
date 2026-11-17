@@ -20,9 +20,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import List.
+From Quince.Hierarchy Require Import List CRingNormal.
 From Quince.Combinatorics Require Import MonomialOrder Permutation.
-From Quince.Algebra Require Import CRingNormal.
 
 Local Open Scope list_scope.
 

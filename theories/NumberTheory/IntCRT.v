@@ -21,9 +21,11 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Int.
-From Quince.Hierarchy Require Import Operations Notations Monoid Ring.
+From Quince.Hierarchy Require Import Operations Notations Monoid Ring
+  CRingTactic.
 From Quince.Numbers Require Import Int.
-From Quince.Algebra Require Import Ideal IdealGenerated ChineseRemainder Divisibility CRingTactic.
+From Quince.Algebra Require Import Ideal IdealGenerated ChineseRemainder
+  Divisibility.
 From Quince.NumberTheory Require Import IntBezout IntMod.
 
 Local Open Scope hierarchy_scope.

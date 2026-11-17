@@ -38,12 +38,11 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Notations RangeSum.
+From Quince.Hierarchy Require Import Notations RangeSum CRingTactic.
 From Quince.Reals Require Import Axioms Derived Inequalities Abs Dist Pow Sum.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Series AbsoluteSeries Radius Complex ComplexModulus
   ComplexSeries ComplexPowerSeries ComplexExp.
-From Quince.Algebra Require Import CRingTactic.
 From Stdlib Require Import Field.
 Local Open Scope hierarchy_scope.
 

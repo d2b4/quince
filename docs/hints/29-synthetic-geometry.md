@@ -402,7 +402,7 @@ Sub-node (a4), Axiom 1′ and Theorem 3.1:
 - `Algebra/RingUnits.v`: `ring_unit x := {u : A & u * x = 1}` and
   `ishprop_ring_unit`. Use `ring_unit (of_nat 2)` for "2 is invertible"
   and `∀ n, ring_unit (of_nat (n + 1))` for "`R` is a ℚ-algebra".
-- `Algebra/CRingTactic.v`: the tactic `cring_paths` for the ring
+- `Hierarchy/CRingTactic.v`: the tactic `cring_paths` for the ring
   identities. `Algebra/RingHom.v`: `IsRingHom`, `ringhom_zero`,
   `ringhom_npow`, `isringhom_compose`.
 - `Algebra/ProductRing.v`: `mult_prod` is the componentwise product on

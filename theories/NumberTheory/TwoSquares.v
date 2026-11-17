@@ -24,9 +24,10 @@
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core
   Spaces.Int.
 From Quince.Combinatorics Require Import NatDivision.
-From Quince.Hierarchy Require Import Operations Notations Monoid Ring.
+From Quince.Hierarchy Require Import Operations Notations Monoid Ring
+  CRingTactic.
 From Quince.Numbers Require Import Nat Int IntAbs.
-From Quince.Algebra Require Import IdealGenerated Divisibility CRingTactic.
+From Quince.Algebra Require Import IdealGenerated Divisibility.
 From Quince.NumberTheory Require Import IntDivides IntMod LegendreEuler NatSqrt Thue.
 
 Local Open Scope hierarchy_scope.

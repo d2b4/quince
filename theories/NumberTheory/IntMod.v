@@ -25,10 +25,11 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core Colimits.Quotient Spaces.Int.
-From Quince.Hierarchy Require Import Operations Notations Monoid Ring AlgebraStructures.
+From Quince.Hierarchy Require Import Operations Notations Monoid Ring
+  AlgebraStructures CRingTactic.
 From Quince.Numbers Require Import Int.
-From Quince.Algebra Require Import GroupHom Subgroup NormalSubgroup QuotientGroup Ideal
-  IdealGenerated QuotientRing Cyclic Divisibility CRingTactic.
+From Quince.Algebra Require Import GroupHom Subgroup NormalSubgroup
+  QuotientGroup Ideal IdealGenerated QuotientRing Cyclic Divisibility.
 From Quince.NumberTheory Require Import IntDivides.
 
 Local Open Scope hierarchy_scope.

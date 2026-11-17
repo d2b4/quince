@@ -19,9 +19,9 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core Spaces.Int.
-From Quince.Hierarchy Require Import Operations Notations Monoid Ring Power.
+From Quince.Hierarchy Require Import Operations Notations Monoid Ring Power
+  CRingTactic.
 From Quince.Numbers Require Import Int.
-From Quince.Algebra Require Import CRingTactic.
 
 Local Open Scope hierarchy_scope.
 

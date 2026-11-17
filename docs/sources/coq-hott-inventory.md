@@ -69,7 +69,7 @@ products) are not restated for wild categories with set homs.
   `Classes/implementations/assume_rationals` (an assumed model, replaced
   by the constructed one), `Classes/interfaces/naturals`,
   `Classes/theory/naturals`, `Classes/theory/nat_distance`.
-- `Algebra/CRingTactic`, `Numbers/IntRing` and `Reals/Ring` (the ring
+- `Hierarchy/CRingTactic`, `Numbers/IntRing` and `Reals/Ring` (the ring
   tactics): `Classes/tactics/ring_pol`, `Classes/tactics/ring_quote`,
   `Classes/tactics/ring_tac`.
 - `Algebra/UAlgebra`, `UAHom`, `UACongruence`, `UAQuotient`,

@@ -22,16 +22,13 @@
     2. Soundness
     3. The tactic
 
-    Layer: Algebra.
+    Layer: Hierarchy.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Hierarchy Require Import List Operations Notations Monoid Group
-  Ring.
-From Quince.Combinatorics Require Import MonomialSort.
-From Quince.Numbers Require Import Monomial.
-From Quince.Algebra Require Import AbHom CRingNormal.
+  Ring MonomialSort Monomial CRingNormal.
 
 Local Open Scope list_scope.
 

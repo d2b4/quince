@@ -34,10 +34,11 @@
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
 From HoTT Require Import Basics Types Spaces.Int.
-From Quince.Hierarchy Require Import Operations Notations Monoid Ring Field.
+From Quince.Hierarchy Require Import Operations Notations Monoid Ring Field
+  CRingTactic.
 From Quince.Numbers Require Import Int.
-From Quince.Algebra Require Import CRingTactic RingHom Localization LocalizationRing LocalizationRec
-  FracField.
+From Quince.Algebra Require Import RingHom Localization LocalizationRing
+  LocalizationRec FracField.
 
 Local Open Scope hierarchy_scope.
 

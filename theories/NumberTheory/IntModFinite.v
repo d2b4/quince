@@ -19,12 +19,12 @@
 
 From HoTT Require Import Basics Types Truncations.Core Colimits.Quotient
   Spaces.Nat.Core Spaces.Int.
-From Quince.Hierarchy Require Import FinSets FinNat Operations Notations
-  Monoid Ring.
+From Quince.Hierarchy Require Import FinSets FinNat Operations Notations Monoid
+  Ring CRingTactic.
 From Quince.Combinatorics Require Import FiniteTypes.
 From Quince.Numbers Require Import Int.
-From Quince.Algebra Require Import QuotientGroup IdealGenerated QuotientRing Divisibility
-  CRingTactic RingUnits.
+From Quince.Algebra Require Import QuotientGroup IdealGenerated QuotientRing
+  Divisibility RingUnits.
 From Quince.NumberTheory Require Import IntResidue IntMod IntModUnits.
 
 Local Open Scope hierarchy_scope.

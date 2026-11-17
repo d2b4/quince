@@ -19,10 +19,11 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Notations RangeSum.
+From Quince.Hierarchy Require Import Notations RangeSum CRingTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Pow Dist.
 From Quince.Numbers Require Import Linarith.
-From Quince.Algebra Require Import CRingTactic Polynomial PolyEval PolyDegree PolyTranslate.
+From Quince.Algebra Require Import Polynomial PolyEval PolyDegree
+  PolyTranslate.
 From Quince.Analysis Require Import Sequences Complex ComplexModulus ComplexCauchy.
 From Quince.Complex Require Import CLimit KneserTop.
 Local Open Scope hierarchy_scope.

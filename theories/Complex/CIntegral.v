@@ -24,10 +24,10 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Monoid Ring Field.
+From Quince.Hierarchy Require Import Operations Notations Monoid Ring Field
+  CRingTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs.
 From Quince.Numbers Require Import Linarith.
-From Quince.Algebra Require Import CRingTactic.
 From Quince.Analysis Require Import Sequences FunctionLimits Continuity ExtremeValue Integral
   IntegralLinear IntegralAdditive IntegralPiecewise IntegralContinuous Complex ComplexModulus.
 From Quince.Complex Require Import CLimit.

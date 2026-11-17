@@ -31,9 +31,9 @@
 
 From HoTT Require Import Basics.
 From Quince.Hierarchy Require Import FinSets Operations Notations Monoid Ring
-  Field DecField.
+  Field DecField CRingTactic.
 From Quince.Combinatorics Require Import ListSum FiniteSum FiniteSumRing.
-From Quince.Algebra Require Import FreeModule Matrix CRingTactic.
+From Quince.Algebra Require Import FreeModule Matrix.
 From Quince.LinearAlgebra Require Import LinearMap.
 
 Local Open Scope hierarchy_scope.

@@ -30,10 +30,10 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Truncations.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders Monoid
-  Ring Field OrderedRing OrderedField OrderedSquares.
+From Quince.Hierarchy Require Import Operations Notations Orders Monoid Ring
+  Field OrderedRing OrderedField OrderedSquares CRingTactic.
 From Quince.Algebra Require Import Module FreeModule Matrix MatrixRing
-  MatrixTranspose CRingTactic.
+  MatrixTranspose.
 From Quince.Reals Require Import Axioms Order Completeness.
 From Quince.LinearAlgebra Require Import Symmetric DotProduct
   EuclideanNorm Semidefinite TraceBounds KernelNonzero Eigenvalues.

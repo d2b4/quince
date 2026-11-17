@@ -29,10 +29,10 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import Operations Notations Monoid Ring Field Power RangeSum.
+From Quince.Hierarchy Require Import Operations Notations Monoid Ring Field
+  Power RangeSum CRingTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Pow MinMax.
 From Quince.Numbers Require Import Linarith.
-From Quince.Algebra Require Import CRingTactic.
 From Quince.Analysis Require Import Sequences Series AbsoluteSeries Radius PowerSeriesTerms ExpSeries
   TrigDerivative Complex ComplexModulus ComplexCauchy ComplexSeries ComplexPowerSeries ComplexExp.
 From Quince.Complex Require Import CLimit CDerivative CSeriesAlgebra CPowerRemainder.

@@ -20,10 +20,11 @@
 From HoTT Require Import Basics Types Spaces.Nat.Core Spaces.Int
   Universes.HSet.
 From Quince.Combinatorics Require Import FiniteTypes NatDivision.
-From Quince.Hierarchy Require Import FinSets FinNat Operations Notations Ring.
+From Quince.Hierarchy Require Import FinSets FinNat Operations Notations Ring
+  CRingTactic.
 From Quince.Combinatorics Require Import FinInjective FinArith.
 From Quince.Numbers Require Import Nat Int IntAbs.
-From Quince.Algebra Require Import IdealGenerated Divisibility PairSums CRingTactic.
+From Quince.Algebra Require Import IdealGenerated Divisibility PairSums.
 From Quince.NumberTheory Require Import IntResidue NatSqrt.
 
 Local Open Scope hierarchy_scope.

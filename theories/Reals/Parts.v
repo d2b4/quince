@@ -15,8 +15,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics.
-From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs MinMax.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs MinMax.
 From Stdlib Require Import Setoid Morphisms Ring Field.
 
 Local Open Scope hierarchy_scope.
@@ -48,13 +48,13 @@ Proof. exact (Rmax_right y 0 h). Qed.
 Lemma pos_part_neg_part (y : R) : pos_part y = y + neg_part y.
 Proof.
   unfold neg_part. destruct (Rle_lt_dec 0 y) as [l | l].
-  - rewrite (pos_part_of_nonneg y l), (pos_part_of_nonpos (- y) (Ropp_le_0 y l)). ring_paths.
+  - rewrite (pos_part_of_nonneg y l), (pos_part_of_nonpos (- y) (Ropp_le_0 y l)). cring_paths.
   - pose proof (Rlt_le_incl _ _ l) as l'.
-    rewrite (pos_part_of_nonpos y l'), (pos_part_of_nonneg (- y) (Ropp_0_le y l')). ring_paths.
+    rewrite (pos_part_of_nonpos y l'), (pos_part_of_nonneg (- y) (Ropp_0_le y l')). cring_paths.
 Qed.
 
 Lemma pos_part_minus_neg_part (y : R) : pos_part y - neg_part y = y.
-Proof. rewrite (pos_part_neg_part y). ring_paths. Qed.
+Proof. rewrite (pos_part_neg_part y). cring_paths. Qed.
 
 Lemma pos_part_abs (y : R) : Rabs (pos_part y) ≤ Rabs y.
 Proof.
@@ -69,8 +69,8 @@ Proof. unfold neg_part. rewrite <- (Rabs_Ropp y). exact (pos_part_abs (- y)). Qe
 Lemma neg_part_half (y : R) : neg_part y = / 2 * (Rabs y + - y).
 Proof.
   unfold neg_part. destruct (Rle_lt_dec 0 y) as [l | l].
-  - rewrite (Rabs_pos_eq _ l), (pos_part_of_nonpos _ (Ropp_le_0 y l)). ring_paths.
+  - rewrite (Rabs_pos_eq _ l), (pos_part_of_nonpos _ (Ropp_le_0 y l)). cring_paths.
   - pose proof (Rlt_le_incl _ _ l) as l'.
     rewrite (Rabs_left _ l), (pos_part_of_nonneg _ (Ropp_0_le y l')).
-    field_paths. exact (Rlt_Req_neq' _ Rlt_0_2).
+    cfield_paths. exact (Rlt_neq _ Rlt_0_2).
 Qed.

@@ -19,10 +19,10 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import List ListLength Notations Field DecField Power.
+From Quince.Hierarchy Require Import List ListLength Notations Field DecField
+  Power CRingTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities MinMax.
 From Quince.Numbers Require Import Linarith.
-From Quince.Algebra Require Import CRingTactic.
 From Quince.Analysis Require Import Sequences RatioTest Pi Complex ComplexModulus.
 From Quince.Complex Require Import CLimit CDerivative CDerivativeRational CIntegral CPathIntegral
   CCircle CWinding CResidue CArgument CRouche CDiscCompact CZeroOrder.

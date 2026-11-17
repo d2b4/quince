@@ -25,8 +25,8 @@
 
 From HoTT Require Import Basics Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Ring Field
-  OrderedRing OrderedSquares RangeSum.
-From Quince.Algebra Require Import Module CRingTactic.
+  OrderedRing OrderedSquares RangeSum CRingTactic.
+From Quince.Algebra Require Import Module.
 From Quince.LinearAlgebra Require Import InnerProduct InnerProductNorm.
 
 Local Open Scope hierarchy_scope.

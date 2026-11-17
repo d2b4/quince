@@ -28,8 +28,9 @@
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
 From HoTT Require Import Basics Types Colimits.Quotient.
-From Quince.Hierarchy Require Import Operations Notations Monoid Ring AlgebraStructures.
-From Quince.Algebra Require Import CRingNormal CRingTactic RingHom Localization.
+From Quince.Hierarchy Require Import Operations Notations Monoid Ring
+  AlgebraStructures CRingNormal CRingTactic.
+From Quince.Algebra Require Import RingHom Localization.
 
 Local Open Scope hierarchy_scope.
 

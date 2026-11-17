@@ -20,10 +20,11 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Notations Ring RangeSum DecField Power.
+From Quince.Hierarchy Require Import Notations Ring RangeSum DecField Power
+  CRingTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Pow.
 From Quince.Numbers Require Import Linarith.
-From Quince.Algebra Require Import CRingTactic Polynomial PolyEval PolyDegree.
+From Quince.Algebra Require Import Polynomial PolyEval PolyDegree.
 From Quince.Analysis Require Import Complex ComplexModulus ComplexSeries ComplexExp.
 From Quince.Complex Require Import CRoot KneserTop KneserMain CPolySum.
 Local Open Scope hierarchy_scope.

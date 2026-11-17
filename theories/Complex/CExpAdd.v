@@ -36,12 +36,12 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Monoid Ring Power RangeSum.
+From Quince.Hierarchy Require Import Operations Notations Monoid Ring Power
+  RangeSum CRingTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Pow Sum.
 From Quince.Analysis Require Import Series AbsoluteSeries CauchyProduct TaylorPoly
   ExpSeries ExpBinomial TrigSeries Complex ComplexModulus ComplexSeries
   ComplexPowerSeries ComplexExp.
-From Quince.Algebra Require Import CRingTactic.
 From Quince.Complex Require Import CSeriesAlgebra.
 From Stdlib Require Import Field.
 Local Open Scope hierarchy_scope.

@@ -30,10 +30,10 @@
 
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import FinSets Operations Notations Monoid Ring
-  AlgebraStructures.
+  AlgebraStructures CRingNormal CRingTactic.
 From Quince.Combinatorics Require Import ListSum FiniteSum FiniteSumRing.
-From Quince.Algebra Require Import GroupHom IntPower PairSums CRingNormal CRingTactic Module
-  ModuleHom FreeModule FreeModuleRec Matrix.
+From Quince.Algebra Require Import GroupHom IntPower PairSums Module ModuleHom
+  FreeModule FreeModuleRec Matrix.
 
 Local Open Scope hierarchy_scope.
 

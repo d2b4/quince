@@ -19,7 +19,7 @@
     [sort_by] moved here from Combinatorics/NatNormalComplete.v on
     2026-11-12, replacing the three sorts that copied them.
 
-    Layer: Combinatorics.
+    Layer: Hierarchy.
 
     License: MIT (this repository's LICENSE). Original. *)
 

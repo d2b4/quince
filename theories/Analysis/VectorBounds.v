@@ -27,10 +27,11 @@
 
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import FinSets Operations Notations Orders
-  OrderedSquares.
+  OrderedSquares CRingTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
 From Quince.Combinatorics Require Import ListSum FiniteSumRing.
-From Quince.Algebra Require Import Module ModuleHom FreeModule Matrix MatrixRing CRingTactic.
+From Quince.Algebra Require Import Module ModuleHom FreeModule Matrix
+  MatrixRing.
 From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm.
 From Quince.Numbers Require Import Linarith.
 

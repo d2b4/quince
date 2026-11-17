@@ -29,8 +29,9 @@
 
 From HoTT Require Import Basics Types.
 From HoTT Require Import Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Monoid Ring Field OrderedRing Power.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
+From Quince.Hierarchy Require Import Operations Notations Monoid Ring Field OrderedRing Power
+  CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle.
 From Stdlib Require Import Setoid Morphisms Ring Field.
 Local Open Scope hierarchy_scope.
 
@@ -110,10 +111,10 @@ Proof. exact (pow_le_pow_le_one x n (S n) h0 h1 (leq_succ_r (leq_refl n))). Qed.
 Lemma pow_bernoulli (h : R) (n : nat) : 0 ≤ h -> 1 + INR n * h ≤ pow (1 + h) n.
 Proof.
   intro Hh. induction n as [| n IH].
-  - right. cbn. ring_paths.
+  - right. cbn. cring_paths.
   - refine (Rle_trans _ ((1 + h) * (1 + INR n * h)) _ _
               (Rmult_le_compat_l (1 + h) _ _ (Rplus_le_0_compat _ _ (Rlt_le_incl _ _ Rlt_0_1) Hh) IH)).
     refine (Rle_rewrite_r _ (Rle_plus_nonneg (1 + INR (S n) * h) (INR n * (h * h))
               (Rmult_le_pos _ _ (INR_nonneg n) (Rmult_le_pos h h Hh Hh)))).
-    cbn. ring_paths.
+    cbn. cring_paths.
 Qed.

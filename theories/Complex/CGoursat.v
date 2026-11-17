@@ -11,9 +11,8 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics ExcludedMiddle.
-From Quince.Hierarchy Require Import Notations.
+From Quince.Hierarchy Require Import Notations CRingTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order MinMax.
-From Quince.Algebra Require Import CRingTactic.
 From Quince.Analysis Require Import Complex ComplexModulus.
 From Quince.Complex Require Import CLimit CDerivative CSegment CSegmentSplit CHalfBall
   CGoursatVertex.

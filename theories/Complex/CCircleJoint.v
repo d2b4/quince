@@ -9,10 +9,9 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Notations.
+From Quince.Hierarchy Require Import Notations CRingTactic.
 From Quince.Reals Require Import Axioms Derived Ring MinMax Abs Dist.
 From Quince.Numbers Require Import Linarith.
-From Quince.Algebra Require Import CRingTactic.
 From Quince.Analysis Require Import Sequences Derivatives ParamContinuity JointContinuity
   TrigSeries TrigDerivative Complex ComplexModulus.
 From Quince.Complex Require Import CLimit CPath CSegment CCircle.

@@ -19,11 +19,11 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics.
-From Quince.Hierarchy Require Import Operations Notations Monoid Ring
-  Field OrderedRing OrderedField OrderedSquares.
+From Quince.Hierarchy Require Import Operations Notations Monoid Ring Field
+  OrderedRing OrderedField OrderedSquares CRingTactic.
 From Quince.Combinatorics Require Import FiniteSum FiniteSumRing.
-From Quince.Algebra Require Import Module ModuleHom FreeModule Matrix MatrixRing MatrixTranspose
-  CRingTactic.
+From Quince.Algebra Require Import Module ModuleHom FreeModule Matrix
+  MatrixRing MatrixTranspose.
 From Quince.LinearAlgebra Require Import LinearMap Symmetric DotProduct EuclideanNorm
   Semidefinite.
 

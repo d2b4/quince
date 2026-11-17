@@ -24,8 +24,9 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core Colimits.Quotient.
-From Quince.Hierarchy Require Import Operations Notations Monoid Group Ring Power.
-From Quince.Algebra Require Import CRingNormal CRingTactic Module PolyList Polynomial PolyRing
+From Quince.Hierarchy Require Import Operations Notations Monoid Group Ring
+  Power CRingNormal CRingTactic.
+From Quince.Algebra Require Import Module PolyList Polynomial PolyRing
   PolyDegree.
 
 Local Open Scope hierarchy_scope.

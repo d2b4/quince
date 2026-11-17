@@ -20,9 +20,9 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import List Operations Notations Monoid Ring Field.
+From Quince.Hierarchy Require Import List Operations Notations Monoid Ring
+  Field CRingTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
-From Quince.Algebra Require Import CRingTactic.
 From Quince.Analysis Require Import Sequences Continuity Integral IntegralAdditive Complex.
 From Quince.Complex Require Import CLimit CIntegral CPath.
 From Stdlib Require Import Setoid Morphisms Ring Field.

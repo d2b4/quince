@@ -24,9 +24,10 @@
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Monoid Group Ring Orders.
+From Quince.Hierarchy Require Import Operations Notations Monoid Group Ring
+  Orders CRingTactic.
 From Quince.Hierarchy Require Import OrderedRing OrderedField.
-From Quince.Algebra Require Import RingHom IntInitial CRingTactic Integers IntegersOrder.
+From Quince.Algebra Require Import RingHom IntInitial Integers IntegersOrder.
 
 Local Open Scope hierarchy_scope.
 

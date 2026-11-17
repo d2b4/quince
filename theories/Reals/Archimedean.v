@@ -19,8 +19,9 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations OrderedRing.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Pow.
+From Quince.Hierarchy Require Import Operations Notations OrderedRing
+  CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Pow.
 From Stdlib Require Import Setoid Morphisms Ring Field.
 Local Open Scope hierarchy_scope.
 
@@ -32,14 +33,14 @@ Proof.
   - exact (Rle_refl _).
   - refine (Rle_trans _ _ _ IH _).
     refine (Rle_rewrite_r _ (Rle_plus_nonneg (INR m) 1 (Rlt_le_incl 0 1 Rlt_0_1))).
-    cbn. ring_paths.
+    cbn. cring_paths.
 Qed.
 
 Lemma INR_lt (n m : nat) : (n < m)%nat -> INR n < INR m.
 Proof.
   intro p.
   refine (Rlt_le_trans _ (INR (S n)) _ _ (INR_le (S n) m p)).
-  refine (Rlt_rewrite_r _ (Rlt_plus_pos (INR n) 1 Rlt_0_1)). cbn. ring_paths.
+  refine (Rlt_rewrite_r _ (Rlt_plus_pos (INR n) 1 Rlt_0_1)). cbn. cring_paths.
 Qed.
 
 (** Order in [nat] is reflected by [INR]. *)
@@ -64,13 +65,13 @@ Lemma INR_mul_nat (n m : nat) : INR (n * m) = INR n * INR m.
 Proof. rewrite !INR_of_nat. exact (of_nat_mul n m). Qed.
 
 Lemma INR_2 : INR 2 = 2.
-Proof. cbn. ring_paths. Qed.
+Proof. cbn. cring_paths. Qed.
 
 (** [INR] turns powers in [nat] into powers in [R]. *)
 Lemma INR_nat_pow (b k : nat) : INR (nat_pow b k) = pow (INR b) k.
 Proof.
   induction k as [| k IH].
-  - cbn. ring_paths.
+  - cbn. cring_paths.
   - change (INR (b * nat_pow b k) = INR b * pow (INR b) k).
     rewrite INR_mul_nat, IH. reflexivity.
 Qed.
@@ -82,9 +83,9 @@ Proof.
   intro Hx.
   pose proof (Rinv_l x (Rlt_neq x Hx)) as H1.
   pose proof (Rinv_l (/ x) (Rlt_neq _ (Rinv_pos x Hx))) as H2.
-  transitivity (/ / x * (x * / x)). { rewrite H1. ring_paths. }
-  transitivity (x * (/ x * / / x)). { ring_paths. }
-  rewrite H2. ring_paths.
+  transitivity (/ / x * (x * / x)). { rewrite H1. cring_paths. }
+  transitivity (x * (/ x * / / x)). { cring_paths. }
+  rewrite H2. cring_paths.
 Qed.
 
 Lemma Rinv_lt_contravar (x y : R) : 0 < x -> x < y -> / y < / x.
@@ -92,7 +93,7 @@ Proof.
   intros Hx Hxy.
   pose proof (Rlt_trans 0 x y Hx Hxy) as Hy.
   apply (Rmult_lt_reg_l (x * y) _ _ (Rmult_lt_0_compat x y Hx Hy)).
-  refine (Rlt_rewrite_l _ (Rlt_rewrite_r _ Hxy)); field_lra.
+  refine (Rlt_rewrite_l _ (Rlt_rewrite_r _ Hxy)); cfield_lra.
 Qed.
 
 Lemma Rinv_le_contravar (x y : R) : 0 < x -> x ≤ y -> / y ≤ / x.

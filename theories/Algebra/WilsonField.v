@@ -22,9 +22,9 @@
 
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import List Operations Notations Monoid Ring
-  Field DecField.
+  Field DecField CRingTactic.
 From Quince.Combinatorics Require Import ListSum Permutation PermutationCons ListNoDup.
-From Quince.Algebra Require Import CRingTactic InversePairs.
+From Quince.Algebra Require Import InversePairs.
 
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.

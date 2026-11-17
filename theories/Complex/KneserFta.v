@@ -25,10 +25,11 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Notations Ring DecField.
+From Quince.Hierarchy Require Import Notations Ring DecField CRingTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Pow.
 From Quince.Numbers Require Import Linarith.
-From Quince.Algebra Require Import CRingTactic Polynomial PolyRing PolyEval PolyDegree PolyRoots.
+From Quince.Algebra Require Import Polynomial PolyRing PolyEval PolyDegree
+  PolyRoots.
 From Quince.Analysis Require Import Sequences Series AbsoluteSeries PowLimit Complex
   ComplexModulus ComplexSeries.
 From Quince.Complex Require Import CDerivative CDerivativeRational KneserTop Kneser KneserSeq.

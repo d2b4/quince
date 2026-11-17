@@ -24,10 +24,11 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import List ListLength FinSets Operations Notations Orders Monoid Ring
-  Field DecField OrderedRing OrderedField OrderedSquares ListPairs.
+From Quince.Hierarchy Require Import List ListLength FinSets Operations
+  Notations Orders Monoid Ring Field DecField OrderedRing OrderedField
+  OrderedSquares ListPairs CRingTactic.
 From Quince.Numbers Require Import Linarith.
-From Quince.Algebra Require Import Module FreeModule CRingTactic.
+From Quince.Algebra Require Import Module FreeModule.
 From Quince.LinearAlgebra Require Import DotProduct.
 From Quince.Optimization Require Import LinearCone Farkas.
 

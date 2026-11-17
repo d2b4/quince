@@ -16,9 +16,10 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core Colimits.Quotient.
-From Quince.Hierarchy Require Import List Notations Field DecField Power.
+From Quince.Hierarchy Require Import List Notations Field DecField Power
+  CRingTactic.
 From Quince.Reals Require Import Axioms Ring Inequalities.
-From Quince.Algebra Require Import CRingTactic Polynomial PolyEval.
+From Quince.Algebra Require Import Polynomial PolyEval.
 From Quince.Analysis Require Import Sequences Complex ComplexModulus.
 From Quince.Complex Require Import CLimit CLimitAlgebra CDerivative.
 Local Open Scope hierarchy_scope.

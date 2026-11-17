@@ -31,8 +31,9 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core Spaces.Int.
-From Quince.Hierarchy Require Import Operations Notations Monoid Group Ring RangeSum Power.
-From Quince.Algebra Require Import CRingTactic RingHom Polynomial PolyRing PolyEval.
+From Quince.Hierarchy Require Import Operations Notations Monoid Group Ring
+  RangeSum Power CRingTactic.
+From Quince.Algebra Require Import RingHom Polynomial PolyRing PolyEval.
 From Quince.Numbers Require Import Int.
 
 Local Open Scope hierarchy_scope.

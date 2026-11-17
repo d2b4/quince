@@ -15,9 +15,10 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets FinBlocks Operations Notations Monoid Ring.
+From Quince.Hierarchy Require Import FinSets FinBlocks Operations Notations
+  Monoid Ring CRingTactic.
 From Quince.Combinatorics Require Import ListSum.
-From Quince.Algebra Require Import FreeModule CRingTactic.
+From Quince.Algebra Require Import FreeModule.
 From Quince.LinearAlgebra Require Import DotProduct.
 
 (** * 1. Sums and dot products over two blocks *)

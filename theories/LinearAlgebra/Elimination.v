@@ -27,10 +27,10 @@
     docs/sources/licenses/UniMath.md. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets FinNat Operations Notations
-  Monoid Ring Field DecField.
+From Quince.Hierarchy Require Import FinSets FinNat Operations Notations Monoid
+  Ring Field DecField CRingTactic.
 From Quince.Combinatorics Require Import FinSearch.
-From Quince.Algebra Require Import PairSums Matrix CRingTactic.
+From Quince.Algebra Require Import PairSums Matrix.
 From Quince.LinearAlgebra Require Import LinearMap RowSwitch Echelon
   ClearColumn.
 

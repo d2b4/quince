@@ -30,10 +30,10 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics.
-From Quince.Hierarchy Require Import FinSets Operations Notations Orders
-  Ring Field OrderedRing OrderedSquares.
+From Quince.Hierarchy Require Import FinSets Operations Notations Orders Ring
+  Field OrderedRing OrderedSquares CRingTactic.
 From Quince.Combinatorics Require Import ListSum.
-From Quince.Algebra Require Import Module CRingTactic.
+From Quince.Algebra Require Import Module.
 From Quince.LinearAlgebra Require Import InnerProduct.
 
 Local Open Scope hierarchy_scope.

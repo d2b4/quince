@@ -19,10 +19,9 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics ExcludedMiddle.
-From Quince.Hierarchy Require Import List Notations DecField Power.
+From Quince.Hierarchy Require Import List Notations DecField Power CRingTactic.
 From Quince.Reals Require Import Axioms Inequalities.
 From Quince.Numbers Require Import Linarith.
-From Quince.Algebra Require Import CRingTactic.
 From Quince.Analysis Require Import Pi Complex ComplexModulus ComplexSeries.
 From Quince.Complex Require Import CDerivative CDerivativeRational CIntegral CPathIntegral
   CPathPrimitive CCircle CWinding CIntegralFormula CAnalyticDeriv CLaurent.

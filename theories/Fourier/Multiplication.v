@@ -15,9 +15,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle.
-From Quince.Hierarchy Require Import Notations Projective.
+From Quince.Hierarchy Require Import Notations Projective CRingTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
-From Quince.Algebra Require Import CRingTactic.
 From Quince.Analysis Require Import Complex ComplexModulus.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal Measure
   MeasurableReal LebesgueBorel ProductSigma ProductMeasure ProductSigmaFinite LebesgueVec

@@ -19,13 +19,12 @@
     1. Expressions, monomials and terms
     2. Sorting and cancelling
 
-    Layer: Algebra.
+    Layer: Hierarchy.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
-From Quince.Hierarchy Require Import List.
-From Quince.Combinatorics Require Import MonomialSort.
+From Quince.Hierarchy Require Import List MonomialSort.
 
 Local Open Scope list_scope.
 

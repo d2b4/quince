@@ -38,8 +38,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Spaces.Nat.Core.
-From Quince.Hierarchy Require Import List.
-From Quince.Combinatorics Require Import MonomialSort.
+From Quince.Hierarchy Require Import List MonomialSort.
 
 Local Open Scope nat_scope.
 Local Open Scope list_scope.

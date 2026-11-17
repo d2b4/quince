@@ -21,7 +21,7 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Operations Notations.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs.
 From Stdlib Require Import Setoid Morphisms Ring Field.
 Local Open Scope hierarchy_scope.
@@ -34,24 +34,24 @@ Proof.
   - rewrite (Rabs_pos_eq x px), (Rabs_pos_eq y py).
     exact (Rabs_pos_eq _ (Rmult_le_pos x y px py)).
   - rewrite (Rabs_pos_eq x px), (Rabs_left y py).
-    refine (Rabs_left1 _ _ @ _). 2: ring_paths.
-    refine (Rle_rewrite_r _ (Rmult_le_compat_l x y 0 px (Rlt_le_incl y 0 py))). ring_paths.
+    refine (Rabs_left1 _ _ @ _). 2: cring_paths.
+    refine (Rle_rewrite_r _ (Rmult_le_compat_l x y 0 px (Rlt_le_incl y 0 py))). cring_paths.
   - rewrite (Rabs_left x px), (Rabs_pos_eq y py).
-    refine (Rabs_left1 _ _ @ _). 2: ring_paths.
-    refine (Rle_rewrite_r _ (Rmult_le_compat_r y x 0 py (Rlt_le_incl x 0 px))). ring_paths.
+    refine (Rabs_left1 _ _ @ _). 2: cring_paths.
+    refine (Rle_rewrite_r _ (Rmult_le_compat_r y x 0 py (Rlt_le_incl x 0 px))). cring_paths.
   - rewrite (Rabs_left x px), (Rabs_left y py).
-    refine (Rabs_pos_eq _ _ @ _). 2: ring_paths.
+    refine (Rabs_pos_eq _ _ @ _). 2: cring_paths.
     refine (Rle_rewrite_r _ (Rlt_le_incl _ _
               (Rmult_lt_0_compat (- x) (- y) (Ropp_lt_0 x px) (Ropp_lt_0 y py)))).
-    ring_paths.
+    cring_paths.
 Qed.
 
 Lemma Rabs_inv (x : R) (hx : x <> 0) : Rabs (/ x) = / Rabs x.
 Proof.
   pose proof (Rinv_l (Rabs x) (Rabs_no_R0 x hx)) as e.
   pose proof (ap Rabs (Rinv_l_left x hx)) as f. rewrite Rabs_mult, Rabs_R1 in f.
-  refine (_ @ ap (fun t => t * / Rabs x) f @ _); [| ring_paths].
-  refine (_ @ ap (fun t => Rabs (/ x) * t) e^ @ _); ring_paths.
+  refine (_ @ ap (fun t => t * / Rabs x) f @ _); [| cring_paths].
+  refine (_ @ ap (fun t => Rabs (/ x) * t) e^ @ _); cring_paths.
 Qed.
 
 Lemma Rabs_mult_le (p q P Q : R) (hp : Rabs p ≤ P) (hq : Rabs q ≤ Q) : Rabs (p * q) ≤ P * Q.
@@ -79,7 +79,7 @@ Lemma Rabs_triang (a b : R) : Rabs (a + b) ≤ Rabs a + Rabs b.
 Proof.
   apply Rabs_le.
   - refine (Rle_rewrite_l _ (Rplus_le_compat _ _ _ _ (Rabs_opp_le a) (Rabs_opp_le b))).
-    ring_paths.
+    cring_paths.
   - exact (Rplus_le_compat _ _ _ _ (Rle_abs a) (Rle_abs b)).
 Qed.
 
@@ -87,7 +87,7 @@ Lemma Rabs_triang_inv (a b : R) : Rabs a - Rabs b ≤ Rabs (a - b).
 Proof.
   refine (Rle_rewrite_l (ap (fun w => Rabs w - Rabs b) _)
             (Rle_rewrite_r _ (Rplus_le_compat_r _ _ (- Rabs b) (Rabs_triang (a - b) b))));
-    ring_paths.
+    cring_paths.
 Qed.
 
 Lemma Rabs_triang_inv2 (a b : R) : Rabs (Rabs a - Rabs b) ≤ Rabs (a - b).
@@ -95,7 +95,7 @@ Proof.
   apply Rabs_le.
   - refine (Rle_rewrite_l (ap Ropp (Rabs_minus_sym b a))
               (Rle_rewrite_r _ (Ropp_le_contravar _ _ (Rabs_triang_inv b a)))).
-    ring_paths.
+    cring_paths.
   - exact (Rabs_triang_inv a b).
 Qed.
 
@@ -150,5 +150,5 @@ Proof.
     <- ((Rabs_mult b b)^ @ Rabs_pos_eq _ (Rle_0_sqr b)).
   refine (Rle_trans _ _ _ (Rle_plus_nonneg _ _ (Rmult_le_pos _ _ (Rabs_pos a) (Rabs_pos b))) _).
   refine (Rle_rewrite_l _ (Rle_rewrite_r _ (Rplus_le_compat_r _ _ (Rabs a * Rabs b + Rabs a * Rabs b)
-                                              (Rle_0_sqr (Rabs a - Rabs b))))); ring_paths.
+                                              (Rle_0_sqr (Rabs a - Rabs b))))); cring_paths.
 Qed.

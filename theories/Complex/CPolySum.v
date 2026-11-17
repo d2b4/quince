@@ -13,10 +13,12 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Colimits.Quotient Spaces.Nat.Core.
-From Quince.Hierarchy Require Import List Notations Ring RangeSum Power.
+From Quince.Hierarchy Require Import List Notations Ring RangeSum Power
+  CRingTactic.
 From Quince.Reals Require Import Axioms Derived.
 From Quince.Numbers Require Import Linarith.
-From Quince.Algebra Require Import CRingTactic RingHom Polynomial PolyList PolyEval PolyDegree.
+From Quince.Algebra Require Import RingHom Polynomial PolyList PolyEval
+  PolyDegree.
 From Quince.Analysis Require Import Complex ComplexModulus.
 Local Open Scope hierarchy_scope.
 

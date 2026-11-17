@@ -19,10 +19,9 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Notations Projective.
+From Quince.Hierarchy Require Import Notations Projective CRingTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
 
-From Quince.Algebra Require Import CRingTactic.
 From Quince.Analysis Require Import Sequences LimitAlgebra LimitOrder Continuity Pi Complex
   ComplexModulus.
 From Quince.Measure Require Import MeasurableMap Borel MeasurableReal Integrable LebesgueBorel

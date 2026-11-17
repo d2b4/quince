@@ -26,9 +26,9 @@
     docs/sources/licenses/UniMath.md. *)
 
 From HoTT Require Import Basics Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets FinNat Operations Notations
-  Monoid Ring Field DecField.
-From Quince.Algebra Require Import FreeModule Matrix MatrixRing CRingTactic.
+From Quince.Hierarchy Require Import FinSets FinNat Operations Notations Monoid
+  Ring Field DecField CRingTactic.
+From Quince.Algebra Require Import FreeModule Matrix MatrixRing.
 From Quince.LinearAlgebra Require Import LinearMap.
 
 Local Open Scope hierarchy_scope.

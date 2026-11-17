@@ -36,9 +36,13 @@ is written and when to add one.
     `scripts/check_assumptions.py` and name the new files in `audit/dune` (2026-10-30).
   - From `verify.py` or `dune build -j3` to `-j8` in a session capped at 6 GB, while many
     targets rebuild at once (after edits to several files with many dependents):
-    `memory.events` under the session's cgroup shows `oom_kill`. Run `timeout 570 opam exec
-    --switch=. -- dune build -j3` until it exits 0, then `verify.py`; `--display short`
-    shows which target is left. `Complexity/AkraBazziCorrection` alone peaks near 3 GB
+    `memory.events` under the session's cgroup shows `oom_kill`. Since 2026-11-16 `make
+    build`, and so `verify.py`, runs `-j3` by itself when `-j8` fails; if `-j3` is killed
+    too, run `timeout 570 opam exec --switch=. -- dune build -j2` until it exits 0, then
+    `verify.py`; `--display short` shows which target is left. On 2026-11-16 two rebuilds
+    of most of the library (the ring tactics moved to `Hierarchy/`, then `Reals/` migrated
+    to them) lost jobs of 1.3 to 2.8 GB at `-j8` and again at the `-j3` fallback, beside
+    another repository's `-j8`; `-j2 @@theories/default` then finished each in minutes. `Complexity/AkraBazziCorrection` alone peaks near 3 GB
     and is killed beside other compiles even at `-j3`: find the unbuilt target (the `.v`
     with no `.vo` under `_build/default`) and build it alone with `-j1`, 85 to 92 s
     (2026-11-13).

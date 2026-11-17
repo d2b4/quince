@@ -29,9 +29,9 @@
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core
   Colimits.Quotient.
 From Quince.Hierarchy Require Import List Operations Notations Monoid Group
-  Ring Field.
-From Quince.Algebra Require Import CRingNormal CRingTactic RingHom Module PolyList Polynomial
-  PolyRing PolyDegree PolyDivision PolyEval.
+  Ring Field CRingNormal CRingTactic.
+From Quince.Algebra Require Import RingHom Module PolyList Polynomial PolyRing
+  PolyDegree PolyDivision PolyEval.
 From Quince.Combinatorics Require Import ListNoDup.
 
 Local Open Scope list_scope.

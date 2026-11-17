@@ -32,9 +32,10 @@
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
 From HoTT Require Import Basics Types Truncations.Core Colimits.Quotient Spaces.Int.
-From Quince.Hierarchy Require Import Operations Notations Ring Field.
+From Quince.Hierarchy Require Import Operations Notations Ring Field
+  CRingTactic.
 From Quince.Numbers Require Import Int.
-From Quince.Algebra Require Import CRingTactic Localization LocalizationRing.
+From Quince.Algebra Require Import Localization LocalizationRing.
 
 Local Open Scope hierarchy_scope.
 

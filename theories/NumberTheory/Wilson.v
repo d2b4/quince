@@ -21,11 +21,11 @@
 From HoTT Require Import Basics Types Spaces.Nat.Core Spaces.Int.
 From Quince.Combinatorics Require Import NatDivision.
 From Quince.Hierarchy Require Import List Operations Notations Monoid Ring
-  Field DecField.
+  Field DecField CRingTactic.
 From Quince.Combinatorics Require Import ListSum Factorial.
 From Quince.Numbers Require Import Int.
-From Quince.Algebra Require Import QuotientGroup IdealGenerated QuotientRing Divisibility
-  CRingTactic WilsonField.
+From Quince.Algebra Require Import QuotientGroup IdealGenerated QuotientRing
+  Divisibility WilsonField.
 From Quince.NumberTheory Require Import IntDivides IntMod IntModField WilsonResidues.
 
 Local Open Scope hierarchy_scope.

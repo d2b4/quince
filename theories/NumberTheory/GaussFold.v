@@ -25,11 +25,11 @@
 
 From HoTT Require Import Basics Types Spaces.Nat.Core Spaces.Int.
 From Quince.Combinatorics Require Import NatDivision.
-From Quince.Hierarchy Require Import FinSets FinNat Operations Notations
-  Monoid Ring Field DecField Power.
+From Quince.Hierarchy Require Import FinSets FinNat Operations Notations Monoid
+  Ring Field DecField Power CRingTactic.
 From Quince.Combinatorics Require Import Counting ListSum FinInjective.
 From Quince.Numbers Require Import Nat Int.
-From Quince.Algebra Require Import IdealGenerated Divisibility CRingTactic.
+From Quince.Algebra Require Import IdealGenerated Divisibility.
 From Quince.NumberTheory Require Import IntResidue IntMod IntModField PrimeDivides WilsonResidues
   LegendreEuler.
 

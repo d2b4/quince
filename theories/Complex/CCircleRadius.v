@@ -22,10 +22,9 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics ExcludedMiddle.
-From Quince.Hierarchy Require Import List Notations Field DecField.
+From Quince.Hierarchy Require Import List Notations Field DecField CRingTactic.
 From Quince.Reals Require Import Axioms Derived Ring Inequalities MinMax Dist.
 From Quince.Numbers Require Import Linarith.
-From Quince.Algebra Require Import CRingTactic.
 From Quince.Analysis Require Import Derivatives MeanValue Integral IntegralContinuous
   ParamContinuity ParamDerivative JointContinuityVec IntegralRel TrigSeries Pi Complex.
 From Quince.Complex Require Import CDerivative CIntegral CPath CPathIntegral CPathPrimitive CCircle

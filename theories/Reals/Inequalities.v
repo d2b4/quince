@@ -6,7 +6,7 @@
 
     Original. The statements follow Rocq Stdlib's RIneq.v in name
     where a name exists there; the proofs are written against the
-    axioms of Axioms.v, with [ring_paths] for the algebra. A statement
+    axioms of Axioms.v, with [cring_paths] for the algebra. A statement
     that Hierarchy/OrderedRing, OrderedField or OrderedSquares proves
     for every ordered field is that lemma at [R] (since 2026-10-19).
 
@@ -16,7 +16,8 @@
 
 From HoTT Require Import Basics Types.
 From HoTT Require Import Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations OrderedRing OrderedField OrderedSquares.
+From Quince.Hierarchy Require Import Operations Notations OrderedRing OrderedField OrderedSquares
+  CRingTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order.
 From Stdlib Require Import Setoid Morphisms Ring Field.
 Local Open Scope hierarchy_scope.
@@ -47,8 +48,8 @@ Proof. exact (strict_ordered_ring_plus_lt_r x y z). Qed.
 Lemma Rplus_lt_reg_l (x y z : R) : x + y < x + z -> y < z.
 Proof.
   intro H. pose proof (Rplus_lt_compat_l (- x) _ _ H) as H'.
-  assert (p : - x + (x + y) = y) by ring_paths.
-  assert (q : - x + (x + z) = z) by ring_paths.
+  assert (p : - x + (x + y) = y) by cring_paths.
+  assert (q : - x + (x + z) = z) by cring_paths.
   exact (Rlt_rewrite_l p (Rlt_rewrite_r q H')).
 Qed.
 
@@ -69,8 +70,8 @@ Proof. exact (neg_pos_of_neg x). Qed.
 Lemma Ropp_0_lt (x : R) : 0 < x -> - x < 0.
 Proof.
   intro H. pose proof (Rplus_lt_compat_l (- x) 0 x H) as H'.
-  assert (p : - x + 0 = - x) by ring_paths.
-  assert (q : - x + x = 0) by ring_paths.
+  assert (p : - x + 0 = - x) by cring_paths.
+  assert (q : - x + x = 0) by cring_paths.
   exact (Rlt_rewrite_l p (Rlt_rewrite_r q H')).
 Qed.
 
@@ -98,7 +99,7 @@ Proof.
   - exact (Empty_rec (R1_neq_R0 H^)).
   - pose proof (Ropp_lt_0 1 H) as H1.
     pose proof (Rmult_lt_0_compat _ _ H1 H1) as H2.
-    assert (p : - (1 : R) * - (1 : R) = 1) by ring_paths.
+    assert (p : - (1 : R) * - (1 : R) = 1) by cring_paths.
     exact (Rlt_rewrite_r p H2).
 Qed.
 
@@ -113,7 +114,7 @@ Proof.
   - exact (Empty_rec (Hne H^)).
   - pose proof (Ropp_lt_0 x H) as H1.
     pose proof (Rmult_lt_0_compat _ _ H1 H1) as H2.
-    assert (p : - x * - x = x * x) by ring_paths.
+    assert (p : - x * - x = x * x) by cring_paths.
     exact (Rlt_rewrite_r p H2).
 Qed.
 
@@ -150,10 +151,10 @@ Proof. intro H. exact (transport (fun w => x ≤ w) p H). Qed.
 (** * Opposites *)
 
 Lemma Ropp_involutive (x : R) : - - x = x.
-Proof. ring_paths. Qed.
+Proof. cring_paths. Qed.
 
 Lemma Ropp_0 : - (0 : R) = 0.
-Proof. ring_paths. Qed.
+Proof. cring_paths. Qed.
 
 Lemma Ropp_eq_0 (x : R) : - x = 0 -> x = 0.
 Proof. intro e. exact ((Ropp_involutive x)^ @ ap Ropp e @ Ropp_0). Qed.
@@ -161,7 +162,7 @@ Proof. intro e. exact ((Ropp_involutive x)^ @ ap Ropp e @ Ropp_0). Qed.
 Lemma Ropp_lt_contravar (x y : R) : x < y -> - y < - x.
 Proof.
   intro H.
-  refine (Rlt_rewrite_l _ (Rlt_rewrite_r _ (Rplus_lt_compat_l (- x - y) x y H))); ring_paths.
+  refine (Rlt_rewrite_l _ (Rlt_rewrite_r _ (Rplus_lt_compat_l (- x - y) x y H))); cring_paths.
 Qed.
 
 Lemma Ropp_le_contravar (x y : R) : x ≤ y -> - y ≤ - x.
@@ -199,7 +200,7 @@ Proof. exact (Rlt_trans _ _ _ (Rplus_lt_compat_r x y z H1) (Rplus_lt_compat_l y 
 
 Lemma Rmult_le_pos (x y : R) : 0 ≤ x -> 0 ≤ y -> 0 ≤ x * y.
 Proof.
-  intros Hx Hy. refine (Rle_rewrite_l _ (Rmult_le_compat_l x 0 y Hx Hy)). ring_paths.
+  intros Hx Hy. refine (Rle_rewrite_l _ (Rmult_le_compat_l x 0 y Hx Hy)). cring_paths.
 Qed.
 
 Lemma Rmult_le_compat_r (x y z : R) : 0 ≤ x -> y ≤ z -> y * x ≤ z * x.
@@ -208,7 +209,7 @@ Proof. exact (mult_le_r x y z). Qed.
 Lemma Rmult_lt_compat_r (x y z : R) : 0 < x -> y < z -> y * x < z * x.
 Proof.
   intros Hx H.
-  refine (Rlt_rewrite_l _ (Rlt_rewrite_r _ (Rmult_lt_compat_l x y z Hx H))); ring_paths.
+  refine (Rlt_rewrite_l _ (Rlt_rewrite_r _ (Rmult_lt_compat_l x y z Hx H))); cring_paths.
 Qed.
 
 Lemma Rmult_le_reg_l (x y z : R) : 0 < x -> x * y ≤ x * z -> y ≤ z.
@@ -231,13 +232,13 @@ Proof. exact (square_nonneg x). Qed.
 Lemma Rhalf_lt_self (d : R) : 0 < d -> d / 2 < d.
 Proof.
   intro h. refine (Rlt_rewrite_r _ (Rlt_plus_pos (d / 2) _ (Rdiv_pos d 2 h Rlt_0_2))).
-  refine (_ @ ap (mult d) (Rinv_l_left 2 (Rlt_neq 2 Rlt_0_2)) @ Rmult_1_r d). ring_paths.
+  refine (_ @ ap (mult d) (Rinv_l_left 2 (Rlt_neq 2 Rlt_0_2)) @ Rmult_1_r d). cring_paths.
 Qed.
 
 Lemma Rle_of_lt_plus (x y : R) : (forall eps, 0 < eps -> x < y + eps) -> x ≤ y.
 Proof.
   intro h. destruct (Rle_lt_dec x y) as [p | p]; [exact p |].
-  refine (Empty_rec (Rlt_irrefl x (Rlt_rewrite_r _ (h _ (Rlt_minus_pos _ _ p))))). ring_paths.
+  refine (Empty_rec (Rlt_irrefl x (Rlt_rewrite_r _ (h _ (Rlt_minus_pos _ _ p))))). cring_paths.
 Qed.
 
 Lemma Rle_of_le_plus (x y : R) : (forall eps, 0 < eps -> x ≤ y + eps) -> x ≤ y.

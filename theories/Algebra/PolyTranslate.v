@@ -14,9 +14,9 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Colimits.Quotient Spaces.Nat.Core.
-From Quince.Hierarchy Require Import List Notations Monoid Ring.
-From Quince.Algebra Require Import CRingTactic Polynomial PolyList PolyRing PolyDegree PolyEval
-  PolyRoots.
+From Quince.Hierarchy Require Import List Notations Monoid Ring CRingTactic.
+From Quince.Algebra Require Import Polynomial PolyList PolyRing PolyDegree
+  PolyEval PolyRoots.
 
 Local Open Scope hierarchy_scope.
 

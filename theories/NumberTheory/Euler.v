@@ -24,10 +24,11 @@
 
 From HoTT Require Import Basics Types Spaces.Nat.Core Spaces.Int.
 From Quince.Combinatorics Require Import FiniteTypes NatDivision.
-From Quince.Hierarchy Require Import Operations Notations Monoid Ring Power.
+From Quince.Hierarchy Require Import Operations Notations Monoid Ring Power
+  CRingTactic.
 From Quince.Numbers Require Import Int.
-From Quince.Algebra Require Import QuotientGroup IdealGenerated QuotientRing Divisibility
-  CRingTactic FiniteAbelianPower RingUnits RingHom.
+From Quince.Algebra Require Import QuotientGroup IdealGenerated QuotientRing
+  Divisibility FiniteAbelianPower RingUnits RingHom.
 From Quince.NumberTheory Require Import IntDivides IntBezout PrimeDivides IntMod IntModUnits
   IntModFinite Totient.
 

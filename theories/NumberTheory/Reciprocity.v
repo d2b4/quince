@@ -24,9 +24,10 @@
 
 From HoTT Require Import Basics Types Spaces.Nat.Core Spaces.Int.
 From Quince.Combinatorics Require Import NatDivision PrimeDividesPrime.
-From Quince.Hierarchy Require Import Operations Notations Monoid Ring Power.
+From Quince.Hierarchy Require Import Operations Notations Monoid Ring Power
+  CRingTactic.
 From Quince.Numbers Require Import Nat Int IntAbs.
-From Quince.Algebra Require Import IdealGenerated CRingTactic.
+From Quince.Algebra Require Import IdealGenerated.
 From Quince.NumberTheory Require Import IntDivides PrimeDivides IntMod Legendre LegendreEuler
   GaussFold FloorSum Eisenstein.
 

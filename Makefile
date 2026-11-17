@@ -2,7 +2,12 @@
 # theories/dune); this file only wraps it and the toolchain scripts.
 # -j8 (raised from -j4 at Dan Blick's request, 2026-10-21): eight workers of
 # 300–440 MB fit the 6G cap; the out-of-memory kills of 2026-10-19 and 20 were
-# 20-job builds and hung proofs.
+# 20-job builds and hung proofs. Workers have since grown (a median of 2.3 GB
+# among those killed), and a rebuild of most of the library under a session's
+# memory cap often loses a job to the kernel's out-of-memory killer. So `build`
+# runs `-j3` once more when `-j8` fails (owner's request, 2026-11-16): dune
+# keeps what the first run finished, and a real compile error fails twice, the
+# second time quickly. If `-j3` is killed too, run `dune build -j2` by hand.
 
 ROOT_DIR := $(abspath .)
 OPAM_SWITCH ?= $(ROOT_DIR)
@@ -18,7 +23,7 @@ endif
 all: build
 
 build:
-	$(OPAM_EXEC) dune build -j8
+	$(OPAM_EXEC) dune build -j8 || $(OPAM_EXEC) dune build -j3
 
 setup:
 	./scripts/setup.sh

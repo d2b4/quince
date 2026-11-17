@@ -24,11 +24,12 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
-From Quince.Hierarchy Require Import List Operations Notations Monoid Ring Field DecField
-  OrderedRing OrderedField Power.
+From Quince.Hierarchy Require Import List Operations Notations Monoid Ring
+  Field DecField OrderedRing OrderedField Power CRingTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Pow.
 From Quince.Numbers Require Import Linarith.
-From Quince.Algebra Require Import CRingTactic RingHom PolyCongruence PolyList PolyEval PolyDegree.
+From Quince.Algebra Require Import RingHom PolyCongruence PolyList PolyEval
+  PolyDegree.
 From Quince.Analysis Require Import Continuity PolyFun Complex ComplexModulus ComplexSeries
   ComplexExp.
 From Quince.Combinatorics Require Import NatDouble.

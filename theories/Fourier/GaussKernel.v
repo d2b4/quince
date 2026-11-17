@@ -20,10 +20,9 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle.
-From Quince.Hierarchy Require Import Notations Projective.
+From Quince.Hierarchy Require Import Notations Projective CRingTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
 From Quince.Numbers Require Import Linarith.
-From Quince.Algebra Require Import CRingTactic.
 From Quince.Analysis Require Import Exp Pi Complex ComplexModulus.
 From Quince.Measure Require Import MeasurableMap Borel MeasurableReal Integrable IntegralLinear
   LpIntegrable LebesgueBorel IntegralTranslate IntegralDilate ComplexIntegral.
