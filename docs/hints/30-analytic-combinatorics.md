@@ -320,6 +320,24 @@ with `fps_quasi_agree`'s proof (`sum_range_stop` and `fps_ord_ge_npow`)
 giving lemma 13. In `fps_inv_unit`, `cring_paths` needed `set` and an
 `unfold ... at` so that `Q(1 − u f)` stayed one atom.
 
+**(f3) landed** on 2026-11-17 as `AnalyticCombinatorics/FpsCompose`
+(`fps_comp` for every `g`, `fps_comp_trunc`, `fps_comp_agree` (lemma
+13), `fps_comp_ext_l`, `fps_comp_head`, the `_coef` forms of
+linearity, constants, `fps_comp_var_r`/`_l` and `fps_comp_shift`,
+`fps_mult_sum_range_coef`, and `fps_coef_npow_var_diag`/`_lt` for the
+coefficients of `zᵏ`) and `FpsComposeLaws` (the series forms under
+`Funext`, `fps_comp_sum_range`, `fps_comp_head_tail`,
+`fps_comp_mult`, `isringhom_fps_comp` as a definition taking `g₀ = 0`,
+`fps_comp_npow`, `fps_comp_assoc`). Associativity needed no double
+sum: `[zⁿ](a∘(b∘c))` is the coefficient of `Σ_(j≤n) a_j (b∘c)^j`,
+which `fps_comp_npow` and `fps_comp_sum_range` turn into
+`(Σ_(j≤n) a_j b^j)∘c`, and `fps_comp_ext_l` with `fps_comp_agree`
+gives `(a∘b)∘c`. For (f4)'s chain rule the same truncation route
+should work. In the multiplicativity step `cring_paths` closed the
+ring identity on series once `set` named `b∘g` and `tail a∘g`; a
+`fps_path _ _` on `fps_comp 0 g = 0` needs both sides written, since
+`c 0 n` is `0` only by conversion.
+
 **Faults in the source.** None found in A.5.
 
 **Checked against.** F&S, pp. 19, 730–731 (rendered pages). The Quince
