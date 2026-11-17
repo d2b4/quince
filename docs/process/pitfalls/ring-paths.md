@@ -80,3 +80,15 @@ is written and when to add one.
   (2.16 GB with `cring_paths`). Measure the original's peak with
   `/usr/bin/time -f %M` under a 4G cap before calling a change a blowup
   (2026-11-16).
+- A check `assert_succeeds tac`, or `tryif (tryif tac then fail else idtac)
+  then fail else idtac`, keeping the goal closed when `tac` closes every
+  goal: `then fail` runs `fail` on no goals, which succeeds. Use `gfail`,
+  which fails with no goals (2026-11-16).
+- A continuation passed to a recursive Ltac (`cfield_assert D cfield_main`)
+  running at once, on the original goal: an argument that names a
+  tactic beginning with `match goal` is evaluated when passed. Call it
+  by name at the base case instead (2026-11-16).
+- `match goal with h : lt ?z ?t |- ?t <> ?z` missing `Rlt_0_2`: its type
+  carries a cast `(2 : R)`, and Ltac's patterns compare syntactically.
+  Use `refine (fun p => ne_of_lt z t _ p^); assumption`, which compares
+  by conversion (2026-11-16).

@@ -113,12 +113,42 @@ absent rows though it blocks no node. Steps, each a batch with
 after; one call takes 0.97 s against `ring_paths`' 0.94 s);
 (2) field: a path-valued replacement for `field_paths`, `q_field` and
 `field_lra` that leaves nonzero side conditions as disequalities in
-`Type`, timed likewise; (3) migrate section by section; (4) delete the
+`Type`, timed likewise (done 2026-11-16: `cfield_paths` and `cfield_lra`
+in `Algebra/CFieldTactic`, for any `IsDecField`. Run before each call,
+`cfield_paths` proved the equation at all 109 calls of `field_paths`,
+`q_field` and `field_lra` in 39 sampled files, in 0.82 s in total
+against their 1.03 s, and `cfield_lra` closed all 66 calls of
+`field_lra` in 20 files. Its side goal is one product of `t <> 0` over
+the distinct factors `t` of inverted subterms, with numerals as written
+(`1 + 1 + 1 + 1 <> 0` where `field` leaves `2 * 2`), so scripts that
+discharge it change in step (3));
+(3) migrate section by section (`Reals/`, `Numbers/` and `StatsBook/`
+may not import `Algebra/`, so `CRingTactic` and `CFieldTactic` move to a
+layer those may import first); (4) delete the
 `Prop` parts of `Reals/Ring`, `Reals/Order`, `Numbers/RationalsTactic`,
 `Numbers/IntRing` and `Numbers/DecFieldTactic` once nothing uses them;
 (5) a check under `scripts/` fails on any `Stdlib` import under
 `theories/`, and `docs/standards/imports-and-layers.md` drops its
 exception for the ring and field modules.
+
+**The Dedekind cuts as the reals** (owner, 2026-11-16, relayed by
+another session; taken after "No proof through Rocq Stdlib's `Prop`"
+closes, and changing nothing before then). `R` becomes the type of
+cuts (`Numbers/Cuts`), a definition; `Reals/Axioms` and
+`Reals/Completeness` declare no axiom, and their entries leave
+`audit/allowed-axioms.txt` and the allow-list of
+`scripts/check_standards.py`. A theorem that needs excluded middle takes
+the kernel's `ExcludedMiddle` as a hypothesis, and one that does not,
+does not; no global instance of it, and no module sealing `R` behind
+today's signature (the owner rejected that). Present already:
+`isconstructivereals_cut` (`Numbers/CutsConstructiveReals`) and
+`cuts_model` (`Numbers/CutsModel`, under `ExcludedMiddle` and
+`Univalence`). Suggested first batch: one file giving today's classical
+names from `cuts_model`, and one small file ported onto it, checking
+universes (`Cut` lies above the rationals) and the instances and
+`Hint Cut` list of `Reals/Axioms`. Done when the audit lists no axiom
+of the reals and the Axioms paragraph of `docs/standards/proofs.md`
+says so.
 
 ## Known defects, in the order the process takes them
 

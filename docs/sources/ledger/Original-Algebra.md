@@ -14,6 +14,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Algebra/NormalClosure.v` | original [4] |
 | `theories/Algebra/CRingNormal.v` | original [5] |
 | `theories/Algebra/CRingTactic.v` | original [6] |
+| `theories/Algebra/CFieldTactic.v` | original over `Algebra/CRingTactic` (the reflective `cfield_paths` and `cfield_lra` tactics: identities in an `IsDecField` as fractions compared by `cring_paths`'s normal form, nonzero conditions left in `Type`; the method of Rocq Stdlib `field` (Field_theory), nothing copied; 2026-11-16) |
 | `theories/Algebra/CRingTermOrder.v` | original over `Algebra/CRingNormal`, `Combinatorics/MonomialOrder` and `Permutation` (the order on terms, sorted lists, cancelling an inserted opposite pair; split from `CRingNormalComplete` 2026-11-12, S4-24) [146] |
 | `theories/Algebra/CRingZperm.v` | original over `Algebra/CRingTermOrder` and `Combinatorics/Permutation` (`zperm`, `tnormal`, `zperm_normal`, `tsort`; split from `CRingNormalComplete` 2026-11-12, S4-24) [146] |
 | `theories/Algebra/CRingPolyMul.v` | original over `Algebra/CRingZperm`, `Combinatorics/NatNormalComplete`, `MonomialOrder` and `Permutation` (products of term lists, `cpoly_equiv`; split from `CRingNormalComplete` 2026-11-12, S4-24) [146] |

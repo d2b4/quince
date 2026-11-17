@@ -90,6 +90,13 @@ maintain status columns. Pitfalls met while proving are in
   `Analysis/ExtremeValue` gained a lemma, `-j3` was killed too, beside another
   repository's `-j8` build, since the limit is on the user's whole cgroup
   (`dmesg` names it); `-j2` on the unbuilt modules, then `make verify`, passed.
+  Owner request, 2026-11-16 (relayed by another session), for the next
+  batch beside its work: the Makefile's `build` target becomes
+  `$(OPAM_EXEC) dune build -j8 || $(OPAM_EXEC) dune build -j3`, its
+  `-j8` comment says why, pitfalls and standards that give the manual
+  `-j3` remedy point to the fallback (keeping `-j2` as the manual step),
+  this line closes, and the commit message shows the fallback working
+  once under a `systemd-run --user --scope -p MemoryMax=…` cap.
   Again on 2026-11-07 after `Hierarchy/Group` gained a lemma: `verify.py` timed
   out, then was killed; `dune build -j3 @@theories/default`, then `verify.py`, passed.
   Seen too on 2026-10-23, when an import change to `Combinatorics/FiniteSum`,
