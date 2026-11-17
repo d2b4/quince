@@ -7,7 +7,11 @@
     same normal form denote the same element. The tactic [cring_paths]
     collects the atoms of both sides of [x = y], reifies each side, and
     compares normal forms by computation. Unlike Rocq's [ring] it needs
-    no decidable or Prop-valued equality.
+    no decidable or Prop-valued equality. Numerals and subtraction need
+    nothing more: in [hierarchy_scope] they are sums of [1] and
+    negations. [cring_resolve] solves the operation instances that a
+    cast [(ltac:(cring_paths) : T)] leaves as evars, and [cring_hyp]
+    first rewrites with a path hypothesis, as [lra_ring] does.
 
     Original. The reflective method is that of Rocq Stdlib's [ring]
     (Ring_polynom, rocq-stdlib 9.1.0), whose correctness lemma
@@ -203,8 +207,25 @@ Ltac cring_reify e l :=
   | _ => let n := cring_index e l in constr:(cvar n)
   end.
 
+(** Inside a term such as [(ltac:(cring_paths) : T)], [T]'s operation
+    instances are still evars when the tactic runs. An operation class
+    is a function type ([Inv A] is [A -> A]), so unifying [@inv A ?i y]
+    with an atom of the denotation would solve [?i] by abstraction and
+    give a wrong instance. Each such evar is solved first, by typeclass
+    search. *)
+Ltac cring_resolve :=
+  repeat match goal with
+  | |- context [@plus ?A ?i] => is_evar i; let j := constr:(_ : Plus A) in unify i j
+  | |- context [@mult ?A ?i] => is_evar i; let j := constr:(_ : Mult A) in unify i j
+  | |- context [@neg ?A ?i] => is_evar i; let j := constr:(_ : Neg A) in unify i j
+  | |- context [@zero ?A ?i] => is_evar i; let j := constr:(_ : Zero A) in unify i j
+  | |- context [@one ?A ?i] => is_evar i; let j := constr:(_ : One A) in unify i j
+  | |- context [@inv ?A ?i] => is_evar i; let j := constr:(_ : Inv A) in unify i j
+  end.
+
 (** Proves [x = y] when both sides are equal as polynomials in their atoms. *)
 Ltac cring_paths :=
+  cring_resolve;
   lazymatch goal with
   | |- @paths ?A ?x ?y =>
       let l := cring_atoms x (@nil A) in
@@ -213,6 +234,17 @@ Ltac cring_paths :=
       let e2 := cring_reify y l in
       refine (cnorm_sound (A := A) l e1 e2 _); vm_compute; exact idpath
   end.
+
+(** Proves [x = y] from the hypotheses: by [cring_paths], or after
+    rewriting with one path hypothesis, either way. *)
+Ltac cring_hyp :=
+  first [
+    cring_paths |
+    match goal with
+    | H : @paths _ _ _ |- _ => rewrite H; cring_paths
+    | H : @paths _ _ _ |- _ => rewrite <- H; cring_paths
+    end
+  ].
 
 Local Open Scope hierarchy_scope.
 
@@ -223,3 +255,17 @@ Proof. cring_paths. Qed.
 Example cring_paths_cross {A : Type} `{IsCommutativeRing A} (a b s t : A)
   : (a * t - b * s) * (s * t) = a * (s * t) * t - s * (b * (t * s)).
 Proof. cring_paths. Qed.
+
+(** Numerals and subtraction are sums of [1] and negations. *)
+Example cring_paths_numeral {A : Type} `{IsCommutativeRing A} (x : A)
+  : 3 * x - x = 2 * x.
+Proof. cring_paths. Qed.
+
+(** Inside a cast, the operation instances are resolved first. *)
+Example cring_paths_cast {A : Type} `{IsCommutativeRing A} `{Inv A} (x y : A)
+  (h : / x * y = 0) : y * / x = 0.
+Proof. rewrite (ltac:(cring_paths) : y * / x = / x * y). exact h. Qed.
+
+Example cring_hyp_rewrite {A : Type} `{IsCommutativeRing A} (x y : A) (h : x = y + y)
+  : x * x = 4 * (y * y).
+Proof. cring_hyp. Qed.

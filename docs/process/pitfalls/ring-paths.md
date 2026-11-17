@@ -68,3 +68,15 @@ is written and when to add one.
 - `ring_paths` or `field_paths` not finishing within 60 s at numerals such
   as `1600` and `40`, in a proof that took under a second at `100` and `10`:
   keep numerals small and scale afterwards (2026-10-24).
+- `cring_paths` inside a cast, `(ltac:(cring_paths) : T)`, failing with
+  "Unable to unify `R_inv n`" or leaving a `rewrite` with "Found no subterm
+  matching": `T`'s operation instances were still evars, and since an
+  operation class is a function type the unifier solved `?i` in
+  `@inv A ?i y` by abstraction. `cring_paths` now solves them by typeclass
+  search first (`cring_resolve`); a tactic that reifies goals with such
+  evars needs the same (2026-11-16).
+- A scratch copy of `MDP/SampleBudgetBound` killed with status 137 under
+  `MemoryMax=2G` after a tactic change: the file needs 2.10 GB unchanged
+  (2.16 GB with `cring_paths`). Measure the original's peak with
+  `/usr/bin/time -f %M` under a 4G cap before calling a change a blowup
+  (2026-11-16).

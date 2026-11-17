@@ -96,6 +96,30 @@ reading lists of sections 22–32, with proof ideas, are under
 
 ## Open foundation gaps, taken after defects and before new nodes
 
+**No proof through Rocq Stdlib's `Prop`** (owner, 2026-11-16). No file
+under `theories/` imports `Stdlib`, and no proof goes through a
+`Prop`-valued equality (`Req`, `Qeq`, `Ieq`, `deq`) or Stdlib's `ring` and
+`field`; statements do not change. Why: so that a checker for a type
+theory without `Prop` could recheck Quince's proofs. It comes before
+absent rows though it blocks no node. Steps, each a batch with
+`make verify` passing:
+(1) ring: `cring_paths` (`Algebra/CRingTactic`) covers `ring_paths`,
+`q_ring`, `int_ring` and `lra_ring`, timed against them on sample files
+(done 2026-11-16: with each replaced by `cring_paths`, or `lra_ring` by
+`cring_hyp`, every user of `q_ring` (21 files), `int_ring` (10) and
+`lra_ring` (1) and 24 users of `ring_paths` compile, at most 16% slower
+(`Measure/CondExpL1Laws`, 5.3 s to 6.2 s) except
+`MDP/SampleBudgetBound`, 61 s and 2.10 GB before, 75 s and 2.16 GB
+after; one call takes 0.97 s against `ring_paths`' 0.94 s);
+(2) field: a path-valued replacement for `field_paths`, `q_field` and
+`field_lra` that leaves nonzero side conditions as disequalities in
+`Type`, timed likewise; (3) migrate section by section; (4) delete the
+`Prop` parts of `Reals/Ring`, `Reals/Order`, `Numbers/RationalsTactic`,
+`Numbers/IntRing` and `Numbers/DecFieldTactic` once nothing uses them;
+(5) a check under `scripts/` fails on any `Stdlib` import under
+`theories/`, and `docs/standards/imports-and-layers.md` drops its
+exception for the ring and field modules.
+
 ## Known defects, in the order the process takes them
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
