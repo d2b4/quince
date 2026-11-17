@@ -2991,6 +2991,1227 @@ Quince declarations named were found by `git grep` at `a2c0a23c`; the
 statements typecheck at `f34319d0`, with their proofs `Admitted` unless a
 proof is shown, in a scratch file outside the repository.
 
+## Hyperdoctrines (a3)
+
+**Row text fault.** The row says that reindexing preserves implication iff
+`∀` satisfies "its dual". That part is false whenever reindexing preserves
+binary meets, which it always does here. See F2 and "Faults in the
+source". The rest of the row is sound.
+
+**Statements.**
+
+- F1. HJP, Remark 1.3 (i), p. 207 (PDF 3), and Remark 1.5 (i), p. 210
+  (PDF 6). Take `f : I → J` with `∃f ⊣ 𝒫f` and Heyting fibres. Then `𝒫f`
+  preserves implication, `𝒫f(φ) → 𝒫f(ψ) ⊢ 𝒫f(φ → ψ)` (Definition 1.2 (ii)(b),
+  p. 207), iff Frobenius holds: `ψ ∧ ∃f(φ) ⊢ ∃f(𝒫f(ψ) ∧ φ)` for
+  `φ ∈ 𝒫I`, `ψ ∈ 𝒫J`. Remark 1.5 (ii) gives the other half,
+  `∃f(𝒫f(ψ) ∧ φ) ⊢ ψ ∧ ∃f(φ)`, from the adjunction alone. Remark 1.5 (i)
+  writes the same equivalence with the letters `φ, ψ` exchanged.
+- F2. This is the corrected form of HJP Remark 1.3 (i)'s `∀` condition,
+  `∀f(𝒫f(ψ) → φ) ⊣⊢ ψ → ∀f(φ)`. With `𝒫f ⊣ ∀f` and `𝒫f` preserving binary
+  meets, the condition holds both ways for every `f`. It does not need
+  preservation of `→`. HJP's own Remark 1.5 (iii)-(iv), p. 210, agrees:
+  (iv) gives one half from the adjunctions; (iii) shows the other half
+  equivalent to `𝒫f(φ → ψ) ⊢ 𝒫f(φ) → 𝒫f(ψ)`, which holds once `𝒫f`
+  preserves `∧`.
+- F3. Jacobs, Exercise 3.4.2 (ii), p. 200 (PDF 219), announced in
+  section 3.4, p. 191 (PDF 210). In a fibred CCC with equality, each
+  contraction `δ(I, J)^*` has a right adjoint
+  `∏_δ(X) = (Eq_{I,J}(1) ⇒ π^*(X))` for `X` over `I × J`. Here
+  `δ = ⟨id, π'⟩ : I × J → (I × J) × J` (p. 190, PDF 209), and `π` is the
+  projection `(I × J) × J → I × J`, which `δ` is a section of. Jacobs's
+  bracket adds that `∏_δ` at `0` is inequality.
+- Exercise 3.4.2 (i), p. 199 (PDF 218), says Frobenius for equality is
+  automatic. Quince has it as `hd_eq_frobenius`. Frobenius for equality is
+  Definition 3.4.1 (ii), p. 191 (PDF 210).
+
+**Route.**
+
+1. F1, forward: this is Quince's `hd_frobenius`, restated for one
+   monotone map between Heyting preorders.
+2. F1, backward: transpose `r x → r y ≤ r(x → y)` along `L ⊣ r` to
+   `L(r x → r y) ≤ x → y`. Then use `x ⊓ L(z) ≤ L(r x ⊓ z)` with
+   `z = r x → r y`, modus ponens in the fibre over `I`, and the counit
+   `L(r y) ≤ y`.
+3. F2: by Yoneda in the preorder. For any `χ`, `χ ≤ R(r y → x)` iff
+   `r χ ⊓ r y ≤ x`, and `χ ≤ y → R x` iff `r(χ ⊓ y) ≤ x`. The two right
+   sides agree because `r` preserves binary meets.
+4. F3: `y ≤ Eq(⊤) ⇒ π^*x` iff `y ⊓ Eq(⊤) ≤ π^*x`. By `hd_eq_frobenius`,
+   `y ⊓ Eq(⊤) ≤ Eq(δ^*y ⊓ ⊤)`, and the converse holds by the counit. By
+   `hd_eq_adj`, `Eq(δ^*y) ≤ π^*x` iff `δ^*y ≤ δ^*π^*x`, and `δ^*π^*x`
+   is `x` up to the order (`π ∘ δ = id`, `bp_pair_pr1`, `ipo_comp_le`,
+   `ipo_id_le`).
+
+**Lemmas in build order.**
+
+L1 (F1). With `L ⊣ r` between Heyting preorders, `r` preserves `→` iff
+`y ⊓ L x ≤ L(r y ⊓ x)`.
+
+```coq
+  Context {A B : Type} `{Le A, Meet A, Join A, Top A, Bot A}
+    `{Le B, Meet B, Join B, Top B, Bot B}
+    {impA : A -> A -> A} {impB : B -> B -> B}
+    `{!IsHeytingPreorder A impA} `{!IsHeytingPreorder B impB}
+    (r : B -> A).
+
+  Lemma hpo_frobenius_iff_rx_imp (L : A -> B)
+    (adj : forall (x : A) (y : B), L x ≤ y <-> x ≤ r y)
+    : (forall x y : B, impA (r x) (r y) ≤ r (impB x y))
+      <-> (forall (x : A) (y : B), y ⊓ L x ≤ L (r y ⊓ x)).
+```
+
+L2 (F2). With `r ⊣ R` and `r` preserving binary meets,
+`R(r y → x) ⊣⊢ y → R x`.
+
+```coq
+  Lemma hpo_radj_imp (R : A -> B)
+    (adj : forall (x : A) (y : B), y ≤ R x <-> r y ≤ x)
+    (rmeet : forall x y : B, r x ⊓ r y ≤ r (x ⊓ y)) (x : A) (y : B)
+    : (R (impA (r y) x) ≤ impB y (R x)) * (impB y (R x) ≤ R (impA (r y) x)).
+```
+
+L3, L4 (F3). In the context of `HyperdoctrineLaws`'s section `Derived`
+(`D : IsFoHyperdoctrine BP P rx0 imp0 ex0 all0 eq0`):
+`∏_δ x = Eq(⊤) ⇒ π^*x` and `y ≤ ∏_δ x ↔ δ^*y ≤ x`.
+
+```coq
+  Definition hd_diag_all {a b : C} (x : P (hd_prod BP a b)) : P (hd_prod BP (hd_prod BP a b) b)
+    := imp0 _ (eq0 a b ⊤) (rx0 _ _ (@hd_pr1 C BP (hd_prod BP a b) b) x).
+
+  Lemma hd_diag_all_adj {a b : C} (x : P (hd_prod BP a b))
+    (y : P (hd_prod BP (hd_prod BP a b) b))
+    : y ≤ hd_diag_all x <-> rx0 _ _ (hd_diag BP a b) y ≤ x.
+```
+
+Test, in a scratch file. In the constant hyperdoctrine on `Bool`, `Eq`
+is the identity, so `∏_δ x = (⊤ ⇒ x) = x`:
+
+```coq
+Example hd_diag_all_const_bool {C : PreCategory} (BP : forall a b : C, BinProduct a b) (a b : C)
+  (x : Bool)
+  : hd_diag_all (C := C) (BP := BP) (P := fun _ => Bool) (rx0 := @const_rx C Bool)
+      (imp0 := fun _ => himp) (eq0 := @const_quant C Bool) (a := a) (b := b) x = x.
+Proof. destruct x; reflexivity. Qed.
+```
+
+I also tested by hand in the powerset hyperdoctrine of sets.
+`Eq(⊤) = {(x, y, z) | y = z}`, so `∏_δ X = {(x, y, z) | y = z → (x, y) ∈ X}`,
+and `δ^*Y ⊆ X ⟺ Y ⊆ ∏_δ X` holds both ways.
+
+I tested F1 and F2 by exhaustive enumeration over every pair of finite
+chains of sizes 1 to 4 and every monotone map `r` preserving top and
+bottom; on finite chains such an `r` has both adjoints. The script is
+`check_frobenius.py` in this scratch directory. F1 held for every `r`,
+and so did F2. Maps that do not preserve `→` exist, the smallest being
+the 3-chain onto the 2-chain with the middle sent to the bottom.
+
+**Already in Quince.**
+
+- `Logic/HyperdoctrineLaws.v`: `hd_frobenius` (any left adjoint is
+  Frobenius when reindexing preserves `→`; F1's forward half),
+  `hd_ex_frobenius`, `hd_eq_frobenius` (Exercise 3.4.2 (i)),
+  `hd_rx_imp_le` (the half of preservation that always holds).
+- `Logic/Hyperdoctrine.v`: `IsFoHyperdoctrine`, with `hd_eq_adj` and
+  `hd_rx_imp`; also `hd_diag` and `hd_pr1`.
+- `Logic/HeytingPreorder.v`: `IsHeytingPreorder`, `hpo_imp_adj`.
+- `Logic/FirstOrderFibration.v`: `IsRegularFibration`, whose Frobenius
+  fields are `regf_ex_frob` and `regf_eq_frob`.
+- `Logic/SetIndexedTripos.v`: `IsSetTripos` (field `st_rx_imp`),
+  `st_rx_meet`.
+
+Quince lacks F1's backward half, F2 and F3. The row's "needs" clause,
+"over (a)", is right: nothing else is needed.
+
+**Obstacles.** None classical. The fibres' `≤` is not assumed
+propositional; nothing here needs it. Two traps:
+
+- Two Heyting preorders in one section: give `(imp := impA)` or
+  `(imp := impB)` to every `hpo_*` lemma.
+- `hd_pr1` at `(a × b) × b`: give its objects, as in L3.
+
+From the pitfalls: "Other tactics: partial setoids and hyperdoctrines"
+(`tactics-setoids.md`), the entry on `?imp0`.
+
+**Split.** One session, one file, for example
+`Logic/HyperdoctrineFrobenius.v` with L1 to L4. Optionally add the
+corollary that `IsSetTripos`'s `st_rx_imp` can be replaced by Frobenius
+for `∃f`, an instance of L1.
+
+**Faults in the source.** HJP, Remark 1.3 (i), p. 207 (PDF 3), read on
+the rendered page. The remark claims that preserving `→` is equivalent
+to either `∃f(𝒫f(ψ) ∧ φ) ⊣⊢ ψ ∧ ∃f(φ)` or `∀f(𝒫f(ψ) → φ) ⊣⊢ ψ → ∀f(φ)`.
+The second condition holds for every `f` whose `𝒫f` has a right adjoint
+and preserves binary meets (F2, proved in Route step 3). In Definition 1.2
+both hold. So the second condition is not equivalent to preservation.
+
+- Counterexample: the order map from the 3-chain `0 < ½ < 1` onto
+  `0 < 1` sending `½ ↦ 0`. It has both adjoints. It sends `½ → 0 = 0` to
+  `0`, but `𝒫f(½) → 𝒫f(0) = 1`, so it does not preserve `→`. The `∀`
+  condition still holds.
+- How checked: by hand, and by the enumeration script.
+- Correction: only the `∃` (Frobenius) condition is equivalent.
+  HJP's later Remark 1.5 (i)-(iv), p. 210, is consistent with this
+  correction.
+
+**Checked against.** HJP, pp. 207, 210 (rendered pages); Jacobs,
+*Categorical Logic and Type Theory*, pp. 190–191, 199–200 (rendered pages).
+HJP is Hyland, Johnstone and Pitts, "Tripos theory" (1980); its printed
+pages are PDF + 204. Jacobs's printed pages are PDF − 19. UniMath is cited
+at commit `5ed6c6b7` by file and line. The Quince declarations named were
+found by `git grep` at `a2c0a23c`; the statements typecheck at `f34319d0`,
+with their proofs `Admitted` unless a proof is shown, in a scratch file
+outside the repository.
+
+## Hyperdoctrines (b3)
+
+**Statements.**
+
+- F1. Jacobs, Example 4.2.4, p. 236 (PDF 255). `Alg(Σ, Π)` is the
+  category of `(Σ, Π)`-algebras of Example 4.2.3 (p. 235). Its morphisms
+  `H : ((A_σ), ⟦−⟧, ⟦−⟧) → ((B_σ), ⟦−⟧, ⟦−⟧)` are sort-indexed functions
+  `H_σ : A_σ → B_σ`. They commute with each function symbol
+  `F : σ₁, …, σₙ → σₙ₊₁`: `H_{σₙ₊₁} ∘ ⟦F⟧^A = ⟦F⟧^B ∘ (H_{σ₁} × ⋯ × H_{σₙ})`.
+  They also carry `⟦P⟧^A` into `⟦P⟧^B` for each predicate symbol. The
+  diagram's dashed arrow is a restriction: relations are preserved, not
+  reflected.
+- F2. Jacobs, p. 236 (PDF 255). A Kripke model is a poset `I` with a
+  functor `K : I → Alg(Σ, Π)`.
+- F3. Jacobs, p. 237 (PDF 256). The interpretations `⟦P⟧(i)` form a
+  monotone collection: `i ≤ j` and `x ∈ ⟦P⟧(i)` imply `(x)^j ∈ ⟦P⟧(j)`.
+  This holds because each `K(i ≤ j)` is a morphism of algebras.
+
+Departures:
+
+- Quince's `SetModel` (from (b2)) lists constants apart from function
+  symbols, so a morphism must also keep them. Jacobs's constants are
+  nullary function symbols, so the condition is the same.
+- Jacobs's index is a poset `(I, ≤)`. Quince's `preorder_precategory`
+  takes a `Preorder`, which covers it.
+- The first-order fibration of a Kripke model (pp. 237-239) is outside
+  this row.
+
+**Route.**
+
+1. Define `sm_car_map`, the action of sort-wise maps on
+   `sm_car A l = A σ₁ × ⋯ × A σₙ × Unit`.
+2. Define `IsSetModelHom` as F1's three conditions. It is a proposition:
+   carriers are sets and relations are `HProp`-valued, using Funext. It
+   holds of identities (`sm_car_map` of identities is the identity) and
+   is closed under composites (`sm_car_map` of a composite is the
+   composite).
+3. `Alg(Σ, Π)` is the wide subcategory of morphisms satisfying
+   `IsSetModelHom`, inside the precategory induced along `smod_car` from
+   `power_precategory (ss_sort Sg) hset_precategory`.
+4. A Kripke model is a `Functor (preorder_precategory I) alg_precategory`.
+   F3 is the third component of the morphism `fmor K u`.
+
+**Lemmas in build order.**
+
+L1. The action of sort-wise maps on products of carriers; an Example
+computes it.
+
+```coq
+Fixpoint sm_car_map {S : Type} {A B : S -> HSet} (h : forall s, A s -> B s) (l : list S)
+  : sm_car A l -> sm_car B l
+  := match l with
+     | nil => fun _ => tt
+     | s :: l => fun w => (h s (fst w), sm_car_map h l (snd w))
+     end.
+
+Example sm_car_map_two {S : Type} {A B : S -> HSet} (h : forall s, A s -> B s) (s t : S)
+  (x : A s) (y : A t)
+  : sm_car_map h (s :: t :: nil) (x, (y, tt)) = (h s x, (h t y, tt)) := idpath.
+```
+
+L2. Homomorphisms, F1. The laws are stated, not yet proved.
+
+```coq
+  Context `{Funext} {Sg : SortedSig}.
+
+  Definition IsSetModelHom (M N : SetModel Sg) (h : forall s, smod_car M s -> smod_car N s)
+    : Type
+    := ((forall c : ss_const Sg, h _ (smod_const M c) = smod_const N c)
+        * (forall (F : ss_func Sg) x,
+              h _ (smod_func M F x) = smod_func N F (sm_car_map h _ x))
+        * (forall (R : ss_rel Sg) x, smod_rel M R x -> smod_rel N R (sm_car_map h _ x)))%type.
+
+  Global Instance ishprop_issetmodelhom (M N : SetModel Sg) h : IsHProp (IsSetModelHom M N h).
+
+  Lemma issetmodelhom_id (M : SetModel Sg) : IsSetModelHom M M (fun s => idmap).
+
+  Lemma issetmodelhom_comp {M N K : SetModel Sg} {h : forall s, smod_car M s -> smod_car N s}
+    {k : forall s, smod_car N s -> smod_car K s}
+    : IsSetModelHom M N h -> IsSetModelHom N K k -> IsSetModelHom M K (fun s => k s o h s).
+```
+
+L3. `Alg(Σ, Π)`. Composition computes, shown by an Example.
+
+```coq
+  Definition alg_precategory : PreCategory
+    := wide_subcategory
+         (induced_precategory (power_precategory (ss_sort Sg) hset_precategory)
+            (fun M : SetModel Sg => smod_car M))
+         (fun M N h => IsSetModelHom M N h)
+         (fun M => issetmodelhom_id M)
+         (fun M N K h k => issetmodelhom_comp).
+
+  Example alg_precategory_comp (M N K : alg_precategory) (h : hom M N) (k : hom N K)
+    (s : ss_sort Sg) (x : smod_car M s)
+    : (cat_comp h k).1 s x = k.1 s (h.1 s x) := idpath.
+```
+
+L4, L5 (F2, F3). Kripke models, and monotonicity of relations. The
+monotonicity proof is real.
+
+```coq
+  Definition KripkeAlgModel (I : Preorder) : Type
+    := Functor (preorder_precategory I) alg_precategory.
+
+  Lemma kripke_rel_mono {I : Preorder} (K : KripkeAlgModel I) {i j : I} (u : i ≤ j)
+    (R : ss_rel Sg) (x : sm_car (smod_car (K i)) (fin_seq (ss_rel_dom R)))
+    : smod_rel (K i) R x -> smod_rel (K j) R (sm_car_map (fmor K u).1 _ x).
+  Proof. exact (snd (fmor K u).2 R x). Qed.
+```
+
+**Already in Quince.**
+
+- `Logic/SetModelFibration.v`: `SetModel` and its fields, `sm_car`,
+  `fin_seq`.
+- `Logic/SortedRegularSyntax.v`: `SortedSig`.
+- `Categories/ProductCategory.v`: `power_precategory`.
+- `Categories/Category.v`: `induced_precategory`, `preorder_precategory`,
+  `hset_precategory`.
+- `Categories/SigmaCategory.v`: `wide_subcategory`.
+- `Categories/Functor.v`: `Functor`.
+- `Hierarchy/OrderStructures.v`: `Preorder`.
+- `Categories/Structure.v`: `precategory_of_structures` is an alternative
+  for L3. It would need `SetModel` split into a carrier and a structure
+  on it, which (b2)'s record does not do.
+
+The row needs only L1 to L5. It names "over (b)", but `SetModel` is
+(b2)'s, so it needs (b2) as well; (b2) is present. Reported, not
+reworded.
+
+**Obstacles.** None classical. `sm_car A nil` is `Build_HSet Unit`, so
+`tt` checks by conversion. Write the product of the three conditions with
+`%type`: under `hierarchy_scope`, `*` is not the type product.
+
+**Split.** One session, one file (for example `Logic/SetModelHom.v`):
+L1 to L5 and the proofs of L2's three laws.
+
+**Faults in the source.** None found.
+
+**Checked against.** Jacobs, *Categorical Logic and Type Theory*, pp.
+235–237 (rendered pages). HJP is Hyland, Johnstone and Pitts, "Tripos
+theory" (1980); its printed pages are PDF + 204. Jacobs's printed pages are
+PDF − 19. UniMath is cited at commit `5ed6c6b7` by file and line. The Quince
+declarations named were found by `git grep` at `a2c0a23c`; the statements
+typecheck at `f34319d0`, with their proofs `Admitted` unless a proof is
+shown, in a scratch file outside the repository.
+
+## Hyperdoctrines (d3b)
+
+**Statements.**
+
+- F1. Jacobs, Example 4.2.2 (i)-(iii), pp. 234-235 (PDF 253-254). For a
+  signature `(Σ, Π)` with axioms `A`, the classifying fibration
+  `L(Σ, Π, A) → Cl(Σ)` is regular for regular logic (i), coherent for
+  coherent logic (ii), and first order for full first-order logic (iii).
+  Its fibre order is derivability. `∃` along the projection
+  `(Γ, x : σ) → Γ` is `∃x : σ. (−)`, and `∀` is `∀x : σ. (−)`. In general
+  `Γ'` is `x₁ : σ₁, …, xₙ : σₙ` and the quantifiers are iterated, p. 234.
+  Equality comes from the rules for `=`, as in Example 3.4.4 (iv).
+- F2. Jacobs, Lemma 4.3.4 (Completeness), p. 249 (PDF 268), stated with
+  no proof. A `(Σ, Π)`-sequent is derivable from `A` iff it holds in the
+  generic model, the identity morphism of `L(Σ, Π, A)`. Definition 4.3.2
+  (a model) is on the same page; validity is defined on p. 247 (PDF 266).
+
+Departures:
+
+- Quince's signature is single-sorted (`FolSig`), as in (d3).
+- `Cl(Σ)` is `tmcat`, objects scopes `n`.
+- The product `a × b` is the scope `b + a`, so that the `b` new
+  variables are the innermost de Bruijn indices and Jacobs's iterated
+  `∃x₁ ⋯ ∃xₙ` is `foex` iterated.
+- Equality over `I × J` is read as Example 4.2.3's
+  `Eq(X) = {(x, y, z) | (x, y) ∈ X and y = z}` (p. 236), written in
+  formulas.
+
+**Route.**
+
+1. Build binary products in `tmcat`. `pr1` and `pr2` are the variable
+   tuples `tvar ∘ fin_r b a` and `tvar ∘ fin_l b a`; the pairing is
+   `fin_app`. The laws are `fin_app_l`, `fin_app_r` and `fin_app_eta`
+   under `subst`. `0` is terminal.
+2. Define `lfib_ex a b` and `lfib_all a b` by recursion on `b`, as
+   iterated `foex` and `foall`. Define `lfib_eq` as
+   `φ[π] ∧ (y = z)` with `foeqs`.
+3. Prove the Heyting fibres from the `fod_*` rules. Reindexing preserves
+   the connectives because `fosubst` commutes with them by definition.
+   Frobenius is not needed (derived in (a)).
+4. Prove `∃ ⊣ π^*` and `π^* ⊣ ∀` by induction on `b`, from
+   `fod_ex_elim`, `fod_ex_inv`, `fod_all_intro` and `fod_all_inv`. At
+   `b = 1`, `π^*` is `foshift` (`tmcat_pr1_one`). Beck-Chevalley along
+   `s × 1` is the substitution law for `foex` and `foall` under
+   `lift_sub`.
+5. For `Eq ⊣ δ^*`, prove a first-order replacement lemma (L5), the analogue
+   of `RegularDerived`'s `rd_replace`. Then `Eq φ ≤ ψ` follows from
+   `φ ≤ δ^*ψ`, and the converse is reflexivity of `=`. Beck-Chevalley
+   for `Eq` holds by computation of `fosubst`.
+6. Repeat 3 to 5 for regular (`rform`, `rderiv`) and coherent (`cform`,
+   `cderiv`) logic. Their targets are `IsRegularFibration` and
+   `IsCoherentFibration`, through `ipf_cleaving`, as (d3) did.
+7. F2: the order of `lfib_form` is mere derivability, so the fibre form
+   is immediate (L8). Jacobs's form, "holds in the generic model", needs
+   an `FoFibModel` into `lfib` itself. `FoFibModel` and `HdStructure`
+   both take `Pullbacks C`, and `tmcat` has none in general. So
+   that form waits for the semantics over chosen finite products (see
+   Obstacles).
+
+**Lemmas in build order.**
+
+L1, L2. Products and the terminal object in `tmcat`. The Examples are
+real.
+
+```coq
+  Context `{Funext} (Sg : FolSig) `{IsHSet (fol_func Sg)}.
+
+  Definition tmcat_pr1 (a b : nat) : @hom (tmcat Sg) _ (b + a)%nat a
+    := fun j => tvar (fin_r b a j).
+
+  Definition tmcat_pr2 (a b : nat) : @hom (tmcat Sg) _ (b + a)%nat b
+    := fun i => tvar (fin_l b a i).
+
+  Definition tmcat_pair {c a b : nat} (f : @hom (tmcat Sg) _ c a) (g : @hom (tmcat Sg) _ c b)
+    : @hom (tmcat Sg) _ c (b + a)%nat
+    := fin_app b a g f.
+
+  Lemma tmcat_isbinproduct (a b : nat)
+    : IsBinProduct (C := tmcat Sg) (tmcat_pr1 a b) (tmcat_pr2 a b).
+
+  Definition tmcat_bp (a b : tmcat Sg) : BinProduct a b
+    := Build_BinProduct (tmcat Sg) a b (b + a)%nat (tmcat_pr1 a b) (tmcat_pr2 a b)
+         (tmcat_isbinproduct a b).
+
+  Lemma tmcat_terminal : IsTerminal (C := tmcat Sg) 0%nat.
+
+  Example tmcat_bp_ob (a b : nat) : hd_prod tmcat_bp a b = (b + a)%nat := idpath.
+
+  Example tmcat_pr1_one (a : nat) (x : Fin a) : tmcat_pr1 a 1 x = tvar (fin_incl x) := idpath.
+```
+
+L3, L4. The quantifiers and equality. Local instances `lfib_meet` and
+the others are `foand`, `foor`, `fotop` and `fobot`; `lfib_imp` is
+`foimp`. The Examples are real.
+
+```coq
+  Fixpoint lfib_ex (a b : nat) : foform Sg (b + a)%nat -> foform Sg a
+    := match b return foform Sg (b + a)%nat -> foform Sg a with
+       | O => fun φ => φ
+       | S b => fun φ => lfib_ex a b (@foex Sg (b + a)%nat φ)
+       end.
+
+  (* lfib_all: the same with foall. *)
+
+  Definition lfib_eq (a b : nat) (φ : foform Sg (b + a)%nat)
+    : foform Sg (b + (b + a))%nat
+    := foand (fosubst φ (fun j => tvar (fin_r b (b + a) j)))
+         (foeqs (fun i => tvar (fin_r b (b + a) (fin_l b a i)))
+                (fun i => tvar (fin_l b (b + a) i))).
+
+  Example lfib_eq_one (φ : foform Sg 1)
+    : lfib_eq 0 1 φ
+      = foand (fosubst φ (fun j => tvar (fin_incl (n := 1) j)))
+          (foand fotop (foeq (tvar (fin_incl (n := 1) (inr tt) : Fin 2))
+                             (tvar (inr tt : Fin 2))))
+    := idpath.
+
+  Example lfib_ex_one (a : nat) (φ : foform Sg (S a)) : lfib_ex a 1 φ = foex φ := idpath.
+```
+
+`lfib_eq_one` shows that over one variable, `Eq(φ)(y, z)` is
+`φ(y) ∧ y = z`, with `y` the outer variable.
+
+L5. Replacement. For every first-order `φ` in scope `k`,
+`(σ = τ) ∧ φ[σ] ⊢ φ[τ]`: the first-order `rd_replace`, proved by
+induction on `φ`. The `→` and `∀` cases use symmetry of the equations
+and their shift under `lift_sub`. Name: `fod_replace`. Not typechecked:
+it is the statement of `rd_replace` with `foderiv`, `foand`, `foeqs` and
+`fosubst` in place of `rderiv`, `rand`, `reqs` and `rsubst`. A session
+should typecheck it first.
+
+L6 (F1, first-order case).
+
+```coq
+  Theorem lfib_hyperdoctrine
+    : IsFoHyperdoctrine (tmcat_bp Sg) (lfib_form T) (fun m n σ φ => lfib_rx T σ φ)
+        (@lfib_imp) (fun a b => lfib_ex a b) (fun a b => lfib_all a b) (fun a b => lfib_eq a b).
+```
+
+L7. The regular and coherent cases, as `IsRegularFibration` and
+`IsCoherentFibration` over the analogous indexed preorders on `rform`
+and `cform`. Not typechecked: those indexed preorders (the analogues of
+`isindexedpreorder_lfib`) do not exist yet.
+
+L8 (F2, fibre form). The proof is real.
+
+```coq
+  Lemma lfib_generic_complete {n : nat} (φ ψ : foform Sg n)
+    : (φ : lfib_form T n) ≤ ψ <-> merely (foderiv T φ ψ).
+  Proof. split; exact idmap. Qed.
+```
+
+**Already in Quince.**
+
+- `Logic/ClassifyingFibration.v`: `tmcat`, `lfib_form`, `lfib_le`,
+  `lfib_rx`, `isindexedpreorder_lfib`, `lfib_total`, `lfib_cleaving`.
+  Its header says Example 4.2.2 is not proved there.
+- `Logic/FibredModel.v`: `FoFibModel`, `fm_soundness`.
+- `Hierarchy/FinBlocks.v`: `fin_app`, `fin_l`, `fin_r`, `fin_app_l`,
+  `fin_app_r`, `fin_app_eta`.
+- `Logic/FirstOrderCalculus.v`: `foderiv` and its rules (`fod_ex_elim`,
+  `fod_ex_inv`, `fod_all_intro`, `fod_all_inv`, `fod_imp_intro`),
+  `fod_frob`.
+- `Logic/FirstOrderSyntax.v`: `foform`, `fosubst`, `foshift`, `foeqs`.
+- `Logic/RegularDerived.v`: `rd_replace`, the model for L5.
+- `Logic/FirstOrderFibration.v`: `IsRegularFibration`,
+  `IsCoherentFibration`, `fo_fibration_of_hyperdoctrine`.
+- `Logic/IndexedFibration.v`: `ipf_first_order`.
+
+Missing:
+
+- binary products and the terminal object of `tmcat`;
+- the quantifiers over several variables;
+- `fod_replace`;
+- the indexed preorders of the regular and coherent calculi;
+- a semantics (`HdStructure`, `FoFibModel`) over a base with chosen
+  finite products instead of pullbacks, which Jacobs's form of F2 needs.
+
+**Obstacles.** None classical; the fibre order is truncated derivability.
+
+- The `+` in `b + a` must be `Nat.add`. Import `Spaces.Nat.Core` and
+  write `%nat`, or the hierarchy's `plus` is found.
+- In a `Fixpoint` over `lfib_form T`, Rocq met a universe mismatch. Write
+  `foform Sg` in fixpoints.
+- Annotate the `match` with its `return` clause.
+
+From the pitfalls: "Universes: diagnosis and sections"
+(`universes-diagnosis.md`), and "Other tactics: cbn, rewrite, change and
+apply" (`tactics-rewriting.md`) for `fosubst` under `lift_sub`.
+
+**Split.**
+
+- (x1): L1, L2, products and terminal object of `tmcat`; Example 4.2.2
+  needs them; one file.
+- (x2): L5, `fod_replace`, after `rd_replace` (`RegularDerived.v`); one
+  file.
+- (x3): L3, L4, L6, the first-order case of F1, Example 4.2.2 (iii),
+  pp. 234-235; needs (x1), (x2).
+- (x4): L7, the regular and coherent cases, Example 4.2.2 (i)-(ii),
+  p. 234; needs (x1) and the regular replacement already present.
+- (x5): L8 and a remark; Jacobs's model form of Lemma 4.3.4, p. 249,
+  only once a row generalizes (d1)-(d3)'s semantics from `Pullbacks` to
+  chosen finite products. No row does at `f34319d0`.
+
+**Faults in the source.** None found. Lemma 4.3.4 has no proof in the
+source (it ends with `□`).
+
+**Checked against.** Jacobs, *Categorical Logic and Type Theory*, pp.
+234–236, 249 (rendered pages), p. 247 (page text). HJP is Hyland, Johnstone
+and Pitts, "Tripos theory" (1980); its printed pages are PDF + 204. Jacobs's
+printed pages are PDF − 19. UniMath is cited at commit `5ed6c6b7` by file
+and line. The Quince declarations named were found by `git grep` at
+`a2c0a23c`; the statements typecheck at `f34319d0`, with their proofs
+`Admitted` unless a proof is shown, in a scratch file outside the
+repository.
+
+## Hyperdoctrines (f3)
+
+**Statements.**
+
+- F1. Jacobs, Example 4.2.6, pp. 240-241 (PDF 259-260).
+  - Predicates on `I` are `X ∈ (PN)^I`, with
+    `X ≤ Y ⟺ ⋂_{i∈I} (X(i) ⊃ Y(i)) ≠ ∅` and
+    `(X ⊃ Y)(i) = {n | for each m ∈ X(i), n·m ∈ Y(i)}`.
+  - `∧` is recursive pairs. `∨` is pairs tagged `0` or `1`.
+    `⊥ = λi. ∅` and `⊤ = λi. N`.
+  - Along `π : I × J → I`, `∐(X)(i) = ⋃_{j∈J} X(i, j)` and
+    `∏(X)(i) = ⋂_{j∈J} X(i, j)`, with `⋂ = N` when `J` is empty.
+    `Eq(X)(i, j, j') = X(i, j)` if `j = j'`, and `∅` otherwise.
+  - Claim: `UFam(PN) → Sets` is a first-order fibration.
+- F2. HJP, Example 1.7, pp. 211-212 (PDF 7-8).
+  - A partial applicative structure is a set `A` with partial
+    application and `e, k, s ∈ A` such that `e(a) ≍ a`, `k(a)(b) ≍ a`
+    and `s(a)(b)(c) ≍ a(c)(b(c))`.
+  - `p → q = {a | for all b ∈ p, a(b) is defined and a(b) ∈ q}`.
+  - `𝒫I = PA^I`, with `φ ⊢_I ψ` iff some `a` lies in every
+    `φ(i) → ψ(i)`. `𝒫f` is composition.
+  - `∀f(φ)(j) = ⋂ {⟦f(i) = j⟧ → φ(i) | i ∈ I}`, where `⟦f(i) = j⟧` is
+    `A` if `f(i) = j` and `∅` otherwise. The generic predicate is
+    `id_{PA} ∈ 𝒫(PA)`.
+  - Claim: this is a tripos, proved through Theorem 1.4.
+- F3. HJP, Theorem 1.4, p. 208 (PDF 4), proof pp. 208-210.
+  - Hypotheses: a structure with preorders, an implication satisfying
+    (i)' (a)-(d), `𝒫f ⊣ ∀f` with 1.2 (ii) (a)-(d), condition (ii)' (e)
+    `∀f(𝒫f(ψ) → φ) ⊣⊢ ψ → ∀f(φ)`, and a generic predicate (iii)'.
+  - Definitions: `⊤ = ∀π(∈_I → ∈_I)`, `⊥ = ∀π(∈_I)`,
+    `φ ∧ ψ = ∀π((𝒫πφ → (𝒫πψ → ∈_I)) → ∈_I)` and
+    `φ ∨ ψ = ∀π(((𝒫πφ → ∈_I) ∧ (𝒫πψ → ∈_I)) → ∈_I)`, with
+    `π : I × Σ^I → I`.
+  - Also `∃f(φ) = ∀π'(∀(f × id)(𝒫πφ → 𝒫(f × id)(∈_J)) → ∈_J)`, with
+    `π : I × Σ^J → I` and `π' : J × Σ^J → J`.
+  - Claim: these give a tripos. `∈_I = 𝒫(ev_I)(σ)` is Remark 1.3 (ii),
+    p. 207 (PDF 3).
+
+Departures:
+
+- (i) The PCA axioms are taken with `s(a)(b)` and `k(a)` defined; see
+  "Faults in the source". Partial application is a single-valued
+  relation `pas_app a b c` ("`a(b)` is defined and equals `c`").
+- (ii) `e` is not a field; it is `s k k`.
+- (iii) Jacobs's `Eq` "if `j = j'`" becomes the subset
+  `{n ∈ X(i, j) | j = j'}`, which needs no decision of `j = j'`.
+- (iv) Jacobs's `N` with Kleene application is the instance `A = N`, and
+  it is blocked (Obstacles).
+
+**Route.**
+
+1. F3 first, in general. Follow HJP's proof (pp. 208-210) step by step:
+   (i) top, (ii) bottom, (iii) meets, (iv) `∧ ⊣ →`, (v) joins, then
+   `∃f ⊣ 𝒫f` both ways. The second way uses Beck for the square of `π`,
+   `π'` and `f × id` (p. 210), and preservation of `→` by `𝒫(f × id)`.
+   HJP leave the "valid purely implicational entailments" to the reader.
+   Derive the few used (`φ ⊢ (φ → ∈) → ∈`, and the like) from (a)-(d)
+   once, as lemmas.
+2. The rest of `IsSetTripos` comes from the adjunctions: Beck for `∃` by
+   `st_ex_bc`'s argument, and preservation of `⊤, ∧, ⊥, ∨` as in
+   `SetIndexedTripos`'s section 2.
+3. F2: check (i)' to (iii)' for the realizability structure. Each law
+   needs one combinator term. HJP give `s(k(a))(b)` for transitivity and
+   `k`, `s` for (a), (b); they note that `s(k(a))` realizes `∀f`'s
+   functoriality (p. 212). (ii)' (e) and the adjunction `𝒫f ⊣ ∀f` use
+   `k` to absorb the dummy argument from `⟦f(i) = j⟧`. The generic
+   predicate is the identity, so (iii)' holds by reflexivity, with codes
+   `{φ} = φ`.
+4. F1 over a PCA: Jacobs's `∐`, `∏` and `Eq` are left and right adjoints
+   by the same combinator arguments. Jacobs's direct `∧` and `∨` need
+   pairing and case combinators built from `k` and `s` (from memory:
+   `λxyz. z x y`). The tripos of step 3 already gives the structure, so
+   prove F1 as the hyperdoctrine of the tripos (`st_hyperdoctrine`)
+   rather than with Jacobs's encodings.
+
+**Lemmas in build order.**
+
+L1 to L3 (F3). The definability structure and Theorem 1.4.
+
+```coq
+  Context `{Funext} {P : HSet -> Type} `{forall I, Le (P I)}
+    (imp0 : forall I : HSet, P I -> P I -> P I)
+    (rx0 : forall I J : HSet, (I -> J) -> P J -> P I)
+    (all0 : forall I J : HSet, (I -> J) -> P I -> P J)
+    {S : HSet} (σ : P S).
+
+  Definition dfn_pow (I : HSet) : HSet := Build_HSet (I -> S).
+  Definition dfn_ext (I J : HSet) : HSet := Build_HSet (I * dfn_pow J).
+  Definition dfn_pi (I : HSet) : dfn_ext I I -> I := fst.
+  Definition dfn_ev (I : HSet) : dfn_ext I I -> S := fun p => snd p (fst p).
+  Definition dfn_mem (I : HSet) : P (dfn_ext I I) := rx0 _ _ (dfn_ev I) σ.
+```
+
+`dfn_top`, `dfn_bot`, `dfn_meet`, `dfn_join` and `dfn_ex` are F3's
+encodings; for example:
+
+```coq
+  Definition dfn_meet (I : HSet) (φ ψ : P I) : P I
+    := all0 _ _ (dfn_pi I)
+         (imp (imp (rx0 _ _ (dfn_pi I) φ) (imp (rx0 _ _ (dfn_pi I) ψ) (dfn_mem I))) (dfn_mem I)).
+```
+
+The record of conditions (i)', (ii)' and (iii)':
+
+```coq
+  Record IsImpStructure := {
+    dfn_indexed : IsIndexedPreorder (C := hset_precategory) P rx0 ;
+    dfn_imp_k : forall I (φ ψ : P I), φ ≤ imp ψ φ ;
+    dfn_imp_s : forall I (θ φ ψ : P I), imp θ (imp φ ψ) ≤ imp (imp θ φ) (imp θ ψ) ;
+    dfn_imp_mp : forall I (θ φ ψ : P I), θ ≤ imp φ ψ -> θ ≤ φ -> θ ≤ ψ ;
+    dfn_imp_weak : forall I (θ φ ψ : P I), φ ≤ ψ -> θ ≤ imp φ ψ ;
+    dfn_all_adj : forall {I J : HSet} (f : I -> J) (x : P I) (y : P J),
+      y ≤ all f x <-> rx f y ≤ x ;
+    dfn_rx_imp : forall {I J : HSet} (f : I -> J) (x y : P J),
+      imp (rx f x) (rx f y) ≤ rx f (imp x y) ;
+    dfn_all_bc : forall {I J K Q : HSet} (f : I -> K) (g : J -> K) (k : Q -> I) (h : Q -> J),
+      IsSetPullback f g k h -> forall x : P J, all k (rx h x) ≤ rx f (all g x) ;
+    dfn_all_imp : forall {I J : HSet} (f : I -> J) (φ : P I) (ψ : P J),
+      imp ψ (all f φ) ≤ all f (imp (rx f ψ) φ) ;
+    dfn_generic : GenericPredicate (C := hset_precategory) rx0 σ }.
+```
+
+With local instances `Meet (P I) := dfn_meet I` and likewise for join,
+top and bottom:
+
+```coq
+  Theorem set_tripos_of_imp (D : IsImpStructure)
+    : IsSetTripos imp0 rx0 (fun I J f => dfn_ex f) all0 σ.
+```
+
+Two notes on the record:
+
+- `dfn_all_imp` is (ii)' (e) in the half that the adjunctions do not
+  give (HJP Remark 1.5 (iv)).
+- (ii)' "the relevant parts of 1.2 (ii)" are taken as `dfn_indexed`,
+  `dfn_all_adj`, `dfn_rx_imp` and `dfn_all_bc`.
+
+L4. Partial applicative structures: an operation class and a property
+class.
+
+```coq
+Class PasApp (A : Type) := pas_app : A -> A -> A -> HProp.
+
+Class IsPca (A : Type) `{PasApp A} (k s : A) := {
+  pca_hset :: IsHSet A ;
+  pca_single : forall a b c c', pas_app a b c -> pas_app a b c' -> c = c' ;
+  pca_k : forall a, hexists (fun ka => (pas_app k a ka * forall b, pas_app ka b a)%type) ;
+  pca_s : forall a b, hexists (fun sa => (pas_app s a sa * hexists (fun sab => (pas_app sa b sab
+            * forall c d, pas_app sab c d
+                <-> hexists (fun x => hexists (fun y => (pas_app a c x * pas_app b c y * pas_app x y d)%type)))%type))%type) }.
+```
+
+L5. The realizability structure. Under
+`` `{Univalence} `{PropResizing} {A : HSet} `{PasApp A} {k s : A} `{!IsPca A k s} ``,
+`rz_small Q` is `Q` resized, by `smalltype` and `issmall_hprop` as in
+`HSetClassifier`'s `hset_char`:
+
+```coq
+  Definition rz_pred : Type := A -> HProp.
+
+  Definition rz_arrow (p q : rz_pred) : rz_pred
+    := fun a => rz_small (Build_HProp (forall b, p b -> hexists (fun c => (pas_app a b c * q c)%type))).
+
+  Definition rz_P (I : HSet) : Type := I -> rz_pred.
+
+  Global Instance rz_le (I : HSet) : Le (rz_P I)
+    := fun φ ψ => hexists (fun a => forall i, rz_arrow (φ i) (ψ i) a).
+
+  Definition rz_imp (I : HSet) (φ ψ : rz_P I) : rz_P I := fun i => rz_arrow (φ i) (ψ i).
+
+  Definition rz_rx (I J : HSet) (f : I -> J) (φ : rz_P J) : rz_P I := fun i => φ (f i).
+
+  Definition rz_all (I J : HSet) (f : I -> J) (φ : rz_P I) : rz_P J
+    := fun j a => rz_small (Build_HProp (forall i, rz_arrow (fun _ => Build_HProp (f i = j)) (φ i) a)).
+
+  Definition rz_sigma : HSet := Build_HSet (A -> HProp).
+
+  Definition rz_generic_pred : rz_P rz_sigma := idmap.
+```
+
+L6, L7 (F2).
+
+```coq
+  Theorem rz_imp_structure : IsImpStructure rz_imp rz_rx rz_all rz_generic_pred.
+
+  Definition rz_set_tripos
+    := set_tripos_of_imp rz_imp rz_rx rz_all rz_generic_pred rz_imp_structure.
+```
+
+L8 (F1 over a PCA). The realizability hyperdoctrine is
+`st_hyperdoctrine` applied to `rz_set_tripos`. Its `∃` and `∀` along
+projections agree, up to the order, with Jacobs's `⋃_j` and `⋂_j`.
+`rz_ex_proj` and `rz_all_proj` are proposed names for those two
+comparisons. Not typechecked: these are mathematical statements, to be
+written once L7 has fixed the instances.
+
+**Already in Quince.**
+
+- `Logic/SetIndexedTripos.v`: `IsSetTripos` and its laws `st_ex_bc`,
+  `st_rx_meet`, `st_rx_join`, `st_rx_top`, `st_rx_bot`.
+- `Logic/SetTriposHyperdoctrine.v`: `st_hyperdoctrine`.
+- `Logic/GenericPredicate.v`: `GenericPredicate`.
+- `Logic/SetPullback.v`: `IsSetPullback`.
+- `Logic/HSetClassifier.v`: `hset_char`, the resizing pattern.
+- `Logic/SetTripos.v`: `pow_generic`, the identity as generic predicate.
+- `Logic/SyntheticComputability.v`: `pfun`, step-indexed partial
+  functions.
+- `Logic/Undecidability.v`: `EPF`, an enumeration of the partial
+  functions.
+
+Quince has no partial applicative structure or PCA, and no Theorem 1.4.
+For Jacobs's `N` it has no Kleene application with codes for `k` and `s`.
+`EPF` gives each partial function a code merely, one function at a time.
+`k` and `s` need codes that depend on a parameter, an s-m-n property,
+which no row provides.
+
+**Obstacles.**
+
+- Universes. `IsSetTripos` puts the index sets and `S` in one universe
+  of `HSet`s. The generic predicate needs `S = A → HProp` there, so the
+  predicates must live in a lower universe. `∀f` intersects over an
+  index set `I` of the higher universe, and so does `∃f`. Their values
+  must then be resized: `PropResizing` is a hypothesis of the tripos.
+  - With `rz_small Q := Q`, that is without resizing, the statements
+    fail at `rz_set_tripos` with a universe mismatch on
+    `rz_generic_pred`. With resizing they typecheck.
+  - Jacobs's F1 has no generic predicate, so as a fibration alone it
+    needs no resizing.
+- `Univalence`: `A → HProp` must be a set to be `S`.
+- Classical steps: none needed once `s(a)(b)` is defined (Faults).
+- Kleene's `N`: blocked on a Kleene PCA, as above.
+- Pitfalls: "Universes: diagnosis and sections"
+  (`universes-diagnosis.md`). Write products as `(… * …)%type` inside
+  `hexists`; under `hierarchy_scope` the `*` was read as an `HProp`
+  operation.
+
+**Split.**
+
+- (x1): L1 to L3, HJP Theorem 1.4, p. 208, following the proof on
+  pp. 208-210; one file, perhaps two (encodings and their universal
+  properties, then the adjunction `∃f ⊣ 𝒫f`).
+- (x2): L4, PCAs: the classes, `s k k` as the identity, and the
+  combinators for the laws of step 3; one file.
+- (x3): L5 to L7, the realizability tripos, HJP Example 1.7,
+  pp. 211-212; needs (x1), (x2).
+- (x4): L8, Jacobs's Example 4.2.6, pp. 240-241, over a PCA; needs (x3).
+- (x5), blocked: Kleene's first algebra `N`, which needs a PCA from
+  partial recursive functions; no row defines one.
+
+**Faults in the source.**
+
+- HJP, Example 1.7, pp. 211-212 (PDF 7-8), read rendered. The axiom
+  `s(a)(b)(c) ≍ a(c)(b(c))` does not make `s(a)(b)` defined when
+  `a(c)(b(c))` is undefined for every `c`. The transitivity argument
+  (p. 212) uses `s(k(a))(b)` as an element of `θ(i) → ψ(i)`. If `θ(i)`
+  is empty for every `i`, then `s(k(a))(b)` need not be defined; any
+  element realizes the entailment, but finding one needs the case split
+  "`θ` empty everywhere or not", which is not constructive.
+  - Correction: require `k(a)` and `s(a)(b)` defined, as `IsPca` does.
+    From memory, this is the usual definition of a partial combinatory
+    algebra (van Oosten); not checked, since the book is not stored.
+  - How checked: by reading the axioms on p. 211 against the proof on
+    p. 212.
+- Jacobs, Example 4.2.6, p. 241 (PDF 260): `Eq(X)(i, j, j')` is defined
+  by cases on `j = j'`. Constructively, read it as departure (iii). This
+  is a constructive restatement, not an error.
+
+**Checked against.** Jacobs, *Categorical Logic and Type Theory*, pp.
+240–241 (rendered pages); HJP, pp. 207–208, 211–212 (rendered pages), pp.
+208–210 (page text). HJP is Hyland, Johnstone and Pitts, "Tripos theory"
+(1980); its printed pages are PDF + 204. Jacobs's printed pages are PDF −
+19. UniMath is cited at commit `5ed6c6b7` by file and line. The Quince
+declarations named were found by `git grep` at `a2c0a23c`; the statements
+typecheck at `f34319d0`, with their proofs `Admitted` unless a proof is
+shown, in a scratch file outside the repository.
+
+## Hyperdoctrines (f4)
+
+**Statements.**
+
+- F1. HJP, Example 1.6 (ii), p. 211 (PDF 7). For a filter `Φ` on a
+  locale `A`, set `𝒫I = A^I` with `φ ⊢_I ψ` iff
+  `⋀_A {φ(i) → ψ(i) | i ∈ I} ∈ Φ`, the rest as in (i). This is a tripos.
+  More generally, a filter `Φ` on any tripos `𝒫` (a filter on the
+  Heyting pre-algebra `𝒫1`), redefining each preorder in the same way,
+  gives a new tripos `𝒫_Φ`.
+  - HJP do not write the general order out. I read it as
+    `φ ⊢_Φ ψ iff ∀_{I→1}(φ → ψ) ∈ Φ`. In the locale case this is HJP's
+    formula, since there `∀_{I→1}` is the meet over `I` (`loc_all`).
+- F2. HJP, Example 1.6 (iii), p. 211 (PDF 7). Let `A` be an infinite
+  Heyting algebra, not necessarily complete, and let `𝒫I` be the maps
+  `I → A` with finite image, with `𝒫f`, connectives and quantifiers as in
+  (i). This is an indexed preorder satisfying (i) and (ii) of
+  Definition 1.2. No generic predicate `σ ∈ 𝒫Σ` exists, because it would
+  have to be a surjection `Σ → A`.
+
+Departures:
+
+- "Finite image" is read as "image contained in a finite list"
+  (`BoundedImage`). Classically the two agree, and the list form is
+  closed under precomposition constructively. K-finiteness
+  (`IsKFinite`) is not, since its subtypes need not be K-finite.
+- "Infinite" is read as "has an injection from `nat`".
+- F2's impossibility needs only a partial order on `A`, not Heyting
+  structure.
+
+**Route.**
+
+1. F1. Write `!_I : I → 1` and `[φ, ψ] = ∀_{!I}(φ → ψ)`. In the old
+   order:
+   - `[φ, φ] ⊣⊢ ⊤` (reflexivity), and `[φ, ψ] ∧ [ψ, χ] ⊢ [φ, χ]`
+     (transitivity, via `∀` preserving `∧`).
+   - The old order implies the new one (L2).
+   - `∃f φ → ψ ⊣⊢ ∀f(φ → f^*ψ)` by Frobenius, and `∀_{!J} ∘ ∀_f ⊣⊢ ∀_{!I}`
+     by pseudo-functoriality. Together they give both adjunctions in
+     the new order.
+   - The Heyting laws in the new order follow from those in the old,
+     because `∀_{!}` preserves `∧` and commutes with currying.
+   - The Beck condition, preservation of `→` and the generic predicate
+     carry over through L2.
+2. Locale case: instantiate F1 at `loc_set_tripos`. `filt_le` unfolds to
+   `Φ (inf (fun i => fam_imp φ ψ i))`, HJP's formula.
+3. F2's impossibility. Take a generic `σ` and any `a : A`. The constant
+   family `Unit → A` at `a` has a code `c`. Antisymmetry gives
+   `σ(c tt) = a`, so `a` lies in the list bounding `σ`'s image. Positions
+   in that list map `Fin (n + 1)`, through `e`, into `Fin n`.
+   `fin_pigeonhole` gives two distinct indices with one position, hence
+   equal values of `e`, contradicting injectivity. The goal is `Empty`,
+   so the truncated list can be unpacked.
+4. F2's positive part. That finite-image maps carry the quantifiers of
+   (i) needs, for each `a` in the bounding list, a decision whether
+   `a = φ(i)` for some `i` in the fibre. That is classical; see
+   Obstacles.
+
+**Lemmas in build order.**
+
+L1. A filter on a preorder with meets. This is a new property class;
+`Topology/Filter`'s `IsFilter` is for filters of subsets and requires
+them proper.
+
+```coq
+Class IsMeetFilter (A : Type) `{Le A, Meet A, Top A} (F : A -> HProp) := {
+  mfilter_up : forall x y : A, x ≤ y -> F x -> F y ;
+  mfilter_top : F ⊤ ;
+  mfilter_meet : forall x y : A, F x -> F y -> F (x ⊓ y) }.
+```
+
+L2, L3 (F1). In a section with
+`(T : IsSetTripos imp0 rx0 ex0 all0 σ)` and
+`(Φ : P (Build_HSet Unit) -> HProp) `{!IsMeetFilter (P (Build_HSet Unit)) Φ}`:
+
+```coq
+  Definition filt_le (I : HSet) : Le (P I)
+    := fun φ ψ => Φ (all0 I (Build_HSet Unit) (fun _ => tt) (imp0 I φ ψ)).
+
+  Lemma filt_le_of_le {I : HSet} {φ ψ : P I} : φ ≤ ψ -> filt_le I φ ψ.
+
+  Theorem filter_set_tripos
+    : @IsSetTripos _ P filt_le _ _ _ _ imp0 rx0 ex0 all0 S σ.
+```
+
+I checked F1's general form by hand along Route step 1, field by field
+of `IsSetTripos`. There is no `Example`: Quince has no small tripos with
+a non-trivial filter to compute in.
+
+L4, L5 (F2). Bounded images and reindexing; the Example is real.
+
+```coq
+  Context {A : Type} `{Le A} `{!IsPartialOrder A}.
+
+  Definition BoundedImage {I : Type} (φ : I -> A) : HProp
+    := Build_HProp (merely {l : list A & forall i, InList (φ i) l}).
+
+  Definition finim_P (I : HSet) : Type := {φ : I -> A & BoundedImage φ}.
+
+  Global Instance finim_le (I : HSet) : Le (finim_P I) := fun φ ψ => forall i, φ.1 i ≤ ψ.1 i.
+
+  Definition finim_rx (I J : HSet) (f : I -> J) (φ : finim_P J) : finim_P I
+    := (fun i => φ.1 (f i); Trunc_functor (-1) (fun w : {l : list A & forall j, InList (φ.1 j) l} => (w.1; fun i => w.2 (f i))) φ.2).
+
+  Example finim_rx_val (I J : HSet) (f : I -> J) (φ : finim_P J) (i : I)
+    : (finim_rx I J f φ).1 i = φ.1 (f i) := idpath.
+```
+
+L6 (F2, no generic predicate).
+
+```coq
+  Theorem finim_no_generic `{Funext} (e : nat -> A) (he : forall m n, e m = e n -> m = n)
+    (S : HSet) (σ : finim_P S) (G : GenericPredicate (C := hset_precategory) finim_rx σ)
+    : Empty.
+```
+
+A small test, in a scratch file: for a finite `A`, here `Bool`, the
+identity has a bounded image, so `σ = id` is generic and L6's hypothesis
+`e` is what fails.
+
+```coq
+Example bool_bounded_image : BoundedImage (A := Bool) (idmap : Bool -> Bool).
+Proof. exact (tr ((true :: false :: nil); fun b => match b with
+                                                   | true => inl idpath
+                                                   | false => inr (inl idpath) end)). Qed.
+```
+
+L7 (F2, positive part). Under `ExcludedMiddle`, for a Heyting algebra
+`A`, the finite-image maps with `𝒫f`, pointwise connectives, and `∃f`,
+`∀f` as the finite joins and meets over fibres satisfy Definition 1.2
+(i) and (ii). Not typechecked: Quince has no record of 1.2 (i)-(ii)
+without (iii), since `IsSetTripos` includes `st_generic`. A session
+should either factor `IsSetTripos` into a hyperdoctrine part and
+`st_generic`, or state L7 field by field.
+
+**Already in Quince.**
+
+- `Logic/SetIndexedTripos.v`: `IsSetTripos` and its laws
+  (`st_all_adj`, `st_ex_adj`, `st_all_bc`, `st_rx_imp`).
+- `Logic/LocaleSetTripos.v`: `loc_set_tripos`, `loc_all`.
+- `Logic/GenericPredicate.v`: `GenericPredicate`.
+- `Hierarchy/List.v`: `InList`.
+- `NumberTheory/Thue.v`: `fin_pigeonhole`.
+- `Combinatorics/KFiniteTypes.v`: `IsKFinite`, not used, for the reason
+  given above.
+
+Quince lacks a filter on a preorder with meets, the filtered tripos, and
+the finite-image structure.
+
+**Obstacles.**
+
+- L7 is classical. The meet over `{φ(i) | f(i) = j}` is a meet over the
+  sublist of the bounding list whose members occur in the fibre, and
+  choosing that sublist needs `ExcludedMiddle` for an arbitrary `I`.
+  State L7 with `` `{ExcludedMiddle} ``.
+- L6 is constructive.
+- F1 is constructive.
+- `filt_le` is a second `Le` instance on `P I`. Pass it positionally, as
+  in L3, and do not declare it `Global`. No pitfalls entry covers a second
+  instance of one class; this is from a scratch file.
+
+**Split.**
+
+- (x1): L1 to L3, HJP Example 1.6 (ii), p. 211, general form and the
+  locale instance; one file.
+- (x2): L4 to L6, HJP Example 1.6 (iii), p. 211, the impossibility; one
+  file.
+- (x3), optional: L7 under `ExcludedMiddle`, after factoring
+  `IsSetTripos`. The row asks only that there is no tripos, which (x2)
+  gives.
+
+**Faults in the source.** None found. The general filtered tripos is
+described only as "the preorder redefined as above", so F1's form is my
+reading, marked as such above.
+
+**Checked against.** HJP, pp. 210–211 (rendered pages). HJP is Hyland,
+Johnstone and Pitts, "Tripos theory" (1980); its printed pages are PDF +
+204. Jacobs's printed pages are PDF − 19. UniMath is cited at commit
+`5ed6c6b7` by file and line. The Quince declarations named were found by
+`git grep` at `a2c0a23c`; the statements typecheck at `f34319d0`, with their
+proofs `Admitted` unless a proof is shown, in a scratch file outside the
+repository.
+
+## Hyperdoctrines (g2e3c)
+
+**Statements.**
+
+- F1. UniMath `5ed6c6b7`, `PartialEqRels/PERMonomorphisms.v`, lines
+  24-29. The functor from formulas to monomorphisms into constant
+  partial setoids is split essentially surjective (section 5) and fully
+  faithful (section 4). It therefore gives an equivalence of fibre
+  categories.
+  - In Quince: for each `A`, `φ ↦ [incl φ]` is an equivalence of
+    preorders between `P A` (with `≤` truncated) and the subobjects of
+    the constant partial setoid `E A` in `partial_setoid_precategory`.
+- F2. Same lines. The equivalence "preserves all structure, and it is a
+  morphism of first-order hyperdoctrines".
+  - In Quince the parts are three. Order: F1. Reindexing: the pullback
+    of `incl φ` along the constant morphism `E(s)` is `incl (s^*φ)`.
+    The connectives and quantifiers: they correspond to the subobject
+    hyperdoctrine of partial setoids, which does not exist yet.
+- F3. Lines 19-23. For constant partial setoids, Pitts's extra conditions
+  (his Formulas (7) and (8)) are vacuous, so subobjects of `X` are
+  formulas on `X`. For an arbitrary partial setoid the comparison is
+  Pitts's Lemma 3.3.
+  - Not checked: Pitts (2002) is not stored, so neither Formulas (7)
+    and (8) nor Lemma 3.3 can be stated here.
+
+Departures:
+
+- UniMath states F1 and F2 in its header only; it proves neither.
+  UniMath's displayed functor becomes `ps_formula_sub` here.
+- The subobjects are Quince's `Subobject` in `partial_setoid_precategory`.
+
+**Route.**
+
+1. `ps_formula_sub φ` is the subobject `(F φ, cls (incl φ))`, monic by
+   `ismonic_ps_formula_incl`.
+2. F1's order part: `ps_formula_ff` at `s = id` gives
+   `merely (φ ≤ id^*ψ) <~> PsFormulaOver`. Compose with `ipo_id_le` and
+   `ipo_le_id`, and with the class identity
+   `incl φ ; E(id) = incl φ` (`constant_functor`'s `fmor_id`). That
+   matches `PsFormulaOver` with `sub_le`.
+3. F1's surjectivity: a subobject's monic is a class. Choose a
+   representative under `merely` (HoTT's `Quotient_ind_hprop`), apply
+   `ps_formula_ess_split_surj`, and read both factorizations off the
+   isomorphism and its triangle. The witness `ψ` is the image formula,
+   which depends on the representative only up to `⊣⊢`. So the
+   statement is `merely`.
+4. Reindexing: check the universal property in `IsPullback` directly.
+   Given `h : W → F φ` and `k : W → E Γ1` with `h ; incl φ = k ; E s`,
+   the mediating morphism is `k` restricted to `F(s^*φ)`. It is total
+   because `h` lands in `φ`. Uniqueness is the monic `incl (s^*φ)`.
+   Work with representatives under `merely`, as in
+   `PartialSetoidPullback`.
+5. The hyperdoctrine-morphism part needs the subobject hyperdoctrine of
+   partial setoids: images, `∀`, implication, a Heyting category. That
+   comes after (g2h2), so this part is blocked. Once that exists,
+   preservation of each operation follows from F1 and the reindexing
+   square, since each is given by a universal property in the
+   subobject preorder.
+
+**Lemmas in build order.** In the context of `PartialSetoidPoint` (base
+`C` with `tz`, `PB`, hyperdoctrine `D`), with `` `{Univalence} ``:
+
+L1. The subobject of a formula.
+
+```coq
+  Definition ps_formula_sub {A : C} (φ : P A) : Subobject (C := PSC) (E A)
+    := @Build_Subobject PSC (E A) (F φ) (cls (incl φ)) (ismonic_ps_formula_incl tz PB D φ).
+```
+
+L2 (F1, order).
+
+```coq
+  Theorem ps_formula_sub_le_iff {A : C} (φ ψ : P A)
+    : merely (φ ≤ ψ) <-> ps_formula_sub φ ≤ ps_formula_sub ψ.
+```
+
+L3 (F1, surjectivity).
+
+```coq
+  Theorem ps_formula_sub_surj (hle : forall (c : C) (x y : P c), IsHProp (x ≤ y))
+    {A : C} (S : Subobject (C := PSC) (E A))
+    : merely {ψ : P A & ((ps_formula_sub ψ ≤ S) * (S ≤ ps_formula_sub ψ))%type}.
+```
+
+L4 (F2, reindexing).
+
+```coq
+  Theorem ispullback_ps_formula {Γ1 Γ2 : C} (φ : P Γ2) (s : hom Γ1 Γ2)
+    : IsPullback (C := PSC) (cls (incl φ)) (cls (ps_term tz PB D s))
+        (cls (ps_entail_mor tz PB D (hpo_refl (imp := imp0 _) (rx s φ))))
+        (cls (incl (rx s φ))).
+```
+
+Here `PSC`, `cls`, `E`, `F` and `incl` are the local notations of
+`PartialSetoidPoint`. The scratch file declares a local
+`IsHeytingPreorder` instance on each fibre, as that file does.
+
+L5 (F2, structure). Not typechecked: blocked on (g2h2) and a subobject
+hyperdoctrine of partial setoids.
+
+There is no `Example`: the constant hyperdoctrine on `Bool` is the only
+small one in these files, and its subobject preorder is not computable,
+since morphisms are quotient classes.
+
+**Already in Quince.**
+
+- `Logic/PartialSetoidFormula.v`: `ps_formula`, `ps_formula_incl`,
+  `ismonic_ps_formula_incl`, `ps_entail_mor`, `ps_entail_comm`.
+- `Logic/PartialSetoidPoint.v`: `ps_formula_ff`, `PsFormulaOver`,
+  `ps_formula_mor_unique`, `ps_formula_entail_of_le`.
+- `Logic/PartialSetoidMonoFormula.v`: `ps_formula_ess_split_surj`,
+  `ps_image_form`.
+- `Logic/PartialSetoidConstant.v`: `ps_term`, `constant_functor`.
+- `Logic/PartialSetoidPullback.v`: `ispullback_ps`, `ps_pullback`.
+- `Logic/PartialSetoidCategory.v`: `partial_setoid_precategory`,
+  `ps_class`.
+- `Logic/Subobject.v`: `Subobject`, `sub_le`.
+- `Categories/Equalizer.v`: `IsPullback`.
+
+The row's "needs" clause is right for F1 and L4. F2's structure part
+also needs (g2h2). F3 needs the Pitts paper.
+
+**Obstacles.**
+
+- `Univalence`, as in (g2e3a)-(g2e3b): reading an inclusion off an
+  equation of classes.
+- `hle`, propositional fibre order, for surjectivity, as in
+  `ps_image_mor`.
+- No classical step.
+- `Subobject (C := PSC)` and `Build_Subobject` need the category named
+  (`@Build_Subobject PSC (E A) …`). Otherwise `F φ` is not seen as an
+  object.
+- Pitfalls: "Other tactics: partial setoids and hyperdoctrines"
+  (`tactics-setoids.md`), the entries on `Trunc_rec` with `hle` and on
+  composing with `ps_hom_comp`.
+
+**Split.**
+
+- (x1): L1 to L3, the equivalence of fibres, UniMath lines 24-29; one
+  file.
+- (x2): L4, reindexing as pullback; one file.
+- (x3), blocked: L5, the morphism of first-order hyperdoctrines, after
+  (g2h2) and a subobject hyperdoctrine of partial setoids.
+- (x4), blocked: F3 for arbitrary partial setoids, once Pitts (2002) is
+  stored.
+
+**Faults in the source.** None found in what was read. The header claims
+F2 without proof, and the claim needs structure on the subobjects that
+UniMath's file does not construct.
+
+**Checked against.** UniMath, `PERMonomorphisms.v`. Not read: Pitts, Tripos
+theory in retrospect (2002), Lemma 3.3; Formulas (7), (8). HJP is Hyland,
+Johnstone and Pitts, "Tripos theory" (1980); its printed pages are PDF +
+204. Jacobs's printed pages are PDF − 19. UniMath is cited at commit
+`5ed6c6b7` by file and line. The Quince declarations named were found by
+`git grep` at `a2c0a23c`; the statements typecheck at `f34319d0`, with their
+proofs `Admitted` unless a proof is shown, in a scratch file outside the
+repository.
+
+## Hyperdoctrines (g2h3)
+
+Far target.
+
+**Statements.**
+
+- F1. UniMath `5ed6c6b7`, `Hyperdoctrines/TriposToTopos.v`, lines 42-45.
+  There is a pseudofunctor from toposes to first-order hyperdoctrines,
+  sending a topos to its hyperdoctrine of subobjects. The
+  tripos-to-topos construction is a left biadjoint to it. The header
+  credits this to Pitts (2002), Theorem 3.6. Not checked against Pitts:
+  the paper is not stored.
+- F2. Same file, lines 47-50, with the parenthesis on line 49. The `H`-valued sets are an instance; the
+  header says `H` is a Heyting algebra (see "Faults in the source").
+- F3. Same file, lines 51-52. Realizability toposes are an instance; the
+  header cites van Oosten for them, and that book is not stored.
+
+**Missing prerequisites.**
+
+- (g2h2), the topos of partial setoids, is absent. Its own row records
+  the block: `Pullbacks` for every cospan of classes needs a choice of
+  representatives.
+- The subobject hyperdoctrine of a topos needs the topos to be a Heyting
+  category. Elementary toposes (c2) and Subobjects and regular logic
+  (e3b2) ("every topos") are absent.
+- Bicategorical notions: `Categories/Pseudofunctor.v` has
+  `Pseudofunctor` (into `Cat`) and `PseudonaturalTransformation.v`.
+  Quince has no 2-category of toposes, no 2-category of hyperdoctrines,
+  and no biadjunction.
+- F2's instance needs `LocaleSetTripos` (present). F3's needs (f3)'s
+  realizability tripos (absent).
+- Pitts (2002) and van Oosten are needed for F1 and F3 and are not
+  stored.
+
+**Split.**
+
+- (x1), after (g2h2): the topos of a set tripos. `st_hyperdoctrine` gives
+  the hyperdoctrine, and (g2h2) the topos.
+- (x2), after (x1) and (f3): the instances F2 (`loc_set_tripos`) and F3
+  (`rz_set_tripos`) as toposes.
+- (x3), after (e3b2) or Elementary toposes (c2): the subobject
+  hyperdoctrine of a topos, as a first-order hyperdoctrine.
+- (x4), after (x3), and after a row for morphisms of first-order
+  hyperdoctrines and the bicategorical notions: the biadjunction F1.
+  This is several sessions; split it once Pitts's proof is read.
+
+**Faults in the source.** UniMath `TriposToTopos.v`, lines 47-50: the
+instance is stated for a Heyting algebra `H` (line 49), and the row
+repeats "`H`-valued sets for a Heyting algebra `H`". The canonical
+tripos needs `H` complete. The row is reported, not reworded.
+
+- Evidence: HJP Example 1.6 (i), p. 210 (PDF 6), builds the tripos from
+  a locale, with `∀f` the meet over the fibres of `f`. Example 1.6 (iii),
+  p. 211 (PDF 7), shows that dropping completeness needs a different
+  `𝒫I`, which then has no generic predicate. Quince's `loc_set_tripos`
+  assumes `IsCompleteLattice`.
+- Correction to the source: "here [H] is a complete Heyting algebra".
+- How checked: rendered pages 210-211, and the declaration in
+  `Logic/LocaleSetTripos.v`.
+
+**Checked against.** UniMath, `TriposToTopos.v`. Not read: Pitts, Tripos
+theory in retrospect (2002), Theorem 3.6; van Oosten, Realizability: an
+introduction to its categorical side. HJP is Hyland, Johnstone and Pitts,
+"Tripos theory" (1980); its printed pages are PDF + 204. Jacobs's printed
+pages are PDF − 19. UniMath is cited at commit `5ed6c6b7` by file and line.
+The Quince declarations named were found by `git grep` at `a2c0a23c`; the
+statements typecheck at `f34319d0`, with their proofs `Admitted` unless a
+proof is shown, in a scratch file outside the repository.
+
 ## Elementary toposes (c2b)
 
 Starts the section; nothing in `docs/hints/19-logic.md` covers
