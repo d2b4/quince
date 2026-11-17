@@ -735,6 +735,25 @@ as products equal to `1`.
   B6, B7.
 - (b6, far) Permutations as sets of cycles: lemma 14. B10.
 
+The map row is split into (b1)–(b6) as above (2026-11-17).
+
+**(b1) landed** on 2026-11-17 as `AnalyticCombinatorics/LabClass`
+(`IsLabClass` with fields `lab_relabel` and `lab_finite`, the latter an
+instance; `lab_count`, `lab_count_equiv`; `lab_point k L := merely (L
+<~> Fin k)` with `lab_point_iff` and `lab_count_point`, and
+`lab_neutral`, `lab_atom` as `lab_point 0`, `lab_point 1`; `lab_sum`,
+`lab_count_sum`; `lab_urn`, `lab_count_urn`; `lab_perm` under `Funext`
+via HoTT's `equiv_functor_equiv`, `lab_count_perm`) and `LabClassEgf`
+(`factorial_succ_pred`, `of_nat_factorial_neq_zero`,
+`of_nat_factorial` against `FpsExp`'s product; `lab_egf` with
+coefficient `/ of_nat (factorial n) * of_nat (lab_count G n)`,
+`lab_egf_coef`, `lab_egf_unique`; `lab_egf_neutral`, `_atom`, `_sum`,
+`_urn` (`fps_exp`), `_perm` (`fps_geom`), and `_eq` forms under
+`Funext`). Counts of the one-structure classes, sums and urns compute,
+and so do their egf coefficients over `Q`. For (b2): prove a series
+equation through `lab_egf_unique` and `lab_egf_coef`; the relabelling
+has no laws yet, so add them only if the product's count needs them.
+
 **Faults in the source.** None found in the pages cited.
 
 **Checked against.** F&S, p. 96 (page text), pp. 97–104, 107–109, 120
