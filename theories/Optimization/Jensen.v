@@ -20,8 +20,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Universes.TruncType Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Sum.
+From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Sum.
 From Quince.Algebra Require Import Module Convex.
 From Quince.Analysis Require Import ConvexSet ConvexFunction.
 
@@ -39,7 +39,7 @@ Proof.
     rewrite ((Rplus_0_l _)^ @ s1). right.
     exact (ap f (Rplus_0_l _ @ Rmult_1_l _) @ (Rplus_0_l _ @ Rmult_1_l _)^).
   - pose (s := sum_f_R0 w n). change (s + w (S n) = 1) in s1.
-    assert (t1 : w (S n) = 1 - s) by (rewrite <- s1; ring_paths).
+    assert (t1 : w (S n) = 1 - s) by (rewrite <- s1; cring_paths).
     change (f (sum_f_R0 (fun i => w i * x i) n + w (S n) * x (S n))
             ≤ sum_f_R0 (fun i => w i * f (x i)) n + w (S n) * f (x (S n))).
     rewrite t1. destruct (cond_pos_sum w n hw) as [pos | z].
@@ -56,7 +56,7 @@ Proof.
       refine (Rplus_le_compat_r _ _ _ (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ pos) _)).
       exact (IH v hv v1 (fun i p => hx i (leq_succ_r p))).
     + rewrite (sum_zero_weights w x hw n z^), (sum_zero_weights w (fun i => f (x i)) hw n z^).
-      assert (e1 : 1 - s = 1) by (unfold s; rewrite <- z; ring_paths). rewrite e1. right.
+      assert (e1 : 1 - s = 1) by (unfold s; rewrite <- z; cring_paths). rewrite e1. right.
       exact (ap f (Rplus_0_l _ @ Rmult_1_l _) @ (Rplus_0_l _ @ Rmult_1_l _)^).
 Qed.
 

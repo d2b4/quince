@@ -17,8 +17,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Notations Projective.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Dist MinMax.
+From Quince.Hierarchy Require Import Notations Projective CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle Dist MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences LimitAlgebra LimitOrder Continuity Pi.
 From Quince.Measure Require Import MeasurableMap Borel MeasurableReal Integrable IntegralLinear
@@ -46,7 +46,7 @@ Section GaussApprox.
   Proof.
     pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ (Rinv_pos _ he))
                   (gaussian_le_1 (x / e))) as m.
-    assert (i1 : / e * 1 = / e) by ring_paths.
+    assert (i1 : / e * 1 = / e) by cring_paths.
     rewrite i1 in m. exact m.
   Qed.
 
@@ -81,7 +81,7 @@ Section GaussApprox.
   Proof.
     intros eps pe. pose proof (hv eps pe) as t. strip_truncations. destruct t as [N t].
     refine (tr (N; fun n p => _)). pose proof (t n p) as tn. unfold Rdist in *.
-    assert (q : forall a : R, a - 0 = a) by (intros a; ring_paths).
+    assert (q : forall a : R, a - 0 = a) by (intros a; cring_paths).
     rewrite q in *.
     exact (Rle_lt_trans _ _ _ (hb n) (Rle_lt_trans _ _ _ (Rle_abs _) tn)).
   Qed.
@@ -100,7 +100,7 @@ Section GaussApprox.
       pose proof (Un_cv_inv_INR_mult u d pd) as t. strip_truncations. destruct t as [N t].
       refine (tr (N; fun n p => kd _ _)).
       pose proof (t n p) as tn. unfold Rdist in *.
-      assert (q : x - en n * u - x = - (en n * u - 0)) by ring_paths.
+      assert (q : x - en n * u - x = - (en n * u - 0)) by cring_paths.
       rewrite q, Rabs_Ropp. exact tn. }
     pose proof (integrable_scal lebesgue C gaussian) as ib.
     assert (ce : forall u, Un_cv (fun n => w (x - en n * u) * gaussian u) (l * gaussian u))
@@ -111,7 +111,7 @@ Section GaussApprox.
       exact (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ (gaussian_pos u)) (hC _)). }
     pose proof (dominated_convergence lebesgue _ mm _ ce (fun u => C * gaussian u) hb) as t.
     rewrite (integral_scal lebesgue l gaussian), integral_gaussian in t.
-    assert (q : l * 1 = l) by ring_paths.
+    assert (q : l * 1 = l) by cring_paths.
     rewrite q in t. exact t.
   Qed.
 
@@ -126,7 +126,7 @@ Section GaussApprox.
     pose proof (integrable_translate x (fun v => w (- 1 * v))) as j2.
     pose proof (integrable_dilate e (Rlt_neq _ he) (fun v => w (- 1 * (v - x)))) as j3.
     assert (q : forall u, w (- 1 * (e * u - x)) = w (x - e * u)).
-    { intros u. apply ap. ring_paths. }
+    { intros u. apply ap. cring_paths. }
     pose proof (integrable_ext lebesgue _ _ q) as j4.
     pose proof (integrable_measurable lebesgue (f := fun u => w (x - e * u))) as m4.
     pose proof (measurable_real_mult (fun u => w (x - e * u)) gaussian) as mp.
@@ -134,7 +134,7 @@ Section GaussApprox.
     intros u. cbv beta.
     rewrite Rabs_mult, (Rabs_pos_eq (gaussian u) (Rlt_le_incl _ _ (gaussian_pos u))).
     pose proof (Rmult_le_compat_l _ _ _ (Rabs_pos (w (x - e * u))) (gaussian_le_1 u)) as l.
-    assert (i1 : Rabs (w (x - e * u)) * 1 = Rabs (w (x - e * u))) by ring_paths.
+    assert (i1 : Rabs (w (x - e * u)) * 1 = Rabs (w (x - e * u))) by cring_paths.
     rewrite i1 in l. exact l.
   Qed.
 
@@ -174,14 +174,14 @@ Section GaussApprox.
       + refine (Rmult_le_compat_r _ _ _ (Rabs_pos _) _).
         rewrite (Rabs_pos_eq _ (Rlt_le_incl _ _ (gauss_kernel_pos _ _ (en_pos n)))).
         refine (gauss_kernel_tail _ d _ (en_pos n) pd _).
-        assert (q : x - s = - (s - x)) by ring_paths.
+        assert (q : x - s = - (s - x)) by cring_paths.
         rewrite q, Rabs_Ropp. exact l.
       + rewrite (hz s l), Rabs_R0.
-        assert (q : forall a : R, a * 0 = 0) by (intros a; ring_paths).
+        assert (q : forall a : R, a * 0 = 0) by (intros a; cring_paths).
         rewrite !q. exact (Rle_refl 0).
     - rewrite (integral_scal lebesgue (en n / A) (fun s => Rabs (w s))).
       unfold c. generalize (integral lebesgue (fun s => Rabs (w s))); intro I.
-      assert (q : en n / A * I = en n * (I / A)) by ring_paths.
+      assert (q : en n / A * I = en n * (I / A)) by cring_paths.
       rewrite q. exact (Rle_refl _).
   Qed.
 
@@ -213,26 +213,26 @@ Section GaussApprox.
       - intros y. unfold h1. destruct (LEM (B y) _) as [b | b].
         + rewrite (rind_in B y b).
           pose proof (in0 y b) as l. unfold Rdist in l.
-          assert (q : h y * 1 = h x + (h y - h x)) by ring_paths.
+          assert (q : h y * 1 = h x + (h y - h x)) by cring_paths.
           rewrite q.
           exact (Rle_trans _ _ _ (Rabs_triang _ _)
                    (Rplus_le_compat_l _ _ _ (Rlt_le_incl _ _ l))).
         + rewrite (rind_out B y b).
-          assert (q : h y * 0 = 0) by ring_paths.
+          assert (q : h y * 0 = 0) by cring_paths.
           rewrite q, Rabs_R0.
           pose proof (Rabs_pos (h x)). linarith.
       - intros eps pe. pose proof (cf eps pe) as k. strip_truncations. destruct k as [r [pr kr]].
         refine (tr (Rmin r d; (Rmin_pos _ _ pr pd, fun y l => _))).
         unfold h1. rewrite (rind_in B y (near y (Rlt_le_trans _ _ _ l (Rmin_r _ _)))).
-        assert (q : h y * 1 = h y) by ring_paths.
+        assert (q : h y * 1 = h y) by cring_paths.
         rewrite q. exact (kr y (Rlt_le_trans _ _ _ l (Rmin_l _ _))). }
     assert (t2 : Un_cv (fun n => integral lebesgue (fun s => h2 s * gauss_kernel (en n) (x - s)))
                    0).
     { refine (vanishing_near_cv h2 x d pd _).
       intros s l. unfold h2, h1.
-      rewrite (rind_in B s (near s l)). ring_paths. }
+      rewrite (rind_in B s (near s l)). cring_paths. }
     pose proof (CV_plus _ _ _ _ t1 t2) as t.
-    assert (q : h x + 0 = h x) by ring_paths.
+    assert (q : h x + 0 = h x) by cring_paths.
     rewrite q in t.
     refine (transport (fun u => Un_cv u (h x)) (path_forall _ _ _) t).
     intros n. cbv beta.
@@ -241,7 +241,7 @@ Section GaussApprox.
     rewrite <- (integral_plus lebesgue _ _).
     apply ap, path_forall. intros s. unfold h2.
     generalize (gauss_kernel (en n) (x - s)); intro K.
-    generalize (h1 s); intro a. ring_paths.
+    generalize (h1 s); intro a. cring_paths.
   Qed.
 
 End GaussApprox.

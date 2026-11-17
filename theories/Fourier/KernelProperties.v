@@ -20,8 +20,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics ExcludedMiddle.
-From Quince.Hierarchy Require Import Notations OrderedSquares RangeSum.
-From Quince.Reals Require Import Axioms Derived Ring Inequalities.
+From Quince.Hierarchy Require Import Notations OrderedSquares RangeSum CRingTactic.
+From Quince.Reals Require Import Axioms Derived Inequalities.
 From Quince.Analysis Require Import Continuity TrigSeries TrigIdentities TrigBounds Pi.
 From Quince.Fourier Require Import TrigIntegrals FejerKernel.
 
@@ -61,7 +61,7 @@ Section Kernels.
   Lemma dirichlet_even (N : nat) (x : R) : dirichlet N (- x) = dirichlet N x.
   Proof.
     unfold dirichlet. do 3 apply ap. apply sum_range_ext. intros k _.
-    assert (e : INR (S k) * - x = - (INR (S k) * x)) by ring_paths.
+    assert (e : INR (S k) * - x = - (INR (S k) * x)) by cring_paths.
     rewrite e. exact (snd (sin_cos_neg _)).
   Qed.
 
@@ -73,15 +73,15 @@ Section Kernels.
   Lemma cos_add_INR_two_pi (k : nat) (y : R) : cos (y + INR k * (2 * pi)) = cos y.
   Proof.
     induction k as [| k IH].
-    - apply ap. cbn. ring_paths.
-    - assert (e : y + INR (S k) * (2 * pi) = y + INR k * (2 * pi) + 2 * pi) by (cbn; ring_paths).
+    - apply ap. cbn. cring_paths.
+    - assert (e : y + INR (S k) * (2 * pi) = y + INR k * (2 * pi) + 2 * pi) by (cbn; cring_paths).
       rewrite e, (snd (sin_cos_two_pi _)). exact IH.
   Qed.
 
   Lemma dirichlet_periodic (N : nat) (x : R) : dirichlet N (x + 2 * pi) = dirichlet N x.
   Proof.
     unfold dirichlet. do 3 apply ap. apply sum_range_ext. intros k _.
-    assert (e : INR (S k) * (x + 2 * pi) = INR (S k) * x + INR (S k) * (2 * pi)) by ring_paths.
+    assert (e : INR (S k) * (x + 2 * pi) = INR (S k) * x + INR (S k) * (2 * pi)) by cring_paths.
     rewrite e. exact (cos_add_INR_two_pi _ _).
   Qed.
 

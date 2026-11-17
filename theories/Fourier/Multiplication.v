@@ -16,7 +16,7 @@
 
 From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import Notations Projective CRingTactic.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
+From Quince.Reals Require Import Axioms Derived Order Inequalities.
 From Quince.Analysis Require Import Complex ComplexModulus.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal Measure
   MeasurableReal LebesgueBorel ProductSigma ProductMeasure ProductSigmaFinite LebesgueVec
@@ -39,14 +39,14 @@ Section Multiplication.
   Lemma fourier_char_comm (t x : R) : fourier_char t x = fourier_char x t.
   Proof.
     unfold fourier_char.
-    assert (e : t * x = x * t) by ring_paths.
+    assert (e : t * x = x * t) by cring_paths.
     rewrite e. reflexivity.
   Qed.
 
   Local Lemma fourier_char_one (t x : R) : fourier_char t x = fourier_char 1 (t * x).
   Proof.
     unfold fourier_char.
-    assert (e : 1 * (t * x) = t * x) by ring_paths.
+    assert (e : 1 * (t * x) = t * x) by cring_paths.
     rewrite e. reflexivity.
   Qed.
 

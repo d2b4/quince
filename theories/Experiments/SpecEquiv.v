@@ -19,8 +19,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Ring.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic.
+From Quince.Reals Require Import Axioms.
 Local Open Scope hierarchy_scope.
 
 (** * The two specifications *)
@@ -98,7 +98,7 @@ Lemma identity_is_id : forall s : SpecA, is_identity s ->
   forall x, forwardA s x = x.
 Proof.
   intros s [Hw Hb] x. unfold forwardA.
-  rewrite Hw, Hb. ring_paths.
+  rewrite Hw, Hb. cring_paths.
 Qed.
 
 (** Composing two layers, the first applied first. *)
@@ -113,7 +113,7 @@ Proof. reflexivity. Qed.
 Lemma composeA_correct : forall s1 s2 x,
   forwardA (composeA s1 s2) x = forwardA s2 (forwardA s1 x).
 Proof.
-  intros. unfold forwardA, composeA. simpl. ring_paths.
+  intros. unfold forwardA, composeA. simpl. cring_paths.
 Qed.
 
 (** * Single theorems moved along the equivalence *)
@@ -177,9 +177,9 @@ Definition FixesZeroOne (L : Layer) : Type :=
 Lemma fixes_zero_one_A : FixesZeroOne layerA.
 Proof.
   intros [w b] H0 H1 x. cbn in *. unfold forwardA in *; cbn in *.
-  assert (Hb : b = 0). { rewrite <- H0. ring_paths. }
-  assert (Hw : w = 1). { rewrite <- H1, Hb. ring_paths. }
-  rewrite Hw, Hb. ring_paths.
+  assert (Hb : b = 0). { rewrite <- H0. cring_paths. }
+  assert (Hw : w = 1). { rewrite <- H1, Hb. cring_paths. }
+  rewrite Hw, Hb. cring_paths.
 Qed.
 
 (** The same theorem for B, by transport alone. *)

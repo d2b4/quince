@@ -21,8 +21,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Notations Projective.
-From Quince.Reals Require Import Axioms Derived Ring Inequalities.
+From Quince.Hierarchy Require Import Notations Projective CRingTactic.
+From Quince.Reals Require Import Axioms Derived Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Continuity TrigSeries TrigIdentities TrigBounds Pi Integral
   IntegralContinuous.
@@ -43,12 +43,12 @@ Lemma INR_difference (a b : nat)
 Proof.
   revert b. induction a as [| a IH]; intros b; destruct b as [| b].
   - exact (inl (inl idpath)).
-  - refine (inr (b; _)). cbn. ring_paths.
-  - refine (inl (inr (a; _))). cbn. ring_paths.
+  - refine (inr (b; _)). cbn. cring_paths.
+  - refine (inl (inr (a; _))). cbn. cring_paths.
   - destruct (IH b) as [[e | [d e]] | [d e]].
     + exact (inl (inl (ap S e))).
-    + refine (inl (inr (d; _))). refine (_ @ e). cbn. ring_paths.
-    + refine (inr (d; _)). refine (_ @ e). cbn. ring_paths.
+    + refine (inl (inr (d; _))). refine (_ @ e). cbn. cring_paths.
+    + refine (inr (d; _)). refine (_ @ e). cbn. cring_paths.
 Qed.
 
 Section CircleMeasure.
@@ -136,7 +136,7 @@ Section CircleMeasure.
     rewrite (integral_circle (fun _ => c)).
     refine (integral_ext _ _ _ @ integral_const_piece c (- pi) pi minus_pi_le_pi @ _).
     - intros x. unfold piece. exact (Rmult_comm _ _).
-    - apply ap. ring_paths.
+    - apply ap. cring_paths.
   Qed.
 
   Lemma circle_cos_difference_ne (a b : nat) (ne : a <> b)
@@ -146,7 +146,7 @@ Section CircleMeasure.
     - elim (ne e).
     - rewrite e. exact (circle_cos_S d).
     - refine (_ @ circle_cos_S d). apply ap. apply path_forall. intros x.
-      rewrite e. refine (_ @ snd (sin_cos_neg _)). apply ap. ring_paths.
+      rewrite e. refine (_ @ snd (sin_cos_neg _)). apply ap. cring_paths.
   Qed.
 
   Lemma circle_cos_difference_eq (a : nat)
@@ -154,9 +154,9 @@ Section CircleMeasure.
   Proof.
     refine (_ @ circle_const 1 @ _).
     - apply ap. apply path_forall. intros x.
-      assert (e : (INR a - INR a) * x = 0) by ring_paths.
+      assert (e : (INR a - INR a) * x = 0) by cring_paths.
       rewrite e. exact cos_0.
-    - ring_paths.
+    - cring_paths.
   Qed.
 
   Lemma circle_sin_difference (a b : nat)
@@ -164,13 +164,13 @@ Section CircleMeasure.
   Proof.
     destruct (INR_difference a b) as [[e | [d e]] | [d e]].
     - destruct e. refine (_ @ circle_sin_INR 0%nat). apply ap. apply path_forall. intros x.
-      apply ap. cbn. ring_paths.
+      apply ap. cbn. cring_paths.
     - rewrite e. exact (circle_sin_INR (S d)).
     - assert (r : integral circle_measure (fun x => sin ((INR a - INR b) * x))
                   = integral circle_measure (fun x => - sin (INR (S d) * x))).
       { apply ap. apply path_forall. intros x. rewrite e.
-        refine (_ @ fst (sin_cos_neg _)). apply ap. ring_paths. }
-      rewrite r, integral_opp, circle_sin_INR. ring_paths.
+        refine (_ @ fst (sin_cos_neg _)). apply ap. cring_paths. }
+      rewrite r, integral_opp, circle_sin_INR. cring_paths.
   Qed.
 
   (** The product formulas under the integral. *)
@@ -185,10 +185,10 @@ Section CircleMeasure.
     pose proof (measurable_of_continuity_pt f hf).
     pose proof (measurable_of_continuity_pt g hg).
     assert (e : (fun x => (f x + g x) / 2) = (fun x => / 2 * (f x + g x))).
-    { apply path_forall. intros x. ring_paths. }
+    { apply path_forall. intros x. cring_paths. }
     rewrite e, (integral_scal circle_measure (/ 2) (fun x => f x + g x)),
       (integral_plus circle_measure f g).
-    ring_paths.
+    cring_paths.
   Qed.
 
   Lemma circle_cos_cos (a b : R)
@@ -199,8 +199,8 @@ Section CircleMeasure.
     rewrite <- (integral_half_plus _ _ (continuity_pt_cos_freq _) (continuity_pt_cos_freq _)).
     apply ap. apply path_forall. intros x.
     rewrite cos_cos_product. apply (ap (fun t => t / 2)).
-    assert (e1 : a * x - b * x = (a - b) * x) by ring_paths.
-    assert (e2 : a * x + b * x = (a + b) * x) by ring_paths.
+    assert (e1 : a * x - b * x = (a - b) * x) by cring_paths.
+    assert (e2 : a * x + b * x = (a + b) * x) by cring_paths.
     rewrite e1, e2. reflexivity.
   Qed.
 
@@ -214,8 +214,8 @@ Section CircleMeasure.
                   (fun x => continuity_pt_opp _ x (continuity_pt_cos_freq _ x))).
     apply ap. apply path_forall. intros x.
     rewrite sin_sin_product. apply (ap (fun t => t / 2)).
-    assert (e1 : a * x - b * x = (a - b) * x) by ring_paths.
-    assert (e2 : a * x + b * x = (a + b) * x) by ring_paths.
+    assert (e1 : a * x - b * x = (a - b) * x) by cring_paths.
+    assert (e2 : a * x + b * x = (a + b) * x) by cring_paths.
     rewrite e1, e2. reflexivity.
   Qed.
 
@@ -227,8 +227,8 @@ Section CircleMeasure.
     rewrite <- (integral_half_plus _ _ (continuity_pt_sin_freq _) (continuity_pt_sin_freq _)).
     apply ap. apply path_forall. intros x.
     rewrite sin_cos_product. apply (ap (fun t => t / 2)).
-    assert (e1 : a * x - b * x = (a - b) * x) by ring_paths.
-    assert (e2 : a * x + b * x = (a + b) * x) by ring_paths.
+    assert (e1 : a * x - b * x = (a - b) * x) by cring_paths.
+    assert (e2 : a * x + b * x = (a + b) * x) by cring_paths.
     rewrite e1, e2. reflexivity.
   Qed.
 

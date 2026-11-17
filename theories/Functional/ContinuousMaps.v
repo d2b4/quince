@@ -29,8 +29,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import Operations Notations Subsets Monoid Ring.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Completeness.
+From Quince.Hierarchy Require Import Operations Notations Subsets Monoid Ring CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities Abs Completeness.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import Module.
 From Quince.Topology Require Import Space Metric RealContinuous Compact ContinuousMap.
@@ -158,11 +158,11 @@ Section Space.
           rewrite (normed_scalar (abs := abs) (nrm := nF)) in h1.
           refine (Rle_rewrite_l (_ : 1 / abs c * (abs c * nF (f x)) = _)
                     (Rmult_le_compat_l _ _ _ p h1)).
-          field_paths. exact (Rlt_Req_neq' _ l). }
+          cfield_paths. repeat split; positivity. }
         refine (Rle_rewrite_r _ (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ l) m)).
-        field_paths. exact (Rlt_Req_neq' _ l).
+        cfield_paths. repeat split; positivity.
       + rewrite <- e.
-        refine (Rle_rewrite_l _ (sup_norm_nonneg (scalar c f))). ring_paths.
+        refine (Rle_rewrite_l _ (sup_norm_nonneg (scalar c f))). cring_paths.
   Qed.
 
   Lemma sup_norm_zero_eq (f : CMap) (e : sup_norm f = 0) : f = 0.

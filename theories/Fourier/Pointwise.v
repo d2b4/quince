@@ -20,8 +20,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle Truncations.Core.
-From Quince.Hierarchy Require Import Notations Projective.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs MinMax.
+From Quince.Hierarchy Require Import Notations Projective CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences LimitAlgebra Continuity Derivatives
   Pi TrigSeries TrigDerivative TrigBounds DerivativeBound.
@@ -58,13 +58,13 @@ Section Pointwise.
     assert (r : (fun t => dirichlet N t * (f (x - t) + - c + - e * square_wave t))
                 = fun t => (dirichlet N t * f (x - t) + - c * dirichlet N t)
                            + - e * (dirichlet N t * square_wave t)).
-    { apply path_forall. intros t. ring_paths. }
+    { apply path_forall. intros t. cring_paths. }
     rewrite r, (integral_plus circle_measure _ _ (IsIntegrable0 := s3) (IsIntegrable1 := s2)),
       (integral_plus circle_measure _ _ (IsIntegrable0 := j1) (IsIntegrable1 := s1)),
       (integral_scal circle_measure (- c) (dirichlet N)),
       (integral_scal circle_measure (- e) (fun t => dirichlet N t * square_wave t)),
       dirichlet_integral, dirichlet_square_integral, <- (fourier_partial_circle f hp N x).
-    ring_paths.
+    cring_paths.
   Qed.
 
   (** The mean of the one-sided limits at a jump, each approached at a linear rate: subtracting
@@ -98,18 +98,18 @@ Section Pointwise.
         { pose proof (Rabs_pos_lt _ nz) as q. rewrite (Rabs_pos_eq _ p) in q. exact q. }
         rewrite (Rabs_pos_eq _ p) in ht |- *.
         rewrite (square_wave_pos t pt ltac:(linarith)).
-        assert (r : f (x - t) + - c + - e * 1 = f (x - t) - b) by (unfold c, e; field_lra).
+        assert (r : f (x - t) + - c + - e * 1 = f (x - t) - b) by (unfold c, e; cfield_lra).
         rewrite r. exact (hl t pt ltac:(linarith)).
       - rewrite (Rabs_left _ n) in ht |- *.
         assert (pt : 0 < - t) by linarith.
         rewrite (square_wave_neg t ltac:(linarith) n).
         pose proof (hr (- t) pt ltac:(linarith)) as h.
-        assert (r : f (x - t) + - c + - e * - (1) = f (x - t) - a) by (unfold c, e; field_lra).
+        assert (r : f (x - t) + - c + - e * - (1) = f (x - t) - a) by (unfold c, e; cfield_lra).
         rewrite r. exact h. }
     pose proof (integrable_dirichlet_quotient g gp (Rmin d 2) M hm hL) as iq.
     pose proof (dirichlet_tail g) as tl.
     refine (Un_cv_ext _ _ _ (fun N => fourier_partial_jump f hp x c e N) _).
-    assert (z : 0 + c = c) by ring_paths.
+    assert (z : 0 + c = c) by cring_paths.
     exact (transport (Un_cv _) z (CV_plus _ _ _ _ tl (Un_cv_const c))).
   Qed.
 
@@ -120,7 +120,7 @@ Section Pointwise.
     : Un_cv (fun N => fourier_partial f N x) (f x).
   Proof.
     pose proof Rlt_0_2 as p2.
-    assert (e : (f x + f x) / 2 = f x) by field_lra.
+    assert (e : (f x + f x) / 2 = f x) by cfield_lra.
     rewrite <- e. refine (fourier_pointwise_jump f hp x (f x) (f x) d M hd _ _).
     - intros t pt ht.
       pose proof (hL t) as h. rewrite (Rabs_pos_eq _ (Rlt_le_incl _ _ pt)) in h. exact (h ht).
@@ -146,23 +146,23 @@ Section Pointwise.
     destruct (Rle_lt_dec 0 t) as [p | n].
     - destruct (dec (t = 0)) as [z | nz].
       + rewrite z.
-        assert (e : x + 0 = x) by ring_paths.
-        assert (e2 : f x - f x = 0) by ring_paths.
+        assert (e : x + 0 = x) by cring_paths.
+        assert (e2 : f x - f x = 0) by cring_paths.
         rewrite e, e2, Rabs_R0.
-        assert (e3 : B * 0 = 0) by ring_paths.
+        assert (e3 : B * 0 = 0) by cring_paths.
         rewrite e3. exact (Rle_refl _).
       + pose proof (Rabs_pos_lt _ nz) as pt.
         rewrite (Rabs_pos_eq _ p) in pt, ht |- *.
         pose proof (mean_value_bound f B x (x + t) ltac:(linarith)
                       (fun y l1 l2 => hc y ltac:(linarith) ltac:(linarith))
                       (fun c q1 q2 => hr c q1 ltac:(linarith))) as m.
-        assert (e : x + t - x = t) by ring_paths.
+        assert (e : x + t - x = t) by cring_paths.
         rewrite e in m. exact m.
     - rewrite (Rabs_left _ n) in ht |- *.
       pose proof (mean_value_bound f B (x + t) x ltac:(linarith)
                     (fun y l1 l2 => hc y ltac:(linarith) ltac:(linarith))
                     (fun c q1 q2 => hl c ltac:(linarith) q2)) as m.
-      assert (e : x - (x + t) = - t) by ring_paths.
+      assert (e : x - (x + t) = - t) by cring_paths.
       rewrite e, Rabs_minus_sym in m. exact m.
   Qed.
 
@@ -192,19 +192,19 @@ Section Examples.
     pose proof Rlt_0_1 as p1.
     pose proof Rlt_0_2 as p2.
     pose proof (fst pi_bounds) as pl.
-    assert (e : (1 + - (1)) / 2 = (0 : R)) by ring_paths.
+    assert (e : (1 + - (1)) / 2 = (0 : R)) by cring_paths.
     refine (transport (Un_cv _) e
               (fourier_pointwise_jump square_wave square_wave_periodic 0 1 (- (1)) 1 0 p1 _ _)).
     - intros t p q.
-      assert (e0 : (0 : R) + t = t) by ring_paths.
+      assert (e0 : (0 : R) + t = t) by cring_paths.
       rewrite e0, (square_wave_pos t p ltac:(linarith)).
-      assert (e1 : (1 : R) - 1 = 0) by ring_paths.
-      assert (e2 : (0 : R) * t = 0) by ring_paths.
+      assert (e1 : (1 : R) - 1 = 0) by cring_paths.
+      assert (e2 : (0 : R) * t = 0) by cring_paths.
       rewrite e1, e2, Rabs_R0. exact (Rle_refl _).
     - intros t p q.
       rewrite (square_wave_neg (0 - t) ltac:(linarith) ltac:(linarith)).
-      assert (e1 : - (1) - - (1) = (0 : R)) by ring_paths.
-      assert (e2 : (0 : R) * t = 0) by ring_paths.
+      assert (e1 : - (1) - - (1) = (0 : R)) by cring_paths.
+      assert (e2 : (0 : R) * t = 0) by cring_paths.
       rewrite e1, e2, Rabs_R0. exact (Rle_refl _).
   Qed.
 

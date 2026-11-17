@@ -20,7 +20,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Notations Projective CRingTactic.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle.
 
 From Quince.Analysis Require Import Sequences LimitAlgebra LimitOrder Continuity Pi Complex
   ComplexModulus.
@@ -47,7 +47,7 @@ Section Inversion.
     pose proof (CV_mult _ _ _ _ y y) as yy.
     pose proof (CV_mult _ _ _ _ (Un_cv_const pi) yy) as py.
     pose proof (CV_minus _ _ _ _ (Un_cv_const (1 : R)) py) as low.
-    assert (q : 1 + - (pi * (0 * t * (0 * t))) = 1) by ring_paths.
+    assert (q : 1 + - (pi * (0 * t * (0 * t))) = 1) by cring_paths.
     rewrite q in low.
     exact (Un_cv_squeeze _ _ _ 1 low (Un_cv_const 1) (fun n => gaussian_lower _)
              (fun n => gaussian_le_1 _)).
@@ -70,13 +70,13 @@ Section Inversion.
     assert (ce : forall t, Un_cv (fun n => k t * gaussian (en n * t)) (k t)).
     { intros t.
       pose proof (CV_mult _ _ _ _ (Un_cv_const (k t)) (gaussian_damp_cv t)) as c.
-      assert (q : k t * 1 = k t) by ring_paths.
+      assert (q : k t * 1 = k t) by cring_paths.
       rewrite q in c. exact c. }
     refine (dominated_convergence lebesgue _ mm k ce (fun t => Rabs (k t)) _).
     intros n t.
     rewrite Rabs_mult, (Rabs_pos_eq _ (Rlt_le_incl _ _ (gaussian_pos _))).
     pose proof (Rmult_le_compat_l _ _ _ (Rabs_pos (k t)) (gaussian_le_1 (en n * t))) as l.
-    assert (q : Rabs (k t) * 1 = Rabs (k t)) by ring_paths.
+    assert (q : Rabs (k t) * 1 = Rabs (k t)) by cring_paths.
     rewrite q in l. exact l.
   Qed.
 

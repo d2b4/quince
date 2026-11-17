@@ -12,8 +12,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Notations Projective CRingTactic.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle MinMax.
+From Quince.Hierarchy Require Import Notations Projective CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities Abs AbsTriangle MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Tan Pi Complex ComplexModulus.
 From Quince.Measure Require Import Borel Integrable IntegralLinear LebesgueBorel LpIntegrable
@@ -34,10 +34,10 @@ Section RiemannLebesgueLine.
   Proof.
     rewrite fourier_char_parts.
     assert (e : 2 * pi * (t * / (2 * t)) = pi).
-    { field_paths.
-      split; first [exact (Rlt_Req_neq' _ Rlt_0_2) | intro q; destruct (nt (Req_paths _ _ q))]. }
+    { cfield_paths.
+      split; first [exact (Rlt_neq _ Rlt_0_2) | intro q; destruct (nt q)]. }
     rewrite e, cos_pi, sin_pi.
-    apply path_C; cbn; ring_paths.
+    apply path_C; cbn; cring_paths.
   Qed.
 
   Local Lemma half_small (d t : R) (pd : 0 < d) (ht : / d ≤ Rabs t) : Rabs (/ (2 * t)) < d.
@@ -50,19 +50,19 @@ Section RiemannLebesgueLine.
       { rewrite Rabs_mult, (Rabs_pos_eq 2 (Rlt_le_incl _ _ Rlt_0_2)). reflexivity. }
       rewrite <- r, <- Rabs_mult.
       assert (w : / (2 * t) * (2 * t) = 1).
-      { field_paths.
-        split; first [exact (Rlt_Req_neq' _ Rlt_0_2) | intro q; destruct (nt (Req_paths _ _ q))]. }
+      { cfield_paths.
+        split; first [exact (Rlt_neq _ Rlt_0_2) | intro q; destruct (nt q)]. }
       rewrite w. exact Rabs_R1. }
     assert (l : 1 ≤ d * Rabs t).
     { pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ pd) ht) as q.
       assert (w : d * / d = 1).
-      { field_paths. exact (Rlt_Req_neq' _ pd). }
+      { cfield_paths. repeat split; positivity. }
       rewrite w in q. exact q. }
     destruct (Rle_lt_dec d (Rabs (/ (2 * t)))) as [a | a]; [| exact a].
     pose proof (Rmult_le_compat_r _ _ _
                   (Rlt_le_incl _ _ (Rmult_lt_0_compat _ _ Rlt_0_2 pt)) a) as q.
     rewrite e in q.
-    assert (w : d * (2 * Rabs t) = 2 * (d * Rabs t)) by ring_paths.
+    assert (w : d * (2 * Rabs t) = 2 * (d * Rabs t)) by cring_paths.
     rewrite w in q. pose proof Rlt_0_1. linarith.
   Qed.
 
@@ -75,7 +75,7 @@ Section RiemannLebesgueLine.
       (fourier_translate f (/ (2 * t)) t), (fourier_char_half t nt).
     assert (e : fourier_transform f t - - 1 * fourier_transform f t
                 = C_of_R 2 * fourier_transform f t).
-    { apply path_C; cbn; ring_paths. }
+    { apply path_C; cbn; cring_paths. }
     rewrite e, Cmod_mult, Cmod_C_of_R, (Rabs_pos_eq 2 (Rlt_le_incl _ _ Rlt_0_2)).
     reflexivity.
   Qed.

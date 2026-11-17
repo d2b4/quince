@@ -24,8 +24,8 @@
 
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import FinSets Operations Notations Orders
-  HPropLattice Subsets.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Pow.
+  HPropLattice Subsets CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities Pow.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import Module FreeModule.
 From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm.
@@ -61,12 +61,12 @@ Section GradientDescentLinear.
 
   Lemma dot_swap_sub {n : nat} (u x xs : fvec (R := R) n)
     : dot u (xs - x) = - dot u (x - xs).
-  Proof. rewrite !dot_plus_r, !dot_neg_r. ring_paths. Qed.
+  Proof. rewrite !dot_plus_r, !dot_neg_r. cring_paths. Qed.
 
   Lemma dot_self_swap_sub {n : nat} (x xs : fvec (R := R) n)
     : dot (xs - x) (xs - x) = dot (x - xs) (x - xs).
   Proof.
-    rewrite !dot_plus_l, !dot_plus_r, !dot_neg_l, !dot_neg_r, (dot_comm x xs). ring_paths.
+    rewrite !dot_plus_l, !dot_plus_r, !dot_neg_l, !dot_neg_r, (dot_comm x xs). cring_paths.
   Qed.
 
   (** Strong convexity gives the PL inequality at [f xs] for every
@@ -83,13 +83,13 @@ Section GradientDescentLinear.
     assert (h1 : f x - f xs ≤ a - mu / 2 * b) by linarith.
     pose proof (Rmult_le_compat_l (mu + mu) _ _ (ltac:(linarith) : 0 ≤ mu + mu) h1) as h2.
     assert (e : (mu + mu) * (a - mu / 2 * b) = (mu + mu) * a - mu * mu * b)
-      by (field_paths; exact (Rlt_Req_neq' _ Rlt_0_2)).
+      by (cfield_paths; repeat split; positivity).
     rewrite e in h2.
     assert (h3 : (mu + mu) * (f x - f xs) ≤ c) by linarith.
     apply (Rmult_le_reg_r _ _ (mu + mu)). { linarith. }
-    assert (e4 : c / 2 * (mu + mu) = mu * c) by (field_paths; exact (Rlt_Req_neq' _ Rlt_0_2)).
+    assert (e4 : c / 2 * (mu + mu) = mu * c) by (cfield_paths; repeat split; positivity).
     assert (e5 : mu * (f x - f xs) * (mu + mu) = mu * ((mu + mu) * (f x - f xs)))
-      by ring_paths.
+      by cring_paths.
     rewrite e4, e5. exact (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ hmu) h3).
   Qed.
 
@@ -102,6 +102,6 @@ Example isplvec_zero {n : nat} (f : fvec (R := R) n -> R) (g : fvec n -> fvec n)
   : IsPLVec 0 f g fs.
 Proof.
   intro x. pose proof (dot_self_nonneg (g x)) as h.
-  refine (Rle_rewrite_l (ltac:(ring_paths) : 0 = 0 * (f x - fs)) _).
+  refine (Rle_rewrite_l (ltac:(cring_paths) : 0 = 0 * (f x - fs)) _).
   exact (Rmult_le_pos _ _ h (Rlt_le_incl _ _ (Rinv_pos _ Rlt_0_2))).
 Qed.

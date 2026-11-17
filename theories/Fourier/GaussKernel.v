@@ -20,8 +20,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle.
-From Quince.Hierarchy Require Import Notations Projective CRingTactic.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
+From Quince.Hierarchy Require Import Notations Projective CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp Pi Complex ComplexModulus.
 From Quince.Measure Require Import MeasurableMap Borel MeasurableReal Integrable IntegralLinear
@@ -60,7 +60,7 @@ Section GaussKernel.
   Lemma gaussian_even (x : R) : gaussian (- x) = gaussian x.
   Proof.
     unfold gaussian. apply ap.
-    assert (e : - x * - x = x * x) by ring_paths.
+    assert (e : - x * - x = x * x) by cring_paths.
     rewrite e. reflexivity.
   Qed.
 
@@ -81,7 +81,7 @@ Section GaussKernel.
   Lemma gauss_kernel_even (e x : R) : gauss_kernel e (- x) = gauss_kernel e x.
   Proof.
     unfold gauss_kernel. apply ap.
-    assert (q : - x / e = - (x / e)) by ring_paths.
+    assert (q : - x / e = - (x / e)) by cring_paths.
     rewrite q. exact (gaussian_even _).
   Qed.
 
@@ -90,7 +90,7 @@ Section GaussKernel.
     : gauss_kernel e u ≤ e / (pi * (d * d)).
   Proof.
     set (y := u / e).
-    assert (ne := Rlt_Req_neq' _ he).
+    assert (ne := Rlt_neq _ he).
     assert (hA : 0 < pi * (d * d))
       by exact (Rmult_lt_0_compat _ _ pi_pos (Rmult_lt_0_compat _ _ hd hd)).
     assert (hG := gaussian_pos y).
@@ -101,8 +101,8 @@ Section GaussKernel.
     assert (k : pi * (u * u) * gaussian y ≤ e * e).
     { pose proof (Rmult_le_compat_l _ _ _ (Rle_0_sqr e) (gaussian_mult_sq_le y)) as m.
       assert (q : e * e * (pi * (y * y) * gaussian y) = pi * (u * u) * gaussian y).
-      { unfold y. generalize (gaussian (u / e)); intro g. field_paths. exact ne. }
-      rewrite q in m. assert (i1 : e * e * 1 = e * e) by ring_paths. rewrite i1 in m. exact m. }
+      { unfold y. generalize (gaussian (u / e)); intro g. cfield_paths. exact ne. }
+      rewrite q in m. assert (i1 : e * e * 1 = e * e) by cring_paths. rewrite i1 in m. exact m. }
     assert (k' : pi * (d * d) * gaussian y ≤ e * e).
     { refine (Rle_trans _ _ _ _ k).
       exact (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ hG)
@@ -111,11 +111,11 @@ Section GaussKernel.
                   (Rlt_le_incl _ _ (Rinv_pos _ (Rmult_lt_0_compat _ _ he hA))) k') as m.
     unfold gauss_kernel. change (/ e * gaussian y ≤ e / (pi * (d * d))).
     generalize dependent (gaussian y); intros g _ _ _ m.
-    assert (nA := Rlt_Req_neq' _ hA).
+    assert (nA := Rlt_neq _ hA).
     assert (a : / (e * (pi * (d * d))) * (pi * (d * d) * g) = / e * g)
-      by (generalize (pi * (d * d)) nA; intros A nA'; field_paths; split; assumption).
+      by (generalize (pi * (d * d)) nA; intros A nA'; cfield_paths; split; assumption).
     assert (b : / (e * (pi * (d * d))) * (e * e) = e / (pi * (d * d)))
-      by (generalize (pi * (d * d)) nA; intros A nA'; field_paths; split; assumption).
+      by (generalize (pi * (d * d)) nA; intros A nA'; cfield_paths; split; assumption).
     rewrite a, b in m. exact m.
   Qed.
 
@@ -126,7 +126,7 @@ Section GaussKernel.
     pose proof (integrable_scal lebesgue (/ e) (fun x => gaussian (/ e * x))) as j.
     refine (integrable_ext lebesgue _ _ _).
     intros x. unfold gauss_kernel.
-    assert (q : x / e = / e * x) by ring_paths.
+    assert (q : x / e = / e * x) by cring_paths.
     rewrite q. reflexivity.
   Qed.
 
@@ -141,15 +141,15 @@ Section GaussKernel.
     assert (ne : / e <> 0) by exact (Rlt_neq _ (Rinv_pos _ he)).
     assert (q : gauss_kernel e = fun x => / e * gaussian (/ e * x)).
     { apply path_forall. intros x. unfold gauss_kernel.
-      assert (q' : x / e = / e * x) by ring_paths.
+      assert (q' : x / e = / e * x) by cring_paths.
       rewrite q'. reflexivity. }
     pose proof (integrable_dilate (/ e) ne gaussian) as i.
     pose proof (integrable_measurable lebesgue (f := fun x => gaussian (/ e * x))) as mi.
     rewrite q, (integral_scal lebesgue (/ e) _).
     rewrite (integral_dilate (/ e) ne gaussian), integral_gaussian.
     rewrite (Rabs_pos_eq _ (Rlt_le_incl _ _ (Rinv_pos _ he))).
-    pose proof (Rlt_Req_neq' _ (Rinv_pos _ he)) as na.
-    clear -na. generalize dependent (/ e). intros a na. field_paths. exact na.
+    pose proof (Rlt_neq _ (Rinv_pos _ he)) as na.
+    clear -na. generalize dependent (/ e). intros a na. cfield_paths. exact na.
   Qed.
 
   (** * 3. The smoothing, and the change of variables *)
@@ -158,10 +158,10 @@ Section GaussKernel.
     := Cintegral lebesgue (fun s => f s * C_of_R (gauss_kernel e (x - s))).
 
   Lemma Re_mult_real_r (z : C) (a : R) : Re (z * C_of_R a) = Re z * a.
-  Proof. cbn. ring_paths. Qed.
+  Proof. cbn. cring_paths. Qed.
 
   Lemma Im_mult_real_r (z : C) (a : R) : Im (z * C_of_R a) = Im z * a.
-  Proof. cbn. ring_paths. Qed.
+  Proof. cbn. cring_paths. Qed.
 
   Lemma gauss_smooth_re (f : R -> C) (e x : R)
     : Re (gauss_smooth f e x) = integral lebesgue (fun s => Re (f s) * gauss_kernel e (x - s)).
@@ -189,30 +189,30 @@ Section GaussKernel.
     pose (Z := fun s => w s * gauss_kernel e (s - x)).
     assert (eZ : (fun s => w s * gauss_kernel e (x - s)) = Z).
     { apply path_forall. intros s. unfold Z. apply ap.
-      assert (q : x - s = - (s - x)) by ring_paths.
+      assert (q : x - s = - (s - x)) by cring_paths.
       rewrite q. exact (gauss_kernel_even _ _). }
     rewrite eZ.
     pose proof (measurable_compose (fun v => v - - x) Z) as m1.
     pose proof (measurable_compose (fun v => - v) (fun v => Z (v - - x))) as m2.
     pose (W := fun v => Z (x - v)).
     assert (eW : W = fun v => Z (- v - - x)).
-    { apply path_forall. intros v. unfold W. apply ap. ring_paths. }
+    { apply path_forall. intros v. unfold W. apply ap. cring_paths. }
     assert (mW : IsMeasurableMap W) by (rewrite eW; exact m2).
     assert (s1 : integral lebesgue Z = integral lebesgue W).
     { rewrite eW, (integral_reflect (fun v => Z (v - - x))), (integral_translate (- x) Z).
       reflexivity. }
     rewrite s1.
-    pose proof (Rlt_Req_neq' _ he) as ne.
+    pose proof (Rlt_neq _ he) as ne.
     pose proof (measurable_compose (fun u => e * u) W) as m3.
     assert (eG : (fun u => w (x - e * u) * gaussian u) = fun u => e * W (e * u)).
     { apply path_forall. intros u. unfold W, Z, gauss_kernel.
-      assert (q1 : x - e * u - x = - (e * u)) by ring_paths.
-      assert (q2 : - (e * u) / e = - u) by (field_paths; exact ne).
+      assert (q1 : x - e * u - x = - (e * u)) by cring_paths.
+      assert (q2 : - (e * u) / e = - u) by (cfield_paths; exact ne).
       rewrite q1, q2, gaussian_even.
-      generalize (w (x - e * u)) (gaussian u); intros a g. field_paths. exact ne. }
+      generalize (w (x - e * u)) (gaussian u); intros a g. cfield_paths. exact ne. }
     rewrite eG, (integral_scal lebesgue e _), (integral_dilate e (Rlt_neq _ he) W).
     rewrite (Rabs_pos_eq _ (Rlt_le_incl _ _ he)).
-    generalize (integral lebesgue W); intro I. field_paths. exact ne.
+    generalize (integral lebesgue W); intro I. cfield_paths. exact ne.
   Qed.
 
   (** * 4. The damped integral *)
@@ -240,8 +240,8 @@ Section GaussKernel.
       rewrite (fourier_dilate (fun y => C_of_R (gaussian y)) e (s - x) ne).
       rewrite fourier_gaussian, (Rabs_pos_eq _ (Rlt_le_incl _ _ he)).
       unfold gauss_kernel.
-      assert (q : (x - s) / e = - ((s - x) / e)) by ring_paths.
-      rewrite q, gaussian_even. apply path_C; cbn; ring_paths. }
+      assert (q : (x - s) / e = - ((s - x) / e)) by cring_paths.
+      rewrite q, gaussian_even. apply path_C; cbn; cring_paths. }
     refine (_ @ fourier_multiplication f g @ _).
     - apply ap, path_forall. intros t. unfold g.
       rewrite (fourier_char_comm t x). cring_paths.

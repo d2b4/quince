@@ -19,8 +19,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Colimits.Quotient.
-From Quince.Hierarchy Require Import Notations Monoid Projective.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs.
+From Quince.Hierarchy Require Import Notations Monoid Projective CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences Sqrt Complex ComplexModulus.
 From Quince.Algebra Require Import Module.
@@ -148,7 +148,7 @@ Section PlancherelL2.
     assert (n : (1 : R) <> 0) by exact R1_neq_R0.
     refine (ap _ (path_forall _ _ (fun x => ap f (Rmult_1_l x)^)) @ integral_dilate 1 n f @ _).
     rewrite Rabs_R1. pose proof (Rinv_l 1 R1_neq_R0) as i.
-    refine (ap (fun t => t * _) (_ @ i) @ _); ring_paths.
+    refine (ap (fun t => t * _) (_ @ i) @ _); cring_paths.
   Qed.
 
   Local Lemma measurable_norm_parts (p : R -> C) (a : IsMeasurableMap (fun x => Re (p x)))
@@ -256,7 +256,7 @@ Section PlancherelL2.
     apply (inner_self_zero ip). unfold l1l2_class.
     refine (l2c_self_inner _ _ _ @ _).
     refine (_ @ integral_zero lebesgue).
-    apply ap, path_forall. intros x. unfold C_norm_sq. cbn. ring_paths.
+    apply ap, path_forall. intros x. unfold C_norm_sq. cbn. cring_paths.
   Qed.
 
   Local Lemma fourier_zero `{ch : HasTrChoice 0 nat} : l1l2_fourier l1l2_zero = 0.
@@ -266,7 +266,7 @@ Section PlancherelL2.
     refine (plancherel (ch := cl ch) (fun _ => 0)
               (I := l1l2_zero.2.1) (r := islp_zero lebesgue 2) (i := islp_zero lebesgue 2) @ _).
     refine (_ @ integral_zero lebesgue).
-    apply ap, path_forall. intros x. unfold C_norm_sq. cbn. ring_paths.
+    apply ap, path_forall. intros x. unfold C_norm_sq. cbn. cring_paths.
   Qed.
 
   Local Lemma minus_zero `{HasTrChoice 0 nat} (u : L2) : u - 0 = u.

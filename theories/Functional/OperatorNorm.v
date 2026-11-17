@@ -29,8 +29,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Truncations.Core.
-From Quince.Hierarchy Require Import Operations Notations Ring OrderedRing OrderedSquares.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Completeness.
+From Quince.Hierarchy Require Import Operations Notations Ring OrderedRing OrderedSquares CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Completeness.
 From Quince.Algebra Require Import Module ModuleHom.
 From Quince.Functional Require Import Normed NormedInstances BoundedLinear.
 
@@ -99,7 +99,7 @@ Section LeastBound.
     - apply le_mult_of_div_le; [exact l |].
       exact (fst (op_norm_is_lub nE nF A) _ (tr (inr (v; (l, idpath))))).
     - rewrite (norm_image_of_norm_zero abs nE nF A v e^), <- e.
-      refine (Rle_rewrite_r _ (Rle_refl 0)). ring_paths.
+      refine (Rle_rewrite_r _ (Rle_refl 0)). cring_paths.
     - elim (Rlt_not_le _ _ g (normed_nonneg (abs := abs) (nrm := nE) v)).
   Qed.
 
@@ -107,7 +107,7 @@ Section LeastBound.
   Proof.
     refine (Rle_trans _ _ _ (op_norm_le v) _).
     refine (Rle_rewrite_r _ (Rmult_le_compat_l _ _ _ (op_norm_nonneg nE nF A) h)).
-    ring_paths.
+    cring_paths.
   Qed.
 
 End LeastBound.
@@ -125,7 +125,7 @@ Proof.
   - intro v.
     refine (Rle_trans _ _ _ (op_norm_le abs nF nG B (A v)) _).
     refine (Rle_rewrite_r _ (Rmult_le_compat_l _ _ _ (op_norm_nonneg _ _ _) (op_norm_le abs nE nF A v))).
-    ring_paths.
+    cring_paths.
 Qed.
 
 (** * 3. Agreement with the unit ball *)
@@ -156,7 +156,7 @@ Section UnitBall.
       apply (op_norm_least _ _ _ _ b0). intro v.
       refine (Rle_rewrite_r _ (bound_of_scaled abs nE nF A 1 b Rlt_0_1
                 (fun w e => hb _ (tr (w; (Rle_rewrite_l e^ (Rle_refl 1), idpath)))) v)).
-      field_paths. exact (Rlt_Req_neq' _ Rlt_0_1).
+      cfield_paths.
   Qed.
 
 End UnitBall.
@@ -169,7 +169,7 @@ Proof.
   refine (tr (inr (1; (_, _)))).
   - rewrite (Rabs_pos_eq 1 (Rlt_le_incl _ _ Rlt_0_1)). exact Rlt_0_1.
   - refine (_ @ (ap (fun x => x / x) (Rabs_pos_eq 1 (Rlt_le_incl _ _ Rlt_0_1)))^).
-    field_paths. exact (Rlt_Req_neq' _ Rlt_0_1).
+    cfield_paths.
 Qed.
 
 (** The identity of [R] has norm [1]. *)
@@ -177,7 +177,7 @@ Example op_norm_idmap_R : op_norm (K := R) Rabs Rabs idmap = 1.
 Proof.
   apply Rle_antisym.
   - apply op_norm_least; [exact (Rlt_le_incl _ _ Rlt_0_1) |].
-    intro v. refine (Rle_rewrite_r _ (Rle_refl _)). ring_paths.
+    intro v. refine (Rle_rewrite_r _ (Rle_refl _)). cring_paths.
   - exact (fst (op_norm_is_lub (K := R) Rabs Rabs idmap) 1 op_set_idmap_R).
 Qed.
 
@@ -186,6 +186,6 @@ Example op_norm_zero_R : op_norm (K := R) Rabs Rabs (fun _ : R => 0) = 0.
 Proof.
   apply Rle_antisym.
   - apply op_norm_least; [exact (Rle_refl 0) | intro v].
-    rewrite Rabs_R0. refine (Rle_rewrite_r _ (Rle_refl 0)). ring_paths.
+    rewrite Rabs_R0. refine (Rle_rewrite_r _ (Rle_refl 0)). cring_paths.
   - exact (op_norm_nonneg _ _ _).
 Qed.

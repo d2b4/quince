@@ -13,8 +13,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Notations RangeSum.
-From Quince.Reals Require Import Axioms Ring.
+From Quince.Hierarchy Require Import Notations RangeSum CRingTactic.
+From Quince.Reals Require Import Axioms.
 From Quince.Fourier Require Import RiemannLebesgue TrigFunctions PartialSums.
 
 Local Open Scope hierarchy_scope.
@@ -52,7 +52,7 @@ Lemma pad_coef_sum_ge (a t : nat -> R) (N M : nat) (h : (N <= M)%nat)
 Proof.
   induction h as [| M h IH].
   - exact (pad_coef_sum a t N N (leq_refl N)).
-  - rewrite sum_range_succ, IH, (pad_coef_ge a N M h). ring_paths.
+  - rewrite sum_range_succ, IH, (pad_coef_ge a N M h). cring_paths.
 Qed.
 
 (** * 2. The mean is a trigonometric polynomial *)
@@ -68,7 +68,7 @@ Section Polynomial.
     induction N as [| N [a IH]].
     - exists (fourier_coef f). intros x.
       change (0 + (0 + fourier_coef f 0 * trig 0 x) = 0 + fourier_coef f 0 * trig 0 x).
-      ring_paths.
+      cring_paths.
     - exists (fun n => pad_coef a (S (N + N))%nat n + fourier_coef f n). intros x.
       rewrite sum_range_succ, IH.
       unfold fourier_partial at 1. unfold trig_sum.
@@ -76,14 +76,14 @@ Section Polynomial.
       assert (e : (fun n => (pad_coef a (S (N + N))%nat n + fourier_coef f n) * trig n x)
                   = (fun n => pad_coef a (S (N + N))%nat n * trig n x
                               + fourier_coef f n * trig n x)).
-      { apply path_forall. intros n. ring_paths. }
+      { apply path_forall. intros n. cring_paths. }
       rewrite e, sum_range_plus. apply (ap (fun u => u + _)).
       rewrite (sum_range_succ (fun n => pad_coef a (S (N + N))%nat n * trig n x) (S (S (N + N)))),
         (sum_range_succ (fun n => pad_coef a (S (N + N))%nat n * trig n x) (S (N + N))),
         (pad_coef_sum a (fun n => trig n x) _ _ (leq_refl _)),
         (pad_coef_ge a _ (S (N + N))%nat (leq_refl _)),
         (pad_coef_ge a _ (S (S (N + N)))%nat (leq_succ_r (leq_refl _))).
-      ring_paths.
+      cring_paths.
   Qed.
 
   Theorem fejer_mean_trig (f : R -> R) (N : nat)
@@ -92,7 +92,7 @@ Section Polynomial.
     destruct (sum_partial_trig f N) as [a e].
     exists (fun n => / INR (S N) * a n). intros x.
     unfold fejer_mean. rewrite (e x). unfold trig_sum. rewrite sum_range_mult_l.
-    apply sum_range_ext. intros n _. ring_paths.
+    apply sum_range_ext. intros n _. cring_paths.
   Qed.
 
 End Polynomial.

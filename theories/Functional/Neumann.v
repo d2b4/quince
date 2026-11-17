@@ -29,8 +29,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Truncations.Core Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Monoid Group.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs.
+From Quince.Hierarchy Require Import Operations Notations Monoid Group CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities Abs.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import Module ModuleHom.
 From Quince.Topology Require Import FilterConstructions FilterLimit Metric Contraction.
@@ -104,7 +104,7 @@ Section Neumann.
     pose proof (normed_triangle (abs := Rabs) y (A (neumann_inv y))) as t.
     rewrite neumann_inv_fixed in t. pose proof (hA (neumann_inv y)).
     assert (e : (1 - k) * nE (neumann_inv y) = nE (neumann_inv y) - k * nE (neumann_inv y))
-      by ring_paths.
+      by cring_paths.
     rewrite e. linarith.
   Qed.
 
@@ -128,7 +128,7 @@ Section Neumann.
     refine (Rlt_le_incl _ _ (Rdiv_pos _ _ Rlt_0_1 p), fun y => _).
     apply (Rmult_le_reg_l _ _ _ p).
     assert (e : (1 - k) * (1 / (1 - k) * nE y) = nE y)
-      by (field_paths; exact (Rlt_Req_neq' _ p)).
+      by (cfield_paths; repeat split; positivity).
     rewrite e. exact (neumann_inv_bound y).
   Qed.
 
@@ -137,13 +137,13 @@ End Neumann.
 (** * 3. Examples *)
 
 #[local] Instance ismodulehom_zero_R : IsModuleHom (R := R) (fun _ : R => (0 : R)).
-Proof. split; intros; [ring_paths | change (0 = r * 0); ring_paths]. Qed.
+Proof. split; intros; [cring_paths | change (0 = r * 0); cring_paths]. Qed.
 
 (** With [A = 0] the step is constant, and its fixed point is [y]. *)
 Example neumann_inv_zero `{Funext} (y : R)
   : neumann_inv Rabs (fun _ => 0) 0 (Rle_refl 0) Rlt_0_1
       (fun v => Rle_of_eq (Rabs 0) (0 * Rabs v)
-                (Rabs_R0 @ (ltac:(ring_paths) : 0 = 0 * Rabs v))) y = y.
+                (Rabs_R0 @ (ltac:(cring_paths) : 0 = 0 * Rabs v))) y = y.
 Proof.
   apply neumann_inv_unique. exact (Rplus_0_r y).
 Qed.

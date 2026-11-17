@@ -17,8 +17,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import Operations Notations Ring.
-From Quince.Reals Require Import Axioms Derived Ring Inequalities MinMax.
+From Quince.Hierarchy Require Import Operations Notations Ring CRingTactic.
+From Quince.Reals Require Import Axioms Derived Inequalities MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import Module ProductRing ProductModule.
 From Quince.Functional Require Import Normed BoundedLinear.
@@ -94,7 +94,7 @@ Section ProductNorm.
     pose proof (normed_nonneg (abs := abs) (nrm := nD) v) as nv.
     pose proof (Rmult_le_pos _ _ hc nv). pose proof (Rmult_le_pos _ _ hd nv).
     pose proof (ha v). pose proof (hb v).
-    assert (k : (c + d) * nD v = c * nD v + d * nD v) by ring_paths.
+    assert (k : (c + d) * nD v = c * nD v + d * nD v) by cring_paths.
     rewrite k. apply Rmax_lub; cbn; linarith.
   Qed.
 

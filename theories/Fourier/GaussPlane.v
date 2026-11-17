@@ -12,8 +12,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Notations Projective.
-From Quince.Reals Require Import Axioms Derived Ring Inequalities Abs AbsTriangle MinMax.
+From Quince.Hierarchy Require Import Notations Projective CRingTactic.
+From Quince.Reals Require Import Axioms Derived Inequalities Abs AbsTriangle MinMax.
 From Quince.Numbers Require Import Linarith.
 
 From Quince.Measure Require Import MeasurableMap Borel ExtendedReal Measure MeasurableReal
@@ -77,12 +77,12 @@ Section GaussPlane.
     pose (a1 := h (fst p)). pose (b1 := h (fst p - e * snd p)).
     pose proof (abs_mult_le_squares a1 b1) as q.
     pose proof (ng (snd p)) as gp.
-    assert (e1 : a1 * (b1 * G (snd p)) = a1 * b1 * G (snd p)) by ring_paths.
+    assert (e1 : a1 * (b1 * G (snd p)) = a1 * b1 * G (snd p)) by cring_paths.
     change (Rabs (a1 * (b1 * G (snd p))) ≤ b1 * b1 * G (snd p) + a1 * a1 * G (snd p)).
     rewrite e1, Rabs_mult, (Rabs_pos_eq _ gp).
     refine (Rle_trans _ _ _ (Rmult_le_compat_r _ _ _ gp q) _).
     assert (e2 : (a1 * a1 + b1 * b1) * G (snd p)
-                 = b1 * b1 * G (snd p) + a1 * a1 * G (snd p)) by ring_paths.
+                 = b1 * b1 * G (snd p) + a1 * a1 * G (snd p)) by cring_paths.
     rewrite e2. exact (Rle_refl _).
   Qed.
 
@@ -133,7 +133,7 @@ Section GaussPlane.
     pose proof (measurable_real_mult h (fun x => h (x - e * u)) (IsMeasurableMap0 := mh2)) as m2.
     unfold translate_corr.
     rewrite <- (scal_section (G u) (fun x => h x * h (x - e * u))).
-    apply ap, path_forall. intros x. ring_paths.
+    apply ap, path_forall. intros x. cring_paths.
   Qed.
 
 End GaussPlane.

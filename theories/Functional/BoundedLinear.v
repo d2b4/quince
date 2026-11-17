@@ -36,8 +36,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Truncations.Core.
-From Quince.Hierarchy Require Import Operations Notations Monoid Group Ring OrderedRing.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs.
+From Quince.Hierarchy Require Import Operations Notations Monoid Group Ring OrderedRing CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities Abs.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import Module ModuleHom.
 From Quince.LinearAlgebra Require Import InnerProduct.
@@ -68,7 +68,7 @@ Section Operations.
   Proof.
     refine (Build_IsBoundedLinear _ _ _ _ _ _ _ _ _ _ _ _).
     refine (tr (1; (Rlt_le_incl _ _ Rlt_0_1, fun v => Rle_rewrite_r _ (Rle_refl _)))).
-    ring_paths.
+    cring_paths.
   Qed.
 
   Global Instance isboundedlinear_zero : IsBoundedLinear (K := K) nE nF (fun _ => 0).
@@ -79,7 +79,7 @@ Section Operations.
       + intros r _. exact (scalar_zero_r r)^.
     - refine (tr (0; (Rle_refl 0, fun v => _))).
       rewrite (normed_norm_zero abs nF).
-      refine (Rle_rewrite_r _ (Rle_refl 0)). ring_paths.
+      refine (Rle_rewrite_r _ (Rle_refl 0)). cring_paths.
   Qed.
 
   Context (A B : E -> F) `{!IsBoundedLinear (K := K) nE nF A} `{!IsBoundedLinear (K := K) nE nF B}.
@@ -96,7 +96,7 @@ Section Operations.
       + linarith.
       + pose proof (normed_triangle (abs := abs) (nrm := nF) (A v) (B v)) as t.
         pose proof (ha v). pose proof (hb v).
-        refine (Rle_rewrite_r (_ : c * nE v + d * nE v = _) _); [ring_paths | linarith].
+        refine (Rle_rewrite_r (_ : c * nE v + d * nE v = _) _); [cring_paths | linarith].
   Qed.
 
   Global Instance isboundedlinear_neg : IsBoundedLinear (K := K) nE nF (fun v => - A v).
@@ -124,7 +124,7 @@ Proof.
   pose proof (absval_nonneg (abs := abs) k).
   refine (tr (abs k * c; (Rmult_le_pos _ _ _ hc, fun v => _))); [assumption |].
   rewrite (normed_scalar (abs := abs) (nrm := nF)).
-  refine (Rle_rewrite_r _ (Rmult_le_compat_l _ _ _ _ (ha v))); [ring_paths | assumption].
+  refine (Rle_rewrite_r _ (Rmult_le_compat_l _ _ _ _ (ha v))); [cring_paths | assumption].
 Qed.
 
 Section Compose.
@@ -140,7 +140,7 @@ Section Compose.
     strip_truncations. destruct a as [c [hc ha]], b as [d [hd hb]].
     refine (tr (d * c; (Rmult_le_pos _ _ hd hc, fun v => _))).
     refine (Rle_trans _ _ _ (hb (A v)) (Rle_rewrite_r _ (Rmult_le_compat_l _ _ _ hd (ha v)))).
-    ring_paths.
+    cring_paths.
   Qed.
 
 End Compose.
@@ -175,16 +175,16 @@ Section Rescaling.
       strip_truncations. destruct c as [c ec].
       assert (e1 : nE (scalar c v) = s).
       { rewrite (normed_scalar (abs := abs) (nrm := nE)), ec.
-        unfold t. field_paths. exact (Rlt_Req_neq' _ l). }
+        unfold t. cfield_paths. repeat split; positivity. }
       pose proof (h _ e1) as h1.
       rewrite (modulehom_scalar (R := K) A), (normed_scalar (abs := abs) (nrm := nF)), ec in h1.
       assert (hp : 0 ≤ nE v / s) by exact (Rlt_le_incl _ _ (Rdiv_pos _ _ l hs)).
       refine (Rle_rewrite_l (_ : nE v / s * (t * nF (A v)) = _)
                 (Rle_rewrite_r (_ : nE v / s * b = _) (Rmult_le_compat_l _ _ _ hp h1))).
-      + unfold t. field_paths. repeat split; first [exact (Rlt_Req_neq' _ hs) | exact (Rlt_Req_neq' _ l)].
-      + field_paths. exact (Rlt_Req_neq' _ hs).
+      + unfold t. cfield_paths. repeat split; first [exact (Rlt_neq _ hs) | exact (Rlt_neq _ l)].
+      + cfield_paths. repeat split; positivity.
     - rewrite (norm_image_of_norm_zero A v e^), <- e.
-      refine (Rle_rewrite_r _ (Rle_refl 0)). ring_paths.
+      refine (Rle_rewrite_r _ (Rle_refl 0)). cring_paths.
     - elim (Rlt_not_le _ _ g (normed_nonneg (abs := abs) (nrm := nE) v)).
   Qed.
 

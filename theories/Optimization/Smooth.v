@@ -29,8 +29,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import FinSets Operations Notations Orders.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
+From Quince.Hierarchy Require Import FinSets Operations Notations Orders CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import Module FreeModule.
 From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm.
@@ -86,7 +86,7 @@ Section Smooth.
     pose proof (dot_self_nonneg (scalar 1 u + scalar (- c) v)) as h.
     rewrite dot_combination_self in h.
     assert (e : 1 * 1 * dot u u + (1 * - c + 1 * - c) * dot u v + - c * - c * dot v v
-                = dot u u + c * c * dot v v - (c + c) * dot u v) by ring_paths.
+                = dot u u + c * c * dot v v - (c + c) * dot u v) by cring_paths.
     rewrite e in h. linarith.
   Qed.
 
@@ -99,12 +99,12 @@ Section Smooth.
     destruct hk as [p | e].
     - pose proof (dot_young k u d) as y. change (0 < k) in p.
       apply (Rmult_le_reg_r _ _ (k + k)). { linarith. }
-      assert (e : k * dot d d * (k + k) = k * k * dot d d + k * k * dot d d) by ring_paths.
+      assert (e : k * dot d d * (k + k) = k * k * dot d d + k * k * dot d d) by cring_paths.
       rewrite e, (Rmult_comm (dot u d)). linarith.
     - destruct e. rewrite (dot_self_zero u).
-      + rewrite dot_zero_l. exact (Rle_rewrite_r (ltac:(ring_paths) : 0 = 0 * dot d d) (Rle_refl 0)).
+      + rewrite dot_zero_l. exact (Rle_rewrite_r (ltac:(cring_paths) : 0 = 0 * dot d d) (Rle_refl 0)).
       + apply Rle_antisym.
-        * refine (Rle_rewrite_r _ h). ring_paths.
+        * refine (Rle_rewrite_r _ h). cring_paths.
         * exact (dot_self_nonneg u).
   Qed.
 
@@ -112,7 +112,7 @@ Section Smooth.
 
   Lemma line_point_sub {n : nat} (x d : fvec (R := R) n) (t : R)
     : line_point x d t - x = scalar t d.
-  Proof. apply path_forall; intro i. change (x i + t * d i + - x i = t * d i). ring_paths. Qed.
+  Proof. apply path_forall; intro i. change (x i + t * d i + - x i = t * d i). cring_paths. Qed.
 
   (** Along [x + t d], the gradient's change in the direction [d] is at
       most [L t |d|²]. *)
@@ -127,7 +127,7 @@ Section Smooth.
     - exact (Rmult_le_pos _ _ hL ht).
     - pose proof (hg (line_point x d t) x) as h.
       rewrite line_point_sub, dot_scalar_l, dot_scalar_r in h.
-      refine (Rle_rewrite_r _ h). ring_paths.
+      refine (Rle_rewrite_r _ h). cring_paths.
   Qed.
 
   Theorem descent_lemma {n : nat} (L : R) (hL : 0 ≤ L) (f : fvec (R := R) n -> R)
@@ -149,7 +149,7 @@ Section Smooth.
                  -> dot (g (line_point x d t)) d - (c1 * 1 + c2 * (1 * t + t * 1)) ≤ 0).
     { clear h. intros t h0 h1. pose proof (gradient_increment L hL g (snd hf) x d t h0) as hi.
       assert (e : c2 * (1 * t + t * 1) = L * t * dot d d).
-      { unfold c2. field_paths. exact (Rlt_Req_neq' _ Rlt_0_2). }
+      { unfold c2. cfield_paths. repeat split; positivity. }
       rewrite e. unfold c1. linarith. }
     specialize (h hb). cbn beta in h.
     change (line_point x d 0) with (x + scalar 0 d) in h. rewrite add_scalar_zero in h.
@@ -163,6 +163,6 @@ End Smooth.
 (** The identity is [1]-Lipschitz. *)
 Example islipschitzvec_id {n : nat} : IsLipschitzVec (n := n) 1 (fun x => x).
 Proof.
-  intros x y. exact (Rle_rewrite_r (ltac:(ring_paths) : dot (x - y) (x - y) = 1 * 1 * _)
+  intros x y. exact (Rle_rewrite_r (ltac:(cring_paths) : dot (x - y) (x - y) = 1 * 1 * _)
                        (Rle_refl _)).
 Qed.

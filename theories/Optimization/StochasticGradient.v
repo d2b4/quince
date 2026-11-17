@@ -38,8 +38,8 @@
 
 From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders
- HPropLattice Subsets RangeSum.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Pow.
+ HPropLattice Subsets RangeSum CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities Pow.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import Module FreeModule.
 From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm.
@@ -107,12 +107,12 @@ Section Expected.
     { apply path_forall; intro w. cbn beta. rewrite hstep.
       assert (eG : G t w = N t w + g (X t w)).
       { apply path_forall; intro i. unfold sgd_noise.
-        change (G t w i = G t w i + - g (X t w) i + g (X t w) i). ring_paths. }
-      rewrite eG, sgd_dist_identity. ring_paths. }
+        change (G t w i = G t w i + - g (X t w) i + g (X t w) i). cring_paths. }
+      rewrite eG, sgd_dist_identity. cring_paths. }
     rewrite e, expectation_plus; [f_ap | exact _ ..].
     rewrite !expectation_plus; try exact _.
     rewrite !expectation_scal; try exact _.
-    rewrite sgd_unbiased_iter, sgd_unbiased_grad. ring_paths.
+    rewrite sgd_unbiased_iter, sgd_unbiased_grad. cring_paths.
   Qed.
 
   (** * 2. The rate for smooth convex functions *)
@@ -140,7 +140,7 @@ Section Expected.
     set (C := expectation P (fun w => f (X t w))) in *.
     assert (e2 : expectation P (D t) - gam * (C - f xs) + gam * gam * sigma2
                  = expectation P (D t) + - gam * C + gam * f xs + gam * gam * sigma2)
-      by ring_paths.
+      by cring_paths.
     rewrite e2. linarith.
   Qed.
 
@@ -191,8 +191,8 @@ Section Expected.
     pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ hg) hmuL) as h1.
     pose proof (Rmult_lt_0_compat _ _ hg hmu) as h2.
     assert (e : gam * sigma2 / mu = gam * gam * sigma2 / (1 - (1 - gam * mu))).
-    { assert (e1 : 1 - (1 - gam * mu) = gam * mu) by ring_paths.
-      rewrite e1. field_paths. exact (Logic.conj (Rlt_Req_neq' _ hmu) (Rlt_Req_neq' _ hg)). }
+    { assert (e1 : 1 - (1 - gam * mu) = gam * mu) by cring_paths.
+      rewrite e1. cfield_paths. repeat split; positivity. }
     rewrite e.
     refine (recursion_linear (fun t => expectation P (D t)) _ _ _ _ _ _ t).
     - linarith.
@@ -210,7 +210,7 @@ Example sgd_noise_exact `{Funext} {Om : Type} {n : nat} (g : fvec (R := R) n -> 
   (X : nat -> Om -> fvec n) (t : nat) (w : Om)
   : sgd_noise g X (fun t w => g (X t w)) t w = 0.
 Proof.
-  apply path_forall; intro i. change (g (X t w) i + - g (X t w) i = 0). ring_paths.
+  apply path_forall; intro i. change (g (X t w) i + - g (X t w) i = 0). cring_paths.
 Qed.
 
 (** Exact gradients are unbiased. *)

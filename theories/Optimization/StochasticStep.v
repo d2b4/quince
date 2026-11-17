@@ -30,8 +30,8 @@
 
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import Operations Notations Orders
- OrderedSquares HPropLattice Subsets RangeSum.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Pow.
+ OrderedSquares HPropLattice Subsets RangeSum CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities Pow.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import Module FreeModule.
 From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm.
@@ -50,12 +50,12 @@ Proof.
   assert (k : forall T, c * sum_range a T ≤ d O - d T + INR T * e).
   { intro T'. induction T' as [| T' IH].
     - cbn [sum_range fold_range INR].
-      refine (Rle_rewrite_l _ (Rle_rewrite_r _ (Rle_refl 0))); ring_paths.
+      refine (Rle_rewrite_l _ (Rle_rewrite_r _ (Rle_refl 0))); cring_paths.
     - change (sum_range a (S T')) with (sum_range a T' + a T').
       change (INR (S T')) with (1 + INR T').
       pose proof (h T') as hT.
-      assert (e1 : c * (sum_range a T' + a T') = c * sum_range a T' + c * a T') by ring_paths.
-      assert (e2 : (1 + INR T') * e = e + INR T' * e) by ring_paths.
+      assert (e1 : c * (sum_range a T' + a T') = c * sum_range a T' + c * a T') by cring_paths.
+      assert (e2 : (1 + INR T') * e = e + INR T' * e) by cring_paths.
       rewrite e1, e2. linarith. }
   pose proof (k T) as kT. pose proof (hd T) as dT. linarith.
 Qed.
@@ -73,7 +73,7 @@ Proof.
   - rewrite pow_0. linarith.
   - pose proof (Rmult_le_compat_l _ _ _ hq IH) as h2.
     assert (ex : q * (pow q t * d O + e / (1 - q)) + e = pow q (S t) * d O + e / (1 - q)).
-    { rewrite pow_S. field_paths. exact (Rlt_Req_neq' _ hp). }
+    { rewrite pow_S. cfield_paths. repeat split; positivity. }
     pose proof (h t) as h1. rewrite <- ex. linarith.
 Qed.
 
@@ -93,11 +93,11 @@ Section StochasticStep.
     assert (e : x - scalar gam (u + v) - xs = scalar 1 (x - xs) + scalar (- gam) (u + v)).
     { apply path_forall; intro i.
       change (x i + - (gam * (u i + v i)) + - xs i = 1 * (x i + - xs i) + - gam * (u i + v i)).
-      ring_paths. }
+      cring_paths. }
     rewrite e, dot_combination_self.
     rewrite (dot_plus_r (x - xs) u v), (dot_plus_l u v (u + v)), (dot_plus_r u u v),
       (dot_plus_r v u v), (dot_comm (x - xs) u), (dot_comm (x - xs) v), (dot_comm v u).
-    ring_paths.
+    cring_paths.
   Qed.
 
   (** At a minimiser of an [L]-smooth function, [|g x|² ≤ 2L (f x - f xs)]. *)
@@ -110,7 +110,7 @@ Section StochasticStep.
     pose proof (Rmult_le_compat_l (L + L) _ _ (ltac:(linarith) : 0 ≤ L + L)
                   (ltac:(linarith) : / L / 2 * dot (g x) (g x) ≤ f x - f xs)) as h2.
     refine (Rle_rewrite_l _ h2).
-    field_paths. exact (Logic.conj (Rlt_Req_neq' _ Rlt_0_2) (Rlt_Req_neq' _ hL)).
+    cfield_paths. repeat split; positivity.
   Qed.
 
   (** The bound inside the expectation for a smooth convex function:
@@ -132,7 +132,7 @@ Section StochasticStep.
     assert (e : d + - gam * f x + gam * f xs - (d + (gam * gam * b - (gam + gam) * a))
                 = gam * (f x - f xs) * (1 - gam * (L + L))
                   + gam * gam * ((L + L) * (f x - f xs) - b) + (gam + gam) * (a - (f x - f xs)))
-      by ring_paths.
+      by cring_paths.
     rewrite e.
     pose proof (Rmult_le_pos _ _ (Rmult_le_pos _ _ hg0 (ltac:(linarith) : 0 ≤ f x - f xs))
                   (ltac:(linarith) : 0 ≤ 1 - gam * (L + L))) as p1.
@@ -163,7 +163,7 @@ Section StochasticStep.
                 = (gam + gam) * (a - (f x - f xs) - mu / 2 * d)
                   + gam * gam * ((L + L) * (f x - f xs) - b)
                   + (gam + gam) * (f x - f xs) * (1 - gam * L))
-      by (field_paths; exact (Rlt_Req_neq' _ Rlt_0_2)).
+      by (cfield_paths; repeat split; positivity).
     rewrite e.
     pose proof (Rmult_le_pos _ _ (ltac:(linarith) : 0 ≤ gam + gam)
                   (ltac:(linarith) : 0 ≤ a - (f x - f xs) - mu / 2 * d)) as p1.

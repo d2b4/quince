@@ -17,8 +17,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Notations Projective.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Archimedean
+From Quince.Hierarchy Require Import Notations Projective CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle Archimedean
   Dist.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Continuity TrigSeries Pi UniformConvergence.
@@ -52,11 +52,11 @@ Section Fejer.
     pose proof (measurable_of_continuity_pt _ (continuity_pt_fejer N)).
     assert (e : (fun t => fejer_kernel N t * (f (x - t) - f x))
                 = (fun t => fejer_kernel N t * f (x - t) + - (f x * fejer_kernel N t))).
-    { apply path_forall. intros t. ring_paths. }
+    { apply path_forall. intros t. cring_paths. }
     rewrite e, (integral_plus circle_measure _ _), integral_opp,
       (integral_scal circle_measure (f x) (fejer_kernel N)), fejer_integral,
       (fejer_mean_circle f hf hp).
-    ring_paths.
+    cring_paths.
   Qed.
 
   Lemma fejer_bound (eps B d : R) (hB : 0 < B) (hb : forall x, Rabs (f x) ≤ B)
@@ -92,7 +92,7 @@ Section Fejer.
     assert (IA : integral circle_measure A = eps + 2 * B * tau * (2 * pi)).
     { unfold A. rewrite (integral_plus circle_measure _ _),
         (integral_scal circle_measure eps (fejer_kernel N)), fejer_integral, circle_const.
-      ring_paths. }
+      cring_paths. }
     assert (pt : forall t, - pi ≤ t -> t ≤ pi -> Rabs (h t) ≤ A t).
     { intros t l1 l2.
       pose proof (fejer_nonneg N t) as K0.
@@ -100,7 +100,7 @@ Section Fejer.
       unfold h, A. rewrite Rabs_mult, (Rabs_pos_eq _ K0).
       assert (hK : 0 ≤ eps * fejer_kernel N t).
       { refine (transport (fun u => u ≤ _) _
-                  (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ he) K0)). ring_paths. }
+                  (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ he) K0)). cring_paths. }
       destruct (Rle_lt_dec d (Rabs t)) as [c | c].
       - pose proof (fejer_tail N d t hd c habs : fejer_kernel N t ≤ tau) as tl.
         assert (dg : Rabs (f (x - t) - f x) ≤ 2 * B).
@@ -109,14 +109,14 @@ Section Fejer.
           pose proof (hb (x - t)). pose proof (hb x). linarith. }
         pose proof (Rmult_le_compat_l _ _ _ K0 dg) as m1.
         pose proof (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ (Rmult_lt_0_compat _ _ h2 hB)) tl) as m2.
-        assert (e : tau * (2 * B) = 2 * B * tau) by ring_paths.
+        assert (e : tau * (2 * B) = 2 * B * tau) by cring_paths.
         rewrite e in m2. linarith.
       - assert (dx : Rdist (x - t) x < d).
         { refine (transport (fun u => u < d) _ c).
           refine (_ @ (Rdist_add_r x (- t))^). exact (Rabs_Ropp t)^. }
         pose proof (hD _ _ dx) as q. unfold Rdist in q.
         pose proof (Rmult_le_compat_l _ _ _ K0 (Rlt_le_incl _ _ q)) as m.
-        assert (e : fejer_kernel N t * eps = eps * fejer_kernel N t) by ring_paths.
+        assert (e : fejer_kernel N t * eps = eps * fejer_kernel N t) by cring_paths.
         rewrite e in m. linarith. }
     rewrite (fejer_mean_error N x), <- IA.
     apply Rabs_le.
@@ -155,13 +155,13 @@ Section Fejer.
     pose proof two_pi_pos as h2pi.
     assert (hc' : 0 < c) by exact hc.
     assert (r : 2 * B * / (2 * pi * INR (S n) * c) * (2 * pi) = 2 * B / c * / INR (S n)).
-    { clearbody c. field_lra. }
+    { clearbody c. cfield_lra. }
     pose proof (Rmult_lt_compat_l _ _ _ hG i) as g.
     assert (r2 : 2 * B / c * (eps / 2 * / (2 * B / c)) = eps / 2).
-    { clearbody c. field_lra. }
+    { clearbody c. cfield_lra. }
     rewrite r2 in g. change (Rabs (fejer_mean f n x - f x) ≤ eps / 2 + 2 * B * / (2 * pi * INR (S n) * c) * (2 * pi)) in b.
     rewrite r in b.
-    unfold Rdist. assert (hal : eps / 2 + eps / 2 = eps) by field_lra.
+    unfold Rdist. assert (hal : eps / 2 + eps / 2 = eps) by cfield_lra.
     linarith.
   Qed.
 

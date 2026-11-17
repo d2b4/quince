@@ -26,8 +26,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Notations OrderedSquares RangeSum Projective.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist.
+From Quince.Hierarchy Require Import Notations OrderedSquares RangeSum Projective CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Dist.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences Series Sqrt.
 From Quince.Algebra Require Import Module.
@@ -174,7 +174,7 @@ Section Consequences.
         (l2_inner_sym circle_measure g (fun x => f x + g x)),
         (l2_inner_plus_l circle_measure f g f), (l2_inner_plus_l circle_measure f g g),
         (l2_inner_sym circle_measure g f).
-      ring_paths. }
+      cring_paths. }
     pose proof (trig_parseval (fun x => f x + g x)) as pa.
     rewrite ei in pa.
     pose proof (infinite_sum_minus _ _ _ _
@@ -182,8 +182,8 @@ Section Consequences.
     pose proof (infinite_sum_scal (/ 2) _ _ pm) as ps.
     refine (transport (infinite_sum _) _
               (infinite_sum_ext _ _ _ (fun n => _) ps)).
-    - field_lra.
-    - cbn beta. rewrite (ec n). field_lra.
+    - cfield_lra.
+    - cbn beta. rewrite (ec n). cfield_lra.
   Qed.
 
   Corollary trig_complete (f : R -> R) `{lf : !IsLp circle_measure 2 f}
@@ -193,12 +193,12 @@ Section Consequences.
     pose proof (trig_parseval f) as pa.
     assert (z : l2_inner circle_measure f f = 0).
     { refine (infinite_sum_unique _ _ _ pa (infinite_sum_ext (fun _ => 0) _ 0 (fun n => _) infinite_sum_zero)).
-      rewrite (h0 n). ring_paths. }
+      rewrite (h0 n). cring_paths. }
     assert (nz : lp_norm circle_measure 2 f = 0).
     { apply Rle_antisym; [| exact (lp_norm_nonneg circle_measure 2 f)].
       apply le_of_square_le; [exact (Rle_refl 0) |].
       rewrite (lp_norm_square circle_measure), z.
-      refine (transport (fun u => 0 ≤ u) _ (Rle_refl 0)). ring_paths. }
+      refine (transport (fun u => 0 ≤ u) _ (Rle_refl 0)). cring_paths. }
     refine (ae_eq_of_lp_class circle_measure 2 one_le_two (Build_LpFun circle_measure 2 f lf)
               (lpf_zero circle_measure 2) _).
     exact (lp_qnorm_eq_zero circle_measure 2 one_le_two

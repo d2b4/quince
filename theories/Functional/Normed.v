@@ -36,8 +36,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Truncations.Core.
-From Quince.Hierarchy Require Import Operations Notations Monoid Group Ring.
-From Quince.Reals Require Import Axioms Derived Ring Inequalities Abs Dist.
+From Quince.Hierarchy Require Import Operations Notations Monoid Group Ring CRingTactic.
+From Quince.Reals Require Import Axioms Derived Inequalities Abs Dist.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import Module.
 From Quince.Topology Require Import Metric CompleteMetric.
@@ -86,8 +86,8 @@ Section Normed.
       exact (monoid_unit_l (op := mult) _). }
     assert (p : 0 < abs (- (1 : K)) + 1) by linarith.
     assert (q : (abs (- (1 : K)) + 1) * (abs (- (1 : K)) * n) = (abs (- (1 : K)) + 1) * n).
-    { transitivity ((abs (- (1 : K)) * abs (- (1 : K))) * n + abs (- (1 : K)) * n); [ring_paths |].
-      rewrite e, h. ring_paths. }
+    { transitivity ((abs (- (1 : K)) * abs (- (1 : K))) * n + abs (- (1 : K)) * n); [cring_paths |].
+      rewrite e, h. cring_paths. }
     apply Rle_antisym; apply (Rmult_le_reg_l _ _ _ p); right; [exact q | exact q^].
   Qed.
 
@@ -107,7 +107,7 @@ Section Normed.
   Lemma normed_norm_zero : nrm 0 = 0.
   Proof.
     pose proof (normed_scalar (abs := abs) (nrm := nrm) 0 0) as e.
-    rewrite absval_zero, scalar_zero_l in e. refine (e @ _). ring_paths.
+    rewrite absval_zero, scalar_zero_l in e. refine (e @ _). cring_paths.
   Qed.
 
   Lemma normed_neg (v : V) : nrm (- v) = nrm v.

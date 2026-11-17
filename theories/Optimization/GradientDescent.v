@@ -31,8 +31,8 @@
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets Operations Notations Orders
-  HPropLattice Subsets RangeSum.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
+  HPropLattice Subsets RangeSum CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import Module FreeModule Convex.
 From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm.
@@ -66,7 +66,7 @@ Section GradientDescent.
     : gd_step L g x - z = scalar 1 (x - z) + scalar (- / L) (g x).
   Proof.
     apply path_forall; intro i.
-    change (x i + - (/ L * g x i) + - z i = 1 * (x i + - z i) + - / L * g x i). ring_paths.
+    change (x i + - (/ L * g x i) + - z i = 1 * (x i + - z i) + - / L * g x i). cring_paths.
   Qed.
 
   (** * 2. Sufficient decrease *)
@@ -78,10 +78,10 @@ Section GradientDescent.
     pose proof (descent_lemma L (Rlt_le_incl _ _ hL) f g hf x (gd_step L g x)) as h.
     rewrite gd_step_sub, dot_combination_self, dot_plus_r, !dot_scalar_r in h.
     assert (ex : x - x = 0).
-    { apply path_forall; intro i. change (x i + - x i = 0). ring_paths. }
+    { apply path_forall; intro i. change (x i + - x i = 0). cring_paths. }
     rewrite ex, !dot_zero_l, !dot_zero_r in h.
-    refine (Rle_rewrite_r _ h). field_paths.
-    exact (Logic.conj (Rlt_Req_neq' _ Rlt_0_2) (Rlt_Req_neq' _ hL)).
+    refine (Rle_rewrite_r _ h). cfield_paths.
+    repeat split; positivity.
   Qed.
 
   Corollary gd_iter_decrease {n : nat} (L : R) (hL : 0 < L) (f : fvec (R := R) n -> R)
@@ -120,7 +120,7 @@ Section GradientDescent.
                     h) as k.
       assert (e : 2 * L * (f (gd_iter L g x0 T) - / L / 2 * G T)
                   = 2 * L * f (gd_iter L g x0 T) - G T).
-      { field_paths. exact (Logic.conj (Rlt_Req_neq' _ Rlt_0_2) (Rlt_Req_neq' _ hL)). }
+      { cfield_paths. repeat split; positivity. }
       rewrite e in k. linarith.
   Qed.
 
@@ -135,14 +135,14 @@ Section GradientDescent.
     pose proof (gd_decrease L hL f g hf x) as h1.
     pose proof (hc x xs tt tt) as h2.
     assert (e2 : dot (g x) (xs - x) = - dot (x - xs) (g x)).
-    { rewrite dot_comm, !dot_plus_l, !dot_neg_l. ring_paths. }
+    { rewrite dot_comm, !dot_plus_l, !dot_neg_l. cring_paths. }
     rewrite e2 in h2.
     rewrite gd_step_sub, dot_combination_self.
     assert (e : L / 2 * (dot (x - xs) (x - xs) - (1 * 1 * dot (x - xs) (x - xs)
                   + (1 * - / L + 1 * - / L) * dot (x - xs) (g x)
                   + - / L * - / L * dot (g x) (g x)))
                 = dot (x - xs) (g x) - / L / 2 * dot (g x) (g x)).
-    { field_paths. exact (Logic.conj (Rlt_Req_neq' _ Rlt_0_2) (Rlt_Req_neq' _ hL)). }
+    { cfield_paths. repeat split; positivity. }
     rewrite e. linarith.
   Qed.
 
@@ -157,7 +157,7 @@ Section GradientDescent.
   Proof.
     induction t as [| t IH].
     - refine (Rle_rewrite_l _ (Rle_refl _)). change (INR 0) with (0 : R). cbn [gd_iter].
-      ring_paths.
+      cring_paths.
     - pose proof (gd_step_convex L hL f g hf hc (gd_iter L g x0 t) xs) as h1.
       pose proof (Rmult_le_compat_l (INR t) _ _ (INR_nonneg t)
                     (Rplus_le_compat_r _ _ (- f xs) (gd_iter_decrease L hL f g hf x0 t))) as h2.
@@ -167,8 +167,8 @@ Section GradientDescent.
       set (D1 := dot (gd_step L g (gd_iter L g x0 t) - xs)
                      (gd_step L g (gd_iter L g x0 t) - xs)) in *.
       set (D := dot (gd_iter L g x0 t - xs) (gd_iter L g x0 t - xs)) in *.
-      assert (e1 : L / 2 * (D - D1) = L / 2 * D - L / 2 * D1) by ring_paths.
-      assert (e2 : (1 + INR t) * a = a + INR t * a) by ring_paths.
+      assert (e1 : L / 2 * (D - D1) = L / 2 * D - L / 2 * D1) by cring_paths.
+      assert (e2 : (1 + INR t) * a = a + INR t * a) by cring_paths.
       rewrite e1 in h1. rewrite e2. linarith.
   Qed.
 
@@ -185,7 +185,7 @@ Section GradientDescent.
     apply (Rmult_le_reg_r _ _ (INR t.+1) (INR_S_pos t)).
     assert (e : L / 2 * dot (x0 - xs) (x0 - xs) / INR t.+1 * INR t.+1
                 = L / 2 * dot (x0 - xs) (x0 - xs)).
-    { field_paths. exact (Logic.conj (Rlt_Req_neq' _ Rlt_0_2) (Rlt_Req_neq' _ (INR_S_pos t))). }
+    { cfield_paths. repeat split; positivity. }
     rewrite e, Rmult_comm. linarith.
   Qed.
 
@@ -210,5 +210,5 @@ Example gd_step_quadratic `{Funext} {n : nat} (L : R) (hL : 0 < L) (x : fvec (R 
   : gd_step L (fun y => scalar L y) x = 0.
 Proof.
   apply path_forall; intro i. change (x i + - (/ L * (L * x i)) = 0).
-  field_paths. exact (Rlt_Req_neq' _ hL).
+  cfield_paths. repeat split; positivity.
 Qed.

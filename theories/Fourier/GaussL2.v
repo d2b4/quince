@@ -18,8 +18,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Notations Projective.
-From Quince.Reals Require Import Axioms Ring Inequalities Abs AbsTriangle MinMax.
+From Quince.Hierarchy Require Import Notations Projective CRingTactic.
+From Quince.Reals Require Import Axioms Inequalities Abs AbsTriangle MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences LimitAlgebra.
 From Quince.Measure Require Import MeasurableMap Borel ExtendedReal Measure MeasurableReal
@@ -97,7 +97,7 @@ Section GaussL2.
     pose proof (dominated_convergence lebesgue (fun n u => G u * C n u) mm
                   (fun u => q * G u) ce2 (fun u => q * G u) hb2) as t.
     rewrite (integral_scal lebesgue q G), i1 in t.
-    assert (e1 : q * 1 = q) by ring_paths. rewrite e1 in t. exact t.
+    assert (e1 : q * 1 = q) by cring_paths. rewrite e1 in t. exact t.
   Qed.
 
   Local Lemma corr_measurable `{HasTrChoice 0 nat} (h G : R -> R) `{!IsIntegrable lebesgue h}

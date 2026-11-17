@@ -35,8 +35,8 @@
 
 From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import FinSets Operations Notations Orders
-  HPropLattice Subsets.
-From Quince.Reals Require Import Axioms Ring Order Inequalities.
+  HPropLattice Subsets CRingTactic.
+From Quince.Reals Require Import Axioms Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import Module FreeModule.
 From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm.
@@ -110,14 +110,14 @@ Section StochasticSets.
     pose proof (filtration_sub t A a) as mA.
     assert (e : (fun w => dot (N t w) (Y w) * rind A w)
                 = fun w => dot (N t w) (scalar (rind A w) (Y w))).
-    { apply path_forall. intros w. rewrite (dot_scalar_r (R := R)). ring_paths. }
+    { apply path_forall. intros w. rewrite (dot_scalar_r (R := R)). cring_paths. }
     rewrite e. refine (noise_orthogonal P g X G F t hn hg _ (fun i => _) _).
     - exact (@measurable_real_mult _ _ Om (F t) (filtration_sigma t) _ _
                (@measurable_rind _ _ Om (F t) (filtration_sigma t) A a) (mY i)).
     - pose proof (integrable_mult_rind pm _ A mA (IsIntegrable0 := hY)).
       refine (integrable_ext pm (fun w => dot (Y w) (Y w) * rind A w) _ _). intros w.
       rewrite (dot_scalar_l (R := R)), (dot_scalar_r (R := R)).
-      refine (ap (fun s => dot (Y w) (Y w) * s) (rind_square A w)^ @ _). ring_paths.
+      refine (ap (fun s => dot (Y w) (Y w) * s) (rind_square A w)^ @ _). cring_paths.
   Qed.
 
   Context (gam : nat -> R) (hstep : forall t w, X (S t) w = X t w - scalar (gam t) (G t w)).
@@ -143,8 +143,8 @@ Section StochasticSets.
     { apply path_forall; intro w. cbn beta. rewrite hstep.
       assert (eG : G t w = N t w + g (X t w)).
       { apply path_forall; intro i. unfold sgd_noise.
-        change (G t w i = G t w i + - g (X t w) i + g (X t w) i). ring_paths. }
-      rewrite eG, sgd_dist_identity. ring_paths. }
+        change (G t w i = G t w i + - g (X t w) i + g (X t w) i). cring_paths. }
+      rewrite eG, sgd_dist_identity. cring_paths. }
     unfold sint. rewrite e.
     pose proof (integrable_mult_rind pm (fun w => dot (X t w - xs) (X t w - xs)
                   + (gam t * gam t * dot (g (X t w)) (g (X t w))
@@ -157,7 +157,7 @@ Section StochasticSets.
     rewrite !expectation_scal; try exact _.
     rewrite (noise_orthogonal_sets t _ _ (fun w => g (X t w)) (sgd_adapted_grad P g X G F t) _ A a).
     rewrite (noise_orthogonal_sets t _ _ (fun w => X t w - xs) (measurable_iter_sub t) _ A a).
-    ring_paths.
+    cring_paths.
   Qed.
 
   Lemma sint_const (A : Om -> HProp) (mA : is_measurable A) (c : R)
@@ -193,13 +193,13 @@ Section StochasticSets.
     rewrite (sgd_step_sets f t A a).
     assert (e : (fun w => D t w - gam t * (f (X t w) - f xs) + gam t * gam t * sigma2)
                 = fun w => (D t w + - gam t * f (X t w) + gam t * f xs) + gam t * gam t * sigma2).
-    { apply path_forall. intros w. ring_paths. }
+    { apply path_forall. intros w. cring_paths. }
     rewrite e, (sint_plus P A mA (fun w => D t w + - gam t * f (X t w) + gam t * f xs)
                   (fun _ => gam t * gam t * sigma2)), (sint_const A mA).
     pose proof (sint_mono A mA _ (fun w => D t w + - gam t * f (X t w) + gam t * f xs)
                   (fun w => sgd_inner_convex L hL f g hf hc xs hmin (gam t) hg0 hgL (X t w))) as h1.
     pose proof (Rmult_le_compat_l (gam t * gam t) _ _ (Rmult_le_pos _ _ hg0 hg0) (hvar t A a)) as h2.
-    assert (e2 : gam t * gam t * (sigma2 * P A) = gam t * gam t * sigma2 * P A) by ring_paths.
+    assert (e2 : gam t * gam t * (sigma2 * P A) = gam t * gam t * sigma2 * P A) by cring_paths.
     rewrite e2 in h2. exact (Rplus_le_compat _ _ _ _ h1 h2).
   Qed.
 
@@ -216,14 +216,14 @@ Section StochasticSets.
     rewrite (sgd_step_sets f t A a).
     assert (e : (fun w => D t w - gam t * mu * D t w + gam t * gam t * sigma2)
                 = fun w => (1 - gam t * mu) * D t w + gam t * gam t * sigma2).
-    { apply path_forall. intros w. ring_paths. }
+    { apply path_forall. intros w. cring_paths. }
     rewrite e, (sint_plus P A mA (fun w => (1 - gam t * mu) * D t w)
                   (fun _ => gam t * gam t * sigma2)), (sint_const A mA).
     pose proof (sint_mono A mA _ (fun w => (1 - gam t * mu) * D t w)
                   (fun w => sgd_inner_strongly_convex L mu hL f g hf hs xs hmin (gam t) hg0 hgL
                               (X t w))) as h1.
     pose proof (Rmult_le_compat_l (gam t * gam t) _ _ (Rmult_le_pos _ _ hg0 hg0) (hvar t A a)) as h2.
-    assert (e2 : gam t * gam t * (sigma2 * P A) = gam t * gam t * sigma2 * P A) by ring_paths.
+    assert (e2 : gam t * gam t * (sigma2 * P A) = gam t * gam t * sigma2 * P A) by cring_paths.
     rewrite e2 in h2. exact (Rplus_le_compat _ _ _ _ h1 h2).
   Qed.
 

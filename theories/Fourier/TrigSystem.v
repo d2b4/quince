@@ -17,7 +17,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Notations Projective.
+From Quince.Hierarchy Require Import Notations Projective CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
 From Quince.Analysis Require Import Continuity TrigSeries TrigBounds Pi Sqrt.
 From Quince.LinearAlgebra Require Import Orthonormal.
@@ -44,14 +44,14 @@ Section TrigSystem.
     pose proof (measurable_of_continuity_pt (fun x => f x * g x)
                   (fun x => continuity_pt_mult _ _ x (hf x) (hg x))).
     rewrite <- (integral_scal circle_measure (k * l) (fun x => f x * g x)).
-    apply ap. apply path_forall. intros x. ring_paths.
+    apply ap. apply path_forall. intros x. cring_paths.
   Qed.
 
   Local Lemma circle_cos_sum_S (a b : nat)
     : integral circle_measure (fun x => cos ((INR (S a) + INR b) * x)) = 0.
   Proof.
     refine (_ @ circle_cos_S (a + b)%nat). apply ap. apply path_forall. intros x. apply ap.
-    apply (ap (fun t => t * x)). cbn. rewrite INR_add. ring_paths.
+    apply (ap (fun t => t * x)). cbn. rewrite INR_add. cring_paths.
   Qed.
 
   Local Lemma circle_cos_sum_ne (a b : nat) (ne : a <> b)
@@ -60,7 +60,7 @@ Section TrigSystem.
     destruct a as [| a]; [| exact (circle_cos_sum_S a b)].
     destruct b as [| b]; [elim (ne idpath) |].
     refine (_ @ circle_cos_S b). apply ap. apply path_forall. intros x. apply ap.
-    apply (ap (fun t => t * x)). cbn. ring_paths.
+    apply (ap (fun t => t * x)). cbn. cring_paths.
   Qed.
 
   Local Lemma circle_sin_sum (a b : nat)
@@ -76,15 +76,15 @@ Section TrigSystem.
     pose proof (sqrt_sqrt y (Rlt_le_incl _ _ hy)) as e.
     refine (ap (fun t => / sqrt y * / sqrt y * t) e^ @ _).
     assert (r : / sqrt y * / sqrt y * (sqrt y * sqrt y)
-                = (/ sqrt y * sqrt y) * (/ sqrt y * sqrt y)) by ring_paths.
-    rewrite r, (Rinv_l_left _ (Rlt_neq _ s)). ring_paths.
+                = (/ sqrt y * sqrt y) * (/ sqrt y * sqrt y)) by cring_paths.
+    rewrite r, (Rinv_l_left _ (Rlt_neq _ s)). cring_paths.
   Qed.
 
   Local Lemma trig_code_sin_cos (a b : nat) (k l : R)
     : integral circle_measure (fun x => k * sin (INR (S a) * x) * (l * cos (INR b * x))) = 0.
   Proof.
     rewrite (circle_scale_product _ _ _ _ (continuity_pt_sin_freq _) (continuity_pt_cos_freq _)).
-    rewrite circle_sin_cos, circle_sin_sum, circle_sin_difference. ring_paths.
+    rewrite circle_sin_cos, circle_sin_sum, circle_sin_difference. cring_paths.
   Qed.
 
   Lemma trig_code_inner_ne (c d : nat * Bool) (ne : c <> d)
@@ -95,15 +95,15 @@ Section TrigSystem.
       { intros e. apply ne. exact (ap (fun k => (k, true)) (path_nat_succ _ _ e)). }
       rewrite (circle_scale_product _ _ _ _ (continuity_pt_sin_freq _) (continuity_pt_sin_freq _)).
       rewrite circle_sin_sin, (circle_cos_difference_ne _ _ nab), (circle_cos_sum_ne _ _ nab).
-      ring_paths.
+      cring_paths.
     - exact (trig_code_sin_cos a b _ _).
     - refine (_ @ trig_code_sin_cos b a (/ sqrt pi) (trig_norm a)).
-      apply ap. apply path_forall. intros x. ring_paths.
+      apply ap. apply path_forall. intros x. cring_paths.
     - assert (nab : a <> b).
       { intros e. apply ne. exact (ap (fun k => (k, false)) e). }
       rewrite (circle_scale_product _ _ _ _ (continuity_pt_cos_freq _) (continuity_pt_cos_freq _)).
       rewrite circle_cos_cos, (circle_cos_difference_ne _ _ nab), (circle_cos_sum_ne _ _ nab).
-      ring_paths.
+      cring_paths.
   Qed.
 
   Lemma trig_code_inner_eq (c : nat * Bool)
@@ -112,17 +112,17 @@ Section TrigSystem.
     destruct c as [a []]; unfold trig_code; cbn [fst snd].
     - rewrite (circle_scale_product _ _ _ _ (continuity_pt_sin_freq _) (continuity_pt_sin_freq _)).
       rewrite circle_sin_sin, circle_cos_difference_eq, circle_cos_sum_S.
-      refine (_ @ inv_sqrt_square pi pi_pos). pose proof Rlt_0_2. apply ap. field_lra.
+      refine (_ @ inv_sqrt_square pi pi_pos). pose proof Rlt_0_2. apply ap. cfield_lra.
     - rewrite (circle_scale_product _ _ _ _ (continuity_pt_cos_freq _) (continuity_pt_cos_freq _)).
       rewrite circle_cos_cos, circle_cos_difference_eq.
       destruct a as [| a].
-      + assert (e : INR 0%nat + INR 0%nat = INR 0%nat - INR 0%nat) by (cbn; ring_paths).
+      + assert (e : INR 0%nat + INR 0%nat = INR 0%nat - INR 0%nat) by (cbn; cring_paths).
         rewrite e, circle_cos_difference_eq.
         refine (_ @ inv_sqrt_square (2 * pi) two_pi_pos). cbn [trig_norm]. pose proof Rlt_0_2.
-        apply ap. field_lra.
+        apply ap. cfield_lra.
       + rewrite circle_cos_sum_S.
         refine (_ @ inv_sqrt_square pi pi_pos). cbn [trig_norm]. pose proof Rlt_0_2.
-        apply ap. field_lra.
+        apply ap. cfield_lra.
   Qed.
 
   (** * 2. The sequence and its classes *)

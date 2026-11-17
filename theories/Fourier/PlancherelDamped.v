@@ -16,7 +16,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Notations Projective CRingTactic.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Dist.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Dist.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Continuity Complex ComplexModulus.
 From Quince.Measure Require Import MeasurableMap Borel ExtendedReal ExtendedArith ExtendedSeries
@@ -75,14 +75,14 @@ Section PlancherelDamped.
 
   Local Lemma damped_conj (a b : C) (r : R)
     : Cconj (a * C_of_R r * Cconj b) = C_of_R r * Cconj a * b.
-  Proof. apply path_C; cbn; ring_paths. Qed.
+  Proof. apply path_C; cbn; cring_paths. Qed.
 
   Local Lemma damped_re (a : C) (r : R)
     : Re (a * (C_of_R r * Cconj a)) = C_norm_sq a * r.
-  Proof. unfold C_norm_sq. cbn. ring_paths. Qed.
+  Proof. unfold C_norm_sq. cbn. cring_paths. Qed.
 
   Local Lemma pair_re (a b : C) : Re (a * Cconj b) = Re a * Re b + Im a * Im b.
-  Proof. cbn. ring_paths. Qed.
+  Proof. cbn. cring_paths. Qed.
 
   (** The function that [fourier_multiplication] pairs with [f̂]. *)
   Local Definition damp (f : R -> C) (e t : R) : C

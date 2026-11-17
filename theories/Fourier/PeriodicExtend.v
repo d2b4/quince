@@ -20,8 +20,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Truncations.Core Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Notations.
-From Quince.Reals Require Import Axioms Derived Ring Inequalities Dist.
+From Quince.Hierarchy Require Import Notations CRingTactic.
+From Quince.Reals Require Import Axioms Derived Inequalities Dist.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Continuity Pi.
 From Quince.Fourier Require Import Periodic.
@@ -35,7 +35,7 @@ Section Extend.
   (** * 1. Two points that differ by a multiple of the period *)
 
   Lemma INR_S_period (k : nat) : INR (S k) * (2 * pi) = INR k * (2 * pi) + 2 * pi.
-  Proof. cbn. ring_paths. Qed.
+  Proof. cbn. cring_paths. Qed.
 
   Lemma INR_period_nonneg (k : nat) : 0 ≤ INR k * (2 * pi).
   Proof. exact (Rmult_le_pos _ _ (INR_nonneg k) (Rlt_le_incl _ _ two_pi_pos)). Qed.
@@ -57,15 +57,15 @@ Section Extend.
   Proof.
     induction m as [| m IH]; intros n a b a0 a1 b0 b1 e.
     - destruct n as [| n].
-      + assert (e0 : INR 0 * (2 * pi) = 0) by (cbn; ring_paths).
+      + assert (e0 : INR 0 * (2 * pi) = 0) by (cbn; cring_paths).
         rewrite e0 in e.
         apply ap. apply Rle_antisym; linarith.
       + refine (period_apart b a a1 b0 n _)^.
-        assert (e0 : INR 0 * (2 * pi) = 0) by (cbn; ring_paths).
+        assert (e0 : INR 0 * (2 * pi) = 0) by (cbn; cring_paths).
         rewrite e0 in e. linarith.
     - destruct n as [| n].
       + refine (period_apart a b b1 a0 m _).
-        assert (e0 : INR 0 * (2 * pi) = 0) by (cbn; ring_paths).
+        assert (e0 : INR 0 * (2 * pi) = 0) by (cbn; cring_paths).
         rewrite e0 in e. linarith.
       + rewrite !INR_S_period in e.
         refine (IH n a b a0 a1 b0 b1 _). linarith.
@@ -87,8 +87,8 @@ Section Extend.
     refine (period_unique (n' + m)%nat (n + m')%nat _ _ l3 l4 l1 l2 _).
     assert (e : forall i j : nat, INR (i + j)%nat * (2 * pi)
                   = INR i * (2 * pi) + INR j * (2 * pi)).
-    { intros i j. rewrite INR_add. ring_paths. }
-    rewrite !e. ring_paths.
+    { intros i j. rewrite INR_add. cring_paths. }
+    rewrite !e. cring_paths.
   Qed.
 
   Theorem periodic_extend_periodic : periodic periodic_extend.
@@ -98,7 +98,7 @@ Section Extend.
     rewrite (periodic_extend_rep x m n l1 l2).
     assert (e : x + 2 * pi + INR m * (2 * pi) - INR (S n) * (2 * pi)
                 = x + INR m * (2 * pi) - INR n * (2 * pi)).
-    { rewrite INR_S_period. ring_paths. }
+    { rewrite INR_S_period. cring_paths. }
     refine (periodic_extend_rep (x + 2 * pi) m (S n) _ _ @ ap g e).
     - rewrite e. exact l1.
     - rewrite e. exact l2.
@@ -106,8 +106,8 @@ Section Extend.
 
   Theorem periodic_extend_eq (x : R) (l1 : - pi ≤ x) (l2 : x ≤ pi) : periodic_extend x = g x.
   Proof.
-    assert (e0 : INR 0 * (2 * pi) = 0) by (cbn; ring_paths).
-    assert (e : x + INR 0 * (2 * pi) - INR 0 * (2 * pi) = x) by (rewrite e0; ring_paths).
+    assert (e0 : INR 0 * (2 * pi) = 0) by (cbn; cring_paths).
+    assert (e : x + INR 0 * (2 * pi) - INR 0 * (2 * pi) = x) by (rewrite e0; cring_paths).
     refine (periodic_extend_rep x 0 0 _ _ @ ap g e).
     - rewrite e. exact l1.
     - rewrite e. exact l2.
@@ -119,28 +119,28 @@ Section Extend.
     : periodic_extend w = g w + g (w - 2 * pi) + g (w + 2 * pi).
   Proof.
     pose proof pi_pos.
-    assert (e0 : INR 0 * (2 * pi) = 0) by (cbn; ring_paths).
-    assert (e1 : INR 1 * (2 * pi) = 2 * pi) by (cbn; ring_paths).
+    assert (e0 : INR 0 * (2 * pi) = 0) by (cbn; cring_paths).
+    assert (e1 : INR 1 * (2 * pi) = 2 * pi) by (cbn; cring_paths).
     destruct (Rle_lt_dec w (- pi)) as [c | c].
     - assert (e : w + INR 1 * (2 * pi) - INR 0 * (2 * pi) = w + 2 * pi)
-        by (rewrite e0, e1; ring_paths).
+        by (rewrite e0, e1; cring_paths).
       refine (periodic_extend_rep w 1 0 _ _ @ ap g e @ _).
       + rewrite e. linarith.
       + rewrite e. linarith.
       + assert (m : w - 2 * pi ≤ - pi) by linarith.
-        rewrite (hz w (inl c)), (hz (w - 2 * pi) (inl m)). ring_paths.
+        rewrite (hz w (inl c)), (hz (w - 2 * pi) (inl m)). cring_paths.
     - destruct (Rle_lt_dec pi w) as [d | d].
       + assert (e : w + INR 0 * (2 * pi) - INR 1 * (2 * pi) = w - 2 * pi)
-          by (rewrite e0, e1; ring_paths).
+          by (rewrite e0, e1; cring_paths).
         refine (periodic_extend_rep w 0 1 _ _ @ ap g e @ _).
         * rewrite e. linarith.
         * rewrite e. linarith.
         * assert (m : pi ≤ w + 2 * pi) by linarith.
-          rewrite (hz w (inr d)), (hz (w + 2 * pi) (inr m)). ring_paths.
+          rewrite (hz w (inr d)), (hz (w + 2 * pi) (inr m)). cring_paths.
       + refine (periodic_extend_eq w _ _ @ _); [linarith | linarith |].
         assert (m1 : w - 2 * pi ≤ - pi) by linarith.
         assert (m2 : pi ≤ w + 2 * pi) by linarith.
-        rewrite (hz (w - 2 * pi) (inl m1)), (hz (w + 2 * pi) (inr m2)). ring_paths.
+        rewrite (hz (w - 2 * pi) (inl m1)), (hz (w + 2 * pi) (inr m2)). cring_paths.
   Qed.
 
   Theorem continuity_pt_periodic_extend (hg : forall x, continuity_pt g x) (x0 : R)

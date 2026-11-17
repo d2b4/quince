@@ -17,8 +17,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Notations RangeSum Projective.
-From Quince.Reals Require Import Axioms Ring.
+From Quince.Hierarchy Require Import Notations RangeSum Projective CRingTactic.
+From Quince.Reals Require Import Axioms.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Continuity Pi Integral IntegralLinear IntegralContinuous.
 From Quince.Measure Require Import MeasurableMap Borel Integrable IntegralLinear L2Inner
@@ -69,12 +69,12 @@ Section Convolution.
   Proof.
     induction M as [| M IH].
     - assert (e : (fun t => f t * sum_range (fun n => trig n t * trig n x) 0%nat) = (fun _ => 0)).
-      { apply path_forall. intros t. cbn. ring_paths. }
+      { apply path_forall. intros t. cbn. cring_paths. }
       rewrite e. exact (integrable_zero circle_measure).
     - assert (e : (fun t => f t * sum_range (fun n => trig n t * trig n x) (S M))
                   = (fun t => f t * sum_range (fun n => trig n t * trig n x) M
                               + trig M x * (f t * trig M t))).
-      { apply path_forall. intros t. rewrite sum_range_succ. ring_paths. }
+      { apply path_forall. intros t. rewrite sum_range_succ. cring_paths. }
       pose proof (integrable_mult_trig f M) as im.
       pose proof (integrable_scal circle_measure (trig M x) (fun t => f t * trig M t)) as is.
       rewrite e. exact (integrable_plus circle_measure _ _).
@@ -88,18 +88,18 @@ Section Convolution.
     unfold trig_sum.
     induction M as [| M IH].
     - assert (e : (fun t => f t * sum_range (fun n => trig n t * trig n x) 0%nat) = (fun _ => 0)).
-      { apply path_forall. intros t. cbn. ring_paths. }
-      rewrite e, (circle_const 0). cbn. ring_paths.
+      { apply path_forall. intros t. cbn. cring_paths. }
+      rewrite e, (circle_const 0). cbn. cring_paths.
     - assert (e : (fun t => f t * sum_range (fun n => trig n t * trig n x) (S M))
                   = (fun t => f t * sum_range (fun n => trig n t * trig n x) M
                               + trig M x * (f t * trig M t))).
-      { apply path_forall. intros t. rewrite sum_range_succ. ring_paths. }
+      { apply path_forall. intros t. rewrite sum_range_succ. cring_paths. }
       pose proof (integrable_mult_trig f M) as im.
       pose proof (integrable_mult_sum_trig f M x) as ism.
       pose proof (integrable_scal circle_measure (trig M x) (fun t => f t * trig M t)) as is.
       rewrite sum_range_succ, IH, e, (integral_plus circle_measure _ _).
       apply ap. rewrite (integral_scal circle_measure (trig M x) (fun t => f t * trig M t)).
-      unfold fourier_coef. rewrite l2_inner_at. ring_paths.
+      unfold fourier_coef. rewrite l2_inner_at. cring_paths.
   Qed.
 
   (** [u] is any continuous kernel of period [2π]. *)
@@ -113,7 +113,7 @@ Section Convolution.
     refine (_ @ integral_circle_reflect (fun t => u t * f (x - t))
                   (periodic_mult _ _ hup (periodic_reflect f hp x)) x).
     apply ap, path_forall. intros t. cbn beta.
-    assert (e : x - (x - t) = t) by ring_paths.
+    assert (e : x - (x - t) = t) by cring_paths.
     rewrite e. exact (Rmult_comm _ _).
   Qed.
 
@@ -145,7 +145,7 @@ Section Convolution.
                            (fun k => c k t))). }
     refine ((integral_scal circle_measure _ _)^ @ _).
     apply ap, path_forall. intros t. unfold fejer_kernel.
-    rewrite <- (sum_range_mult_r (f (x - t))). ring_paths.
+    rewrite <- (sum_range_mult_r (f (x - t))). cring_paths.
   Qed.
 
   Theorem fourier_partial_dirichlet (N : nat) (x : R)

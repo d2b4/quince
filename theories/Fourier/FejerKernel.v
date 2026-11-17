@@ -24,7 +24,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics ExcludedMiddle.
-From Quince.Hierarchy Require Import Notations OrderedSquares RangeSum.
+From Quince.Hierarchy Require Import Notations OrderedSquares RangeSum CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
 From Quince.Analysis Require Import TrigSeries TrigIdentities Pi.
 From Quince.Fourier Require Import TrigIntegrals.
@@ -48,11 +48,11 @@ Section Kernels.
   Lemma one_minus_cos (x : R) : 1 - cos x = 2 * (sin (x / 2) * sin (x / 2)).
   Proof.
     pose proof Rlt_0_2.
-    assert (e : x = x / 2 + x / 2) by field_lra.
+    assert (e : x = x / 2 + x / 2) by cfield_lra.
     pose proof (snd (sin_cos_plus (x / 2) (x / 2))) as c.
     rewrite <- e in c.
     pose proof (sin2_cos2 (x / 2)) as s.
-    rewrite c. refine (ap (fun t => t - _) s^ @ _). ring_paths.
+    rewrite c. refine (ap (fun t => t - _) s^ @ _). cring_paths.
   Qed.
 
   Lemma dirichlet_sum_sin (N : nat) (x : R)
@@ -61,18 +61,18 @@ Section Kernels.
   Proof.
     pose proof Rlt_0_2.
     induction N as [| N IH].
-    - assert (e : (INR 0%nat + / 2) * x = x / 2) by (cbn; ring_paths).
-      rewrite e. cbn. ring_paths.
+    - assert (e : (INR 0%nat + / 2) * x = x / 2) by (cbn; cring_paths).
+      rewrite e. cbn. cring_paths.
     - rewrite sum_range_succ.
       pose proof (sin_cos_product (x / 2) (INR (S N) * x)) as p.
-      assert (e1 : x / 2 + INR (S N) * x = (INR (S N) + / 2) * x) by ring_paths.
-      assert (e2 : x / 2 - INR (S N) * x = - ((INR N + / 2) * x)) by (cbn; field_lra).
+      assert (e1 : x / 2 + INR (S N) * x = (INR (S N) + / 2) * x) by cring_paths.
+      assert (e2 : x / 2 - INR (S N) * x = - ((INR N + / 2) * x)) by (cbn; cfield_lra).
       rewrite e1, e2, (fst (sin_cos_neg _)) in p.
       assert (r : sin (x / 2) * (1 + 2 * (sum_range (fun k => cos (INR (S k) * x)) N
                                           + cos (INR (S N) * x)))
                   = sin (x / 2) * (1 + 2 * sum_range (fun k => cos (INR (S k) * x)) N)
-                    + 2 * (sin (x / 2) * cos (INR (S N) * x))) by ring_paths.
-      rewrite r, IH, p. field_lra.
+                    + 2 * (sin (x / 2) * cos (INR (S N) * x))) by cring_paths.
+      rewrite r, IH, p. cfield_lra.
   Qed.
 
   Lemma sin_half_sum (n : nat) (x : R)
@@ -80,18 +80,18 @@ Section Kernels.
   Proof.
     pose proof Rlt_0_2.
     induction n as [| n IH].
-    - assert (e : INR 0%nat * x = 0) by (cbn; ring_paths).
-      rewrite e, cos_0. cbn. ring_paths.
+    - assert (e : INR 0%nat * x = 0) by (cbn; cring_paths).
+      rewrite e, cos_0. cbn. cring_paths.
     - rewrite sum_range_succ.
       pose proof (sin_sin_product (x / 2) ((INR n + / 2) * x)) as p.
-      assert (e1 : x / 2 - (INR n + / 2) * x = - (INR n * x)) by ring_paths.
-      assert (e2 : x / 2 + (INR n + / 2) * x = INR (S n) * x) by (cbn; field_lra).
+      assert (e1 : x / 2 - (INR n + / 2) * x = - (INR n * x)) by cring_paths.
+      assert (e2 : x / 2 + (INR n + / 2) * x = INR (S n) * x) by (cbn; cfield_lra).
       rewrite e1, e2, (snd (sin_cos_neg _)) in p.
       assert (r : sin (x / 2) * (sum_range (fun k => sin ((INR k + / 2) * x)) n
                                  + sin ((INR n + / 2) * x))
                   = sin (x / 2) * sum_range (fun k => sin ((INR k + / 2) * x)) n
-                    + sin (x / 2) * sin ((INR n + / 2) * x)) by ring_paths.
-      rewrite r, IH, p. ring_paths.
+                    + sin (x / 2) * sin ((INR n + / 2) * x)) by cring_paths.
+      rewrite r, IH, p. cring_paths.
   Qed.
 
   Lemma dirichlet_mul_sin (N : nat) (x : R)
@@ -100,8 +100,8 @@ Section Kernels.
     pose proof two_pi_pos.
     rewrite <- dirichlet_sum_sin. unfold dirichlet.
     assert (r : forall s a : R, 2 * pi * s * (/ (2 * pi) * a) = (/ (2 * pi) * (2 * pi)) * (s * a))
-      by (intros; ring_paths).
-    rewrite r, (Rinv_l_left _ (Rlt_neq _ two_pi_pos)). ring_paths.
+      by (intros; cring_paths).
+    rewrite r, (Rinv_l_left _ (Rlt_neq _ two_pi_pos)). cring_paths.
   Qed.
 
   Lemma sum_dirichlet_square (n : nat) (x : R)
@@ -110,12 +110,12 @@ Section Kernels.
   Proof.
     rewrite <- sin_half_sum.
     induction n as [| n IH].
-    - cbn. ring_paths.
+    - cbn. cring_paths.
     - rewrite !sum_range_succ, <- dirichlet_mul_sin.
       assert (r : forall a b s : R,
                  2 * pi * (s * s) * (a + b) = 2 * pi * (s * s) * a + s * (2 * pi * s * b))
-        by (intros; ring_paths).
-      rewrite r, IH. ring_paths.
+        by (intros; cring_paths).
+      rewrite r, IH. cring_paths.
   Qed.
 
   Lemma sum_dirichlet_sin (N : nat) (x : R)
@@ -124,8 +124,8 @@ Section Kernels.
   Proof.
     pose proof Rlt_0_2.
     rewrite sum_dirichlet_square, one_minus_cos.
-    assert (e : INR (S N) * x / 2 = INR (S N) * (x / 2)) by ring_paths.
-    rewrite e. field_lra.
+    assert (e : INR (S N) * x / 2 = INR (S N) * (x / 2)) by cring_paths.
+    rewrite e. cfield_lra.
   Qed.
 
   (** * 3. Closed forms and values *)
@@ -135,8 +135,8 @@ Section Kernels.
   Proof.
     pose proof pi_pos. pose proof Rlt_0_2.
     rewrite <- dirichlet_mul_sin.
-    field_paths; repeat first [ split | apply Rlt_Req_neq'; assumption
-                              | intros r; elim (hx (Req_paths _ _ r)) ].
+    cfield_paths; repeat first [ split | apply Rlt_neq; assumption
+                              | intros r; elim (hx r) ].
   Qed.
 
   Theorem fejer_closed (N : nat) (x : R) (hx : sin (x / 2) <> 0)
@@ -146,8 +146,8 @@ Section Kernels.
   Proof.
     pose proof pi_pos. pose proof Rlt_0_2. pose proof (INR_S_pos N).
     rewrite <- sum_dirichlet_sin. unfold fejer_kernel.
-    field_paths; repeat first [ split | apply Rlt_Req_neq'; assumption
-                              | intros r; elim (hx (Req_paths _ _ r)) ].
+    cfield_paths; repeat first [ split | apply Rlt_neq; assumption
+                              | intros r; elim (hx r) ].
   Qed.
 
   Lemma sin_cos_INR_of_zero (x : R) (hx : sin (x / 2) = 0) (k : nat)
@@ -155,18 +155,18 @@ Section Kernels.
   Proof.
     assert (c : cos x = 1).
     { pose proof (one_minus_cos x) as e. rewrite hx in e.
-      assert (z : 1 - cos x = 0) by (rewrite e; ring_paths).
-      refine ((_ : cos x = 1 - (1 - cos x)) @ _); [ring_paths | rewrite z; ring_paths]. }
+      assert (z : 1 - cos x = 0) by (rewrite e; cring_paths).
+      refine ((_ : cos x = 1 - (1 - cos x)) @ _); [cring_paths | rewrite z; cring_paths]. }
     assert (s : sin x = 0).
     { apply square_zero. pose proof (sin2_cos2 x) as e. rewrite c in e.
-      refine ((_ : sin x * sin x = sin x * sin x + 1 * 1 - 1) @ _); [ring_paths |].
-      rewrite e. ring_paths. }
+      refine ((_ : sin x * sin x = sin x * sin x + 1 * 1 - 1) @ _); [cring_paths |].
+      rewrite e. cring_paths. }
     induction k as [| k [IHs IHc]].
-    - assert (e : INR 0%nat * x = 0) by (cbn; ring_paths).
+    - assert (e : INR 0%nat * x = 0) by (cbn; cring_paths).
       rewrite e. exact (sin_0, cos_0).
-    - assert (e : INR (S k) * x = INR k * x + x) by (cbn; ring_paths).
+    - assert (e : INR (S k) * x = INR k * x + x) by (cbn; cring_paths).
       rewrite e, (fst (sin_cos_plus _ _)), (snd (sin_cos_plus _ _)), IHs, IHc, s, c.
-      split; ring_paths.
+      split; cring_paths.
   Qed.
 
   Lemma dirichlet_of_zero (x : R) (hx : sin (x / 2) = 0) (N : nat)
@@ -181,21 +181,21 @@ Section Kernels.
     : sum_range (fun k => dirichlet k x) n = / (2 * pi) * (INR n * INR n).
   Proof.
     induction n as [| n IH].
-    - cbn. ring_paths.
-    - rewrite sum_range_succ, IH, (dirichlet_of_zero x hx). cbn. ring_paths.
+    - cbn. cring_paths.
+    - rewrite sum_range_succ, IH, (dirichlet_of_zero x hx). cbn. cring_paths.
   Qed.
 
   Theorem fejer_of_zero (N : nat) (x : R) (hx : sin (x / 2) = 0)
     : fejer_kernel N x = INR (S N) / (2 * pi).
   Proof.
     pose proof pi_pos. pose proof Rlt_0_2. pose proof (INR_S_pos N).
-    unfold fejer_kernel. rewrite (sum_dirichlet_of_zero x hx). field_lra.
+    unfold fejer_kernel. rewrite (sum_dirichlet_of_zero x hx). cfield_lra.
   Qed.
 
   Corollary fejer_zero (N : nat) : fejer_kernel N 0 = INR (S N) / (2 * pi).
   Proof.
     apply fejer_of_zero.
-    assert (e : (0 : R) / 2 = 0) by ring_paths.
+    assert (e : (0 : R) / 2 = 0) by cring_paths.
     rewrite e. exact sin_0.
   Qed.
 

@@ -15,8 +15,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Notations Projective.
-From Quince.Reals Require Import Axioms Derived Ring Inequalities Abs Dist MinMax.
+From Quince.Hierarchy Require Import Notations Projective CRingTactic.
+From Quince.Reals Require Import Axioms Derived Inequalities Abs Dist MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences LimitOrder.
 From Quince.Measure Require Import Borel ExtendedReal Measure MeasurableReal Integrable
@@ -57,7 +57,7 @@ Section TranslatePairing.
     assert (e : (fun x => (h x - h (x - v)) * (h x - h (x - v)))
                 = fun x => h x * h x
                            + (h (x - v) * h (x - v) + - (h x * h (x - v) + h x * h (x - v)))).
-    { apply path_forall. intros x. ring_paths. }
+    { apply path_forall. intros x. cring_paths. }
     rewrite e.
     rewrite (integral_plus lebesgue (fun x => h x * h x) _ (IsIntegrable1 := i6)).
     rewrite (integral_plus lebesgue (fun x => h (x - v) * h (x - v)) _
@@ -65,7 +65,7 @@ Section TranslatePairing.
     rewrite (integral_opp lebesgue _).
     rewrite (integral_plus lebesgue (fun x => h x * h (x - v)) _
                (IsIntegrable0 := i3) (IsIntegrable1 := i3)).
-    cbv beta in tr. rewrite tr. unfold translate_corr. ring_paths.
+    cbv beta in tr. rewrite tr. unfold translate_corr. cring_paths.
   Qed.
 
   Lemma translate_corr_cv `{HasTrChoice 0 nat} (h : R -> R) `{!IsLp lebesgue 2 h} (u : R)
@@ -81,7 +81,7 @@ Section TranslatePairing.
     pose proof (Un_cv_inv_INR_mult u d pd) as t. strip_truncations. destruct t as [N t].
     refine (tr (N; fun n p => _)).
     pose proof (t n p) as tn. unfold Rdist in *.
-    assert (q : forall a : R, a - 0 = a) by (intros a; ring_paths).
+    assert (q : forall a : R, a - 0 = a) by (intros a; cring_paths).
     rewrite q in tn.
     pose proof (kd _ tn) as ln.
     pose proof (corr_identity h (en n * u)) as ci.
@@ -92,7 +92,7 @@ Section TranslatePairing.
     assert (r1 : r ≤ 1) by exact (Rle_trans _ _ _ (Rlt_le_incl _ _ ln) (Rmin_l _ _)).
     assert (r2 : r < eps) by exact (Rlt_le_trans _ _ _ ln (Rmin_r _ _)).
     pose proof (Rmult_le_compat_r _ _ _ nn r1) as sq.
-    assert (eq1 : 1 * r = r) by ring_paths. rewrite eq1 in sq.
+    assert (eq1 : 1 * r = r) by cring_paths. rewrite eq1 in sq.
     pose proof (Rmult_le_pos _ _ nn nn) as sq0.
     generalize dependent (translate_corr h (en n * u)). intros c ci.
     generalize dependent (integral lebesgue (fun x : R => h x * h x)). intros v ci.
@@ -113,7 +113,7 @@ Section TranslatePairing.
     assert (e : (fun x => (h x + h (x - v)) * (h x + h (x - v)))
                 = fun x => h x * h x
                            + (h (x - v) * h (x - v) + (h x * h (x - v) + h x * h (x - v)))).
-    { apply path_forall. intros x. ring_paths. }
+    { apply path_forall. intros x. cring_paths. }
     pose proof (integral_nonneg lebesgue (fun x => (h x + h (x - v)) * (h x + h (x - v)))
                   (fun x => Rle_0_sqr _)) as n1.
     rewrite e in n1.

@@ -22,8 +22,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Truncations.Core.
-From Quince.Hierarchy Require Import Operations Notations Monoid Ring.
-From Quince.Reals Require Import Axioms Derived Ring Inequalities Abs AbsTriangle.
+From Quince.Hierarchy Require Import Operations Notations Monoid Ring CRingTactic.
+From Quince.Reals Require Import Axioms Derived Inequalities Abs AbsTriangle.
 From Quince.Algebra Require Import Module.
 From Quince.LinearAlgebra Require Import InnerProduct.
 From Quince.Analysis Require Import Complex ComplexModulus ComplexCauchy.
@@ -158,8 +158,8 @@ Example scalar_R_C_at (r : R) (z : C) : scalar r z = C_of_R r * z := idpath.
 Example norm_dist_C_i : norm_dist Cmod Ci 0 = 1.
 Proof.
   refine (ap Cmod (path_C _ Ci _ _) @ _).
-  - cbn. ring_paths.
-  - cbn. ring_paths.
+  - cbn. cring_paths.
+  - cbn. cring_paths.
   - exact Cmod_Ci.
 Qed.
 

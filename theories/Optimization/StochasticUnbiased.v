@@ -32,8 +32,8 @@
 
 From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import FinSets Operations Notations Orders
-  OrderedSquares.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Abs AbsTriangle.
+  OrderedSquares CRingTactic.
+From Quince.Reals Require Import Axioms Order Inequalities Abs AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import Module FreeModule PairSums.
 From Quince.LinearAlgebra Require Import DotProduct.
@@ -83,7 +83,7 @@ Section Conditional.
     pose proof (coord_sq_le (V w) i) as c. pose proof (abs_mult_le_squares (V w i) 1) as q.
     pose proof (square_nonneg (V w i)) as s.
     rewrite (Rabs_pos_eq (dot (V w) (V w) + 1)) by linarith.
-    assert (e : V w i * 1 = V w i) by ring_paths. rewrite e in q. linarith.
+    assert (e : V w i * 1 = V w i) by cring_paths. rewrite e in q. linarith.
   Qed.
 
   (** The product of two coordinates of maps whose squared norms are integrable. *)
@@ -119,16 +119,16 @@ Section Conditional.
     pose proof (sgd_measurable_sample t i).
     assert (iG : IsIntegrable mu (fun w => G t w i)).
     { refine (integrable_ext mu (fun w => N t w i + g (X t w) i) _ _). intros w.
-      unfold sgd_noise. change ((G t w - g (X t w)) i) with (G t w i - g (X t w) i). ring_paths. }
+      unfold sgd_noise. change ((G t w - g (X t w)) i) with (G t w i - g (X t w) i). cring_paths. }
     pose proof (integrable_mult_rind mu (fun w => G t w i) A mA).
     pose proof (integrable_mult_rind mu (fun w => g (X t w) i) A mA).
     pose proof (sgd_cond_unbiased t i A fA) as e. unfold expectation in e.
     assert (ep : (fun w => N t w i * rind A w)
                  = (fun w => G t w i * rind A w - g (X t w) i * rind A w)).
     { apply path_forall. intros w. unfold sgd_noise.
-      change ((G t w - g (X t w)) i) with (G t w i - g (X t w) i). ring_paths. }
+      change ((G t w - g (X t w)) i) with (G t w i - g (X t w) i). cring_paths. }
     rewrite ep, (integral_minus mu (fun w => G t w i * rind A w) (fun w => g (X t w) i * rind A w)), e.
-    ring_paths.
+    cring_paths.
   Qed.
 
   (** * 2. Unbiasedness *)

@@ -32,8 +32,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core Universes.TruncType ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets OrderedSquares.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
+From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets OrderedSquares CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities.
 From Quince.Algebra Require Import Module Convex.
 From Quince.Analysis Require Import FunctionLimits Continuity Derivatives ExtremeValue MeanValue
   Exp ExpDerivative.
@@ -51,12 +51,12 @@ Proof.
   - pose proof (Rlt_minus_pos _ _ lt) as pyx.
     pose proof (Rlt_le_incl _ _ (Rinv_pos _ pyx)) as pinv.
     refine (transport C _ (convex_real hC x y ((y - c) / (y - x)) cx cy _ _)).
-    + field_paths. exact (Rlt_Req_neq' _ pyx).
+    + cfield_paths. repeat split; positivity.
     + exact (Rmult_le_pos _ _ (sub_nonneg_of_le _ _ cy') pinv).
     + refine (Rmult_le_reg_r _ _ (y - x) pyx (Rle_rewrite_l _ (Rle_rewrite_r _
                 (Rplus_le_compat_l y _ _ (Ropp_le_contravar _ _ xc))))).
-      * field_paths. exact (Rlt_Req_neq' _ pyx).
-      * ring_paths.
+      * cfield_paths. repeat split; positivity.
+      * cring_paths.
   - destruct e. destruct (Rle_antisym _ _ xc cy'). exact cx.
 Qed.
 
@@ -87,7 +87,7 @@ Section Conditions.
     intros [c [[p q] Hk]]. exists c. refine ((p, q), _).
     pose proof (uniqueness_limite f c _ _ (hd c (cz c (Rlt_le_incl _ _ p) (Rlt_le_incl _ _ q))) Hk)
       as e.
-    rewrite e. field_paths. exact (Rlt_Req_neq' _ (Rlt_minus_pos _ _ lt)).
+    rewrite e. cfield_paths. exact (Rlt_neq _ (Rlt_minus_pos _ _ lt)).
   Qed.
 
   Theorem supported_of_deriv_monotone (C : R -> HProp) (hC : IsConvex R C) (f g : R -> R)
@@ -100,14 +100,14 @@ Section Conditions.
       pose proof (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ (Rlt_minus_pos _ _ lt))
                     (hm x c cx (convex_between C hC x y c cx cy (Rlt_le_incl _ _ p)
                                   (Rlt_le_incl _ _ q)) (Rlt_le_incl _ _ p))) as h.
-      refine (Rle_rewrite_r _ (Rplus_le_compat_l (f x) _ _ (Rle_rewrite_r e h))). ring_paths.
-    - destruct e. right. ring_paths.
+      refine (Rle_rewrite_r _ (Rplus_le_compat_l (f x) _ _ (Rle_rewrite_r e h))). cring_paths.
+    - destruct e. right. cring_paths.
     - refine (Trunc_rec _ (mvt_on C hC f g hd y x cy cx gt)). intros [c [[p q] e]].
       pose proof (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ (Rlt_minus_pos _ _ gt))
                     (hm c x (convex_between C hC y x c cy cx (Rlt_le_incl _ _ p)
                                (Rlt_le_incl _ _ q)) cx (Rlt_le_incl _ _ q))) as h.
       refine (Rle_rewrite_l _ (Rle_rewrite_r _ (Rplus_le_compat_r _ _ (f y - g x * (x - y))
-                (Rle_rewrite_l e h)))); ring_paths.
+                (Rle_rewrite_l e h)))); cring_paths.
   Qed.
 
   Corollary convex_of_deriv_monotone (C : R -> HProp) (hC : IsConvex R C) (f g : R -> R)

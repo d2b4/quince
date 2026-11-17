@@ -18,7 +18,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle.
-From Quince.Hierarchy Require Import Notations OrderedSquares RangeSum Projective.
+From Quince.Hierarchy Require Import Notations OrderedSquares RangeSum Projective CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Continuity TrigSeries TrigIdentities TrigBounds CosPi Pi
@@ -42,7 +42,7 @@ Section Integrals.
       = sum_range (fun k => integral circle_measure (f k)) n.
   Proof.
     induction n as [| n IH].
-    - refine (circle_const 0 @ _). cbn. ring_paths.
+    - refine (circle_const 0 @ _). cbn. cring_paths.
     - rewrite sum_range_succ, <- IH.
       pose proof (integrable_circle_continuous (fun x => sum_range (fun k => f k x) n)
                     (fun x => continuity_pt_sum_range f n x (fun k => h k x))).
@@ -67,7 +67,7 @@ Section Integrals.
     unfold u.
     rewrite (circle_sum_range (fun k y => cos (INR (S k) * y))
                (fun k x => continuity_pt_cos_freq _ x)).
-    rewrite (sum_range_zeros _ _ (fun k _ => circle_cos_S k)). field_lra.
+    rewrite (sum_range_zeros _ _ (fun k _ => circle_cos_S k)). cfield_lra.
   Qed.
 
   Theorem fejer_integral (N : nat) : integral circle_measure (fejer_kernel N) = 1.
@@ -83,7 +83,7 @@ Section Integrals.
     rewrite (circle_sum_range dirichlet continuity_pt_dirichlet).
     rewrite (sum_range_ext _ (fun _ => 1) _ (fun k _ => dirichlet_integral k)), sum_range_const,
       <- INR_of_nat, Rmult_1_r.
-    field_lra.
+    cfield_lra.
   Qed.
 
   Corollary fejer_integral_riemann (N : nat)
@@ -142,7 +142,7 @@ Section Tail.
     { assert (k : fejer_kernel N x * (2 * pi * INR (S N) * (sin (d / 2) * sin (d / 2)))
                   = 2 * pi * (sin (d / 2) * sin (d / 2))
                     * sum_range (fun k => dirichlet k x) (S N)).
-      { unfold fejer_kernel. field_lra. }
+      { unfold fejer_kernel. cfield_lra. }
       rewrite k.
       refine (Rle_trans _ _ _ _ (transport (fun t => t ≤ 1) e^ a1)).
       apply Rmult_le_compat_r; [exact s0 |].
@@ -151,9 +151,9 @@ Section Tail.
     assert (q : fejer_kernel N x * (2 * pi * INR (S N) * (sin (d / 2) * sin (d / 2)))
                 * / (2 * pi * INR (S N) * (sin (d / 2) * sin (d / 2))) = fejer_kernel N x).
     { refine (_ @ ap (fun t => fejer_kernel N x * t) (Rinv_l_left _ (Rlt_neq _ hC)) @ _);
-        ring_paths. }
+        cring_paths. }
     rewrite q in r.
-    refine (transport (fun t => _ ≤ t) _ r). ring_paths.
+    refine (transport (fun t => _ ≤ t) _ r). cring_paths.
   Qed.
 
 End Tail.

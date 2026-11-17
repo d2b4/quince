@@ -15,7 +15,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle Truncations.Core.
-From Quince.Hierarchy Require Import Notations Projective.
+From Quince.Hierarchy Require Import Notations Projective CRingTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Continuity TrigSeries TrigDerivative Pi.
@@ -53,7 +53,7 @@ Section CircleReflect.
     pose proof pi_pos as pp.
     refine (ae_mono lebesgue _ _ _ (ae_and lebesgue _ _ (ae_ne_point (- pi)) (ae_ne_point pi))).
     intros t [n1 n2].
-    assert (e : 0 - (t - y) = y - t) by ring_paths.
+    assert (e : 0 - (t - y) = y - t) by cring_paths.
     rewrite e. apply ap. unfold circle_set.
     destruct (Rle_lt_dec (- pi) t) as [t1 | t1].
     - destruct (Rle_lt_dec t (- pi)) as [c | c]; [destruct (n1 (Rle_antisym _ _ c t1)) |].
@@ -70,17 +70,17 @@ Section CircleReflect.
     : {y : R & prod (prod (- pi ≤ y - pi) (y - pi ≤ pi)) ((fun t => g (x - t)) = fun t => g (y - t))}.
   Proof.
     destruct (period_reduce (x - pi)) as [s [[l u] r]].
-    assert (ea : x - pi + s = x + s - pi) by ring_paths.
+    assert (ea : x - pi + s = x + s - pi) by cring_paths.
     rewrite ea in l, u.
     refine (x + s; ((l, u), _)).
     apply path_forall. intros t.
-    assert (e : x + s - t = x - t + s) by ring_paths.
+    assert (e : x + s - t = x - t + s) by cring_paths.
     rewrite e. exact (r g hp _)^.
   Qed.
 
   Local Lemma minus_one_neq : (-1 : R) <> 0.
   Proof.
-    intros e. apply R1_neq_R0. rewrite <- (Ropp_involutive 1), e. ring_paths.
+    intros e. apply R1_neq_R0. rewrite <- (Ropp_involutive 1), e. cring_paths.
   Qed.
 
   (** [integrable_dilate] at [-1], without its scale. *)
@@ -91,7 +91,7 @@ Section CircleReflect.
     apply path_forall. intros V.
     assert (e : Rabs (/ -1) = 1).
     { rewrite (Rabs_inv (-1) minus_one_neq), Rabs_Ropp, Rabs_R1.
-      assert (u : / (1 : R) = / 1 * 1) by ring_paths.
+      assert (u : / (1 : R) = / 1 * 1) by cring_paths.
       exact (u @ Rinv_l_left 1 R1_neq_R0). }
     assert (f : fin (Rabs (/ -1)) (Rabs_pos _) = 1).
     { exact (ap inl (path_sigma_hprop (_; _) (_; _) e)). }
@@ -106,7 +106,7 @@ Section CircleReflect.
     pose proof (integrable_of_pushforward (fun x => -1 * x) lebesgue W) as j.
     refine (integrable_ae_eq lebesgue (fun t => W (-1 * t)) _
               (ae_of_all lebesgue _ (fun t => ap W _))).
-    ring_paths.
+    cring_paths.
   Qed.
 
   Global Instance integrable_circle_reflect `{HasTrChoice 0 nat} (g : R -> R) `{!IsIntegrable circle_measure g}
@@ -141,7 +141,7 @@ Section CircleReflect.
     assert (e : (fun t => g (0 - t) * rind (ico (y - pi) (y - pi + 2 * pi)) (0 - t))
                 = fun t => (fun v => g v * rind (ico (y - pi) (y - pi + 2 * pi)) v) (- t)).
     { apply path_forall. intros t.
-      assert (n : 0 - t = - t) by ring_paths.
+      assert (n : 0 - t = - t) by cring_paths.
       rewrite n. reflexivity. }
     rewrite e.
     refine (integral_reflect (fun t => g t * rind (ico (y - pi) (y - pi + 2 * pi)) t) @ _).
@@ -155,7 +155,7 @@ Section CircleReflect.
     pose proof (integrable_circle_reflect g hp 0) as i1.
     pose proof (integrable_circle_reflect _ (IsIntegrable0 := i1) (periodic_reflect g hp 0) 0) as i2.
     refine (transport (IsIntegrable circle_measure) (path_forall _ _ (fun t => ap g _)) i2).
-    ring_paths.
+    cring_paths.
   Qed.
 
   (** A continuous kernel of period [2π] is bounded, so it keeps a function integrable. *)

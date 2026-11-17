@@ -24,8 +24,8 @@
 
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import FinSets Operations Notations Orders
-  HPropLattice Subsets OrderedSquares.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
+  HPropLattice Subsets OrderedSquares CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities.
 From Quince.Algebra Require Import Module FreeModule Convex.
 From Quince.LinearAlgebra Require Import DotProduct.
 From Quince.Analysis Require Import Derivatives FrechetDerivative DirectionalDerivative Gradient
@@ -76,7 +76,7 @@ Section ConvexVec.
     apply path_forall. intros k.
     change (t * (x k + - (t * x k + (1 - t) * y k))
             + (1 - t) * (y k + - (t * x k + (1 - t) * y k)) = 0).
-    ring_paths.
+    cring_paths.
   Qed.
 
   Theorem convex_of_supported_vec {n : nat} (C : fvec (R := R) n -> HProp)
@@ -94,7 +94,7 @@ Section ConvexVec.
     refine (Rle_rewrite_l _ (Rplus_le_compat _ _ _ _
               (Rmult_le_compat_l _ _ _ p (hs z x cz cx))
               (Rmult_le_compat_l _ _ _ (sub_nonneg_of_le _ _ q) (hs z y cz cy)))).
-    refine (_ @ ap (fun s => f z + s) e @ _); unfold z; ring_paths.
+    refine (_ @ ap (fun s => f z + s) e @ _); unfold z; cring_paths.
   Qed.
 
   (** * 3. Convex functions are supported by their gradients *)
@@ -106,19 +106,19 @@ Section ConvexVec.
     apply path_forall. intros k.
     change (x k + (t * s1 + (1 - t) * s2) * h k
             = t * (x k + s1 * h k) + (1 - t) * (x k + s2 * h k)).
-    ring_paths.
+    cring_paths.
   Qed.
 
   Lemma line_point_segment {n : nat} (x y : fvec (R := R) n) (s : R)
     : line_point x (y - x) s = scalar s y + scalar (1 - s) x.
   Proof.
     apply path_forall. intros k.
-    change (x k + s * (y k + - x k) = s * y k + (1 - s) * x k). ring_paths.
+    change (x k + s * (y k + - x k) = s * y k + (1 - s) * x k). cring_paths.
   Qed.
 
   Lemma line_point_one {n : nat} (x y : fvec (R := R) n) : line_point x (y - x) 1 = y.
   Proof.
-    apply path_forall. intros k. change (x k + 1 * (y k + - x k) = y k). ring_paths.
+    apply path_forall. intros k. change (x k + 1 * (y k + - x k) = y k). cring_paths.
   Qed.
 
   (** The segment from [x] to [y], parametrised by [[0, 1]]. *)
@@ -151,7 +151,7 @@ Section ConvexVec.
     change (f (x + scalar 0 (y - x)) + dot g (y - x) * (1 - 0) ≤ f (line_point x (y - x) 1))
       in h.
     rewrite add_scalar_zero, line_point_one in h.
-    exact (Rle_rewrite_l (ap (fun s => f x + s) (ltac:(ring_paths) : dot g (y - x) * (1 - 0)
+    exact (Rle_rewrite_l (ap (fun s => f x + s) (ltac:(cring_paths) : dot g (y - x) * (1 - 0)
                                                                   = dot g (y - x))) h).
   Qed.
 
@@ -171,7 +171,7 @@ Section ConvexVec.
     : forall y, C y -> f x ≤ f y.
   Proof.
     intros y cy. pose proof (tangent_of_convex_vec C hC f hf x y 0 cx cy hg) as h.
-    rewrite dot_zero_l in h. exact (Rle_rewrite_l (ltac:(ring_paths) : f x + 0 = f x) h).
+    rewrite dot_zero_l in h. exact (Rle_rewrite_l (ltac:(cring_paths) : f x + 0 = f x) h).
   Qed.
 
 End ConvexVec.

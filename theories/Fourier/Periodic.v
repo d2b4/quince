@@ -16,8 +16,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Notations.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist.
+From Quince.Hierarchy Require Import Notations CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Dist.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import NatRound Continuity Pi ExtremeValue UniformContinuity.
 
@@ -31,20 +31,20 @@ Lemma periodic_INR (g : R -> R) (hp : periodic g) (k : nat) (w : R)
   : g (w + INR k * (2 * pi)) = g w.
 Proof.
   induction k as [| k IH].
-  - apply ap. cbn. ring_paths.
-  - assert (e : w + INR (S k) * (2 * pi) = w + INR k * (2 * pi) + 2 * pi) by (cbn; ring_paths).
+  - apply ap. cbn. cring_paths.
+  - assert (e : w + INR (S k) * (2 * pi) = w + INR k * (2 * pi) + 2 * pi) by (cbn; cring_paths).
     rewrite e, (hp _). exact IH.
 Qed.
 
 Lemma periodic_neg_INR (g : R -> R) (hp : periodic g) (k : nat) (w : R)
   : g (w + - (INR k * (2 * pi))) = g w.
 Proof.
-  refine ((periodic_INR g hp k _)^ @ ap g _). ring_paths.
+  refine ((periodic_INR g hp k _)^ @ ap g _). cring_paths.
 Qed.
 
 Lemma periodic_reflect (g : R -> R) (hp : periodic g) (x : R) : periodic (fun t => g (x - t)).
 Proof.
-  intros t. refine ((hp _)^ @ ap g _). ring_paths.
+  intros t. refine ((hp _)^ @ ap g _). cring_paths.
 Qed.
 
 Lemma periodic_mult (g h : R -> R) (hg : periodic g) (hh : periodic h)
@@ -62,8 +62,8 @@ Proof.
   pose proof pi_pos as hpi.
   pose (y := (x + pi) / (2 * pi)).
   assert (ey : y * (2 * pi) = x + pi).
-  { unfold y. pose proof Rlt_0_2. field_lra. }
-  assert (e0 : INR 0 * (2 * pi) = 0) by (cbn; ring_paths).
+  { unfold y. pose proof Rlt_0_2. cfield_lra. }
+  assert (e0 : INR 0 * (2 * pi) = 0) by (cbn; cring_paths).
   destruct (Rle_lt_dec 0 y) as [l | l].
   - pose proof (floor_nat_le y l) as a.
     pose proof (floor_nat_lt y) as b.
@@ -77,9 +77,9 @@ Proof.
     pose proof (floor_nat_lt z) as b.
     pose proof (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ h2) a) as a'.
     pose proof (Rmult_lt_compat_r _ _ _ h2 b) as b'.
-    assert (ez : z * (2 * pi) = - (x + pi)) by (unfold z; rewrite <- ey; ring_paths).
+    assert (ez : z * (2 * pi) = - (x + pi)) by (unfold z; rewrite <- ey; cring_paths).
     rewrite ez in a', b'.
-    assert (eS : INR (S (floor_nat z)) = INR (floor_nat z) + 1) by (cbn; ring_paths).
+    assert (eS : INR (S (floor_nat z)) = INR (floor_nat z) + 1) by (cbn; cring_paths).
     refine (S (floor_nat z); (0%nat; (_, _))); rewrite e0, eS; linarith.
 Qed.
 
@@ -92,7 +92,7 @@ Proof.
   - linarith.
   - linarith.
   - assert (e : w + (INR m * (2 * pi) - INR n * (2 * pi))
-                = w + INR m * (2 * pi) + - (INR n * (2 * pi))) by ring_paths.
+                = w + INR m * (2 * pi) + - (INR n * (2 * pi))) by cring_paths.
     rewrite e, (periodic_neg_INR g hp n), (periodic_INR g hp m). reflexivity.
 Qed.
 

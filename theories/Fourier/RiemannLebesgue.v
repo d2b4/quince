@@ -26,8 +26,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Notations OrderedSquares RangeSum Projective.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Dist Sum
+From Quince.Hierarchy Require Import Notations OrderedSquares RangeSum Projective CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle Dist Sum
   Completeness.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences LimitOrder MonotoneConvergence Series
@@ -124,7 +124,7 @@ Section RiemannLebesgue.
     unfold fourier_coef. rewrite !l2_inner_at.
     assert (e : (fun x => (g x - f x) * trig n x)
                 = (fun x => g x * trig n x + - (f x * trig n x))).
-    { apply path_forall. intros x. ring_paths. }
+    { apply path_forall. intros x. cring_paths. }
     rewrite e, (integral_plus circle_measure _ _), integral_opp. reflexivity.
   Qed.
 
@@ -152,14 +152,14 @@ Section RiemannLebesgue.
     assert (ld : / sqrt pi * integral circle_measure (fun x => Rabs (g x - f x)) < eps / 2).
     { pose proof (Rmult_lt_compat_l (/ sqrt pi) _ _ (Rinv_pos _ hc)
                     (Rle_lt_trans _ _ _ (Rle_abs _) lm)) as r.
-      assert (q : / sqrt pi * (eps / 2 * sqrt pi) = eps / 2) by field_lra.
+      assert (q : / sqrt pi * (eps / 2 * sqrt pi) = eps / 2) by cfield_lra.
       rewrite q in r. exact r. }
     assert (e : fourier_coef f n = fourier_coef g n - fourier_coef (fun x => g x - f x) n).
-    { rewrite (fourier_coef_minus f g n). ring_paths. }
+    { rewrite (fourier_coef_minus f g n). cring_paths. }
     rewrite e.
     pose proof (Rabs_triang (fourier_coef g n) (- fourier_coef (fun x => g x - f x) n)) as tri.
     rewrite Rabs_Ropp in tri.
-    assert (q : eps / 2 + eps / 2 = eps) by field_lra.
+    assert (q : eps / 2 + eps / 2 = eps) by cfield_lra.
     linarith.
   Qed.
 

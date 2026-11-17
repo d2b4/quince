@@ -17,8 +17,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle.
-From Quince.Hierarchy Require Import Notations Projective.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
+From Quince.Hierarchy Require Import Notations Projective CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle.
 From Quince.Analysis Require Import Derivatives TrigSeries TrigDerivative Pi Complex ComplexModulus.
 From Quince.Measure Require Import SigmaAlgebra Borel ExtendedReal Measure MeasurableReal
   Integrable IntegralLinear LebesgueBorel ComplexIntegral DerivableIntegral.
@@ -43,24 +43,24 @@ Section TransformDerivative.
               (- (2 * pi) * Re (C_of_R x * z * fourier_char s x))).
   Proof.
     pose (w := 2 * pi * x).
-    assert (ang : forall u, 2 * pi * (u * x) = u * w) by (intro u; unfold w; ring_paths).
+    assert (ang : forall u, 2 * pi * (u * x) = u * w) by (intro u; unfold w; cring_paths).
     pose proof (derivable_trig_scale cos (fun y => - sin y) derivable_pt_lim_cos s w) as dc.
     pose proof (derivable_trig_scale sin cos derivable_pt_lim_sin s w) as ds.
     assert (pr : forall u, Re (z * fourier_char u x) = Re z * cos (u * w) + Im z * sin (u * w)).
-    { intro u. rewrite fourier_char_parts, ang. cbn. ring_paths. }
+    { intro u. rewrite fourier_char_parts, ang. cbn. cring_paths. }
     assert (qr : forall u,
                Im (z * fourier_char u x) = Im z * cos (u * w) + - Re z * sin (u * w)).
-    { intro u. rewrite fourier_char_parts, ang. cbn. ring_paths. }
+    { intro u. rewrite fourier_char_parts, ang. cbn. cring_paths. }
     rewrite (path_forall _ _ pr), (path_forall _ _ qr).
     split.
     - refine (transport (derivable_pt_lim _ s) _
                 (derivable_pt_lim_plus _ _ s _ _ (derivable_pt_lim_scal (Re z) _ s _ dc)
                    (derivable_pt_lim_scal (Im z) _ s _ ds))).
-      rewrite fourier_char_parts, ang. cbn. unfold w. ring_paths.
+      rewrite fourier_char_parts, ang. cbn. unfold w. cring_paths.
     - refine (transport (derivable_pt_lim _ s) _
                 (derivable_pt_lim_plus _ _ s _ _ (derivable_pt_lim_scal (Im z) _ s _ dc)
                    (derivable_pt_lim_scal (- Re z) _ s _ ds))).
-      rewrite fourier_char_parts, ang. cbn. unfold w. ring_paths.
+      rewrite fourier_char_parts, ang. cbn. unfold w. cring_paths.
   Qed.
 
   (** * 2. The transform's derivative *)
@@ -95,7 +95,7 @@ Section TransformDerivative.
       refine (transport (derivable_pt_lim _ t) _ d).
       rewrite (integral_scal lebesgue (2 * pi)
                  (fun x => Im (C_of_R x * f x * fourier_char t x))).
-      unfold fourier_transform, Cintegral. cbn. ring_paths.
+      unfold fourier_transform, Cintegral. cbn. cring_paths.
     - pose proof (derivable_integral lebesgue (fun s x => Im (f x * fourier_char s x))
                     (fun s x => - (2 * pi) * Re (C_of_R x * f x * fourier_char s x)) t
                     (fun s => cintegrable_im lebesgue (g := fun x => f x * fourier_char s x))
@@ -105,7 +105,7 @@ Section TransformDerivative.
       refine (transport (derivable_pt_lim _ t) _ d).
       rewrite (integral_scal lebesgue (- (2 * pi))
                  (fun x => Re (C_of_R x * f x * fourier_char t x))).
-      unfold fourier_transform, Cintegral. cbn. ring_paths.
+      unfold fourier_transform, Cintegral. cbn. cring_paths.
   Qed.
 
   (** * 3. Examples *)

@@ -16,8 +16,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle.
-From Quince.Hierarchy Require Import Notations Projective.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs.
+From Quince.Hierarchy Require Import Notations Projective CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Continuity TrigSeries TrigIdentities TrigDerivative Pi CosZero
   Tan Derivatives Primitive Integral IntegralLinear IntegralContinuous IntegrationRules ExtremeValue.
@@ -78,13 +78,13 @@ Section SquareWave.
   Local Lemma sin_pos_half_period (t : R) (h0 : 0 < t) (h1 : t < pi) : 0 < sin t.
   Proof.
     pose proof (snd pi_bounds) as pu. pose proof Rlt_0_2.
-    assert (e : t = t / 2 + t / 2) by field_lra.
+    assert (e : t = t / 2 + t / 2) by cfield_lra.
     rewrite e, (fst (sin_cos_plus (t / 2) (t / 2))).
     pose proof (sin_pos_02 (t / 2) ltac:(linarith) ltac:(linarith)) as s.
     pose proof (cos_pos_pi_half (t / 2) ltac:(linarith) ltac:(linarith)) as c.
     pose proof (Rmult_lt_0_compat _ _ s c) as m.
     assert (e2 : sin (t / 2) * cos (t / 2) + cos (t / 2) * sin (t / 2)
-                 = 2 * (sin (t / 2) * cos (t / 2))) by ring_paths.
+                 = 2 * (sin (t / 2) * cos (t / 2))) by cring_paths.
     rewrite e2. exact (Rmult_lt_0_compat _ _ Rlt_0_2 m).
   Qed.
 
@@ -116,11 +116,11 @@ Section SquareWave.
       refine (transport (derivable_pt_lim _ t) _
                 (derivable_pt_lim_minus _ _ t _ _ (derivable_pt_lim_const 0 t)
                    (derivable_pt_lim_id t))).
-      ring_paths. }
+      cring_paths. }
     pose proof (RiemannInt_substitution g hg _ _ _ _ dphi pn) as s.
     cbn beta in s.
-    assert (e1 : 0 - - pi = pi) by ring_paths.
-    assert (e2 : 0 - 0 = (0 : R)) by ring_paths.
+    assert (e1 : 0 - - pi = pi) by cring_paths.
+    assert (e2 : 0 - 0 = (0 : R)) by cring_paths.
     rewrite e1, e2, (primitive_lt g hg pi 0 hpi q) in s.
     assert (cm : continuous_on (fun t => - g t) (- pi) 0).
     { intros t _ _. exact (continuity_pt_opp _ t (hg t)). }
@@ -128,8 +128,8 @@ Section SquareWave.
                  = - RiemannInt g (- pi) 0 p).
     { refine (_ @ RiemannInt_opp _ _ _ p (continuity_implies_RiemannInt _ _ _ l cm)).
       apply RiemannInt_ext. intros y.
-      assert (e3 : 0 - y = - y) by ring_paths.
-      rewrite e3, he. ring_paths. }
+      assert (e3 : 0 - y = - y) by cring_paths.
+      rewrite e3, he. cring_paths. }
     rewrite op in s. linarith.
   Qed.
 
@@ -148,16 +148,16 @@ Section SquareWave.
           destruct (n2 (Rle_antisym _ _ c b)). }
         destruct (Rle_lt_dec pi t) as [c | c].
         * rewrite (rind_ico_ge (- pi) pi t c), (rind_ico_ge 0 pi t c), (rind_ico_ge (- pi) 0 t b).
-          ring_paths.
+          cring_paths.
         * rewrite (rind_ico_in (- pi) pi t a c), (rind_ico_in 0 pi t b c),
             (rind_ico_ge (- pi) 0 t b), (square_wave_pos t b' c).
-          ring_paths.
+          cring_paths.
       + rewrite (rind_ico_in (- pi) pi t a ltac:(linarith)), (rind_ico_lt 0 pi t b),
           (rind_ico_in (- pi) 0 t a b), (square_wave_neg t a' b).
-        ring_paths.
+        cring_paths.
     - rewrite (rind_ico_lt (- pi) pi t a), (rind_ico_lt 0 pi t ltac:(linarith)),
         (rind_ico_lt (- pi) 0 t a).
-      ring_paths.
+      cring_paths.
   Qed.
 
   Theorem even_square_integral (g : R -> R) (hg : forall x, continuity_pt g x)
@@ -182,7 +182,7 @@ Section SquareWave.
     { intros t [n1 n2]. exact (square_circle_pieces g t n1 n2). }
     refine (integral_plus lebesgue _ _ @ _).
     rewrite (integral_opp lebesgue (piece g (- pi) 0)).
-    rewrite <- e1, <- e2, e3. ring_paths.
+    rewrite <- e1, <- e2, e3. cring_paths.
   Qed.
 
   Theorem dirichlet_square_integral (N : nat)

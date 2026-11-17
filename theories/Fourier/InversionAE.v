@@ -19,8 +19,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle.
-From Quince.Hierarchy Require Import Notations Projective.
-From Quince.Reals Require Import Axioms Ring Inequalities.
+From Quince.Hierarchy Require Import Notations Projective CRingTactic.
+From Quince.Reals Require Import Axioms Inequalities.
 From Quince.Analysis Require Import Sequences MonotoneSubsequence Complex ComplexModulus.
 From Quince.Measure Require Import Borel Integrable AlmostEverywhere LebesgueBorel L1Subsequence
   ComplexIntegral ShearedPlane.
@@ -93,10 +93,10 @@ Section InversionAE.
     apply path_C.
     - refine (ap (integral lebesgue) (path_forall _ (fun _ => 0) (fun t => _))
               @ integral_zero lebesgue).
-      cbn. ring_paths.
+      cbn. cring_paths.
     - refine (ap (integral lebesgue) (path_forall _ (fun _ => 0) (fun t => _))
               @ integral_zero lebesgue).
-      cbn. ring_paths.
+      cbn. cring_paths.
   Qed.
 
 End InversionAE.

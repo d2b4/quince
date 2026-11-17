@@ -154,8 +154,11 @@ Stdlib module), and none of its files imports `Reals/Ring`;
 `DeepLearning/` likewise (2026-11-17: 60 files had called `ring_paths`
 or `field_paths`, none `field_lra` or a Stdlib module), keeping
 `Reals/Ring` in 1 file for `Rmult_plus_distr_r`, and discharging the
-side goals `t <> 0` with `positivity` in 27 files; the other layers
-above `Analysis/` remain);
+side goals `t <> 0` with `positivity` in 27 files; `Fourier/`,
+`Optimization/`, `Functional/` and `Experiments/` likewise (2026-11-17:
+60 files had called `ring_paths`, `field_paths` or `field_lra`, none a
+Stdlib module), keeping `Reals/Ring` in 6 files of `Fourier/` for
+`Rinv_l_left`; the other layers above `Analysis/` remain);
 (4) delete the
 `Prop` parts of `Reals/Ring`, `Reals/Order`, `Numbers/RationalsTactic`,
 `Numbers/IntRing` and `Numbers/DecFieldTactic` once nothing uses them;

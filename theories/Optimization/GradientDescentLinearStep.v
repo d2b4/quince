@@ -40,8 +40,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics.
-From Quince.Hierarchy Require Import Operations Notations Orders.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Pow.
+From Quince.Hierarchy Require Import Operations Notations Orders CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities Pow.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import Module FreeModule.
 From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm.
@@ -72,14 +72,14 @@ Section GradientDescentLinearStep.
   Proof.
     apply path_forall; intro i.
     change (x i + - (gamma * g x i) + - z i = 1 * (x i + - z i) + - gamma * g x i).
-    ring_paths.
+    cring_paths.
   Qed.
 
   (** [γ ≤ 1/L] as [L γ ≤ 1]. *)
   Lemma step_mul_le_one (L gamma : R) (hL : 0 < L) (hgL : gamma ≤ / L) : L * gamma ≤ 1.
   Proof.
     pose proof (Rmult_le_compat_l L _ _ (Rlt_le_incl _ _ hL) hgL) as h.
-    assert (e : L * / L = 1) by (field_paths; exact (Rlt_Req_neq' _ hL)).
+    assert (e : L * / L = 1) by (cfield_paths; repeat split; positivity).
     rewrite e in h. exact h.
   Qed.
 
@@ -95,7 +95,7 @@ Section GradientDescentLinearStep.
     pose proof (descent_lemma L (Rlt_le_incl _ _ hL) f g hf x (gds_step gamma g x)) as h.
     rewrite gds_step_sub, dot_combination_self, dot_plus_r, !dot_scalar_r in h.
     assert (ex : x - x = 0).
-    { apply path_forall; intro i. change (x i + - x i = 0). ring_paths. }
+    { apply path_forall; intro i. change (x i + - x i = 0). cring_paths. }
     rewrite ex, !dot_zero_l, !dot_zero_r in h.
     pose proof (step_mul_le_one L gamma hL hgL) as h1.
     pose proof (dot_self_nonneg (g x)) as hc.
@@ -105,7 +105,7 @@ Section GradientDescentLinearStep.
     assert (e : f x + (1 * 0 + - gamma * c)
                 + L / 2 * (1 * 1 * 0 + (1 * - gamma + 1 * - gamma) * 0 + - gamma * - gamma * c)
                 = f x - gamma / 2 * c - gamma * c * (1 - L * gamma) / 2)
-      by (field_paths; exact (Rlt_Req_neq' _ Rlt_0_2)).
+      by (cfield_paths; repeat split; positivity).
     rewrite e in h.
     pose proof (Rmult_le_pos _ _ hp (Rlt_le_incl _ _ (Rinv_pos _ Rlt_0_2))).
     linarith.
@@ -119,7 +119,7 @@ Section GradientDescentLinearStep.
   Proof.
     pose proof (step_mul_le_one L gamma hL hgL) as h1.
     pose proof (Rmult_le_pos _ _ hg0 (ltac:(linarith) : 0 ≤ L - mu)) as h2.
-    assert (e : gamma * (L - mu) = L * gamma - gamma * mu) by ring_paths.
+    assert (e : gamma * (L - mu) = L * gamma - gamma * mu) by cring_paths.
     rewrite e in h2. linarith.
   Qed.
 
@@ -131,9 +131,9 @@ Section GradientDescentLinearStep.
     pose proof (gds_decrease L gamma hL hg0 hgL f g hf x) as h1.
     pose proof (Rmult_le_compat_l gamma _ _ hg0 (hpl x)) as h2.
     assert (e1 : gamma * (dot (g x) (g x) / 2) = gamma / 2 * dot (g x) (g x))
-      by (field_paths; exact (Rlt_Req_neq' _ Rlt_0_2)).
+      by (cfield_paths; repeat split; positivity).
     assert (e2 : (1 - gamma * mu) * (f x - fs) = f x - fs - gamma * (mu * (f x - fs)))
-      by ring_paths.
+      by cring_paths.
     rewrite e1 in h2. rewrite e2. linarith.
   Qed.
 
@@ -144,13 +144,13 @@ Section GradientDescentLinearStep.
     : f (gds_iter gamma g x0 t) - fs ≤ pow (1 - gamma * mu) t * (f x0 - fs).
   Proof.
     induction t as [| t IH].
-    - rewrite pow_0. refine (Rle_rewrite_r _ (Rle_refl _)). cbn [gds_iter]. ring_paths.
+    - rewrite pow_0. refine (Rle_rewrite_r _ (Rle_refl _)). cbn [gds_iter]. cring_paths.
     - pose proof (gds_step_pl L mu fs gamma hL hg0 hgL f g hf hpl (gds_iter gamma g x0 t)) as h.
       pose proof (Rmult_le_compat_l _ _ _ (rate_step_nonneg L mu gamma hL hg0 hgL hmuL) IH)
         as h2.
       rewrite pow_S. change (gds_iter gamma g x0 t.+1)
         with (gds_step gamma g (gds_iter gamma g x0 t)).
-      refine (Rle_rewrite_r _ (Rle_trans _ _ _ h h2)). ring_paths.
+      refine (Rle_rewrite_r _ (Rle_trans _ _ _ h h2)). cring_paths.
   Qed.
 
   Corollary gds_linear_strongly_convex {n : nat} (L mu gamma : R) (hL : 0 < L)
@@ -189,7 +189,7 @@ Section GradientDescentLinearStep.
     pose proof (Rmult_le_compat_l (L + L) _ _ (ltac:(linarith) : 0 ≤ L + L)
                   (ltac:(linarith) : / L / 2 * c ≤ f x - f xs)) as h3.
     assert (e4 : (L + L) * (/ L / 2 * c) = c)
-      by (field_paths; exact (Logic.conj (Rlt_Req_neq' _ Rlt_0_2) (Rlt_Req_neq' _ hL))).
+      by (cfield_paths; repeat split; positivity).
     rewrite e4 in h3.
     assert (hB : 0 ≤ (L + L) * (f x - f xs) - c) by linarith.
     assert (hz : 0 ≤ (gamma + gamma) * (a - (f x - f xs) - mu / 2 * b)
@@ -206,7 +206,7 @@ Section GradientDescentLinearStep.
                 + (gamma + gamma) * (1 - L * gamma) * (f x - f xs)
                 = (1 - gamma * mu) * b
                   - (1 * 1 * b + (1 * - gamma + 1 * - gamma) * a + - gamma * - gamma * c))
-      by (field_paths; exact (Rlt_Req_neq' _ Rlt_0_2)).
+      by (cfield_paths; repeat split; positivity).
     rewrite e in hz. linarith.
   Qed.
 
@@ -219,14 +219,14 @@ Section GradientDescentLinearStep.
       ≤ pow (1 - gamma * mu) t * dot (x0 - xs) (x0 - xs).
   Proof.
     induction t as [| t IH].
-    - rewrite pow_0. refine (Rle_rewrite_r _ (Rle_refl _)). cbn [gds_iter]. ring_paths.
+    - rewrite pow_0. refine (Rle_rewrite_r _ (Rle_refl _)). cbn [gds_iter]. cring_paths.
     - pose proof (gds_step_contract L mu gamma hL hg0 hgL f g hf hs xs hmin
                     (gds_iter gamma g x0 t)) as h.
       pose proof (Rmult_le_compat_l _ _ _ (rate_step_nonneg L mu gamma hL hg0 hgL hmuL) IH)
         as h2.
       rewrite pow_S. change (gds_iter gamma g x0 t.+1)
         with (gds_step gamma g (gds_iter gamma g x0 t)).
-      refine (Rle_rewrite_r _ (Rle_trans _ _ _ h h2)). ring_paths.
+      refine (Rle_rewrite_r _ (Rle_trans _ _ _ h h2)). cring_paths.
   Qed.
 
 End GradientDescentLinearStep.
@@ -250,7 +250,7 @@ Section StepInv.
   Proof. exact (Rlt_le_incl _ _ (Rinv_pos _ hL)). Qed.
 
   Local Lemma rate_inv (L mu : R) : 1 - / L * mu = 1 - mu / L.
-  Proof. ring_paths. Qed.
+  Proof. cring_paths. Qed.
 
   Theorem gd_step_pl {n : nat} (L mu fs : R) (hL : 0 < L) (f : fvec (R := R) n -> R)
     (g : fvec n -> fvec n) (hf : IsSmoothVec L f g) (hpl : IsPLVec mu f g fs) (x : fvec n)
@@ -324,5 +324,5 @@ Example gds_step_quadratic `{Funext} {n : nat} (gamma : R) (x : fvec (R := R) n)
   : gds_step gamma (fun y => y) x = scalar (1 - gamma) x.
 Proof.
   apply path_forall; intro i.
-  change (x i + - (gamma * x i) = (1 - gamma) * x i). ring_paths.
+  change (x i + - (gamma * x i) = (1 - gamma) * x i). cring_paths.
 Qed.

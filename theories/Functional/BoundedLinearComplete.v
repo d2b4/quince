@@ -24,8 +24,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Truncations.Core Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Monoid Group Ring.
-From Quince.Reals Require Import Axioms Derived Ring Inequalities Abs.
+From Quince.Hierarchy Require Import Operations Notations Monoid Group Ring CRingTactic.
+From Quince.Reals Require Import Axioms Derived Inequalities Abs.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences.
 From Quince.Algebra Require Import Module ModuleHom.
@@ -59,7 +59,7 @@ Section Limit.
     pose proof (c _ p) as h. strip_truncations. destruct h as [N h].
     refine (tr (N; fun m n hm hn => _)).
     refine (Rle_lt_trans _ _ _ (bl_diff_le (u m) (u n) v) _).
-    refine (Rlt_rewrite_l _ (mult_lt_of_lt_div (nE v) e _ hv he (h m n hm hn))). unfold norm_dist. ring_paths.
+    refine (Rlt_rewrite_l _ (mult_lt_of_lt_div (nE v) e _ hv he (h m n hm hn))). unfold norm_dist. cring_paths.
   Qed.
 
   Context `{!IsComplete (norm_dist nF)} (u : nat -> L)
@@ -128,7 +128,7 @@ Section Limit.
     pose proof (normed_triangle_inv abs nF (u n v) (u N v)) as h3.
     pose proof (Rle_abs (nF (u n v) - nF (u N v))) as h4.
     pose proof (bl_le abs nE nF (u N) v) as h5.
-    refine (Rle_rewrite_r (_ : nL (u N) * nE v + 1 * nE v = _) _); [ring_paths | ].
+    refine (Rle_rewrite_r (_ : nL (u N) * nE v + 1 * nE v = _) _); [cring_paths | ].
     unfold norm_dist in h1. linarith.
   Qed.
 

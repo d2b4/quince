@@ -20,8 +20,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle.
-From Quince.Hierarchy Require Import Notations Projective CRingTactic.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs.
+From Quince.Hierarchy Require Import Notations Projective CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Continuity TrigSeries TrigIdentities TrigBounds Pi Complex
   ComplexModulus ComplexExp.
@@ -54,7 +54,7 @@ Section Character.
     rewrite fourier_char_parts.
     apply Cmod_unit.
     refine (_ @ sin2_cos2 (2 * pi * (t * x))).
-    ring_paths.
+    cring_paths.
   Qed.
 
   (** [e^{−ia} e^{−ib} = e^{−i(a + b)}], at angles [a] and [b]. *)
@@ -63,14 +63,14 @@ Section Character.
       = Build_C (cos a) (- sin a) * Build_C (cos b) (- sin b).
   Proof.
     rewrite (fst (sin_cos_plus a b)), (snd (sin_cos_plus a b)).
-    apply path_C; cbn; ring_paths.
+    apply path_C; cbn; cring_paths.
   Qed.
 
   Lemma fourier_char_plus_r (t x y : R)
     : fourier_char t (x + y) = fourier_char t x * fourier_char t y.
   Proof.
     rewrite !fourier_char_parts, <- angle_mult.
-    assert (e : 2 * pi * (t * (x + y)) = 2 * pi * (t * x) + 2 * pi * (t * y)) by ring_paths.
+    assert (e : 2 * pi * (t * (x + y)) = 2 * pi * (t * x) + 2 * pi * (t * y)) by cring_paths.
     rewrite e. reflexivity.
   Qed.
 
@@ -78,14 +78,14 @@ Section Character.
     : fourier_char (s + t) x = fourier_char s x * fourier_char t x.
   Proof.
     rewrite !fourier_char_parts, <- angle_mult.
-    assert (e : 2 * pi * ((s + t) * x) = 2 * pi * (s * x) + 2 * pi * (t * x)) by ring_paths.
+    assert (e : 2 * pi * ((s + t) * x) = 2 * pi * (s * x) + 2 * pi * (t * x)) by cring_paths.
     rewrite e. reflexivity.
   Qed.
 
   Lemma Cconj_fourier_char (t x : R) : Cconj (fourier_char t x) = fourier_char (- t) x.
   Proof.
     rewrite !fourier_char_parts.
-    assert (e : 2 * pi * (- t * x) = - (2 * pi * (t * x))) by ring_paths.
+    assert (e : 2 * pi * (- t * x) = - (2 * pi * (t * x))) by cring_paths.
     rewrite e, (fst (sin_cos_neg _)), (snd (sin_cos_neg _)).
     reflexivity.
   Qed.
@@ -102,7 +102,7 @@ Section Transform.
     refine (transport (fun g => continuity_pt g x) (path_forall _ _ _)
               (continuity_pt_cos_freq (2 * pi * t) x)).
     intros y. rewrite fourier_char_parts. cbn.
-    assert (e : 2 * pi * t * y = 2 * pi * (t * y)) by ring_paths.
+    assert (e : 2 * pi * t * y = 2 * pi * (t * y)) by cring_paths.
     rewrite e. reflexivity.
   Qed.
 
@@ -112,7 +112,7 @@ Section Transform.
     refine (transport (fun g => continuity_pt g x) (path_forall _ _ _)
               (continuity_pt_sin_freq (- (2 * pi * t)) x)).
     intros y. rewrite fourier_char_parts. cbn.
-    assert (e : - (2 * pi * t) * y = - (2 * pi * (t * y))) by ring_paths.
+    assert (e : - (2 * pi * t) * y = - (2 * pi * (t * y))) by cring_paths.
     rewrite e. exact (fst (sin_cos_neg _)).
   Qed.
 
@@ -138,7 +138,7 @@ Section Transform.
 
   Lemma Cmod_mult_fourier_char (z : C) (t x : R) : Cmod (z * fourier_char t x) = Cmod z.
   Proof.
-    rewrite Cmod_mult, Cmod_fourier_char. ring_paths.
+    rewrite Cmod_mult, Cmod_fourier_char. cring_paths.
   Qed.
 
   Theorem fourier_transform_bound (f : R -> C) `{!IsCIntegrable lebesgue f} (t : R)
@@ -189,8 +189,8 @@ Section Transform.
     : Cintegral lebesgue (fun x => g (c * x)) = C_of_R (/ Rabs c) * Cintegral lebesgue g.
   Proof.
     apply path_C; cbn.
-    - rewrite (integral_dilate c hc (fun x => Re (g x))). ring_paths.
-    - rewrite (integral_dilate c hc (fun x => Im (g x))). ring_paths.
+    - rewrite (integral_dilate c hc (fun x => Re (g x))). cring_paths.
+    - rewrite (integral_dilate c hc (fun x => Im (g x))). cring_paths.
   Qed.
 
   (** * 4. Translation, modulation, dilation *)
@@ -205,7 +205,7 @@ Section Transform.
     apply ap, path_forall. intros x. unfold G.
     assert (e : fourier_char t x = fourier_char t b * fourier_char t (x - b)).
     { rewrite <- fourier_char_plus_r.
-      assert (e : b + (x - b) = x) by ring_paths.
+      assert (e : b + (x - b) = x) by cring_paths.
       rewrite e. reflexivity. }
     rewrite e. cring_paths.
   Qed.
@@ -216,7 +216,7 @@ Section Transform.
     unfold fourier_transform.
     apply ap, path_forall. intros x.
     rewrite Cconj_fourier_char.
-    assert (e : t - b = - b + t) by ring_paths.
+    assert (e : t - b = - b + t) by cring_paths.
     rewrite e, fourier_char_plus_l. cring_paths.
   Qed.
 
@@ -228,7 +228,7 @@ Section Transform.
     refine (_ @ Cintegral_dilate b hb (fun x => f x * fourier_char (t / b) x)).
     apply ap, path_forall. intros x.
     rewrite !fourier_char_parts.
-    assert (e : t / b * (b * x) = t * x) by (field_paths; intro q; destruct (hb (Req_paths _ _ q))).
+    assert (e : t / b * (b * x) = t * x) by (cfield_paths; intro q; destruct (hb q)).
     rewrite e. reflexivity.
   Qed.
 
@@ -239,9 +239,9 @@ End Transform.
 Example fourier_char_at_zero `{ExcludedMiddle} (t : R) : fourier_char t 0 = 1.
 Proof.
   rewrite fourier_char_parts.
-  assert (e : 2 * pi * (t * 0) = 0) by ring_paths.
+  assert (e : 2 * pi * (t * 0) = 0) by cring_paths.
   rewrite e, cos_0, sin_0.
-  apply path_C; cbn; ring_paths.
+  apply path_C; cbn; cring_paths.
 Qed.
 
 Example fourier_transform_of_zero `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} (t : R)
@@ -249,7 +249,7 @@ Example fourier_transform_of_zero `{Univalence} `{ExcludedMiddle} `{HasTrChoice 
 Proof.
   unfold fourier_transform.
   assert (e : (fun x => (0 : C) * fourier_char t x) = fun x => C_of_R 0).
-  { apply path_forall. intros x. apply path_C; cbn; ring_paths. }
+  { apply path_forall. intros x. apply path_C; cbn; cring_paths. }
   rewrite e, (Cintegral_of_R lebesgue (fun _ => 0)), (integral_zero lebesgue).
   reflexivity.
 Qed.

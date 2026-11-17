@@ -16,8 +16,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Notations Projective CRingTactic.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Dist
+From Quince.Hierarchy Require Import Notations Projective CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities Abs AbsTriangle Dist
   Archimedean.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences TrigSeries TrigBounds Pi Complex ComplexModulus.
@@ -55,9 +55,9 @@ Section TransformUniform.
       pose proof (Rle_abs x) as a.
       pose proof (Rle_abs (- x)) as b. rewrite Rabs_Ropp in b.
       rewrite rind_ico_in by linarith.
-      assert (e : g x * 1 = g x) by ring_paths.
+      assert (e : g x * 1 = g x) by cring_paths.
       rewrite e. unfold Rdist.
-      assert (z : g x - g x = 0) by ring_paths.
+      assert (z : g x - g x = 0) by cring_paths.
       rewrite z, Rabs_R0. exact he.
     - intros n x.
       rewrite Rabs_mult.
@@ -84,7 +84,7 @@ Section TransformUniform.
     pose (a := 2 * pi * (s * x)).
     pose (b := 2 * pi * (t * x)).
     assert (e : Rabs (a - b) = 2 * pi * (Rabs (s - t) * Rabs x)).
-    { assert (f : a - b = 2 * pi * ((s - t) * x)) by (unfold a, b; ring_paths).
+    { assert (f : a - b = 2 * pi * ((s - t) * x)) by (unfold a, b; cring_paths).
       rewrite f, Rabs_mult, (Rabs_mult (s - t) x), (Rabs_pos_eq (2 * pi)); [reflexivity |].
       exact (Rlt_le_incl _ _ (Rmult_lt_0_compat _ _ Rlt_0_2 pi_pos)). }
     refine (Rle_trans _ _ _ (Cmod_le_parts _) _).
@@ -93,12 +93,12 @@ Section TransformUniform.
     pose proof (sin_lipschitz b a) as d.
     rewrite (Rabs_minus_sym b a) in d.
     assert (g : - sin (2 * pi * (s * x)) + - - sin (2 * pi * (t * x)) = sin b - sin a).
-    { unfold a, b. ring_paths. }
+    { unfold a, b. cring_paths. }
     rewrite g. fold a b.
     rewrite e in c, d.
     assert (h : 4 * pi * (Rabs (s - t) * Rabs x)
                 = 2 * pi * (Rabs (s - t) * Rabs x) + 2 * pi * (Rabs (s - t) * Rabs x))
-      by ring_paths.
+      by cring_paths.
     rewrite h. exact (Rplus_le_compat _ _ _ _ c d).
   Qed.
 
@@ -123,7 +123,7 @@ Section TransformUniform.
       pose proof (Rmult_le_compat_l _ _ _ nz hv) as a.
       pose proof (Rmult_le_pos _ _ hr nz) as b.
       assert (w : 2 * (Cmod z - Cmod z * 0) + r * Cmod z = Cmod z * 2 + r * Cmod z)
-        by ring_paths.
+        by cring_paths.
       rewrite w. linarith. }
     destruct (Rle_lt_dec (- M) x) as [lo | lo]; cycle 1.
     { exact (off _ _ (rind_ico_lt _ _ _ lo) (Cmod_char_diff_two s t x) nc). }
@@ -131,7 +131,7 @@ Section TransformUniform.
     { exact (off _ _ (rind_ico_ge _ _ _ hi) (Cmod_char_diff_two s t x) nc). }
     rewrite (rind_ico_in _ _ _ lo hi).
     assert (w : 2 * (Cmod z - Cmod z * 1) + 4 * pi * (Rabs (s - t) * M) * Cmod z
-                = Cmod z * (4 * pi * (Rabs (s - t) * M))) by ring_paths.
+                = Cmod z * (4 * pi * (Rabs (s - t) * M))) by cring_paths.
     rewrite w.
     refine (Rmult_le_compat_l _ _ _ nz (Rle_trans _ _ _ (Cmod_char_diff_scale s t x) _)).
     refine (Rmult_le_compat_l _ _ _ _ (Rmult_le_compat_l _ _ _ (Rabs_pos _) _)).
@@ -189,13 +189,12 @@ Section TransformUniform.
       change (integral lebesgue G) with I.
       change (integral lebesgue (fun x => G x * rind (ico (- M) M) x)) with J.
       assert (a : c * I ≤ Rabs (s - t) * K).
-      { assert (w : Rabs (s - t) * K = c * I + Rabs (s - t)) by (unfold c, K; ring_paths).
+      { assert (w : Rabs (s - t) * K = c * I + Rabs (s - t)) by (unfold c, K; cring_paths).
         rewrite w. pose proof (Rabs_pos (s - t)). linarith. }
       assert (b : Rabs (s - t) * K < eps / 2).
       { pose proof (Rmult_lt_compat_r _ _ _ pK hd) as q.
         assert (w : eps / (2 * K) * K = eps / 2).
-        { clearbody K. field_paths.
-          split; [exact (Rlt_Req_neq' _ Rlt_0_2) | exact (Rlt_Req_neq' _ pK)]. }
+        { clearbody K. cfield_paths. repeat split; positivity. }
         rewrite w in q. exact q. }
       assert (n : I - J < eps / 4).
       { unfold Rdist in near.
@@ -203,9 +202,7 @@ Section TransformUniform.
         change (- (eps / 4) < J - I) in q.
         linarith. }
       assert (w : eps = 2 * (eps / 4) + eps / 2).
-      { field_paths.
-        split; [exact (Rlt_Req_neq' _ Rlt_0_2)
-               | exact (Rlt_Req_neq' _ (Rmult_lt_0_compat _ _ Rlt_0_2 Rlt_0_2))]. }
+      { cfield_paths. repeat split; positivity. }
       linarith.
   Qed.
 

@@ -23,8 +23,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Notations Projective.
-From Quince.Reals Require Import Axioms Derived Ring Inequalities Abs AbsTriangle.
+From Quince.Hierarchy Require Import Notations Projective CRingTactic.
+From Quince.Reals Require Import Axioms Derived Inequalities Abs AbsTriangle.
 From Quince.Analysis Require Import Sequences LimitAlgebra Complex ComplexModulus.
 From Quince.Measure Require Import Borel ExtendedReal ExtendedArith ExtendedSeries
   MeasurableExtended Measure Integral IntegralAdditive IntegralScaling MeasurableReal Integrable
@@ -68,7 +68,7 @@ Section GaussL1.
                   (fun u => - (h x * gaussian u))) as i4.
     rewrite (integral_kernel_shift h e x he).
     assert (q : h x = integral lebesgue (fun u => h x * gaussian u)).
-    { rewrite (integral_scal lebesgue (h x) gaussian), integral_gaussian. ring_paths. }
+    { rewrite (integral_scal lebesgue (h x) gaussian), integral_gaussian. cring_paths. }
     assert (E : integral lebesgue (fun u => h (x - e * u) * gaussian u) - h x
                 = integral lebesgue (fun u => h (x - e * u) * gaussian u + - (h x * gaussian u))).
     { rewrite (integral_minus lebesgue (fun u => h (x - e * u) * gaussian u)
@@ -178,7 +178,7 @@ Section GaussL1.
     pose proof (gauss_approx_l1_real (fun y => Re (f y))) as cr.
     pose proof (gauss_approx_l1_real (fun y => Im (f y))) as ci.
     pose proof (CV_plus _ _ _ _ cr ci) as c.
-    assert (q : (0 : R) + 0 = 0) by ring_paths.
+    assert (q : (0 : R) + 0 = 0) by cring_paths.
     rewrite q in c.
     refine (cv_abs_le _ _ (fun n => _) c).
     pose proof (Rinv_pos _ (INR_S_pos n)) as pe.

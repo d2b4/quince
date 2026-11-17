@@ -25,8 +25,8 @@
 
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import FinSets Operations Notations Orders
-  Monoid Group HPropLattice Subsets.
-From Quince.Reals Require Import Axioms Ring Order Inequalities.
+  Monoid Group HPropLattice Subsets CRingTactic.
+From Quince.Reals Require Import Axioms Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import Module ModuleHom FreeModule Matrix MatrixRing MatrixTranspose
   Convex.
@@ -55,8 +55,8 @@ Section LeastSquaresConvex.
   Proof.
     assert (e : b - matrix_apply A x = - (matrix_apply A x - b)).
     { apply path_forall. intros k. change (b k + - matrix_apply A x k
-        = - (matrix_apply A x k + - b k)). ring_paths. }
-    unfold rss. rewrite e, dot_neg_l, (dot_comm _ (- _)), dot_neg_l. ring_paths.
+        = - (matrix_apply A x k + - b k)). cring_paths. }
+    unfold rss. rewrite e, dot_neg_l, (dot_comm _ (- _)), dot_neg_l. cring_paths.
   Qed.
 
   Lemma rss_supported : IsSupportedOnVec ⊤ (rss A b) (rss_grad A b).
@@ -67,7 +67,7 @@ Section LeastSquaresConvex.
     { unfold r, d. rewrite matrix_apply_plus, (modulehom_neg (matrix_apply A)).
       apply path_forall. intros k. change (matrix_apply A y k + - b k
         = matrix_apply A x k + - b k + (matrix_apply A y k + - matrix_apply A x k)).
-      ring_paths. }
+      cring_paths. }
     assert (eg : dot (rss_grad A b x) (y - x) = 2 * dot r d).
     { unfold rss_grad. rewrite dot_scalar_l.
       exact (ap (fun s => 2 * s) (dot_transpose_apply A r _)). }
@@ -100,7 +100,7 @@ Section LeastSquaresConvex.
     unfold rss_grad. rewrite !dot_scalar_l, dot_transpose_apply.
     apply ap. apply ap. apply path_forall. intros i.
     change (matrix_apply A v i + 0 = matrix_apply A v i).
-    ring_paths.
+    cring_paths.
   Qed.
 
   (** A solution of the normal equations minimises: section 11's

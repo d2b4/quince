@@ -15,8 +15,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle Truncations.Core.
-From Quince.Hierarchy Require Import Notations Projective.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
+From Quince.Hierarchy Require Import Notations Projective CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Continuity TrigSeries Pi.
 From Quince.Measure Require Import MeasurableMap SigmaAlgebra Borel ExtendedReal ExtendedArith
@@ -61,19 +61,19 @@ Section CircleWindow.
     - destruct (Rle_lt_dec pi t) as [t2 | t2].
       + destruct (Rle_lt_dec (a + 2 * pi) t) as [t3 | t3].
         * rewrite (rind_ico_ge a _ t t3), (rind_ico_ge a pi t t2),
-            (rind_ico_ge (- pi) a (t - 2 * pi) ltac:(linarith)). ring_paths.
+            (rind_ico_ge (- pi) a (t - 2 * pi) ltac:(linarith)). cring_paths.
         * assert (ep : g (t - 2 * pi) = g t).
-          { assert (e : t = (t - 2 * pi) + 2 * pi) by ring_paths.
+          { assert (e : t = (t - 2 * pi) + 2 * pi) by cring_paths.
             exact ((hp _)^ @ ap g e^). }
           rewrite (rind_ico_in a _ t t1 t3), (rind_ico_ge a pi t t2),
             (rind_ico_in (- pi) pi (t - 2 * pi) ltac:(linarith) ltac:(linarith)),
             (rind_ico_in (- pi) a (t - 2 * pi) ltac:(linarith) ltac:(linarith)), ep.
-          ring_paths.
+          cring_paths.
       + rewrite (rind_ico_in a (a + 2 * pi) t t1 ltac:(linarith)), (rind_ico_in a pi t t1 t2),
           (rind_ico_lt (- pi) pi (t - 2 * pi) ltac:(linarith)),
-          (rind_ico_in (- pi) pi t ltac:(linarith) t2). ring_paths.
+          (rind_ico_in (- pi) pi t ltac:(linarith) t2). cring_paths.
     - rewrite (rind_ico_lt a _ t t1), (rind_ico_lt a pi t t1),
-        (rind_ico_lt (- pi) pi (t - 2 * pi) ltac:(linarith)). ring_paths.
+        (rind_ico_lt (- pi) pi (t - 2 * pi) ltac:(linarith)). cring_paths.
   Qed.
 
   Lemma circle_split (G : R -> R) (hG : forall t, rind circle_set t = 0 -> G t = 0) (a t : R)
@@ -82,16 +82,16 @@ Section CircleWindow.
   Proof.
     destruct (Rle_lt_dec a t) as [t1 | t1].
     - destruct (Rle_lt_dec pi t) as [t2 | t2].
-      + rewrite (hG t (rind_ico_ge (- pi) pi t t2)). ring_paths.
-      + rewrite (rind_ico_in a pi t t1 t2), (rind_ico_ge (- pi) a t t1). ring_paths.
+      + rewrite (hG t (rind_ico_ge (- pi) pi t t2)). cring_paths.
+      + rewrite (rind_ico_in a pi t t1 t2), (rind_ico_ge (- pi) a t t1). cring_paths.
     - destruct (Rle_lt_dec (- pi) t) as [t0 | t0].
-      + rewrite (rind_ico_lt a pi t t1), (rind_ico_in (- pi) a t t0 t1). ring_paths.
-      + rewrite (hG t (rind_ico_lt (- pi) pi t t0)). ring_paths.
+      + rewrite (rind_ico_lt a pi t t1), (rind_ico_in (- pi) a t t0 t1). cring_paths.
+      + rewrite (hG t (rind_ico_lt (- pi) pi t t0)). cring_paths.
   Qed.
 
   Local Lemma circle_part_zero (g : R -> R) (t : R) (h : rind circle_set t = 0)
     : g t * rind circle_set t = 0.
-  Proof. rewrite h. ring_paths. Qed.
+  Proof. rewrite h. cring_paths. Qed.
 
   Lemma integrable_circle_window `{HasTrChoice 0 nat} (g : R -> R) `{!IsIntegrable circle_measure g} (hp : periodic g)
     (a : R) (l : - pi ≤ a) (u : a ≤ pi)
@@ -144,9 +144,9 @@ Section CircleWindow.
     intros t n. unfold circle_set.
     destruct (Rle_lt_dec (- pi) t) as [l | l].
     - destruct (Rle_lt_dec pi t) as [u | u].
-      + rewrite (rind_ico_ge (- pi) pi t u). ring_paths.
+      + rewrite (rind_ico_ge (- pi) pi t u). cring_paths.
       + rewrite (h t n l u). reflexivity.
-    - rewrite (rind_ico_lt (- pi) pi t l). ring_paths.
+    - rewrite (rind_ico_lt (- pi) pi t l). cring_paths.
   Qed.
 
 End CircleWindow.

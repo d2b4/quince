@@ -13,7 +13,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle.
-From Quince.Hierarchy Require Import Notations Projective.
+From Quince.Hierarchy Require Import Notations Projective CRingTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Archimedean.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Continuity TrigSeries TrigDerivative.
@@ -48,8 +48,8 @@ Section QuotientBound.
     { apply Rmult_le_pos; [linarith | exact pg]. }
     destruct (dec (w = 0)) as [z | nz].
     - assert (e0 : dirichlet_quotient g 0 = 0).
-      { unfold dirichlet_quotient. assert (e : (0 : R) / 2 = 0) by ring_paths.
-        rewrite e, sin_0, Rinv_0. ring_paths. }
+      { unfold dirichlet_quotient. assert (e : (0 : R) / 2 = 0) by cring_paths.
+        rewrite e, sin_0, Rinv_0. cring_paths. }
       rewrite z in n2 |- *. rewrite e0, Rabs_R0. linarith.
     - pose proof (dirichlet_quotient_le g w l u nz) as q.
       pose proof (Rabs_pos_lt _ nz) as pw.
@@ -60,16 +60,16 @@ Section QuotientBound.
       + pose proof (Rinv_le_contravar _ _ hd far) as iv.
         assert (a2 : Rabs (g w) * (6 * / Rabs w) ≤ Rabs (g w) * (6 * / d)).
         { apply Rmult_le_compat_l; [exact pg | linarith]. }
-        assert (e : Rabs (g w) * (6 * / d) = 6 * / d * Rabs (g w)) by ring_paths.
+        assert (e : Rabs (g w) * (6 * / d) = 6 * / d * Rabs (g w)) by cring_paths.
         linarith.
       + pose proof (hL w nz near) as hw.
         pose proof (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ pw) (Rle_abs M)) as ma.
         assert (g2 : Rabs (g w) ≤ Rabs M * Rabs w) by exact (Rle_trans _ _ _ hw ma).
         pose proof (Rmult_le_compat_r _ _ _ s6 g2) as a1.
         assert (e : Rabs M * Rabs w * (6 * / Rabs w) = 6 * Rabs M * (/ Rabs w * Rabs w))
-          by ring_paths.
+          by cring_paths.
         rewrite e, iw in a1.
-        assert (e1 : 6 * Rabs M * 1 = 6 * Rabs M) by ring_paths.
+        assert (e1 : 6 * Rabs M * 1 = 6 * Rabs M) by cring_paths.
         rewrite e1 in a1. linarith.
   Qed.
 

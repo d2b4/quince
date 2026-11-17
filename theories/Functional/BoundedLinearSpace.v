@@ -17,8 +17,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Universes.HSet.
-From Quince.Hierarchy Require Import Operations Notations Monoid Ring.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs.
+From Quince.Hierarchy Require Import Operations Notations Monoid Ring CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities Abs.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import Module ModuleHom.
 From Quince.LinearAlgebra Require Import LinearMap.
@@ -111,7 +111,7 @@ Section Space.
     apply bl_norm_least; [linarith | intro v].
     pose proof (normed_triangle (abs := abs) (nrm := nF) (A v) (B v)) as t.
     pose proof (bl_le A v). pose proof (bl_le B v).
-    refine (Rle_rewrite_r (_ : bl_norm A * nE v + bl_norm B * nE v = _) _); [ring_paths |].
+    refine (Rle_rewrite_r (_ : bl_norm A * nE v + bl_norm B * nE v = _) _); [cring_paths |].
     cbn. linarith.
   Qed.
 
@@ -123,7 +123,7 @@ Section Space.
     apply Rle_antisym.
     - apply bl_norm_least; [exact (Rmult_le_pos _ _ hk (bl_norm_nonneg A)) | intro v].
       cbn. rewrite (normed_scalar (abs := abs) (nrm := nF)).
-      refine (Rle_rewrite_r _ (Rmult_le_compat_l _ _ _ hk (bl_le A v))). ring_paths.
+      refine (Rle_rewrite_r _ (Rmult_le_compat_l _ _ _ hk (bl_le A v))). cring_paths.
     - destruct hk as [l | e].
       + pose proof (bl_norm_nonneg (scalar k A)) as h0.
         assert (p : 0 ≤ 1 / abs k) by exact (Rlt_le_incl _ _ (Rdiv_pos _ _ Rlt_0_1 l)).
@@ -133,12 +133,12 @@ Section Space.
           rewrite (normed_scalar (abs := abs) (nrm := nF)) in h1.
           refine (Rle_rewrite_l (_ : 1 / abs k * (abs k * nF (A v)) = _)
                     (Rle_rewrite_r _ (Rmult_le_compat_l _ _ _ p h1))).
-          - field_paths. exact (Rlt_Req_neq' _ l).
-          - ring_paths. }
+          - cfield_paths. repeat split; positivity.
+          - cring_paths. }
         refine (Rle_rewrite_r _ (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ l) m)).
-        field_paths. exact (Rlt_Req_neq' _ l).
+        cfield_paths. repeat split; positivity.
       + rewrite <- e.
-        refine (Rle_rewrite_l _ (bl_norm_nonneg (scalar k A))). ring_paths.
+        refine (Rle_rewrite_l _ (bl_norm_nonneg (scalar k A))). cring_paths.
   Qed.
 
   Lemma bl_norm_zero_eq (A : BoundedLinear) (e : bl_norm A = 0) : A = 0.
@@ -147,7 +147,7 @@ Section Space.
     apply (normed_zero (abs := abs) (nrm := nF)).
     apply Rle_antisym.
     - pose proof (bl_le A v) as h. rewrite e in h.
-      refine (Rle_rewrite_r _ h). ring_paths.
+      refine (Rle_rewrite_r _ h). cring_paths.
     - exact (normed_nonneg (abs := abs) (nrm := nF) _).
   Qed.
 

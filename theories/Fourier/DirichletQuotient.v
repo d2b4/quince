@@ -19,7 +19,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Notations Projective.
+From Quince.Hierarchy Require Import Notations Projective CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences LimitAlgebra TrigSeries TrigIdentities TrigBounds
@@ -42,14 +42,14 @@ Section DirichletQuotient.
   Lemma sin_half_lower_nonneg (t : R) (h0 : 0 ≤ t) (h1 : t ≤ pi) : t ≤ 6 * sin (t / 2).
   Proof.
     pose proof Rlt_0_2. pose proof (snd pi_bounds) as pu.
-    assert (e : t = 2 * (t / 2)) by field_lra.
+    assert (e : t = 2 * (t / 2)) by cfield_lra.
     assert (u0 : 0 ≤ t / 2) by linarith.
     pose proof (sin_ge_cubic (t / 2) u0) as c.
     generalize dependent (t / 2). intros u e u0 c.
     assert (a1 : 0 ≤ 2 - u) by linarith.
     assert (a2 : 0 ≤ 2 + u) by linarith.
     pose proof (Rmult_le_pos _ _ u0 (Rmult_le_pos _ _ a1 a2)) as p.
-    assert (r : u * ((2 - u) * (2 + u)) = u * 4 - u * u * u) by ring_paths.
+    assert (r : u * ((2 - u) * (2 + u)) = u * 4 - u * u * u) by cring_paths.
     rewrite r in p. linarith.
   Qed.
 
@@ -60,7 +60,7 @@ Section DirichletQuotient.
       pose proof (sin_half_lower_nonneg t p hu). pose proof (Rle_abs (sin (t / 2))). linarith.
     - rewrite (Rabs_left _ n).
       pose proof (sin_half_lower_nonneg (- t) ltac:(linarith) ltac:(linarith)) as s.
-      assert (e : - t / 2 = - (t / 2)) by ring_paths.
+      assert (e : - t / 2 = - (t / 2)) by cring_paths.
       rewrite e, (fst (sin_cos_neg _)) in s.
       pose proof (Rabs_opp_le (sin (t / 2))). linarith.
   Qed.
@@ -70,7 +70,7 @@ Section DirichletQuotient.
     intros z. pose proof (sin_half_lower t hl hu) as s.
     pose proof (Rabs_pos_lt _ ht) as pt.
     rewrite z, Rabs_R0 in s.
-    assert (e : (6 : R) * 0 = 0) by ring_paths.
+    assert (e : (6 : R) * 0 = 0) by cring_paths.
     rewrite e in s. exact (Rlt_not_le _ _ pt s).
   Qed.
 
@@ -83,18 +83,18 @@ Section DirichletQuotient.
     pose proof Rlt_0_2.
     unfold dirichlet_quotient.
     pose proof (dirichlet_mul_sin N t) as m.
-    assert (e : (INR N + / 2) * t = INR (S N) * t + - (t / 2)) by (cbn; field_lra).
+    assert (e : (INR N + / 2) * t = INR (S N) * t + - (t / 2)) by (cbn; cfield_lra).
     rewrite e, (fst (sin_cos_plus _ _)), (fst (sin_cos_neg _)), (snd (sin_cos_neg _)) in m.
     assert (i : / sin (t / 2) * sin (t / 2) = 1) by exact (Rinv_l_left _ nz).
     assert (l : (2 * pi * sin (t / 2) * dirichlet N t) * (/ sin (t / 2) * g t)
                 = (/ sin (t / 2) * sin (t / 2)) * (2 * pi * (dirichlet N t * g t)))
-      by ring_paths.
+      by cring_paths.
     rewrite m, i in l.
-    refine (_ @ l^ @ _); [ring_paths |].
+    refine (_ @ l^ @ _); [cring_paths |].
     assert (k : forall a b c d s : R,
               (a * c + d * - s) * (/ s * b) = b * c / s * a - (/ s * s) * (b * d))
-      by (intros; ring_paths).
-    rewrite k, i. ring_paths.
+      by (intros; cring_paths).
+    rewrite k, i. cring_paths.
   Qed.
 
   (** Lebl's proof of 11.8.10: the two integrals are multiples of Fourier coefficients, which
@@ -128,15 +128,15 @@ Section DirichletQuotient.
                     (sin_half_ne_zero t l (Rlt_le_incl _ _ u) n)) as s.
       assert (d : dirichlet N t * g t = / (2 * pi) * (2 * pi * (dirichlet N t * g t))).
       { assert (e : forall X : R, / (2 * pi) * (2 * pi * X) = (/ (2 * pi) * (2 * pi)) * X)
-          by (intros; ring_paths).
-        rewrite e, ti. ring_paths. }
+          by (intros; cring_paths).
+        rewrite e, ti. cring_paths. }
       rewrite d, s.
       assert (r : forall q S G C : R,
         c * (q * (a * S)) + - c * (G * (a * C)) = (/ a * a) * (/ (2 * pi) * (q * S - G * C)))
-        by (intros; unfold c; ring_paths).
-      refine (r _ _ _ _ @ _). rewrite ai. ring_paths. }
+        by (intros; unfold c; cring_paths).
+      refine (r _ _ _ _ @ _). rewrite ai. cring_paths. }
     refine (Un_cv_ext _ _ _ key _).
-    assert (z : c * 0 + - c * 0 = 0) by ring_paths.
+    assert (z : c * 0 + - c * 0 = 0) by cring_paths.
     rewrite <- z.
     refine (CV_plus _ _ _ _ (CV_scal c _ 0 _) (CV_scal (- c) _ 0 _)).
     - refine (Un_cv_subseq _ _ (fun N => S (N + N))%nat _ (riemann_lebesgue _)).
@@ -149,25 +149,25 @@ Section DirichletQuotient.
     : periodic (dirichlet_quotient g).
   Proof.
     intros t. unfold dirichlet_quotient.
-    assert (e : (t + 2 * pi) / 2 = t / 2 + pi) by (pose proof Rlt_0_2; field_lra).
+    assert (e : (t + 2 * pi) / 2 = t / 2 + pi) by (pose proof Rlt_0_2; cfield_lra).
     rewrite e, hp, (fst (sin_cos_plus _ _)), (snd (sin_cos_plus _ _)), sin_pi, cos_pi.
-    assert (s : sin (t / 2) * - 1 + cos (t / 2) * 0 = - sin (t / 2)) by ring_paths.
-    assert (c : cos (t / 2) * - 1 + - (sin (t / 2) * 0) = - cos (t / 2)) by ring_paths.
+    assert (s : sin (t / 2) * - 1 + cos (t / 2) * 0 = - sin (t / 2)) by cring_paths.
+    assert (c : cos (t / 2) * - 1 + - (sin (t / 2) * 0) = - cos (t / 2)) by cring_paths.
     rewrite s, c.
     destruct (dec (sin (t / 2) = 0)) as [z | nz].
     - rewrite z.
-      assert (n0 : - 0 = (0 : R)) by ring_paths.
-      rewrite n0, Rinv_0. ring_paths.
+      assert (n0 : - 0 = (0 : R)) by cring_paths.
+      rewrite n0, Rinv_0. cring_paths.
     - assert (ns : - sin (t / 2) <> 0).
       { intros y. apply nz. linarith. }
       pose proof (Rinv_l_left _ ns) as a.
       pose proof (Rinv_l_left _ nz) as b.
       assert (i : / - sin (t / 2) = - / sin (t / 2)).
-      { assert (r : forall u v s : R, u * (v * s) = v * (u * - s) * -1) by (intros; ring_paths).
+      { assert (r : forall u v s : R, u * (v * s) = v * (u * - s) * -1) by (intros; cring_paths).
         pose proof (r (/ - sin (t / 2)) (/ sin (t / 2)) (sin (t / 2))) as w.
         rewrite a, b in w.
-        refine (_ @ w @ _); ring_paths. }
-      rewrite i. ring_paths.
+        refine (_ @ w @ _); cring_paths. }
+      rewrite i. cring_paths.
   Qed.
 
   Lemma dirichlet_quotient_le (g : R -> R) (t : R) (hl : - pi ≤ t) (hu : t ≤ pi) (ht : t <> 0)
@@ -191,13 +191,13 @@ Section DirichletQuotient.
     intros w iw vw v iv vv.
     assert (i : w ≤ 6 * v).
     { pose proof (Rmult_le_compat_l (w * v) _ _ (Rlt_le_incl _ _ (Rmult_lt_0_compat _ _ vw vv)) s) as m.
-      assert (e1 : w * v * Rabs t = w * (v * Rabs t)) by ring_paths.
-      assert (e2 : w * v * (6 * Rabs (sin (t / 2))) = 6 * v * (w * Rabs (sin (t / 2)))) by ring_paths.
+      assert (e1 : w * v * Rabs t = w * (v * Rabs t)) by cring_paths.
+      assert (e2 : w * v * (6 * Rabs (sin (t / 2))) = 6 * v * (w * Rabs (sin (t / 2)))) by cring_paths.
       rewrite e1, e2, iw, iv in m. linarith. }
     assert (j : Rabs (cos (t / 2)) * w ≤ 1 * w)
       by exact (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ vw) ca).
     assert (e : Rabs (g t) * Rabs (cos (t / 2)) * w = Rabs (g t) * (Rabs (cos (t / 2)) * w))
-      by ring_paths.
+      by cring_paths.
     assert (j2 : 1 * w ≤ 6 * v) by linarith.
     rewrite e.
     exact (Rmult_le_compat_l _ _ _ pg (Rle_trans _ _ _ j j2)).

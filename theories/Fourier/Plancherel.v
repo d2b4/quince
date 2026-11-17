@@ -25,7 +25,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Notations Projective CRingTactic.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Archimedean.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Archimedean.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences LimitAlgebra Continuity Exp Pi Complex ComplexModulus.
 From Quince.Measure Require Import MeasurableMap Borel ExtendedReal ExtendedArith ExtendedSeries
@@ -60,8 +60,8 @@ Section Plancherel.
                   (INR_le (S n) (S (S n)) (Nat.Core.leq_succ_r (Nat.Core.leq_refl _)))) as l.
     pose proof (Rlt_le_incl _ _ p1) as p2.
     pose proof (Rle_trans _ _ _ p2 l) as p3.
-    assert (e1 : en n * en n * (t * t) = en n * t * (en n * t)) by ring_paths.
-    assert (e2 : en (S n) * en (S n) * (t * t) = en (S n) * t * (en (S n) * t)) by ring_paths.
+    assert (e1 : en n * en n * (t * t) = en n * t * (en n * t)) by cring_paths.
+    assert (e2 : en (S n) * en (S n) * (t * t) = en (S n) * t * (en (S n) * t)) by cring_paths.
     apply exp_le, Ropp_le_contravar, (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ pi_pos)).
     rewrite <- e1, <- e2.
     refine (Rmult_le_compat_r _ _ _ (Rle_0_sqr t) _).
@@ -89,7 +89,7 @@ Section Plancherel.
     assert (ce : forall t, Un_cv (fun n => N t * gaussian (en n * t)) (N t)).
     { intros t.
       pose proof (CV_mult _ _ _ _ (Un_cv_const (N t)) (gaussian_damp_cv t)) as c.
-      assert (q : N t * 1 = N t) by ring_paths.
+      assert (q : N t * 1 = N t) by cring_paths.
       rewrite q in c. exact c. }
     pose proof (lintegral_increasing_cv lebesgue _ N l iu
                   (fun n t => Rmult_le_pos _ _ (ng t) (Rlt_le_incl _ _ (gaussian_pos _)))

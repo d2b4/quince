@@ -21,8 +21,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Notations OrderedSquares Projective.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Dist.
+From Quince.Hierarchy Require Import Notations OrderedSquares Projective CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle Dist.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Continuity RealPower Pi Sqrt.
 From Quince.Measure Require Import MeasurableMap MeasurableReal Borel IntegralAE AlmostEverywhere
@@ -45,7 +45,7 @@ Section CircleDense.
   Lemma square_cut (A : R -> HProp) (h : R -> R) (x : R)
     : (rind A x * h x) * (rind A x * h x) = (h x * h x) * rind A x.
   Proof.
-    refine (_ @ ap (fun u => h x * h x * u) (rind_square A x)). ring_paths.
+    refine (_ @ ap (fun u => h x * h x * u) (rind_square A x)). cring_paths.
   Qed.
 
   Lemma lp_norm_circle (h : R -> R) `{mh : !IsMeasurableMap h}
@@ -95,7 +95,7 @@ Section CircleDense.
     assert (aF : ae_eq lebesgue F1 F) by exact (ae_mono lebesgue _ _ ne (ae_ne_point (- pi))).
     pose proof (islp_ae_eq lebesgue 2 h20 F1 F (IsLp0 := lF1) (IsMeasurableMap0 := mF) aF) as lF.
     assert (off : forall x, (x ≤ - pi) + (pi ≤ x) -> F x = 0).
-    { intros x c. unfold F. rewrite (rind_out U x); [ring_paths |].
+    { intros x c. unfold F. rewrite (rind_out U x); [cring_paths |].
       intros [u1 u2]. destruct c as [c | c].
       - exact (Rlt_not_le _ _ u1 c).
       - exact (Rlt_not_le _ _ u2 c). }
@@ -108,11 +108,11 @@ Section CircleDense.
     assert (cut : forall x, rind circle_set x * (f x - G x) = F1 x - g x).
     { intros x. unfold F1.
       destruct (Rle_lt_dec (- pi) x) as [c1 | c1]; [destruct (Rle_lt_dec pi x) as [c2 | c2] |].
-      - rewrite (rind_out circle_set x), (zg x (inr c2)); [ring_paths |].
+      - rewrite (rind_out circle_set x), (zg x (inr c2)); [cring_paths |].
         intros [_ l]. exact (Rlt_not_le _ _ l c2).
       - rewrite (rind_in circle_set x (c1, c2)).
-        unfold G. rewrite (periodic_extend_eq g zg x c1 (Rlt_le_incl _ _ c2)). ring_paths.
-      - rewrite (rind_out circle_set x), (zg x (inl (Rlt_le_incl _ _ c1))); [ring_paths |].
+        unfold G. rewrite (periodic_extend_eq g zg x c1 (Rlt_le_incl _ _ c2)). cring_paths.
+      - rewrite (rind_out circle_set x), (zg x (inl (Rlt_le_incl _ _ c1))); [cring_paths |].
         intros [l _]. exact (Rlt_not_le _ _ c1 l). }
     pose proof (measurable_real_opp G) as mGn.
     pose proof (measurable_real_plus f (fun x => - G x)) as mD.
@@ -136,7 +136,7 @@ Section CircleDense.
     - exact (Rmult_le_pos _ _ (Rlt_le_incl _ _ (sqrt_lt_pos _ hT)) hM0).
     - rewrite (lp_norm_square circle_measure h), l2_inner_at.
       assert (e : sqrt (2 * pi) * M * (sqrt (2 * pi) * M) = M * M * (2 * pi)).
-      { refine (_ @ ap (fun u => M * M * u) es). ring_paths. }
+      { refine (_ @ ap (fun u => M * M * u) es). cring_paths. }
       rewrite e, <- (circle_const (M * M)).
       refine (circle_le _ _ (fun x => continuity_pt_mult _ _ x (hc x) (hc x))
                 (fun x => continuity_pt_const _ x) (fun t l1 l2 => _)).
@@ -175,15 +175,15 @@ Section CircleDense.
       rewrite (ea x) in q. unfold Rdist in q. apply Rlt_le_incl.
       refine (transport (fun u => u < _) (Rabs_minus_sym _ _) q). }
     assert (er : r * (eps / 2 / (2 * r)) = eps / 2 / 2).
-    { clearbody r. field_lra. }
+    { clearbody r. cfield_lra. }
     rewrite er in bD.
     pose proof (minkowski circle_measure 2 one_le_two (fun x => f x - G x) (fun y => G y - P y)) as mk.
     assert (ee : (fun x => f x - G x + (G x - P x)) = (fun x => f x - P x)).
-    { apply path_forall. intros x. ring_paths. }
+    { apply path_forall. intros x. cring_paths. }
     rewrite ee in mk.
-    assert (hal : eps / 2 + eps / 2 = eps) by field_lra.
+    assert (hal : eps / 2 + eps / 2 = eps) by cfield_lra.
     assert (hq : eps / 2 / 2 < eps / 2).
-    { assert (e4 : eps / 2 / 2 + eps / 2 / 2 = eps / 2) by field_lra.
+    { assert (e4 : eps / 2 / 2 + eps / 2 / 2 = eps / 2) by cfield_lra.
       assert (0 < eps / 2 / 2) by exact (Rmult_lt_0_compat _ _ hh (Rinv_pos _ h2)). linarith. }
     change (lp_norm circle_measure 2 (fun x => f x - P x) < eps).
     linarith.
